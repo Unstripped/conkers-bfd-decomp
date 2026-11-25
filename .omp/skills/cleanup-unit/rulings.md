@@ -1,0 +1,97 @@
+# Tag rulings (ordinary C, steer, ORIG, LAYOUT)
+
+Single source for whether a construct in matched C is ordinary C (untagged), a steer (`// FAKE`), source
+layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it before tagging, the lead at merge
+(SKILL §5.6). Session close adds new rulings here (SKILL §6 step 5): replace or merge text, cap 150 lines.
+
+## Ordinary C (untagged, even as the only match)
+
+- a load-bearing guard `continue`/`break`
+- a one-path store
+- an index loop over a global table
+- one quantity refined in place
+- an assignment in a test whose values the target uses
+- one macro for every recomputation
+- function-local statics
+- a selector local at its use, also at a narrow unsigned width when the target computes and tests that exact value
+  (an `andi` and a branch on it); width sensitivity alone is no swap
+- a local holding one field read for use, used one or more times (Q0601): a single-use read-modify-write copy whose field the target
+  loads once and uses (`flags = p->flags; p->flags = flags | 4;` with one load, one `ori`, one store)
+- a pointer local to a global used for EVERY access, also block-scoped to an element (offset-first `addu`)
+- a per-role local in a dropped local's or pads' slot
+- one local holding two values of the SAME role, each a real value the target uses (one divisor for two divisions, Q0896);
+  unrelated roles are a steer (below)
+- a loop counter reused by a later loop that reinitialises it, consecutive or not, no other role folded in, the then-unused local
+  deleted (pad only if the frame needs it) (Q1224)
+- a one-case selector switch (case value + default) on a mode/selector byte the codebase switches on elsewhere, adding no compare
+  beyond the target's single test
+- declaration order chosen for the frame
+- a subject-first symmetric `==` of two fields in fresh view-retype code
+- bare truth tests
+- a flag's natural unsigned type
+- a mask written at its field's width
+- a byte-view local used for every offset access beside the typed pointer
+- a constant-valued local the target converts or uses at run time in a way no literal reproduces (Q0814:
+  `li`/`mtc1`/`cvt.s.w`, every literal folds to `lui`)
+- `/ 2.0` where the file family halves that way and `* 0.5` fails.
+- a pointer-sum operand order the target's offset-first `addu` proves (Q0813).
+- a cast whose conversion the target executes (a `cvt.*` it performs, an unsigned fixup, a value converted into a narrower field),
+  never `// ORIG:` either
+- a value recomputed into the same local where the file spells it that way elsewhere (uopt CSEs it); a textbook expression
+  with a single-use call inline (a lerp `a + (b - a) * t`)
+
+## Steers (keep `// FAKE`)
+
+- A respelling that replaces a pun but was chosen for codegen keeps its tag (Q0816).
+- a trailing/`else` continue
+- an empty `default:`
+- a dead clamp keeper
+- any other constant-valued local
+- a redundant alias (a second copy of a value already in a local: a swap needing one is rejected), also a cursor copy of a parameter
+  that is never read again
+- a fully dead declaration default (every path stores the local before any read, the default returns), also when `= 0` matches too:
+  Q0795 covers only initialisers live on some path
+- a value cast chosen for codegen, also as the result cast of a one-recomputation macro: ordinary only when dropping it changes
+  the computed value for some reachable input
+- an operand-order/width/view respelling
+- a single-use local whose only effect is a frame word (copy-propagated; `{ s32 _g; }` there matches too: a pad).
+- a local reused for an UNRELATED role whose value never reaches its own home (a sine used from `$f0`, a flag sharing a
+  loop counter's register, one slot as several unrelated quantities)
+- a width respelling plus a no-op value cast
+- a buffer/array size changed to free a frame word: ordinary C only with a proof from the code (not game data) that every write fits
+  (every caller's argument and every write index below the new size); otherwise rejected as a behaviour change
+
+## ORIG and LAYOUT
+
+- `// ORIG:` replacing `// FAKE` needs the cited target-asm offset (check it; K&R declarations and a per-file extern type the
+  target proves qualify).
+- a target-proven per-file callee declaration keeps `// ORIG:` and the file does NOT include the shared proto header that would need a
+  new `#define PROTO_SKIP_<f>` for it: new skips are only `// FAKE: callee prototype steer` or `// PROTO:` (AGENTS.md). Existing
+  `PROTO_SKIP_<f> // ORIG:` lines paired with such a declaration stay.
+- FAKE → `// LAYOUT:` with line-order evidence is a drop. Evidence: the statements on ONE line match in both orders; for a dependent
+  pair (the second reads the first) splitting the line changes only the relative order of the two statements' own instructions
+  (two adjacent instructions swap, nothing else moves).
+- an address-compare loop exit (`&a[i] < &a[N]`) is `// ORIG:` when the target performs an ordered `sltu` (+ `bnez`/`bnezl`) against
+  a hoisted end address that no index spelling emits (a literal bound unrolls or is LFTR'd to `bne`/`bnel`; Q1629): the opcode is
+  the evidence, not register numbering.
+- an empty `default:` whose own block the target keeps (bound-check + gap entries branch to a distinct address before the join,
+  even a block of one op) is `// ORIG:` citing that block (removing it sends the bound check and gap entries to the join);
+  a default at the join address stays a steer.
+
+The offset must show the tagged line's OWN executed operations (a wider call-site declaration's caller-side `andi`, an extra
+argument register), never register numbering alone, nor a computation a dead test keeps alive (stays FAKE, `diagnose nohit`);
+pre-switch constant store: compile without it first. A `T x[1]` memory home is ORIG only with a cited store-without-reload
+offset (a store, the compare on the register copy). A reused local/parameter is ORIG when the value is stored to its own home
+slot (not the temp area below the named homes) and a separate local grows the frame, or two values spill to one home; a shared
+register is not. Near miss, stays FAKE until ruled: a split that keeps the frame but displaces a temp spill.
+
+## Re-reads, widths, expressions, merged constructs
+
+Load count: a field re-read (`p->f` while a local holds it) is ordinary only when the target loads the field again; cite the
+loads (one load: FAKE). Width: narrow only with a byte/halfword load/store of the value or the type the code uses for it (a 0/1
+flag as `u8`); otherwise a steer. `(d = X) > best` whose value the target uses is ordinary C, a comma expression is not; a
+`volatile` pointee of a cross-thread busy-wait poll is ordinary, volatile locals or reads elsewhere stay FAKE. A sentinel `switch`
+or several steers merged into ONE construct are natural (untagged) only when every case value/compare it adds is in the target
+(Q0844/Q0845); else it is invented code and the base sites stay (an added `case 0`, an `if (&flag) {}`, an extra `== -1` test).
+A merge of several steers whose added case values the target lacks stays one FAKE (as1 deletes their `li` loads; the compares
+cover only the target's values). The lead checks the compares in the expected asm.

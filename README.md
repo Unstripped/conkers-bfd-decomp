@@ -13,14 +13,23 @@ future goal and does not currently gate progress.
 
 ## Project progress
 
-[![US Code](https://decomp.dev/DevOldSchool/conkers-bfd-decomp/us.svg?mode=shield&category=all&measure=matched_code_percent&label=US%20Code)](https://decomp.dev/DevOldSchool/conkers-bfd-decomp/us?category=all)
-[![US Data](https://decomp.dev/DevOldSchool/conkers-bfd-decomp/us.svg?mode=shield&category=all&measure=matched_data_percent&label=US%20Data)](https://decomp.dev/DevOldSchool/conkers-bfd-decomp/us?category=all)
+<!-- progress:start -->
+**Overall: 59.06%** of code bytes matched (1,239,052 / 2,098,032 bytes, 4,816 / 5,514 functions; 351 SDK library functions excluded)
 
-The badges show native objdiff matching from the latest published US report.
-**US Code** covers tracked CPU code, including SDK code; **US Data** covers
-tracked data and stored assets. Both exclude EU/PAL. Public results can lag local
-work until a verified report is published. `tools/dk make progress` reports the
-matched and total counts derived from your local build.
+`████████████████████████░░░░░░░░░░░░░░░░`
+
+**Data: 66.23%** of initialised data bytes (.data + .rodata) are C, ROM-extracted (`tools/data_inc.py`) or handwritten-asm data (13,680 / 20,656 bytes)
+
+| Segment | Contents | Progress | C bytes | Handwritten bytes | Matched / total bytes | Functions | Data |
+|---|---|---|--:|--:|--:|--:|--:|
+| `main` | main executable | `██████████████████░░` 89.6% | 48,500 | 9,936 | 58,436 / 65,224 | 224 / 236 | 3.5% (176 / 5,056) |
+| `debugger` | US debugger image | `████████████████████` 100.0% | 13,888 | 152 | 14,040 / 14,040 | 42 / 42 | 100.0% (4,720 / 4,720) |
+| `game` | RZIP game code (0x15000000) | `████████████░░░░░░░░` 57.8% | 1,162,992 | 3,584 | 1,166,576 / 2,018,768 | 4,550 / 5,236 | 80.7% (8,784 / 10,880) |
+| **Total** |  | `████████████░░░░░░░░` 59.1% | 1,225,380 | 13,672 | 1,239,052 / 2,098,032 | 4,816 / 5,514 | 66.2% (13,680 / 20,656) |
+<!-- progress:end -->
+
+Numbers come from `tools/dk python3 tools/progress.py --readme` on a matching
+local build (`tools/dk make progress` prints the same per-segment table).
 
 The repository contains no ROMs or extracted game assets. Read
 [LEGAL.md](LEGAL.md) before contributing.
@@ -79,9 +88,8 @@ project guides and explains which files are generated or evidence-only.
 ## Active target
 
 Contributor commands default to the US profile. A function counts as matched
-only after its US focused diff reports `CURRENT (0)`. A source unit counts as
-complete only after every member matches and the unit is integrated into the
-byte-identical build. EU/PAL configuration and research are retained for future
+once its C replaces the `GLOBAL_ASM` line and `tools/dk make -j4` still prints
+both gate lines. EU/PAL configuration and research are retained for future
 activation but do not affect the active completion percentage.
 
 Generated assembly, extracted assets, and build products stay ignored. Progress
@@ -104,3 +112,5 @@ Thanks to the authors and maintainers of:
 - **Reused work:** [ultralib](https://github.com/decompals/ultralib),
   [Rare-modified library sources](lib/libultrare/README.md), and
   [RSP sources](src/rsp/README.md), with detailed attribution in their existing notices
+- **Agent pipeline:** agent pipeline, IDO knowledge base and tools/ adapted from
+  [Unstripped/decomp_dk64](https://github.com/Unstripped/decomp_dk64) (CC0-1.0) at 9d5aabb3.
