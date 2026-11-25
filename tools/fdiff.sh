@@ -71,7 +71,8 @@ STEPS=$(python3 tools/project.py steps "$ORIG" "$OBJ" "${STEP_ARGS[@]}")
 [ -n "$STEPS" ] || { echo "Error: no build steps found for $ORIG" >&2; exit 1; }
 while IFS= read -r step; do
     [ -n "$step" ] || continue
-    eval "$step"
+    # A compile failure (cfe: Error above) is a mismatch, exit 1 like objdiff.py's.
+    eval "$step" || exit 1
 done <<< "$STEPS"
 
 if [ -n "$NON_MATCHING" ]; then
