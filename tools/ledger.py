@@ -192,14 +192,19 @@ def name_of(seg, vram):
 
 
 def unmatched():
-    """(seg, vram) -> dict(name, src, parked, stage, insns, note) for every GLOBAL_ASM function in C."""
+    """(seg, vram) -> dict(name, src, parked, stage, insns, note) for every GLOBAL_ASM function of a
+    linked C unit (tools/project.py c_sources; unlinked asm-only files need a split first), except
+    hand-written pragma bodies registered in handwritten_asm.json."""
     out = {}
-    for src in sorted(glob.glob(os.path.join(ROOT, "src", "**", "*.c"), recursive=True)):
-        rel = posix(os.path.relpath(src, ROOT))
+    with open(os.path.join(ROOT, "handwritten_asm.json")) as f:
+        handwritten = set(json.load(f))
+    for rel in project.c_sources():
         seg = project.seg_of(rel)
-        text = open(src).read()
+        text = open(os.path.join(ROOT, rel)).read()
         parked = set(PARKED.findall(text))
         for path, func in PRAGMA.findall(text):
+            if path in handwritten:
+                continue
             full = os.path.join(ROOT, path)
             if os.path.exists(full):
                 lines = open(full).read().split("\n")
