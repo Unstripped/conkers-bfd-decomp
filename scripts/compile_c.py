@@ -10,9 +10,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-IDO_CC = Path("/opt/ido/cc")
-ASM_PROCESSOR = Path("/opt/tools/asm-processor/build.py")
-ASM_PROCESSOR_PRELUDE = Path("/opt/tools/asm-processor/prelude.inc")
+IDO_CC = Path("/opt/ido5.3/cc")
+ASM_PROCESSOR = Path("/opt/asm-processor/build.py")
+ASM_PROCESSOR_PRELUDE = Path("/opt/asm-processor/prelude.inc")
 ASSEMBLER = "mips-linux-gnu-as"
 DEBUGGER_UI_INCLUDE = '#include "debugger-assets/ui.inc.c"'
 GLOBAL_ASM_PRAGMA = re.compile(r"^[ \t]*#pragma[ \t]+GLOBAL_ASM\(", re.MULTILINE)
@@ -63,6 +63,8 @@ def compiler_flags(profile: str, source_text: str | None = None) -> list[str]:
         "include",
         "-I",
         "lib/ultralib/include",
+        "-I",
+        "assets/inc",
         "-O2",
         "-g3",
         "-mips2",

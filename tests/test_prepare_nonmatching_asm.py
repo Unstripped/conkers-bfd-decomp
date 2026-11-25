@@ -29,7 +29,7 @@ class PrepareNonmatchingAssemblyTests(unittest.TestCase):
                 encoding="utf-8",
             )
             with mock.patch.object(
-                prepare_nonmatching_asm.project_state,
+                prepare_nonmatching_asm.source_map,
                 "assembly_root",
                 return_value=root,
             ) as assembly_root:

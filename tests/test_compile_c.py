@@ -23,7 +23,7 @@ class CompileCTests(unittest.TestCase):
             source.write_text("void func_test(void) {}\n", encoding="utf-8")
             command = compile_c.compile_command("us", source, Path("build/plain.o"))
 
-        self.assertEqual("/opt/ido/cc", command[0])
+        self.assertEqual("/opt/ido5.3/cc", command[0])
         self.assertNotIn("asm-processor", " ".join(command))
 
     def test_global_asm_source_uses_pinned_asm_processor(self) -> None:
@@ -36,8 +36,8 @@ class CompileCTests(unittest.TestCase):
             command = compile_c.compile_command("us", source, Path("build/mixed.o"))
 
         rendered = " ".join(command)
-        self.assertIn("/opt/tools/asm-processor/build.py", rendered)
-        self.assertIn("/opt/tools/asm-processor/prelude.inc", rendered)
+        self.assertIn("/opt/asm-processor/build.py", rendered)
+        self.assertIn("/opt/asm-processor/prelude.inc", rendered)
         self.assertIn("mips-linux-gnu-as", command)
         self.assertIn("-DPROFILE_US=1", command)
 
@@ -53,7 +53,7 @@ class CompileCTests(unittest.TestCase):
                 "us", source, Path("build/focused.o")
             )
 
-        self.assertEqual("/opt/ido/cc", command[0])
+        self.assertEqual("/opt/ido5.3/cc", command[0])
         self.assertNotIn("asm-processor", " ".join(command))
 
     def test_command_construction_does_not_extract_or_write_assets(self):

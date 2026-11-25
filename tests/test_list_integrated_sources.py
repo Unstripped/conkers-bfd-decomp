@@ -17,7 +17,7 @@ class MappedSourceTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        self.root_patch = patch.object(list_integrated_sources.project_state, "ROOT", self.root)
+        self.root_patch = patch.object(list_integrated_sources.source_map, "ROOT", self.root)
         self.root_patch.start()
         self.addCleanup(self.root_patch.stop)
         profiles = self.root / "config/profiles"
@@ -61,7 +61,7 @@ class MappedSourceTests(unittest.TestCase):
 
     def test_game_keeps_its_separate_map(self) -> None:
         with patch.object(
-            list_integrated_sources.project_state, "mapped_subsegments",
+            list_integrated_sources.source_map, "mapped_subsegments",
             return_value=[(0, "c", "done/game/example"), (16, "asm", None)],
         ) as mapping:
             self.assertEqual(

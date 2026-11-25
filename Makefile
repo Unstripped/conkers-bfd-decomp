@@ -1,4 +1,4 @@
-.DEFAULT_GOAL := help
+.DEFAULT_GOAL := all
 # Every rule here is explicit. Make otherwise tries its built-in suffix and
 # RCS/SCCS rules for each of the ~20k editable asset inputs, which costs minutes
 # of CPU per invocation. Cancel them locally so sub-makes keep their defaults.
@@ -25,10 +25,12 @@ ifneq ($(ASSETS),1)
 $(error ASSETS must be 0 or 1)
 endif
 endif
+ifneq ($(NON_MATCHING),)
+$(error NON_MATCHING=1 ROM builds are not supported; use tools/fdiff.sh --non-matching <copy> <src>)
+endif
 ASSET_MODE := $(if $(filter 1,$(ASSETS)),rebuilt,original)
 ROM_BUILD_DIR := build/$(PROFILE)$(if $(filter 0,$(ASSETS)),/original-assets)
 TIMING := python3 scripts/build_timing.py --profile $(PROFILE) --mode $(ASSET_MODE)
-SYMBOL ?=
 PROFILE_CONFIG := config/profiles/$(PROFILE).yaml
 MATERIALIZED_CONFIG := build/config/$(PROFILE)$(if $(filter 0,$(ASSETS)),.original-assets).yaml
 BUILD_DIR := build/$(PROFILE)
@@ -53,7 +55,7 @@ ROM_NAME := conker.$(PROFILE).z64
 ROM_PATH := roms/baserom.$(PROFILE).z64
 ASM_SRCS := $(shell find asm/$(PROFILE) -type f -name '*.s' ! -path '*/nonmatchings/*' 2>/dev/null)
 ASM_OBJS := $(patsubst asm/%.s,$(BUILD_DIR)/asm/%.o,$(ASM_SRCS))
-REQUESTED_GOALS := $(patsubst ./%,%,$(if $(MAKECMDGOALS),$(MAKECMDGOALS),help))
+REQUESTED_GOALS := $(patsubst ./%,%,$(if $(MAKECMDGOALS),$(MAKECMDGOALS),all))
 ifeq ($(ASSETS),0)
 ifneq ($(filter $(BUILD_DIR)/assets/flat/% $(BUILD_DIR)/assets/font/% $(BUILD_DIR)/assets/audio/% $(BUILD_DIR)/assets/models/%,$(REQUESTED_GOALS)),)
 $(error Reconstructed asset targets require ASSETS=1 or ./conker build --assets)
@@ -61,9 +63,9 @@ endif
 endif
 # Load the US layout by default, including aliases and future aggregate goals.
 # Only goals known not to link the ROM may bypass broken asset fragments.
-NON_ROM_GOALS := clean help assemble-maintained prepare-reference libultra libultrare profile-libs game-libs \
+NON_ROM_GOALS := clean help setup libs split prepare-reference libultra libultrare profile-libs game-libs \
 	game-asm game-asm-prepare game-integrated game-integrated-refresh \
-	game-integrated-prepare game-integrated-raw diff \
+	game-integrated-prepare game-integrated-raw \
 	build/game-reference/% build/game-integrated/% build/game-libs/%
 ifeq ($(PROFILE),us)
 ifneq ($(filter-out $(NON_ROM_GOALS),$(REQUESTED_GOALS)),)
@@ -337,10 +339,63 @@ PROFILE_LIB_INPUTS_eu :=
 PROFILE_LIB_INPUTS := $(PROFILE_LIB_INPUTS_$(PROFILE))
 LDFLAGS += $(PROFILE_LIB_LDFLAGS_$(PROFILE))
 
-.PHONY: help prepare prepare-reference build raw-build diff clean game-asm game-asm-prepare game-integrated game-integrated-refresh game-integrated-prepare game-integrated-raw libultra libultrare profile-libs game-libs
+.PHONY: all check setup libs split expected progress help prepare prepare-reference build raw-build clean game-asm game-asm-prepare game-integrated game-integrated-refresh game-integrated-prepare game-integrated-raw libultra libultrare profile-libs game-libs
+
+all: check
 
 help:
-	@printf '%s\n' 'Use ./conker help for the supported contributor commands.'
+	@printf '%s\n' \
+		'tools/dk make setup BASEROM=<rom>  validate the US ROM, build the SDK libraries, split, then check' \
+		'tools/dk make [-j4] / make check    rebuild game code and ROM; prints both gate OK lines' \
+		'tools/dk make split                 regenerate splat output, references and GLOBAL_ASM bodies' \
+		'tools/dk make libs                  build libultra 2.0G (+ _d audio), libultrare and the RSP archive' \
+		'tools/dk make expected              check, then snapshot every C object under expected/' \
+		'tools/dk make progress              check, then report build-derived progress' \
+		'tools/dk make build                 main + debugger ROM only (build/us/original-assets/conker.us.z64)' \
+		'tools/dk make game-integrated       RZIP game code only (build/game-integrated/us/...integrated.bin)' \
+		'tools/dk make clean                 remove build, asm, assets and reference output'
+
+# One-time: install the ROM, build the SDK archives, split, then verify the gates.
+# Each step is a sub-make: this make's file lists predate the extracted files.
+setup:
+	@test -n "$(BASEROM)" || { echo 'usage: make setup BASEROM=<rom>'; exit 1; }
+	mkdir -p .conker/debugger-assets
+	python3 scripts/setup_rom.py "$(BASEROM)"
+	$(MAKE) --no-print-directory libs
+	$(MAKE) --no-print-directory split
+	+$(MAKE) --no-print-directory check
+
+libs:
+	$(MAKE) --no-print-directory profile-libs PROFILE=us
+	$(MAKE) --no-print-directory game-libs
+	$(MAKE) --no-print-directory rsp
+
+split:
+	mkdir -p assets/inc
+	$(MAKE) --no-print-directory prepare PROFILE=us REFRESH=1
+	$(MAKE) --no-print-directory prepare-reference PROFILE=us
+	$(MAKE) --no-print-directory game-asm GAME_REFERENCE_PROFILE=us
+	rm -f $(GAME_INTEGRATED_PREPARED)
+	$(MAKE) --no-print-directory game-integrated-prepare GAME_PROFILE=us PRUNE_NONMATCHING=1
+	python3 scripts/prepare_nonmatching_asm.py --profile us --prune-stale
+
+# The two byte gates: RZIP game code, then the ROM (main + debugger + original game blob).
+check:
+	+$(MAKE) --no-print-directory game-integrated GAME_PROFILE=us
+	+$(MAKE) --no-print-directory build PROFILE=us
+
+# Baseline objects for tools/objdiff.sh and tools/fdiff.sh: every C object of a verified build.
+expected: check
+	rm -rf expected
+	@mkdir -p build
+	$(call WRITE_WORDS,build/expected-objects.txt,$(C_OBJS) $(GAME_INTEGRATED_C_OBJS))
+	@while read -r object; do \
+		mkdir -p "expected/$$(dirname "$$object")" && cp "$$object" "expected/$$object" || exit 1; \
+	done < build/expected-objects.txt
+	@printf 'expected/: %s objects\n' "$$(wc -l < build/expected-objects.txt)"
+
+progress: check
+	python3 tools/progress.py
 
 prepare:
 	@test "$(PROFILE)" = us -o "$(PROFILE)" = eu
@@ -385,7 +440,7 @@ $(BOOTSTRAP_SYMBOLS): $(ASM_SRCS) $(C_SRCS) scripts/create_bootstrap_symbols.py
 .PHONY: main-private-data-refresh
 main-private-data-refresh:
 
-build/us/main-private-data.ld: config/main/private-data.json scripts/main_private_data.py progress/source_units.json main-private-data-refresh
+build/us/main-private-data.ld: config/main/private-data.json scripts/main_private_data.py main-private-data-refresh
 	python3 scripts/main_private_data.py linker --output $@ $(MAIN_PRIVATE_DATA_SOURCES)
 
 $(ROM_BUILD_DIR)/conker.$(PROFILE).elf: $(ROM_BUILD_DIR)/conker.$(PROFILE).ld $(BOOTSTRAP_SYMBOLS) $(ASM_OBJS) $(C_OBJS) $(ASSET_OBJS) $(PROFILE_LIB_DEPS) $(PROFILE_RODATA_SCRIPT) $(PROFILE_MAIN_RODATA_SCRIPT) $(PROFILE_MAIN_VI_BSS_SCRIPT) $(PROFILE_MAIN_PRIVATE_DATA_SCRIPT) scripts/link_groups.py
@@ -394,7 +449,7 @@ $(ROM_BUILD_DIR)/conker.$(PROFILE).elf: $(ROM_BUILD_DIR)/conker.$(PROFILE).ld $(
 		--output $(ROM_BUILD_DIR)/conker.$(PROFILE).grouped.ld --group-dir $(ROM_BUILD_DIR)/link-groups \
 		--inputs $(ROM_BUILD_DIR)/link-inputs.txt --responses $(ROM_BUILD_DIR)/link-inputs.rsp --linker "$(LD)"
 	$(LD) $(subst -T $(ROM_BUILD_DIR)/conker.$(PROFILE).ld,-T $(ROM_BUILD_DIR)/conker.$(PROFILE).grouped.ld,$(LDFLAGS)) \
-		-T $(BOOTSTRAP_SYMBOLS) -o $@ @$(ROM_BUILD_DIR)/link-inputs.rsp $(PROFILE_LIB_INPUTS)
+		-T $(BOOTSTRAP_SYMBOLS) -Map $(ROM_BUILD_DIR)/conker.$(PROFILE).map -o $@ @$(ROM_BUILD_DIR)/link-inputs.rsp $(PROFILE_LIB_INPUTS)
 
 $(NORMALIZED_ASM_DIR)/%.s: asm/%.s scripts/normalize_asm.py
 	python3 scripts/normalize_asm.py $< $@
@@ -402,13 +457,6 @@ $(NORMALIZED_ASM_DIR)/%.s: asm/%.s scripts/normalize_asm.py
 $(BUILD_DIR)/asm/%.o: $(NORMALIZED_ASM_DIR)/%.s
 	@mkdir -p "$(@D)"
 	$(AS) $(ASFLAGS) -o $@ $<
-
-# Report candidates use the same assembler settings as the runtime rule.
-.PHONY: assemble-maintained
-assemble-maintained:
-	@test -n "$(MAINTAINED_SOURCE)" && test -n "$(MAINTAINED_OBJECT)"
-	@mkdir -p "$(dir $(MAINTAINED_OBJECT))"
-	$(AS) $(ASFLAGS) -o "$(MAINTAINED_OBJECT)" "$(MAINTAINED_SOURCE)"
 
 ifeq ($(PROFILE),us)
 # Canonical placement stays fixed; generated disassembly is only a reference.
@@ -761,10 +809,6 @@ clean:
 	python3 "$(dir $(firstword $(MAKEFILE_LIST)))scripts/debugger_asset_inputs.py"
 	rm -rf build asm assets reference .splache undefined_funcs_auto.txt undefined_syms_auto.txt
 
-diff:
-	@test -n "$(SYMBOL)"
-	python3 scripts/diff.py "$(PROFILE)" "$(SYMBOL)"
-
 libultra:
 	@test -f "$(ULTRALIB_DIR)/Makefile" || { printf '%s\n' 'lib/ultralib is missing; run git submodule update --init --recursive' >&2; exit 1; }
 	@if test -d "$(ULTRALIB_BUILD_DIR)" && test ! -f "$(ULTRALIB_MODERN_LD_STAMP)"; then \
@@ -919,7 +963,7 @@ $(GAME_INTEGRATED_BOOTSTRAP_SYMBOLS): $(GAME_INTEGRATED_ASM_SRCS) $(GAME_INTEGRA
 	python3 scripts/create_bootstrap_symbols.py --output $@ asm/game_integrated/$(GAME_PROFILE) $(GAME_INTEGRATED_C_SRCS)
 
 $(GAME_INTEGRATED_BUILD_DIR)/conker.game.us.integrated.elf: $(GAME_INTEGRATED_BUILD_DIR)/conker.game.us.integrated.ld $(GAME_INTEGRATED_BOOTSTRAP_SYMBOLS) $(GAME_INTEGRATED_ASM_OBJS) $(GAME_INTEGRATED_C_OBJS) $(GAME_LIB) $(GAME_RARE_LIB) $(GAME_LIB_SYMBOLS) $(GAME_RODATA_SCRIPT)
-	$(LD) -m elf32btsmip -T $(GAME_LIB_SYMBOLS) -T $(GAME_RODATA_SCRIPT) -T $(GAME_INTEGRATED_BUILD_DIR)/conker.game.us.integrated.ld -T $(GAME_INTEGRATED_BOOTSTRAP_SYMBOLS) -o $@ $(GAME_INTEGRATED_ASM_OBJS) $(GAME_INTEGRATED_C_OBJS) --whole-archive $(GAME_LIB) $(GAME_RARE_LIB) --no-whole-archive
+	$(LD) -m elf32btsmip -T $(GAME_LIB_SYMBOLS) -T $(GAME_RODATA_SCRIPT) -T $(GAME_INTEGRATED_BUILD_DIR)/conker.game.us.integrated.ld -T $(GAME_INTEGRATED_BOOTSTRAP_SYMBOLS) -Map $(GAME_INTEGRATED_BUILD_DIR)/conker.game.us.integrated.map -o $@ $(GAME_INTEGRATED_ASM_OBJS) $(GAME_INTEGRATED_C_OBJS) --whole-archive $(GAME_LIB) $(GAME_RARE_LIB) --no-whole-archive
 
 $(GAME_INTEGRATED_BUILD_DIR)/src/%.o: src/%.c
 	@mkdir -p "$(@D)"

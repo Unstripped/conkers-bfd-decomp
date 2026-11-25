@@ -1,30 +1,33 @@
 #!/usr/bin/env python3
-"""Materialize per-function assembly used by reviewed mixed source units."""
+"""Materialize the GLOBAL_ASM bodies named by every linked C source unit.
+
+Each `#pragma GLOBAL_ASM("<path>")` in a source mapped into the game overlay or
+the main/debugger profile segments gets `<path>` written from the independently
+generated all-asm reference split (path stem = function symbol).
+"""
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import re
+import subprocess
 from pathlib import Path
 
-import project_state
+import list_integrated_sources
+import source_map
 
 
 ROOT = Path(__file__).resolve().parent.parent
 FUNCTION_LABEL = re.compile(r"^glabel\s+([A-Za-z_][A-Za-z0-9_]*)\s*$")
+PRAGMA = re.compile(r'^[ \t]*#pragma[ \t]+GLOBAL_ASM\("([^"]+)"\)', re.MULTILINE)
 
 
 def reference_function_blocks(profile: str, overlay: str) -> dict[str, str]:
-    root = project_state.assembly_root(profile, overlay)
+    root = source_map.assembly_root(profile, overlay)
     if not root.is_dir():
-        preparation = (
-            f"./conker _prepare-reference --profile {profile}"
-            if overlay != "game"
-            else f"./conker game-asm --profile {profile}"
-        )
-        raise project_state.ProjectStateError(
-            f"missing {root.relative_to(ROOT)}; run {preparation} first"
+        preparation = "make prepare-reference" if overlay != "game" else "make game-asm"
+        raise source_map.SourceMapError(
+            f"missing {root.relative_to(ROOT)}; run tools/dk {preparation} (or tools/dk make split) first"
         )
     blocks: dict[str, str] = {}
     for path in sorted(root.rglob("*.s")):
@@ -51,62 +54,60 @@ def write_if_changed(path: Path, content: str) -> bool:
     return True
 
 
+def linked_sources(profile: str) -> list[tuple[str, str]]:
+    """(source, overlay) for every C unit linked into the game, main or debugger image."""
+
+    sources = [(source, "game")
+               for source in list_integrated_sources.mapped_sources(profile, overlay="game")]
+    for segment in ("main", "debugger"):
+        sources += [(source, segment)
+                    for source in list_integrated_sources.mapped_sources(profile, profile_segment=segment)]
+    return sources
+
+
+def source_text(source: str, revision: str | None) -> str | None:
+    if revision is None:
+        path = ROOT / source
+        return path.read_text(encoding="utf-8") if path.is_file() else None
+    result = subprocess.run(["git", "show", f"{revision}:{source}"], cwd=ROOT,
+                            capture_output=True, text=True)
+    return result.stdout if result.returncode == 0 else None
+
+
 def materialize(
     profile: str,
     source_filter: str | None = None,
     *,
     prune_stale: bool = False,
+    revision: str | None = None,
+    missing_only: bool = False,
 ) -> list[Path]:
-    functions = project_state.validate_functions(project_state.load_json(project_state.FUNCTIONS_FILE))
-    units = project_state.validate_source_units(
-        project_state.load_json(project_state.SOURCE_UNITS_FILE),
-        functions,
-    )
-    by_identifier = {entry["symbol"]: entry for entry in functions}
     blocks_by_overlay: dict[str, dict[str, str]] = {}
     written: list[Path] = []
-    for unit in units:
-        source = unit["source"]
-        members = [by_identifier[identifier] for identifier in unit["functions"]]
+    for source, overlay in linked_sources(profile):
         if source_filter is not None and source != source_filter:
             continue
-        overlays = {member.get("overlay", "main") for member in members}
-        if len(overlays) != 1:
-            raise project_state.ProjectStateError(
-                f"source unit mixes executable overlays: {source}"
-            )
-        overlay = overlays.pop()
-        source_path = ROOT / source
-        if not source_path.is_file():
+        text = source_text(source, revision)
+        if text is None:
             continue
         expected: set[Path] = set()
-        for member in members:
-            region = member["regions"].get(profile)
-            if region is None or region["state"] == "matched":
+        for relative in PRAGMA.findall(text):
+            output = ROOT / relative
+            expected.add(output)
+            if missing_only and output.is_file():
                 continue
-            regional_symbol = region["symbol"]
-            output = ROOT / project_state.nonmatching_asm_path(source, member["symbol"])
-            if region["state"] == "original_asm" and output.is_file():
-                expected.add(output)
-                if hashlib.sha256(output.read_bytes()).hexdigest() != region["evidence"]["assembly_sha256"]:
-                    raise project_state.ProjectStateError(
-                        f"{member['symbol']}: retained original assembly changed; "
-                        "use ./conker verify-original-asm <id> --refresh for independent re-verification")
-                # New disassembly spelling is not permission to replace a
-                # separately verified retained assembly artifact.
-                continue
+            symbol = Path(relative).stem
             if overlay not in blocks_by_overlay:
                 blocks_by_overlay[overlay] = reference_function_blocks(profile, overlay)
-            body = blocks_by_overlay[overlay].get(regional_symbol)
+            body = blocks_by_overlay[overlay].get(symbol)
             if body is None:
-                raise project_state.ProjectStateError(
-                    f"missing {regional_symbol} in generated {profile} {overlay} reference"
+                raise source_map.SourceMapError(
+                    f"missing {symbol} in generated {profile} {overlay} reference"
                 )
-            write_if_changed(output, body)
-            expected.add(output)
-            written.append(output)
-        output_directory = ROOT / project_state.nonmatching_asm_directory(source)
-        if prune_stale and output_directory.is_dir():
+            if write_if_changed(output, body):
+                written.append(output)
+        output_directory = ROOT / source_map.nonmatching_asm_directory(source)
+        if prune_stale and not missing_only and output_directory.is_dir():
             for stale in output_directory.glob("*.s"):
                 if stale not in expected:
                     stale.unlink()
@@ -115,42 +116,24 @@ def materialize(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=project_state.TARGET_REGIONS, required=True)
-    selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--source")
-    selection.add_argument("--identifier")
+    parser.add_argument("--profile", choices=source_map.TARGET_REGIONS, required=True)
+    parser.add_argument("--source", help="only this linked source unit")
     parser.add_argument(
         "--prune-stale",
         action="store_true",
-        help="remove obsolete generated functions after a clean object-cache refresh",
+        help="remove generated functions no pragma of their source names any more",
     )
+    parser.add_argument("--from-rev", metavar="REV",
+                        help="read each source's pragmas from git revision REV instead of the tree")
+    parser.add_argument("--missing-only", action="store_true",
+                        help="write only absent bodies; never rewrite or prune")
     arguments = parser.parse_args()
-    source_filter = arguments.source
-    if arguments.identifier is not None:
-        functions = project_state.validate_functions(
-            project_state.load_json(project_state.FUNCTIONS_FILE)
-        )
-        entry = next(
-            (
-                function
-                for function in functions
-                if function["symbol"] == arguments.identifier
-            ),
-            None,
-        )
-        if entry is None:
-            raise project_state.ProjectStateError(
-                f"unknown work-item ID: {arguments.identifier}"
-            )
-        source_filter = entry.get("source")
-        if not isinstance(source_filter, str) or not source_filter:
-            raise project_state.ProjectStateError(
-                f"{arguments.identifier} has no assigned source"
-            )
     written = materialize(
         arguments.profile,
-        source_filter,
+        arguments.source,
         prune_stale=arguments.prune_stale,
+        revision=arguments.from_rev,
+        missing_only=arguments.missing_only,
     )
     print(f"Prepared {len(written)} nonmatching assembly function(s) for {arguments.profile}.")
     return 0
@@ -159,6 +142,6 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except project_state.ProjectStateError as error:
+    except source_map.SourceMapError as error:
         print(f"error: {error}")
         raise SystemExit(1)

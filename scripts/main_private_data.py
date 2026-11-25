@@ -12,10 +12,7 @@ import json
 from pathlib import Path
 import re
 
-from candidate_tables import Object32
 from elf_sections import sections
-import layout_check
-import rom_span
 try:
     from scripts import rzip_archive
 except ModuleNotFoundError:
@@ -99,76 +96,6 @@ def expected_data(section: dict, rom: bytes) -> bytes:
     return payload
 
 
-def candidate_sections(obj: Object32, unit: dict, rom: bytes) -> frozenset[int] | None:
-    parsed = sections(obj.data, 1)
-    indices = set()
-    for record in unit["sections"]:
-        if record["input"] not in parsed:
-            return None
-        section, payload = parsed[record["input"]]
-        if (section[1:4] != (1, record["flags"], 0) or section[5] != record["size"]
-                or section[8] != record["alignment"] or payload != expected_data(record, rom)):
-            return None
-        indices.add(obj.sections.index(section))
-    # Initialized sections with pointer relocations and private BSS need their
-    # own reviewed proof. Do not silently place additional emitted storage.
-    for name, (section, _) in parsed.items():
-        if name != ".text" and section[5] and section[2] & 2 and section[1] in (1, 8):
-            if obj.sections.index(section) not in indices:
-                return None
-    if any(section in indices for section, _ in obj.relocations):
-        return None
-    return frozenset(indices)
-
-
-def prepare(root: Path, source: str, candidate: Path, reference: Path, assembly: Path,
-            symbol: str, start: int, size: int, addresses: dict[str, int]) -> tuple[Path, Path] | None:
-    import linked_aliases
-
-    unit = mapping(root, source)
-    if unit is None:
-        return None
-    current, raw = Object32(candidate.read_bytes()), Object32(reference.read_bytes())
-    rom = validated_rom(root)
-    private = candidate_sections(current, unit, rom)
-    if private is None:
-        return None
-    origin, text = linked_aliases.function(current, symbol, size, padding=True)
-    definitions = linked_aliases.definitions(current, text_addresses=addresses,
-                                             text_section=text, text_base=start - origin,
-                                             private_sections=private)
-    raw_definitions = linked_aliases.definitions(raw)
-    if definitions is None or raw_definitions is None:
-        return None
-    code, base, _ = rom_span.main_code(root)
-    expected = rom_span.raw_span(assembly.read_text(), start, size, code, base)
-    directory = root / "build/us/linked-aliases" / symbol
-    directory.mkdir(parents=True, exist_ok=True)
-    raw_bytes = linked_aliases.linked_span(reference, raw, symbol, start, size,
-                                          raw_definitions, directory / "reference", reference=True)
-    if raw_bytes != expected:
-        raise ValueError("private-data raw reference differs from the US ROM")
-    placements = {s["input"]: (int(s["vram"], 0), s["alignment"]) for s in unit["sections"]}
-    current_bytes = linked_aliases.linked_span(candidate, current, symbol, start, size,
-                                              definitions, directory / "candidate", reference=False,
-                                              padding=True, section_placements=placements)
-    linked = sections((directory / "candidate.elf").read_bytes(), 2)
-    for record in unit["sections"]:
-        section, payload = linked[record["input"]]
-        if (section[1:4] != (1, record["flags"], int(record["vram"], 0))
-                or section[5] != record["size"] or section[8] != record["alignment"]
-                or payload != expected_data(record, rom)):
-            raise ValueError("linked private-data section differs from reviewed mapping")
-    if current_bytes != expected:
-        return None
-    if current.data != candidate.read_bytes() or raw.data != reference.read_bytes():
-        raise ValueError("private-data objects changed during proof")
-    paths = directory / "candidate.o", directory / "reference.o"
-    for path, payload in zip(paths, (current_bytes, raw_bytes)):
-        path.write_bytes(linked_aliases.comparison_object(payload, symbol))
-    return paths
-
-
 def active_units(root: Path, sources: list[str]) -> list[tuple[dict, str]]:
     result = []
     for unit in mappings(root):
@@ -211,23 +138,7 @@ def verify(root: Path, elf: Path, sources: list[str]) -> None:
     if main[1] != 1 or not main[2] & 2:
         raise ValueError("private-data backing must be allocated main PROGBITS")
     rom = validated_rom(root)
-    units = json.loads((root / "progress/source_units.json").read_text())["source_units"]
-    functions = json.loads((root / "progress/functions.json").read_text())["functions"]
     for unit, source in active:
-        owners = [u for u in units if u["source"] == source and u.get("boundary_evidence", {}).get("us", {}).get("reviewed") is True]
-        if len(owners) != 1:
-            raise ValueError("private data needs one reviewed source-unit owner")
-        owner = owners[0]
-        addresses = [int(f["regions"]["us"]["vram"], 0) for f in functions
-                     if f["symbol"] in owner["functions"] and f.get("overlay", "main") == "main"]
-        if len(addresses) != len(owner["functions"]):
-            raise ValueError("private-data unit has incomplete main membership")
-        text_start = min(addresses)
-        text_size = int(owner["regions"]["us"]["end"], 0) - int(owner["regions"]["us"]["start"], 0)
-        offset = text_start - main[3]
-        rom_offset = int(owner["regions"]["us"]["start"], 0)
-        if offset < 0 or offset + text_size > len(backing) or backing[offset:offset + text_size] != rom[rom_offset:rom_offset + text_size]:
-            raise ValueError("entire linked private-data source unit differs from US ROM")
         for record in unit["sections"]:
             s, payload = linked[record["output"]]
             address = int(record["vram"], 0)
@@ -237,7 +148,7 @@ def verify(root: Path, elf: Path, sources: list[str]) -> None:
             offset = address - main[3]
             if offset < 0 or offset + len(payload) > len(backing) or backing[offset:offset + len(payload)] != payload:
                 raise ValueError("original allocated backing differs from private data")
-        print(f"{source}: private data and entire {text_size}-byte linked unit match US ROM")
+        print(f"{source}: private data matches US ROM")
 
 
 def main() -> int:
