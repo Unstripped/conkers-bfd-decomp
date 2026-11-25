@@ -1,9 +1,4 @@
 {
-  "container_image": {
-    "digest": "sha256:67de4f788e404fbe1794725192801956abdae4cecf1db43c01988df058f9b429",
-    "repository": "ghcr.io/devoldschool/conkers-bfd-decomp-toolchain",
-    "inputs_sha256": "e68c58fdcca558b7d8648cc44dbe62491c88aa815a9ca85c5afea349fb26be6f"
-  },
   "ido_static_recomp": {
     "version": "v1.2",
     "assets": {
@@ -71,6 +66,14 @@
     "decomp-permuter": {
       "repository": "https://github.com/simonlindholm/decomp-permuter.git",
       "revision": "8556c81d80d1c1af98a858c8f4dc951357f29139"
+    },
+    "ido-trace": {
+      "base": "ido_static_recomp v1.2",
+      "patch": "tools/ido/ecvt_fcvt.patch"
+    },
+    "udis": {
+      "repository": "https://github.com/Synray/ido-ucode-utils",
+      "revision": "1fa98311e78061e6a8a2733a6ccb536b78f1ef1b"
     }
   },
   "objdiff_cli": {

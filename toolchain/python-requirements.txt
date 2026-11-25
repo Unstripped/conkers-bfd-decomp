@@ -6,3 +6,5 @@ soundfile==0.14.0
 cffi==2.1.1
 pycparser==3.0
 typing-extensions==4.16.0
+python-Levenshtein
+libclang==18.1.1

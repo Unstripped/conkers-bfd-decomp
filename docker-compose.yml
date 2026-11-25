@@ -1,0 +1,12 @@
+services:
+  decomp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: conker-decomp:latest
+    volumes:
+      - .:/conker
+    working_dir: /conker
+    stdin_open: true
+    tty: true
+    command: make

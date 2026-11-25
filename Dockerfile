@@ -1,8 +1,6 @@
 # syntax=docker/dockerfile:1
 FROM ubuntu:24.04
 
-LABEL org.devoldschool.conker.diff-watch="1"
-
 ARG DEBIAN_FRONTEND=noninteractive
 ARG ASM_DIFFER_REV=c80ea4e3d16ecc8f4c21923633f3f9b1fb534c53
 ARG ASM_PROCESSOR_REV=f3b2f85a5bc7e8ae2030ea5a83ea8aa0bcbede03
@@ -26,6 +24,9 @@ RUN apt-get update \
         binutils-dev \
         binutils-mips-linux-gnu \
         build-essential \
+        cmake \
+        cpp-mips-linux-gnu \
+        g++ \
         ca-certificates \
         curl \
         file \
@@ -118,5 +119,80 @@ RUN git clone https://github.com/mupen64plus/mupen64plus-core.git /tmp/mupen64pl
 
 COPY --chmod=0755 toolchain/mupen64plus-debug.sh /usr/local/bin/conker-mupen64plus
 
-WORKDIR /workspace
+# RSP microcode assembler (scripts/build_rsp.py). v0.11.0 relied on a transitive
+# <limits> include removed in recent libstdc++; supply the standard header
+# explicitly without modifying assembler code.
+ARG ARMIPS_REV=156f78f6bccfc07498578ac491ce7fe2a1e807a6
+RUN git clone https://github.com/Kingcom/armips.git /opt/armips-src \
+    && git -C /opt/armips-src checkout --detach "$ARMIPS_REV" \
+    && git -C /opt/armips-src submodule update --init --recursive \
+    && cmake -S /opt/armips-src -B /opt/armips-build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CXX_FLAGS=-include limits" \
+    && cmake --build /opt/armips-build --parallel 4 \
+    && mkdir -p /opt/armips \
+    && cp /opt/armips-build/armips /opt/armips/armips \
+    && cp /opt/armips-src/LICENSE.txt /opt/armips/LICENSE.txt \
+    && printf '%s\n' "$ARMIPS_REV" > /opt/armips/revision \
+    && rm -rf /opt/armips-src /opt/armips-build
+
+# Optional software graphics tracing executes the ROM's RSP microcode and RDP
+# commands. Xvfb provides only the presentation surface; Angrylion rasterizes
+# on the CPU. Keep these independently pinned and out of the default trace mode.
+ARG MUPEN64PLUS_RSP_CXD4_REV=00906a92641c540a64e4e7505012157315314810
+ARG ANGRYLION_RDP_PLUS_REV=9c8b9ed3e7d7f00dff8bc872ccdd3fba1a3673fc
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends \
+        freeglut3-dev libgl1-mesa-dri libglx-mesa0 xvfb xauth \
+    && rm -rf /var/lib/apt/lists/* \
+    && git clone https://github.com/mupen64plus/mupen64plus-rsp-cxd4.git /tmp/mupen64plus-rsp-cxd4 \
+    && git -C /tmp/mupen64plus-rsp-cxd4 checkout --detach "$MUPEN64PLUS_RSP_CXD4_REV" \
+    && make --directory /tmp/mupen64plus-rsp-cxd4/projects/unix --jobs "$(nproc)" \
+        PREFIX=/opt/mupen64plus APIDIR=/opt/mupen64plus/include/mupen64plus all \
+    && make --directory /tmp/mupen64plus-rsp-cxd4/projects/unix \
+        PREFIX=/opt/mupen64plus APIDIR=/opt/mupen64plus/include/mupen64plus \
+        PLUGINDIR=/opt/mupen64plus/lib/mupen64plus install \
+    && plugins=/opt/mupen64plus/lib/mupen64plus \
+    && { test -e "$plugins/mupen64plus-rsp-cxd4-sse2.so" \
+        || ln -s mupen64plus-rsp-cxd4.so "$plugins/mupen64plus-rsp-cxd4-sse2.so"; } \
+    && git clone https://github.com/ata4/angrylion-rdp-plus.git /tmp/angrylion-rdp-plus \
+    && git -C /tmp/angrylion-rdp-plus checkout --detach "$ANGRYLION_RDP_PLUS_REV" \
+    && cmake -S /tmp/angrylion-rdp-plus -B /tmp/angrylion-rdp-plus/build \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/mupen64plus \
+        -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_PROJECT64=OFF \
+    && cmake --build /tmp/angrylion-rdp-plus/build --parallel "$(nproc)" \
+    && cmake --install /tmp/angrylion-rdp-plus/build \
+    && rm -rf /tmp/mupen64plus-rsp-cxd4 /tmp/angrylion-rdp-plus
+
+# IDO 5.3 trace compiler for tools/uopt_trace.sh: uopt rebuilt from ido-static-recomp v1.2 with
+# tools/ido/ecvt_fcvt.patch (upstream stubs ecvt/fcvt with assert(0), which aborts -Wo,-zdbug traces).
+# Installed as /opt/ido5.3-trace; the production compiler /opt/ido stays the release binaries.
+COPY tools/ido/ecvt_fcvt.patch /tmp/ecvt_fcvt.patch
+RUN <<'EOF'
+set -e
+git clone --depth 1 --branch v1.2 https://github.com/decompals/ido-static-recomp /tmp/ido-recomp
+cd /tmp/ido-recomp
+patch -p1 < /tmp/ecvt_fcvt.patch
+make VERSION=5.3 RELEASE=1 IDO_TC=uopt setup
+make -j$(nproc) VERSION=5.3 RELEASE=1 IDO_TC=uopt build/5.3/out/uopt
+cp -r /opt/ido /opt/ido5.3-trace
+cp build/5.3/out/uopt /opt/ido5.3-trace/uopt
+rm -rf /tmp/ido-recomp /tmp/ecvt_fcvt.patch
+EOF
+
+# udis (Synray/ido-ucode-utils): disassembles cfe/uopt ucode, the t.B/t.O files `tools/as1probe.py keep`
+# keeps (`as1probe.py ucode`), pinned to commit 1fa98311e78061e6a8a2733a6ccb536b78f1ef1b.
+RUN git clone https://github.com/Synray/ido-ucode-utils /tmp/ido-ucode-utils \
+    && cd /tmp/ido-ucode-utils \
+    && git checkout 1fa98311e78061e6a8a2733a6ccb536b78f1ef1b \
+    && make OPTIMIZATION=-O2 \
+    && cp build/udis /usr/local/bin/udis \
+    && rm -rf /tmp/ido-ucode-utils
+
+# Tool paths the DK64-derived tools/ scripts expect.
+RUN ln -s /opt/ido /opt/ido5.3 \
+    && ln -s /opt/tools/asm-processor /opt/asm-processor \
+    && ln -s /opt/tools/asm-differ /opt/asm-differ \
+    && ln -s /opt/tools/mips_to_c /opt/m2c \
+    && ln -s /opt/tools/decomp-permuter /opt/decomp-permuter
+
+WORKDIR /conker
 CMD ["/bin/bash"]
