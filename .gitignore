@@ -86,3 +86,11 @@ baserom.*
 .idea/
 .DS_Store
 __pycache__/
+
+# DK64-derived agent pipeline state
+/.dkd/
+/.scratch/
+/build_nonmatching/
+/compile_commands.json
+/.cache/
+/.hypothesis/
