@@ -23,17 +23,9 @@ SHA-256 of the entire original ROM payload, including compiler padding.
 Current main mappings require `vram = 0x80000000 + rom_offset`. Duplicate aliases,
 outputs, inputs, overlapping ranges and missing evidence fail closed.
 
-Focused proof consumes actual candidate sections at the reviewed addresses,
-leaves their defined symbols for natural linker resolution, and independently
-links the raw reference. Both full registered text spans must equal original
-ROM bytes. Comparison-only MIPS ABI metadata is excluded from the linked proof
-image to prevent orphan metadata from overlapping reviewed small data; neither text nor
-initialized storage is discarded. Candidate and reference objects remain
-unchanged. Unmapped emitted storage is rejected, and same-unit text/layout checks remain in force.
-
 Build generation chooses only the exact active source object. INFO sections
 carry no second runtime allocation; existing allocated main bytes remain the
-ROM backing. Verification checks ownership, mapping metadata, original payload,
-allocated backing and every linked text byte of the entire reviewed unit.
-The `tools/dk make -j4` gate remains required, including the whole-US-ROM
-comparison. A manifest entry does not itself mark a match.
+ROM backing. Verification checks mapping metadata, original payload and
+allocated backing; the linked unit's text bytes are proven by the whole-ROM
+comparison, so the `tools/dk make -j4` gate remains required.
+A manifest entry does not itself mark a match.
