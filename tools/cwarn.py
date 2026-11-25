@@ -20,7 +20,8 @@
                                                   "shadow": include dirs ahead of `-I include`} with
                                                   the build's own command for SRC (as tools/fdiff.sh,
                                                   matching side, no -DNON_MATCHING); prints
-                                                  [{"rc", "out"}] as JSON
+                                                  [{"rc", "out"}] as JSON; a job with "tree"
+                                                  compiles in a REV tree (see collect below)
 
 One printed `cfe: Warning N: <path>, line L: <msg>` line is one warning (no dedupe). `cfe: Error`
 fails the compile (never reported as 0 warnings; `CompileError` names the file, the rev and the first
@@ -29,20 +30,23 @@ keyed by the Makefile, every include/ and lib/ultralib/include/ file, the flags 
 compiled text and, for an in-place compile, the *.h files beside it (a copy compiled in place with
 another file's flags: also the headers it shadows); all cache misses of one call compile in one
 `tools/dk` request (inheriting CONKER_LEASE). `collect(..., rev=REV)` compiles texts against REV's
-include/ and REV's *.h beside each path instead (exported into the call's stage dir with
-`git archive`, asm/, reference/ and assets/ linked to the checkout's; keyed by REV's include/ tree
+include/ and REV's *.h beside each path instead (REV's include/ exported into the call's stage dir
+with `git archive`; asm/, reference/, assets/ and lib/ are linked to the checkout's by the container
+side for the compile and unlinked after it, since a Windows host cannot create links; keyed by REV's include/ tree
 id). Warnings printed for the compiled input are reported
 under the given path; other paths (headers, shadowed ones under their source path) are kept as printed.
 """
 import argparse
 import glob
 import hashlib
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -99,11 +103,19 @@ def compile_one(job, tmpdir, n):
 
 
 def compile_jobs(jobs):
+    """Compile JOBS (container). A job with "tree" compiles in a REV tree that export_tree filled
+    with REV's include/: its links to the checkout's generated and submodule dirs are made here,
+    where the compile runs (a Windows host cannot create them), and removed before returning."""
+    trees = sorted({job["tree"] for job in jobs if job.get("tree")})
     tmpdir = tempfile.mkdtemp(prefix="cwarn")
     try:
+        for tree in trees:
+            link_tree(os.path.join(ROOT, tree))
         with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
             return list(pool.map(lambda x: compile_one(x[1], tmpdir, x[0]), enumerate(jobs)))
     finally:
+        for tree in trees:
+            unlink_tree(os.path.join(ROOT, tree))
         shutil.rmtree(tmpdir, ignore_errors=True)
 
 
@@ -183,25 +195,35 @@ def rev_side_headers(rev, path):
     return out
 
 
+TREE_LINKS = ("asm", "reference", "assets", "lib")
+
+
 def export_tree(rev, tree):
-    """REV's include/ under TREE, plus TREE/asm, TREE/reference and TREE/assets linking to the
-    checkout's (generated, not in git)."""
+    """REV's include/ under TREE (Python tarfile: a Windows host's `tar` may be bsdtar)."""
     os.makedirs(tree, exist_ok=True)
-    arc = subprocess.Popen(["git", "archive", rev, "include"], cwd=ROOT, stdout=subprocess.PIPE,
-                           stderr=subprocess.PIPE)
-    tar = subprocess.run(["tar", "-x", "-C", tree], stdin=arc.stdout, capture_output=True, text=True)
-    arc.stdout.close()
-    err = arc.stderr.read().decode("utf-8", "replace")
-    if arc.wait() or tar.returncode:
-        raise CompileError(None, f"git archive {rev} include failed: {err}{tar.stderr}", rev)
-    for generated in ("asm", "reference", "assets"):
-        try:
-            os.symlink(os.path.relpath(os.path.join(ROOT, generated), tree),
-                       os.path.join(tree, generated), target_is_directory=True)
-        except OSError as ex:  # Windows without symlink privileges
-            raise CompileError(None, f"cannot link {generated}/ into {tree}: {ex}", rev) from None
+    arc = subprocess.run(["git", "archive", rev, "include"], cwd=ROOT, capture_output=True)
+    if arc.returncode:
+        raise CompileError(None, f"git archive {rev} include failed: "
+                           f"{arc.stderr.decode('utf-8', 'replace')}", rev)
+    with tarfile.open(fileobj=io.BytesIO(arc.stdout)) as archive:
+        archive.extractall(tree, filter="data")
 
 
+def link_tree(tree):
+    """TREE/asm, reference, assets and lib linking to the checkout's (generated or submodule
+    content, not in `git archive include`)."""
+    for linked in TREE_LINKS:
+        path = os.path.join(tree, linked)
+        if not os.path.islink(path):
+            os.symlink(os.path.relpath(os.path.join(ROOT, linked), tree), path, target_is_directory=True)
+
+
+def unlink_tree(tree):
+    """Drop link_tree's links where they were made: the host removing the stage directory must
+    never meet (and follow) a link into the checkout."""
+    for linked in TREE_LINKS:
+        if os.path.islink(os.path.join(tree, linked)):
+            os.unlink(os.path.join(tree, linked))
 
 
 def write_atomic(path, text):
@@ -271,7 +293,7 @@ def collect(items, rev=None, shadow=()):
             for name, blob in side.items():
                 open(os.path.join(d, name), "wb").write(git("cat-file", "blob", blob))
             if rev:
-                job.update(input=posix(os.path.join(key, os.path.basename(p))), cwd=rel(tree))
+                job.update(input=posix(os.path.join(key, os.path.basename(p))), cwd=rel(tree), tree=rel(tree))
             else:
                 job["input"] = rel(os.path.join(d, os.path.basename(p)))
         todo[key] = (p, job)
