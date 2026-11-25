@@ -111,7 +111,14 @@ git -C "$gate" clean -fdq -- src include drafts || exit 1
 stage_copy tools/cwarn.py "$gate/tools/cwarn.py" || exit 1
 glog=$gate/.scratch/gate.log
 mkdir -p "$gate/.scratch"
-stamp() { (cd "$gate" && cat config/profiles/us.yaml config/game/us.yaml config/symbols/*.txt config/relocs/*.txt data_inc.us.txt 2>/dev/null | shasum | cut -c1-40); }
+# Digest of stdin: Git for Windows has sha1sum but not always shasum, so pick what exists.
+hash_stdin() {
+  if command -v sha1sum > /dev/null 2>&1; then sha1sum
+  elif command -v shasum > /dev/null 2>&1; then shasum
+  else python3 -c 'import hashlib,sys; print(hashlib.sha1(sys.stdin.buffer.read()).hexdigest())'
+  fi | cut -c1-40
+}
+stamp() { (cd "$gate" && cat config/profiles/us.yaml config/game/us.yaml config/symbols/*.txt config/relocs/*.txt data_inc.us.txt 2>/dev/null | hash_stdin); }
 split_if_needed() {
   want=$(stamp)
   if [ ! -d "$gate/asm" ] || [ "$(cat "$gate/.scratch/split.stamp" 2>/dev/null)" != "$want" ]; then
@@ -140,7 +147,8 @@ done
 split_if_needed
 # make has no header deps: rebuild every C file whenever the headers differ from the ones the
 # gate tree's objects were last compiled with (also after a failed gate with a --stage header).
-inc=$(cd "$gate" && find include -type f | LC_ALL=C sort | xargs shasum | shasum | cut -c1-40)
+inc=$(cd "$gate" && find include -type f | LC_ALL=C sort |
+        while IFS= read -r f; do printf '%s ' "$f"; cat "$f"; done | hash_stdin)
 if [ "$(cat "$gate/.scratch/include.stamp" 2>/dev/null)" != "$inc" ]; then
   find "$gate/src" -name '*.c' -exec touch {} +
   echo "$inc" > "$gate/.scratch/include.stamp"
