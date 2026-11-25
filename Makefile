@@ -378,6 +378,7 @@ split:
 	rm -f $(GAME_INTEGRATED_PREPARED)
 	$(MAKE) --no-print-directory game-integrated-prepare GAME_PROFILE=us PRUNE_NONMATCHING=1
 	python3 scripts/prepare_nonmatching_asm.py --profile us --prune-stale
+	python3 tools/data_inc.py gen
 
 # The two byte gates: RZIP game code, then the ROM (main + debugger + original game blob).
 check:
