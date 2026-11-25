@@ -85,9 +85,21 @@ def test_dk_argv_runs_the_dkd_client_under_this_python():
 
 
 @pytest.mark.parametrize("line,prog", [("#!/bin/sh\n", "sh"), ("#!/usr/bin/env bash\n", "bash"), ("MZ\n", None)])
-def test_interpreter_is_the_shebang_program_found_on_path(root, line, prog):
+def test_interpreter_is_the_shebang_program_found_on_path(root, line, prog, monkeypatch):
     (root / "s.sh").write_text(line + "exit 0\n")
-    assert shadow.interpreter("s.sh") == ([shutil.which(prog) or prog] if prog else [])
+    if prog is None:
+        assert shadow.interpreter("s.sh") == []
+        return
+    tools = root / "bin"
+    tools.mkdir()
+    fake = tools / (prog + (".exe" if os.name == "nt" else ""))
+    fake.write_bytes(b"")
+    fake.chmod(0o755)
+    path = [str(tools)]
+    if os.name == "nt":  # a WSL launcher listed first is skipped
+        path.insert(0, os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32"))
+    monkeypatch.setenv("PATH", os.pathsep.join(path))
+    assert os.path.samefile(shadow.interpreter("s.sh")[0], fake)
 
 
 def test_script_argv_spawns_through_the_interpreter_only_on_windows(root):

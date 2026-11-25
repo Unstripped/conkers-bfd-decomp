@@ -46,6 +46,8 @@ def interpreter(script):
     """argv prefix that runs SCRIPT (ROOT-relative or absolute) through the program its `#!` line
     names (`env PROG`: PROG), found on PATH by name: `shutil.which` keeps PATH order, where
     Windows' CreateProcess would search System32 (whose bash.exe is the WSL launcher) first.
+    On Windows the WSL launchers (System32, WindowsApps) are skipped even when PATH lists them
+    first, so `bash`/`sh` resolve to Git for Windows.
     [] when SCRIPT has no `#!` line (a binary)."""
     with open(os.path.join(ROOT, script), "rb") as f:
         line = f.readline().decode("utf-8", "replace")
@@ -55,7 +57,12 @@ def interpreter(script):
     if not words:
         return []
     prog = os.path.basename(words[0])
-    return [shutil.which(prog) or prog, *words[1:]]
+    search = os.environ.get("PATH", "")
+    if os.name == "nt":
+        launchers = ("\\windows\\system32", "\\microsoft\\windowsapps")
+        search = os.pathsep.join(d for d in search.split(os.pathsep)
+                                 if not d.rstrip("\\/").lower().endswith(launchers))
+    return [shutil.which(prog, path=search) or prog, *words[1:]]
 
 
 def script_argv(script, *args):

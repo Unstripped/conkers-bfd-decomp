@@ -54,8 +54,9 @@ CPP_DEFINES = ["-D_LANGUAGE_C", "-D_FINALROM", "-D_MIPS_SZLONG=32", "-DPROFILE_U
 INCLUDE_DIRS = ["include", "lib/ultralib/include", "assets/inc"]
 CLANG_ARGS = [
     "-std=gnu89", "-target", "mips-linux-gnu", "-fsigned-char", "-nostdinc",
-    *[f"-I{d}" for d in INCLUDE_DIRS], *CPP_DEFINES,
-    "-D__builtin_classof(t)=0", "-D__builtin_alignof(t)=__alignof__(t)", "-Wno-everything",
+    *[f"-I{d}" for d in INCLUDE_DIRS], "-Ibuild/us", *CPP_DEFINES,
+    "-D__builtin_classof(t)=0", "-D__builtin_alignof(t)=__alignof__(t)", "-D__pragma(...)=",
+    "-Wno-everything",
 ]
 UMBRELLA_HEADER = "types.h"
 LIBULTRA_HEADER_DIRS = ("lib/ultralib/include",)
