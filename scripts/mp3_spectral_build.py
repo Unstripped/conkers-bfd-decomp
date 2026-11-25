@@ -86,7 +86,7 @@ def input_files(expected, records):
 
 def input_error(directory, expected, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore the listed file or run '
-                      f"./conker mp3-assets recover-spectral --entry {expected['entry']} "
+                      f"tools/dk python3 scripts/mp3_spectral_build.py recover --entry {expected['entry']} "
                       'to back up and restore typed coefficients. Original MP3 files are never replaced.')
 
 

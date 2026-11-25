@@ -18,7 +18,7 @@ older upstream offsets and the resulting evidence-address changes.
 Run the index through the pinned toolchain:
 
 ```sh
-./conker beta-index
+tools/dk python3 scripts/beta_index.py
 ```
 
 The first run disassembles all three game overlays and caches function metadata

@@ -36,10 +36,3 @@ class ReferenceSessionTests(unittest.TestCase):
                     archive.read_rom(path)
                     path.write_bytes(archive.Z64_MAGIC + bytes(18))
             self.assertEqual(len(archive.read_rom(path)[0]), 22)
-
-    def test_report_and_builders_use_same_reference_session(self):
-        import sys
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-        import objdiff_report as report
-        self.assertIs(report.rzip_archive, report.main_private_data.rzip_archive)
-        self.assertIs(report.rzip_archive, report.objdiff_data_targets.model_build.rzip_archive)

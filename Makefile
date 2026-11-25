@@ -58,7 +58,7 @@ ASM_OBJS := $(patsubst asm/%.s,$(BUILD_DIR)/asm/%.o,$(ASM_SRCS))
 REQUESTED_GOALS := $(patsubst ./%,%,$(if $(MAKECMDGOALS),$(MAKECMDGOALS),all))
 ifeq ($(ASSETS),0)
 ifneq ($(filter $(BUILD_DIR)/assets/flat/% $(BUILD_DIR)/assets/font/% $(BUILD_DIR)/assets/audio/% $(BUILD_DIR)/assets/models/%,$(REQUESTED_GOALS)),)
-$(error Reconstructed asset targets require ASSETS=1 or ./conker build --assets)
+$(error Reconstructed asset targets require ASSETS=1, e.g. tools/dk make build PROFILE=us ASSETS=1)
 endif
 endif
 # Load the US layout by default, including aliases and future aggregate goals.
@@ -649,7 +649,7 @@ SPRITE_INPUTS := $(wildcard build/assets/sprites/us build/assets/sprites/us/*)
 SPRITE_REQUIRED_INPUTS := build/assets/sprites/us/manifest.json build/assets/sprites/us/backing.bin
 SPRITE_MANIFEST_IMAGES := $(shell test ! -f build/assets/sprites/us/manifest.json || python3 -c 'import json; m=json.load(open("build/assets/sprites/us/manifest.json")); print(" ".join("build/assets/sprites/us/%02d-%02d.%s.png" % (r["entry"], f, fmt) for r in m["entries"] for f in range(r["frames"]) for fmt in ("rgba16", "i4")))' || printf '__INVALID_SPRITE_MANIFEST__')
 ifneq ($(filter __INVALID_SPRITE_MANIFEST__,$(SPRITE_MANIFEST_IMAGES)),)
-$(error Invalid sprite manifest; restore it or run ./conker sprite-assets recover)
+$(error Invalid sprite manifest; restore it or run tools/dk python3 scripts/sprite_build.py recover)
 endif
 SPRITE_REQUIRED_INPUTS += $(SPRITE_MANIFEST_IMAGES)
 SPRITE_CODEC_DEPS := $(BOUNDED_DEFLATE_DEPS) scripts/texture_assets.py scripts/asset_inputs.py scripts/sprite_build.py scripts/sprite_codec.py scripts/texture_rgba16.py scripts/texture_native.py scripts/rzip_gzip.py scripts/model_character_alpha.py scripts/model_assets.py scripts/texture_build.py

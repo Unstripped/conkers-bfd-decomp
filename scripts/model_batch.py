@@ -71,7 +71,7 @@ def test_inputs(root):
     # The full suite includes repository assertions as well as Python imports.
     # Reuse only when all of those source trees and the interpreter are stable.
     return {**{name: tree_identity(root / name) for name in
-        ('scripts', 'tests', 'config', 'docs', 'src', 'include', 'progress', 'conker', 'CONTRIBUTING.md', 'AGENTS.md')},
+        ('scripts', 'tests', 'config', 'docs', 'src', 'include', 'CONTRIBUTING.md', 'AGENTS.md')},
         'python': digest(Path(sys.executable).resolve())}
 
 
@@ -80,11 +80,11 @@ def constructor_stage(root, config, output, state, banks, *, runner=None):
     for bank in banks:
         artifact = output / f'constructors-bank{bank:02}.json'
         stage(root, output, state, f'constructors-{bank:02}',
-            ['./conker', 'model-assets', 'constructors', '--bank', f'{bank:02}',
+            ['python3', 'scripts/model_assets.py', 'constructors', '--bank', f'{bank:02}',
              '--rom', config['rom'], '--output', str(artifact)],
             {'code': code_identity(root), 'rom': digest(root / config['rom']),
-             'layout': tree_identity(root / 'config/rzip_layouts.json'),
-             'launcher': tree_identity(root / 'conker')}, artifact, runner=runner or execute)
+             'layout': tree_identity(root / 'config/rzip_layouts.json')},
+            artifact, runner=runner or execute)
         result = read(artifact)
         summaries[str(bank)] = {'report': str(artifact.relative_to(root)), 'counts': result['counts'],
             'argument_counts': result['argument_analysis']['counts'], 'targets': result['target_queue']}
@@ -272,10 +272,9 @@ def render_exceptions(report):
 
 
 def run(root, config, output, state, banks, blender=None, *, runner=execute):
-    command = ['./conker', 'model-assets']
+    command = ['python3', 'scripts/model_assets.py']
     common = {'code': code_identity(root), 'rom': digest(root / config['rom']),
               'layout': tree_identity(root / 'config/rzip_layouts.json'),
-              'launcher': tree_identity(root / 'conker'),
               'textures': tree_identity(root / config['textures'])}
     report_path = root / read(root / config['inspection_config'])['validation_report']
     if report_path.name != 'report.json':

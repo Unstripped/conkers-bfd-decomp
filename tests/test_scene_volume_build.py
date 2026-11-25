@@ -129,26 +129,3 @@ class SceneVolumeBuildTests(unittest.TestCase):
         with patch.object(build.codec, 'encode', side_effect=changing):
             with self.assertRaisesRegex(ValueError, 'changed during packing'):
                 build.packed_bank(self.directory, self.expected)
-
-    def test_report_uses_actual_object_and_only_fresh_semantic_ranges(self):
-        from test_objdiff_data_targets import object_file, targets
-        linked = self.root / 'build/us/assets' / (build.PART + '.o'); linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data', 1, 3, self.payload)])); output = self.root / 'report'
-        with patch.object(targets, 'ROOT', self.root):
-            unit, item = targets.prepare_scene_volume_bank(self.rom, self.expected, output=output)
-            self.assertEqual(unit['rom_ranges'], self.expected['rom_ranges']); self.assertEqual(unit['size'], 76)
-            self.assertEqual(item['name'], 'assets/scenes/volumes')
-            candidate = targets.sections((output / unit['base_path']).read_bytes(), 1)['.data'][1]
-            self.assertEqual(candidate, codec.encode(sphere(), 3) + codec.encode(volume(), 5))
-            changed = bytearray(self.payload); changed[0] ^= 1
-            linked.write_bytes(object_file([('.data', 1, 3, bytes(changed))]))
-            with self.assertRaisesRegex(ValueError, 'linked candidate'):
-                targets.prepare_scene_volume_bank(self.rom, self.expected, output=output)
-            linked.write_bytes(object_file([('.data', 1, 3, self.payload)]))
-            wrong = bytearray(self.rom); wrong[14] ^= 1
-            with self.assertRaisesRegex(ValueError, 'original ROM'):
-                targets.prepare_scene_volume_bank(bytes(wrong), self.expected, output=output)
-            expected = deepcopy(self.expected); expected['rom_ranges'][0][0] -= 1
-            with patch.object(targets.scene_volume_build, 'input_hashes', return_value={}):
-                with self.assertRaisesRegex(ValueError, 'report ranges'):
-                    targets.prepare_scene_volume_bank(self.rom, expected, output=output)

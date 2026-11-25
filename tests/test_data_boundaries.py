@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -129,16 +128,6 @@ class DataBoundaryTests(unittest.TestCase):
             with patch.object(data, 'audit', side_effect=ValueError('bad ROM')), self.assertRaises(ValueError):
                 data.generate(root)
             self.assertFalse(output.exists())
-
-    def test_command_does_not_install_objdiff_or_build(self):
-        spec = importlib.util.spec_from_file_location('objdiff_command', ROOT / 'scripts/objdiff.py')
-        command = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(command)
-        with patch.object(sys, 'argv', ['objdiff.py', 'data-audit']), \
-                patch.object(command, 'install', side_effect=AssertionError('download')), \
-                patch.object(data, 'generate', return_value=0) as generate:
-            self.assertEqual(command.main(), 0)
-        generate.assert_called_once_with(ROOT)
 
 
 class CheckedManifestTests(unittest.TestCase):

@@ -66,18 +66,4 @@ class CompleteBuildTests(unittest.TestCase):
         self.assertEqual((path.read_bytes(),path.stat().st_mtime_ns),before)
         self.assertEqual(headroom.read_float_wav((self.inputs/'sample.wav').read_bytes(),22050,32),pcm)
 
-    def test_native_report_uses_actual_complete_linker_object_with_float_source_hashes(self):
-        from test_objdiff_data_targets import object_file,targets
-        name=adpcm_layout.part_name(0,0);linked=self.root/('build/us/assets/'+name+'.o');linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data',1,3,self.packed)]))
-        def link(args,*,cwd,check):
-            original=(cwd/args[-1]).read_bytes();self.assertEqual(original,self.packed)
-            (cwd/'target.o').write_bytes(object_file([('.data',1,3,original)]))
-        with patch.object(targets,'ROOT',self.root),patch.object(targets,'adpcm_build',build),patch.object(targets.subprocess,'run',side_effect=link):
-            pairs=targets.prepare_adpcm_sample(self.rom,self.expected,output=self.root/'report')
-            self.assertEqual(len(pairs),1);unit,item=pairs[0];self.assertTrue(unit['complete'])
-            self.assertEqual(unit['report_data_bytes'],24);self.assertEqual(len(unit['source_inputs']),3)
-            linked.write_bytes(object_file([('.data',1,3,self.raw+bytes([1])*6)]))
-            with self.assertRaisesRegex(ValueError,'candidate differs'):targets.prepare_adpcm_sample(self.rom,self.expected,output=self.root/'report')
-
 if __name__=='__main__':unittest.main()

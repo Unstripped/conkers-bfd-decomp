@@ -555,7 +555,7 @@ def publish_inspection(config_path: Path, output: Path) -> dict:
                       if record.get('preview') else 'No drawable faces')
         download = record.get('download_file', record['file'])
         lines.append(f"| {record['label']} | {CATEGORIES[record['category']][0]} | [{download}]({download}) | {image_link} | {record['note']} |")
-    lines += ['', 'Refresh after validation: `./conker model-assets inspect`.',
+    lines += ['', 'Refresh after validation: `python3 scripts/model_assets.py inspect`.',
               'The manifest records the original paths and content hashes. Packaging does not modify those sources.', '']
     page = gallery_page(records + review_records, output)
     pending += [(output / 'README.md', '\n'.join(lines).encode()), (output / 'index.html', page.encode())]

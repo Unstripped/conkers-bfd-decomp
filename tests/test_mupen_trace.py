@@ -59,16 +59,6 @@ class MupenTraceTests(unittest.TestCase):
         self.assertEqual((2, 1, 64), tuple(targets[0][k] for k in ("format", "size", "width")))
         self.assertEqual((0, 2, 292), tuple(targets[2][k] for k in ("format", "size", "width")))
 
-    def test_public_command_uses_pinned_container_recorder(self) -> None:
-        script = (ROOT / "scripts" / "conker.sh").read_text(encoding="utf-8")
-        trace_case = script.split("    mupen-trace)", 1)[1].split("        ;;", 1)[0]
-
-        self.assertIn("ensure_mupen_image", trace_case)
-        self.assertIn("run_in_ephemeral_container", trace_case)
-        self.assertNotIn("run_in_warm_container", trace_case)
-        self.assertIn("scripts/mupen_trace.py record", trace_case)
-        self.assertIn("mupen-trace --spec <path> --output <build-path>", script)
-
     def test_replays_per_tile_bounds_without_rewriting_recorded_state(self) -> None:
         commands = (
             (0xF2002002, 0x0407E07E), (0x05000204, 0),

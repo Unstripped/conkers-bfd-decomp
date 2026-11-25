@@ -146,7 +146,7 @@ class Scene55Tests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'before publication'): scene.inspection_artifact_current(output,{'x':'old'})
 
     def test_supported_help_does_not_load_rom_or_blender(self):
-        result=subprocess.run(['./conker','model-assets','scene55-inspection','--help'],cwd=scene.ROOT,capture_output=True,text=True)
+        result=subprocess.run(['python3','scripts/model_assets.py','scene55-inspection','--help'],cwd=scene.ROOT,capture_output=True,text=True)
         self.assertEqual(0,result.returncode,result.stderr); self.assertIn('--verify',result.stdout)
 
 

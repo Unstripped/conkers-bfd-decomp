@@ -1229,12 +1229,11 @@ if __name__ == '__main__':
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual([p.stat().st_mtime_ns for p in objects], before)
 
-    def test_default_goal_is_help_without_packing_assets(self):
-        default = subprocess.run([MAKE, 'ASSETS=1'], cwd=self.root, text=True, capture_output=True)
+    def test_help_goal_lists_targets_without_packing_assets(self):
         help_result = subprocess.run([MAKE, 'ASSETS=1', 'help'], cwd=self.root, text=True, capture_output=True)
-        self.assertEqual(default.returncode, 0, default.stderr)
         self.assertEqual(help_result.returncode, 0, help_result.stderr)
-        self.assertEqual(default.stdout, help_result.stdout)
+        self.assertIn('tools/dk make setup BASEROM=<rom>', help_result.stdout)
+        self.assertIn('tools/dk make progress', help_result.stdout)
         self.assertFalse((self.root / 'font_splits.calls').exists())
         self.assertFalse((self.root / 'mp3_bank.calls').exists())
         self.assertFalse((self.root / 'build/us').exists())
@@ -1320,13 +1319,13 @@ if __name__ == '__main__':
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('require ASSETS=1', result.stderr)
 
-    def test_game_and_diff_goals_skip_broken_fragments_and_packing(self):
+    def test_game_goals_skip_broken_fragments_and_packing(self):
         self.fragment.unlink()
         # Dry-run the real goal graph. Missing game/toolchain prerequisites in
         # this asset-only fixture may stop it, but asset planning must not.
         for goal in ('game-asm', 'game-asm-prepare', 'game-integrated',
                      'game-integrated-refresh', 'game-integrated-prepare',
-                     'game-integrated-raw', 'diff',
+                     'game-integrated-raw',
                      './build/game-integrated/us/conker.game.us.integrated.bin'):
             with self.subTest(goal=goal):
                 result = subprocess.run([MAKE, 'ASSETS=1', '-n', goal], cwd=self.root,
@@ -1349,10 +1348,10 @@ if __name__ == '__main__':
 
     def test_new_aggregate_goal_packs_and_links_asset_inputs(self):
         with (self.root / 'Makefile').open('a') as stream:
-            stream.write('\n.PHONY: all\nall: build/combined.bin\n'
+            stream.write('\n.PHONY: combined\ncombined: build/combined.bin\n'
                          'build/combined.bin: $(FONT_OBJS) $(MP3_BANK_OBJS)\n'
                          '\tcat $^ > $@\n')
-        result = subprocess.run([MAKE, 'ASSETS=1', '-j4', f'LD={sys.executable} {self.ld}', 'all'],
+        result = subprocess.run([MAKE, 'ASSETS=1', '-j4', f'LD={sys.executable} {self.ld}', 'combined'],
                                 cwd=self.root, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         for prefix in ('font/glyphs', 'audio/mp3/streams'):
@@ -1364,19 +1363,19 @@ if __name__ == '__main__':
         combined = self.root / 'build/combined.bin'
         self.assertEqual(combined.read_bytes(), b''.join(path.read_bytes() for path in objects))
         before = combined.stat().st_mtime_ns
-        unchanged = subprocess.run([MAKE, 'ASSETS=1', '-j4', f'LD={sys.executable} {self.ld}', 'all'],
+        unchanged = subprocess.run([MAKE, 'ASSETS=1', '-j4', f'LD={sys.executable} {self.ld}', 'combined'],
                                    cwd=self.root, text=True, capture_output=True)
         self.assertEqual(unchanged.returncode, 0, unchanged.stderr)
         self.assertEqual(combined.stat().st_mtime_ns, before)
         time.sleep(1.05)
         (self.root / 'build/fonts/us/0000.pgm').write_bytes(b'changed')
-        changed = subprocess.run([MAKE, 'ASSETS=1', '-j4', f'LD={sys.executable} {self.ld}', 'all'],
+        changed = subprocess.run([MAKE, 'ASSETS=1', '-j4', f'LD={sys.executable} {self.ld}', 'combined'],
                                  cwd=self.root, text=True, capture_output=True)
         self.assertEqual(changed.returncode, 0, changed.stderr)
         self.assertEqual(linked_payload(objects[0]), b'changed')
         self.assertEqual(combined.read_bytes(), b''.join(path.read_bytes() for path in objects))
         self.fragment.unlink()
-        failed = subprocess.run([MAKE, 'ASSETS=1', 'all'], cwd=self.root, text=True, capture_output=True)
+        failed = subprocess.run([MAKE, 'ASSETS=1', 'combined'], cwd=self.root, text=True, capture_output=True)
         self.assertIn('profile_config.py make-assets failed', failed.stderr)
         self.assertNotEqual(failed.returncode, 0)
 

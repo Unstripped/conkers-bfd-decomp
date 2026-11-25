@@ -14,7 +14,7 @@ Nintendo 64 library code builds from `lib/`, separately from Conker-specific
 working units; the game overlay has 714. These are evidence-backed working
 families, not a claim that every original filename or compilation unit has
 been recovered. ASM-backed members can have reviewed ownership without a C
-implementation. See generated [implementation progress](progress.md) for matches.
+implementation. Run `tools/dk make progress` for the current match counts.
 
 - **Main:** reviewed source units plus exact library text cover 162,624 bytes
   (99.1803% of the audited CPU interval). Separately classifying the 64-byte
@@ -81,20 +81,20 @@ and [workspace review](evidence/libraries/libultrare_us_workspace_bounds.md).
 Run from the repository root after [setup](../CONTRIBUTING.md#setup):
 
 ```sh
-./conker libultra --version G   # Build stock G research archives
-./conker libultrare            # Build Rare/Conker objects and check hashes
-./conker rsp                   # Assemble and verify RSP payloads
-./conker _prepare-reference --profile us
-./conker build --profile us    # Verify the complete main ROM
-./conker game-build            # Verify the complete game overlay
+tools/dk make libultra ULTRALIB_VERSION=G  # Build stock G research archives
+tools/dk make libultrare                   # Build Rare/Conker objects and check hashes
+tools/dk make rsp                          # Assemble and verify RSP payloads
+tools/dk make prepare-reference PROFILE=us
+tools/dk make build PROFILE=us             # Verify the complete main ROM
+tools/dk make game-integrated GAME_PROFILE=us  # Verify the complete game overlay
 ```
 
-`./conker libultra --version I` (or `J`, `K`, `L`) builds alternative research
-archives. After building the I-L normal/debug/ROM targets, use
-`./conker library-audit` for the documented stock-template residual scan.
+`tools/dk make libultra ULTRALIB_VERSION=I` (or `J`, `K`, `L`) builds alternative
+research archives. The byte-identical full-image checks of `tools/dk make -j4`
+prove the resulting archive boundaries.
 
 Promote a candidate into an archive only after reviewing its complete object
 boundary, non-text ownership, symbols and relocations, and passing the
 byte-identical full-image checks. Preserve the independent raw comparison
 range. Follow [the contribution rules](../CONTRIBUTING.md#review-and-handoff)
-and [workflow reference](decompilation-workflow.md) for registration and integration.
+and [`AGENTS.md`](../AGENTS.md) for the per-function loop and the merge gate.

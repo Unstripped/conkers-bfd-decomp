@@ -70,23 +70,6 @@ class AnimationBankBuildTests(unittest.TestCase):
         with patch.object(build, 'encode_record', side_effect=changing):
             with self.assertRaisesRegex(ValueError, 'changed during packing'): build.packed_bank(directory, expected)
 
-    def test_report_credits_only_rebuilt_ranges_of_actual_linked_banks(self):
-        from test_objdiff_data_targets import object_file, targets
-        for bank, (rom, expected, decoded, payload, directory, size) in self.fixtures.items():
-            linked = self.root / 'build/us/assets' / (build.part_name(bank) + '.o')
-            linked.parent.mkdir(parents=True, exist_ok=True)
-            linked.write_bytes(object_file([('.data', 1, 3, payload)]))
-            output = self.root / 'report'
-            with patch.object(targets, 'ROOT', self.root):
-                unit, item = targets.prepare_animation_bank_object(rom, expected, output=output)
-                self.assertEqual(unit['rom_ranges'], expected['rom_ranges'])
-                self.assertEqual(unit['report_data_bytes'], size)
-                self.assertEqual(item['name'], f'assets/animations/bank{bank:02X}')
-                native = targets.sections((output / f'animation-bank{bank:02X}/base.o').read_bytes(), 1)['.data'][1]
-                self.assertEqual(native, rom[14:14 + size])
-                linked.write_bytes(object_file([('.data', 1, 3, bytes(len(payload)))]))
-                with self.assertRaisesRegex(ValueError, 'candidate differs'): targets.prepare_animation_bank_object(rom, expected, output=output)
-
     def test_unknown_runtime_duration_and_other_formats_are_rejected(self):
         record = codec.animation_records(animation_payload())
         record['clips'][0]['header_bytes'][3] = 255

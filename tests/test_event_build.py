@@ -160,18 +160,3 @@ class EventBuildTests(unittest.TestCase):
         with patch.object(codec, 'encode_bank', side_effect=changed):
             with self.assertRaisesRegex(ValueError, 'changed during packing'):
                 build.packed_bank(self.inputs, self.expected)
-
-    def test_report_requires_actual_link_object_from_current_sources(self):
-        from test_objdiff_data_targets import object_file, targets
-        linked = self.root / 'build/us/assets/asset_bank_14.o'
-        linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data', 1, 3, self.payload)]))
-        with patch.object(targets, 'ROOT', self.root):
-            unit, item = targets.prepare_event_bank(self.rom, self.expected, output=self.root / 'report')
-            self.assertTrue(unit['complete'])
-            self.assertEqual(unit['report_data_bytes'], len(self.payload))
-            self.assertEqual(item['name'], 'assets/asset_bank_14')
-            self.assertEqual(len(unit['source_inputs']), 2)
-            linked.write_bytes(object_file([('.data', 1, 3, bytes(len(self.payload)))]))
-            with self.assertRaisesRegex(ValueError, 'candidate differs'):
-                targets.prepare_event_bank(self.rom, self.expected, output=self.root / 'report')

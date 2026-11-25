@@ -35,5 +35,5 @@ Build generation chooses only the exact active source object. INFO sections
 carry no second runtime allocation; existing allocated main bytes remain the
 ROM backing. Verification checks ownership, mapping metadata, original payload,
 allocated backing and every linked text byte of the entire reviewed unit.
-`finish`, integration and clean `verify-batch` remain required, including the
-whole-US-ROM comparison. A manifest entry does not itself mark a match.
+The `tools/dk make -j4` gate remains required, including the whole-US-ROM
+comparison. A manifest entry does not itself mark a match.

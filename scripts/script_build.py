@@ -134,7 +134,7 @@ def input_files(expected, records):
 
 def input_error(directory, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      './conker script-assets recover to back up this folder and restore reviewed programs.')
+                      'tools/dk python3 scripts/script_build.py recover to back up this folder and restore reviewed programs.')
 
 
 def input_hashes(directory, expected):

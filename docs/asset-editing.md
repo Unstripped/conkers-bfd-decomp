@@ -14,8 +14,8 @@ Extract the RLE font table, edit its generated PGM glyphs, then rebuild the
 table and alignment padding into a separate file:
 
 ```sh
-./conker font-assets extract --profile us
-./conker font-assets pack \
+python3 scripts/font_assets.py extract --profile us
+python3 scripts/font_assets.py pack \
   --input build/fonts/us \
   --output build/fonts/us.bin
 ```
@@ -24,8 +24,8 @@ The encoder preserves scanline boundaries and the original maximum 16-pixel
 run contract.
 
 For a labelled PNG atlas, source metrics and sample text, run
-`./conker font-assets preview`. Verify it with
-`./conker font-assets verify --preview build/fonts/us/preview`. The atlas is a
+`python3 scripts/font_assets.py preview`. Verify it with
+`python3 scripts/font_assets.py verify --preview build/fonts/us/preview`. The atlas is a
 source-pixel inspection/export; editing still uses the original PGM workflow.
 See [the consumer mapping evidence](evidence/assets/interface/us_font_atlas.md).
 
@@ -35,8 +35,8 @@ Extract the sparse stream bank, edit or replace supported stream files, then
 rebuild the bank payloads into a separate directory:
 
 ```sh
-./conker mp3-assets extract
-./conker mp3-assets pack \
+python3 scripts/mp3_assets.py extract
+python3 scripts/mp3_assets.py pack \
   --input build/assets/mp3/us \
   --output build/assets/mp3/us-packed
 ```
@@ -51,18 +51,18 @@ Palette order, duplicate colors, alpha values, and pixel indices are preserved
 when pixels are unchanged.
 
 ```sh
-./conker texture-assets extract
-./conker texture-assets pack \
+python3 scripts/texture_assets.py extract
+python3 scripts/texture_assets.py pack \
   --input build/assets/textures/us \
   --output build/assets/textures/us-packed
 
-./conker texture-assets extract --family 1056-proven
-./conker texture-assets pack \
+python3 scripts/texture_assets.py extract --family 1056-proven
+python3 scripts/texture_assets.py pack \
   --input build/assets/textures/us-1056-proven \
   --output build/assets/textures/us-1056-proven-packed
 
-./conker texture-assets extract --family tiled-views
-./conker texture-assets pack \
+python3 scripts/texture_assets.py extract --family tiled-views
+python3 scripts/texture_assets.py pack \
   --input build/assets/textures/us-tiled-views \
   --output build/assets/textures/us-tiled-views-packed
 ```
@@ -74,7 +74,7 @@ non-interlaced RGB or RGBA PNGs with eight-bit channels, keep the original
 indexed files under `tiles/` beside them, and run:
 
 ```sh
-./conker texture-assets pack --views \
+python3 scripts/texture_assets.py pack --views \
   --input build/assets/textures/us-tiled-views \
   --output build/assets/textures/us-tiled-views-edited-packed
 ```
@@ -102,8 +102,8 @@ The standalone CI8 family remains suitable for reversible experiments, but not
 for final artwork replacement yet:
 
 ```sh
-./conker texture-assets extract --family ci8-proven
-./conker texture-assets pack \
+python3 scripts/texture_assets.py extract --family ci8-proven
+python3 scripts/texture_assets.py pack \
   --input build/assets/textures/us-ci8-proven \
   --output build/assets/textures/us-ci8-proven-packed
 ```
@@ -120,7 +120,7 @@ editing this family.
 Insert one packed texture set into a newly generated ROM:
 
 ```sh
-./conker rzip-pack \
+python3 scripts/rzip_pack.py \
   --profile us \
   --input build/assets/textures/us-packed \
   --output build/rzip/us-packed.z64

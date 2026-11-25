@@ -218,59 +218,6 @@ class SpectralBuildTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'changed during packing'):
                 build.packed_stream(self.directory, self.expected)
 
-    def test_report_proves_real_object_slices_and_never_counts_raw_holes(self):
-        from test_objdiff_data_targets import object_file, targets
-        from scripts.elf_sections import sections
-        linked = self.root / 'build/us/assets/audio/mp3/streams/0000.o'
-        linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data', 1, 3, self.original)]))
-        output = self.root / 'report'
-        with patch.object(targets, 'ROOT', self.root):
-            unit, item = targets.prepare_mp3_spectral_stream(self.original, self.expected, output=output)
-            self.assertEqual(unit['rom_ranges'], [[6, 84], [93, 248]])
-            self.assertEqual(unit['report_data_bytes'], 233)
-            self.assertTrue(unit['complete'])
-            self.assertNotIn('rom_start', unit)
-            wanted = self.original[:78] + self.original[87:242]
-            for key in ('base_path', 'target_path'):
-                self.assertEqual(sections((output / unit[key]).read_bytes(), 1)['.data'][1], wanted)
-            self.assertEqual(len(unit['source_inputs']), 3)
-            self.assertTrue(all('..' not in name for name in unit['source_inputs']))
-            self.assertEqual(item['name'], 'assets/audio/mp3/spectral/0000')
-            # Even a changed excluded byte must fail agreement with current ROM
-            # build inputs; it can never leak into the credited target.
-            altered = self.original[:80] + b'X' + self.original[81:]
-            linked.write_bytes(object_file([('.data', 1, 3, altered)]))
-            with self.assertRaisesRegex(ValueError, 'linked candidate differs'):
-                targets.prepare_mp3_spectral_stream(self.original, self.expected, output=output)
-
-
-    def test_fresh_audit_mode_bypasses_the_span_cache_and_receipts(self):
-        from test_objdiff_data_targets import object_file, targets
-        linked = self.root / 'build/us/assets/audio/mp3/streams/0000.o'
-        linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data', 1, 3, self.original)]))
-        cache = self.root / 'build/us/mp3-spectral/cache'
-        with patch.object(build, 'reviewed_streams', return_value=(self.original, [(self.expected, self.original)])), \
-                patch.object(build.mp3_bank, 'build_bank'):
-            build.build_parts(self.root)
-        self.assertTrue(any(cache.glob('0000-partial.cache')), 'the build populated the span cache')
-        output = self.root / 'report'
-        # The targets module imports the encoder as a top-level module; patch that object.
-        spectral = targets.mp3_spectral_build
-        with patch.object(targets, 'ROOT', self.root), \
-                patch.object(spectral.codec, 'encode_stream', wraps=spectral.codec.encode_stream) as encode, \
-                patch.object(spectral, 'packed_stream', wraps=spectral.packed_stream) as packed:
-            unit, _ = targets.prepare_mp3_spectral_stream(self.original, self.expected, output=output)
-            self.assertEqual(unit['candidate_source'], 'reused_receipt')
-            packed.assert_not_called()
-            with patch.object(targets, 'FRESH_ENCODE', True):
-                unit, _ = targets.prepare_mp3_spectral_stream(self.original, self.expected, output=output)
-            self.assertEqual(unit['candidate_source'], 'fresh_encode')
-            self.assertIsNone(packed.call_args.kwargs['cache_directory'])
-            encode.assert_called_once()
-            self.assertTrue(unit['complete'])
-
 
 class SpectralReviewTests(unittest.TestCase):
     def test_invalid_huffman_selection_and_code_have_useful_errors(self):

@@ -34,7 +34,7 @@ def main() -> int:
     template_path = ROOT / "config" / kind / f"{args.profile}.yaml"
     rom_path = ROM_PATHS[args.profile]
     if not rom_path.is_file():
-        parser.error(f"configured {args.profile} ROM does not exist: {rom_path}; run ./conker setup")
+        parser.error(f"configured {args.profile} ROM does not exist: {rom_path}; run tools/dk make setup BASEROM=<rom>")
 
     try:
         output = render_profile(template_path, str(rom_path.relative_to(ROOT)), reference=args.reference)

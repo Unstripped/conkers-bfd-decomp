@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_rsp
 from build_rsp import verify_ownership, verify_payload
-import project_state
 
 
 class RspTests(unittest.TestCase):
@@ -63,18 +62,6 @@ class RspTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'unowned bytes'):
                     build_rsp.main()
             self.assertEqual(archive.read_bytes(), b'previous verified archive')
-
-    def test_rsp_text_does_not_inflate_cpu_progress(self):
-        code_ranges = {overlay: {region: (0x1000, 0x3000)
-                                for region in project_state.KNOWN_REGIONS}
-                       for overlay in project_state.OVERLAYS}
-        entries = [(0x1000, 'lib', 'libultra, sdk, .text'),
-                   (0x1100, 'lib', 'librsp, rspboot, .text'),
-                   (0x1200, 'asm', None),
-                   (0x3100, 'lib', 'librsp, asp_overlay1, .text')]
-        with patch.object(project_state, 'mapped_subsegments', return_value=entries):
-            result = project_state.mapped_library_text_ranges(code_ranges)
-        self.assertEqual(result['main']['us'], [(0x1000, 0x1100)])
 
     def test_source_is_rsp_assembly_and_does_not_embed_rom_instruction_words(self):
         for name in ('rspboot.s', 'asp.s'):

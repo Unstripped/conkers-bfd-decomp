@@ -7,7 +7,7 @@ body:
     id: symbol
     attributes:
       label: Symbol
-      description: The exact symbol from progress/functions.json.
+      description: The exact symbol, as listed by `tools/dk python3 tools/progress.py --functions`.
     validations:
       required: true
   - type: checkboxes

@@ -7,16 +7,16 @@ comparisons complete.
 
 ```sh
 # Refresh the triage report without exporting, rendering or starting an emulator.
-./conker model-assets batch
+python3 scripts/model_assets.py batch
 
 # After a proven decoder fix, refresh all four banks and the approved gallery.
-./conker model-assets batch --run
+python3 scripts/model_assets.py batch --run
 
 # Use a selected bank only when the fix is known to affect that bank alone.
-./conker model-assets batch --run --bank 03
+python3 scripts/model_assets.py batch --run --bank 03
 
 # Resume constructor argument research without exporting or publishing.
-./conker model-assets batch --constructors --bank 09
+python3 scripts/model_assets.py batch --constructors --bank 09
 ```
 
 The default report and journal are `build/assets/models/batch/report.json` and
@@ -156,11 +156,11 @@ Changed inputs reopen visual review. The initial decisions carry forward
 existing review results; their fingerprints do not establish native appearance.
 
 ```sh
-./conker model-assets batch --defer-model 04:0004:27 \
+python3 scripts/model_assets.py batch --defer-model 04:0004:27 \
   --reason "Example: reviewed fragment needs room context"
-./conker model-assets batch --defer-group runtime-segment \
+python3 scripts/model_assets.py batch --defer-group runtime-segment \
   --reason "Caller-selected bindings need additional consumer evidence"
-./conker model-assets batch --reopen-group runtime-segment
+python3 scripts/model_assets.py batch --reopen-group runtime-segment
 ```
 
 The model example is illustrative: only a model currently marked
@@ -175,7 +175,7 @@ Static scene assemblies are tracked separately in `published_scene_assemblies`;
 they do not inflate standalone source-record publication counts. Their explicit
 selections live in
 [model-scene-assemblies.json](../config/model-scene-assemblies.json). Use
-`./conker model-assets scene-assemblies` to regenerate them. A batch run also
+`python3 scripts/model_assets.py scene-assemblies` to regenerate them. A batch run also
 refreshes configured assemblies after its bank exports and before validation,
 so component provenance stays current. Scene inclusion leaves standalone
 decisions deferred and proves neither native appearance nor
@@ -277,7 +277,7 @@ corpus by themselves.
 
 ## Character alpha frontier
 
-`./conker model-assets alpha-frontier` audits the remaining bank-01 entries
+`python3 scripts/model_character_alpha.py` audits the remaining bank-01 entries
 154, 155 and 162 directly from ROM without extraction, rendering or
 publication. It records palette hashes, primary face counts,
 texture-independent combiners, conditional renderer table selection, guarded

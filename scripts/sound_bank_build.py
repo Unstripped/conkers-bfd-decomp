@@ -91,7 +91,7 @@ def reviewed_parts(root=ROOT):
 
 def input_error(directory, expected, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      f"./conker audio-assets recover-sound-bank --part {expected['part']} "
+                      f"tools/dk python3 scripts/sound_bank_build.py recover --part {expected['part']} "
                       'to back up this folder and restore reviewed ROM inputs.')
 
 

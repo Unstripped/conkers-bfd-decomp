@@ -82,25 +82,3 @@ class AdpcmBuildTests(unittest.TestCase):
             return original(pcm,plan)
         with patch.object(codec,'encode_pcm',side_effect=changed):
             with self.assertRaisesRegex(ValueError,'inputs changed during encoding'):build.packed_sample(self.inputs,self.expected)
-
-    def test_native_report_compares_actual_linker_regions_and_retains_all_source_hashes(self):
-        from test_objdiff_data_targets import object_file, targets
-        linked=[]
-        for part in self.expected['parts']:
-            name=layout.part_name(0,part['first_frame'])
-            path=self.root/('build/us/assets/'+name+'.o');path.parent.mkdir(parents=True,exist_ok=True)
-            raw=self.rom[part['rom_start']:part['rom_end']]
-            path.write_bytes(object_file([('.data',1,3,raw)]));linked.append(path)
-        def link(args,*,cwd,check):
-            raw=(cwd/args[-1]).read_bytes()
-            (cwd/'target.o').write_bytes(object_file([('.data',1,3,raw)]))
-        with patch.object(targets,'ROOT',self.root),patch.object(targets.subprocess,'run',side_effect=link):
-            pairs=targets.prepare_adpcm_sample(self.rom,self.expected,output=self.root/'report')
-            self.assertEqual(len(pairs),1)
-            self.assertEqual(sum(unit['report_data_bytes'] for unit,_ in pairs),32)
-            self.assertTrue(all(unit['complete'] for unit,_ in pairs))
-            self.assertTrue(all(len(unit['source_inputs'])==3 for unit,_ in pairs))
-            self.assertEqual([item['name'] for _,item in pairs],['assets/'+layout.part_name(0,f) for f in (0,)])
-            linked[0].write_bytes(object_file([('.data',1,3,bytes(len(self.packed)))]))
-            with self.assertRaisesRegex(ValueError,'candidate differs'):
-                targets.prepare_adpcm_sample(self.rom,self.expected,output=self.root/'report')

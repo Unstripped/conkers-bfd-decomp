@@ -8,10 +8,10 @@ addresses and instruction words have been removed; instructions remain symbolic
 RSP assembly. Local `.L040...` labels retain their upstream identities, not
 claims about Conker addresses. `rspboot.s` is otherwise unchanged.
 
-Build with `./conker rsp`. armips v0.11.0 is pinned to commit
+Build with `tools/dk make rsp`. armips v0.11.0 is pinned to commit
 `156f78f6bccfc07498578ac491ce7fe2a1e807a6` in `toolchain/tools.lock.json`.
-`toolchain/rsp.Dockerfile` adds it to the digest-pinned CPU toolchain without
-changing IDO. The assembler build explicitly includes `<limits>` for GCC 13
+The toolchain image (`Dockerfile`) builds it alongside IDO, without changing IDO.
+The assembler build explicitly includes `<limits>` for GCC 13
 compatibility; its upstream source is unchanged. The child-image cache key includes the base image ID, recipe and
 assembler revision. Assembler output has no ROM input. The build verifies the
 owned ROM SHA-1, the four independently reviewed range MD5s, exact byte equality,

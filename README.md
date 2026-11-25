@@ -19,55 +19,51 @@ future goal and does not currently gate progress.
 The badges show native objdiff matching from the latest published US report.
 **US Code** covers tracked CPU code, including SDK code; **US Data** covers
 tracked data and stored assets. Both exclude EU/PAL. Public results can lag local
-work until a verified report is published. `./conker progress` shows the code
-metric from your local `./conker objdiff report`, plus source-unit and function
-counts. See [progress reports](docs/progress.md).
+work until a verified report is published. `tools/dk make progress` reports the
+matched and total counts derived from your local build.
 
 The repository contains no ROMs or extracted game assets. Read
 [LEGAL.md](LEGAL.md) before contributing.
 
 ## Quick start
 
-Local builds use Docker for the pinned IDO-compatible toolchain on Linux,
-Intel macOS and Apple Silicon. Managed Linux executors can use the supported
-[cloud setup](docs/cloud-matching.md). `./conker` runs the image natively on
-amd64 and arm64 hosts (Apple Silicon, ARM Linux, Windows on ARM); both build the
-same ROMs. Set `CONKER_PLATFORM=linux/amd64` or `linux/arm64` to override.
+Local builds use Docker for the pinned IDO-compatible toolchain. `tools/dk`
+runs that image on amd64 and arm64 hosts (Linux, macOS, and Windows through Git
+Bash); all of them build the same ROMs.
 
 ```sh
 git clone https://github.com/DevOldSchool/conkers-bfd-decomp.git
 cd conkers-bfd-decomp
-./conker doctor
+docker build -t conker-decomp .
 ```
 
 Copy your owned US ROM into the ignored `roms/` directory, then validate and
 record it for local builds:
 
 ```sh
-cp /path/to/your-us-rom.z64 roms/baserom.us.z64
-./conker setup --us roms/baserom.us.z64
-./conker build
+cp /path/to/your-us-rom.z64 roms/
+tools/dk make setup BASEROM=roms/your-us-rom.z64
+tools/dk make -j4
 ```
 
 The normal function workflow starts with:
 
 ```sh
-./conker next --ready
-# Replace the selected GLOBAL_ASM pragma with the emitted C starter.
-./conker finish <work-item-id>
+python3 tools/ledger.py rank
+# Replace the selected GLOBAL_ASM pragma with C in a private copy, then:
+tools/fdiff.sh <copy> <source.c> <FUNC>
 ```
 
-Before making a contribution, read [CONTRIBUTING.md](CONTRIBUTING.md). The
-[decompilation workflow](docs/decompilation-workflow.md) explains candidate
-selection, focused diffs, source-unit registration, integration, and batch
-verification in detail.
+Before making a contribution, read [CONTRIBUTING.md](CONTRIBUTING.md).
+[`AGENTS.md`](AGENTS.md) explains the build contract, the per-function loop,
+the compiler notes and the conventions.
 
 ## Project areas
 
 | Area | Start here |
 | --- | --- |
-| Function matching and source integration | [Contributing](CONTRIBUTING.md) and [decompilation workflow](docs/decompilation-workflow.md) |
-| Current progress | [US objdiff report](https://decomp.dev/DevOldSchool/conkers-bfd-decomp/us?category=all) · [Local reports](docs/progress.md) |
+| Function matching and source integration | [Contributing](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md) |
+| Current progress | `tools/dk make progress` · [US objdiff report](https://decomp.dev/DevOldSchool/conkers-bfd-decomp/us?category=all) |
 | Clean-room baseline and ROM profiles | [Bootstrap guide](docs/bootstrap.md) |
 | Asset extraction and format research | [RZIP and asset extraction](docs/rzip-assets.md) |
 | Model previews and scoped material evidence | [Model appearance extraction](docs/model-appearance.md) |
@@ -76,7 +72,6 @@ verification in detail.
 | Nintendo 64 library reconstruction | [Library track](docs/library-track.md) |
 | Debug and ECTS research inputs | [Beta evidence](docs/beta-evidence.md) |
 | Runtime investigation | [Runtime tracing](docs/runtime-tracing.md) |
-| CI and protected ROM verification | [Continuous integration](docs/ci.md) |
 
 The [documentation index](docs/README.md) provides a complete map of the
 project guides and explains which files are generated or evidence-only.
@@ -89,9 +84,9 @@ complete only after every member matches and the unit is integrated into the
 byte-identical build. EU/PAL configuration and research are retained for future
 activation but do not affect the active completion percentage.
 
-Generated assembly, extracted assets, and build products stay ignored. The
-canonical inventories are maintained through `./conker`; contributors should
-not edit their JSON files manually.
+Generated assembly, extracted assets, and build products stay ignored. Progress
+is derived from the build by `tools/dk make progress`; there is no checked-in
+inventory to edit.
 
 ## Credits
 

@@ -12,30 +12,17 @@ matches the work you intend to do.
   verification requirements for accepted changes.
 - [Clean-room bootstrap](bootstrap.md) documents ROM validation, the raw
   byte-identical baseline, and the active and future regional profiles.
-- [Cloud matching and reset recovery](cloud-matching.md) gives dot and other
-  contributors a reproducible cloud setup, isolated parallel workflow, and
-  verified checkpoint/push procedure.
-- [Continuous integration](ci.md) explains public checks and protected
-  full-ROM verification.
+- [Runtime tracing](runtime-tracing.md) explains the pinned Mupen64Plus
+  debugger used for runtime evidence.
 
 ## Code decompilation
 
-- [Decompilation workflow](decompilation-workflow.md) is the command guide for
-  selecting functions, producing C candidates, running focused diffs,
-  registering source units, integrating them, and verifying a batch.
-- [Code rules](code-rules.md) is the code-rule profile: what matched C must look
-  like to count as matched under the rules, and the `./conker rules` checker.
-- [Matching automation](automation.md) covers authorized bounded runs, saved outcomes,
-  full scans, recovery and maintainer validation.
-- [Unattended matching rounds](automation-routines.md) covers the scheduled round driver,
-  the independent review and the auto-merge policy.
-- [Objdiff comparison](objdiff.md) documents the optional comparison pilot and its limits.
-- [Runtime tracing](runtime-tracing.md) covers the pinned Mupen64Plus debugger
-  used when static code or display-list evidence cannot identify a consumer.
+- [`AGENTS.md`](../AGENTS.md) is the operating guide: the build contract, the
+  per-function loop, the compiler notes and the conventions.
+- `skill://decomp-unit` drives a unit from raw assembly to a matched source
+  file; `tools/` holds the matching, diagnosis and cleanup tools it uses.
 - [Library track](library-track.md) records Nintendo 64 library boundary work,
   archive integration, and the associated commands.
-- [Decompilation progress](progress.md) defines the progress metric and how to
-  read it locally.
 
 ## Assets and research
 
@@ -78,15 +65,14 @@ when adding or moving research.
 
 ## Sources of truth
 
-- `progress/functions.json` is the canonical function-match inventory.
-- `progress/source_units.json` records reviewed source boundaries and
-  integration state.
-- `build/progress/` holds ignored generated reports; do not commit them.
-  Public progress comes from the decomp.dev US objdiff report.
+- `tools/dk make progress` derives matched and total counts from the build
+  itself; there is no checked-in function inventory.
+- `handwritten_asm.json` registers the assembly that was hand-written in the
+  original and therefore never becomes C.
 - `docs/evidence/` contains scoped research records. Evidence documents support
   a claim but do not themselves mark a function or source unit complete.
 - Generated assembly, extracted assets, and build products are ignored local
   output and are not completion markers.
 
-Use the supported `./conker` commands for inventory and generated-document
-changes instead of editing generated files or canonical JSON by hand.
+Use the tools in `tools/` and the `tools/dk make` targets for generated-document
+changes instead of editing generated files by hand.

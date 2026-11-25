@@ -59,24 +59,3 @@ class SoundBankBuildTests(unittest.TestCase):
         self.assertIn('/unreconstructed/',rows[1][2])
         parts['external_unknown_ranges']=[(3,8)]
         with self.assertRaises(ValueError):build.external_partition(asset,parts)
-
-    def test_native_report_uses_actual_candidate_and_independent_original_target(self):
-        from test_objdiff_data_targets import object_file, targets
-        linked = self.root / ('build/us/assets/' + build.part_name('control') + '.o')
-        linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data', 1, 3, self.packed)]))
-        def link(args, *, cwd, check):
-            self.assertEqual(args[-1], build.part_name('control') + '.bin')
-            original = (cwd / args[-1]).read_bytes()
-            self.assertEqual(original, self.packed)
-            (cwd / 'target.o').write_bytes(object_file([('.data', 1, 3, original)]))
-        with patch.object(targets, 'ROOT', self.root), patch.object(targets.subprocess, 'run', side_effect=link):
-            unit, item = targets.prepare_sound_part(self.rom, self.expected, output=self.root / 'report')
-            self.assertTrue(unit['complete'])
-            self.assertEqual(unit['report_data_bytes'], len(self.packed))
-            self.assertEqual(item['metadata']['progress_categories'], ['data'])
-            self.assertEqual(len(unit['source_inputs']), 2)
-            self.assertEqual(set(unit['linked_inputs']), {str(linked.relative_to(self.root))})
-            linked.write_bytes(object_file([('.data', 1, 3, bytes(len(self.packed)))]))
-            with self.assertRaisesRegex(ValueError, 'candidate differs'):
-                targets.prepare_sound_part(self.rom, self.expected, output=self.root / 'report')

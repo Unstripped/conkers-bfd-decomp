@@ -189,7 +189,7 @@ def input_files(rom, expected, decoded):
 
 def input_error(directory, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      './conker sprite-assets recover to back up this folder and restore reviewed PNGs.')
+                      'tools/dk python3 scripts/sprite_build.py recover to back up this folder and restore reviewed PNGs.')
 
 
 def input_hashes(directory, expected):

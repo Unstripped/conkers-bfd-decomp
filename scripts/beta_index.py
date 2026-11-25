@@ -137,7 +137,6 @@ def function_index_identity(image: GameImage, code_sha1: str) -> dict[str, Any]:
         "index_version": INDEX_VERSION,
         "code_sha1": code_sha1,
         "code_vram": f"0x{image.code_vram:X}",
-        "container_image": lock["container_image"],
         "spimdisasm": lock["tools"]["spimdisasm"],
         "options": list(FUNCTION_INDEX_OPTIONS),
     }
@@ -161,7 +160,7 @@ def prepare_function_index(image: GameImage, refresh: bool) -> tuple[list[Functi
 
     code_path.write_bytes(image.code)
     if shutil.which("spimdisasm") is None:
-        raise ValueError("spimdisasm is required; run ./conker beta-index through the toolchain")
+        raise ValueError("spimdisasm is required; run tools/dk python3 scripts/beta_index.py")
     with tempfile.TemporaryDirectory(prefix="assembly-", dir=profile_dir) as temporary:
         subprocess.run(
             [

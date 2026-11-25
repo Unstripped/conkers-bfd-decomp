@@ -132,7 +132,7 @@ def input_files(rom, expected, decoded):
 
 def input_error(directory, expected, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      f'./conker animation-control recover --bank {expected["bank"]:02X} to back up this folder and restore reviewed animation controls.')
+                      f'tools/dk python3 scripts/animation_control_build.py recover --bank {expected["bank"]:02X} to back up this folder and restore reviewed animation controls.')
 
 
 def input_hashes(directory, expected):

@@ -91,7 +91,7 @@ RUN git clone https://github.com/simonlindholm/asm-differ.git /opt/tools/asm-dif
 # Runtime tracing uses a debugger-enabled interpreter build. The console and
 # HLE RSP are pinned independently because Mupen64Plus ships them as separate
 # modules. OSD, Vulkan, dynarec assembly and the other plugins are unnecessary
-# for the headless debugger contract exposed by ./conker mupen.
+# for the headless debugger contract used by scripts/mupen_trace.py.
 RUN git clone https://github.com/mupen64plus/mupen64plus-core.git /tmp/mupen64plus-core \
     && git -C /tmp/mupen64plus-core checkout --detach "$MUPEN64PLUS_CORE_REV" \
     && git clone https://github.com/mupen64plus/mupen64plus-ui-console.git /tmp/mupen64plus-ui-console \

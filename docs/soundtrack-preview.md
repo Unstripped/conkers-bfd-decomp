@@ -22,12 +22,12 @@ Supply the reviewed ROM locally; extracted files and renders stay under ignored
 `build/` directories.
 
 ```sh
-./conker audio-assets extract --rom /path/to/owned-us-rom.z64
-./conker audio-assets verify --rom /path/to/owned-us-rom.z64
-./conker mp3-assets extract --rom /path/to/owned-us-rom.z64
-./conker mp3-assets verify --rom /path/to/owned-us-rom.z64
-# Activate a Python environment containing NumPy before invoking ./conker.
-./conker audio-assets soundtrack-preview \
+python3 scripts/audio_assets.py extract --rom /path/to/owned-us-rom.z64
+python3 scripts/audio_assets.py verify --rom /path/to/owned-us-rom.z64
+python3 scripts/mp3_assets.py extract --rom /path/to/owned-us-rom.z64
+python3 scripts/mp3_assets.py verify --rom /path/to/owned-us-rom.z64
+# Activate a Python environment containing NumPy before running the preview.
+python3 scripts/audio_assets.py soundtrack-preview \
   --mp3-input build/assets/mp3/us \
   --output build/assets/soundtracks/us-albums
 ```
@@ -48,7 +48,7 @@ A fresh fidelity preview can share checked, unchanged files from the original
 self-contained preview instead of copying samples, MIDI, CSeq and MP3 audio again:
 
 ```sh
-./conker audio-assets soundtrack-preview \
+python3 scripts/audio_assets.py soundtrack-preview \
   --mp3-input build/assets/mp3/us \
   --reuse-preview build/assets/soundtracks/us-albums \
   --stream-cues --loop-variant 34 \

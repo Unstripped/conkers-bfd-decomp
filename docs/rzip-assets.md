@@ -49,20 +49,20 @@ or another nested container.
 Extract the active US ROM:
 
 ```sh
-./conker rzip-extract
+python3 scripts/rzip_extract.py --profile us
 ```
 
 Extract either supported debug dump, including byte-swapped `.v64` input:
 
 ```sh
-./conker rzip-extract \
+python3 scripts/rzip_extract.py --profile us \
   --profile debug
 ```
 
 Extract the ECTS raw game and both asset collections:
 
 ```sh
-./conker rzip-extract --profile ects
+python3 scripts/rzip_extract.py --profile ects
 ```
 
 Output defaults to `build/rzip/<profile>/` and includes `manifest.json`,
@@ -113,8 +113,8 @@ The format and its mapping are documented in the
 Fonts have a byte-identical extraction workflow for all three profiles:
 
 ```sh
-./conker font-assets verify --profile us
-./conker font-assets extract --profile us
+python3 scripts/font_assets.py verify --profile us
+python3 scripts/font_assets.py extract --profile us
 ```
 
 `extract` writes one portable grayscale PGM file per glyph plus a sanitized
@@ -128,7 +128,7 @@ Generate manifests in a temporary directory and correlate their decoded
 fingerprints without retaining any payloads:
 
 ```sh
-./conker asset-correlate
+python3 scripts/asset_correlate.py
 ```
 
 The default report is `build/assets/correlation.json`. It uses retail US as the
@@ -181,8 +181,8 @@ Entry 6 also retains type flag `0x80`; "raw" only means the RZIP bit `0x10` is
 clear:
 
 ```sh
-./conker mp3-assets verify
-./conker mp3-assets extract
+python3 scripts/mp3_assets.py verify
+python3 scripts/mp3_assets.py extract
 ```
 
 Extraction writes `streams/<index>.mp3`, preserving gaps in the original
@@ -228,15 +228,15 @@ The tool writes all entries as 64x64 four-bit indexed PNGs, retaining all
 palette slots, transparent RGB values, and original pixel indices:
 
 ```sh
-./conker texture-assets verify
-./conker texture-assets extract
+python3 scripts/texture_assets.py verify
+python3 scripts/texture_assets.py extract
 ```
 
 Manifest schema 3 records each entry's row layout and the source/PNG origins.
 Verification round-trips all 704 entries byte-identically.
 
 The 6,865 reviewed textures additionally support exact reconstruction of their **compressed ROM
-storage** through `./conker texture-assets build`. Each PNG-derived payload is
+storage** through `tools/dk python3 scripts/texture_assets.py build`. Each PNG-derived payload is
 freshly compressed and supplied as an actual ROM linker input. See the
 [batch build and reporting proof](evidence/data-layout/us_texture_reconstruction.md).
 This matching batch rejects changed pixels and palettes; it does not extend the
@@ -295,11 +295,11 @@ in the assembled previews. Round-trip verification rebuilds all 2,534 retained
 payloads byte-identically.
 
 ```sh
-./conker texture-assets survey
-./conker texture-assets verify --family 1056-proven
-./conker texture-assets extract --family 1056-proven
-./conker texture-assets verify --family tiled-views
-./conker texture-assets extract --family tiled-views
+python3 scripts/texture_assets.py survey
+python3 scripts/texture_assets.py verify --family 1056-proven
+python3 scripts/texture_assets.py extract --family 1056-proven
+python3 scripts/texture_assets.py verify --family tiled-views
+python3 scripts/texture_assets.py extract --family tiled-views
 ```
 
 Survey schema 4 records positive contracts, direct incompatibility evidence,
@@ -334,9 +334,9 @@ again because its cache-store observation preceded palette relocation.
 The manifest retains all 256 RGBA5551 words and dimensions per texture.
 
 ```sh
-./conker texture-assets survey --family ci8-proven
-./conker texture-assets extract --family ci8-proven
-./conker texture-assets verify --family ci8-proven
+python3 scripts/texture_assets.py survey --family ci8-proven
+python3 scripts/texture_assets.py extract --family ci8-proven
+python3 scripts/texture_assets.py verify --family ci8-proven
 ```
 
 The reviewed set contains 528 textures and 1,246,752 decoded bytes. PNG
@@ -366,9 +366,9 @@ zero-DXT load, and a decoded payload whose size is exactly
 contradictory consumers are not promoted.
 
 ```sh
-./conker texture-assets survey --family rgba16-proven
-./conker texture-assets extract --family rgba16-proven
-./conker texture-assets verify --family rgba16-proven
+python3 scripts/texture_assets.py survey --family rgba16-proven
+python3 scripts/texture_assets.py extract --family rgba16-proven
+python3 scripts/texture_assets.py verify --family rgba16-proven
 ```
 
 Six flat entries satisfy the complete contract: 53, 322, 834, 3286, 3291, and
@@ -388,9 +388,9 @@ The `native-proven` family applies the same full-payload rule to formats that
 do not use a separate palette:
 
 ```sh
-./conker texture-assets survey --family native-proven
-./conker texture-assets extract --family native-proven
-./conker texture-assets verify --family native-proven
+python3 scripts/texture_assets.py survey --family native-proven
+python3 scripts/texture_assets.py extract --family native-proven
+python3 scripts/texture_assets.py verify --family native-proven
 ```
 
 The survey promotes 91 entries: 40 RGBA32, 14 IA8, four IA16, 14 I4, and 19
@@ -420,22 +420,22 @@ the [original inventory evidence](evidence/assets/models/us_asset_inventory.md) 
 format discovery and validation checkpoints.
 
 ```sh
-./conker model-assets survey
-./conker model-assets verify
-./conker model-assets extract
-./conker model-assets preview --force
+python3 scripts/model_assets.py survey
+python3 scripts/model_assets.py verify
+python3 scripts/model_assets.py extract
+python3 scripts/model_assets.py preview --force
 
-./conker model-assets extract --bank 01 --force
-./conker model-assets preview --bank 01 --force
-./conker model-assets verify --bank 01
+python3 scripts/model_assets.py extract --bank 01 --force
+python3 scripts/model_assets.py preview --bank 01 --force
+python3 scripts/model_assets.py verify --bank 01
 
-./conker model-assets extract --bank 03 --force
-./conker model-assets preview --bank 03 --force
-./conker model-assets verify --bank 03
+python3 scripts/model_assets.py extract --bank 03 --force
+python3 scripts/model_assets.py preview --bank 03 --force
+python3 scripts/model_assets.py verify --bank 03
 
-./conker model-assets extract --bank 09 --force
-./conker model-assets preview --bank 09 --force
-./conker model-assets verify --bank 09
+python3 scripts/model_assets.py extract --bank 09 --force
+python3 scripts/model_assets.py preview --bank 09 --force
+python3 scripts/model_assets.py verify --bank 09
 ```
 
 ### Character containers and animation

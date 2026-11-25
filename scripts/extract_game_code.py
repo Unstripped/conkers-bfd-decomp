@@ -67,7 +67,7 @@ def main() -> int:
 
     rom_path = ROOT / "roms" / f"baserom.{args.profile}.z64"
     if not rom_path.is_file():
-        parser.error(f"ROM does not exist: {rom_path}; run ./conker setup first")
+        parser.error(f"ROM does not exist: {rom_path}; run tools/dk make setup BASEROM=<rom> first")
     code = extract_code(rom_path.read_bytes(), args.profile)
     output = args.output if args.output.is_absolute() else ROOT / args.output
     output.parent.mkdir(parents=True, exist_ok=True)

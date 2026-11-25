@@ -14,7 +14,7 @@ gameplay or visual validation.
 
 The runtime container:
 
-- uses the checksum-validated US ROM already recorded by `./conker setup`;
+- uses the checksum-validated US ROM already recorded by `tools/dk make setup`;
 - has networking disabled;
 - mounts only the required project and ROM paths; and
 - keeps its emulator configuration in ephemeral container storage.
@@ -23,22 +23,22 @@ Automated `mupen-trace` runs use a one-shot container rather than the warm
 compiler container. This keeps a long emulator capture isolated from concurrent
 matching or permutation work in the same checkout.
 
-No host Mupen64Plus installation is required. The immutable tool revisions and
-container security model are described in [the CI guide](ci.md).
+No host Mupen64Plus installation is required. The immutable tool revisions are
+pinned in `toolchain/tools.lock.json` and built into the `conker-decomp` image.
 
 ## Launch a trace
 
 Run the debugger from an interactive terminal after completing US ROM setup:
 
 ```sh
-./conker mupen
+tools/dk /usr/local/bin/conker-mupen64plus --noosd --nospeedlimit --debug --emumode 1 --gfx dummy --audio dummy --input dummy --rsp mupen64plus-rsp-hle roms/baserom.us.z64
 ```
 
 Additional Mupen64Plus options pass through the wrapper. For example, launch
 from a local savestate with:
 
 ```sh
-./conker mupen --savestate build/trace.st
+tools/dk /usr/local/bin/conker-mupen64plus --noosd --nospeedlimit --debug --emumode 1 --gfx dummy --audio dummy --input dummy --rsp mupen64plus-rsp-hle --savestate build/trace.st roms/baserom.us.z64
 ```
 
 The savestate and any derived trace material belong under ignored `build/`
@@ -53,20 +53,18 @@ the game's graphics scheduler. It can expose an initial task and CPU renderer
 calls while never reaching the following graphics submission.
 
 ```sh
-./conker mupen-trace --software-renderer \
+tools/dk python3 scripts/mupen_trace.py record --software-renderer \
   --spec config/model-trace-character-draws.json \
   --output build/assets/models/software-character-draws.jsonl \
   --savestate build/trace.st --session-timeout 600
 ```
 
-This opt-in mode builds `toolchain/Dockerfile.mupen-software` on the existing
-Mupen image, keyed by that Dockerfile and the base image's immutable ID. It
-uses pinned CXD4 RSP LLE (`00906a92641c540a64e4e7505012157315314810`) and
-Angrylion RDP Plus (`9c8b9ed3e7d7f00dff8bc872ccdd3fba1a3673fc`). Xvfb supplies
-the presentation surface, with Mesa software rendering. The runtime remains an
-ephemeral container without networking; the default trace and warm compiler
-images remain available. The session records the selected backend, tool
-revisions and additional emulator arguments. Conflicting graphics, RSP or CPU
+This opt-in mode uses the software renderer built into the `conker-decomp`
+image. It uses pinned CXD4 RSP LLE (`00906a92641c540a64e4e7505012157315314810`)
+and Angrylion RDP Plus (`9c8b9ed3e7d7f00dff8bc872ccdd3fba1a3673fc`). Xvfb
+supplies the presentation surface, with Mesa software rendering. The session
+records the selected backend, tool revisions and additional emulator
+arguments. Conflicting graphics, RSP or CPU
 overrides are rejected in this mode.
 
 For native screenshots, append Mupen's `--sshotdir` and `--testshots` options
@@ -81,7 +79,7 @@ model or exact hardware raster parity.
 ### Ordinary-object selectors and callbacks
 
 ```sh
-./conker mupen-trace --software-renderer \
+tools/dk python3 scripts/mupen_trace.py record --software-renderer \
   --spec config/model-trace-object-selectors.json \
   --output build/assets/models/object-selectors.jsonl \
   --savestate build/trace.st --session-timeout 90
@@ -113,7 +111,7 @@ too error-prone. The checked-in starter specification records resolved texture
 commands from `func_1510CE60`:
 
 ```sh
-./conker mupen-trace \
+tools/dk python3 scripts/mupen_trace.py record \
   --spec config/model-trace-texture-parser.json \
   --output build/assets/models/us/runtime-traces/texture-parser.jsonl \
   --max-events 8
@@ -125,7 +123,7 @@ DMA to SP DMEM `0xFC0` for `M_GFXTASK`, follows the task's `data_ptr` and
 `data_size`, and decodes the submitted F3DEX2CBFD command buffer:
 
 ```sh
-./conker mupen-trace \
+tools/dk python3 scripts/mupen_trace.py record \
   --spec config/model-trace-gfx-task.json \
   --output build/assets/models/us/runtime-traces/gfx-tasks.jsonl \
   --max-events 8 \
@@ -243,7 +241,7 @@ capture. Then pass the resulting JSONL alongside the activity and task material
 manifests:
 
 ```sh
-./conker model-assets compose \
+python3 scripts/model_assets.py compose \
   --activity-manifest build/assets/models/us-character-activity/manifest.json \
   --runtime-materials build/assets/models/us-runtime-materials-all-states-with-textures/manifest.json \
   --task-runtime-materials build/assets/models/us-runtime-materials-character-draws/manifest.json \
@@ -276,17 +274,17 @@ Correlated draw states can be reduced to reusable, ROM-validated material
 variants and embedded into model previews:
 
 ```sh
-./conker model-assets materials \
+python3 scripts/model_assets.py materials \
   --trace build/assets/models/us/runtime-traces/gfx-tasks.jsonl \
   --activity-manifest build/assets/models/us-character-activity/manifest.json \
   --force
 
-./conker model-assets preview --bank 04 \
+python3 scripts/model_assets.py preview --bank 04 \
   --runtime-materials build/assets/models/us-runtime-materials/manifest.json \
   --force
 
 # Reproduce one captured graphics task instead of merging scene variants.
-./conker model-assets preview --bank 01 \
+python3 scripts/model_assets.py preview --bank 01 \
   --runtime-materials build/assets/models/us-runtime-materials/manifest.json \
   --runtime-appearance 1:0 \
   --output build/assets/models/us-bank-01-preview-trace-001-event-000 \
@@ -299,7 +297,7 @@ runtime character records at the same first graphics-task boundary. Record one
 JSONL file per savestate, then aggregate them with:
 
 ```sh
-./conker model-assets activity \
+python3 scripts/model_assets.py activity \
   --trace build/assets/models/us/runtime-traces/character-activity/save-game-13.jsonl \
   --draw-trace build/assets/models/us/runtime-traces/character-draws/save-game-13.jsonl \
   --part-table-trace build/assets/models/us/runtime-traces/character-part-table-headers/save-game-13.jsonl \
@@ -351,7 +349,7 @@ quantization. Generate neutral and task-local posed geometry previews from only
 the ordered, resolved clusters with:
 
 ```sh
-./conker model-assets compose \
+python3 scripts/model_assets.py compose \
   --activity-manifest build/assets/models/us-character-activity/manifest.json \
   --runtime-materials \
     build/assets/models/us-runtime-materials-all-states-with-textures/manifest.json \

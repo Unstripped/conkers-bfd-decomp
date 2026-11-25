@@ -186,7 +186,7 @@ def input_files(rom, expected, decoded):
 
 def input_error(directory, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      './conker scene-volumes recover to back up this folder and restore reviewed records.')
+                      'tools/dk python3 scripts/scene_volume_build.py recover to back up this folder and restore reviewed records.')
 
 
 def input_hashes(directory, expected):

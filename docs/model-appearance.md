@@ -14,14 +14,14 @@ options when catalogs already exist:
 
 ```sh
 for family in 64x64 1056-proven ci8-proven rgba16-proven native-proven tiled-views; do
-  ./conker texture-assets extract --family "$family" --rom roms/baserom.us.z64
+  python3 scripts/texture_assets.py extract --family "$family" --rom roms/baserom.us.z64
 done
 
-./conker model-assets preview --bank 01 --rom-defaults \
+python3 scripts/model_assets.py preview --bank 01 --rom-defaults \
   --rom roms/baserom.us.z64 \
   --output build/assets/models/rom-only/us-bank-01-preview
 for bank in 03 04 09; do
-  ./conker model-assets preview --bank "$bank" --rom roms/baserom.us.z64 \
+  python3 scripts/model_assets.py preview --bank "$bank" --rom roms/baserom.us.z64 \
     --output "build/assets/models/rom-only/us-bank-${bank}-preview"
 done
 ```
@@ -37,7 +37,7 @@ The [ROM-only validation config](../config/model-validation-rom-only.json)
 uses the four preview directories above without requiring capture catalogs:
 
 ```sh
-./conker model-assets validate \
+python3 scripts/model_assets.py validate \
   --validation-config config/model-validation-rom-only.json \
   --output build/assets/models/validation-rom-only
 ```
@@ -58,10 +58,10 @@ and a successful source-only run is not complete visual or native validation.
 Use the shared dispatcher for a narrowly scoped inspection export:
 
 ```sh
-./conker model-assets appearance --help
-./conker model-assets appearance --preset haybot-captured-selector15 \
+python3 -m scripts.model_appearance --help
+python3 -m scripts.model_appearance --preset haybot-captured-selector15 \
   --output build/assets/models/haybot-captured-selector15
-./conker model-assets appearance --preset haybot-captured-selector15 \
+python3 -m scripts.model_appearance --preset haybot-captured-selector15 \
   --output build/assets/models/haybot-captured-selector15 --verify
 ```
 
@@ -181,13 +181,13 @@ allocation, placement or playback.
 source-consumer routes:
 
 ```sh
-./conker model-assets event-activation --scene 30 \
+python3 -m scripts.model_event_activation --scene 30 \
   --output build/assets/models/event-activation-scene30.json
-./conker model-assets event-activation --scene 60 \
+python3 -m scripts.model_event_activation --scene 60 \
   --output build/assets/models/event-activation-scene60.json
-./conker model-assets coverage \
+python3 scripts/model_assets.py coverage \
   --output build/assets/models/us-coverage.json
-./conker model-assets coverage --rom-character-presets \
+python3 scripts/model_assets.py coverage --rom-character-presets \
   --output build/assets/models/us-coverage-with-presets.json
 ```
 

@@ -141,7 +141,7 @@ def input_files(expected, records):
 
 def input_error(directory, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      './conker model-assets recover-morphs to back up this folder and restore reviewed endpoints.')
+                      'tools/dk python3 scripts/model_morph_build.py recover to back up this folder and restore reviewed endpoints.')
 
 
 def input_hashes(directory, expected):

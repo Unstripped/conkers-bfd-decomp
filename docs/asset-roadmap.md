@@ -93,9 +93,9 @@ they add no indexed records or gallery cards. Native selector activation,
 transforms, timing and raster appearance remain separate work.
 
 ```sh
-./conker model-assets embedded-geometry
+python3 scripts/model_assets.py embedded-geometry
 # Other proven primitives: type08, type13, type55-0 through type55-4
-./conker model-assets embedded-geometry --primitive type08
+python3 scripts/model_assets.py embedded-geometry --primitive type08
 ```
 
 ### Supported model extraction
@@ -151,7 +151,7 @@ image preservation, Blender/Khronos checks and publication audits.
 | `build/assets/models/inspect/manifest.json` | Published artifacts and source identities |
 | `build/assets/models/batch/report.json` | Current triage and review queue |
 
-`./conker model-assets coverage` measures geometry, materials, runtime state,
+`python3 scripts/model_assets.py coverage` measures geometry, materials, runtime state,
 scene association and naming separately. Regenerate it before quoting a material
 backlog, and use the batch report for per-file validation. Its selected corpus
 and supplied evidence determine its coverage; see
@@ -160,9 +160,9 @@ and supplied evidence determine its coverage; see
 ### Resumable batch workflow
 
 ```sh
-./conker model-assets batch
-./conker model-assets batch --run
-./conker model-assets batch --constructors --bank 09
+python3 scripts/model_assets.py batch
+python3 scripts/model_assets.py batch --run
+python3 scripts/model_assets.py batch --constructors --bank 09
 ```
 
 The first command refreshes triage; `--run` refreshes configured corpora and
@@ -227,15 +227,15 @@ checks, and preserve the independent final source/artifact stability check.
 Use the repository interface from the root for a selected group:
 
 ```sh
-./conker model-assets verify --bank 01
-./conker model-assets verify --bank 03
-./conker model-assets verify --bank 04
-./conker model-assets verify --bank 09
-./conker model-assets constructors --bank 09
-./conker model-assets preview --bank 01 --rom-defaults \
+python3 scripts/model_assets.py verify --bank 01
+python3 scripts/model_assets.py verify --bank 03
+python3 scripts/model_assets.py verify --bank 04
+python3 scripts/model_assets.py verify --bank 09
+python3 scripts/model_assets.py constructors --bank 09
+python3 scripts/model_assets.py preview --bank 01 --rom-defaults \
   --output build/assets/models/rom-only/us-bank-01-preview --force
-./conker model-assets validate
-./conker model-assets inspect
+python3 scripts/model_assets.py validate
+python3 scripts/model_assets.py inspect
 ```
 
 Refresh other affected banks through their corresponding preview commands.
@@ -256,7 +256,7 @@ Remaining work: prove expression triggers, caller duration overrides, action
 programs, lip-sync and speech associations. Stored morph endpoints are exact;
 glTF floating-point interpolation does not reproduce native integer truncation.
 
-`./conker model-assets vertex-color-targets` exports 14 ordered tables from five
+`python3 scripts/model_assets.py vertex-color-targets` exports 14 ordered tables from five
 scene models, all 302 source indices, target RGB and source RGBA, plus the
 bounded integer interpolation rule and eleven conditional controller links.
 [Vertex-colour evidence](evidence/assets/materials/us_scene_vertex_color_targets.md) preserves
@@ -331,11 +331,11 @@ models or gallery entries. Bank-09 entry 447 remains unclassified: its
 [bounded audit](evidence/assets/models/us_scene59_and_entry447_frontier.md#bank-09-entry-447)
 finds point-like syntax without a proven consumer.
 
-`./conker model-assets attachment-controller` preserves attachment 80's two
+`python3 scripts/model_assets.py attachment-controller` preserves attachment 80's two
 texture alternatives and conditional UV controller, including 101 exact float32
 tile-origin samples; its gallery preset stays unchanged. See
 [controller evidence](evidence/assets/materials/us_attachment80_controller.md).
-`./conker model-assets texture-sequences` exports 41 images, eight arrays and
+`python3 scripts/model_assets.py texture-sequences` exports 41 images, eight arrays and
 59 material-run links across 37 models. [Sequence evidence](evidence/assets/materials/us_model_texture_sequences.md)
 retains selector semantics and correlated scene bindings without assuming a
 playback clock.

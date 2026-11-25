@@ -59,7 +59,7 @@ class ModelBatchTexgenTests(unittest.TestCase):
         self.assertEqual(['unittest', 'validate', 'texgen-inspection', 'inspect'],
                          [command[2] for command in self.calls])
         command = self.calls[-2]
-        self.assertEqual(['./conker', 'model-assets', 'texgen-inspection', '--rom', 'rom',
+        self.assertEqual(['python3', 'scripts/model_assets.py', 'texgen-inspection', '--rom', 'rom',
                           '--output', str(self.destination), '--blender', str(blender)], command)
         original = (self.destination / 'artifact.json').read_bytes()
         for _ in range(2):

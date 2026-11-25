@@ -166,24 +166,3 @@ class Mp3TableBuildTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'independent'):
                 build.build_parts(self.root)
         self.assertFalse((self.root / 'build/us/mp3-tables/parts').exists())
-
-    def test_report_requires_actual_link_object_matching_current_seeds(self):
-        from test_objdiff_data_targets import object_file, targets
-        part = self.expected['parts'][1]
-        payload = self.packed[part['name']]
-        linked = self.root / ('build/us/assets/' + build.part_name(part['name']) + '.o')
-        linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data', 1, 3, payload)]))
-        def link(args, *, cwd, check):
-            original = (cwd / args[-1]).read_bytes()
-            self.assertEqual(original, payload)
-            (cwd / 'target.o').write_bytes(object_file([('.data', 1, 3, original)]))
-        with patch.object(targets, 'ROOT', self.root), patch.object(targets.subprocess, 'run', side_effect=link):
-            unit, item = targets.prepare_mp3_table(self.rom, self.expected, part, output=self.root / 'report')
-            self.assertTrue(unit['complete'])
-            self.assertEqual(unit['report_data_bytes'], len(payload))
-            self.assertEqual(len(unit['source_inputs']), 2)
-            self.assertEqual(item['name'], 'assets/' + build.part_name(part['name']))
-            linked.write_bytes(object_file([('.data', 1, 3, bytes(len(payload)))]))
-            with self.assertRaisesRegex(ValueError, 'candidate differs'):
-                targets.prepare_mp3_table(self.rom, self.expected, part, output=self.root / 'report')

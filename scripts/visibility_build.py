@@ -124,7 +124,7 @@ def input_files(rom, expected, decoded):
 
 def input_error(directory, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      './conker visibility-assets recover to back up this folder and restore reviewed visibility sources.')
+                      'tools/dk python3 scripts/visibility_build.py recover to back up this folder and restore reviewed visibility sources.')
 
 
 def input_hashes(directory, expected):

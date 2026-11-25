@@ -71,7 +71,7 @@ def reviewed_sequences(root=ROOT):
 
 def input_error(directory, expected, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      f"./conker audio-assets recover-sequence --entry {expected['entry']} "
+                      f"tools/dk python3 scripts/sequence_build.py recover --entry {expected['entry']} "
                       'to back up this folder and restore reviewed ROM inputs.')
 
 

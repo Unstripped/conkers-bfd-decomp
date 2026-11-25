@@ -419,7 +419,7 @@ def reviewed_models(root: Path = ROOT, *, bank: int | None = None):
 
 def input_error(directory: Path, expected: dict, reason: str) -> ValueError:
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      f"./conker model-assets recover --bank {expected['bank']} --entry {expected['entry']} "
+                      f"tools/dk python3 scripts/model_build.py recover --bank {expected['bank']} --entry {expected['entry']} "
                       'to back up this folder and restore reviewed ROM inputs.')
 
 

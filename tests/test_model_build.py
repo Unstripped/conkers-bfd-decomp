@@ -17,8 +17,6 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import model_build as build
-import objdiff_data_targets as targets
-from test_objdiff_data_targets import object_file
 
 
 class ModelBuildTests(unittest.TestCase):
@@ -361,18 +359,6 @@ class ModelBuildTests(unittest.TestCase):
                 build.build_parts(self.root)
         self.assertFalse((self.root / 'build/us/models').exists())
 
-    def test_model_make_error_names_the_log(self):
-        output = self.root / 'report'
-        output.mkdir()
-        def fail(args, **kwargs):
-            kwargs['stderr'].write('model compiler details')
-            raise subprocess.CalledProcessError(2, args)
-        with patch.object(targets.model_build, 'reviewed_models', return_value=(self.rom, [(self.expected, self.records)])), \
-                patch.object(targets.subprocess, 'run', side_effect=fail):
-            with self.assertRaisesRegex(ValueError, r'exit 2.*model-build.log'):
-                targets.prepare_models(self.rom, output=output)
-        self.assertEqual((output / 'model-build.log').read_text(), 'model compiler details')
-
     def test_reviewed_level6_choices_reject_unselected_or_ambiguous_entries(self):
         contract = {'banks': {'03': [1, 3], '09': [3]}}
         self.assertEqual(build.level6_selections(contract), {'03': [], '09': []})
@@ -479,43 +465,6 @@ class ModelBuildTests(unittest.TestCase):
             (60, 'models/bank03/0008'), (80, 'models/raw/00000050')])
         with self.assertRaises(ValueError):
             build.partition(bank, entries + entries)
-
-    def test_report_uses_actual_linker_object_and_independent_rom_target(self):
-        linked = self.root / 'build/us/assets/models/bank03/0003.o'
-        linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data', 1, 3, self.packed)]))
-        output = self.root / 'report'
-        def link(args, *, cwd, check):
-            self.assertEqual((cwd / args[-1]).read_bytes(), self.packed)
-            (cwd / 'target.o').write_bytes(object_file([('.data', 1, 3, self.packed)]))
-        with patch.object(targets, 'ROOT', self.root), patch.object(targets.subprocess, 'run', side_effect=link):
-            unit, item = targets.prepare_model(self.rom, self.expected, output=output)
-            self.assertTrue(unit['complete'])
-            self.assertEqual(unit['size'], len(self.packed))
-            self.assertEqual(item['metadata']['progress_categories'], ['data'])
-            self.assertEqual(len(unit['source_inputs']), 2)
-            linked.write_bytes(object_file([('.data', 1, 3, bytes(len(self.packed)))]))
-            with self.assertRaisesRegex(ValueError, 'model 03:0003 candidate differs from current editable inputs'):
-                targets.prepare_model(self.rom, self.expected, output=output)
-
-    def test_bank09_report_key_and_source_proof_do_not_collide_with_bank03(self):
-        expected = dict(self.expected, bank=9)
-        inputs = self.root / build.input_directory(3, 9)
-        build.texture_build.publish_inputs(inputs, build.input_files(expected, self.records))
-        linked = self.root / 'build/us/assets/models/bank09/0003.o'
-        linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data', 1, 3, self.packed)]))
-        def link(args, *, cwd, check):
-            self.assertEqual(args[-1], 'models/bank09/0003.bin')
-            (cwd / 'target.o').write_bytes(object_file([('.data', 1, 3, self.packed)]))
-        with patch.object(targets, 'ROOT', self.root), patch.object(targets.subprocess, 'run', side_effect=link):
-            unit, item = targets.prepare_model(self.rom, expected, output=self.root / 'report')
-        self.assertEqual(unit['key'], 'model-09-0003')
-        self.assertEqual(item['name'], 'assets/models/bank09/0003')
-        self.assertTrue(unit['complete'])
-        self.assertEqual(set(unit['source_inputs']), {
-            'build/assets/model-build/us/09/0003/manifest.json',
-            'build/assets/model-build/us/09/0003/model.json'})
 
     def test_reviewed_selection_checks_both_bank_partitions_and_consumer_proof(self):
         rom = self.root / 'rom.bin'

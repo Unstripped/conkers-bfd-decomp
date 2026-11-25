@@ -1,9 +1,8 @@
 # Sensitive paths request owner review. Enable mandatory code-owner review after
 # a second eligible maintainer joins; the current policy preserves zero required reviews.
 # These are review assignments, not file-access rules. Contributors and tools may
-# edit and commit the inventories below; mandatory review only gates merging.
+# edit and commit the paths below; mandatory review only gates merging.
 /.github/ @DevOldSchool
-/conker @DevOldSchool
 /scripts/ @DevOldSchool
 /Makefile @DevOldSchool
 /Dockerfile @DevOldSchool
@@ -11,5 +10,3 @@
 /toolchain/ @DevOldSchool
 /config/ @DevOldSchool
 /lib/ @DevOldSchool
-/progress/functions.json @DevOldSchool
-/progress/source_units.json @DevOldSchool

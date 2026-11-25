@@ -120,7 +120,7 @@ class TexgenSourceTests(unittest.TestCase):
             texgen.add_attribute(doc, binary, proof)
 
     def test_supported_command_help_works_without_rom_or_blender(self):
-        result = subprocess.run(['./conker', 'model-assets', 'texgen-inspection', '--help'],
+        result = subprocess.run(['python3', 'scripts/model_assets.py', 'texgen-inspection', '--help'],
                                 cwd=texgen.ROOT, capture_output=True, text=True)
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertIn('--verify', result.stdout)

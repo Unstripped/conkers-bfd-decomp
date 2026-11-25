@@ -90,24 +90,3 @@ class AnimationClipsBuildTests(unittest.TestCase):
         with patch.object(build.codec, 'encode_clip', side_effect=changing):
             with self.assertRaisesRegex(ValueError, 'changed during packing'):
                 build.packed_object(self.directory, self.expected)
-
-    def test_report_uses_actual_linker_objects_and_only_typed_ranges(self):
-        from test_objdiff_data_targets import object_file, targets
-        linked = self.root / 'build/us/assets' / (build.part_name(self.part) + '.o')
-        linked.parent.mkdir(parents=True); linked.write_bytes(object_file([('.data', 1, 3, self.payload)]))
-        output = self.root / 'report'
-        with patch.object(targets, 'ROOT', self.root):
-            unit, item = targets.prepare_animation_clips_object(self.rom, self.expected, output=output)
-            self.assertEqual(unit['rom_ranges'], self.expected['rom_ranges'])
-            self.assertEqual(unit['size'], len(self.fresh) * 2)
-            self.assertEqual(item['name'], 'assets/animations/partial/' + self.part)
-            candidate = targets.sections((output / unit['base_path']).read_bytes(), 1)['.data'][1]
-            self.assertEqual(candidate, self.fresh * 2)
-            changed = bytearray(self.payload); changed[0] ^= 1
-            linked.write_bytes(object_file([('.data', 1, 3, bytes(changed))]))
-            with self.assertRaisesRegex(ValueError, 'linked candidate'):
-                targets.prepare_animation_clips_object(self.rom, self.expected, output=output)
-            linked.write_bytes(object_file([('.data', 1, 3, self.payload)]))
-            changed_rom = bytearray(self.rom); changed_rom[14] ^= 1
-            with self.assertRaisesRegex(ValueError, 'original ROM'):
-                targets.prepare_animation_clips_object(bytes(changed_rom), self.expected, output=output)

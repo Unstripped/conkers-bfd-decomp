@@ -105,9 +105,9 @@ def review_sample(job):
 
 def input_error(directory, expected, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      f"./conker audio-assets recover-adpcm --sample {expected['sample']} "
+                      f"tools/dk python3 scripts/adpcm_build.py recover --sample {expected['sample']} "
                       'to back up this folder and restore reviewed ROM inputs. For a schema migration, '
-                      'use ./conker audio-assets recover-adpcm --all to back up and restore all sample folders.')
+                      'use tools/dk python3 scripts/adpcm_build.py recover --all to back up and restore all sample folders.')
 
 
 def input_files(expected, plan, wav):

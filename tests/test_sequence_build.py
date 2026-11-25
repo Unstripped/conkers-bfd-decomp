@@ -100,28 +100,6 @@ class SequenceBuildTests(unittest.TestCase):
                 build.recover_inputs(0, self.root)
         self.assertEqual({p.name: p.read_bytes() for p in self.inputs.iterdir()}, before)
 
-    def test_native_report_requires_actual_link_object_and_independent_target(self):
-        from test_objdiff_data_targets import object_file, targets
-        linked = self.root / 'build/us/assets/audio/bank17/sequences/0000.o'
-        linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data', 1, 3, self.payload)]))
-        def link(args, *, cwd, check):
-            self.assertEqual(args[-1], build.part_name(0) + '.bin')
-            original = (cwd / args[-1]).read_bytes()
-            self.assertEqual(original, self.payload)
-            (cwd / 'target.o').write_bytes(object_file([('.data', 1, 3, original)]))
-        with patch.object(targets, 'ROOT', self.root), patch.object(targets.subprocess, 'run', side_effect=link):
-            unit, item = targets.prepare_sequence(self.rom, self.expected, output=self.root / 'report')
-            self.assertTrue(unit['complete'])
-            self.assertEqual(unit['report_data_bytes'], len(self.payload))
-            self.assertEqual(item['name'], 'assets/audio/bank17/sequences/0000')
-            self.assertEqual(item['metadata']['progress_categories'], ['data'])
-            self.assertEqual(len(unit['source_inputs']), 2)
-            self.assertEqual(set(unit['linked_inputs']), {str(linked.relative_to(self.root))})
-            linked.write_bytes(object_file([('.data', 1, 3, bytes(len(self.payload)))]))
-            with self.assertRaisesRegex(ValueError, 'candidate differs'):
-                targets.prepare_sequence(self.rom, self.expected, output=self.root / 'report')
-
     def test_reviewed_sequences_pin_consumers_and_exact_yaml_payload_extents(self):
         from types import SimpleNamespace
         sequence = SimpleNamespace(index=0, offset=0, data=self.payload)

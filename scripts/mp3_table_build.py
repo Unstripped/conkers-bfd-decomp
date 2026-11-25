@@ -66,7 +66,7 @@ def input_files(expected, records):
 
 def input_error(directory, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      './conker mp3-assets recover-tables to back up this folder and restore reviewed C seeds.')
+                      'tools/dk python3 scripts/mp3_table_build.py recover to back up this folder and restore reviewed C seeds.')
 
 
 ENCODER_EXTRA_SOURCES = ('lib/libultrare/src/libultrare/mp3/decoder.c',)

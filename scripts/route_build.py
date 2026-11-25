@@ -146,7 +146,7 @@ def input_files(rom, expected, decoded):
 
 def input_error(directory, expected, reason):
     return ValueError(f'{directory}: {reason}. Inputs were preserved; restore your files or run '
-                      f'./conker route-assets recover --bank {expected["bank"]:02X} to back up this folder and restore reviewed routes.')
+                      f'tools/dk python3 scripts/route_build.py recover --bank {expected["bank"]:02X} to back up this folder and restore reviewed routes.')
 
 
 def input_hashes(directory, expected):

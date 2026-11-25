@@ -1220,4 +1220,4 @@ if __name__ == '__main__':
     if len(args) == 2 and args[0] == '--worker':
         blender_worker(Path(args[1]))
     else:
-        raise SystemExit('Use ./conker model-assets validate')
+        raise SystemExit('Use python3 scripts/model_assets.py validate')

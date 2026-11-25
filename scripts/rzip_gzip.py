@@ -15,9 +15,9 @@ def require_gnu_gzip():
     try:
         version = subprocess.check_output(['gzip', '--version'], text=True).splitlines()[0]
     except (OSError, subprocess.CalledProcessError, IndexError) as error:
-        raise ValueError('asset reconstruction requires GNU gzip 1.12; run the build through ./conker') from error
+        raise ValueError('asset reconstruction requires GNU gzip 1.12; run the build through tools/dk') from error
     if version != 'gzip 1.12':
-        raise ValueError('asset reconstruction requires GNU gzip 1.12; run the build through ./conker')
+        raise ValueError('asset reconstruction requires GNU gzip 1.12; run the build through tools/dk')
 
 
 def encode_payload(payload, level):

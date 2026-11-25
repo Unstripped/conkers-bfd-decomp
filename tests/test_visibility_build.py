@@ -118,18 +118,3 @@ class VisibilityBuildTests(unittest.TestCase):
         with patch.object(codec, 'encode_codebook', side_effect=changing):
             with self.assertRaisesRegex(ValueError, 'changed during packing'):
                 build.packed_bank(self.directory, self.expected)
-
-    def test_report_credits_only_codebook_ranges_and_rejects_stale_actual_object(self):
-        from test_objdiff_data_targets import object_file, targets
-        linked = self.root / 'build/us/assets/asset_bank_05.o'; linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data', 1, 3, self.payload)]))
-        with patch.object(targets, 'ROOT', self.root):
-            unit, item = targets.prepare_visibility_bank(self.rom, self.expected, output=self.root / 'report')
-            self.assertEqual(unit['report_data_bytes'], len(self.stored))
-            self.assertEqual(unit['rom_ranges'], self.expected['rom_ranges'])
-            self.assertEqual(item['name'], 'assets/visibility/bank05')
-            candidate = targets.sections((self.root / 'report/visibility-bank/base.o').read_bytes(), 1)['.data'][1]
-            self.assertEqual(candidate, self.stored)
-            linked.write_bytes(object_file([('.data', 1, 3, bytes(len(self.payload)))]))
-            with self.assertRaisesRegex(ValueError, 'candidate differs'):
-                targets.prepare_visibility_bank(self.rom, self.expected, output=self.root / 'report')

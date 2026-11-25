@@ -167,18 +167,3 @@ class SceneFieldBuildTests(unittest.TestCase):
         with patch.object(build.volumes, 'packed_bank', side_effect=change_volume):
             with self.assertRaisesRegex(ValueError, 'changed during batch'): build.build_parts(self.root)
         self.assertFalse((self.root / 'build/us/scene-fields/parts' / (build.PART + '.bin')).exists())
-
-    def test_report_uses_fresh_fields_and_shared_actual_bank_without_opaque_bytes(self):
-        from test_objdiff_data_targets import object_file, targets
-        linked = self.root / 'build/us/assets' / (build.PART + '.o'); linked.parent.mkdir(parents=True)
-        linked.write_bytes(object_file([('.data', 1, 3, self.payload)])); output = self.root / 'report'
-        with patch.object(targets, 'ROOT', self.root):
-            unit, item = targets.prepare_scene_field_bank(self.rom, self.expected, output=output)
-            self.assertEqual(unit['size'], 39); self.assertEqual(unit['rom_ranges'], self.expected['rom_ranges'])
-            self.assertEqual(item['name'], 'assets/scenes/fields')
-            expected = b''.join(data for _, data in codec.encode(transform(), 2))
-            self.assertEqual(targets.sections((output / unit['base_path']).read_bytes(), 1)['.data'][1], expected)
-            changed = bytearray(self.payload); changed[1] ^= 1
-            linked.write_bytes(object_file([('.data', 1, 3, bytes(changed))]))
-            with self.assertRaisesRegex(ValueError, 'linked candidate'):
-                targets.prepare_scene_field_bank(self.rom, self.expected, output=output)
