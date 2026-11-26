@@ -261,7 +261,7 @@ s32 func_1519D240(Game1CA420Trail *arg0) {
             offset = index * 0x24;
             particle = (Game1CA420Particle *)(offset + base);
             particle->active = 0xFF;
-            velocity = &((Game1CA420Particle *)base)[index];
+            velocity = &((Game1CA420Particle *)base)[index]; // FAKE: second pointer to the same particle element keeps the three position updates reading velocity through their own register
             delay = particle->delay;
             particle->velocity.x *= data->field30;
             particle->velocity.y += data->field24 * D_800BE9A4;
@@ -664,11 +664,12 @@ Gfx *func_1519D9F4(Game1CA420Trail *arg0, Gfx *arg1, s16 arg2) {
 
 void func_1519E1F4(void *arg0, void *arg1, u8 arg2) {
     s32 temp_v1;
+    s32 first;
     void *temp_v0;
 
     temp_v0 = *(void **)((u8 *)arg0 + 0x98);
     if (arg2 == 0) {
-        if ((*(s32 *)((u8 *)temp_v0 + 0) == *(s32 *)((u8 *)arg1 + 0)) || (*(u8 *)((u8 *)temp_v0 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
+        if ((*(s32 *)temp_v0 == *(s32 *)arg1) || (*(u8 *)((u8 *)temp_v0 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
             func_1519CFA0(arg0);
         }
     } else if (arg2 == 6) {
@@ -676,20 +677,20 @@ void func_1519E1F4(void *arg0, void *arg1, u8 arg2) {
             func_1519CFA0(arg0);
         }
     } else if (arg2 == 7) {
-        if ((*(s32 *)((u8 *)temp_v0 + 0) == *(s32 *)((u8 *)arg1 + 0)) || (*(u8 *)((u8 *)temp_v0 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
+        if ((*(s32 *)temp_v0 == *(s32 *)arg1) || (*(u8 *)((u8 *)temp_v0 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
             func_1519CFA0(arg0);
         }
     } else if (arg2 == 0x2D) {
-        arg0 = *(void **)arg1;
+        first = *(s32 *)arg1;
         temp_v1 = *(s32 *)temp_v0;
-        if ((s32)arg0 == temp_v1) {
-            *(s32 *)((u8 *)temp_v0 + 0) = *(s32 *)((u8 *)arg1 + 4);
+        if (first == temp_v1) {
+            *(s32 *)temp_v0 = *(s32 *)((u8 *)arg1 + 4);
             *(u8 *)((u8 *)temp_v0 + 4) = (u8) *(u8 *)((u8 *)arg1 + 9);
             return;
         }
         temp_v1 = ((s32 *)arg1)[1] ^ temp_v1;
         if (temp_v1 == 0) {
-            *(s32 *)((u8 *)temp_v0 + 0) = (s32)arg0;
+            *(s32 *)temp_v0 = first;
             *(u8 *)((u8 *)temp_v0 + 4) = (u8) *(u8 *)((u8 *)arg1 + 8);
         }
     }
@@ -852,7 +853,7 @@ void func_1519E65C(s32 arg0) {
 void func_1519E688(void) {
     func_1519CF70(3);
     func_1519CF70(4);
-    func_15147D64((u8 *)0, 9);
+    func_15147D64(0, 9);
 }
 void func_1519E688(void);
 void *func_10022EC0(void *, const void *, u32);
@@ -912,7 +913,7 @@ void func_1519E818(void *arg0, void *arg1, u8 arg2) {
     if (temp_t6 == 0) {
         if ((*(s32 *)temp_v0 == *(s32 *)arg1) ||
             (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
-            u8 *owner = arg0;
+            u8 *owner = arg0; // FAKE: redundant alias of arg0 for the func_1516972C call
 
             func_1516972C(owner);
             D_800E0920[0] = 0;
@@ -922,7 +923,7 @@ void func_1519E818(void *arg0, void *arg1, u8 arg2) {
             *(s32 *)temp_v0 = *(s32 *)((u8 *)arg1 + 4);
             *(u8 *)(temp_v0 + 4) = *(u8 *)((u8 *)arg1 + 9);
         } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)temp_v0) {
-            u8 *dst = temp_v0;
+            u8 *dst = temp_v0; // FAKE: redundant alias of temp_v0 for the swap stores
 
             *(s32 *)dst = *(s32 *)arg1;
             *(u8 *)(dst + 4) = *(u8 *)((u8 *)arg1 + 8);

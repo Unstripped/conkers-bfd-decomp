@@ -169,12 +169,12 @@ void func_15001BC8(s32 arg0, s16 *arg1, s16 *arg2) {
     sp20 = temp_v0;
     temp_v0_2 = func_15001DE0(0, 0, 0x8000, 0x8000, 0, temp_v0);
     D_800DBE08[arg0] = temp_v0_2;
-    func_15002560(temp_v0_2, (void *)0);
+    func_15002560(temp_v0_2, 0);
     func_10004074((s32)sp20);
-    if (arg1 != (s16 *)0) {
+    if (arg1 != 0) {
         *arg1 = (s16)D_800B0DCC;
     }
-    if (arg2 != (s16 *)0) {
+    if (arg2 != 0) {
         *arg2 = (s16)D_800B0DD0;
     }
 }
@@ -409,26 +409,28 @@ void func_15002560(void *arg0, void *arg1) {
     u8 *temp_s0;
     u8 *var_s1;
 
-loop_1:
-    if (arg0 != 0) {
+    for (;;) {
+        if (arg0 == 0) {
+            break;
+        }
         if (*(s16 *)((u8 *)arg0 + 4) == 0) {
             var_v0 = arg1 != 0 ? (u8 *)arg1 - (u8 *)arg0 : 0;
             *(s16 *)((u8 *)arg0 + 4) = var_v0;
         }
         var_v0 = *(s16 *)((u8 *)arg0 + 0xC);
-        if (var_v0 != 0) {
-            var_s1 = (u8 *)arg0 + var_v0;
-            if (*(s16 *)((u8 *)var_s1 + 4) != 0) {
-                do {
-                    temp_s0 = var_s1;
-                    temp_s0 += *(s16 *)((u8 *)var_s1 + 4);
-                    func_15002560(var_s1, temp_s0);
-                    var_s1 = temp_s0;
-                } while (*(s16 *)((u8 *)temp_s0 + 4) != 0);
-            }
-            arg0 = var_s1;
-            goto loop_1;
+        if (var_v0 == 0) {
+            break;
         }
+        var_s1 = (u8 *)arg0 + var_v0;
+        if (*(s16 *)((u8 *)var_s1 + 4) != 0) {
+            do {
+                temp_s0 = var_s1;
+                temp_s0 += *(s16 *)((u8 *)var_s1 + 4);
+                func_15002560(var_s1, temp_s0);
+                var_s1 = temp_s0;
+            } while (*(s16 *)((u8 *)temp_s0 + 4) != 0);
+        }
+        arg0 = var_s1;
     }
 }
 extern s32 D_800BE5D0;

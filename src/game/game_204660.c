@@ -235,7 +235,7 @@ s32 func_151D7770(void *arg0) {
     temp_v0 = (void *)(*(void **)((u8 *)arg0 + 0x40));
     temp_v0_2 = (void *)((u8 *)arg0 + 0x28);
     if (*(u16 *)((u8 *)temp_v0 + 0x84) == 0) {
-        *(u8 *)((u8 *)temp_v0_2 + 5) = (u8)(*(u8 *)((u8 *)temp_v0_2 + 5) & 0xFFFE);
+        temp_v0_2[5] &= ~1;
     }
     return 1;
 }
@@ -247,7 +247,7 @@ s32 func_151D779C(void *arg0) {
     temp_v0 = (void *)(*(void **)((u8 *)arg0 + 0x40));
     temp_v0_2 = (void *)((u8 *)arg0 + 0x28);
     if (*(u8 *)((u8 *)temp_v0 + 0xAD) != 0) {
-        *(u8 *)((u8 *)temp_v0_2 + 5) = (u8)(*(u8 *)((u8 *)temp_v0_2 + 5) & 0xFFFE);
+        temp_v0_2[5] &= ~1;
     }
     return 1;
 }
@@ -750,8 +750,8 @@ void func_151D8718(void *arg0, f32 *arg1, f32 arg2) {
     *(f32 *)((u8 *)arg0 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 4) + ((temp_fv1 * arg2) + (D_800AB2F0 * (arg2 * arg2))));
 }
 void func_151D8764(void *arg0) {
-    register void **link = *(void ***)((u8 *)arg0 + 0x98);
-    register void *leaf = *link;
+    void **link = *(void ***)((u8 *)arg0 + 0x98);
+    void *leaf = *link;
 
     if (leaf) {
         *(s32 *)((u8 *)leaf + 0x28) = 0;
