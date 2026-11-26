@@ -1196,7 +1196,7 @@ s32 func_150339C8(u8 *arg0, void *arg1) {
                 (s16)(s32)*(f32 *)((u8 *)arg1 + 0x18),
                 (s16)(s32)*(f32 *)((u8 *)arg1 + 0x1C),
                 0x7D00, 0x3E8, 0x1F4, (void *)&func_15033BDC,
-                arg0, arg1, 0, 0) | 0x80000000;
+                (s32)arg0, (s32)arg1, 0, 0) | 0x80000000;
         }
     }
     return 0;
@@ -1223,7 +1223,7 @@ s32 func_15033AD8(void *arg0, void *arg1) {
                 (s16)(s32)*(f32 *)((u8 *)arg1 + 0x18),
                 (s16)(s32)*(f32 *)((u8 *)arg1 + 0x1C),
                 0x7D00, 0x3E8, 0x1F4, &func_15033BDC,
-                arg0, arg1, 0, 0);
+                (s32)arg0, (s32)arg1, 0, 0);
             *(s32 *)((u8 *)arg0 + 0x38) = 0x513;
         }
     }
@@ -1305,7 +1305,7 @@ s32 func_15033BDC(GameCoreSoundHandle *arg0, s32 arg1, s32 *arg2,
                     owner->handle = func_1000FA64(
                         0x3A1, (s16)(s32)actor->x, (s16)(s32)actor->y,
                         (s16)(s32)actor->z, 0x7D00, 0x3E8, 0x1F4,
-                        (void *)&func_15033BDC, owner, actor, 0, 0);
+                        (void *)&func_15033BDC, (s32)owner, (s32)actor, 0, 0);
                     return 1;
                 }
             }

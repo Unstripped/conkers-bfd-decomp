@@ -196,8 +196,8 @@ void func_15104FF8(struct207 *arg0, s32 arg1, u8 arg2) {
             0x4000,
             0x5DC,
             0x3E8,
-            (s32)D_1000EF40,
-            m->unk0,
+            D_1000EF40,
+            (s32)m->unk0,
             0,
             8,
             0);

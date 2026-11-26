@@ -217,7 +217,7 @@ s32 func_1518F5D0(void *arg0, s32 arg1, s16 arg2, s8 arg3,
         func_1000FA64(0x4D, (s16)(s32)*(f32 *)((u8 *)arg0 + 0x14),
             (s16)(s32)*(f32 *)((u8 *)arg0 + 0x18),
             (s16)(s32)*(f32 *)((u8 *)arg0 + 0x1C), 0x3A98, 0x7D0, 0x320,
-            func_1518E298, result, arg0, 0, 0);
+            func_1518E298, (s32)result, (s32)arg0, 0, 0);
     }
     return (s32)result;
 }
