@@ -1,11 +1,12 @@
-// func_15062800 (src/game/game_83300.c): from .scratch/G83Mid/func_15062800_best.c
+// func_15062800 (src/game/game_83300.c): stage 5: full=109 text=105 reloc=0 shape=52 (y2 form; z3 form untested by deadsweep); frame 0x378 and copy@0x44 match with named locals firstIndex,secondIndex above copy, copy, temp(header+owner),i,actor,viewOffset; pointer difference 'arg1 - (Actor*)actors' gives the shared lui t3 without move. Remaining: a2/a3 swapped (secondIndex should be a3), 812 t0 vs t4, cameras t4 vs t0, v0/v1, spill slots 36..48 vs target 32,36,44,48 (target has a 5th unused spill slot), last block multu t0 instead of sll chain.
 void func_15062800(Game83300SwapActor *arg0, Game83300SwapActor *arg1) {
     s32 firstIndex;
     s32 secondIndex;
     Game83300SwapActor copy;
-    s32 header;
+    s32 temp;
     s32 i;
-    s32 owner;
+    Game83300SwapActor *actor;
+    s32 viewOffset;
 
     func_15146508(arg0, arg1);
     func_10023A10(arg1, &copy, 0x32C);
@@ -16,15 +17,16 @@ void func_15062800(Game83300SwapActor *arg0, Game83300SwapActor *arg1) {
     arg1->slot127 = secondIndex;
     arg1->generation = secondIndex + 1;
     arg1->slot13F = secondIndex;
-    arg1->view = (Game83300SwapView *) ((u8 *) cameras + secondIndex * 0x9A0);
+    viewOffset = secondIndex * 0x9A0;
+    arg1->view = (Game83300SwapView *) ((u8 *) cameras + viewOffset);
     arg0->slot127 = firstIndex;
     arg0->generation = firstIndex + 1;
     arg0->slot13F = firstIndex;
     arg0->view = 0;
-    header = arg0->header;
+    temp = arg0->header;
     arg0->header = arg1->header;
-    arg1->header = header;
-    ((Game83300SwapView *) ((u8 *) cameras + secondIndex * 0x9A0))->child = arg1->child;
+    arg1->header = temp;
+    ((Game83300SwapView *) ((u8 *) cameras + viewOffset))->child = arg1->child;
     arg1->child->field197 = 0;
     func_15033EC4(arg1->generation, arg0->generation);
     if (arg1->effect != 0) {
@@ -39,23 +41,24 @@ void func_15062800(Game83300SwapActor *arg0, Game83300SwapActor *arg1) {
     i = 0;
     do {
         if (i != secondIndex && i != firstIndex) {
-            if (((Game83300SwapActor *) ((u8 *) &actors + i * 0x32C))->active != 0) {
-                owner = ((Game83300SwapActor *) ((u8 *) &actors + i * 0x32C))->owner;
-                if (owner != 0) {
-                    owner--;
-                    if (owner == secondIndex) {
-                        ((Game83300SwapActor *) ((u8 *) &actors + i * 0x32C))->owner = firstIndex + 1;
-                    } else if (owner == firstIndex) {
-                        ((Game83300SwapActor *) ((u8 *) &actors + i * 0x32C))->owner = secondIndex + 1;
+            actor = (Game83300SwapActor *) ((u8 *) &actors + i * 0x32C);
+            if (actor->active != 0) {
+                temp = actor->owner;
+                if (temp != 0) {
+                    temp--;
+                    if (temp == secondIndex) {
+                        actor->owner = firstIndex + 1;
+                    } else if (temp == firstIndex) {
+                        actor->owner = secondIndex + 1;
                     }
                 }
             }
         }
         i++;
     } while (i != 25);
-    owner = arg1->link;
-    if (owner >= 100) {
-        ((Game83300SwapActor *) ((u8 *) &actors + ((owner - 100) & 0xFF) * 0x32C))->peer = secondIndex + 100;
+    temp = arg1->link;
+    if (temp >= 100) {
+        ((Game83300SwapActor *) ((u8 *) &actors + ((temp - 100) & 0xFF) * 0x32C))->peer = secondIndex + 100;
     }
     func_150627D4(arg1);
 }

@@ -1,4 +1,4 @@
-// func_1505DADC (src/game/game_83300.c): stage 6: full=21 text=21 reloc=0 shape=2; frame 0xF0 and every stack slot match (locals u8 priority,u8 result,u16 angle,f32 x,y,z,hSq,vertical,distance,s32 hit,s16 vertices[9],f32 hitX..hitDistance,bestDistance,u8 index,other; K&R u8 params; no excludeIndex local). Remaining: regalloc only: target s4=priority s5=lda actors s6=812 s7=excluded fp=result; mine s6/s5/s4/s8/s7 (adjsave priority 3.0 < lda/812 3.33), and 'multu s1,s6' vs 'move v0,zero; multu v0'. Permuter hint: (u32)index in the self-index compare and 'index*0x32C+(u8*)&actors' operand order.
+// func_1505DADC (src/game/game_83300.c): stage 6: full=21 text=21 reloc=0 shape=2; frame and stack slots match; only regalloc: target priority s4,lda s5,812 s6,excluded s7,result fp (needs priority adjsave > lda/812 3.33, mine 3.0; excl > result); mine 812 s4/lda s5/priority s6/result s7/excl s8; also 'multu s1,s6' vs 'move v0,zero; multu v0,s4'.
 s32 func_1505DADC(self, angleOut, pitch, excluded, range)
 Game83300AimActor *self;
 u16 *angleOut;

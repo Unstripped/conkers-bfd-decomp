@@ -1,14 +1,6 @@
-// func_1505E874 (src/game/game_83300.c): stage 3: full=146 text=144 reloc=2 shape=35; reloc=jtbl .rodata only; 320 vs 322 lines: target has 'b L; nop' after the rate=1.0f arm that the C lacks. Frame 0x70, all stack slots match with 11 locals declared in order actor,records,child,loc{s32 id;u16 pad;u16 anim;s32 pad2;f32 pitch},flag(u8),other,sel,state,entry,rate,rec (loc as ONE aggregate keeps anim memory-resident; separate u16 gets promoted to t1). Remaining: records=t0/rec=t1 vs target t1/t0 (adjsave records 0.556 > rec 0.5), D_800D1588[idx] temp t8 vs v0, state a2/v1 vs v0, block-1 pointer v0 vs v1, flag has extra moves, move a0,s0 / li a2,1 scheduling. func_1506E5FC called with no args (a0/a1 leftovers): keep file's void f(void). func_15060A30/B04 declared K&R above (defined later in file with struct param)
-/* jump table: C switch emits its own .rodata (jtbl_80099540_game in the target); needs a reviewed rodata placement */
-extern void *D_800D1588[];
-extern s32 D_800BE9F0;
-extern s32 D_800D1580;
-void func_1506E5FC(void);
-void func_1506E8D8(void);
+// func_1505E874 (src/game/game_83300.c): stage 3: full=178 text=190 reloc=2 shape=35; 320 vs 322 lines; commandArg not D_800D1580; 'other = D_800D1588[state]; records = *(u8**)(other-8)' makes table temp v0. Remaining: records t0/rec t1 swapped (target t1/t0), entry/child v1/v0, flag extra moves (target loads entry[0xD] twice), state regs, rate==0 arm lacks 'nop; b; nop' and lui at in bc1f delay slot; jtbl needs rodata placement. Permuter 600s 3756->2633 only.
 void func_1507CD64(void *, s32);
 void func_1517F488(s32, s32, s32, s32, s32, s32);
-void func_1505E650(Game83300Actor *, s32, f32, f32, f32, f32, s32);
-
 s32 func_1506E46C(void *, s32 *, s32);
 void func_15060A30();
 void func_15060B04();
@@ -33,7 +25,8 @@ void func_1505E874(u8 arg0, void *arg1) {
         return;
     }
     loc.anim = actor[0x106];
-    records = *(u8 **)((u8 *)D_800D1588[state] - 8);
+    other = D_800D1588[state];
+    records = *(u8 **)(other - 8);
     if (records == 0) {
         return;
     }
@@ -130,10 +123,10 @@ void func_1505E874(u8 arg0, void *arg1) {
                         break;
                     case 0x10:
                         (*(u8 **)(actor + 0x31C))[0x1AC] = 1;
-                        D_800D1580 = 0xFF010434;
+                        commandArg = 0xFF010434;
                         sel = 0;
                         func_1506E5FC();
-                        D_800D1580 = 0xFF070169;
+                        commandArg = 0xFF070169;
                         func_1506E8D8();
                         break;
                     default:
