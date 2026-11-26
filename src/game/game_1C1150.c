@@ -93,49 +93,42 @@ void func_15194408(s32 arg0, Game1C1150Event *arg1) {
 
     switch (arg1->type) {
     case 0:
-        goto spawn;
     case 1:
-        goto spawn;
     case 2:
-        goto spawn;
     case 3:
-        goto spawn;
     case 4:
-        goto spawn;
+        func_151AE7B0(arg1, 0.6f, 0x5A, 0xFF, 1);
+        func_1504715C(locals.scratch, arg1);
+        locals.packet.position[0] = *(f32 *)((u8 *)arg1 + 0x14);
+        locals.packet.position[1] = *(f32 *)((u8 *)arg1 + 0x18) + 50.0f;
+        locals.packet.position[2] = *(f32 *)((u8 *)arg1 + 0x1C);
+        locals.packet.field14 = 6.0f;
+        locals.packet.field2C = 0xC;
+        locals.packet.field2E = 5;
+        locals.packet.field02 = 0xFF;
+        locals.packet.field04 = -0x3F;
+        locals.packet.field00 = 0;
+        locals.packet.field06 = 0x23;
+        locals.packet.field30 = 3;
+        locals.packet.field32 = 2;
+        locals.packet.field34 = 0x1E;
+        locals.packet.field36 = 0x1E;
+        locals.packet.field38 = 0x64;
+        locals.packet.field3A = 0x64;
+        locals.packet.field44 = 0x10;
+        locals.packet.field46 = 0xF;
+        locals.packet.field48 = 0;
+        locals.packet.field3C = 0;
+        locals.packet.field18 = 3.0f;
+        locals.packet.field1C = 0.21f;
+        locals.packet.field20 = 0.406f;
+        locals.packet.field24 = 13.0f;
+        locals.packet.field28 = 8.0f;
+        locals.packet.field40 = 0.3f;
+        func_15153F18(&locals.packet.field00, &locals.packet.position,
+                       (s32)locals.scratch, 0xFF, 1);
+        break;
     }
-    return;
-
-spawn:
-    func_151AE7B0(arg1, 0.6f, 0x5A, 0xFF, 1);
-    func_1504715C(locals.scratch, (s32)arg1);
-    locals.packet.position[0] = *(f32 *)((u8 *)arg1 + 0x14);
-    locals.packet.position[1] = *(f32 *)((u8 *)arg1 + 0x18) + 50.0f;
-    locals.packet.position[2] = *(f32 *)((u8 *)arg1 + 0x1C);
-    locals.packet.field14 = 6.0f;
-    locals.packet.field2C = 0xC;
-    locals.packet.field2E = 5;
-    locals.packet.field02 = 0xFF;
-    locals.packet.field04 = -0x3F;
-    locals.packet.field00 = 0;
-    locals.packet.field06 = 0x23;
-    locals.packet.field30 = 3;
-    locals.packet.field32 = 2;
-    locals.packet.field34 = 0x1E;
-    locals.packet.field36 = 0x1E;
-    locals.packet.field38 = 0x64;
-    locals.packet.field3A = 0x64;
-    locals.packet.field44 = 0x10;
-    locals.packet.field46 = 0xF;
-    locals.packet.field48 = 0;
-    locals.packet.field3C = 0;
-    locals.packet.field18 = 3.0f;
-    locals.packet.field1C = 0.21f;
-    locals.packet.field20 = 0.406f;
-    locals.packet.field24 = 13.0f;
-    locals.packet.field28 = 8.0f;
-    locals.packet.field40 = 0.3f;
-    func_15153F18(&locals.packet.field00, &locals.packet.position,
-                   (s32)locals.scratch, 0xFF, 1);
 }
 extern void func_150C7020(s32 arg0, s16 arg1, s32 arg2, s32 arg3);
 
