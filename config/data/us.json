@@ -886,8 +886,18 @@
         }
       },
       {
+        "address": "0x8009D970",
+        "section": ".rodata.b21b0_0",
+        "owner": {
+          "sources": [
+            "src/game/game_B21B0.c",
+            "src/done/game/game_B21B0.c"
+          ]
+        }
+      },
+      {
         "address": "0x8009D9A0",
-        "section": ".rodata",
+        "section": ".rodata.b21b0_30",
         "owner": {
           "sources": [
             "src/game/game_B21B0.c",

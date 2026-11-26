@@ -615,8 +615,10 @@ SECTIONS
     .game_rodata_15d730 0x800A3800 (INFO) : SUBALIGN(4) { *game_15D730.o(.rodata) }
     /* Actor command dispatcher: docs/evidence/data-layout/game_61490_jump_table.md. */
     .game_rodata_61490 0x80097C80 (INFO) : SUBALIGN(4) { *game_61490.o(.rodata) }
+    /* func_15085710 player-record switch: docs/evidence/data-layout/game_b21b0_record_jump_table.md. */
+    .game_rodata_b21b0_0 0x8009D970 (INFO) : SUBALIGN(4) { *game_B21B0.o(.rodata.b21b0_0) }
     /* Seven selector targets: docs/evidence/data-layout/game_b21b0_jump_table.md. */
-    .game_rodata_b21b0 0x8009D9A0 (INFO) : SUBALIGN(4) { *game_B21B0.o(.rodata) }
+    .game_rodata_b21b0_30 0x8009D9A0 (INFO) : SUBALIGN(4) { *game_B21B0.o(.rodata.b21b0_30) }
     /* Particle scale literals: docs/evidence/data-layout/game_10c170_float_constants.md. */
     .game_rodata_10c170 0x800A0F28 (INFO) : SUBALIGN(4) { *game_10C170.o(.rodata) }
     /* Range limits: docs/evidence/data-layout/game_b3020_float_constants.md. */
@@ -698,6 +700,8 @@ __game_rodata_16ee20_284_base = ADDR(.game_rodata_16ee20_284) - 0x284;
 __game_rodata_16ee20_2bc_base = ADDR(.game_rodata_16ee20_2bc) - 0x2BC;
 __game_rodata_1483e0_0_base = ADDR(.game_rodata_1483e0_0);
 __game_rodata_1483e0_20_base = ADDR(.game_rodata_1483e0_20) - 0x20;
+__game_rodata_b21b0_0_base = ADDR(.game_rodata_b21b0_0);
+__game_rodata_b21b0_30_base = ADDR(.game_rodata_b21b0_30) - 0x30;
 __game_rodata_1c1150_0_base = ADDR(.game_rodata_1c1150_0);
 __game_rodata_1c1150_14_base = ADDR(.game_rodata_1c1150_14) - 0x14;
 __game_rodata_1c1150_28_base = ADDR(.game_rodata_1c1150_28) - 0x28;
@@ -936,8 +940,8 @@ __game_rodata_147c70_payload_size = 0x8;
 
 ASSERT(SIZEOF(.game_rodata_61490) == 0xA0, "game_61490 table extent changed")
 __game_rodata_61490_payload_size = 0x94;
-ASSERT(SIZEOF(.game_rodata_b21b0) == 0x20, "game_B21B0 table extent changed")
-__game_rodata_b21b0_payload_size = 0x1C;
+ASSERT(SIZEOF(.game_rodata_b21b0_0) == 0x30, "game_B21B0 func_15085710 table extent changed")
+ASSERT(SIZEOF(.game_rodata_b21b0_30) == 0x1C, "game_B21B0 func_150859AC table extent changed")
 ASSERT(SIZEOF(.game_rodata_b3020) == 0x10, "game_B3020 range literal extent changed")
 __game_rodata_b3020_payload_size = 0xC;
 ASSERT(SIZEOF(.game_rodata_10c170) == 0x30, "game_10C170 particle literal extent changed")

@@ -31,3 +31,5 @@ The matched function takes `s16` selector arguments (raw `sll`/`sra` prologue
 on both registers); the remaining `game_B21B0` members are `GLOBAL_ASM` and emit
 no `.rodata`. Focused matches, source-unit integration and clean batch
 verification remain separate required checks.
+
+The whole-section mapping above was later split: `func_15085710`'s table now precedes this one in the object, and this table is `.rodata.b21b0_30` at `0x8009D9A0`. See [the record table](game_b21b0_record_jump_table.md).
