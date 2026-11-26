@@ -16,9 +16,9 @@
 extern s32 D_800848B0[];
 extern void (*D_800844B0[])(void *);
 extern s32 D_800C6860[];
-extern s8 D_800C68A0;
-extern s8 D_800C68A1;
-void func_150403C8(s32, s32, s32);
+extern u8 D_800C68A0;
+extern u8 D_800C68A1;
+void func_150403C8(u32 *, u32, u32 *);
 
 void func_15040350(s32 arg0, s32 arg1) {
     s32 i;
@@ -29,9 +29,189 @@ void func_15040350(s32 arg0, s32 arg1) {
         D_800C6860[i] = -1;
     }
     D_800C6860[0] = 0;
-    func_150403C8(arg0, arg1, 0);
+    func_150403C8((u32 *)arg0, arg1, NULL);
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_6D800/func_150403C8.s")
+extern s32 D_8003C8E0;
+extern u8 D_800BE9C0;
+void func_10007DA0(void);
+void func_150AD770(void);
+void func_15040CC8(s32);
+s32 func_15040754(u32 *);
+s32 func_1504082C(u32 *);
+s32 func_150408CC(s32 *);
+
+/* Walks an F3DEX2 display list (to G_ENDDL, or up to `end` when it is non-zero), checking it. */
+void func_150403C8(u32 *arg0, u32 end, u32 *parent) {
+    s32 needsPipeSync;
+    u32 *cmd;
+    u32 addr;
+    s32 error;
+
+    error = 0;
+    cmd = arg0;
+    while ((end == 0 && *(s8 *)cmd != (s8)0xDF) || (end > 0 && (u32)cmd < end)) {
+        needsPipeSync = 0;
+        switch (*(s8 *)cmd) {
+        case (s8)0xDE: /* G_DL */
+            { // FAKE: scope closes mid-case: an .endb after the case's final `b` is an as1 fall-through predecessor of the next case label and flips the loop-bottom bnezl; scoping `seg` keeps it out of the frame
+                u32 seg;
+
+                addr = cmd[1];
+                error = func_150408CC((s32 *)cmd);
+                seg = (addr >> 24) & 0xF;
+                addr &= 0xFFFFFF;
+                addr += D_800C6860[seg];
+                addr |= 0x80000000;
+                if (++D_800C68A1 == 20) {
+                    func_15040CC8((s32)cmd);
+                    D_8003C8E0 = 0xC00005B;
+                    func_150AD770();
+                }
+            }
+            if (addr > 0x80000000 && addr < 0xA0000000 && !(addr & 7)) {
+                func_150403C8((u32 *)addr, 0, cmd);
+            } else {
+                func_15040CC8((s32)cmd);
+                D_8003C8E0 = 0xC00005B;
+                func_150AD770();
+                D_800BE9C0 = 1 - D_800BE9C0;
+                func_10007DA0();
+                D_800BE9C0 = 1 - D_800BE9C0;
+            }
+            if (D_800C68A1 > 0) {
+                D_800C68A1--;
+            } else {
+                D_8003C8E0 = 0xC00005B;
+                func_150AD770();
+                D_800BE9C0 = 1 - D_800BE9C0;
+                func_10007DA0();
+                D_800BE9C0 = 1 - D_800BE9C0;
+            }
+            break;
+        case (s8)0xE7: /* G_RDPPIPESYNC */
+            D_800C68A0 = 0;
+            break;
+        case (s8)0xE4: /* G_TEXRECT */
+        case (s8)0xE5: /* G_TEXRECTFLIP */
+        case (s8)0xF6: /* G_FILLRECT */
+        case 0x06:     /* G_TRI2 */
+        case 0x07:     /* G_QUAD */
+        case 0x10:
+        case 0x11:
+        case 0x12:
+        case 0x13:
+        case 0x14:
+        case 0x15:
+        case 0x16:
+        case 0x17:
+        case 0x18:
+        case 0x19:
+        case 0x1A:
+        case 0x1B:
+        case 0x1C:
+        case 0x1D:
+        case 0x1E:
+        case 0x1F:
+            D_800C68A0 = 1;
+            break;
+        case 0x05: /* G_TRI1 */
+            error = func_1504082C(cmd);
+            D_800C68A0 = 1;
+            break;
+        case 0x01: /* G_VTX */
+            error = func_15040754(cmd);
+            break;
+        case (s8)0xFD: /* G_SETTIMG */
+            D_800848B0[0] = cmd[1];
+            break;
+        case (s8)0xFF: /* G_SETCIMG */
+            needsPipeSync = 1;
+            break;
+        case (s8)0xE2: /* G_SETOTHERMODE_L */
+        case (s8)0xE3: /* G_SETOTHERMODE_H */
+        case (s8)0xEC: /* G_SETCONVERT */
+        case (s8)0xED: /* G_SETSCISSOR */
+        case (s8)0xEE: /* G_SETPRIMDEPTH */
+        case (s8)0xF7: /* G_SETFILLCOLOR */
+        case (s8)0xF8: /* G_SETFOGCOLOR */
+        case (s8)0xF9: /* G_SETBLENDCOLOR */
+        case (s8)0xFB: /* G_SETENVCOLOR */
+        case (s8)0xFC: /* G_SETCOMBINE */
+        case (s8)0xFE: /* G_SETZIMG */
+            needsPipeSync = 1;
+            break;
+        case (s8)0xEA: /* G_SETKEYGB */
+        case (s8)0xEB: /* G_SETKEYR */
+            needsPipeSync = 1;
+            break;
+        case (s8)0xDB: /* G_MOVEWORD */
+            {
+                u8 index = cmd[0] >> 16;
+                s32 offset = cmd[0] & 0xFFFF;
+                u32 data = cmd[1];
+
+                if (index == 6) { /* G_MW_SEGMENT */
+                    D_800C6860[offset / 4] = data;
+                }
+            }
+            break;
+        case (s8)0xD3:
+        case (s8)0xD4:
+        case (s8)0xD5:
+        case (s8)0xD6:
+        case (s8)0xD7:
+        case (s8)0xD8:
+        case (s8)0xD9:
+        case (s8)0xDA:
+        case (s8)0xDC:
+        case (s8)0xDD:
+        case (s8)0xDF:
+        case (s8)0xE0:
+        case (s8)0xE1:
+        case (s8)0xE6:
+        case (s8)0xE8:
+        case (s8)0xE9:
+        case (s8)0xEF:
+        case (s8)0xF0:
+        case (s8)0xF1:
+        case (s8)0xF2:
+        case (s8)0xF3:
+        case (s8)0xF4:
+        case (s8)0xF5:
+        case (s8)0xFA:
+        case 0x00:
+        case 0x02:
+        case 0x03:
+        case 0x04:
+        case 0x08:
+            break;
+        default:
+            D_8003C8E0 = 0xC00005B;
+            func_150AD770();
+            break;
+        }
+        if (needsPipeSync && D_800C68A0) {
+            func_15040CC8((s32)cmd);
+            D_800C68A0 = 0;
+            D_8003C8E0 = 0xC00005B;
+            func_150AD770();
+            D_800BE9C0 = 1 - D_800BE9C0;
+            func_10007DA0();
+            D_800BE9C0 = 1 - D_800BE9C0;
+        }
+        if (error) {
+            error = 0;
+            func_15040CC8((s32)cmd);
+            D_8003C8E0 = 0xC00005B;
+            func_150AD770();
+            D_800BE9C0 = 1 - D_800BE9C0;
+            func_10007DA0();
+            D_800BE9C0 = 1 - D_800BE9C0;
+        }
+        cmd += 2;
+    }
+}
+
 s32 func_1504072C(s32 arg0) {
     if (arg0 & 7) {
         return 1;
@@ -101,8 +281,8 @@ void func_150408B4(s32 arg0) {
 }
 void func_150408C0(s32 arg0) {
 }
-void func_150408CC(s32 *arg0) {
-    func_1504072C(arg0[1]);
+s32 func_150408CC(s32 *arg0) {
+    return func_1504072C(arg0[1]);
 }
 void func_150408F0(s32 arg0) {
 }

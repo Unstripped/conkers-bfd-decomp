@@ -388,6 +388,8 @@ SECTIONS
     /* ROM-verified constants: docs/evidence/data-layout/game_6b320_float_constants.md. */
     .game_rodata_6b320_0 0x80098918 (INFO) : SUBALIGN(4) { *game_6B320.o(.rodata.6b320_0) }
     .game_rodata_6b320_8 0x80098928 (INFO) : SUBALIGN(4) { *game_6B320.o(.rodata.6b320_8) }
+    /* Display-list command checks: docs/evidence/data-layout/game_6d800_jump_table.md. */
+    .game_rodata_6d800 0x80098960 (INFO) : SUBALIGN(4) { *game_6D800.o(.rodata) }
     /* ROM-verified constants: docs/evidence/data-layout/game_124920_float_constants.md. */
     .game_rodata_124920 0x800A1BDC (INFO) : SUBALIGN(4)
     {
@@ -946,6 +948,8 @@ ASSERT(SIZEOF(.game_rodata_cbdb0) == 0x50, "game_CBDB0 table extent changed")
 __game_rodata_cbdb0_payload_size = 0x44;
 ASSERT(SIZEOF(.game_rodata_cc4a0) == 0x20, "game_CC4A0 table extent changed")
 __game_rodata_cc4a0_payload_size = 0x14;
+ASSERT(SIZEOF(.game_rodata_6d800) == 0x140, "game_6D800 table extent changed")
+__game_rodata_6d800_payload_size = 0x134;
 ASSERT(SIZEOF(.game_rodata_c3e20) == 0x80, "game_C3E20 table extent changed")
 __game_rodata_c3e20_payload_size = 0x80;
 
