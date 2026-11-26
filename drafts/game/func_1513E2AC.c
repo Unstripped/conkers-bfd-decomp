@@ -1,4 +1,4 @@
-// func_1513E2AC (src/game/game_169510.c): stage 3: score=none (draft redeclares func_1513E2AC against the file prototype; deadsweep cfe error); standalone compile: frame 0x100 vs 0x110, 260 vs 272 insns; loop body structure matches when zy/zz/za (z*slopeZ, z*z, fabsf(z)) are precomputed as variables before the x-branch (target fs0/fs1/fa0). Branch-1 (arg2!=0) quad corners and spill temps 0x48-0x5C not yet matched.
+// func_1513E2AC (src/game/game_169510.c): stage 3: full=289 text=281 reloc=0 shape=146; previous draft with the param fixed to the file prototype (s32 arg8, was u8: cfe redeclaration error). Not reworked this round. Sibling finding from func_1513D6FC: zero literals form one colored web; target E2AC has TWO zero webs (fs4 for compares, fs3 for assignments) -> try distinct zero spellings (0.0f in compares, 0 or 0.0 in assignments, Q0473/Q0658).
 f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(sqrtf, fabsf)
@@ -6,7 +6,7 @@ s32 func_1510E388(s16 **, s16 (*)[3], f32 *, f32 *);
 s32 func_15144E80(void *, void *, void *, void *);
 s32 func_15145128(Vec3f *, Vec3f *, f32 *, f32 *);
 
-s32 func_1513E2AC(void *arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, u8 arg8) {
+s32 func_1513E2AC(void *arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, s32 arg8) {
     Vtx *vtx;
     f32 s;
     f32 c;
