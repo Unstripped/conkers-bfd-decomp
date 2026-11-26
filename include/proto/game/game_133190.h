@@ -65,6 +65,9 @@ void func_15106F50(void *, s32, u8, s32);
 #ifndef PROTO_SKIP_func_15106F98
 s32 func_15106F98(Vec3i *, Vec3i *, s32, struct Game133190FourTriples *, s32, u8, u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_151070F8
+void func_151070F8(s32, s16, s16, f32);
+#endif
 #ifndef PROTO_SKIP_func_151072BC
 void func_151072BC(u8 *);
 #endif
