@@ -10,7 +10,6 @@
  * - func_15006BEC
  * - func_1500707C
  * - func_15007440
- * - func_15007558
  * - func_15007778
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -40,13 +39,124 @@ void func_150064E0(void) {
     D_800D2E45 = 1;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15006590.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15006BEC.s")
 void func_10024F10(void);
 s32 func_151DD4E0(u8 *, u8, u8 *);
 extern u8 D_8002AC5C;
-extern u16 D_800BE358;
+extern u8 D_800BE358[];
 extern u8 D_800BE3D8[];
 extern u8 D_800BE900[];
+typedef struct Game33990Record {
+    u32 time;
+    s32 score;
+    s32 index;
+    s8 status;
+    u8 padD;
+    s8 bank;
+    u8 padF;
+} Game33990Record;
+extern u8 D_800BE3F8[];
+extern u8 *D_800BE3F0;
+extern u8 *D_800D2E4C;
+extern u8 D_800D2E60[];
+extern u8 D_800BE35A;
+extern u8 D_800BE3E0;
+extern u32 D_800BE3E4;
+s32 func_1502B5C8(u32 *, s32, ...);
+s32 func_150859AC(s16, s16);
+s32 func_151DCEF0(u8 *, u8, u8 *, s32);
+
+#ifdef NON_MATCHING
+void func_15006BEC(s32 bank) {
+    u64 flag;
+    Game33990Record *record;
+    u8 *p;
+    volatile s32 result;
+    s32 index;
+    s32 slot;
+    s32 i;
+    s32 j;
+    u8 *out;
+    u8 bits;
+    u8 bit;
+    u16 sum;
+
+    record = &((Game33990Record *)D_800BE3F8)[bank];
+    index = (record->index + 1) & 0x7FFFFFFF;
+    j = -1;
+    for (i = 0; i < 3; i++) {
+        if (((Game33990Record *)D_800BE3F8)[i].index >= 0) {
+            j &= ~(1 << ((Game33990Record *)D_800BE3F8)[i].bank);
+        }
+    }
+    slot = 0;
+    for (i = 0; i < 4; i++) {
+        if ((1 << i) & j) {
+            slot = i;
+        }
+    }
+    record->bank = slot;
+    record->index = index;
+    if (D_8002AC5C == 0) {
+        for (i = 0; i < 8; i++) D_800BE358[i] = 0xFE;
+        func_10024F10();
+        func_151DD4E0(D_800BE900, (slot << 4) + 0x13, D_800BE358);
+    }
+    if (D_800BE3F0 == NULL) {
+        D_800BE3F0 = (u8 *)func_1502B5C8(NULL, 1, 7) + 8;
+    }
+    out = (u8 *)(u32)&D_800BE35A;
+    *out++ = bank;
+    *out++ = index >> 24;
+    *out++ = index >> 16;
+    *out++ = index >> 8;
+    *out++ = index;
+    for (i = 0; i < 0x1B; i++) {
+        *out++ = D_800D2E4C[i];
+    }
+    for (i = 0; i < 9; i++) {
+        *out++ = D_800D2E60[i];
+    }
+    *out++ = D_800BE3DF;
+    *out++ = D_800BE3E0;
+    D_800BE3E4 = func_150859AC(0, 6);
+    *out++ = D_800BE3E4 >> 8;
+    *out++ = D_800BE3E4;
+    *out++ = (u32)D_800BE3E8 >> 24;
+    *out++ = (u32)D_800BE3E8 >> 16;
+    *out++ = (u32)D_800BE3E8 >> 8;
+    *out++ = D_800BE3E8;
+    p = out;
+    for (i = 0; i < 0x45; i++) *p++ = 0;
+    bits = 0;
+    bit = 0x80;
+    for (i = 0; i < 0x45; i++) {
+        flag = (u64)1 << (D_800BE3F0[i] - 1);
+        for (j = 0; j < D_800BE3F0[i]; j++) {
+            if (((u64 *)&D_800C3A60)[i] & flag) {
+                bits |= bit;
+            }
+            if (bit == 1) {
+                *out++ = bits;
+                bits = 0;
+                bit = 0x80;
+            } else {
+                bit >>= 1;
+            }
+            flag >>= 1;
+        }
+    }
+    sum = 0xCC;
+    for (i = 2; i < 0x80; i++) sum += D_800BE358[i] << (i & 3);
+    *(u16 *)D_800BE358 = sum;
+    func_10024F10();
+    if (D_8002AC5C == 0) {
+        result = func_151DCEF0(D_800BE900, (slot << 4) + 4, D_800BE358, 0x80);
+    }
+}
+#else
+
+#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15006BEC.s")
+#endif
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1500707C CURRENT (993) */
 void func_1500707C(s32 arg0) {
@@ -152,7 +262,6 @@ void func_1500727C(void) {
         func_15007168();
     }
 }
-s32 func_151DCEF0();
 extern u8 D_8002AC5C;
 extern u8 D_800BE2F0[];
 extern u8 D_800BE900[];
@@ -173,111 +282,27 @@ void func_15007360(void) {
         result = func_151DCEF0(D_800BE900, 0x44, D_800BE2F0, 0x70);
     }
 }
-extern u8 D_800BE35A;
-extern s8 D_800E0BE0;
+extern s8 D_800E0BE0[];
 extern s8 D_800E0BFC;
 extern s8 D_8008FE30;
 void func_151DD9E4(s8 *, s8, s8 *);
 void func_151E7EF8(void);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15007440 CURRENT (3625) */
-void func_15007440(void) {
-    s32 shift;
-    s32 checksum;
-    s32 next;
-    s32 saved;
-    u8 *checksum_source;
-    u8 *copy_source;
-    s8 *destination;
-
-    func_151DD3A0(D_800BE900, 0, (s16 *)&D_800BE358, 0x20);
-    checksum = 0xCC;
-    checksum_source = &D_800BE35A;
-    shift = 2;
-checksum_loop:
-    next = (checksum + (*checksum_source << (shift & 3))) & 0xFFFF;
-    checksum = next;
-    shift++;
-    checksum_source++;
-    if (shift < 0x1E) {
-        goto checksum_loop;
-    }
-
-    saved = *(&D_800E0BE0 + 0x10);
-    if (next != D_800BE358) {
-        destination = &D_800E0BE0;
-clear_loop:
-        destination += 4;
-        destination[-4] = -1;
-        destination[-3] = -1;
-        destination[-2] = -1;
-        destination[-1] = -1;
-        if (destination != &D_800E0BFC) {
-            goto clear_loop;
-        }
-    } else {
-        destination = &D_800E0BE0;
-        copy_source = (u8 *)&D_800BE358;
-copy_loop:
-        destination += 4;
-        copy_source += 4;
-        destination[-4] = copy_source[-2];
-        destination[-3] = copy_source[-1];
-        destination[-2] = copy_source[0];
-        destination[-1] = copy_source[1];
-        if (destination != &D_800E0BFC) {
-            goto copy_loop;
-        }
-    }
-    *(&D_800E0BE0 + 0x10) = saved;
-    func_151DD9E4(&D_800E0BFC, saved, &D_800E0BE0);
-    func_151E7EF8();
-    D_8008FE30 = 1;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_15007440 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15007440.s")
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15007558 CURRENT (1589) */
 void func_15007558(void) {
-    volatile s32 result;
-    u32 dst;
-    s32 checksum;
-    s32 next;
-    s32 shift;
-    s8 value;
+    s32 i;
+    volatile s32 result; // FAKE: keeps the unused func_151DCEF0 result store at 0x18(sp)
+    u16 sum;
 
-    checksum = (s32)&D_800E0BE0;
-    dst = (u32)&D_800BE358;
-    do {
-        value = *(s8 *)checksum;
-        checksum++;
-        dst++;
-        *(u8 *)(dst + 1) = value;
-    } while ((u32)checksum < (u32)&D_800E0BFC);
-
-    checksum = 0xCC;
-    dst = (u32)&D_800BE35A;
-    shift = 2;
-loop:
-        checksum = (checksum +
-                (((u8 *)dst)[0] << (shift & 3)) +
-                (((u8 *)dst)[1] << ((shift + 1) & 3)) +
-                (((u8 *)dst)[2] << ((shift + 2) & 3)) +
-                (((u8 *)dst)[3] << ((shift + 3) & 3)));
-        next = checksum & 0xFFFF;
-        shift += 4;
-        checksum = next;
-        dst += 4;
-    if (shift != 0x1E) {
-        goto loop;
-    }
-    *(s16 *)&D_800BE358 = next;
+    for (i = 0; i < 0x1C; i++) D_800BE358[i + 2] = D_800E0BE0[i];
+    sum = 0xCC;
+    for (i = 2; i < 0x1E; i++) sum += D_800BE358[i] << (i & 3);
+    *(u16 *)D_800BE358 = sum;
     if (D_8002AC5C == 0) {
-        result = func_151DCEF0(D_800BE900, 0, (s16 *)&D_800BE358, 0x20);
+        result = func_151DCEF0(D_800BE900, 0, D_800BE358, 0x20);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15007558 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15007558.s")
 void func_15007644(void) {
 
 }
@@ -324,54 +349,11 @@ void func_15007750(s32 arg0) {
         D_800BE3EC = arg0;
     }
 }
-extern u8 D_800BE3F8[];
 extern s16 D_800BE3DC;
 extern s8 D_800BE3DE;
 extern s8 D_80082BC0;
 extern s8 D_800BE3DB;
 extern u8 D_800BE3D8[];
-extern u8 D_800D2E60[];
 extern u8 D_800D2E69[];
-extern u8 *D_800D2E4C;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15007778 CURRENT (1090) */
-void func_15007778(void) {
-    u32 dst;
-    u32 end;
-    u8 *entry;
-    s8 *flags;
-    s32 i;
-
-    *(s32 *)(D_800BE3F8 + 8) = -1;
-    *(s32 *)(D_800BE3F8 + 0x18) = -1;
-    *(s32 *)(D_800BE3F8 + 0x28) = -1;
-    ((s8 *)D_800BE3F8)[0xE] = -1;
-    ((s8 *)D_800BE3F8)[0x1E] = -1;
-    ((s8 *)D_800BE3F8)[0x2E] = -1;
-    D_800BE3DC = -1;
-    D_800BE3DE = 0;
-    D_80082BC0 = 1;
-    i = 0;
-clear_data:
-    entry = D_800D2E4C + i;
-    i++;
-    *entry = 0;
-    if (i < 0x1B) {
-        goto clear_data;
-    }
-    end = (u32)D_800D2E69;
-    dst = (u32)D_800D2E60;
-clear_flags:
-    dst++;
-    *(u8 *)(dst - 1) = 0;
-    if (dst < end) {
-        goto clear_flags;
-    }
-    flags = (s8 *)D_800BE3D8;
-    flags[0] = -1;
-    flags[1] = -1;
-    flags[2] = -1;
-    flags[3] = -1;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_15007778 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15007778.s")
