@@ -6,7 +6,6 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_15017930
- * - func_15017B20
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -87,7 +86,7 @@ typedef struct Game44C40Entry {
 } Game44C40Entry;
 
 void *func_10003C40(s32, s32, s32, s32);
-void func_15017B20(s32, u32);
+void func_15017B20();
 s32 func_1502B7F0(s32 *, s32, ...);
 extern u32 D_800D3094;
 extern s32 D_800D3098;
@@ -152,7 +151,85 @@ void func_15017930(s32 arg0) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_15017930 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_44C40/func_15017930.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_44C40/func_15017B20.s")
+typedef struct M6A3D0Cell {
+    u64 mask[3];
+    u8 count;
+    s16 minX, maxX, minY, maxY, minZ, maxZ;
+} M6A3D0Cell;
+
+void func_150A0D14(void *);
+void func_15017FA4();
+extern M6A3D0Cell *D_800D309C;
+extern u64 D_800D30A0[];
+extern u64 D_800D30B8[];
+
+void func_15017B20(Game44C40Entry *arg0, s32 arg1) {
+    s32 i;
+    s32 j;
+    u64 *bitsI;
+    u64 *bitsJ;
+    u64 *dst;
+    u64 maskI;
+    u64 maskJ;
+
+    D_800D309C = func_10003C40(arg1 * sizeof(M6A3D0Cell), 1, 1, 0);
+    for (i = 0; i < arg1; i++) {
+        func_150A0D14(&arg0[i]);
+        func_15017FA4(&arg0[i], &D_800D309C[i]);
+    }
+    func_100226F0(D_800D30A0, sizeof(u64) * 3);
+    for (i = 0; i < arg1; i++) {
+        if ((arg0[i].type & 3) == 3 || (arg0[i].pad16 & 8)) {
+            if (!(arg0[i].pad16 & 4)) {
+                D_800D30A0[i >> 6] |= ((u64)1 << (i & 0x3F));
+            }
+        }
+    }
+    func_100226F0(D_800D30B8, sizeof(u64) * 3);
+    for (i = 0; i < arg1; i++) {
+        if ((arg0[i].type & 3) != 3 && !(arg0[i].pad16 & 8) && !(arg0[i].pad16 & 4)) {
+            D_800D30B8[i >> 6] |= ((u64)1 << (i & 0x3F));
+        }
+    }
+    bitsI = D_800D30B8;
+    maskI = 1;
+    for (i = 0; i < arg1; i++) {
+        bitsJ = D_800D30B8;
+        D_800D309C[i].count = 0;
+        if (*bitsI & maskI) {
+            dst = (u64 *)&D_800D309C[i];
+            maskJ = 1;
+            func_100226F0(D_800D309C[i].mask, sizeof(u64) * 3);
+            for (j = 0; j < arg1; j++) {
+                if (*bitsJ & maskJ) {
+                    if (((D_800D309C[i].minX <= D_800D309C[j].minX && D_800D309C[j].minX < D_800D309C[i].maxX) ||
+                         (D_800D309C[j].minX < D_800D309C[i].minX && D_800D309C[i].minX < D_800D309C[j].maxX) ||
+                         (D_800D309C[i].minX < D_800D309C[j].maxX && D_800D309C[j].maxX < D_800D309C[i].maxX)) &&
+                        ((D_800D309C[i].minY <= D_800D309C[j].minY && D_800D309C[j].minY < D_800D309C[i].maxY) ||
+                         (D_800D309C[j].minY < D_800D309C[i].minY && D_800D309C[i].minY < D_800D309C[j].maxY) ||
+                         (D_800D309C[i].minY < D_800D309C[j].maxY && D_800D309C[j].maxY < D_800D309C[i].maxY)) &&
+                        ((D_800D309C[i].minZ <= D_800D309C[j].minZ && D_800D309C[j].minZ < D_800D309C[i].maxZ) ||
+                         (D_800D309C[j].minZ < D_800D309C[i].minZ && D_800D309C[i].minZ < D_800D309C[j].maxZ) ||
+                         (D_800D309C[i].minZ < D_800D309C[j].maxZ && D_800D309C[j].maxZ < D_800D309C[i].maxZ))) {
+                        *dst |= maskJ;
+                        D_800D309C[i].count++;
+                    }
+                }
+                maskJ <<= 1;
+                if (maskJ == 0) {
+                    bitsJ++;
+                    dst++;
+                    maskJ = 1;
+                }
+            }
+        }
+        maskI <<= 1;
+        if (maskI == 0) {
+            bitsI++;
+            maskI = 1;
+        }
+    }
+}
 typedef struct {
     s16 x, y, z;
     s16 sizeX, sizeY, sizeZ;

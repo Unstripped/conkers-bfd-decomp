@@ -3,19 +3,142 @@
 /*
  * Reviewed source unit: src/game/game_6A3D0.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_resource_helper_groups.md
- *
- * TODO: Implement these source-unit functions:
- * - func_1503CF20
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
+
+typedef struct M6A3D0ModelHeader {
+    void *unk0;
+    u32 unk4;
+    u32 **unk8;
+    u32 unkC;
+    s32 unk10;
+    u32 unk14;
+    u8 *unk18;
+    u32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u32 *unk28;
+    u32 unk2C;
+    u8 pad30[8];
+} M6A3D0ModelHeader;
+
+s32 *func_1502B6BC(u32 *, s32, s32, s32, s32, s32);
+void func_1503D438(s32 *, s32);
+void func_1503D368(s8 *, s32);
+s32 func_1503DC3C(s32);
+void func_1510CE60(s32, s32, s32, s32, void *);
+void func_1503D984(s32);
+s32 func_1503D804(s32);
+s32 func_150028BC(s32);
+s32 func_1503D774(s32, void *);
+s32 func_1503D660(s32, s32);
+void func_1503DD1C(s32);
+void func_10004074(void *);
+extern s32 D_800D19A0[];
+extern void *D_800C4020[];
+extern u32 **D_800C4488[];
+extern u32 *D_800C48F0[];
+extern s32 D_800C4BE0[];
+extern u8 *D_800C5338[];
+extern s32 D_800C5048[];
+extern u16 D_800C4310[];
+extern u16 D_800C57A0[];
+extern u16 D_800C4778[];
+extern u16 D_800C5628[];
+extern u16 D_800C4ED0[];
+extern void *D_800C6360[];
+extern s32 D_800C5C08[];
+extern s32 D_800C6070[];
 
 /* Semantic role: model_load_bank01_resources.
  * Install model-indexed geometry/draw/texture tables; this is a shared loader.
  * See docs/evidence/assets/naming/actor_representation_asset_semantics.md.
  */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_6A3D0/func_1503CF20.s")
-void func_1503D438(s32 *, s32);
+s32 func_1503CF20(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+    s32 result;
+    s32 i;
+    u32 size;
+    u32 tmp;
+    M6A3D0ModelHeader *hdr;
+
+    if (arg0 == 0xFF) {
+        return 0;
+    }
+    if (arg0 >= 0xBB) {
+        return 0;
+    }
+    result = 0;
+    if (D_800D19A0[arg0] != 0) {
+        return 0;
+    }
+    hdr = (M6A3D0ModelHeader *)func_1502B6BC(&size, 7, 0, 2, 1, arg0);
+    if (hdr == NULL) {
+        return 1;
+    }
+    D_800D19A0[arg0] = (s32)hdr + 0x38;
+    D_800C4020[arg0] = hdr->unk0;
+    D_800C4488[arg0] = hdr->unk8;
+    D_800C48F0[arg0] = hdr->unk28;
+    D_800C4BE0[arg0] = hdr->unk10;
+    D_800C5338[arg0] = hdr->unk18;
+    D_800C5048[arg0] = hdr->unk20;
+    D_800C4310[arg0] = hdr->unk4 >> 2;
+    tmp = (D_800C4020[arg0] != NULL) ? (u32)D_800C4020[arg0] : (u32)D_800C4488[arg0];
+    D_800C57A0[arg0] = (tmp - (u32)hdr - 0x38) >> 4;
+    D_800C4778[arg0] = hdr->unkC >> 2;
+    for (i = 0; i < D_800C4778[arg0]; i++) {
+        func_1503D438((s32 *)&D_800C4488[arg0][i], (s32)hdr);
+        func_1503D368((s8 *)D_800C4488[arg0][i], (s32)hdr);
+    }
+    tmp = hdr->unk2C >> 2;
+    for (i = 0; i < tmp; i++) {
+        func_1503D438((s32 *)&D_800C48F0[arg0][i], (s32)hdr);
+        func_1503D368((s8 *)D_800C48F0[arg0][i], (s32)hdr);
+    }
+    D_800C5628[arg0] = hdr->unk1C / 12;
+    D_800C4ED0[arg0] = hdr->unk14 >> 4;
+    if (arg3 != 0) {
+        result |= func_1503DC3C(arg0);
+        if (result == 0) {
+            for (i = 0; i < D_800C4778[arg0]; i++) {
+                func_1510CE60((s32)D_800C4488[arg0][i], 0, 0, 0x3E, 0);
+            }
+        }
+    }
+    if (result == 0) {
+        func_1503D984(arg0);
+        result |= func_1503D804(arg0);
+    }
+    if (result == 0 && ((arg2 != NULL && (*(s32 *)((u8 *)arg2 + 0x18) & 0x4000)) || (arg4 & 1))) {
+        if (func_150028BC(arg0) != 0) {
+            result |= 8;
+        }
+    }
+    if (result == 0) {
+        result |= func_1503D774(arg0, 0);
+        if (result == 0) {
+            result |= func_1503D660(arg0, 0);
+        }
+    }
+    if (result != 0) {
+        if (D_800C6360[arg0] != NULL) {
+            func_10004074(D_800C6360[arg0]);
+        }
+        func_1503DD1C(arg0);
+        if (D_800C5C08[arg0] != 0) {
+            func_10004074((void *)D_800C5C08[arg0]);
+            D_800C5C08[arg0] = 0;
+        }
+        if (D_800C6070[arg0] != 0) {
+            func_10004074((void *)D_800C6070[arg0]);
+            D_800C6070[arg0] = 0;
+        }
+        if (D_800D19A0[arg0] != 0) {
+            func_10004074((void *)(D_800D19A0[arg0] - 0x38));
+            D_800D19A0[arg0] = 0;
+        }
+    }
+    return result;
+}
 
 void func_1503D368(s8 *arg0, s32 arg1) {
     s32 i;
@@ -162,7 +285,6 @@ s32 func_1503D660(s32 arg0, s32 arg1) {
     func_1503D510(arg0);
     return 0;
 }
-s32 *func_1502B6BC(u32 *, s32, s32, s32, s32, s32);
 extern s32 D_800D1C90[];
 
 /* Semantic role: model_load_bank11_defaults.
@@ -187,8 +309,6 @@ s32 func_1503D774(s32 arg0, void *arg1) {
     return 0;
 }
 void *func_10003C40(s32, s32, s32, s32);
-extern void *D_800C4020[];
-extern void *D_800C6360[];
 extern s32 D_800D19A0[];
 
 s32 func_1503D804(s32 arg0) {
@@ -223,7 +343,6 @@ s32 func_1503D804(s32 arg0) {
     }
     return 0;
 }
-extern u32 **D_800C4488[];
 extern s16 D_800C5918[];
 
 /* Display-list layers per model; the binary keeps this loop (a1 steps by 4 to 4). */
@@ -251,7 +370,6 @@ void func_1503D984(s32 model) {
     }
     D_800C5918[model] = count;
 }
-extern s32 D_800D19A0[];
 
 /* Partial header at stream address - 0x38; the preceding bytes are opaque. */
 typedef struct Game6A3D0StreamHeader {
@@ -283,12 +401,7 @@ s32 func_1503DA3C(s32 arg0, s32 arg1) {
     return var_v1;
 }
 s32 func_1503CF20(s32, s32, void *, s32, s32);
-void func_150028BC(s32);
-s32 func_1503DC3C(s32);
 s32 func_15084044(void *, s32);
-void func_1510CE60(s32, s32, s32, s32, void *);
-extern s32 D_800C5C08[];
-extern u16 D_800C4778[];
 extern u8 *D_800C5338[];
 extern u16 D_800C5628[];
 
@@ -321,8 +434,6 @@ s32 func_1503DA9C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 extern s32 func_1510D0EC(s32, s32 *, s32, s32);
 extern void func_1510D7AC(s32 arg0);
-extern u8 *D_800C5338[];
-extern u16 D_800C5628[];
 
 /* Semantic role: model_load_descriptor_flat_textures.
  * Twelve-byte descriptors supply flat IDs at +4 and receive loaded bases at +0.

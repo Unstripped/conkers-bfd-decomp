@@ -59,6 +59,11 @@ __osEepStatus = 0x151DD710;
 __conker_game_eepPifRam = 0x800E0A30;
 __conker_eeprom_wait = 0x151DCFD8;
 
+/* IDO's u64 shift helpers for native `<<`/`>>` in game C (libultra ll.o):
+ * docs/evidence/libraries/game_sdk_ll_shift_helpers.md. */
+__ull_rshift = 0x10026800;
+__ll_lshift = 0x100268A4;
+
 /* Controller objects: docs/evidence/libraries/game_sdk_controller_objects.md. */
 osGetTime = 0x10024F40;
 osClockRate = 0x8002BD10;
