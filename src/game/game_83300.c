@@ -1032,12 +1032,12 @@ extern f32 D_800994CC;
 extern f32 D_800994D0;
 extern u8 D_800CC27C;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1505A3A8 CURRENT (20) */
 void func_1505A3A8(f32 arg0, void *arg1, f32 arg2, f32 arg3, u8 arg4) {
     u8 temp_v0;
+    f32 dummy = arg3; // FAKE: dead copy numbers arg3 before arg2 so arg2 gets $f20
 
-    arg3 *= D_800D1550;
     arg2 *= D_800D1550;
+    arg3 *= D_800D1550;
     if ((D_800CC27C != 0) && (*(f32 *)((u8 *)arg1 + 0x28) < 5.0f) && (*(s32 *)((u8 *)arg1 + 0) != 0x1E)) {
         arg2 = 0.0f;
     }
@@ -1081,23 +1081,21 @@ void func_1505A3A8(f32 arg0, void *arg1, f32 arg2, f32 arg3, u8 arg4) {
         arg2 += arg3;
     }
     if (arg0 < *(f32 *)((u8 *)arg1 + 0x3C)) {
-        *(f32 *)((u8 *)arg1 + 0x3C) = (f32) (*(f32 *)((u8 *)arg1 + 0x3C) - arg3);
+        *(f32 *)((u8 *)arg1 + 0x3C) = *(f32 *)((u8 *)arg1 + 0x3C) - arg3;
         if (*(f32 *)((u8 *)arg1 + 0x3C) < arg0) {
-            goto block_32;
+            *(f32 *)((u8 *)arg1 + 0x3C) = arg0;
         }
     } else {
         if ((arg0 - 1.0f) < *(f32 *)((u8 *)arg1 + 0x3C)) {
             arg2 *= D_800994D0;
         }
-        *(f32 *)((u8 *)arg1 + 0x3C) = (f32) (*(f32 *)((u8 *)arg1 + 0x3C) + arg2);
+        *(f32 *)((u8 *)arg1 + 0x3C) = *(f32 *)((u8 *)arg1 + 0x3C) + arg2;
         if (arg0 < *(f32 *)((u8 *)arg1 + 0x3C)) {
-block_32:
             *(f32 *)((u8 *)arg1 + 0x3C) = arg0;
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1505A3A8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505A3A8.s")
+
 extern f32 D_800994D4;
 
 f32 func_1505A5CC(void *arg0) {
