@@ -13,6 +13,7 @@ make -j4` (must exit 0 printing both tools/project.py GATE_OK_LINES), `make expe
 files with functions (data-only files skipped). Prints `NAMES_WINDOW_OK gate=<sha> renamed=<n> refused=<n>` or
 `NAMES_WINDOW_FAIL: <step>`; the ledger commit is left to the caller (`drafts/quality`)."""
 import argparse
+import glob
 import os
 import re
 import subprocess
@@ -160,6 +161,15 @@ def main(argv=None):
             if o[2] == n[2] and os.path.exists(src_inc) and not os.path.exists(dst_inc):
                 open(dst_inc, "w", newline="\n").write(open(src_inc).read())
                 aliases.append(dst_inc)
+        # likewise the GLOBAL_ASM #includes of REV's text name the old asm/nonmatchings file of a renamed function
+        for kind, _, o, n in ok_syms:
+            if kind != "func":
+                continue
+            for src_s in glob.glob(os.path.join(ROOT, "asm", "**", "nonmatchings", "**", f"{n}.s"), recursive=True):
+                dst_s = os.path.join(os.path.dirname(src_s), f"{o}.s")
+                if not os.path.exists(dst_s):
+                    open(dst_s, "w", newline="\n").write(open(src_s).read())
+                    aliases.append(dst_s)
         try:
             r = run(["uv", "run", "tools/quality.py", "carry", "--rev", f"{gate}^", "--unit", a.unit, *funcs])
         finally:
