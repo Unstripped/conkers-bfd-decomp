@@ -923,10 +923,8 @@ void func_1519E818(void *arg0, void *arg1, u8 arg2) {
             *(s32 *)temp_v0 = *(s32 *)((u8 *)arg1 + 4);
             *(u8 *)(temp_v0 + 4) = *(u8 *)((u8 *)arg1 + 9);
         } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)temp_v0) {
-            u8 *dst = temp_v0; // FAKE: redundant alias of temp_v0 for the swap stores
-
-            *(s32 *)dst = *(s32 *)arg1;
-            *(u8 *)(dst + 4) = *(u8 *)((u8 *)arg1 + 8);
+            *(s32 *)temp_v0 = *(s32 *)arg1;
+            *(u8 *)(temp_v0 + 4) = *(u8 *)((u8 *)arg1 + 8);
         }
     }
 }
