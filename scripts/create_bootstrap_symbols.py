@@ -7,11 +7,12 @@ encode their target address, so a raw-assembly bootstrap can safely define
 only otherwise unresolved labels from their names. This file is generated
 under ``build/`` and is superseded by real symbols as the project is mapped.
 
-Named data symbols (``name = 0xADDR;`` lines of the segment's symbol file, e.g.
+Named data symbols (``name = 0xADDR;`` lines of the ``--symbol-file`` files, e.g.
 a renamed ``D_`` global) carry no address in their name. Game data and main
-bss are not defined globally by any linked object, so a named entry the
-sources reference gets the same ``PROVIDE``. ``PROVIDE`` never overrides a real
-definition. ``type:func`` entries are skipped because code always defines them.
+bss are not defined globally by any linked object, and main and game code read
+each other's data, so a named entry any source of the link references gets the
+same ``PROVIDE``. ``PROVIDE`` never overrides a real definition. ``type:func``
+entries are skipped because code always defines them.
 """
 
 from __future__ import annotations

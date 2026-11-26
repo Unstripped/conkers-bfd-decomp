@@ -76,6 +76,14 @@ class BootstrapSymbolsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bootstrap_symbols.read_symbol_files([symbol_file])
 
+    def test_rejects_a_name_bound_to_different_addresses_in_two_segment_files(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            (root / "us.txt").write_text("frameTicks = 0x800BE9E4;\n", encoding="utf-8")
+            (root / "game-us.txt").write_text("frameTicks = 0x800BE9E8;\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                bootstrap_symbols.read_symbol_files([root / "us.txt", root / "game-us.txt"])
+
     def test_rejects_an_address_named_entry_with_another_address(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             symbol_file = Path(temporary_directory) / "us.txt"
