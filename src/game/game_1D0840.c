@@ -938,18 +938,18 @@ void func_151A4CE0(void *arg0, void *arg1, u8 arg2) {
 
     temp_v0 = *(void **)((u8 *)arg0 + 0x98);
     if (arg2 == 0) {
-        if ((*(s32 *)((u8 *)temp_v0 + 0) == *(s32 *)((u8 *)arg1 + 0)) || (*(u8 *)((u8 *)temp_v0 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
+        if ((*(s32 *)((u8 *)temp_v0) == *(s32 *)((u8 *)arg1)) || (*(u8 *)((u8 *)temp_v0 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
             func_151A4E9C(arg0);
         }
     } else if (arg2 == 0x2D) {
-        value = *(s32 *)((u8 *)arg1 + 0);
-        if (value == *(s32 *)((u8 *)temp_v0 + 0)) {
-            *(s32 *)((u8 *)temp_v0 + 0) = *(s32 *)((u8 *)arg1 + 4);
+        value = *(s32 *)((u8 *)arg1);
+        if (value == *(s32 *)((u8 *)temp_v0)) {
+            *(s32 *)((u8 *)temp_v0) = *(s32 *)((u8 *)arg1 + 4);
             *(u8 *)((u8 *)temp_v0 + 4) = (u8) *(u8 *)((u8 *)arg1 + 9);
             return;
         }
-        if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)((u8 *)temp_v0 + 0)) {
-            *(s32 *)((u8 *)temp_v0 + 0) = value;
+        if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)((u8 *)temp_v0)) {
+            *(s32 *)((u8 *)temp_v0) = value;
             *(u8 *)((u8 *)temp_v0 + 4) = *(u8 *)((u8 *)arg1 + 8);
         }
     }
