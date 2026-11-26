@@ -185,7 +185,22 @@ for src in "$@"; do
 done
 echo GATE_OK
 if [ -n "$msg" ]; then
-  [ "$(git rev-parse HEAD)" = "$head" ] || { echo "COMMIT_FAILED: HEAD moved during the gate"; exit 1; }
+  now=$(git rev-parse HEAD)
+  if [ "$now" != "$head" ]; then
+    # HEAD moved while the gate built: still commit when the new commits touch neither the gated
+    # files nor any build input (include/, config/, scripts/, tools/, lib/, asm/, assets/, Makefile,
+    # handwritten_asm.json, data_inc*): independent src/ files were gated by their own commits.
+    moved=$(git diff --name-only "$head" "$now" | tr -d '\r') || exit 1
+    for p in $moved; do
+      case "$p" in
+        include/*|config/*|scripts/*|tools/*|lib/*|asm/*|assets/*|Makefile|handwritten_asm.json|data_inc*)
+          echo "COMMIT_FAILED: HEAD moved during the gate (build input $p)"; exit 1 ;;
+      esac
+      for f in "$@" $extra; do
+        [ "$p" = "$f" ] && { echo "COMMIT_FAILED: HEAD moved during the gate (gated file $p)"; exit 1; }
+      done
+    done
+  fi
   drafts=$(python3 tools/unit_check.py drafts --prune "$@" | tr -d '\r') || exit 1
   git add -A -- "$@" $drafts $extra && git commit -q -m "$msg" -- "$@" $drafts $extra || { echo "COMMIT_FAILED"; exit 1; }
   echo "COMMITTED $(git rev-parse --short HEAD)"
