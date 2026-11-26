@@ -70,9 +70,9 @@ void func_151BFDA0(void *arg0, f32 *arg1, s32 arg2, u8 arg3, s32 arg4) {
     } effect;
 
     func_151C0418(arg0, arg3, arg4);
-    func_151C04F8((s32)arg0, arg3, arg4);
-    func_151C05A4((s32)arg0, arg3, arg4);
-    func_151C05F0((s32)arg0, arg3, arg4);
+    func_151C04F8(arg0, arg3, arg4);
+    func_151C05A4(arg0, arg3, arg4);
+    func_151C05F0(arg0, arg3, arg4);
     if ((u8)arg2 != 0) {
         effect.velocity.x = -arg1[0];
         effect.velocity.y = -arg1[1];
@@ -113,9 +113,9 @@ void func_151BFE84(void *arg0, void *arg1, void *arg2,
     } Lower;
 
     func_151C0418(arg1, arg4, arg5);
-    func_151C04F8((s32)arg1, arg4, arg5);
-    func_151C05A4((s32)arg1, arg4, arg5);
-    func_151C05F0((s32)arg1, arg4, arg5);
+    func_151C04F8(arg1, arg4, arg5);
+    func_151C05A4(arg1, arg4, arg5);
+    func_151C05F0(arg1, arg4, arg5);
     if (arg0 != 0 && (u8)arg3 != 0) {
         Vec3 first;
         Vec3 second;

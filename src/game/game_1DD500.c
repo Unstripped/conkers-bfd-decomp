@@ -316,8 +316,8 @@ void func_151B0B88(u8 *arg0) {
 
                 if (node->object != NULL) {
                     node->object->previous = node->object->position;
-                    func_15143134(list->owner->kind == 0x36 ? &D_800AA1DC[i].offset : &D_800AA12C[i].offset,
-                                  &node->object->position,
+                    func_15143134(list->owner->kind == 0x36 ? &D_800AA1DC[i].offset.x : &D_800AA12C[i].offset.x,
+                                  &node->object->position.x,
                                   list->owner->kind == 0x36 ? (D_800AA1DC[i].joint << 6) + list->owner->transform : (D_800AA12C[i].joint << 6) + list->owner->transform);
                     node->state -= D_800BE9E4;
                     if (node->state < 0) {
@@ -395,7 +395,7 @@ void func_151B0B88(u8 *arg0) {
                         motion.field12 = func_150ADA20() % 5 + 4;
                         motion.field13 = func_150ADA20() % 5 + 4;
                         motion.fieldC = (func_150ADA68() * 506.0f + D_800AA2E8) * D_800AA2EC;
-                        func_15143134(&D_800AA12C[index].offset, &packet.position, (D_800AA12C[index].joint << 6) + list->owner->transform);
+                        func_15143134(&D_800AA12C[index].offset.x, &packet.position.x, (D_800AA12C[index].joint << 6) + list->owner->transform);
                         packet.direction = packet.position;
                         result = func_1513D524(&packet, 0x11, 0, 0, 0x10, ((func_150ADA20() % 1) ? 1 : 0) | 2, 0x28, arg0[0xC], arg0[1]);
                         head->object = result;

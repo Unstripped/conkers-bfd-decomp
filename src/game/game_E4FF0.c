@@ -14,16 +14,15 @@
 #pragma GLOBAL_ASM("asm/nonmatchings/game_E4FF0/func_150B7B40.s")
 f32 func_150ADA68(void);
 void func_15143794(s16, s16, f32, void *);
-struct Game1B7870Vector;
-void *func_1518A3C0(struct Game1B7870Vector *, struct Game1B7870Vector *, f32, struct Game1B7870Vector *, struct Game1B7870Vector *, f32, f32, u8, s16, u8, s32, u8, s32);
+void *func_1518A3C0(Vec3f *, Vec3f *, f32, Vec3f *, Vec3f *, f32, f32, u8, s16, u8, s32, u8, s32);
 
 void func_150B82D0(f32 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
     s16 yaw;
     s16 pitch;
-    f32 position[3];
-    f32 rotation[3];
-    f32 velocity[3];
-    f32 acceleration[3];
+    Vec3f position;
+    Vec3f rotation;
+    Vec3f velocity;
+    Vec3f acceleration;
     s32 count;
 
     count = (func_150ADA20() % 26U) + 0x23;
@@ -31,23 +30,23 @@ void func_150B82D0(f32 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
         do {
             yaw = func_150ADA20() & 0xFF;
             pitch = (func_150ADA20() % 61U) - 0x3F;
-            func_15143794(yaw, pitch, *arg2, position);
-            position[1] *= *arg3;
-            position[0] += arg0[0];
-            position[1] += arg0[1];
-            position[2] += arg0[2];
-            rotation[0] = func_150ADA68() * 360.0f;
-            rotation[1] = func_150ADA68() * 360.0f;
-            rotation[2] = func_150ADA68() * 360.0f;
+            func_15143794(yaw, pitch, *arg2, &position);
+            position.y *= *arg3;
+            position.x += arg0[0];
+            position.y += arg0[1];
+            position.z += arg0[2];
+            rotation.x = func_150ADA68() * 360.0f;
+            rotation.y = func_150ADA68() * 360.0f;
+            rotation.z = func_150ADA68() * 360.0f;
             func_15143794(yaw, pitch,
                            (func_150ADA68() * 1221.0f + 1806.0f) * 0.00999999978f,
-                           velocity);
-            acceleration[0] = (func_150ADA68() * 3140.0f + -1570.0f) * 0.00999999978f;
-            acceleration[1] = 0.0f;
-            acceleration[2] = (func_150ADA68() * 3140.0f + -1570.0f) * 0.00999999978f;
-            func_1518A3C0(position, rotation,
+                           &velocity);
+            acceleration.x = (func_150ADA68() * 3140.0f + -1570.0f) * 0.00999999978f;
+            acceleration.y = 0.0f;
+            acceleration.z = (func_150ADA68() * 3140.0f + -1570.0f) * 0.00999999978f;
+            func_1518A3C0(&position, &rotation,
                            (func_150ADA68() * 104.0f + 78.0f) * 0.001f,
-                           velocity, acceleration,
+                           &velocity, &acceleration,
                            (func_150ADA68() * 633.0f + -1064.0f) * 0.001f,
                            0.94253397f, 1, (func_150ADA20() % 51U) + 0x4B,
                            0, 0, 0xFF, 1);

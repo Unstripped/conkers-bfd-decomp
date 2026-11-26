@@ -54,7 +54,7 @@ void func_150E8B1C(u8 *arg0) {
     f32 *state;
     f32 *reference;
     Game115F30WeightedNode *node;
-    s32 result;
+    u8 *result;
     f32 packet[6];
     f32 dx;
     f32 dy;
@@ -199,7 +199,7 @@ void func_150E9178(u8 *arg0) {
     f32 *state;
     f32 *reference;
     Game115F30WeightedNode *node;
-    s32 result;
+    u8 *result;
     Game115F30SpawnPacket packet;
     f32 dx;
     f32 dy;

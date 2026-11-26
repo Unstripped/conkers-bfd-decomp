@@ -360,7 +360,7 @@ void func_15150D1C(Game150D1CConfig *arg0, u8 arg1, s32 arg2) {
 
 typedef struct {
     s32 countBase, countRange;
-    f32 position[3];
+    Vec3f position;
     f32 speedBase, speedRange;
     s16 angleBase, angleRange, pitchBase, pitchRange;
     f32 directionBase, directionRange, jitter;
@@ -370,34 +370,33 @@ typedef struct {
 } Game150F90Config;
 
 void func_15143794(s16, s16, f32, void *);
-struct Game1B7870Vector;
-void *func_1518A3C0(struct Game1B7870Vector *, struct Game1B7870Vector *, f32, struct Game1B7870Vector *, struct Game1B7870Vector *, f32, f32, u8, s16, u8, s32, u8, s32);
+void *func_1518A3C0(Vec3f *, Vec3f *, f32, Vec3f *, Vec3f *, f32, f32, u8, s16, u8, s32, u8, s32);
 
 void func_15150F90(Game150F90Config *arg0, u8 arg1, u8 arg2, s32 arg3) {
-    f32 jitter[3];
+    Vec3f jitter;
     f32 width;
     s32 count;
-    f32 angles[3];
-    f32 direction[3];
+    Vec3f angles;
+    Vec3f direction;
 
     width = arg0->jitter + arg0->jitter;
-    jitter[1] = 0.0f;
+    jitter.y = 0.0f;
     count = (func_150ADA20() % (u32)(arg0->countRange + 1)) + arg0->countBase;
     if (count != 0) {
         do {
-            angles[0] = func_150ADA68() * 360.0f;
-            angles[1] = func_150ADA68() * 360.0f;
-            angles[2] = func_150ADA68() * 360.0f;
+            angles.x = func_150ADA68() * 360.0f;
+            angles.y = func_150ADA68() * 360.0f;
+            angles.z = func_150ADA68() * 360.0f;
             func_15143794(
                 (s16)((func_150ADA20() % (u32)(arg0->angleRange + 1)) + arg0->angleBase),
                 (s16)((func_150ADA20() % (u32)(arg0->pitchRange + 1)) + arg0->pitchBase),
                 func_150ADA68() * arg0->directionRange + arg0->directionBase,
-                direction);
-            jitter[0] = func_150ADA68() * width - arg0->jitter;
-            jitter[2] = func_150ADA68() * width - arg0->jitter;
-            func_1518A3C0(arg0->position, angles,
+                &direction);
+            jitter.x = func_150ADA68() * width - arg0->jitter;
+            jitter.z = func_150ADA68() * width - arg0->jitter;
+            func_1518A3C0(&arg0->position, &angles,
                 func_150ADA68() * arg0->speedRange + arg0->speedBase,
-                direction, jitter,
+                &direction, &jitter,
                 func_150ADA68() * arg0->sizeRange + arg0->sizeBase,
                 arg0->scale, arg0->kind,
                 (func_150ADA20() % (u32)(arg0->lifeRange + 1)) + arg0->lifeBase,
