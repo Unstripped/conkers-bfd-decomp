@@ -1,1 +1,4 @@
 # Cleanup: pending units
+
+## Blocked owner/header changes
+- types stream (from NamesFast, names batch struct108/struct127): in include/types.h retype `struct108.unk3D4` (line 707) from `struct127 *` to `struct126 *`: it holds `struct127.unk31C` (`struct126 *`, line 598), assigned with an explicit cast at game_83300.c:3491 `arg0->camera->unk3D4 = (struct127 *)arg0->unk31C;` and read at struct126 offsets (camera_camera.c:2298 `unk3D4->unk197`, the byte game_981E0.c:3775 reads as `unk31C->unk197`; raw `(*(u8 **)(arg0 + 0x3D4))[0x197]` at camera_camera.c:271). Then drop the cast at game_83300.c:3491 and the `// used (is this actually 127?)` comment on `unk31C` (line 598): it is a struct126 (per-player: `grenade_count` at 0x19A). Do together with the playerData names window (game_83300.c is touched by both).
