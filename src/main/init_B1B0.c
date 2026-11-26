@@ -1340,10 +1340,7 @@ lookup_outgoing:
             goto simple_transition;
         }
         return;
-    } else {
-        goto fallback_lookup;
     }
-fallback_lookup:
     if (arg1 != 0) {
         outgoing = func_8000B1FC(arg1);
         if (outgoing != 0) {

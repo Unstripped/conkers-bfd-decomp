@@ -306,57 +306,52 @@ void func_1509BBA0(s32 mode) {
         return;
     }
     func_1509C228();
-    index = 0;
-    if ((s32)D_800D2F48.count > 0) {
-        do {
-            key = node->key & 0x3FF;
-            D_800D2E48 = key;
-            flags = node->key;
-            marked = flags & 0x8000;
+    for (index = 0; index < (s32)D_800D2F48.count; index++) {
+        key = node->key & 0x3FF;
+        D_800D2E48 = key;
+        flags = node->key;
+        marked = flags & 0x8000;
+        if (marked != 0) {
+            node = node->next;
+            continue;
+        }
+        if (mode == 4) {
+            if (*(u8 *)((key >> 3) + (u32)D_800D2E4C) & (1 << (key & 7))) {
+                D_8003C8E0 = 0x06000002;
+                func_150ADAF0(&node->key, 4);
+                D_8003C8E0 = 0;
+                D_800D2E70[key] = 3;
+                node->key |= 0x8000;
+                node = node->next;
+                continue;
+            }
+        } else if (!(*(u8 *)((key >> 3) + (u32)D_800D2E4C) & (1 << (key & 7)))) {
+            if (flags & 0x4000) {
+                D_8003C8E0 = 0x06000003;
+                func_150ADAF0(&node->key, 1);
+                D_8003C8E0 = 0;
+                marked = (flags = node->key &= 0xBFFF) & 0x8000;
+            }
             if (marked != 0) {
                 node = node->next;
-                goto loop_tail;
+                continue;
             }
-            if (mode == 4) {
-                if (*(u8 *)((key >> 3) + (u32)D_800D2E4C) & (1 << (key & 7))) {
-                    D_8003C8E0 = 0x06000002;
-                    func_150ADAF0(&node->key, 4);
+            if (!(flags & 0x2000) || (D_800BE9F0 == *(u16 *)((u8 *)node + 2))) {
+                if (mode == 2 || ((mode == 1) && !(flags & 0x400))) {
+                    D_8003C8E0 = 0x06000004;
+                    func_150ADAF0(&node->key, mode);
                     D_8003C8E0 = 0;
-                    D_800D2E70[key] = 3;
-                    node->key |= 0x8000;
-                    node = node->next;
-                    goto loop_tail;
                 }
-            } else if (!(*(u8 *)((key >> 3) + (u32)D_800D2E4C) & (1 << (key & 7)))) {
-                if (flags & 0x4000) {
-                    D_8003C8E0 = 0x06000003;
-                    func_150ADAF0(&node->key, 1);
-                    D_8003C8E0 = 0;
-                    marked = (flags = node->key &= 0xBFFF) & 0x8000;
-                }
-                if (marked != 0) {
-                    node = node->next;
-                    goto loop_tail;
-                }
-                if (!(flags & 0x2000) || (D_800BE9F0 == *(u16 *)((u8 *)node + 2))) {
-                    if (mode == 2 || ((mode == 1) && !(flags & 0x400))) {
-                        D_8003C8E0 = 0x06000004;
-                        func_150ADAF0(&node->key, mode);
-                        D_8003C8E0 = 0;
-                    }
-                    if (mode == 2) {
-                        D_800D2E70[key] = 1;
-                    }
-                } else {
-                    D_800D2E70[key] = 2;
+                if (mode == 2) {
+                    D_800D2E70[key] = 1;
                 }
             } else {
-                D_800D2E70[key] = 3;
+                D_800D2E70[key] = 2;
             }
-            node = node->next;
-loop_tail:
-            index++;
-        } while (index < (s32)D_800D2F48.count);
+        } else {
+            D_800D2E70[key] = 3;
+        }
+        node = node->next;
     }
     if (D_800D2F58 != 0) {
         D_800D2F58 = 0;
