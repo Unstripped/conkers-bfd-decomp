@@ -472,7 +472,7 @@ void *func_15142444(u8 arg0, void *arg1) {
         }
         return 0;
     }
-    if ((arg1 != 0) && (*(s32 *)((u8 *)arg1 + 0) != 0) && (arg0 == *(u8 *)((u8 *)arg1 + 0x3B))) {
+    if ((arg1 != 0) && (*(s32 *)((u8 *)arg1) != 0) && (arg0 == *(u8 *)((u8 *)arg1 + 0x3B))) {
         if (*(s32 *)((u8 *)arg1 + 0x1D4) != 0) {
             return arg1;
         }
@@ -586,7 +586,7 @@ void func_15142914(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     *(f32 *)((u8 *)arg0 + 0x30) = arg6;
     *(f32 *)((u8 *)arg0 + 0x34) = arg7;
     *(f32 *)((u8 *)arg0 + 0x38) = arg8;
-    *(f32 *)((u8 *)arg0 + 0) = (f32) (*(f32 *)((u8 *)arg0 + 0) * arg1);
+    *(f32 *)((u8 *)arg0) = (f32) (*(f32 *)((u8 *)arg0) * arg1);
     *(f32 *)((u8 *)arg0 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 4) * arg1);
     *(f32 *)((u8 *)arg0 + 8) = (f32) (*(f32 *)((u8 *)arg0 + 8) * arg1);
     *(f32 *)((u8 *)arg0 + 0x10) = (f32) (*(f32 *)((u8 *)arg0 + 0x10) * arg2);
@@ -963,7 +963,7 @@ void func_15143794(s16 arg0, s16 arg1, f32 arg2, void *arg3) {
     fourth = func_151423D8(angle1);
     temp_ft4 = -arg2 * fourth;
     temp_fv1 = arg2 * sp1C;
-    *(f32 *)((u8 *)arg3 + 0) = (f32) (temp_fv1 * sp20);
+    *(f32 *)((u8 *)arg3) = (f32) (temp_fv1 * sp20);
     *(f32 *)((u8 *)arg3 + 4) = temp_ft4;
     *(f32 *)((u8 *)arg3 + 8) = (f32) (temp_fv1 * sp24);
 }
@@ -1187,7 +1187,7 @@ f32 func_15143E64(void *arg0) {
     f32 temp_fa1;
     f32 temp_fv1;
 
-    temp_fv1 = *(f32 *)((u8 *)arg0 + 0);
+    temp_fv1 = *(f32 *)((u8 *)arg0);
     temp_fa0 = *(f32 *)((u8 *)arg0 + 4);
     temp_fa1 = *(f32 *)((u8 *)arg0 + 8);
     return sqrtf((temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0) + (temp_fa1 * temp_fa1));
@@ -1614,7 +1614,7 @@ void func_1514470C(Game16EE20SampleRegion *arg0, f32 *arg1) {
     }
 }
 f32 func_15144A74(void *arg0, void *arg1) {
-    return *(f32 *)((u8 *)arg0 + 8) * *(f32 *)((u8 *)arg1 + 8) + (*(f32 *)((u8 *)arg0 + 4) * *(f32 *)((u8 *)arg1 + 4) + *(f32 *)((u8 *)arg1 + 0) * *(f32 *)((u8 *)arg0 + 0));
+    return *(f32 *)((u8 *)arg0 + 8) * *(f32 *)((u8 *)arg1 + 8) + (*(f32 *)((u8 *)arg0 + 4) * *(f32 *)((u8 *)arg1 + 4) + *(f32 *)((u8 *)arg1) * *(f32 *)((u8 *)arg0));
 }
 extern s32 D_800DBFF0;
 
@@ -1798,9 +1798,9 @@ s32 func_15144E80(void *arg0, void *arg1, void *arg2, void *arg3) {
     return 1;
 }
 void func_151450B4(void *arg0, void *arg1, void *arg2) {
-    *(f32 *)((u8 *)arg2 + 0) = (f32) ((*(f32 *)((u8 *)arg0 + 4) * *(f32 *)((u8 *)arg1 + 8)) - (*(f32 *)((u8 *)arg1 + 4) * *(f32 *)((u8 *)arg0 + 8)));
-    *(f32 *)((u8 *)arg2 + 4) = (f32) ((*(f32 *)((u8 *)arg0 + 8) * *(f32 *)((u8 *)arg1 + 0)) - (*(f32 *)((u8 *)arg1 + 8) * *(f32 *)((u8 *)arg0 + 0)));
-    *(f32 *)((u8 *)arg2 + 8) = (f32) ((*(f32 *)((u8 *)arg0 + 0) * *(f32 *)((u8 *)arg1 + 4)) - (*(f32 *)((u8 *)arg1 + 0) * *(f32 *)((u8 *)arg0 + 4)));
+    *(f32 *)((u8 *)arg2) = (f32) ((*(f32 *)((u8 *)arg0 + 4) * *(f32 *)((u8 *)arg1 + 8)) - (*(f32 *)((u8 *)arg1 + 4) * *(f32 *)((u8 *)arg0 + 8)));
+    *(f32 *)((u8 *)arg2 + 4) = (f32) ((*(f32 *)((u8 *)arg0 + 8) * *(f32 *)((u8 *)arg1)) - (*(f32 *)((u8 *)arg1 + 8) * *(f32 *)((u8 *)arg0)));
+    *(f32 *)((u8 *)arg2 + 8) = (f32) ((*(f32 *)((u8 *)arg0) * *(f32 *)((u8 *)arg1 + 4)) - (*(f32 *)((u8 *)arg1) * *(f32 *)((u8 *)arg0 + 4)));
 }
 s32 func_15145128(Vec3f *arg0, Vec3f *arg1,
     f32 *arg2, f32 *arg3) {
@@ -1909,7 +1909,7 @@ s32 func_151454BC(u8 arg0, f32 arg1, void *arg2) {
     void *temp_v0;
 
     temp_v0 = (void *)func_15144B34((s32) arg0);
-    temp_fv0 = *(f32 *)((u8 *)arg2 + 0) - *(f32 *)((u8 *)temp_v0 + 0);
+    temp_fv0 = *(f32 *)((u8 *)arg2) - *(f32 *)((u8 *)temp_v0);
     temp_fv1 = *(f32 *)((u8 *)arg2 + 4) - *(f32 *)((u8 *)temp_v0 + 4);
     temp_fa0 = *(f32 *)((u8 *)arg2 + 8) - *(f32 *)((u8 *)temp_v0 + 8);
     if ((arg1 * arg1) < ((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0))) {
@@ -1932,7 +1932,7 @@ void func_15145548(void *arg0, void *arg1, void *arg2, void *arg3, f32 *arg4) {
         if (temp_fv0 < 0.0f) {
             *(Copy3 *)arg3 = *(Copy3 *)arg0;
         } else if (temp_fv0 > 1.0f) {
-            *(f32 *)((u8 *)arg3 + 0) = (f32) (*(f32 *)((u8 *)arg1 + 0) + *(f32 *)((u8 *)arg0 + 0));
+            *(f32 *)((u8 *)arg3) = (f32) (*(f32 *)((u8 *)arg1) + *(f32 *)((u8 *)arg0));
             *(f32 *)((u8 *)arg3 + 4) = (f32) (*(f32 *)((u8 *)arg1 + 4) + *(f32 *)((u8 *)arg0 + 4));
             *(f32 *)((u8 *)arg3 + 8) = (f32) (*(f32 *)((u8 *)arg1 + 8) + *(f32 *)((u8 *)arg0 + 8));
         }
@@ -2045,9 +2045,9 @@ void func_15145974(void *arg0, f32 *arg1, f32 *arg2) {
     f32 temp_ft4;
     f32 temp_fv1;
 
-    *arg1 = func_150484A0(*(f32 *)((u8 *)arg0 + 0), *(f32 *)((u8 *)arg0 + 8)) * D_800A56BC;
+    *arg1 = func_150484A0(*(f32 *)((u8 *)arg0), *(f32 *)((u8 *)arg0 + 8)) * D_800A56BC;
     if (arg2 != 0) {
-        temp_fv1 = *(f32 *)((u8 *)arg0 + 0);
+        temp_fv1 = *(f32 *)((u8 *)arg0);
         temp_ft4 = *(f32 *)((u8 *)arg0 + 8);
         *arg2 = (func_150484A0(sqrtf((temp_fv1 * temp_fv1) + (temp_ft4 * temp_ft4)), *(f32 *)((u8 *)arg0 + 4)) * D_800A56C0) - 90.0f;
     }
@@ -2066,9 +2066,9 @@ void func_15145A50(u8 *arg0) {
 
     *(s8 *)((u8 *)arg0 + 5) = 3;
     if (D_800BE9F0 != 0x33) {
-        if ((D_800BE616 != 0) || (temp_v0 = *(s32 *)((u8 *)arg0 + 0), (temp_v0 == 5)) || (temp_v0 == 1) || (temp_v0 == 0x15)) {
+        if ((D_800BE616 != 0) || (temp_v0 = *(s32 *)((u8 *)arg0), (temp_v0 == 5)) || (temp_v0 == 1) || (temp_v0 == 0x15)) {
             temp_v0_2 = *(void **)((u8 *)arg0 + 0x31C);
-            *(s32 *)((u8 *)arg0 + 0) = 5;
+            *(s32 *)((u8 *)arg0) = 5;
             if (temp_v0_2 != 0) {
                 *(s8 *)((u8 *)temp_v0_2 + 0x78) = 0;
             }
@@ -2173,7 +2173,7 @@ void func_15145CD0(u8 *arg0, f32 **arg1, f32 **arg2, s32 arg3) {
     f32 *in;
     f32 *out;
 
-    func_150A8050(matrix, *(f32 *)(arg0 + 0), *(f32 *)(arg0 + 4), *(f32 *)(arg0 + 8));
+    func_150A8050(matrix, *(f32 *)(arg0), *(f32 *)(arg0 + 4), *(f32 *)(arg0 + 8));
     matrix[3][0] = *(s16 *)(arg0 + 0x10);
     matrix[3][1] = *(s16 *)(arg0 + 0x12);
     matrix[3][2] = *(s16 *)(arg0 + 0x14);
@@ -2195,7 +2195,7 @@ void func_15145DB4(u8 *arg0, Vec3f *arg1, Vec3f *arg2, s32 arg3) {
     f32 matrix[4][4];
     s32 i;
 
-    func_150A8050(matrix, *(f32 *)(arg0 + 0), *(f32 *)(arg0 + 4), *(f32 *)(arg0 + 8));
+    func_150A8050(matrix, *(f32 *)(arg0), *(f32 *)(arg0 + 4), *(f32 *)(arg0 + 8));
     matrix[3][0] = *(s16 *)(arg0 + 0x10);
     matrix[3][1] = *(s16 *)(arg0 + 0x12);
     matrix[3][2] = *(s16 *)(arg0 + 0x14);
