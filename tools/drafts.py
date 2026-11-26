@@ -26,7 +26,10 @@ never guessed.
 refuse one that defines another function the src file already defines (a saved private copy).
 `save` requires a note giving the stage and the deadsweep score (`score=none` when FUNC does not
 compile): `tools/ledger.py` reads both. `collect` keeps the note of a `_best.c` that starts
-with a `// <FUNC> (...): <note>` header.
+with a `// <FUNC> (...): <note>` header. It never replaces a stored draft with the same C, nor with a
+`_best.c` of an earlier stage or without a stage header (`save` does that on purpose), and ignores
+functions whose GLOBAL_ASM path is registered in handwritten_asm.json (hand-written, no C form;
+`prune` removes their drafts).
 `prune` runs after every merge: a function that left GLOBAL_ASM is matched.
 `paste` replaces FUNC's `GLOBAL_ASM` line (or the whole `#ifdef NON_MATCHING` park around it)
 in its src file with the draft minus its header, for "text-identical, reloc only" reports;
@@ -41,6 +44,7 @@ extra `// <FUNC> (...)` header lines left by hand edits are folded into the one 
 """
 import argparse
 import glob
+import json
 import os
 import re
 import sys
@@ -63,14 +67,23 @@ def seg_of_asm(path: str) -> str:
     return "game"
 
 
+def handwritten() -> set:
+    """GLOBAL_ASM paths registered in handwritten_asm.json: matched as hand-written asm, no C form to draft."""
+    with open(os.path.join(ROOT, "handwritten_asm.json")) as f:
+        return set(json.load(f))
+
+
 def pragmas(text: str):
-    """(segment, FUNC) for every GLOBAL_ASM line in a C source text."""
+    """(segment, FUNC) for every GLOBAL_ASM line in a C source text, except hand-written bodies
+    registered in handwritten_asm.json."""
+    hand = handwritten()
     for m in PRAGMA.finditer(text):
-        yield seg_of_asm(m.group(1)), m.group(2)
+        if m.group(1) not in hand:
+            yield seg_of_asm(m.group(1)), m.group(2)
 
 
 def unmatched() -> dict:
-    """(segment, FUNC) -> src path for every GLOBAL_ASM function in src/."""
+    """(segment, FUNC) -> src path for every GLOBAL_ASM function in src/ that is not registered hand-written asm."""
     out = {}
     for path in glob.glob(os.path.join(ROOT, "src", "**", "*.c"), recursive=True):
         rel = posix(os.path.relpath(path, ROOT))
@@ -120,6 +133,21 @@ def write(seg: str, func: str, src_file: str, note: str, todo: dict) -> str:
     with open(dest, "w", newline="\n") as f:
         f.write(f"// {func} ({owner}): {note or 'no note'}\n{body.rstrip()}\n")
     return posix(os.path.relpath(dest, ROOT))
+
+
+def body_of(text: str, func: str) -> str:
+    """A draft's C without its `// <FUNC> (...)` header lines, trailing blanks ignored."""
+    lines = text.split("\n")
+    while lines and lines[0].startswith(f"// {func} ("):
+        lines.pop(0)
+    return "\n".join(l.rstrip() for l in lines).strip()
+
+
+def stage_of(text: str, func: str):
+    """The `stage N` of a draft's first line when it is a `// <FUNC> (...)` header, else None."""
+    head = text.split("\n", 1)[0]
+    m = re.search(r"stage\s*([1-6])", head, re.I) if head.startswith(f"// {func} (") else None
+    return int(m.group(1)) if m else None
 
 
 def scratch_segment(path: str, func: str, todo: dict):
@@ -217,8 +245,19 @@ def main() -> None:
             if key not in newest or os.path.getmtime(p) > os.path.getmtime(newest[key]):
                 newest[key] = p
         for (seg, func), p in sorted(newest.items()):
-            if (seg, func) in have and os.path.getmtime(have[(seg, func)]) >= os.path.getmtime(p):
-                continue
+            cur = have.get((seg, func))
+            if cur:
+                if os.path.getmtime(cur) >= os.path.getmtime(p):
+                    continue
+                old_text, new_text = open(cur).read(), open(p).read()
+                if body_of(old_text, func) == body_of(new_text, func):
+                    continue  # already the stored draft (a rewrite of the same C only drops its note)
+                old_stage, new_stage = stage_of(old_text, func), stage_of(new_text, func)
+                if old_stage is not None and (new_stage is None or new_stage < old_stage):
+                    print(f"kept {os.path.relpath(cur, ROOT)} (stage {old_stage}): "
+                          f"{os.path.relpath(p, ROOT)} has {'no stage header' if new_stage is None else f'stage {new_stage}'}; "
+                          f"use `save SEG {func} FILE --note ...` to replace it")
+                    continue
             try:
                 head = open(p).readline()
                 rel = posix(os.path.relpath(p, ROOT))
