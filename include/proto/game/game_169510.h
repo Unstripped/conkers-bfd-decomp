@@ -3,8 +3,10 @@
 #define PROTO_GAME_GAME_169510_H
 #include "types.h"
 #include "PR/gbi.h"
+struct Game169510DrawOwner;
 struct Game169510RenderOwner;
 struct Game169510ScaledOwner;
+struct R169510Quad;
 #ifndef PROTO_SKIP_func_1513C060
 void func_1513C060(u8 *);
 #endif
@@ -59,6 +61,9 @@ void func_1513CB58(void *);
 #ifndef PROTO_SKIP_func_1513CBA4
 void func_1513CBA4(void *);
 #endif
+#ifndef PROTO_SKIP_func_1513CBF0
+Gfx *func_1513CBF0(Gfx *, struct Game169510DrawOwner *, s16);
+#endif
 #ifndef PROTO_SKIP_func_1513CF9C
 void func_1513CF9C(s32, s32, u8);
 #endif
@@ -83,6 +88,9 @@ void *func_1513D594(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, s32, s32,
 #ifndef PROTO_SKIP_func_1513D668
 void *func_1513D668(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, u8, s32, u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_1513DB00
+Gfx *func_1513DB00(Gfx *, struct R169510Quad *, s16);
+#endif
 #ifndef PROTO_SKIP_func_1513DF9C
 void func_1513DF9C(void *, s32, u8);
 #endif
@@ -95,8 +103,14 @@ void func_1513E084(void *, void *, u8);
 #ifndef PROTO_SKIP_func_1513E134
 void func_1513E134(void);
 #endif
+#ifndef PROTO_SKIP_func_1513E13C
+void *func_1513E13C(void *, f32, f32, f32, f32, f32, u8);
+#endif
 #ifndef PROTO_SKIP_func_1513E2A4
 void func_1513E2A4(void);
+#endif
+#ifndef PROTO_SKIP_func_1513E6E8
+s32 func_1513E6E8(struct R169510Quad *);
 #endif
 #ifndef PROTO_SKIP_func_1513E83C
 void *func_1513E83C(struct Game169510ScaledOwner *, s16);
@@ -154,5 +168,8 @@ void func_151403DC(s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_15140410
 s32 func_15140410(s32, s32, s32, s16);
+#endif
+#ifndef PROTO_SKIP_func_151406AC
+s32 func_151406AC(s32, s32, s32, s16);
 #endif
 #endif

@@ -89,7 +89,6 @@ functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
 |game|`src/game/game_1188E0.c`|1|func_150EB8C4|
 |game|`src/game/game_119370.c`|1|func_150EBEC0|
 |game|`src/game/game_11A680.c`|2|func_150ED298, func_150ED748|
-|game|`src/game/game_11C2B0.c`|1|func_150EEF80|
 |game|`src/game/game_11CC60.c`|1|func_150EFA4C|
 |game|`src/game/game_11D830.c`|3|func_150F03F8, func_150F16DC, func_150F1D10|
 |game|`src/game/game_11FF10.c`|1|func_150F2A60|
@@ -129,7 +128,7 @@ functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
 |game|`src/game/game_143DE0.c`|1|func_15116EA4|
 |game|`src/game/game_144C70.c`|4|func_151177C0, func_15117F3C, func_151193F4, func_151196D4|
 |game|`src/game/game_1478C0.c`|2|func_1511A410, func_1511A494|
-|game|`src/game/game_1483E0.c`|8|func_1511B07C, func_1511B51C, func_1511B7D4, func_1511BEBC, func_1511CB44, func_1511D394, func_1511D9E4, func_1511DF6C|
+|game|`src/game/game_1483E0.c`|8|func_1511B07C, func_1511B51C (stage 3), func_1511B7D4 (stage 4), func_1511BEBC, func_1511CB44, func_1511D394 (stage 6), func_1511D9E4 (stage 6), func_1511DF6C|
 |game|`src/game/game_14BC30.c`|1|func_1511E780|
 |game|`src/game/game_14C3F0.c`|1|func_1511F4D0|
 |game|`src/game/game_14CE30.c`|1|func_1511F990|
@@ -146,9 +145,9 @@ functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
 |game|`src/game/game_15D730.c`|1|func_15130A9C|
 |game|`src/game/game_15F680.c`|3|func_151321D0, func_15132B80, func_15133894|
 |game|`src/game/game_168A90.c`|1|func_1513B5E0|
-|game|`src/game/game_169510.c`|9|func_1513CBF0, func_1513D6FC, func_1513DB00, func_1513E13C, func_1513E2AC, func_1513E6E8, func_1513F114, func_1513FAB4, func_151406AC|
+|game|`src/game/game_169510.c`|4|func_1513D6FC (stage 3), func_1513E2AC (stage 3), func_1513F114 (stage 4), func_1513FAB4 (stage 5)|
 |game|`src/game/game_16DC80.c`|2|func_151408A4, func_151412BC|
-|game|`src/game/game_16EE20.c`|4|func_15141A7C, func_1514306C, func_15145740, func_15145AD8|
+|game|`src/game/game_16EE20.c`|3|func_15141A7C (stage 3), func_15145740 (stage 4), func_15145AD8 (stage 3)|
 |game|`src/game/game_175250.c`|2|func_15147EB8, func_1514803C|
 |game|`src/game/game_177480.c`|1|func_1514A594|
 |game|`src/game/game_177B50.c`|1|func_1514A6A0|
@@ -156,7 +155,7 @@ functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
 |game|`src/game/game_17CAF0.c`|3|func_15150400, func_1515080C, func_15152520|
 |game|`src/game/game_182140.c`|2|func_15154D80, func_151555AC|
 |game|`src/game/game_182C30.c`|1|func_15155CFC|
-|game|`src/game/game_183640.c`|2|func_15156190, func_151564F8|
+|game|`src/game/game_183640.c`|1|func_151564F8 (stage 6)|
 |game|`src/game/game_1844C0.c`|1|func_151572D0|
 |game|`src/game/game_1897A0.c`|2|func_1515C388, func_1515C6F4|
 |game|`src/game/game_18A8F0.c`|5|func_1515D6D0, func_1515D914, func_1515E888, func_1515EC78, func_1515FB70|
@@ -165,7 +164,7 @@ functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
 |game|`src/game/game_1944C0.c`|3|func_15167C58, func_15167E0C, func_15168118|
 |game|`src/game/game_197C20.c`|1|func_1516A7B0|
 |game|`src/game/game_197F20.c`|4|func_1516AA70, func_1516B6BC, func_1516C934, func_1516D0CC|
-|game|`src/game/game_19A8B0.c`|5|func_1516D738, func_1516DB90, func_1516F548, func_1516FE1C, func_151700D8|
+|game|`src/game/game_19A8B0.c`|3|func_1516D738 (stage 4), func_1516DB90, func_151700D8 (stage 4)|
 |game|`src/game/game_19EDA0.c`|1|func_151718F0|
 |game|`src/game/game_19F150.c`|3|func_15171D4C, func_151720C4, func_151725FC|
 |game|`src/game/game_1A0790.c`|2|func_151733D8, func_151733E4|
@@ -236,7 +235,7 @@ functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
 |game|`src/game/game_305D0.c`|2|func_150031EC, func_15003570|
 |game|`src/game/game_30E90.c`|3|func_150039E0, func_150045C4, func_150049A4|
 |game|`src/game/game_32740.c`|1|func_15005818|
-|game|`src/game/game_33990.c`|8|func_15006590, func_15006BEC, func_1500707C, func_15007168, func_15007360, func_15007440, func_15007558, func_15007778|
+|game|`src/game/game_33990.c`|5|func_15006590 (stage 2), func_15006BEC (stage 6 parked), func_1500707C (stage 3), func_15007440 (stage 3), func_15007778 (stage 3)|
 |game|`src/game/game_357F0.c`|1|func_15008340|
 |game|`src/game/game_36680.c`|1|func_1500AF08|
 |game|`src/game/game_3BA70.c`|1|func_1500E8C0|
@@ -245,7 +244,6 @@ functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
 |game|`src/game/game_3E890.c`|1|func_1501175C|
 |game|`src/game/game_40490.c`|2|func_150130B4, func_15014094|
 |game|`src/game/game_43D00.c`|1|func_150169A0|
-|game|`src/game/game_44C40.c`|2|func_15017930, func_15017B20|
 |game|`src/game/game_45880.c`|2|func_150183D0, func_15018500 (blocked)|
 |game|`src/game/game_45B80.c`|2|func_150198FC, func_15019F20|
 |game|`src/game/game_487D0.c`|1|func_1501B320 (blocked)|
@@ -259,7 +257,6 @@ functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
 |game|`src/game/game_63A20.c`|1|func_15036570|
 |game|`src/game/game_64120.c`|9|func_15036CE8, func_15036F34, func_15037698, func_150379DC, func_150380C0, func_15038620, func_1503A08C, func_1503A678, func_1503A830|
 |game|`src/game/game_68C70.c`|2|func_1503B9BC, func_1503CB98|
-|game|`src/game/game_6A3D0.c`|1|func_1503CF20|
 |game|`src/game/game_6B280.c`|1|func_1503DDD0|
 |game|`src/game/game_6B320.c`|1|func_1503EB78|
 |game|`src/game/game_6CEA0.c`|2|func_1503F9F0, func_1503FB40|

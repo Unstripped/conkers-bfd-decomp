@@ -9,6 +9,9 @@ void func_150EEE00(void *, u8);
 #ifndef PROTO_SKIP_func_150EEF40
 void func_150EEF40(void *, u8);
 #endif
+#ifndef PROTO_SKIP_func_150EEF80
+s32 func_150EEF80(void *, u8, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_150EF38C
 s32 func_150EF38C(struct Game11C2B0Beam *);
 #endif

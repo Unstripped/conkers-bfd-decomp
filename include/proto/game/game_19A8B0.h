@@ -14,10 +14,10 @@ void func_1516D4E8(s16, s16, s16, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8
 void func_1516D678(struct Game19A8B0Motion *);
 #endif
 #ifndef PROTO_SKIP_func_1516D99C
-void func_1516D99C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+void func_1516D99C(s16, s16, s16, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, s16, s16, s16, s16, u16, u8, u8, u8, u8, s16, u16, u16, u8, u8, u8, u8, u8, s32, u8, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516E778
-void func_1516E778(u32, s32, u8, u8, s32);
+void func_1516E778(u32, s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516E8CC
 s32 func_1516E8CC(struct Game19A8B0Motion *);
@@ -41,7 +41,10 @@ s32 func_1516F024(struct Game19A8B0Motion *);
 void func_1516F1C0(s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516F2F8
-void func_1516F2F8(u8, s32, s32, s32, u8, s32);
+void func_1516F2F8(s32, s32, s32, s32, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_1516F548
+void func_1516F548(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516F864
 void func_1516F864(struct Game19A8B0Motion *);
@@ -69,6 +72,9 @@ s32 func_1516FBCC(struct Game19A8B0Color *);
 #endif
 #ifndef PROTO_SKIP_func_1516FD50
 s32 func_1516FD50(struct Game19A8B0Motion *);
+#endif
+#ifndef PROTO_SKIP_func_1516FE1C
+void func_1516FE1C(s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15170034
 void func_15170034(s32, f32 *, f32 *, f32 *);
