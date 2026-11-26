@@ -125,7 +125,7 @@ s32 func_1502DB20(s32);
 void func_1503F7B8(void *);
 void func_15165F80(s32, s32, s32, s32, s32, s32, s32, u8, s32);
 f32 func_1505A6F8(void *, void *);
-void func_15142180(u8, s32 *, s32, f32, f32);
+void func_15142180(u8, void *, s32, f32, f32);
 void func_151436B4(f32, f32, f32, f32 *);
 s32 func_1517EFAC(s32);
 s32 func_1518E298(void *, s32, s32, s32);

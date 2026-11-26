@@ -383,7 +383,7 @@ typedef struct Game16EE20EffectPacket {
     s32 field48;
 } Game16EE20EffectPacket;
 
-void func_15142180(u8 arg0, s32 *arg1, s32 arg2, f32 arg3, f32 arg4) {
+void func_15142180(u8 arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4) {
     Game16EE20EffectPacket packet;
 
     packet.position = *(Vec3i *)arg1;

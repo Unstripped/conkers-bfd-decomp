@@ -297,12 +297,12 @@ typedef struct {
 void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800AAAF0;
 
-s32 func_151C5F44(Vec3f *arg0, Vec3f *arg1,
+void *func_151C5F44(Vec3f *arg0, Vec3f *arg1,
                    f32 arg2, f32 arg3, u8 arg4, s16 arg5,
-                   f32 arg6, u8 arg7, s32 arg8, u8 arg9, s32 arg10) {
+                   f32 arg6, u8 arg7, void *arg8, u8 arg9, s32 arg10) {
     Game1F2730SpawnInit packet;
     f32 value;
-    s32 result;
+    void *result;
     Game1F2730SpawnExtra extra;
     s32 second_flag;
     s32 has_lifetime;

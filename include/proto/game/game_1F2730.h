@@ -19,7 +19,7 @@ void func_151C577C(s32, s32, s32, u8, u8, u8, u8, s32);
 void func_151C5E74(void *, void *, void *, void *, f32, u8 *);
 #endif
 #ifndef PROTO_SKIP_func_151C5F44
-s32 func_151C5F44(Vec3f *, Vec3f *, f32, f32, u8, s16, f32, u8, s32, u8, s32);
+void *func_151C5F44(Vec3f *, Vec3f *, f32, f32, u8, s16, f32, u8, void *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C61A0
 void func_151C61A0(s32, s32, u8, s32);
