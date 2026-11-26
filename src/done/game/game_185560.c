@@ -36,13 +36,11 @@ void *func_151580B0(void *arg0, s32 arg1, s32 arg2, u8 arg3,
     *(s8 *)((u8 *)temp_v0 + 0xDC) = 0;
     var_s1 = 0;
     var_s0 = temp_v0;
-clear_slot:
-    var_s1++;
-    var_s0 += 4;
-    *(s32 *)(var_s0 + 0xDC) = 0;
-    if (var_s1 < 4) {
-        goto clear_slot;
-    }
+    do {
+        var_s1++;
+        var_s0 += 4;
+        *(s32 *)(var_s0 + 0xDC) = 0;
+    } while (var_s1 < 4);
     *(void **)((u8 *)temp_v0 + 0xF0) = 0;
     if (arg1 != 0) {
         var_s1 = 0;

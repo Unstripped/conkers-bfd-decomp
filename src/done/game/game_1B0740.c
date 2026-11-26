@@ -220,16 +220,13 @@ void func_15183C28(s32 arg0) {
         if (D_800DDF71 != -2) {
             return;
         }
-        goto free_slot;
-    }
-    if ((arg0 == 9) && (D_800DDF70 == -2)) {
+    } else if ((arg0 == 9) && (D_800DDF70 == -2)) {
         if (D_800DDF20 != 0) {
             func_10004074((s32)D_800DDF20);
             D_800DDF20 = 0;
             D_800DDF98 = 0;
         }
     }
-free_slot:
     if (D_800DDE80[arg0].field0 != 0) {
         func_10004074((s32)D_800DDE80[arg0].field0);
         D_800DDE80[arg0].field0 = 0;

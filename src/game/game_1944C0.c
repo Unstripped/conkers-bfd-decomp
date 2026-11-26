@@ -27,15 +27,16 @@ void func_15167010(void) {
     var_s0 = (struct115 *)&D_8008B4A8;
     end = (struct115 *)((u32)var_s0 + 0x1484);
     pad = 0;
-loop:
-    func = (void (*)(void))var_s0->unk18;
-    if (func != 0) {
-        func();
-    }
-    var_s0++;
-    pad ^= 0;
-    if ((u32)var_s0 < (u32)end) {
-        goto loop;
+    for (;;) {
+        func = (void (*)(void))var_s0->unk18;
+        if (func != 0) {
+            func();
+        }
+        var_s0++;
+        pad ^= 0;
+        if ((u32)var_s0 >= (u32)end) {
+            break;
+        }
     }
 }
 extern void (*D_8008CB64)(void);
