@@ -1,5 +1,5 @@
-// func_1511D394 (src/game/game_1483E0.c): stage 6: full=2 text=2 reloc=0 shape=0; frame/slots/uopt regs/schedule all match; only diff: target 'lhu v0,4(t0); sra t6,v0,8' vs ours 'lhu t5,4(t0); sra t6,t5,8' (angle load). '& 0xFFFF' (FAKE) on angle fixes the ugen ring shift but as1 renames the load to t5; plain 'angle = target->angle' keeps v0 but leaves ring offset by one (full=71). Need a construct where ugen loads into a ring temp then moves into angle's v0 (Q0374). Tried casts (u16)/(u32)/(s32), embedded assignment, comma, s16 views, else/NULL statement orders, loop1 spellings: none.
-typedef struct M1483E0Pulse {
+// func_1511D394 (src/game/game_1483E0.c): stage 6: full=2 text=2 reloc=0 shape=0; only 'lhu v0,4(t0); sra t6,v0,8' vs ours 'lhu t5..; sra t6,t5'. Derived (as1probe): ugen emits 'lhu $2; and $13,$2,0xffff; move $2,$13' for the '& 0xFFFF' FAKE and as1 renames the load to $13; 'try --delete 147' (drop that move) gives full=0, i.e. the target has a dead 'and $13' after 'lhu $2' (ring advanced, load kept in v0). A label between lhu and the and also keeps v0 but breaks the spill schedule. Tried: masks 0x1FFFF/0xFFFFFF/0x7FFFFFFF, u16/u32 angle, (u16) casts on load/var/use, mask at use sites, direct target->angle, '| 0', separate 'angle = (u16)angle', liveness probes; permuter 900s (-j2) found nothing below base.
+typedef struct R1483E0Pulse {
     f32 scale;
     f32 step;
     u16 offset;
@@ -10,14 +10,14 @@ typedef struct M1483E0Pulse {
     u8 phase_base;
     u8 phase;
     u8 pad12[2];
-} M1483E0Pulse;
+} R1483E0Pulse;
 
-typedef struct M1483E0PulseTarget {
+typedef struct R1483E0PulseTarget {
     u8 pad0[4];
     u16 angle;
-} M1483E0PulseTarget;
+} R1483E0PulseTarget;
 
-typedef struct M1483E0PulseMesh {
+typedef struct R1483E0PulseMesh {
     u8 pad00[0x16];
     u16 count;
     u8 pad18[8];
@@ -31,12 +31,12 @@ typedef struct M1483E0PulseMesh {
     f32 position;
     u8 pad88[2];
     u8 alpha;
-} M1483E0PulseMesh;
+} R1483E0PulseMesh;
 
-extern M1483E0Pulse D_80089444[];
+extern R1483E0Pulse D_80089444[];
 
-void func_1511D394(M1483E0PulseMesh *arg0) {
-    M1483E0PulseTarget *target;
+void func_1511D394(R1483E0PulseMesh *arg0) {
+    R1483E0PulseTarget *target;
     void *object;
     s32 other;
     u8 phase_add;
@@ -49,7 +49,7 @@ void func_1511D394(M1483E0PulseMesh *arg0) {
     s32 t_delta;
     s32 i;
     s16 *coords;
-    M1483E0Pulse *pulse;
+    R1483E0Pulse *pulse;
     f32 scale;
     s32 first;
     s32 pad34;
@@ -62,7 +62,7 @@ void func_1511D394(M1483E0PulseMesh *arg0) {
     if (object == NULL) {
         return;
     }
-    target = *(M1483E0PulseTarget **)((u8 *)object + 0x7C);
+    target = *(R1483E0PulseTarget **)((u8 *)object + 0x7C);
     if (target == NULL) {
         return;
     }
