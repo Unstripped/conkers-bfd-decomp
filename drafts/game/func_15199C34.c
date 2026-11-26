@@ -1,4 +1,4 @@
-// func_15199C34 (src/game/effects/characterflamethrower.c): from .scratch/FxCf9C34/func_15199C34_best.c
+// func_15199C34 (src/game/effects/characterflamethrower.c): stage 6: full=4 text=0 reloc=4 shape=0; text-identical in reduced TU, but in the whole file func_1519B4B8 compiles 591 not 601 (ugen drops its lw 200(sp) vtx reloads): hidden cross-function ugen state set by this function's ucode, not its text; see .scratch/FxCf9C34x. Removing any of blocks A,B,D,counter,tail (changing 9C34 text) flips B4B8 good.
 typedef struct FxCf9C34Link {
     char pad0[0x1AA];
     s16 count;
@@ -145,9 +145,19 @@ typedef struct FxCf9C34Packet {
     f32 size;
     s32 word58;
     u8 pad5C[4];
-    u8 tail[6];
+    s8 tail[6];
     u8 pad66[0xA];
 } FxCf9C34Packet;
+
+typedef struct FxCf9C34Spawn {
+    Vec3f position;
+    s16 lifetime;
+    u16 kind;
+    s32 flags;
+    s8 mode;
+    u8 id;
+    u8 pad16[6];
+} FxCf9C34Spawn;
 
 typedef struct FxCf9C34Tail {
     u8 one;
@@ -156,14 +166,12 @@ typedef struct FxCf9C34Tail {
     u8 flag;
     u8 bit;
     s8 mode;
-    u8 pad7;
+    u8 pad7[5];
 } FxCf9C34Tail;
 
 void func_15145740(void *, void *, void *, void *, f32);
 s32 func_15146078(void *, void *, void *);
 void *func_151D8868(u8 *, s32, u8, s32);
-extern f32 D_800A8AE0;
-extern f32 D_800A8AE4;
 
 s32 func_15199C34(FxCf9C34Actor *actor) {
     FxCf9C34State *state;
@@ -173,39 +181,11 @@ s32 func_15199C34(FxCf9C34Actor *actor) {
     Vec3f endPos;
     Vec3f vec280;
     Vec3f vec274;
-    s32 *in[4];
-    s32 *out[4];
-    Vec3f fwd;
-    Vec3f up;
-    f32 step;
-    Vec3f deltaA;
-    Vec3f deltaB;
-    Vec3f a;
-    Vec3f b;
-    f32 inv;
-    f32 t;
-    f32 da1, da2, da3, db1, db2, db3;
-    FxCf9C34Slot *slot;
-    CharacterFlamethrowerBurstFlags flags;
-    FxCf9C34Motion motion;
-    CharacterFlamethrowerFullSpawn spawn;
-    Vec3f dir;
-    Vec3f basisA;
-    Vec3f basisB;
-    f32 cosv, sinv;
-    f32 scale;
-    FxCf9C34Packet packet;
-    Vec3f dir2;
-    Vec3f basisA2;
-    Vec3f basisB2;
-    f32 cos2, sin2;
-    f32 scale2;
-    FxCf9C34Tail tail;
 
     state = actor->state;
     points = actor->points;
     identity = state->identity;
-    if (identity->unk0 == 0 || state->generation != identity->unk3B) {
+    if (identity->unk0 == 0 || identity->unk3B != state->generation) {
         return 0;
     }
     if ((identity->flags74 & 0xF) == 0xF) {
@@ -214,6 +194,9 @@ s32 func_15199C34(FxCf9C34Actor *actor) {
         state->flags150 &= ~0x10;
     }
     if (identity->joints != 0) {
+        s32 *in[4];
+        s32 *out[4];
+
         in[0] = (s32 *)&state->anchor08;
         in[1] = (s32 *)&state->anchor14;
         in[2] = (s32 *)&state->anchor90;
@@ -225,18 +208,30 @@ s32 func_15199C34(FxCf9C34Actor *actor) {
         func_15145EA4((s32 *)in, (s32 *)out, (s32)identity->joints + (state->joint << 6), 4);
         state->flags150 &= ~1;
     } else {
+        Vec3f fwd;
+        Vec3f up;
+
         func_15145740(identity, &fwd, &up, 0, 0.0f);
         pos.x = identity->position.x;
         pos.y = identity->position.y + 33.0f;
         pos.z = identity->position.z;
-        endPos.x = fwd.x * D_800A8AE0 + pos.x;
-        endPos.y = fwd.y * D_800A8AE0 + pos.y;
-        endPos.z = fwd.z * D_800A8AE0 + pos.z;
+        endPos.x = fwd.x * 0.032f + pos.x;
+        endPos.y = fwd.y * 0.032f + pos.y;
+        endPos.z = fwd.z * 0.032f + pos.z;
         state->flags150 |= 1;
     }
     actor->position = pos;
     state->accum += state->rate * frameDelta;
     if (state->accum > 1.0f) {
+        f32 inv;
+        f32 t;
+        f32 step;
+        Vec3f deltaA;
+        Vec3f deltaB;
+        Vec3f a;
+        Vec3f b;
+        f32 da1, da2, da3, db1, db2, db3;
+
         inv = 1.0f / state->accum;
         t = state->prevT + frameDelta;
         step = t * inv;
@@ -255,31 +250,33 @@ s32 func_15199C34(FxCf9C34Actor *actor) {
         db2 = deltaB.y * inv;
         db3 = deltaB.z * inv;
         do {
+            FxCf9C34Slot *slot;
+
             slot = &points[actor->head];
             slot->position = a;
             slot->direction.x = b.x - a.x;
             slot->direction.y = b.y - a.y;
             slot->direction.z = b.z - a.z;
-            slot->length = 0.0f;
             slot->value = state->value;
+            slot->length = 0.0f;
             slot->alpha = state->alpha;
             slot->texture = state->texture;
             func_1519BE1C(&slot->position, &slot->direction, state->gravity, t);
             slot->value += state->growth * t;
             actor->head++;
-            if (actor->capacity == actor->head) {
+            if (actor->head == actor->capacity) {
                 actor->head = 0;
             }
             actor->count++;
-            if (actor->tail == actor->head) {
+            if (actor->head == actor->tail) {
                 actor->tail++;
-                if (actor->capacity == actor->tail) {
+                if (actor->tail == actor->capacity) {
                     actor->tail = 0;
                 }
                 actor->count--;
             }
-            a.y += da2;
             a.x += da1;
+            a.y += da2;
             a.z += da3;
             b.x += db1;
             b.y += db2;
@@ -292,8 +289,11 @@ s32 func_15199C34(FxCf9C34Actor *actor) {
         state->prevT = t;
     }
     if (identity->joints != 0 && (identity->flags74 & 0xF) != 0xF) {
-        state->accumA += (func_150ADA68() * state->fieldAA0 + state->fieldA9C) * frameDelta;
+        state->accumA += (state->fieldA9C + func_150ADA68() * state->fieldAA0) * frameDelta;
         if (state->accumA > 1.0f) {
+            FxCf9C34Spawn spawn;
+            FxCf9C34Motion motion;
+            CharacterFlamethrowerBurstFlags flags;
             flags.words[0] = 0;
             flags.words[1] = 0x200005;
             flags.words[2] = 0x1F0600;
@@ -303,46 +303,55 @@ s32 func_15199C34(FxCf9C34Actor *actor) {
             flags.words[6] = 0x20;
             flags.callback = 0;
             flags.endCallback = 7;
-            motion.field14 = D_800A8AE4;
-            motion.red = 0x68;
-            motion.green = 0xA;
-            motion.blue = 0xFF;
-            motion.field1C = state->tintA;
-            motion.field1E = state->tintB;
             spawn.kind = 0x15;
             spawn.flags = 1;
             spawn.mode = -1;
+            motion.red = 0x68;
+            motion.green = 0xA;
+            motion.blue = 0xFF;
+            motion.field14 = -10000.0f;
+            motion.field1C = state->tintA;
+            motion.field1E = state->tintB;
             do {
                 spawn.id = func_150ADA20() % (u32)(state->fieldA8 + 1) + state->fieldA4;
                 spawn.lifetime = func_150ADA20() % (u32)(state->lifeRange + 1) + state->lifeBase;
                 motion.size = func_150ADA68() * state->sizeRange + state->sizeBase;
-                spawn.position.vector = pos;
-                dir = vec280;
-                dir.x -= spawn.position.vector.x;
-                dir.y -= spawn.position.vector.y;
-                dir.z -= spawn.position.vector.z;
-                if (func_15146078(&dir, &basisA, &basisB) != 0) {
-                    scale = func_150ADA68() * state->scaleRange + state->scaleBase;
-                    func_15143874((s16)(func_150ADA20() & 0xFF), func_150ADA68() * state->angleRange, &cosv, &sinv);
-                    motion.velocity.x = (basisA.x * cosv + basisB.x * sinv + dir.x) * scale;
-                    motion.velocity.y = (basisA.y * cosv + basisB.y * sinv + dir.y) * scale;
-                    motion.velocity.z = (basisA.z * cosv + basisB.z * sinv + dir.z) * scale;
-                    motion.growth = func_150ADA68() * state->growthRange + state->growthBase;
-                    motion.alpha = (u8)(func_150ADA68() * state->alphaRange + state->alphaBase);
-                    func_15147DA0(&spawn, &motion, 0, 1, 0, 0, 0, 0, 0, 0, 0, &flags, 0,
-                                  actor->flags0C, actor->flags01);
+                {
+                    Vec3f dir;
+                    Vec3f basisA;
+                    Vec3f basisB;
+                    f32 sinv, cosv;
+                    f32 scale;
+
+                    spawn.position = pos;
+                    dir = vec280;
+                    dir.x -= spawn.position.x;
+                    dir.y -= spawn.position.y;
+                    dir.z -= spawn.position.z;
+                    if (func_15146078(&dir, &basisA, &basisB) != 0) {
+                        scale = func_150ADA68() * state->scaleRange + state->scaleBase;
+                        func_15143874((s16)(func_150ADA20() & 0xFF), func_150ADA68() * state->angleRange, &cosv, &sinv);
+                        motion.velocity.x = (basisA.x * cosv + basisB.x * sinv + dir.x) * scale;
+                        motion.velocity.y = (basisA.y * cosv + basisB.y * sinv + dir.y) * scale;
+                        motion.velocity.z = (basisA.z * cosv + basisB.z * sinv + dir.z) * scale;
+                        motion.growth = func_150ADA68() * state->growthRange + state->growthBase;
+                        motion.alpha = (u8)(func_150ADA68() * state->alphaRange + state->alphaBase);
+                        func_15147DA0(&spawn, &motion, 0, 1, 0, 0, 0, 0, 0, 0, 0, &flags, 0,
+                                      actor->flags0C, actor->flags01);
+                    }
                 }
                 state->accumA -= 1.0f;
             } while (state->accumA > 1.0f);
         }
     }
     if (identity->joints != 0 && (identity->flags74 & 0xF) != 0xF) {
-        state->accumB += (func_150ADA68() * state->fieldE4 + state->fieldE0) * frameDelta;
+        state->accumB += (state->fieldE0 + func_150ADA68() * state->fieldE4) * frameDelta;
         if (state->accumB > 1.0f) {
+            FxCf9C34Packet packet;
             packet.flags = 0x28;
             packet.kind = 0x2203;
-            packet.word4 = 0x1F0600;
             packet.word0 = 0x200005;
+            packet.word4 = 0x1F0600;
             packet.wordC = 0;
             packet.word10 = 0;
             packet.color[0] = 0xFF;
@@ -371,18 +380,26 @@ s32 func_15199C34(FxCf9C34Actor *actor) {
                 packet.life = func_150ADA20() % (u32)(state->fadeRange + 1) + state->fadeBase;
                 packet.fade = func_150ADA20() % (u32)(state->lifeRangeB + 1) + state->lifeBaseB;
                 packet.a = packet.b = func_150ADA68() * state->sizeRangeB + state->sizeBaseB;
-                dir2 = vec274;
-                dir2.x -= packet.position.x;
-                dir2.y -= packet.position.y;
-                dir2.z -= packet.position.z;
-                if (func_15146078(&dir2, &basisA2, &basisB2) != 0) {
-                    scale2 = func_150ADA68() * state->scaleRangeB + state->scaleBaseB;
-                    func_15143874((s16)(func_150ADA20() & 0xFF), func_150ADA68() * state->angleRangeB, &cos2, &sin2);
-                    packet.velocity.x = (basisA2.x * cos2 + basisB2.x * sin2 + dir2.x) * scale2;
-                    packet.velocity.y = (basisA2.y * cos2 + basisB2.y * sin2 + dir2.y) * scale2;
-                    packet.velocity.z = (basisA2.z * cos2 + basisB2.z * sin2 + dir2.z) * scale2;
-                    packet.size = func_150ADA68() * state->growthRangeB + state->growthBaseB;
-                    func_15130280(&packet, 1, 0, 0, actor->flags0C, actor->flags01);
+                {
+                    Vec3f dir2;
+                    Vec3f basisA2;
+                    Vec3f basisB2;
+                    f32 sin2, cos2;
+                    f32 scale2;
+
+                    dir2 = vec274;
+                    dir2.x -= packet.position.x;
+                    dir2.y -= packet.position.y;
+                    dir2.z -= packet.position.z;
+                    if (func_15146078(&dir2, &basisA2, &basisB2) != 0) {
+                        scale2 = func_150ADA68() * state->scaleRangeB + state->scaleBaseB;
+                        func_15143874((s16)(func_150ADA20() & 0xFF), func_150ADA68() * state->angleRangeB, &cos2, &sin2);
+                        packet.velocity.x = (basisA2.x * cos2 + basisB2.x * sin2 + dir2.x) * scale2;
+                        packet.velocity.y = (basisA2.y * cos2 + basisB2.y * sin2 + dir2.y) * scale2;
+                        packet.velocity.z = (basisA2.z * cos2 + basisB2.z * sin2 + dir2.z) * scale2;
+                        packet.size = func_150ADA68() * state->growthRangeB + state->growthBaseB;
+                        func_15130280(&packet, 1, 0, 0, actor->flags0C, actor->flags01);
+                    }
                 }
                 state->accumB -= 1.0f;
             } while (state->accumB > 1.0f);
@@ -398,6 +415,8 @@ s32 func_15199C34(FxCf9C34Actor *actor) {
     if ((state->flags150 & 8) && identity->aux != 0) {
         state->timer -= frameTicks;
         if (state->timer < 0) {
+            FxCf9C34Tail tail;
+
             tail.one = 1;
             tail.life = func_150ADA20() % 0x15U + 0x14;
             tail.bit = 1 << identity->aux->shift;

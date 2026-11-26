@@ -1,4 +1,4 @@
-// func_1516295C (src/game/effects/light.c): stage 6: full=13 text=25 reloc=0 shape=0; FP reg numbering only (d,e coloured f0/f2 before expr a,b; target c=f0,a=f2,b=f12,d=f14,e=f16); d=0.0f/e=0.0f dead redefs stop copy-prop into compares; permuter no hit
+// func_1516295C (src/game/effects/light.c): stage 6: full=5 text=5 reloc=0 shape=2; operand swap d = v4 + K plus dead 'if (v4==0){}' after d and 'if (v4&&v4){}' after e raise c priority; left: e shares $f2 with a (target f16) since a/e do not interfere in uopt and the dead-compare 0.0 const candidate takes f16; hill-climb over dead stmts/v2 position saturates
 void *func_1516295C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
                    s8 arg5, s8 arg6, s8 arg7, s8 arg8, s8 arg9,
                    s32 arg10, u8 arg11, s32 arg12) {
@@ -7,6 +7,7 @@ void *func_1516295C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
     Light6295CPayload payload;
     f32 d;
     f32 e;
+
     if (arg1 >= 5) {
         return 0;
     }
@@ -19,13 +20,15 @@ void *func_1516295C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
     payload.values[2] = payload.values[0] - payload.values[1];
     payload.values[3] = D_800A68A8[arg1];
     payload.values[4] = D_800A68BC[arg1];
-    d = D_800A68D0[arg1] + payload.values[4];
+    d = payload.values[4] + D_800A68D0[arg1]; // FAKE: operand order
+    if (payload.values[4] == 0) {} // FAKE: dead use raises the c candidate priority (uopt)
     e = D_800A68E4[arg1] + d;
+    if (payload.values[4] && payload.values[4]) {} // FAKE: dead use raises the c candidate priority (uopt)
     payload.values[5] = d;
     payload.values[6] = e;
     payload.values[7] = D_800A68D0[arg1] + e;
-    d = 0.0f;
-    e = 0.0f;
+    d = 0.0f; // FAKE: dead redefinition stops d/e being copy-propagated into the phase compares
+    e = 0.0f; // FAKE: same
     if (payload.values[3] < payload.values[4]) {
         payload.phase = 0;
     } else if (payload.values[3] < payload.values[5]) {

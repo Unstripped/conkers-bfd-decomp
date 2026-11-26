@@ -1,4 +1,22 @@
-// func_15196B4C (src/game/effects/characterflamethrower.c): stage 5: full=167 text=167 reloc=0 shape=62; frame 0x120 and fs0-fs5/s0-s6 set match, loop-invariant steps written in-loop (uopt hoists them to stack temps, fs4=total*inv fs5=dx*inv as target); left: dz not memory resident, as1 prologue schedule (div.s/copies), 7 padding locals in FAKE slots; D_8008F870 called with 1 arg via cast (prototype has 2)
+// func_15196B4C (src/game/effects/characterflamethrower.c): stage 5: full=57 text=57 reloc=0 shape=50 n=390/392 (was 167); statement order of the 15 delta/spin/size init lines hill-climbed/annealed (order = ex,dx?... see file); pads padA-F kept (7 pads incl. padG variants worse). Left: 2-insn short, div.s/addiu/lwc1 order in prologue, dz still in a register not sp+0xF8, last bnel operand order swap at the point_index wrap. Local vector-struct for dz not yet tried
+extern f32 frameDelta;
+typedef struct FxCfMidPoint {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 vx;
+    f32 vy;
+    f32 vz;
+    f32 spin;
+    s16 life;
+    s8 delay;
+    u8 alpha;
+    u8 unk20;
+    u8 emitted;
+    u8 pad22[2];
+} FxCfMidPoint;
+
+
 void func_15198D88(CharacterFlamethrowerActor *arg0, Vec3f *arg1);
 void func_151990AC(CharacterFlamethrowerActor *arg0, Vec3f *arg1);
 
@@ -42,19 +60,19 @@ s32 func_15196B4C(CharacterFlamethrowerActor *arg0) {
     func_15143134(&jet->unk14.x, &tmp.x, matrix);
     jet->unk4C += jet->unk48 * frameDelta;
     if (jet->unk4C > 1.0f) {
+        total = jet->unk3C + frameDelta;
         inv = 1.0f / jet->unk4C;
         pos = jet->worldPosition;
-        total = jet->unk3C + frameDelta;
         anchor = jet->unk2C;
+        dy = arg0->position[1] - jet->worldPosition.y;
         time = total;
-        size = jet->unk38;
         spin = jet->unk5C + jet->unk58 * time;
         dx = arg0->position[0] - jet->worldPosition.x;
-        ex = tmp.x - jet->unk2C.x;
-        ey = tmp.y - jet->unk2C.y;
+        size = jet->unk38;
         spinDelta = jet->unk5C - spin;
         sizeDelta = jet->unk44 - size;
-        dy = arg0->position[1] - jet->worldPosition.y;
+        ex = tmp.x - jet->unk2C.x;
+        ey = tmp.y - jet->unk2C.y;
         ez = tmp.z - jet->unk2C.z;
         dz = arg0->position[2] - jet->worldPosition.z;
         do {

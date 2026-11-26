@@ -1,4 +1,4 @@
-// func_15198110 (src/game/effects/characterflamethrower.c): stage 5: full=119 text=119 reloc=2 shape=0; frame 0x180 and s0-s7 match; diff only motion/packet init schedule (FP const load order, 0.5f in f12 vs f0, li t6,8 position) + .rodata reloc for 0.8f literal; D_800A8AD8 -> 0.8f literal kills the 9th s-reg const, nextIndex=arg1+1 plus arg1+1==cap test, fieldC=(AB0+AB4)*.5 from globals, angle s32 (u8)(x&0xFF)
+// func_15198110 (src/game/effects/characterflamethrower.c): stage 5: full=54 text=47 reloc=2 shape=41 (was 119); unparked #if0 candidate body with s32 angles/(u8) mask draft; left: motion/packet init schedule (target loads D_800A8AB0 into f2 first, 0.5f in f0, li t6/t7 after the D_800A8AC0 load; ours 0.5f in f12 and li t6 earlier), mul.s f12 vs f0 at D_800A8AD0, mtc1 zero/f6 placement; statement reorderings (swap AB0/AB4, fieldC first, move field8) tried: no gain; reloc = 0.8f literal needs .rodata placement (D_800A8AD8 value 0x3F4CCCCD)
 void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1) {
     u8 *state;
     CharacterFlamethrowerFlamePoint *points;

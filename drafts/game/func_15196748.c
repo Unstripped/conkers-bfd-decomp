@@ -1,4 +1,4 @@
-// func_15196748 (src/game/effects/characterflamethrower.c): stage 5: full=55 text=55 reloc=0 shape=6; frame 0x38/s0-s1 match, loops match; left: jet->flags PRE'd load must be in v1 (we t7) and loop-3 step in a1 (we v1); loop-2 statements joined on one line (LAYOUT) fix sll/sra order; locals jet,points,index,count,step; permuter 891->680 only line joins
+// func_15196748 (src/game/effects/characterflamethrower.c): stage 5: full=34 text=34 reloc=0 shape=4 (was 54); frame 0x38 matches. Reusing s16 count as the jet->flags temp (flags=count; count&2 / count&4; FAKE-class steer: unrelated role) gives the PRE'd flags load in v1-ish but loop2 head still lbu a0 vs v1, loop2/3 step/count regs (step a1 vs v1) and sll/sra order differ; separate step2 for loop 3 tried (worse, frame +8); u8/s32 flags locals, declaration permutations, inlined jet/points: no gain
 typedef struct FxCfMidPoint {
     f32 x;
     f32 y;
@@ -92,7 +92,8 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
         } while (index != arg0->point_index);
     }
     index = arg0->point_index;
-    if (jet->flags & 2) {
+    count = jet->flags;
+    if (count & 2) {
         step = 0;
         count = jet->headCount;
         do {
@@ -103,7 +104,8 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
             }
         } while (count != 0 && index != arg0->point_end);
     }
-    if (jet->flags & 4) {
+    count = jet->flags;
+    if (count & 4) {
         step = 0;
         count = jet->tailCount;
         index = arg0->point_end - 1;
