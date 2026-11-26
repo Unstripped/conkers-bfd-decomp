@@ -3038,7 +3038,7 @@ void func_1519CD64(void *arg0) {
     void *temp_v0;
 
     temp_v0 = *(void **)((u8 *)arg0 + 0x28);
-    if ((*(s32 *)((u8 *)temp_v0 + 0) == 0) || (*(u8 *)((u8 *)temp_v0 + 4) == 0xFF) || (*(u8 *)((u8 *)arg0 + 0x2C) != *(u8 *)((u8 *)temp_v0 + 0x3B))) {
+    if ((*(s32 *)((u8 *)temp_v0) == 0) || (*(u8 *)((u8 *)temp_v0 + 4) == 0xFF) || (*(u8 *)((u8 *)arg0 + 0x2C) != *(u8 *)((u8 *)temp_v0 + 0x3B))) {
         *(s16 *)((u8 *)arg0 + 0xE) = -1;
         ((u8 *)arg0)[0xD] |= 1;
     }

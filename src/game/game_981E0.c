@@ -519,7 +519,7 @@ void func_1506BCC8(void) {
     u8 *temp_v1;
 
     temp_v1 = D_800D154C;
-    if (*(s32 *)((u8 *)temp_v1 + 0) == 0x16) {
+    if (*(s32 *)((u8 *)temp_v1) == 0x16) {
         if (*(f32 *)((u8 *)temp_v1 + 0x180) == *(f32 *)((u8 *)temp_v1 + 0x18)) {
             *(f32 *)((u8 *)D_800D154C + 0x20) = (f32) ((func_151EF610(&D_800D154C) % 8) + D_800D1580);
             temp_v1 = D_800D154C;
@@ -4070,7 +4070,7 @@ void func_15074F48(void *arg0, void *arg1, s32 arg2) {
 void func_151942B0(s32, s32, s32);
 
 void func_15074FD4(void *arg0, void *arg1, s32 arg2) {
-    if (*(s32 *)((u8 *)arg1 + 0) == 1) {
+    if (*(s32 *)((u8 *)arg1) == 1) {
         *(u8 *)((u8 *)arg0 + 0x125) = 0xFF;
         *(u8 *)((u8 *)arg1 + 0x125) = 0xC8;
         D_800D1580 = 0x60000;

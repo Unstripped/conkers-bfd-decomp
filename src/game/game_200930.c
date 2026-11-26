@@ -404,7 +404,7 @@ void func_151D3E04(void *arg0, f32 *arg1, f32 *arg2, u8 arg3, f32 arg4) {
         func_15143134(arg2, arg1, (s32)((u8 (*)[0x40])temp_v0)[arg3]);
         return;
     }
-    *(f32 *)((u8 *)arg1 + 0) = *(f32 *)((u8 *)arg0 + 0x14);
+    *(f32 *)((u8 *)arg1) = *(f32 *)((u8 *)arg0 + 0x14);
     *(f32 *)((u8 *)arg1 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 0x18) + arg4);
     *(f32 *)((u8 *)arg1 + 8) = (f32) *(f32 *)((u8 *)arg0 + 0x1C);
 }
@@ -451,7 +451,7 @@ void func_151D3F14(void *arg0, u8 arg1, s32 arg2) {
     particle.subtype = -1;
     particle.duration = (func_150ADA20() % 3U) + 4;
     particle.flags = 0;
-    position.x = (s32)*(f32 *)((u8 *)arg0 + 0);
+    position.x = (s32)*(f32 *)((u8 *)arg0);
     position.y = (s32)*(f32 *)((u8 *)arg0 + 4);
     position.z = (s32)*(f32 *)((u8 *)arg0 + 8);
     func_151602C0((u8 *)&particle, &position.x,
@@ -913,7 +913,7 @@ void func_151D4DAC(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, s32
     }
     func_15137610(arg0, arg2, arg3, arg6, (s32)(u8)arg7, arg8);
     if (sp24 == 0) {
-        temp_v0_3 = (u32) (func_150484A0(*(f32 *)((u8 *)arg6 + 0), *(f32 *)((u8 *)arg6 + 8)) * D_800AB218) & 0xFFFF;
+        temp_v0_3 = (u32) (func_150484A0(*(f32 *)((u8 *)arg6), *(f32 *)((u8 *)arg6 + 8)) * D_800AB218) & 0xFFFF;
         func_1505D024(arg0, arg5 | 0x80000, ((temp_v0_3 - 0x4000) | 1) & 0xFFFF, arg1 != 0 ? (arg1 - (s32)D_800CC2D0) / 812 : -1);
     }
 }
