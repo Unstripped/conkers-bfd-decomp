@@ -2,6 +2,9 @@
 #ifndef PROTO_GAME_GAME_6A3D0_H
 #define PROTO_GAME_GAME_6A3D0_H
 #include "types.h"
+#ifndef PROTO_SKIP_modelLoadBank01Resources
+s32 modelLoadBank01Resources(s32, s32, void *, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_1503D368
 void func_1503D368(s8 *, s32);
 #endif

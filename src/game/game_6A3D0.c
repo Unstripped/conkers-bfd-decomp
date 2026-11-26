@@ -53,7 +53,7 @@ extern s32 D_800C6070[];
  * Install model-indexed geometry/draw/texture tables; this is a shared loader.
  * See docs/evidence/assets/naming/actor_representation_asset_semantics.md.
  */
-s32 func_1503CF20(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+s32 modelLoadBank01Resources(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 result;
     s32 i;
     u32 size;
@@ -400,7 +400,7 @@ s32 func_1503DA3C(s32 arg0, s32 arg1) {
     }
     return var_v1;
 }
-s32 func_1503CF20(s32, s32, void *, s32, s32);
+s32 modelLoadBank01Resources(s32, s32, void *, s32, s32);
 s32 func_15084044(void *, s32);
 extern u8 *D_800C5338[];
 extern u16 D_800C5628[];
@@ -413,7 +413,7 @@ s32 func_1503DA9C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     node = *(u8 **)(arg0 + 0x144);
     if (D_800D19A0[arg1] == 0) {
-        result = func_1503CF20(arg1, 0, node, arg3, arg0[0xAC]);
+        result = modelLoadBank01Resources(arg1, 0, node, arg3, arg0[0xAC]);
     } else {
         result = 0;
         if (((node != 0 && (*(s32 *)(node + 0x18) & 0x4000)) || (arg0[0xAC] & 1)) && D_800C5C08[arg1] == 0) {

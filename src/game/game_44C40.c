@@ -85,7 +85,7 @@ typedef struct Game44C40Entry {
 } Game44C40Entry;
 
 void *func_10003C40(s32, s32, s32, s32);
-void func_15017B20();
+void boundsBuildOverlapMasks();
 s32 func_1502B7F0(s32 *, s32, ...);
 extern u32 D_800D3094;
 extern s32 D_800D3098;
@@ -104,7 +104,7 @@ void func_15017930(s32 arg0) {
     D_800D3094 = func_1502B7F0(&D_800D3098, 3, 12, arg0, 5);
     size = D_800D3094; // FAKE: reading the count back through a local keeps the undivided store before the divu
     D_800D3094 = size / sizeof(Game44C40Entry);
-    func_15017B20(D_800D3098, D_800D3094);
+    boundsBuildOverlapMasks(D_800D3098, D_800D3094);
     D_800D3274 = 0;
     D_800D3270 = 0;
     index = 0;
@@ -159,7 +159,7 @@ extern M6A3D0Cell *D_800D309C;
 extern u64 D_800D30A0[];
 extern u64 D_800D30B8[];
 
-void func_15017B20(Game44C40Entry *arg0, s32 arg1) {
+void boundsBuildOverlapMasks(Game44C40Entry *arg0, s32 arg1) {
     s32 i;
     s32 j;
     u64 *bitsI;

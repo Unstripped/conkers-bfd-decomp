@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_44C40_H
 #define PROTO_GAME_GAME_44C40_H
 #include "types.h"
+struct Game44C40Entry;
 #ifndef PROTO_SKIP_func_15017790
 void func_15017790(void);
 #endif
@@ -10,5 +11,11 @@ void func_150177F8(void);
 #endif
 #ifndef PROTO_SKIP_func_15017868
 void func_15017868(void);
+#endif
+#ifndef PROTO_SKIP_func_15017930
+void func_15017930(s32);
+#endif
+#ifndef PROTO_SKIP_boundsBuildOverlapMasks
+void boundsBuildOverlapMasks(struct Game44C40Entry *, s32);
 #endif
 #endif

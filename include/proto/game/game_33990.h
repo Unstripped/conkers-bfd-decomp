@@ -5,8 +5,17 @@
 #ifndef PROTO_SKIP_func_150064E0
 void func_150064E0(void);
 #endif
+#ifndef PROTO_SKIP_func_15007168
+void func_15007168(void);
+#endif
 #ifndef PROTO_SKIP_func_1500727C
 void func_1500727C(void);
+#endif
+#ifndef PROTO_SKIP_func_15007360
+void func_15007360(void);
+#endif
+#ifndef PROTO_SKIP_func_15007558
+void func_15007558(void);
 #endif
 #ifndef PROTO_SKIP_func_15007644
 void func_15007644(void);

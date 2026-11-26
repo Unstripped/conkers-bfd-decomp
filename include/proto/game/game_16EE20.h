@@ -106,6 +106,9 @@ Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 #ifndef PROTO_SKIP_func_15143044
 s16 func_15143044(u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_1514306C
+s32 func_1514306C(s32, s32, s32, u8);
+#endif
 #ifndef PROTO_SKIP_func_15143134
 void func_15143134(f32 *, f32 *, s32);
 #endif
