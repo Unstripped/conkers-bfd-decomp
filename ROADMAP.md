@@ -297,14 +297,11 @@ functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
 |game|`src/game/game_D3040.c`|1|func_150A613C|
 |game|`src/game/game_D36C0.c`|4|func_150A6210, func_150A6354, func_150A6360, func_150A6760|
 |game|`src/game/game_D4E10.c`|4|func_150A7960, func_150A7A00, func_150A7A14, func_150A7A48|
-|game|`src/game/game_D5030.c`|1|func_150A7B80 (blocked)|
 |game|`src/game/game_D5070.c`|1|func_150A7BC0|
-|game|`src/game/game_D50C0.c`|1|func_150A7C10 (blocked)|
 |game|`src/game/game_D5160.c`|1|func_150A7CB0|
-|game|`src/game/game_D51B0.c`|1|func_150A7D00 (blocked)|
 |game|`src/game/game_D5250.c`|1|func_150A7DA0|
 |game|`src/game/game_D5500.c`|1|func_150A8050|
-|game|`src/game/game_D5650.c`|4|func_150A81A0 (blocked), func_150A94DC, func_150A9984, func_150A9B0C|
+|game|`src/game/game_D5650.c`|3|func_150A94DC, func_150A9984, func_150A9B0C|
 |game|`src/game/game_D7920.c`|1|func_150AA470|
 |game|`src/game/game_D7980.c`|4|func_150AA4D0, func_150AA5A8, func_150AA9A0, func_150AAD98|
 |game|`src/game/game_D86A0.c`|2|func_150AC3E4, func_150AC9B0|
@@ -312,7 +309,6 @@ functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
 |game|`src/game/game_DAC30.c`|2|func_150AD780, func_150AD78C|
 |game|`src/game/game_DAD60.c`|1|func_150AD8B0|
 |game|`src/game/game_DADB0.c`|2|func_150AD900, func_150AD930|
-|game|`src/game/game_DAE50.c`|3|func_150ADA20 (blocked), func_150ADA68 (blocked), func_150ADACC (blocked)|
 |game|`src/game/game_DAFA0.c`|1|func_150AE280|
 |game|`src/game/game_DBA60.c`|1|func_150AEB9C|
 |game|`src/game/game_DDB60.c`|1|func_150B06B0|
