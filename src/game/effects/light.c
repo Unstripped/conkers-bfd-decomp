@@ -945,55 +945,6 @@ typedef struct Light6295CLocals {
     void *saved;
 } Light6295CLocals;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1516295C CURRENT (3909) */
-void *func_1516295C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
-                   s8 arg5, s8 arg6, s8 arg7, s8 arg8, s8 arg9,
-                   s32 arg10, u8 arg11, s32 arg12) {
-    Light6295CLocals locals;
-    f32 width;
-    void *result;
-
-    if (arg1 >= 5) {
-        return 0;
-    }
-    locals.payload.values[0] = D_800A6880[arg1];
-    locals.payload.values[1] = D_800A6894[arg1];
-    locals.payload.values[2] = locals.payload.values[0] - locals.payload.values[1];
-    locals.payload.values[3] = D_800A68A8[arg1];
-    locals.payload.values[4] = D_800A68BC[arg1];
-    width = D_800A68D0[arg1];
-    locals.payload.values[5] = width + locals.payload.values[4];
-    locals.payload.values[6] = D_800A68E4[arg1] + locals.payload.values[5];
-    locals.payload.values[7] = width + locals.payload.values[6];
-    locals.payload.color[0] = arg6;
-    locals.payload.color[1] = arg7;
-    locals.payload.color[2] = arg8;
-    locals.payload.color[3] = arg9;
-    if (locals.payload.values[3] < locals.payload.values[4]) {
-        locals.payload.phase = 0;
-    } else if (locals.payload.values[3] < locals.payload.values[5]) {
-        locals.payload.phase = 1;
-    } else if (locals.payload.values[3] < locals.payload.values[6]) {
-        locals.payload.phase = 2;
-    } else if (locals.payload.values[3] < locals.payload.values[7]) {
-        locals.payload.phase = 3;
-    } else {
-        locals.payload.phase = 4;
-    }
-    locals.descriptor.field0 = arg3;
-    locals.descriptor.field1 = arg5;
-    locals.descriptor.field2 = arg4;
-    locals.descriptor.field4 = arg2;
-    locals.payload.values[8] = 1.0f / width;
-    result = func_1516037C(&locals.descriptor, arg0, arg10 + 0x30, arg11, arg12);
-    if (result != 0) {
-        locals.saved = result;
-        func_10022EC0((u8 *)result + 0x18, &locals.payload, 0x30);
-        result = locals.saved;
-    }
-    return result;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_1516295C */
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/light/func_1516295C.s")
 extern void (*D_8008B364[])(void *);
 
@@ -1123,12 +1074,10 @@ void *func_15162FAC(s32 arg0, u8 arg1, u8 arg2, u8 arg3,
 s32 func_1000E770(s32 *, s32 *, ...);
 s32 func_151EF610(void);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151630F4 CURRENT (1000) */
 s32 func_151630F4(void *arg0) {
-    struct { s32 volume, pitch; } sound;
+    s32 sound[4]; // FAKE: 4-word array stays memory-resident; its two dead stores below reproduce the sp+0x20/0x24 homes and frame 0x30
     Light62FACPayload *state;
     u8 *light;
-    s32 ticks;
 
     light = *(u8 **)((u8 *)arg0 + 0x14);
     state = (Light62FACPayload *)((u8 *)arg0 + 0x18);
@@ -1136,17 +1085,28 @@ s32 func_151630F4(void *arg0) {
         return 1;
     }
     *(s8 *)(light + 0x2F) = (u32)state->field_0;
-    for (ticks = frameTicks; ticks != 0; ticks--) {
-        state->field_0 -= state->field_0 * state->field_4;
+    { // FAKE: nested scope with a local = as1 block barrier before the decay loop (Q1647)
+        s32 ticks;
+
+        for (ticks = frameTicks; ticks != 0; ticks--) {
+            state->field_0 -= state->field_0 * state->field_4;
+        }
     }
     if (state->field_14 > 0) {
         state->field_20 -= frameDelta;
         if (state->field_20 < 0.0f) {
             state->field_0 = func_150ADA68() * state->field_30 + state->field_2C;
             state->field_20 = func_150ADA68() * state->field_28 + state->field_24;
-            sound.pitch = func_151EF610() % 1200 + state->field_14 * 800 - 2400;
-            sound.volume = 60 - state->field_14 * 10;
-            func_1000E770(0, 0, sound.volume, sound.pitch);
+            {
+                s32 pitch;
+                s32 volume;
+
+                pitch = func_151EF610() % 1200 + state->field_14 * 800 - 2400;
+                volume = 60 - state->field_14 * 10;
+                sound[0] = volume; // FAKE: dead store, keeps the sp+0x20 home
+                sound[1] = pitch; // FAKE: dead store, keeps the sp+0x24 home
+                func_1000E770(0, 0, volume, pitch);
+            }
             state->field_14--;
         }
     } else {
@@ -1159,8 +1119,6 @@ s32 func_151630F4(void *arg0) {
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151630F4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/light/func_151630F4.s")
 s32 func_15163414(u8 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, s8 arg4,
                   u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
                   u8 arg11, s32 arg12, u8 arg13, s32 arg14) {
