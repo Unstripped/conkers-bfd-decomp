@@ -58,7 +58,8 @@ One line per accepted proposal, appended by the lead, deleted by the window that
 5. Check carry's skip lines: `not a pure rename` on functions whose bodies only changed by renames
    means a carry gap (fix `tools/quality.py`, e.g. renamed callees), not a re-review; a union carve's
    moved sites are real re-reviews (one ledger-only worker).
-6. A renamed data global (`D_` → name) needs a linker definition: until the symbol-file PROVIDE fix is in place the build only defines
-   `D_`/`func_`/`jtbl_` names, so the link fails with `undefined reference` (game and main bss alike): keep such `global` lines
-   `held: needs symbol-file PROVIDE`. A failed window leaves its renames applied and uncommitted: `git restore --staged --worktree` only
-   the paths `git status` lists for it (the tree was clean at the start), then re-run without the refused items.
+6. A renamed data global (`D_` → name) gets its linker definition from its symbol-file line: both links read both
+   `config/symbols/<profile>.txt` and `game-<profile>.txt` and `PROVIDE` every referenced named data entry
+   (`scripts/create_bootstrap_symbols.py --symbol-file`; a name bound to two addresses fails the build). A failed window leaves
+   its renames applied and uncommitted: `git restore --staged --worktree` only the paths `git status` lists for it (the tree was
+   clean at the start), then re-run without the refused items.
