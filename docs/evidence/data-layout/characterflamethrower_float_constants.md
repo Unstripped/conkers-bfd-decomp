@@ -67,3 +67,24 @@ The match also names three fields that the trail reads and that were padding:
 `CharacterFlamethrowerState.width` (+0x2C), `alpha3A` (+0x3A) and `texture144`
 (+0x144), and the moving point's `alpha` (+0x20) and `texture` (+0x24). The
 record sizes do not change.
+
+## func_1519A9A4 sub-pool (continue unit 2026-11-26)
+
+`func_1519A9A4` keeps `16383.0f` in `$fs0` across two calls and hoists
+`24.222889f` into `$fs2`; an extern load would be reloaded after each call, so
+the three constants it reads are C literals. Its raw HI16/LO16 pairs load
+`0x800A8AE8`, `0x800A8AEC` and `0x800A8AF0` (first use in that order), which the
+checksum-validated archive holds as `467FFC00` (16383.0), `41C1C87A`
+(24.222889) and `405C3079` (3.4404585); no other reference function loads
+those words. The literals compile byte-exact.
+
+`func_1519A9A4` precedes `func_1519B4B8`, so the object's `.rodata` becomes
+`451c4000 467ffc00 41c1c87a 405c3079 469c4000 3dcccccd 3d4ccccd 00000000`
+(0x20 bytes, 0x1C payload, no data relocations). The words 0x800A8AE8..0x800A8AF7
+are contiguous, so the splitter layout keeps three pools:
+`.rodata.characterflamethrower_0` (0x4 at 0x800A8ADC),
+`.rodata.characterflamethrower_4` (0x10 at 0x800A8AE8: `func_1519A9A4`'s three
+literals and `func_1519B4B8`'s 20000.0) and `.rodata.characterflamethrower_14`
+(0x8 at 0x800A8AFC, the preset pool formerly named `_8`), each with an exact
+linker size assertion and a `config/data/us.json` record. The words
+0x800A8AE0/0x800A8AE4 (`func_15199C34`) and 0x800A8AF8 stay extern reads.

@@ -2616,7 +2616,7 @@
         }
       },
       {
-        "address": "0x800A8AF4",
+        "address": "0x800A8AE8",
         "section": ".rodata.characterflamethrower_4",
         "owner": {
           "sources": [
@@ -2627,7 +2627,7 @@
       },
       {
         "address": "0x800A8AFC",
-        "section": ".rodata.characterflamethrower_8",
+        "section": ".rodata.characterflamethrower_14",
         "owner": {
           "sources": [
             "src/game/effects/characterflamethrower.c",

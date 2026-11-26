@@ -2246,7 +2246,416 @@ s32 func_15199A10(CharacterFlamethrowerActor *arg0) {
     return 1;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/characterflamethrower/func_15199C34.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/characterflamethrower/func_1519A9A4.s")
+typedef struct FxCfA9A4Point {
+    Vec3f position;
+    Vec3f direction;
+    f32 value;
+    f32 length;
+    u8 alpha;
+    u8 pad21[3];
+    f32 texture;
+} FxCfA9A4Point;
+
+typedef struct FxCfA9A4Target {
+    char pad0[0x14];
+    f32 x;
+    f32 y;
+    f32 z;
+} FxCfA9A4Target;
+
+typedef struct FxCfA9A4State {
+    FxCfA9A4Target *target;
+    char pad4[0x24];
+    f32 limit;
+    char pad2C[9];
+    s8 callback35;
+    char pad36[4];
+    u8 alpha3A;
+    char pad3B[1];
+    f32 fadeFraction;
+    f32 scrollRate;
+    f32 scrollStep;
+    char pad48[4];
+    f32 rateBase;
+    f32 rateRange;
+    s16 lifeBase;
+    s16 lifeRange;
+    f32 xBase;
+    f32 yBase;
+    f32 xRange;
+    f32 yRange;
+    f32 speedBase;
+    f32 speedRange;
+    f32 angleBase;
+    f32 angleRange;
+    f32 motionA;
+    f32 motionB;
+    s16 motionC;
+    s16 motionD;
+    f32 emitFraction;
+    u8 tintBase;
+    u8 tintRange;
+    char pad8A[2];
+    f32 motionE;
+    char pad90[0xA4];
+    f32 emitAccum;
+    char pad138[8];
+    f32 alphaScale;
+    f32 texture;
+    char pad148[4];
+    f32 spacing;
+    u8 flags150;
+} FxCfA9A4State;
+
+typedef struct FxCfA9A4Actor {
+    u8 pad0;
+    u8 flags01;
+    char pad2[0xA];
+    u8 flags0C;
+    char pad0D[3];
+    Vec3f position;
+    char pad1C[2];
+    u16 flags1E;
+    char pad20[5];
+    u8 capacity;
+    char pad26[6];
+    s8 count;
+    s8 head;
+    s8 tail;
+    char pad2F[0x65];
+    FxCfA9A4Point *points;
+    FxCfA9A4State *state;
+} FxCfA9A4Actor;
+
+typedef struct FxCfA9A4Packet {
+    s8 kind;
+    u8 pad1;
+    s16 flags;
+    s16 life;
+    u8 pad6[2];
+    s32 field8;
+    s32 fieldC;
+    u8 color[4];
+    f32 field14;
+    f32 field18;
+    Vec3f start;
+    Vec3f end;
+    Vec3f scale;
+    s32 mode;
+    u8 field44;
+    u8 field45;
+    u8 field46;
+    u8 field47;
+    s32 field48;
+    u8 pad4C[0xC];
+} FxCfA9A4Packet;
+
+typedef struct FxCfA9A4Motion {
+    Vec3f a;
+    Vec3f b;
+    f32 c;
+    f32 d;
+    f32 e;
+    f32 f;
+    s16 g;
+    s16 h;
+} FxCfA9A4Motion;
+
+f32 func_15144528(f32, f32, f32);
+void func_15143794(s16, s16, f32, void *);
+void func_1508B20C(f32, f32, f32, f32);
+void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, s32, void *, void *, void *, f32 *, s32, s32, f32);
+extern void (*D_8008F8A8[])(void *);
+extern u8 D_800A4AA0[];
+
+s32 func_1519A9A4(FxCfA9A4Actor *arg0) {
+    FxCfA9A4State *state;
+    FxCfA9A4Point *points;
+    FxCfA9A4Point *cur;
+    FxCfA9A4Point *prevPt;
+    FxCfA9A4Point *headPt;
+    FxCfA9A4Point *nextPt;
+    f32 hit[3];
+    f32 reach;
+    f32 fadeLen;
+    f32 fadeSpan;
+    f32 fadeInv;
+    f32 fadeAccum;
+    f32 hitDist;
+    f32 spawnAccum;
+    f32 frac;
+    s32 edgeIdx;
+    Vec3f edge;
+    s32 hitIdx;
+    s32 fadeIdx;
+    s32 spawnIdx;
+    s32 midIdx;
+    s32 found;
+    s32 nextIdx;
+    s32 headIdx;
+    f32 randX;
+    f32 randZ;
+    s32 scrollIdx;
+    f32 scrollAccum;
+    u8 *result;
+    FxCfA9A4Packet packet;
+    FxCfA9A4Motion motion;
+    FxCfA9A4Target *target;
+    s32 callback;
+    Vec3f *midPrev;
+    FxCfA9A4Point *spawnPrev;
+    Vec3f spawnPos;
+    f32 ty;
+    Vec3f spawnDir;
+    f32 tx;
+    f32 spawnLen;
+    f32 tz;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    FxCfA9A4Point *fadePt;
+    f32 randY;
+    f32 spawnValue;
+    f32 spawnFrac;
+    Vec3f jitter;
+
+    state = arg0->state;
+    points = arg0->points;
+    reach = state->limit;
+    if ((state->flags150 & 4) && (arg0->count >= 2)) {
+        target = state->target;
+        if (arg0->flags1E & 2) {
+            cur = (FxCfA9A4Point *)&arg0->position;
+        } else {
+            hitIdx = arg0->tail - 1;
+            if (hitIdx < 0) {
+                hitIdx = arg0->capacity - 1;
+            }
+            cur = &points[hitIdx];
+        }
+        tx = target->x;
+        ty = target->y + 48.0f;
+        tz = target->z;
+        dx = cur->position.x - tx;
+        dy = cur->position.y - ty;
+        dz = cur->position.z - tz;
+        if (func_150AC9C0(tx, ty, tz, dx, dy, dz,
+                          0, 0, &hit[0], &hit[1], &hit[2], &hitDist, 0, 0, 0.0f) != 0 && hitDist < reach) {
+            reach = hitDist;
+        }
+    }
+    if (arg0->count >= 2) {
+        edgeIdx = arg0->tail;
+        state->spacing = 0.0f;
+        if (arg0->flags1E & 2) {
+            prevPt = (FxCfA9A4Point *)&arg0->position;
+        } else {
+            edgeIdx--;
+            if (edgeIdx < 0) {
+                edgeIdx = arg0->capacity - 1;
+            }
+            prevPt = &points[edgeIdx];
+        }
+        do {
+            FxCfA9A4Point *edgePt;
+
+            edgeIdx--;
+            if (edgeIdx < 0) {
+                edgeIdx = arg0->capacity - 1;
+            }
+            edgePt = &points[edgeIdx];
+            edge.x = edgePt->position.x - prevPt->position.x;
+            edge.y = edgePt->position.y - prevPt->position.y;
+            edge.z = edgePt->position.z - prevPt->position.z;
+            edgePt->length = func_15143E64(&edge);
+            state->spacing += edgePt->length;
+            if (reach < state->spacing) {
+                if (edgePt->length != 0) {
+                    frac = (state->spacing - reach) / edgePt->length;
+                    edgePt->position.x -= edge.x * frac;
+                    edgePt->position.y -= edge.y * frac;
+                    edgePt->position.z -= edge.z * frac;
+                    edgePt->length = edgePt->length * (1.0f - frac);
+                }
+                if (edgeIdx != arg0->head) {
+                    do {
+                        arg0->head++;
+                        if (arg0->head == arg0->capacity) {
+                            arg0->head = 0;
+                        }
+                        arg0->count--;
+                    } while (edgeIdx != arg0->head);
+                }
+                state->spacing = reach;
+            }
+            prevPt = edgePt;
+        } while (edgeIdx != arg0->head);
+    }
+    if (arg0->count >= 2) {
+        fadeLen = state->spacing * state->fadeFraction;
+        fadeSpan = state->spacing - fadeLen;
+        fadeInv = 1.0f / fadeSpan;
+        fadeAccum = 0.0f;
+        fadeIdx = arg0->tail;
+        do {
+            fadeIdx--;
+            if (fadeIdx < 0) {
+                fadeIdx = arg0->capacity - 1;
+            }
+            fadePt = &points[fadeIdx];
+            fadeAccum += fadePt->length;
+            if (fadeLen < fadeAccum) {
+                f32 fadeT = (fadeSpan - (fadeAccum - fadeLen)) * fadeInv;
+
+                fadePt->alpha = (u8)(u32)(state->alphaScale * fadeT);
+            } else {
+                fadePt->alpha = state->alpha3A;
+            }
+        } while (fadeIdx != arg0->head);
+    }
+    if (arg0->count >= 2) {
+        FxCfA9A4Point *scrollPt;
+
+        state->texture += state->scrollRate * frameDelta;
+        state->texture = func_15144528(state->texture, 16383.0f, -16384.0f);
+        scrollIdx = arg0->tail;
+        scrollAccum = 0.0f;
+        do {
+            scrollIdx--;
+            if (scrollIdx < 0) {
+                scrollIdx = arg0->capacity - 1;
+            }
+            scrollPt = &points[scrollIdx];
+            scrollAccum += scrollPt->length;
+            scrollPt->texture = func_15144528(state->texture + scrollAccum * state->scrollStep, 16383.0f, -16384.0f);
+        } while (scrollIdx != arg0->head);
+    }
+    if ((arg0->count >= 3) && (!(state->flags150 & 0x20) || !(state->flags150 & 0x10)) && (reach <= state->spacing)) {
+        state->emitAccum += (state->rateBase + func_150ADA68() * state->rateRange) * points[arg0->head].value * frameDelta;
+        if (state->emitAccum > 1.0f) {
+            spawnValue = 0.0f;
+            headIdx = arg0->head;
+            nextIdx = headIdx + 1;
+            if (nextIdx == arg0->capacity) {
+                nextIdx = 0;
+            }
+            spawnAccum = 0.0f;
+            found = 0;
+            spawnPrev = 0;
+            spawnLen = state->spacing * state->emitFraction;
+            spawnIdx = arg0->tail;
+            do {
+                FxCfA9A4Point *spawnPt;
+
+                spawnIdx--;
+                if (spawnIdx < 0) {
+                    spawnIdx = arg0->capacity - 1;
+                }
+                spawnPt = &points[spawnIdx];
+                spawnAccum += spawnPt->length;
+                if (spawnLen <= spawnAccum) {
+                    found = 1;
+                    if (spawnPrev != 0 && spawnPt->length != 0) {
+                        spawnFrac = (spawnAccum - spawnLen) / spawnPt->length;
+                        spawnPos.x = spawnPt->position.x + (spawnPrev->position.x - spawnPt->position.x) * spawnFrac;
+                        spawnPos.y = spawnPt->position.y + (spawnPrev->position.y - spawnPt->position.y) * spawnFrac;
+                        spawnPos.z = spawnPt->position.z + (spawnPrev->position.z - spawnPt->position.z) * spawnFrac;
+                        spawnValue = spawnPt->value + (spawnPrev->value - spawnPt->value) * spawnFrac;
+                        spawnDir.x = spawnPt->position.x - spawnPrev->position.x;
+                        spawnDir.y = spawnPt->position.y - spawnPrev->position.y;
+                        spawnDir.z = spawnPt->position.z - spawnPrev->position.z;
+                    } else {
+                        spawnPos = spawnPt->position;
+                        spawnValue = spawnPt->value;
+                        spawnDir.x = 0.0f;
+                        spawnDir.y = 0.0f;
+                        spawnDir.z = 0.0f;
+                    }
+                }
+                spawnPrev = spawnPt;
+            } while (spawnIdx != arg0->head && !found);
+            packet.field8 = 0;
+            packet.fieldC = 0;
+            motion.d = state->motionA;
+            motion.e = state->motionB;
+            motion.f = state->motionE;
+            motion.g = state->motionC;
+            motion.h = state->motionD;
+            packet.flags = 0x2203;
+            packet.pad1 = 0;
+            packet.color[0] = 0xFF;
+            packet.color[1] = 0xFF;
+            packet.color[2] = 0xFF;
+            packet.color[3] = 0xFF;
+            packet.scale.y = 0.0f;
+            packet.scale.x = 1.0f;
+            packet.scale.z = 1.0f;
+            packet.mode = 0x40CC05E1;
+            packet.field45 = 0xFF;
+            packet.field46 = 0;
+            packet.field47 = 7;
+            packet.field48 = 0;
+            headPt = &points[headIdx];
+            nextPt = &points[nextIdx];
+            do {
+                randX = func_150ADA68() * state->xRange + state->xBase;
+                randY = func_150ADA68() * state->yRange + state->yBase;
+                randZ = func_150ADA68() * state->speedRange + state->speedBase;
+                packet.field14 = 24.222889f * randX;
+                packet.field18 = 3.4404585f * randY;
+                motion.a.x = nextPt->direction.x * randZ;
+                motion.a.y = nextPt->direction.y * randZ;
+                motion.a.z = nextPt->direction.z * randZ;
+                motion.b.x = headPt->direction.x * randZ;
+                motion.b.y = headPt->direction.y * randZ;
+                motion.b.z = headPt->direction.z * randZ;
+                motion.c = func_150ADA68() * state->angleRange + state->angleBase;
+                if (func_150ADA20() & 1) {
+                    packet.kind = 0x13;
+                } else {
+                    packet.kind = 0x14;
+                }
+                packet.life = func_150ADA20() % (u32)(state->lifeRange + 1) + state->lifeBase;
+                func_15143794((s16)(func_150ADA20() & 0xFF), (s16)((func_150ADA20() & 0x7F) - 0x3F), spawnValue, &jitter);
+                packet.start.x = spawnPos.x + jitter.x;
+                packet.start.y = spawnPos.y + jitter.y;
+                packet.start.z = spawnPos.z + jitter.z;
+                packet.end.x = packet.start.x + spawnDir.x;
+                packet.end.y = packet.start.y + spawnDir.y;
+                packet.end.z = packet.start.z + spawnDir.z;
+                packet.field44 = func_150ADA20() % (u32)(state->tintRange + 1) + state->tintBase;
+                {
+                    result = (u8 *)func_1513D2F0(&packet, D_800A4AA0, 0x1F, 0x22, 0, 0x1A, ((func_150ADA20() & 1) ? 1 : 0) | 2, 0, 0, 0x2C, arg0->flags0C, arg0->flags01);
+                    if (result != 0) {
+                        func_10022EC0(result + 0x110, &motion, 0x2C);
+                    }
+                }
+                state->emitAccum -= 1.0f;
+            } while (state->emitAccum > 1.0f);
+        }
+    }
+    callback = state->callback35;
+    if (callback != -1) {
+        D_8008F8A8[callback](arg0);
+    }
+    if ((state->flags150 & 2) && (arg0->count >= 2)) {
+        if (arg0->flags1E & 2) {
+            midPrev = &arg0->position;
+        } else {
+            midIdx = arg0->tail - 1;
+            if (midIdx < 0) {
+                midIdx = arg0->capacity - 1;
+            }
+            midPrev = &points[midIdx].position;
+        }
+        cur = &points[arg0->head];
+        func_1508B20C((cur->position.x + midPrev->x) * 0.5f, (cur->position.y + midPrev->y) * 0.5f, (cur->position.z + midPrev->z) * 0.5f, state->spacing * 0.5f);
+    }
+    return 1;
+}
+
+
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 s32 func_15144B34(s32);

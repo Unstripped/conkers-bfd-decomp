@@ -1,0 +1,142 @@
+// func_15196748 (src/game/effects/characterflamethrower.c): stage 5: full=55 text=55 reloc=0 shape=6; frame 0x38/s0-s1 match, loops match; left: jet->flags PRE'd load must be in v1 (we t7) and loop-3 step in a1 (we v1); loop-2 statements joined on one line (LAYOUT) fix sll/sra order; locals jet,points,index,count,step; permuter 891->680 only line joins
+typedef struct FxCfMidPoint {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 vx;
+    f32 vy;
+    f32 vz;
+    f32 spin;
+    s16 life;
+    s8 delay;
+    u8 alpha;
+    u8 unk20;
+    u8 emitted;
+    u8 pad22[2];
+} FxCfMidPoint;
+
+typedef struct FxCfMidJet {
+    char pad0[6];
+    u8 flags;
+    char pad7[0x39];
+    f32 gravity;
+    char pad44[0xE];
+    u8 fade;
+    char pad53[5];
+    f32 spin;
+    char pad5C[5];
+    s8 update61;
+    char pad62[2];
+    s8 update64;
+    char pad65[3];
+    s8 update68;
+    char pad69;
+    u8 emitLife;
+    char pad6B[0x21];
+    u8 headCount;
+    u8 headStep;
+    u8 tailCount;
+    u8 tailStep;
+} FxCfMidJet;
+
+extern f32 frameDelta;
+extern void (*D_8008F894[])(void *);
+extern void (*D_8008F89C[])(void *);
+extern s32 (*D_8008F880[])(void *);
+void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1);
+
+s32 func_15196748(CharacterFlamethrowerActor *arg0) {
+    FxCfMidJet *jet;
+    FxCfMidPoint *points;
+    s32 index;
+    s16 count;
+    s32 step;
+
+    jet = (FxCfMidJet *)arg0->state;
+    points = (FxCfMidPoint *)arg0->points;
+    if (arg0->unk2C < 2 && (jet->flags & 1)) {
+        return 0;
+    }
+    index = arg0->point_end;
+    if (index != arg0->point_index) {
+        do {
+            index--;
+            if (index < 0) {
+                index = arg0->point_capacity - 1;
+            }
+            points[index].vy += jet->gravity * frameDelta;
+            points[index].x += points[index].vx * frameDelta;
+            points[index].y += points[index].vy * frameDelta;
+            points[index].z += points[index].vz * frameDelta;
+            points[index].alpha = 0xFF;
+            if (points[index].delay > 0) {
+                points[index].delay -= frameTicks;
+            } else {
+                points[index].life -= jet->fade * frameTicks;
+            }
+            if (points[index].life < jet->emitLife && points[index].emitted == 0) {
+                func_15198110(arg0, index);
+            }
+            points[index].spin += jet->spin * frameDelta;
+            if (points[index].life < 0) {
+                jet->flags &= ~2;
+                while (index != arg0->point_index) {
+                    arg0->point_index++;
+                    if (arg0->point_index == arg0->point_capacity) {
+                        arg0->point_index = 0;
+                    }
+                    arg0->unk2C--;
+                }
+                points[arg0->point_index].life = 0;
+            }
+        } while (index != arg0->point_index);
+    }
+    index = arg0->point_index;
+    if (jet->flags & 2) {
+        step = 0;
+        count = jet->headCount;
+        do {
+            points[index].alpha = step;
+            index++; count--; step = (step + jet->headStep) & 0xFF; // LAYOUT: one source line keeps as1's loop-2 schedule
+            if (index == arg0->point_capacity) {
+                index = 0;
+            }
+        } while (count != 0 && index != arg0->point_end);
+    }
+    if (jet->flags & 4) {
+        step = 0;
+        count = jet->tailCount;
+        index = arg0->point_end - 1;
+        if (index < 0) {
+            index = arg0->point_capacity - 1;
+        }
+        do {
+            count--;
+            points[index].alpha = (points[index].alpha * step) >> 8;
+            index--;
+            step = (step + jet->tailStep) & 0xFF;
+            if (index < 0) {
+                index = arg0->point_capacity - 1;
+            }
+        } while (count != 0 && index != arg0->point_end);
+    }
+    if (jet->update64 != -1) {
+        D_8008F894[jet->update64](arg0);
+    }
+    if (jet->update68 != -1) {
+        D_8008F89C[jet->update68](arg0);
+    }
+    if (jet->update61 != -1) {
+        if (D_8008F880[jet->update61](arg0) == 0) {
+            return 0;
+        }
+    }
+    if (arg0->unk2C > 0) {
+        arg0->last_position = *(Vec3f *)&points[arg0->point_index];
+    } else {
+        arg0->last_position.x = 0.0f;
+        arg0->last_position.y = 0.0f;
+        arg0->last_position.z = 0.0f;
+    }
+    return 1;
+}
