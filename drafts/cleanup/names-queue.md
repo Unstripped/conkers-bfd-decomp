@@ -1,1 +1,7 @@
 # Cleanup: names queue
+- [func] game - func_1513E6E8 -> effectIntegrateMotion | flag 0x20 adds gravity*dt to velocity[1]; flags 0x40/0x80/0x100 add velocity/spin/growth*dt (D_800BE9A4) to position/rotation/scale; sets blend 0xFF, returns 1 (src/game/game_169510.c:916) | R169510
+- [func] game - func_1513E13C -> effectSetQuadVertices | writes the 4 Vtx at owner->vertices as a width x depth rectangle at height y rotated by the u8 angle via func_151423D8 sin/cos (src/game/game_169510.c:884) | R169510
+- [func] game - func_151406AC -> effectListSortByDrawKey | insertion-sorts the doubly linked list at D_800DCE50[arg2*0x1A0 + arg1*4] by (field18 << 8) + (field20 >> 16); no-op when arg3 != 0 (src/game/game_169510.c:1523) | R169510
+- [func] game - func_15156190 -> streakSpawn | allocates a streak effect of size+0x98 and fills pos/tail, velocity = dir * speed, 3-vertex colour template, flags, timer, width, alpha/fade from the descriptor; clears the 4 vertex-buffer pointers (src/game/game_183640.c:64) | R183640
+- [func] game - func_151564F8 -> streakDraw | builds a camera-facing triangle (tail, pos +/- width-scaled normal) and emits gSPVertex + gSP1Triangle; caller pairs it with streakSpawn (drafts/game/func_151564F8.c; src/game/game_183640.c:166) | R183640
+held: func_1513DB00 / func_1513CBF0 (proposed effectQuadDraw / Game169510DrawQuad): sibling quad renderers (textured with buffer free vs plain); the distinguishing behaviour is not pinned yet, two names needed | R169510, S169510
