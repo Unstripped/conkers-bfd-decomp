@@ -3,6 +3,6 @@
 #define PROTO_GAME_GAME_487D0_H
 #include "types.h"
 #ifndef PROTO_SKIP_func_1501B640
-void func_1501B640(void);
+void func_1501B640(s32);
 #endif
 #endif

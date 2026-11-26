@@ -12,6 +12,9 @@ void func_15085410(struct GameB21B0Object *, s32);
 #ifndef PROTO_SKIP_func_15085420
 u8 func_15085420(struct GameB21B0Object *);
 #endif
+#ifndef PROTO_SKIP_func_15085710
+void func_15085710(s16, s16, s32);
+#endif
 #ifndef PROTO_SKIP_func_150859AC
 s32 func_150859AC(s16, s16);
 #endif

@@ -5,6 +5,9 @@
 #ifndef PROTO_SKIP_func_15040350
 void func_15040350(s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_150403C8
+void func_150403C8(u32 *, u32, u32 *);
+#endif
 #ifndef PROTO_SKIP_func_1504072C
 s32 func_1504072C(s32);
 #endif
@@ -78,7 +81,7 @@ void func_150408B4(s32);
 void func_150408C0(s32);
 #endif
 #ifndef PROTO_SKIP_func_150408CC
-void func_150408CC(s32 *);
+s32 func_150408CC(s32 *);
 #endif
 #ifndef PROTO_SKIP_func_150408F0
 void func_150408F0(s32);
