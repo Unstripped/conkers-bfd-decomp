@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_F4D20_H
 #define PROTO_GAME_GAME_F4D20_H
 #include "types.h"
+struct GameF4D20State7C90;
 #ifndef PROTO_SKIP_func_150C7870
 void func_150C7870(void *);
 #endif
@@ -10,6 +11,9 @@ void func_150C78E0(void *);
 #endif
 #ifndef PROTO_SKIP_func_150C7930
 void func_150C7930(void *);
+#endif
+#ifndef PROTO_SKIP_func_150C7C90
+void func_150C7C90(struct GameF4D20State7C90 *);
 #endif
 #ifndef PROTO_SKIP_func_150C7D7C
 void func_150C7D7C(void *);

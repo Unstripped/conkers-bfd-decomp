@@ -44,6 +44,9 @@ f32 func_151065BC(f32);
 #ifndef PROTO_SKIP_func_151065EC
 f32 func_151065EC(f32);
 #endif
+#ifndef PROTO_SKIP_func_15106610
+void func_15106610(void *);
+#endif
 #ifndef PROTO_SKIP_func_151067B8
 Gfx *func_151067B8(Gfx *, u8 *, s16);
 #endif

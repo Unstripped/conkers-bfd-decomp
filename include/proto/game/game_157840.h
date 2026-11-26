@@ -17,6 +17,9 @@ void func_1512B5FC(void *, s32, s32);
 #ifndef PROTO_SKIP_func_1512B630
 s32 func_1512B630(void *, u8 *, s32, s32, s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_1512B730
+s32 func_1512B730(u8 *, f32 *, s32);
+#endif
 #ifndef PROTO_SKIP_func_1512BB10
 void func_1512BB10(u8 *);
 #endif

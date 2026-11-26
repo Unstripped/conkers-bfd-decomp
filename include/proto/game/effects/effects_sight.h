@@ -114,6 +114,9 @@ void func_151CCD1C(void *, u8, u8, u8);
 #ifndef PROTO_SKIP_func_151CCE94
 void func_151CCE94(struct SightSpawnOwner *);
 #endif
+#ifndef PROTO_SKIP_func_151CCF08
+void func_151CCF08(s32, u8, s8, u8);
+#endif
 #ifndef PROTO_SKIP_func_151CD224
 void func_151CD224(u8 *);
 #endif

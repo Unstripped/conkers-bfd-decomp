@@ -10,6 +10,9 @@ void *func_150CCEB0(struct GameFA360Emitter *, u8, u8);
 #ifndef PROTO_SKIP_func_150CD17C
 s32 func_150CD17C(struct GameFA360Drifter *);
 #endif
+#ifndef PROTO_SKIP_func_150CD59C
+void *func_150CD59C(u8 *, s16);
+#endif
 #ifndef PROTO_SKIP_func_150CD7F8
 void func_150CD7F8(u8 *);
 #endif

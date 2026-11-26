@@ -3,6 +3,9 @@
 #define PROTO_GAME_GAME_63A20_H
 #include "types.h"
 struct Game63A20Command;
+#ifndef PROTO_SKIP_func_15036570
+void func_15036570(s32, void *, void *);
+#endif
 #ifndef PROTO_SKIP_func_150368C4
 struct Game63A20Command *func_150368C4(struct Game63A20Command *, s32, s32);
 #endif

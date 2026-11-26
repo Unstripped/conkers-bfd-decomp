@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_182C30_H
 #define PROTO_GAME_GAME_182C30_H
 #include "types.h"
+#include "PR/gbi.h"
 struct Game182C30Effect;
 #ifndef PROTO_SKIP_func_15155780
 struct Game182C30Effect *func_15155780(s32, s32);
@@ -11,6 +12,9 @@ void func_151557FC(s32, s32, f32);
 #endif
 #ifndef PROTO_SKIP_func_1515589C
 void func_1515589C(struct Game182C30Effect *);
+#endif
+#ifndef PROTO_SKIP_func_15155CFC
+Gfx *func_15155CFC(Gfx *, struct Game182C30Effect *, s16);
 #endif
 #ifndef PROTO_SKIP_func_15155EF8
 void func_15155EF8(void *);

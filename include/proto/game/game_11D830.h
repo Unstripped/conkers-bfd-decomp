@@ -61,4 +61,7 @@ GameCommand *func_150F1B48(GameCommand *, s32);
 #ifndef PROTO_SKIP_func_150F1CB0
 void func_150F1CB0(void *);
 #endif
+#ifndef PROTO_SKIP_func_150F1D10
+void func_150F1D10(u8 *, u8, s32);
+#endif
 #endif

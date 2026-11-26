@@ -58,6 +58,9 @@ void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 #ifndef PROTO_SKIP_func_1505A250
 void func_1505A250(f32, f32, f32, f32 *, f32 *);
 #endif
+#ifndef PROTO_SKIP_func_1505A3A8
+void func_1505A3A8(f32, void *, f32, f32, u8);
+#endif
 #ifndef PROTO_SKIP_func_1505A5CC
 f32 func_1505A5CC(void *);
 #endif

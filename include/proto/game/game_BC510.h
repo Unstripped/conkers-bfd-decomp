@@ -30,4 +30,7 @@ void func_15093818(s32);
 #ifndef PROTO_SKIP_func_15093878
 void func_15093878(void);
 #endif
+#ifndef PROTO_SKIP_func_150938BC
+struct GameBC510Command *func_150938BC(struct GameBC510Command *);
+#endif
 #endif

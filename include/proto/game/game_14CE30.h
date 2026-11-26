@@ -2,7 +2,11 @@
 #ifndef PROTO_GAME_GAME_14CE30_H
 #define PROTO_GAME_GAME_14CE30_H
 #include "types.h"
+struct Game14CE30Actor;
 #ifndef PROTO_SKIP_func_1511F980
 void func_1511F980(void);
+#endif
+#ifndef PROTO_SKIP_func_1511F990
+void func_1511F990(struct Game14CE30Actor *, s32);
 #endif
 #endif

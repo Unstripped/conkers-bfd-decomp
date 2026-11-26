@@ -3,6 +3,8 @@
 #define PROTO_GAME_GAME_1E9A30_H
 #include "types.h"
 #include "PR/gbi.h"
+#include "game_vec.h"
+struct Game1E9A30Emitter;
 #ifndef PROTO_SKIP_func_151BC580
 s32 func_151BC580(void *);
 #endif
@@ -26,6 +28,9 @@ void func_151BD2F8(void *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_151BD42C
 s32 func_151BD42C(u8 *);
+#endif
+#ifndef PROTO_SKIP_func_151BD43C
+void func_151BD43C(Vec3f *, Vec3f *, s32, s32, f32, struct Game1E9A30Emitter *);
 #endif
 #ifndef PROTO_SKIP_func_151BD750
 f32 func_151BD750(void *);

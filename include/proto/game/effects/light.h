@@ -108,6 +108,9 @@ s32 func_15161E24(struct LightEffectActor *, u8, u8, s16, s32, s32, s32, s32, s3
 #ifndef PROTO_SKIP_func_15161F2C
 void func_15161F2C(s32);
 #endif
+#ifndef PROTO_SKIP_func_15161F4C
+void func_15161F4C(void *, void *, u8);
+#endif
 #ifndef PROTO_SKIP_func_15162034
 void *func_15162034(s32, u8, s32);
 #endif

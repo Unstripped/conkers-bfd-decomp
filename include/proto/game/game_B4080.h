@@ -84,6 +84,9 @@ s32 func_15088A08(void *, f32);
 #ifndef PROTO_SKIP_func_15088D58
 void func_15088D58(struct GameB4080SearchActor *);
 #endif
+#ifndef PROTO_SKIP_func_15088F30
+void func_15088F30(f32 *, f32 *, f32 *, f32 *);
+#endif
 #ifndef PROTO_SKIP_func_150896EC
 void func_150896EC(void *, void *, s32);
 #endif
