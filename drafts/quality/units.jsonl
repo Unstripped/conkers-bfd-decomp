@@ -14,3 +14,4 @@
 {"type": "unit", "t": "2026-11-26T07:29:08Z", "unit": "2026-11-26: cleanup PolishCfe2", "commit": "f36c782a46b4c52e4de586968a3e29658795b01f"}
 {"type": "unit", "t": "2026-11-26T08:06:11Z", "unit": "2026-11-26: cleanup TypesCfe", "commit": "5fffcb19c403b6b5bee81ea0ee96c901e187d205"}
 {"type": "unit", "t": "2026-11-26T08:27:11Z", "unit": "2026-11-26: cleanup PolishRev", "commit": "7512eea7f92285fb7aa2e7d7463cd19df18cd38f"}
+{"type": "unit", "t": "2026-11-26T08:56:27Z", "unit": "2026-11-26: cleanup TypesActor", "commit": "4637696f0851f5a8cfa9daac0ac6d6227bad922f"}
