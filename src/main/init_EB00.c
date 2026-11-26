@@ -81,7 +81,7 @@ typedef struct {
     s32 value;
 } SoundDelayedState;
 
-s32 func_80010F30(s32, s32, s32, s32, s32);
+s32 func_80010F30(s32, int, int, int, s32);
 
 s32 func_8000EC24(SoundDelayedState *state, s32 arg1, s32 *active,
                  u8 *arg3, s16 *arg4, s32 *arg5, u16 *arg6) {
@@ -972,8 +972,6 @@ void func_80010A3C(SoundOwnerState *owner) {
     }
     owner->handle8C = 0;
 }
-s32 func_8000FEF0(u16, void *, s32);
-
 void func_80010AA8(SoundOwnerState *owner) {
     s32 index;
     SoundArrayRecord *record;
