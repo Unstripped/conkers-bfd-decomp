@@ -18,3 +18,4 @@
 {"type": "unit", "t": "2026-11-26T09:20:16Z", "unit": "2026-11-26: cleanup PolishRev2", "commit": "13dc927d8ed7ffc2c54fbe87e3260ca51d918d65"}
 {"type": "unit", "t": "2026-11-26T09:45:21Z", "unit": "2026-11-26: cleanup PolishRev3", "commit": "93a540cc470526d989441e0fcafd9adb9d7ec6a5"}
 {"type": "unit", "t": "2026-11-26T10:27:30Z", "unit": "2026-11-26: cleanup GotoRev", "commit": "1947ff8017361835c484581a2693cb3ed1dbbc56"}
+{"type": "unit", "t": "2026-11-26T12:34:11Z", "unit": "2026-11-26: names window eb00", "commit": "bb6e4ea933e4db0511cc1cc5e1826836c9b66441"}
