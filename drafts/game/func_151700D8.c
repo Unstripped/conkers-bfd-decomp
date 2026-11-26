@@ -1,27 +1,27 @@
-// func_151700D8 (src/game/game_19A8B0.c): stage 3: full=166 text=163 reloc=4 shape=103; frame 0x188 vs 0x190 (need 2 more named words), i in v0 vs a1, count colored s6 vs memory-homed at 0x138, &colors[arg5] hoisted out of outer loop (target recomputes per outer iteration from reloaded arg5), 1/(count-1) and invariants scheduled differently. Vertex struct (12-byte) needed for j*12 shifts; stack-passed narrow args are not narrowed (write explicit & 0xFF); life needs (s16) at arg23/24.
-typedef struct M1483E0Vertex {
+// func_151700D8 (src/game/game_19A8B0.c): stage 4: full=152 text=149 reloc=4 shape=85; frame 0x190 and callee-saved set now match (added pad7/pad8 after colors). Remaining (258 vs 266 insns): count colored s6 where target memory-homes it at 0x138 (sw in both arms, lw for blezl and per-iteration bnel), i in v0 where target keeps it in a1 with save/restore at 0x18C around the inner-loop calls, &colors.rgb[arg5] hoisted out of the outer loop where target recomputes it per outer iteration from reloaded arg5 (0x1A4). Moving color into the inner loop, for(k = 0...) and moving the count if/else did not change the score. No permuter run yet.
+typedef struct S19A8B0Vertex {
     f32 x, y, z;
-} M1483E0Vertex;
+} S19A8B0Vertex;
 
-typedef struct M1483E0Scales {
+typedef struct S19A8B0Scales {
     f32 v[3];
-} M1483E0Scales;
+} S19A8B0Scales;
 
-typedef struct M1483E0Colors {
+typedef struct S19A8B0Colors {
     u8 rgb[3][3];
-} M1483E0Colors;
+} S19A8B0Colors;
 
-extern M1483E0Vertex D_8008CBF4;
-extern M1483E0Scales D_8008CC00;
-extern M1483E0Colors D_8008CC0C;
+extern S19A8B0Vertex D_8008CBF4;
+extern S19A8B0Scales D_8008CC00;
+extern S19A8B0Colors D_8008CC0C;
 extern f32 D_800A6E84;
 
-void func_151700D8(M1483E0Vertex *arg0, f32 arg1, f32 arg2, u8 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
+void func_151700D8(S19A8B0Vertex *arg0, f32 arg1, f32 arg2, u8 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
     s32 i;
     s32 j;
     s32 k;
-    M1483E0Vertex *cur;
-    M1483E0Vertex *next;
+    S19A8B0Vertex *cur;
+    S19A8B0Vertex *next;
     u8 *color;
     s32 vx;
     s32 vz;
@@ -39,9 +39,11 @@ void func_151700D8(M1483E0Vertex *arg0, f32 arg1, f32 arg2, u8 arg3, f32 arg4, s
     s32 pad5;
     s32 pad6;
     s32 count;
-    M1483E0Vertex unused;
-    M1483E0Scales scales;
-    M1483E0Colors colors;
+    S19A8B0Vertex unused;
+    S19A8B0Scales scales;
+    S19A8B0Colors colors;
+    s32 pad7;
+    s32 pad8;
 
     unused = D_8008CBF4;
     scales = D_8008CC00;

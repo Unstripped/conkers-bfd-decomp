@@ -8,8 +8,6 @@
  * TODO: Implement these source-unit functions:
  * - func_1516D738
  * - func_1516DB90
- * - func_1516F548
- * - func_1516FE1C
  * - func_151700D8
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -46,7 +44,7 @@ typedef struct Game19A8B0Motion {
     struct Game19A8B0Link *link;
 } Game19A8B0Motion;
 
-void func_1516D99C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+void func_1516D99C(s16, s16, s16, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, s16, s16, s16, s16, u16, u8, u8, u8, u8, s16, u16, u16, u8, u8, u8, u8, u8, s32, u8, u8, u8, s32);
 
 void func_1516D4E8(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u8 arg22, s16 arg23, s16 arg24, u8 arg25, s16 arg26, s32 arg27, s32 arg28, u8 arg29, s32 arg30);
 
@@ -266,7 +264,7 @@ typedef struct Game19A8B0Emitter {
     u8 pad49[3];
 } Game19A8B0Emitter;
 
-void func_1516D99C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, s32 arg17, s32 arg18, s32 arg19, s32 arg20, s32 arg21, s32 arg22, s32 arg23, s32 arg24, s32 arg25, s32 arg26, s32 arg27, s32 arg28, s32 arg29, s32 arg30, s32 arg31, s32 arg32, s32 arg33, s32 arg34, s32 arg35, s32 arg36, s32 arg37, s32 arg38, s32 arg39, s32 arg40, s32 arg41, s32 arg42, s32 arg43, s32 arg44, s32 arg45, s32 arg46, u8 arg47, s32 arg48) {
+void func_1516D99C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u8 arg22, u8 arg23, u8 arg24, u8 arg25, u8 arg26, s16 arg27, s16 arg28, s16 arg29, s16 arg30, u16 arg31, u8 arg32, u8 arg33, u8 arg34, u8 arg35, s16 arg36, u16 arg37, u16 arg38, u8 arg39, u8 arg40, u8 arg41, u8 arg42, u8 arg43, s32 arg44, u8 arg45, u8 arg46, u8 arg47, s32 arg48) {
     s32 var_a0;
     u16 timer;
     Game19A8B0Emitter *temp_v0;
@@ -276,66 +274,66 @@ void func_1516D99C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     } else {
         var_a0 = 0x11;
     }
-    temp_v0 = func_15167A68(var_a0, arg48, 0x4C, 0, (u8) (s32) arg47, 1U);
+    temp_v0 = func_15167A68(var_a0, arg48, 0x4C, 0, arg47, 1U);
     if (temp_v0 != 0) {
-        temp_v0->x = ((s16 *)&arg0)[1];
-        temp_v0->y = ((s16 *)&arg1)[1];
-        temp_v0->z = ((s16 *)&arg2)[1];
-        temp_v0->scaleX = ((s16 *)&arg27)[1];
-        temp_v0->scaleY = ((s16 *)&arg28)[1];
-        temp_v0->scaleTargetX = ((s16 *)&arg29)[1];
-        temp_v0->scaleTargetY = ((s16 *)&arg30)[1];
-        temp_v0->data[0x0] = ((u8 *)&arg3)[3];
-        temp_v0->data[0x1] = ((u8 *)&arg4)[3];
-        temp_v0->data[0x2] = ((u8 *)&arg5)[3];
-        temp_v0->data[0x3] = ((u8 *)&arg6)[3];
-        temp_v0->data[0x4] = ((u8 *)&arg7)[3];
-        temp_v0->data[0x6] = ((u8 *)&arg9)[3];
-        temp_v0->data[0x7] = ((u8 *)&arg10)[3];
-        temp_v0->data[0x8] = ((u8 *)&arg11)[3];
-        temp_v0->data[0x5] = ((u8 *)&arg8)[3];
-        temp_v0->data[0x9] = ((u8 *)&arg12)[3];
-        temp_v0->data[0xA] = ((u8 *)&arg13)[3];
-        temp_v0->data[0xB] = ((u8 *)&arg14)[3];
-        temp_v0->data[0xC] = ((u8 *)&arg15)[3];
-        temp_v0->data[0xD] = ((u8 *)&arg16)[3];
-        temp_v0->data[0xE] = ((u8 *)&arg17)[3];
-        temp_v0->data[0xF] = ((u8 *)&arg18)[3];
-        temp_v0->data[0x10] = ((u8 *)&arg19)[3];
-        temp_v0->data[0x11] = ((u8 *)&arg20)[3];
-        temp_v0->data[0x12] = ((u8 *)&arg21)[3];
-        temp_v0->data[0x13] = ((u8 *)&arg22)[3];
-        temp_v0->data[0x14] = ((u8 *)&arg23)[3];
-        temp_v0->data[0x15] = ((u8 *)&arg24)[3];
-        temp_v0->data[0x16] = ((u8 *)&arg25)[3];
-        timer = ((u16 *)&arg31)[1];
-        temp_v0->data[0x17] = ((u8 *)&arg26)[3];
+        temp_v0->x = arg0;
+        temp_v0->y = arg1;
+        temp_v0->z = arg2;
+        temp_v0->scaleX = arg27;
+        temp_v0->scaleY = arg28;
+        temp_v0->scaleTargetX = arg29;
+        temp_v0->scaleTargetY = arg30;
+        temp_v0->data[0x0] = arg3;
+        temp_v0->data[0x1] = arg4;
+        temp_v0->data[0x2] = arg5;
+        temp_v0->data[0x3] = arg6;
+        temp_v0->data[0x4] = arg7;
+        temp_v0->data[0x6] = arg9;
+        temp_v0->data[0x7] = arg10;
+        temp_v0->data[0x8] = arg11;
+        temp_v0->data[0x5] = arg8;
+        temp_v0->data[0x9] = arg12;
+        temp_v0->data[0xA] = arg13;
+        temp_v0->data[0xB] = arg14;
+        temp_v0->data[0xC] = arg15;
+        temp_v0->data[0xD] = arg16;
+        temp_v0->data[0xE] = arg17;
+        temp_v0->data[0xF] = arg18;
+        temp_v0->data[0x10] = arg19;
+        temp_v0->data[0x11] = arg20;
+        temp_v0->data[0x12] = arg21;
+        temp_v0->data[0x13] = arg22;
+        temp_v0->data[0x14] = arg23;
+        temp_v0->data[0x15] = arg24;
+        temp_v0->data[0x16] = arg25;
+        timer = arg31;
+        temp_v0->data[0x17] = arg26;
         temp_v0->timer = timer;
         temp_v0->data[0x18] = timer;
-        temp_v0->data[0x19] = ((u8 *)&arg32)[3];
-        temp_v0->data[0x1A] = ((u8 *)&arg33)[3];
-        temp_v0->data[0x1B] = ((u8 *)&arg34)[3];
-        temp_v0->data[0x1C] = ((u8 *)&arg35)[3];
-        temp_v0->angle = ((s16 *)&arg36)[1];
-        temp_v0->spread = ((u16 *)&arg37)[1];
-        temp_v0->flags = ((u16 *)&arg38)[1];
-        temp_v0->data[0x1D] = ((u8 *)&arg39)[3];
+        temp_v0->data[0x19] = arg32;
+        temp_v0->data[0x1A] = arg33;
+        temp_v0->data[0x1B] = arg34;
+        temp_v0->data[0x1C] = arg35;
+        temp_v0->angle = arg36;
+        temp_v0->spread = arg37;
+        temp_v0->flags = arg38;
+        temp_v0->data[0x1D] = arg39;
         temp_v0->data[0x1E] = 0;
-        temp_v0->data[0x1F] = ((u8 *)&arg40)[3];
-        if ((arg44 != 0) && ((s32) ((u8 *)&arg41)[3] >= 4)) {
-            ((u8 *)&arg41)[3] = 3;
+        temp_v0->data[0x1F] = arg40;
+        if ((arg44 != 0) && (arg41 >= 4)) {
+            arg41 = 3;
         }
-        temp_v0->data[0x20] = ((u8 *)&arg41)[3];
-        temp_v0->data[0x21] = ((u8 *)&arg42)[3];
-        temp_v0->data[0x22] = ((u8 *)&arg43)[3];
-        temp_v0->data[0x23] = ((u8 *)&arg45)[3];
-        temp_v0->data[0x24] = ((u8 *)&arg46)[3];
+        temp_v0->data[0x20] = arg41;
+        temp_v0->data[0x21] = arg42;
+        temp_v0->data[0x22] = arg43;
+        temp_v0->data[0x23] = arg45;
+        temp_v0->data[0x24] = arg46;
     }
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_19A8B0/func_1516DB90.s")
-void func_1516E778(u32 arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
-    func_1516D99C((s16)(arg0 >> 16), (s16)(arg0 & 0xFFFF), 0, arg2,
+void func_1516E778(u32 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
+    func_1516D99C(arg0 >> 16, arg0 & 0xFFFF, 0, arg2,
         0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0,
         8, 8, 1, 0, 0, 0, 0, 0x155, 0x155, 0x155, 0x155, arg1,
         0x1E, 0, 0xFF, 0x28, 0x168, 0x18, 0x21, 4, 0, 1,
@@ -532,7 +530,7 @@ void func_1516F1C0(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
         0xA, 0xA, arg0, 0x3C, 0, 0, 0x81, 4, 0, 1,
         0, 0, 0, 4, 2, arg2, arg3);
 }
-void func_1516F2F8(u8 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
+void func_1516F2F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
     func_1516D99C(3, 0, 0, 0x2B, 0, 0xFF, 0xFF, 0xFF,
         0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2,
         0, 0, 0, 0, 0, 0, 0, 0x50, 0x50, 0, 0, arg1,
@@ -546,38 +544,21 @@ void func_1516F2F8(u8 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
 }
 extern u8 D_1000EBC4;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1516F548 CURRENT (5360) */
-void func_1516F548(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s16 arg5, u8 arg6, s32 arg7, s32 arg8, u8 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, u8 arg15, s32 arg16) {
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 scaleX;
-    s32 scaleY;
-    s32 timer;
-
-    scaleX = (arg7 << 12) / 4096;
-    scaleY = (arg8 << 12) / 4096;
-    x = ((s16 *)&arg0)[1];
-    y = ((s16 *)&arg1)[1];
-    z = ((s16 *)&arg2)[1];
-    timer = ((u16 *)&arg3)[1];
-    func_1516D99C(x, y, z, 0xD, 0, 0x67, 0x17, 0xD,
+void func_1516F548(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, u8 arg15, s32 arg16) {
+    func_1516D99C(arg0, arg1, arg2, 0xD, 0, 0x67, 0x17, 0xD,
         0, 0, 0x12, 0, 2, arg4, 0, arg6, 0, 0, 0, arg10,
-        0, 0, 0, 0, 0, 0, 0, (s16)scaleX, (s16)scaleX,
-        (s16)scaleY, (s16)scaleY, timer, arg9,
-        0x14, 0xFF, 0x10, arg5, 0xC8, 1, 0, 0, 1,
+        0, 0, 0, 0, 0, 0, 0, (arg7 << 12) / 4096, (arg7 << 12) / 4096,
+        (arg8 << 12) / 4096, (arg8 << 12) / 4096,
+        arg3, arg9, 0x14, 0xFF, 0x10, arg5, 0xC8, 1, 0, 0, 1,
         0, 0, 0, 0, 0, arg15, arg16);
-    func_1516D99C(((s16 *)&x)[1], ((s16 *)&y)[1], ((s16 *)&z)[1],
-        0xD, 0, 0x67, 0x17, 0xD, 0, 0, 0x12, 0, 2,
-        arg4, 0, arg6, 0, 0, 0, arg11, 0, 0, 0, 0, 0, 0, 0,
-        (s16)scaleX, (s16)scaleX, (s16)scaleY, (s16)scaleY,
-        timer, arg9, 0x14, 0xFF, 0x10, arg5,
-        0xC8, 1, 6, 0, 1, 0, 0, 0, 0, 0, arg15, arg16);
-    func_1000FA64(7, ((s16 *)&x)[1], ((s16 *)&y)[1], ((s16 *)&z)[1],
-        0x36B0, 0x3E8, 0x64, &D_1000EBC4, arg3, 0, 0, 0);
+    func_1516D99C(arg0, arg1, arg2, 0xD, 0, 0x67, 0x17, 0xD,
+        0, 0, 0x12, 0, 2, arg4, 0, arg6, 0, 0, 0, arg11,
+        0, 0, 0, 0, 0, 0, 0, (arg7 << 12) / 4096, (arg7 << 12) / 4096,
+        (arg8 << 12) / 4096, (arg8 << 12) / 4096,
+        arg3, arg9, 0x14, 0xFF, 0x10, arg5, 0xC8, 1, 6, 0, 1,
+        0, 0, 0, 0, 0, arg15, arg16);
+    func_1000FA64(7, arg0, arg1, arg2, 0x36B0, 0x3E8, 0x64, &D_1000EBC4, arg3, 0, 0, 0);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1516F548 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_19A8B0/func_1516F548.s")
 
 extern s32 D_800BE9E4;
 
@@ -792,16 +773,14 @@ s32 func_1516FD50(Game19A8B0Motion *arg0) {
 }
 extern u8 D_800CC2D0[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1516FE1C CURRENT (2090) */
 void func_1516FE1C(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
+    s32 kind;
     s16 upper;
     s16 lower;
-    s32 *actor;
     s32 mode;
-    s32 index;
     s32 flags;
-    s32 kind;
-    s32 position;
+    s32 index;
+    s32 *actor;
 
     actor = (s32 *)(arg0 * 0x32C + D_800CC2D0);
     flags = 0;
@@ -812,12 +791,10 @@ void func_1516FE1C(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
         kind = 0x19;
         mode = 1;
     } else {
-        position = (s32)((u8 *)actor + 0x14);
-        upper = position >> 16;
-        lower = position;
+        upper = (s32)(actor + 5) >> 16;
+        lower = (s32)(actor + 5) & 0xFFFF;
         arg0 = 0xFF;
         mode = 0x21;
-        /* The original inactive-actor path leaves kind uninitialized. */
     }
     do {
         if (index == 1) {
@@ -826,14 +803,12 @@ void func_1516FE1C(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
         }
         func_1516D99C(upper, lower, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, flags, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0xAA, 0xAA, 0xAA, 0xAA, arg1 & 0xFFFF, 0x1E, 0,
-            arg0 & 0xFF, 0x1E, 0x168, 0x18, mode & 0xFFFF, 4,
+            0xAA, 0xAA, 0xAA, 0xAA, arg1, 0x1E, 0,
+            arg0, 0x1E, 0x168, 0x18, mode, 4,
             0, 1, 0, 0, 0, kind, 0, arg2, arg3);
         index++;
     } while (index != 2);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1516FE1C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_19A8B0/func_1516FE1C.s")
 
 void func_15170034(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     s32 mask;
