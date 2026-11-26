@@ -3,6 +3,7 @@
 #define PROTO_GAME_GAME_1BA670_H
 #include "types.h"
 struct Game1BA670Owner;
+struct Game1BA670Spawn;
 struct Game1BA670State;
 #ifndef PROTO_SKIP_func_1518D1C0
 void *func_1518D1C0(struct Game1BA670Owner *, s16, s16, u8, u8, s32, void *);
@@ -17,6 +18,6 @@ void func_1518E308(struct Game1BA670State *);
 void func_1518E37C(void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_1518E3C4
-void *func_1518E3C4(void **, u8);
+void *func_1518E3C4(struct Game1BA670Spawn *, u8);
 #endif
 #endif
