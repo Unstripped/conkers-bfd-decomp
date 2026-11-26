@@ -1806,8 +1806,18 @@
         }
       },
       {
+        "address": "0x800A3198",
+        "section": ".rodata.1483e0_0",
+        "owner": {
+          "sources": [
+            "src/game/game_1483E0.c",
+            "src/done/game/game_1483E0.c"
+          ]
+        }
+      },
+      {
         "address": "0x800A3218",
-        "section": ".rodata",
+        "section": ".rodata.1483e0_20",
         "owner": {
           "sources": [
             "src/game/game_1483E0.c",

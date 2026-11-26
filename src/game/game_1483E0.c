@@ -6,7 +6,6 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_dense_pointer_families.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1511B07C
  * - func_1511B51C
  * - func_1511B7D4
  * - func_1511BEBC
@@ -48,7 +47,183 @@ void func_1511AF30(void *arg0) {
     }
     *(f32 *)((u8 *)arg0 + 0) = *(f32 *)((u8 *)arg0 + 0x80) + *(f32 *)((u8 *)arg0 + 0x7C);
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511B07C.s")
+typedef struct Game1483E0Mover {
+    u8 pad0[0x10];
+    s16 x;
+    s16 pad12;
+    s16 y;
+    u8 pad16[0x3C - 0x16];
+    s32 mode;
+    u8 pad40[0x73 - 0x40];
+    u8 state;
+    u16 sound;
+    u8 pad76[0x7C - 0x76];
+    s32 home;
+    s32 homeY;
+    f32 speed;
+} Game1483E0Mover;
+extern u8 D_800C35EA;
+extern s32 D_800DBEF4;
+extern f32 D_800A31B8;
+s32 func_15022B08(s32, s32);
+void func_1511F990(void *, s32);
+void func_15114D24(s32, s32, s32, s16, s32, s32);
+void func_100111C8(u16);
+
+void func_1511B07C(Game1483E0Mover *arg0) {
+    f32 speed;
+    f32 limit;
+    s32 state;
+    s32 mode;
+    s32 targetX;
+    s32 targetY;
+    s32 step;
+    s32 moveX;
+    s32 moveY;
+    s32 sound;
+
+    limit = 7.0f;
+    moveX = 0;
+    moveY = 0;
+    sound = 0;
+    if (D_800C35EA == 1) {
+        if (func_15022B08(((s32)arg0 - D_800DBEF4) / 0xA0, 0) != 0) {
+            return;
+        }
+    }
+    if (arg0->home == 0) {
+        arg0->home = arg0->x | 0x80000000;
+        arg0->homeY = arg0->y;
+    }
+    targetX = (s16)arg0->home;
+    targetY = arg0->homeY;
+    mode = arg0->mode & 0x3FF;
+    if (mode >= 4 && mode < 7) {
+        func_1511F990(arg0, 1);
+    }
+    state = arg0->state & 3;
+    if (state == 3 || state == 2) {
+        switch (mode) {
+        case 0:
+            targetX = -0x45;
+            targetY = -0x78;
+            if (state == 2) {
+                sound = 0x4E;
+            }
+            moveX = 1;
+            break;
+        case 1:
+            targetX = -0x45;
+            targetY = 0x78;
+            moveX = 1;
+            break;
+        case 2:
+            targetX = 0x64;
+            if (state == 2) {
+                sound = 0x4E;
+            }
+            break;
+        case 3:
+            targetX = 0;
+            break;
+        case 4:
+            limit = 15.0f;
+            targetX = 0x10E;
+            targetY = -0x756;
+            moveY = 1;
+            if (state == 2) {
+                sound = 0x4E;
+            }
+            break;
+        case 5:
+            targetY = 0x8C;
+            if (state == 2) {
+                sound = 0x4C1;
+            }
+            break;
+        case 6:
+            targetY = -0x8C;
+            break;
+        case 7:
+            limit = 15.0f;
+            targetX = -0x1004;
+            targetY = 0x1A6;
+            moveX = 1;
+            if (state == 2) {
+                sound = 0x4E;
+            }
+            break;
+        }
+    } else {
+        switch (mode) {
+        case 4:
+            limit = 15.0f;
+            moveX = 1;
+            if (state == 1) {
+                sound = 0x4E;
+            }
+            break;
+        case 7:
+            limit = 15.0f;
+            moveY = 1;
+            if (state == 1) {
+                sound = 0x4E;
+            }
+            break;
+        }
+    }
+    if (sound != 0) {
+        func_15114D24((s32)arg0, sound, 0x7D00, 0x64, 0x9C4, 1);
+    }
+    speed = arg0->speed;
+    if (state == 0 || state == 3) {
+        speed = 0.0f;
+        arg0->x = targetX;
+        arg0->y = targetY;
+    }
+    if (speed < limit) {
+        speed += (limit - speed) * D_800A31B8;
+    }
+    if ((moveX != 0 || arg0->y == targetY) && targetX != arg0->x && (moveY == 0 || arg0->y == targetY)) {
+        step = targetX - arg0->x;
+        if ((f32)step < -speed) {
+            step = -speed;
+        } else if (speed < (f32)step) {
+            step = speed;
+        }
+        arg0->x = arg0->x + step;
+        if (targetX == arg0->x) {
+            speed = 0.0f;
+            if (mode == 0) {
+                func_15114D24((s32)arg0, 0x4E, 0x7D00, 0x64, 0x9C4, 1);
+            }
+        }
+    } else {
+        if (targetY != arg0->y) {
+            step = targetY - arg0->y;
+            if ((f32)step < -speed) {
+                step = -speed;
+            } else if (speed < (f32)step) {
+                step = speed;
+            }
+            arg0->y = arg0->y + step;
+        } else if (state == 2 || state == 1) {
+            if (state == 2) {
+                state = 3;
+            } else {
+                state = 0;
+            }
+            arg0->state &= 0xFFFC;
+            arg0->state |= state;
+            if (arg0->sound != 0) {
+                func_100111C8(arg0->sound);
+                arg0->sound = 0;
+                func_15114D24((s32)arg0, 0x4C8, 0x7D00, 0x64, 0x9C4, 1);
+            }
+        }
+    }
+    arg0->speed = speed;
+}
 typedef struct Game1483E0Rotation {
     u8 pad0[8];
     f32 angle;
