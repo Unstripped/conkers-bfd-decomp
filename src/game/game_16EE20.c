@@ -14,7 +14,6 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_15141A7C
- * - func_1514306C
  * - func_15145740
  * - func_15145AD8
  *
@@ -764,22 +763,21 @@ typedef struct {
 } Game16EE20PointerGroup;
 extern Game16EE20PointerGroup D_80090B60[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1514306C CURRENT (20) */
 s32 func_1514306C(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
     s32 value;
     u32 address;
 
     switch (arg3) {
-    case 1:
+    case 4:
         value = D_800915B0;
         break;
-    case 2:
+    case 3:
         value = D_80091514;
         break;
-    case 3:
+    case 1:
         value = 0;
         break;
-    case 4:
+    case 2:
         value = D_80091564[arg1];
         break;
     case 5:
@@ -787,10 +785,11 @@ s32 func_1514306C(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
         break;
     case 6:
         address = *(u32 *)arg0;
+        arg1 = *(s32 *)arg0;
         if (address >= 0x10000000U) {
             value = ((s32 *)address)[arg2];
         } else {
-            value = (*(u32 *)arg0);
+            value = arg1;
         }
         break;
     default:
@@ -799,8 +798,6 @@ s32 func_1514306C(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
     }
     return value;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1514306C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_16EE20/func_1514306C.s")
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151EFEB8(void *, s32);
 extern s32 D_800DCA00;

@@ -9,8 +9,6 @@
  * - func_15006590
  * - func_15006BEC
  * - func_1500707C
- * - func_15007168
- * - func_15007360
  * - func_15007440
  * - func_15007558
  * - func_15007778
@@ -101,7 +99,6 @@ typedef struct Game33990Slot {
 } Game33990Slot;
 extern u8 D_800BE2F0[];
 extern Game33990Slot *D_80082BBC;
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15007168 CURRENT (10) */
 void func_15007168(void) {
     s32 i;
 
@@ -136,8 +133,6 @@ void func_15007168(void) {
         D_80082BBC[i].f9 = 0;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15007168 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15007168.s")
 void func_15007168(void);
 void func_151DD3A0(u8 *, s32, s16 *, s32);
 extern u8 D_800BE900[];
@@ -162,11 +157,10 @@ extern u8 D_8002AC5C;
 extern u8 D_800BE2F0[];
 extern u8 D_800BE900[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15007360 CURRENT (140) */
 void func_15007360(void) {
     s32 i;
+    volatile s32 result; // FAKE: keeps the unused func_151DCEF0 result store at 0x18(sp)
     u16 sum;
-    s32 result;
 
     sum = 0xCC;
     i = 2;
@@ -179,8 +173,6 @@ void func_15007360(void) {
         result = func_151DCEF0(D_800BE900, 0x44, D_800BE2F0, 0x70);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15007360 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15007360.s")
 extern u8 D_800BE35A;
 extern s8 D_800E0BE0;
 extern s8 D_800E0BFC;
