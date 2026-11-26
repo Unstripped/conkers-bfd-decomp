@@ -7,7 +7,6 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_15160E30
- * - func_15161F4C
  * - func_1516295C
  * - func_151630F4
  *
@@ -728,7 +727,6 @@ void func_15161F2C(s32 arg0) {
 }
 extern void (*D_8008B358[])(void *, void *, u8);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15161F4C */
 void func_15161F4C(void *arg0, void *arg1, u8 arg2) {
     void (*callback)(void *, void *, u8);
     s32 temp_t6;
@@ -737,7 +735,7 @@ void func_15161F4C(void *arg0, void *arg1, u8 arg2) {
     temp_t6 = arg2;
     temp_v0 = (u8 *)arg0 + 0x18;
     if (temp_t6 == 0) {
-        u8 *src = arg1;
+        u8 *src = arg1; // FAKE: src/dst alias locals keep the target's field spellings
 
         if ((*(s32 *)temp_v0 == *(s32 *)src) ||
             (temp_v0[4] == src[4])) {
@@ -759,8 +757,6 @@ void func_15161F4C(void *arg0, void *arg1, u8 arg2) {
         callback(arg0, arg1, arg2);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15161F4C */
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/light/func_15161F4C.s")
 
 extern f32 D_800A6AF0;
 

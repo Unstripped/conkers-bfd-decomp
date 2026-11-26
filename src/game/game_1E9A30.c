@@ -11,7 +11,6 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_151BC794
- * - func_151BD43C
  * - func_151BDD8C
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -527,13 +526,12 @@ typedef struct Game1E9A30Emitter {
     f32 scale;
 } Game1E9A30Emitter;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151BD43C */
 void func_151BD43C(Vec3f *arg0, Vec3f *arg1, s32 arg2, s32 arg3, f32 arg4, Game1E9A30Emitter *arg5) {
     Game1E9A30Particle particle;
     f32 scale;
     void *spawned;
     Game1E9A30Owner owner;
-    u8 *obj = arg5->owner;
+    u8 *obj = arg5->owner; // FAKE: second name for arg5->owner, read once
 
     if ((obj[0x74] & 0xF) != 0xF) {
         particle.kind = 0x29;
@@ -580,15 +578,13 @@ void func_151BD43C(Vec3f *arg0, Vec3f *arg1, s32 arg2, s32 arg3, f32 arg4, Game1
         particle.originX = *(f32 *)(arg5->owner + 0x14);
         particle.originY = *(f32 *)(arg5->owner + 0x18);
         particle.originZ = *(f32 *)(arg5->owner + 0x1C);
-        spawned = func_15130374((s32)&particle, 1, 0x10, arg5->field0C, arg5->field01);
+        spawned = func_15130374(&particle, 1, 0x10, arg5->field0C, arg5->field01);
         if (spawned != NULL) {
             func_10022EC0((u8 *)spawned + 0xA8, &scale, 4);
             func_10022EC0((u8 *)spawned + 0xB0, &owner, 8);
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151BD43C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1E9A30/func_151BD43C.s")
 extern f32 D_800AA860;
 extern f32 D_800AA864;
 extern s32 D_800BE9E4;

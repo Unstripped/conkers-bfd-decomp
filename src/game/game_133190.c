@@ -11,7 +11,6 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_15105CE0
- * - func_15106610
  * - func_151070F8
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -352,7 +351,6 @@ typedef struct Game133190CurveObject {
 void *func_151061EC(u8 *);
 f32 func_150ADA68(void);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15106610 */
 void func_15106610(void *arg0) {
     Game133190CurvePoint *control;
     f32 *output;
@@ -369,7 +367,7 @@ void func_15106610(void *arg0) {
     ((Vec3i *)output)[((Game133190CurveObject *)arg0)->count + 1] = ((Game133190CurveObject *)arg0)->last;
     for (i = 1, curOutput = output + 3, curControl = control; i < ((Game133190CurveObject *)arg0)->count + 1; i++) {
         {
-            f32 *dst = curOutput;
+            f32 *dst = curOutput; // FAKE: scope-only dst/src aliases of the loop cursors
             Game133190CurvePoint *src = curControl;
 
             random = func_150ADA20();
@@ -382,8 +380,6 @@ void func_15106610(void *arg0) {
         curControl++;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15106610 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_133190/func_15106610.s")
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void func_151D5D60(void *, s16, s32, void **, u8 *);

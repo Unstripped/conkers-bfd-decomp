@@ -11,7 +11,6 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_indexed_controller_view_worklist.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15155CFC
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -159,7 +158,6 @@ extern u8 D_800BE9C0;
 extern u8 D_800CC2D0[];
 extern s32 *D_800E03E0;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15155CFC */
 Gfx *func_15155CFC(Gfx *gdl, Game182C30Effect *arg1, s16 arg2) {
     u8 state;
     f32 scale;
@@ -175,7 +173,7 @@ Gfx *func_15155CFC(Gfx *gdl, Game182C30Effect *arg1, s16 arg2) {
         } else {
             height = 0.0f;
         }
-        scale = 2.25f;
+        scale = 2.25f; // FAKE: constant local keeps the lui-built 2.25f in one register (inline 2.25f scores 42)
         angle = D_800DBFF0[arg2].unk380;
         gdl = func_15096934(gdl);
         func_15043D90((s32)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x18),
@@ -190,8 +188,6 @@ Gfx *func_15155CFC(Gfx *gdl, Game182C30Effect *arg1, s16 arg2) {
     }
     return gdl;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15155CFC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_182C30/func_15155CFC.s")
 
 extern void func_1518CA04(s32 arg0);
 
