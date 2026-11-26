@@ -1,4 +1,4 @@
-// func_15195AA8 (src/game/effects/characterflamethrower.c): stage 5: full=11 text=11 reloc=0 shape=2; parked NON_MATCHING. Same frame/saved set/159 insns. Left: first-list slot in a2 not v0 (single slot var for both lists takes s0 and spills arg0; 8th local grows frame), occurrence++ vs lw count order. Needed: structured do-while, dims/position loaded before panel, (s16)index, arg4=0 after A84, empty arg4 read for lw/sw home
+// func_15195AA8 (src/game/effects/characterflamethrower.c): stage 5: full=11 text=11 reloc=0 shape=2 (FxCfSmall2 rework); same frame 0x60/saved set/159 insns as before. Left: first-list slot in a2 (reused dead 'position' local) not v0, and occurrence++ before the 2nd lw count. Findings: (a) 8 separate locals (dims,pos,index,count,occ,S1,S2,panel) = frame 0x68; tail 'if (arg1==D_800E08F0) D_800E08F0--' costs one spilltemps word (removing it or writing D_800E08F0 = arg1-1 gives 0x60 with 8 locals, but then the tail differs); block-scoped locals do not share a word (disjoint blocks still 1 word each); register keyword does not drop the word. (b) one shared slot var for both lists gets s0 (adjsave 125.7, forbidden v0/a0-a3: live range runs through call blocks) and spills arg0; two separate vars get v0 (forbidden empty). (c) dropping dimensions (inline expr) gives frame 0x60 but arg2 then takes s8. Untried: find the 7th-local merge that keeps S1/S2 separate v0 webs AND position a2 (all pairwise merges tried: pos+S1 -> a2, S1+S2 -> s0).
 s32 func_15195AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 dimensions;
     s32 position;
@@ -19,7 +19,7 @@ s32 func_15195AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     do {
         index = func_15195868(arg0, arg1, occurrence, &count);
         if (arg4 != 0) {
-        }
+        } // FAKE: empty read of arg4 so uopt gives it a register with entry lw / exit sw of its home
         if (index == -1) {
             arg3 = 0;
         } else {
@@ -50,7 +50,7 @@ s32 func_15195AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
                 panel->active = count;
             }
             if (arg5 == 0) {
-                position = 0;
+                position = 0; // FAKE: dead local `position` reused as first-list slot (8th local grows the frame to 0x68)
                 while (position < 5 && panel->first[position] != -1) {
                     position++;
                 }

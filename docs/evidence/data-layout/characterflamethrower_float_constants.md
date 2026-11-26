@@ -88,3 +88,21 @@ literals and `func_1519B4B8`'s 20000.0) and `.rodata.characterflamethrower_14`
 (0x8 at 0x800A8AFC, the preset pool formerly named `_8`), each with an exact
 linker size assertion and a `config/data/us.json` record. The words
 0x800A8AE0/0x800A8AE4 (`func_15199C34`) and 0x800A8AF8 stay extern reads.
+
+## func_15199C34 literals (continue unit 2026-11-26)
+
+`func_15199C34` (the per-frame flamethrower ribbon update) reads `0x800A8AE0`
+and `0x800A8AE4` through raw HI16/LO16 pairs; the checksum-validated archive
+holds `3D03126F` (0.032) and `C61C4000` (-10000.0) there, and no other
+reference function loads those words. As C literals the function is
+text-identical (with an extern `0.032f` the `33.0f` `lui` is scheduled first),
+so they are owned rodata of the unit.
+
+`func_15199C34` lies between `func_151987CC` and `func_1519A9A4`, so the
+object's `.rodata` becomes `451c4000 3d03126f c61c4000 467ffc00 41c1c87a
+405c3079 469c4000 3dcccccd 3d4ccccd` plus 0xC alignment bytes (0x30 extent,
+0x24 payload, no data relocations). 0x800A8ADC..0x800A8AF7 is now contiguous,
+so the splitter layout has two pools: `.rodata.characterflamethrower_0` (0x1C at
+0x800A8ADC) and `.rodata.characterflamethrower_1c` (0x8 at 0x800A8AFC, the
+preset pool), each with an exact linker size assertion and a
+`config/data/us.json` record. The word 0x800A8AF8 stays an extern read.
