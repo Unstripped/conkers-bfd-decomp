@@ -6,20 +6,6 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_isolated_selectors_and_calls.md
  */
 
-typedef struct Game6C960Actor {
-    u8 pad0[0x45];
-    u8 field_45;
-    u8 pad46[0x215 - 0x46];
-    u8 field_215;
-    u8 pad216[0x3E8 - 0x216];
-    void *field_3E8;
-    void *field_3EC;
-    s32 field_3F0;
-    u8 field_3F4;
-    u8 field_3F5;
-    u8 field_3F6;
-} Game6C960Actor;
-
 void func_1505E0C4(s32, s32, Game6C960Actor *, s32, s32, s32, s32,
                    f32, f32, f32, f32, s32);
 

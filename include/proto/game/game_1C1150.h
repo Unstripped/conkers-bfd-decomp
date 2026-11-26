@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_1C1150_H
 #define PROTO_GAME_GAME_1C1150_H
 #include "types.h"
+#include "game_actor.h"
 struct Game1C1150ActorState;
 struct Game1C1150Event;
 struct Game1C1150Position;
@@ -24,7 +25,7 @@ void func_15194408(s32, struct Game1C1150Event *);
 void func_15194588(s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_151945CC
-void func_151945CC(void *, u8 *, s32);
+void func_151945CC(void *, Game1E2180Actor *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15194794
 void func_15194794(u8 *, struct Game1C1150Event *, s8 *);

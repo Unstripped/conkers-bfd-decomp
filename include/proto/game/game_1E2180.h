@@ -2,7 +2,7 @@
 #ifndef PROTO_GAME_GAME_1E2180_H
 #define PROTO_GAME_GAME_1E2180_H
 #include "types.h"
-struct Game1E2180Actor;
+#include "game_actor.h"
 #ifndef PROTO_SKIP_func_151B4CD0
 void *func_151B4CD0(struct Game1E2180Actor *, u8, s32);
 #endif

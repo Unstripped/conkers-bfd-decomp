@@ -2,7 +2,7 @@
 #ifndef PROTO_GAME_GAME_6C960_H
 #define PROTO_GAME_GAME_6C960_H
 #include "types.h"
-struct Game6C960Actor;
+#include "game_actor.h"
 #ifndef PROTO_SKIP_func_1503F4B0
 void func_1503F4B0(void *);
 #endif
@@ -10,7 +10,7 @@ void func_1503F4B0(void *);
 void func_1503F5B8(struct Game6C960Actor *, s32, s32, f32, f32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1503F62C
-s32 func_1503F62C(s32, s32, void *, void *, void **, void *, struct Game6C960Actor **);
+s32 func_1503F62C(s32, s32, void *, void *, void **, void *, Game6C960Actor **);
 #endif
 #ifndef PROTO_SKIP_func_1503F7B8
 void func_1503F7B8(void *);

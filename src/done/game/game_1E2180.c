@@ -27,11 +27,6 @@ typedef struct Game1E2180EffectPacket {
     u8 pad2E[2];
 } Game1E2180EffectPacket;
 
-typedef struct Game1E2180Actor {
-    u8 pad0[0x3B];
-    u8 field3B;
-} Game1E2180Actor;
-
 s32 func_15134070(void *);
 void *func_10022EC0(void *, const void *, u32);
 extern u8 D_800A3FE6[];

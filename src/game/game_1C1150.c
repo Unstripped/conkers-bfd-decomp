@@ -140,15 +140,15 @@ void func_15194588(s32 arg0, s32 arg1, s32 arg2) {
 extern u8 D_800A3FE6[];
 s32 func_15134070(void *);
 
-void func_151945CC(void *arg0, u8 *arg1, s32 arg2) {
+void func_151945CC(void *arg0, Game1E2180Actor *arg1, s32 arg2) {
     Vec3f position;
     s16 angle;
     Game194408Packet packet;
 
     angle = (*(u16 *)((u8 *)arg0 + 0x7A) >> 8) - 0x40;
-    position.x = *(f32 *)(arg1 + 0x14);
-    position.y = *(f32 *)(arg1 + 0x18) + 270.0;
-    position.z = *(f32 *)(arg1 + 0x1C);
+    position.x = arg1->x;
+    position.y = arg1->y + 270.0;
+    position.z = arg1->z;
     {
         u8 scratch[0x24];
         s32 slot;

@@ -888,12 +888,12 @@ s32 func_15031E7C(u8 *arg0, u8 *arg1) {
 
 s32 func_150331B8(void *arg0, void *arg1) {
     void *temp_v0;
-    u8 *state;
+    Game6C960Actor *state;
     s32 temp_t7;
     f32 temp_fv0;
 
     temp_v0 = *(void **)((u8 *)arg1 + 0x2D0);
-    state = *(u8 **)((u8 *)arg0 + 0x48);
+    state = *(Game6C960Actor **)((u8 *)arg0 + 0x48);
     if (state == NULL) {
         return 0;
     }
@@ -902,11 +902,11 @@ s32 func_150331B8(void *arg0, void *arg1) {
         func_1503F5B8(state, 0, temp_t7, 1.0f, 0.0f, 1);
     }
     if (temp_v0 != NULL) {
-        *(f32 *)(*(u8 **)((u8 *)arg0 + 0x48) + 8) = *(f32 *)((u8 *)temp_v0 + 8);
-        state = *(u8 **)((u8 *)arg0 + 0x48);
-        temp_fv0 = *(f32 *)(state + 0x18);
-        if (temp_fv0 <= *(f32 *)(state + 8)) {
-            *(f32 *)(state + 8) = temp_fv0 - 1.0f;
+        (*(Game6C960Actor **)((u8 *)arg0 + 0x48))->animTime = *(f32 *)((u8 *)temp_v0 + 8);
+        state = *(Game6C960Actor **)((u8 *)arg0 + 0x48);
+        temp_fv0 = state->animEnd;
+        if (temp_fv0 <= state->animTime) {
+            state->animTime = temp_fv0 - 1.0f;
         }
     }
     return 0;

@@ -882,11 +882,6 @@ Game215960Command *func_151ED430(Game215960Command *arg0, void *arg1, s32 arg2, 
     gDPPipeSync(arg0++);
     return arg0;
 }
-typedef struct {
-    u8 pad0[0x3E0];
-    f32 *matrix0;
-    f32 *matrix1;
-} Game1ED90CActor;
 
 typedef struct {
     Game215960Command **original;
@@ -896,14 +891,14 @@ typedef struct {
     u8 pad16[6];
     void *field1C;
     void *field20;
-    Game1ED90CActor *actor;
+    Game6C960Actor *actor;
     f32 matrix0[16];
     f32 matrix1[16];
 } Game1ED90CObject;
 
 s32 func_10003C40(s32, s32, s32, s32);
 void func_10004074(s32);
-s32 func_1503F62C(s32, s32, Game215960Command ***, u8 *, void **, void **, Game1ED90CActor **);
+s32 func_1503F62C(s32, s32, Game215960Command ***, u8 *, void **, void **, Game6C960Actor **);
 void func_150A7BC0(void *);
 
 Game1ED90CObject *func_151ED90C(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
