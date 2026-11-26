@@ -117,6 +117,8 @@ MAIN_PRIVATE_DATA_SOURCES := $(foreach source,$(C_SRCS),--source $(source))
 LDFLAGS := -m elf32btsmip $(if $(PROFILE_RODATA_SCRIPT),-T $(PROFILE_RODATA_SCRIPT)) $(if $(PROFILE_MAIN_RODATA_SCRIPT),-T $(PROFILE_MAIN_RODATA_SCRIPT)) $(if $(PROFILE_MAIN_VI_BSS_SCRIPT),-T $(PROFILE_MAIN_VI_BSS_SCRIPT)) $(if $(PROFILE_MAIN_PRIVATE_DATA_SCRIPT),-T $(PROFILE_MAIN_PRIVATE_DATA_SCRIPT)) -T $(ROM_BUILD_DIR)/conker.$(PROFILE).ld
 NORMALIZED_ASM_DIR := $(BUILD_DIR)/normalized-asm
 BOOTSTRAP_SYMBOLS := $(BUILD_DIR)/bootstrap-symbols.ld
+# Named data entries of the profile's symbol file get PROVIDEs (renamed bss/data globals).
+PROFILE_SYMBOL_FILES := config/symbols/$(PROFILE).txt
 ifeq ($(PROFILE),us)
 FONT_OBJS := $(patsubst assets/%.bin,$(BUILD_DIR)/assets/%.o,$(FONT_BINS))
 AUDIO_BANK_OBJS := $(patsubst assets/%.bin,$(BUILD_DIR)/assets/%.o,$(AUDIO_BANK_BINS))
@@ -187,6 +189,7 @@ GAME_INTEGRATED_C_SRCS := $(shell python3 scripts/list_integrated_sources.py --o
 GAME_INTEGRATED_C_OBJS := $(patsubst src/%.c,$(GAME_INTEGRATED_BUILD_DIR)/src/%.o,$(GAME_INTEGRATED_C_SRCS))
 GAME_INTEGRATED_NORMALIZED_ASM_DIR := $(GAME_INTEGRATED_BUILD_DIR)/normalized-asm
 GAME_INTEGRATED_BOOTSTRAP_SYMBOLS := $(GAME_INTEGRATED_BUILD_DIR)/bootstrap-symbols.ld
+GAME_SYMBOL_FILES := config/symbols/game-$(GAME_PROFILE).txt
 GAME_LIB_DIR := build/game-libs/us
 GAME_LIB := $(GAME_LIB_DIR)/libultra_2_0G.a
 GAME_RARE_LIB := $(GAME_LIB_DIR)/libultrare.a
@@ -433,8 +436,8 @@ endif
 $(ROM_BUILD_DIR)/$(ROM_NAME): $(ROM_BUILD_DIR)/conker.$(PROFILE).elf
 	$(OBJCOPY) -O binary $< $@
 
-$(BOOTSTRAP_SYMBOLS): $(ASM_SRCS) $(C_SRCS) scripts/create_bootstrap_symbols.py
-	python3 scripts/create_bootstrap_symbols.py --output $@ asm/$(PROFILE) $(C_SRCS)
+$(BOOTSTRAP_SYMBOLS): $(ASM_SRCS) $(C_SRCS) $(PROFILE_SYMBOL_FILES) scripts/create_bootstrap_symbols.py
+	python3 scripts/create_bootstrap_symbols.py --output $@ $(foreach file,$(PROFILE_SYMBOL_FILES),--symbol-file $(file)) asm/$(PROFILE) $(C_SRCS)
 
 # Selection can change through supported integration; regenerate cheaply and
 # preserve the file timestamp when the reviewed active mappings are unchanged.
@@ -960,8 +963,8 @@ $(GAME_INTEGRATED_DATA): $(GAME_INTEGRATED_BUILD_DIR)/conker.game.us.integrated.
 		scripts/elf_sections.py scripts/rom_span.py scripts/list_integrated_sources.py
 	python3 scripts/link_game_data.py $< --output $@ --manifest $(GAME_INTEGRATED_DATA_MANIFEST)
 
-$(GAME_INTEGRATED_BOOTSTRAP_SYMBOLS): $(GAME_INTEGRATED_ASM_SRCS) $(GAME_INTEGRATED_C_SRCS) scripts/create_bootstrap_symbols.py
-	python3 scripts/create_bootstrap_symbols.py --output $@ asm/game_integrated/$(GAME_PROFILE) $(GAME_INTEGRATED_C_SRCS)
+$(GAME_INTEGRATED_BOOTSTRAP_SYMBOLS): $(GAME_INTEGRATED_ASM_SRCS) $(GAME_INTEGRATED_C_SRCS) $(GAME_SYMBOL_FILES) scripts/create_bootstrap_symbols.py
+	python3 scripts/create_bootstrap_symbols.py --output $@ $(foreach file,$(GAME_SYMBOL_FILES),--symbol-file $(file)) asm/game_integrated/$(GAME_PROFILE) $(GAME_INTEGRATED_C_SRCS)
 
 $(GAME_INTEGRATED_BUILD_DIR)/conker.game.us.integrated.elf: $(GAME_INTEGRATED_BUILD_DIR)/conker.game.us.integrated.ld $(GAME_INTEGRATED_BOOTSTRAP_SYMBOLS) $(GAME_INTEGRATED_ASM_OBJS) $(GAME_INTEGRATED_C_OBJS) $(GAME_LIB) $(GAME_RARE_LIB) $(GAME_LIB_SYMBOLS) $(GAME_RODATA_SCRIPT)
 	$(LD) -m elf32btsmip -T $(GAME_LIB_SYMBOLS) -T $(GAME_RODATA_SCRIPT) -T $(GAME_INTEGRATED_BUILD_DIR)/conker.game.us.integrated.ld -T $(GAME_INTEGRATED_BOOTSTRAP_SYMBOLS) -Map $(GAME_INTEGRATED_BUILD_DIR)/conker.game.us.integrated.map -o $@ $(GAME_INTEGRATED_ASM_OBJS) $(GAME_INTEGRATED_C_OBJS) --whole-archive $(GAME_LIB) $(GAME_RARE_LIB) --no-whole-archive

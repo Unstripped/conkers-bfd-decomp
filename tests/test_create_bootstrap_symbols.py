@@ -47,3 +47,42 @@ class BootstrapSymbolsTests(unittest.TestCase):
             symbols = bootstrap_symbols.collect_symbols(Path(temporary_directory))
 
         self.assertEqual(symbols, {"jtbl_800A811C_game": 0x800A811C})
+
+    def test_provides_referenced_named_data_entries_of_the_symbol_file(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            symbol_file = root / "game-us.txt"
+            symbol_file.write_text(
+                "// comment\n"
+                "currentActor = 0x800D154C; // size:0x4\n"
+                "unusedGlobal = 0x800D1550;\n"
+                "streakDraw = 0x151564F8; // type:func\n",
+                encoding="utf-8",
+            )
+            source = root / "game.c"
+            source.write_text("extern u8 *currentActor;\nvoid f(void) { streakDraw(currentActor); }\n")
+            named = bootstrap_symbols.referenced_named_symbols(
+                bootstrap_symbols.read_symbol_files([symbol_file]), [source]
+            )
+            merged = bootstrap_symbols.merge(bootstrap_symbols.collect_symbols([source]), named)
+
+        self.assertEqual({"currentActor": 0x800D154C}, named)
+        self.assertIn("PROVIDE(currentActor = 0x800D154C);", bootstrap_symbols.render(merged))
+
+    def test_rejects_a_name_bound_to_two_addresses(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            symbol_file = Path(temporary_directory) / "us.txt"
+            symbol_file.write_text("soundRecords = 0x80041FE0;\nsoundRecords = 0x80042000;\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                bootstrap_symbols.read_symbol_files([symbol_file])
+
+    def test_rejects_an_address_named_entry_with_another_address(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            symbol_file = Path(temporary_directory) / "us.txt"
+            symbol_file.write_text("D_80041FE0 = 0x80042000;\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                bootstrap_symbols.read_symbol_files([symbol_file])
+
+    def test_merge_rejects_conflicting_addresses(self) -> None:
+        with self.assertRaises(ValueError):
+            bootstrap_symbols.merge({"D_8002D4B0": 0x8002D4B0}, {"D_8002D4B0": 0x8002D4B4})
