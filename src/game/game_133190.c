@@ -570,7 +570,7 @@ typedef struct Game133190SpawnPacket {
 } Game133190SpawnPacket;
 
 void *func_10022EC0(void *, const void *, u32);
-void func_151070F8(s32, s32, s16, s32);
+void func_151070F8(s32, s16, s16, f32);
 
 s32 func_15106F98(Vec3i *arg0, Vec3i *arg1,
                   s32 arg2, Game133190FourTriples *arg3, s32 arg4,
@@ -592,11 +592,41 @@ s32 func_15106F98(Vec3i *arg0, Vec3i *arg1,
         *(Vec3i **)(object + 0xC) = (Vec3i *)(object + 0x48);
         (*(Vec3i **)(object + 0xC))[0] = *arg0;
         (*(Vec3i **)(object + 0xC))[packet.count - 1] = *arg1;
-        func_151070F8(result, 0, (s16)(packet.count - 1), arg4);
+        func_151070F8(result, 0, (s16)(packet.count - 1), *(f32 *)&arg4);
     }
     return result;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_133190/func_151070F8.s")
+typedef struct Game133190Curve {
+    u8 pad0[0xC];
+    Vec3f *points;
+} Game133190Curve;
+
+void func_151070F8(s32 arg0, s16 arg1, s16 arg2, f32 arg3) {
+    Game133190Curve *curve;
+    s16 mid;
+    Vec3f *lo;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 t;
+
+    mid = 0x28; // FAKE: offset routed through mid keeps curve a register variable (uopt substitutes a param + constant def into each load)
+    curve = (Game133190Curve *)(arg0 + mid);
+    if (arg2 - arg1 < 2) {
+        return;
+    }
+    mid = arg1 + ((arg2 - arg1) >> 1);
+    lo = &curve->points[arg1];
+    dx = curve->points[arg2].x - curve->points[arg1].x;
+    dy = curve->points[arg2].y - curve->points[arg1].y;
+    dz = curve->points[arg2].z - curve->points[arg1].z;
+    t = func_150ADA68() * (arg3 + arg3) + (0.5f - arg3);
+    curve->points[mid].x = lo->x + dx * t;
+    curve->points[mid].y = lo->y + dy * t;
+    curve->points[mid].z = lo->z + dz * t;
+    func_151070F8(arg0, arg1, mid, arg3);
+    func_151070F8(arg0, mid, arg2, arg3);
+}
 
 
 typedef struct Game133190Contact {
