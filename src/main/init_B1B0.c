@@ -237,21 +237,21 @@ s32 func_8000B638(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (arg0 == 0) {
             func_800088F0(((u8 *)&arg1)[3], 0x8000, 1);
             if (D_800BE9F0 == 1 || D_800BE9F0 == 0xC) {
-                func_80008790(((u8 *)&arg1)[3], 0x7000, 0, 0);
+                func_80008790(arg1, 0x7000, 0, 0);
             } else if (D_800BE9F0 != 7) {
-                func_80008790(((u8 *)&arg1)[3], 0xCA, 0, 0);
+                func_80008790(arg1, 0xCA, 0, 0);
             }
-            func_800085B8(((u8 *)&arg1)[3], 0xF, 1);
+            func_800085B8(arg1, 0xF, 1);
         }
         arg0 = 1;
     } else if (arg0 != 0) {
-        func_800088F0(((u8 *)&arg1)[3], 0x8000, 0);
+        func_800088F0(arg1, 0x8000, 0);
         if (D_800BE9F0 == 1 || D_800BE9F0 == 0xC) {
-            func_80008790(((u8 *)&arg1)[3], 0x7000, 0xFF, 0);
+            func_80008790(arg1, 0x7000, 0xFF, 0);
         } else if (D_800BE9F0 != 7) {
-            func_80008790(((u8 *)&arg1)[3], 0xCA, 0xFF, 0);
+            func_80008790(arg1, 0xCA, 0xFF, 0);
         }
-        func_800085B8(((u8 *)&arg1)[3], 0xF, 0);
+        func_800085B8(arg1, 0xF, 0);
         arg0 = 0;
     }
     if (D_800BE9F0 == 0x27) {
@@ -406,7 +406,7 @@ s32 func_8000BCBC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
 
     if (arg0 == 0) {
         func_80008790(((u8 *)&arg1)[3], 3, 0x10, 0);
-        func_8000886C(((u8 *)&arg1)[3], 4, 0);
+        func_8000886C(arg1, 4, 0);
         arg0 = 1;
     } else if (D_800BE9F0 == 0x13) {
         arg2 -= 24.0f;
@@ -418,7 +418,7 @@ s32 func_8000BCBC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
             volume = (u8)((6000.0f - sqrtf(distance)) * 0.041833334f) + 4;
         }
         if (arg0 != volume) {
-            func_8000886C(((u8 *)&arg1)[3], 3, volume);
+            func_8000886C(arg1, 3, volume);
         }
         if (func_850A29C8(0, 0x4041) == 0) {
             distance = 1290.0f - arg3;
@@ -435,8 +435,8 @@ s32 func_8000BCBC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
         } else {
             volume = 0;
         }
-        if (volume != func_80008A4C(((u8 *)&arg1)[3], 2)) {
-            func_8000886C(((u8 *)&arg1)[3], 4, volume);
+        if (volume != func_80008A4C(arg1, 2)) {
+            func_8000886C(arg1, 4, volume);
         }
     }
     return arg0;
@@ -486,14 +486,14 @@ s32 func_8000BF60(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     level = packed >> 8;
     if (volume != level) {
         volumeChanged = 1;
-        func_8000886C(((u8 *)&arg1)[3], 6, volume);
+        func_8000886C(arg1, 6, volume);
     }
     if (pan != (packed & 0xFF)) {
         panChanged = 1;
-        func_80008744(((u8 *)&arg1)[3], 1, pan & 0x7F);
-        func_80008744(((u8 *)&arg1)[3], 2, pan & 0x7F);
-        func_800086FC(((u8 *)&arg1)[3], 1, (u32)pan >> 7);
-        func_800086FC(((u8 *)&arg1)[3], 2, (u32)pan >> 7);
+        func_80008744(arg1, 1, pan & 0x7F);
+        func_80008744(arg1, 2, pan & 0x7F);
+        func_800086FC(arg1, 1, (u32)pan >> 7);
+        func_800086FC(arg1, 2, (u32)pan >> 7);
     }
     packed = (pan << 8) | (volume << 16);
     func_800114D0(-0x40, 0, 0x21F, 0x7FFF, 0xBB8, 0x12C, &pan, &volume, 0);
@@ -501,24 +501,24 @@ s32 func_8000BF60(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if ((u32)volume < 0x4000) {
             volume = 0x4000;
         }
-        func_8000886C(((u8 *)&arg1)[3], 1, (u8)((u32)volume >> 8));
+        func_8000886C(arg1, 1, (u8)((u32)volume >> 8));
     }
     if (panChanged != 0) {
-        func_80008744(((u8 *)&arg1)[3], 0, 0x40);
-        func_800086FC(((u8 *)&arg1)[3], 0, 0);
+        func_80008744(arg1, 0, 0x40);
+        func_800086FC(arg1, 0, 0);
     }
     func_800114D0(-0x126, 0, 0x290, 0x7FFF, 0xBB8, 0x12C, &pan, &volume, 0);
     if (volumeChanged != 0) {
         if ((u32)volume < 0x4000) {
             volume = 0x4000;
         }
-        func_8000886C(((u8 *)&arg1)[3], 0x18, (u8)((u32)volume >> 8));
+        func_8000886C(arg1, 0x18, (u8)((u32)volume >> 8));
     }
     if (panChanged != 0) {
-        func_80008744(((u8 *)&arg1)[3], 3, pan & 0x7F);
-        func_80008744(((u8 *)&arg1)[3], 4, pan & 0x7F);
-        func_800086FC(((u8 *)&arg1)[3], 3, (u32)pan >> 7);
-        func_800086FC(((u8 *)&arg1)[3], 4, (u32)pan >> 7);
+        func_80008744(arg1, 3, pan & 0x7F);
+        func_80008744(arg1, 4, pan & 0x7F);
+        func_800086FC(arg1, 3, (u32)pan >> 7);
+        func_800086FC(arg1, 4, (u32)pan >> 7);
     }
     if (mode != D_80041F08) {
         switch (D_80041F08) {
