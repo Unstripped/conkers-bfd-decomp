@@ -58,7 +58,7 @@ typedef struct Game194408Packet {
     s16 field02;
     s16 field04;
     s16 field06;
-    f32 position[3];
+    Vec3f position;
     f32 field14;
     f32 field18;
     f32 field1C;
@@ -99,9 +99,9 @@ void func_15194408(s32 arg0, Game1C1150Event *arg1) {
     case 4:
         func_151AE7B0(arg1, 0.6f, 0x5A, 0xFF, 1);
         func_1504715C(locals.scratch, arg1);
-        locals.packet.position[0] = *(f32 *)((u8 *)arg1 + 0x14);
-        locals.packet.position[1] = *(f32 *)((u8 *)arg1 + 0x18) + 50.0f;
-        locals.packet.position[2] = *(f32 *)((u8 *)arg1 + 0x1C);
+        locals.packet.position.x = *(f32 *)((u8 *)arg1 + 0x14);
+        locals.packet.position.y = *(f32 *)((u8 *)arg1 + 0x18) + 50.0f;
+        locals.packet.position.z = *(f32 *)((u8 *)arg1 + 0x1C);
         locals.packet.field14 = 6.0f;
         locals.packet.field2C = 0xC;
         locals.packet.field2E = 5;
@@ -147,7 +147,7 @@ void func_151945CC(void *arg0, u8 *arg1, s32 arg2) {
 
     angle = (*(u16 *)((u8 *)arg0 + 0x7A) >> 8) - 0x40;
     position.x = *(f32 *)(arg1 + 0x14);
-    position.y = (f32)((f64)*(f32 *)(arg1 + 0x18) + 270.0);
+    position.y = *(f32 *)(arg1 + 0x18) + 270.0;
     position.z = *(f32 *)(arg1 + 0x1C);
     {
         u8 scratch[0x24];
@@ -159,7 +159,7 @@ void func_151945CC(void *arg0, u8 *arg1, s32 arg2) {
         if (slot != 0x63) {
             kind = D_800A3FE6[slot * 0x10];
             if (kind != 2) {
-                *(Vec3f *)packet.position = position;
+                packet.position = position;
                 packet.field14 = 6.7f;
                 packet.field2C = 0xF;
                 packet.field2E = 0xC;
@@ -187,7 +187,7 @@ void func_151945CC(void *arg0, u8 *arg1, s32 arg2) {
                 } else {
                     packet.field3C = 0;
                 }
-                func_15153F18(&packet.field00, packet.position, (s32)scratch, 0xFF, 1);
+                func_15153F18(&packet.field00, &packet.position, (s32)scratch, 0xFF, 1);
                 func_151B4CD0(arg1, 0xFF, 1);
             }
         }
@@ -248,7 +248,7 @@ void func_15194810(s32 arg0, Game1C1150Event *arg1, s32 arg2) {
         Game1C1150EventPacket event;
 
         func_1504715C(scratch, arg1);
-        *(Vec3f *)packet.position = position;
+        packet.position = position;
         packet.field2C = 0xF;
         packet.field2E = 0xA;
         packet.field02 = 0xFF;
@@ -272,7 +272,7 @@ void func_15194810(s32 arg0, Game1C1150Event *arg1, s32 arg2) {
         packet.field20 = D_800A82E8;
         packet.field28 = D_800A82EC;
         packet.field40 = 0.5f;
-        func_15153F18(&packet.field00, packet.position, (s32)scratch, 0xFF, 1);
+        func_15153F18(&packet.field00, &packet.position, (s32)scratch, 0xFF, 1);
         event.field_0 = 1;
         event.value = func_150ADA20() % 11U + 0x14;
         event.field_4 = 8;
@@ -322,9 +322,9 @@ void func_15194AB4(void *arg0) {
     u8 temp_v0;
 
     temp_v0 = *(u8 *)((u8 *)arg0 + 4);
-    *(s32 *)((u8 *)arg0 + 0x9C) = (s32) (*(s32 *)((u8 *)arg0 + 0x9C) | 0xFFFE);
+    *(s32 *)((u8 *)arg0 + 0x9C) |= 0xFFFE;
     var_a1 = -1;
-    switch (temp_v0) {                              /* irregular */
+    switch (temp_v0) {
     case 0x75:
         var_a1 = 0x73;
         break;
@@ -515,9 +515,6 @@ typedef struct Game1C1150SpawnInfo {
 void func_15194FF4(s32 arg0, s32 arg1, u8 arg2) {
     s32 result;
     Game1C1150SpawnInfo info;
-    s32 enabled;
-    s32 second;
-    s32 first;
 
     func_15190518((void *)arg1);
     switch (((Game1C1150Event *)arg1)->type) {
@@ -563,11 +560,8 @@ void func_15194FF4(s32 arg0, s32 arg1, u8 arg2) {
             } else {
                 info.owner = (void *)arg0;
             }
-            if (arg2) first = 0; else first = -1;
-            if (arg2) second = 0; else second = -1;
-            if (arg2) enabled = 1; else enabled = 0;
-            result = func_1518F51C((void *)arg1, 0, 250, (s8)first, (s8)second,
-                                  8, (u8)enabled, (arg2 ? 12 : 0), 255, 1);
+            result = func_1518F51C((void *)arg1, 0, 250, arg2 ? 0 : -1, arg2 ? 0 : -1,
+                                  8, arg2 ? 1 : 0, arg2 ? 12 : 0, 255, 1);
             if (result != 0 && arg2) {
                 u8 *state;
 

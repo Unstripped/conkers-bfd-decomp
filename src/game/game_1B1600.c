@@ -244,7 +244,7 @@ void *func_1518557C(u8 *arg0, u8 *arg1, u8 *arg2) {
     return arg2 + 0x14;
 }
 s32 func_1518567C(void *arg0) {
-    return *(f32 *)((u8 *)arg0 + 0) < -*(f32 *)((u8 *)arg0 + 8);
+    return *(f32 *)arg0 < -*(f32 *)((u8 *)arg0 + 8);
 }
 void *func_151856A8(u8 *arg0, u8 *arg1, u8 *arg2) {
     f32 ratio;
@@ -276,7 +276,7 @@ void *func_151857DC(u8 *arg0, u8 *arg1, u8 *arg2) {
     return arg2 + 0x14;
 }
 s32 func_151858D4(void *arg0) {
-    return *(f32 *)((u8 *)arg0 + 8) < *(f32 *)((u8 *)arg0 + 0);
+    return *(f32 *)((u8 *)arg0 + 8) < *(f32 *)arg0;
 }
 extern f32 D_800D3688;
 
@@ -284,7 +284,7 @@ void *func_151858FC(u8 *arg0, u8 *arg1, u8 *arg2) {
     f32 ratio;
 
     ratio = (D_800D3688 - *(f32 *)(arg0 + 8)) / (*(f32 *)(arg1 + 8) - *(f32 *)(arg0 + 8));
-    *(f32 *)(arg2 + 0) = (*(f32 *)(arg1 + 0) - *(f32 *)(arg0 + 0)) * ratio + *(f32 *)(arg0 + 0);
+    *(f32 *)arg2 = (*(f32 *)arg1 - *(f32 *)arg0) * ratio + *(f32 *)arg0;
     *(f32 *)(arg2 + 4) = (*(f32 *)(arg1 + 4) - *(f32 *)(arg0 + 4)) * ratio + *(f32 *)(arg0 + 4);
     *(f32 *)(arg2 + 8) = D_800D3688;
     *(s16 *)(arg2 + 0xC) = (s32)((f32)(*(s16 *)(arg1 + 0xC) - *(s16 *)(arg0 + 0xC)) * ratio + (f32)*(s16 *)(arg0 + 0xC));
@@ -303,7 +303,7 @@ void *func_15185A28(u8 *arg0, u8 *arg1, u8 *arg2) {
     f32 ratio;
 
     ratio = (D_800D368C - *(f32 *)(arg0 + 8)) / (*(f32 *)(arg1 + 8) - *(f32 *)(arg0 + 8));
-    *(f32 *)(arg2 + 0) = (*(f32 *)(arg1 + 0) - *(f32 *)(arg0 + 0)) * ratio + *(f32 *)(arg0 + 0);
+    *(f32 *)arg2 = (*(f32 *)arg1 - *(f32 *)arg0) * ratio + *(f32 *)arg0;
     *(f32 *)(arg2 + 4) = (*(f32 *)(arg1 + 4) - *(f32 *)(arg0 + 4)) * ratio + *(f32 *)(arg0 + 4);
     *(f32 *)(arg2 + 8) = D_800D368C;
     *(s16 *)(arg2 + 0xC) = (s32)((f32)(*(s16 *)(arg1 + 0xC) - *(s16 *)(arg0 + 0xC)) * ratio + (f32)*(s16 *)(arg0 + 0xC));
