@@ -451,6 +451,8 @@ SECTIONS
     {
         *game_12CCF0.o(.rodata)
     }
+    /* func_150EEF80 literal: docs/evidence/data-layout/game_11c2b0_float_constant.md. */
+    .game_rodata_11c2b0 0x800A1814 (INFO) : SUBALIGN(4) { *game_11C2B0.o(.rodata) }
     /* ROM-verified constants: docs/evidence/data-layout/game_11d030_float_constants.md. */
     .game_rodata_11d030 0x800A1824 (INFO) : SUBALIGN(4)
     {
@@ -1148,6 +1150,8 @@ ASSERT(SIZEOF(.game_rodata_200930_28) == 0x2C,
 ASSERT(SIZEOF(.game_rodata_12ccf0) == 0x30,
        "game_12CCF0 sparkle literal extent changed")
 __game_rodata_12ccf0_payload_size = 0x2C;
+ASSERT(SIZEOF(.game_rodata_11c2b0) == 0x10, "game_11C2B0 func_150EEF80 literal extent changed")
+__game_rodata_11c2b0_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_11d030) == 0x10,
        "game_11D030 motion literal extent changed")
 __game_rodata_11d030_payload_size = 0xC;

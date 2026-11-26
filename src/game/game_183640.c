@@ -6,7 +6,6 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_complete_callback_clusters.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15156190
  * - func_151564F8
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -15,67 +14,113 @@
 typedef struct Game183640Copy3 { s32 words[3]; } Game183640Copy3;
 void func_100226F0(void *, s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15156190 CURRENT (933) */
+#ifndef F3DEX_GBI_2
+#define F3DEX_GBI_2
+#endif
+#include <PR/mbi.h>
+
+typedef struct R183640Streak {
+    u8 pad0[0x10];
+    Vec3f pos;
+    Vec3f vel;
+    Vec3f tail;
+    Vec3f tailVel;
+    u8 flags;
+    u8 pad41;
+    s16 timer;
+    u16 look;
+    u8 pad46[2];
+    f32 width;
+    u8 alpha;
+    u8 pad4D;
+    s16 fadeTime;
+    s16 fadeRate;
+    u8 pad52[6];
+    Vtx template[3];
+    Vtx *buffers[4];
+} R183640Streak;
+
+typedef struct R183640StreakDesc {
+    Vec3f pos;
+    Vec3f dir;
+    f32 speed;
+    f32 tailSpeed;
+    u8 headColor[4];
+    u8 tailColor[4];
+    u8 flags;
+    u8 pad29;
+    s16 timer;
+    u16 look;
+    u8 pad2E[2];
+    f32 width;
+    u8 alpha;
+    u8 pad35;
+    s16 fadeTime;
+    s16 fadeRate;
+} R183640StreakDesc;
+
+#define R183640_DESC(addr) ((R183640StreakDesc *)(addr))
+
 void *func_15156190(s32 arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
-    s32 var_a0;
-    u8 *temp_v0;
-    void *sp44;
-    Game183640Copy3 sp30;
+    R183640Streak *streak;
+    s32 kind;
+    Vtx *vtx;
+    Vec3f pos;
 
     switch (arg1) {
-        case 0:
-            var_a0 = 0x2C;
-            break;
-        case 1:
-            var_a0 = 0x53;
-            break;
-        default:
-            var_a0 = 0x2C;
-            break;
+    case 0:
+        kind = 0x2C;
+        break;
+    case 1:
+        kind = 0x53;
+        break;
+    default:
+        kind = 0x2C;
+        break;
     }
-    temp_v0 = func_15167A68(var_a0, arg4, arg2 + 0x98, 1, (u8) (s32) arg3, 1U);
-    if (temp_v0 == 0) {
-        return 0;
+    streak = func_15167A68(kind, arg4, arg2 + sizeof(R183640Streak), 1, arg3, 1);
+    if (streak == NULL) {
+        return NULL;
     }
-    *(s16 *)((u8 *)temp_v0 + 0x5E) = 0;
-    *(u8 *)((u8 *)temp_v0 + 0x64) = (u8) *(u8 *)((u8 *)arg0 + 0x24);
-    *(u8 *)((u8 *)temp_v0 + 0x65) = (u8) *(u8 *)((u8 *)arg0 + 0x25);
-    *(u8 *)((u8 *)temp_v0 + 0x66) = (u8) *(u8 *)((u8 *)arg0 + 0x26);
-    *(s16 *)((u8 *)temp_v0 + 0x60) = 0;
-    *(s16 *)((u8 *)temp_v0 + 0x62) = 0;
-    *(s16 *)((u8 *)temp_v0 + 0x6E) = 0;
-    *(u8 *)((u8 *)temp_v0 + 0x67) = (u8) *(u8 *)((u8 *)arg0 + 0x27);
-    *(u8 *)((u8 *)temp_v0 + 0x74) = (u8) *(u8 *)((u8 *)arg0 + 0x20);
-    *(u8 *)((u8 *)temp_v0 + 0x75) = (u8) *(u8 *)((u8 *)arg0 + 0x21);
-    *(u8 *)((u8 *)temp_v0 + 0x76) = (u8) *(u8 *)((u8 *)arg0 + 0x22);
-    *(s16 *)((u8 *)temp_v0 + 0x7E) = 0;
-    *(u8 *)((u8 *)temp_v0 + 0x77) = (u8) *(u8 *)((u8 *)arg0 + 0x23);
-    *(u8 *)((u8 *)temp_v0 + 0x84) = (u8) *(u8 *)((u8 *)arg0 + 0x20);
-    *(u8 *)((u8 *)temp_v0 + 0x85) = (u8) *(u8 *)((u8 *)arg0 + 0x21);
-    *(u8 *)((u8 *)temp_v0 + 0x86) = (u8) *(u8 *)((u8 *)arg0 + 0x22);
-    *(u8 *)((u8 *)temp_v0 + 0x87) = (u8) *(u8 *)((u8 *)arg0 + 0x23);
-    sp30 = *(Game183640Copy3 *)arg0;
-    *(Game183640Copy3 *)(temp_v0 + 0x28) = sp30;
-    *(Game183640Copy3 *)(temp_v0 + 0x10) = sp30;
-    *(f32 *)((u8 *)temp_v0 + 0x1C) = (f32) (*(f32 *)((u8 *)arg0 + 0x18) * *(f32 *)((u8 *)arg0 + 0xC));
-    *(f32 *)((u8 *)temp_v0 + 0x20) = (f32) (*(f32 *)((u8 *)arg0 + 0x18) * *(f32 *)((u8 *)arg0 + 0x10));
-    *(f32 *)((u8 *)temp_v0 + 0x24) = (f32) (*(f32 *)((u8 *)arg0 + 0x18) * *(f32 *)((u8 *)arg0 + 0x14));
-    *(f32 *)((u8 *)temp_v0 + 0x34) = (f32) (*(f32 *)((u8 *)arg0 + 0x1C) * *(f32 *)((u8 *)arg0 + 0xC));
-    *(f32 *)((u8 *)temp_v0 + 0x38) = (f32) (*(f32 *)((u8 *)arg0 + 0x1C) * *(f32 *)((u8 *)arg0 + 0x10));
-    *(f32 *)((u8 *)temp_v0 + 0x3C) = (f32) (*(f32 *)((u8 *)arg0 + 0x1C) * *(f32 *)((u8 *)arg0 + 0x14));
-    *(u8 *)((u8 *)temp_v0 + 0x40) = (u8) *(u8 *)((u8 *)arg0 + 0x28);
-    *(s16 *)((u8 *)temp_v0 + 0x42) = (s16) *(s16 *)((u8 *)arg0 + 0x2A);
-    *(u16 *)((u8 *)temp_v0 + 0x44) = (u16) *(u16 *)((u8 *)arg0 + 0x2C);
-    *(f32 *)((u8 *)temp_v0 + 0x48) = (f32) *(f32 *)((u8 *)arg0 + 0x30);
-    *(u8 *)((u8 *)temp_v0 + 0x4C) = (u8) *(u8 *)((u8 *)arg0 + 0x34);
-    *(s16 *)((u8 *)temp_v0 + 0x4E) = (s16) *(s16 *)((u8 *)arg0 + 0x36);
-    *(s16 *)((u8 *)temp_v0 + 0x50) = (s16) *(s16 *)((u8 *)arg0 + 0x38);
-    sp44 = temp_v0;
-    func_100226F0(temp_v0 + 0x88, 0x10);
-    return sp44;
+    vtx = streak->template;
+    vtx[0].v.flag = 0;
+    vtx[0].v.cn[0] = R183640_DESC(arg0)->tailColor[0];
+    vtx[0].v.cn[1] = R183640_DESC(arg0)->tailColor[1];
+    vtx[0].v.cn[2] = R183640_DESC(arg0)->tailColor[2];
+    vtx[0].v.cn[3] = R183640_DESC(arg0)->tailColor[3];
+    vtx[0].v.tc[0] = 0;
+    vtx[0].v.tc[1] = 0;
+    vtx[1].v.flag = 0;
+    vtx[1].v.cn[0] = R183640_DESC(arg0)->headColor[0];
+    vtx[1].v.cn[1] = R183640_DESC(arg0)->headColor[1];
+    vtx[1].v.cn[2] = R183640_DESC(arg0)->headColor[2];
+    vtx[1].v.cn[3] = R183640_DESC(arg0)->headColor[3];
+    vtx[2].v.flag = 0;
+    vtx[2].v.cn[0] = R183640_DESC(arg0)->headColor[0];
+    vtx[2].v.cn[1] = R183640_DESC(arg0)->headColor[1];
+    vtx[2].v.cn[2] = R183640_DESC(arg0)->headColor[2];
+    vtx[2].v.cn[3] = R183640_DESC(arg0)->headColor[3];
+    pos = R183640_DESC(arg0)->pos;
+    streak->tail = pos;
+    streak->pos = pos;
+    streak->vel.x = R183640_DESC(arg0)->dir.x * R183640_DESC(arg0)->speed;
+    streak->vel.y = R183640_DESC(arg0)->dir.y * R183640_DESC(arg0)->speed;
+    streak->vel.z = R183640_DESC(arg0)->dir.z * R183640_DESC(arg0)->speed;
+    streak->tailVel.x = R183640_DESC(arg0)->dir.x * R183640_DESC(arg0)->tailSpeed;
+    streak->tailVel.y = R183640_DESC(arg0)->dir.y * R183640_DESC(arg0)->tailSpeed;
+    streak->tailVel.z = R183640_DESC(arg0)->dir.z * R183640_DESC(arg0)->tailSpeed;
+    streak->flags = R183640_DESC(arg0)->flags;
+    streak->timer = R183640_DESC(arg0)->timer;
+    streak->look = R183640_DESC(arg0)->look;
+    streak->width = R183640_DESC(arg0)->width;
+    streak->alpha = R183640_DESC(arg0)->alpha;
+    streak->fadeTime = R183640_DESC(arg0)->fadeTime;
+    streak->fadeRate = R183640_DESC(arg0)->fadeRate;
+    func_100226F0(streak->buffers, sizeof(streak->buffers));
+    return streak;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15156190 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_183640/func_15156190.s")
+
+#undef R183640_DESC
 void *func_15156190(s32 arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4);
 
 void func_15156388(s32 arg0, u8 arg1, s32 arg2) {
@@ -117,6 +162,7 @@ void func_151563B8(u8 *arg0) {
         func_1516972C(arg0);
     }
 }
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_183640/func_151564F8.s")
 typedef struct { f32 first, second; } Game183640Pair;
 

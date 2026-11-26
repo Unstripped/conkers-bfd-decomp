@@ -4,16 +4,11 @@
 /*
  * Reviewed source unit: src/game/game_11C2B0.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_selected_segments_extended.md
- *
- * TODO: Implement these source-unit functions:
- * - func_150EEF80
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 void func_15143134(f32 *, f32 *, s32);
 s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_150EEF80(void *, u8, s32, s32);
+s32 func_150EEF80(void *, u8, u8, s32);
 extern u8 D_800A15F0[];
 extern u8 D_800A1638[];
 extern u8 D_800A163C[];
@@ -58,7 +53,198 @@ void func_150EEF40(void *arg0, u8 arg1) {
     sp18.field5 = arg1;
     func_151403A8(&sp18, 0x43);
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_11C2B0/func_150EEF80.s")
+typedef struct R183640SpawnPacket {
+    u8 kind;
+    u8 mode;
+    u16 flags;
+    s16 lifetime;
+    u8 pad06[2];
+    s32 callback0;
+    s32 callback1;
+    u8 colors[4];
+    f32 scale[2];
+    Vec3f position;
+    Vec3f direction;
+    Vec3f size;
+    u32 options;
+    u8 channels[4];
+    s32 parameter;
+    u8 field4C;
+    u8 pad4D[3];
+    s32 field50;
+    s16 field54;
+    s16 field56;
+} R183640SpawnPacket;
+
+typedef struct R183640BeamLink {
+    u8 *actor;
+    u8 group;
+    u8 pad05[3];
+    u8 *target;
+    u8 targetGroup;
+    u8 slot;
+    u8 pad0E[2];
+    f32 phase10;
+    f32 phase14;
+    u8 flags;
+    u8 pad19[3];
+    void *trails[2];
+    void *timer;
+    s32 spark;
+    void *effect;
+    Vec3f direction;
+    f32 distance;
+    f32 inverse;
+} R183640BeamLink;
+
+typedef struct R183640TrailDesc {
+    s16 lifetime;
+    s16 count;
+    f32 field04;
+    f32 field08;
+    u8 timed;
+    u8 pad0D[3];
+    f32 field10;
+    u8 colour[4];
+    f32 field18;
+    u8 mode;
+    s8 type;
+    u8 pad1E[2];
+    f32 field20[10];
+    f32 field48;
+    u8 field4C;
+    u8 pad4D[3];
+} R183640TrailDesc;
+
+typedef struct R183640TrailOwner {
+    u8 *actor;
+    u8 group;
+    u8 pad05[3];
+    void *beam;
+    u8 index;
+    u8 pad0D[3];
+} R183640TrailOwner;
+
+typedef struct R183640TimerData {
+    void *beam;
+    f32 value;
+} R183640TimerData;
+
+void *func_10022EC0(void *, const void *, u32);
+f32 func_150ADA68(void);
+void *func_15083E90(u8);
+void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *func_151A7950(u8 *, s32, u8, s32);
+s32 func_150EFEC8(u8 *, u8, u8, u8, u8, s32, u8, s32);
+s32 func_150F0198(u8, u8, u8, u8, s32, u8, s32);
+extern Vec3f D_800A5480;
+extern u8 D_800A4AA0;
+extern f32 D_800A1818;
+
+s32 func_150EEF80(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
+    void *beam;
+    R183640SpawnPacket packet;
+    R183640BeamLink link;
+    R183640BeamLink *state;
+
+    if (arg0 == NULL) {
+        return 0;
+    }
+    if (arg1 >= 2) {
+        return 0;
+    }
+    link.phase10 = func_150ADA68() * 6.2831855f;
+    link.phase14 = func_150ADA68() * 6.2831855f;
+    link.actor = arg0;
+    link.group = ((u8 *)arg0)[0x3B];
+    link.target = func_15083E90(0x12);
+    link.targetGroup = 0x12;
+    link.slot = arg1;
+    link.direction = D_800A5480;
+    link.flags = 0;
+    link.distance = 0.0f;
+    link.inverse = 1.0f;
+    packet.kind = 0x94;
+    packet.mode = 7;
+    packet.flags = 0x2203;
+    packet.lifetime = 0x12C;
+    packet.callback0 = 0;
+    packet.callback1 = 0;
+    packet.colors[0] = 0xFF;
+    packet.colors[1] = 0xFF;
+    packet.colors[2] = 0xFF;
+    packet.colors[3] = 0xFF;
+    packet.scale[1] = 1.0f;
+    packet.size.x = 0.0f;
+    packet.size.y = 0.0f;
+    packet.size.z = 0.0f;
+    packet.scale[0] = 100.0f;
+    packet.position = D_800A5480;
+    packet.direction = D_800A5480;
+    packet.options = 0x046C0008;
+    packet.channels[0] = 0xFF;
+    packet.channels[1] = 0xFF;
+    packet.channels[2] = 0;
+    packet.channels[3] = 7;
+    packet.parameter = 0;
+    packet.field4C = 0xFF;
+    packet.field50 = 0;
+    packet.field54 = 1;
+    packet.field56 = 0xFF;
+    beam = func_1513D2F0((s32)&packet, (s32)&D_800A4AA0, 0x1D, 0, 0, 0x1C, 0, 0, 0, 0x44, arg2, arg3);
+    if (beam != NULL) {
+        state = (R183640BeamLink *)((u8 *)beam + 0x110);
+        func_10022EC0(state, &link, sizeof(link));
+        {
+        R183640TrailDesc trail;
+        R183640TrailOwner owner;
+        R183640TimerData timerData;
+
+        trail.lifetime = 0x12C;
+        trail.count = 9;
+        trail.field04 = 1.0f;
+        trail.field08 = 1.0f;
+        trail.timed = 0;
+        trail.field10 = D_800A1818;
+        trail.colour[0] = 0xFF;
+        trail.colour[1] = 0xDC;
+        trail.colour[2] = 0xA0;
+        trail.colour[3] = 0xC8;
+        trail.field18 = 40.0f;
+        trail.mode = 0;
+        trail.type = -1;
+        trail.field20[0] = 0.0f;
+        trail.field20[1] = 0.0f;
+        trail.field20[2] = 0.0f;
+        trail.field20[3] = 0.0f;
+        trail.field20[4] = 0.0f;
+        trail.field20[5] = 0.0f;
+        trail.field20[6] = 0.0f;
+        trail.field20[7] = 0.0f;
+        trail.field20[8] = 0.0f;
+        trail.field20[9] = 0.0f;
+        trail.field48 = 1.0f;
+        owner.actor = arg0;
+        owner.group = ((u8 *)arg0)[0x3B];
+        owner.beam = beam;
+        trail.field4C = 1;
+        for (owner.index = 0; owner.index < 2; owner.index++) {
+            state->trails[owner.index] = func_151A7950((u8 *)&trail, 0x10, arg2, arg3);
+            if (state->trails[owner.index] != NULL) {
+                func_10022EC0(*(void **)((u8 *)state->trails[owner.index] + 0x60), &owner, sizeof(owner));
+            }
+        }
+        timerData.beam = beam;
+        timerData.value = 0.0f;
+        if ((state->timer = func_15149130(0x12C, -1, 0x22, -1, 0, 0x20, 8, arg2, arg3)) != NULL) {
+            func_10022EC0((u8 *)state->timer + 0x28, &timerData, sizeof(timerData));
+        }
+        state->spark = func_150EFEC8(arg0, arg1, 0xFF, 0xD9, 0xA0, (s32)beam, arg2, arg3);
+        state->effect = (void *)func_150F0198(0x46, 0xFF, 0x82, 0, (s32)beam, arg2, arg3);
+        }
+    }
+    return (s32)beam;
+}
 typedef struct Game11C2B0Effect {
     u8 pad0[9];
     u8 hidden;
