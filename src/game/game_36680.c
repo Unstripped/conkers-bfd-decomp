@@ -6,7 +6,6 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_early_callback_state_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1500AF08
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -758,7 +757,6 @@ extern Game36680RecordHeader *D_800B0DF0;
 extern Game36680Record *D_800DDD18;
 s32 func_151EF610(void);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1500AF08 */
 u32 func_1500AF08(u32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4,
                   s16 arg5, s32 arg6, u8 arg7, s32 arg8) {
     s16 scale;
@@ -782,7 +780,7 @@ u32 func_1500AF08(u32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4,
     D_800DDD18[arg0].alpha = arg7;
     D_800DDD18[arg0].resource = D_800DDBC0[arg1];
     if (arg6 != 0) {
-        scale = func_151EF610() % arg6 + arg6 - arg6 + 0x100;
+        scale = func_151EF610() % arg6 + arg6 - arg6 + 0x100; // FAKE: no-op + arg6 - arg6 renumbers the sum so uopt keeps the target's operand order and registers (natural form 143, no variants.py recipe below 149)
         D_800DDD18[arg0].scaleX = (D_800BE438[arg1][0] * scale) >> 10;
         if (D_80095CE0[D_800DDBC0[arg1]].flags & 4) {
             scale = scale + (func_151EF610() % arg6) * 4;
@@ -794,8 +792,6 @@ u32 func_1500AF08(u32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4,
     }
     return arg0 + 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1500AF08 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_36680/func_1500AF08.s")
 extern f32 D_80095C64[][2];
 u32 func_1500AF08(u32, s32, s32, s16, s16, s16, s32, u8, s32);
 

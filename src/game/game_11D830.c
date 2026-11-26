@@ -8,7 +8,6 @@
  * TODO: Implement these source-unit functions:
  * - func_150F03F8
  * - func_150F16DC
- * - func_150F1D10
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -820,7 +819,6 @@ extern u8 D_800A18D8[], D_800A18E0[];
 extern f32 D_800A18FC, D_800A1900, D_800A1904, D_800A1908;
 extern f32 D_800A190C, D_800A1910, D_800A1914, D_800A1918;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150F1D10 */
 void func_150F1D10(u8 *arg0, u8 arg1, s32 arg2) {
     Vec3f position;
     f32 scale;
@@ -854,8 +852,8 @@ void func_150F1D10(u8 *arg0, u8 arg1, s32 arg2) {
             first.base.pitchRange = 0x2C;
             first.base.lifetime = 60;
             first.base.lifetimeRange = 20;
-            first.base.field30 = 1 * scale;
-            first.base.field34 = 0 * scale;
+            first.base.field30 = 1 * scale; // FAKE: no-op 1 * scale and 0 * scale keep the target's FP register order (natural form 35, variants.py best 43)
+            first.base.field34 = 0 * scale; // FAKE: no-op 0 * scale, as above
             first.field3C = 0.0f;
             first.field40 = 12;
             first.base.field38 = D_800A1904;
@@ -884,5 +882,3 @@ void func_150F1D10(u8 *arg0, u8 arg1, s32 arg2) {
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150F1D10 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_11D830/func_150F1D10.s")

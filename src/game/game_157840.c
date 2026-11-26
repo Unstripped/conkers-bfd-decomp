@@ -10,7 +10,6 @@
  * - func_1512A390
  * - func_1512AD54
  * - func_1512B1B8
- * - func_1512B730
  * - func_1512C20C
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -211,7 +210,6 @@ typedef struct Game1512B730Entry {
     u8 pad31[0x1B];
 } Game1512B730Entry;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1512B730 */
 s32 func_1512B730(u8 *arg0, f32 *arg1, s32 arg2) {
     Game1512B730Entry *table = (Game1512B730Entry *)&D_800DC0C0;
     s32 result;
@@ -267,12 +265,12 @@ s32 func_1512B730(u8 *arg0, f32 *arg1, s32 arg2) {
             *(s16 *)(arg0 + 0x3F0) = 0;
             *(s16 *)(arg0 + 0x5FE) = 0x3C;
             if (table[arg0[0x23D]].slots[0].state == 2) {
-                if (arg0[0x23C] != 0) {
+                if (arg0[0x23C] != 0) { // FAKE: identical arms keep the target's arg0[0x23C] test and duplicated blocks (merged form 82, variants.py best 87)
                     *arg1 = base - ((f32)table[arg0[0x23D]].slots[0].value + 1.0f);
                 } else {
                     *arg1 = base - ((f32)table[arg0[0x23D]].slots[0].value + 1.0f);
                 }
-            } else if (arg0[0x23C] != 0) {
+            } else if (arg0[0x23C] != 0) { // FAKE: identical arms, as above
                 *arg1 = ((f32)table[arg0[0x23D]].slots[1].value + 1.0f) - base;
             } else {
                 *arg1 = ((f32)table[arg0[0x23D]].slots[1].value + 1.0f) - base;
@@ -306,8 +304,6 @@ s32 func_1512B730(u8 *arg0, f32 *arg1, s32 arg2) {
     }
     return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1512B730 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_157840/func_1512B730.s")
 
 typedef struct Game1512BB10Probe {
     s32 type;
