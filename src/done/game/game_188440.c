@@ -43,8 +43,8 @@ void func_1515AF90(s16 arg0) {
         f32 lowerHeight;
 
         valid = 1;
-        base = (Vec3f *)&D_800DBFF0[arg0].unk2F8;
-        offset = D_800DBFF0[arg0].unk380 * D_800A6420;
+        base = (Vec3f *)&cameras[arg0].unk2F8;
+        offset = cameras[arg0].unk380 * D_800A6420;
         {
             u32 roll = func_150ADA20();
 
@@ -130,13 +130,13 @@ typedef struct {
 void *func_10022EC0(void *, const void *, u32);
 f32 func_150ADA68(void);
 void *func_151303BC(void *, u8, s32);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_1515B21C(void *arg0) {
     GameB21CEmitter *emitter;
 
     emitter = (GameB21CEmitter *)((u8 *)arg0 + 0x28);
-    emitter->count += emitter->rate * D_800BE9A4;
+    emitter->count += emitter->rate * frameDelta;
     if (emitter->count > 1.0f) {
         GameB21CParticle particle;
         GameB21CMotion motion;
@@ -298,7 +298,6 @@ void func_1515B674(s16 arg0) {
         }
     }
 }
-extern f32 D_800BE9A4;
 
 void func_1515AF90(s16 arg0);
 void func_1515B5F4(s16 arg0);
@@ -320,8 +319,8 @@ s32 func_1515B994(void *arg0) {
     f32 previous;
 
     previous = motion->velocity;
-    motion->x += previous * D_800BE9A4 + 0.5f * motion->acceleration * D_800BE9A4;
-    motion->velocity = motion->velocity + motion->acceleration * D_800BE9A4;
+    motion->x += previous * frameDelta + 0.5f * motion->acceleration * frameDelta;
+    motion->velocity = motion->velocity + motion->acceleration * frameDelta;
     motion->z = motion->base + motion->scale * (motion->velocity + previous) * 0.5f;
     return 1;
 }

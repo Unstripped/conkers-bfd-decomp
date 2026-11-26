@@ -46,9 +46,9 @@ typedef struct {
 } GameCDE80Zone;
 extern u32 D_800D3094;
 extern s32 D_800D3098;
-extern s32 D_800DBFF0;
-extern s32 D_80082FA0;
-extern u8 D_800CC2D0;
+extern s32 cameras;
+extern s32 maxPlayerIndex;
+extern u8 actors;
 extern u8 D_800C35EA;
 extern u8 D_800DDF5C[];
 s32 func_1000E46C(s32, s32, s32, s32);
@@ -81,7 +81,7 @@ void func_150A09D0(s32 arg0) {
                     ((GameCDE80Zone *)(D_800D3098 + offset))->state = 0;
                 }
                 if (D_800C35EA == 1 &&
-                    func_150A1DA0((GameCDE80Actor *)&D_800CC2D0,
+                    func_150A1DA0((GameCDE80Actor *)&actors,
                                    offset + D_800D3098, 0) == 0) {
                     func_150A23E4((void *)(offset + D_800D3098));
                 }
@@ -128,9 +128,9 @@ reload_count:
                 if (zone->mode == 12 && zone->disabled == 0) {
                     actorIndex = 0;
                     actorOffset = 0;
-                    if (D_80082FA0 >= 0) {
+                    if (maxPlayerIndex >= 0) {
                         do {
-                            actor = (u8 *)(actorOffset + D_800DBFF0);
+                            actor = (u8 *)(actorOffset + cameras);
                             *(f32 *)(actor + 0x93C) = ((GameCDE80Zone *)(D_800D3098 + offset))->x;
                             *(f32 *)(actor + 0x940) = ((GameCDE80Zone *)(D_800D3098 + offset))->y;
                             *(f32 *)(actor + 0x944) = ((GameCDE80Zone *)(D_800D3098 + offset))->z;
@@ -139,7 +139,7 @@ reload_count:
                             *(s8 *)(actor + 0x949) = ((GameCDE80Zone *)(D_800D3098 + offset))->value;
                             actorIndex++;
                             actorOffset += 0x9A0;
-                        } while (D_80082FA0 >= actorIndex);
+                        } while (maxPlayerIndex >= actorIndex);
                     }
                 }
                 goto reload_count;
@@ -168,7 +168,6 @@ void func_150A0D14(void *arg0) {
     *(f32 *)((u8 *)arg0 + 0x30) = func_150AD780(temp_fs0);
 }
 typedef struct { s32 active; u8 model, kind; } GameCDE80ActorHeader;
-extern u8 D_800CC2D0;
 extern u32 D_800D3094;
 extern s32 D_800D3098;
 s32 func_150AD9A0(s32, s32, s32);
@@ -188,7 +187,7 @@ void func_150A0D8C(void) {
         zone = (GameCDE80Zone *)(D_800D3098 + offset);
         if (zone->disabled == 0 && (zone->flags >> 2) == 6) {
             for (actorIndex = 0; actorIndex != 25; actorIndex++) {
-                actor = (GameCDE80Actor *)&D_800CC2D0 + actorIndex;
+                actor = (GameCDE80Actor *)&actors + actorIndex;
                 if (actor->active == 0) {
                     continue;
                 }
@@ -344,7 +343,7 @@ void func_1515F270(void *, void *);
 void func_151CE51C(void *, void *);
 extern GameA25D4Color D_800D9EB8[];
 extern u8 D_800D3090;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150A25D4 CURRENT (1950) */
 void func_150A25D4(GameA25D4Event *arg0, void *arg1, s32 arg2,
@@ -379,7 +378,7 @@ void func_150A25D4(GameA25D4Event *arg0, void *arg1, s32 arg2,
             D_800D3090 = 0x1E;
             func_10010344(0x66F, arg1, 0x5DC0, 0x190, 0x1F4);
         }
-        timer = (D_800D3090 + D_800BE9E4) & 0xFF;
+        timer = (D_800D3090 + frameTicks) & 0xFF;
         D_800D3090 = timer;
         if (timer < 0x1F) {
             return;
@@ -470,7 +469,6 @@ void func_150A2940(s32 arg0, s32 arg1, s32 arg2) {
 u64 func_10026800(u64, u64);
 extern u16 D_800D2340;
 extern u8 D_800D30F4[];
-extern u8 D_800CC2D0;
 
 s32 func_150A29C8(u32 arg0, s32 arg1) {
     u32 index;
@@ -486,7 +484,7 @@ s32 func_150A29C8(u32 arg0, s32 arg1) {
         }
         return 1;
     }
-    return func_150A1DA0((GameCDE80Actor *)((u8 *)&D_800CC2D0 + arg0 * 0x32C), index * 0x34 + D_800D3098, 1);
+    return func_150A1DA0((GameCDE80Actor *)((u8 *)&actors + arg0 * 0x32C), index * 0x34 + D_800D3098, 1);
 }
 u64 func_10026800(u64, u64);
 
@@ -511,7 +509,7 @@ u32 func_150A2AEC(u32 arg0, s32 arg1, s32 *arg2) {
         for (count = 0; count < arg1; count++) {
             index = arg2[count] & 0xFFF;
             if (index < D_800D3094 &&
-                func_150A1DA0((GameCDE80Actor *)((u8 *)&D_800CC2D0 + arg0 * 0x32C),
+                func_150A1DA0((GameCDE80Actor *)((u8 *)&actors + arg0 * 0x32C),
                                index * 0x34 + D_800D3098, 1) == 0) {
                 return index;
             }
@@ -556,13 +554,12 @@ typedef struct GameCDE80ActorSnapshot {
     u8 pad184[0x1AC];
 } GameCDE80ActorSnapshot;
 
-extern s32 D_800DBFF0;
 
 s32 func_150A2D84(s32 arg0, s32 arg1) {
     u8 *source;
     GameCDE80Actor actor;
 
-    source = (u8 *) (D_800DBFF0 + (arg0 * 0x9A0));
+    source = (u8 *) (cameras + (arg0 * 0x9A0));
     arg1 &= 0xFFF;
     if ((u32) D_800D3094 < (u32)arg1) {
         return 1;
@@ -592,7 +589,6 @@ s32 func_150A2E4C(s32 arg0, f32 arg1, f32 arg2, volatile f32 arg3) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_150A2E4C */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_CDE80/func_150A2E4C.s")
 s32 func_150A2E4C(s32, f32, f32, f32);
-extern u8 D_800CC2D0;
 
 s32 func_150A2EE4(s32 arg0, s32 arg1) {
     GameCDE80Actor *actor;
@@ -602,17 +598,16 @@ s32 func_150A2EE4(s32 arg0, s32 arg1) {
         return 1;
     }
     if ((((GameCDE80Zone *)D_800D3098)[arg1].flags & 3) == 3) {
-        actor = (GameCDE80Actor *)&D_800CC2D0 + arg0;
+        actor = (GameCDE80Actor *)&actors + arg0;
         return func_150A2E4C(arg1 * 0x34 + D_800D3098, actor->x, actor->y, actor->z);
     }
     return 0;
 }
-extern s32 D_800DBFF0;
 
 s32 func_150A2FA4(s32 arg0, s32 arg1) {
     u8 *actor;
 
-    actor = (u8 *)((arg0 * 0x9A0) + D_800DBFF0);
+    actor = (u8 *)((arg0 * 0x9A0) + cameras);
     arg1 &= 0xFFF;
     if (D_800D3094 < arg1) {
         return 1;

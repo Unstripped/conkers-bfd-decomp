@@ -24,7 +24,7 @@ typedef struct GameA9820Actor {
 } GameA9820Actor;
 
 extern s8 D_8008FD8C;
-extern GameA9820Actor D_800CC2D0[];
+extern GameA9820Actor actors[];
 
 void func_1507C3E0(GameA9820Actor *, s16 *, s16 *, s16 *);
 
@@ -33,7 +33,7 @@ void func_1507C370(void) {
     GameA9820Nested *nested;
     s32 index;
 
-    actor = D_800CC2D0;
+    actor = actors;
     index = 0;
     if (D_8008FD8C > 0) {
         do {

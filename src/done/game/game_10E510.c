@@ -85,10 +85,10 @@ typedef struct Game10E510Descriptor {
 f32 func_150ADA68(void);
 void func_15145CD0(Game10E510Object1060 *, f32 **, f32 **, s32);
 void *func_15130374(void *, u8, s32, u8, s32);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern f32 D_800A0FE4[][3];
 extern f32 D_800A0FFC[][3];
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_150E114C(u8 *arg0) {
     Game10E510Payload1060 *payload;
@@ -99,11 +99,11 @@ void func_150E114C(u8 *arg0) {
     f32 offset[3];
 
     payload = (Game10E510Payload1060 *)(arg0 + 0x28);
-    payload->zero += (204.0f + func_150ADA68() * 159.0f) * 0.001f * D_800BE9A4;
+    payload->zero += (204.0f + func_150ADA68() * 159.0f) * 0.001f * frameDelta;
     if (payload->zero > 1.0f) {
         i = 0;
         mask = 0;
-        for (; i <= D_80082FA0; i++) {
+        for (; i <= maxPlayerIndex; i++) {
             mask |= 1 << i;
         }
         if (!(((s16 *)payload->value)[1] & mask)) {

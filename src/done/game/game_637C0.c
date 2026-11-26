@@ -20,8 +20,8 @@ typedef struct {
 } Game637C0Target;
 
 void func_150440A0(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern Game637C0Actor D_800CC2D0[];
-extern Game637C0Target *D_800DBFF0;
+extern Game637C0Actor actors[];
+extern Game637C0Target *cameras;
 
 void func_15036310(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Game637C0Matrix *matrix;
@@ -32,15 +32,15 @@ void func_15036310(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Game637C0Actor *actor;
     f32 swap;
 
-    actor = &D_800CC2D0[arg1];
+    actor = &actors[arg1];
     if (actor->matrices != 0) {
         matrix = &actor->matrices[arg2];
         position[0] = matrix->values[12];
         position[1] = matrix->values[13];
         position[2] = matrix->values[14];
-        direction[0] = D_800DBFF0->position.x - position[0];
-        direction[1] = D_800DBFF0->position.y - position[1];
-        direction[2] = D_800DBFF0->position.z - position[2];
+        direction[0] = cameras->position.x - position[0];
+        direction[1] = cameras->position.y - position[1];
+        direction[2] = cameras->position.z - position[2];
         if (arg3 != 0) {
             swap = direction[0];
             direction[0] = direction[2];

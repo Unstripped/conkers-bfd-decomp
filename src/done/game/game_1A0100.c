@@ -65,11 +65,11 @@ typedef struct Game1A0100Actor {
     u8 pad320[0xC];
 } Game1A0100Actor;
 
-extern Game1A0100Actor D_800CC2D0[];
+extern Game1A0100Actor actors[];
 
 void func_15172D80(s32 arg0) {
     if (D_800DD2B0[arg0] != -1) {
-        if (D_800CC2D0[arg0].active == 0) {
+        if (actors[arg0].active == 0) {
             D_800DD2B0[arg0] = -1;
             func_1517EE40(0, 0, 0, 0x32, 0, arg0);
         }
@@ -79,7 +79,7 @@ void func_15172D80(s32 arg0) {
                 return;
             }
             func_15172CA8(arg0);
-            func_15172D28(&D_800CC2D0[arg0], D_800DD2C0[arg0]);
+            func_15172D28(&actors[arg0], D_800DD2C0[arg0]);
         }
     }
 }

@@ -45,11 +45,11 @@ typedef struct {
 } Game1A8060Entry;
 
 extern Game1A8060Entry **D_800DD460[];
-extern Game1A8060Actor D_800CC2D0[];
+extern Game1A8060Actor actors[];
 extern s32 D_800D19A0[];
 extern s32 *D_800C4020[];
-extern u8 D_800BE9C0;
-extern s32 D_800BE9E4;
+extern u8 drawBufferIndex;
+extern s32 frameTicks;
 extern u8 D_800BEAC0;
 void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
@@ -123,9 +123,9 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
     s16 (*b)[3];
     Vtx *vtxBase;
 
-    type = D_800CC2D0[arg2].unk4;
-    kind = func_150849A0(&D_800CC2D0[arg2]);
-    index = D_800CC2D0[arg2].unk1C8;
+    type = actors[arg2].unk4;
+    kind = func_150849A0(&actors[arg2]);
+    index = actors[arg2].unk1C8;
     config = NULL;
     for (i = 0; i < 2; i++) {
         if (kind == D_800A7230[i * 8]) {
@@ -137,14 +137,14 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
     if (config == NULL) {
         return -1;
     }
-    blend = D_800CC2D0[arg2].blend;
+    blend = actors[arg2].blend;
     if (index != 0) {
         index = 0;
         type = kind;
-        if (D_800CC2D0[arg2].unk28C[index][D_800BE9C0] == 0 || D_800D19A0[type] == 0) {
+        if (actors[arg2].unk28C[index][drawBufferIndex] == 0 || D_800D19A0[type] == 0) {
             if (arg0 == blend->cur) {
                 if (D_800BEAC0 == 0) {
-                    blend->blend += blend->rate * D_800BE9E4;
+                    blend->blend += blend->rate * frameTicks;
                 }
                 if (blend->blend > 1.0f) {
                     blend->blend = 1.0f;
@@ -167,7 +167,7 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
     if (D_800D19A0[type] == 0) {
         return -1;
     }
-    if (D_800CC2D0[arg2].unk28C[index][D_800BE9C0] == 0) {
+    if (actors[arg2].unk28C[index][drawBufferIndex] == 0) {
         return -1;
     }
     if (arg0 == blend->cur && blend->hold == 0) {
@@ -212,12 +212,12 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
         }
     }
     if (D_800BEAC0 == 0) {
-        blend->blend += blend->rate * D_800BE9E4;
+        blend->blend += blend->rate * frameTicks;
     }
     if (blend->blend > 1.0f) {
         blend->blend = 1.0f;
     }
-    vtxBase = (Vtx *)D_800CC2D0[arg2].unk28C[index][D_800BE9C0];
+    vtxBase = (Vtx *)actors[arg2].unk28C[index][drawBufferIndex];
     for (j = 0; j < D_800C4310[config->set]; j++) {
         if (D_800DD460[group][j][blend->cur].resource == 0) {
             D_800DD460[group][j][blend->cur].resource = func_1502B5C8(&size, 4, 0x13, group, j, blend->cur);

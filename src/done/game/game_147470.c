@@ -44,9 +44,9 @@ void func_1507C3E0(void *, s16 *, s16 *, s16 *);
 void func_1508EE0C(s32, s32);
 void func_151D69B4(void *, void *);
 extern s8 D_8008FD8C;
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
-extern Game147470Actor D_800CC2D0[];
+extern f32 frameDelta;
+extern s32 frameTicks;
+extern Game147470Actor actors[];
 extern u8 *D_800DBEF4;
 
 void func_15119FC0(Game147470Object *arg0) {
@@ -64,25 +64,25 @@ void func_15119FC0(Game147470Object *arg0) {
         arg0->x = func_15047D60(arg0->phase) * 15.0f;
         arg0->y = arg0->phase * 19.098593f;
         arg0->z = func_15047C00(arg0->phase) * 15.0f;
-        arg0->phase += 0.08726647f * D_800BE9A4;
+        arg0->phase += 0.08726647f * frameDelta;
         if (18.849556f <= arg0->phase) {
             arg0->phase -= 18.849556f;
         }
         arg0->position[1] = (s32)(func_15047C00(arg0->phase + arg0->phase) * 10.0f) + arg0->baseHeight + 10;
         if (arg0->timer == 0) {
             for (i = 0; i < D_8008FD8C; i++) {
-                if (D_800CC2D0[i].active == 0 || D_800CC2D0[i].index == 0xFF || arg0->flags < 0) {
+                if (actors[i].active == 0 || actors[i].index == 0xFF || arg0->flags < 0) {
                     continue;
                 }
-                distance = ((f32)arg0->position[0] - D_800CC2D0[i].x) * ((f32)arg0->position[0] - D_800CC2D0[i].x) +
-                           ((f32)arg0->position[2] - D_800CC2D0[i].z) * ((f32)arg0->position[2] - D_800CC2D0[i].z);
+                distance = ((f32)arg0->position[0] - actors[i].x) * ((f32)arg0->position[0] - actors[i].x) +
+                           ((f32)arg0->position[2] - actors[i].z) * ((f32)arg0->position[2] - actors[i].z);
                 if (distance < 6400.0f) {
-                    func_1507C3E0(&D_800CC2D0[i], &height, &width, &depth);
+                    func_1507C3E0(&actors[i], &height, &width, &depth);
                     arg0->state = 0x31;
-                    actorY = D_800CC2D0[i].y;
+                    actorY = actors[i].y;
                     if (actorY < (f32)arg0->position[1] + 80.0f && (f32)arg0->position[1] - 80.0f < actorY + (f32)height &&
-                        D_800CC2D0[i].enabled > 0) {
-                        if (func_15060BA4(&D_800CC2D0[i], 1) != 0) {
+                        actors[i].enabled > 0) {
+                        if (func_15060BA4(&actors[i], 1) != 0) {
                             if (arg0->flags != 0) {
                                 arg0->timer = ((arg0->flags >> 16) & 0xFFFF) * 60;
                                 arg0->flags70 |= 4;
@@ -91,8 +91,8 @@ void func_15119FC0(Game147470Object *arg0) {
                                 func_1508EE0C(2, ((s32)((u8 *)arg0 - D_800DBEF4) / 160) & 0xFFFF);
                             }
                             arg0->state = 0x20;
-                            func_10010344(0x1CF, &D_800CC2D0[i], 0x7D00, 0xC8, 0x9C4);
-                            func_151D69B4(arg0, &D_800CC2D0[i]);
+                            func_10010344(0x1CF, &actors[i], 0x7D00, 0xC8, 0x9C4);
+                            func_151D69B4(arg0, &actors[i]);
                         } else {
                             distance *= 0.0001171875f;
                             arg0->state = 0x31;
@@ -111,7 +111,7 @@ void func_15119FC0(Game147470Object *arg0) {
         }
     }
     if (arg0->timer > 0) {
-        arg0->timer -= D_800BE9E4;
+        arg0->timer -= frameTicks;
         if (arg0->timer <= 0) {
             arg0->timer = 0;
             arg0->alpha = 0xFF;

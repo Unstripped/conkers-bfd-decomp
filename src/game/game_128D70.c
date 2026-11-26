@@ -132,8 +132,8 @@ void func_150FC438(Game128D70Actor *arg0, Game128D70Actor *arg1, u8 arg2, u8 arg
 f32 func_150ADA68(void);
 void func_150FB8C0(void *, s32, f32, s32, s32, s32);
 void *func_151D8868(s8 *, s32, u8, s32);
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 extern u8 D_800C35EA;
 
 void func_150FC614(u8 *arg0) {
@@ -153,7 +153,7 @@ void func_150FC614(u8 *arg0) {
         *(s16 *)(arg0 + 0xE) = -1;
         return;
     }
-    owner->value -= D_800BE9A4;
+    owner->value -= frameDelta;
     if (owner->value < 0.0f) {
         do {
             func_150FB8C0(actor, owner->fieldC, -owner->value, owner->mode,
@@ -169,7 +169,7 @@ void func_150FC614(u8 *arg0) {
         } while (owner->value < 0.0f);
     }
     if (owner->player != -1) {
-        owner->field14 -= D_800BE9E4;
+        owner->field14 -= frameTicks;
         if (owner->field14 < 0) {
             event[0] = 1;
             func_150ADA20();

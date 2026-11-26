@@ -37,7 +37,7 @@ typedef struct Game1CBE20Effect {
     u8 field_28;
 } Game1CBE20Effect;
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_1519EA04(Game1CBE20Effect *arg0) {
     Game1CBE20Owner *owner;
@@ -45,7 +45,7 @@ void func_1519EA04(Game1CBE20Effect *arg0) {
 
     if (arg0->flags & 1) {
         expired = 0;
-        arg0->timer = (s16)(arg0->timer - D_800BE9E4);
+        arg0->timer = (s16)(arg0->timer - frameTicks);
         if (arg0->timer < 0) {
             expired = 1;
         }

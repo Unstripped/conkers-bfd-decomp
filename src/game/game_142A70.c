@@ -118,7 +118,7 @@ void func_15115EDC(void *arg0, void *arg1) {
         *(f32 *)((u8 *)arg0 + 0x80) = temp_fv1 + temp_fa1;
     }
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15115F68 CURRENT (1730) */
 void func_15115F68(void *arg0) {
@@ -142,7 +142,7 @@ void func_15115F68(void *arg0) {
     if ((s8)packed != 0) {
         *(f32 *)arg0 += *(f32 *)((u8 *)arg0 + 0x7C) / (f32)divisor + (f32)increment;
     } else {
-        *(f32 *)arg0 += (f32)(increment * D_800BE9E4);
+        *(f32 *)arg0 += (f32)(increment * frameTicks);
     }
     temp_fv0 = *(f32 *)arg0;
     var_fv1 = (f32)upper;
@@ -159,7 +159,7 @@ void func_15115F68(void *arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15115F68 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_142A70/func_15115F68.s")
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15116058 CURRENT (1165) */
 void func_15116058(void *arg0) {
@@ -178,10 +178,10 @@ void func_15116058(void *arg0) {
         offset = 0;
         do {
             index++;
-            *(s16 *)(*(u8 **)(base + D_800BE9C0 * 4 + 0x20) + offset + 8) =
-                *(s16 *)(*(u8 **)(base + (D_800BE9C0 == 0) * 4 + 0x20) + offset + 8) + delta;
-            *(s16 *)(*(u8 **)(base + D_800BE9C0 * 4 + 0x20) + offset + 0xA) =
-                *(s16 *)(*(u8 **)(base + (D_800BE9C0 == 0) * 4 + 0x20) + offset + 0xA) + low;
+            *(s16 *)(*(u8 **)(base + drawBufferIndex * 4 + 0x20) + offset + 8) =
+                *(s16 *)(*(u8 **)(base + (drawBufferIndex == 0) * 4 + 0x20) + offset + 8) + delta;
+            *(s16 *)(*(u8 **)(base + drawBufferIndex * 4 + 0x20) + offset + 0xA) =
+                *(s16 *)(*(u8 **)(base + (drawBufferIndex == 0) * 4 + 0x20) + offset + 0xA) + low;
             offset += 0x10;
         } while (index < *(u16 *)(base + 0x16));
     }

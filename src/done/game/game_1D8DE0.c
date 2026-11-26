@@ -41,7 +41,7 @@ void func_1504715C(void *, void *);
 f32 func_150ADA68(void);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32,
                    f32, f32, s32, void *, s32, s32, s32, s32);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_151AB9C8(u8 *arg0) {
     Game1D8DE0Packet *state;
@@ -60,7 +60,7 @@ void func_151AB9C8(u8 *arg0) {
         invalid = 1;
     }
     if (!invalid) {
-        state->field_C += (state->field_10 + func_150ADA68() * state->field_14) * D_800BE9A4;
+        state->field_C += (state->field_10 + func_150ADA68() * state->field_14) * frameDelta;
         if (state->field_C > 1.0f) {
             func_1504715C(surface, state->field_0);
             do {

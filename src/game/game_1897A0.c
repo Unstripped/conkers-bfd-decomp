@@ -29,7 +29,7 @@ void *func_1515C2F0(void *arg0, void *arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg
     func_10022EC0(*(void **)((u8 *)temp_v0 + 0x98), (void *)arg2, 0x3C);
     return sp3C;
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 typedef s32 (*Game1897A0UpdateCallback)(void *);
 extern Game1897A0UpdateCallback D_8008B080[];
 
@@ -62,11 +62,11 @@ s32 func_1515C388(void *arg0) {
                 point = (f32 *)(points + (index * 0x10));
                 old_velocity = point[3];
                 index += 1;
-                point[0] += *(f32 *)(settings + 4) * D_800BE9A4;
-                point[1] += old_velocity * D_800BE9A4 +
-                            (*(f32 *)(settings + 0x10) * D_800BE9A4 * D_800BE9A4 * 0.5f);
-                point[2] += *(f32 *)(settings + 0xC) * D_800BE9A4;
-                point[3] = *(f32 *)(settings + 0x10) * D_800BE9A4 + old_velocity;
+                point[0] += *(f32 *)(settings + 4) * frameDelta;
+                point[1] += old_velocity * frameDelta +
+                            (*(f32 *)(settings + 0x10) * frameDelta * frameDelta * 0.5f);
+                point[2] += *(f32 *)(settings + 0xC) * frameDelta;
+                point[3] = *(f32 *)(settings + 0x10) * frameDelta + old_velocity;
                 if (index == *(u8 *)(actor + 0x25)) {
                     index = 0;
                 }
@@ -93,7 +93,7 @@ s32 func_1515C388(void *arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1515C388 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1897A0/func_1515C388.s")
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 typedef s32 (*Game1897A0ActionCallback)(void *, void *);
 extern Game1897A0ActionCallback D_8008B084[];
 
@@ -142,7 +142,7 @@ s32 func_1515C534(void *arg0) {
             }
         }
         if ((settings->flags & 8) && actor->time < settings->end && settings->paused == 0) {
-            count = D_800BE9E4;
+            count = frameTicks;
             if (count != 0) {
                 do {
                     settings->value *= settings->attenuation;

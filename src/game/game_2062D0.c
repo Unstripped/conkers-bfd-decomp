@@ -69,7 +69,7 @@ s32 func_151D8EFC(void) {
     return var_v1 & 0xFF;
 }
 extern f32 D_800AB4B0;
-extern s32  D_800BE9E4;
+extern s32  frameTicks;
 u8 func_151D8F30(void) {
     Func151D8F30Bytes sp20;
     u32 index;
@@ -292,8 +292,8 @@ s32 func_151D9450(void *arg0, void *arg1) {
     if (((Local *) arg1)->unkC1 & 1) {
         return 1;
     }
-    m->unk4 += m->unk6 * D_800BE9E4;
-    m->unk5 += m->unk7 * D_800BE9E4;
+    m->unk4 += m->unk6 * frameTicks;
+    m->unk5 += m->unk7 * frameTicks;
     ((Local *) arg1)->unk38 = func_151423D8((u8) (m->unk4 - 0x40)) * m->unk8 + m->unk0;
     ((Local *) arg1)->unk3C = func_151423D8((u8) (m->unk5 - 0x40)) * m->unkC + m->unk0;
     return 1;
@@ -605,7 +605,7 @@ void func_151D9EB0(u8 *arg0) {
     u8 *temp_v1;
 
     *(s16 *)(arg0 + 0x28) =
-        (s16)(*(s16 *)(arg0 + 0x28) - D_800BE9E4);
+        (s16)(*(s16 *)(arg0 + 0x28) - frameTicks);
     if (*(s16 *)(arg0 + 0x28) < 0) {
         temp_v1 = arg0 + 0x28;
         func_151D9014((f32 *)(temp_v1 + 8), &D_800A5480,
@@ -741,7 +741,7 @@ void *func_151DA08C(u8 arg0, f32 arg1, f32 arg2, u8 arg3, s16 arg4, s32 arg5, f3
 }
 void *func_151DB5D0(s32, f32 *, f32 *, f32, f32, f32, f32,
                     s32, s32, s32, s32, s32, s32, s32);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 
 typedef struct Game1DA368Owner {
@@ -759,8 +759,8 @@ s32 func_151DA368(Game1DA368Owner *arg0) {
     Game1DA368Motion *motion;
 
     motion = &arg0->motion;
-    motion->angle0 += motion->speed0 * D_800BE9E4;
-    motion->angle1 += motion->speed1 * D_800BE9E4;
+    motion->angle0 += motion->speed0 * frameTicks;
+    motion->angle1 += motion->speed1 * frameTicks;
     arg0->sizeX = func_151423D8(motion->angle0 - 0x40) * motion->amplitude0 + motion->center;
     arg0->sizeY = func_151423D8(motion->angle1 - 0x40) * motion->amplitude1 + motion->center;
     {
@@ -772,7 +772,7 @@ s32 func_151DA368(Game1DA368Owner *arg0) {
         f32 radius;
         f32 speed;
 
-        motion->phase += (0.15f + func_150ADA68() * 0.1f) * D_800BE9A4;
+        motion->phase += (0.15f + func_150ADA68() * 0.1f) * frameDelta;
         average = (arg0->sizeX + arg0->sizeY) * 0.5f;
         if (motion->phase > 1.0f) {
             do {
@@ -810,7 +810,7 @@ s32 func_151DA6A8(u8 *arg0) {
 
     if (*(s32 *)((u8 *)arg0 + 0x58) & 1) {
         temp_v0 = (void *)(arg0 + 0x128);
-        var_v1 = D_800BE9E4;
+        var_v1 = frameTicks;
         while (var_v1--) {
             *(f32 *)((u8 *)temp_v0 + 0x10) *= *(f32 *)((u8 *)temp_v0 + 0x14);
         }
@@ -1125,7 +1125,7 @@ s32 func_151DADA0(void *arg0) {
     Mid *m = &a->unk110;
     f32 s;
 
-    s = func_151423D8((u8)((m->unk0 += m->unk1 * D_800BE9E4) - 0x40));
+    s = func_151423D8((u8)((m->unk0 += m->unk1 * frameTicks) - 0x40));
     a->unk4C = m->unk4 * s + 1.0f;
     a->unk50 = D_800AB4B0 - m->unk8 * s;
     return 1;
@@ -1414,9 +1414,9 @@ s32 func_151DB97C(Game2062D0Owner *arg0, s32 arg1) {
         func_15131918(arg0->unk58, m->unk4);
     }
     if (m->flags & 1) {
-        m->angle[0] += m->speed[0] * D_800BE9E4;
-        m->angle[1] += m->speed[1] * D_800BE9E4;
-        m->angle[2] += m->speed[2] * D_800BE9E4;
+        m->angle[0] += m->speed[0] * frameTicks;
+        m->angle[1] += m->speed[1] * frameTicks;
+        m->angle[2] += m->speed[2] * frameTicks;
         sp20 = func_151423D8(m->angle[0] - 0x40);
         sp24 = func_151423D8(m->angle[1] - 0x40);
         temp_fv0 = func_151423D8(m->angle[2] - 0x40);

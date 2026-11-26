@@ -271,26 +271,25 @@ void func_150AEB9C(void *arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150AEB9C */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_DBA60/func_150AEB9C.s")
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150AECCC(void *arg0) {
-    *(s16 *)((u8 *)arg0 + 0x96) = (s16) ((*(s16 *)((u8 *)arg0 + 0x94) * D_800BE9E4) + *(s16 *)((u8 *)arg0 + 0x96));
+    *(s16 *)((u8 *)arg0 + 0x96) = (s16) ((*(s16 *)((u8 *)arg0 + 0x94) * frameTicks) + *(s16 *)((u8 *)arg0 + 0x96));
     if (*(s16 *)((u8 *)arg0 + 0x96) >= 0x1401) {
         *(s16 *)((u8 *)arg0 + 0x96) = 0x1400;
     }
     *(s16 *)((u8 *)arg0 + 0x9E) = (s16) (*(s16 *)((u8 *)arg0 + 0x9E) - (*(s16 *)((u8 *)arg0 + 0x96) >> 8));
-    *(s16 *)((u8 *)arg0 + 0xA4) = (s16) (*(s16 *)((u8 *)arg0 + 0xA4) + D_800BE9E4);
+    *(s16 *)((u8 *)arg0 + 0xA4) = (s16) (*(s16 *)((u8 *)arg0 + 0xA4) + frameTicks);
     if (*(s16 *)((u8 *)arg0 + 0xA4) >= 0x1A) {
         *(s16 *)((u8 *)arg0 + 0xA4) = 0x19;
     }
 }
-extern s32 D_800BE9E4;
 
 void func_150AED4C(void *arg0) {
     s32 value;
     s32 limit;
 
-    *(s16 *)((u8 *)arg0 + 0x34) += *(s32 *)((u8 *)arg0 + 0x14) * (u32)D_800BE9E4;
+    *(s16 *)((u8 *)arg0 + 0x34) += *(s32 *)((u8 *)arg0 + 0x14) * (u32)frameTicks;
     value = *(s16 *)((u8 *)arg0 + 0x34);
     limit = *(s16 *)((u8 *)arg0 + 0x2A);
     if (limit < value) {

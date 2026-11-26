@@ -81,14 +81,14 @@ void *func_1516037C(GameLightDescriptor *arg0, s32 arg1, s32 arg2, u8 arg3, s32 
 typedef s32 (*LightCallback)(void *);
 
 extern LightCallback D_8008B0F0[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_151603FC(void *arg0) {
     u8 *ptr = arg0;
     u8 ret = 0;
 
     if ((ptr[0xE] & 1) != 0) {
-        *(s16 *)(ptr + 0x10) -= D_800BE9E4;
+        *(s16 *)(ptr + 0x10) -= frameTicks;
         if (*(s16 *)(ptr + 0x10) < 0) {
             ret = 1;
         }
@@ -198,7 +198,7 @@ s32 func_151606A8(void *arg0) {
     return 1;
 }
 void func_15160954(f32 *, f32 *, f32 *, f32 *, void *);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern f32 D_800A6AD4;
 
 s32 func_151607A4(void *arg0) {
@@ -209,7 +209,7 @@ s32 func_151607A4(void *arg0) {
     if (*(s16 *)(actor + 0x28) != 0) {
         limit = motion[3];
         if (limit < 0.0f) {
-            motion[1] += motion[2] * D_800BE9A4;
+            motion[1] += motion[2] * frameDelta;
             if (motion[0] < motion[1]) {
                 motion[1] = motion[0];
                 *(s16 *)((u8 *)motion + 0x10) -= 1;
@@ -218,7 +218,7 @@ s32 func_151607A4(void *arg0) {
                 }
             }
         } else {
-            motion[3] = limit - D_800BE9A4;
+            motion[3] = limit - frameDelta;
         }
     } else if (func_150ADA68() < D_800A6AD4) {
         *(s16 *)((u8 *)motion + 0x10) = (func_150ADA20() % 5U) + 1;
@@ -817,7 +817,7 @@ void func_151621B8(void *arg0) {
     s = func_15047D60(v1->unk18);
     func_1515D4D4((u8)(v1->unk0 + (s * v1->unkC)), (u8)(v1->unk4 + (s * v1->unk10)),
                   (u8)(v1->unk8 + (s * v1->unk14)), 0);
-    v1->unk18 += v1->unk1C * D_800BE9A4;
+    v1->unk18 += v1->unk1C * frameDelta;
     v1->unk18 = func_15144B68(v1->unk18);
 }
 extern s32 D_800A670C[];
@@ -861,7 +861,7 @@ s32 func_15162510(struct237 *arg0) {
     arg0->unk14->unk5 = v1->unk0 + (s * v1->unkC);
     arg0->unk14->unk6 = v1->unk4 + (s * v1->unk10);
     arg0->unk14->unk7 = v1->unk8 + (s * v1->unk14);
-    v1->unk18 += v1->unk1C * D_800BE9A4;
+    v1->unk18 += v1->unk1C * frameDelta;
     v1->unk18 = func_15144B68(v1->unk18);
     return 1;
 }
@@ -1031,7 +1031,7 @@ s32 func_15162B28(u8 *arg0) {
             D_8008B364[index](arg0);
         }
     }
-    state->values[3] += D_800BE9A4;
+    state->values[3] += frameDelta;
     while (state->values[7] < state->values[3]) {
         state->values[3] -= state->values[7];
     }
@@ -1136,11 +1136,11 @@ s32 func_151630F4(void *arg0) {
         return 1;
     }
     *(s8 *)(light + 0x2F) = (u32)state->field_0;
-    for (ticks = D_800BE9E4; ticks != 0; ticks--) {
+    for (ticks = frameTicks; ticks != 0; ticks--) {
         state->field_0 -= state->field_0 * state->field_4;
     }
     if (state->field_14 > 0) {
-        state->field_20 -= D_800BE9A4;
+        state->field_20 -= frameDelta;
         if (state->field_20 < 0.0f) {
             state->field_0 = func_150ADA68() * state->field_30 + state->field_2C;
             state->field_20 = func_150ADA68() * state->field_28 + state->field_24;
@@ -1150,7 +1150,7 @@ s32 func_151630F4(void *arg0) {
             state->field_14--;
         }
     } else {
-        state->field_8 -= D_800BE9A4;
+        state->field_8 -= frameDelta;
         if (state->field_8 < 0.0f) {
             state->field_14 = func_150ADA20() % (u32)(state->field_1C + 1) + state->field_18;
             state->field_20 = 0.0f;
@@ -1251,7 +1251,6 @@ void *func_15163604(s32 arg0, u8 arg1, u8 arg2, s16 arg3, u8 arg4,
 }
 f32 func_15047D60(f32);
 f32 func_15144B68(f32);
-extern f32 D_800BE9A4;
 extern f32 D_800A6B04;
 
 s32 func_15163704(void *arg0) {
@@ -1261,7 +1260,7 @@ s32 func_15163704(void *arg0) {
 
     value = func_15047D60(state[2]);
     (*(u8 **)((u8 *)arg0 + 0x14))[0x2F] = (u32)(state[1] * value + state[0]);
-    state[2] += state[3] * D_800BE9A4;
+    state[2] += state[3] * frameDelta;
     angle = func_15144B68(state[2]);
     state[2] = angle;
     if (D_800A6B04 < angle) {
@@ -1410,7 +1409,6 @@ typedef struct LightMotionOwner {
 
 f32 func_15047D60(f32);
 f32 func_15144B68(f32);
-extern f32 D_800BE9A4;
 
 void func_15163CF8(s32 arg0, s32 arg1) {
     LightMotionState *state;
@@ -1422,7 +1420,7 @@ void func_15163CF8(s32 arg0, s32 arg1) {
     factor = func_15047D60(state->value);
     owner->data[0x2F] =
         (s8)(u32)(state->base + (state->scale * factor));
-    state->value += state->velocity * D_800BE9A4;
+    state->value += state->velocity * frameDelta;
     state->value = func_15144B68(state->value);
 }
 typedef struct Light63DECState {
@@ -1440,7 +1438,7 @@ void func_15163DEC(s32 arg0, s32 arg1) {
     Light63DECState *state = (Light63DECState *)arg1;
     f32 current;
 
-    state->timer -= D_800BE9A4;
+    state->timer -= frameDelta;
     if (state->timer < 0.0f) {
         state->timer = func_150ADA68() * state->duration;
         if (func_150ADA20() & 3) {

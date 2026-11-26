@@ -16,7 +16,7 @@
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
 extern s16 D_800D99F0[];
-extern void *D_800DBFF0;
+extern void *cameras;
 
 void func_150E41C0(void) {
     s32 x;
@@ -29,15 +29,15 @@ void func_150E41C0(void) {
     f32 cosine;
     f32 angle;
 
-    x = (s32)*(f32 *)((u8 *)D_800DBFF0 + 0x2F8);
-    y = (s32)*(f32 *)((u8 *)D_800DBFF0 + 0x2FC);
-    z = (s32)*(f32 *)((u8 *)D_800DBFF0 + 0x300);
-    angle = *(f32 *)((u8 *)D_800DBFF0 + 0x398);
+    x = (s32)*(f32 *)((u8 *)cameras + 0x2F8);
+    y = (s32)*(f32 *)((u8 *)cameras + 0x2FC);
+    z = (s32)*(f32 *)((u8 *)cameras + 0x300);
+    angle = *(f32 *)((u8 *)cameras + 0x398);
     trig = func_15047D60(angle);
     cosine = func_15047C00(angle);
     horizontal = 500.0f * trig;
     depth = -500.0f * cosine;
-    angle = *(f32 *)((u8 *)D_800DBFF0 + 0x3A0);
+    angle = *(f32 *)((u8 *)cameras + 0x3A0);
     trig = func_15047D60(angle);
     cosine = func_15047C00(angle);
     x = (s32)((f32)x + (zero + (depth * trig)));
@@ -214,7 +214,7 @@ void func_1510F800(s32);
 s32 func_151EF610(void);
 void func_1511490C(void *, void *);
 extern f32 D_800A1128;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u8 D_800D3300[];
 extern s32 D_800DBEF0, D_800DBEF4;
 
@@ -295,9 +295,9 @@ void func_150E4928(GameE4928State *arg0) {
                 vertex = vertices;
                 output = transformed;
                 scan = (u32)(transformed + 3);
-                vertices[0] = (GameE4928Vertex *)(selected[0] + (u32)arg0->buffers[D_800BE9C0]);
-                vertices[1] = (GameE4928Vertex *)(selected[1] + (u32)arg0->buffers[D_800BE9C0]);
-                vertices[2] = (GameE4928Vertex *)(selected[2] + (u32)arg0->buffers[D_800BE9C0]);
+                vertices[0] = (GameE4928Vertex *)(selected[0] + (u32)arg0->buffers[drawBufferIndex]);
+                vertices[1] = (GameE4928Vertex *)(selected[1] + (u32)arg0->buffers[drawBufferIndex]);
+                vertices[2] = (GameE4928Vertex *)(selected[2] + (u32)arg0->buffers[drawBufferIndex]);
                 do {
                     func_150A7960(matrix, (f32)(*vertex)->x, (f32)(*vertex)->y,
                                   (f32)(*vertex)->z, &outX, &outY, &outZ);
@@ -317,7 +317,7 @@ void func_150E4928(GameE4928State *arg0) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_150E4928 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_111670/func_150E4928.s")
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 typedef struct {
     u8 pad0[0x90];
@@ -337,8 +337,8 @@ void func_150E4CBC(Game111670Fader *a) {
         a->fA4 = (f32)(a->f90 * 90 / 9 * a->f96) * 0.00390625f;
     } else {
         a->fA4 = ((90 - (a->f90 * 90 - 810) / 600) * a->f96) * 0.00390625f;
-        if (a->fB4 > D_800BE9E4 * 17) {
-            a->fB4 -= D_800BE9E4 * 17;
+        if (a->fB4 > frameTicks * 17) {
+            a->fB4 -= frameTicks * 17;
         } else {
             a->f98 = -1;
         }
@@ -347,7 +347,7 @@ void func_150E4CBC(Game111670Fader *a) {
     if (a->f90 > 0x260) {
         a->f98 = -1;
     }
-    a->f90 += D_800BE9E4;
+    a->f90 += frameTicks;
 }
 typedef struct GameE4E04Triangle {
     f32 values[3][3];

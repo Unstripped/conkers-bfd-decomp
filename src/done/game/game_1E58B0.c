@@ -92,7 +92,7 @@ void *func_151B8400(void *arg0) {
     }
     return result;
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_151B85AC(void *arg0) {
     typedef struct {
@@ -105,9 +105,9 @@ s32 func_151B85AC(void *arg0) {
     temp_v0 = *(void **)((u8 *)arg0 + 0x110);
     if (temp_v0 != 0) {
         *(Vec3 *)((u8 *)arg0 + 0x34) = *(Vec3 *)((u8 *)temp_v0 + 0x38);
-        *(f32 *)((u8 *)arg0 + 0x40) += *(f32 *)((u8 *)arg0 + 0x4C) * D_800BE9A4;
-        *(f32 *)((u8 *)arg0 + 0x44) += *(f32 *)((u8 *)arg0 + 0x50) * D_800BE9A4;
-        *(f32 *)((u8 *)arg0 + 0x48) += *(f32 *)((u8 *)arg0 + 0x54) * D_800BE9A4;
+        *(f32 *)((u8 *)arg0 + 0x40) += *(f32 *)((u8 *)arg0 + 0x4C) * frameDelta;
+        *(f32 *)((u8 *)arg0 + 0x44) += *(f32 *)((u8 *)arg0 + 0x50) * frameDelta;
+        *(f32 *)((u8 *)arg0 + 0x48) += *(f32 *)((u8 *)arg0 + 0x54) * frameDelta;
     } else {
         *(s32 *)((u8 *)arg0 + 0x58) = (s32) (*(s32 *)((u8 *)arg0 + 0x58) | 1);
     }
@@ -149,7 +149,7 @@ void func_15143794(s16, s16, f32, void *);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32,
                     s32, s32, s32, s32, s32, s32, s32, s32);
 f32 func_150ADA68(void);
-extern f32 D_800BE9A8;
+extern f32 frameDeltaInverse;
 
 void func_151B86F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
                    f32 arg5, void *arg6) {
@@ -174,9 +174,9 @@ void func_151B86F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     zero[0] = 0.0f;
     zero[1] = 0.0f;
     zero[2] = 0.0f;
-    velocity[0] += -arg3 * D_800BE9A8 * velocityScale;
-    velocity[1] += -arg4 * D_800BE9A8 * velocityScale;
-    velocity[2] += -arg5 * D_800BE9A8 * velocityScale;
+    velocity[0] += -arg3 * frameDeltaInverse * velocityScale;
+    velocity[1] += -arg4 * frameDeltaInverse * velocityScale;
+    velocity[2] += -arg5 * frameDeltaInverse * velocityScale;
     randomScale0 = func_150ADA68();
     randomScale1 = func_150ADA68();
     random0 = func_150ADA20();

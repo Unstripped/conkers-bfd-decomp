@@ -37,7 +37,7 @@ extern f32 D_800AA82C;
 
 extern s8 D_8008FD90;
 extern s8 D_800E0BCE[];
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 void *func_1513B5E0(s8 *, u8, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 
@@ -90,7 +90,7 @@ void *func_151B9F00(void *arg0, u8 arg1, s32 arg2) {
     request.value1AD = 0x1AD;
     request.variant = 0xFF;
     {
-        s32 actor_index = ((u8 *)arg0 - D_800CC2D0) / 0x32C;
+        s32 actor_index = ((u8 *)arg0 - actors) / 0x32C;
 
         if (actor_index < 2 && D_800E0BCE[actor_index] != 0) {
             if (D_8008FD90 == 2) {
@@ -125,7 +125,7 @@ void func_150A7790(void *, s32);
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151EFEB8(void *, s32);
 extern f32 D_800AA7B8;
-extern u8 D_800BE616, D_800BE9C0, D_800C3E90;
+extern u8 D_800BE616, drawBufferIndex, D_800C3E90;
 extern void *D_800CC5E8, *D_800CC5EC;
 extern u8 D_800D9D10[];
 
@@ -192,7 +192,7 @@ block_18:
     matrix[7] = 0.0f;
     matrix[11] = 0.0f;
     matrix[15] = 1.0f;
-    func_150A7790(&matrix, (s32) ((u8 *) ((u8 *) arg0 + (D_800BE9C0 << 6)) + 0x78));
+    func_150A7790(&matrix, (s32) ((u8 *) ((u8 *) arg0 + (drawBufferIndex << 6)) + 0x78));
     func_10022EC0(&camera, (arg1 << 6) + ((u8 *) D_800D9D10), 0x40U);
     camera[3] = 0.0f;
     camera[7] = 0.0f;
@@ -207,7 +207,7 @@ block_18:
     spAC = temp_fv0;
     spB0 = temp_fv1;
     do {
-        temp_s0_2 = (s16 *) (*(s32 *)((u8 *)(((u8 *) ((u8 *) arg0 + (D_800BE9C0 * 0x10)) + (arg1 * 4))) + 0x58) + (var_s1 * 0x10));
+        temp_s0_2 = (s16 *) (*(s32 *)((u8 *)(((u8 *) ((u8 *) arg0 + (drawBufferIndex * 0x10)) + (arg1 * 4))) + 0x58) + (var_s1 * 0x10));
         func_150A7960(&matrix, (f32) *(s16 *)((u8 *)(temp_s0_2) + 0), (f32) *(s16 *)((u8 *)(temp_s0_2) + 2), (f32) *(s16 *)((u8 *)(temp_s0_2) + 4), &sp84, &sp88, &sp8C);
         func_150A7960(&camera, sp84, sp88, sp8C, &sp78, &sp7C, &sp80);
         var_s1 += 1;
@@ -461,7 +461,7 @@ void func_151BBFBC(s32, s32, u8, s32);
 void func_151C0644(void *, u8, s32);
 s32 func_15046C80(f32 *, u16, f32, void *);
 void func_1504715C(void *, void *);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern Vec3f D_8008FBA0;
 extern Vec3f D_8008FBAC;
 extern s8 D_8008FD8C;
@@ -499,7 +499,7 @@ void func_151BBA9C(s32 arg0, f32 *arg1, f32 *arg2, u8 arg3, s32 arg4) {
         effect.field04 = -0x40;
         effect.field06 = 0x47;
         effect.field08 = 6;
-        effect.field0C = 4 >> ((D_80082FA0 >= 2) ? 1 : 0);
+        effect.field0C = 4 >> ((maxPlayerIndex >= 2) ? 1 : 0);
         effect.position = *(Vec3i *)&center;
         effect.field34 = 7;
         effect.field1C = 23.0f;
@@ -508,7 +508,7 @@ void func_151BBA9C(s32 arg0, f32 *arg1, f32 *arg2, u8 arg3, s32 arg4) {
         effect.field28 = 53.0f;
         effect.field2C = 203.0f;
         effect.field30 = 414.0f;
-        effect.field38 = 3 >> ((D_80082FA0 >= 2 || D_8008FD8C >= 8) ? 1 : 0);
+        effect.field38 = 3 >> ((maxPlayerIndex >= 2 || D_8008FD8C >= 8) ? 1 : 0);
         effect.field4C = 0x19;
         effect.field4E = 0xF;
         effect.field50 = 0x64;
@@ -519,7 +519,7 @@ void func_151BBA9C(s32 arg0, f32 *arg1, f32 *arg2, u8 arg3, s32 arg4) {
         effect.field40 = D_800AA80C;
         effect.field44 = D_800AA810;
         effect.field48 = D_800AA814;
-        if (D_80082FA0 >= 2 || D_8008FD8C >= 8) {
+        if (maxPlayerIndex >= 2 || D_8008FD8C >= 8) {
             effect.field58 = -1;
         } else {
             effect.field58 = 0;
@@ -666,7 +666,7 @@ extern f32 D_800AA830;
 extern f32 D_800DCA24;
 
 void func_151BC104(Game1E73B0Owner *arg0, u8 arg1, s32 arg2) {
-    if (D_80082FA0 < 2 && D_8008FD8C < 5) {
+    if (maxPlayerIndex < 2 && D_8008FD8C < 5) {
         void *spark_result;
         Game1E73B0Spark spark;
         Game1E73B0Link sparkLink;

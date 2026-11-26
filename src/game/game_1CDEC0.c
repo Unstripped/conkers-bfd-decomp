@@ -66,12 +66,12 @@ void func_1514C678(f32, f32, s32, f32, s32, s32, s32, s32, s32, f32,
                    s32, s32);
 f32 func_150ADA68(void);
 extern f32 D_800A8D10;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_151A0AF8(Game1CDEC0Emitter *arg0) {
     Game1CDEC0Packet *packet;
 
-    arg0->packet.field_10 += D_800A8D10 * D_800BE9A4;
+    arg0->packet.field_10 += D_800A8D10 * frameDelta;
     if (arg0->packet.field_10 > 1.0f) {
         packet = &arg0->packet;
         do {

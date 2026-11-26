@@ -71,16 +71,16 @@ void func_150548D8(s32 arg0) {
 }
 s32 func_10010344(s32, void *, u32, s16, s32);
 extern s8 D_8008FD8C;
-extern u8 D_800CC2D0;
+extern u8 actors;
 
 void func_150548E4(u8 *arg0) {
     u8 *other;
     s32 i;
     s32 sfx;
 
-    other = &D_800CC2D0 + (arg0[0x65] - 1) * 0x32C;
+    other = &actors + (arg0[0x65] - 1) * 0x32C;
     for (i = 0; i < D_8008FD8C; i++) {
-        if (((arg0 - &D_800CC2D0) / 0x32C + 1 == (&D_800CC2D0)[i * 0x32C + 0x274]) && (other[0x232] == 1)) {
+        if (((arg0 - &actors) / 0x32C + 1 == (&actors)[i * 0x32C + 0x274]) && (other[0x232] == 1)) {
             *(s32 *)(other + 0x218) = 0;
             if (func_150ADA20() & 1) {
                 other[0x232] = 2;
@@ -131,7 +131,7 @@ void func_15054A94(u8 *arg0) {
     if (anim == NULL || arg0[0x65] == 0) {
         return;
     }
-    other = &D_800CC2D0 + (arg0[0x65] - 1) * 0x32C;
+    other = &actors + (arg0[0x65] - 1) * 0x32C;
     otherAnim = *(u8 **)(other + 0x2D0);
     if (otherAnim == NULL) {
         return;
@@ -221,7 +221,7 @@ void func_15054A94(u8 *arg0) {
     } else {
         ready = state[0x197];
         if (state[0x84] == 0) {
-            index = (other - &D_800CC2D0) / 0x32C;
+            index = (other - &actors) / 0x32C;
             if (index < 4 && !(*D_800BE728[index] & 0x10)) {
                 ready = 0;
             }
@@ -244,8 +244,8 @@ void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 s32 func_1505A630(f32, f32, s32);
 void func_1508B20C(f32, f32, f32, f32);
 void func_10010154(s32, void *, s32, s32, s32);
-extern u8 D_800BE616, D_800C3E78;
-extern s32 D_800CC268, D_800BE9E4;
+extern u8 D_800BE616, currentActorIndex;
+extern s32 D_800CC268, frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15054F74 CURRENT (989) */
 void func_15054F74(u8 *arg0) {
@@ -260,7 +260,7 @@ void func_15054F74(u8 *arg0) {
 
     kind = arg0[4];
     if (kind == 12) {
-        if (D_800C3E78 + 1 != ((u8 *)&D_800CC2D0)[arg0[0x124] * 0x32C + 0x65]) {
+        if (currentActorIndex + 1 != ((u8 *)&actors)[arg0[0x124] * 0x32C + 0x65]) {
             if (arg0[0x232] == 0x12) {
                 func_15052F9C(arg0, 50.0f, 0, 4, 0, 12, 0, 8, 0, 0);
                 return;
@@ -280,8 +280,8 @@ void func_15054F74(u8 *arg0) {
             ((u32)(s32)((f32)(s16)(s32)x + offsetX) << 16) |
             ((u32)(s32)((f32)(s16)(s32)z + offsetZ) & 0xFFFF);
         if (mode != 15) {
-            desired = (s16)func_1505A630(*(f32 *)((u8 *)&D_800CC2D0 + 0x14) - x,
-                z - *(f32 *)((u8 *)&D_800CC2D0 + 0x1C), 0);
+            desired = (s16)func_1505A630(*(f32 *)((u8 *)&actors + 0x14) - x,
+                z - *(f32 *)((u8 *)&actors + 0x1C), 0);
         } else {
             desired = (s16)(*(u16 *)(arg0 + 0x7A) - 0x800);
         }
@@ -300,11 +300,11 @@ void func_15054F74(u8 *arg0) {
                     *(f32 *)(arg0 + 0x1C), 900.0f);
                 desired = *(s32 *)(arg0 + 0x2E4);
             }
-            step = D_800BE9E4;
+            step = frameTicks;
             if (step < desired) {
                 if (desired >= 120 && desired < (s32)((u32)step + 120)) {
                     func_10010154(0x3A1, arg0, 0x7D00, 500, 1000);
-                    step = D_800BE9E4;
+                    step = frameTicks;
                     desired = *(s32 *)(arg0 + 0x2E4);
                 }
                 *(s32 *)(arg0 + 0x2E4) = (u32)desired - (u32)step;
@@ -349,7 +349,7 @@ void func_15055B0C(u8 *arg0, s32 arg1) {
 }
 /* Call context: func_15060F28: unique active project prototype */
 extern u8 D_800BE9A0;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15055B64(u8 *arg0) {
     u16 temp_v0;
@@ -358,7 +358,7 @@ void func_15055B64(u8 *arg0) {
     *(s32 *)((u8 *)arg0 + 0xF8) = (s32) (*(s32 *)((u8 *)arg0 + 0xF8) | 0x01000000);
     temp_v0 = *(u16 *)((u8 *)arg0 + 0x21C);
     if ((s32) D_800BE9A0 < (s32) temp_v0) {
-        *(u16 *)((u8 *)arg0 + 0x21C) = (u16) (temp_v0 - D_800BE9E4);
+        *(u16 *)((u8 *)arg0 + 0x21C) = (u16) (temp_v0 - frameTicks);
         return;
     }
     *(u16 *)((u8 *)arg0 + 0x21C) = 0U;
@@ -367,12 +367,12 @@ void func_15055B64(u8 *arg0) {
     }
 }
 /* Call context: func_15060F28: unique active project prototype */
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_15055BF8(u8 *arg0) {
     *(f32 *)((u8 *)arg0 + 0x40) = (f32) ((f32) (s16) (*(u16 *)((u8 *)arg0 + 0x7A) + 0x4000) * 0.005493164f);
     *(s32 *)((u8 *)arg0 + 0xF8) = (s32) (*(s32 *)((u8 *)arg0 + 0xF8) | 0x01000000);
-    *(f32 *)((u8 *)arg0 + 0x18) = (f32) (*(f32 *)((u8 *)arg0 + 0x18) - D_800BE9A4);
+    *(f32 *)((u8 *)arg0 + 0x18) = (f32) (*(f32 *)((u8 *)arg0 + 0x18) - frameDelta);
     if (*(f32 *)((u8 *)arg0 + 0x18) < (*(f32 *)((u8 *)arg0 + 0x180) - 100.0f)) {
         func_15060F28(arg0, 0);
     }
@@ -403,7 +403,6 @@ void func_15055C88(u8 *arg0) {
 }
 void func_1506D538(void);
 extern f32 D_8009941C;
-extern u8 D_800CC2D0;
 extern u16 D_800D18A0;
 
 void func_15055D48(u8 *arg0) {
@@ -411,7 +410,7 @@ void func_15055D48(u8 *arg0) {
 
     (*(u8 **)(arg0 + 0x31C))[0x36] += D_800BE9A0;
     if ((*(u8 **)(arg0 + 0x31C))[0x36] >= 0x8D) {
-        if ((D_800D18A0 |= (1 << ((arg0 - &D_800CC2D0) / 812))) != 0) {
+        if ((D_800D18A0 |= (1 << ((arg0 - &actors) / 812))) != 0) {
             arg0[0x125] = 0xFF;
             arg0[0x104] = 0xFF;
             arg0[0x89] = 0xFF;

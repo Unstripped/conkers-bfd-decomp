@@ -131,7 +131,7 @@ void func_1515D6C8(void) {
 
 }
 extern s32 D_800BE628;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern s32 D_800DCD10[];
 void func_1515EF74(s32);
 
@@ -144,7 +144,7 @@ typedef struct Game18A8F0Command {
 Game18A8F0Command *func_1515D6D0(Game18A8F0Command *arg0, s32 arg1) {
     { Game18A8F0Command *command = arg0++; command->w0 = 0xDB020000; command->w1 = 0; }
     { Game18A8F0Command *command = arg0++; command->w0 = 0xD9FFFFFF; command->w1 = 0x20000; }
-    func_1515EF74((u32)D_800BE628 + arg1 * 0x180 + (D_800BE9C0 << 6) + 0x100);
+    func_1515EF74((u32)D_800BE628 + arg1 * 0x180 + (drawBufferIndex << 6) + 0x100);
     { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100000; command->w1 = (((D_800DCD10[0] >> 16) << 16) | ((D_800DCD10[1] >> 16) & 0xFFFF)); }
     { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100008; command->w1 = (((D_800DCD10[0] >> 16) << 16) | ((D_800DCD10[1] >> 16) & 0xFFFF)); }
     { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100004; command->w1 = ((D_800DCD10[2] >> 16) << 16); }
@@ -263,12 +263,12 @@ u32 *func_1515E544(u32 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
     }
     { u32 *command = arg0; arg0 += 2; command[0] = 0xDB020000; command[1] = count * 0x30; }
     for (index = 0; index < count - special - 1; index++) {
-        u32 *command = arg0; arg0 += 2; command[0] = ((((u32)(index * 0x30 + 0x60) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = ((D_800BE9C0 * arg2 + index) * 0x30) + arg1;
+        u32 *command = arg0; arg0 += 2; command[0] = ((((u32)(index * 0x30 + 0x60) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = ((drawBufferIndex * arg2 + index) * 0x30) + arg1;
     }
     if (special != 0) {
         u32 *command = arg0; arg0 += 2; command[0] = ((((u32)(index * 0x30 + 0x60) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = (u32)D_800DCD40;
     }
-    { u32 *command = arg0; arg0 += 2; command[0] = ((((u32)((index + special + 1) * 0x30U + 0x30) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = ((D_800BE9C0 * arg2 + index) * 0x30) + arg1; }
+    { u32 *command = arg0; arg0 += 2; command[0] = ((((u32)((index + special + 1) * 0x30U + 0x30) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = ((drawBufferIndex * arg2 + index) * 0x30) + arg1; }
     { u32 *command = arg0; arg0 += 2; command[0] = ((((u32)((index + special + 2) * 0x30U + 0x30) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = arg4; }
     return arg0;
 }
@@ -681,7 +681,7 @@ void func_1515F5C4(s32 arg0, s32 arg1) {
 f32 func_15047D60(f32);
 f32 func_15144B68(f32);                        /* extern */
 extern f32 D_800A6530;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern f32 D_800DCDA0;
 
 void func_1515F850(s32 arg0, s32 arg1) {
@@ -698,7 +698,7 @@ void func_1515F850(s32 arg0, s32 arg1) {
     temp_fa1 = (temp_fv0 * 29.5f) + 127.5f;
     temp_ft4 = (temp_fv0 * 71.0f) + 109.0f;
     temp_ft5 = (temp_fv0 * 26.0f) + 26.0f;
-    D_800DCDA0 += D_800A6530 * D_800BE9A4;
+    D_800DCDA0 += D_800A6530 * frameDelta;
     D_800DCDA0 = func_15144B68(D_800DCDA0);
     if (temp_fa1 != D_800DCD94) {
         D_800DCD94 += (temp_fa1 - D_800DCD94) * 0.5f;
@@ -737,7 +737,7 @@ typedef struct Game18A8F0LookupResult {
 } Game18A8F0LookupResult;
 
 Game18A8F0LookupResult *func_15105C24(s32);
-extern Game18A8F0Actor D_800CC2D0[];
+extern Game18A8F0Actor actors[];
 
 void func_1515FBC4(Game18A8F0Actor *arg0, s32 arg1) {
     Game18A8F0LookupResult *result;
@@ -749,7 +749,7 @@ void func_1515FBC4(Game18A8F0Actor *arg0, s32 arg1) {
         actor = result->actor_98;
     }
     if (actor != 0) {
-        actor_index = actor - D_800CC2D0;
+        actor_index = actor - actors;
     } else {
         actor_index = -1;
     }

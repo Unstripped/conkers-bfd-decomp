@@ -257,7 +257,7 @@ void func_150D3360(void *arg0, u8 arg1, s32 arg2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_100810/func_150D3A68.s")
 extern f32 D_800A0A10;
 extern u8 D_800C35EA;
-extern void *D_800DBFF0;
+extern void *cameras;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150D3FD4 CURRENT (6598) */
 s32 func_150D3FD4(void *arg0) {
@@ -300,7 +300,7 @@ s32 func_150D3FD4(void *arg0) {
         } else {
             var_fv1 = 0.0f;
         }
-    } else if (*(s32 *)((u8 *)D_800DBFF0 + 0x5F0) & 4) {
+    } else if (*(s32 *)((u8 *)cameras + 0x5F0) & 4) {
         var_fv1 = 0.0f;
     } else {
         var_fv1 = 128.0f;
@@ -459,7 +459,7 @@ void func_150D4C2C(void *arg0) {
         func_1516972C(*(void **)((u8 *)temp_s0 + 0x10));
     }
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern f32 D_800A0A14;
 
 s32 func_150D4CC4(void *arg0) {
@@ -468,7 +468,7 @@ s32 func_150D4CC4(void *arg0) {
 
     temp_v1 = (u8 *)arg0 + 0x110;
     *(s16 *)((u8 *)arg0 + 0x170) =
-        (s16)(*(s16 *)((u8 *)arg0 + 0x170) - D_800BE9E4);
+        (s16)(*(s16 *)((u8 *)arg0 + 0x170) - frameTicks);
     if (*(s16 *)((u8 *)arg0 + 0x170) < 0) {
         *(s8 *)((u8 *)arg0 + 0x18) =
             (s8)D_800A09C0[func_150ADA20() & 3];
@@ -621,12 +621,12 @@ s32 func_150D5124(u8 *arg0, s32 arg1, u32 *arg2, s32 arg3, s32 *arg4, s32 arg5, 
     }
     if (level != target) {
         if (level < target) {
-            level += D_800BE9E4 << 8;
+            level += frameTicks << 8;
             if (level > target) {
                 level = target;
             }
         } else {
-            level -= D_800BE9E4 << 8;
+            level -= frameTicks << 8;
             if (level < target) {
                 level = target;
             }
@@ -634,12 +634,12 @@ s32 func_150D5124(u8 *arg0, s32 arg1, u32 *arg2, s32 arg3, s32 *arg4, s32 arg5, 
     }
     if (currentPitch != pitch) {
         if (currentPitch < pitch) {
-            currentPitch += D_800BE9E4 << 8;
+            currentPitch += frameTicks << 8;
             if (currentPitch > pitch) {
                 currentPitch = pitch;
             }
         } else {
-            currentPitch -= D_800BE9E4 * 8;
+            currentPitch -= frameTicks * 8;
             if (currentPitch < pitch) {
                 currentPitch = pitch;
             }

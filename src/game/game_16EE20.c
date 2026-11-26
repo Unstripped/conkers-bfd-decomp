@@ -61,7 +61,7 @@ void func_151419B0(void **arg0) {
 }
 
 extern f32 D_800A56A4;
-extern s32  D_80082FA0;
+extern s32  maxPlayerIndex;
 extern f32 D_800A56C4;
 extern f32 D_800A56C8;
 void func_151419D0(void *arg0, u8 *arg1, u8 arg2) {
@@ -338,7 +338,7 @@ void func_15141F78(u8 arg0, void *arg1, f32 arg2, u8 arg3,
                    scale, scale, arg3, arg5 == 2 ? 1 : 0, 3, 1, 0, 0xFF, 1);
 }
 extern s32 D_800A5200[];
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 s32 func_150A2AEC(s32, s32, s32 *, s32);
 
 s32 func_151420F8(s32 arg0) {
@@ -346,7 +346,7 @@ s32 func_151420F8(s32 arg0) {
     Copy6 sp18;
 
     sp18 = *(Copy6 *)D_800A5200;
-    if (func_150A2AEC((arg0 - (s32)D_800CC2D0) / 0x32C, 6, sp18.words, arg0) == -1) {
+    if (func_150A2AEC((arg0 - (s32)actors) / 0x32C, 6, sp18.words, arg0) == -1) {
         return 0;
     }
     return 1;
@@ -1206,19 +1206,19 @@ void func_1512D748(void *, s32, s32);
 void *func_151D8868(Game143E94Packet *, s32, u8, s32);
 
 extern s32 D_800BE9E8;
-extern s32 D_800DBFF0;
+extern s32 cameras;
 
 u8 func_15143E94(s32 arg0, s32 arg1) {
     u8 success = 0;
 
     {
-        s8 limit = D_80082FA0 + 1;
+        s8 limit = maxPlayerIndex + 1;
         s8 index = 0;
         s8 found = 0;
         s8 effect_found;
 
         while (!found && index < limit) {
-            if (D_800CC2D0[index * 0x32C + 0x1CA] != 0) {
+            if (actors[index * 0x32C + 0x1CA] != 0) {
                 found = 1;
             } else {
                 index++;
@@ -1237,7 +1237,7 @@ u8 func_15143E94(s32 arg0, s32 arg1) {
             if (effect_found != 0) {
                 Game143E94Packet packet;
 
-                func_1512D748(D_800BE9E8 * 0x9A0 + (u8 *)D_800DBFF0, arg0, 1);
+                func_1512D748(D_800BE9E8 * 0x9A0 + (u8 *)cameras, arg0, 1);
                 packet.type = 1;
                 packet.lifetime = (func_150ADA20() & 0xF) + 0x14;
                 packet.size = (func_150ADA20() & 3) + 4;
@@ -1251,7 +1251,7 @@ u8 func_15143E94(s32 arg0, s32 arg1) {
     return success;
 }
 extern u8 D_80090B64[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s32 func_1514401C(u8 arg0, s32 *arg1, s32 *arg2, u8 arg3) {
     s32 boundary;
@@ -1260,7 +1260,7 @@ s32 func_1514401C(u8 arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 
     w = D_80090B64[arg0 * 0xC];
     boundary = (w << 16) - 1;
-    *arg2 += *arg1 * D_800BE9E4;
+    *arg2 += *arg1 * frameTicks;
     if (boundary < *arg2) {
         if (arg3 & 1) {
             result = 1;
@@ -1616,12 +1616,11 @@ void func_1514470C(Game16EE20SampleRegion *arg0, f32 *arg1) {
 f32 func_15144A74(void *arg0, void *arg1) {
     return *(f32 *)((u8 *)arg0 + 8) * *(f32 *)((u8 *)arg1 + 8) + (*(f32 *)((u8 *)arg0 + 4) * *(f32 *)((u8 *)arg1 + 4) + *(f32 *)((u8 *)arg1) * *(f32 *)((u8 *)arg0));
 }
-extern s32 D_800DBFF0;
 
 f32 func_15144AA8(s32 arg0) {
     f32 var_fv1;
 
-    var_fv1 = *(f32 *)((u8 *)D_800DBFF0 + (arg0 * 0x9A0) + 0x380);
+    var_fv1 = *(f32 *)((u8 *)cameras + (arg0 * 0x9A0) + 0x380);
     if (var_fv1 > 360.0f) {
         do {
             var_fv1 -= 360.0f;
@@ -1636,7 +1635,7 @@ f32 func_15144AA8(s32 arg0) {
 }
 
 s32 func_15144B34(s32 arg0) {
-    return (arg0 * 0x9A0) + D_800DBFF0 + 0x2F8;
+    return (arg0 * 0x9A0) + cameras + 0x2F8;
 }
 
 f32 func_15144B68(f32 arg0) {
@@ -2331,7 +2330,7 @@ s32 func_15146078(f32 *direction, Vec3f *first,
 s32 func_1515D914(s32, s32, s32, s32, s32, s32, s32, s32,
                    s32, void *, s32, s32, s32, s32);
 s32 func_1515E544(s32, s32, u8, u8, void *);
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u8 D_800D9BD0[];
 extern s32 D_800D9E10[];
 extern u8 D_800D9E20;
@@ -2366,7 +2365,7 @@ s32 func_151462C8(s32 arg0, u8 *arg1, u8 arg2, u8 *arg3,
                 case 2:
                     arg0 = func_1515E544(arg0, *(s32 *)((u8 *)D_800D9E10 + index),
                         D_800D9E20, D_800D9E21,
-                        D_800D9BD0 + (arg5 * 0x10) + (D_800BE9C0 * 8));
+                        D_800D9BD0 + (arg5 * 0x10) + (drawBufferIndex * 8));
                     break;
                 default:
                 case 0:
@@ -2386,7 +2385,7 @@ u8 func_151464B8(s16 *arg0) {
     s16 mask = 0;
     s32 bits;
 
-    for (; i <= D_80082FA0; i++) {
+    for (; i <= maxPlayerIndex; i++) {
         mask |= 1 << i;
     }
     bits = arg0[1] & mask;
@@ -2423,7 +2422,6 @@ typedef struct Game16EE20TransformNode {
 s32 func_15031070(void *, void *, s32 *, s32 *);
 void *func_1503195C(void *, s32, s32);
 void func_15145EA4(f32 **, f32 **, s32, s32);
-extern u8 D_800BE9C0;
 
 s32 func_1514654C(u8 *arg0, Game16EE20TransformNode *arg1, s32 arg2,
                    f32 **arg3, f32 **arg4, s32 arg5) {
@@ -2442,7 +2440,7 @@ s32 func_1514654C(u8 *arg0, Game16EE20TransformNode *arg1, s32 arg2,
         if (arg1->model[0x3F6] == 0) {
             return 0;
         }
-        matrix = ((s32 *)(arg1->model + 0x3E8))[D_800BE9C0] + (arg2 << 6);
+        matrix = ((s32 *)(arg1->model + 0x3E8))[drawBufferIndex] + (arg2 << 6);
     } else if (arg1->child) {
         u8 *model;
 
@@ -2459,7 +2457,7 @@ s32 func_1514654C(u8 *arg0, Game16EE20TransformNode *arg1, s32 arg2,
             matrix = selected;
         }
     } else if (arg1->transforms != 0) {
-        matrix = arg1->transforms + (D_800BE9C0 << 6);
+        matrix = arg1->transforms + (drawBufferIndex << 6);
     } else {
         func_15145EA4(arg3, arg4, (s32)base[arg1->transformIndex], arg5);
         return 1;
@@ -2489,11 +2487,11 @@ s32 func_1514672C(struct17 *arg0) {
     }
 }
 f32 func_150ADA68();                                /* extern */
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_151467A4(f32 *arg0, f32 arg1, f32 *arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 *arg7) {
 
-    *arg0 -= D_800BE9A4;
+    *arg0 -= frameDelta;
     if (*arg0 < 0.0f) {
         *arg0 = func_150ADA68() * arg1;
         if (func_150ADA20(arg0) & 3) {

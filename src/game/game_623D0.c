@@ -279,8 +279,8 @@ typedef struct Game623D0Actor {
 
 void func_15035808(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
-extern u8 D_800CC2D0[];
-extern u8 *D_800DBFF0;
+extern u8 actors[];
+extern u8 *cameras;
 
 void func_15036148(void) {
     Game623D0Actor *actor;
@@ -289,9 +289,9 @@ void func_15036148(void) {
     s16 output2;
     s32 index;
 
-    if (!(*(s32 *)(D_800DBFF0 + 0x5F0) & 1)) {
+    if (!(*(s32 *)(cameras + 0x5F0) & 1)) {
         for (index = 0; index != 25; index++) {
-            actor = (Game623D0Actor *)(D_800CC2D0 + index * 0x32C);
+            actor = (Game623D0Actor *)(actors + index * 0x32C);
             if (actor->active != 0 && (actor->kind == 0 || actor->kind == 1)) {
                 if (actor->surface != -10000.0f && actor->surface < actor->y &&
                     actor->floor < actor->surface && actor->speed > 5.0f) {

@@ -12,12 +12,12 @@ extern s8 D_800CC26E;
 extern u8 D_800CC298[];
 extern s8 D_800CC2A2;
 extern s8 D_800CC2B0;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 extern s8 D_800D18D0;
 extern s32 D_800D2138;
 
 void func_150162B0(void) {
-    func_100226F0(D_800CC2D0, 0x4F4C);
+    func_100226F0(actors, 0x4F4C);
     D_80086000 = 0;
 
     if (D_800D2138 == 2) {

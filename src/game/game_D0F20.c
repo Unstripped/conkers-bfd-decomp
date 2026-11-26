@@ -26,7 +26,7 @@ void func_150A43E0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_D0F20/func_150A4B04.s")
 s32 func_150A3BAC(u8 *, u8 *);
 extern s16 D_800C5918[];
-extern u8 D_800CC2D0;
+extern u8 actors;
 extern u8 D_800D35DC;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150A4FA0 CURRENT (6700) */
@@ -35,8 +35,8 @@ s32 func_150A4FA0(void) {
     s32 index;
     u8 *end;
 
-    var_a2 = &D_800CC2D0;
-    end = &D_800CC2D0 + 0x4F4C;
+    var_a2 = &actors;
+    end = &actors + 0x4F4C;
     index = -1;
 loop_1:
     index++;

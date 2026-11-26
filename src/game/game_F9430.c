@@ -12,7 +12,7 @@
  */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_F9430/func_150CBF80.s")
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_150CC638(u8 *arg0) {
     f32 temp_fv0;
@@ -28,7 +28,7 @@ s32 func_150CC638(u8 *arg0) {
             }
         }
         if (*(s16 *)subrecord < *(s16 *)((u8 *)arg0 + 0x1C)) {
-            temp_fv0 = *(f32 *)(subrecord + 4) * D_800BE9A4;
+            temp_fv0 = *(f32 *)(subrecord + 4) * frameDelta;
             *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (*(f32 *)((u8 *)arg0 + 0x2C) + temp_fv0);
             *(f32 *)((u8 *)arg0 + 0x30) = (f32) (*(f32 *)((u8 *)arg0 + 0x30) + temp_fv0);
         }
@@ -118,14 +118,14 @@ s32 func_150CC6B8(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     }
     return 1;
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s32 func_150CC8D4(void *arg0, s32 arg1) {
     f32 *factor;
     s32 remaining;
 
     factor = (f32 *)((u8 *)arg0 + 0xA8);
-    remaining = D_800BE9E4;
+    remaining = frameTicks;
     while (remaining != 0) {
         *(f32 *)((u8 *)arg0 + 0x58) *= *factor;
         *(f32 *)((u8 *)arg0 + 0x60) *= *factor;
@@ -207,10 +207,9 @@ s32 func_150CCA7C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     func_15132A4C(&packet, 3, 0xFF, 0, ((u8 *)&arg14)[3], 0);
     return 1;
 }
-extern f32 D_800BE9A4;
 
 s32 func_150CCCB4(void *arg0) {
-    f32 *rate = &D_800BE9A4;
+    f32 *rate = &frameDelta;
 
     *(f32 *)((u8 *)arg0 + 0x38) += *(f32 *)((u8 *)arg0 + 0x44) * *rate;
     *(f32 *)((u8 *)arg0 + 0x3C) += (*(f32 *)((u8 *)arg0 + 0x48) * *rate) + (*(f32 *)((u8 *)arg0 + 0x5C) * *rate * *rate * 0.5f);

@@ -15,12 +15,12 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern u16 D_800D9910;
 
 void func_150D7630(s32 arg0) {
     if (arg0 == 0) {
-        D_800D9910 += D_800BE9E4 << 6;
+        D_800D9910 += frameTicks << 6;
     }
 }
 s32 func_1510D0EC(s32, s32 *, s32, s32);
@@ -51,7 +51,7 @@ void func_10010154(s32, void *, s32, s32, s32);
 u8 *func_1506C460(f32, f32, f32, f32, s32, s32, f32, f32, s32, s32, s32);
 s32 func_1508855C(s32);
 void func_150885EC(s32, s32);
-extern u8 D_800C3E78;
+extern u8 currentActorIndex;
 
 void func_150D7790(u8 *arg0, s32 arg1) {
     s32 new_id;
@@ -83,7 +83,7 @@ void func_150D7790(u8 *arg0, s32 arg1) {
     created = func_1506C460(*(f32 *)(arg0 + 0x40), 310.0f, 0.0f, 0.0f,
                              ((variant * 0x1E) + 0x1E), 0xD, 0.0f, 1.0f, 0, 1, variant == 0);
     if (created != 0) {
-        *(s8 *)(created + 0x124) = D_800C3E78 + 1;
+        *(s8 *)(created + 0x124) = currentActorIndex + 1;
     }
     if (created != 0 && ((variant * 0x1E) + 0x1E) != 0x1E) {
         *(s8 *)(created + 0x221) = -1;

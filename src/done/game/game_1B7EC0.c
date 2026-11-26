@@ -15,7 +15,7 @@ typedef struct Game1B7EC0Node {
 } Game1B7EC0Node;
 
 extern void (*D_8008D5C0[])(s32);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_1518AA10(u8 *arg0) {
     Game1B7EC0Node *next;
@@ -44,7 +44,7 @@ void func_1518AA10(u8 *arg0) {
         return;
     }
     if (*(u8 *)(arg0 + 0x24) & 1) {
-        *(s16 *)(arg0 + 0x22) = timer - D_800BE9E4;
+        *(s16 *)(arg0 + 0x22) = timer - frameTicks;
     }
 }
 typedef struct Game1B7EC0Effect {

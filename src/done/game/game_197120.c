@@ -49,7 +49,7 @@ void func_151709B4(s32, s32, s32, s32, f32, u8, s32);
 void func_15171200(s32, s32, f32, f32, f32, f32, f32, f32, f32, s32, s32, f32, u8, s32);
 void func_151718F0(f32, f32, f32, f32, s32, f32, s32, s32, u8, s32);
 void func_1518CA04(s32);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 void func_1510F800(s32);
 s32 func_1510F8D8(s32, s32, s32, s32 *);
 f32 sqrtf(f32);
@@ -64,7 +64,7 @@ void func_15169C70(Game197120Debris *arg0) {
     s32 alpha;
     s32 height;
 
-    dt = (f32)D_800BE9E4;
+    dt = (f32)frameTicks;
     arg0->x += arg0->velX * dt;
     arg0->z += arg0->velZ * dt;
     arg0->rotX += arg0->spinX * dt;
@@ -73,7 +73,7 @@ void func_15169C70(Game197120Debris *arg0) {
     arg0->velY += -0.5f * dt;
     arg0->y += arg0->velY * dt;
     if (arg0->flags & 1) {
-        arg0->phase += D_800BE9E4 * 8;
+        arg0->phase += frameTicks * 8;
         arg0->scale = ((func_15048A40(arg0->phase) * 0.4f) + 1.0f) * arg0->baseScale;
     }
     if (arg0->flags & 2) {
@@ -158,12 +158,12 @@ void func_15169C70(Game197120Debris *arg0) {
     }
     timer = arg0->timer;
     if (timer != 0) {
-        timer -= D_800BE9E4;
+        timer -= frameTicks;
         if (timer <= 0) {
             arg0->state = 2;
             timer = 1;
             alpha = arg0->alpha;
-            alpha -= D_800BE9E4 * 4;
+            alpha -= frameTicks * 4;
             if (alpha <= 0) {
                 func_1518CA04(arg0->sound);
                 func_1516972C(arg0);
@@ -256,7 +256,6 @@ void func_1516A538(u8 *arg0) {
 }
 void func_1516F94C(s32, s32);
 s32 func_1510F8D8(s32, s32, s32, s32 *);
-extern s32 D_800BE9E4;
 
 s32 func_1516A648(u8 *arg0) {
     s32 value;
@@ -265,14 +264,14 @@ s32 func_1516A648(u8 *arg0) {
     value = arg0[0x1F];
     if (arg0[0x24] != 0) {
         if (value != 0xFF) {
-            value = (s32)((u32)value + (u32)D_800BE9E4 * 0x10U);
+            value = (s32)((u32)value + (u32)frameTicks * 0x10U);
             if (value >= 0x100) {
                 value = 0xFF;
             }
             arg0[0x1F] = value;
         }
     } else if (value != 0) {
-        value = (s32)((u32)value - (u32)D_800BE9E4 * 4U);
+        value = (s32)((u32)value - (u32)frameTicks * 4U);
         if (value < 0) {
             value = 0;
         }

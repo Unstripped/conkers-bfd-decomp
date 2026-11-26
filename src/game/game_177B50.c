@@ -38,7 +38,7 @@ void *func_10022EC0(void *, const void *, u32);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern Game177B50Camera *D_800DBFF0;
+extern Game177B50Camera *cameras;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1514A6A0 CURRENT (5884) */
 void *func_1514A6A0(Game177B50Beam *arg0, s16 arg1) {
@@ -73,7 +73,7 @@ void *func_1514A6A0(Game177B50Beam *arg0, s16 arg1) {
     tip.z = arg0->start.z + dz * progress;
     tip.y = arg0->start.y + dy * progress;
     tip.x = arg0->start.x + dx * progress;
-    eye = &D_800DBFF0[arg1].position;
+    eye = &cameras[arg1].position;
     dx = tip.x - arg0->start.x;
     dy = tip.y - arg0->start.y;
     dz = tip.z - arg0->start.z;
@@ -263,7 +263,7 @@ void func_1514AD9C(Vec3f *arg0, s32 arg1, s32 arg2) {
     particle.field2C = func_150ADA20() % 156U + 0x64;
     func_15149550(&particle.position.x, 10, 0, 0, ((u8 *)&arg1)[3], arg2);
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 typedef struct Game177B50Decay {
     u8 pad0[0x2C];
@@ -275,7 +275,7 @@ typedef struct Game177B50Decay {
 } Game177B50Decay;
 
 s32 func_1514AF74(Game177B50Decay *arg0) {
-    f32 *dt = &D_800BE9A4;
+    f32 *dt = &frameDelta;
 
     arg0->width = arg0->width - (arg0->width * arg0->decay);
     arg0->height = arg0->height - (arg0->height * arg0->decay);
@@ -545,12 +545,11 @@ s32 func_1514B844(void *arg0) {
     }
     return 1;
 }
-extern f32 D_800BE9A4;
 
 s32 func_1514B87C(void *arg0) {
     f32 temp_fv0;
 
-    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x4C) * D_800BE9A4;
+    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x4C) * frameDelta;
     *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (*(f32 *)((u8 *)arg0 + 0x2C) + temp_fv0);
     *(f32 *)((u8 *)arg0 + 0x30) = (f32) (*(f32 *)((u8 *)arg0 + 0x30) + temp_fv0);
     return 1;
@@ -678,14 +677,14 @@ s32 func_1514BC08(void *arg0, void *arg1) {
     f32 temp_fv0_2;
     f32 temp_fv0_3;
 
-    *(f32 *)((u8 *)arg1 + 0x1C) = (f32) (*(f32 *)((u8 *)arg1 + 0x1C) - D_800BE9A4);
+    *(f32 *)((u8 *)arg1 + 0x1C) = (f32) (*(f32 *)((u8 *)arg1 + 0x1C) - frameDelta);
     if (*(f32 *)((u8 *)arg1 + 0x1C) < 0.0f) {
         *(f32 *)((u8 *)arg1 + 0x1C) = (f32) (func_150ADA68() * 4.0f);
         *(f32 *)((u8 *)arg1 + 0x10) = (f32) (*(f32 *)((u8 *)arg1 + 0) + *(f32 *)((u8 *)arg1 + 8) * func_150ADA68());
     }
     temp_fv0 = *(f32 *)((u8 *)arg0 + 0x2C);
     *(f32 *)((u8 *)arg0 + 0x2C) += (*(f32 *)((u8 *)arg1 + 0x10) - temp_fv0) * D_800A5888;
-    *(f32 *)((u8 *)arg1 + 0x20) = (f32) (*(f32 *)((u8 *)arg1 + 0x20) - D_800BE9A4);
+    *(f32 *)((u8 *)arg1 + 0x20) = (f32) (*(f32 *)((u8 *)arg1 + 0x20) - frameDelta);
     if (*(f32 *)((u8 *)arg1 + 0x20) < 0.0f) {
         *(f32 *)((u8 *)arg1 + 0x20) = (f32) (func_150ADA68() * 9.0f);
         if (func_150ADA20() & 1) {
@@ -696,7 +695,7 @@ s32 func_1514BC08(void *arg0, void *arg1) {
     }
     temp_fv0_2 = *(f32 *)((u8 *)arg0 + 0x30);
     *(f32 *)((u8 *)arg0 + 0x30) += (*(f32 *)((u8 *)arg1 + 0x14) - temp_fv0_2) * D_800A588C;
-    *(f32 *)((u8 *)arg1 + 0x30) = (f32) (*(f32 *)((u8 *)arg1 + 0x30) - D_800BE9A4);
+    *(f32 *)((u8 *)arg1 + 0x30) = (f32) (*(f32 *)((u8 *)arg1 + 0x30) - frameDelta);
     if (*(f32 *)((u8 *)arg1 + 0x30) < 0.0f) {
         *(f32 *)((u8 *)arg1 + 0x30) = (f32) (func_150ADA68() * 7.0f);
         *(f32 *)((u8 *)arg1 + 0x2C) = (f32) (*(f32 *)((u8 *)arg1 + 0x24) + *(f32 *)((u8 *)arg1 + 0x28) * func_150ADA68());

@@ -21,7 +21,7 @@ typedef struct Game168A90Allocated {
     void *second;
 } Game168A90Allocated;
 
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 s32 *func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
 void func_1510CE60(s32, s32, s32, s32, void *);
 void *func_10022EC0(void *, const void *, u32);
@@ -48,7 +48,7 @@ void *func_1513B5E0(s8 *arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
                           *(s32 *)(arg0 + 0x30), *(s32 *)(arg0 + 0x34));
     itemSize = *sp70 - (s32)sp70 - 0x28;
     stride = itemSize * 2;
-    total = stride * (D_80082FA0 + 1);
+    total = stride * (maxPlayerIndex + 1);
     kind = 0x38;
     if (arg1 & 0xFF) {
         kind = 0x54;
@@ -67,7 +67,7 @@ void *func_1513B5E0(s8 *arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
     index = 0;
     first = (u8 *)result + 0xF8;
     copySource = (u8 *)sp70 + 0x28;
-    if (D_80082FA0 + 1 > 0) {
+    if (maxPlayerIndex + 1 > 0) {
         do {
             entry = first + itemSize;
             cursor->first = first;
@@ -77,7 +77,7 @@ void *func_1513B5E0(s8 *arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
             index++;
             cursor = (Game168A90Allocated *)((u8 *)cursor + 4);
             first += sp50;
-        } while (D_80082FA0 >= index);
+        } while (maxPlayerIndex >= index);
     }
     result->value = *sp70;
     result->size = sp6C;
@@ -89,7 +89,7 @@ void *func_1513B5E0(s8 *arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
 typedef s32 (*Game168A90Callback)(void);
 
 extern Game168A90Callback D_80089C18[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_1513B798(void *arg0) {
     typedef struct {
@@ -103,7 +103,7 @@ void func_1513B798(void *arg0) {
     u8 ret = 0;
 
     if ((a0->unk10 & 1) != 0) {
-        a0->unk14 -= D_800BE9E4;
+        a0->unk14 -= frameTicks;
         if (a0->unk14 < 0) {
             ret = 1;
         }
@@ -132,7 +132,7 @@ typedef struct {
 } Game168A90Command;
 
 extern Game168A90RenderCallback D_80089C28[];
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 Game168A90Command *func_1513B83C(Game168A90Command *arg0, Game168A90RenderState *arg1, s16 arg2) {
     if ((arg1->flags & 2) && !(*((u8 *)arg1 + 0x49) & (1 << arg2))) {
@@ -141,16 +141,15 @@ Game168A90Command *func_1513B83C(Game168A90Command *arg0, Game168A90RenderState 
     if (arg1->callback != -1 && D_80089C28[arg1->callback](arg1, arg2) == 0) {
         return arg0;
     }
-    { Game168A90Command *command = arg0++; command->word0 = 0xDA380003; command->word1 = (u32)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x78); }
-    { Game168A90Command *command = arg0++; command->word0 = 0xDB060004; command->word1 = *(s32 *)((u8 *)arg1 + (D_800BE9C0 << 4) + (arg2 * 4) + 0x58); }
+    { Game168A90Command *command = arg0++; command->word0 = 0xDA380003; command->word1 = (u32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x78); }
+    { Game168A90Command *command = arg0++; command->word0 = 0xDB060004; command->word1 = *(s32 *)((u8 *)arg1 + (drawBufferIndex << 4) + (arg2 * 4) + 0x58); }
     { Game168A90Command *command = arg0++; command->word0 = 0xDE000000; command->word1 = arg1->displayList; }
     return arg0;
 }
 void func_150A7B80(void *);
-extern u8 D_800BE9C0;
 
 s32 func_1513B968(s32 arg0, s16 arg1) {
-    func_150A7B80(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0x78);
+    func_150A7B80(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0x78);
     return 1;
 }
 void func_100043B4(void *arg0, s32 arg1);
@@ -300,7 +299,7 @@ s32 func_1513BBFC(Game168A90Allocated *owner, s16 arg1) {
             Game168A90Vertex *vertex;
             f32 vx, vy, vz, deltaX, deltaY, deltaZ;
 
-            vertex = *(Game168A90Vertex **)((u8 *)owner + D_800BE9C0 * 16 + arg1 * 4 + 0x58) + j;
+            vertex = *(Game168A90Vertex **)((u8 *)owner + drawBufferIndex * 16 + arg1 * 4 + 0x58) + j;
             vx = vertex->x;
             vy = vertex->y;
             vz = vertex->z;
@@ -322,7 +321,7 @@ extern f32 D_800A4A88;
 extern f32 D_800A4A8C;
 extern f32 D_800A4A90;
 extern f32 D_800A4A94;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_1513BEB0(u8 *arg0) {
     f32 temp_fv0;
@@ -331,13 +330,13 @@ s32 func_1513BEB0(u8 *arg0) {
     temp_s0 = arg0;
     temp_s0 += *(s32 *)((u8 *)arg0 + 0x50);
     temp_s0 += 0xF8;
-    *(f32 *)((u8 *)temp_s0 + 8) = (f32) (*(f32 *)(temp_s0 + 8) + (D_800A4A84 * D_800BE9A4));
+    *(f32 *)((u8 *)temp_s0 + 8) = (f32) (*(f32 *)(temp_s0 + 8) + (D_800A4A84 * frameDelta));
     temp_fv0 = func_15144B68(*(f32 *)((u8 *)temp_s0 + 8));
     *(f32 *)((u8 *)temp_s0 + 8) = temp_fv0;
-    *(f32 *)((u8 *)temp_s0) = (f32) (*(f32 *)((u8 *)temp_s0) + (D_800A4A88 * D_800BE9A4));
+    *(f32 *)((u8 *)temp_s0) = (f32) (*(f32 *)((u8 *)temp_s0) + (D_800A4A88 * frameDelta));
     *(f32 *)((u8 *)temp_s0 + 4) = (f32) (func_15047D60(temp_fv0) * D_800A4A8C);
-    *(f32 *)((u8 *)temp_s0 + 0xC) = (f32) (*(f32 *)((u8 *)temp_s0 + 0xC) + (D_800A4A90 * D_800BE9A4));
-    *(f32 *)((u8 *)temp_s0 + 0x10) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x10) + (D_800A4A94 * D_800BE9A4));
+    *(f32 *)((u8 *)temp_s0 + 0xC) = (f32) (*(f32 *)((u8 *)temp_s0 + 0xC) + (D_800A4A90 * frameDelta));
+    *(f32 *)((u8 *)temp_s0 + 0x10) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x10) + (D_800A4A94 * frameDelta));
     *(f32 *)((u8 *)temp_s0 + 0xC) = func_15144B68(*(f32 *)((u8 *)temp_s0 + 0xC));
     *(f32 *)((u8 *)temp_s0 + 0x10) = func_15144B68(*(f32 *)((u8 *)temp_s0 + 0x10));
     if (*(f32 *)((u8 *)temp_s0) > 4096.0f) {

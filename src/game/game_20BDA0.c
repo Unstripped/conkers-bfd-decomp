@@ -40,15 +40,15 @@ extern f32 D_8008FDE8;
 extern u8 D_8008FE34;
 extern s8 D_8008FEF8;
 extern u8 D_800AB800[];
-extern s8 D_800BE9EC, D_800C3E78;
-extern u8 D_800CC2D0[];
-extern void *D_800D154C;
+extern s8 D_800BE9EC, currentActorIndex;
+extern u8 actors[];
+extern void *currentActor;
 extern u8 D_800E0A94, D_800E0A97;
 extern s8 D_800E0BE9;
 extern s32 D_800E9D00;
 extern u8 *D_8008FDD4;
 void func_151E3344(s32, s32, s32, s32, s32);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern u8 D_800E0A95;
 extern s8 D_800E0A96;
 
@@ -60,7 +60,7 @@ void func_151DF1BC(void) {
 
     actor = func_15083E90(9);
     if (D_800E0A96 != -1) {
-        alpha = D_800E0A95 - (D_800BE9E4 << 5);
+        alpha = D_800E0A95 - (frameTicks << 5);
         if (alpha <= 0) {
             alpha = 0;
             D_8008FEF8 = D_8008FEF8 == 0;
@@ -73,8 +73,8 @@ void func_151DF1BC(void) {
             }
             if (actor != NULL) {
                 actor->animationId = animation;
-                D_800D154C = actor;
-                D_800C3E78 = ((u8 *)D_800D154C - D_800CC2D0) / 0x32C;
+                currentActor = actor;
+                currentActorIndex = ((u8 *)currentActor - actors) / 0x32C;
                 actor->animation = func_1507BB28(0, actor->animationId);
                 actor->frame = 0;
                 actor->duration = 0x14;
@@ -83,7 +83,7 @@ void func_151DF1BC(void) {
         }
         *(u16 *)(D_8008FDD4 + 0x20) &= 0xFFCF;
     } else {
-        alpha = D_800E0A95 + (D_800BE9E4 << 5);
+        alpha = D_800E0A95 + (frameTicks << 5);
         if (alpha >= 0x100) alpha = 0xFF;
     }
     D_800E0A95 = alpha;
@@ -295,7 +295,7 @@ void func_151E09DC(void) {
     sp24 = D_800AB754[D_800AB690[*(s8 *)(D_8008FDD4 + 0x42) * 10]];
     if (D_800E0A96 == 0) {
         *(u16 *)(D_8008FDD4 + 0x20) &= 0xFFDF;
-        var_v1 = D_800E0A95 - (D_800BE9E4 << 5);
+        var_v1 = D_800E0A95 - (frameTicks << 5);
         if (var_v1 <= 0) {
             D_8008FDD4[0x3F] = 0;
             if (D_8008FDE0 != 0) {
@@ -307,7 +307,7 @@ void func_151E09DC(void) {
         }
         D_800E0A95 = var_v1;
     } else {
-        var_v1 = D_800E0A95 + (D_800BE9E4 << 5);
+        var_v1 = D_800E0A95 + (frameTicks << 5);
         if (var_v1 >= 0x100) {
             var_v1 = 0xFF;
         }
@@ -349,7 +349,7 @@ void func_151E1214(void) {
 
     if (D_800E0A96 != -1) {
         *(u16 *)(D_8008FDD4 + 0x20) &= 0xFFDF;
-        alpha = D_800E0A95 - (D_800BE9E4 << 5);
+        alpha = D_800E0A95 - (frameTicks << 5);
         if (alpha <= 0) {
             D_800E0A95 = 0;
             D_8008FDD4[0x3F] = D_800E0A96;
@@ -358,7 +358,7 @@ void func_151E1214(void) {
         }
         D_800E0A95 = alpha;
     } else {
-        alpha = D_800E0A95 + (D_800BE9E4 << 5);
+        alpha = D_800E0A95 + (frameTicks << 5);
         if (alpha >= 0x100) {
             alpha = 0xFF;
         }

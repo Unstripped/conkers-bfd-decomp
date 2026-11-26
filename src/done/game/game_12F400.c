@@ -81,7 +81,7 @@ typedef struct Game12F400Animation {
 
 f32 func_15144B68(f32);
 f32 func_150ADA68(void);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_151022AC(u8 *arg0) {
     Game12F400Animation *state;
@@ -90,16 +90,16 @@ s32 func_151022AC(u8 *arg0) {
     Game12F400Animation *child;
 
     state = (Game12F400Animation *)(arg0 + 0x110);
-    state->angle += state->rate * D_800BE9A4;
+    state->angle += state->rate * frameDelta;
     state->angle = func_15144B68(state->angle);
-    state->rotation += state->velocity * D_800BE9A4;
+    state->rotation += state->velocity * frameDelta;
     while (state->rotation > 32767.0f) {
         state->rotation -= 65536.0f;
     }
     while (state->rotation < -32768.0f) {
         state->rotation += 65536.0f;
     }
-    state->timer -= D_800BE9A4;
+    state->timer -= frameDelta;
     if (state->timer < 0.0f) {
         state->timer = func_150ADA68() * state->timerRange;
         state->targetVelocity = func_150ADA68() * (2.0f * state->velocityRange) - state->velocityRange;
@@ -111,7 +111,7 @@ s32 func_151022AC(u8 *arg0) {
         *(f32 *)(scaleLink + 0x2C) = *(f32 *)(scaleLink + 0x30) =
             (func_150ADA68() * 0.2f + 0.4f) * state->field38;
     }
-    state->alphaTimer -= D_800BE9A4;
+    state->alphaTimer -= frameDelta;
     if (state->alphaTimer < 0.0f) {
         state->alphaTimer = func_150ADA68() * state->alphaTimerRange;
         state->targetAlpha = func_150ADA68() * state->alphaRange + state->alphaBase;
@@ -138,7 +138,6 @@ s32 func_151022AC(u8 *arg0) {
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
 f32 func_15144B68(f32);                             /* extern */
-extern f32 D_800BE9A4;
 
 s32 func_151025F4(u8 *arg0, s32 arg1) {
     f32 second;
@@ -150,8 +149,8 @@ s32 func_151025F4(u8 *arg0, s32 arg1) {
     second = func_15047D60(state[7]);
     state[0] = state[4] * first + state[2];
     state[1] = state[5] * second + state[3];
-    state[6] += state[8] * D_800BE9A4;
-    state[7] += state[9] * D_800BE9A4;
+    state[6] += state[8] * frameDelta;
+    state[7] += state[9] * frameDelta;
     state[6] = func_15144B68(state[6]);
     state[7] = func_15144B68(state[7]);
     return 1;

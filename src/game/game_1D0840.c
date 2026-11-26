@@ -136,8 +136,8 @@ void *func_151A3504(void *arg0, u8 arg1) {
     }
     return result;
 }
-extern s32 D_800BE9E4;
-extern f32 D_800BE9A4;
+extern s32 frameTicks;
+extern f32 frameDelta;
 
 typedef struct Game1D0840TimedEntry {
     Vec3f value0;
@@ -205,7 +205,7 @@ s32 func_151A361C(Game1D0840TimedObject *arg0) {
     if (arg0->field2C < 2 && (state->flags30 & 1)) {
         return 0;
     }
-    state->field4C = (u32)state->field4C + (u32)(s32)state->field2A * (u32)D_800BE9E4;
+    state->field4C = (u32)state->field4C + (u32)(s32)state->field2A * (u32)frameTicks;
     index = arg0->field2E;
     if (index != arg0->field2D) {
         do {
@@ -215,12 +215,12 @@ s32 func_151A361C(Game1D0840TimedObject *arg0) {
             }
             entry = &entries[index];
             if (entry->field12 > 0) {
-                entry->field12 = (u32)(s32)entry->field12 - (u32)D_800BE9E4;
+                entry->field12 = (u32)(s32)entry->field12 - (u32)frameTicks;
             } else {
-                entry->field10 = (u32)(s32)entry->field10 - (u32)D_800BE9E4 * (u32)(s32)state->field1C;
+                entry->field10 = (u32)(s32)entry->field10 - (u32)frameTicks * (u32)(s32)state->field1C;
             }
             entry->field14 = 0xFF;
-            entry->fieldC += D_800BE9A4 * state->field24;
+            entry->fieldC += frameDelta * state->field24;
             if (entry->field10 < 0) {
                 state->flags30 &= ~2;
                 while (index != arg0->field2D) {
@@ -309,7 +309,7 @@ s32 func_151A37C0(Game1D0840TimedObject *object) {
             inverse = 1.0f / distance;
             previous = &state->previous34;
             point = *previous;
-            age = state->field48 + D_800BE9A4;
+            age = state->field48 + frameDelta;
             ageStep = age * inverse;
             value = state->field20 + state->field24 * age;
             zStep = dz * inverse;
@@ -406,7 +406,7 @@ Gfx *func_151A3BE4(u8 *arg0, Gfx *arg1, s16 arg2) {
     if (*(s8 *)(arg0 + 0x2C) >= 2) {
         func_151D5D60(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
-            camera = (Vec3f *)&D_800DBFF0[arg2].unk2F8;
+            camera = (Vec3f *)&cameras[arg2].unk2F8;
             settings = *(Game1D0840RibbonSettings **)(arg0 + 0x98);
             records = *(Game1D0840RibbonPoint **)(arg0 + 0x94);
             flag = 1;
@@ -674,7 +674,7 @@ typedef struct Game1D0840EmitterPacket {
 f32 func_150ADA68(void);
 void *func_15130374(s32, u8, s32, u8, s32);
 extern f32 D_800A8D60;
-extern f32 D_800BE9A8;
+extern f32 frameDeltaInverse;
 
 void func_151A4638(f32 x, f32 y, f32 z, f32 velocityX, f32 velocityY,
                    f32 velocityZ, u8 *owner) {
@@ -705,7 +705,7 @@ void func_151A4638(f32 x, f32 y, f32 z, f32 velocityX, f32 velocityY,
     packet.position.x = x;
     packet.position.y = y;
     packet.position.z = z;
-    scale = D_800A8D60 * D_800BE9A8;
+    scale = D_800A8D60 * frameDeltaInverse;
     packet.velocity.x = -velocityX * scale;
     packet.velocity.y = -velocityY * scale;
     packet.flags58 = 0xD;
@@ -734,7 +734,6 @@ void func_151A4638(f32 x, f32 y, f32 z, f32 velocityX, f32 velocityY,
         func_10022EC0(result + 0xA8, parameters, 0xC);
     }
 }
-extern s32 D_800BE9E4;
 
 s32 func_151A483C(u8 *arg0, s32 arg1) {
     u8 *temp_v0 = arg0 + 0xA8;
@@ -743,7 +742,7 @@ s32 func_151A483C(u8 *arg0, s32 arg1) {
         *(s8 *)((u8 *)arg0 + 0x2B) = (s8) (*(s16 *)((u8 *)arg0 + 0xAE) * *(s16 *)(arg0 + 0x1A));
     }
     if (*(s16 *)(arg0 + 0x1A) < *(s16 *)((u8 *)temp_v0 + 8)) {
-        f32 temp_fv0 = *(s16 *)((u8 *)temp_v0 + 0xA) * D_800BE9E4;
+        f32 temp_fv0 = *(s16 *)((u8 *)temp_v0 + 0xA) * frameTicks;
 
         *(f32 *)((u8 *)arg0 + 0x38) = *(f32 *)((u8 *)arg0 + 0x38) + temp_fv0;
         *(f32 *)((u8 *)arg0 + 0x3C) = *(f32 *)((u8 *)arg0 + 0x3C) + temp_fv0;
@@ -757,7 +756,6 @@ s32 func_151A483C(u8 *arg0, s32 arg1) {
     }
     return 1;
 }
-extern s32 D_800BE9E4;
 
 s32 func_151A4900(u8 *arg0, s32 arg1) {
     u8 *temp_v1 = arg0 + 0xA8;
@@ -766,7 +764,7 @@ s32 func_151A4900(u8 *arg0, s32 arg1) {
         *(s8 *)((u8 *)arg0 + 0x2B) = (s8) (*(s16 *)((u8 *)arg0 + 0xAE) * *(s16 *)(arg0 + 0x1A));
     }
     if (*(s16 *)(arg0 + 0x1A) < *(s16 *)((u8 *)temp_v1 + 8)) {
-        f32 temp_fv0 = *(s16 *)((u8 *)temp_v1 + 0xA) * D_800BE9E4;
+        f32 temp_fv0 = *(s16 *)((u8 *)temp_v1 + 0xA) * frameTicks;
 
         *(f32 *)((u8 *)arg0 + 0x38) = *(f32 *)((u8 *)arg0 + 0x38) + temp_fv0;
         *(f32 *)((u8 *)arg0 + 0x3C) = *(f32 *)((u8 *)arg0 + 0x3C) + temp_fv0;
@@ -874,7 +872,7 @@ void func_151A4A38(u8 *object) {
     }
     if ((*(void **) (((u8 *) state->field_0) + 0x1D4) != 0) &&
         ((((u8 *) state->field_0)[0x74] & 0xF) != 0xF)) {
-        state->field_C += state->field_8 * D_800BE9A4;
+        state->field_C += state->field_8 * frameDelta;
         if (state->field_C > 1.0f) {
             angle = (*(u16 *) (((u8 *) state->field_0) + 0x76) >> 8) - 0x40;
             func_15143134(&state->field_14, &position.x,

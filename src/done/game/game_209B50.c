@@ -117,14 +117,14 @@ typedef struct Game209B50SpawnState {
     u8 useTable;
 } Game209B50SpawnState;
 extern f32 D_800AB528, D_800AB52C, D_800AB530, D_800AB534;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_151DC97C(u8 *arg0) {
     Game209B50SpawnState *state;
     Game209B50SpawnPacket packet;
 
     state = (Game209B50SpawnState *)(arg0 + 0x28);
-    state->counter += (D_800AB528 + func_150ADA68() * D_800AB52C) * D_800BE9A4;
+    state->counter += (D_800AB528 + func_150ADA68() * D_800AB52C) * frameDelta;
     if (state->counter > 1.0f) {
         Game209B50SpawnExtension extension;
         extension.z = D_800AB530;

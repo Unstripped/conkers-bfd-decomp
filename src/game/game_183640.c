@@ -126,8 +126,8 @@ void *streakSpawn(s32 arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4);
 void func_15156388(s32 arg0, u8 arg1, s32 arg2) {
     streakSpawn(arg0, arg1, arg2, 0xFF, 0);
 }
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 
 void func_151563B8(u8 *arg0) {
     s32 value;
@@ -136,18 +136,18 @@ void func_151563B8(u8 *arg0) {
 
     expired = 0;
     if (arg0[0x40] & 1) {
-        *(s16 *)(arg0 + 0x42) = *(s16 *)(arg0 + 0x42) - D_800BE9E4;
+        *(s16 *)(arg0 + 0x42) = *(s16 *)(arg0 + 0x42) - frameTicks;
         if (*(s16 *)(arg0 + 0x42) < 0) {
             expired = 1;
         }
     }
     if (expired == 0) {
-        *(f32 *)(arg0 + 0x10) += *(f32 *)(arg0 + 0x1C) * D_800BE9A4;
-        *(f32 *)(arg0 + 0x14) += *(f32 *)(arg0 + 0x20) * D_800BE9A4;
-        *(f32 *)(arg0 + 0x18) += *(f32 *)(arg0 + 0x24) * D_800BE9A4;
-        *(f32 *)(arg0 + 0x28) += *(f32 *)(arg0 + 0x34) * D_800BE9A4;
-        *(f32 *)(arg0 + 0x2C) += *(f32 *)(arg0 + 0x38) * D_800BE9A4;
-        *(f32 *)(arg0 + 0x30) += *(f32 *)(arg0 + 0x3C) * D_800BE9A4;
+        *(f32 *)(arg0 + 0x10) += *(f32 *)(arg0 + 0x1C) * frameDelta;
+        *(f32 *)(arg0 + 0x14) += *(f32 *)(arg0 + 0x20) * frameDelta;
+        *(f32 *)(arg0 + 0x18) += *(f32 *)(arg0 + 0x24) * frameDelta;
+        *(f32 *)(arg0 + 0x28) += *(f32 *)(arg0 + 0x34) * frameDelta;
+        *(f32 *)(arg0 + 0x2C) += *(f32 *)(arg0 + 0x38) * frameDelta;
+        *(f32 *)(arg0 + 0x30) += *(f32 *)(arg0 + 0x3C) * frameDelta;
         if (arg0[0x40] & 8) {
             value = *(s16 *)(arg0 + 0x42);
             if (value < *(s16 *)(arg0 + 0x4E)) {
@@ -327,7 +327,7 @@ void func_15156B54(u8 *arg0) {
     s16 *timers;
     Game183640Light light;
     s32 position[3];
-    *(s16 *)(arg0 + 0x2C) -= D_800BE9E4;
+    *(s16 *)(arg0 + 0x2C) -= frameTicks;
     if (*(s16 *)(arg0 + 0x2C) < 0) {
         row = func_150ADA20() % 3U;
         index = func_150ADA20() % 10U;

@@ -42,7 +42,7 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 f32 func_15144528(f32, f32, f32);
 extern f32 D_800AB0A8, D_800AB0AC;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151D15D0 CURRENT (1558) */
 s32 func_151D15D0(u8 *arg0) {
@@ -68,7 +68,7 @@ s32 func_151D15D0(u8 *arg0) {
     state = *(Game1FEA80TrailState **)(arg0 + 0x98);
     points = *(Game1FEA80TrailPoint **)(arg0 + 0x94);
     ownerBase = state->owner;
-    if (D_800BE9E4 > 0) {
+    if (frameTicks > 0) {
         owner = ownerBase + 0x28;
         *(Vec3f *)(arg0 + 0x10) = *(Vec3f *)(owner + 0x18);
         *(u16 *)(arg0 + 0x1E) |= 4;

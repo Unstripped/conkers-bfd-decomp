@@ -33,7 +33,7 @@ void func_150C66F0(void *arg0) {
 }
 
 f32 func_150ADA68();                                /* extern */
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s8 func_150C673C(u8 *arg0) {
     s8 var_a2;
@@ -45,7 +45,7 @@ s8 func_150C673C(u8 *arg0) {
         var_a2 = 0;
     }
     timer->unk4 = 0;
-    timer->unk14 = timer->unk14 - D_800BE9E4;
+    timer->unk14 = timer->unk14 - frameTicks;
     if (timer->unk14 < 0) {
         timer->unk14 = timer->unk16 + (func_150ADA20() % (u32) (timer->unk18 + 1));
         timer->unk10 = timer->unk8 + (timer->unkC * func_150ADA68());

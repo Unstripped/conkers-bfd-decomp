@@ -32,7 +32,7 @@ void func_15040350(s32 arg0, s32 arg1) {
     gfxValidateDisplayList((u32 *)arg0, arg1, NULL);
 }
 extern s32 D_8003C8E0;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 void func_10007DA0(void);
 void func_150AD770(void);
 void func_15040CC8(s32);
@@ -74,18 +74,18 @@ void gfxValidateDisplayList(u32 *arg0, u32 end, u32 *parent) {
                 func_15040CC8((s32)cmd);
                 D_8003C8E0 = 0xC00005B;
                 func_150AD770();
-                D_800BE9C0 = 1 - D_800BE9C0;
+                drawBufferIndex = 1 - drawBufferIndex;
                 func_10007DA0();
-                D_800BE9C0 = 1 - D_800BE9C0;
+                drawBufferIndex = 1 - drawBufferIndex;
             }
             if (D_800C68A1 > 0) {
                 D_800C68A1--;
             } else {
                 D_8003C8E0 = 0xC00005B;
                 func_150AD770();
-                D_800BE9C0 = 1 - D_800BE9C0;
+                drawBufferIndex = 1 - drawBufferIndex;
                 func_10007DA0();
-                D_800BE9C0 = 1 - D_800BE9C0;
+                drawBufferIndex = 1 - drawBufferIndex;
             }
             break;
         case (s8)0xE7: /* G_RDPPIPESYNC */
@@ -195,18 +195,18 @@ void gfxValidateDisplayList(u32 *arg0, u32 end, u32 *parent) {
             D_800C68A0 = 0;
             D_8003C8E0 = 0xC00005B;
             func_150AD770();
-            D_800BE9C0 = 1 - D_800BE9C0;
+            drawBufferIndex = 1 - drawBufferIndex;
             func_10007DA0();
-            D_800BE9C0 = 1 - D_800BE9C0;
+            drawBufferIndex = 1 - drawBufferIndex;
         }
         if (error) {
             error = 0;
             func_15040CC8((s32)cmd);
             D_8003C8E0 = 0xC00005B;
             func_150AD770();
-            D_800BE9C0 = 1 - D_800BE9C0;
+            drawBufferIndex = 1 - drawBufferIndex;
             func_10007DA0();
-            D_800BE9C0 = 1 - D_800BE9C0;
+            drawBufferIndex = 1 - drawBufferIndex;
         }
         cmd += 2;
     }

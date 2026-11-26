@@ -318,7 +318,7 @@ void func_15002008(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 *arg4) {
     func_15001B5C(0);
 }
 
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern s16 *D_800DBE44;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15002248 CURRENT (3769) */
@@ -342,7 +342,7 @@ s32 func_15002248(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     s16 **source;
     s16 *point;
 
-    highMask = 1 << (D_80082FA0 + 1);
+    highMask = 1 << (maxPlayerIndex + 1);
     lowMask = highMask - 1;
     highMask = -highMask;
     func_150492CC((f32)(arg1 - arg0), 32000.0f, (f32)(arg3 - arg2));

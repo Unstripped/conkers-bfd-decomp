@@ -15,7 +15,7 @@ typedef struct GameCollisionHeightActor {
     u8 pad31C[0x10];
 } GameCollisionHeightActor;
 
-extern GameCollisionHeightActor D_800CC2D0[];
+extern GameCollisionHeightActor actors[];
 extern u8 D_800CC3D4;
 extern s32 D_800DBEF4;
 extern s32 D_800DBF94;
@@ -27,13 +27,13 @@ void func_150AF200(s32 arg0, s32 arg1) {
         delta = (s32)((u32)func_151149AC((u8)arg0) - (u32)D_800DBEF4);
         delta /= 160;
         if (*(s32 *)((u32)D_800DBF94 + (u32)delta * 4U) & 1) {
-            func_1505D024(&D_800CC2D0, 0x3F, 0x6E00, -1);
+            func_1505D024(&actors, 0x3F, 0x6E00, -1);
             return;
         }
         delta = (s32)((u32)func_151149AC((u8)arg1) - (u32)D_800DBEF4);
         delta /= 160;
         if (*(s32 *)((u32)D_800DBF94 + (u32)delta * 4U) & 1) {
-            func_1505D024(&D_800CC2D0, 0x3F, 0xEE00, -1);
+            func_1505D024(&actors, 0x3F, 0xEE00, -1);
         }
     }
 }
@@ -73,7 +73,7 @@ typedef struct GameAF328Extension {
     f32 x, y, scale;
 } GameAF328Extension;
 f32 func_150ADA68(void);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 void *func_10022EC0(void *, const void *, u32);
 
 void func_150AF328(u8 *arg0) {
@@ -81,7 +81,7 @@ void func_150AF328(u8 *arg0) {
     GameAF328Packet packet;
 
     state = (GameAF328State *)(arg0 + 0x28);
-    state->counter += (1352.0f + func_150ADA68() * 1698.0f) * 0.0001f * D_800BE9A4;
+    state->counter += (1352.0f + func_150ADA68() * 1698.0f) * 0.0001f * frameDelta;
     if (state->counter > 1.0f) {
         GameAF328Extension extension;
         extension.scale = 0.97047f;
@@ -218,7 +218,7 @@ typedef struct GameDC6B0SmokeMotion {
 u8 func_151D8E6C(void);
 extern f32 D_8009F7D0;
 extern f32 D_8009F7D4;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150AF7C4(GameDC6B0SmokeSource *arg0) {
     u8 *result;
@@ -230,7 +230,7 @@ void func_150AF7C4(GameDC6B0SmokeSource *arg0) {
     GameDC6B0SmokePacket spark;
 
     timers = &arg0->timers;
-    timers->puff -= D_800BE9E4;
+    timers->puff -= frameTicks;
     if (timers->puff < 0) {
         puff.motion.x = func_150ADA68() * 280.0f + -140.0f;
         puff.motion.y = func_150ADA68() * 50.0f;
@@ -275,7 +275,7 @@ void func_150AF7C4(GameDC6B0SmokeSource *arg0) {
         }
         timers->puff = func_150ADA20() % 41U + 45;
     }
-    timers->spark -= D_800BE9E4;
+    timers->spark -= frameTicks;
     if (timers->spark < 0) {
         spark.x = func_150ADA68() * 280.0f + -140.0f;
         spark.y = func_150ADA68() * 200.0f + -100.0f;
@@ -320,7 +320,7 @@ s32 func_150AFBF4(u8 *arg0) {
     f32 *temp_v1;
 
     temp_v1 = (f32 *)(arg0 + 0x70);
-    temp_v1[2] = (temp_v1[3] * D_800BE9A4) + temp_v1[2];
+    temp_v1[2] = (temp_v1[3] * frameDelta) + temp_v1[2];
     temp_v1[2] = func_15144B68(temp_v1[2]);
     *(f32 *)((u8 *)arg0 + 0x10) = (f32) (temp_v1[0] + (temp_v1[1] * func_15047D60(temp_v1[2])));
     return 1;
@@ -330,7 +330,7 @@ void func_1516D99C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s
 void func_150AFC68(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
     func_1516D99C(1, 0, 0, 0xD, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0, 1, 0, 0, 0, 0, 0xAA, 0xAA, 0xAA, 0xAA, arg2, arg3, 0, arg0, 0xF0, 0x50, 0x50, 1, 4, 0, 1, 0, 0, 0, arg1, 0, (u8) (s32) arg4, arg5);
 }
-extern u8 D_800C3E78;
+extern u8 currentActorIndex;
 extern void *D_800DCE94;
 extern s8 D_800DD190;
 extern s32 D_800DD198;
@@ -342,7 +342,7 @@ void func_150AFDB0(void) {
     D_800DD190++;
     while (node != 0) {
         ((u8 **)&D_800DD198)[D_800DD190] = *(u8 **)(node + 8);
-        if (D_800C3E78 == node[0x3F]) {
+        if (currentActorIndex == node[0x3F]) {
             func_1516972C(node);
         }
         node = ((u8 **)&D_800DD198)[D_800DD190];
@@ -352,7 +352,7 @@ void func_150AFDB0(void) {
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150E1AB0(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 void func_150E2DB4(s32, u8, s16, s32, f32, f32, f32, f32, f32, f32, s16, s16, u16, u8);
-extern void *D_800D154C;
+extern void *currentActor;
 
 void func_150AFE64(s32 arg0) {
     f32 near_x;
@@ -366,7 +366,7 @@ void func_150AFE64(s32 arg0) {
     void *matrix[1];
     u8 *matrices;
 
-    matrices = *(u8 **)((u8 *)D_800D154C + 0x1D4);
+    matrices = *(u8 **)((u8 *)currentActor + 0x1D4);
     if (matrices != 0) {
         if (arg0 == 0) {
             index = 3;
@@ -386,7 +386,7 @@ void func_150AFE64(s32 arg0) {
                      40.0f, 0.0f, 2.0f, 120.0f, 60, 35,
                      0, 0, 0, 0, 0, 0, 0, 0, 0,
                      0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-        arg0 = (s32)D_800D154C;
+        arg0 = (s32)currentActor;
         func_150E2DB4(arg0, *((u8 *)arg0 + 0x3B),
                      (s16)index, -1, 0.0f, 0.0f, -39.0f,
                      0.0f, 0.0f, -150.0f, 3, 255, 4, 0);

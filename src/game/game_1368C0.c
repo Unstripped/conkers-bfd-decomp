@@ -65,7 +65,7 @@ extern void (*D_80088C64[])(void *, Vec3f *,
     Vec3f *, Vec3f *);
 extern Vec3f D_800A24B0[], D_800A2520[];
 extern struct { f32 weights[6]; f32 total; } D_800A2504;
-extern f32 D_800A251C, D_800BE9A4;
+extern f32 D_800A251C, frameDelta;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151094FC CURRENT (1575) */
 void func_151094FC(void *arg0) {
@@ -90,7 +90,7 @@ void func_151094FC(void *arg0) {
         *(s16 *)((u8 *)arg0 + 0xE) = -1;
         return;
     }
-    state->zero += state->value * D_800A251C * D_800BE9A4;
+    state->zero += state->value * D_800A251C * frameDelta;
     if ((state->field_11 != -1) && (*(s32 *)((u8 *)source + 0x1D4) != 0)) {
         if (state->zero > 1.0f) {
             savedSource = source;
@@ -468,7 +468,7 @@ void func_15109FB8(u8 *arg0) {
     Game1368C0Spawn *state;
 
     state = (Game1368C0Spawn *)(arg0 + 0x28);
-    state->zero += state->value * D_800A251C * D_800BE9A4;
+    state->zero += state->value * D_800A251C * frameDelta;
     if (state->field_D != -1) {
         state = (Game1368C0Spawn *)(arg0 + 0x28);
         if (state->zero > 1.0f) {
@@ -580,7 +580,7 @@ void func_1510A40C(u8 *arg0) {
         *(s16 *)(arg0 + 0xE) = -1;
         return;
     }
-    state->zero += (state->value_1 + func_150ADA68() * state->value_2) * D_800BE9A4;
+    state->zero += (state->value_1 + func_150ADA68() * state->value_2) * frameDelta;
     if (state->zero > 1.0f && *(s32 *)(source + 0x1D4) != 0) {
         transform = *(s32 *)(source + 0x1D4) + 0x240;
         func_15143134(&D_800A2604.x, &origins[0].x, transform);

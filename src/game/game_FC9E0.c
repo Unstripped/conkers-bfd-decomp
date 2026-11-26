@@ -20,21 +20,21 @@ typedef struct GameCollisionHeightActor {
     u8 pad31C[0x10];
 } GameCollisionHeightActor;
 
-extern GameCollisionHeightActor D_800CC2D0[];
+extern GameCollisionHeightActor actors[];
 
 void func_150CF530(s32 arg0) {
-    func_151CF898(&D_800CC2D0[0], D_800CC2D0[0].y + 300.0f, -10000.0f);
+    func_151CF898(&actors[0], actors[0].y + 300.0f, -10000.0f);
 }
 extern s32 D_80088890;
 extern s32 D_80088894;
 extern s32 D_80088898;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150CF578(s32 arg0) {
     s32 count;
     s32 temp_v1;
 
-    count = D_800BE9E4;
+    count = frameTicks;
     D_80088890 += count * 0x1A;
     temp_v1 = count * 0x1C;
     D_80088894 -= temp_v1;
@@ -53,7 +53,7 @@ GameFC9E0Command *func_150CF5E8(GameFC9E0Command *arg0) {
     return arg0;
 }
 void *func_10022EC0(void *, const void *, u32);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 
 void func_150CF680(s16 arg0, u8 arg1, s32 arg2) {
     struct {
@@ -107,7 +107,7 @@ void func_150CF680(s16 arg0, u8 arg1, s32 arg2) {
     spawn.packet.field34 = 0x44;
     spawn.packet.field38 = 0x80;
     spawn.packet.field3C = 0x20;
-    spawn.packet.field44 = D_80082FA0;
+    spawn.packet.field44 = maxPlayerIndex;
     spawn.packet.field48 = spawn.packet.field4C = 1.0f;
     spawn.packet.field50 = spawn.packet.field54 = 0.0f;
     result = func_1515548C(&spawn.packet, 0xC, 0, 0, 0x10, arg1, arg2);
@@ -120,7 +120,7 @@ f32 func_150ADA68(void);
 extern s32 (*D_8008FCD0[])(void);
 extern f32 D_800A0860, D_800A0864, D_800A0868, D_800A086C;
 extern f32 D_800A0870, D_800A0874;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 typedef struct GameFC9E0Position2 {
     f32 x, y;
@@ -167,7 +167,7 @@ s32 func_150CF800(void *arg0) {
 
     if (*(u8 *)((u8 *)arg0 + 0x70) & 1) {
         state = (GameFC9E0State *)((u8 *)arg0 + 0x70);
-        state->phase = state->phase + D_800A0860 * D_800BE9A4;
+        state->phase = state->phase + D_800A0860 * frameDelta;
         phase = state->phase;
         if (phase >= 1.0f) {
             state->phase = 1.0f;
@@ -201,7 +201,7 @@ s32 func_150CF800(void *arg0) {
             packet.field4C = 1.0f;
             packet.field54 = 0.0f;
             packet.field50 = 0.0f;
-            packet.field44 = D_80082FA0;
+            packet.field44 = maxPlayerIndex;
             if (selectedCount > 0) {
                 phase = 2.0f;
                 do {

@@ -37,7 +37,7 @@ Game1D2480Effect *func_151A4FD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     return effect;
 }
 void func_10011FA0(s32, void *);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_151A5070(u8 *arg0) {
     s32 temp_v0;
@@ -46,7 +46,7 @@ void func_151A5070(u8 *arg0) {
 
     temp_v0 = *(s32 *)((u8 *)arg0 + 0x10);
     if (temp_v0 != 0) {
-        temp_v0 -= D_800BE9E4;
+        temp_v0 -= frameTicks;
         if (temp_v0 <= 0) {
             func_1516972C(arg0);
             return;
@@ -57,7 +57,7 @@ void func_151A5070(u8 *arg0) {
         func_10011FA0(2, arg0);
     }
     var_v0 = *(u8 *)((u8 *)arg0 + 0x15);
-    temp_t8 = D_800BE9E4 << 1;
+    temp_t8 = frameTicks << 1;
     if (*(u8 *)((u8 *)arg0 + 0x18) == 0) {
         var_v0 -= temp_t8;
         if (var_v0 < 0x90) {
@@ -102,7 +102,7 @@ Game1D2480Command *func_15142FBC(Game1D2480Command *, s32, s32, u8 *);
 extern s32 D_8002AAE8[];
 extern s32 D_800BE620;
 extern Game1D2480View *D_800BE628;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 void func_151A5170(Game1D2480Command *arg0, Game1D2480Effect *arg1, s32 arg2) {
     s32 y;
@@ -141,7 +141,7 @@ void func_151A5170(Game1D2480Command *arg0, Game1D2480Effect *arg1, s32 arg2) {
                 rows = D_800BE628[(u8)arg1->field_1A].top + height - y;
             }
             { Game1D2480Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-            { Game1D2480Command *command = arg0++; command->w0 = _SHIFTL(0xFD, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(D_800BE620 - 1, 0, 12); command->w1 = D_8002AAE8[D_800BE9C0]; }
+            { Game1D2480Command *command = arg0++; command->w0 = _SHIFTL(0xFD, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(D_800BE620 - 1, 0, 12); command->w1 = D_8002AAE8[drawBufferIndex]; }
             { Game1D2480Command *command = arg0++; command->w0 = _SHIFTL(0xF5, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(((columns * 2) + 7) >> 3, 9, 9) | _SHIFTL(0, 0, 9); command->w1 = _SHIFTL(7, 24, 3) | _SHIFTL(0, 20, 4) | _SHIFTL(2, 18, 2) | _SHIFTL(0, 14, 4) | _SHIFTL(0, 10, 4) | _SHIFTL(2, 8, 2) | _SHIFTL(0, 4, 4) | _SHIFTL(0, 0, 4); }
             { Game1D2480Command *command = arg0++; command->w0 = _SHIFTL(0xF4, 24, 8) | _SHIFTL(left << 2, 12, 12) | _SHIFTL(y << 2, 0, 12); command->w1 = _SHIFTL(7, 24, 3) | _SHIFTL((left + columns - 1) << 2, 12, 12) | _SHIFTL(((y + rows) - 1) << 2, 0, 12); }
             { Game1D2480Command *command = arg0++; command->w0 = _SHIFTL(0xF5, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(((columns * 2) + 7) >> 3, 9, 9) | _SHIFTL(0, 0, 9); command->w1 = _SHIFTL(0, 24, 3) | _SHIFTL(0, 20, 4) | _SHIFTL(2, 18, 2) | _SHIFTL(0, 14, 4) | _SHIFTL(0, 10, 4) | _SHIFTL(2, 8, 2) | _SHIFTL(0, 4, 4) | _SHIFTL(0, 0, 4); }

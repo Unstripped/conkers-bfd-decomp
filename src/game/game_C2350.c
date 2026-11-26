@@ -14,7 +14,7 @@
 
 void func_150A7A48(void *, void *, void *);
 void func_151EFEB8(void *, s32);
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern s32 D_800BE628;
 extern u8 *D_800DC2A0[];
 extern u8 D_800D2CA8[];
@@ -23,8 +23,8 @@ void func_15094EA0(s32 arg0) {
     u8 sp58[0x40];
     u8 sp18[0x40];
 
-    func_151EFEB8(sp58, (s32)(D_800DC2A0[D_800BE9C0] + (arg0 << 6)));
-    func_151EFEB8(sp18, (s32)((u8 *)D_800BE628 + (arg0 * 0x180) + (D_800BE9C0 << 6) + 0x100));
+    func_151EFEB8(sp58, (s32)(D_800DC2A0[drawBufferIndex] + (arg0 << 6)));
+    func_151EFEB8(sp18, (s32)((u8 *)D_800BE628 + (arg0 * 0x180) + (drawBufferIndex << 6) + 0x100));
     func_150A7A48(sp58, sp18, D_800D2CA8 + arg0 * 0x40);
 }
 extern s32 D_800873D0;
@@ -237,7 +237,7 @@ GameC2350Command *func_15095760(GameC2350Command *arg0, s16 *input) {
         return arg0;
     }
     { GameC2350Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-    { GameC2350Command *command = arg0++; command->w0 = _SHIFTL(0xEE, 24, 8); command->w1 = _SHIFTL((s32)((sp3C / sp38 * ((GameC2350Record *)D_800BE628)[D_80082FA4].viewports[D_800BE9C0].scale[2] + ((GameC2350Record *)D_800BE628)[D_80082FA4].viewports[D_800BE9C0].translate[2]) * 32.0f), 16, 16) | _SHIFTL(0, 0, 16); }
+    { GameC2350Command *command = arg0++; command->w0 = _SHIFTL(0xEE, 24, 8); command->w1 = _SHIFTL((s32)((sp3C / sp38 * ((GameC2350Record *)D_800BE628)[D_80082FA4].viewports[drawBufferIndex].scale[2] + ((GameC2350Record *)D_800BE628)[D_80082FA4].viewports[drawBufferIndex].translate[2]) * 32.0f), 16, 16) | _SHIFTL(0, 0, 16); }
     return (GameC2350Command *)func_15095A90((s32)arg0, input, sp44, sp40, sp38, 1, 0, 0, 0);
 }
 s32 func_1509563C(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32); /* extern */

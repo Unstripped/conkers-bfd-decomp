@@ -14,7 +14,7 @@
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
 f32 func_15144B68(f32);                             /* extern */
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 typedef struct {
     f32 out;
@@ -32,13 +32,13 @@ s32 func_151B9214(u8 *arg0) {
     Osc151B9214 *s;
 
     s = (Osc151B9214 *)(arg0 + 0x170);
-    s->phase += s->speed * D_800BE9A4;
+    s->phase += s->speed * frameDelta;
     s->phase = func_15144B68(s->phase);
     s->out = func_15047D60(s->phase) * s->amp;
     if (s->timer > 0.0f) {
-        s->timer -= D_800BE9A4;
-        s->speed += s->speedRate * D_800BE9A4;
-        s->amp = s->amp + s->ampRate * D_800BE9A4;
+        s->timer -= frameDelta;
+        s->speed += s->speedRate * frameDelta;
+        s->amp = s->amp + s->ampRate * frameDelta;
     } else {
         s->speed += (s->targetSpeed - s->speed) * 0.0234f;
         s->amp += (s->targetAmp - s->amp) * 0.0234f;

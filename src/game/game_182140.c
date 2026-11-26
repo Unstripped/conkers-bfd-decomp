@@ -15,7 +15,7 @@
 typedef s32 (*Game182140Callback)(u8 *, s8);
 
 extern Game182140Callback D_8008ACC8[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15154C90(u8 *arg0) {
     s32 index;
@@ -23,7 +23,7 @@ void func_15154C90(u8 *arg0) {
 
     should_free = 0;
     if (*(u16 *)(arg0 + 0x24) & 1) {
-        *(s16 *)(arg0 + 0x22) = *(s16 *)(arg0 + 0x22) - D_800BE9E4;
+        *(s16 *)(arg0 + 0x22) = *(s16 *)(arg0 + 0x22) - frameTicks;
         if (*(s16 *)(arg0 + 0x22) < 0) {
             should_free = 1;
         }

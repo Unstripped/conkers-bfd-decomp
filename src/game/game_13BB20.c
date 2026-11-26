@@ -238,7 +238,7 @@ extern Game13BB20Node *D_800DBDC8;
 extern f32 D_800DBDCC;
 extern f32 D_800DBDD0;
 extern s16 D_800DBE30[];
-extern u8 *D_800DBFF0;
+extern u8 *cameras;
 
 void func_1510FC34(s32 arg0) {
     Game13BB20Node *node;
@@ -249,7 +249,7 @@ void func_1510FC34(s32 arg0) {
 
     D_800DBDC0 = arg0;
     x = arg0 * 0x9A0;
-    state = D_800DBFF0 + x;
+    state = cameras + x;
     x = (s32)*(f32 *)(state + 0x2F8);
     z = (s32)*(f32 *)(state + 0x300);
     D_800DBDCC = (f32)x;

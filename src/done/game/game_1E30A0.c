@@ -132,14 +132,14 @@ extern f32 D_800AA434;
 extern f32 D_800AA438;
 extern f32 D_800AA43C;
 extern f32 D_800AA440;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 typedef struct Game1E30A0Wobble { f32 a; f32 b; } Game1E30A0Wobble;
 typedef struct Game1E30A0Actor { u8 pad0[0x18]; f32 f18; f32 f1C; u8 pad20[0x18]; f32 x; f32 y; f32 z; u8 pad44[0x170-0x44]; Game1E30A0Wobble s; } Game1E30A0Actor;
 void func_151B5E94(Game1E30A0Actor *arg0) {
     f32 value;
     Game1E30A0Wobble *values = &arg0->s;
-    values->a += D_800AA434 * D_800BE9A4;
+    values->a += D_800AA434 * frameDelta;
     if (values->a > D_800AA438) {
         values->a = 0.0f;
         func_10010F88(0x502, 0x5DC0U, 0, 0, -1, (s32)arg0->x, (s32)arg0->y, (s32)arg0->z, 0x64, 0x1F4);

@@ -119,7 +119,7 @@ f32 func_15142B04(f32);
 f32 func_15142B44(f32);
 void *func_151D8868(s8 *, s32, u8, s32);
 extern s32 D_800BE9E8;
-extern s32 D_800DBFF0;
+extern s32 cameras;
 
 void *func_150E7994(s16 arg0, f32 arg1, u8 arg2, s32 arg3) {
     void *result;
@@ -135,7 +135,7 @@ void *func_150E7994(s16 arg0, f32 arg1, u8 arg2, s32 arg3) {
     if (arg0 < 2) {
         return NULL;
     }
-    func_1512D748((void *)(D_800BE9E8 * 0x9A0 + D_800DBFF0), 0, 1);
+    func_1512D748((void *)(D_800BE9E8 * 0x9A0 + cameras), 0, 1);
     cue.kind = 1;
     cue.duration = func_150ADA20() % 11U + 0x1E;
     cue.field4 = 8;
@@ -195,7 +195,7 @@ typedef struct Game114B80PointEffect {
 
 void func_150E75A0(void *, f32, s16, u8, u8, u8, s16, s16, s32, s32, u8, s32);
 void func_10010F30(s32, s32, s32, s32, s32);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_150E7C9C(Game114B80PointEffect *arg0) {
     u8 flags;
@@ -206,7 +206,7 @@ void func_150E7C9C(Game114B80PointEffect *arg0) {
     Game114B80PointQueue *queue;
 
     queue = &arg0->queue;
-    arg0->queue.pending += arg0->queue.rate * D_800BE9A4;
+    arg0->queue.pending += arg0->queue.rate * frameDelta;
     while ((queue->pending > 1.0f) && (queue->index != queue->count)) {
         point[0] = queue->points[queue->index * 2];
         point[1] = queue->points[queue->index * 2 + 1];
@@ -401,7 +401,7 @@ void func_150E8470(void *arg0) {
     GameE8470State *state;
 
     state = (GameE8470State *)((u8 *)arg0 + 0x28);
-    state->pending += (D_800A1368 + func_150ADA68() * D_800A136C) * D_800BE9A4;
+    state->pending += (D_800A1368 + func_150ADA68() * D_800A136C) * frameDelta;
     if (state->pending > 1.0f) {
         f32 speedScale;
         packet.field1D = 0x6C;

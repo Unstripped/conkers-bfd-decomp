@@ -77,7 +77,7 @@ typedef struct GameC3E20Packet {
 } GameC3E20Packet;
 
 void func_1512D560(void *, s32, s32);
-extern u8 *D_800DBFF0;
+extern u8 *cameras;
 extern s32 D_800DC020;
 extern s32 D_800D2E30[];
 extern u8 D_800BE9A0;
@@ -99,7 +99,7 @@ s32 func_15096A68(s32 arg0) {
         s32 poseIndex;
         actorIndex = entry->actor;
         poseIndex = entry->pose;
-        actor = (GameC3E20Actor *)(D_800DBFF0 + actorIndex * 0x9A0);
+        actor = (GameC3E20Actor *)(cameras + actorIndex * 0x9A0);
         D_800D2DB8 = actor->value;
         D_800D2DB4 = 1;
         D_800DBFF4[actorIndex] = 3;
@@ -126,7 +126,7 @@ s32 func_15096A68(s32 arg0) {
     case 2: {
         GameC3E20Actor *actor;
         entry->timer -= D_800BE9A0;
-        actor = (GameC3E20Actor *)(D_800DBFF0 + entry->actor * 0x9A0);
+        actor = (GameC3E20Actor *)(cameras + entry->actor * 0x9A0);
         if (actor->child->active == 0) {
             entry->timer = 0;
         }
@@ -170,12 +170,12 @@ void func_15096D08(void) {
         }
     }
 }
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern s32 D_800D3840;
 extern s8 D_800C365C;
 extern s32 D_80089520;
 extern f32 D_800D2DB0;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 extern s32 D_800DC310[][26];
 s32 func_15084000(s32);
 void func_151254F4(void *, s32);
@@ -186,8 +186,8 @@ void func_1512D748(void *, s32, s32);
 s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
     u8 *actor;
 
-    actor = D_800DBFF0 + arg0 * 0x9A0;
-    if (D_80082FA0 < arg0) {
+    actor = cameras + arg0 * 0x9A0;
+    if (maxPlayerIndex < arg0) {
         return 0;
     }
     switch (arg1) {
@@ -258,13 +258,13 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
         D_800C365C = 0;
         func_1512D560(actor, 5, 0);
         func_1512D560(actor, 7, (s32)packet);
-        *(s32 *)(D_800CC2D0 + 0x25C) |= 0x200;
+        *(s32 *)(actors + 0x25C) |= 0x200;
     }
         break;
     case 11:
         func_1512D560(actor, 6, 0);
         D_800D2DB4 = 0;
-        *(s32 *)(D_800CC2D0 + 0x25C) &= ~0x200;
+        *(s32 *)(actors + 0x25C) &= ~0x200;
         break;
     case 14:
         *(f32 *)(actor + 0x2A4) = arg2[2];
@@ -389,8 +389,6 @@ f32 func_150AD900(f32 *, f32 *);
 u8 *func_1505EEF4(s32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern u8 *D_800DBFF0;
-extern s32 D_80082FA0;
 extern s32 D_800DC020;
 
 s32 func_1509759C(s32 arg0, s32 arg1, s32 *arg2) {
@@ -404,8 +402,8 @@ s32 func_1509759C(s32 arg0, s32 arg1, s32 *arg2) {
     f32 dz;
     GameC3E20Pose *pose;
 
-    view = (GameC3E20View *)(D_800DBFF0 + arg0 * 0x9A0);
-    if (D_80082FA0 < arg0) {
+    view = (GameC3E20View *)(cameras + arg0 * 0x9A0);
+    if (maxPlayerIndex < arg0) {
         return 0;
     }
     switch (arg1) {
@@ -446,14 +444,13 @@ fail:
 
 
 void func_1504917C(void *, void *);
-extern u8 *D_800DBFF0;
 extern s32 D_800D2E30[];
 
 void func_15097798(s32 arg0) {
     GameC3E20View *view;
     f32 direction[5];
 
-    view = (GameC3E20View *)(D_800DBFF0 + arg0 * 0x9A0);
+    view = (GameC3E20View *)(cameras + arg0 * 0x9A0);
     if (D_800D2DB4 != 0) {
         func_15048F90(&view->firstX, &view->secondX, direction + 2);
         func_1504917C(direction + 2, direction + 2);

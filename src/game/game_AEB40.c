@@ -50,7 +50,7 @@ s32 func_15081C20(void *arg0, void *arg1, GameAEB40State *arg2, s32 arg3, s32 ar
 extern s32 (*D_80086C90[])(GameAEB40State *, void *, s32);
 extern f32 D_8009CBE0;
 extern u8 *D_800DBEF4;
-extern s32 D_800CC2D0;
+extern s32 actors;
 
 typedef struct {
     f32 x;
@@ -125,7 +125,7 @@ void func_15081690(GameAEB40State *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     }
     func_100226F0(map, 0x19);
     for (i = 0; i < 0x19; i++) {
-        actor = (GameAEB40State *)((u8 *)&D_800CC2D0 + i * 0x32C);
+        actor = (GameAEB40State *)((u8 *)&actors + i * 0x32C);
         if (*(s32 *)actor == 0) {
             continue;
         }
@@ -156,7 +156,7 @@ void func_15081690(GameAEB40State *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
         if (self == i) {
             continue;
         }
-        actor = (GameAEB40State *)((u8 *)&D_800CC2D0 + i * 0x32C);
+        actor = (GameAEB40State *)((u8 *)&actors + i * 0x32C);
         if (*(s32 *)actor == 0) {
             continue;
         }
@@ -275,8 +275,7 @@ extern s16 *D_800D2110;
 extern u8 D_800D2138[];
 extern u8 D_800D9C10[];
 extern u8 *D_800D20FC;
-extern s32 D_800CC2D0;
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150825C0 CURRENT (1876) */
 s32 func_150825C0(s32 arg0, s32 arg1) {
@@ -332,16 +331,16 @@ s32 func_150825C0(s32 arg0, s32 arg1) {
             }
             count = D_8008FD8C;
             rejected = 1;
-            actor = (GameAEB40State *)&D_800CC2D0;
+            actor = (GameAEB40State *)&actors;
             if (count > 0) {
 scan_actor:
                 if (*(s32 *)actor == 0) {
-                    end = count * 0x32C + (u32)&D_800CC2D0;
+                    end = count * 0x32C + (u32)&actors;
                     goto advance_actor;
                 }
                 id = *(u8 *)((u32)actor + 0x127);
                 if (id == 0xFF) {
-                    end = count * 0x32C + (u32)&D_800CC2D0;
+                    end = count * 0x32C + (u32)&actors;
                     goto advance_actor;
                 }
                 if (((1U << (id & 31)) & *(u16 *)(D_800D2138 + 0x208)) &&
@@ -350,7 +349,7 @@ scan_actor:
                      (dx *= dx, dz *= dz, dx + dz <= radius))) {
                     rejected = 0;
                 } else {
-                    end = count * 0x32C + (u32)&D_800CC2D0;
+                    end = count * 0x32C + (u32)&actors;
 advance_actor:
                     actor = (GameAEB40State *)((u32)actor + 0x32C);
                     if ((u32)actor < end) {
@@ -367,7 +366,7 @@ advance_actor:
         allowed = 1;
         index = 0;
         objectOffset = 0;
-        if (D_80082FA0 >= 0) {
+        if (maxPlayerIndex >= 0) {
             matrix = D_800D9C10;
             do {
                 record = D_800D20FC + offset;
@@ -381,7 +380,7 @@ advance_actor:
                 index++;
                 objectOffset += 0x180;
                 matrix += 0x40;
-            } while (D_80082FA0 >= index);
+            } while (maxPlayerIndex >= index);
         }
         if (allowed == 0) {
             return 0;
@@ -446,7 +445,6 @@ void func_150829D8(GameAEB40State *arg0) {
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_AEB40/func_15082A44.s")
 void *func_1515D480(s32);                              /* extern */
-extern s32 D_80082FA0;
 
 void func_150832AC(u8 *arg0) {
     void *obj;
@@ -462,7 +460,7 @@ void func_150832AC(u8 *arg0) {
         } else {
             mode = temp;
         }
-        for (i = 0; i <= D_80082FA0; i++) {
+        for (i = 0; i <= maxPlayerIndex; i++) {
             ((void **)(arg0 + 0x304))[i] = func_1515D480(mode);
         }
         if (((s32 *)(arg0 + 0x300))[i] != 0) {
@@ -595,7 +593,6 @@ s32 func_15083568(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
 void func_150302F0(void *, s32);
 u8 *func_1505F0AC(s32);
 void func_15060F28(u8 *, s32);
-extern s32 D_800CC2D0;
 
 void func_150836CC(void *arg0, s32 arg1) {
     s32 var_s1;
@@ -614,7 +611,7 @@ void func_150836CC(void *arg0, s32 arg1) {
             if (((u8 *)arg1)[3] == 0) {
                 temp_v0 = func_1505F0AC(((u8 *)arg1)[0]);
                 if ((temp_v0 != 0) &&
-                    ((((s32)((u8 *)arg0 - (u8 *)&D_800CC2D0) / 812) + 1) ==
+                    ((((s32)((u8 *)arg0 - (u8 *)&actors) / 812) + 1) ==
                      temp_v0[0x65])) {
                     func_15060F28(temp_v0, 0);
                 }
@@ -639,7 +636,7 @@ s32 func_15084D00(void *);
 void func_150837D4(s32 arg0, s32 arg1, s32 arg2) {
     u8 *state;
 
-    state = (u8 *)&D_800CC2D0 + (arg0 * 0x32C);
+    state = (u8 *)&actors + (arg0 * 0x32C);
     state[4] = arg1;
     if (arg1 == 0xFF) {
         *(s16 *)(state + 0xE4) = 0;
@@ -758,14 +755,14 @@ s32 func_15083AC8(s32 arg0, u8 arg1, u8 arg2, s32 arg3,
     func_1503D774(arg2, 0);
     func_1503D660(arg2, 0);
     actor = func_1505ED34();
-    actor[0x3B] = 0xFF - (s32)(actor - (u8 *)&D_800CC2D0) / 0x32C;
+    actor[0x3B] = 0xFF - (s32)(actor - (u8 *)&actors) / 0x32C;
     actor[0xAB] = arg3;
     *(s32 *)(actor + 0) = arg4;
     func_150615DC(actor);
     actor[0x232] = 1;
     actor[0x1CA] = 1;
     actor[0x125] = 0xFF;
-    actor[0x65] = (s32)(parent - (u8 *)&D_800CC2D0) / 0x32C + 1;
+    actor[0x65] = (s32)(parent - (u8 *)&actors) / 0x32C + 1;
     *(s32 *)(actor + 0x5C) = arg1;
     actor[0x123] = 1;
     actor[4] = arg2;
@@ -803,12 +800,12 @@ s32 func_15083AC8(s32 arg0, u8 arg1, u8 arg2, s32 arg3,
     }
     index = 0;
     cursor = actor;
-    if (D_80082FA0 >= 0) {
+    if (maxPlayerIndex >= 0) {
         do {
             *(void **)(cursor + 0x304) = func_1515D480(1);
             index++;
             cursor += 4;
-        } while (D_80082FA0 >= index);
+        } while (maxPlayerIndex >= index);
     }
     if (*(s32 *)(actor + index * 4 + 0x300) != 0) {
         actor[0x301] = 1;
@@ -823,7 +820,7 @@ s32 func_15083AC8(s32 arg0, u8 arg1, u8 arg2, s32 arg3,
         D_800C3638 = 0;
     }
     func_150839B8(actor, arg2, 0);
-    func_150837D4((s32)(actor - (u8 *)&D_800CC2D0) / 0x32C, arg2, 1);
+    func_150837D4((s32)(actor - (u8 *)&actors) / 0x32C, arg2, 1);
     func_150838EC(actor, arg7, mode, *(s32 *)&arg8);
     if (restore != 0) {
         D_800C3638 = 1;
@@ -875,7 +872,6 @@ s32 func_15083E0C(u8 arg0) {
     }
     return -1;
 }
-extern s32 D_800CC2D0;
 extern u8 D_800CC30B;
 extern s32 D_800CC5FC;
 
@@ -886,7 +882,7 @@ void *func_15083E90(u8 arg0) {
     if (arg0 == 0) {
         return 0;
     }
-    actor = (u8 *)&D_800CC2D0;
+    actor = (u8 *)&actors;
     for (i = 0; i < 0x1A; i++, actor += 0x32C) {
         if ((*(s32 *)actor != 0) && (arg0 == actor[0x3B])) {
             return actor;
@@ -902,7 +898,7 @@ s32 func_15083FB0(u8 arg0) {
 
     temp_v0 = func_15083E90(arg0);
     if (temp_v0 != 0) {
-        return (s32) ((u8 *)temp_v0 - (u8 *)&D_800CC2D0) / 0x32C;
+        return (s32) ((u8 *)temp_v0 - (u8 *)&actors) / 0x32C;
     }
     return -1;
 }
@@ -913,7 +909,7 @@ s32 func_15084000(s32 arg0) {
 
     temp_v0 = func_1505EEF4(arg0);
     if (temp_v0 != 0) {
-        return (s32) ((u8 *) temp_v0 - (u8 *) &D_800CC2D0) / 0x32C;
+        return (s32) ((u8 *) temp_v0 - (u8 *) &actors) / 0x32C;
     }
     return -1;
 }
@@ -1169,8 +1165,8 @@ void func_15084558(GameAEB40State *arg0) {
                 }
             }
             for (j = 0; j < 25; j++) {
-                if (j != ((u8 *)arg0 - (u8 *)&D_800CC2D0) / 0x32C) {
-                    other = (u8 *)&D_800CC2D0 + j * 0x32C;
+                if (j != ((u8 *)arg0 - (u8 *)&actors) / 0x32C) {
+                    other = (u8 *)&actors + j * 0x32C;
                     if (*(s32 *)other != 0 && other[4] != 0xFF && other[5] != 2) {
                         n = other[0x2C9];
                         entries = *(u8 **)(other + 0x2C4);
@@ -1280,7 +1276,7 @@ void func_15084A18(void) {
         }
         if (D_800D2040[i] == 1 && D_800D19A0[i] != NULL && D_800C5C08[i] == 0) {
             for (n = 0; n < 0x19; n++) {
-                actor = (GameAEB40State *)((u8 *)&D_800CC2D0 + n * 0x32C);
+                actor = (GameAEB40State *)((u8 *)&actors + n * 0x32C);
                 if (*(s32 *)actor != 0) {
                     for (j = 0; j < actor->field_2C9; j++) {
                         for (k = 0; k < 2; k++) {

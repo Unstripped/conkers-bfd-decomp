@@ -20,7 +20,7 @@ extern VideoMode D_8002AB90;
 extern VideoMode D_8002ABE0;
 extern f32 D_800380A0;
 extern f32 D_800380A4;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u16 *D_800BE9C4;
 
 void func_800039C0(void) {
@@ -32,7 +32,7 @@ void func_800039C0(void) {
     func_80003ACC(0, 0, 0);
     func_85015FBC(D_800BE620, D_800BE624);
     func_800247C0(D_80000300 == 2 ? &D_8002ABE0 : &D_8002AB90);
-    func_80024830(D_8002AAE8[D_800BE9C0 ^ 1]);
+    func_80024830(D_8002AAE8[drawBufferIndex ^ 1]);
 }
 
 void func_80003ACC(s32 red, s32 green, s32 blue) {

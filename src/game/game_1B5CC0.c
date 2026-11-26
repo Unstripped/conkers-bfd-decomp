@@ -21,7 +21,7 @@ void func_100226F0(void *, s32);
 void func_15188A58(void *, void **);
 void func_10023A10(void *, void *, s32);
 extern void *D_800DF7CC;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 void func_15188810(void *arg0, s32 arg1, s32 arg2) {
     u8 *var_s0;
@@ -185,7 +185,7 @@ typedef struct Game1B5CC0Item {
 
 extern void (*D_8008D580[])(Game1B5CC0Item *);
 extern void (*D_8008D588[])(Game1B5CC0Item *);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15188B74(s32 arg0) {
     Game1B5CC0Item **head;
@@ -201,7 +201,7 @@ void func_15188B74(s32 arg0) {
         do {
             next = node->next;
             if (node->timer != 0) {
-                node->timer -= D_800BE9E4;
+                node->timer -= frameTicks;
             }
             if (node->timer < 0) {
                 node->timer = 0;
@@ -210,7 +210,7 @@ void func_15188B74(s32 arg0) {
             fade = node->fade;
             if (node->timer != 0) {
                 if (fade != 0xFF) {
-                    fade += D_800BE9E4 * 0x10;
+                    fade += frameTicks * 0x10;
                     if (fade >= 0x100) {
                         fade = 0xFF;
                     }
@@ -218,7 +218,7 @@ void func_15188B74(s32 arg0) {
                 }
                 previous = node;
             } else if (fade != 0) {
-                fade -= D_800BE9E4 * 8;
+                fade -= frameTicks * 8;
                 if (fade < 0) {
                     fade = 0;
                 }
@@ -279,8 +279,8 @@ void func_15188E48(u8 *arg0) {
 
     count = arg0[1];
     n = func_1502DB20((*(u8 **)(arg0 + 0x10))[4]);
-    cur = D_800BE9C0 * (n * count);
-    other = (D_800BE9C0 ^ 1) * (n * count);
+    cur = drawBufferIndex * (n * count);
+    other = (drawBufferIndex ^ 1) * (n * count);
     for (i = 0; i < count; i++) {
         size = n << 6;
         j = i + 1;
@@ -322,7 +322,7 @@ void func_15188F84(u8 *arg0) {
 
     temp_t1 = arg0[1];
     var_v1 = 0;
-    temp_s5 = (D_800BE9C0 ^ 1) * temp_t1;
+    temp_s5 = (drawBufferIndex ^ 1) * temp_t1;
     if (count[0] > 0) {
         var_v0 = *D_80089240;
 loop_2:
@@ -339,8 +339,8 @@ loop_2:
         return;
     }
     var_v1_2 = 0;
-    var_s1 = D_800BE9C0 * temp_t1;
-    temp_s4 = *D_80089250[D_800BE9C0] +
+    var_s1 = drawBufferIndex * temp_t1;
+    temp_s4 = *D_80089250[drawBufferIndex] +
               (*(u16 *)(*D_80089240 + (var_v1 * 4)) << 6);
     if (temp_t1 > 0) {
         do {
@@ -374,7 +374,7 @@ void func_151895CC(u8 *arg0) {
 s32 func_1502C974(s32, s32, s32, s32, s32);
 s32 func_1503DA9C(void *, s32, s32, s32);
 u8 func_150849CC(u8 *, s32 *);
-extern u8 D_800CC2D0;
+extern u8 actors;
 extern s32 D_800DF7C0;
 extern s8 D_800DF7C4;
 
@@ -403,8 +403,8 @@ s32 func_151895F4(s32 arg0, u8 *arg1, s16 arg2) {
     step = arg1[3];
     rate = func_1502DB20((*(u8 **)(arg1 + 0x10))[4]);
     actor = *(u8 **)(arg1 + 0x10);
-    stride = D_800BE9C0 * rate * scale;
-    actor_index = (actor - &D_800CC2D0) / 0x32C;
+    stride = drawBufferIndex * rate * scale;
+    actor_index = (actor - &actors) / 0x32C;
     total = arg1[2];
     if ((actor_index < 0) || (actor_index >= 0x19)) {
         return arg0;
@@ -449,7 +449,7 @@ s32 func_151897A4(s32 arg0, u8 *arg1, s16 arg2) {
     var_s1 = temp_a0 * 0x60;
     var_s0 = 0;
     var_s5 = temp_a3;
-    var_s2 = D_800BE9C0 * arg1[1];
+    var_s2 = drawBufferIndex * arg1[1];
     saved = (*(u8 **)(arg1 + 0x10))[0x8A];
     if (temp_a3 > 0) {
         do {

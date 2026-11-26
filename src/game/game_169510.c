@@ -24,7 +24,7 @@ void func_1513CAD4(void *arg0);
 extern s32 (*D_80089C70[])(u8 *);
 extern s32 (*D_80089CA8[])(u8 *);
 extern u8 D_80090B64[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_1513C060(u8 *arg0) {
     s32 boundary;
@@ -36,7 +36,7 @@ void func_1513C060(u8 *arg0) {
     if (!(*(s32 *)(arg0 + 0x10) & 1)) return;
     expired = 0;
     if (*(s32 *)(arg0 + 0x18) & 1) {
-        *(s16 *)(arg0 + 0x1C) -= D_800BE9E4;
+        *(s16 *)(arg0 + 0x1C) -= frameTicks;
         if (*(s16 *)(arg0 + 0x1C) < 0) expired = 1;
     }
     callback = arg0[0x80];
@@ -62,7 +62,7 @@ void func_1513C060(u8 *arg0) {
         if (speed != 0) {
             size = D_80090B64[arg0[0x1E] * 12];
             boundary = (size << 16) - 1;
-            *(s32 *)(arg0 + 0x20) += speed * D_800BE9E4;
+            *(s32 *)(arg0 + 0x20) += speed * frameTicks;
             if (boundary < *(s32 *)(arg0 + 0x20)) {
                 if (*(s32 *)(arg0 + 0x18) & 2) expired = 1;
                 else if (*(s32 *)(arg0 + 0x18) & 0x40) {
@@ -105,7 +105,7 @@ void func_1513FFF4(void *, u8, u8);
 void func_151400D0(void *, void *);
 s32 func_1515D480(s32);
 extern u8 D_800A4AA0;
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 
 void *func_1513C350(s32 arg0, s32 arg1, u8 arg2, u8 arg3,
                      s32 arg4, s32 arg5, s32 arg6, void *arg7,
@@ -139,7 +139,7 @@ void *func_1513C350(s32 arg0, s32 arg1, u8 arg2, u8 arg3,
     }
     *(s32 *)(effect + 0x9C) = 0;
     if (arg5 != 0) {
-        for (index = 0; index <= D_80082FA0; index++) {
+        for (index = 0; index <= maxPlayerIndex; index++) {
             ((s32 *)(effect + 0x8C))[index] = func_1515D480(arg5);
         }
         *(void **)(effect + 0x9C) = func_1515D440();
@@ -260,12 +260,11 @@ void func_1513C900(void *arg0) {
     func_15169824(arg0);
 }
 void func_100043B4(void *, s32);
-extern s32 D_80082FA0;
 
 void func_1513C92C(u8 *arg0) {
     s32 i;
 
-    for (i = 0; i <= D_80082FA0; i++) {
+    for (i = 0; i <= maxPlayerIndex; i++) {
         if (((s32 *)(arg0 + 0x8C))[i] != 0) {
             func_100043B4((void *)((s32 *)(arg0 + 0x8C))[i], 4);
         }
@@ -314,7 +313,7 @@ void func_1513CAA0(void *arg0) {
 void func_1513CAD4(void *arg0) {
     s32 i;
 
-    for (i = 0; i <= D_80082FA0; i++) {
+    for (i = 0; i <= maxPlayerIndex; i++) {
         if (((s32 *)((u8 *)arg0 + 0xA4))[i] != 0) {
             func_100043B4((void *)((s32 *)((u8 *)arg0 + 0xA4))[i], 4);
         }
@@ -471,7 +470,7 @@ void func_1513CFE4(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0x10) & 1) {
         expired = 0;
         if (*(s32 *)((u8 *)arg0 + 0x58) & 1) {
-            *(s16 *)((u8 *)arg0 + 0x1C) -= D_800BE9E4;
+            *(s16 *)((u8 *)arg0 + 0x1C) -= frameTicks;
             if (*(s16 *)((u8 *)arg0 + 0x1C) < 0) expired = 1;
         }
         callback = *((u8 *)arg0 + 0x70);
@@ -505,7 +504,7 @@ void func_1513CFE4(void *arg0) {
             if (speed != 0) {
                 width = D_80090B64[*((u8 *)arg0 + 0x18) * 12];
                 boundary = (width << 16) - 1;
-                *(s32 *)((u8 *)arg0 + 0x20) += speed * D_800BE9E4;
+                *(s32 *)((u8 *)arg0 + 0x20) += speed * frameTicks;
                 if (boundary < *(s32 *)((u8 *)arg0 + 0x20)) {
                     if (*(s32 *)((u8 *)arg0 + 0x58) & 0x800) expired = 1;
                     else if (*(s32 *)((u8 *)arg0 + 0x58) & 0x400) {
@@ -629,12 +628,12 @@ void *func_1513D2F0(s32 arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4,
     if (arg7 != 0) {
         index = 0;
         cursor = (u8 *)effect;
-        if (D_80082FA0 >= 0) {
+        if (maxPlayerIndex >= 0) {
             do {
                 *(s32 *)(cursor + 0xA4) = func_1515D480(arg7);
                 index++;
                 cursor += 4;
-            } while (D_80082FA0 >= index);
+            } while (maxPlayerIndex >= index);
         }
         effect->resourceState = func_1515D440();
     }
@@ -911,29 +910,29 @@ void func_1513E2A4(void) {
 
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_169510/func_1513E2AC.s")
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 effectIntegrateMotion(R169510Quad *arg0) {
     R169510Motion *motion;
 
     motion = &arg0->motion;
     if (arg0->flags & 0x20) {
-        motion->velocity[1] += motion->gravity * D_800BE9A4;
+        motion->velocity[1] += motion->gravity * frameDelta;
     }
     if (arg0->flags & 0x40) {
-        arg0->position[0] += motion->velocity[0] * D_800BE9A4;
-        arg0->position[1] += motion->velocity[1] * D_800BE9A4;
-        arg0->position[2] += motion->velocity[2] * D_800BE9A4;
+        arg0->position[0] += motion->velocity[0] * frameDelta;
+        arg0->position[1] += motion->velocity[1] * frameDelta;
+        arg0->position[2] += motion->velocity[2] * frameDelta;
     }
     if (arg0->flags & 0x80) {
-        arg0->rotation[0] += motion->spin[0] * D_800BE9A4;
-        arg0->rotation[1] += motion->spin[1] * D_800BE9A4;
-        arg0->rotation[2] += motion->spin[2] * D_800BE9A4;
+        arg0->rotation[0] += motion->spin[0] * frameDelta;
+        arg0->rotation[1] += motion->spin[1] * frameDelta;
+        arg0->rotation[2] += motion->spin[2] * frameDelta;
     }
     if (arg0->flags & 0x100) {
-        arg0->scale[0] += motion->growth[0] * D_800BE9A4;
-        arg0->scale[1] += motion->growth[1] * D_800BE9A4;
-        arg0->scale[2] += motion->growth[2] * D_800BE9A4;
+        arg0->scale[0] += motion->growth[0] * frameDelta;
+        arg0->scale[1] += motion->growth[1] * frameDelta;
+        arg0->scale[2] += motion->growth[2] * frameDelta;
     }
     arg0->blend = 0xFF;
     return 1;
@@ -1142,7 +1141,7 @@ f32 func_15047D60(f32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern f32 D_800A51BC, D_800A51C0;
-extern f32 D_800BE9A8;
+extern f32 frameDeltaInverse;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1513F114 CURRENT (5472) */
 void *func_1513F114(Game169510ScaledOwner *owner, s16 arg1) {
@@ -1177,7 +1176,7 @@ void *func_1513F114(Game169510ScaledOwner *owner, s16 arg1) {
     upper = width + lower;
     cosine = -1.0f;
     angle = ((owner->rx - owner->x) * directionX -
-             directionZ * (owner->rz - owner->z)) * D_800BE9A8;
+             directionZ * (owner->rz - owner->z)) * frameDeltaInverse;
     if (angle < 0.0f) {
         cosine = 1.0f;
         angle = -angle;
@@ -1261,17 +1260,15 @@ void func_1513F6C0(void *arg0, u8 arg1, u8 arg2) {
     *(u8 *)((u8 *)arg0 + 0x80) = arg1;
     *(u8 *)((u8 *)arg0 + 0x81) = arg2;
 }
-extern f32 D_800BE9A4;
 
 s32 func_1513F6E8(void *arg0) {
     f32 temp_fv0;
 
     temp_fv0 = *(f32 *)((u8 *)arg0 + 0x128);
-    *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (*(f32 *)((u8 *)arg0 + 0x2C) + (temp_fv0 * D_800BE9A4));
-    *(f32 *)((u8 *)arg0 + 0x30) = (f32) (*(f32 *)((u8 *)arg0 + 0x30) + (temp_fv0 * D_800BE9A4));
+    *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (*(f32 *)((u8 *)arg0 + 0x2C) + (temp_fv0 * frameDelta));
+    *(f32 *)((u8 *)arg0 + 0x30) = (f32) (*(f32 *)((u8 *)arg0 + 0x30) + (temp_fv0 * frameDelta));
     return 1;
 }
-extern f32 D_800BE9A8;
 
 typedef struct Game169510Velocity {
     f32 x, y, z;
@@ -1287,7 +1284,7 @@ s32 func_1513F728(Game169510ScaledOwner *owner) {
 
     velocity = (Game169510Velocity *)((u8 *)owner + 0x110);
     previous = *(Vec3f *)velocity;
-    for (ticks = (u32)D_800BE9E4; ticks != 0; ticks--) {
+    for (ticks = (u32)frameTicks; ticks != 0; ticks--) {
         velocity->x *= velocity->damping;
         velocity->y *= velocity->damping;
         velocity->z *= velocity->damping;
@@ -1297,17 +1294,17 @@ s32 func_1513F728(Game169510ScaledOwner *owner) {
         f32 dy;
         f32 dz;
 
-        velocity->y += velocity->gravity * D_800BE9A4;
-        dx = (velocity->x - previous.x) * D_800BE9A8;
-        dy = (velocity->y - previous.y) * D_800BE9A8;
-        dz = (velocity->z - previous.z) * D_800BE9A8;
-        owner->x += (previous.x + ((0.5f * dx) * D_800BE9A4)) * D_800BE9A4;
-        owner->y += (previous.y + ((0.5f * dy) * D_800BE9A4)) * D_800BE9A4;
-        owner->z += (previous.z + ((0.5f * dz) * D_800BE9A4)) * D_800BE9A4;
+        velocity->y += velocity->gravity * frameDelta;
+        dx = (velocity->x - previous.x) * frameDeltaInverse;
+        dy = (velocity->y - previous.y) * frameDeltaInverse;
+        dz = (velocity->z - previous.z) * frameDeltaInverse;
+        owner->x += (previous.x + ((0.5f * dx) * frameDelta)) * frameDelta;
+        owner->y += (previous.y + ((0.5f * dy) * frameDelta)) * frameDelta;
+        owner->z += (previous.z + ((0.5f * dz) * frameDelta)) * frameDelta;
     }
-    owner->rx += velocity->rx * D_800BE9A4;
-    owner->ry += velocity->ry * D_800BE9A4;
-    owner->rz += velocity->rz * D_800BE9A4;
+    owner->rx += velocity->rx * frameDelta;
+    owner->ry += velocity->ry * frameDelta;
+    owner->rz += velocity->rz * frameDelta;
     return 1;
 }
 

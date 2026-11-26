@@ -73,8 +73,8 @@ void func_1518804C(s32 arg0, f32 arg1) {
 f32 func_15047D60(f32);
 s32 func_151EF610(void);
 extern u8 D_800A7390[];
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 
 typedef union Game1B5370FadeWord {
     f32 f;
@@ -103,7 +103,7 @@ void func_151880C0(void) {
             break;
         case 1:
             FADE[i].t = (func_15047D60(FADE[i].a.f) + 1.0f) * 0.5f;
-            FADE[i].a.f += FADE[i].rate * D_800BE9A4;
+            FADE[i].a.f += FADE[i].rate * frameDelta;
             if (FADE[i].a.f >= 6.2831855f) {
                 FADE[i].a.f -= 6.2831855f;
             }
@@ -113,7 +113,7 @@ void func_151880C0(void) {
                 FADE[i].b.i = -8;
                 FADE[i].t = 1.0f;
             } else if (FADE[i].b.i < 0) {
-                FADE[i].b.i += D_800BE9E4;
+                FADE[i].b.i += frameTicks;
                 if (FADE[i].b.i >= 0) {
                     FADE[i].t = 0.0f;
                     if (++FADE[i].a.u >= 8) {
@@ -122,7 +122,7 @@ void func_151880C0(void) {
                     FADE[i].b.i = D_800A7390[FADE[i].a.u];
                 }
             } else {
-                FADE[i].b.i -= D_800BE9E4;
+                FADE[i].b.i -= frameTicks;
                 if (FADE[i].b.i < 0) {
                     FADE[i].b.i = 0;
                 }
@@ -131,7 +131,7 @@ void func_151880C0(void) {
         case 3:
             switch (FADE[i].a.u) {
             case 0:
-                FADE[i].t += FADE[i].rate * D_800BE9E4;
+                FADE[i].t += FADE[i].rate * frameTicks;
                 if (FADE[i].b.f <= FADE[i].t) {
                     FADE[i].t = FADE[i].b.f;
                     if (FADE[i].b.f == 1.0f) {
@@ -144,7 +144,7 @@ void func_151880C0(void) {
                 }
                 break;
             case 1:
-                FADE[i].b.i -= D_800BE9E4;
+                FADE[i].b.i -= frameTicks;
                 if (FADE[i].b.i <= 0) {
                     FADE[i].a.u = (func_151EF610() % 2) * 2;
                     if (FADE[i].a.u == 0) {
@@ -155,7 +155,7 @@ void func_151880C0(void) {
                 }
                 break;
             case 2:
-                FADE[i].t -= FADE[i].rate * D_800BE9E4;
+                FADE[i].t -= FADE[i].rate * frameTicks;
                 if (FADE[i].t <= FADE[i].b.f) {
                     FADE[i].t = FADE[i].b.f;
                     if (FADE[i].b.f == 0.0f) {
@@ -168,7 +168,7 @@ void func_151880C0(void) {
                 }
                 break;
             case 3:
-                FADE[i].b.i -= D_800BE9E4;
+                FADE[i].b.i -= frameTicks;
                 if (FADE[i].b.i <= 0) {
                     FADE[i].a.u = 0;
                     FADE[i].b.f = !(func_151EF610() & 1) ? 0.5f : 1.0f;

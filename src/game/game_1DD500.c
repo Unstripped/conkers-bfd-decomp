@@ -285,9 +285,9 @@ extern f32 D_800AA2E4;
 extern f32 D_800AA2E8;
 extern f32 D_800AA2EC;
 extern u8 D_800AB310[];
-extern f32 D_800BE9A4;
-extern f32 D_800BE9A8;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern f32 frameDeltaInverse;
+extern s32 frameTicks;
 
 void func_151B0B88(u8 *arg0) {
     Game1DD500Packet *list = (Game1DD500Packet *)(arg0 + 0x28);
@@ -319,13 +319,13 @@ void func_151B0B88(u8 *arg0) {
                     func_15143134(list->owner->kind == 0x36 ? &D_800AA1DC[i].offset.x : &D_800AA12C[i].offset.x,
                                   &node->object->position.x,
                                   list->owner->kind == 0x36 ? (D_800AA1DC[i].joint << 6) + list->owner->transform : (D_800AA12C[i].joint << 6) + list->owner->transform);
-                    node->state -= D_800BE9E4;
+                    node->state -= frameTicks;
                     if (node->state < 0) {
                         Vec3f *velocity = &node->object->velocity;
 
-                        velocity->x = (node->object->position.x - node->object->previous.x) * D_800BE9A8;
+                        velocity->x = (node->object->position.x - node->object->previous.x) * frameDeltaInverse;
                         velocity->y = 0.0f;
-                        velocity->z = (node->object->position.z - node->object->previous.z) * D_800BE9A8;
+                        velocity->z = (node->object->position.z - node->object->previous.z) * frameDeltaInverse;
                         func_1513F680(node->object, 0x10, 0x1B, 0, 0x10);
                         node->object->flags |= 1;
                         node->object = NULL;
@@ -347,7 +347,7 @@ void func_151B0B88(u8 *arg0) {
                 }
             }
             if (count != 0) {
-                list->time += func_150ADA68() * D_800AA2E0 * D_800AA2E4 * D_800BE9A4;
+                list->time += func_150ADA68() * D_800AA2E0 * D_800AA2E4 * frameDelta;
                 if (list->time > 1.0f) {
                     Game1DD500SparkPacket packet;
                     Game1DD500SparkMotion motion;
@@ -427,7 +427,6 @@ void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 extern f32 D_800AA2F0;
 extern f32 D_800AA2F4;
 extern f32 D_800AA2F8;
-extern f32 D_800BE9A4;
 
 typedef struct Game1B118CHorizontal { f32 x, z; } Game1B118CHorizontal;
 typedef struct Game1B118CVertical { f32 delta, speed; } Game1B118CVertical;
@@ -455,13 +454,13 @@ s32 func_151B118C(void *arg0) {
     previous.x = *(f32 *)motion;
     previous.z = *(f32 *)(motion + 8);
     alive = 1;
-    *(f32 *)motion = previous.x * (0.25f * D_800BE9A4);
-    *(f32 *)(motion + 8) = previous.z * (0.25f * D_800BE9A4);
+    *(f32 *)motion = previous.x * (0.25f * frameDelta);
+    *(f32 *)(motion + 8) = previous.z * (0.25f * frameDelta);
     vertical.speed = *(f32 *)(motion + 4);
-    displacementX = (*(f32 *)motion + previous.x) * 0.5f * D_800BE9A4;
-    vertical.delta = *(f32 *)(motion + 0xC) * D_800BE9A4;
-    displacementY = vertical.speed * D_800BE9A4 + vertical.delta * D_800BE9A4 * 0.5f;
-    displacementZ = (*(f32 *)(motion + 8) + previous.z) * 0.5f * D_800BE9A4;
+    displacementX = (*(f32 *)motion + previous.x) * 0.5f * frameDelta;
+    vertical.delta = *(f32 *)(motion + 0xC) * frameDelta;
+    displacementY = vertical.speed * frameDelta + vertical.delta * frameDelta * 0.5f;
+    displacementZ = (*(f32 *)(motion + 8) + previous.z) * 0.5f * frameDelta;
     *(f32 *)(motion + 4) = vertical.speed + vertical.delta;
     *(f32 *)((u8 *)arg0 + 0x38) = oldY + displacementY;
     y = *(f32 *)((u8 *)arg0 + 0x38);
@@ -523,7 +522,6 @@ f32 sqrtf(f32);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-extern f32 D_800BE9A8;
 extern f32 D_800DD1D8[];
 extern f32 D_800DD1E8[];
 
@@ -553,7 +551,7 @@ void *func_151B14AC(u8 *arg0, s16 arg1) {
     }
     sign = -1.0f;
     negativeWidth = (D_800DD1E8[arg1] * (*(f32 *)(arg0 + 0x40) - *(f32 *)(arg0 + 0x34)) -
-             (*(f32 *)(arg0 + 0x48) - *(f32 *)(arg0 + 0x3C)) * D_800DD1D8[arg1]) * D_800BE9A8;
+             (*(f32 *)(arg0 + 0x48) - *(f32 *)(arg0 + 0x3C)) * D_800DD1D8[arg1]) * frameDeltaInverse;
     if (negativeWidth < 0.0f) {
         sign = 1.0f;
         negativeWidth = -negativeWidth;
@@ -589,7 +587,6 @@ void *func_151B14AC(u8 *arg0, s16 arg1) {
     return base;
 }
 /* Call context: func_151423D8: unique active project prototype */
-extern s32 D_800BE9E4;
 
 s32 func_151B1828(u8 *arg0) {
     u8 angle;
@@ -597,8 +594,8 @@ s32 func_151B1828(u8 *arg0) {
     f32 first;
     u8 *state = arg0 + 0x110;
 
-    arg0[0x120] += *(s8 *)(arg0 + 0x122) * D_800BE9E4;
-    arg0[0x121] += *(s8 *)(arg0 + 0x123) * D_800BE9E4;
+    arg0[0x120] += *(s8 *)(arg0 + 0x122) * frameTicks;
+    arg0[0x121] += *(s8 *)(arg0 + 0x123) * frameTicks;
     angle = arg0[0x120] - 0x40;
     first = func_151423D8(angle);
     second = func_151423D8(state[0x11] - 0x40);

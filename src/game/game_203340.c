@@ -152,7 +152,7 @@ s32 func_10003C40(s32, s32, s32, s32);
 Game203340Command *func_151D6418(Game203340Command *, s32, s32, s32);
 Game203340Command *func_151D5E90(Game203340Command *, s32, s32, s32);
 extern s32 D_8002AAE8[];
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u8 D_800BEAC0;
 
 
@@ -175,7 +175,7 @@ Game203340Command *func_151D6778(Game203340Command *arg0) {
         }
         { Game203340Command *command = arg0++; command->first = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(D_800BE620 - 1, 0, 12); command->second = D_800BE570; }
         { Game203340Command *command = arg0++; command->first = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((f32)(0) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(0) * 4.0f), 0, 12); command->second = _SHIFTL(0, 24, 2) | _SHIFTL((s32)((f32)(D_800BE620) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(D_800BE624) * 4.0f), 0, 12); }
-        arg0 = func_151D5E90(arg0, D_8002AAE8[D_800BE9C0], 0, 4);
+        arg0 = func_151D5E90(arg0, D_8002AAE8[drawBufferIndex], 0, 4);
         { Game203340Command *command = arg0++; command->first = 0xEF082C3F; command->second = 0x552230; }
         { Game203340Command *command = arg0++; command->first = 0xD9FFFFFF; command->second = 0x220405; }
         arg0 = func_1501A680(arg0);

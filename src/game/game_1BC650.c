@@ -12,11 +12,11 @@
  */
 
 f32 func_150ADA68();                                /* extern */
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern f32 D_800A7B68;
 extern f32 D_800A7B6C;
 extern f32 D_800A7B70;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 typedef struct Game1BC650Interpolation {
     f32 high0, low0, target0;
@@ -38,7 +38,7 @@ typedef struct Game1BC650InterpolationOwner {
 s32 func_1518F1A0(Game1BC650InterpolationOwner *arg0) {
     Game1BC650Interpolation *state = &arg0->state;
 
-    state->timer1 -= D_800BE9E4;
+    state->timer1 -= frameTicks;
     if (state->timer1 < 0) {
         state->timer1 = func_150ADA20() % 6U;
         if (func_150ADA20() & 3) {
@@ -48,13 +48,13 @@ s32 func_1518F1A0(Game1BC650InterpolationOwner *arg0) {
         }
     }
     arg0->height += (state->target1 - arg0->height) * D_800A7B68;
-    state->timer0 -= D_800BE9E4;
+    state->timer0 -= frameTicks;
     if (state->timer0 < 0) {
         state->timer0 = func_150ADA20() % 17U;
         state->target0 = func_150ADA68() * (state->high0 - state->low0) + state->low0;
     }
     arg0->scale += (state->target0 - arg0->scale) * D_800A7B6C;
-    state->timer2 -= D_800BE9E4;
+    state->timer2 -= frameTicks;
     if (state->timer2 < 0) {
         state->timer2 = func_150ADA20() % 15U;
         state->target2 = func_150ADA68() * (state->high2 - state->low2) + state->low2;
@@ -227,7 +227,7 @@ extern void func_1518F8E0(void *arg0);
 s32 func_1518F7C4(void *arg0) {
     f32 *p = (f32 *)((u8 *)arg0 + 0x30);
 
-    p[0] += (p[1] + (func_150ADA68() * p[2])) * D_800BE9A4;
+    p[0] += (p[1] + (func_150ADA68() * p[2])) * frameDelta;
     func_1518F8E0(arg0);
     if (((s8 *)p)[0x58] != -1) {
         return D_8008D67C[((s8 *)p)[0x58]](arg0);

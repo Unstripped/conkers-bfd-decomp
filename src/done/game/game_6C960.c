@@ -15,8 +15,8 @@ void func_1502D824(void *, s32, s32);
 void func_150A81D0(s32 *, s32, void *, s32, s32, s16 *, s32, s32);
 void func_150A9984(void *, u16);
 void func_1507BDB0(s32, s32, void *, s32);
-extern s32 D_800BE9A4;
-extern u8 D_800BE9C0;
+extern s32 frameDelta;
+extern u8 drawBufferIndex;
 
 typedef struct {
     s32 handle;
@@ -32,22 +32,22 @@ void func_1503F4B0(void *arg0) {
     void *temp_v0_2;
 
     locals.allocation = 0;
-    if (*(s32 *)((u8 *)arg0 + (D_800BE9C0 * 4) + 0x3E0) != 0) {
+    if (*(s32 *)((u8 *)arg0 + (drawBufferIndex * 4) + 0x3E0) != 0) {
         temp_v0 = (s32)func_10003C40(0x320, 1, 2, 2);
         locals.allocation = temp_v0;
         func_1502D824(arg0, 0, temp_v0);
         locals.value = 0x1000;
-        temp_v0_2 = (u8 *)arg0 + (D_800BE9C0 * 4);
+        temp_v0_2 = (u8 *)arg0 + (drawBufferIndex * 4);
         temp_v0 = *(s32 *)((u8 *)temp_v0_2 + 0x3E0);
         locals.handle = *(s32 *)((u8 *)temp_v0_2 + 0x3E8);
         func_150A81D0(&locals.handle, temp_v0, arg0,
                        *(s32 *)((u8 *)arg0 + 0x3F0),
                        *(u8 *)((u8 *)arg0 + 0x3F4), &locals.value, 0, 0);
-        func_150A9984(*(void **)((u8 *)arg0 + (D_800BE9C0 * 4) + 0x3E8),
+        func_150A9984(*(void **)((u8 *)arg0 + (drawBufferIndex * 4) + 0x3E8),
                       *(u8 *)((u8 *)arg0 + 0x3F4));
         *(s8 *)((u8 *)arg0 + 0x3F6) = 1;
     }
-    func_1507BDB0((s32)arg0, D_800BE9A4, 0, 0);
+    func_1507BDB0((s32)arg0, frameDelta, 0, 0);
     if (locals.allocation != 0) {
         func_10004074(locals.allocation);
     }

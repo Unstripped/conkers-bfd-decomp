@@ -34,10 +34,10 @@ extern f32 D_800A1054;
 void func_150E411C(void *arg0) {
     func_151C3B0C(arg0, 0.35200003f, 0.70100003f, 0.56600004f, D_800A1054, 0xFF, 0xFF, 0xFF);
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_150E4174(void *arg0) {
-    *(f32 *)((u8 *)arg0 + 0x2C) = (f32) ((*(f32 *)((u8 *)arg0 + 0x4C) * D_800BE9A4) + *(f32 *)((u8 *)arg0 + 0x2C));
-    *(f32 *)((u8 *)arg0 + 0x30) = (f32) ((*(f32 *)((u8 *)arg0 + 0x54) * D_800BE9A4) + *(f32 *)((u8 *)arg0 + 0x30));
+    *(f32 *)((u8 *)arg0 + 0x2C) = (f32) ((*(f32 *)((u8 *)arg0 + 0x4C) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x2C));
+    *(f32 *)((u8 *)arg0 + 0x30) = (f32) ((*(f32 *)((u8 *)arg0 + 0x54) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x30));
     return 1;
 }

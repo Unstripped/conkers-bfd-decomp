@@ -7,7 +7,7 @@
 
 void *func_10003C40(s32, s32, s32, s32);
 void func_10023A10(void *, void *, s32);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern u8 D_80084300[];
 extern void *D_800C3FC0;
 extern void *D_800C3FC4[];
@@ -19,7 +19,7 @@ void func_15004D50(void) {
 
     D_800C3FC0 = D_80084300;
     var_s0 = 1;
-    if (D_80082FA0 > 0) {
+    if (maxPlayerIndex > 0) {
         var_s1 = D_800C3FC4;
         do {
             temp_v0 = func_10003C40(0x50, 1, 2, 0);
@@ -27,6 +27,6 @@ void func_15004D50(void) {
             func_10023A10(D_800C3FC0, temp_v0, 0x50);
             var_s0 += 1;
             var_s1 += 1;
-        } while (D_80082FA0 >= var_s0);
+        } while (maxPlayerIndex >= var_s0);
     }
 }

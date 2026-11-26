@@ -65,7 +65,7 @@ void *func_10003C40(s32, s32, s32, s32);
 void func_1000F85C(u16, s32, s32);
 s32 func_10010F30(s32, s32, s32, s32, s32);
 extern u8 D_800C35EA[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 void func_151794C8(void);
 void func_15179600(s32, s32);
 void func_15179AB8(void);
@@ -77,7 +77,7 @@ void func_15179008(s32 arg0) {
     s32 count = 300;
 
     timer = D_800DD432;
-    timer -= D_800BE9E4;
+    timer -= frameTicks;
     if (timer <= 0) {
         if (D_800DD433 < 40) {
             timer = func_150ADA20() % 31 + 20;
@@ -104,7 +104,7 @@ void func_15179008(s32 arg0) {
                     D_800DD430 = func_10010F30(0x6F, 0xC8, 0x40, 0, 0x80);
                 }
             } else if (D_800C35EA[arg0] == 0) {
-                D_800DD444 += D_800BE9E4;
+                D_800DD444 += frameTicks;
             }
         }
         break;
@@ -122,7 +122,7 @@ void func_15179008(s32 arg0) {
                 func_1000F85C(D_800DD430, 8, (D_800DD436 << 14) / count);
                 func_1000F85C(D_800DD430, 0x2000, 0);
             }
-            D_800DD444 += D_800BE9E4;
+            D_800DD444 += frameTicks;
         }
         break;
     case 2:
@@ -133,7 +133,7 @@ void func_15179008(s32 arg0) {
             D_800DD446 = 3;
             D_800DD444 = D_800DD436;
         } else if (D_800DD434 == 3 && D_800C35EA[arg0] == 0) {
-            D_800DD444 += D_800BE9E4;
+            D_800DD444 += frameTicks;
         }
         break;
     case 3:
@@ -167,7 +167,7 @@ void func_15179008(s32 arg0) {
 }
 f32 func_150AD780(f32);
 f32 func_150AD78C(f32);
-extern void *D_800DBFF0;
+extern void *cameras;
 extern s16 D_800DD438[3];
 
 void func_151794C8(void) {
@@ -181,15 +181,15 @@ void func_151794C8(void) {
     f32 cosine;
     f32 angle;
 
-    x = (s32)*(f32 *)((u8 *)D_800DBFF0 + 0x2F8);
-    y = (s32)*(f32 *)((u8 *)D_800DBFF0 + 0x2FC);
-    z = (s32)*(f32 *)((u8 *)D_800DBFF0 + 0x300);
-    angle = *(f32 *)((u8 *)D_800DBFF0 + 0x398);
+    x = (s32)*(f32 *)((u8 *)cameras + 0x2F8);
+    y = (s32)*(f32 *)((u8 *)cameras + 0x2FC);
+    z = (s32)*(f32 *)((u8 *)cameras + 0x300);
+    angle = *(f32 *)((u8 *)cameras + 0x398);
     trig = func_150AD78C(angle);
     cosine = func_150AD780(angle);
     horizontal = 500.0f * trig;
     depth = -500.0f * cosine;
-    angle = *(f32 *)((u8 *)D_800DBFF0 + 0x3A0);
+    angle = *(f32 *)((u8 *)cameras + 0x3A0);
     trig = func_150AD78C(angle);
     cosine = func_150AD780(angle);
     x = (s32)((f32)x + (zero + (depth * trig)));
@@ -219,7 +219,7 @@ void func_15179600(s32 arg0, s32 arg1) {
     packet[0xA2] = 1;
     *(s16 *)(packet + 0x98) = 0;
     func_1516865C(packet, 0xFF, 0xFF, 0xFF, 0x50);
-    camera = D_800DBFF0;
+    camera = cameras;
     base_x = (s32)*(f32 *)(camera + 0x2F8);
     base_y = (s32)*(f32 *)(camera + 0x2FC);
     base_z = (s32)*(f32 *)(camera + 0x300);
@@ -251,7 +251,6 @@ void func_15179600(s32 arg0, s32 arg1) {
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern f32 D_800A7204;
-extern s32 D_800BE9E4;
 
 void func_151797B0(u8 *arg0) {
     s32 value;
@@ -263,10 +262,10 @@ void func_151797B0(u8 *arg0) {
     s32 temp;
     f32 trig;
 
-    trig = sqrtf(((f32)*(s16 *)(arg0 + 0x9C) - *(f32 *)((u8 *)D_800DBFF0 + 0x2F8)) *
-                     ((f32)*(s16 *)(arg0 + 0x9C) - *(f32 *)((u8 *)D_800DBFF0 + 0x2F8)) +
-                 ((f32)*(s16 *)(arg0 + 0xA0) - *(f32 *)((u8 *)D_800DBFF0 + 0x300)) *
-                     ((f32)*(s16 *)(arg0 + 0xA0) - *(f32 *)((u8 *)D_800DBFF0 + 0x300)));
+    trig = sqrtf(((f32)*(s16 *)(arg0 + 0x9C) - *(f32 *)((u8 *)cameras + 0x2F8)) *
+                     ((f32)*(s16 *)(arg0 + 0x9C) - *(f32 *)((u8 *)cameras + 0x2F8)) +
+                 ((f32)*(s16 *)(arg0 + 0xA0) - *(f32 *)((u8 *)cameras + 0x300)) *
+                     ((f32)*(s16 *)(arg0 + 0xA0) - *(f32 *)((u8 *)cameras + 0x300)));
     value = 80.0f - (80.0f * trig) / 1000.0f;
     if (value < 0) {
         value = 0;
@@ -279,7 +278,7 @@ void func_151797B0(u8 *arg0) {
         temp = 0x3200;
     }
     *(u16 *)(arg0 + 0xAE) = temp;
-    step = (s32)(arg0[0xB1] * D_800BE9E4);
+    step = (s32)(arg0[0xB1] * frameTicks);
     trig = func_15048A40(*(u16 *)(arg0 + 0xAE) >> 8);
     *(s16 *)(arg0 + 0x9C) = *(s16 *)(arg0 + 0x9C) + step * trig;
     trig = func_150489B0(*(u16 *)(arg0 + 0xAE) >> 8);
@@ -399,15 +398,14 @@ void func_15179B14(s32 arg0) {
         } while (count != arg0);
     }
 }
-extern void *D_800DBFF0;
 
 void func_15179CB0(void *arg0) {
     f32 temp_fa0;
     f32 temp_fv1;
     f32 scale;
 
-    temp_fv1 = (f32) *(s16 *)((u8 *)arg0 + 0xA0) - *(f32 *)((u8 *)D_800DBFF0 + 0x300);
-    temp_fa0 = (f32) *(s16 *)((u8 *)arg0 + 0x9C) - *(f32 *)((u8 *)D_800DBFF0 + 0x2F8);
+    temp_fv1 = (f32) *(s16 *)((u8 *)arg0 + 0xA0) - *(f32 *)((u8 *)cameras + 0x300);
+    temp_fa0 = (f32) *(s16 *)((u8 *)arg0 + 0x9C) - *(f32 *)((u8 *)cameras + 0x2F8);
     scale = 160.0f;
     scale *= sqrtf((temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0));
     *(s8 *)((u8 *)arg0 + 0xB4) = (s8) (u32) (255.0f - (scale / 1000.0f));

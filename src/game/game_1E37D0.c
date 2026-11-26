@@ -90,7 +90,7 @@ typedef struct Game1B6420Actor {
     Game1B6420Record *records;
 } Game1B6420Actor;
 
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_151B6420(Game1B6420Actor *actor) {
     typedef struct { s32 words[3]; } Copy3;
@@ -113,7 +113,7 @@ s32 func_151B6420(Game1B6420Actor *actor) {
                 index = actor->capacity - 1;
             }
             record = &records[index];
-            record->countdown -= D_800BE9A4;
+            record->countdown -= frameDelta;
             if (record->countdown < 0.0f && index != actor->head) {
                 do {
                     actor->head++;
@@ -154,7 +154,6 @@ s32 func_151B6420(Game1B6420Actor *actor) {
 }
 extern f32 D_800AA474;
 extern f32 D_800AA478;
-extern f32 D_800BE9A4;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151B65D4 CURRENT (4548) */
 s32 func_151B65D4(u8 *arg0) {
@@ -200,7 +199,7 @@ s32 func_151B65D4(u8 *arg0) {
     spB4 = temp_a2;
     delta.z = *(f32 *)((u8 *)arg0 + 0x18) - *(f32 *)((u8 *)temp_a2 + 0x10);
     temp_fv0 = func_15143E64(&delta);
-    *(f32 *)((u8 *)spB4 + 0x14) = (f32) (*(f32 *)((u8 *)spB4 + 0x14) + (temp_fv0 * D_800AA474 * D_800BE9A4));
+    *(f32 *)((u8 *)spB4 + 0x14) = (f32) (*(f32 *)((u8 *)spB4 + 0x14) + (temp_fv0 * D_800AA474 * frameDelta));
     temp_fv1 = *(f32 *)((u8 *)spB4 + 0x14);
     *(f32 *)((u8 *)spB4 + 0x1C) = (f32) (*(f32 *)((u8 *)spB4 + 0x1C) + (temp_fv0 * D_800AA478));
     sp58 = temp_fv1;
@@ -208,7 +207,7 @@ s32 func_151B65D4(u8 *arg0) {
         temp_t2 = (void *)(spB4 + 8);
         temp_fv1_2 = 1.0f / sp58;
         position = *(Point *)(spB4 + 8);
-        var_ft5 = *(f32 *)(spB4 + 0x18) + D_800BE9A4;
+        var_ft5 = *(f32 *)(spB4 + 0x18) + frameDelta;
         temp_fa0 = *(f32 *)((u8 *)spB4 + 0x20);
         var_fs0 = *(f32 *)((u8 *)spB4 + 0x24);
         var_ft4 = temp_fa0;
@@ -576,7 +575,7 @@ typedef struct Game1E37D0RingObject {
     Game1E37D0RingState *state;
 } Game1E37D0RingObject;
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern s32 (*D_8008FB90[])(Game1E37D0RingObject *, Vec3f *);
 
 
@@ -761,7 +760,7 @@ s32 func_151B77F4(Game1E37D0RingObject *arg0) {
 
     state = arg0->state;
     entries = arg0->entries;
-    if (D_800BE9E4 > 0) {
+    if (frameTicks > 0) {
         previous = arg0->position;
         if (D_8008FB90[state->selector](arg0, &arg0->position) == 0) {
             return 0;

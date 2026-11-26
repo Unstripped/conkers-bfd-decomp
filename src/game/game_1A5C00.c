@@ -32,10 +32,10 @@ s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern f32 D_800A71E4;
 extern u8 *D_800BE628;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern u8 D_800D9C10[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151787AC CURRENT (4852) */
@@ -108,7 +108,7 @@ void func_151787AC(void *arg0) {
     }
     var_s4 = 0;
     var_s2 = 0;
-    if (D_80082FA0 >= 0) {
+    if (maxPlayerIndex >= 0) {
         temp_fs1 = D_800A71E4;
         do {
             if (func_150A6360(var_s0 + D_800BE628, var_s1,
@@ -119,7 +119,7 @@ void func_151787AC(void *arg0) {
             var_s2++;
             var_s0 += 0x180;
             var_s1 += 0x40;
-        } while (D_80082FA0 >= var_s2);
+        } while (maxPlayerIndex >= var_s2);
     }
     *(s8 *)((u8 *)arg0 + 0x36) = var_s4;
     if (*(u8 *)((u8 *)arg0 + 0x37) != 0) {
@@ -150,7 +150,7 @@ void func_151787AC(void *arg0) {
         temp_v0_6 = *(s16 *)((u8 *)arg0 + 0x32);
         var_v1 = 0x640;
         if (temp_v0_6 != 0x640) {
-            *(s16 *)((u8 *)arg0 + 0x32) = temp_v0_6 + D_800BE9E4 + 0x28;
+            *(s16 *)((u8 *)arg0 + 0x32) = temp_v0_6 + frameTicks + 0x28;
             if (*(s16 *)((u8 *)arg0 + 0x32) >= 0x641) {
                 goto block_23;
             }
@@ -159,7 +159,7 @@ void func_151787AC(void *arg0) {
         temp_v0_7 = *(s16 *)((u8 *)arg0 + 0x32);
         var_v1 = 0x320;
         if (temp_v0_7 != 0x320) {
-            *(s16 *)((u8 *)arg0 + 0x32) = temp_v0_7 - D_800BE9E4 - 0x28;
+            *(s16 *)((u8 *)arg0 + 0x32) = temp_v0_7 - frameTicks - 0x28;
             if (*(s16 *)((u8 *)arg0 + 0x32) < 0x320) {
 block_23:
                 *(s16 *)((u8 *)arg0 + 0x32) = var_v1;
@@ -211,7 +211,7 @@ void func_15178C34(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4) {
         *(s16 *)((u8 *)temp_v0 + 0x30) = arg4;
     }
 }
-extern s32 D_800CC2D0;
+extern s32 actors;
 
 s32 func_15178C9C(u8 arg0, s32 arg1) {
     s32 temp_ft2;
@@ -222,7 +222,7 @@ s32 func_15178C9C(u8 arg0, s32 arg1) {
 
     temp_v0 = func_15178B98(arg0);
     if (temp_v0 != 0) {
-        temp_a2 = (arg1 * 0x32C) + (u8 *)&D_800CC2D0;
+        temp_a2 = (arg1 * 0x32C) + (u8 *)&actors;
         temp_ft4 = (s32)(*(f32 *)(temp_a2 + 0x14) -
                              (f32)*(s32 *)(temp_v0 + 0x18));
         temp_ft3 = (s32)(*(f32 *)(temp_a2 + 0x18) -

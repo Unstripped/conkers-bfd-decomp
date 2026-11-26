@@ -18,11 +18,11 @@ typedef struct Game1A6300WorldState {
 } Game1A6300WorldState;
 
 extern Game1A6300InputState *D_800B0DF0;
-extern Game1A6300WorldState *D_800DBFF0;
+extern Game1A6300WorldState *cameras;
 
 s32 func_15178E50(s32 arg0) {
     if (D_800B0DF0->mode == 1) {
-        s32 value = (s32) D_800DBFF0->value2FC;
+        s32 value = (s32) cameras->value2FC;
         if (D_800B0DF0->threshold < value) {
             return 1;
         }

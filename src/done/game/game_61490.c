@@ -18,7 +18,7 @@ typedef struct Game61490Actor {
     u8 pad2E8[0x44];
 } Game61490Actor;
 
-extern Game61490Actor D_800CC2D0[];
+extern Game61490Actor actors[];
 
 GameCommand *func_150341BC(GameCommand *, s32);
 GameCommand *func_15034340(GameCommand *, s32);
@@ -36,7 +36,7 @@ void func_15033FE0(GameCommand *arg0, s32 arg1) {
     s32 first;
     GameCommand *cursor;
 
-    actor = &D_800CC2D0[arg1];
+    actor = &actors[arg1];
     cursor = arg0;
     if (actor->resources == 0) {
         arg0->opcode = 0x1000;
@@ -80,10 +80,10 @@ void func_15033FE0(GameCommand *arg0, s32 arg1) {
     *func_15034860(cursor, actor, first, func_1503DA3C(actor->type, 1)) = 0x1000;
 }
 extern f32 D_80097D14;
-extern u8 D_800C3E78;
+extern u8 currentActorIndex;
 
 GameCommand *func_150341BC(GameCommand *arg0, s32 arg1) {
-    Game61490Actor *actor = &D_800CC2D0[arg1];
+    Game61490Actor *actor = &actors[arg1];
     u8 *nested = *(u8 **)((u8 *)actor + 0x31C);
 
     if (nested != 0 && !(*(u16 *)((u8 *)actor + 0x2F8) & 0x80)) {
@@ -109,10 +109,10 @@ GameCommand *func_150341BC(GameCommand *arg0, s32 arg1) {
         arg0++;
         arg0[-1].value = actor->field_1D1 * 0xC8;
     }
-    if (*(u8 **)((u8 *)&D_800CC2D0[D_800C3E78] + 0x31C) != 0 && *(s16 *)(*(u8 **)((u8 *)&D_800CC2D0[D_800C3E78] + 0x31C) + 0x12) != 0) {
+    if (*(u8 **)((u8 *)&actors[currentActorIndex] + 0x31C) != 0 && *(s16 *)(*(u8 **)((u8 *)&actors[currentActorIndex] + 0x31C) + 0x12) != 0) {
         arg0->opcode = 8;
         arg0++;
-        arg0[-1].value = -*(s16 *)(*(u8 **)((u8 *)&D_800CC2D0[D_800C3E78] + 0x31C) + 0x12);
+        arg0[-1].value = -*(s16 *)(*(u8 **)((u8 *)&actors[currentActorIndex] + 0x31C) + 0x12);
     }
     return arg0;
 }
@@ -120,7 +120,7 @@ GameCommand *func_150341BC(GameCommand *arg0, s32 arg1) {
 GameCommand *func_15034340(GameCommand *arg0, s32 arg1) {
     Game61490Actor *actor;
 
-    actor = &D_800CC2D0[arg1];
+    actor = &actors[arg1];
     if (actor->field_1D1 != 0) {
         arg0->opcode = 6;
         arg0++;
@@ -131,7 +131,7 @@ GameCommand *func_15034340(GameCommand *arg0, s32 arg1) {
 GameCommand *func_150343B0(GameCommand *arg0, s32 arg1) {
     Game61490Actor *actor;
 
-    actor = &D_800CC2D0[arg1];
+    actor = &actors[arg1];
     if (actor->field_1D1 != 0) {
         arg0->opcode = 6;
         arg0++;
@@ -145,7 +145,7 @@ GameCommand *func_15034420(GameCommand *arg0, s32 arg1) {
     s16 part;
     s16 value;
 
-    value = (f32)D_800CC2D0[arg1].field_2E4 * D_80097D18;
+    value = (f32)actors[arg1].field_2E4 * D_80097D18;
     part = value >> 4;
     value -= part;
     arg0[0].value = part;

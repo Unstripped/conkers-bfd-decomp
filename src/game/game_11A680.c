@@ -125,7 +125,7 @@ f32 func_150ED298(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150ED298.s")
 extern u8 D_800BE616;
 extern u32 *D_800BE728;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 void func_150ED578(void *arg0) {
     u8 var_v0;
@@ -141,7 +141,7 @@ void func_150ED578(void *arg0) {
             var_v0 = *(u8 *)((u8 *)arg0 + 0x124);
         }
         if ((*(u16 *)D_800BE728[var_v0] & 0x10) != 0) {
-            temp_v1 = D_800CC2D0 + (var_v0 * 0x32C);
+            temp_v1 = actors + (var_v0 * 0x32C);
             if (*(u8 *)(*(u8 **)(temp_v1 + 0x31C) + 0x197) != 0) {
                 temp_v0_2 = *(u8 **)(temp_v1 + 0x318);
                 if (temp_v0_2 != 0) {
@@ -192,7 +192,7 @@ void func_150EEC84(u8 *arg0) {
         func_151254F4(temp_s0, var_a1);
         (*(u8 **)(arg0 + 0x31C))[0x78] = 0x29;
         *(u16 *)(D_800BE748 + (var_a1 * 6)) &= 0xFFEF;
-        temp_v1 = D_800CC2D0 + var_a1 * 0x32C;
+        temp_v1 = actors + var_a1 * 0x32C;
         temp_v1[0x2FC] |= 1 << temp_s0[0x23D];
         if (temp_v1[0x10A] != 0) {
             func_1517F488(0xFF, 0, 0, 0xB4, 0x14, temp_s0[0x23D]);

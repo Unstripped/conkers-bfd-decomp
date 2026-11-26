@@ -31,7 +31,7 @@ void func_151D2718(s16 arg0) {
         } while (var_v0 != 0);
     }
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_151D275C(void *arg0) {
     u8 *p = arg0;
@@ -39,7 +39,7 @@ void func_151D275C(void *arg0) {
     u16 temp_v1; // stored as s16 either way, but s32 here changes register allocation
 
     // the target loads the step (lb 0x16) before the position (lh 0xE)
-    *(s16 *)(p + 0xE) = (s16)(D_800BE9E4 * (temp_v0 = *(s8 *)(p + 0x16)) + *(s16 *)(p + 0xE));
+    *(s16 *)(p + 0xE) = (s16)(frameTicks * (temp_v0 = *(s8 *)(p + 0x16)) + *(s16 *)(p + 0xE));
     if (temp_v0 > 0 && *(s16 *)(p + 0xE) >= 0xED) {
         temp_v1 = 0x128 - *(s16 *)(p + 0xE);
         *(s16 *)(p + 0x14) = (s16)(temp_v1 * 4);

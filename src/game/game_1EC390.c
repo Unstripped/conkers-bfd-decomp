@@ -258,7 +258,7 @@ s32 func_1517EF00(s32);
 s32 func_15181CC8(s32);
 extern f32 D_800AA918, D_800AA91C, D_800AA920;
 extern f32 D_800AA924, D_800AA928, D_800AA92C;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern u8 D_800BE9B4, D_800BEAC0, D_800BEAC1, D_800C35EA, D_800D2458;
 
 void func_151BF81C(void *arg0) {
@@ -298,7 +298,7 @@ void func_151BF81C(void *arg0) {
         if (D_800D2458 != 0) *(f32 *)((u8 *)animation->secondary[1] + 0x14) = -15.0f;
         else *(f32 *)((u8 *)animation->secondary[1] + 0x14) = -62.0f;
     }
-    animation->timer -= D_800BE9A4;
+    animation->timer -= frameDelta;
     if (animation->timer < 0.0f) {
         *(s16 *)((u8 *)arg0 + 0xE) = -1;
         *((u8 *)arg0 + 0xD) |= 1;

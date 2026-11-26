@@ -21,7 +21,7 @@ void func_150597FC();
 extern f32 D_80099344;
 extern u8 D_800C35EA;
 extern u8 D_800C3654;
-extern u8 D_800C3E78;
+extern u8 currentActorIndex;
 
 typedef struct Game7FA40Owner {
     u8 pad0[0x28];
@@ -52,8 +52,8 @@ void func_15052590(Game7FA40Owner *arg0) {
     flags = arg0->flags25C;
     if (flags & 0x80) {
         arg0->flags25C = flags & ~0x80;
-        func_150AFC68(D_800C3E78, 3, 0x3FC, 6, 0xFF, 0);
-        func_150AFC68(D_800C3E78, 2, 0x3FC, 6, 0xFF, 0);
+        func_150AFC68(currentActorIndex, 3, 0x3FC, 6, 0xFF, 0);
+        func_150AFC68(currentActorIndex, 2, 0x3FC, 6, 0xFF, 0);
     }
     if ((D_800C35EA != 1) || ((D_800C3654 != 0) && (func_150229E4(arg0) == 0))) {
         func_15053750((u8 *)arg0);

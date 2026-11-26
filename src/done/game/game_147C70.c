@@ -68,8 +68,8 @@ void func_1511490C(void *, void *);
 void func_1511A494(void *, void *, void *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern s32 D_800BE9E4;
-extern u8 D_800BE9C0;
+extern s32 frameTicks;
+extern u8 drawBufferIndex;
 
 void func_1511A838(Game147C70State *arg0) {
     s32 i;
@@ -156,7 +156,7 @@ void func_1511A838(Game147C70State *arg0) {
     }
     if (output->field_1E != 0) {
         old = output->field_1C;
-        output->field_1C += output->field_1D * D_800BE9E4;
+        output->field_1C += output->field_1D * frameTicks;
         if (output->field_14 < output->field_18) {
             factor = 0.5f;
         } else {
@@ -178,7 +178,7 @@ void func_1511A838(Game147C70State *arg0) {
         }
     }
     func_1511490C(matrix, arg0);
-    list = arg0->lists[D_800BE9C0];
+    list = arg0->lists[drawBufferIndex];
     shift[0] = arg0->packed84 & 0xFF;
     shift[1] = (arg0->packed84 >> 8) & 0xFF;
     shift[2] = (arg0->packed84 >> 16) & 0xFF;

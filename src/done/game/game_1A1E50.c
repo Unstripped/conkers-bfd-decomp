@@ -5,12 +5,12 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_structural_families_continued.md
  */
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern u8 D_800DD405;
 extern u8 D_800DD406;
 
 void func_151749A0(s32 arg0, s32 arg1) {
-    D_800DD406 += D_800BE9E4;
+    D_800DD406 += frameTicks;
     if (D_800DD406 > arg0) {
         D_800DD405++;
         if (D_800DD405 >= arg1) {
@@ -51,7 +51,7 @@ void func_151749F8(s32 arg0, s32 arg1) {
         func_1517DE5C();
         func_151880C0();
     }
-    D_800CBD4E += D_800BE9E4 << 6;
+    D_800CBD4E += frameTicks << 6;
 }
 typedef union Game1A1E50DisplayCommand {
     struct {

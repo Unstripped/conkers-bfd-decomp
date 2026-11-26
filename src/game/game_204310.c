@@ -14,29 +14,29 @@
 f32 func_15144AA8(s32);
 void func_150A8050(void *, f32, f32, f32);
 extern f32 D_800AB278;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 s32 func_151D6E60(u8 *arg0) {
     f32 scale;
 
-    func_150A8050(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0x7C,
+    func_150A8050(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0x7C,
                    0.0f, func_15144AA8(0) + 25.0f, 0.0f);
     scale = D_800AB278;
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0xAC) =
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0xAC) =
         *(f32 *)(*(u8 **)(arg0 + 0x4C) + 0x14);
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0xB0) =
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0xB0) =
         *(f32 *)(*(u8 **)(arg0 + 0x4C) + 0x18) + 120.0f;
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0xB4) =
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0xB4) =
         *(f32 *)(*(u8 **)(arg0 + 0x4C) + 0x1C);
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0x7C) *= scale;
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0x80) *= scale;
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0x84) *= scale;
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0x8C) *= scale;
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0x90) *= scale;
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0x94) *= scale;
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0x9C) *= scale;
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0xA0) *= scale;
-    *(f32 *)(((u8 (*)[0x40])arg0)[D_800BE9C0] + 0xA4) *= scale;
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0x7C) *= scale;
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0x80) *= scale;
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0x84) *= scale;
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0x8C) *= scale;
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0x90) *= scale;
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0x94) *= scale;
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0x9C) *= scale;
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0xA0) *= scale;
+    *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0xA4) *= scale;
     return 1;
 }
 void func_15042D78(u8);

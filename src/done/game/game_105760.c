@@ -62,7 +62,7 @@ typedef struct GameD83D8Owner {
 } GameD83D8Owner;
 
 extern f32 D_800A0B14;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s32 func_150D83D8(GameD83D8State *arg0, GameD83D8Owner *arg1) {
     s32 index;
@@ -79,7 +79,7 @@ s32 func_150D83D8(GameD83D8State *arg0, GameD83D8Owner *arg1) {
         }
         break;
     case 1:
-        arg0->progress += D_800BE9E4;
+        arg0->progress += frameTicks;
         if (arg0->progress >= 0x64) {
             arg0->progress = 0x64;
             arg0->phase = 2;
@@ -91,7 +91,7 @@ s32 func_150D83D8(GameD83D8State *arg0, GameD83D8Owner *arg1) {
         }
         break;
     case 3:
-        arg0->progress -= D_800BE9E4 * 4;
+        arg0->progress -= frameTicks * 4;
         if (arg0->progress <= 0) {
             arg0->progress = 0;
             arg0->phase = 4;

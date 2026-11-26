@@ -56,7 +56,7 @@ void func_1503F904(void *arg0, s32 arg1, s32 arg2) {
 }
 extern u8 D_800C67F0;
 extern u8 D_800C67F1;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 void func_1503F964(void) {
     s32 var_a0;
@@ -70,7 +70,7 @@ void func_1503F964(void) {
         }
         if (var_a0 != temp_v0) {
             do {
-                if ((*(s32 *)(D_800CC2D0 + (var_a0 * 0x32C) + 0xF8) & 0x800000) != 0) {
+                if ((*(s32 *)(actors + (var_a0 * 0x32C) + 0xF8) & 0x800000) != 0) {
                     D_800C67F1 = (u8)var_a0;
                     return;
                 }

@@ -52,7 +52,7 @@ void func_1519086C(void *arg0) {
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1BDC20/func_15190898.s")
 /* Call context: func_151423D8: unique active project prototype */
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s32 func_15190F9C(u8 *arg0) {
     u8 angle;
@@ -60,8 +60,8 @@ s32 func_15190F9C(u8 *arg0) {
     f32 first;
     u8 *state = arg0 + 0x110;
 
-    arg0[0x131] += *(s8 *)(arg0 + 0x133) * D_800BE9E4;
-    arg0[0x132] += *(s8 *)(arg0 + 0x134) * D_800BE9E4;
+    arg0[0x131] += *(s8 *)(arg0 + 0x133) * frameTicks;
+    arg0[0x132] += *(s8 *)(arg0 + 0x134) * frameTicks;
     angle = arg0[0x131] - 0x40;
     first = func_151423D8(angle);
     second = func_151423D8(state[0x22] - 0x40);
@@ -74,7 +74,7 @@ f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern f32 D_800A8018, D_800BE9A8;
+extern f32 D_800A8018, frameDeltaInverse;
 extern u8 D_800DD1D8[], D_800DD1E8[];
 
 void *func_1519108C(u8 *arg0, s16 arg1) {
@@ -104,7 +104,7 @@ void *func_1519108C(u8 *arg0, s16 arg1) {
     }
     sign = -1.0f;
     x = (*(f32 *)(D_800DD1E8 + arg1 * 4) * (*(f32 *)(arg0 + 0x40) - *(f32 *)(arg0 + 0x34)) -
-         (*(f32 *)(arg0 + 0x48) - *(f32 *)(arg0 + 0x3C)) * *(f32 *)(D_800DD1D8 + arg1 * 4)) * D_800BE9A8;
+         (*(f32 *)(arg0 + 0x48) - *(f32 *)(arg0 + 0x3C)) * *(f32 *)(D_800DD1D8 + arg1 * 4)) * frameDeltaInverse;
     if (x < 0.0f) {
         sign = 1.0f;
         x = -x;
@@ -171,7 +171,7 @@ s32 func_1514672C(f32 *);
 s32 func_15046C80(f32 *, u16, f32, void *);
 void func_151DBCBC(u8, f32, s16, s32, f32 *, u8, s32);
 void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
-extern f32 D_800BE9A4, D_800A801C, D_800A8020;
+extern f32 frameDelta, D_800A801C, D_800A8020;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15191520 CURRENT (5362) */
 s32 func_15191520(u8 *arg0) {
@@ -194,13 +194,13 @@ s32 func_15191520(u8 *arg0) {
     oldZ = *(f32 *)(arg0 + 0x118);
     alive = 1;
     damping = *(f32 *)(arg0 + 0x120);
-    *(f32 *)(arg0 + 0x110) = oldX * (damping * D_800BE9A4);
-    *(f32 *)(arg0 + 0x118) = oldZ * (damping * D_800BE9A4);
+    *(f32 *)(arg0 + 0x110) = oldX * (damping * frameDelta);
+    *(f32 *)(arg0 + 0x118) = oldZ * (damping * frameDelta);
     oldVelocityY = *(f32 *)(arg0 + 0x114);
-    dx = (*(f32 *)(arg0 + 0x110) + oldX) * 0.5f * D_800BE9A4;
-    acceleration = *(f32 *)(arg0 + 0x11C) * D_800BE9A4;
-    dy = oldVelocityY * D_800BE9A4 + acceleration * D_800BE9A4 * 0.5f;
-    dz = (*(f32 *)(arg0 + 0x118) + oldZ) * 0.5f * D_800BE9A4;
+    dx = (*(f32 *)(arg0 + 0x110) + oldX) * 0.5f * frameDelta;
+    acceleration = *(f32 *)(arg0 + 0x11C) * frameDelta;
+    dy = oldVelocityY * frameDelta + acceleration * frameDelta * 0.5f;
+    dz = (*(f32 *)(arg0 + 0x118) + oldZ) * 0.5f * frameDelta;
     *(f32 *)(arg0 + 0x114) = oldVelocityY + acceleration;
     *(f32 *)(arg0 + 0x34) += dx;
     *(f32 *)(arg0 + 0x38) = oldY + dy;

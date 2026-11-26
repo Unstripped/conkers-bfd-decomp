@@ -14,7 +14,7 @@
 void func_151150B0(s32 arg0) {
 
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 typedef struct Game142560Rotation {
     f32 angleX;
@@ -32,7 +32,7 @@ void func_151150BC(Game142560Rotation *arg0) {
     f32 angle;
     f32 full_turn = 360.0f;
 
-    arg0->deltaZ = ((arg0->packedSpeed >> 16) * D_800BE9E4) * 0.00390625f;
+    arg0->deltaZ = ((arg0->packedSpeed >> 16) * frameTicks) * 0.00390625f;
     arg0->angleZ = arg0->angleZ + arg0->deltaZ;
     angle = arg0->angleZ;
     if (angle < 0.0f) {
@@ -48,7 +48,7 @@ void func_1511515C(Game142560Rotation *arg0) {
     f32 angle;
     f32 full_turn = 360.0f;
 
-    arg0->deltaY = ((arg0->packedSpeed >> 16) * D_800BE9E4) * 0.00390625f;
+    arg0->deltaY = ((arg0->packedSpeed >> 16) * frameTicks) * 0.00390625f;
     arg0->angleY = arg0->angleY + arg0->deltaY;
     angle = arg0->angleY;
     if (angle < 0.0f) {
@@ -64,7 +64,7 @@ void func_151151FC(Game142560Rotation *arg0) {
     f32 angle;
     f32 full_turn = 360.0f;
 
-    arg0->deltaX = ((arg0->packedSpeed >> 16) * D_800BE9E4) * 0.00390625f;
+    arg0->deltaX = ((arg0->packedSpeed >> 16) * frameTicks) * 0.00390625f;
     arg0->angleX = arg0->angleX + arg0->deltaX;
     angle = arg0->angleX;
     if (angle < 0.0f) {
@@ -98,16 +98,16 @@ void func_151152A8(Game142560Actor *arg0) {
     }
     if (arg0->unk4F & 4) {
         if (arg0->unk7C - arg0->unk12 < (s16)arg0->unk3C) {
-            arg0->unk12 -= (s16)(arg0->unk3C >> 16) * D_800BE9E4;
+            arg0->unk12 -= (s16)(arg0->unk3C >> 16) * frameTicks;
         }
     } else {
-        arg0->unk12 += (arg0->unk7C - arg0->unk12) * D_800A2F8C * D_800BE9E4;
+        arg0->unk12 += (arg0->unk7C - arg0->unk12) * D_800A2F8C * frameTicks;
     }
 }
 f32 func_15047D60(f32);
 extern f32 D_800A2F90;
 extern f32 D_800A2F94;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 typedef struct Game142560Motion {
     f32 angle_x;
@@ -145,7 +145,7 @@ void func_15115368(Game142560Motion *actor) {
     start = packed >> 24;
     if (flags != 0) {
         flags = actor->flags & 4;
-        actor->timer += D_800BE9E4;
+        actor->timer += frameTicks;
     }
     timer = actor->timer;
     end = start + delay;
@@ -159,7 +159,7 @@ void func_15115368(Game142560Motion *actor) {
         }
     } else {
         if (flags == 0) {
-            timer += D_800BE9E4;
+            timer += frameTicks;
             actor->timer = timer;
         }
         elapsed = (f32)(timer - start - delay);
@@ -174,7 +174,7 @@ void func_15115368(Game142560Motion *actor) {
                     actor->saved_y = saved_y;
                 }
                 packed = actor->packed;
-                actor->y -= (s8)(packed >> 16) * D_800BE9E4;
+                actor->y -= (s8)(packed >> 16) * frameTicks;
                 if ((packed & 0xFF) * 16 < saved_y - actor->y) {
                     actor->returning = 1;
                     changed_flags = actor->flags & 0xFF9E;
@@ -183,8 +183,8 @@ void func_15115368(Game142560Motion *actor) {
                 }
             }
         } else {
-            elapsed = *(f32 *)(D_800CC2D0 + 0x14) - (f32)actor->x;
-            phase = *(f32 *)(D_800CC2D0 + 0x1C) - (f32)actor->z;
+            elapsed = *(f32 *)(actors + 0x14) - (f32)actor->x;
+            phase = *(f32 *)(actors + 0x1C) - (f32)actor->z;
             elapsed *= elapsed;
             phase *= phase;
             if (D_800A2F94 < elapsed + phase) {

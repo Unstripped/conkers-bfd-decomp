@@ -63,7 +63,7 @@ f32 func_150ADA68(void);
 void func_15143794(s16, s16, f32, void *);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-extern f32 D_800BE9A8;
+extern f32 frameDeltaInverse;
 
 void func_150E03F8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, void *arg6) {
     f32 position[3];
@@ -86,9 +86,9 @@ void func_150E03F8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, v
     acceleration[0] = 0.0f;
     acceleration[1] = 0.0f;
     acceleration[2] = 0.0f;
-    direction[0] += -arg3 * D_800BE9A8 * scale;
-    direction[1] += -arg4 * D_800BE9A8 * scale;
-    direction[2] += -arg5 * D_800BE9A8 * scale;
+    direction[0] += -arg3 * frameDeltaInverse * scale;
+    direction[1] += -arg4 * frameDeltaInverse * scale;
+    direction[2] += -arg5 * frameDeltaInverse * scale;
     alpha_random = func_150ADA68();
     size_random = func_150ADA68();
     random_a = func_150ADA20();
@@ -96,7 +96,7 @@ void func_150E03F8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, v
     func_151A26EC(&position[0], &acceleration[0], &direction[0], 0.986891f, (alpha_random * 0.23f) + -0.337f, (size_random * 200.0f) + 150.0f, (random_a % 26U) + 0x28, (random_b % 201U) + 0x37, 0x1E, 0x14, 0, -1, 0x34, 0x35, 0x34, (s32) *((u8 *)arg6 + 0xC), (s32) *((u8 *)arg6 + 1));
 }
 extern f32 D_800A0FD4;
-extern void *D_800DBFF0;
+extern void *cameras;
 
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
@@ -106,9 +106,9 @@ void func_150E05F8(void *arg0) {
     f32 temp_fv0;
     f32 temp_fv1;
     s32 var_v0;
-    temp_fv1 = *(f32 *)((u8 *)D_800DBFF0 + 0x300) - (f32) *(s16 *)((u8 *)arg0 + 0x14);
-    temp_fa0 = *(f32 *)((u8 *)D_800DBFF0 + 0x2F8) - (f32) *(s16 *)((u8 *)arg0 + 0x10);
-    temp_fa1 = *(f32 *)((u8 *)D_800DBFF0 + 0x2FC) - (f32) *(s16 *)((u8 *)arg0 + 0x12);
+    temp_fv1 = *(f32 *)((u8 *)cameras + 0x300) - (f32) *(s16 *)((u8 *)arg0 + 0x14);
+    temp_fa0 = *(f32 *)((u8 *)cameras + 0x2F8) - (f32) *(s16 *)((u8 *)arg0 + 0x10);
+    temp_fa1 = *(f32 *)((u8 *)cameras + 0x2FC) - (f32) *(s16 *)((u8 *)arg0 + 0x12);
     temp_fv0 = sqrtf((temp_fv1 * temp_fv1) + ((temp_fa0 * temp_fa0) + (temp_fa1 * temp_fa1)));
     if (temp_fv0 <= 2570.0f) {
         var_v0 = 0xFF;

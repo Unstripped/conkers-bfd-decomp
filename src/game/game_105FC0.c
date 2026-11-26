@@ -165,8 +165,8 @@ typedef struct Game105FC0State {
     Game105FC0Timer *timer;
 } Game105FC0State;
 
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 
 typedef struct Game105FC0TrailRecord {
     Vec3f position;
@@ -193,7 +193,7 @@ s32 func_150D8E4C(Game105FC0State *arg0) {
             if (index < 0) {
                 index = arg0->capacity - 1;
             }
-            func_150D8D84(&samples[index].position, &samples[index].velocity, D_800BE9A4);
+            func_150D8D84(&samples[index].position, &samples[index].velocity, frameDelta);
         }
     }
     if (arg0->mode > 0) {
@@ -203,7 +203,7 @@ s32 func_150D8E4C(Game105FC0State *arg0) {
         arg0->position.y = 0.0f;
         arg0->position.z = 0.0f;
     }
-    timer->count += D_800BE9E4;
+    timer->count += frameTicks;
     if (timer->count >= 0x3D) {
         if (timer->owner != NULL && timer->owner->sub != NULL) {
             timer->owner->sub->count += 1;

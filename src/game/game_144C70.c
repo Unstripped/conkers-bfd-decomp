@@ -103,7 +103,7 @@ extern f32 D_800A2FE4;
 extern f32 D_800A2FE8;
 extern f32 D_800A2FEC;
 extern f32 D_800A2FF0;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_151179BC(void *arg0) {
     s16 x;
@@ -147,8 +147,8 @@ void func_151179BC(void *arg0) {
             dist = speed;
         }
         if ((delay != 0) && !(*(u8 *)((u8 *)arg0 + 0x4F) & 4) && !(*(u8 *)((u8 *)arg0 + 0x73) & 4)) {
-            if (D_800BE9E4 < *(s32 *)((u8 *)arg0 + 0x84)) {
-                *(s32 *)((u8 *)arg0 + 0x84) -= D_800BE9E4;
+            if (frameTicks < *(s32 *)((u8 *)arg0 + 0x84)) {
+                *(s32 *)((u8 *)arg0 + 0x84) -= frameTicks;
             } else {
                 state = 1;
             }
@@ -760,8 +760,8 @@ extern f32 D_800A3160;
 extern f32 D_800A3164;
 extern f32 D_800A3168;
 extern f32 D_800A316C;
-extern f32 D_800BE9A4;
-extern u8 D_800BE9C0;
+extern f32 frameDelta;
+extern u8 drawBufferIndex;
 
 void func_15119938(Game144C70VertexState *arg0) {
     f32 dist;
@@ -788,7 +788,7 @@ void func_15119938(Game144C70VertexState *arg0) {
     f32 angle;
 
     vertex = arg0->vertices;
-    out = arg0->outputs[D_800BE9C0];
+    out = arg0->outputs[drawBufferIndex];
     posX = arg0->x;
     posY = arg0->y;
     posZ = arg0->z;
@@ -800,7 +800,7 @@ void func_15119938(Game144C70VertexState *arg0) {
         func_151196D4(arg0);
     }
     if (arg0->timer >= 0x400) {
-        arg0->phase += ((f32)(arg0->timer - 0x400) - arg0->phase) * D_800A3164 * D_800BE9A4;
+        arg0->phase += ((f32)(arg0->timer - 0x400) - arg0->phase) * D_800A3164 * frameDelta;
         if (arg0->timer != 0x420) {
             arg0->timer--;
             if (arg0->timer == 0x400) {
@@ -809,7 +809,7 @@ void func_15119938(Game144C70VertexState *arg0) {
             }
         }
     } else {
-        arg0->phase += (0.01953125f + 0.00390625f * (func_151EF610() % 6)) * D_800BE9A4;
+        arg0->phase += (0.01953125f + 0.00390625f * (func_151EF610() % 6)) * frameDelta;
         arg0->timer -= func_151EF610() % 3;
         if (arg0->timer < 0x14) {
             arg0->timer = 0xEC;

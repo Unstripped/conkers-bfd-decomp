@@ -24,7 +24,7 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern f32 D_800AB00C;
 extern f32 D_800AB010;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 typedef struct { f32 x, y, z; } TrailVec3;
 typedef struct { f32 x, z; } TrailVec2;
@@ -95,7 +95,7 @@ s32 func_151CEC54(TrailObj *arg0) {
             return 0;
         }
     }
-    if (D_800BE9E4 > 0) {
+    if (frameTicks > 0) {
         prev = arg0->pos;
         if (func_151CEC10(&arg0->pos, sub, unk8) != 0) {
             if (!(arg0->flags & 4)) {

@@ -73,7 +73,7 @@ void func_1500E70C(s32 arg0) {
         func_15011C70();
     }
 }
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern s8 D_8008FD8C;
 extern s8 D_800DCA20;
 extern f32 D_800DCA24;
@@ -81,7 +81,7 @@ extern s8 D_800DCA28;
 extern f32 D_800DCA2C;
 
 void func_1500E738(void) {
-    switch (D_80082FA0) {                           /* switch 1; irregular */
+    switch (maxPlayerIndex) {                           /* switch 1; irregular */
     case 0:                                         /* switch 1 */
         *(u8 *)&D_800DCA20 = 0;
         D_800DCA24 = 1.0f;

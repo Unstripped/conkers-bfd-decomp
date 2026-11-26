@@ -98,7 +98,7 @@ extern f32 D_800A3704;
 extern f32 D_800A3708;
 extern f32 D_800A370C;
 extern u8 D_800BE9A0;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1512D980 CURRENT (2045) */
 void func_1512D980(void *arg0) {
@@ -157,12 +157,12 @@ void func_1512D980(void *arg0) {
                 if ((*(s32 *)((u8 *)temp_s0 + 0x50) == 0) && (*(s32 *)((u8 *)temp_s0 + 0x64) != 0)) {
                     *(s32 *)((u8 *)temp_s0 + 0x50) = 1;
                 }
-                *(f32 *)((u8 *)temp_s0 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x2C) + (*(f32 *)((u8 *)temp_s0 + 0x40) * D_800BE9A4));
+                *(f32 *)((u8 *)temp_s0 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x2C) + (*(f32 *)((u8 *)temp_s0 + 0x40) * frameDelta));
             } else if (temp_fv1_2 <= *(f32 *)((u8 *)temp_s0 + 0x34)) {
                 if ((*(s32 *)((u8 *)temp_s0 + 0x50) == 1) && (*(s32 *)((u8 *)temp_s0 + 0x64) != 0)) {
                     *(s32 *)((u8 *)temp_s0 + 0x50) = 2;
                 }
-                *(f32 *)((u8 *)temp_s0 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x2C) - (*(f32 *)((u8 *)temp_s0 + 0x44) * D_800BE9A4));
+                *(f32 *)((u8 *)temp_s0 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x2C) - (*(f32 *)((u8 *)temp_s0 + 0x44) * frameDelta));
             } else if (temp_fv1_2 <= *(f32 *)((u8 *)temp_s0 + 0x38)) {
                 if ((*(s32 *)((u8 *)temp_s0 + 0x50) == 2) && (*(s32 *)((u8 *)temp_s0 + 0x64) != 0)) {
                     *(s32 *)((u8 *)temp_s0 + 0x50) = 3;
@@ -171,7 +171,7 @@ void func_1512D980(void *arg0) {
                 if ((*(s32 *)((u8 *)temp_s0 + 0x50) == 3) && (*(s32 *)((u8 *)temp_s0 + 0x64) != 0)) {
                     *(s32 *)((u8 *)temp_s0 + 0x50) = 4;
                 }
-                *(f32 *)((u8 *)temp_s0 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x2C) - (*(f32 *)((u8 *)temp_s0 + 0x4C) * D_800BE9A4));
+                *(f32 *)((u8 *)temp_s0 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x2C) - (*(f32 *)((u8 *)temp_s0 + 0x4C) * frameDelta));
             } else {
                 func_1512D6F0(arg0);
             }

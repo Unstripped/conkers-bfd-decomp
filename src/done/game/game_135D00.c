@@ -145,7 +145,7 @@ extern f32 D_800A2470;
 extern f32 D_800A2474;
 extern f32 D_800A2478;
 extern f32 D_800A247C;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_15108AB4(u8 *arg0) {
     u8 *temp_s0;
@@ -153,8 +153,8 @@ s32 func_15108AB4(u8 *arg0) {
     temp_s0 = arg0;
     temp_s0 += *(s32 *)(arg0 + 0x50);
     temp_s0 += 0xF8;
-    *(f32 *)(temp_s0 + 8) = *(f32 *)(temp_s0 + 8) + (D_800A2470 * D_800BE9A4);
-    *(f32 *)(temp_s0 + 0xC) += D_800A2474 * D_800BE9A4;
+    *(f32 *)(temp_s0 + 8) = *(f32 *)(temp_s0 + 8) + (D_800A2470 * frameDelta);
+    *(f32 *)(temp_s0 + 0xC) += D_800A2474 * frameDelta;
     *(f32 *)(temp_s0 + 8) = func_15144B68(*(f32 *)(temp_s0 + 8));
     *(f32 *)(temp_s0 + 0xC) = func_15144B68(*(f32 *)(temp_s0 + 0xC));
     *(f32 *)temp_s0 = func_15047D60(*(f32 *)(temp_s0 + 8)) * D_800A2478;
@@ -163,7 +163,7 @@ s32 func_15108AB4(u8 *arg0) {
     func_15108BC0(arg0);
     return 1;
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15108B80(u8 *arg0) {
     u8 *temp_v0;
@@ -172,7 +172,7 @@ void func_15108B80(u8 *arg0) {
     temp_v0 += *(s32 *)(arg0 + 0x50);
     temp_v0 += 0xF8;
     if (*(s32 *)(temp_v0 + 0x14) != 0x3E7) {
-        *(u32 *)(temp_v0 + 0x1C) -= (u32)D_800BE9E4;
+        *(u32 *)(temp_v0 + 0x1C) -= (u32)frameTicks;
         if (*(s32 *)(temp_v0 + 0x1C) < 0) {
             *(s32 *)((u8 *)temp_v0 + 0x14) = 0x3E7;
         }
@@ -211,8 +211,8 @@ s32 func_15108C38(u8 *arg0) {
     temp_s0 = arg0;
     temp_s0 += *(s32 *)(arg0 + 0x50);
     temp_s0 += 0xF8;
-    *(f32 *)((u8 *)temp_s0 + 8) = (f32) (*(f32 *)((u8 *)temp_s0 + 8) + (D_800A2480 * D_800BE9A4));
-    *(f32 *)((u8 *)temp_s0 + 0xC) = (f32) (*(f32 *)((u8 *)temp_s0 + 0xC) + (D_800A2484 * D_800BE9A4));
+    *(f32 *)((u8 *)temp_s0 + 8) = (f32) (*(f32 *)((u8 *)temp_s0 + 8) + (D_800A2480 * frameDelta));
+    *(f32 *)((u8 *)temp_s0 + 0xC) = (f32) (*(f32 *)((u8 *)temp_s0 + 0xC) + (D_800A2484 * frameDelta));
     *(f32 *)((u8 *)temp_s0 + 8) = func_15144B68(*(f32 *)((u8 *)temp_s0 + 8));
     *(f32 *)((u8 *)temp_s0 + 0xC) = func_15144B68(*(f32 *)((u8 *)temp_s0 + 0xC));
     *(f32 *)((u8 *)temp_s0 + 0) = (f32) (func_15047D60(*(f32 *)((u8 *)temp_s0 + 8)) * D_800A2488);
@@ -237,7 +237,7 @@ typedef struct Game135D00MatrixWork {
 void func_150A8050(f32 *, f32, f32, f32);
 void func_150A7790(void *, s32);
 extern f32 D_800A2490;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 s32 func_15108D24(u8 *arg0, s32 arg1) {
     f32 matrix[16];
@@ -258,7 +258,7 @@ s32 func_15108D24(u8 *arg0, s32 arg1) {
     matrix[8] *= D_800A2490;
     matrix[9] *= D_800A2490;
     matrix[10] *= D_800A2490;
-    func_150A7790(matrix, (u32)arg0 + (D_800BE9C0 << 6) + 0x78);
+    func_150A7790(matrix, (u32)arg0 + (drawBufferIndex << 6) + 0x78);
     return 1;
 }
 
@@ -407,7 +407,7 @@ s32 func_15109120(u8 *arg0, s16 arg1) {
     matrix[8] *= 0.157f;
     matrix[9] *= 0.157f;
     matrix[10] *= 0.157f;
-    func_150A7790(matrix, (u32)arg0 + (D_800BE9C0 << 6) + 0x78);
+    func_150A7790(matrix, (u32)arg0 + (drawBufferIndex << 6) + 0x78);
     camera = (f32 *)func_15144B34(arg1);
     cameraX = camera[0];
     if (0.0001f < fabsf(cameraX) || 0.0001f < fabsf(camera[1])) {
@@ -423,7 +423,7 @@ s32 func_15109120(u8 *arg0, s16 arg1) {
     for (index = 0; index != 16; index++) {
         f32 textureS, textureT;
 
-        vertex = *(Game109120Vertex **)(arg0 + 0x58 + D_800BE9C0 * 0x10 + arg1 * 4) + index;
+        vertex = *(Game109120Vertex **)(arg0 + 0x58 + drawBufferIndex * 0x10 + arg1 * 4) + index;
         x = vertex->x;
         y = vertex->y;
         z = vertex->z;

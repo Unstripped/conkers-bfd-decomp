@@ -7,7 +7,7 @@
  */
 
 f32 func_150ADA68();                                /* extern */
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 typedef struct Game1EB6C0State {
     void *field_0;
@@ -39,13 +39,13 @@ s32 func_151BE210(u8 *arg0) {
     Game1EB6C0State *s = (Game1EB6C0State *)(arg0 + 0x110);
     f32 scale;
 
-    s->field_24 -= D_800BE9A4;
+    s->field_24 -= frameDelta;
     if (s->field_24 < 0.0f) {
         s->field_24 = func_150ADA68() * 4.0f;
         s->field_18 = func_150ADA68() * s->field_10 + s->field_8;
     }
     *(f32 *)(arg0 + 0x2C) += (s->field_18 - *(f32 *)(arg0 + 0x2C)) * 0.35f;
-    s->field_28 -= D_800BE9A4;
+    s->field_28 -= frameDelta;
     if (s->field_28 < 0.0f) {
         s->field_28 = func_150ADA68() * 9.0f;
         if (func_150ADA20() & 1) {
@@ -55,7 +55,7 @@ s32 func_151BE210(u8 *arg0) {
         }
     }
     *(f32 *)(arg0 + 0x30) += (s->field_1C - *(f32 *)(arg0 + 0x30)) * 0.4f;
-    s->field_38 -= D_800BE9A4;
+    s->field_38 -= frameDelta;
     if (s->field_38 < 0.0f) {
         s->field_38 = func_150ADA68() * 10.0f;
         s->field_34 = func_150ADA68() * s->field_30 + s->field_2C;
@@ -146,7 +146,7 @@ typedef struct Game1EB6C0Choices {
 
 extern Game1EB6C0Choices D_800AA7A8;
 extern f32 D_800AA8AC;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s32 func_151BE6CC(void *arg0) {
     typedef struct { u8 pad0[0x48]; f32 value; } State;
@@ -156,7 +156,7 @@ s32 func_151BE6CC(void *arg0) {
 
     choices = D_800AA7A8;
     state = (State *)((u8 *)arg0 + 0x110);
-    *(s16 *)((u8 *)arg0 + 0x170) -= D_800BE9E4;
+    *(s16 *)((u8 *)arg0 + 0x170) -= frameTicks;
     if (*(s16 *)((u8 *)arg0 + 0x170) < 0) {
         *(s8 *)((u8 *)arg0 + 0x18) = (s8)choices.values[func_150ADA20() & 3];
         *(s16 *)((u8 *)arg0 + 0x170) = (s16)((func_150ADA20() & 7) + 3);

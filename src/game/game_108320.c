@@ -142,7 +142,7 @@ void func_150DAE70(Game108320BeamOwner *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150DAE70 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_108320/func_150DAE70.s")
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_150DB114(Game108320Geometry *arg0) {
     Game108320BeamMotion *motion = &arg0->motion;
@@ -151,10 +151,10 @@ s32 func_150DB114(Game108320Geometry *arg0) {
     motion->delta.x *= motion->field134;
     motion->delta.y *= motion->field134;
     motion->delta.z *= motion->field134;
-    arg0->x += motion->delta.x * D_800BE9A4;
-    arg0->y += motion->delta.y * D_800BE9A4;
-    arg0->z += motion->delta.z * D_800BE9A4;
-    motion->field124 += motion->field12C * D_800BE9A4;
+    arg0->x += motion->delta.x * frameDelta;
+    arg0->y += motion->delta.y * frameDelta;
+    arg0->z += motion->delta.z * frameDelta;
+    motion->field124 += motion->field12C * frameDelta;
     if (motion->field124 > 1.2f) {
         motion->field124 = 1.2f;
         motion->field12C = -motion->field12C;
@@ -162,7 +162,7 @@ s32 func_150DB114(Game108320Geometry *arg0) {
         motion->field124 = 0.8f;
         motion->field12C = -motion->field12C;
     }
-    motion->field128 += motion->field130 * D_800BE9A4;
+    motion->field128 += motion->field130 * frameDelta;
     if (motion->field128 > 1.2f) {
         motion->field128 = 1.2f;
         motion->field130 = -motion->field130;
@@ -170,7 +170,7 @@ s32 func_150DB114(Game108320Geometry *arg0) {
         motion->field128 = 0.8f;
         motion->field130 = -motion->field130;
     }
-    motion->field11C += motion->field120 * D_800BE9A4;
+    motion->field11C += motion->field120 * frameDelta;
     arg0->width = motion->field11C * motion->field124;
     arg0->height = motion->field11C * motion->field128;
     remaining -= motion->field138;

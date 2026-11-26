@@ -25,10 +25,10 @@ s32 func_15086CBC(s32, f32 *, f32 *, f32 *);
 s32 func_15086D48(s32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern s32 D_80082FA0, D_800BE9E4;
+extern s32 maxPlayerIndex, frameTicks;
 extern f32 D_800A3378;
-extern u8 D_800CC2D0[];
-extern s32 D_800DBFF0;
+extern u8 actors[];
+extern s32 cameras;
 
 void func_1511EF40(u8 *arg0) {
     u8 *player;
@@ -44,14 +44,14 @@ void func_1511EF40(u8 *arg0) {
         motion = *(Game11EF40Motion **)(arg0 + 0x7C);
     }
     if (motion->timer > 0) {
-        motion->timer -= D_800BE9E4;
+        motion->timer -= frameTicks;
         if (motion->timer <= 0) {
-            actor = (u8 *)D_800DBFF0 + *(s32 *)(arg0 + 0x84) * 0x9A0;
+            actor = (u8 *)cameras + *(s32 *)(arg0 + 0x84) * 0x9A0;
             func_151239CC(actor, 0xA);
         }
     }
     if (*(s32 *)(arg0 + 0x80) == 1) {
-        player = D_800CC2D0 + *(s32 *)(arg0 + 0x84) * 0x32C;
+        player = actors + *(s32 *)(arg0 + 0x84) * 0x32C;
         *(s16 *)(arg0 + 0x10) = (s32)*(f32 *)(player + 0x14);
         *(s16 *)(arg0 + 0x12) = (s16)*(f32 *)(player + 0x18) + 100;
         *(s16 *)(arg0 + 0x14) = (s32)*(f32 *)(player + 0x1C);
@@ -69,8 +69,8 @@ void func_1511EF40(u8 *arg0) {
         return;
     }
     if (*(s32 *)(arg0 + 0x80) == 2) {
-        if (D_80082FA0 >= *(s32 *)(arg0 + 0x84)) {
-            actor = (u8 *)D_800DBFF0 + *(s32 *)(arg0 + 0x84) * 0x9A0;
+        if (maxPlayerIndex >= *(s32 *)(arg0 + 0x84)) {
+            actor = (u8 *)cameras + *(s32 *)(arg0 + 0x84) * 0x9A0;
             if (*(s32 *)(actor + 0x2C) != 0x400000) {
                 func_15123934(actor, 0x400000, 0, *(s32 *)(actor + 0x134), 0xA);
             }
@@ -88,12 +88,12 @@ void func_1511EF40(u8 *arg0) {
         dx = func_15047D60(angle);
         *(s16 *)(arg0 + 0x10) = (s32)(motion->x + motion->dx * dx);
         *(s16 *)(arg0 + 0x14) = (s32)(motion->z + motion->dz * dx);
-        motion->angle += (f32)D_800BE9E4;
+        motion->angle += (f32)frameTicks;
         if (motion->angle > 90.0f) {
             motion->angle = 90.0f;
             *(s32 *)(arg0 + 0x80) = 0;
             *(s8 *)(arg0 + 0x6E) = 1;
-            if (D_80082FA0 >= *(s32 *)(arg0 + 0x84)) func_151239CC(actor, 0xA);
+            if (maxPlayerIndex >= *(s32 *)(arg0 + 0x84)) func_151239CC(actor, 0xA);
         }
     }
 }
@@ -122,7 +122,7 @@ void func_1511F31C(u8 *arg0) {
         }
     }
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_1511F3E8(void *arg0) {
     s32 temp_t2;
@@ -137,16 +137,16 @@ void func_1511F3E8(void *arg0) {
     temp_v1 = *(s32 *)((u8 *)arg0 + 0x80);
     temp_t2 = (temp_t2 & 0xFFFF) * 0x3C;
     if (temp_v1 != 0) {
-        if (D_800BE9E4 < temp_v1) {
-            *(s32 *)((u8 *)arg0 + 0x80) = (s32) (temp_v1 - D_800BE9E4);
+        if (frameTicks < temp_v1) {
+            *(s32 *)((u8 *)arg0 + 0x80) = (s32) (temp_v1 - frameTicks);
             return;
         }
         *(s32 *)((u8 *)arg0 + 0x80) = 0;
         *(s32 *)((u8 *)arg0 + 0x84) = temp_t2;
         return;
     }
-    if (D_800BE9E4 < *(s32 *)((u8 *)arg0 + 0x84)) {
-        *(s32 *)((u8 *)arg0 + 0x84) -= D_800BE9E4;
+    if (frameTicks < *(s32 *)((u8 *)arg0 + 0x84)) {
+        *(s32 *)((u8 *)arg0 + 0x84) -= frameTicks;
         *(s8 *)((u8 *)arg0 + 0x8A) = (s8) ((s32) (*(s32 *)((u8 *)arg0 + 0x84) * 0xFF) / temp_t2);
         return;
     }
@@ -201,13 +201,13 @@ void func_1511F4D0(void *arg0) {
     sp4 = (s32) (s16) var_t0;
     sp8 = (s32) (s16) (((s32) *(s32 *)((u8 *)arg0 + 0x7C) >> 0x10) & 0xFFFF);
     if (var_v0 == 2) {
-        temp_a2_2 = var_a1 + D_800BE9E4;
+        temp_a2_2 = var_a1 + frameTicks;
         var_a1 = 0xD;
         if (temp_a2_2 < 0xD) {
             var_a1 = temp_a2_2;
         }
         if (var_a1 >= 9) {
-            temp_a2_3 = var_a3 + D_800BE9E4;
+            temp_a2_3 = var_a3 + frameTicks;
             var_a3 = 0xD;
             if (temp_a2_3 < 0xD) {
                 var_a3 = temp_a2_3;
@@ -216,13 +216,13 @@ void func_1511F4D0(void *arg0) {
             }
         }
     } else if (var_v0 == 1) {
-        temp_a2_4 = var_a3 - D_800BE9E4;
+        temp_a2_4 = var_a3 - frameTicks;
         var_a3 = 0;
         if (temp_a2_4 > 0) {
             var_a3 = temp_a2_4;
         }
         if (var_a3 < 4) {
-            temp_a2_5 = var_a1 - D_800BE9E4;
+            temp_a2_5 = var_a1 - frameTicks;
             var_a1 = 0;
             if (temp_a2_5 > 0) {
                 var_a1 = temp_a2_5;
@@ -268,15 +268,15 @@ void func_1511F788(void *arg0) {
     angle = (f32)*(s32 *)((u8 *)arg0 + 0x7C) * 0.005493164f;
     bob = func_15047C00(angle) * 25.0f;
     *(f32 *)((u8 *)arg0 + 0x18) = bob;
-    *(s32 *)((u8 *)arg0 + 0x7C) += D_800BE9E4 * 10;
+    *(s32 *)((u8 *)arg0 + 0x7C) += frameTicks * 10;
     state = *(s32 *)((u8 *)arg0 + 0x80);
     if (state == 1) {
-        *(s32 *)((u8 *)arg0 + 0x84) += D_800BE9E4;
+        *(s32 *)((u8 *)arg0 + 0x84) += frameTicks;
         if (limit < *(s32 *)((u8 *)arg0 + 0x84)) {
             *(s32 *)((u8 *)arg0 + 0x80) = 2;
         }
     } else if (state == 2) {
-        *(s16 *)((u8 *)arg0 + 0x12) -= D_800BE9E4;
+        *(s16 *)((u8 *)arg0 + 0x12) -= frameTicks;
         if (*(s16 *)((u8 *)arg0 + 0x12) < -10000) {
             *(u8 *)((u8 *)arg0 + 0x6E) = 1;
         }

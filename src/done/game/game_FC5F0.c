@@ -20,7 +20,7 @@ f32 func_150ADA68(void);
 void func_15143794(s16, s16, f32, void *);
 void *func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32,
                       f32, f32, s32, void *, s32, s32, s32, s32);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_150CF140(u8 *arg0) {
     u8 angle;
@@ -39,7 +39,7 @@ void func_150CF140(u8 *arg0) {
         return;
     }
     if (*(s32 *)(owner + 0x1D4) != 0) {
-        *(f32 *)(state + 8) += (0.06f + func_150ADA68() * 0.0704f) * D_800BE9A4;
+        *(f32 *)(state + 8) += (0.06f + func_150ADA68() * 0.0704f) * frameDelta;
         func_1515C244(owner, &origin, &upper, &lower);
         radius = (upper + lower) * 0.5f;
         func_1504715C(&surface, owner);

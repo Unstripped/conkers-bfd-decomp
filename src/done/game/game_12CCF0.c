@@ -86,13 +86,13 @@ void func_150FF840(Game12CCF0Actor *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
 }
 
 void func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
-extern u8 D_800CC2D0;
+extern u8 actors;
 
 void func_150FFB6C(Vec3f *arg0, void *arg1, Game12CCF0Actor *arg2, s32 arg3) {
     s32 actor_index;
     u16 actor_id;
 
-    actor_index = ((u8 *)arg2 - &D_800CC2D0) / 0x32C;
+    actor_index = ((u8 *)arg2 - &actors) / 0x32C;
     actor_id = arg2->field_7A;
     func_1505D1C4(arg0->x, arg0->y, arg0->z, arg3 | 0x60000,
                   actor_index, actor_id, 0, (s32)arg1);

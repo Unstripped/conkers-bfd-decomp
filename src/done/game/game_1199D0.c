@@ -9,7 +9,7 @@
 void func_151432BC(void *, f32 *, f32 *, f32 *, f32 *);
 void *func_10022EC0(void *, const void *, u32);
 f32 func_150ADA68(void);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 typedef struct Game1199D0Point {
     f32 x;
@@ -31,7 +31,7 @@ void func_150EC520(u8 *arg0) {
 
     if (func_151464B8(*(s16 **)(arg0 + 0x30)) == 0) {
         state = (Game1199D0Spawner *)(arg0 + 0x28);
-        state->accumulator += (9.04e-08f + func_150ADA68() * 9.87e-08f) * state->rate * D_800BE9A4;
+        state->accumulator += (9.04e-08f + func_150ADA68() * 9.87e-08f) * state->rate * frameDelta;
         if (state->accumulator > 1.0f) {
             point.w = 0.0f;
             do {
@@ -75,7 +75,7 @@ void func_150EC6B0(u8 *arg0) {
     GameEC6B0Packet packet;
 
     state = (GameEC6B0State *)(arg0 + 0x28);
-    state->counter += (1352.0f + func_150ADA68() * 1698.0f) * 0.0001f * D_800BE9A4;
+    state->counter += (1352.0f + func_150ADA68() * 1698.0f) * 0.0001f * frameDelta;
     if (state->counter > 1.0f) {
         GameEC6B0Extension extension;
         extension.z = 0.97047f;

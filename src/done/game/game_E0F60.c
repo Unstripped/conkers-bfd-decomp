@@ -36,14 +36,14 @@ void func_1514C858(f32, f32, f32, f32, s16, s16, s16, s16, u8, s32, f32, s32, u8
 void *func_151D8868(s8 *, s32, u8, s32);
 extern f32 D_8009FBC0;
 extern s32 D_800BE9E8;
-extern s32 D_800DBFF0;
+extern s32 cameras;
 
 void func_150B3AB0(GameE0F60Entity *arg0, u8 arg1) {
     GameE0F60Position position;
     GameE0F60Packet packet;
 
     if (arg0 != 0 && arg0->field1D4 != 0) {
-        func_1512D748((void *)(D_800DBFF0 + D_800BE9E8 * 0x9A0), 6, 1);
+        func_1512D748((void *)(cameras + D_800BE9E8 * 0x9A0), 6, 1);
         position.fieldE = (arg0->field7A >> 8) + 0x40;
         func_15143134(&D_8009FBC0, &position.x, arg0->field1D4 + 0x640);
         func_1514C858(position.x, position.y, position.z, 10.0f,

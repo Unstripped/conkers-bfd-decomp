@@ -320,7 +320,7 @@ f32 func_15047D60(f32);
 extern u8 D_800A2F70;
 extern u8 D_800A2F71[];
 extern f32 D_800A31CC;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 typedef struct Game1483E0RotateVertex {
     s16 x, y, z;
@@ -388,14 +388,14 @@ void func_1511B7D4(Game1483E0RotateMesh *mesh) {
                 source = (Game1483E0RotateVertex *)((u8 *)mesh->source + offset);
                 y = (f32)(source->y - dy);
                 x = (f32)(source->x - dx);
-                output = (Game1483E0RotateVertex *)((u8 *)mesh->buffers[D_800BE9C0] + offset);
+                output = (Game1483E0RotateVertex *)((u8 *)mesh->buffers[drawBufferIndex] + offset);
                 z = source->z + mesh->z;
                 rotated_y = (s32)(y * cosine - x * sine) + dy + mesh->y;
                 rotated_x = (s32)(y * sine + x * cosine) + dx + mesh->x;
                 pairs += 2;
                 output->x = rotated_x;
-                mesh->buffers[D_800BE9C0][pairs[-2]].y = rotated_y;
-                mesh->buffers[D_800BE9C0][pairs[-2]].z = z;
+                mesh->buffers[drawBufferIndex][pairs[-2]].y = rotated_y;
+                mesh->buffers[drawBufferIndex][pairs[-2]].z = z;
             } while (count-- != 0);
         }
     }
@@ -449,7 +449,6 @@ typedef struct Game1483E0State {
 } Game1483E0State;
 
 void *func_10003C40(s32, s32, s32, s32);
-extern u8 D_800BE9C0;
 extern f32 D_800A31D0;
 extern f32 D_800A31D4;
 extern f32 D_800A31D8;
@@ -498,9 +497,9 @@ void func_1511BB04(Game1483E0State *arg0, f32 arg1, f32 arg2,
         t_scale = 1.0f / arg4;
     }
     for (i = 0; i < arg0->count; i++) {
-        arg0->buffers[D_800BE9C0][i].s =
+        arg0->buffers[drawBufferIndex][i].s =
             (s16)(((f32)coords[i].s + s_offset) * s_scale + 1024.0f);
-        arg0->buffers[D_800BE9C0][i].t =
+        arg0->buffers[drawBufferIndex][i].t =
             (s16)(((f32)coords[i].t + t_offset) * t_scale + 1024.0f);
     }
 }
@@ -523,10 +522,10 @@ void func_1511BDF4(Game1483E0State *arg0) {
 }
 f32 func_150484A0(f32, f32);                        /* extern */
 extern f32 D_800A31E0;
-extern void *D_800DBFF0;
+extern void *cameras;
 
 void func_1511BE5C(void *arg0) {
-    *(f32 *)((u8 *)arg0 + 4) = (f32) (func_150484A0((f32) *(s16 *)((u8 *)arg0 + 0x10) - *(f32 *)((u8 *)D_800DBFF0 + 0x2F8), (f32) *(s16 *)((u8 *)arg0 + 0x14) - *(f32 *)((u8 *)D_800DBFF0 + 0x300)) * D_800A31E0);
+    *(f32 *)((u8 *)arg0 + 4) = (f32) (func_150484A0((f32) *(s16 *)((u8 *)arg0 + 0x10) - *(f32 *)((u8 *)cameras + 0x2F8), (f32) *(s16 *)((u8 *)arg0 + 0x14) - *(f32 *)((u8 *)cameras + 0x300)) * D_800A31E0);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511BEBC.s")
 void func_1511C540(void) {
@@ -536,7 +535,7 @@ f32 func_15047D60(f32);                             /* extern */
 f32 func_15144B68(f32);                             /* extern */
 extern f32 D_800A31EC;
 extern f32 D_800A31F0;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_1511C548(void *arg0) {
     {
@@ -547,8 +546,8 @@ void func_1511C548(void *arg0) {
         cosY = func_15047D60(*(f32 *)((u8 *)arg0 + 0x84)) * 16.0f;
         *(f32 *)((u8 *)arg0 + 0) = sinX * 16.0f;
         *(f32 *)((u8 *)arg0 + 8) = cosY;
-        *(f32 *)((u8 *)arg0 + 0x80) = *(f32 *)((u8 *)arg0 + 0x80) + D_800A31EC * D_800BE9A4;
-        *(f32 *)((u8 *)arg0 + 0x84) = *(f32 *)((u8 *)arg0 + 0x84) + D_800A31F0 * D_800BE9A4;
+        *(f32 *)((u8 *)arg0 + 0x80) = *(f32 *)((u8 *)arg0 + 0x80) + D_800A31EC * frameDelta;
+        *(f32 *)((u8 *)arg0 + 0x84) = *(f32 *)((u8 *)arg0 + 0x84) + D_800A31F0 * frameDelta;
         *(f32 *)((u8 *)arg0 + 0x80) = func_15144B68(*(f32 *)((u8 *)arg0 + 0x80));
         *(f32 *)((u8 *)arg0 + 0x84) = func_15144B68(*(f32 *)((u8 *)arg0 + 0x84));
     }
@@ -566,7 +565,7 @@ void func_150B2740(s32, s32);
 void func_15170F4C(u8 *, u8, s32);
 void D_1000EC24(void);
 extern Game1483E0SoundSet D_800A2F84;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern s32 D_800BE9F0;
 
 void func_1511C638(void *arg0) {
@@ -612,7 +611,7 @@ void func_1511C638(void *arg0) {
     }
     if (state == 2) {
         if (*(s32 *)((u8 *)arg0 + 0x7C) < 0) {
-            *(s32 *)((u8 *)arg0 + 0x7C) += D_800BE9E4;
+            *(s32 *)((u8 *)arg0 + 0x7C) += frameTicks;
         } else {
             if (*(s32 *)((u8 *)arg0 + 0x80) == 0) {
                 switch (*(s32 *)(child + 0x3C) & 0xFF) {
@@ -654,7 +653,7 @@ void func_1511C638(void *arg0) {
             if (other != NULL) {
                 other[0x6E] = 1;
             }
-            *(s32 *)((u8 *)arg0 + 0x80) += D_800BE9E4 * 30;
+            *(s32 *)((u8 *)arg0 + 0x80) += frameTicks * 30;
             if (*(s32 *)((u8 *)arg0 + 0x80) >= 0xFF) {
                 *(s32 *)((u8 *)arg0 + 0x80) = 0xFF;
                 state = 3;
@@ -698,7 +697,6 @@ typedef struct Game1483E0WaveMesh {
 } Game1483E0WaveMesh;
 
 void func_1511A494(void *, void *, void *);
-extern s32 D_800BE9E4;
 
 void func_1511D7BC(Game1483E0WaveMesh *arg0) {
     f32 sine;
@@ -736,12 +734,12 @@ void func_1511D7BC(Game1483E0WaveMesh *arg0) {
     angle = arg0->phase >> 4;
     cosine = func_15048A40(angle);
     sine = func_150489B0(angle);
-    arg0->phase += parameters.speed * D_800BE9E4;
+    arg0->phase += parameters.speed * frameTicks;
     s_delta = (f32)parameters.amplitude_s * sine;
     t_delta = (f32)parameters.amplitude_t * cosine;
     for (index = 0; index < arg0->count; index++) {
-        arg0->buffers[D_800BE9C0][index].s = coords[index].s + s_delta;
-        arg0->buffers[D_800BE9C0][index].t = coords[index].t + t_delta;
+        arg0->buffers[drawBufferIndex][index].s = coords[index].s + s_delta;
+        arg0->buffers[drawBufferIndex][index].t = coords[index].t + t_delta;
     }
     func_1511A494(arg0, &state->field4, &state->field8);
 }
@@ -768,8 +766,6 @@ typedef struct Game1483E0Mesh {
 void *func_10003C40(s32, s32, s32, s32);
 void func_15094AB8(s32, s32, s32, f32, s32, s32);
 extern f64 D_800A3208;
-extern u8 D_800BE9C0;
-extern s32 D_800BE9E4;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1511D9E4 CURRENT (1400) */
 void func_1511D9E4(Game1483E0Mesh *arg0) {
@@ -819,8 +815,8 @@ void func_1511D9E4(Game1483E0Mesh *arg0) {
     }
     flags = arg0->flags;
     delta = (f32)((f64)(f32)(s16)flags * D_800A3208);
-    arg0->phase += delta * (f32)D_800BE9E4;
-    func_15094AB8((s32)arg0->buffers[D_800BE9C0], (s32)coords, arg0->count, arg0->phase, flags >> 24, (flags >> 16) & 0xFF);
+    arg0->phase += delta * (f32)frameTicks;
+    func_15094AB8((s32)arg0->buffers[drawBufferIndex], (s32)coords, arg0->count, arg0->phase, flags >> 24, (flags >> 16) & 0xFF);
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1511D9E4 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511D9E4.s")
@@ -829,7 +825,6 @@ void * func_10003C40(s32, s32, s32, s32);
 f32 func_15047C00(f32);                             /* extern */
 extern f32 D_800A3210;
 extern f32 D_800A3214;
-extern s32 D_800BE9E4;
 
 void func_1511DBC4(void *arg0) {
     s32 mode;
@@ -851,7 +846,7 @@ void func_1511DBC4(void *arg0) {
     } else if (mode == 3) {
         *(f32 *)((u8 *)arg0 + 8) = 90.0f;
         *(f32 *)((u8 *)arg0 + 8) += func_15047C00(state[0] * D_800A3214) * 0.5f;
-        state[0] += 3.0f * D_800BE9E4;
+        state[0] += 3.0f * frameTicks;
     } else if (mode == 2) {
         if (*(f32 *)((u8 *)arg0 + 8) == 0.0f) {
             state[1] = 0.0f;
@@ -864,8 +859,8 @@ void func_1511DBC4(void *arg0) {
             mode = 3;
             *(f32 *)((u8 *)arg0 + 8) = 90.0f;
         }
-    } else if (D_800BE9E4 < *(f32 *)((u8 *)arg0 + 8)) {
-        *(f32 *)((u8 *)arg0 + 8) -= D_800BE9E4;
+    } else if (frameTicks < *(f32 *)((u8 *)arg0 + 8)) {
+        *(f32 *)((u8 *)arg0 + 8) -= frameTicks;
     } else {
         *(f32 *)((u8 *)arg0 + 8) = 0.0f;
         mode = 0;

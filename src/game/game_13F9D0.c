@@ -104,7 +104,7 @@ s32 func_1515E544(s32, s32, u8, u8, void *);
 extern u8 **D_80089240;
 extern u8 **D_80089250[];
 extern u8 D_80089470;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u8 D_800D9BD0[];
 extern s32 D_800D9E10[];
 extern u8 D_800D9E20;
@@ -127,8 +127,8 @@ void func_150A7B80(void *);
 void func_150A7CB0(Game13F9D0Matrix *, f32, f32, f32);
 void func_150442C0(f32 [4][4], f32, f32, f32);
 void func_1511490C(Game13F9D0Transform *, Game13F9D0MotionArgs *);
-extern s32 D_80082FA0;
-extern u8 D_800CC2D0;
+extern s32 maxPlayerIndex;
+extern u8 actors;
 extern u8 D_800DBF08[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15113218 CURRENT (4727) */
@@ -146,7 +146,7 @@ void func_15113218(void) {
     u16 countValue;
     u8 kind;
 
-    if (D_80082FA0 >= 0) {
+    if (maxPlayerIndex >= 0) {
         view = 0;
         do {
             if (func_150859AC((s16)view, 0) != 0) {
@@ -159,7 +159,7 @@ void func_15113218(void) {
                         index = ((Game13F9D0DrawEntry *)(**table + offset))->index;
                         motion = (Game13F9D0MotionArgs *)(index * 0xA0 + D_800DBEF4);
                         if ((motion->flags70 & 1) == 1) {
-                            func_150A7B80(*D_80089250[D_800BE9C0] + (index << 6));
+                            func_150A7B80(*D_80089250[drawBufferIndex] + (index << 6));
                             countValue = *count;
                         } else {
                             kind = motion->kind4E;
@@ -167,11 +167,11 @@ void func_15113218(void) {
                             } else if (kind < 3) {
                                 func_1511490C(&matrix, motion);
                                 func_150A7790(&matrix,
-                                    (s32)(*D_80089250[D_800BE9C0] +
+                                    (s32)(*D_80089250[drawBufferIndex] +
                                     (((Game13F9D0DrawEntry *)(**table + offset))->index << 6)));
                                 countValue = *count;
                             } else if (kind >= 0x65 && kind < 0x7D) {
-                                actor = &((Game13F9D0AttachedActor *)&D_800CC2D0)[kind - 100];
+                                actor = &((Game13F9D0AttachedActor *)&actors)[kind - 100];
                                 if (actor->transform1D4 == 0) {
                                     func_150A7CB0((Game13F9D0Matrix *)&matrix,
                                         motion->scaleX, motion->scaleY, motion->scaleZ);
@@ -179,7 +179,7 @@ void func_15113218(void) {
                                     matrix.position_y = actor->xyz[1];
                                     matrix.position_z = actor->xyz[2];
                                     func_150A7790(&matrix,
-                                        (s32)(*D_80089250[D_800BE9C0] +
+                                        (s32)(*D_80089250[drawBufferIndex] +
                                         (((Game13F9D0DrawEntry *)(**table + offset))->index << 6)));
                                     countValue = *count;
                                 } else {
@@ -198,13 +198,13 @@ void func_15113218(void) {
                                     motion->positionY = (s32)matrix.position_y;
                                     motion->positionZ = (s32)matrix.position_z;
                                     func_150A7790(&matrix,
-                                        (s32)(*D_80089250[D_800BE9C0] +
+                                        (s32)(*D_80089250[drawBufferIndex] +
                                         (((Game13F9D0DrawEntry *)(**table + offset))->index << 6)));
                                     countValue = *count;
                                 }
                             } else {
-                                func_150A7790(D_800DBF08 + (D_800BE9C0 << 6),
-                                    (s32)(*D_80089250[D_800BE9C0] + (index << 6)));
+                                func_150A7790(D_800DBF08 + (drawBufferIndex << 6),
+                                    (s32)(*D_80089250[drawBufferIndex] + (index << 6)));
                                 countValue = *count;
                             }
                         }
@@ -213,7 +213,7 @@ void func_15113218(void) {
                 }
             }
             view++;
-        } while (D_80082FA0 >= view);
+        } while (maxPlayerIndex >= view);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15113218 */
@@ -241,9 +241,9 @@ Game13F9D0Command *func_151135C4(Game13F9D0Command *arg0, s32 arg1, s16 arg2) {
     { Game13F9D0Command *command = arg0++; command->word0 = 0xD9FFFFFF; command->word1 = 0x20000; }
     viewOffset = arg2 * 4;
     table = (u8 ***)((u8 *)&D_80089240 + viewOffset);
-    arg0 = (Game13F9D0Command *)func_1515E544((s32)arg0, *(s32 *)((u8 *)D_800D9E10 + viewOffset), D_800D9E20, D_800D9E21, D_800D9BD0 + arg2 * 0x10 + D_800BE9C0 * 8);
+    arg0 = (Game13F9D0Command *)func_1515E544((s32)arg0, *(s32 *)((u8 *)D_800D9E10 + viewOffset), D_800D9E20, D_800D9E21, D_800D9BD0 + arg2 * 0x10 + drawBufferIndex * 8);
     for (index = 0; index < D_800DBEE8[arg2]; index++) {
-        arg0 = (Game13F9D0Command *)func_151137D4((s32)arg0, ((Game13F9D0DrawEntry *)(**table + index * 4))->index * 0xA0 + D_800DBEF4, (s32)(*D_80089250[D_800BE9C0] + (((Game13F9D0DrawEntry *)(**table + index * 4))->index << 6)), arg2, ((Game13F9D0DrawEntry *)(**table + index * 4))->value, flags);
+        arg0 = (Game13F9D0Command *)func_151137D4((s32)arg0, ((Game13F9D0DrawEntry *)(**table + index * 4))->index * 0xA0 + D_800DBEF4, (s32)(*D_80089250[drawBufferIndex] + (((Game13F9D0DrawEntry *)(**table + index * 4))->index << 6)), arg2, ((Game13F9D0DrawEntry *)(**table + index * 4))->value, flags);
     }
     { Game13F9D0Command *command = arg0++; command->word0 = 0xDA380003; command->word1 = (u32)&D_80089470; }
     { Game13F9D0Command *command = arg0++; command->word0 = 0xD9AFFDFF; command->word1 = 0; }
@@ -334,20 +334,20 @@ s32 func_151137D4(s32 arg0, Game13F9D0Model *arg1, s32 arg2, s32 arg3, s32 arg4,
     if (arg5 == 0) {
         { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xD9FFFFFF; command->word1 = 0x110000; }
     }
-    { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xDB060004; command->word1 = arg1->matrices[D_800BE9C0]; }
+    { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xDB060004; command->word1 = arg1->matrices[drawBufferIndex]; }
     { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xDA380003; command->word1 = arg2; }
     { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xD9F7FFFF; command->word1 = 0; }
     if (arg1->effectFlags & 0x200) {
         arg0 = func_150CF5E8(arg0);
     }
     if ((arg1->displayFlags & 2) == 2) {
-        arg0 = func_150A50C0(arg1->displayList, arg0, D_800D9C10 + (arg3 << 6), 0, 0, arg1->matrices[D_800BE9C0] + 0xFF000000);
+        arg0 = func_150A50C0(arg1->displayList, arg0, D_800D9C10 + (arg3 << 6), 0, 0, arg1->matrices[drawBufferIndex] + 0xFF000000);
     } else {
         { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xDE000000; command->word1 = arg1->displayList; }
     }
     { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xD9EEFFFF; command->word1 = 0;
       command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xE7000000; command->word1 = 0; }
-    overflow = (D_800BEBA4 < ((arg0 - D_800BE9C8[D_800BE9C0]) >> 3)) ? 1 : 0;
+    overflow = (D_800BEBA4 < ((arg0 - D_800BE9C8[drawBufferIndex]) >> 3)) ? 1 : 0;
     if (overflow != 0) {
         return start;
     }
@@ -356,7 +356,6 @@ s32 func_151137D4(s32 arg0, Game13F9D0Model *arg1, s32 arg2, s32 arg3, s32 arg4,
 s32 func_15022B08(s32, s32);
 s32 func_150859AC(s16, s16);
 void *func_1510D970(s32, s32, s32, s32, s32);
-extern s32 D_80082FA0;
 extern u8 D_800C35EA;
 extern u8 D_800C3658;
 
@@ -386,7 +385,7 @@ void func_15113C88(void) {
     for (index = 0; index < D_800DBEF0; index++) {
         blocked = 0;
         entry = (Game13F9D0ActiveEntry *)(index * 0xA0 + D_800DBEF4);
-        for (player = 0; player < D_80082FA0; player++) {
+        for (player = 0; player < maxPlayerIndex; player++) {
             if ((func_150859AC((s16)player, 0) == 0) || (entry->players[player] != 0)) {
                 continue;
             }
@@ -520,7 +519,6 @@ s32 func_151140C4(u8 *placedObject) {
     }
     return 0;
 }
-extern u8 D_800CC2D0;
 struct Game13F9D0MovingActor;
 void func_1511473C(struct Game13F9D0MovingActor *, s32);
 
@@ -559,7 +557,7 @@ void func_15114188(void) {
                             entry = (u8 *)D_800DBEF4 + actorOffset;
                             callback = *(void (**)(void *))(entry + 0x78);
                             if (callback != 0) {
-                                actor = (u8 *)&((struct ActorSlot *)&D_800CC2D0)[bit];
+                                actor = (u8 *)&((struct ActorSlot *)&actors)[bit];
                                 if (entry[0x92] != 0 || actor[0x127] != 0xFF) {
                                     ((void (*)(void *, void *, void *, void *))callback)(
                                         (void *)(actorOffset + D_800DBEF4), actor,
@@ -569,7 +567,7 @@ void func_15114188(void) {
                             }
                             if ((entry[0x4F] & 4) == 4) {
                                 if (!(entry[0x4F] & 8)) {
-                                    func_1511473C((struct Game13F9D0MovingActor *)&((struct ActorSlot *)&D_800CC2D0)[bit], index);
+                                    func_1511473C((struct Game13F9D0MovingActor *)&((struct ActorSlot *)&actors)[bit], index);
                                 }
                             }
                         }
@@ -675,7 +673,6 @@ typedef struct Game13F9D0MovingActor {
 void func_15114348(s32, f32 *, f32 *, f32 *);
 extern f32 D_800A2F60;
 extern u16 D_800CBDA0[];
-extern u8 D_800CC2D0;
 
 void func_1511473C(Game13F9D0MovingActor *arg0, s32 arg1) {
     if (arg0 == 0 || arg1 >= D_800DBEF0) {
@@ -683,7 +680,7 @@ void func_1511473C(Game13F9D0MovingActor *arg0, s32 arg1) {
     }
     func_15114348(arg1, &arg0->xyz[0], &arg0->xyz[1], &arg0->xyz[2]);
     arg0->angle += *(f32 *)((u8 *)D_800DBEF4 + (arg1 * 0xA0) + 0x64) * D_800A2F60;
-    if ((arg0->active != 0) && ((arg1 + 1) == D_800CBDA0[((s32)((u8 *)arg0 - &D_800CC2D0) / 0x32C)])) {
+    if ((arg0->active != 0) && ((arg1 + 1) == D_800CBDA0[((s32)((u8 *)arg0 - &actors) / 0x32C)])) {
         arg0->angleCopy = arg0->angle;
     }
 }

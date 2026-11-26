@@ -374,7 +374,7 @@ extern void (*D_8008AA70[])(void *);
 extern u8 *D_8008AB90[];
 extern u8 D_800A5EC0[];
 extern u8 D_800A5ED8[];
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 extern u8 D_800BE616;
 
 s32 func_1514D15C(u8 *arg0) {
@@ -392,7 +392,7 @@ s32 func_1514D15C(u8 *arg0) {
     if (*(s32 *)(arg0 + 0x2F4) != 0) {
         return 0;
     }
-    actorIndex = ((s32)arg0 - (s32)D_800CC2D0) / 0x32C;
+    actorIndex = ((s32)arg0 - (s32)actors) / 0x32C;
     do {
         node = func_15155FD4(actorIndex);
         if (node != 0) {

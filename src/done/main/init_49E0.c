@@ -195,7 +195,7 @@ extern u8 D_8003A583;
 extern u8 D_8003A584;
 extern OSMesgQueue *D_8003B230;
 extern u8 D_8003B240[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern u8 D_800C35EA;
 
 void func_80004F00(void) {
@@ -209,7 +209,7 @@ void func_80004F00(void) {
         if ((D_8003B238 == 0xFF) || ((D_8003B238 >= 0xB) && ((D_8003B238 >= 0x15) || (D_800C35EA != 1)))) {
             D_8003B238 = 2;
         }
-        D_800BE9E4 = D_8003B238;
+        frameTicks = D_8003B238;
         D_8003B238 = 0;
         D_8003A582 = 1;
         func_80023580(D_8003B230, D_8003B240, 0);

@@ -82,7 +82,7 @@ typedef struct Game1FFF60Motion {
 } Game1FFF60Motion;
 
 void func_15143134(f32 *, f32 *, s32);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern s32 (*D_8008FC40[])(void *, void *);
 extern void (*D_8008FC48[])(void *, void *);
 
@@ -100,7 +100,7 @@ void func_151D2C40(Game1FFF60Motion *arg0) {
     frame = (s32)(source->frames + (arg0->frame << 6));
     func_15143134(arg0->position, (f32 *)&position, frame);
     if (arg0->flags & 1) {
-        arg0->timer = (s16)(arg0->timer - D_800BE9E4);
+        arg0->timer = (s16)(arg0->timer - frameTicks);
         if (arg0->timer < 0) {
             if (arg0->end_callback != -1) {
                 D_8008FC48[arg0->end_callback](arg0, &position);
@@ -188,7 +188,6 @@ extern s32 (*D_8008FC4C[])(void *);
 extern void (*D_8008FC50[])(void *);
 extern void (*D_8008FC54[])(void *);
 extern void (*D_8008FC58[])(void *);
-extern s32 D_800BE9E4;
 
 void func_151D2F90(u8 *arg0) {
     u8 *actor;
@@ -212,7 +211,7 @@ void func_151D2F90(u8 *arg0) {
         arg0[0x18] = flags;
     }
     if (arg0[0x18] & 1) {
-        *(s16 *)(arg0 + 0x16) -= D_800BE9E4;
+        *(s16 *)(arg0 + 0x16) -= frameTicks;
         if (*(s16 *)(arg0 + 0x16) < 0) {
             callback = *(s8 *)(arg0 + 0x1C);
             if (callback != -1) {

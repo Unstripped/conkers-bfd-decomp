@@ -186,7 +186,7 @@ s32 func_151AFBD4(void *arg0) {
     }
     return 1;
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_151AFC08(u8 *arg0) {
     f32 temp_fv0;
@@ -202,7 +202,7 @@ s32 func_151AFC08(u8 *arg0) {
             }
         }
         if (*(s16 *)subrecord < *(s16 *)((u8 *)arg0 + 0x1C)) {
-            temp_fv0 = *(f32 *)(subrecord + 4) * D_800BE9A4;
+            temp_fv0 = *(f32 *)(subrecord + 4) * frameDelta;
             *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (*(f32 *)((u8 *)arg0 + 0x2C) + temp_fv0);
             *(f32 *)((u8 *)arg0 + 0x30) = (f32) (*(f32 *)((u8 *)arg0 + 0x30) + temp_fv0);
         }
@@ -293,14 +293,14 @@ s32 func_151AFC88(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     return 1;
 }
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s32 func_151AFEA4(void *arg0, s32 arg1) {
     f32 *factor;
     s32 remaining;
 
     factor = (f32 *)((u8 *)arg0 + 0xA8);
-    remaining = D_800BE9E4;
+    remaining = frameTicks;
     while (remaining != 0) {
         *(f32 *)((u8 *)arg0 + 0x58) *= *factor;
         *(f32 *)((u8 *)arg0 + 0x60) *= *factor;

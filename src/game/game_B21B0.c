@@ -123,9 +123,9 @@ void func_1505D6F0(void *, s32);
 void func_15005818(s32, void *, void *);
 void func_15169040(void *, s32);
 extern u8 D_800BE616;
-extern u8 D_800C3E78;
-extern u8 D_800CC2D0[];
-extern void *D_800D154C;
+extern u8 currentActorIndex;
+extern u8 actors[];
+extern void *currentActor;
 extern u8 D_800D18A8;
 
 void func_15085430(GameB21B0Actor *arg0, s32 arg1, s32 arg2) {
@@ -141,13 +141,13 @@ void func_15085430(GameB21B0Actor *arg0, s32 arg1, s32 arg2) {
     s32 angle;
 
     func_15084D70(arg0->f127, arg1, D_800D18A8, sp78, sp6C, &sp6B, &sp6A, &sp60, &sp64, arg2, 0);
-    savedActor = D_800D154C;
-    savedIndex = D_800C3E78;
-    D_800D154C = arg0;
-    D_800C3E78 = ((u8 *)arg0 - D_800CC2D0) / 0x32C;
+    savedActor = currentActor;
+    savedIndex = currentActorIndex;
+    currentActor = arg0;
+    currentActorIndex = ((u8 *)arg0 - actors) / 0x32C;
     func_1506AD30(arg0, 0x44480000, 1);
-    D_800D154C = savedActor;
-    D_800C3E78 = savedIndex;
+    currentActor = savedActor;
+    currentActorIndex = savedIndex;
     arg0->f14 = sp78[0];
     arg0->f18 = sp78[1];
     arg0->f1C = sp78[2];
@@ -178,7 +178,7 @@ void func_15085430(GameB21B0Actor *arg0, s32 arg1, s32 arg2) {
     if (arg0->f127 != 0xFF) {
         arg0->inner->f23 = sp64;
         if (D_800BE616 != 0 && D_800D18A8 != 0) {
-            func_1505D6F0(arg0, ((u8 *)arg0 - D_800CC2D0) / 0x32C);
+            func_1505D6F0(arg0, ((u8 *)arg0 - actors) / 0x32C);
         }
         if (arg0->inner->f78 == 0) {
             if (arg0->inner->f19B != 4 && arg0->inner->f19B != 7) {
@@ -321,7 +321,7 @@ s32 func_150859AC(s16 arg0, s16 arg1) {
     }
 }
 
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 extern u8 D_800D18A8;
 
 void func_15085ABC(s16 arg0) {
@@ -332,7 +332,7 @@ void func_15085ABC(s16 arg0) {
     }
     for (i = 0; i < 4; i++) {
         if ((1 << i) & arg0) {
-            func_15085710(i, 5, ((u8 (*)[0x32C])&D_800CC2D0)[i][0x1CA]);
+            func_15085710(i, 5, ((u8 (*)[0x32C])&actors)[i][0x1CA]);
         }
     }
 }

@@ -56,7 +56,7 @@ typedef struct Game1E9A30Trail {
     f32 texture;
 } Game1E9A30Trail;
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s32 func_151BC64C(u8 *actor) {
     Game1E9A30Trail *entries;
@@ -77,7 +77,7 @@ s32 func_151BC64C(u8 *actor) {
                 cursor = actor[0x25] - 1;
             }
             entry = &entries[cursor];
-            entry->lifetime -= D_800BE9E4;
+            entry->lifetime -= frameTicks;
             lifetime = entry->lifetime;
             if (lifetime < 0) {
                 if (cursor != *(s8 *)(actor + 0x2D)) {
@@ -108,7 +108,7 @@ s32 func_151BC64C(u8 *actor) {
 }
 extern f32 D_800AA848;
 extern f32 D_800AA84C;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151BC794 CURRENT (2670) */
 s32 func_151BC794(u8 *arg0) {
@@ -150,7 +150,7 @@ s32 func_151BC794(u8 *arg0) {
     sp9C = temp_a2;
     delta.z = *(f32 *)((u8 *)arg0 + 0x18) - *(f32 *)((u8 *)temp_a2 + 0x10);
     temp_fv0 = func_15143E64(&delta);
-    *(f32 *)((u8 *)sp9C + 0x14) = (f32) (*(f32 *)((u8 *)sp9C + 0x14) + (temp_fv0 * D_800AA848 * D_800BE9A4));
+    *(f32 *)((u8 *)sp9C + 0x14) = (f32) (*(f32 *)((u8 *)sp9C + 0x14) + (temp_fv0 * D_800AA848 * frameDelta));
     temp_fv1 = *(f32 *)((u8 *)sp9C + 0x14);
     *(f32 *)((u8 *)sp9C + 0x1C) = (f32) (*(f32 *)((u8 *)sp9C + 0x1C) + (temp_fv0 * D_800AA84C));
     sp4C = temp_fv1;
@@ -158,7 +158,7 @@ s32 func_151BC794(u8 *arg0) {
         temp_t3 = (void *)(sp9C + 8);
         temp_fv0_2 = 1.0f / sp4C;
         position = *(Point *)temp_t3;
-        var_ft4 = *(f32 *)((u8 *)sp9C + 0x18) + D_800BE9A4;
+        var_ft4 = *(f32 *)((u8 *)sp9C + 0x18) + frameDelta;
         temp_fv1_2 = *(f32 *)((u8 *)sp9C + 0x20);
         var_fa1 = temp_fv1_2;
         temp_fs0 = -(var_ft4 * temp_fv0_2);
@@ -587,7 +587,6 @@ void func_151BD43C(Vec3f *arg0, Vec3f *arg1, s32 arg2, s32 arg3, f32 arg4, Game1
 }
 extern f32 D_800AA860;
 extern f32 D_800AA864;
-extern s32 D_800BE9E4;
 
 f32 func_151BD750(void *arg0) {
     s16 temp_v0;
@@ -595,7 +594,7 @@ f32 func_151BD750(void *arg0) {
 
     temp_v0 = *(s16 *)((u8 *)arg0 + 0x80);
     result = (((f32) temp_v0 * 2) * D_800AA860) + D_800AA864;
-    *(s16 *)((u8 *)arg0 + 0x80) = (s16) (temp_v0 + D_800BE9E4);
+    *(s16 *)((u8 *)arg0 + 0x80) = (s16) (temp_v0 + frameTicks);
     return result;
 }
 /* Call context: func_1513170C: unique active project prototype */
@@ -884,7 +883,7 @@ void func_151BD828(u8 *arg0, u8 arg1, s32 arg2) {
 void func_15145EA4(s32 *, s32 *, s32, s32);
 extern Vec3i D_800AA778, D_800AA784, D_800AA790, D_800AA79C;
 extern u16 **D_800BE728;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 typedef struct { u8 pad0[0x48]; f32 width, height; u8 pad50[8]; u8 flags; } Game1E9A30TrailEffect;
 typedef struct { u8 pad0[4]; f32 scale; } Game1E9A30SparkEffect;
@@ -958,7 +957,7 @@ void func_151BDD8C(void *arg0) {
             i = (i + 1) & 0xFF;
         } while (i < 2);
     }
-    player = (s32)(owner - D_800CC2D0) / 812;
+    player = (s32)(owner - actors) / 812;
     if (player < 4) {
         i = 0;
         do {

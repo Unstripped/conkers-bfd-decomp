@@ -124,7 +124,7 @@ void func_150F7470(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s32
 f32 func_15047D60(f32);
 f32 func_15144B68(f32);                     /* extern */
 extern f32 D_800A1BD8;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_150F7E20(u8 *arg0) {
     f32 *state = (f32 *)(arg0 + 0x110);
@@ -134,8 +134,8 @@ s32 func_150F7E20(u8 *arg0) {
     value = state[9] + state[10] * func_15047D60(state[7]);
     *(f32 *)(arg0 + 0x30) = value;
     *(f32 *)(arg0 + 0x2C) = value;
-    state[7] = func_15144B68(state[8] * D_800BE9A4 + state[7]);
-    state[6] -= D_800BE9A4;
+    state[7] = func_15144B68(state[8] * frameDelta + state[7]);
+    state[6] -= frameDelta;
     if (state[6] < 0.0f) {
         return 0;
     }
@@ -275,7 +275,7 @@ s32 func_150F81BC(void *arg0) {
     delta.x = *(f32 *)((u8 *)(arg0) + 0x38) - *(f32 *)((u8 *)(arg0) + 0x174);
     delta.y = *(f32 *)((u8 *)(arg0) + 0x3C) - *(f32 *)((u8 *)(arg0) + 0x178);
     delta.z = *(f32 *)((u8 *)(arg0) + 0x40) - *(f32 *)((u8 *)(arg0) + 0x17C);
-    *(f32 *)((u8 *)(arg0) + 0x180) = (f32) (*(f32 *)((u8 *)(arg0) + 0x180) + D_800BE9A4);
+    *(f32 *)((u8 *)(arg0) + 0x180) = (f32) (*(f32 *)((u8 *)(arg0) + 0x180) + frameDelta);
     if (func_15145128(&delta.x, &normal.x, &length, &inverseLength) != 0) {
         temp_s0 = (u8 *) arg0 + 0x170;
         stepY = normal.y * 20.0f;

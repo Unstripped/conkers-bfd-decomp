@@ -111,7 +111,7 @@ f32 func_15047D60(f32);
 f32 func_150ADA68();
 f32 func_15144528(f32, f32, f32);
 void *func_150E5FD0(Vec3f *, Vec3f *, f32, f32, f32, u8, s32, u8, u8, s16, s8);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_150E6B84(Game113D60Effect *arg0) {
     Game113D60Emission *emission;
@@ -135,14 +135,14 @@ void func_150E6B84(Game113D60Effect *arg0) {
     s32 randomColor;
 
     emission = &arg0->emission;
-    arg0->emission.remaining += arg0->emission.rate * D_800BE9A4;
+    arg0->emission.remaining += arg0->emission.rate * frameDelta;
     if (arg0->emission.remaining > 1.0f) {
         inverse = 1.0f / emission->remaining;
         factor = 0.1f;
-        time = emission->time + D_800BE9A4;
+        time = emission->time + frameDelta;
         timeStep = time * inverse;
-        speedX = emission->speedX * D_800BE9A4;
-        speedY = emission->speedY * D_800BE9A4;
+        speedX = emission->speedX * frameDelta;
+        speedY = emission->speedY * frameDelta;
         phaseX = emission->phaseX;
         phaseY = emission->phaseY;
         phaseStepX = speedX * inverse;

@@ -58,13 +58,13 @@ extern f32 D_800A0828;
 extern u8 D_800BE616;
 extern u16 D_800BE648[];
 extern u16 D_800BE710[];
-extern u8 D_800C3E78;
+extern u8 currentActorIndex;
 extern s32 D_800CC268;
 extern s32 D_800CC280;
 extern GameFBBF0Input *D_800CC284;
 extern s32 D_800CC288;
-extern GameFBBF0Actor D_800CC2D0[];
-extern GameFBBF0Camera *D_800DBFF0;
+extern GameFBBF0Actor actors[];
+extern GameFBBF0Camera *cameras;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150CE740 CURRENT (7973) */
 void func_150CE740(GameFBBF0Actor *arg0) {
@@ -105,7 +105,7 @@ void func_150CE740(GameFBBF0Actor *arg0) {
             if (temp_t9->active84 != 0) {
                 func_1504C854(arg0);
             } else {
-                D_800CC288 = (s32) D_800BE710[D_800C3E78];
+                D_800CC288 = (s32) D_800BE710[currentActorIndex];
             }
         } else {
             D_800CC288 = (s32) D_800BE648[temp_v1];
@@ -135,12 +135,12 @@ void func_150CE740(GameFBBF0Actor *arg0) {
         arg0->index = 0U;
         if ((arg0->timer == 0) && ((temp_v0_2 = D_800BE616, (temp_v0_2 == 0)) || (temp_t3 = arg0->owner, (temp_t3->active84 == 0)))) {
             if (temp_v0_2 != 0) {
-                temp_t8 = &D_800DBFF0[D_800C3E78];
+                temp_t8 = &cameras[currentActorIndex];
                 D_800CC280 = (s32) (temp_t8->yaw * D_800A0820);
                 sp42 = func_1505A630((f32) D_800CC284->x, (f32) D_800CC284->y, 0) + D_800CC280;
                 arg0->desiredSpeed = func_1505A5CC(D_800CC284);
             } else {
-                temp_v0_3 = &D_800CC2D0[arg0->index];
+                temp_v0_3 = &actors[arg0->index];
                 arg0->desiredSpeed = (f32) (temp_v0_3->desiredSpeed * 1.75f);
                 temp_t9_2 = temp_v0_3->owner;
                 sp42 = temp_t9_2->angle;
@@ -189,14 +189,14 @@ void func_150CE740(GameFBBF0Actor *arg0) {
             }
         }
     }
-    if ((D_800BE616 == 0) || ((s32) D_800C3E78 >= D_8008FD8C) || (temp_t3_2 = arg0->owner, (temp_t3_2->active120 == 0))) {
+    if ((D_800BE616 == 0) || ((s32) currentActorIndex >= D_8008FD8C) || (temp_t3_2 = arg0->owner, (temp_t3_2->active120 == 0))) {
         func_15052590(arg0);
     }
-    if ((D_800CC2D0[0].owner->active27 != 0) && ((arg0->action != *(((u8 *) D_800A0818) + var_t0)) || (arg0->active104 != 0))) {
-        D_800CC2D0[0].owner->active27 = 0U;
-        D_800CC2D0[0].timer = 0;
-        D_800CC2D0[0].active83 = 0;
-        D_800CC2D0[0].active125 = 0;
+    if ((actors[0].owner->active27 != 0) && ((arg0->action != *(((u8 *) D_800A0818) + var_t0)) || (arg0->active104 != 0))) {
+        actors[0].owner->active27 = 0U;
+        actors[0].timer = 0;
+        actors[0].active83 = 0;
+        actors[0].active125 = 0;
         arg0->action = 0x11U;
     }
     temp_v0_4 = var_t0 + ((u8 *) D_800A0818);
@@ -205,7 +205,7 @@ void func_150CE740(GameFBBF0Actor *arg0) {
             func_15052F9C((u8 *) arg0, 156.0f, (s32) temp_v0_4[4], 4, 0, (s32) temp_v0_4[2], 0xFF, 0, 0, 0);
             goto block_68;
         }
-        if ((D_800CC268 & 1) && (D_800CC2D0[arg0->index].active65 == 0) && (arg0->flags & 0x400)) {
+        if ((D_800CC268 & 1) && (actors[arg0->index].active65 == 0) && (arg0->flags & 0x400)) {
             arg0->index = 0U;
             func_1505327C((u8 *) arg0, 50.0f, 3.0f, (s32) temp_v0_4[0], (s32) temp_v0_4[4]);
 block_68:

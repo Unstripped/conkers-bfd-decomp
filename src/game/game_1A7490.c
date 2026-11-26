@@ -75,7 +75,7 @@ void func_15179FE0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4,
 }
 
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1517A1EC CURRENT (1975) */
 void func_1517A1EC(Game1A7490Motion *arg0) {
@@ -117,10 +117,10 @@ void func_1517A1EC(Game1A7490Motion *arg0) {
         arg0->speedA4 = velocity + (-signB * random);
         timer = arg0->timerA6;
     }
-    fade = (s32)((u32)timer - (u32)D_800BE9E4);
+    fade = (s32)((u32)timer - (u32)frameTicks);
     if (fade < 0) {
         fade = 0;
-        fadedAlpha = (s32)((u32)arg0->fadeB3 - ((u32)D_800BE9E4 << 2));
+        fadedAlpha = (s32)((u32)arg0->fadeB3 - ((u32)frameTicks << 2));
         if (fadedAlpha < 0) {
             fadedAlpha = 0;
         }
@@ -145,7 +145,7 @@ extern u8 D_800D9C10[];
 extern f32 D_800D35E0, D_800D35E4;
 extern f32 D_800D9B20;
 extern f32 D_800D9B1C;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern s16 D_800DD450;
 extern s32 D_800D2C9C;
 extern u8 D_8008CDF0[];
@@ -168,11 +168,11 @@ void *func_1517A3A0(u32 *gdl, void *arg1, s16 view) {
         effect->phaseB2 |= 1 << view;
     }
     gdl = (u32 *)func_1517A9A8((s32)gdl, effect->field9F);
-    func_15043D90((s32)(((u8 *)effect + 0x10) + (D_800BE9C0 << 6)),
+    func_15043D90((s32)(((u8 *)effect + 0x10) + (drawBufferIndex << 6)),
                   effect->pos96, effect->pos98, effect->pos9A,
                   effect->fieldA8, effect->fieldA8, effect->fieldA8,
                   effect->pos90, effect->pos92, effect->pos94);
-    { u32 *g = gdl; gdl += 2; g[0] = 0xDA380003; g[1] = (u32)(((u8 *)effect + 0x10) + (D_800BE9C0 << 6)); }
+    { u32 *g = gdl; gdl += 2; g[0] = 0xDA380003; g[1] = (u32)(((u8 *)effect + 0x10) + (drawBufferIndex << 6)); }
     if (D_800DD450 != effect->fadeB3) {
         { u32 *g = gdl; gdl += 2; g[0] = 0xE7000000; g[1] = 0; }
         { u32 *g = gdl; gdl += 2; g[0] = 0xFA000000; g[1] = ((0 & 0xFF) << 24) | ((0 & 0xFF) << 16) | ((0 & 0xFF) << 8) | ((effect->fadeB3 & 0xFF) << 0); }
@@ -232,7 +232,6 @@ void func_1517A644(f32 arg0, u8 arg1, s16 arg2, s16 arg3, s16 arg4) {
         }
     }
 }
-extern s32 D_800BE9E4;
 
 void func_1517A84C(u8 *arg0) {
     s16 temp_v0_2;
@@ -266,7 +265,7 @@ void func_1517A84C(u8 *arg0) {
         *(s16 *)(arg0 + 0x9A) += *(s8 *)(arg0 + 0x9E);
         return;
     }
-    remaining_time = (u32)remaining_time - (u32)D_800BE9E4;
+    remaining_time = (u32)remaining_time - (u32)frameTicks;
     if (remaining_time > 0) {
         *(u16 *)(arg0 + 0xA6) = remaining_time;
         *(s8 *)(arg0 + 0xB3) = (s32)((u32)remaining_time << 8) / 60;

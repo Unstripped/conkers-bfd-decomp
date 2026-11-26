@@ -135,10 +135,10 @@ void func_150B6D78(void) {
     } while (var_s0 != var_s1);
     D_800D9890 = 3;
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150B6DFC(void *arg0) {
-    *(s16 *)((u8 *)arg0 + 0x34) = (s16) (*(s16 *)((u8 *)arg0 + 0x34) + (D_800BE9E4 * 0x30));
+    *(s16 *)((u8 *)arg0 + 0x34) = (s16) (*(s16 *)((u8 *)arg0 + 0x34) + (frameTicks * 0x30));
     if (*(s16 *)((u8 *)arg0 + 0x34) >= 0x801) {
         *(s16 *)((u8 *)arg0 + 0x34) = -0xC00;
     }
@@ -176,8 +176,8 @@ void func_150B6E3C(GameE4070Effect *effect) {
     if (effect->cycles == 0 || effect->target_phase != effect->phase ||
         (effect->y < (f32)effect->target_y ?
             -(effect->y - (f32)effect->target_y) :
-            effect->y - (f32)effect->target_y) > (f32)(D_800BE9E4 * 3)) {
-        effect->y -= (f32)(D_800BE9E4 * 3);
+            effect->y - (f32)effect->target_y) > (f32)(frameTicks * 3)) {
+        effect->y -= (f32)(frameTicks * 3);
         if (effect->y <= 140.0f) {
             effect->phase += 0x100;
             if (effect->phase >= (effect->frame_count << 8)) {
@@ -198,7 +198,7 @@ void func_150B6E3C(GameE4070Effect *effect) {
     } else {
         effect->y = (f32)effect->target_y;
         if (effect->target_y == 170) {
-            opacity = effect->opacity + D_800BE9E4 * 8;
+            opacity = effect->opacity + frameTicks * 8;
             if (opacity >= 0x100) {
                 opacity = 0;
                 effect->cycles++;
@@ -237,13 +237,13 @@ void func_150B709C(void *arg0) {
     var_v0 = *(s32 *)((u8 *)arg0 + 0x18);
     if (var_v0 == 0x1E) {
         var_v1 = *(u8 *)((u8 *)arg0 + 0x45);
-        var_v1 += D_800BE9E4 * 8;
+        var_v1 += frameTicks * 8;
         if (var_v1 >= 0x100) {
             var_v1 = 0;
         }
         *(u8 *)((u8 *)arg0 + 0x45) = (u8) var_v1;
     }
-    var_v0 += D_800BE9E4 * 2;
+    var_v0 += frameTicks * 2;
     if (var_v0 >= 0x1F) {
         var_v0 = 0x1E;
     }
@@ -257,14 +257,14 @@ void func_150B71A8(void *arg0) {
 
     limit = 0x1000;
     if (limit != *(s16 *)((u8 *)arg0 + 0x38)) {
-        *(s16 *)((u8 *)arg0 + 0x38) = (s16) (*(s16 *)((u8 *)arg0 + 0x38) + ((u32)D_800BE9E4 << 8));
+        *(s16 *)((u8 *)arg0 + 0x38) = (s16) (*(s16 *)((u8 *)arg0 + 0x38) + ((u32)frameTicks << 8));
         if (*(s16 *)((u8 *)arg0 + 0x38) >= 0x1001) {
             *(s16 *)((u8 *)arg0 + 0x38) = limit;
         }
     } else {
         temp_v0_2 = *(s16 *)((u8 *)arg0 + 0x3A);
         if (limit != temp_v0_2) {
-            *(s16 *)((u8 *)arg0 + 0x3A) = (s16) (temp_v0_2 + ((u32)D_800BE9E4 << 8));
+            *(s16 *)((u8 *)arg0 + 0x3A) = (s16) (temp_v0_2 + ((u32)frameTicks << 8));
             if (*(s16 *)((u8 *)arg0 + 0x3A) >= 0x1001) {
                 *(s16 *)((u8 *)arg0 + 0x3A) = limit;
             }

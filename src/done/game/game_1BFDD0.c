@@ -53,7 +53,7 @@ typedef struct Game1BFDD0Emitter {
 
 void *func_15130374(void *, u8, s32, u8, s32);
 f32 func_150ADA68(void);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_151929A4(void *arg0) {
     void *result;
@@ -66,7 +66,7 @@ void func_151929A4(void *arg0) {
     u8 *velocity;
 
     packet = (Game1BFDD0Packet *)((u8 *)arg0 + 0x28);
-    packet->value += (312.0f + func_150ADA68() * 599.0f) * 0.001f * D_800BE9A4;
+    packet->value += (312.0f + func_150ADA68() * 599.0f) * 0.001f * frameDelta;
     if ((packet->value > 1.0f) && (func_1515C0F8(packet->owner, &velocity) != 0)) {
         emitter.kind = 0x29;
         emitter.effect = 0xE03;

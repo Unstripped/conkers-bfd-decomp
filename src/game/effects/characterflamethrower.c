@@ -510,7 +510,7 @@ CharacterFlamethrowerPanel *func_15195FB0(
     return func_15195DD4(arg0->unk1C, arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15195FF0 CURRENT (2081) */
 void func_15195FF0(u8 *arg0, u8 *arg1) {
@@ -553,8 +553,8 @@ void func_15195FF0(u8 *arg0, u8 *arg1) {
             width *= 8;
             height *= 8;
             if (D_800BEAC0 == 0) {
-                x += (s8)panel->control12 * D_800BE9E4;
-                y += (s8)panel->control13 * D_800BE9E4;
+                x += (s8)panel->control12 * frameTicks;
+                y += (s8)panel->control13 * frameTicks;
             }
             if (x < 0) x += width;
             else if (x >= width) x -= width;
@@ -840,7 +840,7 @@ typedef struct CharacterFlamethrowerBeamCamera {
     Vec3f position;
     u8 unknown304[0x69C];
 } CharacterFlamethrowerBeamCamera;
-extern CharacterFlamethrowerBeamCamera *D_800DBFF0;
+extern CharacterFlamethrowerBeamCamera *cameras;
 typedef struct CharacterFlamethrowerRibbonNode {
     Vec3f position;
     u8 padC[0xC];
@@ -911,7 +911,7 @@ Gfx *func_15197148(u8 *arg0, Gfx *arg1, s16 arg2) {
     if (*(s8 *)(arg0 + 0x2C) >= 2) {
         func_151D5D60(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
-            camera = &D_800DBFF0[arg2].position;
+            camera = &cameras[arg2].position;
             settings = *(CharacterFlamethrowerRibbonStyle **)(arg0 + 0x98);
             records = *(CharacterFlamethrowerRibbonNode **)(arg0 + 0x94);
             flag = 1;
@@ -1097,7 +1097,7 @@ void func_15197A7C(CharacterFlamethrowerActor *arg0) {
         func_15147D64(&sp18, 8, arg0);
     }
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_15197AB4(void *arg0) {
     f32 damp1;
@@ -1108,17 +1108,17 @@ s32 func_15197AB4(void *arg0) {
     grav = *(f32 *)((u8 *)arg0 + 0x158);
     damp2 = *(f32 *)((u8 *)arg0 + 0x160);
     *(f32 *)((u8 *)arg0 + 0x140) *= damp1;
-    *(f32 *)((u8 *)arg0 + 0x144) += grav * D_800BE9A4;
+    *(f32 *)((u8 *)arg0 + 0x144) += grav * frameDelta;
     *(f32 *)((u8 *)arg0 + 0x148) *= damp1;
     *(f32 *)((u8 *)arg0 + 0x14C) *= damp2;
-    *(f32 *)((u8 *)arg0 + 0x150) += grav * D_800BE9A4;
+    *(f32 *)((u8 *)arg0 + 0x150) += grav * frameDelta;
     *(f32 *)((u8 *)arg0 + 0x154) *= damp2;
-    *(f32 *)((u8 *)arg0 + 0x34) += *(f32 *)((u8 *)arg0 + 0x140) * D_800BE9A4;
-    *(f32 *)((u8 *)arg0 + 0x38) += *(f32 *)((u8 *)arg0 + 0x144) * D_800BE9A4;
-    *(f32 *)((u8 *)arg0 + 0x3C) += *(f32 *)((u8 *)arg0 + 0x148) * D_800BE9A4;
-    *(f32 *)((u8 *)arg0 + 0x40) += *(f32 *)((u8 *)arg0 + 0x14C) * D_800BE9A4;
-    *(f32 *)((u8 *)arg0 + 0x44) += *(f32 *)((u8 *)arg0 + 0x150) * D_800BE9A4;
-    *(f32 *)((u8 *)arg0 + 0x48) += *(f32 *)((u8 *)arg0 + 0x154) * D_800BE9A4;
+    *(f32 *)((u8 *)arg0 + 0x34) += *(f32 *)((u8 *)arg0 + 0x140) * frameDelta;
+    *(f32 *)((u8 *)arg0 + 0x38) += *(f32 *)((u8 *)arg0 + 0x144) * frameDelta;
+    *(f32 *)((u8 *)arg0 + 0x3C) += *(f32 *)((u8 *)arg0 + 0x148) * frameDelta;
+    *(f32 *)((u8 *)arg0 + 0x40) += *(f32 *)((u8 *)arg0 + 0x14C) * frameDelta;
+    *(f32 *)((u8 *)arg0 + 0x44) += *(f32 *)((u8 *)arg0 + 0x150) * frameDelta;
+    *(f32 *)((u8 *)arg0 + 0x48) += *(f32 *)((u8 *)arg0 + 0x154) * frameDelta;
     return 1;
 }
 s32 func_15197BBC(void *arg0) {
@@ -1184,7 +1184,7 @@ void *func_15197C10(CharacterFlamethrowerBeam *arg0, s16 arg1) {
     tip.x = arg0->start.x + dx * progress;
     tip.y = arg0->start.y + dy * progress;
     tip.z = arg0->start.z + dz * progress;
-    eye = &D_800DBFF0[arg1].position;
+    eye = &cameras[arg1].position;
     dx = tip.x - arg0->start.x;
     dy = tip.y - arg0->start.y;
     dz = tip.z - arg0->start.z;
@@ -1480,7 +1480,7 @@ typedef struct CharacterFlamethrowerCollisionActor {
     u8 padEA[0x242];
 } CharacterFlamethrowerCollisionActor;
 
-extern CharacterFlamethrowerCollisionActor D_800CC2D0[];
+extern CharacterFlamethrowerCollisionActor actors[];
 
 s32 func_1505D024(void *, s32, u16, s32);
 s32 func_1518D1C0(void *, s16, s16, u8, u8, s32, void *);
@@ -1510,7 +1510,7 @@ s32 func_15198570(CharacterFlamethrowerActor *arg0) {
 
     state = arg0->state;
     points = arg0->points;
-    actor = D_800CC2D0;
+    actor = actors;
     index = arg0->point_end;
     while (index != arg0->point_index) {
         index--;
@@ -1528,8 +1528,8 @@ s32 func_15198570(CharacterFlamethrowerActor *arg0) {
         dy *= scale;
         distance = dx * dx + dy * dy + dz * dz;
         if (distance < radius * radius) {
-            func_1505D024(D_800CC2D0, 0x60006, actor->unk7A, ((s32)state->identity - (s32)D_800CC2D0) / 0x32C);
-            func_1518D1C0(D_800CC2D0, 0xB, 0, 1, ((u8 *)arg0)[0xC], ((u8 *)arg0)[1], &D_800A8A84);
+            func_1505D024(actors, 0x60006, actor->unk7A, ((s32)state->identity - (s32)actors) / 0x32C);
+            func_1518D1C0(actors, 0xB, 0, 1, ((u8 *)arg0)[0xC], ((u8 *)arg0)[1], &D_800A8A84);
             while (index != arg0->point_index) {
                 arg0->point_index++;
                 if (arg0->point_index == arg0->point_capacity) {
@@ -1561,7 +1561,7 @@ s32 func_151987CC(CharacterFlamethrowerActor *arg0) {
     state = arg0->state;
     points = arg0->points;
     for (i = 0; i < 25; i++) {
-        actor = &D_800CC2D0[i];
+        actor = &actors[i];
         if (actor->active == 0 || actor->disabled != 0 || state->identity->unk3B == actor->generation) {
             continue;
         }
@@ -2217,8 +2217,8 @@ s32 func_15199A10(CharacterFlamethrowerActor *arg0) {
                 index = arg0->point_capacity - 1;
             }
             point = (CharacterFlamethrowerMovingPoint *)(index * 0x28 + points);
-            func_1519BE1C(&point->position, &point->velocity, state->gravity, D_800BE9A4);
-            point->size += state->size_rate * D_800BE9A4;
+            func_1519BE1C(&point->position, &point->velocity, state->gravity, frameDelta);
+            point->size += state->size_rate * frameDelta;
         } while (index != arg0->point_index);
     }
     {
@@ -2622,8 +2622,7 @@ typedef struct CharacterFlamethrowerMotion {
     CharacterFlamethrowerVelocity motion;
 } CharacterFlamethrowerMotion;
 
-extern f32 D_800BE9A8;
-extern s32 D_800BE9E4;
+extern f32 frameDeltaInverse;
 
 s32 func_1519C26C(CharacterFlamethrowerMotion *arg0) {
     f32 time_squared;
@@ -2634,15 +2633,15 @@ s32 func_1519C26C(CharacterFlamethrowerMotion *arg0) {
     CharacterFlamethrowerVelocity *velocity;
 
     velocity = &arg0->motion;
-    time_squared = D_800BE9A4 * D_800BE9A4;
+    time_squared = frameDelta * frameDelta;
     first = velocity->first;
     second = arg0->motion.second;
-    arg0->motion.first.y += arg0->motion.gravity * D_800BE9A4;
-    arg0->motion.second.y += arg0->motion.gravity * D_800BE9A4;
+    arg0->motion.first.y += arg0->motion.gravity * frameDelta;
+    arg0->motion.second.y += arg0->motion.gravity * frameDelta;
     {
         s32 steps;
 
-        for (steps = D_800BE9E4; steps > 0; steps--) {
+        for (steps = frameTicks; steps > 0; steps--) {
             velocity->first.x *= velocity->damping;
             velocity->first.y *= velocity->damping;
             velocity->first.z *= velocity->damping;
@@ -2651,28 +2650,27 @@ s32 func_1519C26C(CharacterFlamethrowerMotion *arg0) {
             velocity->second.z *= velocity->second_damping;
         }
     }
-    first_acceleration.x = (velocity->first.x - first.x) * D_800BE9A8;
-    first_acceleration.y = (velocity->first.y - first.y) * D_800BE9A8;
-    first_acceleration.z = (velocity->first.z - first.z) * D_800BE9A8;
-    second_acceleration.x = (velocity->second.x - second.x) * D_800BE9A8;
-    second_acceleration.y = (velocity->second.y - second.y) * D_800BE9A8;
-    second_acceleration.z = (velocity->second.z - second.z) * D_800BE9A8;
-    arg0->position.x += first.x * D_800BE9A4 + 0.5f * first_acceleration.x * time_squared;
-    arg0->position.y += first.y * D_800BE9A4 + 0.5f * first_acceleration.y * time_squared;
-    arg0->position.z += first.z * D_800BE9A4 + 0.5f * first_acceleration.z * time_squared;
-    arg0->second_position.x += second.x * D_800BE9A4 + 0.5f * second_acceleration.x * time_squared;
-    arg0->second_position.y += second.y * D_800BE9A4 + 0.5f * second_acceleration.y * time_squared;
-    arg0->second_position.z += second.z * D_800BE9A4 + 0.5f * second_acceleration.z * time_squared;
+    first_acceleration.x = (velocity->first.x - first.x) * frameDeltaInverse;
+    first_acceleration.y = (velocity->first.y - first.y) * frameDeltaInverse;
+    first_acceleration.z = (velocity->first.z - first.z) * frameDeltaInverse;
+    second_acceleration.x = (velocity->second.x - second.x) * frameDeltaInverse;
+    second_acceleration.y = (velocity->second.y - second.y) * frameDeltaInverse;
+    second_acceleration.z = (velocity->second.z - second.z) * frameDeltaInverse;
+    arg0->position.x += first.x * frameDelta + 0.5f * first_acceleration.x * time_squared;
+    arg0->position.y += first.y * frameDelta + 0.5f * first_acceleration.y * time_squared;
+    arg0->position.z += first.z * frameDelta + 0.5f * first_acceleration.z * time_squared;
+    arg0->second_position.x += second.x * frameDelta + 0.5f * second_acceleration.x * time_squared;
+    arg0->second_position.y += second.y * frameDelta + 0.5f * second_acceleration.y * time_squared;
+    arg0->second_position.z += second.z * frameDelta + 0.5f * second_acceleration.z * time_squared;
     return 1;
 }
-extern s32 D_800BE9E4;
 
 s32 func_1519C4E4(u8 *arg0) {
     typedef struct Damping { u8 pad0[0x24]; f32 factor; s16 threshold, multiplier; } Damping;
     Damping *damping = (Damping *)(arg0 + 0x110);
     s32 i;
 
-    for (i = D_800BE9E4; i > 0; i--) {
+    for (i = frameTicks; i > 0; i--) {
         *(f32 *)(arg0 + 0x2C) -= *(f32 *)(arg0 + 0x2C) * damping->factor;
         *(f32 *)(arg0 + 0x30) -= *(f32 *)(arg0 + 0x30) * damping->factor;
     }
@@ -3088,7 +3086,7 @@ void func_1519CDB0(CharacterFlamethrowerActor *arg0, f32 arg1, s32 arg2) {
                 func_1505D1C4(((previous[0] - point->position[0]) * factor) + point->position[0],
                     ((previous[1] - point->position[1]) * factor) + point->position[1],
                     (interpolated_z = ((previous[2] - point->position[2]) * factor) + point->position[2]), arg2,
-                    ((s32)identity - (s32)D_800CC2D0) / 0x32C,
+                    ((s32)identity - (s32)actors) / 0x32C,
                     identity->unk76, 0, 0);
                 next += spacing;
             }

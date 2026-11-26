@@ -14,25 +14,25 @@
 /* Call context: func_150A8050: unique active project prototype */
 void func_150A8050(void *, f32, f32, f32);
 extern f32 D_800AA8E0;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 s32 func_151BEB20(u8 *arg0) {
     f32 scale;
 
-    func_150A8050(((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0], 0.0f, *(f32 *)(arg0 + 0x120), 0.0f);
+    func_150A8050(((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex], 0.0f, *(f32 *)(arg0 + 0x120), 0.0f);
     scale = D_800AA8E0;
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][12] = *(f32 *)(arg0 + 0x54);
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][13] = *(f32 *)(arg0 + 0x58);
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][14] = *(f32 *)(arg0 + 0x5C);
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][0] *= scale;
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][1] *= scale;
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][2] *= scale;
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][4] *= scale;
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][5] *= scale;
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][6] *= scale;
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][8] *= scale;
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][9] *= scale;
-    ((f32 (*)[16])(arg0 + 0x7C))[D_800BE9C0][10] *= scale;
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][12] = *(f32 *)(arg0 + 0x54);
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][13] = *(f32 *)(arg0 + 0x58);
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][14] = *(f32 *)(arg0 + 0x5C);
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][0] *= scale;
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][1] *= scale;
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][2] *= scale;
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][4] *= scale;
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][5] *= scale;
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][6] *= scale;
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][8] *= scale;
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][9] *= scale;
+    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][10] *= scale;
     return 1;
 }
 s32 func_151BEC94(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s8 *arg4) {
@@ -78,7 +78,7 @@ void func_10010F30(s32, s32, s32, s32, s32);
 void func_151BF340(s32, s32);
 void func_151BF0C8(f32 *);
 void func_151BEEE0(f32, f32 *, s32, u8, s32, s32, s32, s32, s32);
-extern Game1EBFD0Actor D_800CC2D0[];
+extern Game1EBFD0Actor actors[];
 extern Game1EBFD0Actor D_800D1548;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151BECB8 CURRENT (436) */
@@ -94,7 +94,7 @@ s32 func_151BECB8(Game1EBFD0Owner *arg0) {
 
 
     ready = 1;
-    actor = D_800CC2D0;
+    actor = actors;
     do {
         if (func_151BEE94(actor) != 0) {
             event = &arg0->event;

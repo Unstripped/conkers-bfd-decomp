@@ -69,7 +69,7 @@ s32 func_1517EFAC(s32 arg0) {
     }
     return 0;
 }
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern f32 D_800DDDC8[];
 
 s32 func_1517EFDC(void) {
@@ -77,7 +77,7 @@ s32 func_1517EFDC(void) {
     s32 var_s0;
     s32 var_s1;
 
-    temp_v0 = D_80082FA0;
+    temp_v0 = maxPlayerIndex;
     var_s1 = -1;
     var_s0 = 0;
     if (temp_v0 >= 0) {
@@ -86,7 +86,7 @@ s32 func_1517EFDC(void) {
                 var_s1 += 1;
             }
             var_s0 += 1;
-        } while ((temp_v0 = D_80082FA0) >= var_s0);
+        } while ((temp_v0 = maxPlayerIndex) >= var_s0);
     }
     if (var_s1 == temp_v0) {
         return 1;
@@ -132,7 +132,7 @@ s32 func_1517F3A0(s32 arg0, s32 arg1) {
     return func_1517F08C(arg0, intensity, color->red, color->green,
                           color->blue, arg1);
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s32 func_1517F40C(s32 arg0) {
     if (D_800DDDB0[arg0] >= D_800DDE28[arg0]) {
@@ -142,7 +142,7 @@ s32 func_1517F40C(s32 arg0) {
 }
 void func_1517F448(s32 arg0) {
     if (D_800DDDB0[arg0] != D_800DDE28[arg0]) {
-        D_800DDDB0[arg0] += D_800BE9E4;
+        D_800DDDB0[arg0] += frameTicks;
     }
 }
 extern Game1AC2F0Color D_800DDD90[];
@@ -226,15 +226,13 @@ void func_1517F720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     D_800DDD8B = arg3;
     D_800DDD8C = (s8) arg4;
 }
-extern s32 D_80082FA0;
-extern s32 D_800BE9E4;
 
 void func_1517F75C(void) {
     s32 i;
 
-    for (i = 0; i <= D_80082FA0; i++) {
-        if (D_800BE9E4 < D_800DDE10[i]) {
-            D_800DDE10[i] -= D_800BE9E4;
+    for (i = 0; i <= maxPlayerIndex; i++) {
+        if (frameTicks < D_800DDE10[i]) {
+            D_800DDE10[i] -= frameTicks;
         } else {
             D_800DDE10[i] = 0;
         }
@@ -245,7 +243,7 @@ void func_1517F7B4(void) {
     s32 elapsed;
 
     if ((u16) D_800DDE08 != 0) {
-        elapsed = D_800BE9E4;
+        elapsed = frameTicks;
         remaining = (u16)D_800DDE08;
         if (elapsed < (s32)remaining) {
             D_800DDE08 = (u32)(u16) D_800DDE08 - (u32)elapsed;
@@ -374,7 +372,7 @@ void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 extern f32 D_800A7260[];
 extern f32 D_800A7270[];
 extern u8 D_800BE9B4;
-extern Game1AC2F0Player D_800CC2D0[];
+extern Game1AC2F0Player actors[];
 extern u8 D_800DDD70[];
 extern u8 D_800DDD74[];
 extern u16 D_800DDD80[];
@@ -388,16 +386,16 @@ void func_151814FC(void) {
     s32 i;
     Game1AC2F0Player *player;
 
-    for (i = 0; i <= D_80082FA0; i++) {
+    for (i = 0; i <= maxPlayerIndex; i++) {
         if (D_800DDE20[i] != 0) {
 
-            player = &D_800CC2D0[i];
-            D_800DDDC8[i] += D_800DDDD8[i] * D_800BE9E4;
+            player = &actors[i];
+            D_800DDDC8[i] += D_800DDDD8[i] * frameTicks;
             if (player->mode == NULL) {
                 D_800DDDC8[i] = 1.0f;
             } else if (player->mode->state == 3) {
-                if (D_800A7260[D_80082FA0] <= D_800DDDC8[i]) {
-                    D_800DDDC8[i] = D_800A7260[D_80082FA0];
+                if (D_800A7260[maxPlayerIndex] <= D_800DDDC8[i]) {
+                    D_800DDDC8[i] = D_800A7260[maxPlayerIndex];
                     player->mode->state = 4;
                     D_800DDD70[i] = 30;
                     D_800DDD74[i] = 0;
@@ -406,28 +404,28 @@ void func_151814FC(void) {
                 if (D_800DDD70[i]) {
                     f32 scale;
 
-                    if (D_800DDD70[i] >= D_800BE9E4) {
-                        D_800DDD70[i] -= D_800BE9E4;
+                    if (D_800DDD70[i] >= frameTicks) {
+                        D_800DDD70[i] -= frameTicks;
                     } else {
                         D_800DDD70[i] = 0;
                     }
-                    D_800DDD74[i] += D_800BE9E4 * 20;
+                    D_800DDD74[i] += frameTicks * 20;
                     if (D_800DDD70[i] < 30) {
                         scale = (D_800DDD70[i] * 0.01f) / 30.0f;
                     } else {
                         scale = 0.01f;
                     }
-                    D_800DDDC8[i] = D_800A7260[D_80082FA0] + scale * func_15048A40(D_800DDD74[i]);
+                    D_800DDDC8[i] = D_800A7260[maxPlayerIndex] + scale * func_15048A40(D_800DDD74[i]);
                 } else {
-                    D_800DDDC8[i] = D_800A7260[D_80082FA0];
+                    D_800DDDC8[i] = D_800A7260[maxPlayerIndex];
                     player->mode->state = 5;
                 }
             } else if (player->mode->state == 5) {
-                D_800DDDC8[i] = D_800A7260[D_80082FA0];
+                D_800DDDC8[i] = D_800A7260[maxPlayerIndex];
             } else if (player->mode->state == 6) {
                 D_800DDDD8[i] = 0.009f;
-                if (D_800A7270[D_80082FA0] <= D_800DDDC8[i]) {
-                    D_800DDDC8[i] = D_800A7270[D_80082FA0];
+                if (D_800A7270[maxPlayerIndex] <= D_800DDDC8[i]) {
+                    D_800DDDC8[i] = D_800A7270[maxPlayerIndex];
                     player->mode->state = 7;
                     player->mode->timer = 30;
                     D_800DDDD8[i] = 0.0f;
@@ -451,8 +449,8 @@ void func_151814FC(void) {
             f32 step;
             s32 sign;
 
-            actor = &D_800CC2D0[i];
-            D_800DDDC8[i] += D_800DDDD8[i] * D_800BE9E4;
+            actor = &actors[i];
+            D_800DDDC8[i] += D_800DDDD8[i] * frameTicks;
             if (actor->model != NULL) {
                 u8 *model;
                 f32 height;
@@ -509,12 +507,12 @@ void func_151814FC(void) {
                 if (D_800DDD70[i]) {
                     f32 scale;
 
-                    if (D_800DDD70[i] >= D_800BE9E4) {
-                        D_800DDD70[i] -= D_800BE9E4;
+                    if (D_800DDD70[i] >= frameTicks) {
+                        D_800DDD70[i] -= frameTicks;
                     } else {
                         D_800DDD70[i] = 0;
                     }
-                    D_800DDD74[i] -= D_800BE9E4 * 20;
+                    D_800DDD74[i] -= frameTicks * 20;
                     if (D_800DDD70[i] < 30) {
                         scale = (D_800DDD70[i] * 0.01f) / 30.0f;
                     } else {
@@ -527,8 +525,8 @@ void func_151814FC(void) {
                     D_800DDD80[i] = 60;
                 }
             } else if (D_800DDE3C[i] == 3) {
-                if (D_800BE9E4 < D_800DDD80[i]) {
-                    D_800DDD80[i] -= D_800BE9E4;
+                if (frameTicks < D_800DDD80[i]) {
+                    D_800DDD80[i] -= frameTicks;
                 } else {
                     D_800DDE3C[i] = 4;
                     D_800DDDD8[i] = -0.009f;
@@ -550,7 +548,7 @@ void func_151814FC(void) {
                 D_800DDDD8[i] = 0.0f;
                 D_800DDDC8[i] = 0.0f;
             }
-            D_800DDDC8[i] += D_800DDDD8[i] * D_800BE9E4;
+            D_800DDDC8[i] += D_800DDDD8[i] * frameTicks;
         }
     }
 }

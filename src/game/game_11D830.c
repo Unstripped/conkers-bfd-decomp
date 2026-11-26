@@ -415,7 +415,7 @@ f32 func_15047D60(f32);
 f32 func_15144B68(f32);                             /* extern */
 extern f32 D_800A1870;
 extern f32 D_800A1874;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_150F0E48(u8 *arg0, s32 arg1) {
     Game11D830SpawnTail *tail = (Game11D830SpawnTail *)(arg0 + 0xA8);
@@ -427,9 +427,9 @@ s32 func_150F0E48(u8 *arg0, s32 arg1) {
     *(f32 *)(arg0 + 0x40) = *(f32 *)(actor + 0x14);
     *(f32 *)(arg0 + 0x44) = *(f32 *)(actor + 0x18);
     *(f32 *)(arg0 + 0x48) = *(f32 *)(actor + 0x1C);
-    tail->x += D_800A1870 * D_800BE9A4;
-    tail->y += D_800A1874 * D_800BE9A4;
-    tail->z += 0.25f * D_800BE9A4;
+    tail->x += D_800A1870 * frameDelta;
+    tail->y += D_800A1874 * frameDelta;
+    tail->z += 0.25f * frameDelta;
     tail->x = func_15144B68(tail->x);
     tail->y = func_15144B68(tail->y);
     tail->z = func_15144B68(tail->z);
@@ -491,7 +491,7 @@ void func_150F10D4(void *arg0) {
         func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0x18);
     }
 }
-extern f32 D_800BE9A8;
+extern f32 frameDeltaInverse;
 
 typedef struct Game11D830SparkTail {
     u8 field_0;
@@ -525,7 +525,7 @@ void func_150F1170(u8 *arg0) {
     dx = state->field_C - old.x;
     dy = state->field_10 - old.y;
     dz = state->field_14 - old.z;
-    state->field_8 += (0.109000005f + func_150ADA68() * 0.284f) * D_800BE9A4;
+    state->field_8 += (0.109000005f + func_150ADA68() * 0.284f) * frameDelta;
     if (state->field_8 > 1.0f) {
         Game11D830SparkTail tail;
         s32 flags2;
@@ -571,9 +571,9 @@ void func_150F1170(u8 *arg0) {
                 pos->y = dy * t + old.y;
                 pos->z = dz * t + old.z;
             }
-            packet.vector2.x = dx * D_800BE9A8 * 0.333f;
-            packet.vector2.y = dy * D_800BE9A8 * 0.333f;
-            packet.vector2.z = dz * D_800BE9A8 * 0.333f;
+            packet.vector2.x = dx * frameDeltaInverse * 0.333f;
+            packet.vector2.y = dy * frameDeltaInverse * 0.333f;
+            packet.vector2.z = dz * frameDeltaInverse * 0.333f;
             tail.field_0 = func_150ADA20() & 0xFF;
             tail.field_1 = (u8)(func_150ADA20() & 0xFF);
             tail.field_2 = func_150ADA20() % 5 + 4;
@@ -703,7 +703,7 @@ extern Game11D830Weights D_80088B00;
 extern f32 D_800A18E8;
 extern f32 D_800A18EC;
 extern f32 D_800A18F0;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern u8 D_800CC298[];
 
 void func_150F1A00(void *arg0) {
@@ -729,7 +729,7 @@ void func_150F1A00(void *arg0) {
     }
     angle = (s16 *)(D_800CC298 + 0x14);
     weight = weights.value[index];
-    *angle += weight * D_800BE9E4;
+    *angle += weight * frameTicks;
     scale = ((func_15047C00((f32)*angle * D_800A18E8) + 1.0f)
              * 0.5f * D_800A18EC) + D_800A18F0;
     base = *(u8 **)((u8 *)arg0 + 0x1D4);
@@ -754,7 +754,7 @@ GameCommand *func_150F1B48(GameCommand *arg0, s32 arg1) {
     } else {
         matched = 0;
     }
-    increment = D_800BE9E4 * 0x222;
+    increment = frameTicks * 0x222;
     if (matched != 0) {
         value = *(s16 *)(D_800CC298 + 0x12) - increment;
         if (D_800A18F4 < (f32)value) {

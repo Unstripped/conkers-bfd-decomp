@@ -13,7 +13,7 @@ void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 extern f32 D_80097D80;
 extern u8 D_800C3FC0[];
 extern u8 D_800C3FC4[];
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 void func_15036570(s32 index, void *firstTransform, void *secondTransform) {
     f32 x; // FAKE: x/y/z hold the model-space centre and then the final position
@@ -30,8 +30,8 @@ void func_15036570(s32 index, void *firstTransform, void *secondTransform) {
     f32 blend;
 
     model = *(u8 **)(D_800C3FC0 + index * 4);
-    anim = *(u16 *)(D_800CC2D0 + index * 0x32C + 0x84);
-    frame = *(f32 *)(*(u8 **)(D_800CC2D0 + index * 0x32C + 0x2D0) + 8);
+    anim = *(u16 *)(actors + index * 0x32C + 0x84);
+    frame = *(f32 *)(*(u8 **)(actors + index * 0x32C + 0x2D0) + 8);
     position = (s16 *)(D_800C3FC4 + index * 6);
     if (anim == 0x3E || anim == 0x41 ||
         (anim == 0x138 && frame >= 36.0f) ||
@@ -86,7 +86,7 @@ struct GameC2350Input;
 struct GameC2350Owner;
 s32 func_15094F70(s32, struct GameC2350Input *, s32, struct GameC2350Owner *, s32, s32, s32, s32, s32);
 extern u8 D_80084350[], D_80089470[], D_800903BC[];
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern s32 D_800DCD7C;
 
 typedef struct Game63A20Command {
@@ -94,7 +94,7 @@ typedef struct Game63A20Command {
     u32 w1;
 } Game63A20Command;
 
-#define GAME63A20_STATE(index) ((Game368C4State *)(D_800CC2D0 + (index) * 0x32C))
+#define GAME63A20_STATE(index) ((Game368C4State *)(actors + (index) * 0x32C))
 
 Game63A20Command *func_150368C4(Game63A20Command *arg0, s32 arg1, s32 arg2) {
     u8 *transform;
@@ -113,7 +113,7 @@ Game63A20Command *func_150368C4(Game63A20Command *arg0, s32 arg1, s32 arg2) {
     if (arg1 > 0) {
         return arg0;
     }
-    colors = *(u8 **)(effect + 0x28 + D_800BE9C0 * 4) + 0x300;
+    colors = *(u8 **)(effect + 0x28 + drawBufferIndex * 4) + 0x300;
     for (index = 0; index < 5; index++) {
         (*(u8 **)(D_800C3FC0 + arg1 * 4))[index * 0x10 + 0xC] = colors[0xC];
         (*(u8 **)(D_800C3FC0 + arg1 * 4))[index * 0x10 + 0xD] = colors[0xD];
@@ -127,7 +127,7 @@ Game63A20Command *func_150368C4(Game63A20Command *arg0, s32 arg1, s32 arg2) {
     { Game63A20Command *command = arg0++; command->w0 = 0xDE000000; command->w1 = (u32)D_80084350; }
     arg0 = (Game63A20Command *)func_1515E544((s32)arg0, GAME63A20_STATE(arg1)->lights[arg2],
                                                     GAME63A20_STATE(arg1)->lighting0, GAME63A20_STATE(arg1)->lighting1,
-                                                    GAME63A20_STATE(arg1)->lightData + D_800BE9C0 * 8);
+                                                    GAME63A20_STATE(arg1)->lightData + drawBufferIndex * 8);
     if ((GAME63A20_STATE(arg1)->mode & 0xC) == 0xC) {
         { Game63A20Command *command = arg0++; command->w0 = 0xD9FDFFFF; command->w1 = 0; }
     } else if ((GAME63A20_STATE(arg1)->mode & 0xC) != 8 && !(effect[4] & 1)) {

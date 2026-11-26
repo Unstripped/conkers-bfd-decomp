@@ -13,7 +13,7 @@
 f32 func_150AD780(f32);
 f32 func_150AD78C(f32);
 extern f32 D_800A6C70;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15165C80 CURRENT (349) */
 void func_15165C80(f32 *arg0, u8 *arg1, f32 arg2, f32 *arg3,
@@ -45,7 +45,7 @@ void func_15165C80(f32 *arg0, u8 *arg1, f32 arg2, f32 *arg3,
             index++;
         } while (index != count);
     }
-    *arg0 += velocity * (f32)D_800BE9E4;
+    *arg0 += velocity * (f32)frameTicks;
     current = *arg0;
     angle = arg4;
     if (angle <= current) {

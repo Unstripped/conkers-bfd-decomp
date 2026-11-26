@@ -37,7 +37,7 @@ typedef struct Game133190Object {
 
 typedef s32 (*Game133190EventCallback)(void *, u8 *);
 extern Game133190EventCallback D_80088C10[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 void func_15106214(s32);
 void func_15106610(void *);
 
@@ -203,7 +203,7 @@ void func_1510608C(void *arg0) {
         }
     }
     if (*(u8 *)((u8 *)arg0 + 0x12) & 1) {
-        *(s16 *)((u8 *)arg0 + 0x10) = (s16)(*(s16 *)((u8 *)arg0 + 0x10) - D_800BE9E4);
+        *(s16 *)((u8 *)arg0 + 0x10) = (s16)(*(s16 *)((u8 *)arg0 + 0x10) - frameTicks);
         if (*(s16 *)((u8 *)arg0 + 0x10) < 0) {
             func_1516972C(arg0);
         }
@@ -211,7 +211,7 @@ void func_1510608C(void *arg0) {
     if (sp2B != 0) {
         func_15106214((s32)arg0);
     }
-    *(s16 *)((u8 *)arg0 + 0x68) = (s16)(*(s16 *)((u8 *)arg0 + 0x68) - D_800BE9E4);
+    *(s16 *)((u8 *)arg0 + 0x68) = (s16)(*(s16 *)((u8 *)arg0 + 0x68) - frameTicks);
     if (*(s16 *)((u8 *)arg0 + 0x68) < 0) {
         func_15106610(arg0);
         *(s16 *)((u8 *)arg0 + 0x68) = (s16)(*(s16 *)((u8 *)arg0 + 0x54) + (func_150ADA20() % (u32)(*(s16 *)((u8 *)arg0 + 0x56) + 1)));

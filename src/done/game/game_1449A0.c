@@ -16,7 +16,7 @@ typedef struct {
 } Game1449A0Sound;
 
 extern Game1449A0Sound D_80089260[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 f32 func_15048A70(f32, f32);
 void func_15114D24(s32, s32, s32, s16, s32, s32);
 f32 fabsf(f32);
@@ -32,7 +32,7 @@ f32 func_15117518(void *arg0, f32 current) {
     f32 acceleration;
 
     rebound = *(f32 *)((u8 *)arg0 + 0x7C);
-    acceleration = *(f32 *)((u8 *)arg0 + 0x80) * (f32)D_800BE9E4;
+    acceleration = *(f32 *)((u8 *)arg0 + 0x80) * (f32)frameTicks;
     velocity = *(f32 *)((u8 *)arg0 + 0x84);
     target = (f32)((*(s32 *)((u8 *)arg0 + 0x3C) << 22) >> 22);
     if (current != target || velocity != 0.0f) {
@@ -41,7 +41,7 @@ f32 func_15117518(void *arg0, f32 current) {
             func_15114D24((s32)arg0, D_80089260[sound_index].sound, 24000, 200, 2500, 0);
         }
         before = func_15048A70(current, target);
-        current += velocity * (f32)D_800BE9E4;
+        current += velocity * (f32)frameTicks;
         after = func_15048A70(current, target);
         if ((after <= 0.0f && before > 0.0f) || (after >= 0.0f && before < 0.0f)) {
             current = target;

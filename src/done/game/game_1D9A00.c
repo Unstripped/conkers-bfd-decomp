@@ -153,12 +153,12 @@ void *func_151AC810(Game1D9A00Quad *arg0, s16 arg1) {
     vertices[1].z = vertices[2].z = (s32)(arg0->z + offsetZ);
     return result;
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_151AC9EC(void *arg0) {
     f32 temp_fv0;
 
-    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x4C) * D_800BE9A4;
+    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x4C) * frameDelta;
     *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (*(f32 *)((u8 *)arg0 + 0x2C) + temp_fv0);
     *(f32 *)((u8 *)arg0 + 0x30) = (f32) (*(f32 *)((u8 *)arg0 + 0x30) + temp_fv0);
     return 1;

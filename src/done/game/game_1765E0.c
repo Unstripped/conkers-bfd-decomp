@@ -65,13 +65,13 @@ typedef struct Game1765E0Effect {
     s8 callback_tick;
 } Game1765E0Effect;
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern void (*D_8008A4C0[])(Game1765E0Effect *);
 extern void (*D_8008A4E8[])(Game1765E0Effect *);
 
 /*
  * Descriptive role: timer_callback_object_update.
- * Optionally decrements the signed timer by D_800BE9E4, then invokes the
+ * Optionally decrements the signed timer by frameTicks, then invokes the
  * selected tick callback. If negative, the timer permits the expiry callback.
  * Removal requires a negative timer even after any expiry callback and reload.
  */
@@ -81,7 +81,7 @@ void func_15149264(Game1765E0Effect *object) {
     s8 expiryCallbackIndex;
 
     if (object->flags & 1) {
-        object->timer = object->timer - D_800BE9E4;
+        object->timer = object->timer - frameTicks;
     }
     tickCallbackIndex = object->callback_tick;
     if (tickCallbackIndex != -1) {

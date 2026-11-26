@@ -30,7 +30,7 @@ s32 func_15181CC8(s32);
 s32 func_1517EF00(s32);
 void *func_10022EC0(void *, const void *, u32);
 void func_1501C010(u8, u8);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern u8 D_800BEAC0;
 extern u8 D_800BEAC1;
 extern u8 D_800BEAC2;
@@ -53,7 +53,7 @@ void *func_151D8868(u8 *arg0, s32 arg1, u8 arg2, s32 arg3) {
     {
         u8 slot;
 
-        for (slot = 0; slot <= D_80082FA0; slot++) {
+        for (slot = 0; slot <= maxPlayerIndex; slot++) {
             if (arg0[5] & (1 << slot)) {
                 if (func_15181CC8(slot) == 0 || func_1517EF00(slot) != 0) {
                     return 0;
@@ -76,7 +76,7 @@ void *func_151D8868(u8 *arg0, s32 arg1, u8 arg2, s32 arg3) {
 }
 void func_1501C17C(u8);
 extern void (*D_8008FCC0[])(void *);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_151D8A24(void *arg0) {
     s32 sp24;
@@ -86,7 +86,7 @@ void func_151D8A24(void *arg0) {
 
     sp23 = 0;
     if (*(u8 *)((u8 *)arg0 + 0xE) & 1) {
-        *(s16 *)((u8 *)arg0 + 0x10) = *(s16 *)((u8 *)arg0 + 0x10) - D_800BE9E4;
+        *(s16 *)((u8 *)arg0 + 0x10) = *(s16 *)((u8 *)arg0 + 0x10) - frameTicks;
         if (*(s16 *)((u8 *)arg0 + 0x10) < 0) {
             sp23 = 1;
         }

@@ -21,7 +21,7 @@ typedef struct {
     s32 active;
 } Game10D280State;
 
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_150DFDD0(Game10D280Object *arg0, Game10D280State *arg1) {
     f32 timer;
@@ -33,7 +33,7 @@ s32 func_150DFDD0(Game10D280Object *arg0, Game10D280State *arg1) {
 
     if (arg1->active != 0) {
         arg0->state = 2;
-        arg1->timer = arg1->timer - D_800BE9A4;
+        arg1->timer = arg1->timer - frameDelta;
         timer = arg1->timer;
         if (timer < 0.0f) {
             arg1->active = 0;
@@ -91,7 +91,7 @@ f32 func_150ADA68(void);
 void *func_15107700(void *, s16, s16, s16, s32, f32, f32, s16, s16, u8 *, u8, s32);
 void func_15107B78(void *, s16, s16, u8, s32);
 s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150DFEFC(Game10D280Effect *arg0) {
     Game10D280EffectState *state;
@@ -108,7 +108,7 @@ void func_150DFEFC(Game10D280Effect *arg0) {
         arg0->life = -1;
         return;
     }
-    state->lightTimer -= D_800BE9E4;
+    state->lightTimer -= frameTicks;
     if (state->lightTimer < 0) {
         position[0] = parent->position[0];
         position[1] = parent->position[1];
@@ -121,7 +121,7 @@ void func_150DFEFC(Game10D280Effect *arg0) {
                        255, 255, 255, 255, 0, 0, arg0->flags, arg0->kind);
         state->lightTimer = func_150ADA20() % 81U + 69;
     }
-    state->particleTimer -= D_800BE9E4;
+    state->particleTimer -= frameTicks;
     if (state->particleTimer < 0) {
         s8 count;
 
@@ -141,7 +141,7 @@ void func_150DFEFC(Game10D280Effect *arg0) {
         } while (count > 0);
         state->particleTimer = func_150ADA20() % 141U + 25;
     }
-    state->ringTimer -= D_800BE9E4;
+    state->ringTimer -= frameTicks;
     if (state->ringTimer < 0) {
         pitch = func_150ADA20();
         func_15107B78(parent, (s16)(pitch & 255),

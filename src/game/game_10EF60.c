@@ -153,7 +153,7 @@ typedef struct Game10EF60Owner {
 
 s32 func_15094F70(s32, void *, s32, void *, s32, s32, s32, s32, s32);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern s32 D_800D2C9C;
 
 Gfx *func_150E28DC(Gfx *arg0, Game10EF60Effect *arg1, s16 arg2) {
@@ -179,9 +179,9 @@ Gfx *func_150E28DC(Gfx *arg0, Game10EF60Effect *arg1, s16 arg2) {
         points[1].x = arg1->x + arg1->rate * arg1->dx;
         points[1].y = arg1->y + arg1->rate * arg1->dy;
         points[1].z = arg1->z + arg1->rate * arg1->dz;
-        camera[0] = D_800DBFF0[arg2].unk2F8;
-        camera[1] = D_800DBFF0[arg2].unk2FC;
-        camera[2] = D_800DBFF0[arg2].unk300;
+        camera[0] = cameras[arg2].unk2F8;
+        camera[1] = cameras[arg2].unk2FC;
+        camera[2] = cameras[arg2].unk300;
         range = arg1->range;
         for (i = 0; i < 2; i++) {
             distances[i] = (points[i].x - camera[0]) * (points[i].x - camera[0]) + (points[i].y - camera[1]) * (points[i].y - camera[1]) + (points[i].z - camera[2]) * (points[i].z - camera[2]);
@@ -225,13 +225,13 @@ Gfx *func_150E28DC(Gfx *arg0, Game10EF60Effect *arg1, s16 arg2) {
         }
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 3; j++) {
-                arg1->quads[D_800BE9C0][i].pos[j] = corners[i][j];
+                arg1->quads[drawBufferIndex][i].pos[j] = corners[i][j];
             }
         }
         arg0 = (Gfx *)func_15094F70((s32)arg0, D_8008CA4C[arg1->material], 0, &owner, 0, 0, 0, 2, 3);
         flag = 0;
         arg0 = func_15142FBC(arg0, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x504A50, &flag);
-        gSPVertex(arg0++, arg1->quads[D_800BE9C0], 4, 0);
+        gSPVertex(arg0++, arg1->quads[drawBufferIndex], 4, 0);
         gSP1Triangle(arg0++, 0, 1, 3, 0);
         gSP1Triangle(arg0++, 0, 3, 2, 0);
     }

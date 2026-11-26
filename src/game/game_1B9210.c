@@ -14,7 +14,7 @@
 
 f32 func_150ADA68(void);
 extern f32 D_800A7440;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 typedef struct {
     u8 unknown00[12];
@@ -63,7 +63,7 @@ void func_1518BD60(u8 *arg0) {
     index = 0;
     do {
         slot = arg0 + index * 4;
-        positionOffset = *(s32 *)(slot + 0x2C) - D_800BE9E4;
+        positionOffset = *(s32 *)(slot + 0x2C) - frameTicks;
         *(s32 *)(slot + 0x2C) = positionOffset;
         actor = *(u8 **)(arg0 + 0x24);
         if (actor != 0 && *(s32 *)actor != 0 && *(s32 *)(actor + 0x1D4) != 0 && arg0[0x28] == actor[0x3B]) {

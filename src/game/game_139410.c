@@ -31,7 +31,7 @@ typedef struct {
 extern Game139410Record *D_800D9E60[];
 extern u8 D_800D9E64;
 extern Game139410Buffers D_800B0E10;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern f32 D_800A2CC0;
 void *func_10003C40(s32, s32, s32, s32);
 u8 func_1510BF60(s32, s32, Game139410Vertex **, s32);
@@ -108,7 +108,7 @@ void func_1510C8A8(void) {
             record = *cursor;
             if (record->disabled == 0) {
                 if (record->primary != 0) {
-                    phase = record->phase + record->rate * (u32)D_800BE9E4;
+                    phase = record->phase + record->rate * (u32)frameTicks;
                     record->phase = phase;
                     buffer = D_800B0E10.primary + record->primaryIndex;
                     angle = (f32)(u32)phase * scale;

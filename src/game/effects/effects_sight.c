@@ -235,8 +235,8 @@ typedef struct SightOscillation {
 
 f32 func_150AD78C(f32);
 f32 func_15144B68(f32);
-extern f32 D_800BE9A4, D_800AAC50, D_800AAC54;
-extern s32 D_800BE9E4;
+extern f32 frameDelta, D_800AAC50, D_800AAC54;
+extern s32 frameTicks;
 
 s32 func_151C82D0(void *arg0) {
     SightOscillation *state = (SightOscillation *)((u8 *)arg0 + 0x110);
@@ -248,7 +248,7 @@ s32 func_151C82D0(void *arg0) {
 
     if (state->flags & 1) {
         period = state->period;
-        state->timer += D_800BE9E4;
+        state->timer += frameTicks;
         while (state->timer >= period) {
             state->timer -= period;
         }
@@ -259,8 +259,8 @@ s32 func_151C82D0(void *arg0) {
         }
     }
     if (state->flags & 2) {
-        state->angleX += state->speedX * D_800BE9A4;
-        state->angleY += state->speedY * D_800BE9A4;
+        state->angleX += state->speedX * frameDelta;
+        state->angleY += state->speedY * frameDelta;
         state->angleX = func_15144B68(state->angleX);
         state->angleY = func_15144B68(state->angleY);
         state->x = func_150AD78C(state->angleX) * state->radiusX + state->centerX;
@@ -283,7 +283,7 @@ s32 func_151C82D0(void *arg0) {
             *((u8 *)object + 0x14) = 1;
         }
     }
-    state->phase += D_800AAC50 * D_800BE9A4;
+    state->phase += D_800AAC50 * frameDelta;
     while (state->phase > 1.0f) {
         if (state->flags & 2) {
             state->alternate ^= 1;
@@ -311,7 +311,7 @@ s32 func_151C82D0(void *arg0) {
     }
     if (state->flags & 8) {
         *((u8 *)arg0 + 0x5C) = (u32)(func_150AD78C(state->brightnessAngle) * 112.5f + D_800AAC54);
-        state->brightnessAngle = func_15144B68(state->brightnessAngle + state->brightnessSpeed * D_800BE9A4);
+        state->brightnessAngle = func_15144B68(state->brightnessAngle + state->brightnessSpeed * frameDelta);
     }
     return 1;
 }
@@ -996,7 +996,7 @@ void func_151CCD1C(void *, u8, u8, u8);
 void func_151C9DE8(s32, u8, s8, u8, s32);
 void func_151CAB78(u8 *, u8);
 extern u8 D_800CBFA8[];
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern s32 D_800BE9F0;
 s32 func_151C9F38(s32, u8, u8, s8, u8);
 void func_151CB5FC(s32, u8, u8, s8, u8);
@@ -1036,7 +1036,7 @@ void func_151C9BA0(u8 *arg0, s32 arg1) {
             func_151C9DE8((s32)arg0, 1, -1, 0xFF, 1);
             break;
         }
-        if (D_80082FA0 == 0) {
+        if (maxPlayerIndex == 0) {
             func_151CC524((s32)arg0, 0xFF, 0, 0, 1, 0xFF);
             func_151CC840((s32)arg0, 0xFF, 0, 0, 1, 0xFF);
         } else {
@@ -1169,7 +1169,7 @@ void func_151CAB78(u8 *arg0, u8 arg1) {
     payload.bytes[1] = 0;
     payload.bytes[0] = 0;
     payload.scale = 130.0f;
-    if (D_80082FA0 > 0) {
+    if (maxPlayerIndex > 0) {
         multiplier = 2.0f;
     } else {
         multiplier = 1.0f;
@@ -1279,7 +1279,7 @@ void func_151CAD28(u8 *arg0, s32 arg1) {
     payload.owner = arg0;
     payload.zero = 0.0f;
     payload.scale = 130.0f;
-    if (D_80082FA0 > 0) spawn.type = 0x72;
+    if (maxPlayerIndex > 0) spawn.type = 0x72;
     else spawn.type = 0x65;
     spawn.angle = 0x12C;
     mode = (1 << (arg0[0x23D] + 0xB)) | 0x50;
@@ -1623,8 +1623,8 @@ void func_151CB5FC(s32 arg0, u8 arg1, u8 arg2, s8 arg3, u8 arg4) {
     spawn.field44 = ((u8 *)arg0)[0x23D];
     spawn.x = 88.0f;
     spawn.y = 91.0f;
-    payload.unk18 = D_800AAD84[D_80082FA0 == 1];
-    payload.unk20 = D_800AADAC[D_80082FA0 == 1];
+    payload.unk18 = D_800AAD84[maxPlayerIndex == 1];
+    payload.unk20 = D_800AADAC[maxPlayerIndex == 1];
     object = func_1515548C(&spawn, 5, 0, 0, 0x58, arg4, 0);
     if (object != NULL) {
         func_10022EC0((u8 *)object + 0x70, &payload, 0x58);
@@ -1669,7 +1669,7 @@ f32 func_15047D60(f32);
 extern f32 D_800AAEAC;
 extern f32 D_800AAEB0;
 extern f32 D_800AAEB4;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 f32 func_151CC1D4(void *);
 
 s32 func_151CB970(u8 *arg0) {
@@ -1684,7 +1684,7 @@ s32 func_151CB970(u8 *arg0) {
     if (*(u8 *)((u8 *)temp_v1 + 0xC) & 1) {
         temp_fa0 = 91.0f + temp_fv1;
         *(f32 *)((u8 *)arg0 + 0x14) = (f32) ((func_15047D60(*(f32 *)((u8 *)temp_v1 + 0x10)) * ((112.0f + temp_fv1) - temp_fa0)) + temp_fa0);
-        *(f32 *)((u8 *)temp_v1 + 0x10) = (f32) (*(f32 *)((u8 *)temp_v1 + 0x10) + (D_800AAEAC * D_800BE9A4));
+        *(f32 *)((u8 *)temp_v1 + 0x10) = (f32) (*(f32 *)((u8 *)temp_v1 + 0x10) + (D_800AAEAC * frameDelta));
         if (D_800AAEB0 <= *(f32 *)((u8 *)temp_v1 + 0x10)) {
             *(f32 *)((u8 *)arg0 + 0x14) = temp_fa0;
             *(u8 *)((u8 *)temp_v1 + 0xC) = (u8) (*(u8 *)((u8 *)temp_v1 + 0xC) & 0xFFFE);
@@ -1755,7 +1755,7 @@ s32 func_151CBC60(u8 *arg0) {
         *(f32 *)(arg0 + 0x1C) = base - *(f32 *)(state + 0x20) * (value - *(f32 *)(state + 0x18)) * base + 1.0f;
     }
     if (*(state + 0xC) & 2) {
-        *(f32 *)(state + 0x50) -= D_800BE9A4;
+        *(f32 *)(state + 0x50) -= frameDelta;
         value = *(f32 *)(state + 0x50);
         if (value <= 0.0f) {
             arg0[0x2B] = *(f32 *)(state + 0x3C);
@@ -2169,8 +2169,8 @@ void func_151CCF08(s32 arg0, u8 arg1, s8 arg2, u8 arg3) {
     payload.unk1C = 0.0f;
     payload.owner = (u8 *)arg0;
     payload.unk4 = 0.0f;
-    payload.unk18 = D_800AAD8C[D_80082FA0 == 1];
-    payload.unk20 = D_800AADB4[D_80082FA0 == 1];
+    payload.unk18 = D_800AAD8C[maxPlayerIndex == 1];
+    payload.unk20 = D_800AADB4[maxPlayerIndex == 1];
     payload.unk8 = 130.0f;
     if (arg2 == -1) {
         mode = 0;

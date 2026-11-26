@@ -287,10 +287,10 @@ void func_1000F85C(u16, s16, s32);
 s32 func_10010F30(s32, u16, u8, s16, s32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern s32 D_80082FA0, D_800BE9E4;
+extern s32 maxPlayerIndex, frameTicks;
 extern Game1C2734Sound D_8008FBE8[];
-extern f32 D_800BE9A4;
-extern Game1C2734Listener *D_800DBFF0;
+extern f32 frameDelta;
+extern Game1C2734Listener *cameras;
 
 s8 func_151C2734(Game1C2734Owner *arg0) {
     s8 success;
@@ -307,12 +307,12 @@ s8 func_151C2734(Game1C2734Owner *arg0) {
 
     state = (Game1C2734State *)((u8 *)arg0 + 0x110);
     success = 1;
-    func_151C436C((s32)arg0, state, D_800BE9E4);
-    if (func_151C43E0(arg0, (u8 *)state, D_800BE9A4) == 0) {
+    func_151C436C((s32)arg0, state, frameTicks);
+    if (func_151C43E0(arg0, (u8 *)state, frameDelta) == 0) {
         success = 0;
     }
-    func_151C4510(arg0, state, D_800BE9A4);
-    if (func_151C455C((s32)arg0, (u8 *)state, D_800BE9A4) == 0) {
+    func_151C4510(arg0, state, frameDelta);
+    if (func_151C455C((s32)arg0, (u8 *)state, frameDelta) == 0) {
         success = 0;
     }
     if (state->enabled && success == 1) {
@@ -320,8 +320,8 @@ s8 func_151C2734(Game1C2734Owner *arg0) {
         selected = NULL;
         if (state->sound == 0) {
             random = func_150ADA20();
-            for (index = 0; index <= D_80082FA0; index++) {
-                selected = &D_800DBFF0[index];
+            for (index = 0; index <= maxPlayerIndex; index++) {
+                selected = &cameras[index];
                 dx = selected->position.x - arg0->position.x;
                 dy = selected->position.y - arg0->position.y;
                 dz = selected->position.z - arg0->position.z;
@@ -342,7 +342,7 @@ s8 func_151C2734(Game1C2734Owner *arg0) {
             }
         } else {
             if (func_1000F3D0(state->sound) != 0) {
-                selected = &D_800DBFF0[state->listener];
+                selected = &cameras[state->listener];
             } else {
                 state->enabled = 0;
             }
@@ -1015,7 +1015,7 @@ typedef struct Game1EF500TimedOwner {
 
 extern f32 D_800AAA80;
 extern f32 D_800AAA84;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_151C4644(Game1EF500TimedOwner *arg0) {
     u8 *object;
@@ -1023,7 +1023,7 @@ void func_151C4644(Game1EF500TimedOwner *arg0) {
     Game1EF500TimedEmitter *emitter;
 
     emitter = &arg0->emitter;
-    arg0->emitter.timer -= (u32)D_800BE9E4;
+    arg0->emitter.timer -= (u32)frameTicks;
     if (arg0->emitter.timer < 0) {
         values[0] = emitter->field1C;
         values[1] = emitter->field20;

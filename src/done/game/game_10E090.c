@@ -13,10 +13,10 @@ void func_15059140(u8 *);
 u8 func_150599C8(u8 *, u8, u16);
 void func_1506E8D8(void);
 extern u8 D_800BE9A0;
-extern u8 D_800CC2D0;
+extern u8 actors;
 extern u16 D_800CC346;
-extern u8 *D_800D154C;
-extern s32 D_800D1580;
+extern u8 *currentActor;
+extern s32 commandArg;
 
 void func_150E0BE0(u8 *actor) {
     s32 counter;
@@ -44,10 +44,10 @@ void func_150E0BE0(u8 *actor) {
         }
     } else {
         if (actor[0x83] >= 0x3D) {
-            D_800D1580 = 0xFF020133;
-            D_800D154C = &D_800CC2D0;
+            commandArg = 0xFF020133;
+            currentActor = &actors;
             func_1506E8D8();
-            D_800D154C = actor;
+            currentActor = actor;
         }
         actor[0x83] = 0;
     }

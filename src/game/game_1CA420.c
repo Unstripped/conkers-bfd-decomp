@@ -234,8 +234,8 @@ typedef struct Game1CA420Trail {
     Game1CA420TrailData *data;
 } Game1CA420Trail;
 
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 
 s32 func_1519D240(Game1CA420Trail *arg0) {
     s16 delay;
@@ -264,17 +264,17 @@ s32 func_1519D240(Game1CA420Trail *arg0) {
             velocity = &((Game1CA420Particle *)base)[index]; // FAKE: second pointer to the same particle element keeps the three position updates reading velocity through their own register
             delay = particle->delay;
             particle->velocity.x *= data->field30;
-            particle->velocity.y += data->field24 * D_800BE9A4;
+            particle->velocity.y += data->field24 * frameDelta;
             particle->velocity.z *= data->field30;
-            particle->position.x += velocity->velocity.x * D_800BE9A4;
-            particle->position.y += velocity->velocity.y * D_800BE9A4;
-            particle->position.z += velocity->velocity.z * D_800BE9A4;
+            particle->position.x += velocity->velocity.x * frameDelta;
+            particle->position.y += velocity->velocity.y * frameDelta;
+            particle->position.z += velocity->velocity.z * frameDelta;
             if (delay > 0) {
-                particle->delay = delay - D_800BE9E4;
+                particle->delay = delay - frameTicks;
             } else {
-                particle->fade -= D_800BE9E4 * data->field46;
+                particle->fade -= frameTicks * data->field46;
             }
-            particle->angle += D_800BE9A4 * data->field34;
+            particle->angle += frameDelta * data->field34;
             if (particle->fade < 0) {
                 data->flags &= ~2;
                 if (index != arg0->head) {
@@ -299,7 +299,7 @@ s32 func_1519D240(Game1CA420Trail *arg0) {
     }
     return 1;
 }
-extern f32 D_800BE9A8;
+extern f32 frameDeltaInverse;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1519D454 CURRENT (10755) */
 s32 func_1519D454(Game1CA420Trail *arg0) {
@@ -386,12 +386,12 @@ s32 func_1519D454(Game1CA420Trail *arg0) {
         }
         return 1;
     }
-    data->field2C += data->field28 * D_800BE9A4;
+    data->field2C += data->field28 * frameDelta;
     if (data->field2C > 1.0f) {
         inverse = 1.0f / data->field2C;
         previous = &data->transformed;
         position = *previous;
-        time = data->field20 + D_800BE9A4;
+        time = data->field20 + frameDelta;
         currentX = arg0->current.x;
         previousAngle = data->field38;
         differenceX = currentX - data->transformed.x;
@@ -402,8 +402,8 @@ s32 func_1519D454(Game1CA420Trail *arg0) {
         angleDelta = previousAngle - angle;
         delta.z = arg0->current.z - data->transformed.z;
         velocity.y = 0.0f;
-        velocity.x = (currentX - oldX) * D_800BE9A8;
-        velocity.z = (arg0->current.z - oldZ) * D_800BE9A8;
+        velocity.x = (currentX - oldX) * frameDeltaInverse;
+        velocity.z = (arg0->current.z - oldZ) * frameDeltaInverse;
         stepX = differenceX * inverse;
         stepY = delta.y * inverse;
         stepZ = delta.z * inverse;
@@ -875,7 +875,6 @@ void func_1519E6BC(u8 *arg0) {
     }
 }
 
-extern s32 D_800BE9E4;
 
 void func_1519E754(Game1CA420Effect *arg0) {
     Game1CA420OwnerLink *link;
@@ -890,7 +889,7 @@ void func_1519E754(Game1CA420Effect *arg0) {
         remove = 1;
     }
     if (remove == 0) {
-        link->value += D_800BE9E4;
+        link->value += frameTicks;
         if (link->actor->kind != 0x7C) {
             remove = 1;
             if (link->value > 200) {

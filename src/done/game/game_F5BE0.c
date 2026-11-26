@@ -12,7 +12,7 @@ extern f32 D_800A04F0;
 extern f32 D_800A04F4;
 extern f32 D_800A04F8;
 extern f32 D_800A04FC;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 s32 func_150C8730(u8 *arg0, u8 *arg1) {
     s32 kind;
@@ -39,7 +39,7 @@ s32 func_150C8730(u8 *arg0, u8 *arg1) {
     }
     kind = *(u16 *)(arg1 + 0x84);
     if ((kind == 0x14 && 10.0f < *(f32 *)(state + 8)) || kind == 0x23) {
-        flag = D_800BE9C0;
+        flag = drawBufferIndex;
         base = *(s32 *)(arg0 + 0x34);
         offset = (flag == 0) << 6;
         base += offset;

@@ -87,7 +87,7 @@ void func_1000DE1C(s32, s32);
 void func_15179FE0(u8, s16, s16, s16, s8, u16, u16, u8, u8, u8, s32);
 extern s32 D_800887F4;
 extern f32 D_800A04D0, D_800A04D4;
-extern u8 *D_800DBFF0;
+extern u8 *cameras;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150C79BC CURRENT (983) */
 void func_150C79BC(s32 arg0) {
@@ -99,7 +99,7 @@ void func_150C79BC(s32 arg0) {
     register f32 sine;
 
     offset = arg0 * 0x9A0;
-    view = D_800DBFF0 + offset;
+    view = cameras + offset;
     x = (s32)*(f32 *)(view + 0x2F8) + 0x972;
     height = (s32)*(f32 *)(view + 0x2FC);
     z = (s32)*(f32 *)(view + 0x300) - 0x6EF;
@@ -108,13 +108,13 @@ void func_150C79BC(s32 arg0) {
             func_1000D96C(0x5F, 0xF, 6);
             func_1000DE1C(0x10, 4);
             D_800887F4 = 1;
-            height = (s32)*(f32 *)(D_800DBFF0 + offset + 0x2FC);
+            height = (s32)*(f32 *)(cameras + offset + 0x2FC);
         }
     } else if (D_800887F4 != 0) {
         func_1000D96C(0xF, 0x5F, 4);
         func_1000D96C(0x10, 0, 3);
         D_800887F4 = 0;
-        height = (s32)*(f32 *)(D_800DBFF0 + offset + 0x2FC);
+        height = (s32)*(f32 *)(cameras + offset + 0x2FC);
     }
     if (height - 0x62F < 0 && x * x + z * z < 0xC5C10 &&
         (func_150ADA20() & 0xFFFF) < 0x2000U) {

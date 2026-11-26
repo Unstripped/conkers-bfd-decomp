@@ -55,7 +55,7 @@ extern f32 D_800A1F5C;
 extern f32 D_800A1F60;
 extern f32 D_800A1F64;
 extern f32 D_800A1F68;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_150FD514(u8 *arg0) {
     u8 *obj;
@@ -80,7 +80,7 @@ s32 func_150FD514(u8 *arg0) {
     }
     if (obj != NULL) {
         func_1502EA98(obj, 0xFF, 0, 0, 0xFF, 0, 4);
-        sub->unk2C += (D_800A1F40 + func_150ADA68() * D_800A1F44) * D_800BE9A4;
+        sub->unk2C += (D_800A1F40 + func_150ADA68() * D_800A1F44) * frameDelta;
         while (sub->unk2C > 1.0f) {
             func_15107B78(obj, func_150ADA20() & 0xFF, func_150ADA20() % 101 - 0x3F, arg0[0xC], arg0[1]);
             sub->unk2C -= 1.0f;
@@ -110,10 +110,10 @@ s32 func_150FD514(u8 *arg0) {
         }
     }
     arg0[0x5C] = func_15047D60(sub->unk10) * 57.0f + 198.0f;
-    sub->unk10 += D_800A1F50 * D_800BE9A4;
+    sub->unk10 += D_800A1F50 * frameDelta;
     sub->unk10 = func_15144B68(sub->unk10);
-    sub->unk1C += D_800A1F54 * D_800BE9A4;
-    sub->unk20 += D_800A1F58 * D_800BE9A4;
+    sub->unk1C += D_800A1F54 * frameDelta;
+    sub->unk20 += D_800A1F58 * frameDelta;
     sub->unk1C = func_15144B68(sub->unk1C);
     sub->unk20 = func_15144B68(sub->unk20);
     sub->unk14 = func_150AD78C(sub->unk1C) * D_800A1F5C + D_800A1F60;
@@ -126,7 +126,7 @@ s32 func_150FD514(u8 *arg0) {
     }
     *(f32 *)(arg0 + 0x34) = x;
     *(f32 *)(arg0 + 0x3C) = z;
-    sub->unkC -= D_800BE9A4;
+    sub->unkC -= frameDelta;
     if (sub->unkC < 0.0f) {
         return 0;
     }

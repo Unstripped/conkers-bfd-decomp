@@ -124,9 +124,9 @@ typedef struct {
 } Game1B7870Object;
 
 s32 func_15158AFC(void *);
-extern f32 D_800BE9A4;
-extern f32 D_800BE9A8;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern f32 frameDeltaInverse;
+extern s32 frameTicks;
 
 s32 func_1518A5F4(Game1B7870Object *arg0) {
     Game1B7870Payload *payload = &arg0->payload;
@@ -137,8 +137,8 @@ s32 func_1518A5F4(Game1B7870Object *arg0) {
         s32 count;
 
         previous = payload->second;
-        payload->second.y += payload->field28 * D_800BE9A4;
-        for (count = D_800BE9E4; count != 0; count--) {
+        payload->second.y += payload->field28 * frameDelta;
+        for (count = frameTicks; count != 0; count--) {
             payload->second.x *= payload->field2C;
             payload->second.y *= payload->field2C;
             payload->second.z *= payload->field2C;
@@ -148,17 +148,17 @@ s32 func_1518A5F4(Game1B7870Object *arg0) {
             f32 changeY;
             f32 changeZ;
 
-            changeX = (payload->second.x - previous.x) * D_800BE9A8;
-            changeY = (payload->second.y - previous.y) * D_800BE9A8;
-            changeZ = (payload->second.z - previous.z) * D_800BE9A8;
-            arg0->position.x += (previous.x + 0.5f * changeX * D_800BE9A4) * D_800BE9A4;
-            arg0->position.y += (previous.y + 0.5f * changeY * D_800BE9A4) * D_800BE9A4;
-            arg0->position.z += (previous.z + 0.5f * changeZ * D_800BE9A4) * D_800BE9A4;
+            changeX = (payload->second.x - previous.x) * frameDeltaInverse;
+            changeY = (payload->second.y - previous.y) * frameDeltaInverse;
+            changeZ = (payload->second.z - previous.z) * frameDeltaInverse;
+            arg0->position.x += (previous.x + 0.5f * changeX * frameDelta) * frameDelta;
+            arg0->position.y += (previous.y + 0.5f * changeY * frameDelta) * frameDelta;
+            arg0->position.z += (previous.z + 0.5f * changeZ * frameDelta) * frameDelta;
         }
     }
-    payload->first.x += payload->third.x * D_800BE9A4;
-    payload->first.y += payload->third.y * D_800BE9A4;
-    payload->first.z += payload->third.z * D_800BE9A4;
+    payload->first.x += payload->third.x * frameDelta;
+    payload->first.y += payload->third.y * frameDelta;
+    payload->first.z += payload->third.z * frameDelta;
     return 1;
 }
 void func_150A7790(void *, s32);

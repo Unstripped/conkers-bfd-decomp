@@ -73,8 +73,8 @@ void func_15143794(s16, s16, f32, void *);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32,
                   f32, f32, s32, s32, s32, s32, s32, s32);
 extern f32 D_8009F860[], D_8009F868[];
-extern f32 D_800A5480[3], D_800BE9A4;
-extern u8 D_800CC2D0[];
+extern f32 D_800A5480[3], frameDelta;
+extern u8 actors[];
 
 void func_150B0D20(u8 *arg0) {
     f32 randomSize;
@@ -98,7 +98,7 @@ void func_150B0D20(u8 *arg0) {
         return;
     }
     idx = owner[0x124];
-    player = D_800CC2D0 + idx * 0x32C;
+    player = actors + idx * 0x32C;
     big = 0;
     if ((*(u8 **)(player + 0x31C))[0x4F] == 2) {
         f32 size;
@@ -114,7 +114,7 @@ void func_150B0D20(u8 *arg0) {
         }
     }
     if (big != 0) {
-        state->value += (D_8009F860[big] + func_150ADA68() * D_8009F868[big]) * D_800BE9A4;
+        state->value += (D_8009F860[big] + func_150ADA68() * D_8009F868[big]) * frameDelta;
         if (state->value > 1.0f) {
             if (func_1515C0F8((struct Game1890A0State *)owner, &motion) == 0) {
                 motion = (u8 *)D_800A5480;

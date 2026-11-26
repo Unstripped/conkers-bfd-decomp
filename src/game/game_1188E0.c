@@ -86,9 +86,9 @@ void func_15117770(f32 *);
 f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(sqrtf, fabsf)
-extern Game1188E0OwnerB614 D_800CC2D0;
+extern Game1188E0OwnerB614 actors;
 extern f32 D_800A14DC, D_800A14E0, D_800A14E4;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150EB614(f32 *arg0) {
     f32 velocity;
@@ -109,7 +109,7 @@ void func_150EB614(f32 *arg0) {
     if ((flags & 3) != 3) {
         if ((flags & 3) != 2) {
             if (state->flags & 4) {
-                if (D_800CC2D0.child->enabled != 0) {
+                if (actors.child->enabled != 0) {
                     state->mode = flags & 0xFFFC;
                     state->mode |= 2;
                     state->packedTarget = 0;
@@ -117,9 +117,9 @@ void func_150EB614(f32 *arg0) {
                     state->acceleration = D_800A14DC;
                     state->velocity = 0.0f;
                 }
-                dz = (f32)state->z - D_800CC2D0.position.z;
-                dx = (f32)state->x - D_800CC2D0.position.x;
-                dy = (f32)state->y - D_800CC2D0.position.y;
+                dz = (f32)state->z - actors.position.z;
+                dx = (f32)state->x - actors.position.x;
+                dy = (f32)state->y - actors.position.y;
                 distance = sqrtf(dz * dz + (dx * dx + dy * dy));
                 if (distance > 740.0f) {
                     distance = 740.0f;
@@ -133,7 +133,7 @@ void func_150EB614(f32 *arg0) {
             acceleration = state->acceleration;
             velocity = state->velocity;
             if (angle != target || velocity != 0.0f) {
-                angle += velocity * (f32)D_800BE9E4;
+                angle += velocity * (f32)frameTicks;
                 delta = func_15048A70(angle, target);
                 magnitude = fabsf(delta);
                 if (delta > 0.0f) {

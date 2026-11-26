@@ -37,7 +37,7 @@ typedef struct Game184DF0Actor {
     u8 pad1D8[0x154];
 } Game184DF0Actor;
 
-extern Game184DF0Actor D_800CC2D0[];
+extern Game184DF0Actor actors[];
 extern u8 D_800C3E90;
 extern u8 *D_800D1C90[];
 
@@ -54,7 +54,7 @@ void func_15184150(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     f32 z;
     f32 radius;
 
-    actor = &D_800CC2D0[arg0];
+    actor = &actors[arg0];
     kind = actor->pad0[4];
     *arg3 = 0.0f;
     *arg2 = 0.0f;
@@ -109,7 +109,7 @@ typedef struct Game184DF0Camera {
 
 s32 func_150AD9A0(s32, s32, s32);
 void func_15184150(s32, f32 *, f32 *, f32 *);
-extern Game184DF0Camera *D_800DBFF0;
+extern Game184DF0Camera *cameras;
 extern f32 D_800A7378;
 extern f32 D_800D3688;
 extern f32 D_800D368C;
@@ -121,10 +121,10 @@ s32 func_15184DF0(s32 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
     s32 distance;
     f32 scale;
 
-    x = D_800CC2D0[arg0].x;
-    y = D_800CC2D0[arg0].y;
-    z = D_800CC2D0[arg0].z;
-    distance = func_150AD9A0((s32)(x - D_800DBFF0[arg1].x), (s32)(y - D_800DBFF0[arg1].y), (s32)(z - D_800DBFF0[arg1].z));
+    x = actors[arg0].x;
+    y = actors[arg0].y;
+    z = actors[arg0].z;
+    distance = func_150AD9A0((s32)(x - cameras[arg1].x), (s32)(y - cameras[arg1].y), (s32)(z - cameras[arg1].z));
     if (distance >= 0x7D1) {
         D_800D3688 = 0.0f;
         D_800D368C = D_800D3688;
@@ -154,7 +154,7 @@ void *func_1510B7B4(void *, s32);
 extern s16 D_80082FA6;
 extern u8 D_8008D3E8[];
 extern u8 D_8008D448[];
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern s32 D_800DF088;
 extern u16 D_800DF0D0[];
 extern u8 D_800DF2F8[];
@@ -164,20 +164,20 @@ void func_15184FA4(Game1B1600Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 count;
     s32 bounds[3];
 
-    if (D_800CC2D0[arg1].field_127 == 0xFF) {
-        count = D_800CC2D0[arg1].field_1C8 + 1;
+    if (actors[arg1].field_127 == 0xFF) {
+        count = actors[arg1].field_1C8 + 1;
     } else {
-        count = D_800CC2D0[arg1].field_1C8;
+        count = actors[arg1].field_1C8;
     }
     { Game1B1600Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
     { Game1B1600Command *command = arg0++; command->w0 = 0xFF48003F; command->w1 = D_800DF088; }
     { Game1B1600Command *command = arg0++; command->w0 = 0xDE000000; command->w1 = (u32)D_8008D448; }
     { Game1B1600Command *command = arg0++; command->w0 = 0xDB0E0000; command->w1 = D_800DF0D0[arg2]; }
     { Game1B1600Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)D_8008D3E8; }
-    { Game1B1600Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32)(D_800DF2F8 + (arg2 << 7) + (D_800BE9C0 << 6)); }
+    { Game1B1600Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32)(D_800DF2F8 + (arg2 << 7) + (drawBufferIndex << 6)); }
     { Game1B1600Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)D_89470; }
     bounds[0] = bounds[1] = bounds[2] = 0;
-    arg0 = func_1502CCFC(arg0, arg1, arg3, D_800CC2D0[arg1].matrices, func_1506196C((u8 *)&D_800CC2D0[arg1], arg3), bounds, 3, 1);
+    arg0 = func_1502CCFC(arg0, arg1, arg3, actors[arg1].matrices, func_1506196C((u8 *)&actors[arg1], arg3), bounds, 3, 1);
     { Game1B1600Command *command = arg0++; command->w0 = 0xD7000002; command->w1 = 0xFFFFFFFF; }
     { Game1B1600Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
     if (count < 2) {
@@ -213,7 +213,7 @@ void func_15184FA4(Game1B1600Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0 = func_1501A680(arg0);
     arg0 = func_1501A490(arg0, D_80082FA6, 0, 0, 0, 0);
     func_1510B7B4(arg0, arg3);
-    D_800CC2D0[arg1].field_123 = 1;
+    actors[arg1].field_123 = 1;
 }
 void *func_15185454(u8 *arg0, u8 *arg1, u8 *arg2) {
     f32 ratio;

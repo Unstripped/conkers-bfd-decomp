@@ -62,7 +62,7 @@ void *func_15072208(void *, s32);
 extern f32 D_8009FFF0;
 extern u8 D_800BE616;
 extern s32 D_800CC268;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 extern u16 D_800D18A0;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150BDB70 CURRENT (1520) */
@@ -97,7 +97,7 @@ void func_150BDB70(GameEB020Actor *arg0) {
     }
     if (arg0->unk13C != 0) {
         /* Raw owner IDs use a 100-entry bias (100 * 0x32C = 0x13D30). */
-        actor = (GameEB020Actor *) ((u32) D_800CC2D0 + arg0->unk13C * 0x32C - 0x13D30);
+        actor = (GameEB020Actor *) ((u32) actors + arg0->unk13C * 0x32C - 0x13D30);
         if (actor->unk318 != 0) {
             arg0->unk2FC = (s8) (1U << (actor->unk318->unk23D & 31));
         }
@@ -134,7 +134,7 @@ loop_21:
             }
         }
         if (var_v0 < 0x19) {
-            actor = (GameEB020Actor *) (D_800CC2D0 + var_v0 * 0x32C);
+            actor = (GameEB020Actor *) (actors + var_v0 * 0x32C);
             if ((actor->unk127 != 0xFF) && (actor->unk65 == 0)) {
                 state = actor->unk31C;
                 if ((state->unk19B == 0) && (state->unk197 == 0) && (actor->unk13C == 0)) {

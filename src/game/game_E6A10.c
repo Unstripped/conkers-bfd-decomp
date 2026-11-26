@@ -14,14 +14,14 @@
 extern f32 D_8009FDD4;
 extern f32 D_8009FDD8;
 extern f32 D_8009FDDC;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_150B9560(void *arg0) {
     f32 *p = (f32 *)((u8 *)arg0 + 0x110);
     f32 scale;
 
     if (*(s16 *)((u8 *)arg0 + 0x1C) < 0x50) {
-        *p += D_8009FDD4 * D_800BE9A4;
+        *p += D_8009FDD4 * frameDelta;
         *(f32 *)((u8 *)arg0 + 0x38) -= *p;
     }
     if (*(s16 *)((u8 *)arg0 + 0x1C) >= 0x73) {

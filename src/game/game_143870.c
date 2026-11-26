@@ -14,7 +14,7 @@
 f32 func_15047C00(f32);
 extern f32 D_800A2FB0;
 extern f32 D_800A2FB4;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_151163C0(u8 *actor) {
     f32 heightScale;
@@ -34,8 +34,8 @@ void func_151163C0(u8 *actor) {
     *(f32 *)(actor + 0x18) = func_15047C00((f32)*(s32 *)(actor + 0x7C) * D_800A2FB0) * heightScale;
     result = func_15047C00((f32)*(s32 *)(actor + 0x80) * D_800A2FB4) * swayScale;
     *(f32 *)actor = result;
-    *(s32 *)(actor + 0x7C) += heightRate * D_800BE9E4;
-    *(s32 *)(actor + 0x80) += swayRate * D_800BE9E4;
+    *(s32 *)(actor + 0x7C) += heightRate * frameTicks;
+    *(s32 *)(actor + 0x80) += swayRate * frameTicks;
     *(s16 *)(actor + 0x5C) = *(s16 *)(actor + 0x12) - previousHeight;
     *(f32 *)(actor + 0x60) = result - previousSway;
 }
@@ -46,7 +46,7 @@ void func_100111C8(u16);
 void func_1511515C(void *);
 extern f64 D_800A2FB8;
 extern f32 D_800A2FC0, D_800A2FC4, D_800A2FC8, D_800A2FCC, D_800A2FD0;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
@@ -65,7 +65,7 @@ void func_1511650C(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
     } else {
         push = func_15116888(*(s16 *)((u8 *)arg0 + 0x10),
                              *(s16 *)((u8 *)arg0 + 0x14),
-                             (s32)((u8 *)arg0 + 0x7C), D_800CC2D0) >> 3;
+                             (s32)((u8 *)arg0 + 0x7C), actors) >> 3;
     }
     if ((arg1 & 1) && (push < 0)) {
         push = 0;
@@ -110,12 +110,12 @@ void func_1511650C(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
     } else if (timer > 0) {
         if (value > 0) {
             value += 1;
-            if ((*(s32 *)((u8 *)arg0 + 0x80) = timer - D_800BE9E4) <= 0) {
+            if ((*(s32 *)((u8 *)arg0 + 0x80) = timer - frameTicks) <= 0) {
                 *(s32 *)((u8 *)arg0 + 0x80) = -1;
             }
         } else {
             value -= 1;
-            if ((*(s32 *)((u8 *)arg0 + 0x80) = timer - D_800BE9E4) <= 0) {
+            if ((*(s32 *)((u8 *)arg0 + 0x80) = timer - frameTicks) <= 0) {
                 *(s32 *)((u8 *)arg0 + 0x80) = -1;
             }
         }

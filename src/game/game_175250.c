@@ -144,7 +144,7 @@ typedef struct {
     Game175250Motion *motion;
 } Game175250Trail;
 
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_151488C4(Game175250Trail *arg0) {
     Game175250Point *points;
@@ -166,10 +166,10 @@ s32 func_151488C4(Game175250Trail *arg0) {
         do {
             point = (Game175250Point *)((u32)points + index * 0x14);
             index++;
-            point->velocity -= motion->gravity * D_800BE9A4;
-            point->x += motion->speedX * D_800BE9A4;
-            point->y += point->velocity * D_800BE9A4;
-            point->z += motion->speedZ * D_800BE9A4;
+            point->velocity -= motion->gravity * frameDelta;
+            point->x += motion->speedX * frameDelta;
+            point->y += point->velocity * frameDelta;
+            point->z += motion->speedZ * frameDelta;
             if (index == arg0->capacity) {
                 index = 0;
             }
@@ -212,7 +212,6 @@ s32 func_151488C4(Game175250Trail *arg0) {
     return 1;
 }
 
-extern f32 D_800BE9A4;
 
 s32 func_15148AF4(void *arg0) {
     s32 var_a1;
@@ -228,10 +227,10 @@ s32 func_15148AF4(void *arg0) {
             var_a1 = *(u8 *)((u8 *)arg0 + 0x25) - 1;
         }
         temp_a2 = (void *)((s32)records + (var_a1 * 0x14));
-        *(f32 *)((u8 *)temp_a2 + 0xC) = (f32) (*(f32 *)((u8 *)temp_a2 + 0xC) - (*(f32 *)((u8 *)temp_v1 + 0x10) * D_800BE9A4));
-        *(f32 *)((u8 *)temp_a2 + 0) = (f32) ((*(f32 *)((u8 *)temp_v1 + 4) * D_800BE9A4) + *(f32 *)((u8 *)temp_a2 + 0));
-        *(f32 *)((u8 *)temp_a2 + 4) = (f32) ((*(f32 *)((u8 *)temp_a2 + 0xC) * D_800BE9A4) + *(f32 *)((u8 *)temp_a2 + 4));
-        *(f32 *)((u8 *)temp_a2 + 8) = (f32) ((*(f32 *)((u8 *)temp_v1 + 0xC) * D_800BE9A4) + *(f32 *)((u8 *)temp_a2 + 8));
+        *(f32 *)((u8 *)temp_a2 + 0xC) = (f32) (*(f32 *)((u8 *)temp_a2 + 0xC) - (*(f32 *)((u8 *)temp_v1 + 0x10) * frameDelta));
+        *(f32 *)((u8 *)temp_a2 + 0) = (f32) ((*(f32 *)((u8 *)temp_v1 + 4) * frameDelta) + *(f32 *)((u8 *)temp_a2 + 0));
+        *(f32 *)((u8 *)temp_a2 + 4) = (f32) ((*(f32 *)((u8 *)temp_a2 + 0xC) * frameDelta) + *(f32 *)((u8 *)temp_a2 + 4));
+        *(f32 *)((u8 *)temp_a2 + 8) = (f32) ((*(f32 *)((u8 *)temp_v1 + 0xC) * frameDelta) + *(f32 *)((u8 *)temp_a2 + 8));
     } while (var_a1 != *(s8 *)((u8 *)arg0 + 0x2D));
     return 1;
 }
@@ -260,10 +259,10 @@ s32 func_15148BA4(Game175250Trail *arg0) {
         if (index < 0) {
             index = arg0->capacity - 1;
         }
-        ((Game175250Point *)((u32)points + index * 0x14))->velocity -= motion->gravity * D_800BE9A4;
-        ((Game175250Point *)((u32)points + index * 0x14))->x += motion->speedX * D_800BE9A4;
-        ((Game175250Point *)((u32)points + index * 0x14))->y += ((Game175250Point *)((u32)points + index * 0x14))->velocity * D_800BE9A4;
-        ((Game175250Point *)((u32)points + index * 0x14))->z += motion->speedZ * D_800BE9A4;
+        ((Game175250Point *)((u32)points + index * 0x14))->velocity -= motion->gravity * frameDelta;
+        ((Game175250Point *)((u32)points + index * 0x14))->x += motion->speedX * frameDelta;
+        ((Game175250Point *)((u32)points + index * 0x14))->y += ((Game175250Point *)((u32)points + index * 0x14))->velocity * frameDelta;
+        ((Game175250Point *)((u32)points + index * 0x14))->z += motion->speedZ * frameDelta;
     } while (index != arg0->start);
     if (motion->flags & 0x17) {
         if (((Game175250Point *)((u32)points + arg0->start * 0x14))->y < oldPosition.y) {

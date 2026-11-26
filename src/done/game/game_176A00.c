@@ -184,7 +184,7 @@ typedef struct Game176A00Motion {
 } Game176A00Motion;
 
 f32 func_150ADA68(void);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s32 func_15149838(u8 *arg0) {
     Game176A00Motion *motion;
@@ -192,13 +192,13 @@ s32 func_15149838(u8 *arg0) {
     s32 minimumC;
 
     motion = (Game176A00Motion *)(arg0 + 0x110);
-    motion->timerA -= D_800BE9E4;
+    motion->timerA -= frameTicks;
     if (motion->timerA < 0) {
         motion->timerA = func_150ADA20() % (u32)motion->rangeA;
         motion->targetA = func_150ADA68() * (motion->maxA - motion->minA) + motion->minA;
     }
     *(f32 *)(arg0 + 0x2C) += (motion->targetA - *(f32 *)(arg0 + 0x2C)) * motion->factorA;
-    motion->timerB -= D_800BE9E4;
+    motion->timerB -= frameTicks;
     if (motion->timerB < 0) {
         motion->timerB = func_150ADA20() % (u32)motion->rangeB;
         if (func_150ADA20() & 3) {
@@ -208,7 +208,7 @@ s32 func_15149838(u8 *arg0) {
         }
     }
     *(f32 *)(arg0 + 0x30) += (motion->targetB - *(f32 *)(arg0 + 0x30)) * motion->factorB;
-    motion->timerC -= D_800BE9E4;
+    motion->timerC -= frameTicks;
     if (motion->timerC < 0) {
         motion->timerC = func_150ADA20() % (u32)motion->rangeC;
         random = func_150ADA20();
@@ -266,7 +266,7 @@ s32 func_15149BF4(void *arg0) {
     }
     return 1;
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_15149C58(void *arg0) {
     f32 temp_fa0;
@@ -278,8 +278,8 @@ s32 func_15149C58(void *arg0) {
     temp_fa0 = *(f32 *)((u8 *)arg0 + 0x30);
     *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (temp_fv0 - (temp_fv0 * temp_fv1));
     *(f32 *)((u8 *)arg0 + 0x30) = (f32) (temp_fa0 - (temp_fa0 * temp_fv1));
-    *(f32 *)((u8 *)arg0 + 0x50) += *(f32 *)((u8 *)arg0 + 0x4C) * D_800BE9A4;
-    *(f32 *)((u8 *)arg0 + 0x38) += *(f32 *)((u8 *)arg0 + 0x50) * D_800BE9A4;
+    *(f32 *)((u8 *)arg0 + 0x50) += *(f32 *)((u8 *)arg0 + 0x4C) * frameDelta;
+    *(f32 *)((u8 *)arg0 + 0x38) += *(f32 *)((u8 *)arg0 + 0x50) * frameDelta;
     if (*(f32 *)((u8 *)arg0 + 0x15C) < *(f32 *)((u8 *)arg0 + 0x38)) {
         return 0;
     }

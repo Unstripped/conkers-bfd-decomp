@@ -289,7 +289,7 @@ void func_150896EC(void *, void *, s32);
 extern s32 D_800872A0;
 extern s8 D_800D2398;
 extern s8 D_800D23A9;
-extern u8 D_800CC2D0;
+extern u8 actors;
 
 void func_15087CC0(void) {
     s32 var_s0;
@@ -301,7 +301,7 @@ void func_15087CC0(void) {
     if (D_800872A0 != 0) {
         for (var_s0 = 0, var_s1 = 0; var_s0 < D_800D2398; var_s0++, var_s1 += 0x84) {
             temp_a0 = (u8 *)(var_s1 + D_800872A0);
-            temp_a1 = &D_800CC2D0;
+            temp_a1 = &actors;
             temp_a1 += *(s8 *)(temp_a0 + 0x31) * 0x32C;
             if (*(s32 *)(temp_a1 + 0x318) != 0) {
                 if (*(s8 *)(temp_a0 + 0x30) >= 2) {
@@ -403,9 +403,8 @@ void func_15087FEC(s32 arg0, s32 arg1) {
     }
 }
 s32 func_1507BB28(s32, s32);
-extern u8 D_800CC2D0;
-extern s8 D_800C3E78;
-extern void *D_800D154C;
+extern s8 currentActorIndex;
+extern void *currentActor;
 extern u16 D_800D18A0;
 
 s32 func_1508802C(u8 *arg0, u8 *arg1, s32 arg2) {
@@ -415,14 +414,14 @@ s32 func_1508802C(u8 *arg0, u8 *arg1, s32 arg2) {
     if (*(u8 *)((u8 *)object + 0x120) != 0) {
         return 1;
     }
-    if (D_800D18A0 & (1 << ((arg1 - &D_800CC2D0) / 0x32C))) {
+    if (D_800D18A0 & (1 << ((arg1 - &actors) / 0x32C))) {
         return 1;
     }
     *(u8 *)((u8 *)object + 0x84) = 1;
     *(s32 *)arg1 = 0xC;
     *(s8 *)(arg1 + 0x232) = arg2;
-    D_800D154C = arg1;
-    D_800C3E78 = *(s8 *)(arg0 + 0x31);
+    currentActor = arg1;
+    currentActorIndex = *(s8 *)(arg0 + 0x31);
     *(s32 *)(arg1 + 0x218) = func_1507BB28(0, arg2);
     *(s16 *)(arg1 + 0x21C) = 0;
     *(u8 *)(arg1 + 0x125) = 0xFF;
@@ -443,7 +442,7 @@ s32 func_150880F8(s32 arg0, s32 arg1) {
     }
     entry = (u8 *)(D_800872A0 + (arg0 * 0x84));
     state = *(s8 *)(entry + 0x30);
-    actor = (u8 *)&D_800CC2D0 + (*(s8 *)(entry + 0x31) * 0x32C);
+    actor = (u8 *)&actors + (*(s8 *)(entry + 0x31) * 0x32C);
     if (state == 0) {
         result = func_1508802C(entry, actor, arg1);
     } else if (state == 1) {
@@ -593,7 +592,7 @@ void *func_150883B0(s32 arg0, s32 arg1, f32 *arg2, s32 *arg3) {
     dx = entry->directionC * sign;
     dz = entry->direction10 * sign;
     group = entry->group2F;
-    actor = (GameB4080SearchActor *)((u8 *)&D_800CC2D0 + entry->actor31 * 0x32C);
+    actor = (GameB4080SearchActor *)((u8 *)&actors + entry->actor31 * 0x32C);
     actorIndex = (s8)(actor->field124 - 1);
     baseline = -((dx * actor->field14) + (dz * actor->field1C));
     winner = 0;
@@ -606,13 +605,13 @@ void *func_150883B0(s32 arg0, s32 arg1, f32 *arg2, s32 *arg3) {
             index++;
             if (actorIndex != other->actor31 &&
                 (group == 0 || group == other->group2F)) {
-                otherActor = (GameB4080SearchActor *)((u8 *)&D_800CC2D0 + other->actor31 * 0x32C);
+                otherActor = (GameB4080SearchActor *)((u8 *)&actors + other->actor31 * 0x32C);
                 distance = (dx * otherActor->field14) + (dz * otherActor->field1C) + baseline;
                 if (distance > 0.0f && distance < best) {
                     best = distance;
                     *arg2 = other->value0;
                     *arg3 = other->group2F;
-                    winner = (GameB4080SearchActor *)((u8 *)&D_800CC2D0 + other->actor31 * 0x32C);
+                    winner = (GameB4080SearchActor *)((u8 *)&actors + other->actor31 * 0x32C);
                 }
             }
             byteOffset += 0x84;
@@ -622,14 +621,13 @@ void *func_150883B0(s32 arg0, s32 arg1, f32 *arg2, s32 *arg3) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150883B0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_150883B0.s")
-extern u8 D_800CC2D0;
 extern s8 D_800D2399;
 
 s32 func_1508855C(s32 arg0) {
     s32 index;
     s32 i;
 
-    index = (arg0 - (s32)&D_800CC2D0) / 0x32C;
+    index = (arg0 - (s32)&actors) / 0x32C;
     if (D_800872A0 == 0) {
         return -1;
     }
@@ -679,7 +677,7 @@ s32 func_1508868C(u8 *arg0) {
                 func_15088824((void *)((var_v1 * 0x84) + D_800872A0));
                 *(s8 *)(D_800872A0 + (var_v1 * 0x84) + 0x30) = 1;
                 *(s8 *)(D_800872A0 + (var_v1 * 0x84) + 0x31) =
-                    (s8)(((s32)arg0 - (s32)&D_800CC2D0) / 812);
+                    (s8)(((s32)arg0 - (s32)&actors) / 812);
                 return var_v1;
             }
             var_v1++;
@@ -1139,7 +1137,7 @@ f32 func_15047D60(f32);
 void func_1512D560(void *, s32, s32);
 extern f32 D_8009DA0C;
 extern f32 D_8009DA10;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150896EC(void *arg0, void *arg1, s32 arg2) {
     u8 *model;
@@ -1187,7 +1185,7 @@ void func_150896EC(void *arg0, void *arg1, s32 arg2) {
         func_1512D560(((GameB4080RailActor *)arg1)->field_318, 5, model[0x23D]);
         ((GameB4080RailEntry *)arg0)->active = 1;
     }
-    ((GameB4080RailEntry *)arg0)->phase += D_8009DA10 * D_800BE9E4;
+    ((GameB4080RailEntry *)arg0)->phase += D_8009DA10 * frameTicks;
     if (((GameB4080RailEntry *)arg0)->phase >= 1.0f) {
         if (((GameB4080RailEntry *)arg0)->nodes[2] == 0xFF) {
             ((GameB4080RailEntry *)arg0)->phase = 1.0f;
@@ -1354,9 +1352,9 @@ s32 func_15089F9C(s32 arg0) {
         bit = 1 << index;
         if (cursor[index] != 3 && (mask & bit) &&
             (*(s32 *)((u8 *)D_800D23B0 + arg0 * 4 + 0x16C0) & (bit << 16))) {
-            other = (GameB4080SearchActor *)(&D_800CC2D0 + index * 0x32C);
+            other = (GameB4080SearchActor *)(&actors + index * 0x32C);
             if (other != NULL) {
-                actor = (GameB4080SearchActor *)(&D_800CC2D0 + arg0 * 0x32C);
+                actor = (GameB4080SearchActor *)(&actors + arg0 * 0x32C);
                 dx = actor->field14 - other->field14;
                 dz = actor->field1C - other->field1C;
                 distance = sqrtf(dx * dx + dz * dz);
@@ -1526,8 +1524,8 @@ s32 func_1508B9BC(void) {
         GameB4080SearchActor *actor;
         GameB4080SearchActor *other;
 
-        actor = (GameB4080SearchActor *)((u8 *)&D_800CC2D0 + current * 0x32C);
-        other = (GameB4080SearchActor *)((u8 *)&D_800CC2D0 + winner * 0x32C);
+        actor = (GameB4080SearchActor *)((u8 *)&actors + current * 0x32C);
+        other = (GameB4080SearchActor *)((u8 *)&actors + winner * 0x32C);
         dx = actor->field14 - other->field14;
         dz = actor->field1C - other->field1C;
         distance = sqrtf(dx * dx + dz * dz);
@@ -1840,7 +1838,6 @@ void func_1508C1A4(s32 arg0, s32 arg1) {
 extern s8 D_8008FD8C;
 extern u16 D_800D18A0;
 extern GameB4080Table *D_800D23B0;
-extern u8 D_800CC2D0;
 
 s32 func_1508C9CC(void) {
     s8 current;
@@ -1857,7 +1854,7 @@ s32 func_1508C9CC(void) {
         if (current >= D_8008FD8C) {
             current = 0;
         }
-        actor = (u8 *)&D_800CC2D0 + current * 0x32C;
+        actor = (u8 *)&actors + current * 0x32C;
         if (*(s32 *)actor != 0) {
             object = *(void **)((u8 *)actor + 0x31C);
             if (object != 0 && *(u8 *)((u8 *)object + 0x84) != 0 &&
@@ -1921,13 +1918,13 @@ s32 func_1508D850(s32 arg0) {
     timer_base = (s32 *)((u8 *)D_800D23B0 + 0x29C);
     temp_a2 = arg0 * 4;
     temp_t0 = (s32 *)((u8 *)target_base + temp_a2);
-    temp_t1 = (GameB4080TargetActor *)(&D_800CC2D0 + arg0 * 0x32C);
+    temp_t1 = (GameB4080TargetActor *)(&actors + arg0 * 0x32C);
     temp_t1->state31C->target129 = (s8)*temp_t0;
     temp_a1 = *temp_t0;
     if (temp_a1 < 0) {
         return 0;
     }
-    temp_v0 = (GameB4080TargetActor *)(&D_800CC2D0 + temp_a1 * 0x32C);
+    temp_v0 = (GameB4080TargetActor *)(&actors + temp_a1 * 0x32C);
     temp_fv1 = temp_v0->x14 - temp_t1->x14;
     temp_fa0 = temp_v0->z1C - temp_t1->z1C;
     temp_fv0 = sqrtf(temp_fv1 * temp_fv1 + temp_fa0 * temp_fa0);
@@ -2035,7 +2032,7 @@ s32 func_1508DAEC(s32 arg0, s32 arg1) {
         if (!(*(s32 *)(entry + 0x11F4) & 2)) {
             *(s32 *)(entry + 0xF70) = -1;
             *(s32 *)((u8 *)D_800D23B0 + offset + 0x10F0) = -1;
-            actor = &D_800CC2D0 + (arg0 * 0x32C);
+            actor = &actors + (arg0 * 0x32C);
             value = *(s32 *)((u8 *)D_800D23B0 + 0xEAC);
             if (arg1 == 1) {
                 *(s32 *)((u8 *)D_800D23B0 + offset + 0x12F4) = 0x12C;

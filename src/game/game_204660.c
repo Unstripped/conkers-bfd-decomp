@@ -338,7 +338,7 @@ void func_151D7830(void *arg0) {
         *(void **)((u8 *)arg0 + 0x28) = result;
     }
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 void func_151D8718(void *, f32 *, f32);
 
 s32 func_151D792C(void *arg0) {
@@ -359,7 +359,7 @@ s32 func_151D792C(void *arg0) {
                 index = *(u8 *)((u8 *)arg0 + 0x25) - 1;
             }
             point = points + (index * 0x1C);
-            func_151D8718(point, (f32 *)(point + 0xC), D_800BE9A4);
+            func_151D8718(point, (f32 *)(point + 0xC), frameDelta);
         }
     }
     if (*(s8 *)((u8 *)arg0 + 0x2C) > 0) {
@@ -434,11 +434,11 @@ s32 func_151D7A38(Game204660Trail *trail) {
     }
     endpoint = owner->position;
     trail->position = endpoint;
-    state->phase += 0.25f * D_800BE9A4;
+    state->phase += 0.25f * frameDelta;
     phase = state->phase;
     if (phase > 1.0f) {
         reciprocal = 1.0f / phase;
-        time = state->time + D_800BE9A4;
+        time = state->time + frameDelta;
         position = state->previous;
         xDifference = endpoint.x - state->previous.x;
         yDifference = endpoint.y - state->previous.y;
@@ -549,7 +549,7 @@ s32 func_151D7CD0(Game204660Trail *trail) {
         } while (index != trail->start);
     }
     if (trail->count >= 2) {
-        *(f32 *)((u8 *)state + 0x18) += -41.0f * D_800BE9A4;
+        *(f32 *)((u8 *)state + 0x18) += -41.0f * frameDelta;
         *(f32 *)((u8 *)state + 0x18) = func_15144528(*(f32 *)((u8 *)state + 0x18), D_800AB2DC, -16384.0f);
         walkDistance = 0.0f;
         walkIndex = trail->end;

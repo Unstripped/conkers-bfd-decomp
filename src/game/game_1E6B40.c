@@ -144,7 +144,7 @@ typedef struct Game1E6B40Pulse {
 
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_15171D4C(f32, f32, f32, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern f32 D_800AA584, D_800AA588, D_800AA58C;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151B9964 CURRENT (860) */
@@ -162,7 +162,7 @@ void func_151B9964(Game1E6B40Pulse *arg0) {
     mode = arg0->mode;
     if (mode == 1) {
         target = arg0->phase;
-        phase = (u8)((u32)target + (u32)D_800BE9E4 * 4U + (u32)D_800BE9E4 * 2U);
+        phase = (u8)((u32)target + (u32)frameTicks * 4U + (u32)frameTicks * 2U);
         arg0->phase = phase;
         arg0->decay = (s16)(s32)((f32)arg0->decay * D_800AA584);
         decay = (f32)arg0->decay;
@@ -172,7 +172,7 @@ void func_151B9964(Game1E6B40Pulse *arg0) {
         scale = arg0->scaleX;
         target = arg0->packed >> 16;
         if (target != scale) {
-            value = (s32)((u32)scale - (u32)D_800BE9E4 * 4U);
+            value = (s32)((u32)scale - (u32)frameTicks * 4U);
             if (value < target) {
                 value = target;
             }
@@ -232,7 +232,6 @@ void func_151B9BF0(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4,
 }
 void func_151B9690(s32, s32, s16, s16, s16, s32, f32, s32, s32,
                    s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 D_800BE9E4;
 
 typedef struct Game1E6B40Controller {
     u8 pad00[0x28];
@@ -278,7 +277,7 @@ void func_151B9CB0(u8 *arg0) {
         i++;
     } while (i != 4);
     remaining = controller->lifetime;
-    remaining -= D_800BE9E4;
+    remaining -= frameTicks;
     if (remaining < 0) {
         func_1516972C(arg0);
         return;

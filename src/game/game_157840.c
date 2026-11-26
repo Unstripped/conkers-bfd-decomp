@@ -21,7 +21,7 @@ typedef struct Game157840Record {
 } Game157840Record;
 
 void func_100226F0(void *, s32);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern Game157840Record D_80089590[];
 extern s32 D_800BE9F0;
 extern u8 D_800DC0C0;
@@ -35,7 +35,7 @@ void func_1512ABF8(void) {
         column = 0;
         while (column < 4) {
             D_800DC200[row][column] = D_80089590[column];
-            if ((D_80082FA0 > 0) && (D_80082FA0 < 4)) {
+            if ((maxPlayerIndex > 0) && (maxPlayerIndex < 4)) {
                 *(s16 *)&D_800DC200[row][column].bytes[0] = *(s16 *)&D_800DC200[row][column].bytes[0] * 0.5f;
                 *(s16 *)&D_800DC200[row][column].bytes[2] = *(s16 *)&D_800DC200[row][column].bytes[2] * 0.5f;
             }
@@ -195,7 +195,7 @@ s32 func_1512B630(void *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     return 0;
 }
 extern f32 D_800A367C, D_800A3680, D_800A3684;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 typedef struct Game1512B730Slot {
     u8 state;
@@ -243,7 +243,7 @@ s32 func_1512B730(u8 *arg0, f32 *arg1, s32 arg2) {
         if ((first == 2) && (second == 2)) {
             if ((*(u8 **)(arg0 + 0x3D0))[0xAD] != 1) {
                 if ((*(u8 **)(arg0 + 0x3D4))[0x120] == 0) {
-                    *(s16 *)(arg0 + 0x5FE) -= D_800BE9E4;
+                    *(s16 *)(arg0 + 0x5FE) -= frameTicks;
                     if (*(s16 *)(arg0 + 0x5FE) < 0) {
                         *(s16 *)(arg0 + 0x5FE) = 0;
                     }
@@ -286,7 +286,7 @@ s32 func_1512B730(u8 *arg0, f32 *arg1, s32 arg2) {
     }
     timer = *(s16 *)(arg0 + 0x3F0);
     if (timer != 0) {
-        *(s16 *)(arg0 + 0x3F0) = timer - D_800BE9E4;
+        *(s16 *)(arg0 + 0x3F0) = timer - frameTicks;
         if (*(s16 *)(arg0 + 0x3F0) < 0) {
             *(s16 *)(arg0 + 0x3F0) = 0;
         }

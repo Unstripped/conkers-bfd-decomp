@@ -267,7 +267,7 @@ extern Game48FD0Pak D_800BE760[4];
 extern u8 D_800BE938;
 extern u8 D_800BE940[4];
 extern u8 D_800BE948[4];
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern u8 D_800BEAC0;
 extern u8 D_800BEAC1;
 extern u8 D_800BEAC2;
@@ -314,7 +314,7 @@ void func_1501C1B0(void) {
                     }
                     break;
                 case 1:
-                    D_800BE950[channel] += D_800BE9A4;
+                    D_800BE950[channel] += frameDelta;
                     while (D_800BE980[channel] < D_800BE950[channel]) {
                         D_800BE950[channel] -= D_800BE980[channel];
                     }

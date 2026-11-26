@@ -37,7 +37,7 @@ void func_150A00F0(void) {
 
 extern u16 D_80088510[];
 extern u16 D_8008851C[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern GameCD5A0Record D_800D3088;
 
 void func_150A019C(void) {
@@ -45,7 +45,7 @@ void func_150A019C(void) {
 
     for (i = 0; i < 10; i++) {
         if (D_800D3010[i].active && D_800D3010[i].enabled == 1) {
-            D_800D3010[i].field_8 += D_800BE9E4;
+            D_800D3010[i].field_8 += frameTicks;
             if (D_800D3010[i].field_8 >= D_80088510[D_800D3010[i].kind]) {
                 D_800D3010[i].field_8 -= D_80088510[D_800D3010[i].kind];
                 D_800D3010[i].field_4++;

@@ -13,7 +13,7 @@
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 s32 func_1505A630(f32, f32, s32);
 void func_1505E650(u8 *, s32, f32, f32, f32, f32, s32);
-extern u8 D_800CC2D0;
+extern u8 actors;
 extern f32 D_800CC2E8;
 extern f32 D_800D1550;
 
@@ -31,24 +31,24 @@ void func_150B10F0(u8 *arg0) {
     *(f32 *)((u8 *)arg0 + 0x178) = (f32) *(f32 *)((u8 *)arg0 + 0x1C);
     *(s8 *)((u8 *)arg0 + 0x125) = 0x64;
     *(f32 *)((u8 *)arg0 + 0x40) = (f32) ((f32) (s16) (*(u16 *)((u8 *)arg0 + 0x7A) + 0x4000) * 0.005493164f);
-    if (func_1505A6F8(&D_800CC2D0, arg0) < 1100.0f) {
-        temp_fv0 = func_1505A6F8(arg0, &D_800CC2D0);
+    if (func_1505A6F8(&actors, arg0) < 1100.0f) {
+        temp_fv0 = func_1505A6F8(arg0, &actors);
         temp_ft4 = temp_fv0;
-        temp_fv1 = *(f32 *)((u8 *)arg0 + 0x18) - *(f32 *)((u8 *)&D_800CC2D0 + 0x18);
+        temp_fv1 = *(f32 *)((u8 *)arg0 + 0x18) - *(f32 *)((u8 *)&actors + 0x18);
         if (temp_fv1 < 0.0f) {
             temp_fv1 = 1000.0f;
         } else {
             temp_fv1 = 1050.0f - (temp_fv1 * 0.7f);
         }
-        if ((temp_fv0 < temp_fv1) && (*(u8 *)((u8 *)&D_800CC2D0 + 0xAD) == 1)) {
+        if ((temp_fv0 < temp_fv1) && (*(u8 *)((u8 *)&actors + 0xAD) == 1)) {
             temp_fv0_2 = 1100.0f - temp_ft4;
-            temp_v1 = func_1505A630(*(f32 *)((u8 *)arg0 + 0x174) - *(f32 *)((u8 *)&D_800CC2D0 + 0x14), *(f32 *)((u8 *)&D_800CC2D0 + 0x1C) - *(f32 *)((u8 *)arg0 + 0x178), 0) & 0xFFFF;
+            temp_v1 = func_1505A630(*(f32 *)((u8 *)arg0 + 0x174) - *(f32 *)((u8 *)&actors + 0x14), *(f32 *)((u8 *)&actors + 0x1C) - *(f32 *)((u8 *)arg0 + 0x178), 0) & 0xFFFF;
             if (850.0f < temp_fv0_2) {
-                D_800CC2E8 = *(f32 *)((u8 *)&D_800CC2D0 + 0x18) - ((temp_fv0_2 - 820.0f) * 0.09f * D_800D1550);
+                D_800CC2E8 = *(f32 *)((u8 *)&actors + 0x18) - ((temp_fv0_2 - 820.0f) * 0.09f * D_800D1550);
             }
             func_1505A184(temp_v1 - 0x3000, (temp_fv0_2 * 0.045f) + 5.0f, 0.0f, &sp50, &sp4C, &sp48);
-            *(f32 *)((u8 *)&D_800CC2D0 + 0x164) = sp50;
-            *(f32 *)((u8 *)&D_800CC2D0 + 0x168) = sp4C;
+            *(f32 *)((u8 *)&actors + 0x164) = sp50;
+            *(f32 *)((u8 *)&actors + 0x168) = sp4C;
         }
     }
     func_1505E650(arg0, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
@@ -125,7 +125,7 @@ void func_150B1484(u8 *arg0) {
             }
         }
         if (arg0[0x223] == 14) {
-            f32 travelTime = func_1505A6F8(&D_800CC2D0 + arg0[0x222] * 0x32C, arg0) / *(f32 *)(arg0 + 0x3C);
+            f32 travelTime = func_1505A6F8(&actors + arg0[0x222] * 0x32C, arg0) / *(f32 *)(arg0 + 0x3C);
 
             *(f32 *)(arg0 + 0x20) = (*(f32 *)((u8 *)&D_800CC2E8 + arg0[0x222] * 0x32C) + (f32)*(s16 *)(arg0 + 0x224) - *(f32 *)(arg0 + 0x18)) / travelTime;
             *(f32 *)(arg0 + 0x24) = 0.0f;
@@ -184,7 +184,7 @@ void func_1505A770(void *);
 extern f32 D_8009F8C4;
 extern f32 D_8009F8C8;
 extern u8 D_800BE9A0;
-extern u8 D_800C3E78;
+extern u8 currentActorIndex;
 
 void func_150B17DC(u8 *arg0) {
     s32 sp3C;
@@ -209,7 +209,7 @@ void func_150B17DC(u8 *arg0) {
         *(f32 *)((u8 *)temp_s0 + 0xB8) = func_150AD78C(t) * 6.0f;
         func_1505A770(arg0);
         *(f32 *)((u8 *)temp_s0 + 0x18) = (f32) (*(f32 *)((u8 *)arg0 + 0x18) - 170.0f);
-        *(s8 *)((u8 *)temp_s0 + 0x13C) = (s8) (D_800C3E78 + 0x64);
+        *(s8 *)((u8 *)temp_s0 + 0x13C) = (s8) (currentActorIndex + 0x64);
         func_1505A184(*(u16 *)((u8 *)temp_s0 + 0x7A), *(f32 *)((u8 *)temp_s0 + 0xB8) * -7.0f, 0.0f, &sp34, &sp30, &sp2C);
         *(f32 *)((u8 *)temp_s0 + 0x14) = (f32) (*(f32 *)((u8 *)arg0 + 0x14) + sp34);
         *(f32 *)((u8 *)temp_s0 + 0x1C) = (f32) (*(f32 *)((u8 *)arg0 + 0x1C) + sp30);
@@ -220,7 +220,7 @@ void func_150B17DC(u8 *arg0) {
         *(f32 *)((u8 *)temp_s0 + 0x16C) = 0.0f;
         *(f32 *)((u8 *)temp_s0 + 0x170) = 0.0f;
     }
-    *(s16 *)((u8 *)arg0 + 0x7A) = func_1505A630(*(f32 *)((u8 *)&D_800CC2D0 + 0x14) - *(f32 *)((u8 *)arg0 + 0x14), *(f32 *)((u8 *)arg0 + 0x1C) - *(f32 *)((u8 *)&D_800CC2D0 + 0x1C), 0);
+    *(s16 *)((u8 *)arg0 + 0x7A) = func_1505A630(*(f32 *)((u8 *)&actors + 0x14) - *(f32 *)((u8 *)arg0 + 0x14), *(f32 *)((u8 *)arg0 + 0x1C) - *(f32 *)((u8 *)&actors + 0x1C), 0);
     *(f32 *)((u8 *)arg0 + 0x40) = (s16)(*(u16 *)((u8 *)arg0 + 0x7A) + 0x4000) * 0.005493164f;
 }
 void func_150562FC(u8 *);
@@ -308,8 +308,8 @@ void func_150B19E0(u8 *arg0) {
         particle.z = *(f32 *)(arg0 + 0x1C) + cosine * radius;
         func_1510F800(0);
         particle.surface = func_1510F8D8(particle.x, particle.y, particle.z, 0);
-        angle = *(u16 *)((u8 *)&D_800CC2D0 + 0x76) >> 8;
-        speed = *(f32 *)((u8 *)&D_800CC2D0 + 0x3C) * 64.0f;
+        angle = *(u16 *)((u8 *)&actors + 0x76) >> 8;
+        speed = *(f32 *)((u8 *)&actors + 0x3C) * 64.0f;
         particle.velocityX = func_150489B0(angle) * speed;
         particle.velocityZ = func_15048A40(angle) * -speed;
         particle.velocityY = -30;

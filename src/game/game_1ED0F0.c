@@ -11,7 +11,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern s8 D_8008FD8C;
 extern f32 D_800AA97C;
 extern f32 D_800AA980;
@@ -24,7 +24,7 @@ void func_151BFC40(void *arg0, f32 *arg1) {
     s32 secondShift;
 
     *(s32 *)((u8 *)arg0 + 0) = 3;
-    firstShift = (D_80082FA0 >= 2) ? 1 : 0;
+    firstShift = (maxPlayerIndex >= 2) ? 1 : 0;
     *(s32 *)((u8 *)arg0 + 4) = (s32) (4 >> firstShift);
     *arg1 = 494.0f;
     *(f32 *)((u8 *)arg0 + 0x14) = (f32) D_800AA97C;
@@ -34,7 +34,7 @@ void func_151BFC40(void *arg0, f32 *arg1) {
     *(f32 *)((u8 *)arg0 + 0x24) = 203.0f;
     *(f32 *)((u8 *)arg0 + 0x28) = 414.0f;
     *(s32 *)((u8 *)arg0 + 0x2C) = 7;
-    secondShift = ((D_80082FA0 >= 2) || (D_8008FD8C >= 8)) ? 1 : 0;
+    secondShift = ((maxPlayerIndex >= 2) || (D_8008FD8C >= 8)) ? 1 : 0;
     *(s32 *)((u8 *)arg0 + 0x30) = (s32) (3 >> secondShift);
     *(f32 *)((u8 *)arg0 + 0x34) = 15.0f;
     *(f32 *)((u8 *)arg0 + 0x38) = (f32) D_800AA984;
@@ -46,7 +46,7 @@ void func_151BFC40(void *arg0, f32 *arg1) {
     *(s16 *)((u8 *)arg0 + 0x4A) = 0x64;
     *(s16 *)((u8 *)arg0 + 0x4C) = 0xC;
     *(s16 *)((u8 *)arg0 + 0x4E) = 0x14;
-    *(s8 *)((u8 *)arg0 + 0x50) = ((D_80082FA0 >= 2) || (D_8008FD8C >= 8)) ? -1 : 0;
+    *(s8 *)((u8 *)arg0 + 0x50) = ((maxPlayerIndex >= 2) || (D_8008FD8C >= 8)) ? -1 : 0;
 }
 void func_151BFC40(void *, f32 *);
 void func_151C0418(void *, u8, s32);
@@ -392,7 +392,7 @@ void func_151C1654(void *, s32, s32, u8, s32);
 void func_151BFDA0(void *, f32 *, s32, u8, s32);
 void func_151BFE84(void *, void *, void *, s32, u8, s32);
 void func_151ABE40(void *, void *, s32, s32, s32);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern s32 (*D_800E0930)(void *, f32 *, f32 *);
 
 s32 func_151C1180(Game1ED0F0UpdateActor *arg0) {
@@ -401,10 +401,10 @@ s32 func_151C1180(Game1ED0F0UpdateActor *arg0) {
     Vec3f delta;
 
     state = &arg0->state;
-    if (state->lifetime < D_800BE9A4) {
+    if (state->lifetime < frameDelta) {
         scale = state->speed * state->lifetime;
     } else {
-        scale = state->speed * D_800BE9A4;
+        scale = state->speed * frameDelta;
     }
     delta.x = state->velocity.x * scale;
     delta.y = state->velocity.y * scale;
@@ -434,19 +434,19 @@ s32 func_151C1180(Game1ED0F0UpdateActor *arg0) {
             return 0;
         }
     }
-    arg0->position.x += arg0->velocity.x * D_800BE9A4;
-    arg0->position.y += arg0->velocity.y * D_800BE9A4;
-    arg0->position.z += arg0->velocity.z * D_800BE9A4;
+    arg0->position.x += arg0->velocity.x * frameDelta;
+    arg0->position.y += arg0->velocity.y * frameDelta;
+    arg0->position.z += arg0->velocity.z * frameDelta;
     if (state->flags & 1) {
         scale = state->timer;
         if (scale > 0.0f) {
-            state->timer = scale - D_800BE9A4;
+            state->timer = scale - frameDelta;
             if (state->timer <= 0.0f) {
                 func_151ABE40(&state->effectPosition, state->effectData, 2, arg0->screen, arg0->layer);
             }
         }
     }
-    state->lifetime -= D_800BE9A4;
+    state->lifetime -= frameDelta;
     if (state->lifetime <= 0.0f) {
         if (state->endKind == 1) {
             func_15055A2C(0, state->origin.x, state->origin.y, state->origin.z, 0);

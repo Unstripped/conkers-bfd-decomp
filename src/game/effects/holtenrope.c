@@ -47,7 +47,7 @@ typedef s32 (*HoltenRopeUpdateCallback)(HoltenRopeEffect *);
 void func_100226F0(void *, s32);
 void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800AA390;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern HoltenRopeStateCallback D_8008FAF0[];
 extern HoltenRopeUpdateCallback D_8008FAF8[];
 
@@ -73,7 +73,7 @@ void func_151B3184(HoltenRopeEffect *arg0) {
     u8 finished = 0;
 
     if (arg0->flags & 1) {
-        arg0->timer -= D_800BE9E4;
+        arg0->timer -= frameTicks;
         if (arg0->timer < 0) {
             finished = 1;
         }
@@ -362,7 +362,7 @@ block_6:
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151B3FDC */
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/holtenrope/func_151B3FDC.s")
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern s32 D_800DBFF4;
 extern Vec3f D_800A5480;
 
@@ -496,12 +496,12 @@ s32 func_151B42A4(HoltenRopeEffect *arg0) {
                         ax = arg0->gain * dx;
                         ay = arg0->gain * dy;
                         az = arg0->gain * dz;
-                        point->x += (point->velocity.x * D_800BE9A4) + (0.5f * ax * D_800BE9A4 * D_800BE9A4);
-                        point->y += (point->velocity.y * D_800BE9A4) + (0.5f * ay * D_800BE9A4 * D_800BE9A4);
-                        point->z += (point->velocity.z * D_800BE9A4) + (0.5f * az * D_800BE9A4 * D_800BE9A4);
-                        point->velocity.x += ax * D_800BE9A4;
-                        point->velocity.y += ay * D_800BE9A4;
-                        point->velocity.z += az * D_800BE9A4;
+                        point->x += (point->velocity.x * frameDelta) + (0.5f * ax * frameDelta * frameDelta);
+                        point->y += (point->velocity.y * frameDelta) + (0.5f * ay * frameDelta * frameDelta);
+                        point->z += (point->velocity.z * frameDelta) + (0.5f * az * frameDelta * frameDelta);
+                        point->velocity.x += ax * frameDelta;
+                        point->velocity.y += ay * frameDelta;
+                        point->velocity.z += az * frameDelta;
                     }
                     angle += 0.34906587f;
                     dampAngle += 0.34906587f;

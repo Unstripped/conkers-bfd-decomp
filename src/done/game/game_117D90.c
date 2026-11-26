@@ -24,7 +24,7 @@ void func_150EA904(s32 arg0, s32 arg1) {
         *tmp1 = (u8) (tmp3 | 3);
     }
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150EA944(void *arg0) {
     f32 temp_fv0;
@@ -34,7 +34,7 @@ void func_150EA944(void *arg0) {
     s32 temp_v0;
 
     if ((*(u8 *)((u8 *)arg0 + 0x73) & 3) == 3) {
-        temp_fv0 = (f32) D_800BE9E4;
+        temp_fv0 = (f32) frameTicks;
         *(f32 *)((u8 *)arg0 + 0) += *(f32 *)((u8 *)arg0 + 0x60) * temp_fv0;
         temp_fv1 = *(f32 *)((u8 *)arg0 + 0);
         if (temp_fv1 < 0.0f) {
@@ -57,12 +57,12 @@ void func_150EA944(void *arg0) {
             *(f32 *)((u8 *)arg0 + 8) = (f32) (temp_fv1_3 - 360.0f);
         }
         temp_v0 = *(u8 *)((u8 *)arg0 + 0x8A);
-        *(s16 *)((u8 *)arg0 + 0x5C) = (s16) (*(s16 *)((u8 *)arg0 + 0x5C) - (*(s32 *)((u8 *)arg0 + 0x3C) * D_800BE9E4));
-        *(s16 *)((u8 *)arg0 + 0x10) += *(s16 *)((u8 *)arg0 + 0x5A) * (u32)D_800BE9E4;
-        *(s32 *)((u8 *)arg0 + 0x7C) += *(s16 *)((u8 *)arg0 + 0x5C) * D_800BE9E4;
+        *(s16 *)((u8 *)arg0 + 0x5C) = (s16) (*(s16 *)((u8 *)arg0 + 0x5C) - (*(s32 *)((u8 *)arg0 + 0x3C) * frameTicks));
+        *(s16 *)((u8 *)arg0 + 0x10) += *(s16 *)((u8 *)arg0 + 0x5A) * (u32)frameTicks;
+        *(s32 *)((u8 *)arg0 + 0x7C) += *(s16 *)((u8 *)arg0 + 0x5C) * frameTicks;
         *(s16 *)((u8 *)arg0 + 0x12) = (s16) (*(s32 *)((u8 *)arg0 + 0x7C) >> 3);
-        *(s16 *)((u8 *)arg0 + 0x14) += *(s16 *)((u8 *)arg0 + 0x5E) * (u32)D_800BE9E4;
-        temp_v0 -= D_800BE9E4 * 4;
+        *(s16 *)((u8 *)arg0 + 0x14) += *(s16 *)((u8 *)arg0 + 0x5E) * (u32)frameTicks;
+        temp_v0 -= frameTicks * 4;
         if (temp_v0 > 0) {
             *(u8 *)((u8 *)arg0 + 0x8A) = (u8) temp_v0;
             return;

@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_effect_dispatch_engine.md
  */
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern s32 (*D_8008A200[])(u8 *, s32);
 extern s32 (*D_8008A23C[])(u8 *, s32);
 extern s32 (*D_8008A284[])(u8 *, s32);
@@ -20,7 +20,7 @@ void func_15147740(u8 *arg0) {
 
     done = 0;
     if (*(u16 *)(arg0 + 0x1E) & 1) {
-        *(s16 *)(arg0 + 0x1C) -= D_800BE9E4;
+        *(s16 *)(arg0 + 0x1C) -= frameTicks;
         if (*(s16 *)(arg0 + 0x1C) < 0) {
             done = 1;
         }
@@ -78,12 +78,12 @@ void func_15147928(void *arg0) {
     func_15169824(arg0);
 }
 void func_100043B4(void *, s32);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 
 void func_1514795C(u8 *arg0) {
     s32 i;
 
-    for (i = 0; i <= D_80082FA0; i++) {
+    for (i = 0; i <= maxPlayerIndex; i++) {
         if (((s32 *)((u8 *)arg0 + 0x3C))[i] != 0) {
             func_100043B4((void *)((s32 *)((u8 *)arg0 + 0x3C))[i], 4);
         }
@@ -191,7 +191,7 @@ void *func_15147A80(u8 *arg0, s32 arg1, s32 arg2, s32 arg3,
     }
     allocation->list = NULL;
     if (arg6 != 0) {
-        for (i = 0; i <= D_80082FA0; i++) {
+        for (i = 0; i <= maxPlayerIndex; i++) {
             allocation->slots[i] = func_1515D480(arg6);
         }
         allocation->list = func_1515D440();

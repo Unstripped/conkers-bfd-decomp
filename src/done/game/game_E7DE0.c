@@ -41,7 +41,7 @@ void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, s32, u8);
 f32 func_150ADA68();
 extern s32 D_80082FA4;
 extern f32 D_8009FE64;
-extern u8 *D_800DBFF0;
+extern u8 *cameras;
 
 void func_150BAA14(u8 *arg0, u8 arg1, s32 arg2) {
     f32 position[3];
@@ -58,7 +58,7 @@ void func_150BAA14(u8 *arg0, u8 arg1, s32 arg2) {
     if (found == 0) {
         return;
     }
-    angle = (s32)(*(f32 *)((u32)D_800DBFF0 + (u32)D_80082FA4 * 0x9A0U + 0x380) * D_8009FE64);
+    angle = (s32)(*(f32 *)((u32)cameras + (u32)D_80082FA4 * 0x9A0U + 0x380) * D_8009FE64);
     func_15165F80(-1, (s32)position[0], (s32)(position[1] + 6.0f),
                  (s32)position[2], 0x19, 0x12, 0, 0xFF, 1);
     func_1514C678(position[0], position[1], position[2], func_150ADA68() * 50.0f + 40.0f,

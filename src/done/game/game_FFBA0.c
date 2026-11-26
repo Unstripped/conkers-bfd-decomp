@@ -8,7 +8,7 @@
 
 /* Call context: func_150D278C: unique active declaration in the allowed source */
 void func_150D278C(s32, void *, u8, s32);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 typedef struct GameFFBA0Timer {
     s32 arg;
@@ -22,7 +22,7 @@ void func_150D26F0(u8 *arg0) {
     GameFFBA0Timer *state = (GameFFBA0Timer *)(arg0 + 0x28);
 
     if (arg0[0x78] & 1) {
-        if ((state->countdown -= D_800BE9E4) < 0) {
+        if ((state->countdown -= frameTicks) < 0) {
             func_150D278C(state->arg, state->data, arg0[0xC], arg0[1]);
             state->countdown = state->baseDelay + (func_150ADA20() % (u32)(state->delayRange + 1));
         }
@@ -64,7 +64,7 @@ void func_1514373C(f32, f32, f32 *, f32 *);
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern u8 D_800A4AA0;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 typedef struct GameFFBA0Emitter {
     s16 *record;
@@ -126,8 +126,8 @@ void func_150D2924(u8 *arg0) {
     s16 *record;
     GameFFBA0Spark spark;
 
-    emitter->counter += emitter->rate * D_800BE9A4;
-    emitter->age += D_800BE9A4;
+    emitter->counter += emitter->rate * frameDelta;
+    emitter->age += frameDelta;
     if (emitter->counter > 1.0f) {
         f32 point[3];
 
@@ -298,14 +298,14 @@ f32 func_15144B68(f32);                             /* extern */
 s32 func_150D317C(u8 *arg0) {
     u8 *temp_s0;
 
-    *(f32 *)(arg0 + 0x128) += *(f32 *)(arg0 + 0x130) * D_800BE9A4;
-    *(f32 *)(arg0 + 0x12C) += *(f32 *)(arg0 + 0x134) * D_800BE9A4;
+    *(f32 *)(arg0 + 0x128) += *(f32 *)(arg0 + 0x130) * frameDelta;
+    *(f32 *)(arg0 + 0x12C) += *(f32 *)(arg0 + 0x134) * frameDelta;
     temp_s0 = (void *)(arg0 + 0x110);
     *(f32 *)((u8 *)temp_s0 + 0x18) = func_15144B68(*(f32 *)((u8 *)arg0 + 0x128));
     *(f32 *)((u8 *)temp_s0 + 0x1C) = func_15144B68(*(f32 *)((u8 *)temp_s0 + 0x1C));
     *(f32 *)temp_s0 = *(f32 *)(temp_s0 + 8) + *(f32 *)(temp_s0 + 0x10) * func_15047D60(*(f32 *)(temp_s0 + 0x18));
     *(f32 *)((u8 *)temp_s0 + 4) = *(f32 *)(temp_s0 + 0xC) + *(f32 *)(temp_s0 + 0x14) * func_15047D60(*(f32 *)(temp_s0 + 0x1C));
-    *(f32 *)((u8 *)temp_s0 + 0x28) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x28) - D_800BE9A4);
+    *(f32 *)((u8 *)temp_s0 + 0x28) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x28) - frameDelta);
     *(s8 *)((u8 *)arg0 + 0x5C) = (s8) (u32) (*(f32 *)((u8 *)temp_s0 + 0x28) * *(f32 *)((u8 *)temp_s0 + 0x2C));
     if (*(f32 *)((u8 *)temp_s0 + 0x28) > 0.0f) {
         return 1;

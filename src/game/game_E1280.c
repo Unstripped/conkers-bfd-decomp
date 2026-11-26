@@ -133,8 +133,8 @@ typedef struct GameE1280TimedObject {
     GameE1280TimedState *state;
 } GameE1280TimedObject;
 
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 
 s32 func_150B40E8(GameE1280TimedObject *arg0) {
     GameE1280TimedState *state = arg0->state;
@@ -156,15 +156,15 @@ s32 func_150B40E8(GameE1280TimedObject *arg0) {
             }
             entry = (GameE1280TimedEntry *)((u8 *)entries + index * 0x24);
             entry->state1C = 0xFF;
-            entry->life1E -= D_800BE9E4;
+            entry->life1E -= frameTicks;
             if (entry->life1E < 0) {
                 expired = 1;
             }
-            entry->velocity10 += state->speedC * D_800BE9A4;
-            entry->position.x += entry->velocityC * D_800BE9A4;
-            entry->position.y += entry->velocity10 * D_800BE9A4;
-            entry->position.z += entry->velocity14 * D_800BE9A4;
-            entry->velocity18 += state->speed28 * D_800BE9A4;
+            entry->velocity10 += state->speedC * frameDelta;
+            entry->position.x += entry->velocityC * frameDelta;
+            entry->position.y += entry->velocity10 * frameDelta;
+            entry->position.z += entry->velocity14 * frameDelta;
+            entry->velocity18 += state->speed28 * frameDelta;
             if (expired != 0 && index != arg0->tail) {
                 do {
                     arg0->tail = arg0->tail + 1;

@@ -51,7 +51,7 @@ typedef struct {
 
 f32 func_150ADA68(void);
 extern f32 D_800A0000, D_800A0004;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150BDF0C(u8 *arg0) {
     BeeCavernEffectPacket *state = (BeeCavernEffectPacket *)(arg0 + 0x28);
@@ -59,7 +59,7 @@ void func_150BDF0C(u8 *arg0) {
     u8 *effect;
     BeeCavernPayload payload;
 
-    *(s16 *)(arg0 + 0x2C) -= D_800BE9E4;
+    *(s16 *)(arg0 + 0x2C) -= frameTicks;
     if (*(s16 *)(arg0 + 0x2C) < 0) {
         spawn.field0 = func_150ADA68() * 270.0f + -135.0f;
         spawn.field4 = -120.0f;
@@ -133,10 +133,10 @@ void func_150BE150(BeeCavernEffect *arg0, BeeCavernMessage *arg1, u8 arg2) {
         }
     }
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_150BE1C4(void *arg0) {
-    *(f32 *)((u8 *)arg0 + 0x14) = (f32) ((*(f32 *)((u8 *)arg0 + 0x80) * D_800BE9A4) + *(f32 *)((u8 *)arg0 + 0x14));
+    *(f32 *)((u8 *)arg0 + 0x14) = (f32) ((*(f32 *)((u8 *)arg0 + 0x80) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x14));
     if (*(f32 *)((u8 *)arg0 + 0x14) > 120.0f) {
         return 0;
     }
@@ -164,7 +164,6 @@ void func_150BE210(void *arg0) {
     }
 }
 extern f32 D_800A0068;
-extern s32 D_800BE9E4;
 
 void func_150BE2E8(void *arg0) {
     f32 temp_fa0;
@@ -185,7 +184,7 @@ void func_150BE2E8(void *arg0) {
     temp_fs0 = (f32) *(s16 *)((u8 *)arg0 + 0x3C) * 0.000061035156f;
     var_fs1 = (f32) *(s16 *)((u8 *)arg0 + 0x3E) * 0.000061035156f;
     temp_fs0 -= temp_fs0 * D_800A0068;
-    var_fs1 += temp_fs0 * (f32) D_800BE9E4;
+    var_fs1 += temp_fs0 * (f32) frameTicks;
     *(s16 *)((u8 *)arg0 + 0x10) = (s16) (s32) (((dest_x - temp_fv0) * var_fs1) + temp_fv0);
     *(s16 *)((u8 *)arg0 + 0x12) = (s16) (s32) (((dest_y - temp_fv1) * var_fs1) + temp_fv1);
     *(s16 *)((u8 *)arg0 + 0x14) = (s16) (s32) (((dest_z - temp_fa0) * var_fs1) + temp_fa0);
@@ -195,13 +194,13 @@ void func_150BE2E8(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0x3C) = (s16) (s32) (temp_fs0 * 16384.0f);
     *(s16 *)((u8 *)arg0 + 0x3E) = (s16) (s32) (var_fs1 * 16384.0f);
 }
-extern u8 D_800CC2D0;
+extern u8 actors;
 
 void *func_150BE438(void *arg0, s32 arg1) {
     u8 *temp_v1;
 
     *(s16 *)arg0 = 0x68;
-    temp_v1 = (arg1 * 0x32C) + &D_800CC2D0;
+    temp_v1 = (arg1 * 0x32C) + &actors;
     *(s16 *)((u8 *)arg0 + 2) = *(s32 *)((u8 *)temp_v1 + 0x2E8);
     *(s16 *)((u8 *)arg0 + 4) = 0xE;
     *(s16 *)((u8 *)arg0 + 6) = *(s32 *)((u8 *)temp_v1 + 0x2E4);

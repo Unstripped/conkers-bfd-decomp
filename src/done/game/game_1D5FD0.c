@@ -92,7 +92,7 @@ void func_151A8F1C(Game1D5FD0State *, f32 *, f32 *, f32 *);
 void func_151A8F6C(Game1D5FD0State *, f32 *, f32 *, f32 *);
 extern s32 (*D_8008F980[])(Game1D5FD0State *);
 extern void (*D_8008F970[])(Game1D5FD0State *, f32 *, f32, u8);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_151A8CEC(Game1D5FD0State *arg0) {
     Game1D5FD0Payload *payload = (Game1D5FD0Payload *)((u8 *)arg0 + 0x28);
@@ -113,7 +113,7 @@ void func_151A8CEC(Game1D5FD0State *arg0) {
         return;
     }
     payload->time += (payload->rate + func_150ADA68() * payload->randomRate) *
-                     D_800BE9A4 * payload->squaredRadius;
+                     frameDelta * payload->squaredRadius;
     if (payload->time > 1.0f) {
         generate = ((payload->flags & 2) && payload->owner != 0) ?
                    func_151A8F1C : func_151A8F6C;

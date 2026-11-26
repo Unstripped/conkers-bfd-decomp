@@ -366,7 +366,7 @@ void func_15194B94(s32 arg0, void *arg1, s32 arg2) {
 void func_15145A50(u8 *);
 void func_1507CD64(void *, s32);
 void func_15063B64(void *);
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 void func_15194BF0(s32 arg0, void *arg1, s8 *arg2) {
     switch (*((u8 *)arg1 + 4)) {
@@ -377,7 +377,7 @@ void func_15194BF0(s32 arg0, void *arg1, s8 *arg2) {
     case 0x7C:
         if (*((u8 *)arg1 + 0x65) != 0) {
             s32 index = *((u8 *)arg1 + 0x65) - 1;
-            u8 *actor = D_800CC2D0 + index * 0x32C;
+            u8 *actor = actors + index * 0x32C;
             actor[0x232] = 0xA;
             *(s32 *)(actor + 0x218) = 0;
             *((u8 *)arg1 + 0x65) = 0;
@@ -556,7 +556,7 @@ void func_15194FF4(s32 arg0, s32 arg1, u8 arg2) {
             info.mode = 5;
             if (((Game1C1150Event *)arg0)->type == 0xFF &&
                 *(u8 *)(arg0 + 0x124) != 0) {
-                info.owner = D_800CC2D0 + *(u8 *)(arg0 + 0x124) * 0x32C - 0x32C;
+                info.owner = actors + *(u8 *)(arg0 + 0x124) * 0x32C - 0x32C;
             } else {
                 info.owner = (void *)arg0;
             }

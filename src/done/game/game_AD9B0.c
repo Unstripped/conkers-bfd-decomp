@@ -67,7 +67,7 @@ typedef struct GameAD9B0Actor {
     u8 pad320[0xC];
 } GameAD9B0Actor;
 
-extern GameAD9B0Actor D_800CC2D0[];
+extern GameAD9B0Actor actors[];
 
 void func_150806A8(s32 arg0) {
     GameAD9B0Actor *actor;
@@ -75,7 +75,7 @@ void func_150806A8(s32 arg0) {
     u8 value_74;
     u8 value_75;
 
-    actor = &D_800CC2D0[arg0];
+    actor = &actors[arg0];
     nested = actor->nested;
     value_74 = nested->field_74;
     if ((value_74 != 0) && !(value_74 & 0x80)) {

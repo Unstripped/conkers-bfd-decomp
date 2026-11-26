@@ -104,7 +104,7 @@ void func_151D5D60(void *, s16, s32, void **, u8 *);
 
 extern f32 D_800A7B60;
 extern f32 D_800A7B64;
-extern f32 D_800BE9A8;
+extern f32 frameDeltaInverse;
 extern f32 D_800DD1D8[];
 extern f32 D_800DD1E8[];
 
@@ -149,7 +149,7 @@ void *func_1518E73C(void *arg0, s16 arg1) {
         temp_ft5 = *(f32 *)((u8 *)D_800DD1D8 + temp_t0);
         temp_fs0 = *(f32 *)((u8 *)D_800DD1E8 + temp_t0);
         var_v1 = -1;
-        var_fa0 = ((((*(f32 *)((u8 *)arg0 + 0x40)) - (*(f32 *)((u8 *)arg0 + 0x34))) * temp_fs0) - (temp_ft5 * ((*(f32 *)((u8 *)arg0 + 0x48)) - (*(f32 *)((u8 *)arg0 + 0x3C))))) * D_800BE9A8;
+        var_fa0 = ((((*(f32 *)((u8 *)arg0 + 0x40)) - (*(f32 *)((u8 *)arg0 + 0x34))) * temp_fs0) - (temp_ft5 * ((*(f32 *)((u8 *)arg0 + 0x48)) - (*(f32 *)((u8 *)arg0 + 0x3C))))) * frameDeltaInverse;
         if (var_fa0 < 0.0f) {
             var_fa0 = -var_fa0;
             var_v1 = 0;

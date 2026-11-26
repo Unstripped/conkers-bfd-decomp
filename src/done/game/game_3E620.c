@@ -10,11 +10,11 @@ void func_150F4D5C(s32, s8, u8, u8, s32);
 extern u8 D_1000EB00;
 extern u8 D_1000EF40;
 extern s8 D_80088B40;
-extern s32 D_800DBFF0;
+extern s32 cameras;
 
 void func_15011170(void) {
     D_80088B40 = 0;
-    func_150F4D5C(D_800DBFF0, 0, 0, 0xFF, 1);
+    func_150F4D5C(cameras, 0, 0, 0xFF, 1);
     func_1000FA64(0x6C, -0xDFC, -0x222, -0x17F1, 0x4650, 0x457, 0x44C, (void *)(s32)&D_1000EB00, 0, 0, 8, 0);
     func_1000FA64(0x6C, -0xB71, -0x461, -0x86E, 0x4650, 0x636, 0x62C, (void *)(s32)&D_1000EB00, 0, 0, 8, 0);
     func_1000FA64(0x6C, 0x1F1, -0x42F, -0x839, 0x4650, 0x7F8, 0x7EE, (void *)(s32)&D_1000EB00, 0, 0, 8, 0);

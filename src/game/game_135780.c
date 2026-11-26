@@ -42,7 +42,7 @@ void func_1514373C(f32, f32, f32 *, f32 *);
 f32 func_150ADA68(void);
 extern f32 D_800A2450, D_800A2454, D_800A245C;
 extern const f32 D_800A2458;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151082D0 CURRENT (4162) */
 void func_151082D0(u8 *arg0) {
@@ -54,7 +54,7 @@ void func_151082D0(u8 *arg0) {
     Game135780EmitterState *state;
 
     state = (Game135780EmitterState *)(arg0 + 0x28);
-    state->accumulator = (f32) (state->accumulator + ((D_800A2450 + (func_150ADA68() * D_800A2454)) * D_800BE9A4));
+    state->accumulator = (f32) (state->accumulator + ((D_800A2450 + (func_150ADA68() * D_800A2454)) * frameDelta));
     if (state->accumulator > 1.0f) {
         if (state->flags & 1) {
             packet.byte1D = 0x74;
@@ -125,7 +125,6 @@ void func_151082D0(u8 *arg0) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_151082D0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_135780/func_151082D0.s")
 f32 func_150ADA68();                                /* extern */
-extern f32 D_800BE9A4;
 
 s32 func_15108658(u8 *arg0, s32 arg1) {
     f32 *timer;
@@ -149,13 +148,13 @@ s32 func_15108658(u8 *arg0, s32 arg1) {
         } else {
             *(s8 *)(arg0 + 0x74) = 3;
         }
-        timer[4] -= D_800BE9A4;
+        timer[4] -= frameDelta;
         if (timer[4] < 0.0f) {
             timer[4] = 0.0f;
             *(s8 *)(arg0 + 0x74) = -1;
         }
     } else {
-        timer[0] -= D_800BE9A4;
+        timer[0] -= frameDelta;
         if (timer[0] < 0.0f) {
             return 0;
         }

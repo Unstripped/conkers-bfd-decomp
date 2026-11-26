@@ -6,14 +6,14 @@
  */
 
 extern s8 D_8008FD8C;
-extern s32 D_800CC2D0;
+extern s32 actors;
 
 void func_15016370(void) {
     s32 i;
 
     for (i = 0; i < D_8008FD8C; i++) {
-        *(s16 *)(*(u8 **)((u8 *)&D_800CC2D0 + i * 0x32C + 0x31C) + 0x114) = 0xB4;
-        *(s16 *)(*(u8 **)((u8 *)&D_800CC2D0 + i * 0x32C + 0x31C) + 0x116) = 0x3C;
-        *(s16 *)(*(u8 **)((u8 *)&D_800CC2D0 + i * 0x32C + 0x31C) + 0x118) = 0x3C;
+        *(s16 *)(*(u8 **)((u8 *)&actors + i * 0x32C + 0x31C) + 0x114) = 0xB4;
+        *(s16 *)(*(u8 **)((u8 *)&actors + i * 0x32C + 0x31C) + 0x116) = 0x3C;
+        *(s16 *)(*(u8 **)((u8 *)&actors + i * 0x32C + 0x31C) + 0x118) = 0x3C;
     }
 }

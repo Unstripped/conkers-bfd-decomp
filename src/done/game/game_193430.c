@@ -128,21 +128,21 @@ typedef struct {
     s16 field_9E;
 } Game193430State;
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15166204(Game193430State *arg0) {
     s32 temp_v0;
 
-    arg0->field_9E = arg0->field_9E + (arg0->field_96 * D_800BE9E4);
+    arg0->field_9E = arg0->field_9E + (arg0->field_96 * frameTicks);
     temp_v0 = arg0->field_92;
-    temp_v0 -= D_800BE9E4;
+    temp_v0 -= frameTicks;
     if (temp_v0 <= 0) {
         func_1516972C(arg0);
         return;
     }
     arg0->field_92 = temp_v0;
 }
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 Gfx *func_15166268(Gfx *gdl, u8 *effect, s32 arg2) {
     s32 i;
     s32 x;
@@ -176,29 +176,29 @@ Gfx *func_15166268(Gfx *gdl, u8 *effect, s32 arg2) {
         }
         mode = effect[0x95];
         if (mode == 0) {
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[0].position[0] = x - size;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[0].position[2] = z - size;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[1].position[0] = x + size;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[1].position[2] = z - size;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[2].position[0] = x + size;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[2].position[2] = z + size;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[3].position[0] = x - size;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[3].position[2] = z + size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[0].position[0] = x - size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[0].position[2] = z - size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[1].position[0] = x + size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[1].position[2] = z - size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[2].position[0] = x + size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[2].position[2] = z + size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[3].position[0] = x - size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[3].position[2] = z + size;
         } else if (mode == 1) {
             dx = (s8)effect[0x90] * size / 127;
             dz = (s8)effect[0x91] * size / 127;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[0].position[0] = x - dx;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[0].position[1] = y + size;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[0].position[2] = z - dz;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[1].position[0] = x + dx;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[1].position[1] = y + size;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[1].position[2] = z + dz;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[2].position[0] = x + dx;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[2].position[1] = y - size;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[2].position[2] = z + dz;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[3].position[0] = x - dx;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[3].position[1] = y - size;
-            ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[3].position[2] = z - dz;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[0].position[0] = x - dx;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[0].position[1] = y + size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[0].position[2] = z - dz;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[1].position[0] = x + dx;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[1].position[1] = y + size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[1].position[2] = z + dz;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[2].position[0] = x + dx;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[2].position[1] = y - size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[2].position[2] = z + dz;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[3].position[0] = x - dx;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[3].position[1] = y - size;
+            ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[3].position[2] = z - dz;
         } else {
             f32 points[4][3];
             f32 sinA;
@@ -233,14 +233,14 @@ Gfx *func_15166268(Gfx *gdl, u8 *effect, s32 arg2) {
                 px = points[i][0];
                 points[i][0] = cosB * px - sinB * pz;
                 points[i][2] = cosB * pz + sinB * px;
-                ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[i].position[0] = points[i][0] + x;
-                ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[i].position[1] = points[i][1] + y;
-                ((Game193430Quad *)(effect + 0x10))[D_800BE9C0].vertices[i].position[2] = points[i][2] + z;
+                ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[i].position[0] = points[i][0] + x;
+                ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[i].position[1] = points[i][1] + y;
+                ((Game193430Quad *)(effect + 0x10))[drawBufferIndex].vertices[i].position[2] = points[i][2] + z;
             }
         }
         gDPPipeSync(gdl++);
         gDPSetPrimColor(gdl++, 0, 0, 0xFF, 0xFF, 0xFF, alpha);
-        gSPVertex(gdl++, &((Game193430Quad *)(effect + 0x10))[D_800BE9C0], 4, 0);
+        gSPVertex(gdl++, &((Game193430Quad *)(effect + 0x10))[drawBufferIndex], 4, 0);
         gSP1Triangle(gdl++, 0, 1, 2, 0);
         gSP1Triangle(gdl++, 0, 2, 3, 0);
     }

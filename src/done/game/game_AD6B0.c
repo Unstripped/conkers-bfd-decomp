@@ -14,7 +14,7 @@ void func_15080200(void) {
 }
 void func_15080430(u8 *, s32, s32);
 s32 func_100126E8(u8 *, s32);
-extern u8 D_800CC2D0;
+extern u8 actors;
 extern u8 D_800D18D0;
 
 void func_15080228(void) {
@@ -32,7 +32,7 @@ void func_15080228(void) {
                 if (var_a2 == 0) {
                     var_a2 = 0x14;
                 }
-                func_15080430(&D_800CC2D0 + (D_800D18D0 * 0x32C),
+                func_15080430(&actors + (D_800D18D0 * 0x32C),
                               buffer[3] - 1, var_a2);
             }
         } while (func_100126E8(buffer, 0x100) != 0);
@@ -41,7 +41,7 @@ void func_15080228(void) {
 s32 func_151EF610(void);
 extern s32 D_800427F0;
 extern s32 D_8009BD10;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15080348(u8 *arg0) {
     s32 var_v1;
@@ -59,7 +59,7 @@ void func_15080348(u8 *arg0) {
             if (D_800427F0 >= 0x3E9) {
                 countdown = arg0[0x135];
                 var_v1 += 1;
-                countdown -= D_800BE9E4;
+                countdown -= frameTicks;
                 if (countdown < 0) {
                 if (var_v1 >= 5) {
                     var_v1 = 0;

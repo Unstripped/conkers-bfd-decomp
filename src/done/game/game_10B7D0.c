@@ -61,7 +61,7 @@ typedef struct GameDE458State {
 
 s32 func_1510D0EC(s32, s32 *, s32, s32);
 void func_1510D874(s32, s32, s32, s32, s32);
-extern s32 D_800BE9E4, D_80090204[];
+extern s32 frameTicks, D_80090204[];
 
 void func_150DE458(void *arg0) {
     GameDE458State *state = arg0;
@@ -74,7 +74,7 @@ void func_150DE458(void *arg0) {
     s32 (*cursor)[2];
 
     if ((state->state & 3) == 3) {
-        step = D_800BE9E4;
+        step = frameTicks;
         state->rotation[0] += state->spin[0] * step;
         angle = state->rotation[0];
         if (angle < 0.0f) {
@@ -97,11 +97,11 @@ void func_150DE458(void *arg0) {
             state->rotation[2] = angle - 360.0f;
         }
         timer = state->timer;
-        state->velocity[1] -= state->gravity * D_800BE9E4;
-        state->position[0] += state->velocity[0] * D_800BE9E4;
-        state->position[1] += state->velocity[1] * D_800BE9E4;
-        state->position[2] += state->velocity[2] * D_800BE9E4;
-        timer -= D_800BE9E4;
+        state->velocity[1] -= state->gravity * frameTicks;
+        state->position[0] += state->velocity[0] * frameTicks;
+        state->position[1] += state->velocity[1] * frameTicks;
+        state->position[2] += state->velocity[2] * frameTicks;
+        timer -= frameTicks;
         if (timer > 0) {
             state->timer = timer;
         } else {
@@ -120,13 +120,13 @@ extern f32 D_800A0D48;
 extern f32 D_800A0D4C;
 extern f32 D_800A0D50;
 extern f32 D_800A0D54;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150DE6D8(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0x12) = (s16) (s32) ((func_15048A40((s32) *(s32 *)((u8 *)arg0 + 0x7C) >> 3) * D_800A0D48) + D_800A0D4C);
     *(f32 *)((u8 *)arg0 + 0) = (f32) (func_15048A40((s32) *(s32 *)((u8 *)arg0 + 0x80) >> 3) * D_800A0D50);
     *(f32 *)((u8 *)arg0 + 8) = (f32) (func_15048A40((s32) *(s32 *)((u8 *)arg0 + 0x84) >> 3) * D_800A0D54);
-    *(s32 *)((u8 *)arg0 + 0x7C) = (s32) (*(s32 *)((u8 *)arg0 + 0x7C) + (D_800BE9E4 * 0xC));
-    *(s32 *)((u8 *)arg0 + 0x80) = (s32) (*(s32 *)((u8 *)arg0 + 0x80) + (D_800BE9E4 * 0x10));
-    *(s32 *)((u8 *)arg0 + 0x84) = (s32) (*(s32 *)((u8 *)arg0 + 0x84) + (D_800BE9E4 * 0x18));
+    *(s32 *)((u8 *)arg0 + 0x7C) = (s32) (*(s32 *)((u8 *)arg0 + 0x7C) + (frameTicks * 0xC));
+    *(s32 *)((u8 *)arg0 + 0x80) = (s32) (*(s32 *)((u8 *)arg0 + 0x80) + (frameTicks * 0x10));
+    *(s32 *)((u8 *)arg0 + 0x84) = (s32) (*(s32 *)((u8 *)arg0 + 0x84) + (frameTicks * 0x18));
 }

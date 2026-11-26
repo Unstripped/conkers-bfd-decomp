@@ -44,7 +44,7 @@ void func_15116058(void *);
 void func_15116110(void *);
 extern s32 *D_80089250[];
 extern f32 D_800959D0, D_800959D4;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern s16 D_800D37E0;
 extern u8 D_800DBF08[], D_800DBF48[];
 extern s32 D_800DBEF0;
@@ -80,8 +80,8 @@ void func_150045C4(s32 arg0) {
             if (!(object[0x70] & 1)) {
                 func_1511490C(matrix, object);
                 vertexOffset = index << 6;
-                func_150A7790(matrix, *D_80089250[D_800BE9C0] + vertexOffset);
-                vertexIndex = D_800BE9C0;
+                func_150A7790(matrix, *D_80089250[drawBufferIndex] + vertexOffset);
+                vertexIndex = drawBufferIndex;
                 count = vertexIndex == 0;
                 func_10023A10((void *)(*D_80089250[vertexIndex] + vertexOffset),
                              (void *)(*D_80089250[count] + vertexOffset), 0x40);

@@ -66,7 +66,7 @@ f32 func_150ADA68();                                /* extern */
 extern f32 D_800A5794;
 extern f32 D_800A5798;
 extern f32 D_800A579C;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 typedef struct Game177480Interpolation {
     f32 high0, low0, target0;
@@ -89,7 +89,7 @@ typedef struct Game177480InterpolationOwner {
 s32 func_1514A19C(Game177480InterpolationOwner *arg0) {
     Game177480Interpolation *state = &arg0->state;
 
-    state->timer1 -= D_800BE9E4;
+    state->timer1 -= frameTicks;
     if (state->timer1 < 0) {
         state->timer1 = func_150ADA20() % 6U;
         if (func_150ADA20() & 3) {
@@ -99,13 +99,13 @@ s32 func_1514A19C(Game177480InterpolationOwner *arg0) {
         }
     }
     arg0->height += (state->target1 - arg0->height) * D_800A5794;
-    state->timer0 -= D_800BE9E4;
+    state->timer0 -= frameTicks;
     if (state->timer0 < 0) {
         state->timer0 = func_150ADA20() % 17U;
         state->target0 = func_150ADA68() * (state->high0 - state->low0) + state->low0;
     }
     arg0->scale += (state->target0 - arg0->scale) * D_800A5798;
-    state->timer2 -= D_800BE9E4;
+    state->timer2 -= frameTicks;
     if (state->timer2 < 0) {
         state->timer2 = func_150ADA20() % 15U;
         state->target2 = func_150ADA68() * (state->high2 - state->low2) + state->low2;
@@ -161,7 +161,7 @@ s32 func_1514A498(void *arg0) {
     }
     return 1;
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 typedef struct {
     f32 x, y, z;
@@ -183,11 +183,11 @@ s32 func_1514A4EC(void *arg0) {
 
     body->prevPos = body->pos;
     body->vel[0] *= damping;
-    body->vel[1] += body->accel * D_800BE9A4;
+    body->vel[1] += body->accel * frameDelta;
     body->vel[2] *= damping;
-    body->pos.x += body->vel[0] * D_800BE9A4;
-    body->pos.y += body->vel[1] * D_800BE9A4;
-    body->pos.z += body->vel[2] * D_800BE9A4;
+    body->pos.x += body->vel[0] * frameDelta;
+    body->pos.y += body->vel[1] * frameDelta;
+    body->pos.z += body->vel[2] * frameDelta;
     return 1;
 }
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1514A594 CURRENT (30) */
@@ -202,9 +202,9 @@ s32 func_1514A594(void *arg0) {
 
     temp_fv0 = *(f32 *)((u8 *)arg0 + 0x140);
     *(f32 *)((u8 *)arg0 + 0x130) = (f32) (*(f32 *)((u8 *)arg0 + 0x130) * temp_fv0);
-    *(f32 *)((u8 *)arg0 + 0x134) = (f32) ((*(f32 *)((u8 *)arg0 + 0x13C) * D_800BE9A4) + *(f32 *)((u8 *)arg0 + 0x134));
+    *(f32 *)((u8 *)arg0 + 0x134) = (f32) ((*(f32 *)((u8 *)arg0 + 0x13C) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x134));
     *(f32 *)((u8 *)arg0 + 0x138) = (f32) (*(f32 *)((u8 *)arg0 + 0x138) * temp_fv0);
-    temp_fv1 = D_800BE9A4;
+    temp_fv1 = frameDelta;
     temp_fa0 = *(f32 *)((u8 *)arg0 + 0x130) * temp_fv1;
     temp_fa1 = *(f32 *)((u8 *)arg0 + 0x134) * temp_fv1;
     temp_ft4 = *(f32 *)((u8 *)arg0 + 0x138) * temp_fv1;

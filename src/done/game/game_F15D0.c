@@ -141,9 +141,9 @@ extern Vec3f D_800A0350[];
 extern u8 D_800A0374[];
 extern Vec3f D_800A0378[];
 extern u8 D_800A03A8[];
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern s32 D_800BE9F0;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 void func_150C44A4(u8 *arg0) {
     GameF15D0State *state;
@@ -223,17 +223,17 @@ void func_150C44A4(u8 *arg0) {
         *(Vec3f *)((u8 *)state->child + 0x40) = pos;
     }
     enabled = 1;
-    if (D_800BE9F0 == 2 && func_150A29C8((owner - D_800CC2D0) / 812, 0x4065) == 0) {
+    if (D_800BE9F0 == 2 && func_150A29C8((owner - actors) / 812, 0x4065) == 0) {
         enabled = 0;
     }
     if (enabled) {
-        state->field08 += (0.12900001f + func_150ADA68() * 0.117000006f) * D_800BE9A4;
+        state->field08 += (0.12900001f + func_150ADA68() * 0.117000006f) * frameDelta;
         while (state->field08 > 1.0f) {
             func_151C36D8(&pos, arg0[0xC], arg0[1]);
             state->field08 -= 1.0f;
         }
     }
-    state->field10 += (0.13000001f + func_150ADA68() * 0.2f) * D_800BE9A4;
+    state->field10 += (0.13000001f + func_150ADA68() * 0.2f) * frameDelta;
     if (state->field10 > 1.0f) {
         if (func_1515C0F8((struct Game1890A0State *)owner, (u8 **)&wind) == 0) {
             wind = &D_800A5480;

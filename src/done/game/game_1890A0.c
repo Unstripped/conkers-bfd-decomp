@@ -126,8 +126,8 @@ void func_1515BF7C(void *arg0) {
     func_1514EDF0(arg0, *(void **)((u8 *)arg0 + 0x18));
     func_15169824(arg0);
 }
-extern f32 D_800BE9A8;
-extern s32 D_800BE9E4;
+extern f32 frameDeltaInverse;
+extern s32 frameTicks;
 
 void func_1515BFA8(u8 *arg0) {
     s32 var_a1;
@@ -136,7 +136,7 @@ void func_1515BFA8(u8 *arg0) {
 
     var_a1 = 0;
     if (arg0[0x1D] & 1) {
-        *(s16 *)(arg0 + 0x1E) -= D_800BE9E4;
+        *(s16 *)(arg0 + 0x1E) -= frameTicks;
         if (*(s16 *)(arg0 + 0x1E) < 0) {
             var_a1 = 1;
         }
@@ -148,7 +148,7 @@ void func_1515BFA8(u8 *arg0) {
     if (var_a1 == 0) {
         *(Vec3i *)(arg0 + 0x2C) = *(Vec3i *)(arg0 + 0x20);
         temp_v0 = *(u8 **)(arg0 + 0x18);
-        temp_v1 = &D_800BE9A8;
+        temp_v1 = &frameDeltaInverse;
         *(f32 *)(arg0 + 0x20) = *(f32 *)(temp_v0 + 0x14);
         *(f32 *)(arg0 + 0x24) = *(f32 *)(temp_v0 + 0x18);
         *(f32 *)(arg0 + 0x28) = *(f32 *)(temp_v0 + 0x1C);

@@ -57,7 +57,7 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern u8 D_800D2456;
 extern GameBC510Node *D_800D245C;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u8 D_800D2590[];
 extern f32 D_800D2890[];
 
@@ -75,7 +75,7 @@ void func_1508F7BC(void) {
     node->next = D_800D245C;
     D_800D245C = node;
     func_151EFEB8(matrix, (s32)&D_800D2590[(D_800D2456 << 7) +
-                                          ((D_800BE9C0 ^ 1) << 6)]);
+                                          ((drawBufferIndex ^ 1) << 6)]);
     func_1503E5F8((u8 *)matrix, (s32)&node->field84[0],
                   (s32)&node->field84[1], (s32)&node->field84[2],
                   (s32)&node->field9C[0], (s32)&node->field9C[1],
@@ -109,8 +109,8 @@ typedef struct GameBC510Entry {
     u8 phase;
 } GameBC510Entry;
 
-extern u8 D_800CC2D0[];
-extern s32 D_800BE9E4;
+extern u8 actors[];
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1508F9F4 CURRENT (4979) */
 void func_1508F9F4(void) {
@@ -124,12 +124,12 @@ void func_1508F9F4(void) {
     f32 wave;
 
     if (D_800D24C0 != 0) {
-        timer = D_800D24C0 - D_800BE9E4;
+        timer = D_800D24C0 - frameTicks;
         if (timer < 0) timer = 0;
         D_800D24C0 = timer;
     }
-    if (D_800CC2D0[0xAD] != 0) {
-        value = *(u16 *)(D_800CC2D0 + 0xB2);
+    if (actors[0xAD] != 0) {
+        value = *(u16 *)(actors + 0xB2);
     } else {
         value = 0;
     }
@@ -146,7 +146,7 @@ void func_1508F9F4(void) {
     entry = (GameBC510Entry *)D_800D2460;
     do {
         if (entry->state == 2) {
-            timer = entry->timer - D_800BE9E4;
+            timer = entry->timer - frameTicks;
             if (timer <= 0) {
                 timer = 6;
                 entry->state = 3;
@@ -171,7 +171,7 @@ void func_1508F9F4(void) {
             }
             break;
         case 1:
-            timer = entry->size + D_800BE9E4 * 200;
+            timer = entry->size + frameTicks * 200;
             if (timer >= 0x666) {
                 entry->state = 2;
                 timer = 0x666;
@@ -179,7 +179,7 @@ void func_1508F9F4(void) {
             entry->size = timer;
             break;
         case 2:
-            step = D_800BE9E4;
+            step = frameTicks;
             value = entry->acceleration;
             i = 0;
             if (value < 0x20) {
@@ -201,7 +201,7 @@ void func_1508F9F4(void) {
             entry->angle = value;
             entry->radius += step * 30;
             wave = func_15048A40(value) * (f32)entry->radius;
-            entry->phase += D_800BE9E4 * 10;
+            entry->phase += frameTicks * 10;
             entry->x = ((s32)wave >> 8) + entry->originX;
             break;
         case 3:
@@ -247,7 +247,7 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
     { GameBC510Command *packet1 = arg0++; packet1->w0 = 0xDA380007; packet1->w1 = (u32)D_800D23D0; }
     if (D_800BE616 != 0) {
         arg0 = func_150918EC(arg0);
-        overflow = D_800BEBA4 < arg0 - *(D_800BE9C8 + D_800BE9C0) ? 1 : 0;
+        overflow = D_800BEBA4 < arg0 - *(D_800BE9C8 + drawBufferIndex) ? 1 : 0;
         if (overflow != 0) return original;
         return arg0;
     }
@@ -272,7 +272,7 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
     arg0 = func_15094F40(arg0);
     arg0 = func_15090630(arg0);
     arg0 = func_15096934(arg0);
-    overflow = D_800BEBA4 < arg0 - *(D_800BE9C8 + D_800BE9C0) ? 1 : 0;
+    overflow = D_800BEBA4 < arg0 - *(D_800BE9C8 + drawBufferIndex) ? 1 : 0;
     if (overflow != 0) return original;
     return arg0;
 }
@@ -296,7 +296,6 @@ extern s32 D_800903D4;
 extern s32 D_80091840;
 extern f32 D_8009DD20;
 extern f32 D_8009DD24;
-extern s32 D_800BE9E4;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15090630 CURRENT (2940) */
 GameBC510Command *func_15090630(GameBC510Command *dl) {
@@ -377,7 +376,7 @@ GameBC510Command *func_15090630(GameBC510Command *dl) {
                                                        0, &sprite, 0, 0, 0, 2, 3);
             }
             dl = (GameBC510Command *)func_15095A48((s32)dl, &sprite, (f32)x, (f32)y);
-            remaining = entry->timer - D_800BE9E4;
+            remaining = entry->timer - frameTicks;
             if (remaining < 0) {
                 remaining = 0;
             }
@@ -427,16 +426,16 @@ GameBC510Command *func_150911F4(GameBC510Command *dl) {
     } else {
         { GameBC510Command *packet = dl++; packet->w0 = 0xDB060020; packet->w1 = (u32)D_800835C0; }
     }
-    func_15043D90((s32)(state->matrices + (D_800BE9C0 << 6)),
+    func_15043D90((s32)(state->matrices + (drawBufferIndex << 6)),
                   -1.0f - state->x, -11.0f + state->y, 0.0f,
                   D_8009DD40, D_8009DD40, D_8009DD40,
                   D_8009DD44, 152.0f, D_8009DD48);
-    { GameBC510Command *packet = dl++; packet->w0 = 0xDA380003; packet->w1 = (u32)(state->matrices + (D_800BE9C0 << 6)); }
+    { GameBC510Command *packet = dl++; packet->w0 = 0xDA380003; packet->w1 = (u32)(state->matrices + (drawBufferIndex << 6)); }
     { GameBC510Command *packet = dl++; packet->w0 = 0xF8000000; packet->w1 = 0xFF; }
     { GameBC510Command *packet = dl++; packet->w0 = 0xFA00F200; packet->w1 = 0; }
     { GameBC510Command *packet = dl++; packet->w0 = 0xFB000000; packet->w1 = state->alpha; }
-    { GameBC510Command *packet = dl++; packet->w0 = 0xDB06000C; packet->w1 = (u32)(state->matrices + (D_800BE9C0 << 6)); }
-    { GameBC510Command *packet = dl++; packet->w0 = 0xDB060004; packet->w1 = state->buffers[D_800BE9C0]; }
+    { GameBC510Command *packet = dl++; packet->w0 = 0xDB06000C; packet->w1 = (u32)(state->matrices + (drawBufferIndex << 6)); }
+    { GameBC510Command *packet = dl++; packet->w0 = 0xDB060004; packet->w1 = state->buffers[drawBufferIndex]; }
     resource0 = state->resources[0];
     if (resource0 != 0) {
         address = func_1510D0EC(resource0, &loaded, 3, 0);
@@ -585,8 +584,8 @@ GameBC510Command *func_150938BC(GameBC510Command *dl) {
         }
         digit--;
     } while (digit != 0);
-    func_150A7D00((volatile s64 *)((D_800BE9C0 << 6) + (u8 *)D_800D244C), x, y, z); // FAKE: index-first sum keeps the target's addu operand order (&buf[i] is base-first)
-    { GameBC510Command *packet = dl++; packet->w0 = 0xDA380003; packet->w1 = (u32)((D_800BE9C0 << 6) + (u8 *)D_800D244C); }
+    func_150A7D00((volatile s64 *)((drawBufferIndex << 6) + (u8 *)D_800D244C), x, y, z); // FAKE: index-first sum keeps the target's addu operand order (&buf[i] is base-first)
+    { GameBC510Command *packet = dl++; packet->w0 = 0xDA380003; packet->w1 = (u32)((drawBufferIndex << 6) + (u8 *)D_800D244C); }
     { GameBC510Command *packet = dl++; packet->w0 = 0xDE000000; packet->w1 = D_800D2448; }
     return dl;
 }

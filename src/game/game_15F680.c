@@ -64,7 +64,7 @@ extern Game15F680Update D_800898B0[];
 extern Game15F680Update D_80089914[];
 extern Game15F680Update D_80089988[];
 extern Game15F680Cleanup D_8008997C[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 s32 func_1514672C(f32 *);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151321D0 CURRENT (260) */
@@ -89,7 +89,7 @@ void func_151321D0(Game15F680TransformState *arg0) {
         }
     }
     if ((arg0->flags60 & 0x80) && dead == 0) {
-        arg0->lifetime64 = (u32)arg0->lifetime64 - (u32)D_800BE9E4;
+        arg0->lifetime64 = (u32)arg0->lifetime64 - (u32)frameTicks;
         if (arg0->lifetime64 < 0) {
             dead = 1;
         }
@@ -208,12 +208,12 @@ void func_1513259C(void *arg0) {
     func_15169824(arg0);
 }
 void func_100043B4(void *, s32);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 
 void func_151325C8(void *arg0) {
     s32 i;
 
-    for (i = 0; i <= D_80082FA0; i++) {
+    for (i = 0; i <= maxPlayerIndex; i++) {
         if (((s32 *)((u8 *)arg0 + 0x154))[i] != 0) {
             func_100043B4((void *)((s32 *)((u8 *)arg0 + 0x154))[i], 4);
         }
@@ -369,7 +369,7 @@ void *func_1513264C(Game15F680Source *src, s32 arg1, s32 arg2, Game15F680Params 
     }
     obj->unk164 = NULL;
     if (arg1 != 0) {
-        for (i = 0; i <= D_80082FA0; i++) {
+        for (i = 0; i <= maxPlayerIndex; i++) {
             obj->resources[i] = func_1515D480(arg1);
         }
         obj->unk164 = func_1515D440();
@@ -384,7 +384,7 @@ void *func_15132A4C(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5)
 }
 typedef s32 (*Game15F680Callback)(void *, void *);
 extern Game15F680Callback D_8008998C[];
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 void func_15132A88(Game15F680TransformState *arg0) {
     s32 temp_a0;
@@ -398,7 +398,7 @@ void func_15132A88(Game15F680TransformState *arg0) {
             arg0->flags60 = temp_v0 | 0x200000;
             return;
         }
-        temp_v0_2 = D_8008998C[arg0->field78]((u8 *)arg0 + (D_800BE9C0 << 6) + 0x90, arg0);
+        temp_v0_2 = D_8008998C[arg0->field78]((u8 *)arg0 + (drawBufferIndex << 6) + 0x90, arg0);
         if (temp_v0_2 == -1) {
             func_1516972C(arg0);
             return;
@@ -487,7 +487,7 @@ s32 *func_15132B80(s32 *arg0, Game15F680TransformState *arg1, s32 arg2) {
     first = cursor;
     first[0] = 0xDA380003;
     cursor += 2;
-    first[1] = (s32)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x90);
+    first[1] = (s32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x90);
     second = cursor;
     second[0] = 0xDE000000;
     cursor += 2;
@@ -500,7 +500,7 @@ void *func_10022EC0(void *, const void *, u32);
 s32 func_15046C80(f32 *, u16, f32, void *);
 f32 func_150484A0(f32, f32);
 s32 func_15044380(f32, f32, f32, void *, s32, s32);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern f32 D_800A386C;
 extern f32 D_800A3870;
 extern s32 (*D_80089934[])(void *, f32, f32, f32, f32, void *);
@@ -543,17 +543,17 @@ s32 func_15132DDC(Game15F680TransformState *arg0) {
         func_10022EC0(&prior, &arg0->field38, 0xC);
     }
     if (arg0->flags60 & 8) {
-        *(f32 *)((u8 *)arg0 + 0x48) += *(f32 *)((u8 *)arg0 + 0x5C) * D_800BE9A4;
+        *(f32 *)((u8 *)arg0 + 0x48) += *(f32 *)((u8 *)arg0 + 0x5C) * frameDelta;
     }
     if (arg0->flags60 & 0x20) {
-        arg0->field38 += *(f32 *)((u8 *)arg0 + 0x44) * D_800BE9A4;
-        arg0->field3C += *(f32 *)((u8 *)arg0 + 0x48) * D_800BE9A4;
-        arg0->field40 += *(f32 *)((u8 *)arg0 + 0x4C) * D_800BE9A4;
+        arg0->field38 += *(f32 *)((u8 *)arg0 + 0x44) * frameDelta;
+        arg0->field3C += *(f32 *)((u8 *)arg0 + 0x48) * frameDelta;
+        arg0->field40 += *(f32 *)((u8 *)arg0 + 0x4C) * frameDelta;
     }
     if (arg0->flags60 & 0x40) {
-        arg0->field20 += arg0->field50 * D_800BE9A4;
-        arg0->field24 += arg0->field54 * D_800BE9A4;
-        arg0->field28 += arg0->field58 * D_800BE9A4;
+        arg0->field20 += arg0->field50 * frameDelta;
+        arg0->field24 += arg0->field54 * frameDelta;
+        arg0->field28 += arg0->field58 * frameDelta;
     }
     if (arg0->flags60 & 7) {
         test.x = arg0->field38;
@@ -630,8 +630,6 @@ s32 func_15132DDC(Game15F680TransformState *arg0) {
     return 1;
 }
 void *func_10022EC0(void *, const void *, u32);
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
 
 s32 func_151332DC(Game15F680TransformState *arg0) {
     s32 unused;
@@ -643,11 +641,11 @@ s32 func_151332DC(Game15F680TransformState *arg0) {
     arg0->field30 = 1.0f;
     arg0->field34 = 1.0f;
     if (arg0->flags60 & 0x40) {
-        arg0->field20 += arg0->field50 * D_800BE9A4;
-        arg0->field24 += arg0->field54 * D_800BE9A4;
-        arg0->field28 += arg0->field58 * D_800BE9A4;
+        arg0->field20 += arg0->field50 * frameDelta;
+        arg0->field24 += arg0->field54 * frameDelta;
+        arg0->field28 += arg0->field58 * frameDelta;
     }
-    arg0->phase149 += (s32)(576.0f * arg0->field144) * D_800BE9E4;
+    arg0->phase149 += (s32)(576.0f * arg0->field144) * frameTicks;
     if (arg0->phase149 < 0x80) {
         amplitude = func_151423D8((u8)(arg0->phase149 - 0x40));
         amplitude = (1.0f - arg0->field14) * (1.0f - arg0->field144) * amplitude;
@@ -751,10 +749,9 @@ s32 func_15133760(s32 arg0, Game15F680TransformState *arg1) {
                   arg1->field3C, arg1->field40);
     return 1;
 }
-extern f32 D_800BE9A4;
 
 s32 func_151337C0(void *arg0) {
-    f32 *rate = &D_800BE9A4;
+    f32 *rate = &frameDelta;
 
     *(f32 *)((u8 *)arg0 + 0x38) += *(f32 *)((u8 *)arg0 + 0x44) * *rate;
     *(f32 *)((u8 *)arg0 + 0x3C) += (*(f32 *)((u8 *)arg0 + 0x48) * *rate) + (*(f32 *)((u8 *)arg0 + 0x5C) * *rate * *rate * 0.5f);

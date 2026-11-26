@@ -21,7 +21,7 @@ typedef struct GameF21D0Mover {
 } GameF21D0Mover;
 
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150C4D20(GameF21D0Mover *arg0) {
     f32 velocity;
@@ -35,7 +35,7 @@ void func_150C4D20(GameF21D0Mover *arg0) {
         angle -= 360.0f;
     }
     timer = arg0->timer;
-    timer += D_800BE9E4;
+    timer += frameTicks;
     velocity -= angle * 0.009f;
     if (timer >= 256.0f) {
         timer -= 256.0f;
@@ -72,7 +72,7 @@ s32 func_1511A410(s8 *, s32 *);
 s32 func_1510D0EC(s32, s32 *, s32, s32);
 void func_1510D874(s32, s32, s32, s32, s32);
 extern u8 D_1C0[], D_2C1[];
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 typedef struct GameF21D0Vertex {
     s16 ob[3];
@@ -113,7 +113,7 @@ void func_150C4E9C(u8 *arg0) {
         state->remainder = 0;
     } else if (mode == 2) {
         if (state->speed < 300.0f) {
-            state->speed = state->speed + 25.0f * (f32)D_800BE9E4;
+            state->speed = state->speed + 25.0f * (f32)frameTicks;
         } else {
             state->speed = 300.0f;
         }
@@ -122,10 +122,10 @@ void func_150C4E9C(u8 *arg0) {
         s32 initialPhase;
 
         if (state->speed > 100.0f) {
-            state->speed = state->speed - 25.0f * (f32)D_800BE9E4;
+            state->speed = state->speed - 25.0f * (f32)frameTicks;
         } else {
             state->speed = 100.0f;
-            phase = ((GameF21D0Vertex *)((u8 **)(arg0 + 0x20))[D_800BE9C0])->tc[1] % 1024;
+            phase = ((GameF21D0Vertex *)((u8 **)(arg0 + 0x20))[drawBufferIndex])->tc[1] % 1024;
             while (phase < 0) {
                 phase += 1024;
             }
@@ -142,12 +142,12 @@ void func_150C4E9C(u8 *arg0) {
     }
     if (state->speed != 0.0f) {
         for (index = 0; index < *(u16 *)(arg0 + 0x16); index++) {
-            ((GameF21D0Vertex *)((u8 **)(arg0 + 0x20))[D_800BE9C0])[index].tc[1] = (f32)((GameF21D0Vertex *)((u8 **)(arg0 + 0x20))[D_800BE9C0])[index].tc[1] - state->speed;
+            ((GameF21D0Vertex *)((u8 **)(arg0 + 0x20))[drawBufferIndex])[index].tc[1] = (f32)((GameF21D0Vertex *)((u8 **)(arg0 + 0x20))[drawBufferIndex])[index].tc[1] - state->speed;
         }
     }
-    if (((GameF21D0Vertex *)((u8 **)(arg0 + 0x20))[D_800BE9C0])->tc[1] < -0x2800) {
+    if (((GameF21D0Vertex *)((u8 **)(arg0 + 0x20))[drawBufferIndex])->tc[1] < -0x2800) {
         for (index = 0; index < *(u16 *)(arg0 + 0x16); index++) {
-            ((GameF21D0Vertex *)((u8 **)(arg0 + 0x20))[D_800BE9C0])[index].tc[1] += 0x2800;
+            ((GameF21D0Vertex *)((u8 **)(arg0 + 0x20))[drawBufferIndex])[index].tc[1] += 0x2800;
         }
     }
     adjustment = 0;

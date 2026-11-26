@@ -22,7 +22,7 @@ typedef struct Game48B10Vertex {
 typedef struct Game48B10Color { u8 r, g, b; } Game48B10Color;
 extern Game48B10Color *D_80084040[];
 extern u8 D_80096920[];
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u16 D_800C57A0[];
 
 void func_1501B660(Game48B10Actor *arg0, f32 *arg1, s32 arg2) {
@@ -40,7 +40,7 @@ void func_1501B660(Game48B10Actor *arg0, f32 *arg1, s32 arg2) {
     s32 i;
     u8 steps;
 
-    vertices = arg0->vertices[arg0->buffer][D_800BE9C0];
+    vertices = arg0->vertices[arg0->buffer][drawBufferIndex];
     if (vertices == NULL) {
         return;
     }

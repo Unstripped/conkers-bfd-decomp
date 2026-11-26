@@ -47,14 +47,14 @@ typedef struct GameA9260Character {
 } GameA9260Character;
 
 f32 func_1506AD30(void *, f32, u8);
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 extern u8 D_800BEA0C;
 extern u8 D_800C35EA[];
 extern u8 D_800C365E[];
-extern s8 D_800C3E78;
-extern GameA9260Character *D_800D154C;
-extern GameA9260Character D_800CC2D0[];
+extern s8 currentActorIndex;
+extern GameA9260Character *currentActor;
+extern GameA9260Character actors[];
 
 void func_1507BDB0(GameA9260Anim *arg0, f32 arg1, GameA9260Character *arg2, s32 arg3) {
     f32 time;
@@ -71,13 +71,13 @@ void func_1507BDB0(GameA9260Anim *arg0, f32 arg1, GameA9260Character *arg2, s32 
     }
     if (arg2 != NULL) {
         if (D_800C35EA[0] == 0) {
-            if (D_800BE9A4 < 2.0f) {
-                arg1 = D_800BE9A4 * arg1;
+            if (frameDelta < 2.0f) {
+                arg1 = frameDelta * arg1;
             } else {
                 arg1 = arg1 + arg1;
             }
         } else {
-            arg1 = D_800BE9A4;
+            arg1 = frameDelta;
         }
     }
     if (D_800BEA0C != 0) {
@@ -96,12 +96,12 @@ void func_1507BDB0(GameA9260Anim *arg0, f32 arg1, GameA9260Character *arg2, s32 
     if (arg2 != NULL) {
         flags |= arg2->state & 0xE;
         arg2->animFlags &= 0xFFFB;
-        D_800C3E78 = arg2 - D_800CC2D0;
-        D_800D154C = arg2;
+        currentActorIndex = arg2 - actors;
+        currentActor = arg2;
     }
     changed = 0;
     if (arg2 != NULL && (D_800C35EA[arg3] != 1 || D_800C365E[arg3] != 0)) {
-        result = func_1506AD30(D_800D154C, time, 0);
+        result = func_1506AD30(currentActor, time, 0);
         if (result != 0.0f) {
             time = result;
         }
@@ -172,11 +172,11 @@ void func_1507BDB0(GameA9260Anim *arg0, f32 arg1, GameA9260Character *arg2, s32 
         }
     }
     if (arg0->countdown > 0) {
-        arg0->countdown -= arg0->step * D_800BE9E4;
+        arg0->countdown -= arg0->step * frameTicks;
     }
     if (arg2 != NULL) {
         if (changed) {
-            func_1506AD30(D_800D154C, arg0->time, 0);
+            func_1506AD30(currentActor, arg0->time, 0);
         }
         arg2->animTime = arg0->time;
     }
@@ -192,7 +192,7 @@ void func_1507C22C(s32 arg0) {
     s32 temp_a0;
 
     for (i = 0; i < 25; i++) {
-        entry = (u8 *)&D_800CC2D0[i];
+        entry = (u8 *)&actors[i];
         if (*(s32 *)(entry + 0) == 0) continue;
         if (*(s32 *)(entry + 0x25C) & 0x200) continue;
         if ((arg0 != 0) && (entry[5] != 4)) continue;

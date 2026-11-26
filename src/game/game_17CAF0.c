@@ -1719,7 +1719,7 @@ void *func_151541B8(void *arg0, f32 arg1, f32 arg2, f32 arg3,
     }
     return result;
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
@@ -1736,13 +1736,13 @@ s32 func_1515452C(u8 *arg0) {
     {
         f32 temp_fv0 = *(f32 *)temp_v0;
     *(s8 *)((u8 *)arg0 + 0x70) = (s8) (u32) (*(f32 *)((u8 *)temp_v0 + 0xC) - (*(f32 *)((u8 *)temp_v0 + 0x10) * temp_fv0 * temp_fv0));
-    *(f32 *)temp_v0 += D_800BE9A4;
+    *(f32 *)temp_v0 += frameDelta;
     if (*(f32 *)((u8 *)temp_v0 + 4) < *(f32 *)temp_v0) {
         return 0;
     }
-    *(f32 *)((u8 *)arg0 + 0x20) += *(f32 *)((u8 *)arg0 + 0x50) * D_800BE9A4;
-    *(f32 *)((u8 *)arg0 + 0x24) += *(f32 *)((u8 *)arg0 + 0x54) * D_800BE9A4;
-    *(f32 *)((u8 *)arg0 + 0x28) += *(f32 *)((u8 *)arg0 + 0x58) * D_800BE9A4;
+    *(f32 *)((u8 *)arg0 + 0x20) += *(f32 *)((u8 *)arg0 + 0x50) * frameDelta;
+    *(f32 *)((u8 *)arg0 + 0x24) += *(f32 *)((u8 *)arg0 + 0x54) * frameDelta;
+    *(f32 *)((u8 *)arg0 + 0x28) += *(f32 *)((u8 *)arg0 + 0x58) * frameDelta;
     return 1;
     }
 }
@@ -1871,13 +1871,13 @@ s32 func_15154A88(u8 *arg0) {
     scale = func_15047D60(*(f32 *)(arg0 + 0x17C));
     *(f32 *)(arg0 + 0x18) = *(f32 *)(arg0 + 0x1C) = *(f32 *)(timer + 4) * scale;
     arg0[0x70] = (u32)(((u32)*(f32 *)(timer + 8) & 0xFF) * scale);
-    *(f32 *)timer -= D_800BE9A4;
+    *(f32 *)timer -= frameDelta;
     if (*(f32 *)timer <= 0.0f) {
         return 0;
     }
-    *(f32 *)(timer + 0xC) += *(f32 *)(timer + 0x10) * D_800BE9A4;
-    *(f32 *)(arg0 + 0x20) += *(f32 *)(arg0 + 0x50) * D_800BE9A4;
-    *(f32 *)(arg0 + 0x24) += *(f32 *)(arg0 + 0x54) * D_800BE9A4;
-    *(f32 *)(arg0 + 0x28) += *(f32 *)(arg0 + 0x58) * D_800BE9A4;
+    *(f32 *)(timer + 0xC) += *(f32 *)(timer + 0x10) * frameDelta;
+    *(f32 *)(arg0 + 0x20) += *(f32 *)(arg0 + 0x50) * frameDelta;
+    *(f32 *)(arg0 + 0x24) += *(f32 *)(arg0 + 0x54) * frameDelta;
+    *(f32 *)(arg0 + 0x28) += *(f32 *)(arg0 + 0x58) * frameDelta;
     return 1;
 }

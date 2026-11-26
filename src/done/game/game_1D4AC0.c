@@ -8,7 +8,7 @@
 
 f32 func_150ADA68(void);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern f32 D_800BE9A8;
+extern f32 frameDeltaInverse;
 
 void func_151A7610(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 *arg6) {
     f32 position[3];
@@ -31,9 +31,9 @@ void func_151A7610(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u
     zero[1] = 0.0f;
     zero[2] = 0.0f;
     factor = (factor * 166.0f + 160.0f) * 0.001f;
-    velocity[0] = -arg3 * D_800BE9A8 * factor;
-    velocity[1] = -arg4 * D_800BE9A8 * factor;
-    velocity[2] = -arg5 * D_800BE9A8 * factor;
+    velocity[0] = -arg3 * frameDeltaInverse * factor;
+    velocity[1] = -arg4 * frameDeltaInverse * factor;
+    velocity[2] = -arg5 * frameDeltaInverse * factor;
     random0 = func_150ADA68();
     random1 = func_150ADA68();
     random2 = func_150ADA20();
@@ -44,7 +44,7 @@ void func_151A7610(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u
                   (random2 % 21U) + 15, (random3 % 101U) + 100,
                   15, 20, 0, -1, 86, 39, 0, arg6[0xC], arg6[1]);
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_151A77C0(u8 *arg0) {
     u8 temp_lo_2;
@@ -54,7 +54,7 @@ void func_151A77C0(u8 *arg0) {
         *(s8 *)((u8 *)arg0 + 0x3F) = (s8) (*(s16 *)((u8 *)arg0 + 0x56) * *(s16 *)(arg0 + 0x38));
     }
     if (*(s16 *)(arg0 + 0x38) < *(s16 *)((u8 *)temp_v0 + 8)) {
-        s16 temp_lo = *(s16 *)((u8 *)temp_v0 + 0xA) * D_800BE9E4;
+        s16 temp_lo = *(s16 *)((u8 *)temp_v0 + 0xA) * frameTicks;
 
         *(s16 *)((u8 *)arg0 + 0x34) = (s16) (*(s16 *)((u8 *)arg0 + 0x34) + temp_lo);
         *(s16 *)((u8 *)arg0 + 0x36) = (s16) (*(s16 *)((u8 *)arg0 + 0x36) + temp_lo);
@@ -69,7 +69,6 @@ void func_151A77C0(u8 *arg0) {
         *(s8 *)((u8 *)arg0 + 0x40) = temp_lo_2;
     }
 }
-extern s32 D_800BE9E4;
 
 void func_151A787C(u8 *arg0) {
     u8 temp_lo_2;
@@ -79,7 +78,7 @@ void func_151A787C(u8 *arg0) {
         *(s8 *)((u8 *)arg0 + 0x3F) = (s8) (*(s16 *)((u8 *)arg0 + 0x56) * *(s16 *)(arg0 + 0x38));
     }
     if (*(s16 *)(arg0 + 0x38) < *(s16 *)((u8 *)temp_v0 + 8)) {
-        s16 temp_lo = *(s16 *)((u8 *)temp_v0 + 0xA) * D_800BE9E4;
+        s16 temp_lo = *(s16 *)((u8 *)temp_v0 + 0xA) * frameTicks;
 
         *(s16 *)((u8 *)arg0 + 0x34) = (s16) (*(s16 *)((u8 *)arg0 + 0x34) + temp_lo);
         *(s16 *)((u8 *)arg0 + 0x36) = (s16) (*(s16 *)((u8 *)arg0 + 0x36) + temp_lo);

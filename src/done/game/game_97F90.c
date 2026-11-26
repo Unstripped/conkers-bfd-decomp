@@ -7,7 +7,7 @@
 
 void func_15137610(void *, void *, void *, s32, u8, s32);
 extern s32 D_800CC260;
-extern u8 D_800CC2D0;
+extern u8 actors;
 extern u8 D_800D1560;
 extern u8 D_800D1570;
 
@@ -17,7 +17,7 @@ void func_1506AAE0(s32 arg0, s32 arg1) {
     s32 var_s0;
 
     var_s0 = D_800CC260;
-    temp_s1 = &D_800CC2D0;
+    temp_s1 = &actors;
     if (var_s0 != 0) {
         do {
             if (var_s0 & 1) {

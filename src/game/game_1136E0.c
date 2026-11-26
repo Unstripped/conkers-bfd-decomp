@@ -32,7 +32,7 @@ typedef struct Game1136E0MotionActor {
 
 f32 func_15144A74(void *, void *);
 extern s32 (*D_80088A10[])(void *);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s8 func_150E6230(Game1136E0MotionActor *arg0) {
     s8 result;
@@ -58,9 +58,9 @@ s8 func_150E6230(Game1136E0MotionActor *arg0) {
         f32 stepY = arg0->velocity[1] * arg0->factor;
         f32 stepZ = arg0->velocity[2] * arg0->factor;
 
-        arg0->position[0] += stepX * D_800BE9A4;
-        arg0->position[1] += stepY * D_800BE9A4;
-        arg0->position[2] += stepZ * D_800BE9A4;
+        arg0->position[0] += stepX * frameDelta;
+        arg0->position[1] += stepY * frameDelta;
+        arg0->position[2] += stepZ * frameDelta;
     }
     return result;
 }
@@ -93,7 +93,7 @@ void *func_10022EC0(void *, const void *, u32);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern Game1136E0Camera *D_800DBFF0;
+extern Game1136E0Camera *cameras;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150E63A0 CURRENT (9860) */
 void *func_150E63A0(Game1136E0Strip *arg0, s16 arg1) {
@@ -120,7 +120,7 @@ void *func_150E63A0(Game1136E0Strip *arg0, s16 arg1) {
     } else {
         return NULL;
     }
-    eye = &D_800DBFF0[arg1].position;
+    eye = &cameras[arg1].position;
     start = arg0->position;
     end.x = arg0->position.x - arg0->direction.x * arg0->length;
     end.y = arg0->position.y - arg0->direction.y * arg0->length;

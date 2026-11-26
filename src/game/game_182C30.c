@@ -66,8 +66,8 @@ void func_151557FC(s32 arg0, s32 arg1, f32 arg2) {
 }
 void func_10010F30(s32, s32, s32, s32, s32);
 void *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 D_800BE9E4;
-extern u8 D_800CC2D0[];
+extern s32 frameTicks;
+extern u8 actors[];
 extern u8 D_800D2E68;
 
 void func_1515589C(Game182C30Effect *arg0) {
@@ -77,11 +77,11 @@ void func_1515589C(Game182C30Effect *arg0) {
     s32 kind;
     s32 timer;
 
-    actor = D_800CC2D0 + (u8)arg0->field10 * 0x32C;
+    actor = actors + (u8)arg0->field10 * 0x32C;
     index = (u8)arg0->field10;
     switch (arg0->field11) {
     case 0:
-        owner = *(u8 **)(D_800CC2D0 + index * 0x32C + 0x31C);
+        owner = *(u8 **)(actors + index * 0x32C + 0x31C);
         if (owner != NULL) {
             kind = owner[0x75];
         } else {
@@ -99,17 +99,17 @@ void func_1515589C(Game182C30Effect *arg0) {
         break;
     case 1:
         timer = arg0->fieldE;
-        timer -= D_800BE9E4;
-        if (timer <= 0 || (*(u8 **)(D_800CC2D0 + index * 0x32C + 0x31C))[0x75] == 0) {
+        timer -= frameTicks;
+        if (timer <= 0 || (*(u8 **)(actors + index * 0x32C + 0x31C))[0x75] == 0) {
             arg0->field11 = 2;
             timer = 0;
         }
         arg0->fieldE = timer;
-        arg0->field12 += D_800BE9E4 * 2;
+        arg0->field12 += frameTicks * 2;
         if (arg0->field14 != NULL) {
             f32 height;
 
-            if ((*(u8 **)(D_800CC2D0 + index * 0x32C + 0x31C))[0x75] == 5) {
+            if ((*(u8 **)(actors + index * 0x32C + 0x31C))[0x75] == 5) {
                 height = 85.0f;
             } else {
                 height = 0.0f;
@@ -123,7 +123,7 @@ void func_1515589C(Game182C30Effect *arg0) {
         }
         break;
     case 2:
-        if ((*(u8 **)(D_800CC2D0 + index * 0x32C + 0x31C))[0x75] == 0) {
+        if ((*(u8 **)(actors + index * 0x32C + 0x31C))[0x75] == 0) {
             arg0->field11 = 0;
         }
         if (arg0->field14 != NULL) {
@@ -133,14 +133,14 @@ void func_1515589C(Game182C30Effect *arg0) {
         break;
     case 3:
         timer = arg0->fieldE;
-        timer -= D_800BE9E4;
+        timer -= frameTicks;
         if (timer <= 0) {
             arg0->field11 = 2;
             arg0->fieldE = 0;
             break;
         }
         arg0->fieldE = timer;
-        arg0->field12 += D_800BE9E4 * 2;
+        arg0->field12 += frameTicks * 2;
         if (arg0->field14 != NULL) {
             *(s16 *)((u8 *)arg0->field14 + 0xE) = *(f32 *)(actor + 0x14);
             *(s16 *)((u8 *)arg0->field14 + 0x10) =
@@ -154,8 +154,7 @@ void func_1515589C(Game182C30Effect *arg0) {
 }
 void *func_15096934(void *);
 void func_15043D90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern u8 D_800BE9C0;
-extern u8 D_800CC2D0[];
+extern u8 drawBufferIndex;
 extern s32 *D_800E03E0;
 
 Gfx *func_15155CFC(Gfx *gdl, Game182C30Effect *arg1, s16 arg2) {
@@ -168,20 +167,20 @@ Gfx *func_15155CFC(Gfx *gdl, Game182C30Effect *arg1, s16 arg2) {
     state = arg1->field11;
     index = arg1->field10;
     if (state == 1 || state == 3) {
-        if ((*(u8 **)(D_800CC2D0 + index * 0x32C + 0x31C))[0x75] == 5) {
+        if ((*(u8 **)(actors + index * 0x32C + 0x31C))[0x75] == 5) {
             height = 85.0f;
         } else {
             height = 0.0f;
         }
         scale = 2.25f; // FAKE: constant local keeps the lui-built 2.25f in one register (inline 2.25f scores 42)
-        angle = D_800DBFF0[arg2].unk380;
+        angle = cameras[arg2].unk380;
         gdl = func_15096934(gdl);
-        func_15043D90((s32)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x18),
+        func_15043D90((s32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x18),
             0.0f, angle, 0.0f, scale, scale, scale,
-            *(f32 *)(D_800CC2D0 + index * 0x32C + 0x14),
-            (*(f32 *)(D_800CC2D0 + index * 0x32C + 0x18) + 160.0f + height + arg1->field98) + func_15048A40(arg1->field12) * 15.0f,
-            *(f32 *)(D_800CC2D0 + index * 0x32C + 0x1C));
-        gSPMatrix(gdl++, (u8 *)arg1 + (D_800BE9C0 << 6) + 0x18, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            *(f32 *)(actors + index * 0x32C + 0x14),
+            (*(f32 *)(actors + index * 0x32C + 0x18) + 160.0f + height + arg1->field98) + func_15048A40(arg1->field12) * 15.0f,
+            *(f32 *)(actors + index * 0x32C + 0x1C));
+        gSPMatrix(gdl++, (u8 *)arg1 + (drawBufferIndex << 6) + 0x18, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
         gSPClearGeometryMode(gdl++, G_ZBUFFER);
         gSPDisplayList(gdl++, *D_800E03E0);
         gSPSetGeometryMode(gdl++, G_ZBUFFER);
@@ -203,12 +202,12 @@ void func_15155EF8(void *arg0) {
 }
 /* Call context: func_15155FD4: unique active project prototype */
 void * func_15155FD4(s32);
-extern u8 D_800C3E78;
+extern u8 currentActorIndex;
 
 void func_15155F3C(void) {
     Game182C30Effect *effect;
 
-    effect = func_15155FD4(D_800C3E78);
+    effect = func_15155FD4(currentActorIndex);
     if (effect != 0) {
         if (effect->field11 == 2) {
             effect->field11 = 0;
@@ -220,12 +219,11 @@ void func_15155F3C(void) {
     }
 }
 void *func_15155FD4(s32);                           /* extern */
-extern u8 D_800C3E78;
 
 void func_15155F90(void) {
     void *temp_v0;
 
-    temp_v0 = func_15155FD4(D_800C3E78);
+    temp_v0 = func_15155FD4(currentActorIndex);
     if ((temp_v0 != 0) && (*(u8 *)((u8 *)temp_v0 + 0x11) == 3)) {
         *(u8 *)((u8 *)temp_v0 + 0x11) = 1U;
     }
@@ -259,18 +257,17 @@ void *func_15155FD4(s32 arg0) {
     }
     return 0;
 }
-extern u8 D_800CC2D0[];
 
 void func_15156028(u8 *arg0, u8 **arg1, u8 arg2) {
     if (arg2 == 0) {
-        s32 index = (arg1[0] - D_800CC2D0) / 0x32C;
+        s32 index = (arg1[0] - actors) / 0x32C;
 
         if (index >= 0 && index < 25 && index == arg0[0x10]) {
             func_1516972C(arg0);
         }
     } else if (arg2 == 0x2D) {
-        s32 first = (arg1[0] - D_800CC2D0) / 0x32C;
-        s32 second = (arg1[1] - D_800CC2D0) / 0x32C;
+        s32 first = (arg1[0] - actors) / 0x32C;
+        s32 second = (arg1[1] - actors) / 0x32C;
 
         if (first >= 0 && first < 25 && second >= 0 && second < 25) {
             if (first == arg0[0x10]) {

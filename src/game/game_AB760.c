@@ -14,7 +14,7 @@
 
 struct GameAB760State;
 extern u8 D_800C35EA;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1507E2B0 CURRENT (230) */
 void func_1507E2B0(struct GameAB760State *arg0) {
@@ -39,7 +39,7 @@ void func_1507E2B0(struct GameAB760State *arg0) {
             state[0x6B] = 0;
         }
         temp_v0 = state[0x6E];
-        timestep = D_800BE9E4;
+        timestep = frameTicks;
         one = 1;
         if ((s32)temp_v0 >= timestep) {
             state[0x6E] = temp_v0 - timestep;
@@ -217,7 +217,6 @@ typedef struct GameAB760State {
 } GameAB760State;
 
 void func_1507E2B0(GameAB760State *);
-extern s32 D_800BE9E4;
 
 void func_1507E73C(GameAB760State *arg0) {
     s32 t;
@@ -229,8 +228,8 @@ void func_1507E73C(GameAB760State *arg0) {
                 return;
             }
             if (t != 0xFFFF) {
-                if (D_800BE9E4 < t) {
-                    arg0->expressionTimer = t - D_800BE9E4;
+                if (frameTicks < t) {
+                    arg0->expressionTimer = t - frameTicks;
                 } else {
                     arg0->expressionTimer = 0;
                 }

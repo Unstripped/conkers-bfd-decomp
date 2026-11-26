@@ -383,7 +383,7 @@ extern f32 D_800ABA34;
 extern f32 D_800DDDC8;
 extern f32 D_800DDDD8;
 extern u8 D_800E0B96;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_151E4EE8(void) {
     s32 alpha;
@@ -391,7 +391,7 @@ void func_151E4EE8(void) {
     D_8008FDD0 = 1.0f - (f32)(u32)D_800E0B96 / 255.0f;
     if (D_8008FD74 == 0xFF) {
         if (D_800ABA2C < D_800DDDC8) {
-            D_800E0B96 += D_800BE9E4;
+            D_800E0B96 += frameTicks;
             if (D_800E0B96 < 0x55) {
                 D_800DDDD8 = D_800ABA30;
             } else {
@@ -405,7 +405,7 @@ void func_151E4EE8(void) {
             return;
         }
     } else if (D_800E0B96 != 0xFF) {
-        alpha = D_800E0B96 + D_800BE9E4 * D_8008FD74;
+        alpha = D_800E0B96 + frameTicks * D_8008FD74;
         if (alpha >= 0x100) {
             alpha = 0xFF;
         }
@@ -513,7 +513,6 @@ extern s32 D_8003C8E0;
 extern void (*D_8008FDEC[])(void);
 extern s8 D_8008FE28;
 extern u16 D_800BE930;
-extern s32 D_800BE9E4;
 extern u8 D_800E0B95;
 extern u8 D_800E0BDC;
 
@@ -538,7 +537,7 @@ void func_151E51EC(void) {
     }
     D_8008FDEC[(u8)D_800E0B94]();
     if ((u8)D_800E0B94 != 7) {
-        D_800E0A90 += D_800BE9E4;
+        D_800E0A90 += frameTicks;
         if (D_800E0B94 != sp1F) {
             D_800E0B95 = sp1F;
             D_800E0A90 = 0;
@@ -548,7 +547,6 @@ void func_151E51EC(void) {
 }
 extern u8 D_8008FD74;
 extern u8 D_800E0B96;
-extern s32 D_800BE9E4;
 
 void func_151E530C(void) {
     f32 temp_fv0;
@@ -556,7 +554,7 @@ void func_151E530C(void) {
 
     if ((u8) D_800E0B94 != 2) {
         if (D_800E0B96 != 0) {
-            var_v1 = D_800E0B96 - (D_800BE9E4 * D_8008FD74);
+            var_v1 = D_800E0B96 - (frameTicks * D_8008FD74);
             if (var_v1 < 0) {
                 var_v1 = 0;
             }
@@ -579,7 +577,7 @@ void func_151E4BD8(void);
 extern u16 D_8008FDC0;
 extern s8 D_8008FE2C;
 extern s8 D_800AB68C[];
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 extern s8 D_800E0A86;
 extern u8 D_800BE616;
 
@@ -600,7 +598,7 @@ void func_151E53E8(s32 arg0) {
             D_800E0A88 = func_151DDBA0;
         }
         for (i = 0; i < D_8008FD90; i++) {
-            *(s16 *)((u8 *)D_8008FDD4 + i * 0xC + 0x6C) = *(s16 *)(*(u8 **)(D_800CC2D0 + i * 0x32C + 0x31C) + 0x1AA);
+            *(s16 *)((u8 *)D_8008FDD4 + i * 0xC + 0x6C) = *(s16 *)(*(u8 **)(actors + i * 0x32C + 0x31C) + 0x1AA);
         }
         D_8008FDC0 &= 0xE35F;
         D_800E0A86 = arg0;
@@ -624,7 +622,6 @@ void func_151E557C(void) {
     D_80084060[2] = 2;
     D_80084060[3] = 3;
 }
-extern s32 D_800BE9E4;
 extern u8 D_800E0B97;
 extern u8 D_800E0B98;
 
@@ -633,9 +630,9 @@ void func_151E55A8(void) {
     s32 step;
 
     if (D_800E0B98 == 0) {
-        step = D_800BE9E4 * 8;
+        step = frameTicks * 8;
     } else {
-        step = -D_800BE9E4 * 8;
+        step = -frameTicks * 8;
     }
     value = D_800E0B97;
     value += step;
@@ -905,7 +902,7 @@ void func_151E7F60(s32 arg0, s32 arg1) {
     }
     objectId = func_15082A44(descriptor, descriptorId, 0, 0, 0);
     if (objectId != 0) {
-        object = (u8 *)((u32)objectId * 0x32CU + (u32)D_800CC2D0);
+        object = (u8 *)((u32)objectId * 0x32CU + (u32)actors);
         previous = object - 0x32C;
         *slot = (s32)previous;
         scale = config->scale;
@@ -918,7 +915,7 @@ void func_151E7F60(s32 arg0, s32 arg1) {
             *(void **)(D_800CC2C0 + objectId * 0x32C) = buffer;
             func_100226F0(buffer, 0x1C0);
         }
-        previous = (u8 *)((u32)objectId * 0x32CU - 0x32CU + (u32)D_800CC2D0);
+        previous = (u8 *)((u32)objectId * 0x32CU - 0x32CU + (u32)actors);
         if (model == 0x3B) {
             previous[0x68] = arg0 + 1;
         }

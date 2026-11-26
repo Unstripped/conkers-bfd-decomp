@@ -101,12 +101,12 @@ void *func_151B6010(Vec3f *arg0, Vec3f *arg1,
 }
 f32 func_15047D60(f32);
 void func_15133894(void *);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_151B6254(u8 *arg0) {
     f32 *extra = (f32 *)(arg0 + 0x170);
 
-    extra[0] += 0.55600005f * D_800BE9A4;
+    extra[0] += 0.55600005f * frameDelta;
     while (6.2831855f < extra[0]) {
         extra[0] -= 6.2831855f;
     }

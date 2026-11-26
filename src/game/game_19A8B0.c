@@ -116,7 +116,7 @@ void func_1516D4E8(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 a
     }
 }
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern s32 (*D_8008CBA0[])(Game19A8B0Motion *);
 
 void func_1516D678(Game19A8B0Motion *arg0) {
@@ -125,7 +125,7 @@ void func_1516D678(Game19A8B0Motion *arg0) {
 
     value = arg0->active;
     if (value != 0) {
-        value -= D_800BE9E4;
+        value -= frameTicks;
         if (value < 0) {
             value = 0;
         }
@@ -142,7 +142,7 @@ void func_1516D678(Game19A8B0Motion *arg0) {
     value = arg0->y;
     value <<= 8;
     value += arg0->yFraction;
-    value += arg0->velocityY * D_800BE9E4;
+    value += arg0->velocityY * frameTicks;
     arg0->y = value >> 8;
     value = (u8)value;
     arg0->yFraction = value;
@@ -356,14 +356,14 @@ s32 func_1516E8CC(Game19A8B0Motion *arg0) {
     value = arg0->alpha;
     if (arg0->active != 0) {
         if (value != 0xFF) {
-            value += D_800BE9E4 << 5;
+            value += frameTicks << 5;
             if (value >= 0x100) {
                 value = 0xFF;
             }
             arg0->alpha = value;
         }
     } else if (value != 0) {
-        value -= D_800BE9E4 * 0x10;
+        value -= frameTicks * 0x10;
         if (value < 0) {
             value = 0;
         }
@@ -373,7 +373,7 @@ s32 func_1516E8CC(Game19A8B0Motion *arg0) {
         return 1;
     }
     value = arg0->scaleX;
-    value += D_800BE9E4 * 0xA;
+    value += frameTicks * 0xA;
     arg0->scaleY = value;
     arg0->scaleX = value;
     progress = arg0->active;
@@ -406,7 +406,6 @@ s32 func_1516E8CC(Game19A8B0Motion *arg0) {
 void func_1516ECA4(void) {
 }
 
-extern s32 D_800BE9E4;
 
 
 
@@ -418,14 +417,14 @@ s32 func_1516ECAC(Game19A8B0Motion *arg0) {
     var_v1 = arg0->alpha;
     if (arg0->active != 0) {
         if (var_v1 != 0xFF) {
-            var_v1 += D_800BE9E4 << 7;
+            var_v1 += frameTicks << 7;
             if ((s32) var_v1 >= 0x100) {
                 var_v1 = 0xFF;
             }
             arg0->alpha = var_v1;
         }
     } else if (var_v1 != 0) {
-        var_v1 -= D_800BE9E4 * (u8)arg0->velocityXHigh;
+        var_v1 -= frameTicks * (u8)arg0->velocityXHigh;
         if ((s32) var_v1 < 0) {
             var_v1 = 0;
         }
@@ -495,14 +494,14 @@ s32 func_1516F024(Game19A8B0Motion *arg0) {
     if (arg0->active != 0) {
         limit = maximum.value[mode];
         if (alpha != limit) {
-            alpha += D_800BE9E4 * 0x10;
+            alpha += frameTicks * 0x10;
             if (limit < alpha) {
                 alpha = limit;
             }
             arg0->alpha = alpha;
         }
     } else if (alpha != 0) {
-        alpha -= D_800BE9E4 * fade.value[mode];
+        alpha -= frameTicks * fade.value[mode];
         if (alpha < 0) {
             alpha = 0;
         }
@@ -513,7 +512,7 @@ s32 func_1516F024(Game19A8B0Motion *arg0) {
     }
     func_1516F864(arg0);
     size = arg0->scaleX;
-    size += D_800BE9E4 * growth.value[mode];
+    size += frameTicks * growth.value[mode];
     arg0->scaleY = size;
     arg0->scaleX = size;
     if (mode == 3) {
@@ -560,7 +559,6 @@ void func_1516F548(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     func_1000FA64(7, arg0, arg1, arg2, 0x36B0, 0x3E8, 0x64, &D_1000EBC4, arg3, 0, 0, 0);
 }
 
-extern s32 D_800BE9E4;
 
 
 
@@ -575,7 +573,7 @@ void func_1516F864(Game19A8B0Motion *arg0) {
     velocity = arg0->velocityXHigh;
     velocity <<= 8;
     velocity += arg0->velocityXLow;
-    x += velocity * D_800BE9E4;
+    x += velocity * frameTicks;
     arg0->x = x >> 8;
     x = (u8)x;
     arg0->xFraction = x;
@@ -585,7 +583,7 @@ void func_1516F864(Game19A8B0Motion *arg0) {
     velocity = arg0->velocityZHigh;
     velocity <<= 8;
     velocity += arg0->velocityZLow;
-    z += velocity * D_800BE9E4;
+    z += velocity * frameTicks;
     arg0->z = z >> 8;
     z = (u8)z;
     arg0->zFraction = z;
@@ -636,7 +634,7 @@ s32 func_1516F9C4(Game19A8B0Motion *arg0) {
     alpha = arg0->alpha;
     if (arg0->active != 0) {
         if (alpha != 0xFF) {
-            alpha += D_800BE9E4 * 0x10;
+            alpha += frameTicks * 0x10;
             if (alpha >= 0x100) {
                 alpha = 0xFF;
             }
@@ -644,7 +642,7 @@ s32 func_1516F9C4(Game19A8B0Motion *arg0) {
         }
     } else {
         if (alpha != 0) {
-            alpha -= D_800BE9E4 * 8;
+            alpha -= frameTicks * 8;
             if (alpha < 0) {
                 alpha = 0;
             }
@@ -693,14 +691,14 @@ s32 func_1516FBCC(Game19A8B0Color *arg0) {
     value = arg0->alpha;
     if (arg0->active != 0) {
         if (value != 0xFF) {
-            value += D_800BE9E4 * 0x10;
+            value += frameTicks * 0x10;
             if (value >= 0x100) {
                 value = 0xFF;
             }
             arg0->alpha = value;
         }
     } else if (value != 0) {
-        value -= D_800BE9E4 << arg0->fadeShift;
+        value -= frameTicks << arg0->fadeShift;
         if (value < 0) {
             value = 0;
         }
@@ -710,10 +708,10 @@ s32 func_1516FBCC(Game19A8B0Color *arg0) {
         return 1;
     }
     value = arg0->scaleXStep;
-    value *= D_800BE9E4;
+    value *= frameTicks;
     arg0->scaleX += value;
     value = arg0->scaleYStep;
-    value *= D_800BE9E4;
+    value *= frameTicks;
     scale = arg0->scaleX;
     arg0->scaleY += value;
     if (scale <= 0 || scale <= 0) {
@@ -722,7 +720,7 @@ s32 func_1516FBCC(Game19A8B0Color *arg0) {
         return 1;
     }
     value = arg0->phase;
-    value += D_800BE9E4;
+    value += frameTicks;
     if (value >= 0x80) {
         value = 0x7F;
     }
@@ -746,7 +744,7 @@ s32 func_1516FD50(Game19A8B0Motion *arg0) {
     alpha = arg0->alpha;
     if (arg0->active != 0) {
         if (alpha != 0xFF) {
-            alpha += D_800BE9E4 * 0x10;
+            alpha += frameTicks * 0x10;
             if (alpha >= 0x100) {
                 alpha = 0xFF;
             }
@@ -754,7 +752,7 @@ s32 func_1516FD50(Game19A8B0Motion *arg0) {
         }
     } else {
         if (alpha != 0) {
-            alpha -= D_800BE9E4 * 8;
+            alpha -= frameTicks * 8;
             if (alpha < 0) {
                 alpha = 0;
             }
@@ -771,7 +769,7 @@ s32 func_1516FD50(Game19A8B0Motion *arg0) {
     arg0->velocityY += (s8)arg0->sizeHigh;
     return 0;
 }
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 void func_1516FE1C(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
     s32 kind;
@@ -782,7 +780,7 @@ void func_1516FE1C(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
     s32 index;
     s32 *actor;
 
-    actor = (s32 *)(arg0 * 0x32C + D_800CC2D0);
+    actor = (s32 *)(arg0 * 0x32C + actors);
     flags = 0;
     index = 0;
     if (*actor == 1) {
@@ -884,14 +882,14 @@ s32 func_151707E0(Game19A8B0Motion *arg0) {
             arg0->active = (func_150ADA20() % 25U) + 0xC8;
         }
         if (value != 0xFE) {
-            value += (u32)D_800BE9E4 << 6;
+            value += (u32)frameTicks << 6;
             if (value >= 0xFF) {
                 value = 0xFE;
             }
             arg0->alpha = value;
         }
     } else if (value != 0) {
-        value -= (u32)D_800BE9E4 * 0x10;
+        value -= (u32)frameTicks * 0x10;
         if (value < 0) {
             value = 0;
         }

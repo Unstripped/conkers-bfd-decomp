@@ -18,7 +18,7 @@ void func_15183ACC(s32);
 s32 func_15184118(void *);
 extern u8 D_800DDF5C[];
 extern u8 D_800CC2E4[];
-extern struct108 *D_800DBFF0;
+extern struct108 *cameras;
 
 s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8,
                   s32 arg9, s32 arg10) {
@@ -36,7 +36,7 @@ s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     arg7 *= 16;
     arg8 *= 16;
     arg9 *= 16;
-    target = D_800DBFF0[arg6].unk3D0;
+    target = cameras[arg6].unk3D0;
     switch (arg4) {
     case 0:
         func_15177F90(arg3, 0, 0xFE, arg0, arg1, arg2, 0, 0x7FFF, 0xFF, 1, 0);
@@ -252,7 +252,7 @@ extern Game1B0740Wave D_8008D318[];
 extern u8 *D_8008D3C0[];
 extern u8 D_800A72E8[];
 extern u8 D_800DDF60[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15183D28(void) {
     s32 i;
@@ -266,7 +266,7 @@ void func_15183D28(void) {
     }
     for (i = 0; i < 4; i++) {
         if (D_800DDF60[i] > 0) {
-            value = D_800DDF60[i] - D_800BE9E4;
+            value = D_800DDF60[i] - frameTicks;
             if (value < 0) {
                 value = 0;
             }

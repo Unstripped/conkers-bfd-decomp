@@ -30,7 +30,7 @@ extern u8 *D_800B0E34;
 extern Game1A0E60Color *D_800BE510;
 extern Game1A0E60Color ***D_800BE520;
 extern u16 *D_800BE524;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u8 *D_800DBEF4;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151739B0 CURRENT (2332) */
@@ -62,7 +62,7 @@ void func_151739B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (arg1 == 0) {
             vertices = D_800B0E10;
         } else {
-            vertices = *(Game1A0E60Vertex **)((u8 *)D_800DBEF4 + arg4 * 0xA0 + D_800BE9C0 * 4 + 0x20);
+            vertices = *(Game1A0E60Vertex **)((u8 *)D_800DBEF4 + arg4 * 0xA0 + drawBufferIndex * 4 + 0x20);
         }
         groups = D_800B0E30[arg0];
         groupIndex = start;

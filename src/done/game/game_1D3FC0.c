@@ -21,7 +21,7 @@ typedef struct Game1D3FC0Node {
 
 s32 func_1505D024(void *, s32, u16, s32);
 Game1D3FC0Node *func_151A6BD8(s32);
-extern Game1D3FC0Actor D_800CC2D0[];
+extern Game1D3FC0Actor actors[];
 
 void func_151A6B10(void *arg0) {
     func_151A6AB8(arg0);
@@ -41,7 +41,7 @@ void func_151A6B68(Game1D3FC0Actor *arg0, s32 arg1) {
         actor = node->field_38;
     }
     if (actor != 0) {
-        actor_index = actor - D_800CC2D0;
+        actor_index = actor - actors;
     } else {
         actor_index = -1;
     }

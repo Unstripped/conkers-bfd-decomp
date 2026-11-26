@@ -42,7 +42,7 @@ void func_150BEF7C(s32 arg0) {
         var_s0 = -var_s0;
     } while (var_s1 != 2);
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s32 func_150BF0F4(void *arg0) {
     s32 var_v1;
@@ -52,14 +52,14 @@ s32 func_150BF0F4(void *arg0) {
     var_v1 = *(u8 *)((u8 *)arg0 + 0x26);
     if (*(u8 *)((u8 *)arg0 + 0x24) != 0) {
         if (var_v0 != var_v1) {
-            var_v0 += D_800BE9E4 * *(u8 *)((u8 *)arg0 + 0x27);
+            var_v0 += frameTicks * *(u8 *)((u8 *)arg0 + 0x27);
             if ((s32) var_v1 < (s32) var_v0) {
                 var_v0 = var_v1;
             }
             *(u8 *)((u8 *)arg0 + 0x1F) = var_v0;
         }
     } else if (var_v0 != 0) {
-        var_v0 -= D_800BE9E4 * *(u8 *)((u8 *)arg0 + 0x2F);
+        var_v0 -= frameTicks * *(u8 *)((u8 *)arg0 + 0x2F);
         if ((s32) var_v0 < 0) {
             var_v0 = 0;
         }
@@ -69,11 +69,11 @@ s32 func_150BF0F4(void *arg0) {
         return 1;
     }
     var_v0 = *(s8 *)((u8 *)arg0 + 0x2D);
-    var_v0 *= D_800BE9E4;
+    var_v0 *= frameTicks;
     *(s16 *)((u8 *)arg0 + 0x14) += var_v0;
     var_v1 = *(s16 *)((u8 *)arg0 + 0x14);
     var_v0 = *(s8 *)((u8 *)arg0 + 0x2E);
-    var_v0 *= D_800BE9E4;
+    var_v0 *= frameTicks;
     *(s16 *)((u8 *)arg0 + 0x16) += var_v0;
     if ((var_v1 <= 0) || (var_v1 <= 0)) {
         *(s16 *)((u8 *)arg0 + 0x16) = 0;
@@ -81,7 +81,7 @@ s32 func_150BF0F4(void *arg0) {
         return 1;
     }
     var_v1 = *(u8 *)((u8 *)arg0 + 0x2C);
-    var_v1 += D_800BE9E4;
+    var_v1 += frameTicks;
     if (var_v1 >= 0x80) {
         var_v1 = 0x7F;
     }
@@ -133,9 +133,9 @@ void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A7A48(void *, void *, void *);
 void func_150A7DA0(void *, f32, f32, f32);
 void func_15043F6C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern u8 D_800BE9B4;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u8 D_800C35E8, D_800C35EA;
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
@@ -175,7 +175,7 @@ void func_150BF21C(Game150BF21CObj *arg0) {
         if (diff == 0.0f) {
             arg0->phase += step;
             arg0->vel = 0.0f;
-            scale = ((spE4 / 1500.0f) + 1.0f) * D_800BE9A4;
+            scale = ((spE4 / 1500.0f) + 1.0f) * frameDelta;
             if (scale < 0.0f) {
                 scale = 0.0f;
             }
@@ -196,7 +196,7 @@ void func_150BF21C(Game150BF21CObj *arg0) {
             }
             arg0->vel = vel;
             if (fabsf(vel) < fabsf(diff)) {
-                spE4 += vel * D_800BE9A4;
+                spE4 += vel * frameDelta;
                 if (vel < -25.0f) {
                     arg0->unk124 = -10.0f;
                 } else {
@@ -232,7 +232,7 @@ void func_150BF21C(Game150BF21CObj *arg0) {
     func_15043F6C(mtx2, arg0->x, arg0->y, arg0->z, arg0->sx, arg0->sy, arg0->sz, arg0->rx, arg0->ry, arg0->rz);
     func_150A7A48(mtx1, mtx2, mtx1);
     src = arg0->src;
-    dst = arg0->dst[D_800BE9C0];
+    dst = arg0->dst[drawBufferIndex];
     for (i = 0; i < arg0->count; i++) {
         func_150A7960(mtx1, src->x, src->y, src->z, &spE8, &spE4, &spE0);
         dst->x = spE8;

@@ -219,7 +219,7 @@ extern f32 D_800A1B54;
 extern f32 D_800A1B58;
 extern f32 D_800A1B5C;
 extern Vec3f D_800A5480;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 void func_15145EA4(s32 *, s32 *, s32, s32);
 
 void func_150F5C98(u8 *arg0) {
@@ -248,7 +248,7 @@ void func_150F5C98(u8 *arg0) {
         return;
     }
     if (*(s32 *)(actor + 0x1D4) != 0) {
-        *(f32 *)(state + 8) += (D_800A1B50 + func_150ADA68() * D_800A1B54) * D_800BE9A4;
+        *(f32 *)(state + 8) += (D_800A1B50 + func_150ADA68() * D_800A1B54) * frameDelta;
         if (*(f32 *)(state + 8) > 1.0f) {
             packet.colors[0] = 0xFF;
             packet.colors[1] = 0xFF;
@@ -299,7 +299,7 @@ void func_150F5C98(u8 *arg0) {
                 packet.vector2.x = dx * scale;
                 packet.vector2.y = dy * scale;
                 packet.vector2.z = dz * scale;
-                t = func_150ADA68() * D_800BE9A4;
+                t = func_150ADA68() * frameDelta;
                 packet.flags &= ~0xC0;
                 packet.position.x = packet.vector2.x * t + start.x;
                 packet.position.y = packet.vector2.y * t + start.y;

@@ -9,7 +9,7 @@
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_150A29C8(s32, s32);
 void func_151827D0(void);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern s32 D_800D3098;
 extern u8 D_800D98F0;
 
@@ -20,8 +20,8 @@ void func_150D0730(s32 arg0) {
 
     func_151827D0();
     if (D_800D98F0 != 0) {
-        if (D_800BE9E4 < (s32)D_800D98F0) {
-            D_800D98F0 -= D_800BE9E4;
+        if (frameTicks < (s32)D_800D98F0) {
+            D_800D98F0 -= frameTicks;
             return;
         }
         D_800D98F0 = 0;

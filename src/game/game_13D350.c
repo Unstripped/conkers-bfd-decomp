@@ -63,7 +63,7 @@ extern s32 D_80082FA4;
 extern s16 D_80082FA6;
 extern s32 D_800BE620;
 extern s32 D_800BE624;
-extern void *D_800DBFF0;
+extern void *cameras;
 extern struct Game13D350Record *D_800BE628;
 extern Game13D350ViewAngles D_800DCDE0[];
 extern struct Game13D350State *D_800B0DF0;
@@ -112,30 +112,30 @@ Game13D350ViewWord *func_1510FEA0(Game13D350ViewWord *arg0, s32 arg1) {
     if (D_800C35EA == 1 && D_800C3681 != 0) {
         return arg0;
     }
-    pitch = 360.0f - (*(f32 *)((u8 *)D_800DBFF0 + D_80082FA4 * 0x9A0 + 0x388) + D_800DCDE0[D_80082FA4].pitch);
+    pitch = 360.0f - (*(f32 *)((u8 *)cameras + D_80082FA4 * 0x9A0 + 0x388) + D_800DCDE0[D_80082FA4].pitch);
     while (pitch < -180.0f) {
         pitch += 360.0f;
     }
     while (pitch >= 180.0f) {
         pitch -= 360.0f;
     }
-    yaw = 360.0f - (*(f32 *)((u8 *)D_800DBFF0 + D_80082FA4 * 0x9A0 + 0x380) + D_800DCDE0[D_80082FA4].yaw);
+    yaw = 360.0f - (*(f32 *)((u8 *)cameras + D_80082FA4 * 0x9A0 + 0x380) + D_800DCDE0[D_80082FA4].yaw);
     while (yaw < 0.0f) {
         yaw += 360.0f;
     }
     while (yaw >= 360.0f) {
         yaw -= 360.0f;
     }
-    roll = *(f32 *)((u8 *)D_800DBFF0 + D_80082FA4 * 0x9A0 + 0x5EC) + D_800DCDE0[D_80082FA4].roll;
+    roll = *(f32 *)((u8 *)cameras + D_80082FA4 * 0x9A0 + 0x5EC) + D_800DCDE0[D_80082FA4].roll;
     while (roll < -180.0f) {
         roll += 360.0f;
     }
     while (roll >= 180.0f) {
         roll -= 360.0f;
     }
-    x = *(f32 *)((u8 *)D_800DBFF0 + D_80082FA4 * 0x9A0 + 0x2F8);
-    y = *(f32 *)((u8 *)D_800DBFF0 + D_80082FA4 * 0x9A0 + 0x2FC);
-    z = *(f32 *)((u8 *)D_800DBFF0 + D_80082FA4 * 0x9A0 + 0x300);
+    x = *(f32 *)((u8 *)cameras + D_80082FA4 * 0x9A0 + 0x2F8);
+    y = *(f32 *)((u8 *)cameras + D_80082FA4 * 0x9A0 + 0x2FC);
+    z = *(f32 *)((u8 *)cameras + D_80082FA4 * 0x9A0 + 0x300);
     if (D_800C3682 != 0) {
         record = (u8 *)D_800BE628 + D_80082FA4 * 0x180;
         return (Game13D350ViewWord *)func_15110544((struct Game13D350Command *)arg0,
@@ -182,7 +182,7 @@ typedef struct Game13D350Command {
 } Game13D350Command;
 
 Game13D350Command *func_15110544(Game13D350Command *, s32, s32, s32, s32, s32, s32, u8);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern s32 D_80082FA4;
 extern s32 D_800BE620;
 extern s32 D_800BE624;
@@ -197,12 +197,12 @@ Game13D350Command *func_151103C8(Game13D350Command *arg0, s32 arg1, s32 arg2, s3
                          (s32)(*(f32 *)((u8 *)record + 0x30) - 1.0f),
                          (s32)*(f32 *)((u8 *)record + 0x28),
                          D_800DBEA8[0], D_800DBEA8[1], D_800DBEA8[2]);
-    if (D_80082FA0 != 0 && D_80082FA4 == 0) {
+    if (maxPlayerIndex != 0 && D_80082FA4 == 0) {
         { Game13D350Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
         arg0 = func_1501A490(arg0, 0xFF, 0, 0, 0, 0);
         { Game13D350Command *command = arg0++; command->w0 = 0xF7000000; command->w1 = 0x10001; }
         arg0 = func_1501A6CC(arg0, 0, (D_800BE624 >> 1) - 6, D_800BE620, (D_800BE624 >> 1) + 6);
-        if (D_80082FA0 != 1) {
+        if (maxPlayerIndex != 1) {
             arg0 = func_1501A6CC(arg0, (D_800BE620 >> 1) - 1, 0, (D_800BE620 >> 1) + 1, D_800BE624);
         }
     }
@@ -223,7 +223,6 @@ Game13D350Command *func_15110544(Game13D350Command *arg0, s32 arg1, s32 arg2, s3
 }
 extern s32 D_800BE9F0;
 extern u8 D_800DBEA8[];
-extern void *D_800DBFF0;
 extern s32 D_800BE620;
 extern s32 D_800BE624;
 
@@ -232,7 +231,7 @@ s32 func_15110600(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     if ((D_800BE9F0 == 0x1B) || (D_800BE9F0 == 0x1E) ||
         ((D_800BE9F0 == 0x31) &&
-         (*(u8 *)((u8 *)*(void **)((u8 *)D_800DBFF0 + 0x3D4) + 0x78) == 3))) {
+         (*(u8 *)((u8 *)*(void **)((u8 *)cameras + 0x3D4) + 0x78) == 3))) {
         temp_v0 = D_800DBEA8;
         arg0 = (s32)func_15110544((void *)arg0, 2, 0, D_800BE620 - 2,
                                    D_800BE624, temp_v0[0], temp_v0[1], temp_v0[2]);
@@ -243,7 +242,6 @@ s32 func_15110600(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * func_1501A490(void *, s16, s32, s32, s32, s32);
 void *func_1501A680(void *);                        /* extern */
 void *func_1501A6CC(void *, s32, s32, s32, s32);    /* extern */
-extern s32 D_80082FA0;
 extern s32 D_80082FA4;
 extern s32 D_800BE620;
 extern s32 D_800BE624;
@@ -262,12 +260,12 @@ Game13D350Command *func_151106A8(Game13D350Command *arg0) {
         { Game13D350Command *command = arg0++; command->w0 = _SHIFTL(0xF6, 24, 8) | _SHIFTL(D_800BE620 - 2, 14, 10) | _SHIFTL(D_800BE624, 2, 10); command->w1 = _SHIFTL(2, 14, 10) | _SHIFTL(0, 2, 10); }
         { Game13D350Command *command = arg0++; command->w0 = _SHIFTL(0xE7, 24, 8); command->w1 = 0; }
         arg0 = func_1501A680(arg0);
-        if (D_80082FA0 != 0) {
+        if (maxPlayerIndex != 0) {
             { Game13D350Command *command = arg0++; command->w0 = _SHIFTL(0xE7, 24, 8); command->w1 = 0; }
             arg0 = func_1501A490(arg0, 0xFF, 0, 0, 0, 0);
             { Game13D350Command *command = arg0++; command->w0 = 0xF7000000; command->w1 = 0x10001; }
             arg0 = func_1501A6CC(arg0, 0, (D_800BE624 >> 1) - 6, D_800BE620, (D_800BE624 >> 1) + 6);
-            if (D_80082FA0 != 1) {
+            if (maxPlayerIndex != 1) {
                 arg0 = func_1501A6CC(arg0, (D_800BE620 >> 1) - 1, 0, (D_800BE620 >> 1) + 1, D_800BE624);
             }
             if (D_800BEAC2 != 0) {

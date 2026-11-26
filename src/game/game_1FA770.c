@@ -180,7 +180,7 @@ typedef struct Game1FA770Particle {
     u8 pad10[0xC];
 } Game1FA770Particle;
 
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_151CD674(u8 *actor) {
     u8 *owner;
@@ -210,11 +210,11 @@ s32 func_151CD674(u8 *actor) {
             }
             particle = &particles[cursor];
             velocity = particle->velocity;
-            step = D_800BE9A4;
+            step = frameDelta;
             travel = velocity * step;
             squared = step * step;
             particle->y = particle->y + (travel + acceleration * squared);
-            particle->velocity = (f32)velocity + gravity * D_800BE9A4;
+            particle->velocity = (f32)velocity + gravity * frameDelta;
             if (particle->y < *(f32 *)(owner + 0x44)) {
                 if (cursor != *(s8 *)(actor + 0x2D)) {
                     do {
@@ -243,7 +243,6 @@ extern f32 D_800AAFD4;
 extern f32 D_800AAFD8;
 extern f32 D_800AAFDC;
 extern f32 D_800AAFE0;
-extern f32 D_800BE9A4;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151CD7BC CURRENT (5037) */
 s32 func_151CD7BC(u8 *arg0) {
@@ -280,14 +279,14 @@ s32 func_151CD7BC(u8 *arg0) {
 
     temp_s1 = (void *)(*(void **)((u8 *)arg0 + 0x98));
     temp_s3 = *(u8 **)((u8 *)arg0 + 0x94);
-    *(f32 *)((u8 *)temp_s1 + 8) = (f32) (*(f32 *)((u8 *)temp_s1 + 8) + (*(f32 *)((u8 *)temp_s1 + 0x10) * D_800BE9A4));
-    *(f32 *)((u8 *)temp_s1 + 0xC) = (f32) (*(f32 *)((u8 *)temp_s1 + 0xC) + (*(f32 *)((u8 *)temp_s1 + 0x14) * D_800BE9A4));
+    *(f32 *)((u8 *)temp_s1 + 8) = (f32) (*(f32 *)((u8 *)temp_s1 + 8) + (*(f32 *)((u8 *)temp_s1 + 0x10) * frameDelta));
+    *(f32 *)((u8 *)temp_s1 + 0xC) = (f32) (*(f32 *)((u8 *)temp_s1 + 0xC) + (*(f32 *)((u8 *)temp_s1 + 0x14) * frameDelta));
     *(f32 *)((u8 *)temp_s1 + 8) = func_15144B68(*(f32 *)((u8 *)temp_s1 + 8));
     *(f32 *)((u8 *)temp_s1 + 0xC) = func_15144B68(*(f32 *)((u8 *)temp_s1 + 0xC));
-    *(f32 *)((u8 *)temp_s1 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x2C) + (*(f32 *)((u8 *)temp_s1 + 0x30) * D_800BE9A4));
+    *(f32 *)((u8 *)temp_s1 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x2C) + (*(f32 *)((u8 *)temp_s1 + 0x30) * frameDelta));
     *(f32 *)((u8 *)temp_s1 + 0x2C) = func_15144B68(*(f32 *)((u8 *)temp_s1 + 0x2C));
-    *(f32 *)((u8 *)temp_s1 + 0x40) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x40) + (D_800AAFC8 * D_800BE9A4));
-    *(f32 *)((u8 *)temp_s1 + 0x3C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x3C) + ((D_800AAFCC + (func_150ADA68() * D_800AAFD0)) * D_800AAFD4 * D_800BE9A4));
+    *(f32 *)((u8 *)temp_s1 + 0x40) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x40) + (D_800AAFC8 * frameDelta));
+    *(f32 *)((u8 *)temp_s1 + 0x3C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x3C) + ((D_800AAFCC + (func_150ADA68() * D_800AAFD0)) * D_800AAFD4 * frameDelta));
     if (*(f32 *)((u8 *)temp_s1 + 0x3C) >= 16384.0f) {
         do {
             *(f32 *)((u8 *)temp_s1 + 0x3C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x3C) - 16384.0f);
@@ -297,7 +296,7 @@ s32 func_151CD7BC(u8 *arg0) {
     if (temp_fv0 > 1.0f) {
         temp_fs4 = 1.0f / temp_fv0;
         temp_v0 = (void *)(temp_s1 + 0x18);
-        temp_ft4 = *(f32 *)((u8 *)temp_s1 + 0x20) + D_800BE9A4;
+        temp_ft4 = *(f32 *)((u8 *)temp_s1 + 0x20) + frameDelta;
         spAC = -(temp_ft4 * temp_fs4);
         position = *(Position *)(temp_s1 + 0x18);
         spB0 = temp_ft4;
@@ -330,9 +329,9 @@ s32 func_151CD7BC(u8 *arg0) {
                 *(f32 *)((u8 *)temp_v0_2 + 8) = position.z;
                 var_fa0 += stepPhase;
                 var_fa1 += stepAngle;
-                step = D_800BE9A4;
+                step = frameDelta;
                 *(f32 *)(temp_v0_2 + 4) = *(f32 *)(temp_v0_2 + 4) + ((baseVelocity * step) + (acceleration * (step * step)));
-                *(f32 *)(temp_v0_2 + 0xC) = baseVelocity + (gravity * D_800BE9A4);
+                *(f32 *)(temp_v0_2 + 0xC) = baseVelocity + (gravity * frameDelta);
                 *(s8 *)((u8 *)arg0 + 0x2E) = (s8) (*(s8 *)((u8 *)arg0 + 0x2E) + 1);
                 if (*(u8 *)((u8 *)arg0 + 0x25) == *(s8 *)((u8 *)arg0 + 0x2E)) {
                     *(s8 *)((u8 *)arg0 + 0x2E) = 0;

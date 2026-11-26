@@ -97,7 +97,7 @@ void func_15141250(Game1411E4State *arg0) {
     D_800DC9F0 -= 1;
     (*(void (**)(Game1411E4State *))(D_80089FE4 + (arg0->field_168 * 4)))(arg0);
 }
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern s32 D_800A5168[];
 extern s32 D_800BE620;
 extern s32 D_800BE624;
@@ -125,7 +125,7 @@ void func_151412BC(void) {
                     if (flags & 0x10) {
                         s32 index = 0;
                         u8 *data = object + 0x110;
-                        if (D_80082FA0 >= 0) {
+                        if (maxPlayerIndex >= 0) {
                             do {
                                 s32 x = *(s32 *)(data + 0x24 + index * 4);
                                 s32 y;
@@ -137,7 +137,7 @@ void func_151412BC(void) {
                                     *(s16 *)(data + 0x4C + index * 2) = 0x7FFF;
                                 }
                                 index = (index + 1) & 0xFF;
-                            } while (index <= D_80082FA0);
+                            } while (index <= maxPlayerIndex);
                         }
                     }
                 }
@@ -181,7 +181,7 @@ void func_1514143C(void *arg0) {
     }
 }
 f32 func_150ADA68();                                /* extern */
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_15141478(u8 *arg0) {
     struct Range { f32 base, low, high, target, timer, period, rate; };
@@ -189,7 +189,7 @@ s32 func_15141478(u8 *arg0) {
     struct Output *out = (struct Output *)(arg0 + 0x110);
     struct Range *range = (struct Range *)(arg0 + 0x170);
 
-    range->timer -= D_800BE9A4;
+    range->timer -= frameDelta;
     if (range->timer < 0.0f) {
         range->timer = func_150ADA68() * range->period;
         if (func_150ADA20() & 3) {
@@ -204,7 +204,6 @@ s32 func_15141478(u8 *arg0) {
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
 f32 func_15144B68(f32);                             /* extern */
-extern f32 D_800BE9A4;
 
 s32 func_15141564(u8 *arg0) {
     typedef struct {
@@ -221,7 +220,7 @@ s32 func_15141564(u8 *arg0) {
     factor = func_15047D60(temp_v1->value);
     *(f32 *)((u8 *)arg0 + 0x158) =
         temp_v1->base + temp_v1->scale * factor;
-    temp_v1->value = temp_v1->value + temp_v1->velocity * D_800BE9A4;
+    temp_v1->value = temp_v1->value + temp_v1->velocity * frameDelta;
     sp18 = temp_v1;
     temp_v1->value = func_15144B68(temp_v1->value);
     return 1;
@@ -252,7 +251,7 @@ s32 func_151415D4(void *arg0) {
         a->unk158 = m->unk4 + (m->unk8 * d);
 
     }
-    m->unkC = m->unkC + D_800BE9A4;
+    m->unkC = m->unkC + frameDelta;
 
     while (m->unk1C < m->unkC) {
         m->unkC = m->unkC - m->unk1C;

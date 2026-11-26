@@ -70,14 +70,14 @@ typedef struct GameDF2D0Extension {
 } GameDF2D0Extension;
 
 f32 func_150ADA68(void);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_150B1F90(void *arg0) {
     GameDF2D0Packet *state;
     GameDF2D0Descriptor packet;
 
     state = (GameDF2D0Packet *)((u8 *)arg0 + 0x28);
-    state->field_C += (0.0786f + func_150ADA68() * 0.0346f) * D_800BE9A4;
+    state->field_C += (0.0786f + func_150ADA68() * 0.0346f) * frameDelta;
     if (state->field_C > 1.0f) {
         GameDF2D0Extension extension;
         extension.fieldC = 0.979401f;

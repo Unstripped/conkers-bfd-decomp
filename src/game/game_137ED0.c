@@ -16,7 +16,7 @@ void func_1510AA20(s32 arg0) {
 /* Call context: func_15114D24: unique active declaration in the allowed source */
 void func_15114D24(s32, s32, s32, s16, s32, s32);
 extern s32 D_800BE3E4;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1510AA44 CURRENT (3310) */
 void func_1510AA44(void *arg0) {
@@ -52,7 +52,7 @@ void func_1510AA44(void *arg0) {
     if (var_v1 < 0) {
         var_v1 += 0x3C;
     }
-    temp_t9 = var_v0 + D_800BE9E4;
+    temp_t9 = var_v0 + frameTicks;
     *counter = temp_t9;
     var_v0_2 = temp_t9;
     if (temp_t9 >= 0x278D00) {
@@ -107,13 +107,12 @@ f32 func_15047C00(f32);                             /* extern */
 extern f32 D_800A26B0;
 extern f32 D_800A26B4;
 extern f32 D_800A26B8;
-extern s32 D_800BE9E4;
 
 void func_1510ADD8(void *arg0) {
     f32 temp_fv0;
     f32 temp_fv1;
 
-    *(f32 *)((u8 *)arg0 + 0x80) = (f32) (*(f32 *)((u8 *)arg0 + 0x80) + ((D_800A26B0 * (f32) D_800BE9E4) / 60.0f));
+    *(f32 *)((u8 *)arg0 + 0x80) = (f32) (*(f32 *)((u8 *)arg0 + 0x80) + ((D_800A26B0 * (f32) frameTicks) / 60.0f));
     temp_fv0 = func_15047C00(*(f32 *)((u8 *)arg0 + 0x80));
     temp_fv1 = temp_fv0 * 10.0f;
     *(f32 *)((u8 *)arg0 + 0x60) = *(f32 *)((u8 *)arg0 + 0) - temp_fv1;

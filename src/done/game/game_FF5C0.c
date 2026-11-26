@@ -39,14 +39,14 @@ void func_150D2110(s16 arg0, f32 arg1, f32 arg2, u8 arg3, u8 arg4,
         func_10022EC0((u8 *)temp_v0 + 0x28, &packet, sizeof(packet));
     }
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 void func_1515D4D4(s32, s32, s32, u8);
 
 void func_150D21CC(void *arg0) {
     GameFF5C0Packet *packet;
 
     packet = (GameFF5C0Packet *)((u8 *)arg0 + 0x28);
-    packet->field4 += D_800BE9A4;
+    packet->field4 += frameDelta;
     while (packet->field4 > packet->field10) {
         packet->field4 -= packet->field10;
     }
@@ -109,13 +109,13 @@ typedef struct GameFF5C0Controller {
     GameFF5C0SpawnParams params;
 } GameFF5C0Controller;
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150D2374(GameFF5C0Controller *arg0) {
     s16 temp_a0;
     GameFF5C0SpawnParams *temp_v1;
 
-    arg0->params.next_delay -= D_800BE9E4;
+    arg0->params.next_delay -= frameTicks;
     if (arg0->params.next_delay < 0) {
         temp_v1 = &arg0->params;
         temp_a0 = (func_150ADA20() % (u32)(temp_v1->random_id + 1))

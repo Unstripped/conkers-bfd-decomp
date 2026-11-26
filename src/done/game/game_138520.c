@@ -75,7 +75,7 @@ void func_1510B128(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
 void func_1510B128(s32, f32, f32, f32, f32);
 extern f32 D_800D9AC0[];
 extern s8 D_800D9AF0;
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 
 void func_1510B32C(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     void *temp_v0;
@@ -90,7 +90,7 @@ void func_1510B32C(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 void func_1510B3B0(void) {
     s32 i;
 
-    for (i = 0; i <= D_80082FA0; i++) {
+    for (i = 0; i <= maxPlayerIndex; i++) {
         if (D_800D9AC0[i * 3] != -1.0f) {
             func_1510B128(i, D_800D9AC0[i * 3 + 1], D_800D9AC0[i * 3 + 2], D_800D9AC0[i * 3], 0.0f);
             D_800D9AC0[i * 3] = -1.0f;
@@ -125,7 +125,7 @@ void func_1510B51C(void) {
     s32 offset;
     s32 index;
 
-    for (index = 0; index <= D_80082FA0; index++) {
+    for (index = 0; index <= maxPlayerIndex; index++) {
         entry = &D_800D9AF8[index * 2];
         if (entry[0] != -1.0f) {
             offset = index * 0x180;
@@ -141,10 +141,10 @@ void func_1510B51C(void) {
 void func_150A7790(void *, s32);
 void func_15047F00(void *, void *, f32, f32, f32, f32, f32);
 extern s32 D_800BE628;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 void func_1510B5F8(s32 arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
     func_15047F00((u8 *)D_800BE628 + arg0 * 0x180 + 0xBC, arg1, arg2, arg3, arg4, arg5, arg6);
     func_150A7790((u8 *)D_800BE628 + arg0 * 0x180 + 0xBC,
-                  (s32)((u8 *)D_800BE628 + arg0 * 0x180 + (D_800BE9C0 << 6) + 0x100));
+                  (s32)((u8 *)D_800BE628 + arg0 * 0x180 + (drawBufferIndex << 6) + 0x100));
 }

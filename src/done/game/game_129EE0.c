@@ -10,7 +10,7 @@ void func_15164F0C(u8, s32, void *, u8, s32);
 void func_150FCBC0(u8);
 void *func_151D8868(s8 *, s32, u8, s32);
 extern u8 D_1000EC24[];
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 
 void func_150FCA30(void) {
     s8 spawn[11];
@@ -26,11 +26,11 @@ void func_150FCA30(void) {
     func_1000FA64(0x2B6, 0x5EF, 0x3B3, -0xA49, 0x6D60, 0x2328, 0x1B58,
                   D_1000EC24, 0x5A, 0, 0, 0);
     index = 0;
-    if (D_80082FA0 + 1 > 0) {
+    if (maxPlayerIndex + 1 > 0) {
         do {
             func_15164F0C(4, (u8)index, 0, 0xFF, 1);
             index++;
-        } while (D_80082FA0 >= index);
+        } while (maxPlayerIndex >= index);
     }
     spawn[0] = 1;
     *(s16 *)&spawn[2] = 0x64;

@@ -59,7 +59,7 @@ u8 *func_1516C878(void *arg0, s32 arg1, s16 arg2) {
 void *func_150417AC(void *, f32, f32, void *, s32, s32, s32, s32, f32, f32, s32);
 void func_150428D4(void *, s32 *, s32 *, s32 *);
 extern u8 D_800859A0[];
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u8 *D_800BE9C8[];
 extern s32 D_800BEBA4;
 
@@ -115,7 +115,7 @@ void *func_1516C934(u8 *arg0, Game197F20Text *arg1, u8 arg2, u8 arg3, u8 arg4, u
         } while (next == 10);
     }
     do {
-        full = (D_800BEBA4 < ((s32)(arg0 - D_800BE9C8[D_800BE9C0]) >> 3)) ? 1 : 0;
+        full = (D_800BEBA4 < ((s32)(arg0 - D_800BE9C8[drawBufferIndex]) >> 3)) ? 1 : 0;
         if (full != 0) {
             return original;
         }
@@ -202,7 +202,7 @@ typedef struct Game197F20Heading {
 } Game197F20Heading;
 
 extern void *D_800BE628;
-extern struct108 *D_800DBFF0;
+extern struct108 *cameras;
 extern Game197F20Heading D_800CC310[];
 extern u16 D_8009055C[];
 extern u16 D_8009057C[];
@@ -240,7 +240,7 @@ void func_1516CC58(Game197F20Camera *arg0) {
         if (arg0->initialised == 0) {
             arg0->baseX = x;
             arg0->baseY = y;
-            arg0->yaw = D_800CC310[arg0->config->index9].value - D_800DBFF0->unk37C - 180.0f;
+            arg0->yaw = D_800CC310[arg0->config->index9].value - cameras->unk37C - 180.0f;
             arg0->initialised = 1;
         }
         value = arg0->yaw;

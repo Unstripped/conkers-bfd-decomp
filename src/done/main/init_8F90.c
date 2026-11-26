@@ -27,7 +27,7 @@ typedef struct {
     AudioBufferState *freeAnchor;
 } AudioBankManager;
 
-extern AudioBankManager D_800406A0;
+extern AudioBankManager audioBankManager;
 
 typedef struct AudioTaskRecord AudioTaskRecord;
 typedef s32 (*ALDMAproc)(s32 addr, s32 len, void *state);
@@ -235,7 +235,7 @@ void func_80008F90(AudioDriverConfig *c, s32 pri, AudioDeviceConfig *amc) {
     func_80023790(&D_8003E5D0, D_8003E5E8, 8);
     func_80023790(&D_80041298, D_800412B0, 0x20);
     func_80023790(&D_800416F0, D_80041708, 0x28);
-    func_800037F0((ThreadState *)D_8003E3A0, 4, D_10009400, 0, &D_800406A0, pri);
+    func_800037F0((ThreadState *)D_8003E3A0, 4, D_10009400, 0, &audioBankManager, pri);
     D_8002AE40 = 1;
     func_80022A60((ThreadState *)D_8003E3A0);
 }
@@ -585,7 +585,7 @@ void func_80009BE4(void *arg0) {
 
         *ownerSlot = record->savedValue;
     }
-    if (record == D_800406A0.active) {
+    if (record == audioBankManager.active) {
         D_800406A4 = record->next;
     }
     if (record->next != 0) {
@@ -594,9 +594,9 @@ void func_80009BE4(void *arg0) {
     if (record->prev != 0) {
         record->prev->next = record->next;
     }
-    if (D_800406A0.freeAnchor != 0) {
+    if (audioBankManager.freeAnchor != 0) {
         AudioBufferState *linkNode = record;
-        AudioBufferState *linkAfter = D_800406A0.freeAnchor;
+        AudioBufferState *linkAfter = audioBankManager.freeAnchor;
 
         linkNode->next = linkAfter->next;
         linkNode->prev = linkAfter;
@@ -635,9 +635,9 @@ void *func_80009CBC(void *arg0, s32 mode) {
         } else {
             size = (value & 0xFF & ~1) << 6;
         }
-        record = D_800406A0.base;
+        record = audioBankManager.base;
         if (record == 0) {
-            record = D_800406A0.active;
+            record = audioBankManager.active;
             while (record != 0) {
                 if (record->count == 0 && record->field16 == 0 && record->state == 2) {
                     reuse = record;
@@ -651,7 +651,7 @@ void *func_80009CBC(void *arg0, s32 mode) {
                 func_800043B4(reuse->buffer, 4);
                 reuse->buffer = 0;
                 reuse->ownerSlot = 0;
-                if (reuse == D_800406A0.active) {
+                if (reuse == audioBankManager.active) {
                     D_800406A4 = reuse->next;
                 }
                 {
@@ -666,7 +666,7 @@ void *func_80009CBC(void *arg0, s32 mode) {
                 }
             }
         } else {
-            D_800406A0.base = record->next;
+            audioBankManager.base = record->next;
             {
                 AudioBufferState *element = record;
 
@@ -681,9 +681,9 @@ void *func_80009CBC(void *arg0, s32 mode) {
         if (record != 0) {
             record->next = 0;
             record->prev = 0;
-            if (D_800406A0.pending != 0) {
+            if (audioBankManager.pending != 0) {
                 AudioBufferState *linkNode = record;
-                AudioBufferState *linkAfter = D_800406A0.pending;
+                AudioBufferState *linkAfter = audioBankManager.pending;
 
                 linkNode->next = linkAfter->next;
                 linkNode->prev = linkAfter;
@@ -692,7 +692,7 @@ void *func_80009CBC(void *arg0, s32 mode) {
                 }
                 linkAfter->next = linkNode;
             } else {
-                D_800406A0.pending = record;
+                audioBankManager.pending = record;
                 record->next = 0;
                 record->prev = 0;
             }
@@ -737,12 +737,12 @@ void *func_80009CBC(void *arg0, s32 mode) {
 void *D_10009CBC(void *, s32);
 
 ConkerBankFetch func_80009FFC(void) {
-    if (D_800406A0.initialized == 0) {
-        D_800406A0.active = 0;
-        D_800406A0.base = D_80040AC8;
-        D_800406A0.pending = 0;
-        D_800406A0.freeAnchor = 0;
-        D_800406A0.initialized = 1;
+    if (audioBankManager.initialized == 0) {
+        audioBankManager.active = 0;
+        audioBankManager.base = D_80040AC8;
+        audioBankManager.pending = 0;
+        audioBankManager.freeAnchor = 0;
+        audioBankManager.initialized = 1;
     }
     return D_10009CBC;
 }
@@ -782,13 +782,13 @@ void func_8000A03C(void) {
     message = 0;
     for (i = 0; i < D_8002AE50; i++) {
         if (func_80023440(&D_800416F0, &message, 0) != -1) {
-            record = D_800406A0.pending;
+            record = audioBankManager.pending;
             received++;
             found = 0;
             while (record != 0 && found == 0) {
                 if (record->buffer == ((TransferIoMessage *)message)->dramAddress) {
-                    if (record == D_800406A0.pending) {
-                        D_800406A0.pending = record->next;
+                    if (record == audioBankManager.pending) {
+                        audioBankManager.pending = record->next;
                     }
                     {
                         AudioBufferState *element = record;
@@ -802,9 +802,9 @@ void func_8000A03C(void) {
                     }
                     record->next = 0;
                     record->prev = 0;
-                    if (D_800406A0.active != 0) {
+                    if (audioBankManager.active != 0) {
                         AudioBufferState *linkNode = record;
-                        AudioBufferState *linkAfter = D_800406A0.active;
+                        AudioBufferState *linkAfter = audioBankManager.active;
 
                         linkNode->next = linkAfter->next;
                         linkNode->prev = linkAfter;
@@ -813,7 +813,7 @@ void func_8000A03C(void) {
                         }
                         linkAfter->next = linkNode;
                     } else {
-                        D_800406A0.active = record;
+                        audioBankManager.active = record;
                         record->next = 0;
                         record->prev = 0;
                     }
@@ -834,7 +834,7 @@ void func_8000A03C(void) {
         }
     }
     D_8002AE50 -= received;
-    record = D_800406A0.freeAnchor;
+    record = audioBankManager.freeAnchor;
     if (record != 0) {
         do {
             busy = 0;
@@ -854,8 +854,8 @@ void func_8000A03C(void) {
                 record->state = 0;
                 func_80004074((s32)record->buffer);
                 record->ownerSlot = 0;
-                if (record == D_800406A0.freeAnchor) {
-                    D_800406A0.freeAnchor = next;
+                if (record == audioBankManager.freeAnchor) {
+                    audioBankManager.freeAnchor = next;
                 }
                 {
                     AudioBufferState *element = record;
@@ -867,9 +867,9 @@ void func_8000A03C(void) {
                         element->prev->next = element->next;
                     }
                 }
-                if (D_800406A0.base != 0) {
+                if (audioBankManager.base != 0) {
                     AudioBufferState *linkNode = record;
-                    AudioBufferState *linkAfter = D_800406A0.base;
+                    AudioBufferState *linkAfter = audioBankManager.base;
 
                     linkNode->next = linkAfter->next;
                     linkNode->prev = linkAfter;
@@ -880,7 +880,7 @@ void func_8000A03C(void) {
                     record = next;
                     continue;
                 } else {
-                    D_800406A0.base = record;
+                    audioBankManager.base = record;
                     record->next = 0;
                     record->prev = 0;
                 }
@@ -899,7 +899,7 @@ void func_8000A348(void) {
     AudioBufferState *anchor;
     s32 *ownerSlot;
 
-    record = D_800406A0.active;
+    record = audioBankManager.active;
     if (record != 0) {
         do {
             next = record->next;
@@ -907,8 +907,8 @@ void func_8000A348(void) {
                 ownerSlot = record->ownerSlot;
                 *ownerSlot = record->savedValue;
                 record->ownerSlot = 0;
-                if (record == D_800406A0.active) {
-                    D_800406A0.active = next;
+                if (record == audioBankManager.active) {
+                    audioBankManager.active = next;
                 }
                 if (record->next != 0) {
                     record->next->prev = record->prev;
@@ -916,7 +916,7 @@ void func_8000A348(void) {
                 if (record->prev != 0) {
                     record->prev->next = record->next;
                 }
-                anchor = D_800406A0.freeAnchor;
+                anchor = audioBankManager.freeAnchor;
                 if (anchor != 0) {
                     {
                         AudioBufferState *linkNode = record;
@@ -932,7 +932,7 @@ void func_8000A348(void) {
                         linkAfter->next = linkNode;
                     }
                 } else {
-                    D_800406A0.freeAnchor = record;
+                    audioBankManager.freeAnchor = record;
                     record->next = 0;
                     record->prev = 0;
                 }

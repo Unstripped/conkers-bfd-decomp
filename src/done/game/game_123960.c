@@ -48,7 +48,7 @@ void func_15143134(f32 *, f32 *, s32);
 s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 f32 func_150ADA68(void);
 extern f32 D_800A1B30[3];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150F64DC(Game123960Object *arg0) {
     Game123960Effect *effect;
@@ -62,7 +62,7 @@ void func_150F64DC(Game123960Object *arg0) {
         return;
     }
     if (actor->transform != 0 && !(actor->flags & 2)) {
-        effect->timer -= D_800BE9E4;
+        effect->timer -= frameTicks;
         if (effect->timer < 0) {
             func_10010F88(0x679, 0x18CE, 0, 0, 0, (s32)actor->position[0],
                 (s32)actor->position[1], (s32)actor->position[2], 0x7918, 0x7D00);

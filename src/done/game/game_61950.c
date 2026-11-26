@@ -24,7 +24,7 @@ typedef struct Game61950Actor {
     u8 pad2E8[0x44];
 } Game61950Actor;
 
-extern Game61950Actor D_800CC2D0[];
+extern Game61950Actor actors[];
 extern u8 D_800CC2D4[];
 void func_1503B9BC(void);
 
@@ -32,10 +32,10 @@ s16 *func_150344A0(s16 *arg0, s32 arg1) {
     s32 value;
 
     arg0[0] = 0x12;
-    value = D_800CC2D0[arg1].field_2E6;
+    value = actors[arg1].field_2E6;
     arg0[1] = value * 3.640889f;
     arg0[2] = 0xE;
-    value = -D_800CC2D0[arg1].field_2E4;
+    value = -actors[arg1].field_2E4;
     arg0[3] = value * 3.640889f;
     return arg0 + 4;
 }
@@ -59,14 +59,14 @@ void func_15036310(s32, s32, s32, s32);
 extern u8 D_800BE616;
 
 void func_150345E4(s32 arg0) {
-    if (D_800CC2D0[arg0].matrices != 0) {
-        if (D_800CC2D0[arg0].field_0 == 1 || D_800CC2D0[arg0].mode == 7) {
+    if (actors[arg0].matrices != 0) {
+        if (actors[arg0].field_0 == 1 || actors[arg0].mode == 7) {
             func_1503453C(arg0);
         }
-        if (D_800CC2D0[arg0].field_0 == 0x22) {
+        if (actors[arg0].field_0 == 0x22) {
             func_1503453C(arg0);
         }
-        switch (D_800CC2D0[arg0].kind) {
+        switch (actors[arg0].kind) {
         case 4:
             if (D_800BE616 == 0) {
                 func_15036310(0, arg0, 9, 0);
@@ -75,13 +75,13 @@ void func_150345E4(s32 arg0) {
             }
             break;
         case 0x70:
-            func_15034EB4(&D_800CC2D0[arg0], 10, 11);
+            func_15034EB4(&actors[arg0], 10, 11);
             return;
         case 0x7B:
-            func_150F1A00(&D_800CC2D0[arg0]);
+            func_150F1A00(&actors[arg0]);
             return;
         case 0x60:
-            func_150DFDA4(&D_800CC2D0[arg0]);
+            func_150DFDA4(&actors[arg0]);
             break;
         }
     }
@@ -122,7 +122,7 @@ void func_150347E8(void) {
     Game61950Actor *end;
 
     if (D_800BEAC0 == 0) {
-        actor = D_800CC2D0;
+        actor = actors;
         end = &D_800D121C;
         do {
             if ((actor->field_0 != 0) && (actor->field_9C != 0)) {

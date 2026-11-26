@@ -43,7 +43,7 @@ void *func_10022EC0(void *, const void *, u32);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern Game1BBFC0Camera *D_800DBFF0;
+extern Game1BBFC0Camera *cameras;
 
 void *func_1518EB10(Game1BBFC0Beam *arg0, s16 arg1) {
     Game1BBFC0Vertex *vertices;
@@ -75,7 +75,7 @@ void *func_1518EB10(Game1BBFC0Beam *arg0, s16 arg1) {
     tip.x = arg0->start.x + dx * progress;
     tip.y = arg0->start.y + dy * progress;
     tip.z = arg0->start.z + dz * progress;
-    eye = &D_800DBFF0[arg1].position;
+    eye = &cameras[arg1].position;
     dx = tip.x - arg0->start.x;
     dy = tip.y - arg0->start.y;
     dz = tip.z - arg0->start.z;
@@ -137,7 +137,7 @@ void *func_1518EB10(Game1BBFC0Beam *arg0, s16 arg1) {
     vertices->flag = 0;
     return result;
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_1518EF54(Game1BBFC0Beam *arg0) {
     Game1BBFC0Motion *motion = &arg0->motion;
@@ -146,11 +146,11 @@ s32 func_1518EF54(Game1BBFC0Beam *arg0) {
     f32 dz;
 
     motion->velocity.x *= motion->drag;
-    motion->velocity.y += motion->gravity * D_800BE9A4;
+    motion->velocity.y += motion->gravity * frameDelta;
     motion->velocity.z *= motion->drag;
-    dx = motion->velocity.x * D_800BE9A4;
-    dy = motion->velocity.y * D_800BE9A4;
-    dz = motion->velocity.z * D_800BE9A4;
+    dx = motion->velocity.x * frameDelta;
+    dy = motion->velocity.y * frameDelta;
+    dz = motion->velocity.z * frameDelta;
     arg0->start.x += dx;
     arg0->start.y += dy;
     arg0->start.z += dz;
@@ -163,7 +163,6 @@ s32 func_1518EF54(Game1BBFC0Beam *arg0) {
     return 1;
 }
 
-extern f32 D_800BE9A4;
 
 s32 func_1518F058(void *arg0) {
     u8 *base = arg0;
@@ -174,11 +173,11 @@ s32 func_1518F058(void *arg0) {
 
     temp_fv0 = *(f32 *)(base + 0x150);
     *(f32 *)(base + 0x140) = (f32) (*(f32 *)(base + 0x140) * temp_fv0);
-    *(f32 *)(base + 0x144) = (f32) ((*(f32 *)(base + 0x14C) * D_800BE9A4) + *(f32 *)(base + 0x144));
+    *(f32 *)(base + 0x144) = (f32) ((*(f32 *)(base + 0x14C) * frameDelta) + *(f32 *)(base + 0x144));
     *(f32 *)(base + 0x148) = (f32) (*(f32 *)(base + 0x148) * temp_fv0);
-    temp_fa0 = *(f32 *)(base + 0x140) * D_800BE9A4;
-    temp_fa1 = *(f32 *)(base + 0x144) * D_800BE9A4;
-    temp_ft4 = *(f32 *)(base + 0x148) * D_800BE9A4;
+    temp_fa0 = *(f32 *)(base + 0x140) * frameDelta;
+    temp_fa1 = *(f32 *)(base + 0x144) * frameDelta;
+    temp_ft4 = *(f32 *)(base + 0x148) * frameDelta;
     *(f32 *)(base + 0x34) = (f32) (*(f32 *)(base + 0x34) + temp_fa0);
     *(f32 *)(base + 0x38) = (f32) (*(f32 *)(base + 0x38) + temp_fa1);
     *(f32 *)(base + 0x3C) = (f32) (*(f32 *)(base + 0x3C) + temp_ft4);

@@ -36,7 +36,7 @@ extern f32 D_800A819C;
 extern f32 D_800A81A0;
 extern f32 D_800A81A4;
 extern f32 D_800A81A8;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_15192DF0(void *arg0) {
     u8 *data;
@@ -50,7 +50,7 @@ void func_15192DF0(void *arg0) {
     s16 base;
 
     data = (u8 *)arg0 + 0x28;
-    *(f32 *)(data + 8) += (792.0f + func_150ADA68() * D_800A8194) * D_800A8198 * D_800BE9A4;
+    *(f32 *)(data + 8) += (792.0f + func_150ADA68() * D_800A8194) * D_800A8198 * frameDelta;
     if (*(f32 *)(data + 8) > 1.0f) {
         owner = *(u8 **)data;
         if (*(s32 *)(owner + 0x1D4) == 0) {

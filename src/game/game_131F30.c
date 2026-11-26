@@ -25,7 +25,7 @@ typedef struct Game131F30Request {
 extern Game131F30Choices D_800A2380;
 extern Game131F30Choices D_800A238C;
 extern Game131F30Choices D_800A2398;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 extern u8 *D_800DBEF4;
 extern s32 *D_800DBF94;
 
@@ -46,7 +46,7 @@ void func_15104A80(void *arg0) {
     mask = D_800DBF94[((s32)arg0 - (s32)D_800DBEF4) / 160];
     index = 0;
     if (mask != 0) {
-        cursor = D_800CC2D0 + index * 0x2EC;
+        cursor = actors + index * 0x2EC;
         do {
             if ((*(s32 *)cursor != 0) && (mask & (1 << index))) {
                 selected = cursor;
@@ -113,8 +113,8 @@ s32 func_15046C80(f32 *, u16, f32, void *);
 s32 func_1000FD38();
 s32 D_1000EF40();
 f32 func_150ADA68(void);
-extern f32 D_800A23AC, D_800A23B0, D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 D_800A23AC, D_800A23B0, frameDelta;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15104C44 CURRENT (2390) */
 void func_15104C44(u8 *arg0) {
@@ -127,10 +127,10 @@ void func_15104C44(u8 *arg0) {
 
     state = (Game104C44State *)(arg0 + 0x28);
     if (*(volatile s16 *)(arg0 + 0x30) >= 0) {
-        state->timer -= D_800BE9E4;
+        state->timer -= frameTicks;
         if (state->timer < 0) func_1000FD38(D_1000EF40, state->owner, 0);
         if (func_151464B8(state->shape) == 0) {
-            state->pending += (D_800A23AC + func_150ADA68() * D_800A23B0) * D_800BE9A4;
+            state->pending += (D_800A23AC + func_150ADA68() * D_800A23B0) * frameDelta;
             if (state->pending > 1.0f) {
                 beam.enabled = 1;
                 beam.flag = -1;
@@ -240,13 +240,13 @@ void func_151050B0(u8 *arg0) {
         return;
     }
     spark->owner->unk14 = 0;
-    spark->timer -= D_800BE9E4;
+    spark->timer -= frameTicks;
     if (spark->timer < 0) {
         func_151494E0(NULL, 0x39);
         func_151494E0(NULL, 0x4B);
     }
     if (func_151464B8(spark->shape) == 0) {
-        spark->pending += (0.040000003f + func_150ADA68() * 0.07f) * D_800BE9A4;
+        spark->pending += (0.040000003f + func_150ADA68() * 0.07f) * frameDelta;
         if (spark->pending > 1.0f) {
             burst.scales[0] = 10.0f;
             burst.scales[1] = 15.0f;

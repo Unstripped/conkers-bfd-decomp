@@ -81,7 +81,7 @@ enum {
  * profile, or 99 when unsupported. The profile indexes D_800A3FD8,
  * D_80089A20 and D_800A3F14; it is not a bank or model ID.
  */
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 s32 func_15134070(void *arg0) {
     switch (*((u8 *)arg0 + 4)) {
     case MODEL_SHC_SOLDIER_DECORATED_UNIFORM:
@@ -218,8 +218,8 @@ typedef struct {
     f32 accumulator;
 } BloodDrip;
 
-extern s32 D_800BE9E4;
-extern u8 D_800BE9C0;
+extern s32 frameTicks;
+extern u8 drawBufferIndex;
 extern u8 D_800C35EA;
 extern void (*D_80089A70[])(f32, f32, f32, f32, f32, f32, void *);
 extern s32 (*D_80089AA0[])(void *);
@@ -245,7 +245,7 @@ void func_151342BC(BloodDrip *drip) {
 
     dead = 0;
     if (drip->flags & 4) {
-        drip->lifetime -= D_800BE9E4;
+        drip->lifetime -= frameTicks;
         if (drip->lifetime < 0) {
             dead = 1;
         }
@@ -269,7 +269,7 @@ void func_151342BC(BloodDrip *drip) {
             }
             target = (s32)((u8 (*)[0x40])bones)[drip->field20];
         } else if (!(flags & 0x10)) {
-            index = D_800BE9C0 ? 0 : 1;
+            index = drawBufferIndex ? 0 : 1;
             target = drip->target[index];
         } else {
             return;
@@ -281,7 +281,7 @@ void func_151342BC(BloodDrip *drip) {
     deltaZ = source[2] - position[2];
     distance = sqrtf(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
     scale = drip->inverseDiameter * distance + 1.0f;
-    drip->accumulator += scale * D_800BE9A4 * drip->rate;
+    drip->accumulator += scale * frameDelta * drip->rate;
     if (drip->accumulator > 7.0f) {
         drip->accumulator = 7.0f;
     }
@@ -458,7 +458,6 @@ typedef struct {
 extern s32 (*D_80089B18[])(void *);
 extern void (*D_80089AFC[])(f32, f32, f32, f32, f32, f32, void *);
 
-extern s32 D_800BE9E4;
 f32 func_150ADA68(void);
 f32 sqrtf(f32);
 void func_151349D0(BloodTrail *trail) {
@@ -491,7 +490,7 @@ void func_151349D0(BloodTrail *trail) {
         deltaZ = trail->previous.z - position[2];
         distance = sqrtf(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
         scale = trail->inverseDiameter * distance + 1.0f;
-        trail->accumulator += scale * D_800BE9A4 * trail->rate;
+        trail->accumulator += scale * frameDelta * trail->rate;
         if (trail->accumulator > 7.0f) {
             trail->accumulator = 7.0f;
         }
@@ -515,7 +514,7 @@ void func_151349D0(BloodTrail *trail) {
     }
     trail->previous = *(Vec3f *)position;
     if (trail->flags & 1) {
-        trail->lifetime -= D_800BE9E4;
+        trail->lifetime -= frameTicks;
         if (trail->lifetime < 0) {
             func_1516972C(trail);
         }
@@ -530,20 +529,19 @@ void func_15134CD4(f32 arg0, f32 arg1, s32 arg2, s32 arg3) {
 
 }
 extern f32 D_800A45B0;
-extern s32 D_800BE9E4;
 
 s32 func_15134CEC(void *arg0) {
     s32 temp_v1;
 
     temp_v1 = *(u8 *)((u8 *)arg0 + 0x2E);
-    *(f32 *)((u8 *)arg0 + 0x70) = (f32) (*(f32 *)((u8 *)arg0 + 0x70) + (0.125f * D_800BE9A4));
-    *(f32 *)((u8 *)arg0 + 0x74) = (f32) (*(f32 *)((u8 *)arg0 + 0x74) + (D_800A45B0 * D_800BE9A4));
-    *(f32 *)((u8 *)arg0 + 0x14) += *(f32 *)((u8 *)arg0 + 0x70) * D_800BE9A4;
-    *(f32 *)((u8 *)arg0 + 0x1C) += *(f32 *)((u8 *)arg0 + 0x74) * D_800BE9A4;
+    *(f32 *)((u8 *)arg0 + 0x70) = (f32) (*(f32 *)((u8 *)arg0 + 0x70) + (0.125f * frameDelta));
+    *(f32 *)((u8 *)arg0 + 0x74) = (f32) (*(f32 *)((u8 *)arg0 + 0x74) + (D_800A45B0 * frameDelta));
+    *(f32 *)((u8 *)arg0 + 0x14) += *(f32 *)((u8 *)arg0 + 0x70) * frameDelta;
+    *(f32 *)((u8 *)arg0 + 0x1C) += *(f32 *)((u8 *)arg0 + 0x74) * frameDelta;
     if (*(f32 *)((u8 *)arg0 + 0x14) > 130.0f) {
         return 0;
     }
-    temp_v1 -= D_800BE9E4 * 2;
+    temp_v1 -= frameTicks * 2;
     if (temp_v1 < 0) {
         return 0;
     }
@@ -878,18 +876,18 @@ s32 func_15135BF8(u8 *arg0) {
 
     motion = (Blood135BF8Motion *)(arg0 + 0x70);
     if (motion->timer > 0) {
-        motion->timer -= D_800BE9E4;
-        *(f32 *)(arg0 + 0x10) += motion->velocity.x * D_800BE9A4;
-        *(f32 *)(arg0 + 0x14) += motion->velocity.y * D_800BE9A4;
-        *(f32 *)(arg0 + 0x18) += motion->spin * D_800BE9A4;
-        *(f32 *)(arg0 + 0x1C) += motion->spin * D_800BE9A4;
+        motion->timer -= frameTicks;
+        *(f32 *)(arg0 + 0x10) += motion->velocity.x * frameDelta;
+        *(f32 *)(arg0 + 0x14) += motion->velocity.y * frameDelta;
+        *(f32 *)(arg0 + 0x18) += motion->spin * frameDelta;
+        *(f32 *)(arg0 + 0x1C) += motion->spin * frameDelta;
     } else {
         Blood135BF8Vec2 average;
 
         average = motion->velocity;
-        *(f32 *)(arg0 + 0x14) += motion->velocity.y * D_800BE9A4 +
-                                 motion->gravity * D_800BE9A4 * D_800BE9A4 * 0.5f;
-        motion->velocity.y += motion->gravity * D_800BE9A4;
+        *(f32 *)(arg0 + 0x14) += motion->velocity.y * frameDelta +
+                                 motion->gravity * frameDelta * frameDelta * 0.5f;
+        motion->velocity.y += motion->gravity * frameDelta;
         average.x += motion->velocity.x;
         average.y += motion->velocity.y;
         average.x *= 0.5f;
@@ -897,8 +895,8 @@ s32 func_15135BF8(u8 *arg0) {
         {
             f32 spin = fabsf(average.x) * motion->spinScale;
 
-            *(f32 *)(arg0 + 0x18) += spin * D_800BE9A4;
-            *(f32 *)(arg0 + 0x1C) += spin * D_800BE9A4;
+            *(f32 *)(arg0 + 0x18) += spin * frameDelta;
+            *(f32 *)(arg0 + 0x1C) += spin * frameDelta;
         }
     }
     if (*(f32 *)(arg0 + 0x10) > 200.0f || *(f32 *)(arg0 + 0x10) < -200.0f ||
@@ -1167,8 +1165,8 @@ s32 func_151368A8(struct102 *arg0) {
             *(u8 *)((s32)arg0 + 0x5C) = value;
         }
     }
-    *(f32 *)((s32)arg0 + 0x2C) += *ptr * D_800BE9A4;
-    *(f32 *)((s32)arg0 + 0x30) += *ptr * D_800BE9A4;
+    *(f32 *)((s32)arg0 + 0x2C) += *ptr * frameDelta;
+    *(f32 *)((s32)arg0 + 0x30) += *ptr * frameDelta;
     return 1;
 }
 typedef struct {

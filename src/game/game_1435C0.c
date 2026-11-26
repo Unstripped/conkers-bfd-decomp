@@ -78,7 +78,7 @@ void func_1511617C(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0x5C) = (s16) (*(s16 *)((u8 *)arg0 + 0x12) - sp1C[1]);
 }
 f32 func_15047C00(f32);                             /* extern */
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_151162D4(void *arg0) {
     f32 scale;
@@ -91,6 +91,6 @@ void func_151162D4(void *arg0) {
     step = (*(s32 *)((u8 *)arg0 + 0x3C) >> 16) & 0xFFFF;
     offset = func_15047C00((f32) *(s32 *)((u8 *)arg0 + 0x7C) * 0.0054931640625f) * scale;
     *(f32 *)((u8 *)arg0 + 0x18) = offset;
-    *(s32 *)((u8 *)arg0 + 0x7C) += step * D_800BE9E4;
+    *(s32 *)((u8 *)arg0 + 0x7C) += step * frameTicks;
     *(s16 *)((u8 *)arg0 + 0x5C) = ((f32) *(s16 *)((u8 *)arg0 + 0x12) + offset) - prev;
 }

@@ -38,7 +38,7 @@ typedef struct Game143DE0Sound {
     s16 threshold;
 } Game143DE0Sound;
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern Game143DE0Sound D_80089260[];
 void func_15114D24(s32, s32, s32, s16, s32, s32);
 
@@ -73,7 +73,7 @@ void func_151169B4(void *arg0) {
         current = (s16 *)((u8 *)arg0 + 0x10);
         target = (s32 *)((u8 *)arg0 + 0x7C);
         previous = (s16 *)((u8 *)arg0 + 0x5A);
-        step = (step * D_800BE9E4) >> 1;
+        step = (step * frameTicks) >> 1;
         for (i = 0; i < 3; i++) {
             previous[i] = current[i];
             if (current[i] != target[i]) {
@@ -128,7 +128,7 @@ void func_15116BAC(u8 *arg0) {
     current = (s16 *)(arg0 + 0x10);
     target = (s32 *)(arg0 + 0x7C);
     delta = (s16 *)(arg0 + 0x5A);
-    step = (rate * D_800BE9E4) >> 1;
+    step = (rate * frameTicks) >> 1;
     for (i = 0; i < 3; i++) {
         delta[i] = current[i];
         if (current[i] != target[i]) {
@@ -158,11 +158,10 @@ void func_15116BAC(u8 *arg0) {
         }
     }
 }
-extern s32 D_800BE9E4;
 
 void func_15116D7C(f32 *arg0) {
     f32 step = *(s32 *)((u8 *)arg0 + 0x3C) * 0.00390625f;
-    f32 rate = D_800BE9E4;
+    f32 rate = frameTicks;
     f32 *vel = (f32 *)((u8 *)arg0 + 0x60);
     f32 *target = (f32 *)((u8 *)arg0 + 0x7C);
     f32 *rot = arg0;
@@ -195,7 +194,7 @@ void func_10004514(s32, s32, s32, s32);
 extern u8 D_8002AAD0[];
 extern u8 D_80089320[];
 extern f32 D_800A2FD4;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15116EA4 CURRENT (3253) */
 void func_15116EA4(u8 *arg0) {
@@ -242,9 +241,9 @@ void func_15116EA4(u8 *arg0) {
     }
     offset = 0;
     for (i = 0; i < count; i++) {
-        *(s16 *)(*(s32 *)(arg0 + 0x20 + D_800BE9C0 * 4) + offset + 0) = ((f32)to[0] - (f32)from[0]) * fraction + (f32)from[0] + *(s16 *)(arg0 + 0x10);
-        *(s16 *)(*(s32 *)(arg0 + 0x20 + D_800BE9C0 * 4) + offset + 4) = ((f32)to[2] - (f32)from[2]) * fraction + (f32)from[2] + *(s16 *)(arg0 + 0x12);
-        *(s16 *)(*(s32 *)(arg0 + 0x20 + D_800BE9C0 * 4) + offset + 2) = ((f32)to[1] - (f32)from[1]) * fraction + (f32)from[1] + *(s16 *)(arg0 + 0x14);
+        *(s16 *)(*(s32 *)(arg0 + 0x20 + drawBufferIndex * 4) + offset + 0) = ((f32)to[0] - (f32)from[0]) * fraction + (f32)from[0] + *(s16 *)(arg0 + 0x10);
+        *(s16 *)(*(s32 *)(arg0 + 0x20 + drawBufferIndex * 4) + offset + 4) = ((f32)to[2] - (f32)from[2]) * fraction + (f32)from[2] + *(s16 *)(arg0 + 0x12);
+        *(s16 *)(*(s32 *)(arg0 + 0x20 + drawBufferIndex * 4) + offset + 2) = ((f32)to[1] - (f32)from[1]) * fraction + (f32)from[1] + *(s16 *)(arg0 + 0x14);
         offset += 0x10;
         from += 3;
         to += 3;
@@ -301,7 +300,7 @@ f32 func_151172D8(Game143DE0Motion *arg0, f32 angle) {
                 func_15114D24((s32)arg0, D_80089260[arg0->packedTarget >> 10].sound, 0x5DC0, 0xC8, 0x9C4, 0);
             }
         }
-        angle += velocity * (f32)D_800BE9E4;
+        angle += velocity * (f32)frameTicks;
         delta = func_15048A70(angle, target);
         magnitude = fabsf(delta);
         if (delta > 0.0f) {

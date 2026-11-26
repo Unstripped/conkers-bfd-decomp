@@ -69,7 +69,7 @@ extern Game10BC70Pair D_800A0D00;
 extern f32 D_800A0D58;
 extern u8 D_800A4AA0;
 extern Vec3f D_800A5480;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150DE7C0(Game10BC70Emitter *arg0) {
     Game10BC70Link *link;
@@ -85,7 +85,7 @@ void func_150DE7C0(Game10BC70Emitter *arg0) {
     f32 speed;
 
     link = &arg0->link;
-    link->timer -= D_800BE9E4;
+    link->timer -= frameTicks;
     if (link->timer < 0) {
         kinds = D_800A0D00;
         packet.field0 = *(kinds.value + (func_150ADA20() & 1));
@@ -146,24 +146,24 @@ void func_150DE7C0(Game10BC70Emitter *arg0) {
         link->timer = (func_150ADA20() % 201U) + 0xC8;
     }
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_150DEACC(void *arg0) {
-    *(f32 *)((u8 *)arg0 + 0x34) = (f32) ((*(f32 *)((u8 *)arg0 + 0x110) * D_800BE9A4) + *(f32 *)((u8 *)arg0 + 0x34));
-    *(f32 *)((u8 *)arg0 + 0x38) = (f32) ((*(f32 *)((u8 *)arg0 + 0x114) * D_800BE9A4) + *(f32 *)((u8 *)arg0 + 0x38));
-    *(f32 *)((u8 *)arg0 + 0x3C) = (f32) ((*(f32 *)((u8 *)arg0 + 0x118) * D_800BE9A4) + *(f32 *)((u8 *)arg0 + 0x3C));
-    *(f32 *)((u8 *)arg0 + 0x11C) = (f32) (*(f32 *)((u8 *)arg0 + 0x11C) - D_800BE9A4);
+    *(f32 *)((u8 *)arg0 + 0x34) = (f32) ((*(f32 *)((u8 *)arg0 + 0x110) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x34));
+    *(f32 *)((u8 *)arg0 + 0x38) = (f32) ((*(f32 *)((u8 *)arg0 + 0x114) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x38));
+    *(f32 *)((u8 *)arg0 + 0x3C) = (f32) ((*(f32 *)((u8 *)arg0 + 0x118) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x3C));
+    *(f32 *)((u8 *)arg0 + 0x11C) = (f32) (*(f32 *)((u8 *)arg0 + 0x11C) - frameDelta);
     if (*(f32 *)((u8 *)arg0 + 0x11C) < 0.0f) {
         return 0;
     }
     return 1;
 }
 s32 func_15140410(s32, s32, s32, s16);
-extern s32 D_80082FA0;
-extern void *D_800DBFF0;
+extern s32 maxPlayerIndex;
+extern void *cameras;
 
 s32 func_150DEB58(s32 arg0, s16 arg1) {
-    if (*(f32 *)(((u8 *)D_800DBFF0 + (D_80082FA0 * 0x9A0)) + 0x388) < 5.0f) {
+    if (*(f32 *)(((u8 *)cameras + (maxPlayerIndex * 0x9A0)) + 0x388) < 5.0f) {
         return 0;
     }
     return func_15140410(arg0, arg0 + 0x120, arg0 + 0x12C, arg1);

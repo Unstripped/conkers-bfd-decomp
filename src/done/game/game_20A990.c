@@ -153,7 +153,7 @@ s32 func_151DD710(u8 *arg0, u16 *arg1) {
     return ((u8 *)arg1)[3];
 }
 extern u8 D_800BE748[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern u8 *D_800E0A70;
 extern s32 D_800E0A74;
 extern s8 D_800E0BD2;
@@ -176,12 +176,12 @@ void func_151DD8C0(void) {
     D_800E0BD2 = 0;
     if (idx < 0x1F3) {
         next = e[1].time;
-        if (D_800BE9E4 < next) {
-            D_800E0BD2 = next - D_800BE9E4;
+        if (frameTicks < next) {
+            D_800E0BD2 = next - frameTicks;
         }
     }
     time = e->time;
-    D_800BE9E4 = time;
+    frameTicks = time;
     D_800E0A74 = idx + 1;
     if (D_800E0A74 >= 0x1F3) {
         D_800E0A74 = 0x1F3;

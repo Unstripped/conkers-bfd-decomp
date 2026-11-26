@@ -518,7 +518,7 @@ typedef struct Game40490ScaledPacket {
     f32 zero;
 } Game40490ScaledPacket;
 
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern f32 D_80096680;
 extern f32 D_80096684;
 
@@ -532,7 +532,7 @@ s32 func_150142EC(Game40490CallbackState *arg0) {
     u32 first;
 
     arg0->flags |= 4;
-    if (D_80082FA0 >= 2) {
+    if (maxPlayerIndex >= 2) {
         return 1;
     }
     if ((D_800D2E4C[0x11] & 4) && (D_800BE9F0 == 0x13)) {
@@ -577,7 +577,7 @@ s32 func_150144B8(u8 *arg0) {
     struct { f32 direction[3]; f32 matrix[16]; } scratch;
 
     arg0[0x16] |= 4;
-    if (D_80082FA0 >= 2) {
+    if (maxPlayerIndex >= 2) {
         return 1;
     }
     func_150A8050(scratch.matrix, *(f32 *)(arg0 + 0xC), *(f32 *)(arg0 + 0x10), 0.0f);

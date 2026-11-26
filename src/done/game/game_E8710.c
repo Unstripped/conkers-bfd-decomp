@@ -6,14 +6,14 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_table_runs.md
  */
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 s32 func_150BB260(f32 *arg0, s32 arg1) {
     s32 count;
     f32 *damping;
 
     damping = &arg0[0x2A];
-    for (count = D_800BE9E4; count != 0; count--) {
+    for (count = frameTicks; count != 0; count--) {
         arg0[0x16] *= *damping;
         arg0[0x18] *= *damping;
     }

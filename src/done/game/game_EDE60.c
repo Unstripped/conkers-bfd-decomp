@@ -140,8 +140,8 @@ typedef struct GameEDE60Emitter {
 } GameEDE60Emitter;
 
 extern f32 D_800A01C0;
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 f32 func_150ADA68(void);
 
 void func_150C0C38(GameEDE60Emitter *arg0) {
@@ -184,7 +184,7 @@ void func_150C0C38(GameEDE60Emitter *arg0) {
         }
         if (*(f32 *)(arg0->target + 0x3C) < 3.0f) enabled = 0;
         if ((position.x != arg0->lastX || position.z != arg0->lastZ) && enabled) {
-            arg0->counter += arg0->rate * D_800BE9A4;
+            arg0->counter += arg0->rate * frameDelta;
             if (arg0->counter > 1.0f) {
                 s32 index;
                 packet.field1D = 0x6C;
@@ -248,7 +248,7 @@ void func_150C0C38(GameEDE60Emitter *arg0) {
         arg0->lastZ = position.z;
     }
     if (arg0->flags & 1) {
-        arg0->timer -= D_800BE9E4;
+        arg0->timer -= frameTicks;
         if (arg0->timer < 0) kill = 1;
     }
     if (kill) func_1516972C(arg0);

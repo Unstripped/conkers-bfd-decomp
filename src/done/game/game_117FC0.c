@@ -47,7 +47,7 @@ f32 func_150ADA68(void);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern f32 D_800A1460;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_150EAB10(Game117FC0Actor *arg0) {
     s32 unused;
@@ -64,7 +64,7 @@ void func_150EAB10(Game117FC0Actor *arg0) {
     Game117FC0Emitter *emitter;
 
     emitter = &arg0->emitter;
-    emitter->values[12] += (emitter->values[10] + func_150ADA68() * emitter->values[11]) * D_800BE9A4;
+    emitter->values[12] += (emitter->values[10] + func_150ADA68() * emitter->values[11]) * frameDelta;
     if (emitter->values[12] > 1.0f) {
         effect.hit.object = 0;
         effect.hit.flags = 0;
@@ -137,8 +137,8 @@ s32 func_150EAE24(Game117FC0Motion *arg0) {
     Game117FC0Effect *effect = &arg0->effect;
     Vec3f position;
 
-    arg0->effect.position.x += arg0->effect.velocity.x * D_800BE9A4;
-    arg0->effect.position.y += arg0->effect.velocity.y * D_800BE9A4;
+    arg0->effect.position.x += arg0->effect.velocity.x * frameDelta;
+    arg0->effect.position.y += arg0->effect.velocity.y * frameDelta;
     position.x = arg0->effect.position.x;
     position.y = arg0->effect.height;
     position.z = arg0->effect.position.y;
@@ -149,7 +149,7 @@ s32 func_150EAE24(Game117FC0Motion *arg0) {
     } else {
         arg0->position->height = (s16)(s32)effect->height;
     }
-    effect->lifetime -= D_800BE9A4;
+    effect->lifetime -= frameDelta;
     if (effect->lifetime <= 0.0f) {
         return 0;
     }

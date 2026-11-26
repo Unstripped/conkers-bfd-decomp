@@ -12,8 +12,8 @@
  */
 
 f32 func_150ADA68(void);
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 
 typedef struct Game10A350Emission {
     s32 texture;
@@ -146,9 +146,9 @@ s32 func_150DCEA0(Game10A350Actor *arg0) {
 
     state = arg0->state;
     records = arg0->records;
-    state->angleX += (func_150ADA20() % (u32)(state->angleXRange + 1)) * D_800BE9E4;
-    state->angleZ += (func_150ADA20() % (u32)(state->angleZRange + 1)) * D_800BE9E4;
-    state->count += state->rate * D_800BE9A4;
+    state->angleX += (func_150ADA20() % (u32)(state->angleXRange + 1)) * frameTicks;
+    state->angleZ += (func_150ADA20() % (u32)(state->angleZRange + 1)) * frameTicks;
+    state->count += state->rate * frameDelta;
     if (state->count > 0.99999f) {
         inverse = 1.0f / state->count;
         {
@@ -162,8 +162,8 @@ s32 func_150DCEA0(Game10A350Actor *arg0) {
             u8 angle;
             s32 ok;
 
-            scale = D_800BE9A4;
-            stepScale = D_800BE9A4 * inverse;
+            scale = frameDelta;
+            stepScale = frameDelta * inverse;
             x = state->x;
             z = state->z;
             dx = ((func_151423D8((u8)(state->angleX - 0x40)) * state->swayX) + arg0->x) - state->x;
@@ -250,7 +250,7 @@ s32 func_150DCEA0(Game10A350Actor *arg0) {
         state->x = x;
         state->z = z;
     }
-    state->timer -= D_800BE9E4;
+    state->timer -= frameTicks;
     if (state->timer < 0) {
         index = arg0->tail - 1;
         if (index < 0) {

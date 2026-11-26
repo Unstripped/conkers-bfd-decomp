@@ -20,8 +20,8 @@ void func_150A7A48(void *, void *, void *);
 void func_151EFEB8(void *, s32);
 void func_1501B22C(s32);
 
-extern s32 D_80082FA0;
-extern u8 D_800BE9C0;
+extern s32 maxPlayerIndex;
+extern u8 drawBufferIndex;
 extern u8 D_800D9C10[];
 extern u8 D_800D9D10[];
 extern u8 *D_800DC2A0[];
@@ -30,9 +30,9 @@ void func_1510B690(void) {
     s16 i;
     Game138B40Work sp4C;
 
-    for (i = 0; i <= D_80082FA0; i++) {
-        func_151EFEB8(&sp4C, (s32)&D_800BE628[i].matrices[D_800BE9C0]);
-        func_151EFEB8(D_800D9C10 + (i << 6), (s32)(D_800DC2A0[D_800BE9C0] + i * 64));
+    for (i = 0; i <= maxPlayerIndex; i++) {
+        func_151EFEB8(&sp4C, (s32)&D_800BE628[i].matrices[drawBufferIndex]);
+        func_151EFEB8(D_800D9C10 + (i << 6), (s32)(D_800DC2A0[drawBufferIndex] + i * 64));
         func_150A7A48(D_800D9C10 + (i << 6), &sp4C, D_800D9D10 + (i << 6));
         func_1501B22C(i);
     }
@@ -54,8 +54,8 @@ Game138B40Command *func_1510B7B4(Game138B40Command *arg0, s32 arg1) {
     { Game138B40Command *command = arg0++; command->word0 = 0xDB040014; command->word1 = 0xFFFD; }
     { Game138B40Command *command = arg0++; command->word0 = 0xDB04001C; command->word1 = 0xFFFD; }
     { Game138B40Command *command = arg0++; command->word0 = 0xD9EFFFFF; command->word1 = 0; }
-    { Game138B40Command *command = arg0++; command->word0 = 0xDA380007; command->word1 = (s32)&D_800BE628[arg1].matrices[D_800BE9C0]; }
-    { Game138B40Command *command = arg0++; command->word0 = 0xDA380005; command->word1 = (s32)(D_800DC2A0[D_800BE9C0] + (arg1 << 6)); }
+    { Game138B40Command *command = arg0++; command->word0 = 0xDA380007; command->word1 = (s32)&D_800BE628[arg1].matrices[drawBufferIndex]; }
+    { Game138B40Command *command = arg0++; command->word0 = 0xDA380005; command->word1 = (s32)(D_800DC2A0[drawBufferIndex] + (arg1 << 6)); }
     { Game138B40Command *command = arg0++; command->word0 = 0xEF082C3F; command->word1 = 0x552230; }
     return arg0;
 }
@@ -68,7 +68,7 @@ void func_1510B958(s32 arg0) {
     D_800D35E0 = (((record->value_x / record->scale_x) - 1.0f) * -1.0f) + record->base_x;
     D_800D35E4 = (((record->value_y / record->scale_y) - 1.0f) * -1.0f) + record->base_y;
 }
-extern u8 *D_800DBFF0;
+extern u8 *cameras;
 extern u8 D_800BEBA0;
 extern u8 D_800C35EA;
 extern u8 D_800C3662;
@@ -107,7 +107,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
     u8 *player;
     s32 skip;
 
-    player = D_800DBFF0 + arg1 * 0x9A0;
+    player = cameras + arg1 * 0x9A0;
     D_800BEBA0 = 1;
     skip = 0;
     if (D_800C35EA == 1 && D_800C3662 != 0) {
@@ -117,8 +117,8 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
         skip = 1;
     }
     gdl = (Gfx *)func_1510B7B4((Game138B40Command *)gdl, arg1);
-    gSPLookAtX(gdl++, &D_800D9B90[D_800BE9C0].l[0]);
-    gSPLight(gdl++, &D_800D9B90[D_800BE9C0].l[1], 1);
+    gSPLookAtX(gdl++, &D_800D9B90[drawBufferIndex].l[0]);
+    gSPLight(gdl++, &D_800D9B90[drawBufferIndex].l[1], 1);
     func_1510CB10(arg1);
     gdl = func_1510CDB8(gdl, 0xFF, 0xFF, arg1);
     gdl = func_151733D8(gdl, 1);
@@ -144,12 +144,12 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
     }
     func_1510F800(0);
     if (D_800DCD7C == 0) {
-        gDma2p(gdl++, G_MOVEMEM, D_800D9BD0[arg1][D_800BE9C0], 48, G_MV_LIGHT, G_MVO_L2);
+        gDma2p(gdl++, G_MOVEMEM, D_800D9BD0[arg1][drawBufferIndex], 48, G_MV_LIGHT, G_MVO_L2);
     }
-    gdl = (Gfx *)func_1515D914((s32)gdl, arg1, (s32)*(f32 *)(D_800DBFF0 + 0x2F8 + arg1 * 0x9A0),
-                               (s32)*(f32 *)(D_800DBFF0 + 0x2FC + arg1 * 0x9A0),
-                               (s32)*(f32 *)(D_800DBFF0 + 0x300 + arg1 * 0x9A0), 0, D_800D9E10[arg1], D_800D9E20,
-                               (s32)D_800D9BD0[arg1][D_800BE9C0], &D_800D9E21, 1, 0, 0x25, (s32)D_800D9E28);
+    gdl = (Gfx *)func_1515D914((s32)gdl, arg1, (s32)*(f32 *)(cameras + 0x2F8 + arg1 * 0x9A0),
+                               (s32)*(f32 *)(cameras + 0x2FC + arg1 * 0x9A0),
+                               (s32)*(f32 *)(cameras + 0x300 + arg1 * 0x9A0), 0, D_800D9E10[arg1], D_800D9E20,
+                               (s32)D_800D9BD0[arg1][drawBufferIndex], &D_800D9E21, 1, 0, 0x25, (s32)D_800D9E28);
     if (skip == 0) {
         if (D_800BE9F0 != 5) {
             if (D_800BEAAA != 0) {
@@ -183,7 +183,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
                 gSPDisplayList(gdl++, D_800B0E00);
             }
         }
-        gdl = (Gfx *)func_1515E544((u32 *)gdl, D_800D9E10[arg1], D_800D9E20, D_800D9E21, (s32)D_800D9BD0[arg1][D_800BE9C0]);
+        gdl = (Gfx *)func_1515E544((u32 *)gdl, D_800D9E10[arg1], D_800D9E20, D_800D9E21, (s32)D_800D9BD0[arg1][drawBufferIndex]);
         if (D_800B0E08 != NULL) {
             gDPPipeSync(gdl++);
             gdl = func_1510CDB8(gdl, 0xFF, 0xFF, arg1);

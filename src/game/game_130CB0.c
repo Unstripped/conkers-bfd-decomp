@@ -14,7 +14,7 @@
 void func_100226F0(void *arg0, s32 arg1);
 extern u16 D_800D9AB0[];
 extern u16 D_800D9AB4[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15103800(void) {
     func_100226F0(D_800D9AB0, 8);
@@ -25,32 +25,32 @@ void func_15103828(void) {
 
     temp_v1 = D_800D9AB0[0];
     if (temp_v1 != 0) {
-        if (D_800BE9E4 < temp_v1) {
-            D_800D9AB0[0] = temp_v1 - D_800BE9E4;
+        if (frameTicks < temp_v1) {
+            D_800D9AB0[0] = temp_v1 - frameTicks;
         } else {
             D_800D9AB0[0] = 0;
         }
     }
     temp_v1 = D_800D9AB0[1];
     if (temp_v1 != 0) {
-        if (D_800BE9E4 < temp_v1) {
-            D_800D9AB0[1] = temp_v1 - D_800BE9E4;
+        if (frameTicks < temp_v1) {
+            D_800D9AB0[1] = temp_v1 - frameTicks;
         } else {
             D_800D9AB0[1] = 0;
         }
     }
     temp_v1 = D_800D9AB4[0];
     if (temp_v1 != 0) {
-        if (D_800BE9E4 < temp_v1) {
-            D_800D9AB4[0] = temp_v1 - D_800BE9E4;
+        if (frameTicks < temp_v1) {
+            D_800D9AB4[0] = temp_v1 - frameTicks;
         } else {
             D_800D9AB4[0] = 0;
         }
     }
     temp_v1 = D_800D9AB4[1];
     if (temp_v1 != 0) {
-        if (D_800BE9E4 < temp_v1) {
-            D_800D9AB4[1] = temp_v1 - D_800BE9E4;
+        if (frameTicks < temp_v1) {
+            D_800D9AB4[1] = temp_v1 - frameTicks;
             return;
         }
         D_800D9AB4[1] = 0;
@@ -62,7 +62,6 @@ void func_15103828(void) {
 /* Call context: func_100111C8: unique active project prototype */
 s32 func_10010344(s32, s32, u32, s16, s32);
 void func_100111C8(u16);
-extern s32 D_800BE9E4;
 
 typedef struct Game130CB0Source {
     u8 pad0[0x14];
@@ -105,7 +104,7 @@ s32 func_15103910(void *arg0, s32 *arg1, u32 *arg2, s32 *arg3, s32 *arg4, s32 *a
             func_10010344(0x5B0, (s32)source, 0x61A8, 0x64, 0x78);
             return 0;
         }
-        remaining -= D_800BE9E4;
+        remaining -= frameTicks;
         if (remaining <= 0) {
             *arg6 = record->remaining >> 16;
             record->field0 = *arg6;
@@ -153,13 +152,13 @@ s32 func_15103AA0(void *arg0, s32 *arg1, u32 *arg2, s32 *arg3,
             func_10010344(0x5B0, (s32)source, -0x61A8, record->fieldA, record->field8);
             return 0;
         }
-        if (remaining <= D_800BE9E4) {
+        if (remaining <= frameTicks) {
             *arg6 = record->remaining >> 16;
             record->field0 = *arg6;
             record->remaining &= ~0x7FFF;
             return 0;
         }
-        remaining -= D_800BE9E4;
+        remaining -= frameTicks;
     } else {
         if (record->field24 == 0) {
             func_10010344(0x5B1, (s32)source, -0x61A8, record->fieldA, record->field8);

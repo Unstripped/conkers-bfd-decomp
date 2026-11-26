@@ -312,8 +312,8 @@ typedef struct Game1CC440TrailPoint {
 } Game1CC440TrailPoint;
 
 s32 func_15045800(Vec3f *, u16, f32, void *);
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 
 s32 func_1519F4F0(u8 *arg0) {
     Game1CC440TrailPoint *base;
@@ -331,14 +331,14 @@ s32 func_1519F4F0(u8 *arg0) {
             expired = 0;
             if (index < 0) index = arg0[0x25] - 1;
             point = base + index;
-            point->life = (u32)point->life - (u32)D_800BE9E4;
+            point->life = (u32)point->life - (u32)frameTicks;
             if (point->life < 0) expired = 1;
             point->alpha = 255;
-            if (point->delay > 0) point->delay = (u32)point->delay - (u32)D_800BE9E4;
-            else point->size = (u32)point->size - (u32)config->field34 * (u32)D_800BE9E4;
-            point->fieldC += config->field3C * D_800BE9A4;
-            point->x += point->velocityX * D_800BE9A4;
-            point->z += point->velocityZ * D_800BE9A4;
+            if (point->delay > 0) point->delay = (u32)point->delay - (u32)frameTicks;
+            else point->size = (u32)point->size - (u32)config->field34 * (u32)frameTicks;
+            point->fieldC += config->field3C * frameDelta;
+            point->x += point->velocityX * frameDelta;
+            point->z += point->velocityZ * frameDelta;
             {
                 Vec3f probe;
                 probe.x = point->x;
@@ -362,7 +362,7 @@ s32 func_1519F4F0(u8 *arg0) {
             }
         } while (index != *(s8 *)(arg0 + 0x2D));
     }
-    config->field46 = (u32)config->field46 + (u32)config->field48 * (u32)D_800BE9E4;
+    config->field46 = (u32)config->field46 + (u32)config->field48 * (u32)frameTicks;
     if (*(s8 *)(arg0 + 0x2C) > 0) {
         *(f32 *)(arg0 + 0x54) = base[*(s8 *)(arg0 + 0x2D)].x;
         *(f32 *)(arg0 + 0x58) = base[*(s8 *)(arg0 + 0x2D)].y;

@@ -165,7 +165,7 @@ f32 func_150ADA68(void);
 void func_1514470C(s32, void *);
 void func_15143794(s16, s16, f32, void *);
 void func_150E9890(void *, void *, f32, u8, s32);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_150E9E34(u8 *arg0) {
     Game116D40EmitterState *state;
@@ -176,7 +176,7 @@ void func_150E9E34(u8 *arg0) {
     u32 second;
 
     state = (Game116D40EmitterState *)(arg0 + 0x28);
-    state->accumulator += (state->base + func_150ADA68() * state->range) * D_800BE9A4;
+    state->accumulator += (state->base + func_150ADA68() * state->range) * frameDelta;
     if (state->accumulator > 1.0f) {
         do {
             value = func_150ADA68() * state->spread + state->offset;

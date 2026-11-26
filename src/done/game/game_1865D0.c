@@ -216,7 +216,7 @@ u8 func_15159594(u8 *arg0, s32 arg1) {
     return result;
 }
 /* Call context: func_151423D8: unique active project prototype */
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 u8 func_151596BC(u8 *arg0, s32 arg1) {
     u8 *motion = arg0 + 0xA8;
@@ -226,8 +226,8 @@ u8 func_151596BC(u8 *arg0, s32 arg1) {
     f32 scale;
 
     result = 1;
-    *(u8 *)(arg0 + 0xAC) += *(s8 *)(arg0 + 0xAE) * D_800BE9E4;
-    *(u8 *)(arg0 + 0xAD) += *(s8 *)(arg0 + 0xAF) * D_800BE9E4;
+    *(u8 *)(arg0 + 0xAC) += *(s8 *)(arg0 + 0xAE) * frameTicks;
+    *(u8 *)(arg0 + 0xAD) += *(s8 *)(arg0 + 0xAF) * frameTicks;
     cosA = func_151423D8(*(u8 *)(arg0 + 0xAC) - 0x40);
     cosB = func_151423D8(*(u8 *)(motion + 5) - 0x40);
     *(f32 *)(arg0 + 0x38) = *(f32 *)(motion + 8) * cosA + *(f32 *)motion;
@@ -237,8 +237,8 @@ u8 func_151596BC(u8 *arg0, s32 arg1) {
             *(f32 *)(arg0 + 0x5C) = *(f32 *)(motion + 0x10);
         }
         scale = *(f32 *)(motion + 0x14) * *(f32 *)(arg0 + 0x5C);
-        *(u8 *)(motion + 0x18) += *(u8 *)(motion + 0x1A) * D_800BE9E4;
-        *(u8 *)(motion + 0x19) += *(u8 *)(motion + 0x1B) * D_800BE9E4;
+        *(u8 *)(motion + 0x18) += *(u8 *)(motion + 0x1A) * frameTicks;
+        *(u8 *)(motion + 0x19) += *(u8 *)(motion + 0x1B) * frameTicks;
         cosA = func_151423D8(*(u8 *)(motion + 0x18) - 0x40);
         cosB = func_151423D8(*(u8 *)(motion + 0x19) - 0x40);
         *(f32 *)(arg0 + 0x4C) = *(f32 *)(motion + 0x1C) * cosA * scale;
@@ -372,7 +372,7 @@ void func_150A8050(void *, f32, f32, f32);
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 s32 func_151454BC(u8, f32, void *);
 extern u8 D_800BE9EB;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_15159C08(u8 *arg0) {
     f32 *emitter;
@@ -383,7 +383,7 @@ void func_15159C08(u8 *arg0) {
     if (!func_151454BC(D_800BE9EB, 3000.0f, emitter)) {
         return;
     }
-    emitter[10] += (emitter[11] + func_150ADA68() * emitter[12]) * D_800BE9A4;
+    emitter[10] += (emitter[11] + func_150ADA68() * emitter[12]) * frameDelta;
     if (emitter[10] > 1.0f) {
         f32 angle;
         f32 radius;
@@ -476,16 +476,14 @@ void func_15159C08(u8 *arg0) {
 /* Call context: func_151423D8: unique active project prototype */
 f32 func_15047D60(f32);
 f32 func_15144B68(f32);                             /* extern */
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
 
 s32 func_1515A11C(u8 *arg0, s32 arg1) {
     u8 *motion = arg0 + 0xA8;
     f32 cosA;
     f32 cosB;
 
-    *(u8 *)(motion + 4) += *(s8 *)(motion + 6) * D_800BE9E4;
-    *(u8 *)(motion + 5) += *(s8 *)(motion + 7) * D_800BE9E4;
+    *(u8 *)(motion + 4) += *(s8 *)(motion + 6) * frameTicks;
+    *(u8 *)(motion + 5) += *(s8 *)(motion + 7) * frameTicks;
     cosA = func_151423D8(*(u8 *)(motion + 4) - 0x40);
     cosB = func_151423D8(*(u8 *)(motion + 5) - 0x40);
     *(f32 *)(arg0 + 0x38) = *(f32 *)(motion + 8) * cosA + *(f32 *)motion;
@@ -493,7 +491,7 @@ s32 func_1515A11C(u8 *arg0, s32 arg1) {
     {
         f32 angle;
 
-        *(f32 *)(motion + 0x1C) += *(f32 *)(motion + 0x20) * D_800BE9A4;
+        *(f32 *)(motion + 0x1C) += *(f32 *)(motion + 0x20) * frameDelta;
         *(f32 *)(motion + 0x1C) = func_15144B68(*(f32 *)(motion + 0x1C));
         angle = func_15047D60(*(f32 *)(motion + 0x1C));
         *(f32 *)(arg0 + 0x4C) = *(f32 *)(motion + 0x10) * angle;
@@ -608,11 +606,11 @@ s32 func_1515A60C(u8 *arg0, s32 arg1) {
     *(f32 *)((u8 *)arg0 + 0x3C) = *(f32 *)temp_s1 + *(f32 *)(temp_s1 + 0xC) * func_151423D8(*(u8 *)(temp_s1 + 5) - 0x40);
     *(f32 *)((u8 *)arg0 + 0x4C) = *(f32 *)(temp_s1 + 0x14) * func_151423D8(*(u8 *)(temp_s1 + 0x10) - 0x40);
     *(f32 *)((u8 *)arg0 + 0x54) = *(f32 *)(temp_s1 + 0x18) * func_151423D8(*(u8 *)(temp_s1 + 0x11) - 0x40);
-    *(u8 *)(temp_s1 + 4) += *(s8 *)(temp_s1 + 6) * D_800BE9E4;
-    *(u8 *)(temp_s1 + 5) += *(s8 *)(temp_s1 + 7) * D_800BE9E4;
-    *(u8 *)(temp_s1 + 0x10) += *(u8 *)(temp_s1 + 0x12) * D_800BE9E4;
-    *(u8 *)(temp_s1 + 0x11) += *(u8 *)(temp_s1 + 0x13) * D_800BE9E4;
-    var_v0 = D_800BE9E4;
+    *(u8 *)(temp_s1 + 4) += *(s8 *)(temp_s1 + 6) * frameTicks;
+    *(u8 *)(temp_s1 + 5) += *(s8 *)(temp_s1 + 7) * frameTicks;
+    *(u8 *)(temp_s1 + 0x10) += *(u8 *)(temp_s1 + 0x12) * frameTicks;
+    *(u8 *)(temp_s1 + 0x11) += *(u8 *)(temp_s1 + 0x13) * frameTicks;
+    var_v0 = frameTicks;
     if (var_v0 > 0) {
         do {
             var_v0 -= 1;
@@ -826,7 +824,7 @@ void func_1515AB88(void *arg0) {
     Game1865D0AB88State *state;
 
     state = (Game1865D0AB88State *)((u8 *)arg0 + 0x28);
-    state->pending += (state->rateBase + func_150ADA68() * state->rateRange) * D_800BE9A4;
+    state->pending += (state->rateBase + func_150ADA68() * state->rateRange) * frameDelta;
     if (state->pending > 1.0f) {
         s32 first;
 

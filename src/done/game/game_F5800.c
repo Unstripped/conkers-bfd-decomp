@@ -7,7 +7,7 @@
  */
 
 extern u8 D_800BE9A0;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 typedef struct GameF5800Record {
     u8 state;
@@ -37,7 +37,7 @@ void func_150C8350(void) {
                 target = -target;
             }
             diff = target - D_800BE4E0[i].speed;
-            step = D_800BE9E4 * 0x10;
+            step = frameTicks * 0x10;
             dist = diff < 0 ? -diff : diff;
             if (dist < step) {
                 D_800BE4E0[i].speed = target;

@@ -9,7 +9,7 @@
 s32 func_1514401C(u8, void *, void *, u8);
 extern s32 (*D_8008B078[])(u8 *);
 extern s32 (*D_8008B07C[])(u8 *);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_1515BAE0(u8 *arg0) {
     s8 temp_v0;
@@ -19,7 +19,7 @@ void func_1515BAE0(u8 *arg0) {
     var_v1 = 0;
     if (arg0[0x11] & 1) {
         *(s16 *)(arg0 + 0x14) =
-            (s16)(*(s16 *)(arg0 + 0x14) - D_800BE9E4);
+            (s16)(*(s16 *)(arg0 + 0x14) - frameTicks);
         if (*(s16 *)(arg0 + 0x14) < 0) {
             var_v1 = 1;
         }

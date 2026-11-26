@@ -10,7 +10,7 @@ void func_15143794(s16, s16, f32, void *);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32,
                     s32, s32, s32, s32, s32, s32, s32, s32);
 f32 func_150ADA68(void);
-extern f32 D_800BE9A8;
+extern f32 frameDeltaInverse;
 
 void func_151BC370(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
                    f32 arg5, void *arg6) {
@@ -35,9 +35,9 @@ void func_151BC370(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     zero[0] = 0.0f;
     zero[1] = 0.0f;
     zero[2] = 0.0f;
-    velocity[0] += -arg3 * D_800BE9A8 * velocityScale;
-    velocity[1] += -arg4 * D_800BE9A8 * velocityScale;
-    velocity[2] += -arg5 * D_800BE9A8 * velocityScale;
+    velocity[0] += -arg3 * frameDeltaInverse * velocityScale;
+    velocity[1] += -arg4 * frameDeltaInverse * velocityScale;
+    velocity[2] += -arg5 * frameDeltaInverse * velocityScale;
     randomScale0 = func_150ADA68();
     randomScale1 = func_150ADA68();
     random0 = func_150ADA20();

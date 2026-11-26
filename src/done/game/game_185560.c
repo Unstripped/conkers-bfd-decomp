@@ -11,7 +11,7 @@ void *func_151580B0(void *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, u8 arg5, 
 
 void *func_10022EC0(void *, const void *, u32);
 s32 func_1515D480(s32);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 
 void *func_151580B0(void *arg0, s32 arg1, s32 arg2, u8 arg3,
                     s32 arg4, u8 arg5, s32 arg6) {
@@ -45,12 +45,12 @@ void *func_151580B0(void *arg0, s32 arg1, s32 arg2, u8 arg3,
     if (arg1 != 0) {
         var_s1 = 0;
         var_s0 = temp_v0;
-        if (D_80082FA0 >= 0) {
+        if (maxPlayerIndex >= 0) {
             do {
                 *(s32 *)((u8 *)var_s0 + 0xE0) = func_1515D480(arg1);
                 var_s1++;
                 var_s0 = (u8 *)var_s0 + 4;
-            } while (D_80082FA0 >= var_s1);
+            } while (maxPlayerIndex >= var_s1);
         }
         *(void **)((u8 *)temp_v0 + 0xF0) = func_1515D440();
     }
@@ -62,14 +62,14 @@ void func_151581D8(void *arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
 typedef s32 (*Game185560Callback)(void *);
 
 extern Game185560Callback D_8008AE00[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15158224(void *arg0) {
     u8 *p = (u8 *)arg0;
     u8 pending = 0;
 
     if (p[0x10] & 1) {
-        *(s16 *)(p + 0x14) = (s16)((s16)(*(s16 *)(p + 0x14)) - D_800BE9E4);
+        *(s16 *)(p + 0x14) = (s16)((s16)(*(s16 *)(p + 0x14)) - frameTicks);
         if (*(s16 *)(p + 0x14) < 0) {
             pending = 1;
         }
@@ -125,7 +125,7 @@ typedef s32 (*Game185560DrawCallback)(void *, Game185560RenderActor *);
 extern Game185560DrawCallback D_8008AE0C[];
 extern u32 D_8008AFB8[];
 extern Game185560RenderPreset D_800A4AC8[];
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 s32 *func_15142B7C(s32 *, s32, s32);
 void *func_15142C10(void *, s32, s32, s32, s32, u8 *);
 void *func_15142CF0(void *, s32, s32, s32, s32, s32, s32, u8 *);
@@ -145,7 +145,7 @@ Game185560Command *func_151582C8(Game185560Command *arg0, Game185560RenderActor 
 
     sync = 1;
     callback = arg1->drawCallback;
-    if (callback != -1 && D_8008AE0C[callback]((u8 *) arg1 + (D_800BE9C0 << 6) + 0x58, arg1) == 0) {
+    if (callback != -1 && D_8008AE0C[callback]((u8 *) arg1 + (drawBufferIndex << 6) + 0x58, arg1) == 0) {
         return arg0;
     }
     arg0 = (Game185560Command *) func_15142B7C((s32 *) arg0, arg1->geometry0, arg1->geometry1);
@@ -172,7 +172,7 @@ Game185560Command *func_151582C8(Game185560Command *arg0, Game185560RenderActor 
         arg0 = (Game185560Command *) func_151462C8((s32) arg0, arg1->attachments, arg1->attachmentMode,
             (s32) arg1->owner, arg1->generation, *((s16 *) &arg2 + 1), arg1->position, attached, 0);
     }
-    { Game185560Command *command = arg0++; command->opcode = 0xDA380003; command->data = (u32)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x58); }
+    { Game185560Command *command = arg0++; command->opcode = 0xDA380003; command->data = (u32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x58); }
     { Game185560Command *command = arg0++; command->opcode = 0xDE000000; command->data = D_8008AFB8[arg1->listIndex]; }
     return arg0;
 }
@@ -230,8 +230,8 @@ typedef struct Game185560MovingActor {
     Game185560Motion motion;
 } Game185560MovingActor;
 
-extern f32 D_800BE9A4;
-extern f32 D_800BE9A8;
+extern f32 frameDelta;
+extern f32 frameDeltaInverse;
 
 s32 func_15158684(Game185560MovingActor *arg0) {
     Game185560Motion *motion;
@@ -240,7 +240,7 @@ s32 func_15158684(Game185560MovingActor *arg0) {
 
     motion = &arg0->motion;
     initialVelocity = motion->velocity;
-    remaining = (u32)D_800BE9E4;
+    remaining = (u32)frameTicks;
     if (remaining != 0U) {
         do {
             motion->velocity.x = motion->velocity.x * motion->damping;
@@ -253,17 +253,17 @@ s32 func_15158684(Game185560MovingActor *arg0) {
         f32 accelerationY;
         f32 accelerationZ;
 
-        motion->velocity.y = motion->velocity.y + motion->acceleration * D_800BE9A4;
-        accelerationX = (motion->velocity.x - initialVelocity.x) * D_800BE9A8;
+        motion->velocity.y = motion->velocity.y + motion->acceleration * frameDelta;
+        accelerationX = (motion->velocity.x - initialVelocity.x) * frameDeltaInverse;
         accelerationY = motion->acceleration;
-        accelerationZ = (motion->velocity.z - initialVelocity.z) * D_800BE9A8;
-        arg0->position.x = arg0->position.x + (initialVelocity.x + (0.5f * accelerationX) * D_800BE9A4) * D_800BE9A4;
-        arg0->position.y = arg0->position.y + (initialVelocity.y + (0.5f * accelerationY) * D_800BE9A4) * D_800BE9A4;
-        arg0->position.z = arg0->position.z + (initialVelocity.z + (0.5f * accelerationZ) * D_800BE9A4) * D_800BE9A4;
+        accelerationZ = (motion->velocity.z - initialVelocity.z) * frameDeltaInverse;
+        arg0->position.x = arg0->position.x + (initialVelocity.x + (0.5f * accelerationX) * frameDelta) * frameDelta;
+        arg0->position.y = arg0->position.y + (initialVelocity.y + (0.5f * accelerationY) * frameDelta) * frameDelta;
+        arg0->position.z = arg0->position.z + (initialVelocity.z + (0.5f * accelerationZ) * frameDelta) * frameDelta;
     }
-    motion->angle.x = motion->angle.x + motion->angularVelocity.x * D_800BE9A4;
-    motion->angle.y = motion->angle.y + motion->angularVelocity.y * D_800BE9A4;
-    motion->angle.z = motion->angle.z + motion->angularVelocity.z * D_800BE9A4;
+    motion->angle.x = motion->angle.x + motion->angularVelocity.x * frameDelta;
+    motion->angle.y = motion->angle.y + motion->angularVelocity.y * frameDelta;
+    motion->angle.z = motion->angle.z + motion->angularVelocity.z * frameDelta;
     return 1;
 }
 typedef struct {
@@ -297,12 +297,11 @@ s32 func_15158920(s32 arg0, Game185560TransformArgs *arg1) {
     return 1;
 }
 void func_100043B4(void *, s32);
-extern s32 D_80082FA0;
 
 void func_15158A20(u8 *arg0) {
     s32 i;
 
-    for (i = 0; i <= D_80082FA0; i++) {
+    for (i = 0; i <= maxPlayerIndex; i++) {
         if (((s32 *)((u8 *)arg0 + 0xE0))[i] != 0) {
             func_100043B4((void *)((s32 *)((u8 *)arg0 + 0xE0))[i], 4);
         }

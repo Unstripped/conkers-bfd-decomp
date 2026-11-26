@@ -508,7 +508,7 @@ extern u8 *D_80088B30;
 extern f32 *D_80088B34;
 extern f32 D_800A1DB8;
 extern f32 D_800A1DBC;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150FAAEC CURRENT (2754) */
 void func_150FAAEC(u8 *arg0) {
@@ -521,7 +521,7 @@ void func_150FAAEC(u8 *arg0) {
     Game127060Emission *emission;
 
     emission = (Game127060Emission *)(arg0 + 0x28);
-    emission->count += (D_800A1DB8 + func_150ADA68() * D_800A1DBC) * D_800BE9A4;
+    emission->count += (D_800A1DB8 + func_150ADA68() * D_800A1DBC) * frameDelta;
     if (emission->count > 1.0f) {
         range = 1.0f;
         do {

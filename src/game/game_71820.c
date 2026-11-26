@@ -27,7 +27,7 @@ typedef struct Game71820Node {
 } Game71820Node;
 
 extern Game71820Node *D_800CBE00;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern s32 (*D_80085E80[])(Game71820Node *);
 extern void (*D_80085E8C[])(void);
 void *func_10003C40(s32, s32, s32, s32);
@@ -68,7 +68,7 @@ typedef struct Game71820Volume {
     u8 pad17;
 } Game71820Volume;
 
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 void func_15044370(void) {
     D_800CBD9C = 0;
@@ -166,7 +166,7 @@ void func_15044660(Game71820Global *arg0, f32 arg1, f32 arg2, f32 arg3) {
         D_800CBDDC = 0.0f;
         D_800CBDD8 = (f32)work.height;
     } else {
-        index = ((u8 *)arg0 - D_800CC2D0) / 0x32C;
+        index = ((u8 *)arg0 - actors) / 0x32C;
         work.height = (s16)(s32)((f32)work.height + fabsf(arg2 - arg0->y));
     }
     if (arg0->pad0[5] == 5) {
@@ -275,7 +275,7 @@ void func_15044A28(void) {
                 D_80085E8C[current->fieldD]();
             }
         } else {
-            work = delay - D_800BE9E4;
+            work = delay - frameTicks;
             if (work < 0) {
                 work = 0;
             }
@@ -283,7 +283,7 @@ void func_15044A28(void) {
         }
         timer = current->field4;
         if (timer != -1) {
-            timer -= D_800BE9E4;
+            timer -= frameTicks;
             if (timer <= 0) {
                 if (previous == 0) {
                     D_800CBE00 = current->next;
@@ -316,7 +316,7 @@ s32 func_15044B78(Game71820Volume *arg0) {
     s32 depth_extent;
     s32 result;
 
-    global = (Game71820Global *)D_800CC2D0;
+    global = (Game71820Global *)actors;
     horizontal_extent = global->bounds->horizontal_extent;
     vertical_offset = global->bounds->vertical_offset >> 1;
     depth_extent = global->bounds->depth_extent;
@@ -364,29 +364,28 @@ s32 func_15044D40(void *arg0) {
     return 0;
 }
 s32 func_1505D024(void *arg0, s32 arg1, u16 arg2, s32 arg3);
-extern u8 D_800CC2D0[];
 
 void func_15044DA0(void) {
-    if ((D_800CC2D0[0x104] == 0) && (D_800CC2D0[0x125] == 0)) {
-        func_1505D024(D_800CC2D0, 5, *(u16 *)(D_800CC2D0 + 0x7A), -1);
+    if ((actors[0x104] == 0) && (actors[0x125] == 0)) {
+        func_1505D024(actors, 5, *(u16 *)(actors + 0x7A), -1);
     }
 }
 /* Call context: func_1505D024: unique active project prototype */
 extern u8 D_800C35EA;
 
 void func_15044DE8(void) {
-    if ((D_800CC2D0[0x104] == 0) && (D_800CC2D0[0x125] == 0) && (D_800C35EA != 1)) {
-        func_1505D024(D_800CC2D0, 4, *(u16 *)(D_800CC2D0 + 0x7A), -1);
+    if ((actors[0x104] == 0) && (actors[0x125] == 0) && (D_800C35EA != 1)) {
+        func_1505D024(actors, 4, *(u16 *)(actors + 0x7A), -1);
     }
 }
 void func_15044E40(void) {
-    if ((D_800CC2D0[0x104] == 0) && (D_800CC2D0[0x125] == 0)) {
-        func_1505D024(D_800CC2D0, 0x40, *(u16 *)(D_800CC2D0 + 0x7A), -1);
+    if ((actors[0x104] == 0) && (actors[0x125] == 0)) {
+        func_1505D024(actors, 0x40, *(u16 *)(actors + 0x7A), -1);
     }
 }
 void func_15044E88(void) {
-    if ((D_800CC2D0[0x104] == 0) && (D_800CC2D0[0x125] == 0)) {
-        func_1505D024(D_800CC2D0, 1, *(u16 *)(D_800CC2D0 + 0x7A), -1);
+    if ((actors[0x104] == 0) && (actors[0x125] == 0)) {
+        func_1505D024(actors, 1, *(u16 *)(actors + 0x7A), -1);
     }
 }
 

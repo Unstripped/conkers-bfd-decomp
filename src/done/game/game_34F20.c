@@ -131,14 +131,14 @@ void func_15085710(s32, s32, s32);
 void func_150A11C4(void *);
 void func_151E81EC(void);
 extern s32 D_8003E384;
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern void *D_800B0DF0;
 extern s8 D_800BE3E0;
 extern s32 D_800BE3E4;
 extern u8 D_800BE616;
 extern s8 D_800BE619;
 extern s8 D_800BE61A;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern s32 D_800BE9E8;
 extern s32 D_800BE9F8;
 extern s8 D_800BEA0C;
@@ -149,7 +149,7 @@ typedef struct Game34F20Actor {
     u8 pad128[0x204];
 } Game34F20Actor;
 
-extern Game34F20Actor D_800CC2D0[];
+extern Game34F20Actor actors[];
 extern u8 D_800D121C[];
 extern s16 D_800D2340;
 extern u8 D_800D2456;
@@ -285,8 +285,8 @@ void func_15007B3C(void) {
     func_15016370();
     func_150006E0(D_800BE9F0);
     func_1510B070(0);
-    for (i = 0; i <= D_80082FA0; i++) {
-        func_15125690(&D_800DBFF0[i], 1);
+    for (i = 0; i <= maxPlayerIndex; i++) {
+        func_15125690(&cameras[i], 1);
     }
     func_1500E70C(D_800BE9F0);
     func_150163D0(D_800BE9F0);
@@ -301,7 +301,7 @@ void func_15007B3C(void) {
     func_15008DD0();
     func_1501B640(0);
     func_15080200();
-    D_800BE9E4 = 2;
+    frameTicks = 2;
     func_15015910();
     func_15004F10();
     func_1501748C(D_800D2340);
@@ -340,8 +340,8 @@ void func_15007B3C(void) {
     func_15017640();
     func_1501CC3C();
     for (i = 0; i < 25; i++) {
-        if ((D_800CC2D0[i].field_0 != 0) && (D_800CC2D0[i].field_127 != 0xFF)) {
-            func_150A11C4(&D_800CC2D0[i]);
+        if ((actors[i].field_0 != 0) && (actors[i].field_127 != 0xFF)) {
+            func_150A11C4(&actors[i]);
         }
     }
     if ((D_800D18A8 != 0) && (D_800BE9F0 != 0x22)) {

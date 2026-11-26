@@ -21,7 +21,7 @@ typedef struct Game159940Object {
 
 typedef struct Game159940Resource Game159940Resource;
 
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern Game159940Resource *D_800DC280[];
 extern u32 D_800DC290[];
 
@@ -57,7 +57,7 @@ extern f32 D_800A36CC;
 extern f32 D_800A36D0;
 extern f32 D_800A36D4;
 extern f32 D_800A36D8;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u8 *D_800DC2A0[];
 
 void func_1512D070(Game159940Motion *arg0) {
@@ -75,7 +75,7 @@ void func_1512D070(Game159940Motion *arg0) {
     }
     if ((arg0->mode & 0x80000) || (arg0->flags & 1) ||
         (arg0->mode != 0x40000 && (arg0->flags & 8))) {
-        arg0->angle += D_800A36CC * (f32)D_800BE9E4;
+        arg0->angle += D_800A36CC * (f32)frameTicks;
         if (D_800A36D0 < arg0->angle) {
             arg0->angle -= D_800A36D4;
         }
@@ -94,7 +94,7 @@ void func_1512D070(Game159940Motion *arg0) {
     matrix[5] = func_150AD780(arg0->angle) * arg0->amplitude +
                 arg0->amplitude + 1.0f;
     func_150A7790(matrix, (s32)fixedMatrix);
-    destination = D_800DC2A0[D_800BE9C0] + (arg0->matrixIndex << 6);
+    destination = D_800DC2A0[drawBufferIndex] + (arg0->matrixIndex << 6);
     func_151F00E0(destination, fixedMatrix, destination);
 }
 Game159940Resource *func_1502B5C8(u32 *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -123,7 +123,7 @@ void func_1512D2F8(Game159940Object *arg0) {
         arg0->field_84D = 2;
         return;
     case 2:
-        value = arg0->field_84E + D_800BE9E4;
+        value = arg0->field_84E + frameTicks;
         arg0->field_84E = value;
         if ((value & 0xFF) >= (s32)D_800DC290[arg0->field_850]) {
             arg0->field_84D = 0;

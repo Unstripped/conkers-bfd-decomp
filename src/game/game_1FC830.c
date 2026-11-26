@@ -459,7 +459,7 @@ void func_151D13E0(Game1FC830ActorContext *arg0) {
         temp_v0->actor = 0;
     }
 }
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 
 void func_151D1448(u8 *arg0) {
@@ -497,7 +497,7 @@ void func_151D1448(u8 *arg0) {
         packet.height = 50.0f;
         packet.extent = 200.0f;
     } else {
-        if (D_80082FA0 > 0) {
+        if (maxPlayerIndex > 0) {
             packet.range = 260.0f;
         } else {
             packet.range = 500.0f;

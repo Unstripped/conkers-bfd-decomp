@@ -149,7 +149,7 @@ void func_15171F04(f32 arg0, f32 arg1, f32 arg2, s32 arg3,
         }
     }
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15171FC0(Game19F150Object *arg0) {
     s16 temp_v0;
@@ -168,8 +168,8 @@ void func_15171FC0(Game19F150Object *arg0) {
         }
         if (temp_v0 != -1) {
             if (!((u8) arg0->field_59 & 4)) {
-                if (D_800BE9E4 < temp_v0) {
-                    arg0->field_50 = temp_v0 - D_800BE9E4;
+                if (frameTicks < temp_v0) {
+                    arg0->field_50 = temp_v0 - frameTicks;
                 } else {
                     arg0->field_50 = 0;
                 }

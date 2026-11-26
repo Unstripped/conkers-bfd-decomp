@@ -59,12 +59,12 @@ s32 func_150859AC(s32, s32);
 void func_1517F814(s32, f32, f32, f32, s32);
 extern s8 D_8008FD8C;
 extern u16 D_8008FDBC;
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern u16 D_800BE710[];
 extern u8 D_800BE616;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern u8 D_800BEAC0;
-extern u8 D_800CC2D0;
+extern u8 actors;
 extern u16 D_800D18A2;
 
 void func_1507C8FC(void) {
@@ -75,7 +75,7 @@ void func_1507C8FC(void) {
     GameA9D90Player *player;
 
     if (D_800BEAC0 == 0) {
-        player = (GameA9D90Player *)&D_800CC2D0;
+        player = (GameA9D90Player *)&actors;
         for (i = 0; i < D_8008FD8C; i++, player++) {
             if (player->status == NULL) {
                 continue;
@@ -87,7 +87,7 @@ void func_1507C8FC(void) {
             if (player->status->state == 1) {
                 continue;
             }
-            if (i <= D_80082FA0) {
+            if (i <= maxPlayerIndex) {
                 if (D_800BE616 != 0 && (D_800D18A2 & (1 << i))) {
                     player->status->state = 2;
                     player->status->timer = 60;
@@ -105,19 +105,19 @@ void func_1507C8FC(void) {
                 }
                 if (player->status->state == 2) {
                     if (player->status->timer > 0) {
-                        player->status->timer -= D_800BE9E4;
+                        player->status->timer -= frameTicks;
                     } else {
                         func_1507CD0C(player);
                     }
                 } else if (player->status->state == 7) {
                     if (player->status->timer > 0) {
-                        player->status->timer -= D_800BE9E4;
+                        player->status->timer -= frameTicks;
                     } else {
                         player->status->state = 8;
                         func_1506160C((u8 *)player, 2, 0, 60, 0);
                     }
                 }
-                player->status->elapsed += D_800BE9E4;
+                player->status->elapsed += frameTicks;
                 if ((D_800BE710[i] & 0x8000) || (D_800BE616 != 0 && player->status->team == 0) ||
                     func_150859AC((s16)i, 3) < 2 || (player->status->team == 1 && player->status->elapsed >= 181)) {
                     player->status->finished = 1;
@@ -138,12 +138,12 @@ void func_1507C8FC(void) {
                 continue;
             } else if (player->status->state == 2) {
                 if (player->status->timer > 0) {
-                    player->status->timer -= D_800BE9E4;
+                    player->status->timer -= frameTicks;
                 } else {
                     player->status->state = 7;
                 }
             } else {
-                player->status->elapsed += D_800BE9E4;
+                player->status->elapsed += frameTicks;
                 if (player->controller == 0xFF && player->status->elapsed >= 161) {
                     func_1506160C((u8 *)player, 2, 0, 60, 0);
                 }
@@ -156,17 +156,15 @@ void func_1507C8FC(void) {
     }
 }
 void func_15181D70(s32);
-extern s32 D_80082FA0;
-extern u8 D_800CC2D0;
 
 void func_1507CD0C(void *arg0) {
     s32 temp_a1;
     s32 temp_lo;
 
-    temp_a1 = (s32)((u32)arg0 - (u32)&D_800CC2D0);
+    temp_a1 = (s32)((u32)arg0 - (u32)&actors);
     temp_lo = temp_a1 / 812;
     *(s8 *)(*(u8 **)((u8 *)arg0 + 0x31C) + 0x120) = 3;
-    if (temp_lo <= D_80082FA0) {
+    if (temp_lo <= maxPlayerIndex) {
         func_15181D70(temp_lo);
     }
 }
@@ -232,7 +230,7 @@ void func_15085710(s32, s32, s32);
 f32 func_150ADA68(void);
 void *func_150E7994(s16, f32, u8, s32);
 void func_15169040(s32, u8);
-extern void *D_800D154C;
+extern void *currentActor;
 extern u8 D_800D18A9;
 extern s16 D_800E0AD0[];
 extern s32 D_800BE9F0;
@@ -245,7 +243,7 @@ void func_1507CD64(GameA9D90Actor *arg0, s32 arg1) {
     s32 restart;
 
     if (arg0->state != NULL) {
-        slot = ((u8 *)arg0 - &D_800CC2D0) / 812;
+        slot = ((u8 *)arg0 - &actors) / 812;
         if (slot < D_8008FD8C) {
             if (arg0->state->field_120 != 0) {
                 if (arg1 != 9) {
@@ -365,11 +363,11 @@ void func_1507CD64(GameA9D90Actor *arg0, s32 arg1) {
             arg0->field_3C = 0.0f;
             arg0->state->field_46 = 0;
             if (arg0->field_13C != 0) {
-                void *saved = D_800D154C;
+                void *saved = currentActor;
 
-                D_800D154C = arg0;
+                currentActor = arg0;
                 func_1504BAF0(arg0);
-                D_800D154C = saved;
+                currentActor = saved;
             }
             if (mode == 0 || mode == 3) {
                 arg0->state->field_120 = 1;
@@ -417,7 +415,7 @@ void func_15088D58(GameA9D90Object *);
 extern s16 D_800BE9F2;
 extern s32 D_800BE9F0;
 extern s32 D_800D20FC;
-extern u8 *D_800DBFF0;
+extern u8 *cameras;
 extern u8 D_800BE616;
 extern u8 D_800D18A8;
 extern s8 D_8008726C;
@@ -445,7 +443,7 @@ void func_1507D1D8(GameA9D90Object *arg0) {
         player = -1;
     }
     if (D_800BE9F0 == 0x2B) {
-        slot = ((u8 *)arg0 - &D_800CC2D0) / 812;
+        slot = ((u8 *)arg0 - &actors) / 812;
         index.word = (s16)slot;
         value = func_150859AC(index.word, 1);
         if (value >= 0x11 && value < 0x21) {
@@ -458,7 +456,7 @@ void func_1507D1D8(GameA9D90Object *arg0) {
             }
         }
     }
-    slot = ((u8 *)arg0 - &D_800CC2D0) / 812;
+    slot = ((u8 *)arg0 - &actors) / 812;
     index.word = slot * 0x30;
     func_15060F28((u8 *)arg0, 0);
     D_800D18A8 = 1;
@@ -466,8 +464,8 @@ void func_1507D1D8(GameA9D90Object *arg0) {
     *(s8 *)((u8 *)arg0->field_31C + 0x1B0) = state;
     *(s8 *)((u8 *)arg0->field_31C + 0x1AF) = mode;
     *(s8 *)((u8 *)arg0 + 0x328) = actorState;
-    if (D_80082FA0 >= slot) {
-        func_150054C4(slot * 0x9A0 + D_800DBFF0, slot, D_800BE9F2, (s8)player);
+    if (maxPlayerIndex >= slot) {
+        func_150054C4(slot * 0x9A0 + cameras, slot, D_800BE9F2, (s8)player);
         func_15181DC8(slot);
         func_1517EE40(0, 0, 0, 0, 1, slot);
         func_1517EE40(0, 0, 0, 0x1E, 0, slot);
@@ -531,7 +529,7 @@ void func_1507D4F8(s32 arg0) {
     index.word = (s16)arg0;
     if (func_150859AC(index.word, 3) != 0) {
         func_15085710(index.halves[1], 5, D_8008726C);
-        actor = (GameA9D90Object *)((s32)&D_800CC2D0 + arg0 * 0x32C);
+        actor = (GameA9D90Object *)((s32)&actors + arg0 * 0x32C);
         *(s16 *)((u8 *)actor + 0xB2) = 0;
         if (D_800BE616 != 0) {
             if (D_800E0C20 == 0) {
@@ -559,7 +557,7 @@ void func_1507D4F8(s32 arg0) {
     } else {
         D_800D18A0 |= 1U << arg0;
     }
-    actor2 = (GameA9D90Object *)((s32)&D_800CC2D0 + arg0 * 0x32C);
+    actor2 = (GameA9D90Object *)((s32)&actors + arg0 * 0x32C);
     if (actor2->field_31C->pad0[0x84] == 0) {
         D_8008FD94 -= 1;
     }

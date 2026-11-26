@@ -74,7 +74,7 @@ typedef struct {
 void *func_15149550(f32 *, u8, u8, u8, u8, s32);
 f32 func_150ADA68(void);
 s32 func_15046C80(f32 *, u16, f32, void *);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_151A5660(u8 *arg0) {
     Game1D2B10Emitter *emitter;
@@ -95,7 +95,7 @@ void func_151A5660(u8 *arg0) {
     if (emitter->shape != NULL && func_151464B8(emitter->shape) != 0) {
         return;
     }
-    emitter->pending += emitter->scale * emitter->rate * D_800BE9A4;
+    emitter->pending += emitter->scale * emitter->rate * frameDelta;
     if (emitter->pending > 1.0f) {
         particle.field20 = 0x6231;
         particle.field22 = 0x1A4D;

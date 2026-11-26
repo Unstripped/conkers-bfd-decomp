@@ -45,7 +45,7 @@ typedef struct Game115F30WeightedNode {
 f32 func_150ADA68(void);
 s32 func_15144B34(s32);
 void func_1514470C(void *, f32 *);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern s32 D_800BE9E8;
 extern f32 D_800DCD90;
 extern Game115F30WeightedNode *D_800DCDC4;
@@ -65,7 +65,7 @@ void func_150E8B1C(u8 *arg0) {
 
     reference = (f32 *)func_15144B34(D_800BE9E8);
     state = (f32 *)(arg0 + 0x28);
-    state[2] += (state[0] + func_150ADA68() * state[1]) * D_800BE9A4 * D_800DCD90;
+    state[2] += (state[0] + func_150ADA68() * state[1]) * frameDelta * D_800DCD90;
     for (; state[2] > 1.0f; state[2] -= 1.0f) {
         selection = func_150ADA68() * D_800DCD90;
         node = D_800DCDC4;
@@ -116,7 +116,7 @@ void func_150E8D5C(u8 *arg0) {
     f32 *state;
 
     state = (f32 *)(arg0 + 0x28);
-    state[5] += (state[3] + func_150ADA68() * state[4]) * D_800BE9A4;
+    state[5] += (state[3] + func_150ADA68() * state[4]) * frameDelta;
     if (state[5] > 1.0f) {
         Game115F30Billboard descriptor;
         u8 *result;
@@ -209,7 +209,7 @@ void func_150E9178(u8 *arg0) {
 
     reference = (f32 *)func_15144B34(D_800BE9E8);
     state = (f32 *)(arg0 + 0x28);
-    state[2] += (state[0] + func_150ADA68() * state[1]) * D_800BE9A4 * D_800DCD90;
+    state[2] += (state[0] + func_150ADA68() * state[1]) * frameDelta * D_800DCD90;
     for (; state[2] > 1.0f; state[2] -= 1.0f) {
         selection = func_150ADA68() * D_800DCD90;
         node = D_800DCDC4;
@@ -279,7 +279,7 @@ void func_150E93DC(u8 *arg0) {
     s32 index;
 
     state = (f32 *)(arg0 + 0x28);
-    *(volatile f32 *)&state[5] += (state[3] + func_150ADA68() * state[4]) * D_800BE9A4;
+    *(volatile f32 *)&state[5] += (state[3] + func_150ADA68() * state[4]) * frameDelta;
     if (*(volatile f32 *)&state[5] > 1.0f) {
         range = D_800A13C8;
         particle.field00 = 0.0f;

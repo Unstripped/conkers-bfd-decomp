@@ -16,7 +16,7 @@
  */
 
 extern s16 D_800DD470[];
-extern void *D_800DBFF0;
+extern void *cameras;
 extern u8 D_8008CEB0;
 extern u8 D_80095CE1[];
 extern u8 D_800DDD1C;
@@ -200,7 +200,7 @@ void func_1517CFC4(void) {
     }
 }
 extern Vtx *D_800DDD10[];
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u32 D_800DDD0C;
 extern Gfx D_8008CFA0[];
 extern f32 D_800A7248;
@@ -210,7 +210,7 @@ s32 func_1517D074(Gfx *gdl, s16 arg1, s16 arg2, s16 arg3, f32 angle, s32 radius,
     s32 count = D_800DDD58;
     s16 dx;
     s16 dz;
-    Vtx *v = &D_800DDD10[D_800BE9C0][count * 4];
+    Vtx *v = &D_800DDD10[drawBufferIndex][count * 4];
 
     if (D_800DDD58 >= D_800DDD0C) {
         return (s32)gdl;
@@ -231,12 +231,12 @@ s32 func_1517D074(Gfx *gdl, s16 arg1, s16 arg2, s16 arg3, f32 angle, s32 radius,
     v[1].v.ob[2] = v[2].v.ob[2] = arg3 + dz;
     v[1].v.tc[0] = v[2].v.tc[0] = (width << 5) - 1;
     v[2].v.tc[1] = v[3].v.tc[1] = (texHeight << 5) - 1;
-    gSPVertex(gdl++, &D_800DDD10[D_800BE9C0][count * 4], 4, 0);
+    gSPVertex(gdl++, &D_800DDD10[drawBufferIndex][count * 4], 4, 0);
     gDPLoadTextureBlock(gdl++, texture, G_IM_FMT_RGBA, G_IM_SIZ_16b, width, (texHeight * 5 + 3) >> 2, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
     gDPSetTile(gdl++, G_IM_FMT_I, G_IM_SIZ_4b, ((width >> 1) + 7) >> 3, (width * texHeight) >> 2, 1, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
     gDPSetTileSize(gdl++, 1, 0, 0, (width - 1) << G_TEXTURE_IMAGE_FRAC, (texHeight - 1) << G_TEXTURE_IMAGE_FRAC);
-    D_800DDD10[D_800BE9C0][count * 4 + 3].v.flag = 0;
-    D_800DDD10[D_800BE9C0][count * 4 + 0].v.flag = D_800DDD10[D_800BE9C0][count * 4 + 1].v.flag = D_800DDD10[D_800BE9C0][count * 4 + 2].v.flag = D_800DDD10[D_800BE9C0][count * 4 + 3].v.flag;
+    D_800DDD10[drawBufferIndex][count * 4 + 3].v.flag = 0;
+    D_800DDD10[drawBufferIndex][count * 4 + 0].v.flag = D_800DDD10[drawBufferIndex][count * 4 + 1].v.flag = D_800DDD10[drawBufferIndex][count * 4 + 2].v.flag = D_800DDD10[drawBufferIndex][count * 4 + 3].v.flag;
     gSP1Triangle(gdl++, 0, 2, 1, 0);
     gSP1Triangle(gdl++, 0, 3, 2, 0);
     gSPSetGeometryMode(gdl++, G_SHADING_SMOOTH);
@@ -263,7 +263,7 @@ void func_1517D5FC(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5) {
         arg0,
         arg1,
         arg2,
-        *(f32 *)((u8 *)D_800DBFF0 + (arg3 * 0x9A0) + 0x380),
+        *(f32 *)((u8 *)cameras + (arg3 * 0x9A0) + 0x380),
         arg4,
         arg5,
         D_800DDD1C >> 3);
@@ -301,7 +301,7 @@ typedef struct Game1A89B0StateSlot {
     u8 pad4[0x64];
 } Game1A89B0StateSlot;
 void func_1517BBAC(s32, s32, s32, s32, f32, s32, s32, s32);
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 extern u8 D_800DDB80[];
 extern s32 D_800DDD20;
 
@@ -312,13 +312,13 @@ void func_1517DE5C(void) {
         for (i = 0; i < 15; i++) {
             ((Game1A89B0ActiveRecord *)&D_800DDA90)[i].active = 0;
         }
-        func_1517BBAC((s32)*(f32 *)(D_800CC2D0 + 0x14),
-            (s32)*(f32 *)(D_800CC2D0 + 0x18),
-            (s32)*(f32 *)(D_800CC2D0 + 0x1C), 1500,
-            *(f32 *)((u8 *)D_800DBFF0 + 0x380),
-            (s32)*(f32 *)((u8 *)D_800DBFF0 + 0x2F8),
-            (s32)*(f32 *)((u8 *)D_800DBFF0 + 0x2FC),
-            (s32)*(f32 *)((u8 *)D_800DBFF0 + 0x300));
+        func_1517BBAC((s32)*(f32 *)(actors + 0x14),
+            (s32)*(f32 *)(actors + 0x18),
+            (s32)*(f32 *)(actors + 0x1C), 1500,
+            *(f32 *)((u8 *)cameras + 0x380),
+            (s32)*(f32 *)((u8 *)cameras + 0x2F8),
+            (s32)*(f32 *)((u8 *)cameras + 0x2FC),
+            (s32)*(f32 *)((u8 *)cameras + 0x300));
         for (i = 0; i < 15; i++) {
             if (((Game1A89B0StateSlot *)D_800DD478)[i].active != 0 && ((Game1A89B0ActiveRecord *)&D_800DDA90)[i].active == 0) {
                 ((Game1A89B0StateSlot *)D_800DD478)[i].active = 0;

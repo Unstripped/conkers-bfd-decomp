@@ -97,14 +97,14 @@ ColourFramebufferEffect *func_1515FF74(void *arg0, s32 arg1, u8 arg2, s32 arg3) 
 typedef s32 (*ColourFramebufferCallback)(void *);
 
 extern ColourFramebufferCallback D_8008B0D0[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_1515FFEC(void *arg0) {
     u8 *p = (u8 *)arg0;
     u8 finished = 0;
 
     if (p[0xE] & 1) {
-        *(s16 *)(p + 0x12) -= D_800BE9E4;
+        *(s16 *)(p + 0x12) -= frameTicks;
         if (*(s16 *)(p + 0x12) < 0) {
             finished = 1;
         }

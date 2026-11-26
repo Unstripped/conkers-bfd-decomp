@@ -36,7 +36,7 @@ typedef struct Game50D80FadeOwner {
     Game50D80Fade *fade;
 } Game50D80FadeOwner;
 void func_10004074(s32);
-extern s32 D_800BE9E4, D_800C35B0[], D_800C3640[];
+extern s32 frameTicks, D_800C35B0[], D_800C3640[];
 extern u8 D_800C35E8[], D_800C3C88, D_800C3C89;
 extern Game50D80DispatchState *D_800C3958[];
 
@@ -68,8 +68,8 @@ s32 func_150238D8(Game50D80FadeOwner *arg0, s32 arg1, u32 *arg2,
     }
     remaining = fade->remaining;
     if (remaining != 0xFFFF) {
-        if (D_800BE9E4 < remaining) {
-            fade->remaining = remaining - D_800BE9E4;
+        if (frameTicks < remaining) {
+            fade->remaining = remaining - frameTicks;
         } else {
             *arg2 = 0;
             *arg6 = 0;
@@ -93,7 +93,7 @@ s32 func_150238D8(Game50D80FadeOwner *arg0, s32 arg1, u32 *arg2,
     }
     if (fade->remaining != 0xFFFF && D_800C3C88 != 0) {
         *arg2 = *arg2 * D_800C3C89 / 30U;
-        if (D_800BE9E4 >= D_800C3C89) {
+        if (frameTicks >= D_800C3C89) {
             *arg2 = 0;
             *arg6 = 0;
             func_10004074((s32)fade);

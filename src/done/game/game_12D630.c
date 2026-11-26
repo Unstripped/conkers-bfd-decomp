@@ -59,7 +59,7 @@ void func_15100230(void *arg0, void *arg1, u8 arg2) {
         func_15149514((s32) arg1, arg2, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) arg0);
     }
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_151002BC(u8 *arg0) {
     u8 *temp_v1;
@@ -72,6 +72,6 @@ void func_151002BC(u8 *arg0) {
         return;
     }
     if (*(s32 *)((u8 *)temp_v1 + 0x318) != 0) {
-        *(s16 *)((u8 *)temp_v0 + 6) = (s16) (*(s16 *)((u8 *)temp_v0 + 6) - D_800BE9E4);
+        *(s16 *)((u8 *)temp_v0 + 6) = (s16) (*(s16 *)((u8 *)temp_v0 + 6) - frameTicks);
     }
 }

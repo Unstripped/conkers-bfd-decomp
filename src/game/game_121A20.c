@@ -133,7 +133,7 @@ void func_150F4570(Vec3f *arg0, Vec3f *arg1, u8 arg2,
 }
 /* Call context: func_1514373C: unique active project prototype */
 void func_1514373C(f32, f32, f32 *, f32 *);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150F48D0 CURRENT (590) */
 void *func_150F48D0(u8 *arg0) {
@@ -142,21 +142,21 @@ void *func_150F48D0(u8 *arg0) {
     f32 sp1C;
 
     temp_v0 = (void *)(arg0 + 0x170);
-    *(f32 *)((u8 *)arg0 + 0x170) = (f32) (*(f32 *)((u8 *)arg0 + 0x170) - D_800BE9A4);
+    *(f32 *)((u8 *)arg0 + 0x170) = (f32) (*(f32 *)((u8 *)arg0 + 0x170) - frameDelta);
     if (*(f32 *)((u8 *)arg0 + 0x170) <= 0.0f) {
         return 0;
     }
     func_1514373C(*(f32 *)((u8 *)temp_v0 + 0x10), *(f32 *)((u8 *)temp_v0 + 0x20), &sp1C, &sp20);
-    *(f32 *)((u8 *)temp_v0 + 0x10) += *(f32 *)((u8 *)temp_v0 + 0x14) * D_800BE9A4;
-    *(f32 *)((u8 *)temp_v0 + 4) += *(f32 *)((u8 *)arg0 + 0x44) * D_800BE9A4;
-    *(f32 *)((u8 *)temp_v0 + 8) += *(f32 *)((u8 *)arg0 + 0x48) * D_800BE9A4;
-    *(f32 *)((u8 *)temp_v0 + 0xC) += *(f32 *)((u8 *)arg0 + 0x4C) * D_800BE9A4;
+    *(f32 *)((u8 *)temp_v0 + 0x10) += *(f32 *)((u8 *)temp_v0 + 0x14) * frameDelta;
+    *(f32 *)((u8 *)temp_v0 + 4) += *(f32 *)((u8 *)arg0 + 0x44) * frameDelta;
+    *(f32 *)((u8 *)temp_v0 + 8) += *(f32 *)((u8 *)arg0 + 0x48) * frameDelta;
+    *(f32 *)((u8 *)temp_v0 + 0xC) += *(f32 *)((u8 *)arg0 + 0x4C) * frameDelta;
     *(f32 *)((u8 *)arg0 + 0x38) = (f32) ((*(f32 *)((u8 *)temp_v0 + 0x18) * sp1C) + *(f32 *)((u8 *)temp_v0 + 4));
     *(f32 *)((u8 *)arg0 + 0x3C) = (f32) (*(f32 *)((u8 *)temp_v0 + 8) + sp20);
     *(f32 *)((u8 *)arg0 + 0x40) = (f32) (*(f32 *)((u8 *)temp_v0 + 0xC) - (*(f32 *)((u8 *)temp_v0 + 0x1C) * sp1C));
-    *(f32 *)((u8 *)arg0 + 0x20) += *(f32 *)((u8 *)arg0 + 0x50) * D_800BE9A4;
-    *(f32 *)((u8 *)arg0 + 0x24) += *(f32 *)((u8 *)arg0 + 0x54) * D_800BE9A4;
-    *(f32 *)((u8 *)arg0 + 0x28) += *(f32 *)((u8 *)arg0 + 0x58) * D_800BE9A4;
+    *(f32 *)((u8 *)arg0 + 0x20) += *(f32 *)((u8 *)arg0 + 0x50) * frameDelta;
+    *(f32 *)((u8 *)arg0 + 0x24) += *(f32 *)((u8 *)arg0 + 0x54) * frameDelta;
+    *(f32 *)((u8 *)arg0 + 0x28) += *(f32 *)((u8 *)arg0 + 0x58) * frameDelta;
     return temp_v0;
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150F48D0 */
@@ -281,7 +281,7 @@ void func_150F4DEC(u8 *arg0) {
 
     state = (GameF4DECState *)(arg0 + 0x28);
     if (state->callback != -1 && D_80088B38[state->callback]() == 0) return;
-    state->pending += (0.051000003f + func_150ADA68() * 0.15300001f) * D_800BE9A4;
+    state->pending += (0.051000003f + func_150ADA68() * 0.15300001f) * frameDelta;
     if (state->pending > 1.0f) {
         camera = (Vec3f *)func_15144B34(state->owner[0x23D]);
         base = (*(f32 *)(state->owner + 0x380) + 180.0f) * 0.7111111f;

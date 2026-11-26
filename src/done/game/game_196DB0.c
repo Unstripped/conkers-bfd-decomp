@@ -31,7 +31,7 @@ void *func_15169968(void *arg0) {
     return func_15169900(arg0, 0xFF);
 }
 extern void (*D_8008CA20[])(void);
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15169988(void *arg0) {
     s32 temp_v1;
@@ -44,7 +44,7 @@ void func_15169988(void *arg0) {
         D_8008CA20[(s32)temp_v0]();
     }
     var_v0 = *(s16 *)((u8 *)arg0 + 0x26);
-    var_v0 += *(s16 *)((u8 *)arg0 + 0x28) * (u32)D_800BE9E4;
+    var_v0 += *(s16 *)((u8 *)arg0 + 0x28) * (u32)frameTicks;
     temp_t1 = *(u8 *)((u8 *)arg0 + 0x41) << 8;
     if (var_v0 >= temp_t1) {
         var_v0 -= temp_t1;
@@ -54,7 +54,7 @@ void func_15169988(void *arg0) {
     temp_v1 = *(s16 *)((u8 *)arg0 + 0x24);
     *(s16 *)((u8 *)arg0 + 0x26) = var_v0;
     if (temp_v1 != 0) {
-        temp_v1 -= D_800BE9E4;
+        temp_v1 -= frameTicks;
         if (temp_v1 <= 0) {
             func_1516972C(arg0);
             return;

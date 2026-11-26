@@ -527,14 +527,14 @@ void func_151AA6D8(Vec3f *arg0, Vec3f *arg1,
     }
 }
 /* Call context: func_151423D8: unique active project prototype */
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 f32 func_151AAA4C(u8 *arg0) {
     u8 *state = arg0 + 0x80;
     f32 result;
 
     result = *(f32 *)(state + 0x10) + (*(f32 *)(state + 0x14) * func_151423D8((*(u32 *)(state + 0x08) >> 16) - 0x40));
-    *(u32 *)(state + 0x08) += *(u32 *)(state + 0x0C) * (u32)D_800BE9E4;
+    *(u32 *)(state + 0x08) += *(u32 *)(state + 0x0C) * (u32)frameTicks;
     return result;
 }
 void *func_151AA48C(u8 *, void *);
@@ -838,7 +838,7 @@ s8 func_151AB090(u8 *arg0) {
         var_a2 = 0;
     }
     timer->unk4 = 0;
-    timer->unk14 = timer->unk14 - D_800BE9E4;
+    timer->unk14 = timer->unk14 - frameTicks;
     if (timer->unk14 < 0) {
         timer->unk14 = timer->unk16 + (func_150ADA20() % (u32) (timer->unk18 + 1));
         timer->unk10 = timer->unk8 + (timer->unkC * func_150ADA68());
@@ -1032,7 +1032,7 @@ void func_151AB3A4(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
 }
 s32 func_10010F30(s32, s32, s32, s32, s32);
 void func_100111C8(s32, void *);
-extern void *D_800DBFF0;
+extern void *cameras;
 
 u8 func_151AB6B8(void *arg0) {
     u8 result;
@@ -1041,11 +1041,11 @@ u8 func_151AB6B8(void *arg0) {
     result = 1;
     state = (u8 *)arg0 + 0x58;
     if ((*(u16 *)((u8 *)arg0 + 0x5E) != 0) &&
-        ((*(s32 *)((u8 *)D_800DBFF0 + 0x5F0) & 1) == 0)) {
+        ((*(s32 *)((u8 *)cameras + 0x5F0) & 1) == 0)) {
         func_100111C8(*(u16 *)(state + 6), arg0);
         *(u16 *)(state + 6) = 0;
     } else if ((*(u16 *)(state + 6) == 0) &&
-               (*(s32 *)((u8 *)D_800DBFF0 + 0x5F0) & 1)) {
+               (*(s32 *)((u8 *)cameras + 0x5F0) & 1)) {
         *(s16 *)(state + 6) = (s16)func_10010F30(0x355, 0x7D00, 0x40, 0, 0);
     }
     if (state[4] == 0) {

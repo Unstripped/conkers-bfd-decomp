@@ -89,7 +89,7 @@ void func_150440A0(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_150A9B0C(f32 *, f32, f32, f32, f32, f32, f32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1503CB98 CURRENT (4654) */
 void func_1503CB98(s32 arg0, s32 arg1, f32 arg2, u8 *arg3) {
@@ -116,7 +116,7 @@ void func_1503CB98(s32 arg0, s32 arg1, f32 arg2, u8 *arg3) {
     f32 normalY;
     f32 normalZ;
 
-    actor = (arg0 * 0x32C) + ((u8 *) D_800CC2D0);
+    actor = (arg0 * 0x32C) + ((u8 *) actors);
     func_150A9B0C(matrix, *(f32 *)(actor + 0xB8), *(f32 *)(actor + 0x40), *(f32 *)(actor + 0xC4), 1.0f, 1.0f, 1.0f);
     cursor = arg3;
     offset = 0x600;

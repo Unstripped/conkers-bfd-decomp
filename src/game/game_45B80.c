@@ -105,7 +105,7 @@ extern u8 D_800BEAC0;
 extern u8 D_800BEAC1;
 extern u8 D_800BEAC2;
 extern s32 D_800BE9D0;
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern s32 D_80082FA4;
 extern u8 D_800BE630[];
 extern u8 D_800BEBA0;
@@ -113,7 +113,7 @@ extern s32 D_800BEB9C;
 extern s32 D_800BEBA4;
 extern u8 D_800C1060[];
 extern u8 D_80089470;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern u8 D_800D9B90[][0x20];
 extern u8 D_800BE9B4;
 
@@ -158,7 +158,7 @@ s32 func_1501878C(void) {
                     D_800BE9D0 = (s32)func_1501A680((Game45B80Command *)D_800BE9D0);
                     func_1515D69C();
                     func_15167310();
-                    for (i = 0; i <= D_80082FA0; i++) {
+                    for (i = 0; i <= maxPlayerIndex; i++) {
                         D_80082FA4 = D_800BE630[i];
                         func_15018F80(D_80082FA4);
                         D_800BE9D0 = func_15019464((Game45B80Command *)D_800BE9D0, D_80082FA4);
@@ -169,35 +169,35 @@ s32 func_1501878C(void) {
                         { Game45B80Command *command = (Game45B80Command *)D_800BE9D0; D_800BE9D0 += 8; command->w0 = 0xD9C2F9FA; command->w1 = 0; }
                         { Game45B80Command *command = (Game45B80Command *)D_800BE9D0; D_800BE9D0 += 8; command->w0 = 0xD9FFFFFF; command->w1 = 0x220005; }
                         { Game45B80Command *command = (Game45B80Command *)D_800BE9D0; D_800BE9D0 += 8; command->w0 = 0xDA380003; command->w1 = (u32)&D_80089470; }
-                        { Game45B80Command *command = (Game45B80Command *)D_800BE9D0; D_800BE9D0 += 8; command->w0 = 0xDC08000A; command->w1 = (u32)D_800D9B90[D_800BE9C0]; }
-                        { Game45B80Command *command = (Game45B80Command *)D_800BE9D0; D_800BE9D0 += 8; command->w0 = 0xDC08060A; command->w1 = (u32)(D_800D9B90[D_800BE9C0] + 0x10); }
+                        { Game45B80Command *command = (Game45B80Command *)D_800BE9D0; D_800BE9D0 += 8; command->w0 = 0xDC08000A; command->w1 = (u32)D_800D9B90[drawBufferIndex]; }
+                        { Game45B80Command *command = (Game45B80Command *)D_800BE9D0; D_800BE9D0 += 8; command->w0 = 0xDC08060A; command->w1 = (u32)(D_800D9B90[drawBufferIndex] + 0x10); }
                     }
                     {
                         s32 saved;
 
-                        for (i = 0; i <= D_80082FA0; i++) {
+                        for (i = 0; i <= maxPlayerIndex; i++) {
                             saved = D_800BE9D0;
                             D_80082FA4 = D_800BE630[i];
                             D_800BE9D0 = func_1515D6D0(D_800BE9D0, D_80082FA4);
                             D_800BE9D0 = func_150195A0((Game45B80Command *)D_800BE9D0, D_80082FA4);
-                            if ((D_800BEBA4 < (D_800BE9D0 - D_800BE9C8[D_800BE9C0]) >> 3) ? 1 : 0) {
+                            if ((D_800BEBA4 < (D_800BE9D0 - D_800BE9C8[drawBufferIndex]) >> 3) ? 1 : 0) {
                                 D_800BE9D0 = saved;
                             }
                         }
                         D_80082FA4 = 0;
                         func_15019414();
                         D_800BE9D0 = func_150198FC((Game45B80Command *)D_800BE9D0);
-                        for (i = 0; i <= D_80082FA0; i++) {
+                        for (i = 0; i <= maxPlayerIndex; i++) {
                             D_80082FA4 = D_800BE630[i];
                             D_800BE9D0 = func_1515D6D0(D_800BE9D0, D_80082FA4);
                             D_800BE9D0 = (s32)func_15019CC8((Game45B80Command *)D_800BE9D0, D_80082FA4);
-                            if (D_800BEAC0 == 0 && D_80082FA0 > 0) {
+                            if (D_800BEAC0 == 0 && maxPlayerIndex > 0) {
                                 D_800BE9D0 = func_15019BB8((Game45B80Command *)D_800BE9D0, D_80082FA4);
                             }
                         }
                         D_800BE9D0 = func_15019E60((Game45B80Command *)D_800BE9D0);
-                        if (D_800BEAC0 == 0 && D_80082FA0 == 0) {
-                            for (i = 0; i <= D_80082FA0; i++) {
+                        if (D_800BEAC0 == 0 && maxPlayerIndex == 0) {
+                            for (i = 0; i <= maxPlayerIndex; i++) {
                                 D_80082FA4 = D_800BE630[i];
                                 D_800BE9D0 = func_15019BB8((Game45B80Command *)D_800BE9D0, D_80082FA4);
                             }
@@ -261,12 +261,12 @@ void func_15085ABC(s16);
 void func_1507C370(void);
 void func_1507C8FC(void);
 extern u8 D_800BEAC0;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern u8 D_800C35EA;
 extern s16 D_800D2340;
 
 void func_15018DFC(void) {
-    func_150A09D0(D_800BE9E4);
+    func_150A09D0(frameTicks);
     func_150619A8();
     func_1501C870();
     if (D_800BEAC0 == 0) {
@@ -315,11 +315,11 @@ void func_1517F448(s32);
 void func_1501B640(s32);
 extern s32 D_8003C8E0;
 extern s16 D_800D3674;
-extern u8 *D_800DBFF0;
+extern u8 *cameras;
 void func_15018F80(s16 arg0) {
     u8 *sp24;
 
-    sp24 = D_800DBFF0 + (arg0 * 0x9A0);
+    sp24 = cameras + (arg0 * 0x9A0);
     D_8003C8E0 = 0x0A000000;
     if ((func_1517F40C(arg0) == 0) && (D_800BEAC0 == 0)) {
         func_1517F448(arg0);
@@ -340,14 +340,13 @@ void func_1000D758(f32, f32, s32);
 s32 func_1501BBB8(void);
 void func_15169040(s32, u8);
 extern u8 D_800BEAC1;
-extern u8 D_800BE9C0;
 extern void *D_800BE9D8[];
 extern s32 D_800BE9D0;
 extern s32 D_800BE728;
 extern u8 D_800E0B94;
 
 void func_1501905C(void) {
-    D_800BE9D0 = (s32)D_800BE9D8[D_800BE9C0];
+    D_800BE9D0 = (s32)D_800BE9D8[drawBufferIndex];
     D_800BE728 = func_1501BBB8();
     func_15019F20();
     if ((D_800BEAC1 != 0) && (D_800BEAC0 == 0)) {
@@ -356,9 +355,9 @@ void func_1501905C(void) {
     func_1501C1B0();
     func_1501BB20();
     func_1502C380();
-    func_1000D758(*(f32 *)(D_800DBFF0 + 0x2A4),
-                  *(f32 *)(D_800DBFF0 + 0x2A8),
-                  *(s32 *)(D_800DBFF0 + 0x2AC));
+    func_1000D758(*(f32 *)(cameras + 0x2A4),
+                  *(f32 *)(cameras + 0x2A8),
+                  *(s32 *)(cameras + 0x2AC));
     func_10011BB8();
     if (D_800E0B94 == 2) {
         func_150ADACC(0x81280783);
@@ -410,7 +409,6 @@ void func_150242F8(s32, s32);
 void func_151749F8(s32, s32);
 extern s8 D_800DCD27;
 extern u8 D_800CC2B0;
-extern s32 D_80082FA0;
 typedef struct { s32 value, counter; } Game45B80Counter;
 extern Game45B80Counter D_80043B40[];
 
@@ -447,17 +445,17 @@ s32 func_15019130(void) {
     func_15122AE0();
     func_1504ADD0();
     func_1510F800(0);
-    for (index = 0; D_80082FA0 >= index; index++) {
+    for (index = 0; maxPlayerIndex >= index; index++) {
         func_1510FC34(index);
     }
     func_1510B690();
-    for (byteIndex = 0; D_80082FA0 >= byteIndex; byteIndex++) {
+    for (byteIndex = 0; maxPlayerIndex >= byteIndex; byteIndex++) {
         func_15094EA0(byteIndex);
     }
     func_15112A80(0);
     func_151749F8(D_800BE9F0, 0);
     func_1501C860();
-    func_1511FC20(D_800BE9C0);
+    func_1511FC20(drawBufferIndex);
     func_15188B74(0);
     if (D_800BEAC0 == 0) {
         func_1516706C();
@@ -516,7 +514,7 @@ extern s16 D_80084480;
 
 s32 func_15019464(Game45B80Command *arg0, s16 arg1) {
     func_1510B958(arg1);
-    { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)D_800BE628 + (arg1 * 0x180) + (D_800BE9C0 * 0x10) + 0x40; }
+    { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)D_800BE628 + (arg1 * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
     arg0 = func_1501A490(arg0, arg1, 0, 0, 0, 0);
     if (D_800BEAC0 != 0) {
         return (s32)arg0;
@@ -541,7 +539,7 @@ extern u8 D_80089470;
 extern u8 D_800BE575;
 
 s32 func_150195A0(Game45B80Command *arg0, s16 arg1) {
-    u8 *sp2C = D_800DBFF0 + (arg1 * 0x9A0);
+    u8 *sp2C = cameras + (arg1 * 0x9A0);
 
     if (D_800BEAC0 != 0) {
         return (s32)arg0;
@@ -552,10 +550,10 @@ s32 func_150195A0(Game45B80Command *arg0, s16 arg1) {
     if ((func_1517EFAC(arg1) != 0) || (D_800D18A0 & (1 << arg1))) {
         return (s32)arg0;
     }
-    if (D_80082FA0 > 0) {
+    if (maxPlayerIndex > 0) {
         arg0 = (Game45B80Command *)func_1515D6D0(func_1510B7B4(arg0, arg1), arg1);
         func_1510B958(arg1);
-        { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)D_800BE628 + (arg1 * 0x180) + (D_800BE9C0 * 0x10) + 0x40; }
+        { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)D_800BE628 + (arg1 * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
         arg0 = func_1501A490(arg0, arg1, 0, 0, 0, 0);
     }
     arg0 = func_151135C4(arg0, 1, arg1);
@@ -584,7 +582,6 @@ Game45B80Command *func_1517F564(Game45B80Command *);
 Game45B80Command *func_1508FD38(Game45B80Command *);
 void *func_15096934(void *);
 extern s32 D_8002AAE8[];
-extern s32 D_80082FA0;
 extern s32 D_80082FA4;
 extern s8 D_80082F90;
 extern s32 D_800BE620;
@@ -596,8 +593,8 @@ void func_150198FC(Game45B80Command *arg0) {
     if (D_800BE575 == 1) {
         arg0 = func_151D6778(arg0);
     }
-    if (D_80082FA0 != 0) {
-        D_80082FA4 = D_80082FA0 + 1;
+    if (maxPlayerIndex != 0) {
+        D_80082FA4 = maxPlayerIndex + 1;
         { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)(D_800BE628 + (D_80082FA4 * 0x180) + 0x40); }
     } else {
         { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)(D_800BE628 + 0x40); }
@@ -607,7 +604,7 @@ void func_150198FC(Game45B80Command *arg0) {
         if (D_80082F90 == 0) {
             { Game45B80Command *command = arg0++; command->w0 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(D_800BE620 - 1, 0, 12); command->w1 = D_800BE9C4; }
             { Game45B80Command *command = arg0++; command->w0 = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((f32)0 * 4.0f), 12, 12) | _SHIFTL((s32)((f32)0 * 4.0f), 0, 12); command->w1 = _SHIFTL(0, 24, 2) | _SHIFTL((s32)((f32)D_800BE620 * 4.0f), 12, 12) | _SHIFTL((s32)((f32)D_800BE624 * 4.0f), 0, 12); }
-            arg0 = func_1501A680(func_151D5E90(arg0, D_8002AAE8[1 - D_800BE9C0], 0, 1));
+            arg0 = func_1501A680(func_151D5E90(arg0, D_8002AAE8[1 - drawBufferIndex], 0, 1));
             D_80082F90 = 1;
         } else if (D_80082F90 < 5) {
             D_80082F90++;
@@ -634,7 +631,7 @@ s32 func_15180580(s32, s32);
 s32 func_1507DB6C(s32, s32);
 
 s32 func_15019BB8(Game45B80Command *arg0, s32 arg1) {
-    { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)D_800BE628 + (arg1 * 0x180) + (D_800BE9C0 * 0x10) + 0x40; }
+    { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)D_800BE628 + (arg1 * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
     arg0 = func_1501A490(arg0, arg1, 0, 0, 0, 0);
     arg0 = (Game45B80Command *)func_1517F4D8((s32)arg0, arg1);
     arg0 = (Game45B80Command *)func_1517F3A0((s32)arg0, arg1);
@@ -654,27 +651,26 @@ typedef struct Game45B80Record {
 } Game45B80Record;
 
 Game45B80Command *func_15019CC8(Game45B80Command *arg0, s32 arg1) {
-    { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)((Game45B80Record *)D_800BE628)[arg1].viewports[D_800BE9C0]; }
+    { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)((Game45B80Record *)D_800BE628)[arg1].viewports[drawBufferIndex]; }
     arg0 = func_1501A490(arg0, arg1, 0, 0, 0, 0);
     { Game45B80Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)&D_80089470; }
-    { Game45B80Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32)((Game45B80Record *)D_800BE628)[arg1].matrices[D_800BE9C0]; }
+    { Game45B80Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32)((Game45B80Record *)D_800BE628)[arg1].matrices[drawBufferIndex]; }
     if (D_800BE9F0 == 0x1D) {
         arg0 = (Game45B80Command *)func_1502BAD0(arg0, 6, arg1);
     }
     arg0 = (Game45B80Command *)func_151674F8((s32)arg0, 5, 0, 0);
     arg0 = (Game45B80Command *)func_151674F8((s32)arg0, 5, 0, 1);
-    { Game45B80Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32)((Game45B80Record *)D_800BE628)[arg1].matrices[D_800BE9C0]; }
-    { Game45B80Command *command = arg0++; command->w0 = 0xDA380005; command->w1 = (u32)(D_800DC2A0[D_800BE9C0] + (arg1 << 6)); }
+    { Game45B80Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32)((Game45B80Record *)D_800BE628)[arg1].matrices[drawBufferIndex]; }
+    { Game45B80Command *command = arg0++; command->w0 = 0xDA380005; command->w1 = (u32)(D_800DC2A0[drawBufferIndex] + (arg1 << 6)); }
     return arg0;
 }
 s32 func_151E8620(s32);
 s32 func_15043384(s32);
-extern s32 D_80082FA0;
 extern s32 D_80082FA4;
 
 s32 func_15019E60(Game45B80Command *arg0) {
-    if (D_80082FA0 != 0) {
-        D_80082FA4 = D_80082FA0 + 1;
+    if (maxPlayerIndex != 0) {
+        D_80082FA4 = maxPlayerIndex + 1;
         { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)(D_800BE628 + (D_80082FA4 * 0x180) + 0x40); }
     } else {
         { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)(D_800BE628 + 0x40); }
@@ -687,8 +683,8 @@ extern u32 D_800BE610;
 extern u8 D_800BE619;
 extern u8 D_800BE61A;
 extern u8 D_800BE9A0;
-extern f32 D_800BE9A4;
-extern f32 D_800BE9A8;
+extern f32 frameDelta;
+extern f32 frameDeltaInverse;
 extern s32 D_800BE9AC;
 extern s32 D_800BE9B0;
 extern f32 D_800BE9B8;
@@ -705,54 +701,54 @@ void func_15019F20(void) {
     f32 total;
     s32 i;
 
-    ticks = D_800BE9E4;
+    ticks = frameTicks;
     D_800BEA08 = ticks;
     divisor = D_800BEA0C;
     if (divisor != 0) {
         if (divisor == 1) {
-            D_800BE9E4 = 0;
+            frameTicks = 0;
             D_800BE5E0 = 0;
             ticks = 0;
-            D_800BE9A4 = 0.0f;
+            frameDelta = 0.0f;
         } else {
             accumulated = D_800BE610 + (u32)ticks;
-            D_800BE9A4 = (f32)ticks / (f32)divisor;
-            D_800BE9E4 = (s32)D_800BE9A4;
-            D_800BE9A4 *= 0.5f;
+            frameDelta = (f32)ticks / (f32)divisor;
+            frameTicks = (s32)frameDelta;
+            frameDelta *= 0.5f;
             if (accumulated >= divisor) {
                 quotient = accumulated / divisor;
-                D_800BE9E4 = (s32)quotient;
+                frameTicks = (s32)quotient;
                 ticks = (s32)quotient;
                 D_800BE610 = accumulated - quotient * accumulated;
             } else {
                 D_800BE610 = accumulated;
-                D_800BE9E4 = 0;
+                frameTicks = 0;
                 ticks = 0;
             }
         }
     } else {
-        D_800BE9A4 = (f32)ticks * 0.5f;
+        frameDelta = (f32)ticks * 0.5f;
     }
     D_800BE5E0 = (u8)D_800BE5E0 & 1;
     D_800BE5E0 = (u8)((u32)(u8)D_800BE5E0 + (u32)ticks);
     D_800BE9A0 = (u8)D_800BE5E0 >> 1;
-    if (D_800BE9A4 != 0.0f) {
-        D_800BE9A8 = 1.0f / D_800BE9A4;
+    if (frameDelta != 0.0f) {
+        frameDeltaInverse = 1.0f / frameDelta;
     } else {
-        D_800BE9A4 = 0.0f;
-        D_800BE9A8 = 0.0f;
+        frameDelta = 0.0f;
+        frameDeltaInverse = 0.0f;
     }
     D_800BE9AC = (s32)((u32)D_800BE9AC + (u32)ticks);
     D_800BE9B0 = D_800BE9AC % 30;
-    D_800BE5E8[D_800BE619] = D_800BE9A4;
+    D_800BE5E8[D_800BE619] = frameDelta;
     D_800BE619++;
     if (D_800BE619 == 10) {
         D_800BE619 = 0;
     }
     if (D_800BE61A < 10) {
         D_800BE61A++;
-        D_800BE9B8 = D_800BE9A4;
-        D_800BE9BC = D_800BE9A8;
+        D_800BE9B8 = frameDelta;
+        D_800BE9BC = frameDeltaInverse;
     } else {
         total = 0.0f;
         for (i = 0; i < 10; i++) {

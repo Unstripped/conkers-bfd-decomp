@@ -19,12 +19,12 @@ void func_15052EF0(u8 *arg0) {
     *(f32 *)((u8 *)arg0 + 0x40) = (f32) ((f32) (s16) (*(u16 *)((u8 *)arg0 + 0x7A) + 0x4000) * 0.005493164f);
     func_1505E650(arg0, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
 }
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 void func_15052F58(s32 arg0, s32 arg1) {
     u8 *temp_v0;
 
-    temp_v0 = D_800CC2D0 + (arg0 * 0x32C);
+    temp_v0 = actors + (arg0 * 0x32C);
     temp_v0[0x13C] = 0;
     *(s32 *)(temp_v0 + 0x218) = 0;
     temp_v0[0x232] = arg1;
@@ -35,8 +35,8 @@ s32 func_15083568(s32, s32, f32, s32);
 void func_15060F28(u8 *, s32);
 void func_1506160C(u8 *, u8, u8, u8, u8);
 extern s32 D_800BE9F0;
-extern u8 D_800C3E78;
-extern s32 D_800D1580;
+extern u8 currentActorIndex;
+extern s32 commandArg;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15052F9C CURRENT (2443) */
 void func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
@@ -58,11 +58,11 @@ void func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
         }
     }
     actorIndex = arg0[0x124];
-    actor = D_800CC2D0 + actorIndex * 0x32C;
+    actor = actors + actorIndex * 0x32C;
     if (arg8 != 0 || (*(f32 *)(actor + 0x18) < *(f32 *)(arg0 + 0x18) + arg1 * *(f32 *)(arg0 + 0x150) && *(f32 *)(actor + 0x20) < 0.0f)) {
         arg0[0x13C] = actorIndex + 100;
         if (arg9 != 0) {
-            D_800D1580 = arg9;
+            commandArg = arg9;
             func_1506E5FC();
         }
         child = *(u8 **)(actor + 0x31C);
@@ -100,7 +100,7 @@ void func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
             actor[0x83] = 0;
             actor[0x89] = 0;
         } else {
-            actor[0x65] = D_800C3E78 + 1;
+            actor[0x65] = currentActorIndex + 1;
             *(s32 *)(actor + 0x5C) = arg2;
             actor[0x89] = 0;
             actor[0x101] |= arg3;
@@ -129,7 +129,7 @@ void func_1505327C(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
     Vec3f position;
     u8 *object;
 
-    actor = &D_800CC2D0[arg0[0x124] * 0x32C];
+    actor = &actors[arg0[0x124] * 0x32C];
     if (actor[0x89] != 0 || actor[0x104] != 0) {
         return;
     }
@@ -144,15 +144,15 @@ void func_1505327C(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
         arg0[0x232] = arg3;
         *(s32 *)(arg0 + 0x218) = 0;
         func_1505E650(actor, 0x32, 1.3f, 4.0f, 0.0f, 0.0f, 0);
-        (*(u8 **)&D_800CC2D0[arg0[0x124] * 0x32C + 0x31C])[0x30] = 0x46;
-        *(f32 *)(*(u8 **)&D_800CC2D0[arg0[0x124] * 0x32C + 0x31C] + 0x28) = *(f32 *)(arg0 + 0x14);
-        *(f32 *)(*(u8 **)&D_800CC2D0[arg0[0x124] * 0x32C + 0x31C] + 0x2C) = *(f32 *)(arg0 + 0x1C);
+        (*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C])[0x30] = 0x46;
+        *(f32 *)(*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C] + 0x28) = *(f32 *)(arg0 + 0x14);
+        *(f32 *)(*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C] + 0x2C) = *(f32 *)(arg0 + 0x1C);
         if (*(u8 **)(arg0 + 0x1D4) != NULL && arg4 != -1) {
             source = *(u8 **)(arg0 + 0x1D4) + (arg4 << 6);
             func_15043FF0(&position, (struct Game71240TransformSource *)source);
-            *(f32 *)(*(u8 **)&D_800CC2D0[arg0[0x124] * 0x32C + 0x31C] + 0x28) = position.x;
-            *(f32 *)(*(u8 **)&D_800CC2D0[arg0[0x124] * 0x32C + 0x31C] + 0x2C) = position.z;
+            *(f32 *)(*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C] + 0x28) = position.x;
+            *(f32 *)(*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C] + 0x2C) = position.z;
         }
-        (*(u8 **)&D_800CC2D0[arg0[0x124] * 0x32C + 0x31C])[0x27] = 1;
+        (*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C])[0x27] = 1;
     }
 }

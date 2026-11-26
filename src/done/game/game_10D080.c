@@ -34,13 +34,13 @@ extern f32 D_800A0FA0;
 extern f32 D_800A0FA4;
 extern f32 D_800A0FA8;
 extern f32 D_800A0FAC;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_150DFCA8(void *arg0) {
     f32 temp_fa0;
     f32 var_fv0;
 
-    var_fv0 = *(f32 *)((u8 *)arg0 + 0x64) * (f32)D_800BE9E4;
+    var_fv0 = *(f32 *)((u8 *)arg0 + 0x64) * (f32)frameTicks;
     *(f32 *)((u8 *)arg0 + 4) += var_fv0;
     temp_fa0 = *(f32 *)((u8 *)arg0 + 4);
     if (temp_fa0 < 11.0f) {

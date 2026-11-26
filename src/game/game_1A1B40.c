@@ -26,7 +26,7 @@ f32 func_15047D60(f32);
 f32 func_15047C00(f32);
 extern s32 D_8008CA4C;
 extern f32 D_800A7160, D_800A7164;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15174690 CURRENT (815) */
 void func_15174690(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, s32 arg6, u8 arg7, s32 arg8) {
@@ -38,7 +38,7 @@ void func_15174690(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, s
     u8 *actor;
     Game1A1B40Effect effect;
 
-    actor = D_800CC2D0 + arg0 * 0x32C;
+    actor = actors + arg0 * 0x32C;
     if (actor[0xAD] == 0 && D_800A7160 == *(f32 *)(actor + 0x118)) {
         x = *(f32 *)(actor + 0x14);
         y = *(f32 *)(actor + 0x18) + 5.0f;
@@ -82,7 +82,7 @@ void func_15174690(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, s
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15174690 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1A1B40/func_15174690.s")
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_15174920(void *arg0) {
     s32 temp_v1;
@@ -92,7 +92,7 @@ void func_15174920(void *arg0) {
     if (value >= 0xC9) {
         value = 0xC8;
     }
-    value -= D_800BE9E4 * *(s32 *)((u8 *)arg0 + 0x18);
+    value -= frameTicks * *(s32 *)((u8 *)arg0 + 0x18);
     if (value < 0) {
         *(s16 *)((u8 *)arg0 + 0x38) = 0;
         return;

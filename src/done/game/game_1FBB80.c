@@ -46,9 +46,9 @@ s32 func_1504530C(void *, f32, void *);
 f32 func_150ADA68(void);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void func_151432BC(void *, f32 *, f32 *, f32 *, f32 *);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern u8 D_800A4AA0[];
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_151CE6D0(Game1FBB80Object *arg0) {
     Game1FBB80Effect *effect;
@@ -56,11 +56,11 @@ void func_151CE6D0(Game1FBB80Object *arg0) {
     s16 mask;
 
     effect = &arg0->effect;
-    effect->accumulator += (5624.0f + func_150ADA68() * 3973.0f) * 1.0e-10f * D_800BE9A4 * effect->rate;
+    effect->accumulator += (5624.0f + func_150ADA68() * 3973.0f) * 1.0e-10f * frameDelta * effect->rate;
     if (effect->accumulator > 1.0f) {
         index = 0;
         mask = 0;
-        for (; index <= D_80082FA0; index++) {
+        for (; index <= maxPlayerIndex; index++) {
             mask |= 1 << index;
         }
         if (!(effect->owner->mask & mask)) {

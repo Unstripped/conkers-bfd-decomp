@@ -30,8 +30,8 @@ s32 func_15049440(f32 *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 s32 func_1505D1C4(f32, f32, s32, s32, s32, s32, s32, s32);
 f32 sqrtf(f32);
 __pragma(1, sqrtf);
-extern u8 D_800C3E78;
-extern u8 D_800CC2D0[];
+extern u8 currentActorIndex;
+extern u8 actors[];
 
 s32 func_150E1570(Game10EA20Actor *arg0, f32 arg1, f32 arg2, f32 arg3,
                   f32 arg4, f32 arg5, f32 arg6, s32 arg7, s32 arg8) {
@@ -57,7 +57,7 @@ s32 func_150E1570(Game10EA20Actor *arg0, f32 arg1, f32 arg2, f32 arg3,
     length = sqrtf(dx * dx + dy * dy + dz * dz);
     ownerIndex = arg0 != 0 ? arg0->index - 1 : -1;
     best = -1;
-    actor = (Game10EA20Actor *)D_800CC2D0;
+    actor = (Game10EA20Actor *)actors;
     for (index = 0; index != 25; index++, actor++) {
         if (actor->present != 0 && index != arg7 && actor->active != 0 &&
             actor->excluded == 0 && index != ownerIndex) {
@@ -71,9 +71,9 @@ s32 func_150E1570(Game10EA20Actor *arg0, f32 arg1, f32 arg2, f32 arg3,
         }
     }
     if (best != -1) {
-        actor = (Game10EA20Actor *)(D_800CC2D0 + best * 0x32C);
+        actor = (Game10EA20Actor *)(actors + best * 0x32C);
         result = func_1505D1C4(actor->x, (f32)actor->yOffset + actor->y,
-                              actor->z.bits, arg8, D_800C3E78, 0, 0, 0);
+                              actor->z.bits, arg8, currentActorIndex, 0, 0, 0);
         actor->owner = arg0->owner;
     }
     return result;

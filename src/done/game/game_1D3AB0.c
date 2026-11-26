@@ -38,8 +38,8 @@ void func_1508B20C(f32, f32, f32, f32);
 f32 func_15144528(f32, f32, f32);
 f32 func_150ADA68(void);
 void func_15143794(s16, s16, f32, void *);
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 extern f32 D_800A8DA0, D_800A8DA4, D_800A8DA8, D_800A8DAC;
 
 s32 func_151A6600(u8 *arg0) {
@@ -52,12 +52,12 @@ s32 func_151A6600(u8 *arg0) {
     if (arg0[0x127] != 0) {
         func_1508B20C(*(f32 *)(arg0 + 0x34), *(f32 *)(arg0 + 0x38), *(f32 *)(arg0 + 0x3C), 500.0f);
     }
-    state->angle += state->speed * D_800BE9A4;
+    state->angle += state->speed * frameDelta;
     state->angle = func_15144528(state->angle, 2048.0f, 0.0f);
-    state->phase += state->phaseRate * D_800BE9E4;
+    state->phase += state->phaseRate * frameTicks;
     state->alpha = func_151423D8(state->phase - 0x40) * 63.0f + 192.0f;
     if (!func_151464B8(*(s16 **)(arg0 + 0x60))) {
-        state->pending += (0.393f + func_150ADA68() * 0.437f) * D_800BE9A4;
+        state->pending += (0.393f + func_150ADA68() * 0.437f) * frameDelta;
         if (1.0f < state->pending) {
             packet.field1D = 0x28;
             packet.field08 = 0x2203;

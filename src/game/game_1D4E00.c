@@ -59,8 +59,8 @@ void func_151A8340(Game1D4E00Curve *, s16, s16, f32, s16);
 void func_151450B4(void *, void *, void *);
 extern s32 (*D_8008F940[])(Game1D4E00Curve *);
 extern s32 (*D_8008F948[])(Game1D4E00Curve *);
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151A7A90 CURRENT (1970) */
 void func_1516972C(s32);
@@ -77,7 +77,7 @@ void func_151A7A90(Game1D4E00Curve *arg0) {
     countOwner = arg0;
     state.expired = 0;
     if (arg0->pad0[0x1C] & 1) {
-        *(s16 *)((u8 *)arg0 + 0x10) -= D_800BE9E4;
+        *(s16 *)((u8 *)arg0 + 0x10) -= frameTicks;
         if (*(s16 *)((u8 *)arg0 + 0x10) < 0) {
             state.expired = 1;
         }
@@ -91,7 +91,7 @@ void func_151A7A90(Game1D4E00Curve *arg0) {
         state.expired = D_8008F948[callbackIndex](arg0) == 0;
     }
     if (state.expired == 0) {
-        *(f32 *)((u8 *)arg0 + 0x68) -= D_800BE9A4;
+        *(f32 *)((u8 *)arg0 + 0x68) -= frameDelta;
         if (*(f32 *)((u8 *)arg0 + 0x68) < 0.0f) {
             func_151A8340(arg0, 0, (s16)(*(s16 *)((u8 *)arg0 + 0x12) - 1),
                           *(f32 *)((u8 *)arg0 + 0x20), 100);

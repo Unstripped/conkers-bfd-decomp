@@ -85,8 +85,8 @@ typedef struct GameF5D80RadialEffect {
     f32 pending;
 } GameF5D80RadialEffect;
 
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 extern s32 D_80082FA4;
 extern f32 D_800A052C, D_800A0530, D_800A0534;
 extern void (*D_80088858[])(void *, f32 *, s32, f32, f32);
@@ -108,7 +108,7 @@ void func_150C8A68(GameF5D80RadialEffect *arg0) {
 
     expired = 0;
     if (arg0->flags & 1) {
-        arg0->remaining -= D_800BE9E4;
+        arg0->remaining -= frameTicks;
         if (arg0->remaining < 0) {
             expired = 1;
         }
@@ -116,7 +116,7 @@ void func_150C8A68(GameF5D80RadialEffect *arg0) {
     if (expired == 0) {
         oldRadius = arg0->radius;
         angle = arg0->remaining;
-        arg0->radius += arg0->speed * D_800BE9A4;
+        arg0->radius += arg0->speed * frameDelta;
         if (arg0->growUntil < angle) {
             arg0->size = (s16)(arg0->duration - angle) * arg0->growRate;
         }
@@ -124,12 +124,12 @@ void func_150C8A68(GameF5D80RadialEffect *arg0) {
             arg0->size = angle * arg0->shrinkRate;
         }
         if (arg0->emitCallback != -1) {
-            arg0->pending += arg0->emissionRate * D_800BE9A4 * (D_800A052C * arg0->radius);
+            arg0->pending += arg0->emissionRate * frameDelta * (D_800A052C * arg0->radius);
             if (arg0->pending > 1.0f) {
                 maxDistance = D_800A0530;
                 angleScale = D_800A0534;
                 do {
-                    bias = (s32)(D_800DBFF0[D_80082FA4].unk380 * angleScale);
+                    bias = (s32)(cameras[D_80082FA4].unk380 * angleScale);
                     angle = (func_150ADA20() % 81U + bias) - 0x28;
                     heading = angle & 0xFF;
                     cosine = func_151423D8((angle - 0x40) & 0xFF);
@@ -275,7 +275,7 @@ typedef struct GameF5D80Wave {
     u8 pad1C[0x28];
     f32 radius;
 } GameF5D80Wave;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 extern u8 D_800D121C[];
 s32 func_1505D024(void *, s32, u16, s32);
 f32 sqrtf(f32);
@@ -287,7 +287,7 @@ void func_150C9BDC(GameF5D80Wave *arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 25; i++) {
-        actor = (GameF5D80Actor *)D_800CC2D0 + i;
+        actor = (GameF5D80Actor *)actors + i;
         if ((actor->active != 0) && (actor->radius < 20.0f) &&
             (actor->disabled == 0) &&
             ((actor->kind == 0x53) || (actor->active == 1))) {
@@ -303,7 +303,7 @@ void func_150C9BDC(GameF5D80Wave *arg0, s32 arg1) {
                     actor->state89 = 0xA;
                     actor->counter218 = 0;
                     actor->state232 = 0x13;
-                    if (((GameF5D80Actor *)D_800CC2D0)[actor->owner].enabled65 != 0) {
+                    if (((GameF5D80Actor *)actors)[actor->owner].enabled65 != 0) {
                         actor->state232 = 0x14;
                     }
                 } else {
@@ -386,10 +386,9 @@ void func_150C9DC4(GameF5D80Emitter *arg0, GameF5D80Vector *arg1,
     func_15132A4C(&packet, 3, 0xFF, 0, arg0->mode, arg0->group);
 }
 
-extern f32 D_800BE9A4;
 
 s32 func_150CA07C(void *arg0) {
-    f32 *rate = &D_800BE9A4;
+    f32 *rate = &frameDelta;
 
     *(f32 *)((u8 *)arg0 + 0x38) += *(f32 *)((u8 *)arg0 + 0x44) * *rate;
     *(f32 *)((u8 *)arg0 + 0x3C) += (*(f32 *)((u8 *)arg0 + 0x48) * *rate) + (*(f32 *)((u8 *)arg0 + 0x5C) * *rate * *rate * 0.5f);
@@ -492,14 +491,13 @@ s32 func_150CAA04(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     return 1;
 }
 
-extern s32 D_800BE9E4;
 
 s32 func_150CAC28(void *arg0, s32 arg1) {
     f32 *factor;
     s32 remaining;
 
     factor = (f32 *)((u8 *)arg0 + 0xA8);
-    remaining = D_800BE9E4;
+    remaining = frameTicks;
     while (remaining != 0) {
         *(f32 *)((u8 *)arg0 + 0x58) *= *factor;
         *(f32 *)((u8 *)arg0 + 0x60) *= *factor;
@@ -606,7 +604,7 @@ s32 func_150CADD0(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     return 1;
 }
 s32 func_150CB008(void *arg0) {
-    f32 *rate = &D_800BE9A4;
+    f32 *rate = &frameDelta;
 
     *(f32 *)((u8 *)arg0 + 0x38) += *(f32 *)((u8 *)arg0 + 0x44) * *rate;
     *(f32 *)((u8 *)arg0 + 0x3C) += (*(f32 *)((u8 *)arg0 + 0x48) * *rate) + (*(f32 *)((u8 *)arg0 + 0x5C) * *rate * *rate * 0.5f);

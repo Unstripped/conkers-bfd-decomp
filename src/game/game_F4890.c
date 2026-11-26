@@ -21,7 +21,7 @@ typedef struct GameF4890LightState {
 
 void func_10010F30(s32, s32, s32, s32, s32);
 extern f32 D_800A04B0;
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150C73E0 CURRENT (1150) */
 s32 func_150C73E0(GameF4890LightState *arg0, void *arg1) {
@@ -56,10 +56,10 @@ s32 func_150C73E0(GameF4890LightState *arg0, void *arg1) {
         } else {
             brightness = brightness + (1.0f - brightness) * D_800A04B0;
         }
-        if (D_800BE9E4 >= remaining) {
+        if (frameTicks >= remaining) {
             arg0->remaining = 0;
         } else {
-            arg0->remaining = (s32)((u32)remaining - (u32)D_800BE9E4);
+            arg0->remaining = (s32)((u32)remaining - (u32)frameTicks);
         }
         arg0->brightness = (s32)(brightness * 255.0f);
         if (brightness != 0.0f) {

@@ -223,7 +223,7 @@ void func_150D0134(u8 arg0, u8 *arg1, s16 arg2, u8 arg3, s32 arg4) {
         func_10022EC0(object->field_48, &slot.value, 1);
     }
 }
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150D01A0 CURRENT (2569) */
 s32 func_150D01A0(u8 *volatile arg0) {
@@ -247,7 +247,7 @@ s32 func_150D01A0(u8 *volatile arg0) {
         temp_t0 = (temp_v1 * 0x1F) & 0xFF;
         var_s0 = temp_t0;
         var_a3 = (0xFF - temp_t0) & 0xFF;
-        *temp_v0 = (s8)((u32)(s32)temp_v1 - (u32)D_800BE9E4);
+        *temp_v0 = (s8)((u32)(s32)temp_v1 - (u32)frameTicks);
     }
     if (var_a3 != 0) {
         func_1504332C(0xCE, 0xC4, 0x61, var_a3);
@@ -287,7 +287,7 @@ void func_150D02B4(u8 arg0, u8 *arg1, s16 arg2, u8 arg3, s32 arg4) {
         func_10022EC0(object->field_48, &packet, sizeof(packet));
     }
 }
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_150D032C(GameFD1D0State *arg0) {
     GameFD1D0TextCursor *view;
@@ -302,7 +302,7 @@ s32 func_150D032C(GameFD1D0State *arg0) {
         state->value = 0.0f;
     }
     if (state->value < view->width) {
-        state->value += 0.437f * D_800BE9A4;
+        state->value += 0.437f * frameDelta;
         while (state->value > 1.0f) {
             state->field_4++;
             if (view->width < state->field_4) {
@@ -351,7 +351,7 @@ s32 func_150D0534(u8 * volatile arg0) {
         temp_t0 = (temp_v1 * 0xC) & 0xFF;
         var_s0 = temp_t0;
         var_a3 = (0xFF - temp_t0) & 0xFF;
-        *temp_v0 = temp_v1 - D_800BE9E4;
+        *temp_v0 = temp_v1 - frameTicks;
     }
     if (var_a3 != 0) {
         func_1504332C(0xFF, 0xFF, 0xFF, var_a3);

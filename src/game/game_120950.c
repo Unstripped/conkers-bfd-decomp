@@ -98,11 +98,11 @@ void func_1506E8D8(void);
 f32 func_150F34A0(s32, f32);
 
 void func_1505E650(void *, s32, f32, f32, f32, f32, s32);
-/* Raw callee consumes global D_800D1580, not incoming arguments. */
+/* Raw callee consumes global commandArg, not incoming arguments. */
 void func_15073FA0(void);
 f32 fabsf(f32);
 #pragma intrinsic (fabsf)
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern f32 D_800A1988;
 extern f32 D_800A198C;
 extern f32 D_800A1990;
@@ -126,18 +126,18 @@ extern f32 D_800A19D4;
 extern u16 D_800BE710;
 extern void **D_800BE728;
 extern s32 D_800BE9F0;
-extern u8 D_800C3E78;
+extern u8 currentActorIndex;
 extern s8 D_800CBDD3;
 extern u8 D_800CC26D;
 extern s32 D_800CC280;
 extern void *D_800CC284;
 extern s32 D_800CC288;
-extern u8 D_800CC2D0[];                             /* unknown layout; byte-addressed storage */
+extern u8 actors[];                             /* unknown layout; byte-addressed storage */
 extern u8 D_800CC5FC[];                             /* unknown layout; byte-addressed storage */
 extern u8 D_800D121C[];                             /* unknown layout; byte-addressed storage */
-extern void *D_800D154C;
+extern void *currentActor;
 extern f32 D_800D1550;
-extern s32 D_800D1580;
+extern s32 commandArg;
 extern f32 D_800DDDC8[];                             /* unknown layout; byte-addressed storage */
 extern u8 D_800DDE3C[];                             /* unknown layout; byte-addressed storage */
 extern u8 D_800E0B94;
@@ -196,9 +196,9 @@ void func_150F34F4(u8 *arg0) {
     ((Game120950Actor *) arg0)->field_222 = 0;
     D_800CC288 = (s32) D_800BE710;
     temp_t2 = *D_800BE728;
-    temp_v0 = D_800C3E78;
+    temp_v0 = currentActorIndex;
     D_800CC284 = temp_t2;
-    if ((D_80082FA0 >= (s32) temp_v0) && (*(((u8 *) D_800DDE3C) + temp_v0) != 0) && (D_800DDDC8[temp_v0] > 0.75f) && (D_800E0B94 != 2)) {
+    if ((maxPlayerIndex >= (s32) temp_v0) && (*(((u8 *) D_800DDE3C) + temp_v0) != 0) && (D_800DDDC8[temp_v0] > 0.75f) && (D_800E0B94 != 2)) {
         ((Game120950Input *) temp_t2)->stickX = 0;
         ((Game120950Input *) D_800CC284)->stickY = 0;
         ((Game120950Input *) D_800CC284)->buttons = 0U;
@@ -216,7 +216,7 @@ void func_150F34F4(u8 *arg0) {
         temp_v1 = ((Game120950Actor *) arg0)->field_13C;
         ((Game120950Actor *) arg0)->field_40 = (f32) ((f32) (((Game120950Actor *) arg0)->field_7A + 0x4000) * 0.005493164f);
         if (temp_v1 != 0) {
-            temp_v0_3 = ((temp_v1 - 0x64) * 0x32C) + ((u8 *) D_800CC2D0);
+            temp_v0_3 = ((temp_v1 - 0x64) * 0x32C) + ((u8 *) actors);
             ((Game120950Actor *) temp_v0_3)->field_13D = 0;
             temp_t4 = ((Game120950Actor *) temp_v0_3)->field_F8 & ~0x400;
             ((Game120950Actor *) temp_v0_3)->field_232 = 0x21;
@@ -247,9 +247,9 @@ void func_150F34F4(u8 *arg0) {
         func_15052590(arg0);
         if (D_800CC26D != 0) {
             if (((Game120950Actor *) arg0)->field_28 > 30.0f) {
-                D_800D1580 = 0xFF010074;
+                commandArg = 0xFF010074;
                 func_1506E8D8();
-                func_1505959C(D_800CC2D0 + ((D_800CC26D - 100) * 0x32C), (s32) D_800C3E78);
+                func_1505959C(actors + ((D_800CC26D - 100) * 0x32C), (s32) currentActorIndex);
                 ((Game120950Actor *) arg0)->field_102 = 1U;
                 ((Game120950Actor *) arg0)->field_13C = (u8) D_800CC26D;
             }
@@ -276,14 +276,14 @@ void func_150F34F4(u8 *arg0) {
             }
         } else {
             var_fv1_2 = 1000.0f;
-            var_a1 = (u8 *) D_800CC2D0;
+            var_a1 = (u8 *) actors;
             var_v1 = 0;
             do {
                 if ((((Game120950Actor *) var_a1)->field_0 != 0) && (((Game120950Actor *) var_a1)->field_1CA != 0) && (((Game120950Actor *) var_a1)->field_28 == 0.0f) && (((Game120950Actor *) var_a1)->field_232 != 0x21) && ((temp_v0_4 = ((Game120950Actor *) var_a1)->field_4, (temp_v0_4 == 0x9C)) || (temp_v0_4 == 0x9D))) {
                     sp50 = var_v1;
                     sp34 = var_a1;
                     sp48 = var_fv1_2;
-                    temp_fv0 = func_1505A6F8(D_800D154C, var_a1);
+                    temp_fv0 = func_1505A6F8(currentActor, var_a1);
                     temp_cond = temp_fv0 < var_fv1_2;
                     if (temp_cond) {
                         ((Game120950Actor *) arg0)->field_222 = (s8) var_v1;
@@ -407,13 +407,13 @@ block_80:
         if (!(((Game120950Input *) D_800CC284)->buttons & 0x10)) {
             temp_v0_5 = D_800CC26D;
             if ((temp_v0_5 != 0) && (temp_v1_2 == 0)) {
-                temp_a2 = D_800CC2D0 + ((temp_v0_5 - 100) * 0x32C);
+                temp_a2 = actors + ((temp_v0_5 - 100) * 0x32C);
                 if (((Game120950Actor *) temp_a2)->field_28 == 0.0f) {
                     ((Game120950Actor *) arg0)->field_20 = 20.0f;
                     ((Game120950Actor *) arg0)->field_18 = (f32) (((Game120950Actor *) temp_a2)->field_18 + 70.0f);
-                    func_1505959C(D_800CC2D0 + ((D_800CC26D - 100) * 0x32C), (s32) D_800C3E78);
+                    func_1505959C(actors + ((D_800CC26D - 100) * 0x32C), (s32) currentActorIndex);
                     ((Game120950Actor *) arg0)->field_13C = (u8) D_800CC26D;
-                    D_800D1580 = 0xFF010074;
+                    commandArg = 0xFF010074;
                     func_1506E8D8();
                 }
             }
@@ -421,7 +421,7 @@ block_80:
                 temp_a1 = ((Game120950Actor *) arg0)->field_25C;
                 if (temp_a1 & 2) {
                     ((Game120950Actor *) arg0)->field_25C = (s32) (temp_a1 & ~2);
-                    temp_v0_6 = ((u8 *) D_800CC2D0) + ((((Game120950Actor *) arg0)->field_13C - 0x64) * 0x32C);
+                    temp_v0_6 = ((u8 *) actors) + ((((Game120950Actor *) arg0)->field_13C - 0x64) * 0x32C);
                     ((Game120950Actor *) temp_v0_6)->field_13D = 0;
                     temp_t9_2 = ((Game120950Actor *) temp_v0_6)->field_F8;
                     ((Game120950Actor *) temp_v0_6)->field_232 = 0x21;
@@ -431,7 +431,7 @@ block_80:
                     ((Game120950Actor *) temp_v0_6)->field_3C = (f32) ((Game120950Actor *) arg0)->field_3C;
                     ((Game120950Actor *) arg0)->field_13C = 0U;
                     ((Game120950Actor *) arg0)->field_20 = 0.0f;
-                    D_800D1580 = 0x76;
+                    commandArg = 0x76;
                     func_1506E8D8();
                 }
             } else if ((D_800CC288 & 0x2000) && (((Game120950Actor *) arg0)->field_103 == 0)) {
@@ -445,7 +445,7 @@ block_80:
                         var_v0_2 += 0x32C;
                     } while (var_v0_2 != ((u8 *) D_800D121C));
                     if (var_v1_2 < 5) {
-                        D_800D1580 = 6;
+                        commandArg = 6;
                         ((Game120950Actor *) arg0)->field_103 = 4U;
                         func_15073FA0();
                     }
@@ -457,13 +457,13 @@ block_80:
             if ((((Game120950Input *) D_800CC284)->buttons & 0x4000) || (((Game120950Actor *) arg0)->field_86 != 0) || (((Game120950Actor *) arg0)->field_13C != 0)) {
                 if (((Game120950Actor *) arg0)->field_13C != 0) {
                     if (((Game120950Actor *) arg0)->field_20 < -10.0f) {
-                        D_800D1580 = 0xFF0100A7;
+                        commandArg = 0xFF0100A7;
                         func_1506E5FC();
-                        D_800D1580 = 0xFF060372;
+                        commandArg = 0xFF060372;
                         func_1506E8D8();
                     }
                 } else if (((Game120950Actor *) arg0)->field_18 < 0.0f) {
-                    D_800D1580 = 0xFF010072;
+                    commandArg = 0xFF010072;
                     func_1506E8D8();
                 }
                 if (((Game120950Actor *) arg0)->field_13C == 0) {

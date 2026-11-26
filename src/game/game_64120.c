@@ -66,7 +66,7 @@ typedef struct Game64120Record {
     u8 pad328[4];
 } Game64120Record;
 
-extern Game64120Record D_800CC2D0[];
+extern Game64120Record actors[];
 
 void func_15036C70(Game64120InitState *arg0) {
     f32 value;
@@ -91,8 +91,8 @@ extern f32 D_80098358;
 extern f32 D_8009835C;
 extern u8 D_800C35EA;
 extern f32 D_800C3FE8[3];
-extern void *D_800D154C;
-extern u8 D_800C3E78;
+extern void *currentActor;
+extern u8 currentActorIndex;
 extern u8 D_800C3FFA;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15036CE8 CURRENT (1995) */
@@ -104,7 +104,7 @@ void func_15036CE8(void) {
     s32 last;
     s32 mode;
 
-    record = &D_800CC2D0[D_800C3E78];
+    record = &actors[currentActorIndex];
     block = record->block324;
     if (block != 0) {
         switch (record->pad0[4]) {
@@ -139,7 +139,7 @@ void func_15036CE8(void) {
             mode = 7;
             last = 0;
             first = 1;
-            if (*(u16 *)((u8 *)D_800D154C + 0x2F8) & 0x100) {
+            if (*(u16 *)((u8 *)currentActor + 0x2F8) & 0x100) {
                 block->field3A[0] = 0x2D;
                 block->field40[0] = 0x40;
                 value = D_80098354;
@@ -154,14 +154,14 @@ void func_15036CE8(void) {
             mode = 0xC;
             value = D_8009835C;
         }
-        if (D_800C3FFA == 0 && !(*(u16 *)((u8 *)D_800D154C + 0x2F8) & 0x100)) {
+        if (D_800C3FFA == 0 && !(*(u16 *)((u8 *)currentActor + 0x2F8) & 0x100)) {
             D_800C3FE8[0] = value;
             D_800C3FE8[1] = value;
             D_800C3FE8[2] = value;
         } else {
-            func_150379DC(D_800C3FE8, mode, 0, D_800C3E78, 90.0f, 0xFF, 0);
+            func_150379DC(D_800C3FE8, mode, 0, currentActorIndex, 90.0f, 0xFF, 0);
         }
-        func_15038620(mode, 0, D_800C3FE8, D_800C3E78, first, 0,
+        func_15038620(mode, 0, D_800C3FE8, currentActorIndex, first, 0,
                        D_800C3FFA, 3, 0, 0, 0, last, 0);
         D_800C3FFA++;
     }
@@ -229,7 +229,7 @@ s32 func_15037698(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4,
 #pragma GLOBAL_ASM("asm/nonmatchings/game_64120/func_15037698.s")
 extern f32 D_8009862C;
 extern s16 D_800C3FF4[];
-extern void *D_800DBFF0;
+extern void *cameras;
 
 s32 func_15037880(s32 arg0, f32 *arg1) {
     Game64120Record *temp_v0;
@@ -237,12 +237,12 @@ s32 func_15037880(s32 arg0, f32 *arg1) {
     f32 temp_fv1;
     s32 temp_t8;
 
-    temp_v0 = &D_800CC2D0[arg0];
+    temp_v0 = &actors[arg0];
     temp_t8 = (*(u16 *)((u8 *)temp_v0 + 0x2F8)) & 7;
     if (temp_t8 == 1) {
-        arg1[0] = *(f32 *)((u8 *)D_800DBFF0 + 0x2F8);
-        arg1[1] = *(f32 *)((u8 *)D_800DBFF0 + 0x2FC);
-        arg1[2] = *(f32 *)((u8 *)D_800DBFF0 + 0x300);
+        arg1[0] = *(f32 *)((u8 *)cameras + 0x2F8);
+        arg1[1] = *(f32 *)((u8 *)cameras + 0x2FC);
+        arg1[2] = *(f32 *)((u8 *)cameras + 0x300);
         return 1;
     }
     if (temp_t8 == 2) {
@@ -299,7 +299,7 @@ s32 func_150380C0(f32 *output, s32 arg1, s32 arg2, s32 ownerIndex, f32 arg4,
         output[2] = dx;
         return 0;
     }
-    owner = &D_800CC2D0[ownerIndex];
+    owner = &actors[ownerIndex];
     type = owner->pad0[4];
     ownerLink = ownerIndex + 1;
     if (type == 5 || type == 0xAD || type == 0xAE || type == 0xAF) {
@@ -315,7 +315,7 @@ s32 func_150380C0(f32 *output, s32 arg1, s32 arg2, s32 ownerIndex, f32 arg4,
     } else {
         radius = D_80098640;
     }
-    for (record = D_800CC2D0; index != 0x19; index++, record++) {
+    for (record = actors; index != 0x19; index++, record++) {
         if (*(s32 *)record == 0) {
             continue;
         }
@@ -556,17 +556,16 @@ void func_15039ED0(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3,
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_64120/func_1503A08C.s")
-extern u8 D_800C3E78;
 
 void func_1503A60C(void) {
     Game64120OutputBlock *temp_v0;
     Game64120Record *temp_v1;
 
-    temp_v0 = &D_800CC2D0[D_800C3E78].output->block;
-    temp_v1 = &D_800CC2D0[D_800C3E78];
+    temp_v0 = &actors[currentActorIndex].output->block;
+    temp_v1 = &actors[currentActorIndex];
     temp_v0->x = temp_v1->x;
-    temp_v0->y = D_800CC2D0[D_800C3E78].y;
-    temp_v0->z = D_800CC2D0[D_800C3E78].z;
+    temp_v0->y = actors[currentActorIndex].y;
+    temp_v0->z = actors[currentActorIndex].z;
 }
 typedef struct Game64120Motion {
     u8 pad0[0xC];
@@ -605,7 +604,7 @@ void func_1503A678(void) {
     Game64120Motion *motion;
     f32 factor;
 
-    record = &D_800CC2D0[D_800C3E78];
+    record = &actors[currentActorIndex];
     if (record->pad0[4] != 0x22) {
         return;
     }

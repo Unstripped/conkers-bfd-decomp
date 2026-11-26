@@ -63,7 +63,7 @@ typedef struct {
 void func_150A7D00(volatile s64 *, f32, f32, f32);
 s32 func_1510D0EC(s32, s32 *, s32, s32);
 extern s32 D_80091770[];
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern s32 D_800DD1B4;
 extern s16 D_800DD1C6;
 
@@ -78,9 +78,9 @@ Game13AE20Command *func_1510E120(Game13AE20Command *arg0, Game13AE20RenderState 
     u8 *source;
 
     if (arg1->visible != 0) {
-        func_150A7D00((volatile s64 *)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x10),
+        func_150A7D00((volatile s64 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x10),
                       arg1->x, arg1->z, arg1->y);
-        { Game13AE20Command *command = arg0++; command->first = 0xDA380003; command->second = (u32)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x10); }
+        { Game13AE20Command *command = arg0++; command->first = 0xDA380003; command->second = (u32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x10); }
         texture = arg1->texture;
         if (D_800DD1B4 != texture) {
             D_800DD1B4 = texture;
@@ -108,7 +108,7 @@ Game13AE20Command *func_1510E120(Game13AE20Command *arg0, Game13AE20RenderState 
             { Game13AE20Command *command = arg0++; command->first = 0xE7000000; command->second = 0; }
             { Game13AE20Command *command = arg0++; command->first = 0xFA000100; command->second = combined & 0xFF; }
         }
-        { Game13AE20Command *command = arg0++; command->first = 0x01004008; command->second = (u32)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x90); }
+        { Game13AE20Command *command = arg0++; command->first = 0x01004008; command->second = (u32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x90); }
         { Game13AE20Command *command = arg0++; command->first = 0x05000204; command->second = 0; }
         { Game13AE20Command *command = arg0++; command->first = 0x05000406; command->second = 0; }
         { Game13AE20Command *command = arg0++; command->first = 0xE7000000; command->second = 0; }

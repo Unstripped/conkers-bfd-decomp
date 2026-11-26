@@ -17,9 +17,9 @@ void func_1514BF7C(u8 *arg0) {
 void func_1514BF9C(u8 *arg0);
 void func_1514BE20(s32 arg0);
 
-extern s32 D_800BE9E4;
-extern f32 D_800BE9A4;
-extern f32 D_800BE9A8;
+extern s32 frameTicks;
+extern f32 frameDelta;
+extern f32 frameDeltaInverse;
 
 void func_1514BF9C(u8 *arg0) {
     u8 *extension;
@@ -28,7 +28,7 @@ void func_1514BF9C(u8 *arg0) {
 
     previous = *(Vec3f *)(arg0 + 0x148);
     extension = arg0 + 0x110;
-    for (ticks = (u32)D_800BE9E4; ticks != 0; ticks--) {
+    for (ticks = (u32)frameTicks; ticks != 0; ticks--) {
         *(f32 *)(extension + 0x38) *= *(f32 *)(extension + 0x48);
         *(f32 *)(extension + 0x3C) *= *(f32 *)(extension + 0x48);
         *(f32 *)(extension + 0x40) *= *(f32 *)(extension + 0x48);
@@ -38,16 +38,16 @@ void func_1514BF9C(u8 *arg0) {
         f32 delta_y;
         f32 delta_z;
 
-        *(f32 *)(extension + 0x3C) += *(f32 *)(extension + 0x44) * D_800BE9A4;
-        delta_x = (*(f32 *)(extension + 0x38) - previous.x) * D_800BE9A8;
-        delta_y = (*(f32 *)(extension + 0x3C) - previous.y) * D_800BE9A8;
-        delta_z = (*(f32 *)(extension + 0x40) - previous.z) * D_800BE9A8;
+        *(f32 *)(extension + 0x3C) += *(f32 *)(extension + 0x44) * frameDelta;
+        delta_x = (*(f32 *)(extension + 0x38) - previous.x) * frameDeltaInverse;
+        delta_y = (*(f32 *)(extension + 0x3C) - previous.y) * frameDeltaInverse;
+        delta_z = (*(f32 *)(extension + 0x40) - previous.z) * frameDeltaInverse;
         *(f32 *)(arg0 + 0x34) +=
-            (previous.x + ((0.5f * delta_x) * D_800BE9A4)) * D_800BE9A4;
+            (previous.x + ((0.5f * delta_x) * frameDelta)) * frameDelta;
         *(f32 *)(arg0 + 0x38) +=
-            (previous.y + ((0.5f * delta_y) * D_800BE9A4)) * D_800BE9A4;
+            (previous.y + ((0.5f * delta_y) * frameDelta)) * frameDelta;
         *(f32 *)(arg0 + 0x3C) +=
-            (previous.z + ((0.5f * delta_z) * D_800BE9A4)) * D_800BE9A4;
+            (previous.z + ((0.5f * delta_z) * frameDelta)) * frameDelta;
     }
 }
 s32 func_1514C258(s32 arg0) {

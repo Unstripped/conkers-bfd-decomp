@@ -37,10 +37,10 @@ typedef struct {
 
 extern MainSelectorPair D_8002BA10;
 extern MainSelectorPair D_8002BA18;
-extern u8 *D_800DBFF0;
+extern u8 *cameras;
 extern u8 *D_800B0DF0;
 extern u8 D_800BE9B4;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 extern f32 D_80042780[2];
 extern f32 D_80042788[2];
 extern f32 D_80042790;
@@ -60,7 +60,7 @@ void func_80012020(void) {
     f32 scale;
 
     selector = D_80042770;
-    if ((*(u32 *)(D_800DBFF0 + 0x5F0) & 1) && !(D_800B0DF0[0x2A] & 1)) {
+    if ((*(u32 *)(cameras + 0x5F0) & 1) && !(D_800B0DF0[0x2A] & 1)) {
         selector = 1;
     }
     if (D_80042774 != 0) {
@@ -118,7 +118,7 @@ void func_80012020(void) {
             }
             break;
     }
-    D_80042798 += D_800BE9A4;
+    D_80042798 += frameDelta;
     if (volume != D_80042790 || D_80042794 != 1.0f) {
         scale = volume / 127.0f;
         for (i = 0; i < 3; i++) {

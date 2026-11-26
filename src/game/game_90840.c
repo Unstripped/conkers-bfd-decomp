@@ -48,10 +48,10 @@ typedef struct Game90840Value {
 } Game90840Value;
 
 s32 func_1505A630(f32, f32, s32);
-extern Game90840Actor D_800CC2D0[];
+extern Game90840Actor actors[];
 
 s16 func_15063390(Game90840Actor *arg0) {
-    Game90840Actor *other = &D_800CC2D0[arg0->field_222];
+    Game90840Actor *other = &actors[arg0->field_222];
 
     return func_1505A630(other->x - arg0->x, arg0->z - other->z, 0);
 }
@@ -61,7 +61,7 @@ void func_1505E650(void *, s32, f32, f32, f32, f32, s32);
 void func_15063404(Game90840Actor *arg0) {
     Game90840Actor *temp_v0;
 
-    temp_v0 = &D_800CC2D0[arg0 - D_800CC2D0];
+    temp_v0 = &actors[arg0 - actors];
     temp_v0->field_31C->pad14[0x64] = 9;
     func_15083568(arg0, 0x1D, 1.0f, 0);
     func_15083568(arg0, 0x1E, 1.0f, 0);
@@ -78,7 +78,7 @@ void func_150836CC(void *, s32);
 void func_150634E4(Game90840Actor *arg0) {
     Game90840Actor *temp_v0;
 
-    temp_v0 = &D_800CC2D0[arg0 - D_800CC2D0];
+    temp_v0 = &actors[arg0 - actors];
     temp_v0->field_31C->pad14[0x64] = 0;
     temp_v0->field_31C->pad14[0x106] = 0;
     func_150836CC(arg0, 0x1D);
@@ -90,7 +90,7 @@ void func_150634E4(Game90840Actor *arg0) {
 void func_15063570(Game90840Actor *arg0) {
     Game90840Actor *actor;
 
-    actor = &D_800CC2D0[arg0 - D_800CC2D0];
+    actor = &actors[arg0 - actors];
     actor->field_31C->pad14[0x64] = 0x3B;
     actor->field_31C->pad14[0x106] = 2;
     func_15083568(arg0, 0x89, 1.0f, 0);
@@ -121,7 +121,7 @@ void func_150636A4(Game90840Actor *arg0) {
         if (*(void **)((u8 *)temp_v0 + 0x31C) != 0) {
             *(s8 *)((u8 *)temp_a1 + 0x195) = 0x1E;
             *(s8 *)((u8 *)*(void **)((u8 *)temp_v0 + 0x31C) + 0x196) =
-                (s8)(arg0 - D_800CC2D0);
+                (s8)(arg0 - actors);
         }
     }
 }
@@ -137,8 +137,8 @@ typedef struct Game90840Requests {
 } Game90840Requests;
 
 extern s8 D_800CC2B0;
-extern u8 D_800C3E78;
-extern Game90840Actor *D_800D154C;
+extern u8 currentActorIndex;
+extern Game90840Actor *currentActor;
 void func_15063628(Game90840Actor *, f32);
 void func_15063FA0(Game90840Actor *, s32);
 void func_151D57F8(Game90840Actor *, s32);
@@ -160,13 +160,13 @@ void func_150636F0(void) {
     void *resource;
 
     D_800CC2B0 = 0;
-    actor = D_800CC2D0;
+    actor = actors;
     index = 0;
     do {
         if ((*(s32 *)actor != 0) && (actor->field_31C != 0) &&
             (((Game90840Requests *)actor->field_31C)->pending != 0)) {
-            D_800C3E78 = index;
-            D_800D154C = actor;
+            currentActorIndex = index;
+            currentActor = actor;
             requests = (Game90840Requests *)actor->field_31C;
             if (requests->pending & 1) {
                 func_15063628(actor, 0.0f);
@@ -321,7 +321,7 @@ void func_15063B64(Game90840Actor *arg0) {
             packet.position[1] = *(f32 *)((u8 *)arg0 + 0x18);
             packet.position[2] = arg0->z;
         }
-        packet.actorIndex = (arg0 - D_800CC2D0) + 1;
+        packet.actorIndex = (arg0 - actors) + 1;
         packet.actor = arg0;
         func_1506AC8C(arg0, 0xB, &packet);
         func_150836CC(arg0, animation);
@@ -336,10 +336,10 @@ Game90840Actor *func_15063C60(Game90840Actor *arg0, s32 arg1) {
     s32 index;
 
     for (index = 0; index < 25; index++) {
-        if ((*(s32 *)&D_800CC2D0[index] != 0) &&
-            (arg1 == D_800CC2D0[index].pad0[4]) &&
-            (((arg0 - D_800CC2D0) + 1) == D_800CC2D0[index].pad20[0x45])) {
-            return &D_800CC2D0[index];
+        if ((*(s32 *)&actors[index] != 0) &&
+            (arg1 == actors[index].pad0[4]) &&
+            (((arg0 - actors) + 1) == actors[index].pad20[0x45])) {
+            return &actors[index];
         }
     }
     return 0;
@@ -483,8 +483,8 @@ u16 func_150641D8(void *arg0, u16 arg1, u16 arg2, u16 arg3) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_90840/func_150642AC.s")
 
 void func_150649A0(u32 arg0, u32 arg1) {
-    Game90840Value *first = D_800CC2D0[arg1].field_2D0;
-    Game90840Value *second = D_800CC2D0[arg0].field_2D0;
+    Game90840Value *first = actors[arg1].field_2D0;
+    Game90840Value *second = actors[arg0].field_2D0;
 
     if ((first != 0) && (second != 0)) {
         f32 limit = first->field_18;
@@ -496,14 +496,13 @@ void func_150649A0(u32 arg0, u32 arg1) {
     }
 }
 void func_150649A0(u32, u32);
-extern u8 D_800C3E78;
 
 void func_15064A14(Game90840Actor *arg0) {
     u8 *actor;
     s32 animation;
     void *other;
 
-    actor = (u8 *)(&D_800CC2D0[*((u8 *)arg0 + 0x65)] - 1);
+    actor = (u8 *)(&actors[*((u8 *)arg0 + 0x65)] - 1);
     animation = 0xF;
 
     if (actor[4] == 0xC) {
@@ -547,14 +546,14 @@ void func_15064A14(Game90840Actor *arg0) {
     }
     func_1505E650(arg0, animation & 0xFFFF, 1.0f, 6.0f,
                    0.0f, 0.0f, 0);
-    func_150649A0(*((u8 *)arg0 + 0x65) - 1, D_800C3E78);
+    func_150649A0(*((u8 *)arg0 + 0x65) - 1, currentActorIndex);
 }
 s32 func_1504C078(void);
 s32 func_1504C0B8(void);
 void func_1506E5FC(void);
 extern u8 D_800B85A4[];
 extern u8 D_800BE616;
-extern s32 D_800D1580;
+extern s32 commandArg;
 
 s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
     s32 anim;
@@ -580,7 +579,7 @@ s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
             speed = 1.0f;
             anim = func_1504C078();
         } else {
-            switch (D_800B85A4[D_800D154C->pad7C[0xC0] * 0x32C]) {
+            switch (D_800B85A4[currentActor->pad7C[0xC0] * 0x32C]) {
             case 0x8C:
                 arg0[0xAA] = 0x5A;
                 anim = 0x1A6;
@@ -873,7 +872,7 @@ s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
         if (*(u16 *)D_800CC284 & 0x2000) {
             if (*(u16 *)(arg0 + 0x84) != 0x283) {
                 *(f32 *)(arg0 + 0x3C) *= 0.2f;
-                D_800D1580 = 0xFF010604;
+                commandArg = 0xFF010604;
                 func_1506E5FC();
                 speed = 1.0f;
             }
@@ -882,7 +881,7 @@ s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
             arg0[0x8A] = 3;
         } else {
             if (*(u16 *)(arg0 + 0x84) == 0x283) {
-                D_800D1580 = 0xFF010604;
+                commandArg = 0xFF010604;
                 func_1506E5FC();
             }
             if (*(f32 *)(arg0 + 0x44) >= 1.0f && arg0[0x89] == 0) {

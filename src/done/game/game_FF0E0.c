@@ -31,7 +31,7 @@ void func_150A8050(void *, f32, f32, f32);
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 extern f32 D_800A08F0[][3];
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_150D1C30(u8 *arg0) {
     GameFF0E0Motion *state;
@@ -41,9 +41,9 @@ void func_150D1C30(u8 *arg0) {
 
     state = (GameFF0E0Motion *)(arg0 + 0x28);
     if (arg0[0x6C] & 1) {
-        state->rotation[0] += state->velocity[0] * D_800BE9A4;
-        state->rotation[1] += state->velocity[1] * D_800BE9A4;
-        state->rotation[2] += state->velocity[2] * D_800BE9A4;
+        state->rotation[0] += state->velocity[0] * frameDelta;
+        state->rotation[1] += state->velocity[1] * frameDelta;
+        state->rotation[2] += state->velocity[2] * frameDelta;
         func_150A8050(matrix, state->rotation[0], state->rotation[1], state->rotation[2]);
         for (index = 0; index != 6; index++) {
             child = state->children[index];

@@ -101,12 +101,12 @@ typedef struct Game1B6DB0Options {
 } Game1B6DB0Options;
 
 f32 func_150ADA68(void);
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern f32 D_800A73A0;
 extern f32 D_800A73A4;
 extern u8 D_800BE630[];
-extern f32 D_800BE9A4;
-extern s32 D_800BE9E4;
+extern f32 frameDelta;
+extern s32 frameTicks;
 
 void func_15189A00(Game1B6DB0Effect *arg0) {
     Game1B6DB0Effect *effect;
@@ -124,13 +124,13 @@ void func_15189A00(Game1B6DB0Effect *arg0) {
 
     effect = arg0;
     if (effect->field6C == NULL || func_151464B8(effect->field6C) == 0) {
-        effect->field60 -= D_800BE9E4;
+        effect->field60 -= frameTicks;
         if (effect->field60 < 0) {
             effect->field60 += 50;
             found = 0;
-            for (i = 0; i <= D_80082FA0 && found == 0; i++) {
+            for (i = 0; i <= maxPlayerIndex && found == 0; i++) {
                 player = D_800BE630[i];
-                values = &D_800DBFF0[player].unk2F8;
+                values = &cameras[player].unk2F8;
                 dx = values[0] - arg0->field18;
                 dy = values[1] - arg0->field1C;
                 dz = values[2] - arg0->field20;
@@ -142,7 +142,7 @@ void func_15189A00(Game1B6DB0Effect *arg0) {
                 return;
             }
         }
-        effect->field64 += (effect->field38 + func_150ADA68() * effect->field3C) * D_800BE9A4;
+        effect->field64 += (effect->field38 + func_150ADA68() * effect->field3C) * frameDelta;
         if (effect->field64 > 1.0f) {
             height = effect->field68;
             spawn.field10 = 1;

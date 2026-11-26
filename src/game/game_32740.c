@@ -18,7 +18,7 @@ void func_150054C4(u8 *view, u32 index, s16 resource, s32 mode);
 void func_1512ABF8(void);
 void func_1512D238(void);
 
-extern s32 D_80082FA0;
+extern s32 maxPlayerIndex;
 extern s32 D_800894B0;
 extern s16 D_80089550;
 extern u8 *D_800BE2B0[];
@@ -37,14 +37,14 @@ void func_15005290(s32 resource, s32 mode) {
 
     D_800DC020 = (u8 *)func_1502B5C8(&resource_size, 3, 0xC, resource, 8);
     D_80089550 = resource_size / 24U;
-    count = D_80082FA0 + 1;
-    D_800DBFF0 = (struct108 *)func_10003C40(count * 0x9A0, 1, 1, 0);
+    count = maxPlayerIndex + 1;
+    cameras = (struct108 *)func_10003C40(count * 0x9A0, 1, 1, 0);
     matrix_bytes = count << 6;
     D_800DC2B0 = (u8 *)func_10003C40(count * 0xB0, 1, 0, 0);
     D_800DC2A0[0] = (u8 *)func_10003C40(matrix_bytes, 1, 1, 0);
     D_800DC2A0[1] = (u8 *)func_10003C40(matrix_bytes, 1, 1, 0);
-    for (index = 0; index <= (u32)D_80082FA0; index++) {
-        u8 *view = (u8 *)&D_800DBFF0[index];
+    for (index = 0; index <= (u32)maxPlayerIndex; index++) {
+        u8 *view = (u8 *)&cameras[index];
 
         D_800BE2B0[index] = (u8 *)func_10003C40(D_800BE620 * 2, 1, 2, 0);
         func_150054C4(view, index, resource, mode);
@@ -53,7 +53,7 @@ void func_15005290(s32 resource, s32 mode) {
     func_1512ABF8();
     func_1512D238();
     D_800894B0 = 0;
-    D_800DC010 = (u8 *)func_10003C40(D_80082FA0 * 0x9A0 + 0x9A0, 1, 2, 0);
+    D_800DC010 = (u8 *)func_10003C40(maxPlayerIndex * 0x9A0 + 0x9A0, 1, 2, 0);
 }
 typedef struct Game32740View {
     u8 pad0[0x2C];
@@ -157,7 +157,7 @@ extern s32 D_80089520, D_80089524[], D_80089534[];
 extern void *D_800B0DF0;
 extern s32 D_800BE624;
 extern s8 D_800C3671;
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 
 void func_150054C4(u8 *view, u32 index, s16 resource, s32 mode) {
     Game32740View *state = (Game32740View *)view;
@@ -175,7 +175,7 @@ void func_150054C4(u8 *view, u32 index, s16 resource, s32 mode) {
     state->field5D4 = ((f32)D_800BE624 * 60.0f) / 216.0f;
     state->field5D8 = ((f32)D_800BE624 * 40.0f) / 216.0f;
     actorIndex = state->field23D;
-    actor = D_800CC2D0 + actorIndex * 0x32C;
+    actor = actors + actorIndex * 0x32C;
     state->field2C = 1;
     state->fieldDC = 0;
     state->field3D0 = actor;
@@ -209,7 +209,7 @@ void func_150054C4(u8 *view, u32 index, s16 resource, s32 mode) {
     state->field238 = -1;
     state->field3CC = actorIndex;
     state->field368 = actorIndex;
-    actor = D_800CC2D0 + actorIndex * 0x32C;
+    actor = actors + actorIndex * 0x32C;
     state->field3D0 = actor;
     state->field3D4 = *(u8 **)(actor + 0x31C);
     func_151298C0(view, resource, actor);

@@ -11,7 +11,7 @@
  */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_14BC30/func_1511E780.s")
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 
 void func_1511EC50(void *arg0) {
     f32 temp_fa0;
@@ -21,7 +21,7 @@ void func_1511EC50(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0x7C) == 0) {
         *(f32 *)((u8 *)arg0 + 0x84) = (f32) *(s16 *)((u8 *)arg0 + 0x12);
     }
-    var_fv1 = (f32) D_800BE9E4 * 4.0f;
+    var_fv1 = (f32) frameTicks * 4.0f;
     if (*(s32 *)((u8 *)arg0 + 0x3C) != 0) {
         var_fv1 *= 0.25f;
     }
@@ -48,7 +48,7 @@ void func_1511ED84(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0x7C) == 0) {
         *(f32 *)((u8 *)arg0 + 0x84) = (f32) *(s16 *)((u8 *)arg0 + 0x14);
     }
-    step = (f32) D_800BE9E4 * 4.0f;
+    step = (f32) frameTicks * 4.0f;
     direction = 1 - (*(u8 *)((u8 *)arg0 + 0x72) & 1);
     if (*(s32 *)((u8 *)arg0 + 0x80) != 0) {
         if (direction & 1) {

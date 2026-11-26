@@ -89,7 +89,7 @@ typedef s32 (*Game215960Callback)(s32, s32);
 extern s32 D_8003C8E0;
 extern Game215960Callback D_8008FFC0[];
 extern s32 D_80090058;
-extern u8 D_800BE9C0;
+extern u8 drawBufferIndex;
 extern s32 D_800BE9C8[];
 extern s32 D_800BEBA4;
 extern u8 D_800E0B94;
@@ -113,7 +113,7 @@ s32 func_151E8620(s32 arg0) {
         D_800E0C78 = 0;
     }
     D_8003C8E0 = 0;
-    if (D_800BEBA4 < ((arg0 - D_800BE9C8[D_800BE9C0]) >> 3)) {
+    if (D_800BEBA4 < ((arg0 - D_800BE9C8[drawBufferIndex]) >> 3)) {
         result = 1;
     } else {
         result = 0;
@@ -263,7 +263,7 @@ extern s8 D_8008FD8C;
 extern u8 D_D10[];
 extern s16 D_800E0AA0[];
 extern s8 D_800E0C00[];
-extern u8 D_800CC2D0[];
+extern u8 actors[];
 extern char D_800ABAA0[], D_800ABAA4[];
 s32 func_150859AC(s16, s16);
 s32 func_1510D0EC(s32, s32 *, s32, s32);
@@ -316,7 +316,7 @@ Game215960Command *func_151E9D18(Game215960Command *arg0, s32 arg1, s32 arg2) {
             red = func_150859AC(0, 6);
             blue = func_150859AC(1, 6);
         } else if (flags & 0x100) {
-            u8 *player = D_800CC2D0;
+            u8 *player = actors;
 
 
             for (i = 0; i < D_8008FD8C; i++) {
@@ -669,7 +669,7 @@ extern s32 D_80090060;
 extern s32 D_800900BC[];
 extern u8 D_800900D4;
 extern u8 D_800BE3F8[];
-extern s32 D_800BE9E4;
+extern s32 frameTicks;
 extern u8 D_800C35EA;
 extern u8 D_800E0A95;
 void *func_151EC648(void *);
@@ -691,7 +691,7 @@ Game215960Command *func_151EC3E8(Game215960Command *arg0) {
         D_800900D4 = 0;
         return cursor;
     }
-    fade = D_800900D4 + D_800BE9E4 * 4;
+    fade = D_800900D4 + frameTicks * 4;
     if (fade >= 0x100) fade = 0xFF;
     D_800900D4 = fade;
     command = cursor++;
@@ -1006,13 +1006,13 @@ Gfx *func_151EDBDC(Gfx *arg0, Game1ED90CObject *arg1,
         arg3 *= D_8008FE20;
         arg4 *= D_8008FE1C;
     }
-    func_150A7BC0((u8 *)arg1 + (D_800BE9C0 << 6) + 0x28);
-    *(f32 *)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x58) = arg2;
-    *(f32 *)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x5C) = arg3;
-    *(f32 *)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x60) = -100.0f;
-    *(f32 *)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x28) = arg4;
-    *(f32 *)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x3C) = arg4;
-    *(f32 *)((u8 *)arg1 + (D_800BE9C0 << 6) + 0x50) = arg4;
+    func_150A7BC0((u8 *)arg1 + (drawBufferIndex << 6) + 0x28);
+    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x58) = arg2;
+    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x5C) = arg3;
+    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x60) = -100.0f;
+    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x28) = arg4;
+    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x3C) = arg4;
+    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x50) = arg4;
     func_1503F4B0(arg1->actor);
     { Gfx *command = arg0++; command->words.w0 = 0xDA380003; command->words.w1 = (u32)D_80089470; }
     { Gfx *command = arg0++; command->words.w0 = 0xDA380007; command->words.w1 = (u32)D_800E0C38; }
@@ -1023,7 +1023,7 @@ Gfx *func_151EDBDC(Gfx *arg0, Game1ED90CObject *arg1,
     { Gfx *command = arg0++; command->words.w0 = 0xFA000000; command->words.w1 = 0xFFFFFFFF; }
     { Gfx *command = arg0++; command->words.w0 = 0xFB000000; command->words.w1 = (D_800E0C30 & 0xFF) | 0xFFFFFF00; }
     { Gfx *command = arg0++; command->words.w0 = 0xF8000000; command->words.w1 = 0xFF; }
-    { Gfx *command = arg0++; command->words.w0 = 0xDB06000C; command->words.w1 = *(u32 *)((u8 *)arg1->actor + D_800BE9C0 * 4 + 0x3E8); }
+    { Gfx *command = arg0++; command->words.w0 = 0xDB06000C; command->words.w1 = *(u32 *)((u8 *)arg1->actor + drawBufferIndex * 4 + 0x3E8); }
     { Gfx *command = arg0++; command->words.w0 = 0xDB060004; command->words.w1 = (u32)arg1->field1C; }
     if ((s32)arg1 == D_80090058) {
         if (--arg1->flags == 0) {

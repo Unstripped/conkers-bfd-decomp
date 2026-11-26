@@ -29,7 +29,7 @@ f32 func_15047D60(f32);
 f32 func_150ADA68(void);
 f32 func_15144B68(f32);
 void *func_151C229C(Vec3f *, Vec3f *, s32, Vec3f *, u8, s32, f32, f32, f32, f32, f32, u8, u8 *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_151C4820(Game1F1CD0Actor *arg0) {
     Game1F1CD0Emission *emission;
@@ -45,13 +45,13 @@ void func_151C4820(Game1F1CD0Actor *arg0) {
     Vec3f direction;
 
     emission = &arg0->emission;
-    arg0->emission.remaining += arg0->emission.rate * D_800BE9A4;
+    arg0->emission.remaining += arg0->emission.rate * frameDelta;
     if (1.0f < arg0->emission.remaining) {
         inverse = 1.0f / emission->remaining;
-        time = emission->time + D_800BE9A4;
+        time = emission->time + frameDelta;
         timeStep = time * inverse;
-        speedX = emission->speedX * D_800BE9A4;
-        speedY = emission->speedY * D_800BE9A4;
+        speedX = emission->speedX * frameDelta;
+        speedY = emission->speedY * frameDelta;
         phaseX = emission->phaseX;
         phaseY = emission->phaseY;
         phaseStepX = speedX * inverse;

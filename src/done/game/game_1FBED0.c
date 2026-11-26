@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_structural_families_continued.md
  */
 
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 s32 func_151CEA20(void *arg0) {
     typedef struct {
@@ -24,10 +24,10 @@ s32 func_151CEA20(void *arg0) {
     {
         f32 previous = motion->velocity;
 
-        motion->velocity += motion->acceleration * D_800BE9A4;
-        motion->position += (previous + 0.5f * motion->acceleration * D_800BE9A4) * D_800BE9A4;
+        motion->velocity += motion->acceleration * frameDelta;
+        motion->position += (previous + 0.5f * motion->acceleration * frameDelta) * frameDelta;
     }
-    motion->fade += motion->fadeRate * D_800BE9A4;
+    motion->fade += motion->fadeRate * frameDelta;
     if (motion->fade > 1.0f) {
         motion->fade = 1.0f;
     }

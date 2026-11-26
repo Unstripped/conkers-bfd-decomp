@@ -27,7 +27,7 @@ struct Blood36C3CActor;
 void func_15136C3C(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
 void func_15145A50(u8 *);
 extern void **D_800BE4F0;
-extern u8 D_800CC2D0;
+extern u8 actors;
 extern u8 D_800CC40C;
 extern s8 D_800CC49A;
 extern void *D_800CC5EC;
@@ -52,13 +52,13 @@ loop:
                 index = (resource - D_800DBEF4) / 160;
                 if (*(s32 *)(D_800DBF94 + index * 4) & 1) {
                     if (D_800CC40C != 0) {
-                        func_15060F28((u8 *)(D_800CC40C * 0x32C - 81200 + (u32)&D_800CC2D0), 0);
+                        func_15060F28((u8 *)(D_800CC40C * 0x32C - 81200 + (u32)&actors), 0);
                     }
                     D_800CC49A = 0;
-                    func_15136C3C(&D_800CC2D0, 0, 0, 1, 1, 0, 0xFF, 1);
-                    func_10010630(0x627, &D_800CC2D0, 0x6D60, 0x1F4, 0x3E8);
-                    func_15145A50(&D_800CC2D0);
-                    func_1507CD64(&D_800CC2D0, 6);
+                    func_15136C3C(&actors, 0, 0, 1, 1, 0, 0xFF, 1);
+                    func_10010630(0x627, &actors, 0x6D60, 0x1F4, 0x3E8);
+                    func_15145A50(&actors);
+                    func_1507CD64(&actors, 6);
                 } else if (i < 2) {
                     goto loop;
                 }
@@ -182,7 +182,7 @@ extern f32 D_800A1950;
 extern f32 D_800A195C;
 extern Vec3f D_800A5480;
 extern u8 D_800A4AA0;
-extern f32 D_800BE9A4;
+extern f32 frameDelta;
 
 void func_150F2D14(Game11FF10Owner *arg0) {
     Game11FF10Emitter *emitter;
@@ -208,10 +208,10 @@ void func_150F2D14(Game11FF10Owner *arg0) {
     }
     emitter->field5 = target->field222;
     if (target->field222) {
-        func_1502EA98(&D_800CC2D0 + target->field222 * 0x32C, 0xFF, 0, 0, 0x50, 0, 0xF);
+        func_1502EA98(&actors + target->field222 * 0x32C, 0xFF, 0, 0, 0x50, 0, 0xF);
     }
     if (target->field1D4 != 0 && emitter->count > 0) {
-        emitter->timer += 0.148f * D_800BE9A4;
+        emitter->timer += 0.148f * frameDelta;
         if (emitter->timer > 1.0f) {
             do {
                 packet.owner = target;
@@ -304,7 +304,7 @@ s32 func_150F3214(u8 *owner) {
     *(f32 *)(owner + 0x2C) = scale;
     *(s8 *)(owner + 0x5C) = (s8)(u32)(*(f32 *)(slot + 0x14) -
         (*(f32 *)(slot + 8) * (*(f32 *)(slot + 8) * *(f32 *)(slot + 0x18))));
-    *(f32 *)(slot + 8) += D_800BE9A4;
+    *(f32 *)(slot + 8) += frameDelta;
     if (*(f32 *)(slot + 0xC) < *(f32 *)(slot + 8)) {
         return 0;
     }
