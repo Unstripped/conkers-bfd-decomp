@@ -11,6 +11,7 @@
  */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_487D0/func_1501B320.s")
-void func_1501B640(void) {
-    func_1501B320();
+void func_1501B320(s32);
+void func_1501B640(s32 arg0) {
+    func_1501B320(arg0);
 }

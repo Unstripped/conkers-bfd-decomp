@@ -49,7 +49,7 @@ void func_1512ABF8(void) {
     func_100226F0(&D_800DC0C0, 0x130);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_157840/func_1512AD54.s")
-void func_1512AD54(void);
+void func_1512AD54(void *);
 extern u8 D_800BEAC0;
 extern u8 D_800C3671;
 
@@ -66,7 +66,7 @@ void func_1512B100(void *arg0) {
             if ((flags & 8) && !(flags & 0x200) && (*(u8 *)(base + 0x23C) == 0)) {
                 flags = *(s32 *)(base + 0x5F0);
                 if (!(flags & 0x80) && !(flags & 0x40)) {
-                    func_1512AD54();
+                    func_1512AD54(arg0);
                     return;
                 }
             }
