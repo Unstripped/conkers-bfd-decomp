@@ -1,8 +1,9 @@
-// func_15058F24 (src/game/game_83300.c): stage 4: full=21 text=21 reloc=0 shape=0 (137 lines both, frame 0x10, fs0 only). 2-param def (void*, f32). arg-copy temp_fa0 now f12 via separate 'diff' local (single-var temp_fa0 merged both webs -> f18). Remaining: D_800994A4 read via named local new_var (candidate, f14) vs target ring temp f6 (ring names downstream shift: mtc1 f6/f10 vs f10/f4); without new_var (spelling lottery: it renumbers FP candidates) usub/diff colouring regresses (full=66, extra mov.s/mtc1 zero). Tried inline diff expr (a-b>0 folds to compare), register f32, new_var placement/ptr, 0x18-store-first. NOTE the call-site cast ((void(*)(void*,f32,f32))func_15058F24)(...) emits lui/addiu t9 + jalr, not jal: it breaks func_15059140, so the caller cannot use it
+// func_15058F24 (src/game/game_83300.c): stage 5: full=9 text=9 reloc=0 shape=1 (G83Near, was 21); deadsweep dead statement `if (D_800994A4 && D_800994A4) {}` (FAKE) between the 0x24 and 0x20 stores of the diff>0 arm fixes frame/FP colouring; left: new_var (D_800994A4 candidate, f14) where target has ring f6 (inline D read breaks the frame: 3 extra callee-saved FP regs), and the x20 reload (lwc1 f8,32(a0)) where the target reuses f0. Definition is 2-param (void *, f32): file decl at the GLOBAL_ASM+0x? line and its caller func_15059140 (3 args) need the orchestrator: a 3-param def adds sw a2,24(sp), a 2-param def fails whole-file cfe (redeclaration + extra argument).
 extern f32 D_800994A4;
 extern f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
+// deadsweep round 1: full=9 text=9 inserted `if (D_800994A4 && D_800994A4) {}` at line 40
 void func_15058F24(void *arg0, f32 arg1) {
     f32 temp_fa0;
     f32 diff;
@@ -42,6 +43,7 @@ void func_15058F24(void *arg0, f32 arg1) {
                     if (diff > 0.0f) {
                         if ((*(f32 *)((u8 *)arg0 + 0x20)) > 0.0f) {
                             *(f32 *)((u8 *)arg0 + 0x24) = (f32) (temp_ft4 * 6.0f);
+                            if (D_800994A4 && D_800994A4) {}  // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
                             *(f32 *)((u8 *)arg0 + 0x20) = (f32) (*(f32 *)((u8 *)arg0 + 0x20) * 0.5f);
                         }
                     } else {

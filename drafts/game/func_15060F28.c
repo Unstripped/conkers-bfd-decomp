@@ -1,4 +1,4 @@
-// func_15060F28 (src/game/game_83300.c): stage 6: full=4 text=4 reloc=0 shape=0; scoped u8 *entry in the third arm (.bgnb barrier) fixes the b-delay-slot fill (7->4); left: actor->header load v0 / header copy v1 swapped. header/actor->header use mixes 7-14 (flags/arm1 via actor->header + arm3 via header gives the right copy direction but slot/flags/header colours a0/a1/v1 permuted, 10; decl order neutral). variants.py scan best 4. Types renamed *X to avoid clashing with the stale file typedefs.
+// func_15060F28 (src/game/game_83300.c): stage 6: full=2 text=2 reloc=0 shape=0 (G83Near); no `flags` stays u16 local (phantom web takes v1) -> slot a0 / cvt a1 / temp v0 right; header copy lands a2 instead of v1 (move a2,v0 / sb t6,2(a2)). Needs header coloured before the phantom flags web yet after the entry webs: adjsave header 1.0 < slot 1.67 < phantom 2.0 < entry 3.0; 3 header refs flip it to v0 (temp v1), 2 refs stay below slot. Tried: arm1/arm3/flag-test header-vs-actor->header grid, Q0546 copy+dead reassign (5-6), no-flags-var (7), reassign header (Q1049) no change, decl order neutral.
 typedef struct Game83300CleanupHeaderX {
     u16 flags;
     u8 released;
@@ -45,7 +45,8 @@ void func_15060F28(u8 *arg0, s32 arg1) {
     Game83300CleanupActorX *actor;
     Game83300CleanupHeaderX *header;
     u8 *entry;
-    s32 slot, flags;
+    s32 slot;
+    u16 flags;
     s32 allocation;
     u8 *effect;
 
@@ -58,21 +59,21 @@ void func_15060F28(u8 *arg0, s32 arg1) {
     }
     if (arg1 == 1) {
         func_1504AF10(arg0, 1, 0);
-        func_1503E260((arg0 - (u8 *)&D_800CC2D0) / 0x32C);
+        func_1503E260((arg0 - (u8 *)&actors) / 0x32C);
     }
     slot = actor->slot;
     if (slot != 0xFF) {
         if (arg1 != 2) {
             if (actor->header != 0) {
                 header = actor->header;
-                flags = header->flags;
+                flags = actor->header->flags;
                 if (flags & 0x20) {
-                    header->released = 1;
+                    actor->header->released = 1;
                     D_800D210C[actor->slot] = 0;
                 } else if (flags & 1) {
                     D_800D210C[slot] = 0;
                 } else {
-                    actor->header->released = 1;
+                    header->released = 1;
                     {
                         u8 *entry = actor->slot + D_800D210C;
                         *entry &= 0x80;
@@ -95,11 +96,11 @@ void func_15060F28(u8 *arg0, s32 arg1) {
     if (effect != 0) func_1516972C(effect);
     if (actor->viewAllocations[0] != 0) {
         arg1 = 0;
-        if (D_80082FA0 >= 0) {
+        if (maxPlayerIndex >= 0) {
             do {
                 func_100043B4(actor->viewAllocations[arg1], 4);
                 arg1 = (arg1 + 1) & 0xFF;
-            } while (D_80082FA0 >= arg1);
+            } while (maxPlayerIndex >= arg1);
         }
     }
     if (actor->allocation314 != 0) func_100043B4(actor->allocation314, 4);
