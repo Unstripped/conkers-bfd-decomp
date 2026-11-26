@@ -1039,7 +1039,7 @@ void func_8000D2F8(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     if (record != 0) {
         if (record->field24 != 0 &&
             func_8000CDA0(((u8 *)record)[0x23], record->owner)) {
-            func_80008C6C(((u8 *)&channel)[3], (u8)((*slot)->field24 - 1));
+            func_80008C6C(channel, (u8)((*slot)->field24 - 1));
             record = *slot;
             if (((u32)record->volumeOverride) != 0) {
                 record->current = ((u32)record->volumeOverride);
@@ -1065,7 +1065,7 @@ void func_8000D2F8(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
                     func_8000B294(*slot);
                     child = (*slot)->state;
                     if (child->id > 0) {
-                        if (func_80008CE8(((u8 *)&channel)[3], child->id) == -1) {
+                        if (func_80008CE8(channel, child->id) == -1) {
                             (*slot)->state->owner = 0;
                             (*slot)->state->startMask = 0;
                             func_8000B3D4((*slot)->state, 0);
@@ -1080,24 +1080,24 @@ void func_8000D2F8(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
                             *(s32 *)((u8 *)D_80041880 + offset) = 0;
                             record = *slot;
                             if (D_8002B080[record->id].markerCount != 0) {
-                                func_80008C04(((u8 *)&channel)[3], D_8002B080[record->id].markerCount, 0x64);
+                                func_80008C04(channel, D_8002B080[record->id].markerCount, 0x64);
                                 record = *slot;
                             }
                             if (record->field24 != 0) {
-                                func_80008C6C(((u8 *)&channel)[3], (u8)(record->field24 - 1));
+                                func_80008C6C(channel, (u8)(record->field24 - 1));
                                 (*slot)->field24 = 0;
                                 record = *slot;
                             }
                             record->current = 0;
                             func_8000CC54((s32)((u32 *)&arg0)[0]);
-                            func_800084D8(((u8 *)&channel)[3]);
+                            func_800084D8(channel);
                             if ((*slot)->flags38 != 0) {
-                                func_800088F0(((u8 *)&channel)[3], (*slot)->flags38, 0);
+                                func_800088F0(channel, (*slot)->flags38, 0);
                             }
                             i = 0;
                             do {
                                 if ((*slot)->pad3C[i] != 0) {
-                                    func_80008660(((u8 *)&channel)[3], (u8)i, (*slot)->pad3C[i], 1);
+                                    func_80008660(channel, (u8)i, (*slot)->pad3C[i], 1);
                                     (*slot)->pad3C[i] = 0;
                                 }
                                 i++;
@@ -1113,7 +1113,7 @@ void func_8000D2F8(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
                 }
             } else if (func_8000CDA0(((u8 *)child)[0x1B], child->owner)) {
                 (*slot)->pauseMode = 0;
-                func_80008F24(((u8 *)&channel)[3]);
+                func_80008F24(channel);
             }
             record = *slot;
         } else if (record->id == 0) {
