@@ -22,7 +22,8 @@ is C already, so no throwaway worktree is needed. A `<file>` argument is a C uni
 - Size: `python3 tools/unit_check.py count <seg>` (every C unit of the segment still holding
   `GLOBAL_ASM` functions) or `count <seg> <file>...`.
 - Hand-written asm is not IDO C: `python3 tools/unit_check.py handasm <seg> <file>...` must
-  print 0 (64-bit ops, `$k0`/`$k1`). It misses 64-bit-free hand asm: entries without a
+  print 0 (64-bit ops, `$k0`/`$k1`), yet 64-bit ops alone do not qualify: IDO `-mips3` C reproduces them (ledger `blocked: mips3 TU
+  candidate`); register only instructions `-mips2` cannot emit (trapping add/sub/addi/neg, syscall). It misses 64-bit-free hand asm: entries without a
   prologue using unsaved `$s`/`$f` state and `j` into `alabel`s, or one function falling
   into the next. Such a range stays asm: register its asm file in `handwritten_asm.json`
   (`{path: reason}`, the reason naming the evidence).

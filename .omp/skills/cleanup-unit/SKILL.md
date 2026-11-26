@@ -93,19 +93,19 @@ As each worker reports:
    sweeps, re-records at the merge commit (`--skip-missing`), records copy-only lines, carries, files dossiers, commits `drafts/quality`.
    Read `MERGE_RECORD_OK`; on `MERGE_RECORD_FAIL: <step>` fix that step by hand and run the remaining steps (docstring); never pipe
    it. Then grep its log for `restored deleted local declaration` and diff src against the copy: merge_drafts' restore check has
-   false positives. `--ledger` takes ONE file: concatenate the worker's `ledger_<f>.txt`; a `ledger_<f>.c.txt` name gives an empty
-   bundle, merge_record then records 0 events yet prints MERGE_RECORD_OK: `test -s` the bundle and read `recorded N events`, N > 0.
-   A ledger-only merge (copy == src) skips the sweep: `sweep <src> --record` stale automatic rungs.
+   false positives. `--ledger` takes ONE file: concatenate the worker's `ledger_<f>.txt`; a `ledger_<f>.c.txt` name gives an empty bundle yet
+   prints MERGE_RECORD_OK: `test -s` it and read `recorded N events`, N > 0. A ledger-only merge (copy == src) skips the sweep: `sweep <src>
+   --record` stale automatic rungs. Commits are unsigned when gpg cannot prompt (user-approved): env `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=
+   commit.gpgsign GIT_CONFIG_VALUE_0=false`. `merge_gate` accepts a HEAD move that touches no gated file or build input; its `make expected`
+   runs in the SHARED tree, so a co-worker's uncommitted WIP can break it (then finish the steps by hand).
 3. Append the report's IDO findings (file, function, merge commit, rule, see-also IDs) to `.scratch/s<YYYY-MM-DD>-knowledge-queue.md`; §6 files them once.
 4. Signature bundles (stand-in `PROTO_SKIP_`), worker header-request bundles (strip into a lead clean dir, `git apply` the patch, one gen
    that must equal the worker's diff, `merge_record --copy-dir <clean> --stage` each header: no TypesOwner needed), same-basename copies,
    3-way merges, shared-extern retypes, data to C, splat yaml carves and `COMMIT_FAILED`: [types-stream.md](types-stream.md) "Special merges".
-5. Data carves: a function with a switch `jr` needing XBB guards or an as1-hoist blocker may only miss its TU's own
-   `.word`/table data (Q0552): carve before steering; without a switch `jr` look for a one-path store or real control flow
-   first (Q0548). Carve window: no new dispatch, wait until `tools/dk --status` shows no jobs, gate, split/make/expected/vanished,
-   re-record, carry, commit. A merge whose file-scope edit stales other reviews, or whose body respelling stales the function's
-   other sites, queues that item at once; if the idle worker already measured those sites on the new body, ask it for the lines
-   and `quality.py record --base <merge>` them.
+5. Data carves: a function with a switch `jr` needing XBB guards or an as1-hoist blocker may only miss its TU's own `.word`/table data
+   (Q0552): carve before steering; without a switch `jr` look for a one-path store or real control flow first (Q0548). Carve window: no new
+   dispatch, `tools/dk --status` shows no jobs, gate, split/make/expected/vanished, re-record, carry, commit. A merge whose file-scope edit or
+   body respelling stales other sites queues them at once (an idle worker's lines on the new body: `quality.py record --base <merge>`).
 6. Rule every new, changed or dropped tag by [rulings.md](rulings.md) (the lead retags a steer in a `--copy-dir` copy with a keymap or copy-only
    line). An unsettled construct goes to the director as exact options with checked offsets: hold the merge, log Rn in dispatch.md, fold it
    into rulings.md at §6. A storage change (array size) merges only with a code proof that every write fits (enumerate each write).

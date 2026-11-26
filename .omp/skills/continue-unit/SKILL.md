@@ -61,8 +61,9 @@ own report is enough between full runs):
   stream with debt > 0 and an unexhausted queue item; a stream whose queue is all EXHAUSTED, held or
   blocked gets none, whatever its debt (names slots: one worker per record, per 3-7 neighbouring
   files' `D_`, or per file of `func_`).
-- one src file in one slot at a time (types batches list theirs in `files.txt`); names workers check
-  out nothing and never block another slot.
+- one src file in one slot at a time (types batches list theirs in `files.txt`); two concurrent workers (e.g. decomp + cleanup) announce
+  their src file list to the lead and wait for its ack before taking any new file (the lead keeps the holds and sends held lists); names
+  workers check out nothing and never block another slot.
 Refill a slot the moment its worker reports and its merge lands. No rounds: nothing waits for the
 slowest worker. Names yield falls once every file has had a reader: the leftovers are held items
 (no evidence), macro uses (hand edits, inspected) and rulings; stop names slots there.
@@ -90,8 +91,8 @@ proposals are not merged: check each against [names.md](names.md) "Check" and ap
 `tools/names_window.py` as reports land (one window per 2-4 reports). A types batch whose sites move
 to new members stales those functions' reviews (carry: `not a pure rename`): one ledger-only
 re-review worker records them before the next window. Every commit passes the gate; a merged file's
-net hacks and cfe warnings never rise. A names window needs every file it renames free of worker
-copies and open types batches: run it before dispatching a worker onto those files.
+net hacks and cfe warnings never rise. A names window runs only when no worker copy exists anywhere and no types batch is open (a copy
+taken before a rename conflicts with it): run it before dispatching a worker, or when every worker is idle.
 `[type]`/`[local]` queue lines have no names_window mode: snapshot, edit, `protos.py gen`,
 `merge_gate.sh --commit ... --stage <headers> - - <srcs>`, then `carry` (typedef and record renames
 carry). A carry gap is a worker-sized tooling fix (patch handed over, applied by the lead in a quiet

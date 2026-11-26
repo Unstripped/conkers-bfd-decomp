@@ -49,7 +49,7 @@ One line per accepted proposal, appended by the lead, deleted by the window that
    [--fields F]... [--globals SEG:F.tsv]... [--funcs SEG:F.tsv]... [--macro-arg FILE:LINE:COL]...
    [--in-macros D_X]...` (dry-run first with `--dry-run`; keep func and global tsv names distinct so
    one glob never swallows the other's files). It snapshots, renames, splits, builds, gates, then
-   runs `carry --rev <gate>^` over the touched files (aliasing renamed `assets/inc` files for REV's
+   runs `carry --rev <gate>^` over the touched files (aliasing renamed `assets/inc` and function `asm/nonmatchings` files for REV's
    text) and `carry --header-carve` when a header changed: without it every function reaching a
    renamed field loses its automatic rungs. Read `NAMES_WINDOW_OK`; commit `drafts/quality`.
 4. Macro uses: a field spelled as a macro argument at the call site (`MIN(p->unkD, x)`) or a global in
@@ -58,3 +58,7 @@ One line per accepted proposal, appended by the lead, deleted by the window that
 5. Check carry's skip lines: `not a pure rename` on functions whose bodies only changed by renames
    means a carry gap (fix `tools/quality.py`, e.g. renamed callees), not a re-review; a union carve's
    moved sites are real re-reviews (one ledger-only worker).
+6. A renamed data global (`D_` → name) needs a linker definition: until the symbol-file PROVIDE fix is in place the build only defines
+   `D_`/`func_`/`jtbl_` names, so the link fails with `undefined reference` (game and main bss alike): keep such `global` lines
+   `held: needs symbol-file PROVIDE`. A failed window leaves its renames applied and uncommitted: `git restore --staged --worktree` only
+   the paths `git status` lists for it (the tree was clean at the start), then re-run without the refused items.

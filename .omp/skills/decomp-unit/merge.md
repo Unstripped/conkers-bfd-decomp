@@ -25,8 +25,8 @@ tools/merge_gate.sh --commit "<Seg>: match N/T <file> functions" [--stage <path>
   against current `src`) goes to `.scratch/<A>H/<f>.c` with its base, or, when `src` is unchanged
   since, `cp` it over `src` and gate `- - <src>`.
 - Track full and shape scores: retain structural gains despite a worse full score, but reject
-  backend-scan gains from deleting required definitions. Count instructions separately from
-  relocations; `deadsweep`'s combined `n` is not a code-length check.
+  backend-scan gains from deleting required definitions. Count instructions separately from relocations
+  (`deadsweep`'s combined `n` is no code-length check; its score 0 still needs whole-file `fdiff.sh`, Q1651).
 - After a reduced-TU zero OR explained symbol/addend-only differences, confirm the C is UNPARKED and
   run whole-file `fdiff.sh`, then the gate; a nonzero normalized score can still be reloc-only, and
   reduced TUs omit later data definitions.
@@ -64,7 +64,8 @@ tools/merge_gate.sh --commit "<Seg>: match N/T <file> functions" [--stage <path>
 - A match owning `.rodata` (C literals, a `switch` table) needs its unit's reviewed placement in
   `config/<seg>/us-rodata.ld` (evidence: `docs/evidence/data-layout/`); a placed game unit gaining a
   pool elsewhere also needs a `scripts/split_game_rodata.py` `LAYOUTS` range and `GAME_SPLIT_RODATA_OBJS`
-  entry (`docs/evidence/data-layout/game_rodata_literal_sub_pools.md`). `--stage` those files.
+  entry (`docs/evidence/data-layout/game_rodata_literal_sub_pools.md`). `--stage` those files and
+  apply the edits only in the same merge as the src file (alone they shift the image).
 
 ## When a merge fails
 
