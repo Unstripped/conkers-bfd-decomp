@@ -5,7 +5,6 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_internal_call_callback_clusters.md
  *
  * TODO: Implement these source-unit functions:
- * - func_150DF920
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -46,7 +45,6 @@ extern Game10CD70Command *D_800B0E00;
 extern s32 D_800BE9E4;
 extern u8 D_800D9950[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150DF920 CURRENT (5) */
 void func_150DF920(s32 arg0) {
     Game10CD70Actor *actor;
     s32 actorId;
@@ -108,14 +106,15 @@ void func_150DF920(s32 arg0) {
                     break;
                 }
             } while (commands[index].second != (iteration << 24) + 0x02000000);
-            if (index != -1) {
-                opcode = *(s8 *)&commands[index].first;
-                while (opcode != -0xE) {
-                    index++;
-                    opcode = *(s8 *)&commands[index].first;
-                }
+            if (index == -1) {
+                continue;
             }
-            if (index != -1) {
+            opcode = *(s8 *)&commands[index].first;
+            while (opcode != -0xE) {
+                index++;
+                opcode = *(s8 *)&commands[index].first;
+            }
+            if (index != -1) { // FAKE: always-true re-test after the continue keeps the target's block split (without it 5; single merged guard 12; variants.py best 85)
                 if (active != 0) {
                     opcode = commands[index].first & 0xFFF;
                     vertical = (commands[index].first >> 12) & 0xFFF;
@@ -129,5 +128,3 @@ void func_150DF920(s32 arg0) {
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150DF920 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_10CD70/func_150DF920.s")
