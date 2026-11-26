@@ -86,7 +86,7 @@ typedef struct {
     s32 field318;
 } Mp3SpatialState;
 
-s32 func_800114D0(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
+s32 soundListenerPanVolume(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 
 s32 func_80012718(u16 arg0, u8 *arg1, s32 arg2, s16 arg3, s32 arg4) {
     s32 pan;
@@ -96,7 +96,7 @@ s32 func_80012718(u16 arg0, u8 *arg1, s32 arg2, s16 arg3, s32 arg4) {
     if (((Mp3SpatialState *)arg1)->field318 != 0) {
         func_8001263C(arg0, arg2, 0x40);
     } else {
-        func_800114D0((s32)((Mp3SpatialState *)arg1)->x,
+        soundListenerPanVolume((s32)((Mp3SpatialState *)arg1)->x,
                      (s32)((Mp3SpatialState *)arg1)->y,
                      (s32)((Mp3SpatialState *)arg1)->z,
                      arg2, (u16)arg4, arg3, &pan, &volume, &spatial);

@@ -5,8 +5,8 @@
 #ifndef PROTO_SKIP_func_15040350
 void func_15040350(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150403C8
-void func_150403C8(u32 *, u32, u32 *);
+#ifndef PROTO_SKIP_gfxValidateDisplayList
+void gfxValidateDisplayList(u32 *, u32, u32 *);
 #endif
 #ifndef PROTO_SKIP_func_1504072C
 s32 func_1504072C(s32);

@@ -1496,7 +1496,7 @@ typedef struct {
     s16 fadeStart, fadeRate;
 } Game1539B4Packet;
 
-void *func_15156190(s32, u8, s32, u8, s32);
+void *streakSpawn(s32, u8, s32, u8, s32);
 
 void func_151539B4(Game1539B4Config *arg0, u8 arg1) {
     Game1539B4Packet packet;
@@ -1536,7 +1536,7 @@ void func_151539B4(Game1539B4Config *arg0, u8 arg1) {
             p->lifetime = func_150ADA20() % (u32)(arg0->lifeRange + 1) + arg0->lifeBase;
             p->scale = func_150ADA68() * arg0->scaleRange + arg0->scaleBase;
             p->mode = func_150ADA20() % (u32)(arg0->modeRange + 1) + arg0->modeBase;
-            func_15156190((s32)p, arg0->kind, 0, arg1, 0);
+            streakSpawn((s32)p, arg0->kind, 0, arg1, 0);
             count--;
         } while (count != 0);
     }

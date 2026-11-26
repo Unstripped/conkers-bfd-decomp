@@ -76,7 +76,7 @@ typedef struct GameE0F60Particle {
 } GameE0F60Particle;
 
 void func_151429E0(u8, u8 *, u8 *, u8 *);
-void func_15156190(void *, u8, s32, u8, s32);
+void streakSpawn(void *, u8, s32, u8, s32);
 void func_15156388();
 f32 func_150ADA68(void);
 extern f32 D_8009FBCC;
@@ -120,7 +120,7 @@ s32 func_150B3C0C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     particle.field36 = 0xA;
     particle.field38 = 0x19;
     particle.field30 = temp_fv1 * D_8009FBDC + D_8009FBE0;
-    func_15156190(&particle, 1, 0, arg14, 1);
+    streakSpawn(&particle, 1, 0, arg14, 1);
     func_15156388(&particle, 1, 0);
     return 1;
 }

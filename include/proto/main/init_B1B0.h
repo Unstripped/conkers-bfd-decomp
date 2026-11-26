@@ -3,11 +3,11 @@
 #define PROTO_MAIN_INIT_B1B0_H
 #include "types.h"
 struct SequenceRecordState;
-#ifndef PROTO_SKIP_func_8000B1B0
-s32 *func_8000B1B0(s32);
+#ifndef PROTO_SKIP_sequenceChannelRecordById
+s32 *sequenceChannelRecordById(s32);
 #endif
-#ifndef PROTO_SKIP_func_8000B1FC
-void *func_8000B1FC(s32);
+#ifndef PROTO_SKIP_sequenceRecordById
+void *sequenceRecordById(s32);
 #endif
 #ifndef PROTO_SKIP_func_8000B294
 void func_8000B294(struct SequenceRecordState *);
@@ -114,8 +114,8 @@ void func_8000E17C(void);
 #ifndef PROTO_SKIP_func_8000E2F4
 void func_8000E2F4(s32);
 #endif
-#ifndef PROTO_SKIP_func_8000E40C
-void func_8000E40C(s32, s32);
+#ifndef PROTO_SKIP_sequenceSetTargetVolume
+void sequenceSetTargetVolume(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_8000E46C
 s32 func_8000E46C(s32, s32, s32, s32);

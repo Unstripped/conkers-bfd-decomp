@@ -17,38 +17,38 @@ s32 func_8000F44C(u16);
 #ifndef PROTO_SKIP_func_8000F4D8
 s32 func_8000F4D8(u16);
 #endif
-#ifndef PROTO_SKIP_func_8000F568
-s32 func_8000F568(s32, s32);
+#ifndef PROTO_SKIP_soundPickVariant
+s32 soundPickVariant(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000F6B8
-s32 func_8000F6B8(s32, s16, s16, s16, s32 *, s32, s32);
+#ifndef PROTO_SKIP_soundListenerPanScale
+s32 soundListenerPanScale(s32, s16, s16, s16, s32 *, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000F85C
-void func_8000F85C(u16, s16, s32);
+#ifndef PROTO_SKIP_soundSetParam
+void soundSetParam(u16, s16, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000F91C
-void func_8000F91C(u16, s32, s16, s32, s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_soundUpdateSpatial
+void soundUpdateSpatial(u16, s32, s16, s32, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000F9D4
-void func_8000F9D4(s32, s16, s16, s16);
+#ifndef PROTO_SKIP_soundUpdatePan
+void soundUpdatePan(s32, s16, s16, s16);
 #endif
-#ifndef PROTO_SKIP_func_8000FA64
-u16 func_8000FA64(u16, s16, volatile s16, s16, s32, u16, s16, void *, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_soundRecordCreate
+u16 soundRecordCreate(u16, s16, volatile s16, s16, s32, u16, s16, void *, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000FC18
-void func_8000FC18(u16, s16, s16, s16, u16);
+#ifndef PROTO_SKIP_soundStopAtPosition
+void soundStopAtPosition(u16, s16, s16, s16, u16);
 #endif
-#ifndef PROTO_SKIP_func_8000FD38
-void func_8000FD38(void *, void *, s32);
+#ifndef PROTO_SKIP_soundStopByOwnerKey
+void soundStopByOwnerKey(void *, void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000FDF4
-void func_8000FDF4(u16);
+#ifndef PROTO_SKIP_soundStopByHandle
+void soundStopByHandle(u16);
 #endif
-#ifndef PROTO_SKIP_func_8000FEF0
-s32 func_8000FEF0();
+#ifndef PROTO_SKIP_soundRecordFindByHandle
+s32 soundRecordFindByHandle();
 #endif
-#ifndef PROTO_SKIP_func_8000FF90
-s32 func_8000FF90(void *, void *, s32);
+#ifndef PROTO_SKIP_soundRecordFindByCallback
+s32 soundRecordFindByCallback(void *, void *, s32);
 #endif
 #ifndef PROTO_SKIP_func_8001001C
 void func_8001001C(void *, void *, s32, s32, s32);
@@ -71,8 +71,8 @@ s32 func_80010F30();
 #ifndef PROTO_SKIP_func_80010F88
 s32 func_80010F88(s32, u16, s16, u8, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_800111C8
-void func_800111C8(u16);
+#ifndef PROTO_SKIP_soundHandleRelease
+void soundHandleRelease(u16);
 #endif
 #ifndef PROTO_SKIP_func_8001123C
 void func_8001123C(u16);
@@ -86,8 +86,8 @@ void func_80011310(void);
 #ifndef PROTO_SKIP_func_8001147C
 s32 func_8001147C(u16);
 #endif
-#ifndef PROTO_SKIP_func_800114D0
-s32 func_800114D0(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
+#ifndef PROTO_SKIP_soundListenerPanVolume
+s32 soundListenerPanVolume(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 #endif
 #ifndef PROTO_SKIP_func_80011BB8
 void func_80011BB8(void);

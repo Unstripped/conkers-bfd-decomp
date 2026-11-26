@@ -2,8 +2,8 @@
 #ifndef PROTO_GAME_GAME_183640_H
 #define PROTO_GAME_GAME_183640_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15156190
-void *func_15156190(s32, u8, s32, u8, s32);
+#ifndef PROTO_SKIP_streakSpawn
+void *streakSpawn(s32, u8, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15156388
 void func_15156388(s32, u8, s32);

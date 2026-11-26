@@ -150,7 +150,7 @@ void *func_1513C350(s32 arg0, s32 arg1, u8 arg2, u8 arg3,
     return effect;
 }
 void *func_1513C350(s32, s32, u8, u8, s32, s32, s32, void *, s32, s32, s32);
-void *func_1513E13C(void *, f32, f32, f32, f32, f32, u8);
+void *effectSetQuadVertices(void *, f32, f32, f32, f32, f32, u8);
 
 void *func_1513C4EC(s32 arg0, s32 arg1, register u8 arg2, register u8 arg3, f32 arg4,
     f32 arg5, f32 arg6, f32 arg7, f32 arg8, u8 arg9, u8 arg10, s32 arg11,
@@ -170,7 +170,7 @@ void *func_1513C4EC(s32 arg0, s32 arg1, register u8 arg2, register u8 arg3, f32 
     if (temp_v0 == 0) {
         return 0;
     }
-    func_1513E13C(temp_v0, arg4, arg5, arg6, arg7, arg8, arg9);
+    effectSetQuadVertices(temp_v0, arg4, arg5, arg6, arg7, arg8, arg9);
     return temp_v0;
 }
 
@@ -186,7 +186,7 @@ void *func_1513C5B0(s32 arg0, s32 arg1, u8 arg2, u8 arg3, f32 arg4,
         return 0;
     }
     sp3C = temp_v0;
-    func_1513E13C(temp_v0, arg4, arg5, arg6, arg7, arg8, (u8) (s32) arg9);
+    effectSetQuadVertices(temp_v0, arg4, arg5, arg6, arg7, arg8, (u8) (s32) arg9);
     return sp3C;
 }
 s32 func_1513E2AC(void *, s32, s32, f32, f32, f32, f32, f32, s32);
@@ -881,7 +881,7 @@ void func_1513E134(void) {
 }
 /* Call context: func_151423D8: unique active project prototype */
 
-void *func_1513E13C(void *arg0, f32 x, f32 y, f32 z, f32 width, f32 depth, u8 angle) {
+void *effectSetQuadVertices(void *arg0, f32 x, f32 y, f32 z, f32 width, f32 depth, u8 angle) {
     f32 sine;
     f32 cosine;
     f32 widthSin, depthCos, depthSin, widthCos;
@@ -913,7 +913,7 @@ void func_1513E2A4(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_169510/func_1513E2AC.s")
 extern f32 D_800BE9A4;
 
-s32 func_1513E6E8(R169510Quad *arg0) {
+s32 effectIntegrateMotion(R169510Quad *arg0) {
     R169510Motion *motion;
 
     motion = &arg0->motion;
@@ -1515,12 +1515,12 @@ typedef struct Game169510Node {
     u8 field18;
     u8 pad19[7];
     s32 field20;
-    u8 pad24[0xEC]; /* 0x110 bytes like Game169510Effect: func_151406AC's stack sentinel spans sp+0x28..0x138 */
+    u8 pad24[0xEC]; /* 0x110 bytes like Game169510Effect: effectListSortByDrawKey's stack sentinel spans sp+0x28..0x138 */
 } Game169510Node;
 
 extern Game169510Node *D_800DCE50[];
 
-s32 func_151406AC(s32 arg0, s32 arg1, s32 arg2, s16 arg3) {
+s32 effectListSortByDrawKey(s32 arg0, s32 arg1, s32 arg2, s16 arg3) {
     Game169510Node head;
     Game169510Node **slot;
     Game169510Node *it;

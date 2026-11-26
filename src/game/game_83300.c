@@ -3061,7 +3061,7 @@ void func_150626EC(s32 arg0, s32 arg1) {
     for (i = 0; i < 25; i++) {
         actor = &((struct127 *)D_800CC2D0)[i];
         if ((actor->interaction_state != 0) &&
-            (actor->unk65 == ((struct127 *)arg0 - (struct127 *)D_800CC2D0) + 1) &&
+            (actor->linkedActorSlot == ((struct127 *)arg0 - (struct127 *)D_800CC2D0) + 1) &&
             (actor->unk127 == 0xFF)) {
             func_15060F28((u8 *)actor, arg1);
         }
@@ -3477,7 +3477,7 @@ void func_15063254(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     y = arg0->y_position;
     z = arg0->z_position;
     b8 = arg0->unkB8;
-    f40 = arg0->unk40;
+    f40 = arg0->yawDegrees;
     c4 = arg0->unkC4;
     rot = arg0->unk76;
     index = ((s32)arg0 - (s32)&D_800CC2D0) / 812;
@@ -3488,7 +3488,7 @@ void func_15063254(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     arg0->y_position = y;
     arg0->z_position = z;
     arg0->unkB8 = b8;
-    arg0->unk40 = f40;
+    arg0->yawDegrees = f40;
     arg0->unkC4 = c4;
     arg0->unk76 = rot;
     arg0->unk7A = rot;

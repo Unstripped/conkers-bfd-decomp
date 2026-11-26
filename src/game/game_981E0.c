@@ -3788,7 +3788,7 @@ void func_150746F0(void)
   }
 }
 void func_150747E4(void) {
-    s32 v0 = ((struct127 *)D_800D154C)->unk65;
+    s32 v0 = ((struct127 *)D_800D154C)->linkedActorSlot;
     s32 v1 = v0;
     if (v0 != 0) {
         struct127 *a0;

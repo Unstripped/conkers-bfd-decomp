@@ -46,7 +46,7 @@ typedef struct SequenceRecordState {
 extern SequenceRecordState *D_800417B0[];
 extern SequenceRecordState *D_800417BC[];
 
-s32 *func_8000B1B0(s32 arg0) {
+s32 *sequenceChannelRecordById(s32 arg0) {
     s32 index;
 
     index = 0;
@@ -60,7 +60,7 @@ s32 *func_8000B1B0(s32 arg0) {
         }
     }
 }
-void *func_8000B1FC(s32 arg0) {
+void *sequenceRecordById(s32 arg0) {
     s32 index;
     SequenceRecordState *child;
 
@@ -266,7 +266,7 @@ s32 func_8000B638(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return bit2 | arg0;
 }
-void func_8000E40C(s32, s32);
+void sequenceSetTargetVolume(s32, s32);
 extern u8 *D_800DBFF0;
 
 s32 func_8000B830(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -275,10 +275,10 @@ s32 func_8000B830(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     flag = *(s32 *)(D_800DBFF0 + 0x5F0) & 1;
     if (flag != 0 && arg0 == 0) {
         arg0 = 1;
-        func_8000E40C(0x10, 0x3E8);
+        sequenceSetTargetVolume(0x10, 0x3E8);
     } else if (flag == 0 && arg0 != 0) {
         arg0 = 0;
-        func_8000E40C(0x10, 0x4650);
+        sequenceSetTargetVolume(0x10, 0x4650);
     }
     return arg0;
 }
@@ -318,7 +318,7 @@ s32 func_8000B8B8(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4) {
 }
 s32 func_8000E588(s32, s32, s32);
 s32 func_8000C530(s32, u8, f32, f32, f32);
-s32 func_800114D0(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
+s32 soundListenerPanVolume(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 
 s32 func_8000BA18(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     s32 volume;
@@ -328,7 +328,7 @@ s32 func_8000BA18(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     state = arg0 & 0xFFFFFF;
     arg0 &= 0xFF000000;
     volume = 0;
-    func_800114D0(0, -0x179, 0x2023, 0x7FFF, 0xFA0, 0xBB8,
+    soundListenerPanVolume(0, -0x179, 0x2023, 0x7FFF, 0xFA0, 0xBB8,
                   &pan, &volume, 0);
     volume = (volume << 16) & 0xFF000000;
     if (arg0 != volume) {
@@ -348,7 +348,7 @@ s32 func_8000BAFC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     state = arg0 & 0xFFFFFF;
     arg0 &= 0xFF000000;
     volume = 0;
-    func_800114D0(0, 0, 0, 0x7FF8, 0xE74, 0xA28, &pan, &volume, 0);
+    soundListenerPanVolume(0, 0, 0, 0x7FF8, 0xE74, 0xA28, &pan, &volume, 0);
     volume = ((0x7FFF - volume) << 16) & 0xFF000000;
     if (arg0 != volume) {
         arg0 = volume;
@@ -464,7 +464,7 @@ s32 func_8000BF60(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     mode = arg0 & 3;
     packed = arg0 >> 8;
     if (!(arg0 & 0x80)) {
-        func_8000E40C(0x22, 0x5DC0);
+        sequenceSetTargetVolume(0x22, 0x5DC0);
         if (D_800C35EA == 1) {
             func_8000DF68(0x22, 0x14, 1);
         }
@@ -477,7 +477,7 @@ s32 func_8000BF60(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     volumeChanged = 0;
     panChanged = 0;
-    func_800114D0(-0x15F, 0, 0x197, 0x7FFF, 0xBB8, 0x12C, &pan, &volume, 0);
+    soundListenerPanVolume(-0x15F, 0, 0x197, 0x7FFF, 0xBB8, 0x12C, &pan, &volume, 0);
     if ((u32)volume < 0x4000) {
         volume = 0x40;
     } else {
@@ -496,7 +496,7 @@ s32 func_8000BF60(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_800086FC(arg1, 2, (u32)pan >> 7);
     }
     packed = (pan << 8) | (volume << 16);
-    func_800114D0(-0x40, 0, 0x21F, 0x7FFF, 0xBB8, 0x12C, &pan, &volume, 0);
+    soundListenerPanVolume(-0x40, 0, 0x21F, 0x7FFF, 0xBB8, 0x12C, &pan, &volume, 0);
     if (volumeChanged != 0) {
         if ((u32)volume < 0x4000) {
             volume = 0x4000;
@@ -507,7 +507,7 @@ s32 func_8000BF60(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_80008744(arg1, 0, 0x40);
         func_800086FC(arg1, 0, 0);
     }
-    func_800114D0(-0x126, 0, 0x290, 0x7FFF, 0xBB8, 0x12C, &pan, &volume, 0);
+    soundListenerPanVolume(-0x126, 0, 0x290, 0x7FFF, 0xBB8, 0x12C, &pan, &volume, 0);
     if (volumeChanged != 0) {
         if ((u32)volume < 0x4000) {
             volume = 0x4000;
@@ -560,16 +560,16 @@ s32 func_8000C350(s32 arg0, u8 arg1, s32 arg2, s32 arg3) {
         if (D_800C35EA != 1) {
             func_8000886C(arg1, 0x1E, 1);
             func_8000886C(arg1, 1, 1);
-            func_8000E40C(0x23, 0x61A8);
+            sequenceSetTargetVolume(0x23, 0x61A8);
         } else if (D_800C35E8 == 3) {
-            func_8000E40C(0x23, 0xFA);
+            sequenceSetTargetVolume(0x23, 0xFA);
             func_85178EFC(2);
         } else if (D_800C35E8 == 6) {
             func_8000886C(arg1, 0x1E, 1);
             func_8000886C(arg1, 1, 0x40);
             func_85178EFC(2);
         } else {
-            func_8000E40C(0x23, 0x61A8);
+            sequenceSetTargetVolume(0x23, 0x61A8);
         }
         return arg0;
     }
@@ -673,7 +673,7 @@ extern s32 D_8002B070;
 extern s32 D_800BE9F0;
 extern f32 D_8002C238;
 f32 sqrtf(f32);
-s32 *func_8000B1B0(s32);
+s32 *sequenceChannelRecordById(s32);
 void func_8000D96C(s32, s32, s32);
 
 s32 func_8000C7E8(s32 arg0, s32 arg1, f32 arg2, s32 arg3, f32 arg4) {
@@ -682,9 +682,9 @@ s32 func_8000C7E8(s32 arg0, s32 arg1, f32 arg2, s32 arg3, f32 arg4) {
 
     if (D_800BE9F0 == 0x31) {
         if (arg0 != 2) {
-            if (func_8000B1B0(9) == 0) {
+            if (sequenceChannelRecordById(9) == 0) {
                 func_8000E704(0x3E, 0, 0xFFFF);
-                func_8000E40C(0x3E, 0x7FFF);
+                sequenceSetTargetVolume(0x3E, 0x7FFF);
                 func_8000D96C(0x3D, 0x3E, 4);
             }
             return 2;
@@ -705,7 +705,7 @@ s32 func_8000C7E8(s32 arg0, s32 arg1, f32 arg2, s32 arg3, f32 arg4) {
     } else if (24000.0f < distance) {
         value = 24000.0f;
     }
-    func_8000E40C(0x3E, (s32)value);
+    sequenceSetTargetVolume(0x3E, (s32)value);
     return arg0;
 }
 extern s32 D_800BE9F0;
@@ -726,7 +726,7 @@ s32 func_8000C934(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         maximum = 0x2EE0;
     }
     if (D_800BE9F0 == 0x37 && flag == 0) {
-        func_800114D0(0x898, 0x42A, -0x640, maximum,
+        soundListenerPanVolume(0x898, 0x42A, -0x640, maximum,
                       0xBB8, 0x5DC, 0, result.output, 0);
         result.value = result.output[0];
         result.value = maximum - (result.value & 0xFF00);
@@ -734,11 +734,10 @@ s32 func_8000C934(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     result.value = result.output[0];
     if ((u16)(result.value != arg0)) {
-        func_8000E40C(0x54, result.value);
+        sequenceSetTargetVolume(0x54, result.value);
     }
     return result.value | 0x80000000;
 }
-s32 func_800114D0(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 extern s32 D_800BE9F0;
 
 s32 func_8000CA18(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -748,7 +747,7 @@ s32 func_8000CA18(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (*(s32 *)(D_800DBFF0 + 0x5F0) & 1) {
             value = 0;
         } else {
-            func_800114D0(0x898, 0x42A, -0x640, 0x5DC0,
+            soundListenerPanVolume(0x898, 0x42A, -0x640, 0x5DC0,
                           0xBB8, 0x5DC, 0, &value, 0);
             value &= 0xFF00;
         }
@@ -757,7 +756,7 @@ s32 func_8000CA18(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         value = 0x5DC0;
     }
     if ((u16)(value != arg0)) {
-        func_8000E40C(0x54, value);
+        sequenceSetTargetVolume(0x54, value);
     }
     return value | 0x80000000;
 }
@@ -778,7 +777,7 @@ s32 func_8000CAE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     } else if (arg0 != 0) {
         func_8000E704(0x58, 0, 0xFFFF);
-        func_8000E40C(0x58, 0x3E80);
+        sequenceSetTargetVolume(0x58, 0x3E80);
         arg0 = 0;
     }
     if (bit2 == 0) {
@@ -1222,7 +1221,7 @@ void func_8000D758(f32 arg0, f32 arg1, f32 arg2) {
         } while (i != 3);
     }
 }
-void *func_8000B1FC(s32);
+void *sequenceRecordById(s32);
 
 void func_8000D96C(s32 arg0, s32 arg1, s32 arg2) {
     SequenceRecordState *outgoing;
@@ -1234,11 +1233,11 @@ void func_8000D96C(s32 arg0, s32 arg1, s32 arg2) {
     sync = 0;
     arg0 &= 0xFFF;
     arg1 &= 0xFFF;
-    if (arg0 != 0 && func_8000B1FC(arg0) != 0) {
+    if (arg0 != 0 && sequenceRecordById(arg0) != 0) {
         SequenceRecordState *record;
         SequenceRecordState *child;
 
-        record = (SequenceRecordState *)func_8000B1B0(arg0);
+        record = (SequenceRecordState *)sequenceChannelRecordById(arg0);
         if (record == 0) {
             return;
         }
@@ -1271,7 +1270,7 @@ lookup_outgoing:
         }
     }
     if (arg1 != 0) {
-        outgoing = (SequenceRecordState *)func_8000B1B0(arg1);
+        outgoing = (SequenceRecordState *)sequenceChannelRecordById(arg1);
     }
     if (outgoing != 0) {
         if (outgoing != 0 && outgoing->state != 0) {
@@ -1342,7 +1341,7 @@ lookup_outgoing:
         return;
     }
     if (arg1 != 0) {
-        outgoing = func_8000B1FC(arg1);
+        outgoing = sequenceRecordById(arg1);
         if (outgoing != 0) {
             if (arg0 != 0) {
                 func_800226F0(outgoing, 0x64);
@@ -1436,12 +1435,11 @@ void func_8000DEC4(void) {
         D_800419A8[index].state = 0;
     }
 }
-void *func_8000B1FC(s32);
 
 void func_8000DF68(s32 arg0, s32 arg1, s32 arg2) {
     SequenceRecordState *record;
 
-    record = func_8000B1FC(arg0);
+    record = sequenceRecordById(arg0);
     if (record != 0) {
         record->value = arg1;
         if (arg2 == 1) {
@@ -1469,7 +1467,6 @@ void func_8000DF68(s32 arg0, s32 arg1, s32 arg2) {
         }
     }
 }
-s32 *func_8000B1B0(s32);
 void func_800084D8(u8);
 void func_80008F58(u8);
 void func_8000CC54(s32);
@@ -1477,7 +1474,7 @@ void func_8000CC54(s32);
 void func_8000E054(s32 arg0, s32 arg1) {
     SequenceRecordState *record;
 
-    record = (SequenceRecordState *)func_8000B1B0(arg0);
+    record = (SequenceRecordState *)sequenceChannelRecordById(arg0);
     if (record != 0) {
         if (record->pauseMode == 2 && arg1 == 0) {
             func_800084D8(((u8 *)record)[3]);
@@ -1494,13 +1491,12 @@ void func_8000E054(s32 arg0, s32 arg1) {
         }
     }
 }
-void *func_8000B1FC(s32);
 
 s32 func_8000E0F8(s32 arg0) {
     SequenceRecordState *record;
 
     arg0 &= 0xFFF;
-    record = func_8000B1FC(arg0);
+    record = sequenceRecordById(arg0);
     if (record != 0 && record->state == 0) {
         return 1;
     }
@@ -1583,7 +1579,7 @@ void func_8000E2F4(s32 arg0) {
     }
     D_80041F00 = arg0;
 }
-void func_8000E40C(s32 arg0, s32 arg1) {
+void sequenceSetTargetVolume(s32 arg0, s32 arg1) {
     SequenceRecordState *record;
 
     if (arg1 >= 0x8000) {
@@ -1591,7 +1587,7 @@ void func_8000E40C(s32 arg0, s32 arg1) {
     } else if (arg1 < 0) {
         arg1 = 0;
     }
-    record = func_8000B1FC(arg0);
+    record = sequenceRecordById(arg0);
     if (record != 0) {
         if (record->index < 0) {
             record->current = arg1;
@@ -1605,7 +1601,7 @@ s32 func_8000E46C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     SequenceRecordState *record;
     s32 i;
 
-    record = func_8000B1FC(arg0);
+    record = sequenceRecordById(arg0);
     arg1 = arg1 * 0xFF / 100;
     if (arg1 >= 0x100) {
         arg1 = 0xFF;
@@ -1643,7 +1639,7 @@ void func_8000886C(u8, s32, u8);
 s32 func_8000E588(s32 arg0, s32 arg1, s32 arg2) {
     SequenceRecordState *record;
 
-    record = func_8000B1FC(arg0);
+    record = sequenceRecordById(arg0);
     if (record != 0) {
         if (record->index >= 0) {
             if (arg1 >= 0x65) {
@@ -1671,10 +1667,10 @@ s32 func_8000E654(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     SequenceRecordState *record;
     SequenceRecordState *owner;
 
-    record = func_8000B1FC(arg0);
+    record = sequenceRecordById(arg0);
     owner = 0;
     if (arg3 >= 0) {
-        owner = func_8000B1FC(arg3);
+        owner = sequenceRecordById(arg3);
     }
     if (record != 0) {
         if (arg2 == 0 && record->index >= 0) {
@@ -1695,7 +1691,7 @@ void func_80008A94(u8, s32, s32);
 s32 func_8000E704(s32 arg0, s32 arg1, s32 arg2) {
     s32 *record;
 
-    record = func_8000B1B0(arg0);
+    record = sequenceChannelRecordById(arg0);
     if (record != 0 && *record >= 0) {
         func_80008A94(((u8 *)record)[3], arg2, arg1);
         return 1;
@@ -1753,7 +1749,7 @@ extern u8 D_800418AC[];
 s32 func_8000E8F0(s32 arg0) {
     s32 *record;
 
-    record = func_8000B1B0(arg0);
+    record = sequenceChannelRecordById(arg0);
     if (record != 0 && *record >= 0) {
         return D_800418AC[*record];
     }

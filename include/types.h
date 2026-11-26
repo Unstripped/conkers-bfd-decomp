@@ -302,7 +302,7 @@ struct struct127 {
     s8  unk3A;
     /* 0x3B */  u8  unique_id;
     /* 0x3C */  f32 xz_velocity;
-    f32 unk40;  // used
+    f32 yawDegrees;  // used
     f32 unk44;
     f32 unk48;
     /* 0x4C */  f32 animation_speed;
@@ -312,7 +312,7 @@ struct struct127 {
     s32 unk5C;  // used
     s32 unk60;
     s8  unk64;
-    u8  unk65;  // used
+    u8  linkedActorSlot;  // used
     u8  pad66;
     u8  pad67;
     u32 pad68;

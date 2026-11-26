@@ -2,7 +2,7 @@
 #ifndef PROTO_MAIN_INIT_A420_H
 #define PROTO_MAIN_INIT_A420_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_8000B060
-s32 func_8000B060(f32, f32, s32);
+#ifndef PROTO_SKIP_soundPanFromVector
+s32 soundPanFromVector(f32, f32, s32);
 #endif
 #endif

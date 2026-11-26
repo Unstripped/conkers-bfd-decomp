@@ -25,7 +25,7 @@ void func_150B2494(void *arg0, s32 arg1, s32 arg2) {
     func_151D3FF4(position, 0xFF, 0);
 }
 void func_151429E0(u8, u8 *, u8 *, u8 *);
-void func_15156190(s32, u8, s32, u8, s32);
+void streakSpawn(s32, u8, s32, u8, s32);
 f32 func_150ADA68(void);
 extern f32 D_8009F900;
 extern f32 D_8009F904;
@@ -85,6 +85,6 @@ s32 func_150B2570(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     particle.alpha = 0xFF;
     particle.kind = 8;
     particle.type = 0x1F;
-    func_15156190((s32)&particle, 1, 0, arg14, 1);
+    streakSpawn((s32)&particle, 1, 0, arg14, 1);
     return 1;
 }

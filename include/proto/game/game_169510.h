@@ -103,14 +103,14 @@ void func_1513E084(void *, void *, u8);
 #ifndef PROTO_SKIP_func_1513E134
 void func_1513E134(void);
 #endif
-#ifndef PROTO_SKIP_func_1513E13C
-void *func_1513E13C(void *, f32, f32, f32, f32, f32, u8);
+#ifndef PROTO_SKIP_effectSetQuadVertices
+void *effectSetQuadVertices(void *, f32, f32, f32, f32, f32, u8);
 #endif
 #ifndef PROTO_SKIP_func_1513E2A4
 void func_1513E2A4(void);
 #endif
-#ifndef PROTO_SKIP_func_1513E6E8
-s32 func_1513E6E8(struct R169510Quad *);
+#ifndef PROTO_SKIP_effectIntegrateMotion
+s32 effectIntegrateMotion(struct R169510Quad *);
 #endif
 #ifndef PROTO_SKIP_func_1513E83C
 void *func_1513E83C(struct Game169510ScaledOwner *, s16);
@@ -169,7 +169,7 @@ void func_151403DC(s32, u8);
 #ifndef PROTO_SKIP_func_15140410
 s32 func_15140410(s32, s32, s32, s16);
 #endif
-#ifndef PROTO_SKIP_func_151406AC
-s32 func_151406AC(s32, s32, s32, s16);
+#ifndef PROTO_SKIP_effectListSortByDrawKey
+s32 effectListSortByDrawKey(s32, s32, s32, s16);
 #endif
 #endif

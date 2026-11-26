@@ -5,8 +5,8 @@
  * Boundary evidence: docs/evidence/boundaries/main/main_spatial_audio_boundaries.md
  *
  * TODO: Implement these source-unit functions:
- * - func_8000A420
- * - func_8000A750
+ * - soundComputePanGain
+ * - soundComputePanGainOnPath
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -23,8 +23,8 @@ extern f32 D_8002C210;
 extern f32 D_8002C214;
 extern f64 D_8002C218;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_8000A420 CURRENT (230) */
-s32 func_8000A420(s32 x, s32 unusedY, s32 z, f32 rotation,
+#if 0 /* CONKER_DEFERRED_CANDIDATE soundComputePanGain CURRENT (230) */
+s32 soundComputePanGain(s32 x, s32 unusedY, s32 z, f32 rotation,
                   s32 distanceX, s32 distanceY, s32 distanceZ,
                   s32 flaggedLimit, s32 otherLimit, s32 *panOut,
                   s32 *attenuationOut, s32 *distanceOut) {
@@ -91,8 +91,8 @@ s32 func_8000A420(s32 x, s32 unusedY, s32 z, f32 rotation,
     }
     return distance;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_8000A420 */
-#pragma GLOBAL_ASM("asm/nonmatchings/main/init_A420/func_8000A420.s")
+#endif /* CONKER_DEFERRED_CANDIDATE soundComputePanGain */
+#pragma GLOBAL_ASM("asm/nonmatchings/main/init_A420/soundComputePanGain.s")
 typedef struct SpatialPoint {
     s16 x;
     s16 y;
@@ -105,11 +105,11 @@ extern u8 *D_800D2108;
 f32 func_850AD900(f32 *, f32 *);
 f32 func_850AD930(f32 *);
 void func_85049148(f32 *, f32, f32 *);
-s32 func_8000A420(s32, s32, s32, f32, s32, s32, s32, s32, s32,
+s32 soundComputePanGain(s32, s32, s32, f32, s32, s32, s32, s32, s32,
                   s32 *, s32 *, s32 *);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_8000A750 CURRENT (1221) */
-s32 func_8000A750(s32 index, s32 panX, s32 panY, s32 panZ, f32 rotation,
+#if 0 /* CONKER_DEFERRED_CANDIDATE soundComputePanGainOnPath CURRENT (1221) */
+s32 soundComputePanGainOnPath(s32 index, s32 panX, s32 panY, s32 panZ, f32 rotation,
                   s32 distanceX, s32 distanceY, s32 distanceZ,
                   s32 nearLimit, s32 farLimit, s32 *panOut,
                   s32 *attenuationOut, s32 *distanceOut) {
@@ -218,15 +218,15 @@ s32 func_8000A750(s32 index, s32 panX, s32 panY, s32 panZ, f32 rotation,
             selectedZ = (s16)(s32)((f32)point->z + direction.z);
         }
     }
-    return func_8000A420(selectedX - panX, selectedY - panY, selectedZ - panZ,
+    return soundComputePanGain(selectedX - panX, selectedY - panY, selectedZ - panZ,
                          rotation, selectedX - distanceX, selectedY - distanceY,
                          selectedZ - distanceZ, nearLimit, farLimit,
                          panOut, attenuationOut, distanceOut);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_8000A750 */
-#pragma GLOBAL_ASM("asm/nonmatchings/main/init_A420/func_8000A750.s")
+#endif /* CONKER_DEFERRED_CANDIDATE soundComputePanGainOnPath */
+#pragma GLOBAL_ASM("asm/nonmatchings/main/init_A420/soundComputePanGainOnPath.s")
 
-s32 func_8000B060(f32 x, f32 y, s32 offset) {
+s32 soundPanFromVector(f32 x, f32 y, s32 offset) {
     s16 value;
     s16 mode;
     f32 ratio;

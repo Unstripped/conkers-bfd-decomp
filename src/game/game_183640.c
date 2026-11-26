@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_complete_callback_clusters.md
  *
  * TODO: Implement these source-unit functions:
- * - func_151564F8
+ * - streakDraw
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -61,7 +61,7 @@ typedef struct R183640StreakDesc {
 
 #define R183640_DESC(addr) ((R183640StreakDesc *)(addr))
 
-void *func_15156190(s32 arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
+void *streakSpawn(s32 arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
     R183640Streak *streak;
     s32 kind;
     Vtx *vtx;
@@ -121,10 +121,10 @@ void *func_15156190(s32 arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
 }
 
 #undef R183640_DESC
-void *func_15156190(s32 arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4);
+void *streakSpawn(s32 arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4);
 
 void func_15156388(s32 arg0, u8 arg1, s32 arg2) {
-    func_15156190(arg0, arg1, arg2, 0xFF, 0);
+    streakSpawn(arg0, arg1, arg2, 0xFF, 0);
 }
 extern f32 D_800BE9A4;
 extern s32 D_800BE9E4;
@@ -163,7 +163,7 @@ void func_151563B8(u8 *arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_183640/func_151564F8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/game_183640/streakDraw.s")
 typedef struct { f32 first, second; } Game183640Pair;
 
 typedef struct {

@@ -217,7 +217,7 @@ void func_15123070(struct108 *arg0) {
         func_15048F90(&arg0->unk618, &arg0->unk2A4, &tmp);
         arg0->unk390 = arg0->unk37C - func_15048FC8(&tmp.unk0);
     } else {
-        temp_f0 = (arg0->unk3D0->unk40 - arg0->unk37C) - 180.0f;
+        temp_f0 = (arg0->unk3D0->yawDegrees - arg0->unk37C) - 180.0f;
         if (temp_f0 < 0.0f) {
             do {
                 temp_f0 += 360.0f;
@@ -1392,7 +1392,7 @@ void func_15125A6C(struct108 *arg0) {
 
     mode = arg0->unk23E;
     if (mode == 0x2A) {
-        yaw = arg0->unk3D0->unk40;
+        yaw = arg0->unk3D0->yawDegrees;
         if (arg0->unk2C != 0x40000) {
             func_1512D560(arg0, 5, 0);
             arg0->unk7E4 = 1U;
@@ -2306,7 +2306,7 @@ void func_15127EB8(struct108 *arg0)
   func_150627D4(arg0->unk3D0);
   D_800DBFF4[arg0->unk23D] = 2;
   v1 = arg0->unk3D0;
-  index = v1->unk65;
+  index = v1->linkedActorSlot;
   if (index)
   {
     v0 = &((struct127 *)D_800CC2D0)[index - 1];

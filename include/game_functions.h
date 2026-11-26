@@ -57,7 +57,7 @@ struct LightEffectActor;
  * See docs/decompilation-workflow.md, Shared function declarations.
  */
 /* Main sound-record constructor, GAME execution alias of matched
- * func_8000FA64 (src/main/init_EB00.c). */
+ * soundRecordCreate (src/main/init_EB00.c). */
 u16 func_1000FA64(u16 sound, s16 x, s16 y, s16 z, s32 volume, u16 farDistance,
                   s16 nearDistance, void *callback, s32 owner, s32 key, s32 flags,
                   s32 cents);

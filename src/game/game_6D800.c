@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_dispatcher_callback_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_150403C8
+ * - gfxValidateDisplayList
  * - func_15040A78
  * - func_15040CC8
  *
@@ -18,7 +18,7 @@ extern void (*D_800844B0[])(void *);
 extern s32 D_800C6860[];
 extern u8 D_800C68A0;
 extern u8 D_800C68A1;
-void func_150403C8(u32 *, u32, u32 *);
+void gfxValidateDisplayList(u32 *, u32, u32 *);
 
 void func_15040350(s32 arg0, s32 arg1) {
     s32 i;
@@ -29,7 +29,7 @@ void func_15040350(s32 arg0, s32 arg1) {
         D_800C6860[i] = -1;
     }
     D_800C6860[0] = 0;
-    func_150403C8((u32 *)arg0, arg1, NULL);
+    gfxValidateDisplayList((u32 *)arg0, arg1, NULL);
 }
 extern s32 D_8003C8E0;
 extern u8 D_800BE9C0;
@@ -41,7 +41,7 @@ s32 func_1504082C(u32 *);
 s32 func_150408CC(s32 *);
 
 /* Walks an F3DEX2 display list (to G_ENDDL, or up to `end` when it is non-zero), checking it. */
-void func_150403C8(u32 *arg0, u32 end, u32 *parent) {
+void gfxValidateDisplayList(u32 *arg0, u32 end, u32 *parent) {
     s32 needsPipeSync;
     u32 *cmd;
     u32 addr;
@@ -69,7 +69,7 @@ void func_150403C8(u32 *arg0, u32 end, u32 *parent) {
                 }
             }
             if (addr > 0x80000000 && addr < 0xA0000000 && !(addr & 7)) {
-                func_150403C8((u32 *)addr, 0, cmd);
+                gfxValidateDisplayList((u32 *)addr, 0, cmd);
             } else {
                 func_15040CC8((s32)cmd);
                 D_8003C8E0 = 0xC00005B;
