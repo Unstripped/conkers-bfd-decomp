@@ -101,8 +101,7 @@ void func_15017930(s32 arg0) {
     Game44C40Entry *entry;
     u32 size;
 
-    D_800D3094 = func_1502B7F0(&D_800D3098, 3, 12, arg0, 5);
-    size = D_800D3094; // FAKE: reading the count back through a local keeps the undivided store before the divu
+    size = D_800D3094 = func_1502B7F0(&D_800D3098, 3, 12, arg0, 5);
     D_800D3094 = size / sizeof(Game44C40Entry);
     boundsBuildOverlapMasks(D_800D3098, D_800D3094);
     D_800D3274 = 0;
