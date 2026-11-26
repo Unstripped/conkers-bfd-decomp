@@ -1004,7 +1004,6 @@ void func_15088D58(GameB4080SearchActor *arg0) {
         arg0->rotation76 = rotation;
     }
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15088F30 CURRENT (908) */
 void func_15088F30(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     f32 x_delta;
     f32 z_delta;
@@ -1016,17 +1015,17 @@ void func_15088F30(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     u8 *target;
     s32 none;
 
-    none = 0xFF;
+    none = 0xFF; // FAKE: sentinel kept in a local (register-first compare)
     for (i = 0, cursor = (u8 *)arg0; i != 4; i++) {
         link = cursor[0x2B];
         cursor++;
         if (none != link) {
-            node = (u8 *)((link * 0x10) + (s32)D_800D2350);
+            node = (link * 0x10) + D_800D2350;
             target = node;
             for (j = 0; j < 5; j++) {
                 link = (node + j)[9];
-                if ((none != link) && (*(u8 *)((s32)D_800D2350 + link * 0x10 + 0xE) == 4)) {
-                    target = (u8 *)((link * 0x10) + (s32)D_800D2350);
+                if ((none != link) && (*(u8 *)((s32)D_800D2350 + (link << 4) + 0xE) == 4)) { // FAKE: shift spelling keeps the three node-address computations apart; the (s32) global-first sum keeps the target addu order
+                    target = (link * 0x10) + D_800D2350;
                     j = 5;
                 }
             }
@@ -1042,8 +1041,6 @@ void func_15088F30(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15088F30 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_15088F30.s")
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1508907C CURRENT (2936) */
 u8 func_1508907C(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     u8 *entry;
@@ -1416,7 +1413,7 @@ void func_1508B20C(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
         }
     }
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1508B2A8 CURRENT (15) */
+#ifdef NON_MATCHING
 void func_1508B2A8(u8 arg0, u8 *state) {
     u8 *entry;
     s32 i;
@@ -1449,8 +1446,10 @@ void func_1508B2A8(u8 arg0, u8 *state) {
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1508B2A8 */
+#else
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508B2A8.s")
+#endif
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508B3F8.s")
 s32 func_1508C5B8(s32, s32);
 void func_1508A1BC(void);
@@ -1955,35 +1954,36 @@ s32 func_1508D850(s32 arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1508D850 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508D850.s")
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1508DA1C CURRENT (1090) */
+#ifdef NON_MATCHING
 void func_1508DA1C(void) {
-    s32 *var_t2;
+    s32 *new_var; // FAKE: intermediate local steers the pointer-variable colouring
     s32 *var_t2_2;
     s32 *var_t3;
     s32 *var_t4;
     s32 *var_v0;
     s32 *var_v1;
     s32 var_t1;
-    s32 *first;
     s32 *second;
     s32 *third;
     s32 *fourth;
     s32 *fifth;
     s32 *sixth;
 
-    first = (s32 *)((u8 *)D_800D23B0 + 0xEB0);
-    second = (s32 *)((u8 *)D_800D23B0 + 0xF70);
+    var_t3 = (s32 *)((u8 *)D_800D23B0 + 0xEB0);
+    new_var = (s32 *)((u8 *)D_800D23B0 + 0xF70);
+    var_v0 = new_var;
+    second = var_v0;
     third = (s32 *)((u8 *)D_800D23B0 + 0xFF0);
     fourth = (s32 *)((u8 *)D_800D23B0 + 0x1070);
     fifth = (s32 *)((u8 *)D_800D23B0 + 0x10F0);
     sixth = (s32 *)((u8 *)D_800D23B0 + 0x12F4);
     var_t1 = 0;
     if (*(s32 *)((u8 *)D_800D23B0 + 0x10) > 0) {
-        var_t2 = first;
+        var_t4 = var_t3;
         do {
-            *var_t2 = -1;
+            *var_t4 = -1;
             var_t1 += 1;
-            var_t2 += 1;
+            var_t4 += 1;
         } while (var_t1 < *(s32 *)((u8 *)D_800D23B0 + 0x10));
         var_t1 = 0;
     }
@@ -2008,8 +2008,10 @@ void func_1508DA1C(void) {
         } while (var_t1 < *(s32 *)((u8 *)D_800D23B0 + 0xEA4));
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1508DA1C */
+#else
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508DA1C.s")
+#endif
 s32 func_1508DAEC(s32 arg0, s32 arg1) {
     s32 *base;
     u8 *entry;
