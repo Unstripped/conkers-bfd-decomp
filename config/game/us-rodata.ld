@@ -30,6 +30,11 @@ SECTIONS
     .game_rodata_981e0_0 0x80099D54 (INFO) : SUBALIGN(4) { *game_981E0.o(.rodata.981e0_0) }
     .game_rodata_981e0_38 0x80099D8C (INFO) : SUBALIGN(4) { *game_981E0.o(.rodata.981e0_38) }
     .game_rodata_981e0_144 0x80099EAC (INFO) : SUBALIGN(4) { *game_981E0.o(.rodata.981e0_144) }
+    .game_rodata_981e0_1c4 0x80099F50 (INFO) : SUBALIGN(4) { *game_981E0.o(.rodata.981e0_1c4) }
+    .game_rodata_981e0_1dc 0x80099F68 (INFO) : SUBALIGN(4) { *game_981E0.o(.rodata.981e0_1dc) }
+    /* func_15072B44's callback-table entry (game data 0x80086388, 87 words): same-TU .data,
+       docs/evidence/data-layout/game_981e0_constructor_literal_pool.md. */
+    .game_rodata_981e0_data 0x80086388 (INFO) : SUBALIGN(4) { *game_981E0.o(.data) }
     /* ROM-verified constant: docs/evidence/data-layout/game_10bc70_float_constant.md. */
     .game_rodata_10bc70 0x800A0D5C (INFO) : SUBALIGN(4)
     {
@@ -793,6 +798,8 @@ __game_rodata_179f30_470_base = ADDR(.game_rodata_179f30_470) - 0x470;
 __game_rodata_981e0_0_base = ADDR(.game_rodata_981e0_0);
 __game_rodata_981e0_38_base = ADDR(.game_rodata_981e0_38) - 0x38;
 __game_rodata_981e0_144_base = ADDR(.game_rodata_981e0_144) - 0x144;
+__game_rodata_981e0_1c4_base = ADDR(.game_rodata_981e0_1c4) - 0x1C4;
+__game_rodata_981e0_1dc_base = ADDR(.game_rodata_981e0_1dc) - 0x1DC;
 __game_rodata_131f30_0_base = ADDR(.game_rodata_131f30_0);
 __game_rodata_131f30_c_base = ADDR(.game_rodata_131f30_c) - 0xC;
 __game_rodata_173d40_0_base = ADDR(.game_rodata_173d40_0);
@@ -964,6 +971,10 @@ __game_rodata_c3e20_payload_size = 0x80;
 ASSERT(SIZEOF(.game_rodata_981e0_0) == 0x38, "game_981E0 func_1506DE84 table extent changed")
 ASSERT(SIZEOF(.game_rodata_981e0_38) == 0x10C, "game_981E0 leading and constructor literal extent changed")
 ASSERT(SIZEOF(.game_rodata_981e0_144) == 0x80, "game_981E0 func_15070898 literal extent changed")
+ASSERT(SIZEOF(.game_rodata_981e0_1c4) == 0x18, "game_981E0 func_15072B44 first table extent changed")
+ASSERT(SIZEOF(.game_rodata_981e0_1dc) == 0x12C, "game_981E0 func_15072B44 second table extent changed")
+ASSERT(SIZEOF(.game_rodata_981e0_data) == 0x160, "game_981E0 callback table extent changed")
+__game_rodata_981e0_data_payload_size = 0x15C;
 
 ASSERT(SIZEOF(.game_rodata_entrypoint) == 0x20, "entrypoint table extent changed")
 __game_rodata_entrypoint_payload_size = 0x14;

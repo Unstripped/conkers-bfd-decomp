@@ -3186,7 +3186,6 @@ void func_15072A7C(void) {
 void func_15072AF8(void) {
     func_1505E650(currentActor, (*(u16 *)((u8 *)currentActor + 0x84) + 1) & 0xFFFF, 1.0f, 6.0f, 0.0f, 0.0f, 0);
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15072B44 CURRENT (120) */
 void func_15072B44(void) {
     s32 model;
     s32 next;
@@ -3275,8 +3274,6 @@ void func_15072B44(void) {
         func_1505E650(currentActor, next & 0xFFFF, 1.0f, 4.0f, 0.0f, 0.0f, 0);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15072B44 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15072B44.s")
 void func_15072DA0(void) {
     *(u16 *)((u8 *)currentActor + 0x2F8) = (u16) (*(u16 *)((u8 *)currentActor + 0x2F8) & 0xFFF8);
     *(u16 *)((u8 *)currentActor + 0x2F8) = (u16) (*(u16 *)((u8 *)currentActor + 0x2F8) | commandArg);
@@ -4118,3 +4115,99 @@ s32 *func_1507515C(s32 arg0) {
     }
     return NULL;
 }
+
+/* Callback table at 0x80086388 (87 entries), indexed through D_800863FC (entry 29). */
+/* Called without a declaration earlier in the file (implicit int): declared to match. */
+int func_1506B3B8();
+int func_1506D584();
+void func_15155F3C(void);
+
+Game6AD30Callback *D_80086388[87] = {
+    (Game6AD30Callback *)func_1506B3B8,
+    func_1506B50C,
+    func_1506B520,
+    func_15071ED4,
+    func_15071F14,
+    func_1506B740,
+    func_1506B82C,
+    func_1506B7F4,
+    func_15072918,
+    func_15072968,
+    func_150729D0,
+    func_15072B44,
+    func_15072A14,
+    func_1506B860,
+    func_1506B88C,
+    func_1506B8B4,
+    func_1506B91C,
+    func_1506B984,
+    func_15073C28,
+    func_15073C48,
+    func_1506B944,
+    func_1506B8F4,
+    func_15073F54,
+    func_1506B9AC,
+    func_1506B9C0,
+    func_15072A40,
+    func_15072A7C,
+    func_15072940,
+    func_1506D898,
+    func_1506D950,
+    func_1506BCA0,
+    func_1506BCC8,
+    func_1506BE2C,
+    func_1506BE84,
+    func_1506BE98,
+    func_1506BEC0,
+    func_1506BEDC,
+    func_1506BF1C,
+    func_1506BF5C,
+    func_1506C32C,
+    func_1506CE6C,
+    (Game6AD30Callback *)func_1506D584,
+    func_1506D570,
+    func_1506EF5C,
+    func_1506D950,
+    func_1506D4EC,
+    func_1506EFB4,
+    func_1506D4F4,
+    func_1506D538,
+    func_15074870,
+    func_1506D950,
+    func_1506D74C,
+    func_1506BE54,
+    func_1507490C,
+    func_1506EBC0,
+    func_1506D934,
+    func_1506D950,
+    func_15155F3C,
+    func_1506D958,
+    func_150748F4,
+    func_1506DA78,
+    func_1506DA94,
+    func_15074980,
+    func_1506DB30,
+    func_15074A44,
+    func_1506DB5C,
+    func_1506DCC0,
+    func_1506DB84,
+    func_1506DBA0,
+    func_1506DC10,
+    func_1506DBD4,
+    func_15073D34,
+    func_1506DCA4,
+    func_1506DCDC,
+    func_1506DCF8,
+    func_15074A6C,
+    func_15074A94,
+    func_1506DD00,
+    func_1506DD6C,
+    func_1506DDB8,
+    func_1506DDC0,
+    func_1506DE04,
+    func_1506E5FC,
+    func_1506EA98,
+    func_1506EA18,
+    func_1506E73C,
+    func_15074B7C,
+};

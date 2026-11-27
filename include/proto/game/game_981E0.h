@@ -768,6 +768,9 @@ void func_15072A7C(void);
 #ifndef PROTO_SKIP_func_15072AF8
 void func_15072AF8(void);
 #endif
+#ifndef PROTO_SKIP_func_15072B44
+void func_15072B44(void);
+#endif
 #ifndef PROTO_SKIP_func_15072DA0
 void func_15072DA0(void);
 #endif

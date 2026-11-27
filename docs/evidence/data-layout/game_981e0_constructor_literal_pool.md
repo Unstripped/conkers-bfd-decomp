@@ -242,3 +242,25 @@ therefore a split unit. The object's 0x1D0-byte rodata (0x1C4 payload and 12 zer
 0x3170/0x3178), `.rodata.981e0_38` (the leading and constructor literals, 0x10C at `0x80099D8C`) and
 `.rodata.981e0_144` (0x80 at `0x80099EAC`), each with an exact size assertion. `config/data/us.json` records the three
 owners and `tests/test_data_boundaries.py` checks the constructor range by its new section name.
+
+## func_15072B44 tables and the same-TU callback table (continue unit 2026-11-26)
+
+`func_15072B44` dispatches the model id through two jump tables,
+`jtbl_80099F50_game` (6 words, HI16/LO16 at object text 0x7E58/0x7E60) and
+`jtbl_80099F68_game` (75 words, 0x7EC0/0x7EC8). Its C is text-identical only when
+the TU also defines the 87-word callback table at game data 0x80086388
+(`D_80086388`, indexed by its users through `D_800863FC`, entry 29): entry 11
+is `.word func_15072B44`, and as1 treats the function's entry label as
+address-taken, which widens the XBB window that hoists both table-index
+subtractions into the first two `bnez` delay slots (Q0552). Every entry names
+its function as the reference data does (`func_15155F3C` is defined in
+game_182C30; `func_1506B3B8` and `func_1506D584` are still GLOBAL_ASM and are
+declared `int` because earlier callers call them undeclared). The words were
+compared with the checksum-validated US game-data archive (base 0x80082B20).
+
+The object's `.rodata` becomes the existing three ranges plus the two tables
+(0x310 extent, 0x308 payload) and its `.data` is the callback table (0x160
+extent, 0x15C payload): `.game_rodata_981e0_1c4` (0x80099F50),
+`.game_rodata_981e0_1dc` (0x80099F68) and `.game_rodata_981e0_data`
+(0x80086388), each INFO with an exact size assertion (the data section with a
+0x15C payload symbol) and a `config/data/us.json` record.
