@@ -108,8 +108,8 @@ extern u8 D_800A4AA0;
 extern s32 maxPlayerIndex;
 
 void *func_1513C350(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expireCallback,
-                     s32 flipFlags, s32 resourceId, s32 userData, void *position,
-                     s32 payloadSize, s32 option, s32 extra) {
+                     s32 flipFlags, s32 arg5, s32 arg6, void *position,
+                     s32 payloadSize, s32 arg9, s32 arg10) {
     u8 *effect;
     u8 *cursor;
     s32 index;
@@ -119,8 +119,8 @@ void *func_1513C350(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expi
         vertexColors = (s32)&D_800A4AA0;
     }
     kind = (*(s32 *)descriptor & 0x40000) ? 0x4A : 0x1B;
-    effect = func_15167A68(kind, extra, payloadSize + 0xB0, 1,
-                           ((u8 *)&option)[3], 1);
+    effect = func_15167A68(kind, arg10, payloadSize + 0xB0, 1,
+                           ((u8 *)&arg9)[3], 1);
     if (effect == 0) {
         return 0;
     }
@@ -132,15 +132,15 @@ void *func_1513C350(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expi
     effect[0x81] = expireCallback;
     *(s32 *)(effect + 0x10) = 1;
     *(s32 *)(effect + 0x14) = 0;
-    *(s32 *)(effect + 0x84) = resourceId;
-    *(s32 *)(effect + 0xA0) = userData;
+    *(s32 *)(effect + 0x84) = arg5;
+    *(s32 *)(effect + 0xA0) = arg6;
     for (index = 0; index < 4; index++) {
         ((s32 *)(effect + 0x8C))[index] = 0;
     }
     *(s32 *)(effect + 0x9C) = 0;
-    if (resourceId != 0) {
+    if (arg5 != 0) {
         for (index = 0; index <= maxPlayerIndex; index++) {
-            ((s32 *)(effect + 0x8C))[index] = func_1515D480(resourceId);
+            ((s32 *)(effect + 0x8C))[index] = func_1515D480(arg5);
         }
         *(void **)(effect + 0x9C) = func_1515D440();
     }
@@ -153,8 +153,8 @@ void *func_1513C350(s32, s32, u8, u8, s32, s32, s32, void *, s32, s32, s32);
 void *effectSetQuadVertices(void *, f32, f32, f32, f32, f32, u8);
 
 void *func_1513C4EC(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expireCallback, f32 posX,
-    f32 posY, f32 posZ, f32 width, f32 depth, u8 angle, u8 flipFlags, s32 resourceId,
-    s32 userData, s32 payloadSize, u8 option, s32 extra) {
+    f32 posY, f32 posZ, f32 width, f32 depth, u8 angle, u8 flipFlags, s32 arg11,
+    s32 arg12, s32 payloadSize, u8 arg14, s32 arg15) {
     void *effect;
     struct {
         f32 first;
@@ -166,7 +166,7 @@ void *func_1513C4EC(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expi
     packet.second = posY;
     packet.third = posZ;
     effect = func_1513C350(descriptor, vertexColors, updateCallback, expireCallback,
-        (s32)flipFlags, resourceId, userData, &packet, payloadSize, (s32)option, extra);
+        (s32)flipFlags, arg11, arg12, &packet, payloadSize, (s32)arg14, arg15);
     if (effect == 0) {
         return 0;
     }
@@ -176,11 +176,11 @@ void *func_1513C4EC(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expi
 
 void *func_1513C5B0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expireCallback, f32 posX,
     f32 posY, f32 posZ, f32 width, f32 depth, u8 angle, u8 flipFlags,
-    s32 payloadSize, u8 option, s32 extra) {
+    s32 payloadSize, u8 arg12, s32 arg13) {
     void *effect;
 
     effect = func_1513C350(descriptor, vertexColors, updateCallback, expireCallback, (s32)flipFlags,
-                            0, 0, 0, payloadSize, (s32)option, extra);
+                            0, 0, 0, payloadSize, (s32)arg12, arg13);
     if (effect == 0) {
         return 0;
     }
@@ -189,9 +189,9 @@ void *func_1513C5B0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expi
 }
 s32 func_1513E2AC(void *, s32, s32, f32, f32, f32, f32, f32, s32);
 
-void *func_1513C650(s32 descriptor, u8 updateCallback, u8 expireCallback, s32 quadMode, f32 posX,
-    f32 posY, f32 posZ, f32 width, f32 depth, u8 angle, u8 flipFlags, s32 resourceId,
-    s32 userData, s32 payloadSize, u8 option, s32 extra) {
+void *func_1513C650(s32 descriptor, u8 updateCallback, u8 expireCallback, s32 arg3, f32 posX,
+    f32 posY, f32 posZ, f32 width, f32 depth, u8 angle, u8 flipFlags, s32 arg11,
+    s32 arg12, s32 payloadSize, u8 arg14, s32 arg15) {
     void *object;
     struct {
         f32 x;
@@ -202,12 +202,12 @@ void *func_1513C650(s32 descriptor, u8 updateCallback, u8 expireCallback, s32 qu
     packet.x = posX;
     packet.y = posY;
     packet.z = posZ;
-    object = func_1513C350(descriptor, 0, updateCallback, expireCallback, (s32)flipFlags, resourceId,
-                           userData, &packet, payloadSize, (s32)option, extra);
+    object = func_1513C350(descriptor, 0, updateCallback, expireCallback, (s32)flipFlags, arg11,
+                           arg12, &packet, payloadSize, (s32)arg14, arg15);
     if (object == 0) {
         return 0;
     }
-    if (func_1513E2AC(object, 0, quadMode, posX, posY, posZ, width, depth,
+    if (func_1513E2AC(object, 0, arg3, posX, posY, posZ, width, depth,
                       (s32)angle) == 0) {
         func_1516972C(object);
         return 0;
@@ -215,34 +215,34 @@ void *func_1513C650(s32 descriptor, u8 updateCallback, u8 expireCallback, s32 qu
     return object;
 }
 
-void *func_1513C73C(s32 descriptor, u8 updateCallback, u8 expireCallback, s32 quadMode, f32 posX,
+void *func_1513C73C(s32 descriptor, u8 updateCallback, u8 expireCallback, s32 arg3, f32 posX,
     f32 posY, f32 posZ, f32 width, f32 depth, u8 angle, u8 flipFlags, s32 payloadSize,
-    u8 option, s32 extra) {
+    u8 arg12, s32 arg13) {
     void *effect;
 
     effect = func_1513C350(descriptor, 0, updateCallback, expireCallback, (s32)flipFlags,
-                            0, 0, 0, payloadSize, (s32)option, extra);
+                            0, 0, 0, payloadSize, (s32)arg12, arg13);
     if (effect == 0) {
         return 0;
     }
-    if (func_1513E2AC(effect, 0, quadMode, posX, posY, posZ, width, depth,
+    if (func_1513E2AC(effect, 0, arg3, posX, posY, posZ, width, depth,
                       angle) == 0) {
         func_1516972C(effect);
         return 0;
     }
     return effect;
 }
-void *func_1513C804(s32 descriptor, s32 unused, u8 updateCallback, u8 expireCallback, s32 quadMode,
+void *func_1513C804(s32 descriptor, s32 unused, u8 updateCallback, u8 expireCallback, s32 arg4,
                     f32 posX, f32 posY, f32 posZ, f32 width, f32 depth,
-                    u8 angle, u8 flipFlags, s32 payloadSize, u8 option, s32 extra) {
+                    u8 angle, u8 flipFlags, s32 payloadSize, u8 arg13, s32 arg14) {
     void *result;
 
     result = func_1513C350(descriptor, 0, updateCallback, expireCallback, flipFlags, 0, 0, 0, payloadSize,
-                           option, extra);
+                           arg13, arg14);
     if (result == 0) {
         return 0;
     }
-    if (func_1513E2AC(result, 0, quadMode, posX, posY, posZ, width, depth,
+    if (func_1513E2AC(result, 0, arg4, posX, posY, posZ, width, depth,
                       angle) == 0) {
         func_1516972C(result);
         return 0;
@@ -568,7 +568,7 @@ void func_100226F0(void *, s32);
 extern f32 D_800A5184;
 
 void *func_1513D2F0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 updateCallback2, u8 expireCallback,
-    u8 modeByte, u8 flipFlags, s32 resourceId, s32 userData, s32 payloadSize, u8 option, s32 extra) {
+    u8 arg5, u8 flipFlags, s32 arg7, s32 arg8, s32 payloadSize, u8 arg10, s32 arg11) {
     Game169510Effect *effect;
     u8 *cursor;
     s32 index;
@@ -590,7 +590,7 @@ void *func_1513D2F0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
     } else {
         count = 1;
     }
-    allocation = func_15167A68(kind, extra, payloadSize + 0x110, 1, option, count);
+    allocation = func_15167A68(kind, arg11, payloadSize + 0x110, 1, arg10, count);
     effect = allocation;
     if (effect == 0) {
         return 0;
@@ -599,7 +599,7 @@ void *func_1513D2F0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
     effect->type = updateCallback;
     effect->variant = updateCallback2;
     effect->flag72 = expireCallback;
-    effect->flag73 = modeByte;
+    effect->flag73 = arg5;
     effect->flag74 = 0;
     func_100226F0(effect->data, 0x10);
     cursor = effect->transform;
@@ -612,8 +612,8 @@ void *func_1513D2F0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
     effect->flag95 = 0;
     effect->flag94 = 0;
     effect->field90 = 0;
-    effect->resource = resourceId;
-    effect->fieldB8 = userData;
+    effect->resource = arg7;
+    effect->fieldB8 = arg8;
     effect->flagA0 = 0;
     index = 0;
     cursor = (u8 *)effect;
@@ -623,12 +623,12 @@ void *func_1513D2F0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
         *(s32 *)(cursor + 0xA0) = 0;
     } while (index < 4);
     effect->resourceState = 0;
-    if (resourceId != 0) {
+    if (arg7 != 0) {
         index = 0;
         cursor = (u8 *)effect;
         if (maxPlayerIndex >= 0) {
             do {
-                *(s32 *)(cursor + 0xA4) = func_1515D480(resourceId);
+                *(s32 *)(cursor + 0xA4) = func_1515D480(arg7);
                 index++;
                 cursor += 4;
             } while (maxPlayerIndex >= index);
@@ -638,39 +638,39 @@ void *func_1513D2F0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
     return effect;
 }
 
-void *func_1513D4B8(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 modeByte, u8 flipFlags, s32 payloadSize, u8 option, s32 extra) {
-    return func_1513D2F0(descriptor, vertexColors, updateCallback, updateCallback2, expireCallback, modeByte, flipFlags, 0, 0, payloadSize, option, extra);
+void *func_1513D4B8(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 arg5, u8 flipFlags, s32 payloadSize, u8 arg8, s32 arg9) {
+    return func_1513D2F0(descriptor, vertexColors, updateCallback, updateCallback2, expireCallback, arg5, flipFlags, 0, 0, payloadSize, arg8, arg9);
 }
 extern u8 D_800A4AA0;
 
-void *func_1513D524(void *descriptor, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 modeByte, u8 flipFlags, s32 payloadSize, u8 option, s32 extra) {
-    return func_1513D2F0((s32)descriptor, (s32)&D_800A4AA0, updateCallback, updateCallback2, expireCallback, modeByte, flipFlags,
-                  0, 0, payloadSize, option, extra);
+void *func_1513D524(void *descriptor, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 arg4, u8 flipFlags, s32 payloadSize, u8 arg7, s32 arg8) {
+    return func_1513D2F0((s32)descriptor, (s32)&D_800A4AA0, updateCallback, updateCallback2, expireCallback, arg4, flipFlags,
+                  0, 0, payloadSize, arg7, arg8);
 }
 s32 func_1513D6FC(void *, s16, f32, f32, s32, s32, s32);
 
 void *func_1513D594(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 updateCallback2, u8 expireCallback,
-                    u8 flipFlags, s16 paramA, f32 paramB, f32 paramC, s32 paramD,
-                    s32 paramE, s32 resourceId, s32 userData, u8 paramF, s32 payloadSize,
-                    u8 option, s32 extra) {
+                    u8 flipFlags, s16 arg6, f32 arg7, f32 arg8, s32 arg9,
+                    s32 arg10, s32 arg11, s32 arg12, u8 arg13, s32 payloadSize,
+                    u8 arg15, s32 arg16) {
     void *effect;
 
     if (vertexColors == 0) {
         vertexColors = (s32)&D_800A4AA0;
     }
     effect = func_1513D2F0(descriptor, vertexColors, updateCallback, updateCallback2, expireCallback, 0xC, flipFlags,
-                            resourceId, userData, payloadSize + 0x18, option, extra);
+                            arg11, arg12, payloadSize + 0x18, arg15, arg16);
     if ((effect != 0) &&
-        (func_1513D6FC((u8 *)effect + 0x110, paramA, paramB, paramC,
-                       paramD, paramE, paramF) == 0)) {
+        (func_1513D6FC((u8 *)effect + 0x110, arg6, arg7, arg8,
+                       arg9, arg10, arg13) == 0)) {
         func_1516972C((void *)effect);
         return 0;
     }
     return (void *)effect;
 }
-void *func_1513D668(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 flipFlags, s16 paramA, f32 paramB, f32 paramC, s32 paramD, s32 paramE, u8 paramF, s32 payloadSize, u8 option, s32 extra) {
-    return func_1513D594(descriptor, vertexColors, updateCallback, updateCallback2, (s32)expireCallback, (s32)flipFlags, (s32)paramA,
-                         paramB, paramC, paramD, paramE, 0, 0, (s32)paramF, payloadSize, (s32)option, extra);
+void *func_1513D668(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 flipFlags, s16 arg6, f32 arg7, f32 arg8, s32 arg9, s32 arg10, u8 arg11, s32 payloadSize, u8 arg13, s32 arg14) {
+    return func_1513D594(descriptor, vertexColors, updateCallback, updateCallback2, (s32)expireCallback, (s32)flipFlags, (s32)arg6,
+                         arg7, arg8, arg9, arg10, 0, 0, (s32)arg11, payloadSize, (s32)arg13, arg14);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_169510/func_1513D6FC.s")
 typedef struct R169510Motion {
@@ -1244,11 +1244,11 @@ Gfx *func_1513F4E4(Gfx *gdl, u8 combineMode, u8 *syncFlag) {
     }
     return gdl;
 }
-void func_1513F680(void *effect, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 modeByte) {
+void func_1513F680(void *effect, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 arg4) {
     *(s8 *)((u8 *)effect + 0x70) = updateCallback;
     *(s8 *)((u8 *)effect + 0x71) = updateCallback2;
     *(s8 *)((u8 *)effect + 0x72) = expireCallback;
-    *(u8 *)((u8 *)effect + 0x73) = modeByte;
+    *(u8 *)((u8 *)effect + 0x73) = arg4;
 }
 void func_1513F6C0(void *effect, u8 updateCallback, u8 expireCallback) {
     *(u8 *)((u8 *)effect + 0x80) = updateCallback;
@@ -1447,13 +1447,13 @@ void *func_15140190(Game169510RenderOwner *owner, s16 viewport) {
 void func_15169260(void *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern u8 D_800A5168;
 
-void func_151403A8(void *target, u8 option) {
-    func_15169260(&D_800A5168, 4, (s32) target, option);
+void func_151403A8(void *arg0, u8 arg1) {
+    func_15169260(&D_800A5168, 4, (s32) arg0, arg1);
 }
 extern u8 D_800A5178;
 
-void func_151403DC(s32 target, u8 option) {
-    func_15169260(&D_800A5178, 3, target, option);
+void func_151403DC(s32 arg0, u8 arg1) {
+    func_15169260(&D_800A5178, 3, arg0, arg1);
 }
 s32 func_15140410(s32 owner, s32 axisA, s32 axisB, s16 viewport) {
     Game169510Vertex *vertices;
