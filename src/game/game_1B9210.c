@@ -113,7 +113,181 @@ void func_1518BD60(u8 *arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1518BD60 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1B9210/func_1518BD60.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1B9210/func_1518C0B8.s")
+typedef struct R4AVec3 {
+    f32 x;
+    f32 y;
+    f32 z;
+} R4AVec3;
+
+typedef struct R4AActor {
+    s32 first;
+    u8 pad4[0x37];
+    u8 field3B;
+    u8 pad3C[0x170];
+    s16 offsets[3];
+    u8 pad1B2[6];
+    s8 stickX;
+    u8 pad1B9;
+    s8 stickY;
+    u8 pad1BB[0x19];
+    s32 field1D4;
+} R4AActor;
+
+typedef struct R4AOwner {
+    u8 pad0[0x24];
+    R4AActor *actor;
+    u8 field28;
+    u8 pad29[0xB];
+    f32 fx[2];
+    f32 fz[2];
+} R4AOwner;
+
+typedef struct R4ARec {
+    R4AVec3 pos;
+    f32 w;
+    u16 angle;
+    u8 pad12[2];
+} R4ARec;
+
+typedef struct R4ALink {
+    R4AOwner *owner;
+    s8 index;
+} R4ALink;
+
+typedef struct R4AState {
+    u8 pad0[4];
+    f32 f4;
+    u8 pad8[4];
+    f32 fC;
+    f32 f10;
+    u8 pad14[4];
+    u8 flags18;
+    u8 pad19[7];
+    u8 field20;
+    u8 pad21[0x27];
+    R4ALink link;
+    R4AVec3 points[1];
+} R4AState;
+
+typedef struct R4AObj {
+    u8 pad0[0x25];
+    u8 count;
+    u8 pad26[6];
+    s8 num;
+    s8 head;
+    s8 tail;
+    u8 pad2F[0x65];
+    R4ARec *recs;
+    R4AState *state;
+} R4AObj;
+
+extern f32 frameDelta;
+f32 sqrtf(f32);
+#pragma intrinsic(sqrtf)
+
+s32 func_1518C0B8(R4AObj *arg0) {
+    R4ARec *recs;
+    R4AState *state;
+    R4ALink *link;
+    R4AVec3 *p;
+    s32 i;
+    R4AVec3 target;
+    f32 a;
+    f32 b;
+    f32 len2;
+    f32 dirX;
+    f32 dirZ;
+    u16 angle;
+    u16 step;
+    f32 sumX;
+    f32 dx;
+    f32 dz;
+    f32 invDelta;
+
+    recs = arg0->recs;
+    state = arg0->state;
+    link = &state->link;
+    p = state->points;
+    i = arg0->head;
+    if (state->link.owner->actor == 0 || link->owner->actor->first == 0 || link->owner->actor->field1D4 == 0 ||
+        link->owner->actor->field3B != link->owner->field28) {
+        return 0;
+    }
+    target.x = (f32)*(s16 *)((u8 *)link->owner->actor + link->index * 6 + 0x1AC);
+    target.y = (f32)*(s16 *)((u8 *)link->owner->actor + link->index * 6 + 0x1AE);
+    target.z = (f32)*(s16 *)((u8 *)link->owner->actor + link->index * 6 + 0x1B0);
+    a = (f32)link->owner->actor->stickX * 0.00390625f;
+    b = (f32)link->owner->actor->stickY * 0.00390625f;
+    len2 = a * a + b * b;
+    if (len2 != 0) {
+        f32 inv;
+
+        inv = 1.0f / sqrtf(len2);
+        dirX = a * inv;
+        dirZ = b * inv;
+    } else {
+        dirX = 0.0f;
+        dirZ = 0.0f;
+    }
+    while (i != arg0->tail) {
+        recs[i].w -= state->f10 * frameDelta;
+        p[i].x += state->f4 * frameDelta;
+        p[i].y += recs[i].w;
+        p[i].z += state->fC * frameDelta;
+        recs[i].pos.x = target.x + p[i].x * dirZ + p[i].z * dirX;
+        recs[i].pos.y = p[i].y + target.y;
+        recs[i].pos.z = target.z + p[i].z * dirZ - p[i].x * dirX;
+        i++;
+        if (i == arg0->count) {
+            i = 0;
+        }
+    }
+    if (arg0->num < arg0->count - 1) {
+        angle = 0;
+        step = 0;
+
+        if (arg0->num != 0) {
+            step = 0x1000 / arg0->num;
+        }
+        recs[arg0->tail].pos = target;
+        recs[arg0->tail].w = 0.0f;
+        p[arg0->tail].x = 0.0f;
+        p[arg0->tail].y = 0.0f;
+        p[arg0->tail].z = 0.0f;
+        arg0->num++;
+        arg0->tail++;
+        if (arg0->tail == arg0->count) {
+            arg0->tail = 0;
+        }
+        i = arg0->head;
+        while (i != arg0->tail) {
+            recs[i].angle = angle;
+            i++;
+            angle += step;
+            if (i == arg0->count) {
+                i = 0;
+            }
+        }
+    } else {
+        f32 turn;
+
+        invDelta = 1.0f / frameDelta;
+        sumX = state->f4 * dirZ + state->fC * dirX;
+        turn = state->fC * dirZ - state->f4 * dirX;
+        dx = (target.x - link->owner->fx[link->index]) * invDelta;
+        dz = (target.z - link->owner->fz[link->index]) * invDelta;
+
+        state->f4 = sumX + dx;
+        state->fC = turn + dz;
+        if (state->flags18 & 0x17) {
+            state->field20 = 3;
+        } else {
+            state->field20 = 2;
+        }
+    }
+    return 1;
+}
+
 s32 func_1518C540(void *arg0) {
     s32 var_v1;
     void *temp_v0;

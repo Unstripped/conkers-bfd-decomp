@@ -1,4 +1,4 @@
-// func_150C56A4 (src/game/game_F2820.c): stage 3: full=222 text=222 reloc=0 shape=53 (341 insns vs 340 expected); frame 0xB0 + s0-s2 + all stack homes match; 3 Vec3f locals (delta/toCamera/normal) + 1 FAKE pad s32; remaining: uopt FP colouring (prev.x coloured f18 but target spills it to 0x58; target colours delta.z/toCam.z f0/f2, prev.y/z f14/f12, normal f16/f18/f12); cut of basic block (varreflimit) falls after the 6 delta/toCam defs instead of after normal.y
+// func_150C56A4 (src/game/game_F2820.c): stage 3: full=222 text=222 reloc=0 shape=53 (341 vs 340 lines); frame 0xB0 matches; uopt: ours cuts the 20-load block between the six delta/toCamera defs and normal.x, the target cuts after normal.y (delta.z/toCam.z live only in the first block -> f0/f2, delta.x/y,toCam.x/y cross -> homes 0x94/0x98/0x88/0x8C; prev.y f14 prev.z f12 prev.x temploc 0x58). Tried: obj=arg1 for all 62 subsets of the six defs (only cut-before-normal.x or no cut at all), pad stores, constants for single defs/normals, f32[3] arrays in a pointer-indexed loop (not unrolled, frame 0xB8): the cut never lands after normal.y
 #ifndef F3DEX_GBI_2
 #define F3DEX_GBI_2
 #endif

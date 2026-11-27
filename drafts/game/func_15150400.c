@@ -1,4 +1,4 @@
-// func_15150400 (src/game/game_17CAF0.c): stage 3: full=116 text=116 reloc=0 shape=73 (expected 278 lines, got 277); frame 0xF8 vs 0xF0 (one extra local word, cause unfound); regs otherwise match; missing 'move t8,a1' before ori in field50 chain shifts ugen ring by one; field0C mul operand order swapped + size reload v1 vs a2; flags s32 first local reused for mode (if/else in loop); tried ternary/u16/s16/casts/compound for the move
+// func_15150400 (src/game/game_17CAF0.c): stage 3: full=109 text=109 reloc=0 shape=73 (278 vs 278 lines); frame 0xF8 vs 0xF0 (ours has 2 spill/hidden words more below the packet; removing the memcpy block or the field54 line makes it 0x100), missing move t8,a1 before ori (target skips t0-t2 ring regs: 3 invisible temps), size reload v1 vs a2; (sum)*arg0->scales[index] gives load-first mul like target; stale-object caveat: earlier g/h variants unreliable
 typedef struct T1BPacket {
     f32 field00, field04, field08, field0C;
     Vec3f angles;
@@ -106,7 +106,7 @@ void func_15150400(T1BConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
 
                 index = func_150ADA20() % arg0->indexCount;
                 packet.field56 = arg0->indices[index];
-                packet.field0C = arg0->scales[index] * (arg0->sizeBase + func_150ADA68() * arg0->sizeRange);
+                packet.field0C = (arg0->sizeBase + func_150ADA68() * arg0->sizeRange) * arg0->scales[index];
                 packet.field08 = packet.field0C;
                 packet.field00 = arg0->field44 * packet.field0C;
             }

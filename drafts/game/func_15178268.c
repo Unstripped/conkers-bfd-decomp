@@ -1,4 +1,4 @@
-// func_15178268 (src/game/game_1A5440.c): stage 3: full=132 text=129 reloc=0 shape=78 (326 insns vs 328); frame 0x98 vs 0x90 (two dead uopt/cfe temp words too many; removing any one of dir[0]/dir[2]/100.0f/len scale statements gives 0x90); all named homes match top-relative; regs now match (target t0, heading a2, near a3, angle a0) via phase var = state & 0xF (step), separate turn var; remaining: heading&0xFF CSE temp gets t3+moves (target andi a0 directly), literal 100.0f schedule, delay-slot fills
+// func_15178268 (src/game/game_1A5440.c): stage 3: full=47 text=43 reloc=0 shape=34 (325 vs 328 insns, frame 0x90 OK, all stack slots but heading&0xFF spill 32 vs 28 match): named pointer local struct108 *cam = cameras coloured v0 (like target, replaces pad20); last sector test reuses diff (mfc1 v0); one var angle + angleBase=call&0x1F + compound; (u8)heading args; scale as unnamed CSE quotient; left: FP colours/schedule at start (quotient adjsave 3.0 colours f2 first, target f18), addiu a0,-15 in bnez delay slot, epilogue schedule, 3 nops
 #include "game_view.h"
 
 f32 sqrtf(f32);
@@ -50,14 +50,14 @@ void func_15178268(T2DFollower *arg0) {
     s32 velX;
     s32 step;
     s32 heading;
-    s32 angleBase;
     s32 angle;
+    s32 angleBase;
     s32 turn;
     f32 length;
     f32 posX, posY, posZ;
     s32 randomOffset;
     f32 dir[3];
-    f32 scale;
+    struct108 *cam;
     s32 diff;
     f32 yawSin;
     f32 deltaX;
@@ -67,7 +67,6 @@ void func_15178268(T2DFollower *arg0) {
     T2DFollowTarget *target;
     s32 near;
     s32 absDiff;
-    s32 pad20;
 
     target = arg0->target;
     heading = arg0->heading;
@@ -84,16 +83,17 @@ void func_15178268(T2DFollower *arg0) {
     deltaZ = posZ - (f32)target->z;
     length = sqrtf(deltaX * deltaX + deltaZ * deltaZ);
     if (length > 100.0f) {
-        scale = 100.0f / length;
-        posX = deltaX * scale + (f32)target->x;
-        posZ = deltaZ * scale + (f32)target->z;
+        posX = deltaX * (100.0f / length) + (f32)target->x;
+        posZ = deltaZ * (100.0f / length) + (f32)target->z;
     }
     dir[0] = posX - (f32)arg0->x;
     dir[2] = posZ - (f32)arg0->z;
     step = arg0->state & 0xF;
     if (step == 0) {
-        angleBase = func_150490A8(dir);
-        angle = angleBase + (func_150ADA20() & 0x1F) - 0xF;
+        angle = func_150490A8(dir);
+        angleBase = func_150ADA20() & 0x1F;
+        angle += angleBase;
+        angle -= 0xF;
         if (near == 0) {
             step = 0xA;
         } else {
@@ -129,8 +129,8 @@ void func_15178268(T2DFollower *arg0) {
         heading -= 0x100;
     }
     radius = (f32)target->radius;
-    velX = (s32)(func_15048A40(heading & 0xFF) * radius);
-    yawCos = func_150489B0(heading & 0xFF);
+    velX = (s32)(func_15048A40((u8)heading) * radius);
+    yawCos = func_150489B0((u8)heading);
     arg0->velX = velX;
     arg0->heading = heading;
     arg0->velZ = (s32)(-yawCos * radius);
@@ -145,7 +145,8 @@ void func_15178268(T2DFollower *arg0) {
     } else if (arg0->field30 < -0x400) {
         arg0->field30 = -0x400;
     }
-    yaw = (u32)(cameras->viewYawDegrees * D_800A71E0) & 0xFF;
+    cam = cameras;
+    yaw = (u32)(cam->viewYawDegrees * D_800A71E0);
     yawSin = func_15048A40(yaw);
     yawCos = func_150489B0(yaw);
     diff = (s32)((f32)arg0->velX * yawCos - (f32)arg0->velZ * yawSin);
@@ -159,10 +160,13 @@ void func_15178268(T2DFollower *arg0) {
         sector = 6;
     } else if (diff >= 0x101) {
         sector = 7;
-    } else if ((s32)((f32)arg0->velX * yawSin + (f32)arg0->velZ * yawCos) >= 0) {
-        sector = 8;
     } else {
-        sector = 9;
+        diff = (s32)((f32)arg0->velX * yawSin + (f32)arg0->velZ * yawCos);
+        if (diff >= 0) {
+            sector = 8;
+        } else {
+            sector = 9;
+        }
     }
     arg0->flipFlags ^= 0x100;
     arg0->field10 = D_8008CA4C[sector];

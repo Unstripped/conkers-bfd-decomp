@@ -1,5 +1,4 @@
-// func_150D8FAC (src/game/game_105FC0.c): stage 3: full=142 text=142 reloc=0 shape=68 (frame 0x118 vs 0x110, 309 vs 308 insns); mx/my/mz + mvx/mvy/mvz named f32 locals (declared in that order, step last) reproduce fs3-5 / f2,f12,f14 / f16 colouring and spill slots; left: t-ring phase +1 from the first temp, FP ring phase, early addiu s4/v1 hoist of &curPos/&timer->vel, bne operand order, loop-tail bc1t vs bc1tl
-extern f32 frameDelta;
+// func_150D8FAC (src/game/game_105FC0.c): stage 3: full=130 text=136 reloc=4 shape=45 (310 vs 308 insns, frame 0x110 OK): block-scoped limit/time/inv/rec/posp/velp inside the flags/loop blocks, no named mvx/mvy/mvz (3 hoisted products are uopt temps: step lands f2 instead of f16, mv f12/f14/f16); s4=&curPos hoist ok; left: int ring phase +1 (target first temp t6, lhu flags coloured v0), early addiu block (target v1=timer+32/s4 in block A, v0=timer+20 in block B), FP colours, spill slots 136/140 vs 132/136
 typedef struct T2AFxSub {
     u8 pad0[0x78];
     u8 mode;
@@ -72,15 +71,6 @@ s32 func_150D8FAC(T2AFxState *arg0) {
     Vec3f dvel;
     Vec3f curPos;
     Vec3f curVel;
-    f32 limit;
-    f32 time;
-    f32 inv;
-    T2AFxRecord *rec;
-    Vec3f *posp;
-    Vec3f *velp;
-    f32 mvx;
-    f32 mvy;
-    f32 mvz;
 
     timer = arg0->timer;
     samples = arg0->samples;
@@ -93,16 +83,19 @@ s32 func_150D8FAC(T2AFxState *arg0) {
     }
     func_150D8B10(owner, &pos);
     func_150D8B3C(owner, &vel);
-    posp = &timer->pos;
     arg0->origin = pos;
     if (timer->flags & 1) {
         if (owner->sub->flags & 0x2000) {
+            f32 limit;
+
             limit = D_800A0B54;
             timer->scale += D_800A0B58 * frameDelta;
             if (limit < timer->scale) {
                 timer->scale = limit;
             }
         } else {
+            f32 limit;
+
             limit = D_800A0B5C;
             timer->scale -= D_800A0B60 * frameDelta;
             if (timer->scale < limit) {
@@ -110,9 +103,16 @@ s32 func_150D8FAC(T2AFxState *arg0) {
             }
         }
     }
-    velp = &timer->vel;
     timer->ratio += D_800A0B64 * frameDelta;
     if (1.0f < timer->ratio) {
+        f32 time;
+        f32 inv;
+        T2AFxRecord *rec;
+        Vec3f *posp;
+        Vec3f *velp;
+
+        posp = &timer->pos;
+        velp = &timer->vel;
         curPos = *posp;
         time = timer->time + frameDelta;
         inv = 1.0f / timer->ratio;
@@ -126,9 +126,6 @@ s32 func_150D8FAC(T2AFxState *arg0) {
         mx = dx * inv;
         my = dy * inv;
         mz = dz * inv;
-        mvx = dvel.x * inv;
-        mvy = dvel.y * inv;
-        mvz = dvel.z * inv;
         step = time * inv;
         do {
             rec = &samples[arg0->current];
@@ -156,9 +153,9 @@ s32 func_150D8FAC(T2AFxState *arg0) {
             curPos.x += mx;
             curPos.y += my;
             curPos.z += mz;
-            curVel.x += mvx;
-            curVel.y += mvy;
-            curVel.z += mvz;
+            curVel.x += dvel.x * inv;
+            curVel.y += dvel.y * inv;
+            curVel.z += dvel.z * inv;
             timer->ratio -= 1.0f;
         } while (1.0f < timer->ratio);
         *posp = curPos;
