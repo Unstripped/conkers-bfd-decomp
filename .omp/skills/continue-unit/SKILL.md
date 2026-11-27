@@ -53,7 +53,9 @@ copy taken after them never conflicts with them. An empty queue skips this step.
 Allocate by debt, re-checked at every refill (a merge changes the numbers; `debt.py` on the stream's
 own report is enough between full runs):
 - decomp: unmatched functions or asm data > 0 → up to 4 slots, before everything else (decomp-unit
-  §3 rounds, stop rule included).
+  §3 rounds, stop rule included). Re-tries of the same near-misses yield ~0: once a file hits its stop
+  rule, run one lever batch before moving on (the lead applies every identified declaration/placement
+  lever: prototypes, literal/jtbl placements, carves; then one agent per file group; 3/7 matched).
 - types: 1 slot while `pending.md` has an unheld item or a names worker wrote a header request
   (mixed-meaning fields: union carve keeping the dominant old name, the dominant rename then goes
   through a names window so the ledger carries).
@@ -96,11 +98,14 @@ taken before a rename conflicts with it): run it before dispatching a worker, or
 `[type]`/`[local]` queue lines have no names_window mode: snapshot, edit, `protos.py gen`,
 `merge_gate.sh --commit ... --stage <headers> - - <srcs>`, then `carry` (typedef and record renames
 carry). A carry gap is a worker-sized tooling fix (patch handed over, applied by the lead in a quiet
-window), not a lead re-review.
+window), not a lead re-review. `carry` compares REV with the LIVE tree, not the rename commit: run it
+only while no merge lands in the carried files (or from a worktree at the rename commit; ok-fine
+`notes/quality-carry-gotchas`).
 
 ## 5. Close (user asks to stop, or every stream's queue is empty/exhausted/held)
 
-1. No new dispatches; merge what lands. Once every worker is idle: apply the names queue again
+1. No new dispatches; merge what lands. Once every worker is idle, in this order: carves the matching
+   rounds left (TU/data splits re-split and touch yaml/symbol files), then the names queue again
    (step 2: the close is the next quiet window), then cleanup-unit §6 steps 2–5 (carry, knowledge
    queue, ROADMAP `## Code quality` row from `quality.py report`, `sessions.md` row).
 2. `bash autoresearch.sh` again: record start → end debt and each stream's delta in one row of
