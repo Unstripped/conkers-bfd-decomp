@@ -12,7 +12,6 @@
 
 extern s32 frameTicks;
 
-#ifdef NON_MATCHING
 extern s16 D_80089260[][6];
 u32 func_150ADA20();
 f32 func_15047D60(f32);
@@ -43,6 +42,8 @@ void func_1511E780(void *arg0) {
     } else {
         step = 90.0f;
     }
+    if (state == 7) { // FAKE: empty block splits v live range, lowering its adjsave below the f80 load so the load takes v0 and v takes v1
+    }
     if (v != -1) {
         snd = *(s32 *)((u8 *)arg0 + 0x3C);
         snd = D_80089260[(u16)snd][v];
@@ -54,8 +55,8 @@ void func_1511E780(void *arg0) {
     range = 70.0f;
     rate = 6.0f;
     v = *(s32 *)((u8 *)arg0 + 0x3C) >> 16;
-    if ((*(s32 *)((u8 *)arg0 + 0x3C) >> 16) != 2 && (*(s32 *)((u8 *)arg0 + 0x3C) >> 16) != 4) {
-        if ((*(s32 *)((u8 *)arg0 + 0x3C) >> 16) == 6) {
+    if (v != 2 && v != 4) {
+        if (v == 6) {
             rate = 3.0f;
             range = 82.0f;
         }
@@ -143,10 +144,6 @@ void func_1511E780(void *arg0) {
     *(u8 *)((u8 *)arg0 + 0x73) &= 0xFFFC;
     *(u8 *)((u8 *)arg0 + 0x73) |= state;
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_14BC30/func_1511E780.s")
-#endif
 
 void func_1511EC50(void *arg0) {
     f32 temp_fa0;
