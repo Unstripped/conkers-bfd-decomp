@@ -1,4 +1,4 @@
-// func_1508B3F8 (src/game/game_B4080.c): stage 6: full=43 text=42 reloc=2 shape=12; 369 insns, frame/struct/state/stack offsets match; permuter-found: call result and list node share one local (node) + searchPtr copy; open: j/best/node register rotation (target s0/s1/s2), IV spill slot 0x90 vs 0x94, literal 1e8f at 0x8009DA5C needs lead sub-pool
+// func_1508B3F8 (src/game/game_B4080.c): stage 6: full=43 text=42 reloc=2 shape=12; 369 insns, frame 0x140, struct/state/i offsets, FP regs, unroll, node=v1 all match; remaining diff: j/best/call-result regs rotated (target s0/s1/s2, mine s1/s2/s0: shared call-result+list-node local colours first), IV temp spill 0x90 vs 0x94, literal 100000000.0f (0x8009DA5C) emitted as .rodata+0x40 (lead sub-pool needed; target lwc1 D_8009DA5C). Permuter (2 runs, 540s) found the shared node/room local; declaration order irrelevant
 extern s8 D_8008FD8C;
 s32 func_15085DF8(f32, f32, f32, s32, s32);
 void func_100226F0(void *, s32);
