@@ -6,16 +6,17 @@
 #include "game_vec.h"
 struct Game133190Color;
 struct Game133190FourTriples;
-struct Game133190Holder;
 struct Game133190Object;
+struct Game133190Spawner;
+union Game133190Holder;
 #ifndef PROTO_SKIP_func_1510608C
-void func_1510608C(void *);
+void func_1510608C(struct Game133190Object *);
 #endif
 #ifndef PROTO_SKIP_func_151061E0
 s32 func_151061E0(s32);
 #endif
 #ifndef PROTO_SKIP_func_151061EC
-void *func_151061EC(u8 *);
+void *func_151061EC(struct Game133190Object *);
 #endif
 #ifndef PROTO_SKIP_func_15106214
 void func_15106214(s32);
@@ -45,22 +46,22 @@ f32 func_151065BC(f32);
 f32 func_151065EC(f32);
 #endif
 #ifndef PROTO_SKIP_func_15106610
-void func_15106610(void *);
+void func_15106610(struct Game133190Object *);
 #endif
 #ifndef PROTO_SKIP_func_151067B8
-Gfx *func_151067B8(Gfx *, u8 *, s16);
+Gfx *func_151067B8(Gfx *, struct Game133190Object *, s16);
 #endif
 #ifndef PROTO_SKIP_func_15106E78
-void func_15106E78(void *);
+void func_15106E78(struct Game133190Object *);
 #endif
 #ifndef PROTO_SKIP_func_15106EF8
-void func_15106EF8(void *);
+void func_15106EF8(struct Game133190Object *);
 #endif
 #ifndef PROTO_SKIP_func_15106F24
-void func_15106F24(void *);
+void func_15106F24(struct Game133190Object *);
 #endif
 #ifndef PROTO_SKIP_func_15106F50
-void func_15106F50(void *, s32, u8, s32);
+void func_15106F50(struct Game133190Object *, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15106F98
 s32 func_15106F98(Vec3i *, Vec3i *, s32, struct Game133190FourTriples *, s32, u8, u8, s32);
@@ -69,40 +70,40 @@ s32 func_15106F98(Vec3i *, Vec3i *, s32, struct Game133190FourTriples *, s32, u8
 void func_151070F8(s32, s16, s16, f32);
 #endif
 #ifndef PROTO_SKIP_func_151072BC
-void func_151072BC(u8 *);
+void func_151072BC(struct Game133190Spawner *);
 #endif
 #ifndef PROTO_SKIP_func_15107604
-struct Game133190Holder *func_15107604(struct Game133190Object *);
+union Game133190Holder *func_15107604(struct Game133190Object *);
 #endif
 #ifndef PROTO_SKIP_func_1510761C
-void func_1510761C(void *);
+void func_1510761C(struct Game133190Spawner *);
 #endif
 #ifndef PROTO_SKIP_func_1510764C
-void func_1510764C(void *);
+void func_1510764C(struct Game133190Spawner *);
 #endif
 #ifndef PROTO_SKIP_func_15107678
-void func_15107678(void *);
+void func_15107678(struct Game133190Spawner *);
 #endif
 #ifndef PROTO_SKIP_func_151076A4
-void func_151076A4(void *, s32, u8);
+void func_151076A4(struct Game133190Spawner *, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_15107700
-struct Game133190Object *func_15107700(void *, s16, s16, s16, s32, f32, f32, s16, s16, struct Game133190Color *, u8, s32);
+struct Game133190Object *func_15107700(struct127 *, s16, s16, s16, s32, f32, f32, s16, s16, struct Game133190Color *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151078E4
-void func_151078E4(void *, s32, u8);
+void func_151078E4(struct Game133190Object *, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_15107924
-s32 func_15107924(void *, s8 *);
+s32 func_15107924(struct Game133190Object *, s8 *);
 #endif
 #ifndef PROTO_SKIP_func_15107A20
-void func_15107A20(void *, s16, s16, void *, void *);
+void func_15107A20(struct127 *, s16, s16, Vec3f *, Vec3f *);
 #endif
 #ifndef PROTO_SKIP_func_15107AE0
 void func_15107AE0(void *, void *, void *, void *);
 #endif
 #ifndef PROTO_SKIP_func_15107B78
-void func_15107B78(void *, s16, s16, u8, s32);
+void func_15107B78(struct127 *, s16, s16, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15107C1C
 struct Game133190Object *func_15107C1C(void *, u8, f32 *, s16, s16, s16, s32, f32, f32, s16, s16, struct Game133190Color *, u8, s32);
@@ -114,6 +115,6 @@ s32 func_15107E48(u8 *, s8 *);
 void func_15107F54(void *, u8, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_15107F98
-void func_15107F98(void *, s32, u8);
+void func_15107F98(struct Game133190Object *, s32, u8);
 #endif
 #endif
