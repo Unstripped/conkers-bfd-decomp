@@ -6,6 +6,7 @@
 #include "game_vec.h"
 struct Game71820CollisionState;
 struct Game71820Global;
+struct Game71820Volume;
 #ifndef PROTO_SKIP_func_15044370
 void func_15044370(void);
 #endif
@@ -28,10 +29,10 @@ void *func_15044964(s32, s32, s32, void *, s32, s32, s32, s32);
 void func_15044A28(void);
 #endif
 #ifndef PROTO_SKIP_func_15044CE4
-void func_15044CE4(void *);
+void func_15044CE4(struct Game71820Volume *);
 #endif
 #ifndef PROTO_SKIP_func_15044D40
-s32 func_15044D40(void *);
+s32 func_15044D40(struct Game71820Volume *);
 #endif
 #ifndef PROTO_SKIP_func_15044DA0
 void func_15044DA0(void);
@@ -106,16 +107,16 @@ s32 func_15046D00(Vec3f *, u16, f32, Game71820Hit *);
 s32 func_15046F84(Vec3f *, u16, f32, Game71820Hit *);
 #endif
 #ifndef PROTO_SKIP_func_15047004
-s32 func_15047004(void *, f32, void *);
+s32 func_15047004(Vec3f *, f32, Game71820Hit *);
 #endif
 #ifndef PROTO_SKIP_func_150470B0
-s32 func_150470B0(void *, f32, void *);
+s32 func_150470B0(Vec3f *, f32, Game71820Hit *);
 #endif
 #ifndef PROTO_SKIP_func_1504715C
 void func_1504715C(Game71820Hit *, struct Game71820CollisionState *);
 #endif
 #ifndef PROTO_SKIP_func_150472C0
-void func_150472C0(void *, void *);
+void func_150472C0(Game71820Hit *, void *);
 #endif
 #ifndef PROTO_SKIP_func_15047688
 void func_15047688(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
