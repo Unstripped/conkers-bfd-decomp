@@ -72,6 +72,9 @@ void func_151C9DE8(s32, u8, s8, u8, s32);
 #ifndef PROTO_SKIP_func_151C9ED4
 void func_151C9ED4(void *);
 #endif
+#ifndef PROTO_SKIP_func_151C9F38
+void func_151C9F38(s32, u8, u8, s8, u8);
+#endif
 #ifndef PROTO_SKIP_func_151CAACC
 void func_151CAACC(void *, void **, volatile u8);
 #endif
