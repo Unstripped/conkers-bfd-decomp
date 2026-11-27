@@ -458,9 +458,9 @@ void func_1501DAAC(s32 set) {
             if ((event != NULL) && ((best == -1) || (result < best))) {
                 best = result;
                 if (((Game49D30ColorEvent *)event)->mode == 1) {
-                    func_1517EE40(D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 0], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 1], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 2], 0, 1, 0);
+                    func_1517EE40(D_80084110[((Game49D30ColorEvent *)event)->color * 3], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 1], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 2], 0, 1, 0);
                 } else {
-                    func_1517EE40(D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 0], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 1], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 2], 0, 0, 0);
+                    func_1517EE40(D_80084110[((Game49D30ColorEvent *)event)->color * 3], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 1], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 2], 0, 0, 0);
                 }
             }
         }
