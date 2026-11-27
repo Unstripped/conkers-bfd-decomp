@@ -348,6 +348,7 @@ functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
 |Session|FAKE|goto|reviewed|
 |---|--:|--:|---|
 |2026-11-26 continue unit (eb00-fix + decomp-lead)|30|96|4/4826|
+|2026-11-26 continue unit|49|89|454/4845|
 
 ## Static data
 

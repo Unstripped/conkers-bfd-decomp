@@ -83,10 +83,10 @@ the lead, which forwards it to `TypesOwner` (`write agent://TypesOwner`) and gat
 
 As each worker reports:
 1. Check the report: every site of the assigned functions (polish: every reviewed function) in the LEDGER block, one `review` per
-   function from a full read at the base, evidence present ([ladder.md](ladder.md)), a `new=` on every retry (one that repeats an
-   earlier unit's attempt in `history` is stripped from a lead ledger copy); a `permute` line's base/best/seconds must match its log;
-   missing lines go back; hand-recorded sweep methods (`plain`/`recipe`/`classify`/`cond`/`remove`) are stripped, hand `consolidate`
-   lines become `diagnose fixed` (or go when one exists). `uv run tools/clint.py uninit .scratch/<A>/<f>.c --base <src>` must exit 0.
+   function from a full read at the base, evidence present ([ladder.md](ladder.md)), a `new=` on every retry (one repeating an earlier
+   unit's attempt in `history` is stripped from a lead ledger copy); a `permute` line's base/best/seconds must match its log; missing lines go back; hand-recorded sweep methods (`plain`/`recipe`/`classify`/`cond`/`remove`) are stripped, hand `consolidate`
+   lines become `diagnose fixed` (or go when one exists). `diagnose` needs `quirks=` (never a topic-only ID): a plain/recipe hit apply is
+   `<key> plain fixed note="fakehunt plain hit <path>"`. `uv run tools/clint.py uninit .scratch/<A>/<f>.c --base <src>` must exit 0.
 2. `python3 tools/merge_record.py --agent <A> --unit "<YYYY-MM-DD>: cleanup <A>" --base <base> --model <selector> --ledger
    .scratch/<A>/ledger_<f>.txt [--copy-only .scratch/<A>/ledger-copy-only.txt] [--keymap .scratch/<A>/keymap.txt]
    [--stage include/proto/<seg>/<unit path>.h] <src>`. It gates (`merge_gate.sh --commit`), records at the base, `make expected`,
@@ -95,34 +95,34 @@ As each worker reports:
    it. Then grep its log for `restored deleted local declaration` and diff src against the copy: merge_drafts' restore check has
    false positives. `--ledger` takes ONE file: concatenate the worker's `ledger_<f>.txt`; a `ledger_<f>.c.txt` name gives an empty bundle yet
    prints MERGE_RECORD_OK: `test -s` it and read `recorded N events`, N > 0. A ledger-only merge (copy == src) skips the sweep: `sweep <src>
-   --record` stale automatic rungs. Commits are unsigned when gpg cannot prompt (user-approved): env `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=
-   commit.gpgsign GIT_CONFIG_VALUE_0=false`. `merge_gate` accepts a HEAD move that touches no gated file or build input; its `make expected`
-   runs in the SHARED tree, so a co-worker's uncommitted WIP can break it (then finish the steps by hand).
+   --record` stale automatic rungs. Never put a copy or generated header in the shared tree before merge_record (its `make expected` runs
+   there; WIP breaks the gate, finish by hand then): generate proto headers in a detached worktree (`git worktree add --detach
+   .scratch/wt-<n> HEAD`, copy in `lib/ultralib`, and `asm/` for cwarn/carry: ignored content a worktree lacks), copy the header in
+   IMMEDIATELY before `--stage`; `protos.py gen --check` reads 0 after. Commits are unsigned when gpg cannot prompt (user-approved): env
+   `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign GIT_CONFIG_VALUE_0=false`. `merge_gate` accepts a HEAD move touching no gated file or build input.
 3. Append the report's IDO findings (file, function, merge commit, rule, see-also IDs) to `.scratch/s<YYYY-MM-DD>-knowledge-queue.md`; §6 files them once.
-4. Signature bundles (stand-in `PROTO_SKIP_`), worker header-request bundles (strip into a lead clean dir, `git apply` the patch, one gen
-   that must equal the worker's diff, `merge_record --copy-dir <clean> --stage` each header: no TypesOwner needed), same-basename copies,
-   3-way merges, shared-extern retypes, data to C, splat yaml carves and `COMMIT_FAILED`: [types-stream.md](types-stream.md) "Special merges".
+4. Signature bundles (stand-in `PROTO_SKIP_`), worker header-request bundles (one gen in a clean dir must equal the worker's diff, then
+   `merge_record --copy-dir <clean> --stage` each header), same-basename copies, 3-way merges, shared-extern retypes, data to C, splat yaml
+   carves and `COMMIT_FAILED`: [types-stream.md](types-stream.md) "Special merges".
 5. Data carves: a function with a switch `jr` needing XBB guards or an as1-hoist blocker may only miss its TU's own `.word`/table data
    (Q0552): carve before steering; without a switch `jr` look for a one-path store or real control flow first (Q0548). Carve window: no new
-   dispatch, `tools/dk --status` shows no jobs, gate, split/make/expected/vanished, re-record, carry, commit. A merge whose file-scope edit or
-   body respelling stales other sites queues them at once (an idle worker's lines on the new body: `quality.py record --base <merge>`).
-6. Rule every new, changed or dropped tag by [rulings.md](rulings.md) (the lead retags a steer in a `--copy-dir` copy with a keymap or copy-only
+   dispatch, `tools/dk --status` shows no jobs; gate, split/make/expected/vanished, re-record, carry, commit. A merge whose file-scope edit
+   or body respelling stales other sites queues them at once (`quality.py record --base <merge>`).
+6. Rule every new, changed or dropped tag by [rulings.md](rulings.md) (retag a steer in a `--copy-dir` copy with a keymap or copy-only
    line). An unsettled construct goes to the director as exact options with checked offsets: hold the merge, log Rn in dispatch.md, fold it
-   into rulings.md at §6. A storage change (array size) merges only with a code proof that every write fits (enumerate each write).
-7. A worker's function rename (or a dossier filed under a new name) replaces `drafts/quality/dossiers/<seg>/<old>.md`: delete
-   the old file before `merge_record` so its ledger commit carries the deletion. Its re-record printing "no site" for a fixed site is normal.
-Invariants: `src/` and `include/` change only through the gate; every commit passes the gate; a merged file's net HACKS
-(tagged `// FAKE` + untagged AST sites) and cfe warnings never rise.
-Tag pre-existing untagged hacks ("pre-existing, now tagged", one copy-only line each): compare `status --file` site totals base vs
-applied copy (`git worktree add --detach` at the base, cp the copy + its pragma `.s` directory (`dirname $(python3 tools/project.py
-asm-path <src> <FUNC>)`), `status --file` there); the tags are the only accepted rise. `// ORIG:` needs a cited target-asm offset the
-lead checks ([rulings.md](rulings.md)); accept a K&R → ANSI uninit read (note).
+   into rulings.md at §6. A storage change merges only with a code proof that every write fits.
+7. A worker's function rename (or a dossier filed under a new name) replaces `drafts/quality/dossiers/<seg>/<old>.md`: delete it before
+   `merge_record` so its ledger commit carries the deletion; "no site" printed for a fixed site is normal.
+Invariants: `src/` and `include/` change only through the gate; every commit passes the gate; a merged file's net HACKS (tagged
+`// FAKE` + untagged AST sites) and cfe warnings never rise. Tag pre-existing untagged hacks ("pre-existing, now tagged", one copy-only
+line each): compare `status --file` site totals base vs applied copy (detached worktree at the base, cp the copy + its pragma `.s`
+directory (`dirname $(python3 tools/project.py asm-path <src> <FUNC>)`)); the tags are the only accepted rise. `// ORIG:` needs a cited
+target-asm offset the lead checks ([rulings.md](rulings.md)); accept a K&R → ANSI uninit read (note).
 
 ## 6. Session close (once per session)
 
-Wrap-up (user asks to stop): no new dispatch; merge reports as they land; while the last (permuter) rows finish, file the knowledge queue
-and fold lessons into the skill (no src/include); then steps 1-5 once every worker is idle. Within a session, a consolidation in a quiet
-window runs steps 1-3 only. Once every worker is idle:
+Wrap-up (user asks to stop): no new dispatch; merge reports as they land; file the knowledge queue and fold lessons into the skill (no
+src/include) while the last rows finish. A consolidation in a quiet window runs steps 1-3 only. Once every worker is idle:
 1. Names ([naming.md](naming.md)): `rename.py func|global|field|file(s)` (dry-run first). It refuses macro references, address-shaped
    names (a data `func_X` label → `D_X`) and names in scope, also a mention in a macro-line comment and the new name in any comment:
    reword those first, rename, restore; apply those positions by hand; a hand-renamed global with no symbol-file line needs one
@@ -145,6 +145,6 @@ window runs steps 1-3 only. Once every worker is idle:
 ## 7. Stop rule
 
 A function leaves the hack queue only when it has no hack site (fixed, or `// ORIG:` with a cited offset). The FAKE queue never ends: once
-its rungs are fresh a FAKE function shows `next=retry` and `rank` brings it back, least recently attempted first. Its next attempt follows
-the retry rule (`new=` naming what history lacks, `fakehunt.py show` output in the brief). goto-only functions finish at `goto-hand`
-kept. A `proto-type` site stops blocking once the types stream recorded `views` `blocked` with a reason.
+its rungs are fresh a FAKE function shows `next=retry` and `rank` brings it back, least recently attempted first, under the retry rule
+(`new=` naming what history lacks, `fakehunt.py show` output in the brief). goto-only functions finish at `goto-hand` kept. A `proto-type`
+site stops blocking once the types stream recorded `views` `blocked` with a reason.
