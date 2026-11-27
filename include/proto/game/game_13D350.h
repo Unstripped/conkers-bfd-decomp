@@ -25,6 +25,9 @@ s32 func_15110600(s32, s32, s32, s32);
 #ifndef PROTO_SKIP_func_151106A8
 struct Game13D350Command *func_151106A8(struct Game13D350Command *);
 #endif
+#ifndef PROTO_SKIP_func_151108C4
+s32 func_151108C4(f32, f32, f32, f32, f32);
+#endif
 #ifndef PROTO_SKIP_func_1511172C
 void func_1511172C(s32);
 #endif

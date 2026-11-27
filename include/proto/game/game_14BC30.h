@@ -2,6 +2,9 @@
 #ifndef PROTO_GAME_GAME_14BC30_H
 #define PROTO_GAME_GAME_14BC30_H
 #include "types.h"
+#ifndef PROTO_SKIP_func_1511E780
+void func_1511E780(void *);
+#endif
 #ifndef PROTO_SKIP_func_1511EC50
 void func_1511EC50(void *);
 #endif
