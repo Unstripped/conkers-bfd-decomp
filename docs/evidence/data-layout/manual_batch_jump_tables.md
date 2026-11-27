@@ -29,3 +29,10 @@ the remaining bytes in each object section are zero alignment padding. The
 ROM verification checks only those payloads. The `game_CD860` address is
 `0x8009F550`: its raw `lui`/`lw` pair uses the carried high half `0x800A`
 for the negative low half `0xF550`.
+
+`func_150A04D8` (now C) appends its own 13-word table for query ids 6..18
+(`jtbl_8009F568_game`, HI16/LO16 at `0x150A0508`/`0x150A0510`) directly after
+`func_150A03B0`'s six words, so `game_CD860.o` has a 0x50-byte `.rodata` with a
+0x4C payload placed at `0x8009F550`. ROM words at `0x8009F568`: `150A051C
+150A06E4 150A05C0 150A05FC 150A063C 150A0674 150A0674 150A070C 150A0784
+150A07AC 150A07D0 150A08BC 150A097C`; the word at `0x8009F59C` is zero.

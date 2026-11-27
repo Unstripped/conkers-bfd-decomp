@@ -12,7 +12,202 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_14D110/func_1511FC60.s")
+typedef struct R4C14D110Link0 {
+    u8 pad0[0x40];
+    f32 f40;
+    u8 pad44[0x36];
+    u16 f7A;
+} R4C14D110Link0;
+
+typedef struct R4C14D110Link4 {
+    u8 pad0[0x12];
+    s16 f12;
+    u8 pad14[0x158];
+    f32 f16C;
+} R4C14D110Link4;
+
+typedef struct R4C14D110State {
+    u8 pad0[0x20];
+    f32 f20;
+    f32 f24;
+    f32 f28;
+    f32 f2C;
+    f32 f30;
+    f32 f34;
+    f32 f38;
+    f32 f3C;
+    u8 pad40[0x4];
+    f32 f44;
+    f32 f48;
+    u8 f4C;
+    u8 f4D;
+    s8 f4E;
+    u8 pad4F[0x1];
+    f32 f50;
+    f32 f54;
+    f32 f58;
+    u8 pad5C[0x8];
+    s32 f64;
+} R4C14D110State;
+
+typedef struct R4C14D110Actor {
+    u8 pad0[0x34];
+    s32 f34;
+    u8 pad38[0x4C];
+    s32 f84;
+    u8 pad88[0xAC];
+    s32 f134;
+    u8 pad138[0x54];
+    f32 f18C;
+    f32 f190;
+    f32 f194;
+    f32 f198;
+    u8 pad19C[0xA0];
+    u8 f23C;
+    u8 pad23D[0x1];
+    u8 f23E;
+    u8 pad23F[0x7D];
+    f32 f2BC;
+    f32 f2C0;
+    f32 f2C4;
+    u8 pad2C8[0x30];
+    f32 f2F8;
+    u8 pad2FC[0x4];
+    f32 f300;
+    u8 pad304[0x40];
+    f32 f344;
+    f32 f348;
+    u8 pad34C[0x8];
+    f32 f354;
+    u8 pad358[0x4];
+    f32 f35C;
+    u8 pad360[0x10];
+    f32 f370;
+    f32 f374;
+    u8 pad378[0x4];
+    f32 f37C;
+    u8 pad380[0x1C];
+    f32 f39C;
+    u8 pad3A0[0x30];
+    R4C14D110Link0 * f3D0;
+    R4C14D110Link4 * f3D4;
+    u8 pad3D8[0x218];
+    s32 f5F0;
+    u8 pad5F4[0x148];
+    s16 f73C;
+    u8 pad73E[0x10C];
+    s16 f84A;
+    u8 f84C;
+    u8 pad84D[0xDF];
+    u8 f92C;
+} R4C14D110Actor;
+
+f32 sqrtf(f32);
+#pragma intrinsic(sqrtf)
+void func_151C9BA0(u8 *, s32);
+void func_151216F8(void *);
+void func_15048758(f32 *);
+extern u8 D_800D1940;
+
+void func_1511FC60(R4C14D110Actor *a) {
+    R4C14D110State *s;
+    s32 kind;
+
+    s = (R4C14D110State *)((u8 *)a + 0x740);
+    kind = a->f23E;
+    a->f84A = 0x3C;
+    if ((a->f5F0 & 2) || a->f23E == 9 || a->f23E == 0x38 || a->f23E == 0x39 || a->f23E == 0x37 || a->f23E == 0x3B) {
+        *(volatile u8 *)&s->f4D = 0; // FAKE: keeps the zero store the target emits before the 1 store (plain store is eliminated as dead)
+        s->f4D = 1;
+    } else {
+        s->f4D = 1;
+    }
+    a->f84C = 0;
+    if (a->f34 == 0x40) {
+        s->f34 = a->f37C;
+    } else if (s->f4D != 0) {
+        if (a->f23E == 9 || a->f23E == 0x38 || a->f23E == 0x39 || a->f23E == 0x37 || a->f23E == 0x3B || a->f23E == 0x15 || a->f23E == 0x26 || a->f23E == 0x3A) {
+            s->f34 = (f32)((s32)a->f3D0->f7A - a->f3D4->f12 + 0xC000) * 0.0054931640625f;
+        } else if (D_800D1940 == 0x42 && kind == 0x1A) {
+            s->f34 = a->f3D0->f40;
+        } else {
+            s->f34 = a->f3D0->f40 - 180.0f;
+        }
+    } else {
+        s->f34 = a->f37C;
+        a->f84 &= ~0x280;
+    }
+    if (kind == 9 || kind == 0x38 || kind == 0x39 || kind == 0x37 || kind == 0x3B || kind == 0x15 || kind == 0x26 || kind == 0x3A) {
+        s->f38 = 0.0f;
+        s->f3C = 0.0f;
+        func_151C9BA0((u8 *)a, kind);
+        a->f84C = 1;
+    } else if (kind == 2 || kind == 0x13) {
+        s->f38 = 0.0f;
+        s->f3C = 0.0f;
+    } else if (kind == 0x1C) {
+    } else if (kind == 0x34) {
+        s->f38 = 0.0f;
+        s->f3C = 0.0f;
+    } else if (kind == 0xF) {
+        s->f38 = 27.0f;
+        s->f3C = 27.0f;
+        s->f34 = a->f3D0->f40 + 225.0f;
+    } else {
+        s->f38 = 0.0f;
+        s->f3C = 0.0f;
+    }
+    func_151216F8(a);
+    func_15048758(&s->f34);
+    if (s->f4C != 0) {
+        s->f38 = s->f50;
+        s->f3C = s->f50;
+        s->f44 = s->f58;
+        s->f34 = s->f34 + s->f54;
+    }
+    s->f20 = a->f37C;
+    s->f2C = (f32)a->f134;
+    if (a->f92C != 0) {
+        s->f24 = sqrtf((a->f2BC - a->f2F8) * (a->f2BC - a->f2F8) + (a->f2C4 - a->f300) * (a->f2C4 - a->f300));
+        s->f28 = a->f344;
+        s->f30 = a->f354;
+    } else {
+        s->f24 = a->f374;
+        s->f28 = a->f348;
+        s->f30 = a->f354;
+    }
+    a->f35C = a->f2C0;
+    a->f354 = a->f2C0;
+    s->f44 = 110.0f;
+    a->f348 = 30.0f;
+    a->f3D4->f16C = s->f34;
+    if (kind == 0 || kind == 0xC || kind == 9 || kind == 0x38 || kind == 0x39 || kind == 0x37 || kind == 0x3B || kind == 0x15 || kind == 0x26 || kind == 0x3A) {
+        a->f348 = a->f348 + 30.0f;
+    }
+    s->f64 = 0;
+    a->f73C = 1;
+    if (a->f23C != 0) {
+        s->f34 = a->f3D0->f40 - 180.0f;
+        a->f37C = s->f34;
+        a->f39C = a->f37C * 0.017453292f;
+        a->f194 = a->f198;
+        a->f18C = a->f190;
+    }
+    if (s->f44 < a->f370) {
+        s->f48 = s->f44 * 1.2f;
+        s->f4E = -1;
+    } else {
+        s->f48 = s->f44 * 0.66666597f;
+        s->f4E = 1;
+    }
+    if (kind == 0xA || kind == 2 || kind == 0x12 || kind == 3 || kind == 0x34) {
+        s->f48 = a->f374;
+        s->f4E = -1;
+    }
+    a->f84 &= ~0x280;
+    a->f374 = s->f44;
+}
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_14D110/func_15120158.s")
 
 typedef struct {

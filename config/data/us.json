@@ -1986,6 +1986,16 @@
         }
       },
       {
+        "address": "0x800A3380",
+        "section": ".rodata",
+        "owner": {
+          "sources": [
+            "src/game/game_14D110.c",
+            "src/done/game/game_14D110.c"
+          ]
+        }
+      },
+      {
         "address": "0x800A3420",
         "section": ".rodata",
         "owner": {
