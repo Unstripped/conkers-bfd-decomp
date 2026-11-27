@@ -1981,54 +1981,54 @@ void func_1506FF24(s32 unused) {
     func_151AB920((s32) currentActor, 1);
 }
 
-void func_1506FF50(s32 arg0) {
+void func_1506FF50(s32 unused) {
     func_151AB930(currentActor);
 }
 void func_150CBF80(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void func_1506FF78(s32 arg0) {
+void func_1506FF78(s32 unused) {
     func_150CBF80(currentActor, 0, 1, 0xFF);
 }
-void func_1506FFAC(s32 arg0) {
+void func_1506FFAC(s32 unused) {
     func_150CBF80(currentActor, 1, 1, 0xFF);
 }
-void func_1506FFE0(s32 arg0) {
+void func_1506FFE0(s32 unused) {
     func_150CBF80(currentActor, 2, 1, 0xFF);
 }
 void func_150CA150(u8 *arg0);
 
-void func_15070014(s32 arg0) {
+void func_15070014(s32 unused) {
     func_150CA150(currentActor);
 }
 void func_151B01B8(void *, void *);
 void *func_151B09BC(void *, u8 *, s16, u8, s32);
 
-void func_1507003C(s32 arg0) {
+void func_1507003C(s32 unused) {
     func_151B01B8(currentActor, 0);
     func_151B09BC(currentActor, 0, 0x3E8, 0xFF, 0);
 }
 void func_151AECA0(u8 *arg0, s32 arg1, s32 arg2);
 
-void func_15070084(s32 arg0) {
+void func_15070084(s32 unused) {
     func_151AECA0(currentActor, 0xFF, 1);
 }
 void func_151B03B8(u8 *arg0, s32 arg1, s32 arg2);
 
-void func_150700B4(s32 arg0) {
+void func_150700B4(s32 unused) {
     func_151B03B8(currentActor, 0xFF, 1);
 }
 void func_15193660(u8 *arg0, s32 arg1, s32 arg2);
 
-void func_150700E4(s32 arg0) {
+void func_150700E4(s32 unused) {
     func_15193660(currentActor, 0xFF, 1);
 }
 
-void func_15070114(s32 arg0) {
+void func_15070114(s32 unused) {
     func_151937F4(currentActor, 0xFF, 1);
 }
 extern s32 D_800BE9F0;
 void func_151C0698(u8 *, s32, s32 *, s32, s32, s32);
-void func_15070144(s32 arg0) {
+void func_15070144(s32 unused) {
     struct { s32 flags; u8 *owner; s32 zero8; s32 zeroC; } packet;
     s32 var_v0;
     u8 *owner;
@@ -2048,12 +2048,12 @@ void func_15070144(s32 arg0) {
 }
 void func_151C5280(void *arg0, u8 arg1, s32 arg2);
 
-void func_150701C4(s32 arg0) {
+void func_150701C4(s32 unused) {
     func_151C5280(currentActor, 0xFF, 1);
 }
 void func_151C9740(u8 *arg0, u8 arg1, s32 arg2);
 
-void func_150701F4(s32 arg0) {
+void func_150701F4(s32 unused) {
     func_151C9740(currentActor, 0xFF, 1);
 }
 typedef struct {
@@ -2065,7 +2065,7 @@ typedef struct {
 
 s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-void func_15070224(s32 arg0) {
+void func_15070224(s32 unused) {
     Game981E0Descriptor descriptor;
     s32 position[3];
 
@@ -2198,47 +2198,47 @@ typedef struct {
 
 void *func_150F03F8(Game981E0ActionState *, s32, s32, s32);
 
-void func_150706F8(s32 arg0) {
-    s32 var_v0;
-    Game981E0ActionState *temp_a0;
+void func_150706F8(s32 unused) {
+    s32 flags;
+    Game981E0ActionState *actor;
 
-    temp_a0 = (Game981E0ActionState *)currentActor;
-    var_v0 = temp_a0->flags_94;
-    if (!(var_v0 & 0x10)) {
-        func_150F03F8(temp_a0, 0, 0xFF, 1);
-        temp_a0 = (Game981E0ActionState *)currentActor;
-        var_v0 = temp_a0->flags_94;
+    actor = (Game981E0ActionState *)currentActor;
+    flags = actor->flags_94;
+    if (!(flags & 0x10)) {
+        func_150F03F8(actor, 0, 0xFF, 1);
+        actor = (Game981E0ActionState *)currentActor;
+        flags = actor->flags_94;
     }
-    if (!(var_v0 & 8)) {
-        func_150F03F8(temp_a0, 1, 0xFF, 1);
+    if (!(flags & 8)) {
+        func_150F03F8(actor, 1, 0xFF, 1);
     }
 }
 void func_150EBEC0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void func_15070760(s32 arg0) {
+void func_15070760(s32 unused) {
     func_150EBEC0(currentActor, 0, 0xFF, 1);
 }
-void func_15070794(s32 arg0) {
+void func_15070794(s32 unused) {
     func_150EBEC0(currentActor, 1, 0xFF, 1);
 }
 
-void func_150707C8(s32 arg0) {
+void func_150707C8(s32 unused) {
     func_150FDDA0(currentActor, 0xFF, 1);
 }
 
-void func_150707F8(s32 arg0) {
+void func_150707F8(s32 unused) {
     func_150FDF38(currentActor, 0xFF, 1, 0, 0);
 }
 
-void func_15070830(s32 arg0) {
+void func_15070830(s32 unused) {
     func_150FE320(currentActor, 0xFF, 1);
 }
 
-void func_15070860(s32 arg0) {
+void func_15070860(s32 unused) {
     func_150FE49C(currentActor, 0xFF, 1, 0, 0);
 }
 
-void func_15070898(s32 arg0) {
+void func_15070898(s32 unused) {
     Game981E0FlameDescriptor descriptor;
 
     descriptor.field_004 = currentActor;
@@ -2334,7 +2334,7 @@ void func_15070898(s32 arg0) {
 }
 void func_15199834();
 
-void func_15070C18(s32 arg0) {
+void func_15070C18(s32 unused) {
     func_15199834(currentActor);
 }
 void func_15070C40(u8 arg0);
@@ -2352,10 +2352,10 @@ void func_15070C40(u8 arg0) {
         a1->unk124 ? &((struct127 *)&actors)[a1->unk124 - 1] : a1,
         a1, &tmp, arg0, 0, 0xFF, 0);
 }
-void func_15070CDC(s32 arg0) {
+void func_15070CDC(s32 unused) {
     func_15070C40(1);
 }
-void func_15070D00(s32 arg0) {
+void func_15070D00(s32 unused) {
     func_15070C40(0);
 }
 
@@ -2365,7 +2365,7 @@ extern f32 D_80099F2C;
 void func_15143134(f32 *, f32 *, s32);
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
 
-void func_15070D24(s32 arg0) {
+void func_15070D24(s32 unused) {
     Game981E0CopiedVector input;
     Game981E0CopiedVector second;
     f32 ranges[2];
@@ -2441,22 +2441,22 @@ void func_15070F60(s32 arg0) {
                       0.0009871669f, 5, 0xFF, 0);
     }
 }
-void func_15071230(s32 arg0) {
+void func_15071230(s32 unused) {
     func_15070F60(0);
 }
-void func_15071254(s32 arg0) {
+void func_15071254(s32 unused) {
     func_15070F60(1);
 }
 struct Game128D70Actor;
 void func_150FC438(struct Game128D70Actor *arg0, struct Game128D70Actor *arg1, u8 arg2, u8 arg3);
 
-void func_15071278(s32 arg0) {
+void func_15071278(s32 unused) {
     func_150FC438((struct Game128D70Actor *)currentActor, 0, 1, currentActor[0x85]);
 }
 void func_150FE860(u8 *, s32, s32);
 void *func_151D8868(s8 *, s32, u8, s32);
 
-void func_150712AC(s32 arg0) {
+void func_150712AC(s32 unused) {
     struct {
         s8 field_0;
         s8 pad1;
@@ -2480,7 +2480,7 @@ u8 func_151044F4(void);
 void func_150FED30(u8 *, s32, s32);
 void func_150FF084(u8 *, s32, s32);
 
-void func_15071360(s32 arg0) {
+void func_15071360(s32 unused) {
     struct {
         s8 field_0;
         s8 pad1;
@@ -2506,13 +2506,13 @@ void func_15071360(s32 arg0) {
 }
 void func_150FF840(u8 *, u8, u8, u8, s32);
 
-void func_15071434(s32 arg0) {
+void func_15071434(s32 unused) {
     func_150FF840(currentActor, 1, 0, 0xFF, 1);
 }
-void func_15071470(s32 arg0) {
+void func_15071470(s32 unused) {
     func_150FF840(currentActor, 0, 0, 0xFF, 1);
 }
-void func_150714AC(s32 arg0) {
+void func_150714AC(s32 unused) {
     func_150FF840(currentActor, 0, 1, 0xFF, 1);
 }
 void func_151D5714(void *, void *, void *, u8, f32, u8, s32);
@@ -2520,25 +2520,25 @@ extern u8 D_80088BB0;
 extern u8 D_800A2148;
 extern u8 D_800A2154;
 
-void func_150714E8(s32 arg0) {
+void func_150714E8(s32 unused) {
     func_151D5714(currentActor, &D_800A2148, &D_800A2154, D_80088BB0, 1.0f, 0xFF, 1);
 }
 extern void func_151D4668(void *arg0);
 void func_151D469C(u8 *, u8, s16, u8, s32);
 
-void func_15071544(s32 arg0) {
+void func_15071544(s32 unused) {
     func_151D4668(currentActor);
     func_151D469C(currentActor, 4, 0x78, 0xFF, 1);
 }
-void func_1507158C(s32 arg0) {
+void func_1507158C(s32 unused) {
     func_151D4668(currentActor);
     func_151D469C(currentActor, 2, 0x78, 0xFF, 1);
 }
-void func_150715D4(s32 arg0) {
+void func_150715D4(s32 unused) {
     func_151D4668(currentActor);
     func_151D469C(currentActor, 3, 0x78, 0xFF, 1);
 }
-void func_1507161C(s32 arg0) {
+void func_1507161C(s32 unused) {
 
 }
 
@@ -2546,13 +2546,13 @@ void func_15071628(s32 arg0) {
     func_151D0058(currentActor, arg0 - 0x55, 0xFF, 1);
 }
 
-void func_15071668(s32 arg0) {
+void func_15071668(s32 unused) {
     func_151D0024(currentActor);
 }
 void func_150B60E0(void *, f32 *);
 void func_150B5C38();
 
-void func_15071690(s32 arg0) {
+void func_15071690(s32 unused) {
     f32 sp1C[3];
 
     if ((*(s32 *)((u8 *)currentActor + 0x1D4) != 0) && ((*(u8 *)((u8 *)currentActor + 0x74) & 0xF) != 0xF)) {
@@ -2567,7 +2567,7 @@ typedef struct {
 } Game981E0PositionSource;
 
 
-void func_150716EC(s32 arg0) {
+void func_150716EC(s32 unused) {
     Vec3f position;
     Game981E0PositionSource *source;
 
@@ -2581,7 +2581,7 @@ void *func_15083E90(u8);
 void func_150F0BEC(void *);
 void func_150F10D4(void *);
 
-void func_15071764(s32 arg0) {
+void func_15071764(s32 unused) {
     void *object;
 
     object = func_15083E90(0x12);
@@ -2592,7 +2592,7 @@ void func_15071764(s32 arg0) {
     }
 }
 
-void func_150717E0(s32 arg0) {
+void func_150717E0(s32 unused) {
     struct {
         struct127 *ptr;
         u8 id;
@@ -2611,12 +2611,12 @@ void func_150717E0(s32 arg0) {
 }
 void func_150F9BB0(u8 *arg0, u8 arg1, s32 arg2);
 
-void func_15071830(s32 arg0) {
+void func_15071830(s32 unused) {
     func_150F9BB0(currentActor, 0xFF, 1);
 }
 void func_1519072C(u8 *arg0);
 
-void func_15071860(s32 arg0) {
+void func_15071860(s32 unused) {
     func_1519072C(currentActor);
 }
 extern u8 D_80088B90;
@@ -2624,7 +2624,7 @@ extern f32 D_80099F30;
 extern u8 D_800A1FB0;
 extern u8 D_800A1FBC;
 
-void func_15071888(s32 arg0) {
+void func_15071888(s32 unused) {
     func_151D5714(currentActor, &D_800A1FB0, &D_800A1FBC, D_80088B90, D_80099F30, 0xFF, 1);
 }
 void func_15143134(f32 *, f32 *, s32);
@@ -2632,7 +2632,7 @@ void func_151C329C(f32 *, u8, s32);
 extern s32 D_80099BB8;
 extern f32 D_800A5480[];
 
-void func_150718E4(s32 arg0) {
+void func_150718E4(s32 unused) {
     struct {
         s32 seed;
         f32 vector[3];
@@ -2650,18 +2650,18 @@ void func_150718E4(s32 arg0) {
 }
 void func_150FA520(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void func_15071998(s32 arg0) {
+void func_15071998(s32 unused) {
     func_150FA520(currentActor, 0, 0xFF, 1);
 }
-void func_150719CC(s32 arg0) {
+void func_150719CC(s32 unused) {
     func_150FA520(currentActor, 1, 0xFF, 1);
 }
-void func_15071A00(s32 arg0) {
+void func_15071A00(s32 unused) {
     func_150FA520(currentActor, 2, 0xFF, 1);
 }
 void func_151D09A8(u8 *arg0, s32 arg1, s32 arg2);
 
-void func_15071A34(s32 arg0) {
+void func_15071A34(s32 unused) {
     func_151D09A8(currentActor, 0xFF, 1);
 }
 void func_1504715C(void *, void *);
@@ -2669,7 +2669,7 @@ void func_15143134(f32 *, f32 *, s32);
 void func_151DC484(f32 *, void *, u8, u8, s32);
 extern f32 D_80099BBC;
 
-void func_15071A64(s32 arg0) {
+void func_15071A64(s32 unused) {
     struct {
         u8 packet[0x24];
         f32 result;
@@ -2721,7 +2721,7 @@ extern f32 D_80099F3C;
 extern f32 D_80099F40;
 extern f32 D_80099F44;
 
-void func_15071B18(s32 arg0) {
+void func_15071B18(s32 unused) {
     Game981E0EffectPoint point;
     u8 collision[0x24];
 
@@ -2762,7 +2762,7 @@ void func_15071B18(s32 arg0) {
     }
 }
 
-void func_15071D08(s32 arg0) {
+void func_15071D08(s32 unused) {
     func_150F2230(currentActor, 0xFF, 1);
 }
 extern void (*D_80086150[])(s32);
@@ -2908,23 +2908,23 @@ void func_150721A4(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_150721A4.s")
 void *func_15072208(void *arg0, s32 arg1);
 
-void *func_150721E8(void *arg0) {
-    return func_15072208(arg0, 0);
+void *func_150721E8(void *owner) {
+    return func_15072208(owner, 0);
 }
 extern u8 D_800CC335;
 extern s32 D_800CC5FC;
 extern s32 D_800D121C;
 
-void *func_15072208(void *arg0, s32 arg1) {
+void *func_15072208(void *owner, s32 matchIndex) {
     s32 id;
     s32 count;
     s32 i;
 
-    id = (((u8 *)arg0 - (u8 *)&actors) / 0x32C) + 1;
+    id = (((u8 *)owner - (u8 *)&actors) / 0x32C) + 1;
     count = 0;
     for (i = 0; i < 25; i++) {
         if (id == ((u8 (*)[0x32C])&actors)[i][0x65]) {
-            if (count == arg1) {
+            if (count == matchIndex) {
                 return ((u8 (*)[0x32C])&actors)[i];
             }
             count++;
@@ -2960,11 +2960,11 @@ void * func_15083E90(u8);
 extern u8 D_800D1583;
 
 void func_150723AC(void) {
-    u8 *temp_v0;
+    u8 *actor;
 
-    temp_v0 = func_15083E90(D_800D1583);
-    if (temp_v0 != 0) {
-        func_15060F28(temp_v0, 0);
+    actor = func_15083E90(D_800D1583);
+    if (actor != 0) {
+        func_15060F28(actor, 0);
     }
 }
 /* Call context: func_15060F28: unique active project prototype */
