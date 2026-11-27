@@ -595,7 +595,7 @@ struct struct127 {
     u8  unk300;
     u8  unk301[0x17];
     /* 0x318 */ struct108 *camera;
-    struct126 *unk31C; // used (is this actually 127?)
+    struct126 *unk31C;
     u8  pad320[0xC];
 };
 
@@ -704,7 +704,7 @@ struct struct108 {
     /* 0x3CC */ s16 unk3CC;
     /* 0x3CE */ u16 pad3CE;
     /* 0x3D0 */ struct127 *unk3D0;
-    /* 0x3D4 */ struct127 *unk3D4;
+    /* 0x3D4 */ struct126 *unk3D4;
     /* 0x3D8 */ u8  pad3D8[0x8];
     /* 0x3E0 */ f32 unk3E0;
     /* 0x3E4 */ u32 pad3E4;

@@ -3792,5 +3792,5 @@ void func_15063254(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     arg0->old_y_position = y;
     arg0->old_z_position = arg0->z_position;
     arg0->unk1CC = arg0->y_position;
-    arg0->camera->unk3D4 = (struct127 *)arg0->unk31C;
+    arg0->camera->unk3D4 = arg0->unk31C;
 }
