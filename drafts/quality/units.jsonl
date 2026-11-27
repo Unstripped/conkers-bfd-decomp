@@ -23,3 +23,4 @@
 {"type": "unit", "t": "2026-11-26T23:52:13Z", "unit": "2026-11-26: cleanup PolishFast1", "commit": "f86f767a855964eda17416831c3c72714dfdd26e"}
 {"type": "unit", "t": "2026-11-27T03:09:29Z", "unit": "2026-11-26: carry names window 72aec5bc (main-segment sym_addr fix)", "commit": "3c72f64018052638ca65b7bbab34fcbc4b1cd14d"}
 {"type": "unit", "t": "2026-11-27T07:30:24Z", "unit": "2026-11-26: continue unit close names window", "commit": "726ce7af451a109c178870ed16de70c093d4f6a3"}
+{"type": "unit", "t": "2026-11-27T18:24:18Z", "unit": "2026-11-27: cleanup Polishgame16EE20", "commit": "f862eb71d5cf95e0075c7d50eb8cdc555c55800d"}
