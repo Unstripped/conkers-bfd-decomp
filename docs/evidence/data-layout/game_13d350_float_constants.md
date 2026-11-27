@@ -7,10 +7,10 @@ game-data base `0x80082B20`) holds `3C23D70A 393702D3 3C8EFA35` there, the singl
 `0.00017453292f` (pi/180 scaled by 0.01) and `0.017453292f` (pi/180). With extern symbols the candidate scored
 CURRENT 320; with the literals the function is `CURRENT (0)`.
 
-The generated `game_13D350.o` has 0x10 bytes of `.rodata`: the 0xC-byte payload and 4 zero alignment bytes, with no
-data relocations; no other member of the unit emits rodata. `config/game/us-rodata.ld` maps it as an INFO section at
-`0x800A2F24` with a 0x10 extent assertion and a 0xC payload; `config/data/us.json` records the owner. The preceding
-words through `0x800A2F23` belong to other pools, and the alignment word `0x800A2F30` is the first entry of the jump
-table that the unmatched `func_15111AF4` reads through `jtbl_800A2F30_game`; it does not describe ROM contents and only
-the payload is compared. Matching that function would append its table to this object and requires growing this
-mapping. No reference assembly, compiler flag or verifier change is involved.
+Since `func_151108C4` is C, `game_13D350.o` carries its jump table and literals ahead of these three constants
+([record](game_13d350_jump_table.md)); `scripts/split_game_rodata.py` splits the object's `.rodata` and this pool is
+the third range, `.rodata.13d350_120`, placed at `0x800A2F24` with an exact 0xC extent assertion;
+`config/data/us.json` records the owner. The word before it, `0x800A2F20`, belongs to the still-`GLOBAL_ASM`
+`func_15110CFC`, and `0x800A2F30` is the first entry of the jump table that the unmatched `func_15111AF4` reads through
+`jtbl_800A2F30_game`. Matching `func_15110CFC` or `func_15111AF4` adds `.rodata` to this object and requires a new
+split layout. No reference assembly, compiler flag or verifier change is involved.

@@ -275,7 +275,111 @@ Game13D350Command *func_151106A8(Game13D350Command *arg0) {
     }
     return arg0;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_13D350/func_151108C4.s")
+extern u8 D_800C35E8;
+
+s32 func_151108C4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+    s32 result;
+    s32 flag;
+
+    switch (D_800BE9F0) {
+    case 6:
+    case 59:
+        result = (s32)(arg1 * 40.0f / 1800.0f + 200.0f);
+        break;
+    case 20:
+        result = (s32)(arg1 * 22.0f / 1800.0f + 113.0f);
+        break;
+    case 12:
+        result = (s32)(arg1 * 90.0f / 1800.0f + 150.0f);
+        break;
+    case 0:
+        if (arg1 < 1600.0f && 26.0f < arg3) {
+            result = 0;
+            break;
+        }
+        result = (s32)(arg1 * 51.0f / 1800.0f + 134.0f);
+        break;
+    case 7:
+        if (arg2 < -1100.0f) {
+            result = 0x140;
+            break;
+        }
+        if (20.0f < arg3) {
+            result = 0;
+            break;
+        }
+        result = (s32)(arg1 * 54.0f / 1800.0f + 167.0f);
+        break;
+    case 65:
+        result = 0x89;
+        break;
+    case 60:
+        if (arg2 < -1650.0f || (3495.0f < arg0 && arg0 < 4578.0f && arg2 < 2960.0f)) {
+            result = 0x140;
+        } else {
+            result = 0;
+        }
+        break;
+    case 11:
+        flag = 0;
+        if (func_150A29C8(0, 0x18) == 1) {
+            if (func_150A29C8(0, 0x2E) == 0) {
+                if (0.0f < arg3) {
+                    result = 0;
+                } else {
+                    flag = 1;
+                }
+            } else {
+                result = 0;
+            }
+        } else {
+            flag = 1;
+        }
+        if (flag != 0) {
+            if (arg1 < 1218.0f) {
+                result = 0x1E;
+                break;
+            }
+            if (arg1 < 2000.0f) {
+                result = 0xA0;
+            } else {
+                s32 tailValue = 0x140; // FAKE: block-scoped local gives as1 a block boundary so the else li is hoisted above c.lt (Q1647/Q1650)
+                result = tailValue;
+            }
+        }
+        break;
+    case 19:
+        if (D_800C35EA == 1 && (D_800C35E8 == 2 || D_800C35E8 == 1)) {
+            result = 0x140;
+            break;
+        }
+        if (arg1 < 1900.0f) {
+            result = 0x10E;
+        } else {
+            result = 0x140;
+        }
+        break;
+    case 28:
+        result = (s32)(arg1 * 34.0f / 1800.0f + 130.0f);
+        break;
+    case 14:
+        result = 0xA5;
+        break;
+    case 57:
+        result = 0x54;
+        break;
+    case 45:
+        result = (s32)(arg1 * 53.0f / 1800.0f + 139.0f);
+        break;
+    case 48:
+        result = (s32)(arg1 * 53.0f / 1800.0f + 139.0f);
+        break;
+    default:
+        result = 0x140;
+        break;
+    }
+    return result;
+}
 #pragma GLOBAL_ASM("asm/nonmatchings/game_13D350/func_15110CFC.s")
 typedef struct Game13D350State {
     u8 pad0[8];
