@@ -3,6 +3,10 @@
 #define PROTO_GAME_GAME_CBDB0_H
 #include "types.h"
 struct GameCBDB0Query;
+struct T1ACBDB0Args;
+#ifndef PROTO_SKIP_func_1509E900
+s32 func_1509E900(s32, s32, struct T1ACBDB0Args *);
+#endif
 #ifndef PROTO_SKIP_func_1509ED74
 s32 func_1509ED74(s32, s32, struct GameCBDB0Query *);
 #endif

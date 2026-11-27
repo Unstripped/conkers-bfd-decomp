@@ -2,8 +2,13 @@
 #ifndef PROTO_GAME_GAME_AE1D0_H
 #define PROTO_GAME_GAME_AE1D0_H
 #include "types.h"
+struct T1CActor;
+struct T1CVec3;
 #ifndef PROTO_SKIP_func_1508108C
 s32 func_1508108C(void *);
+#endif
+#ifndef PROTO_SKIP_func_1508114C
+s32 func_1508114C(struct T1CActor *, void *, void *, struct T1CVec3 *, struct T1CVec3 *, struct T1CVec3 *, f32 *, s32 *, s32 *, s32 *, s16 *);
 #endif
 #ifndef PROTO_SKIP_func_15081574
 s32 func_15081574(s32, f32, f32, void **, s32, s32);

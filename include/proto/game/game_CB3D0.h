@@ -3,10 +3,14 @@
 #define PROTO_GAME_GAME_CB3D0_H
 #include "types.h"
 struct GameCB3D0Record;
+struct T1ACB3D0Args;
 #ifndef PROTO_SKIP_func_1509DF20
 void func_1509DF20(s32, struct GameCB3D0Record *);
 #endif
 #ifndef PROTO_SKIP_func_1509DFB4
 void func_1509DFB4(s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_1509DFC4
+s32 func_1509DFC4(s32, u32, struct T1ACB3D0Args *);
 #endif
 #endif
