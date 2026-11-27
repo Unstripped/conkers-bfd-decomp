@@ -150,9 +150,123 @@ s32 func_1508108C(void *arg0) {
     }
     return -1;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_AE1D0/func_1508114C.s")
-s32 func_15080D20(s32, void *, s32, f32, f32, s32);
+typedef struct T1CVec3 {
+    f32 x, y, z;
+} T1CVec3;
+
+typedef struct T1CActor {
+    u8 pad0[4];
+    u8 model;
+    u8 pad5[0xF];
+    f32 x, y, z;
+    u8 pad20[0x7C];
+    u32 jointMask;
+    u8 padA0[0xAC];
+    f32 radiusScale;
+    f32 heightScale;
+    u8 pad154[0x80];
+    s32 transform;
+} T1CActor;
+
+typedef struct T1CSphere {
+    u8 joint;
+    u8 priority;
+    u16 radius;
+    s16 x, y, z;
+} T1CSphere;
+
 s32 func_1508108C(void *);
+extern u8 D_8009BD32;
+s32 func_151452C4(void *, void *, T1CVec3 *, f32, T1CVec3 *, T1CVec3 *, f32 *, f32 *);
+
+s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3 *arg4,
+                  T1CVec3 *arg5, f32 *arg6, s32 *arg7, s32 *arg8, s32 *arg9, s16 *arg10) {
+    T1CSphere *sphere;
+    T1CSphere *spheres;
+    s32 count;
+    s32 i;
+    s32 bestIndex;
+    f32 dist;
+    f32 nearDist;
+    s32 bestPriority;
+    T1CVec3 center;
+    T1CVec3 bestCenter;
+    T1CVec3 hit;
+    T1CVec3 normal;
+    T1CVec3 localPos;
+    T1CVec3 bestHit;
+    T1CVec3 bestNormal;
+    s32 sel;
+    s32 type;
+    f32 radius;
+    s32 transform;
+
+    if (arg0->transform == 0) {
+        if (arg6 && arg6) {}  // FAKE: deadsweep dead read: lowers arg6 uopt priority so s5/s6 go to &hit/&normal
+        return -1;
+    }
+    sel = func_1508108C(arg0);
+    if (sel == -1) {
+        return -1;
+    }
+    type = ((u8 *)&D_8009BD32)[sel * 4];
+    spheres = (T1CSphere *)D_80086C60[type];
+    count = D_8009CBCC[type];
+    *arg6 = -1.0f;
+    center.x = arg0->x;
+    center.y = (f32)D_800D1C90[arg0->model]->height * arg0->heightScale + arg0->y;
+    center.z = arg0->z;
+    radius = (f32)D_800D1C90[arg0->model]->radius * arg0->heightScale;
+    if (func_151452C4(arg1, arg2, &center, radius, &hit, &normal, &dist, &nearDist) == 0) {
+        return 0;
+    }
+    bestPriority = -1;
+    i = 0;
+    if (count > 0) {
+        sphere = spheres;
+        do {
+            if (!((1 << sphere->joint) & arg0->jointMask)) {
+                transform = arg0->transform;
+                localPos.x = sphere->x;
+                localPos.y = sphere->y;
+                localPos.z = sphere->z;
+                func_15143134((f32 *)&localPos, (f32 *)&center, (s32)((u8 *)transform + (sphere->joint << 6)));
+                if (func_151452C4(arg1, arg2, &center, (f32)sphere->radius * arg0->radiusScale,
+                                  &hit, &normal, &dist, &nearDist) != 0
+                    && (*arg6 == -1.0f || (dist < *arg6 && sphere->priority >= bestPriority))) {
+                    *arg6 = dist;
+                    bestHit = hit;
+                    bestNormal = normal;
+                    bestCenter = center;
+                    bestIndex = i;
+                    bestPriority = sphere->priority;
+                }
+            }
+            i++;
+            sphere++;
+        } while (i != count);
+    }
+    if (*arg6 == -1.0f) {
+        return 0;
+    }
+    *arg6 = dist;
+    *arg7 = bestIndex;
+    sphere = (T1CSphere *)((u8 *)spheres + bestIndex * 10);
+    *arg9 = sphere->priority;
+    *arg8 = sphere->joint;
+    arg10[0] = sphere->x;
+    arg10[1] = sphere->y;
+    arg10[2] = sphere->z;
+    *arg3 = bestHit;
+    if (D_80086C60) {}  // FAKE: deadsweep dead read: as1 schedule/int temp ring after the copies
+    *arg4 = bestNormal;
+    if (arg5 != 0) {
+        *arg5 = bestCenter;
+    }
+    return 1;
+}
+
+s32 func_15080D20(s32, void *, s32, f32, f32, s32);
 
 s32 func_15081574(s32 arg0, f32 arg1, f32 arg2, void **arg3, s32 arg4, s32 arg5) {
     u8 *var_s0;
