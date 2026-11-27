@@ -1549,7 +1549,7 @@ def sym_addr(seg, name, rev):
     m = ADDR_NAME.fullmatch(name)
     if m:
         return int(m.group(1), 16)
-    for f in dict.fromkeys([*project.SEGMENTS[seg].symbol_files, *project.SEGMENTS["main"].symbol_files]):
+    for f in dict.fromkeys([*project.SEGMENTS[seg].symbol_files, *project.SEGMENTS["main"].symbol_files, *project.SEGMENTS["game"].symbol_files]):
         if (f, rev) not in _symtext:
             if rev:
                 text = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=ROOT, capture_output=True, text=True).stdout
