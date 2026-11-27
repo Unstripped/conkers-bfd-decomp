@@ -71,3 +71,16 @@ caller, called itself without arguments from `func_151E09DC`.
 As with `func_150ADA20` ([shared RNG prototype](../matching/rng_shared_prototype.md)),
 the caller's declaration is deliberately unprototyped, `void func_150076A0();`,
 and passes `D_800E0BE0` without a cast. The callee definition keeps `(void)`.
+
+## func_151E22BC table (continue unit 2026-11-26)
+
+`func_151E22BC` dispatches a record index 0..9 through `jtbl_800AB994_game`,
+which ends exactly where `func_151E2404`'s table starts: cases 0 -> A, 1 and 2
+-> B, 5 -> D, 7 -> C, 8 and 9 -> E, and 3, 4, 6 (plus the bound check) -> the
+join. The matched C's `switch` builds all ten entries identically (case blocks
+in source order 0, 1/2, 7, 5, 8/9). `func_151E22BC` precedes `func_151E2404`, so
+the object's `.rodata` becomes the two tables back to back: 80 bytes, 80 payload
+bytes, twenty word relocations against `.text`, no alignment bytes. The mapping
+moves to `0x800AB994` with an exact 0x50 size assertion and a 0x50 payload-size
+symbol; `config/data/us.json` records the new start. `jtbl_800AB960` and
+`jtbl_800AB978` (func_151DE8F0) still precede it as GLOBAL_ASM data.

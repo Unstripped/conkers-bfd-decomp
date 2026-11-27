@@ -443,67 +443,58 @@ extern s8 D_800AB690[];
 extern s8 *D_80082BBC;
 void func_151DD9E4();
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151E22BC CURRENT (4755) */
+#define G20A_STATE ((s8 *)D_800E0BE0)
 void func_151E22BC(void) {
     s32 index;
     u8 *record;
-    volatile s8 *state;
-    s32 value;
 
     index = D_800AB690[*(s8 *)(D_8008FDD4 + 0x42) * 10];
-    record = (u8 *)D_80082BBC + index * 10;
-    value = record[3];
-    if (value >= 5) {
+    record = (u8 *)(D_80082BBC + index * 10);
+    if (record[3] >= 5) {
         record[3] = 4;
-        value = 4;
     }
-    if (value < 0) {
+    if (record[3] < 0) {
         record[3] = 0;
     }
-    value = *(s8 *)(record + 1);
-    state = D_800E0BE0;
-    if (value <= 0) {
+    if (*(s8 *)(record + 1) <= 0) {
         record[1] = 1;
-        value = *(s8 *)(record + 1);
     }
-    state[2] = value;
-    state[0xB] = 0;
-    state[3] = *(s8 *)(record + 2);
-    state[0x10] = record[3];
-    state[0x11] = record[4];
+    G20A_STATE[2] = *(s8 *)(record + 1);
+    G20A_STATE[3] = *(s8 *)(record + 2);
+    G20A_STATE[0xB] = 0;
+    G20A_STATE[0x10] = record[3];
+    G20A_STATE[0x11] = record[4];
     switch (index) {
         case 0:
-            state[4] = record[5];
+            G20A_STATE[4] = record[5];
             break;
         case 1:
-            state[0xD] = record[5];
-            state[0xE] = record[6];
-            break;
         case 2:
-            state[0x12] = record[5];
+            G20A_STATE[0xD] = record[5];
+            G20A_STATE[0xE] = record[6];
             break;
-        case 3:
-            state[0x11] = 0;
-            state[0x12] = record[5];
-            break;
-        case 4:
-        case 5:
-        case 6:
         case 7:
+            G20A_STATE[0x12] = record[5];
+            break;
+        case 5:
+            G20A_STATE[0x11] = 0;
+            G20A_STATE[0x12] = record[5];
+            break;
         case 8:
         case 9:
-            state[7] = record[5];
-            state[0x11] = 1;
-            state[3] = 2;
-            state[0x13] = record[6];
+            G20A_STATE[7] = record[5];
+            G20A_STATE[0x13] = record[6];
+            G20A_STATE[0x11] = 1;
+            G20A_STATE[3] = 2;
+            break;
+        default: // FAKE: empty default block lowers the state-address web priority below record (record v0, state v1)
             break;
     }
-    state[0x16] = record[8];
-    state[6] = record[9];
+    G20A_STATE[0x16] = record[8];
+    G20A_STATE[6] = record[9];
     func_151DD9E4();
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151E22BC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_20BDA0/func_151E22BC.s")
+#undef G20A_STATE
 extern volatile s8 D_800E0BE0[];
 extern u8 *D_8008FDD4;
 extern s8 D_800AB690[];
