@@ -8,25 +8,25 @@ struct GameCoreNode;
 s32 func_1502FE10(s32, void *, void *, void **, void *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1502FFD8
-s32 func_1502FFD8(u8 *, u8 *);
+s32 func_1502FFD8(struct GameCoreNode *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15030158
-void func_15030158(u8 *, s32);
+void func_15030158(struct GameCoreNode *, s32);
 #endif
 #ifndef PROTO_SKIP_func_150302F0
 void func_150302F0(void *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15030310
-s32 func_15030310(void *, s32, s32);
+s32 func_15030310(struct127 *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150303E4
-s32 func_150303E4(void *);
+s32 func_150303E4(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15030AF4
-struct GameCoreNode *func_15030AF4(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, u16 *, s32, s32, s32);
+struct GameCoreNode *func_15030AF4(struct127 *, s32, s32, s32, s32, s32, s32, s32, s32, u16 *, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15030D54
-void func_15030D54(void *, f32, f32, f32, f32, f32, f32);
+void func_15030D54(struct GameCoreNode *, f32, f32, f32, f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15030E08
 s32 func_15030E08(s32, s32, s32);
@@ -41,72 +41,78 @@ s32 func_15031070(void *, void *, s32 *, s32 *);
 s32 func_150311C4(struct Game5D2C0Command *, u8 *, u8 *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1503192C
-void func_1503192C(void *, s32, s32, s32);
+void func_1503192C(struct127 *, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1503195C
-void *func_1503195C(void *, s32, s32);
+struct GameCoreNode *func_1503195C(struct127 *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150319CC
-void *func_150319CC(s32, void *);
+struct GameCoreNode *func_150319CC(s32, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15031A50
-void func_15031A50(u8 *, u8 *);
+void func_15031A50(struct GameCoreNode *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15031C14
-void func_15031C14(void *);
+void func_15031C14(struct GameCoreNode *);
+#endif
+#ifndef PROTO_SKIP_func_15031E2C
+s32 func_15031E2C(struct GameCoreNode *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15031E7C
-s32 func_15031E7C(u8 *, u8 *);
+s32 func_15031E7C(struct GameCoreNode *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150331B8
-s32 func_150331B8(void *, void *);
+s32 func_150331B8(struct GameCoreNode *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1503327C
-s32 func_1503327C(void *, s32);
+s32 func_1503327C(struct GameCoreNode *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15033328
-s32 func_15033328(void *, void *);
+s32 func_15033328(struct GameCoreNode *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150333A8
-s32 func_150333A8(void *, void *);
+s32 func_150333A8(struct GameCoreNode *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15033440
-s32 func_15033440(void *, void *);
+s32 func_15033440(struct GameCoreNode *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150334B8
-s32 func_150334B8(u8 *, void *);
+s32 func_150334B8(struct GameCoreNode *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150335C8
 void *func_150335C8(void *, void *, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1503378C
-s32 func_1503378C(void *, void *);
+s32 func_1503378C(struct GameCoreNode *, struct127 *);
+#endif
+#ifndef PROTO_SKIP_func_150337E4
+s32 func_150337E4(struct GameCoreNode *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15033838
-s32 func_15033838(u8 *, u8 *);
+s32 func_15033838(struct GameCoreNode *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150339C8
-s32 func_150339C8(u8 *, void *);
+s32 func_150339C8(struct GameCoreNode *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15033AD8
-s32 func_15033AD8(void *, void *);
+s32 func_15033AD8(struct GameCoreNode *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15033E00
-s32 func_15033E00(s32, void *);
+s32 func_15033E00(s32, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15033E28
-s32 func_15033E28(void *, void **);
+s32 func_15033E28(struct127 *, void **);
 #endif
 #ifndef PROTO_SKIP_func_15033E84
-void *func_15033E84(void *);
+struct GameCoreNode *func_15033E84(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15033EC4
 void func_15033EC4(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15033F0C
-s32 func_15033F0C(s32, void *);
+s32 func_15033F0C(s32, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15033F70
-s32 func_15033F70(s32, void *);
+s32 func_15033F70(s32, struct127 *);
 #endif
 #endif
