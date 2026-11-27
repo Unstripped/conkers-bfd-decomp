@@ -46,17 +46,17 @@ typedef struct LightCallData {
 
 void *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
-s32 func_151602C0(u8 *descriptor, s32 *position, s32 lightA, s32 lightB, s32 lightC,
-                  s32 lightD, s32 lightE, s32 lightF, s32 payloadSize, s32 option, s32 extra) {
+s32 func_151602C0(u8 *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg4,
+                  s32 arg5, s32 arg6, s32 arg7, s32 payloadSize, s32 arg9, s32 arg10) {
     void *result;
     void *allocated;
 
     result = 0;
-    allocated = func_1515D5F8(position[0], position[1], position[2], lightA, lightB, lightC,
-                              lightD, (u8)lightE, (u8)lightF, 0);
+    allocated = func_1515D5F8(position[0], position[1], position[2], arg2, arg3, arg4,
+                              arg5, (u8)arg6, (u8)arg7, 0);
     if (allocated != 0) {
         result = func_1516037C((GameLightDescriptor *)descriptor, (s32)allocated,
-                               payloadSize, (u8)option, extra);
+                               payloadSize, (u8)arg9, arg10);
         if (result != 0) {
             *(u8 *)((u8 *)result + 0xE) |= 2;
         } else {
@@ -65,10 +65,10 @@ s32 func_151602C0(u8 *descriptor, s32 *position, s32 lightA, s32 lightB, s32 lig
     }
     return (s32)result;
 }
-void *func_1516037C(GameLightDescriptor *descriptor, s32 light, s32 payloadSize, u8 option, s32 extra) {
+void *func_1516037C(GameLightDescriptor *descriptor, s32 light, s32 payloadSize, u8 arg3, s32 arg4) {
     void *created;
 
-    created = func_15167A68(0x35, extra, payloadSize + 0x18, 1, option, 1);
+    created = func_15167A68(0x35, arg4, payloadSize + 0x18, 1, arg3, 1);
     if (created == 0) {
         return 0;
     }
@@ -261,7 +261,7 @@ void func_15160954(f32 *value, f32 *maxValue, f32 *speed, f32 *delay,
 typedef struct LightHeader2 { s32 unk0; s32 unk4; s32 unk8; } Header2;
 typedef struct LightHeader { s8 unk0; s8 unk1; s16 unk2; s8 unk4; u8 pad5; } Header;
 
-struct225 *func_15160A58(struct127 *owner, u8 ownerSlot, void *offset, u8 flags, s16 lifetime, s32 lightA, s32 lightB, s32 lightC, s32 lightD, s32 unusedA, s32 unusedB, s8 mode, s32 extraSize, u8 modeFlags, u8 option, s32 extra) {
+struct225 *func_15160A58(struct127 *owner, u8 arg1, void *offset, u8 flags, s16 lifetime, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 unusedA, s32 unusedB, s8 argB, s32 extraSize, u8 argD, u8 argE, s32 argF) {
     typedef struct {
         f32 unk0, unk4, unk8;
     } Vec;
@@ -293,14 +293,14 @@ struct225 *func_15160A58(struct127 *owner, u8 ownerSlot, void *offset, u8 flags,
 
     s.tmp.unk0 = owner;
     s.tmp.unk4 = owner->unique_id;
-    s.tmp.unk5 = ownerSlot;
+    s.tmp.unk5 = arg1;
     s.tmp.unk8 = *(Vec *) offset;
     s.h2.unk0 = 0;
     s.h2.unk4 = 0;
     s.h2.unk8 = 0;
-    s.tmp.unk14 = mode;
-    s.tmp.unk15 = modeFlags;
-    effect = (struct225 *)func_151602C0((u8 *)&s.h, (s32 *)&s.h2, lightA, lightB, lightC, lightD, 0xFF, 0, extraSize + sizeof(s.tmp), option, extra);
+    s.tmp.unk14 = argB;
+    s.tmp.unk15 = argD;
+    effect = (struct225 *)func_151602C0((u8 *)&s.h, (s32 *)&s.h2, arg5, arg6, arg7, arg8, 0xFF, 0, extraSize + sizeof(s.tmp), argE, argF);
     if (effect != 0) {
         func_10022EC0(&effect->unk18, &s.tmp, sizeof(s.tmp));
     }
@@ -365,10 +365,10 @@ typedef struct Light60CDCPayload {
 
 s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-s32 func_15160CDC(void *owner, u8 ownerSlot, void *vector, void *otherVector, f32 scale,
-                  u8 flags, s16 lifetime, s32 lightA, s32 lightB, s32 lightC,
-                  s32 lightD, u8 flagFirst, u8 payloadByte, u8 flagSecond, u8 option,
-                  s32 extra) {
+s32 func_15160CDC(void *owner, u8 arg1, void *vector, void *otherVector, f32 scale,
+                  u8 flags, s16 lifetime, s32 arg7, s32 arg8, s32 arg9,
+                  s32 arg10, u8 flagFirst, u8 payloadByte, u8 flagSecond, u8 arg14,
+                  s32 arg15) {
     s32 result;
     GameLightDescriptor descriptor;
     Light60CDCPayload payload;
@@ -383,7 +383,7 @@ s32 func_15160CDC(void *owner, u8 ownerSlot, void *vector, void *otherVector, f3
     descriptor.typeIndex = 0x11;
     payload.object = owner;
     payload.object_value = *(u8 *)((u8 *)owner + 0x3B);
-    payload.arg1 = ownerSlot;
+    payload.arg1 = arg1;
     payload.vector = *(LightVector3Words *)vector;
     payload.other_vector = *(LightVector3Words *)otherVector;
     payload.scale = scale;
@@ -392,8 +392,8 @@ s32 func_15160CDC(void *owner, u8 ownerSlot, void *vector, void *otherVector, f3
     position[0] = 0;
     position[1] = 0;
     position[2] = 0;
-    result = func_151602C0((u8 *)&descriptor, position, lightA, lightB, lightC,
-                           lightD, 0xFF, 0, 0x28, option, extra);
+    result = func_151602C0((u8 *)&descriptor, position, arg7, arg8, arg9,
+                           arg10, 0xFF, 0, 0x28, arg14, arg15);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 0x28);
     }
@@ -414,7 +414,7 @@ s32 func_15161238(LightEntry *entry, LightEntry *other) {
     return 1;
 }
 
-void *func_1516127C(s32 light, u8 option, s32 extra) {
+void *func_1516127C(s32 light, u8 arg1, s32 arg2) {
     void *result;
     GameLightDescriptor descriptor;
     f32 values[4];
@@ -427,13 +427,13 @@ void *func_1516127C(s32 light, u8 option, s32 extra) {
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = 5;
     values[3] = D_800A6ADC;
-    result = func_1516037C(&descriptor, light, 0x10, option, extra);
+    result = func_1516037C(&descriptor, light, 0x10, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x10);
     }
     return result;
 }
-void *func_15161334(s32 light, u8 option, s32 extra) {
+void *func_15161334(s32 light, u8 arg1, s32 arg2) {
     void *result;
     GameLightDescriptor descriptor;
     f32 values[8];
@@ -450,13 +450,13 @@ void *func_15161334(s32 light, u8 option, s32 extra) {
     values[5] = 10.0f;
     values[6] = D_800A6AE0;
     values[7] = 127.0f;
-    result = func_1516037C(&descriptor, light, 0x20, option, extra);
+    result = func_1516037C(&descriptor, light, 0x20, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x20);
     }
     return result;
 }
-void *func_15161408(s32 light, u8 option, s32 extra) {
+void *func_15161408(s32 light, u8 arg1, s32 arg2) {
     void *result;
     GameLightDescriptor descriptor;
     void *target;
@@ -466,13 +466,13 @@ void *func_15161408(s32 light, u8 option, s32 extra) {
     descriptor.updateIndex = 3;
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = 8;
-    result = func_1516037C(&descriptor, light, 4, option, extra);
+    result = func_1516037C(&descriptor, light, 4, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &target, 4);
     }
     return result;
 }
-void *func_15161494(s32 light, u8 option, s32 extra) {
+void *func_15161494(s32 light, u8 arg1, s32 arg2) {
     void *result;
     GameLightDescriptor descriptor;
     f32 values[4];
@@ -485,13 +485,13 @@ void *func_15161494(s32 light, u8 option, s32 extra) {
     values[1] = 100.0f;
     values[2] = 0.0f;
     values[3] = D_800A6AE4;
-    result = func_1516037C(&descriptor, light, 0x10, option, extra);
+    result = func_1516037C(&descriptor, light, 0x10, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x10);
     }
     return result;
 }
-void *func_15161540(s32 light, u8 option, s32 extra) {
+void *func_15161540(s32 light, u8 arg1, s32 arg2) {
     void *result;
     GameLightDescriptor descriptor;
     f32 values[4];
@@ -504,7 +504,7 @@ void *func_15161540(s32 light, u8 option, s32 extra) {
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = 5;
     values[3] = D_800A6AEC;
-    result = func_1516037C(&descriptor, light, 0x10, option, extra);
+    result = func_1516037C(&descriptor, light, 0x10, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x10);
     }
@@ -512,8 +512,8 @@ void *func_15161540(s32 light, u8 option, s32 extra) {
 }
 extern f32 D_800A66C0[];
 
-void *func_151615F8(s32 light, u8 selector, u8 colorIndex, u8 typeIndex, u8 option,
-                    s32 extra) {
+void *func_151615F8(s32 light, u8 arg1, u8 arg2, u8 typeIndex, u8 arg4,
+                    s32 arg5) {
     void *result;
     GameLightDescriptor descriptor;
     struct {
@@ -527,16 +527,16 @@ void *func_151615F8(s32 light, u8 selector, u8 colorIndex, u8 typeIndex, u8 opti
     } payload;
     f32 value;
 
-    if ((s32)colorIndex < 0) {
+    if ((s32)arg2 < 0) {
         return 0;
     }
-    if ((s32)colorIndex >= 9) {
+    if ((s32)arg2 >= 9) {
         return 0;
     }
-    value = D_800A66C0[colorIndex];
+    value = D_800A66C0[arg2];
     payload.field10 = 0;
     descriptor.flags = 0;
-    payload.selector = selector;
+    payload.selector = arg1;
     descriptor.updateIndex = 4;
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = typeIndex;
@@ -544,18 +544,18 @@ void *func_151615F8(s32 light, u8 selector, u8 colorIndex, u8 typeIndex, u8 opti
     payload.value2 = 0.0f;
     payload.value3 = 0.0f;
     payload.value0 = value;
-    result = func_1516037C(&descriptor, light, 0x14, option, extra);
+    result = func_1516037C(&descriptor, light, 0x14, arg4, arg5);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 0x14);
     }
     return result;
 }
 
-void func_151616D0(u8 value, u8 target, s32 extra) {
+void func_151616D0(u8 value, u8 target, s32 arg2) {
     LightCallData data;
 
     data.value = value;
-    data.arg2 = extra;
+    data.arg2 = arg2;
     func_1516944C(0x35, (s8 *)&data, target);
 }
 
@@ -605,19 +605,19 @@ typedef struct GameLightSoundIds {
 
 extern GameLightSoundIds D_800A66E4;
 
-void func_151618BC(u16 soundParamA, s16 soundParamB, u8 soundParamC, s32 soundParamD,
-                   void *position, s16 rangeA, s16 rangeB) {
+void func_151618BC(u16 arg0, s16 arg1, u8 arg2, s32 arg3,
+                   void *position, s16 arg5, s16 arg6) {
     GameLightSoundIds soundIds;
 
     soundIds = D_800A66E4;
-    func_10010F88(soundIds.values[func_150ADA20() % 10U], soundParamA, soundParamB, soundParamC,
-                   soundParamD, (s32)*(f32 *)position,
+    func_10010F88(soundIds.values[func_150ADA20() % 10U], arg0, arg1, arg2,
+                   arg3, (s32)*(f32 *)position,
                    (s32)*(f32 *)((u8 *)position + 4),
-                   (s32)*(f32 *)((u8 *)position + 8), rangeA, rangeB);
+                   (s32)*(f32 *)((u8 *)position + 8), arg5, arg6);
 }
 s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-s32 func_151619A0(s32 payloadWord, s16 lifetime, u8 option, s32 extra) {
+s32 func_151619A0(s32 payloadWord, s16 lifetime, u8 arg2, s32 arg3) {
     s32 result;
     GameLightDescriptor descriptor;
     s32 payload;
@@ -632,7 +632,7 @@ s32 func_151619A0(s32 payloadWord, s16 lifetime, u8 option, s32 extra) {
     position[1] = 0;
     position[2] = 0;
     result = func_151602C0((u8 *)&descriptor, position, 0xFF, 0xFF, 0xFF, 0xFF,
-                           0xFF, 0, 4, option, extra);
+                           0xFF, 0, 4, arg2, arg3);
     if (result != 0) {
         func_10022EC0((void *)(result + 0x18), &payload, 4);
     }
@@ -685,7 +685,7 @@ typedef struct LightEffectActor {
 s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 func_15161E24(LightEffectActor *actor, u8 payloadByte, u8 flags, s16 lifetime,
-                 s32 lightA, s32 lightB, s32 lightC, s32 lightD, s32 option, s32 extra) {
+                 s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     s32 result;
     GameLightDescriptor descriptor;
     struct {
@@ -709,8 +709,8 @@ s32 func_15161E24(LightEffectActor *actor, u8 payloadByte, u8 flags, s16 lifetim
     position[0] = (s32)actor->position[0];
     position[1] = (s32)actor->position[1];
     position[2] = (s32)actor->position[2];
-    result = func_151602C0((u8 *)&descriptor, position, lightA, lightB, lightC, lightD,
-                          0xFF, 0, 8, (u8)option, extra);
+    result = func_151602C0((u8 *)&descriptor, position, arg4, arg5, arg6, arg7,
+                          0xFF, 0, 8, (u8)arg8, arg9);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 8);
     }
@@ -755,7 +755,7 @@ void func_15161F4C(void *effect, void *message, u8 event) {
 
 extern f32 D_800A6AF0;
 
-void *func_15162034(s32 light, u8 option, s32 extra) {
+void *func_15162034(s32 light, u8 arg1, s32 arg2) {
     void *result;
     GameLightDescriptor descriptor;
     f32 values[8];
@@ -772,7 +772,7 @@ void *func_15162034(s32 light, u8 option, s32 extra) {
     values[5] = 10.0f;
     values[6] = D_800A6AF0;
     values[7] = 127.0f;
-    result = func_1516037C(&descriptor, light, 0x20, option, extra);
+    result = func_1516037C(&descriptor, light, 0x20, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x20);
     }
@@ -819,25 +819,25 @@ extern s32 D_800A670C[];
 extern s32 D_800A6730[];
 extern f32 D_800A6754[];
 
-void *func_151623F4(s32 light, u8 variant, u8 typeIndex, u8 flags, s8 updateIndex,
-                    s16 lifetime, u8 option, s32 extra) {
+void *func_151623F4(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s8 updateIndex,
+                    s16 lifetime, u8 arg6, s32 arg7) {
     typedef struct { s32 x; s32 y; s32 z; } Triple;
     struct { Triple first; Triple second; f32 zero; f32 scale; } values;
     GameLightDescriptor descriptor;
     void *result;
 
-    if (variant >= 3) {
+    if (tableIndex >= 3) {
         return 0;
     }
-    values.first = ((Triple *)D_800A670C)[variant];
-    values.second = ((Triple *)D_800A6730)[variant];
+    values.first = ((Triple *)D_800A670C)[tableIndex];
+    values.second = ((Triple *)D_800A6730)[tableIndex];
     values.zero = 0.0f;
-    values.scale = D_800A6754[variant];
+    values.scale = D_800A6754[tableIndex];
     descriptor.flags = flags;
     descriptor.updateIndex = updateIndex;
     descriptor.lifetime = lifetime;
     descriptor.typeIndex = typeIndex;
-    result = func_1516037C(&descriptor, light, 0x20, option, extra);
+    result = func_1516037C(&descriptor, light, 0x20, arg6, arg7);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &values, 0x20);
     }
@@ -865,18 +865,18 @@ extern f32 D_800A67C0[];
 extern f32 D_800A6820[];
 extern f32 D_800A6AF8;
 
-void *func_15162740(s32 light, u8 variant, u8 typeIndex, u8 flags, s16 lifetime,
-                    s8 updateIndex, u8 option, s32 extra) {
+void *func_15162740(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s16 lifetime,
+                    s8 updateIndex, u8 arg6, s32 arg7) {
     void *result;
     GameLightDescriptor descriptor;
     f32 values[8];
 
-    if (variant >= 0x18) {
+    if (tableIndex >= 0x18) {
         return 0;
     }
-    values[0] = D_800A67C0[variant];
-    values[1] = D_800A6760[variant];
-    values[2] = D_800A6820[variant];
+    values[0] = D_800A67C0[tableIndex];
+    values[1] = D_800A6760[tableIndex];
+    values[2] = D_800A6820[tableIndex];
     values[3] = 1.0f;
     values[4] = 0.0f;
     values[5] = 10.0f;
@@ -886,8 +886,8 @@ void *func_15162740(s32 light, u8 variant, u8 typeIndex, u8 flags, s16 lifetime,
     descriptor.updateIndex = updateIndex;
     descriptor.lifetime = lifetime;
     descriptor.typeIndex = typeIndex;
-    result = func_1516037C(&descriptor, light, 0x20, option,
-                           extra);
+    result = func_1516037C(&descriptor, light, 0x20, arg6,
+                           arg7);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x20);
     }
@@ -896,26 +896,26 @@ void *func_15162740(s32 light, u8 variant, u8 typeIndex, u8 flags, s16 lifetime,
 s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_800A6AFC;
 
-s32 func_1516284C(u8 *descriptor, s32 *position, s32 lightB, s32 lightC, s32 lightD,
-                   u8 lightE, u8 lightF, s32 extraSize, u8 variant, u8 option,
-                   s32 extra) {
+s32 func_1516284C(u8 *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg4,
+                   u8 arg5, u8 arg6, s32 extraSize, u8 tableIndex, u8 arg9,
+                   s32 arg10) {
     s32 result;
     f32 values[8];
 
-    if ((s32)variant >= 0x18) {
+    if ((s32)tableIndex >= 0x18) {
         return 0;
     }
-    values[0] = D_800A67C0[variant];
-    values[1] = D_800A6760[variant];
-    values[2] = D_800A6820[variant];
+    values[0] = D_800A67C0[tableIndex];
+    values[1] = D_800A6760[tableIndex];
+    values[2] = D_800A6820[tableIndex];
     values[3] = 1.0f;
     values[4] = 0.0f;
     values[5] = 10.0f;
     values[6] = D_800A6AFC;
     values[7] = 127.0f;
-    result = func_151602C0(descriptor, position, 0, lightB, lightC, lightD,
-                            (s32)lightE, (s32)lightF, extraSize + 0x20,
-                            (s32)option, extra);
+    result = func_151602C0(descriptor, position, 0, arg2, arg3, arg4,
+                            (s32)arg5, (s32)arg6, extraSize + 0x20,
+                            (s32)arg9, arg10);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x20);
     }
@@ -1033,34 +1033,34 @@ typedef struct Light62FACPayload {
     f32 field_30;
 } Light62FACPayload;
 
-void *func_15162FAC(s32 light, u8 variant, u8 typeIndex, u8 flags,
-                    s16 lifetime, s8 updateIndex, u8 option, s32 extra) {
+void *func_15162FAC(s32 light, u8 tableIndex, u8 typeIndex, u8 flags,
+                    s16 lifetime, s8 updateIndex, u8 arg6, s32 arg7) {
     void *result;
     GameLightDescriptor descriptor;
     Light62FACPayload payload;
 
-    if (variant >= 3) {
+    if (tableIndex >= 3) {
         return 0;
     }
     payload.field_0 = 0.0f;
-    payload.field_4 = D_800A68F8[variant];
+    payload.field_4 = D_800A68F8[tableIndex];
     payload.field_8 = 0.0f;
-    payload.field_C = D_800A6904[variant];
-    payload.field_10 = D_800A6910[variant];
+    payload.field_C = D_800A6904[tableIndex];
+    payload.field_10 = D_800A6910[tableIndex];
     payload.field_14 = 0;
-    payload.field_18 = D_800A691C[variant];
-    payload.field_1C = D_800A6928[variant];
+    payload.field_18 = D_800A691C[tableIndex];
+    payload.field_1C = D_800A6928[tableIndex];
     payload.field_20 = 0.0f;
-    payload.field_24 = D_800A6934[variant];
-    payload.field_28 = D_800A6940[variant];
-    payload.field_2C = D_800A694C[variant];
-    payload.field_30 = D_800A6958[variant];
+    payload.field_24 = D_800A6934[tableIndex];
+    payload.field_28 = D_800A6940[tableIndex];
+    payload.field_2C = D_800A694C[tableIndex];
+    payload.field_30 = D_800A6958[tableIndex];
     descriptor.flags = flags;
     descriptor.updateIndex = updateIndex;
     descriptor.lifetime = lifetime;
     descriptor.typeIndex = typeIndex;
     result = func_1516037C(&descriptor, light, 0x34,
-                           option, extra);
+                           arg6, arg7);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 0x34);
     }
@@ -1115,8 +1115,8 @@ s32 func_151630F4(void *effect) {
     return 1;
 }
 s32 func_15163414(u8 *descriptor, f32 *sourceX, f32 *sourceY, f32 *sourceZ, s8 payloadByteA,
-                  u8 payloadByteB, u8 lightA, u8 lightB, u8 lightC, u8 lightD, u8 lightE,
-                  u8 lightF, s32 extraSize, u8 option, s32 extra) {
+                  u8 payloadByteB, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
+                  u8 arg11, s32 extraSize, u8 arg13, s32 arg14) {
     s32 result;
     struct {
         f32 *field_0;
@@ -1135,9 +1135,9 @@ s32 func_15163414(u8 *descriptor, f32 *sourceX, f32 *sourceY, f32 *sourceZ, s8 p
     position[0] = (s32)*sourceX;
     position[1] = (s32)*sourceY;
     position[2] = (s32)*sourceZ;
-    result = func_151602C0(descriptor, position, (s32)lightA, (s32)lightB,
-                            (s32)lightC, (s32)lightD, (s32)lightE, (s32)lightF,
-                            extraSize + 0x10, (s32)option, extra);
+    result = func_151602C0(descriptor, position, (s32)arg6, (s32)arg7,
+                            (s32)arg8, (s32)arg9, (s32)arg10, (s32)arg11,
+                            extraSize + 0x10, (s32)arg13, arg14);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 0x10);
     }
@@ -1176,27 +1176,27 @@ extern f32 D_800A699C[];
 extern f32 D_800A69D4[];
 extern f32 D_800A6B00;
 
-void *func_15163604(s32 light, u8 variant, u8 typeIndex, s16 lifetime, u8 flags,
-                    s32 unused, u8 option, s32 extra) {
+void *func_15163604(s32 light, u8 tableIndex, u8 typeIndex, s16 lifetime, u8 flags,
+                    s32 unused, u8 arg6, s32 arg7) {
     void *result;
     GameLightDescriptor descriptor;
     f32 values[4];
 
-    if (variant < 0) {
+    if (tableIndex < 0) {
         return 0;
     }
-    if (variant >= 0xE) {
+    if (tableIndex >= 0xE) {
         return 0;
     }
-    values[0] = D_800A6964[variant];
-    values[1] = D_800A699C[variant];
+    values[0] = D_800A6964[tableIndex];
+    values[1] = D_800A699C[tableIndex];
     values[2] = func_150ADA68() * D_800A6B00;
-    values[3] = D_800A69D4[variant];
+    values[3] = D_800A69D4[tableIndex];
     descriptor.flags = flags;
     descriptor.updateIndex = 1;
     descriptor.lifetime = lifetime;
     descriptor.typeIndex = typeIndex;
-    result = func_1516037C(&descriptor, light, 0x10, option, extra);
+    result = func_1516037C(&descriptor, light, 0x10, arg6, arg7);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x10);
     }
@@ -1221,24 +1221,24 @@ s32 func_15163704(void *effect) {
     }
     return 1;
 }
-void func_1516381C(s32 light, u8 typeIndex, u8 option, s32 extra) {
+void func_1516381C(s32 light, u8 typeIndex, u8 arg2, s32 arg3) {
     GameLightDescriptor descriptor;
 
     descriptor.flags = 0;
     descriptor.updateIndex = -1;
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = typeIndex;
-    func_1516037C(&descriptor, light, 0, option, extra);
+    func_1516037C(&descriptor, light, 0, arg2, arg3);
 }
 void *func_1516387C(s32 light, u8 flags, s8 updateIndex, s16 lifetime, u8 typeIndex,
-                    s32 payloadSize, u8 option, s32 extra) {
+                    s32 payloadSize, u8 arg6, s32 arg7) {
     GameLightDescriptor descriptor;
 
     descriptor.flags = flags;
     descriptor.updateIndex = updateIndex;
     descriptor.lifetime = lifetime;
     descriptor.typeIndex = typeIndex;
-    return func_1516037C(&descriptor, light, payloadSize, option, extra);
+    return func_1516037C(&descriptor, light, payloadSize, arg6, arg7);
 }
 void func_15187FC0(s32, void *);
 void func_15188010(s32, f32 *);
@@ -1274,7 +1274,7 @@ void func_15163A18(void *effect, s32 unused, u8 event) {
 }
 extern f32 D_800A697C, D_800A69B4, D_800A69EC, D_800A6B08;
 
-s32 func_15163A60(u8 actorId, u8 option, s32 extra) {
+s32 func_15163A60(u8 actorId, u8 arg1, s32 arg2) {
     s32 effect;
     struct { u8 kind; s8 flags; s16 time; s8 mode; } descriptor;
     f32 values[4];
@@ -1296,7 +1296,7 @@ s32 func_15163A60(u8 actorId, u8 option, s32 extra) {
     descriptor.flags = 0x11;
     descriptor.time = 0x12C;
     descriptor.mode = 5;
-    effect = func_151602C0((u8 *)&descriptor, position, (s32)D_800A697C, 0, 0xFF, 0, 0xFF, 0, 0x14, option, extra);
+    effect = func_151602C0((u8 *)&descriptor, position, (s32)D_800A697C, 0, 0xFF, 0, 0xFF, 0, 0x14, arg1, arg2);
     if (effect != 0) {
         func_10022EC0((void *)(effect + 0x18), values, 0x10);
         func_10022EC0((void *)(effect + 0x28), &target, 4);
@@ -1330,7 +1330,7 @@ s32 func_15163B98(s32 effect) {
 extern u8 D_800A6A0C;
 extern f32 D_800A6B0C;
 
-s32 func_15163BE8(void *owner, u8 option, s32 extra) {
+s32 func_15163BE8(void *owner, u8 arg1, s32 arg2) {
     s32 effect;
     f32 values[4];
 
@@ -1338,7 +1338,7 @@ s32 func_15163BE8(void *owner, u8 option, s32 extra) {
     values[1] = D_800A69B4;
     values[2] = func_150ADA68() * D_800A6B0C;
     values[3] = D_800A69EC;
-    effect = (s32)func_15160A58(owner, 1, &D_800A6A0C, 2, 0x12C, 0x64, 0, 0xFF, 0, 0xFF, 0, 0, 0x10, 1, option, extra);
+    effect = (s32)func_15160A58(owner, 1, &D_800A6A0C, 2, 0x12C, 0x64, 0, 0xFF, 0, 0xFF, 0, 0, 0x10, 1, arg1, arg2);
     if (effect != 0) {
         func_10022EC0((void *)(effect + 0x30), values, 0x10);
     }
@@ -1554,7 +1554,7 @@ void func_15164134(void *effect, void *message, u8 event) {
         }
     }
 }
-void *func_15164208(s32 light, u8 selector, u8 option, s32 extra) {
+void *func_15164208(s32 light, u8 arg1, u8 arg2, s32 arg3) {
     void *result;
     GameLightDescriptor descriptor;
     struct {
@@ -1564,12 +1564,12 @@ void *func_15164208(s32 light, u8 selector, u8 option, s32 extra) {
     } payload;
 
     payload.value = 0.0f;
-    payload.selector = selector;
+    payload.selector = arg1;
     descriptor.flags = 0;
     descriptor.updateIndex = 0x14;
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = 0x27;
-    result = func_1516037C(&descriptor, light, 8, option, extra);
+    result = func_1516037C(&descriptor, light, 8, arg2, arg3);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 8);
     }
