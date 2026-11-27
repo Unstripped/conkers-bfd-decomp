@@ -22,6 +22,9 @@ struct Game215960Command *func_151EADFC(struct Game215960Command *, s32, s32, s3
 #ifndef PROTO_SKIP_func_151EB930
 s32 func_151EB930(s32);
 #endif
+#ifndef PROTO_SKIP_func_151EB96C
+s32 func_151EB96C(s32);
+#endif
 #ifndef PROTO_SKIP_func_151EBB50
 struct Game215960Command *func_151EBB50(struct Game215960Command *);
 #endif
@@ -45,6 +48,9 @@ struct Game215960Command *func_151ED430(struct Game215960Command *, void *, s32,
 #endif
 #ifndef PROTO_SKIP_func_151EDB58
 void func_151EDB58(void *);
+#endif
+#ifndef PROTO_SKIP_func_151EDF4C
+void func_151EDF4C(void);
 #endif
 #ifndef PROTO_SKIP_func_151EEBE8
 struct Game215960Command *func_151EEBE8(struct Game215960Command *, s32);

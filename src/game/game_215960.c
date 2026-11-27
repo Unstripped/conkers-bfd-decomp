@@ -410,8 +410,9 @@ s32 func_151EB930(s32 arg0) {
 extern s16 D_800E0A80;
 extern s32 D_800E0A90;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151EB96C CURRENT (1254) */
 s32 func_151EB96C(s32 arg0) {
+    s32 pad1; // FAKE: frame
+    s32 pad2; // FAKE: frame
     s32 count;
     s16 index;
     s16 alpha;
@@ -430,7 +431,8 @@ s32 func_151EB96C(s32 arg0) {
             alpha = 0xFF;
         }
     } else {
-        alpha = (0x1A9 - D_800E0A90) * 4;
+        alpha = 0x1A9 - D_800E0A90;
+        alpha *= 4;
         if (alpha < 0) {
             alpha = 0;
         }
@@ -440,7 +442,7 @@ s32 func_151EB96C(s32 arg0) {
     }
     index = D_800E0A80;
     count = 0;
-    opacity = alpha & 0xFF;
+    opacity = alpha;
     while (((u8 **)D_800E0BD8)[index][0] != 0x2A) {
         index++;
         count++;
@@ -450,14 +452,14 @@ s32 func_151EB96C(s32 arg0) {
     } else {
         spacing = 0x11;
     }
-    func_1504332C(0xFF, 0, 0, opacity & 0xFF);
-    index = D_800E0A80;
-    text = ((u8 **)D_800E0BD8)[index];
+    func_1504332C(0xFF, 0, 0, opacity);
     x = (0xD0 - count * spacing) >> 1;
     firstX = x;
+    index = D_800E0A80;
+    text = ((u8 **)D_800E0BD8)[index];
     while (text[0] != 0x2A) {
         func_15042D94(0x94, x, 1, (s32)text);
-        func_1504332C(0xFF, 0xFF, 0xFF, opacity & 0xFF);
+        func_1504332C(0xFF, 0xFF, 0xFF, opacity);
         if (x == firstX) {
             x += 0xC;
         }
@@ -467,8 +469,6 @@ s32 func_151EB96C(s32 arg0) {
     }
     return arg0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151EB96C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151EB96C.s")
 void *func_1501A6CC(void *, s32, s32, s32, s32);
 void func_150432BC(f32);
 Game215960Command *func_151ED430(Game215960Command *, void *, s32, s32, s32, s32, f32, s32);
@@ -1067,7 +1067,7 @@ typedef struct {
 
 s32 func_10003C40(s32, s32, s32, s32);
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, ...);
-s32 func_1510CE60(s32, s32, s32, s32, void *);
+s32 func_1510CE60(s32, s32, u32, s32, void *); // ORIG: u32 param 3: the target loads li a2,1 at 0x151EE034 instead of sharing the s32 compare's 1
 extern Game215960Resource *D_80090138;
 extern Game215960ResourceState *D_800E0C7C;
 extern s8 D_800E0C80;
@@ -1082,22 +1082,20 @@ extern s8 D_800E0C84;
  * are dereferenced without a local failure check.
  * Evidence: docs/evidence/assets/naming/text_entry_model_role_names.md.
  */
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151EDF4C CURRENT (611) */
 void func_151EDF4C(void) {
     s32 resourceId;
     s32 index;
     Game215960ResourceHeader *resource;
     Game215960Command *command;
-    Game215960Vertex *vertex;
-    u32 opcode;
+    s32 opcode;
+    s32 pad1; // FAKE: frame
+    s32 pad2; // FAKE: frame
 
     D_80090138 = 0;
     D_800E0C7C = (Game215960ResourceState *)func_10003C40(0x1A8, 1, 0, 0);
     if (D_800E0C7C != 0) {
         D_80090138 = D_800E0C7C->resources;
-        resourceId = 0x1C5;
-        index = 0;
-        do {
+        for (resourceId = 0x1C5, index = 0; resourceId != 0x1E3; resourceId++, index++) {
             resource = (Game215960ResourceHeader *)func_1502B6BC(0, 1, 0, 2, 9, resourceId);
             D_80090138[index].allocation = resource;
             D_80090138[index].commands = resource->commands;
@@ -1108,16 +1106,19 @@ void func_151EDF4C(void) {
                 opcode = (command->w0 >> 24) & 0xFF;
                 if (opcode == 1) {
                     command->w1 += (u32)resource;
-                    vertex = (Game215960Vertex *)(command->w1 | 0x80000000U);
-                    vertex->color[0] = 0;
-                    vertex->color[1] = 0;
-                    vertex->color[2] = 0;
-                    vertex->color[3] = 0xFF;
-                    vertex++;
-                    vertex->color[0] = 0;
-                    vertex->color[1] = 0;
-                    vertex->color[2] = 0;
-                    vertex->color[3] = 0xFF;
+                    {
+                        Game215960Vertex *vertex = (Game215960Vertex *)(command->w1 | 0x80000000U);
+
+                        vertex->color[0] = 0;
+                        vertex->color[1] = 0;
+                        vertex->color[2] = 0;
+                        vertex->color[3] = 0xFF;
+                        vertex++;
+                        vertex->color[0] = 0;
+                        vertex->color[1] = 0;
+                        vertex->color[2] = 0;
+                        vertex->color[3] = 0xFF;
+                    }
                 }
                 if (opcode == 0xFC) {
                     command->w0 = 0xFC127E05;
@@ -1129,9 +1130,7 @@ void func_151EDF4C(void) {
                 }
                 command++;
             } while (opcode != 0xDF);
-            resourceId++;
-            index++;
-        } while (resourceId != 0x1E3);
+        }
         D_800E0C80 = 0;
         D_800E0C81 = 0;
         D_800E0C82 = 0;
@@ -1141,8 +1140,6 @@ void func_151EDF4C(void) {
         D_800E0C84 = 0;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151EDF4C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151EDF4C.s")
 /* Descriptive role: ui_text_entry_update_and_draw.
  * Updates selection/text, evaluates submitted text against loaded tables,
  * and submits all thirty key display lists with selected-key state.
