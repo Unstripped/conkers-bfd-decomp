@@ -1511,47 +1511,47 @@ void func_1506EFB4(void) {
 }
 s32 func_150BB760(u8 *);
 
-void func_1506EFC8(s32 arg0) {
+void func_1506EFC8(s32 unused) {
     if (currentActor[4] != 0x8C) {
         func_150BB760(currentActor);
     }
 }
 s32 func_150BCBBC(u8 *arg0);
 
-void func_1506F004(s32 arg0) {
+void func_1506F004(s32 unused) {
     func_150BCBBC(currentActor);
 }
 
-void func_1506F02C(s32 arg0) {
+void func_1506F02C(s32 unused) {
     func_150BA4C0(currentActor, 0xFF, 0);
 }
 s32 func_151925C4(u8 *, s16, u8, s32);
 
-void func_1506F05C(s32 arg0) {
+void func_1506F05C(s32 unused) {
     func_151925C4(currentActor, 0x32, 0xFF, 1);
 }
-void func_1506F090(s32 arg0) {
+void func_1506F090(s32 unused) {
     func_151925C4(currentActor, -1, 0xFF, 1);
 }
 void func_150C1260(u8 *arg0, s32 arg1);
 
-void func_1506F0C4(s32 arg0) {
+void func_1506F0C4(s32 unused) {
     func_150C1260(currentActor, 0);
 }
-void func_1506F0F0(s32 arg0) {
+void func_1506F0F0(s32 unused) {
     func_150C1260(currentActor, 1);
 }
 void func_150BABE0(u8 *arg0, u8 arg1, u8 arg2);
 
-void func_1506F11C(s32 arg0) {
+void func_1506F11C(s32 unused) {
     func_150BABE0(currentActor, 0, 0xFF);
 }
-void func_1506F14C(s32 arg0) {
+void func_1506F14C(s32 unused) {
     func_150BABE0(currentActor, 1, 0xFF);
 }
 void func_150AEEB0(u8 *arg0, u8 arg1);
 
-void func_1506F17C(s32 arg0) {
+void func_1506F17C(s32 unused) {
     func_150AEEB0(currentActor, 0xFF);
 }
 /* The provider copies descriptor ranges [0x04,0x50), [0x58,0x9C),
@@ -1656,7 +1656,7 @@ typedef struct Game981E0FlameDescriptor {
 
 void *func_151994B8(s32, Game981E0FlameDescriptor *, u8, s32);
 
-void func_1506F1A8(s32 arg0) {
+void func_1506F1A8(s32 unused) {
     Game981E0FlameDescriptor descriptor;
 
     descriptor.field_004 = currentActor;
@@ -1752,10 +1752,10 @@ void func_1506F1A8(s32 arg0) {
 }
 void func_15197A7C();
 
-void func_1506F524(s32 arg0) {
+void func_1506F524(s32 unused) {
     func_15197A7C(currentActor);
 }
-void func_1506F54C(s32 arg0) {
+void func_1506F54C(s32 unused) {
     Game981E0FlameDescriptor descriptor;
 
     descriptor.field_004 = currentActor;
@@ -1852,40 +1852,40 @@ void func_1506F54C(s32 arg0) {
 /* Call context: func_1519EF70: unique active project prototype */
 void func_1519EF70(s32, s32, s32);
 
-void func_1506F8C0(s32 arg0) {
+void func_1506F8C0(s32 unused) {
     func_1519EF70((s32) currentActor, 0, 0);
 }
 f32 func_150ADA68(void);
 extern f32 D_80099E98;
 
-void func_1506F8F0(s32 arg0) {
+void func_1506F8F0(s32 actorAddr) {
     register f32 random;
 
     random = func_150ADA68();
-    arg0 = (s32)currentActor;
-    func_150E2EA4(arg0, *(u8 *)(arg0 + 0x3B), 0x14, -1, 482.0f,
+    actorAddr = (s32)currentActor;
+    func_150E2EA4(actorAddr, *(u8 *)(actorAddr + 0x3B), 0x14, -1, 482.0f,
                   -127.0f, -45.0f, D_80099E98, -211.0f, -114.0f,
                   3, 3, 5, 20.0f, (random * 10.0f) + 40.0f,
                   0, 0.0f);
 }
-void func_1506F9C0(s32 arg0) {
+void func_1506F9C0(s32 actorAddr) {
     register f32 random;
 
     random = func_150ADA68();
-    arg0 = (s32)currentActor;
-    func_150E2EA4(arg0, *(u8 *)(arg0 + 0x3B), 0x14, -1, 241.0f,
+    actorAddr = (s32)currentActor;
+    func_150E2EA4(actorAddr, *(u8 *)(actorAddr + 0x3B), 0x14, -1, 241.0f,
                   -127.0f, -45.0f, 418.0f, -211.0f, -114.0f,
                   3, 3, 5, 20.0f, (random * 10.0f) + 40.0f,
                   0, 0.0f);
 }
 extern f32 D_80099E9C;
 
-void func_1506FA90(s32 arg0) {
+void func_1506FA90(s32 actorAddr) {
     register f32 random;
 
     random = func_150ADA68();
-    arg0 = (s32)currentActor;
-    func_150E2EA4(arg0, *(u8 *)(arg0 + 0x3B), 0x1A, -1, -181.0f,
+    actorAddr = (s32)currentActor;
+    func_150E2EA4(actorAddr, *(u8 *)(actorAddr + 0x3B), 0x1A, -1, -181.0f,
                   -218.0f, -1.0f, D_80099E9C, -584.0f, -2.0f,
                   3, 3, 5, 20.0f, (random * 10.0f) + 40.0f,
                   0, 0.0f);
@@ -1903,37 +1903,37 @@ void func_1506FB60(s32 arg0) {
 }
 void func_151A0A10(u8 *, s16, u8, s32);
 
-void func_1506FBE8(s32 arg0) {
+void func_1506FBE8(s32 unused) {
     func_151A0A10(currentActor, 0x46, 0xFF, 0);
 }
-void func_1506FC1C(s32 arg0) {
+void func_1506FC1C(s32 unused) {
     func_151A0A10(currentActor, 0x28, 0xFF, 0);
 }
-void func_1506FC50(s32 arg0) {
+void func_1506FC50(s32 unused) {
     func_1519E688();
 }
 void func_1519E6BC(u8 *arg0);
 
-void func_1506FC74(s32 arg0) {
+void func_1506FC74(s32 unused) {
     func_1519E6BC(currentActor);
 }
 void func_150B3AB0();
 
-void func_1506FC9C(s32 arg0) {
+void func_1506FC9C(s32 unused) {
     func_150B3AB0(currentActor, 0xFF);
 }
 void *func_15196438(void *arg0, s32 arg1, u8 arg2, s32 arg3);
 
-void func_1506FCC8(s32 arg0) {
+void func_1506FCC8(s32 unused) {
     func_15196438(currentActor, 6, 0xFF, 0);
 }
-void func_1506FCFC(s32 arg0) {
+void func_1506FCFC(s32 unused) {
     func_15196438(currentActor, 5, 0xFF, 0);
 }
 f32 func_150ADA68(void);
 extern f32 D_80099EA0;
 
-void func_1506FD30(s32 arg0) {
+void func_1506FD30(s32 unused) {
     register f32 random;
 
     random = func_150ADA68();
@@ -1944,40 +1944,40 @@ void func_1506FD30(s32 arg0) {
 }
 void func_151AABC4(u8 *arg0, s32 arg1);
 
-void func_1506FDF0(s32 arg0) {
+void func_1506FDF0(s32 unused) {
     func_151AABC4(currentActor, 0);
 }
-void func_1506FE1C(s32 arg0) {
+void func_1506FE1C(s32 unused) {
     func_151AABC4(currentActor, 1);
 }
 
-void func_1506FE48(s32 arg0) {
+void func_1506FE48(s32 unused) {
     func_151AABC4(currentActor, 0);
 }
 /* Call context: func_151AABC4: unique active project prototype */
 
-void func_1506FE74(s32 arg0) {
+void func_1506FE74(s32 unused) {
     func_151AABC4(currentActor, 1);
 }
 /* Call context: func_151AABC4: unique active project prototype */
 
-void func_1506FEA0(s32 arg0) {
+void func_1506FEA0(s32 unused) {
     func_151AABC4(currentActor, 2);
 }
 /* Call context: func_151AABC4: unique active project prototype */
 
-void func_1506FECC(s32 arg0) {
+void func_1506FECC(s32 unused) {
     func_151AABC4(currentActor, 3);
 }
 /* Call context: func_151AB920: unique active project prototype */
 void func_151AB920(s32, s32);
 
-void func_1506FEF8(s32 arg0) {
+void func_1506FEF8(s32 unused) {
     func_151AB920((s32) currentActor, 0);
 }
 /* Call context: func_151AB920: unique active project prototype */
 
-void func_1506FF24(s32 arg0) {
+void func_1506FF24(s32 unused) {
     func_151AB920((s32) currentActor, 1);
 }
 
