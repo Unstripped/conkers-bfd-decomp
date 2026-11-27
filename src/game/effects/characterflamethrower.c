@@ -52,7 +52,7 @@ typedef struct CharacterFlamethrowerDispatch {
 
 typedef struct CharacterFlamethrowerIdentity {
     char pad0[0x3B];
-    u8 unk3B;
+    u8 uniqueId;
     char pad3C[0x3A];
     u16 unk76;
     char pad78[0xC];
@@ -83,7 +83,7 @@ typedef struct CharacterFlamethrowerState {
     char pad3B[0xD];
     s8 callback48;
     char pad49[0x1D];
-    u16 unk66;
+    u16 jetSound;
     char pad68[0xC8];
     u16 unk130;
     char pad132[0x12];
@@ -104,13 +104,13 @@ typedef struct CharacterFlamethrowerActor {
     char pad20[0x5];
     u8 point_capacity;
     char pad26[0x6];
-    s8 unk2C;
+    s8 point_count;
     s8 point_index;
     s8 point_end;
     char pad2F[0x1];
     s8 unk30;
     char pad31[0xA];
-    u8 unk3B;
+    u8 uniqueId;
     char pad3C[0x18];
     Vec3f last_position;
     char pad60[0x34];
@@ -125,13 +125,13 @@ typedef struct CharacterFlamethrowerContext {
 
 typedef struct CharacterFlamethrowerControl {
     char pad0[0x12];
-    char unk12;
-    char unk13;
+    char scrollSpeedX;
+    char scrollSpeedY;
 } CharacterFlamethrowerControl;
 
 typedef struct CharacterFlamethrowerLocal {
     CharacterFlamethrowerActor *actor;
-    u8 unk4;
+    u8 uniqueId;
 } CharacterFlamethrowerLocal;
 
 void func_15147D64(void *arg0, s32 arg1, CharacterFlamethrowerActor *arg2);
@@ -146,25 +146,25 @@ typedef struct CharacterFlamethrowerListNode {
 void *func_10003C40(s32, s32, s32, s32); /* extern */
 
 CharacterFlamethrowerListNode *func_151957B0(
-    s32 arg0,
-    CharacterFlamethrowerListNode **arg1,
-    CharacterFlamethrowerListNode **arg2
+    s32 size,
+    CharacterFlamethrowerListNode **tailRef,
+    CharacterFlamethrowerListNode **headRef
 ) {
     CharacterFlamethrowerListNode *node;
     CharacterFlamethrowerListNode *head;
 
-    node = func_10003C40(arg0, 1, 0, 0);
+    node = func_10003C40(size, 1, 0, 0);
     if (node != 0) {
         node->previous = 0;
-        head = *arg2;
+        head = *headRef;
         if (head != 0) {
             node->next = head;
-            (*arg2)->previous = node;
-            *arg2 = node;
+            (*headRef)->previous = node;
+            *headRef = node;
         } else {
             node->next = 0;
-            *arg2 = node;
-            *arg1 = node;
+            *headRef = node;
+            *tailRef = node;
         }
     }
     return node;
@@ -226,8 +226,8 @@ typedef struct CharacterFlamethrowerPanel {
     s16 width;
     s16 height;
     u16 position[2];
-    u8 control12;
-    u8 control13;
+    u8 scrollSpeedX;
+    u8 scrollSpeedY;
     u8 active;
     u8 pad15[3];
     struct CharacterFlamethrowerBinding *bindings;
@@ -240,9 +240,7 @@ CharacterFlamethrowerPanel *func_15195984(s32 identity, s32 dimensions, s32 posi
     CharacterFlamethrowerPanel *node;
     CharacterFlamethrowerPanel *result;
     register s32 scaled_width;
-    register s32 width;
     register s32 scaled_height;
-    register s32 height;
     s32 index;
 
     node = (CharacterFlamethrowerPanel *)func_151957B0(sizeof(CharacterFlamethrowerPanel), &D_800E08E8, &D_800E08EC);
@@ -258,11 +256,9 @@ CharacterFlamethrowerPanel *func_15195984(s32 identity, s32 dimensions, s32 posi
         node->identity = identity;
         scaled_width = ((dimensions >> 12) & 0xFFF) + 2;
         scaled_height = (dimensions & 0xFFF) + 2;
-        width = scaled_width;
-        height = scaled_height;
         if (doubled != 0) {
-            scaled_width = width * 2;
-            scaled_height = height * 2;
+            scaled_width *= 2;
+            scaled_height *= 2;
         }
         node->position[0] = (position >> 12) & 0xFFF;
         node->position[1] = position & 0xFFF;
@@ -274,8 +270,8 @@ CharacterFlamethrowerPanel *func_15195984(s32 identity, s32 dimensions, s32 posi
     }
     return result;
 }
-s16 func_15195A84(s16 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return arg0;
+s16 func_15195A84(s16 index, s32 panel, s32 dimensions, s32 doubled) {
+    return index;
 }
 s32 func_15195868(s32, s32, s32, s32 *);
 
@@ -320,7 +316,7 @@ void func_15195D00(CharacterFlamethrowerDispatch *owner, s32 identity, s32 kind,
 extern u8 D_800BEAC0;
 s32 func_15195868(s32, s32, s32, s32 *);
 
-CharacterFlamethrowerPanel *func_15195DD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+CharacterFlamethrowerPanel *func_15195DD4(s32 commands, s32 texture, s32 doubled, s32 occurrenceArg, s32 forceNew, s32 scrollSpeedX, s32 scrollSpeedY) {
     s32 dimensions;
     s32 index;
     s32 position;
@@ -329,56 +325,56 @@ CharacterFlamethrowerPanel *func_15195DD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3
     s32 key;
     CharacterFlamethrowerPanel *panel;
 
-    occurrence = arg3;
-    if (arg0 == 0) {
+    occurrence = occurrenceArg;
+    if (commands == 0) {
         return 0;
     }
     if (D_800BEAC0 != 0) {
         return 0;
     }
-    if (arg3 == -1) {
+    if (occurrenceArg == -1) {
         occurrence = 0;
     }
     do {
-        index = func_15195868(arg0, arg1, occurrence, &count);
+        index = func_15195868(commands, texture, occurrence, &count);
         if (index == -1) {
-            arg3 = 0;
+            occurrenceArg = 0;
         } else {
-            if (arg1 == 0) {
-                arg1 = D_800E08F0;
+            if (texture == 0) {
+                texture = D_800E08F0;
             }
-            if (arg4 != 0) {
+            if (forceNew != 0) {
                 key = -1;
             } else {
-                key = arg1;
+                key = texture;
             }
             panel = (CharacterFlamethrowerPanel *)D_800E08E8;
             while (panel != 0 && key != panel->identity) {
                 panel = (CharacterFlamethrowerPanel *)panel->links.previous;
             }
-            dimensions = ((Gfx *)arg0)[index].words.w1;
-            position = ((Gfx *)arg0)[index].words.w0;
+            dimensions = ((Gfx *)commands)[index].words.w1;
+            position = ((Gfx *)commands)[index].words.w0;
             if (panel == 0) {
-                panel = func_15195984(arg1, dimensions, position, arg2);
+                panel = func_15195984(texture, dimensions, position, doubled);
                 if (panel != 0) {
-                    arg4 = 0;
-                    panel->control12 = arg5;
-                    panel->control13 = arg6;
+                    forceNew = 0;
+                    panel->scrollSpeedX = scrollSpeedX;
+                    panel->scrollSpeedY = scrollSpeedY;
                 } else {
                     return 0;
                 }
             } else {
-                index = func_15195A84((s16)index, (s32)panel, dimensions, arg2);
-                arg4 = 0;
+                index = func_15195A84((s16)index, (s32)panel, dimensions, doubled);
+                forceNew = 0;
             }
             if (panel->active < count) {
                 panel->active = count;
             }
-            func_15195D00((CharacterFlamethrowerDispatch *)panel, arg0, index, count);
+            func_15195D00((CharacterFlamethrowerDispatch *)panel, commands, index, count);
             occurrence++;
         }
-    } while (arg3 == -1);
-    if (arg1 == D_800E08F0) {
+    } while (occurrenceArg == -1);
+    if (texture == D_800E08F0) {
         D_800E08F0--;
     }
     return panel;
@@ -386,20 +382,20 @@ CharacterFlamethrowerPanel *func_15195DD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3
 
 
 CharacterFlamethrowerPanel *func_15195FB0(
-    CharacterFlamethrowerDispatch *arg0,
-    s32 arg1,
-    s32 arg2,
-    s32 arg3,
-    s32 arg4,
-    s32 arg5,
-    s32 arg6
+    CharacterFlamethrowerDispatch *owner,
+    s32 texture,
+    s32 doubled,
+    s32 occurrence,
+    s32 forceNew,
+    s32 scrollSpeedX,
+    s32 scrollSpeedY
 ) {
-    return func_15195DD4(arg0->unk1C, arg1, arg2, arg3, arg4, arg5, arg6);
+    return func_15195DD4(owner->unk1C, texture, doubled, occurrence, forceNew, scrollSpeedX, scrollSpeedY);
 }
 
 extern s32 frameTicks;
 
-void func_15195FF0(s32 arg0, s32 arg1) {
+void func_15195FF0(s32 listA, s32 listB) {
     s32 index;
     u32 commands[8];
     CharacterFlamethrowerPanel *panel;
@@ -437,8 +433,8 @@ void func_15195FF0(s32 arg0, s32 arg1) {
             width *= 8;
             height *= 8;
             if (D_800BEAC0 == 0) {
-                x += (s8)panel->control12 * frameTicks;
-                y += (s8)panel->control13 * frameTicks;
+                x += (s8)panel->scrollSpeedX * frameTicks;
+                y += (s8)panel->scrollSpeedY * frameTicks;
             }
             if (x < 0) x += width;
             else if (x >= width) x -= width;
@@ -452,7 +448,7 @@ void func_15195FF0(s32 arg0, s32 arg1) {
                 if (panel->pad30[slot] > 0) {
                     do {
                         offset = index + count * 2;
-                        ((Gfx *)arg0)[offset].words.w0 = commands[count];
+                        ((Gfx *)listA)[offset].words.w0 = commands[count];
                         count++;
                     } while (count < panel->pad30[slot]);
                 }
@@ -463,7 +459,7 @@ void func_15195FF0(s32 arg0, s32 arg1) {
                 if (panel->pad30[slot + 5] > 0) {
                     do {
                         offset = index + count * 2;
-                        ((Gfx *)arg1)[offset].words.w0 = commands[count];
+                        ((Gfx *)listB)[offset].words.w0 = commands[count];
                         count++;
                     } while (count < panel->pad30[slot + 5]);
                 }
@@ -484,50 +480,50 @@ void func_15195FF0(s32 arg0, s32 arg1) {
     }
 }
 
-void func_15196318(CharacterFlamethrowerControl *arg0, s32 arg1, s32 arg2) {
-    if (arg0 != 0) {
-        arg0->unk12 = arg1;
-        arg0->unk13 = arg2;
+void func_15196318(CharacterFlamethrowerControl *control, s32 scrollSpeedX, s32 scrollSpeedY) {
+    if (control != 0) {
+        control->scrollSpeedX = scrollSpeedX;
+        control->scrollSpeedY = scrollSpeedY;
     }
 }
-void func_15196330(void *arg0) {
-    void *temp_v0;
-    s8 temp_v1;
-    s8 temp_v1_2;
+void func_15196330(void *effect) {
+    void *state;
+    s8 hookIndexA;
+    s8 hookIndexB;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x98);
-    temp_v1 = *(s8 *)((u8 *)temp_v0 + 0x65);
-    if (temp_v1 != -1) {
-        D_8008F898[temp_v1](arg0);
+    state = *(void **)((u8 *)effect + 0x98);
+    hookIndexA = *(s8 *)((u8 *)state + 0x65);
+    if (hookIndexA != -1) {
+        D_8008F898[hookIndexA](effect);
     }
-    temp_v1_2 = *(s8 *)((u8 *)temp_v0 + 0x62);
-    if (temp_v1_2 != -1) {
-        D_8008F88C[temp_v1_2](arg0);
+    hookIndexB = *(s8 *)((u8 *)state + 0x62);
+    if (hookIndexB != -1) {
+        D_8008F88C[hookIndexB](effect);
     }
-    func_151478F4(arg0);
+    func_151478F4(effect);
 }
-void func_151963B4(void *arg0) {
-    void *temp_v0;
-    s8 temp_v1;
-    s8 temp_v1_2;
+void func_151963B4(void *effect) {
+    void *state;
+    s8 hookIndexA;
+    s8 hookIndexB;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x98);
-    temp_v1 = *(s8 *)((u8 *)temp_v0 + 0x65);
-    if (temp_v1 != -1) {
-        D_8008F898[temp_v1](arg0);
+    state = *(void **)((u8 *)effect + 0x98);
+    hookIndexA = *(s8 *)((u8 *)state + 0x65);
+    if (hookIndexA != -1) {
+        D_8008F898[hookIndexA](effect);
     }
-    temp_v1_2 = *(s8 *)((u8 *)temp_v0 + 0x62);
-    if (temp_v1_2 != -1) {
-        D_8008F88C[temp_v1_2](arg0);
+    hookIndexB = *(s8 *)((u8 *)state + 0x62);
+    if (hookIndexB != -1) {
+        D_8008F88C[hookIndexB](effect);
     }
-    func_15147928(arg0);
+    func_15147928(effect);
 }
 typedef struct CharacterFlamethrowerJetTemplate {
-    s16 unk0;
+    s16 lifetime;
     f32 gravity;
     f32 pointRate;
-    u8 unkC;
-    s32 unk10;
+    u8 shade;
+    s32 id;
     u8 boneIndex;
     Vec3f baseOffset;
     Vec3f tipOffset;
@@ -539,12 +535,12 @@ typedef struct CharacterFlamethrowerJetTemplate {
     f32 baseSpin;
     s8 spawnHookIndex;
     s8 keepAliveHookIndex;
-    s8 unk3E;
-    s8 unk3F;
-    s8 unk40;
-    s8 unk41;
-    s8 unk42;
-    u16 unk44;
+    s8 destroyHookIndex;
+    s8 soundIndex;
+    s8 updateHookIndex;
+    s8 destroyHookIndex2;
+    s8 updateHookIndex2;
+    u16 kind;
     u8 flameStyleIndex;
     u8 flameSpawnLife;
     f32 flameRate;
@@ -562,7 +558,7 @@ typedef struct CharacterFlamethrowerJet {
     void *owner;
     u8 ownerUniqueId;
     u8 boneIndex;
-    s8 unk6;
+    s8 flags;
     s8 velocityScaleIndex;
     Vec3f baseOffset;
     Vec3f tipOffset;
@@ -574,8 +570,8 @@ typedef struct CharacterFlamethrowerJet {
     f32 targetVelocityScale;
     f32 pointRate;
     f32 pendingPoints;
-    u8 unk50;
-    u8 unk51;
+    u8 textureOffset;
+    u8 shade;
     u8 lifeDecay;
     u8 pointLife;
     u8 pointDelay;
@@ -583,12 +579,12 @@ typedef struct CharacterFlamethrowerJet {
     f32 baseSpin;
     s8 spawnHookIndex;
     s8 keepAliveHookIndex;
-    s8 unk62;
-    s8 unk63;
-    s8 unk64;
-    s8 unk65;
-    s16 unk66;
-    s8 unk68;
+    s8 destroyHookIndex;
+    s8 soundIndex;
+    s8 updateHookIndex;
+    s8 destroyHookIndex2;
+    s16 sound;
+    s8 updateHookIndex2;
     u8 flameStyleIndex;
     u8 flameSpawnLife;
     f32 flameRate;
@@ -607,11 +603,11 @@ typedef struct CharacterFlamethrowerJet {
 
 typedef struct CharacterFlamethrowerJetSpawn {
     f32 position[3];
-    s16 unkC;
-    u16 unkE;
-    s32 unk10;
-    u8 unk14;
-    u8 unk15;
+    s16 lifetime;
+    u16 kind;
+    s32 flags;
+    u8 mode;
+    u8 id;
 } CharacterFlamethrowerJetSpawn;
 
 extern CharacterFlamethrowerJetTemplate D_800A87A0[];
@@ -622,7 +618,7 @@ void func_15143134(f32 *, f32 *, s32);
 void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 
-void *func_15196438(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
+void *func_15196438(void *owner, s32 templateIndex, u8 option, s32 extra) {
     s8 kind;
     CharacterFlamethrowerJetSpawn spawn;
     CharacterFlamethrowerJet local;
@@ -631,29 +627,29 @@ void *func_15196438(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
     CharacterFlamethrowerJetTemplate *entry;
     CharacterFlamethrowerJet *jet;
 
-    if (arg0 == NULL) {
+    if (owner == NULL) {
         return NULL;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x1D4) == 0) {
+    if (*(s32 *)((u8 *)owner + 0x1D4) == 0) {
         return NULL;
     }
-    local.owner = arg0;
-    entry = &D_800A87A0[arg1];
-    local.ownerUniqueId = *(u8 *)((u8 *)arg0 + 0x3B);
-    local.unk6 = 2;
-    local.unk50 = 0;
+    local.owner = owner;
+    entry = &D_800A87A0[templateIndex];
+    local.ownerUniqueId = *(u8 *)((u8 *)owner + 0x3B);
+    local.flags = 2;
+    local.textureOffset = 0;
     local.pendingPoints = 0.0f;
     local.pendingFlames = 0.0f;
     local.pendingBursts = 0.0f;
     local.pendingEmissions = 0.0f;
     local.spawnHookIndex = entry->spawnHookIndex;
     local.keepAliveHookIndex = entry->keepAliveHookIndex;
-    local.unk62 = entry->unk3E;
-    spawn.unkC = entry->unk0;
+    local.destroyHookIndex = entry->destroyHookIndex;
+    spawn.lifetime = entry->lifetime;
     local.gravity = entry->gravity;
     local.pointRate = entry->pointRate;
-    local.unk51 = entry->unkC;
-    spawn.unk15 = entry->unk10;
+    local.shade = entry->shade;
+    spawn.id = entry->id;
     local.boneIndex = entry->boneIndex;
     local.baseOffset = entry->baseOffset;
     local.tipOffset = entry->tipOffset;
@@ -661,39 +657,39 @@ void *func_15196438(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
     local.lifeDecay = entry->lifeDecay;
     local.pointLife = entry->pointLife;
     local.pointDelay = entry->pointDelay;
-    spawn.unkE = entry->unk44;
+    spawn.kind = entry->kind;
     local.flameSpawnLife = entry->flameSpawnLife;
     local.burstPresetIndex = entry->burstPresetIndex;
     local.emissionPresetIndex = entry->emissionPresetIndex;
-    local.unk63 = entry->unk3F;
+    local.soundIndex = entry->soundIndex;
     local.spinRate = entry->spinRate;
     local.baseSpin = entry->baseSpin;
     local.flameRate = entry->flameRate;
     local.burstRate = entry->burstRate;
     local.emissionRate = entry->emissionRate;
-    local.unk64 = entry->unk40;
-    local.unk65 = entry->unk41;
-    local.unk68 = entry->unk42;
+    local.updateHookIndex = entry->updateHookIndex;
+    local.destroyHookIndex2 = entry->destroyHookIndex2;
+    local.updateHookIndex2 = entry->updateHookIndex2;
     local.flameStyleIndex = entry->flameStyleIndex;
     local.oldestFadeCount = entry->oldestFadeCount;
     local.oldestFadeStep = entry->oldestFadeStep;
     local.newestFadeCount = entry->newestFadeCount;
     local.newestFadeStep = entry->newestFadeStep;
-    if (local.unk63 != -1) {
-        local.unk66 = D_8008F890[local.unk63]();
+    if (local.soundIndex != -1) {
+        local.sound = D_8008F890[local.soundIndex]();
     } else {
-        local.unk66 = 0;
+        local.sound = 0;
     }
     matrix = *(s32 *)((u8 *)local.owner + 0x1D4) + (local.boneIndex << 6);
     func_15143134(&local.baseOffset.x, &local.worldPosition.x, matrix);
     func_15143134(&local.tipOffset.x, &local.worldTipPosition.x, matrix);
-    spawn.unk10 = 3;
+    spawn.flags = 3;
     spawn.position[0] = local.worldPosition.x;
     spawn.position[1] = local.worldPosition.y;
     spawn.position[2] = local.worldPosition.z;
     local.carryTime = 0.0f;
     result = func_15147A80(&spawn, (void *)0x90, 0x24, 2, 2, 2, 0, 0, 0,
-                           arg2, arg3);
+                           option, extra);
     if (result != NULL) {
         jet = *(CharacterFlamethrowerJet **)((u8 *)result + 0x98);
         func_10022EC0(*(CharacterFlamethrowerJet **)((u8 *)result + 0x98),
@@ -765,7 +761,7 @@ f32 sqrtf(f32);
 extern CharacterFlamethrowerTexel D_800915B0;
 extern s32 D_800D2C9C;
 
-Gfx *func_15197148(u8 *arg0, Gfx *arg1, s16 arg2) {
+Gfx *func_15197148(u8 *actor, Gfx *gdl, s16 cameraIndex) {
     Vtx_t *vtx;
     CharacterFlamethrowerRibbonNode *records;
     Vec3f next;
@@ -785,12 +781,12 @@ Gfx *func_15197148(u8 *arg0, Gfx *arg1, s16 arg2) {
     f32 width;
     s32 previous;
 
-    if (*(s8 *)(arg0 + 0x2C) >= 2) {
-        func_151D5D60(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+    if (*(s8 *)(actor + 0x2C) >= 2) {
+        func_151D5D60(actor + 0x84, cameraIndex, (actor[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
-            camera = &cameras[arg2].position;
-            settings = *(CharacterFlamethrowerRibbonStyle **)(arg0 + 0x98);
-            records = *(CharacterFlamethrowerRibbonNode **)(arg0 + 0x94);
+            camera = &cameras[cameraIndex].position;
+            settings = *(CharacterFlamethrowerRibbonStyle **)(actor + 0x98);
+            records = *(CharacterFlamethrowerRibbonNode **)(actor + 0x94);
             flag = 1;
             {
                 CharacterFlamethrowerTexture texture;
@@ -803,29 +799,29 @@ Gfx *func_15197148(u8 *arg0, Gfx *arg1, s16 arg2) {
                 texture.height = D_800915B0.height;
                 texture.field8 = D_800915B0.field8;
                 texture.field9 = D_800915B0.field9;
-                arg1 = (Gfx *)func_15142E24((s32)arg1, (s32)&texture, 0, 0, 0x100, 0x100, 0, 4, 0, &flag, 3);
+                gdl = (Gfx *)func_15142E24((s32)gdl, (s32)&texture, 0, 0, 0x100, 0x100, 0, 4, 0, &flag, 3);
             }
-            arg1 = func_15142C10(arg1, settings->shade, settings->shade, settings->shade, 0xFF, &flag);
-            arg1 = func_15142B7C(arg1, 1, 0x160600);
-            arg1 = func_1513F4E4(arg1, 0xB, &flag);
-            arg1 = func_15142FBC(arg1, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
-            if (*(u16 *)(arg0 + 0x1E) & 2) {
-                index = *(s8 *)(arg0 + 0x2E) - 1;
+            gdl = func_15142C10(gdl, settings->shade, settings->shade, settings->shade, 0xFF, &flag);
+            gdl = func_15142B7C(gdl, 1, 0x160600);
+            gdl = func_1513F4E4(gdl, 0xB, &flag);
+            gdl = func_15142FBC(gdl, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
+            if (*(u16 *)(actor + 0x1E) & 2) {
+                index = *(s8 *)(actor + 0x2E) - 1;
                 if (index < 0) {
-                    index = arg0[0x25] - 1;
+                    index = actor[0x25] - 1;
                 }
-                cur = *(Vec3f *)(arg0 + 0x10);
+                cur = *(Vec3f *)(actor + 0x10);
                 next = records[index].position;
                 curTexture = nextTexture = records[index].texture;
                 width = settings->width;
             } else {
-                previous = *(s8 *)(arg0 + 0x2E) - 1;
+                previous = *(s8 *)(actor + 0x2E) - 1;
                 if (previous < 0) {
-                    previous = arg0[0x25] - 1;
+                    previous = actor[0x25] - 1;
                 }
                 index = previous - 1;
                 if (index < 0) {
-                    index = arg0[0x25] - 1;
+                    index = actor[0x25] - 1;
                 }
                 cur = records[previous].position;
                 next = records[index].position;
@@ -924,9 +920,9 @@ Gfx *func_15197148(u8 *arg0, Gfx *arg1, s16 arg2) {
                 vtx->cn[3] = alpha;
                 vtx->flag = 0;
                 vtx++;
-                gSPVertex(arg1++, vtx - 4, 4, 0);
-                gSP1Triangle(arg1++, 0, 1, 2, 0);
-                gSP1Triangle(arg1++, 1, 3, 2, 0);
+                gSPVertex(gdl++, vtx - 4, 4, 0);
+                gSP1Triangle(gdl++, 0, 1, 2, 0);
+                gSP1Triangle(gdl++, 1, 3, 2, 0);
                 if (curTexture < nextTexture) {
                     func_10022EC0(vtx, vtx - 2, 0x20);
                     vtx[-2].tc[0] -= 0x4000;
@@ -938,78 +934,78 @@ Gfx *func_15197148(u8 *arg0, Gfx *arg1, s16 arg2) {
                 previous = index;
                 index--;
                 if (index < 0) {
-                    index = arg0[0x25] - 1;
+                    index = actor[0x25] - 1;
                 }
                 cur = records[previous].position;
                 next = records[index].position;
                 nextTexture = records[index].texture;
-            } while (previous != *(s8 *)(arg0 + 0x2D));
+            } while (previous != *(s8 *)(actor + 0x2D));
         }
     }
-    return arg1;
+    return gdl;
 }
-f32 func_151979F8(s32 arg0) {
+f32 func_151979F8(s32 unused) {
     return D_800A8AA4;
 }
 extern s32 D_800A8A40;
 extern s32 D_800A8A48;
 extern f32 D_800A8AA8;
 
-f32 func_15197A0C(s32 arg0) {
+f32 func_15197A0C(s32 unused) {
     return (f32)func_151422C0(0xA, &D_800A8A40, 1, 0x1F4, &D_800A8A48, 0x8CC) * D_800A8AA8;
 }
 
 extern f32 D_800A8AAC;
 
-f32 func_15197A68(s32 arg0) {
+f32 func_15197A68(s32 unused) {
     return D_800A8AAC;
 }
 
-void func_15197A7C(CharacterFlamethrowerActor *arg0) {
-    CharacterFlamethrowerLocal sp18;
+void func_15197A7C(CharacterFlamethrowerActor *actor) {
+    CharacterFlamethrowerLocal payload;
 
-    if (arg0 != 0) {
-        sp18.actor = arg0;
-        sp18.unk4 = arg0->unk3B;
-        func_15147D64(&sp18, 8, arg0);
+    if (actor != 0) {
+        payload.actor = actor;
+        payload.uniqueId = actor->uniqueId;
+        func_15147D64(&payload, 8, actor);
     }
 }
 extern f32 frameDelta;
 
-s32 func_15197AB4(void *arg0) {
+s32 func_15197AB4(void *effect) {
     f32 damp1;
     f32 grav;
     f32 damp2;
 
-    damp1 = *(f32 *)((u8 *)arg0 + 0x15C);
-    grav = *(f32 *)((u8 *)arg0 + 0x158);
-    damp2 = *(f32 *)((u8 *)arg0 + 0x160);
-    *(f32 *)((u8 *)arg0 + 0x140) *= damp1;
-    *(f32 *)((u8 *)arg0 + 0x144) += grav * frameDelta;
-    *(f32 *)((u8 *)arg0 + 0x148) *= damp1;
-    *(f32 *)((u8 *)arg0 + 0x14C) *= damp2;
-    *(f32 *)((u8 *)arg0 + 0x150) += grav * frameDelta;
-    *(f32 *)((u8 *)arg0 + 0x154) *= damp2;
-    *(f32 *)((u8 *)arg0 + 0x34) += *(f32 *)((u8 *)arg0 + 0x140) * frameDelta;
-    *(f32 *)((u8 *)arg0 + 0x38) += *(f32 *)((u8 *)arg0 + 0x144) * frameDelta;
-    *(f32 *)((u8 *)arg0 + 0x3C) += *(f32 *)((u8 *)arg0 + 0x148) * frameDelta;
-    *(f32 *)((u8 *)arg0 + 0x40) += *(f32 *)((u8 *)arg0 + 0x14C) * frameDelta;
-    *(f32 *)((u8 *)arg0 + 0x44) += *(f32 *)((u8 *)arg0 + 0x150) * frameDelta;
-    *(f32 *)((u8 *)arg0 + 0x48) += *(f32 *)((u8 *)arg0 + 0x154) * frameDelta;
+    damp1 = *(f32 *)((u8 *)effect + 0x15C);
+    grav = *(f32 *)((u8 *)effect + 0x158);
+    damp2 = *(f32 *)((u8 *)effect + 0x160);
+    *(f32 *)((u8 *)effect + 0x140) *= damp1;
+    *(f32 *)((u8 *)effect + 0x144) += grav * frameDelta;
+    *(f32 *)((u8 *)effect + 0x148) *= damp1;
+    *(f32 *)((u8 *)effect + 0x14C) *= damp2;
+    *(f32 *)((u8 *)effect + 0x150) += grav * frameDelta;
+    *(f32 *)((u8 *)effect + 0x154) *= damp2;
+    *(f32 *)((u8 *)effect + 0x34) += *(f32 *)((u8 *)effect + 0x140) * frameDelta;
+    *(f32 *)((u8 *)effect + 0x38) += *(f32 *)((u8 *)effect + 0x144) * frameDelta;
+    *(f32 *)((u8 *)effect + 0x3C) += *(f32 *)((u8 *)effect + 0x148) * frameDelta;
+    *(f32 *)((u8 *)effect + 0x40) += *(f32 *)((u8 *)effect + 0x14C) * frameDelta;
+    *(f32 *)((u8 *)effect + 0x44) += *(f32 *)((u8 *)effect + 0x150) * frameDelta;
+    *(f32 *)((u8 *)effect + 0x48) += *(f32 *)((u8 *)effect + 0x154) * frameDelta;
     return 1;
 }
-s32 func_15197BBC(void *arg0) {
-    f32 temp_fa0;
-    f32 temp_fv0;
-    f32 temp_fv1;
+s32 func_15197BBC(void *effect) {
+    f32 first;
+    f32 second;
+    f32 damping;
 
-    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x30);
-    temp_fv1 = *(f32 *)((u8 *)arg0 + 0x164);
-    temp_fa0 = *(f32 *)((u8 *)arg0 + 0x2C);
-    *(f32 *)((u8 *)arg0 + 0x30) = (f32) (temp_fv0 - (temp_fv0 * temp_fv1));
-    *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (temp_fa0 - (temp_fa0 * temp_fv1));
-    if (*(s16 *)((u8 *)arg0 + 0x1C) < *(s16 *)((u8 *)arg0 + 0x168)) {
-        *(s8 *)((u8 *)arg0 + 0x5C) = (s8) (*(s16 *)((u8 *)arg0 + 0x16A) * *(s16 *)((u8 *)arg0 + 0x1C));
+    second = *(f32 *)((u8 *)effect + 0x30);
+    damping = *(f32 *)((u8 *)effect + 0x164);
+    first = *(f32 *)((u8 *)effect + 0x2C);
+    *(f32 *)((u8 *)effect + 0x30) = (f32) (second - (second * damping));
+    *(f32 *)((u8 *)effect + 0x2C) = (f32) (first - (first * damping));
+    if (*(s16 *)((u8 *)effect + 0x1C) < *(s16 *)((u8 *)effect + 0x168)) {
+        *(s8 *)((u8 *)effect + 0x5C) = (s8) (*(s16 *)((u8 *)effect + 0x16A) * *(s16 *)((u8 *)effect + 0x1C));
     }
     return 1;
 }
@@ -1031,7 +1027,7 @@ typedef struct CharacterFlamethrowerBeam {
 
 
 
-void *func_15197C10(CharacterFlamethrowerBeam *arg0, s16 arg1) {
+void *func_15197C10(CharacterFlamethrowerBeam *beam, s16 cameraIndex) {
     CharacterFlamethrowerBeamVertex *vertices;
     void *result;
     f32 progress;
@@ -1044,30 +1040,30 @@ void *func_15197C10(CharacterFlamethrowerBeam *arg0, s16 arg1) {
     Vec3f *eye;
     f32 scale;
 
-    func_151D5D60(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
+    func_151D5D60(beam->buffers, cameraIndex, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {
-            func_10022EC0(arg0->buffers[arg1], arg0->vertexTemplate, 0x40);
-            func_10022EC0(arg0->buffers[arg1] + 0x40, arg0->vertexTemplate, 0x40);
+            func_10022EC0(beam->buffers[cameraIndex], beam->vertexTemplate, 0x40);
+            func_10022EC0(beam->buffers[cameraIndex] + 0x40, beam->vertexTemplate, 0x40);
         }
     } else {
         return NULL;
     }
-    progress = arg0->progress;
-    dx = arg0->end.x - arg0->start.x;
-    dy = arg0->end.y - arg0->start.y;
-    dz = arg0->end.z - arg0->start.z;
-    tip.x = arg0->start.x + dx * progress;
-    tip.y = arg0->start.y + dy * progress;
-    tip.z = arg0->start.z + dz * progress;
-    eye = &cameras[arg1].position;
-    dx = tip.x - arg0->start.x;
-    dy = tip.y - arg0->start.y;
-    dz = tip.z - arg0->start.z;
-    vx = arg0->start.x - eye->x;
-    vy = arg0->start.y - eye->y;
-    vz = arg0->start.z - eye->z;
+    progress = beam->progress;
+    dx = beam->end.x - beam->start.x;
+    dy = beam->end.y - beam->start.y;
+    dz = beam->end.z - beam->start.z;
+    tip.x = beam->start.x + dx * progress;
+    tip.y = beam->start.y + dy * progress;
+    tip.z = beam->start.z + dz * progress;
+    eye = &cameras[cameraIndex].position;
+    dx = tip.x - beam->start.x;
+    dy = tip.y - beam->start.y;
+    dz = tip.z - beam->start.z;
+    vx = beam->start.x - eye->x;
+    vy = beam->start.y - eye->y;
+    vz = beam->start.z - eye->z;
     nx = dy * vz - vy * dz;
     ny = dz * vx - vz * dx;
     nz = dx * vy - vx * dy;
@@ -1077,19 +1073,19 @@ void *func_15197C10(CharacterFlamethrowerBeam *arg0, s16 arg1) {
         ny = 0.0f;
         nz = 0.0f;
     } else {
-        scale = arg0->width / sqrtf(lengthSquared);
+        scale = beam->width / sqrtf(lengthSquared);
         nx *= scale;
         ny *= scale;
         nz *= scale;
     }
-    vertices->x = arg0->start.x + nx;
-    vertices->y = arg0->start.y + ny;
-    vertices->z = arg0->start.z + nz;
+    vertices->x = beam->start.x + nx;
+    vertices->y = beam->start.y + ny;
+    vertices->z = beam->start.z + nz;
     vertices->flag = 0;
     vertices++;
-    vertices->x = arg0->start.x - nx;
-    vertices->y = arg0->start.y - ny;
-    vertices->z = arg0->start.z - nz;
+    vertices->x = beam->start.x - nx;
+    vertices->y = beam->start.y - ny;
+    vertices->z = beam->start.z - nz;
     vertices->flag = 0;
     vertices++;
     dx = -dx;
@@ -1107,7 +1103,7 @@ void *func_15197C10(CharacterFlamethrowerBeam *arg0, s16 arg1) {
         ny = 0.0f;
         nz = 0.0f;
     } else {
-        scale = arg0->width / sqrtf(lengthSquared);
+        scale = beam->width / sqrtf(lengthSquared);
         nx *= scale;
         ny *= scale;
         nz *= scale;
@@ -1370,7 +1366,7 @@ extern s16 D_800CC3B4;
 extern s16 D_800CC3B6;
 extern s16 D_800CC3B8;
 
-s32 func_15198570(CharacterFlamethrowerActor *arg0) {
+s32 func_15198570(CharacterFlamethrowerActor *flame) {
     CharacterFlamethrowerState *state;
     CharacterFlamethrowerPoint *points;
     s32 index;
@@ -1385,14 +1381,14 @@ s32 func_15198570(CharacterFlamethrowerActor *arg0) {
     f32 scale;
     f32 distance;
 
-    state = arg0->state;
-    points = arg0->points;
+    state = flame->state;
+    points = flame->points;
     actor = actors;
-    index = arg0->point_end;
-    while (index != arg0->point_index) {
+    index = flame->point_end;
+    while (index != flame->point_index) {
         index--;
         if (index < 0) {
-            index = arg0->point_capacity - 1;
+            index = flame->point_capacity - 1;
         }
         position = points[index].position;
         radius = actor->radius;
@@ -1406,20 +1402,20 @@ s32 func_15198570(CharacterFlamethrowerActor *arg0) {
         distance = dx * dx + dy * dy + dz * dz;
         if (distance < radius * radius) {
             func_1505D024(actors, 0x60006, actor->unk7A, ((s32)state->identity - (s32)actors) / 0x32C);
-            func_1518D1C0(actors, 0xB, 0, 1, ((u8 *)arg0)[0xC], ((u8 *)arg0)[1], &D_800A8A84);
-            while (index != arg0->point_index) {
-                arg0->point_index++;
-                if (arg0->point_index == arg0->point_capacity) {
-                    arg0->point_index = 0;
+            func_1518D1C0(actors, 0xB, 0, 1, ((u8 *)flame)[0xC], ((u8 *)flame)[1], &D_800A8A84);
+            while (index != flame->point_index) {
+                flame->point_index++;
+                if (flame->point_index == flame->point_capacity) {
+                    flame->point_index = 0;
                 }
-                arg0->unk2C--;
+                flame->point_count--;
             }
         }
     }
     return 1;
 }
 
-s32 func_151987CC(CharacterFlamethrowerActor *arg0) {
+s32 func_151987CC(CharacterFlamethrowerActor *flame) {
     CharacterFlamethrowerState *state;
     CharacterFlamethrowerPoint *points;
     CharacterFlamethrowerCollisionActor *actor;
@@ -1435,18 +1431,18 @@ s32 func_151987CC(CharacterFlamethrowerActor *arg0) {
     f32 scale;
     f32 distance;
 
-    state = arg0->state;
-    points = arg0->points;
+    state = flame->state;
+    points = flame->points;
     for (i = 0; i < 25; i++) {
         actor = &actors[i];
-        if (actor->active == 0 || actor->disabled != 0 || state->identity->unk3B == actor->generation) {
+        if (actor->active == 0 || actor->disabled != 0 || state->identity->uniqueId == actor->generation) {
             continue;
         }
-        index = arg0->point_end;
-        while (index != arg0->point_index) {
+        index = flame->point_end;
+        while (index != flame->point_index) {
             index--;
             if (index < 0) {
-                index = arg0->point_capacity - 1;
+                index = flame->point_capacity - 1;
             }
             position = points[index].position;
             radius = actor->radius;
@@ -1459,12 +1455,12 @@ s32 func_151987CC(CharacterFlamethrowerActor *arg0) {
             dy *= scale;
             distance = dx * dx + dy * dy + dz * dz;
             if (distance < radius * radius + 2500.0f) {
-                while (index != arg0->point_index) {
-                    arg0->point_index++;
-                    if (arg0->point_index == arg0->point_capacity) {
-                        arg0->point_index = 0;
+                while (index != flame->point_index) {
+                    flame->point_index++;
+                    if (flame->point_index == flame->point_capacity) {
+                        flame->point_index = 0;
                     }
-                    arg0->unk2C--;
+                    flame->point_count--;
                 }
             }
         }
@@ -1583,8 +1579,8 @@ void func_15198C90(CharacterFlamethrowerActor *actor) {
     f32 (*points)[9] = actor->points;
     u16 sound;
 
-    if (actor->unk2C != 0) {
-        sound = state->unk66;
+    if (actor->point_count != 0) {
+        sound = state->jetSound;
         if (sound != 0) {
             func_1000F91C(sound, 0x7FFF, 0, 0, 0,
                          (s32)points[actor->point_index][0], (s32)points[actor->point_index][1], (s32)points[actor->point_index][2],
@@ -1592,19 +1588,19 @@ void func_15198C90(CharacterFlamethrowerActor *actor) {
         }
     }
 }
-void func_15198D40(CharacterFlamethrowerActor *arg0) {
-    CharacterFlamethrowerState *temp_v0 = arg0->state;
-    u16 temp_a0;
+void func_15198D40(CharacterFlamethrowerActor *actor) {
+    CharacterFlamethrowerState *state = actor->state;
+    u16 sound;
 
-    if (arg0->unk2C != 0) {
-        temp_a0 = temp_v0->unk66;
-        if (temp_a0 != 0) {
-            func_100111C8(temp_a0);
+    if (actor->point_count != 0) {
+        sound = state->jetSound;
+        if (sound != 0) {
+            func_100111C8(sound);
         }
     }
 }
 
-void func_15198D7C(s32 arg0) {
+void func_15198D7C(s32 unused) {
 
 }
 
@@ -1628,7 +1624,7 @@ typedef struct {
 extern CharacterFlamethrowerBurstPreset D_800A8728[];
 f32 func_150ADA68(void);
 
-void func_15198D88(CharacterFlamethrowerActor *arg0, Vec3f *arg1) {
+void func_15198D88(CharacterFlamethrowerActor *actor, Vec3f *center) {
     CharacterFlamethrowerBurstFlags flags;
     f32 speed;
     f32 cosine1;
@@ -1646,14 +1642,14 @@ void func_15198D88(CharacterFlamethrowerActor *arg0, Vec3f *arg1) {
     CharacterFlamethrowerBurstPreset *preset;
     CharacterFlamethrowerJet *state;
 
-    state = (CharacterFlamethrowerJet *)arg0->state;
+    state = (CharacterFlamethrowerJet *)actor->state;
     preset = &D_800A8728[state->burstPresetIndex];
-    spawn.unkE = 1;
+    spawn.kind = 1;
     motion.green = 10;
     motion.blue = 255;
     motion.red = 40;
     motion.alpha = 130;
-    *(Vec3f *)spawn.position = *(Vec3f *)arg0->position;
+    *(Vec3f *)spawn.position = *(Vec3f *)actor->position;
     flags.words[0] = 0;
     flags.words[1] = 1;
     flags.words[2] = 0x160600;
@@ -1673,18 +1669,18 @@ void func_15198D88(CharacterFlamethrowerActor *arg0, Vec3f *arg1) {
         sine1 = func_151423D8(angle1);
         cosine2 = func_151423D8(angle2 - 64);
         sine2 = func_151423D8(angle2);
-        x = arg1->x + preset->radius * sine2 * cosine1;
-        y = arg1->y - preset->radius * cosine2;
-        z = arg1->z + preset->radius * sine2 * sine1;
-        spawn.unk15 = func_150ADA20() % (u32)(preset->fadeRange + 1) + preset->fade;
-        spawn.unkC = func_150ADA20() % (u32)(preset->lifeRange + 1) + preset->life;
+        x = center->x + preset->radius * sine2 * cosine1;
+        y = center->y - preset->radius * cosine2;
+        z = center->z + preset->radius * sine2 * sine1;
+        spawn.id = func_150ADA20() % (u32)(preset->fadeRange + 1) + preset->fade;
+        spawn.lifetime = func_150ADA20() % (u32)(preset->lifeRange + 1) + preset->life;
         motion.size = func_150ADA68() * preset->sizeRange + preset->size;
         motion.growth = func_150ADA68() * preset->growthRange + preset->growth;
-        motion.velocity.x = (x - arg0->position[0]) * speed;
-        motion.velocity.y = (y - arg0->position[1]) * speed;
-        motion.velocity.z = (z - arg0->position[2]) * speed;
+        motion.velocity.x = (x - actor->position[0]) * speed;
+        motion.velocity.y = (y - actor->position[1]) * speed;
+        motion.velocity.z = (z - actor->position[2]) * speed;
         func_15147DA0(&spawn, &motion, 0, 1, 0, 0, 0, 0, 0, 0, 0, &flags, 0,
-                     *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));
+                     *((u8 *)actor + 0xC), *((u8 *)actor + 1));
         state->pendingBursts -= 1.0f;
     } while (state->pendingBursts > 1.0f);
 }
@@ -1734,7 +1730,7 @@ f32 func_150ADA68(void);
 extern u8 D_80090514[];
 extern CharacterFlamethrowerEmissionPreset D_800A8770[];
 
-void func_151990AC(CharacterFlamethrowerActor *arg0, Vec3f *arg1) {
+void func_151990AC(CharacterFlamethrowerActor *actor, Vec3f *center) {
     f32 speed;
     CharacterFlamethrowerEmission packet;
     f32 cosine1;
@@ -1750,11 +1746,11 @@ void func_151990AC(CharacterFlamethrowerActor *arg0, Vec3f *arg1) {
     CharacterFlamethrowerEmissionPreset *preset;
     CharacterFlamethrowerJet *state;
 
-    state = (CharacterFlamethrowerJet *)arg0->state;
+    state = (CharacterFlamethrowerJet *)actor->state;
     preset = &D_800A8770[state->emissionPresetIndex];
-    packet.position[0] = arg0->position[0];
-    packet.position[1] = arg0->position[1];
-    packet.position[2] = arg0->position[2];
+    packet.position[0] = actor->position[0];
+    packet.position[1] = actor->position[1];
+    packet.position[2] = actor->position[2];
     packet.fraction_x = 0;
     packet.fraction_z = 0;
     packet.fraction_y = 0;
@@ -1781,80 +1777,80 @@ void func_151990AC(CharacterFlamethrowerActor *arg0, Vec3f *arg1) {
         sine1 = func_151423D8(angle1);
         cosine2 = func_151423D8(angle2 - 64);
         sine2 = func_151423D8(angle2);
-        x = arg1->x + preset->radius * sine2 * cosine1;
-        y = arg1->y - preset->radius * cosine2;
-        z = arg1->z + preset->radius * sine2 * sine1;
-        packet.velocity_x = (x - arg0->position[0]) * speed;
-        packet.velocity_y = (y - arg0->position[1]) * speed;
-        packet.velocity_z = (z - arg0->position[2]) * speed;
+        x = center->x + preset->radius * sine2 * cosine1;
+        y = center->y - preset->radius * cosine2;
+        z = center->z + preset->radius * sine2 * sine1;
+        packet.velocity_x = (x - actor->position[0]) * speed;
+        packet.velocity_y = (y - actor->position[1]) * speed;
+        packet.velocity_z = (z - actor->position[2]) * speed;
         packet.acceleration = func_150ADA20() % (u32)(preset->acceleration_range + 1) + preset->acceleration;
         packet.fade = func_150ADA20() % (u32)(preset->fade_range + 1) + preset->fade;
         packet.width = packet.height = func_150ADA20() % (u32)(preset->size_range + 1) + preset->size;
-        func_15167D84(&packet, 0, 0, -1, *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));
+        func_15167D84(&packet, 0, 0, -1, *((u8 *)actor + 0xC), *((u8 *)actor + 1));
         state->pendingEmissions -= 1.0f;
     } while (state->pendingEmissions > 1.0f);
 }
-void func_151993B4(CharacterFlamethrowerActor *arg0) {
-    CharacterFlamethrowerState *state = arg0->state;
+void func_151993B4(CharacterFlamethrowerActor *actor) {
+    CharacterFlamethrowerState *state = actor->state;
 
-    arg0->unk30 = 0;
-    arg0->flags1E &= 0xFFFD;
+    actor->unk30 = 0;
+    actor->flags1E &= 0xFFFD;
     state->flags6 |= 1;
     state->flags6 |= 4;
 }
 extern u8 D_800A8A9C;
 extern CharacterFlamethrowerSlot *D_800E0900[];
 
-void func_151993E4(CharacterFlamethrowerActor *arg0) {
-    CharacterFlamethrowerState *temp_v0;
-    CharacterFlamethrowerIdentity *temp_v1;
-    s32 var_a1;
-    s32 var_a2;
-    u8 *var_t0;
-    s32 temp_a3;
+void func_151993E4(CharacterFlamethrowerActor *actor) {
+    CharacterFlamethrowerState *state;
+    CharacterFlamethrowerIdentity *identity;
+    s32 index;
+    s32 found;
+    u8 *ids;
+    s32 uniqueId;
 
-    temp_v0 = arg0->state;
-    temp_v1 = temp_v0->identity;
-    var_a1 = 0;
-    var_a2 = 0;
-    temp_a3 = temp_v1->unk3B;
-    var_t0 = &D_800A8A9C;
+    state = actor->state;
+    identity = state->identity;
+    index = 0;
+    found = 0;
+    uniqueId = identity->uniqueId;
+    ids = &D_800A8A9C;
     do {
-        if (temp_a3 == *var_t0) {
-            var_a2 = 1;
+        if (uniqueId == *ids) {
+            found = 1;
         } else {
-            var_a1++;
-            var_t0++;
+            index++;
+            ids++;
         }
-    } while ((var_a2 == 0) && (var_a1 < 6));
-    if (var_a2 != 0) {
-        D_800E0900[var_a1]->active = 0;
+    } while ((found == 0) && (index < 6));
+    if (found != 0) {
+        D_800E0900[index]->active = 0;
     }
 }
-void func_1519944C(CharacterFlamethrowerActor *arg0) {
-    CharacterFlamethrowerState *temp_v0;
-    CharacterFlamethrowerIdentity *temp_v1;
-    s32 var_a1;
-    s32 var_a2;
-    u8 *var_t0;
-    s32 temp_a3;
+void func_1519944C(CharacterFlamethrowerActor *actor) {
+    CharacterFlamethrowerState *state;
+    CharacterFlamethrowerIdentity *identity;
+    s32 index;
+    s32 found;
+    u8 *ids;
+    s32 uniqueId;
 
-    temp_v0 = arg0->state;
-    temp_v1 = temp_v0->identity;
-    var_a1 = 0;
-    var_a2 = 0;
-    temp_a3 = temp_v1->unk3B;
-    var_t0 = &D_800A8A9C;
+    state = actor->state;
+    identity = state->identity;
+    index = 0;
+    found = 0;
+    uniqueId = identity->uniqueId;
+    ids = &D_800A8A9C;
     do {
-        if (temp_a3 == *var_t0) {
-            var_a2 = 1;
+        if (uniqueId == *ids) {
+            found = 1;
         } else {
-            var_a1++;
-            var_t0++;
+            index++;
+            ids++;
         }
-    } while ((var_a2 == 0) && (var_a1 < 6));
-    if (var_a2 != 0) {
-        D_800E0900[var_a1]->active = 1;
+    } while ((found == 0) && (index < 6));
+    if (found != 0) {
+        D_800E0900[index]->active = 1;
     }
 }
 typedef struct {
@@ -1906,7 +1902,7 @@ s32 func_1519C09C(s32, f32 *, u8, u8, u8, u8, u8, s32);
 extern void (*D_8008F8A4[])(void *);
 extern s16 (*D_8008F8B8[])(void);
 
-void *func_151994B8(s32 arg0, CharacterFlamethrowerSetup *arg1, u8 arg2, s32 arg3) {
+void *func_151994B8(s32 extraSize, CharacterFlamethrowerSetup *setup, u8 option, s32 extra) {
     CharacterFlamethrowerActor *result;
     CharacterFlamethrowerFullSpawn spawn;
     CharacterFlamethrowerInitialState initial;
@@ -1915,16 +1911,16 @@ void *func_151994B8(s32 arg0, CharacterFlamethrowerSetup *arg1, u8 arg2, s32 arg
     Vec3f *outputs[2];
     CharacterFlamethrowerState *state;
 
-    owner = arg1->seed.owner;
+    owner = setup->seed.owner;
     if (*(s32 *)((u8 *)owner + 0x1D4) == 0) {
         return NULL;
     }
-    spawn.id = arg1->kind;
+    spawn.id = setup->kind;
     spawn.lifetime = 0x12C;
     spawn.kind = 0x12;
     spawn.flags = 0xE;
     spawn.mode = 0;
-    initial.seed = arg1->seed;
+    initial.seed = setup->seed;
     inputs[0] = &initial.seed.first;
     inputs[1] = &initial.seed.second;
     outputs[0] = &initial.firstPosition;
@@ -1943,14 +1939,14 @@ void *func_151994B8(s32 arg0, CharacterFlamethrowerSetup *arg1, u8 arg2, s32 arg
         initial.field12C = 0.0f;
         initial.size = (f32)(u32)initial.seed.size;
         initial.minimum = -16384.0f;
-        initial.first = arg1->first;
+        initial.first = setup->first;
         initial.field134 = 0.0f;
-        initial.second = arg1->second;
+        initial.second = setup->second;
         initial.field138 = 0.0f;
-        initial.third = arg1->third;
+        initial.third = setup->third;
         initial.field13C = 0.0f;
         initial.field14C = 0.0f;
-        flags = arg1->flags;
+        flags = setup->flags;
         flag8 = (flags & 8) ? 8 : 0;
         flag4 = (flags & 4) ? 4 : 0;
         flag2 = (flags & 2) ? 2 : 0;
@@ -1958,8 +1954,8 @@ void *func_151994B8(s32 arg0, CharacterFlamethrowerSetup *arg1, u8 arg2, s32 arg
         initial.flags = flag32 | flag2 | flag4 | flag8;
         initial.field152 = 0;
         initial.field151 = 0;
-        result = func_15147A80(&spawn, (void *)(arg0 + 0x158), 0x28,
-                               0xC, 0xC, 0xC, 0, 0, 0, arg2, arg3);
+        result = func_15147A80(&spawn, (void *)(extraSize + 0x158), 0x28,
+                               0xC, 0xC, 0xC, 0, 0, 0, option, extra);
         if (result != NULL) {
             state = result->state;
             func_10022EC0(state, &initial, 0x154);
@@ -1971,10 +1967,10 @@ void *func_151994B8(s32 arg0, CharacterFlamethrowerSetup *arg1, u8 arg2, s32 arg
             if (initial.seed.initialize != -1) {
                 D_8008F8A4[initial.seed.initialize](result);
             }
-            if (arg1->flags & 1) {
+            if (setup->flags & 1) {
                 state->unk148 = (void *)func_1519C09C((s32)result, spawn.position.values,
-                                   arg1->red, arg1->green, arg1->blue, arg1->alpha,
-                                   arg2, arg3);
+                                   setup->red, setup->green, setup->blue, setup->alpha,
+                                   option, extra);
             } else {
                 state->unk148 = NULL;
             }
@@ -1982,13 +1978,13 @@ void *func_151994B8(s32 arg0, CharacterFlamethrowerSetup *arg1, u8 arg2, s32 arg
     }
     return result;
 }
-void func_15199834(CharacterFlamethrowerActor *arg0) {
-    CharacterFlamethrowerLocal sp18;
+void func_15199834(CharacterFlamethrowerActor *actor) {
+    CharacterFlamethrowerLocal payload;
 
-    if (arg0 != 0) {
-        sp18.actor = arg0;
-        sp18.unk4 = arg0->unk3B;
-        func_15147D64(&sp18, 0x26, arg0);
+    if (actor != 0) {
+        payload.actor = actor;
+        payload.uniqueId = actor->uniqueId;
+        func_15147D64(&payload, 0x26, actor);
     }
 }
 void func_1519986C(CharacterFlamethrowerActor *actor, CharacterFlamethrowerEvent *event, u8 kind) {
@@ -2014,32 +2010,32 @@ void func_1519986C(CharacterFlamethrowerActor *actor, CharacterFlamethrowerEvent
         }
     }
 }
-void func_15199928(void *arg0) {
-    func_15199980(arg0);
-    func_151478F4(arg0);
+void func_15199928(void *actor) {
+    func_15199980(actor);
+    func_151478F4(actor);
 }
-void func_15199954(void *arg0) {
-    func_15199980(arg0);
-    func_15147928(arg0);
+void func_15199954(void *actor) {
+    func_15199980(actor);
+    func_15147928(actor);
 }
-void func_15199980(void *arg0) {
-    CharacterFlamethrowerState *var_v1;
-    s8 temp_v0;
-    s8 temp_v0_2;
-    void *temp_a0;
+void func_15199980(void *actor) {
+    CharacterFlamethrowerState *state;
+    s8 hookIndexA;
+    s8 hookIndexB;
+    void *attached;
 
-    var_v1 = ((CharacterFlamethrowerActor *)arg0)->state;
-    temp_v0 = var_v1->unk39;
-    if (temp_v0 != -1) {
-        D_8008F8C0[temp_v0]();
+    state = ((CharacterFlamethrowerActor *)actor)->state;
+    hookIndexA = state->unk39;
+    if (hookIndexA != -1) {
+        D_8008F8C0[hookIndexA]();
     }
-    temp_v0_2 = var_v1->unk36;
-    if (temp_v0_2 != -1) {
-        D_8008F8B4[temp_v0_2](arg0);
+    hookIndexB = state->unk36;
+    if (hookIndexB != -1) {
+        D_8008F8B4[hookIndexB](actor);
     }
-    temp_a0 = var_v1->unk148;
-    if (temp_a0 != 0) {
-        func_1516972C(temp_a0);
+    attached = state->unk148;
+    if (attached != 0) {
+        func_1516972C(attached);
     }
     return;
 }
@@ -2069,7 +2065,7 @@ extern s32 (*D_8008F8C4[])(CharacterFlamethrowerActor *);
 extern void (*D_8008F8BC[])(CharacterFlamethrowerActor *);
 void func_1519BE1C(Vec3f *, Vec3f *, f32, f32);
 
-s32 func_15199A10(CharacterFlamethrowerActor *arg0) {
+s32 func_15199A10(CharacterFlamethrowerActor *actor) {
     CharacterFlamethrowerMovingPoint *point;
     s32 index;
     CharacterFlamethrowerState *state;
@@ -2077,31 +2073,31 @@ s32 func_15199A10(CharacterFlamethrowerActor *arg0) {
     CharacterFlamethrowerShortPosition *position;
     CharacterFlamethrowerMovingPoint *head;
 
-    state = arg0->state;
-    points = arg0->points;
+    state = actor->state;
+    points = actor->points;
     state->flags150 &= ~0x10;
-    if ((arg0->unk2C < 2) && (arg0->flags1E & 8)) {
+    if ((actor->point_count < 2) && (actor->flags1E & 8)) {
         return 0;
     }
-    if ((state->callback48 != -1) && (D_8008F8C4[state->callback48](arg0) == 0)) {
+    if ((state->callback48 != -1) && (D_8008F8C4[state->callback48](actor) == 0)) {
         return 0;
     }
-    index = arg0->point_end;
-    if (index != arg0->point_index) {
+    index = actor->point_end;
+    if (index != actor->point_index) {
         do {
             index--;
             if (index < 0) {
-                index = arg0->point_capacity - 1;
+                index = actor->point_capacity - 1;
             }
             point = (CharacterFlamethrowerMovingPoint *)(index * 0x28 + points);
             func_1519BE1C(&point->position, &point->velocity, state->gravity, frameDelta);
             point->size += state->size_rate * frameDelta;
-        } while (index != arg0->point_index);
+        } while (index != actor->point_index);
     }
     {
         CharacterFlamethrowerAttachment *attachment = (CharacterFlamethrowerAttachment *)state->unk148;
-        if ((attachment != 0) && (arg0->unk2C >= 2)) {
-            s32 idx = arg0->point_index;
+        if ((attachment != 0) && (actor->point_count >= 2)) {
+            s32 idx = actor->point_index;
             position = attachment->position;
             head = (CharacterFlamethrowerMovingPoint *)(idx * 0x28 + points);
             position->x = (s16)(s32)head->position.x;
@@ -2110,15 +2106,15 @@ s32 func_15199A10(CharacterFlamethrowerActor *arg0) {
         }
     }
     if (state->callback38 != -1) {
-        D_8008F8BC[state->callback38](arg0);
+        D_8008F8BC[state->callback38](actor);
     }
     state->flags150 &= ~1;
-    if (arg0->unk2C > 0) {
-        arg0->last_position = ((CharacterFlamethrowerMovingPoint *)points)[arg0->point_index].position;
+    if (actor->point_count > 0) {
+        actor->last_position = ((CharacterFlamethrowerMovingPoint *)points)[actor->point_index].position;
     } else {
-        arg0->last_position.x = 0.0f;
-        arg0->last_position.y = 0.0f;
-        arg0->last_position.z = 0.0f;
+        actor->last_position.x = 0.0f;
+        actor->last_position.y = 0.0f;
+        actor->last_position.z = 0.0f;
     }
     return 1;
 }
@@ -2675,7 +2671,7 @@ s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, s32, void *, void *, void *
 extern void (*D_8008F8A8[])(void *);
 extern u8 D_800A4AA0[];
 
-s32 func_1519A9A4(FxCfA9A4Actor *arg0) {
+s32 func_1519A9A4(FxCfA9A4Actor *actor) {
     FxCfA9A4State *state;
     FxCfA9A4Point *points;
     FxCfA9A4Point *cur;
@@ -2726,17 +2722,17 @@ s32 func_1519A9A4(FxCfA9A4Actor *arg0) {
     f32 spawnFrac;
     Vec3f jitter;
 
-    state = arg0->state;
-    points = arg0->points;
+    state = actor->state;
+    points = actor->points;
     reach = state->limit;
-    if ((state->flags150 & 4) && (arg0->count >= 2)) {
+    if ((state->flags150 & 4) && (actor->count >= 2)) {
         target = state->target;
-        if (arg0->flags1E & 2) {
-            cur = (FxCfA9A4Point *)&arg0->position;
+        if (actor->flags1E & 2) {
+            cur = (FxCfA9A4Point *)&actor->position;
         } else {
-            hitIdx = arg0->tail - 1;
+            hitIdx = actor->tail - 1;
             if (hitIdx < 0) {
-                hitIdx = arg0->capacity - 1;
+                hitIdx = actor->capacity - 1;
             }
             cur = &points[hitIdx];
         }
@@ -2751,15 +2747,15 @@ s32 func_1519A9A4(FxCfA9A4Actor *arg0) {
             reach = hitDist;
         }
     }
-    if (arg0->count >= 2) {
-        edgeIdx = arg0->tail;
+    if (actor->count >= 2) {
+        edgeIdx = actor->tail;
         state->spacing = 0.0f;
-        if (arg0->flags1E & 2) {
-            prevPt = (FxCfA9A4Point *)&arg0->position;
+        if (actor->flags1E & 2) {
+            prevPt = (FxCfA9A4Point *)&actor->position;
         } else {
             edgeIdx--;
             if (edgeIdx < 0) {
-                edgeIdx = arg0->capacity - 1;
+                edgeIdx = actor->capacity - 1;
             }
             prevPt = &points[edgeIdx];
         }
@@ -2768,7 +2764,7 @@ s32 func_1519A9A4(FxCfA9A4Actor *arg0) {
 
             edgeIdx--;
             if (edgeIdx < 0) {
-                edgeIdx = arg0->capacity - 1;
+                edgeIdx = actor->capacity - 1;
             }
             edgePt = &points[edgeIdx];
             edge.x = edgePt->position.x - prevPt->position.x;
@@ -2784,30 +2780,30 @@ s32 func_1519A9A4(FxCfA9A4Actor *arg0) {
                     edgePt->position.z -= edge.z * frac;
                     edgePt->length = edgePt->length * (1.0f - frac);
                 }
-                if (edgeIdx != arg0->head) {
+                if (edgeIdx != actor->head) {
                     do {
-                        arg0->head++;
-                        if (arg0->head == arg0->capacity) {
-                            arg0->head = 0;
+                        actor->head++;
+                        if (actor->head == actor->capacity) {
+                            actor->head = 0;
                         }
-                        arg0->count--;
-                    } while (edgeIdx != arg0->head);
+                        actor->count--;
+                    } while (edgeIdx != actor->head);
                 }
                 state->spacing = reach;
             }
             prevPt = edgePt;
-        } while (edgeIdx != arg0->head);
+        } while (edgeIdx != actor->head);
     }
-    if (arg0->count >= 2) {
+    if (actor->count >= 2) {
         fadeLen = state->spacing * state->fadeFraction;
         fadeSpan = state->spacing - fadeLen;
         fadeInv = 1.0f / fadeSpan;
         fadeAccum = 0.0f;
-        fadeIdx = arg0->tail;
+        fadeIdx = actor->tail;
         do {
             fadeIdx--;
             if (fadeIdx < 0) {
-                fadeIdx = arg0->capacity - 1;
+                fadeIdx = actor->capacity - 1;
             }
             fadePt = &points[fadeIdx];
             fadeAccum += fadePt->length;
@@ -2818,45 +2814,45 @@ s32 func_1519A9A4(FxCfA9A4Actor *arg0) {
             } else {
                 fadePt->alpha = state->alpha3A;
             }
-        } while (fadeIdx != arg0->head);
+        } while (fadeIdx != actor->head);
     }
-    if (arg0->count >= 2) {
+    if (actor->count >= 2) {
         FxCfA9A4Point *scrollPt;
 
         state->texture += state->scrollRate * frameDelta;
         state->texture = func_15144528(state->texture, 16383.0f, -16384.0f);
-        scrollIdx = arg0->tail;
+        scrollIdx = actor->tail;
         scrollAccum = 0.0f;
         do {
             scrollIdx--;
             if (scrollIdx < 0) {
-                scrollIdx = arg0->capacity - 1;
+                scrollIdx = actor->capacity - 1;
             }
             scrollPt = &points[scrollIdx];
             scrollAccum += scrollPt->length;
             scrollPt->texture = func_15144528(state->texture + scrollAccum * state->scrollStep, 16383.0f, -16384.0f);
-        } while (scrollIdx != arg0->head);
+        } while (scrollIdx != actor->head);
     }
-    if ((arg0->count >= 3) && (!(state->flags150 & 0x20) || !(state->flags150 & 0x10)) && (reach <= state->spacing)) {
-        state->emitAccum += (state->rateBase + func_150ADA68() * state->rateRange) * points[arg0->head].value * frameDelta;
+    if ((actor->count >= 3) && (!(state->flags150 & 0x20) || !(state->flags150 & 0x10)) && (reach <= state->spacing)) {
+        state->emitAccum += (state->rateBase + func_150ADA68() * state->rateRange) * points[actor->head].value * frameDelta;
         if (state->emitAccum > 1.0f) {
             spawnValue = 0.0f;
-            headIdx = arg0->head;
+            headIdx = actor->head;
             nextIdx = headIdx + 1;
-            if (nextIdx == arg0->capacity) {
+            if (nextIdx == actor->capacity) {
                 nextIdx = 0;
             }
             spawnAccum = 0.0f;
             found = 0;
             spawnPrev = 0;
             spawnLen = state->spacing * state->emitFraction;
-            spawnIdx = arg0->tail;
+            spawnIdx = actor->tail;
             do {
                 FxCfA9A4Point *spawnPt;
 
                 spawnIdx--;
                 if (spawnIdx < 0) {
-                    spawnIdx = arg0->capacity - 1;
+                    spawnIdx = actor->capacity - 1;
                 }
                 spawnPt = &points[spawnIdx];
                 spawnAccum += spawnPt->length;
@@ -2880,7 +2876,7 @@ s32 func_1519A9A4(FxCfA9A4Actor *arg0) {
                     }
                 }
                 spawnPrev = spawnPt;
-            } while (spawnIdx != arg0->head && !found);
+            } while (spawnIdx != actor->head && !found);
             packet.field8 = 0;
             packet.fieldC = 0;
             motion.d = state->motionA;
@@ -2932,7 +2928,7 @@ s32 func_1519A9A4(FxCfA9A4Actor *arg0) {
                 packet.end.z = packet.start.z + spawnDir.z;
                 packet.field44 = func_150ADA20() % (u32)(state->tintRange + 1) + state->tintBase;
                 {
-                    result = (u8 *)func_1513D2F0(&packet, D_800A4AA0, 0x1F, 0x22, 0, 0x1A, ((func_150ADA20() & 1) ? 1 : 0) | 2, 0, 0, 0x2C, arg0->flags0C, arg0->flags01);
+                    result = (u8 *)func_1513D2F0(&packet, D_800A4AA0, 0x1F, 0x22, 0, 0x1A, ((func_150ADA20() & 1) ? 1 : 0) | 2, 0, 0, 0x2C, actor->flags0C, actor->flags01);
                     if (result != 0) {
                         func_10022EC0(result + 0x110, &motion, 0x2C);
                     }
@@ -2943,19 +2939,19 @@ s32 func_1519A9A4(FxCfA9A4Actor *arg0) {
     }
     callback = state->callback35;
     if (callback != -1) {
-        D_8008F8A8[callback](arg0);
+        D_8008F8A8[callback](actor);
     }
-    if ((state->flags150 & 2) && (arg0->count >= 2)) {
-        if (arg0->flags1E & 2) {
-            midPrev = &arg0->position;
+    if ((state->flags150 & 2) && (actor->count >= 2)) {
+        if (actor->flags1E & 2) {
+            midPrev = &actor->position;
         } else {
-            midIdx = arg0->tail - 1;
+            midIdx = actor->tail - 1;
             if (midIdx < 0) {
-                midIdx = arg0->capacity - 1;
+                midIdx = actor->capacity - 1;
             }
             midPrev = &points[midIdx].position;
         }
-        cur = &points[arg0->head];
+        cur = &points[actor->head];
         func_1508B20C((cur->position.x + midPrev->x) * 0.5f, (cur->position.y + midPrev->y) * 0.5f, (cur->position.z + midPrev->z) * 0.5f, state->spacing * 0.5f);
     }
     return 1;
@@ -2976,7 +2972,7 @@ extern u8 D_80091064[];
 extern s32 D_800A4AC8[][2];
 extern s32 D_800D2C9C;
 
-Gfx *func_1519B4B8(CharacterFlamethrowerActor *arg0, Gfx *arg1, s16 arg2) {
+Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex) {
     CharacterFlamethrowerState *state;
     Vec3f next;
     Vec3f cur;
@@ -2997,23 +2993,23 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *arg0, Gfx *arg1, s16 arg2) {
     Vtx_t *vtx;
     u8 curAlpha;
 
-    if (arg0->unk2C < 2) {
-        return arg1;
+    if (actor->point_count < 2) {
+        return gdl;
     }
-    state = arg0->state;
-    records = arg0->points;
+    state = actor->state;
+    records = actor->points;
     if ((state->flags150 & 0x20) && (D_800BE616 == 0) && (state->flags150 & 0x10)) {
-        return arg1;
+        return gdl;
     }
     if (state->flags150 & 1) {
         s32 tail;
         CharacterFlamethrowerMovingPoint *first;
         CharacterFlamethrowerMovingPoint *last;
 
-        tail = arg0->point_end - 1;
-        index = arg0->point_index;
+        tail = actor->point_end - 1;
+        index = actor->point_index;
         if (tail < 0) {
-            tail = arg0->point_capacity - 1;
+            tail = actor->point_capacity - 1;
         }
         last = &records[index];
         first = &records[tail];
@@ -3025,42 +3021,42 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *arg0, Gfx *arg1, s16 arg2) {
             dx = first->position.x - last->position.x;
             dy = first->position.y - last->position.y;
             dz = first->position.z - last->position.z;
-            if (func_150A6360(&D_800BE628[arg2], D_800D9C10 + arg2 * 0x40,
+            if (func_150A6360(&D_800BE628[cameraIndex], D_800D9C10 + cameraIndex * 0x40,
                               (last->position.x + first->position.x) * 0.5f,
                               (last->position.y + first->position.y) * 0.5f,
                               (last->position.z + first->position.z) * 0.5f,
                               sqrtf(dx * dx + dz * dz), fabsf(dy) + (state->width + state->width), 20000.0f) == 0) {
-                return arg1;
+                return gdl;
             }
         }
     }
-    func_151D5D60((u8 *)arg0 + 0x84, arg2, (arg0->point_capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+    func_151D5D60((u8 *)actor + 0x84, cameraIndex, (actor->point_capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
     if (vtx == NULL) {
-        return arg1;
+        return gdl;
     }
-    camera = (Vec3f *)func_15144B34(arg2);
+    camera = (Vec3f *)func_15144B34(cameraIndex);
     flag = 1;
-    arg1 = (Gfx *)func_15142E24((s32)arg1, (s32)D_80091064, 0, 0, 0, 0, 0x6B, 0, 0, &flag, 3);
-    arg1 = func_15142B7C(arg1, 0x200005, 0x1F0600);
-    arg1 = func_1513F4E4(arg1, 0x4C, &flag);
-    arg1 = func_15142FBC(arg1, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, D_800A4AC8[3][0] | D_800A4AC8[3][1], &flag);
-    if (arg0->flags1E & 2) {
-        index = arg0->point_end - 1;
+    gdl = (Gfx *)func_15142E24((s32)gdl, (s32)D_80091064, 0, 0, 0, 0, 0x6B, 0, 0, &flag, 3);
+    gdl = func_15142B7C(gdl, 0x200005, 0x1F0600);
+    gdl = func_1513F4E4(gdl, 0x4C, &flag);
+    gdl = func_15142FBC(gdl, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, D_800A4AC8[3][0] | D_800A4AC8[3][1], &flag);
+    if (actor->flags1E & 2) {
+        index = actor->point_end - 1;
         if (index < 0) {
-            index = arg0->point_capacity - 1;
+            index = actor->point_capacity - 1;
         }
-        cur = *(Vec3f *)arg0->position;
+        cur = *(Vec3f *)actor->position;
         curWidth = state->width;
         curAlpha = state->alpha3A;
         curTexture = state->texture144;
     } else {
-        previous = arg0->point_end - 1;
+        previous = actor->point_end - 1;
         if (previous < 0) {
-            previous = arg0->point_capacity - 1;
+            previous = actor->point_capacity - 1;
         }
         index = previous - 1;
         if (index < 0) {
-            index = arg0->point_capacity - 1;
+            index = actor->point_capacity - 1;
         }
         cur = records[previous].position;
         curWidth = records[previous].size;
@@ -3158,9 +3154,9 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *arg0, Gfx *arg1, s16 arg2) {
         vtx->cn[3] = nextAlpha;
         vtx->flag = 0;
         vtx++;
-        gSPVertex(arg1++, vtx - 4, 4, 0);
-        gSP1Triangle(arg1++, 0, 1, 2, 0);
-        gSP1Triangle(arg1++, 1, 3, 2, 0);
+        gSPVertex(gdl++, vtx - 4, 4, 0);
+        gSP1Triangle(gdl++, 0, 1, 2, 0);
+        gSP1Triangle(gdl++, 1, 3, 2, 0);
         if (nextTexture < curTexture) {
             func_10022EC0(vtx, vtx - 2, 0x20);
             vtx[-2].tc[0] -= 0x8000;
@@ -3171,7 +3167,7 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *arg0, Gfx *arg1, s16 arg2) {
         previous = index;
         index--;
         if (index < 0) {
-            index = arg0->point_capacity - 1;
+            index = actor->point_capacity - 1;
         }
         cur = records[previous].position;
         next = records[index].position;
@@ -3179,68 +3175,68 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *arg0, Gfx *arg1, s16 arg2) {
         nextAlpha = records[index].alpha;
         curTexture = records[previous].texture;
         nextTexture = records[index].texture;
-    } while (previous != arg0->point_index);
-    return arg1;
+    } while (previous != actor->point_index);
+    return gdl;
 }
-void func_1519BE1C(Vec3f *arg0, Vec3f *arg1, f32 arg2, f32 arg3) {
+void func_1519BE1C(Vec3f *position, Vec3f *velocity, f32 gravity, f32 dt) {
     Vec3f temp;
 
-    temp = *arg1;
-    arg1->y = (f32) (arg1->y + (arg2 * arg3));
-    arg0->x = (f32) (arg0->x + (temp.x * arg3));
-    arg0->y = (f32) (arg0->y + ((temp.y * arg3) + (0.5f * arg2 * arg3 * arg3)));
-    arg0->z = (f32) (arg0->z + (temp.z * arg3));
+    temp = *velocity;
+    velocity->y = (f32) (velocity->y + (gravity * dt));
+    position->x = (f32) (position->x + (temp.x * dt));
+    position->y = (f32) (position->y + ((temp.y * dt) + (0.5f * gravity * dt * dt)));
+    position->z = (f32) (position->z + (temp.z * dt));
 }
-void func_1519BEB8(CharacterFlamethrowerActor *arg0) {
-    CharacterFlamethrowerState *temp_v0;
-    CharacterFlamethrowerIdentity *temp_v1;
-    s32 var_a1;
-    s32 var_a2;
-    u8 *var_t0;
-    s32 temp_a3;
+void func_1519BEB8(CharacterFlamethrowerActor *actor) {
+    CharacterFlamethrowerState *state;
+    CharacterFlamethrowerIdentity *identity;
+    s32 index;
+    s32 found;
+    u8 *ids;
+    s32 uniqueId;
 
-    temp_v0 = arg0->state;
-    temp_v1 = temp_v0->identity;
-    var_a1 = 0;
-    var_a2 = 0;
-    temp_a3 = temp_v1->unk3B;
-    var_t0 = &D_800A8A9C;
+    state = actor->state;
+    identity = state->identity;
+    index = 0;
+    found = 0;
+    uniqueId = identity->uniqueId;
+    ids = &D_800A8A9C;
     do {
-        if (temp_a3 == *var_t0) {
-            var_a2 = 1;
+        if (uniqueId == *ids) {
+            found = 1;
         } else {
-            var_a1++;
-            var_t0++;
+            index++;
+            ids++;
         }
-    } while ((var_a2 == 0) && (var_a1 < 6));
-    if (var_a2 != 0) {
-        D_800E0900[var_a1]->active = 0;
+    } while ((found == 0) && (index < 6));
+    if (found != 0) {
+        D_800E0900[index]->active = 0;
     }
 }
-void func_1519BF20(CharacterFlamethrowerActor *arg0) {
-    CharacterFlamethrowerState *temp_v0;
-    CharacterFlamethrowerIdentity *temp_v1;
-    s32 var_a1;
-    s32 var_a2;
-    u8 *var_t0;
-    s32 temp_a3;
+void func_1519BF20(CharacterFlamethrowerActor *actor) {
+    CharacterFlamethrowerState *state;
+    CharacterFlamethrowerIdentity *identity;
+    s32 index;
+    s32 found;
+    u8 *ids;
+    s32 uniqueId;
 
-    temp_v0 = arg0->state;
-    temp_v1 = temp_v0->identity;
-    var_a1 = 0;
-    var_a2 = 0;
-    temp_a3 = temp_v1->unk3B;
-    var_t0 = &D_800A8A9C;
+    state = actor->state;
+    identity = state->identity;
+    index = 0;
+    found = 0;
+    uniqueId = identity->uniqueId;
+    ids = &D_800A8A9C;
     do {
-        if (temp_a3 == *var_t0) {
-            var_a2 = 1;
+        if (uniqueId == *ids) {
+            found = 1;
         } else {
-            var_a1++;
-            var_t0++;
+            index++;
+            ids++;
         }
-    } while ((var_a2 == 0) && (var_a1 < 6));
-    if (var_a2 != 0) {
-        D_800E0900[var_a1]->active = 1;
+    } while ((found == 0) && (index < 6));
+    if (found != 0) {
+        D_800E0900[index]->active = 1;
     }
 }
 void func_1519BF8C(void) {
@@ -3251,7 +3247,7 @@ void func_1519BFBC(CharacterFlamethrowerActor *actor) {
     f32 (*points)[10] = actor->points;
     u16 sound;
 
-    if (actor->unk2C != 0) {
+    if (actor->point_count != 0) {
         sound = state->unk130;
         if (sound != 0) {
             func_1000F91C(sound, 0x7FFF, 0, 0, 0,
@@ -3260,12 +3256,12 @@ void func_1519BFBC(CharacterFlamethrowerActor *actor) {
         }
     }
 }
-void func_1519C06C(CharacterFlamethrowerActor *arg0) {
-    register CharacterFlamethrowerState *temp_v0 = arg0->state;
-    register u16 temp_a1 = temp_v0->unk130;
+void func_1519C06C(CharacterFlamethrowerActor *actor) {
+    CharacterFlamethrowerState *state = actor->state;
+    u16 sound = state->unk130;
 
-    if (temp_a1 != 0) {
-        func_100111C8(temp_a1);
+    if (sound != 0) {
+        func_100111C8(sound);
     }
 }
 typedef struct CharacterFlamethrowerLightDescriptor {
@@ -3279,8 +3275,8 @@ void *func_10022EC0(void *, const void *, u32);
 s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_800A8AF8;
 
-s32 func_1519C09C(s32 arg0, f32 *arg1, u8 arg2, u8 arg3, u8 arg4,
-                 u8 arg5, u8 arg6, s32 arg7) {
+s32 func_1519C09C(s32 ownerAddr, f32 *source, u8 lightA, u8 lightB, u8 lightC,
+                 u8 lightD, u8 option, s32 extra) {
     s32 result;
     CharacterFlamethrowerLightDescriptor descriptor;
     s32 position[3];
@@ -3289,7 +3285,7 @@ s32 func_1519C09C(s32 arg0, f32 *arg1, u8 arg2, u8 arg3, u8 arg4,
 
     values[0] = 35.0f;
     values[1] = 5.0f;
-    owner = arg0;
+    owner = ownerAddr;
     descriptor.field0 = 2;
     descriptor.field1 = 2;
     descriptor.field2 = 0x12C;
@@ -3300,27 +3296,27 @@ s32 func_1519C09C(s32 arg0, f32 *arg1, u8 arg2, u8 arg3, u8 arg4,
     values[5] = 7.0f;
     values[6] = D_800A8AF8;
     values[7] = 127.0f;
-    position[0] = (s32)arg1[0];
-    position[1] = (s32)arg1[1];
-    position[2] = (s32)arg1[2];
-    result = func_151602C0((u8 *)&descriptor, position, arg2, arg3, arg4,
-                          arg5, 0xFF, 0, 0x24, arg6, arg7);
+    position[0] = (s32)source[0];
+    position[1] = (s32)source[1];
+    position[2] = (s32)source[2];
+    result = func_151602C0((u8 *)&descriptor, position, lightA, lightB, lightC,
+                          lightD, 0xFF, 0, 0x24, option, extra);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x20);
         func_10022EC0((u8 *)result + 0x38, &owner, 4);
     }
     return result;
 }
-void func_1519C200(CharacterFlamethrowerContext *arg0) {
-    func_1519C258(arg0);
-    func_151617C4(arg0);
+void func_1519C200(CharacterFlamethrowerContext *context) {
+    func_1519C258(context);
+    func_151617C4(context);
 }
-void func_1519C22C(CharacterFlamethrowerContext *arg0) {
-    func_1519C258(arg0);
-    func_151617E4(arg0);
+void func_1519C22C(CharacterFlamethrowerContext *context) {
+    func_1519C258(context);
+    func_151617E4(context);
 }
-void func_1519C258(CharacterFlamethrowerContext *arg0) {
-    void *state = arg0->actor->state;
+void func_1519C258(CharacterFlamethrowerContext *context) {
+    void *state = context->actor->state;
 
     ((CharacterFlamethrowerState *)state)->unk148 = 0;
 }
@@ -3342,7 +3338,7 @@ typedef struct CharacterFlamethrowerMotion {
 
 extern f32 frameDeltaInverse;
 
-s32 func_1519C26C(CharacterFlamethrowerMotion *arg0) {
+s32 func_1519C26C(CharacterFlamethrowerMotion *motion) {
     f32 time_squared;
     Vec3f first;
     Vec3f second;
@@ -3350,12 +3346,12 @@ s32 func_1519C26C(CharacterFlamethrowerMotion *arg0) {
     Vec3f second_acceleration;
     CharacterFlamethrowerVelocity *velocity;
 
-    velocity = &arg0->motion;
+    velocity = &motion->motion;
     time_squared = frameDelta * frameDelta;
     first = velocity->first;
-    second = arg0->motion.second;
-    arg0->motion.first.y += arg0->motion.gravity * frameDelta;
-    arg0->motion.second.y += arg0->motion.gravity * frameDelta;
+    second = motion->motion.second;
+    motion->motion.first.y += motion->motion.gravity * frameDelta;
+    motion->motion.second.y += motion->motion.gravity * frameDelta;
     {
         s32 steps;
 
@@ -3374,29 +3370,29 @@ s32 func_1519C26C(CharacterFlamethrowerMotion *arg0) {
     second_acceleration.x = (velocity->second.x - second.x) * frameDeltaInverse;
     second_acceleration.y = (velocity->second.y - second.y) * frameDeltaInverse;
     second_acceleration.z = (velocity->second.z - second.z) * frameDeltaInverse;
-    arg0->position.x += first.x * frameDelta + 0.5f * first_acceleration.x * time_squared;
-    arg0->position.y += first.y * frameDelta + 0.5f * first_acceleration.y * time_squared;
-    arg0->position.z += first.z * frameDelta + 0.5f * first_acceleration.z * time_squared;
-    arg0->second_position.x += second.x * frameDelta + 0.5f * second_acceleration.x * time_squared;
-    arg0->second_position.y += second.y * frameDelta + 0.5f * second_acceleration.y * time_squared;
-    arg0->second_position.z += second.z * frameDelta + 0.5f * second_acceleration.z * time_squared;
+    motion->position.x += first.x * frameDelta + 0.5f * first_acceleration.x * time_squared;
+    motion->position.y += first.y * frameDelta + 0.5f * first_acceleration.y * time_squared;
+    motion->position.z += first.z * frameDelta + 0.5f * first_acceleration.z * time_squared;
+    motion->second_position.x += second.x * frameDelta + 0.5f * second_acceleration.x * time_squared;
+    motion->second_position.y += second.y * frameDelta + 0.5f * second_acceleration.y * time_squared;
+    motion->second_position.z += second.z * frameDelta + 0.5f * second_acceleration.z * time_squared;
     return 1;
 }
 
-s32 func_1519C4E4(u8 *arg0) {
+s32 func_1519C4E4(u8 *effect) {
     typedef struct Damping { u8 pad0[0x24]; f32 factor; s16 threshold, multiplier; } Damping;
-    Damping *damping = (Damping *)(arg0 + 0x110);
+    Damping *damping = (Damping *)(effect + 0x110);
     s32 i;
 
     for (i = frameTicks; i > 0; i--) {
-        *(f32 *)(arg0 + 0x2C) -= *(f32 *)(arg0 + 0x2C) * damping->factor;
-        *(f32 *)(arg0 + 0x30) -= *(f32 *)(arg0 + 0x30) * damping->factor;
+        *(f32 *)(effect + 0x2C) -= *(f32 *)(effect + 0x2C) * damping->factor;
+        *(f32 *)(effect + 0x30) -= *(f32 *)(effect + 0x30) * damping->factor;
     }
-    if (*(s16 *)(arg0 + 0x1C) < damping->threshold) {
-        s32 limit = *(s16 *)(arg0 + 0x1C) * damping->multiplier;
+    if (*(s16 *)(effect + 0x1C) < damping->threshold) {
+        s32 limit = *(s16 *)(effect + 0x1C) * damping->multiplier;
 
-        if (limit < arg0[0x5C]) {
-            arg0[0x5C] = limit;
+        if (limit < effect[0x5C]) {
+            effect[0x5C] = limit;
         }
     }
     return 1;
@@ -3418,7 +3414,7 @@ typedef struct CharacterFlamethrowerVertex {
 void func_15145548(void *, void *, void *, void *, f32 *);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 
-void *func_1519C56C(CharacterFlamethrowerRibbon *arg0, s16 arg1) {
+void *func_1519C56C(CharacterFlamethrowerRibbon *ribbon, s16 cameraIndex) {
     CharacterFlamethrowerVertex *output;
     void *result;
     s32 camera;
@@ -3431,27 +3427,27 @@ void *func_1519C56C(CharacterFlamethrowerRibbon *arg0, s16 arg1) {
     f32 lengthSquared;
     u8 fresh;
 
-    func_151D5D60((u8 *)arg0 + 0x100, arg1, 0x40, (void **)&output, &fresh);
+    func_151D5D60((u8 *)ribbon + 0x100, cameraIndex, 0x40, (void **)&output, &fresh);
     result = output;
     if (output != NULL) {
         if (fresh != 0) {
-            func_10022EC0(*(void **)((u8 *)arg0 + arg1 * 4 + 0x100), (u8 *)arg0 + 0xC0, 0x40);
-            func_10022EC0(*(u8 **)((u8 *)arg0 + arg1 * 4 + 0x100) + 0x40, (u8 *)arg0 + 0xC0, 0x40);
+            func_10022EC0(*(void **)((u8 *)ribbon + cameraIndex * 4 + 0x100), (u8 *)ribbon + 0xC0, 0x40);
+            func_10022EC0(*(u8 **)((u8 *)ribbon + cameraIndex * 4 + 0x100) + 0x40, (u8 *)ribbon + 0xC0, 0x40);
         }
     } else {
         return NULL;
     }
-    camera = func_15144B34(arg1);
-    direction.x = arg0->end.x - arg0->start.x;
-    direction.y = arg0->end.y - arg0->start.y;
-    direction.z = arg0->end.z - arg0->start.z;
-    endpoint.x = arg0->start.x + direction.x * arg0->fraction;
-    endpoint.y = arg0->start.y + direction.y * arg0->fraction;
-    endpoint.z = arg0->start.z + direction.z * arg0->fraction;
-    direction.x = endpoint.x - arg0->start.x;
-    direction.y = endpoint.y - arg0->start.y;
-    direction.z = endpoint.z - arg0->start.z;
-    func_15145548(&arg0->start, &direction, (void *)camera, &closest, &parameter);
+    camera = func_15144B34(cameraIndex);
+    direction.x = ribbon->end.x - ribbon->start.x;
+    direction.y = ribbon->end.y - ribbon->start.y;
+    direction.z = ribbon->end.z - ribbon->start.z;
+    endpoint.x = ribbon->start.x + direction.x * ribbon->fraction;
+    endpoint.y = ribbon->start.y + direction.y * ribbon->fraction;
+    endpoint.z = ribbon->start.z + direction.z * ribbon->fraction;
+    direction.x = endpoint.x - ribbon->start.x;
+    direction.y = endpoint.y - ribbon->start.y;
+    direction.z = endpoint.z - ribbon->start.z;
+    func_15145548(&ribbon->start, &direction, (void *)camera, &closest, &parameter);
     x = closest.x - ((f32 *)camera)[0];
     y = closest.y - ((f32 *)camera)[1];
     z = closest.z - ((f32 *)camera)[2];
@@ -3462,7 +3458,7 @@ void *func_1519C56C(CharacterFlamethrowerRibbon *arg0, s16 arg1) {
     if (lengthSquared != 0.0f) {
         f32 scale;
 
-        scale = arg0->width / sqrtf(lengthSquared);
+        scale = ribbon->width / sqrtf(lengthSquared);
         crossX *= scale;
         crossY *= scale;
         crossZ *= scale;
@@ -3471,14 +3467,14 @@ void *func_1519C56C(CharacterFlamethrowerRibbon *arg0, s16 arg1) {
         crossY = 0.0f;
         crossZ = 0.0f;
     }
-    output->x = (s32)(arg0->start.x + crossX);
-    output->y = (s32)(arg0->start.y + crossY);
-    output->z = (s32)(arg0->start.z + crossZ);
+    output->x = (s32)(ribbon->start.x + crossX);
+    output->y = (s32)(ribbon->start.y + crossY);
+    output->z = (s32)(ribbon->start.z + crossZ);
     output->flags = 0;
     output++;
-    output->x = (s32)(arg0->start.x - crossX);
-    output->y = (s32)(arg0->start.y - crossY);
-    output->z = (s32)(arg0->start.z - crossZ);
+    output->x = (s32)(ribbon->start.x - crossX);
+    output->y = (s32)(ribbon->start.y - crossY);
+    output->z = (s32)(ribbon->start.z - crossZ);
     output->flags = 0;
     output++;
     output->x = (s32)(endpoint.x - crossX);
@@ -3492,26 +3488,26 @@ void *func_1519C56C(CharacterFlamethrowerRibbon *arg0, s16 arg1) {
     output->flags = 0;
     return result;
 }
-s32 func_1519C910(CharacterFlamethrowerActor *arg0) {
-    register CharacterFlamethrowerState *temp_v0 = arg0->state;
-    register CharacterFlamethrowerIdentity *temp_v1 = temp_v0->identity;
-    u16 temp_a1 = temp_v1->unk84;
+s32 func_1519C910(CharacterFlamethrowerActor *actor) {
+    CharacterFlamethrowerState *state = actor->state;
+    CharacterFlamethrowerIdentity *identity = state->identity;
+    u16 identityId = identity->unk84;
 
-    if ((temp_a1 != temp_v0->unk158) && (temp_a1 != temp_v0->unk15C)) {
+    if ((identityId != state->unk158) && (identityId != state->unk15C)) {
         return 0;
     }
     return 1;
 }
-s32 func_1519C948(s32 arg0) {
-    func_1519CDB0((CharacterFlamethrowerActor *)arg0, 0.25f, 0x1C);
+s32 func_1519C948(s32 actorAddr) {
+    func_1519CDB0((CharacterFlamethrowerActor *)actorAddr, 0.25f, 0x1C);
     return 0;
 }
-s32 func_1519C970(s32 arg0) {
-    func_1519CDB0((CharacterFlamethrowerActor *)arg0, 0.5f, 0x1D);
+s32 func_1519C970(s32 actorAddr) {
+    func_1519CDB0((CharacterFlamethrowerActor *)actorAddr, 0.5f, 0x1D);
     return 0;
 }
-s32 func_1519C998(s32 arg0) {
-    func_1519CDB0((CharacterFlamethrowerActor *)arg0, 0.2f, 0x1D);
+s32 func_1519C998(s32 actorAddr) {
+    func_1519CDB0((CharacterFlamethrowerActor *)actorAddr, 0.2f, 0x1D);
     return 0;
 }
 typedef union {
@@ -3644,7 +3640,7 @@ extern f32 D_800A8B68;
 extern f32 D_800A8B6C;
 extern f32 D_800A8B70;
 
-void func_1519C9C4(void *arg0) {
+void func_1519C9C4(void *effect) {
     void *result;
     CharacterFlamethrowerPreset preset;
     CharacterFlamethrowerIdentity *owner;
@@ -3654,9 +3650,9 @@ void func_1519C9C4(void *arg0) {
 
     firstScale = 0.1f;
     secondScale = 0.05f;
-    owner = *(CharacterFlamethrowerIdentity **)((u8 *)arg0 + 0x28);
+    owner = *(CharacterFlamethrowerIdentity **)((u8 *)effect + 0x28);
     preset.values.field004 = owner;
-    preset.values.field008 = owner->unk3B;
+    preset.values.field008 = owner->uniqueId;
     preset.values.field010 = -147.0f;
     preset.values.field014 = 54.0f;
     preset.values.field01C = -228.0f;
@@ -3744,19 +3740,19 @@ void func_1519C9C4(void *arg0) {
     preset.values.field10C = 43.0f;
     preset.values.field110 = -0.25f;
     preset.values.field114 = D_800A8B70;
-    result = func_151994B8(8, &preset.setup, ((u8 *)arg0)[0xC], ((u8 *)arg0)[1]);
+    result = func_151994B8(8, &preset.setup, ((u8 *)effect)[0xC], ((u8 *)effect)[1]);
     if (result != NULL) {
         state = ((CharacterFlamethrowerActor *)result)->state;
-        func_10022EC0((u8 *)state + 0x158, (u8 *) arg0 + 0x30, 8U);
+        func_10022EC0((u8 *)state + 0x158, (u8 *) effect + 0x30, 8U);
     }
 }
-void func_1519CD64(void *arg0) {
-    void *temp_v0;
+void func_1519CD64(void *effect) {
+    void *owner;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x28);
-    if ((*(s32 *)((u8 *)temp_v0) == 0) || (*(u8 *)((u8 *)temp_v0 + 4) == 0xFF) || (*(u8 *)((u8 *)arg0 + 0x2C) != *(u8 *)((u8 *)temp_v0 + 0x3B))) {
-        *(s16 *)((u8 *)arg0 + 0xE) = -1;
-        ((u8 *)arg0)[0xD] |= 1;
+    owner = *(void **)((u8 *)effect + 0x28);
+    if ((*(s32 *)((u8 *)owner) == 0) || (*(u8 *)((u8 *)owner + 4) == 0xFF) || (*(u8 *)((u8 *)effect + 0x2C) != *(u8 *)((u8 *)owner + 0x3B))) {
+        *(s16 *)((u8 *)effect + 0xE) = -1;
+        ((u8 *)effect)[0xD] |= 1;
     }
 }
 typedef struct CharacterFlamethrowerTrailPoint {
@@ -3768,7 +3764,7 @@ typedef struct CharacterFlamethrowerTrailPoint {
 
 void func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 
-void func_1519CDB0(CharacterFlamethrowerActor *arg0, f32 arg1, s32 arg2) {
+void func_1519CDB0(CharacterFlamethrowerActor *actor, f32 spacingFraction, s32 effectKind) {
     f32 spacing;
     f32 factor;
     f32 total;
@@ -3780,20 +3776,20 @@ void func_1519CDB0(CharacterFlamethrowerActor *arg0, f32 arg1, s32 arg2) {
     CharacterFlamethrowerIdentity *identity;
     f32 *previous;
 
-    state = arg0->state;
-    points = arg0->points;
-    previous = arg0->position;
-    if (arg0->unk2C >= 2) {
+    state = actor->state;
+    points = actor->points;
+    previous = actor->position;
+    if (actor->point_count >= 2) {
         f32 interpolated_z;
         total = 0.0f;
-        spacing = state->spacing * arg1;
-        index = arg0->point_end;
+        spacing = state->spacing * spacingFraction;
+        index = actor->point_end;
         next = 0.0f;
         do {
             f32 distance;
             index--;
             if (index < 0) {
-                index = arg0->point_capacity - 1;
+                index = actor->point_capacity - 1;
             }
             point = (CharacterFlamethrowerTrailPoint *)(index * 0x28 + points);
             distance = point->distance;
@@ -3803,12 +3799,12 @@ void func_1519CDB0(CharacterFlamethrowerActor *arg0, f32 arg1, s32 arg2) {
                 factor = (total - next) / distance;
                 func_1505D1C4(((previous[0] - point->position[0]) * factor) + point->position[0],
                     ((previous[1] - point->position[1]) * factor) + point->position[1],
-                    (interpolated_z = ((previous[2] - point->position[2]) * factor) + point->position[2]), arg2,
+                    (interpolated_z = ((previous[2] - point->position[2]) * factor) + point->position[2]), effectKind,
                     ((s32)identity - (s32)actors) / 0x32C,
                     identity->unk76, 0, 0);
                 next += spacing;
             }
             previous = point->position;
-        } while (index != arg0->point_index);
+        } while (index != actor->point_index);
     }
 }
