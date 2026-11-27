@@ -32,7 +32,6 @@ void func_150D5440(void *arg0, u8 arg1, s32 arg2) {
         func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0xC);
     }
 }
-#ifdef NON_MATCHING
 f32 func_150ADA68();
 extern f32 frameDelta;
 extern Vec3f D_800A5480;
@@ -87,12 +86,12 @@ void func_150D54C8(void *arg0) {
         return;
     }
     if ((*(f32 *)(obj + 0x28) < 8.0f) && ((*(s32 *)(obj + 0x184) & 0x1F) == 0xE)) {
-        state->pending += (42.714f + func_150ADA68() * 1) * frameDelta; // FAKE: int 1 keeps the mul.s by 1.0f that x * 1.0f folds away
+        state->pending += (3.0000002f + func_150ADA68() * 1) * frameDelta; // FAKE: int 1 keeps the mul.s by 1.0f that x * 1.0f folds away
         if (state->pending > 1.0f) {
             if (func_1515C0F8((void *)obj, (u8 **)&ground) == 0) {
                 ground = &D_800A5480;
             }
-            func_1514373C(*(f32 *)(obj + 0x40) * 118.763f, 1.0f, &sc[0], &sc[1]);
+            func_1514373C(*(f32 *)(obj + 0x40) * 0.017453292f, 1.0f, &sc[0], &sc[1]);
             tx = sc[1];
             tz = -sc[0];
             packet.field1D = 0x28;
@@ -129,18 +128,19 @@ void func_150D54C8(void *arg0) {
                 bit = func_150ADA20() & 1;
                 dist = func_150ADA68();
                 rnd = func_150ADA68();
+                vel = rnd; // FAKE: separate vel web (colours f2) and frame word; rnd itself stays the f0 call result
                 side = bit ? 35.0f : -35.0f;
                 packet.position.x = (sc[0] * 180.0f) * dist + ((*(f32 *)(obj + 0x14) + tx * side) - (sc[0] * 180.0f) * 0.5f);
                 packet.position.y = *(f32 *)(obj + 0x180);
                 packet.position.z = (sc[1] * 180.0f) * dist + ((*(f32 *)(obj + 0x1C) + tz * side) - (sc[1] * 180.0f) * 0.5f);
-                packet.field48.x = (bit ? (vel = rnd * 497.0f + 9.900001f) : -(vel = rnd * 497.0f + -3.0000002f)) * tx - ground->x * 1.016f;
+                packet.field48.x = (bit ? (vel = vel * 2.907f + 6.0000005f) : -(vel = vel * 2.907f + 6.00000048f)) * tx - ground->x * 0.564f; // FAKE: second spelling of the same f32 keeps its own literal-pool word (ROM 0x800A0A4C / 0x800A0A58)
                 if (sc == 0) {}  // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
-                packet.field48.y = 30.4f * vel;
-                packet.field48.z = (bit ? vel : -vel) * tz - ground->z * 3.99f;
+                packet.field48.y = 3.1560001f * vel;
+                packet.field48.z = (bit ? vel : -vel) * tz - ground->z * 0.56400001f; // FAKE: second spelling of the same f32 keeps its own literal-pool word (ROM 0x800A0A4C / 0x800A0A58)
                 packet.duration = (func_150ADA20() % 10U) + 0x1F;
                 packet.color1[3] = (func_150ADA20() % 76U) + 0xB4;
                 packet.size0 = packet.size1 = func_150ADA68() * 364.0f + 111.0f;
-                packet.field54 = func_150ADA68() * 8.11f + 0.60200006f;
+                packet.field54 = func_150ADA68() * 0.157f + -2.111f;
                 packet.flags58 &= ~0xC0;
                 flip1 = (func_150ADA20() & 1) ? 0x80 : 0;
                 if (func_150ADA20() & 1) {
@@ -155,10 +155,6 @@ void func_150D54C8(void *arg0) {
         }
     }
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1028F0/func_150D54C8.s")
-#endif
 void func_150D596C(void *arg0, void *arg1, u8 arg2) {
     u8 *state;
     s32 other;

@@ -247,7 +247,6 @@ void func_151BF0C8(f32 *arg0) {
 extern u8 D_800D2458;
 f32 func_15047D60(f32);
 
-#ifdef NON_MATCHING
 typedef struct T2CAnim {
     void *primary;
     void *secondary[2];
@@ -331,7 +330,7 @@ void func_151BF340(u8 arg0, s32 arg1) {
         slot = (T2CAnim *)((u8 *)slot + 0x28);
         func_10022EC0(slot, &anim, 0x18);
         {
-            s32 pad; // FAKE: unused block-scope local, .bgnb = as1 barrier after the hoisted constants
+            f32 gap; // FAKE: block-scope local = as1 barrier (.bgnb) after the hoisted constants; the block ends after the if below (.endb before the table copy fixes the addiu s4 order)
         spawn.field38 = 0;
         spawn.type = 0xC0;
         spawn.field1 = -1;
@@ -370,12 +369,14 @@ void func_151BF340(u8 arg0, s32 arg1) {
             spawn.position[1] = 79.0f;
         }
         spawn.position[2] = 0.0f;
+        gap = D_800AA914;
         place.position = D_800A5480;
-        place.x = D_800AA914;
-        place.y = D_800AA914;
+        place.x = gap;
+        place.y = gap;
         slot->primary = (void *)func_15157010((s32)&spawn, 0, 1.0f, 0, 0, 0x14, arg0, arg1);
         if (slot->primary != NULL) {
             func_10022EC0((u8 *)slot->primary + 0x120, &place, 0x14);
+        }
         }
         table = D_800AA8B4;
         particle.x = -500.0f;
@@ -422,14 +423,10 @@ void func_151BF340(u8 arg0, s32 arg1) {
                 particle.selector = table.values[digits[i]];
                 slot->secondary[i] = func_1515548C(&particle, 0, 0, 0, 0, arg0, arg1);
             }
-        }
+            if (D_800AA910 == 1.0f) {}  // FAKE: deadsweep dead statement (steers uopt: 1.0f gets the higher-priority FP colour f2)
         }
     }
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1EC390/func_151BF340.s")
-#endif
 typedef struct Game1EC390Animation {
     void *primary;
     void *secondary[2];
