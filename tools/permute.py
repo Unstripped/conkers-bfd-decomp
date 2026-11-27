@@ -449,6 +449,44 @@ def deduplicate_externs(source: str, func_name: str) -> str:
     return "\n".join(new_lines)
 
 
+_INTRINSIC = re.compile(r"^\s*#\s*pragma\s+intrinsic\s*\(\s*(\w+)\s*\)\s*$")
+
+
+def hoist_intrinsic_pragmas(source: str) -> str:
+    """Move each `#pragma intrinsic(NAME)` and the prototype of NAME right before it to just after
+    the source's leading `#include` block: cfe rejects an intrinsic pragma whose text lies past ~32 KB
+    of the preprocessed base.c with a Syntax Error (sqrtf at base.c line 1361 of game_13D350)."""
+    lines = source.splitlines()
+    first_code = next((i for i, l in enumerate(lines)
+                       if l.strip() and not l.lstrip().startswith(("#", "/", "*"))), len(lines))
+    leading = [i for i, l in enumerate(lines[:first_code]) if l.lstrip().startswith("#include")]
+    if not leading:
+        return source
+    anchor = leading[-1]
+    moved, drop = [], set()
+    for i, line in enumerate(lines):
+        m = _INTRINSIC.match(line)
+        if not m or i <= anchor:
+            continue
+        proto = re.compile(rf"^[A-Za-z_][\w \t\*]*\b{re.escape(m.group(1))}\s*\([^;{{}}]*\)\s*;\s*$")
+        j = i - 1
+        while j > anchor and not lines[j].strip():
+            j -= 1
+        if j <= anchor or j in drop or not proto.match(lines[j]):
+            continue
+        moved += [lines[j], line]
+        drop.update((j, i))
+    if not moved:
+        return source
+    out = []
+    for i, line in enumerate(lines):
+        if i not in drop:
+            out.append(line)
+        if i == anchor:
+            out += moved
+    return "\n".join(out)
+
+
 _CONTROL_HEADER = re.compile(r"(?<![\w.>])(?:if|while|for|switch)\s*\(\)$")
 _LEADING_KEYWORD = re.compile(r"(else|do)\b\s*(.+)")
 _LEADING_LABEL = re.compile(r"((?:case\b[^:]*|default|[A-Za-z_]\w*)\s*:)(?!:)\s*(.+)")
@@ -917,6 +955,7 @@ def cmd_setup(args: argparse.Namespace) -> None:
     combined = deduplicate_externs(combined, func)
     combined = strip_other_fns(combined, func)
     combined = re.sub(r"#pragma\s+GLOBAL_ASM\([^\)]*\)", "", combined)
+    combined = hoist_intrinsic_pragmas(combined)
 
     extra_flags = include_flags(cflags, headers)
     if use_non_matching and "-DNON_MATCHING" not in extra_flags:
