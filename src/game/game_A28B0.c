@@ -1033,11 +1033,11 @@ void func_15077B80(void) {
 struct127 *func_1505F0AC(s32);
 
 void func_15077BB4(void) {
-    void *temp_v0;
+    void *actor;
 
-    temp_v0 = func_1505F0AC(D_800D1891);
-    *(s32 *)((u8 *)temp_v0 + 0x218) = 0;
-    *(u8 *)((u8 *)temp_v0 + 0x232) = (u8) D_800D1890;
+    actor = func_1505F0AC(D_800D1891);
+    *(s32 *)((u8 *)actor + 0x218) = 0;
+    *(u8 *)((u8 *)actor + 0x232) = (u8) D_800D1890;
 }
 void func_15077BE4(void) {
     s32 mask;
@@ -1133,13 +1133,13 @@ void func_15077F64(void) {
 }
 
 void func_15078074(void) {
-    f32 temp_fs0;
-    s32 var_s0;
-    s32 *var_s1;
+    f32 range;
+    s32 i;
+    s32 *entry;
 
-    temp_fs0 = (f32) (D_800D1893 * 8);
-    for (var_s0 = 0, var_s1 = &actors; var_s0 < 0x19; var_s0++, var_s1 = (s32 *) ((u8 *) var_s1 + 0x32C)) {
-        if ((*var_s1 != 0) && (var_s0 != currentActorIndex) && (func_1505A6F8(currentActor, var_s1) < temp_fs0)) {
+    range = (f32) (D_800D1893 * 8);
+    for (i = 0, entry = &actors; i < 0x19; i++, entry = (s32 *) ((u8 *) entry + 0x32C)) {
+        if ((*entry != 0) && (i != currentActorIndex) && (func_1505A6F8(currentActor, entry) < range)) {
             func_15075400((s32) D_800D1890);
             return;
         }
@@ -1186,32 +1186,32 @@ void func_150782E8(void) {
 }
 
 void func_15078358(void) {
-    s32 temp_v0;
+    s32 slot;
 
-    temp_v0 = func_15083FB0(D_800D1890);
-    currentActor->targetSlot = temp_v0;
-    if (temp_v0 == -1) {
+    slot = func_15083FB0(D_800D1890);
+    currentActor->targetSlot = slot;
+    if (slot == -1) {
         currentActor->targetSlot = 0;
     }
 }
 extern f32 D_800CC2E8;
 
 void func_1507839C(void) {
-    f32 var_fv0;
-    f32 var_fv1;
+    f32 measured;
+    f32 threshold;
 
     if (D_800D1892 == 0) {
-        var_fv0 = func_1505A6F8(currentActor, (s32 *)((u8 *)&actors + currentActor->targetSlot * 0x32C));
+        measured = func_1505A6F8(currentActor, (s32 *)((u8 *)&actors + currentActor->targetSlot * 0x32C));
     } else if (D_800D1892 == 1) {
-        var_fv0 = func_1505A72C(currentActor, (s32 *)((u8 *)&actors + currentActor->targetSlot * 0x32C));
+        measured = func_1505A72C(currentActor, (s32 *)((u8 *)&actors + currentActor->targetSlot * 0x32C));
     } else {
-        var_fv0 = fabsf(currentActor->position_y - *(f32 *)((u8 *)&D_800CC2E8 + currentActor->targetSlot * 0x32C));
+        measured = fabsf(currentActor->position_y - *(f32 *)((u8 *)&D_800CC2E8 + currentActor->targetSlot * 0x32C));
     }
-    var_fv1 = (f32) (D_800D1893 * 8);
+    threshold = (f32) (D_800D1893 * 8);
     if (D_800D1893 == 0xFF) {
-        var_fv1 = (f32) (currentActor->field_23D * 8);
+        threshold = (f32) (currentActor->field_23D * 8);
     }
-    if (((D_800D1891 == 0) && (var_fv0 < var_fv1)) || ((D_800D1891 == 1) && (var_fv1 < var_fv0))) {
+    if (((D_800D1891 == 0) && (measured < threshold)) || ((D_800D1891 == 1) && (threshold < measured))) {
         func_15075400((s32) D_800D1890);
     }
 }
@@ -1295,16 +1295,15 @@ void func_15078900(void) {
         func_15075400((s32) D_800D1890);
     }
 }
-extern u8 D_800CC5A0[];
 
 void func_15078A08(void) {
-    void *temp_a0;
-    void *temp_v0;
+    void *source;
+    void *dest;
 
-    temp_v0 = *(void **)((u8 *)currentActor + 0x2D0);
-    temp_a0 = *(void **)(D_800CC5A0 + (currentActor->targetSlot * 0x32C));
-    *(f32 *)((u8 *)temp_v0 + 8) = *(f32 *)((u8 *)temp_a0 + 8);
-    *(f32 *)((u8 *)temp_v0 + 0xC) = *(f32 *)((u8 *)temp_a0 + 0xC);
+    dest = *(void **)((u8 *)currentActor + 0x2D0);
+    source = *(void **)(D_800CC5A0 + (currentActor->targetSlot * 0x32C));
+    *(f32 *)((u8 *)dest + 8) = *(f32 *)((u8 *)source + 8);
+    *(f32 *)((u8 *)dest + 0xC) = *(f32 *)((u8 *)source + 0xC);
 }
 extern f32 D_8009A198;
 extern u8 D_800BE9EC;
@@ -1419,8 +1418,6 @@ void func_1507900C(void) {
         func_15075400((s32) D_800D1890);
     }
 }
-s32 func_15078A60(s32);                              /* extern */
-s32 func_1507BB28(s32, s32);                         /* extern */
 
 void func_1507903C(void) {
     if (func_15078A60(0U) != 0) {
@@ -1434,7 +1431,6 @@ void func_15079090(void) {
         func_15075400((s32) D_800D1890);
     }
 }
-s32 func_1507BB28(s32, s32);
 
 void func_150790C4(void) {
     if (func_15078A60(currentActorIndex) != 0) {
@@ -1472,28 +1468,26 @@ void func_150791F0(void) {
     }
     currentActor->pad10F[0xBA] = D_800D1890;
 }
-/* Call context: func_1505A630: unique active project prototype */
 /* Call context: func_1505D024: unique active project prototype */
-s32 func_1505A630(f32, f32, s32);
 s32 func_1505D024();
 extern s32 D_800D3098;
 
 void func_15079228(void) {
-    f32 f0;
-    f32 f2;
-    struct178 *temp_v0;
-    s32 temp_v1;
-    s32 a2;
+    f32 pointX;
+    f32 pointZ;
+    struct178 *point;
+    s32 rawAngle;
+    s32 angle;
 
-    temp_v0 = (struct178 *)((u8 *)D_800D3098 + (((struct127 *)currentActor)->unk251 * sizeof(struct178)));
-    f0 = temp_v0->unk0;
-    f2 = temp_v0->unk4;
-    temp_v1 = func_1505A630(((struct127 *)currentActor)->x_position - f0, f2 - ((struct127 *)currentActor)->z_position, 0);
-    a2 = temp_v1 & 0xFFFF;
-    if (temp_v1 == 0) {
-        a2 = 1;
+    point = (struct178 *)((u8 *)D_800D3098 + (((struct127 *)currentActor)->unk251 * sizeof(struct178)));
+    pointX = point->unk0;
+    pointZ = point->unk4;
+    rawAngle = func_1505A630(((struct127 *)currentActor)->x_position - pointX, pointZ - ((struct127 *)currentActor)->z_position, 0);
+    angle = rawAngle & 0xFFFF;
+    if (rawAngle == 0) {
+        angle = 1;
     }
-    func_1505D024(currentActor, D_800D1890, a2, -1);
+    func_1505D024(currentActor, D_800D1890, angle, -1);
     ((struct127 *)currentActor)->unk218 -= 1;
     ((struct127 *)currentActor)->unk21C = 1;
 }
@@ -1505,28 +1499,28 @@ void func_150792FC(void) {
     *(u16 *)((u8 *)currentActor + 0x2F8) = (u16) (*(u16 *)((u8 *)currentActor + 0x2F8) | D_800D1890);
 }
 void func_15079334(void) {
-    u8 *temp_v1;
-    u32 temp_v0;
+    u8 *target;
+    u32 selected;
 
-    temp_v0 = currentActor->field_A8;
-    if (temp_v0 != 0) {
-        temp_v1 = (u8 *) &actors + ((temp_v0 & 0x7F) * 0x32C);
-        *(s32 *)((u8 *)temp_v1 + 0x218) = 0;
-        *(u8 *)((u8 *)temp_v1 + 0x232) = (u8) D_800D1890;
+    selected = currentActor->field_A8;
+    if (selected != 0) {
+        target = (u8 *) &actors + ((selected & 0x7F) * 0x32C);
+        *(s32 *)((u8 *)target + 0x218) = 0;
+        *(u8 *)((u8 *)target + 0x232) = (u8) D_800D1890;
     }
 }
 /* Raw callee sign-extends arg1 to 16 bits and returns its result in v0. */
 extern s32 func_1514D3B0(void *arg0, s16 arg1, s32 arg2, s32 arg3);
 
 void func_15079390(void) {
-    s32 temp_v0;
+    s32 first;
     s32 second;
     s32 third;
 
-    temp_v0 = D_800D1890;
+    first = D_800D1890;
     second = D_800D1891;
     third = D_800D1892;
-    func_1514D3B0(currentActor, temp_v0, second, third);
+    func_1514D3B0(currentActor, first, second, third);
 }
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 
@@ -1565,17 +1559,16 @@ void func_150793D8(void) {
     *(s16 *)((u8 *)D_800D2104[currentActor->pad10F[0x30]] + D_800D1890 * 8 + 8) = x;
     *(s16 *)((u8 *)D_800D2104[currentActor->pad10F[0x30]] + D_800D1890 * 8 + 0xC) = z;
 }
-extern f32 D_800CC2E8;
 
 void func_15079570(void) {
-    f32 temp_fv0;
-    f32 temp_fv1;
+    f32 distance;
+    f32 travelTime;
 
-    temp_fv0 = func_1505A6F8(currentActor, (s32 *) ((u8 *) &actors + currentActor->targetSlot * 0x32C));
+    distance = func_1505A6F8(currentActor, (s32 *) ((u8 *) &actors + currentActor->targetSlot * 0x32C));
     *(f32 *)((u8 *)currentActor + 0x44) = (f32) *(f32 *)((u8 *)currentActor + 0x3C);
-    temp_fv1 = 2.0f * (temp_fv0 / *(f32 *)((u8 *)currentActor + 0x44));
-    *(f32 *)((u8 *)currentActor + 0x20) = (f32) (*(f32 *)((u8 *)currentActor + 0x24) * temp_fv1 * 0.5f);
-    *(f32 *)((u8 *)currentActor + 0x20) += 2.0f * ((*(f32 *) ((u8 *) &D_800CC2E8 + currentActor->targetSlot * 0x32C) - currentActor->position_y) / temp_fv1);
+    travelTime = 2.0f * (distance / *(f32 *)((u8 *)currentActor + 0x44));
+    *(f32 *)((u8 *)currentActor + 0x20) = (f32) (*(f32 *)((u8 *)currentActor + 0x24) * travelTime * 0.5f);
+    *(f32 *)((u8 *)currentActor + 0x20) += 2.0f * ((*(f32 *) ((u8 *) &D_800CC2E8 + currentActor->targetSlot * 0x32C) - currentActor->position_y) / travelTime);
 }
 typedef struct GameA28B0ResetState {
     u8 pad0[0x218];
@@ -1598,7 +1591,6 @@ void func_1507965C(void) {
         state->flag = 0;
     }
 }
-extern u8 D_800CC3D4[];
 
 void func_150796CC(void) {
     s32 index;
@@ -1626,22 +1618,19 @@ void func_15079790(void) {
     currentActor->position_x = (f32) (*(s16 *) D_800D2104[currentActor->pad10F[0x30]] + x);
     currentActor->position_z = (f32) (*(s16 *) ((u8 *) D_800D2104[currentActor->pad10F[0x30]] + 4) + z);
 }
-/* Call context: func_15075548: unique active project prototype */
-extern f32 D_800CC30C;
 
 void func_15079880(void) {
-    s32 var_v0;
+    s32 value;
 
-    var_v0 = (s32) (*(f32 *)&D_800CC30C + (f32) (s8) D_800D1892);
-    if (var_v0 < (s32) D_800D1891) {
-        var_v0 = (s32) D_800D1891;
-    } else if (var_v0 >= 0xFB) {
-        var_v0 = 0xFA;
+    value = (s32) (*(f32 *)&D_800CC30C + (f32) (s8) D_800D1892);
+    if (value < (s32) D_800D1891) {
+        value = (s32) D_800D1891;
+    } else if (value >= 0xFB) {
+        value = 0xFA;
     }
-    D_800D1892 = (u8) var_v0;
+    D_800D1892 = (u8) value;
     func_15075548();
 }
-void func_150781F4(void);
 
 void func_150798F8(void) {
     D_800D1891 = currentActor->pathIndex;
@@ -1683,17 +1672,15 @@ void func_15079A58(void) {
     D_800D2110[currentActor->pad10F[0x30]] = (D_800D1890 << 8) + D_800D1891;
 }
 
-/* Call context: func_1505A630: unique active declaration in the allowed source */
-s32 func_1505A630(f32, f32, s32);
 
-s32 func_15079A98(s32 arg0) {
-    u8 *temp_v0;
-    u8 *temp_v1;
+s32 func_15079A98(s32 slot) {
+    u8 *point;
+    u8 *actor;
 
-    temp_v0 = (u8 *)D_800D2104[currentActor->pad10F[0x30]];
-    temp_v1 = (u8 *)&actors + (arg0 * 0x32C);
-    return func_1505A630((f32)*(s16 *)((u8 *)temp_v0 + 0) - *(f32 *)(temp_v1 + 0x14),
-                  *(f32 *)(temp_v1 + 0x1C) - (f32)*(s16 *)((u8 *)temp_v0 + 4),
+    point = (u8 *)D_800D2104[currentActor->pad10F[0x30]];
+    actor = (u8 *)&actors + (slot * 0x32C);
+    return func_1505A630((f32)*(s16 *)((u8 *)point + 0) - *(f32 *)(actor + 0x14),
+                  *(f32 *)(actor + 0x1C) - (f32)*(s16 *)((u8 *)point + 4),
                   0);
 }
 extern s16 D_800CC264;
@@ -1838,23 +1825,22 @@ void func_1507A100(void) {
     D_800D2104[currentActor->pad10F[0x30]]->values[D_800D1890][D_800D1891] =
         value;
 }
-extern f32 D_800CC30C;
 
 void func_1507A164(void) {
-    s32 var_v0;
+    s32 speed;
     s32 var_v1;
 
-    var_v0 = (s32) (*(f32 *) &D_800CC30C + (f32) (s8) D_800D1892);
+    speed = (s32) (*(f32 *) &D_800CC30C + (f32) (s8) D_800D1892);
     var_v1 = D_800D1891;
-    if (var_v0 < var_v1) {
-        var_v0 = var_v1;
+    if (speed < var_v1) {
+        speed = var_v1;
     } else {
         var_v1 = D_800D1890;
-        if (var_v1 < var_v0) {
-            var_v0 = var_v1;
+        if (var_v1 < speed) {
+            speed = var_v1;
         }
     }
-    *(f32 *)((u8 *)currentActor + 0x44) = (f32) var_v0;
+    *(f32 *)((u8 *)currentActor + 0x44) = (f32) speed;
     if (*(f32 *)((u8 *)currentActor + 0x44) == 1.0f) {
         *(f32 *)((u8 *)currentActor + 0x44) = 0.5f;
     }
@@ -1868,7 +1854,6 @@ void func_1507A210(void) {
 void func_1507A270(void) {
     func_1503DE70(currentActor, (s32) D_800D1890, (s32) (s8) D_800D1891);
 }
-/* Call context: func_15075CA0: unique active project prototype */
 
 void func_1507A2A4(void) {
     D_800D1893 = (func_150ADA20() % (u8) D_800D1891) + D_800D1893;
@@ -1919,9 +1904,9 @@ void func_1507A4D4(void) {
     ((struct127 *)currentActor)->unk94 |= tmp;
 }
 void func_1507A528(void) {
-    s32 var_a1;
-    s8 temp_v1;
-    s32 var_a0;
+    s32 index;
+    s8 step;
+    s32 count;
 
     if (D_800D1890 == 0) {
         currentActor->pad21F[2] = D_800D1891;
@@ -1932,24 +1917,23 @@ void func_1507A528(void) {
         return;
     }
     if (D_800D1890 == 2) {
-        var_a0 = D_800D1892 ? D_800D1892 : D_800D2108[currentActor->pad10F[0x30]] - 1;
+        count = D_800D1892 ? D_800D1892 : D_800D2108[currentActor->pad10F[0x30]] - 1;
         currentActor->pad21F[2] = -(s8)currentActor->pad21F[2];
-        temp_v1 = (s8) currentActor->pad21F[2];
-        var_a1 = currentActor->pathIndex + temp_v1;
-        if (temp_v1 > 0) {
-            var_a1 += D_800D1893;
+        step = (s8) currentActor->pad21F[2];
+        index = currentActor->pathIndex + step;
+        if (step > 0) {
+            index += D_800D1893;
         } else {
-            var_a1 -= D_800D1893;
+            index -= D_800D1893;
         }
-        if (var_a1 >= (s32) var_a0) {
-            var_a1 -= var_a0;
-        } else if (var_a1 < 0) {
-            var_a1 += var_a0;
+        if (index >= (s32) count) {
+            index -= count;
+        } else if (index < 0) {
+            index += count;
         }
-        currentActor->pathIndex = (u8) var_a1;
+        currentActor->pathIndex = (u8) index;
     }
 }
-/* Call context: func_1505A630: unique active declaration in the allowed source */
 
 void func_1507A620(void) {
     GameA28B0State *other;
@@ -1976,8 +1960,8 @@ typedef struct GameA28B0Entry {
 
 extern GameA28B0Entry D_800BE748[];
 
-u16 func_1507A6FC(s32 arg0) {
-    return D_800BE748[arg0].field_0;
+u16 func_1507A6FC(s32 index) {
+    return D_800BE748[index].field_0;
 }
 void func_1507A71C(void) {
     s32 flags;
@@ -2018,7 +2002,6 @@ void func_1512D748(void *arg0, s32 arg1, s32 arg2);
 void func_1507A878(void) {
     func_1512D748(0, (s32) D_800D1890, (s32) D_800D1891);
 }
-extern u8 D_800BE616;
 extern u8 D_800CC335;
 
 void func_1507A8A8(void) {
