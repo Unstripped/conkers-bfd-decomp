@@ -3282,12 +3282,12 @@ void func_15072DA0(void) {
     *(u16 *)((u8 *)currentActor + 0x2F8) = (u16) (*(u16 *)((u8 *)currentActor + 0x2F8) | commandArg);
 }
 /* Call context: func_15083568: unique active project prototype */
-void func_15083568(void *, s32, s32, s32);
+s32 func_15083568(s32, s32, f32, s32);
 
 void func_15072DD8(void) {
     void *temp_v0;
 
-    func_15083568(currentActor, commandArg, 0x3F800000, 0);
+    func_15083568((s32)currentActor, commandArg, 1.0f, 0);
     temp_v0 = *(void **)((u8 *)currentActor + 0x31C);
     if ((temp_v0 != 0) && (*(u8 *)((u8 *)temp_v0 + 0x11A) == 1)) {
         *(u8 *)((u8 *)temp_v0 + 0x11A) = 2U;
@@ -3393,7 +3393,6 @@ u8 *func_15158BD0(void *, u8, s32);
 extern f32 D_8009A098;
 extern u8 D_800C3E90;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15073118 CURRENT (510) */
 u8 *func_15073118(u8 *arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4,
                   f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, s32 arg10) {
     u8 *actor;
@@ -3423,7 +3422,7 @@ u8 *func_15073118(u8 *arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4,
     *(f32 *)(actor + 0x14) = x;
     *(f32 *)(actor + 0x18) = y;
     *(f32 *)(actor + 0x1C) = z;
-    angle = (u32)((f32)(u32)*(u16 *)(arg0 + 0x7A) + arg6 * D_8009A098);
+    angle = (u16)((f32)(u32)*(u16 *)(arg0 + 0x7A) + arg6 * D_8009A098); // FAKE: (u16) narrowing burns one ugen ring temp before the later li temps
     *(s16 *)(actor + 0x7A) = angle;
     *(s16 *)(actor + 0x76) = angle;
     *(s32 *)actor = 0x21;
@@ -3442,18 +3441,16 @@ u8 *func_15073118(u8 *arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4,
     if (arg2 == 0x1F) *(f32 *)(actor + 0xC8) = 10.0f;
     *(s16 *)(actor + 0x278) = arg2;
     actor[5] = 5;
-    actor[0x3B] = 0xFF - ((s32)(actor - (u8 *)&actors) / 812);
-    func_15083568(actor, arg2, 0x3F800000, 0);
+    actor[0x3B] = 0xFFU - ((s32)(actor - (u8 *)&actors) / 812); // FAKE: unsigned 255 merges the two 255 constants into one coloured v1 (Q1243)
+    func_15083568((s32)actor, arg2, 1.0f, 0);
     for (i = 0; i <= maxPlayerIndex; i++) {
-        *(s32 *)(actor + 0x304 + i * 4) = func_1515D480(1);
+        *(s32 *)(actor + 0x304 + i * 4) = (s32)func_1515D480(1);
     }
-    if (*(s32 *)(actor + i * 4 + 0x300) != 0) actor[0x301] = 1;
+    if (*(s32 *)(actor + 0x300 + i * 4) != 0) actor[0x301] = 1;
     *(void **)(actor + 0x314) = func_1515D440();
-    func_1514EC1C(func_15158BD0(actor, 1, 0), (s32)actor, 0x13);
+    func_1514EC1C((s32)func_15158BD0(actor, 1, 0), (s32)actor, 0x13);
     return actor;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15073118 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15073118.s")
 s32 func_15037698(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
 f32 func_150484A0(f32, f32);
 u8 *func_15073118(u8 *, s32, s32, f32, f32, f32, f32, f32, f32, f32, s32);

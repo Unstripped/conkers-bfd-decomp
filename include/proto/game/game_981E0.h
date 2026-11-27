@@ -807,6 +807,9 @@ void func_150730A4(void);
 #ifndef PROTO_SKIP_func_150730D0
 void func_150730D0(void);
 #endif
+#ifndef PROTO_SKIP_func_15073118
+u8 *func_15073118(u8 *, s32, s32, f32, f32, f32, f32, f32, f32, f32, s32);
+#endif
 #ifndef PROTO_SKIP_func_1507342C
 void func_1507342C(void);
 #endif
