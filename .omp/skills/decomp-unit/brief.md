@@ -61,11 +61,11 @@ look identical in the text.
   that after diffing the objdump instruction streams: it can hide a scheduling difference.
 - If code matches but `.rodata` differs only by zero padding between functions, report it:
   that is a hidden translation-unit boundary, not something to fix in C.
-- Own rodata: `GLOBAL_ASM` code reads constants and jump tables at `D_800…`/`jtbl_…` labels
-  of separately linked data. C literals and `switch` give the object its own `.rodata`,
-  placed at its original address only by a reviewed `config/<seg>/us-rodata.ld` entry the
-  orchestrator adds; `extern f32 D_800…;` keeps the original bytes but allocates as a global,
-  not a constant. Write the form that matches the text; report the labels a match owns.
+- Own rodata: `GLOBAL_ASM` code reads constants/jump tables at separately linked `D_800…`/`jtbl_…`
+  labels. C literals and `switch` give the object its own `.rodata`, placed only by a reviewed
+  `config/<seg>/us-rodata.ld` entry the orchestrator adds; `extern f32 D_800…;` keeps the bytes as a
+  global. Write the form that matches the text; report the labels a match owns. A literal's value is the
+  ROM word at its label (`rom_game_data()` in scripts/verify_game_rodata.py), never a sibling's C.
 - Keep per-function compiler derivations and rejected routes in the task's shared `.scratch/`
   notes directory; hand the paths to the next agent. Report new rules clearly or message
   siblings via `write agent://<id>`; when spelling grids stall, derive the rule before editing.
