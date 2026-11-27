@@ -1012,7 +1012,7 @@ s32 func_150334B8(GameCoreNode *node, struct127 *actor) {
         }
         entry = commands;
         entry += index << 3;
-        var_v1 = *(s32 *)((u8 *)entry + 0);
+        var_v1 = *(s32 *)((u8 *)entry);
         temp_a3 = *(s32 *)((u8 *)entry + 4);
         temp_t0 = ((temp_a3 >> 0xC) & 0xFFF) + 2;
         temp_t2 = var_t1 = ((var_v1 >> 0xC) & 0xFFF) + delta;
@@ -1030,7 +1030,7 @@ s32 func_150334B8(GameCoreNode *node, struct127 *actor) {
         if (var_t3 < 0) {
             var_t3 += temp_v0;
         }
-        *(s32 *)((u8 *)entry + 0) = (s32) (((var_t1 & 0xFFF) << 0xC) | 0xF2000000 | (var_t3 & 0xFFF));
+        *(s32 *)((u8 *)entry) = (s32) (((var_t1 & 0xFFF) << 0xC) | 0xF2000000 | (var_t3 & 0xFFF));
     }
     return 0;
 }
