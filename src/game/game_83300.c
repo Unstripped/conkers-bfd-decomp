@@ -30,11 +30,117 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_15055E50.s")
-extern f32 D_80099440;
-extern s32 D_800D2104;
+typedef struct Lev83ZonePost {
+    s16 x;
+    s16 z;
+    s16 y;
+    s16 height;
+    u16 radius;
+} Lev83ZonePost;
+
+typedef struct Lev83Zone {
+    Lev83ZonePost *posts;
+    u16 count;
+    u16 id;
+} Lev83Zone;
+
+extern Lev83Zone *D_800D18B0;
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
+
+void func_15055E50(u8 *arg0, s32 arg1) {
+    Lev83ZonePost *post;
+    s32 i;
+    s32 count;
+    s32 outside;
+    s32 found;
+    f32 nearX;
+    f32 nearZ;
+    f32 best;
+    f32 px;
+    f32 pz;
+    f32 radius;
+    f32 dx;
+    f32 dz;
+    f32 distSq;
+    f32 dist;
+    f32 inv;
+    Lev83ZonePost *posts;
+    f32 push;
+
+    outside = 1;
+    found = 0;
+    if (arg0[4] == 0x3A) {
+        if (*(f32 *)(arg0 + 0x14) > 1200.0f) {
+            *(f32 *)(arg0 + 0x14) = 1200.0f;
+        }
+        if (*(f32 *)(arg0 + 0x14) < -1200.0f) {
+            *(f32 *)(arg0 + 0x14) = -1200.0f;
+        }
+        if (*(f32 *)(arg0 + 0x1C) > 1200.0f) {
+            *(f32 *)(arg0 + 0x1C) = 1200.0f;
+        }
+        if (*(f32 *)(arg0 + 0x1C) < -1200.0f) {
+            *(f32 *)(arg0 + 0x1C) = -1200.0f;
+        }
+    }
+    if (arg1 != 0 && D_800D18B0 != NULL && arg0[0x13D] < 100) {
+        best = 1000000000.0f;
+        for (i = 0; arg1 != D_800D18B0[i].id; i++) {
+            if (D_800D18B0[i].posts == NULL) {
+                return;
+            }
+        }
+        posts = D_800D18B0[i].posts;
+        count = D_800D18B0[i].count;
+        for (i = 0; i < count; i++) {
+            post = &posts[i];
+            if (outside || (post->radius & 0x8000)) {
+                if (post->y <= *(f32 *)(arg0 + 0x18) && *(f32 *)(arg0 + 0x18) <= post->height + post->y) {
+                    radius = post->radius & 0x7FFF;
+                    px = post->x;
+                    dx = *(f32 *)(arg0 + 0x14) - px;
+                    pz = post->z;
+                    dz = *(f32 *)(arg0 + 0x1C) - pz;
+                    if (post->radius & 0x8000) {
+                        distSq = dx * dx + dz * dz + 0.1f;
+                        if (distSq < radius * radius) {
+                            inv = 1.0f / sqrtf(distSq);
+                            push = dx * inv * radius;
+                            *(f32 *)(arg0 + 0x14) = px + push;
+                            *(f32 *)(arg0 + 0x1C) = post->z + dz * inv * radius;
+                            *(s32 *)(arg0 + 0xF4) |= 0x2000;
+                        }
+                    } else {
+                        found = 1;
+                        distSq = dx * dx + dz * dz + 0.1f;
+                        if (distSq < radius * radius) {
+                            outside = 0;
+                        } else {
+                            if (sqrtf(distSq) - radius < best) {
+                                dist = sqrtf(distSq);
+                                inv = 1.0f / dist;
+                                best = dist - radius;
+                                nearX = dx * inv * radius;
+                                nearX = px + nearX;
+                                nearZ = dz * inv * radius;
+                                nearZ = pz + nearZ;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (outside && found) {
+            *(f32 *)(arg0 + 0x14) = nearX; // ORIG: reads uninitialized stack at 0x15056110
+            *(f32 *)(arg0 + 0x1C) = nearZ; // ORIG: reads uninitialized stack at 0x1505611C
+            *(s32 *)(arg0 + 0xF4) |= 0x2000;
+        }
+    }
+}
+
+extern f32 D_80099440;
+extern s32 D_800D2104;
 
 void func_15056150(void *arg0) {
     u8 *point;
@@ -400,69 +506,63 @@ void func_15058EA4(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
         *(f32 *)((u8 *)arg0 + 0x20) = temp_fv0;
     }
 }
-extern f32 D_800994A4;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15058F24 CURRENT (2480) */
-void func_15058F24(void *arg0, register f32 arg1) {
-    register f32 temp_fa0;
-    register f32 temp_fa1;
-    register f32 temp_ft4;
-    register f32 temp_fv0;
-    register f32 temp_fv1;
+void func_15058F24(void *arg0, f32 arg1, f32 arg2) {
+    f32 diff;
+    f32 ground;
+    f32 rise;
+    f32 y;
+    f32 cap;
+    f32 minVel;
 
-    temp_fa0 = arg1;
-    temp_ft4 = 0.5f - arg1;
+    arg2 = arg1; // FAKE: the unused third parameter holds the copy of arg1 (a separate local keeps the a2 home store sw a2,24(sp))
+    rise = 0.5f - arg1;
     if (arg1 >= 0.5f) {
         arg1 -= 0.5f;
     }
-    temp_fv1 = *(f32 *)((u8 *)arg0 + 0x18);
-    temp_fa1 = *(f32 *)((u8 *)arg0 + 0x118) + 9.0f;
-    if ((temp_fv1 < temp_fa1) || ((s32) *(u8 *)((u8 *)arg0 + 0xAD) >= 0x64)) {
-        if (*(u8 *)((u8 *)arg0 + 0xAD) == 0) {
-            *(f32 *)((u8 *)arg0 + 0x18) = temp_fa1;
-            *(u8 *)((u8 *)arg0 + 0xAD) = 0x64U;
-            *(f32 *)((u8 *)arg0 + 0x24) = (f32) (temp_ft4 * -6.0f);
-            *(f32 *)((u8 *)arg0 + 0x20) = (f32) (*(f32 *)((u8 *)arg0 + 0x20) * temp_fa0);
+    y = *(f32 *)((u8 *)arg0 + 0x18);
+    ground = *(f32 *)((u8 *)arg0 + 0x118) + 9.0f;
+    if (y < ground || *((u8 *)arg0 + 0xAD) >= 100) {
+        if (*((u8 *)arg0 + 0xAD) == 0) {
+            *(f32 *)((u8 *)arg0 + 0x18) = ground;
+            *((u8 *)arg0 + 0xAD) = 100;
+            *(f32 *)((u8 *)arg0 + 0x24) = rise * -6.0f;
+            *(f32 *)((u8 *)arg0 + 0x20) *= arg2;
         } else {
-            if ((temp_fa1 + 100.0f) < temp_fv1) {
-                *(u8 *)((u8 *)arg0 + 0xAD) = 0U;
+            if (ground + 100.0f < y) {
+                *((u8 *)arg0 + 0xAD) = 0;
             }
-            if (temp_ft4 < 0.0f) {
-                *(f32 *)((u8 *)arg0 + 0x24) = (f32) (temp_ft4 * -6.0f);
+            if (rise < 0.0f) {
+                *(f32 *)((u8 *)arg0 + 0x24) = rise * -6.0f;
             } else {
-                temp_fv1 = *(f32 *)((u8 *)arg0 + 0x18);
-                temp_fa0 = temp_fv1 - ((temp_fa1 + 10.0f) - (120.0f * arg1));
-                if ((fabsf(temp_fa0) < 2.0f) && (fabsf(*(f32 *)((u8 *)arg0 + 0x20)) < 2.0f)) {
+                y = *(f32 *)((u8 *)arg0 + 0x18);
+                diff = y - ((ground + 10.0f) - 120.0f * arg1);
+                if (fabsf(diff) < 2.0f && fabsf(*(f32 *)((u8 *)arg0 + 0x20)) < 2.0f) {
+                    *(f32 *)((u8 *)arg0 + 0x18) = y - diff * 0.6f;
                     *(f32 *)((u8 *)arg0 + 0x20) = 0.0f;
                     *(f32 *)((u8 *)arg0 + 0x24) = 1.0f;
-                    *(f32 *)((u8 *)arg0 + 0x18) = (f32) (temp_fv1 - (temp_fa0 * D_800994A4));
-                } else {
-                    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x20);
-                    if (temp_fa0 > 0.0f) {
-                        if (temp_fv0 > 0.0f) {
-                            *(f32 *)((u8 *)arg0 + 0x24) = (f32) (temp_ft4 * 6.0f);
-                            *(f32 *)((u8 *)arg0 + 0x20) = (f32) (temp_fv0 * 0.5f);
-                        }
-                    } else {
-                        temp_fv1 = temp_ft4 * 80.0f;
-                        if (temp_fv1 < temp_fv0) {
-                            *(f32 *)((u8 *)arg0 + 0x20) = temp_fv1;
-                        }
-                        *(f32 *)((u8 *)arg0 + 0x24) = (f32) (temp_ft4 * -6.0f);
+                } else if (diff > 0.0f) {
+                    if (*(f32 *)((u8 *)arg0 + 0x20) > 0.0f) {
+                        *(f32 *)((u8 *)arg0 + 0x24) = rise * 6.0f;
+                        *(f32 *)((u8 *)arg0 + 0x20) *= 0.5f;
                     }
+                } else {
+                    cap = rise * 80.0f;
+                    if (cap < *(f32 *)((u8 *)arg0 + 0x20)) {
+                        *(f32 *)((u8 *)arg0 + 0x20) = cap;
+                    }
+                    *(f32 *)((u8 *)arg0 + 0x24) = rise * -6.0f;
                 }
             }
         }
-        temp_fv1 = -100.0f * arg1;
-        if (*(f32 *)((u8 *)arg0 + 0x20) < temp_fv1) {
-            *(f32 *)((u8 *)arg0 + 0x20) = temp_fv1;
+        minVel = -100.0f * arg1;
+        if (*(f32 *)((u8 *)arg0 + 0x20) < minVel) {
+            *(f32 *)((u8 *)arg0 + 0x20) = minVel;
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15058F24 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_15058F24.s")
 void func_150511E8(u8 *);
-void func_15055E50(u8 *, u8);
+void func_15055E50(u8 *, s32);
 void func_15056150(void *);
 void func_15056258(void *);
 void func_15056B08(u8 *);

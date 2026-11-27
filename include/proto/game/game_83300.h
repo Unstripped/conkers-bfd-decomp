@@ -7,6 +7,9 @@ struct Game83300Actor;
 struct Game83300ActorLink;
 struct Game83300MorphObject;
 struct Game83300State585F0;
+#ifndef PROTO_SKIP_func_15055E50
+void func_15055E50(u8 *, s32);
+#endif
 #ifndef PROTO_SKIP_func_15056150
 void func_15056150(void *);
 #endif
@@ -27,6 +30,9 @@ void func_150585F0(u8 *, f32);
 #endif
 #ifndef PROTO_SKIP_func_15058EA4
 void func_15058EA4(void *, f32, f32, f32, f32, f32, f32);
+#endif
+#ifndef PROTO_SKIP_func_15058F24
+void func_15058F24(void *, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15059140
 void func_15059140(u8 *);
