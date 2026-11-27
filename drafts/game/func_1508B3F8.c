@@ -1,4 +1,4 @@
-// func_1508B3F8 (src/game/game_B4080.c): stage 5-6: full=134 text=133 reloc=2 shape=12 (deadsweep); 369 insns/frame 0x140/unroll/all FP regs/fs/s regs match; owns literal 1e8f (0x8009DA5C = 100000000.0f, replaces extern D_8009DA5C: lead must add a 4-byte sub-pool at 0x8009DA5C); open: node var allocates a0 (target v1, one candidate) + extra temploc shifting IV spill 0x90 vs 0x94 and ring t0/t1; as1 body budget for 4x unroll is tight
+// func_1508B3F8 (src/game/game_B4080.c): stage 6: full=43 text=42 reloc=2 shape=12; 369 insns, frame/struct/state/stack offsets match; permuter-found: call result and list node share one local (node) + searchPtr copy; open: j/best/node register rotation (target s0/s1/s2), IV spill slot 0x90 vs 0x94, literal 1e8f at 0x8009DA5C needs lead sub-pool
 extern s8 D_8008FD8C;
 s32 func_15085DF8(f32, f32, f32, s32, s32);
 void func_100226F0(void *, s32);
@@ -18,7 +18,7 @@ void func_1508B3F8(void) {
     s32 i;
     s32 j;
     u8 best;
-    s32 room;
+    B40BSearch *searchPtr;
     u8 *actorPtr;
     s32 actor;
     s32 *state;
@@ -60,13 +60,14 @@ void func_1508B3F8(void) {
                         if (searched == 0) {
                             search.count = 0;
                             searched = 1;
-                            room = func_15085DF8(ex, ey, ez, 0, func_15085DA8(ey));
-                            if (room != -1) {
+                            node = func_15085DF8(ex, ey, ez, 0, func_15085DA8(ey));
+                            searchPtr = &search;
+                            if (node != -1) {
                                 search.x = ex;
                                 search.z = ez;
                                 search.count = 0;
                                 func_100226F0(search.visited, 0x20);
-                                func_1508B2A8(room, (u8 *)&search);
+                                func_1508B2A8(node, (u8 *)searchPtr);
                             }
                         }
                         for (j = 0; j < search.count; j++) {
