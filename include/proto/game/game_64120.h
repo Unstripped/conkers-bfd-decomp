@@ -8,6 +8,9 @@ struct Game64120InitState;
 #ifndef PROTO_SKIP_func_15036C70
 void func_15036C70(struct Game64120InitState *);
 #endif
+#ifndef PROTO_SKIP_func_15036F34
+void func_15036F34(void);
+#endif
 #ifndef PROTO_SKIP_func_15037880
 s32 func_15037880(s32, f32 *);
 #endif

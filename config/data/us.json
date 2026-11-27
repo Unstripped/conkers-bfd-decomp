@@ -618,7 +618,7 @@
         }
       },
       {
-        "address": "0x80098648",
+        "address": "0x80098364",
         "section": ".rodata.64120_0",
         "owner": {
           "sources": [
@@ -628,8 +628,18 @@
         }
       },
       {
+        "address": "0x80098648",
+        "section": ".rodata.64120_2c4",
+        "owner": {
+          "sources": [
+            "src/game/game_64120.c",
+            "src/done/game/game_64120.c"
+          ]
+        }
+      },
+      {
         "address": "0x800986EC",
-        "section": ".rodata.64120_4",
+        "section": ".rodata.64120_2c8",
         "owner": {
           "sources": [
             "src/game/game_64120.c",

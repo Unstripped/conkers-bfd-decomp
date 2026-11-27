@@ -168,7 +168,371 @@ void func_15036CE8(void) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15036CE8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_64120/func_15036CE8.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/game_64120/func_15036F34.s")
+void func_1503B708(void *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
+extern f32 D_80098360;
+extern f32 D_80098628;
+struct Game64120Entry;
+extern struct Game64120Entry D_80098068[];
+extern u8 D_800BE616;
+
+void func_15036F34(void) {
+    f32 value;
+    s32 a;
+    s32 c;
+    s32 d;
+    s32 e;
+    s32 b;
+    f32 probe;
+    f32 yOffset;
+    s32 g;
+    s32 flags;
+    s32 l;
+    s32 i;
+    s32 h;
+    s32 j;
+    s32 f;
+    s32 n;
+    s32 k;
+
+    flags = 0x100;
+    n = 1;
+    c = 1;
+    d = 2;
+    e = 3;
+    f = 0;
+    g = 0;
+    h = 0;
+    i = 0;
+    j = 0;
+    k = 0;
+    yOffset = 0.0f;
+    l = 0;
+    probe = D_80098360;
+    switch (actors[currentActorIndex].pad0[4]) {
+    case 130:
+        a = 0xC;
+        b = 1;
+        break;
+    case 162:
+        a = 4;
+        b = 3;
+        break;
+    case 164:
+        a = 4;
+        b = 3;
+        break;
+    case 94:
+        a = 4;
+        b = 3;
+        break;
+    case 151:
+        a = 4;
+        b = 3;
+        break;
+    case 49:
+        a = 5;
+        b = 4;
+        break;
+    case 139:
+        a = 0x21;
+        b = 0x20;
+        break;
+    case 135:
+    case 181:
+        a = 4;
+        b = 3;
+        break;
+    case 134:
+        if (D_800C3FFA == 0) {
+            a = 4;
+            b = 3;
+            c = 0xA;
+        } else {
+            a = 5;
+            b = 4;
+        }
+        break;
+    case 153:
+        if (D_800C3FFA == 0) {
+            a = 4;
+            b = 3;
+            c = 0xA;
+        } else {
+            a = 5;
+            b = 4;
+        }
+        break;
+    case 17:
+        if (D_800C3FFA == 0) {
+            a = 4;
+            b = 3;
+            c = 0xA;
+        } else {
+            a = 5;
+            b = 4;
+        }
+        break;
+    case 20:
+        if (D_800C3FFA == 0) {
+            a = 4;
+            b = 3;
+            c = 0xA;
+        } else {
+            a = 5;
+            b = 4;
+        }
+        break;
+    case 121:
+        a = 0x1B;
+        b = 0x1A;
+        break;
+    case 33:
+        a = 0x19;
+        b = 0x18;
+        break;
+    case 123:
+        if (D_800C3FFA == 0) {
+            a = 3;
+            b = 2;
+        } else {
+            yOffset = -165.0f;
+            d = 0xA;
+            c = 7;
+            switch (*(u16 *)((u8 *)&actors[currentActorIndex] + 0x84)) {
+            case 7:
+            case 9:
+                h = 1;
+                break;
+            case 0x14:
+                flags = 0x7E;
+                yOffset = 0.0f;
+                c = 9;
+                d = 0xB;
+                break;
+            default:
+                l = 1;
+            }
+            if (D_800C3FFA == 1) {
+                a = 0x16;
+                b = 0x16;
+                k = 2;
+                f = 1;
+            } else {
+                a = 0x1A;
+                b = 0x1A;
+                k = 1;
+            }
+        }
+        j = 1;
+        break;
+    case 124:
+        a = 1;
+        b = 0;
+        h = 1;
+        k = 3;
+        break;
+    case 108:
+        a = 0x11;
+        b = 0x10;
+        break;
+    case 52:
+        a = 4;
+        b = 3;
+        break;
+    case 118:
+        a = 4;
+        b = 3;
+        break;
+    case 105:
+        a = 4;
+        b = 3;
+        break;
+    case 138:
+        if (D_800BE616 != 0) {
+            return;
+        }
+        a = 4;
+        if (*(s32 *)((u8 *)&actors[currentActorIndex] + 0x2E8) == 1) {
+            return;
+        }
+        b = 0;
+        yOffset = -100.0f;
+        e = 2;
+        d = 0xC;
+        break;
+    case 90:
+    case 95:
+    case 116:
+    case 122:
+    case 141:
+        a = 3;
+        b = 2;
+        break;
+    case 88:
+        a = 4;
+        b = 3;
+        break;
+    case 91:
+        a = 4;
+        b = 3;
+        break;
+    case 84:
+        a = 0x1D;
+        b = 0x1C;
+        h = 1;
+        break;
+    case 41:
+        a = 2;
+        b = 1;
+        break;
+    case 75:
+        if (D_800C3FFA == 0) {
+            a = 0x2B;
+            b = 4;
+            c = 6;
+            n = 0;
+            h = 1;
+        } else {
+            a = 0x2C;
+            b = 4;
+            h = 1;
+        }
+        j = 1;
+        break;
+    case 80:
+    case 154:
+    case 155:
+        a = 0xD;
+        b = 2;
+        break;
+    case 74:
+        a = 1;
+        b = 0;
+        e = 1;
+        g = 1;
+        break;
+    case 71:
+        a = 1;
+        b = 0;
+        e = 1;
+        g = 1;
+        break;
+    case 68:
+        a = 3;
+        b = 3;
+        break;
+    case 40:
+        if (D_800C3FFA == 0) {
+            a = 2;
+            b = 0;
+            e = 1;
+            g = 1;
+            c = 4;
+            i = 1;
+        } else {
+            a = 3;
+            b = 2;
+            e = 2;
+            g = 1;
+            c = 4;
+            i = 1;
+        }
+        break;
+    case 43:
+        a = 1;
+        b = 0;
+        d = 3;
+        c = 3;
+        e = 1;
+        g = 1;
+        h = 1;
+        break;
+    case 58:
+    case 61:
+        a = 5;
+        b = 4;
+        d = 5;
+        break;
+    case 83:
+    case 165:
+        a = 5;
+        b = 0;
+        d = 7;
+        break;
+    case 54:
+        a = 4;
+        b = 3;
+        d = 4;
+        break;
+    case 45:
+        a = 5;
+        b = 4;
+        h = 1;
+        break;
+    case 12:
+    case 22:
+    case 34:
+    case 179:
+        a = 4;
+        b = 3;
+        break;
+    case 125:
+        a = 4;
+        b = 3;
+        break;
+    case 32:
+    case 140:
+    case 147:
+        a = 2;
+        b = 1;
+        break;
+    case 5:
+    case 173:
+    case 174:
+    case 175:
+        if (D_800C3FFA == 0) {
+            a = 1;
+            b = 0;
+            c = 2;
+            n = 0;
+        } else {
+            a = 0x10;
+            b = 1;
+        }
+        break;
+    case 18:
+        e = 2;
+        d = 8;
+        j = 1;
+        if (D_800C3FFA == 0) {
+            a = 1;
+            b = 0;
+        } else if (D_800C3FFA == 1) {
+            a = 3;
+            b = 0;
+        } else {
+            a = 5;
+            b = 0;
+        }
+        h = 1;
+        break;
+    default:
+        return;
+    }
+    if (l != 0) {
+        value = D_80098628;
+        D_800C3FE8[0] = value;
+        D_800C3FE8[1] = value;
+        D_800C3FE8[2] = value;
+    } else if (D_800C3FFA == 0 || f != 0) {
+        func_1503B708(D_800C3FE8, a, b, currentActorIndex,
+                      *(f32 *)((u8 *)D_80098068 + d * 24 - 24) + *(f32 *)((u8 *)D_80098068 + d * 24 - 8), flags, &probe, g, h, j, k);
+        D_800C3FE8[1] += yOffset;
+    }
+    func_15038620(a, b, D_800C3FE8, currentActorIndex, d, c, D_800C3FFA, e, g, i, 0, n, k);
+    D_800C3FFA++;
+}
+
 extern s32 D_800CC4A4;
 void func_15038468(f32 *, f32 *, f32, f32, f32, s32);
 
