@@ -47,7 +47,7 @@ void func_150BABE0(u8 *arg0, u8 arg1, u8 arg2) {
     void *created;
     f32 scale;
 
-    angle = (s32)(cameras[D_80082FA4].unk380 * D_8009FE70);
+    angle = (s32)(cameras[D_80082FA4].viewYawDegrees * D_8009FE70);
     if (arg0 == NULL) {
         return;
     }

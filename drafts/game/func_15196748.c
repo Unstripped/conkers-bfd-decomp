@@ -21,22 +21,22 @@ typedef struct FxCfMidJet {
     char pad7[0x39];
     f32 gravity;
     char pad44[0xE];
-    u8 fade;
+    u8 lifeDecay;
     char pad53[5];
-    f32 spin;
+    f32 spinRate;
     char pad5C[5];
-    s8 update61;
+    s8 keepAliveHookIndex;
     char pad62[2];
     s8 update64;
     char pad65[3];
     s8 update68;
     char pad69;
-    u8 emitLife;
+    u8 flameSpawnLife;
     char pad6B[0x21];
-    u8 headCount;
-    u8 headStep;
-    u8 tailCount;
-    u8 tailStep;
+    u8 oldestFadeCount;
+    u8 oldestFadeStep;
+    u8 newestFadeCount;
+    u8 newestFadeStep;
 } FxCfMidJet;
 
 extern f32 frameDelta;
@@ -72,12 +72,12 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
             if (points[index].delay > 0) {
                 points[index].delay -= frameTicks;
             } else {
-                points[index].life -= jet->fade * frameTicks;
+                points[index].life -= jet->lifeDecay * frameTicks;
             }
-            if (points[index].life < jet->emitLife && points[index].emitted == 0) {
+            if (points[index].life < jet->flameSpawnLife && points[index].emitted == 0) {
                 func_15198110(arg0, index);
             }
-            points[index].spin += jet->spin * frameDelta;
+            points[index].spin += jet->spinRate * frameDelta;
             if (points[index].life < 0) {
                 jet->flags &= ~2;
                 while (index != arg0->point_index) {
@@ -95,10 +95,10 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
     count = jet->flags;
     if (count & 2) {
         step = 0;
-        count = jet->headCount;
+        count = jet->oldestFadeCount;
         do {
             points[index].alpha = step;
-            index++; count--; step = (step + jet->headStep) & 0xFF; // LAYOUT: one source line keeps as1's loop-2 schedule
+            index++; count--; step = (step + jet->oldestFadeStep) & 0xFF; // LAYOUT: one source line keeps as1's loop-2 schedule
             if (index == arg0->point_capacity) {
                 index = 0;
             }
@@ -107,7 +107,7 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
     count = jet->flags;
     if (count & 4) {
         step = 0;
-        count = jet->tailCount;
+        count = jet->newestFadeCount;
         index = arg0->point_end - 1;
         if (index < 0) {
             index = arg0->point_capacity - 1;
@@ -116,7 +116,7 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
             count--;
             points[index].alpha = (points[index].alpha * step) >> 8;
             index--;
-            step = (step + jet->tailStep) & 0xFF;
+            step = (step + jet->newestFadeStep) & 0xFF;
             if (index < 0) {
                 index = arg0->point_capacity - 1;
             }
@@ -128,8 +128,8 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
     if (jet->update68 != -1) {
         D_8008F89C[jet->update68](arg0);
     }
-    if (jet->update61 != -1) {
-        if (D_8008F880[jet->update61](arg0) == 0) {
+    if (jet->keepAliveHookIndex != -1) {
+        if (D_8008F880[jet->keepAliveHookIndex](arg0) == 0) {
             return 0;
         }
     }

@@ -19,7 +19,7 @@
  * - func_15196B4C
  * - func_15198110
  * - func_1519897C
- * - func_15199C34
+ * - characterFlamethrowerUpdate
  * - func_1519A9A4
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -524,85 +524,85 @@ void func_151963B4(void *arg0) {
 }
 typedef struct CharacterFlamethrowerJetTemplate {
     s16 unk0;
-    f32 unk4;
-    f32 unk8;
+    f32 gravity;
+    f32 pointRate;
     u8 unkC;
     s32 unk10;
-    u8 unk14;
-    Vec3f unk18;
-    Vec3f unk24;
-    s8 unk30;
-    u8 unk31;
-    u8 unk32;
-    u8 unk33;
-    f32 unk34;
-    f32 unk38;
-    s8 unk3C;
-    s8 unk3D;
+    u8 boneIndex;
+    Vec3f baseOffset;
+    Vec3f tipOffset;
+    s8 velocityScaleIndex;
+    u8 lifeDecay;
+    u8 pointLife;
+    u8 pointDelay;
+    f32 spinRate;
+    f32 baseSpin;
+    s8 spawnHookIndex;
+    s8 keepAliveHookIndex;
     s8 unk3E;
     s8 unk3F;
     s8 unk40;
     s8 unk41;
     s8 unk42;
     u16 unk44;
-    u8 unk46;
-    u8 unk47;
-    f32 unk48;
-    u8 unk4C;
-    f32 unk50;
-    u8 unk54;
-    f32 unk58;
-    u8 unk5C;
-    u8 unk5D;
-    u8 unk5E;
-    u8 unk5F;
+    u8 flameStyleIndex;
+    u8 flameSpawnLife;
+    f32 flameRate;
+    u8 burstPresetIndex;
+    f32 burstRate;
+    u8 emissionPresetIndex;
+    f32 emissionRate;
+    u8 oldestFadeCount;
+    u8 oldestFadeStep;
+    u8 newestFadeCount;
+    u8 newestFadeStep;
 } CharacterFlamethrowerJetTemplate;
 
 typedef struct CharacterFlamethrowerJet {
     void *owner;
-    u8 unk4;
-    u8 unk5;
+    u8 ownerUniqueId;
+    u8 boneIndex;
     s8 unk6;
-    s8 unk7;
-    Vec3f unk8;
-    Vec3f unk14;
+    s8 velocityScaleIndex;
+    Vec3f baseOffset;
+    Vec3f tipOffset;
     Vec3f worldPosition;
-    Vec3f unk2C;
-    f32 unk38;
-    f32 unk3C;
-    f32 unk40;
-    f32 unk44;
-    f32 unk48;
-    f32 unk4C;
+    Vec3f worldTipPosition;
+    f32 velocityScale;
+    f32 carryTime;
+    f32 gravity;
+    f32 targetVelocityScale;
+    f32 pointRate;
+    f32 pendingPoints;
     u8 unk50;
     u8 unk51;
-    u8 unk52;
-    u8 unk53;
-    u8 unk54;
-    f32 unk58;
-    f32 unk5C;
+    u8 lifeDecay;
+    u8 pointLife;
+    u8 pointDelay;
+    f32 spinRate;
+    f32 baseSpin;
     s8 spawnHookIndex;
-    s8 unk61;
+    s8 keepAliveHookIndex;
     s8 unk62;
     s8 unk63;
     s8 unk64;
     s8 unk65;
     s16 unk66;
     s8 unk68;
-    u8 unk69;
-    u8 unk6A;
-    f32 unk6C;
-    f32 unk70;
+    u8 flameStyleIndex;
+    u8 flameSpawnLife;
+    f32 flameRate;
+    f32 pendingFlames;
     u8 burstPresetIndex;
-    f32 unk78;
+    f32 burstRate;
     f32 pendingBursts;
     u8 emissionPresetIndex;
-    f32 unk84;
+    f32 emissionRate;
     f32 pendingEmissions;
-    u8 unk8C;
-    u8 unk8D;
-    u8 unk8E;
-    u8 unk8F;
+    u8 oldestFadeCount;
+    u8 oldestFadeStep;
+    u8 newestFadeCount;
+    u8 newestFadeStep;
 } CharacterFlamethrowerJet;
 
 typedef struct CharacterFlamethrowerJetSpawn {
@@ -639,70 +639,70 @@ void *func_15196438(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
     }
     local.owner = arg0;
     entry = &D_800A87A0[arg1];
-    local.unk4 = *(u8 *)((u8 *)arg0 + 0x3B);
+    local.ownerUniqueId = *(u8 *)((u8 *)arg0 + 0x3B);
     local.unk6 = 2;
     local.unk50 = 0;
-    local.unk4C = 0.0f;
-    local.unk70 = 0.0f;
+    local.pendingPoints = 0.0f;
+    local.pendingFlames = 0.0f;
     local.pendingBursts = 0.0f;
     local.pendingEmissions = 0.0f;
-    local.spawnHookIndex = entry->unk3C;
-    local.unk61 = entry->unk3D;
+    local.spawnHookIndex = entry->spawnHookIndex;
+    local.keepAliveHookIndex = entry->keepAliveHookIndex;
     local.unk62 = entry->unk3E;
     spawn.unkC = entry->unk0;
-    local.unk40 = entry->unk4;
-    local.unk48 = entry->unk8;
+    local.gravity = entry->gravity;
+    local.pointRate = entry->pointRate;
     local.unk51 = entry->unkC;
     spawn.unk15 = entry->unk10;
-    local.unk5 = entry->unk14;
-    local.unk8 = entry->unk18;
-    local.unk14 = entry->unk24;
-    local.unk7 = entry->unk30;
-    local.unk52 = entry->unk31;
-    local.unk53 = entry->unk32;
-    local.unk54 = entry->unk33;
+    local.boneIndex = entry->boneIndex;
+    local.baseOffset = entry->baseOffset;
+    local.tipOffset = entry->tipOffset;
+    local.velocityScaleIndex = entry->velocityScaleIndex;
+    local.lifeDecay = entry->lifeDecay;
+    local.pointLife = entry->pointLife;
+    local.pointDelay = entry->pointDelay;
     spawn.unkE = entry->unk44;
-    local.unk6A = entry->unk47;
-    local.burstPresetIndex = entry->unk4C;
-    local.emissionPresetIndex = entry->unk54;
+    local.flameSpawnLife = entry->flameSpawnLife;
+    local.burstPresetIndex = entry->burstPresetIndex;
+    local.emissionPresetIndex = entry->emissionPresetIndex;
     local.unk63 = entry->unk3F;
-    local.unk58 = entry->unk34;
-    local.unk5C = entry->unk38;
-    local.unk6C = entry->unk48;
-    local.unk78 = entry->unk50;
-    local.unk84 = entry->unk58;
+    local.spinRate = entry->spinRate;
+    local.baseSpin = entry->baseSpin;
+    local.flameRate = entry->flameRate;
+    local.burstRate = entry->burstRate;
+    local.emissionRate = entry->emissionRate;
     local.unk64 = entry->unk40;
     local.unk65 = entry->unk41;
     local.unk68 = entry->unk42;
-    local.unk69 = entry->unk46;
-    local.unk8C = entry->unk5C;
-    local.unk8D = entry->unk5D;
-    local.unk8E = entry->unk5E;
-    local.unk8F = entry->unk5F;
+    local.flameStyleIndex = entry->flameStyleIndex;
+    local.oldestFadeCount = entry->oldestFadeCount;
+    local.oldestFadeStep = entry->oldestFadeStep;
+    local.newestFadeCount = entry->newestFadeCount;
+    local.newestFadeStep = entry->newestFadeStep;
     if (local.unk63 != -1) {
         local.unk66 = D_8008F890[local.unk63]();
     } else {
         local.unk66 = 0;
     }
-    matrix = *(s32 *)((u8 *)local.owner + 0x1D4) + (local.unk5 << 6);
-    func_15143134(&local.unk8.x, &local.worldPosition.x, matrix);
-    func_15143134(&local.unk14.x, &local.unk2C.x, matrix);
+    matrix = *(s32 *)((u8 *)local.owner + 0x1D4) + (local.boneIndex << 6);
+    func_15143134(&local.baseOffset.x, &local.worldPosition.x, matrix);
+    func_15143134(&local.tipOffset.x, &local.worldTipPosition.x, matrix);
     spawn.unk10 = 3;
     spawn.position[0] = local.worldPosition.x;
     spawn.position[1] = local.worldPosition.y;
     spawn.position[2] = local.worldPosition.z;
-    local.unk3C = 0.0f;
+    local.carryTime = 0.0f;
     result = func_15147A80(&spawn, (void *)0x90, 0x24, 2, 2, 2, 0, 0, 0,
                            arg2, arg3);
     if (result != NULL) {
         jet = *(CharacterFlamethrowerJet **)((u8 *)result + 0x98);
         func_10022EC0(*(CharacterFlamethrowerJet **)((u8 *)result + 0x98),
                       &local, 0x90);
-        kind = jet->unk7;
+        kind = jet->velocityScaleIndex;
         if (kind != -1) {
-            jet->unk38 = D_8008F870[kind](result, kind);
+            jet->velocityScale = D_8008F870[kind](result, kind);
         } else {
-            jet->unk38 = 0.0f;
+            jet->velocityScale = 0.0f;
         }
         if (local.spawnHookIndex != -1) {
             D_8008F87C[local.spawnHookIndex](result);
@@ -2296,7 +2296,7 @@ void func_15145740(void *, void *, void *, void *, f32);
 s32 func_15146078(void *, void *, void *);
 void *func_151D8868(u8 *, s32, u8, s32);
 
-s32 func_15199C34(FxCf9C34Actor *actor) {
+s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
     FxCf9C34State *state;
     FxCf9C34Slot *points;
     FxCf9C34Identity *identity;
@@ -3017,7 +3017,7 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *arg0, Gfx *arg1, s16 arg2) {
         }
         last = &records[index];
         first = &records[tail];
-        { // FAKE: inner scope emits an extra .bgnb/.endb pair; without it ugen keeps vtx in a register across the second vertex's stores (591 vs 601 insns) once func_15199C34 precedes in the TU
+        { // FAKE: inner scope emits an extra .bgnb/.endb pair; without it ugen keeps vtx in a register across the second vertex's stores (591 vs 601 insns) once characterFlamethrowerUpdate precedes in the TU
             f32 dx;
             f32 dy;
             f32 dz;

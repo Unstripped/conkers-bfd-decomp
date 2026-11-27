@@ -840,7 +840,7 @@ void func_150597FC(struct127 *arg0)
   for (i = 0; i < D_8008FD8C; i++)
   {
     temp = (struct127 *)((u8 *)&actors + i * 0x32C);
-    if (((((((1 << i) & new_var2) && (temp->unk13C == 0)) && (temp->disable_run == 0)) && (temp->interaction_state == one)) && (temp->stunned == 0)) && (temp->unk127 != 0xFF))
+    if (((((((1 << i) & new_var2) && (temp->unk13C == 0)) && (temp->disable_run == 0)) && (temp->interaction_state == one)) && (temp->stunned == 0)) && (temp->playerIndex != 0xFF))
     {
       break;
     }
@@ -851,7 +851,7 @@ void func_150597FC(struct127 *arg0)
     temp = (struct127 *)((u8 *)&actors + i * 0x32C);
     if (temp->unk13C == 0)
     {
-      temp_a2 = temp->unk31C;
+      temp_a2 = temp->playerData;
       if ((((((((((temp_a2->unk27 == 0) && (temp->health != 0)) && (arg0->unk13D == (one * 0))) && (((arg0->stunned != 0) || (arg0->unk25C & 0x1000)) || (arg0->id == 0x57))) && (arg0->unk28 == 0.0f)) && (temp->unk28 == 0.0f)) && (arg0->unk25C & 8)) && (temp_a2->unk19B == 0)) && (((temp_v1 = arg0->id, temp_v1 != 0xA9)) || ((*((u8 *) (&temp->pad128))) == 0))) && ((temp_v1 != 0xA8) || ((*((u8 *) (&temp->pad128))) != 0)))
       {
         if (temp_v1)
@@ -2199,7 +2199,7 @@ u8 *func_1505ED34(void) {
     }
     if (i == 25) {
         tmp = (struct127 *)&actors;
-        for (i = 0; i < 25 && (tmp->interaction_state != 0x27 || tmp->unk1D4 != NULL); i++) {
+        for (i = 0; i < 25 && (tmp->interaction_state != 0x27 || tmp->matrices != NULL); i++) {
             tmp++;
         }
         if (i != 25 && tmp->interaction_state != 0) {
@@ -2241,7 +2241,7 @@ struct127 *func_1505EEF4(s32 arg0) {
     s32 i;
 
     for (i = 0; i < 25; i++) {
-        if ((tmp->interaction_state != 0) && (arg0 == tmp->unk13F)) {
+        if ((tmp->interaction_state != 0) && (arg0 == tmp->spawnIndex)) {
             return tmp;
         }
         tmp++;
@@ -2255,7 +2255,7 @@ struct127 *func_1505EFD0(s32 arg0) {
     s32 i;
 
     for (i = 0; i < 25; i++) {
-        if ((tmp->interaction_state != 0) && (arg0 == tmp->unk127)) {
+        if ((tmp->interaction_state != 0) && (arg0 == tmp->playerIndex)) {
             return tmp;
         }
         tmp++;
@@ -2575,9 +2575,9 @@ void func_15060BE0(struct127 *arg0) {
 
     var_v0 = 0;
     if (arg0->id != 0xFF) {
-        if ((arg0->unk1D4 != 0) && (D_800C3E90 == 0)) {
+        if ((arg0->matrices != 0) && (D_800C3E90 == 0)) {
             temp_v0 = (struct124 *)D_800D1C90[arg0->id];
-            temp_a2 = (u8 *)arg0->unk1D4;
+            temp_a2 = (u8 *)arg0->matrices;
             temp_a2 += *(u8 *)((u8 *)temp_v0 + 0x27) << 6;
             temp_f2 = (f32) *(s16 *)((u8 *)temp_v0 + 0x14) * arg0->y_scale;
             if (temp_f2) {
@@ -3362,7 +3362,7 @@ void func_150626EC(s32 arg0, s32 arg1) {
         actor = &((struct127 *)actors)[i];
         if ((actor->interaction_state != 0) &&
             (actor->linkedActorSlot == ((struct127 *)arg0 - (struct127 *)actors) + 1) &&
-            (actor->unk127 == 0xFF)) {
+            (actor->playerIndex == 0xFF)) {
             func_15060F28((u8 *)actor, arg1);
         }
     }
@@ -3761,7 +3761,7 @@ void func_15063254(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     f32 c4;
     s32 rot;
 
-    sp50 = arg0->unk13F;
+    sp50 = arg0->spawnIndex;
     ptr = arg0->unk144;
     ptr->unk4 = arg1;
     ptr->unk3 = arg2;
@@ -3775,7 +3775,7 @@ void func_15063254(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     b8 = arg0->unkB8;
     f40 = arg0->yawDegrees;
     c4 = arg0->unkC4;
-    rot = arg0->unk76;
+    rot = arg0->movingAngle;
     index = ((s32)arg0 - (s32)&actors) / 812;
     func_15060F28((u8 *)arg0, 0);
     func_15082A44(ptr, sp50, 0, 0, index + 1);
@@ -3786,11 +3786,11 @@ void func_15063254(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     arg0->unkB8 = b8;
     arg0->yawDegrees = f40;
     arg0->unkC4 = c4;
-    arg0->unk76 = rot;
+    arg0->movingAngle = rot;
     arg0->unk7A = rot;
     arg0->old_x_position = x;
     arg0->old_y_position = y;
     arg0->old_z_position = arg0->z_position;
     arg0->unk1CC = arg0->y_position;
-    arg0->camera->unk3D4 = arg0->unk31C;
+    arg0->camera->playerData = arg0->playerData;
 }

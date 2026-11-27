@@ -43,8 +43,8 @@ void func_1515AF90(s16 arg0) {
         f32 lowerHeight;
 
         valid = 1;
-        base = (Vec3f *)&cameras[arg0].unk2F8;
-        offset = cameras[arg0].unk380 * D_800A6420;
+        base = (Vec3f *)&cameras[arg0].x_position;
+        offset = cameras[arg0].viewYawDegrees * D_800A6420;
         {
             u32 roll = func_150ADA20();
 

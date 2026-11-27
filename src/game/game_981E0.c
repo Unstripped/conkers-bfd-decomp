@@ -3607,10 +3607,10 @@ void func_15073B38(void) {
     f32 b;
     struct127 **p = (struct127 **)&currentActor;
     a = (f32)(commandArg & 0xFFFF);
-    (*p)->unk31C->unkA8 = a;
+    (*p)->playerData->unkA8 = a;
     b = (f32)((commandArg >> 0x10) & 0xFF);
-    (*p)->unk31C->unkAC = (u8)((u32)b);
-    (*p)->unk31C->unkAD = (char)((u8)(commandArg >> 0x18));
+    (*p)->playerData->unkAC = (u8)((u32)b);
+    (*p)->playerData->unkAD = (char)((u8)(commandArg >> 0x18));
 }
 void func_15073C28(void) {
     func_1507F640();
@@ -3766,14 +3766,14 @@ void func_150746F0(void)
     }
     else
     {
-      temp_a1 = var_a0->unk31C;
+      temp_a1 = var_a0->playerData;
       var_a0->health = var_a0->health - commandArg;
       if (temp_a1 != 0)
       {
         temp_v0 = var_a0->camera;
         if ((temp_v0 != 0) && (temp_a1->unk197 != 0))
         {
-          func_1517F488(0xFF, 0, 0, 0xB4, 0x14, (s32) temp_v0->unk23D);
+          func_1517F488(0xFF, 0, 0, 0xB4, 0x14, (s32) temp_v0->playerIndex);
         }
       }
     }

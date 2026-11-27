@@ -136,8 +136,8 @@ void func_15199980(void *);
 #ifndef PROTO_SKIP_func_15199A10
 s32 func_15199A10(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_15199C34
-s32 func_15199C34(struct FxCf9C34Actor *);
+#ifndef PROTO_SKIP_characterFlamethrowerUpdate
+s32 characterFlamethrowerUpdate(struct FxCf9C34Actor *);
 #endif
 #ifndef PROTO_SKIP_func_1519A9A4
 s32 func_1519A9A4(struct FxCfA9A4Actor *);

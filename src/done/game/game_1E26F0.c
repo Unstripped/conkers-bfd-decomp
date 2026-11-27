@@ -114,7 +114,7 @@ Gfx *func_151B5328(Gfx *gdl, u8 *arg1, s16 arg2) {
         func_15143134(D_800AA40C, &end.x, *(s32 *)(state->second + 0x1D4) + (D_8008FB84 << 6));
         changed = 1;
         vtx = state->vertices[drawBufferIndex];
-        pos = (Vec3f *)&cameras[arg2].unk2F8;
+        pos = (Vec3f *)&cameras[arg2].x_position;
         gdl = func_15142B7C(gdl, 0x200005, 0x60600);
         gdl = (Gfx *)func_15142E24((s32)gdl, (s32)D_80090F68, 0, 0, 0, 0, 0x56, 0, 0, &changed, 3);
         gdl = func_15142C10(gdl, 0xFF, 0xFF, 0xFF, 0xFF, &changed);

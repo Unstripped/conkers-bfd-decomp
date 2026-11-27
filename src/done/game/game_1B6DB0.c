@@ -130,7 +130,7 @@ void func_15189A00(Game1B6DB0Effect *arg0) {
             found = 0;
             for (i = 0; i <= maxPlayerIndex && found == 0; i++) {
                 player = D_800BE630[i];
-                values = &cameras[player].unk2F8;
+                values = &cameras[player].x_position;
                 dx = values[0] - arg0->field18;
                 dy = values[1] - arg0->field1C;
                 dz = values[2] - arg0->field20;

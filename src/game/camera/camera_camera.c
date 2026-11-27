@@ -215,20 +215,20 @@ void func_15123070(struct108 *arg0) {
     if ((arg0->unk6C8 != 0) && ((arg0->unk6FC == 10) || (arg0->unk6FC == 14))) {
         f32 hi = 360.0f;
         func_15048F90(&arg0->unk618, &arg0->unk2A4, &tmp);
-        arg0->unk390 = arg0->unk37C - func_15048FC8(&tmp.unk0);
+        arg0->targetYawDelta = arg0->headingDegrees - func_15048FC8(&tmp.unk0);
     } else {
-        temp_f0 = (arg0->unk3D0->yawDegrees - arg0->unk37C) - 180.0f;
+        temp_f0 = (arg0->targetActor->yawDegrees - arg0->headingDegrees) - 180.0f;
         if (temp_f0 < 0.0f) {
             do {
                 temp_f0 += 360.0f;
             } while (temp_f0 < 0.0f);
         }
-        arg0->unk390 = temp_f0;
+        arg0->targetYawDelta = temp_f0;
     }
-    if (arg0->unk390 < -360.0f) {
+    if (arg0->targetYawDelta < -360.0f) {
         do {
-            arg0->unk390 += 360.0f;
-        } while (arg0->unk390 < -360.0f);
+            arg0->targetYawDelta += 360.0f;
+        } while (arg0->targetYawDelta < -360.0f);
     }
 }
 void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
@@ -1390,9 +1390,9 @@ void func_15125A6C(struct108 *arg0) {
     f32 offsetAngle;
     u8 mode;
 
-    mode = arg0->unk23E;
+    mode = arg0->mode;
     if (mode == 0x2A) {
-        yaw = arg0->unk3D0->yawDegrees;
+        yaw = arg0->targetActor->yawDegrees;
         if (arg0->unk2C != 0x40000) {
             func_1512D560(arg0, 5, 0);
             arg0->unk7E4 = 1U;
@@ -1407,11 +1407,11 @@ void func_15125A6C(struct108 *arg0) {
         trig = func_15047D60(angle);
         offsetAngle = (yaw - 90.0f) * D_800A3554;
         offsetSin = func_15047D60(offsetAngle);
-        D_800C3614 = (offsetSin * offsetRadius) + (arg0->unk3D0->x_position + (radius * trig));
-        D_800C3618 = arg0->unk3D0->y_position + height;
+        D_800C3614 = (offsetSin * offsetRadius) + (arg0->targetActor->x_position + (radius * trig));
+        D_800C3618 = arg0->targetActor->y_position + height;
         trig = func_15047C00(angle);
         offsetCos = func_15047C00(offsetAngle);
-        D_800C361C = (offsetCos * offsetRadius) + (arg0->unk3D0->z_position + (radius * trig));
+        D_800C361C = (offsetCos * offsetRadius) + (arg0->targetActor->z_position + (radius * trig));
         ((struct168 *)&D_800C3600)->unk20 = 0.0f;
         D_800C3624 = -180.0f;
         ((struct168 *)&D_800C3600)->unk8 = 0.0f;
@@ -2295,17 +2295,17 @@ void func_15127EB8(struct108 *arg0)
   struct127 *v1;
   u8 index;
   func_151239CC(arg0, 1);
-  arg0->unk3D4->unk197 = 0;
+  arg0->playerData->unk197 = 0;
   func_151C9ED4(arg0);
   arg0->unk19C = 0.0f;
   arg0->unk1A0 = 0.0f;
   arg0->unk1A4 = 0.0f;
   arg0->unk1A8 = 0.0f;
-  func_1510B32C(arg0->unk23D, 0.0f, 0.0f, 1.0f);
-  D_800BE628[arg0->unk23D].field84 = 1.0f;
-  func_150627D4(arg0->unk3D0);
-  D_800DBFF4[arg0->unk23D] = 2;
-  v1 = arg0->unk3D0;
+  func_1510B32C(arg0->playerIndex, 0.0f, 0.0f, 1.0f);
+  D_800BE628[arg0->playerIndex].field84 = 1.0f;
+  func_150627D4(arg0->targetActor);
+  D_800DBFF4[arg0->playerIndex] = 2;
+  v1 = arg0->targetActor;
   index = v1->linkedActorSlot;
   if (index)
   {
@@ -2315,9 +2315,9 @@ void func_15127EB8(struct108 *arg0)
   {
     v0 = v1;
   }
-  v0->pad2FC[0] &= ~(1 << arg0->unk23D);
-  v0->unk74 &= ~(1 << arg0->unk23D);
-  arg0->unk23C = 1;
+  v0->pad2FC[0] &= ~(1 << arg0->playerIndex);
+  v0->unk74 &= ~(1 << arg0->playerIndex);
+  arg0->snapToTarget = 1;
 }
 extern void func_1512A390(void);
 

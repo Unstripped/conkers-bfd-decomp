@@ -52,35 +52,35 @@ s32 func_15196B4C(CharacterFlamethrowerActor *arg0) {
     if (*(s32 *)((u8 *)jet->owner + 0x1D4) == 0) {
         return 0;
     }
-    if (jet->unk7 != -1) {
-        jet->unk44 = ((f32 (*)(void *))D_8008F870[jet->unk7])(arg0);
+    if (jet->velocityScaleIndex != -1) {
+        jet->targetVelocityScale = ((f32 (*)(void *))D_8008F870[jet->velocityScaleIndex])(arg0);
     }
-    matrix = *(s32 *)((u8 *)jet->owner + 0x1D4) + (jet->unk5 << 6);
-    func_15143134(&jet->unk8.x, arg0->position, matrix);
-    func_15143134(&jet->unk14.x, &tmp.x, matrix);
-    jet->unk4C += jet->unk48 * frameDelta;
-    if (jet->unk4C > 1.0f) {
-        total = jet->unk3C + frameDelta;
-        inv = 1.0f / jet->unk4C;
+    matrix = *(s32 *)((u8 *)jet->owner + 0x1D4) + (jet->boneIndex << 6);
+    func_15143134(&jet->baseOffset.x, arg0->position, matrix);
+    func_15143134(&jet->tipOffset.x, &tmp.x, matrix);
+    jet->pendingPoints += jet->pointRate * frameDelta;
+    if (jet->pendingPoints > 1.0f) {
+        total = jet->carryTime + frameDelta;
+        inv = 1.0f / jet->pendingPoints;
         pos = jet->worldPosition;
-        anchor = jet->unk2C;
+        anchor = jet->worldTipPosition;
         dy = arg0->position[1] - jet->worldPosition.y;
         time = total;
-        spin = jet->unk5C + jet->unk58 * time;
+        spin = jet->baseSpin + jet->spinRate * time;
         dx = arg0->position[0] - jet->worldPosition.x;
-        size = jet->unk38;
-        spinDelta = jet->unk5C - spin;
-        sizeDelta = jet->unk44 - size;
-        ex = tmp.x - jet->unk2C.x;
-        ey = tmp.y - jet->unk2C.y;
-        ez = tmp.z - jet->unk2C.z;
+        size = jet->velocityScale;
+        spinDelta = jet->baseSpin - spin;
+        sizeDelta = jet->targetVelocityScale - size;
+        ex = tmp.x - jet->worldTipPosition.x;
+        ey = tmp.y - jet->worldTipPosition.y;
+        ez = tmp.z - jet->worldTipPosition.z;
         dz = arg0->position[2] - jet->worldPosition.z;
         do {
-            jet->pendingBursts += jet->unk78;
+            jet->pendingBursts += jet->burstRate;
             if (jet->pendingBursts > 1.0f) {
                 func_15198D88(arg0, &tmp);
             }
-            jet->pendingEmissions += jet->unk84;
+            jet->pendingEmissions += jet->emissionRate;
             if (jet->pendingEmissions > 1.0f) {
                 func_151990AC(arg0, &tmp);
             }
@@ -92,12 +92,12 @@ s32 func_15196B4C(CharacterFlamethrowerActor *arg0) {
             points[arg0->point_end].vy = (anchor.y - pos.y) * size;
             points[arg0->point_end].vz = (anchor.z - pos.z) * size;
             points[arg0->point_end].spin = spin;
-            points[arg0->point_end].life = jet->unk53;
-            points[arg0->point_end].delay = jet->unk54;
+            points[arg0->point_end].life = jet->pointLife;
+            points[arg0->point_end].delay = jet->pointDelay;
             points[arg0->point_end].alpha = 0xFF;
             points[arg0->point_end].unk20 = jet->unk50;
             jet->unk50 += func_150ADA20() % 6 + 3;
-            points[arg0->point_end].vy += jet->unk40 * time;
+            points[arg0->point_end].vy += jet->gravity * time;
             points[arg0->point_end].x += points[arg0->point_end].vx * time;
             points[arg0->point_end].y += points[arg0->point_end].vy * time;
             points[arg0->point_end].z += points[arg0->point_end].vz * time;
@@ -122,12 +122,12 @@ s32 func_15196B4C(CharacterFlamethrowerActor *arg0) {
             anchor.z += ez * inv;
             size += sizeDelta * inv;
             spin += spinDelta * inv;
-            jet->unk4C -= 1.0f;
-        } while (jet->unk4C > 1.0f);
+            jet->pendingPoints -= 1.0f;
+        } while (jet->pendingPoints > 1.0f);
         jet->worldPosition = pos;
-        jet->unk2C = anchor;
-        jet->unk38 = size;
-        jet->unk3C = time;
+        jet->worldTipPosition = anchor;
+        jet->velocityScale = size;
+        jet->carryTime = time;
     }
     return 1;
 }

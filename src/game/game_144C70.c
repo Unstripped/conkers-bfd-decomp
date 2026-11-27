@@ -839,7 +839,7 @@ void func_15119938(Game144C70VertexState *arg0) {
             z = player->z_position - arg0->z;
             dist = x * x + y * y + z * z;
             if (dist < 3072.0f) {
-                if (player->unk31C->unk57 == 1) {
+                if (player->playerData->unk57 == 1) {
                     arg0->timer = 0x420;
                 } else {
                     arg0->timer = 0x41F;

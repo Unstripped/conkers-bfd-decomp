@@ -406,7 +406,7 @@ Gfx *func_151A3BE4(u8 *arg0, Gfx *arg1, s16 arg2) {
     if (*(s8 *)(arg0 + 0x2C) >= 2) {
         func_151D5D60(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
-            camera = (Vec3f *)&cameras[arg2].unk2F8;
+            camera = (Vec3f *)&cameras[arg2].x_position;
             settings = *(Game1D0840RibbonSettings **)(arg0 + 0x98);
             records = *(Game1D0840RibbonPoint **)(arg0 + 0x94);
             flag = 1;

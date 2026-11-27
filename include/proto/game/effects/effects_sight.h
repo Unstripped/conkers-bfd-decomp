@@ -12,8 +12,8 @@ struct SightSpawnOwner;
 #ifndef PROTO_SKIP_func_151C71A0
 s32 func_151C71A0(struct Sight71Parameters *);
 #endif
-#ifndef PROTO_SKIP_func_151C756C
-s32 func_151C756C(f32 *, s16 *, f32 *, s16 *, void *, void *, u8, u8, u8, u8, s16, s16, s16, u8, u8, u8, u8, u8, u8, f32, f32, u8, u8, s32);
+#ifndef PROTO_SKIP_sightBeamSpawn
+s32 sightBeamSpawn(f32 *, s16 *, f32 *, s16 *, void *, void *, u8, u8, u8, u8, s16, s16, s16, u8, u8, u8, u8, u8, u8, f32, f32, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C7E98
 void *func_151C7E98(void *, s16);

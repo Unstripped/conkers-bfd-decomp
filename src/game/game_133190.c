@@ -779,7 +779,7 @@ Game133190Object *func_15107700(struct127 *actor, s16 first, s16 second, s16 lif
     Game133190Contact contact;
     Vec3f origin;
 
-    if (actor->unk1D4 == 0) {
+    if (actor->matrices == 0) {
         return 0;
     }
     owner.owner = actor;
@@ -900,7 +900,7 @@ void func_15107B78(struct127 *actor, s16 first, s16 second, u8 arg3, s32 arg4) {
     f32 temp_1;
     f32 temp_2;
 
-    if (actor->unk1D4 != 0) {
+    if (actor->matrices != 0) {
         func_1515C244(actor, offsets, &temp_1, &temp_2);
         func_15143794(first, second, temp_1, result);
         result[1] = actor->unkF0 * result[1];

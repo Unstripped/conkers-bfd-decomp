@@ -7,7 +7,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_beta_sight.md
  *
  * TODO: Implement these source-unit functions:
- * - func_151C756C
+ * - sightBeamSpawn
  * - func_151C9198
  * - func_151C9F38
  * - func_151CA6A0
@@ -35,7 +35,7 @@ void func_150A8050(void *, f32, f32, f32);
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *,
                   f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
-s32 func_151C756C(f32 *, s16 *, f32 *, s16 *, void *, void *,
+s32 sightBeamSpawn(f32 *, s16 *, f32 *, s16 *, void *, void *,
                   u8, u8, u8, u8, s16, s16, s16, u8, u8, u8,
                   u8, u8, u8, f32, f32, u8, u8, s32);
 extern f32 D_800AAC38, D_800AAC3C;
@@ -86,7 +86,7 @@ s32 func_151C71A0(Sight71Parameters *arg0) {
     if ((hit == 0) || (secondHit == 0)) {
         return 1;
     }
-    func_151C756C(point1, triangle1, point2, triangle2, arg0, arg0,
+    sightBeamSpawn(point1, triangle1, point2, triangle2, arg0, arg0,
                   arg0->colors & 0xFF,
                   (arg0->colors & 0xFF00) >> 8,
                   (arg0->colors & 0xFF0000) >> 16,
@@ -164,7 +164,7 @@ s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
 void *func_1513D4B8(s32, s32, u8, u8, u8, u8, u8, s32, u8, s32);
 s32 func_151C87AC(void *, s32, s32, s32, s32, s32, s16 *);
 
-s32 func_151C756C(f32 *arg0, s16 *arg1, f32 *arg2, s16 *arg3, void *arg4, void *arg5,
+s32 sightBeamSpawn(f32 *arg0, s16 *arg1, f32 *arg2, s16 *arg3, void *arg4, void *arg5,
                   u8 arg6, u8 arg7, u8 arg8, u8 arg9, s16 arg10, s16 arg11, s16 arg12,
                   u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18,
                   f32 arg19, f32 arg20, u8 arg21, u8 arg22, s32 arg23) {

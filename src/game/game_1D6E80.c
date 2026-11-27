@@ -1129,8 +1129,8 @@ void func_151AB854(Game1D6E80Effect *effect) {
         } else {
             event.valueA = 0;
         }
-        if (object->unk127 != 0xFF) {
-            *(s16 *)((u8 *)object->unk31C + 0x66) = 0x1F4;
+        if (object->playerIndex != 0xFF) {
+            *(s16 *)((u8 *)object->playerData + 0x66) = 0x1F4;
         }
         func_15190770(&event, 0, effect->trailA, effect->trailB);
     }

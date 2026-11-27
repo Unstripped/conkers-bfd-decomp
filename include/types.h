@@ -322,7 +322,7 @@ struct struct127 {
     u32 pad70;
     u8  unk74;
     s8  pad75;
-    u16 unk76;  // moving_angle
+    u16 movingAngle;  // moving_angle
     u16 unk78;
     u16 unk7A;  // facing angle
     u16 unk7C;
@@ -413,7 +413,7 @@ struct struct127 {
     u8  unk124;
     /* 0x125 */ u8  immune; // used
     u8  pad126;
-    u8  unk127;
+    u8  playerIndex;
     u32 pad128;
     u32 pad12C;
     u32 pad130;
@@ -424,7 +424,7 @@ struct struct127 {
     u8  unk13C; // used
     u8  unk13D;
     u8  unk13E;
-    u8  unk13F; // used
+    u8  spawnIndex; // used
     s32 unk140;
     struct129 *unk144; // used
     f32 unk148;
@@ -474,7 +474,7 @@ struct struct127 {
     s8  unk1D0;
     s8  unk1D1;
     u16 pad1D2;
-    struct255 *unk1D4;
+    struct255 *matrices;
     u32 pad1D8;
     u32 pad1DC;
     u32 pad1E0;
@@ -595,7 +595,7 @@ struct struct127 {
     u8  unk300;
     u8  unk301[0x17];
     /* 0x318 */ struct108 *camera;
-    struct126 *unk31C;
+    struct126 *playerData;
     u8  pad320[0xC];
 };
 
@@ -631,9 +631,9 @@ struct struct108 {
     /* 0x20C */ s16 unk20C[0x15];
     /* 0x236 */ u8  pad236[0x2];
     /* 0x238 */ s32 unk238;
-    /* 0x23C */ u8  unk23C;
-    /* 0x23D */ u8  unk23D;
-    /* 0x23E */ u8  unk23E; // used
+    /* 0x23C */ u8  snapToTarget;
+    /* 0x23D */ u8  playerIndex;
+    /* 0x23E */ u8  mode; // used
     /* 0x23F */ u8  unk23F;
     /* 0x240 */ s32 unk240;
     /* 0x244 */ s16 unk244;
@@ -667,9 +667,9 @@ struct struct108 {
     /* 0x2EC */ s32 unk2EC;
     /* 0x2F0 */ s32 unk2F0;
     /* 0x2F4 */ s32 unk2F4;
-    /* 0x2F8 */ f32 unk2F8; // struct ptr?
-    /* 0x2FC */ f32 unk2FC;
-    /* 0x300 */ f32 unk300;
+    /* 0x2F8 */ f32 x_position; // struct ptr?
+    /* 0x2FC */ f32 y_position;
+    /* 0x300 */ f32 z_position;
     /* 0x304 */ f32 unk304;
     /* 0x308 */ f32 unk308;
     /* 0x30C */ f32 unk30C;
@@ -688,12 +688,12 @@ struct struct108 {
     /* 0x370 */ u8  pad370[0x4];
     /* 0x374 */ f32 unk374;      // used
     /* 0x378 */ u32 pad378;
-    /* 0x37C */ f32 unk37C;
-    /* 0x380 */ f32 unk380;
+    /* 0x37C */ f32 headingDegrees;
+    /* 0x380 */ f32 viewYawDegrees;
     /* 0x384 */ f32 unk384;
     /* 0x388 */ f32 unk388;
     /* 0x38C */ f32 unk38C;
-    /* 0x390 */ f32 unk390;
+    /* 0x390 */ f32 targetYawDelta;
     /* 0x394 */ s32 pad394;
     /* 0x398 */ f32 unk398;
     /* 0x39C */ f32 unk39C;
@@ -703,8 +703,8 @@ struct struct108 {
     /* 0x3AC */ u8  pad3AC[0x20];
     /* 0x3CC */ s16 unk3CC;
     /* 0x3CE */ u16 pad3CE;
-    /* 0x3D0 */ struct127 *unk3D0;
-    /* 0x3D4 */ struct126 *unk3D4;
+    /* 0x3D0 */ struct127 *targetActor;
+    /* 0x3D4 */ struct126 *playerData;
     /* 0x3D8 */ u8  pad3D8[0x8];
     /* 0x3E0 */ f32 unk3E0;
     /* 0x3E4 */ u32 pad3E4;

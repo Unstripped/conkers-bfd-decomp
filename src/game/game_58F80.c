@@ -92,7 +92,7 @@ void func_1502BD84(struct127 *actor, s32 index) {
     s32 type;
 
     type = actor->unk5;
-    actor->unk1D4 = 0;
+    actor->matrices = 0;
     if (type == 5) {
         func_1502DF38(index, 1);
         return;
@@ -110,7 +110,7 @@ void func_1502BD84(struct127 *actor, s32 index) {
     func_1502E4C4(index);
     func_1502DF38(index, 0);
     func_1503A08C(actor);
-    if (actor->unk1D4 == 0) {
+    if (actor->matrices == 0) {
         actor->unk1FC = 2;
     } else {
         func_150345E4(index);
@@ -1482,7 +1482,7 @@ void func_1502F948(struct127 *actor) {
 
     if ((actor->unkF8 & 0x4000) == 0 ||
         *(s32 *)((u8 *)actor + 0x264) == 0 ||
-        actor->unk1D4 == 0) {
+        actor->matrices == 0) {
         return;
     }
     id = actor->id;
@@ -1493,7 +1493,7 @@ void func_1502F948(struct127 *actor) {
             return;
         }
     }
-    func_10023A10(actor->unk1D4, *(void **)((u8 *)actor + 0x1D8), D_800C4ED0[id] << 6);
+    func_10023A10(actor->matrices, *(void **)((u8 *)actor + 0x1D8), D_800C4ED0[id] << 6);
 }
 void *func_150C3160(void *, void *);
 

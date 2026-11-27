@@ -687,7 +687,7 @@ void func_15031A50(GameCoreNode *node, struct127 *actor) {
         func_151001B4(actor);
         break;
     case 0x5A:
-        player = (u8 *)actor->unk31C;
+        player = (u8 *)actor->playerData;
         if (player != 0) {
             *(u16 *)(player + 0x1A6) += 0xAA;
         }
@@ -750,8 +750,8 @@ void func_15031C14(GameCoreNode *node) {
     if (actor != 0) {
         switch (node->type) {
         case 0x5A:
-            if (actor->unk31C != 0) {
-                *(u16 *)((u8 *)actor->unk31C + 0x1A6) -= 0xAA;
+            if (actor->playerData != 0) {
+                *(u16 *)((u8 *)actor->playerData + 0x1A6) -= 0xAA;
             }
             break;
         case 0x90:
@@ -939,7 +939,7 @@ s32 func_150333A8(GameCoreNode *node, struct127 *actor) {
         return 0;
     }
     if (actor->in_water != 0) {
-        player = actor->unk31C;
+        player = actor->playerData;
         if (player != 0) {
             player->unk11A = 0;
         }
@@ -1133,7 +1133,7 @@ s32 func_15033838(GameCoreNode *node, struct127 *actor) {
         mode = 6;
         if ((actor->unk84.uh == 0x221 || actor->unk84.uh == 0x223 ||
              actor->unk84.uh == 0x31B) &&
-            actor->unk31C->unk198 == 2) {
+            actor->playerData->unk198 == 2) {
             valid = 1;
         }
     } else {
@@ -1144,14 +1144,14 @@ s32 func_15033838(GameCoreNode *node, struct127 *actor) {
     }
     if (node->field_38 == 0) {
         if ((valid != 0) &&
-            ((object = actor->unk31C, object->unk197 != 0) || (mode == 6)) &&
+            ((object = actor->playerData, object->unk197 != 0) || (mode == 6)) &&
             ((*(u16 *)((u8 *)object + 0x8A) & 0x2000) == 0x2000) &&
             (object->unk19E == 0)) {
             node->field_38 = 1;
             func_151026BC(actor, -1, mode, 1, 0xFF, 1);
         }
     } else if ((valid == 0) ||
-               (object2 = actor->unk31C,
+               (object2 = actor->playerData,
                 ((*(u16 *)((u8 *)object2 + 0x8A) & 0x2000) == 0)) ||
                ((object2->unk197 == 0) && (mode != 6))) {
         node->field_38 = 0;
@@ -1369,7 +1369,7 @@ s32 func_15033F0C(s32 arg0, struct127 *actor) {
     if (D_800C35EA == 1) {
         return 0;
     }
-    player = actor->unk31C;
+    player = actor->playerData;
     if ((player != 0) && (*(u8 *)((u8 *)player + 0x78) != 9) && (*(u8 *)((u8 *)player + 0x11A) != 3)) {
         *(u8 *)((u8 *)player + 0x11A) = 0U;
         return 1;
@@ -1383,7 +1383,7 @@ s32 func_15033F70(s32 arg0, struct127 *actor) {
     if (D_800C35EA == 1) {
         return 0;
     }
-    player = actor->unk31C;
+    player = actor->playerData;
     if (player != 0) {
         mode = *(u8 *)((u8 *)player + 0x78);
         if ((mode != 0xC) && (mode != 0x16) && (*(u8 *)((u8 *)player + 0x11A) != 3)) {

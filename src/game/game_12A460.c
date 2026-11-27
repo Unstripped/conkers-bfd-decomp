@@ -16,21 +16,21 @@ void func_150FCFB0(s32 arg0) {
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_12A460/func_150FCFD4.s")
 typedef struct {
-    /* 0x00 */ u8 *unk0;
-    /* 0x04 */ u8 unk4;
-    /* 0x08 */ f32 unk8;
-    /* 0x0C */ f32 unkC;
-    /* 0x10 */ f32 unk10;
+    /* 0x00 */ u8 *target;
+    /* 0x04 */ u8 targetUniqueId;
+    /* 0x08 */ f32 peakScale;
+    /* 0x0C */ f32 timeRemaining;
+    /* 0x10 */ f32 pulsePhase;
     /* 0x14 */ f32 unk14;
     /* 0x18 */ f32 unk18;
     /* 0x1C */ f32 unk1C;
     /* 0x20 */ f32 unk20;
     /* 0x24 */ s32 unk24;
-    /* 0x28 */ u8 *unk28;
-    /* 0x2C */ f32 unk2C;
+    /* 0x28 */ u8 *companion;
+    /* 0x2C */ f32 pendingSpawns;
     /* 0x30 */ f32 unk30;
     /* 0x34 */ u8 unk34[0x24];
-    /* 0x58 */ u8 unk58;
+    /* 0x58 */ u8 endTriggered;
     /* 0x59 */ u8 unk59;
 } Sub150FD514;
 
@@ -67,8 +67,8 @@ s32 func_150FD514(u8 *arg0) {
     obj = *(u8 **)(arg0 + 0x110);
     if (obj != NULL) {
         sub = (Sub150FD514 *)(arg0 + 0x110);
-        if (*(s32 *)obj == 0 || sub->unk4 != obj[0x3B]) {
-            sub->unk0 = NULL;
+        if (*(s32 *)obj == 0 || sub->targetUniqueId != obj[0x3B]) {
+            sub->target = NULL;
             obj = NULL;
         }
         x = *(f32 *)(obj + 0x14);
@@ -80,24 +80,24 @@ s32 func_150FD514(u8 *arg0) {
     }
     if (obj != NULL) {
         func_1502EA98(obj, 0xFF, 0, 0, 0xFF, 0, 4);
-        sub->unk2C += (D_800A1F40 + func_150ADA68() * D_800A1F44) * frameDelta;
-        while (sub->unk2C > 1.0f) {
+        sub->pendingSpawns += (D_800A1F40 + func_150ADA68() * D_800A1F44) * frameDelta;
+        while (sub->pendingSpawns > 1.0f) {
             func_15107B78(obj, func_150ADA20() & 0xFF, func_150ADA20() % 101 - 0x3F, arg0[0xC], arg0[1]);
-            sub->unk2C -= 1.0f;
+            sub->pendingSpawns -= 1.0f;
         }
     }
-    if (sub->unkC > 20.0f) {
-        *(f32 *)(arg0 + 0x2C) = (50.0f - sub->unkC) * D_800A1F48 * sub->unk8;
-    } else if (sub->unkC > 10.0f) {
-        *(f32 *)(arg0 + 0x2C) = sub->unk8;
+    if (sub->timeRemaining > 20.0f) {
+        *(f32 *)(arg0 + 0x2C) = (50.0f - sub->timeRemaining) * D_800A1F48 * sub->peakScale;
+    } else if (sub->timeRemaining > 10.0f) {
+        *(f32 *)(arg0 + 0x2C) = sub->peakScale;
     } else {
-        *(f32 *)(arg0 + 0x2C) = sub->unkC * D_800A1F4C * sub->unk8;
-        if (sub->unk58 == 0) {
+        *(f32 *)(arg0 + 0x2C) = sub->timeRemaining * D_800A1F4C * sub->peakScale;
+        if (sub->endTriggered == 0) {
             if (obj != NULL) {
                 func_1505D024(obj, 0x16, *(u16 *)(obj + 0x7A), -1);
                 func_10010F88(0x69D, 0x7D00, 0, 0, 0, *(f32 *)(arg0 + 0x34), *(f32 *)(arg0 + 0x38), *(f32 *)(arg0 + 0x3C), 500, 3000);
             }
-            sub->unk58 = 1;
+            sub->endTriggered = 1;
             func_151D5404(arg0 + 0x34, 506.0f, 1013.0f, 0.0009871669f, 0xF, 0x14, arg0[0xC], arg0[1]);
             func_151D5334(arg0 + 0x34, 506.0f, 1013.0f, 0.0009871669f, 5, arg0[0xC], arg0[1]);
             if (sub->unk59 & 1) {
@@ -109,25 +109,25 @@ s32 func_150FD514(u8 *arg0) {
             }
         }
     }
-    arg0[0x5C] = func_15047D60(sub->unk10) * 57.0f + 198.0f;
-    sub->unk10 += D_800A1F50 * frameDelta;
-    sub->unk10 = func_15144B68(sub->unk10);
+    arg0[0x5C] = func_15047D60(sub->pulsePhase) * 57.0f + 198.0f;
+    sub->pulsePhase += D_800A1F50 * frameDelta;
+    sub->pulsePhase = func_15144B68(sub->pulsePhase);
     sub->unk1C += D_800A1F54 * frameDelta;
     sub->unk20 += D_800A1F58 * frameDelta;
     sub->unk1C = func_15144B68(sub->unk1C);
     sub->unk20 = func_15144B68(sub->unk20);
     sub->unk14 = func_150AD78C(sub->unk1C) * D_800A1F5C + D_800A1F60;
     sub->unk18 = func_150AD78C(sub->unk20) * 1192.0f + D_800A1F64;
-    if (sub->unk28 != NULL) {
-        *(f32 *)(sub->unk28 + 0x2C) = *(f32 *)(sub->unk28 + 0x30) = *(f32 *)(arg0 + 0x2C) * D_800A1F68;
-        sub->unk28[0x5C] = arg0[0x5C];
-        *(f32 *)(sub->unk28 + 0x34) = x;
-        *(f32 *)(sub->unk28 + 0x3C) = z;
+    if (sub->companion != NULL) {
+        *(f32 *)(sub->companion + 0x2C) = *(f32 *)(sub->companion + 0x30) = *(f32 *)(arg0 + 0x2C) * D_800A1F68;
+        sub->companion[0x5C] = arg0[0x5C];
+        *(f32 *)(sub->companion + 0x34) = x;
+        *(f32 *)(sub->companion + 0x3C) = z;
     }
     *(f32 *)(arg0 + 0x34) = x;
     *(f32 *)(arg0 + 0x3C) = z;
-    sub->unkC -= frameDelta;
-    if (sub->unkC < 0.0f) {
+    sub->timeRemaining -= frameDelta;
+    if (sub->timeRemaining < 0.0f) {
         return 0;
     }
     return 1;

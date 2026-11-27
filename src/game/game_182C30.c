@@ -173,7 +173,7 @@ Gfx *func_15155CFC(Gfx *gdl, Game182C30Effect *arg1, s16 arg2) {
             height = 0.0f;
         }
         scale = 2.25f; // FAKE: constant local keeps the lui-built 2.25f in one register (inline 2.25f scores 42)
-        angle = cameras[arg2].unk380;
+        angle = cameras[arg2].viewYawDegrees;
         gdl = func_15096934(gdl);
         func_15043D90((s32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x18),
             0.0f, angle, 0.0f, scale, scale, scale,
