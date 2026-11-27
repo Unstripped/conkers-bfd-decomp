@@ -1,4 +1,4 @@
-// func_151E0B70 (src/game/game_20BDA0.c): stage 6: full=38 text=36 reloc=2 shape=13; 517 insns = target, frame 0x58, s-regs match (only s0=D_8008FDD4). Remaining: (1) map block: target hoists li t9,-1/lui v0(D_800E9D00)/li t6,1 above bgez and colours const10=a1,base D_800AB68C=a0,field5=v1,flags=v0; ours hoists li t6,-1/li t9,5, 10=a0,base=v1,field=v0; (2) fill loop: target hoists li a0,-1 out of loop, ours li t7,-1 inside (ring t6-t9 shift after); (3) loop-1 end is D_800E0BA0+16 vs D_800E0BB0 (reloc only). Key facts: callee func_151E7F60 takes 2 args (K&R a2/a3 are vars); idx==id and j==old share locals; map=(s8*)((u8*)D_8008FEC4+(i<<2)) (i<<2 avoids shared sll CSE); i=-1-field5 computed before the if; u32 mask gives separate li t5,-1; step function-scope local after j sets frame.
+// func_151E0B70 (src/game/game_20BDA0.c): stage 6: full=31 text=31 reloc=0 shape=2; 517 insns, frame/s-regs match. Found via permuter: j = field5; i = -1 - j; if (j < 0) (reusing j for the field5 read). Remaining: (1) j colours a3 / i v0 / flags v1 where target has field5=v1, i=t3, flags=v0 (map-block regs, ~20 lines); (2) loop-1 end addiu +16 vs D_800E0BB0 (D_800E0BA0 array walk, cmp bound folded) ; (3) fill loop li a0,-1 hoisted in target vs li t7,-1 inside loop, ring t6-t9 shifted after. Callee func_151E7F60 is 2-arg.
 typedef struct Game20BDA0G20BRec {
     s8 pad0[5];
     s8 field5;
@@ -60,8 +60,9 @@ void func_151E0B70(void) {
         D_800E0A95 = alpha;
     }
     func_1504332C(0xFF, 0xFF, 0xFF, alpha);
-    i = -1 - D_800AB68C[*(s8 *)(D_8008FDD4 + 0x42)].field5;
-    if (D_800AB68C[*(s8 *)(D_8008FDD4 + 0x42)].field5 < 0) {
+    j = D_800AB68C[*(s8 *)(D_8008FDD4 + 0x42)].field5;
+    i = -1 - j;
+    if (j < 0) {
         mode = 5;
         map = (s8 *)((u8 *)D_8008FEC4 + (i << 2));
         mask = D_8008FEA4[i];

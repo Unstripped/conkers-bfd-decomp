@@ -1,4 +1,4 @@
-// func_1508B3F8 (src/game/game_B4080.c): stage 6: full=43 text=42 reloc=2 shape=12; 369 insns, frame 0x140, struct/state/i offsets, FP regs, unroll, node=v1 all match; remaining diff: j/best/call-result regs rotated (target s0/s1/s2, mine s1/s2/s0: shared call-result+list-node local colours first), IV temp spill 0x90 vs 0x94, literal 100000000.0f (0x8009DA5C) emitted as .rodata+0x40 (lead sub-pool needed; target lwc1 D_8009DA5C). Permuter (2 runs, 540s) found the shared node/room local; declaration order irrelevant
+// func_1508B3F8 (src/game/game_B4080.c): stage 6: full=38 text=37 reloc=2 shape=7 (LevB40; 43 -> 38 vs old draft). Levers: nested call func_15085DA8() hidden temp replaced by named s32 level (frame spill 0x94 now matches target), searchPtr local dropped (use &search). Remaining: j/best/call-result colours (target s0/s1/s2, ours s1/s2/s0 because the shared node=call-result+list-node var colours first) + 1e8 literal D_8009DA5C as C literal. Separate call-result var (room) + loop node var gives EXACT target colours j=s0,best=s1,room=s2,node=v1 but an extra raw list-load cand (ucvt of search.list[j]) takes a0 and shifts a0-a3 + puts t0 in uopt colours (ring shifts one t-reg, 268 lines); target has ONE candidate for the loop node (v1) and no separate var, but loop without node var (use search.list[j] thrice) changes FP-literal hoisting (371-377). Frame budget: 15 function-scope words above search (i j best level actorPtr actor state node bestDist dist dx ex ey ez searched); a 16th local costs +8 frame
 extern s8 D_8008FD8C;
 s32 func_15085DF8(f32, f32, f32, s32, s32);
 void func_100226F0(void *, s32);
@@ -12,13 +12,13 @@ typedef struct {
     s16 count;
     u8 list[8];
     u8 visited[0x20];
-} B40BSearch;
+} LevB40Search;
 
 void func_1508B3F8(void) {
     s32 i;
     s32 j;
     u8 best;
-    B40BSearch *searchPtr;
+    s32 level;
     u8 *actorPtr;
     s32 actor;
     s32 *state;
@@ -30,7 +30,7 @@ void func_1508B3F8(void) {
     f32 ey;
     f32 ez;
     s32 searched;
-    B40BSearch search;
+    LevB40Search search;
     GameB4080Entry *entries;
     u8 *pt;
 
@@ -60,14 +60,14 @@ void func_1508B3F8(void) {
                         if (searched == 0) {
                             search.count = 0;
                             searched = 1;
-                            node = func_15085DF8(ex, ey, ez, 0, func_15085DA8(ey));
-                            searchPtr = &search;
+                            level = func_15085DA8(ey);
+                            node = func_15085DF8(ex, ey, ez, 0, level);
                             if (node != -1) {
                                 search.x = ex;
                                 search.z = ez;
                                 search.count = 0;
                                 func_100226F0(search.visited, 0x20);
-                                func_1508B2A8(node, (u8 *)searchPtr);
+                                func_1508B2A8(node, (u8 *)&search);
                             }
                         }
                         for (j = 0; j < search.count; j++) {
