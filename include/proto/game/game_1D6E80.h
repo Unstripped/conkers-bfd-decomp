@@ -2,29 +2,31 @@
 #ifndef PROTO_GAME_GAME_1D6E80_H
 #define PROTO_GAME_GAME_1D6E80_H
 #include "types.h"
+#include "game_collision.h"
+struct Game1D6E80Effect;
 #ifndef PROTO_SKIP_func_151A99D0
-void func_151A99D0(void *);
+void func_151A99D0(struct Game1D6E80Effect *);
 #endif
 #ifndef PROTO_SKIP_func_151A9AA4
-void func_151A9AA4(void *);
+void func_151A9AA4(struct Game1D6E80Effect *);
 #endif
 #ifndef PROTO_SKIP_func_151A9BA0
-void func_151A9BA0(void *);
+void func_151A9BA0(struct Game1D6E80Effect *);
 #endif
 #ifndef PROTO_SKIP_func_151A9CA0
-void func_151A9CA0(void *);
+void func_151A9CA0(struct Game1D6E80Effect *);
 #endif
 #ifndef PROTO_SKIP_func_151A9DC0
-void func_151A9DC0(void *);
+void func_151A9DC0(struct Game1D6E80Effect *);
 #endif
 #ifndef PROTO_SKIP_func_151A9EC0
-void func_151A9EC0(void *);
+void func_151A9EC0(struct Game1D6E80Effect *);
 #endif
 #ifndef PROTO_SKIP_func_151A9FC8
-void func_151A9FC8(void *);
+void func_151A9FC8(struct Game1D6E80Effect *);
 #endif
 #ifndef PROTO_SKIP_func_151AA09C
-void func_151AA09C(void *);
+void func_151AA09C(struct Game1D6E80Effect *);
 #endif
 #ifndef PROTO_SKIP_func_151AA170
 void func_151AA170(s32);
@@ -36,7 +38,7 @@ void func_151AA1D0(void);
 void func_151AA1F0(void);
 #endif
 #ifndef PROTO_SKIP_func_151AA264
-void func_151AA264(void *, void *);
+void func_151AA264(struct127 *, Game71820Hit *);
 #endif
 #ifndef PROTO_SKIP_func_151AA30C
 void func_151AA30C(f32, f32, f32, s32, f32, s32, void *);
@@ -75,7 +77,7 @@ s8 func_151AB090(u8 *);
 s32 func_151AB180(void *);
 #endif
 #ifndef PROTO_SKIP_func_151AB1C4
-void func_151AB1C4(void *);
+void func_151AB1C4(struct Game1D6E80Effect *);
 #endif
 #ifndef PROTO_SKIP_func_151AB2C4
 s32 func_151AB2C4(s32, void *);
@@ -96,7 +98,7 @@ void func_151AB7D8(void *);
 void func_151AB828(void *);
 #endif
 #ifndef PROTO_SKIP_func_151AB854
-void func_151AB854(u8 *);
+void func_151AB854(struct Game1D6E80Effect *);
 #endif
 #ifndef PROTO_SKIP_func_151AB920
 void func_151AB920(s32, s32);
