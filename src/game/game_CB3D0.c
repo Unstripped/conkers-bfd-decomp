@@ -3,12 +3,6 @@
 /*
  * Reviewed source unit: src/game/game_CB3D0.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_descriptor_callback_families.md
- *
- * TODO: Implement these source-unit functions:
- * - func_1509DFC4
- * - func_1509E3DC
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 extern f32 D_800D2FC0[];
@@ -207,7 +201,6 @@ s16 func_1508B194(s32);
 extern s8 D_800E0BD0;
 extern s8 D_800E0BE0[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1509E3DC CURRENT (200) */
 s32 func_1509E3DC(s32 arg0, u32 arg1, GameCB3D0Query *arg2) {
     switch (arg1) {
     case 0:
@@ -276,5 +269,3 @@ s32 func_1509E3DC(s32 arg0, u32 arg1, GameCB3D0Query *arg2) {
         return 0;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1509E3DC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_CB3D0/func_1509E3DC.s")

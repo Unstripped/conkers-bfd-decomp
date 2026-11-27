@@ -131,7 +131,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US switch table for game_15BD90](game_15bd90_jump_table.md)
 - [US switch table for game_1BFCB0](game_1bfcb0_jump_table.md)
 - [US switch table for game_CA630](game_ca630_jump_table.md)
-- [US switch table for game_CB3D0](game_cb3d0_jump_table.md)
+- [US switch tables for game_CB3D0](game_cb3d0_jump_table.md)
 - [US switch tables for game_CBDB0](game_cbdb0_jump_table.md)
 - [US switch tables for game_C3E20](game_c3e20_jump_table.md)
 - [US switch table for game_E4070](game_e4070_jump_table.md)
