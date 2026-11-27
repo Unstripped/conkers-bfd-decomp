@@ -618,9 +618,9 @@ extern u8 D_800BE4A0[0x3C];
 extern u8 D_800DD478[0x618];
 extern u8 D_800DDA90[0xF0];
 
-void func_1500ABA0(s32 value) {
+void func_1500ABA0(s32 arg0) {
     func_100226F0(D_800BE4A0, sizeof(D_800BE4A0));
-    func_1502B8E0(D_800BE4A0, sizeof(D_800BE4A0), 3, 0xC, value, 0xA);
+    func_1502B8E0(D_800BE4A0, sizeof(D_800BE4A0), 3, 0xC, arg0, 0xA);
     func_100226F0(D_800DDA90, sizeof(D_800DDA90));
     func_100226F0(D_800DD478, sizeof(D_800DD478));
 }
@@ -758,7 +758,7 @@ extern Game36680Record *D_800DDD18;
 s32 func_151EF610(void);
 
 u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
-                  s16 posZ, s32 jitter, u8 alpha, s32 frameSeed) {
+                  s16 posZ, s32 jitter, u8 alpha, s32 arg8) {
     s16 scale;
 
     if (recordIndex >= D_800B0DF0->count - 1) {
@@ -769,7 +769,7 @@ u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
     D_800DDD18[recordIndex].z = posZ;
     if (D_800DDBD0[slot] >= 2) {
         if ((1 << slot) & D_800DDC00) {
-            D_800DDD18[recordIndex].frame = (slot << 2) + (frameSeed & 1);
+            D_800DDD18[recordIndex].frame = (slot << 2) + (arg8 & 1);
         } else {
             D_800DDD18[recordIndex].frame = (recordIndex & 3) + (slot << 2);
         }
@@ -867,18 +867,18 @@ u32 func_1500B3B0(s16 patternIndex, s32 alphaWord, s32 slot, s32 typeBits, u32 r
     return recordIndex;
 }
 
-u32 func_1500B714(s16 size, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
+u32 func_1500B714(s16 arg0, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     u16 volume;
     s32 x;
     s32 y;
     s32 z;
 
-    volume = size;
+    volume = arg0;
     x = (corners[0][0] + corners[1][0] + corners[2][0]) / 3;
     y = (corners[0][1] + corners[1][1] + corners[2][1]) / 3;
     z = (corners[0][2] + corners[1][2] + corners[2][2]) / 3;
     recordIndex = func_1500AF08(recordIndex, slot, typeBits, (s16)x, (s16)y, (s16)z, 0x80, alpha, recordIndex);
-    if ((f32)(u16)size > 62.5f) {
+    if ((f32)(u16)arg0 > 62.5f) {
         volume = 62;
     }
     func_1000FA64(0x4D, (s16)x, (s16)y, (s16)z, 0x8000, volume, volume >> 3, 0, 0, 0, 0, 0);
