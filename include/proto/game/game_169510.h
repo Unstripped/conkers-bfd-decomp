@@ -77,7 +77,7 @@ void func_1513CFE4(void *);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1513D4B8
-void func_1513D4B8(s32, s32, u8, u8, u8, u8, u8, s32, u8, s32);
+void *func_1513D4B8(s32, s32, u8, u8, u8, u8, u8, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1513D524
 void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
