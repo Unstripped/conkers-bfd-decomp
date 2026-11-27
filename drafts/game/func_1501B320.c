@@ -36,7 +36,7 @@ void func_1501B320(s32 arg0) {
             rate = D_80096914;
         }
         angle = D_800DBFF0[arg0].unk388;
-        target = D_800DBFF0[arg0].unk380;
+        target = D_800DBFF0[arg0].viewYawDegrees;
         if (angle < 0.0f) {
             angle += 360.0f;
         } else if (angle >= 360.0f) {
