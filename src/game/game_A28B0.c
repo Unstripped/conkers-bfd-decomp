@@ -2009,7 +2009,6 @@ void func_1507A8A8(void) {
         func_15075400((s32) D_800D1890);
     }
 }
-extern u8 D_800CC2D4;
 
 void func_1507A8EC(void) {
     if (D_800D1891 == *(&D_800CC2D4 + (currentActor->targetSlot * 0x32C))) {
@@ -2022,18 +2021,18 @@ void func_1507A8EC(void) {
 void *func_15083E90(u8);
 
 void func_1507A984(void) {
-    void *temp_v0;
+    void *target;
 
     if (D_800D1890 != 0) {
-        temp_v0 = func_15083E90(D_800D1890);
-        if (temp_v0 != 0) {
+        target = func_15083E90(D_800D1890);
+        if (target != 0) {
             if (D_800D1892 == 0) {
                 currentActor->padB1[0x50] |= 4;
             }
             if (D_800D1893 != 0) {
                 currentActor->padB1[0x50] |= 0x40;
             }
-            currentActor->pad20[0x45] = ((s32) ((u8 *)temp_v0 - (u8 *)&actors) / 812) + 1;
+            currentActor->pad20[0x45] = ((s32) ((u8 *)target - (u8 *)&actors) / 812) + 1;
             *(s32 *)((u8 *)currentActor + 0x5C) = (s32) D_800D1891;
         }
     } else {
@@ -2105,7 +2104,6 @@ void func_1507AD30(void) {
 void func_1507AD60(void) {
     currentActor->field_1E4 = D_800D1890;
 }
-s32 func_1507A3E8(void);
 void func_1507AD7C(void) {
     s32 mask;
 
@@ -2121,24 +2119,24 @@ void func_1507ADAC(void) {
 void func_1507ADE0(void) {
     s32 previous;
     s32 current;
-    s32 var_a1;
-    s32 temp_lo;
+    s32 difference;
+    s32 step;
 
     previous = currentActor->field_7A;
     current = currentActor->field_78;
-    var_a1 = current - previous;
-    if (var_a1 < 0) {
-        var_a1 = -var_a1;
+    difference = current - previous;
+    if (difference < 0) {
+        difference = -difference;
     }
-    if (var_a1 >= 0x8001) {
-        var_a1 += 0xFFFF0000;
+    if (difference >= 0x8001) {
+        difference += 0xFFFF0000;
     }
-    if (var_a1 < 0) {
-        var_a1 = -var_a1;
+    if (difference < 0) {
+        difference = -difference;
     }
-    temp_lo = var_a1 / (s32) D_800D1890;
-    currentActor->pad1E5[1] = (u8) (temp_lo >> 8);
-    currentActor->pad1E5[3] = temp_lo & 0xFF;
+    step = difference / (s32) D_800D1890;
+    currentActor->pad1E5[1] = (u8) (step >> 8);
+    currentActor->pad1E5[3] = step & 0xFF;
 }
 void func_1507AE78(void) {
     currentActor->field_229 = D_800D1890;
@@ -2163,15 +2161,13 @@ void func_1507B040(void) {
     currentActor->field_76 = currentActor->field_7A;
 }
 void *func_15072208(void *, s32);
-void func_1506160C(u8 *, s32, s32, s32, u8);
-s32 func_1507BB28(s32, s32);
 
 void func_1507B058(void) {
-    GameA28B0State *sp24;
-    s32 sp20;
+    GameA28B0State *savedActor;
+    s32 savedIndex;
 
-    sp24 = currentActor;
-    sp20 = (s32) currentActorIndex;
+    savedActor = currentActor;
+    savedIndex = (s32) currentActorIndex;
     currentActor = func_15072208(currentActor, 0);
     currentActorIndex = (u8) ((s32) ((u8 *) currentActor - (u8 *) &actors) / 812);
     if (currentActor != 0) {
@@ -2187,8 +2183,8 @@ void func_1507B058(void) {
             break;
         }
     }
-    currentActorIndex = (u8) sp20;
-    currentActor = sp24;
+    currentActorIndex = (u8) savedIndex;
+    currentActor = savedActor;
 }
 void func_1507B15C(void) {
     currentActor->field_8A = D_800D1890;
@@ -2206,25 +2202,24 @@ typedef struct GameA28B0ScaleState {
 } GameA28B0ScaleState;
 
 void func_1507B178(void) {
-    s16 temp_v1;
+    s16 value;
 
-    temp_v1 = (D_800D1891 << 8) | D_800D1890;
+    value = (D_800D1891 << 8) | D_800D1890;
     if (D_800D1893 == 2) {
-        ((GameA28B0ScaleState *)currentActor)->value = (s16) (s32) ((f32) temp_v1 * ((GameA28B0ScaleState *)currentActor)->scale);
+        ((GameA28B0ScaleState *)currentActor)->value = (s16) (s32) ((f32) value * ((GameA28B0ScaleState *)currentActor)->scale);
         return;
     }
     if (D_800D1893 == 1) {
-        func_15062B50(currentActor, (f32) temp_v1);
+        func_15062B50(currentActor, (f32) value);
         return;
     }
-    func_15062B1C(currentActor, (f32) temp_v1);
+    func_15062B1C(currentActor, (f32) value);
 }
 /* Call context: func_1506BAD8: unique active project prototype */
 /* Call context: func_1506E46C: unique active project prototype */
 void func_1506BAD8(s32, s32);
 s32 func_1506E46C(u8 *, s32 *, s32);
 extern s32 commandArg;
-s32 func_1507A3E8(void);
 
 void func_1507B234(void) {
     commandArg = func_1507A3E8();
@@ -2336,15 +2331,15 @@ void func_1507B5C4(void) {
     }
 }
 void func_1507B630(void) {
-    GameA28B0NestedState *temp_v1;
+    GameA28B0NestedState *nested;
 
     if ((currentActor->field_89 == 0) && (*(f32 *)((u8 *) currentActor + 0x28) == 0.0f)) {
         if (*(u8 *)((u8 *) currentActor->nested_31C + 0x78) != 0) {
             D_800D1890 ^= 1;
         }
         if (D_800D1890 != 0) {
-            temp_v1 = currentActor->nested_31C;
-            *(u16 *)((u8 *) temp_v1 + 0x8C) = (u16) (*(u16 *)((u8 *) temp_v1 + 0x8C) | 0x4000);
+            nested = currentActor->nested_31C;
+            *(u16 *)((u8 *) nested + 0x8C) = (u16) (*(u16 *)((u8 *) nested + 0x8C) | 0x4000);
             *(s8 *)((u8 *) currentActor->nested_31C + 0x8F) = 0;
         }
     } else {
@@ -2359,15 +2354,15 @@ void func_1507B6E0(void) {
     }
 }
 void func_1507B734(void) {
-    s32 temp_t9;
+    s32 value;
 
-    temp_t9 = ((D_800D1890 << 8) | D_800D1891) & 0xFFFF;
+    value = ((D_800D1890 << 8) | D_800D1891) & 0xFFFF;
     if (D_800D1893 != 0) {
-        *(s16 *) ((u8 *) currentActor->nested_31C + 0x8C) = temp_t9;
+        *(s16 *) ((u8 *) currentActor->nested_31C + 0x8C) = value;
         *(u8 *) ((u8 *) currentActor->nested_31C + 0x8F) = (u8) D_800D1892;
         return;
     }
-    *(s16 *) ((u8 *) currentActor->nested_31C + 0x8A) = temp_t9;
+    *(s16 *) ((u8 *) currentActor->nested_31C + 0x8A) = value;
     *(u8 *) ((u8 *) currentActor->nested_31C + 0x8E) = (u8) D_800D1892;
 }
 void func_1507B7BC(void) {
@@ -2375,10 +2370,10 @@ void func_1507B7BC(void) {
     currentActor->pad223[0] = 0x11;
 }
 void func_1507B7E8(void) {
-    void *temp_v0;
+    void *target;
 
-    temp_v0 = (u8 *)&actors + (currentActor->targetSlot * 0x32C);
-    if ((*(u8 *)((u8 *)temp_v0 + 0x104) != 0) || (*(u8 *)((u8 *)temp_v0 + 0x1CA) == 0)) {
+    target = (u8 *)&actors + (currentActor->targetSlot * 0x32C);
+    if ((*(u8 *)((u8 *)target + 0x104) != 0) || (*(u8 *)((u8 *)target + 0x1CA) == 0)) {
         D_800D1891 ^= 1;
     }
     if (D_800D1891 != 0) {
@@ -2406,9 +2401,9 @@ void func_1507B884(void) {
     }
 }
 void func_1507B8F4(void) {
-    void *temp_v0;
+    void *nested;
 
-    if ((D_800BE616 != 0) && ((D_800D1891 != 0) || ((temp_v0 = *(void **)((u8 *)currentActor + 0x31C), (temp_v0 != 0)) && (*(u8 *)((u8 *)temp_v0 + 0x84) != 0)))) {
+    if ((D_800BE616 != 0) && ((D_800D1891 != 0) || ((nested = *(void **)((u8 *)currentActor + 0x31C), (nested != 0)) && (*(u8 *)((u8 *)nested + 0x84) != 0)))) {
         func_15075400((s32) D_800D1890);
     }
 }
@@ -2416,15 +2411,15 @@ void func_1507B958(void) {
     currentActor->field_B0 = D_800D1890;
 }
 void func_1507B974(void) {
-    GameA28B0State *var_v1;
-    s32 temp_a0;
+    GameA28B0State *pathActor;
+    s32 linkedSlot;
 
-    temp_a0 = currentActor->pad20[0x45];
-    var_v1 = currentActor;
-    if (temp_a0 != 0) {
-        var_v1 = (GameA28B0State *) ((temp_a0 * 0x32C - 0x32C) + (u8 *)&actors);
+    linkedSlot = currentActor->pad20[0x45];
+    pathActor = currentActor;
+    if (linkedSlot != 0) {
+        pathActor = (GameA28B0State *) ((linkedSlot * 0x32C - 0x32C) + (u8 *)&actors);
     }
-    if (D_800D1891 == *(u16 *) (((u8 *)D_800D2104[var_v1->pad10F[0x30]] + (var_v1->pathIndex * 8) + (D_800D1893 * 8)) + 6)) {
+    if (D_800D1891 == *(u16 *) (((u8 *)D_800D2104[pathActor->pad10F[0x30]] + (pathActor->pathIndex * 8) + (D_800D1893 * 8)) + 6)) {
         D_800D1892 ^= 1;
     }
     if (D_800D1892 != 0) {
@@ -2442,7 +2437,6 @@ void func_1507BA48(void) {
     }
     func_15060A9C(value, currentActor);
 }
-s32 func_1507A3E8();                                /* extern */
 
 void func_1507BAD0(void) {
     *(s32 *)((u8 *)currentActor + 0xFC) = func_1507A3E8();
@@ -2462,7 +2456,7 @@ extern void *D_800D1588[];
 extern GameA28B0ScriptEntry D_80086A88[];
 extern u8 D_8009A120[];
 
-s32 func_1507BB28(s32 arg0, s32 arg1) {
+s32 func_1507BB28(s32 unused, s32 scriptId) {
     void *data;
     GameA28B0ScriptEntry *entries;
     s32 index;
@@ -2475,11 +2469,11 @@ s32 func_1507BB28(s32 arg0, s32 arg1) {
     if (entries == NULL) {
         return (s32)D_8009A120;
     }
-    for (index = 0; arg1 != entries[index].key; index++) {
+    for (index = 0; scriptId != entries[index].key; index++) {
         if (entries[index].value == 0) {
             index = 0;
             entries = D_80086A88;
-            while (arg1 != entries[index].key) {
+            while (scriptId != entries[index].key) {
                 if (entries[index].value == 0) {
                     for (;;) {
                     }
@@ -2504,7 +2498,6 @@ typedef struct GameA28B0ScriptState {
 
 typedef void (*GameA28B0ScriptCommand)(void);
 extern GameA28B0ScriptCommand D_80086730[];
-extern s16 D_800CC264;
 
 void func_1507BC14(GameA28B0ScriptState *state) {
     if ((state->timer != 0) && (state->command != 0)) {
