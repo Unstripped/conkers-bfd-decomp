@@ -4,8 +4,7 @@
 #include "types.h"
 #include "PR/gbi.h"
 #include "game_vec.h"
-struct Game16EE20Emitter;
-struct Game16EE20SampleRegion;
+struct Game16EE20Region;
 struct Game16EE20TransformNode;
 #ifndef PROTO_SKIP_func_15141970
 void func_15141970(void **);
@@ -113,7 +112,7 @@ s32 func_1514306C(s32, s32, s32, u8);
 void func_15143134(f32 *, f32 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_151432BC
-void func_151432BC(struct Game16EE20Emitter *, f32 *, f32 *, f32 *, f32 *);
+void func_151432BC(struct Game16EE20Region *, f32 *, f32 *, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_151436B4
 void func_151436B4(f32, f32, f32, f32 *);
@@ -170,7 +169,7 @@ f32 func_15144598(void *);
 f32 func_1514462C(void *);
 #endif
 #ifndef PROTO_SKIP_func_1514470C
-void func_1514470C(struct Game16EE20SampleRegion *, f32 *);
+void func_1514470C(struct Game16EE20Region *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_15144A74
 f32 func_15144A74(void *, void *);
