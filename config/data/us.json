@@ -1076,6 +1076,16 @@
         }
       },
       {
+        "address": "0x8009F304",
+        "section": ".rodata",
+        "owner": {
+          "sources": [
+            "src/game/game_CB3D0.c",
+            "src/done/game/game_CB3D0.c"
+          ]
+        }
+      },
+      {
         "address": "0x8009F3D0",
         "section": ".rodata",
         "owner": {
@@ -1086,7 +1096,7 @@
         }
       },
       {
-        "address": "0x8009F43C",
+        "address": "0x8009F3F0",
         "section": ".rodata",
         "owner": {
           "sources": [

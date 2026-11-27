@@ -630,10 +630,12 @@ SECTIONS
     .game_rodata_10c170 0x800A0F28 (INFO) : SUBALIGN(4) { *game_10C170.o(.rodata) }
     /* Range limits: docs/evidence/data-layout/game_b3020_float_constants.md. */
     .game_rodata_b3020 0x8009D9C0 (INFO) : SUBALIGN(4) { *game_B3020.o(.rodata) }
+    /* Twenty-seven script-command targets: docs/evidence/data-layout/game_cb3d0_jump_table.md. */
+    .game_rodata_cb3d0 0x8009F304 (INFO) : SUBALIGN(4) { *game_CB3D0.o(.rodata) }
     /* Seven mode targets: docs/evidence/data-layout/game_cbbe0_jump_table.md. */
     .game_rodata_cbbe0 0x8009F3D0 (INFO) : SUBALIGN(4) { *game_CBBE0.o(.rodata) }
-    /* Seventeen query targets: docs/evidence/data-layout/game_cbdb0_jump_table.md. */
-    .game_rodata_cbdb0 0x8009F43C (INFO) : SUBALIGN(4) { *game_CBDB0.o(.rodata) }
+    /* Nineteen command and seventeen query targets: docs/evidence/data-layout/game_cbdb0_jump_table.md. */
+    .game_rodata_cbdb0 0x8009F3F0 (INFO) : SUBALIGN(4) { *game_CBDB0.o(.rodata) }
     /* Five command-type targets: docs/evidence/data-layout/game_cc4a0_jump_table.md. */
     .game_rodata_cc4a0 0x8009F480 (INFO) : SUBALIGN(4) { *game_CC4A0.o(.rodata) }
     /* Two switch tables and one constant: docs/evidence/data-layout/game_c3e20_jump_table.md. */
@@ -957,10 +959,12 @@ ASSERT(SIZEOF(.game_rodata_b3020) == 0x10, "game_B3020 range literal extent chan
 __game_rodata_b3020_payload_size = 0xC;
 ASSERT(SIZEOF(.game_rodata_10c170) == 0x30, "game_10C170 particle literal extent changed")
 __game_rodata_10c170_payload_size = 0x2C;
+ASSERT(SIZEOF(.game_rodata_cb3d0) == 0x70, "game_CB3D0 table extent changed")
+__game_rodata_cb3d0_payload_size = 0x6C;
 ASSERT(SIZEOF(.game_rodata_cbbe0) == 0x20, "game_CBBE0 table extent changed")
 __game_rodata_cbbe0_payload_size = 0x1C;
-ASSERT(SIZEOF(.game_rodata_cbdb0) == 0x50, "game_CBDB0 table extent changed")
-__game_rodata_cbdb0_payload_size = 0x44;
+ASSERT(SIZEOF(.game_rodata_cbdb0) == 0x90, "game_CBDB0 table extent changed")
+__game_rodata_cbdb0_payload_size = 0x90;
 ASSERT(SIZEOF(.game_rodata_cc4a0) == 0x20, "game_CC4A0 table extent changed")
 __game_rodata_cc4a0_payload_size = 0x14;
 ASSERT(SIZEOF(.game_rodata_6d800) == 0x140, "game_6D800 table extent changed")

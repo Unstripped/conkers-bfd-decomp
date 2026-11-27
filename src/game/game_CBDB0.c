@@ -11,7 +11,202 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_CBDB0/func_1509E900.s")
+typedef struct T1ACBDB0Args {
+    s32 pad0[2];
+    s32 first;
+    s32 second;
+    s32 third;
+} T1ACBDB0Args;
+
+typedef struct T1ACBDB0Object {
+    f32 x0;
+    f32 x4;
+    f32 x8;
+    u8 padC[4];
+    s16 field10;
+    s16 field12;
+    s16 field14;
+    u8 pad16[0x22];
+    s32 field38;
+    s32 field3C;
+    u8 pad40[0xF];
+    u8 flags4F;
+    u8 pad50[0xA];
+    s16 field5A;
+    s16 field5C;
+    s16 field5E;
+    f32 field60;
+    f32 field64;
+    f32 field68;
+    u8 pad6C[2];
+    u8 field6E;
+    u8 field6F;
+    u8 pad70[2];
+    u8 field72;
+    u8 flags73;
+    u8 pad74[4];
+    s32 field78;
+    s32 values[3];
+    s16 field88;
+    u8 field8A;
+    u8 pad8B[7];
+    u8 field92;
+} T1ACBDB0Object;
+
+typedef struct T1ACBDB0Entry {
+    s32 a;
+    s32 b;
+    s32 c;
+} T1ACBDB0Entry;
+
+extern T1ACBDB0Entry D_80088C90[];
+s32 func_15086D48(s32);
+s32 func_15086CBC(s32, f32 *, f32 *, f32 *);
+void func_150E4928(T1ACBDB0Object *);
+void func_15173C90(s32, s32, s32);
+
+s32 func_1509E900(s32 arg0, s32 arg1, T1ACBDB0Args *arg2) {
+    T1ACBDB0Object *object;
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 pad1; // FAKE: frame word below the locals (original had two more words)
+    s32 pad2; // FAKE: frame word below the locals (original had two more words)
+
+    object = func_151149AC(arg0);
+    if (object == NULL) {
+        return 0;
+    }
+    switch (arg1) {
+    case 0:
+        object->field6E = 0;
+        if (object->field38 != 0) {
+            object->field6F |= 0xF;
+        }
+        return 1;
+    case 1:
+        object->field6E = 1;
+        return 1;
+    case 2:
+        if (arg2->first != 0x7FFFFFFF) {
+            object->field10 = arg2->first;
+        }
+        if (arg2->second != 0x7FFFFFFF) {
+            object->field12 = arg2->second;
+        }
+        if (arg2->third != 0x7FFFFFFF) {
+            object->field14 = arg2->third;
+        }
+        return 1;
+    case 12: {
+        s32 id;
+
+        id = func_15086D48(arg2->first);
+        if (id != -1) {
+            func_15086CBC(id, &x, &y, &z);
+            object->field10 = (s32)x;
+            object->field12 = arg2->second + (s16)(s32)y;
+            object->field14 = (s32)z;
+        }
+        return 1;
+    }
+    case 3:
+        if (2013265920.0f != (f32)arg2->first) {
+            *(f32 *)&object->values[0] = (f32)arg2->first / 65536.0f;
+        }
+        if (2013265920.0f != (f32)arg2->second) {
+            *(f32 *)&object->values[1] = (f32)arg2->second / 65536.0f;
+        }
+        if (2013265920.0f != (f32)arg2->third) {
+            *(f32 *)&object->values[2] = (f32)arg2->third / 65536.0f;
+        }
+        return 1;
+    case 4:
+        if (arg2->first != 0x7FFFFFFF) {
+            object->values[0] = arg2->first;
+        }
+        if (arg2->second != 0x7FFFFFFF) {
+            object->values[1] = arg2->second;
+        }
+        if (arg2->third != 0x7FFFFFFF) {
+            object->values[2] = arg2->third;
+        }
+        return 1;
+    case 5:
+        object->field3C = arg2->first;
+        return 1;
+    case 6:
+        object->flags73 &= ~3;
+        object->flags73 |= arg2->first & 3;
+        return 1;
+    case 7:
+        if (arg2->first != 0) {
+            object->flags73 |= 4;
+        } else {
+            object->flags73 &= ~4;
+        }
+        return 1;
+    case 8:
+        object->field3C &= 0xFFFF;
+        object->field3C |= arg2->first << 16;
+        object->values[0] = arg2->second;
+        return 1;
+    case 9:
+        func_150E4928(object);
+        return 0;
+    case 10:
+        object->field38 = D_80088C90[arg2->first].a;
+        object->field78 = D_80088C90[arg2->first].b;
+        object->field92 = D_80088C90[arg2->first].c;
+        break;
+    case 11:
+        func_15173C90(arg2->first, arg2->second, object->field72);
+        return 0;
+    case 13:
+        object->flags4F = arg2->first | (object->flags4F & ~arg2->second);
+        break;
+    case 14:
+        if (arg2->first != 0x7FFFFFFF) {
+            object->field5A = arg2->first;
+        }
+        if (arg2->second != 0x7FFFFFFF) {
+            object->field5C = arg2->second;
+        }
+        if (arg2->third != 0x7FFFFFFF) {
+            object->field5E = arg2->third;
+        }
+        break;
+    case 15:
+        if (arg2->first != 0x7FFFFFFF) {
+            object->field60 = (f32)arg2->first;
+        }
+        if (arg2->second != 0x7FFFFFFF) {
+            object->field64 = (f32)arg2->second;
+        }
+        if (arg2->third != 0x7FFFFFFF) {
+            object->field68 = (f32)arg2->third;
+        }
+        break;
+    case 16:
+        if (arg2->first != 0x7FFFFFFF) {
+            object->x0 = (f32)arg2->first;
+        }
+        if (arg2->second != 0x7FFFFFFF) {
+            object->x4 = (f32)arg2->second;
+        }
+        if (arg2->third != 0x7FFFFFFF) {
+            object->x8 = (f32)arg2->third;
+        }
+        break;
+    case 17:
+        object->field88 = arg2->first;
+        break;
+    case 18:
+        object->field8A = arg2->first;
+        break;
+    }
+    return 0;
+}
 typedef struct GameCBDB0Object {
     u8 pad0[8];
     f32 x;
