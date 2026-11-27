@@ -144,6 +144,9 @@ void func_15162F50(void *);
 #ifndef PROTO_SKIP_func_15162FAC
 void *func_15162FAC(s32, u8, u8, u8, s16, s8, u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_151630F4
+s32 func_151630F4(void *);
+#endif
 #ifndef PROTO_SKIP_func_15163414
 s32 func_15163414(u8 *, f32 *, f32 *, f32 *, s8, u8, u8, u8, u8, u8, u8, u8, s32, u8, s32);
 #endif

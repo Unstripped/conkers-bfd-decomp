@@ -13,6 +13,8 @@ struct CharacterFlamethrowerListNode;
 struct CharacterFlamethrowerMotion;
 struct CharacterFlamethrowerPanel;
 struct CharacterFlamethrowerRibbon;
+struct FxCf9C34Actor;
+struct FxCfA9A4Actor;
 union CharacterFlamethrowerEvent;
 #ifndef PROTO_SKIP_func_151957B0
 struct CharacterFlamethrowerListNode *func_151957B0(s32, struct CharacterFlamethrowerListNode **, struct CharacterFlamethrowerListNode **);
@@ -23,6 +25,9 @@ void func_15195824(void);
 #ifndef PROTO_SKIP_func_1519582C
 void func_1519582C(void);
 #endif
+#ifndef PROTO_SKIP_func_15195868
+s32 func_15195868(s32, s32, s32, s32 *);
+#endif
 #ifndef PROTO_SKIP_func_15195984
 struct CharacterFlamethrowerPanel *func_15195984(s32, s32, s32, s32);
 #endif
@@ -32,8 +37,14 @@ s16 func_15195A84(s16, s32, s32, s32);
 #ifndef PROTO_SKIP_func_15195D00
 void func_15195D00(struct CharacterFlamethrowerDispatch *, s32, s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_15195DD4
+struct CharacterFlamethrowerPanel *func_15195DD4(s32, s32, s32, s32, s32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_15195FB0
 struct CharacterFlamethrowerPanel *func_15195FB0(struct CharacterFlamethrowerDispatch *, s32, s32, s32, s32, s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_15195FF0
+void func_15195FF0(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15196318
 void func_15196318(struct CharacterFlamethrowerControl *, s32, s32);
@@ -124,6 +135,12 @@ void func_15199980(void *);
 #endif
 #ifndef PROTO_SKIP_func_15199A10
 s32 func_15199A10(struct CharacterFlamethrowerActor *);
+#endif
+#ifndef PROTO_SKIP_func_15199C34
+s32 func_15199C34(struct FxCf9C34Actor *);
+#endif
+#ifndef PROTO_SKIP_func_1519A9A4
+s32 func_1519A9A4(struct FxCfA9A4Actor *);
 #endif
 #ifndef PROTO_SKIP_func_1519B4B8
 Gfx *func_1519B4B8(struct CharacterFlamethrowerActor *, Gfx *, s16);

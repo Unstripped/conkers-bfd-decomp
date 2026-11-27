@@ -1,4 +1,4 @@
-// func_1508B2A8 (src/game/game_B4080.c): stage 6: full=3 text=3 reloc=0 shape=0; only remaining diff: masked neighbor index (andi/sra/andi after lbu a0,9(s1)) is v0 in ours, v1 in target; tried drop/retype neighborIndex, mark local, casts, u8/s32 neighbor, variants scan, deadsweep, permuter 500s: none
+// func_1508B2A8 (src/game/game_B4080.c): stage 6: full=3 text=3 reloc=0 shape=0; only andi v0 vs target v1 for neighbor&0xFF; this unit tried reuse arg0, decl order, nested if, s32/u8 neighbor, word/bit/vis locals, no-mask index, raw entry[9+i]!=0xFF, permuter 600s: none
 void func_1508B2A8(u8 arg0, u8 *state) {
     u8 *entry;
     s32 i;
