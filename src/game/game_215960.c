@@ -1192,9 +1192,6 @@ Game215960Command *func_151EEBE8(Game215960Command *arg0, s32 arg1) {
 }
 extern s32 D_800E9D00;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151EEFF0 CURRENT (1300) */
 void func_151EEFF0(void) {
     D_800E9D00 = 0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151EEFF0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151EEFF0.s")

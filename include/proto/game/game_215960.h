@@ -55,4 +55,7 @@ void func_151EDF4C(void);
 #ifndef PROTO_SKIP_func_151EEBE8
 struct Game215960Command *func_151EEBE8(struct Game215960Command *, s32);
 #endif
+#ifndef PROTO_SKIP_func_151EEFF0
+void func_151EEFF0(void);
+#endif
 #endif

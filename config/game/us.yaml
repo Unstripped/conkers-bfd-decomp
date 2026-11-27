@@ -761,6 +761,9 @@ segments:
       - [0x1DE8F0, c, game/game_20BDA0]
       - [0x1E24F0, c, game/game_20F9A0]
       - [0x1E84B0, c, game/game_215960]
+      # Zero-filled tail after func_151EEFF0, before the 16-aligned piread.o; no C credit.
+      # Evidence: docs/evidence/data-layout/game_text_zero_tail_1ef000.md
+      - {start: 0x1EF000, type: data, name: game/data/padding_1EF000, linker_section_order: .text}
       # Reviewed SDK archive extents: docs/evidence/libraries/game_sdk_additional_objects.md.
       - [0x1EF040, lib, libultra_2_0G, piread, .text]
       - [0x1EF080, lib, libultra_2_0G, sqrtf, .text]
