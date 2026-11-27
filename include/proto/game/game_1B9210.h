@@ -2,6 +2,10 @@
 #ifndef PROTO_GAME_GAME_1B9210_H
 #define PROTO_GAME_GAME_1B9210_H
 #include "types.h"
+struct R4AObj;
+#ifndef PROTO_SKIP_func_1518C0B8
+s32 func_1518C0B8(struct R4AObj *);
+#endif
 #ifndef PROTO_SKIP_func_1518C540
 s32 func_1518C540(void *);
 #endif

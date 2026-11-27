@@ -5,4 +5,7 @@
 #ifndef PROTO_SKIP_func_150A03B0
 s32 func_150A03B0(s32, u32, void *);
 #endif
+#ifndef PROTO_SKIP_func_150A04D8
+s32 func_150A04D8(s32, u32, void *);
+#endif
 #endif

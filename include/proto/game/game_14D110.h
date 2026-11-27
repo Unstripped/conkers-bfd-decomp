@@ -2,6 +2,10 @@
 #ifndef PROTO_GAME_GAME_14D110_H
 #define PROTO_GAME_GAME_14D110_H
 #include "types.h"
+struct R4C14D110Actor;
+#ifndef PROTO_SKIP_func_1511FC60
+void func_1511FC60(struct R4C14D110Actor *);
+#endif
 #ifndef PROTO_SKIP_func_151216F8
 void func_151216F8(void *);
 #endif
