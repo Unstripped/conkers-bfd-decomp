@@ -50,14 +50,14 @@ void func_15009334(u32);
 extern u32 D_800D3094;
 
 void func_150092DC(void) {
-    u32 var_s0;
+    u32 index;
 
-    var_s0 = 0;
+    index = 0;
     if (D_800D3094 != 0) {
         do {
-            func_15009334(var_s0);
-            var_s0 += 1;
-        } while (var_s0 < D_800D3094);
+            func_15009334(index);
+            index += 1;
+        } while (index < D_800D3094);
     }
 }
 typedef struct Game36680Point {
@@ -154,18 +154,18 @@ void func_15009334(u32 index) {
     }
 }
 
-void func_150095D8(s32 arg0, u8 arg1) {
-    func_1516127C(arg0, 0xFF, 1);
+void func_150095D8(s32 light, u8 effectId) {
+    func_1516127C(light, 0xFF, 1);
 }
 
-void func_15009600(s32 arg0, u8 arg1) {
-    func_15161334(arg0, 0xFF, 1);
+void func_15009600(s32 light, u8 effectId) {
+    func_15161334(light, 0xFF, 1);
 }
 typedef struct {
-    s8 field_0;
-    s8 field_1;
-    s16 field_2;
-    u8 field_4;
+    s8 flags;
+    s8 updateIndex;
+    s16 lifetime;
+    u8 typeIndex;
 } Game36680LightDescriptor;
 
 typedef struct {
@@ -175,19 +175,19 @@ typedef struct {
 void *func_1516037C();
 extern Game36680PackedLightIndices D_80082BE0;
 
-void func_15009628(s32 arg0, s32 arg1) {
+void func_15009628(s32 light, s32 effectId) {
     Game36680LightDescriptor descriptor;
     Game36680PackedLightIndices packed = D_80082BE0;
 
-    descriptor.field_0 = 0;
-    descriptor.field_1 = -1;
-    descriptor.field_2 = 0x12C;
-    descriptor.field_4 = packed.bytes[arg1 - 3];
-    func_1516037C(&descriptor, arg0, 0, 0xFF, 1);
+    descriptor.flags = 0;
+    descriptor.updateIndex = -1;
+    descriptor.lifetime = 0x12C;
+    descriptor.typeIndex = packed.bytes[effectId - 3];
+    func_1516037C(&descriptor, light, 0, 0xFF, 1);
 }
 
-void func_1500969C(s32 arg0, u8 arg1) {
-    func_15161408(arg0, 0xFF, 1);
+void func_1500969C(s32 light, u8 effectId) {
+    func_15161408(light, 0xFF, 1);
 }
 typedef struct {
     u8 bytes[5];
@@ -195,70 +195,70 @@ typedef struct {
 
 extern Game36680PackedLightIndices5 D_80082BE4;
 
-void func_150096C4(s32 arg0, s32 arg1) {
+void func_150096C4(s32 light, s32 effectId) {
     Game36680LightDescriptor descriptor;
     Game36680PackedLightIndices5 packed = D_80082BE4;
 
-    descriptor.field_0 = 0;
-    descriptor.field_1 = -1;
-    descriptor.field_2 = 0x12C;
-    descriptor.field_4 = packed.bytes[arg1 - 8];
-    func_1516037C(&descriptor, arg0, 0, 0xFF, 1);
+    descriptor.flags = 0;
+    descriptor.updateIndex = -1;
+    descriptor.lifetime = 0x12C;
+    descriptor.typeIndex = packed.bytes[effectId - 8];
+    func_1516037C(&descriptor, light, 0, 0xFF, 1);
 }
 
 
-void func_15009740(s32 arg0, u8 arg1) {
-    func_15161494(arg0, 0xFF, 1);
+void func_15009740(s32 light, u8 effectId) {
+    func_15161494(light, 0xFF, 1);
 }
 void *func_151615F8();
 
-void func_15009768(s32 arg0, u8 arg1) {
-    func_151615F8(arg0, 0, 0, 0xE, 0xFF, 1);
+void func_15009768(s32 light, u8 effectId) {
+    func_151615F8(light, 0, 0, 0xE, 0xFF, 1);
 }
 
-void func_150097A4(s32 arg0, u8 arg1) {
-    func_15161540(arg0, 0xFF, 1);
+void func_150097A4(s32 light, u8 effectId) {
+    func_15161540(light, 0xFF, 1);
 }
 void func_150121C0(s32 arg0);
 
-void func_150097CC(s32 arg0, s32 arg1) {
-    s32 temp_v0;
+void func_150097CC(s32 light, s32 effectId) {
+    s32 effect;
 
-    temp_v0 = (s32) func_151615F8(arg0, 0, 2, 0xE, 0xFF, 1);
-    if (temp_v0 != 0) {
-        func_150121C0(temp_v0);
+    effect = (s32) func_151615F8(light, 0, 2, 0xE, 0xFF, 1);
+    if (effect != 0) {
+        func_150121C0(effect);
     }
 }
 void func_151B8DB0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void func_15009818(void *arg0, u8 arg1) {
-    func_151B8DB0(arg0, 0, 0xFF, 1);
+void func_15009818(void *light, u8 effectId) {
+    func_151B8DB0(light, 0, 0xFF, 1);
 }
-void func_15009844(void *arg0, u8 arg1) {
-    func_151B8DB0(arg0, 1, 0xFF, 1);
+void func_15009844(void *light, u8 effectId) {
+    func_151B8DB0(light, 1, 0xFF, 1);
 }
 void func_15108850(s32 arg0);
 
-void func_15009870(s32 arg0, s32 arg1) {
-    func_15108850(arg0);
+void func_15009870(s32 light, s32 effectId) {
+    func_15108850(light);
 }
-void func_15009894(s32 arg0, u8 arg1) {
-    func_151615F8(arg0, 1, 0, 0xE, 0xFF, 1);
+void func_15009894(s32 light, u8 effectId) {
+    func_151615F8(light, 1, 0, 0xE, 0xFF, 1);
 }
 void *func_15162034(s32 arg0, u8 arg1, s32 arg2);
 
-void func_150098D0(s32 arg0, u8 arg1) {
-    func_15162034(arg0, 0xFF, 1);
+void func_150098D0(s32 light, u8 effectId) {
+    func_15162034(light, 0xFF, 1);
 }
 void *func_151623F4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s8 arg4, s16 arg5, u8 arg6, s32 arg7);
 
-void func_150098F8(s32 arg0, u8 arg1) {
-    func_151623F4(arg0, 1, 0x16, 0, -1, 0x12C, 0xFF, 1);
+void func_150098F8(s32 light, u8 effectId) {
+    func_151623F4(light, 1, 0x16, 0, -1, 0x12C, 0xFF, 1);
 }
 void *func_15162740(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4, s8 arg5, u8 arg6, s32 arg7);
 
-void func_15009944(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 1, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_15009944(s32 light, u8 effectId) {
+    func_15162740(light, 1, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void *func_10022EC0(void *, const void *, u32);
 s32 func_1516295C(s32, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -266,40 +266,40 @@ extern u8 D_80095B48[];
 extern u8 D_80095B4C[];
 extern u8 D_80095B50[];
 
-void func_15009990(void *arg0, s32 arg1) {
-    s32 temp_v0;
-    u8 sp40[1];
+void func_15009990(void *light, s32 effectId) {
+    s32 effect;
+    u8 payload[1];
 
-    sp40[0] = D_80095B50[arg1];
-    temp_v0 = func_1516295C((s32)arg0, D_80095B48[arg1], D_80095B4C[arg1], 2, 0x12C, 0xC, -1, 0, -1, 1, 1, 0xFF, 1);
-    if (temp_v0 != 0) {
-        func_10022EC0((u8 *)temp_v0 + 0x48, sp40, 1);
+    payload[0] = D_80095B50[effectId];
+    effect = func_1516295C((s32)light, D_80095B48[effectId], D_80095B4C[effectId], 2, 0x12C, 0xC, -1, 0, -1, 1, 1, 0xFF, 1);
+    if (effect != 0) {
+        func_10022EC0((u8 *)effect + 0x48, payload, 1);
     }
 }
 extern u8 D_80095B27[];
 
-void func_15009A38(s32 arg0, s32 arg1) {
-    Game36680LightDescriptor sp20;
+void func_15009A38(s32 light, s32 effectId) {
+    Game36680LightDescriptor descriptor;
 
-    sp20.field_0 = 2;
-    sp20.field_1 = -1;
-    sp20.field_2 = 0x12C;
-    sp20.field_4 = D_80095B27[arg1];
-    func_1516037C(&sp20, arg0, 0, 0xFF, 1);
+    descriptor.flags = 2;
+    descriptor.updateIndex = -1;
+    descriptor.lifetime = 0x12C;
+    descriptor.typeIndex = D_80095B27[effectId];
+    func_1516037C(&descriptor, light, 0, 0xFF, 1);
 }
 void *func_15162FAC(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4, s8 arg5, u8 arg6, s32 arg7);
 
-void func_15009AA0(s32 arg0, u8 arg1) {
-    func_15162FAC(arg0, 1, 0, 2, 0x12C, 0xD, 0xFF, 1);
+void func_15009AA0(s32 light, u8 effectId) {
+    func_15162FAC(light, 1, 0, 2, 0x12C, 0xD, 0xFF, 1);
 }
-void func_15009AEC(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 2, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_15009AEC(s32 light, u8 effectId) {
+    func_15162740(light, 2, 6, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_15009B38(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 0x14, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_15009B38(s32 light, u8 effectId) {
+    func_15162740(light, 0x14, 6, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_15009B84(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 3, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_15009B84(s32 light, u8 effectId) {
+    func_15162740(light, 3, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 typedef struct Game36680LightParameters {
     s32 index;
@@ -311,110 +311,110 @@ s32 func_15187EC0(s32, f32, u8, u8, u8, u8, u8, u8);
 /* These callers consume the allocation pointer left by func_1516037C. */
 void *func_1516387C(s32, u8, s8, s16, u8, s32, u8, s32);
 
-void func_15009BD0(s32 arg0, s32 arg1) {
+void func_15009BD0(s32 light, s32 effectId) {
     void *result;
     Game36680LightParameters parameters;
 
     parameters.offset = 0.0f;
     parameters.radius = 90.0f;
     parameters.index = func_15187EC0(0, 0.0f, 0, 0, 0, 220, 220, 255);
-    result = func_1516387C(arg0, 2, 0x10, 0x12C, 0, 12, 255, 1);
+    result = func_1516387C(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &parameters, 12);
     }
 }
-void func_15009C7C(s32 arg0, s32 arg1) {
+void func_15009C7C(s32 light, s32 effectId) {
     void *result;
     Game36680LightParameters parameters;
 
     parameters.offset = 0.0f;
     parameters.radius = 50.0f;
     parameters.index = func_15187EC0(0, 0.0f, 0, 0, 0, 220, 220, 255);
-    result = func_1516387C(arg0, 2, 0x10, 0x12C, 0, 12, 255, 1);
+    result = func_1516387C(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &parameters, 12);
     }
 }
 void *func_15163604(s32 arg0, u8 arg1, u8 arg2, s16 arg3, u8 arg4, s32 arg5, u8 arg6, s32 arg7);
 
-void func_15009D28(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 1, 5, 0x12C, 0, 0, 0xFF, 1);
+void func_15009D28(s32 light, u8 effectId) {
+    func_15163604(light, 1, 5, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_15009D6C(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 2, 5, 0x12C, 0, 0, 0xFF, 1);
+void func_15009D6C(s32 light, u8 effectId) {
+    func_15163604(light, 2, 5, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_15009DB0(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 4, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_15009DB0(s32 light, u8 effectId) {
+    func_15162740(light, 4, 6, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_15009DFC(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 5, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_15009DFC(s32 light, u8 effectId) {
+    func_15162740(light, 5, 6, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_15009E48(s32 arg0, u8 arg1) {
-    func_151615F8(arg0, 1, 1, 0xE, 0xFF, 1);
+void func_15009E48(s32 light, u8 effectId) {
+    func_151615F8(light, 1, 1, 0xE, 0xFF, 1);
 }
-void func_15009E84(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 3, 5, 0x12C, 0, 0, 0xFF, 1);
+void func_15009E84(s32 light, u8 effectId) {
+    func_15163604(light, 3, 5, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_1516381C(s32, u8, u8, s32);
 
-void func_15009EC8(void *arg0, u8 arg1) {
-    func_1516381C((s32) arg0, 0x20, 0xFF, 1);
+void func_15009EC8(void *light, u8 effectId) {
+    func_1516381C((s32) light, 0x20, 0xFF, 1);
 }
-void func_15009EF4(s32 arg0, u8 arg1) {
-    func_151615F8(arg0, 1, 3, 0x23, 0xFF, 1);
+void func_15009EF4(s32 light, u8 effectId) {
+    func_151615F8(light, 1, 3, 0x23, 0xFF, 1);
 }
-void func_15009F30(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 4, 0x24, 0x12C, 0, 0, 0xFF, 1);
+void func_15009F30(s32 light, u8 effectId) {
+    func_15163604(light, 4, 0x24, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_15009F74(s32 arg0, s32 arg1) {
+void func_15009F74(s32 light, s32 effectId) {
     void *result;
     Game36680LightParameters parameters;
 
     parameters.offset = 0.0f;
     parameters.radius = 60.0f;
     parameters.index = func_15187EC0(1, 0.1f, 100, 100, 100, 255, 100, 100);
-    result = func_1516387C(arg0, 2, 0x10, 0x12C, 0, 12, 255, 1);
+    result = func_1516387C(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &parameters, 12);
     }
 }
-void func_1500A028(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 5, 5, 0x12C, 0, 0, 0xFF, 1);
+void func_1500A028(s32 light, u8 effectId) {
+    func_15163604(light, 5, 5, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_1500A06C(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 6, 5, 0x12C, 0, 0, 0xFF, 1);
+void func_1500A06C(s32 light, u8 effectId) {
+    func_15163604(light, 6, 5, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_1500A0B0(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 7, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_1500A0B0(s32 light, u8 effectId) {
+    func_15162740(light, 7, 6, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_1500A0FC(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 9, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_1500A0FC(s32 light, u8 effectId) {
+    func_15162740(light, 9, 6, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_1500A148(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 0xA, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_1500A148(s32 light, u8 effectId) {
+    func_15162740(light, 0xA, 6, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_1500A194(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 0xB, 0x26, 0, 0x12C, 2, 0xFF, 1);
+void func_1500A194(s32 light, u8 effectId) {
+    func_15162740(light, 0xB, 0x26, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_1500A1E0(s32 arg0, u8 arg1) {
-    func_151615F8(arg0, 1, 4, 0xE, 0xFF, 1);
+void func_1500A1E0(s32 light, u8 effectId) {
+    func_151615F8(light, 1, 4, 0xE, 0xFF, 1);
 }
-void func_1500A21C(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 7, 5, 0x12C, 0, 0, 0xFF, 1);
+void func_1500A21C(s32 light, u8 effectId) {
+    func_15163604(light, 7, 5, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_1500A260(s32 arg0, u8 arg1) {
-    func_15162FAC(arg0, 2, 0, 2, 0x12C, 0xD, 0xFF, 1);
+void func_1500A260(s32 light, u8 effectId) {
+    func_15162FAC(light, 2, 0, 2, 0x12C, 0xD, 0xFF, 1);
 }
 typedef struct Game36680FourBytes {
     u32 word;
 } Game36680FourBytes;
 extern Game36680FourBytes D_80095B70;
 
-void func_1500A2AC(void *arg0, s32 arg1) {
-    Game36680FourBytes sp1C;
+void func_1500A2AC(void *light, s32 effectId) {
+    Game36680FourBytes indices;
 
-    sp1C = D_80095B70;
-    func_151B8DB0(arg0, *((u8 *)&sp1C + arg1 - 0x33), 0xFF, 1);
+    indices = D_80095B70;
+    func_151B8DB0(light, *((u8 *)&indices + effectId - 0x33), 0xFF, 1);
 }
 void *func_15164208(s32, u8, u8, s32);
 typedef struct Game36680TwoBytes {
@@ -422,50 +422,50 @@ typedef struct Game36680TwoBytes {
 } Game36680TwoBytes;
 extern Game36680TwoBytes D_80095B74;
 
-void func_1500A2F4(s32 arg0, s32 arg1) {
-    Game36680TwoBytes sp1C;
+void func_1500A2F4(s32 light, s32 effectId) {
+    Game36680TwoBytes indices;
 
-    sp1C = D_80095B74;
-    func_15164208(arg0, *((u8 *)&sp1C + arg1 - 0x38), 0xFF, 1);
+    indices = D_80095B74;
+    func_15164208(light, *((u8 *)&indices + effectId - 0x38), 0xFF, 1);
 }
-void func_1500A33C(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 8, 5, 0x12C, 0, 0, 0xFF, 1);
+void func_1500A33C(s32 light, u8 effectId) {
+    func_15163604(light, 8, 5, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_1500A380(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 9, 0x28, 0x12C, 0, 0, 0xFF, 1);
+void func_1500A380(s32 light, u8 effectId) {
+    func_15163604(light, 9, 0x28, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_1500A3C4(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 0xF, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_1500A3C4(s32 light, u8 effectId) {
+    func_15162740(light, 0xF, 6, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_1500A410(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 0xA, 5, 0x12C, 0, 0, 0xFF, 1);
+void func_1500A410(s32 light, u8 effectId) {
+    func_15163604(light, 0xA, 5, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_1500A454(s32 arg0, u8 arg1) {
-    func_151615F8(arg0, 0, 5, 0xE, 0xFF, 1);
+void func_1500A454(s32 light, u8 effectId) {
+    func_151615F8(light, 0, 5, 0xE, 0xFF, 1);
 }
-void func_1500A490(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 0xB, 5, 0x12C, 0, 0, 0xFF, 1);
+void func_1500A490(s32 light, u8 effectId) {
+    func_15163604(light, 0xB, 5, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_1500A4D4(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 0xC, 0x29, 0x12C, 0, 0, 0xFF, 1);
+void func_1500A4D4(s32 light, u8 effectId) {
+    func_15163604(light, 0xC, 0x29, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_1500A518(s32 arg0, u8 arg1) {
-    func_15163604(arg0, 0xD, 0x29, 0x12C, 0, 0, 0xFF, 1);
+void func_1500A518(s32 light, u8 effectId) {
+    func_15163604(light, 0xD, 0x29, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_1500A55C(s32 arg0, u8 arg1) {
-    func_151623F4(arg0, 1, 0x16, 0, -1, 0x12C, 0xFF, 1);
+void func_1500A55C(s32 light, u8 effectId) {
+    func_151623F4(light, 1, 0x16, 0, -1, 0x12C, 0xFF, 1);
 }
-void func_1500A5A8(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 0x11, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_1500A5A8(s32 light, u8 effectId) {
+    func_15162740(light, 0x11, 6, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_1500A5F4(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 0x12, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_1500A5F4(s32 light, u8 effectId) {
+    func_15162740(light, 0x12, 6, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_1500A640(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 0x13, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_1500A640(s32 light, u8 effectId) {
+    func_15162740(light, 0x13, 6, 0, 0x12C, 2, 0xFF, 1);
 }
-void func_1500A68C(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 0x15, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_1500A68C(s32 light, u8 effectId) {
+    func_15162740(light, 0x15, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 typedef struct Game36680SixIndices {
     u8 bytes[6];
@@ -484,7 +484,7 @@ s32 func_150B060C(u8, void *);
 extern Game36680SixIndices D_80082BEC;
 extern s32 D_800BE9F0;
 
-void func_1500A6D8(s32 arg0, s32 arg1) {
+void func_1500A6D8(s32 light, s32 effectId) {
     Game36680LightDescriptor descriptor;
     Game36680LightAttachment attachment;
     s32 row;
@@ -492,19 +492,19 @@ void func_1500A6D8(s32 arg0, s32 arg1) {
     void *result;
 
     row = (D_800BE9F0 == 6) ? 1 : 0;
-    if (func_150B060C(indices.bytes[row * 3 + arg1 - 0x49], &attachment) != 0) {
-        descriptor.field_0 = 0;
-        descriptor.field_1 = 0x17;
-        descriptor.field_2 = 0x12C;
-        descriptor.field_4 = 0;
-        result = func_1516037C(&descriptor, arg0, 0x18, 255, 1);
+    if (func_150B060C(indices.bytes[row * 3 + effectId - 0x49], &attachment) != 0) {
+        descriptor.flags = 0;
+        descriptor.updateIndex = 0x17;
+        descriptor.lifetime = 0x12C;
+        descriptor.typeIndex = 0;
+        result = func_1516037C(&descriptor, light, 0x18, 255, 1);
         if (result != 0) {
             func_10022EC0((u8 *)result + 0x18, &attachment, 0x18);
         }
     }
 }
-void func_1500A79C(s32 arg0, u8 arg1) {
-    func_15162740(arg0, 0x16, 6, 0, 0x12C, 2, 0xFF, 1);
+void func_1500A79C(s32 light, u8 effectId) {
+    func_15162740(light, 0x16, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 typedef struct Game36680AttachmentObject {
     u8 pad0[0x10];
@@ -515,46 +515,46 @@ typedef struct Game36680AttachmentObject {
 
 extern Game36680SixIndices D_80082BF4;
 
-void func_1500A7E8(s32 arg0, s32 arg1) {
+void func_1500A7E8(s32 light, s32 effectId) {
     Game36680LightDescriptor descriptor;
     Game36680LightAttachment attachment;
     s32 unused;
     Game36680SixIndices indices = D_80082BF4;
     void *result;
 
-    attachment.object = (s32)func_151149AC(indices.bytes[arg1 - 0x50]);
+    attachment.object = (s32)func_151149AC(indices.bytes[effectId - 0x50]);
     if (attachment.object != 0) {
         attachment.offset = -400.0f;
         attachment.scale = 4.0f;
         attachment.x = ((Game36680AttachmentObject *)attachment.object)->x;
         attachment.y = ((Game36680AttachmentObject *)attachment.object)->y;
         attachment.z = ((Game36680AttachmentObject *)attachment.object)->z;
-        descriptor.field_0 = 0;
-        descriptor.field_1 = 0x17;
-        descriptor.field_2 = 0x12C;
-        descriptor.field_4 = 0;
-        result = func_1516037C(&descriptor, arg0, 0x18, 255, 1);
+        descriptor.flags = 0;
+        descriptor.updateIndex = 0x17;
+        descriptor.lifetime = 0x12C;
+        descriptor.typeIndex = 0;
+        result = func_1516037C(&descriptor, light, 0x18, 255, 1);
         if (result != 0) {
             func_10022EC0((u8 *)result + 0x18, &attachment, 0x18);
         }
     }
 }
-void func_1500A8C8(s32 arg0, u8 arg1) {
-    func_151615F8(arg0, 0, 6, 0xE, 0xFF, 1);
+void func_1500A8C8(s32 light, u8 effectId) {
+    func_151615F8(light, 0, 6, 0xE, 0xFF, 1);
 }
-void func_1500A904(s32 arg0, s32 arg1) {
-    func_151615F8(arg0, 1, (arg1 - 0x50) & 0xFF, 0xE, 0xFF, 1);
+void func_1500A904(s32 light, s32 effectId) {
+    func_151615F8(light, 1, (effectId - 0x50) & 0xFF, 0xE, 0xFF, 1);
 }
 typedef void (*Func1500A94CCallback)(s32 arg0, s32 arg1);
 extern Func1500A94CCallback D_80082BFC[];
 
-void func_1500A94C(s32 arg0, s32 arg1) {
-    Func1500A94CCallback temp_v0;
+void func_1500A94C(s32 light, s32 effectId) {
+    Func1500A94CCallback callback;
 
-    if ((arg1 > 0) && (arg1 < 0x59)) {
-        temp_v0 = D_80082BFC[arg1];
-        if (temp_v0 != 0) {
-            temp_v0(arg0, arg1);
+    if ((effectId > 0) && (effectId < 0x59)) {
+        callback = D_80082BFC[effectId];
+        if (callback != 0) {
+            callback(light, effectId);
         }
     }
 }
@@ -569,7 +569,7 @@ extern f32 D_80095BD0;
 extern f32 D_80095BD4;
 extern f32 D_80095BD8;
 
-void func_1500A990(s32 arg0) {
+void func_1500A990(s32 unused) {
     f32 parameters[12];
     f32 fraction;
     s32 seed;
@@ -601,13 +601,13 @@ void func_1500A990(s32 arg0) {
 typedef void (*Func1500AB5CCallback)(s32 arg0);
 extern Func1500AB5CCallback D_80082D60[];
 
-void func_1500AB5C(s32 arg0) {
-    Func1500AB5CCallback temp_v0;
+void func_1500AB5C(s32 kind) {
+    Func1500AB5CCallback callback;
 
-    if ((arg0 > 0) && (arg0 < 6)) {
-        temp_v0 = D_80082D60[arg0];
-        if (temp_v0 != 0) {
-            temp_v0(arg0);
+    if ((kind > 0) && (kind < 6)) {
+        callback = D_80082D60[kind];
+        if (callback != 0) {
+            callback(kind);
         }
     }
 }
@@ -618,9 +618,9 @@ extern u8 D_800BE4A0[0x3C];
 extern u8 D_800DD478[0x618];
 extern u8 D_800DDA90[0xF0];
 
-void func_1500ABA0(s32 arg0) {
+void func_1500ABA0(s32 value) {
     func_100226F0(D_800BE4A0, sizeof(D_800BE4A0));
-    func_1502B8E0(D_800BE4A0, sizeof(D_800BE4A0), 3, 0xC, arg0, 0xA);
+    func_1502B8E0(D_800BE4A0, sizeof(D_800BE4A0), 3, 0xC, value, 0xA);
     func_100226F0(D_800DDA90, sizeof(D_800DDA90));
     func_100226F0(D_800DD478, sizeof(D_800DD478));
 }
@@ -690,49 +690,49 @@ extern s32 D_800DDC00;
 extern s32 D_800DDC04;
 extern s32 D_800DDC08;
 
-void func_1500AD84(s32 arg0, s32 arg1, s32 arg2) {
+void func_1500AD84(s32 slot, s32 resourceId, s32 flagsIn) {
     Game36680ResourceInfo *info;
     u8 *cursor;
     s32 flags;
 
-    if (arg1 != 255) {
-        cursor = &D_800DDBD0[arg0];
-        info = &D_80095CE0[arg1];
+    if (resourceId != 255) {
+        cursor = &D_800DDBD0[slot];
+        info = &D_80095CE0[resourceId];
         *cursor = info->frames;
         flags = info->flags;
         if (flags & 0x10) {
             *cursor -= 1;
-            D_800DDBE0[arg0] = *cursor;
+            D_800DDBE0[slot] = *cursor;
         } else {
-            D_800DDBE0[arg0] = 0;
+            D_800DDBE0[slot] = 0;
         }
         if (flags & 0x80) {
-            D_800DDBF0[arg0] = 2;
+            D_800DDBF0[slot] = 2;
         } else {
-            D_800DDBF0[arg0] = 1;
+            D_800DDBF0[slot] = 1;
         }
-        cursor = (u8 *)D_800BE438[arg0];
+        cursor = (u8 *)D_800BE438[slot];
         ((s16 *)cursor)[0] = info->x;
         ((s16 *)cursor)[1] = info->y;
-        D_800DDBC0[arg0] = arg1;
-        D_800DDC80[arg0] = arg2 & 0xFF7F;
-        if (arg2 & 0x80) {
-            D_800DDC00 |= 1 << arg0;
+        D_800DDBC0[slot] = resourceId;
+        D_800DDC80[slot] = flagsIn & 0xFF7F;
+        if (flagsIn & 0x80) {
+            D_800DDC00 |= 1 << slot;
         }
         if (flags & 1) {
-            D_800DDC04 |= 1 << arg0;
+            D_800DDC04 |= 1 << slot;
         }
         if (flags & 8) {
-            D_800DDC08 |= 1 << arg0;
+            D_800DDC08 |= 1 << slot;
         }
     } else {
-        D_800DDBD0[arg0] = 0;
+        D_800DDBD0[slot] = 0;
     }
-    arg1 = D_80095CC4[arg0];
-    D_800BE478[arg0] = 0;
-    cursor = D_800DDC20[arg0];
-    cursor[0] = arg1;
-    cursor[1] = arg1;
+    resourceId = D_80095CC4[slot]; // FAKE: parameter reused for the default frame so it stays in a1 (lui a1 at the table load)
+    D_800BE478[slot] = 0;
+    cursor = D_800DDC20[slot];
+    cursor[0] = resourceId;
+    cursor[1] = resourceId;
 }
 typedef struct Game36680Record {
     s16 x;
@@ -757,68 +757,68 @@ extern Game36680RecordHeader *D_800B0DF0;
 extern Game36680Record *D_800DDD18;
 s32 func_151EF610(void);
 
-u32 func_1500AF08(u32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4,
-                  s16 arg5, s32 arg6, u8 arg7, s32 arg8) {
+u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
+                  s16 posZ, s32 jitter, u8 alpha, s32 frameSeed) {
     s16 scale;
 
-    if (arg0 >= D_800B0DF0->count - 1) {
+    if (recordIndex >= D_800B0DF0->count - 1) {
         return D_800B0DF0->count - 1;
     }
-    D_800DDD18[arg0].x = arg3;
-    D_800DDD18[arg0].y = arg4;
-    D_800DDD18[arg0].z = arg5;
-    if (D_800DDBD0[arg1] >= 2) {
-        if ((1 << arg1) & D_800DDC00) {
-            D_800DDD18[arg0].frame = (arg1 << 2) + (arg8 & 1);
+    D_800DDD18[recordIndex].x = posX;
+    D_800DDD18[recordIndex].y = posY;
+    D_800DDD18[recordIndex].z = posZ;
+    if (D_800DDBD0[slot] >= 2) {
+        if ((1 << slot) & D_800DDC00) {
+            D_800DDD18[recordIndex].frame = (slot << 2) + (frameSeed & 1);
         } else {
-            D_800DDD18[arg0].frame = (arg0 & 3) + (arg1 << 2);
+            D_800DDD18[recordIndex].frame = (recordIndex & 3) + (slot << 2);
         }
     } else {
-        D_800DDD18[arg0].frame = 0x3C;
+        D_800DDD18[recordIndex].frame = 0x3C;
     }
-    D_800DDD18[arg0].type = (arg2 << 5) | arg1;
-    D_800DDD18[arg0].alpha = arg7;
-    D_800DDD18[arg0].resource = D_800DDBC0[arg1];
-    if (arg6 != 0) {
-        scale = func_151EF610() % arg6 + arg6 - arg6 + 0x100; // FAKE: no-op + arg6 - arg6 renumbers the sum so uopt keeps the target's operand order and registers (natural form 143, no variants.py recipe below 149)
-        D_800DDD18[arg0].scaleX = (D_800BE438[arg1][0] * scale) >> 10;
-        if (D_80095CE0[D_800DDBC0[arg1]].flags & 4) {
-            scale = scale + (func_151EF610() % arg6) * 4;
+    D_800DDD18[recordIndex].type = (typeBits << 5) | slot;
+    D_800DDD18[recordIndex].alpha = alpha;
+    D_800DDD18[recordIndex].resource = D_800DDBC0[slot];
+    if (jitter != 0) {
+        scale = func_151EF610() % jitter + jitter - jitter + 0x100; // FAKE: no-op + arg6 - arg6 renumbers the sum so uopt keeps the target's operand order and registers (natural form 143, no variants.py recipe below 149)
+        D_800DDD18[recordIndex].scaleX = (D_800BE438[slot][0] * scale) >> 10;
+        if (D_80095CE0[D_800DDBC0[slot]].flags & 4) {
+            scale = scale + (func_151EF610() % jitter) * 4;
         }
-        D_800DDD18[arg0].scaleY = (D_800BE438[arg1][1] * scale) >> 10;
+        D_800DDD18[recordIndex].scaleY = (D_800BE438[slot][1] * scale) >> 10;
     } else {
-        D_800DDD18[arg0].scaleX = D_800BE438[arg1][0] >> 2;
-        D_800DDD18[arg0].scaleY = D_800BE438[arg1][1] >> 2;
+        D_800DDD18[recordIndex].scaleX = D_800BE438[slot][0] >> 2;
+        D_800DDD18[recordIndex].scaleY = D_800BE438[slot][1] >> 2;
     }
-    return arg0 + 1;
+    return recordIndex + 1;
 }
 extern f32 D_80095C64[][2];
 u32 func_1500AF08(u32, s32, s32, s16, s16, s16, s32, u8, s32);
 
 #define LERP(a, b, t) ((a) + (t) * (f32)((b) - (a)))
 #define FLERP(a, b, t) ((a) + (t) * ((b) - (a)))
-u32 func_1500B1F4(s16 arg0, u8 arg1, s32 arg2, s32 arg3, u32 arg4, s16 **arg5) {
+u32 func_1500B1F4(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     f32 *weights;
     s32 n;
     s32 index;
     u32 result;
 
     index = 0;
-    n = arg0;
+    n = count;
     if (n != 0) {
         weights = D_80095C64[0];
         do {
-            result = func_1500AF08(arg4, arg2, arg3,
-                (s16)FLERP(LERP(arg5[0][0], arg5[1][0], weights[0]), arg5[2][0], weights[1]),
-                FLERP(LERP(arg5[0][1], arg5[1][1], weights[0]), arg5[2][1], weights[1]),
-                FLERP(LERP(arg5[0][2], arg5[1][2], weights[0]), arg5[2][2], weights[1]),
-                128, arg1, arg4);
+            result = func_1500AF08(recordIndex, slot, typeBits,
+                (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
+                FLERP(LERP(corners[0][1], corners[1][1], weights[0]), corners[2][1], weights[1]),
+                FLERP(LERP(corners[0][2], corners[1][2], weights[0]), corners[2][2], weights[1]),
+                128, alpha, recordIndex);
             index++;
             weights += 2;
-            arg4 = result;
+            recordIndex = result;
         } while (index != n);
     }
-    return arg4;
+    return recordIndex;
 }
 
 typedef struct {
@@ -830,7 +830,7 @@ extern u8 D_80082D80[];
 extern u16 D_800BE430;
 extern f32 D_800CC210, D_800CC214, D_800CC218, D_800CC21C;
 
-u32 func_1500B3B0(s16 arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s16 **arg5) {
+u32 func_1500B3B0(s16 patternIndex, s32 alphaWord, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     f32 centerX;
     f32 centerY;
     f32 centerZ;
@@ -844,120 +844,120 @@ u32 func_1500B3B0(s16 arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s16 **arg5) 
     centerY = 0.0f;
     centerZ = 0.0f;
     for (index = 0; index < 3; index++) {
-        triangle.points[index].x = arg5[index][0];
-        triangle.points[index].y = arg5[index][1];
-        triangle.points[index].z = arg5[index][2];
+        triangle.points[index].x = corners[index][0];
+        triangle.points[index].y = corners[index][1];
+        triangle.points[index].z = corners[index][2];
         centerX += triangle.points[index].x / 3.0f;
         centerY += triangle.points[index].y / 3.0f;
         centerZ += triangle.points[index].z / 3.0f;
     }
     func_15049350(triangle);
-    for (index = 1; index <= ((f32 **)D_80082D80)[arg0][0] * 2;) {
-        x = ((f32 **)D_80082D80)[arg0][index++] + centerX;
-        z = ((f32 **)D_80082D80)[arg0][index++] + centerZ;
+    for (index = 1; index <= ((f32 **)D_80082D80)[patternIndex][0] * 2;) {
+        x = ((f32 **)D_80082D80)[patternIndex][index++] + centerX;
+        z = ((f32 **)D_80082D80)[patternIndex][index++] + centerZ;
         if (D_800CC214 != 0.0f) {
             y = (D_800CC21C - D_800CC210 * x - D_800CC218 * z) / D_800CC214;
         } else {
             y = centerY;
         }
-        arg4 = func_1500AF08(arg4, arg2, arg3, (s16)(s32)x, (s32)y, (s32)z,
-                            0x80, ((u8 *)&arg1)[3], (s32)D_800BE430 >> arg2);
+        recordIndex = func_1500AF08(recordIndex, slot, typeBits, (s16)(s32)x, (s32)y, (s32)z,
+                            0x80, ((u8 *)&alphaWord)[3], (s32)D_800BE430 >> slot);
     }
-    D_800BE430 ^= 1 << arg2;
-    return arg4;
+    D_800BE430 ^= 1 << slot;
+    return recordIndex;
 }
 
-u32 func_1500B714(s16 arg0, u8 arg1, s32 arg2, s32 arg3, u32 arg4, s16 **arg5) {
+u32 func_1500B714(s16 size, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     u16 volume;
     s32 x;
     s32 y;
     s32 z;
 
-    volume = arg0;
-    x = (arg5[0][0] + arg5[1][0] + arg5[2][0]) / 3;
-    y = (arg5[0][1] + arg5[1][1] + arg5[2][1]) / 3;
-    z = (arg5[0][2] + arg5[1][2] + arg5[2][2]) / 3;
-    arg4 = func_1500AF08(arg4, arg2, arg3, (s16)x, (s16)y, (s16)z, 0x80, arg1, arg4);
-    if ((f32)(u16)arg0 > 62.5f) {
+    volume = size;
+    x = (corners[0][0] + corners[1][0] + corners[2][0]) / 3;
+    y = (corners[0][1] + corners[1][1] + corners[2][1]) / 3;
+    z = (corners[0][2] + corners[1][2] + corners[2][2]) / 3;
+    recordIndex = func_1500AF08(recordIndex, slot, typeBits, (s16)x, (s16)y, (s16)z, 0x80, alpha, recordIndex);
+    if ((f32)(u16)size > 62.5f) {
         volume = 62;
     }
     func_1000FA64(0x4D, (s16)x, (s16)y, (s16)z, 0x8000, volume, volume >> 3, 0, 0, 0, 0, 0);
-    return arg4;
+    return recordIndex;
 }
-void func_1500B8F4(s16 arg0, u8 arg1, s32 arg2, s32 arg3, u32 arg4, s16 **arg5) {
+void func_1500B8F4(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     f32 *weights;
     s32 n;
     s32 index;
     u32 result;
 
     index = 0;
-    n = arg0;
+    n = count;
     if (n != 0) {
         weights = D_80095C64[0];
         do {
-            result = func_1500AF08(arg4, arg2, arg3,
-                (s16)FLERP(LERP(arg5[0][0], arg5[1][0], weights[0]), arg5[2][0], weights[1]),
-                FLERP(LERP(arg5[0][1], arg5[1][1], weights[0]), arg5[2][1], weights[1]),
-                FLERP(LERP(arg5[0][2], arg5[1][2], weights[0]), arg5[2][2], weights[1]),
-                0, arg1, arg4);
+            result = func_1500AF08(recordIndex, slot, typeBits,
+                (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
+                FLERP(LERP(corners[0][1], corners[1][1], weights[0]), corners[2][1], weights[1]),
+                FLERP(LERP(corners[0][2], corners[1][2], weights[0]), corners[2][2], weights[1]),
+                0, alpha, recordIndex);
             index++;
             weights += 2;
-            arg4 = result;
+            recordIndex = result;
         } while (index != n);
     }
-    D_800DDBD0[arg2] = 0x57;
+    D_800DDBD0[slot] = 0x57;
 }
-void func_1500BAB8(s16 arg0, u8 arg1, s32 arg2, s32 arg3, u32 arg4, s16 **arg5) {
+void func_1500BAB8(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     f32 *weights;
     s32 n;
     s32 index;
     u32 result;
 
     index = 0;
-    n = arg0;
+    n = count;
     if (n != 0) {
         weights = D_80095C64[0];
         do {
-            result = func_1500AF08(arg4, arg2, arg3,
-                (s16)FLERP(LERP(arg5[0][0], arg5[1][0], weights[0]), arg5[2][0], weights[1]),
-                FLERP(LERP(arg5[0][1], arg5[1][1], weights[0]), arg5[2][1], weights[1]),
-                FLERP(LERP(arg5[0][2], arg5[1][2], weights[0]), arg5[2][2], weights[1]),
-                0, arg1, arg4);
+            result = func_1500AF08(recordIndex, slot, typeBits,
+                (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
+                FLERP(LERP(corners[0][1], corners[1][1], weights[0]), corners[2][1], weights[1]),
+                FLERP(LERP(corners[0][2], corners[1][2], weights[0]), corners[2][2], weights[1]),
+                0, alpha, recordIndex);
             index++;
             weights += 2;
-            arg4 = result;
+            recordIndex = result;
         } while (index != n);
     }
-    D_800DDBD0[arg2] = 8;
+    D_800DDBD0[slot] = 8;
 }
 
-void func_1500BC7C(s16 arg0, u8 arg1, s32 arg2, s32 arg3, u32 arg4, s16 **arg5) {
+void func_1500BC7C(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     f32 *weights;
     s32 n;
     s32 index;
     u32 result;
 
     index = 0;
-    n = arg0;
+    n = count;
     if (n != 0) {
         weights = D_80095C64[0];
         do {
-            result = func_1500AF08(arg4, arg2, arg3,
-                (s16)FLERP(LERP(arg5[0][0], arg5[1][0], weights[0]), arg5[2][0], weights[1]),
-                FLERP(LERP(arg5[0][1], arg5[1][1], weights[0]), arg5[2][1], weights[1]),
-                FLERP(LERP(arg5[0][2], arg5[1][2], weights[0]), arg5[2][2], weights[1]),
-                0, arg1, arg4);
+            result = func_1500AF08(recordIndex, slot, typeBits,
+                (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
+                FLERP(LERP(corners[0][1], corners[1][1], weights[0]), corners[2][1], weights[1]),
+                FLERP(LERP(corners[0][2], corners[1][2], weights[0]), corners[2][2], weights[1]),
+                0, alpha, recordIndex);
             index++;
             weights += 2;
-            arg4 = result;
+            recordIndex = result;
         } while (index != n);
     }
-    D_800DDBD0[arg2] = 0x21;
+    D_800DDBD0[slot] = 0x21;
 }
 extern s32 D_800DDD0C;
 extern s32 D_800DDD10[];
 
-void func_1500BE40(s32 arg0) {
+void func_1500BE40(s32 unused) {
     D_800DDD10[0] = 0;
     D_800DDD10[1] = 0;
     D_800DDD0C = 0x6E;
@@ -1017,7 +1017,7 @@ void func_1500BEC0(void) {
             func_1500AD84(i, choice->id, choice->flags);
             choice++;
         }
-        *(Game36680Record **)&D_800DDD18 = func_10003C40(D_800B0DF0->count * 14, 1, 2, 0);
+        D_800DDD18 = func_10003C40(D_800B0DF0->count * 14, 1, 2, 0);
         func_1510F800(0);
         if (D_800DBE5C != 0) {
             for (i = 0; i < D_800DBE4C; i++) {
