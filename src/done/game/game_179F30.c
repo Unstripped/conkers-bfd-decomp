@@ -848,18 +848,16 @@ void func_1514DC98(u8 *arg0) {
 }
 void func_1514DCAC(void *arg0);
 
-void *func_15083568(void *, s32, s32, s32);
+s32 func_15083568(s32, s32, f32, s32);
 
 /* Descriptive role: actor_request_attachment_actions_35_and_68.
  * Evidence: docs/evidence/assets/naming/model_resource_role_names.md.
  */
 void func_1514DCAC(void *parentActor) {
     *(s32 *)((u8 *)parentActor + 0x9C) = 0x6000;
-    func_15083568(parentActor, ACTION_SELECTOR_35, 0x3F800000, 0);
-    func_15083568(parentActor, ACTION_SELECTOR_68, 0x3F800000, 0);
+    func_15083568((s32)parentActor, ACTION_SELECTOR_35, 1.0f, 0);
+    func_15083568((s32)parentActor, ACTION_SELECTOR_68, 1.0f, 0);
 }
-void *func_15083568(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-
 void func_1514DCF4(void *arg0) {
     void *temp_v0;
 
@@ -867,7 +865,7 @@ void func_1514DCF4(void *arg0) {
     if (temp_v0 != 0) {
         *(s8 *)((u8 *)temp_v0 + 0x94) = 1;
     }
-    func_15083568(arg0, 0x17, 0x3F800000, 0);
+    func_15083568((s32)arg0, 0x17, 1.0f, 0);
 }
 void func_1514DD2C(void *arg0) {
     func_1514DCAC(arg0);
@@ -924,7 +922,7 @@ void func_1514DE94(s32 arg0) {
 
     func_15160CDC(arg0, 0xC, D_800A58AC, D_800A58B8, D_800A5E04,
                   2, 0x12C, 0xFF, 0xFF, 0xFF, 0xFF, 0, 1, 1, 0xFF, 1);
-    effect = func_15083568((void *)arg0, 0x3C, 0x3F800000, 0);
+    effect = (void *)func_15083568(arg0, 0x3C, 1.0f, 0);
     if (D_800BE9B4 == 0) {
         *(s32 *)((u8 *)effect + 0x38) = 0x960;
     }

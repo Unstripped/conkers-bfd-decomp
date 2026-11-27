@@ -314,8 +314,7 @@ void func_15194A68(s32 arg0, s32 arg1, s32 arg2) {
     func_15138BC0(arg1, 0xFF, 1);
     func_151949F4(0, (Game1C1150ActorState *)arg0, arg1);
 }
-/* Call context: func_15083568: unique active project prototype */
-void func_15083568(void *, s32, s32, s32);
+s32 func_15083568(s32, s32, f32, s32);
 
 void func_15194AB4(void *arg0) {
     s32 var_a1;
@@ -333,7 +332,7 @@ void func_15194AB4(void *arg0) {
         break;
     }
     if (var_a1 != -1) {
-        func_15083568(arg0, var_a1, 0x3F800000, 0);
+        func_15083568((s32)arg0, var_a1, 1.0f, 0);
     }
 }
 void func_15138120(void *, s32, u8);
