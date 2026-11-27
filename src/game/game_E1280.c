@@ -247,7 +247,7 @@ s32 func_150B4294(T1CEmitter *arg0) {
     T1CEmitEntry *entries;
     T1CEmitEntry *entry;
     f32 random;
-    f32 padA; // FAKE: unused local, supplies the target's second frame word above velocity
+    f32 diff;
     Vec3f velocity;
     f32 delta;
     f32 inverse;
@@ -265,8 +265,9 @@ s32 func_150B4294(T1CEmitter *arg0) {
         delta = frameDelta;
         velocity = state->origin;
         value = state->start40;
-        deltaStep = delta * inverse;
-        valueStep = (state->target4C - value) * inverse;
+        deltaStep = frameDelta * inverse;
+        diff = state->target4C - state->start40;
+        valueStep = diff * inverse;
         do {
             state->accum = state->accum + state->step;
             if (state->accum > 1.0f) {
@@ -291,13 +292,13 @@ s32 func_150B4294(T1CEmitter *arg0) {
             entry = &entries[arg0->head];
             entry->position.z = entry->position.z + entry->velocity14 * delta;
             arg0->head = arg0->head + 1;
-            if (arg0->capacity == arg0->head) {
+            if (arg0->head == arg0->capacity) {
                 arg0->head = 0;
             }
             arg0->count = arg0->count + 1;
-            if (arg0->tail == arg0->head) {
+            if (arg0->head == arg0->tail) {
                 arg0->tail = arg0->tail + 1;
-                if (arg0->capacity == arg0->tail) {
+                if (arg0->tail == arg0->capacity) {
                     arg0->tail = 0;
                 }
                 arg0->count = arg0->count - 1;

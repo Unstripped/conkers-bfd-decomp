@@ -1,4 +1,4 @@
-// func_150B4294 (src/game/game_E1280.c): stage 6: full=97 text=97 reloc=0 shape=0; frame 0xA0 + all instructions match; only FP regs: uopt gives inverse f0/counter-ilod f2 vs target inverse f2/counter f16 (f16 uopt-coloured removes it from the FP ring -> ring phase shift f16/f18 in all later temps). padA is an unused f32 frame-word pad (2 words above vec needed: random + padA)
+// func_150B4294 (src/game/game_E1280.c): stage 6: full=4 text=4 reloc=0 shape=0; only 4x 'addu v0,s3,tN' operand order in loop entry updates (target base-first). Rule: named local diff = target4C - start40 (ilod in sum -> var web coloured before expression cands; replaces padA FAKE, frame 0xA0) + deltaStep = frameDelta * inverse (frameDelta ilod cand coloured f0, invisible) + second start40 read (ilod cand f12 invisible) => inverse f2, diff f14, counter ilod f16 like target; compares respelled head==capacity, head==tail, tail==capacity. (u8*)entries+head*0x24 respell regresses FP.
 typedef struct T1CEmitEntry {
     Vec3f position;
     f32 velocityC;
@@ -60,7 +60,7 @@ s32 func_150B4294(T1CEmitter *arg0) {
     T1CEmitEntry *entries;
     T1CEmitEntry *entry;
     f32 random;
-    f32 padA;
+    f32 diff;
     Vec3f velocity;
     f32 delta;
     f32 inverse;
@@ -78,8 +78,9 @@ s32 func_150B4294(T1CEmitter *arg0) {
         delta = frameDelta;
         velocity = state->origin;
         value = state->start40;
-        deltaStep = delta * inverse;
-        valueStep = (state->target4C - value) * inverse;
+        deltaStep = frameDelta * inverse;
+        diff = state->target4C - state->start40;
+        valueStep = diff * inverse;
         do {
             state->accum = state->accum + state->step;
             if (state->accum > 1.0f) {
@@ -104,13 +105,13 @@ s32 func_150B4294(T1CEmitter *arg0) {
             entry = &entries[arg0->head];
             entry->position.z = entry->position.z + entry->velocity14 * delta;
             arg0->head = arg0->head + 1;
-            if (arg0->capacity == arg0->head) {
+            if (arg0->head == arg0->capacity) {
                 arg0->head = 0;
             }
             arg0->count = arg0->count + 1;
-            if (arg0->tail == arg0->head) {
+            if (arg0->head == arg0->tail) {
                 arg0->tail = arg0->tail + 1;
-                if (arg0->capacity == arg0->tail) {
+                if (arg0->tail == arg0->capacity) {
                     arg0->tail = 0;
                 }
                 arg0->count = arg0->count - 1;
