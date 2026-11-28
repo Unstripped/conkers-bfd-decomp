@@ -3,8 +3,9 @@
 #define PROTO_GAME_GAME_1ED0F0_H
 #include "types.h"
 #include "game_vec.h"
+struct Game1ED0F0Burst;
 #ifndef PROTO_SKIP_func_151BFC40
-void func_151BFC40(void *, f32 *);
+void func_151BFC40(struct Game1ED0F0Burst *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_151BFDA0
 void func_151BFDA0(void *, f32 *, s32, u8, s32);
