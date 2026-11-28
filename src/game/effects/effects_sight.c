@@ -150,7 +150,7 @@ typedef struct ESBBeamState {
 } ESBBeamState;
 
 extern f32 D_800AAC40, D_800AAC44, D_800AAC48, D_800AAC4C;
-extern u8 D_800A4AA0;
+extern u8 defaultVertexColors;
 extern s32 D_800BE9F0;
 struct Sight8FCCVector;
 void *func_10022EC0(void *, const void *, u32);
@@ -278,7 +278,7 @@ s32 sightBeamSpawn(f32 *arg0, s16 *arg1, f32 *arg2, s16 *arg3, void *arg4, void 
     desc.channels[1] = 0xFF;
     desc.channels[2] = 0;
     desc.channels[3] = 6;
-    effect = func_1513D4B8((s32)&desc, (s32)&D_800A4AA0, 0x1A, 0, 0, 0x18, 0, 0xA0, arg22, arg23);
+    effect = func_1513D4B8((s32)&desc, (s32)&defaultVertexColors, 0x1A, 0, 0, 0x18, 0, 0xA0, arg22, arg23);
     if (effect != 0) {
         ESBBeamState *effectState;
 

@@ -67,7 +67,7 @@ void func_1514470C(s32, void *);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 extern Game10BC70Pair D_800A0D00;
 extern f32 D_800A0D58;
-extern u8 D_800A4AA0;
+extern u8 defaultVertexColors;
 extern Vec3f D_800A5480;
 extern s32 frameTicks;
 
@@ -138,7 +138,7 @@ void func_150DE7C0(Game10BC70Emitter *arg0) {
         packet.size[0] = 1.0f;
         packet.size[1] = 1.0f;
         packet.size[2] = 1.0f;
-        result = func_1513D2F0((s32)&packet, (s32)&D_800A4AA0, 0x28, 0, 0,
+        result = func_1513D2F0((s32)&packet, (s32)&defaultVertexColors, 0x28, 0, 0,
                                0x26, 0, 3, 0xFF, 0x28, arg0->flags0C, arg0->flags01);
         if (result != 0) {
             func_10022EC0((u8 *)result + 0x110, &motion, sizeof(motion));

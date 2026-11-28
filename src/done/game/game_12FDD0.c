@@ -153,7 +153,7 @@ typedef struct Game12FDD0Effect {
 void *func_10022EC0(void *, const void *, u32);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void func_15103254(s32, s32, f32, s32, s32, s32, s32);
-extern u8 D_800A4AA0;
+extern u8 defaultVertexColors;
 extern s32 D_800A5480[3];
 
 void *func_15102B38(Game12FDD0Object *arg0, u8 arg1, Game12FDD0Copy3 *arg2,
@@ -197,7 +197,7 @@ void *func_15102B38(Game12FDD0Object *arg0, u8 arg1, Game12FDD0Copy3 *arg2,
     effect.field46 = 0;
     effect.field47 = 7;
     effect.field4C = arg9;
-    result = func_1513D2F0((s32)&effect, (s32)&D_800A4AA0, 0x29, 0, 0,
+    result = func_1513D2F0((s32)&effect, (s32)&defaultVertexColors, 0x29, 0, 0,
         0x16, ((func_150ADA20() & 1) ? 2 : 0) + 1, 0, 0,
         arg10 + 0x30, arg12, arg13);
     if (result != 0) {

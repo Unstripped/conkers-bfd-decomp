@@ -35,7 +35,7 @@ typedef struct Game1BA670Spawn {
     u8 mode;
 } Game1BA670Spawn;
 
-extern Game1BA670Node *D_800DCE50[][104];
+extern Game1BA670Node *effectListHeads[][104];
 extern s8 D_800DD190;
 extern Game1BA670Node *D_800DD198[];
 void *func_1518E3C4(Game1BA670Spawn *arg0, u8 arg1);
@@ -49,7 +49,7 @@ void *func_1518D1C0(Game1BA670Owner *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4,
     }
     if (arg3) {
         for (row = 0; row < 2; row++) {
-            Game1BA670Node *node = D_800DCE50[row][0x21];
+            Game1BA670Node *node = effectListHeads[row][0x21];
             D_800DD190++;
             while (node != NULL) {
                 D_800DD198[D_800DD190] = node->next;

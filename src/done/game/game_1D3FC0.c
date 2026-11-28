@@ -48,11 +48,11 @@ void func_151A6B68(Game1D3FC0Actor *arg0, s32 arg1) {
     func_1505D024(arg0, 0x60034, arg0->field_7A, actor_index);
 }
 extern s32 D_800A5770[];
-extern u8 D_800DCE50[];
+extern u8 effectListHeads[];
 
 Game1D3FC0Node *func_151A6BD8(s32 arg0) {
     typedef struct { Game1D3FC0Node *heads[0x68]; } NodeTable;
-    NodeTable *tables = (NodeTable *)D_800DCE50;
+    NodeTable *tables = (NodeTable *)effectListHeads;
     s32 outer;
     s32 inner;
     Game1D3FC0Node *node;

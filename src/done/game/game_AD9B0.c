@@ -10,7 +10,7 @@ s32 func_15080738(s32);
 extern s8 D_800D1940;
 extern void *D_800D199C;
 extern u8 D_800D2E60[];
-extern s32 D_800D3098;
+extern s32 scenePointTable;
 
 void func_15080500(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     u8 *temp_v0;
@@ -38,7 +38,7 @@ void func_15080500(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
             if (!(temp_v0[0x75] & 0x80)) {
                 temp_v0[0x75] = arg3;
                 (*(u8 **)(arg0 + 0x31C))[0x7A] =
-                    ((s32)arg1 - D_800D3098) / 52;
+                    ((s32)arg1 - scenePointTable) / 52;
             }
         }
     }

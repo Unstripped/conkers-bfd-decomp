@@ -971,8 +971,8 @@ void func_15143874(s16 yaw, f32 radius, f32 *outCosine, f32 *outSine) {
     *outCosine = radius * cosine;
     *outSine = radius * sine;
 }
-extern s32 D_800D3094;
-extern s32 D_800D3098;
+extern s32 scenePointCount;
+extern s32 scenePointTable;
 
 void func_15143D18(s32 *, s32 *, s32, s32);
 typedef struct {
@@ -1000,14 +1000,14 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
     if (target == NULL) {
         return 0;
     }
-    func_15143D18(&start, &end, 0, D_800D3094);
+    func_15143D18(&start, &end, 0, scenePointCount);
     for (i = start; i < end; i++) {
         flags = 0;
         matched = 0;
         if (fieldMask & 1) {
-            if (target->pos[0] == ((Game16EE20Entry *)D_800D3098)[i].pos[0] &&
-                target->pos[1] == ((Game16EE20Entry *)D_800D3098)[i].pos[1] &&
-                target->pos[2] == ((Game16EE20Entry *)D_800D3098)[i].pos[2]) {
+            if (target->pos[0] == ((Game16EE20Entry *)scenePointTable)[i].pos[0] &&
+                target->pos[1] == ((Game16EE20Entry *)scenePointTable)[i].pos[1] &&
+                target->pos[2] == ((Game16EE20Entry *)scenePointTable)[i].pos[2]) {
                 flags = 1;
                 matched = 1;
             }
@@ -1015,9 +1015,9 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
             flags = 1;
         }
         if (fieldMask & 2) {
-            if (target->rot[0] == ((Game16EE20Entry *)D_800D3098)[i].rot[0] &&
-                target->rot[1] == ((Game16EE20Entry *)D_800D3098)[i].rot[1] &&
-                target->rot[2] == ((Game16EE20Entry *)D_800D3098)[i].rot[2]) {
+            if (target->rot[0] == ((Game16EE20Entry *)scenePointTable)[i].rot[0] &&
+                target->rot[1] == ((Game16EE20Entry *)scenePointTable)[i].rot[1] &&
+                target->rot[2] == ((Game16EE20Entry *)scenePointTable)[i].rot[2]) {
                 flags |= 2;
                 matched |= 2;
             }
@@ -1025,7 +1025,7 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
             flags |= 2;
         }
         if (fieldMask & 4) {
-            if (target->scale == ((Game16EE20Entry *)D_800D3098)[i].scale) {
+            if (target->scale == ((Game16EE20Entry *)scenePointTable)[i].scale) {
                 flags |= 4;
                 matched |= 4;
             }
@@ -1033,7 +1033,7 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
             flags |= 4;
         }
         if (fieldMask & 8) {
-            if (target->radius == ((Game16EE20Entry *)D_800D3098)[i].radius) {
+            if (target->radius == ((Game16EE20Entry *)scenePointTable)[i].radius) {
                 flags |= 8;
                 matched |= 8;
             }
@@ -1041,7 +1041,7 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
             flags |= 8;
         }
         if (fieldMask & 0x10) {
-            if (target->unk14 == ((Game16EE20Entry *)D_800D3098)[i].unk14) {
+            if (target->unk14 == ((Game16EE20Entry *)scenePointTable)[i].unk14) {
                 flags |= 0x10;
                 matched |= 0x10;
             }
@@ -1049,7 +1049,7 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
             flags |= 0x10;
         }
         if (fieldMask & 0x20) {
-            if (target->flags == ((Game16EE20Entry *)D_800D3098)[i].flags >> 2) {
+            if (target->flags == ((Game16EE20Entry *)scenePointTable)[i].flags >> 2) {
                 flags |= 0x20;
                 matched |= 0x20;
             }
@@ -1057,7 +1057,7 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
             flags |= 0x20;
         }
         if (fieldMask & 0x40) {
-            if (target->unk16 == ((Game16EE20Entry *)D_800D3098)[i].unk16) {
+            if (target->unk16 == ((Game16EE20Entry *)scenePointTable)[i].unk16) {
                 flags |= 0x40;
                 matched |= 0x40;
             }
@@ -1065,7 +1065,7 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
             flags |= 0x40;
         }
         if (fieldMask & 0x80) {
-            if (target->unk17 == ((Game16EE20Entry *)D_800D3098)[i].unk17) {
+            if (target->unk17 == ((Game16EE20Entry *)scenePointTable)[i].unk17) {
                 flags |= 0x80;
                 matched |= 0x80;
             }
@@ -1073,7 +1073,7 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
             flags |= 0x80;
         }
         if (fieldMask & 0x100) {
-            if (target->unk18 == ((Game16EE20Entry *)D_800D3098)[i].unk18) {
+            if (target->unk18 == ((Game16EE20Entry *)scenePointTable)[i].unk18) {
                 flags |= 0x100;
                 matched |= 0x100;
             }
@@ -1081,7 +1081,7 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
             flags |= 0x100;
         }
         if (fieldMask & 0x200) {
-            if (target->unk1C == ((Game16EE20Entry *)D_800D3098)[i].unk1C) {
+            if (target->unk1C == ((Game16EE20Entry *)scenePointTable)[i].unk1C) {
                 flags |= 0x200;
                 matched |= 0x200;
             }
@@ -1089,7 +1089,7 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
             flags |= 0x200;
         }
         if (fieldMask & 0x400) {
-            if (target->unk20 == ((Game16EE20Entry *)D_800D3098)[i].unk20) {
+            if (target->unk20 == ((Game16EE20Entry *)scenePointTable)[i].unk20) {
                 flags |= 0x400;
                 matched |= 0x400;
             }
@@ -1098,10 +1098,10 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
         }
         if (fieldMask & 0x1000) {
             if (flags == 0x7FF) {
-                result = D_800D3098 + i * 0x34;
+                result = scenePointTable + i * 0x34;
             }
         } else if (matched != 0) {
-            result = D_800D3098 + i * 0x34;
+            result = scenePointTable + i * 0x34;
         }
     }
     return result;

@@ -241,7 +241,7 @@ typedef struct Game12C1E0Particle {
 f32 func_150ADA68(void);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern f32 D_800A2124, D_800A2128, D_800A212C;
-extern u8 D_800A4AA0;
+extern u8 defaultVertexColors;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150FF474 CURRENT (1272) */
 void func_150FF474(void *arg0, void *arg1, u8 arg2, s32 arg3) {
@@ -286,7 +286,7 @@ void func_150FF474(void *arg0, void *arg1, u8 arg2, s32 arg3) {
         } else {
             variant = 0;
         }
-        func_1513D2F0((s32)&packet, (s32)&D_800A4AA0,
+        func_1513D2F0((s32)&packet, (s32)&defaultVertexColors,
                      0, 0, 0, 0x1B, variant + 1, 0, 0, 0, arg2, arg3);
         index++;
     } while (index < 6);

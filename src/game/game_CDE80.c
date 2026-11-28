@@ -44,8 +44,8 @@ typedef struct {
     s32 state;
     u8 pad24[0x10];
 } GameCDE80Zone;
-extern u32 D_800D3094;
-extern s32 D_800D3098;
+extern u32 scenePointCount;
+extern s32 scenePointTable;
 extern s32 cameras;
 extern s32 maxPlayerIndex;
 extern u8 actors;
@@ -63,12 +63,12 @@ void func_150A09D0(s32 arg0) {
     GameCDE80Zone *zone;
     u8 *actor;
 
-    count = D_800D3094;
+    count = scenePointCount;
     index = 0;
     offset = 0;
     if (count != 0) {
         do {
-            zone = (GameCDE80Zone *)(D_800D3098 + offset);
+            zone = (GameCDE80Zone *)(scenePointTable + offset);
             flags = zone->flags;
             switch (flags >> 2) {
             case 2:
@@ -78,15 +78,15 @@ void func_150A09D0(s32 arg0) {
                 } else if (2 == state) {
                     func_1000FC18((zone->packed >> 16) & 0xFFFF,
                                    zone->x, zone->y, zone->z, zone->value);
-                    ((GameCDE80Zone *)(D_800D3098 + offset))->state = 0;
+                    ((GameCDE80Zone *)(scenePointTable + offset))->state = 0;
                 }
                 if (D_800C35EA == 1 &&
                     func_150A1DA0((GameCDE80Actor *)&actors,
-                                   offset + D_800D3098, 0) == 0) {
-                    func_150A23E4((void *)(offset + D_800D3098));
+                                   offset + scenePointTable, 0) == 0) {
+                    func_150A23E4((void *)(offset + scenePointTable));
                 }
 reload_count:
-                count = D_800D3094;
+                count = scenePointCount;
                 break;
             case 7:
                 if ((flags & 3) == 3) {
@@ -97,9 +97,9 @@ reload_count:
                         zone->state = 2;
                     } else if (2 == state &&
                                func_1000E46C(zone->mode, 0, zone->value, 0) != 0) {
-                        zone = (GameCDE80Zone *)(D_800D3098 + offset);
+                        zone = (GameCDE80Zone *)(scenePointTable + offset);
                         if (func_1000E46C(zone->mode, 100, zone->packed, 0) != 0) {
-                            ((GameCDE80Zone *)(D_800D3098 + offset))->state = 0;
+                            ((GameCDE80Zone *)(scenePointTable + offset))->state = 0;
                         }
                     }
                 }
@@ -116,13 +116,13 @@ reload_count:
                         }
                         zone->packed = (packed & ~0xFF) | remaining;
                         if (remaining == 0) {
-                            zone = (GameCDE80Zone *)(D_800D3098 + offset);
+                            zone = (GameCDE80Zone *)(scenePointTable + offset);
                             D_800DDF5C[(zone->packed >> 8) & 0xFF] = 0;
                             zone->packed &= 0xFFFF0000;
                         }
                     }
                 }
-                zone = (GameCDE80Zone *)(D_800D3098 + offset);
+                zone = (GameCDE80Zone *)(scenePointTable + offset);
                 /* fallthrough */
             case 0:
                 if (zone->mode == 12 && zone->disabled == 0) {
@@ -131,12 +131,12 @@ reload_count:
                     if (maxPlayerIndex >= 0) {
                         do {
                             actor = (u8 *)(actorOffset + cameras);
-                            *(f32 *)(actor + 0x93C) = ((GameCDE80Zone *)(D_800D3098 + offset))->x;
-                            *(f32 *)(actor + 0x940) = ((GameCDE80Zone *)(D_800D3098 + offset))->y;
-                            *(f32 *)(actor + 0x944) = ((GameCDE80Zone *)(D_800D3098 + offset))->z;
-                            *(f32 *)(actor + 0x938) = ((GameCDE80Zone *)(D_800D3098 + offset))->radius;
+                            *(f32 *)(actor + 0x93C) = ((GameCDE80Zone *)(scenePointTable + offset))->x;
+                            *(f32 *)(actor + 0x940) = ((GameCDE80Zone *)(scenePointTable + offset))->y;
+                            *(f32 *)(actor + 0x944) = ((GameCDE80Zone *)(scenePointTable + offset))->z;
+                            *(f32 *)(actor + 0x938) = ((GameCDE80Zone *)(scenePointTable + offset))->radius;
                             *(s8 *)(actor + 0x948) = 1;
-                            *(s8 *)(actor + 0x949) = ((GameCDE80Zone *)(D_800D3098 + offset))->value;
+                            *(s8 *)(actor + 0x949) = ((GameCDE80Zone *)(scenePointTable + offset))->value;
                             actorIndex++;
                             actorOffset += 0x9A0;
                         } while (maxPlayerIndex >= actorIndex);
@@ -168,8 +168,6 @@ void func_150A0D14(void *arg0) {
     *(f32 *)((u8 *)arg0 + 0x30) = func_150AD780(temp_fs0);
 }
 typedef struct { s32 active; u8 model, kind; } GameCDE80ActorHeader;
-extern u32 D_800D3094;
-extern s32 D_800D3098;
 s32 func_150AD9A0(s32, s32, s32);
 void func_15035808(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 
@@ -183,20 +181,20 @@ void func_150A0D8C(void) {
     s32 distance;
     f32 edge;
 
-    for (zoneIndex = 0, offset = 0; zoneIndex < D_800D3094; zoneIndex++, offset += 0x34) {
-        zone = (GameCDE80Zone *)(D_800D3098 + offset);
+    for (zoneIndex = 0, offset = 0; zoneIndex < scenePointCount; zoneIndex++, offset += 0x34) {
+        zone = (GameCDE80Zone *)(scenePointTable + offset);
         if (zone->disabled == 0 && (zone->flags >> 2) == 6) {
             for (actorIndex = 0; actorIndex != 25; actorIndex++) {
                 actor = (GameCDE80Actor *)&actors + actorIndex;
                 if (actor->active == 0) {
                     continue;
                 }
-                if ((actor->kind == 0 || actor->kind == 1) && func_150A1DA0(actor, offset + D_800D3098, 1) == 0) {
-                    zone = (GameCDE80Zone *)(D_800D3098 + offset);
+                if ((actor->kind == 0 || actor->kind == 1) && func_150A1DA0(actor, offset + scenePointTable, 1) == 0) {
+                    zone = (GameCDE80Zone *)(scenePointTable + offset);
                     vertical = actor->y - zone->y;
                     if (zone->mode == 0) {
                         distance = func_150AD9A0((s16)(actor->x - zone->x), vertical, (s16)(actor->z - zone->z));
-                        zone = (GameCDE80Zone *)(D_800D3098 + offset);
+                        zone = (GameCDE80Zone *)(scenePointTable + offset);
                         if (distance < zone->radius) {
                             edge = zone->radius * 0.2f;
                             if (edge > 100.0f) {
@@ -407,8 +405,6 @@ void func_150A25D4(GameA25D4Event *arg0, void *arg1, s32 arg2,
 #endif /* CONKER_DEFERRED_CANDIDATE func_150A25D4 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_CDE80/func_150A25D4.s")
 s32 func_150A1DA0();
-extern u32 D_800D3094;
-extern s32 D_800D3098;
 
 void func_150A278C(void *arg0) {
     s32 offset;
@@ -418,16 +414,16 @@ void func_150A278C(void *arg0) {
     if (*(u8 *)((u8 *)arg0 + 0x65) == 0) {
         index = 0;
         offset = 0;
-        if (D_800D3094 != 0) {
+        if (scenePointCount != 0) {
             do {
-                if (((*(u8 *)((u8 *)D_800D3098 + offset + 0x15) >> 2) == 8) &&
-                    (func_150A1DA0(arg0, offset + D_800D3098, 0) == 0)) {
-                    entry = (u8 *)D_800D3098 + offset;
+                if (((*(u8 *)((u8 *)scenePointTable + offset + 0x15) >> 2) == 8) &&
+                    (func_150A1DA0(arg0, offset + scenePointTable, 0) == 0)) {
+                    entry = (u8 *)scenePointTable + offset;
                     func_15172E7C(arg0, entry[0x17], *(s32 *)(entry + 0x18));
                 }
                 index++;
                 offset += 0x34;
-            } while (index < D_800D3094);
+            } while (index < scenePointCount);
         }
     }
 }
@@ -439,8 +435,8 @@ void func_150A2864(u32 arg0, s32 arg1) {
     s32 i;
 
     arg0 &= 0xFFF;
-    if (arg0 < D_800D3094) {
-        ((GameCDE80Zone *)D_800D3098)[arg0].disabled = arg1;
+    if (arg0 < scenePointCount) {
+        ((GameCDE80Zone *)scenePointTable)[arg0].disabled = arg1;
     }
     if (arg1 == 1) {
         for (i = 0; i < 16; i++) {
@@ -455,15 +451,15 @@ void func_150A2940(s32 arg0, s32 arg1, s32 arg2) {
 
     arg0 &= 0xFFF;
     temp_t6 = arg0;
-    if (temp_t6 < (u32) D_800D3094) {
+    if (temp_t6 < (u32) scenePointCount) {
         if (arg1 != -1) {
-            *(s32 *)((u8 *)(D_800D3098 + (temp_t6 * 0x34)) + 0x18) = arg1;
+            *(s32 *)((u8 *)(scenePointTable + (temp_t6 * 0x34)) + 0x18) = arg1;
         }
         temp_v0 = temp_t6 * 0x34;
         if (arg2 != -1) {
-            *(s8 *)((u8 *)(D_800D3098 + temp_v0) + 0x17) = arg2;
+            *(s8 *)((u8 *)(scenePointTable + temp_v0) + 0x17) = arg2;
         }
-        *(s32 *)((u8 *)(D_800D3098 + temp_v0) + 0x1C) = 0;
+        *(s32 *)((u8 *)(scenePointTable + temp_v0) + 0x1C) = 0;
     }
 }
 u64 func_10026800(u64, u64);
@@ -475,7 +471,7 @@ s32 func_150A29C8(u32 arg0, s32 arg1) {
 
     arg1 &= 0xFFF;
     index = arg1; // FAKE: second local for the masked arg1 (the natural u32-parameter form scores 10)
-    if (D_800D3094 < index) {
+    if (scenePointCount < index) {
         return 1;
     }
     if (arg0 < 0x10U && (D_800D2340 & (1 << arg0))) {
@@ -484,7 +480,7 @@ s32 func_150A29C8(u32 arg0, s32 arg1) {
         }
         return 1;
     }
-    return func_150A1DA0((GameCDE80Actor *)((u8 *)&actors + arg0 * 0x32C), index * 0x34 + D_800D3098, 1);
+    return func_150A1DA0((GameCDE80Actor *)((u8 *)&actors + arg0 * 0x32C), index * 0x34 + scenePointTable, 1);
 }
 u64 func_10026800(u64, u64);
 
@@ -499,7 +495,7 @@ u32 func_150A2AEC(u32 arg0, s32 arg1, s32 *arg2) {
     if (arg0 < 0x10U && (D_800D2340 & (1 << arg0))) {
         for (count = 0; count < arg1; count++) {
             index = arg2[count] & 0xFFF;
-            if (index < D_800D3094) {
+            if (index < scenePointCount) {
                 if (func_10026800(((u64 (*)[3])D_800D30F0)[arg0][index >> 6], index & 0x3F) & 1) {
                     return index;
                 }
@@ -508,9 +504,9 @@ u32 func_150A2AEC(u32 arg0, s32 arg1, s32 *arg2) {
     } else {
         for (count = 0; count < arg1; count++) {
             index = arg2[count] & 0xFFF;
-            if (index < D_800D3094 &&
+            if (index < scenePointCount &&
                 func_150A1DA0((GameCDE80Actor *)((u8 *)&actors + arg0 * 0x32C),
-                               index * 0x34 + D_800D3098, 1) == 0) {
+                               index * 0x34 + scenePointTable, 1) == 0) {
                 return index;
             }
         }
@@ -528,7 +524,7 @@ s32 func_150A2CA4(s32 arg0) {
     arg0 &= 0xFFF;
     index = arg0;
 
-    if (D_800D3094 < index) {
+    if (scenePointCount < index) {
         return -1;
     }
     for (i = 0; i != 16; i++) {
@@ -561,7 +557,7 @@ s32 func_150A2D84(s32 arg0, s32 arg1) {
 
     source = (u8 *) (cameras + (arg0 * 0x9A0));
     arg1 &= 0xFFF;
-    if ((u32) D_800D3094 < (u32)arg1) {
+    if ((u32) scenePointCount < (u32)arg1) {
         return 1;
     }
     actor.x = *(f32 *) (source + 0x2F8);
@@ -571,7 +567,7 @@ s32 func_150A2D84(s32 arg0, s32 arg1) {
     actor.field2C = *(f32 *) (source + 0x304);
     actor.field30 = *(f32 *) (source + 0x308);
     actor.field34 = *(f32 *) (source + 0x30C);
-    return func_150A1DA0(&actor, ((u32)arg1 * 0x34) + D_800D3098, 0);
+    return func_150A1DA0(&actor, ((u32)arg1 * 0x34) + scenePointTable, 0);
 }
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150A2E4C CURRENT (710) */
 s32 func_150A2E4C(s32 arg0, f32 arg1, f32 arg2, volatile f32 arg3) {
@@ -594,12 +590,12 @@ s32 func_150A2EE4(s32 arg0, s32 arg1) {
     GameCDE80Actor *actor;
 
     arg1 &= 0xFFF;
-    if (D_800D3094 < (u32)arg1) {
+    if (scenePointCount < (u32)arg1) {
         return 1;
     }
-    if ((((GameCDE80Zone *)D_800D3098)[arg1].flags & 3) == 3) {
+    if ((((GameCDE80Zone *)scenePointTable)[arg1].flags & 3) == 3) {
         actor = (GameCDE80Actor *)&actors + arg0;
-        return func_150A2E4C(arg1 * 0x34 + D_800D3098, actor->x, actor->y, actor->z);
+        return func_150A2E4C(arg1 * 0x34 + scenePointTable, actor->x, actor->y, actor->z);
     }
     return 0;
 }
@@ -609,11 +605,11 @@ s32 func_150A2FA4(s32 arg0, s32 arg1) {
 
     actor = (u8 *)((arg0 * 0x9A0) + cameras);
     arg1 &= 0xFFF;
-    if (D_800D3094 < arg1) {
+    if (scenePointCount < arg1) {
         return 1;
     }
-    if ((((GameCDE80Zone *)D_800D3098)[arg1].flags & 3) == 3) {
-        return func_150A2E4C(arg1 * 0x34 + D_800D3098, *(f32 *)(actor + 0x2F8), *(f32 *)(actor + 0x2FC), *(f32 *)(actor + 0x300));
+    if ((((GameCDE80Zone *)scenePointTable)[arg1].flags & 3) == 3) {
+        return func_150A2E4C(arg1 * 0x34 + scenePointTable, *(f32 *)(actor + 0x2F8), *(f32 *)(actor + 0x2FC), *(f32 *)(actor + 0x300));
     }
     return 0;
 }
@@ -643,12 +639,12 @@ s32 func_150A3058(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
     actor.field30 = (f32)arg2;
     actor.z = (f32)arg3;
     actor.field34 = (f32)arg3;
-    for (i = 0; i < D_800D3094; i++) {
-        entry = (u8 *)D_800D3098 + i * 0x34;
+    for (i = 0; i < scenePointCount; i++) {
+        entry = (u8 *)scenePointTable + i * 0x34;
         if ((entry[0x14] == 0) &&
             (((s32)entry[0x15] >> 2) == 3) &&
             (arg0 == entry[0x17]) &&
-            (func_150A1DA0(&actor, i * 0x34 + D_800D3098, 0) == 0)) {
+            (func_150A1DA0(&actor, i * 0x34 + scenePointTable, 0) == 0)) {
             return 1;
         }
     }
@@ -666,13 +662,13 @@ s32 func_150A3194(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     actor.field30 = (f32)arg3;
     actor.z = (f32)arg4;
     actor.field34 = (f32)arg4;
-    for (i = 0; i < D_800D3094; i++) {
-        entry = (u8 *)D_800D3098 + i * 0x34;
+    for (i = 0; i < scenePointCount; i++) {
+        entry = (u8 *)scenePointTable + i * 0x34;
         if ((entry[0x14] == 0) &&
             (arg0 == ((s32)entry[0x15] >> 2)) &&
             (arg1 == entry[0x17]) &&
-            (func_150A1DA0(&actor, i * 0x34 + D_800D3098, 0) == 0)) {
-            return i * 0x34 + D_800D3098;
+            (func_150A1DA0(&actor, i * 0x34 + scenePointTable, 0) == 0)) {
+            return i * 0x34 + scenePointTable;
         }
     }
     return 0;
@@ -695,36 +691,35 @@ s32 func_150A32B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 0;
 }
-extern s32 D_800D3098;
 
 void func_150A3330(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
     s32 temp_v0;
 
     temp_v0 = arg0 * 0x34;
-    *arg1 = (s32) *(u8 *)((u8 *)(D_800D3098 + temp_v0) + 0x17);
-    *arg2 = *(s32 *)((u8 *)(D_800D3098 + temp_v0) + 0x18);
-    *arg3 = *(s32 *)((u8 *)(D_800D3098 + temp_v0) + 0x1C);
-    *arg4 = *(s32 *)((u8 *)(D_800D3098 + temp_v0) + 0x20);
+    *arg1 = (s32) *(u8 *)((u8 *)(scenePointTable + temp_v0) + 0x17);
+    *arg2 = *(s32 *)((u8 *)(scenePointTable + temp_v0) + 0x18);
+    *arg3 = *(s32 *)((u8 *)(scenePointTable + temp_v0) + 0x1C);
+    *arg4 = *(s32 *)((u8 *)(scenePointTable + temp_v0) + 0x20);
 }
 void func_150A3398(s32 arg0, u16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (arg1 & 1) {
-        *(s8 *)((u8 *)(D_800D3098 + (arg0 * 0x34)) + 0x17) = arg2;
+        *(s8 *)((u8 *)(scenePointTable + (arg0 * 0x34)) + 0x17) = arg2;
     }
     if (arg1 & 2) {
-        *(s32 *)((u8 *)(D_800D3098 + (arg0 * 0x34)) + 0x18) = arg3;
+        *(s32 *)((u8 *)(scenePointTable + (arg0 * 0x34)) + 0x18) = arg3;
     }
     if (arg1 & 4) {
-        *(s32 *)((u8 *)(D_800D3098 + (arg0 * 0x34)) + 0x1C) = arg4;
+        *(s32 *)((u8 *)(scenePointTable + (arg0 * 0x34)) + 0x1C) = arg4;
     }
     if (arg1 & 8) {
-        *(s32 *)((u8 *)(D_800D3098 + (arg0 * 0x34)) + 0x20) = arg5;
+        *(s32 *)((u8 *)(scenePointTable + (arg0 * 0x34)) + 0x20) = arg5;
     }
 }
 void func_150A3444(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
     s32 offset;
 
     offset = arg0 * 0x34;
-    *(s16 *)(D_800D3098 + offset) = arg1;
-    *(s16 *)(D_800D3098 + offset + 2) = arg2;
-    *(s16 *)(D_800D3098 + offset + 4) = arg3;
+    *(s16 *)(scenePointTable + offset) = arg1;
+    *(s16 *)(scenePointTable + offset + 2) = arg2;
+    *(s16 *)(scenePointTable + offset + 4) = arg3;
 }

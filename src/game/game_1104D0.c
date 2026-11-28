@@ -176,7 +176,7 @@ void func_150E3514(u8 *arg0) {
     }
     func_1516972C(arg0);
 }
-extern u8 D_800DCE50[];
+extern u8 effectListHeads[];
 extern s8 D_800DD190;
 extern s32 D_800DD198;
 
@@ -185,7 +185,7 @@ void func_150E35DC(s32 arg0) {
     u8 *end;
 
     arg0 -= 1;
-    for (block = D_800DCE50, end = D_800DCE50 + 0x340; block != end; block += 0x1A0) {
+    for (block = effectListHeads, end = effectListHeads + 0x340; block != end; block += 0x1A0) {
         u8 *node = *(u8 **)(block + 0x9C);
 
         D_800DD190 += 1;

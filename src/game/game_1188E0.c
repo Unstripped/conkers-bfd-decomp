@@ -28,7 +28,7 @@ s32 func_150A34B0();
 void func_150EBC80(void *, u8, s32);
 extern s32 D_80088AA0[];
 extern s32 D_80088AB0[];
-extern u8 *D_800D3098;
+extern u8 *scenePointTable;
 
 s32 func_150EB484(Vec3f *arg0, f32 *arg1, void *arg2) {
     s32 i;
@@ -38,22 +38,22 @@ s32 func_150EB484(Vec3f *arg0, f32 *arg1, void *arg2) {
     if (spawned != 0) {
         for (i = 0; i < 4; i++) {
             id = D_80088AA0[i];
-            if (func_150A34B0(id * 0x34 + D_800D3098, arg0, arg1, arg2) != 0) {
+            if (func_150A34B0(id * 0x34 + scenePointTable, arg0, arg1, arg2) != 0) {
                 func_150A2864(id, 1);
                 *(s32 *)(spawned + 0x2E8) = i + 1;
-                func_150EBC80(id * 0x34 + D_800D3098, 0xFF, 1);
+                func_150EBC80(id * 0x34 + scenePointTable, 0xFF, 1);
                 return 1;
             }
         }
         for (i = 0; i < 8; i++) {
-            if (func_150A34B0(D_800D3098 + D_80088AB0[i] * 0x34, arg0, arg1, arg2) != 0) {
+            if (func_150A34B0(scenePointTable + D_80088AB0[i] * 0x34, arg0, arg1, arg2) != 0) {
                 return 1;
             }
         }
         return 0;
     }
-    if (func_150A34B0(D_800D3098 + 0xF70, arg0, arg1, arg2) != 0) {
-        *(s32 *)(D_800D3098 + 0xF88) = 1;
+    if (func_150A34B0(scenePointTable + 0xF70, arg0, arg1, arg2) != 0) {
+        *(s32 *)(scenePointTable + 0xF88) = 1;
     }
     return 0;
 }

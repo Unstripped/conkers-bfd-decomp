@@ -624,7 +624,7 @@ void func_151BD7F4(void *arg0) {
 }
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 s32 func_151407D0(void *, u32, void *, u8, u8, u8, u8, s8, u8, s32);
-extern u8 D_800A4AA0[];
+extern u8 defaultVertexColors[];
 extern Vec3f D_800A5480;
 
 typedef struct Game1E9A30BurstData {
@@ -801,7 +801,7 @@ void func_151BD828(u8 *arg0, u8 arg1, s32 arg2) {
             sparkEffect.field47 = 7;
             sparkEffect.field48 = 0;
             for (spark.index = 0; spark.index < 2; spark.index++) {
-                data->sparks[spark.index] = func_1513D2F0(&sparkEffect, D_800A4AA0, 0, 0x25, 0, 0x1D,
+                data->sparks[spark.index] = func_1513D2F0(&sparkEffect, defaultVertexColors, 0, 0x25, 0, 0x1D,
                     ((func_150ADA20() & 1) ? 2 : 0) + 1, 0, 0, 0x5C, arg1, arg2);
                 if (data->sparks[spark.index] != 0) {
                     func_10022EC0((u8 *)data->sparks[spark.index] + 0x110, &spark, sizeof(spark));

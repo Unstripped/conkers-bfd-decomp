@@ -10,7 +10,7 @@ s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_150A29C8(s32, s32);
 void func_151827D0(void);
 extern s32 frameTicks;
-extern s32 D_800D3098;
+extern s32 scenePointTable;
 extern u8 D_800D98F0;
 
 void func_150D0730(s32 arg0) {
@@ -43,7 +43,7 @@ void func_150D0730(s32 arg0) {
     if (selected != 0) {
         D_800D98F0 = (func_150ADA20() & 0x7F) + 0x80;
         random = func_150ADA20();
-        entry = ((u8 (*)[0x34])D_800D3098)[selected];
+        entry = ((u8 (*)[0x34])scenePointTable)[selected];
         func_10010F88((random % 3U) + 0x6C, 0x5DC0U, 0, 0, 0,
                       *(s16 *)(entry + 0), *(s16 *)(entry + 2),
                       *(s16 *)(entry + 4), 0x320, 0x5DC);

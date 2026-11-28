@@ -15,7 +15,7 @@ void func_151C970C(s32, void *);
 void func_150A2864(u32, s32);
 void func_150A2940(s32, s32, s32);
 void func_150A3398(s32, u16, s32, s32, s32, s32);
-extern s32 D_800D3098;
+extern s32 scenePointTable;
 
 s32 func_150A03B0(s32 arg0, u32 arg1, void *arg2) {
     s32 temp_v0;
@@ -56,7 +56,7 @@ s32 func_150A03B0(s32 arg0, u32 arg1, void *arg2) {
             }
             var_a0 = var_v0;
         }
-        func_151C970C(var_a0, (void *)(D_800D3098 + (arg0 * 0x34)));
+        func_151C970C(var_a0, (void *)(scenePointTable + (arg0 * 0x34)));
         break;
     }
     return 0;
@@ -161,7 +161,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         s32 hi;
         s32 lo;
 
-        zone = &((R4CZone *)D_800D3098)[arg0];
+        zone = &((R4CZone *)scenePointTable)[arg0];
         hi = zone->f0;
         lo = zone->f4;
         return (hi << 16) | (lo & 0xFFFF);
@@ -183,7 +183,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         return 0;
     }
     case 7:
-        return ((R4CZone *)D_800D3098)[arg0].f14;
+        return ((R4CZone *)scenePointTable)[arg0].f14;
     case 13: {
         s32 kind;
         s32 id;
@@ -206,7 +206,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         return res;
     }
     case 14:
-        return ((R4CZone *)D_800D3098)[arg0].f2;
+        return ((R4CZone *)scenePointTable)[arg0].f2;
     case 15:
         if (func_150A2CA4(arg0) == -1) {
             return 0;
@@ -237,20 +237,20 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         return 1;
     case 17:
         if (*(s32 *)((u8 *)arg2 + 8) == 0) {
-            return ((R4CZone *)D_800D3098)[arg0].f17;
+            return ((R4CZone *)scenePointTable)[arg0].f17;
         }
         if (*(s32 *)((u8 *)arg2 + 8) == 1) {
-            return ((R4CZone *)D_800D3098)[arg0].f18;
+            return ((R4CZone *)scenePointTable)[arg0].f18;
         }
         if (*(s32 *)((u8 *)arg2 + 8) == 2) {
-            return ((R4CZone *)D_800D3098)[arg0].f1C;
+            return ((R4CZone *)scenePointTable)[arg0].f1C;
         }
         if (*(s32 *)((u8 *)arg2 + 8) == 3) {
-            return ((R4CZone *)D_800D3098)[arg0].f20;
+            return ((R4CZone *)scenePointTable)[arg0].f20;
         }
         break;
     case 18:
-        return (s32)((R4CZone *)D_800D3098)[arg0].f10;
+        return (s32)((R4CZone *)scenePointTable)[arg0].f10;
     }
     return 0;
 }

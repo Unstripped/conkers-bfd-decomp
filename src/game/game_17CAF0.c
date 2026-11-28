@@ -646,7 +646,7 @@ typedef struct {
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
-extern u8 D_800A4AA0[];
+extern u8 defaultVertexColors[];
 
 void func_151511FC(Game1511FCConfig *arg0, u8 arg1, s32 arg2) {
     void *result;
@@ -716,7 +716,7 @@ void func_151511FC(Game1511FCConfig *arg0, u8 arg1, s32 arg2) {
                 motion.duration = func_150ADA68() * arg0->durationRange + arg0->durationBase;
                 motion.jitterX = func_150ADA68() * (2.0f * arg0->jitter) - arg0->jitter;
                 motion.jitterZ = func_150ADA68() * (2.0f * arg0->jitter) - arg0->jitter;
-                result = func_1513D2F0(&packet, D_800A4AA0, 0x19, 0, 0, 0x17,
+                result = func_1513D2F0(&packet, defaultVertexColors, 0x19, 0, 0, 0x17,
                                        (func_150ADA20() & 1) * 2 + (func_150ADA20() & 1),
                                        arg0->field60, arg0->field64, 0x20, arg1, arg2);
                 if (result != NULL) {

@@ -47,7 +47,7 @@ f32 func_150ADA68(void);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void func_151432BC(void *, f32 *, f32 *, f32 *, f32 *);
 extern s32 maxPlayerIndex;
-extern u8 D_800A4AA0[];
+extern u8 defaultVertexColors[];
 extern f32 frameDelta;
 
 void func_151CE6D0(Game1FBB80Object *arg0) {
@@ -101,7 +101,7 @@ void func_151CE6D0(Game1FBB80Object *arg0) {
                 if (func_1504530C(&packet.x, upperHeight, (u8 *)effect + 0x10) != 0) {
                     packet.y = effect->height;
                     packet.field44 = func_150ADA20() % 101U + 0x9B;
-                    func_1513D2F0(&packet, D_800A4AA0, 0x1C, 0, 0, 0x22, 0, 0, 0, 0, arg0->flags0C, arg0->flags01);
+                    func_1513D2F0(&packet, defaultVertexColors, 0x1C, 0, 0, 0x22, 0, 0, 0, 0, arg0->flags0C, arg0->flags01);
                 }
                 effect->accumulator -= 1.0f;
             } while (effect->accumulator > 1.0f);

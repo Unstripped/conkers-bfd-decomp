@@ -157,7 +157,7 @@ typedef struct Game39750Effect {
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
-extern u8 D_800A4AA0[];
+extern u8 defaultVertexColors[];
 
 #define RANDF() ((f32)((func_10024770() * func_150ADA20()) & 0xFFFF) * inv)
 
@@ -363,7 +363,7 @@ void func_1500CE4C(void *arg0, f32 arg1) {
             effect.field44 = (func_10024770() * func_150ADA20()) % 156 + 100;
             func_1510F800(0);
             effect.field48 = func_1510FD20(effect.pos[0], effect.pos[2]);
-            result = func_1513D2F0(&effect, D_800A4AA0, 0x23, 0, 0, 0x1E, 0, 3, 0xFF, 0x1C, 0xFF, 1);
+            result = func_1513D2F0(&effect, defaultVertexColors, 0x23, 0, 0, 0x1E, 0, 3, 0xFF, 0x1C, 0xFF, 1);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x110, extra, 0x1C);
             }

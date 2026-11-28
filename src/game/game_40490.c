@@ -29,8 +29,8 @@ void func_15012FE0(void) {
 }
 typedef void (*Game40490DispatchCallback)(u8 *, void *);
 extern Game40490DispatchCallback D_80082E30[];
-extern u32 D_800D3094;
-extern u8 *D_800D3098;
+extern u32 scenePointCount;
+extern u8 *scenePointTable;
 extern f32 D_800DCD90;
 extern void *D_800DCDC4;
 
@@ -41,8 +41,8 @@ void func_15013000(void) {
         u32 i;
         s32 offset;
 
-        for (i = 0, offset = 0; i < D_800D3094; i++, offset += 0x34) {
-            u8 *base = D_800D3098;
+        for (i = 0, offset = 0; i < scenePointCount; i++, offset += 0x34) {
+            u8 *base = scenePointTable;
             s32 index = *(u8 *)((s32)base + offset + 0x15);
             Game40490DispatchCallback callback = D_80082E30[(index >> 2) & 0xFF];
 

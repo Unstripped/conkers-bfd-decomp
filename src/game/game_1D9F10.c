@@ -462,7 +462,7 @@ void func_151AE3A8(s32 arg0) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_151AE3A8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1D9F10/func_151AE3A8.s")
 extern s32 D_800A9270[];
-extern void *D_800DCE50[][104];
+extern void *effectListHeads[][104];
 
 void *func_151AE590(u8 arg0) {
     u8 i;
@@ -472,7 +472,7 @@ void *func_151AE590(u8 arg0) {
         u8 j;
 
         for (j = 0; j < 2; j++) {
-            node = D_800DCE50[j][D_800A9270[i]];
+            node = effectListHeads[j][D_800A9270[i]];
             while (node != 0) {
                 void *next;
 

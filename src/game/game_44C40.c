@@ -87,8 +87,8 @@ typedef struct Game44C40Entry {
 void *func_10003C40(s32, s32, s32, s32);
 void boundsBuildOverlapMasks();
 s32 func_1502B7F0(s32 *, s32, ...);
-extern u32 D_800D3094;
-extern s32 D_800D3098;
+extern u32 scenePointCount;
+extern s32 scenePointTable;
 extern u8 D_800D30D0[];
 extern u8 D_800D30F0[];
 extern s32 *D_800D3270;
@@ -101,17 +101,17 @@ void func_15017930(s32 arg0) {
     Game44C40Entry *entry;
     u32 size;
 
-    size = D_800D3094 = func_1502B7F0(&D_800D3098, 3, 12, arg0, 5);
-    D_800D3094 = size / sizeof(Game44C40Entry);
-    boundsBuildOverlapMasks(D_800D3098, D_800D3094);
+    size = scenePointCount = func_1502B7F0(&scenePointTable, 3, 12, arg0, 5);
+    scenePointCount = size / sizeof(Game44C40Entry);
+    boundsBuildOverlapMasks(scenePointTable, scenePointCount);
     D_800D3274 = 0;
     D_800D3270 = 0;
     index = 0;
-    if (D_800D3094 != 0) {
+    if (scenePointCount != 0) {
         offset = 0;
         do {
             index++;
-            entry = (Game44C40Entry *)((u8 *)D_800D3098 + offset);
+            entry = (Game44C40Entry *)((u8 *)scenePointTable + offset);
             if ((entry->type >> 2) == 1 && (entry->mode == 2 || entry->mode == 0 || entry->mode == 6)) {
                 D_800D3274++;
             }
@@ -120,7 +120,7 @@ void func_15017930(s32 arg0) {
                 entry->state = 0;
             }
             offset += sizeof(Game44C40Entry);
-        } while (index < D_800D3094);
+        } while (index < scenePointCount);
     }
     if (D_800D3274 != 0) {
         D_800D3270 = func_10003C40(D_800D3274 * 4, 1, 0, 0);
@@ -128,17 +128,17 @@ void func_15017930(s32 arg0) {
             s32 *out = D_800D3270;
 
             index = 0;
-            if (D_800D3094 != 0) {
+            if (scenePointCount != 0) {
                 offset = 0;
                 do {
                     index++;
-                    entry = (Game44C40Entry *)((u8 *)D_800D3098 + offset);
+                    entry = (Game44C40Entry *)((u8 *)scenePointTable + offset);
                     if ((entry->type >> 2) == 1 && (entry->mode == 2 || entry->mode == 0 || entry->mode == 6)) {
-                        *out = offset + D_800D3098;
+                        *out = offset + scenePointTable;
                         out++;
                     }
                     offset += sizeof(Game44C40Entry);
-                } while (index < D_800D3094);
+                } while (index < scenePointCount);
             }
         }
     }

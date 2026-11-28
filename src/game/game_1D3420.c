@@ -87,7 +87,7 @@ void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
 f32 func_150ADA68(void);
-extern u8 D_800A4AA0[], D_1000EF40[];
+extern u8 defaultVertexColors[], D_1000EF40[];
 extern f32 D_800A8D98, D_800A8D9C;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151A6068 CURRENT (5395) */
@@ -139,7 +139,7 @@ void func_151A6068(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     spawn.scale[1] = 1.0f;
     spawn.scale[2] = 1.0f;
     spawn.control = arg1;
-    result = func_1513D2F0((s32)&spawn, (s32)D_800A4AA0,
+    result = func_1513D2F0((s32)&spawn, (s32)defaultVertexColors,
         0, 0x28, 0, 0x20, 0, 0, 0, 0x1C, (u8)arg4, arg5);
     if (result != 0) {
         payload = (Game1D3420Extension *)((u8 *)result + 0x110);

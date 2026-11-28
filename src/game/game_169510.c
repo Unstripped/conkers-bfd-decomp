@@ -21,8 +21,8 @@
 void func_1513C92C(u8 *arg0);
 void func_1513CAD4(void *arg0);
 
-extern s32 (*D_80089C70[])(u8 *);
-extern s32 (*D_80089CA8[])(u8 *);
+extern s32 (*effectUpdateCallbacks[])(u8 *);
+extern s32 (*effectExpireCallbacks[])(u8 *);
 extern u8 D_80090B64[];
 extern s32 frameTicks;
 
@@ -41,7 +41,7 @@ void func_1513C060(u8 *effect) {
     }
     callback = effect[0x80];
     if (callback != 0) {
-        if (D_80089C70[callback](effect) == 0) expired = 1;
+        if (effectUpdateCallbacks[callback](effect) == 0) expired = 1;
     }
     if ((*(s32 *)(effect + 0x18) & 0x8000) && expired == 0) {
         lifetime = *(s16 *)(effect + 0x1C);
@@ -95,7 +95,7 @@ void func_1513C060(u8 *effect) {
     if (expired != 0) {
         callback = effect[0x81];
         if (callback != 0) {
-            if (D_80089CA8[callback](effect) != 0) func_1516972C(effect);
+            if (effectExpireCallbacks[callback](effect) != 0) func_1516972C(effect);
         } else func_1516972C(effect);
     }
 }
@@ -104,7 +104,7 @@ void *func_10022EC0(void *, const void *, u32);
 void func_1513FFF4(void *, u8, u8);
 void func_151400D0(void *, void *);
 s32 func_1515D480(s32);
-extern u8 D_800A4AA0;
+extern u8 defaultVertexColors;
 extern s32 maxPlayerIndex;
 
 void *func_1513C350(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expireCallback,
@@ -116,7 +116,7 @@ void *func_1513C350(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expi
     u8 kind;
 
     if (vertexColors == 0) {
-        vertexColors = (s32)&D_800A4AA0;
+        vertexColors = (s32)&defaultVertexColors;
     }
     kind = (*(s32 *)descriptor & 0x40000) ? 0x4A : 0x1B;
     effect = func_15167A68(kind, arg10, payloadSize + 0xB0, 1,
@@ -454,9 +454,9 @@ void func_1513CF9C(s32 effect, s32 message, u8 event) {
 }
 void func_1513CFD0(s32 effect, s32 message, s32 event) {
 }
-extern s32 (*D_80089CB8[])(void *);
-extern s32 (*D_80089D60[])(void *);
-extern s32 (*D_80089E10[])(void *);
+extern s32 (*effectUpdateCallbacksA[])(void *);
+extern s32 (*effectUpdateCallbacksB[])(void *);
+extern s32 (*effectExpireCallbacks2[])(void *);
 
 void func_1513CFE4(void *effect) {
     s32 flags;
@@ -473,11 +473,11 @@ void func_1513CFE4(void *effect) {
         }
         callback = *((u8 *)effect + 0x70);
         if (callback != 0) {
-            if (D_80089CB8[callback](effect) == 0) expired = 1;
+            if (effectUpdateCallbacksA[callback](effect) == 0) expired = 1;
         }
         callback = *((u8 *)effect + 0x71);
         if (callback != 0) {
-            if (D_80089D60[callback](effect) == 0) expired = 1;
+            if (effectUpdateCallbacksB[callback](effect) == 0) expired = 1;
         }
         flags = *(s32 *)((u8 *)effect + 0x58);
         if ((flags & 0x08000000) && expired == 0) {
@@ -529,7 +529,7 @@ void func_1513CFE4(void *effect) {
         if (expired != 0) {
             callback = *((u8 *)effect + 0x72);
             if (callback != 0) {
-                if (D_80089E10[callback](effect) != 0) expired = 0;
+                if (effectExpireCallbacks2[callback](effect) != 0) expired = 0;
             }
         }
         if (expired != 0) func_1516972C(effect);
@@ -641,10 +641,9 @@ void *func_1513D2F0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
 void *func_1513D4B8(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 arg5, u8 flipFlags, s32 payloadSize, u8 arg8, s32 arg9) {
     return func_1513D2F0(descriptor, vertexColors, updateCallback, updateCallback2, expireCallback, arg5, flipFlags, 0, 0, payloadSize, arg8, arg9);
 }
-extern u8 D_800A4AA0;
 
 void *func_1513D524(void *descriptor, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 arg4, u8 flipFlags, s32 payloadSize, u8 arg7, s32 arg8) {
-    return func_1513D2F0((s32)descriptor, (s32)&D_800A4AA0, updateCallback, updateCallback2, expireCallback, arg4, flipFlags,
+    return func_1513D2F0((s32)descriptor, (s32)&defaultVertexColors, updateCallback, updateCallback2, expireCallback, arg4, flipFlags,
                   0, 0, payloadSize, arg7, arg8);
 }
 s32 func_1513D6FC(void *, s16, f32, f32, s32, s32, s32);
@@ -656,7 +655,7 @@ void *func_1513D594(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
     void *effect;
 
     if (vertexColors == 0) {
-        vertexColors = (s32)&D_800A4AA0;
+        vertexColors = (s32)&defaultVertexColors;
     }
     effect = func_1513D2F0(descriptor, vertexColors, updateCallback, updateCallback2, expireCallback, 0xC, flipFlags,
                             arg11, arg12, payloadSize + 0x18, arg15, arg16);
@@ -716,7 +715,7 @@ typedef struct R169510Quad {
     R169510Motion motion;
 } R169510Quad;
 
-extern void *(*D_80089E1C[])(R169510Quad *, s16);
+extern void *(*quadVertexGenerators[])(R169510Quad *, s16);
 
 Gfx *effectDrawGeneratedQuad(Gfx *gdl, R169510Quad *owner, s16 viewport) {
     s32 mode;
@@ -750,7 +749,7 @@ Gfx *effectDrawGeneratedQuad(Gfx *gdl, R169510Quad *owner, s16 viewport) {
             }
             return gdl;
         }
-        vertices = D_80089E1C[owner->vertexSource](owner, viewport);
+        vertices = quadVertexGenerators[owner->vertexSource](owner, viewport);
         if (vertices == NULL) {
             if (owner->buffers[viewport] != 0) {
                 func_100043B4((void *)owner->buffers[viewport], 2);
@@ -1222,7 +1221,7 @@ void func_1513F4B0(s32 effectAddr, s16 viewport) {
     func_15140410(effectAddr, effectAddr + 0x110, effectAddr + 0x11C, viewport);
 }
 s16 func_15143044(u8, s32);
-extern u8 D_800A4BA8[];
+extern u8 combineModeTable[];
 extern s16 D_800DD1BE;
 
 
@@ -1236,7 +1235,7 @@ Gfx *func_1513F4E4(Gfx *gdl, u8 combineMode, u8 *syncFlag) {
             gDPPipeSync(gdl++);
             *syncFlag = 0;
         }
-        combine = &D_800A4BA8[combineMode * 16];
+        combine = &combineModeTable[combineMode * 16];
         gDPSetCombine(gdl++,
             GCCc0w0(combine[0], combine[2], combine[4], combine[6]) | GCCc1w0(combine[8], combine[10]),
             GCCc0w1(combine[1], combine[3], combine[5], combine[7]) | GCCc1w1(combine[9], combine[12], combine[14], combine[11], combine[13], combine[15]));
@@ -1509,7 +1508,7 @@ typedef struct Game169510Node {
     u8 pad24[0xEC]; /* 0x110 bytes like Game169510Effect: effectListSortByDrawKey's stack sentinel spans sp+0x28..0x138 */
 } Game169510Node;
 
-extern Game169510Node *D_800DCE50[];
+extern Game169510Node *effectListHeads[];
 
 s32 effectListSortByDrawKey(s32 passThrough, s32 slotIndex, s32 groupIndex, s16 skip) {
     Game169510Node head;
@@ -1524,7 +1523,7 @@ s32 effectListSortByDrawKey(s32 passThrough, s32 slotIndex, s32 groupIndex, s16 
     if (skip != 0) {
         return passThrough;
     }
-    slot = (Game169510Node **)((u8 *)D_800DCE50 + groupIndex * 0x1A0 + slotIndex * 4);
+    slot = (Game169510Node **)((u8 *)effectListHeads + groupIndex * 0x1A0 + slotIndex * 4);
     it = *slot;
     head.field18 = 0;
     head.field20 = 0;

@@ -241,7 +241,7 @@ typedef struct {
     u8 pad_144[0x5C];
 } Game182C30Block;
 
-extern Game182C30Block D_800DCE50;
+extern Game182C30Block effectListHeads;
 extern Game182C30Block D_800DD190;
 
 void *func_15155FD4(s32 arg0) {
@@ -249,7 +249,7 @@ void *func_15155FD4(s32 arg0) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        for (node = (&D_800DCE50)[i].field_140; node != 0; node = node->next) {
+        for (node = (&effectListHeads)[i].field_140; node != 0; node = node->next) {
             if (arg0 == node->field_10) {
                 return node;
             }

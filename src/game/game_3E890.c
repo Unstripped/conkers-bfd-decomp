@@ -173,7 +173,7 @@ s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_80096508, D_8009650C, D_80096510, D_80096514;
 extern f32 D_80096518, D_8009651C, D_80096520, D_80096524;
 extern Game3E890Words D_800A5480;
-extern u8 D_800A4AA0;
+extern u8 defaultVertexColors;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1501175C CURRENT (8185) */
 void func_1501175C(void *arg0, u8 arg1, s32 arg2) {
@@ -241,7 +241,7 @@ void func_1501175C(void *arg0, u8 arg1, s32 arg2) {
         effect.field47 = 7;
         effect.field48 = 0;
         mode = (func_150ADA20() & 1) ? 2 : 0;
-        spawned = func_1513D2F0((s32)&effect, (s32)&D_800A4AA0, 0, 0x25, 0,
+        spawned = func_1513D2F0((s32)&effect, (s32)&defaultVertexColors, 0, 0x25, 0,
                                 0x1D, mode + 1, 0, 0, 0x5C, arg1, arg2);
         *(s32 *)(state + 8) = (s32)spawned;
         if (spawned != NULL) {

@@ -43,7 +43,7 @@ struct225 *func_15160A58(struct127 *arg0, u8 arg1, void *arg2, u8 arg3, s16 arg4
 extern u8 D_800A1CC0[];
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 s32 func_151407D0(void *, u32, void *, u8, u8, u8, u8, s8, u8, s32);
-extern u8 D_800A4AA0[];
+extern u8 defaultVertexColors[];
 extern Vec3f D_800A5480;
 
 typedef struct Game127060BurstData {
@@ -220,7 +220,7 @@ void func_150F9BB0(u8 *arg0, u8 arg1, s32 arg2) {
             sparkEffect.field47 = 7;
             sparkEffect.field48 = 0;
             for (spark.index = 0; spark.index < 2; spark.index++) {
-                data->sparks[spark.index] = func_1513D2F0(&sparkEffect, D_800A4AA0, 0, 0x25, 0, 0x1D,
+                data->sparks[spark.index] = func_1513D2F0(&sparkEffect, defaultVertexColors, 0, 0x25, 0, 0x1D,
                     ((func_150ADA20() & 1) ? 2 : 0) + 1, 0, 0, 0x5C, arg1, arg2);
                 if (data->sparks[spark.index] != 0) {
                     func_10022EC0((u8 *)data->sparks[spark.index] + 0x110, &spark, sizeof(spark));
@@ -660,15 +660,15 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_127060/func_150FA520.s")
 #endif
 extern u8 D_80088B60;
-extern u8 *D_800D3098;
+extern u8 *scenePointTable;
 
 void func_150FAA40(u8 arg0, s32 arg1) {
     struct { u8 *first; u8 *second; f32 value; } packet;
     u8 *temp_v0;
 
     if (D_80088B60 == 0) {
-        packet.first = D_800D3098 + 0x71C;
-        packet.second = D_800D3098 + 0x6E8;
+        packet.first = scenePointTable + 0x71C;
+        packet.second = scenePointTable + 0x6E8;
         packet.value = 0.0f;
         temp_v0 = func_15149130(0x12C, -1, 0x57, -1, 0, 0x46, 0xC, (s32)arg0, arg1);
         if (temp_v0 != 0) {
@@ -729,18 +729,17 @@ void func_150FACE4(void *arg0, s32 arg1, u8 arg2) {
         func_1516972C(arg0);
     }
 }
-extern u8 *D_800D3098;
 
 void func_150FAD28(void) {
     func_1515F170(8, 0);
     func_1515F170(0xB, 1);
-    func_151494E0(D_800D3098 + 0x514, 0x30);
+    func_151494E0(scenePointTable + 0x514, 0x30);
     func_151494E0(0, 0x4D);
 }
 void func_150FAD78(void) {
     func_1515F170(8, 1);
     func_1515F170(7, 0);
-    func_151494E0(D_800D3098 + 0x514, 0x31);
+    func_151494E0(scenePointTable + 0x514, 0x31);
     func_151494E0(0, 0x4C);
 }
 void func_150FADC8(void *arg0, s32 arg1, u8 arg2) {

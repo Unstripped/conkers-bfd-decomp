@@ -1470,7 +1470,7 @@ void func_150791F0(void) {
 }
 /* Call context: func_1505D024: unique active project prototype */
 s32 func_1505D024();
-extern s32 D_800D3098;
+extern s32 scenePointTable;
 
 void func_15079228(void) {
     f32 pointX;
@@ -1479,7 +1479,7 @@ void func_15079228(void) {
     s32 rawAngle;
     s32 angle;
 
-    point = (struct178 *)((u8 *)D_800D3098 + (((struct127 *)currentActor)->unk251 * sizeof(struct178)));
+    point = (struct178 *)((u8 *)scenePointTable + (((struct127 *)currentActor)->unk251 * sizeof(struct178)));
     pointX = point->unk0;
     pointZ = point->unk4;
     rawAngle = func_1505A630(((struct127 *)currentActor)->x_position - pointX, pointZ - ((struct127 *)currentActor)->z_position, 0);

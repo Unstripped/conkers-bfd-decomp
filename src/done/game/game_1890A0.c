@@ -179,7 +179,7 @@ s32 func_1515C0F8(Game1890A0State *arg0, u8 **arg1) {
     }
     return 0;
 }
-extern u8 D_800DCE50[];
+extern u8 effectListHeads[];
 extern u8 D_800DD190[];
 
 void func_1515C158(void) {
@@ -187,7 +187,7 @@ void func_1515C158(void) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        for (node = *(u8 **)(D_800DCE50 + i * 0x1A0 + 0xC8); node != 0; node = *(u8 **)(node + 8)) {
+        for (node = *(u8 **)(effectListHeads + i * 0x1A0 + 0xC8); node != 0; node = *(u8 **)(node + 8)) {
             *(s32 *)(node + 0x44) = 0;
             *(s32 *)(node + 0x48) = -1;
         }

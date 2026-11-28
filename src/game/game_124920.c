@@ -241,7 +241,7 @@ s32 func_15146078(void *, void *, void *);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern f32 D_800A1BE0, D_800A1BE4, D_800A1BE8, D_800A1BEC;
 extern f32 D_800A1BF0, D_800A1BF4;
-extern u8 D_800A4AA0[];
+extern u8 defaultVertexColors[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150F81BC CURRENT (5790) */
 s32 func_150F81BC(void *arg0) {
@@ -316,7 +316,7 @@ s32 func_150F81BC(void *arg0) {
                 motion.phase = 27.0f - *(f32 *)((u8 *)(temp_s0) + 0x10);
                 packet.position = *(Vec3f *)((u8 *)temp_s0 + 4);
                 packet.alpha = (s8) (u32) (motion.phase * temp_fs4);
-                temp_v0_2 = func_1513D2F0((s32)&packet, (s32)D_800A4AA0, 0x24, 0, 0, 0x21, 0, 0, 0, 0x2C, (s32) *(u8 *)((u8 *)(arg0) + 0xC), (s32) *(u8 *)((u8 *)(arg0) + 1));
+                temp_v0_2 = func_1513D2F0((s32)&packet, (s32)defaultVertexColors, 0x24, 0, 0, 0x21, 0, 0, 0, 0x2C, (s32) *(u8 *)((u8 *)(arg0) + 0xC), (s32) *(u8 *)((u8 *)(arg0) + 1));
                 if (temp_v0_2 != 0) {
                     func_10022EC0((u8 *)temp_v0_2 + 0x110, &motion, 0x2CU);
                 }

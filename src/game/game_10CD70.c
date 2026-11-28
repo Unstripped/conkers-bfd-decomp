@@ -20,12 +20,12 @@ typedef struct Game10CD70Record {
 } Game10CD70Record;
 
 extern Game10CD70Indices D_80088984;
-extern Game10CD70Record *D_800D3098;
+extern Game10CD70Record *scenePointTable;
 
 s32 func_150DF8C0(s32 arg0) {
     Game10CD70Indices indices = D_80088984;
 
-    if (D_800D3098[indices.values[arg0]].active != 0) {
+    if (scenePointTable[indices.values[arg0]].active != 0) {
         return 1;
     }
     return 0;

@@ -78,7 +78,7 @@ struct Game1F1F60Hit;
 s32 func_151C4B0C(struct Game1F1F60Hit *, struct Game1F1F60Hit *, Vec3f *, Vec3f *, f32 *, f32, u8, Vec3f *,
                   Vec3f *, u8 *, u8, f32, void *, s8, u8, u8, s32, u8);
 s32 func_151D5B6C(void *, void *, void *, s8, s32);
-extern u8 D_800A4AA0[];
+extern u8 defaultVertexColors[];
 
 typedef struct Game1EF500TrailExt {
     u8 flags;
@@ -225,7 +225,7 @@ void *func_151C229C(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s3
     spawn.field46 = 0;
     spawn.field47 = 0;
     spawn.field4C = arg22;
-    result = func_1513D2F0((s32)&spawn, (s32)D_800A4AA0, 0x16, 0, 0, 0x14, 0, 0, 0, arg24 + 0xB0, arg25, arg26);
+    result = func_1513D2F0((s32)&spawn, (s32)defaultVertexColors, 0x16, 0, 0, 0x14, 0, 0, 0, arg24 + 0xB0, arg25, arg26);
     if (result != NULL) {
         u8 failed;
 

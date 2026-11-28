@@ -4122,7 +4122,7 @@ int func_1506B3B8();
 int func_1506D584();
 void func_15155F3C(void);
 
-Game6AD30Callback *D_80086388[87] = {
+Game6AD30Callback *actorCommandHandlers[87] = {
     (Game6AD30Callback *)func_1506B3B8,
     func_1506B50C,
     func_1506B520,

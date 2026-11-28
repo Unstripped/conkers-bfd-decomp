@@ -181,7 +181,7 @@ extern u8 D_800C35EA;
 extern f32 D_800A1950;
 extern f32 D_800A195C;
 extern Vec3f D_800A5480;
-extern u8 D_800A4AA0;
+extern u8 defaultVertexColors;
 extern f32 frameDelta;
 
 void func_150F2D14(Game11FF10Owner *arg0) {
@@ -263,7 +263,7 @@ void func_150F2D14(Game11FF10Owner *arg0) {
                     spawn.field50 = 0;
                     spawn.field54 = 1;
                     spawn.field56 = 0xFF;
-                    result = func_1513D2F0((s32)&spawn, (s32)&D_800A4AA0, 0x26, 0, 0, 0x25, 0, 0, 0, 0x34,
+                    result = func_1513D2F0((s32)&spawn, (s32)&defaultVertexColors, 0x26, 0, 0, 0x25, 0, 0, 0, 0x34,
                         arg0->fieldC, arg0->field1);
                     if (result != NULL) {
                         func_10022EC0(result + 0x110, &packet, 0x34);

@@ -93,7 +93,7 @@ extern s32 D_8008873C;
 extern f32 D_8009FDB0;
 extern f32 D_8009FDB4;
 extern f32 D_8009FDB8;
-extern u8 D_800A4AA0[];
+extern u8 defaultVertexColors[];
 
 s32 func_150B89E0(GameE5E90Object *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) {
     GameE5E90Descriptor descriptor;
@@ -133,7 +133,7 @@ s32 func_150B89E0(GameE5E90Object *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
             descriptor.position.z = arg3;
             rate = (func_150ADA68() * 80.0f + 50.0f) * D_8009FDB4;
             descriptor.field50 = arg0->field128;
-            object = func_1513D594((s32)&descriptor, (s32)D_800A4AA0, 0x18, 0, 0,
+            object = func_1513D594((s32)&descriptor, (s32)defaultVertexColors, 0x18, 0, 0,
                                    (func_150ADA20() & 1) * 2 + (func_150ADA20() & 1),
                                    func_150ADA20() & 0xFF, 500.0f, 500.0f, 0,
                                    arg5, arg0->field14C, arg0->field168, 0, 8,
@@ -312,7 +312,7 @@ s32 func_150B8F44(GameE5E90Object *arg0, GameE5E90Target *arg1, f32 arg2, f32 ar
                     descriptor.acceleration.z = 0.0f;
                     rate = (func_150ADA68() * 80.0f + 50.0f) * D_8009FDC0;
                     descriptor.field50 = arg0->field128;
-                    object = func_1513D594((s32)&descriptor, (s32)D_800A4AA0, 0x18, 0, 0,
+                    object = func_1513D594((s32)&descriptor, (s32)defaultVertexColors, 0x18, 0, 0,
                                            (func_150ADA20() & 1) * 2 + (func_150ADA20() & 1),
                                            func_150ADA20() & 0xFF, 500.0f, 500.0f, 0,
                                            (s32)&surface, arg0->field14C, arg0->field168, 0, 8,

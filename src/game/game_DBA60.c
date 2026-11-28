@@ -231,7 +231,7 @@ void func_15001A08(void);
 extern u32 D_15001B08;
 extern s32 D_800886E0;
 extern GameDBA60Entry *D_800886E4;
-extern u8 D_800DCE50[];
+extern u8 effectListHeads[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150AEB9C CURRENT (2269) */
 void func_150AEB9C(void *arg0) {
@@ -248,8 +248,8 @@ void func_150AEB9C(void *arg0) {
             checksum = (checksum ^ *cursor++) * 2;
         }
         if (checksum != 0xB4E42D60) {
-            *(s32 *)(D_800DCE50 + 0x8C) = 0;
-            *(s32 *)(D_800DCE50 + 0x22C) = 0;
+            *(s32 *)(effectListHeads + 0x8C) = 0;
+            *(s32 *)(effectListHeads + 0x22C) = 0;
         }
         index = 0;
         offset = 0;

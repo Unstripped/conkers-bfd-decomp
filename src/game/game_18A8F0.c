@@ -173,7 +173,7 @@ Game18A8F0ColorResult *func_1515EB84(s32, s32, s32, s32,
                                      struct Game18A8F0SearchNode *);
 void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 extern u8 D_800DCD23;
-extern struct Game18A8F0SearchNode *D_800DCD80;
+extern struct Game18A8F0SearchNode *pointType15List;
 
 void func_1515E278(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u32 arg5, s32 arg6) {
     Game18A8F0ColorResult *result;
@@ -188,7 +188,7 @@ void func_1515E278(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u32 arg5, s
     s32 scale;
     u8 level;
 
-    result = func_1515EB84(arg0, arg1, arg2, arg3, D_800DCD80);
+    result = func_1515EB84(arg0, arg1, arg2, arg3, pointType15List);
     if (result != NULL) {
         arg4[0] = result->field_18 & 0xFF;
         arg4[1] = (result->field_18 >> 8) & 0xFF;
@@ -221,13 +221,13 @@ extern u8 D_800DCD24[];
 extern u8 D_800DCD28[];
 extern u8 D_800DCD3C;
 extern u8 D_800DCD3D;
-extern struct Game18A8F0SearchNode *D_800DCD84;
+extern struct Game18A8F0SearchNode *pointType24List;
 
 void func_1515E43C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4,
                    u8 *arg5, u8 *arg6, u8 *arg7) {
     Game18A8F0ColorResult *temp_v0;
 
-    temp_v0 = func_1515EB84(arg0, arg1, arg2, 0, D_800DCD84);
+    temp_v0 = func_1515EB84(arg0, arg1, arg2, 0, pointType24List);
     if (temp_v0 != 0) {
         arg4[0] = temp_v0->field_18 & 0xFF;
         arg4[1] = (temp_v0->field_18 >> 8) & 0xFF;

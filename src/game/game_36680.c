@@ -21,15 +21,15 @@ extern u8 D_800DCD3D;
 extern u8 D_800DCD40[0x38];
 extern void *D_800DCD78;
 extern s32 D_800DCD7C;
-extern s32 D_800DCD80;
-extern s32 D_800DCD84;
+extern s32 pointType15List;
+extern s32 pointType24List;
 
 void func_150091D0(void) {
     s32 i;
     D_800DCD78 = 0;
     D_800DCD7C = 1;
-    D_800DCD80 = 0;
-    D_800DCD84 = 0;
+    pointType15List = 0;
+    pointType24List = 0;
     func_1515D4D4(0xFF, 0xFF, 0xFF, 0);
     D_800DCD24[0] = 0;
     D_800DCD24[1] = 0;
@@ -47,17 +47,17 @@ void func_150091D0(void) {
     func_100226F0(D_800DCD40, sizeof(D_800DCD40));
 }
 void func_15009334(u32);
-extern u32 D_800D3094;
+extern u32 scenePointCount;
 
 void func_150092DC(void) {
     u32 index;
 
     index = 0;
-    if (D_800D3094 != 0) {
+    if (scenePointCount != 0) {
         do {
             func_15009334(index);
             index += 1;
-        } while (index < D_800D3094);
+        } while (index < scenePointCount);
     }
 }
 typedef struct Game36680Point {
@@ -77,7 +77,7 @@ typedef struct Game36680PointLink {
     Game36680Point *point;
 } Game36680PointLink;
 
-extern Game36680Point *D_800D3098;
+extern Game36680Point *scenePointTable;
 void *func_10003C40(s32, s32, s32, s32);
 void func_1500AB5C(s32);
 void func_1500A94C(s32, s32);
@@ -96,32 +96,32 @@ void func_15009334(u32 index) {
     void *light;
     s32 callback;
 
-    type = D_800D3098[index].type >> 2;
+    type = scenePointTable[index].type >> 2;
     switch (type) {
     case 9:
     case 10:
     case 16:
-        color = D_800D3098[index].color;
+        color = scenePointTable[index].color;
         bgr[2] = color & 0xFF;
         bgr[1] = (color >> 8) & 0xFF;
         bgr[0] = (color >> 16) & 0xFF;
-        D_800D3098[index].flags |= 4;
+        scenePointTable[index].flags |= 4;
         switch (type) {
         case 10:
             func_1515D4D4(bgr[2], bgr[1], bgr[0], 0);
-            if (D_800D3098[index].action != 0) {
-                func_1500AB5C(D_800D3098[index].action);
+            if (scenePointTable[index].action != 0) {
+                func_1500AB5C(scenePointTable[index].action);
             }
             break;
         case 9:
-            x = D_800D3098[index].position[0];
-            y = D_800D3098[index].position[1];
-            z = D_800D3098[index].position[2];
-            settings = (D_800D3098[index].settings >> 8) & 0xFF;
-            strength = (D_800D3098[index].color >> 24) & 0x7F;
-            enabled = (D_800D3098[index].color >> 31) & 1;
-            callback = D_800D3098[index].action & 0xFFFF;
-            duration = (D_800D3098[index].action >> 16) & 0xFFFF;
+            x = scenePointTable[index].position[0];
+            y = scenePointTable[index].position[1];
+            z = scenePointTable[index].position[2];
+            settings = (scenePointTable[index].settings >> 8) & 0xFF;
+            strength = (scenePointTable[index].color >> 24) & 0x7F;
+            enabled = (scenePointTable[index].color >> 31) & 1;
+            callback = scenePointTable[index].action & 0xFFFF;
+            duration = (scenePointTable[index].action >> 16) & 0xFFFF;
             light = func_1515D5AC(x, y, z, settings, bgr[2], bgr[1], bgr[0], strength, enabled, duration);
             if (light != 0 && callback != 0) {
                 func_1500A94C((s32)light, callback);
@@ -131,25 +131,25 @@ void func_15009334(u32 index) {
             D_800DCD24[0] = bgr[2];
             D_800DCD24[1] = bgr[1];
             D_800DCD24[2] = bgr[0];
-            D_800DCD28[0] = D_800D3098[index].settings & 0xFF;
-            D_800DCD28[1] = (D_800D3098[index].settings >> 8) & 0xFF;
-            D_800DCD28[2] = (D_800D3098[index].settings >> 16) & 0xFF;
-            D_800DCD3C = (D_800D3098[index].settings >> 24) & 0xFF;
-            D_800DCD3D = (D_800D3098[index].color >> 24) & 0xFF;
+            D_800DCD28[0] = scenePointTable[index].settings & 0xFF;
+            D_800DCD28[1] = (scenePointTable[index].settings >> 8) & 0xFF;
+            D_800DCD28[2] = (scenePointTable[index].settings >> 16) & 0xFF;
+            D_800DCD3C = (scenePointTable[index].settings >> 24) & 0xFF;
+            D_800DCD3D = (scenePointTable[index].color >> 24) & 0xFF;
             break;
         }
         break;
     case 15: {
         Game36680PointLink *link = func_10003C40(sizeof(Game36680PointLink), 1, 0, 0);
-        link->point = &D_800D3098[index];
-        link->next = (Game36680PointLink *)D_800DCD80;
-        D_800DCD80 = (s32)link;
+        link->point = &scenePointTable[index];
+        link->next = (Game36680PointLink *)pointType15List;
+        pointType15List = (s32)link;
     } break;
     case 24: {
         Game36680PointLink *link = func_10003C40(sizeof(Game36680PointLink), 1, 0, 0);
-        link->point = &D_800D3098[index];
-        link->next = (Game36680PointLink *)D_800DCD84;
-        D_800DCD84 = (s32)link;
+        link->point = &scenePointTable[index];
+        link->next = (Game36680PointLink *)pointType24List;
+        pointType24List = (s32)link;
     } break;
     }
 }
@@ -546,13 +546,13 @@ void func_1500A904(s32 light, s32 effectId) {
     func_151615F8(light, 1, (effectId - 0x50) & 0xFF, 0xE, 0xFF, 1);
 }
 typedef void (*Func1500A94CCallback)(s32 arg0, s32 arg1);
-extern Func1500A94CCallback D_80082BFC[];
+extern Func1500A94CCallback lightEffectSpawners[];
 
 void func_1500A94C(s32 light, s32 effectId) {
     Func1500A94CCallback callback;
 
     if ((effectId > 0) && (effectId < 0x59)) {
-        callback = D_80082BFC[effectId];
+        callback = lightEffectSpawners[effectId];
         if (callback != 0) {
             callback(light, effectId);
         }
@@ -599,13 +599,13 @@ void func_1500A990(s32 unused) {
     }
 }
 typedef void (*Func1500AB5CCallback)(s32 arg0);
-extern Func1500AB5CCallback D_80082D60[];
+extern Func1500AB5CCallback pointActionCallbacks[];
 
 void func_1500AB5C(s32 kind) {
     Func1500AB5CCallback callback;
 
     if ((kind > 0) && (kind < 6)) {
-        callback = D_80082D60[kind];
+        callback = pointActionCallbacks[kind];
         if (callback != 0) {
             callback(kind);
         }
@@ -649,7 +649,7 @@ typedef struct Game36680ResourceInfo {
 
 /* The second argument counts variadic resource-path components. */
 void *func_1502B020(s32 *, s32, ...);
-extern Game36680ResourceInfo D_80095CE0[];
+extern Game36680ResourceInfo recordResourceInfo[];
 extern u16 D_800BE478[];
 extern s16 D_800DDB80[][2];
 
@@ -668,20 +668,20 @@ void func_1500AC14(void) {
         if (id != 0xFF && (D_800BE478[i] != 0 || ((Game36680ResourceChoice *)D_800BE4A0)[i].id == 0x3B)) {
             ((Game36680ResourceState *)D_800DDA90)[i].data = func_1502B020(&size, 2, 0, id);
             ((Game36680ResourceState *)D_800DDA90)[i].size = (size + 15) & ~15;
-            length = D_80095CE0[id].length;
+            length = recordResourceInfo[id].length;
             if (size == 0 || length == 0) {
                 length = 0;
                 ((Game36680ResourceState *)D_800DDA90)[i].data = NULL;
             }
-            D_800DDB80[i][0] = (D_80095CE0[id].width << 5) - 1;
-            D_800DDB80[i][1] = ((length / D_80095CE0[id].width) << 6) / 5 - 1;
+            D_800DDB80[i][0] = (recordResourceInfo[id].width << 5) - 1;
+            D_800DDB80[i][1] = ((length / recordResourceInfo[id].width) << 6) / 5 - 1;
         }
     }
 }
 extern u8 D_80095CC4[];
 extern s16 D_800BE438[][2];
 extern u8 D_800DDBC0[];
-extern u8 D_800DDBD0[];
+extern u8 slotFrameCount[];
 extern u8 D_800DDBE0[];
 extern u8 D_800DDBF0[];
 extern u8 D_800DDC20[][2];
@@ -696,8 +696,8 @@ void func_1500AD84(s32 slot, s32 resourceId, s32 flagsIn) {
     s32 flags;
 
     if (resourceId != 255) {
-        cursor = &D_800DDBD0[slot];
-        info = &D_80095CE0[resourceId];
+        cursor = &slotFrameCount[slot];
+        info = &recordResourceInfo[resourceId];
         *cursor = info->frames;
         flags = info->flags;
         if (flags & 0x10) {
@@ -726,7 +726,7 @@ void func_1500AD84(s32 slot, s32 resourceId, s32 flagsIn) {
             D_800DDC08 |= 1 << slot;
         }
     } else {
-        D_800DDBD0[slot] = 0;
+        slotFrameCount[slot] = 0;
     }
     resourceId = D_80095CC4[slot]; // FAKE: parameter reused for the default frame so it stays in a1 (lui a1 at the table load)
     D_800BE478[slot] = 0;
@@ -767,7 +767,7 @@ u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
     D_800DDD18[recordIndex].x = posX;
     D_800DDD18[recordIndex].y = posY;
     D_800DDD18[recordIndex].z = posZ;
-    if (D_800DDBD0[slot] >= 2) {
+    if (slotFrameCount[slot] >= 2) {
         if ((1 << slot) & D_800DDC00) {
             D_800DDD18[recordIndex].frame = (slot << 2) + (arg8 & 1);
         } else {
@@ -782,7 +782,7 @@ u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
     if (jitter != 0) {
         scale = func_151EF610() % jitter + jitter - jitter + 0x100; // FAKE: no-op + arg6 - arg6 renumbers the sum so uopt keeps the target's operand order and registers (natural form 143, no variants.py recipe below 149)
         D_800DDD18[recordIndex].scaleX = (D_800BE438[slot][0] * scale) >> 10;
-        if (D_80095CE0[D_800DDBC0[slot]].flags & 4) {
+        if (recordResourceInfo[D_800DDBC0[slot]].flags & 4) {
             scale = scale + (func_151EF610() % jitter) * 4;
         }
         D_800DDD18[recordIndex].scaleY = (D_800BE438[slot][1] * scale) >> 10;
@@ -792,7 +792,7 @@ u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
     }
     return recordIndex + 1;
 }
-extern f32 D_80095C64[][2];
+extern f32 triangleBlendWeights[][2];
 u32 func_1500AF08(u32, s32, s32, s16, s16, s16, s32, u8, s32);
 
 #define LERP(a, b, t) ((a) + (t) * (f32)((b) - (a)))
@@ -806,7 +806,7 @@ u32 func_1500B1F4(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, 
     index = 0;
     n = count;
     if (n != 0) {
-        weights = D_80095C64[0];
+        weights = triangleBlendWeights[0];
         do {
             result = func_1500AF08(recordIndex, slot, typeBits,
                 (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
@@ -893,7 +893,7 @@ void func_1500B8F4(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex,
     index = 0;
     n = count;
     if (n != 0) {
-        weights = D_80095C64[0];
+        weights = triangleBlendWeights[0];
         do {
             result = func_1500AF08(recordIndex, slot, typeBits,
                 (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
@@ -905,7 +905,7 @@ void func_1500B8F4(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex,
             recordIndex = result;
         } while (index != n);
     }
-    D_800DDBD0[slot] = 0x57;
+    slotFrameCount[slot] = 0x57;
 }
 void func_1500BAB8(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     f32 *weights;
@@ -916,7 +916,7 @@ void func_1500BAB8(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex,
     index = 0;
     n = count;
     if (n != 0) {
-        weights = D_80095C64[0];
+        weights = triangleBlendWeights[0];
         do {
             result = func_1500AF08(recordIndex, slot, typeBits,
                 (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
@@ -928,7 +928,7 @@ void func_1500BAB8(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex,
             recordIndex = result;
         } while (index != n);
     }
-    D_800DDBD0[slot] = 8;
+    slotFrameCount[slot] = 8;
 }
 
 void func_1500BC7C(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
@@ -940,7 +940,7 @@ void func_1500BC7C(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex,
     index = 0;
     n = count;
     if (n != 0) {
-        weights = D_80095C64[0];
+        weights = triangleBlendWeights[0];
         do {
             result = func_1500AF08(recordIndex, slot, typeBits,
                 (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
@@ -952,7 +952,7 @@ void func_1500BC7C(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex,
             recordIndex = result;
         } while (index != n);
     }
-    D_800DDBD0[slot] = 0x21;
+    slotFrameCount[slot] = 0x21;
 }
 extern s32 D_800DDD0C;
 extern s32 D_800DDD10[];
@@ -992,8 +992,8 @@ void func_1510F800(s32);
 void func_1517B89C(s32, s32);
 extern u8 D_80038080;
 extern s32 D_8008CEB4;
-extern Game36680Creator D_8008CEB8[];
-extern Game36680CreationChoice D_8008CF00[][8];
+extern Game36680Creator recordCreators[];
+extern Game36680CreationChoice recordCreationChoices[][8];
 extern s16 **D_800DBE3C;
 extern s32 D_800DBE4C;
 extern u32 *D_800DBE5C;
@@ -1025,8 +1025,8 @@ void func_1500BEC0(void) {
                 if (packed & 0xF0000) {
                     resource = ((packed >> 16) & 15) - 1;
                     variant = (packed >> 20) & 7;
-                    D_800DDD20 = D_8008CEB8[D_8008CF00[D_800DDC80[resource]][variant].creator].create(
-                        D_8008CF00[D_800DDC80[resource]][variant].count, (u8)variant, resource, ((packed >> 5) & 3) ^ 3,
+                    D_800DDD20 = recordCreators[recordCreationChoices[D_800DDC80[resource]][variant].creator].create(
+                        recordCreationChoices[D_800DDC80[resource]][variant].count, (u8)variant, resource, ((packed >> 5) & 3) ^ 3,
                         D_800DDD20, (s16 **)(i * 12 + (u8 *)D_800DBE3C));
                     D_800BE478[resource]++;
                 }
@@ -1039,7 +1039,7 @@ void func_1500BEC0(void) {
         func_1517B89C(0, D_800DDD20 - 1);
         for (i = 0, phase = D_800DDC90; i != 60; i++, phase++) {
             resource = i >> 2;
-            frames = &D_800DDBD0[resource];
+            frames = &slotFrameCount[resource];
             if (*frames != 0) {
                 *phase = (func_151EF610() % *frames) << 8;
             } else {

@@ -20,7 +20,7 @@ typedef struct GameCA630Node {
 } GameCA630Node;
 
 extern s32 D_800A6060[];
-extern u8 D_800DCE50[];
+extern u8 effectListHeads[];
 void func_150E36BC(s32, s32 *, s32 *, s32 *);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_CA630/func_1509D180.s")
@@ -231,7 +231,7 @@ s32 func_1509DBBC(s32 arg0, s32 arg1, s32 arg2) {
             do {
                 inner = 0;
                 do {
-                    node = *(GameCA630Node **)(D_800DCE50 + (outer * 0x1A0) + (D_800A6060[inner] * 4));
+                    node = *(GameCA630Node **)(effectListHeads + (outer * 0x1A0) + (D_800A6060[inner] * 4));
                     inner++;
                     while (node != 0) {
                         if (node->kind == 2) {

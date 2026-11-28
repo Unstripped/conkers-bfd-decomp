@@ -99,13 +99,13 @@ typedef struct Game1555Pair {
 } Game1555Pair;
 
 extern Game1555Pair D_800A6030;
-extern u8 D_800DCE50[];
+extern u8 effectListHeads[];
 extern u8 D_800DD190[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151555AC CURRENT (5659) */
 s32 func_151555AC(f32 *arg0, f32 *arg1, s32 *arg2, s32 arg3) {
     Game1555Pair pair = D_800A6030;
-    u8 *table = D_800DCE50;
+    u8 *table = effectListHeads;
     s32 index;
 
     do {

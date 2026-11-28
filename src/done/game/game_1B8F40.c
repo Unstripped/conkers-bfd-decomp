@@ -14,7 +14,7 @@ typedef struct Game1B8F40Node {
     u8 type;
 } Game1B8F40Node;
 
-extern u8 D_800DCE50[];
+extern u8 effectListHeads[];
 extern s8 D_800DD190;
 extern Game1B8F40Node *D_800DD198[];
 
@@ -60,7 +60,7 @@ Game1B8F40Effect *func_1518BA90(void *arg0, u8 arg1, s32 arg2) {
     }
     i = 0;
     do {
-        block = D_800DCE50 + i * 0x1A0;
+        block = effectListHeads + i * 0x1A0;
         for (node = *(Game1B8F40Node **)(block + 0x7C); node != 0; node = node->next) {
             if (node->owner == arg0 ||
                 node->type == ((Game1B8F40Owner *)arg0)->type) {
@@ -68,7 +68,7 @@ Game1B8F40Effect *func_1518BA90(void *arg0, u8 arg1, s32 arg2) {
             }
         }
         i++;
-    } while ((u8 *)&D_800DD190 != D_800DCE50 + i * 0x1A0);
+    } while ((u8 *)&D_800DD190 != effectListHeads + i * 0x1A0);
 
     switch (*(u8 *)((u8 *)arg0 + 4) + 1) {
     case 0:
@@ -110,7 +110,7 @@ void func_1518BBF4(void *arg0) {
     u8 *end;
 
     if (arg0 != 0) {
-        for (block = D_800DCE50, end = D_800DCE50 + 0x340; block != end; block += 0x1A0) {
+        for (block = effectListHeads, end = effectListHeads + 0x340; block != end; block += 0x1A0) {
             Game1B8F40Node *node;
 
             node = *(Game1B8F40Node **)(block + 0x7C);

@@ -68,7 +68,7 @@ typedef struct Game1944C0CallbackEntry {
     u8 pad4[0x30];
 } Game1944C0CallbackEntry;
 
-extern struct Game1944C0Node *D_800DCE50[][104];
+extern struct Game1944C0Node *effectListHeads[][104];
 extern s8 D_800DD190;
 extern struct Game1944C0Node *D_800DD198[];
 
@@ -80,7 +80,7 @@ void func_151670C0(void) {
     for (row = 0; row < 2; row++) {
         for (column = 0; column < 0x65; column++) {
             if (((Game1944C0CallbackEntry *)&D_8008B4A8)[column].callback != 0) {
-                node = D_800DCE50[row][column];
+                node = effectListHeads[row][column];
                 D_800DD190++;
                 while (node != 0) {
                     D_800DD198[D_800DD190] = ((Game1944C0ProcessNode *)node)->next;
@@ -106,7 +106,7 @@ void func_151671E8(void) {
     for (row = 0; row < 2; row++) {
         for (column = 0; column < 0x65; column++) {
             if (((Game1944C0CallbackEntry2 *)&D_8008B4A8)[column].callback1 != 0) {
-                node = D_800DCE50[row][column];
+                node = effectListHeads[row][column];
                 D_800DD190++;
                 while (node != 0) {
                     D_800DD198[D_800DD190] = ((Game1944C0ProcessNode *)node)->next;
@@ -152,8 +152,8 @@ void func_15167310(void) {
     }
     for (column = 0; column < 0x68; column++) {
         for (row = 0; row < 2; row++) {
-            if (D_800DCE50[row][column] != 0 && ((Game1944C0UpdateEntry *)&D_8008B4A8)[column].update != 0) {
-                node = D_800DCE50[row][column];
+            if (effectListHeads[row][column] != 0 && ((Game1944C0UpdateEntry *)&D_8008B4A8)[column].update != 0) {
+                node = effectListHeads[row][column];
                 D_800DD190++;
                 while (node != 0) {
                     D_800DD198[D_800DD190] = ((Game1944C0ProcessNode *)node)->next;
@@ -216,7 +216,7 @@ s32 func_151674F8(s32 arg0, s32 arg1, s16 arg2, s32 arg3) {
     func_15168F84(arg1, &start, &end);
     for (column = start; column < end; column++) {
         if (((Game74F8Entry *)&D_8008B4A8)[column].draw != NULL) {
-            head = &D_800DCE50[arg3][column];
+            head = &effectListHeads[arg3][column];
             if (*head != NULL) {
                 D_8003C8E0 = (column & 0xFFFFFF) | 0x07000000;
                 overflowed = 0;
@@ -791,7 +791,7 @@ typedef struct Game1944C0Node {
     struct Game1944C0Node *field_8;
 } Game1944C0Node;
 
-extern Game1944C0Node *D_800DCE50[][104];
+extern Game1944C0Node *effectListHeads[][104];
 
 void func_15168A4C(void *arg0, s32 arg1) {
     Game1944C0Node **temp_v1;
@@ -800,7 +800,7 @@ void func_15168A4C(void *arg0, s32 arg1) {
 
     node = arg0;
     group = node->field_1;
-    temp_v1 = &D_800DCE50[group][arg1];
+    temp_v1 = &effectListHeads[group][arg1];
     node->field_8 = *temp_v1;
     if (node->field_8 != 0) {
         node->field_8->field_4 = node;
@@ -819,7 +819,7 @@ void func_15168A9C(void *arg0) {
     node = arg0;
     row = node->field_1;
     column = node->field_0;
-    head = &D_800DCE50[row][column];
+    head = &effectListHeads[row][column];
     if (node == *head) {
         *head = node->field_8;
     }
@@ -1082,7 +1082,7 @@ void func_15169070(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
 
         for (row = 0; row < 2; row++) {
             if (((Game1944C0TraversalEntry *)&D_8008B4A8)[column].callback != 0) {
-                node = D_800DCE50[row][column];
+                node = effectListHeads[row][column];
                 D_800DD190++;
                 while (node != 0) {
                     D_800DD198[D_800DD190] = ((Game1944C0ProcessNode *)node)->next;
@@ -1092,7 +1092,7 @@ void func_15169070(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
                 }
                 D_800DD190--;
             } else {
-                node = D_800DCE50[row][column];
+                node = effectListHeads[row][column];
                 D_800DD190++;
                 while (node != 0) {
                     D_800DD198[D_800DD190] = ((Game1944C0ProcessNode *)node)->next;
@@ -1116,7 +1116,7 @@ void func_15169260(s32 *arg0, s32 arg1, u8 *arg2, u8 arg3) {
     for (i = 0; i < arg1; i++) {
         for (row = 0; row < 2; row++) {
             if (((Game1944C0TraversalEntry *)&D_8008B4A8)[arg0[i]].callback != 0) {
-                node = D_800DCE50[row][arg0[i]];
+                node = effectListHeads[row][arg0[i]];
                 D_800DD190++;
                 while (node != 0) {
                     D_800DD198[D_800DD190] = ((Game1944C0ProcessNode *)node)->next;
@@ -1126,7 +1126,7 @@ void func_15169260(s32 *arg0, s32 arg1, u8 *arg2, u8 arg3) {
                 }
                 D_800DD190--;
             } else {
-                node = D_800DCE50[row][arg0[i]];
+                node = effectListHeads[row][arg0[i]];
                 D_800DD190++;
                 while (node != 0) {
                     D_800DD198[D_800DD190] = ((Game1944C0ProcessNode *)node)->next;
@@ -1148,7 +1148,7 @@ void func_1516944C(s32 arg0, s8 *arg1, u8 arg2) {
     }
     for (row = 0; row < 2; row++) {
         if (((Game1944C0TraversalEntry *)&D_8008B4A8)[arg0].callback != 0) {
-            node = D_800DCE50[row][arg0];
+            node = effectListHeads[row][arg0];
             D_800DD190++;
             while (node != 0) {
                 D_800DD198[D_800DD190] = node->field_8;
@@ -1158,7 +1158,7 @@ void func_1516944C(s32 arg0, s8 *arg1, u8 arg2) {
             }
             D_800DD190--;
         } else {
-            node = D_800DCE50[row][arg0];
+            node = effectListHeads[row][arg0];
             D_800DD190++;
             while (node != 0) {
                 D_800DD198[D_800DD190] = node->field_8;

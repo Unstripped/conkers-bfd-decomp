@@ -138,7 +138,7 @@ void *func_151A7950(u8 *, s32, u8, s32);
 s32 func_150EFEC8(u8 *, u8, u8, u8, u8, s32, u8, s32);
 s32 func_150F0198(u8, u8, u8, u8, s32, u8, s32);
 extern Vec3f D_800A5480;
-extern u8 D_800A4AA0;
+extern u8 defaultVertexColors;
 extern f32 D_800A1818;
 
 s32 func_150EEF80(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
@@ -191,7 +191,7 @@ s32 func_150EEF80(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     packet.field50 = 0;
     packet.field54 = 1;
     packet.field56 = 0xFF;
-    beam = func_1513D2F0((s32)&packet, (s32)&D_800A4AA0, 0x1D, 0, 0, 0x1C, 0, 0, 0, 0x44, arg2, arg3);
+    beam = func_1513D2F0((s32)&packet, (s32)&defaultVertexColors, 0x1D, 0, 0, 0x1C, 0, 0, 0, 0x44, arg2, arg3);
     if (beam != NULL) {
         state = (R183640BeamLink *)((u8 *)beam + 0x110);
         func_10022EC0(state, &link, sizeof(link));

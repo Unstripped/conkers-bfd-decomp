@@ -994,7 +994,7 @@ typedef struct Game1DAB58Extension {
 } Game1DAB58Extension;
 
 extern s32 (*D_8008FCD0[])(void);
-extern u8 D_800A4AA0[0x28];
+extern u8 defaultVertexColors[0x28];
 extern f32 D_800AB4A0, D_800AB4A4, D_800AB4A8, D_800AB4AC;
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 
@@ -1065,7 +1065,7 @@ void func_151DAB58(u8 kind, f32 size, u8 selector, f32 *position, s32 arg4, u8 a
     } else {
         mode = 0;
     }
-    effect = func_1513D2F0(&packet, D_800A4AA0, 0, 0x14, 0, 0xE,
+    effect = func_1513D2F0(&packet, defaultVertexColors, 0, 0x14, 0, 0xE,
                            flags | 2, resource, mode, 0xC, (u8)arg5, arg6);
     if (effect != 0) {
         func_10022EC0(effect + 0x110, &extension, 0xC);

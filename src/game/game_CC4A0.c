@@ -167,13 +167,13 @@ void func_1509F47C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 s32 func_1000F568(s32, s32);
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 D_800D3098;
+extern s32 scenePointTable;
 
 s32 func_1509F4E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4) {
     u8 *entry;
     s32 limit;
 
-    entry = arg3 * 0x34 + (u8 *)D_800D3098;
+    entry = arg3 * 0x34 + (u8 *)scenePointTable;
     limit = *(s16 *)(entry + 6);
     if (arg4 >= (u32)limit) {
         arg4 = (u32)(limit - 1);
