@@ -22,21 +22,21 @@ u32 func_850ADA20(void);
 extern u8 D_800CC37D;
 extern s32 frameTicks;
 
-s32 func_8000EB00(SoundRandomState *state, s32 arg1, s32 *active,
-                 s32 *arg3, s32 arg4, s32 arg5, s16 *output) {
+s32 func_8000EB00(SoundRandomState *state, s32 unusedA, s32 *volume,
+                 s32 *pan, s32 unusedB, s32 unusedC, s16 *sound) {
     if (state->handle != 0) {
         state->handle = 0;
     }
-    *arg3 = 0x40;
-    if ((D_800CC37D != 0) || (*active == 0)) {
-        *active = 0;
-        *output = 0;
+    *pan = 0x40;
+    if ((D_800CC37D != 0) || (*volume == 0)) {
+        *volume = 0;
+        *sound = 0;
         return 0;
     }
     state->timer -= frameTicks;
     if (state->timer > 0) {
-        *active = 0;
-        *output = 0;
+        *volume = 0;
+        *sound = 0;
     } else {
         state->timer = (func_850ADA20() & 0x7F) + 0x80;
         state->field0 = (func_850ADA20() % 3U) + 0x6C;
@@ -51,21 +51,21 @@ typedef struct {
 } SoundDecayState;
 
 
-s32 func_8000EBC4(SoundDecayState *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_8000EBC4(SoundDecayState *state, s32 unusedA, s32 unusedB, s32 unusedC) {
     s32 value;
     s32 timer;
 
-    timer = arg0->timer;
-    value = arg0->value;
+    timer = state->timer;
+    value = state->value;
     timer -= frameTicks;
     if (timer <= 0) {
         value -= frameTicks * 1000;
         if (value < 0) {
             return 1;
         }
-        arg0->value = value;
+        state->value = value;
     }
-    arg0->timer = timer;
+    state->timer = timer;
     return 0;
 }
 typedef struct {
@@ -83,22 +83,22 @@ typedef struct {
 
 s32 func_80010F30(s32, int, int, int, s32);
 
-s32 func_8000EC24(SoundDelayedState *state, s32 arg1, s32 *active,
-                 u8 *arg3, s16 *arg4, s32 *arg5, u16 *arg6) {
+s32 func_8000EC24(SoundDelayedState *state, s32 unused, s32 *volume,
+                 u8 *pan, s16 *cents, s32 *mix, u16 *sound) {
     s16 remaining = state->timer.halves.low;
     s32 handle;
 
-    if (*arg6 != 0) {
-        state->value = *arg6;
+    if (*sound != 0) {
+        state->value = *sound;
         state->field0 = 0;
-        *arg6 = 0;
+        *sound = 0;
     }
     remaining -= frameTicks;
     if (remaining <= 0) {
-        handle = *active;
+        handle = *volume;
         if (handle != 0) {
             func_80010F30(state->value, handle & 0xFFFF,
-                         arg3[3], arg4[1], *arg5);
+                         pan[3], cents[1], *mix);
         }
         return 1;
     }
@@ -144,25 +144,25 @@ typedef struct {
 s32 func_80010894(SoundOwnerState *);
 s32 func_80010344(u16, void *, u32, s16, u16);
 
-s32 func_8000ECCC(SoundQueuedState *state, s32 arg1, s32 arg2,
-                 s32 arg3, s32 arg4, s32 arg5, u16 *output) {
+s32 func_8000ECCC(SoundQueuedState *state, s32 unusedA, s32 unusedB,
+                 s32 unusedC, s32 unusedD, s32 unusedE, u16 *sound) {
     u16 value;
     s32 remaining;
 
-    value = *output;
+    value = *sound;
     remaining = (s16)state->packed;
 
     if (value != 0) {
         state->packed = ((u32)value << 16) | (state->packed & 0xFFFF);
         state->field0 = 0;
-        *output = 0;
+        *sound = 0;
     }
     remaining = (s16)(remaining - frameTicks);
     if (remaining <= 0) {
         value = state->packed >> 16;
-        state->field0 = *output = value;
+        state->field0 = *sound = value;
         if (func_80010894(state->owner) == 0) {
-            func_80010344(*output, state->owner, state->valueC,
+            func_80010344(*sound, state->owner, state->valueC,
                           state->fieldA, state->field8);
         }
         return 1;
@@ -173,20 +173,20 @@ s32 func_8000ECCC(SoundQueuedState *state, s32 arg1, s32 arg2,
 
 void func_80010630(u16, SoundOwnerState *, s32, s16, u16);
 
-s32 func_8000EDA0(SoundQueuedState *state, s32 arg1, s32 arg2,
-                 s32 arg3, s32 arg4, s32 arg5, u16 *output) {
+s32 func_8000EDA0(SoundQueuedState *state, s32 unusedA, s32 unusedB,
+                 s32 unusedC, s32 unusedD, s32 unusedE, u16 *sound) {
     s32 remaining = (s16)state->packed;
-    u16 value = *output;
+    u16 value = *sound;
 
     if (value != 0) {
         state->packed = ((u32)value << 16) | (state->packed & 0xFFFF);
         state->field0 = 0;
-        *output = 0;
+        *sound = 0;
     }
     remaining = (s16)(remaining - frameTicks);
     if (remaining <= 0) {
-        state->field0 = *output = state->packed >> 16;
-        func_80010630(*output, state->owner, state->valueC,
+        state->field0 = *sound = state->packed >> 16;
+        func_80010630(*sound, state->owner, state->valueC,
                       state->fieldA, state->field8);
         return 1;
     }
@@ -217,15 +217,15 @@ typedef struct {
 
 s32 func_8000F44C(u16);
 
-s32 func_8000EE70(SoundArrayRecord *record, s32 arg1, s32 *active,
-                 s32 arg3, s32 arg4, s32 *output, s32 arg6) {
+s32 func_8000EE70(SoundArrayRecord *record, s32 unusedA, s32 *volume,
+                 s32 unusedB, s32 unusedC, s32 *mix, s32 unusedD) {
     SoundOwnerState *owner = record->owner;
 
-    if ((owner != 0) && (*active != 0)) {
+    if ((owner != 0) && (*volume != 0)) {
         u16 key = record->key & 0xFF;
 
         if ((owner->field0 != 0) && (key == owner->field3B)) {
-            *output = ((owner->field184 >> 3) & 0x30) * 2;
+            *mix = ((owner->field184 >> 3) & 0x30) * 2;
             record->positionX = (s16)(s32)owner->field14;
             record->positionY = (s16)(s32)owner->field18;
             record->positionZ = (s16)(s32)owner->field1C;
@@ -239,17 +239,17 @@ s32 func_8000EE70(SoundArrayRecord *record, s32 arg1, s32 *active,
 }
 void soundHandleRelease(u16);
 
-s32 func_8000EF40(SoundArrayRecord *record, s32 arg1, s32 *active,
-                 s32 arg3, s32 arg4, s32 arg5, s16 *output) {
+s32 func_8000EF40(SoundArrayRecord *record, s32 unusedA, s32 *volume,
+                 s32 unusedB, s32 unusedC, s32 unusedD, s16 *sound) {
     if (record->flags & 0x80) {
         record->flags &= ~0x80;
     }
-    if (*active == 0) {
+    if (*volume == 0) {
         if (record->handle != 0) {
             soundHandleRelease(record->handle);
             record->handle = 0;
         }
-        *output = 0;
+        *sound = 0;
     }
     return 0;
 }
@@ -265,20 +265,20 @@ typedef struct {
     u16 *ids;
 } SoundListRecord;
 
-s32 func_8000EFB4(SoundListRecord *record, s32 arg1, s32 *active,
-                  u8 *arg3, s32 arg4, s32 *output, u16 *sound) {
+s32 func_8000EFB4(SoundListRecord *record, s32 unusedA, s32 *volume,
+                  u8 *pan, s32 unusedB, s32 *mix, u16 *sound) {
     SoundOwnerState *owner = record->owner;
     s32 value;
     u16 *id;
     s32 soundId;
 
     if (owner != 0) {
-        value = *active;
+        value = *volume;
         if (value != 0) {
             if (owner->field0 != 0) {
                 for (id = record->ids; *id != 0; id++) {
                     if ((owner->field84 == *id) || !(record->flags & 1)) {
-                        *output = ((owner->field184 >> 3) & 0x30) * 2;
+                        *mix = ((owner->field184 >> 3) & 0x30) * 2;
                         record->x = (s32)owner->field14;
                         record->y = (s32)owner->field18;
                         record->z = (s32)owner->field1C;
@@ -288,15 +288,15 @@ s32 func_8000EFB4(SoundListRecord *record, s32 arg1, s32 *active,
             }
             soundId = *sound;
             if (soundId == 0xCA) {
-                func_80010F30(0xCB, value & 0xFFFF, arg3[3], 0, *output);
+                func_80010F30(0xCB, value & 0xFFFF, pan[3], 0, *mix);
             } else if (soundId == 0x2CF) {
-                func_80010F30(0x2D7, value & 0xFFFF, arg3[3], 0, *output);
+                func_80010F30(0x2D7, value & 0xFFFF, pan[3], 0, *mix);
                 func_80010F30((func_850ADA20() % 3U) + 0x2EB,
-                             0x3E80, arg3[3], 0, *output);
+                             0x3E80, pan[3], 0, *mix);
             } else if (soundId == 0x2D2) {
-                func_80010F30(0x2DA, value & 0xFFFF, arg3[3], 0, *output);
+                func_80010F30(0x2DA, value & 0xFFFF, pan[3], 0, *mix);
                 func_80010F30((func_850ADA20() % 3U) + 0x2EB,
-                             0x3E80, arg3[3], 0, *output);
+                             0x3E80, pan[3], 0, *mix);
             }
         }
     }
@@ -386,14 +386,14 @@ void func_80017594(struct sndstate *);
 
 s32 func_800173C4(struct sndstate **);
 
-s32 func_8000F3D0(u16 arg0) {
+s32 func_8000F3D0(u16 handle) {
     SoundHandleEntry *entry;
     s32 index;
 
-    index = arg0 & 0xF;
+    index = handle & 0xF;
     entry = &soundHandles[index];
     if ((entry->state != 0) &&
-        ((entry->id == arg0) || (arg0 == index)) &&
+        ((entry->id == handle) || (handle == index)) &&
         (func_800173C4(&entry->state) != 0)) {
         return 1;
     }
@@ -422,14 +422,14 @@ s32 func_8000F44C(u16 arg0) {
 }
 extern u8 D_800426A0[];
 
-s32 func_8000F4D8(u16 arg0) {
+s32 func_8000F4D8(u16 sound) {
     s32 index;
 
-    arg0 &= 0x7FFF;
+    sound &= 0x7FFF;
     index = 0;
     do {
         if (soundHandles[index].state != 0) {
-            if ((soundHandles[index].value & 0x7FFF) == arg0) {
+            if ((soundHandles[index].value & 0x7FFF) == sound) {
                 if (func_800173C4(&soundHandles[index].state) != 0) {
                     return 1;
                 }
@@ -439,7 +439,6 @@ s32 func_8000F4D8(u16 arg0) {
     } while ((SoundHandleEntry *)D_800426A0 != &soundHandles[index]);
     return 0;
 }
-extern u8 *D_80041F5C;
 
 s32 soundPickVariant(s32 base, s32 count) {
     s32 mask;
@@ -501,7 +500,7 @@ s32 soundComputePanGain(s32, s32, s32, f32, s32, s32, s32, s32, s32,
                  s32 *, s32 *, s32 *);
 
 
-s32 soundListenerPanScale(s32 arg0, s16 arg1, s16 arg2, s16 arg3,
+s32 soundListenerPanScale(s32 unused, s16 x, s16 y, s16 z,
                    s32 *output, s32 nearDistance, s32 farDistance) {
     s32 result;
     SoundSpatialRecord *selected;
@@ -519,9 +518,9 @@ s32 soundListenerPanScale(s32 arg0, s16 arg1, s16 arg2, s16 arg3,
 
         closest = 0xFFFFFFFF;
         for (index = 0; index <= maxPlayerIndex; index++) {
-            dx = arg1 - soundSpatialRecords[index].xC;
-            dy = arg2 - soundSpatialRecords[index].y10;
-            dz = arg3 - soundSpatialRecords[index].z14;
+            dx = x - soundSpatialRecords[index].xC;
+            dy = y - soundSpatialRecords[index].y10;
+            dz = z - soundSpatialRecords[index].z14;
             distance = dx * dx + dy * dy + dz * dz;
             if (distance < closest) {
                 closest = distance;
@@ -533,51 +532,48 @@ s32 soundListenerPanScale(s32 arg0, s16 arg1, s16 arg2, s16 arg3,
         }
     } else {
         selected = soundSpatialRecords;
-        bestX = arg1 - selected->xC;
-        bestY = arg2 - selected->y10;
-        bestZ = arg3 - selected->z14;
+        bestX = x - selected->xC;
+        bestY = y - selected->y10;
+        bestZ = z - selected->z14;
     }
     soundComputePanGain(bestX, bestY, bestZ, selected->field18,
-                 arg1 - selected->x0, arg2 - selected->y4, arg3 - selected->z8,
+                 x - selected->x0, y - selected->y4, z - selected->z8,
                  (s16)farDistance, (s16)nearDistance, output, &result, 0);
     return result;
 }
-s32 func_8000F3D0(u16);
 f32 func_80019AB0(s32);
 void func_80017714(struct sndstate *, s16, s32);
 
-void soundSetParam(u16 arg0, s16 arg1, s32 arg2) {
-    if ((arg0 >= 0x10) && (func_8000F3D0(arg0) != 0)) {
-        if (arg1 == 0x10) {
+void soundSetParam(u16 handle, s16 param, s32 arg2) {
+    if ((handle >= 0x10) && (func_8000F3D0(handle) != 0)) {
+        if (param == 0x10) {
             f32 pitch;
             pitch = func_80019AB0(arg2);
             arg2 = *(s32 *)&pitch;
-        } else if (arg1 == 0x11) {
-            arg1 = 0x10;
+        } else if (param == 0x11) {
+            param = 0x10;
         }
-        func_80017714(soundHandles[arg0 & 0xF].state, arg1, arg2);
+        func_80017714(soundHandles[handle & 0xF].state, param, arg2);
     }
 }
 
-s32 soundListenerPanScale(s32, s16, s16, s16, s32 *, s32, s32);
-void soundSetParam(u16, s16, s32);
 
-void soundUpdateSpatial(u16 arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4,
-                 s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+void soundUpdateSpatial(u16 handle, s32 volume, s16 cents, s32 mix, s32 arg4,
+                 s32 x, s32 y, s32 z, s32 nearDistance, s32 farDistance) {
     s32 value;
     u32 scale;
 
-    scale = soundListenerPanScale(arg4, (s16)arg5, (s16)arg6,
-                          (s16)arg7, &value, (s16)arg8, (s16)arg9);
-    soundSetParam(arg0, 8, ((u32)(u16)arg1 * scale) >> 15);
-    soundSetParam(arg0, 4, value & 0x7F);
-    soundSetParam(arg0, 0x100, (value & 0x80) | (u8)arg3);
-    soundSetParam(arg0, 0x10, arg2);
+    scale = soundListenerPanScale(arg4, (s16)x, (s16)y,
+                          (s16)z, &value, (s16)nearDistance, (s16)farDistance);
+    soundSetParam(handle, 8, ((u32)(u16)volume * scale) >> 15);
+    soundSetParam(handle, 4, value & 0x7F);
+    soundSetParam(handle, 0x100, (value & 0x80) | (u8)mix);
+    soundSetParam(handle, 0x10, cents);
 }
-void soundUpdatePan(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
+void soundUpdatePan(s32 arg0, s16 x, s16 y, s16 z) {
     s32 value;
 
-    soundListenerPanScale(-1, arg1, arg2, arg3,
+    soundListenerPanScale(-1, x, y, z,
                   &value, 0x7FF8, 0x7FFD);
     soundSetParam((u16)((u32 *)&arg0)[0], 4, value & 0x7F);
     soundSetParam((u16)((u32 *)&arg0)[0], 0x100, value & 0x80);
@@ -695,18 +691,18 @@ s32 func_8000FE88(SoundArrayRecord *records, s32 index, s32 *count) {
     }
     return 1;
 }
-s32 soundRecordFindByHandle(arg0, owner, key)
-u16 arg0;
+s32 soundRecordFindByHandle(handle, owner, key)
+u16 handle;
 void *owner;
 s32 key;
 {
     s32 i;
 
-    if (!arg0) {
+    if (!handle) {
         return -1;
     }
     for (i = 0; i < soundRecordCount; i++) {
-        if ((soundRecords[i].handle == arg0) && (soundRecords[i].owner == owner) &&
+        if ((soundRecords[i].handle == handle) && (soundRecords[i].owner == owner) &&
             (soundRecords[i].key == key) && !(soundRecords[i].flags & 0x80)) {
             return i;
         }
@@ -752,14 +748,11 @@ void func_800100E0(void *callback, void *owner, s32 key,
         }
     }
 }
-u16 soundRecordCreate(u16, s16, volatile s16, s16, s32, u16, s16,
-                  void *, s32, s32, s32, s32);
-void soundStopByOwnerKey(void *, void *, s32);
 u16 func_80010BE8(u16, s32, u16, u8, s16, u8, u8);
 s32 D_1000EE70(SoundArrayRecord *, s32, s32 *, s32, s32, s32 *, s32);
 
 s32 func_80010154(u16 sound, SoundOwnerState *owner, s32 volume,
-                   s16 arg3, u16 farDistance) {
+                   s16 nearDistance, u16 farDistance) {
     s32 result = 0;
     s32 flags = 0;
 
@@ -774,9 +767,9 @@ s32 func_80010154(u16 sound, SoundOwnerState *owner, s32 volume,
                               D_80041FD9);
     } else {
         if (owner->field4 == 0x16) {
-            arg3 *= 2;
-            if (farDistance < arg3) {
-                arg3 = farDistance - 0xC8;
+            nearDistance *= 2;
+            if (farDistance < nearDistance) {
+                nearDistance = farDistance - 0xC8;
             }
         } else if ((owner->field4 == 5U) || /* 5U reuses the earlier field0 == 5 register. */
                    (owner->field4 == 0x4F) ||
@@ -791,7 +784,7 @@ s32 func_80010154(u16 sound, SoundOwnerState *owner, s32 volume,
             result = soundRecordCreate(sound, (s16)(s32)owner->field14,
                                   (s16)(s32)owner->field18,
                                   (s16)(s32)owner->field1C, volume,
-                                  farDistance, arg3,
+                                  farDistance, nearDistance,
                                   D_1000EE70, (s32)owner,
                                   owner->field3B | 0x10000, flags, 0);
         }
@@ -845,22 +838,19 @@ s32 func_80010344(u16 sound, void *arg1, u32 volume,
     owner->handle8C = flags;
     return flags;
 }
-u16 soundRecordCreate(u16, s16, volatile s16, s16, s32, u16, s16,
-                  void *, s32, s32, s32, s32);
 extern u8 D_1000ECCC[];
 
 void func_80010558(u16 sound, SoundOwnerState *owner, s32 volume,
-                  s16 arg3, u16 arg4, s32 delay) {
+                  s16 nearDistance, u16 farDistance, s32 delay) {
     if (delay <= 0) {
-        func_80010344(sound, owner, volume, arg3, arg4);
+        func_80010344(sound, owner, volume, nearDistance, farDistance);
         return;
     }
     soundRecordCreate(sound, (s16)(s32)owner->field14,
                   (s16)(s32)owner->field18, (s16)(s32)owner->field1C,
-                  volume, arg4, arg3, D_1000ECCC,
+                  volume, farDistance, nearDistance, D_1000ECCC,
                   delay, (s32)owner, 0, 0);
 }
-s32 D_1000EE70(SoundArrayRecord *, s32, s32 *, s32, s32, s32 *, s32);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_80010630 CURRENT (1732) */
 void func_80010630(u16 sound, SoundOwnerState *owner, s32 volume,
@@ -885,20 +875,18 @@ void func_80010630(u16 sound, SoundOwnerState *owner, s32 volume,
 #pragma GLOBAL_ASM("asm/nonmatchings/main/init_EB00/func_80010630.s")
 extern u8 D_1000EDA0[];
 
-void func_80010720(u16 arg0, SoundOwnerState *owner, s32 volume,
-                  s16 arg3, u16 arg4, s32 delay) {
+void func_80010720(u16 sound, SoundOwnerState *owner, s32 volume,
+                  s16 nearDistance, u16 farDistance, s32 delay) {
     if (delay <= 0) {
-        func_80010630(arg0, owner, volume, arg3, arg4);
+        func_80010630(sound, owner, volume, nearDistance, farDistance);
         return;
     }
-    soundRecordCreate(arg0, (s16)(s32)owner->field14,
+    soundRecordCreate(sound, (s16)(s32)owner->field14,
                   (s16)(s32)owner->field18, (s16)(s32)owner->field1C,
-                  volume, arg4, arg3, D_1000EDA0,
+                  volume, farDistance, nearDistance, D_1000EDA0,
                   delay, (s32)owner, 0, 0);
 }
 
-s32 func_8000F3D0(u16);
-s32 soundRecordFindByCallback(void *, void *, s32);
 
 s32 func_800107F8(SoundOwnerState *owner) {
     if (owner->field0 == 0) {
@@ -1006,14 +994,14 @@ extern void *D_8003E368;
 struct sndstate *func_80017438(void *, s16, u16, u8, f32, u8, u8,
                                struct sndstate **);
 
-u16 func_80010BE8(u16 arg0, s32 sound, u16 volume, u8 pan,
-                  s16 cents, u8 arg5, u8 bus) {
+u16 func_80010BE8(u16 handle, s32 sound, u16 volume, u8 pan,
+                  s16 cents, u8 mix, u8 bus) {
     u16 result;
     u16 next;
     u32 index;
 
-    index = arg0 & 0xF;
-    if ((arg0 == soundHandles[index].id) && (arg0 != 0)) {
+    index = handle & 0xF;
+    if ((handle == soundHandles[index].id) && (handle != 0)) {
         if ((soundHandles[index].state != 0) &&
             (func_800173C4(&soundHandles[index].state) != 0)) {
             func_80017594(soundHandles[index].state);
@@ -1053,49 +1041,47 @@ u16 func_80010BE8(u16 arg0, s32 sound, u16 volume, u8 pan,
         if (soundHandles[index].state != 0) {
             ((u8 *)soundHandles[index].state)[0x54] = 5;
         }
-        if ((arg5 & 0x7F) + (u8)D_80041FD8 < 0x80) {
-            arg5 = (u8)(arg5 + (u8)D_80041FD8);
+        if ((mix & 0x7F) + (u8)D_80041FD8 < 0x80) {
+            mix = (u8)(mix + (u8)D_80041FD8);
         } else {
-            arg5 = (u8)(arg5 | 0x7F);
+            mix = (u8)(mix | 0x7F);
         }
         func_80017438(D_8003E368, (sound & 0x7FFF), volume, pan,
-                     func_80019AB0(cents), arg5, bus, &soundHandles[index].state);
+                     func_80019AB0(cents), mix, bus, &soundHandles[index].state);
     }
     return result;
 }
-u16 func_80010BE8(u16, s32, u16, u8, s16, u8, u8);
 
-u16 func_80010E78(u16 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4,
-                 s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+u16 func_80010E78(u16 handle, s32 sound, u16 baseVolume, s32 arg3, s32 mix,
+                 s32 arg5, s32 x, s32 y, s32 z, s32 nearDistance, s32 farDistance) {
     s32 value;
     u32 volume;
 
-    volume = soundListenerPanScale(arg5, (s16)arg6, (s16)arg7,
-                           (s16)arg8, &value, (s16)arg9, (s16)arg10);
-    volume = ((u32)arg2 * volume) >> 15;
+    volume = soundListenerPanScale(arg5, (s16)x, (s16)y,
+                           (s16)z, &value, (s16)nearDistance, (s16)farDistance);
+    volume = ((u32)baseVolume * volume) >> 15;
     if (volume != 0) {
-        return func_80010BE8(arg0, arg1, (u16)volume,
+        return func_80010BE8(handle, sound, (u16)volume,
                              value & 0x7F, ((s16 *)&arg3)[1],
-                             (value & 0x80) | (u8)arg4, D_80041FD9);
+                             (value & 0x80) | (u8)mix, D_80041FD9);
     }
     return 0;
 }
-s32 func_80010F30(arg0, arg1, arg2, arg3, arg4)
-s32 arg0;
-u16 arg1;
-u8 arg2;
+s32 func_80010F30(sound, volume, pan, arg3, arg4)
+s32 sound;
+u16 volume;
+u8 pan;
 s16 arg3;
 s32 arg4;
 {
-    return func_80010BE8(0, arg0, arg1, arg2,
+    return func_80010BE8(0, sound, volume, pan,
                         arg3, ((u8 *)&arg4)[3], D_80041FD9);
 }
-u16 func_80010E78(u16, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 
-s32 func_80010F88(s32 arg0, u16 arg1, s16 arg2, u8 arg3, s32 arg4,
-                 s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
-    return func_80010E78(0, arg0, arg1, arg2, arg3, arg4,
-                        (s16)arg5, (s16)arg6, (s16)arg7, (s16)arg8, (s16)arg9);
+s32 func_80010F88(s32 sound, u16 volume, s16 cents, u8 mix, s32 arg4,
+                 s32 x, s32 y, s32 z, s32 nearDistance, s32 farDistance) {
+    return func_80010E78(0, sound, volume, cents, mix, arg4,
+                        (s16)x, (s16)y, (s16)z, (s16)nearDistance, (s16)farDistance);
 }
 typedef struct {
     u8 pad0[0xE];
@@ -1104,18 +1090,18 @@ typedef struct {
 
 extern SoundOwnerScale *D_800D1C90[];
 
-s32 func_80010FFC(u16 arg0, s32 arg1, u16 arg2, s16 arg3,
-                  u8 arg4, SoundOwnerState *owner) {
+s32 func_80010FFC(u16 handle, s32 sound, u16 volume, s16 cents,
+                  u8 mix, SoundOwnerState *owner) {
     f32 scale;
 
     if ((owner == 0) || (owner->field0 == 0)) {
         return 0;
     }
     if (owner->field318 != 0) {
-        arg0 = func_80010BE8(arg0, arg1, arg2, 0x40,
-                              arg3, arg4, D_80041FD9);
+        handle = func_80010BE8(handle, sound, volume, 0x40,
+                              cents, mix, D_80041FD9);
     } else {
-        arg2 = (u16)((arg2 + arg2 + arg2) >> 2);
+        volume = (u16)((volume + volume + volume) >> 2);
         if (owner->field4 != 0xFF) {
             scale = (f32)(u32)D_800D1C90[owner->field4]->fieldE * owner->field14C;
         } else {
@@ -1128,18 +1114,18 @@ s32 func_80010FFC(u16 arg0, s32 arg1, u16 arg2, s16 arg3,
         } else {
             scale *= 0.00390625f;
         }
-        arg0 = func_80010E78(arg0, arg1, arg2, arg3,
-                              arg4, 0, (s32)owner->field14,
+        handle = func_80010E78(handle, sound, volume, cents,
+                              mix, 0, (s32)owner->field14,
                               (s32)owner->field18, (s32)owner->field1C,
                               0x1F4, (s32)(2000.0f * scale) + 0x1F5);
     }
-    return arg0;
+    return handle;
 }
-void soundHandleRelease(u16 arg0) {
+void soundHandleRelease(u16 handle) {
     SoundHandleEntry *entry;
 
-    entry = &soundHandles[arg0 & 0xF];
-    if ((entry->state != 0) && (entry->id == arg0)) {
+    entry = &soundHandles[handle & 0xF];
+    if ((entry->state != 0) && (entry->id == handle)) {
         entry->id = 0;
         entry->value = 0;
         func_80017594(entry->state);
@@ -1148,11 +1134,11 @@ void soundHandleRelease(u16 arg0) {
 }
 s32 func_800112BC(s32, s32);
 
-void func_8001123C(u16 arg0) {
+void func_8001123C(u16 handle) {
     SoundHandleEntry *entry;
-    entry = &soundHandles[arg0 & 0xF];
-    if ((entry->state != 0) && (entry->id == arg0)) {
-        if (func_800112BC(arg0, 1) == 0) {
+    entry = &soundHandles[handle & 0xF];
+    if ((entry->state != 0) && (entry->id == handle)) {
+        if (func_800112BC(handle, 1) == 0) {
             func_80017594(entry->state);
             entry->state = 0;
         }
@@ -1166,15 +1152,15 @@ typedef struct {
 
 extern SoundQueueEntry D_80041F10[16];
 
-s32 func_800112BC(s32 arg0, s32 arg1) {
+s32 func_800112BC(s32 handle, s32 delay) {
     SoundQueueEntry *entry;
     s32 count = D_80041F50;
 
     if (count < 0x10) {
         entry = &D_80041F10[count];
-        entry->value = arg0;
-        entry->operation = arg1;
-        entry->index = arg0 & 0xF;
+        entry->value = handle;
+        entry->operation = delay;
+        entry->index = handle & 0xF;
         D_80041F50 = count + 1;
         return 1;
     }
@@ -1219,20 +1205,20 @@ void func_80011310(void) {
     }
     D_80041F50 = remaining;
 }
-s32 func_8001147C(u16 arg0) {
+s32 func_8001147C(u16 handle) {
     SoundHandleEntry *entry;
 
-    if (arg0 != 0) {
-        entry = &soundHandles[arg0 & 0xF];
-        if (entry->id == arg0) {
+    if (handle != 0) {
+        entry = &soundHandles[handle & 0xF];
+        if (entry->id == handle) {
             return entry->value & 0x7FFF;
         }
     }
     return -1;
 }
 
-s32 soundListenerPanVolume(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
-                  s32 arg4, s32 arg5, s32 *arg6, s32 *arg7, s32 *arg8) {
+s32 soundListenerPanVolume(s32 x, s32 y, s32 z, s32 volume,
+                  s32 farDistance, s32 nearDistance, s32 *panOut, s32 *volumeOut, s32 *distanceOut) {
     SoundSpatialRecord *best;
     s32 dx;
     s32 dy;
@@ -1247,9 +1233,9 @@ s32 soundListenerPanVolume(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     if (maxPlayerIndex != 0) {
         bestDistance = 0xFFFFFFFF;
         for (index = 0; index <= (u32)maxPlayerIndex; index++) {
-            dx = arg0 - soundSpatialRecords[index].xC;
-            dy = arg1 - soundSpatialRecords[index].y10;
-            dz = arg2 - soundSpatialRecords[index].z14;
+            dx = x - soundSpatialRecords[index].xC;
+            dy = y - soundSpatialRecords[index].y10;
+            dz = z - soundSpatialRecords[index].z14;
             distance = dx * dx + dy * dy + dz * dz;
             if (distance < bestDistance) {
                 bestDistance = distance;
@@ -1257,16 +1243,14 @@ s32 soundListenerPanVolume(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
             }
         }
     }
-    result = soundComputePanGain(arg0 - best->xC, arg1 - best->y10, arg2 - best->z14,
-                 best->field18, arg0 - best->x0, arg1 - best->y4,
-                 arg2 - best->z8, arg4, arg5, arg6, &output, arg8);
-    *arg7 = (u32)(output * arg3) >> 15;
+    result = soundComputePanGain(x - best->xC, y - best->y10, z - best->z14,
+                 best->field18, x - best->x0, y - best->y4,
+                 z - best->z8, farDistance, nearDistance, panOut, &output, distanceOut);
+    *volumeOut = (u32)(output * volume) >> 15;
     return result;
 }
-s32 soundListenerPanVolume(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 s32 soundComputePanGainOnPath(s32, s32, s32, s32, f32, s32, s32, s32, s32, s32,
                   s32 *, s32 *, s32 *);
-s32 func_8000FE88(SoundArrayRecord *, s32, s32 *);
 extern f32 D_8002C400;
 extern f32 D_8002C404;
 extern u8 D_800BE615;
@@ -1466,7 +1450,6 @@ typedef struct {
 } SoundListenerState;
 
 extern SoundListenerState *cameras;
-void func_80011310(void);
 
 void func_80011BB8(void) {
     s32 index;
@@ -1518,7 +1501,7 @@ void func_80011BB8(void) {
         D_80041F60 = D_80041F61;
     }
 }
-void func_80011E88(s32 arg0) {
+void func_80011E88(s32 unused) {
 }
 
 
@@ -1536,7 +1519,6 @@ typedef struct {
 
 extern SoundVariant D_8002C240[][5];
 s32 func_8510F8CC(s32);
-s32 soundPickVariant(s32, s32);
 
 s32 func_80011EB8(s32 arg0, s16 *volume, s32 variant) {
     s32 sound;
