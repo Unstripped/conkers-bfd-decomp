@@ -10,7 +10,6 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#ifdef NON_MATCHING
 typedef struct {
     f32 x;
     f32 y;
@@ -93,23 +92,27 @@ s32 func_150EBEC0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     l.spF4 -= l.sp100;
     l.spF8 -= l.sp104;
     l.spFC -= l.sp108;
-    l.spC4 = (s32)&D_800A1518[arg1];
-    l.spC0 = &l.spE8;
-    func_15145EA4(&l.spC4, (s32 *)&l.spC0, (D_800A1548[arg1] << 6) + *(s32 *)((u8 *)arg0 + 0x1D4), 1);
-    if (func_150AC9C0(l.sp100, l.sp104, l.sp108, l.spF4, l.spF8, l.spFC, 0, 0, &l.spB4, &l.spB8, &l.spBC, 0, 0, 0, 0.0f) != 0) {
-        func_15143874((s16)(func_150ADA20() & 0xFF), func_150ADA68() * 80.0f, &l.spAC, &l.spB0);
-        l.spB4 += l.spAC;
-        l.spBC += l.spB0;
-        l.spE4 = &l.spD8;
-        l.spD8 = l.spB4 - l.spE8;
-        l.spDC = l.spB8 - l.spEC;
-        l.spE0 = l.spBC - l.spF0;
-    } else {
-        l.spE4 = &l.spF4;
+    {
+        typedef s32 R5A_Barrier; // FAKE: as1 block barrier before the first reload/spill block
+        l.spC4 = (s32)&D_800A1518[arg1];
+        l.spC0 = &l.spE8;
+        func_15145EA4(&l.spC4, (s32 *)&l.spC0, *(s32 *)((u8 *)arg0 + 0x1D4) + (D_800A1548[arg1] << 6), 1);
+        if (func_150AC9C0(l.sp100, l.sp104, l.sp108, l.spF4, l.spF8, l.spFC, 0, 0, &l.spB4, &l.spB8, &l.spBC, 0, 0, 0, 0.0f) != 0) {
+            typedef s32 R5A_Barrier; // FAKE: as1 block barrier (deferred spB4/spBC stores)
+            func_15143874((s16)(func_150ADA20() & 0xFF), func_150ADA68() * 80.0f, &l.spAC, &l.spB0);
+            l.spB4 += l.spAC;
+            l.spBC += l.spB0;
+            l.spE4 = &l.spD8;
+            l.spD8 = l.spB4 - l.spE8;
+            l.spDC = l.spB8 - l.spEC;
+            l.spE0 = l.spBC - l.spF0;
+        } else {
+            l.spE4 = &l.spF4;
+        }
+        l.sp10C = func_151C229C(&l.spE8, l.spE4, 0, 0, 0, 0, 130.0f, D_800A154C, (func_150ADA68() * 18.0f) + 29.0f,
+                                (func_150ADA68() * 400.0f) + 262.0f, 100.0f, (func_150ADA20(), 0xFF) /* rand() result unused in the original */, arg0, 1, 1, 0, 0, 0, 1, 3, 0x1A, 0.0f,
+                                0xFF, -1, 0, arg2, arg3);
     }
-    l.sp10C = func_151C229C(&l.spE8, l.spE4, 0, 0, 0, 0, 130.0f, D_800A154C, (func_150ADA68() * 18.0f) + 29.0f,
-                            (func_150ADA68() * 400.0f) + 262.0f, 100.0f, (func_150ADA20(), 0xFF) /* rand() result unused in the original */, arg0, 1, 1, 0, 0, 0, 1, 3, 0x1A, 0.0f,
-                            0xFF, -1, 0, arg2, arg3);
     l.spA4 = 3;
     l.spA5 = -1;
     l.spA6 = (func_150ADA20() % 3U) + 3;
@@ -124,10 +127,6 @@ s32 func_150EBEC0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
                   (func_150ADA20() % 52U) + 0xC1, (func_150ADA68() * D_800A1564) + 4000.0f, (s32)&l.spE8, 0xFF, 0, -1, arg2, arg3);
     return l.sp10C;
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_119370/func_150EBEC0.s")
-#endif
 s32 func_150EC3D4(void *arg0, void *arg1) {
     s32 temp_v0;
 

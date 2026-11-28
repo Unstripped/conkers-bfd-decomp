@@ -185,7 +185,6 @@ s32 func_150B40E8(GameE1280TimedObject *arg0) {
     }
     return 1;
 }
-#ifdef NON_MATCHING
 typedef struct T1CEmitEntry {
     Vec3f position;
     f32 velocityC;
@@ -283,13 +282,13 @@ s32 func_150B4294(T1CEmitter *arg0) {
             entries[arg0->head].channel20 = state->channel48;
             random = func_150ADA68();
             state->channel48 = state->channel48 + (state->base30 + random * state->range31);
-            entry = &entries[arg0->head];
+            entry = &entries[0] + arg0->head; // FAKE: base-first addu (Q0813)
             entry->velocity10 = entry->velocity10 + state->gravity * delta;
-            entry = &entries[arg0->head];
+            entry = &entries[0] + arg0->head; // FAKE: base-first addu (Q0813)
             entry->position.x = entry->position.x + entry->velocityC * delta;
-            entry = &entries[arg0->head];
+            entry = &entries[0] + arg0->head; // FAKE: base-first addu (Q0813)
             entry->position.y = entry->position.y + entry->velocity10 * delta;
-            entry = &entries[arg0->head];
+            entry = &entries[0] + arg0->head; // FAKE: base-first addu (Q0813)
             entry->position.z = entry->position.z + entry->velocity14 * delta;
             arg0->head = arg0->head + 1;
             if (arg0->head == arg0->capacity) {
@@ -311,10 +310,6 @@ s32 func_150B4294(T1CEmitter *arg0) {
     }
     return 1;
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_E1280/func_150B4294.s")
-#endif
 #pragma GLOBAL_ASM("asm/nonmatchings/game_E1280/func_150B4710.s")
 void func_150B5060(void *arg0) {
     void *temp_v0;
