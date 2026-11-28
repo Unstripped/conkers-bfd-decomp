@@ -306,7 +306,7 @@ void func_1502C1A4(void) {
             } else {
                 effect = actor->effect2D4;
                 if (effect != 0) {
-                    func_1516972C(effect);
+                    effectNodeDestroy(effect);
                     actor->effect2D4 = 0;
                 }
             }

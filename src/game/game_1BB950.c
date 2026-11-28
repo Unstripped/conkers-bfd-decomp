@@ -14,7 +14,7 @@
 
 void func_1518E4A0(void *arg0) {
     func_1518E308(arg0);
-    func_1514EDF0(arg0, *(void **)((u8 *)arg0 + 0x18));
+    actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0x18));
 }
 void func_1518E4CC(void *arg0) {
     func_1518E4A0(arg0);

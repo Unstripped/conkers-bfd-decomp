@@ -63,7 +63,7 @@ extern f32 frameDelta;
 extern s32 frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151A7A90 CURRENT (1970) */
-void func_1516972C(s32);
+void effectNodeDestroy(s32);
 void func_151A7A90(Game1D4E00Curve *arg0) {
     Game1D4E00Curve *countOwner;
     struct { u8 expired; } state;
@@ -123,7 +123,7 @@ void func_151A7A90(Game1D4E00Curve *arg0) {
         }
     }
     if (state.expired != 0) {
-        func_1516972C((s32)arg0);
+        effectNodeDestroy((s32)arg0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151A7A90 */
@@ -565,7 +565,7 @@ void func_151A8A78(void *arg0, void *arg1, u8 arg2) {
     if (temp_t6 == 0) {
         current_id = *(s32 *)arg1;
         if ((current_id == *(s32 *)temp_v0) || (*(u8 *)((u8 *)arg1 + 4) == *(u8 *)((u8 *)temp_v0 + 4))) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (temp_t6 == 0x2D) {
         temp_a0 = *(s32 *)arg1;

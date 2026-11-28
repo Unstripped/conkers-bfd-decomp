@@ -152,7 +152,7 @@ void func_150C8A68(GameF5D80RadialEffect *arg0) {
         }
     }
     if (expired != 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150C8A68 */

@@ -40,10 +40,10 @@ void func_1515BAE0(u8 *arg0) {
         temp_v0_2 = *(s8 *)(arg0 + 0x39);
         if (temp_v0_2 != -1) {
             if (D_8008B07C[temp_v0_2](arg0) != 0) {
-                func_1516972C(arg0);
+                effectNodeDestroy(arg0);
             }
         } else {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     }
 }

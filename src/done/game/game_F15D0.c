@@ -252,7 +252,7 @@ void func_150C4AD8(void *arg0) {
     void **field_34 = (void **)((u8 *)arg0 + 0x34);
 
     if (*field_34 != 0) {
-        func_1516972C((void *)*field_34);
+        effectNodeDestroy((void *)*field_34);
     }
 }
 void func_150C4B08(void *arg0) {

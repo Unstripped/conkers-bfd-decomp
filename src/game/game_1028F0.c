@@ -163,7 +163,7 @@ void func_150D596C(void *arg0, void *arg1, u8 arg2) {
     if ((arg2 == 0) || (arg2 == 0x2F) || (arg2 == 3)) {
         other = *(s32 *)arg1;
         if ((other == *(s32 *)state) || (*(u8 *)(state + 4) == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x2D) {
         if (*(s32 *)arg1 == *(s32 *)state) {

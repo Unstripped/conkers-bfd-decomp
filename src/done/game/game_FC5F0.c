@@ -69,7 +69,7 @@ void func_150CF484(void *arg0, u8 *arg1, u8 arg2) {
     if (arg2 == 0) {
         first = *(s32 *)arg1;
         if ((first == *(s32 *)temp_v0) || (temp_v0[4] == arg1[4])) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x2D) {
         if (*(s32 *)arg1 == *(s32 *)temp_v0) {

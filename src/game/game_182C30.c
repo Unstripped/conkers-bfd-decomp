@@ -262,7 +262,7 @@ void func_15156028(u8 *arg0, u8 **arg1, u8 arg2) {
         s32 index = (arg1[0] - actors) / 0x32C;
 
         if (index >= 0 && index < 25 && index == arg0[0x10]) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x2D) {
         s32 first = (arg1[0] - actors) / 0x32C;

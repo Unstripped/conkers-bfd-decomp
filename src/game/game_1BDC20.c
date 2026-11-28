@@ -275,7 +275,7 @@ void func_151918BC(void *arg0) {
         func_15190770(temp_a0, 0, *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
     }
     if (var_v0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 void func_15169850(void *, u8, s32 *, u8 *, void *);
@@ -298,10 +298,10 @@ void func_15191980(void *arg0, void *arg1, u8 arg2) {
         }
         if (*((u8 *)arg0 + 0x14) == ((u8 *)arg1)[4]) {
         hit:
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x4E) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     } else {
         func_15169850(arg1, arg2, (s32 *)((u8 *)arg0 + 0x10), (u8 *)arg0 + 0x14, arg0);
     }
@@ -316,10 +316,10 @@ void func_15191A84(void *arg0, void *arg1, u8 arg2) {
         }
         if (temp_a2[4] == ((u8 *)arg1)[4]) {
         hit:
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x4E) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     } else if (arg2 == 0xD) {
         if (*(s32 *)temp_a2 == *(s32 *)arg1) {
             goto hit2;

@@ -48,7 +48,7 @@ void func_151A5070(u8 *arg0) {
     if (temp_v0 != 0) {
         temp_v0 -= frameTicks;
         if (temp_v0 <= 0) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
             return;
         }
         *(s32 *)((u8 *)arg0 + 0x10) = temp_v0;

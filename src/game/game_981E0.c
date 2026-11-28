@@ -7,14 +7,14 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_1506B3B8
- * - func_1506BF5C
+ * - actorCmdPlaySound
  * - func_1506C460
  * - func_1506CE6C
  * - func_1506D584
  * - func_1506E46C
  * - func_15070300
  * - func_150721A4
- * - func_15072B44
+ * - actorCmdStartFollowUpAnimation
  * - func_15072F10
  * - func_15073118
  * - func_15073FA0
@@ -137,8 +137,8 @@ void func_1506B020(void) {
 void func_1506B070(void) {
 
 }
-/* Call context: func_1506B100: unique active project prototype */
-void func_1506B100(s32, f32, f32);
+/* Call context: currentActorStartAnimation: unique active project prototype */
+void currentActorStartAnimation(s32, f32, f32);
 extern f32 D_80099C34;
 
 void func_1506B078(void) {
@@ -151,14 +151,14 @@ void func_1506B078(void) {
     } else {
         temp_fv0 += 1.0f;
     }
-    func_1506B100(0xD1, temp_fv0, 4.0f);
+    currentActorStartAnimation(0xD1, temp_fv0, 4.0f);
 }
-void func_1506B100(s32 animationId, f32 arg1, f32 arg2) {
+void currentActorStartAnimation(s32 animationId, f32 arg1, f32 arg2) {
     func_1505E650(currentActor, (s32)(u16)animationId, arg1, arg2, 0.0f, 0.0f, 0);
 }
 /* Call context: func_1505E650: unique active project prototype */
 
-void func_1506B14C(void) {
+void currentActorStartNextAnimation(void) {
     func_1505E650(currentActor, (*(u16 *)((u8 *)currentActor + 0x84) + 1) & 0xFFFF, *(f32 *)((u8 *)currentActor + 0x4C), 3.0f, 0.0f, 0.0f, 0);
 }
 /* Call context: func_1505E650: unique active project prototype */
@@ -197,14 +197,14 @@ typedef struct Game981E0ActorRecord {
     u8 pad275[0xB7];
 } Game981E0ActorRecord;
 
-void *func_150721E8(void *);
+void *findFirstOwnedActor(void *);
 
 void func_1506B2BC(void) {
     Game981E0ActorRecord *temp_v0;
     Game981E0ActorRecord *base;
     s32 index;
 
-    temp_v0 = func_150721E8(currentActor);
+    temp_v0 = findFirstOwnedActor(currentActor);
     if (temp_v0 != 0) {
         base = (Game981E0ActorRecord *)&actors;
         index = (temp_v0 - base) + 1;
@@ -392,13 +392,13 @@ void func_1506B82C(void) {
     *(u8 *)(currentActor + 0x83) = 0;
     func_1507F640();
 }
-void func_1506B100(s32 arg0, f32 arg1, f32 arg2);
+void currentActorStartAnimation(s32 arg0, f32 arg1, f32 arg2);
 
 void func_1506B860(void) {
-    func_1506B100(0xB5, 0.63f, 5.0f);
+    currentActorStartAnimation(0xB5, 0.63f, 5.0f);
 }
 void func_1506B88C(void) {
-    func_1506B100(0xB6, 1.0f, 4.0f);
+    currentActorStartAnimation(0xB6, 1.0f, 4.0f);
 }
 void func_1506B8B4(void) {
     *(u8 *)(*(u8 **)(currentActor + 0x31C) + 0x78) = 0;
@@ -407,20 +407,20 @@ void func_1506B8B4(void) {
     func_1507F640();
 }
 void func_1506B8F4(void) {
-    func_1506B100(0xDE, 0.75f, 4.0f);
+    currentActorStartAnimation(0xDE, 0.75f, 4.0f);
 }
 void func_1506B91C(void) {
-    func_1506B100(0xBF, 1.0f, 4.0f);
+    currentActorStartAnimation(0xBF, 1.0f, 4.0f);
 }
-/* Call context: func_1506B100: unique active project prototype */
+/* Call context: currentActorStartAnimation: unique active project prototype */
 
 void func_1506B944(void) {
     *(s8 *)((u8 *)currentActor + 0x89) = 0;
     *(s8 *)((u8 *)currentActor + 0x83) = 0;
-    func_1506B100(0xC5, 1.0f, 4.0f);
+    currentActorStartAnimation(0xC5, 1.0f, 4.0f);
 }
 void func_1506B984(void) {
-    func_1506B100(0xAF, 1.0f, 4.0f);
+    currentActorStartAnimation(0xAF, 1.0f, 4.0f);
 }
 void func_1506B9AC(void) {
     *(s16 *)(currentActor + 0x244) = 0;
@@ -451,7 +451,7 @@ void func_1506B9C0(void) {
 void func_10010154(s32, u8 *, s32, s32, s32);
 void func_100109D0(s32);
 
-void func_1506BA4C(s32 arg0, s32 arg1) {
+void actorPlayCommandSound(s32 arg0, s32 arg1) {
     if (commandArg == 0) {
         func_100109D0((s32) currentActor);
         return;
@@ -564,11 +564,11 @@ void func_1506BEDC(void) {
     *(s8 *)((u8 *)currentActor + 0xD0) = (s8) commandArg;
     *(f32 *)((u8 *)currentActor + 0x114) = (f32) ((s32) commandArg >> 8);
 }
-extern void func_1506BF5C(void);
+extern void actorCmdPlaySound(void);
 
 void func_1506BF1C(void) {
     if (*(f32 *)(currentActor + 0x118) <= *(f32 *)(currentActor + 0x18)) {
-        func_1506BF5C();
+        actorCmdPlaySound();
     }
 }
 s32 func_1000F568(s32, s32);
@@ -581,8 +581,8 @@ s32 func_1510F8CC(s32);
 extern u8 *D_80086CAC[], *modelInfoTable[];
 extern f32 D_80099C48;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1506BF5C CURRENT (5100) */
-void func_1506BF5C(void) {
+#if 0 /* CONKER_DEFERRED_CANDIDATE actorCmdPlaySound CURRENT (5100) */
+void actorCmdPlaySound(void) {
     s32 sound;
     u32 requestedKind;
     u16 volume;
@@ -681,8 +681,8 @@ play:
         break;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1506BF5C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506BF5C.s")
+#endif /* CONKER_DEFERRED_CANDIDATE actorCmdPlaySound */
+#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/actorCmdPlaySound.s")
 
 
 void func_1506C32C(void) {
@@ -708,7 +708,7 @@ void func_1506C32C(void) {
         if (values[selector] != 0) {
             D_800D187C &= 0xFFFEF800;
             commandArg = values[selector] | D_800D187C;
-            func_1506BF5C();
+            actorCmdPlaySound();
         }
     }
 }
@@ -880,7 +880,7 @@ void func_1506D898(void) {
 void func_1506D934(void) {
     currentActor[0x103] = (s8)commandArg;
 }
-void func_1506D950(void) {
+void actorCmdNop(void) {
 }
 extern u8 D_800CC37B;
 extern u8 D_800CC3D1;
@@ -888,7 +888,7 @@ extern u8 D_800CC335;
 extern s32 D_800CC5FC;
 extern s32 D_800D121C;
 
-void func_1506D958(void) {
+void actorCmdSetOwnedActorFlags(void) {
     s32 id = commandArg & 0xFF;
     s32 flag = (commandArg >> 8) & 0xFF;
     s32 i;
@@ -916,7 +916,7 @@ void func_1506DA94(void) {
 void func_15076760(void);
 extern s8 scriptOperand0;
 
-void func_1506DB30(void) {
+void actorCmdSetScriptOperand(void) {
     scriptOperand0 = (s8) commandArg;
     func_15076760();
 }
@@ -932,12 +932,12 @@ void func_1506DBA0(void) {
     *(s8 *)((u8 *)currentActor + 0x1E6) = (s8) (((s32) commandArg >> 8) & 0xFF);
 }
 void func_15054A5C(u8 *, void *);
-void *func_15072208(void *, s32);
+void *findOwnedActor(void *, s32);
 
 void func_1506DBD4(void) {
     void *temp_v0;
 
-    temp_v0 = func_15072208(currentActor, 0);
+    temp_v0 = findOwnedActor(currentActor, 0);
     if (temp_v0 != 0) {
         func_15054A5C(temp_v0, currentActor);
     }
@@ -1036,7 +1036,7 @@ void func_1506DE84(void) {
                           *(f32 *)(currentActor + 0x1C),
                           10, 20, 7, 0.03f, 0.02f);
             commandArg = 0x106;
-            func_1506BA4C(0x12C, 0x708);
+            actorPlayCommandSound(0x12C, 0x708);
         }
         return;
     case 2:
@@ -1246,37 +1246,37 @@ block_22:
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1506E46C */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506E46C.s")
-extern void func_1506BA4C(s32 arg0, s32 arg1);
+extern void actorPlayCommandSound(s32 arg0, s32 arg1);
 extern s32 func_1506E46C(u8 *arg0, s32 *arg1, s32 arg2);
 
 void func_1506E5FC(void) {
     if (func_1506E46C(currentActor, &commandArg, 0) != 0) {
-        func_1506BA4C(0x12C, 0x708);
+        actorPlayCommandSound(0x12C, 0x708);
     }
 }
 void func_1506E63C(void) {
     if (func_1506E46C(currentActor, &commandArg, 0) != 0) {
-        func_1506BA4C(0x64, 0x320);
+        actorPlayCommandSound(0x64, 0x320);
     }
 }
 void func_1506E67C(void) {
     if (func_1506E46C(currentActor, &commandArg, 0) != 0) {
-        func_1506BA4C(0xBE, 0x514);
+        actorPlayCommandSound(0xBE, 0x514);
     }
 }
 void func_1506E6BC(void) {
     if (func_1506E46C(currentActor, &commandArg, 0) != 0) {
-        func_1506BA4C(0x12C, 0xBB8);
+        actorPlayCommandSound(0x12C, 0xBB8);
     }
 }
 void func_1506E6FC(void) {
     if (func_1506E46C(currentActor, &commandArg, 0) != 0) {
-        func_1506BA4C(0x2BC, 0xFA0);
+        actorPlayCommandSound(0x2BC, 0xFA0);
     }
 }
 void func_1506E73C(void) {
     if (func_1506E46C(currentActor, &commandArg, 0) != 0) {
-        func_1506BA4C(0xBB8, 0x1F40);
+        actorPlayCommandSound(0xBB8, 0x1F40);
     }
 }
 extern void func_1506BBA8(s32 arg0, s32 arg1);
@@ -1298,13 +1298,13 @@ void func_1506E7FC(void) {
         func_1506E5FC();
     }
 }
-/* Call context: func_1506BA4C: unique active project prototype */
+/* Call context: actorPlayCommandSound: unique active project prototype */
 /* Call context: func_1506E46C: unique active project prototype */
 s32 func_1000F4D8(u16);                             /* extern */
 
 void func_1506E848(void) {
     if ((func_1506E46C(currentActor, &commandArg, 0) != 0) && (func_1000F4D8(D_800D1582) == 0)) {
-        func_1506BA4C(0x50, 0x320);
+        actorPlayCommandSound(0x50, 0x320);
     }
 }
 extern void func_1506BB64(s32 arg0, s32 arg1);
@@ -2082,7 +2082,7 @@ typedef struct Game981E0CopiedVector {
     f32 values[3];
 } Game981E0CopiedVector;
 
-s32 *func_1507515C(s32);
+s32 *findFirstActiveOwnedActor(s32);
 void func_1506CE6C(void);
 void func_15145EA4(s32 *, s32 *, s32, s32);
 void func_151C1860(void *, u8, s32);
@@ -2125,7 +2125,7 @@ void func_15070300(s32 arg0) {
             }
         }
     } else if (kind == 0x28) {
-        owner = (u8 *)func_1507515C((s32)currentActor);
+        owner = (u8 *)findFirstActiveOwnedActor((s32)currentActor);
         mode = 0;
         active = 0;
         if ((*(u8 **)(owner + 0x31C))[0x197] != 0) {
@@ -2774,14 +2774,14 @@ void func_15071D38(void) {
     }
 }
 /* Call context: func_15071D38: unique active project prototype */
-/* Call context: func_150721E8: unique active project prototype */
-void * func_150721E8(void *);
+/* Call context: findFirstOwnedActor: unique active project prototype */
+void * findFirstOwnedActor(void *);
 
 void func_15071D78(void) {
     u8 *actor;
     u8 *saved;
 
-    actor = func_150721E8(currentActor);
+    actor = findFirstOwnedActor(currentActor);
     if (actor != 0) {
         saved = currentActor;
         currentActor = actor;
@@ -2904,16 +2904,16 @@ void func_150721A4(void) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150721A4 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_150721A4.s")
-void *func_15072208(void *arg0, s32 arg1);
+void *findOwnedActor(void *arg0, s32 arg1);
 
-void *func_150721E8(void *owner) {
-    return func_15072208(owner, 0);
+void *findFirstOwnedActor(void *owner) {
+    return findOwnedActor(owner, 0);
 }
 extern u8 D_800CC335;
 extern s32 D_800CC5FC;
 extern s32 D_800D121C;
 
-void *func_15072208(void *owner, s32 matchIndex) {
+void *findOwnedActor(void *owner, s32 matchIndex) {
     s32 id;
     s32 count;
     s32 i;
@@ -2935,7 +2935,7 @@ void func_150722F0(void) {
     s32 hi;
     u8 lo;
 
-    actor = func_150721E8(currentActor);
+    actor = findFirstOwnedActor(currentActor);
     if (actor != 0) {
         hi = commandArg >> 8;
         lo = commandArg;
@@ -3182,7 +3182,7 @@ void func_15072A7C(void) {
 void func_15072AF8(void) {
     func_1505E650(currentActor, (*(u16 *)((u8 *)currentActor + 0x84) + 1) & 0xFFFF, 1.0f, 6.0f, 0.0f, 0.0f, 0);
 }
-void func_15072B44(void) {
+void actorCmdStartFollowUpAnimation(void) {
     s32 model;
     s32 next;
 
@@ -3441,7 +3441,7 @@ u8 *func_15073118(u8 *owner, s32 jointIndex, s32 arg2, f32 localX, f32 localY,
     }
     if (*(s32 *)(actor + 0x300 + i * 4) != 0) actor[0x301] = 1;
     *(void **)(actor + 0x314) = func_1515D440();
-    func_1514EC1C((s32)func_15158BD0(actor, 1, 0), (s32)actor, 0x13);
+    actorAddEffect((s32)func_15158BD0(actor, 1, 0), (s32)actor, 0x13);
     return actor;
 }
 s32 func_15037698(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
@@ -3902,7 +3902,7 @@ extern f32 D_8009A100;
 extern f32 D_800D1878;
 extern s32 D_800D1880;
 
-void func_15074B7C(void) {
+void actorCmdSetAnimationTime(void) {
     D_800D1880 = 0;
     D_800D1878 = (f32) commandArg;
     if (commandArg == 0) {
@@ -4099,7 +4099,7 @@ extern u8 D_800CC2D4;
 extern u8 D_800CC335;
 extern s32 D_800CC5FC;
 
-s32 *func_1507515C(s32 owner) {
+s32 *findFirstActiveOwnedActor(s32 owner) {
     u8 *p;
     s32 i;
 
@@ -4130,7 +4130,7 @@ Game6AD30Callback *actorCommandHandlers[87] = {
     func_15072918,
     func_15072968,
     func_150729D0,
-    func_15072B44,
+    actorCmdStartFollowUpAnimation,
     func_15072A14,
     func_1506B860,
     func_1506B88C,
@@ -4148,7 +4148,7 @@ Game6AD30Callback *actorCommandHandlers[87] = {
     func_15072A7C,
     func_15072940,
     func_1506D898,
-    func_1506D950,
+    actorCmdNop,
     func_1506BCA0,
     func_1506BCC8,
     func_1506BE2C,
@@ -4157,32 +4157,32 @@ Game6AD30Callback *actorCommandHandlers[87] = {
     func_1506BEC0,
     func_1506BEDC,
     func_1506BF1C,
-    func_1506BF5C,
+    actorCmdPlaySound,
     func_1506C32C,
     func_1506CE6C,
     (Game6AD30Callback *)func_1506D584,
     func_1506D570,
     func_1506EF5C,
-    func_1506D950,
+    actorCmdNop,
     func_1506D4EC,
     func_1506EFB4,
     func_1506D4F4,
     func_1506D538,
     func_15074870,
-    func_1506D950,
+    actorCmdNop,
     func_1506D74C,
     func_1506BE54,
     func_1507490C,
     func_1506EBC0,
     func_1506D934,
-    func_1506D950,
+    actorCmdNop,
     func_15155F3C,
-    func_1506D958,
+    actorCmdSetOwnedActorFlags,
     func_150748F4,
     func_1506DA78,
     func_1506DA94,
     func_15074980,
-    func_1506DB30,
+    actorCmdSetScriptOperand,
     func_15074A44,
     func_1506DB5C,
     func_1506DCC0,
@@ -4205,5 +4205,5 @@ Game6AD30Callback *actorCommandHandlers[87] = {
     func_1506EA98,
     func_1506EA18,
     func_1506E73C,
-    func_15074B7C,
+    actorCmdSetAnimationTime,
 };

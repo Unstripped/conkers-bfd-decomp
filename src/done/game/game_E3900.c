@@ -8,7 +8,7 @@
 
 void func_150B6450(s32 arg0, s32 arg1, u8 arg2) {
     if (arg2 == 0x4A) {
-        func_1516972C((u8 *)arg0);
+        effectNodeDestroy((u8 *)arg0);
     }
 }
 

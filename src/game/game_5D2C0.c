@@ -1034,7 +1034,7 @@ s32 func_150334B8(GameCoreNode *node, struct127 *actor) {
     }
     return 0;
 }
-void func_1503E5F8(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void decomposeMatrix(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_15048B10(u8 *, void *);
 void func_150A7A48(void *, void *, void *);
 void func_150A9B0C(void *, f32, f32, s32, f32, f32, f32);
@@ -1084,7 +1084,7 @@ void *func_150335C8(void *source, void *actor, s32 type, s32 index, s32 arg4, s3
         spA4[11] = 0.0f;
         spA4[15] = 1.0f;
         func_150A7A48(spA4, spE4, sp64);
-        func_1503E5F8(sp64, (s32) &sp60, (s32) &sp5C, (s32) &sp58, (s32) &sp48, (s32) &sp44, (s32) &sp40, (s32) &sp54, (s32) &sp50, (s32) &sp4C);
+        decomposeMatrix(sp64, (s32) &sp60, (s32) &sp5C, (s32) &sp58, (s32) &sp48, (s32) &sp44, (s32) &sp40, (s32) &sp54, (s32) &sp50, (s32) &sp4C);
         if (arg5 != 0) {
             sp58 = 0.0f;
             sp5C = 0.0f;

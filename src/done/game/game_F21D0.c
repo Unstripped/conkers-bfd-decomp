@@ -170,7 +170,7 @@ void func_150C522C(void) {
     do {
         temp_a0 = *var_s0;
         if (temp_a0 != 0) {
-            func_1516972C(temp_a0);
+            effectNodeDestroy(temp_a0);
         }
         var_s0++;
         var_s0[-1] = 0;

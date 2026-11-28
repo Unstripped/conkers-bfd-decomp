@@ -120,7 +120,7 @@ void func_151041E4(Game131620Effect *arg0) {
         s32 amount = arg0->field_1B;
         amount -= D_800BEA08 * 10;
         if (amount <= 0) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
             func_151D66F0(0, 0);
         } else {
             func_151D66F0((amount * 210) >> 8, 2);

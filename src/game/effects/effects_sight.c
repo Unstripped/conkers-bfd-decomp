@@ -222,22 +222,22 @@ s32 sightBeamSpawn(f32 *startPosition, s16 *startTriangle, f32 *endPosition, s16
         if ((state.parts[0] == 0) || (state.parts[1] == 0) || (state.parts[2] == 0) ||
             (state.parts[3] == 0) || (state.parts[4] == 0) || (state.parts[5] == 0)) {
             if (state.parts[0] != 0) {
-                func_1516972C(state.parts[0]);
+                effectNodeDestroy(state.parts[0]);
             }
             if (state.parts[1] != 0) {
-                func_1516972C(state.parts[1]);
+                effectNodeDestroy(state.parts[1]);
             }
             if (state.parts[2] != 0) {
-                func_1516972C(state.parts[2]);
+                effectNodeDestroy(state.parts[2]);
             }
             if (state.parts[3] != 0) {
-                func_1516972C(state.parts[3]);
+                effectNodeDestroy(state.parts[3]);
             }
             if (state.parts[4] != 0) {
-                func_1516972C(state.parts[4]);
+                effectNodeDestroy(state.parts[4]);
             }
             if (state.parts[5] != 0) {
-                func_1516972C(state.parts[5]);
+                effectNodeDestroy(state.parts[5]);
             }
             return 0;
         }
@@ -761,7 +761,7 @@ void func_151C899C(void *actor, void *effect) {
                   *(f32 *)((u8 *)effect + 0x38), *(f32 *)((u8 *)effect + 0x3C), 0x7D0, 0x898);
     func_1000FA64(0x2F6, *(f32 *)((u8 *)effect + 0x40), *(f32 *)((u8 *)effect + 0x44), *(f32 *)((u8 *)effect + 0x48),
                   0x7FFF, 0x898, 0x7D0, D_1000EC24, 5, 0, 0, func_150ADA20() % 500);
-    func_1516972C(effect);
+    effectNodeDestroy(effect);
 }
 void *func_10022EC0(void *, const void *, u32);
 s32 func_151407D0();
@@ -1004,32 +1004,32 @@ void func_151C94D4(void *effect) {
     u8 *state = (u8 *)effect + 0x110;
 
     if (*(s32 *)(state + 0x2C) != 0) {
-        func_1516972C(*(void **)(state + 0x2C));
+        effectNodeDestroy(*(void **)(state + 0x2C));
         func_1000FD38((void *)func_151C87AC, state, 0);
     }
     if (*(void **)(state + 0x34) != 0) {
-        func_1516972C(*(void **)(state + 0x34));
+        effectNodeDestroy(*(void **)(state + 0x34));
     }
     if (*(void **)(state + 0x38) != 0) {
-        func_1516972C(*(void **)(state + 0x38));
+        effectNodeDestroy(*(void **)(state + 0x38));
     }
     if (*(void **)(state + 0x3C) != 0) {
-        func_1516972C(*(void **)(state + 0x3C));
+        effectNodeDestroy(*(void **)(state + 0x3C));
     }
     if (*(void **)(state + 0x40) != 0) {
-        func_1516972C(*(void **)(state + 0x40));
+        effectNodeDestroy(*(void **)(state + 0x40));
     }
     if (*(void **)(state + 0x44) != 0) {
-        func_1516972C(*(void **)(state + 0x44));
+        effectNodeDestroy(*(void **)(state + 0x44));
     }
     if (*(void **)(state + 0x48) != 0) {
-        func_1516972C(*(void **)(state + 0x48));
+        effectNodeDestroy(*(void **)(state + 0x48));
     }
     if (*(void **)(state + 0x4C) != 0) {
-        func_1516972C(*(void **)(state + 0x4C));
+        effectNodeDestroy(*(void **)(state + 0x4C));
     }
     if (*(void **)(state + 0x50) != 0) {
-        func_1516972C(*(void **)(state + 0x50));
+        effectNodeDestroy(*(void **)(state + 0x50));
     }
     func_1513CA6C((void *)effect);
 }
@@ -1038,32 +1038,32 @@ void func_151C95D8(void *effect) {
     u8 *state = (u8 *)effect + 0x110;
 
     if (*(s32 *)(state + 0x2C) != 0) {
-        func_1516972C(*(void **)(state + 0x2C));
+        effectNodeDestroy(*(void **)(state + 0x2C));
         func_1000FD38((void *)func_151C87AC, state, 0);
     }
     if (*(void **)(state + 0x34) != 0) {
-        func_1516972C(*(void **)(state + 0x34));
+        effectNodeDestroy(*(void **)(state + 0x34));
     }
     if (*(void **)(state + 0x38) != 0) {
-        func_1516972C(*(void **)(state + 0x38));
+        effectNodeDestroy(*(void **)(state + 0x38));
     }
     if (*(void **)(state + 0x3C) != 0) {
-        func_1516972C(*(void **)(state + 0x3C));
+        effectNodeDestroy(*(void **)(state + 0x3C));
     }
     if (*(void **)(state + 0x40) != 0) {
-        func_1516972C(*(void **)(state + 0x40));
+        effectNodeDestroy(*(void **)(state + 0x40));
     }
     if (*(void **)(state + 0x44) != 0) {
-        func_1516972C(*(void **)(state + 0x44));
+        effectNodeDestroy(*(void **)(state + 0x44));
     }
     if (*(void **)(state + 0x48) != 0) {
-        func_1516972C(*(void **)(state + 0x48));
+        effectNodeDestroy(*(void **)(state + 0x48));
     }
     if (*(void **)(state + 0x4C) != 0) {
-        func_1516972C(*(void **)(state + 0x4C));
+        effectNodeDestroy(*(void **)(state + 0x4C));
     }
     if (*(void **)(state + 0x50) != 0) {
-        func_1516972C(*(void **)(state + 0x50));
+        effectNodeDestroy(*(void **)(state + 0x50));
     }
     func_1513CAA0((void *)effect);
 }
@@ -1458,12 +1458,12 @@ void func_151CAACC(void *effect, void **message, u8 messageType) {
         if (*(void **)((u8 *)effect + 0x70) == *message) {
             void *owner = effect;
 
-            func_1516972C(owner);
+            effectNodeDestroy(owner);
         }
     } else if (type == 0) {
         other = *message;
         if (*(void **)((u8 *)effect + 0x70) == *(void **)((u8 *)other + 0x318)) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     }
     callback = D_8008FC10[*(u8 *)((u8 *)effect + 0x7D)];
@@ -1830,13 +1830,13 @@ typedef struct SightMessage {
 void func_151CB49C(SightEffect *effect, SightMessage *message, u8 messageType) {
     if (messageType == 0x21) {
         if (message->actor == effect->owner) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     } else if (messageType == 0) {
         SightActor *actor = message->actor;
 
         if (actor->field_318 == effect->owner) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     }
 }
@@ -2067,13 +2067,13 @@ typedef struct SightEffect20 {
 void func_151CBB6C(SightEffect20 *effect, SightMessage *message, u8 messageType) {
     if (messageType == 0x21) {
         if (message->actor == effect->owner) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     } else if (messageType == 0) {
         SightActor *actor = message->actor;
 
         if (actor->field_318 == effect->owner) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     }
 }

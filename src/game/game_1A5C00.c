@@ -260,7 +260,7 @@ void func_15178DA4(Game1A5C00Owner *arg0) {
     while (node != 0) {
         next = node->next_8;
         if (arg0 == node->owner_14) {
-            func_1516972C((u8 *)node);
+            effectNodeDestroy((u8 *)node);
         }
         node = next;
     }

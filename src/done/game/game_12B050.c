@@ -35,10 +35,10 @@ void func_150FDC2C(u8 *arg0) {
     Game12B050Cleanup *state = (Game12B050Cleanup *)(arg0 + 0x110);
 
     if (*(s32 *)(arg0 + 0x134) != 0) {
-        func_1516972C(*(void **)(arg0 + 0x134));
+        effectNodeDestroy(*(void **)(arg0 + 0x134));
     }
     if (state->resource != NULL) {
-        func_1516972C(state->resource);
+        effectNodeDestroy(state->resource);
     }
     if (state->sound1 != 0) {
         func_100111C8(state->sound1);

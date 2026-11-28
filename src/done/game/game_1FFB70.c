@@ -57,7 +57,7 @@ void func_151D275C(void *arg0) {
         *(s16 *)(p + 0x12) = (s16)(*(s16 *)(p + 0x12) - 0x100);
     }
     if (*(s16 *)(p + 0xE) >= 0x12D || *(s16 *)(p + 0xE) < 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 typedef struct GameD2830Command { u32 word0, word1; } GameD2830Command;

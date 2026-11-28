@@ -58,7 +58,7 @@ typedef struct Game1F3780EffectPacket {
 void func_150F7470(Vec3f *, Vec3f *, s32, Vec3f *, u8, s32, f32, f32, f32, u8 *, u8, u8, u8, u8, s32, s8, s32, u8, u8, s32);
 s32 func_15142A5C(void *);
 void func_15145EA4(s32 *, s32 *, s32, s32);
-s32 func_1514ECE0(void *, s16, void **);
+s32 effectListFindByKind(void *, s16, void **);
 void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
 void func_151D5148(void *);
 void func_151C6D70(s32, u8, s32, s16, u8, s32);
@@ -101,7 +101,7 @@ void func_151C6A28(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
             func_151D3F14(&first, arg2, arg3);
             func_151D4408(&second, &third, transform, arg0, 1.0f, arg2, arg3);
             func_151C6D70((s32)arg0, arg1, (s32)&first, -1, arg2, arg3);
-            if (func_1514ECE0(*(void **)((u8 *)arg0 + 0x2F4), 0x1B, &entry) != 0) {
+            if (effectListFindByKind(*(void **)((u8 *)arg0 + 0x2F4), 0x1B, &entry) != 0) {
                 object = *(u8 **)((u8 *)entry + 0x10);
                 state = object + 0x28;
                 if (object[0x9C] & 1) {

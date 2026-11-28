@@ -143,7 +143,7 @@ s32 func_150F03F8(Game11D830BurstActor *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_150F03F8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_11D830/func_150F03F8.s")
 
-/* Call context: func_1516972C: unique active declaration in the allowed source */
+/* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
 void func_150F07E4(void *arg0, void *arg1, u8 arg2) {
     s32 temp_a0;
@@ -154,7 +154,7 @@ void func_150F07E4(void *arg0, void *arg1, u8 arg2) {
     if (arg2 == 0) {
         temp_v1 = *(s32 *)((u8 *)arg1 + 0);
         if ((temp_v1 == *(s32 *)((u8 *)temp_v0 + 0)) || (*(u8 *)((u8 *)temp_v0 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x2D) {
         temp_a0 = *(s32 *)((u8 *)arg1 + 0);
@@ -169,7 +169,7 @@ void func_150F07E4(void *arg0, void *arg1, u8 arg2) {
         }
     }
 }
-/* Call context: func_1516972C: unique active declaration in the allowed source */
+/* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
 void func_150F088C(void *arg0, u8 *arg1, u8 arg2) {
     u8 *temp_v0;
@@ -179,7 +179,7 @@ void func_150F088C(void *arg0, u8 *arg1, u8 arg2) {
     if (arg2 == 0) {
         first = *(s32 *)arg1;
         if ((first == *(s32 *)temp_v0) || (temp_v0[4] == arg1[4])) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x2D) {
         if (*(s32 *)arg1 == *(s32 *)temp_v0) {
@@ -460,7 +460,7 @@ void func_150F1020(void *arg0, void *arg1, u8 arg2) {
 
         if ((temp_v1 == *(s32 *)temp_v0) ||
             (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     }
 }
@@ -617,7 +617,7 @@ void func_150F15F8(void *arg0, void *arg1, u8 arg2) {
         }
         if (temp_a2[4] == ((u8 *)arg1)[4]) {
         hit:
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else {
         func_15149514((s32) arg1, arg2, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) arg0);
@@ -629,7 +629,7 @@ void func_150F1684(u8 *arg0, u8 *arg1, u8 arg2) {
 
     temp_v1 = arg0 + 0x18;
     if ((arg2 == 0x43) && (((word = *(s32 *)arg1) == *(s32 *)temp_v1) || (*(u8 *)(temp_v1 + 4) == *(u8 *)((u8 *)arg1 + 4)))) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);

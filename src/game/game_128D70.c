@@ -196,13 +196,13 @@ void func_150FC818(u8 *arg0, u8 *arg1, u8 arg2) {
         current = *(s32 *)state;
         if ((current == first) ||
             ((subtype = arg1[4]) == state[4])) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
             return;
         }
         current = *(s32 *)(state + 0x18);
         if ((current != 0) &&
             ((first == current) || (subtype == state[0x1C]))) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x2D) {
         s32 first;

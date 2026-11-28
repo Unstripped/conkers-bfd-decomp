@@ -122,7 +122,7 @@ void func_15166B50(void *arg0) {
         return;
     }
     if (object[0xD0] == 0) {
-        func_1516972C(object);
+        effectNodeDestroy(object);
     }
 }
 typedef struct DisplayCommand193E50 {

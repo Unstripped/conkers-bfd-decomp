@@ -395,7 +395,7 @@ s32 func_1514D15C(struct127 *actor) {
     do {
         node = func_15155FD4(actorIndex);
         if (node != 0) {
-            func_1516972C(node);
+            effectNodeDestroy(node);
         }
     } while (node != 0);
     if (actorIndex == 0 && multiplayerActive == 0) {
@@ -443,7 +443,7 @@ typedef struct {
 extern void (*D_8008AB58[])(void *);
 extern Game179F30EffectKind *D_8008ABE8[];
 
-s32 func_1514D310(void *actor) {
+s32 actorReleaseEffects(void *actor) {
     Game179F30Effect *node;
     Game179F30Effect *next;
     Game179F30EffectKind **entries;
@@ -456,16 +456,16 @@ s32 func_1514D310(void *actor) {
             if (entries[node->kind]->releaseHandler != -1) {
                 D_8008AB58[entries[node->kind]->releaseHandler](node->object);
             }
-            func_1516972C(node);
+            effectNodeDestroy(node);
             node = next;
         } while (node != 0);
     }
     return 1;
 }
-s32 func_1514D4B8(s16, s16);
+s32 effectKindContains(s16, s16);
 extern s32 (*D_8008AB64[])(void *, s32, s32);
 
-s32 func_1514D3B0(void *actor, s16 kind, s32 command, s32 commandArg) {
+s32 actorEffectsCommand(void *actor, s16 kind, s32 command, s32 commandArg) {
     s32 result;
     Game179F30Effect *node;
 
@@ -473,7 +473,7 @@ s32 func_1514D3B0(void *actor, s16 kind, s32 command, s32 commandArg) {
     node = *(Game179F30Effect **)((u8 *)actor + 0x2F4);
     while (node != 0) {
         if (kind == node->kind ||
-            func_1514D4B8(D_8008ABE8[kind]->firstChild, node->kind) != 0) {
+            effectKindContains(D_8008ABE8[kind]->firstChild, node->kind) != 0) {
             if (D_8008ABE8[node->kind]->commandHandler != -1) {
                 result = D_8008AB64[D_8008ABE8[node->kind]->commandHandler](node->object, command, commandArg) != 0 ? 1 : 0;
             }
@@ -482,17 +482,17 @@ s32 func_1514D3B0(void *actor, s16 kind, s32 command, s32 commandArg) {
     }
     return result;
 }
-s32 func_1514D4B8(s16 rootKind, s16 kind) {
+s32 effectKindContains(s16 rootKind, s16 kind) {
     if (rootKind == -1) {
         return 0;
     }
     if (rootKind == kind) {
         return 1;
     }
-    if (func_1514D4B8(D_8008ABE8[rootKind]->nextSibling, kind) != 0) {
+    if (effectKindContains(D_8008ABE8[rootKind]->nextSibling, kind) != 0) {
         return 1;
     }
-    if (func_1514D4B8(D_8008ABE8[rootKind]->firstChild, kind) != 0) {
+    if (effectKindContains(D_8008ABE8[rootKind]->firstChild, kind) != 0) {
         return 1;
     }
     return 0;
@@ -551,7 +551,7 @@ void func_1514D564(struct127 *actor) {
     object = func_150C5370(&tail.sp34, 0x14);
     if (object != 0) {
         func_10022EC0((void *)(object + 0xC8), (void *)&head.owner, 0x14);
-        func_1514EC1C(object, (s32)actor, 0x15);
+        actorAddEffect(object, (s32)actor, 0x15);
     }
 }
 /* Raw US callees establish pointer arguments and the stack byte parameters. */
@@ -663,7 +663,7 @@ void func_1514D64C(struct127 *actor) {
     setup.sp68 = 75.0f;
     setup.sp114 = 1.0f;
     allocated = func_15189FF0(&setup.sp74, &setup.spCC, &setup.sp54, 2, 0U, 0U, 0U);
-    func_1514EC1C(allocated, (s32)actor, 9);
+    actorAddEffect(allocated, (s32)actor, 9);
     setup.sp74 = 3;
     setup.sp7C = 0;
     setup.sp80 = 0;
@@ -706,7 +706,7 @@ void func_1514D64C(struct127 *actor) {
     setup.sp68 = -140.0f;
     setup.sp114 = 1.0f;
     allocated = func_15189FF0(&setup.sp74, &setup.spCC, &setup.sp54, 2, 0U, 0U, 0U);
-    func_1514EC1C(allocated, (s32)actor, 0xA);
+    actorAddEffect(allocated, (s32)actor, 0xA);
     func_15160A58(actor, 5, &setup.sp54, 2, 0x12C, 0x28, 0xFF, 0, 0, 0xFF, 0, 1, 0, 0, 0xFF, 1);
 }
 
@@ -741,13 +741,13 @@ void func_1514D978(s32 actor) {
     object = (s32) func_15158BD0(actor, 1, sizeof(packet));
     if (object != 0) {
         func_10022EC0((void *)(object + 0x58), &packet, sizeof(packet));
-        func_1514EC1C(object, actor, 0x13);
+        actorAddEffect(object, actor, 0x13);
     }
 }
 
 void func_1514D9F4(s32 actor) {
     func_1514D978(actor);
-    func_1514EC1C((s32) func_151ACA60((void *) actor, 20.0f, 0), actor, 0x14);
+    actorAddEffect((s32) func_151ACA60((void *) actor, 20.0f, 0), actor, 0x14);
 }
 
 typedef struct Game179F30Packet {
@@ -773,7 +773,7 @@ void func_1514DA38(s32 actor) {
     object = (s32) func_15158BD0(actor, 1, sizeof(packet));
     if (object != 0) {
         func_10022EC0((void *)(object + 0x58), &packet, sizeof(packet));
-        func_1514EC1C(object, actor, 0x13);
+        actorAddEffect(object, actor, 0x13);
     }
 }
 
@@ -793,7 +793,7 @@ void func_1514DAA4(s32 actor) {
         object = (s32) func_15158BD0(actor, 1, sizeof(packet));
         if (object != 0) {
             func_10022EC0((void *)(object + 0x58), &packet, sizeof(packet));
-            func_1514EC1C(object, actor, 0x13);
+            actorAddEffect(object, actor, 0x13);
         }
     }
 }
@@ -803,7 +803,7 @@ void func_1514DB18(s32 actor) {
 
     object = (s32) func_15158BD0(actor, 1, 0);
     if (object != 0) {
-        func_1514EC1C(object, actor, 0x13);
+        actorAddEffect(object, actor, 0x13);
     }
 }
 void func_1514DB58(s32 unused) {
@@ -920,7 +920,7 @@ void func_1514DE94(s32 actor) {
     effect = func_15160A58((void *)actor, 0, D_800A58C4, 2, 0x12C,
                            0xB, 0xFF, 0xFF, 0xFF, 2, 0, -1, 0, 0,
                            0xFF, 1);
-    func_1514EC1C((s32)effect, actor, 0x19);
+    actorAddEffect((s32)effect, actor, 0x19);
 }
 /* Call context: func_15083FB0: unique active project prototype */
 
@@ -1029,7 +1029,7 @@ void func_1514E00C(struct127 *actor) {
     setup.sp34 = 59.0f;
     setup.sp40 = D_800A5E0C;
     setup.spEC = 1.0f;
-    func_1514EC1C(func_15189FF0(&setup.sp4C, &setup.spA4, &setup.sp2C, 2, 0U, 0U, 0U), (s32) actor, 6);
+    actorAddEffect(func_15189FF0(&setup.sp4C, &setup.spA4, &setup.sp2C, 2, 0U, 0U, 0U), (s32) actor, 6);
     func_151D74B0(actor, 5, -1, 0xFF, 1);
 }
 
@@ -1080,7 +1080,7 @@ void func_1514E194(struct127 *actor) {
     setup.sp34 = 59.0f;
     setup.sp40 = D_800A5E14;
     setup.spEC = 1.0f;
-    func_1514EC1C(func_15189FF0(&setup.sp4C, &setup.spA4, &setup.sp2C, 2, 0U, 0U, 0U), (s32) actor, 6);
+    actorAddEffect(func_15189FF0(&setup.sp4C, &setup.spA4, &setup.sp2C, 2, 0U, 0U, 0U), (s32) actor, 6);
     func_151D74B0(actor, 5, -1, 0xFF, 1);
 }
 
@@ -1183,7 +1183,7 @@ void func_1514E31C(struct127 *actor) {
     setup.sp64 = 100.0f;
     setup.sp70 = 600.0f;
     setup.sp11C = 1.0f;
-    func_1514EC1C(func_15189FF0(&setup.sp7C, &setup.spD4, &setup.sp5C, 2, 3U, 0U, 0U), (s32) actor, 7);
+    actorAddEffect(func_15189FF0(&setup.sp7C, &setup.spD4, &setup.sp5C, 2, 3U, 0U, 0U), (s32) actor, 7);
     {
         f32 effect_position[3];
 
@@ -1199,9 +1199,9 @@ void *func_1518D1C0(s32, s16, s16, u8, u8, s32, void *);
 void func_1514E508(s32 actor) {
     s32 positionAddress;
 
-    func_1514EC1C((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58D0), actor, 0xD);
+    actorAddEffect((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58D0), actor, 0xD);
     positionAddress = actor + 0x14;
-    func_1514EC1C((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
+    actorAddEffect((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
@@ -1209,9 +1209,9 @@ void func_1514E508(s32 actor) {
 void func_1514E5B8(s32 actor) {
     s32 positionAddress;
 
-    func_1514EC1C((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58E4), actor, 0xD);
+    actorAddEffect((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58E4), actor, 0xD);
     positionAddress = actor + 0x14;
-    func_1514EC1C((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
+    actorAddEffect((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
@@ -1219,9 +1219,9 @@ void func_1514E5B8(s32 actor) {
 void func_1514E668(s32 actor) {
     s32 positionAddress;
 
-    func_1514EC1C((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58F8), actor, 0xD);
+    actorAddEffect((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58F8), actor, 0xD);
     positionAddress = actor + 0x14;
-    func_1514EC1C((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
+    actorAddEffect((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
@@ -1229,9 +1229,9 @@ void func_1514E668(s32 actor) {
 void func_1514E718(s32 actor) {
     s32 positionAddress;
 
-    func_1514EC1C((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A590C), actor, 0xE);
+    actorAddEffect((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A590C), actor, 0xE);
     positionAddress = actor + 0x14;
-    func_1514EC1C((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
+    actorAddEffect((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
@@ -1241,19 +1241,19 @@ void func_1514E7C8(s32 actor) {
     void *object;
 
     object = func_1518D1C0(actor, 7, 0, 1, 0xFF, 1, &D_800A5920);
-    func_1514EC1C((s32)object, actor, 0xF);
+    actorAddEffect((s32)object, actor, 0xF);
 }
 void func_1514E824(s32 unused) {
 
 }
 
 void func_1514E830(void *object) {
-    func_1516972C(object);
+    effectNodeDestroy(object);
 }
 
 void func_1514E850(void *object) {
     func_1518E308(object);
-    func_1516972C(object);
+    effectNodeDestroy(object);
 }
 
 void func_1514E87C(void *object) {
@@ -1380,7 +1380,7 @@ void func_1514EB6C(void *object, s32 command, s32 commandArg) {
 s32 func_1514EB8C(s32 object, s32 command, s32 commandArg) {
     return 1;
 }
-Game179F30Effect *func_1514EBA4(void *object, s16 kind, s32 extraSize) {
+Game179F30Effect *effectNodeAlloc(void *object, s16 kind, s32 extraSize) {
     Game179F30Effect *effect;
 
     effect = func_15167A68(0x24, 1, extraSize + sizeof(Game179F30Effect), 1, 0xFF, 1);
@@ -1393,13 +1393,13 @@ Game179F30Effect *func_1514EBA4(void *object, s16 kind, s32 extraSize) {
     effect->kind = kind;
     return effect;
 }
-s32 func_1514EC1C(s32 object, s32 actor, s16 kind) {
+s32 actorAddEffect(s32 object, s32 actor, s16 kind) {
     Game179F30Effect *node;
     s16 releaseHandler;
 
     node = 0;
     if (object != 0) {
-        node = func_1514EBA4((void *)object, kind, 0);
+        node = effectNodeAlloc((void *)object, kind, 0);
         if (node != 0) {
             node->next = *(Game179F30Effect **)((u8 *)actor + 0x2F4);
             *(Game179F30Effect **)((u8 *)actor + 0x2F4) = node;
@@ -1412,13 +1412,13 @@ s32 func_1514EC1C(s32 object, s32 actor, s16 kind) {
             if (releaseHandler != -1) {
                 D_8008AB58[releaseHandler]((void *)object);
             } else {
-                func_1516972C((void *)object);
+                effectNodeDestroy((void *)object);
             }
         }
     }
     return (s32)node;
 }
-s32 func_1514ECE0(void *head, s16 kind, void **foundNode) {
+s32 effectListFindByKind(void *head, s16 kind, void **foundNode) {
     s32 found;
     Game179F30Effect *node;
     Game179F30Effect *next;
@@ -1438,7 +1438,7 @@ s32 func_1514ECE0(void *head, s16 kind, void **foundNode) {
     }
     return found;
 }
-s32 func_1514ED3C(void *head, void *object, void **foundNode) {
+s32 effectListFindByObject(void *head, void *object, void **foundNode) {
     s32 found;
     Game179F30Effect *node;
     Game179F30Effect *next;
@@ -1458,7 +1458,7 @@ s32 func_1514ED3C(void *head, void *object, void **foundNode) {
     }
     return found;
 }
-s32 func_1514ED8C(Game179F30Effect *node, void *actor) {
+s32 actorRemoveEffectNode(Game179F30Effect *node, void *actor) {
     s32 object;
     Game179F30Effect *nextNode;
     Game179F30Effect *prevNode;
@@ -1475,12 +1475,12 @@ s32 func_1514ED8C(Game179F30Effect *node, void *actor) {
         prevNode->next = node->next;
     }
     object = (s32)node->object;
-    func_1516972C(node);
+    effectNodeDestroy(node);
     return object;
 }
-/* Call context: func_1514ED8C: unique active project prototype */
+/* Call context: actorRemoveEffectNode: unique active project prototype */
 
-void func_1514EDF0(void *object, void *actor) {
+void actorRemoveEffectsByObject(void *object, void *actor) {
     s32 matched;
     Game179F30Effect *node;
 
@@ -1489,11 +1489,11 @@ void func_1514EDF0(void *object, void *actor) {
         void *foundNode = 0;
         u8 loop_flag;
         do {
-            matched = func_1514ED3C(node, object, &foundNode);
+            matched = effectListFindByObject(node, object, &foundNode);
             loop_flag = matched; // FAKE: u8 copy of the call result steers the andi 0xFF in the branch delay slot
             if (matched != 0) {
                 node = ((Game179F30Effect *)foundNode)->next;
-                func_1514ED8C(foundNode, actor);
+                actorRemoveEffectNode(foundNode, actor);
             }
         } while (loop_flag != 0);
     }
@@ -1514,7 +1514,7 @@ void func_1514EE70(struct127 *actor) {
     packet.field_5 = 0;
     packet.field_6 = 0x12C;
     object = func_1515BE50(&packet, 0, 0xFF, 1);
-    func_1514EC1C((s32)object, (s32)actor, 0x16);
+    actorAddEffect((s32)object, (s32)actor, 0x16);
 }
 extern Vec3i D_800A5934, D_800A5940, D_800A594C;
 
@@ -1589,7 +1589,7 @@ void func_1514EECC(struct127 *actor) {
     struct225 *effect;
 
     effect = func_15160A58(actor, 1, &D_800A5934, 2, 0x12C, 2, 0xFF, 0, 0, 0xFF, 0, 3, 0, 0, 0xFF, 1);
-    func_1514EC1C((s32)effect, (s32)actor, 0x19);
+    actorAddEffect((s32)effect, (s32)actor, 0x19);
     {
         Game179F30EECCEmitter emitter;
         Game179F30EECCParticle particle;
@@ -1699,7 +1699,7 @@ void func_1514F194(void *actor) {
     effect = func_15160A58(actor, 1, &D_800A5964, 2,
                             0x12C, 0xF, 0xFF, 0, 0, 0xFF, 1, -1, 0, 0, 0xFF, 1);
     if (effect != 0) {
-        func_1514EC1C((s32)effect, (s32)actor, 0x19);
+        actorAddEffect((s32)effect, (s32)actor, 0x19);
     }
 }
 extern s32 D_800A5970[];
@@ -1746,7 +1746,7 @@ void func_1514F44C(s32 actor) {
     void *object;
 
     object = func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, &D_800A5988);
-    func_1514EC1C((s32)object, actor, 0xD);
+    actorAddEffect((s32)object, actor, 0xD);
 }
 void func_1514F4A8(void *actor) {
     func_151D74B0(actor, 1, -1, 0xFF, 1);

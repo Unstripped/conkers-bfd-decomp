@@ -21,19 +21,19 @@ void func_150EF7B0(void *arg0) {
     var_s1 = base;
     do {
         if (var_s1[7] != 0) {
-            func_1516972C(var_s1[7]);
+            effectNodeDestroy(var_s1[7]);
         }
         var_s0 += 4;
         var_s1 = (void **)((u8 *)var_s1 + 4);
     } while (var_s0 != 8);
     if (base[9] != 0) {
-        func_1516972C(base[9]);
+        effectNodeDestroy(base[9]);
     }
     if (base[10] != 0) {
-        func_1516972C(base[10]);
+        effectNodeDestroy(base[10]);
     }
     if (base[11] != 0) {
-        func_1516972C(base[11]);
+        effectNodeDestroy(base[11]);
     }
     func_1513CA6C(arg0);
 }
@@ -77,7 +77,7 @@ void func_150EF910(u8 *arg0, u8 *arg1, u8 arg2) {
         c = p[4];
         d = arg1[4];
         if ((a == b) || (d == c)) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x2D) {
         if (*(s32 *)arg1 == *(s32 *)p) {
@@ -98,7 +98,7 @@ void func_150EF910(u8 *arg0, u8 *arg1, u8 arg2) {
         }
     } else if (arg2 == 0x43) {
         if (((*(s32 *)arg1 == *(s32 *)p) || (arg1[4] == p[4])) && (arg1[5] == p[0xD])) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     }
 }

@@ -501,11 +501,11 @@ void func_151BFB2C(Game1EC390ResourceOwner *arg0) {
     Game1EC390Resources *resources = &arg0->resources;
 
     if (resources->primary != NULL) {
-        func_1516972C(resources->primary);
+        effectNodeDestroy(resources->primary);
     }
     for (i = 0; i < 2; i++) {
         if (resources->secondary[i] != NULL) {
-            func_1516972C(resources->secondary[i]);
+            effectNodeDestroy(resources->secondary[i]);
         }
     }
 }

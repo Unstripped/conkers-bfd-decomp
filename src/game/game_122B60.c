@@ -395,10 +395,10 @@ void func_150F6178(u8 *arg0) {
 }
 void func_150F631C(u8 *arg0) {
     if (*(s32 *)(arg0 + 0x30) != 0) {
-        func_1516972C(*(void **)(arg0 + 0x30));
+        effectNodeDestroy(*(void **)(arg0 + 0x30));
     }
     if (*(void **)(arg0 + 0x34) != 0) {
-        func_1516972C(*(void **)(arg0 + 0x34));
+        effectNodeDestroy(*(void **)(arg0 + 0x34));
     }
 }
 void func_150F6368(void *arg0) {

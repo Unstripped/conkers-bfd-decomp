@@ -46,20 +46,20 @@ void func_1519CFA0(Game1CA420Actor *arg0) {
     arg0->flags &= ~2;
     packet->flags = (packet->flags |= 1) | 4;
 }
-/* Call context: func_1514EDF0: unique active project prototype */
+/* Call context: actorRemoveEffectsByObject: unique active project prototype */
 void func_1519CFD0(void *arg0) {
     void **temp_v0;
 
     temp_v0 = *(void ***)((u8 *)arg0 + 0x98);
-    func_1514EDF0(arg0, *temp_v0);
+    actorRemoveEffectsByObject(arg0, *temp_v0);
     func_151478F4(arg0);
 }
-/* Call context: func_1514EDF0: unique active project prototype */
+/* Call context: actorRemoveEffectsByObject: unique active project prototype */
 void func_1519D000(void *arg0) {
     void **temp_v0;
 
     temp_v0 = *(void ***)((u8 *)arg0 + 0x98);
-    func_1514EDF0(arg0, *temp_v0);
+    actorRemoveEffectsByObject(arg0, *temp_v0);
     func_15147928(arg0);
 }
 
@@ -379,9 +379,9 @@ s32 func_1519D454(Game1CA420Trail *arg0) {
                               2, 0xC, 0xFF, 0);
         if (effect != 0) {
             func_10022EC0((u8 *)effect + 0x28, &link, sizeof(link));
-            if (func_1514ED3C(((Game1CA420TrailOwner *)data->owner)->links,
+            if (effectListFindByObject(((Game1CA420TrailOwner *)data->owner)->links,
                               (s32)arg0, 0) != 0) {
-                func_1514EC1C(effect, (s32)data->owner, 0x11);
+                actorAddEffect(effect, (s32)data->owner, 0x11);
             }
         }
         return 1;
@@ -788,8 +788,8 @@ void func_1519E464(Game1CA420Effect *arg0) {
         locals.result = func_1519D030(locals.link->actor, locals.link->value, arg0->timer,
                                arg0->flags & 1, arg0->strength, arg0->mode);
         if (locals.result != 0) {
-            if (func_1514ED3C(locals.link->actor->links, arg0, 0) != 0) {
-                func_1514EC1C(locals.result, (s32)locals.link->actor, 0x10);
+            if (effectListFindByObject(locals.link->actor->links, arg0, 0) != 0) {
+                actorAddEffect(locals.result, (s32)locals.link->actor, 0x10);
             }
         }
     }
@@ -828,7 +828,7 @@ void func_1519E570(u8 *arg0, Game1CA420Event *arg1, u8 arg2) {
     if (arg2 == 0) {
         if (arg1->removed.actor == link->actor ||
             arg1->removed.generation == link->generation) {
-            func_1516972C((void *)arg0);
+            effectNodeDestroy((void *)arg0);
         }
     } else if (arg2 == 0x2D) {
         if (link->actor == arg1->swapped.first) {
@@ -843,7 +843,7 @@ void func_1519E570(u8 *arg0, Game1CA420Event *arg1, u8 arg2) {
 
 void func_1519E61C(void *arg0, s32 arg1, u8 arg2) {
     if ((arg2 == 0) || (arg2 == 9)) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 void func_1519E65C(s32 arg0) {
@@ -912,9 +912,9 @@ void func_1519E818(void *arg0, void *arg1, u8 arg2) {
     if (temp_t6 == 0) {
         if ((*(s32 *)temp_v0 == *(s32 *)arg1) ||
             (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
-            u8 *owner = arg0; // FAKE: redundant alias of arg0 for the func_1516972C call
+            u8 *owner = arg0; // FAKE: redundant alias of arg0 for the effectNodeDestroy call
 
-            func_1516972C(owner);
+            effectNodeDestroy(owner);
             D_800E0920[0] = 0;
         }
     } else if (temp_t6 == 0x2D) {
@@ -928,14 +928,14 @@ void func_1519E818(void *arg0, void *arg1, u8 arg2) {
     }
 }
 /* Call context: func_1514933C: unique active project prototype */
-/* Call context: func_1514EDF0: unique active project prototype */
+/* Call context: actorRemoveEffectsByObject: unique active project prototype */
 
 void func_1519E8CC(void *arg0) {
-    func_1514EDF0(arg0, *(void **)((u8 *)arg0 + 0x28));
+    actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0x28));
     func_1514933C(arg0);
 }
 void func_1519E8F8(void *arg0) {
-    func_1514EDF0(arg0, *(void **)((u8 *)arg0 + 0x28));
+    actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0x28));
     func_15149368(arg0);
 }
 /* Call context: func_1514933C: unique active project prototype */

@@ -182,10 +182,10 @@ void func_1503E260(s32 actorIndex) {
     }
 }
 /* Call context: func_10023A10: unique active project prototype */
-/* Call context: func_1503E5F8: unique active declaration in the allowed source */
+/* Call context: decomposeMatrix: unique active declaration in the allowed source */
 /* Call context: func_150A7A48: unique active declaration in the allowed source */
 void func_10023A10(void *, void *, s32);
-void func_1503E5F8(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void decomposeMatrix(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150A7A48(void *, void *, void *);
 
 void func_150499A0(void *, void *);
@@ -218,7 +218,7 @@ void func_1503E3C4(s32 actorIndex, s32 boneIndex, s32 boneOffset, Game6B320Parti
         matrix[3][3] = 1.0f;
         func_150A7A48((u8 *)matrix, inverse, (u8 *)matrix);
     }
-    func_1503E5F8((u8 *)matrix, (s32)&particle->initial[0], (s32)&particle->initial[1], (s32)&particle->initial[2],
+    decomposeMatrix((u8 *)matrix, (s32)&particle->initial[0], (s32)&particle->initial[1], (s32)&particle->initial[2],
                   (s32)&particle->initial[3], (s32)&particle->initial[4], (s32)&particle->initial[5],
                   (s32)&particle->initial[6], (s32)&particle->initial[7], (s32)&particle->initial[8]);
     particle->position[1] = particle->initial[1];
@@ -253,7 +253,7 @@ void func_150AD8B0(f32 *, f32 *, f32 *);
 f32 func_150AD900(f32 *, f32 *);
 f32 func_150AD930(f32 *);
 
-void func_1503E5F8(u8 *source, s32 outPosX, s32 outPosY, s32 outPosZ,
+void decomposeMatrix(u8 *source, s32 outPosX, s32 outPosY, s32 outPosZ,
                    s32 outAngleX, s32 outAngleY, s32 outAngleZ, s32 outScaleX,
                    s32 outScaleY, s32 outScaleZ) {
     f32 matrix[4][4];
@@ -602,7 +602,6 @@ void func_1503F2B0(s32 actorIndex) {
 }
 void *func_10022EC0(void *, const void *, u32);
 void func_151EFEB8(void *, s32);
-void func_1503E5F8(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_800C3E90;
 
 void func_1503F404(s32 matrix, s32 outPosX, s32 outPosY, s32 outPosZ, s32 outAngleX,
@@ -614,5 +613,5 @@ void func_1503F404(s32 matrix, s32 outPosX, s32 outPosY, s32 outPosZ, s32 outAng
     } else {
         func_10022EC0(matrixCopy, (void *)matrix, 0x40U);
     }
-    func_1503E5F8(matrixCopy, outPosX, outPosY, outPosZ, outAngleX, outAngleY, outAngleZ, outScaleX, outScaleY, outScaleZ);
+    decomposeMatrix(matrixCopy, outPosX, outPosY, outPosZ, outAngleX, outAngleY, outAngleZ, outScaleX, outScaleY, outScaleZ);
 }

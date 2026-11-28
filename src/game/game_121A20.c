@@ -226,7 +226,7 @@ void func_150F4CFC(Game121A20State *arg0, u8 arg1, u8 arg2) {
         arg0->field71 = 0;
         nested->flags |= 5;
     } else if (arg2 == 0x4F) {
-        func_1516972C((u8 *)arg0);
+        effectNodeDestroy((u8 *)arg0);
     }
 }
 

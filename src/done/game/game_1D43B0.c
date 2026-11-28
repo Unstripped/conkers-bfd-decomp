@@ -220,7 +220,7 @@ s32 func_151A73EC(Game1D4140State *arg0) {
     temp_v0 = &arg0->field_170;
     if (arg0->field_64 < 0x20) {
         if (temp_v0->field_4 != 0) {
-            func_1516972C(temp_v0->field_4);
+            effectNodeDestroy(temp_v0->field_4);
             temp_v0->field_4 = 0;
         }
     }
@@ -235,7 +235,7 @@ s32 func_151A743C(Game1D4140State *arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4)
     state = &arg0->field_170;
     arg0->height = arg0->base_height + arg4;
     if (arg0->field_170.field_4 != 0) {
-        func_1516972C(state->field_4);
+        effectNodeDestroy(state->field_4);
         state->field_4 = 0;
     }
     if (state->field_0 < arg0->velocity_y) {

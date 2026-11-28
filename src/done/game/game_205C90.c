@@ -105,7 +105,7 @@ void func_151D8A24(void *arg0) {
         *(u8 *)((u8 *)arg0 + 0x16) = *(u8 *)((u8 *)arg0 + 0x12);
     }
     if (sp23 != 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 /* Call context: func_1501C17C: unique active project prototype */
@@ -160,11 +160,11 @@ void func_151D8C00(void *arg0, u8 *arg1) {
 }
 void func_151D8D5C(void *arg0, s32 arg1, u8 arg2) {
     if (arg2 == 0x58) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
         return;
     }
     if (arg2 == 0x47) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 void func_15169260(void *arg0, s32 arg1, s32 arg2, u8 arg3);

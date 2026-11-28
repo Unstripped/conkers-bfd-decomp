@@ -1993,7 +1993,7 @@ void func_1519986C(CharacterFlamethrowerActor *actor, CharacterFlamethrowerEvent
 
     if (kind == 0 || kind == 2 || kind == 0x26) {
         if (event->removed.identity == state->identity || event->removed.generation == state->generation) {
-            func_1516972C(actor);
+            effectNodeDestroy(actor);
         }
     } else if (kind == 0x2D) {
         actor = (CharacterFlamethrowerActor *)event->replaced.first;
@@ -2035,7 +2035,7 @@ void func_15199980(void *actor) {
     }
     attached = state->unk148;
     if (attached != 0) {
-        func_1516972C(attached);
+        effectNodeDestroy(attached);
     }
     return;
 }

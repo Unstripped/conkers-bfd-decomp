@@ -11,7 +11,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void func_1503E5F8(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void decomposeMatrix(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150A7A48(void *, void *, void *);
 void func_150A7BC0(void *);
 void func_150A8050(void *, f32, f32, f32);
@@ -35,7 +35,7 @@ void func_15048B10(u8 *arg0, void *arg1) {
         f32 sp1D4;
     } locals;
 
-    func_1503E5F8(arg0, (s32)&locals.sp1D4, (s32)&locals.sp1D0,
+    decomposeMatrix(arg0, (s32)&locals.sp1D4, (s32)&locals.sp1D0,
                   (s32)&locals.sp1CC, (s32)&locals.sp1BC,
                   (s32)&locals.sp1B8, (s32)&locals.sp1B4,
                   (s32)&locals.sp1C8, (s32)&locals.sp1C4,

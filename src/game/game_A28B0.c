@@ -1510,7 +1510,7 @@ void func_15079334(void) {
     }
 }
 /* Raw callee sign-extends arg1 to 16 bits and returns its result in v0. */
-extern s32 func_1514D3B0(void *arg0, s16 arg1, s32 arg2, s32 arg3);
+extern s32 actorEffectsCommand(void *arg0, s16 arg1, s32 arg2, s32 arg3);
 
 void func_15079390(void) {
     s32 first;
@@ -1520,7 +1520,7 @@ void func_15079390(void) {
     first = scriptOperand0;
     second = scriptOperand1;
     third = scriptOperand2;
-    func_1514D3B0(currentActor, first, second, third);
+    actorEffectsCommand(currentActor, first, second, third);
 }
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 
@@ -2160,7 +2160,7 @@ void func_1507AF98(void) {
 void func_1507B040(void) {
     currentActor->field_76 = currentActor->field_7A;
 }
-void *func_15072208(void *, s32);
+void *findOwnedActor(void *, s32);
 
 void func_1507B058(void) {
     GameA28B0State *savedActor;
@@ -2168,7 +2168,7 @@ void func_1507B058(void) {
 
     savedActor = currentActor;
     savedIndex = (s32) currentActorIndex;
-    currentActor = func_15072208(currentActor, 0);
+    currentActor = findOwnedActor(currentActor, 0);
     currentActorIndex = (u8) ((s32) ((u8 *) currentActor - (u8 *) &actors) / 812);
     if (currentActor != 0) {
         switch (scriptOperand0) {
@@ -2236,23 +2236,23 @@ void func_1507B280(void) {
         func_1506BAD8(0x12C, 0xBB8);
     }
 }
-/* Call context: func_1506BA4C: unique active project prototype */
+/* Call context: actorPlayCommandSound: unique active project prototype */
 /* Call context: func_1506E46C: unique active project prototype */
-void func_1506BA4C(s32, s32);
+void actorPlayCommandSound(s32, s32);
 
 void func_1507B2CC(void) {
     commandArg = func_1507A3E8();
     if (func_1506E46C((u8 *) currentActor, &commandArg, 0) != 0) {
-        func_1506BA4C(0x12C, 0x708);
+        actorPlayCommandSound(0x12C, 0x708);
     }
 }
-/* Call context: func_1506BA4C: unique active project prototype */
+/* Call context: actorPlayCommandSound: unique active project prototype */
 /* Call context: func_1506E46C: unique active project prototype */
 
 void func_1507B318(void) {
     commandArg = func_1507A3E8();
     if (func_1506E46C((u8 *) currentActor, &commandArg, 0) != 0) {
-        func_1506BA4C(0x12C, 0xBB8);
+        actorPlayCommandSound(0x12C, 0xBB8);
     }
 }
 /* Call context: func_1506BAD8: unique active project prototype */
@@ -2264,13 +2264,13 @@ void func_1507B364(void) {
         func_1506BAD8(0x2BC, 0xFA0);
     }
 }
-/* Call context: func_1506BA4C: unique active project prototype */
+/* Call context: actorPlayCommandSound: unique active project prototype */
 /* Call context: func_1506E46C: unique active project prototype */
 
 void func_1507B3B0(void) {
     commandArg = func_1507A3E8();
     if (func_1506E46C((u8 *) currentActor, &commandArg, 0) != 0) {
-        func_1506BA4C(0x2BC, 0xFA0);
+        actorPlayCommandSound(0x2BC, 0xFA0);
     }
 }
 /* Call context: func_1506BAD8: unique active project prototype */
@@ -2291,13 +2291,13 @@ void func_1507B448(void) {
         func_1506BAD8(0xBE, 0x514);
     }
 }
-/* Call context: func_1506BA4C: unique active project prototype */
+/* Call context: actorPlayCommandSound: unique active project prototype */
 /* Call context: func_1506E46C: unique active project prototype */
 
 void func_1507B494(void) {
     commandArg = func_1507A3E8();
     if (func_1506E46C((u8 *) currentActor, &commandArg, 0) != 0) {
-        func_1506BA4C(0xBE, 0x514);
+        actorPlayCommandSound(0xBE, 0x514);
     }
 }
 /* Call context: func_1506BAD8: unique active project prototype */
@@ -2309,13 +2309,13 @@ void func_1507B4E0(void) {
         func_1506BAD8(0x64, 0x320);
     }
 }
-/* Call context: func_1506BA4C: unique active project prototype */
+/* Call context: actorPlayCommandSound: unique active project prototype */
 /* Call context: func_1506E46C: unique active project prototype */
 
 void func_1507B52C(void) {
     commandArg = func_1507A3E8();
     if (func_1506E46C((u8 *) currentActor, &commandArg, 0) != 0) {
-        func_1506BA4C(0x64, 0x320);
+        actorPlayCommandSound(0x64, 0x320);
     }
 }
 void func_1507B578(void) {

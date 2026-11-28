@@ -9,11 +9,11 @@ struct SequenceRecordState *sequenceChannelRecordById(s32);
 #ifndef PROTO_SKIP_sequenceRecordById
 struct SequenceRecordState *sequenceRecordById(s32);
 #endif
-#ifndef PROTO_SKIP_func_8000B294
-void func_8000B294(struct SequenceRecordState *);
+#ifndef PROTO_SKIP_sequenceClearOwnerRefs
+void sequenceClearOwnerRefs(struct SequenceRecordState *);
 #endif
-#ifndef PROTO_SKIP_func_8000B2F4
-struct SequenceRecordState *func_8000B2F4(s32);
+#ifndef PROTO_SKIP_sequenceRecordAlloc
+struct SequenceRecordState *sequenceRecordAlloc(s32);
 #endif
 #ifndef PROTO_SKIP_func_8000B3D4
 void func_8000B3D4(struct SequenceRecordState *, struct SequenceRecordState *);
@@ -72,11 +72,11 @@ void func_8000CBA8(s32);
 #ifndef PROTO_SKIP_func_8000CBF0
 void func_8000CBF0(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000CC54
-void func_8000CC54(s32);
+#ifndef PROTO_SKIP_sequenceChannelApplyVolume
+void sequenceChannelApplyVolume(s32);
 #endif
-#ifndef PROTO_SKIP_func_8000CD40
-s32 func_8000CD40(s32, s32, s32);
+#ifndef PROTO_SKIP_approachValue
+s32 approachValue(s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_8000CDA0
 s32 func_8000CDA0(u8, struct SequenceRecordState *);

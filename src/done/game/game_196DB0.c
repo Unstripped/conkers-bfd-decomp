@@ -56,7 +56,7 @@ void func_15169988(void *arg0) {
     if (temp_v1 != 0) {
         temp_v1 -= frameTicks;
         if (temp_v1 <= 0) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
             return;
         }
         *(s16 *)((u8 *)arg0 + 0x24) = temp_v1;

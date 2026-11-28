@@ -129,7 +129,7 @@ void func_1517A1EC(Game1A7490Motion *arg0) {
     arg0->timerA6 = fade;
     if (arg0->fadeB3 == 0 ||
         ((phase = arg0->phaseB2) != 0 && (phase & 0xF) == (phase >> 4))) {
-        func_1516972C((u8 *)arg0);
+        effectNodeDestroy((u8 *)arg0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1517A1EC */
@@ -271,7 +271,7 @@ void func_1517A84C(u8 *arg0) {
         *(s8 *)(arg0 + 0xB3) = (s32)((u32)remaining_time << 8) / 60;
         return;
     }
-    func_1516972C(arg0);
+    effectNodeDestroy(arg0);
 }
 extern s16 D_800DD450;
 

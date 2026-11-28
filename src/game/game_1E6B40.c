@@ -279,7 +279,7 @@ void func_151B9CB0(u8 *arg0) {
     remaining = controller->lifetime;
     remaining -= frameTicks;
     if (remaining < 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
         return;
     }
     *(s16 *)(arg0 + 0x2A) = remaining;

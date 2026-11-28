@@ -21,7 +21,7 @@ void func_150FC974(void *arg0) {
     void **field_38 = (void **)((u8 *)arg0 + 0x38);
 
     if (*field_38 != 0) {
-        func_1516972C(*field_38);
+        effectNodeDestroy(*field_38);
     }
 }
 void func_150FC9A4(void *arg0) {

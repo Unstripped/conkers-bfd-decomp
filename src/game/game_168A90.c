@@ -112,7 +112,7 @@ void func_1513B798(void *arg0) {
         ret = 1;
     }
     if (ret) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 typedef struct {
@@ -252,7 +252,7 @@ void *func_1513BAE8(void) {
     ret = func_1513B5E0((s8 *)&sp38, 1, 0x14, 0xFF, 1);
     if (ret != NULL) {
         if (ret->size != 0x1180) {
-            func_1516972C(ret);
+            effectNodeDestroy(ret);
         } else {
             func_10022EC0((u8 *)ret + ret->size + 0xF8, &sp24, 0x14);
         }

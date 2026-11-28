@@ -22,19 +22,19 @@ void func_15101090(void *arg0) {
         func_100111C8(*(u16 *)(p + 0x90));
     }
     if (*(void **)(p + 0x28) != NULL) {
-        func_1516972C(*(void **)(p + 0x28));
+        effectNodeDestroy(*(void **)(p + 0x28));
     }
     if (*(void **)(p + 0x2C) != NULL) {
-        func_1516972C(*(void **)(p + 0x2C));
+        effectNodeDestroy(*(void **)(p + 0x2C));
     }
     if (*(void **)(p + 0x24) != NULL) {
-        func_1516972C(*(void **)(p + 0x24));
+        effectNodeDestroy(*(void **)(p + 0x24));
     }
     if (*(void **)(p + 0x30) != NULL) {
-        func_1516972C(*(void **)(p + 0x30));
+        effectNodeDestroy(*(void **)(p + 0x30));
     }
     if (*(void **)(p + 0x34) != NULL) {
-        func_1516972C(*(void **)(p + 0x34));
+        effectNodeDestroy(*(void **)(p + 0x34));
     }
     func_1513CA6C(arg0);
 }

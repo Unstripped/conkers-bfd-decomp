@@ -174,7 +174,7 @@ void func_150E3514(u8 *arg0) {
                       (s32) *(f32 *) (arg0 + 0x30),
                       0x3E8, 0x1770);
     }
-    func_1516972C(arg0);
+    effectNodeDestroy(arg0);
 }
 extern u8 effectListHeads[];
 extern s8 effectTraversalDepth;

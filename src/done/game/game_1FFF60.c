@@ -88,7 +88,7 @@ typedef struct Game1FFF60Attachment {
 } Game1FFF60Attachment;
 
 void *func_10022EC0(void *, const void *, u32);
-void func_151D3308(Game1FFF60Motion *);
+void motionLinkToParent(Game1FFF60Motion *);
 
 void *func_151D2BA4(s32 data, void *position, s32 extraSize, u8 arg3, s32 arg4) {
     Game1FFF60Motion *motion;
@@ -99,7 +99,7 @@ void *func_151D2BA4(s32 data, void *position, s32 extraSize, u8 arg3, s32 arg4) 
     }
     func_10022EC0((u8 *)motion + 0x10, (void *)data, 0x24);
     motion->result = *(Vec3f *)position;
-    func_151D3308(motion);
+    motionLinkToParent(motion);
     return motion;
 }
 
@@ -116,7 +116,7 @@ void func_151D2C40(Game1FFF60Motion *motion) {
     source = motion->source;
     if ((source->valid == 0) || (source->id == 0xFF) || (source->owner != motion->owner) ||
         (source->frames == 0) || ((source->flags & 0xF) == 0xF)) {
-        func_1516972C(motion);
+        effectNodeDestroy(motion);
         return;
     }
     frame = (s32)(source->frames + (motion->frame << 6));
@@ -128,20 +128,20 @@ void func_151D2C40(Game1FFF60Motion *motion) {
                 D_8008FC48[motion->endCallback](motion, &position);
             }
             motion->state = 0;
-            func_1516972C(motion);
+            effectNodeDestroy(motion);
             return;
         }
     }
     if ((motion->updateCallback != -1) && (D_8008FC40[motion->updateCallback](motion, &position) == 0)) {
-        func_1516972C(motion);
+        effectNodeDestroy(motion);
         return;
     }
     motion->result = position;
 }
-void func_151D3354(Game1FFF60Motion *);
+void motionUnlink(Game1FFF60Motion *);
 
 void func_151D2DAC(Game1FFF60Motion *motion) {
-    func_151D3354(motion);
+    motionUnlink(motion);
 }
 
 void func_151D2DCC(void *effect) {
@@ -149,7 +149,7 @@ void func_151D2DCC(void *effect) {
 
     func_151D2DAC(obj);
     if (obj->state != 0) {
-        func_1516972C((void *)obj->state);
+        effectNodeDestroy((void *)obj->state);
     }
     func_15169804(obj);
 }
@@ -175,7 +175,7 @@ void func_151D2E5C(void *effect, void *payload, u8 code) {
         owner_id = *(u8 *)((u8 *)effect + 0x14);
         message_id = *(u8 *)((u8 *)payload + 4);
         if ((temp_v0 == temp_v1) || (message_id == owner_id)) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     } else if (code == 0x2D) {
         temp_v0 = *(s32 *)payload;
@@ -220,7 +220,7 @@ void func_151D2F90(Game1FFF60Attachment *attachment) {
     flags = attachment->flags;
     previousMode = flags & 2;
     if (actor->valid == 0 || actor->id == 0xFF || actor->owner != attachment->owner) {
-        func_1516972C(attachment);
+        effectNodeDestroy(attachment);
         return;
     }
     if (actor->frames != 0 && (actor->flags & 0xF) != 0xF) {
@@ -237,7 +237,7 @@ void func_151D2F90(Game1FFF60Attachment *attachment) {
             if (callback != -1) {
                 D_8008FC58[callback](attachment);
             }
-            func_1516972C(attachment);
+            effectNodeDestroy(attachment);
             return;
         }
     }
@@ -251,7 +251,7 @@ void func_151D2F90(Game1FFF60Attachment *attachment) {
     }
     callback = attachment->updateCallback;
     if (callback != -1 && D_8008FC4C[callback](attachment) == 0) {
-        func_1516972C(attachment);
+        effectNodeDestroy(attachment);
     }
 }
 extern void (*D_8008FC48[])(void *, void *);
@@ -272,10 +272,10 @@ void func_151D3130(Game1FFF60Attachment *attachment) {
             D_8008FC48[node->endCallback](node, &node->result);
         }
         node->state = 0;
-        func_1516972C(node);
+        effectNodeDestroy(node);
         node = next;
     }
-    func_1514EDF0(attachment, attachment->source);
+    actorRemoveEffectsByObject(attachment, attachment->source);
 }
 void func_151D3130(Game1FFF60Attachment *arg0);
 
@@ -311,7 +311,7 @@ void func_151D324C(void *effect, void *payload, u8 code) {
         callback(effect, payload, code);
     }
 }
-void func_151D3308(Game1FFF60Motion *motion) {
+void motionLinkToParent(Game1FFF60Motion *motion) {
     Game1FFF60Attachment *parent;
     Game1FFF60Motion *head;
 
@@ -331,7 +331,7 @@ void func_151D3308(Game1FFF60Motion *motion) {
     }
 }
 
-void func_151D3354(Game1FFF60Motion *motion) {
+void motionUnlink(Game1FFF60Motion *motion) {
     Game1FFF60Attachment *parent;
 
     if (motion->parent != NULL) {
@@ -353,7 +353,7 @@ void func_151D3354(Game1FFF60Motion *motion) {
 void func_151D33B8(Game1FFF60Attachment *attachment) {
     if (attachment->count > 0) {
         do {
-            func_1516972C(attachment->head);
+            effectNodeDestroy(attachment->head);
         } while (attachment->count > 0);
     }
 }
@@ -369,7 +369,7 @@ void func_151D33FC(void *effect, void *payload) {
     owner = *(u8 *)((u8 *)effect + 0x14);
     messageOwner = *(u8 *)((u8 *)payload + 4);
     if ((source == messageActor) || (owner == messageOwner)) {
-        func_1516972C(effect);
+        effectNodeDestroy(effect);
     }
 }
 extern void func_15169260(s32 *arg0, s32 arg1, s32 arg2, u8 arg3);

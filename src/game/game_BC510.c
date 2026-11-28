@@ -52,7 +52,7 @@ typedef struct GameBC510Node {
 
 void *func_10003C40(s32, s32, s32, s32);
 void func_151EFEB8(void *, s32);
-void func_1503E5F8(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void decomposeMatrix(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern u8 D_800D2456;
@@ -76,7 +76,7 @@ void func_1508F7BC(void) {
     D_800D245C = node;
     func_151EFEB8(matrix, (s32)&D_800D2590[(D_800D2456 << 7) +
                                           ((drawBufferIndex ^ 1) << 6)]);
-    func_1503E5F8((u8 *)matrix, (s32)&node->field84[0],
+    decomposeMatrix((u8 *)matrix, (s32)&node->field84[0],
                   (s32)&node->field84[1], (s32)&node->field84[2],
                   (s32)&node->field9C[0], (s32)&node->field9C[1],
                   (s32)&node->field9C[2], (s32)&unused, (s32)&unused,

@@ -272,12 +272,12 @@ void func_1519F400(void *arg0) {
     temp_a0 = *(Game1CC440State **)((u8 *)temp_s0 + 4);
     if (temp_a0 != 0) {
         func_151A0928(temp_a0);
-        func_1516972C(*(void **)((u8 *)temp_s0 + 4));
+        effectNodeDestroy(*(void **)((u8 *)temp_s0 + 4));
     }
     temp_a0 = *(Game1CC440State **)((u8 *)temp_s0 + 0xC);
     if (temp_a0 != 0) {
         func_151A0928(temp_a0);
-        func_1516972C(*(void **)((u8 *)temp_s0 + 0xC));
+        effectNodeDestroy(*(void **)((u8 *)temp_s0 + 0xC));
     }
 }
 void func_1519F48C(Game1CC440State *arg0) {
@@ -454,6 +454,6 @@ void func_151A09B4(void *arg0, void *arg1, u8 arg2) {
     if ((arg2 == 0) && ((temp_v0 == *(void **)arg1) ||
         (*(u8 *)((u8 *)temp_v0 + 0x3B) == *(u8 *)((u8 *)arg1 + 4)))) {
         func_151A0928(arg0);
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }

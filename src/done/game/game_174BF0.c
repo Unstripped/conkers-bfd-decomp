@@ -27,7 +27,7 @@ void func_15147740(u8 *arg0) {
     }
     type = arg0[0x2F];
     if (type >= 0xF) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
         return;
     }
     behaviour = type;
@@ -38,7 +38,7 @@ void func_15147740(u8 *arg0) {
     }
     effect = arg0[0x30];
     if (effect >= 0x12) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
         return;
     }
     if (effect != 0 && done == 0) {
@@ -49,7 +49,7 @@ void func_15147740(u8 *arg0) {
     if (*(u16 *)(arg0 + 0x1E) & 0x10) {
         light = *(s8 *)(arg0 + 0x24);
         if (light < -1 || light >= 8) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
             return;
         }
         if (light != -1 && done == 0) {
@@ -59,7 +59,7 @@ void func_15147740(u8 *arg0) {
         }
     }
     if (done != 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 void func_151478D0(u8 *arg0) {
@@ -211,7 +211,7 @@ s32 func_15147C4C(s32 arg0, u8 *arg1, s16 arg2) {
     arg0 = func_151462C8(arg0, arg1 + 0x34, 0, 0, 0, arg2, arg1 + 0x54, 2, (*(u16 *)(arg1 + 0x1E) & 0x20) ? *(s32 *)(arg1 + 0x28) : 0);
     index = arg1[0x31];
     if (index >= 0x13) {
-        func_1516972C(arg1);
+        effectNodeDestroy(arg1);
         return arg0;
     }
     if (index != 0) {

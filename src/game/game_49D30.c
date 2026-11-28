@@ -500,7 +500,7 @@ void func_1501DE18(s32 set) {
 void func_1501DE18(s32);
 s32 func_100127D0(void);
 void func_151F2BA8(void);
-void *func_15072208(void *, s32);
+void *findOwnedActor(void *, s32);
 void func_15060F28(u8 *, s32);
 void func_1000E17C(void);
 extern u8 D_800C35A9;
@@ -523,7 +523,7 @@ void func_1501DF04(s32 set) {
     if (func_100127D0() != 0) {
         func_151F2BA8();
     }
-    found = func_15072208(actors, 0);
+    found = findOwnedActor(actors, 0);
     if (found != 0) {
         func_15060F28(found, 0);
     }

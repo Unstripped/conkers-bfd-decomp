@@ -54,7 +54,7 @@ void func_1519EA04(Game1CBE20Effect *arg0) {
                 owner = arg0->owner;
                 owner->effect = 0;
             }
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     }
 }

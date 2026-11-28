@@ -460,10 +460,10 @@ void func_151C1570(void *effect) {
     Game1ED0F0Sub170 *sub = (Game1ED0F0Sub170 *)((u8 *)effect + 0x170);
 
     if (sub->unk80 != NULL) {
-        func_1516972C(sub->unk80);
+        effectNodeDestroy(sub->unk80);
     }
     if (sub->unk84 != NULL) {
-        func_1516972C(sub->unk84);
+        effectNodeDestroy(sub->unk84);
     }
     if (sub->unk88 != NULL) {
         s32 *p = &sub->unk88->unk110;
@@ -471,7 +471,7 @@ void func_151C1570(void *effect) {
         *p = 0;
     }
     if (sub->unk8C != NULL) {
-        func_1516972C(sub->unk8C);
+        effectNodeDestroy(sub->unk8C);
     }
     func_1000FD38(func_151C110C, (s32)effect, 0);
 }

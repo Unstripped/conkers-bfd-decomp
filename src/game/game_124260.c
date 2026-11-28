@@ -245,13 +245,13 @@ void func_150F7310(void *arg0, void *arg1, u8 arg2) {
         }
         if (temp_a2[4] == ((u8 *)arg1)[4]) {
         hit:
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else {
         func_15149514((s32) arg1, arg2, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) arg0);
     }
 }
-/* Call context: func_1514EDF0: unique active project prototype */
+/* Call context: actorRemoveEffectsByObject: unique active project prototype */
 
 void func_150F739C(u8 *arg0) {
     s32 var_s0;
@@ -264,12 +264,12 @@ void func_150F739C(u8 *arg0) {
     do {
         temp_a0 = ((void **)(state + 8))[var_s0];
         if (temp_a0 != 0) {
-            func_1516972C(temp_a0);
+            effectNodeDestroy(temp_a0);
         }
         var_s0++;
         var_s0 &= 0xFF;
     } while (var_s0 < 2);
-    func_1514EDF0(arg0, *(void **)state);
+    actorRemoveEffectsByObject(arg0, *(void **)state);
 }
 void func_150F740C(void *arg0) {
     func_150F739C(arg0);

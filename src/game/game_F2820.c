@@ -83,17 +83,17 @@ void func_150C54C0(GameF2820State *arg0) {
     D_800887C0[temp_v0](arg0);
 }
 /* Call context: func_150C5430: unique active project prototype */
-/* Call context: func_1514EDF0: unique active project prototype */
+/* Call context: actorRemoveEffectsByObject: unique active project prototype */
 
 void func_150C5510(void *arg0) {
-    func_1514EDF0(arg0, *(void **)((u8 *)arg0 + 0xC8));
+    actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0xC8));
     func_150C5430(arg0);
 }
 /* Call context: func_150C5450: unique active project prototype */
-/* Call context: func_1514EDF0: unique active project prototype */
+/* Call context: actorRemoveEffectsByObject: unique active project prototype */
 
 void func_150C553C(void *arg0) {
-    func_1514EDF0(arg0, *(void **)((u8 *)arg0 + 0xC8));
+    actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0xC8));
     func_150C5450(arg0);
 }
 extern s32 (*D_80088760[])(u8 *);
@@ -128,7 +128,7 @@ void func_150C5568(u8 *arg0) {
             }
         }
         if (removed) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     }
 }
@@ -171,13 +171,13 @@ s32 func_150C5BD4(void *arg0) {
     }
     return 1;
 }
-s32 func_1514D3B0(void *arg0, s16 arg1, s32 arg2, s32 arg3);
+s32 actorEffectsCommand(void *arg0, s16 arg1, s32 arg2, s32 arg3);
 
 void func_150C5C74(void *arg0) {
-    func_1514D3B0(arg0, 0x15, 1, 0);
+    actorEffectsCommand(arg0, 0x15, 1, 0);
 }
 void func_150C5C9C(void *arg0) {
-    func_1514D3B0(arg0, 0x15, 2, 0);
+    actorEffectsCommand(arg0, 0x15, 2, 0);
 }
 extern void (*D_800887C8[])(void *, void *, u8);
 
@@ -198,7 +198,7 @@ void func_150C5D0C(void *arg0, void *arg1, u8 arg2) {
     if (temp_v0 == 0) {
         if (*(s32 *)temp_a3 == *(s32 *)arg1 ||
             (*(u8 *)(temp_a3 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C((u8 *)arg0);
+            effectNodeDestroy((u8 *)arg0);
         }
     } else if (temp_v0 == 0x2D) {
         if (*(s32 *)arg1 == *(s32 *)temp_a3) {

@@ -159,7 +159,7 @@ void func_151D7538(void *arg0, void *arg1, u8 arg2) {
         }
         if (temp_a2[4] == ((u8 *)arg1)[4]) {
         hit:
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else {
         func_15149514((s32) arg1, arg2, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) arg0);

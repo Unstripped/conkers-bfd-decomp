@@ -2630,7 +2630,7 @@ typedef struct Game83300CleanupActor {
     s32 allocation324;
 } Game83300CleanupActor;
 
-s32 func_1514D310(void *);
+s32 actorReleaseEffects(void *);
 void func_151695F0(void *, u8);
 void func_15084558(void *);
 void func_150626EC(s32, s32);
@@ -2654,7 +2654,7 @@ void func_15060F28(u8 *arg0, s32 arg1) {
     u8 *effect;
 
     actor = (Game83300CleanupActor *)arg0;
-    func_1514D310(arg0);
+    actorReleaseEffects(arg0);
     func_151695F0(arg0, 0);
     if (actor->kind != 2 && actor->kind != 3) {
         func_15084558(arg0);
@@ -2703,7 +2703,7 @@ clear_entry:
     allocation = actor->allocation1D8;
     if (allocation != 0) func_10004074(allocation);
     effect = actor->effect;
-    if (effect != 0) func_1516972C(effect);
+    if (effect != 0) effectNodeDestroy(effect);
     if (actor->viewAllocations[0] != 0) {
         arg1 = 0;
         if (maxPlayerIndex >= 0) {
@@ -3436,11 +3436,11 @@ void func_15062800(Game83300SwapActor *arg0, Game83300SwapActor *arg1) {
     arg1->child->field197 = 0;
     func_15033EC4(arg1->generation, arg0->generation);
     if (arg1->effect != 0) {
-        func_1516972C(arg1->effect);
+        effectNodeDestroy(arg1->effect);
         arg1->effect = 0;
     }
     if (arg0->effect != 0) {
-        func_1516972C(arg0->effect);
+        effectNodeDestroy(arg0->effect);
         arg0->effect = 0;
     }
     func_150615DC(arg1);

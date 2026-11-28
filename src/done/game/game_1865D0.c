@@ -125,8 +125,8 @@ s32 func_15159370(void *arg0, s8 *arg1) {
     }
     return var_v1;
 }
-/* Call context: func_1514ECE0: unique active declaration in the allowed source */
-s32 func_1514ECE0();
+/* Call context: effectListFindByKind: unique active declaration in the allowed source */
+s32 effectListFindByKind();
 
 u8 func_1515942C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
     s32 actual;
@@ -141,7 +141,7 @@ u8 func_1515942C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
     void *temp_a1;
 
     var_t2 = 0;
-    if (func_1514ECE0(*(s32 *)((u8 *)arg0 + 0x2F4), 0x13, &sp38) == 0) {
+    if (effectListFindByKind(*(s32 *)((u8 *)arg0 + 0x2F4), 0x13, &sp38) == 0) {
         return 0U;
     }
     temp_a1 = *(void **)((u8 *)sp38 + 0x10);
@@ -664,13 +664,12 @@ typedef struct Game1865D0State {
     s32 field_2F4;
 } Game1865D0State;
 
-s32 func_1514ECE0();
 
 s32 func_1515A920(Game1865D0State *arg0, s32 *arg1) {
     void *sp1C;
     s32 temp_v1;
 
-    if (func_1514ECE0(arg0->field_2F4, 0x13, &sp1C, arg0) == 0) {
+    if (effectListFindByKind(arg0->field_2F4, 0x13, &sp1C, arg0) == 0) {
         return 0;
     }
     temp_v1 = *(s32 *)((u8 *)sp1C + 0x10);

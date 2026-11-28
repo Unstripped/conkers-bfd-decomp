@@ -103,7 +103,7 @@ void func_151B3184(HoltenRopeEffect *arg0) {
         }
     }
     if (finished != 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/holtenrope/func_151B32C8.s")

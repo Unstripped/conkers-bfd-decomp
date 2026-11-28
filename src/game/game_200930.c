@@ -846,7 +846,7 @@ void func_151D4C38(u8 *arg0, void *arg1, u8 arg2) {
 
     if (arg2 == 0x3C) {
         if ((*(s32 *)p == *(s32 *)arg1) || (p[4] == ((u8 *)arg1)[4])) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 4) {
         if ((*(s32 *)p == *(s32 *)arg1) || (p[4] == ((u8 *)arg1)[4])) {

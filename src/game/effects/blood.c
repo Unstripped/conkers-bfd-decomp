@@ -195,7 +195,7 @@ void *func_1513418C(void *template, s32 extraSize, u8 arg2, s32 arg3) {
         owner = drip->field1C;
         if ((*(s32 *)owner == 0) ||
             (drip->field18 != *(u8 *)((u8 *)owner + 0x3B))) {
-            func_1516972C(drip);
+            effectNodeDestroy(drip);
             return (void *)0;
         }
         bones = *(u8 **)((u8 *)owner + 0x1D4);
@@ -254,7 +254,7 @@ void func_151342BC(BloodDrip *drip) {
     } else {
         if (flags & 2) {
             if ((*(s32 *)drip->field1C == 0) || (*(s32 *)drip->field1C == 8) || (drip->field18 != *((u8 *)drip->field1C + 0x3B))) {
-                func_1516972C(drip);
+                effectNodeDestroy(drip);
                 return;
             }
             bones = *(u8 **)((u8 *)drip->field1C + 0x1D4);
@@ -311,7 +311,7 @@ void func_151342BC(BloodDrip *drip) {
         }
     }
     if (dead) {
-        func_1516972C(drip);
+        effectNodeDestroy(drip);
     }
 }
 s32 func_151346D0(s32 arg0, void *drip, s32 arg2) {
@@ -379,17 +379,17 @@ void func_151347CC(Blood347CCState *effect, Blood347CCEvent *event, u8 eventKind
     if ((eventKind == 0) || (eventKind == 3)) {
         if ((event->field00 == effect->field1C) ||
             (effect->field18 == event->field04.bytes[0])) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     } else if (temp_v0 == 0x11) {
         if ((effect->field3D == 5) &&
             ((event->field00 == effect->field1C) ||
              (effect->field18 == event->field04.bytes[0]))) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     } else if (temp_v0 == 0x16) {
         if ((s32)event == effect->field1C) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     } else if (temp_v0 == 0x2D) {
         temp_v0 = event->field00;
@@ -467,7 +467,7 @@ void func_151349D0(BloodTrail *trail) {
     position[2] = *trail->z;
     if (trail->flags & 4) {
         if ((trail->callback != -1) && (D_80089B18[trail->callback](trail) == 0)) {
-            func_1516972C(trail);
+            effectNodeDestroy(trail);
             return;
         }
     }
@@ -509,7 +509,7 @@ void func_151349D0(BloodTrail *trail) {
     if (trail->flags & 1) {
         trail->lifetime -= frameTicks;
         if (trail->lifetime < 0) {
-            func_1516972C(trail);
+            effectNodeDestroy(trail);
         }
     }
 }
@@ -657,7 +657,7 @@ void func_15135480(void *arg0, s32 *arg1, u8 arg2) {
             current = *(s32 *)((u8 *)arg0 + 0x1C);
             if ((arg1[0] == current) ||
                 (*((u8 *)arg1 + 4) == *((u8 *)arg0 + 0x18))) {
-                func_1516972C(arg0);
+                effectNodeDestroy(arg0);
             }
         }
         break;
@@ -670,17 +670,17 @@ void func_1513555C(void *effect, void *event, u8 eventKind) {
     if (((eventKind == 0) || (eventKind == 0x12)) &&
         ((*(void **)event == *(void **)((u8 *)effect + 0x1C)) ||
          (*(u8 *)((u8 *)event + 4) == *(u8 *)((u8 *)effect + 0x18)))) {
-        func_1516972C(effect);
+        effectNodeDestroy(effect);
     }
 }
-/* Call context: func_1516972C: unique active declaration in the allowed source */
+/* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
 void func_151355B8(struct102 *effect, s32 *event, u8 eventKind) {
     switch (eventKind) {
     case 0:
         if ((event[0] == *(s32 *)((s32)effect + 0x1C)) ||
             (*(u8 *)((s32)event + 4) == *(u8 *)((s32)effect + 0x18))) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
         break;
     case 3:

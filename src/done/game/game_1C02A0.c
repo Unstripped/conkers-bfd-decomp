@@ -139,7 +139,7 @@ void func_15193234(void *arg0, void *arg1, u8 arg2) {
 
         if ((temp_v1 == *(s32 *)temp_v0) ||
             (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C((u8 *)arg0);
+            effectNodeDestroy((u8 *)arg0);
         }
     }
 }
@@ -164,7 +164,7 @@ void func_151932E0(void *arg0, void *arg1, u8 arg2) {
 
         if ((temp_v1 == *(s32 *)temp_v0) ||
             (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C((u8 *)arg0);
+            effectNodeDestroy((u8 *)arg0);
         }
     }
 }

@@ -116,6 +116,6 @@ void func_151A6AB8(void *arg0) {
     func_1000FD38(&D_1000EF40, *(void **)((u8 *)arg0 + 0x110), 0, arg0);
     temp_a0 = *(void **)((u8 *)arg0 + 0x120);
     if (temp_a0 != 0) {
-        func_1516972C(temp_a0);
+        effectNodeDestroy(temp_a0);
     }
 }

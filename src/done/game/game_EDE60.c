@@ -46,7 +46,7 @@ void func_150C0A48(u8 *arg0) {
         entries = list->entries;
         do {
             offset = index * sizeof(GameEDE60ResourceEntry);
-            func_1516972C(((GameEDE60ResourceEntry *)((u8 *)entries + offset))->resource);
+            effectNodeDestroy(((GameEDE60ResourceEntry *)((u8 *)entries + offset))->resource);
             entries = list->entries;
             index = ((GameEDE60ResourceEntry *)((u8 *)entries + offset))->next_index;
         } while (index != -1);
@@ -251,7 +251,7 @@ void func_150C0C38(GameEDE60Emitter *arg0) {
         arg0->timer -= frameTicks;
         if (arg0->timer < 0) kill = 1;
     }
-    if (kill) func_1516972C(arg0);
+    if (kill) effectNodeDestroy(arg0);
 }
 void func_150C1198(u8 *arg0) {
     GameEDE60ResourceList *list;

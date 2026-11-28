@@ -51,7 +51,7 @@ enum {
 };
 
 void func_15141970(void **object) {
-    func_1514EDF0(object, object[0xB]);
+    actorRemoveEffectsByObject(object, object[0xB]);
 }
 void func_15141990(void **object) {
     func_15141970(object);
@@ -72,7 +72,7 @@ void func_151419D0(void *entity, u8 *pair, u8 event) {
     if (event == 0) {
         first = *(s32 *)pair;
         if ((first == *(s32 *)(link + 4)) || (link[8] == pair[4])) {
-            func_1516972C(entity);
+            effectNodeDestroy(entity);
         }
     } else if (event == 0x2D) {
         if (*(s32 *)pair == *(s32 *)(link + 4)) {
@@ -88,7 +88,7 @@ s32 func_1510F8CC(s32);
 s32 func_15141C0C(void *);
 s32 func_15141CC0(u32);
 void func_15141E38(void *, s32);
-s32 func_1514ECE0(void *, s16, void **);
+s32 effectListFindByKind(void *, s16, void **);
 extern u8 multiplayerActive;
 extern s32 D_8008A084[];
 extern s32 D_8008A0B4[];
@@ -123,7 +123,7 @@ void func_15141A7C(void *arg0, s32 arg1) {
         }
     }
     current = *(void **)(actor + 0x2F4);
-    if (func_1514ECE0(current, 0x1A, &current) != 0) {
+    if (effectListFindByKind(current, 0x1A, &current) != 0) {
         do {
             object = *(u8 **)((u8 *)current + 0x10);
             entry = &D_8008A0B4[*(s32 *)(object + 0x28) * 2];
@@ -133,7 +133,7 @@ void func_15141A7C(void *arg0, s32 arg1) {
             }
             next = *(void **)((u8 *)current + 0x14);
             current = next;
-        } while (func_1514ECE0(next, 0x1A, &current) != 0);
+        } while (effectListFindByKind(next, 0x1A, &current) != 0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15141A7C */
@@ -243,7 +243,6 @@ void func_15141DA4(s32 actorAddress, s32 selectorCallbackIndex, s32 effectHandle
         }
     }
 }
-s32 func_1514ECE0(void *, s16, void **);
 void *func_10022EC0(void *, const void *, u32);
 
 void func_15141E38(void *actor, s32 handlerIndex) {
@@ -252,7 +251,7 @@ void func_15141E38(void *actor, s32 handlerIndex) {
 
     current = *(void **)((u8 *)actor + 0x2F4);
     found = 0;
-    if (func_1514ECE0(current, 0x1A, &current) != 0) {
+    if (effectListFindByKind(current, 0x1A, &current) != 0) {
         do {
             u8 *obj;
             s32 *entry;
@@ -264,7 +263,7 @@ void func_15141E38(void *actor, s32 handlerIndex) {
                 *(s16 *)(obj + 0xE) = entry[1];
             }
             current = *(void **)((u8 *)current + 0x14);
-        } while (func_1514ECE0(current, 0x1A, &current) != 0);
+        } while (effectListFindByKind(current, 0x1A, &current) != 0);
     }
     if (found == 0) {
         u8 *created;
@@ -281,7 +280,7 @@ void func_15141E38(void *actor, s32 handlerIndex) {
                                1, 0x32, 0xC, 0xFF, 1);
         if (created != 0) {
             func_10022EC0(created + 0x28, &packet, 0xC);
-            func_1514EC1C((s32)created, (s32)actor, 0x1A);
+            actorAddEffect((s32)created, (s32)actor, 0x1A);
         }
     }
 }

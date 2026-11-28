@@ -29,7 +29,7 @@ void func_150DDED0(void *arg0) {
         *(s8 *)((u8 *)object + 0x28) = 3;
         break;
     default:
-        func_1516972C(object);
+        effectNodeDestroy(object);
         break;
     }
 }

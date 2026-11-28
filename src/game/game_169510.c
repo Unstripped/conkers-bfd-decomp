@@ -95,8 +95,8 @@ void func_1513C060(u8 *effect) {
     if (expired != 0) {
         callback = effect[0x81];
         if (callback != 0) {
-            if (effectExpireCallbacks[callback](effect) != 0) func_1516972C(effect);
-        } else func_1516972C(effect);
+            if (effectExpireCallbacks[callback](effect) != 0) effectNodeDestroy(effect);
+        } else effectNodeDestroy(effect);
     }
 }
 
@@ -209,7 +209,7 @@ void *func_1513C650(s32 descriptor, u8 updateCallback, u8 expireCallback, s32 ar
     }
     if (func_1513E2AC(object, 0, arg3, posX, posY, posZ, width, depth,
                       (s32)angle) == 0) {
-        func_1516972C(object);
+        effectNodeDestroy(object);
         return 0;
     }
     return object;
@@ -227,7 +227,7 @@ void *func_1513C73C(s32 descriptor, u8 updateCallback, u8 expireCallback, s32 ar
     }
     if (func_1513E2AC(effect, 0, arg3, posX, posY, posZ, width, depth,
                       angle) == 0) {
-        func_1516972C(effect);
+        effectNodeDestroy(effect);
         return 0;
     }
     return effect;
@@ -244,7 +244,7 @@ void *func_1513C804(s32 descriptor, s32 unused, u8 updateCallback, u8 expireCall
     }
     if (func_1513E2AC(result, 0, arg4, posX, posY, posZ, width, depth,
                       angle) == 0) {
-        func_1516972C(result);
+        effectNodeDestroy(result);
         return 0;
     }
     return result;
@@ -532,7 +532,7 @@ void func_1513CFE4(void *effect) {
                 if (effectExpireCallbacks2[callback](effect) != 0) expired = 0;
             }
         }
-        if (expired != 0) func_1516972C(effect);
+        if (expired != 0) effectNodeDestroy(effect);
     }
 }
 typedef struct Game169510Effect {
@@ -662,7 +662,7 @@ void *func_1513D594(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
     if ((effect != 0) &&
         (func_1513D6FC((u8 *)effect + 0x110, arg6, arg7, arg8,
                        arg9, arg10, arg13) == 0)) {
-        func_1516972C((void *)effect);
+        effectNodeDestroy((void *)effect);
         return 0;
     }
     return (void *)effect;
@@ -856,7 +856,7 @@ void func_1513E084(void *effect, void *message, u8 event) {
     if (event == 0x1A) {
         if ((*(s32 *)message == *(s32 *)state) ||
             (*(u8 *)((u8 *)message + 4) == *(u8 *)(state + 4))) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
         return;
     }

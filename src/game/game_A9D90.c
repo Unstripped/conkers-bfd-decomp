@@ -581,7 +581,7 @@ typedef struct GameA9D90Spawn {
 } GameA9D90Spawn;
 
 void func_1507DB44(void *, s32);
-s32 *func_1507515C(s32);
+s32 *findFirstActiveOwnedActor(s32);
 void func_150AEB9C(void *);
 void func_150B0348(void *, s32, s32);
 void func_150B7B40(void *, s32, s32);
@@ -664,7 +664,7 @@ s32 func_1507D754(GameA9D90Actor *arg0) {
             if (currentLevel == 0x23) {
                 spawn = func_151149AC(1);
             }
-            target = func_1507515C((s32)arg0);
+            target = findFirstActiveOwnedActor((s32)arg0);
             if (target != NULL && D_800C35EA != 1) {
                 func_15136C3C(target, 1, 1, 1, 1, 0, 0xFF, 1);
             }

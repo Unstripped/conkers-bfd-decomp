@@ -251,13 +251,13 @@ void func_1510608C(Game133190Object *object) {
     if (object->beam.flag != -1) {
         callback = D_80088C10[object->beam.flag];
         if ((callback != 0) && (callback(object, &sp2B) == 0)) {
-            func_1516972C(object);
+            effectNodeDestroy(object);
         }
     }
     if (object->beam.enabled & 1) {
         object->beam.life = (s16)(object->beam.life - frameTicks);
         if (object->beam.life < 0) {
-            func_1516972C(object);
+            effectNodeDestroy(object);
         }
     }
     if (sp2B != 0) {
@@ -568,11 +568,11 @@ void func_15106E78(Game133190Object *object) {
     }
     end0 = var_a1->ends[0];
     if (end0 != 0) {
-        func_1516972C(end0);
+        effectNodeDestroy(end0);
     }
     end1 = var_a1->ends[1];
     if (end1 != 0) {
-        func_1516972C(end1);
+        effectNodeDestroy(end1);
     }
     func_151D5E30(var_a1->cleared);
 }
@@ -744,7 +744,7 @@ void func_1510761C(Game133190Spawner *spawner) {
     Game133190Object **field_30 = &spawner->chain.child;
 
     if (*field_30 != 0) {
-        func_1516972C(*field_30);
+        effectNodeDestroy(*field_30);
     }
 }
 void func_1510764C(Game133190Spawner *spawner) {

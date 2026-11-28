@@ -48,7 +48,7 @@ void func_15154C90(u8 *arg0) {
     }
 
     if (should_free != 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_182140/func_15154D80.s")

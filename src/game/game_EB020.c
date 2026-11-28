@@ -58,7 +58,7 @@ typedef struct GameEB020Actor {
 
 void func_15052F9C(u8 *, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_1505327C(u8 *, f32, f32, s32, s32);
-void *func_15072208(void *, s32);
+void *findOwnedActor(void *, s32);
 extern f32 D_8009FFF0;
 extern u8 multiplayerActive;
 extern s32 contactSlotMask;
@@ -120,7 +120,7 @@ void func_150BDB70(GameEB020Actor *arg0) {
         func_15052F9C((u8 *) arg0, 100.0f, sp50, 4, 0, var_t0, 0, 0, 0, 0);
         return;
     }
-    if ((var_a1 == arg0->unk232) && (~D_800D18A0 & contactSlotMask) && (func_15072208(arg0, 0) == 0)) {
+    if ((var_a1 == arg0->unk232) && (~D_800D18A0 & contactSlotMask) && (findOwnedActor(arg0, 0) == 0)) {
         var_v0 = 0;
         temp_v1_3 = ~D_800D18A0 & contactSlotMask;
 loop_19:

@@ -155,7 +155,7 @@ void func_151572D0(u8 *arg0) {
         }
     }
     if (stopped != 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151572D0 */

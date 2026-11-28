@@ -21,11 +21,11 @@ void func_1506B070(void);
 #ifndef PROTO_SKIP_func_1506B078
 void func_1506B078(void);
 #endif
-#ifndef PROTO_SKIP_func_1506B100
-void func_1506B100(s32, f32, f32);
+#ifndef PROTO_SKIP_currentActorStartAnimation
+void currentActorStartAnimation(s32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_1506B14C
-void func_1506B14C(void);
+#ifndef PROTO_SKIP_currentActorStartNextAnimation
+void currentActorStartNextAnimation(void);
 #endif
 #ifndef PROTO_SKIP_func_1506B198
 void func_1506B198(void);
@@ -117,8 +117,8 @@ void func_1506B9AC(void);
 #ifndef PROTO_SKIP_func_1506B9C0
 void func_1506B9C0(void);
 #endif
-#ifndef PROTO_SKIP_func_1506BA4C
-void func_1506BA4C(s32, s32);
+#ifndef PROTO_SKIP_actorPlayCommandSound
+void actorPlayCommandSound(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1506BAD8
 void func_1506BAD8(s32, s32);
@@ -198,11 +198,11 @@ void func_1506D898(void);
 #ifndef PROTO_SKIP_func_1506D934
 void func_1506D934(void);
 #endif
-#ifndef PROTO_SKIP_func_1506D950
-void func_1506D950(void);
+#ifndef PROTO_SKIP_actorCmdNop
+void actorCmdNop(void);
 #endif
-#ifndef PROTO_SKIP_func_1506D958
-void func_1506D958(void);
+#ifndef PROTO_SKIP_actorCmdSetOwnedActorFlags
+void actorCmdSetOwnedActorFlags(void);
 #endif
 #ifndef PROTO_SKIP_func_1506DA78
 void func_1506DA78(void);
@@ -210,8 +210,8 @@ void func_1506DA78(void);
 #ifndef PROTO_SKIP_func_1506DA94
 void func_1506DA94(void);
 #endif
-#ifndef PROTO_SKIP_func_1506DB30
-void func_1506DB30(void);
+#ifndef PROTO_SKIP_actorCmdSetScriptOperand
+void actorCmdSetScriptOperand(void);
 #endif
 #ifndef PROTO_SKIP_func_1506DB5C
 void func_1506DB5C(void);
@@ -702,11 +702,11 @@ void func_15071FB0(void);
 #ifndef PROTO_SKIP_func_15071FDC
 void func_15071FDC(void);
 #endif
-#ifndef PROTO_SKIP_func_150721E8
-void *func_150721E8(void *);
+#ifndef PROTO_SKIP_findFirstOwnedActor
+void *findFirstOwnedActor(void *);
 #endif
-#ifndef PROTO_SKIP_func_15072208
-void *func_15072208(void *, s32);
+#ifndef PROTO_SKIP_findOwnedActor
+void *findOwnedActor(void *, s32);
 #endif
 #ifndef PROTO_SKIP_func_150722F0
 void func_150722F0(void);
@@ -768,8 +768,8 @@ void func_15072A7C(void);
 #ifndef PROTO_SKIP_func_15072AF8
 void func_15072AF8(void);
 #endif
-#ifndef PROTO_SKIP_func_15072B44
-void func_15072B44(void);
+#ifndef PROTO_SKIP_actorCmdStartFollowUpAnimation
+void actorCmdStartFollowUpAnimation(void);
 #endif
 #ifndef PROTO_SKIP_func_15072DA0
 void func_15072DA0(void);
@@ -915,8 +915,8 @@ void func_15074A6C(void);
 #ifndef PROTO_SKIP_func_15074A94
 void func_15074A94(void);
 #endif
-#ifndef PROTO_SKIP_func_15074B7C
-void func_15074B7C(void);
+#ifndef PROTO_SKIP_actorCmdSetAnimationTime
+void actorCmdSetAnimationTime(void);
 #endif
 #ifndef PROTO_SKIP_func_15074BD8
 void func_15074BD8(s32, s32, s32);
@@ -960,7 +960,7 @@ void func_150750A4(f32 *, s32, s32);
 #ifndef PROTO_SKIP_func_150750C4
 void func_150750C4(struct Game981E0EventObject *, struct Game981E0EventObject *, s8 *);
 #endif
-#ifndef PROTO_SKIP_func_1507515C
-s32 *func_1507515C(s32);
+#ifndef PROTO_SKIP_findFirstActiveOwnedActor
+s32 *findFirstActiveOwnedActor(s32);
 #endif
 #endif

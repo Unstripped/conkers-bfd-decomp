@@ -94,7 +94,7 @@ void func_151A7908(void *arg0) {
 
     temp_v0 = (u8 *)arg0 + 0x170;
     if (*(s32 *)((u8 *)arg0 + 0x174) != 0) {
-        func_1516972C(*(void **)((u8 *)temp_v0 + 4));
+        effectNodeDestroy(*(void **)((u8 *)temp_v0 + 4));
         *(s32 *)((u8 *)temp_v0 + 4) = 0;
     }
 }

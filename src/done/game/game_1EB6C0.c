@@ -78,7 +78,7 @@ void *func_151BE4B8(void *arg0, s16 arg1) {
     linked = *(void **)((u8 *)arg0 + 0x110);
     if ((*(u8 *)((u8 *)arg0 + 0x114) != *(u8 *)((u8 *)linked + 0x3B)) ||
         (state = (Game1EB6C0State *)((u8 *)arg0 + 0x110), *(s32 *)linked == 0)) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
         return 0;
     }
     if (!(state->field_58 & 1)) {
@@ -109,7 +109,7 @@ void func_151BE558(void *arg0, void *arg1, u8 arg2) {
 
         if ((temp_v1 == *(s32 *)temp_v0) ||
             (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C((u8 *)arg0);
+            effectNodeDestroy((u8 *)arg0);
         }
     }
 }

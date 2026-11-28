@@ -84,7 +84,7 @@ void func_15171D4C(f32 arg0, f32 arg1, f32 arg2, s16 arg3,
             if (func_15172B20((s32)((u8 *)object + 0x10), arg0, arg1,
                               arg2, arg6, arg7, arg8,
                               *(u16 *)(D_8008CA4C[object->field_58] + 6)) == 0) {
-                func_1516972C(saved);
+                effectNodeDestroy(saved);
             }
         } else {
             geometry = (Game171D4CGeometry *)object;
@@ -145,7 +145,7 @@ void func_15171F04(f32 arg0, f32 arg1, f32 arg2, s32 arg3,
         if (func_151725FC((s32)((u8 *)object + 0x10), arg3, arg0, arg1,
                           arg2, 0.0f, arg7,
                           *(u16 *)((u8 *)D_8008CA4C[object->field_58] + 6)) == 0) {
-            func_1516972C(object);
+            effectNodeDestroy(object);
         }
     }
 }
@@ -159,7 +159,7 @@ void func_15171FC0(Game19F150Object *arg0) {
     if (temp_v0 < -1) {
         arg0->field_50 = temp_v0 + 1;
         if (arg0->field_50 == -1) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else {
         if (temp_v0 == 0) {

@@ -38,7 +38,7 @@ void func_15178EFC(s32 arg0) {
             for (i = 0; i < 300; i++) {
                 entry = D_800DD440[i];
                 if (entry != NULL) {
-                    func_1516972C(entry);
+                    effectNodeDestroy(entry);
                     D_800DD440[i] = NULL;
                 }
             }
@@ -318,7 +318,7 @@ void func_151797B0(u8 *arg0) {
     if ((*(s32 *)(arg0 + 0x90) & 2) && wrapped) {
         D_800DD436 -= 1;
         *(s32 *)((u8 *)D_800DD440 + *(s16 *)(arg0 + 0x94) * 4) = 0;
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     } else if (*(s32 *)(arg0 + 0x90) & 1) {
         if (wrapped) {
             *(s32 *)(arg0 + 0x90) ^= 1;

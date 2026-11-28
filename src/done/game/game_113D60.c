@@ -213,12 +213,12 @@ void func_150E6F18(Vec3f *arg0) {
     arg0->y = (segment->end.y - segment->start.y) * t + segment->start.y;
     arg0->z = (segment->end.z - segment->start.z) * t + segment->start.z;
 }
-s32 func_1514ECE0();
+s32 effectListFindByKind();
 
 void func_150E6FAC(f32 *arg0, u8 *arg1) {
     void *model;
 
-    if (func_1514ECE0(*(s32 *)(arg1 + 0x2F4), 0x16, &model) != 0) {
+    if (effectListFindByKind(*(s32 *)(arg1 + 0x2F4), 0x16, &model) != 0) {
         u8 *node;
         f32 radius;
         s16 angle;

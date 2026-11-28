@@ -83,7 +83,7 @@ void func_15158224(void *arg0) {
         }
     }
     if (pending) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 typedef struct Game185560RenderActor {

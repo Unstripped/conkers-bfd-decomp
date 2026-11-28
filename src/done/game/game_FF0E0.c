@@ -103,7 +103,7 @@ void func_150D1F6C(u8 *arg0, u8 *arg1, u8 arg2) {
     } else if (arg2 == 0x4E) {
         *(Vec3f *)(arg0 + 0x40) = *(Vec3f *)&D_800A5480;
     } else if (arg2 == 0x4F) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 void func_150D2054(u8 *arg0);
@@ -118,7 +118,7 @@ void func_150D2054(u8 *arg0) {
     do {
         temp_a0 = ((void **)(var_s1 + 0x24))[var_s0];
         if (temp_a0 != 0) {
-            func_1516972C(temp_a0);
+            effectNodeDestroy(temp_a0);
         }
         var_s0++;
     } while (var_s0 < 6);

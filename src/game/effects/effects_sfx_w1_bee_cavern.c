@@ -123,13 +123,13 @@ typedef struct BeeCavernMessage {
 void func_150BE150(BeeCavernEffect *arg0, BeeCavernMessage *arg1, u8 arg2) {
     if (arg2 == 0x21) {
         if (arg1->actor == arg0->field_28) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0) {
         BeeCavernActor *actor = arg1->actor;
 
         if (actor->field_318 == arg0->field_28) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     }
 }

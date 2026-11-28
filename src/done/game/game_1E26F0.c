@@ -244,7 +244,7 @@ void func_151B5A9C(u8 *arg0, void *arg1, u8 arg2) {
 
         if (current == state->first || current == state->second ||
             state->firstFlag == ((u8 *)arg1)[4] || state->secondFlag == ((u8 *)arg1)[4]) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     }
 }

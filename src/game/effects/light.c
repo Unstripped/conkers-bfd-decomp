@@ -95,7 +95,7 @@ void func_151603FC(void *effect) {
         ret = 1;
     }
     if (ret) {
-        func_1516972C(effect);
+        effectNodeDestroy(effect);
     }
 }
 extern void (*D_8008B150[])(void *);
@@ -135,7 +135,7 @@ void func_151604A0(void *effect, u8 *message, u8 event) {
             (*(u8 **)(object + 0x14))[9] = 0;
             break;
         case 0x22:
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
             return;
         }
         break;
@@ -560,19 +560,19 @@ void func_151616D0(u8 value, u8 target, s32 arg2) {
 }
 
 void func_15161714(void *effect) {
-    func_1514EDF0(effect, *(void **)((u8 *)effect + 0x18));
+    actorRemoveEffectsByObject(effect, *(void **)((u8 *)effect + 0x18));
     func_151617C4(effect);
 }
 void func_15161740(void *effect) {
-    func_1514EDF0(effect, *(void **)((u8 *)effect + 0x18));
+    actorRemoveEffectsByObject(effect, *(void **)((u8 *)effect + 0x18));
     func_151617E4(effect);
 }
 void func_1516176C(void *effect) {
-    func_1514EDF0(effect, *(void **)((u8 *)effect + 0x18));
+    actorRemoveEffectsByObject(effect, *(void **)((u8 *)effect + 0x18));
     func_151617C4(effect);
 }
 void func_15161798(void *effect) {
-    func_1514EDF0(effect, *(void **)((u8 *)effect + 0x18));
+    actorRemoveEffectsByObject(effect, *(void **)((u8 *)effect + 0x18));
     func_151617E4(effect);
 }
 void func_151617C4(void *effect) {
@@ -734,7 +734,7 @@ void func_15161F4C(void *effect, void *message, u8 event) {
 
         if ((*(s32 *)link == *(s32 *)src) ||
             (link[4] == src[4])) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     } else if (eventCode == 0x2D) {
         if (*(s32 *)message == *(s32 *)link) {
@@ -1443,7 +1443,7 @@ void func_15163FEC(void *effect, void *message, u8 event) {
 
         if ((messageId == *(s32 *)link) ||
             (link[4] == *(u8 *)((u8 *)message + 4))) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     } else if (event == 0x2D) {
         if (*(s32 *)message == *(s32 *)link) {
@@ -1516,7 +1516,7 @@ void func_151640C0(void *effect, void *message, u8 event) {
         ownType = own->type;
         recordType = record->type;
         if (owner == recordOwner || ownType == recordType || owner->type == recordType) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     }
 }
@@ -1532,7 +1532,7 @@ void func_15164134(void *effect, void *message, u8 event) {
 
         if ((messageId == *(s32 *)link) ||
             (link[4] == *(u8 *)((u8 *)message + 4))) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     } else if (event == 0x2D) {
         if (*(s32 *)message == *(s32 *)link) {

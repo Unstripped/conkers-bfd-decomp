@@ -136,7 +136,7 @@ void func_1516D678(Game19A8B0Motion *arg0) {
         if (link != 0) {
             link->status = 0;
         }
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
         return;
     }
     value = arg0->y;

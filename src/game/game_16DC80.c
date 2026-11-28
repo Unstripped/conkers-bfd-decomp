@@ -274,7 +274,7 @@ void func_151416E8(u8 *arg0, u8 *arg1, u8 arg2) {
         if (*arg1 == (u8)state[0x58]) {
             switch (arg2) {
                 case 0x22:
-                    func_1516972C(arg0);
+                    effectNodeDestroy(arg0);
                     return;
                 case 0x24:
                     state[0x59] = -1;

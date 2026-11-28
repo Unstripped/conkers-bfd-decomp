@@ -349,7 +349,7 @@ void func_1516D2D8(void) {
 void func_1516D2E0(void *arg0) {
     if ((arg0 != 0) && (*(u8 *)((u8 *)arg0 + 0) == 0x51)) {
         *(s8 *)(*(u8 **)((u8 *)arg0 + 0x10) + 8) = 0;
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
         *(s8 *)((u8 *)arg0 + 0x15) = 0;
     }
 }

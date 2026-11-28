@@ -288,7 +288,7 @@ void func_151050B0(u8 *arg0) {
 
 void func_1510550C(s32 arg0, s32 arg1, u8 arg2) {
     if (arg2 == 0x4B) {
-        func_1516972C((u8 *)arg0);
+        effectNodeDestroy((u8 *)arg0);
     }
 }
 void func_15105548(void *arg0, s32 *arg1, u8 arg2) {

@@ -54,7 +54,7 @@ void *func_1518D1C0(Game1BA670Owner *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4,
             while (node != NULL) {
                 effectTraversalNext[effectTraversalDepth] = node->next;
                 if (node->owner == arg0 || node->group == arg0->group) {
-                    func_1516972C(node);
+                    effectNodeDestroy(node);
                 }
                 node = effectTraversalNext[effectTraversalDepth];
             }
@@ -212,7 +212,7 @@ void func_1518E308(Game1BA670State *arg0) {
     arg0->field_24 = 0.0f;
     for (i = 0; i < 100; i++, slot++) {
         if (slot->effect != 0) {
-            func_1516972C(slot->effect);
+            effectNodeDestroy(slot->effect);
         }
     }
     func_100226F0(arg0->slots, sizeof(arg0->slots));

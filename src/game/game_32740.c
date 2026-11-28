@@ -146,9 +146,9 @@ typedef struct { s32 words[3]; } Game32740Words3;
 void func_100226F0(void *, s32);
 void func_15005A60(void *, s16);
 void func_15085430(void *, s32, s32);
-void func_15124AB4(void *);
+void cameraUpdateForwardVector(void *);
 void func_15124B18(u8 *);
-void func_15125394(void *);
+void cameraSelectModeIndex(void *);
 void func_15125924(u8 *);
 void func_1512D66C(void *);
 void func_1512D6F0(void *);
@@ -200,8 +200,8 @@ void func_150054C4(u8 *view, u32 index, s16 resource, s32 mode) {
     state->field2B8 = state->field2AC;
     state->field384 = 999.0f;
     state->field5F0 |= 0x80000000;
-    func_15124AB4(view);
-    func_15125394(view);
+    cameraUpdateForwardVector(view);
+    cameraSelectModeIndex(view);
     state->field5FC = 0xA;
     state->field26C = 1.0;
     func_1512D66C(view);
@@ -242,8 +242,8 @@ void func_150054C4(u8 *view, u32 index, s16 resource, s32 mode) {
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void func_1510E7A4(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
-void func_1512523C(void *);
-void func_15125330(void *);
+void cameraUpdatePitch(void *);
+void cameraUpdateHeading(void *);
 void func_1512D560(void *, s32, s32);
 void func_15124B18(u8 *);
 extern f32 D_800959F0;
@@ -291,8 +291,8 @@ void func_15005818(u8 *arg0, u8 *arg1, Vec3f *volatile arg2) {
     *(Vec3f *)(arg0 + 0x2E0) = *(Vec3f *)(arg0 + 0x2BC);
     *(Vec3f *)(arg0 + 0x2EC) = *(Vec3f *)(arg0 + 0x2F8);
     func_15124B18(arg0);
-    func_15125330(arg0);
-    func_1512523C(arg0);
+    cameraUpdateHeading(arg0);
+    cameraUpdatePitch(arg0);
     func_15123070(arg0);
     *(s32 *)(arg0 + 0x5F0) |= 4;
     if (currentLevel != 0x21 && D_800C35EA != 1) {

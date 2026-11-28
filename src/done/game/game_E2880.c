@@ -107,7 +107,7 @@ void func_150B5814(void *arg0) {
     func_150B57C4(arg0);
     func_15149368(arg0);
 }
-/* Call context: func_1516972C: unique active declaration in the allowed source */
+/* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
 void func_150B5840(u8 *arg0, u8 *arg1, u8 arg2) {
     s32 temp_t6;
@@ -119,7 +119,7 @@ void func_150B5840(u8 *arg0, u8 *arg1, u8 arg2) {
         s32 temp_v1 = *(s32 *)arg1;
 
         if ((temp_v1 == *(s32 *)temp_v0) || (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (temp_t6 == 0x2D) {
         if (*(s32 *)arg1 == *(s32 *)temp_v0) {

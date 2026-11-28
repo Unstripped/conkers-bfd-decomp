@@ -9,14 +9,14 @@ s32 func_1514CA80(struct127 *, s32 *, s32 *, s32 *);
 #ifndef PROTO_SKIP_func_1514D15C
 s32 func_1514D15C(struct127 *);
 #endif
-#ifndef PROTO_SKIP_func_1514D310
-s32 func_1514D310(void *);
+#ifndef PROTO_SKIP_actorReleaseEffects
+s32 actorReleaseEffects(void *);
 #endif
-#ifndef PROTO_SKIP_func_1514D3B0
-s32 func_1514D3B0(void *, s16, s32, s32);
+#ifndef PROTO_SKIP_actorEffectsCommand
+s32 actorEffectsCommand(void *, s16, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1514D4B8
-s32 func_1514D4B8(s16, s16);
+#ifndef PROTO_SKIP_effectKindContains
+s32 effectKindContains(s16, s16);
 #endif
 #ifndef PROTO_SKIP_func_1514D564
 void func_1514D564(struct127 *);
@@ -174,23 +174,23 @@ void func_1514EB6C(void *, s32, s32);
 #ifndef PROTO_SKIP_func_1514EB8C
 s32 func_1514EB8C(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1514EBA4
-struct Game179F30Effect *func_1514EBA4(void *, s16, s32);
+#ifndef PROTO_SKIP_effectNodeAlloc
+struct Game179F30Effect *effectNodeAlloc(void *, s16, s32);
 #endif
-#ifndef PROTO_SKIP_func_1514EC1C
-s32 func_1514EC1C(s32, s32, s16);
+#ifndef PROTO_SKIP_actorAddEffect
+s32 actorAddEffect(s32, s32, s16);
 #endif
-#ifndef PROTO_SKIP_func_1514ECE0
-s32 func_1514ECE0(void *, s16, void **);
+#ifndef PROTO_SKIP_effectListFindByKind
+s32 effectListFindByKind(void *, s16, void **);
 #endif
-#ifndef PROTO_SKIP_func_1514ED3C
-s32 func_1514ED3C(void *, void *, void **);
+#ifndef PROTO_SKIP_effectListFindByObject
+s32 effectListFindByObject(void *, void *, void **);
 #endif
-#ifndef PROTO_SKIP_func_1514ED8C
-s32 func_1514ED8C(struct Game179F30Effect *, void *);
+#ifndef PROTO_SKIP_actorRemoveEffectNode
+s32 actorRemoveEffectNode(struct Game179F30Effect *, void *);
 #endif
-#ifndef PROTO_SKIP_func_1514EDF0
-void func_1514EDF0(void *, void *);
+#ifndef PROTO_SKIP_actorRemoveEffectsByObject
+void actorRemoveEffectsByObject(void *, void *);
 #endif
 #ifndef PROTO_SKIP_func_1514EE70
 void func_1514EE70(struct127 *);

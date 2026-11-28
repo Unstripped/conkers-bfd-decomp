@@ -181,7 +181,7 @@ typedef struct Game74F8Entry {
     s8 mode;
     u8 pad31[3];
 } Game74F8Entry;
-void func_15168F84(s32, s32 *, s32 *);
+void effectGroupColumnRange(s32, s32 *, s32 *);
 extern s32 activityCode;
 extern u8 D_80089470[];
 extern u8 drawBufferIndex;
@@ -213,7 +213,7 @@ s32 func_151674F8(s32 displayList, s32 group, s16 arg2, s32 row) {
     s32 overflow;
 
     { Game74F8Command *command = (Game74F8Command *)displayList; displayList += 8; command->w0 = 0xDA380003; command->w1 = (u32)D_80089470; }
-    func_15168F84(group, &start, &end);
+    effectGroupColumnRange(group, &start, &end);
     for (column = start; column < end; column++) {
         if (((Game74F8Entry *)&D_8008B4A8)[column].draw != NULL) {
             head = &effectListHeads[row][column];
@@ -314,7 +314,7 @@ typedef struct Game1944C0AllocatedEffect {
 } Game1944C0AllocatedEffect;
 
 Game1944C0AllocatedEffect *func_10003C6C(s32, s32, s32, s32, u8);
-void func_15168A4C(void *, s32);
+void effectListInsert(void *, s32);
 
 void *func_15167A68(s32 column, s32 row, s32 size, s32 arg3, u8 arg4, u8 arg5) {
     Game1944C0AllocatedEffect *effect;
@@ -326,7 +326,7 @@ void *func_15167A68(s32 column, s32 row, s32 size, s32 arg3, u8 arg4, u8 arg5) {
     if (effect != 0) {
         effect->field_1 = row;
         sp24 = effect;
-        func_15168A4C(result, column);
+        effectListInsert(result, column);
         result = sp24;
         result->field_C = arg4;
     }
@@ -421,7 +421,7 @@ void func_15167B44(void *arg0)
   a->unk14 = a->unk14 + a->unk16;
   if ((a->unk14 / 256) >= ((s32) a->unk10->unk4))
   {
-    func_1516972C((struct102 *) a);
+    effectNodeDestroy((struct102 *) a);
   }
 }
 typedef struct {
@@ -619,7 +619,7 @@ void func_15167E0C(Game1944C0MovingEffect *arg0) {
     }
     if (expired != 0) {
         if (arg0->endCallback != -1) D_8008CA20[arg0->endCallback]();
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15167E0C */
@@ -773,13 +773,13 @@ void func_15168870(Game168870State *arg0) {
         }
     }
     if (arg0->progress == -1) {
-        func_1516972C((u8 *)arg0);
+        effectNodeDestroy((u8 *)arg0);
     }
 }
 void func_15168A2C(void *node) {
     func_15168B10(node, 0);
 }
-void func_15168A9C(void *arg0);
+void effectListRemove(void *arg0);
 
 typedef struct Game1944C0Node {
     u8 field_0;
@@ -791,7 +791,7 @@ typedef struct Game1944C0Node {
 
 extern Game1944C0Node *effectListHeads[][104];
 
-void func_15168A4C(void *arg0, s32 column) {
+void effectListInsert(void *arg0, s32 column) {
     Game1944C0Node **temp_v1;
     Game1944C0Node *node;
     s32 group;
@@ -807,7 +807,7 @@ void func_15168A4C(void *arg0, s32 column) {
     node->field_4 = 0;
     *temp_v1 = node;
 }
-void func_15168A9C(void *arg0) {
+void effectListRemove(void *arg0) {
     u8 row;
     u8 column;
     Game1944C0Node **head;
@@ -831,8 +831,8 @@ void func_15168A9C(void *arg0) {
     }
 }
 void func_15168B10(void *node, s32 column) {
-    func_15168A9C(node);
-    func_15168A4C(node, column);
+    effectListRemove(node);
+    effectListInsert(node, column);
 }
 typedef struct Local15168B44 { u8 pad0[0x14]; s32 unk14; u8 pad18[0x20]; s16 unk38; u8 pad3A[5]; u8 unk3F; } Local15168B44;
 
@@ -1020,7 +1020,7 @@ void func_15168F08(s8 *commands, s32 offset) {
         }
     }
 }
-void func_15168F84(s32 group, s32 *outStart, s32 *outEnd) {
+void effectGroupColumnRange(s32 group, s32 *outStart, s32 *outEnd) {
     if (group == 0) {
         *outStart = 1;
         *outEnd = 0x41;
@@ -1191,11 +1191,11 @@ s32 func_15169668(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 void func_1516968C(void *node, u8 *message, u8 messageType) {
     if (((messageType == 0xF) || (messageType == 0x10)) &&
         (*message == *(u8 *)((u8 *)node + 0xC))) {
-        func_1516972C(node);
+        effectNodeDestroy(node);
     }
 }
 extern Game1944C0Node *effectTraversalNext[];
-void func_151696DC(struct102 *node) {
+void effectIteratorSkip(struct102 *node) {
     s32 i;
 
     for (i = 0; i < effectTraversalDepth; i = (s8)(i + 1)) {
@@ -1213,13 +1213,13 @@ typedef struct Game1944C0DestroyRecord {
 
 extern Game1944C0DestroyRecord D_8008B4D0[];
 extern Game1944C0DestroyRecord D_8008B4D4[];
-void func_151696DC(struct102 *);
+void effectIteratorSkip(struct102 *);
 
-void func_1516972C(void *node) {
+void effectNodeDestroy(void *node) {
     Game1944C0DestroyCallback callback;
     u8 type;
 
-    func_151696DC(node);
+    effectIteratorSkip(node);
     type = *(u8 *)node;
     if (type >= 2) {
         callback = D_8008B4D0[type].callback;
@@ -1234,7 +1234,7 @@ void func_1516972C(void *node) {
 void func_1516979C(void *node) {
     Game1944C0DestroyCallback callback;
 
-    func_151696DC(node);
+    effectIteratorSkip(node);
     callback = D_8008B4D4[*(u8 *)node].callback;
     if (callback != 0) {
         callback(node);
@@ -1245,19 +1245,18 @@ void func_1516979C(void *node) {
 void func_15169804(void *node) {
     func_15168B10(node, 1);
 }
-void func_15168A9C(void *arg0);
 void func_10004074(void *arg0);
 
 void func_15169824(void *node) {
-    func_15168A9C(node);
+    effectListRemove(node);
     func_10004074(node);
 }
-/* Call context: func_1516972C: unique active declaration in the allowed source */
+/* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
 void func_15169850(void *arg0, u8 messageType, s32 *arg2, u8 *arg3, u8 *arg4) {
     if (messageType == 0) {
         if ((*(s32 *)((u8 *)arg0) == *arg2) || (*(u8 *)((u8 *)arg0 + 4) == *arg3)) {
-            func_1516972C(arg4);
+            effectNodeDestroy(arg4);
         }
     } else if (messageType == 0x2D) {
         s32 temp_v1 = *(s32 *)((u8 *)arg0);

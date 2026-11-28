@@ -100,14 +100,14 @@ void func_151B222C(Game1DF510EffectOwner *arg0) {
     do {
         effect = slots->effects[i];
         if (effect != 0) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
         i++;
     } while (i < 3);
 
     effect = slots->field_1C;
     if (effect != 0) {
-        func_1516972C(effect);
+        effectNodeDestroy(effect);
     }
 }
 

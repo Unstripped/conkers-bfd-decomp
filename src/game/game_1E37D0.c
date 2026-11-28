@@ -642,7 +642,7 @@ Game1E37D0RingObject *func_151B7328(void *arg0, s32 arg1, u32 arg2, s32 arg3, s3
         *(void **)state->pad4 = (u8 *)state + 0x10;
         func_10022EC0((u8 *)state + 0x10, arg0, arg2);
         if (D_8008FB90[((u8 *)&arg1)[3]](result, &result->position) == 0) {
-            func_1516972C(result);
+            effectNodeDestroy(result);
             return 0;
         }
         choices = D_800AA460;
@@ -1051,7 +1051,7 @@ void func_151B8318(void *arg0, void *arg1, u8 arg2) {
         value = *(s32 *)arg1;
         if ((value == *(s32 *)temp_v1) ||
             (*(u8 *)((u8 *)temp_v1 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     }
 }

@@ -21,8 +21,8 @@ void func_1503E260(s32);
 #ifndef PROTO_SKIP_func_1503E3C4
 void func_1503E3C4(s32, s32, s32, struct Game6B320Particle *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1503E5F8
-void func_1503E5F8(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_decomposeMatrix
+void decomposeMatrix(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1503E82C
 void func_1503E82C(s32);

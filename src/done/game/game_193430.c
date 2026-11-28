@@ -137,7 +137,7 @@ void func_15166204(Game193430State *arg0) {
     temp_v0 = arg0->field_92;
     temp_v0 -= frameTicks;
     if (temp_v0 <= 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
         return;
     }
     arg0->field_92 = temp_v0;

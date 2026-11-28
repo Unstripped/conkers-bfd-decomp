@@ -5,7 +5,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_singletons_continued.md
  */
 
-void func_1503E5F8(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void decomposeMatrix(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_151EFEB8(void *, s32);
 void *func_15073118(void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, s32);
 extern f32 D_800A04F0;
@@ -49,7 +49,7 @@ s32 func_150C8730(u8 *arg0, u8 *arg1) {
         m[7] = 0.0f;
         m[11] = 0.0f;
         m[15] = 1.0f;
-        func_1503E5F8(transform, (s32)&out0, (s32)&out1, (s32)&out2,
+        decomposeMatrix(transform, (s32)&out0, (s32)&out1, (s32)&out2,
                        (s32)&out3, (s32)&out4, (s32)&out5,
                        (s32)&extra0, (s32)&extra1, (s32)&extra2);
         object = func_15073118(arg1, -1, 0x4E, 0.0f, 0.0f, 0.0f, 0.0f,

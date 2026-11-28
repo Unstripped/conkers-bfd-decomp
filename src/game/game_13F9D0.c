@@ -553,7 +553,7 @@ void func_15113C88(void) {
         } else {
             callback = entry->callback;
             if (callback != 0) {
-                func_1516972C(callback);
+                effectNodeDestroy(callback);
                 entry->callback = 0;
             }
         }
@@ -955,7 +955,7 @@ void func_15114B94(u32 arg0) {
 
     if (arg0 < placedObjectCount) {
         if (((Game13F9D0ActiveEntry *)placedObjects)[arg0].callback != NULL) {
-            func_1516972C(((Game13F9D0ActiveEntry *)placedObjects)[arg0].callback);
+            effectNodeDestroy(((Game13F9D0ActiveEntry *)placedObjects)[arg0].callback);
             ((Game13F9D0ActiveEntry *)placedObjects)[arg0].callback = NULL;
         }
         ((Game13F9D0ActiveEntry *)placedObjects)[arg0].state |= 8;

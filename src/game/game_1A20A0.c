@@ -409,7 +409,7 @@ void func_1517685C(Game17685CActor *arg0) {
             return;
         }
     } else {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1517685C */
@@ -442,7 +442,7 @@ void func_15176B84(Game176B84Actor *arg0) {
     s32 alpha;
 
     if (*(s32 *)(D_800DDE80 + arg0->slot * 0x14) == 0 || D_800DDF78[arg0->slot] == 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
         return;
     }
     alpha = arg0->alpha;
@@ -458,7 +458,7 @@ void func_15176B84(Game176B84Actor *arg0) {
         }
     } else {
         if (alpha == 0) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
             return;
         }
         alpha -= frameTicks * 4;
@@ -480,7 +480,7 @@ void func_15176B84(Game176B84Actor *arg0) {
         break;
     case 4:
         if (arg0->y < arg0->floor) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
             return;
         }
     default:

@@ -211,7 +211,7 @@ void func_151303EC(Game15D730Particle *particle) {
         if (particle->spawn.death != -1) {
             D_80089800[particle->spawn.death](particle);
         }
-        func_1516972C(particle);
+        effectNodeDestroy(particle);
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_15D730/func_15130A9C.s")

@@ -331,7 +331,7 @@ s32 func_150AEDD8(GameDBA60Object *arg0) {
 
     return 1;
 }
-/* Call context: func_1516972C: unique active declaration in the allowed source */
+/* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
 void func_150AEDF8(void *arg0, void *arg1, u8 arg2) {
     s32 temp_t6;
@@ -354,7 +354,7 @@ void func_150AEDF8(void *arg0, void *arg1, u8 arg2) {
 
         if ((temp_v1 == *(s32 *)temp_v0) ||
             (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     }
 }

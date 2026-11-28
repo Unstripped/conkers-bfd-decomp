@@ -101,7 +101,7 @@ void func_150BABE0(u8 *arg0, u8 arg1, u8 arg2) {
                                 4, arg2, 0);
         if (created != NULL) {
             if (func_1518ABD0(D_80088750, created, 1) == 0) {
-                func_1516972C(created);
+                effectNodeDestroy(created);
             }
         }
     }

@@ -54,7 +54,7 @@ void func_15122AE0(void) {
 void func_15097798(s32);
 void func_1510B128(s32, f32, f32, f32, f32);
 void func_15123508(struct108 *);
-void func_15125394(void *);
+void cameraSelectModeIndex(void *);
 void func_15125594(void *);
 void func_151256BC(u8 *);
 void func_15126138(struct108 *);
@@ -164,7 +164,7 @@ void func_15122C5C(void *arg0) {
         func_15125C40((void *) arg0);
         func_15128680((s32) arg0);
         func_1512317C((u8 *) arg0);
-        func_15125394(arg0);
+        cameraSelectModeIndex(arg0);
         temp_v0_6 = (*(s32 *)((u8 *)(arg0) + 0x84));
         if (!(temp_v0_6 & 0x08000000) && !(temp_v0_6 & 0x400)) {
             func_1512E8E0(arg0);
@@ -418,7 +418,6 @@ void func_151236D0(u8 *camera) {
     }
     func_1515BA10(*(u8 *)(camera + 0x23D));
 }
-void func_15125394(void *);
 
 s32 func_15123934(void *camera, s32 arg1, s32 arg2, s32 arg3, s32 slot) {
     u8 *wordSlot;
@@ -438,7 +437,7 @@ s32 func_15123934(void *camera, s32 arg1, s32 arg2, s32 arg3, s32 slot) {
         *(s32 *)((u8 *)camera + 0xDC) = arg2;
         *(s32 *)((u8 *)camera + 0x134) = arg3;
         *(s16 *)(halfSlot + 0x20C) = 1;
-        func_15125394(camera);
+        cameraSelectModeIndex(camera);
         return 1;
     }
     return 0;
@@ -768,7 +767,7 @@ typedef struct {
 
 extern u8 actors[];
 
-void func_15124770(CameraCameraState *camera, s32 actorIndex) {
+void cameraSetFocusActor(CameraCameraState *camera, s32 actorIndex) {
     if (actorIndex != 0) {
         camera->field_244 = actorIndex;
         camera->field_248 = actors + (actorIndex * 0x32C);
@@ -856,7 +855,7 @@ void func_151247C0(void *arg0) {
 f32 func_15047C00(f32);                             /* extern */
 f32 func_15047D60(f32);                             /* extern */
 
-void func_15124AB4(void *camera) {
+void cameraUpdateForwardVector(void *camera) {
     *(f32 *)((u8 *)camera + 0x668) = (f32) -func_15047D60(*(f32 *)((u8 *)camera + 0x398));
     *(f32 *)((u8 *)camera + 0x66C) = func_15047C00(*(f32 *)((u8 *)camera + 0x398));
     *(f32 *)((u8 *)camera + 0x664) = (f32) (*(f32 *)((u8 *)camera + 0x66C) * func_15047D60(*(f32 *)((u8 *)camera + 0x39C)));
@@ -1042,7 +1041,7 @@ f32 func_150484A0(f32, f32);                        /* extern */
 extern f32 D_800A351C;
 extern f32 D_800A3520;
 
-void func_1512523C(void *camera) {
+void cameraUpdatePitch(void *camera) {
     f32 dz;
     f32 flatDistance;
     f32 dx;
@@ -1069,7 +1068,7 @@ void func_1512523C(void *camera) {
 }
 extern f32 D_800A3524;
 
-void func_15125330(void *camera) {
+void cameraUpdateHeading(void *camera) {
     f32 vector[3];
     f32 heading;
 
@@ -1080,7 +1079,7 @@ void func_15125330(void *camera) {
     *(f32 *)((u8 *)camera + 0x37C) = heading;
     *(f32 *)((u8 *)camera + 0x39C) = (f32) (heading * D_800A3524);
 }
-void func_15125394(void *camera) {
+void cameraSelectModeIndex(void *camera) {
     s32 bitIndex;
     s32 states;
     s32 mask;
@@ -1095,9 +1094,9 @@ void func_15125394(void *camera) {
     }
     *(s16 *)camera = bitIndex;
 }
-void func_15124AB4(void *);
-void func_1512523C(void *);
-void func_15125330(void *);
+void cameraUpdateForwardVector(void *);
+void cameraUpdatePitch(void *);
+void cameraUpdateHeading(void *);
 void func_15127EB8(struct108 *);
 void func_1512C490(void *);
 extern f32 D_800A3528;
@@ -1113,14 +1112,14 @@ s32 func_151253CC(u8 *camera) {
         *(f32 *)(camera + 0x3A8) = value;
         *(f32 *)(camera + 0x5E8) = value;
         *(f32 *)(camera + 0x38C) = value;
-        func_15125330(camera);
-        func_1512523C(camera);
+        cameraUpdateHeading(camera);
+        cameraUpdatePitch(camera);
         scale = D_800A3528;
         value = *(f32 *)(camera + 0x37C);
         *(f32 *)(camera + 0x380) = value;
         *(f32 *)(camera + 0x3A0) = value * scale;
         *(f32 *)(camera + 0x398) = *(f32 *)(camera + 0x388) * scale;
-        func_15124AB4(camera);
+        cameraUpdateForwardVector(camera);
         if ((*(u8 **)(camera + 0x3D4))[0x197] != 0) {
             func_15127EB8((struct108 *)camera);
         }
@@ -1194,7 +1193,7 @@ s32 func_15125490(void *camera) {
 void func_151254F4(void *camera, s32 actorIndex) {
     *(f32 *)((u8 *)camera + 0x3A0) = *(f32 *)((u8 *)camera + 0x380) * 0.01745329238474369f;
     *(f32 *)((u8 *)camera + 0x398) = *(f32 *)((u8 *)camera + 0x388) * 0.01745329238474369f;
-    func_15124AB4(camera);
+    cameraUpdateForwardVector(camera);
     func_151239CC(camera, 1);
     *((u8 *)*(void **)((u8 *)camera + 0x3D4) + 0x198) = 0;
     *(s16 *)((u8 *)camera + 0x73C) = 0;
@@ -1207,8 +1206,8 @@ void func_15125594(void *camera) {
     f32 heading;
     f32 headingOffset;
 
-    func_1512523C(camera);
-    func_15125330(camera);
+    cameraUpdatePitch(camera);
+    cameraUpdateHeading(camera);
     heading = *(f32 *)((u8 *)camera + 0x37C);
     headingOffset = *(f32 *)((u8 *)camera + 0x5E8);
     *(f32 *)((u8 *)camera + 0x380) = (f32) (heading - headingOffset);
@@ -1216,7 +1215,7 @@ void func_15125594(void *camera) {
         *(f32 *)((u8 *)camera + 0x380) = (f32) (*(f32 *)((u8 *)camera + 0x380) + 360.0f);
     }
     *(f32 *)((u8 *)camera + 0x3A0) = (f32) (*(f32 *)((u8 *)camera + 0x380) * D_800A3530);
-    func_15124AB4(camera);
+    cameraUpdateForwardVector(camera);
 }
 void func_15125608(f32 *arg0) {
     arg0[0x93] = 3.0f;

@@ -33,7 +33,7 @@ void func_151BC5A4(void *arg0, void *arg1, u8 arg2) {
     temp_v1 = *(s32 *)((u8 *)arg0 + 0x40);
     if (arg2 == 0) {
         if ((temp_v1 == *(s32 *)arg1) || (*(u8 *)((u8 *)arg1 + 4) == *(u8 *)((u8 *)arg0 + 0x44))) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else {
         temp_v0 = (u8 *)arg0 + 0x40;
@@ -1000,7 +1000,7 @@ void func_151BE0AC(void *arg0, void *arg1, u8 arg2) {
         }
         if (temp_a2[4] == ((u8 *)arg1)[4]) {
         hit:
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else {
         func_15169850((s32) arg1, arg2, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) arg0);
@@ -1012,16 +1012,16 @@ void func_151BE138(u8 *arg0) {
 
     sub = (void **)(arg0 + 0x28);
     if (sub[2] != NULL) {
-        func_1516972C(sub[2]);
+        effectNodeDestroy(sub[2]);
     }
     if (sub[3] != NULL) {
-        func_1516972C(sub[3]);
+        effectNodeDestroy(sub[3]);
     }
     if (sub[4] != NULL) {
-        func_1516972C(sub[4]);
+        effectNodeDestroy(sub[4]);
     }
     if (sub[5] != NULL) {
-        func_1516972C(sub[5]);
+        effectNodeDestroy(sub[5]);
     }
 }
 void func_151BE138(u8 *arg0);

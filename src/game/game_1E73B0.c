@@ -160,7 +160,7 @@ s32 func_151BA084(void *arg0, s16 arg1) {
     temp_s0 = *(s32 * *)((u8 *)(temp_v0) + 0xF8);
     temp_v0 = (u8 *)temp_v0 + 0xF8;
     if ((*(s32 *)((u8 *)(temp_s0) + 0) == 0) || (*(u8 *)((u8 *)(temp_v0) + 4) != *(u8 *)((u8 *)(temp_s0) + 0x3B))) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
     temp_a3 = *(s32 *)((u8 *)(temp_s0) + 0x1D4);
     if (temp_a3 == 0) {
@@ -232,7 +232,7 @@ void func_151BA468(void *arg0, u8 *arg1, u8 arg2) {
     if (arg2 == 0) {
         if ((owner == *(void **)arg1) ||
             (*(u8 *)((u8 *)owner + 0x3B) == arg1[4])) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x2D) {
         void *first = *(void **)arg1;

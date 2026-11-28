@@ -96,7 +96,7 @@ void func_15149264(Game1765E0Effect *object) {
         }
     }
     if (timerValue < 0) {
-        func_1516972C(object);
+        effectNodeDestroy(object);
     }
 }
 void func_15149318(u8 *arg0) {

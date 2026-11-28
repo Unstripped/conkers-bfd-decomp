@@ -85,7 +85,7 @@ SequenceRecordState *sequenceRecordById(s32 id) {
         }
     }
 }
-void func_8000B294(SequenceRecordState *finished) {
+void sequenceClearOwnerRefs(SequenceRecordState *finished) {
     s32 index;
     SequenceRecordState *child;
 
@@ -124,7 +124,7 @@ extern SequenceRecordState sequenceRecordPool[];
 extern u8 D_80041E58[];
 void func_800226F0(void *, s32);
 
-SequenceRecordState *func_8000B2F4(s32 id) {
+SequenceRecordState *sequenceRecordAlloc(s32 id) {
     s32 index;
 
     index = 0;
@@ -152,8 +152,8 @@ SequenceRecordState *func_8000B2F4(s32 id) {
         }
     }
 }
-SequenceRecordState *func_8000B2F4(s32);
-void func_8000B294(SequenceRecordState *);
+SequenceRecordState *sequenceRecordAlloc(s32);
+void sequenceClearOwnerRefs(SequenceRecordState *);
 
 void func_8000B3D4(SequenceRecordState *incoming, SequenceRecordState *outgoing) {
     SequenceRecordState *found;
@@ -178,7 +178,7 @@ void func_8000B3D4(SequenceRecordState *incoming, SequenceRecordState *outgoing)
     do {
         if (found == 0 && ((slot = &channelSequenceRecords[i], record = *slot) == 0 ||
                           (record->id <= 0 && record->queued == 0))) {
-            found = func_8000B2F4(0);
+            found = sequenceRecordAlloc(0);
             if (found != 0) {
                 found->index = i;
                 found->queued = incoming;
@@ -192,7 +192,7 @@ void func_8000B3D4(SequenceRecordState *incoming, SequenceRecordState *outgoing)
             record = *slot;
             if (record != 0 && record->queued != 0 && record->queued->id == 0) {
                 found = (SequenceRecordState *)-1;
-                func_8000B294(record->queued);
+                sequenceClearOwnerRefs(record->queued);
                 (*slot)->queued->id = -1;
                 (*slot)->queued->index = -1;
                 (*slot)->queued = incoming;
@@ -811,7 +811,7 @@ void func_8000CBF0(s32 target, s32 duration, s32 channelMask) {
 void func_80008988(u8, s32, s32);
 void func_80008EE0(u8, s32);
 
-void func_8000CC54(s32 channel) {
+void sequenceChannelApplyVolume(s32 channel) {
     u32 value;
     SequenceRecordState *record;
 
@@ -832,7 +832,7 @@ void func_8000CC54(s32 channel) {
     }
 }
 
-s32 func_8000CD40(s32 current, s32 target, s32 step) {
+s32 approachValue(s32 current, s32 target, s32 step) {
     if (target != current) {
         step *= frameTicks;
         if (current < target) {
@@ -1039,7 +1039,7 @@ void func_8000D2F8(s32 channelId, f32 x, f32 y, f32 z) {
             }
             record->current4C = 0x7FFF;
             (*slot)->value = 0x7FFF;
-            func_8000CC54((s32)((u32 *)&channelId)[0]);
+            sequenceChannelApplyVolume((s32)((u32 *)&channelId)[0]);
             (*slot)->field24 = 0;
             (*slot)->field20 = 0;
         }
@@ -1053,7 +1053,7 @@ void func_8000D2F8(s32 channelId, f32 x, f32 y, f32 z) {
             if (record->id == 0) {
                 if (func_8000CDA0(((u8 *)child)[0x1B], child->owner)) {
                     (*slot)->id = -1;
-                    func_8000B294(*slot);
+                    sequenceClearOwnerRefs(*slot);
                     child = (*slot)->queued;
                     if (child->id > 0) {
                         if (func_80008CE8(channel, child->id) == -1) {
@@ -1080,7 +1080,7 @@ void func_8000D2F8(s32 channelId, f32 x, f32 y, f32 z) {
                                 record = *slot;
                             }
                             record->current = 0;
-                            func_8000CC54((s32)((u32 *)&channelId)[0]);
+                            sequenceChannelApplyVolume((s32)((u32 *)&channelId)[0]);
                             func_800084D8(channel);
                             if ((*slot)->zeroVolumeMask != 0) {
                                 func_800088F0(channel, (*slot)->zeroVolumeMask, 0);
@@ -1108,7 +1108,7 @@ void func_8000D2F8(s32 channelId, f32 x, f32 y, f32 z) {
             }
             record = *slot;
         } else if (record->id == 0) {
-            func_8000B294(record);
+            sequenceClearOwnerRefs(record);
             record = 0;
             (*slot)->id = -1;
             (*slot)->index = -1;
@@ -1124,14 +1124,14 @@ void func_8000D2F8(s32 channelId, f32 x, f32 y, f32 z) {
             }
             if (func_8000CDA0(((u8 *)record)[0x1F], record->owner)) {
                 record = *slot;
-                (*slot)->current4C = func_8000CD40(record->current4C, record->value, (u16)record->duration);
+                (*slot)->current4C = approachValue(record->current4C, record->value, (u16)record->duration);
                 record = *slot;
-                (*slot)->current52 = func_8000CD40(record->current52, record->target54, (u16)record->duration56);
+                (*slot)->current52 = approachValue(record->current52, record->target54, (u16)record->duration56);
                 record = *slot;
-                (*slot)->current58 = func_8000CD40(record->current58, record->target5A, (u16)record->duration5C);
+                (*slot)->current58 = approachValue(record->current58, record->target5A, (u16)record->duration5C);
                 (*slot)->fadeMask = 0;
             }
-            func_8000CC54((s32)((u32 *)&channelId)[0]);
+            sequenceChannelApplyVolume((s32)((u32 *)&channelId)[0]);
             record = *slot;
             if (record->ownerSync != 0 &&
                 ((owner = record->owner) == 0 || owner == record || owner->id <= 0 ||
@@ -1270,7 +1270,7 @@ lookup_outgoing:
             }
         } else if (transition == 4 || transition == 6) {
             if (incomingId != 0) {
-                incoming = func_8000B2F4(incomingId);
+                incoming = sequenceRecordAlloc(incomingId);
             }
             if (incoming != 0 || incomingId == 0) {
                 if (incomingId != 0) {
@@ -1308,7 +1308,7 @@ lookup_outgoing:
                     outgoing->duration56 = 0xA0;
                     return;
                 }
-                incoming = func_8000B2F4(0);
+                incoming = sequenceRecordAlloc(0);
                 if (incoming != 0) {
                     if (incomingId != 0) {
                         outgoing->fadeMask = 2;
@@ -1358,7 +1358,7 @@ lookup_outgoing:
     }
 simple_transition:
     if (incomingId != 0 || outgoing != 0) {
-        incoming = func_8000B2F4(incomingId);
+        incoming = sequenceRecordAlloc(incomingId);
     }
     if (incoming != 0) {
         if (transition == 3) {
@@ -1434,7 +1434,7 @@ void func_8000DF68(s32 id, s32 volume, s32 fadeTicks) {
         if (fadeTicks == 1) {
             record->current4C = volume;
             if (record->index >= 0) {
-                func_8000CC54(record->index);
+                sequenceChannelApplyVolume(record->index);
             }
         }
         if (fadeTicks >= 2) {
@@ -1458,7 +1458,7 @@ void func_8000DF68(s32 id, s32 volume, s32 fadeTicks) {
 }
 void func_800084D8(u8);
 void func_80008F58(u8);
-void func_8000CC54(s32);
+void sequenceChannelApplyVolume(s32);
 
 void func_8000E054(s32 id, s32 pause) {
     SequenceRecordState *record;
@@ -1469,7 +1469,7 @@ void func_8000E054(s32 id, s32 pause) {
             func_800084D8(((u8 *)record)[3]);
             record->pauseMode = 0;
             record->current = -1;
-            func_8000CC54(record->index);
+            sequenceChannelApplyVolume(record->index);
             return;
         }
         if (record->pauseMode != 2 && pause != 0) {
@@ -1562,7 +1562,7 @@ void func_8000E2F4(s32 pause) {
                     func_800084D8((u8)i);
                 }
                 channelSequenceRecords[i]->current = -1;
-                func_8000CC54(i);
+                sequenceChannelApplyVolume(i);
             }
         }
     }

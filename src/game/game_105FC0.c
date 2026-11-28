@@ -592,7 +592,7 @@ void func_150DA50C(u8 *arg0, u8 *arg1, u8 arg2) {
     } else if (temp_v1 == 0) {
         temp_v1 = *(s32 *)arg1;
         if ((temp_v1 == *(s32 *)temp_v0) || (arg1[4] == temp_v0[4])) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (temp_v1 == 0x2D) {
         if (*(s32 *)arg1 == *(s32 *)temp_v0) {

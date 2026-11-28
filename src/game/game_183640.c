@@ -159,7 +159,7 @@ void func_151563B8(u8 *arg0) {
         }
     }
     if (expired != 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 

@@ -13,7 +13,7 @@ void func_151B8370(void *arg0) {
     temp_v0 = *(s32 **)((u8 *)arg0 + 0x98);
     temp_a1 = *temp_v0;
     if (temp_a1 != 0) {
-        func_1516972C((void *)temp_a1);
+        effectNodeDestroy((void *)temp_a1);
     }
 }
 void func_151B83A0(void *arg0) {

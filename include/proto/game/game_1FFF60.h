@@ -46,11 +46,11 @@ void func_151D3220(struct Game1FFF60Attachment *);
 #ifndef PROTO_SKIP_func_151D324C
 void func_151D324C(void *, void *, u8);
 #endif
-#ifndef PROTO_SKIP_func_151D3308
-void func_151D3308(struct Game1FFF60Motion *);
+#ifndef PROTO_SKIP_motionLinkToParent
+void motionLinkToParent(struct Game1FFF60Motion *);
 #endif
-#ifndef PROTO_SKIP_func_151D3354
-void func_151D3354(struct Game1FFF60Motion *);
+#ifndef PROTO_SKIP_motionUnlink
+void motionUnlink(struct Game1FFF60Motion *);
 #endif
 #ifndef PROTO_SKIP_func_151D33B8
 void func_151D33B8(struct Game1FFF60Attachment *);

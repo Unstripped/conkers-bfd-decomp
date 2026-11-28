@@ -413,7 +413,7 @@ void func_1518C850(void *arg0, void *arg1, u8 arg2) {
 
         if ((temp_v0 == *(s32 *)((u8 *)arg0 + 0x24)) ||
             (*(u8 *)((u8 *)arg0 + 0x28) == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     }
 }

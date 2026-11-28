@@ -116,7 +116,7 @@ void func_1518F49C(u8 *arg0, s32 arg1, u8 arg2) {
         first_kind = *(u8 *)((u8 *)arg0 + 0x1C);
         second_kind = *(u8 *)((u8 *)arg1 + 4);
         if ((first == second) || (first_kind == second_kind)) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     }
 }
@@ -364,7 +364,7 @@ void func_1518FC84(u8 *arg0, f32 *arg1) {
     settings = *(u8 **)(arg0 + 0x30);
     object = *(u8 **)(arg0 + 0x2C);
     if (settings == 0) {
-        func_1516972C((s32)object);
+        effectNodeDestroy((s32)object);
         return;
     }
     *(f32 *)(object + 0x148) = *(f32 *)(settings + 0x60) *

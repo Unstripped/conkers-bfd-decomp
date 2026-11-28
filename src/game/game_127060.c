@@ -730,7 +730,7 @@ void func_150FAAEC(u8 *arg0) {
 
 void func_150FACE4(void *arg0, s32 arg1, u8 arg2) {
     if ((arg2 == 0x4E) || (arg2 == 0x4F)) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 

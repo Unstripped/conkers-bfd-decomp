@@ -95,14 +95,14 @@ void func_15169C70(Game197120Debris *arg0) {
             func_151718F0(arg0->x, (arg0->y - (f32)(u32)arg0->floorOffset) + 15.0f, arg0->z,
                           30.0f, 0x28, 0.0030517578f, 0, 0xA, arg0->field_C, arg0->field_1);
             func_1518CA04(arg0->sound);
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
             return;
         }
         if (arg0->kind == 4) {
             func_15171200(3, 0xB, arg0->x, arg0->y, arg0->z, arg0->velY * arg0->bounce,
                           0.5f, 0.7f, 40.0f, 2, 0x3C, -0.5f, arg0->field_C, arg0->field_1);
             func_1518CA04(arg0->sound);
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
             return;
         }
         if (arg0->kind == 3) {
@@ -111,7 +111,7 @@ void func_15169C70(Game197120Debris *arg0) {
             func_151709B4(arg0->x, arg0->y + 10.0f, arg0->z, 4, arg0->velY * 200.0f,
                           arg0->field_C, arg0->field_1);
             func_1518CA04(arg0->sound);
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
             return;
         }
         if (arg0->kind == 6) {
@@ -128,7 +128,7 @@ void func_15169C70(Game197120Debris *arg0) {
         }
         if (arg0->kind == 8) {
             func_1518CA04(arg0->sound);
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
             return;
         }
         arg0->velX *= arg0->friction;
@@ -166,7 +166,7 @@ void func_15169C70(Game197120Debris *arg0) {
             alpha -= frameTicks * 4;
             if (alpha <= 0) {
                 func_1518CA04(arg0->sound);
-                func_1516972C(arg0);
+                effectNodeDestroy(arg0);
                 return;
             }
             arg0->alpha = alpha;

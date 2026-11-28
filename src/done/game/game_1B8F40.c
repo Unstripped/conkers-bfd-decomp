@@ -123,7 +123,7 @@ void func_1518BBF4(void *arg0) {
                     *link = node->next;
                     node->owner = arg0;
                     if ((arg0 != 0) || (((u8 *)arg0)[0x3B] == ((u8 *)node)[0x28])) {
-                        func_1516972C((u8 *)node);
+                        effectNodeDestroy((u8 *)node);
                     }
                     link = &effectTraversalNext[effectTraversalDepth];
                     node = *link;

@@ -619,7 +619,7 @@ void func_151B1918(u8 *arg0) {
         s32 *entry = list->entries[i];
 
         if (list->entries[i][0] != 0) {
-            func_1516972C((void *)entry[0]);
+            effectNodeDestroy((void *)entry[0]);
         }
         entry[0] = 0;
         entry[1] = 0;
@@ -634,7 +634,7 @@ void func_151B19A4(void *arg0, void *arg1, u8 arg2) {
     if ((arg2 == 0) || (arg2 == 0x13)) {
         if ((temp_v1 == *(s32 *)arg1) ||
             (*(u8 *)((u8 *)arg0 + 0x2C) == *(u8 *)((u8 *)arg1 + 4))) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else {
         temp_v0 = (u8 *)arg0 + 0x28;

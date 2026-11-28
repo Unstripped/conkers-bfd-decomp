@@ -243,7 +243,7 @@ void func_151D0128(u8 *effect) {
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1FC830/func_151D014C.s")
-/* Call context: func_1516972C: unique active declaration in the allowed source */
+/* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
 void func_151D08F0(void *effect, u8 *payload, u8 code) {
     u8 *target;
@@ -254,7 +254,7 @@ void func_151D08F0(void *effect, u8 *payload, u8 code) {
         messageActor = *(s32 *)payload;
         if ((messageActor == *(s32 *)target) ||
             (*(u8 *)(target + 4) == *(u8 *)(payload + 4))) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     } else if (code == 0x2D) {
         if (*(s32 *)payload == *(s32 *)target) {
@@ -273,7 +273,7 @@ void func_151D0ED8(void *effect) {
     void **linkedEffect = (void **)((u8 *)effect + 0xA8);
 
     if (*linkedEffect != 0) {
-        func_1516972C((void *)*linkedEffect);
+        effectNodeDestroy((void *)*linkedEffect);
     }
 }
 

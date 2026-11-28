@@ -39,7 +39,7 @@ void func_1518AA10(u8 *arg0) {
         if (node->field1C != 0) {
             D_8008D5C0[node->field1C](node->field10);
         }
-        func_1516972C(node);
+        effectNodeDestroy(node);
         *(s32 *)(arg0 + 0x1C) -= 1;
         return;
     }
@@ -142,7 +142,7 @@ s32 func_1518ABD0(Game1B7EC0RadialEffect *arg0, s32 arg1, u8 arg2) {
         if (oldTail->field1C != 0) {
             D_8008D5C0[oldTail->field1C](oldTail->field10);
         }
-        func_1516972C(oldTail);
+        effectNodeDestroy(oldTail);
     }
     return 1;
 }

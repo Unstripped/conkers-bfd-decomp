@@ -735,7 +735,7 @@ s32 func_15014B60(u8 *arg0) {
     } else {
         for (i = 0; i < 6; i++) {
             if (packet.lights[i] != NULL) {
-                func_1516972C(packet.lights[i]);
+                effectNodeDestroy(packet.lights[i]);
             }
         }
     }

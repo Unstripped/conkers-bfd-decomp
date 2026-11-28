@@ -25,7 +25,7 @@ void func_151220D0(void *arg0) {
 }
 f32 func_15048C30(f32, f32);
 void func_15049688(void *, f32, void *, f32, f32, f32);
-void func_15125330(void *);
+void cameraUpdateHeading(void *);
 void func_15123A54(void *);
 void func_1512A390(void *);
 void func_1512E140(void *);
@@ -48,7 +48,7 @@ void func_15122170(void *arg0) {
     }
     *(f32 *)((u8 *)arg0 + 0x5DC) -= *(f32 *)((u8 *)arg0 + 0x5DC) * D_800A3470;
     *(f32 *)((u8 *)arg0 + 0x6C4) = 0.0f;
-    func_15125330(arg0);
+    cameraUpdateHeading(arg0);
     point = *(f32 **)((u8 *)arg0 + 0x614);
     if (point == 0) {
         func_15122980(arg0);

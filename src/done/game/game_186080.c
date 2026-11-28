@@ -61,10 +61,10 @@ u8 *func_15158BD0(void *arg0, u8 arg1, s32 arg2) {
     *(s8 *)(effect + 0x50) = 0;
     return effect;
 }
-/* Call context: func_1514EDF0: unique active project prototype */
+/* Call context: actorRemoveEffectsByObject: unique active project prototype */
 /* Call context: func_15169804: unique active project prototype */
 
 void func_15158CD4(void *arg0) {
-    func_1514EDF0(arg0, *(void **)((u8 *)arg0 + 0x18));
+    actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0x18));
     func_15169804(arg0);
 }

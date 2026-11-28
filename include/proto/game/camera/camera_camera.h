@@ -29,8 +29,8 @@ s32 func_151239CC(void *, s32);
 #ifndef PROTO_SKIP_func_151247C0
 void func_151247C0(void *);
 #endif
-#ifndef PROTO_SKIP_func_15124AB4
-void func_15124AB4(void *);
+#ifndef PROTO_SKIP_cameraUpdateForwardVector
+void cameraUpdateForwardVector(void *);
 #endif
 #ifndef PROTO_SKIP_func_15124B18
 void func_15124B18(u8 *);
@@ -38,14 +38,14 @@ void func_15124B18(u8 *);
 #ifndef PROTO_SKIP_func_15124C38
 void func_15124C38(struct108 *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_1512523C
-void func_1512523C(void *);
+#ifndef PROTO_SKIP_cameraUpdatePitch
+void cameraUpdatePitch(void *);
 #endif
-#ifndef PROTO_SKIP_func_15125330
-void func_15125330(void *);
+#ifndef PROTO_SKIP_cameraUpdateHeading
+void cameraUpdateHeading(void *);
 #endif
-#ifndef PROTO_SKIP_func_15125394
-void func_15125394(void *);
+#ifndef PROTO_SKIP_cameraSelectModeIndex
+void cameraSelectModeIndex(void *);
 #endif
 #ifndef PROTO_SKIP_func_151253CC
 s32 func_151253CC(u8 *);

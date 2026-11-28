@@ -149,7 +149,7 @@ void func_1516489C(u8 *arg0) {
         done = 1;
     }
     if (done != 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 void func_100226F0(void *arg0, s32 arg1);

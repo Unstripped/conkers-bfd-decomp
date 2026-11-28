@@ -9,7 +9,7 @@
 void func_1519F400(void *arg0);
 
 void func_15158D00(void *arg0) {
-    func_1514EDF0(arg0, *(void **)((u8 *)arg0 + 0x18));
+    actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0x18));
     func_15169824(arg0);
 }
 typedef struct Game58D2CState {
@@ -90,7 +90,7 @@ void func_15158FA4(u8 *arg0, u8 *arg1, u8 arg2) {
     if (temp_v0 == 0) {
         if ((*(s32 *)(arg0 + 0x18) == *(s32 *)arg1) ||
             (arg0[0x1C] == arg1[4])) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (temp_v0 == 0x2D) {
         temp_v0 = *(s32 *)arg1;

@@ -240,7 +240,7 @@ void *func_151C229C(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s3
             failed = 1;
         }
         if (failed) {
-            func_1516972C(result);
+            effectNodeDestroy(result);
             return NULL;
         }
     }

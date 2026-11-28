@@ -17,7 +17,7 @@ void func_151904BC(void *arg0) {
     void *sp18 = (u8 *)arg0 + 0x30;
 
     if (*(s32 *)((u8 *)sp18 + 0x54) != 0) {
-        func_1516972C(*(void **)((u8 *)sp18 + 0x54));
+        effectNodeDestroy(*(void **)((u8 *)sp18 + 0x54));
     }
     func_1000FD38(&func_1518E298, arg0, *(s32 *)((u8 *)arg0 + 0x10));
     func_151D2B4C(*(s32 *)((u8 *)sp18 + 0x48));

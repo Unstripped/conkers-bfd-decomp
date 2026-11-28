@@ -216,7 +216,7 @@ void func_1515B5F4(s16 arg0) {
 }
 void func_1515B62C(void *arg0, s16 *arg1, u8 arg2) {
     if ((arg2 == 0xB) && (*(s16 *)((u8 *)arg0 + 0x70) == *arg1)) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 void *func_10022EC0(void *, const void *, u32);

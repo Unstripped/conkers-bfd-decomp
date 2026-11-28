@@ -179,7 +179,7 @@ extern u8 actors[];
 extern s32 D_800DC310[][26];
 s32 func_15084000(s32);
 void func_151254F4(void *, s32);
-void func_15124770(void *, s32);
+void cameraSetFocusActor(void *, s32);
 void func_1512A390(void *);
 void func_1512D748(void *, s32, s32);
 
@@ -317,7 +317,7 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
         func_151254F4(actor, func_15084000(arg2[2] & 0xFFF));
         break;
     case 19:
-        func_15124770(actor, func_15084000(arg2[2] & 0xFFF));
+        cameraSetFocusActor(actor, func_15084000(arg2[2] & 0xFFF));
         break;
     case 20:
         *(f32 *)(actor + 0x1A4) = (f32)arg2[2] * (1.0f / 65536.0f);

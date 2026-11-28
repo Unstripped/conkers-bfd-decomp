@@ -127,7 +127,7 @@ void func_151321D0(Game15F680TransformState *arg0) {
         if (arg0->cleanup76 != 0) {
             D_8008997C[arg0->cleanup76](arg0);
         }
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151321D0 */
@@ -290,7 +290,7 @@ void func_10004074(void *);
 void *func_10022EC0(void *, const void *, u32);
 s32 func_151336A8(s32, Game15F680ListNode *, void *);
 void *func_1515D480(s32);
-void func_15168A9C(void *);
+void effectListRemove(void *);
 
 void *func_1513264C(Game15F680Source *src, s32 arg1, s32 arg2, Game15F680Params *params, s32 extraSize, u8 arg5,
                     s32 row) {
@@ -308,7 +308,7 @@ void *func_1513264C(Game15F680Source *src, s32 arg1, s32 arg2, Game15F680Params 
     if (D_800DC468[src->index] == 0) {
         node = func_10003C40(0x10, 1, 2, (src->flags & 0x400000) ? 2 : 1);
         if (node == NULL) {
-            func_15168A9C(obj);
+            effectListRemove(obj);
             func_10004074(obj);
             return NULL;
         }
@@ -333,7 +333,7 @@ void *func_1513264C(Game15F680Source *src, s32 arg1, s32 arg2, Game15F680Params 
                 node->active = 0;
             }
         } else {
-            func_15168A9C(obj);
+            effectListRemove(obj);
             func_10004074(obj);
             func_10004074(node);
             return NULL;
@@ -351,7 +351,7 @@ void *func_1513264C(Game15F680Source *src, s32 arg1, s32 arg2, Game15F680Params 
             }
         }
         if (count <= 0) {
-            func_15168A9C(obj);
+            effectListRemove(obj);
             func_10004074(obj);
             return NULL;
         }
@@ -415,7 +415,7 @@ void func_15132A88(Game15F680TransformState *effect) {
         }
         temp_v0_2 = D_8008998C[effect->field78]((u8 *)effect + (drawBufferIndex << 6) + 0x90, effect);
         if (temp_v0_2 == -1) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
             return;
         }
         if (temp_v0_2 == 0) {
@@ -933,7 +933,7 @@ void func_15133DE8(Game15F680TransformState *effect, s32 *message, u8 messageTyp
         temp_v0 = *message;
         if ((temp_v0 == effect->field7C) ||
             (*((u8 *)message + 4) == *(u8 *)((u8 *)effect + 0x80))) {
-            func_1516972C(effect);
+            effectNodeDestroy(effect);
         }
     }
 }

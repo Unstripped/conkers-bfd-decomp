@@ -590,7 +590,7 @@ void func_150D49C0(u8 *arg0, Game100810Msg *arg1, u8 arg2) {
     if ((arg2 == 0) || (arg2 == 0x2E) || (arg2 == 3)) {
         other = arg1->a;
         if ((other == link->id) || (link->slot == *(u8 *)&arg1->b)) {
-            func_1516972C(arg0);
+            effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x2D) {
         if (link->id == arg1->a) {
@@ -650,10 +650,10 @@ void func_150D4C2C(void *arg0) {
     func_1000FD38((void *)&func_150D5124, temp_s0, 0x5B4);
     func_1000FD38((void *)&func_150D5124, temp_s0, 0x5BC);
     if (*(void **)((u8 *)temp_s0 + 0xC) != 0) {
-        func_1516972C(*(void **)((u8 *)temp_s0 + 0xC));
+        effectNodeDestroy(*(void **)((u8 *)temp_s0 + 0xC));
     }
     if (*(void **)((u8 *)temp_s0 + 0x10) != 0) {
-        func_1516972C(*(void **)((u8 *)temp_s0 + 0x10));
+        effectNodeDestroy(*(void **)((u8 *)temp_s0 + 0x10));
     }
 }
 extern s32 frameTicks;

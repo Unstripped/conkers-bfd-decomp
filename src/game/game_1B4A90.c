@@ -40,7 +40,7 @@ void func_151875E0(f32 arg0, f32 arg1, f32 arg2, s32 arg3,
     if (owner != NULL) {
         owner->children = func_10003C40(0x780, 1, 2, 1);
         if (owner->children == NULL) {
-            func_1516972C(owner);
+            effectNodeDestroy(owner);
             return;
         }
         owner->x = arg0;
@@ -87,7 +87,7 @@ void func_15187978(Game1B4A90Owner *owner) {
 
     if (owner->timer < 0) {
         func_10004074((s32)owner->children);
-        func_1516972C(owner);
+        effectNodeDestroy(owner);
         return;
     }
     owner->timer += frameTicks;

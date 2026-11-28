@@ -118,7 +118,7 @@ void func_1515FFEC(void *arg0) {
         }
     }
     if (finished) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
 extern void (*D_8008B0E4[])(void *, s32, u8);
