@@ -14,7 +14,7 @@ future goal and does not currently gate progress.
 ## Project progress
 
 <!-- progress:start -->
-**Overall: 63.94%** of code bytes matched (1,341,444 / 2,097,932 bytes, 4,952 / 5,514 functions; 351 SDK library functions excluded)
+**Overall: 64.35%** of code bytes matched (1,349,920 / 2,097,932 bytes, 4,959 / 5,514 functions; 351 SDK library functions excluded)
 
 `██████████████████████████░░░░░░░░░░░░░░`
 
@@ -24,8 +24,8 @@ future goal and does not currently gate progress.
 |---|---|---|--:|--:|--:|--:|--:|
 | `main` | main executable | `██████████████████░░` 89.6% | 48,500 | 9,936 | 58,436 / 65,224 | 224 / 236 | 3.5% (176 / 5,056) |
 | `debugger` | US debugger image | `████████████████████` 100.0% | 13,888 | 152 | 14,040 / 14,040 | 42 / 42 | 100.0% (4,720 / 4,720) |
-| `game` | RZIP game code (0x15000000) | `█████████████░░░░░░░` 62.9% | 1,227,048 | 41,920 | 1,268,968 / 2,018,668 | 4,686 / 5,236 | 81.8% (9,728 / 11,888) |
-| **Total** |  | `█████████████░░░░░░░` 63.9% | 1,289,436 | 52,008 | 1,341,444 / 2,097,932 | 4,952 / 5,514 | 67.5% (14,624 / 21,664) |
+| `game` | RZIP game code (0x15000000) | `█████████████░░░░░░░` 63.3% | 1,235,524 | 41,920 | 1,277,444 / 2,018,668 | 4,693 / 5,236 | 81.8% (9,728 / 11,888) |
+| **Total** |  | `█████████████░░░░░░░` 64.3% | 1,297,912 | 52,008 | 1,349,920 / 2,097,932 | 4,959 / 5,514 | 67.5% (14,624 / 21,664) |
 <!-- progress:end -->
 
 Numbers come from `tools/dk python3 tools/progress.py --readme` on a matching
