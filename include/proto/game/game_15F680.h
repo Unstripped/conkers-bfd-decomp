@@ -5,13 +5,10 @@
 struct Game15F680ListNode;
 struct Game15F680TransformState;
 #ifndef PROTO_SKIP_func_151323AC
-void func_151323AC(void *);
+void func_151323AC(struct Game15F680TransformState *);
 #endif
 #ifndef PROTO_SKIP_func_151323F8
-void func_151323F8(void *);
-#endif
-#ifndef PROTO_SKIP_func_15132444
-void func_15132444(u8 *);
+void func_151323F8(struct Game15F680TransformState *);
 #endif
 #ifndef PROTO_SKIP_func_15132570
 void func_15132570(void *);
@@ -38,7 +35,7 @@ s32 func_151332DC(struct Game15F680TransformState *);
 s32 func_15133510(void *, struct Game15F680TransformState *);
 #endif
 #ifndef PROTO_SKIP_func_15133588
-void func_15133588(void *, void *, u8);
+void func_15133588(struct Game15F680TransformState *, void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151336A8
 s32 func_151336A8(s32, struct Game15F680ListNode *, void *);
@@ -50,10 +47,10 @@ s32 func_15133760(s32, struct Game15F680TransformState *);
 s32 func_151337C0(void *);
 #endif
 #ifndef PROTO_SKIP_func_151339D4
-s32 func_151339D4(void *, s32, s32, s32, f32);
+s32 func_151339D4(struct Game15F680TransformState *, s32, s32, s32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15133A50
-s32 func_15133A50(void *, s32, s32, s32, f32);
+s32 func_15133A50(struct Game15F680TransformState *, s32, s32, s32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15133A94
 s32 func_15133A94(void *, void *);
@@ -68,7 +65,7 @@ s32 func_15133C58(void *, f32, f32, f32, f32, s32);
 s32 func_15133D20(void *, f32, f32, f32, f32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15133DE8
-void func_15133DE8(void *, s32 *, u8);
+void func_15133DE8(struct Game15F680TransformState *, s32 *, u8);
 #endif
 #ifndef PROTO_SKIP_func_15133E3C
 void func_15133E3C(s32, u8);
