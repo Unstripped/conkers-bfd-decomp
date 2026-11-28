@@ -53,9 +53,11 @@ copy taken after them never conflicts with them. An empty queue skips this step.
 Allocate by debt, re-checked at every refill (a merge changes the numbers; `debt.py` on the stream's
 own report is enough between full runs):
 - decomp: unmatched functions or asm data > 0 → up to 4 slots, before everything else (decomp-unit
-  §3 rounds, stop rule included). Re-tries of the same near-misses yield ~0: once a file hits its stop
-  rule, run one lever batch before moving on (the lead applies every identified declaration/placement
-  lever: prototypes, literal/jtbl placements, carves; then one agent per file group; 3/7 matched).
+  §3 rounds, stop rule included). Alternate first passes and near-miss lever passes: after a file's
+  first pass, run a near-miss pass (`uopt_trace`/`as1probe` diagnosis first; the lead applies every
+  identified declaration/placement lever: prototypes, literal/jtbl placements, carves; then one
+  agent per file group). Near-miss passes matched 11/18, first passes 5/20; re-tries of the same
+  near-misses without that diagnosis yield ~0, so stop a file at its stop rule.
 - types: 1 slot while `pending.md` has an unheld item or a names worker wrote a header request
   (mixed-meaning fields: union carve keeping the dominant old name, the dominant rename then goes
   through a names window so the ledger carries).
