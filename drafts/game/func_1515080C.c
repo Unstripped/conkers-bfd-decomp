@@ -1,5 +1,5 @@
-// func_1515080C (src/game/game_17CAF0.c): stage 3: 344 vs 345 listing lines (one instruction short: the target's nop jal slot / IV init), so not parkable; frame 0x120 and s0-s8 map match; remaining: ugen ring skips t0-t2 from the or-chain on, sh 0xF4(sp) after the %-check, IV init addu v1,s6,s0 vs move v1,s6, sb in the jal slot vs nop; full=110 text=110 shape=13 (R4B) | stage 4: full=110 text=110 reloc=0 shape=13 (344 vs 345 lines); frame 0x120 and s0-s8 map match; remaining: ring phase (target skips t0-t2 from the ugen ring from the or-chain on), sh t,0xF4(sp) after the %-check instead of before, IV init addu v1,s6,s0 vs move v1,s6, sb 0(v1) in jal delay vs nop, remaining-- slot; all-if/else mode vars give target colours; used[slot] index form gives IV v1; (sum)*arg2[slot] gives load-first mul and the field0C reload
-typedef struct R4BPacket {
+// func_1515080C (src/game/game_17CAF0.c): stage 4 (R5B): full=109 text=111 reloc=0 shape=6 (324 vs 324 insns, frame 0x120, s0-s8 map match); block-scoped slot/found/skip around the search+store (as1 .endb barrier gives the target's jal nop slot, spill slots stay 104), block-scoped remaining (.bgnb keeps move s8,s5 ahead of the loads), then-arm field63 before field61 (sb 257 position), redundant 'slot = 0' before the inner do (FAKE: folds IV init to move v1,s6). Remaining: ugen ring rotated +3 from the or-chain on (target t3.. vs ours t0.., three invisible dead ring temps), sh 0xF4(sp) before the %-check bnez (target hoists 3 insns above it), move a0,zero in the beqz delay slot (ours hoists it above lbu t8)
+typedef struct R5BPacket {
     f32 field00, field04, field08, field0C;
     Vec3f angles;
     Vec3f scale;
@@ -20,9 +20,9 @@ typedef struct R4BPacket {
     s16 field72, field74;
     s16 pad76;
     s32 field78;
-} R4BPacket;
+} R5BPacket;
 
-typedef struct R4BSpawnConfig {
+typedef struct R5BSpawnConfig {
     s32 countBase, countRange;
     Vec3f position;
     s16 yawBase, yawRange, pitchBase, pitchRange;
@@ -31,23 +31,19 @@ typedef struct R4BSpawnConfig {
     s16 lifeBase, lifeRange;
     f32 sizeBase, sizeRange, jitter, variantChance;
     u8 variant;
-} R4BSpawnConfig;
+} R5BSpawnConfig;
 
 void *func_10003C40(s32, s32, s32, s32);
 void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800A5FF8;
 
-void func_1515080C(R4BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *arg4, s32 arg5,
+void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *arg4, s32 arg5,
                    u8 arg6, u8 arg7, s8 arg8, s32 arg9, f32 arg10, u8 arg11, u8 arg12,
                    u8 arg13, s32 arg14) {
     u8 *used;
-    R4BPacket packet;
+    R5BPacket packet;
     s32 count;
-    s32 remaining;
-    s32 slot;
-    s32 found;
-    u32 skip;
     s16 yaw;
     s16 pitch;
     s32 modeA;
@@ -61,6 +57,8 @@ void func_1515080C(R4BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
         for (i = 0; i < arg3; i++) {
             used[i] = 0;
         }
+        { // block scope: .bgnb as1 barrier keeps `move s8,s5` ahead of the loads
+        s32 remaining;
         remaining = arg3;
         packet.field00 = 1.0f;
         packet.scale.x = 1.0f;
@@ -105,6 +103,11 @@ void func_1515080C(R4BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
         packet.field69 = arg8;
         if (count != 0) {
             do {
+              { // block scope: .bgnb/.endb as1 barrier keeps the target's jal nop slot
+                s32 slot;
+                s32 found;
+                u32 skip;
+
                 slot = 0;
                 found = 0;
                 yaw = func_150ADA20() % (u32)(arg0->yawRange + 1) + arg0->yawBase;
@@ -123,6 +126,7 @@ void func_1515080C(R4BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
                 packet.field4C = func_150ADA68() * arg0->durationRange + arg0->durationBase;
                 packet.field54 = func_150ADA20() % (u32)(arg0->lifeRange + 1) + arg0->lifeBase;
                 skip = func_150ADA20() % (u32)remaining;
+                slot = 0; // FAKE: constant-propagates slot into the IV init
                 do {
                     while (used[slot] != 0) {
                         slot++;
@@ -142,10 +146,11 @@ void func_1515080C(R4BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
                 packet.field08 = packet.field0C;
                 used[slot] = 1;
                 remaining--;
+              }
                 if (func_150ADA68() < arg0->variantChance) {
                     packet.field50 |= 1;
-                    packet.field61 = 0xD;
                     packet.field63 = arg0->variant;
+                    packet.field61 = 0xD;
                 } else {
                     packet.field50 &= ~1;
                     packet.field63 = 0;
@@ -157,6 +162,7 @@ void func_1515080C(R4BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
                 }
                 count--;
             } while (count != 0);
+        }
         }
     }
 }
