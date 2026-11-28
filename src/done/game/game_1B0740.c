@@ -102,7 +102,8 @@ s32 func_15183290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
 }
 typedef struct {
     void *field0;
-    u8 pad4[8];
+    u8 *field4;
+    u8 *field8;
     s32 fieldC;
     void *field10;
 } Game1B0740Slot;
@@ -112,22 +113,21 @@ void func_15183ACC(s32); /* extern */
 void *func_1502B6BC(u32 *, s32, s32, s32, s32, s32);
 extern u8 D_800DDF69[];
 
-/* Keep slot reads inline: a named pointer local changes IDO stack layout. */
-void func_151838B0(s32 arg0) {
-    void *temp_v0;
+void func_151838B0(s32 slot) {
+    u8 *allocated;
 
-    if (*(void **)((u8 *)&D_800DDE80[arg0]) == 0) {
-        func_15183ACC(arg0);
+    if (D_800DDE80[slot].field0 == NULL) {
+        func_15183ACC(slot);
     }
-    if (*(void **)(((u8 *)&D_800DDE80[arg0]) + 0x14) == 0) {
-        temp_v0 = func_1502B6BC(0, 0, 0, 2, 9, arg0 + 0xAE);
-        if (temp_v0 != 0) {
-            *(void **)(((u8 *)&D_800DDE80[arg0]) + 0x14) = temp_v0;
-            *(s32 *)(((u8 *)&D_800DDE80[arg0]) + 0x18) = *(s32 *)temp_v0;
-            *(s32 *)(((u8 *)&D_800DDE80[arg0]) + 0x1C) = *(s32 *)((u8 *)temp_v0 + 8);
-            *(s32 *)(((u8 *)&D_800DDE80[arg0]) + 0x24) = 0;
-            *(s32 *)(((u8 *)&D_800DDE80[arg0]) + 0x20) = *(s32 *)(((u8 *)&D_800DDE80[arg0]) + 0xC);
-            D_800DDF69[arg0] = 1;
+    if (D_800DDE80[slot + 1].field0 == NULL) {
+        allocated = func_1502B6BC(0, 0, 0, 2, 9, slot + 0xAE);
+        if (allocated != NULL) {
+            D_800DDE80[slot + 1].field0 = allocated;
+            D_800DDE80[slot + 1].field4 = *(u8 **)allocated;
+            D_800DDE80[slot + 1].field8 = *(u8 **)(allocated + 8);
+            D_800DDE80[slot + 1].field10 = NULL;
+            D_800DDE80[slot + 1].fieldC = D_800DDE80[slot].fieldC;
+            D_800DDF69[slot] = 1;
         }
     }
 }
