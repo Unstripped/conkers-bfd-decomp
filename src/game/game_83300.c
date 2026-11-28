@@ -3637,7 +3637,7 @@ typedef struct Game83300MorphObject {
 } Game83300MorphObject;
 
 
-void func_15062FC0(Game83300MorphObject *actor, s32 arg1, u8 arg2,
+void func_15062FC0(Game83300MorphObject *actor, s32 arg1, u8 unused,
                    s32 wrapX, s32 wrapY, s32 count, s32 offsetX, s32 offsetY) {
     u8 *channelBase;
     Game83300MorphVertex *source;
