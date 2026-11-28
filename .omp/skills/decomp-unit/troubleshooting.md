@@ -66,6 +66,8 @@ then tell running agents not to re-copy from `src`.
 - The persistent shell keeps `set -e` between calls: use it only inside `sh -c`.
 - Windows host: `bash` on the Windows PATH is the WSL launcher; run `.sh` tools (`tools/fdiff.sh`,
   `tools/merge_gate.sh`) from Git Bash as `tools/<x>.sh`.
+- Python splices on the Windows host write CRLF unless `open(p, 'w', newline='\n')`; `str.index('T f(')`
+  can hit a prototype before the definition (it truncated a copy): anchor on the definition line.
 - Probe/test files belong in `.scratch/`. Agents still write probes to the repo root (`s.s`,
   `cur.s`): `git status` after each gate, restore tracked probes from HEAD, move untracked
   strays into `.scratch/`.
@@ -103,3 +105,9 @@ then tell running agents not to re-copy from `src`.
   check its queue against the listing before trusting it.
 - `fdiff.sh` compiles a snapshot of the copy under a per-copy lock and deletes the old object
   first: a failing step (e.g. `unreviewed reference to rodata`) leaves no object to objdump.
+- Frame words: `as1probe.py ucode --cfe` vs `ucode` print `def Mmt len` (cfe frame vs uopt frame): a
+  difference in the first is a named/hidden cfe word, in the second a uopt temp.
+- `as1probe try --insert N:label` that helps: also try a duplicated `.bgnb`/`.endb` record at N; the same
+  score means a nested scope with a real local, not control flow. `as1probe try --diff` on an unedited
+  `keep` dir prints the objdump diff with normalised branch targets; record moves (`.scratch/D2E1/mv.py`,
+  `m:I:J`) + `as1probe as1` preview a ucode reorder before any C spelling search.
