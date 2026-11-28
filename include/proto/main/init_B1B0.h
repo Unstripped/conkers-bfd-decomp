@@ -4,10 +4,10 @@
 #include "types.h"
 struct SequenceRecordState;
 #ifndef PROTO_SKIP_sequenceChannelRecordById
-s32 *sequenceChannelRecordById(s32);
+struct SequenceRecordState *sequenceChannelRecordById(s32);
 #endif
 #ifndef PROTO_SKIP_sequenceRecordById
-void *sequenceRecordById(s32);
+struct SequenceRecordState *sequenceRecordById(s32);
 #endif
 #ifndef PROTO_SKIP_func_8000B294
 void func_8000B294(struct SequenceRecordState *);
@@ -19,7 +19,7 @@ struct SequenceRecordState *func_8000B2F4(s32);
 void func_8000B3D4(struct SequenceRecordState *, struct SequenceRecordState *);
 #endif
 #ifndef PROTO_SKIP_func_8000B548
-s32 func_8000B548(s32 (*)[]);
+s32 func_8000B548(s32 *);
 #endif
 #ifndef PROTO_SKIP_func_8000B638
 s32 func_8000B638(s32, s32, s32, s32);
