@@ -342,6 +342,7 @@ count as unmatched.
 |---|--:|--:|---|
 |2026-11-26 continue unit (eb00-fix + decomp-lead)|30|96|4/4826|
 |2026-11-26 continue unit|49|89|454/4845|
+|2026-11-27 continue unit|85|90|1560/4861|
 
 ## Static data
 

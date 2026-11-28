@@ -82,7 +82,10 @@ Start state (`uv run tools/quality.py status --file <src>` at the base):
 2. names: m2c names (`sp34`, `var_s1`, `temp_v0`, `phi_*`, and `argN` params too) of locals and
    params and `unkXX` fields of structs defined in your `.c` file, via
    `uv run tools/rename.py local|field ...` on the copy (`--dry-run` first); fdiff after each
-   batch. Cross-file names (functions, globals, `include/` fields): propose only.
+   batch. Rename only to a name that states a role the code shows (a use, a callee's contract, a
+   caller that passes it); a placeholder or role-less name (`paramA`, `option`, `extra`, `value`
+   with no shown role) is not a fix: keep the m2c name. `unused` only for a parameter never read
+   in the body. Cross-file names (functions, globals, `include/` fields): propose only.
 3. review: every function of the file whose state is `next=review` (or never reviewed), and every
    function your phases 1–2 touched, read top to bottom. Check: hidden steering (needless temps,
    redundant copies, odd operand order, value-named constant locals, self-assignments, re-reads
