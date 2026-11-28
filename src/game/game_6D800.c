@@ -20,7 +20,7 @@ extern u8 D_800C68A0;
 extern u8 D_800C68A1;
 void gfxValidateDisplayList(u32 *, u32, u32 *);
 
-void func_15040350(s32 arg0, s32 arg1) {
+void func_15040350(s32 displayList, s32 end) {
     s32 i;
 
     D_800C68A0 = D_800848B0[0] = 0;
@@ -29,7 +29,7 @@ void func_15040350(s32 arg0, s32 arg1) {
         D_800C6860[i] = -1;
     }
     D_800C6860[0] = 0;
-    gfxValidateDisplayList((u32 *)arg0, arg1, NULL);
+    gfxValidateDisplayList((u32 *)displayList, end, NULL);
 }
 extern s32 D_8003C8E0;
 extern u8 drawBufferIndex;
@@ -41,14 +41,14 @@ s32 func_1504082C(u32 *);
 s32 func_150408CC(s32 *);
 
 /* Walks an F3DEX2 display list (to G_ENDDL, or up to `end` when it is non-zero), checking it. */
-void gfxValidateDisplayList(u32 *arg0, u32 end, u32 *parent) {
+void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
     s32 needsPipeSync;
     u32 *cmd;
     u32 addr;
     s32 error;
 
     error = 0;
-    cmd = arg0;
+    cmd = displayList;
     while ((end == 0 && *(s8 *)cmd != (s8)0xDF) || (end > 0 && (u32)cmd < end)) {
         needsPipeSync = 0;
         switch (*(s8 *)cmd) {
@@ -212,174 +212,174 @@ void gfxValidateDisplayList(u32 *arg0, u32 end, u32 *parent) {
     }
 }
 
-s32 func_1504072C(s32 arg0) {
-    if (arg0 & 7) {
+s32 func_1504072C(s32 address) {
+    if (address & 7) {
         return 1;
     }
     return 0;
 }
-void func_15040748(s32 arg0) {
+void func_15040748(s32 unused) {
 
 }
-s32 func_15040754(u32 *arg0) {
-    s32 a = (arg0[0] >> 1) & 0x7F;
-    s32 b = (arg0[0] >> 12) & 0xFF;
+s32 func_15040754(u32 *cmd) {
+    s32 a = (cmd[0] >> 1) & 0x7F;
+    s32 b = (cmd[0] >> 12) & 0xFF;
     a -= b;
     if (a < 0) {
         return 1;
     }
-    return func_1504072C(arg0[1]);
+    return func_1504072C(cmd[1]);
 }
 void func_150407A0(void) {
 
 }
-void func_150407A8(s32 arg0) {
+void func_150407A8(s32 unused) {
 }
-void func_150407B4(s32 arg0) {
+void func_150407B4(s32 unused) {
 }
-void func_150407C0(s32 arg0) {
+void func_150407C0(s32 unused) {
 }
-void func_150407CC(s32 arg0) {
+void func_150407CC(s32 unused) {
 }
-void func_150407D8(s32 arg0) {
+void func_150407D8(s32 unused) {
 }
-void func_150407E4(s32 arg0) {
+void func_150407E4(s32 unused) {
 }
-void func_150407F0(s32 arg0) {
+void func_150407F0(s32 unused) {
 }
-void func_150407FC(s32 arg0) {
+void func_150407FC(s32 unused) {
 }
-void func_15040808(s32 arg0) {
+void func_15040808(s32 unused) {
 }
-void func_15040814(s32 arg0) {
+void func_15040814(s32 unused) {
 }
-void func_15040820(s32 arg0) {
+void func_15040820(s32 unused) {
 }
-s32 func_1504082C(u32 *arg0) {
-    u32 hi = (*arg0 >> 16) & 0xFF;
-    u32 mid = (*arg0 >> 8) & 0xFF;
-    u32 lo = *arg0 & 0xFF;
+s32 func_1504082C(u32 *cmd) {
+    u32 hi = (*cmd >> 16) & 0xFF;
+    u32 mid = (*cmd >> 8) & 0xFF;
+    u32 lo = *cmd & 0xFF;
 
     if ((hi & 1) || (mid & 1) || (lo & 1)) {
         return 1;
     }
     return 0;
 }
-void func_1504086C(s32 arg0) {
+void func_1504086C(s32 unused) {
 }
-void func_15040878(s32 arg0) {
+void func_15040878(s32 unused) {
 }
-void func_15040884(s32 arg0) {
+void func_15040884(s32 unused) {
 }
-void func_15040890(s32 arg0) {
+void func_15040890(s32 unused) {
 }
-void func_1504089C(s32 arg0) {
+void func_1504089C(s32 unused) {
 }
-void func_150408A8(s32 arg0) {
+void func_150408A8(s32 unused) {
 }
-void func_150408B4(s32 arg0) {
+void func_150408B4(s32 unused) {
 }
-void func_150408C0(s32 arg0) {
+void func_150408C0(s32 unused) {
 }
-s32 func_150408CC(s32 *arg0) {
-    return func_1504072C(arg0[1]);
+s32 func_150408CC(s32 *cmd) {
+    return func_1504072C(cmd[1]);
 }
-void func_150408F0(s32 arg0) {
+void func_150408F0(s32 unused) {
 }
-void func_150408FC(s32 arg0) {
+void func_150408FC(s32 unused) {
 
 }
-void func_15040908(s32 arg0) {
+void func_15040908(s32 unused) {
 
 }
-void func_15040914(s32 arg0) {
+void func_15040914(s32 unused) {
 
 }
-void func_15040920(s32 arg0) {
+void func_15040920(s32 unused) {
 
 }
-void func_1504092C(s32 arg0) {
+void func_1504092C(s32 unused) {
 
 }
-void func_15040938(s32 arg0) {
+void func_15040938(s32 unused) {
 
 }
-void func_15040944(s32 arg0) {
+void func_15040944(s32 unused) {
 
 }
-void func_15040950(s32 arg0) {
+void func_15040950(s32 unused) {
 
 }
-void func_1504095C(s32 arg0) {
+void func_1504095C(s32 unused) {
 
 }
-void func_15040968(s32 arg0) {
+void func_15040968(s32 unused) {
 
 }
-void func_15040974(s32 arg0) {
+void func_15040974(s32 unused) {
 
 }
-void func_15040980(s32 arg0) {
+void func_15040980(s32 unused) {
 
 }
-void func_1504098C(s32 arg0) {
+void func_1504098C(s32 unused) {
 
 }
-void func_15040998(s32 arg0) {
+void func_15040998(s32 unused) {
 
 }
-void func_150409A4(s32 arg0) {
+void func_150409A4(s32 unused) {
 
 }
-void func_150409B0(s32 arg0) {
+void func_150409B0(s32 unused) {
 
 }
-void func_150409BC(s32 arg0) {
+void func_150409BC(s32 unused) {
 
 }
-void func_150409C8(s32 arg0) {
+void func_150409C8(s32 unused) {
 
 }
-void func_150409D4(s32 arg0) {
+void func_150409D4(s32 unused) {
 
 }
-void func_150409E0(s32 arg0) {
+void func_150409E0(s32 unused) {
 
 }
-void func_150409EC(s32 arg0) {
+void func_150409EC(s32 unused) {
 
 }
-void func_150409F8(s32 arg0) {
+void func_150409F8(s32 unused) {
 
 }
-void func_15040A04(s32 arg0) {
+void func_15040A04(s32 unused) {
 
 }
-void func_15040A10(s32 arg0) {
+void func_15040A10(s32 unused) {
 
 }
-void func_15040A1C(s32 arg0) {
+void func_15040A1C(s32 unused) {
 
 }
-void func_15040A28(s32 arg0) {
+void func_15040A28(s32 unused) {
 
 }
-void func_15040A34(s32 arg0) {
+void func_15040A34(s32 unused) {
 
 }
-void func_15040A40(s32 arg0) {
+void func_15040A40(s32 unused) {
 
 }
 void func_15040A4C(void) {
 
 }
-void func_15040A54(s32 arg0) {
+void func_15040A54(s32 unused) {
 
 }
-void func_15040A60(s32 arg0) {
+void func_15040A60(s32 unused) {
 
 }
-void func_15040A6C(s32 arg0) {
+void func_15040A6C(s32 unused) {
 
 }
 typedef struct {
@@ -494,12 +494,12 @@ void func_15040CC8(s32 arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15040CC8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_6D800/func_15040CC8.s")
-void func_15040D60(s32 arg0) {
+void func_15040D60(s32 unused) {
 
 }
-void func_15040D6C(s32 arg0) {
+void func_15040D6C(s32 unused) {
 
 }
-void func_15040D78(s32 arg0) {
+void func_15040D78(s32 unused) {
 
 }
