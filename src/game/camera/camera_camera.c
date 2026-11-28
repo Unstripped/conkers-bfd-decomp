@@ -29,22 +29,22 @@ extern s32 D_800BEA08;
 extern u8 D_800BEAC0;
 extern u8 D_800C35EA;
 extern s32 D_800D2DB4;
-extern u8 *cameras;
+extern struct108 *cameras;
 
 void func_15122AE0(void) {
     f32 scale = (f32)D_800BEA08 * D_800A34D0;
     s32 i;
-    u8 *camera;
+    struct108 *camera;
 
     for (i = 0; maxPlayerIndex >= i; i = (s16)(i + 1)) {
-        camera = cameras + i * 0x9A0;
+        camera = cameras + i;
         if (func_150859AC((s16)i, 0) != 0 || i == 0) {
-            *(f32 *)(camera + 0x7B4) = scale;
+            camera->unk7B4 = scale;
             if (D_800BEAC0 == 0 || D_800C35EA != 0 || D_800D2DB4 != 0) {
                 func_151239CC(camera, 5);
                 func_15122C5C(camera);
             } else {
-                func_15123934(camera, 0x2000, 0, *(s32 *)(camera + 0x134), 5);
+                func_15123934(camera, 0x2000, 0, camera->unk134, 5);
                 func_1512C490(camera);
             }
         }
@@ -53,11 +53,11 @@ void func_15122AE0(void) {
 }
 void func_15097798(s32);
 void func_1510B128(s32, f32, f32, f32, f32);
-void func_15123508(void *);
+void func_15123508(struct108 *);
 void func_15125394(void *);
 void func_15125594(void *);
 void func_151256BC(u8 *);
-void func_15126138(u8 *);
+void func_15126138(struct108 *);
 void func_15127EB8(struct108 *);
 void func_151283B8(void *);
 s32 func_15128540(u8 *);
@@ -79,7 +79,7 @@ void func_15125A6C(struct108 *);
 void func_15125DB4(void *);
 void func_15125C40();
 void func_151284C4();
-void func_1512317C(u8 *);
+void func_1512317C(struct108 *);
 void func_15123568(u8 *);
 void func_15125924(u8 *);
 extern f32 D_800A34D4;
@@ -208,34 +208,34 @@ void func_15122C5C(void *arg0) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_15122C5C */
 #pragma GLOBAL_ASM("asm/nonmatchings/camera/camera_camera/func_15122C5C.s")
 
-void func_15123070(struct108 *arg0) {
-    f32 temp_f0;
+void func_15123070(struct108 *camera) {
+    f32 yawDelta;
     struct17 tmp;
 
-    if ((arg0->unk6C8 != 0) && ((arg0->unk6FC == 10) || (arg0->unk6FC == 14))) {
+    if ((camera->unk6C8 != 0) && ((camera->unk6FC == 10) || (camera->unk6FC == 14))) {
         f32 hi = 360.0f;
-        func_15048F90(&arg0->unk618, &arg0->unk2A4, &tmp);
-        arg0->targetYawDelta = arg0->headingDegrees - func_15048FC8(&tmp.unk0);
+        func_15048F90(&camera->unk618, &camera->unk2A4, &tmp);
+        camera->targetYawDelta = camera->headingDegrees - func_15048FC8(&tmp.unk0);
     } else {
-        temp_f0 = (arg0->targetActor->yawDegrees - arg0->headingDegrees) - 180.0f;
-        if (temp_f0 < 0.0f) {
+        yawDelta = (camera->targetActor->yawDegrees - camera->headingDegrees) - 180.0f;
+        if (yawDelta < 0.0f) {
             do {
-                temp_f0 += 360.0f;
-            } while (temp_f0 < 0.0f);
+                yawDelta += 360.0f;
+            } while (yawDelta < 0.0f);
         }
-        arg0->targetYawDelta = temp_f0;
+        camera->targetYawDelta = yawDelta;
     }
-    if (arg0->targetYawDelta < -360.0f) {
+    if (camera->targetYawDelta < -360.0f) {
         do {
-            arg0->targetYawDelta += 360.0f;
-        } while (arg0->targetYawDelta < -360.0f);
+            camera->targetYawDelta += 360.0f;
+        } while (camera->targetYawDelta < -360.0f);
     }
 }
 void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
 void func_1511FC60(void *);
 s32 func_15125490(void *);
 
-void func_1512317C(u8 *arg0) {
+void func_1512317C(struct108 *camera) {
     u8 *target;
     u8 *other;
     u16 *status;
@@ -244,61 +244,61 @@ void func_1512317C(u8 *arg0) {
     s32 special;
     s32 blocked;
 
-    target = *(u8 **)(arg0 + 0x3D0);
-    first_flag = *(s32 *)(arg0 + 0x5F0) & 0x100;
-    second_flag = *(s32 *)(arg0 + 0x5F0) & 0x200;
-    special = target[0x104] != 0 && arg0[0x23E] != 9 && arg0[0x23E] != 0x38 && arg0[0x23E] != 0x39 &&
-        arg0[0x23E] != 0x3B && arg0[0x23E] != 0x37 && arg0[0x23E] != 0x15 && arg0[0x23E] != 0x26 && arg0[0x23E] != 0x3A;
-    blocked = (*(s32 *)(arg0 + 0x2C) & 0x80) != 0 ||
-        (*(s32 *)(arg0 + 0x84) & 0x1000000) != 0 ||
+    target = *(u8 **)((u8 *)camera + 0x3D0);
+    first_flag = camera->unk5F0 & 0x100;
+    second_flag = camera->unk5F0 & 0x200;
+    special = target[0x104] != 0 && camera->mode != 9 && camera->mode != 0x38 && camera->mode != 0x39 &&
+        camera->mode != 0x3B && camera->mode != 0x37 && camera->mode != 0x15 && camera->mode != 0x26 && camera->mode != 0x3A;
+    blocked = (camera->unk2C & 0x80) != 0 ||
+        (camera->unk84 & 0x1000000) != 0 ||
         (*(f32 *)(target + 0x28) != 0.0f && target[0xAD] == 0 &&
-         *(s32 *)(*(u8 **)(arg0 + 0x3D4) + 0x9C) == 0 &&
-         first_flag == 0 && second_flag == 0 && arg0[0x23E] != 3) ||
+         *(s32 *)(*(u8 **)((u8 *)camera + 0x3D4) + 0x9C) == 0 &&
+         first_flag == 0 && second_flag == 0 && camera->mode != 3) ||
         (target[0x65] != 0 && first_flag == 0 && second_flag == 0) ||
-        special != 0 || func_15125490(arg0) != 0 ||
-        (target = *(u8 **)(arg0 + 0x3D0))[0x1CA] == 0 ||
-        (((other = *(u8 **)(arg0 + 0x3D4))[0x4E] & 0xF) == 1 && *(f32 *)(target + 0x3C) > 15.0f) ||
+        special != 0 || func_15125490(camera) != 0 ||
+        (target = *(u8 **)((u8 *)camera + 0x3D0))[0x1CA] == 0 ||
+        (((other = *(u8 **)((u8 *)camera + 0x3D4))[0x4E] & 0xF) == 1 && *(f32 *)(target + 0x3C) > 15.0f) ||
         other[0x1AC] != 0;
-    if ((**(u16 **)(arg0 + 0x36C) & 0x10) && blocked == 0) {
-        if ((*(u16 *)(arg0 + 0x36A) & 0x10) &&
-            func_15123934(arg0, 0x100, 4, *(s32 *)(arg0 + 0x134), 1) != 0) {
-            func_1511FC60(arg0);
+    if ((*camera->unk36C & 0x10) && blocked == 0) {
+        if ((camera->unk36A & 0x10) &&
+            func_15123934(camera, 0x100, 4, camera->unk134, 1) != 0) {
+            func_1511FC60(camera);
         }
     } else {
-        if (*(s32 *)(arg0 + 0x2C) == 0x100 && *(s16 *)(arg0 + 0x73C) == 0) {
-            func_151239CC(arg0, 1);
-            (*(u8 **)(arg0 + 0x3D4))[0x198] = 0;
-            (*(u8 **)(arg0 + 0x3D4))[0x197] = 0;
-            status = *(u16 **)(arg0 + 0x36C);
-            *(s16 *)(arg0 + 0x5F8) = 1;
-            *(s16 *)(arg0 + 0x5FC) = 2;
-            *(u16 *)(arg0 + 0x36A) &= ~0x10;
+        if (camera->unk2C == 0x100 && camera->unk73C == 0) {
+            func_151239CC(camera, 1);
+            (*(u8 **)((u8 *)camera + 0x3D4))[0x198] = 0;
+            (*(u8 **)((u8 *)camera + 0x3D4))[0x197] = 0;
+            status = camera->unk36C;
+            *(s16 *)((u8 *)camera + 0x5F8) = 1;
+            camera->unk5FC = 2;
+            camera->unk36A &= ~0x10;
             *status &= ~0x10;
         }
-        if (*(s32 *)(arg0 + 0x2C) == 0x100 || *(s16 *)(arg0 + 0x73C) != 0) {
-            status = *(u16 **)(arg0 + 0x36C);
-            *(u16 *)(arg0 + 0x36A) &= ~0x10;
+        if (camera->unk2C == 0x100 || camera->unk73C != 0) {
+            status = camera->unk36C;
+            camera->unk36A &= ~0x10;
             *status &= ~0x10;
         }
-        (*(u8 **)(arg0 + 0x3D4))[0x198] = *(s16 *)(arg0 + 0x73C);
-        if (*(s16 *)(arg0 + 0x73C) != 0 || *(s16 *)(arg0 + 0x73C) == 3) {
-            func_150495B0((f32 *)(arg0 + 0x74C), 0.0f, (f32 *)(arg0 + 0x79C),
-                4.0f, 9.0f, *(f32 *)(arg0 + 0x7B4));
-            func_150495B0((f32 *)(arg0 + 0x754), 0.0f, (f32 *)(arg0 + 0x7A0),
-                4.0f, 9.0f, *(f32 *)(arg0 + 0x7B4));
+        (*(u8 **)((u8 *)camera + 0x3D4))[0x198] = camera->unk73C;
+        if (camera->unk73C != 0 || camera->unk73C == 3) {
+            func_150495B0((f32 *)((u8 *)camera + 0x74C), 0.0f, (f32 *)((u8 *)camera + 0x79C),
+                4.0f, 9.0f, camera->unk7B4);
+            func_150495B0((f32 *)((u8 *)camera + 0x754), 0.0f, (f32 *)((u8 *)camera + 0x7A0),
+                4.0f, 9.0f, camera->unk7B4);
         }
-        if (*(s32 *)(arg0 + 0x2C) != 0x100 && *(s16 *)(arg0 + 0x73C) != 0) {
-            *(s16 *)(arg0 + 0x73C) = 0;
+        if (camera->unk2C != 0x100 && camera->unk73C != 0) {
+            camera->unk73C = 0;
         }
     }
 }
-void func_15123508(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x84) & 2) {
-        if ((*(u16 *)((u8 *)arg0 + 0x36A) & 2) && (*(s32 *)((u8 *)arg0 + 0x698) == 0)) {
-            *(s32 *)((u8 *)arg0 + 0x6B0) = -1;
+void func_15123508(struct108 *camera) {
+    if (camera->unk84 & 2) {
+        if ((camera->unk36A & 2) && (camera->unk698 == 0)) {
+            camera->unk6B0 = -1;
         }
-        if ((*(u16 *)((u8 *)arg0 + 0x36A) & 1) && (*(s32 *)((u8 *)arg0 + 0x698) == 0)) {
-            *(s32 *)((u8 *)arg0 + 0x6B0) = 1;
+        if ((camera->unk36A & 1) && (camera->unk698 == 0)) {
+            camera->unk6B0 = 1;
         }
     }
 }
@@ -353,107 +353,107 @@ void func_1515BA54(s16);
 void func_1515BA80(s16);
 void func_1515BAAC(s16);
 
-void func_151236D0(u8 *arg0) {
+void func_151236D0(u8 *camera) {
     s32 isSet;
     void *ptr;
 
-    ptr = *(void **)(arg0 + 0x3D4);
-    isSet = *(s32 *)(arg0 + 0x5F0) & 1;
+    ptr = *(void **)(camera + 0x3D4);
+    isSet = *(s32 *)(camera + 0x5F0) & 1;
     if (ptr != NULL) {
-        if (*(s32 *)((u8 *)ptr + 0x9C) != 0 || (*(u8 *)((u8 *)ptr + 0x95) != 0 && *(u8 *)(*(u8 **)(arg0 + 0x3D0) + 0x137) == 0)) {
-            *(s32 *)(arg0 + 0x5F0) |= 0x40;
+        if (*(s32 *)((u8 *)ptr + 0x9C) != 0 || (*(u8 *)((u8 *)ptr + 0x95) != 0 && *(u8 *)(*(u8 **)(camera + 0x3D0) + 0x137) == 0)) {
+            *(s32 *)(camera + 0x5F0) |= 0x40;
         } else {
-            *(s32 *)(arg0 + 0x5F0) &= ~0x40;
+            *(s32 *)(camera + 0x5F0) &= ~0x40;
         }
-        if (*(f32 *)(*(u8 **)(arg0 + 0x3D0) + 0x28) == 0.0f) {
-            *(s32 *)(arg0 + 0x5F0) &= ~0x400;
+        if (*(f32 *)(*(u8 **)(camera + 0x3D0) + 0x28) == 0.0f) {
+            *(s32 *)(camera + 0x5F0) &= ~0x400;
         }
-        ptr = *(void **)(arg0 + 0x3D4);
+        ptr = *(void **)(camera + 0x3D4);
         if (*(s16 *)((u8 *)ptr + 8) != 0 && *(u8 *)((u8 *)ptr + 0x16) == 0) {
-            *(s32 *)(arg0 + 0x5F0) |= 8;
+            *(s32 *)(camera + 0x5F0) |= 8;
         } else {
-            *(s32 *)(arg0 + 0x5F0) &= ~8;
+            *(s32 *)(camera + 0x5F0) &= ~8;
         }
-        if (*(u8 *)(*(u8 **)(arg0 + 0x3D4) + 0x4E) == 2) {
-            *(s32 *)(arg0 + 0x5F0) |= 0x80;
+        if (*(u8 *)(*(u8 **)(camera + 0x3D4) + 0x4E) == 2) {
+            *(s32 *)(camera + 0x5F0) |= 0x80;
         } else {
-            *(s32 *)(arg0 + 0x5F0) &= ~0x80;
+            *(s32 *)(camera + 0x5F0) &= ~0x80;
         }
     }
-    if (*(f32 *)(arg0 + 0x2FC) <= *(f32 *)(arg0 + 0x360) && *(s32 *)(arg0 + 0x2C) != 0x100) {
-        *(s32 *)(arg0 + 0x5F0) |= 1;
+    if (*(f32 *)(camera + 0x2FC) <= *(f32 *)(camera + 0x360) && *(s32 *)(camera + 0x2C) != 0x100) {
+        *(s32 *)(camera + 0x5F0) |= 1;
     } else {
-        *(s32 *)(arg0 + 0x5F0) &= ~1;
+        *(s32 *)(camera + 0x5F0) &= ~1;
     }
-    if (*(u8 *)(arg0 + 0x23C) != 0) {
-        if (*(s32 *)(arg0 + 0x5F0) & 1) {
-            func_1515BA80(*(u8 *)(arg0 + 0x23D));
+    if (*(u8 *)(camera + 0x23C) != 0) {
+        if (*(s32 *)(camera + 0x5F0) & 1) {
+            func_1515BA80(*(u8 *)(camera + 0x23D));
             return;
         }
-        func_1515BA48(*(u8 *)(arg0 + 0x23D));
-        *(f32 *)(arg0 + 0x7B0) = 0.0f;
+        func_1515BA48(*(u8 *)(camera + 0x23D));
+        *(f32 *)(camera + 0x7B0) = 0.0f;
         return;
     }
-    if (!isSet && (*(s32 *)(arg0 + 0x5F0) & 1)) {
-        if ((*(s32 *)(arg0 + 0x5F0) & 4) || (*(s32 *)(arg0 + 0x2C) & 0x40000)) {
-            func_1515BA80(*(u8 *)(arg0 + 0x23D));
+    if (!isSet && (*(s32 *)(camera + 0x5F0) & 1)) {
+        if ((*(s32 *)(camera + 0x5F0) & 4) || (*(s32 *)(camera + 0x2C) & 0x40000)) {
+            func_1515BA80(*(u8 *)(camera + 0x23D));
             return;
         }
-        func_1515BAAC(*(u8 *)(arg0 + 0x23D));
+        func_1515BAAC(*(u8 *)(camera + 0x23D));
         return;
     }
-    if (isSet && !(*(s32 *)(arg0 + 0x5F0) & 1)) {
-        if ((*(s32 *)(arg0 + 0x5F0) & 4) || (*(s32 *)(arg0 + 0x2C) & 0x40000)) {
-            func_1515BA48(*(u8 *)(arg0 + 0x23D));
-            *(f32 *)(arg0 + 0x7B0) = 0.0f;
+    if (isSet && !(*(s32 *)(camera + 0x5F0) & 1)) {
+        if ((*(s32 *)(camera + 0x5F0) & 4) || (*(s32 *)(camera + 0x2C) & 0x40000)) {
+            func_1515BA48(*(u8 *)(camera + 0x23D));
+            *(f32 *)(camera + 0x7B0) = 0.0f;
             return;
         }
-        func_1515BA54(*(u8 *)(arg0 + 0x23D));
-        func_15124B18(arg0);
+        func_1515BA54(*(u8 *)(camera + 0x23D));
+        func_15124B18(camera);
         return;
     }
-    if (*(s32 *)(arg0 + 0x5F0) & 1) {
-        func_1515BA1C(*(u8 *)(arg0 + 0x23D));
+    if (*(s32 *)(camera + 0x5F0) & 1) {
+        func_1515BA1C(*(u8 *)(camera + 0x23D));
         return;
     }
-    func_1515BA10(*(u8 *)(arg0 + 0x23D));
+    func_1515BA10(*(u8 *)(camera + 0x23D));
 }
 void func_15125394(void *);
 
-s32 func_15123934(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 *temp_v0;
-    u8 *temp_v1;
+s32 func_15123934(void *camera, s32 arg1, s32 arg2, s32 arg3, s32 slot) {
+    u8 *wordSlot;
+    u8 *halfSlot;
 
-    temp_v1 = (u8 *)arg0 + (arg4 * 2);
-    if (*(s16 *)(temp_v1 + 0x20C) == 0) {
-        *(u16 *)(temp_v1 + 2) = *(u16 *)arg0;
-        temp_v0 = (u8 *)arg0 + (arg4 * 4);
-        *(s32 *)(temp_v0 + 0x30) = *(s32 *)((u8 *)arg0 + 0x2C);
-        *(s32 *)(temp_v0 + 0x88) = *(s32 *)((u8 *)arg0 + 0x84);
-        *(s32 *)(temp_v0 + 0xE0) = *(s32 *)((u8 *)arg0 + 0xDC);
-        *(s32 *)(temp_v0 + 0x138) = *(s32 *)((u8 *)arg0 + 0x134);
-        *(s16 *)(temp_v1 + 0x1B6) = *(s16 *)((u8 *)arg0 + 0x1B4);
-        *(s16 *)(temp_v1 + 0x1E2) = *(s16 *)((u8 *)arg0 + 0x1E0);
-        *(s32 *)((u8 *)arg0 + 0x2C) = arg1;
-        *(s32 *)((u8 *)arg0 + 0xDC) = arg2;
-        *(s32 *)((u8 *)arg0 + 0x134) = arg3;
-        *(s16 *)(temp_v1 + 0x20C) = 1;
-        func_15125394(arg0);
+    halfSlot = (u8 *)camera + (slot * 2);
+    if (*(s16 *)(halfSlot + 0x20C) == 0) {
+        *(u16 *)(halfSlot + 2) = *(u16 *)camera;
+        wordSlot = (u8 *)camera + (slot * 4);
+        *(s32 *)(wordSlot + 0x30) = *(s32 *)((u8 *)camera + 0x2C);
+        *(s32 *)(wordSlot + 0x88) = *(s32 *)((u8 *)camera + 0x84);
+        *(s32 *)(wordSlot + 0xE0) = *(s32 *)((u8 *)camera + 0xDC);
+        *(s32 *)(wordSlot + 0x138) = *(s32 *)((u8 *)camera + 0x134);
+        *(s16 *)(halfSlot + 0x1B6) = *(s16 *)((u8 *)camera + 0x1B4);
+        *(s16 *)(halfSlot + 0x1E2) = *(s16 *)((u8 *)camera + 0x1E0);
+        *(s32 *)((u8 *)camera + 0x2C) = arg1;
+        *(s32 *)((u8 *)camera + 0xDC) = arg2;
+        *(s32 *)((u8 *)camera + 0x134) = arg3;
+        *(s16 *)(halfSlot + 0x20C) = 1;
+        func_15125394(camera);
         return 1;
     }
     return 0;
 }
-s32 func_151239CC(void *arg0, s32 arg1) {
-    if (*(s16 *)((u8 *)arg0 + (arg1 * 2) + 0x20C) != 0) {
-        *(u16 *)arg0 = *(u16 *)((u8 *)arg0 + (arg1 * 2) + 2);
-        *(s32 *)((u8 *)arg0 + 0x2C) = *(s32 *)((u8 *)arg0 + (arg1 * 4) + 0x30);
-        *(s32 *)((u8 *)arg0 + 0xDC) = *(s32 *)((u8 *)arg0 + (arg1 * 4) + 0xE0);
-        *(s32 *)((u8 *)arg0 + 0x84) = *(s32 *)((u8 *)arg0 + (arg1 * 4) + 0x88);
-        *(s32 *)((u8 *)arg0 + 0x134) = *(s32 *)((u8 *)arg0 + (arg1 * 4) + 0x138);
-        *(s16 *)((u8 *)arg0 + 0x1B4) = *(s16 *)((u8 *)arg0 + (arg1 * 2) + 0x1B6);
-        *(s16 *)((u8 *)arg0 + 0x1E0) = *(s16 *)((u8 *)arg0 + (arg1 * 2) + 0x1E2);
-        func_15124B18(arg0);
-        *(s16 *)((u8 *)arg0 + (arg1 * 2) + 0x20C) = 0;
+s32 func_151239CC(void *camera, s32 slot) {
+    if (*(s16 *)((u8 *)camera + (slot * 2) + 0x20C) != 0) {
+        *(u16 *)camera = *(u16 *)((u8 *)camera + (slot * 2) + 2);
+        *(s32 *)((u8 *)camera + 0x2C) = *(s32 *)((u8 *)camera + (slot * 4) + 0x30);
+        *(s32 *)((u8 *)camera + 0xDC) = *(s32 *)((u8 *)camera + (slot * 4) + 0xE0);
+        *(s32 *)((u8 *)camera + 0x84) = *(s32 *)((u8 *)camera + (slot * 4) + 0x88);
+        *(s32 *)((u8 *)camera + 0x134) = *(s32 *)((u8 *)camera + (slot * 4) + 0x138);
+        *(s16 *)((u8 *)camera + 0x1B4) = *(s16 *)((u8 *)camera + (slot * 2) + 0x1B6);
+        *(s16 *)((u8 *)camera + 0x1E0) = *(s16 *)((u8 *)camera + (slot * 2) + 0x1E2);
+        func_15124B18(camera);
+        *(s16 *)((u8 *)camera + (slot * 2) + 0x20C) = 0;
         return 1;
     }
     return 0;
@@ -768,13 +768,13 @@ typedef struct {
 
 extern u8 actors[];
 
-void func_15124770(CameraCameraState *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        arg0->field_244 = arg1;
-        arg0->field_248 = actors + (arg1 * 0x32C);
+void func_15124770(CameraCameraState *camera, s32 actorIndex) {
+    if (actorIndex != 0) {
+        camera->field_244 = actorIndex;
+        camera->field_248 = actors + (actorIndex * 0x32C);
     } else {
-        arg0->field_244 = 0;
-        arg0->field_248 = 0;
+        camera->field_244 = 0;
+        camera->field_248 = 0;
     }
 }
 f32 func_15047C00(f32);
@@ -785,123 +785,123 @@ extern f32 D_800A34FC;
 extern f32 D_800A3500;
 
 void func_151247C0(void *arg0) {
-    u8 *camera = arg0;
+    struct108 *camera = arg0; // FAKE: param copy into a local; the parameter used directly changes register allocation
     u8 *target;
     s32 state;
     f32 offset_x;
     f32 offset_z;
 
-    if (*(u16 *)(camera + 0x7F4) == 0) {
-        target = *(u8 **)(camera + 0x3D4);
+    if (camera->unk7F4 == 0) {
+        target = *(u8 **)((u8 *)camera + 0x3D4);
         if (target != 0) {
             state = (target[0x95] | *(s32 *)(target + 0x9C)) & 0xFF;
         } else {
             state = 0;
         }
         if (state != 0) {
-            *(f32 *)(camera + 0x674) = 0.25f;
+            camera->unk674 = 0.25f;
         } else {
-            *(f32 *)(camera + 0x674) = 1.0f;
+            camera->unk674 = 1.0f;
         }
-        if (camera[0x23C] != 0) {
-            *(f32 *)(camera + 0x670) = *(f32 *)(camera + 0x674);
-            *(f32 *)(camera + 0x678) = 0.0f;
+        if (camera->snapToTarget != 0) {
+            camera->unk670 = camera->unk674;
+            *(f32 *)((u8 *)camera + 0x678) = 0.0f;
         } else {
-            func_150495B0((f32 *)(camera + 0x670), *(f32 *)(camera + 0x674),
-                (f32 *)(camera + 0x678), *(f32 *)(camera + 0x3B4) * 0.25f,
-                *(f32 *)(camera + 0x3B8) * 0.25f, *(f32 *)(camera + 0x7B4));
+            func_150495B0(&camera->unk670, camera->unk674,
+                (f32 *)((u8 *)camera + 0x678), *(f32 *)((u8 *)camera + 0x3B4) * 0.25f,
+                *(f32 *)((u8 *)camera + 0x3B8) * 0.25f, camera->unk7B4);
         }
-        if (*(s16 *)(camera + 0x244) != 0) {
-            if (camera[0x23C] != 0) {
-                target = *(u8 **)(camera + 0x3D0);
-                *(f32 *)(camera + 0x2A4) = (*(f32 *)(*(u8 **)(camera + 0x248) + 0x14) + *(f32 *)(target + 0x14)) * 0.5f;
-                *(f32 *)(camera + 0x2A8) = (*(f32 *)(*(u8 **)(camera + 0x248) + 0x18) + *(f32 *)(target + 0x18)) * 0.5f;
-                *(f32 *)(camera + 0x2AC) = (*(f32 *)(*(u8 **)(camera + 0x248) + 0x1C) + *(f32 *)(target + 0x1C)) * 0.5f;
+        if (camera->unk244 != 0) {
+            if (camera->snapToTarget != 0) {
+                target = *(u8 **)((u8 *)camera + 0x3D0);
+                camera->unk2A4 = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x14) + *(f32 *)(target + 0x14)) * 0.5f;
+                camera->unk2A8 = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x18) + *(f32 *)(target + 0x18)) * 0.5f;
+                *(f32 *)((u8 *)camera + 0x2AC) = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x1C) + *(f32 *)(target + 0x1C)) * 0.5f;
             } else {
-                target = *(u8 **)(camera + 0x3D0);
-                *(f32 *)(camera + 0x2A4) = ((*(f32 *)(target + 0x14) + *(f32 *)(*(u8 **)(camera + 0x248) + 0x14)) * 0.5f - *(f32 *)(camera + 0x2A4)) * *(f32 *)(camera + 0x670) + *(f32 *)(camera + 0x2A4);
-                *(f32 *)(camera + 0x2A8) = (*(f32 *)(*(u8 **)(camera + 0x248) + 0x18) + *(f32 *)(target + 0x18)) * 0.5f;
-                *(f32 *)(camera + 0x2AC) = ((*(f32 *)(target + 0x1C) + *(f32 *)(*(u8 **)(camera + 0x248) + 0x1C)) * 0.5f - *(f32 *)(camera + 0x2AC)) * *(f32 *)(camera + 0x670) + *(f32 *)(camera + 0x2AC);
+                target = *(u8 **)((u8 *)camera + 0x3D0);
+                camera->unk2A4 = ((*(f32 *)(target + 0x14) + *(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x14)) * 0.5f - *(f32 *)((u8 *)camera + 0x2A4)) * camera->unk670 + *(f32 *)((u8 *)camera + 0x2A4);
+                camera->unk2A8 = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x18) + *(f32 *)(target + 0x18)) * 0.5f;
+                *(f32 *)((u8 *)camera + 0x2AC) = ((*(f32 *)(target + 0x1C) + *(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x1C)) * 0.5f - *(f32 *)((u8 *)camera + 0x2AC)) * camera->unk670 + *(f32 *)((u8 *)camera + 0x2AC);
             }
         } else {
-            if (camera[0x23C] != 0) {
-                target = *(u8 **)(camera + 0x3D0);
-                *(f32 *)(camera + 0x2A4) = *(f32 *)(target + 0x14);
-                *(f32 *)(camera + 0x2AC) = *(f32 *)(target + 0x1C);
+            if (camera->snapToTarget != 0) {
+                target = *(u8 **)((u8 *)camera + 0x3D0);
+                camera->unk2A4 = *(f32 *)(target + 0x14);
+                *(f32 *)((u8 *)camera + 0x2AC) = *(f32 *)(target + 0x1C);
             } else {
-                target = *(u8 **)(camera + 0x3D0);
-                *(f32 *)(camera + 0x2A4) = (*(f32 *)(target + 0x14) - *(f32 *)(camera + 0x2A4)) * *(f32 *)(camera + 0x670) + *(f32 *)(camera + 0x2A4);
-                *(f32 *)(camera + 0x2AC) = (*(f32 *)(target + 0x1C) - *(f32 *)(camera + 0x2AC)) * *(f32 *)(camera + 0x670) + *(f32 *)(camera + 0x2AC);
+                target = *(u8 **)((u8 *)camera + 0x3D0);
+                camera->unk2A4 = (*(f32 *)(target + 0x14) - *(f32 *)((u8 *)camera + 0x2A4)) * camera->unk670 + *(f32 *)((u8 *)camera + 0x2A4);
+                *(f32 *)((u8 *)camera + 0x2AC) = (*(f32 *)(target + 0x1C) - *(f32 *)((u8 *)camera + 0x2AC)) * camera->unk670 + *(f32 *)((u8 *)camera + 0x2AC);
             }
-            *(f32 *)(camera + 0x2A8) = *(f32 *)(target + 0x18);
+            camera->unk2A8 = *(f32 *)(target + 0x18);
         }
-        if (*(f32 *)(camera + 0x994) != 0 || *(f32 *)(camera + 0x99C) != 0) {
-            if (camera[0x23C] != 0) {
-                *(f32 *)(camera + 0x994) = *(f32 *)(camera + 0x99C);
-                *(f32 *)(camera + 0x998) = 0.0f;
+        if (*(f32 *)((u8 *)camera + 0x994) != 0 || *(f32 *)((u8 *)camera + 0x99C) != 0) {
+            if (camera->snapToTarget != 0) {
+                *(f32 *)((u8 *)camera + 0x994) = *(f32 *)((u8 *)camera + 0x99C);
+                *(f32 *)((u8 *)camera + 0x998) = 0.0f;
             } else {
-                func_150495B0((f32 *)(camera + 0x994), *(f32 *)(camera + 0x99C), (f32 *)(camera + 0x998),
-                    4.0f, 6.0f, *(f32 *)(camera + 0x7B4));
+                func_150495B0((f32 *)((u8 *)camera + 0x994), *(f32 *)((u8 *)camera + 0x99C), (f32 *)((u8 *)camera + 0x998),
+                    4.0f, 6.0f, camera->unk7B4);
             }
-            offset_x = *(f32 *)(camera + 0x994) * func_15047D60(*(f32 *)(camera + 0x39C) - D_800A34FC);
-            offset_z = *(f32 *)(camera + 0x994) * func_15047C00(*(f32 *)(camera + 0x39C) - D_800A3500);
-            *(f32 *)(camera + 0x2A4) += offset_x;
-            *(f32 *)(camera + 0x2AC) += offset_z;
+            offset_x = *(f32 *)((u8 *)camera + 0x994) * func_15047D60(camera->unk39C - D_800A34FC);
+            offset_z = *(f32 *)((u8 *)camera + 0x994) * func_15047C00(camera->unk39C - D_800A3500);
+            camera->unk2A4 += offset_x;
+            *(f32 *)((u8 *)camera + 0x2AC) += offset_z;
         }
-        *(f32 *)(camera + 0x2BC) = *(f32 *)(camera + 0x2A4);
-        *(f32 *)(camera + 0x2C4) = *(f32 *)(camera + 0x2AC);
+        camera->unk2BC = camera->unk2A4;
+        camera->unk2C4 = *(f32 *)((u8 *)camera + 0x2AC);
         func_15125594(camera);
     }
 }
 f32 func_15047C00(f32);                             /* extern */
 f32 func_15047D60(f32);                             /* extern */
 
-void func_15124AB4(void *arg0) {
-    *(f32 *)((u8 *)arg0 + 0x668) = (f32) -func_15047D60(*(f32 *)((u8 *)arg0 + 0x398));
-    *(f32 *)((u8 *)arg0 + 0x66C) = func_15047C00(*(f32 *)((u8 *)arg0 + 0x398));
-    *(f32 *)((u8 *)arg0 + 0x664) = (f32) (*(f32 *)((u8 *)arg0 + 0x66C) * func_15047D60(*(f32 *)((u8 *)arg0 + 0x39C)));
-    *(f32 *)((u8 *)arg0 + 0x66C) = (f32) (*(f32 *)((u8 *)arg0 + 0x66C) * func_15047C00(*(f32 *)((u8 *)arg0 + 0x39C)));
+void func_15124AB4(void *camera) {
+    *(f32 *)((u8 *)camera + 0x668) = (f32) -func_15047D60(*(f32 *)((u8 *)camera + 0x398));
+    *(f32 *)((u8 *)camera + 0x66C) = func_15047C00(*(f32 *)((u8 *)camera + 0x398));
+    *(f32 *)((u8 *)camera + 0x664) = (f32) (*(f32 *)((u8 *)camera + 0x66C) * func_15047D60(*(f32 *)((u8 *)camera + 0x39C)));
+    *(f32 *)((u8 *)camera + 0x66C) = (f32) (*(f32 *)((u8 *)camera + 0x66C) * func_15047C00(*(f32 *)((u8 *)camera + 0x39C)));
 }
 extern f32 D_800A34B0[][2];
 extern s32 D_800BE9F0;
 
 
-void func_15124B18(u8 *arg0) {
+void func_15124B18(u8 *camera) {
     s32 temp_t8;
 
-    if (*(s16 *)(arg0 + 0x1B4) == 0) {
-        *(s16 *)(arg0 + 0x1B4) = 4;
+    if (*(s16 *)(camera + 0x1B4) == 0) {
+        *(s16 *)(camera + 0x1B4) = 4;
     }
-    temp_t8 = *(s32 *)(arg0 + 0x2C) & 0x80;
+    temp_t8 = *(s32 *)(camera + 0x2C) & 0x80;
     if ((temp_t8 != 0) &&
-        (**(u16 **)(arg0 + 0x36C) & 0x10)) {
-        *(f32 *)(arg0 + 0x348) = 40.0f;
-        *(f32 *)(arg0 + 0x34C) = 40.0f;
-        *(f32 *)(arg0 + 0x374) = 150.0f;
+        (**(u16 **)(camera + 0x36C) & 0x10)) {
+        *(f32 *)(camera + 0x348) = 40.0f;
+        *(f32 *)(camera + 0x34C) = 40.0f;
+        *(f32 *)(camera + 0x374) = 150.0f;
         return;
     }
     if (temp_t8 != 0) {
-        *(f32 *)(arg0 + 0x348) =
-            *(f32 *)(arg0 + 0x2FC) - *(f32 *)(arg0 + 0x354);
+        *(f32 *)(camera + 0x348) =
+            *(f32 *)(camera + 0x2FC) - *(f32 *)(camera + 0x354);
         return;
     }
     if ((temp_t8 != 0) &&
-        ((*(u8 **)(arg0 + 0x3D0))[0x102] == 0) &&
+        ((*(u8 **)(camera + 0x3D0))[0x102] == 0) &&
         (D_800BE9F0 != 0x17)) {
-        *(f32 *)(arg0 + 0x348) = 40.0f;
-        *(f32 *)(arg0 + 0x34C) = 40.0f;
-        *(f32 *)(arg0 + 0x374) = 150.0f;
+        *(f32 *)(camera + 0x348) = 40.0f;
+        *(f32 *)(camera + 0x34C) = 40.0f;
+        *(f32 *)(camera + 0x374) = 150.0f;
         return;
     }
-    if ((*(u8 **)(arg0 + 0x3D0))[0x102] != 0) {
-        *(f32 *)(arg0 + 0x348) = 40.0f;
-        *(f32 *)(arg0 + 0x34C) = 40.0f;
-        *(f32 *)(arg0 + 0x374) = 194.0f;
+    if ((*(u8 **)(camera + 0x3D0))[0x102] != 0) {
+        *(f32 *)(camera + 0x348) = 40.0f;
+        *(f32 *)(camera + 0x34C) = 40.0f;
+        *(f32 *)(camera + 0x374) = 194.0f;
         return;
     }
-    *(f32 *)(arg0 + 0x374) = D_800A34B0[*(s16 *)(arg0 + 0x1B4)][0];
-    *(f32 *)(arg0 + 0x348) = D_800A34B0[*(s16 *)(arg0 + 0x1B4)][1];
-    *(f32 *)(arg0 + 0x34C) = *(f32 *)(arg0 + 0x348);
+    *(f32 *)(camera + 0x374) = D_800A34B0[*(s16 *)(camera + 0x1B4)][0];
+    *(f32 *)(camera + 0x348) = D_800A34B0[*(s16 *)(camera + 0x1B4)][1];
+    *(f32 *)(camera + 0x34C) = *(f32 *)(camera + 0x348);
 }
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
 void func_1507E1D0(void *, f32 *, f32 *, f32 *);
@@ -913,128 +913,128 @@ extern f32 D_800A3510;
 extern f32 D_800A3514;
 extern f32 D_800A3518;
 
-void func_15124C38(void *arg0, f32 *arg1) {
+void func_15124C38(struct108 *camera, f32 *arg1) {
     f32 target;
     f32 factor;
     f32 height;
 
-    if ((*(u16 *)((u8 *)arg0 + 0x7F4) == 0) || (arg1 != 0)) {
-        if ((*(u8 **)((u8 *)arg0 + 0x3D4)) != NULL) {
-            if (((*(u8 **)((u8 *)arg0 + 0x3D4))[0x4E] & 0xF) == 1) {
-                if (*(s32 *)((u8 *)arg0 + 0x2C) & 0x100) {
-                    height = *(s16 *)((*(u8 **)((u8 *)arg0 + 0x3D4)) + 0x114) * D_800A3504;
+    if ((camera->unk7F4 == 0) || (arg1 != 0)) {
+        if ((*(u8 **)((u8 *)camera + 0x3D4)) != NULL) {
+            if (((*(u8 **)((u8 *)camera + 0x3D4))[0x4E] & 0xF) == 1) {
+                if (camera->unk2C & 0x100) {
+                    height = *(s16 *)((*(u8 **)((u8 *)camera + 0x3D4)) + 0x114) * D_800A3504;
                 } else {
-                    height = *(s16 *)((*(u8 **)((u8 *)arg0 + 0x3D4)) + 0x114) * D_800A3508;
+                    height = *(s16 *)((*(u8 **)((u8 *)camera + 0x3D4)) + 0x114) * D_800A3508;
                 }
-            } else if (*(s32 *)((u8 *)arg0 + 0x2C) & 0x100) {
-                if (*((u8 *)arg0 + 0x23E) == 0) {
-                    if (*(f32 *)((u8 *)arg0 + 0x77C) < -15.0f) {
-                        height = *(s16 *)((*(u8 **)((u8 *)arg0 + 0x3D4)) + 0x114) * D_800A350C + *(s16 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0xCC);
+            } else if (camera->unk2C & 0x100) {
+                if (*((u8 *)camera + 0x23E) == 0) {
+                    if (*(f32 *)((u8 *)camera + 0x77C) < -15.0f) {
+                        height = *(s16 *)((*(u8 **)((u8 *)camera + 0x3D4)) + 0x114) * D_800A350C + *(s16 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0xCC);
                     } else {
-                        height = *(s16 *)((*(u8 **)((u8 *)arg0 + 0x3D4)) + 0x114) * 0.75f + *(s16 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0xCC);
+                        height = *(s16 *)((*(u8 **)((u8 *)camera + 0x3D4)) + 0x114) * 0.75f + *(s16 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0xCC);
                     }
                 } else {
-                    height = *(s16 *)((*(u8 **)((u8 *)arg0 + 0x3D4)) + 0x114) * D_800A3510 + *(s16 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0xCC);
+                    height = *(s16 *)((*(u8 **)((u8 *)camera + 0x3D4)) + 0x114) * D_800A3510 + *(s16 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0xCC);
                 }
-            } else if ((*((u8 *)arg0 + 0x23C) == 0) && (*((u8 *)arg0 + 0x600) != 0)) {
-                height = (f32)*(s16 *)((*(u8 **)((u8 *)arg0 + 0x3D4)) + 0x114) + *(s16 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0xCC);
+            } else if ((*((u8 *)camera + 0x23C) == 0) && (*((u8 *)camera + 0x600) != 0)) {
+                height = (f32)*(s16 *)((*(u8 **)((u8 *)camera + 0x3D4)) + 0x114) + *(s16 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0xCC);
             } else {
-                height = *(s16 *)((*(u8 **)((u8 *)arg0 + 0x3D4)) + 0x114) * 0.75f + *(s16 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0xCC);
+                height = *(s16 *)((*(u8 **)((u8 *)camera + 0x3D4)) + 0x114) * 0.75f + *(s16 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0xCC);
             }
-            if (*(s32 *)((u8 *)arg0 + 0x5F0) & 0x100) {
+            if (camera->unk5F0 & 0x100) {
                 height += 50.0f;
-            } else if (*(s32 *)((u8 *)arg0 + 0x5F0) & 0x200) {
+            } else if (camera->unk5F0 & 0x200) {
                 height += 150.0f;
-            } else if (*(s32 *)((u8 *)arg0 + 0x5F0) & 0x800) {
+            } else if (camera->unk5F0 & 0x800) {
                 height = 135.0f;
             }
         } else {
-            s16 sp52;
+            s16 targetHeight;
             s16 sp50;
             s16 sp4E;
 
-            func_1507C3E0(*(void **)((u8 *)arg0 + 0x3D0), &sp52, &sp50, &sp4E);
-            height = sp52;
+            func_1507C3E0(*(void **)((u8 *)camera + 0x3D0), &targetHeight, &sp50, &sp4E);
+            height = targetHeight;
         }
-        if ((*(u8 **)((u8 *)arg0 + 0x3D4))[0x120] != 0) {
+        if ((*(u8 **)((u8 *)camera + 0x3D4))[0x120] != 0) {
             f32 sp48;
-            f32 sp44;
+            f32 anchorY;
             f32 sp40;
 
-            func_1507E1D0(*(void **)((u8 *)arg0 + 0x3D0), &sp40, &sp44, &sp48);
-            func_150495B0((f32 *)((u8 *)arg0 + 0x2C0), sp44, (f32 *)((u8 *)arg0 + 0x2A0), 4.0f, 8.0f,
-                          *(f32 *)((u8 *)arg0 + 0x7B4));
+            func_1507E1D0(*(void **)((u8 *)camera + 0x3D0), &sp40, &anchorY, &sp48);
+            func_150495B0((f32 *)((u8 *)camera + 0x2C0), anchorY, (f32 *)((u8 *)camera + 0x2A0), 4.0f, 8.0f,
+                          camera->unk7B4);
             return;
         }
         {
             f32 speed;
             f32 limit;
 
-            if (((*((u8 *)arg0 + 0x23E) == 0xC) || (*((u8 *)arg0 + 0x23E) == 9) || (*((u8 *)arg0 + 0x23E) == 0x38) ||
-                 (*((u8 *)arg0 + 0x23E) == 0x39) || (*((u8 *)arg0 + 0x23E) == 0x37) || (*((u8 *)arg0 + 0x23E) == 0x3B) ||
-                 (*((u8 *)arg0 + 0x23E) == 0x12) || (*((u8 *)arg0 + 0x23E) == 0x15) || (*((u8 *)arg0 + 0x23E) == 0x26) ||
-                 (*((u8 *)arg0 + 0x23E) == 0x3A)) &&
-                (*(s32 *)((u8 *)arg0 + 0x2C) & 0x100)) {
+            if (((*((u8 *)camera + 0x23E) == 0xC) || (*((u8 *)camera + 0x23E) == 9) || (*((u8 *)camera + 0x23E) == 0x38) ||
+                 (*((u8 *)camera + 0x23E) == 0x39) || (*((u8 *)camera + 0x23E) == 0x37) || (*((u8 *)camera + 0x23E) == 0x3B) ||
+                 (*((u8 *)camera + 0x23E) == 0x12) || (*((u8 *)camera + 0x23E) == 0x15) || (*((u8 *)camera + 0x23E) == 0x26) ||
+                 (*((u8 *)camera + 0x23E) == 0x3A)) &&
+                (camera->unk2C & 0x100)) {
                 height += 30.0f;
             }
-            if ((*(s32 *)((u8 *)arg0 + 0x2C) & 0x80) || (func_15125490(arg0) != 0)) {
-                target = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x18) + height * 0.25f;
-            } else if (*(s32 *)((u8 *)arg0 + 0x84) & 0x20000000) {
-                target = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x180) + height;
-            } else if ((D_800C3671 != 0) || ((*(u8 **)((u8 *)arg0 + 0x3D0))[0x137] != 0) ||
-                       (*(u16 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x84) == 0x194) ||
-                       ((*(u8 **)((u8 *)arg0 + 0x3D0))[0xAD] == 1)) {
-                target = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x18) + height;
-            } else if ((D_800A3514 == *(f32 *)((u8 *)arg0 + 0x360)) && !(*(s32 *)((u8 *)arg0 + 0x84) & 0x20000000) &&
-                       !(*(s32 *)((u8 *)arg0 + 0x84) & 0x200000) &&
-                       (*(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x28) < 170.0f) &&
-                       (300.0f < *(f32 *)((u8 *)arg0 + 0x370))) {
-                target = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x180) + height;
+            if ((camera->unk2C & 0x80) || (func_15125490(camera) != 0)) {
+                target = *(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x18) + height * 0.25f;
+            } else if (camera->unk84 & 0x20000000) {
+                target = *(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x180) + height;
+            } else if ((D_800C3671 != 0) || ((*(u8 **)((u8 *)camera + 0x3D0))[0x137] != 0) ||
+                       (*(u16 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x84) == 0x194) ||
+                       ((*(u8 **)((u8 *)camera + 0x3D0))[0xAD] == 1)) {
+                target = *(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x18) + height;
+            } else if ((D_800A3514 == *(f32 *)((u8 *)camera + 0x360)) && !(camera->unk84 & 0x20000000) &&
+                       !(camera->unk84 & 0x200000) &&
+                       (*(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x28) < 170.0f) &&
+                       (300.0f < *(f32 *)((u8 *)camera + 0x370))) {
+                target = *(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x180) + height;
             } else {
-                factor = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x28) * D_800A3518;
+                factor = *(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x28) * D_800A3518;
                 factor = (factor < 0.0f) ? 0.0f : ((1.0f < factor) ? 1.0f : factor);
-                target = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x28) * factor +
-                         *(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x180) + height;
+                target = *(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x28) * factor +
+                         *(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x180) + height;
             }
-            if ((*(u8 **)((u8 *)arg0 + 0x3D0))[0x102] != 0) {
-                if (*(f32 *)((u8 *)arg0 + 0x370) < 100.0f) {
-                    if (*(f32 *)((u8 *)arg0 + 0x2FC) < *(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x18)) {
-                        target = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x18) - 10.0f;
+            if ((*(u8 **)((u8 *)camera + 0x3D0))[0x102] != 0) {
+                if (*(f32 *)((u8 *)camera + 0x370) < 100.0f) {
+                    if (camera->y_position < *(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x18)) {
+                        target = *(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x18) - 10.0f;
                     } else {
-                        target = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x18) + 10.0f;
+                        target = *(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x18) + 10.0f;
                     }
                 } else {
-                    target = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x3D0) + 0x18);
+                    target = *(f32 *)(*(u8 **)((u8 *)camera + 0x3D0) + 0x18);
                 }
             }
             if (arg1 != 0) {
                 *arg1 = target;
                 return;
             }
-            if (*((u8 *)arg0 + 0x23C) != 0) {
-                *(f32 *)((u8 *)arg0 + 0x2C0) = target;
-                *(f32 *)((u8 *)arg0 + 0x2A0) = 0.0f;
+            if (*((u8 *)camera + 0x23C) != 0) {
+                camera->unk2C0 = target;
+                *(f32 *)((u8 *)camera + 0x2A0) = 0.0f;
                 return;
             }
-            if (*(s32 *)((u8 *)arg0 + 0x5F0) & 0x80) {
+            if (camera->unk5F0 & 0x80) {
                 speed = 5.0f;
                 limit = 8.0f;
-            } else if (*(s32 *)((u8 *)arg0 + 0x2C) & 0x100) {
+            } else if (camera->unk2C & 0x100) {
                 speed = 5.0f;
                 limit = 9.0f;
-            } else if ((*(u8 **)((u8 *)arg0 + 0x3D0))[0x102] != 0) {
+            } else if ((*(u8 **)((u8 *)camera + 0x3D0))[0x102] != 0) {
                 speed = 7.0f;
                 limit = 9.0f;
             } else {
                 speed = 4.0f;
                 limit = 8.0f;
             }
-            if ((*(s32 *)((u8 *)arg0 + 0x84) & 0x200000) && (target < *(f32 *)((u8 *)arg0 + 0x2CC))) {
+            if ((camera->unk84 & 0x200000) && (target < *(f32 *)((u8 *)camera + 0x2CC))) {
                 speed += speed;
                 limit += limit;
             }
-            func_150495B0((f32 *)((u8 *)arg0 + 0x2C0), target, (f32 *)((u8 *)arg0 + 0x2A0), speed, limit,
-                          *(f32 *)((u8 *)arg0 + 0x7B4));
+            func_150495B0((f32 *)((u8 *)camera + 0x2C0), target, (f32 *)((u8 *)camera + 0x2A0), speed, limit,
+                          camera->unk7B4);
         }
     }
 }
@@ -1043,58 +1043,58 @@ f32 func_150484A0(f32, f32);                        /* extern */
 extern f32 D_800A351C;
 extern f32 D_800A3520;
 
-void func_1512523C(void *arg0) {
-    f32 temp_fa0;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 var_fa1;
+void func_1512523C(void *camera) {
+    f32 dz;
+    f32 flatDistance;
+    f32 dx;
+    f32 pitch;
+    f32 absDistance;
 
-    temp_fv1 = *(f32 *)((u8 *)arg0 + 0x2BC) - *(f32 *)((u8 *)arg0 + 0x2F8);
-    temp_fa0 = *(f32 *)((u8 *)arg0 + 0x2C4) - *(f32 *)((u8 *)arg0 + 0x300);
-    temp_fv0 = sqrtf((temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0));
-    if (temp_fv0 < 0.0f) {
-        var_fa1 = -temp_fv0;
+    dx = *(f32 *)((u8 *)camera + 0x2BC) - *(f32 *)((u8 *)camera + 0x2F8);
+    dz = *(f32 *)((u8 *)camera + 0x2C4) - *(f32 *)((u8 *)camera + 0x300);
+    flatDistance = sqrtf((dx * dx) + (dz * dz));
+    if (flatDistance < 0.0f) {
+        absDistance = -flatDistance;
     } else {
-        var_fa1 = temp_fv0;
+        absDistance = flatDistance;
     }
-    temp_fv1_2 = func_150484A0(*(f32 *)((u8 *)arg0 + 0x2FC) - *(f32 *)((u8 *)arg0 + 0x2C0), var_fa1) * D_800A351C;
-    *(f32 *)((u8 *)arg0 + 0x388) = temp_fv1_2;
-    if (temp_fv1_2 > 180.0f) {
-        *(f32 *)((u8 *)arg0 + 0x388) = (f32) (*(f32 *)((u8 *)arg0 + 0x388) - 360.0f);
+    pitch = func_150484A0(*(f32 *)((u8 *)camera + 0x2FC) - *(f32 *)((u8 *)camera + 0x2C0), absDistance) * D_800A351C;
+    *(f32 *)((u8 *)camera + 0x388) = pitch;
+    if (pitch > 180.0f) {
+        *(f32 *)((u8 *)camera + 0x388) = (f32) (*(f32 *)((u8 *)camera + 0x388) - 360.0f);
     }
-    *(f32 *)((u8 *)arg0 + 0x388) = (f32) -*(f32 *)((u8 *)arg0 + 0x388);
-    *(f32 *)((u8 *)arg0 + 0x388) = (f32) (*(f32 *)((u8 *)arg0 + 0x388) - *(f32 *)((u8 *)arg0 + 0x3A8));
-    *(f32 *)((u8 *)arg0 + 0x388) = (f32) (*(f32 *)((u8 *)arg0 + 0x38C) + *(f32 *)((u8 *)arg0 + 0x388));
-    *(f32 *)((u8 *)arg0 + 0x398) = (f32) (*(f32 *)((u8 *)arg0 + 0x388) * D_800A3520);
+    *(f32 *)((u8 *)camera + 0x388) = (f32) -*(f32 *)((u8 *)camera + 0x388);
+    *(f32 *)((u8 *)camera + 0x388) = (f32) (*(f32 *)((u8 *)camera + 0x388) - *(f32 *)((u8 *)camera + 0x3A8));
+    *(f32 *)((u8 *)camera + 0x388) = (f32) (*(f32 *)((u8 *)camera + 0x38C) + *(f32 *)((u8 *)camera + 0x388));
+    *(f32 *)((u8 *)camera + 0x398) = (f32) (*(f32 *)((u8 *)camera + 0x388) * D_800A3520);
 }
 extern f32 D_800A3524;
 
-void func_15125330(void *arg0) {
+void func_15125330(void *camera) {
     f32 vector[3];
-    f32 temp_fv0;
+    f32 heading;
 
-    vector[0] = *(f32 *)((u8 *)arg0 + 0x2BC) - *(f32 *)((u8 *)arg0 + 0x2F8);
+    vector[0] = *(f32 *)((u8 *)camera + 0x2BC) - *(f32 *)((u8 *)camera + 0x2F8);
     vector[1] = 0.0f;
-    vector[2] = *(f32 *)((u8 *)arg0 + 0x2C4) - *(f32 *)((u8 *)arg0 + 0x300);
-    temp_fv0 = func_15048FC8(vector);
-    *(f32 *)((u8 *)arg0 + 0x37C) = temp_fv0;
-    *(f32 *)((u8 *)arg0 + 0x39C) = (f32) (temp_fv0 * D_800A3524);
+    vector[2] = *(f32 *)((u8 *)camera + 0x2C4) - *(f32 *)((u8 *)camera + 0x300);
+    heading = func_15048FC8(vector);
+    *(f32 *)((u8 *)camera + 0x37C) = heading;
+    *(f32 *)((u8 *)camera + 0x39C) = (f32) (heading * D_800A3524);
 }
-void func_15125394(void *arg0) {
-    s32 var_v0;
-    s32 temp_v1;
+void func_15125394(void *camera) {
+    s32 bitIndex;
+    s32 states;
     s32 mask;
 
-    var_v0 = 0;
-    temp_v1 = *(s32 *)((u8 *)arg0 + 0x2C);
-    if (!(temp_v1 & 1)) {
+    bitIndex = 0;
+    states = *(s32 *)((u8 *)camera + 0x2C);
+    if (!(states & 1)) {
         do {
-            var_v0 += 1;
-            mask = 1 << var_v0;
-        } while (!(temp_v1 & mask));
+            bitIndex += 1;
+            mask = 1 << bitIndex;
+        } while (!(states & mask));
     }
-    *(s16 *)((u8 *)arg0 + 0) = var_v0;
+    *(s16 *)camera = bitIndex;
 }
 void func_15124AB4(void *);
 void func_1512523C(void *);
@@ -1103,29 +1103,29 @@ void func_15127EB8(struct108 *);
 void func_1512C490(void *);
 extern f32 D_800A3528;
 
-s32 func_151253CC(u8 *arg0) {
+s32 func_151253CC(u8 *camera) {
     f32 value;
     f32 scale;
 
-    if (*(s32 *)(arg0 + 0x2C) & 0x40000) {
-        *(s32 *)(arg0 + 0x84) &= ~0x4F;
-        *(s32 *)(arg0 + 0x84) |= 0x2680;
-        value = 0.0f;
-        *(f32 *)(arg0 + 0x3A8) = value;
-        *(f32 *)(arg0 + 0x5E8) = value;
-        *(f32 *)(arg0 + 0x38C) = value;
-        func_15125330(arg0);
-        func_1512523C(arg0);
+    if (*(s32 *)(camera + 0x2C) & 0x40000) {
+        *(s32 *)(camera + 0x84) &= ~0x4F;
+        *(s32 *)(camera + 0x84) |= 0x2680;
+        value = 0.0f; // FAKE: one local holds these 0.0f stores and later the heading; separate temps swap f0/f2
+        *(f32 *)(camera + 0x3A8) = value;
+        *(f32 *)(camera + 0x5E8) = value;
+        *(f32 *)(camera + 0x38C) = value;
+        func_15125330(camera);
+        func_1512523C(camera);
         scale = D_800A3528;
-        value = *(f32 *)(arg0 + 0x37C);
-        *(f32 *)(arg0 + 0x380) = value;
-        *(f32 *)(arg0 + 0x3A0) = value * scale;
-        *(f32 *)(arg0 + 0x398) = *(f32 *)(arg0 + 0x388) * scale;
-        func_15124AB4(arg0);
-        if ((*(u8 **)(arg0 + 0x3D4))[0x197] != 0) {
-            func_15127EB8((struct108 *)arg0);
+        value = *(f32 *)(camera + 0x37C);
+        *(f32 *)(camera + 0x380) = value;
+        *(f32 *)(camera + 0x3A0) = value * scale;
+        *(f32 *)(camera + 0x398) = *(f32 *)(camera + 0x388) * scale;
+        func_15124AB4(camera);
+        if ((*(u8 **)(camera + 0x3D4))[0x197] != 0) {
+            func_15127EB8((struct108 *)camera);
         }
-        func_1512C490(arg0);
+        func_1512C490(camera);
         return 1;
     }
     return 0;
@@ -1157,7 +1157,7 @@ typedef struct CameraCameraTargetState {
 } CameraCameraTargetState;
 
 
-s32 func_15125490(void *arg0) {
+s32 func_15125490(void *camera) {
     typedef struct {
         u8 pad0[0x18];
         f32 unk18;
@@ -1174,7 +1174,7 @@ s32 func_15125490(void *arg0) {
     Obj15125490 *v0;
     s32 v1;
 
-    a = arg0;
+    a = camera;
     v0 = a->unk3D0;
     if (v0->unkAD == 1) {
         v1 = (s32)fabsf(v0->unk18 - v0->unk118);
@@ -1187,40 +1187,37 @@ s32 func_15125490(void *arg0) {
     } else {
         v0 = 0;
     }
-    if ((v0 && 0) && 0) {
+    if ((v0 && 0) && 0) { // FAKE: constant-false test keeps the v0 phi live and the return value path
         return (s32)0;
     }
 }
 
-void func_151254F4(void *arg0, s32 arg1) {
-    f32 scale;
-
-    scale = 0.01745329238474369f;
-    *(f32 *)((u8 *)arg0 + 0x3A0) = *(f32 *)((u8 *)arg0 + 0x380) * scale;
-    *(f32 *)((u8 *)arg0 + 0x398) = *(f32 *)((u8 *)arg0 + 0x388) * scale;
-    func_15124AB4(arg0);
-    func_151239CC(arg0, 1);
-    *((u8 *)*(void **)((u8 *)arg0 + 0x3D4) + 0x198) = 0;
-    *(s16 *)((u8 *)arg0 + 0x73C) = 0;
-    *(void **)((u8 *)arg0 + 0x3D0) = (void *)((u32)actors + (u32)arg1 * 0x32CU);
-    *(f32 *)((u8 *)arg0 + 0x670) = 0.0f;
+void func_151254F4(void *camera, s32 actorIndex) {
+    *(f32 *)((u8 *)camera + 0x3A0) = *(f32 *)((u8 *)camera + 0x380) * 0.01745329238474369f;
+    *(f32 *)((u8 *)camera + 0x398) = *(f32 *)((u8 *)camera + 0x388) * 0.01745329238474369f;
+    func_15124AB4(camera);
+    func_151239CC(camera, 1);
+    *((u8 *)*(void **)((u8 *)camera + 0x3D4) + 0x198) = 0;
+    *(s16 *)((u8 *)camera + 0x73C) = 0;
+    *(void **)((u8 *)camera + 0x3D0) = (void *)((u32)actors + (u32)actorIndex * 0x32CU);
+    *(f32 *)((u8 *)camera + 0x670) = 0.0f;
 }
 extern f32 D_800A3530;
 
-void func_15125594(void *arg0) {
-    f32 temp_fv0;
-    f32 temp_fv1;
+void func_15125594(void *camera) {
+    f32 heading;
+    f32 headingOffset;
 
-    func_1512523C(arg0);
-    func_15125330(arg0);
-    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x37C);
-    temp_fv1 = *(f32 *)((u8 *)arg0 + 0x5E8);
-    *(f32 *)((u8 *)arg0 + 0x380) = (f32) (temp_fv0 - temp_fv1);
-    if (temp_fv0 < temp_fv1) {
-        *(f32 *)((u8 *)arg0 + 0x380) = (f32) (*(f32 *)((u8 *)arg0 + 0x380) + 360.0f);
+    func_1512523C(camera);
+    func_15125330(camera);
+    heading = *(f32 *)((u8 *)camera + 0x37C);
+    headingOffset = *(f32 *)((u8 *)camera + 0x5E8);
+    *(f32 *)((u8 *)camera + 0x380) = (f32) (heading - headingOffset);
+    if (heading < headingOffset) {
+        *(f32 *)((u8 *)camera + 0x380) = (f32) (*(f32 *)((u8 *)camera + 0x380) + 360.0f);
     }
-    *(f32 *)((u8 *)arg0 + 0x3A0) = (f32) (*(f32 *)((u8 *)arg0 + 0x380) * D_800A3530);
-    func_15124AB4(arg0);
+    *(f32 *)((u8 *)camera + 0x3A0) = (f32) (*(f32 *)((u8 *)camera + 0x380) * D_800A3530);
+    func_15124AB4(camera);
 }
 void func_15125608(f32 *arg0) {
     arg0[0x93] = 3.0f;
@@ -1255,12 +1252,12 @@ void func_15125628(void) {
     }
 }
 
-void func_15125690(void *arg0, s32 arg1) {
-    u8 *temp_v0;
+void func_15125690(void *camera, s32 countdown) {
+    u8 *slot;
 
-    temp_v0 = &D_800DBFF4[*(u8 *)((u8 *)arg0 + 0x23D)];
-    if ((s32) *temp_v0 < arg1) {
-        *temp_v0 = (u8) arg1;
+    slot = &D_800DBFF4[*(u8 *)((u8 *)camera + 0x23D)];
+    if ((s32) *slot < countdown) {
+        *slot = (u8) countdown;
     }
 }
 void func_1508EF80(f32 *, f32 *, f32, f32 *);
@@ -1273,7 +1270,7 @@ extern f32 D_800A3544;
 extern f32 D_800A3548;
 extern f32 D_800A354C;
 
-void func_151256BC(u8 *arg0) {
+void func_151256BC(u8 *camera) {
     f32 bound;
     f32 factor;
     f32 first_scale;
@@ -1283,46 +1280,46 @@ void func_151256BC(u8 *arg0) {
     f32 *first;
     f32 *second;
 
-    flags = *(s32 *)(arg0 + 0x2C);
-    if ((flags & 0x80000) || ((*(s32 *)(arg0 + 0x5F0) & 8) && !(flags & 0x40000))) {
+    flags = *(s32 *)(camera + 0x2C);
+    if ((flags & 0x80000) || ((*(s32 *)(camera + 0x5F0) & 8) && !(flags & 0x40000))) {
         random_bits = func_150ADA20() % 3U;
         bound = D_800A3534;
-        *(f32 *)(arg0 + 0x29C) += ((f32)random_bits + (f32)random_bits) * D_800A3538 * frameDelta;
-        while (bound < *(f32 *)(arg0 + 0x29C)) {
-            *(f32 *)(arg0 + 0x29C) -= bound;
+        *(f32 *)(camera + 0x29C) += ((f32)random_bits + (f32)random_bits) * D_800A3538 * frameDelta;
+        while (bound < *(f32 *)(camera + 0x29C)) {
+            *(f32 *)(camera + 0x29C) -= bound;
         }
-        *(f32 *)(arg0 + 0x5EC) += ((func_15047D60(*(f32 *)(arg0 + 0x29C)) * 4.0f - *(f32 *)(arg0 + 0x5EC)) * D_800A353C);
-        factor = *(f32 *)(arg0 + 0x5EC) * D_800A3540;
-        if (*(s32 *)(arg0 + 0x2C) & 0x80000) {
+        *(f32 *)(camera + 0x5EC) += ((func_15047D60(*(f32 *)(camera + 0x29C)) * 4.0f - *(f32 *)(camera + 0x5EC)) * D_800A353C);
+        factor = *(f32 *)(camera + 0x5EC) * D_800A3540;
+        if (*(s32 *)(camera + 0x2C) & 0x80000) {
             first_scale = 4.0f;
             second_scale = 4.0f;
         } else {
             first_scale = 1.0f;
             second_scale = 20.0f;
         }
-        first = (f32 *)(arg0 + 0x2F8);
-        second = (f32 *)(arg0 + 0x2BC);
+        first = (f32 *)(camera + 0x2F8);
+        second = (f32 *)(camera + 0x2BC);
         func_1508EF80(first, second, factor * first_scale, first);
         func_1508EF80(second, first, factor * second_scale, second);
         return;
     }
-    if ((*(f32 *)(arg0 + 0x29C)) != 0.0f) {
-        *(f32 *)(arg0 + 0x29C) = (*(f32 *)(arg0 + 0x29C)) - (*(f32 *)(arg0 + 0x29C)) * D_800A3544;
-        first = (f32 *)(arg0 + 0x2F8);
-        second = (f32 *)(arg0 + 0x2BC);
-        *(f32 *)(arg0 + 0x5EC) += ((func_15047D60(*(f32 *)(arg0 + 0x29C)) * 4.0f - *(f32 *)(arg0 + 0x5EC)) * D_800A3548);
-        factor = *(f32 *)(arg0 + 0x5EC) * D_800A354C;
+    if ((*(f32 *)(camera + 0x29C)) != 0.0f) {
+        *(f32 *)(camera + 0x29C) = (*(f32 *)(camera + 0x29C)) - (*(f32 *)(camera + 0x29C)) * D_800A3544;
+        first = (f32 *)(camera + 0x2F8);
+        second = (f32 *)(camera + 0x2BC);
+        *(f32 *)(camera + 0x5EC) += ((func_15047D60(*(f32 *)(camera + 0x29C)) * 4.0f - *(f32 *)(camera + 0x5EC)) * D_800A3548);
+        factor = *(f32 *)(camera + 0x5EC) * D_800A354C;
         func_1508EF80(first, second, factor, first);
         func_1508EF80(second, first, factor * 20.0f, second);
     }
 }
 
-void func_15125924(u8 *arg0) {
+void func_15125924(u8 *camera) {
     s32 type;
     s32 value;
     u8 *target;
 
-    target = *(u8 **)(arg0 + 0x3D4);
+    target = *(u8 **)(camera + 0x3D4);
     if (target != 0) {
         type = target[0x4E];
         value = (s32)*(f32 *)(target + 0x1C);
@@ -1330,30 +1327,30 @@ void func_15125924(u8 *arg0) {
         value = 0;
         type = 0;
     }
-    if (!(*(s32 *)(arg0 + 0x2C) & 0x40) &&
-        ((*(s32 *)(arg0 + 0x84) & 0x4000) ||
-         (*(u8 **)(arg0 + 0x3D0))[0x102] != 0)) {
-        if ((func_15125490(arg0) != 0) &&
+    if (!(*(s32 *)(camera + 0x2C) & 0x40) &&
+        ((*(s32 *)(camera + 0x84) & 0x4000) ||
+         (*(u8 **)(camera + 0x3D0))[0x102] != 0)) {
+        if ((func_15125490(camera) != 0) &&
             (type == 0) && (value == 0)) {
-            if ((func_15123934(arg0, 0x80, 1, 1, 0xD) != 0) &&
-                (*(s32 *)(arg0 + 0x6C8) == 0)) {
-                func_15124B18(arg0);
-                *(s32 *)(arg0 + 0x5F0) |= 0x1000;
+            if ((func_15123934(camera, 0x80, 1, 1, 0xD) != 0) &&
+                (*(s32 *)(camera + 0x6C8) == 0)) {
+                func_15124B18(camera);
+                *(s32 *)(camera + 0x5F0) |= 0x1000;
             }
         } else {
             s32 flags;
             f32 difference;
 
-            if (*(s32 *)(arg0 + 0x2C) & 0x80) {
-                func_151239CC(arg0, 0xD);
-                *(f32 *)(arg0 + 0x190) = 0.0f;
+            if (*(s32 *)(camera + 0x2C) & 0x80) {
+                func_151239CC(camera, 0xD);
+                *(f32 *)(camera + 0x190) = 0.0f;
             }
-            flags = *(s32 *)(arg0 + 0x5F0);
+            flags = *(s32 *)(camera + 0x5F0);
             if (flags & 0x1000) {
-                difference = *(f32 *)(arg0 + 0x2FC) - *(f32 *)(arg0 + 0x354);
-                *(s32 *)(arg0 + 0x5F0) = flags & ~0x1000;
-                *(f32 *)(arg0 + 0x344) = difference;
-                *(f32 *)(arg0 + 0x348) = difference;
+                difference = *(f32 *)(camera + 0x2FC) - *(f32 *)(camera + 0x354);
+                *(s32 *)(camera + 0x5F0) = flags & ~0x1000;
+                *(f32 *)(camera + 0x344) = difference;
+                *(f32 *)(camera + 0x348) = difference;
             }
         }
     }
@@ -1378,51 +1375,48 @@ extern f32 D_800C361C;
 extern f32 D_800C3624;
 extern s8 D_800C365C;
 
-void func_15125A6C(struct108 *arg0) {
+void func_15125A6C(struct108 *camera) {
     f32 offsetCos;
     f32 offsetSin;
-    f32 radius;
+    f32 pad1;
     f32 yaw;
-    f32 offsetRadius;
-    f32 height;
+    f32 pad2;
+    f32 pad3;
     f32 trig;
     f32 angle;
     f32 offsetAngle;
     u8 mode;
 
-    mode = arg0->mode;
+    mode = camera->mode;
     if (mode == 0x2A) {
-        yaw = arg0->targetActor->yawDegrees;
-        if (arg0->unk2C != 0x40000) {
-            func_1512D560(arg0, 5, 0);
-            arg0->unk7E4 = 1U;
+        yaw = camera->targetActor->yawDegrees;
+        if (camera->unk2C != 0x40000) {
+            func_1512D560(camera, 5, 0);
+            camera->unk7E4 = 1U;
         }
         *D_800DBFF4 = 3;
-        ((struct168 *)&D_800C3600)->unk0 = 1;
-        ((struct168 *)&D_800C3600)->unk4 = 0;
-        radius = 138.0f;
-        offsetRadius = 46.0f;
-        height = 96.0f;
+        D_800C3600.enabled = 1;
+        D_800C3600.mode = 0;
         angle = yaw * D_800A3550;
         trig = func_15047D60(angle);
         offsetAngle = (yaw - 90.0f) * D_800A3554;
         offsetSin = func_15047D60(offsetAngle);
-        D_800C3614 = (offsetSin * offsetRadius) + (arg0->targetActor->x_position + (radius * trig));
-        D_800C3618 = arg0->targetActor->y_position + height;
+        D_800C3614 = (offsetSin * 46.0f) + (camera->targetActor->x_position + (138.0f * trig));
+        D_800C3618 = camera->targetActor->y_position + 96.0f;
         trig = func_15047C00(angle);
         offsetCos = func_15047C00(offsetAngle);
-        D_800C361C = (offsetCos * offsetRadius) + (arg0->targetActor->z_position + (radius * trig));
-        ((struct168 *)&D_800C3600)->unk20 = 0.0f;
+        D_800C361C = (offsetCos * 46.0f) + (camera->targetActor->z_position + (138.0f * trig));
+        D_800C3600.field_20 = 0.0f;
         D_800C3624 = -180.0f;
-        ((struct168 *)&D_800C3600)->unk8 = 0.0f;
-        ((struct168 *)&D_800C3600)->unk28 = yaw - 180.0f;
+        D_800C3600.field_08 = 0.0f;
+        D_800C3600.field_28 = yaw - 180.0f;
         D_800C365C = 0;
-        func_1512D560(arg0, 7, (s32)&D_800C3600);
+        func_1512D560(camera, 7, (s32)&D_800C3600);
         return;
     }
-    if (arg0->unk7E4 != 0) {
-        func_1512D560(arg0, 6, 0);
-        arg0->unk7E4 = 0U;
+    if (camera->unk7E4 != 0) {
+        func_1512D560(camera, 6, 0);
+        camera->unk7E4 = 0U;
     }
 }
 typedef struct CameraCameraTransition {
@@ -1565,33 +1559,33 @@ void func_15125DB4(void *arg0) {
 #pragma GLOBAL_ASM("asm/nonmatchings/camera/camera_camera/func_15125DB4.s")
 void func_151220D0(void *);
 void func_151247C0(void *);
-void func_15124C38(void *, f32 *);
+void func_15124C38(struct108 *, f32 *);
 
-void func_15126138(u8 *arg0) {
+void func_15126138(struct108 *camera) {
     u8 *target;
 
-    func_151247C0(arg0);
-    target = *(u8 **)(arg0 + 0x3D0);
-    if (((*(f32 *)(arg0 + 0x2B0) != *(f32 *)(target + 0x14)) ||
-         (*(f32 *)(arg0 + 0x2B4) != *(f32 *)(target + 0x18)) ||
-         (*(f32 *)(arg0 + 0x2B8) != *(f32 *)(target + 0x1C))) &&
-        (*(s32 *)(arg0 + 0x2C) & ~0x100)) {
-        *(s16 *)(arg0 + 0x298) = 1;
-        *(s16 *)(arg0 + 0x7E6) = 0x3C;
-        *(s8 *)(arg0 + 0x8ED) = 0;
+    func_151247C0(camera);
+    target = *(u8 **)((u8 *)camera + 0x3D0);
+    if (((camera->unk2B0 != *(f32 *)(target + 0x14)) ||
+         (camera->unk2B4 != *(f32 *)(target + 0x18)) ||
+         (camera->unk2B8 != *(f32 *)(target + 0x1C))) &&
+        (camera->unk2C & ~0x100)) {
+        camera->unk298 = 1;
+        camera->unk7E6 = 0x3C;
+        camera->unk8ED = 0;
     } else {
-        *(s16 *)(arg0 + 0x298) = 0;
+        camera->unk298 = 0;
     }
-    if (*(s32 *)(arg0 + 0x84) & 0x200000) {
-        target = *(u8 **)(arg0 + 0x3D0);
+    if (camera->unk84 & 0x200000) {
+        target = *(u8 **)((u8 *)camera + 0x3D0);
         if ((*(s32 *)target != 0x1E) &&
             (target[0x102] == 0) &&
-            (**(u16 **)(arg0 + 0x36C) & 0xF) &&
-            !(*(s32 *)(arg0 + 0x2C) & 0x40)) {
-            func_151220D0(arg0);
+            (*camera->unk36C & 0xF) &&
+            !(camera->unk2C & 0x40)) {
+            func_151220D0(camera);
         }
     }
-    func_15124C38(arg0, 0);
+    func_15124C38(camera, 0);
 }
 
 void func_15143134(f32 *, f32 *, s32);
@@ -1623,7 +1617,7 @@ void func_1512623C(u8 *arg0, u8 *arg1, s32 arg2, f32 *arg3, f32 *arg4,
         if (result == 0) {
             arg2 = *(s32 *)(arg0 + 0x1D4);
             arg2 += mode << 6;
-            func_15143134(&input.x, &output.x, (saved_result = result, arg2));
+            func_15143134(&input.x, &output.x, (saved_result = result, arg2)); // FAKE: comma expression stores result to its home across the call
             result = saved_result;
             *arg3 = output.x;
             *arg4 = output.y;
@@ -2330,7 +2324,6 @@ void func_15127FEC(void *arg0, void *arg1, void *arg2) {
 }
 f32 func_15048720(f32, f32, f32);
 void func_15123568(u8 *);
-void func_15124C38(void *, f32 *);
 void func_15125594(void *);
 void func_151287E0(void *, void *, void *);
 
@@ -2455,56 +2448,56 @@ void func_15122440();
 void func_15129934();
 void func_1512DEA4();
 
-void func_151283B8(void *arg0) {
-    switch (*(s32 *)((u8 *)arg0 + 0x2C)) {
+void func_151283B8(void *camera) {
+    switch (*(s32 *)((u8 *)camera + 0x2C)) {
         case 0x80:
-            func_15122440(arg0);
+            func_15122440(camera);
             return;
         case 0x40:
-            func_15129934(arg0);
+            func_15129934(camera);
             return;
         case 1:
-            func_15122980(arg0);
+            func_15122980(camera);
             return;
         case 8:
-            func_15121C80(arg0, 0.0f);
+            func_15121C80(camera, 0.0f);
             return;
         case 2:
-            func_151220D0(arg0);
+            func_151220D0(camera);
             return;
         case 0x400:
-            func_15122170(arg0);
+            func_15122170(camera);
             return;
         case 0x800:
-            func_15122980(arg0);
+            func_15122980(camera);
             return;
         case 0x100:
-            func_15120158(arg0);
+            func_15120158(camera);
             return;
         case 0x800000:
-            func_1512DEA4(arg0);
+            func_1512DEA4(camera);
             break;
         case 0x2000:
             return;
     }
 }
 
-void func_151284C4(CameraCameraTargetState *arg0) {
-    u8 temp_v1;
+void func_151284C4(CameraCameraTargetState *camera) {
+    u8 snapToTarget;
     CameraCameraTarget *target;
 
-    func_1512C490(arg0);
-    target = arg0->field_3D0;
-    temp_v1 = arg0->field_23C;
-    arg0->field_2B0 = target->field_14;
-    arg0->field_2B4 = target->field_18;
-    arg0->field_2B8 = target->field_1C;
-    if (temp_v1 != 0) {
-        arg0->field_23C = temp_v1 - 1;
+    func_1512C490(camera);
+    target = camera->field_3D0;
+    snapToTarget = camera->field_23C;
+    camera->field_2B0 = target->field_14;
+    camera->field_2B4 = target->field_18;
+    camera->field_2B8 = target->field_1C;
+    if (snapToTarget != 0) {
+        camera->field_23C = snapToTarget - 1;
     }
-    if ((arg0->field_84 & 8) && (arg0->field_5FE <= 0)) {
-        arg0->field_5FE = 0x3C;
-        func_15128774(arg0, arg0->field_3D0);
+    if ((camera->field_84 & 8) && (camera->field_5FE <= 0)) {
+        camera->field_5FE = 0x3C;
+        func_15128774(camera, camera->field_3D0);
     }
 }
 s32 func_151253CC(u8 *);
@@ -2517,45 +2510,45 @@ void func_151219D0(u8 *);
 void func_1512D380(s32);
 s32 func_15126378(u8 *);
 
-s32 func_15128540(u8 *arg0) {
-    s32 temp_v0;
+s32 func_15128540(u8 *camera) {
+    s32 states;
 
-    if (func_151253CC(arg0) != 0) {
+    if (func_151253CC(camera) != 0) {
         return 1;
     }
-    if (func_15128030(arg0) != 0) {
+    if (func_15128030(camera) != 0) {
         return 0;
     }
-    temp_v0 = *(s32 *)(arg0 + 0x2C);
-    if (temp_v0 & 0x80000) {
-        func_1512A360(arg0);
-        *(Vec3i *)(arg0 + 0x2BC) =
-            *(Vec3i *)(arg0 + 0x2A4);
-        func_151256BC(arg0);
-        func_151236D0(arg0);
-        func_151284C4((CameraCameraTargetState *)arg0);
+    states = *(s32 *)(camera + 0x2C);
+    if (states & 0x80000) {
+        func_1512A360(camera);
+        *(Vec3i *)(camera + 0x2BC) =
+            *(Vec3i *)(camera + 0x2A4);
+        func_151256BC(camera);
+        func_151236D0(camera);
+        func_151284C4((CameraCameraTargetState *)camera);
         return 1;
     }
-    if (temp_v0 & 0x100000) {
-        func_1512E4B0(arg0);
-        func_151236D0(arg0);
-        func_151284C4((CameraCameraTargetState *)arg0);
+    if (states & 0x100000) {
+        func_1512E4B0(camera);
+        func_151236D0(camera);
+        func_151284C4((CameraCameraTargetState *)camera);
         return 1;
     }
-    if (temp_v0 & 0x200000) {
-        func_151219D0(arg0);
-        func_151236D0(arg0);
-        func_151284C4((CameraCameraTargetState *)arg0);
+    if (states & 0x200000) {
+        func_151219D0(camera);
+        func_151236D0(camera);
+        func_151284C4((CameraCameraTargetState *)camera);
         return 1;
     }
-    if (temp_v0 & 0x400000) {
-        func_1512D380((s32)arg0);
-        func_151236D0(arg0);
-        func_151284C4((CameraCameraTargetState *)arg0);
+    if (states & 0x400000) {
+        func_1512D380((s32)camera);
+        func_151236D0(camera);
+        func_151284C4((CameraCameraTargetState *)camera);
         return 1;
     }
-    if (func_15126378(arg0) != 0) {
-        func_151284C4((CameraCameraTargetState *)arg0);
+    if (func_15126378(camera) != 0) {
+        func_151284C4((CameraCameraTargetState *)camera);
         return 1;
     }
     return 0;
@@ -2563,33 +2556,33 @@ s32 func_15128540(u8 *arg0) {
 void func_15128680(s32 arg0) {
 
 }
-void func_1512868C(u8 *arg0) {
-    s32 var_v1;
-    s32 temp_v0;
-    u8 *temp_v1;
+void func_1512868C(u8 *camera) {
+    s32 i;
+    s32 playerIndex;
+    u8 *player;
 
-    for (var_v1 = 0; var_v1 < 0x15; var_v1++) {
-        *(s16 *)(arg0 + 0x20C + var_v1 * 2) = 0;
+    for (i = 0; i < 0x15; i++) {
+        *(s16 *)(camera + 0x20C + i * 2) = 0;
     }
-    *(s32 *)((u8 *)arg0 + 0x2C) = 1;
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x134) = 1;
-    *(s32 *)((u8 *)arg0 + 0x84) = 0xE;
-    *(s16 *)((u8 *)arg0 + 0x1B4) = 3;
-    func_15124B18(arg0);
-    temp_v0 = *(u8 *)((u8 *)arg0 + 0x23D);
-    temp_v1 = (void *)((temp_v0 * 0x32C) + actors);
-    *(void **)((u8 *)arg0 + 0x3D0) = temp_v1;
-    *(s16 *)((u8 *)arg0 + 0x3CC) = (s16) temp_v0;
-    *(s16 *)((u8 *)arg0 + 0x368) = (s16) temp_v0;
-    *(void **)((u8 *)arg0 + 0x3D4) = *(void **)(temp_v1 + 0x31C);
-    *(f32 *)((u8 *)arg0 + 0x190) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0x198) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0x18C) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0x194) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0x674) = 1.0f;
-    *(s8 *)(*(u8 **)(arg0 + 0x3D4) + 0x198) = 0;
-    *(s16 *)((u8 *)arg0 + 0x73C) = 0;
+    *(s32 *)((u8 *)camera + 0x2C) = 1;
+    *(s32 *)((u8 *)camera + 0xDC) = 0;
+    *(s32 *)((u8 *)camera + 0x134) = 1;
+    *(s32 *)((u8 *)camera + 0x84) = 0xE;
+    *(s16 *)((u8 *)camera + 0x1B4) = 3;
+    func_15124B18(camera);
+    playerIndex = *(u8 *)((u8 *)camera + 0x23D);
+    player = (void *)((playerIndex * 0x32C) + actors);
+    *(void **)((u8 *)camera + 0x3D0) = player;
+    *(s16 *)((u8 *)camera + 0x3CC) = (s16) playerIndex;
+    *(s16 *)((u8 *)camera + 0x368) = (s16) playerIndex;
+    *(void **)((u8 *)camera + 0x3D4) = *(void **)(player + 0x31C);
+    *(f32 *)((u8 *)camera + 0x190) = 0.0f;
+    *(f32 *)((u8 *)camera + 0x198) = 0.0f;
+    *(f32 *)((u8 *)camera + 0x18C) = 0.0f;
+    *(f32 *)((u8 *)camera + 0x194) = 0.0f;
+    *(f32 *)((u8 *)camera + 0x674) = 1.0f;
+    *(s8 *)(*(u8 **)(camera + 0x3D4) + 0x198) = 0;
+    *(s16 *)((u8 *)camera + 0x73C) = 0;
 }
 extern f32 D_800A35AC;
 
