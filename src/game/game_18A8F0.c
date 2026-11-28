@@ -31,100 +31,124 @@ typedef struct Game18A8F0ValueNode {
     s32 field_C;
 } Game18A8F0ValueNode;
 
+typedef struct Game18A8F0Light {
+    struct Game18A8F0Light *next;
+    s8 field4;
+    u8 red;
+    u8 green;
+    u8 blue;
+    s8 field8;
+    s8 field9;
+    s8 fieldA;
+    u8 id;
+    s8 fieldC;
+    u8 padD[1];
+    s16 x;
+    s16 y;
+    s16 z;
+    u8 pad14[0x2C - 0x14];
+    s8 field2C;
+    s8 field2D;
+    s8 field2E;
+    u8 intensity;
+    s8 field30;
+    u8 pad31[3];
+} Game18A8F0Light;
+
 extern void *func_10003C40(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_100226F0(void *arg0, s32 arg1);
 extern void *D_800DCD78;
 
 void *func_1515D440(void) {
-    void *temp_v0;
+    void *allocation;
 
-    temp_v0 = func_10003C40(0x10, 1, 2, 0);
-    func_100226F0(temp_v0, 0x10);
-    return temp_v0;
+    allocation = func_10003C40(0x10, 1, 2, 0);
+    func_100226F0(allocation, 0x10);
+    return allocation;
 }
 /* Call context: func_10003C40: unique active project prototype */
 void * func_10003C40(s32, s32, s32, s32);
 
-void *func_1515D480(s32 arg0) {
+void *func_1515D480(s32 count) {
     void *allocation;
 
-    allocation = func_10003C40((arg0 * 0x60), 1, 2, 0);
-    func_100226F0(allocation, (arg0 * 0x60));
+    allocation = func_10003C40((count * 0x60), 1, 2, 0);
+    func_100226F0(allocation, (count * 0x60));
     return allocation;
 }
 extern u8 D_800DCD20[];
 extern u8 D_800DCD27;
 extern s32 D_800DCD7C;
 
-void func_1515D4D4(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
-    if (arg3 >= D_800DCD27) {
-        D_800DCD20[0] = arg0;
-        D_800DCD20[1] = arg1;
-        D_800DCD20[2] = arg2;
+void func_1515D4D4(s32 red, s32 green, s32 blue, u8 priority) {
+    if (priority >= D_800DCD27) {
+        D_800DCD20[0] = red;
+        D_800DCD20[1] = green;
+        D_800DCD20[2] = blue;
         D_800DCD7C = 1;
-        D_800DCD27 = arg3;
+        D_800DCD27 = priority;
     }
 }
 void *func_1515D520(void) {
-    s32 *node;
-    s32 *cursor;
+    Game18A8F0Light *node;
+    Game18A8F0Light *cursor;
 
-    node = (s32 *)func_10003C40(0x34, 1, 2, 2);
+    node = func_10003C40(0x34, 1, 2, 2);
     if (node != 0) {
         func_100226F0(node, 0x34);
         if (D_800DCD78 != 0) {
             cursor = D_800DCD78;
-            while (*cursor != 0) {
-                cursor = (s32 *)*cursor;
+            while (cursor->next != 0) {
+                cursor = cursor->next;
             }
-            *cursor = (s32)node;
+            cursor->next = node;
         } else {
             D_800DCD78 = node;
         }
-        *node = 0;
+        node->next = 0;
     }
     return node;
 }
 void *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
-void *func_1515D5AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 arg9) {
-    return func_1515D5F8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, (u8) (s32) arg9);
+void *func_1515D5AC(s32 x, s32 y, s32 z, s32 intensity, s32 red, s32 green, s32 blue, s32 arg7, s32 arg8, u8 id) {
+    return func_1515D5F8(x, y, z, intensity, red, green, blue, arg7, arg8, id);
 }
 void *func_1515D520();                              /* extern */
 
-void *func_1515D5F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 arg9) {
-    void *temp_v0;
+void *func_1515D5F8(s32 x, s32 y, s32 z, s32 intensity, s32 red, s32 green, s32 blue, s32 arg7, s32 arg8, u8 id) {
+    Game18A8F0Light *light;
 
-    temp_v0 = func_1515D520();
-    if (temp_v0 != 0) {
-        *(s8 *)((u8 *)temp_v0 + 4) = 0;
-        *(s8 *)((u8 *)temp_v0 + 5) = (s8) arg4;
-        *(s8 *)((u8 *)temp_v0 + 6) = (s8) arg5;
-        *(s8 *)((u8 *)temp_v0 + 7) = (s8) arg6;
-        *(s8 *)((u8 *)temp_v0 + 8) = (s8) arg7;
-        *(s8 *)((u8 *)temp_v0 + 9) = (s8) arg8;
-        *(u8 *)((u8 *)temp_v0 + 0xB) = arg9;
-        *(s8 *)((u8 *)temp_v0 + 0xA) = 0;
-        *(s16 *)((u8 *)temp_v0 + 0xE) = (s16) arg0;
-        *(s16 *)((u8 *)temp_v0 + 0x10) = (s16) arg1;
-        *(s16 *)((u8 *)temp_v0 + 0x12) = (s16) arg2;
-        *(s8 *)((u8 *)temp_v0 + 0x2F) = (s8) arg3;
-        *(s8 *)((u8 *)temp_v0 + 0x2C) = 0x7F;
-        *(s8 *)((u8 *)temp_v0 + 0x2D) = 0;
-        *(s8 *)((u8 *)temp_v0 + 0x2E) = 0;
+    light = func_1515D520();
+    if (light != 0) {
+        light->field4 = 0;
+        light->red = red;
+        light->green = green;
+        light->blue = blue;
+        light->field8 = arg7;
+        light->field9 = arg8;
+        light->id = id;
+        light->fieldA = 0;
+        light->x = x;
+        light->y = y;
+        light->z = z;
+        light->intensity = intensity;
+        light->field2C = 0x7F;
+        light->field2D = 0;
+        light->field2E = 0;
     }
-    return temp_v0;
+    return light;
 }
 void func_1515D69C(void) {
-    void *var_v0;
+    Game18A8F0Light *light;
 
-    var_v0 = D_800DCD78;
-    if (var_v0 != 0) {
+    light = D_800DCD78;
+    if (light != 0) {
         do {
-            *(s8 *)((u8 *)var_v0 + 0xC) = 0;
-            *(s8 *)((u8 *)var_v0 + 0x30) = 0;
-            var_v0 = *(void **)((u8 *)var_v0 + 0);
-        } while (var_v0 != 0);
+            light->fieldC = 0;
+            light->field30 = 0;
+            light = light->next;
+        } while (light != 0);
     }
 }
 void func_1515D6C8(void) {
@@ -163,20 +187,23 @@ Game18A8F0Command *func_1515D6D0(Game18A8F0Command *arg0, s32 arg1) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515D6D0.s")
 #pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515D914.s")
 struct Game18A8F0SearchNode;
-typedef struct {
-    u8 pad0[0x18];
+typedef struct Game18A8F0SearchEntry {
+    u8 pad0[0x14];
+    u8 field_14;
+    u8 field_15;
+    u8 pad16[2];
     u32 field_18;
     u32 field_1C;
-} Game18A8F0ColorResult;
+} Game18A8F0SearchEntry;
 
-Game18A8F0ColorResult *func_1515EB84(s32, s32, s32, s32,
+Game18A8F0SearchEntry *func_1515EB84(s32, s32, s32, s32,
                                      struct Game18A8F0SearchNode *);
 void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 extern u8 D_800DCD23;
 extern struct Game18A8F0SearchNode *pointType15List;
 
-void func_1515E278(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u32 arg5, s32 arg6) {
-    Game18A8F0ColorResult *result;
+void func_1515E278(s32 x, s32 y, s32 z, s32 mask, u8 *color, u32 flags, s32 options) {
+    Game18A8F0SearchEntry *result;
     s32 i;
     s32 value;
     u8 tint[3];
@@ -188,21 +215,21 @@ void func_1515E278(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u32 arg5, s
     s32 scale;
     u8 level;
 
-    result = func_1515EB84(arg0, arg1, arg2, arg3, pointType15List);
+    result = func_1515EB84(x, y, z, mask, pointType15List);
     if (result != NULL) {
-        arg4[0] = result->field_18 & 0xFF;
-        arg4[1] = (result->field_18 >> 8) & 0xFF;
-        arg4[2] = (result->field_18 >> 16) & 0xFF;
+        color[0] = result->field_18 & 0xFF;
+        color[1] = (result->field_18 >> 8) & 0xFF;
+        color[2] = (result->field_18 >> 16) & 0xFF;
     } else {
-        scale = 0x100 - (((arg5 >> 5) & 3) << 6);
-        out = arg4;
+        scale = 0x100 - (((flags >> 5) & 3) << 6);
+        out = color;
         for (i = 0; i < 3; i++) {
             *out++ = (D_800DCD20[i] * scale) >> 8;
         }
     }
-    if (arg6 & 0x10) {
-        func_1515E43C(arg0, arg1, arg2, arg3, colorA, colorB, &amountA, &amountB);
-        out = arg4;
+    if (options & 0x10) {
+        func_1515E43C(x, y, z, mask, colorA, colorB, &amountA, &amountB);
+        out = color;
         for (i = 0; i < 3; i++) {
             level = (((0xFF - *out) * amountA) >> 8) + *out;
             tint[i] = (colorA[i] * level) >> 8;
@@ -223,34 +250,34 @@ extern u8 D_800DCD3C;
 extern u8 D_800DCD3D;
 extern struct Game18A8F0SearchNode *pointType24List;
 
-void func_1515E43C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4,
-                   u8 *arg5, u8 *arg6, u8 *arg7) {
-    Game18A8F0ColorResult *temp_v0;
+void func_1515E43C(s32 x, s32 y, s32 z, s32 unused, u8 *colorA,
+                   u8 *colorB, u8 *amountA, u8 *amountB) {
+    Game18A8F0SearchEntry *result;
 
-    temp_v0 = func_1515EB84(arg0, arg1, arg2, 0, pointType24List);
-    if (temp_v0 != 0) {
-        arg4[0] = temp_v0->field_18 & 0xFF;
-        arg4[1] = (temp_v0->field_18 >> 8) & 0xFF;
-        arg4[2] = (temp_v0->field_18 >> 16) & 0xFF;
-        arg5[0] = temp_v0->field_1C & 0xFF;
-        arg5[1] = (temp_v0->field_1C >> 8) & 0xFF;
-        arg5[2] = (temp_v0->field_1C >> 16) & 0xFF;
-        *arg6 = (temp_v0->field_1C >> 24) & 0xFF;
-        *arg7 = (temp_v0->field_18 >> 24) & 0xFF;
+    result = func_1515EB84(x, y, z, 0, pointType24List);
+    if (result != 0) {
+        colorA[0] = result->field_18 & 0xFF;
+        colorA[1] = (result->field_18 >> 8) & 0xFF;
+        colorA[2] = (result->field_18 >> 16) & 0xFF;
+        colorB[0] = result->field_1C & 0xFF;
+        colorB[1] = (result->field_1C >> 8) & 0xFF;
+        colorB[2] = (result->field_1C >> 16) & 0xFF;
+        *amountA = (result->field_1C >> 24) & 0xFF;
+        *amountB = (result->field_18 >> 24) & 0xFF;
     } else {
-        arg4[0] = D_800DCD24[0];
-        arg4[1] = D_800DCD24[1];
-        arg4[2] = D_800DCD24[2];
-        arg5[0] = D_800DCD28[0];
-        arg5[1] = D_800DCD28[1];
-        arg5[2] = D_800DCD28[2];
-        *arg6 = D_800DCD3C;
-        *arg7 = D_800DCD3D;
+        colorA[0] = D_800DCD24[0];
+        colorA[1] = D_800DCD24[1];
+        colorA[2] = D_800DCD24[2];
+        colorB[0] = D_800DCD28[0];
+        colorB[1] = D_800DCD28[1];
+        colorB[2] = D_800DCD28[2];
+        *amountA = D_800DCD3C;
+        *amountB = D_800DCD3D;
     }
 }
 extern u8 D_800DCD40[];
 
-u32 *func_1515E544(u32 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
+u32 *func_1515E544(u32 *cursor, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
     s32 count;
     s32 special;
     s32 index;
@@ -261,16 +288,16 @@ u32 *func_1515E544(u32 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
     } else {
         special = 0;
     }
-    { u32 *command = arg0; arg0 += 2; command[0] = 0xDB020000; command[1] = count * 0x30; }
+    { u32 *command = cursor; cursor += 2; command[0] = 0xDB020000; command[1] = count * 0x30; }
     for (index = 0; index < count - special - 1; index++) {
-        u32 *command = arg0; arg0 += 2; command[0] = ((((u32)(index * 0x30 + 0x60) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = ((drawBufferIndex * arg2 + index) * 0x30) + arg1;
+        u32 *command = cursor; cursor += 2; command[0] = ((((u32)(index * 0x30 + 0x60) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = ((drawBufferIndex * arg2 + index) * 0x30) + arg1;
     }
     if (special != 0) {
-        u32 *command = arg0; arg0 += 2; command[0] = ((((u32)(index * 0x30 + 0x60) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = (u32)D_800DCD40;
+        u32 *command = cursor; cursor += 2; command[0] = ((((u32)(index * 0x30 + 0x60) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = (u32)D_800DCD40;
     }
-    { u32 *command = arg0; arg0 += 2; command[0] = ((((u32)((index + special + 1) * 0x30U + 0x30) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = ((drawBufferIndex * arg2 + index) * 0x30) + arg1; }
-    { u32 *command = arg0; arg0 += 2; command[0] = ((((u32)((index + special + 2) * 0x30U + 0x30) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = arg4; }
-    return arg0;
+    { u32 *command = cursor; cursor += 2; command[0] = ((((u32)((index + special + 1) * 0x30U + 0x30) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = ((drawBufferIndex * arg2 + index) * 0x30) + arg1; }
+    { u32 *command = cursor; cursor += 2; command[0] = ((((u32)((index + special + 2) * 0x30U + 0x30) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = arg4; }
+    return cursor;
 }
 
 void func_1515E278(s32, s32, s32, s32, u8 *, u32, s32);
@@ -342,14 +369,6 @@ typedef struct Game18A8F0SearchActor {
     u8 pad184[0x1A8];
 } Game18A8F0SearchActor;
 
-typedef struct Game18A8F0SearchEntry {
-    u8 pad0[0x14];
-    u8 field_14;
-    u8 field_15;
-    u8 pad16[2];
-    u32 flags_18;
-} Game18A8F0SearchEntry;
-
 typedef struct Game18A8F0SearchNode {
     struct Game18A8F0SearchNode *next;
     Game18A8F0SearchEntry *entry;
@@ -357,30 +376,30 @@ typedef struct Game18A8F0SearchNode {
 
 s32 func_150A1DA0(Game18A8F0SearchActor *, Game18A8F0SearchEntry *, s32);
 
-Game18A8F0ColorResult *func_1515EB84(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
-                                     Game18A8F0SearchNode *arg4) {
+Game18A8F0SearchEntry *func_1515EB84(s32 x, s32 y, s32 z, s32 mask,
+                                     Game18A8F0SearchNode *list) {
     Game18A8F0SearchActor actor;
     Game18A8F0SearchEntry *entry;
 
-    actor.x = (f32)arg0;
-    actor.y = (f32)arg1;
-    actor.field_180 = (f32)arg1;
-    actor.field_30 = (f32)arg1;
-    actor.field_2C = (f32)arg0;
-    actor.z = (f32)arg2;
-    actor.field_34 = (f32)arg2;
-    if (arg4 != 0) {
+    actor.x = (f32)x;
+    actor.y = (f32)y;
+    actor.field_180 = (f32)y;
+    actor.field_30 = (f32)y;
+    actor.field_2C = (f32)x;
+    actor.z = (f32)z;
+    actor.field_34 = (f32)z;
+    if (list != 0) {
         do {
-            entry = arg4->entry;
+            entry = list->entry;
             if ((entry->field_14 == 0) &&
-                ((arg3 == 0) || (((entry->flags_18 >> 24) & arg3) != 0)) &&
+                ((mask == 0) || (((entry->field_18 >> 24) & mask) != 0)) &&
                 (((entry->field_15 >> 2) == 0x18) ||
-                 ((entry->flags_18 >> 31) == 0)) &&
+                 ((entry->field_18 >> 31) == 0)) &&
                 (func_150A1DA0(&actor, entry, 0) == 0)) {
-                return (Game18A8F0ColorResult *)arg4->entry;
+                return list->entry;
             }
-            arg4 = arg4->next;
-        } while (arg4 != 0);
+            list = list->next;
+        } while (list != 0);
     }
     return 0;
 }
@@ -483,128 +502,122 @@ void func_1515EC78(u8 *light, s32 slot, u8 *output, s32 x, s32 y,
 f32 func_1515F008(s32, s32);
 void func_1515F040(f32, s32);
 void func_1515F0AC(f32, s32);
-void func_1515EF74(s32 arg0) {
-    func_1515F040(1.0f / func_1515F008(arg0, 0), 0);
-    func_1515F040(1.0f / func_1515F008(arg0, 5), 1);
-    func_1515F040(1.0f / func_1515F008(arg0, 0xA), 2);
-    func_1515F0AC(-func_1515F008(arg0, 0xE), 3);
+void func_1515EF74(s32 matrix) {
+    func_1515F040(1.0f / func_1515F008(matrix, 0), 0);
+    func_1515F040(1.0f / func_1515F008(matrix, 5), 1);
+    func_1515F040(1.0f / func_1515F008(matrix, 0xA), 2);
+    func_1515F0AC(-func_1515F008(matrix, 0xE), 3);
 }
-f32 func_1515F008(s32 arg0, s32 arg1) {
+f32 func_1515F008(s32 matrix, s32 index) {
     s32 value;
-    s16 *temp_v1;
+    s16 *element;
 
-    temp_v1 = (s16 *)arg0 + arg1;
-    value = *temp_v1;
-    temp_v1 = (s16 *)((u8 *)temp_v1 + 0x20);
-    value = *(u16 *)temp_v1 | (value * 0x10000);
+    element = (s16 *)matrix + index;
+    value = *element;
+    element += 0x10;
+    value = *(u16 *)element | (value * 0x10000);
     return (f32)value * 0.000015258789f;
 }
 extern s32 D_800DCD10[];
 
-void func_1515F040(f32 arg0, s32 arg1) {
-    f32 var_fv0;
-
-    var_fv0 = 32767.0f;
-    if (var_fv0 <= arg0) {
-        arg0 = var_fv0;
-    } else if (arg0 < -32768.0f) {
-        arg0 = -32768.0f;
+void func_1515F040(f32 value, s32 index) {
+    if (value >= 32767.0f) {
+        value = 32767.0f;
+    } else if (value < -32768.0f) {
+        value = -32768.0f;
     }
-    arg0 *= 65536.0f;
-    D_800DCD10[arg1] = (s32) arg0;
+    value *= 65536.0f;
+    D_800DCD10[index] = (s32) value;
 }
 extern s32 D_800DCD10[];
 
-void func_1515F0AC(f32 arg0, s32 arg1) {
-    f32 var_fv0;
-
-    var_fv0 = 32767.0f;
-    if (arg0 >= var_fv0) {
-        arg0 = var_fv0;
-    } else if (arg0 < -32768.0f) {
-        arg0 = -32768.0f;
+void func_1515F0AC(f32 value, s32 index) {
+    if (value >= 32767.0f) {
+        value = 32767.0f;
+    } else if (value < -32768.0f) {
+        value = -32768.0f;
     }
-    D_800DCD10[arg1] = (s32) arg0;
+    D_800DCD10[index] = (s32) value;
 }
 void func_10004074(s32);
 
-void func_1515F10C(Game18A8F0ListNode *arg0) {
-    Game18A8F0ListNode *var_a1;
-    Game18A8F0ListNode *var_v0;
+void func_1515F10C(Game18A8F0ListNode *node) {
+    Game18A8F0ListNode *current;
+    Game18A8F0ListNode *previous;
 
-    var_a1 = D_800DCD78;
-    var_v0 = 0;
-    if (var_a1 != arg0) {
+    current = D_800DCD78;
+    previous = 0;
+    if (current != node) {
         do {
-            var_v0 = var_a1;
-            var_a1 = var_a1->next;
-        } while (var_a1 != arg0);
+            previous = current;
+            current = current->next;
+        } while (current != node);
     }
-    if (var_v0 != 0) {
-        var_v0->next = var_a1->next;
+    if (previous != 0) {
+        previous->next = current->next;
     } else {
-        D_800DCD78 = var_a1->next;
+        D_800DCD78 = current->next;
     }
-    func_10004074((s32)var_a1);
+    func_10004074((s32)current);
 }
-void func_1515F170(s32 arg0, u8 arg1) {
-    void *var_v0;
+void func_1515F170(s32 id, u8 arg1) {
+    Game18A8F0Light *light;
 
-    var_v0 = D_800DCD78;
-    if (var_v0 != 0) {
+    light = D_800DCD78;
+    if (light != 0) {
         do {
-            if (arg0 == *(u8 *)((u8 *)var_v0 + 0xB)) {
-                *(s8 *)((u8 *)var_v0 + 9) = (s8) (arg1 & 0xFF);
+            if (id == light->id) {
+                light->field9 = arg1;
             }
-            var_v0 = *(void **)((u8 *)var_v0 + 0);
-        } while (var_v0 != 0);
+            light = light->next;
+        } while (light != 0);
     }
 }
 f32 func_15144598(void *);
 extern Game18A8F0ValueNode *func_10003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 Game18A8F0ValueNode *func_1515F1B0(s32 arg0) {
-    Game18A8F0ValueNode *var_v1;
+    Game18A8F0ValueNode *node;
 
-    var_v1 = func_10003C6C(0x10, 1, 2, 0, 1);
-    if (var_v1 == 0) {
+    node = func_10003C6C(0x10, 1, 2, 0, 1);
+    if (node == 0) {
         return 0;
     }
-    var_v1->value = arg0;
+    node->value = arg0;
     if (arg0 != 0) {
-        var_v1->field_4 = func_1514462C((void *) arg0);
+        node->field_4 = func_1514462C((void *) arg0);
     } else {
-        var_v1->field_4 = 0.0f;
+        node->field_4 = 0.0f;
     }
     if (arg0 != 0) {
-        var_v1->field_8 = func_15144598((void *) arg0);
+        node->field_8 = func_15144598((void *) arg0);
     } else {
-        var_v1->field_8 = 0.0f;
+        node->field_8 = 0.0f;
     }
-    var_v1->field_C = 0;
-    return var_v1;
+    node->field_C = 0;
+    return node;
 }
-void func_1515F25C(Game18A8F0Node **arg0, Game18A8F0Node *arg1) {
-    arg1->next = *arg0;
-    *arg0 = arg1;
+void func_1515F25C(Game18A8F0Node **head, Game18A8F0Node *node) {
+    node->next = *head;
+    *head = node;
 }
 extern void (*D_8008B090[])(void *, void *);
 
 void func_1515F270(void *arg0, void *arg1) {
-    void (*temp_v1)(void *, void *);
-    s32 temp_v0;
+    void (*callback)(void *, void *);
+    s32 selector;
 
-    temp_v0 = *(s32 *)((u8 *)arg1 + 0x18);
-    if ((temp_v0 >= 0) && (temp_v0 < 0xC)) {
-        temp_v1 = D_8008B090[temp_v0];
-        if (temp_v1 != 0) {
-            temp_v1(arg0, arg1);
+    selector = *(s32 *)((u8 *)arg1 + 0x18);
+    if ((selector >= 0) && (selector < 0xC)) {
+        callback = D_8008B090[selector];
+        if (callback != 0) {
+            callback(arg0, arg1);
         }
     }
 }
 s32 func_1505D024(void *arg0, s32 arg1, u16 arg2, s32 arg3);
 
-void func_1515F2B8(void *arg0, s32 arg1) {
+void func_1515F2B8(void *arg0, s32 unused) {
     func_1505D024(arg0, 0x6001D, *(u16 *)((u8 *)arg0 + 0x7A), -1);
 }
 typedef struct {
@@ -620,12 +633,12 @@ typedef struct {
 extern void (*D_8008B0C0[])(void);
 
 void func_1515F2E8(Game18A8F0State *arg0, Game18A8F0Selection *arg1) {
-    s32 temp_v0;
+    s32 selector;
 
     if (arg0->field_3B == 1) {
-        temp_v0 = arg1->field_1C;
-        if ((temp_v0 >= 0) && (temp_v0 < 3)) {
-            D_8008B0C0[temp_v0]();
+        selector = arg1->field_1C;
+        if ((selector >= 0) && (selector < 3)) {
+            D_8008B0C0[selector]();
         }
     }
 }
@@ -638,9 +651,9 @@ void func_1515F338(s32 arg0, s32 arg1) {
     u8 g;
     u8 b;
 
-    r = ((u8 *)D_800DCD20)[0];
-    g = ((u8 *)D_800DCD20)[1];
-    b = ((u8 *)D_800DCD20)[2];
+    r = D_800DCD20[0];
+    g = D_800DCD20[1];
+    b = D_800DCD20[2];
     if (D_800DCD94 != 97.0f) {
         D_800DCD94 += (97.0f - D_800DCD94) * 0.5f;
         r = (u8)(u32)D_800DCD94;
@@ -660,9 +673,9 @@ void func_1515F5C4(s32 arg0, s32 arg1) {
     u8 g;
     u8 b;
 
-    r = ((u8 *)D_800DCD20)[0];
-    g = ((u8 *)D_800DCD20)[1];
-    b = ((u8 *)D_800DCD20)[2];
+    r = D_800DCD20[0];
+    g = D_800DCD20[1];
+    b = D_800DCD20[2];
     if (D_800DCD94 != 229.0f) {
         D_800DCD94 += (229.0f - D_800DCD94) * 0.5f;
         r = (u8)(u32)D_800DCD94;
@@ -685,31 +698,31 @@ extern f32 frameDelta;
 extern f32 D_800DCDA0;
 
 void func_1515F850(s32 arg0, s32 arg1) {
-    f32 temp_fv0;
-    f32 temp_fa1;
-    f32 temp_ft4;
-    f32 temp_ft5;
+    f32 wave;
+    f32 targetRed;
+    f32 targetGreen;
+    f32 targetBlue;
     u8 color[3];
 
-    color[0] = *(u8 *)((u8 *)D_800DCD20 + 0);
-    color[1] = *(u8 *)((u8 *)D_800DCD20 + 1);
-    color[2] = *(u8 *)((u8 *)D_800DCD20 + 2);
-    temp_fv0 = func_15047D60(D_800DCDA0);
-    temp_fa1 = (temp_fv0 * 29.5f) + 127.5f;
-    temp_ft4 = (temp_fv0 * 71.0f) + 109.0f;
-    temp_ft5 = (temp_fv0 * 26.0f) + 26.0f;
+    color[0] = D_800DCD20[0];
+    color[1] = D_800DCD20[1];
+    color[2] = D_800DCD20[2];
+    wave = func_15047D60(D_800DCDA0);
+    targetRed = (wave * 29.5f) + 127.5f;
+    targetGreen = (wave * 71.0f) + 109.0f;
+    targetBlue = (wave * 26.0f) + 26.0f;
     D_800DCDA0 += D_800A6530 * frameDelta;
     D_800DCDA0 = wrapAngle(D_800DCDA0);
-    if (temp_fa1 != D_800DCD94) {
-        D_800DCD94 += (temp_fa1 - D_800DCD94) * 0.5f;
+    if (targetRed != D_800DCD94) {
+        D_800DCD94 += (targetRed - D_800DCD94) * 0.5f;
         color[0] = (u8) (u32) D_800DCD94;
     }
-    if (temp_ft4 != D_800DCD98) {
-        D_800DCD98 += (temp_ft4 - D_800DCD98) * 0.5f;
+    if (targetGreen != D_800DCD98) {
+        D_800DCD98 += (targetGreen - D_800DCD98) * 0.5f;
         color[1] = (u8) (u32) D_800DCD98;
     }
-    if (temp_ft5 != D_800DCD9C) {
-        D_800DCD9C += (temp_ft5 - D_800DCD9C) * 0.5f;
+    if (targetBlue != D_800DCD9C) {
+        D_800DCD9C += (targetBlue - D_800DCD9C) * 0.5f;
         color[2] = (u8) (u32) D_800DCD9C;
     }
     func_1515D4D4((s32) color[0], (s32) color[1], (s32) color[2], 0);
@@ -722,7 +735,7 @@ void func_1515FB70(void *arg0, void *arg1) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1515FB70 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515FB70.s")
-void func_1515FB94(void *arg0, s32 arg1) {
+void func_1515FB94(void *arg0, s32 unused) {
     func_1505D024(arg0, 0x6002D, *(u16 *)((u8 *)arg0 + 0x7A), -1);
 }
 typedef struct Game18A8F0Actor {
@@ -757,7 +770,7 @@ void func_1515FBC4(Game18A8F0Actor *arg0, s32 arg1) {
 }
 s32 func_1505D024(void *arg0, s32 arg1, u16 arg2, s32 arg3);
 
-void func_1515FC34(s32 arg0, s32 arg1) {
+void func_1515FC34(s32 arg0, s32 unused) {
     func_1505D024((void *)arg0, 0x33, 0xC000, -1);
 }
 struct Blood36C3CActor;
@@ -767,25 +780,25 @@ void func_1507CD64(u8 *, s32);
 s32 func_150AD960(s16, s16, s32, s32);
 extern f32 D_800A6534;
 
-void func_1515FC60(u8 *arg0, u8 *arg1) {
+void func_1515FC60(u8 *actor, u8 *arg1) {
     s32 distance;
     f32 limit;
     f32 scaled;
 
-    if (*(u8 **)(arg0 + 0x31C) != 0 && (*(u8 **)(arg0 + 0x31C))[0x120] == 0) {
+    if (*(u8 **)(actor + 0x31C) != 0 && (*(u8 **)(actor + 0x31C))[0x120] == 0) {
         if (*(u32 *)(arg1 + 0x1C) != 0) {
             scaled = (f32)*(u32 *)(arg1 + 0x1C) * D_800A6534;
             distance = func_150AD960(*(s16 *)arg1, *(s16 *)(arg1 + 4),
-                                     (s32)*(f32 *)(arg0 + 0x14),
-                                     (s32)*(f32 *)(arg0 + 0x1C));
-            limit = (f32)*(s16 *)(arg1 + 6) * scaled - (f32)*(s16 *)(arg0 + 0xE4);
+                                     (s32)*(f32 *)(actor + 0x14),
+                                     (s32)*(f32 *)(actor + 0x1C));
+            limit = (f32)*(s16 *)(arg1 + 6) * scaled - (f32)*(s16 *)(actor + 0xE4);
             if ((f32)distance < limit) {
                 return;
             }
         }
-        func_1505D024(arg0, 0x2F, 0, -1);
-        func_15136C3C((struct Blood36C3CActor *)arg0, 1, 1, 1, 1, 0, 0xFF, 1);
-        func_15145A50(arg0);
-        func_1507CD64(arg0, 6);
+        func_1505D024(actor, 0x2F, 0, -1);
+        func_15136C3C((struct Blood36C3CActor *)actor, 1, 1, 1, 1, 0, 0xFF, 1);
+        func_15145A50(actor);
+        func_1507CD64(actor, 6);
     }
 }
