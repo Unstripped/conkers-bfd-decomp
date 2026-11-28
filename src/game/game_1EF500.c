@@ -31,8 +31,8 @@ s32 func_100114D0(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 s32 func_1510F8CC(s32);
 s32 func_1000B060(f32, f32, u32);
 extern f32 D_800AAA30, D_800AAA34;
-extern Game1C2050Scene *D_800B0DF0;
-extern u8 D_800BE616;
+extern Game1C2050Scene *levelSettings;
+extern u8 multiplayerActive;
 
 void func_151C2050(Game1C2050Owner *arg0, Vec3f *arg1,
                     Vec3f *arg2, s32 arg3, f32 arg4) {
@@ -45,8 +45,8 @@ void func_151C2050(Game1C2050Owner *arg0, Vec3f *arg1,
     f32 intensity;
 
     if (arg0 != 0) {
-        if (D_800BE616 != 0 || (player = arg0->player) == 0) {
-            scene = D_800B0DF0->id;
+        if (multiplayerActive != 0 || (player = arg0->player) == 0) {
+            scene = levelSettings->id;
             if (scene == 0x24 || scene == 0x13 || scene == 0x4D || scene == 0x85 || scene == 0x93) {
                 func_100114D0((s32)arg1->x, (s32)arg1->y, (s32)arg1->z,
                     0x7FFF, 0x3E8, 0x64, &pan, &volume, 0);
@@ -56,7 +56,7 @@ void func_151C2050(Game1C2050Owner *arg0, Vec3f *arg1,
                 }
             }
         } else {
-            playerScene = D_800B0DF0->id;
+            playerScene = levelSettings->id;
             if (playerScene == 0x24 || playerScene == 0x13) {
                 intensity = 255.0f - arg4 * D_800AAA30;
                 if (intensity > 16.0f) {
@@ -959,7 +959,7 @@ void func_151C4510(void *arg0, void *arg1, f32 arg2) {
 typedef void (*Game1EF500TimerCallback)(void *, s32);
 typedef void (*Game1EF500DoneCallback)(s32);
 extern Game1EF500DoneCallback D_8008FBD0[];
-extern s32 D_800DBEF4;
+extern s32 placedObjects;
 extern Game1EF500TimerCallback D_800E0940;
 
 s32 func_151C455C(s32 arg0, u8 *arg1, f32 arg2) {
@@ -973,7 +973,7 @@ s32 func_151C455C(s32 arg0, u8 *arg1, f32 arg2) {
         if ((D_800E0940 != 0) && (arg1[0] & 1)) {
             temp_v1 = *(s32 *)(arg1 + 0x84);
             if (temp_v1 != 0) {
-                D_800E0940(arg1 + 0x30, (temp_v1 - D_800DBEF4) / 160);
+                D_800E0940(arg1 + 0x30, (temp_v1 - placedObjects) / 160);
             }
         }
         if (arg1[0] & 2) {

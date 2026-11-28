@@ -34,7 +34,7 @@ void func_1506E5FC(void);
 s32 func_15083568(s32, s32, f32, s32);
 void func_15060F28(u8 *, s32);
 void func_1506160C(u8 *, u8, u8, u8, u8);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern u8 currentActorIndex;
 extern s32 commandArg;
 
@@ -86,7 +86,7 @@ void func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
                 *(f32 *)(arg0 + 0x150) = 0.75f;
                 *(f32 *)(actor + 0x18) = *(f32 *)(arg0 + 0x18);
                 mode = 1;
-                if (D_800BE9F0 == 6) {
+                if (currentLevel == 6) {
                     mode = 0x81;
                 }
             }

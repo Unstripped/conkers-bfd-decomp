@@ -49,7 +49,7 @@ typedef struct {
 } Game1478C0Sequence;
 
 extern Game1478C0Sequence D_80089324[], D_80089444[];
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 s32 func_1511A410(s8 *, s32 *);
 s32 func_1510D0EC(s32, s32 *, s32, s32);
 void func_1510D874(s32, s32, s32, s32, s32);
@@ -81,7 +81,7 @@ void func_1511A494(void *arg0, void *arg1, void *arg2) {
         world = cursor->world;
         kind = cursor->kind;
         if (world != -1) {
-            if (D_800BE9F0 != world) {
+            if (currentLevel != world) {
                 cursor++;
                 continue;
             }
@@ -103,7 +103,7 @@ void func_1511A494(void *arg0, void *arg1, void *arg2) {
         } else {
             upper = (packed >> 16) & 0xFFFF;
         }
-        currentWorld = D_800BE9F0;
+        currentWorld = currentLevel;
         packed = *(s32 *)arg2;
         direction = (s16)((packed >> 16) & 0xFFFF);
         if (direction == 0) {
@@ -153,11 +153,11 @@ void func_1511A6FC(void *arg0) {
 s32 func_15022B08(s32, s32);
 void func_151162D4(void *);
 extern u8 D_800C35EA;
-extern s32 D_800DBEF4;
+extern s32 placedObjects;
 
 void func_1511A738(void *arg0) {
     if ((D_800C35EA == 1) &&
-        (func_15022B08(((s32)arg0 - D_800DBEF4) / 160, 0) != 0)) {
+        (func_15022B08(((s32)arg0 - placedObjects) / 160, 0) != 0)) {
         *(s32 *)((u8 *)arg0 + 0x7C) = 0;
         *(f32 *)((u8 *)arg0 + 0x18) = 0.0f;
     }

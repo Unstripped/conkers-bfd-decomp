@@ -129,7 +129,7 @@ void func_15075498(void) {
     }
 }
 extern f32 D_8009A13C;
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 void func_15075548(void) {
     currentActor->pad223[0] = 0;
@@ -139,7 +139,7 @@ void func_15075548(void) {
         if (*(f32 *)((u8 *)currentActor + 0x44) == 1.0f) {
             *(f32 *)((u8 *)currentActor + 0x44) = 0.5f;
         }
-        if ((D_800BE616 != 0) && (currentActor->modelIndex == 0x28) && (*(u8 *)((u8 *)currentActor->nested_31C + 0x128) & 1)) {
+        if ((multiplayerActive != 0) && (currentActor->modelIndex == 0x28) && (*(u8 *)((u8 *)currentActor->nested_31C + 0x128) & 1)) {
             *(f32 *)((u8 *)currentActor + 0x44) = (f32) (*(f32 *)((u8 *)currentActor + 0x44) * D_8009A13C);
         }
     }
@@ -1973,13 +1973,13 @@ void func_1507A71C(void) {
         func_15075400(scriptOperand3);
     }
 }
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_1507A774(void) {
     u16 value;
 
     value = (scriptOperand1 << 8) | scriptOperand2;
-    if (value == D_800BE9F0) {
+    if (value == currentLevel) {
         func_15075400((s32)scriptOperand0);
     }
 }
@@ -2005,7 +2005,7 @@ void func_1507A878(void) {
 extern u8 D_800CC335;
 
 void func_1507A8A8(void) {
-    if ((D_800CC335 != 0) || (D_800BE616 != 0)) {
+    if ((D_800CC335 != 0) || (multiplayerActive != 0)) {
         func_15075400((s32) scriptOperand0);
     }
 }
@@ -2403,7 +2403,7 @@ void func_1507B884(void) {
 void func_1507B8F4(void) {
     void *nested;
 
-    if ((D_800BE616 != 0) && ((scriptOperand1 != 0) || ((nested = *(void **)((u8 *)currentActor + 0x31C), (nested != 0)) && (*(u8 *)((u8 *)nested + 0x84) != 0)))) {
+    if ((multiplayerActive != 0) && ((scriptOperand1 != 0) || ((nested = *(void **)((u8 *)currentActor + 0x31C), (nested != 0)) && (*(u8 *)((u8 *)nested + 0x84) != 0)))) {
         func_15075400((s32) scriptOperand0);
     }
 }

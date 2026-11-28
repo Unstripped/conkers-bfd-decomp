@@ -74,7 +74,7 @@ void func_1500E70C(s32 arg0) {
     }
 }
 extern s32 maxPlayerIndex;
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern s8 D_800DCA20;
 extern f32 D_800DCA24;
 extern s8 D_800DCA28;
@@ -96,7 +96,7 @@ void func_1500E738(void) {
         D_800DCA24 = 0.25f;
         break;
     }
-    switch (D_8008FD8C) {                           /* switch 2 */
+    switch (playerActorCount) {                           /* switch 2 */
     case 2:                                         /* switch 2 */
         *(u8 *)&D_800DCA28 = 1;
         D_800DCA2C = 0.5f;
@@ -155,7 +155,7 @@ typedef struct Game3BA70Descriptor {
 void func_15189900(void *, u8);
 void func_15195AA8(s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_1000EF40;
-extern s32 D_800B0E00, D_800B0E04, D_800902E8, D_800BE9F0;
+extern s32 D_800B0E00, D_800B0E04, D_800902E8, currentLevel;
 extern f32 D_80096210, D_80096214, D_80096218, D_8009621C;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1500E8C0 CURRENT (1600) */
@@ -188,7 +188,7 @@ void func_1500E8C0(void) {
     descriptor.y = D_8009621C;
     descriptor.depth = 900.0f - descriptor.z;
     func_15189900(&descriptor, 1);
-    if (D_800BE9F0 == 6) {
+    if (currentLevel == 6) {
         index = 0x34;
     } else {
         index = 7;

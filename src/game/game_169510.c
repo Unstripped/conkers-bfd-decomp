@@ -392,7 +392,7 @@ Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, u8 *, u8, u8 *, u8, s16, f32 *, u8, s32);
-extern s32 D_800A4AC8[][2];
+extern s32 renderModePresets[][2];
 extern s32 D_800D2C9C;
 
 Gfx *effectDrawEmbeddedQuad(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) {
@@ -437,7 +437,7 @@ Gfx *effectDrawEmbeddedQuad(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) 
         gdl = func_15142C10(gdl, red2, green2, blue2, alpha2, &changed);
         gdl = func_15142CF0(gdl, 0, 0, red, green, blue, alpha, &changed);
         gdl = func_1513F4E4(gdl, combineMode, &changed);
-        blendMode = D_800A4AC8[renderMode];
+        blendMode = renderModePresets[renderMode];
         gdl = func_15142FBC(gdl, ((owner->texture == 255) ? 0 : D_800D2C9C) | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20,
                            blendMode[0] | blendMode[1], &changed);
         gSPVertex(gdl++, owner->vertices, 4, 0);
@@ -787,7 +787,7 @@ Gfx *effectDrawGeneratedQuad(Gfx *gdl, R169510Quad *owner, s16 viewport) {
         gdl = func_1513F4E4(gdl, combineMode, &changed);
         mode = (owner->flags & 0x20000000) ? 0x100000 : 0;
         renderFlags = mode | 0x80000;
-        gdl = func_15142FBC(gdl, ((owner->texture == 255) ? 0 : D_800D2C9C) | renderFlags | 0x2000 | 0xC00 | 0x80 | 0x20, D_800A4AC8[renderMode][0] | D_800A4AC8[renderMode][1], &changed);
+        gdl = func_15142FBC(gdl, ((owner->texture == 255) ? 0 : D_800D2C9C) | renderFlags | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[renderMode][0] | renderModePresets[renderMode][1], &changed);
         gSPVertex(gdl++, vertices, 4, 0);
         gSP2Triangles(gdl++, 0, 1, 2, 0, 0, 2, 3, 0);
     }

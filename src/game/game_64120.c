@@ -173,7 +173,7 @@ extern f32 D_80098360;
 extern f32 D_80098628;
 struct Game64120Entry;
 extern struct Game64120Entry D_80098068[];
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 void func_15036F34(void) {
     f32 value;
@@ -348,7 +348,7 @@ void func_15036F34(void) {
         b = 3;
         break;
     case 138:
-        if (D_800BE616 != 0) {
+        if (multiplayerActive != 0) {
             return;
         }
         a = 4;

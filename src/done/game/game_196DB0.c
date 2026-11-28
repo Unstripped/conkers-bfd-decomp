@@ -86,7 +86,7 @@ Gfx *func_1513F4E4(Gfx *, u8, u8 *);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 s32 func_15094F70();
 Gfx *func_1509629C(Gfx *, void *, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
-extern s32 D_800A4AC8[][2];
+extern s32 renderModePresets[][2];
 extern s32 D_800D2C9C;
 
 Gfx *func_15169A48(Gfx *arg0, Game196DB0RenderEffect *arg1, s32 arg2) {
@@ -123,7 +123,7 @@ Gfx *func_15169A48(Gfx *arg0, Game196DB0RenderEffect *arg1, s32 arg2) {
     }
     blend = (arg1->blend == 2) ? 0x100000 : 0;
     renderMode = blend | D_800D2C9C | 0x2000 | 0xC00 | 0x80 | 0x20;
-    gdl = func_15142FBC(gdl, renderMode, D_800A4AC8[arg1->mode][0] | D_800A4AC8[arg1->mode][1] | 4, &state);
+    gdl = func_15142FBC(gdl, renderMode, renderModePresets[arg1->mode][0] | renderModePresets[arg1->mode][1] | 4, &state);
     return func_1509629C(gdl, arg1->image, arg1->width, arg1->height, arg1->x, arg1->y,
                          arg1->start_s, arg1->start_t, flags, arg1->scale_s, arg1->scale_t,
                          arg1->frame >> 8);

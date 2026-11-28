@@ -283,8 +283,8 @@ typedef struct {
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern f32 D_800A3868;
-extern u8 D_800BE616;
-extern s32 D_800BE9F0;
+extern u8 multiplayerActive;
+extern s32 currentLevel;
 void *func_10003C40(s32, s32, s32, s32);
 void func_10004074(void *);
 void *func_10022EC0(void *, const void *, u32);
@@ -323,8 +323,8 @@ void *func_1513264C(Game15F680Source *src, s32 arg1, s32 arg2, Game15F680Params 
             node->prev = NULL;
             node->index = src->index;
             if (src->flags & 0x100000) {
-                if (D_800BE9F0 == 0x3B || D_800BE9F0 == 6 || D_800BE9F0 == 0x13 || D_800BE616 != 0 ||
-                    D_800BE9F0 == 2) {
+                if (currentLevel == 0x3B || currentLevel == 6 || currentLevel == 0x13 || multiplayerActive != 0 ||
+                    currentLevel == 2) {
                     node->active = 0;
                 } else {
                     node->active = 1;

@@ -22,7 +22,7 @@ void func_100111C8(s32 arg0, u16 arg1);
 void func_15145740(void *arg0, void *arg1, void *arg2, void *arg3, f32 arg4);
 extern f32 D_800A0B40;
 extern f32 D_800A0B44;
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 void func_150D8B10(void *arg0, void *arg1) {
     *(f32 *)((u8 *)arg1 + 0) = (f32) *(f32 *)((u8 *)arg0 + 0x14);
@@ -34,7 +34,7 @@ void func_150D8B3C(void *arg0, void *arg1) {
     Vec3f first;
     Vec3f second;
     func_15145740(arg0, &first, &second, arg1,
-                  (D_800BE616 != 0) ? D_800A0B40 : D_800A0B44);
+                  (multiplayerActive != 0) ? D_800A0B40 : D_800A0B44);
 }
 typedef struct Game105FC0Spawn {
     Vec3f position;
@@ -67,7 +67,7 @@ void func_150D8B3C(void *, void *);
 void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 s32 func_151EF610(void);
 extern f32 D_800A0B48;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_150D8B88(void *arg0) {
     Game105FC0Spawn spawn;
@@ -77,7 +77,7 @@ void func_150D8B88(void *arg0) {
     void *entity;
 
     if (*(void **)((u8 *)arg0 + 0x31C) != 0) {
-        if (D_800BE9F0 == 0xA) {
+        if (currentLevel == 0xA) {
             func_1000D96C(0xA, 0x37, 0);
         }
         func_150D8B10(arg0, &spawn.position);
@@ -390,7 +390,7 @@ Gfx *func_1513F4E4(Gfx *, u8, u8 *);
 Gfx *func_15142B7C(Gfx *, s32, s32);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 extern u8 D_80091238[];
-extern s32 D_800A4AC8[][2];
+extern s32 renderModePresets[][2];
 extern s32 D_800D2C9C;
 
 Gfx *func_150D9C7C(u8 *arg0, Gfx *arg1, s16 arg2) {
@@ -425,7 +425,7 @@ Gfx *func_150D9C7C(u8 *arg0, Gfx *arg1, s16 arg2) {
     arg1 = (Gfx *)func_15142E24((s32)arg1, (s32)D_80091238, 0, 0, 0, 0, 0x92, 0, 0, &flag, 3);
     arg1 = func_15142B7C(arg1, 0x220005, 0x1D0600);
     arg1 = func_1513F4E4(arg1, 0x4E, &flag);
-    arg1 = func_15142FBC(arg1, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, D_800A4AC8[3][0] | D_800A4AC8[3][1], &flag);
+    arg1 = func_15142FBC(arg1, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
     if (*(u16 *)(arg0 + 0x1E) & 2) {
         index = *(s8 *)(arg0 + 0x2E) - 1;
         if (index < 0) {

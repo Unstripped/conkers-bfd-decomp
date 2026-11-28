@@ -36,7 +36,7 @@ void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
 void func_15012C84(u8 *, s32);
 void func_15012ED8(u32 *);
-extern Game3FC60Scene *D_800B0DF0;
+extern Game3FC60Scene *levelSettings;
 extern u32 *D_800B0E00;
 extern u8 *D_800B0E10[4];
 extern Game3FC60Group **D_800B0E30;
@@ -48,8 +48,8 @@ extern u8 ***D_800BE520;
 extern u16 *D_800BE524;
 extern u16 D_800BE528;
 extern u8 D_800BE564;
-extern s32 D_800DBEF0;
-extern Game3FC60Record *D_800DBEF4;
+extern s32 placedObjectCount;
+extern Game3FC60Record *placedObjects;
 
 void func_150127B0(void) {
     s32 total;
@@ -60,16 +60,16 @@ void func_150127B0(void) {
     Game3FC60Group *groups;
 
     D_800BE520 = NULL;
-    if (D_800B0DF0->flags != 0) {
+    if (levelSettings->flags != 0) {
         total = 0;
-        if (D_800B0DF0->flags & 1) {
+        if (levelSettings->flags & 1) {
             for (i = 0; i < 4; i++) {
                 total += D_800B0E40[i];
             }
         }
-        if (D_800B0DF0->flags & 2) {
-            for (i = 0; i < D_800DBEF0; i++) {
-                total += D_800DBEF4[i].count;
+        if (levelSettings->flags & 2) {
+            for (i = 0; i < placedObjectCount; i++) {
+                total += placedObjects[i].count;
             }
         }
         ((u8 **)&D_800BE510)[0] = func_10003C40(total * 3, 1, 0, 0);
@@ -79,7 +79,7 @@ void func_150127B0(void) {
         }
         D_800BE528 = 0;
         D_800BE564 = 0;
-        if (D_800B0DF0->flags & 1) {
+        if (levelSettings->flags & 1) {
             for (i = 0; i < 4; i++) {
                 if (D_800B0E10[i] != NULL) {
                     ((u8 **)&D_800BE510)[i] = ((u8 **)&D_800BE510)[0] + D_800BE528 * 3U;
@@ -89,18 +89,18 @@ void func_150127B0(void) {
                 }
             }
         }
-        if (D_800B0DF0->flags & 2) {
-            D_800BE524 = func_10003C40(D_800DBEF0 * 2, 1, 0, 0);
-            for (i = 0; i < D_800DBEF0; i++) {
-                if (D_800DBEF4[i].count != 0) {
+        if (levelSettings->flags & 2) {
+            D_800BE524 = func_10003C40(placedObjectCount * 2, 1, 0, 0);
+            for (i = 0; i < placedObjectCount; i++) {
+                if (placedObjects[i].count != 0) {
                     D_800BE524[i] = D_800BE528;
-                    func_15012C84(D_800DBEF4[i].colors, D_800DBEF4[i].count);
+                    func_15012C84(placedObjects[i].colors, placedObjects[i].count);
                 } else {
                     D_800BE524[i] = 0xFFFF;
                 }
             }
         }
-        if (D_800B0DF0->flags & 4) {
+        if (levelSettings->flags & 4) {
             D_800BE520 = func_10003C40(D_800B0E38 * 4, 1, 0, 0);
             func_100226F0(D_800BE520, D_800B0E38 * 4);
             for (i = 0; i < D_800B0E38; i++) {
@@ -114,7 +114,7 @@ void func_150127B0(void) {
                     if (i < 4) {
                         colors = D_800B0E10[i];
                     } else {
-                        colors = D_800DBEF4[i - 4].colors;
+                        colors = placedObjects[i - 4].colors;
                     }
                     for (k = 0; k < groups[j].count; k++) {
                         D_800BE520[i][j][k * 3 + 0] = ((Game3FC60Color *)colors)[groups[j].indices[k]].r;

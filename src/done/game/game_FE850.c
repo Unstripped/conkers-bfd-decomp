@@ -25,7 +25,7 @@ extern f32 D_800A08B0;
 extern f32 D_800A08B4;
 extern f32 D_800A08B8;
 extern f32 D_800A08C0;
-extern u8 D_800DCD20[];
+extern u8 defaultLightColor[];
 
 void func_150D13A0(GameFE850State *arg0) {
     f32 velocity_x;
@@ -71,5 +71,5 @@ void func_150D149C(void *arg0) {
     func_151467A4((f32 *)((u8 *)arg0 + 0x30), 10.0f,
                   (f32 *)((u8 *)arg0 + 0x2C), 50.0f,
                   100.0f, 123.0f, D_800A08C0, sp28);
-    func_1515D4D4((s32)*sp28, D_800DCD20[1], D_800DCD20[2], 0);
+    func_1515D4D4((s32)*sp28, defaultLightColor[1], defaultLightColor[2], 0);
 }

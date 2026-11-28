@@ -246,7 +246,7 @@ void func_10004074(s32);
 void func_151F2D6C(s32, s32);
 extern void *D_800D199C;
 extern u8 D_800D2E60[];
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_15080BE8(void) {
     D_800D1941 = 0;
@@ -265,7 +265,7 @@ void func_15080BE8(void);
 void func_15080C64(void) {
     if ((D_800D1941 != 0) && (*(u8 *)((u8 *)D_800D1950 + 0x15) == 0)) {
         func_15080BE8();
-        if ((D_800BE9F0 != 0x29) && (D_800BE9F0 != 0x2E)) {
+        if ((currentLevel != 0x29) && (currentLevel != 0x2E)) {
             D_800D2E60[8] = (u8)(D_800D2E60[8] | 0x10);
         }
         if (D_800D199C != 0) {

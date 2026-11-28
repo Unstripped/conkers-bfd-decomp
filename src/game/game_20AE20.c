@@ -13,7 +13,7 @@
 extern s8 D_8008FE54[23];
 extern s8 D_8008FE6C[23];
 extern s8 D_8008FE84[23];
-extern s8 D_800E0BE0[23];
+extern s8 modeOptions[23];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151DD970 CURRENT (1030) */
 void func_151DD970(void) {
@@ -26,13 +26,13 @@ void func_151DD970(void) {
     s8 byte_0;
 
     src = (u32)&D_8008FE54[3];
-    dst = (u32)&D_800E0BE0[3];
+    dst = (u32)&modeOptions[3];
     byte_0 = D_8008FE54[0];
     byte_1 = D_8008FE54[1];
     byte_2 = D_8008FE54[2];
-    D_800E0BE0[2] = byte_2;
-    *(s8 *)((u32)&D_800E0BE0[2] - 1) = byte_1;
-    *(s8 *)((u32)&D_800E0BE0[2] - 2) = byte_0;
+    modeOptions[2] = byte_2;
+    *(s8 *)((u32)&modeOptions[2] - 1) = byte_1;
+    *(s8 *)((u32)&modeOptions[2] - 2) = byte_0;
     end = (u32)&D_8008FE54[23];
 copy_bytes:
     {
@@ -58,8 +58,8 @@ void func_151DD9E4(void) {
     s32 i;
 
     for (i = 0; i < 23; i++) {
-        if (D_800E0BE0[i] < D_8008FE6C[i] || D_8008FE84[i] < D_800E0BE0[i]) {
-            D_800E0BE0[i] = D_8008FE54[i];
+        if (modeOptions[i] < D_8008FE6C[i] || D_8008FE84[i] < modeOptions[i]) {
+            modeOptions[i] = D_8008FE54[i];
         }
     }
 }

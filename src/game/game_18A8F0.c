@@ -57,7 +57,7 @@ typedef struct Game18A8F0Light {
 
 extern void *func_10003C40(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_100226F0(void *arg0, s32 arg1);
-extern void *D_800DCD78;
+extern void *lightList;
 
 void *func_1515D440(void) {
     void *allocation;
@@ -76,15 +76,15 @@ void *func_1515D480(s32 count) {
     func_100226F0(allocation, (count * 0x60));
     return allocation;
 }
-extern u8 D_800DCD20[];
+extern u8 defaultLightColor[];
 extern u8 D_800DCD27;
 extern s32 D_800DCD7C;
 
 void func_1515D4D4(s32 red, s32 green, s32 blue, u8 priority) {
     if (priority >= D_800DCD27) {
-        D_800DCD20[0] = red;
-        D_800DCD20[1] = green;
-        D_800DCD20[2] = blue;
+        defaultLightColor[0] = red;
+        defaultLightColor[1] = green;
+        defaultLightColor[2] = blue;
         D_800DCD7C = 1;
         D_800DCD27 = priority;
     }
@@ -96,14 +96,14 @@ void *func_1515D520(void) {
     node = func_10003C40(0x34, 1, 2, 2);
     if (node != 0) {
         func_100226F0(node, 0x34);
-        if (D_800DCD78 != 0) {
-            cursor = D_800DCD78;
+        if (lightList != 0) {
+            cursor = lightList;
             while (cursor->next != 0) {
                 cursor = cursor->next;
             }
             cursor->next = node;
         } else {
-            D_800DCD78 = node;
+            lightList = node;
         }
         node->next = 0;
     }
@@ -142,7 +142,7 @@ void *func_1515D5F8(s32 x, s32 y, s32 z, s32 intensity, s32 red, s32 green, s32 
 void func_1515D69C(void) {
     Game18A8F0Light *light;
 
-    light = D_800DCD78;
+    light = lightList;
     if (light != 0) {
         do {
             light->fieldC = 0;
@@ -154,7 +154,7 @@ void func_1515D69C(void) {
 void func_1515D6C8(void) {
 
 }
-extern s32 D_800BE628;
+extern s32 renderViews;
 extern u8 drawBufferIndex;
 extern s32 D_800DCD10[];
 void func_1515EF74(s32);
@@ -168,7 +168,7 @@ typedef struct Game18A8F0Command {
 Game18A8F0Command *func_1515D6D0(Game18A8F0Command *arg0, s32 arg1) {
     { Game18A8F0Command *command = arg0++; command->w0 = 0xDB020000; command->w1 = 0; }
     { Game18A8F0Command *command = arg0++; command->w0 = 0xD9FFFFFF; command->w1 = 0x20000; }
-    func_1515EF74((u32)D_800BE628 + arg1 * 0x180 + (drawBufferIndex << 6) + 0x100);
+    func_1515EF74((u32)renderViews + arg1 * 0x180 + (drawBufferIndex << 6) + 0x100);
     { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100000; command->w1 = (((D_800DCD10[0] >> 16) << 16) | ((D_800DCD10[1] >> 16) & 0xFFFF)); }
     { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100008; command->w1 = (((D_800DCD10[0] >> 16) << 16) | ((D_800DCD10[1] >> 16) & 0xFFFF)); }
     { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100004; command->w1 = ((D_800DCD10[2] >> 16) << 16); }
@@ -224,7 +224,7 @@ void func_1515E278(s32 x, s32 y, s32 z, s32 mask, u8 *color, u32 flags, s32 opti
         scale = 0x100 - (((flags >> 5) & 3) << 6);
         out = color;
         for (i = 0; i < 3; i++) {
-            *out++ = (D_800DCD20[i] * scale) >> 8;
+            *out++ = (defaultLightColor[i] * scale) >> 8;
         }
     }
     if (options & 0x10) {
@@ -545,7 +545,7 @@ void func_1515F10C(Game18A8F0ListNode *node) {
     Game18A8F0ListNode *current;
     Game18A8F0ListNode *previous;
 
-    current = D_800DCD78;
+    current = lightList;
     previous = 0;
     if (current != node) {
         do {
@@ -556,14 +556,14 @@ void func_1515F10C(Game18A8F0ListNode *node) {
     if (previous != 0) {
         previous->next = current->next;
     } else {
-        D_800DCD78 = current->next;
+        lightList = current->next;
     }
     func_10004074((s32)current);
 }
 void func_1515F170(s32 id, u8 arg1) {
     Game18A8F0Light *light;
 
-    light = D_800DCD78;
+    light = lightList;
     if (light != 0) {
         do {
             if (id == light->id) {
@@ -651,9 +651,9 @@ void func_1515F338(s32 arg0, s32 arg1) {
     u8 g;
     u8 b;
 
-    r = D_800DCD20[0];
-    g = D_800DCD20[1];
-    b = D_800DCD20[2];
+    r = defaultLightColor[0];
+    g = defaultLightColor[1];
+    b = defaultLightColor[2];
     if (D_800DCD94 != 97.0f) {
         D_800DCD94 += (97.0f - D_800DCD94) * 0.5f;
         r = (u8)(u32)D_800DCD94;
@@ -673,9 +673,9 @@ void func_1515F5C4(s32 arg0, s32 arg1) {
     u8 g;
     u8 b;
 
-    r = D_800DCD20[0];
-    g = D_800DCD20[1];
-    b = D_800DCD20[2];
+    r = defaultLightColor[0];
+    g = defaultLightColor[1];
+    b = defaultLightColor[2];
     if (D_800DCD94 != 229.0f) {
         D_800DCD94 += (229.0f - D_800DCD94) * 0.5f;
         r = (u8)(u32)D_800DCD94;
@@ -704,9 +704,9 @@ void func_1515F850(s32 arg0, s32 arg1) {
     f32 targetBlue;
     u8 color[3];
 
-    color[0] = D_800DCD20[0];
-    color[1] = D_800DCD20[1];
-    color[2] = D_800DCD20[2];
+    color[0] = defaultLightColor[0];
+    color[1] = defaultLightColor[1];
+    color[2] = defaultLightColor[2];
     wave = func_15047D60(D_800DCDA0);
     targetRed = (wave * 29.5f) + 127.5f;
     targetGreen = (wave * 71.0f) + 109.0f;

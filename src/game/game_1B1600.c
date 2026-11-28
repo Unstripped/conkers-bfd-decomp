@@ -525,8 +525,8 @@ void func_1510F800(s32);
 extern s32 D_800D3690;
 extern u8 D_800D37E0[];
 extern s32 D_800DBE3C;
-extern s32 D_800DBEF0;
-extern void *D_800DBEF4;
+extern s32 placedObjectCount;
+extern void *placedObjects;
 extern s32 D_800DF0E4;
 extern s32 D_800DF0E8;
 extern s32 D_800DF0EC;
@@ -553,7 +553,7 @@ s32 func_151873E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     s32 i;
     s32 radius;
 
-    if (D_800DBEF0 == 0) {
+    if (placedObjectCount == 0) {
         return arg6;
     }
     func_1510F800(2);
@@ -563,8 +563,8 @@ s32 func_151873E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     D_800DF0F0 = arg1 - arg2;
     D_800DF0F4 = arg1 + arg2;
     count = 0;
-    for (i = 0; i < D_800DBEF0; i++) {
-        entry = &((Game1873E4Entry *)D_800DBEF4)[i];
+    for (i = 0; i < placedObjectCount; i++) {
+        entry = &((Game1873E4Entry *)placedObjects)[i];
         if (entry->hidden != 0) {
             continue;
         }

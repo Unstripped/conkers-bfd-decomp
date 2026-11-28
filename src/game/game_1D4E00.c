@@ -139,7 +139,7 @@ Gfx *func_15142B7C(Gfx *, s32, s32);
 Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 extern u8 D_80090D70[];
-extern s32 D_800A4AC8[][2];
+extern s32 renderModePresets[][2];
 extern s32 D_800D2C9C;
 
 typedef struct {
@@ -201,7 +201,7 @@ Gfx *func_151A7D6C(Gfx *gdl, Game1D4E00Bolt *arg1, s16 arg2) {
             gdl = func_15142B7C(gdl, 0x200005, 0x1F0600);
             gdl = func_15142C10(gdl, arg1->r, arg1->g, arg1->b, arg1->a, &changed);
             gdl = func_1513F4E4(gdl, 0x19, &changed);
-            gdl = func_15142FBC(gdl, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, D_800A4AC8[3][0] | D_800A4AC8[3][1], &changed);
+            gdl = func_15142FBC(gdl, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &changed);
             dir.x = arg1->points[0].pos.x - arg1->points[last].pos.x;
             dir.y = arg1->points[0].pos.y - arg1->points[last].pos.y;
             dir.z = arg1->points[0].pos.z - arg1->points[last].pos.z;

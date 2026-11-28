@@ -23,7 +23,7 @@ typedef struct GameA9820Actor {
     u8 pad320[0xC];
 } GameA9820Actor;
 
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern GameA9820Actor actors[];
 
 void func_1507C3E0(GameA9820Actor *, s16 *, s16 *, s16 *);
@@ -35,7 +35,7 @@ void func_1507C370(void) {
 
     actor = actors;
     index = 0;
-    if (D_8008FD8C > 0) {
+    if (playerActorCount > 0) {
         do {
             nested = actor->nested;
             if (nested != 0) {
@@ -44,7 +44,7 @@ void func_1507C370(void) {
             }
             index++;
             actor++;
-        } while (index < D_8008FD8C);
+        } while (index < playerActorCount);
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A9820/func_1507C3E0.s")

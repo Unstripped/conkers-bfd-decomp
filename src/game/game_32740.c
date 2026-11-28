@@ -22,7 +22,7 @@ extern s32 maxPlayerIndex;
 extern s32 D_800894B0;
 extern s16 D_80089550;
 extern u8 *D_800BE2B0[];
-extern s32 D_800BE620;
+extern s32 framebufferWidth;
 extern u8 D_800DBFF4[];
 extern u8 *D_800DC010;
 extern u8 *D_800DC020;
@@ -46,7 +46,7 @@ void func_15005290(s32 resource, s32 mode) {
     for (index = 0; index <= (u32)maxPlayerIndex; index++) {
         u8 *view = (u8 *)&cameras[index];
 
-        D_800BE2B0[index] = (u8 *)func_10003C40(D_800BE620 * 2, 1, 2, 0);
+        D_800BE2B0[index] = (u8 *)func_10003C40(framebufferWidth * 2, 1, 2, 0);
         func_150054C4(view, index, resource, mode);
         D_800DBFF4[index] = 0;
     }
@@ -154,8 +154,8 @@ void func_1512D66C(void *);
 void func_1512D6F0(void *);
 void func_151298C0(u8 *, s16, void *);
 extern s32 D_80089520, D_80089524[], D_80089534[];
-extern void *D_800B0DF0;
-extern s32 D_800BE624;
+extern void *levelSettings;
+extern s32 framebufferHeight;
 extern s8 D_800C3671;
 extern u8 actors[];
 
@@ -172,8 +172,8 @@ void func_150054C4(u8 *view, u32 index, s16 resource, s32 mode) {
         func_151239CC(view, i);
         state->field1B6[i] = 0x3E7;
     }
-    state->field5D4 = ((f32)D_800BE624 * 60.0f) / 216.0f;
-    state->field5D8 = ((f32)D_800BE624 * 40.0f) / 216.0f;
+    state->field5D4 = ((f32)framebufferHeight * 60.0f) / 216.0f;
+    state->field5D8 = ((f32)framebufferHeight * 40.0f) / 216.0f;
     actorIndex = state->field23D;
     actor = actors + actorIndex * 0x32C;
     state->field2C = 1;
@@ -194,7 +194,7 @@ void func_150054C4(u8 *view, u32 index, s16 resource, s32 mode) {
     state->field272 = -1;
     state->field5FA = 1;
     state->field3E8 = 1;
-    state->field67C = (f32)(u32)*(u16 *)((u8 *)D_800B0DF0 + 2);
+    state->field67C = (f32)(u32)*(u16 *)((u8 *)levelSettings + 2);
     state->field2B0 = state->field2A4;
     state->field2B4 = state->field2A8;
     state->field2B8 = state->field2AC;
@@ -247,7 +247,7 @@ void func_15125330(void *);
 void func_1512D560(void *, s32, s32);
 void func_15124B18(u8 *);
 extern f32 D_800959F0;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern u8 D_800C35EA;
 typedef struct {
     u8 pad0[0xC];
@@ -295,7 +295,7 @@ void func_15005818(u8 *arg0, u8 *arg1, Vec3f *volatile arg2) {
     func_1512523C(arg0);
     func_15123070(arg0);
     *(s32 *)(arg0 + 0x5F0) |= 4;
-    if (D_800BE9F0 != 0x21 && D_800C35EA != 1) {
+    if (currentLevel != 0x21 && D_800C35EA != 1) {
         func_1512D560(arg0, 5, 0);
         D_800C3600.fieldC = *(f32 *)(arg0 + 0x37C);
         func_1512D560(arg0, 8, (s32)&D_800C3600);

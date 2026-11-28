@@ -20,8 +20,8 @@ extern u8 D_80087280[];
 extern s8 D_800BE938;
 extern u8 D_800BE9B4;
 extern u8 D_800BE9ED;
-extern s32 D_800BE9F0;
-extern s32 D_800BE9F4;
+extern s32 currentLevel;
+extern s32 nextLevel;
 extern u8 D_800D18A8;
 extern s32 D_800D2138;
 extern u8 D_800DD2C0;
@@ -29,7 +29,7 @@ extern u8 D_800DD2C0;
 void func_15007A70(s16 arg0, s16 arg1, s16 arg2) {
     D_800BE9B4 = 2;
     func_1503FB08();
-    D_800BE9F0 = D_800BE9F4 = arg2;
+    currentLevel = nextLevel = arg2;
     func_15172C50(D_800DD2C0);
     func_15008230();
     func_15005270();
@@ -132,15 +132,15 @@ void func_150A11C4(void *);
 void func_151E81EC(void);
 extern s32 D_8003E384;
 extern s32 maxPlayerIndex;
-extern void *D_800B0DF0;
+extern void *levelSettings;
 extern s8 D_800BE3E0;
 extern s32 D_800BE3E4;
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern s8 D_800BE619;
 extern s8 D_800BE61A;
 extern s32 frameTicks;
 extern s32 D_800BE9E8;
-extern s32 D_800BE9F8;
+extern s32 previousLevel;
 extern s8 D_800BEA0C;
 typedef struct Game34F20Actor {
     s32 field_0;
@@ -155,12 +155,12 @@ extern s16 D_800D2340;
 extern u8 D_800D2456;
 extern u8 D_800D2457;
 extern s8 D_800D2E43;
-extern void *D_800D2E4C;
+extern void *gameFlags;
 extern s32 D_800DC9F0;
 extern u8 D_800DDE38;
 extern s32 D_800E0920;
 extern s8 D_800E0A00;
-extern u8 D_800E0B94;
+extern u8 menuState;
 extern u8 D_800E0B99;
 extern u8 D_800E0BD1;
 extern u8 D_800C35EA;
@@ -177,8 +177,8 @@ void func_15007B3C(void) {
         D_800BE9B4 = 1;
     }
     func_10004308();
-    func_15002FB4(D_800BE9F4);
-    switch (D_800BE9F4) {
+    func_15002FB4(nextLevel);
+    switch (nextLevel) {
     case 0x1A:
     case 0x24:
     case 0x2B:
@@ -188,27 +188,27 @@ void func_15007B3C(void) {
     case 0x34:
     case 0x3F:
         value = 0x103;
-        if (D_800BE9F4 == 0x24) {
+        if (nextLevel == 0x24) {
             value = 0xF3;
         }
-        if (D_800BE9F4 == 0x33) {
+        if (nextLevel == 0x33) {
             value -= 8;
         }
-        if (D_800BE9F4 == 0x3F) {
+        if (nextLevel == 0x3F) {
             value -= 8;
         }
-        if (D_800BE9F4 == 0x34) {
+        if (nextLevel == 0x34) {
             value += 8;
         }
         break;
     case 0x13:
         value = 0xEB;
-        if (!(*((u8 *)D_800D2E4C + 0x11) & 4)) {
-            value = *((s8 *)D_800B0DF0 + 0x11) + 0xEB;
+        if (!(*((u8 *)gameFlags + 0x11) & 4)) {
+            value = *((s8 *)levelSettings + 0x11) + 0xEB;
         }
         break;
     default:
-        value = *((s8 *)D_800B0DF0 + 0x11) + 0xEB;
+        value = *((s8 *)levelSettings + 0x11) + 0xEB;
         break;
     }
     func_100014C4(value);
@@ -221,11 +221,11 @@ void func_15007B3C(void) {
     D_8003E384 = 1;
     resource = D_800DD2C0;
     slot = func_1507E114((s32)&resource);
-    if (D_800E0B94 == 2) {
+    if (menuState == 2) {
         resource = D_800E0BD1;
     }
-    D_800BE9F8 = D_800BE9F0;
-    D_800BE9F0 = D_800BE9F4;
+    previousLevel = currentLevel;
+    currentLevel = nextLevel;
     func_150091D0();
     func_15187F90();
     D_800BE619 = 0;
@@ -238,15 +238,15 @@ void func_15007B3C(void) {
     } else {
         func_10003ACC(0, 0, 0);
     }
-    if ((D_800BE616 == 0) && !(*((u8 *)D_800D2E4C + 0x18) & 1)) {
+    if ((multiplayerActive == 0) && !(*((u8 *)gameFlags + 0x18) & 1)) {
         D_800D2457 = D_800D2456 = 3;
         func_15085710(0, 5, 3);
     }
-    func_15002F40(D_800BE9F0);
+    func_15002F40(currentLevel);
     func_1501C53C();
     func_15015E80();
     func_150162B0();
-    func_15017930(D_800BE9F0);
+    func_15017930(currentLevel);
     func_15016500();
     func_1501A220(D_800BE9E8, 1);
     func_15012F90();
@@ -259,45 +259,45 @@ void func_15007B3C(void) {
     func_15004F00();
     func_15004E80();
     func_15017868();
-    func_151732E0(D_800BE9F0);
+    func_151732E0(currentLevel);
     func_1502AAF0();
-    func_1502AAF8(D_800BE9F0);
-    func_150031EC(D_800BE9F0);
-    func_150039E0(D_800BE9F0, 1);
+    func_1502AAF8(currentLevel);
+    func_150031EC(currentLevel);
+    func_150039E0(currentLevel, 1);
     func_15004574();
     func_1511F980();
-    func_15003668(D_800BE9F0);
+    func_15003668(currentLevel);
     func_150038A0();
-    func_150039B0(D_800BE9F0);
-    func_15017578(D_800BE9F0);
-    func_150045C4(D_800BE9F0);
-    func_15008248(D_800BE9F0);
+    func_150039B0(currentLevel);
+    func_15017578(currentLevel);
+    func_150045C4(currentLevel);
+    func_15008248(currentLevel);
     func_150000B0();
-    func_1000F248(D_800BE9F0);
-    func_100125CC(D_800BE9F0);
+    func_1000F248(currentLevel);
+    func_100125CC(currentLevel);
     func_10011FEC();
     func_1501BB20();
     func_15008870(1);
     func_15008930(1);
-    func_15016690(D_800BE9F0);
-    func_150169A0(D_800BE9F0);
-    func_15005290(D_800BE9F0, resource);
+    func_15016690(currentLevel);
+    func_150169A0(currentLevel);
+    func_15005290(currentLevel, resource);
     func_15016370();
-    func_150006E0(D_800BE9F0);
+    func_150006E0(currentLevel);
     func_1510B070(0);
     for (i = 0; i <= maxPlayerIndex; i++) {
         func_15125690(&cameras[i], 1);
     }
-    func_1500E70C(D_800BE9F0);
-    func_150163D0(D_800BE9F0);
+    func_1500E70C(currentLevel);
+    func_150163D0(currentLevel);
     func_150092DC();
-    func_15000AD0(D_800BE9F0);
-    if (D_800BE9F0 == 0x1D) {
+    func_15000AD0(currentLevel);
+    if (currentLevel == 0x1D) {
         func_151E81EC();
     }
-    func_1500E470(D_800BE9F0);
-    func_15009150(D_800BE9F0);
-    func_15085B70((void *)D_800BE9F0);
+    func_1500E470(currentLevel);
+    func_15009150(currentLevel);
+    func_15085B70((void *)currentLevel);
     func_15008DD0();
     func_1501B640(0);
     func_15080200();
@@ -309,7 +309,7 @@ void func_15007B3C(void) {
     func_15004E00();
     func_15004D50();
     func_150082CC();
-    if (D_800BE616 == 0) {
+    if (multiplayerActive == 0) {
         func_15085710(0, 9, D_800BE3E4);
     }
     if (func_1509C2A4() != 0) {
@@ -344,12 +344,12 @@ void func_15007B3C(void) {
             func_150A11C4(&actors[i]);
         }
     }
-    if ((D_800D18A8 != 0) && (D_800BE9F0 != 0x22)) {
+    if ((D_800D18A8 != 0) && (currentLevel != 0x22)) {
         D_800D18A8 = 0;
         func_151BF340(0xFF, 1);
     }
     func_1509C3A0();
-    D_800BE9F4 = D_800BE9F0;
+    nextLevel = currentLevel;
     func_151D8DE8();
 }
 extern s32 D_800CBE00;
@@ -419,7 +419,6 @@ void func_1501D348(s32, s32, s32, u8, s32);
 extern u8 D_800C35C5;
 extern u8 D_800C3C90;
 extern s32 D_800C3C94;
-extern s32 D_800BE9F0;
 
 void func_150082CC(void) {
     s32 index = D_800C35C4 - 1;
@@ -429,6 +428,6 @@ void func_150082CC(void) {
             D_800C35EA = 2;
         }
         D_800C35C4 = 0;
-        func_1501D348(D_800BE9F0, index, 0, D_800C3C90, D_800C3C94);
+        func_1501D348(currentLevel, index, 0, D_800C3C90, D_800C3C94);
     }
 }

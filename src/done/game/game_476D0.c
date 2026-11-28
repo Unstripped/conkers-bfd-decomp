@@ -14,7 +14,7 @@ void func_1510B070(s32);
 extern s32 maxPlayerIndex;
 extern s32 D_800BE62C;
 extern s32 D_800BE63C;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern f32 D_800968E0;
 extern f32 D_800BE6B8;
 extern s8 D_800BE614;
@@ -36,7 +36,7 @@ void func_1501A220(s32 arg0, s32 arg1) {
     } else {
         var_s0 = temp_s1 + 2;
     }
-    D_800BE628 = (GameRenderView *)func_10003C40(var_s0 * 0x180, 1, 1, 0);
+    renderViews = (GameRenderView *)func_10003C40(var_s0 * 0x180, 1, 1, 0);
     D_800BE62C = func_10003C40(var_s0 * 0x10, 1, 1, 0);
     if (maxPlayerIndex == 1) {
         temp_fv0 = (f32)D_800BE63C - 2.0f;
@@ -44,7 +44,7 @@ void func_1501A220(s32 arg0, s32 arg1) {
         temp_ft4 = (s32)scaled;
         D_800BE6B8 = (f32)(temp_ft4 - (temp_ft4 % 4)) / temp_fv0;
     }
-    func_150006E0(D_800BE9F0);
+    func_150006E0(currentLevel);
     temp_s1 = maxPlayerIndex;
     var_s0_2 = 0;
     if (temp_s1 >= 0) {
@@ -85,20 +85,20 @@ void func_1501A39C(void) {
         { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xDB060000; command->words.word1 = 0; }
         { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xDE000000; command->words.word1 = (u32)&D_8002C930; }
         { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xFE000000; command->words.word1 = D_800BE9C4; }
-        { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xDC080008; command->words.word1 = (u32)&D_800BE628[0].viewports[i]; }
+        { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xDC080008; command->words.word1 = (u32)&renderViews[0].viewports[i]; }
         D_800BE9D8[i] = gdl;
     }
 }
 /* Call context: func_1501AF44: unique active project prototype */
 void func_1501AF44(f32 *, f32 *, f32 *, f32 *);
-extern s32 D_800BE620;
-extern s32 D_800BE624;
+extern s32 framebufferWidth;
+extern s32 framebufferHeight;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 Game476D0DisplayCommand *func_1501A490(Game476D0DisplayCommand *arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     { Game476D0DisplayCommand *command = arg0++; command->words.word0 = 0xE7000000; command->words.word1 = 0; }
     if (arg1 == 0xFF) {
-        { Game476D0DisplayCommand *command = arg0++; command->words.word0 = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((f32)(2) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(0) * 4.0f), 0, 12); command->words.word1 = _SHIFTL(arg5, 24, 2) | _SHIFTL((s32)((f32)(D_800BE620 - 2) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(D_800BE624) * 4.0f), 0, 12); }
+        { Game476D0DisplayCommand *command = arg0++; command->words.word0 = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((f32)(2) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(0) * 4.0f), 0, 12); command->words.word1 = _SHIFTL(arg5, 24, 2) | _SHIFTL((s32)((f32)(framebufferWidth - 2) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(framebufferHeight) * 4.0f), 0, 12); }
     } else {
         f32 ulx;
         f32 lrx;
@@ -106,7 +106,7 @@ Game476D0DisplayCommand *func_1501A490(Game476D0DisplayCommand *arg0, s16 arg1, 
         f32 lry;
         u8 *record;
 
-        record = (u8 *)D_800BE628 + arg1 * 0x180;
+        record = (u8 *)renderViews + arg1 * 0x180;
         ulx = *(f32 *)(record + 0x2C);
         lrx = *(f32 *)(record + 0x30);
         uly = *(f32 *)(record + 0x24);
@@ -131,13 +131,11 @@ Game476D0DisplayCommand *func_1501A680(Game476D0DisplayCommand *arg0) {
     {
         Game476D0DisplayCommand *command = arg0++;
 
-        command->words.word0 = ((D_800BE620 - 1) & 0xFFF) | 0xFF100000;
+        command->words.word0 = ((framebufferWidth - 1) & 0xFFF) | 0xFF100000;
         command->words.word1 = D_8002AAE8[drawBufferIndex];
     }
     return arg0;
 }
-extern s32 D_800BE620;
-extern s32 D_800BE624;
 
 Game476D0DisplayCommand *func_1501A6CC(Game476D0DisplayCommand *arg0, s32 ulx, s32 uly, s32 lrx, s32 lry) {
     if (ulx < 3) {
@@ -146,11 +144,11 @@ Game476D0DisplayCommand *func_1501A6CC(Game476D0DisplayCommand *arg0, s32 ulx, s
     if (uly <= 0) {
         uly = 0;
     }
-    if (lrx >= D_800BE620 - 2) {
-        lrx = D_800BE620 - 2;
+    if (lrx >= framebufferWidth - 2) {
+        lrx = framebufferWidth - 2;
     }
-    if (lry >= D_800BE624) {
-        lry = D_800BE624;
+    if (lry >= framebufferHeight) {
+        lry = framebufferHeight;
     }
     { Game476D0DisplayCommand *command = arg0++; command->words.word0 = _SHIFTL(0xF6, 24, 8) | _SHIFTL(lrx, 14, 10) | _SHIFTL(lry, 2, 10); command->words.word1 = _SHIFTL(ulx, 14, 10) | _SHIFTL(uly, 2, 10); }
     return arg0;
@@ -167,15 +165,15 @@ void func_1501A764(s16 arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4,
     func_150A7A00(&D_800D9D10[arg0 << 6], arg1, arg2, arg3,
                    &sp34, &sp30, &sp2C, &sp28);
     sp28 = 1.0f / sp28;
-    *arg4 = D_800BE628[arg0].center_x +
-            ((D_800BE628[arg0].field0C + 5.0f) * sp34 * sp28);
-    *arg5 = D_800BE628[arg0].center_y -
-            ((D_800BE628[arg0].field10 + 5.0f) *
+    *arg4 = renderViews[arg0].center_x +
+            ((renderViews[arg0].field0C + 5.0f) * sp34 * sp28);
+    *arg5 = renderViews[arg0].center_y -
+            ((renderViews[arg0].field10 + 5.0f) *
              sp30 * sp28);
     arg3 = sp2C * sp28;
     *arg6 = (arg3 *
-             (f32)D_800BE628[arg0].viewports[drawBufferIndex].vp.vscale[2] +
-             (f32)D_800BE628[arg0].viewports[drawBufferIndex].vp.vtrans[2]) * 32.0f;
+             (f32)renderViews[arg0].viewports[drawBufferIndex].vp.vscale[2] +
+             (f32)renderViews[arg0].viewports[drawBufferIndex].vp.vtrans[2]) * 32.0f;
 }
 s32 func_1501AE94(s32);
 void func_1501B0A0(s32, s32);
@@ -190,7 +188,7 @@ extern f32 D_800968E8;
 extern f32 D_800968EC;
 extern f32 D_800968F0;
 extern s8 D_800BE630[];
-extern s16 D_800BE668[][5][2];
+extern s16 viewportCenters[][5][2];
 
 void func_1501A8C0(s32 arg0, s32 arg1, s32 arg2, s16 arg3) {
     f32 angle;
@@ -199,75 +197,73 @@ void func_1501A8C0(s32 arg0, s32 arg1, s32 arg2, s16 arg3) {
     f32 aspect;
     f32 sine;
 
-    D_800BE628[arg0].width = (f32)D_800BE638[arg1];
-    *(f32 *)D_800BE628[arg0].unknown08 = (f32)D_800BE650[arg1];
+    renderViews[arg0].width = (f32)D_800BE638[arg1];
+    *(f32 *)renderViews[arg0].unknown08 = (f32)D_800BE650[arg1];
     if (arg1 != 0) {
-        D_800BE628[arg0].width -= 2.0f;
-        *(f32 *)D_800BE628[arg0].unknown08 -= 2.0f;
+        renderViews[arg0].width -= 2.0f;
+        *(f32 *)renderViews[arg0].unknown08 -= 2.0f;
     }
-    D_800BE628[arg0].base_x = D_80082FA8[arg1];
-    D_800BE628[arg0].base_y = 2.0f;
+    renderViews[arg0].base_x = D_80082FA8[arg1];
+    renderViews[arg0].base_y = 2.0f;
     if (arg1 == 1) {
-        D_800BE628[arg0].width *= D_800BE6B8;
-        D_800BE628[arg0].scale_x = D_800968E4 * D_800BE6B8;
-        D_800BE628[arg0].scale_y = 50.0f;
+        renderViews[arg0].width *= D_800BE6B8;
+        renderViews[arg0].scale_x = D_800968E4 * D_800BE6B8;
+        renderViews[arg0].scale_y = 50.0f;
     } else {
-        D_800BE628[arg0].scale_x = D_800968E8;
-        D_800BE628[arg0].scale_y = 50.0f;
+        renderViews[arg0].scale_x = D_800968E8;
+        renderViews[arg0].scale_y = 50.0f;
     }
-    D_800BE628[arg0].value_x = D_800BE628[arg0].scale_x;
-    D_800BE628[arg0].value_y = D_800BE628[arg0].scale_y;
-    *(f32 *)D_800BE628[arg0].unknown60 = D_800BE628[arg0].width / *(f32 *)D_800BE628[arg0].unknown08;
-    D_800BE628[arg0].field0C = D_800BE628[arg0].width * 0.5f;
-    D_800BE628[arg0].field10 = *(f32 *)D_800BE628[arg0].unknown08 * 0.5f;
-    D_800BE628[arg0].center_x = D_800BE668[arg1][arg0][0];
-    D_800BE628[arg0].center_y = D_800BE668[arg1][arg0][1];
-    D_800BE628[arg0].left = D_800BE628[arg0].center_x - D_800BE628[arg0].field0C;
-    D_800BE628[arg0].top = D_800BE628[arg0].center_y - D_800BE628[arg0].field10;
-    D_800BE628[arg0].right = D_800BE628[arg0].center_x + D_800BE628[arg0].field0C;
-    D_800BE628[arg0].bottom = D_800BE628[arg0].center_y + D_800BE628[arg0].field10;
+    renderViews[arg0].value_x = renderViews[arg0].scale_x;
+    renderViews[arg0].value_y = renderViews[arg0].scale_y;
+    *(f32 *)renderViews[arg0].unknown60 = renderViews[arg0].width / *(f32 *)renderViews[arg0].unknown08;
+    renderViews[arg0].field0C = renderViews[arg0].width * 0.5f;
+    renderViews[arg0].field10 = *(f32 *)renderViews[arg0].unknown08 * 0.5f;
+    renderViews[arg0].center_x = viewportCenters[arg1][arg0][0];
+    renderViews[arg0].center_y = viewportCenters[arg1][arg0][1];
+    renderViews[arg0].left = renderViews[arg0].center_x - renderViews[arg0].field0C;
+    renderViews[arg0].top = renderViews[arg0].center_y - renderViews[arg0].field10;
+    renderViews[arg0].right = renderViews[arg0].center_x + renderViews[arg0].field0C;
+    renderViews[arg0].bottom = renderViews[arg0].center_y + renderViews[arg0].field10;
     if (arg3 != 0) {
         func_1501B0A0(arg0, arg1);
     } else {
         ratio = (f32)D_800BE638[0] / (f32)D_800BE650[0];
-        aspect = D_800BE628[arg0].width / *(f32 *)D_800BE628[arg0].unknown08;
-        *(f32 *)D_800BE628[arg0].unknown14 = (D_800BE628[arg0].width / (f32)D_800BE638[0]) * (ratio / aspect);
-        *(f32 *)(D_800BE628[arg0].unknown14 + 4) = *(f32 *)D_800BE628[arg0].unknown08 / (f32)D_800BE650[0];
+        aspect = renderViews[arg0].width / *(f32 *)renderViews[arg0].unknown08;
+        *(f32 *)renderViews[arg0].unknown14 = (renderViews[arg0].width / (f32)D_800BE638[0]) * (ratio / aspect);
+        *(f32 *)(renderViews[arg0].unknown14 + 4) = *(f32 *)renderViews[arg0].unknown08 / (f32)D_800BE650[0];
     }
     half = arg2 >> 1;
-    angle = D_800BE628[arg0].scale_x * 0.5f * D_800968EC;
+    angle = renderViews[arg0].scale_x * 0.5f * D_800968EC;
     sine = func_15047D60(angle);
-    *(f32 *)D_800BE628[arg0].unknown7C = sine / (func_15047C00(angle) * D_800BE628[arg0].field0C);
-    angle = D_800BE628[arg0].scale_y * 0.5f * D_800968F0;
+    *(f32 *)renderViews[arg0].unknown7C = sine / (func_15047C00(angle) * renderViews[arg0].field0C);
+    angle = renderViews[arg0].scale_y * 0.5f * D_800968F0;
     sine = func_15047D60(angle);
-    *(f32 *)(D_800BE628[arg0].unknown7C + 4) = sine / (func_15047C00(angle) * D_800BE628[arg0].field10);
-    ((Vp *)D_800BE62C)[arg0].vp.vscale[0] = 2.0f * (D_800BE628[arg0].width + 10.0f);
-    ((Vp *)D_800BE62C)[arg0].vp.vscale[1] = 2.0f * (*(f32 *)D_800BE628[arg0].unknown08 + 10.0f);
+    *(f32 *)(renderViews[arg0].unknown7C + 4) = sine / (func_15047C00(angle) * renderViews[arg0].field10);
+    ((Vp *)D_800BE62C)[arg0].vp.vscale[0] = 2.0f * (renderViews[arg0].width + 10.0f);
+    ((Vp *)D_800BE62C)[arg0].vp.vscale[1] = 2.0f * (*(f32 *)renderViews[arg0].unknown08 + 10.0f);
     ((Vp *)D_800BE62C)[arg0].vp.vscale[2] = half;
     ((Vp *)D_800BE62C)[arg0].vp.vscale[3] = 0;
-    ((Vp *)D_800BE62C)[arg0].vp.vtrans[0] = D_800BE628[arg0].center_x * 4.0f;
-    ((Vp *)D_800BE62C)[arg0].vp.vtrans[1] = D_800BE628[arg0].center_y * 4.0f;
+    ((Vp *)D_800BE62C)[arg0].vp.vtrans[0] = renderViews[arg0].center_x * 4.0f;
+    ((Vp *)D_800BE62C)[arg0].vp.vtrans[1] = renderViews[arg0].center_y * 4.0f;
     ((Vp *)D_800BE62C)[arg0].vp.vtrans[2] = half;
     ((Vp *)D_800BE62C)[arg0].vp.vtrans[3] = 0;
-    D_800BE628[arg0].viewports[drawBufferIndex] = ((Vp *)D_800BE62C)[arg0];
-    D_800BE628[arg0].viewports[!drawBufferIndex] = D_800BE628[arg0].viewports[drawBufferIndex];
-    D_800BE628[arg0].field84 = 1.0f;
-    D_800BE628[arg0].unknown00[1] = func_1501AE94(arg0);
-    func_1501AF44(&D_800BE628[arg0].left, &D_800BE628[arg0].top, &D_800BE628[arg0].right, &D_800BE628[arg0].bottom);
-    func_1510B32C(arg0, 0.0f, 0.0f, D_800BE628[arg0].field84);
+    renderViews[arg0].viewports[drawBufferIndex] = ((Vp *)D_800BE62C)[arg0];
+    renderViews[arg0].viewports[!drawBufferIndex] = renderViews[arg0].viewports[drawBufferIndex];
+    renderViews[arg0].field84 = 1.0f;
+    renderViews[arg0].unknown00[1] = func_1501AE94(arg0);
+    func_1501AF44(&renderViews[arg0].left, &renderViews[arg0].top, &renderViews[arg0].right, &renderViews[arg0].bottom);
+    func_1510B32C(arg0, 0.0f, 0.0f, renderViews[arg0].field84);
     D_800BE630[arg0] = arg0;
 }
-extern s32 D_800BE620;
-extern s32 D_800BE624;
 
 s32 func_1501AE94(s32 arg0) {
     void *temp_v0;
     f32 upper_a;
     f32 upper_b;
 
-    upper_a = (f32) D_800BE620 - 2.0f;
-    upper_b = (f32) D_800BE624;
-    temp_v0 = (void *)((s32)D_800BE628 + (arg0 * 0x180));
+    upper_a = (f32) framebufferWidth - 2.0f;
+    upper_b = (f32) framebufferHeight;
+    temp_v0 = (void *)((s32)renderViews + (arg0 * 0x180));
     if ((*(f32 *)((u8 *)temp_v0 + 0x2C) < 2.0f) || (upper_a < *(f32 *)((u8 *)temp_v0 + 0x30))) {
         return 0;
     }
@@ -294,7 +290,7 @@ void func_1501AF44(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     if (temp_fv0 < 2.0f) {
         *arg0 = 2.0f;
     } else {
-        temp_fv1 = (f32) D_800BE620 - 2.0f;
+        temp_fv1 = (f32) framebufferWidth - 2.0f;
         if (temp_fv1 < temp_fv0) {
             var_fa0 = temp_fv1;
         } else {
@@ -306,7 +302,7 @@ void func_1501AF44(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     if (temp_fv0_2 < 2.0f) {
         *arg2 = 2.0f;
     } else {
-        temp_fv1_2 = (f32) D_800BE620 - 2.0f;
+        temp_fv1_2 = (f32) framebufferWidth - 2.0f;
         if (temp_fv1_2 < temp_fv0_2) {
             var_fa0_2 = temp_fv1_2;
         } else {
@@ -318,7 +314,7 @@ void func_1501AF44(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     if (temp_fv0_3 < 0.0f) {
         *arg1 = 0.0f;
     } else {
-        temp_fv1_3 = (f32) D_800BE624;
+        temp_fv1_3 = (f32) framebufferHeight;
         if (temp_fv1_3 < temp_fv0_3) {
             var_fa0_3 = temp_fv1_3;
         } else {
@@ -331,7 +327,7 @@ void func_1501AF44(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
         *arg3 = 0.0f;
         return;
     }
-    temp_fv1_4 = (f32) D_800BE624;
+    temp_fv1_4 = (f32) framebufferHeight;
     if (temp_fv1_4 < temp_fv0_4) {
         var_fa0_4 = temp_fv1_4;
     } else {
@@ -356,14 +352,14 @@ void func_1501B0A0(s32 arg0, s32 arg1) {
     f32 x;
     f32 y;
 
-    angleX = D_800BE628[arg0].scale_x * 0.008726646f;
-    angleY = D_800BE628[arg0].scale_y * 0.008726646f;
+    angleX = renderViews[arg0].scale_x * 0.008726646f;
+    angleY = renderViews[arg0].scale_y * 0.008726646f;
     tanX = func_15047D60(angleX) / func_15047C00(angleX);
     tanY = func_15047D60(angleY) / func_15047C00(angleY);
     distX = (f32)D_800BE638[arg1] / (2.0f * tanX);
     distY = (f32)D_800BE650[arg1] / (2.0f * tanY);
-    x = func_150484A0(D_800BE628[arg0].field0C, distX) * 114.59155f - D_800BE628[arg1].scale_x;
-    y = func_150484A0(D_800BE628[arg0].field10, distY) * 114.59155f - D_800BE628[arg1].scale_y;
+    x = func_150484A0(renderViews[arg0].field0C, distX) * 114.59155f - renderViews[arg1].scale_x;
+    y = func_150484A0(renderViews[arg0].field10, distY) * 114.59155f - renderViews[arg1].scale_y;
     func_1510B128(arg0, x, y, 1.0f, 0.0f);
 }
 f32 func_15047C00(f32);
@@ -377,7 +373,7 @@ void func_1501B22C(s32 arg0) {
     GameRenderView *view;
     f32 hy;
 
-    view = &D_800BE628[arg0];
+    view = &renderViews[arg0];
     hx = view->value_x * 0.5f;
     hy = view->value_y * 0.5f;
     c = func_15047C00(-hx * 0.017453292f);

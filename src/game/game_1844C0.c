@@ -210,7 +210,7 @@ typedef Gfx *(*Game1844C0PreCallback)(Gfx *, Game1844C0RenderActor *, s16, u8 *,
 typedef Gfx *(*Game1844C0PostCallback)(Gfx *, Game1844C0RenderActor *, s16, u8 *);
 extern Game1844C0PreCallback D_8008ADBC[];
 extern Game1844C0PostCallback D_8008ADCC[];
-extern Game1844C0RenderPreset D_800A4AC8[];
+extern Game1844C0RenderPreset renderModePresets[];
 extern u8 drawBufferIndex;
 extern u8 D_80083740[];
 extern u8 D_800838C0[];
@@ -261,7 +261,7 @@ Gfx *func_15157420(Gfx *arg0, Game1844C0RenderActor *arg1, s16 arg2) {
     arg0 = func_15142CF0(arg0, 0, 0, red0, green0, blue0, alpha0, &sync);
     arg0 = func_1513F4E4(arg0, arg1->combine, &sync);
     arg0 = func_15142FBC(arg0, arg1->state | 0x80000 | 0x2000 | 0xC00 | arg1->flags34 | arg1->flags38,
-                        D_800A4AC8[arg1->presetIndex].first | D_800A4AC8[arg1->presetIndex].second, &sync);
+                        renderModePresets[arg1->presetIndex].first | renderModePresets[arg1->presetIndex].second, &sync);
     if (arg1->flags & 2) {
         if (arg1->flags & 4) {
             attached = 1;
@@ -465,11 +465,11 @@ Game1844C0DisplayCommand *func_15157F80(Game1844C0DisplayCommand *arg0, s32 arg1
     *arg4 = 1;
     return arg0;
 }
-extern s32 D_800BE628;
+extern s32 renderViews;
 extern u8 *D_800DC2A0[];
 
 Game1844C0DisplayCommand *func_15157FE8(Game1844C0DisplayCommand *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    { Game1844C0DisplayCommand *command = arg0++; command->word0 = 0xDA380007; command->word1 = (u8 *)D_800BE628 + (arg2 * 0x180) + (drawBufferIndex << 6) + 0x100; }
+    { Game1844C0DisplayCommand *command = arg0++; command->word0 = 0xDA380007; command->word1 = (u8 *)renderViews + (arg2 * 0x180) + (drawBufferIndex << 6) + 0x100; }
     { Game1844C0DisplayCommand *command = arg0++; command->word0 = 0xDA380005; command->word1 = D_800DC2A0[drawBufferIndex] + (arg2 << 6); }
     return arg0;
 }

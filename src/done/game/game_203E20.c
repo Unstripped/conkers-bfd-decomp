@@ -6,10 +6,10 @@
  */
 
 extern void func_150D6730(s32 arg0, s32 arg1, s32 arg2);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_151D6970(s32 arg0, s32 arg1) {
-    if ((D_800BE9F0 == 0x32) || (D_800BE9F0 == 0x33)) {
+    if ((currentLevel == 0x32) || (currentLevel == 0x33)) {
         func_150D6730(arg0, 0xFF, 1);
     }
 }

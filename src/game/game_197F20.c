@@ -201,7 +201,7 @@ typedef struct Game197F20Heading {
     u8 pad4[0x328];
 } Game197F20Heading;
 
-extern void *D_800BE628;
+extern void *renderViews;
 extern struct108 *cameras;
 extern Game197F20Heading D_800CC310[];
 extern u16 D_8009055C[];
@@ -223,10 +223,10 @@ void func_1516CC58(Game197F20Camera *arg0) {
 
     if (config->flags & 0x8000) {
         scale = *config->x * 0.01f;
-        arg0->x = *(f32 *)((u8 *)D_800BE628 + 4) * scale;
+        arg0->x = *(f32 *)((u8 *)renderViews + 4) * scale;
         scale = *config->y * 0.01f;
         scale = 1.0f - scale;
-        arg0->y = *(f32 *)((u8 *)D_800BE628 + 8) * scale;
+        arg0->y = *(f32 *)((u8 *)renderViews + 8) * scale;
         value = *config->zoom * 0.01f;
         value = (value < 0.0f) ? 0.0f : ((value > 1.0f) ? 1.0f : value);
         value = 70.0f * value + 55.0f;
@@ -275,7 +275,6 @@ extern u16 D_80090562;
 extern u16 D_80090582;
 extern f32 D_800A6DE4;
 extern f32 D_800A6DE8;
-extern void *D_800BE628;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1516D0CC CURRENT (3528) */
 void func_1516D0CC(void *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
@@ -317,22 +316,22 @@ void func_1516D0CC(void *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
     if (arg0 != 0) {
         top = sp2C;
         bottom = sp28;
-        temp_fv0 = *(f32 *)((u8 *)D_800BE628 + 0x24);
+        temp_fv0 = *(f32 *)((u8 *)renderViews + 0x24);
         if (top < temp_fv0) {
             *arg2 = temp_fv0 + temp_ft5;
         } else {
-            temp_fv0_2 = *(f32 *)((u8 *)D_800BE628 + 0x28);
+            temp_fv0_2 = *(f32 *)((u8 *)renderViews + 0x28);
             if (temp_fv0_2 < bottom) {
                 *arg2 = temp_fv0_2;
             }
         }
         left = sp24;
         right = sp20;
-        temp_fv0_3 = *(f32 *)((u8 *)D_800BE628 + 0x2C);
+        temp_fv0_3 = *(f32 *)((u8 *)renderViews + 0x2C);
         if (left < temp_fv0_3) {
             *arg1 -= left - temp_fv0_3;
         } else {
-            temp_fv0_4 = *(f32 *)((u8 *)D_800BE628 + 0x30);
+            temp_fv0_4 = *(f32 *)((u8 *)renderViews + 0x30);
             if (temp_fv0_4 < right) {
                 *arg1 += temp_fv0_4 - right;
             }

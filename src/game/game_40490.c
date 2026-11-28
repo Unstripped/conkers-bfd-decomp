@@ -253,10 +253,10 @@ typedef void (*Game40490Callback)(Game40490CallbackState *, f32);
 
 extern Game40490Callback D_80082F28[];
 extern f32 D_80096650;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern u8 D_800C35E8;
 extern u8 D_800C35EA;
-extern u8 *D_800D2E4C;
+extern u8 *gameFlags;
 
 s32 func_15013C38(Game40490CallbackState *state) {
     Game40490Callback callback;
@@ -265,7 +265,7 @@ s32 func_15013C38(Game40490CallbackState *state) {
 
     index = state->callback_index;
     state->flags |= 4;
-    if ((D_800D2E4C[0x11] & 4) && (D_800BE9F0 == 0x13)) {
+    if ((gameFlags[0x11] & 4) && (currentLevel == 0x13)) {
         return 1;
     }
     if ((D_800C35EA == 1) &&
@@ -535,7 +535,7 @@ s32 func_150142EC(Game40490CallbackState *arg0) {
     if (maxPlayerIndex >= 2) {
         return 1;
     }
-    if ((D_800D2E4C[0x11] & 4) && (D_800BE9F0 == 0x13)) {
+    if ((gameFlags[0x11] & 4) && (currentLevel == 0x13)) {
         return 1;
     }
     low0 = (f32)(arg0->callback_value & 0xFFFF) * D_80096680;
@@ -725,9 +725,9 @@ s32 func_15014B60(u8 *arg0) {
         light.lifetime = 0x12C;
         light.field4 = 0;
         packet.lights[i] = (void *)func_151602C0((u8 *)&light, lightPosition, 5,
-                                                 (D_800BE9F0 == 0x40) ? 0xFF : D_800A0938[i][0],
-                                                 (D_800BE9F0 == 0x40) ? 0 : D_800A0938[i][1],
-                                                 (D_800BE9F0 == 0x40) ? 0 : D_800A0938[i][2], 0xFF, 0, 0, 0xFF, 0);
+                                                 (currentLevel == 0x40) ? 0xFF : D_800A0938[i][0],
+                                                 (currentLevel == 0x40) ? 0 : D_800A0938[i][1],
+                                                 (currentLevel == 0x40) ? 0 : D_800A0938[i][2], 0xFF, 0, 0, 0xFF, 0);
     }
     result = func_15149130(0x12C, -1, 0x2E, -1, 0, 0x29, 0x48, 0xFF, 0);
     if (result != NULL) {
@@ -1030,15 +1030,15 @@ s32 func_150156F4(u8 *arg0) {
     f32 matrix[4][4];
     Game40490BoundsRequest request;
 
-    if (D_800BE9F0 == 0xB) {
+    if (currentLevel == 0xB) {
         if (*(u32 *)(arg0 + 0x18) < 6U) {
             return 1;
         }
-    } else if (D_800BE9F0 == 0x2C) {
+    } else if (currentLevel == 0x2C) {
         if (*(u32 *)(arg0 + 0x18) < 7U) {
             return 1;
         }
-    } else if (D_800BE9F0 == 0x26) {
+    } else if (currentLevel == 0x26) {
         if (*(u32 *)(arg0 + 0x18) < 2U) {
             return 1;
         }

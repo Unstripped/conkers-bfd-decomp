@@ -17,7 +17,7 @@ void func_15000090(void) {
 void func_15000940(s32);
 void *func_1515D480(s32);
 extern s32 maxPlayerIndex;
-extern void *D_800B0DF0;
+extern void *levelSettings;
 extern f32 D_800D3670, D_800D9B1C, D_800D9B20;
 extern f32 D_800D9AC0[], D_800D9AF8[];
 extern u8 D_800D9B68[4][3], D_800D9B78[4][3];
@@ -33,8 +33,8 @@ void func_150006E0(s32 arg0) {
     u8 *first;
     u8 *second;
 
-    D_800D9B20 = (f32)(u32)*(u16 *)((u8 *)D_800B0DF0 + 2);
-    D_800D9B1C = (f32)(u32)*(u16 *)D_800B0DF0;
+    D_800D9B20 = (f32)(u32)*(u16 *)((u8 *)levelSettings + 2);
+    D_800D9B1C = (f32)(u32)*(u16 *)levelSettings;
     D_800D3670 = 100.0f - D_800D9B1C;
     func_15000940(arg0);
     for (j = 0; j < 4; j++) {

@@ -26,7 +26,7 @@ extern Game131F30Choices D_800A2380;
 extern Game131F30Choices D_800A238C;
 extern Game131F30Choices D_800A2398;
 extern u8 actors[];
-extern u8 *D_800DBEF4;
+extern u8 *placedObjects;
 extern s32 *D_800DBF94;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15104A80 CURRENT (4055) */
@@ -43,7 +43,7 @@ void func_15104A80(void *arg0) {
     u8 kind;
 
     selected = 0;
-    mask = D_800DBF94[((s32)arg0 - (s32)D_800DBEF4) / 160];
+    mask = D_800DBF94[((s32)arg0 - (s32)placedObjects) / 160];
     index = 0;
     if (mask != 0) {
         cursor = actors + index * 0x2EC;

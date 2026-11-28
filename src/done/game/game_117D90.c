@@ -8,7 +8,7 @@
 void func_150EA8E0(s32 arg0) {
     func_150E5AE0();
 }
-extern s32 D_800DBEF4;
+extern s32 placedObjects;
 
 void func_150EA904(s32 arg0, s32 arg1) {
     short tmp3;
@@ -16,7 +16,7 @@ void func_150EA904(s32 arg0, s32 arg1) {
     u8 *tmp1;
     u8 tmp2;
 
-    temp_v0 = ((u8 (*)[0xA0])D_800DBEF4)[arg1];
+    temp_v0 = ((u8 (*)[0xA0])placedObjects)[arg1];
     if (*(u8 *)((u8 *)temp_v0 + 0x72) == 0xE0) {
         tmp2 = *(u8 *)((u8 *)temp_v0 + 0x73);
         tmp3 = tmp2;

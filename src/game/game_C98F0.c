@@ -16,7 +16,7 @@
 void func_1501D348(s32, s32, s32, u8, s32);
 void func_15022190(s16, s16, s16, f32);
 void func_150221E8(s16, s16, s16, f32);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern s8 D_800C35C2;
 extern s8 D_800C35C3;
 extern s8 D_800C3C99;
@@ -38,7 +38,7 @@ s32 func_1509C440(s32 arg0, s32 arg1, void *arg2) {
     switch (arg1) {
     case 1:
         if (D_800C35EA == 0) {
-            sp3C = D_800BE9F0;
+            sp3C = currentLevel;
             if (D_800D3840 == 6) {
                 func_15022190(*(s16 *)((u8 *)arg2 + 0xA), *(s16 *)((u8 *)arg2 + 0xE), *(s16 *)((u8 *)arg2 + 0x12), (f32) *(s32 *)((u8 *)arg2 + 0x14) * 0.000015258789f);
             } else if (D_800D3840 == 3) {
@@ -58,10 +58,10 @@ s32 func_1509C440(s32 arg0, s32 arg1, void *arg2) {
             if (D_800D3840 == 6) {
                 func_15022190(*(s16 *)((u8 *)arg2 + 0xA), *(s16 *)((u8 *)arg2 + 0xE), *(s16 *)((u8 *)arg2 + 0x12), (f32) *(s32 *)((u8 *)arg2 + 0x14) * 0.000015258789f);
             }
-            temp_s0 = D_800BE9F0;
-            D_800BE9F0 = 0x25;
+            temp_s0 = currentLevel;
+            currentLevel = 0x25;
             func_1501D348(0x25, arg0, 0, 0U, 0);
-            D_800BE9F0 = temp_s0;
+            currentLevel = temp_s0;
             return 1;
         }
         return 0;
@@ -69,7 +69,7 @@ s32 func_1509C440(s32 arg0, s32 arg1, void *arg2) {
         if (D_800C35EA == 0) {
             sp30 = *(s32 *)((u8 *)arg2 + 8);
             temp_v1 = *(s32 *)((u8 *)arg2 + 0xC);
-            sp34 = D_800BE9F0;
+            sp34 = currentLevel;
             if (D_800D3840 == 8) {
                 sp2C = temp_v1;
                 func_15022190(*(s16 *)((u8 *)arg2 + 0x12), *(s16 *)((u8 *)arg2 + 0x16), *(s16 *)((u8 *)arg2 + 0x1A), (f32) *(s32 *)((u8 *)arg2 + 0x1C) * 0.000015258789f);
@@ -82,7 +82,7 @@ s32 func_1509C440(s32 arg0, s32 arg1, void *arg2) {
         return 0;
     case 2:
         D_800C35C2 = arg0 + 1;
-        D_800C35C3 = (s8) D_800BE9F0;
+        D_800C35C3 = (s8) currentLevel;
         D_800C3C99 = 1;
         if (D_800D3840 == 6) {
             func_150221E8(*(s16 *)((u8 *)arg2 + 0xA), *(s16 *)((u8 *)arg2 + 0xE), *(s16 *)((u8 *)arg2 + 0x12), (f32) *(s32 *)((u8 *)arg2 + 0x14) * 0.000015258789f);

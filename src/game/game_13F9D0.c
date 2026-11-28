@@ -163,8 +163,8 @@ void func_15112520(D2B3Head *head) {
 #endif
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_13F9D0/func_15112A80.s")
-extern s32 D_800DBEF0;
-extern u8 *D_800DBEF4;
+extern s32 placedObjectCount;
+extern u8 *placedObjects;
 
 void func_15113180(void) {
     s32 index;
@@ -174,18 +174,18 @@ void func_15113180(void) {
 
     index = 0;
     offset = 0;
-    if (D_800DBEF0 > 0) {
+    if (placedObjectCount > 0) {
         do {
-            entry = (u8 *)D_800DBEF4 + offset;
+            entry = (u8 *)placedObjects + offset;
             entry[0x6F] = (u8) (entry[0x6F] & ~0x40);
-            entry = (u8 *)D_800DBEF4 + offset;
+            entry = (u8 *)placedObjects + offset;
             flags = entry[0x6F];
             if (((flags & 0xF) || ((entry[0x70] & 4) == 4)) && (*(s32 *)(entry + 0x38) != 0)) {
                 entry[0x6F] = (u8) (flags | 0x40);
             }
             index += 1;
             offset += 0xA0;
-        } while (index < D_800DBEF0);
+        } while (index < placedObjectCount);
     }
 }
 typedef struct {
@@ -303,7 +303,7 @@ void func_15113218(void) {
                     offset = 0;
                     do {
                         index = ((Game13F9D0DrawEntry *)(**table + offset))->index;
-                        motion = (Game13F9D0MotionArgs *)(index * 0xA0 + D_800DBEF4);
+                        motion = (Game13F9D0MotionArgs *)(index * 0xA0 + placedObjects);
                         if ((motion->flags70 & 1) == 1) {
                             func_150A7B80(*D_80089250[drawBufferIndex] + (index << 6));
                             countValue = *count;
@@ -389,7 +389,7 @@ Game13F9D0Command *func_151135C4(Game13F9D0Command *arg0, s32 arg1, s16 arg2) {
     table = (u8 ***)((u8 *)&D_80089240 + viewOffset);
     arg0 = (Game13F9D0Command *)func_1515E544((s32)arg0, *(s32 *)((u8 *)D_800D9E10 + viewOffset), D_800D9E20, D_800D9E21, D_800D9BD0 + arg2 * 0x10 + drawBufferIndex * 8);
     for (index = 0; index < D_800DBEE8[arg2]; index++) {
-        arg0 = (Game13F9D0Command *)func_151137D4((s32)arg0, ((Game13F9D0DrawEntry *)(**table + index * 4))->index * 0xA0 + D_800DBEF4, (s32)(*D_80089250[drawBufferIndex] + (((Game13F9D0DrawEntry *)(**table + index * 4))->index << 6)), arg2, ((Game13F9D0DrawEntry *)(**table + index * 4))->value, flags);
+        arg0 = (Game13F9D0Command *)func_151137D4((s32)arg0, ((Game13F9D0DrawEntry *)(**table + index * 4))->index * 0xA0 + placedObjects, (s32)(*D_80089250[drawBufferIndex] + (((Game13F9D0DrawEntry *)(**table + index * 4))->index << 6)), arg2, ((Game13F9D0DrawEntry *)(**table + index * 4))->value, flags);
     }
     { Game13F9D0Command *command = arg0++; command->word0 = 0xDA380003; command->word1 = (u32)&D_80089470; }
     { Game13F9D0Command *command = arg0++; command->word0 = 0xD9AFFDFF; command->word1 = 0; }
@@ -528,9 +528,9 @@ void func_15113C88(void) {
     u8 *callback;
     Game13F9D0ActiveEntry *entry;
 
-    for (index = 0; index < D_800DBEF0; index++) {
+    for (index = 0; index < placedObjectCount; index++) {
         blocked = 0;
-        entry = (Game13F9D0ActiveEntry *)(index * 0xA0 + D_800DBEF4);
+        entry = (Game13F9D0ActiveEntry *)(index * 0xA0 + placedObjects);
         for (player = 0; player < maxPlayerIndex; player++) {
             if ((func_150859AC((s16)player, 0) == 0) || (entry->players[player] != 0)) {
                 continue;
@@ -583,11 +583,11 @@ void func_15113E54(s32 arg0) {
 
     x = 0;
     y = 0;
-    count = D_800DBEF0 - D_800DBF98;
+    count = placedObjectCount - D_800DBF98;
     z = 0;
     w = 0;
     for (i = 0; i < count; i++) {
-        actor = D_800DBEF4 + i * 0xA0;
+        actor = placedObjects + i * 0xA0;
         if (((actor[0x6F] & 0x40) == 0x40) && (actor[0x6E] == 0)) {
             (*(void (**)(u8 *))(actor + 0x38))(actor);
         }
@@ -597,7 +597,7 @@ void func_15113E54(s32 arg0) {
             for (j = 0; j < ((Game13F9D0Group *)D_800D23C0)[i].count; j++) {
                 value = ((Game13F9D0Group *)D_800D23C0)[i].entries[j];
                 if ((value >> 12) == 2) {
-                    actor = D_800DBEF4 + (value & 0xFFF) * 0xA0;
+                    actor = placedObjects + (value & 0xFFF) * 0xA0;
                     if (((actor[0x6F] & 0x40) == 0x40) && (actor[0x6E] == 0)) {
                         if (j != 0) {
                             *(s16 *)(actor + 0x5A) = x;
@@ -636,7 +636,7 @@ s32 func_15114050(Game13F9D0Entry *placedObject, s32 actorIndexOrAny) {
         if (actorIndexOrAny == -1) {
             return 1;
         }
-        if (D_800DBF94[placedObject - (Game13F9D0Entry *)D_800DBEF4] &
+        if (D_800DBF94[placedObject - (Game13F9D0Entry *)placedObjects] &
             (1 << actorIndexOrAny)) {
             return 1;
         }
@@ -654,7 +654,7 @@ s32 func_151140C4(u8 *placedObject) {
 
     actorIndex = 0;
     if (*(u8 *)((u8 *)placedObject + 0x4F) & 0x80) {
-        actorMask = D_800DBF94[(s32) (placedObject - D_800DBEF4) / 160];
+        actorMask = D_800DBF94[(s32) (placedObject - placedObjects) / 160];
         for (; actorIndex < 32; actorIndex++) {
             actorBit = actorMask;
             actorBit &= 1U << actorIndex;
@@ -688,7 +688,7 @@ void func_15114188(void) {
 
     index = 0;
     offset = 0;
-    if (D_800DBEF0 > 0) {
+    if (placedObjectCount > 0) {
         do {
             maskPointer = (u32 *)((u8 *)D_800DBF94 + offset);
             mask = *maskPointer;
@@ -700,15 +700,15 @@ void func_15114188(void) {
                         bitMask = 1U << bit;
                         if (mask & bitMask) {
                             *maskPointer = mask ^ bitMask;
-                            entry = (u8 *)D_800DBEF4 + actorOffset;
+                            entry = (u8 *)placedObjects + actorOffset;
                             callback = *(void (**)(void *))(entry + 0x78);
                             if (callback != 0) {
                                 actor = (u8 *)&((struct ActorSlot *)&actors)[bit];
                                 if (entry[0x92] != 0 || actor[0x127] != 0xFF) {
                                     ((void (*)(void *, void *, void *, void *))callback)(
-                                        (void *)(actorOffset + D_800DBEF4), actor,
-                                        (void *)D_800DBEF4, (void *)callback);
-                                    entry = (u8 *)D_800DBEF4 + actorOffset;
+                                        (void *)(actorOffset + placedObjects), actor,
+                                        (void *)placedObjects, (void *)callback);
+                                    entry = (u8 *)placedObjects + actorOffset;
                                 }
                             }
                             if ((entry[0x4F] & 4) == 4) {
@@ -725,12 +725,12 @@ void func_15114188(void) {
                         mask = *maskPointer;
                     } while (mask != 0);
                 }
-                entry = (u8 *)D_800DBEF4 + actorOffset;
+                entry = (u8 *)placedObjects + actorOffset;
                 entry[0x4F] &= 0xFF73;
             }
             index++;
             offset += 4;
-        } while (index < D_800DBEF0);
+        } while (index < placedObjectCount);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15114188 */
@@ -773,34 +773,34 @@ void func_15114348(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     axes[2][0] = 0.0f;
     axes[2][1] = 0.0f;
     axes[2][2] = 1.0f;
-    dx = *arg1 - ((Game13F9D0Pivot *)D_800DBEF4)[arg0].pivot[0];
-    dy = *arg2 - ((Game13F9D0Pivot *)D_800DBEF4)[arg0].pivot[1];
-    dz = *arg3 - ((Game13F9D0Pivot *)D_800DBEF4)[arg0].pivot[2];
-    if (((Game13F9D0Pivot *)D_800DBEF4)[arg0].angleX != 0.0f) {
+    dx = *arg1 - ((Game13F9D0Pivot *)placedObjects)[arg0].pivot[0];
+    dy = *arg2 - ((Game13F9D0Pivot *)placedObjects)[arg0].pivot[1];
+    dz = *arg3 - ((Game13F9D0Pivot *)placedObjects)[arg0].pivot[2];
+    if (((Game13F9D0Pivot *)placedObjects)[arg0].angleX != 0.0f) {
         /* Double literals needed: 1.0f/0.0f reuse the axes constants (CURRENT 345). */
-        func_15048190(matrix, ((Game13F9D0Pivot *)D_800DBEF4)[arg0].angleX, 1.0, 0.0, 0.0);
+        func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].angleX, 1.0, 0.0, 0.0);
         func_150A7960(matrix, axes[1][0], axes[1][1], axes[1][2], &axes[1][0], &axes[1][1], &axes[1][2]);
         func_150A7960(matrix, axes[2][0], axes[2][1], axes[2][2], &axes[2][0], &axes[2][1], &axes[2][2]);
     }
-    if (((Game13F9D0Pivot *)D_800DBEF4)[arg0].angleZ != 0.0f) {
-        func_15048190(matrix, ((Game13F9D0Pivot *)D_800DBEF4)[arg0].angleZ, axes[2][0], axes[2][1], axes[2][2]);
+    if (((Game13F9D0Pivot *)placedObjects)[arg0].angleZ != 0.0f) {
+        func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].angleZ, axes[2][0], axes[2][1], axes[2][2]);
         func_150A7960(matrix, axes[1][0], axes[1][1], axes[1][2], &axes[1][0], &axes[1][1], &axes[1][2]);
         func_150A7960(matrix, axes[0][0], axes[0][1], axes[0][2], &axes[0][0], &axes[0][1], &axes[0][2]);
     }
-    if (((Game13F9D0Pivot *)D_800DBEF4)[arg0].angleY != 0.0f) {
-        func_15048190(matrix, ((Game13F9D0Pivot *)D_800DBEF4)[arg0].angleY, axes[1][0], axes[1][1], axes[1][2]);
+    if (((Game13F9D0Pivot *)placedObjects)[arg0].angleY != 0.0f) {
+        func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].angleY, axes[1][0], axes[1][1], axes[1][2]);
         func_150A7960(matrix, axes[0][0], axes[0][1], axes[0][2], &axes[0][0], &axes[0][1], &axes[0][2]);
         func_150A7960(matrix, axes[2][0], axes[2][1], axes[2][2], &axes[2][0], &axes[2][1], &axes[2][2]);
     }
-    func_15048190(matrix, ((Game13F9D0Pivot *)D_800DBEF4)[arg0].spinX, axes[0][0], axes[0][1], axes[0][2]);
-    func_15048190(rotation, ((Game13F9D0Pivot *)D_800DBEF4)[arg0].spinZ, axes[2][0], axes[2][1], axes[2][2]);
+    func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].spinX, axes[0][0], axes[0][1], axes[0][2]);
+    func_15048190(rotation, ((Game13F9D0Pivot *)placedObjects)[arg0].spinZ, axes[2][0], axes[2][1], axes[2][2]);
     func_150A7A48(matrix, rotation, matrix);
-    func_15048190(rotation, ((Game13F9D0Pivot *)D_800DBEF4)[arg0].spinY, axes[1][0], axes[1][1], axes[1][2]);
+    func_15048190(rotation, ((Game13F9D0Pivot *)placedObjects)[arg0].spinY, axes[1][0], axes[1][1], axes[1][2]);
     func_150A7A48(matrix, rotation, matrix);
     func_150A7960(matrix, dx, dy, dz, &rx, &ry, &rz);
-    rx = ((Game13F9D0Pivot *)D_800DBEF4)[arg0].origin[0] + (rx - dx);
-    ry = ((Game13F9D0Pivot *)D_800DBEF4)[arg0].origin[1] + (ry - dy);
-    rz = ((Game13F9D0Pivot *)D_800DBEF4)[arg0].origin[2] + (rz - dz);
+    rx = ((Game13F9D0Pivot *)placedObjects)[arg0].origin[0] + (rx - dx);
+    ry = ((Game13F9D0Pivot *)placedObjects)[arg0].origin[1] + (ry - dy);
+    rz = ((Game13F9D0Pivot *)placedObjects)[arg0].origin[2] + (rz - dz);
     *arg1 += rx;
     *arg2 += ry;
     *arg3 += rz;
@@ -821,11 +821,11 @@ extern f32 D_800A2F60;
 extern u16 D_800CBDA0[];
 
 void func_1511473C(Game13F9D0MovingActor *arg0, s32 arg1) {
-    if (arg0 == 0 || arg1 >= D_800DBEF0) {
+    if (arg0 == 0 || arg1 >= placedObjectCount) {
         return;
     }
     func_15114348(arg1, &arg0->xyz[0], &arg0->xyz[1], &arg0->xyz[2]);
-    arg0->angle += *(f32 *)((u8 *)D_800DBEF4 + (arg1 * 0xA0) + 0x64) * D_800A2F60;
+    arg0->angle += *(f32 *)((u8 *)placedObjects + (arg1 * 0xA0) + 0x64) * D_800A2F60;
     if ((arg0->active != 0) && ((arg1 + 1) == D_800CBDA0[((s32)((u8 *)arg0 - &actors) / 0x32C)])) {
         arg0->angleCopy = arg0->angle;
     }
@@ -879,8 +879,8 @@ void *func_151149AC(u8 objectId) {
         return 0;
     }
     objectIndex = 0;
-    if (D_800DBEF0 > 0) {
-        objectPoolBase = D_800DBEF4;
+    if (placedObjectCount > 0) {
+        objectPoolBase = placedObjects;
         objectOffset = 0;
         objectAddress = objectPoolBase;
         do {
@@ -890,7 +890,7 @@ void *func_151149AC(u8 objectId) {
             }
             objectOffset += 0xA0;
             objectAddress += 0xA0;
-        } while (objectIndex < D_800DBEF0);
+        } while (objectIndex < placedObjectCount);
     }
     return 0;
 }
@@ -910,12 +910,12 @@ void func_15114A1C(void) {
     u8 temp_v1;
     u8 *temp_v0;
 
-    var_a0 = D_800DBEF0;
+    var_a0 = placedObjectCount;
     var_s0 = 0;
     var_s4 = 0;
     if (var_a0 > 0) {
         do {
-            temp_v0 = (void *)(D_800DBEF4 + var_s4);
+            temp_v0 = (void *)(placedObjects + var_s4);
             if ((*(u8 *)((u8 *)temp_v0 + 0x70) & 1) != 1) {
                 temp_s1 = var_s0 * 4;
                 temp_a1 = *(s32 *)(D_800DBEF8 + temp_s1);
@@ -923,23 +923,23 @@ void func_15114A1C(void) {
                     if ((*(u8 *)((u8 *)temp_v0 + 0x4E) != 3) && !(*(u8 *)((u8 *)temp_v0 + 0x6F) & 0x80)) {
                         func_10004074(temp_a1);
                         *(s32 *)(D_800DBEF8 + temp_s1) = 0;
-                        var_a0 = D_800DBEF0;
+                        var_a0 = placedObjectCount;
                     } else {
                         temp_v0_2 = (void *)(D_800DBEFC + var_s0);
                         temp_v1 = *temp_v0_2;
                         if (temp_v1 != 0) {
                             *temp_v0_2 = temp_v1 - 1;
-                            var_a0 = D_800DBEF0;
+                            var_a0 = placedObjectCount;
                         } else {
                             func_10004074(temp_a1);
                             *(s32 *)(D_800DBEF8 + temp_s1) = 0;
-                            var_a0 = D_800DBEF0;
+                            var_a0 = placedObjectCount;
                         }
                     }
                 }
             } else if (!(*(u8 *)((u8 *)temp_v0 + 0x6F) & 0x80)) {
                 *(s32 *)(D_800DBEF8 + (var_s0 * 4)) = 0;
-                var_a0 = D_800DBEF0;
+                var_a0 = placedObjectCount;
             }
             var_s0 += 1;
             var_s4 += 0xA0;
@@ -953,23 +953,23 @@ extern s32 D_800DBF98;
 void func_15114B94(u32 arg0) {
     u32 threshold;
 
-    if (arg0 < D_800DBEF0) {
-        if (((Game13F9D0ActiveEntry *)D_800DBEF4)[arg0].callback != NULL) {
-            func_1516972C(((Game13F9D0ActiveEntry *)D_800DBEF4)[arg0].callback);
-            ((Game13F9D0ActiveEntry *)D_800DBEF4)[arg0].callback = NULL;
+    if (arg0 < placedObjectCount) {
+        if (((Game13F9D0ActiveEntry *)placedObjects)[arg0].callback != NULL) {
+            func_1516972C(((Game13F9D0ActiveEntry *)placedObjects)[arg0].callback);
+            ((Game13F9D0ActiveEntry *)placedObjects)[arg0].callback = NULL;
         }
-        ((Game13F9D0ActiveEntry *)D_800DBEF4)[arg0].state |= 8;
-        ((Game13F9D0ActiveEntry *)D_800DBEF4)[arg0].unk6E = 1;
+        ((Game13F9D0ActiveEntry *)placedObjects)[arg0].state |= 8;
+        ((Game13F9D0ActiveEntry *)placedObjects)[arg0].unk6E = 1;
     }
-    arg0 = D_800DBEF0 - 1;
-    threshold = D_800DBEF0 - D_800DBF98;
-    while (D_800DBEF0 != 0 && (((Game13F9D0ActiveEntry *)D_800DBEF4)[arg0].state & 8)) {
+    arg0 = placedObjectCount - 1;
+    threshold = placedObjectCount - D_800DBF98;
+    while (placedObjectCount != 0 && (((Game13F9D0ActiveEntry *)placedObjects)[arg0].state & 8)) {
         if (arg0 >= threshold && D_800DBF98 != 0) {
             D_800DBF98--;
         } else {
             threshold--;
         }
-        D_800DBEF0--;
+        placedObjectCount--;
         arg0--;
     }
 }
@@ -1046,8 +1046,8 @@ void func_15114F04(s32 arg0, s32 arg1, s32 arg2) {
 }
 /* Call context: func_150AD770: unique active project prototype */
 void func_150AD770(void);
-extern s32 D_8003C8E0;
-extern s32 D_800BE9F0;
+extern s32 activityCode;
+extern s32 currentLevel;
 typedef struct {
     s32 a;
     s32 b;
@@ -1065,7 +1065,7 @@ void func_15114F44(s32 arg0, s32 arg1, s32 arg2) {
     s32 j;
     Game13F9D0PtrTriple *entries;
 
-    if ((D_800BE9F0 == 0x12) || (D_800BE9F0 == 0x36) || (D_800BE9F0 == 0x13)) {
+    if ((currentLevel == 0x12) || (currentLevel == 0x36) || (currentLevel == 0x13)) {
         for (i = 0; i < 2; i++) {
             entries = D_800DBDD8[i];
             for (j = 0; j < D_800DBE18[i]; j++) {
@@ -1073,7 +1073,7 @@ void func_15114F44(s32 arg0, s32 arg1, s32 arg2) {
                     ((entries[j].b & 0xF0000000) != 0x80000000) ||
                     ((entries[j].c & 0xF0000000) != 0x80000000) ||
                     (entries[j].a & 3) || (entries[j].b & 3) || (entries[j].c & 3)) {
-                    D_8003C8E0 = 0x0C00005A;
+                    activityCode = 0x0C00005A;
                     func_150AD770();
                 }
             }

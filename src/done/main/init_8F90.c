@@ -568,7 +568,7 @@ void func_80009B90(void *arg0) {
     }
 }
 void func_850AD770(void);
-extern s32 D_8003C8E0;
+extern s32 activityCode;
 
 void func_80009BE4(void *arg0) {
     AudioBufferState *record = arg0;
@@ -576,7 +576,7 @@ void func_80009BE4(void *arg0) {
     extern AudioBufferState *D_800406B0;
 
     if ((u32)arg0 & 1) {
-        D_8003C8E0 = 0x0F000004;
+        activityCode = 0x0F000004;
         func_850AD770();
         return;
     }

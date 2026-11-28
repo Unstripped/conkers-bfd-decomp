@@ -36,7 +36,7 @@ void func_1509C120(void);
 void func_1509C3A0(void);
 GameC8950Node *func_1509B5AC(s32, s32);
 s32 func_1509CBD4(s32);
-extern s32 D_8003C8E0;
+extern s32 activityCode;
 extern u8 D_800D2F3C;
 extern u16 *D_800D2F40;
 
@@ -45,7 +45,7 @@ void func_1509B4A0(s16 arg0, s32 arg1) {
     s32 index;
 
     context = arg1;
-    D_8003C8E0 = 0x05000000;
+    activityCode = 0x05000000;
     func_1509C120();
     func_15096970();
     for (index = 0; index < D_800D2F3C; index++) {
@@ -55,7 +55,7 @@ void func_1509B4A0(s16 arg0, s32 arg1) {
         func_1509B5AC(D_800D2F40[index], context);
     }
     func_1509C3A0();
-    D_8003C8E0 = 0;
+    activityCode = 0;
 }
 GameC8950Node *func_1509B704(s16);                  /* extern */
 
@@ -72,22 +72,22 @@ GameC8950Node *func_1509B8FC(s16);
 void func_1509B810(GameC8950Node *);
 void func_150ADAF0(u16 *, s32);
 void func_100226F0(void *, u16);
-extern void *D_800D2E4C;
+extern void *gameFlags;
 
 GameC8950Node *func_1509B5AC(s32 arg0, s32 arg1) {
     GameC8950Node *node;
 
     node = func_1509B704((s16)arg0);
-    if ((arg1 == 0) && (*((arg0 >> 3) + (u8 *)D_800D2E4C) & (1 << (arg0 & 7)))) {
+    if ((arg1 == 0) && (*((arg0 >> 3) + (u8 *)gameFlags) & (1 << (arg0 & 7)))) {
         return NULL;
     }
     if (node == NULL) {
         node = func_1509B8FC((s16)arg0);
         func_1509B810(node);
-        if (!(*(((s32)(node->key & 0xFFFF03FF) >> 3) + (u8 *)D_800D2E4C) & (1 << ((node->key & 0xFFFF03FF) & 7)))) {
-            D_8003C8E0 = 0x06000000;
+        if (!(*(((s32)(node->key & 0xFFFF03FF) >> 3) + (u8 *)gameFlags) & (1 << ((node->key & 0xFFFF03FF) & 7)))) {
+            activityCode = 0x06000000;
             func_150ADAF0(&node->key, 0);
-            D_8003C8E0 = 0;
+            activityCode = 0;
         }
         if ((arg1 == 0) || (node->key & 0x400)) {
             node->key |= 0x4000;
@@ -192,7 +192,7 @@ typedef struct {
 
 GameC8950Data *func_1502B5C8(void *, s32, s32, s16);
 void *func_1509B950(void *);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 GameC8950Node *func_1509B8FC(s16 arg0) {
     GameC8950Data *temp_v0;
@@ -200,7 +200,7 @@ GameC8950Node *func_1509B8FC(s16 arg0) {
 
     temp_v0 = func_1502B5C8(&sp18, 2, 0x14, arg0);
     temp_v0->field_0 |= arg0;
-    temp_v0->field_2 = D_800BE9F0;
+    temp_v0->field_2 = currentLevel;
     return func_1509B950(temp_v0);
 }
 void *func_10003C40(s32, s32, s32, s32);
@@ -237,7 +237,6 @@ void *func_1509B950(void *arg) {
 void func_1509C228(void);
 extern u8 D_800D2E69;
 extern u8 D_800D2E70[];
-extern s32 D_800BE9F0;
 
 void func_1509BA04(s32 arg0) {
     GameC8950Node *node;
@@ -263,16 +262,16 @@ void func_1509BA04(s32 arg0) {
             index = key >> 3;
             mask = 1 << (key & 7);
             next = node->next;
-            if ((*(u8 *)(index + (u32)D_800D2E4C) & mask) && arg0 == 0) {
+            if ((*(u8 *)(index + (u32)gameFlags) & mask) && arg0 == 0) {
                 func_1509B764(node);
                 D_800D2E70[key] = 3;
             } else if (arg0 != 0 || (original & 0x8000) ||
-                       ((original & 0x1000) && D_800BE9F0 != *(u16 *)((u8 *)node + 2))) {
-                D_8003C8E0 = 0x06000001;
+                       ((original & 0x1000) && currentLevel != *(u16 *)((u8 *)node + 2))) {
+                activityCode = 0x06000001;
                 func_150ADAF0(&node->key, 3);
-                D_8003C8E0 = 0;
+                activityCode = 0;
                 func_1509B764(node);
-                if (!(*(u8 *)(index + (u32)D_800D2E4C) & mask)) {
+                if (!(*(u8 *)(index + (u32)gameFlags) & mask)) {
                     D_800D2E70[key] = 0;
                 } else {
                     D_800D2E70[key] = 3;
@@ -286,7 +285,7 @@ void func_1509BA04(s32 arg0) {
 void func_15096D08(void);
 void func_1509B4A0(s16, s32);
 s32 func_1509BE40(s32, ...);
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern s16 D_800BE9F2;
 extern s32 D_800D2E48;
 extern s32 D_800D2F58;
@@ -301,7 +300,7 @@ void func_1509BBA0(s32 mode) {
 
     node = D_800D2F48.head;
     func_15096D08();
-    if ((D_800BE616 == 0) && (D_800BE9F0 != 0x32) &&
+    if ((multiplayerActive == 0) && (currentLevel != 0x32) &&
         (func_1509BE40(0, 0x2000, 0x93) == 0) && (mode == 2)) {
         return;
     }
@@ -316,31 +315,31 @@ void func_1509BBA0(s32 mode) {
             continue;
         }
         if (mode == 4) {
-            if (*(u8 *)((key >> 3) + (u32)D_800D2E4C) & (1 << (key & 7))) {
-                D_8003C8E0 = 0x06000002;
+            if (*(u8 *)((key >> 3) + (u32)gameFlags) & (1 << (key & 7))) {
+                activityCode = 0x06000002;
                 func_150ADAF0(&node->key, 4);
-                D_8003C8E0 = 0;
+                activityCode = 0;
                 D_800D2E70[key] = 3;
                 node->key |= 0x8000;
                 node = node->next;
                 continue;
             }
-        } else if (!(*(u8 *)((key >> 3) + (u32)D_800D2E4C) & (1 << (key & 7)))) {
+        } else if (!(*(u8 *)((key >> 3) + (u32)gameFlags) & (1 << (key & 7)))) {
             if (flags & 0x4000) {
-                D_8003C8E0 = 0x06000003;
+                activityCode = 0x06000003;
                 func_150ADAF0(&node->key, 1);
-                D_8003C8E0 = 0;
+                activityCode = 0;
                 marked = (flags = node->key &= 0xBFFF) & 0x8000;
             }
             if (marked != 0) {
                 node = node->next;
                 continue;
             }
-            if (!(flags & 0x2000) || (D_800BE9F0 == *(u16 *)((u8 *)node + 2))) {
+            if (!(flags & 0x2000) || (currentLevel == *(u16 *)((u8 *)node + 2))) {
                 if (mode == 2 || ((mode == 1) && !(flags & 0x400))) {
-                    D_8003C8E0 = 0x06000004;
+                    activityCode = 0x06000004;
                     func_150ADAF0(&node->key, mode);
-                    D_8003C8E0 = 0;
+                    activityCode = 0;
                 }
                 if (mode == 2) {
                     D_800D2E70[key] = 1;
@@ -423,7 +422,6 @@ void func_1509BFB0(s32 count, ...) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_1509BFB0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_C8950/func_1509BFB0.s")
 
-extern void *D_800D2E4C;
 
 typedef struct {
     void *old;
@@ -437,7 +435,7 @@ void func_1509C120(void) {
     void *old;
 
     n = func_150ADA20() & 3;
-    old = D_800D2E4C;
+    old = gameFlags;
     if (old == NULL || (func_150ADA20() & 4)) {
         for (i = 0; i <= n; i++) {
             entries[i] = func_10003C40(0x1B, 0xFF, 2, 0);
@@ -447,9 +445,9 @@ void func_1509C120(void) {
                 func_10004074((s32)entries[i]);
             }
         }
-        D_800D2E4C = entries[n];
+        gameFlags = entries[n];
         if (old != NULL) {
-            func_10023A10(old, D_800D2E4C, 0x1B);
+            func_10023A10(old, gameFlags, 0x1B);
             func_10004074((s32)old);
         }
     }
@@ -464,32 +462,31 @@ extern u8 D_800D2E68;
 
 void func_1509C228(void) {
     if ((D_800D2E68 & 8) ||
-        (((GameC8950GlobalState *)D_800D2E4C)->flags_F & 1)) {
+        (((GameC8950GlobalState *)gameFlags)->flags_F & 1)) {
         func_1509BFB0(2, 0x2000, 0x36, 0, 1);
         return;
     }
     func_1509BFB0(2, 0x2000, 0x36, 1, 1);
 }
 
-extern s32 D_800BE9F0;
 extern u8 D_800D2E44;
 
 s32 func_1509C2A4(void) {
-    if ((D_800BE9F0 == 3) || (D_800BE9F0 == 5) || (D_800BE9F0 == 9) || (D_800BE9F0 == 0xD) || (D_800BE9F0 == 0xF) || (D_800BE9F0 == 0x11) || (D_800BE9F0 == 0x15) || (D_800BE9F0 == 0x16) || (D_800BE9F0 == 0x18) || (D_800BE9F0 == 0x1A) || (D_800BE9F0 == 0x1D) || (D_800BE9F0 == 0x1F) || (D_800BE9F0 == 0x20) || (D_800BE9F0 == 0x21) || (D_800BE9F0 == 0x22) || (D_800BE9F0 == 0x24) || (D_800BE9F0 == 0x25) || (D_800BE9F0 == 0x2A) || (D_800BE9F0 == 0x2B) || (D_800BE9F0 == 0x2D) || (D_800BE9F0 == 0x30) || (D_800BE9F0 == 0x33) || (D_800BE9F0 == 0x34) || (D_800BE9F0 == 0x38) || (D_800BE9F0 == 0x3E) || (D_800BE9F0 == 0x3F) || (D_800D2E44 != 0)) {
+    if ((currentLevel == 3) || (currentLevel == 5) || (currentLevel == 9) || (currentLevel == 0xD) || (currentLevel == 0xF) || (currentLevel == 0x11) || (currentLevel == 0x15) || (currentLevel == 0x16) || (currentLevel == 0x18) || (currentLevel == 0x1A) || (currentLevel == 0x1D) || (currentLevel == 0x1F) || (currentLevel == 0x20) || (currentLevel == 0x21) || (currentLevel == 0x22) || (currentLevel == 0x24) || (currentLevel == 0x25) || (currentLevel == 0x2A) || (currentLevel == 0x2B) || (currentLevel == 0x2D) || (currentLevel == 0x30) || (currentLevel == 0x33) || (currentLevel == 0x34) || (currentLevel == 0x38) || (currentLevel == 0x3E) || (currentLevel == 0x3F) || (D_800D2E44 != 0)) {
         return 0;
     }
     return 1;
 }
 extern s8 D_8008FDA8;
 extern s8 D_800BE3DF;
-extern s32 D_800BE9F4;
+extern s32 nextLevel;
 extern u8 D_800C35C4;
 extern u8 D_800D2E43;
 
 void func_1509C3A0(void) {
     if ((D_800D2E43 != 0) && (D_800D2E44 == 0) &&
         (func_1509C2A4() != 0)) {
-        D_800BE3DF = D_800BE9F4;
+        D_800BE3DF = nextLevel;
         if (D_800C35C4 == 0) {
             func_15007718(D_8008FDA8);
         }
@@ -497,5 +494,5 @@ void func_1509C3A0(void) {
     }
 }
 s32 func_1509C414(s32 arg0) {
-    return ((*(u8 *)((u8 *)D_800D2E4C + 3) & 1) << 0xA) + arg0 + 0x1400;
+    return ((*(u8 *)((u8 *)gameFlags + 3) & 1) << 0xA) + arg0 + 0x1400;
 }

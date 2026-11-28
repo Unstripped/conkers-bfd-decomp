@@ -170,7 +170,7 @@ void func_15001460(R5BCmd *arg0) {
 }
 extern s32 D_800B0DE4;
 extern s8 D_800DBE63;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern s32 D_800DBE18[];
 extern s32 D_800DBE1C[3];
 extern s32 D_800DBE20;
@@ -191,7 +191,7 @@ void func_15001970(void) {
     D_800DBE18[0] = 0;
     D_800DBE1C[0] = 0;
     D_800DBE20 = 0;
-    sp18 = D_80091C04[D_800BE9F0];
+    sp18 = D_80091C04[currentLevel];
     D_800DBE24 = 0;
     temp_v0 = func_10003C40(sp18, 1, 0, 0);
     D_800B0DC0[0] = temp_v0;
@@ -221,7 +221,7 @@ void func_15001A08(void) {
     s32 temp_v0;
     s32 var_a0;
 
-    temp_a0 = D_80091AF0[D_800BE9F0];
+    temp_a0 = D_80091AF0[currentLevel];
     sp24 = temp_a0;
     func_10023720(temp_a0);
     if ((*(volatile s32 *)0xA4600010 & 3) != 0) {
@@ -587,8 +587,8 @@ void func_150025FC(void) {
     sp20 = (s32)D_800DBE2C;
     temp_v0 = D_800DBE2A;
     D_800DBE28 = (s16)((((temp_v0 + 7) / 8) + 0xF) & 0xFFF0);
-    sp1C = func_1502B5C8(0, 2, 5, D_800BE9F0 * 2);
-    temp_a3 = func_1502B5C8(0, 2, 5, (D_800BE9F0 * 2) + 1);
+    sp1C = func_1502B5C8(0, 2, 5, currentLevel * 2);
+    temp_a3 = func_1502B5C8(0, 2, 5, (currentLevel * 2) + 1);
     if (sp1C == 0) {
         D_800BE5D0 = 0;
         return;
@@ -672,7 +672,7 @@ s32 func_15002878(void) {
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_150028BC.s")
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern f32 D_800DBE64;
 
 void func_15002F40(s32 arg0) {
@@ -680,7 +680,7 @@ void func_15002F40(s32 arg0) {
         D_800DBE64 = 150.0f;
         return;
     }
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         D_800DBE64 = 85.0f;
         return;
     }
@@ -691,9 +691,9 @@ s32 func_15002FA0(s32 arg0) {
     return arg0 ^ 0xF0F0F0F0;
 }
 
-extern s32 D_8003C8E0;
+extern s32 activityCode;
 extern s8 D_8008FD90;
-extern void *D_800B0DF0;
+extern void *levelSettings;
 extern u8 D_800D2F3C;
 extern s32 D_800D2F40;
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
@@ -712,22 +712,22 @@ void func_15002FB4(s32 arg0) {
 
     sp3C = func_1502B6BC(&sp34, 0, &sp38, 2, 0x15, arg0);
     if ((sp38 != 0) && ((*(s32 *)((u8 *)sp3C + 4) << 8) != 0)) {
-        D_800B0DF0 = *(void **)sp3C;
+        levelSettings = *(void **)sp3C;
         if (sp34 == 0) {
-            D_8003C8E0 = 0x0C000037;
+            activityCode = 0x0C000037;
             func_150AD770();
         }
-        if (D_800B0DF0 == 0) {
-            D_8003C8E0 = 0x0C000037;
+        if (levelSettings == 0) {
+            activityCode = 0x0C000037;
             func_150AD770();
         }
     }
     func_151EF040(func_15002FA0(0x40F0FAAC), &sp2CState.value);
     sp2CState.value = func_15002FA0(sp2CState.value);
     if (sp2CState.value != -0x184FF0F7) {
-        *((u8 *)D_800B0DF0 + 0x12) = (u8)((u32)*((u8 *)D_800B0DF0 + 0x12) >> 1);
+        *((u8 *)levelSettings + 0x12) = (u8)((u32)*((u8 *)levelSettings + 0x12) >> 1);
     }
-    temp_v1 = *((u8 *)D_800B0DF0 + 0x12);
+    temp_v1 = *((u8 *)levelSettings + 0x12);
     if (temp_v1 != 0) {
         D_800D2F3C = temp_v1;
         D_800D2F40 = *(s32 *)((u8 *)sp3C + 8);
@@ -735,8 +735,8 @@ void func_15002FB4(s32 arg0) {
         D_800D2F3C = 0;
         D_800D2F40 = 0;
     }
-    if ((D_8008FD90 >= 2) && (*((u8 *)D_800B0DF0 + 8) == 4)) {
-        *((u8 *)D_800B0DF0 + 8) = 2;
+    if ((D_8008FD90 >= 2) && (*((u8 *)levelSettings + 8) == 4)) {
+        *((u8 *)levelSettings + 8) = 2;
     }
 }
 

@@ -21,7 +21,7 @@ typedef struct Game3F560Descriptor {
     u8 field_A;
 } Game3F560Descriptor;
 
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void *func_10022EC0(void *, const void *, u32);
 extern f32 D_80096540;
@@ -47,7 +47,7 @@ void func_150120B0(s32 arg0) {
 void func_1501214C(Game3F560Actor *arg0) {
     Game3F560Descriptor descriptor;
 
-    if (D_800BE9F0 != 0x18) {
+    if (currentLevel != 0x18) {
         descriptor.actor = arg0;
         descriptor.field_4 = arg0->field_3B;
         descriptor.field_6 = 0x12C;

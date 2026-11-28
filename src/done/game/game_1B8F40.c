@@ -15,8 +15,8 @@ typedef struct Game1B8F40Node {
 } Game1B8F40Node;
 
 extern u8 effectListHeads[];
-extern s8 D_800DD190;
-extern Game1B8F40Node *D_800DD198[];
+extern s8 effectTraversalDepth;
+extern Game1B8F40Node *effectTraversalNext[];
 
 typedef struct Game1B8F40Effect {
     u8 pad0[0x2C];
@@ -68,7 +68,7 @@ Game1B8F40Effect *func_1518BA90(void *arg0, u8 arg1, s32 arg2) {
             }
         }
         i++;
-    } while ((u8 *)&D_800DD190 != effectListHeads + i * 0x1A0);
+    } while ((u8 *)&effectTraversalDepth != effectListHeads + i * 0x1A0);
 
     switch (*(u8 *)((u8 *)arg0 + 4) + 1) {
     case 0:
@@ -114,22 +114,22 @@ void func_1518BBF4(void *arg0) {
             Game1B8F40Node *node;
 
             node = *(Game1B8F40Node **)(block + 0x7C);
-            D_800DD190 += 1;
+            effectTraversalDepth += 1;
             if (node != 0) {
                 Game1B8F40Node **link;
 
-                link = &D_800DD198[D_800DD190];
+                link = &effectTraversalNext[effectTraversalDepth];
                 do {
                     *link = node->next;
                     node->owner = arg0;
                     if ((arg0 != 0) || (((u8 *)arg0)[0x3B] == ((u8 *)node)[0x28])) {
                         func_1516972C((u8 *)node);
                     }
-                    link = &D_800DD198[D_800DD190];
+                    link = &effectTraversalNext[effectTraversalDepth];
                     node = *link;
                 } while (node != 0);
             }
-            D_800DD190 -= 1;
+            effectTraversalDepth -= 1;
         }
     }
 }

@@ -19,7 +19,7 @@ typedef struct Game1A0420ViewportPrefix {
 } Game1A0420ViewportPrefix;
 
 extern s8 D_800DD2D0;
-extern u8 *D_800BE628;
+extern u8 *renderViews;
 
 Game1A0420Command *func_15172F70(Game1A0420Command *cursor) {
     s32 alpha = (u8)D_800DD2D0;
@@ -37,11 +37,11 @@ Game1A0420Command *func_15172F70(Game1A0420Command *cursor) {
         {
             Game1A0420Command *command = cursor++;
             command->word0 = 0xF6000000 |
-                (((u32)((Game1A0420ViewportPrefix *)D_800BE628)->bottom28 & 0x3FF) << 2) |
-                (((u32)((Game1A0420ViewportPrefix *)D_800BE628)->right30 & 0x3FF) << 14);
+                (((u32)((Game1A0420ViewportPrefix *)renderViews)->bottom28 & 0x3FF) << 2) |
+                (((u32)((Game1A0420ViewportPrefix *)renderViews)->right30 & 0x3FF) << 14);
             command->word1 =
-                (((u32)((Game1A0420ViewportPrefix *)D_800BE628)->top24 & 0x3FF) << 2) |
-                (((u32)((Game1A0420ViewportPrefix *)D_800BE628)->left2C & 0x3FF) << 14);
+                (((u32)((Game1A0420ViewportPrefix *)renderViews)->top24 & 0x3FF) << 2) |
+                (((u32)((Game1A0420ViewportPrefix *)renderViews)->left2C & 0x3FF) << 14);
         }
     }
     return cursor;

@@ -31,7 +31,7 @@ void func_151EEFF0(void);
 extern u8 D_800BE615;
 extern s8 D_800BE617;
 extern s32 D_800BE9E8;
-extern s32 D_800BE9F4;
+extern s32 nextLevel;
 extern s32 D_800BEA00;
 extern s32 D_800BEA04;
 extern u8 D_800BEA10[];
@@ -41,7 +41,7 @@ extern s16 D_800BEAA8;
 extern u8 D_800BEAAA;
 extern s8 D_800BEAAB;
 extern s32 D_800D2C28;
-extern u8 D_800E0B94;
+extern u8 menuState;
 
 void func_15007830(void) {
     func_15007A20();
@@ -77,10 +77,10 @@ void func_15007830(void) {
             /* fallthrough */
         case 2:
             func_15017498();
-            if (D_800E0B94 == 2) {
+            if (menuState == 2) {
                 func_150ADACC(0x81280783);
             }
-            func_15007A70(((s16 *)&D_800BEA04)[1], ((s16 *)&D_800BEA00)[1], ((s16 *)&D_800BE9F4)[1]);
+            func_15007A70(((s16 *)&D_800BEA04)[1], ((s16 *)&D_800BEA00)[1], ((s16 *)&nextLevel)[1]);
             /* fallthrough */
         case 3:
             func_15007B3C();

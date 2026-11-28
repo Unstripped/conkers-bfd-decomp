@@ -215,7 +215,7 @@ Gfx *func_1513F4E4(Gfx *, u8, u8 *);
 Gfx *func_15142B7C(Gfx *, s32, s32);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 extern u8 D_80090CD4[];
-extern s32 D_800A4AC8[][2];
+extern s32 renderModePresets[][2];
 extern s32 D_800D2C9C;
 
 Gfx *func_151BCA90(u8 *arg0, Gfx *arg1, s16 arg2) {
@@ -247,7 +247,7 @@ Gfx *func_151BCA90(u8 *arg0, Gfx *arg1, s16 arg2) {
             arg1 = func_15142C10(arg1, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
             arg1 = func_1513F4E4(arg1, 0x4E, &flag);
             arg1 = func_15142B7C(arg1, 0x200005, 0x1F0600);
-            arg1 = func_15142FBC(arg1, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, D_800A4AC8[3][0] | D_800A4AC8[3][1], &flag);
+            arg1 = func_15142FBC(arg1, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
             if (*(u16 *)(arg0 + 0x1E) & 2) {
                 index = *(s8 *)(arg0 + 0x2E) - 1;
                 if (index < 0) {

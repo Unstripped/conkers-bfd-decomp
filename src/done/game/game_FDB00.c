@@ -9,10 +9,10 @@
 s32 func_1509BE40(s32, s32, s32);
 void func_151254F4(void *, s32);
 extern u8 D_800CC335;
-extern u8 *D_800D2E4C;
+extern u8 *gameFlags;
 
 void func_150D0650(u8 *arg0) {
-    if (!(*D_800D2E4C & 0x80)) {
+    if (!(*gameFlags & 0x80)) {
         if (func_1509BE40(0, 0x2000, 0xBB) != -1) {
             if (func_15123934(arg0, *(s32 *)(arg0 + 0x2C), 0,
                                *(s32 *)(arg0 + 0x134), 8) != 0) {

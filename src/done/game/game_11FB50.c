@@ -82,7 +82,7 @@ void func_150F26A0(u8 *actor) {
     *(u32 *)(actor + 0x84) &= ~0x10U;
 }
 void func_1509BFB0(s32, s32, s32);
-extern void *D_800D2E4C;
+extern void *gameFlags;
 
 void func_150F2994(s32 arg0, s32 arg1) {
     register s32 index;
@@ -98,7 +98,7 @@ void func_150F2994(s32 arg0, s32 arg1) {
     } while (index != limit);
     func_1509BFB0(0, 0x405D, saved_arg1);
     func_1509BFB0(0, 0x405F, saved_arg1);
-    if (*(u8 *)((u8 *)D_800D2E4C + 0x15) & 8) {
+    if (*(u8 *)((u8 *)gameFlags + 0x15) & 8) {
         func_1509BFB0(0, 0x4063, saved_arg1);
         func_1509BFB0(0, 0x4064, saved_arg1);
         func_1509BFB0(0, 0x4065, saved_arg1);

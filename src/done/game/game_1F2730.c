@@ -19,7 +19,7 @@ s32 func_151C229C(f32 *, f32 *, s32, s32, u8, s32, f32, f32, f32, f32, f32, u8, 
 f32 func_150ADA68(void);
 extern s32 D_800AAA90;
 extern u8 D_800AAAA8[];
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 void func_151C5280(void *arg0, u8 arg1, s32 arg2) {
     Vec3f position;
@@ -75,7 +75,7 @@ void func_151C5280(void *arg0, u8 arg1, s32 arg2) {
         } else {
             alpha = 0x80;
         }
-        if (D_800BE616 != 0) {
+        if (multiplayerActive != 0) {
             mode = -1;
         } else {
             mode = 2;

@@ -226,11 +226,11 @@ GameBC510Command *func_150911F4(GameBC510Command *);
 void *func_15094F40(void *);
 void *func_15096934(void *);
 void func_1518CA04(s32);
-extern u8 D_8008CD00, D_800BE616, D_800C35EA, D_800D2458;
+extern u8 D_8008CD00, multiplayerActive, D_800C35EA, D_800D2458;
 extern f32 D_8008FE1C, D_800D2428;
 extern s16 D_8009DCB4;
 extern u16 D_800D2454;
-extern s32 D_800BE9F0, D_800BEBA4, D_800D2588;
+extern s32 currentLevel, D_800BEBA4, D_800D2588;
 extern GameBC510Command *D_800BE9C8[];
 extern u8 D_800D23D0[];
 
@@ -242,10 +242,10 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
     s16 rows[33];
 
     original = arg0;
-    if (D_800BE9F0 == 0x1D) return arg0;
+    if (currentLevel == 0x1D) return arg0;
     { GameBC510Command *packet0 = arg0++; packet0->w0 = 0xDB0E0000; packet0->w1 = D_800D2454; }
     { GameBC510Command *packet1 = arg0++; packet1->w0 = 0xDA380007; packet1->w1 = (u32)D_800D23D0; }
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         arg0 = func_150918EC(arg0);
         overflow = D_800BEBA4 < arg0 - *(D_800BE9C8 + drawBufferIndex) ? 1 : 0;
         if (overflow != 0) return original;

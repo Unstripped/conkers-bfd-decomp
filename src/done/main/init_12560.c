@@ -32,13 +32,13 @@ void func_80012588(s32 arg0) {
 s32 func_851F2CDC(void);
 void func_851F2D6C(s32, s32);
 void func_851F2BA8(void);
-extern s32 D_800BE9F8;
+extern s32 previousLevel;
 
 void func_800125CC(s32 arg0) {
     s32 state;
 
     state = func_851F2CDC();
-    if ((arg0 != 0x1E) || (D_800BE9F8 != 0x1B)) {
+    if ((arg0 != 0x1E) || (previousLevel != 0x1B)) {
         if (state == 1) {
             func_851F2D6C(0, 0x2B02);
             return;

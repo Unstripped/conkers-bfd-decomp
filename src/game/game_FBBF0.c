@@ -49,13 +49,13 @@ s32 func_1505A630(f32, f32, s32);
 
 f32 func_1505A5CC(void *);                          /* extern */
 void func_15063168(void *);                        /* extern */
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern u8 D_800A080F[];                             /* unknown layout; byte-addressed storage */
 extern u8 D_800A0818[];                             /* unknown layout; byte-addressed storage */
 extern f32 D_800A0820;
 extern f32 D_800A0824;
 extern f32 D_800A0828;
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern u16 D_800BE648[];
 extern u16 D_800BE710[];
 extern u8 currentActorIndex;
@@ -98,9 +98,9 @@ void func_150CE740(GameFBBF0Actor *arg0) {
         var_t0 = 1;
     }
     temp_v1 = arg0->control;
-    if ((temp_v1 != 0) || (D_800BE616 != 0)) {
+    if ((temp_v1 != 0) || (multiplayerActive != 0)) {
         var_a1 = 0;
-        if (D_800BE616 != 0) {
+        if (multiplayerActive != 0) {
             temp_t9 = arg0->owner;
             if (temp_t9->active84 != 0) {
                 func_1504C854(arg0);
@@ -120,7 +120,7 @@ void func_150CE740(GameFBBF0Actor *arg0) {
             if (var_t0 != 0) {
                 var_a1 = (var_a1 + 4) & 0xFF;
             }
-            if (D_800BE616 != 0) {
+            if (multiplayerActive != 0) {
                 var_a1 = (var_a1 + 2) & 0xFF;
             }
             arg0->timer = 0xB4U;
@@ -133,7 +133,7 @@ void func_150CE740(GameFBBF0Actor *arg0) {
             }
         }
         arg0->index = 0U;
-        if ((arg0->timer == 0) && ((temp_v0_2 = D_800BE616, (temp_v0_2 == 0)) || (temp_t3 = arg0->owner, (temp_t3->active84 == 0)))) {
+        if ((arg0->timer == 0) && ((temp_v0_2 = multiplayerActive, (temp_v0_2 == 0)) || (temp_t3 = arg0->owner, (temp_t3->active84 == 0)))) {
             if (temp_v0_2 != 0) {
                 temp_t8 = &cameras[currentActorIndex];
                 D_800CC280 = (s32) (temp_t8->yaw * D_800A0820);
@@ -189,7 +189,7 @@ void func_150CE740(GameFBBF0Actor *arg0) {
             }
         }
     }
-    if ((D_800BE616 == 0) || ((s32) currentActorIndex >= D_8008FD8C) || (temp_t3_2 = arg0->owner, (temp_t3_2->active120 == 0))) {
+    if ((multiplayerActive == 0) || ((s32) currentActorIndex >= playerActorCount) || (temp_t3_2 = arg0->owner, (temp_t3_2->active120 == 0))) {
         func_15052590(arg0);
     }
     if ((actors[0].owner->active27 != 0) && ((arg0->action != *(((u8 *) D_800A0818) + var_t0)) || (arg0->active104 != 0))) {
@@ -200,7 +200,7 @@ void func_150CE740(GameFBBF0Actor *arg0) {
         arg0->action = 0x11U;
     }
     temp_v0_4 = var_t0 + ((u8 *) D_800A0818);
-    if (D_800BE616 == 0) {
+    if (multiplayerActive == 0) {
         if (arg0->action == temp_v0_4[0]) {
             func_15052F9C((u8 *) arg0, 156.0f, (s32) temp_v0_4[4], 4, 0, (s32) temp_v0_4[2], 0xFF, 0, 0, 0);
             goto block_68;
@@ -233,7 +233,7 @@ block_68:
         arg0->turnA = (s32) (temp_v0_5 + ((s32) ((s16) ((sp40 - arg0->angle) * 4) - (s16) temp_v0_5) / 8));
         arg0->turnB = (s32) (temp_v1_2 + ((s32) (-var_a0 - temp_v1_2) / 8));
     }
-    if ((D_800BE616 != 0) && (contactSlotMask != 0)) {
+    if ((multiplayerActive != 0) && (contactSlotMask != 0)) {
         temp_v0_6 = arg0->owner;
         if ((temp_v0_6 != 0) && (temp_v0_6->active1AC != 0)) {
             func_15063168(arg0);

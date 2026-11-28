@@ -389,8 +389,8 @@ typedef struct {
     u32 tlb[4];
 } DebuggerCapture;
 
-extern s32 D_8003C8E0;
-/* DebuggerCapture.tlb at +8 in the 0x18-byte D_8003C8E0 region.
+extern s32 activityCode;
+/* DebuggerCapture.tlb at +8 in the 0x18-byte activityCode region.
  * func_16000B14 loads four words through this subobject address. */
 extern u32 D_8003C8E8[4];
 extern u8 D_150AD770[];
@@ -465,7 +465,7 @@ s32 func_16000B14(struct OSThread_s *thread) {
             }
         }
     }
-    if ((((u32)D_8003C8E0 >> 24) & 0xFF) == 0xC) {
+    if ((((u32)activityCode >> 24) & 0xFF) == 0xC) {
         thread = &D_80031AE0;
     }
     frame = (u32 *)D_8002BDE0->framep;

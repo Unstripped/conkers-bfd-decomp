@@ -46,7 +46,7 @@ extern s32 D_800380C4;
 extern s32 D_800380C8;
 extern s32 D_800380CC;
 extern s32 D_800380D0;
-extern s32 D_8003C8E0;
+extern s32 activityCode;
 void func_850AD770(void);
 void func_8000440C(void);
 
@@ -101,7 +101,7 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (block == 0) {
             func_80024880(interruptMask);
             if (arg4 == 0) {
-                D_8003C8E0 = 0x0C000042;
+                activityCode = 0x0C000042;
                 func_850AD770();
             }
             return 0;

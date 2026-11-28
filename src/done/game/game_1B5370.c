@@ -6,7 +6,7 @@
  */
 
 void func_100226F0(void *, s32);
-extern s32 D_800DF7B4;
+extern s32 lightWaveCount;
 
 typedef struct Game1B5370Fade {
     u8 color[6];
@@ -17,36 +17,35 @@ typedef struct Game1B5370Fade {
     u8 work[0xC];
 } Game1B5370Fade;
 
-extern Game1B5370Fade D_800DF700[];
+extern Game1B5370Fade lightWaves[];
 
 s32 func_15187EC0(s32 arg0, f32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
-    if (D_800DF7B4 < 5) {
-        D_800DF700[D_800DF7B4].type = arg0;
-        D_800DF700[D_800DF7B4].rate = arg1;
-        D_800DF700[D_800DF7B4].color[0] = D_800DF700[D_800DF7B4].start[0] = arg2;
-        D_800DF700[D_800DF7B4].color[1] = D_800DF700[D_800DF7B4].start[1] = arg3;
-        D_800DF700[D_800DF7B4].color[2] = D_800DF700[D_800DF7B4].start[2] = arg4;
-        D_800DF700[D_800DF7B4].color[3] = arg5;
-        D_800DF700[D_800DF7B4].color[4] = arg6;
-        D_800DF700[D_800DF7B4].color[5] = arg7;
-        func_100226F0(D_800DF700[D_800DF7B4].work, 0xC);
-        D_800DF7B4++;
-        return D_800DF7B4 - 1;
+    if (lightWaveCount < 5) {
+        lightWaves[lightWaveCount].type = arg0;
+        lightWaves[lightWaveCount].rate = arg1;
+        lightWaves[lightWaveCount].color[0] = lightWaves[lightWaveCount].start[0] = arg2;
+        lightWaves[lightWaveCount].color[1] = lightWaves[lightWaveCount].start[1] = arg3;
+        lightWaves[lightWaveCount].color[2] = lightWaves[lightWaveCount].start[2] = arg4;
+        lightWaves[lightWaveCount].color[3] = arg5;
+        lightWaves[lightWaveCount].color[4] = arg6;
+        lightWaves[lightWaveCount].color[5] = arg7;
+        func_100226F0(lightWaves[lightWaveCount].work, 0xC);
+        lightWaveCount++;
+        return lightWaveCount - 1;
     }
     return -1;
 }
 void func_100226F0(void *arg0, s32 arg1);
-extern s32 D_800DF7B4;
 
 void func_15187F90(void) {
-    func_100226F0(&D_800DF700, 0xB4);
-    D_800DF7B4 = 0;
+    func_100226F0(&lightWaves, 0xB4);
+    lightWaveCount = 0;
 }
 void func_15187FC0(s32 arg0, void *arg1) {
     void *temp_v0;
 
-    if ((arg0 < D_800DF7B4) && (arg0 >= 0)) {
-        temp_v0 = (u8 *)&D_800DF700 + (arg0 * 0x24);
+    if ((arg0 < lightWaveCount) && (arg0 >= 0)) {
+        temp_v0 = (u8 *)&lightWaves + (arg0 * 0x24);
         *(s32 *)((u8 *)arg1 + 0) = (s32) *(u8 *)((u8 *)temp_v0 + 6);
         *(s32 *)((u8 *)arg1 + 4) = (s32) *(u8 *)((u8 *)temp_v0 + 7);
         *(s32 *)((u8 *)arg1 + 8) = (s32) *(u8 *)((u8 *)temp_v0 + 8);
@@ -55,12 +54,12 @@ void func_15187FC0(s32 arg0, void *arg1) {
 extern f32 D_800DF70C[];
 
 void func_15188010(s32 arg0, f32 *arg1) {
-    if ((arg0 < D_800DF7B4) && (arg0 >= 0)) {
+    if ((arg0 < lightWaveCount) && (arg0 >= 0)) {
         *arg1 = *(f32 *)((u8 *)D_800DF70C + (arg0 * 0x24));
     }
 }
 void func_1518804C(s32 arg0, f32 arg1) {
-    if ((arg0 < D_800DF7B4) && (arg0 >= 0)) {
+    if ((arg0 < lightWaveCount) && (arg0 >= 0)) {
         if (arg1 > 1.0f) {
             arg1 = 1.0f;
         } else if (arg1 < 0.0f) {
@@ -69,7 +68,7 @@ void func_1518804C(s32 arg0, f32 arg1) {
         *(f32 *)((u8 (*)[0x24])D_800DF70C)[arg0] = arg1;
     }
 }
-#define FADE ((Game1B5370FadeAnim *)D_800DF700)
+#define FADE ((Game1B5370FadeAnim *)lightWaves)
 f32 func_15047D60(f32);
 s32 func_151EF610(void);
 extern u8 D_800A7390[];
@@ -97,7 +96,7 @@ typedef struct Game1B5370FadeAnim {
 void func_151880C0(void) {
     s32 i;
 
-    for (i = 0; i < D_800DF7B4; i++) {
+    for (i = 0; i < lightWaveCount; i++) {
         switch (FADE[i].type) {
         case 0:
             break;

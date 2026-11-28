@@ -86,7 +86,7 @@ s32 func_151592B8(void *arg0, u8 arg1) {
     }
     return var_v1;
 }
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 s32 func_15159370(void *arg0, s8 *arg1) {
     u8 var_v1;
@@ -94,7 +94,7 @@ s32 func_15159370(void *arg0, s8 *arg1) {
     u8 temp_v0_2;
 
     var_v1 = 0;
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         *(u8 *)arg1 = 0;
         var_v1 = 1;
     }

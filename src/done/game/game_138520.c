@@ -12,7 +12,7 @@ extern f32 D_800D3670;
 extern f32 D_800D9B1C;
 extern f32 D_800D9B20;
 extern u8 D_800D9B28[];
-extern s32 D_800BE628;
+extern s32 renderViews;
 extern s16 D_800DD2F2;
 extern s16 D_800DD2F4;
 
@@ -20,8 +20,8 @@ void func_1510B070(s32 arg0) {
     D_800D9B20 = (f32)D_800DD2F2;
     D_800D9B1C = (f32)D_800DD2F4;
     D_800D3670 = 100.0f - D_800D9B1C;
-    func_151EF954(&D_800D9B28, -*(f32 *)((u8 *)D_800BE628 + 0xC), *(f32 *)((u8 *)D_800BE628 + 0xC),
-                  -*(f32 *)((u8 *)D_800BE628 + 0x10), *(f32 *)((u8 *)D_800BE628 + 0x10), 1.0f, D_800A2C20, 1.0f);
+    func_151EF954(&D_800D9B28, -*(f32 *)((u8 *)renderViews + 0xC), *(f32 *)((u8 *)renderViews + 0xC),
+                  -*(f32 *)((u8 *)renderViews + 0x10), *(f32 *)((u8 *)renderViews + 0x10), 1.0f, D_800A2C20, 1.0f);
 }
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
@@ -35,25 +35,25 @@ void func_1510B128(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     s32 offset;
 
     offset = arg0 * 0x180;
-    *(f32 *)(D_800BE628 + offset + 0x74) =
-        *(f32 *)(D_800BE628 + offset + 0x6C) + arg1 + D_800C3648;
-    *(f32 *)(D_800BE628 + offset + 0x78) =
-        *(f32 *)(D_800BE628 + offset + 0x70) + arg2 + D_800C3648;
+    *(f32 *)(renderViews + offset + 0x74) =
+        *(f32 *)(renderViews + offset + 0x6C) + arg1 + D_800C3648;
+    *(f32 *)(renderViews + offset + 0x78) =
+        *(f32 *)(renderViews + offset + 0x70) + arg2 + D_800C3648;
     {
         f32 angle;
         f32 cosine;
         f32 projection;
 
-        angle = *(f32 *)(D_800BE628 + offset + 0x74) * D_800A2C24;
+        angle = *(f32 *)(renderViews + offset + 0x74) * D_800A2C24;
         cosine = func_15047C00(angle);
-        projection = (cosine * *(f32 *)(D_800BE628 + offset + 0xC)) / func_15047D60(angle);
-        *(f32 *)(D_800BE628 + offset + 0x1C) = *(f32 *)(D_800BE628 + offset + 0x14) * projection *
-                                                *(f32 *)(D_800BE628 + offset + 0x7C) * arg3;
-        angle = *(f32 *)(D_800BE628 + offset + 0x78) * D_800A2C28;
+        projection = (cosine * *(f32 *)(renderViews + offset + 0xC)) / func_15047D60(angle);
+        *(f32 *)(renderViews + offset + 0x1C) = *(f32 *)(renderViews + offset + 0x14) * projection *
+                                                *(f32 *)(renderViews + offset + 0x7C) * arg3;
+        angle = *(f32 *)(renderViews + offset + 0x78) * D_800A2C28;
         cosine = func_15047C00(angle);
-        projection = (cosine * *(f32 *)(D_800BE628 + offset + 0x10)) / func_15047D60(angle);
-        *(f32 *)(D_800BE628 + offset + 0x20) = *(f32 *)(D_800BE628 + offset + 0x18) * projection *
-                                                *(f32 *)(D_800BE628 + offset + 0x80) * arg3;
+        projection = (cosine * *(f32 *)(renderViews + offset + 0x10)) / func_15047D60(angle);
+        *(f32 *)(renderViews + offset + 0x20) = *(f32 *)(renderViews + offset + 0x18) * projection *
+                                                *(f32 *)(renderViews + offset + 0x80) * arg3;
     }
     if (D_800C364C != 0.0f) {
         field_of_view = D_800C364C;
@@ -67,9 +67,9 @@ void func_1510B128(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     } else {
         depth = D_800D9B1C;
     }
-    func_1510B5F8(arg0, (void *)(arg0 * 0x180 + D_800BE628 + 0xB8),
-                  *(f32 *)(D_800BE628 + offset + 0x78),
-                  *(f32 *)(D_800BE628 + offset + 0x74),
+    func_1510B5F8(arg0, (void *)(arg0 * 0x180 + renderViews + 0xB8),
+                  *(f32 *)(renderViews + offset + 0x78),
+                  *(f32 *)(renderViews + offset + 0x74),
                   field_of_view, depth, arg3);
 }
 void func_1510B128(s32, f32, f32, f32, f32);
@@ -113,8 +113,8 @@ void func_1510B458(s32 arg0, f32 arg1, f32 arg2) {
         arg2 = D_800D9B1C;
     }
     temp_v1 = arg0 * 0x180;
-    func_1510B5F8(arg0, (void *)((u32)temp_v1 + (u32)D_800BE628 + 0xB8), *(f32 *)((u8 *)D_800BE628 + temp_v1 + 0x78),
-        *(f32 *)((u8 *)D_800BE628 + temp_v1 + 0x74), arg1, arg2, *(f32 *)((u8 *)D_800BE628 + temp_v1 + 0x84));
+    func_1510B5F8(arg0, (void *)((u32)temp_v1 + (u32)renderViews + 0xB8), *(f32 *)((u8 *)renderViews + temp_v1 + 0x78),
+        *(f32 *)((u8 *)renderViews + temp_v1 + 0x74), arg1, arg2, *(f32 *)((u8 *)renderViews + temp_v1 + 0x84));
     temp_v0 = (u8 *)D_800D9AF8 + arg0 * 8;
     *(f32 *)(temp_v0 + 0) = arg1;
     *(f32 *)(temp_v0 + 4) = arg2;
@@ -129,10 +129,10 @@ void func_1510B51C(void) {
         entry = &D_800D9AF8[index * 2];
         if (entry[0] != -1.0f) {
             offset = index * 0x180;
-            func_1510B5F8(index, (void *)(offset + D_800BE628 + 0xB8),
-                          *(f32 *)((u8 *)D_800BE628 + offset + 0x78),
-                          *(f32 *)((u8 *)D_800BE628 + offset + 0x74),
-                          entry[0], entry[1], *(f32 *)((u8 *)D_800BE628 + offset + 0x84));
+            func_1510B5F8(index, (void *)(offset + renderViews + 0xB8),
+                          *(f32 *)((u8 *)renderViews + offset + 0x78),
+                          *(f32 *)((u8 *)renderViews + offset + 0x74),
+                          entry[0], entry[1], *(f32 *)((u8 *)renderViews + offset + 0x84));
             entry[0] = -1.0f;
         }
     }
@@ -140,11 +140,10 @@ void func_1510B51C(void) {
 }
 void func_150A7790(void *, s32);
 void func_15047F00(void *, void *, f32, f32, f32, f32, f32);
-extern s32 D_800BE628;
 extern u8 drawBufferIndex;
 
 void func_1510B5F8(s32 arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
-    func_15047F00((u8 *)D_800BE628 + arg0 * 0x180 + 0xBC, arg1, arg2, arg3, arg4, arg5, arg6);
-    func_150A7790((u8 *)D_800BE628 + arg0 * 0x180 + 0xBC,
-                  (s32)((u8 *)D_800BE628 + arg0 * 0x180 + (drawBufferIndex << 6) + 0x100));
+    func_15047F00((u8 *)renderViews + arg0 * 0x180 + 0xBC, arg1, arg2, arg3, arg4, arg5, arg6);
+    func_150A7790((u8 *)renderViews + arg0 * 0x180 + 0xBC,
+                  (s32)((u8 *)renderViews + arg0 * 0x180 + (drawBufferIndex << 6) + 0x100));
 }

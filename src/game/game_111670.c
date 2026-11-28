@@ -216,7 +216,7 @@ void func_1511490C(void *, void *);
 extern f32 D_800A1128;
 extern u8 drawBufferIndex;
 extern u8 D_800D3300[];
-extern s32 D_800DBEF0, D_800DBEF4;
+extern s32 placedObjectCount, placedObjects;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150E4928 CURRENT (3705) */
 void func_150E4928(GameE4928State *arg0) {
@@ -240,9 +240,9 @@ void func_150E4928(GameE4928State *arg0) {
     f32 height;
 
     height = D_800A1128;
-    hits = (s32)((u32)arg0 - (u32)D_800DBEF4) / 160;
+    hits = (s32)((u32)arg0 - (u32)placedObjects) / 160;
     attempts = 5;
-    if (hits < D_800DBEF0 && hits >= 0) {
+    if (hits < placedObjectCount && hits >= 0) {
         selectedIndex = hits;
         queryState = 0;
         func_1510F800(2);

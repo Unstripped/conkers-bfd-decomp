@@ -164,7 +164,7 @@ s32 func_10006240(s32, s32, s32);
 void func_150AD770(void);
 s32 func_10003C40(s32, s32, s32, s32);
 extern s32 D_8003809C;
-extern s32 D_8003C8E0;
+extern s32 activityCode;
 
 s32 func_1502B224(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 compression;
@@ -187,7 +187,7 @@ s32 func_1502B224(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_10004514((s32)arg0, buffer, aligned, 1);
         original = *(s32 *)buffer & 0x7FFFFFFF;
         if ((size = func_10006240(buffer, arg1, D_8003809C)) != original) {
-            D_8003C8E0 = 0x0C000036;
+            activityCode = 0x0C000036;
             func_150AD770();
         }
         func_10004074(buffer);

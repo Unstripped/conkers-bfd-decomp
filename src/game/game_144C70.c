@@ -15,7 +15,7 @@
  */
 
 void func_15104A80(void *);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151177C0 CURRENT (2220) */
 void func_151177C0(void *arg0) {
@@ -38,15 +38,15 @@ void func_151177C0(void *arg0) {
     var_a2 = 0;
     var_t0 = 0;
     var_a3 = temp_v0 & 3;
-    if ((temp_v1 == 0x800B) && (D_800BE9F0 == 0xC)) {
+    if ((temp_v1 == 0x800B) && (currentLevel == 0xC)) {
         var_a1 = 0x22;
-    } else if (D_800BE9F0 == 0x31) {
+    } else if (currentLevel == 0x31) {
         var_a1 = 0x14;
         var_a2 = 1;
-    } else if (D_800BE9F0 == 0xA) {
+    } else if (currentLevel == 0xA) {
         var_a1 = 0x14;
         var_a2 = 1;
-    } else if (D_800BE9F0 == 0x34) {
+    } else if (currentLevel == 0x34) {
         var_a1 = 0xA;
         var_a2 = 1;
         var_t1 = 6;
@@ -231,7 +231,6 @@ f32 func_15047D60(f32);
 extern f32 D_800A2FF4;
 extern f32 D_800A2FF8;
 extern f32 D_800A2FFC;
-extern s32 D_800BE9F0;
 
 void func_15117DA4(u8 *arg0, f32 arg1, f32 arg2, f32 arg3,
                    f32 *arg4) {
@@ -240,7 +239,7 @@ void func_15117DA4(u8 *arg0, f32 arg1, f32 arg2, f32 arg3,
     f32 cosine;
     f32 x;
 
-    if (*(u16 *)(arg0 + 0x54) == 0x8006 && D_800BE9F0 == 0x35) {
+    if (*(u16 *)(arg0 + 0x54) == 0x8006 && currentLevel == 0x35) {
         arg0 = func_151149AC(0xFD);
         func_1511F31C(arg0);
         arg2 = D_800A2FF4;
@@ -295,7 +294,7 @@ extern f32 D_800A3140;
 extern f32 D_800A3144;
 extern u8 D_800BE9B4;
 extern u8 D_800C35EA;
-extern s32 D_800DBEF4;
+extern s32 placedObjects;
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
@@ -402,13 +401,13 @@ void func_151189AC(void *arg0, s32 arg1) {
     }
     *(f32 *)(((u8 *)arg0) + 0x84) = speed;
     if (D_800BE9B4 != 0 || angle != *(f32 *)(((u8 *)arg0) + 4)) {
-        if (D_800C35EA == 1 && func_15022B08(((s32)arg0 - D_800DBEF4) / 160, 0) != 0) {
+        if (D_800C35EA == 1 && func_15022B08(((s32)arg0 - placedObjects) / 160, 0) != 0) {
             angle = *(f32 *)(((u8 *)arg0) + 4);
         } else {
             *(f32 *)(((u8 *)arg0) + 4) = angle;
         }
         index = (*(s32 *)(((u8 *)arg0) + 0x3C) >> 24) & 0xFF;
-        if (D_800BE9F0 == 2) {
+        if (currentLevel == 2) {
             func_1000E75C(255.0f - fabsf(((angle - (f32)openAngle) * 255.0f) / (f32)openAngle));
             return;
         }
@@ -416,7 +415,7 @@ void func_151189AC(void *arg0, s32 arg1) {
             scale = 1.0f - fabsf((fabsf(angle) - (openAngle < 0 ? -openAngle : openAngle)) / (f32)openAngle);
             func_1518804C(index - 1, scale);
             func_15173C60(scale * 255.0f, index - 1);
-            if (D_800BE9F0 == 1 && index - 1 == 0) {
+            if (currentLevel == 1 && index - 1 == 0) {
                 func_15173C90(scale * 255.0f, 0, 0xF8);
             }
         }

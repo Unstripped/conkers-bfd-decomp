@@ -26,11 +26,11 @@ void func_15178EB0(void);
 extern s8 D_80088B60;
 extern s8 D_8008CD00;
 extern void (*D_80082D90[])(void);
-extern void *D_800B0DF0;
+extern void *levelSettings;
 extern s32 D_800BE4E0;
-extern u8 *D_800D2E4C;
-extern s8 D_800DD190;
-extern s32 D_800DD198;
+extern u8 *gameFlags;
+extern s8 effectTraversalDepth;
+extern s32 effectTraversalNext;
 extern u8 D_800DD404;
 extern s8 D_800DD405;
 extern s8 D_800DD406;
@@ -42,8 +42,8 @@ extern s8 D_800E0A10;
 void func_1500E470(s32 arg0) {
     u8 temp_v0;
 
-    D_800DD190 = -1;
-    func_100226F0(&D_800DD198, 0x18);
+    effectTraversalDepth = -1;
+    func_100226F0(&effectTraversalNext, 0x18);
     D_800DD404 = 0xFF;
     D_800DD405 = 0;
     D_800DD406 = 0;
@@ -67,7 +67,7 @@ void func_1500E470(s32 arg0) {
     func_15008BE0();
     func_15008B90();
     func_1500E5C0();
-    temp_v0 = *((u8 *)D_800B0DF0 + 0xA);
+    temp_v0 = *((u8 *)levelSettings + 0xA);
     if (temp_v0 != 0) {
         D_80082D90[temp_v0]();
     }
@@ -77,6 +77,6 @@ void func_1500E470(s32 arg0) {
     func_151872B0(arg0);
     func_15178EB0();
     func_15012FE0();
-    temp_v0 = (D_800D2E4C[4] & 0x80) == 0;
+    temp_v0 = (gameFlags[4] & 0x80) == 0;
     func_151645C4(temp_v0);
 }

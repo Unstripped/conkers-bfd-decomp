@@ -70,7 +70,7 @@ void func_150548D8(s32 unused) {
 
 }
 s32 func_10010344(s32, void *, u32, s16, s32);
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern u8 actors;
 
 void func_150548E4(u8 *actor) {
@@ -79,7 +79,7 @@ void func_150548E4(u8 *actor) {
     s32 sfx;
 
     other = &actors + (actor[0x65] - 1) * 0x32C;
-    for (i = 0; i < D_8008FD8C; i++) {
+    for (i = 0; i < playerActorCount; i++) {
         if (((actor - &actors) / 0x32C + 1 == (&actors)[i * 0x32C + 0x274]) && (other[0x232] == 1)) {
             *(s32 *)(other + 0x218) = 0;
             if (func_150ADA20() & 1) {
@@ -244,7 +244,7 @@ void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 s32 func_1505A630(f32, f32, s32);
 void func_1508B20C(f32, f32, f32, f32);
 void func_10010154(s32, void *, s32, s32, s32);
-extern u8 D_800BE616, currentActorIndex;
+extern u8 multiplayerActive, currentActorIndex;
 extern s32 contactSlotMask, frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15054F74 CURRENT (989) */
@@ -295,7 +295,7 @@ void func_15054F74(u8 *arg0) {
     } else if (kind == 0x1B || kind == 0x7E) {
         desired = *(s32 *)(arg0 + 0x2E4);
         if (desired != 0) {
-            if (D_800BE616 != 0) {
+            if (multiplayerActive != 0) {
                 func_1508B20C(*(f32 *)(arg0 + 0x14), *(f32 *)(arg0 + 0x18),
                     *(f32 *)(arg0 + 0x1C), 900.0f);
                 desired = *(s32 *)(arg0 + 0x2E4);

@@ -10,13 +10,13 @@ typedef struct {
     u8 field_F;
 } Game15D6E0State;
 
-extern Game15D6E0State *D_800B0DF0;
+extern Game15D6E0State *levelSettings;
 extern void (*D_80089670[])(void *);
 
 void func_15130230(void *arg0, void *arg1) {
     u8 temp_v0;
 
-    temp_v0 = D_800B0DF0->field_F;
+    temp_v0 = levelSettings->field_F;
     if (temp_v0 != 0) {
         D_80089670[temp_v0](arg0);
     }

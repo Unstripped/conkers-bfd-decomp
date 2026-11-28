@@ -124,7 +124,7 @@ typedef struct Game185560Command {
 typedef s32 (*Game185560DrawCallback)(void *, Game185560RenderActor *);
 extern Game185560DrawCallback D_8008AE0C[];
 extern u32 D_8008AFB8[];
-extern Game185560RenderPreset D_800A4AC8[];
+extern Game185560RenderPreset renderModePresets[];
 extern u8 drawBufferIndex;
 s32 *func_15142B7C(s32 *, s32, s32);
 void *func_15142C10(void *, s32, s32, s32, s32, u8 *);
@@ -161,7 +161,7 @@ Game185560Command *func_151582C8(Game185560Command *arg0, Game185560RenderActor 
     arg0 = func_15142CF0(arg0, 0, 0, first.red, first.green, first.blue, first.alpha, &sync);
     arg0 = func_1513F4E4(arg0, arg1->combine, &sync);
     arg0 = func_15142FBC(arg0, arg1->state | 0x80000 | 0x2000 | 0xC00 | arg1->flags2C | arg1->flags30,
-                        D_800A4AC8[arg1->presetIndex].first | D_800A4AC8[arg1->presetIndex].second, &sync);
+                        renderModePresets[arg1->presetIndex].first | renderModePresets[arg1->presetIndex].second, &sync);
     flags = arg1->flags;
     if (flags & 2) {
         if (flags & 4) {

@@ -23,7 +23,7 @@ typedef struct {
     s32 count;
 } Game1A0E60Group;
 typedef struct { u8 pad0[0x21]; u8 flags; } Game1A0E60State;
-extern Game1A0E60State *D_800B0DF0;
+extern Game1A0E60State *levelSettings;
 extern Game1A0E60Vertex *D_800B0E10;
 extern Game1A0E60Group **D_800B0E30;
 extern u8 *D_800B0E34;
@@ -31,7 +31,7 @@ extern Game1A0E60Color *D_800BE510;
 extern Game1A0E60Color ***D_800BE520;
 extern u16 *D_800BE524;
 extern u8 drawBufferIndex;
-extern u8 *D_800DBEF4;
+extern u8 *placedObjects;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151739B0 CURRENT (2332) */
 void func_151739B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -46,7 +46,7 @@ void func_151739B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     count = D_800B0E34[arg0];
     if (count != 0) {
-        flags = D_800B0DF0->flags;
+        flags = levelSettings->flags;
         if (!(flags & 4)) {
             if (arg1 == 0 && !(flags & 1)) return;
             if (arg1 == 1 && !(flags & 2)) return;
@@ -62,7 +62,7 @@ void func_151739B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (arg1 == 0) {
             vertices = D_800B0E10;
         } else {
-            vertices = *(Game1A0E60Vertex **)((u8 *)D_800DBEF4 + arg4 * 0xA0 + drawBufferIndex * 4 + 0x20);
+            vertices = *(Game1A0E60Vertex **)((u8 *)placedObjects + arg4 * 0xA0 + drawBufferIndex * 4 + 0x20);
         }
         groups = D_800B0E30[arg0];
         groupIndex = start;
@@ -77,7 +77,7 @@ void func_151739B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
                     colorOffset = 0;
                     do {
                         count = *indices;
-                        if (!(D_800B0DF0->flags & 4)) {
+                        if (!(levelSettings->flags & 4)) {
                             if (arg1 == 0) color = &D_800BE510[count];
                             else color = (Game1A0E60Color *)((u8 *)D_800BE510 + D_800BE524[arg4] * 3 + count * 3);
                         } else {
@@ -111,7 +111,6 @@ void func_15173C60(s32 arg0, s32 arg1) {
 }
 /* Call context: func_151149AC: unique active project prototype */
 /* Call context: func_151739B0: unique active project prototype */
-extern u8 *D_800DBEF4;
 
 void func_15173C90(s32 arg0, s32 arg1, s32 arg2) {
     u8 *temp_v0;
@@ -120,6 +119,6 @@ void func_15173C90(s32 arg0, s32 arg1, s32 arg2) {
     temp_v0 = func_151149AC(arg2);
     if (temp_v0 != 0) {
         temp_a0 = *(u16 *)((u8 *)temp_v0 + 0x54) & 0xFFFF7FFF;
-        func_151739B0(temp_a0, 1, arg0, arg1, (s32) (temp_v0 - D_800DBEF4) / 160);
+        func_151739B0(temp_a0, 1, arg0, arg1, (s32) (temp_v0 - placedObjects) / 160);
     }
 }

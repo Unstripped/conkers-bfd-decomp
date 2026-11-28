@@ -813,7 +813,7 @@ typedef struct GameB4080ProgressEntry {
     s8 actor;
 } GameB4080ProgressEntry;
 
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern s8 D_800D2390, D_800E0BE7;
 extern s16 D_800E0C10[];
 extern s32 D_800E0C18[];
@@ -879,7 +879,7 @@ s32 advanceProgressEntry(void *arg0, f32 advance) {
         entry->steps += changed;
         actor = entry->actor;
         entry->lap = entry->steps / entry->length;
-        if ((D_800BE616 != 0) && (laps < entry->lap)) {
+        if ((multiplayerActive != 0) && (laps < entry->lap)) {
             entry->lap = laps + 1;
         }
         currentLap = entry->lap;
@@ -1515,7 +1515,7 @@ s32 func_1508B9BC(void) {
 }
 
 f32 func_150ADA68(void);
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1508BC20 CURRENT (3749) */
 void func_1508BC20(void) {
@@ -1525,7 +1525,7 @@ void func_1508BC20(void) {
     s32 index, direction, brightness, step, written;
     s8 *output, *cursor, *mark;
 
-    count = D_8008FD8C;
+    count = playerActorCount;
     output = (s8 *)D_800D23B0 + 0x15B4;
     divisor = count >> 1;
     if (divisor < 2) divisor = 2;
@@ -1826,7 +1826,7 @@ s32 func_1508C9CC(void) {
     current = *(s8 *)((u8 *)D_800D23B0 + 0x1702);
     do {
         current += 1;
-        if (current >= D_8008FD8C) {
+        if (current >= playerActorCount) {
             current = 0;
         }
         actor = (u8 *)&actors + current * 0x32C;
@@ -1834,12 +1834,12 @@ s32 func_1508C9CC(void) {
             object = *(void **)((u8 *)actor + 0x31C);
             if (object != 0 && *(u8 *)((u8 *)object + 0x84) != 0 &&
                 !(D_800D18A0 & (1 << current))) {
-                scanned = D_8008FD8C;
+                scanned = playerActorCount;
                 found = current;
             }
         }
         scanned += 1;
-    } while (scanned < D_8008FD8C);
+    } while (scanned < playerActorCount);
     *(s8 *)((u8 *)D_800D23B0 + 0x1702) = current;
     return found;
 }

@@ -34,7 +34,7 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern s32 maxPlayerIndex;
 extern f32 D_800A71E4;
-extern u8 *D_800BE628;
+extern u8 *renderViews;
 extern s32 frameTicks;
 extern u8 D_800D9C10[];
 
@@ -111,7 +111,7 @@ void func_151787AC(void *arg0) {
     if (maxPlayerIndex >= 0) {
         temp_fs1 = D_800A71E4;
         do {
-            if (func_150A6360(var_s0 + D_800BE628, var_s1,
+            if (func_150A6360(var_s0 + renderViews, var_s1,
                 (f32)*(s32 *)((u8 *)arg0 + 0x18), (f32)*(s32 *)((u8 *)arg0 + 0x1C),
                 (f32)*(s32 *)((u8 *)arg0 + 0x20), 100.0f, 100.0f, temp_fs1)) {
                 var_s4 |= 1 << var_s2;

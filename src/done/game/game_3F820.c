@@ -10,7 +10,7 @@ extern void *D_80088750;
 
 void func_151EF954(void *, f32, f32, f32, f32, f32, f32, f32);
 extern s32 maxPlayerIndex;
-extern u8 *D_800BE628;
+extern u8 *renderViews;
 extern u8 D_800DCC10[];
 extern f32 D_80096560;
 
@@ -23,10 +23,10 @@ void func_15012370(void) {
         foo = D_80096560;
         do {
             func_151EF954((void *)((u8 *)D_800DCC10 + (i << 6)),
-                    -(((Cam180 *)D_800BE628)[i].unk4 * 0.5f),
-                    (((Cam180 *)D_800BE628)[i].unk4 * 0.5f),
-                    -(((Cam180 *)D_800BE628)[i].unk8 * 0.5f),
-                    ((Cam180 *)D_800BE628)[i].unk8 * 0.5f,
+                    -(((Cam180 *)renderViews)[i].unk4 * 0.5f),
+                    (((Cam180 *)renderViews)[i].unk4 * 0.5f),
+                    -(((Cam180 *)renderViews)[i].unk8 * 0.5f),
+                    ((Cam180 *)renderViews)[i].unk8 * 0.5f,
                     1.0f, foo, 1.0f);
             i = (i + 1) & 0xFF;
         } while (maxPlayerIndex >= i);

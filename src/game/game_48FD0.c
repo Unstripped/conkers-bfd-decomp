@@ -67,8 +67,8 @@ extern u8 D_800BE740;
 extern Game48FD0Pad D_800BE748[4];
 extern Game48FD0Pad D_800BE918[4];
 extern u16 D_800BE930[4];
-extern s32 D_800BE9F0;
-extern u8 D_800E0B94;
+extern s32 currentLevel;
+extern u8 menuState;
 extern u8 D_800E0B95;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1501BBB8 CURRENT (13530) */
@@ -109,7 +109,7 @@ s32 func_1501BBB8(void) {
         }
     }
     playerCount = 4;
-    if (D_800BE9F0 != 0x1D) {
+    if (currentLevel != 0x1D) {
         playerCount = D_8008FD90;
     }
     for (channel = 0; channel != 4; channel++) {
@@ -156,7 +156,7 @@ s32 func_1501BBB8(void) {
         output++;
         history++;
     } while (output < D_800BE918 + 4);
-    if (D_800E0B94 == 2 || D_800E0B95 == 2) {
+    if (menuState == 2 || D_800E0B95 == 2) {
         mode = 1;
         func_151DD8C0();
     } else {
@@ -268,8 +268,8 @@ extern u8 D_800BE938;
 extern u8 D_800BE940[4];
 extern u8 D_800BE948[4];
 extern f32 frameDelta;
-extern u8 D_800BEAC0;
-extern u8 D_800BEAC1;
+extern u8 gamePaused;
+extern u8 pauseRequested;
 extern u8 D_800BEAC2;
 extern u8 D_800BEAC3;
 extern u8 D_800E0A00;
@@ -303,7 +303,7 @@ void func_1501C1B0(void) {
                 D_800BE948[channel] = 0;
                 D_800BE93C[channel] = 0;
             }
-            if (D_800BEAC1 == 0 && D_800BEAC0 == 0 && D_800BEAC2 == 0 &&
+            if (pauseRequested == 0 && gamePaused == 0 && D_800BEAC2 == 0 &&
                 D_800BEAC3 == 0 && D_800E0A00 == 0) {
                 switch (D_800BE93C[channel]) {
                 case 0:

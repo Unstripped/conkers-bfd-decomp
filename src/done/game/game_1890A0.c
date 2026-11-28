@@ -31,7 +31,7 @@ void *func_15142FBC(void *, s32, s32, u8 *);
 void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 extern s32 D_80090B60[][3];
-extern s32 D_800A4AC8[][2];
+extern s32 renderModePresets[][2];
 extern s32 D_800D2C9C;
 
 void *func_1515BBF0(s32 *arg0, u8 *arg1, s32 arg2) {
@@ -58,7 +58,7 @@ void *func_1515BBF0(s32 *arg0, u8 *arg1, s32 arg2) {
         flags = 0;
     }
     gdl = func_15142FBC(gdl, flags | 0x80000 | D_800D2C9C | 0x2000 | 0xC00 | 0x80 | 0x20,
-        D_800A4AC8[arg1[0x2B]][0] | D_800A4AC8[arg1[0x2B]][1], &state);
+        renderModePresets[arg1[0x2B]][0] | renderModePresets[arg1[0x2B]][1], &state);
     gSPVertex(gdl++, arg1 + 0x50, 4, 0);
     gSP1Triangle(gdl++, 0, 1, 2, 0);
     gSP1Triangle(gdl++, 0, 2, 3, 0);
@@ -180,7 +180,6 @@ s32 func_1515C0F8(Game1890A0State *arg0, u8 **arg1) {
     return 0;
 }
 extern u8 effectListHeads[];
-extern u8 D_800DD190[];
 
 void func_1515C158(void) {
     u8 *node;

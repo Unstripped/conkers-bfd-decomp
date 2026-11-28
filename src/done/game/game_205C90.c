@@ -31,23 +31,23 @@ s32 func_1517EF00(s32);
 void *func_10022EC0(void *, const void *, u32);
 void func_1501C010(u8, u8);
 extern s32 maxPlayerIndex;
-extern u8 D_800BEAC0;
-extern u8 D_800BEAC1;
+extern u8 gamePaused;
+extern u8 pauseRequested;
 extern u8 D_800BEAC2;
 extern u8 D_800BEAC3;
-extern u8 D_800E0B94;
+extern u8 menuState;
 
 void *func_151D8868(u8 *arg0, s32 arg1, u8 arg2, s32 arg3) {
     u8 i;
     u8 *result;
 
-    if (D_800E0B94 != 0) {
+    if (menuState != 0) {
         return 0;
     }
     if (func_151D87E0(arg0[5]) == 0) {
         return 0;
     }
-    if (D_800BEAC0 != 0 || D_800BEAC1 != 0 || D_800BEAC2 != 0 || D_800BEAC3 != 0) {
+    if (gamePaused != 0 || pauseRequested != 0 || D_800BEAC2 != 0 || D_800BEAC3 != 0) {
         return 0;
     }
     {

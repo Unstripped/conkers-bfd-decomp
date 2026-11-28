@@ -213,7 +213,7 @@ void func_150D6434(s32 arg0, u8 arg1, s32 arg2) {
                   (rand3 * 50.0f) + 100.0f, arg1, arg2);
 }
 extern s32 maxPlayerIndex;
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern f32 D_800A0AB8;
 extern f32 D_800A0ABC;
 extern f32 D_800A0AC0;
@@ -242,7 +242,7 @@ void func_150D64E8(void *arg0, f32 *arg1) {
     *(s16 *)((u8 *)arg0 + 0x4A) = 0x64;
     *(s16 *)((u8 *)arg0 + 0x4C) = 0xC;
     *(s16 *)((u8 *)arg0 + 0x4E) = 0x14;
-    if ((maxPlayerIndex >= 2) || (D_8008FD8C >= 8)) {
+    if ((maxPlayerIndex >= 2) || (playerActorCount >= 8)) {
         *(s8 *)((u8 *)arg0 + 0x50) = -1;
         return;
     }

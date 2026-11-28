@@ -23,7 +23,7 @@ typedef struct Game3DC30Packet {
 
 void *func_10022EC0(void *, const void *, u32);
 void func_150DE32C(void);
-extern u8 *D_800D2E4C;
+extern u8 *gameFlags;
 extern s32 scenePointTable;
 extern void (*D_800E0934)(void);
 
@@ -46,7 +46,7 @@ void func_15010880(void) {
     if (temp_v0 != 0) {
         func_10022EC0(&temp_v0->unk28, &tmp, 12);
     }
-    if ((*((u8 *)D_800D2E4C + 0x12) & 0x40) != 0) {
+    if ((*((u8 *)gameFlags + 0x12) & 0x40) != 0) {
         func_15149130(5, 9, -1, -1, 1, 0, 0, 255, 1);
     }
 }

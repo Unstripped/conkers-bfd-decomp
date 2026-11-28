@@ -87,7 +87,7 @@ typedef struct GameF5D80RadialEffect {
 
 extern f32 frameDelta;
 extern s32 frameTicks;
-extern s32 D_80082FA4;
+extern s32 renderPlayerIndex;
 extern f32 D_800A052C, D_800A0530, D_800A0534;
 extern void (*D_80088858[])(void *, f32 *, s32, f32, f32);
 extern s32 (*D_80088860[])(void *);
@@ -129,7 +129,7 @@ void func_150C8A68(GameF5D80RadialEffect *arg0) {
                 maxDistance = D_800A0530;
                 angleScale = D_800A0534;
                 do {
-                    bias = (s32)(cameras[D_80082FA4].unk380 * angleScale);
+                    bias = (s32)(cameras[renderPlayerIndex].unk380 * angleScale);
                     angle = (func_150ADA20() % 81U + bias) - 0x28;
                     heading = angle & 0xFF;
                     cosine = byteAngleSin((angle - 0x40) & 0xFF);

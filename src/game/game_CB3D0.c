@@ -199,7 +199,7 @@ s32 func_150882E4(s32, s32);
 s32 func_150887F8(void);
 s16 func_1508B194(s32);
 extern s8 D_800E0BD0;
-extern s8 D_800E0BE0[];
+extern s8 modeOptions[];
 
 s32 func_1509E3DC(s32 arg0, u32 arg1, GameCB3D0Query *arg2) {
     switch (arg1) {
@@ -240,7 +240,7 @@ s32 func_1509E3DC(s32 arg0, u32 arg1, GameCB3D0Query *arg2) {
     case 15:
         return D_8008FDBC & 0x40;
     case 16:
-        return D_800E0BE0[arg2->first];
+        return modeOptions[arg2->first];
     case 17:
         return func_1508B194(arg2->first);
     case 20:

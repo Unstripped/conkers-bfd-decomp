@@ -6,13 +6,13 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_compact_multi_function_units.md
  */
 
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern u8 D_800D2456;
 extern u8 D_800D2457;
-extern void *D_800D2E4C;
+extern void *gameFlags;
 
 void func_150175E0(void) {
-    if ((D_800BE616 == 0) && !(*(u8 *)((u8 *)D_800D2E4C + 0x18) & 1)) {
+    if ((multiplayerActive == 0) && !(*(u8 *)((u8 *)gameFlags + 0x18) & 1)) {
         D_800D2457 = D_800D2456 = 3;
         return;
     }

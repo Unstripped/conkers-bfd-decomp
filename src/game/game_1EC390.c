@@ -61,7 +61,7 @@ typedef struct Game1EC390Spawn {
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 extern Game1EC390Selector D_8008FBC0;
 extern f32 D_800AA8E4;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151BEEE0 CURRENT (1392) */
 void *func_151BEEE0(f32 arg0, Game1EC390Position *arg1, s32 arg2,
@@ -108,7 +108,7 @@ void *func_151BEEE0(f32 arg0, Game1EC390Position *arg1, s32 arg2,
     spawn.alpha = 0xFF;
     spawn.selector = selectors.values[offset];
     spawn.owner = arg6;
-    if (D_800BE9F0 == 7) {
+    if (currentLevel == 7) {
         spawn.state = 0x18;
     } else {
         spawn.state = 0;
@@ -440,13 +440,13 @@ s32 func_15181CC8(s32);
 extern f32 D_800AA918, D_800AA91C, D_800AA920;
 extern f32 D_800AA924, D_800AA928, D_800AA92C;
 extern f32 frameDelta;
-extern u8 D_800BE9B4, D_800BEAC0, D_800BEAC1, D_800C35EA, D_800D2458;
+extern u8 D_800BE9B4, gamePaused, pauseRequested, D_800C35EA, D_800D2458;
 
 void func_151BF81C(void *arg0) {
     f32 amount;
     Game1EC390Animation *animation;
 
-    if (D_800BEAC1 != 0 || (animation = (Game1EC390Animation *)((u8 *)arg0 + 0x28), D_800BEAC0 != 0)) {
+    if (pauseRequested != 0 || (animation = (Game1EC390Animation *)((u8 *)arg0 + 0x28), gamePaused != 0)) {
         *(s16 *)((u8 *)arg0 + 0xE) = -1;
         *((u8 *)arg0 + 0xD) |= 1;
         return;

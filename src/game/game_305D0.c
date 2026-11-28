@@ -67,7 +67,7 @@ extern s32 D_800B0E20[4];
 extern u32 D_800B0E40[4];
 extern s8 D_800B0E38;
 extern Game305D0AssetEntry *D_800B0E50;
-extern Game305D0Scene *D_800B0DF0;
+extern Game305D0Scene *levelSettings;
 extern s32 *D_80082B20[];
 void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
@@ -152,12 +152,12 @@ void func_150031EC(s32 level) {
             } while ((u32)index < (u32)count);
         }
     }
-    if (D_800B0DF0->assetList != 0) {
-        value = D_80082B20[D_800B0DF0->assetList][0];
+    if (levelSettings->assetList != 0) {
+        value = D_80082B20[levelSettings->assetList][0];
         offset = 4;
         while (value != 0) {
             func_1510D0EC(value, &ignored, 0x3E, 0);
-            value = *(s32 *)((u8 *)D_80082B20[D_800B0DF0->assetList] + offset);
+            value = *(s32 *)((u8 *)D_80082B20[levelSettings->assetList] + offset);
             offset += 4;
         }
     }
@@ -166,7 +166,7 @@ void func_150031EC(s32 level) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_305D0/func_150031EC.s")
 extern s32 D_800B0E58[];
 extern s8 D_800BC448[];
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern s32 D_800D9F58;
 extern s32 D_800D9F5C;
 extern u8 D_800D9F60;
@@ -180,7 +180,7 @@ void func_150034B4(void) {
     }
     D_800D9F58 = 0xFFFF;
     D_800D9F5C = -1;
-    if ((D_800BE9F0 != 1) && (D_800BE9F0 != 0x32)) {
+    if ((currentLevel != 1) && (currentLevel != 0x32)) {
         D_800D9F60 = 0;
         return;
     }
@@ -249,8 +249,8 @@ extern s32 D_800D366C;
 extern s32 D_800DBE38;
 extern s32 D_800DBE3C;
 extern s8 D_800DBE62;
-extern s32 D_800DBEF0;
-extern Game305D0Record *D_800DBEF4;
+extern s32 placedObjectCount;
+extern Game305D0Record *placedObjects;
 
 void func_15003668(s32 arg0) {
     s32 size;
@@ -274,8 +274,8 @@ void func_15003668(s32 arg0) {
     func_15001460((void *)D_800B0E00[3]);
     func_150026E8(1);
     func_150026C4(2);
-    for (index = 0, offset = 0; index < D_800DBEF0; index++, offset += 0xA0) {
-        record = (Game305D0Record *)((u32)D_800DBEF4 + offset);
+    for (index = 0, offset = 0; index < placedObjectCount; index++, offset += 0xA0) {
+        record = (Game305D0Record *)((u32)placedObjects + offset);
         if ((record->flags & 0x60) != 0x20) {
             func_15002724(record->resource);
         }
@@ -284,16 +284,16 @@ void func_15003668(s32 arg0) {
     D_800D2C68 = 1;
     D_800D2C2C = 0;
     index = 0;
-    for (secondOffset = 0; index < D_800DBEF0; index++, secondOffset += 0xA0) {
-        record = (Game305D0Record *)((u32)D_800DBEF4 + secondOffset);
+    for (secondOffset = 0; index < placedObjectCount; index++, secondOffset += 0xA0) {
+        record = (Game305D0Record *)((u32)placedObjects + secondOffset);
         if ((record->flags & 0x60) != 0x20) {
             start = D_800DBE38;
             record->start = D_800DBE38;
-            func_15001460((void *)((Game305D0Record *)((u32)D_800DBEF4 + secondOffset))->resource);
-            ((Game305D0Record *)((u32)D_800DBEF4 + secondOffset))->length = D_800DBE38 - start;
+            func_15001460((void *)((Game305D0Record *)((u32)placedObjects + secondOffset))->resource);
+            ((Game305D0Record *)((u32)placedObjects + secondOffset))->length = D_800DBE38 - start;
         } else {
             record->start = 0;
-            ((Game305D0Record *)((u32)D_800DBEF4 + secondOffset))->length = 0;
+            ((Game305D0Record *)((u32)placedObjects + secondOffset))->length = 0;
         }
     }
     func_150026E8(2);

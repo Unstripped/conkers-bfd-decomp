@@ -79,7 +79,7 @@ extern OSMesgQueue D_8003B1E8;
 extern s32 maxPlayerIndex;
 extern u8 D_800BE617, drawBufferIndex, D_800BEBA0;
 extern Gfx *D_800BE9C8[], *D_800BE9D8[];
-extern Gfx *D_800BE9D0;
+extern Gfx *gfxListCursor;
 extern OSMesgQueue D_800BEA10;
 extern u8 D_800BEA68[][0x20];
 extern s16 D_800BEAA8;
@@ -102,24 +102,24 @@ void func_1501C880(s32 arg0, s32 swapBuffers) {
     D_800BEAD4 = D_800BEAD8 + drawBufferIndex;
     D_800BEAD4->next = NULL;
     base = *(D_800BE9C8 + drawBufferIndex);
-    used = D_800BE9D0 - base;
+    used = gfxListCursor - base;
     if (used < 0 || capacity < used) {
         func_1501A39C();
-        D_800BE9D0 = *(D_800BE9D8 + drawBufferIndex);
-        { Gfx *packet = D_800BE9D0++; packet->words.w0 = 0xE9000000; packet->words.w1 = 0; }
-        { Gfx *packet = D_800BE9D0++; packet->words.w0 = 0xDF000000; packet->words.w1 = 0; }
+        gfxListCursor = *(D_800BE9D8 + drawBufferIndex);
+        { Gfx *packet = gfxListCursor++; packet->words.w0 = 0xE9000000; packet->words.w1 = 0; }
+        { Gfx *packet = gfxListCursor++; packet->words.w0 = 0xDF000000; packet->words.w1 = 0; }
         base = *(D_800BE9C8 + drawBufferIndex);
-        used = D_800BE9D0 - base;
+        used = gfxListCursor - base;
     }
     limit = capacity - 0x190;
     if (used < 0 || limit < used) {
-        D_800BE9D0 = (Gfx *)((s32)base + (limit << 3));
-        { Gfx *packet = D_800BE9D0++; packet->words.w0 = 0xE9000000; packet->words.w1 = 0; }
-        { Gfx *packet = D_800BE9D0++; packet->words.w0 = 0xDF000000; packet->words.w1 = 0; }
+        gfxListCursor = (Gfx *)((s32)base + (limit << 3));
+        { Gfx *packet = gfxListCursor++; packet->words.w0 = 0xE9000000; packet->words.w1 = 0; }
+        { Gfx *packet = gfxListCursor++; packet->words.w0 = 0xDF000000; packet->words.w1 = 0; }
         base = *(D_800BE9C8 + drawBufferIndex);
     }
     D_800BEAD4->task.t.data_ptr = (u64 *)base;
-    D_800BEAD4->task.t.data_size = (D_800BE9D0 - *(D_800BE9C8 + drawBufferIndex)) * 8;
+    D_800BEAD4->task.t.data_size = (gfxListCursor - *(D_800BE9C8 + drawBufferIndex)) * 8;
     func_1501CC3C();
     D_800BEAD4->task.t.type = 1;
     D_800BEAD4->task.t.flags = 4;
@@ -165,11 +165,11 @@ extern u8 D_2D4B0[];
 extern s8 D_80084070;
 extern s8 D_80084074;
 extern Game1CC3CEntry D_80084078[];
-extern u8 *D_800B0DF0;
+extern u8 *levelSettings;
 extern s32 D_800BEB98;
 
 void func_1501CC3C(void) {
-    s32 index = D_800B0DF0[0x2B];
+    s32 index = levelSettings[0x2B];
     s32 adjustment;
     s32 total;
 
@@ -552,7 +552,7 @@ void func_1501DF04(s32 set) {
 }
 extern s32 D_8000030C;
 extern u16 D_800BE710;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern u8 D_800C35E8;
 extern u8 D_800C3C9C;
 extern u8 D_800D2E40;
@@ -560,7 +560,7 @@ extern s8 D_8008FD84;
 s32 func_1501D2C4(s32, s32);
 
 s32 func_1501E05C(s32 set) {
-    if (D_800BE9F0 == 0x1D) {
+    if (currentLevel == 0x1D) {
         if (D_8008FD84 != 0) {
             D_8008FD84 = 0;
             return 1;
@@ -569,7 +569,7 @@ s32 func_1501E05C(s32 set) {
             return 0;
         }
     }
-    if (D_800BE9F0 == 0x21) {
+    if (currentLevel == 0x21) {
         if ((D_800BE710 & 0x1000) && (D_8000030C == 1) && (D_800C35B0[0] >= 0x12D)) {
             return 1;
         }
@@ -579,7 +579,7 @@ s32 func_1501E05C(s32 set) {
         if (D_800D2E40 != 0) {
             return 1;
         }
-        if ((func_1501D2C4(D_800BE9F0, *(u8 *)((u32)&D_800C35E8 + (u32)set)) != 0) &&
+        if ((func_1501D2C4(currentLevel, *(u8 *)((u32)&D_800C35E8 + (u32)set)) != 0) &&
             ((D_800C3C99 != 0) || ((s32)(*(u32 *)((u32)D_800C35B0 + ((u32)set << 2)) + 0x1EU) < *(s32 *)((u32)D_800C3640 + ((u32)set << 2))))) {
             return 1;
         }
@@ -650,7 +650,7 @@ void func_1501E2F8(s32 set) {
 void func_15080228(void);
 void func_1501E1B4(s32);
 s32 func_151F2CDC(void);
-extern u8 D_800BEAC0;
+extern u8 gamePaused;
 extern s32 D_800C35B8[];
 extern u8 D_800C35C0[];
 extern u8 D_800C3A58;
@@ -663,7 +663,7 @@ void func_1501E400(s32 set) {
     D_800C35B8[set] = D_800C35B0[set];
     if (D_800C35EA[set] == 1) {
         func_1501E1B4(set);
-        if ((set != 0) || (D_800BEAC0 == 0)) {
+        if ((set != 0) || (gamePaused == 0)) {
             D_800C35B0[set] += D_800BEA08;
         }
         if ((D_800C35C0[set] == 0) &&
@@ -790,7 +790,7 @@ void func_1501E81C(s32 arg0, s32 arg1) {
         func_15169040((s32)&event, (u8)code);
         D_800C35B8[arg1] = -0x64;
         D_800C35B0[arg1] = D_800C3C8E;
-        func_1501D258(D_800BE9F0, (&D_800C35E8)[arg1]);
+        func_1501D258(currentLevel, (&D_800C35E8)[arg1]);
         D_800C35EA[arg1] = 0;
         D_800C3638 = 0;
         func_1501E73C(arg1);
@@ -808,15 +808,15 @@ void func_1501E81C(s32 arg0, s32 arg1) {
             D_800C35EA[arg1] = 2;
             mode = D_800C35C3;
             if (mode == 0x25) {
-                previousMode = D_800BE9F0;
-                D_800BE9F0 = 0x25;
+                previousMode = currentLevel;
+                currentLevel = 0x25;
                 mode = 0x25;
             }
             D_800C3671 = 0;
             func_1501D348(mode, D_800C35C2 - 1, arg1,
                          D_800C3C90, D_800C3C94);
             if (D_800C35C3 == 0x25) {
-                D_800BE9F0 = previousMode;
+                currentLevel = previousMode;
             }
         } else {
             if (D_800C3C8B != 0) {
@@ -1512,14 +1512,14 @@ s32 func_150229E4(void *actor) {
     }
     return 0;
 }
-extern s32 D_800DBEF4;
+extern s32 placedObjects;
 
 s32 func_15022B08(s32 surfaceIndex, s32 set) {
     s32 i;
 
     for (i = 0; i < D_800C363A[set]; i++) {
         if ((D_800C35C8[set][i] != 0) &&
-            (D_800C35F0[set][i].actor == ((u8 *)D_800DBEF4)[surfaceIndex * 0xA0 + 0x72])) {
+            (D_800C35F0[set][i].actor == ((u8 *)placedObjects)[surfaceIndex * 0xA0 + 0x72])) {
             return 1;
         }
     }

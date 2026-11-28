@@ -31,7 +31,7 @@ void func_15040350(s32 displayList, s32 end) {
     D_800C6860[0] = 0;
     gfxValidateDisplayList((u32 *)displayList, end, NULL);
 }
-extern s32 D_8003C8E0;
+extern s32 activityCode;
 extern u8 drawBufferIndex;
 void func_10007DA0(void);
 void func_150AD770(void);
@@ -64,7 +64,7 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
                 addr |= 0x80000000;
                 if (++D_800C68A1 == 20) {
                     func_15040CC8((s32)cmd);
-                    D_8003C8E0 = 0xC00005B;
+                    activityCode = 0xC00005B;
                     func_150AD770();
                 }
             }
@@ -72,7 +72,7 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
                 gfxValidateDisplayList((u32 *)addr, 0, cmd);
             } else {
                 func_15040CC8((s32)cmd);
-                D_8003C8E0 = 0xC00005B;
+                activityCode = 0xC00005B;
                 func_150AD770();
                 drawBufferIndex = 1 - drawBufferIndex;
                 func_10007DA0();
@@ -81,7 +81,7 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
             if (D_800C68A1 > 0) {
                 D_800C68A1--;
             } else {
-                D_8003C8E0 = 0xC00005B;
+                activityCode = 0xC00005B;
                 func_150AD770();
                 drawBufferIndex = 1 - drawBufferIndex;
                 func_10007DA0();
@@ -186,14 +186,14 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
         case 0x08:
             break;
         default:
-            D_8003C8E0 = 0xC00005B;
+            activityCode = 0xC00005B;
             func_150AD770();
             break;
         }
         if (needsPipeSync && D_800C68A0) {
             func_15040CC8((s32)cmd);
             D_800C68A0 = 0;
-            D_8003C8E0 = 0xC00005B;
+            activityCode = 0xC00005B;
             func_150AD770();
             drawBufferIndex = 1 - drawBufferIndex;
             func_10007DA0();
@@ -202,7 +202,7 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
         if (error) {
             error = 0;
             func_15040CC8((s32)cmd);
-            D_8003C8E0 = 0xC00005B;
+            activityCode = 0xC00005B;
             func_150AD770();
             drawBufferIndex = 1 - drawBufferIndex;
             func_10007DA0();

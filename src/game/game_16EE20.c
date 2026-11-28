@@ -89,7 +89,7 @@ s32 func_15141C0C(void *);
 s32 func_15141CC0(u32);
 void func_15141E38(void *, s32);
 s32 func_1514ECE0(void *, s16, void **);
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern s32 D_8008A084[];
 extern s32 D_8008A0B4[];
 
@@ -103,7 +103,7 @@ void func_15141A7C(void *arg0, s32 arg1) {
     u8 *object;
     void *next;
 
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         return;
     }
     index = func_15141C0C(arg0);
@@ -180,19 +180,19 @@ s32 func_15141C0C(void *actor) {
         return 0xB;
     }
 }
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 s32 func_15141CC0(u32 kind) {
-    if (D_800BE9F0 == 0x2F) {
+    if (currentLevel == 0x2F) {
         return 6;
     }
-    if (D_800BE9F0 == 0x42) {
+    if (currentLevel == 0x42) {
         return 7;
     }
-    if (D_800BE9F0 == 0x27) {
+    if (currentLevel == 0x27) {
         return 8;
     }
-    if (D_800BE9F0 == 0x19) {
+    if (currentLevel == 0x19) {
         return 5;
     }
     switch (kind) {
@@ -207,12 +207,12 @@ s32 func_15141CC0(u32 kind) {
     case 2:
     case 8:
     case 12:
-        if (D_800BE9F0 == 2) {
+        if (currentLevel == 2) {
             return 7;
         }
         return 4;
     case 5:
-        if (D_800BE9F0 == 0x14) {
+        if (currentLevel == 0x14) {
             return 5;
         }
         return 9;
@@ -225,7 +225,6 @@ s32 func_15141CC0(u32 kind) {
 void func_15141E38(void *, s32);
 extern s32 D_8008A084[];
 extern s32 D_8008A0B4[];
-extern u8 D_800BE616;
 
 /*
  * Descriptive role: actor_request_timed_effect_handler.
@@ -237,7 +236,7 @@ void func_15141DA4(s32 actorAddress, s32 selectorCallbackIndex, s32 effectHandle
     s32 *handlerRecord;
 
     if ((selectorCallbackIndex < 0xC) && (selectorCallbackIndex >= 0) && (effectHandlerIndex < 0x14) && (effectHandlerIndex >= 0) &&
-        (D_800BE616 == 0) && (D_8008A084[selectorCallbackIndex] != 0) && (effectHandlerIndex != -1)) {
+        (multiplayerActive == 0) && (D_8008A084[selectorCallbackIndex] != 0) && (effectHandlerIndex != -1)) {
         handlerRecord = (s32 *)((u8 *)D_8008A0B4 + effectHandlerIndex * 8);
         if ((handlerRecord[0] != 0) && (handlerRecord[1] > 0)) {
             func_15141E38((void *)actorAddress, effectHandlerIndex);
@@ -687,7 +686,6 @@ Gfx *func_15142CF0(Gfx *gdl, s32 minLevel, s32 lodFrac, s32 red, s32 green, s32 
 }
 s32 func_15094FE8();
 s32 func_1514306C(s32, s32, s32, u8);               /* extern */
-extern s32 D_800BE9F0;
 extern s32 D_800DD1B0;
 extern s32 D_800DD208;
 extern s32 D_800DD20C;
@@ -703,7 +701,7 @@ s32 func_15142E24(s32 dlist, s32 source, s32 packedIndex, s32 paramA, s32 paramB
         if (*syncFlag == 1) {
             *syncFlag = 0;
         }
-        if ((D_800BE9F0 == 0x18) || (D_800BE9F0 == 0x13) || (D_800BE9F0 == 6) || (D_800BE9F0 == 0x3B) || (D_800BE9F0 == 2) || (D_800BE616 != 0)) {
+        if ((currentLevel == 0x18) || (currentLevel == 0x13) || (currentLevel == 6) || (currentLevel == 0x3B) || (currentLevel == 2) || (multiplayerActive != 0)) {
             flags = 3;
         }
         newDlist = func_15094FE8(dlist, source, packedIndex >> 8, paramD, 0, 0, 0, paramA, paramB, paramC, flags);
@@ -1672,10 +1670,10 @@ s32 func_15144CEC(f32 *worldPos, f32 *screenPos, f32 *outExtra, f32 *outDepth,
     } else {
         return 0;
     }
-    sx = D_800BE628[viewIndex].field0C;
-    sy = D_800BE628[viewIndex].field10;
-    screenPos[0] = D_800BE628[viewIndex].center_x + (screenPos[0] * (sx + 5.0f) * *outInvDepth);
-    screenPos[1] = D_800BE628[viewIndex].center_y - (screenPos[1] * (sy + 5.0f) * *outInvDepth);
+    sx = renderViews[viewIndex].field0C;
+    sy = renderViews[viewIndex].field10;
+    screenPos[0] = renderViews[viewIndex].center_x + (screenPos[0] * (sx + 5.0f) * *outInvDepth);
+    screenPos[1] = renderViews[viewIndex].center_y - (screenPos[1] * (sy + 5.0f) * *outInvDepth);
     return 1;
 }
 
@@ -1998,8 +1996,8 @@ void func_15145A50(u8 *actor) {
     void *parent;
 
     *(s8 *)((u8 *)actor + 5) = 3;
-    if (D_800BE9F0 != 0x33) {
-        if ((D_800BE616 != 0) || ((state = *(s32 *)((u8 *)actor)) == 5) || (state == 1) || (state == 0x15)) {
+    if (currentLevel != 0x33) {
+        if ((multiplayerActive != 0) || ((state = *(s32 *)((u8 *)actor)) == 5) || (state == 1) || (state == 0x15)) {
             parent = *(void **)((u8 *)actor + 0x31C);
             *(s32 *)((u8 *)actor) = 5;
             if (parent != 0) {
@@ -2085,13 +2083,13 @@ s32 func_15145AD8(Vec3f *arg0, Vec3f *arg1,
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15145AD8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_16EE20/func_15145AD8.s")
-extern s32 D_800DBEF4;
+extern s32 placedObjects;
 
 s32 func_15145C90(s32 surfaceIndex) {
     if (surfaceIndex < 0) {
         return 1;
     }
-    return ((((u8 (*)[0xA0])D_800DBEF4)[surfaceIndex][0x6F] & 0x80) == 0x80) & 0xFF;
+    return ((((u8 (*)[0xA0])placedObjects)[surfaceIndex][0x6F] & 0x80) == 0x80) & 0xFF;
 }
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 

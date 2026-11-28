@@ -19,7 +19,7 @@ typedef struct {
     Game1308E0State *state;
 } Game1308E0Actor;
 
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 s32 func_1509BE40(s32, s32, s32, s32);
 
 void func_15103430(Game1308E0Actor *arg0) {
@@ -31,18 +31,18 @@ void func_15103430(Game1308E0Actor *arg0) {
     } else {
         arg0->flags &= 0xFEFFFFFF;
     }
-    if (D_800BE9F0 == 0x34) {
+    if (currentLevel == 0x34) {
         if (func_1509BE40(1, 0x406D, 6, event)) arg0->flags |= 0x200;
         else arg0->flags &= ~0x200;
         return;
     }
-    if (D_800BE9F0 == 0x30) {
+    if (currentLevel == 0x30) {
         if (func_1509BE40(1, 0x403C, 6, event) || func_1509BE40(1, 0x403D, 6, event))
             arg0->flags |= 0x200;
         else arg0->flags &= ~0x200;
         return;
     }
-    if (D_800BE9F0 == 0x2D) {
+    if (currentLevel == 0x2D) {
         if (func_1509BE40(1, 0x4053, 6, event) || func_1509BE40(1, 0x4054, 6, event) ||
             func_1509BE40(1, 0x4056, 6, event) || func_1509BE40(1, 0x4057, 6, event))
             arg0->flags |= 0x20000000;
@@ -52,7 +52,7 @@ void func_15103430(Game1308E0Actor *arg0) {
         else arg0->flags &= 0x7FFFFFFF;
         return;
     }
-    if (D_800BE9F0 == 0x34) {
+    if (currentLevel == 0x34) {
         if (func_1509BE40(1, 0x406E, 6, event)) arg0->flags |= 0x20000000;
         else arg0->flags &= 0xDFFFFFFF;
     }

@@ -99,11 +99,11 @@ void func_15141250(Game1411E4State *arg0) {
 }
 extern s32 maxPlayerIndex;
 extern s32 D_800A5168[];
-extern s32 D_800BE620;
-extern s32 D_800BE624;
+extern s32 framebufferWidth;
+extern s32 framebufferHeight;
 extern u16 *D_800BE9C4;
 extern u8 effectListHeads[];
-extern u8 D_800DD190[];
+extern u8 effectTraversalDepth[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151412BC CURRENT (1460) */
 void func_151412BC(void) {
@@ -129,10 +129,10 @@ void func_151412BC(void) {
                             do {
                                 s32 x = *(s32 *)(data + 0x24 + index * 4);
                                 s32 y;
-                                if (x >= 0 && x < D_800BE620 &&
+                                if (x >= 0 && x < framebufferWidth &&
                                     (y = *(s32 *)(data + 0x34 + index * 4), y >= 0) &&
-                                    y < D_800BE624) {
-                                    *(u16 *)(data + 0x4C + index * 2) = D_800BE9C4[y * D_800BE620 + x];
+                                    y < framebufferHeight) {
+                                    *(u16 *)(data + 0x4C + index * 2) = D_800BE9C4[y * framebufferWidth + x];
                                 } else {
                                     *(s16 *)(data + 0x4C + index * 2) = 0x7FFF;
                                 }
@@ -146,7 +146,7 @@ void func_151412BC(void) {
             object_index &= 0xFF;
         } while (object_index < 4);
         table += 0x1A0;
-    } while (table != D_800DD190);
+    } while (table != effectTraversalDepth);
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151412BC */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_16DC80/func_151412BC.s")

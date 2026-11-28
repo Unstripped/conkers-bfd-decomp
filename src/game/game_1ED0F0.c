@@ -12,7 +12,7 @@
  */
 
 extern s32 maxPlayerIndex;
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern f32 D_800AA97C;
 extern f32 D_800AA980;
 extern f32 D_800AA984;
@@ -44,7 +44,7 @@ void func_151BFC40(Game1ED0F0Burst *burst, f32 *scale) {
     burst->field24 = 203.0f;
     burst->field28 = 414.0f;
     burst->field2C = 7;
-    secondShift = ((maxPlayerIndex >= 2) || (D_8008FD8C >= 8)) ? 1 : 0;
+    secondShift = ((maxPlayerIndex >= 2) || (playerActorCount >= 8)) ? 1 : 0;
     burst->field30 = (s32) (3 >> secondShift);
     burst->field34 = 15.0f;
     burst->field38 = (f32) D_800AA984;
@@ -56,7 +56,7 @@ void func_151BFC40(Game1ED0F0Burst *burst, f32 *scale) {
     burst->fields44[3] = 0x64;
     burst->fields44[4] = 0xC;
     burst->fields44[5] = 0x14;
-    burst->field50 = ((maxPlayerIndex >= 2) || (D_8008FD8C >= 8)) ? -1 : 0;
+    burst->field50 = ((maxPlayerIndex >= 2) || (playerActorCount >= 8)) ? -1 : 0;
 }
 void func_151BFC40(Game1ED0F0Burst *, f32 *);
 void func_151C0418(void *, u8, s32);

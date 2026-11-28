@@ -13,7 +13,7 @@
 
 s32 func_1509BE40(s32, ...);
 extern f32 D_800A08D0, D_800A08D4;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150D1530 CURRENT (2195) */
 void func_150D1530(void *arg0) {
@@ -52,7 +52,7 @@ void func_150D1530(void *arg0) {
             *(f32 *)(actor + 0x374) = -194.0f * fraction + 280.0f;
             *(f32 *)(actor + 0x348) = vertical;
             *(f32 *)(actor + 0x34C) = vertical;
-            if (D_800BE9F0 == 0x32) {
+            if (currentLevel == 0x32) {
                 savedFraction = fraction;
                 result = func_1509BE40(4, actor[0x23D] | 0x2000, 0xAC, 0x4027, 0x4035, 0x4036, 0x4037);
             } else {
@@ -84,7 +84,7 @@ void func_150D1530(void *arg0) {
             *(f32 *)(actor + 0x1A4) = 0.0f;
             *(f32 *)(actor + 0x190) = 0.0f;
         }
-        if (D_800BE9F0 == 0x32) {
+        if (currentLevel == 0x32) {
             if (func_1509BE40(1, 0x4039, 6, 0x9000)) {
                 *(s32 *)(actor + 0x84) |= 0x1000;
                 return;

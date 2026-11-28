@@ -136,7 +136,7 @@ typedef struct Game1D9F10Line {
 void *func_10022EC0(void *, const void *, u32);
 void *func_10003C40(s32, s32, s32, s32);
 extern Game1D9F10LineTexture D_80090B60[];
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151ACBD4 CURRENT (15046) */
 Game1D9F10Line *func_151ACBD4(void *arg0, s32 arg1) {
@@ -154,7 +154,7 @@ Game1D9F10Line *func_151ACBD4(void *arg0, s32 arg1) {
     s32 row;
     s32 t;
 
-    line = func_15167A68(D_800BE9F0 == 0x2C ? 0x4E : 0x2F, 0, arg1 + 0x58, 1, 0xFF, 1);
+    line = func_15167A68(currentLevel == 0x2C ? 0x4E : 0x2F, 0, arg1 + 0x58, 1, 0xFF, 1);
     if (line == NULL) {
         return NULL;
     }
@@ -178,7 +178,7 @@ Game1D9F10Line *func_151ACBD4(void *arg0, s32 arg1) {
     }
     line->step = (f32)(top - bottom) / 19;
     line->vertices = func_10003C40(0xA00, 1, 2, 0);
-    if (D_800BE9F0 == 0xB) {
+    if (currentLevel == 0xB) {
         line->texture = 0x37;
         shift = 4;
     } else {
@@ -187,7 +187,7 @@ Game1D9F10Line *func_151ACBD4(void *arg0, s32 arg1) {
     }
     r = 0xFF;
     g = 0xFF;
-    if (D_800BE9F0 == 0x39) {
+    if (currentLevel == 0x39) {
         r = 0x58;
         g = 0x4B;
         b = 0x2C;

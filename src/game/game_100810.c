@@ -18,7 +18,7 @@ void func_150D4C2C(void *arg0);
 void *func_1503195C(void *, s32, s32);
 s32 func_150D4AE0(f32 *arg0, f32 *arg1, void *arg2, s32 arg3);
 s32 func_150D5124(u8 *, s32, u32 *, s32, s32 *, s32, u16 *);
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern s32 D_800A09C0[];
 
 typedef struct Game100810Link {
@@ -119,13 +119,13 @@ void func_150D3360(void *arg0, u8 arg1, s32 arg2) {
     }
     link = *(Game100810Link **)((u8 *)object + 0x98);
     func_10022EC0(link, &owner, 0x1C);
-    if (D_8008FD8C < 5) {
+    if (playerActorCount < 5) {
         func_1000FA64(0x5B3, *(f32 *)(link->id + 0x14), *(f32 *)(link->id + 0x18),
                       *(f32 *)(link->id + 0x1C), 1000, 1000, 200, func_150D5124, (s32)link, 0x5B3, 0xC, 0);
     }
     func_1000FA64(0x5B4, *(f32 *)(link->id + 0x14), *(f32 *)(link->id + 0x18),
                   *(f32 *)(link->id + 0x1C), 1000, 1000, 200, func_150D5124, (s32)link, 0x5B4, 0xC, 0);
-    if (D_8008FD8C < 7 || *(s32 *)((u8 *)arg0 + 0x318) != 0) {
+    if (playerActorCount < 7 || *(s32 *)((u8 *)arg0 + 0x318) != 0) {
         func_1000FA64(0x5BC, *(f32 *)(link->id + 0x14), *(f32 *)(link->id + 0x18),
                       *(f32 *)(link->id + 0x1C), 1000, 1000, 200, func_150D5124, (s32)link, 0x5BC, 0xC, 0);
     }
@@ -644,7 +644,7 @@ void func_150D4C2C(void *arg0) {
     void *temp_s0;
 
     temp_s0 = *(void **)((u8 *)arg0 + 0x98);
-    if (D_8008FD8C < 5) {
+    if (playerActorCount < 5) {
         func_1000FD38((void *)&func_150D5124, temp_s0, 0x5B3);
     }
     func_1000FD38((void *)&func_150D5124, temp_s0, 0x5B4);
@@ -810,7 +810,7 @@ s32 func_150D5124(u8 *arg0, s32 arg1, u32 *arg2, s32 arg3, s32 *arg4, s32 arg5, 
             target = 16000;
             pitch = 400;
             level = 16000;
-        } else if (state[5] == 1 || D_8008FD8C >= 5) {
+        } else if (state[5] == 1 || playerActorCount >= 5) {
             target = 12000;
         } else {
             pitch = 400;

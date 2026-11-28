@@ -60,7 +60,7 @@ void func_15052F9C(u8 *, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_1505327C(u8 *, f32, f32, s32, s32);
 void *func_15072208(void *, s32);
 extern f32 D_8009FFF0;
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern s32 contactSlotMask;
 extern u8 actors[];
 extern u16 D_800D18A0;
@@ -92,7 +92,7 @@ void func_150BDB70(GameEB020Actor *arg0) {
     arg0->unk2E8 = 0;
     arg0->unk2FC = 0;
     arg0->unk2E4 = arg0->unk2E4 - (arg0->unk2E4 >> 3);
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         arg0->unk66 &= 0xFFDF;
     }
     if (arg0->unk13C != 0) {

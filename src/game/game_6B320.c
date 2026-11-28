@@ -55,7 +55,7 @@ typedef struct {
     u8 state;
 } Game6B320Slot;
 
-extern Game6B320Slot D_800C6660[];
+extern Game6B320Slot actorDebrisSlots[];
 extern u8 D_80098914[];
 extern s32 frameTicks;
 extern s8 *D_80084454[];
@@ -63,7 +63,7 @@ extern s8 *D_80084454[];
 void func_1503DF0C(s32 actorIndex, s32 type, s32 maskLow, s32 maskHigh) {
     Game6B320Slot *slot;
 
-    slot = &D_800C6660[actorIndex];
+    slot = &actorDebrisSlots[actorIndex];
     slot->maskLow |= maskLow;
     slot->maskHigh |= maskHigh;
     slot->type = type;
@@ -88,7 +88,7 @@ void func_1503DF48(s32 actorIndex) {
     s32 count;
     s32 i;
 
-    slot = &D_800C6660[actorIndex];
+    slot = &actorDebrisSlots[actorIndex];
     state = slot->state;
     if (state == 2) {
         actor = actors + actorIndex * 0x32C;
@@ -163,21 +163,21 @@ void func_1503E260(s32 actorIndex) {
     u8 *list;
     s32 count;
 
-    if (D_800C6660[actorIndex].state != 0) {
-        list = D_80084460[D_800C6660[actorIndex].type];
+    if (actorDebrisSlots[actorIndex].state != 0) {
+        list = D_80084460[actorDebrisSlots[actorIndex].type];
         if (list != 0) {
-            count = D_80098914[D_800C6660[actorIndex].type];
+            count = D_80098914[actorDebrisSlots[actorIndex].type];
             for (i = 0; i < count; i++) {
                 if (list[i] != 0xFF && func_1503E1F4(i, actorIndex) != 0) {
                     *(s32 *)(actors + actorIndex * 0x32C + 0x94) |= 1 << list[i];
                 }
             }
         }
-        D_800C6660[actorIndex].state = 0;
-        if (D_800C6660[actorIndex].bones != 0) {
-            func_10004074((s32)D_800C6660[actorIndex].bones);
+        actorDebrisSlots[actorIndex].state = 0;
+        if (actorDebrisSlots[actorIndex].bones != 0) {
+            func_10004074((s32)actorDebrisSlots[actorIndex].bones);
         }
-        D_800C6660[actorIndex].bones = 0;
+        actorDebrisSlots[actorIndex].bones = 0;
         (actors + actorIndex * 0x32C)[0x74] &= 0xFF7F;
     }
 }
@@ -208,7 +208,7 @@ void func_1503E3C4(s32 actorIndex, s32 boneIndex, s32 boneOffset, Game6B320Parti
     if (ignoreParent != 0) {
         parentIndex = -1;
     } else {
-        parentIndex = D_80084454[D_800C6660[actorIndex].type][boneIndex];
+        parentIndex = D_80084454[actorDebrisSlots[actorIndex].type][boneIndex];
     }
     if (parentIndex != -1) {
         func_150499A0(*(u8 **)(actor + 0x1D4) + (parentIndex << 6), inverse);
@@ -325,24 +325,24 @@ void func_1503E82C(s32 actorIndex) {
     f32 matrix[4][4];
 
     if (*(s32 *)((actorIndex * 0x32C) + actors + 0x1D4) != 0) {
-        count = D_80098914[D_800C6660[actorIndex].type];
-        list = D_80084454[D_800C6660[actorIndex].type];
+        count = D_80098914[actorDebrisSlots[actorIndex].type];
+        list = D_80084454[actorDebrisSlots[actorIndex].type];
         for (i = 0; i < count; i++) {
-            if ((list[i] == -2) || (D_800C6660[actorIndex].bones[i].active == 0)) {
+            if ((list[i] == -2) || (actorDebrisSlots[actorIndex].bones[i].active == 0)) {
                 continue;
             }
             bone = *(u8 **)((actorIndex * 0x32C) + actors + 0x1D4) + (i << 6);
-            parentIndex = D_80084454[D_800C6660[actorIndex].type][i];
+            parentIndex = D_80084454[actorDebrisSlots[actorIndex].type][i];
             if (parentIndex != -1) {
-                func_150A7DA0(matrix, D_800C6660[actorIndex].bones[i].position[0], D_800C6660[actorIndex].bones[i].position[1], D_800C6660[actorIndex].bones[i].position[2]);
+                func_150A7DA0(matrix, actorDebrisSlots[actorIndex].bones[i].position[0], actorDebrisSlots[actorIndex].bones[i].position[1], actorDebrisSlots[actorIndex].bones[i].position[2]);
                 func_150A7A48(matrix, *(u8 **)((actorIndex * 0x32C) + actors + 0x1D4) + (parentIndex << 6), matrix);
-                func_150A8050(bone, D_800C6660[actorIndex].bones[i].rotation[0], D_800C6660[actorIndex].bones[i].rotation[1], D_800C6660[actorIndex].bones[i].rotation[2]);
+                func_150A8050(bone, actorDebrisSlots[actorIndex].bones[i].rotation[0], actorDebrisSlots[actorIndex].bones[i].rotation[1], actorDebrisSlots[actorIndex].bones[i].rotation[2]);
                 func_150A7A48(bone, matrix, bone);
-                func_150A7CB0(matrix, D_800C6660[actorIndex].bones[i].scale[0], D_800C6660[actorIndex].bones[i].scale[1], D_800C6660[actorIndex].bones[i].scale[2]);
+                func_150A7CB0(matrix, actorDebrisSlots[actorIndex].bones[i].scale[0], actorDebrisSlots[actorIndex].bones[i].scale[1], actorDebrisSlots[actorIndex].bones[i].scale[2]);
                 func_150A7A48(matrix, bone, bone);
             } else {
-                func_150A8050(bone, D_800C6660[actorIndex].bones[i].rotation[0], D_800C6660[actorIndex].bones[i].rotation[1], D_800C6660[actorIndex].bones[i].rotation[2]);
-                func_15043EC8(bone, D_800C6660[actorIndex].bones[i].scale[0], D_800C6660[actorIndex].bones[i].scale[1], D_800C6660[actorIndex].bones[i].scale[2], D_800C6660[actorIndex].bones[i].position[0], D_800C6660[actorIndex].bones[i].position[1], D_800C6660[actorIndex].bones[i].position[2]);
+                func_150A8050(bone, actorDebrisSlots[actorIndex].bones[i].rotation[0], actorDebrisSlots[actorIndex].bones[i].rotation[1], actorDebrisSlots[actorIndex].bones[i].rotation[2]);
+                func_15043EC8(bone, actorDebrisSlots[actorIndex].bones[i].scale[0], actorDebrisSlots[actorIndex].bones[i].scale[1], actorDebrisSlots[actorIndex].bones[i].scale[2], actorDebrisSlots[actorIndex].bones[i].position[0], actorDebrisSlots[actorIndex].bones[i].position[1], actorDebrisSlots[actorIndex].bones[i].position[2]);
             }
         }
     }
@@ -353,16 +353,16 @@ void func_1503EA54(s32 actorIndex) {
     f32 dt;
     Game6B320Particle *p;
 
-    count = D_80098914[D_800C6660[actorIndex].type];
+    count = D_80098914[actorDebrisSlots[actorIndex].type];
     dt = frameTicks;
     for (i = 0; i < count; i++) {
-        if (D_800C6660[actorIndex].bones[i].active == 0) {
+        if (actorDebrisSlots[actorIndex].bones[i].active == 0) {
             continue;
         }
-        if (D_80084454[D_800C6660[actorIndex].type][i] != -1) {
+        if (D_80084454[actorDebrisSlots[actorIndex].type][i] != -1) {
             continue;
         }
-        p = &D_800C6660[actorIndex].bones[i];
+        p = &actorDebrisSlots[actorIndex].bones[i];
         p->position[0] += p->velocityX * dt;
         p->position[1] += p->velocityY * dt;
         p->position[2] += p->velocityZ * dt;
@@ -437,7 +437,7 @@ void func_1503ECA0(s32 actorIndex) {
     s32 count;
 
     func_1510F800(0);
-    slot = &D_800C6660[actorIndex];
+    slot = &actorDebrisSlots[actorIndex];
     count = D_80098914[slot->type];
     for (index = 0; index < count; index++) {
         if (slot->bones[index].active != 0) {
@@ -480,7 +480,7 @@ void func_1503EEC0(s32 actorIndex) {
     s32 timer;
 
     func_1503ECA0(actorIndex);
-    slot = &D_800C6660[actorIndex];
+    slot = &actorDebrisSlots[actorIndex];
     timer = slot->timer;
     timer -= frameTicks;
     slot->timer = timer;
@@ -511,7 +511,7 @@ void func_1503EFC4(s32 actorIndex) {
     s32 count;
     s32 i;
 
-    slot = &D_800C6660[actorIndex];
+    slot = &actorDebrisSlots[actorIndex];
     slot->timer = 0x78;
     count = D_80098914[slot->type];
     for (i = 0; i < count; i++) {
@@ -543,9 +543,9 @@ typedef struct {
 extern Game6B320EntityRecordField94 D_800CC364[];
 
 void func_1503F108(s32 actorIndex) {
-    D_800C6660[actorIndex].timer = 0x8C;
+    actorDebrisSlots[actorIndex].timer = 0x8C;
     D_800CC364[actorIndex].field_0 = 6;
-    D_800C6660[actorIndex].bones[4].velocityY = 10.0f;
+    actorDebrisSlots[actorIndex].bones[4].velocityY = 10.0f;
 }
 s32 func_1503EF4C(s32, s32, s32);
 typedef struct Game6B320TimerColumn {
@@ -581,7 +581,7 @@ void func_1503F2B0(s32 actorIndex) {
     u8 *actor;
 
     func_1503ECA0(actorIndex);
-    slot = &D_800C6660[actorIndex];
+    slot = &actorDebrisSlots[actorIndex];
     slot->timer -= frameTicks;
     if (slot->timer > 0) {
         return;

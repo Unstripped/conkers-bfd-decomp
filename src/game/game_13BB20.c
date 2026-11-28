@@ -231,7 +231,7 @@ Game13BB20Node *func_1510FD20(s32, s32);
 s32 func_1510FE30(Game13BB20Node *);
 void func_150A6760(s32);
 void func_150F33F8(s32);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern s32 D_800DBDC0;
 extern s32 D_800DBDC4;
 extern Game13BB20Node *D_800DBDC8;
@@ -262,7 +262,7 @@ void func_1510FC34(s32 arg0) {
         D_800DBE30[arg0] = index;
         func_150A6760(arg0);
     }
-    if (D_800BE9F0 == 0x3C) {
+    if (currentLevel == 0x3C) {
         func_150F33F8(arg0);
     }
 }

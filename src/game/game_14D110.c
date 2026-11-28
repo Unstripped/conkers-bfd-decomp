@@ -276,7 +276,7 @@ void func_15121490(Game14D110Actor *arg0, u16 *arg1) {
         }
     }
 }
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_151216F8(void *arg0) {
     s32 temp_v0;
@@ -288,7 +288,7 @@ void func_151216F8(void *arg0) {
             *(f32 *)((u8 *)arg0 + 0x784) = 350.0f;
             return;
         }
-        if ((temp_v0 == 0x3B) && ((D_800BE9F0 == 0x41) || (D_800BE9F0 == 0x3C))) {
+        if ((temp_v0 == 0x3B) && ((currentLevel == 0x41) || (currentLevel == 0x3C))) {
             *(f32 *)((u8 *)arg0 + 0x190) = -12.0f;
             *(f32 *)((u8 *)arg0 + 0x99C) = -28.0f;
             *(f32 *)((u8 *)arg0 + 0x784) = 106.0f;
@@ -301,7 +301,7 @@ void func_151216F8(void *arg0) {
             *(f32 *)((u8 *)arg0 + 0x99C) = 0.0f;
             return;
         }
-        if ((temp_v0 == 0x12) && (D_800BE9F0 == 0x3C)) {
+        if ((temp_v0 == 0x12) && (currentLevel == 0x3C)) {
             *(f32 *)((u8 *)arg0 + 0x190) = 10.0f;
             *(f32 *)((u8 *)arg0 + 0x784) = 180.0f;
             *(f32 *)((u8 *)arg0 + 0x99C) = 0.0f;

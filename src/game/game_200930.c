@@ -1282,7 +1282,7 @@ void func_151D5A18(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, s32
 }
 s32 func_151452C4(void *, void *, Vec3f *, f32, Vec3f *, Vec3f *, f32 *, f32 *);
 extern s32 (*D_80086C90[])(void *, void *, s32);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 s32 func_151D5B6C(void *arg0, void *arg1, void *arg2, s8 arg3, s32 arg4) {
     s32 index;
@@ -1298,7 +1298,7 @@ s32 func_151D5B6C(void *arg0, void *arg1, void *arg2, s8 arg3, s32 arg4) {
         if (actor[5] == 3) {
             continue;
         }
-        if (D_800BE9F0 != 0x23 && actor[4] == 0xFF) {
+        if (currentLevel != 0x23 && actor[4] == 0xFF) {
             continue;
         }
         if (actor == arg2) {

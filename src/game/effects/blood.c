@@ -2727,8 +2727,8 @@ void func_1515080C(BloodA24CDescriptor *, s32 *, f32 *, s32,
 extern BloodA24CLookup D_800A4258;
 extern f32 D_800A4938, D_800A493C, D_800A4940;
 extern f32 D_800A4944, D_800A4948, D_800A494C;
-extern u8 D_800BE616;
-extern s32 D_800BE9F0;
+extern u8 multiplayerActive;
+extern s32 currentLevel;
 
 void func_1513A24C(Vec3f *position, s32 *arg1, f32 *arg2, s32 arg3,
                    f32 size, u8 profile, u8 variant, u8 *actor, void *hit,
@@ -2759,7 +2759,7 @@ void func_1513A24C(Vec3f *position, s32 *arg1, f32 *arg2, s32 arg3,
     descriptor.spread = D_800A4940;
     if (profile != 1) {
         if (profile != 0xD) {
-            if (profile == 0x13 && D_800BE9F0 == 0x3C) {
+            if (profile == 0x13 && currentLevel == 0x3C) {
                 descriptor.probability = 0.0f;
             }
         } else {
@@ -2788,7 +2788,7 @@ void func_1513A24C(Vec3f *position, s32 *arg1, f32 *arg2, s32 arg3,
     {
         s32 enabled;
 
-        if (D_800BE616 != 0) {
+        if (multiplayerActive != 0) {
             enabled = 1;
         } else {
             enabled = 0;

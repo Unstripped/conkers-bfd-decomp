@@ -92,7 +92,7 @@ typedef struct GameFB600Actor {
 
 void func_15143134(f32 *, f32 *, s32);
 s32 func_15144CEC(f32 *, f32 *, f32 *, f32 *, f32 *, s32);
-extern s32 D_80082FA4;
+extern s32 renderPlayerIndex;
 extern f32 D_800A07F0[3];
 
 s32 func_150CE200(GameFB600Actor *arg0) {
@@ -113,7 +113,7 @@ s32 func_150CE200(GameFB600Actor *arg0) {
         remap->flags &= 0xFFFE;
     } else {
         func_15143134(D_800A07F0, transformed, remap->object->transform + 0xD00);
-        if (func_15144CEC(transformed, remap->center, &projectedZ, &projectedW, &scale, D_80082FA4)) {
+        if (func_15144CEC(transformed, remap->center, &projectedZ, &projectedW, &scale, renderPlayerIndex)) {
             f32 width = remap->width * scale;
             f32 height = remap->height * scale;
 
@@ -149,7 +149,7 @@ s32 func_150CE200(GameFB600Actor *arg0) {
 }
 
 void *func_10022EC0(void *, const void *, u32);
-extern s32 D_800BE620;
+extern s32 framebufferWidth;
 
 void func_150CE450(GameFB600Actor *arg0, s32 pixels) {
     s16 *columnCursor;
@@ -207,16 +207,16 @@ void func_150CE450(GameFB600Actor *arg0, s32 pixels) {
             rowMapping = &remap->rows[row];
             if (row != remap->bottom &&
                 (rowMapping[1] == rowMapping[0])) {
-                func_10022EC0((void *)(pixels + ((row * D_800BE620 + start) * 2)),
-                    (void *)(pixels + (((row + 1) * D_800BE620 + start) * 2)), (end - start) * 2 + 2);
+                func_10022EC0((void *)(pixels + ((row * framebufferWidth + start) * 2)),
+                    (void *)(pixels + (((row + 1) * framebufferWidth + start) * 2)), (end - start) * 2 + 2);
             } else {
                 pixelIndex = end;
                 if ((s32)end >= (s32)start) {
                     rowMapping = &remap->rows[row];
                     pixelCursor = remap->columns;
                     do {
-                        *(u16 *)(pixels + row * D_800BE620 * 2 + pixelIndex * 2) =
-                            ((u16 *)((u8 *)pixels + pixelCursor[pixelIndex] * 2))[*rowMapping * D_800BE620];
+                        *(u16 *)(pixels + row * framebufferWidth * 2 + pixelIndex * 2) =
+                            ((u16 *)((u8 *)pixels + pixelCursor[pixelIndex] * 2))[*rowMapping * framebufferWidth];
                         pixelIndex--;
                     } while ((s32)pixelIndex >= (s32)remap->left);
                 }

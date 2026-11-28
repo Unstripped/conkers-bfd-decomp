@@ -24,7 +24,7 @@ typedef struct {
     f32 eye_z;
 } Game14EE80Bounds;
 
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern Game14EE80Actor actors[];
 
 void func_151219D0(Game14EE80Bounds *arg0) {
@@ -46,7 +46,7 @@ void func_151219D0(Game14EE80Bounds *arg0) {
     min_x = 10000.0f;
     max_x = -10000.0f;
     sum_y = 0.0f;
-    for (i = 0; i < D_8008FD8C; i++) {
+    for (i = 0; i < playerActorCount; i++) {
         x = actors[i].x;
         if (x < min_x) {
             min_x = x;
@@ -64,12 +64,12 @@ void func_151219D0(Game14EE80Bounds *arg0) {
         }
     }
     center_z = (min_z + max_z) * 0.5f;
-    sum_y /= (f32)D_8008FD8C;
+    sum_y /= (f32)playerActorCount;
     arg0->target_x = max_x;
     arg0->target_y = sum_y + 150.0f;
     arg0->target_z = center_z;
     extent = 0.0f;
-    for (i = 0; i < D_8008FD8C; i++) {
+    for (i = 0; i < playerActorCount; i++) {
         x_extent = (actors[i].x - max_x) * 0.5f;
         if (x_extent < 0.0f) {
             x_extent = 0.0f;

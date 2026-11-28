@@ -75,7 +75,7 @@ s32 func_1509CB68(void) {
     }
     return count;
 }
-extern s32 D_800D2E4C;
+extern s32 gameFlags;
 extern s32 D_8008743C[];
 
 s32 func_1509CBD4(s32 arg0) {
@@ -85,7 +85,7 @@ s32 func_1509CBD4(s32 arg0) {
 
     for (i = 0; deps[i] != 0xFFFF; i++) {
         r = func_1509CBD4(deps[i]);
-        if (!(((u8 *)D_800D2E4C)[deps[i] >> 3] & (1 << (deps[i] & 7))) || r == 0) {
+        if (!(((u8 *)gameFlags)[deps[i] >> 3] & (1 << (deps[i] & 7))) || r == 0) {
             return 0;
         }
     }
@@ -120,7 +120,7 @@ s32 func_1509CCF4(s32 arg0) {
     var_s3 = 3;
     if (var_v1 != 0xFFFF) {
         do {
-            temp_v0 = ((s32)var_v1 >> 3) + (u8 *)D_800D2E4C;
+            temp_v0 = ((s32)var_v1 >> 3) + (u8 *)gameFlags;
             *temp_v0 |= 1 << (var_v1 & 7);
             if (*(u8 *)((u32)var_s4 + *var_s0) != (0, var_s3)) {
                 *(u8 *)((u32)var_s4 + *var_s0) = 3;
@@ -167,7 +167,7 @@ void func_1509CE64(s32 arg0, void (*arg1)(s32), s32 arg2) {
             var_s1 += 1;
             *((u8 *)&D_800D2E70 + temp_t7) = 3;
             temp_s0 = var_s1[-1];
-            temp_v0 = (u8 *)D_800D2E4C + ((s32)temp_s0 >> 3);
+            temp_v0 = (u8 *)gameFlags + ((s32)temp_s0 >> 3);
             *temp_v0 |= (u8)(1 << (temp_s0 & 7));
             var_s0 = *var_s1;
         } while (var_s0 != 0xFFFF);
@@ -270,7 +270,7 @@ s32 func_1509D08C(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
             dependency = *dependencies;
             index++;
             if (!(
-                  ((u8 *)D_800D2E4C)[dependency >> 3] & 1 << (*dependencies & 7))) {
+                  ((u8 *)gameFlags)[dependency >> 3] & 1 << (*dependencies & 7))) {
                 return 0;
             }
             dependencies++;

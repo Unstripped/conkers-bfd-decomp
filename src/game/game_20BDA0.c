@@ -158,7 +158,7 @@ extern s8 D_800BE3E0;
 extern s32 D_800BE3E4;
 extern Game20BDA0Record D_800BE3F8[];
 extern void (*D_800E0A88)(void);
-extern s8 D_800E0B94;
+extern s8 menuState;
 
 void func_151DFF38(void) {
     s32 slot;
@@ -234,7 +234,7 @@ void func_151DFF38(void) {
             if (*(u16 *)(D_8008FDD4 + 0x20) & 0x10) {
                 s32 character;
 
-                D_800E0B94 = 7;
+                menuState = 7;
                 D_800E0A88 = func_151E327C;
                 D_8008FD74 = 3;
                 D_8008FDA8 = slot;
@@ -337,7 +337,6 @@ extern u8 D_800AB858[];
 extern u8 D_800AB85C[];
 extern u8 D_800AB860[];
 extern void (*D_800E0A88)(void);
-extern s8 D_800E0B94;
 extern s8 D_800E0C00[];
 
 void func_151E1214(void) {
@@ -400,7 +399,7 @@ void func_151E1214(void) {
     }
     for (i = limit; i < 16; i++) D_8008FE44[i] = -1;
     if (alpha == 0xFF && (*(u16 *)(D_8008FDD4 + 0x20) & 0x10)) {
-        D_800E0B94 = 7;
+        menuState = 7;
         D_8008FD74 = 8;
         func_10010F30(0x500, 0x7D00, 0x40, 0, 0);
         if (D_800AB690[*(s8 *)(D_8008FDD4 + 0x42) * 10 + 2] == -1) {
@@ -437,13 +436,13 @@ void func_151E2284(void) {
     func_151E43DC();
     D_8008FD80 = 0;
 }
-extern volatile s8 D_800E0BE0[];
+extern volatile s8 modeOptions[];
 extern u8 *D_8008FDD4;
 extern s8 D_800AB690[];
 extern s8 *D_80082BBC;
 void func_151DD9E4();
 
-#define G20A_STATE ((s8 *)D_800E0BE0)
+#define G20A_STATE ((s8 *)modeOptions)
 void func_151E22BC(void) {
     s32 index;
     u8 *record;
@@ -495,11 +494,10 @@ void func_151E22BC(void) {
     func_151DD9E4();
 }
 #undef G20A_STATE
-extern volatile s8 D_800E0BE0[];
 extern u8 *D_8008FDD4;
 extern s8 D_800AB690[];
 extern s8 *D_80082BBC;
-/* Unprototyped: the raw call passes D_800E0BE0, which the callee ignores. */
+/* Unprototyped: the raw call passes modeOptions, which the callee ignores. */
 void func_150076A0();
 
 void func_151E2404(void) {
@@ -509,30 +507,30 @@ void func_151E2404(void) {
     index = D_800AB690[*(s8 *)(D_8008FDD4 + 0x42) * 10];
     record = D_80082BBC + (index * 10);
     record[0] = 0;
-    record[1] = D_800E0BE0[2];
-    record[2] = D_800E0BE0[3];
-    record[3] = D_800E0BE0[0x10];
-    record[4] = D_800E0BE0[0x11];
+    record[1] = modeOptions[2];
+    record[2] = modeOptions[3];
+    record[3] = modeOptions[0x10];
+    record[4] = modeOptions[0x11];
     switch (index) {
         case 0:
-            record[5] = D_800E0BE0[4];
+            record[5] = modeOptions[4];
             break;
         case 1:
         case 2:
-            record[5] = D_800E0BE0[0xD];
-            record[6] = D_800E0BE0[0xE];
+            record[5] = modeOptions[0xD];
+            record[6] = modeOptions[0xE];
             break;
         case 5:
         case 7:
-            record[5] = D_800E0BE0[0x12];
+            record[5] = modeOptions[0x12];
             break;
         case 8:
         case 9:
-            record[5] = D_800E0BE0[7];
-            record[6] = D_800E0BE0[0x13];
+            record[5] = modeOptions[7];
+            record[6] = modeOptions[0x13];
             break;
     }
-    record[8] = D_800E0BE0[0x16];
-    record[9] = D_800E0BE0[6];
-    func_150076A0(D_800E0BE0);
+    record[8] = modeOptions[0x16];
+    record[9] = modeOptions[6];
+    func_150076A0(modeOptions);
 }

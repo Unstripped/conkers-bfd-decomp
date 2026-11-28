@@ -33,7 +33,7 @@ s32 func_15146890(f32 *arg0, void *arg1, s32 arg2, u8 arg3) {
 }
 s32 func_151420F8();
 s32 func_150A2AEC(s32, s32, s32 *, s32);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern s32 actors;
 
 s32 func_15146970(u32 arg0, void *arg1) {
@@ -49,7 +49,7 @@ s32 func_15146970(u32 arg0, void *arg1) {
     case 0:
         return 0;
     case 1:
-        if (D_800BE9F0 == 4) {
+        if (currentLevel == 4) {
             if (func_151420F8(arg1) != 0) {
                 return 6;
             }

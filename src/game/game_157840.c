@@ -23,7 +23,7 @@ typedef struct Game157840Record {
 void func_100226F0(void *, s32);
 extern s32 maxPlayerIndex;
 extern Game157840Record D_80089590[];
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern u8 D_800DC0C0;
 extern Game157840Record D_800DC200[4][4];
 
@@ -39,7 +39,7 @@ void func_1512ABF8(void) {
                 *(s16 *)&D_800DC200[row][column].bytes[0] = *(s16 *)&D_800DC200[row][column].bytes[0] * 0.5f;
                 *(s16 *)&D_800DC200[row][column].bytes[2] = *(s16 *)&D_800DC200[row][column].bytes[2] * 0.5f;
             }
-            if ((D_800BE9F0 == 0x1B) || (D_800BE9F0 == 0x1E)) {
+            if ((currentLevel == 0x1B) || (currentLevel == 0x1E)) {
                 *(s16 *)&D_800DC200[row][column].bytes[0] = *(s16 *)&D_800DC200[row][column].bytes[0] * 0.75f;
                 *(s16 *)&D_800DC200[row][column].bytes[2] = *(s16 *)&D_800DC200[row][column].bytes[2] * 0.75f;
             }
@@ -50,7 +50,7 @@ void func_1512ABF8(void) {
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_157840/func_1512AD54.s")
 void func_1512AD54(void *);
-extern u8 D_800BEAC0;
+extern u8 gamePaused;
 extern u8 D_800C3671;
 
 void func_1512B100(void *arg0) {
@@ -60,7 +60,7 @@ void func_1512B100(void *arg0) {
 
     base = (u8 *)arg0;
     state = *(s32 *)(base + 0x2C);
-    if ((state & ~0x100) && (D_800BEAC0 == 0) && (D_800C3671 == 0)) {
+    if ((state & ~0x100) && (gamePaused == 0) && (D_800C3671 == 0)) {
         if (state != 0x40) {
             flags = *(s32 *)(base + 0x84);
             if ((flags & 8) && !(flags & 0x200) && (*(u8 *)(base + 0x23C) == 0)) {
@@ -108,7 +108,7 @@ void func_1512B1B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     index = start;
     if (index < radius) {
         do {
-            if (*(f32 *)(D_800BE628 + arg0[0x23D] * 0x180 + 0x2C) < (f32)(arg1 - index)) {
+            if (*(f32 *)(renderViews + arg0[0x23D] * 0x180 + 0x2C) < (f32)(arg1 - index)) {
                 packed = *(u16 *)(*(u8 **)(arg0 + 0x8BC) + arg1 * 2 + -(index * 2));
                 entry = (s32 *)(D_80089630 + ((packed >> 13) * 8));
                 arg2 = arg3 - ((u32)(entry[1] + (((packed >> 2) & 0x7FF) << entry[0])) >> 3);
@@ -124,7 +124,7 @@ void func_1512B1B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     if (start < radius) {
         do {
-            if ((f32)(arg1 + index) < *(f32 *)(D_800BE628 + arg0[0x23D] * 0x180 + 0x30)) {
+            if ((f32)(arg1 + index) < *(f32 *)(renderViews + arg0[0x23D] * 0x180 + 0x30)) {
                 packed = *(u16 *)(*(u8 **)(arg0 + 0x8BC) + arg1 * 2 + index * 2);
                 entry = (s32 *)(D_80089630 + ((packed >> 13) * 8));
                 arg2 = arg3 - ((u32)(entry[1] + (((packed >> 2) & 0x7FF) << entry[0])) >> 3);
@@ -146,7 +146,7 @@ s32 func_1512B53C(u8 *arg0) {
         s32 i;
 
         *(s16 *)(arg0 + 0x5F8) = 1;
-        for (i = 0; i < D_800BE628[arg0[0x23D]].width; i++) {
+        for (i = 0; i < renderViews[arg0[0x23D]].width; i++) {
             (*(u16 **)(arg0 + 0x8BC))[i] = 0xFFFC;
         }
         *(f32 *)(arg0 + 0x60C) = 0.0f;
@@ -362,7 +362,7 @@ void func_1512BB10(u8 *arg0) {
         } else if (*(f32 *) (arg0 + 0x374) > 580.0f) {
             *(f32 *) (arg0 + 0x94C) = 70.0f;
             *(f32 *) (arg0 + 0x950) = 140.0f;
-        } else if (D_800BE9F0 == 0x31 && arg0[0x23E] == 3) {
+        } else if (currentLevel == 0x31 && arg0[0x23E] == 3) {
             flag = 1;
             *(f32 *) (arg0 + 0x94C) = 20.0f;
             *(f32 *) (arg0 + 0x950) = 50.0f;
@@ -408,7 +408,7 @@ void func_1512BB10(u8 *arg0) {
         probe.floor180 = *(f32 *) (arg0 + 0x354);
         probe.field20 = 0.0f;
         probe.field40 = *(f32 *) (arg0 + 0x37C);
-        if ((*(s32 *) (arg0 + 0x84) & 0x80000000) || D_800BE9F0 == 0x37) {
+        if ((*(s32 *) (arg0 + 0x84) & 0x80000000) || currentLevel == 0x37) {
             D_80089120[2] = 0;
         }
         if (*(s32 *) (arg0 + 0x84) & 0x10000) {
@@ -449,7 +449,7 @@ void func_1512BB10(u8 *arg0) {
             }
         }
         *(f32 *) (arg0 + 0x300) = probe.z;
-        if (D_800BE9F0 != 0x1B && flags != 0 && *(s32 *) (arg0 + 0x2C) != 0x100) {
+        if (currentLevel != 0x1B && flags != 0 && *(s32 *) (arg0 + 0x2C) != 0x100) {
             f32 height;
             func_1510E8BC(0, 0, &height, 0, 0, 0, *(f32 *) (arg0 + 0x2F8), *(f32 *) (arg0 + 0x2FC),
                           *(f32 *) (arg0 + 0x300), *(f32 *) (arg0 + 0x308), 0, 0, D_800A3690,

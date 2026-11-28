@@ -151,7 +151,7 @@ typedef struct ESBBeamState {
 
 extern f32 D_800AAC40, D_800AAC44, D_800AAC48, D_800AAC4C;
 extern u8 defaultVertexColors;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 struct Sight8FCCVector;
 void *func_10022EC0(void *, const void *, u32);
 void func_1510F800(s32);
@@ -273,7 +273,7 @@ s32 sightBeamSpawn(f32 *startPosition, s16 *startTriangle, f32 *endPosition, s16
     desc.field18 = 20.0f;
     desc.start = *(Vec3f *)startPosition;
     desc.end = *(Vec3f *)endPosition;
-    desc.options = ((D_800BE9F0 == 0x36) ? 0 : 0x02000000) | 0x006C0000 | 0x40000000;
+    desc.options = ((currentLevel == 0x36) ? 0 : 0x02000000) | 0x006C0000 | 0x40000000;
     desc.channels[0] = 0xFF;
     desc.channels[1] = 0xFF;
     desc.channels[2] = 0;
@@ -1243,7 +1243,7 @@ void func_151C9BA0(u8 *camera, s32 mode) {
         func_151CCE94((struct SightSpawnOwner *)camera);
         break;
     case 0x1B:
-        if (D_800BE9F0 == 0x27) {
+        if (currentLevel == 0x27) {
             func_151C9DE8((s32)camera, 1, -1, 0xFF, 1);
             break;
         }
@@ -1282,7 +1282,7 @@ void func_151C9DE8(s32 arg0, u8 arg1, s8 arg2, u8 arg3, s32 arg4) {
     func_151CCF08(arg0, arg1, arg2, arg3);
     func_150BDE90(arg0, arg3, arg4);
     func_151CB5FC(arg0, 2, arg1, arg2, arg3);
-    if (D_800BE9F0 == 0x27) {
+    if (currentLevel == 0x27) {
         D_8008CD00 = 1;
     }
 }
@@ -1565,8 +1565,8 @@ void func_151CAB78(u8 *arg0, u8 arg1) {
     }
 }
 void *func_1515FF74(void *, s32, u8, s32);
-extern s32 D_800BE620;
-extern u8 D_800BE616;
+extern s32 framebufferWidth;
+extern u8 multiplayerActive;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151CAD28 CURRENT (5806) */
 void func_151CAD28(u8 *arg0, s32 arg1) {
@@ -1691,16 +1691,16 @@ void func_151CAD28(u8 *arg0, s32 arg1) {
     else mode = 0;
     object = func_1515548C(&spawn, mode, 0, 0, 0x58, 0xFF, 1);
     if (object != NULL) func_10022EC0((u8 *)object + 0x70, &payload, 0x58);
-    if (D_800BE616 == 0) {
+    if (multiplayerActive == 0) {
         warp.owner = arg0;
-        warp.screen = &D_800BE628[arg0[0x23D]];
+        warp.screen = &renderViews[arg0[0x23D]];
         warp.x = (s32)(warp.screen->center_x - 12.0f);
         icon.type = 0xE;
         icon.color = -1;
         icon.flags = 1;
         icon.time = 0x12C;
         icon.enabled = 1;
-        warp.y = (s32)(warp.screen->center_y - 12.0f) * D_800BE620;
+        warp.y = (s32)(warp.screen->center_y - 12.0f) * framebufferWidth;
         object = func_1515FF74(&icon, 0x498, 0xFF, 1);
         if (object != NULL) {
             warp.pixels = (u8 *)object + 0x30;
@@ -1723,8 +1723,7 @@ f32 func_15145A0C(f32, f32, f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 extern f32 D_800AAE9C, D_800AAEA0, D_800AAEA4;
-extern s32 D_800BE620;
-extern u8 D_800BEAC0, D_800BEAC1, D_800BEAC2;
+extern u8 gamePaused, pauseRequested, D_800BEAC2;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151CB110 CURRENT (8774) */
 void func_151CB110(u8 *arg0, u16 *arg1) {
@@ -1759,7 +1758,7 @@ void func_151CB110(u8 *arg0, u16 *arg1) {
     s32 sourceTop;
     s32 sourceLeft;
 
-    if ((D_800BEAC0 == 0) && (D_800BEAC1 == 0)) {
+    if ((gamePaused == 0) && (pauseRequested == 0)) {
         copyRow = 0;
         copyDestination = 0;
         state = (SightWarpState *)(arg0 + 0x18);
@@ -1770,7 +1769,7 @@ void func_151CB110(u8 *arg0, u16 *arg1) {
                 func_10022EC0(state->pixels + copyDestination, arg1 + copySource, 0x30U);
                 copyRow++;
                 copyDestination += 0x18;
-                copySource += D_800BE620;
+                copySource += framebufferWidth;
             } while (copyRow != 0x18);
             for (y = -1.0f; y < 0.0f; y += D_800AAEA4) {
                 savedY = y;
@@ -1779,8 +1778,8 @@ void func_151CB110(u8 *arg0, u16 *arg1) {
                 if (radius != 0.0f) {
                     offset = y * 12.0f;
                     x = -radius;
-                    savedTop = top = (s32)(*(f32 *)(center + 0x38) + offset) * D_800BE620;
-                    savedBottom = bottom = (s32)(*(f32 *)(center + 0x38) - offset) * D_800BE620;
+                    savedTop = top = (s32)(*(f32 *)(center + 0x38) + offset) * framebufferWidth;
+                    savedBottom = bottom = (s32)(*(f32 *)(center + 0x38) - offset) * framebufferWidth;
                     if (x < 0.0f) {
                         scale = 1.0f - (1.0f - radius * D_800AAE9C);
                         do {
@@ -2434,13 +2433,12 @@ typedef struct SightSpawnOwner {
     u8 type;
 } SightSpawnOwner;
 
-extern u8 D_800BE616;
 
 void func_151CCE94(SightSpawnOwner *arg0) {
     void *object;
     SightSpawnOwner *owner;
 
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         owner = arg0;
         object = func_151A4FD0(0, 0, 0, 0xFF, 0, arg0->type, 1, 4);
         if (object != 0) {

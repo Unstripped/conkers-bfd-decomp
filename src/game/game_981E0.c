@@ -323,7 +323,7 @@ void func_1506B5E4(void) {
     *(f32 *)(*(u8 **)(currentActor + 0x2D0) + 0x10) = 0.0f;
 }
 void func_1506E8D8(void);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern u8 D_80099AB4[];
 extern u8 D_80099ABC[];
 extern f32 D_80099C38;
@@ -337,7 +337,7 @@ void func_1506B634(s32 count) {
     choice = roll;
     record = *(u8 **)(currentActor + 0x31C);
     if (record[0x16] != 0) {
-        if ((D_800BE9F0 == 0x29) && ((roll & 0xFF) == 7)) {
+        if ((currentLevel == 0x29) && ((roll & 0xFF) == 7)) {
             choice = 0;
         }
         *(s16 *)(record + 0xE) = D_80099ABC[choice];
@@ -994,12 +994,11 @@ void func_1506DD6C(void) {
 }
 void func_1506DDB8(void) {
 }
-extern s32 D_800BE9F0;
 extern s32 func_15178E50(s32 arg0);
 void func_1516EED4(s32 arg0, s32 arg1, u8 arg2, s32 arg3);
 
 void func_1506DDC0(void) {
-    if (func_15178E50(D_800BE9F0) != 0) {
+    if (func_15178E50(currentLevel) != 0) {
         func_1516EED4(currentActorIndex, commandArg, 0xFF, 0);
     }
 }
@@ -2026,7 +2025,6 @@ void func_150700E4(s32 unused) {
 void func_15070114(s32 unused) {
     func_151937F4(currentActor, 0xFF, 1);
 }
-extern s32 D_800BE9F0;
 void func_151C0698(u8 *, s32, s32 *, s32, s32, s32);
 void func_15070144(s32 unused) {
     struct { s32 flags; u8 *owner; s32 zero8; s32 zeroC; } packet;
@@ -2038,7 +2036,7 @@ void func_15070144(s32 unused) {
     packet.zero8 = 0;
     packet.zeroC = 0;
     packet.owner = owner;
-    if (D_800BE9F0 == 0x2B) {
+    if (currentLevel == 0x2B) {
         var_v0 = 3;
     } else {
         var_v0 = 0;
@@ -2092,7 +2090,7 @@ void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u
 extern Game981E0CopiedVector D_80099B70, D_80099B7C;
 extern f32 D_80099EA4, D_80099EA8;
 extern s8 D_800E0BCE[];
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15070300 CURRENT (3564) */
 void func_15070300(s32 arg0) {
@@ -2140,7 +2138,7 @@ void func_15070300(s32 arg0) {
     if (partner != NULL) {
         func_151C1FB8(partner);
     }
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         if ((*(u8 **)(currentActor + 0x31C))[0x128] & 0x10) {
             commandArg = 10;
             mode = 2;
@@ -3010,7 +3008,6 @@ void func_1505F188(u32);
 s32 func_15082A44(Game72420Entry *, s32, s32, s32, s32);
 extern Game72420Entry *D_800D20FC;
 extern u8 *D_800D210C;
-extern u8 D_800BE616;
 
 void func_15072420(void) {
     u8 *object;
@@ -3053,10 +3050,10 @@ void func_15072420(void) {
                 actor->x = ((Game72420Actor *)currentActor)->x;
                 actor->y = ((Game72420Actor *)currentActor)->y;
                 actor->z = ((Game72420Actor *)currentActor)->z;
-                if (D_800BE616 != 0 && ((Game72420Actor *)currentActor)->kind == 0x53) {
+                if (multiplayerActive != 0 && ((Game72420Actor *)currentActor)->kind == 0x53) {
                     ((Game72420Actor *)currentActor)->child = actor - (Game72420Actor *)&actors;
                 }
-                if (D_800BE9F0 == 0x3F && actor->kind == 0x16) {
+                if (currentLevel == 0x3F && actor->kind == 0x16) {
                     actor->flags |= 2;
                 }
             }
@@ -3065,7 +3062,6 @@ void func_15072420(void) {
 }
 struct Game1E3050Data;
 void func_151B5BA0(struct Game1E3050Data *, struct Game1E3050Data *);
-extern u8 D_800BE616;
 
 void func_1507266C(void) {
     typedef struct {
@@ -3077,7 +3073,7 @@ void func_1507266C(void) {
     ActorSlot *slots;
 
     slots = (ActorSlot *)&actors;
-    if ((D_800BE616 == 0) && (*(u8 *)((u8 *)currentActor + 0x222) == 0)) {
+    if ((multiplayerActive == 0) && (*(u8 *)((u8 *)currentActor + 0x222) == 0)) {
         return;
     }
     value = commandArg;
@@ -3739,7 +3735,7 @@ void func_150746F0(void)
   u8 temp_v1;
   struct127 *new_var;
   target = 0;
-  if (D_800BE616 != 0)
+  if (multiplayerActive != 0)
   {
     target = (struct127 *)currentActor;
   }
@@ -3837,7 +3833,7 @@ void func_1507490C(void) {
         }
     }
 }
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 
 void func_15074980(void) {
     f32 range;
@@ -3845,7 +3841,7 @@ void func_15074980(void) {
     void *state;
 
     range = (f32)(commandArg * 8);
-    for (i = 0; i < D_8008FD8C; i++) {
+    for (i = 0; i < playerActorCount; i++) {
         if (func_1505A72C(currentActor, (u8 *)&actors + i * 0x32C) < range) {
             state = *(void **)((u8 *)&actors + i * 0x32C + 0x31C);
             if (state != 0) {

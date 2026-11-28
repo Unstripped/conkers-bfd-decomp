@@ -177,8 +177,8 @@ void func_150E3514(u8 *arg0) {
     func_1516972C(arg0);
 }
 extern u8 effectListHeads[];
-extern s8 D_800DD190;
-extern s32 D_800DD198;
+extern s8 effectTraversalDepth;
+extern s32 effectTraversalNext;
 
 void func_150E35DC(s32 arg0) {
     u8 *block;
@@ -188,15 +188,15 @@ void func_150E35DC(s32 arg0) {
     for (block = effectListHeads, end = effectListHeads + 0x340; block != end; block += 0x1A0) {
         u8 *node = *(u8 **)(block + 0x9C);
 
-        D_800DD190 += 1;
+        effectTraversalDepth += 1;
         while (node != 0) {
-            ((u8 **)&D_800DD198)[D_800DD190] = *(u8 **)(node + 8);
+            ((u8 **)&effectTraversalNext)[effectTraversalDepth] = *(u8 **)(node + 8);
             if ((arg0 == -1) || (arg0 == node[0x48])) {
                 func_150E3514(node);
             }
-            node = ((u8 **)&D_800DD198)[D_800DD190];
+            node = ((u8 **)&effectTraversalNext)[effectTraversalDepth];
         }
-        D_800DD190 -= 1;
+        effectTraversalDepth -= 1;
     }
 }
 

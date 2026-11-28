@@ -19,14 +19,14 @@ extern u8 D_800DCD30[4][3];
 extern u8 D_800DCD3C;
 extern u8 D_800DCD3D;
 extern u8 D_800DCD40[0x38];
-extern void *D_800DCD78;
+extern void *lightList;
 extern s32 D_800DCD7C;
 extern s32 pointType15List;
 extern s32 pointType24List;
 
 void func_150091D0(void) {
     s32 i;
-    D_800DCD78 = 0;
+    lightList = 0;
     D_800DCD7C = 1;
     pointType15List = 0;
     pointType24List = 0;
@@ -482,7 +482,7 @@ typedef struct Game36680LightAttachment {
 
 s32 func_150B060C(u8, void *);
 extern Game36680SixIndices D_80082BEC;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_1500A6D8(s32 light, s32 effectId) {
     Game36680LightDescriptor descriptor;
@@ -491,7 +491,7 @@ void func_1500A6D8(s32 light, s32 effectId) {
     Game36680SixIndices indices = D_80082BEC;
     void *result;
 
-    row = (D_800BE9F0 == 6) ? 1 : 0;
+    row = (currentLevel == 6) ? 1 : 0;
     if (func_150B060C(indices.bytes[row * 3 + effectId - 0x49], &attachment) != 0) {
         descriptor.flags = 0;
         descriptor.updateIndex = 0x17;
@@ -753,7 +753,7 @@ typedef struct Game36680RecordHeader {
     u16 count;
 } Game36680RecordHeader;
 
-extern Game36680RecordHeader *D_800B0DF0;
+extern Game36680RecordHeader *levelSettings;
 extern Game36680Record *D_800DDD18;
 s32 func_151EF610(void);
 
@@ -761,8 +761,8 @@ u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
                   s16 posZ, s32 jitter, u8 alpha, s32 arg8) {
     s16 scale;
 
-    if (recordIndex >= D_800B0DF0->count - 1) {
-        return D_800B0DF0->count - 1;
+    if (recordIndex >= levelSettings->count - 1) {
+        return levelSettings->count - 1;
     }
     D_800DDD18[recordIndex].x = posX;
     D_800DDD18[recordIndex].y = posY;
@@ -1010,14 +1010,14 @@ void func_1500BEC0(void) {
     u8 *frames;
 
     func_1500BE68();
-    if (D_800B0DF0->count != 0 && (D_800BE9F0 != 6 || D_80038080 != 0) && D_800BE9F0 != 0x1D) {
+    if (levelSettings->count != 0 && (currentLevel != 6 || D_80038080 != 0) && currentLevel != 0x1D) {
         i = 0;
         choice = (Game36680ResourceChoice *)D_800BE4A0;
         for (; i < 15; i++) {
             func_1500AD84(i, choice->id, choice->flags);
             choice++;
         }
-        D_800DDD18 = func_10003C40(D_800B0DF0->count * 14, 1, 2, 0);
+        D_800DDD18 = func_10003C40(levelSettings->count * 14, 1, 2, 0);
         func_1510F800(0);
         if (D_800DBE5C != 0) {
             for (i = 0; i < D_800DBE4C; i++) {

@@ -12,7 +12,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_1507EB80(u8 *arg0, s32 *arg1, u8 arg2) {
     s32 temp_v0;
@@ -227,17 +227,17 @@ void func_1507EFD0(void) {
             choice = 0xA;
         } else if (func_1503195C(currentActor, 0x17, 0, -1) != 0) {
             choice = 6;
-        } else if (D_800BE9F0 == 0x31) {
+        } else if (currentLevel == 0x31) {
             if (D_800D18C0 & 4) {
                 choice = 8;
             } else {
                 choice = 7;
             }
-        } else if (*((u8 *)currentActor + 4) == 0x96 || D_800BE9F0 == 0x10 ||
-                   D_800BE9F0 == 0x1B || D_800BE9F0 == 0x1E || D_800BE9F0 == 0x26 ||
-                   D_800BE9F0 == 0x2F || D_800BE9F0 == 0xE || D_800BE9F0 == 0x28 ||
-                   D_800BE9F0 == 0x23 || D_800BE9F0 == 0x1C || D_800BE9F0 == 0x36 ||
-                   D_800BE9F0 == 0x3A) {
+        } else if (*((u8 *)currentActor + 4) == 0x96 || currentLevel == 0x10 ||
+                   currentLevel == 0x1B || currentLevel == 0x1E || currentLevel == 0x26 ||
+                   currentLevel == 0x2F || currentLevel == 0xE || currentLevel == 0x28 ||
+                   currentLevel == 0x23 || currentLevel == 0x1C || currentLevel == 0x36 ||
+                   currentLevel == 0x3A) {
             choice = 2;
         } else if (D_800D18C0 != 0) {
             if (D_800D18C0 & 1) {
@@ -334,7 +334,7 @@ s32 func_1507F4C0(s32 arg0) {
         base = 0xB4;
         range = 0x3C;
     } else {
-        if (D_800BE9F0 == 0x31) {
+        if (currentLevel == 0x31) {
             return 0;
         }
         base = 0;

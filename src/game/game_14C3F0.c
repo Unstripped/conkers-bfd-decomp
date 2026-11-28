@@ -100,7 +100,7 @@ void func_1511EF40(u8 *arg0) {
 
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_1511490C();
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_1511F31C(u8 *arg0) {
     u8 transform[0x48];
@@ -111,7 +111,7 @@ void func_1511F31C(u8 *arg0) {
     u16 type;
 
     type = *(u16 *)(arg0 + 0x3E);
-    if ((*(u16 *)(arg0 + 0x54) == 0x8005) && (D_800BE9F0 == 0x35)) {
+    if ((*(u16 *)(arg0 + 0x54) == 0x8005) && (currentLevel == 0x35)) {
         object = func_151149AC(type);
         if (object != 0) {
             func_1511490C(transform, object);

@@ -486,7 +486,7 @@ u32 *func_1515E544(u32 *, s32, u8, u8, s32);
 Game5D2C0Command *func_15035D6C(Game5D2C0Command *, u8 *, s32, s32, s32);
 extern u8 D_80082FC0[];
 extern u8 D_80083140[];
-extern u8 *D_800B0DF0;
+extern u8 *levelSettings;
 extern s32 D_800BE9C8[];
 extern s32 D_800BEBA4;
 extern u8 actors[];
@@ -533,14 +533,14 @@ s32 func_150311C4(Game5D2C0Command *dl, u8 *arg1, u8 *arg2, s32 view, s32 altern
         return (s32)dl;
     }
     func_1502D54C((arg2 - actors) / 0x32C, color);
-    if (*(s16 *)(D_800B0DF0 + 0x3E) != 0) {
+    if (*(s16 *)(levelSettings + 0x3E) != 0) {
         func_1502D630(actors + ((arg2 - actors) / 0x32C) * 0x32C, color, view);
     } else {
         color[3] = 0xFF;
     }
     func_1502CC34(arg2, view, alpha, color, &primR, &primG, &primB, &envR, &envG, &envB, &fogR, &fogG, &fogB, &fogA);
     enabled = 1;
-    fogMode = *(s16 *)(D_800B0DF0 + 0x3E);
+    fogMode = *(s16 *)(levelSettings + 0x3E);
     kind = arg2[0x66] & 0xC;
     if (kind == 0xC) {
         { Game5D2C0Command *g = dl++; g->w0 = 0xD9FFFFFF; g->w1 = 0x20000; }
@@ -1181,12 +1181,12 @@ s32 func_150339C8(GameCoreNode *node, struct127 *actor) {
     return 0;
 }
 void func_1508B20C(f32, f32, f32, s32);
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 s32 func_15033AD8(GameCoreNode *node, struct127 *actor) {
     s32 timer;
 
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         func_1508B20C(actor->x_position,
                       actor->y_position,
                       actor->z_position, 0x44610000);

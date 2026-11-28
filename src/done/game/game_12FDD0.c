@@ -32,7 +32,7 @@ s32 func_1510F8CC(s32);
 void *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32,
     u8, u8, s32, s32, s32, u8, s32);
 extern f32 D_800A2340;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void *func_15102920(f32 arg0, u8 arg1, s32 arg2, f32 *arg3, s16 arg4, u8 arg5, u8 arg6, s32 arg7, u8 arg8, s32 arg9) {
     void *result;
@@ -45,7 +45,7 @@ void *func_15102920(f32 arg0, u8 arg1, s32 arg2, f32 *arg3, s16 arg4, u8 arg5, u
     particle.field24 = 0x19;
     temp_v0 = func_1510F8CC(arg7);
     particle.kind = 0x5C;
-    switch (D_800BE9F0) {
+    switch (currentLevel) {
     case 0x36:
         if (temp_v0 == 9) {
             return 0;
@@ -68,7 +68,7 @@ void *func_15102920(f32 arg0, u8 arg1, s32 arg2, f32 *arg3, s16 arg4, u8 arg5, u
     }
     particle.field8 = 0;
     particle.fieldC = 0;
-    if (D_800BE9F0 == 0x36) {
+    if (currentLevel == 0x36) {
         particle.field10 = (s32)arg1 >> 1;
     } else {
         particle.field10 = arg1;

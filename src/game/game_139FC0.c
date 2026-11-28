@@ -328,7 +328,7 @@ u8 *func_1510D374(s32 resourceIndex) {
 void func_10004074(s32);
 void func_10006240(s32, void *, s32);
 void func_150AD770(void);
-extern s32 D_8003809C, D_8003C8E0;
+extern s32 D_8003809C, activityCode;
 extern s32 D_800B0E58[];
 extern s8 D_800BC448[];
 extern s32 D_800D9F58, D_800D9F5C, D_800DBDBC;
@@ -353,7 +353,7 @@ void func_1510D404(void) {
         D_800D9F58 = 0xFFFF;
         D_800D9F5C = -1;
         if (start < 0 || end >= 0x1E53) {
-            D_8003C8E0 = 0x0C000046;
+            activityCode = 0x0C000046;
             func_150AD770();
         }
         D_800DBDBC = -1;

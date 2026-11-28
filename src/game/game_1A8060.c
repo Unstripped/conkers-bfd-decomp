@@ -50,7 +50,7 @@ extern s32 D_800D19A0[];
 extern s32 *D_800C4020[];
 extern u8 drawBufferIndex;
 extern s32 frameTicks;
-extern u8 D_800BEAC0;
+extern u8 gamePaused;
 void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
 void func_10023D20(void *, s32);
@@ -143,7 +143,7 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
         type = kind;
         if (actors[arg2].unk28C[index][drawBufferIndex] == 0 || D_800D19A0[type] == 0) {
             if (arg0 == blend->cur) {
-                if (D_800BEAC0 == 0) {
+                if (gamePaused == 0) {
                     blend->blend += blend->rate * frameTicks;
                 }
                 if (blend->blend > 1.0f) {
@@ -211,7 +211,7 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
             return -1;
         }
     }
-    if (D_800BEAC0 == 0) {
+    if (gamePaused == 0) {
         blend->blend += blend->rate * frameTicks;
     }
     if (blend->blend > 1.0f) {

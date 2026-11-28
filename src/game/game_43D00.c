@@ -54,7 +54,7 @@ void func_15016850(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_43D00/func_150169A0.s")
 void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern u8 D_800D2101;
 extern u8 *pathPointCounts;
 typedef struct Game43D00Entry {
@@ -73,7 +73,7 @@ void func_15017114(s32 arg0) {
     pathPointCounts = func_10003C40(count * sizeof(*pathPointCounts), 1, 0, 0);
     func_100226F0(pathPointTables, count * sizeof(*pathPointTables));
     func_100226F0(pathPointCounts, count * sizeof(*pathPointCounts));
-    for (index = 0; index < D_8008FD8C; index++) {
+    for (index = 0; index < playerActorCount; index++) {
         pathPointTables[index] = func_10003C40(0x10, 1, 2, 0);
         func_100226F0(pathPointTables[index], 0x10);
         pathPointCounts[index] = 2;

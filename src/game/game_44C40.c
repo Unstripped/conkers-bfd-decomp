@@ -18,7 +18,7 @@ extern f32 D_800D2DB0;
 extern s8 D_800D2E41;
 extern s8 D_800D2E42;
 extern s8 D_800D2E44;
-extern void *D_800D2E4C;
+extern void *gameFlags;
 extern u8 D_800D2E50[];
 extern u8 D_800D2E60[];
 extern u8 D_800D2E70[];
@@ -27,7 +27,7 @@ extern s32 D_800D3858;
 
 void func_15017790(void) {
     func_1509C120();
-    func_100226F0(D_800D2E4C, 0x1B);
+    func_100226F0(gameFlags, 0x1B);
     func_100226F0(D_800D2E50, 0x10);
     func_100226F0(D_800D2E60, 9);
     func_100226F0(D_800D2E70, 0xCC);
@@ -50,7 +50,7 @@ typedef struct Game44C40Node {
 
 void func_1509B4A0(s16, s32);
 Game44C40Node *func_1509B704(s16);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern u8 D_800D2F3C;
 extern s16 *D_800D2F40;
 
@@ -65,14 +65,14 @@ void func_15017868(void) {
         do {
             node = func_1509B704(*(s16 *) ((u8 *) D_800D2F40 + offset));
             if ((node != 0) && (node->flags & 0x1000)) {
-                node->value = (s16) D_800BE9F0;
+                node->value = (s16) currentLevel;
             }
             index += 1;
             offset += 2;
         } while (index < (s32) D_800D2F3C);
     }
     func_1509BA04(0);
-    func_1509B4A0(*(s16 *) ((u8 *) &D_800BE9F0 + 2), 1);
+    func_1509B4A0(*(s16 *) ((u8 *) &currentLevel + 2), 1);
 }
 typedef struct Game44C40Entry {
     u8 pad0[0x15];
@@ -154,7 +154,7 @@ typedef struct M6A3D0Cell {
 
 void func_150A0D14(void *);
 void func_15017FA4();
-extern M6A3D0Cell *D_800D309C;
+extern M6A3D0Cell *scenePointBounds;
 extern u64 D_800D30A0[];
 extern u64 D_800D30B8[];
 
@@ -167,10 +167,10 @@ void boundsBuildOverlapMasks(Game44C40Entry *arg0, s32 arg1) {
     u64 maskI;
     u64 maskJ;
 
-    D_800D309C = func_10003C40(arg1 * sizeof(M6A3D0Cell), 1, 1, 0);
+    scenePointBounds = func_10003C40(arg1 * sizeof(M6A3D0Cell), 1, 1, 0);
     for (i = 0; i < arg1; i++) {
         func_150A0D14(&arg0[i]);
-        func_15017FA4(&arg0[i], &D_800D309C[i]);
+        func_15017FA4(&arg0[i], &scenePointBounds[i]);
     }
     func_100226F0(D_800D30A0, sizeof(u64) * 3);
     for (i = 0; i < arg1; i++) {
@@ -190,24 +190,24 @@ void boundsBuildOverlapMasks(Game44C40Entry *arg0, s32 arg1) {
     maskI = 1;
     for (i = 0; i < arg1; i++) {
         bitsJ = D_800D30B8;
-        D_800D309C[i].count = 0;
+        scenePointBounds[i].count = 0;
         if (*bitsI & maskI) {
-            dst = (u64 *)&D_800D309C[i];
+            dst = (u64 *)&scenePointBounds[i];
             maskJ = 1;
-            func_100226F0(D_800D309C[i].mask, sizeof(u64) * 3);
+            func_100226F0(scenePointBounds[i].mask, sizeof(u64) * 3);
             for (j = 0; j < arg1; j++) {
                 if (*bitsJ & maskJ) {
-                    if (((D_800D309C[i].minX <= D_800D309C[j].minX && D_800D309C[j].minX < D_800D309C[i].maxX) ||
-                         (D_800D309C[j].minX < D_800D309C[i].minX && D_800D309C[i].minX < D_800D309C[j].maxX) ||
-                         (D_800D309C[i].minX < D_800D309C[j].maxX && D_800D309C[j].maxX < D_800D309C[i].maxX)) &&
-                        ((D_800D309C[i].minY <= D_800D309C[j].minY && D_800D309C[j].minY < D_800D309C[i].maxY) ||
-                         (D_800D309C[j].minY < D_800D309C[i].minY && D_800D309C[i].minY < D_800D309C[j].maxY) ||
-                         (D_800D309C[i].minY < D_800D309C[j].maxY && D_800D309C[j].maxY < D_800D309C[i].maxY)) &&
-                        ((D_800D309C[i].minZ <= D_800D309C[j].minZ && D_800D309C[j].minZ < D_800D309C[i].maxZ) ||
-                         (D_800D309C[j].minZ < D_800D309C[i].minZ && D_800D309C[i].minZ < D_800D309C[j].maxZ) ||
-                         (D_800D309C[i].minZ < D_800D309C[j].maxZ && D_800D309C[j].maxZ < D_800D309C[i].maxZ))) {
+                    if (((scenePointBounds[i].minX <= scenePointBounds[j].minX && scenePointBounds[j].minX < scenePointBounds[i].maxX) ||
+                         (scenePointBounds[j].minX < scenePointBounds[i].minX && scenePointBounds[i].minX < scenePointBounds[j].maxX) ||
+                         (scenePointBounds[i].minX < scenePointBounds[j].maxX && scenePointBounds[j].maxX < scenePointBounds[i].maxX)) &&
+                        ((scenePointBounds[i].minY <= scenePointBounds[j].minY && scenePointBounds[j].minY < scenePointBounds[i].maxY) ||
+                         (scenePointBounds[j].minY < scenePointBounds[i].minY && scenePointBounds[i].minY < scenePointBounds[j].maxY) ||
+                         (scenePointBounds[i].minY < scenePointBounds[j].maxY && scenePointBounds[j].maxY < scenePointBounds[i].maxY)) &&
+                        ((scenePointBounds[i].minZ <= scenePointBounds[j].minZ && scenePointBounds[j].minZ < scenePointBounds[i].maxZ) ||
+                         (scenePointBounds[j].minZ < scenePointBounds[i].minZ && scenePointBounds[i].minZ < scenePointBounds[j].maxZ) ||
+                         (scenePointBounds[i].minZ < scenePointBounds[j].maxZ && scenePointBounds[j].maxZ < scenePointBounds[i].maxZ))) {
                         *dst |= maskJ;
-                        D_800D309C[i].count++;
+                        scenePointBounds[i].count++;
                     }
                 }
                 maskJ <<= 1;

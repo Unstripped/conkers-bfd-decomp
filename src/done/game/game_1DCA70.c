@@ -77,7 +77,7 @@ f32 func_150ADA68(void);
 void func_1514C678(f32, f32, s32, f32, s32, s32, s32, s32, s32, f32, s32, s32);
 extern f32 D_800AA108;
 extern f32 D_800AA10C;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_151AF6D4(void *arg0, s32 arg1, s32 arg2) {
     f32 position[3];
@@ -104,7 +104,7 @@ void func_151AF6D4(void *arg0, s32 arg1, s32 arg2) {
     if (func_151AF5C0(position, arg0, (s32)&ground, (u8)arg1) == 0) {
         return;
     }
-    if (D_800BE9F0 == 0x14) {
+    if (currentLevel == 0x14) {
         func_150CCD90(position[2], &red, &green, &blue);
         r = red;
         g = green;

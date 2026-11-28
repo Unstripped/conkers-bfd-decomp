@@ -25,12 +25,12 @@ s32 func_1509BE40(s32, ...);
 void func_151254F4(void *, s32);
 void func_15124B18(u8 *);
 extern u8 D_800CC335;
-extern u8 *D_800D2E4C;
+extern u8 *gameFlags;
 
 void func_150AE5B0(GameDBA60Camera *arg0) {
     s32 flags;
 
-    if (!(D_800D2E4C[4] & 0x80)) {
+    if (!(gameFlags[4] & 0x80)) {
         if (func_1509BE40(0, 0x2000, 0xBB) != -1) {
             if (func_15123934(arg0, arg0->flags2C, 0, arg0->field134, 8) != 0) {
                 arg0->flags84 |= 0x01000000;
@@ -41,7 +41,7 @@ void func_150AE5B0(GameDBA60Camera *arg0) {
         }
     }
     arg0->flags84 &= ~0x4000;
-    if (!(D_800D2E4C[1] & 4)) {
+    if (!(gameFlags[1] & 4)) {
         if (func_1509BE40(1, 0x2000, 0x95, func_1509BE40(0, 0x2014, 0xB7) | 0x2000) != 0) {
             arg0->flags84 |= 0x01000000;
             flags = arg0->flags2C;

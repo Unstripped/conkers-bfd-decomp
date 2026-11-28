@@ -94,10 +94,10 @@ void func_15170B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
 
 
 void func_15170B90(s32, s32, s32, s32, u8, s32);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_15170EC4(s32 arg0, u8 arg1, s32 arg2) {
-    switch (D_800BE9F0) {
+    switch (currentLevel) {
     case 2:
         func_15170B90(arg0, 1, 1, 1, (s32)arg1, arg2);
         return;

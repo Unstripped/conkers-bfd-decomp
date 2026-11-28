@@ -41,7 +41,7 @@ typedef struct {
 
 void *func_151ACBD4(Game3CE80Descriptor *, void *);
 extern Game3CE80Bounds D_80096320, D_80096338, D_80096350, D_80096368, D_80096380;
-extern u8 D_800DCD20[], D_800DCD28[];
+extern u8 defaultLightColor[], D_800DCD28[];
 extern u8 D_800DCD3C, D_800DCD3D;
 extern f32 D_800DCDA4, D_800DCDA8, D_800DCDAC, D_800DCDB0;
 extern f32 D_800DCDB4, D_800DCDB8, D_800DCDBC, D_800DCDC0;
@@ -76,9 +76,9 @@ void func_1500FA64(void) {
     func_1500F9D0(-0x870, 0x36E, 0x4E1, -0x602, 2);
     func_1500F9D0(-0xBD5, 0x3F1, 0x659, -0x602, 2);
     func_1500F9D0(-0xE6B, -0x263, -0x427, -0x647, 1);
-    D_800DCDA4 = D_800DCD20[0];
-    D_800DCDA8 = D_800DCD20[1];
-    D_800DCDAC = D_800DCD20[2];
+    D_800DCDA4 = defaultLightColor[0];
+    D_800DCDA8 = defaultLightColor[1];
+    D_800DCDAC = defaultLightColor[2];
     D_800DCDB0 = D_800DCD28[0];
     D_800DCDB4 = D_800DCD28[1];
     D_800DCDB8 = D_800DCD28[2];

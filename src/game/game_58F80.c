@@ -26,7 +26,7 @@ typedef struct {
     u8 pad188[0x1A4];
 } Game58F80DrawActor;
 extern u8 actors;
-extern u32 D_8003C8E0;
+extern u32 activityCode;
 extern u32 D_80084160[], D_80084190[];
 void *func_1502C408(void *, s32);
 s32 func_1502C974(s32, s32, s32, s32, s32);
@@ -41,7 +41,7 @@ Game58F80Command *func_1502BAD0(Game58F80Command *commands, s32 mode, s16 view) 
     { Game58F80Command *opening = commands++; opening->first = 0xDE000000; opening->second = (u32)D_80084160; }
     actor = (Game58F80DrawActor *)&actors;
     for (index = 0; index != 25; index++, actor++) {
-        D_8003C8E0 = (index & 0xFFFFFF) | 0x01000000;
+        activityCode = (index & 0xFFFFFF) | 0x01000000;
         active = actor->active;
         if (active == 0 || actor->kind == 3 || actor->kind == 5) continue;
         if (actor->kind == 2) {
@@ -65,12 +65,12 @@ Game58F80Command *func_1502BAD0(Game58F80Command *commands, s32 mode, s16 view) 
             if (index == 0) commands = func_150368C4((s32)commands, index, view);
         }
     }
-    D_8003C8E0 = 0x01FFFFFF;
+    activityCode = 0x01FFFFFF;
     if (mode == 1) commands = (Game58F80Command *)func_15030E08((s32)commands, view, 0);
     else if (mode == 2) commands = (Game58F80Command *)func_15030E08((s32)commands, view, 1);
     else if (mode == 6) commands = (Game58F80Command *)func_15030E08((s32)commands, view, 2);
     { Game58F80Command *closing = commands++; closing->first = 0xDE000000; closing->second = (u32)D_80084190; }
-    D_8003C8E0 = 0;
+    activityCode = 0;
     return commands;
 }
 void func_150345E4(s32);
@@ -168,7 +168,7 @@ typedef struct Game58F80Actor {
 } Game58F80Actor;
 
 extern u8 D_800D121C;
-extern u8 D_800BEAC0;
+extern u8 gamePaused;
 extern s8 D_800C3E90;
 extern s8 D_800C3E70;
 extern s32 D_800C3E74;
@@ -248,7 +248,7 @@ void func_1502BEE4(void) {
         }
     }
     func_15030468();
-    if (D_800BEAC0 == 0) {
+    if (gamePaused == 0) {
         func_1507C22C(0);
     }
     D_800C3E70 = 0;
@@ -366,7 +366,7 @@ void *func_1502C408(void *arg0, s32 arg1) {
     s32 scale;
     u8 texture;
 
-    if (D_800BEAC0 != 0) {
+    if (gamePaused != 0) {
         return arg0;
     }
     actor = &actors + arg1 * 0x32C;
@@ -418,7 +418,6 @@ typedef struct Game58F80ActorC608 {
     s16 field_62;
 } Game58F80ActorC608;
 
-extern u8 D_800BEAC0;
 extern u8 *D_8008CA4C[];
 
 void func_1502C608(s32 index) {
@@ -426,7 +425,7 @@ void func_1502C608(s32 index) {
     s16 pos;
     s16 delta;
 
-    if (D_800BEAC0 == 0) {
+    if (gamePaused == 0) {
         pos = ((Game58F80ActorC608 *)((u8 *)&actors + index * 0x32C))->field_60;
         delta = ((Game58F80ActorC608 *)((u8 *)&actors + index * 0x32C))->field_62;
         if (((Game58F80ActorC608 *)((u8 *)&actors + index * 0x32C))->field_7 != 0) {
@@ -469,7 +468,7 @@ typedef struct Game58F80LodView {
 extern Game58F80LodView *cameras;
 extern f32 D_80096DE0;
 extern f32 D_80096DE4;
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern u8 D_800C35EA;
 void func_150837D4(s32, s32, s32);
 
@@ -526,7 +525,7 @@ void func_1502C6E8(s32 index, s16 arg1, s32 arg2) {
                 if (model == 0x5A && selected == 0) {
                     selected = 1;
                 }
-            } else if (D_800BE616 != 0) {
+            } else if (multiplayerActive != 0) {
                 selected = 1;
             }
             if (D_800C35EA == 1) {
@@ -564,7 +563,7 @@ void func_1502D54C(s32, void *);
 void func_1502D630(struct127 *, s32 *, s32);
 void *func_1502CCFC(Game58F80Command *, s32, void *, s32, s32, s32 *, s32, s32);
 u8 func_150849CC(void *, s32 *);
-extern void *D_800B0DF0;
+extern void *levelSettings;
 extern s32 D_800BE9C8[], D_800BEBA4, D_800DF7C0;
 extern u8 D_800DF7C4;
 
@@ -600,7 +599,7 @@ s32 func_1502C974(s32 dl, s32 arg1, s32 view, s32 mode, s32 arg4) {
         func_150849CC(RENDER_ACTOR(arg1), &selected);
     }
     func_1502D54C(arg1, color);
-    if (*(s16 *)((u8 *)D_800B0DF0 + 0x3E) != 0) {
+    if (*(s16 *)((u8 *)levelSettings + 0x3E) != 0) {
         func_1502D630((struct127 *)RENDER_ACTOR(arg1), color, view);
     } else {
         color[3] = 0xFF;
@@ -731,7 +730,7 @@ void *func_1502CCFC(Game58F80Command *dl, s32 index, void *arg2, s32 matrix, s32
         { Game58F80Command *g = dl++; g->first = 0xD9FFFFFF; g->second = 0x400; }
     }
     enabled = 1;
-    fogMode = *(s16 *)((u8 *)D_800B0DF0 + 0x3E);
+    fogMode = *(s16 *)((u8 *)levelSettings + 0x3E);
     kind = actor[0x66] & 0xC;
     if (kind == 0xC) {
         { Game58F80Command *g = dl++; g->first = 0xD9FFFFFF; g->second = 0x20000; }
@@ -1002,7 +1001,7 @@ void func_1502E474(void) {
 #ifdef NON_MATCHING
 extern u16 D_800D2340;
 extern u8 D_800D9C10[];
-extern s32 D_800BE628;
+extern s32 renderViews;
 extern u8 D_800C3660;
 extern f32 D_80096F00;
 extern void *modelInfoTable[];
@@ -1076,7 +1075,7 @@ void func_1502E4C4(s32 index) {
         i = 0;
         if (maxPlayerIndex >= 0) {
             do {
-                s32 view = D_800BE628 + i * 0x180;
+                s32 view = renderViews + i * 0x180;
                 u8 *clip = D_800D9C10 + i * 0x40;
 
                 failed = 0;
@@ -1762,7 +1761,7 @@ void func_1502FBE8(struct127 *actor) {
     }
     func_1507EABC(actor);
 }extern u8 D_80038080;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern u8 D_800D2040;
 
 typedef struct {
@@ -1782,7 +1781,7 @@ void func_1502FD70(void *arg0) {
     u8 id = actor->id;
     u8 *slot;
 
-    if ((D_80038080 == 0) && (D_800BE9F0 == 0x1D)) {
+    if ((D_80038080 == 0) && (currentLevel == 0x1D)) {
         (&D_800D2040)[id] = 2;
         return;
     }

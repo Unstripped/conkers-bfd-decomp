@@ -26,9 +26,9 @@ typedef struct {
     u8 second_draw_callback;
 } Game1A1E50State;
 
-extern void *D_800B0DF0;
+extern void *levelSettings;
 extern s32 D_800B0E00[];
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern u16 D_800CBD4E;
 extern void (*D_8008CD04[])(s32);
 void func_15165F70(void);
@@ -43,11 +43,11 @@ void func_151749F8(s32 arg0, s32 arg1) {
     func_15165F70();
     func_15195FF0(D_800B0E00[0], D_800B0E00[1]);
     func_1510C8A8();
-    callback = ((Game1A1E50State *)D_800B0DF0)->update_callback;
+    callback = ((Game1A1E50State *)levelSettings)->update_callback;
     if (callback != 0) {
         D_8008CD04[callback](arg1);
     }
-    if (D_800BE616 == 0) {
+    if (multiplayerActive == 0) {
         func_1517DE5C();
         func_151880C0();
     }
@@ -84,8 +84,8 @@ extern Game1A1E50Callback D_8008CD7C[];
 Game1A1E50DisplayCommand *func_15174AA4(Game1A1E50DisplayCommand *arg0, s32 arg1, s32 arg2) {
     GAME1A1E50_PIPE_SYNC(arg0++);
     GAME1A1E50_MATRIX(arg0++);
-    if (((Game1A1E50State *)D_800B0DF0)->first_draw_callback != 0) {
-        arg0 = D_8008CD74[((Game1A1E50State *)D_800B0DF0)->first_draw_callback](arg0, arg2);
+    if (((Game1A1E50State *)levelSettings)->first_draw_callback != 0) {
+        arg0 = D_8008CD74[((Game1A1E50State *)levelSettings)->first_draw_callback](arg0, arg2);
     }
     GAME1A1E50_MATRIX(arg0++);
     return arg0;
@@ -94,8 +94,8 @@ Game1A1E50DisplayCommand *func_15174AA4(Game1A1E50DisplayCommand *arg0, s32 arg1
 Game1A1E50DisplayCommand *func_15174B48(Game1A1E50DisplayCommand *arg0, s32 arg1, s32 arg2) {
     GAME1A1E50_PIPE_SYNC(arg0++);
     GAME1A1E50_MATRIX(arg0++);
-    if (((Game1A1E50State *)D_800B0DF0)->second_draw_callback != 0) {
-        arg0 = D_8008CD7C[((Game1A1E50State *)D_800B0DF0)->second_draw_callback](arg0, arg2);
+    if (((Game1A1E50State *)levelSettings)->second_draw_callback != 0) {
+        arg0 = D_8008CD7C[((Game1A1E50State *)levelSettings)->second_draw_callback](arg0, arg2);
     }
     GAME1A1E50_MATRIX(arg0++);
     return arg0;

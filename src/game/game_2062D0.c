@@ -15,7 +15,7 @@
  */
 
 s32 func_150A29C8(s32 arg0, s32 arg1);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern u8 D_800E0A10;
 typedef struct {
     u8 values[5];
@@ -23,7 +23,7 @@ typedef struct {
 extern Func151D8F30Bytes D_800AB344;
 
 u8 func_151D8E20(void) {
-    if ((D_800BE9F0 == 0) && (func_150A29C8(0, 0x1C) == 0)) {
+    if ((currentLevel == 0) && (func_150A29C8(0, 0x1C) == 0)) {
         return 0xA;
     }
     return D_800E0A10;

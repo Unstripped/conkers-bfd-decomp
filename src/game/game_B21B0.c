@@ -122,7 +122,7 @@ void func_1507C3E0(void *, s16 *, s16 *, s16 *);
 void func_1505D6F0(void *, s32);
 void func_15005818(s32, void *, void *);
 void func_15169040(void *, s32);
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern u8 currentActorIndex;
 extern u8 actors[];
 extern void *currentActor;
@@ -177,7 +177,7 @@ void func_15085430(GameB21B0Actor *arg0, s32 arg1, s32 arg2) {
     arg0->f170 = 0.0f;
     if (arg0->f127 != 0xFF) {
         arg0->inner->f23 = sp64;
-        if (D_800BE616 != 0 && D_800D18A8 != 0) {
+        if (multiplayerActive != 0 && D_800D18A8 != 0) {
             func_1505D6F0(arg0, ((u8 *)arg0 - actors) / 0x32C);
         }
         if (arg0->inner->f78 == 0) {
@@ -217,7 +217,7 @@ typedef struct GameB21B0Entry {
 
 extern GameB21B0Entry D_800D2138[];
 extern u16 D_8008FDBC;
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern s8 D_800E0C20;
 
 void func_15085710(s16 arg0, s16 arg1, s32 arg2) {
@@ -270,7 +270,7 @@ void func_15085710(s16 arg0, s16 arg1, s32 arg2) {
         D_800D2138[arg0].sub.fC = arg2;
         break;
     case 10:
-        if (D_800BE616 != 0 && D_800E0C20 != 0) {
+        if (multiplayerActive != 0 && D_800E0C20 != 0) {
             goto done10;
         }
         p = (GameB21B0Rec *)((s32)D_800D2138 + arg0 * 0x1C + 4);

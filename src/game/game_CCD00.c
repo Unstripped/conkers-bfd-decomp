@@ -21,10 +21,10 @@ typedef struct GameCCD00Node {
 GameCCD00Node *func_1509B704(s16);
 s32 func_151E5F64(s32);
 f32 func_150ADA68(void);
-extern u8 *D_800D2E4C;
-extern s32 D_800BE9F0;
-extern s32 D_800BE9F8;
-extern s8 D_8008FD8C;
+extern u8 *gameFlags;
+extern s32 currentLevel;
+extern s32 previousLevel;
+extern s8 playerActorCount;
 extern s8 D_80087270[];
 extern u16 D_800D18A0;
 extern s8 D_800BE3DF;
@@ -34,7 +34,7 @@ extern s8 D_800E0BB1;
 extern u16 D_8008FDBC;
 extern u16 D_800BE930[];
 extern u8 D_800BE918[];
-extern u8 D_800E0B94;
+extern u8 menuState;
 extern s32 D_800E9D00;
 extern s32 D_800D3840;
 extern u8 D_800D2E40;
@@ -53,15 +53,15 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
 
     switch (arg1) {
     case 26:
-        return D_800D2E4C[arg0 >> 3] & (1 << (arg0 & 7));
+        return gameFlags[arg0 >> 3] & (1 << (arg0 & 7));
     case 27:
         return func_1509B704((s16)arg0)->value;
     case 28:
-        return D_800BE9F0;
+        return currentLevel;
     case 29:
         total = 0;
         playerIndex = 0;
-        if (D_8008FD8C > 0) {
+        if (playerActorCount > 0) {
             player = D_80087270;
             do {
                 if (*player != 10) {
@@ -69,13 +69,13 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
                 }
                 playerIndex++;
                 player++;
-            } while (playerIndex < D_8008FD8C);
+            } while (playerIndex < playerActorCount);
         }
         return total & ~D_800D18A0;
     case 30:
         return func_151E5F64(arg2[2]);
     case 31:
-        return D_800BE9F8;
+        return previousLevel;
     case 32:
         return D_800BE3DF;
     case 33:
@@ -112,13 +112,13 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
     case 37:
         return D_8008FDBC & 0x10;
     case 38:
-        return D_8008FD8C;
+        return playerActorCount;
     case 39:
         return D_800BE930[arg2[2]];
     case 40:
         return *(u16 *)(D_800BE918 + arg2[2] * 6);
     case 41:
-        return D_800E0B94 == 2;
+        return menuState == 2;
     case 42:
         return arg2[2] & D_800E9D00;
     case 43:

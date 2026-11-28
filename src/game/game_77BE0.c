@@ -16,7 +16,7 @@
 #pragma GLOBAL_ASM("asm/nonmatchings/game_77BE0/func_1504A730.s")
 void func_100226F0(void *, s32);
 void func_150ED578(void *);
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern void **D_800BE728;
 extern u8 D_800C35EA;
 extern s8 currentActorIndex;
@@ -37,7 +37,7 @@ void func_1504ADD0(void) {
             }
             currentActorIndex = i;
             currentActor = p;
-            if (i < D_8008FD8C) {
+            if (i < playerActorCount) {
                 if (i < 4) {
                     D_800CC284 = D_800BE728[i];
                 } else {
@@ -77,7 +77,7 @@ typedef struct Game77BE0Attachment {
     u8 pad50[0x50];
 } Game77BE0Attachment;
 
-extern s32 D_800DBEF4;
+extern s32 placedObjects;
 
 void func_1504AF10(Game77BE0AttachmentActor *arg0, s32 arg1, s32 arg2) {
     s32 selected;
@@ -97,23 +97,23 @@ void func_1504AF10(Game77BE0AttachmentActor *arg0, s32 arg1, s32 arg2) {
         index = arg0->attachment & 0xFFF;
         if (type == 3) {
             if (arg2 != 0) {
-                ((Game77BE0Attachment *)D_800DBEF4)[index].owner = 0;
+                ((Game77BE0Attachment *)placedObjects)[index].owner = 0;
                 arg0->attachment = 0;
                 return;
             }
-            ((Game77BE0Attachment *)D_800DBEF4)[index].owner =
+            ((Game77BE0Attachment *)placedObjects)[index].owner =
                 ((u8 *)arg0 - actors) / 0x32C + 0x64;
             if (arg1 != 0) {
-                ((Game77BE0Attachment *)D_800DBEF4)[index].owner = 0;
+                ((Game77BE0Attachment *)placedObjects)[index].owner = 0;
                 return;
             }
-            entry = &((Game77BE0Attachment *)D_800DBEF4)[index];
+            entry = &((Game77BE0Attachment *)placedObjects)[index];
             entry->flags &= 0xFF9F;
-            entry = &((Game77BE0Attachment *)D_800DBEF4)[index];
+            entry = &((Game77BE0Attachment *)placedObjects)[index];
             entry->flags |= 0x20;
-            ((Game77BE0Attachment *)D_800DBEF4)[index].position[0] = (s32)arg0->position[0];
-            ((Game77BE0Attachment *)D_800DBEF4)[index].position[1] = (s32)(arg0->position[1] + arg0->height);
-            ((Game77BE0Attachment *)D_800DBEF4)[index].position[2] = (s32)arg0->position[2];
+            ((Game77BE0Attachment *)placedObjects)[index].position[0] = (s32)arg0->position[0];
+            ((Game77BE0Attachment *)placedObjects)[index].position[1] = (s32)(arg0->position[1] + arg0->height);
+            ((Game77BE0Attachment *)placedObjects)[index].position[2] = (s32)arg0->position[2];
         }
     }
 }
@@ -336,10 +336,10 @@ s32 func_1504C078(void) {
     }
     return 0x3E7;
 }
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 s32 func_1504C0B8(void) {
-    if ((D_800BE9F0 == 0x1B) || (D_800BE9F0 == 0x1E)) {
+    if ((currentLevel == 0x1B) || (currentLevel == 0x1E)) {
         return 0x18B;
     }
     return 0x1B;
@@ -434,7 +434,7 @@ void func_1504C0E8(u8 *arg0, s32 arg1, f32 arg2) {
                     anim = 0x8B;
                     arg0[0xAA] = 0x4B;
                 } else if (vel > 14.0f) {
-                    anim = (D_800BE9F0 != 4) ? 2 : 0x1B2;
+                    anim = (currentLevel != 4) ? 2 : 0x1B2;
                     speed = vel / 23.0f + D_800991F4;
                 } else if (vel > 6.0f || (arg2 < 1.0f && *(f32 *)(arg0 + 0x3C) > 1.0f)) {
                     anim = 1;
@@ -522,7 +522,7 @@ s32 func_1504C8BC(void *arg0) {
     if (temp_v1 == 0) {
         return 1;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0 || D_800BE9F0 == 0x33 || *(s32 *)arg0 == 0x25) {
+    if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0 || currentLevel == 0x33 || *(s32 *)arg0 == 0x25) {
         *((u8 *)temp_v1 + 0x1A8) = 0;
         return 1;
     }

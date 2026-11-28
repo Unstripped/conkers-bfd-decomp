@@ -142,7 +142,7 @@ void *func_150356C8(void) {
     return ((u8)D_800C3F00 * 0xC) - 0xC + D_800C3F08;
 }
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
-extern s32 D_800BE628;
+extern s32 renderViews;
 extern void *modelInfoTable[];
 extern u8 D_800D9C10;
 
@@ -157,7 +157,7 @@ s32 func_15035714(s32 arg0, u8 *arg1, u8 *arg2, f32 arg3) {
     s32 index;
     f32 delta;
 
-    sp28 = D_800BE628;
+    sp28 = renderViews;
     index = arg1[4];
     temp_v0 = modelInfoTable[index];
     var_fv0 = (f32)(u32)*(u16 *)(temp_v0 + 0xE);

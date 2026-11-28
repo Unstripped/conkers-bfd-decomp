@@ -125,7 +125,7 @@ extern f32 D_800A19D0;
 extern f32 D_800A19D4;
 extern u16 D_800BE710;
 extern void **D_800BE728;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern u8 currentActorIndex;
 extern s8 D_800CBDD3;
 extern u8 D_800CC26D;
@@ -140,7 +140,7 @@ extern f32 D_800D1550;
 extern s32 commandArg;
 extern f32 D_800DDDC8[];                             /* unknown layout; byte-addressed storage */
 extern u8 D_800DDE3C[];                             /* unknown layout; byte-addressed storage */
-extern u8 D_800E0B94;
+extern u8 menuState;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150F34F4 CURRENT (17895) */
 void func_150F34F4(u8 *arg0) {
@@ -198,7 +198,7 @@ void func_150F34F4(u8 *arg0) {
     temp_t2 = *D_800BE728;
     temp_v0 = currentActorIndex;
     D_800CC284 = temp_t2;
-    if ((maxPlayerIndex >= (s32) temp_v0) && (*(((u8 *) D_800DDE3C) + temp_v0) != 0) && (D_800DDDC8[temp_v0] > 0.75f) && (D_800E0B94 != 2)) {
+    if ((maxPlayerIndex >= (s32) temp_v0) && (*(((u8 *) D_800DDE3C) + temp_v0) != 0) && (D_800DDDC8[temp_v0] > 0.75f) && (menuState != 2)) {
         ((Game120950Input *) temp_t2)->stickX = 0;
         ((Game120950Input *) D_800CC284)->stickY = 0;
         ((Game120950Input *) D_800CC284)->buttons = 0U;
@@ -436,7 +436,7 @@ block_80:
                 }
             } else if ((D_800CC288 & 0x2000) && (((Game120950Actor *) arg0)->field_103 == 0)) {
                 var_v1_2 = 0;
-                if (D_800BE9F0 == 0x3C) {
+                if (currentLevel == 0x3C) {
                     var_v0_2 = (u8 *) D_800CC5FC;
                     do {
                         if ((((Game120950Actor *) var_v0_2)->field_0 != 0) && (((Game120950Actor *) var_v0_2)->field_4 == 0x25)) {

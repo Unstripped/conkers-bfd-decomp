@@ -296,7 +296,7 @@ void func_151A25E0(u8 *arg0) {
     *(s8 *)((u8 *)arg0 + 0x40) = temp_lo_3;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1CE2F0/func_151A26EC.s")
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 s32 func_1513170C(u8 *, s32);
 
 extern void (*D_8008F8E0[])(u8 *);
@@ -313,7 +313,7 @@ void func_151A2960(u8 *arg0, s32 arg1) {
     if (*(s16 *)(arg0 + 0x1A) < state->threshold) {
         *(s8 *)(arg0 + 0x2C) = state->multiplier * *(s16 *)(arg0 + 0x1A);
     }
-    if (D_800BE616 == 0 && state->current != -1 && state->callback_index != -1 &&
+    if (multiplayerActive == 0 && state->current != -1 && state->callback_index != -1 &&
         state->current >= *(s16 *)(arg0 + 0x1A)) {
         D_8008F8E0[state->callback_index](arg0);
         state->current = -1;

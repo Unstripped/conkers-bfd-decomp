@@ -33,7 +33,7 @@ s32 func_15046C80(f32 *, u16, f32, void *);
 void func_1504715C(void *, void *);
 s32 func_1518ABD0(void *, void *, u8);
 extern void *D_80088750;
-extern s32 D_80082FA4;
+extern s32 renderPlayerIndex;
 extern f32 D_8009FE70;
 extern struct108 *cameras;
 
@@ -47,7 +47,7 @@ void func_150BABE0(u8 *arg0, u8 arg1, u8 arg2) {
     void *created;
     f32 scale;
 
-    angle = (s32)(cameras[D_80082FA4].viewYawDegrees * D_8009FE70);
+    angle = (s32)(cameras[renderPlayerIndex].viewYawDegrees * D_8009FE70);
     if (arg0 == NULL) {
         return;
     }

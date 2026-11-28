@@ -313,7 +313,7 @@ void func_15195D00(CharacterFlamethrowerDispatch *owner, s32 identity, s32 kind,
     node->flags = flags;
     node->next = 0;
 }
-extern u8 D_800BEAC0;
+extern u8 gamePaused;
 s32 func_15195868(s32, s32, s32, s32 *);
 
 CharacterFlamethrowerPanel *func_15195DD4(s32 commands, s32 texture, s32 doubled, s32 occurrenceArg, s32 forceNew, s32 scrollSpeedX, s32 scrollSpeedY) {
@@ -329,7 +329,7 @@ CharacterFlamethrowerPanel *func_15195DD4(s32 commands, s32 texture, s32 doubled
     if (commands == 0) {
         return 0;
     }
-    if (D_800BEAC0 != 0) {
+    if (gamePaused != 0) {
         return 0;
     }
     if (occurrenceArg == -1) {
@@ -432,7 +432,7 @@ void func_15195FF0(s32 listA, s32 listB) {
             }
             width *= 8;
             height *= 8;
-            if (D_800BEAC0 == 0) {
+            if (gamePaused == 0) {
                 x += (s8)panel->scrollSpeedX * frameTicks;
                 y += (s8)panel->scrollSpeedY * frameTicks;
             }
@@ -1474,8 +1474,8 @@ typedef struct CharacterFlamethrowerGroups {
 
 extern CharacterFlamethrowerGroups D_8008F8A0;
 extern u8 effectListHeads[];
-extern s8 D_800DD190;
-extern void *D_800DD198[];
+extern s8 effectTraversalDepth;
+extern void *effectTraversalNext[];
 extern u8 D_800DDE80[];
 void func_15183ACC(s32);
 s32 func_1510F8D8(s32, s32, s32, s32 *);
@@ -1518,10 +1518,10 @@ s32 func_1519897C(CharacterFlamethrowerActor *arg0) {
         node = control;
         if (control != 0) {
             index = arg0->point_end;
-            depth = D_800DD190 + 1;
-            D_800DD190 = depth;
+            depth = effectTraversalDepth + 1;
+            effectTraversalDepth = depth;
             if (control != 0) {
-                slot = &D_800DD198[(s8)depth];
+                slot = &effectTraversalNext[(s8)depth];
                 do {
                     *slot = *(void **)((u8 *)node + 8);
                     x = *(f32 *)((u8 *)node + 0x98);
@@ -1556,12 +1556,12 @@ s32 func_1519897C(CharacterFlamethrowerActor *arg0) {
                                 *(f32 *)((u8 *)node + 0xC8) = (f32)depth;
                             }
                         } while (index != arg0->point_index);
-                        slot = &D_800DD198[D_800DD190];
+                        slot = &effectTraversalNext[effectTraversalDepth];
                     }
                     node = *slot;
                 } while (node != 0);
             }
-            D_800DD190--;
+            effectTraversalDepth--;
         }
         group++;
     } while (group != groups.ids + 3);
@@ -2966,10 +2966,10 @@ s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *func_1513F4E4(Gfx *, u8, u8 *);
 Gfx *func_15142B7C(Gfx *, s32, s32);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern u8 D_800D9C10[];
 extern u8 D_80091064[];
-extern s32 D_800A4AC8[][2];
+extern s32 renderModePresets[][2];
 extern s32 D_800D2C9C;
 
 Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex) {
@@ -2998,7 +2998,7 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex)
     }
     state = actor->state;
     records = actor->points;
-    if ((state->flags150 & 0x20) && (D_800BE616 == 0) && (state->flags150 & 0x10)) {
+    if ((state->flags150 & 0x20) && (multiplayerActive == 0) && (state->flags150 & 0x10)) {
         return gdl;
     }
     if (state->flags150 & 1) {
@@ -3021,7 +3021,7 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex)
             dx = first->position.x - last->position.x;
             dy = first->position.y - last->position.y;
             dz = first->position.z - last->position.z;
-            if (func_150A6360(&D_800BE628[cameraIndex], D_800D9C10 + cameraIndex * 0x40,
+            if (func_150A6360(&renderViews[cameraIndex], D_800D9C10 + cameraIndex * 0x40,
                               (last->position.x + first->position.x) * 0.5f,
                               (last->position.y + first->position.y) * 0.5f,
                               (last->position.z + first->position.z) * 0.5f,
@@ -3039,7 +3039,7 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex)
     gdl = (Gfx *)func_15142E24((s32)gdl, (s32)D_80091064, 0, 0, 0, 0, 0x6B, 0, 0, &flag, 3);
     gdl = func_15142B7C(gdl, 0x200005, 0x1F0600);
     gdl = func_1513F4E4(gdl, 0x4C, &flag);
-    gdl = func_15142FBC(gdl, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, D_800A4AC8[3][0] | D_800A4AC8[3][1], &flag);
+    gdl = func_15142FBC(gdl, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
     if (actor->flags1E & 2) {
         index = actor->point_end - 1;
         if (index < 0) {

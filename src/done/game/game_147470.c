@@ -43,11 +43,11 @@ s32 func_10010344(s32, void *, u32, s16, s32);
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
 void func_1508EE0C(s32, s32);
 void func_151D69B4(void *, void *);
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern f32 frameDelta;
 extern s32 frameTicks;
 extern Game147470Actor actors[];
-extern u8 *D_800DBEF4;
+extern u8 *placedObjects;
 
 void func_15119FC0(Game147470Object *arg0) {
     s32 i;
@@ -70,7 +70,7 @@ void func_15119FC0(Game147470Object *arg0) {
         }
         arg0->position[1] = (s32)(func_15047C00(arg0->phase + arg0->phase) * 10.0f) + arg0->baseHeight + 10;
         if (arg0->timer == 0) {
-            for (i = 0; i < D_8008FD8C; i++) {
+            for (i = 0; i < playerActorCount; i++) {
                 if (actors[i].active == 0 || actors[i].index == 0xFF || arg0->flags < 0) {
                     continue;
                 }
@@ -88,7 +88,7 @@ void func_15119FC0(Game147470Object *arg0) {
                                 arg0->flags70 |= 4;
                             } else {
                                 arg0->removed = 1;
-                                func_1508EE0C(2, ((s32)((u8 *)arg0 - D_800DBEF4) / 160) & 0xFFFF);
+                                func_1508EE0C(2, ((s32)((u8 *)arg0 - placedObjects) / 160) & 0xFFFF);
                             }
                             arg0->state = 0x20;
                             func_10010344(0x1CF, &actors[i], 0x7D00, 0xC8, 0x9C4);

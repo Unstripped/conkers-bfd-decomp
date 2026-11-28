@@ -142,7 +142,7 @@ extern u8 D_800A0374[];
 extern Vec3f D_800A0378[];
 extern u8 D_800A03A8[];
 extern f32 frameDelta;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern u8 actors[];
 
 void func_150C44A4(u8 *arg0) {
@@ -223,7 +223,7 @@ void func_150C44A4(u8 *arg0) {
         *(Vec3f *)((u8 *)state->child + 0x40) = pos;
     }
     enabled = 1;
-    if (D_800BE9F0 == 2 && func_150A29C8((owner - actors) / 812, 0x4065) == 0) {
+    if (currentLevel == 2 && func_150A29C8((owner - actors) / 812, 0x4065) == 0) {
         enabled = 0;
     }
     if (enabled) {

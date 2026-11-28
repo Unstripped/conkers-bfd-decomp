@@ -14,7 +14,7 @@ enum {
     ACTION_SELECTOR_68 = 68
 };
 
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 s32 func_1514CA80(struct127 *actor, s32 *outColumnIndex, s32 *outRowIndex, s32 *outIdIndex) {
     u8 flags = 0;
@@ -138,7 +138,7 @@ s32 func_1514CA80(struct127 *actor, s32 *outColumnIndex, s32 *outRowIndex, s32 *
             flags |= 4;
             break;
     }
-    switch (D_800BE9F0) {
+    switch (currentLevel) {
         case 43:
             *outRowIndex = 0x15;
             flags |= 2;
@@ -374,7 +374,7 @@ extern u8 *D_8008AB90[];
 extern u8 D_800A5EC0[];
 extern u8 D_800A5ED8[];
 extern u8 actors[];
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 s32 func_1514D15C(struct127 *actor) {
     s32 column;
@@ -398,7 +398,7 @@ s32 func_1514D15C(struct127 *actor) {
             func_1516972C(node);
         }
     } while (node != 0);
-    if (actorIndex == 0 && D_800BE616 == 0) {
+    if (actorIndex == 0 && multiplayerActive == 0) {
         func_15155780(actorIndex, 0xFF);
     }
     D_8008AACC(actor);
@@ -812,7 +812,7 @@ void func_1514DB58(s32 unused) {
 void func_1514F194(void *);
 
 void func_1514DB64(void *actor) {
-    if (D_800BE9F0 == 0x14) {
+    if (currentLevel == 0x14) {
         func_151B2060(actor);
     }
 }
@@ -891,10 +891,10 @@ void func_1514DE38(s32 unused) {
 void func_1514DE44(s32 unused) {
 
 }
-extern void *D_800D2E4C;
+extern void *gameFlags;
 
 void func_1514DE50(void *actor) {
-    if (*(u8 *)((u8 *)D_800D2E4C + 0x11) & 8) {
+    if (*(u8 *)((u8 *)gameFlags + 0x11) & 8) {
         func_1514DCAC(actor);
     }
 }
@@ -1689,7 +1689,7 @@ void func_1514F194(void *actor) {
     func_151D0F60(actor, 1, 0xFF, 1);
     func_151D0F60(actor, 2, 0xFF, 1);
     func_151BB044(actor);
-    if (D_800BE616 == 0) {
+    if (multiplayerActive == 0) {
         func_151BC074((s32)actor);
     }
     func_151BD2F8(actor, 0xFF, 1);

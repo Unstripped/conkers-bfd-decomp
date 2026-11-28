@@ -552,7 +552,7 @@ s32 func_1504C078(void);
 s32 func_1504C0B8(void);
 void func_1506E5FC(void);
 extern u8 D_800B85A4[];
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern s32 commandArg;
 
 s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
@@ -646,11 +646,11 @@ s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
         }
     } else if (inner[0x78] == 9) {
         if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
-            if (D_800BE616 == 0) {
+            if (multiplayerActive == 0) {
                 arg0[0xAA] = 0x37;
             }
             anim = 0x7E;
-            if (D_800BE616 == 0) {
+            if (multiplayerActive == 0) {
                 speed = arg1 * 0.0625f + 0.6f;
             } else if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
                 anim = 0x22C;

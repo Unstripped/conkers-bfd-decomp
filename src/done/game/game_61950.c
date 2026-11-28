@@ -56,7 +56,7 @@ void func_15034EB4(void *, s32, s32);
 void func_150DFDA4(void *);
 void func_150F1A00(void *);
 void func_15036310(s32, s32, s32, s32);
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 void func_150345E4(s32 arg0) {
     if (actors[arg0].matrices != 0) {
@@ -68,7 +68,7 @@ void func_150345E4(s32 arg0) {
         }
         switch (actors[arg0].kind) {
         case 4:
-            if (D_800BE616 == 0) {
+            if (multiplayerActive == 0) {
                 func_15036310(0, arg0, 9, 0);
                 func_15036310(0, arg0, 4, 0);
                 return;
@@ -114,14 +114,14 @@ void func_15034728(Game61950Actor *arg0) {
         }
     }
 }
-extern u8 D_800BEAC0;
+extern u8 gamePaused;
 extern Game61950Actor D_800D121C;
 
 void func_150347E8(void) {
     Game61950Actor *actor;
     Game61950Actor *end;
 
-    if (D_800BEAC0 == 0) {
+    if (gamePaused == 0) {
         actor = actors;
         end = &D_800D121C;
         do {

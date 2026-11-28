@@ -57,13 +57,13 @@ void func_1507D4F8(s32);
 void func_1507E1D0(void *, f32 *, f32 *, f32 *);
 s32 func_150859AC(s32, s32);
 void func_1517F814(s32, f32, f32, f32, s32);
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern u16 D_8008FDBC;
 extern s32 maxPlayerIndex;
 extern u16 D_800BE710[];
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern s32 frameTicks;
-extern u8 D_800BEAC0;
+extern u8 gamePaused;
 extern u8 actors;
 extern u16 D_800D18A2;
 
@@ -74,9 +74,9 @@ void func_1507C8FC(void) {
     f32 z;
     GameA9D90Player *player;
 
-    if (D_800BEAC0 == 0) {
+    if (gamePaused == 0) {
         player = (GameA9D90Player *)&actors;
-        for (i = 0; i < D_8008FD8C; i++, player++) {
+        for (i = 0; i < playerActorCount; i++, player++) {
             if (player->status == NULL) {
                 continue;
             }
@@ -88,7 +88,7 @@ void func_1507C8FC(void) {
                 continue;
             }
             if (i <= maxPlayerIndex) {
-                if (D_800BE616 != 0 && (D_800D18A2 & (1 << i))) {
+                if (multiplayerActive != 0 && (D_800D18A2 & (1 << i))) {
                     player->status->state = 2;
                     player->status->timer = 60;
                 }
@@ -118,7 +118,7 @@ void func_1507C8FC(void) {
                     }
                 }
                 player->status->elapsed += frameTicks;
-                if ((D_800BE710[i] & 0x8000) || (D_800BE616 != 0 && player->status->team == 0) ||
+                if ((D_800BE710[i] & 0x8000) || (multiplayerActive != 0 && player->status->team == 0) ||
                     func_150859AC((s16)i, 3) < 2 || (player->status->team == 1 && player->status->elapsed >= 181)) {
                     player->status->finished = 1;
                 }
@@ -233,7 +233,7 @@ void func_15169040(s32, u8);
 extern void *currentActor;
 extern u8 D_800D18A9;
 extern s16 D_800E0AD0[];
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_1507CD64(GameA9D90Actor *arg0, s32 arg1) {
     s32 slot;
@@ -244,7 +244,7 @@ void func_1507CD64(GameA9D90Actor *arg0, s32 arg1) {
 
     if (arg0->state != NULL) {
         slot = ((u8 *)arg0 - &actors) / 812;
-        if (slot < D_8008FD8C) {
+        if (slot < playerActorCount) {
             if (arg0->state->field_120 != 0) {
                 if (arg1 != 9) {
                     return;
@@ -257,7 +257,7 @@ void func_1507CD64(GameA9D90Actor *arg0, s32 arg1) {
                 restart = 0;
             }
             arg0->state->field_121 = arg1;
-            if (D_800BE616 != 0 && restart == 0) {
+            if (multiplayerActive != 0 && restart == 0) {
                 if (slot < 0x10) {
                     D_800E0AD0[slot]++;
                 }
@@ -379,7 +379,7 @@ void func_1507CD64(GameA9D90Actor *arg0, s32 arg1) {
             } else if (mode == 3) {
                 func_1507D4F8(slot);
             }
-            if (slot == 0 && D_800BE9F0 == 4) {
+            if (slot == 0 && currentLevel == 4) {
                 u32 random;
                 f32 scale;
 
@@ -413,10 +413,8 @@ void func_15181DC8(s32);
 void func_15082A44(s32, s32, s32, s32, s32);
 void func_15088D58(GameA9D90Object *);
 extern s16 D_800BE9F2;
-extern s32 D_800BE9F0;
 extern s32 D_800D20FC;
 extern u8 *cameras;
-extern u8 D_800BE616;
 extern u8 D_800D18A8;
 extern s8 D_8008726C;
 
@@ -437,12 +435,12 @@ void func_1507D1D8(GameA9D90Object *arg0) {
     state = *(s8 *)((u8 *)inner + 0x1B0);
     actorState = *(s8 *)((u8 *)arg0 + 0x328);
     mode = *(s8 *)((u8 *)inner + 0x1AF);
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         player = inner->pad0[0x11B];
     } else {
         player = -1;
     }
-    if (D_800BE9F0 == 0x2B) {
+    if (currentLevel == 0x2B) {
         slot = ((u8 *)arg0 - &actors) / 812;
         index.word = (s16)slot;
         value = func_150859AC(index.word, 1);
@@ -486,10 +484,10 @@ void func_1507D1D8(GameA9D90Object *arg0) {
     arg0->pad0[0x232] = 1;
     *(s32 *)((u8 *)arg0 + 0x218) = 0;
     arg0->field_31C->pad0[0x11B] = (s8)player;
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         arg0->pad0[0x125] = 0x96;
         *(u8 *)((u8 *)arg0->field_31C + 0x1B1) = arg0->pad0[0x125];
-        if (D_800BE9F0 == 0x33) {
+        if (currentLevel == 0x33) {
             func_1507D158(slot, 0x78, 0, 0, 0);
             func_15088D58(arg0);
         }
@@ -505,11 +503,10 @@ extern s8 D_8008726C;
 extern s8 D_8008FD94;
 extern s8 D_8008FDA8;
 extern u16 D_8008FDBC;
-extern u8 D_800BE616;
 extern s8 D_800BE618;
 extern u16 D_800D18A0;
 extern s8 D_800D2E43;
-extern u8 *D_800D2E4C;
+extern u8 *gameFlags;
 extern s8 D_800E0C20;
 extern s8 D_800BE3DF;
 extern u8 D_800BE3E0;
@@ -531,7 +528,7 @@ void func_1507D4F8(s32 arg0) {
         func_15085710(index.halves[1], 5, D_8008726C);
         actor = (GameA9D90Object *)((s32)&actors + arg0 * 0x32C);
         *(s16 *)((u8 *)actor + 0xB2) = 0;
-        if (D_800BE616 != 0) {
+        if (multiplayerActive != 0) {
             if (D_800E0C20 == 0) {
                 func_1507D1D8(actor);
                 return;
@@ -540,14 +537,14 @@ void func_1507D4F8(s32 arg0) {
             return;
         }
         D_800D18A8 = 1;
-        if (!(D_800D2E4C[0x19] & 4) && D_8008FDA8 >= 0) {
+        if (!(gameFlags[0x19] & 4) && D_8008FDA8 >= 0) {
             func_1501C730(1, 0x22, 0, 0, 0);
             return;
         }
         func_1501C730(2, D_800BE3DF, D_800BE3E0, 0, 0);
         return;
     }
-    if (D_800BE616 == 0) {
+    if (multiplayerActive == 0) {
         D_800D2E43 = 1;
         func_1509C3A0();
         D_800D18A8 = 1;
@@ -628,7 +625,7 @@ s32 func_1507D754(GameA9D90Actor *arg0) {
         func_151C9740((u8 *)arg0, 0xFF, 1);
         break;
     case 0x25:
-        if (arg0->field_2EC != 0 || D_800BE9F0 == 6 || D_800BE9F0 == 0x3B) {
+        if (arg0->field_2EC != 0 || currentLevel == 6 || currentLevel == 0x3B) {
             func_151CFA4C(arg0, 0xFF, 1);
         }
         return 0;
@@ -644,13 +641,13 @@ s32 func_1507D754(GameA9D90Actor *arg0) {
         func_150AEB9C(arg0);
         return 1;
     case 0x53:
-        if (D_800BE616 != 0) {
+        if (multiplayerActive != 0) {
             func_1507CD64(arg0, 0xA);
             return 2;
         }
         break;
     case 0x90:
-        if (D_800BE616 != 0 && D_800BE9F0 == 0x33) {
+        if (multiplayerActive != 0 && currentLevel == 0x33) {
             func_1507CD64(arg0, 8);
             return 2;
         }
@@ -660,11 +657,11 @@ s32 func_1507D754(GameA9D90Actor *arg0) {
         spawn = NULL;
         func_151BA518(arg0, 0xFF, 1);
         func_15145A50((u8 *)arg0);
-        if (D_800BE616 != 0) {
+        if (multiplayerActive != 0) {
             func_1507CD64(arg0, 6);
             spawn = func_151149AC(arg0->field_127 + 0xB);
         } else {
-            if (D_800BE9F0 == 0x23) {
+            if (currentLevel == 0x23) {
                 spawn = func_151149AC(1);
             }
             target = func_1507515C((s32)arg0);
@@ -685,7 +682,7 @@ s32 func_1507D754(GameA9D90Actor *arg0) {
             spawn->field_80 = 0;
             spawn->field_84 = 0;
         }
-        if (D_800BE616 != 0) {
+        if (multiplayerActive != 0) {
             return 2;
         }
         break;
@@ -731,7 +728,7 @@ s32 func_1510D0EC(s32, s32 *, s32, s32);
 void func_15181DC8(s32);
 extern u8 D_80086B80[];
 extern u8 D_D0F;
-extern s32 D_800BE628;
+extern s32 renderViews;
 extern u16 D_800D18A2;
 extern u8 D_800D18A4[];
 
@@ -768,7 +765,7 @@ GameA9D90Command *func_1507DB6C(GameA9D90Command *arg0, s32 arg1) {
         }
     }
     size = D_800D18A4[arg1] + 4;
-    viewport = (u8 *)D_800BE628 + arg1 * 0x180;
+    viewport = (u8 *)renderViews + arg1 * 0x180;
     left = right = (s32)(*(f32 *)(viewport + 0x2C) + *(f32 *)(viewport + 0x30)) * 2;
     top = bottom = (s32)(*(f32 *)(viewport + 0x24) + *(f32 *)(viewport + 0x28)) * 2;
     left -= size;
@@ -834,7 +831,6 @@ void func_1507DF10(void *arg0, s32 arg1) {
 void func_1501D348(s32, s32, s32, u8, s32);
 void func_15022190(s16, s16, s16, f32);
 void func_15084D70(s32, s32, s32, void *, void *, void *, void *, void *, void *, s32, s32 *);
-extern s32 D_800BE9F0;
 extern u8 D_800C35EA;
 extern s8 D_800C3670;
 extern s8 D_800C3671;
@@ -863,18 +859,18 @@ void func_1507DFE4(s32 arg0, s32 arg1) {
             sp3C = 3;
 play:
             func_15022190(sp5C[0], sp5C[1], sp5C[2], angle);
-            sp64 = D_800BE9F0;
-            D_800BE9F0 = 0x25;
+            sp64 = currentLevel;
+            currentLevel = 0x25;
             D_800C3671 = 1;
             func_1501D348(0x25, sp3C, 0, 0, 0);
             D_800C3670 = 1;
-            D_800BE9F0 = sp64;
+            currentLevel = sp64;
         }
     }
 }
 extern s8 D_800BE3DF;
 extern u8 D_800BE3E0;
-extern s32 D_800BE9F4;
+extern s32 nextLevel;
 extern u8 D_800D18A8;
 
 s32 func_1507E114(s32 arg0) {
@@ -889,10 +885,10 @@ s32 func_1507E114(s32 arg0) {
     if (D_800D18A8 == 0) {
         return 0;
     }
-    if ((D_800BE9F4 == 0x22) || (D_800BE9F4 == 0x18)) {
+    if ((nextLevel == 0x22) || (nextLevel == 0x18)) {
         return 0;
     }
-    D_800BE9F4 = D_800BE3DF;
+    nextLevel = D_800BE3DF;
     func_15084D70(0, D_800BE3E0, 1, &sp54, &sp48, &sp43, &sp42, &sp44, &sp3C, 1, &sp5C);
     return sp5C + 1;
 }

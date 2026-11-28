@@ -17,20 +17,20 @@ typedef struct GameCollisionHeightActor {
 
 extern GameCollisionHeightActor actors[];
 extern u8 D_800CC3D4;
-extern s32 D_800DBEF4;
+extern s32 placedObjects;
 extern s32 D_800DBF94;
 
 void func_150AF200(s32 arg0, s32 arg1) {
     s32 delta;
 
     if (D_800CC3D4 == 0) {
-        delta = (s32)((u32)func_151149AC((u8)arg0) - (u32)D_800DBEF4);
+        delta = (s32)((u32)func_151149AC((u8)arg0) - (u32)placedObjects);
         delta /= 160;
         if (*(s32 *)((u32)D_800DBF94 + (u32)delta * 4U) & 1) {
             func_1505D024(&actors, 0x3F, 0x6E00, -1);
             return;
         }
-        delta = (s32)((u32)func_151149AC((u8)arg1) - (u32)D_800DBEF4);
+        delta = (s32)((u32)func_151149AC((u8)arg1) - (u32)placedObjects);
         delta /= 160;
         if (*(s32 *)((u32)D_800DBF94 + (u32)delta * 4U) & 1) {
             func_1505D024(&actors, 0x3F, 0xEE00, -1);
@@ -332,22 +332,22 @@ void func_150AFC68(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
 }
 extern u8 currentActorIndex;
 extern void *D_800DCE94;
-extern s8 D_800DD190;
-extern s32 D_800DD198;
+extern s8 effectTraversalDepth;
+extern s32 effectTraversalNext;
 
 void func_150AFDB0(void) {
     u8 *node;
 
     node = D_800DCE94;
-    D_800DD190++;
+    effectTraversalDepth++;
     while (node != 0) {
-        ((u8 **)&D_800DD198)[D_800DD190] = *(u8 **)(node + 8);
+        ((u8 **)&effectTraversalNext)[effectTraversalDepth] = *(u8 **)(node + 8);
         if (currentActorIndex == node[0x3F]) {
             func_1516972C(node);
         }
-        node = ((u8 **)&D_800DD198)[D_800DD190];
+        node = ((u8 **)&effectTraversalNext)[effectTraversalDepth];
     }
-    D_800DD190--;
+    effectTraversalDepth--;
 }
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150E1AB0(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
@@ -394,10 +394,10 @@ void func_150AFE64(s32 arg0) {
 }
 void func_15179008(s32);
 void func_150AF200(s32, s32);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_150B003C(s32 arg0) {
-    if (D_800BE9F0 == 6) {
+    if (currentLevel == 6) {
         func_15179008(0);
         func_150AF200(0xE2, 0xE1);
         return;

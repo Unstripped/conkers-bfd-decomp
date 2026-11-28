@@ -395,7 +395,7 @@ u8 func_150599C8(Game83300State585F0 *, u8, u16);
 void func_1505E874(u8, void *);
 void func_1506B078(void);
 extern f32 D_80099478, D_8009947C, D_80099480, D_80099484;
-extern u8 D_800BE616, currentActorIndex;
+extern u8 multiplayerActive, currentActorIndex;
 extern s16 D_800CC264;
 
 void func_150585F0(u8 *arg0, f32 arg1) {
@@ -430,7 +430,7 @@ void func_150585F0(u8 *arg0, f32 arg1) {
             actor->field24 = 4.0f;
         }
     }
-    if (D_800BE616 == 0 || actor->kind != 1) {
+    if (multiplayerActive == 0 || actor->kind != 1) {
         actor->cooldown21C = 0;
     }
     count = actor->count104;
@@ -668,13 +668,13 @@ void func_150593C4(s32 actorAddr, u16 angle, f32 distance, f32 blend) {
 s32 func_15083E0C(s32);
 s32 func_150A29C8(s32, s32);
 void func_150611E8(u8 *, s32);
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_15059444(s32 actorAddr) {
     s32 sp1C;
 
     sp1C = -1;
-    switch (D_800BE9F0) {
+    switch (currentLevel) {
     case 4:
         func_150593C4(actorAddr, 0x4000U, 50.0f, 0.06f);
         break;
@@ -813,7 +813,7 @@ typedef struct Game83300InteractionActor {
     u8 pad320[0xC];
 } Game83300InteractionActor;
 
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 
 void func_150597FC(struct127 *arg0)
 {
@@ -826,7 +826,7 @@ void func_150597FC(struct127 *arg0)
   s32 one;
   one = 1;
   new_var2 = contactSlotMask;
-  for (i = 0; i < D_8008FD8C; i++)
+  for (i = 0; i < playerActorCount; i++)
   {
     temp = (struct127 *)((u8 *)&actors + i * 0x32C);
     if (((((((1 << i) & new_var2) && (temp->unk13C == 0)) && (temp->disable_run == 0)) && (temp->interaction_state == one)) && (temp->stunned == 0)) && (temp->playerIndex != 0xFF))
@@ -835,7 +835,7 @@ void func_150597FC(struct127 *arg0)
     }
   }
 
-  if (i != D_8008FD8C)
+  if (i != playerActorCount)
   {
     temp = (struct127 *)((u8 *)&actors + i * 0x32C);
     if (temp->unk13C == 0)
@@ -1265,7 +1265,7 @@ void func_15174690(u8, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_8009950C;
 extern f32 D_80099510;
 extern f32 D_80099514;
-extern void *D_800B0DF0;
+extern void *levelSettings;
 extern s32 commandArg;
 
 void func_1505B5F8(u8 *actor, f32 groundHeight) {
@@ -1295,7 +1295,7 @@ void func_1505B5F8(u8 *actor, f32 groundHeight) {
         *(f32 *)(actor + 0x28) = height - groundHeight;
         if (height <= groundHeight) {
             *(s32 *)(actor + 0xF4) |= 0x8000;
-            step = ((u8 *)D_800B0DF0)[0x13];
+            step = ((u8 *)levelSettings)[0x13];
             if (step != 0 && previousSpeed != 0.0f) {
                 func_15174690(currentActorIndex, 0, 0x1000 / step, 0, 0x199, 4, 0xAA, 0xFF, 0);
             }
@@ -1687,7 +1687,7 @@ void func_1505D6F0(u8 *arg0, s32 slot) {
                 dz = z - other->z;
                 dy = y - (other->y + other->height);
                 dy *= (scale + other->scale) * 0.5f;
-                if (D_800BE616 != 0 && dx * dx + dy * dy + dz * dz < D_80099530 &&
+                if (multiplayerActive != 0 && dx * dx + dy * dy + dz * dz < D_80099530 &&
                     self->state == 1 && other->state == 1 && self->team != other->team) {
                     detail = self->detail;
                     if (detail[0x78] == 0 && other->detail[0x78] != 0) {
@@ -1933,7 +1933,7 @@ void func_1505E0C4(Game83300Actor *actor, u16 *arg1, u8 *arg2, s32 unused, s32 a
             *(s8 *)((u8 *)actor + 0x138) = 0;
             *((u8 *)actor + 0x103) = 0;
             *(f32 *)((u8 *)actor + 0xB4) = 0.0f;
-            if (index < D_8008FD8C) {
+            if (index < playerActorCount) {
                 u8 *p = (u8 *)&actors + index * 0x32C;
                 *(s8 *)(*(u8 **)(p + 0x31C) + 0x58) = 0;
                 *(s16 *)(*(u8 **)(p + 0x31C) + 0x5A) = 0;
@@ -2321,7 +2321,7 @@ void func_1506045C(void *actor, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if ((*(u8 **)((u8 *)actor + 0x31C))[0x7C] != 0 && desired == 0) {
             desired = (*(u8 **)((u8 *)actor + 0x31C))[0x7C];
         }
-        if (D_800BE9F0 != 0x29 && D_800BE9F0 != 0x2E &&
+        if (currentLevel != 0x29 && currentLevel != 0x2E &&
             (*(u8 **)((u8 *)actor + 0x31C))[0x78] == 0 && (*D_800CC284 & 0x20)) {
             if (func_15080738(desired)) {
                 desired = 0x1A;
@@ -3224,7 +3224,7 @@ void func_15061B4C(void) {
                 fadeValue = (f32)(u32)G83_1B4C_STATE->fade * D_80099690;
                 func_1501B660(actor, &fadeValue, 0);
             } else if (model == 0x8A) {
-                if (D_800BE9F0 != 0x30) {
+                if (currentLevel != 0x30) {
                     if (actor->state == 1) {
                         func_15062D10(model, 0x253, 0, 0x10, 0, 0);
                         func_15062D10(model, 0x255, 0, 8, 0, 0);
@@ -3267,7 +3267,7 @@ void func_15061B4C(void) {
     }
 }
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
-extern s32 D_800BE628;
+extern s32 renderViews;
 extern u8 D_800D9C10[];
 
 s32 func_150623F4(u8 *actor) {
@@ -3309,7 +3309,7 @@ s32 func_150623F4(u8 *actor) {
     }
     if (((u8 *)pathPointCounts)[actor[0x13F]] != 0) {
         clear = 1;
-        for (i = 0; i < D_8008FD8C; i++) {
+        for (i = 0; i < playerActorCount; i++) {
             f32 dx = (f32)*(s16 *)((u8 **)pathPointTables)[actor[0x13F]] - *(f32 *)(actors + i * 0x32C + 0x14);
             f32 dz = (f32)*(s16 *)(((u8 **)pathPointTables)[actor[0x13F]] + 4) - *(f32 *)(actors + i * 0x32C + 0x1C);
 
@@ -3326,7 +3326,7 @@ s32 func_150623F4(u8 *actor) {
     height = *(f32 *)(actor + 0x150) * (f32)*(s16 *)(modelInfoTable[type] + 0x10);
     for (i = 0; i <= maxPlayerIndex; i++) {
         clear = 1;
-        if (func_150A6360(i * 0x180 + (u8 *)D_800BE628, D_800D9C10 + i * 0x40, *(f32 *)(actor + 0x14), *(f32 *)(actor + 0x18) + height, *(f32 *)(actor + 0x1C), radius, radius, 20000.0f) != 0) {
+        if (func_150A6360(i * 0x180 + (u8 *)renderViews, D_800D9C10 + i * 0x40, *(f32 *)(actor + 0x14), *(f32 *)(actor + 0x18) + height, *(f32 *)(actor + 0x1C), radius, radius, 20000.0f) != 0) {
             clear = 0;
             break;
         }
@@ -3715,7 +3715,7 @@ void func_15063168(Game83300Actor63168 *actor) {
     Game83300Actor63168 *other;
     Game83300Nested63168 *nested;
 
-    for (i = 0; i < D_8008FD8C; i++) {
+    for (i = 0; i < playerActorCount; i++) {
         if ((i != ((s32)actor - (s32)&actors) / 0x32C) && ((1 << i) & contactSlotMask)) {
             other = (Game83300Actor63168 *)((u8 *)&actors + (i * 0x32C));
             nested = other->nested;

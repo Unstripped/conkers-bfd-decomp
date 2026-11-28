@@ -11,7 +11,7 @@ f32 func_150ADA68(void);
 s32 func_151C229C(Vec3f *, Vec3f *, s32, s32, u8, s32, f32, f32, f32, f32, f32, u8, void *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
 extern f32 D_800A1F94;
 extern f32 D_800A1F98;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 s32 func_150FDDA0(void *arg0, u8 arg1, s32 arg2) {
     u32 random;
@@ -38,7 +38,7 @@ s32 func_150FDDA0(void *arg0, u8 arg1, s32 arg2) {
                           (locals.sp7C * 10.0f) + 25.0f,
                           (locals.sp80 * 201.0f) + D_800A1F98, 50.0f,
                           (random % 56U) + 0xC8, arg0, 1, 1, 0, 0xFF,
-                          1, 1, 0, D_800BE9F0 == 0x2B ? 0x27 : 0x1A,
+                          1, 1, 0, currentLevel == 0x2B ? 0x27 : 0x1A,
                           0.0f, 0xFF, -1, 0, arg1, arg2);
 }
 
@@ -49,7 +49,6 @@ void func_150FE288(void *);
 extern s32 D_800A1F70;
 extern s32 D_800A1F88;
 extern u8 D_80088B80;
-extern s32 D_800BE9F0;
 
 void func_150FDF38(void *arg0, u8 arg1, s32 arg2,
                    Vec3f *arg3, Vec3f *arg4) {
@@ -79,7 +78,7 @@ void func_150FDF38(void *arg0, u8 arg1, s32 arg2,
         locals.output = locals.input;
     }
     func_151D3E6C(arg0, &locals.input, &locals.output,
-                   D_800BE9F0 == 0x2B ? 0x28 : 0x1E);
+                   currentLevel == 0x2B ? 0x28 : 0x1E);
     func_151D3F14(&locals.input, arg1, arg2);
     func_150FE0B8(arg0, &locals.input, arg1, arg2);
     func_150FE288(arg0);

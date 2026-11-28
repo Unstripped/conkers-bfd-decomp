@@ -11,8 +11,8 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern s32 D_800BE620;
-extern s32 D_800BE624;
+extern s32 framebufferWidth;
+extern s32 framebufferHeight;
 
 typedef struct Game203340Command { u32 first, second; } Game203340Command;
 
@@ -30,8 +30,8 @@ Game203340Command *func_151D5E90(Game203340Command *arg0, s32 arg1, s32 arg2, s3
     u32 rows;
     u32 cols;
 
-    width = D_800BE620;
-    height = D_800BE624;
+    width = framebufferWidth;
+    height = framebufferHeight;
     { Game203340Command *command = arg0++; command->first = _SHIFTL(0xE7, 24, 8); command->second = 0; }
     { Game203340Command *command = arg0++; command->first = 0xFCFFFFFF; command->second = 0xFFFCF279; }
     { Game203340Command *command = arg0++; command->first = 0xEF000CFF; command->second = 0x0F0A4000; }
@@ -53,8 +53,6 @@ Game203340Command *func_151D5E90(Game203340Command *arg0, s32 arg1, s32 arg2, s3
 #endif /* CONKER_DEFERRED_CANDIDATE func_151D5E90 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_203340/func_151D5E90.s")
 
-extern s32 D_800BE620;
-extern s32 D_800BE624;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151D61B0 CURRENT (90) */
 void func_151D61B0(void *arg0) {
@@ -71,8 +69,8 @@ void func_151D61B0(void *arg0) {
     u16 *row;
     u16 *cursor;
 
-    width = D_800BE620;
-    height = D_800BE624;
+    width = framebufferWidth;
+    height = framebufferHeight;
     row = arg0;
     for (y = 0; y < height; y++) {
         cursor = row + 1;
@@ -106,8 +104,8 @@ Game203340Command *func_151D6418(Game203340Command *arg0, s32 arg1, s32 arg2, s3
     s32 address;
     u32 stride;
 
-    width = D_800BE620;
-    height = D_800BE624;
+    width = framebufferWidth;
+    height = framebufferHeight;
     address = arg1;
     stride = width * 8;
     { Game203340Command *command = arg0++; command->first = _SHIFTL(0xFA, 24, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(0, 0, 8); command->second = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(arg3, 0, 8); }
@@ -128,10 +126,10 @@ extern u8 D_80038080;
 extern s32 D_800BE570;
 extern s8 D_800BE574;
 extern s8 D_800BE575;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_151D66F0(s32 arg0, s32 arg1) {
-    if ((D_800BE9F0 != 6) || (D_80038080 != 0)) {
+    if ((currentLevel != 6) || (D_80038080 != 0)) {
         if (arg1 == 0) {
             arg0 = 0;
         }
@@ -153,13 +151,13 @@ Game203340Command *func_151D6418(Game203340Command *, s32, s32, s32);
 Game203340Command *func_151D5E90(Game203340Command *, s32, s32, s32);
 extern s32 D_8002AAE8[];
 extern u8 drawBufferIndex;
-extern u8 D_800BEAC0;
+extern u8 gamePaused;
 
 
 Game203340Command *func_151D6778(Game203340Command *arg0) {
     u32 flags;
 
-    if (((u8)D_800BE574 == 0 && D_800BE9F0 != 0x32 && D_800BE9F0 != 0x33) || D_800BEAC0 != 0) {
+    if (((u8)D_800BE574 == 0 && currentLevel != 0x32 && currentLevel != 0x33) || gamePaused != 0) {
         return arg0;
     }
     flags = (u8)D_800BE574;
@@ -168,13 +166,13 @@ Game203340Command *func_151D6778(Game203340Command *arg0) {
         if (D_800BE570 != 0) {
             arg0 = func_151D6418(arg0, D_800BE570, 0, flags);
         } else {
-            D_800BE570 = func_10003C40(D_800BE620 * D_800BE624 * 2, 1, 3, 1);
+            D_800BE570 = func_10003C40(framebufferWidth * framebufferHeight * 2, 1, 3, 1);
             if (D_800BE570 == 0) {
                 return arg0;
             }
         }
-        { Game203340Command *command = arg0++; command->first = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(D_800BE620 - 1, 0, 12); command->second = D_800BE570; }
-        { Game203340Command *command = arg0++; command->first = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((f32)(0) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(0) * 4.0f), 0, 12); command->second = _SHIFTL(0, 24, 2) | _SHIFTL((s32)((f32)(D_800BE620) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(D_800BE624) * 4.0f), 0, 12); }
+        { Game203340Command *command = arg0++; command->first = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(framebufferWidth - 1, 0, 12); command->second = D_800BE570; }
+        { Game203340Command *command = arg0++; command->first = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((f32)(0) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(0) * 4.0f), 0, 12); command->second = _SHIFTL(0, 24, 2) | _SHIFTL((s32)((f32)(framebufferWidth) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(framebufferHeight) * 4.0f), 0, 12); }
         arg0 = func_151D5E90(arg0, D_8002AAE8[drawBufferIndex], 0, 4);
         { Game203340Command *command = arg0++; command->first = 0xEF082C3F; command->second = 0x552230; }
         { Game203340Command *command = arg0++; command->first = 0xD9FFFFFF; command->second = 0x220405; }

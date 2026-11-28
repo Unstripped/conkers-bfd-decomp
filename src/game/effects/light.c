@@ -1656,16 +1656,16 @@ void func_151644F4(void *effect, void *anchor, s32 heightBits, f32 angleX, f32 a
 extern u8 D_800886F0[3];
 extern u8 D_800886F4[3];
 extern u8 D_800886F8[3];
-extern u8 *D_800B0DF0;
-extern s32 D_800BE9F0;
-extern u8 D_800DCD20[3];
+extern u8 *levelSettings;
+extern s32 currentLevel;
+extern u8 defaultLightColor[3];
 extern s8 D_800DCDD0;
 void func_1511172C(s32);
 
 void func_151645C4(u8 enable) {
     D_800DCDD0 = enable;
     if (enable != 0) {
-        switch (D_800BE9F0) {
+        switch (currentLevel) {
         case 0xB:
             func_1511172C(4);
             return;
@@ -1673,12 +1673,12 @@ void func_151645C4(u8 enable) {
             func_1515F170(0xA, 1);
             func_1511172C(4);
         case 0x39:
-            D_800DCD20[0] = D_800886F0[0];
-            D_800DCD20[1] = D_800886F0[1];
-            D_800DCD20[2] = D_800886F0[2];
-            D_800B0DF0[5] = D_800886F4[0];
-            D_800B0DF0[6] = D_800886F4[1];
-            D_800B0DF0[7] = D_800886F4[2];
+            defaultLightColor[0] = D_800886F0[0];
+            defaultLightColor[1] = D_800886F0[1];
+            defaultLightColor[2] = D_800886F0[2];
+            levelSettings[5] = D_800886F4[0];
+            levelSettings[6] = D_800886F4[1];
+            levelSettings[7] = D_800886F4[2];
             return;
         case 7:
         case 0xC:
@@ -1686,19 +1686,19 @@ void func_151645C4(u8 enable) {
             return;
         }
     }
-    switch (D_800BE9F0) {
+    switch (currentLevel) {
     case 6:
         func_1515F170(0xA, 0);
     case 7:
     case 0xC:
     case 0x39:
         func_1511172C(6);
-        D_800DCD20[0] = D_800886F8[0];
-        D_800DCD20[1] = D_800886F8[1];
-        D_800DCD20[2] = D_800886F8[2];
-        D_800B0DF0[5] = 0xFF;
-        D_800B0DF0[6] = 0xFF;
-        D_800B0DF0[7] = 0xFF;
+        defaultLightColor[0] = D_800886F8[0];
+        defaultLightColor[1] = D_800886F8[1];
+        defaultLightColor[2] = D_800886F8[2];
+        levelSettings[5] = 0xFF;
+        levelSettings[6] = 0xFF;
+        levelSettings[7] = 0xFF;
         return;
     case 0xB:
         func_1511172C(6);

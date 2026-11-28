@@ -49,7 +49,7 @@ s32 func_1508114C(GameAEB40State *, void *, void *, void *, void *, void *, f32 
 s32 func_15081C20(void *arg0, void *arg1, GameAEB40State *arg2, s32 arg3, s32 arg4, f32 *arg5, f32 *arg6);
 extern s32 (*D_80086C90[])(GameAEB40State *, void *, s32);
 extern f32 D_8009CBE0;
-extern u8 *D_800DBEF4;
+extern u8 *placedObjects;
 extern s32 actors;
 
 typedef struct {
@@ -141,7 +141,7 @@ void func_15081690(GameAEB40State *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
         arg7->hit.z = sp118;
         arg7->point = arg7->hit;
         if (sp8C != -1) {
-            arg7->field_5C = sp8C * 0xA0 + D_800DBEF4;
+            arg7->field_5C = sp8C * 0xA0 + placedObjects;
         } else {
             arg7->field_5C = NULL;
         }
@@ -251,10 +251,10 @@ s32 func_15081C20(void *arg0, void *arg1, GameAEB40State *arg2,
     return 1;
 }
 void func_1507DF10(void *, s32);
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 void func_15081E0C(GameAEB40State *arg0, u16 arg1, u8 arg2) {
-    if (D_800BE616 == 0) {
+    if (multiplayerActive == 0) {
         if (arg0->field_1CA != 0) {
             arg0->field_1CA = 7;
         }
@@ -266,9 +266,9 @@ void func_15081E0C(GameAEB40State *arg0, u16 arg1, u8 arg2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_AEB40/func_15081E78.s")
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
 s32 func_15082A44(void *, s32, s32, s32, s32);
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern f32 D_8009CC30, D_8009CC34, D_8009CC38, D_8009CC3C;
-extern s32 D_800BE628;
+extern s32 renderViews;
 extern u8 D_800BE9A0;
 extern u8 *D_800D210C;
 extern s16 *D_800D2110;
@@ -329,7 +329,7 @@ s32 func_150825C0(s32 arg0, s32 arg1) {
             } else {
                 radius = D_8009CC38;
             }
-            count = D_8008FD8C;
+            count = playerActorCount;
             rejected = 1;
             actor = (GameAEB40State *)&actors;
             if (count > 0) {
@@ -370,7 +370,7 @@ advance_actor:
             matrix = D_800D9C10;
             do {
                 record = D_800D20FC + offset;
-                if (func_150A6360((void *)(objectOffset + D_800BE628), matrix,
+                if (func_150A6360((void *)(objectOffset + renderViews), matrix,
                         (f32)*(s16 *)(record + 6),
                         (f32)(*(s16 *)(record + 8) + 150),
                         (f32)*(s16 *)(record + 0xA),
@@ -416,13 +416,13 @@ void func_1508295C(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_150829D8(GameAEB40State *arg0) {
     arg0->flags_F8 &= 0xF7FFFFFD;
     arg0->flags_F8 |= 4;
     if ((arg0->nested_31C != 0) && (arg0->nested_31C->field_56 == 0)) {
-        switch (D_800BE9F0) {
+        switch (currentLevel) {
             case 0:
             case 10:
             case 14:
@@ -707,7 +707,7 @@ void func_150839B8(void *actor, s32 modelIndex, void *spawnRecord) {
             } else {
                 *(u16 *)((u8 *)actor + 0x10) = spawnOverride;
             }
-            if (D_800BE9F0 == 0x1D) {
+            if (currentLevel == 0x1D) {
                 *(u16 *)((u8 *)actor + 0x10) = 0x3E8;
             }
         } else {

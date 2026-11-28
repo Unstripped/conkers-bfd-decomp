@@ -304,7 +304,7 @@ void func_15188E48(u8 *arg0) {
 extern u8 **D_80089240;
 extern u8 **D_80089250[];
 extern u16 D_800DBEE8[];
-extern u8 *D_800DBEF4;
+extern u8 *placedObjects;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15188F84 CURRENT (3198) */
 void func_15188F84(u8 *arg0) {
@@ -326,7 +326,7 @@ void func_15188F84(u8 *arg0) {
     if (count[0] > 0) {
         var_v0 = *D_80089240;
 loop_2:
-        if (*(u8 **)(arg0 + 0x10) != D_800DBEF4 + (*(u16 *)var_v0 * 0xA0)) {
+        if (*(u8 **)(arg0 + 0x10) != placedObjects + (*(u16 *)var_v0 * 0xA0)) {
             var_v1 += 1;
             var_v0 += 4;
             if (var_v1 < count[0]) {

@@ -16,7 +16,7 @@ typedef void (*Game1BFCB0Handler)(void *arg0);
 extern s32 func_151928B0(void *arg0, s32 *arg1);
 extern s32 func_1510F8CC(s32 arg0);
 extern Game1BFCB0Handler *D_8008F860[];
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 void func_15192800(void *arg0, s32 arg1) {
     s32 sp2C;
@@ -31,7 +31,7 @@ void func_15192800(void *arg0, s32 arg1) {
             var_v0 = 1;
             break;
         case 5:
-            if (D_800BE9F0 == 0x14) {
+            if (currentLevel == 0x14) {
                 var_v0 = 2;
             } else {
                 var_v0 = 1;

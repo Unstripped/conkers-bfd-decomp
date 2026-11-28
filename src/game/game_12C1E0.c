@@ -22,7 +22,7 @@ void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
 void func_151D5148(void *);
 void *func_151C229C(f32 *, f32 *, s32, s32, u8, s32, f32, f32, f32, f32, f32, u8, f32 *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
 extern f32 D_800A2110;
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 typedef struct Game12C1E0EmissionOwner {
     u8 pad0[4];
@@ -70,7 +70,7 @@ void func_150FED30(f32 *arg0, s32 arg1, s32 arg2) {
         random0 = func_150ADA68();
         random1 = func_150ADA68();
         randomWord = func_150ADA20();
-        if (D_800BE616 != 0) {
+        if (multiplayerActive != 0) {
             kind = 0x35;
         } else {
             kind = 0x1A;

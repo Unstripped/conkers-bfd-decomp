@@ -145,7 +145,7 @@ void func_15044658(void) {
 
 }
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern f32 D_800CBDD8;
 extern f32 D_800CBDDC;
 
@@ -192,7 +192,7 @@ void func_15044660(Game71820Global *arg0, f32 arg1, f32 arg2, f32 arg3) {
         D_800CBDDC = 20.0f + D_800CBDD8 * 0.5f;
         return;
     }
-    if (index >= 0 && index < D_8008FD8C && *(f32 *)((u8 *)arg0 + 0x28) != 0.0f) {
+    if (index >= 0 && index < playerActorCount && *(f32 *)((u8 *)arg0 + 0x28) != 0.0f) {
         D_800CBDD8 = (f32)work.height;
         D_800CBDDC = (f32)(work.height >> 1);
         return;
@@ -734,7 +734,7 @@ s32 func_150A43E0(s32, s32, s32, void *);
 void func_150A44F0(s32, void *, s32);
 extern f32 D_80098D58;
 extern u8 D_800D3830[];
-extern s32 D_800DBEF4;
+extern s32 placedObjects;
 
 extern f32 D_80098D50;
 extern u8 D_800D37E0[];
@@ -785,7 +785,7 @@ u8 func_15045880(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
             *(s16 *)(output + 8) = point[2];
         }
         surface_index = candidate->padC;
-        hit->field20 = surface_index * 0xA0 + D_800DBEF4;
+        hit->field20 = surface_index * 0xA0 + placedObjects;
         materials = ((Game71820Surface *)hit->field20)->materials;
         if (materials != 0) {
             s32 triangle_index = ((u8 *)source - D_800DBE3C) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
@@ -797,7 +797,7 @@ u8 func_15045880(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
         {
             u32 index = candidate->padC;
 
-            if ((((Game71820Surface *)(D_800DBEF4 + index * 0xA0))->flags & 0x80) == 0x80) {
+            if ((((Game71820Surface *)(placedObjects + index * 0xA0))->flags & 0x80) == 0x80) {
                 hit->flags |= 1;
             }
         }
@@ -859,7 +859,7 @@ u8 func_15045AE4(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
             *(s16 *)(output + 8) = point[2];
         }
         surface_index = candidate->padC;
-        hit->field20 = surface_index * 0xA0 + D_800DBEF4;
+        hit->field20 = surface_index * 0xA0 + placedObjects;
         materials = ((Game71820Surface *)hit->field20)->materials;
         if (materials != 0) {
             s32 triangle_index = ((u8 *)source - D_800DBE3C) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
@@ -871,7 +871,7 @@ u8 func_15045AE4(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
         {
             u32 index = candidate->padC;
 
-            if ((((Game71820Surface *)(D_800DBEF4 + index * 0xA0))->flags & 0x80) == 0x80) {
+            if ((((Game71820Surface *)(placedObjects + index * 0xA0))->flags & 0x80) == 0x80) {
                 hit->flags |= 1;
             }
         }
@@ -932,7 +932,7 @@ s32 func_15045D48(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
             *(s16 *)(output + 8) = point[2];
         }
         surface_index = candidate->padC;
-        hit->field20 = surface_index * 0xA0 + D_800DBEF4;
+        hit->field20 = surface_index * 0xA0 + placedObjects;
         materials = ((Game71820Surface *)hit->field20)->materials;
         if (materials != 0) {
             s32 triangle_index = ((u8 *)source - D_800DBE3C) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
@@ -1002,7 +1002,7 @@ s32 func_15045F8C(Vec3f *position, f32 limitY, void *set, Game71820Hit *hit) {
             *(s16 *)(output + 8) = point[2];
         }
         surface_index = candidate->padC;
-        hit->field20 = surface_index * 0xA0 + D_800DBEF4;
+        hit->field20 = surface_index * 0xA0 + placedObjects;
         materials = ((Game71820Surface *)hit->field20)->materials;
         if (materials != 0) {
             s32 triangle_index = ((u8 *)source - D_800DBE3C) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
@@ -1322,7 +1322,6 @@ typedef struct Game71820CollisionState {
 } Game71820CollisionState;
 
 s32 func_15145C90(s32);
-extern s32 D_800DBEF4;
 
 void func_1504715C(Game71820Hit *hit, Game71820CollisionState *state) {
     s32 index;
@@ -1357,7 +1356,7 @@ void func_1504715C(Game71820Hit *hit, Game71820CollisionState *state) {
         s32 active;
 
         hit->active = 2;
-        hit->field20 = index * 0xA0 + D_800DBEF4;
+        hit->field20 = index * 0xA0 + placedObjects;
         if (func_15145C90(index) != 0) {
             active = 1;
         } else {

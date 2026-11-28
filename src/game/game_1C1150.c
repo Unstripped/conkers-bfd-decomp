@@ -436,13 +436,13 @@ void func_15194DA4(s32 arg0, s32 arg1, s32 unused) {
     func_15194FF4(arg0, arg1, 1);
 }
 extern u8 D_800A8244;
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 void func_1514B364(f32 *, void *, u8, s32);
 
 void func_15194DC8(s32 arg0, s32 arg1, s32 arg2) {
     u8 scratch[0x24];
 
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         func_15194DA4(arg0, arg1, arg2);
     } else {
         func_1518D1C0((Game1C1150Event *)arg1, 0xB, 0, 1, 0xFF, 1, &D_800A8244);
@@ -554,7 +554,7 @@ void func_15194FF4(s32 arg0, s32 arg1, u8 arg2) {
     case 0xB1:
     case 0xB2:
     case 0xB4:
-        if (D_800BE616 != 0) {
+        if (multiplayerActive != 0) {
             info.duration = 125;
             info.mode = 5;
             if (((Game1C1150Event *)arg0)->type == 0xFF &&

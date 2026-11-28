@@ -38,7 +38,7 @@ typedef struct {
 extern MainSelectorPair D_8002BA10;
 extern MainSelectorPair D_8002BA18;
 extern u8 *cameras;
-extern u8 *D_800B0DF0;
+extern u8 *levelSettings;
 extern u8 D_800BE9B4;
 extern f32 frameDelta;
 extern f32 D_80042780[2];
@@ -60,7 +60,7 @@ void func_80012020(void) {
     f32 scale;
 
     selector = D_80042770;
-    if ((*(u32 *)(cameras + 0x5F0) & 1) && !(D_800B0DF0[0x2A] & 1)) {
+    if ((*(u32 *)(cameras + 0x5F0) & 1) && !(levelSettings[0x2A] & 1)) {
         selector = 1;
     }
     if (D_80042774 != 0) {

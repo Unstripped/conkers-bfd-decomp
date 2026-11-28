@@ -68,7 +68,7 @@ void func_15123A54(void *);
 void func_1512A390(void *);
 extern f32 D_800A3440, D_800A3444, D_800A3448;
 extern f32 D_800A344C, D_800A3450, D_800A3454;
-extern u8 D_800BE616, D_800BEA0C;
+extern u8 multiplayerActive, D_800BEA0C;
 
 void func_15121C80(Game14F130Camera *arg0, f32 arg1) {
     f32 angle;
@@ -82,8 +82,8 @@ void func_15121C80(Game14F130Camera *arg0, f32 arg1) {
     if (active != 0) {
         active = (*arg0->controls & 0x10) != 0;
     }
-    if (active == 0 && (D_800BE616 != 0 || (mode = arg0->mode) == 9 || mode == 0x3B) && arg0->target->enabled != 0) {
-        if (D_800BE616 != 0) {
+    if (active == 0 && (multiplayerActive != 0 || (mode = arg0->mode) == 9 || mode == 0x3B) && arg0->target->enabled != 0) {
+        if (multiplayerActive != 0) {
             arg0->targetSpeed = 5.0f;
             arg0->targetLimit = 8.0f;
             func_150495B0(&arg0->speed, 5.0f, &arg0->speedVelocity, 1.0f, 2.0f, arg0->delta);
@@ -122,7 +122,7 @@ void func_15121C80(Game14F130Camera *arg0, f32 arg1) {
                 limit = 6.0f;
             } else {
                 mode = arg0->mode;
-                if ((mode == 9 && D_800BE616 != 0) || mode == 0x38 || mode == 0x39 || mode == 0x37 || mode == 0x3B || mode == 0x12) {
+                if ((mode == 9 && multiplayerActive != 0) || mode == 0x38 || mode == 0x39 || mode == 0x37 || mode == 0x3B || mode == 0x12) {
                     speed = 2.0f;
                     limit = 6.0f;
                 } else if (arg0->flags84 & 0x200000) {

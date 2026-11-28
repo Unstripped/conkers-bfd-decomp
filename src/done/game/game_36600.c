@@ -17,7 +17,7 @@ typedef struct Game36600Result {
 
 Game36600Result *func_1517E080(s32, s32);
 extern s32 D_8008CFFC[];
-extern Game36600State *D_800B0DF0;
+extern Game36600State *levelSettings;
 extern u8 D_800DCDD0;
 extern s8 D_800DD2D0;
 extern s8 D_800DDD61;
@@ -27,7 +27,7 @@ void func_15009150(s32 arg0) {
     D_800DDD64 = 0;
     D_800DDD61 = 0;
     D_800DD2D0 = 0;
-    if ((D_800DCDD0 != 0) && (D_8008CFFC[D_800B0DF0->index] != 0)) {
+    if ((D_800DCDD0 != 0) && (D_8008CFFC[levelSettings->index] != 0)) {
         func_1517E080(0, 0xFF)->field_2E = 3;
     }
 }

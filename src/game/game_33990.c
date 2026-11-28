@@ -56,7 +56,7 @@ typedef struct Game33990Record {
 } Game33990Record;
 extern u8 D_800BE3F8[];
 extern u8 *D_800BE3F0;
-extern u8 *D_800D2E4C;
+extern u8 *gameFlags;
 extern u8 D_800D2E60[];
 extern u8 D_800BE35A;
 extern u8 D_800BE3E0;
@@ -111,7 +111,7 @@ void func_15006BEC(s32 bank) {
     *out++ = index >> 8;
     *out++ = index;
     for (i = 0; i < 0x1B; i++) {
-        *out++ = D_800D2E4C[i];
+        *out++ = gameFlags[i];
     }
     for (i = 0; i < 9; i++) {
         *out++ = D_800D2E60[i];
@@ -282,7 +282,7 @@ void func_15007360(void) {
         result = func_151DCEF0(D_800BE900, 0x44, D_800BE2F0, 0x70);
     }
 }
-extern s8 D_800E0BE0[];
+extern s8 modeOptions[];
 extern s8 D_800E0BFC;
 extern s8 D_8008FE30;
 void func_151DD9E4(s8 *, s8, s8 *);
@@ -295,7 +295,7 @@ void func_15007558(void) {
     volatile s32 result; // FAKE: keeps the unused func_151DCEF0 result store at 0x18(sp)
     u16 sum;
 
-    for (i = 0; i < 0x1C; i++) D_800BE358[i + 2] = D_800E0BE0[i];
+    for (i = 0; i < 0x1C; i++) D_800BE358[i + 2] = modeOptions[i];
     sum = 0xCC;
     for (i = 2; i < 0x1E; i++) sum += D_800BE358[i] << (i & 3);
     *(u16 *)D_800BE358 = sum;
@@ -326,19 +326,19 @@ void func_150076A0(void) {
     D_800BE3EC = 0;
 }
 void func_150064E0(void);
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 void func_150076BC(s32 arg0) {
     if (arg0 < 0) {
         func_150064E0();
     }
-    if ((arg0 >= 0) && (arg0 < 4) && (D_800BE616 == 0)) {
+    if ((arg0 >= 0) && (arg0 < 4) && (multiplayerActive == 0)) {
         D_80082BB4 = 1;
         D_800BE3EC = arg0;
     }
 }
 void func_15007718(s32 arg0) {
-    if ((arg0 >= 0) && (arg0 < 3) && (D_800BE616 == 0)) {
+    if ((arg0 >= 0) && (arg0 < 3) && (multiplayerActive == 0)) {
         D_80082BB4 = 2;
         D_800BE3EC = arg0;
     }

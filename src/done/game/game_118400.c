@@ -9,7 +9,7 @@
 typedef struct Game118400Record Game118400Record;
 
 s32 func_151420F8();
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 
 s32 func_15046C80(f32 *, u16, f32, void *);
 void func_1504715C(void *, void *);
@@ -39,7 +39,7 @@ s32 func_150EAF50(f32 *arg0, u8 *arg1, void *arg2, u8 arg3) {
 
 s32 func_150EB030(s32 arg0, Game118400Record *arg1) {
     if (arg0 == 1) {
-        if (D_800BE9F0 == 4) {
+        if (currentLevel == 4) {
             if (func_151420F8(arg1) != 0) {
                 return 6;
             }

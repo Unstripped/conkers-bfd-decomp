@@ -36,8 +36,8 @@ typedef struct Game1BA670Spawn {
 } Game1BA670Spawn;
 
 extern Game1BA670Node *effectListHeads[][104];
-extern s8 D_800DD190;
-extern Game1BA670Node *D_800DD198[];
+extern s8 effectTraversalDepth;
+extern Game1BA670Node *effectTraversalNext[];
 void *func_1518E3C4(Game1BA670Spawn *arg0, u8 arg1);
 
 void *func_1518D1C0(Game1BA670Owner *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, s32 arg5, void *arg6) {
@@ -50,15 +50,15 @@ void *func_1518D1C0(Game1BA670Owner *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4,
     if (arg3) {
         for (row = 0; row < 2; row++) {
             Game1BA670Node *node = effectListHeads[row][0x21];
-            D_800DD190++;
+            effectTraversalDepth++;
             while (node != NULL) {
-                D_800DD198[D_800DD190] = node->next;
+                effectTraversalNext[effectTraversalDepth] = node->next;
                 if (node->owner == arg0 || node->group == arg0->group) {
                     func_1516972C(node);
                 }
-                node = D_800DD198[D_800DD190];
+                node = effectTraversalNext[effectTraversalDepth];
             }
-            D_800DD190--;
+            effectTraversalDepth--;
         }
     }
     spawn.owner = arg0;

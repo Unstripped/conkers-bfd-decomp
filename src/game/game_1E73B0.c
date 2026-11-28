@@ -125,7 +125,7 @@ void func_150A7790(void *, s32);
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151EFEB8(void *, s32);
 extern f32 D_800AA7B8;
-extern u8 D_800BE616, drawBufferIndex, D_800C3E90;
+extern u8 multiplayerActive, drawBufferIndex, D_800C3E90;
 extern void *D_800CC5E8, *D_800CC5EC;
 extern u8 D_800D9D10[];
 
@@ -169,7 +169,7 @@ s32 func_151BA084(void *arg0, s16 arg1) {
     if ((*(u8 *)((u8 *)(temp_s0) + 0x74) & 0xF) == 0xF) {
         return 0;
     }
-    if (D_800BE616 != 0) {
+    if (multiplayerActive != 0) {
         temp_v0_2 = *(void * *)((u8 *)(temp_s0) + 0x318);
         if (temp_v0_2 != NULL) {
             temp_v1 = *(void * *)((u8 *)(temp_s0) + 0x31C);
@@ -599,7 +599,7 @@ void func_1504715C(void *, void *);
 extern s32 maxPlayerIndex;
 extern Vec3f D_8008FBA0;
 extern Vec3f D_8008FBAC;
-extern s8 D_8008FD8C;
+extern s8 playerActorCount;
 extern f32 D_800AA80C;
 extern f32 D_800AA810;
 extern f32 D_800AA814;
@@ -643,7 +643,7 @@ void func_151BBA9C(s32 arg0, f32 *arg1, f32 *arg2, u8 arg3, s32 arg4) {
         effect.field28 = 53.0f;
         effect.field2C = 203.0f;
         effect.field30 = 414.0f;
-        effect.field38 = 3 >> ((maxPlayerIndex >= 2 || D_8008FD8C >= 8) ? 1 : 0);
+        effect.field38 = 3 >> ((maxPlayerIndex >= 2 || playerActorCount >= 8) ? 1 : 0);
         effect.field4C = 0x19;
         effect.field4E = 0xF;
         effect.field50 = 0x64;
@@ -654,7 +654,7 @@ void func_151BBA9C(s32 arg0, f32 *arg1, f32 *arg2, u8 arg3, s32 arg4) {
         effect.field40 = D_800AA80C;
         effect.field44 = D_800AA810;
         effect.field48 = D_800AA814;
-        if (maxPlayerIndex >= 2 || D_8008FD8C >= 8) {
+        if (maxPlayerIndex >= 2 || playerActorCount >= 8) {
             effect.field58 = -1;
         } else {
             effect.field58 = 0;
@@ -801,7 +801,7 @@ extern f32 D_800AA830;
 extern f32 D_800DCA24;
 
 void func_151BC104(Game1E73B0Owner *arg0, u8 arg1, s32 arg2) {
-    if (maxPlayerIndex < 2 && D_8008FD8C < 5) {
+    if (maxPlayerIndex < 2 && playerActorCount < 5) {
         void *spark_result;
         Game1E73B0Spark spark;
         Game1E73B0Link sparkLink;

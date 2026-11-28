@@ -242,7 +242,6 @@ typedef struct {
 } Game182C30Block;
 
 extern Game182C30Block effectListHeads;
-extern Game182C30Block D_800DD190;
 
 void *func_15155FD4(s32 arg0) {
     Game182C30Node *node;

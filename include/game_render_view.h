@@ -40,6 +40,6 @@ typedef struct GameRenderView {
     Mtx matrices[2];
 } GameRenderView;
 
-extern GameRenderView *D_800BE628;
+extern GameRenderView *renderViews;
 
 #endif

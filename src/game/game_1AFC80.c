@@ -132,7 +132,7 @@ f32 func_15182F58(s32, s32);
 extern u8 D_8008D060[];
 extern u8 D_8008D062[];
 extern u8 drawBufferIndex;
-extern s32 D_800DBEF4;
+extern s32 placedObjects;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15182C5C CURRENT (7594) */
 void func_15182C5C(u8 *object) {
@@ -155,7 +155,7 @@ void func_15182C5C(u8 *object) {
                  (f32)-*(s16 *)(D_8008D060 + *bank * 0x18), 0.0f);
     count = 0;
     offset = 0;
-    if (*(u16 *)((u32)D_800DBEF4 +
+    if (*(u16 *)((u32)placedObjects +
         *(s16 *)(D_8008D062 + *bank * 0x18) * 0xA0 + 0x16) > 0) {
         cursor = destination;
         samples = D_800DDE60 + index;
@@ -178,7 +178,7 @@ void func_15182C5C(u8 *object) {
             *(s16 *)(cursor - 0x10) = (s32)((f32)*(s16 *)(object + 0x10) + output.x);
             *(s16 *)(cursor - 0xE) = (s32)((f32)*(s16 *)(object + 0x12) + output.y);
             *(s16 *)(cursor - 0xC) = (s32)((f32)*(s16 *)(object + 0x14) + output.z);
-        } while (count < *(u16 *)((u32)D_800DBEF4 +
+        } while (count < *(u16 *)((u32)placedObjects +
                  *(s16 *)(D_8008D062 + *bank * 0x18) * 0xA0 + 0x16));
     }
 }
@@ -208,7 +208,6 @@ typedef struct {
 } Game1AFC80Contribution;
 
 extern Game1AFC80Contribution D_8008D066[];
-extern s32 D_800DBEF4;
 void func_150A8050(void *, f32, f32, f32);
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 
@@ -231,7 +230,7 @@ s32 func_15182FDC(void *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     preset = &D_8008D050[*bank];
-    placement = (Game1AFC80Placement *)(D_800DBEF4 +
+    placement = (Game1AFC80Placement *)(placedObjects +
                  ((s16 *)preset->unknown0C)[3] * 0xA0);
     originX = (f32)placement->x;
     originY = D_800DDE60[arg2][arg1].component2 * 0.0625f + (f32)placement->y;

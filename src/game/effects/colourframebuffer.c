@@ -25,8 +25,8 @@ typedef struct ColourFramebufferGroup {
 } ColourFramebufferGroup;
 
 extern ColourFramebufferGroup D_800DCF20[];
-extern ColourFramebufferEffect *D_800DD198[];
-extern s8 D_800DD190;
+extern ColourFramebufferEffect *effectTraversalNext[];
+extern s8 effectTraversalDepth;
 extern u8 D_800C35EA;
 extern void (*D_8008B0D8[])(ColourFramebufferEffect *, s32);
 s32 func_1517EF00(s32);
@@ -45,16 +45,16 @@ void func_1515FDA0(s32 arg0) {
     group = 0;
     do {
         effect = D_800DCF20[group].head;
-        depth = D_800DD190 + 1;
-        D_800DD190 = depth;
+        depth = effectTraversalDepth + 1;
+        effectTraversalDepth = depth;
         if (effect != 0) {
-            slot = &D_800DD198[depth];
+            slot = &effectTraversalNext[depth];
             do {
                 *slot = effect->next;
                 flags = effect->payload[0];
                 if (flags & 4) {
                     effect->payload[0] = flags & ~4;
-                    slot_offset = D_800DD190 * 4;
+                    slot_offset = effectTraversalDepth * 4;
                     goto reload_slot;
                 }
                 if ((s8)effect->payload[2] != -1) {
@@ -68,14 +68,14 @@ void func_1515FDA0(s32 arg0) {
                     if (enabled != 0) {
                         D_8008B0D8[(s8)effect->payload[2]](effect, arg0);
                     }
-                    slot_offset = D_800DD190 * 4;
+                    slot_offset = effectTraversalDepth * 4;
 reload_slot:
-                    slot = (ColourFramebufferEffect **)((u8 *)D_800DD198 + slot_offset);
+                    slot = (ColourFramebufferEffect **)((u8 *)effectTraversalNext + slot_offset);
                 }
                 effect = *slot;
             } while (effect != 0);
         }
-        D_800DD190--;
+        effectTraversalDepth--;
         group = (group + 1) & 0xFF;
     } while (group < 2);
 }

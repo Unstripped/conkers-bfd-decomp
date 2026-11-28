@@ -21,41 +21,41 @@ typedef struct Game1AC2F0Color {
     u8 blue;
 } Game1AC2F0Color;
 
-extern Game1AC2F0Color D_800DDDA0[];
-extern u8 D_800DDDC0[];
-extern s8 D_800DDDAC[];
-extern s32 D_800DDE28[];
-extern s32 D_800DDDB0[];
+extern Game1AC2F0Color screenFadeColor[];
+extern u8 screenFadeOverride[];
+extern s8 screenFadeOut[];
+extern s32 screenFadeDuration[];
+extern s32 screenFadeElapsed[];
 void func_1517EE40(s32 red, s32 green, s32 blue, s32 duration, s8 fadeOut, s32 playerIndex) {
     Game1AC2F0Color *color;
     s8 *fadeOutFlag;
 
-    fadeOutFlag = &D_800DDDAC[playerIndex];
-    if ((fadeOut != *fadeOutFlag) || (D_800DDDB0[playerIndex] < D_800DDE28[playerIndex]) || (D_800DDDC0[playerIndex] != 0)) {
-        color = &D_800DDDA0[playerIndex];
+    fadeOutFlag = &screenFadeOut[playerIndex];
+    if ((fadeOut != *fadeOutFlag) || (screenFadeElapsed[playerIndex] < screenFadeDuration[playerIndex]) || (screenFadeOverride[playerIndex] != 0)) {
+        color = &screenFadeColor[playerIndex];
         color->green = (u8)green;
         color->blue = (u8)blue;
         color->red = (u8)red;
-        D_800DDE28[playerIndex] = duration;
-        D_800DDDB0[playerIndex] = 0;
+        screenFadeDuration[playerIndex] = duration;
+        screenFadeElapsed[playerIndex] = 0;
         *fadeOutFlag = fadeOut;
-        D_800DDDC0[playerIndex] = 0;
+        screenFadeOverride[playerIndex] = 0;
     }
 }
 
 s32 func_1517EF00(s32 playerIndex) {
     s32 intensity;
 
-    if (D_800DDDC0[playerIndex] != 0) {
-        intensity = D_800DDDC0[playerIndex];
+    if (screenFadeOverride[playerIndex] != 0) {
+        intensity = screenFadeOverride[playerIndex];
     } else {
-        if (D_800DDE28[playerIndex] != 0) {
-            intensity = (D_800DDDB0[playerIndex] * 0xFF) / D_800DDE28[playerIndex];
+        if (screenFadeDuration[playerIndex] != 0) {
+            intensity = (screenFadeElapsed[playerIndex] * 0xFF) / screenFadeDuration[playerIndex];
             intensity = (intensity < 0x100) ? intensity : 0xFF;
         } else {
             intensity = 0xFF;
         }
-        if (D_800DDDAC[playerIndex] == 0) {
+        if (screenFadeOut[playerIndex] == 0) {
             intensity = 0xFF - intensity;
         }
     }
@@ -105,7 +105,7 @@ s32 func_1517F08C(s32 list, s32 alpha, s32 red, s32 green, s32 blue, s32 viewpor
     { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = 0xFCFFFFFF; command->word1 = 0xFFFDF6FB; }
     { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = _SHIFTL(0xFA, 24, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(0, 0, 8); command->word1 = _SHIFTL(red, 24, 8) | _SHIFTL(green, 16, 8) | _SHIFTL(blue, 8, 8) | _SHIFTL(alpha, 0, 8); }
     { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = 0xEF002CFF; command->word1 = 0x00504344; }
-    { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = _SHIFTL(0xF6, 24, 8) | _SHIFTL(((GameRenderView *)((u8 *)D_800BE628 + viewport_index * 0x180))->bottom, 2, 10) | _SHIFTL(((GameRenderView *)((u8 *)D_800BE628 + viewport_index * 0x180))->right, 14, 10); command->word1 = _SHIFTL(((GameRenderView *)((u8 *)D_800BE628 + viewport_index * 0x180))->top, 2, 10) | _SHIFTL(((GameRenderView *)((u8 *)D_800BE628 + viewport_index * 0x180))->left, 14, 10); }
+    { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = _SHIFTL(0xF6, 24, 8) | _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewport_index * 0x180))->bottom, 2, 10) | _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewport_index * 0x180))->right, 14, 10); command->word1 = _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewport_index * 0x180))->top, 2, 10) | _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewport_index * 0x180))->left, 14, 10); }
     return list;
 }
 
@@ -119,21 +119,21 @@ s32 func_1517F3A0(s32 list, s32 playerIndex) {
     if (intensity == 0) {
         return list;
     }
-    color = &D_800DDDA0[playerIndex];
+    color = &screenFadeColor[playerIndex];
     return func_1517F08C(list, intensity, color->red, color->green,
                           color->blue, playerIndex);
 }
 extern s32 frameTicks;
 
 s32 func_1517F40C(s32 playerIndex) {
-    if (D_800DDDB0[playerIndex] >= D_800DDE28[playerIndex]) {
+    if (screenFadeElapsed[playerIndex] >= screenFadeDuration[playerIndex]) {
         return 1;
     }
     return 0;
 }
 void func_1517F448(s32 playerIndex) {
-    if (D_800DDDB0[playerIndex] != D_800DDE28[playerIndex]) {
-        D_800DDDB0[playerIndex] += frameTicks;
+    if (screenFadeElapsed[playerIndex] != screenFadeDuration[playerIndex]) {
+        screenFadeElapsed[playerIndex] += frameTicks;
     }
 }
 extern Game1AC2F0Color D_800DDD90[];
@@ -261,7 +261,7 @@ void func_1517F814(s32 screenSpace, f32 inX, f32 inY, f32 inZ, s32 viewportIndex
         if (w == 0.0f) {
             w = 1.0f;
         }
-        view = (GameRenderView *)((u8 *)D_800BE628 + (u32)viewportIndex * 0x180U);
+        view = (GameRenderView *)((u8 *)renderViews + (u32)viewportIndex * 0x180U);
         x = (view->field0C * x) / w;
         y = (view->field10 * y) / w;
         x += view->field0C;
@@ -271,7 +271,7 @@ void func_1517F814(s32 screenSpace, f32 inX, f32 inY, f32 inZ, s32 viewportIndex
     } else {
         x = inX;
         y = inY;
-        view = (GameRenderView *)((u8 *)D_800BE628 + (u32)viewportIndex * 0x180U);
+        view = (GameRenderView *)((u8 *)renderViews + (u32)viewportIndex * 0x180U);
     }
     if (x > 10000.0f) {
         x = 10000.0f;
@@ -305,7 +305,7 @@ void *func_1517F9F4(Game1AC2F0FillCommand *list, s32 x1, s32 y1, s32 x2, s32 y2,
         y1 = y2;
         y2 = left;
     }
-    view = (GameRenderView *)((u8 *)D_800BE628 + viewport_index * 0x180);
+    view = (GameRenderView *)((u8 *)renderViews + viewport_index * 0x180);
     left = (s32)view->left;
     top = (s32)view->top;
     right = (s32)view->right;
@@ -596,22 +596,22 @@ void func_15181DC8(s32 playerIndex) {
     D_800DDE20[playerIndex] = 0;
 }
 extern f32 D_800A72B4;
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern u8 D_800DDE3C[];
 
 void func_15181E18(s32 playerIndex) {
     Game1AC2F0Color *color;
     void *offset;
 
-    if (D_800BE616 != 0) {
-        color = &D_800DDDA0[playerIndex];
+    if (multiplayerActive != 0) {
+        color = &screenFadeColor[playerIndex];
         color->red = 0;
         color->green = 0;
         color->blue = 0;
-        D_800DDE28[playerIndex] = 0x19;
-        D_800DDDB0[playerIndex] = 0;
-        D_800DDDAC[playerIndex] = 0;
-        D_800DDDC0[playerIndex] = 0;
+        screenFadeDuration[playerIndex] = 0x19;
+        screenFadeElapsed[playerIndex] = 0;
+        screenFadeOut[playerIndex] = 0;
+        screenFadeOverride[playerIndex] = 0;
         return;
     }
     D_800DDE3C[playerIndex] = 1;
@@ -664,15 +664,15 @@ Gfx *func_15181EE0(Gfx *gdl) {
     gSPClearGeometryMode(gdl++, G_ZBUFFER | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD);
     gSPSetGeometryMode(gdl++, G_SHADE | G_SHADING_SMOOTH);
     gDPSetOtherMode(gdl++, 0x302C0F, 4);
-    bottom = ((Game1AC2F0RectView *)D_800BE628)->bottom;
-    left = ((Game1AC2F0RectView *)D_800BE628)->left;
-    topf = ((Game1AC2F0RectView *)D_800BE628)->top;
-    right = ((Game1AC2F0RectView *)D_800BE628)->right;
+    bottom = ((Game1AC2F0RectView *)renderViews)->bottom;
+    left = ((Game1AC2F0RectView *)renderViews)->left;
+    topf = ((Game1AC2F0RectView *)renderViews)->top;
+    right = ((Game1AC2F0RectView *)renderViews)->right;
     y1 = (topf - 30.0f) +
-         ((((Game1AC2F0RectView *)D_800BE628)->field08 * D_800A72BC) + 30.0f) * alpha;
+         ((((Game1AC2F0RectView *)renderViews)->field08 * D_800A72BC) + 30.0f) * alpha;
     gdl = func_1517F9F4((Game1AC2F0FillCommand *)gdl, left, (s16)topf, right, (s16)y1, 0);
-    y2 = (((Game1AC2F0RectView *)D_800BE628)->bottom + 30.0f) -
-         ((((Game1AC2F0RectView *)D_800BE628)->field08 * (1.0f - D_800A72C0)) + 30.0f) * alpha;
+    y2 = (((Game1AC2F0RectView *)renderViews)->bottom + 30.0f) -
+         ((((Game1AC2F0RectView *)renderViews)->field08 * (1.0f - D_800A72C0)) + 30.0f) * alpha;
     gdl = func_1517F9F4((Game1AC2F0FillCommand *)gdl, left, (s16)y2, right, bottom, 0);
     gDPPipeSync(gdl++);
     gSPTexture(gdl++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
@@ -683,7 +683,7 @@ Gfx *func_15181EE0(Gfx *gdl) {
     gDPLoadBlock(gdl++, G_TX_LOADTILE, 0, 0, 0x7FF, 0);
     gDPSetTile(gdl++, G_IM_FMT_I, G_IM_SIZ_4b, 8, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 7, G_TX_NOLOD, G_TX_CLAMP, 7, G_TX_NOLOD);
     gDPSetTileSize(gdl++, G_TX_RENDERTILE, 2, 2, 0x1FE, 0xFE);
-    dsdx = (128.0f / ((Game1AC2F0RectView *)D_800BE628)->width) * 1024.0f;
+    dsdx = (128.0f / ((Game1AC2F0RectView *)renderViews)->width) * 1024.0f;
     gSPScisTextureRectangle(gdl++, left << 2, (s16)y1 << 2, right << 2, (s16)(y1 + 30) << 2, G_TX_RENDERTILE, 0, 0, dsdx, 0x222);
     gDPSetTextureImage(gdl++, G_IM_FMT_I, G_IM_SIZ_16b, 1, func_1510D0EC(D_800902CC, NULL, 3, 0));
     gDPSetTile(gdl++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);

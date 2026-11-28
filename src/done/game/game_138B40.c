@@ -31,7 +31,7 @@ void func_1510B690(void) {
     Game138B40Work sp4C;
 
     for (i = 0; i <= maxPlayerIndex; i++) {
-        func_151EFEB8(&sp4C, (s32)&D_800BE628[i].matrices[drawBufferIndex]);
+        func_151EFEB8(&sp4C, (s32)&renderViews[i].matrices[drawBufferIndex]);
         func_151EFEB8(D_800D9C10 + (i << 6), (s32)(D_800DC2A0[drawBufferIndex] + i * 64));
         func_150A7A48(D_800D9C10 + (i << 6), &sp4C, D_800D9D10 + (i << 6));
         func_1501B22C(i);
@@ -48,13 +48,13 @@ Game138B40Command *func_1510B7B4(Game138B40Command *arg0, s32 arg1) {
     { Game138B40Command *command = arg0++; command->word0 = 0xE7000000; command->word1 = 0; }
     { Game138B40Command *command = arg0++; command->word0 = 0xF9000000; command->word1 = 1; }
     { Game138B40Command *command = arg0++; command->word0 = 0xDA380003; command->word1 = (s32)D_80089470; }
-    { Game138B40Command *command = arg0++; command->word0 = 0xDB0E0000; command->word1 = D_800BE628[arg1].normalization; }
+    { Game138B40Command *command = arg0++; command->word0 = 0xDB0E0000; command->word1 = renderViews[arg1].normalization; }
     { Game138B40Command *command = arg0++; command->word0 = 0xDB040004; command->word1 = 3; }
     { Game138B40Command *command = arg0++; command->word0 = 0xDB04000C; command->word1 = 3; }
     { Game138B40Command *command = arg0++; command->word0 = 0xDB040014; command->word1 = 0xFFFD; }
     { Game138B40Command *command = arg0++; command->word0 = 0xDB04001C; command->word1 = 0xFFFD; }
     { Game138B40Command *command = arg0++; command->word0 = 0xD9EFFFFF; command->word1 = 0; }
-    { Game138B40Command *command = arg0++; command->word0 = 0xDA380007; command->word1 = (s32)&D_800BE628[arg1].matrices[drawBufferIndex]; }
+    { Game138B40Command *command = arg0++; command->word0 = 0xDA380007; command->word1 = (s32)&renderViews[arg1].matrices[drawBufferIndex]; }
     { Game138B40Command *command = arg0++; command->word0 = 0xDA380005; command->word1 = (s32)(D_800DC2A0[drawBufferIndex] + (arg1 << 6)); }
     { Game138B40Command *command = arg0++; command->word0 = 0xEF082C3F; command->word1 = 0x552230; }
     return arg0;
@@ -64,7 +64,7 @@ extern f32 D_800D35E0, D_800D35E4;
 void func_1510B958(s32 arg0) {
     GameRenderView *record;
 
-    record = (GameRenderView *)((u8 *)D_800BE628 + arg0 * 0x180);
+    record = (GameRenderView *)((u8 *)renderViews + arg0 * 0x180);
     D_800D35E0 = (((record->value_x / record->scale_x) - 1.0f) * -1.0f) + record->base_x;
     D_800D35E4 = (((record->value_y / record->scale_y) - 1.0f) * -1.0f) + record->base_y;
 }
@@ -74,7 +74,7 @@ extern u8 D_800C35EA;
 extern u8 D_800C3662;
 extern u16 D_800D18A0;
 extern LookAt D_800D9B90[];
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 extern s32 D_800DCD7C;
 extern u8 D_800D9BD0[][2][8];
 extern s32 D_800D9E10[];
@@ -124,7 +124,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
     gdl = func_151733D8(gdl, 1);
     gSPMatrix(gdl++, D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     if (skip == 0) {
-        switch (D_800BE9F0) {
+        switch (currentLevel) {
         case 0x14:
             gdl = func_150C8600(gdl);
             break;
@@ -151,11 +151,11 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
                                (s32)*(f32 *)(cameras + 0x300 + arg1 * 0x9A0), 0, D_800D9E10[arg1], D_800D9E20,
                                (s32)D_800D9BD0[arg1][drawBufferIndex], &D_800D9E21, 1, 0, 0x25, (s32)D_800D9E28);
     if (skip == 0) {
-        if (D_800BE9F0 != 5) {
+        if (currentLevel != 5) {
             if (D_800BEAAA != 0) {
                 gDPPipeSync(gdl++);
                 if (D_800DBE62 != 0) {
-                    if (D_800BE9F0 != 0x14 && D_800BE9F0 != 0x33 && D_800BE9F0 != 0x32) {
+                    if (currentLevel != 0x14 && currentLevel != 0x33 && currentLevel != 0x32) {
                         gdl = func_150A5378(D_800B0E00, gdl, D_800D9C10 + arg1 * 64, 0, 0, 1 << arg1);
                     } else {
                         gSPDisplayList(gdl++, D_800B0E00);
@@ -164,7 +164,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
                         gDPPipeSync(gdl++);
                         gdl = func_1510CDB8(gdl, 0xFF, 0xFF, arg1);
                         gdl = func_151733D8(gdl, 1);
-                        if (D_800BE9F0 == 0x35) {
+                        if (currentLevel == 0x35) {
                             gdl = func_150CF5E8(gdl);
                         }
                         gSPDisplayList(gdl++, D_800B0E04);

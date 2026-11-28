@@ -28,7 +28,7 @@ extern f32 D_80096238;
 extern f32 D_8009623C;
 extern f32 D_80096240;
 extern f32 D_80096244;
-extern u8 D_800DCD20[3];
+extern u8 defaultLightColor[3];
 extern f32 D_800DCD94;
 extern f32 D_800DCD98;
 extern f32 D_800DCD9C;
@@ -67,8 +67,8 @@ void func_1500EF20(void) {
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x28, &spark, 0x10);
     }
-    D_800DCD94 = D_800DCD20[0];
-    D_800DCD98 = D_800DCD20[1];
-    D_800DCD9C = D_800DCD20[2];
+    D_800DCD94 = defaultLightColor[0];
+    D_800DCD98 = defaultLightColor[1];
+    D_800DCD9C = defaultLightColor[2];
     D_800DCDA0 = 0.0f;
 }

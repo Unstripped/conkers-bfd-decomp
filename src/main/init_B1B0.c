@@ -216,7 +216,7 @@ s32 func_8000B548(s32 *outIds) {
     return count;
 }
 extern s32 D_80041F04;
-extern s32 D_800BE9F0;
+extern s32 currentLevel;
 void func_800085B8(u8, s32, u8);
 void func_800088F0(u8, s32, s32);
 void func_80008790(u8, s32, u8, s32);
@@ -236,9 +236,9 @@ s32 func_8000B638(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     if (D_80041F04 & 1) {
         if (callbackState == 0) {
             func_800088F0(((u8 *)&channel)[3], 0x8000, 1);
-            if (D_800BE9F0 == 1 || D_800BE9F0 == 0xC) {
+            if (currentLevel == 1 || currentLevel == 0xC) {
                 func_80008790(channel, 0x7000, 0, 0);
-            } else if (D_800BE9F0 != 7) {
+            } else if (currentLevel != 7) {
                 func_80008790(channel, 0xCA, 0, 0);
             }
             func_800085B8(channel, 0xF, 1);
@@ -246,15 +246,15 @@ s32 func_8000B638(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
         callbackState = 1;
     } else if (callbackState != 0) {
         func_800088F0(channel, 0x8000, 0);
-        if (D_800BE9F0 == 1 || D_800BE9F0 == 0xC) {
+        if (currentLevel == 1 || currentLevel == 0xC) {
             func_80008790(channel, 0x7000, 0xFF, 0);
-        } else if (D_800BE9F0 != 7) {
+        } else if (currentLevel != 7) {
             func_80008790(channel, 0xCA, 0xFF, 0);
         }
         func_800085B8(channel, 0xF, 0);
         callbackState = 0;
     }
-    if (D_800BE9F0 == 0x27) {
+    if (currentLevel == 0x27) {
         func_80011FA0(4);
         if (bit2 == 0) {
             bit2 = 2;
@@ -282,7 +282,6 @@ s32 func_8000B830(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     }
     return callbackState;
 }
-extern s32 D_800BE9F0;
 extern s32 D_80041F08;
 extern s32 D_80041F0C;
 s32 func_8000C530(s32, u8, f32, f32, f32);
@@ -293,7 +292,7 @@ void func_8000DF68(s32, s32, s32);
 s32 func_8000B8B8(s32 callbackState, u8 channel, f32 x, f32 y, f32 z) {
     s32 volume;
 
-    if (D_800BE9F0 == 4) {
+    if (currentLevel == 4) {
         if ((callbackState & 1) && D_80041F0C == 0) {
             func_8000E46C(0x13, 0, 0x1000, 0);
             callbackState &= ~1;
@@ -408,7 +407,7 @@ s32 func_8000BCBC(s32 callbackState, s32 channel, f32 x, f32 y, f32 z) {
         func_80008790(((u8 *)&channel)[3], 3, 0x10, 0);
         func_8000886C(channel, 4, 0);
         callbackState = 1;
-    } else if (D_800BE9F0 == 0x13) {
+    } else if (currentLevel == 0x13) {
         x -= 24.0f;
         z -= 3015.0f;
         distance = x * x + z * z;
@@ -471,7 +470,7 @@ s32 func_8000BF60(u32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
         callbackState = 0x80;
         initialized = 1;
     }
-    if (D_800BE9F0 != 0x1D) {
+    if (currentLevel != 0x1D) {
         func_80008F24(((u8 *)&channel)[3]);
         return callbackState;
     }
@@ -574,7 +573,7 @@ s32 func_8000C350(s32 callbackState, u8 channel, s32 unusedX, s32 unusedY) {
         return callbackState;
     }
     id = callbackState & 0x7F;
-    if (D_800BE9F0 != 0x1D) {
+    if (currentLevel != 0x1D) {
         func_80008F24(channel);
     } else if (id != D_80041F08) {
         switch (D_80041F08) {
@@ -669,7 +668,6 @@ s32 func_8000C530(s32 callbackState, u8 channel, f32 x, f32 y, f32 z) {
     return (countdown * 4) | mode | (low << 8) | (high << 16) | fade;
 }
 extern s32 D_8002B070;
-extern s32 D_800BE9F0;
 extern f32 D_8002C238;
 f32 sqrtf(f32);
 void func_8000D96C(s32, s32, s32);
@@ -678,7 +676,7 @@ s32 func_8000C7E8(s32 callbackState, s32 channel, f32 x, s32 unusedY, f32 z) {
     f32 distance;
     f32 value;
 
-    if (D_800BE9F0 == 0x31) {
+    if (currentLevel == 0x31) {
         if (callbackState != 2) {
             if (sequenceChannelRecordById(9) == 0) {
                 func_8000E704(0x3E, 0, 0xFFFF);
@@ -706,7 +704,6 @@ s32 func_8000C7E8(s32 callbackState, s32 channel, f32 x, s32 unusedY, f32 z) {
     sequenceSetTargetVolume(0x3E, (s32)value);
     return callbackState;
 }
-extern s32 D_800BE9F0;
 
 s32 func_8000C934(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     union {
@@ -723,7 +720,7 @@ s32 func_8000C934(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     } else {
         maximum = 0x2EE0;
     }
-    if (D_800BE9F0 == 0x37 && flag == 0) {
+    if (currentLevel == 0x37 && flag == 0) {
         soundListenerPanVolume(0x898, 0x42A, -0x640, maximum,
                       0xBB8, 0x5DC, 0, result.output, 0);
         result.value = result.output[0];
@@ -736,12 +733,11 @@ s32 func_8000C934(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     }
     return result.value | 0x80000000;
 }
-extern s32 D_800BE9F0;
 
 s32 func_8000CA18(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     s32 value;
 
-    if (D_800BE9F0 == 0x37) {
+    if (currentLevel == 0x37) {
         if (cameras->unk5F0 & 1) {
             value = 0;
         } else {
@@ -760,14 +756,13 @@ s32 func_8000CA18(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
 }
 void func_80011FA0(s32);
 void func_80008790(u8, s32, u8, s32);
-extern s32 D_800BE9F0;
 
 s32 func_8000CAE4(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     s32 bit2;
 
     bit2 = callbackState & 2;
     callbackState &= 1;
-    if (D_800BE9F0 == 0x42) {
+    if (currentLevel == 0x42) {
         func_80011FA0(4);
         if (callbackState == 0) {
             callbackState = 1;

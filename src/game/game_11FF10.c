@@ -31,7 +31,7 @@ extern u8 actors;
 extern u8 D_800CC40C;
 extern s8 D_800CC49A;
 extern void *D_800CC5EC;
-extern s32 D_800DBEF4;
+extern s32 placedObjects;
 extern s32 D_800DBF94;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150F2A60 CURRENT (3125) */
@@ -49,7 +49,7 @@ loop:
             {
                 resource = func_151149AC((u8)(0xFA - i));
                 i++;
-                index = (resource - D_800DBEF4) / 160;
+                index = (resource - placedObjects) / 160;
                 if (*(s32 *)(D_800DBF94 + index * 4) & 1) {
                     if (D_800CC40C != 0) {
                         func_15060F28((u8 *)(D_800CC40C * 0x32C - 81200 + (u32)&actors), 0);

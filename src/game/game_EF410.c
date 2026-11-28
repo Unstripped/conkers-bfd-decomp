@@ -538,7 +538,7 @@ extern f32 frameDelta;
 f32 func_150484A0(f32, f32);
 s32 func_15144B34(s32);
 f32 angleDifference(f32, f32);
-extern s32 D_80082FA4;
+extern s32 renderPlayerIndex;
 void *func_10022EC0(void *, const void *, u32);
 void func_1514373C(f32, f32, f32 *, f32 *);
 extern f32 D_800A02C0;
@@ -579,7 +579,7 @@ void func_150C2C00(GameEF410Emitter *arg0) {
     timer = &arg0->field28[0];
     *timer += func_150ADA68() * 20.0f * D_800A02C0 * frameDelta * D_800A02C4;
     if (*timer > 1.0f) {
-        vector = (Vec3f *)func_15144B34(D_80082FA4);
+        vector = (Vec3f *)func_15144B34(renderPlayerIndex);
         if (D_800A02C8 < vector->x * vector->x + vector->z * vector->z) {
             threshold = D_800A02D4;
             angleBase = D_800A02D8;
@@ -664,7 +664,7 @@ s32 func_150C308C(void *arg0) {
     flag = 0;
     if (*(s16 *)((u8 *)arg0 + 0x1C) >= 6) {
         sp1F = 0;
-        vector = (u8 *)func_15144B34(D_80082FA4);
+        vector = (u8 *)func_15144B34(renderPlayerIndex);
         x = *(f32 *)vector;
         tmp1 = *(f32 *)(vector + 8);
         z = (magnitude = tmp1);
@@ -730,7 +730,7 @@ void func_1507C324(void *, void *);
 void func_1508B20C(f32, f32, f32, f32);
 void func_15060F28(u8 *, s32);
 void func_1506AC8C(void *, s32, void *);
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 extern s32 frameTicks;
 extern u8 D_800C35EA;
 extern u8 D_800CC028[];
@@ -796,14 +796,14 @@ void func_150C3230(u8 *arg0) {
                 *(s32 *)(arg0 + 0x2E4) = 0;
             }
         }
-        if (D_800BE616 == 0 && D_800C35EA == 0 && arg0[0x65] == 0) {
+        if (multiplayerActive == 0 && D_800C35EA == 0 && arg0[0x65] == 0) {
             *(s32 *)(arg0 + 0x2E4) = 0;
         }
         kind = frameTicks;
         timer = *(s32 *)(arg0 + 0x2E4);
         if (kind < timer) {
             *(s32 *)(arg0 + 0x2E4) = timer - kind;
-            if (D_800BE616 != 0) {
+            if (multiplayerActive != 0) {
                 func_1508B20C(*(f32 *)(arg0 + 0x14), *(f32 *)(arg0 + 0x18),
                                *(f32 *)(arg0 + 0x1C), 900.0f);
             }
@@ -821,7 +821,7 @@ void func_150C3230(u8 *arg0) {
                 }
             }
             reason = 0xE;
-            if (D_800BE616 != 0) {
+            if (multiplayerActive != 0) {
                 reason = 0xB;
             }
             func_1506AC8C(arg0, reason, &release);

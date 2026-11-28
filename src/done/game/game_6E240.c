@@ -9,7 +9,7 @@ void func_15040D90(s32 arg0) {
 
 }
 extern s32 D_8002AAE8[];
-extern s32 D_800BE620;
+extern s32 framebufferWidth;
 extern u8 drawBufferIndex;
 extern s32 D_800BE9C4;
 
@@ -23,11 +23,11 @@ void func_15040D9C(s32 arg0) {
     buffer = (u16 *)D_8002AAE8[current == 0];
     for (y = 0; y != 8; y++) {
         for (x = 0; x != 8; x++) {
-            buffer[arg0 + x + D_800BE620 * (y + 0xE1) + 0xC8] = 0xF800;
+            buffer[arg0 + x + framebufferWidth * (y + 0xE1) + 0xC8] = 0xF800;
             buffer = (u16 *)D_8002AAE8[drawBufferIndex];
-            buffer[arg0 + x + D_800BE620 * (y + 0xE1) + 0xC8] = 0xF800;
+            buffer[arg0 + x + framebufferWidth * (y + 0xE1) + 0xC8] = 0xF800;
             buffer = (u16 *)D_800BE9C4;
-            buffer[arg0 + x + D_800BE620 * (y + 0xE1) + 0xC8] = 0;
+            buffer[arg0 + x + framebufferWidth * (y + 0xE1) + 0xC8] = 0;
         }
     }
 }
@@ -44,7 +44,7 @@ void func_15040FCC(s32 arg0) {
     third = (u16 *)D_800BE9C4;
     y = 0;
     for (x = 0; x < 8; x++) {
-        s32 index = arg0 + x + D_800BE620 * (y + 0xE1) + 0xC8;
+        s32 index = arg0 + x + framebufferWidth * (y + 0xE1) + 0xC8;
 
         first[index] = 0xF800;
         second[index] = 0xF800;
@@ -52,7 +52,7 @@ void func_15040FCC(s32 arg0) {
     }
     for (y = 1; y < 7; y++) {
         for (x = 0; x < 14; x += 7) {
-            s32 index = arg0 + x + D_800BE620 * (y + 0xE1) + 0xC8;
+            s32 index = arg0 + x + framebufferWidth * (y + 0xE1) + 0xC8;
 
             first[index] = 0xF800;
             second[index] = 0xF800;
@@ -61,7 +61,7 @@ void func_15040FCC(s32 arg0) {
     }
     for (y = 1; y < 7; y++) {
         for (x = 1; x < 7; x++) {
-            s32 index = arg0 + x + D_800BE620 * (y + 0xE1) + 0xC8;
+            s32 index = arg0 + x + framebufferWidth * (y + 0xE1) + 0xC8;
 
             first[index] = 0;
             second[index] = 0;
@@ -69,7 +69,7 @@ void func_15040FCC(s32 arg0) {
         }
     }
     for (x = 0; x < 8; x++) {
-        s32 index = arg0 + x + D_800BE620 * (y + 0xE1) + 0xC8;
+        s32 index = arg0 + x + framebufferWidth * (y + 0xE1) + 0xC8;
 
         first[index] = 0xF800;
         second[index] = 0xF800;
