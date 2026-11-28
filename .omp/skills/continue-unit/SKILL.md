@@ -42,11 +42,13 @@ Fallback checks and `--model` selectors: `skill://cleanup-unit` §0.
    --limit 40`; polish `rank --polish`; types `drafts/cleanup/pending.md`; names `uv run tools/debt.py
    names` ([names.md](names.md)).
 
-## 2. Names window (start of unit, nothing checked out)
+## 2. Names window (once per unit, at the close; a left-over queue first, nothing checked out)
 
 Apply the proposals the last unit queued in `drafts/cleanup/names-queue.md` ([names.md](names.md)
 "Apply"), gate, `carry`, commit, before any worker copies a file: renames touch many files, and a
-copy taken after them never conflicts with them. An empty queue skips this step.
+copy taken after them never conflicts with them. An empty queue skips this step. Names windows run
+once per unit, at the close (carry cost: issue #1, 3.5-5.6 h under host contention): batch every
+rename of the unit into it.
 
 ## 3. Slots (rolling, harness cap 6)
 
@@ -68,6 +70,7 @@ own report is enough between full runs):
 - one src file in one slot at a time (types batches list theirs in `files.txt`); two concurrent workers (e.g. decomp + cleanup) announce
   their src file list to the lead and wait for its ack before taking any new file (the lead keeps the holds and sends held lists); names
   workers check out nothing and never block another slot.
+- the decomp lead may run one hack-stream agent in its own pool (brief-hack.md, merge_record), sharing the file holds.
 Refill a slot the moment its worker reports and its merge lands. No rounds: nothing waits for the
 slowest worker. Names yield falls once every file has had a reader: the leftovers are held items
 (no evidence), macro uses (hand edits, inspected) and rulings; stop names slots there.
