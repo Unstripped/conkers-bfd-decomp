@@ -961,7 +961,7 @@ void func_15043D90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern s16 D_800DD1C0, D_800DD1C2, D_800DD1C4, D_800DD1C6;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-void *func_15168C4C(Game1944C0Command *arg0, Game1944C0RenderState *arg1, s32 arg2) {
+void *func_15168C4C(Game1944C0Command *displayList, Game1944C0RenderState *arg1, s32 unused) {
     Game1944C0Command *result;
     s32 texture;
     u8 loaded;
@@ -969,27 +969,25 @@ void *func_15168C4C(Game1944C0Command *arg0, Game1944C0RenderState *arg1, s32 ar
     func_15043D90((s32)arg1->matrices[drawBufferIndex], arg1->field9C, arg1->fieldA0, arg1->fieldA4,
                    arg1->valuesC0[0], arg1->valuesC0[1], arg1->valuesC0[2],
                    arg1->values90[0], arg1->values90[1], arg1->values90[2]);
-    { Game1944C0Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-    { Game1944C0Command *command = arg0++; command->w0 = 0xFA000000; command->w1 = _SHIFTL(0, 24, 8) | _SHIFTL(0, 16, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(arg1->alpha, 0, 8); }
+    { Game1944C0Command *command = displayList++; command->w0 = 0xE7000000; command->w1 = 0; }
+    { Game1944C0Command *command = displayList++; command->w0 = 0xFA000000; command->w1 = _SHIFTL(0, 24, 8) | _SHIFTL(0, 16, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(arg1->alpha, 0, 8); }
     D_800DD1C6 = arg1->alpha;
-    D_800DD1C4 = 0;
-    D_800DD1C2 = D_800DD1C4;
-    D_800DD1C0 = D_800DD1C2;
-    { Game1944C0Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = 0; }
-    { Game1944C0Command *command = arg0++; command->w0 = _SHIFTL(0xF2, 24, 8) | _SHIFTL(2, 12, 12) | _SHIFTL(arg1->tile, 0, 12); command->w1 = 0x7E0FE; }
+    D_800DD1C0 = D_800DD1C2 = D_800DD1C4 = 0;
+    { Game1944C0Command *command = displayList++; command->w0 = 0xFB000000; command->w1 = 0; }
+    { Game1944C0Command *command = displayList++; command->w0 = _SHIFTL(0xF2, 24, 8) | _SHIFTL(2, 12, 12) | _SHIFTL(arg1->tile, 0, 12); command->w1 = 0x7E0FE; }
     switch (arg1->kind) {
     case 1: texture = 0x552230; break;
     case 2: texture = 0x504A50; break;
     }
     loaded = 0;
-    result = func_15142FBC(arg0, 0x8ACA0, texture, &loaded);
-    arg0 = result;
+    result = func_15142FBC(displayList, 0x8ACA0, texture, &loaded);
+    displayList = result;
     if (arg1->mode == 1) {
-        { Game1944C0Command *command = arg0++; command->w0 = 0xFC123824; command->w1 = 0xFF73FFFF; }
+        { Game1944C0Command *command = displayList++; command->w0 = 0xFC123824; command->w1 = 0xFF73FFFF; }
     }
-    { Game1944C0Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)arg1->matrices[drawBufferIndex]; }
-    { Game1944C0Command *command = arg0++; command->w0 = 0xDE000000; command->w1 = arg1->displayList; }
-    return arg0;
+    { Game1944C0Command *command = displayList++; command->w0 = 0xDA380003; command->w1 = (u32)arg1->matrices[drawBufferIndex]; }
+    { Game1944C0Command *command = displayList++; command->w0 = 0xDE000000; command->w1 = arg1->displayList; }
+    return displayList;
 }
 void func_15168E34(s32 *word, s32 delta) {
     s32 temp_v0;
