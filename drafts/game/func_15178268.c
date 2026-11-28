@@ -1,10 +1,13 @@
-// func_15178268 (src/game/game_1A5440.c): stage 3: full=21 text=21 reloc=0 shape=21 (326 vs 328 insns, frame 0x90 OK); D2A4: final two statements swapped (field10 = D[sector] before flipFlags ^= 0x100) fixes the tail/epilogue nop; 'length = 100.0f / length;' then posX = deltaX * length + x (variable reuse) fixes all FP colours (quotient f18); remaining: length-block schedule (target has a barrier between posY's cvt/add and the deltas: as1probe label at rec 55/56 gives n=328; bc1f nop), addiu a0,-15 order, (u8)heading temp 0x1C vs 0x20, velX/heading reload/store order
+// func_15178268 (src/game/game_1A5440.c): stage 3: full=21 text=21 reloc=0 shape=21 (326 vs 328, frame 0x90 OK); C unchanged from D2A4 (types renamed D2C1). D2C1 probes on as1probe keep (.scratch/D2C1/f0): label before rec 59/60/61 (between s.s posY,96(sp) and l.s posX) -> full=9 n=328; a copied .bgnb OR .endb record there gives the same 9; loc/alias/noop/live give nothing -> a SCOPE boundary between 'posY += yOffset;' and 'deltaX = ...' fits. Frame evidence: target uses sp+28 for the (u8)heading spill and has a variable word at sp+32 where ours has the spill temp at sp+32 -> the target has ONE extra block-scoped local (bottom slot 0x20) and one fewer spill-temp reservation: next: a nested block opening at deltaX (or closing after posY +=) that declares a real local (bottom slot), then the angle-block addiu a0,-15 and velX/heading order (both in the label-9 diff)
 #include "game_view.h"
 
+f32 func_15048A40(u8);
+f32 func_150489B0(u8);
+u32 func_150ADA20();
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-typedef struct D2A4FollowTarget {
+typedef struct D2C1FollowTarget {
     u8 pad00[0x18];
     s32 x;
     s32 y;
@@ -12,12 +15,12 @@ typedef struct D2A4FollowTarget {
     u8 pad24[0xC];
     s16 yOffset;
     s16 radius;
-} D2A4FollowTarget;
+} D2C1FollowTarget;
 
-typedef struct D2A4Follower {
+typedef struct D2C1Follower {
     u8 pad00[0x10];
     s32 field10;
-    D2A4FollowTarget *target;
+    D2C1FollowTarget *target;
     s32 state;
     s16 flipFlags;
     u8 pad1E[2];
@@ -34,16 +37,13 @@ typedef struct D2A4Follower {
     u8 turnRate;
     u8 pad3C[8];
     s16 field44;
-} D2A4Follower;
+} D2C1Follower;
 
-f32 func_15048A40(u8);
-f32 func_150489B0(u8);
 s32 func_150490A8(void *);
-u32 func_150ADA20();
 extern s32 D_8008CA4C[];
 extern f32 D_800A71E0;
 
-void func_15178268(D2A4Follower *arg0) {
+void func_15178268(D2C1Follower *arg0) {
     s32 sector;
     f32 yawCos;
     s32 turnTo;
@@ -64,7 +64,7 @@ void func_15178268(D2A4Follower *arg0) {
     f32 radius;
     u8 yaw;
     f32 deltaZ;
-    D2A4FollowTarget *target;
+    D2C1FollowTarget *target;
     s32 near;
     s32 absDiff;
 

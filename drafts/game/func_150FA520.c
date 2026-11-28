@@ -1,4 +1,4 @@
-// func_150FA520 (src/game/game_127060.c): stage 5: full=20 text=20 reloc=0 shape=20; frame/regs/instr count match; ring fixed by sh zero before first struct copy; remaining as1 order only (sh zero first vs late, a1 addiu, li placement); parked NON_MATCHING in R5D copy
+// func_150FA520 (src/game/game_127060.c): stage 5: full=2 text=2 reloc=0 shape=2; D2C1: typedef-scope FAKE replaced by REAL nested blocks ({ void *result; primary...; func_15153F18(); { s32 first; secondary...; spark...; } }) - same frame (mdebug identical: block locals land in the old transform/result/first bottom slots), same score, no FAKE. Remaining: primary sh zero,0xfc(sp) early (ours after addiu a1; target after li run). Proven: ucode zero-first vs copy-first differs only in ldc 0;str position; as1 never moves the zero store past the copy (a .bgnb before addu $5 does not help: no sp/$5 disambiguation); copy-first needs one extra ugen ring event before the copy (k1 post-copy queue [11..25,9,8,10] vs target-like [12..25,10,9,8,11]). Tried (all 136 copy-first): void prototypes for implicit-int func_15143134/func_1504715C, result=NULL init, (s32)arg0 cast, *(Vec3f*)& src/dst, (s16)0, dup zero, field48 dup, transform=0; zero store before func_1504715C call (permuter hint, score 60 of 740) = full 2. Notes .scratch/D2C1/NOTES.md
 typedef struct Game127060Primary {
     s16 field00, field02, field04, field06;
     Vec3f position;
@@ -73,13 +73,13 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     Game127060Spark spark;
     Game127060SparkMotion motion;
     s32 transform;
-    void *result;
-    s32 first;
 
     transform = *(s32 *)((u8 *)arg0 + 0x1D4);
     if (transform != 0) {
         func_15143134((f32 *)&D_800A1CFC[arg1], (f32 *)&origin, transform + 0x140);
         func_1504715C(&hit, (struct Game71820CollisionState *)arg0);
+        {
+        void *result;
         primary.field00 = 0;
         primary.position = origin;
         primary.field14 = 4.0f;
@@ -105,8 +105,10 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         primary.field28 = D_800A1DA4;
         primary.field40 = 1.0f;
         func_15153F18(&primary.field00, &primary.position, &hit, arg2, arg3);
-        secondary.field00 = 0;
+        {
+        s32 first;
         secondary.position = origin;
+        secondary.field00 = 0;
         secondary.field14 = 7;
         secondary.field16 = 6;
         secondary.field02 = 0xFF;
@@ -178,5 +180,7 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
             func_10022EC0((u8 *)result + 0xA8, &motion, 0x14);
         }
         func_151C329C(&origin, arg2, arg3);
+        }
+        }
     }
 }

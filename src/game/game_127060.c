@@ -548,13 +548,13 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     Game127060Spark spark;
     Game127060SparkMotion motion;
     s32 transform;
-    void *result;
-    s32 first;
 
     transform = *(s32 *)((u8 *)arg0 + 0x1D4);
     if (transform != 0) {
         func_15143134((f32 *)&D_800A1CFC[arg1], (f32 *)&origin, transform + 0x140);
         func_1504715C(&hit, (struct Game71820CollisionState *)arg0);
+        {
+        void *result;
         primary.field00 = 0;
         primary.position = origin;
         primary.field14 = 4.0f;
@@ -580,8 +580,10 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         primary.field28 = D_800A1DA4;
         primary.field40 = 1.0f;
         func_15153F18(&primary.field00, &primary.position, &hit, arg2, arg3);
-        secondary.field00 = 0;
+        {
+        s32 first;
         secondary.position = origin;
+        secondary.field00 = 0;
         secondary.field14 = 7;
         secondary.field16 = 6;
         secondary.field02 = 0xFF;
@@ -653,6 +655,8 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
             func_10022EC0((u8 *)result + 0xA8, &motion, 0x14);
         }
         func_151C329C(&origin, arg2, arg3);
+        }
+        }
     }
 }
 #else
