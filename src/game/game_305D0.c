@@ -16,7 +16,7 @@ extern s32 D_800B0E30;
 extern s32 D_800B0E34;
 extern s32 D_800B0E00[];
 extern s32 D_800D3300[];
-void func_15001460(s32);
+void func_15001460(void *);
 void func_15001970(void);
 void func_15002754(void);
 void func_1510F800(s32);
@@ -266,12 +266,12 @@ void func_15003668(s32 arg0) {
     func_150026C4(0);
     func_15002724(D_800B0E00[0]);
     func_15002754();
-    func_15001460(D_800B0E00[0]);
+    func_15001460((void *)D_800B0E00[0]);
     func_150026E8(0);
     func_150026C4(1);
     func_15002724(D_800B0E00[3]);
     func_15002754();
-    func_15001460(D_800B0E00[3]);
+    func_15001460((void *)D_800B0E00[3]);
     func_150026E8(1);
     func_150026C4(2);
     for (index = 0, offset = 0; index < D_800DBEF0; index++, offset += 0xA0) {
@@ -289,7 +289,7 @@ void func_15003668(s32 arg0) {
         if ((record->flags & 0x60) != 0x20) {
             start = D_800DBE38;
             record->start = D_800DBE38;
-            func_15001460(((Game305D0Record *)((u32)D_800DBEF4 + secondOffset))->resource);
+            func_15001460((void *)((Game305D0Record *)((u32)D_800DBEF4 + secondOffset))->resource);
             ((Game305D0Record *)((u32)D_800DBEF4 + secondOffset))->length = D_800DBE38 - start;
         } else {
             record->start = 0;

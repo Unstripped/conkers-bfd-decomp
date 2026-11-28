@@ -38,12 +38,10 @@ extern s32 D_800B0E00;
 extern s32 D_800B0E04;
 extern s32 D_800917B8;
 
-#ifdef NON_MATCHING
 extern u32 D_800B0E58[];
 s32 func_1510D0EC(s32, s32 *, s32, s32);
 
 #define D2E2Op(p) (*(s8 *)(s32)(p))
-#define D2E2W0(p) (*(u32 *)(s32)(p))
 #define D2E2W1(p) (*(u32 *)((s32)(p) + 4))
 s32 func_1510BF60(s32 arg0, s32 texture, Game139410Vertex **out, s32 skip) {
     s32 state;
@@ -121,42 +119,42 @@ s32 func_1510BF60(s32 arg0, s32 texture, Game139410Vertex **out, s32 skip) {
                     *out = base;
                 }
             } else if (op == 5 || op == 6 || (op >> 4) == 1) {
+                u32 *cmd = (u32 *)arg0;
                 s32 lowest;
-                s32 pad; // FAKE: frame word (target local area is one word larger)
 
                 if (op == 5) {
                     n = 3;
-                    vals[0] = (D2E2W0(arg0) >> 16) & 0xFF;
-                    vals[1] = (D2E2W0(arg0) >> 8) & 0xFF;
-                    vals[2] = D2E2W0(arg0) & 0xFF;
+                    vals[0] = (cmd[0] >> 16) & 0xFF;
+                    vals[1] = (cmd[0] >> 8) & 0xFF;
+                    vals[2] = cmd[0] & 0xFF;
                     for (i = 0; i < n; i++) {
                         vals[i] >>= 1;
                     }
                 } else if (op == 6) {
                     n = 6;
-                    vals[0] = (D2E2W0(arg0) >> 16) & 0xFF;
-                    vals[1] = (D2E2W0(arg0) >> 8) & 0xFF;
-                    vals[2] = D2E2W0(arg0) & 0xFF;
-                    vals[3] = (D2E2W1(arg0) >> 16) & 0xFF;
-                    vals[4] = (D2E2W1(arg0) >> 8) & 0xFF;
-                    vals[5] = D2E2W1(arg0) & 0xFF;
+                    vals[0] = (cmd[0] >> 16) & 0xFF;
+                    vals[1] = (cmd[0] >> 8) & 0xFF;
+                    vals[2] = cmd[0] & 0xFF;
+                    vals[3] = (cmd[1] >> 16) & 0xFF;
+                    vals[4] = (cmd[1] >> 8) & 0xFF;
+                    vals[5] = cmd[1] & 0xFF;
                     for (i = 0; i < n; i++) {
                         vals[i] >>= 1;
                     }
                 } else {
                     n = 12;
-                    vals[0] = (D2E2W1(arg0) >> 25) & 0x1F;
-                    vals[1] = (D2E2W1(arg0) >> 20) & 0x1F;
-                    vals[2] = (D2E2W1(arg0) >> 15) & 0x1F;
-                    vals[3] = (D2E2W1(arg0) >> 10) & 0x1F;
-                    vals[4] = (D2E2W1(arg0) >> 5) & 0x1F;
-                    vals[5] = D2E2W1(arg0) & 0x1F;
-                    vals[6] = (D2E2W0(arg0) >> 10) & 0x1F;
-                    vals[7] = (D2E2W0(arg0) >> 5) & 0x1F;
-                    vals[8] = D2E2W0(arg0) & 0x1F;
-                    vals[9] = (D2E2W0(arg0) >> 23) & 0x1F;
-                    vals[10] = (D2E2W0(arg0) >> 18) & 0x1F;
-                    vals[11] = ((D2E2W0(arg0) >> 15) & 7) * 4 + ((D2E2W1(arg0) >> 30) & 3);
+                    vals[0] = (cmd[1] >> 25) & 0x1F;
+                    vals[1] = (cmd[1] >> 20) & 0x1F;
+                    vals[2] = (cmd[1] >> 15) & 0x1F;
+                    vals[3] = (cmd[1] >> 10) & 0x1F;
+                    vals[4] = (cmd[1] >> 5) & 0x1F;
+                    vals[5] = cmd[1] & 0x1F;
+                    vals[6] = (cmd[0] >> 10) & 0x1F;
+                    vals[7] = (cmd[0] >> 5) & 0x1F;
+                    vals[8] = cmd[0] & 0x1F;
+                    vals[9] = (cmd[0] >> 23) & 0x1F;
+                    vals[10] = (cmd[0] >> 18) & 0x1F;
+                    vals[11] = ((cmd[0] >> 15) & 7) * 4 + ((cmd[1] >> 30) & 3);
                 }
                 for (i = 0; i < n; i++) {
                     if (maxIndex < vals[i]) {
@@ -171,7 +169,8 @@ s32 func_1510BF60(s32 arg0, s32 texture, Game139410Vertex **out, s32 skip) {
                                 lowest = vals[i];
                             }
                         }
-                        *out += lowest & 0xFF;
+                        lowest &= 0xFF;
+                        *out += lowest;
                         flag = 0;
                     }
                 }
@@ -183,12 +182,7 @@ s32 func_1510BF60(s32 arg0, s32 texture, Game139410Vertex **out, s32 skip) {
     return count;
 }
 #undef D2E2Op
-#undef D2E2W0
 #undef D2E2W1
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_139410/func_1510BF60.s")
-#endif
 
 Game139410Record *func_1510C4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Game139410Vertex *vertices;

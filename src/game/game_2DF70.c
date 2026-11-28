@@ -29,7 +29,6 @@ void func_15000AC0(void) {
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_15000AD0.s")
-#ifdef NON_MATCHING
 typedef struct {
     u32 w0;
     u32 w1;
@@ -58,6 +57,11 @@ extern R5BBoundsXZ *D_800DBE40;
 extern s16 *D_800DBE44;
 extern s8 D_800DBE63;
 
+typedef struct {
+    s16 min;
+    s16 max;
+} D2G1BoundsY;
+
 void func_15001460(R5BCmd *arg0) {
     s32 i;
     s32 n;
@@ -66,8 +70,8 @@ void func_15001460(R5BCmd *arg0) {
     s32 j;
     s32 count;
     u32 w;
-    s16 first;
-    s32 last;
+    s16 vtxCount;
+    s32 slot;
     s16 *vtx[32];
     s32 k;
     R5BTri tri[4];
@@ -110,10 +114,11 @@ void func_15001460(R5BCmd *arg0) {
                 if (((w >> 24) & 0xF) != 0) {
                     w = D_800D2C28[(w >> 24) & 0xF] + w - (D_800D2C68 << 24);
                 }
-                first = ((s32)(arg0 + i)->w0 >> 12) & 0xFF;
-                last = ((s32)(arg0 + i)->w0 >> 1) & 0x7F;
-                for (last = (s16)(last - first); last < first; last++) {
-                    vtx[last] = (s16 *)w;
+                vtxCount = ((s32)(arg0 + i)->w0 >> 12) & 0xFF;
+                op = (s16)(((s32)(arg0 + i)->w0 >> 1) & 0x7F);
+                op = (s16)(op - vtxCount);
+                for (slot = op; slot < vtxCount; slot++) {
+                    vtx[slot] = (s16 *)w;
                     w += 0x10;
                 }
             } else {
@@ -125,26 +130,25 @@ void func_15001460(R5BCmd *arg0) {
                 }
             }
             for (j = 0; j < count; j++) {
-                if (((u32)vtx[0] >= 0x100001) != 0) { // FAKE: != 0 shifts uopt candidate numbering (j-loop IV colours)
-                    s32 c;
-                    for (c = 0; c < 3; c++) {
+                if ((u32)vtx[0] >= 0x100001) {
+                    for (m = 0; m < 3; m++) {
                         if (*(u8 *)&D_800DBE63 == 0) {
-                            min[c] = max[c] = vtx[tri[j].v[0]][c];
+                            min[m] = max[m] = vtx[tri[j].v[0]][m];
                             for (k = 1; k < 3; k++) {
-                                if (vtx[tri[j].v[k]][c] < min[c]) {
-                                    min[c] = vtx[tri[j].v[k]][c];
-                                } else if (max[c] < vtx[tri[j].v[k]][c]) {
-                                    max[c] = vtx[tri[j].v[k]][c];
+                                if (vtx[tri[j].v[k]][m] < min[m]) {
+                                    min[m] = vtx[tri[j].v[k]][m];
+                                } else if (max[m] < vtx[tri[j].v[k]][m]) {
+                                    max[m] = vtx[tri[j].v[k]][m];
                                 }
-                                if (vtx[tri[j].v[k]][c] < min[c]) {
-                                    min[c] = vtx[tri[j].v[k]][c];
-                                } else if (max[c] < vtx[tri[j].v[k]][c]) {
-                                    max[c] = vtx[tri[j].v[k]][c];
+                                if (vtx[tri[j].v[k]][m] < min[m]) {
+                                    min[m] = vtx[tri[j].v[k]][m];
+                                } else if (max[m] < vtx[tri[j].v[k]][m]) {
+                                    max[m] = vtx[tri[j].v[k]][m];
                                 }
                             }
                         } else {
-                            min[c] = -0x8000;
-                            max[c] = 0x7FFF;
+                            min[m] = -0x8000;
+                            max[m] = 0x7FFF;
                         }
                     }
                 }
@@ -155,8 +159,8 @@ void func_15001460(R5BCmd *arg0) {
                 D_800DBE40[n].maxX = max[0];
                 D_800DBE40[n].minZ = min[2];
                 D_800DBE40[n].maxZ = max[2];
-                D_800DBE44[n * 2] = min[1];
-                D_800DBE44[n * 2 + 1] = max[1];
+                ((D2G1BoundsY *)D_800DBE44)[n].min = min[1];
+                ((D2G1BoundsY *)D_800DBE44)[n].max = max[1];
                 n++;
             }
             i++;
@@ -164,10 +168,6 @@ void func_15001460(R5BCmd *arg0) {
     }
     D_800DBE38 = n;
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_15001460.s")
-#endif
 extern s32 D_800B0DE4;
 extern s8 D_800DBE63;
 extern s32 D_800BE9F0;
