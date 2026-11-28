@@ -50,7 +50,6 @@ f32 func_150484A0(f32, f32);
 f32 func_15048A70(f32, f32);
 void func_10010F30(s32, s32, s32, s32, s32);
 extern u8 actors;
-extern s16 D_80089234;
 extern f32 D_800A2F50, D_800A2F54, D_800DBEC0;
 
 void func_15112520(D2B3Head *head) {
@@ -58,8 +57,8 @@ void func_15112520(D2B3Head *head) {
     f32 pitch, yaw;
     f32 delta, rate;
     D2B3Limits *lim;
-    s32 vol;
-    s16 state;
+    s32 state;
+    static s16 D_80089234;
 
     lim = head->limits;
     dx = ((struct127 *)&actors)->x_position - (f32)head->pos[0];
@@ -147,8 +146,8 @@ void func_15112520(D2B3Head *head) {
     }
     if (state == -1 && lim->soundDelay != 0) {
         D_80089234 = lim->soundDelay;
-        vol = (s32)(32000.0f - D_800DBEC0 * D_800A2F54);
-        if (vol > 0) {
+        state = (s32)(32000.0f - D_800DBEC0 * D_800A2F54);
+        if (state > 0) {
             func_10010F30(lim->soundId, 0x7D00, 0x40, 0, 0);
         }
     } else {

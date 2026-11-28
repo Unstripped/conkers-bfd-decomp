@@ -1,4 +1,4 @@
-// func_1502E4C4 (src/game/game_58F80.c): stage 4: full=22 text=20 reloc=0 shape=19 (374 vs 374 lines); frame 0x90 + all stack offsets exact; actor = (struct127 *)((u32)&actors + index * 0x32C) drops ugen's .noalias $17,$sp (found with as1probe scan: delete 71); open: first FP block (xz/y lwc1 before lhu, mul operand order, nop), loop arg schedule, sw s2,16(sp), move s7,t0 vs addiu s4
+// func_1502E4C4 (src/game/game_58F80.c): stage 4: full=8 text=6 reloc=0 shape=6 (374 vs 374 lines); D2G2: (1) radius=conv; xz=load; radius*=xz; y=load; floats[2]=conv*y puts xz/y loads after the join; (2) while (maxPlayerIndex >= ++i) moves the max load before the IV increments (beqz delay slot). open: sw v0,84(sp) after the sb (as1probe: moving record before lbu D_800C3638 gives -2; no C found), lui t1 hoisted above lhu, f8/f10 ring swap of floats[1]/y_position loads in loop
 extern u16 D_800D2340;
 extern u8 D_800D9C10[];
 extern s32 D_800BE628;
@@ -45,8 +45,11 @@ void func_1502E4C4(s32 index) {
             actor->unk74 = GAME58F80_ACTORS[actor->linkedActorSlot - 1].unk74;
             return;
         }
-        radius = (f32)(u32)*(u16 *)((u8 *)modelInfoTable[id] + 0xE) * (xz = actor->xz_scale);
-        floats[2] = (f32)(u32)*(u16 *)((u8 *)modelInfoTable[id] + 0xE) * (y = actor->y_scale);
+        radius = (f32)(u32)*(u16 *)((u8 *)modelInfoTable[id] + 0xE);
+        xz = actor->xz_scale;
+        radius = radius * xz;
+        y = actor->y_scale;
+        floats[2] = (f32)(u32)*(u16 *)((u8 *)modelInfoTable[id] + 0xE) * y;
         floats[1] = (f32)(*(s16 *)((u8 *)modelInfoTable[id] + 0x10) + actor->unkCC) * y;
         {
             f32 *rangeOut = (f32 *)((u8 *)actor + 0x270);
@@ -124,8 +127,7 @@ void func_1502E4C4(s32 index) {
                     actor->unk74 |= mask;
                 }
                 mask *= 2;
-                i++;
-            } while (maxPlayerIndex >= i);
+            } while (maxPlayerIndex >= ++i);
         }
         func_1502E9FC((s32)actor, maxHit);
         if (*(u8 **)((u8 *)actor + 0x318) != 0 && (*(s32 *)(*(u8 **)((u8 *)actor + 0x318) + 0x2C) == 0x10000 || (*(u8 **)((u8 *)actor + 0x31C))[0x197] != 0)) {

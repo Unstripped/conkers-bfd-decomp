@@ -1,4 +1,4 @@
-// func_15112520 (src/game/game_13F9D0.c): stage 5: full=30 text=22 reloc=8 shape=23 (D2E3); frame 0x60 + fs0 yaw + spill temps 0x30/0x2C now match (state reused for the volume: a separate vol local costs a named word); open: extern D_80089234 becomes an lda web (lui;addiu a1;lh v0,0(a1); store sh t9,0(a1)) where the target has lui a1;lh a1,lo(a1) and lui at;sh per access = function-local static form (Q0761/Q0922); with a local static the text is full=20 (only state v0 vs a1 in segment B left) but needs a .bss symbol (reloc mismatch)
+// func_15112520 (src/game/game_13F9D0.c): stage 5: full=20 text=8 reloc=12 shape=12 (372 vs 372 lines); D2G2: D2E3 draft (state reused for volume) + function-local 'static s16 D_80089234' (per-access lui/lh form; Q0761/Q0922: original is a local static in .data, needs a data carve -> reloc). open: only segment B: state web v0 where the target has a1 (lh a1; bnez a1; li a1,-1; bne a1,at; blez a1; sh a1; addiu t3,a1,-1 vs ours v0/t4); a separate vol local, vol/state decl order, s16 state, early/late state load, absDelta local: no help
 typedef struct D2B3Limits {
     f32 rateTrack;
     f32 rateIdle;
@@ -33,7 +33,6 @@ f32 func_150484A0(f32, f32);
 f32 func_15048A70(f32, f32);
 void func_10010F30(s32, s32, s32, s32, s32);
 extern u8 actors;
-extern s16 D_80089234;
 extern f32 D_800A2F50, D_800A2F54, D_800DBEC0;
 
 void func_15112520(D2B3Head *head) {
@@ -42,6 +41,7 @@ void func_15112520(D2B3Head *head) {
     f32 delta, rate;
     D2B3Limits *lim;
     s32 state;
+    static s16 D_80089234;
 
     lim = head->limits;
     dx = ((struct127 *)&actors)->x_position - (f32)head->pos[0];
