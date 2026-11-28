@@ -180,7 +180,10 @@ void func_1502F948(struct127 *);
 void func_15030468(void);
 void func_1507C22C(s32);
 
-#define GAME58F80_ACTORS (*(struct127 (*)[25])&actors)
+typedef struct {
+    struct127 slot[25];
+} Game58F80ActorTable;
+#define GAME58F80_ACTORS (((Game58F80ActorTable *)&actors)->slot) // FAKE: record view of extern u8 actors (shared byte type) as a 25-entry struct127 table; global array subscripts keep f2/f0 at 0x3974, a pointer local swaps them
 void func_1502BEE4(void) {
     s32 i;
     s32 j;
