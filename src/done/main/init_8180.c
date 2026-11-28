@@ -92,7 +92,6 @@ extern u8 D_80044B20[];
 s32 func_80003C40(s32, s32, s32, s32);
 void func_80004074(void *);
 extern SequencePlayer *sequencePlayers[];
-extern u8 D_8003C90C[];
 extern u16 D_8003C910[];
 extern u16 D_8003CA3C[];
 extern s32 D_8003CA48[];
@@ -162,7 +161,7 @@ void func_80008180(void) {
         func_80013320(sequencePlayers[i], &playerConfig);
         func_80015550(sequencePlayers[i], bankFile->banks[0]);
         i++;
-    } while ((SequencePlayer **)D_8003C90C != &sequencePlayers[i]);
+    } while (i != 3);
     soundConfig.maxEvents = 0x40;
     soundConfig.maxStates = 0x40;
     soundConfig.maxSounds = 0x14;
@@ -178,47 +177,41 @@ void func_80008180(void) {
 s32 func_80017A80(SequencePlayer *player);
 void func_80017AA0(SequencePlayer *);
 
-void func_800084D8(u8 arg0) {
-    if (func_80017A80(sequencePlayers[arg0]) == 0 ||
-        func_80017A80(sequencePlayers[arg0]) == 3) {
-        func_80017AA0(sequencePlayers[arg0]);
+void func_800084D8(u8 playerIndex) {
+    if (func_80017A80(sequencePlayers[playerIndex]) == 0 ||
+        func_80017A80(sequencePlayers[playerIndex]) == 3) {
+        func_80017AA0(sequencePlayers[playerIndex]);
     }
 }
 
-s32 func_8000853C(u8 arg0) {
-    return func_80017A80(sequencePlayers[arg0]);
+s32 func_8000853C(u8 playerIndex) {
+    return func_80017A80(sequencePlayers[playerIndex]);
 }
 void func_80017AF0(SequencePlayer *player, void *value);
 
-void func_80008570(u8 arg0, void *arg1) {
-    s32 index;
-
-    index = arg0;
-    func_80017AF0(sequencePlayers[index], arg1);
+void func_80008570(u8 playerIndex, void *arg1) {
+    func_80017AF0(sequencePlayers[playerIndex], arg1);
 }
-void func_800085A4(s32 arg0, s32 arg1, s32 arg2) {
+void func_800085A4(s32 unused0, s32 unused1, s32 unused2) {
 }
 void func_80017B04(SequencePlayer *, s32, u8);
 
-void func_800085B8(u8 arg0, s32 channel, u8 value) {
-    func_80017B04(sequencePlayers[arg0], channel, value);
+void func_800085B8(u8 playerIndex, s32 channel, u8 value) {
+    func_80017B04(sequencePlayers[playerIndex], channel, value);
 }
 void func_80017BB8(SequencePlayer *, s32);
 
-void func_800085F8(u8 arg0, s32 channel) {
-    s32 index;
-
-    index = arg0;
-    func_80017BB8(sequencePlayers[index], channel);
+void func_800085F8(u8 playerIndex, s32 channel) {
+    func_80017BB8(sequencePlayers[playerIndex], channel);
 }
 void func_80017C00(SequencePlayer *, s32);
 
-void func_8000862C(u8 arg0, s32 channel) {
-    func_80017C00(sequencePlayers[arg0], channel);
+void func_8000862C(u8 playerIndex, s32 channel) {
+    func_80017C00(sequencePlayers[playerIndex], channel);
 }
 void func_80017C68(SequencePlayer *, s32, u8, u8);
 
-void func_80008660(u8 arg0, u8 channel, u8 volume, s32 duration) {
+void func_80008660(u8 playerIndex, u8 channel, u8 volume, s32 duration) {
     if (duration > 0) {
         duration = (duration * 10) / 60;
         if (duration == 0) {
@@ -229,59 +222,57 @@ void func_80008660(u8 arg0, u8 channel, u8 volume, s32 duration) {
     } else {
         duration = 0;
     }
-    func_80017C68(sequencePlayers[arg0], channel, volume, duration);
+    func_80017C68(sequencePlayers[playerIndex], channel, volume, duration);
 }
 void func_80017CE0(SequencePlayer *, s32, u8);
 
-void func_800086FC(u8 arg0, u8 channel, u8 value) {
-    func_80017CE0(sequencePlayers[arg0], channel, value);
+void func_800086FC(u8 playerIndex, u8 channel, u8 value) {
+    func_80017CE0(sequencePlayers[playerIndex], channel, value);
 }
 void func_80017D80(SequencePlayer *, u8, u8);
 
-void func_80008744(u8 arg0, u8 channel, u8 value) {
-    func_80017D80(sequencePlayers[arg0], channel, value);
+void func_80008744(u8 playerIndex, u8 channel, u8 value) {
+    func_80017D80(sequencePlayers[playerIndex], channel, value);
 }
 void func_80008660(u8, u8, u8, s32);
 
-void func_80008790(u8 arg0, s32 channels, u8 arg2, s32 duration) {
+void func_80008790(u8 playerIndex, s32 channels, u8 volume, s32 duration) {
     s32 channel;
 
     for (channel = 0; channel != 0x10; channel++) {
         if ((1 << channel) & channels) {
-            func_80008660(arg0, channel, arg2, duration);
+            func_80008660(playerIndex, channel, volume, duration);
         }
     }
 }
 void func_80017D30(SequencePlayer *, s32, u8);
 
-void func_80008824(u8 arg0, u8 channel, u8 value) {
-    func_80017D30(sequencePlayers[arg0], channel, value);
+void func_80008824(u8 playerIndex, u8 channel, u8 value) {
+    func_80017D30(sequencePlayers[playerIndex], channel, value);
 }
 void func_80008824(u8, u8, u8);
 
-void func_8000886C(u8 arg0, s32 channels, u8 arg2) {
+void func_8000886C(u8 playerIndex, s32 channels, u8 arg2) {
     s32 channel;
 
     for (channel = 0; channel != 0x10; channel++) {
         if ((1 << channel) & channels) {
-            func_80008824(arg0, channel, arg2);
+            func_80008824(playerIndex, channel, arg2);
         }
     }
 }
 void func_800085F8(u8, s32);
 void func_8000862C(u8, s32);
 
-void func_800088F0(u8 arg0, s32 channels, s32 enabled) {
-    s32 player;
+void func_800088F0(u8 playerIndex, s32 channels, s32 enabled) {
     s32 channel;
 
-    player = arg0;
     for (channel = 0; channel != 0x10; channel++) {
         if ((1 << channel) & channels) {
             if (enabled != 0) {
-                func_8000862C(arg0, channel);
+                func_8000862C(playerIndex, channel);
             } else {
-                func_800085F8(player, channel);
+                func_800085F8(playerIndex, channel);
             }
         }
     }
@@ -299,49 +290,47 @@ struct SequencePlayer {
     SequenceChannel *channels;
 };
 
-void func_80008988(u8 arg0, s32 channels, s32 enabled) {
+void func_80008988(u8 playerIndex, s32 channels, s32 enabled) {
     s32 channel;
-    s32 player;
 
-    player = arg0;
     for (channel = 0; channel != 0x10; channel++) {
         if ((1 << channel) & channels) {
             if (enabled != 0) {
-                sequencePlayers[player]->channelMask |= channels;
+                sequencePlayers[playerIndex]->channelMask |= channels;
             } else {
-                sequencePlayers[player]->channelMask &= channels ^ 0xFFFF;
+                sequencePlayers[playerIndex]->channelMask &= channels ^ 0xFFFF;
             }
         }
     }
 }
-u8 func_80008A4C(u8 arg0, u8 channel) {
-    return sequencePlayers[arg0]->channels[channel].fadeVolume;
+u8 func_80008A4C(u8 playerIndex, u8 channel) {
+    return sequencePlayers[playerIndex]->channels[channel].fadeVolume;
 }
 void func_80017E4C(SequencePlayer *, u8, u8);
 
-void func_80008A94(u8 arg0, s32 channels, s32 value) {
+void func_80008A94(u8 playerIndex, s32 channels, s32 value) {
     s32 channel;
 
     for (channel = 0; channel != 0x10; channel++) {
         if ((1 << channel) & channels) {
-            func_80017E4C(sequencePlayers[arg0], channel, value);
+            func_80017E4C(sequencePlayers[playerIndex], channel, value);
         }
     }
 }
 s32 func_80017EC0(SequencePlayer *);
 
-s32 func_80008B2C(u8 arg0) {
-    return func_80017EC0(sequencePlayers[arg0]);
+s32 func_80008B2C(u8 playerIndex) {
+    return func_80017EC0(sequencePlayers[playerIndex]);
 }
 void func_80017F10(SequencePlayer *, u8, u8, u8, s32);
 
-void func_80008B60(u8 arg0, u8 bus, u8 param, u8 section, s32 value) {
-    func_80017F10(sequencePlayers[arg0], bus, param, section, value);
+void func_80008B60(u8 playerIndex, u8 bus, u8 param, u8 section, s32 value) {
+    func_80017F10(sequencePlayers[playerIndex], bus, param, section, value);
 }
 void func_80017DF0(SequencePlayer *, f32, f32);
 
-void func_80008BC0(u8 arg0, f32 arg1, f32 arg2) {
-    func_80017DF0(sequencePlayers[arg0], arg1, arg2);
+void func_80008BC0(u8 playerIndex, f32 arg1, f32 arg2) {
+    func_80017DF0(sequencePlayers[playerIndex], arg1, arg2);
 }
 /* ALCSeq and ALCSeqMarker prefixes and sizes from the compact-sequence API. */
 typedef struct {
@@ -359,15 +348,15 @@ extern SequenceData D_8003CA58[];
 extern SequenceMarker D_8003CD48[][8];
 void func_80018790(SequenceData *, SequenceMarker *, u32, u32);
 
-void func_80008C04(u8 arg0, u8 count, s32 first) {
-    func_80018790(&D_8003CA58[arg0], D_8003CD48[arg0],
+void func_80008C04(u8 playerIndex, u8 count, s32 first) {
+    func_80018790(&D_8003CA58[playerIndex], D_8003CD48[playerIndex],
                   count, first);
 }
 void func_800186DC(SequenceData *, SequenceMarker *);
 
-void func_80008C6C(u8 arg0, u8 marker) {
-    func_800186DC(&D_8003CA58[arg0],
-                  &D_8003CD48[arg0][marker]);
+void func_80008C6C(u8 playerIndex, u8 marker) {
+    func_800186DC(&D_8003CA58[playerIndex],
+                  &D_8003CD48[playerIndex][marker]);
 }
 
 void func_80004514(u32, void *, u32, s32);
@@ -376,51 +365,51 @@ void func_80017F80(SequenceData *, u8 *);
 void func_80018C60(SequencePlayer *);
 void func_80018CB0(SequencePlayer *, SequenceData *);
 
-s32 func_80008CE8(u8 arg0, s32 sequence) {
+s32 func_80008CE8(u8 playerIndex, s32 sequence) {
     s32 address;
     u32 count;
 
     count = 0;
-    func_80018C60(sequencePlayers[arg0]);
-    while (func_80017A80(sequencePlayers[arg0]) != 0 && count != 2000000) {
+    func_80018C60(sequencePlayers[playerIndex]);
+    while (func_80017A80(sequencePlayers[playerIndex]) != 0 && count != 2000000) {
         count++;
     }
     if (count >= 2000000U) {
-        func_80018C60(sequencePlayers[arg0]);
-        while (func_80017A80(sequencePlayers[arg0]) != 0 && count < 4000000U) {
+        func_80018C60(sequencePlayers[playerIndex]);
+        while (func_80017A80(sequencePlayers[playerIndex]) != 0 && count < 4000000U) {
             count++;
         }
     }
-    if (sequence != D_8003CA3C[arg0]) {
-        if (D_8003CA48[arg0] != 0) {
-            func_80004074((void *)D_8003CA48[arg0]);
-            D_8003CA48[arg0] = 0;
+    if (sequence != D_8003CA3C[playerIndex]) {
+        if (D_8003CA48[playerIndex] != 0) {
+            func_80004074((void *)D_8003CA48[playerIndex]);
+            D_8003CA48[playerIndex] = 0;
         }
         address = (s32)D_8003CD40->entries[sequence].address;
-        D_8003CA48[arg0] = func_80003C40(D_8003C910[sequence], 0xFF, 2, 2);
-        if (D_8003CA48[arg0] == 0) {
+        D_8003CA48[playerIndex] = func_80003C40(D_8003C910[sequence], 0xFF, 2, 2);
+        if (D_8003CA48[playerIndex] == 0) {
             return -1;
         }
-        func_80004514(address, (void *)D_8003CA48[arg0],
+        func_80004514(address, (void *)D_8003CA48[playerIndex],
                       (D_8003C910[sequence] + 0xF) & ~0xF, 1);
-        D_8003CA3C[arg0] = sequence;
+        D_8003CA3C[playerIndex] = sequence;
     }
-    func_80017F80(&D_8003CA58[arg0], (u8 *)D_8003CA48[arg0]);
-    func_80018CB0(sequencePlayers[arg0], &D_8003CA58[arg0]);
-    func_80017B30(sequencePlayers[arg0]);
+    func_80017F80(&D_8003CA58[playerIndex], (u8 *)D_8003CA48[playerIndex]);
+    func_80018CB0(sequencePlayers[playerIndex], &D_8003CA58[playerIndex]);
+    func_80017B30(sequencePlayers[playerIndex]);
     return 0;
 }
 void func_80018D00(SequencePlayer *, s16);
 
-void func_80008EE0(u8 arg0, s32 volume) {
-    func_80018D00(sequencePlayers[arg0], (s16)volume);
+void func_80008EE0(u8 playerIndex, s32 volume) {
+    func_80018D00(sequencePlayers[playerIndex], (s16)volume);
 }
 
-void func_80008F24(u8 arg0) {
-    func_80018C60(sequencePlayers[arg0]);
+void func_80008F24(u8 playerIndex) {
+    func_80018C60(sequencePlayers[playerIndex]);
 }
 void func_80018D50(SequencePlayer *);
 
-void func_80008F58(u8 arg0) {
-    func_80018D50(sequencePlayers[arg0]);
+void func_80008F58(u8 playerIndex) {
+    func_80018D50(sequencePlayers[playerIndex]);
 }
