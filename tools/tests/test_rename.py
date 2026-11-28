@@ -143,6 +143,29 @@ def test_func_refuses_in_use_and_header_prototyped(tmp_path):
     assert _snapshot(tmp_path) == before
 
 
+def test_func_refuses_sdk_library_members(tmp_path, capsys):
+    _symtree(tmp_path)
+    _tree(tmp_path, {
+        "config/game/us.yaml": "segments:\n  - name: game\n    start: 0x0\n    vram: 0x15000000\n    subsegments:\n"
+                               "      - [0x0, c, game/a]\n"
+                               "      - [0x20, lib, libultrare, sinf, .text]\n"
+                               "      - [0x40, lib, libultrare, cosf, .text]\n"
+                               "      - [0x60, c, game/b]\n"
+                               "      - [0x100]\n",
+        "config/game/us-sdk.ld": "__conker_game_sinf = 0x15000020;\n__conker_game_wait = 0x15000060;\n",
+        "src/game/c.c": '#include "types.h"\n'
+                        "void h(void) { func_15000020(); func_15000044(); func_15000060(); }\n",
+    })
+    before = _snapshot(tmp_path)
+    assert _run(tmp_path, "func", "game", "func_15000020", "mathSin") == 1
+    assert "library symbol (config/game/us-sdk.ld:1): needs a link alias" in capsys.readouterr().err
+    assert _run(tmp_path, "func", "game", "func_15000044", "mathCos") == 1  # interior, no link-script line
+    assert "library symbol (config/game/us.yaml:8 libultrare cosf): needs a link alias" in capsys.readouterr().err
+    assert _snapshot(tmp_path) == before
+    # a game function the SDK link script binds by address is game code: it renames
+    assert _run(tmp_path, "func", "game", "func_15000060", "waitForDevice", "--dry-run") == 0
+
+
 def test_global_ref_inside_macro_aborts(tmp_path):
     _symtree(tmp_path)
     _tree(tmp_path, {"src/game/c.c": '#include "types.h"\nextern s32 later;\n#define L (later + 1)\n'})

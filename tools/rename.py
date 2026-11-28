@@ -65,7 +65,10 @@ Every subcommand takes --dry-run (print `file:line:col old→new`, write nothing
 `MACRO <macro> file:line:col` after the others, and the command still exits 1 at the end.
 Exit 1 with nothing written when <new> encodes an address/offset or is m2c-shaped, <new> already names a
 symbol, macro or field in scope, a reference lies inside a macro expansion, or (func) <old> is declared
-in the SDK headers (lib/ultralib/include: `header-prototyped: <header>`).
+in the SDK headers (lib/ultralib/include: `header-prototyped: <header>`) or its code is an SDK archive
+member: a `lib` .text subsegment of the splat config, or a name an SDK link script (config/*/*-sdk.ld)
+assigns (`library symbol (<file>:<line>): needs a link alias`; the C references bind to the library's own
+symbol, so a new name links only through an alias in that script).
 """
 import argparse
 import collections
@@ -203,6 +206,43 @@ def define_lines(text):
     return out
 
 
+def library_symbol(seg, old, vram):
+    """'file:line' showing that OLD (at VRAM) is SDK library code, or None: a line of an SDK link script
+    (config/*/*-sdk.ld) assigning OLD or VRAM inside a library member, else the `lib` .text subsegment of
+    the segment's splat config holding VRAM (it ends at the next subsegment or segment start)."""
+    lds = repo_glob("config/*/*-sdk.ld")
+    for ld in lds:
+        for i, line in enumerate(read(ld).split("\n"), 1):
+            if re.match(rf"\s*{re.escape(old)}\s*=", line):
+                return f"{ld}:{i}"
+    s = project.SEGMENTS[seg]
+    yf = s.splat_yaml
+    if vram is None or not os.path.exists(os.path.join(ROOT, yf)):
+        return None
+    starts, libs = set(), []
+    for i, line in enumerate(read(yf).split("\n"), 1):
+        code = line.split(" #", 1)[0]
+        m = re.match(r"\s*-\s*\[\s*(0x[0-9A-Fa-f]+)\s*(?:,\s*(\w+)\s*(?:,([^\]]*))?)?\]", code) \
+            or re.match(r"\s*-?\s*\{?\s*start:\s*(0x[0-9A-Fa-f]+)", code)
+        if not m:
+            continue
+        off = int(m.group(1), 16)
+        starts.add(off)
+        if m.re.groups == 3 and m.group(2) == "lib" and (m.group(3) or "").split(",")[-1].strip() == ".text":
+            libs.append((off, i, " ".join(x.strip() for x in m.group(3).split(",")[:-1])))
+    for off, i, member in libs:
+        end = min((x for x in starts if x > off), default=off)
+        lo = s.vram_lo + off - s.base_offset
+        if not s.base_offset <= off < s.base_offset + s.vram_hi - s.vram_lo or not lo <= vram < lo + end - off:
+            continue
+        for ld in lds:
+            for j, line in enumerate(read(ld).split("\n"), 1):
+                if re.match(rf"\s*\w+\s*=\s*0x0*{vram:X}\s*;", line, re.I):
+                    return f"{ld}:{j}"
+        return f"{yf}:{i} {member}"
+    return None
+
+
 def symbol_edits(seg, old, new, vram, func):
     """Token renames of OLD in the segment's symbol file, or the new line when OLD has none."""
     sf = project.SEGMENTS[seg].symbol_files[0]
@@ -250,13 +290,15 @@ def cmd_symbol(a, func):
     heads = [p for d in project.LIBULTRA_HEADER_DIRS for p in repo_glob(f"{d}/**/*.h")]
     if func and (hit := first_hit(rx, heads)):
         raise Refuse(f"header-prototyped: {hit.split(':')[0]}")
-    syms = [f for f in SYMBOL_FILES if os.path.exists(os.path.join(ROOT, f))]
-    if hit := first_hit(word(new), files + syms + repo_glob("include/**/*.h")):
-        raise Refuse(f"in use: {new} at {hit}")
     m = re.fullmatch(r"D_([0-9A-F]{8})", old)
     vram = int(m.group(1), 16) if m else file_symbols(seg).get(old)
     if vram is None:
         vram = ledger.vram_of(seg, old)
+    if func and (where := library_symbol(seg, old, vram)):
+        raise Refuse(f"library symbol ({where}): needs a link alias")
+    syms = [f for f in SYMBOL_FILES if os.path.exists(os.path.join(ROOT, f))]
+    if hit := first_hit(word(new), files + syms + repo_glob("include/**/*.h")):
+        raise Refuse(f"in use: {new} at {hit}")
     pats = [(rx, new), (word(f"PROTO_SKIP_{old}"), f"PROTO_SKIP_{new}")]
     if vram is not None and f"D_{vram:08X}" != old:
         pats.append((word(f"D_{vram:08X}"), new))
