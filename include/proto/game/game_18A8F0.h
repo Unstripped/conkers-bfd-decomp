@@ -5,6 +5,8 @@
 struct Game18A8F0Actor;
 struct Game18A8F0ListNode;
 struct Game18A8F0Node;
+struct Game18A8F0SearchEntry;
+struct Game18A8F0SearchNode;
 struct Game18A8F0ValueNode;
 #ifndef PROTO_SKIP_func_1515D440
 void *func_1515D440(void);
@@ -38,6 +40,9 @@ void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1515E544
 u32 *func_1515E544(u32 *, s32, u8, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_1515EB84
+struct Game18A8F0SearchEntry *func_1515EB84(s32, s32, s32, s32, struct Game18A8F0SearchNode *);
 #endif
 #ifndef PROTO_SKIP_func_1515EF74
 void func_1515EF74(s32);
