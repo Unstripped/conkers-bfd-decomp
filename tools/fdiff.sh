@@ -52,11 +52,21 @@ EXP="expected/$(python3 tools/project.py obj "$ORIG")"
 
 # One private directory per copy, holding the object under the unit's own name: the build's
 # post-steps (scripts/split_game_rodata.py) read the unit name from the object's file name.
+# Runs on the same copy are serialised by a lock on that directory, and each run compiles a
+# snapshot of the copy taken when it started: an overlapping run (or an edit of the copy while
+# an earlier run is still compiling) can no longer hand objdiff another run's object.
 OBJDIR="build/.scratch/${COPY//\//_}"
 OBJ="$OBJDIR/$(basename "${ORIG%.c}").o"
 mkdir -p "$OBJDIR"
+SNAPDIR=$(mktemp -d "$OBJDIR/.src.XXXXXX")
+trap 'rm -rf "$SNAPDIR"' EXIT
+SNAP="$SNAPDIR/$(basename "$COPY")"
+cp "$COPY" "$SNAP"
+exec 9>"$OBJDIR/.lock"
+flock 9
+rm -f "$OBJ"
 
-STEP_ARGS=(--source "$COPY")
+STEP_ARGS=(--source "$SNAP")
 [ -z "$NON_MATCHING" ] || STEP_ARGS+=(--define NON_MATCHING)
 for flag in $EXTRA_CFLAGS; do STEP_ARGS+=(--extra "$flag"); done
 if [ "$COPY" != "$ORIG" ]; then
@@ -80,4 +90,4 @@ if [ -n "$NON_MATCHING" ]; then
     exit 0
 fi
 
-exec python3 tools/objdiff.py $OBJDIFF_FLAGS "$OBJ" "$EXP" "$3"
+python3 tools/objdiff.py $OBJDIFF_FLAGS "$OBJ" "$EXP" "$3"
