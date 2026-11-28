@@ -480,7 +480,18 @@ extern u8 D_800917F8[];
 extern u8 D_800917EC[];
 extern u8 D_89C[];
 extern u8 D_85D[];
-extern s32 D_80090060;
+
+/* Sprite descriptor drawn by func_151ED430: format/size are G_IM_FMT_* and G_IM_SIZ_*; field_4 is never accessed. */
+typedef struct Game215960Sprite {
+    s32 resource;
+    s16 field_4;
+    u16 width;
+    u16 height;
+    u8 format;
+    u8 size;
+} Game215960Sprite;
+
+extern Game215960Sprite D_80090060;
 extern f32 D_800ABAE8;
 
 Game215960Command *func_151EBB50(Game215960Command *arg0) {
@@ -558,12 +569,12 @@ Game215960Command *func_151EBB50(Game215960Command *arg0) {
         func_150432BC(1.0f);
         { Game215960Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
         { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8); }
-        (&D_80090060)[0] = (s32)D_89C;
-        ((s16 *)&D_80090060)[3] = 0x10;
-        ((s16 *)&D_80090060)[4] = 0x10;
+        D_80090060.resource = (s32)D_89C;
+        D_80090060.width = 0x10;
+        D_80090060.height = 0x10;
         arg0 = func_151ED430(arg0, &D_80090060, 0xC7, 0xB0, 1, 1, 1.0f, 0);
-        ((s16 *)&D_80090060)[3] = 0x20;
-        ((s16 *)&D_80090060)[4] = 0x20;
+        D_80090060.width = 0x20;
+        D_80090060.height = 0x20;
     } else {
         if (D_800E0A90 < 0x258) {
             alpha = (D_800E0A90 - 0x21C) << 3;
@@ -580,16 +591,16 @@ Game215960Command *func_151EBB50(Game215960Command *arg0) {
             }
         }
         { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(0, 16, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(alpha, 0, 8); }
-        ((s8 *)&D_80090060)[0xA] = 4;
-        ((s8 *)&D_80090060)[0xB] = 1;
-        (&D_80090060)[0] = (s32)D_85D;
-        ((s16 *)&D_80090060)[3] = 0x40;
-        ((s16 *)&D_80090060)[4] = 0x40;
+        D_80090060.format = G_IM_FMT_I;
+        D_80090060.size = G_IM_SIZ_8b;
+        D_80090060.resource = (s32)D_85D;
+        D_80090060.width = 0x40;
+        D_80090060.height = 0x40;
         arg0 = func_151ED430(arg0, &D_80090060, 0x94, 0x69, 3, 1, 1.0f, 0);
-        ((s16 *)&D_80090060)[3] = 0x20;
-        ((s16 *)&D_80090060)[4] = 0x20;
-        ((s8 *)&D_80090060)[0xA] = 0;
-        ((s8 *)&D_80090060)[0xB] = 3;
+        D_80090060.width = 0x20;
+        D_80090060.height = 0x20;
+        D_80090060.format = G_IM_FMT_RGBA;
+        D_80090060.size = G_IM_SIZ_32b;
     }
     return arg0;
 }
@@ -665,7 +676,6 @@ typedef struct {
 } Game215960MenuOption;
 
 extern s8 D_8008FEF8;
-extern s32 D_80090060;
 extern s32 D_800900BC[];
 extern u8 D_800900D4;
 extern u8 D_800BE3F8[];
@@ -720,7 +730,7 @@ Game215960Command *func_151EC3E8(Game215960Command *arg0) {
             next->w0 = 0xEF002C3F;
             next->w1 = 0x00504244;
             cursor++;
-            D_80090060 = D_800900BC[D_8008FDD4->selection];
+            D_80090060.resource = D_800900BC[D_8008FDD4->selection];
             cursor = func_151ED430(cursor, &D_80090060, 0x94, 0x1E, 3, 1, 1.0f, 0);
         }
         if (D_8008FDD4->transition >= 0.5f) {
@@ -809,14 +819,6 @@ void *func_151ED29C(Gfx *arg0, u8 *arg1, s32 *arg2) {
     }
     return arg0;
 }
-typedef struct Game215960Sprite {
-    s32 resource;
-    u8 pad4[2];
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-} Game215960Sprite;
 
 extern u8 D_8009DEBC[];
 void *func_151ED29C(Gfx *, u8 *, s32 *);
