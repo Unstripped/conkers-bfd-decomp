@@ -276,7 +276,104 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
     if (overflow != 0) return original;
     return arg0;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_150900F0.s")
+extern s16 D_8009DC90[][3];
+extern u8 D_800CC49A;
+extern s16 D_8008FDCC;
+extern s32 func_1518C900(s32 arg0);
+extern f32 D_8009DD1C;
+extern f32 D_800D2438[];
+void func_150A8050(void *, f32, f32, f32);
+void func_150A7CB0(void *, f32, f32, f32);
+void func_150A7A48(void *, void *, void *);
+void func_150A7790(void *, s32);
+void func_15043EC8(void *, f32, f32, f32, f32, f32, f32);
+void func_15043E68(s32, f32, f32, f32, f32, f32, f32);
+
+GameBC510Command *func_150900F0(GameBC510Command *dl, s32 arg1) {
+    s32 i;
+    s32 count;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 scale;
+    f32 matF8[4][4];
+    f32 matB8[4][4];
+    GameBC510Command *cmd;
+    s32 table;
+    GameBC510Node *node;
+
+    if (D_800D2588 == 0) D_800D2588 = func_1518C900(0xB8);
+    { GameBC510Command *packet0 = dl++; packet0->w0 = 0xD9F1FDFE; packet0->w1 = 0; }
+    { GameBC510Command *packet1 = dl++; packet1->w0 = 0xD7000002; packet1->w1 = 0xFFFFFFFF; }
+    { GameBC510Command *packet2 = dl++; packet2->w0 = 0xD9FFFFFF; packet2->w1 = 0x400; }
+    { GameBC510Command *packet3 = dl++; packet3->w0 = 0xE7000000; packet3->w1 = 0; }
+    { GameBC510Command *packet4 = dl++; packet4->w0 = 0xFA000000; packet4->w1 = 0xFF; }
+    if (arg1 == 0) {
+        { GameBC510Command *packet5 = dl++; packet5->w0 = 0xEF08AC0F; packet5->w1 = 0x55204C; }
+        { GameBC510Command *packet6 = dl++; packet6->w0 = 0xFC127E24; packet6->w1 = 0xFFFFF9FC; }
+        { GameBC510Command *packet7 = dl++; packet7->w0 = 0xFB000000; packet7->w1 = 0; }
+    } else {
+        { GameBC510Command *packet8 = dl++; packet8->w0 = 0xDB0E0000; packet8->w1 = D_800D2454; }
+        { GameBC510Command *packet9 = dl++; packet9->w0 = 0xDA380007; packet9->w1 = (u32)D_800D23D0; }
+        { GameBC510Command *packet10 = dl++; packet10->w0 = 0xEF08AC0F; packet10->w1 = 0x5041CC; }
+        { GameBC510Command *packet11 = dl++; packet11->w0 = 0xFC12D225; packet11->w1 = 0xFFA7FFFF; }
+        { GameBC510Command *packet12 = dl++; packet12->w0 = 0xFB000000; packet12->w1 = (D_8008FDCC & 0xFF) | ~0xFF; }
+    }
+    count = D_800D2456;
+    table = D_800D2588;
+    if (arg1 != 0) {
+        x = (f32)(&D_8009DCB4)[3] - 54.0f;
+        y = (f32)(&D_8009DCB4)[4] - 52.0f;
+        z = (f32)(&D_8009DCB4)[5] - D_8009DD1C;
+        count = D_800CC49A;
+        func_150A8050(matB8, 50.0f, -20.0f, -20.0f);
+        cmd = (GameBC510Command *)table;
+        scale = 1.0f;
+        {
+            s32 op;
+            do {
+                op = (cmd->w0 >> 24) & 0xFF;
+                if (op != 0xEF) {
+                    if (op == 0xFC) {
+                        cmd->w0 = 0;
+                    }
+                } else {
+                    cmd->w1 = 0x5041C8;
+                }
+                cmd++;
+            } while (op != 0xDF);
+        }
+    } else {
+        x = (&D_800D2428)[0];
+        y = (&D_800D2428)[1];
+        z = (&D_800D2428)[2];
+        func_150A8050(matB8, D_800D2438[0] + 50.0f, -20.0f, D_800D2438[2] + -20.0f);
+    }
+    func_15043EC8(matB8, 1.0f, 1.0f, 1.0f, x, y, z);
+    for (i = 0; i < count; i++) {
+        if (arg1 == 0) scale = D_800D2410[i];
+        func_150A7CB0(matF8, scale, scale, scale);
+        matF8[3][0] = (f32)D_8009DC90[i][0];
+        matF8[3][1] = (f32)D_8009DC90[i][1];
+        matF8[3][2] = (f32)D_8009DC90[i][2];
+        func_150A7A48(matF8, matB8, matF8);
+        func_150A7790(matF8, (s32)&(D_800D2590 + i * 128)[drawBufferIndex << 6]);
+        { GameBC510Command *packet13 = dl++; packet13->w0 = 0xDA380003; packet13->w1 = (u32)&(D_800D2590 + i * 128)[drawBufferIndex << 6]; }
+        { GameBC510Command *packet14 = dl++; packet14->w0 = 0xDE000000; packet14->w1 = table; }
+    }
+    if (arg1 == 0) {
+        node = D_800D245C;
+        if (node != NULL) {
+            do {
+                func_15043E68((s32)node + (drawBufferIndex << 6), *(f32 *)&node->field9C[0], *(f32 *)&node->field9C[1], *(f32 *)&node->field9C[2], node->field84[0], node->field84[1], node->field84[2]);
+                { GameBC510Command *packet15 = dl++; packet15->w0 = 0xDA380003; packet15->w1 = (u32)node + (drawBufferIndex << 6); }
+                { GameBC510Command *packet16 = dl++; packet16->w0 = 0xDE000000; packet16->w1 = table; }
+                node = node->next;
+            } while (node != NULL);
+        }
+    }
+    return dl;
+}
 
 typedef struct GameBC510Sprite {
     u8 pad0[6];

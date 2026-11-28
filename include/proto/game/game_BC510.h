@@ -18,6 +18,9 @@ void func_1508F9C4(void);
 #ifndef PROTO_SKIP_func_1508FD38
 struct GameBC510Command *func_1508FD38(struct GameBC510Command *);
 #endif
+#ifndef PROTO_SKIP_func_150900F0
+struct GameBC510Command *func_150900F0(struct GameBC510Command *, s32);
+#endif
 #ifndef PROTO_SKIP_func_15091534
 struct GameBC510Command *func_15091534(struct GameBC510Command *, s32, s8 *);
 #endif
