@@ -51,3 +51,4 @@
 {"type": "unit", "t": "2026-11-28T08:35:24Z", "unit": "2026-11-28: cleanup Polishgamecamera", "commit": "b12f1307e844ae8b98cb24379e108430adf014f5"}
 {"type": "unit", "t": "2026-11-28T08:39:27Z", "unit": "2026-11-28: cleanup Polishgamesight", "commit": "cac3764d21b679d10333ac1f7babf41dc7838c4c"}
 {"type": "unit", "t": "2026-11-28T09:01:41Z", "unit": "2026-11-28: cleanup Polishgame1944C0", "commit": "a2688a693647d6604012a5ad2a3d01cede7ff0ea"}
+{"type": "unit", "t": "2026-11-28T09:31:42Z", "unit": "2026-11-28: cleanup Polishgamesight2", "commit": "f89201688f0761f120aacbf4e390fb59c52ffa13"}
