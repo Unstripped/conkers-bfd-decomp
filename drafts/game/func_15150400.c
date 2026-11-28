@@ -1,5 +1,5 @@
-// func_15150400 (src/game/game_17CAF0.c): stage 3: full=109 text=109 reloc=0 shape=73 (278 vs 278 lines); frame 0xF8 vs 0xF0 (ours has 2 spill/hidden words more below the packet; removing the memcpy block or the field54 line makes it 0x100), missing move t8,a1 before ori (target skips t0-t2 ring regs: 3 invisible temps), size reload v1 vs a2; (sum)*arg0->scales[index] gives load-first mul like target; stale-object caveat: earlier g/h variants unreliable
-typedef struct T1BPacket {
+// func_15150400 (src/game/game_17CAF0.c): stage 4 (parked, frame 0xF0 + s-regs match): full=59 text=59 reloc=0 shape=3 (deadsweep/as1probe keep). No flags local: inline ternaries (field50 = ((arg0->flags & 1) ? 0x800 : 0) | 0x21E9 | 0x10000; call arg (arg0->flags & 1) ? 3 : 0), one local (count) declared before packet. Remaining: target move t8,a1 before first ori (one extra visible ring temp after the ternary join, rotates later temps by 1) and lw a2,0x5c(s0) (size web in a2, ours v1+move). Tried casts/no-ops/long long (burn 3)/const-first orders/tail spellings: no help. See .scratch/D2A2/NOTES.md
+typedef struct R5BPacket {
     f32 field00, field04, field08, field0C;
     Vec3f angles;
     Vec3f scale;
@@ -12,15 +12,17 @@ typedef struct T1BPacket {
     s32 field5C;
     u8 field60, field61, field62, field63;
     u8 field64, field65, field66, field67;
-    u8 field68; s8 pad69; u8 field6A, pad6B;
+    u8 field68;
+    s8 field69;
+    u8 field6A, pad6B;
     s32 field6C;
     u8 field70;
     s16 field72, field74;
     s16 pad76;
     s32 field78;
-} T1BPacket;
+} R5BPacket;
 
-typedef struct T1BConfig {
+typedef struct R5BBurstConfig {
     s32 countBase, countRange;
     Vec3f position;
     f32 speedBase, speedRange, durationBase, durationRange;
@@ -36,29 +38,24 @@ typedef struct T1BConfig {
     u8 pad5A[2];
     s32 size;
     void *data;
-} T1BConfig;
+} R5BBurstConfig;
 
+void *func_10003C40(s32, s32, s32, s32);
 void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 
-void func_15150400(T1BConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
-    s32 flags;
-    T1BPacket packet;
+void func_15150400(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
+    s32 count;
+    R5BPacket packet;
     s16 yaw;
     s16 pitch;
-    s32 count;
     void *result;
 
     packet.scale.x = 1.0f;
     packet.scale.y = 1.0f;
     packet.scale.z = 1.0f;
     packet.field44 = 0.0f;
-    if (arg0->flags & 1) {
-        flags = 0x800;
-    } else {
-        flags = 0;
-    }
-    packet.field50 = flags | 0x21E9 | 0x10000;
+    packet.field50 = ((arg0->flags & 1) ? 0x800 : 0) | 0x21E9 | 0x10000;
     packet.field58 = 0;
     packet.field5C = 0;
     packet.field60 = 0xFF;
@@ -68,7 +65,7 @@ void func_15150400(T1BConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
     packet.field66 = 0;
     packet.field67 = 0;
     packet.field68 = 2;
-    packet.pad69 = -1;
+    packet.field69 = -1;
     packet.field6A = 0;
     packet.field6C = 0;
     packet.field70 = 0;
@@ -110,13 +107,7 @@ void func_15150400(T1BConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
                 packet.field08 = packet.field0C;
                 packet.field00 = arg0->field44 * packet.field0C;
             }
-            flags = 0;
-            if (arg0->flags & 1) {
-                flags = 3;
-            } else {
-                flags = 0;
-            }
-            result = func_1513264C(&packet, flags, 0xFF, arg0->field34, arg0->size, arg2, arg3);
+            result = func_1513264C(&packet, (arg0->flags & 1) ? 3 : 0, 0xFF, arg0->field34, arg0->size, arg2, arg3);
             if (arg0->size > 0 && result != NULL) {
                 func_10022EC0((u8 *)result + 0x170, arg0->data, arg0->size);
             }

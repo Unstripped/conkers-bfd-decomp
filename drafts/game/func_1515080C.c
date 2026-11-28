@@ -1,4 +1,4 @@
-// func_1515080C (src/game/game_17CAF0.c): stage 4 (R5B): full=109 text=111 reloc=0 shape=6 (324 vs 324 insns, frame 0x120, s0-s8 map match); block-scoped slot/found/skip around the search+store (as1 .endb barrier gives the target's jal nop slot, spill slots stay 104), block-scoped remaining (.bgnb keeps move s8,s5 ahead of the loads), then-arm field63 before field61 (sb 257 position), redundant 'slot = 0' before the inner do (FAKE: folds IV init to move v1,s6). Remaining: ugen ring rotated +3 from the or-chain on (target t3.. vs ours t0.., three invisible dead ring temps), sh 0xF4(sp) before the %-check bnez (target hoists 3 insns above it), move a0,zero in the beqz delay slot (ours hoists it above lbu t8)
+// func_1515080C (src/game/game_17CAF0.c): stage 4 (parked, unchanged C; frame 0x120 + s0-s8 match): full=109 text=111 reloc=0 shape=6. Ring rotated +3 from the or-chain: target = t6,t7,t8 (u8 param tests), t9 (ori v0,0x68), THREE dead ring temps held until after the first or (t0-t2), then t3..t6 chain (derived by FIFO model from target asm; reproduces all later regs). A 64-bit operand burns 3 per op: 'modeC | 0x68LL | ...' scores 890->250 but burns BEFORE the first ori and propagates down the chain (ori t3, or t7, ori t9, or t1, or t5); (long long)(modeC|0x68) burns 5 after the ori; u8/s16/u16 casts emit sll/sra/andi. Need non-propagating no-code conversion at the modeB operand (modeB lives in a0; same aN-register pattern as func_15150400 move t8,a1). Also: move a0,zero placement above lui at, sh 0xF4(sp) before bnez, s0/s1 init order. See .scratch/D2A2/NOTES.md
 typedef struct R5BPacket {
     f32 field00, field04, field08, field0C;
     Vec3f angles;
@@ -22,6 +22,10 @@ typedef struct R5BPacket {
     s32 field78;
 } R5BPacket;
 
+void *func_10003C40(s32, s32, s32, s32);
+void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
+void *func_10022EC0(void *, const void *, u32);
+
 typedef struct R5BSpawnConfig {
     s32 countBase, countRange;
     Vec3f position;
@@ -33,9 +37,6 @@ typedef struct R5BSpawnConfig {
     u8 variant;
 } R5BSpawnConfig;
 
-void *func_10003C40(s32, s32, s32, s32);
-void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
-void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800A5FF8;
 
 void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *arg4, s32 arg5,
