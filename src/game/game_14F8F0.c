@@ -125,6 +125,7 @@ void func_15122440(D2B3Cam *cam) {
     goal.x = v.x = v.x + cam->targetPos[0];
     goal.y = v.y = v.y + cam->targetPos[1];
     goal.z = v.z = v.z + cam->targetPos[2];
+    speed = 1.0f;
     if (cam->snapToTarget != 0) {
         cam->pos[0] = goal.x;
         cam->pos[1] = goal.y;
@@ -133,7 +134,7 @@ void func_15122440(D2B3Cam *cam) {
         cam->vel[1] = 0.0f;
         cam->vel[2] = 0.0f;
     } else {
-        speed = 1.0f + 1.0f;
+        speed = speed + speed;
         limit = D_800A3490 + D_800A3494;
         if (cam->target->unk102 != 0) {
             speed = speed + speed;

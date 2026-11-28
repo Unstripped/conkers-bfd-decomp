@@ -1,4 +1,4 @@
-// func_15122440 (src/game/game_14F8F0.c): stage 5: full=142 text=142 reloc=0 shape=69; frame 0x78 and size 1696 match; remaining: pitch clamp/bias webs f0<->f2 swap, v.x/v.y reloaded via ring instead of f14/f12 webs, goal.x/y/z reloaded from stack (target: mov.s from ring temps after the stores), speed=1.0f+1.0f folded (target: add.s f18,f18 with single mtc1 1.0f)
+// func_15122440 (src/game/game_14F8F0.c): stage 5: full=126 text=126 reloc=0 shape=65 (size 1696 OK); D2E1: speed = 1.0f BEFORE if (snapToTarget) + speed = speed + speed in else gives the target single mtc1 1.0->f18 / add.s f0,f18,f18 (142->126; 1.0f+1.0f IS folded, also in func_150492CC). Remaining: goal.x/y/z reloaded from v (lwc1 f12,108) where target mov.s from the add ring temps (cfe chained assign = str v.x; lod v.x; uopt no forwarding: v is a struct-copy-initialised non-vreg); pitch clamp inner cfe ternary temp (adj 2.0) coloured f0 before the -88/88 constant candidates (0.5) -> f0/f2 swap; beqzl/mtc1 f18 delay copy follows from the goal mov.s. Tried (notes .scratch/D2E1/NOTES.md): goal spellings (sep/+=/goal=v/rev chain/scalar goalX/CSE), clamp if/else and flipped compares, v.y clamp as ternary (157); permuter 600s best is not semantics-preserving (pre-clamp v.y)
 #include "game_vec.h"
 
 typedef struct D2B3Cam {
@@ -112,6 +112,7 @@ void func_15122440(D2B3Cam *cam) {
     goal.x = v.x = v.x + cam->targetPos[0];
     goal.y = v.y = v.y + cam->targetPos[1];
     goal.z = v.z = v.z + cam->targetPos[2];
+    speed = 1.0f;
     if (cam->snapToTarget != 0) {
         cam->pos[0] = goal.x;
         cam->pos[1] = goal.y;
@@ -120,7 +121,7 @@ void func_15122440(D2B3Cam *cam) {
         cam->vel[1] = 0.0f;
         cam->vel[2] = 0.0f;
     } else {
-        speed = 1.0f + 1.0f;
+        speed = speed + speed;
         limit = D_800A3490 + D_800A3494;
         if (cam->target->unk102 != 0) {
             speed = speed + speed;

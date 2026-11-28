@@ -2,7 +2,11 @@
 #ifndef PROTO_GAME_GAME_1A5440_H
 #define PROTO_GAME_GAME_1A5440_H
 #include "types.h"
+struct D2E1Follower;
 #ifndef PROTO_SKIP_func_15177F90
 void func_15177F90(u8, s32, u8, s32, s32, s32, s32, s32, u8, s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_15178268
+void func_15178268(struct D2E1Follower *);
 #endif
 #endif
