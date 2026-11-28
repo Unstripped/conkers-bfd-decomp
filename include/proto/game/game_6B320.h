@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_6B320_H
 #define PROTO_GAME_GAME_6B320_H
 #include "types.h"
+struct Game6B320Particle;
 #ifndef PROTO_SKIP_func_1503DE70
 void func_1503DE70(void *, s32, s32);
 #endif
@@ -18,7 +19,7 @@ s32 func_1503E1F4(s32, s32);
 void func_1503E260(s32);
 #endif
 #ifndef PROTO_SKIP_func_1503E3C4
-void func_1503E3C4(s32, s32, s32, s32, s32);
+void func_1503E3C4(s32, s32, s32, struct Game6B320Particle *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1503E5F8
 void func_1503E5F8(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
