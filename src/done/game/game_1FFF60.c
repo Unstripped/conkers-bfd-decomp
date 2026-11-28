@@ -12,45 +12,28 @@ extern s32 D_800E0990[];
 extern u16 D_800AB140[];
 extern s16 D_800E0968[];
 
-void func_151D2AB0(s32 arg0) {
-    u32 sp1C;
+void func_151D2AB0(s32 index) {
+    u32 size;
 
-    if (++D_800E0950[arg0] < 2) {
-        D_800E0990[arg0] = (s32)func_1502B5C8(&sp1C, 2, 9,
-            *(u16 *)((u8 *)D_800AB140 + arg0 * 2));
-        *(s16 *)((u8 *)D_800E0968 + arg0 * 2) = (s16)(sp1C >> 4);
+    if (++D_800E0950[index] < 2) {
+        D_800E0990[index] = (s32)func_1502B5C8(&size, 2, 9,
+            *(u16 *)((u8 *)D_800AB140 + index * 2));
+        *(s16 *)((u8 *)D_800E0968 + index * 2) = (s16)(size >> 4);
     }
 }
 void func_100043B4(void *, s32);
 extern u8 D_800E0950[];
 extern s32 D_800E0990[];
 
-void func_151D2B4C(s32 arg0) {
+void func_151D2B4C(s32 index) {
     u8 *refcount;
 
-    refcount = &D_800E0950[arg0];
+    refcount = &D_800E0950[index];
     if (*refcount != 0) {
         if (--*refcount == 0) {
-            func_100043B4((void *)D_800E0990[arg0], 4);
+            func_100043B4((void *)D_800E0990[index], 4);
         }
     }
-}
-void *func_10022EC0(void *, const void *, u32);
-void func_151D3308(void *);
-
-void *func_151D2BA4(s32 arg0, void *arg1, s32 arg2, u8 arg3, s32 arg4) {
-    void *temp_v0;
-    void *sp24;
-
-    temp_v0 = func_15167A68(0x3D, arg4, arg2 + 0x48, 1, arg3, 1);
-    if (temp_v0 == 0) {
-        return 0;
-    }
-    sp24 = temp_v0;
-    func_10022EC0((u8 *)temp_v0 + 0x10, (void *)arg0, 0x24);
-    *(Vec3i *)((u8 *)sp24 + 0x34) = *(Vec3i *)arg1;
-    func_151D3308(sp24);
-    return sp24;
 }
 typedef struct Game1FFF60MotionSource {
     s32 valid;
@@ -63,6 +46,8 @@ typedef struct Game1FFF60MotionSource {
     u8 *frames;
 } Game1FFF60MotionSource;
 
+struct Game1FFF60Attachment;
+
 typedef struct Game1FFF60Motion {
     u8 pad0[0x10];
     Game1FFF60MotionSource *source;
@@ -73,300 +58,318 @@ typedef struct Game1FFF60Motion {
     u8 pad25;
     s16 timer;
     u8 flags;
-    s8 update_callback;
-    s8 end_callback;
+    s8 updateCallback;
+    s8 endCallback;
     u8 pad2B;
     s32 state;
-    u8 pad30[4];
-    Vec3i result;
+    struct Game1FFF60Attachment *parent;
+    Vec3f result;
+    struct Game1FFF60Motion *next;
+    struct Game1FFF60Motion *prev;
 } Game1FFF60Motion;
+
+typedef struct Game1FFF60Attachment {
+    u8 pad0[0x10];
+    Game1FFF60MotionSource *source;
+    u8 owner;
+    u8 pad15;
+    s16 timer;
+    u8 flags;
+    s8 updateCallback;
+    s8 enterCallback;
+    s8 leaveCallback;
+    s8 endCallback;
+    u8 kind;
+    u8 pad1E[2];
+    s16 count;
+    u8 pad22[2];
+    Game1FFF60Motion *head;
+    Game1FFF60Motion *tail;
+} Game1FFF60Attachment;
+
+void *func_10022EC0(void *, const void *, u32);
+void func_151D3308(Game1FFF60Motion *);
+
+void *func_151D2BA4(s32 data, void *position, s32 extraSize, u8 arg3, s32 arg4) {
+    Game1FFF60Motion *motion;
+
+    motion = func_15167A68(0x3D, arg4, extraSize + 0x48, 1, arg3, 1);
+    if (motion == 0) {
+        return 0;
+    }
+    func_10022EC0((u8 *)motion + 0x10, (void *)data, 0x24);
+    motion->result = *(Vec3f *)position;
+    func_151D3308(motion);
+    return motion;
+}
 
 void func_15143134(f32 *, f32 *, s32);
 extern s32 frameTicks;
 extern s32 (*D_8008FC40[])(void *, void *);
 extern void (*D_8008FC48[])(void *, void *);
 
-void func_151D2C40(Game1FFF60Motion *arg0) {
+void func_151D2C40(Game1FFF60Motion *motion) {
     s32 frame;
-    Vec3i position;
+    Vec3f position;
     Game1FFF60MotionSource *source;
 
-    source = arg0->source;
-    if ((source->valid == 0) || (source->id == 0xFF) || (source->owner != arg0->owner) ||
+    source = motion->source;
+    if ((source->valid == 0) || (source->id == 0xFF) || (source->owner != motion->owner) ||
         (source->frames == 0) || ((source->flags & 0xF) == 0xF)) {
-        func_1516972C(arg0);
+        func_1516972C(motion);
         return;
     }
-    frame = (s32)(source->frames + (arg0->frame << 6));
-    func_15143134(arg0->position, (f32 *)&position, frame);
-    if (arg0->flags & 1) {
-        arg0->timer = (s16)(arg0->timer - frameTicks);
-        if (arg0->timer < 0) {
-            if (arg0->end_callback != -1) {
-                D_8008FC48[arg0->end_callback](arg0, &position);
+    frame = (s32)(source->frames + (motion->frame << 6));
+    func_15143134(motion->position, &position.x, frame);
+    if (motion->flags & 1) {
+        motion->timer -= frameTicks;
+        if (motion->timer < 0) {
+            if (motion->endCallback != -1) {
+                D_8008FC48[motion->endCallback](motion, &position);
             }
-            arg0->state = 0;
-            func_1516972C(arg0);
+            motion->state = 0;
+            func_1516972C(motion);
             return;
         }
     }
-    if ((arg0->update_callback != -1) && (D_8008FC40[arg0->update_callback](arg0, &position) == 0)) {
-        func_1516972C(arg0);
+    if ((motion->updateCallback != -1) && (D_8008FC40[motion->updateCallback](motion, &position) == 0)) {
+        func_1516972C(motion);
         return;
     }
-    arg0->result = position;
+    motion->result = position;
 }
-void func_151D3354();
+void func_151D3354(Game1FFF60Motion *);
 
-void func_151D2DAC(void *arg0) {
-    func_151D3354(arg0);
+void func_151D2DAC(Game1FFF60Motion *motion) {
+    func_151D3354(motion);
 }
 
-void func_151D2DCC(void *arg0) {
-    u8 *obj = arg0;
+void func_151D2DCC(void *effect) {
+    Game1FFF60Motion *obj = effect; // FAKE: obj copy of arg0 steers the argument register
 
     func_151D2DAC(obj);
-    if (*(s32 *)(obj + 0x2C) != 0) {
-        func_1516972C((void *)*(s32 *)(obj + 0x2C));
+    if (obj->state != 0) {
+        func_1516972C((void *)obj->state);
     }
     func_15169804(obj);
 }
 
-void func_151D2E14(void *arg0) {
-    u8 *obj = arg0;
+void func_151D2E14(void *effect) {
+    Game1FFF60Motion *obj = effect; // FAKE: obj copy of arg0 steers the argument register
 
     func_151D2DAC(obj);
-    if (*(s32 *)(obj + 0x2C) != 0) {
-        func_1516979C((void *)*(s32 *)(obj + 0x2C));
+    if (obj->state != 0) {
+        func_1516979C((void *)obj->state);
     }
     func_15169824(obj);
 }
-void func_151D2E5C(void *arg0, void *arg1, u8 arg2) {
+void func_151D2E5C(void *effect, void *payload, u8 code) {
     s32 temp_v0;
     s32 temp_v1;
     s32 owner_id;
     s32 message_id;
 
-    if (arg2 == 0) {
-        temp_v0 = *(s32 *)((u8 *)arg0 + 0x10);
-        temp_v1 = *(s32 *)arg1;
-        owner_id = *(u8 *)((u8 *)arg0 + 0x14);
-        message_id = *(u8 *)((u8 *)arg1 + 4);
+    if (code == 0) {
+        temp_v0 = *(s32 *)((u8 *)effect + 0x10);
+        temp_v1 = *(s32 *)payload;
+        owner_id = *(u8 *)((u8 *)effect + 0x14);
+        message_id = *(u8 *)((u8 *)payload + 4);
         if ((temp_v0 == temp_v1) || (message_id == owner_id)) {
-            func_1516972C(arg0);
+            func_1516972C(effect);
         }
-    } else if (arg2 == 0x2D) {
-        temp_v0 = *(s32 *)arg1;
-        if (temp_v0 == *(s32 *)((u8 *)arg0 + 0x10)) {
-            *(s32 *)((u8 *)arg0 + 0x10) = *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)((u8 *)arg0 + 0x14) = *(u8 *)((u8 *)arg1 + 9);
+    } else if (code == 0x2D) {
+        temp_v0 = *(s32 *)payload;
+        if (temp_v0 == *(s32 *)((u8 *)effect + 0x10)) {
+            *(s32 *)((u8 *)effect + 0x10) = *(s32 *)((u8 *)payload + 4);
+            *(u8 *)((u8 *)effect + 0x14) = *(u8 *)((u8 *)payload + 9);
             return;
         }
-        if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)((u8 *)arg0 + 0x10)) {
-            *(s32 *)((u8 *)arg0 + 0x10) = temp_v0;
-            *(u8 *)((u8 *)arg0 + 0x14) = *(u8 *)((u8 *)arg1 + 8);
+        if (*(s32 *)((u8 *)payload + 4) == *(s32 *)((u8 *)effect + 0x10)) {
+            *(s32 *)((u8 *)effect + 0x10) = temp_v0;
+            *(u8 *)((u8 *)effect + 0x14) = *(u8 *)((u8 *)payload + 8);
         }
     }
 }
-void *func_151D2F00(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
-    void *temp_v0;
-    void *sp24;
+void *func_151D2F00(void *data, s32 extraSize, u8 arg2, s32 arg3) {
+    Game1FFF60Attachment *attachment;
 
-    temp_v0 = func_15167A68(0x3E, arg3, arg1 + 0x30, 1, arg2, 1);
-    if (temp_v0 == 0) {
+    attachment = func_15167A68(0x3E, arg3, extraSize + 0x30, 1, arg2, 1);
+    if (attachment == 0) {
         return 0;
     }
-    sp24 = temp_v0;
-    func_10022EC0((u8 *)temp_v0 + 0x10, arg0, 0x10);
-    *(s16 *)((u8 *)sp24 + 0x20) = 0;
-    *(s32 *)((u8 *)sp24 + 0x24) = 0;
-    *(s32 *)((u8 *)sp24 + 0x28) = 0;
-    *(u8 *)((u8 *)sp24 + 0x18) = (u8)(*(u8 *)((u8 *)sp24 + 0x18) & 0xFFFD);
-    return (void *)sp24;
+    func_10022EC0((u8 *)attachment + 0x10, data, 0x10);
+    attachment->count = 0;
+    attachment->head = 0;
+    attachment->tail = 0;
+    attachment->flags &= ~2;
+    return attachment;
 }
 extern s32 (*D_8008FC4C[])(void *);
 extern void (*D_8008FC50[])(void *);
 extern void (*D_8008FC54[])(void *);
 extern void (*D_8008FC58[])(void *);
 
-void func_151D2F90(u8 *arg0) {
-    u8 *actor;
+void func_151D2F90(Game1FFF60Attachment *attachment) {
+    Game1FFF60MotionSource *actor;
     s32 flags;
     u8 previousMode;
     u8 currentMode;
     s8 callback;
 
-    actor = *(u8 **)(arg0 + 0x10);
-    flags = arg0[0x18];
+    actor = attachment->source;
+    flags = attachment->flags;
     previousMode = flags & 2;
-    if (*(s32 *)actor == 0 || actor[4] == 0xFF || arg0[0x14] != actor[0x3B]) {
-        func_1516972C(arg0);
+    if (actor->valid == 0 || actor->id == 0xFF || actor->owner != attachment->owner) {
+        func_1516972C(attachment);
         return;
     }
-    if (*(s32 *)(actor + 0x1D4) != 0 && (actor[0x74] & 0xF) != 0xF) {
+    if (actor->frames != 0 && (actor->flags & 0xF) != 0xF) {
         flags |= 2;
-        arg0[0x18] = flags;
+        attachment->flags = flags;
     } else {
         flags &= ~2;
-        arg0[0x18] = flags;
+        attachment->flags = flags;
     }
-    if (arg0[0x18] & 1) {
-        *(s16 *)(arg0 + 0x16) -= frameTicks;
-        if (*(s16 *)(arg0 + 0x16) < 0) {
-            callback = *(s8 *)(arg0 + 0x1C);
+    if (attachment->flags & 1) {
+        attachment->timer -= frameTicks;
+        if (attachment->timer < 0) {
+            callback = attachment->endCallback;
             if (callback != -1) {
-                D_8008FC58[callback](arg0);
+                D_8008FC58[callback](attachment);
             }
-            func_1516972C(arg0);
+            func_1516972C(attachment);
             return;
         }
     }
-    currentMode = arg0[0x18] & 2;
+    currentMode = attachment->flags & 2;
     if (previousMode != currentMode) {
         if (currentMode != 0) {
-            D_8008FC50[*(s8 *)(arg0 + 0x1A)](arg0);
+            D_8008FC50[attachment->enterCallback](attachment);
         } else {
-            D_8008FC54[*(s8 *)(arg0 + 0x1B)](arg0);
+            D_8008FC54[attachment->leaveCallback](attachment);
         }
     }
-    callback = *(s8 *)(arg0 + 0x19);
-    if (callback != -1 && D_8008FC4C[callback](arg0) == 0) {
-        func_1516972C(arg0);
+    callback = attachment->updateCallback;
+    if (callback != -1 && D_8008FC4C[callback](attachment) == 0) {
+        func_1516972C(attachment);
     }
 }
 extern void (*D_8008FC48[])(void *, void *);
 extern void (*D_8008FC5C[])(s32);
 
-void func_151D3130(u8 *arg0) {
-    u8 *node;
+void func_151D3130(Game1FFF60Attachment *attachment) {
+    Game1FFF60Motion *node;
     void (*fn)(s32);
 
-    fn = D_8008FC5C[arg0[0x1D]];
+    fn = D_8008FC5C[attachment->kind];
     if (fn != 0) {
-        fn((s32)arg0);
+        fn((s32)attachment);
     }
-    node = *(u8 **)(arg0 + 0x24);
+    node = attachment->head;
     while (node != 0) {
-        u8 *next = *(u8 **)(node + 0x40);
-        if (*(s8 *)(node + 0x2A) != -1) {
-            D_8008FC48[*(s8 *)(node + 0x2A)](node, node + 0x34);
+        Game1FFF60Motion *next = node->next;
+        if (node->endCallback != -1) {
+            D_8008FC48[node->endCallback](node, &node->result);
         }
-        *(s32 *)(node + 0x2C) = 0;
+        node->state = 0;
         func_1516972C(node);
         node = next;
     }
-    func_1514EDF0(arg0, *(void **)(arg0 + 0x10));
+    func_1514EDF0(attachment, attachment->source);
 }
-void func_151D3130(u8 *arg0);
+void func_151D3130(Game1FFF60Attachment *arg0);
 
-void func_151D31F4(void *arg0) {
-    func_151D3130(arg0);
-    func_15169804(arg0);
+void func_151D31F4(Game1FFF60Attachment *attachment) {
+    func_151D3130(attachment);
+    func_15169804(attachment);
 }
-void func_151D3220(void *arg0) {
-    func_151D3130(arg0);
-    func_15169824(arg0);
+void func_151D3220(Game1FFF60Attachment *attachment) {
+    func_151D3130(attachment);
+    func_15169824(attachment);
 }
 extern void (*D_8008FC64[])(void *, void *, u8);
 void func_151D33FC(void *, void *);
 
-void func_151D324C(void *arg0, void *arg1, u8 arg2) {
+void func_151D324C(void *effect, void *payload, u8 code) {
     void (*callback)(void *, void *, u8);
 
-    if (arg2 == 0) {
-        void *self = arg0;
+    if (code == 0) {
+        void *self = effect;
 
-        func_151D33FC(self, arg1);
-    } else if (arg2 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)((u8 *)arg0 + 0x10)) {
-            *(s32 *)((u8 *)arg0 + 0x10) = *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)((u8 *)arg0 + 0x14) = *(u8 *)((u8 *)arg1 + 9);
-        } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)((u8 *)arg0 + 0x10)) {
-            *(s32 *)((u8 *)arg0 + 0x10) = *(s32 *)arg1;
-            *(u8 *)((u8 *)arg0 + 0x14) = *(u8 *)((u8 *)arg1 + 8);
+        func_151D33FC(self, payload);
+    } else if (code == 0x2D) {
+        if (*(s32 *)payload == *(s32 *)((u8 *)effect + 0x10)) {
+            *(s32 *)((u8 *)effect + 0x10) = *(s32 *)((u8 *)payload + 4);
+            *(u8 *)((u8 *)effect + 0x14) = *(u8 *)((u8 *)payload + 9);
+        } else if (*(s32 *)((u8 *)payload + 4) == *(s32 *)((u8 *)effect + 0x10)) {
+            *(s32 *)((u8 *)effect + 0x10) = *(s32 *)payload;
+            *(u8 *)((u8 *)effect + 0x14) = *(u8 *)((u8 *)payload + 8);
         }
     }
-    callback = D_8008FC64[*(u8 *)((u8 *)arg0 + 0x1D)];
+    callback = D_8008FC64[*(u8 *)((u8 *)effect + 0x1D)];
     if (callback != 0) {
-        callback(arg0, arg1, arg2);
+        callback(effect, payload, code);
     }
 }
-void func_151D3308(void *arg0) {
-    void *temp_v0;
-    void *temp_v1;
+void func_151D3308(Game1FFF60Motion *motion) {
+    Game1FFF60Attachment *parent;
+    Game1FFF60Motion *head;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x30);
-    if (temp_v0 != 0) {
-        *(void **)((u8 *)arg0 + 0x40) = (void *) *(void **)((u8 *)temp_v0 + 0x24);
-        temp_v1 = *(void **)((u8 *)temp_v0 + 0x24);
-        if (temp_v1 != 0) {
-            *(void **)((u8 *)temp_v1 + 0x44) = arg0;
+    parent = motion->parent;
+    if (parent != 0) {
+        motion->next = parent->head;
+        head = parent->head;
+        if (head != 0) {
+            head->prev = motion;
         } else {
-            *(void **)((u8 *)temp_v0 + 0x28) = arg0;
+            parent->tail = motion;
         }
-        *(s32 *)((u8 *)arg0 + 0x44) = 0;
-        *(void **)((u8 *)temp_v0 + 0x24) = arg0;
-        *(s16 *)((u8 *)temp_v0 + 0x20) = (s16) (*(s16 *)((u8 *)temp_v0 + 0x20) + 1);
-        *(void **)((u8 *)arg0 + 0x30) = temp_v0;
-    }
-}
-typedef struct Game1FFF60Node Game1FFF60Node;
-
-typedef struct {
-    u8 pad_0[0x20];
-    s16 count;
-    u8 pad_22[2];
-    Game1FFF60Node *head;
-    Game1FFF60Node *tail;
-} Game1FFF60List;
-
-struct Game1FFF60Node {
-    u8 pad_0[0x30];
-    Game1FFF60List *list;
-    u8 pad_34[0xC];
-    Game1FFF60Node *next;
-    Game1FFF60Node *prev;
-};
-
-void func_151D3354(Game1FFF60Node *arg0) {
-    Game1FFF60List *list;
-
-    if (arg0->list != NULL) {
-        list = arg0->list;
-        if (arg0->prev != NULL) {
-            arg0->prev->next = arg0->next;
-        } else {
-            list->head = arg0->next;
-        }
-        if (arg0->next != NULL) {
-            arg0->next->prev = arg0->prev;
-        } else {
-            list->tail = arg0->prev;
-        }
-        list->count--;
+        motion->prev = 0;
+        parent->head = motion;
+        parent->count = parent->count + 1;
+        motion->parent = parent;
     }
 }
 
-void func_151D33B8(void *arg0) {
-    if (*(s16 *)((u8 *)arg0 + 0x20) > 0) {
+void func_151D3354(Game1FFF60Motion *motion) {
+    Game1FFF60Attachment *parent;
+
+    if (motion->parent != NULL) {
+        parent = motion->parent;
+        if (motion->prev != NULL) {
+            motion->prev->next = motion->next;
+        } else {
+            parent->head = motion->next;
+        }
+        if (motion->next != NULL) {
+            motion->next->prev = motion->prev;
+        } else {
+            parent->tail = motion->prev;
+        }
+        parent->count--;
+    }
+}
+
+void func_151D33B8(Game1FFF60Attachment *attachment) {
+    if (attachment->count > 0) {
         do {
-            func_1516972C(*(void **)((u8 *)arg0 + 0x24));
-        } while (*(s16 *)((u8 *)arg0 + 0x20) > 0);
+            func_1516972C(attachment->head);
+        } while (attachment->count > 0);
     }
 }
 
-void func_151D33FC(void *arg0, void *arg1) {
-    s32 temp_v0;
-    s32 temp_v1;
-    u8 temp_a2;
-    u8 temp_a3;
+void func_151D33FC(void *effect, void *payload) {
+    s32 source;
+    s32 messageActor;
+    u8 owner;
+    u8 messageOwner;
 
-    temp_v0 = *(s32 *)((u8 *)arg0 + 0x10);
-    temp_v1 = *(s32 *)((u8 *)arg1 + 0);
-    temp_a2 = *(u8 *)((u8 *)arg0 + 0x14);
-    temp_a3 = *(u8 *)((u8 *)arg1 + 4);
-    if ((temp_v0 == temp_v1) || (temp_a2 == temp_a3)) {
-        func_1516972C(arg0);
+    source = *(s32 *)((u8 *)effect + 0x10);
+    messageActor = *(s32 *)payload;
+    owner = *(u8 *)((u8 *)effect + 0x14);
+    messageOwner = *(u8 *)((u8 *)payload + 4);
+    if ((source == messageActor) || (owner == messageOwner)) {
+        func_1516972C(effect);
     }
 }
 extern void func_15169260(s32 *arg0, s32 arg1, s32 arg2, u8 arg3);
@@ -376,8 +379,8 @@ typedef struct {
 extern Game1FFF60DispatchDescriptor D_800AB168;
 
 void func_151D343C(s32 arg0, u8 arg1) {
-    Game1FFF60DispatchDescriptor sp1C;
+    Game1FFF60DispatchDescriptor descriptor;
 
-    sp1C = D_800AB168;
-    func_15169260(&sp1C.value, 1, arg0, arg1);
+    descriptor = D_800AB168;
+    func_15169260(&descriptor.value, 1, arg0, arg1);
 }

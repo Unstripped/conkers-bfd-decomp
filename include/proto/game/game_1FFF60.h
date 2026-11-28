@@ -2,8 +2,8 @@
 #ifndef PROTO_GAME_GAME_1FFF60_H
 #define PROTO_GAME_GAME_1FFF60_H
 #include "types.h"
+struct Game1FFF60Attachment;
 struct Game1FFF60Motion;
-struct Game1FFF60Node;
 #ifndef PROTO_SKIP_func_151D2AB0
 void func_151D2AB0(s32);
 #endif
@@ -17,7 +17,7 @@ void *func_151D2BA4(s32, void *, s32, u8, s32);
 void func_151D2C40(struct Game1FFF60Motion *);
 #endif
 #ifndef PROTO_SKIP_func_151D2DAC
-void func_151D2DAC(void *);
+void func_151D2DAC(struct Game1FFF60Motion *);
 #endif
 #ifndef PROTO_SKIP_func_151D2DCC
 void func_151D2DCC(void *);
@@ -32,28 +32,28 @@ void func_151D2E5C(void *, void *, u8);
 void *func_151D2F00(void *, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D2F90
-void func_151D2F90(u8 *);
+void func_151D2F90(struct Game1FFF60Attachment *);
 #endif
 #ifndef PROTO_SKIP_func_151D3130
-void func_151D3130(u8 *);
+void func_151D3130(struct Game1FFF60Attachment *);
 #endif
 #ifndef PROTO_SKIP_func_151D31F4
-void func_151D31F4(void *);
+void func_151D31F4(struct Game1FFF60Attachment *);
 #endif
 #ifndef PROTO_SKIP_func_151D3220
-void func_151D3220(void *);
+void func_151D3220(struct Game1FFF60Attachment *);
 #endif
 #ifndef PROTO_SKIP_func_151D324C
 void func_151D324C(void *, void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151D3308
-void func_151D3308(void *);
+void func_151D3308(struct Game1FFF60Motion *);
 #endif
 #ifndef PROTO_SKIP_func_151D3354
-void func_151D3354(struct Game1FFF60Node *);
+void func_151D3354(struct Game1FFF60Motion *);
 #endif
 #ifndef PROTO_SKIP_func_151D33B8
-void func_151D33B8(void *);
+void func_151D33B8(struct Game1FFF60Attachment *);
 #endif
 #ifndef PROTO_SKIP_func_151D33FC
 void func_151D33FC(void *, void *);
