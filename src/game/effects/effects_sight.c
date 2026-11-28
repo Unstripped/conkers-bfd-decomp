@@ -2569,7 +2569,7 @@ void func_151CCF08(s32 arg0, u8 arg1, s8 arg2, u8 arg3) {
     spawn.width = 35.75f;
     spawn.height = 16.0f;
     for (side = 0; side < 2; side++) {
-        colors = D_8008FC28;
+        colors = D_8008FC28; // FAKE: per-iteration copy of the colour table; reading D_8008FC28 directly gives fdiff 1
         if (side) {
             spawn.y = 92.0f;
         } else {
