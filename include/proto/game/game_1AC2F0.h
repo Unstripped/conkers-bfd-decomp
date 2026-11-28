@@ -3,7 +3,7 @@
 #define PROTO_GAME_GAME_1AC2F0_H
 #include "types.h"
 struct Game1AC2F0FillCommand;
-struct Game1AC2F0Object;
+struct Game1AC2F0Flash;
 #ifndef PROTO_SKIP_func_1517EE40
 void func_1517EE40(s32, s32, s32, s32, s8, s32);
 #endif
@@ -71,9 +71,9 @@ void func_15181E18(s32);
 void func_15182670(u8, u8, u8, u8, s16, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15182748
-void func_15182748(struct Game1AC2F0Object *);
+void func_15182748(struct Game1AC2F0Flash *);
 #endif
 #ifndef PROTO_SKIP_func_15182768
-s32 func_15182768(s32, u8 *, s16);
+s32 func_15182768(s32, struct Game1AC2F0Flash *, s16);
 #endif
 #endif
