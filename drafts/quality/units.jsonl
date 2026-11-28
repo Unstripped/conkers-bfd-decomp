@@ -55,3 +55,5 @@
 {"type": "unit", "t": "2026-11-28T09:36:09Z", "unit": "2026-11-28: cleanup Polishgame1944C0b", "commit": "79daeb0c5c371ba15a617fff1bf00ca2a8c85c56"}
 {"type": "unit", "t": "2026-11-28T09:40:57Z", "unit": "2026-11-28: cleanup PolishmainDone8180", "commit": "bb92a2af31f3ccc98fdd8747857fb089ca244d58"}
 {"type": "unit", "t": "2026-11-28T09:49:20Z", "unit": "2026-11-28: cleanup Clean15049350", "commit": "214e823d9c3168aa25123c26b702e8139ab0a34a"}
+{"type": "unit", "t": "2026-11-28T09:57:50Z", "unit": "2026-11-28: cleanup Polishgame15F680", "commit": "ea34ed2ff33d6909c4924932305a6bf8f68c769e"}
+{"type": "unit", "t": "2026-11-28T10:00:41Z", "unit": "2026-11-28: cleanup Polishgame19A8B0", "commit": "9219e2986b0a27907881f89601f90da966a23b50"}
