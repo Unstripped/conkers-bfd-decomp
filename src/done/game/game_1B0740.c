@@ -167,19 +167,19 @@ void func_151839F0(s32 arg0, s32 arg1) {
 void func_1510CE60(s32, s32, s32, s32, void *);
 extern s32 D_800DDF78[];
 
-void func_15183ACC(s32 arg0) {
+void func_15183ACC(s32 slot) {
     u8 *allocated;
 
-    if (D_800DDE80[arg0].field0 == 0) {
-        allocated = func_1502B6BC(0, 0, 0, 2, 9, arg0 + 0xAD);
-        if (allocated != 0) {
-            D_800DDE80[arg0].field0 = allocated;
-            *(s32 *)((u8 *)(&D_800DDE80[arg0]) + 4) = *(s32 *)allocated;
-            *(s32 *)((u8 *)(&D_800DDE80[arg0]) + 8) = *(s32 *)(allocated + 8);
-            D_800DDE80[arg0].fieldC = *(s32 *)(allocated + 0x18);
-            D_800DDF78[arg0] = *(s32 *)(allocated + 0x10);
-            func_1510CE60(D_800DDF78[arg0], 0, 1, 0x3E, (u8 *)(&D_800DDE80[arg0]) + 0x10);
-            D_800DDF68[arg0] = 1;
+    if (D_800DDE80[slot].field0 == NULL) {
+        allocated = func_1502B6BC(0, 0, 0, 2, 9, slot + 0xAD);
+        if (allocated != NULL) {
+            D_800DDE80[slot].field0 = allocated;
+            D_800DDE80[slot].field4 = *(u8 **)allocated;
+            D_800DDE80[slot].field8 = *(u8 **)(allocated + 8);
+            D_800DDE80[slot].fieldC = *(s32 *)(allocated + 0x18);
+            D_800DDF78[slot] = *(s32 *)(allocated + 0x10);
+            func_1510CE60(D_800DDF78[slot], 0, 1, 0x3E, &D_800DDE80[slot].field10);
+            D_800DDF68[slot] = 1;
         }
     }
 }
@@ -276,14 +276,14 @@ void func_15183D28(void) {
     for (i = 0; i < 7; i++) {
         if (D_800DDF68[i] == 1) {
             wave = &D_8008D0B0[i];
-            func_15165C80(&wave->angle, *(u8 **)((u8 *)&D_800DDE80[i] + 8), wave->radius, &wave->velocity,
+            func_15165C80(&wave->angle, D_800DDE80[i].field8, wave->radius, &wave->velocity,
                           wave->amplitude, wave->frequency, D_8008D3C0[i], D_800A72E8[i]);
         }
     }
     for (i = 2; i < 5; i++) {
         if (D_800DDF68[i] == 1) {
             wave = &D_8008D318[i - 2];
-            func_15165C80(&wave->angle, *(u8 **)((u8 *)&D_800DDE80[i] + 4), wave->radius, &wave->velocity,
+            func_15165C80(&wave->angle, D_800DDE80[i].field4, wave->radius, &wave->velocity,
                           wave->amplitude, wave->frequency, D_8008D3C0[i], D_800A72E8[i]);
         }
     }
