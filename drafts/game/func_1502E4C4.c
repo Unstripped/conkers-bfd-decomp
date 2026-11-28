@@ -1,10 +1,10 @@
-// func_1502E4C4 (src/game/game_58F80.c): stage 3: full=241 text=242 reloc=2 shape=75; first full draft from asm (4 insn over, frame 0x78 vs 0x90, old-spill 0x68 vs 0x54); floats[4] local array, (f32)(u32) for u16, callee func_1503F904 used as s32 (matched def is void), func_1502E9FC needs a prototype before use
+// func_1502E4C4 (src/game/game_58F80.c): stage 4: full=22 text=20 reloc=0 shape=19 (374 vs 374 lines); frame 0x90 + all stack offsets exact; actor = (struct127 *)((u32)&actors + index * 0x32C) drops ugen's .noalias $17,$sp (found with as1probe scan: delete 71); open: first FP block (xz/y lwc1 before lhu, mul operand order, nop), loop arg schedule, sw s2,16(sp), move s7,t0 vs addiu s4
 extern u16 D_800D2340;
 extern u8 D_800D9C10[];
 extern s32 D_800BE628;
 extern u8 D_800C3660;
 extern f32 D_80096F00;
-extern void *D_800D1C90[];
+extern void *modelInfoTable[];
 s32 func_1503F904(void *, s32, s32);
 void func_1502E9FC(s32, s32);
 void func_1506160C(u8 *, u8, u8, u8, u8);
@@ -14,47 +14,44 @@ void func_1502E4C4(s32 index) {
     struct127 *actor;
     s32 mask;
     s32 id;
-    s32 old;
-    s32 value;
-    f32 floats[4];
     s32 maxHit;
+    f32 radius;
+    f32 floats[3];
     s32 i;
     s32 failed;
     s32 limit;
     s32 hit;
-    s32 action;
-    u8 *camera;
-    u8 *model;
+    s32 value;
     f32 xz;
+    s32 old;
     f32 y;
-    f32 energy;
+    s32 action;
+    u16 kind;
     s32 slot;
 
     mask = 1;
-    actor = &GAME58F80_ACTORS[index];
+    actor = (struct127 *)((u32)&actors + index * 0x32C);
     id = actor->id;
     if (actor->unk5 == 7) {
         actor->unk74 &= ~0xF;
         return;
     }
     old = actor->unk74;
-    actor->unk74 = old | 0xF;
+    actor->unk74 |= 0xF;
     if ((D_800C3638 == 0 || D_800C3656 != 0 || func_150229E4(actor) != 0) &&
         ((slot = *((u8 *)actor + 0x127)) == 0xFF || (D_800D2340 & (1 << slot))) &&
         (actor->unk101 & 1) != 1 && actor->unk7 != 0) {
-        slot = actor->linkedActorSlot;
-        if (slot != 0) {
-            actor->unk74 = GAME58F80_ACTORS[slot - 1].unk74;
+        if (actor->linkedActorSlot != 0) {
+            actor->unk74 = GAME58F80_ACTORS[actor->linkedActorSlot - 1].unk74;
             return;
         }
-        model = D_800D1C90[id];
-        energy = (f32)(u32)*(u16 *)(model + 0xE);
-        xz = actor->xz_scale;
-        y = actor->y_scale;
-        floats[3] = energy * xz;
-        floats[2] = energy * y;
-        floats[1] = (f32)(*(s16 *)(model + 0x10) + actor->unkCC) * y;
-        *(f32 *)((u8 *)actor + 0x270) = floats[3];
+        radius = (f32)(u32)*(u16 *)((u8 *)modelInfoTable[id] + 0xE) * (xz = actor->xz_scale);
+        floats[2] = (f32)(u32)*(u16 *)((u8 *)modelInfoTable[id] + 0xE) * (y = actor->y_scale);
+        floats[1] = (f32)(*(s16 *)((u8 *)modelInfoTable[id] + 0x10) + actor->unkCC) * y;
+        {
+            f32 *rangeOut = (f32 *)((u8 *)actor + 0x270);
+            *rangeOut = radius;
+        }
         value = *(u16 *)((u8 *)actor + 0x10);
         if (D_800C35EA == 1 && D_800C3660 == 0) {
             value = 0;
@@ -63,27 +60,28 @@ void func_1502E4C4(s32 index) {
         if (actor->unk101 & 0x80) {
             floats[0] = 0.0f;
         } else {
-            model = D_800D1C90[id];
-            hit = *(u16 *)(model + 0x3E);
-            if (hit == 0) {
+            kind = *(u16 *)((u8 *)modelInfoTable[id] + 0x3E);
+            if (kind == 0) {
                 floats[0] = (f32)*(s16 *)((u8 *)actor + 0xE4);
-            } else if (hit == 1) {
+            } else if (kind == 1) {
                 floats[0] = 0.0f;
             } else {
-                floats[0] = (f32)(u32)hit * xz;
+                floats[0] = (f32)(u32)kind * xz;
             }
         }
         i = 0;
         if (maxPlayerIndex >= 0) {
             do {
+                s32 view = D_800BE628 + i * 0x180;
+                u8 *clip = D_800D9C10 + i * 0x40;
+
                 failed = 0;
-                camera = *(u8 **)((u8 *)cameras + i * 0x9A0 + 0x3D4);
-                if (camera[0x197] != 0) {
+                if ((*(u8 **)((u8 *)cameras + i * 0x9A0 + 0x3D4))[0x197] != 0) {
                     limit = 100000;
                 } else {
                     limit = value;
                 }
-                hit = func_150A6360(D_800BE628 + i * 0x180, D_800D9C10 + i * 0x40, actor->x_position, actor->y_position + floats[1], actor->z_position, floats[3], floats[2], D_80096F00);
+                hit = func_150A6360(view, clip, actor->x_position, actor->y_position + floats[1], actor->z_position, radius, floats[2], D_80096F00);
                 if (hit == 0) {
                     failed = 1;
                 } else {
@@ -104,11 +102,11 @@ void func_1502E4C4(s32 index) {
                         } else {
                             action = 9;
                         }
-                        func_1506160C((u8 *)actor, action & 0xFF, 0, 0, i);
+                        func_1506160C((u8 *)actor, action, 0, 0, i);
                     } else {
                         *((u8 *)actor + 0xF) |= (1 << i) * 0x10;
-                        action = -1;
                         func_1506160C((u8 *)actor, 9, 0, 0, i);
+                        action = -1;
                     }
                     if ((actor->unkF8 & 0x800000) && action != 8 && D_800C35EA != 1 && func_1503F904(actor, i, old) != 0) {
                         failed = 1;
@@ -117,7 +115,7 @@ void func_1502E4C4(s32 index) {
                     action = 10;
                 }
                 if (action != -1) {
-                    func_1506160C((u8 *)actor, action & 0xFF, 1, 0, i);
+                    func_1506160C((u8 *)actor, action, 1, 0, i);
                 }
                 if (failed == 0) {
                     actor->unk74 &= ~mask;
@@ -130,14 +128,12 @@ void func_1502E4C4(s32 index) {
             } while (maxPlayerIndex >= i);
         }
         func_1502E9FC((s32)actor, maxHit);
-        camera = *(u8 **)((u8 *)actor + 0x318);
-        if (camera != 0 && (*(s32 *)(camera + 0x2C) == 0x10000 || (*(u8 **)((u8 *)actor + 0x31C))[0x197] != 0)) {
+        if (*(u8 **)((u8 *)actor + 0x318) != 0 && (*(s32 *)(*(u8 **)((u8 *)actor + 0x318) + 0x2C) == 0x10000 || (*(u8 **)((u8 *)actor + 0x31C))[0x197] != 0)) {
             actor->unk74 |= 1 << index;
         }
         if (D_800C35EA != 1) {
-            slot = *((u8 *)actor + 0x2FC);
-            if (slot != 0) {
-                actor->unk74 |= slot;
+            if (*((u8 *)actor + 0x2FC) != 0) {
+                actor->unk74 |= *((u8 *)actor + 0x2FC);
             }
         }
     }

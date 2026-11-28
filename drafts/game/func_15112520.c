@@ -1,4 +1,4 @@
-// func_15112520 (src/game/game_13F9D0.c): stage 5: full=34 text=26 reloc=8 shape=27; frame 0x60 + fs0(yaw) match; decl order dx,dy,dz,absDelta,pitch,yaw,delta,rate,lim,vol,state (locals real: dy/dx/dz, absDelta=fabsf(delta) before clamp); D_800A2F50 and the yaw clamp result both held in dx (permuter hint + trial). remaining: dx^2/dz^2 spill temps one word low (0x2C/0x28 vs 0x30/0x2C), state web v0 with hoisted &D_80089234 in a1 (target: state=a1 via lui a1;lh a1,lo(a1) and per-access lui at; li a1,-1 stored via a1), (s32) cvt result mfc1 t2 vs v0. stack-slot shape matches elsewhere.
+// func_15112520 (src/game/game_13F9D0.c): stage 5: full=30 text=22 reloc=8 shape=23 (D2E3); frame 0x60 + fs0 yaw + spill temps 0x30/0x2C now match (state reused for the volume: a separate vol local costs a named word); open: extern D_80089234 becomes an lda web (lui;addiu a1;lh v0,0(a1); store sh t9,0(a1)) where the target has lui a1;lh a1,lo(a1) and lui at;sh per access = function-local static form (Q0761/Q0922); with a local static the text is full=20 (only state v0 vs a1 in segment B left) but needs a .bss symbol (reloc mismatch)
 typedef struct D2B3Limits {
     f32 rateTrack;
     f32 rateIdle;
@@ -41,8 +41,7 @@ void func_15112520(D2B3Head *head) {
     f32 pitch, yaw;
     f32 delta, rate;
     D2B3Limits *lim;
-    s32 vol;
-    s16 state;
+    s32 state;
 
     lim = head->limits;
     dx = ((struct127 *)&actors)->x_position - (f32)head->pos[0];
@@ -130,8 +129,8 @@ void func_15112520(D2B3Head *head) {
     }
     if (state == -1 && lim->soundDelay != 0) {
         D_80089234 = lim->soundDelay;
-        vol = (s32)(32000.0f - D_800DBEC0 * D_800A2F54);
-        if (vol > 0) {
+        state = (s32)(32000.0f - D_800DBEC0 * D_800A2F54);
+        if (state > 0) {
             func_10010F30(lim->soundId, 0x7D00, 0x40, 0, 0);
         }
     } else {

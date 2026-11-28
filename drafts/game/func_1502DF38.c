@@ -1,4 +1,4 @@
-// func_1502DF38 (src/game/game_58F80.c): stage 3: full=107 text=99 reloc=2 shape=38 (359 vs 362 lines); first full draft: frame 0xC8 ok with 11 fn-scope scalars; open: init f32 needs own local (f0), slot/flags a0/a1 + (slot-1) not distributed, loop IV (target a2 ptr vs mine counter), as1 hoist of D_80096EFC load
+// func_1502DF38 (src/game/game_58F80.c): stage 3: full=107 text=99 reloc=2 shape=38 (359 vs 362 lines; D2E3 no improvement): frame 0xC8 ok; slot/flags/idx locals make it worse (frame +0x10, (slot-1) stays folded into the %lo offset); target has ONE spill temp (best, 0x70) = 3 words below lowest counted named word 0x7C, draft counts 5 scalars (temp 0x68); open: D_80096EFC lwc1 before c.eq.s, link/slot/flags colours, LFTR IV (target a2 pointer, mine i*16 counter), zero in f0 vs f16 in the parent==0 arm; as1probe keep+scan notes in .scratch/D2E3/NOTES.md
 extern s32 D_80082FA4;
 extern u8 currentActorIndex;
 extern f32 D_80096EF8;
