@@ -2,12 +2,12 @@
 #ifndef PROTO_GAME_GAME_179F30_H
 #define PROTO_GAME_GAME_179F30_H
 #include "types.h"
-struct Game179F30Actor;
+struct Game179F30Effect;
 #ifndef PROTO_SKIP_func_1514CA80
-s32 func_1514CA80(void *, s32 *, s32 *, s32 *);
+s32 func_1514CA80(struct127 *, s32 *, s32 *, s32 *);
 #endif
 #ifndef PROTO_SKIP_func_1514D15C
-s32 func_1514D15C(u8 *);
+s32 func_1514D15C(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514D310
 s32 func_1514D310(void *);
@@ -19,10 +19,10 @@ s32 func_1514D3B0(void *, s16, s32, s32);
 s32 func_1514D4B8(s16, s16);
 #endif
 #ifndef PROTO_SKIP_func_1514D564
-void func_1514D564(u8 *);
+void func_1514D564(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514D64C
-void func_1514D64C(void *);
+void func_1514D64C(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514D96C
 void func_1514D96C(s32);
@@ -49,7 +49,7 @@ void func_1514DB58(s32);
 void func_1514DB64(void *);
 #endif
 #ifndef PROTO_SKIP_func_1514DB98
-void func_1514DB98(void);
+void func_1514DB98(void *);
 #endif
 #ifndef PROTO_SKIP_func_1514DBB8
 void func_1514DBB8(void *);
@@ -61,16 +61,16 @@ void func_1514DC38(void *);
 void func_1514DC5C(void *);
 #endif
 #ifndef PROTO_SKIP_func_1514DC84
-void func_1514DC84(u8 *);
+void func_1514DC84(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514DC98
-void func_1514DC98(u8 *);
+void func_1514DC98(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514DCAC
-void func_1514DCAC(void *);
+void func_1514DCAC(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514DCF4
-void func_1514DCF4(void *);
+void func_1514DCF4(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514DD2C
 void func_1514DD2C(void *);
@@ -115,16 +115,16 @@ void func_1514DE88(s32);
 void func_1514DE94(s32);
 #endif
 #ifndef PROTO_SKIP_func_1514DFD0
-void func_1514DFD0(void *);
+void func_1514DFD0(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514E00C
-void func_1514E00C(void *);
+void func_1514E00C(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514E194
-void func_1514E194(void *);
+void func_1514E194(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514E31C
-void func_1514E31C(void *);
+void func_1514E31C(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514E508
 void func_1514E508(s32);
@@ -174,6 +174,9 @@ void func_1514EB6C(void *, s32, s32);
 #ifndef PROTO_SKIP_func_1514EB8C
 s32 func_1514EB8C(s32, s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_1514EBA4
+struct Game179F30Effect *func_1514EBA4(void *, s16, s32);
+#endif
 #ifndef PROTO_SKIP_func_1514EC1C
 s32 func_1514EC1C(s32, s32, s16);
 #endif
@@ -184,19 +187,19 @@ s32 func_1514ECE0(void *, s16, void **);
 s32 func_1514ED3C(void *, void *, void **);
 #endif
 #ifndef PROTO_SKIP_func_1514ED8C
-s32 func_1514ED8C(void *, void *);
+s32 func_1514ED8C(struct Game179F30Effect *, void *);
 #endif
 #ifndef PROTO_SKIP_func_1514EDF0
 void func_1514EDF0(void *, void *);
 #endif
 #ifndef PROTO_SKIP_func_1514EE70
-void func_1514EE70(u8 *);
+void func_1514EE70(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514EECC
-void func_1514EECC(void *);
+void func_1514EECC(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514F110
-void func_1514F110(void);
+void func_1514F110(void *);
 #endif
 #ifndef PROTO_SKIP_func_1514F194
 void func_1514F194(void *);
@@ -205,7 +208,7 @@ void func_1514F194(void *);
 void func_1514F308(s32);
 #endif
 #ifndef PROTO_SKIP_func_1514F3CC
-void func_1514F3CC(void *);
+void func_1514F3CC(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514F44C
 void func_1514F44C(s32);
@@ -229,6 +232,6 @@ void func_1514F568(void *);
 void func_1514F590(void *);
 #endif
 #ifndef PROTO_SKIP_func_1514F5CC
-void func_1514F5CC(struct Game179F30Actor *);
+void func_1514F5CC(struct127 *);
 #endif
 #endif
