@@ -1,5 +1,5 @@
-// func_1506BF5C (src/game/game_981E0.c): stage 5: full=135 text=131 reloc=4 shape=52; frame 0x50, block order, compare chains (no jump table) match, 278 vs 276 lines; regs differ: target type v0 (lbu), kind a2 (or a2,v0,zero, no andi), requestedKind a3, definition a0; ours type a3, kind via andi a0; u8 type/kind variants worse; tail speed-calc order (lui at/mtc1, div.s) differs. fdiff gives 'unexpected table relocation' for the whole file, compared via objdump.
-void func_1506BF5C(void) {
+// actorCmdPlaySound (src/game/game_981E0.c): stage 5: full=135 text=131 reloc=4 shape=52; frame 0x50, block order, compare chains (no jump table) match, 278 vs 276 lines; regs differ: target type v0 (lbu), kind a2 (or a2,v0,zero, no andi), requestedKind a3, definition a0; ours type a3, kind via andi a0; u8 type/kind variants worse; tail speed-calc order (lui at/mtc1, div.s) differs. fdiff gives 'unexpected table relocation' for the whole file, compared via objdump.
+void actorCmdPlaySound(void) {
     s32 sound;
     u32 requestedKind;
     u16 volume;
