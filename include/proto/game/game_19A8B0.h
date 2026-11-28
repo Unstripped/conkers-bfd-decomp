@@ -50,16 +50,16 @@ void func_1516F548(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s
 void func_1516F864(struct Game19A8B0Motion *);
 #endif
 #ifndef PROTO_SKIP_func_1516F8EC
-void func_1516F8EC(void *, s32);
+void func_1516F8EC(struct Game19A8B0Motion *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516F91C
-void func_1516F91C(void *, s32);
+void func_1516F91C(struct Game19A8B0Motion *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516F94C
 void func_1516F94C(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516F984
-void func_1516F984(s32, s32);
+void func_1516F984(struct Game19A8B0Motion *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516F9C4
 s32 func_1516F9C4(struct Game19A8B0Motion *);

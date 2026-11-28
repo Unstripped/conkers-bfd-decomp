@@ -73,39 +73,39 @@ void func_1516D400(void) {
 
 void *func_150448D0(s32, void *, s32, s32, s32, s32, s32, s32, s32);
 
-void func_1516D4E8(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u8 arg22, s16 arg23, s16 arg24, u8 arg25, s16 arg26, s32 arg27, s32 arg28, u8 arg29, s32 arg30) {
+void func_1516D4E8(s16 x, s16 y, s16 z, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7, u8 alpha, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 velocityXHigh, u8 velocityXLow, u8 velocityZHigh, u8 velocityZLow, u8 xFraction, u8 zFraction, u8 sizeHigh, u8 sizeLow, u8 arg21, u8 arg22, s16 scaleX, s16 scaleY, u8 active, s16 velocityY, s32 arg27, s32 arg28, u8 arg29, s32 row) {
     Game19A8B0Motion *result;
     s32 kind;
 
     kind = arg27 ? 0x67 : 0x12;
-    result = func_15167A68(kind, arg30, 0x34, 0, arg29, 1);
+    result = func_15167A68(kind, row, 0x34, 0, arg29, 1);
     if (result != 0) {
-        result->x = arg0;
-        result->y = arg1;
-        result->z = arg2;
+        result->x = x;
+        result->y = y;
+        result->z = z;
         result->pad1A[0] = arg3;
         result->pad1A[1] = arg4;
         result->pad1A[2] = arg5;
         result->pad1A[3] = arg6;
         result->pad1A[4] = arg7;
-        result->alpha = arg8;
+        result->alpha = alpha;
         result->pad20[0] = arg9;
         result->pad20[1] = arg10;
         result->pad20[2] = arg11;
         result->kind = arg12;
-        result->scaleX = arg23;
-        result->scaleY = arg24;
-        result->active = arg25;
-        result->velocityY = arg26;
+        result->scaleX = scaleX;
+        result->scaleY = scaleY;
+        result->active = active;
+        result->velocityY = velocityY;
         result->yFraction = 0;
-        result->velocityXHigh = arg13;
-        result->velocityXLow = arg14;
-        result->velocityZHigh = arg15;
-        result->velocityZLow = arg16;
-        result->xFraction = arg17;
-        result->zFraction = arg18;
-        result->sizeHigh = arg19;
-        result->sizeLow = arg20;
+        result->velocityXHigh = velocityXHigh;
+        result->velocityXLow = velocityXLow;
+        result->velocityZHigh = velocityZHigh;
+        result->velocityZLow = velocityZLow;
+        result->xFraction = xFraction;
+        result->zFraction = zFraction;
+        result->sizeHigh = sizeHigh;
+        result->sizeLow = sizeLow;
         result->pad2E[0] = arg21;
         result->pad2E[1] = arg22;
         if (arg28 != 0) {
@@ -264,7 +264,7 @@ typedef struct Game19A8B0Emitter {
     u8 pad49[3];
 } Game19A8B0Emitter;
 
-void func_1516D99C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u8 arg22, u8 arg23, u8 arg24, u8 arg25, u8 arg26, s16 arg27, s16 arg28, s16 arg29, s16 arg30, u16 arg31, u8 arg32, u8 arg33, u8 arg34, u8 arg35, s16 arg36, u16 arg37, u16 arg38, u8 arg39, u8 arg40, u8 arg41, u8 arg42, u8 arg43, s32 arg44, u8 arg45, u8 arg46, u8 arg47, s32 arg48) {
+void func_1516D99C(s16 x, s16 y, s16 z, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u8 arg22, u8 arg23, u8 arg24, u8 arg25, u8 arg26, s16 scaleX, s16 scaleY, s16 scaleTargetX, s16 scaleTargetY, u16 arg31, u8 arg32, u8 arg33, u8 arg34, u8 arg35, s16 angle, u16 spread, u16 flags, u8 arg39, u8 arg40, u8 arg41, u8 arg42, u8 arg43, s32 arg44, u8 arg45, u8 arg46, u8 arg47, s32 row) {
     s32 var_a0;
     u16 timer;
     Game19A8B0Emitter *temp_v0;
@@ -274,15 +274,15 @@ void func_1516D99C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 a
     } else {
         var_a0 = 0x11;
     }
-    temp_v0 = func_15167A68(var_a0, arg48, 0x4C, 0, arg47, 1U);
+    temp_v0 = func_15167A68(var_a0, row, 0x4C, 0, arg47, 1U);
     if (temp_v0 != 0) {
-        temp_v0->x = arg0;
-        temp_v0->y = arg1;
-        temp_v0->z = arg2;
-        temp_v0->scaleX = arg27;
-        temp_v0->scaleY = arg28;
-        temp_v0->scaleTargetX = arg29;
-        temp_v0->scaleTargetY = arg30;
+        temp_v0->x = x;
+        temp_v0->y = y;
+        temp_v0->z = z;
+        temp_v0->scaleX = scaleX;
+        temp_v0->scaleY = scaleY;
+        temp_v0->scaleTargetX = scaleTargetX;
+        temp_v0->scaleTargetY = scaleTargetY;
         temp_v0->data[0x0] = arg3;
         temp_v0->data[0x1] = arg4;
         temp_v0->data[0x2] = arg5;
@@ -314,9 +314,9 @@ void func_1516D99C(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 a
         temp_v0->data[0x1A] = arg33;
         temp_v0->data[0x1B] = arg34;
         temp_v0->data[0x1C] = arg35;
-        temp_v0->angle = arg36;
-        temp_v0->spread = arg37;
-        temp_v0->flags = arg38;
+        temp_v0->angle = angle;
+        temp_v0->spread = spread;
+        temp_v0->flags = flags;
         temp_v0->data[0x1D] = arg39;
         temp_v0->data[0x1E] = 0;
         temp_v0->data[0x1F] = arg40;
@@ -352,7 +352,7 @@ s32 func_1516E8CC(Game19A8B0Motion *arg0) {
     f32 amount;
     f32 remaining;
 
-    cursor = arg0;
+    cursor = arg0; // FAKE: cursor starts as arg0 and is reused as the colour row pointer; the loop bound reads velocityXHigh through it
     value = arg0->alpha;
     if (arg0->active != 0) {
         if (value != 0xFF) {
@@ -475,7 +475,7 @@ extern const Game19A8B0Table D_8008CBE8;
 void func_1516F94C(s32, s32);
 
 s32 func_1516F024(Game19A8B0Motion *arg0) {
-    s32 unused[2];
+    s32 pad[2];
     s32 alpha;
     s32 limit;
     s32 mode;
@@ -589,43 +589,43 @@ void func_1516F864(Game19A8B0Motion *arg0) {
     arg0->zFraction = z;
 }
 
-void func_1516F8EC(void *arg0, s32 arg1) {
+void func_1516F8EC(Game19A8B0Motion *arg0, s32 arg1) {
     s32 temp_v0;
 
-    temp_v0 = *(s8 *)((u8 *)arg0 + 0x26);
+    temp_v0 = arg0->velocityXHigh;
     temp_v0 <<= 8;
-    temp_v0 += *(u8 *)((u8 *)arg0 + 0x27);
+    temp_v0 += arg0->velocityXLow;
     temp_v0 *= arg1;
     temp_v0 >>= 8;
-    *(s8 *)((u8 *)arg0 + 0x26) = (s8)(temp_v0 >> 8);
+    arg0->velocityXHigh = temp_v0 >> 8;
     temp_v0 = (u8)temp_v0;
-    *(u8 *)((u8 *)arg0 + 0x27) = temp_v0;
+    arg0->velocityXLow = temp_v0;
 }
-void func_1516F91C(void *arg0, s32 arg1) {
+void func_1516F91C(Game19A8B0Motion *arg0, s32 arg1) {
     s32 temp_v0;
 
-    temp_v0 = *(s8 *)((u8 *)arg0 + 0x28);
+    temp_v0 = arg0->velocityZHigh;
     temp_v0 <<= 8;
-    temp_v0 += *(u8 *)((u8 *)arg0 + 0x29);
+    temp_v0 += arg0->velocityZLow;
     temp_v0 *= arg1;
     temp_v0 >>= 8;
-    *(s8 *)((u8 *)arg0 + 0x28) = (s8)(temp_v0 >> 8);
+    arg0->velocityZHigh = temp_v0 >> 8;
     temp_v0 = (u8)temp_v0;
-    *(u8 *)((u8 *)arg0 + 0x29) = temp_v0;
+    arg0->velocityZLow = temp_v0;
 }
 void func_1516F94C(s32 arg0, s32 arg1) {
-    func_1516F8EC((void *)arg0, arg1);
-    func_1516F91C((void *)arg0, arg1);
+    func_1516F8EC((Game19A8B0Motion *)arg0, arg1);
+    func_1516F91C((Game19A8B0Motion *)arg0, arg1);
 }
-void func_1516F984(s32 arg0, s32 arg1) {
+void func_1516F984(Game19A8B0Motion *arg0, s32 arg1) {
     s32 temp_t6;
     s32 temp_v0;
 
-    func_1516F94C(arg0, arg1);
+    func_1516F94C((s32)arg0, arg1);
     temp_t6 = arg1;
-    temp_v0 = *(s16 *)((u8 *)arg0 + 0x18);
+    temp_v0 = arg0->velocityY;
     temp_v0 = (temp_v0 * temp_t6) >> 8;
-    *(s16 *)((u8 *)arg0 + 0x18) = (s16)temp_v0;
+    arg0->velocityY = temp_v0;
 }
 s32 func_1516F9C4(Game19A8B0Motion *arg0) {
     s32 alpha;
@@ -656,7 +656,7 @@ s32 func_1516F9C4(Game19A8B0Motion *arg0) {
         return 1;
     }
     func_1516F864(arg0);
-    func_1516F984((s32)arg0, 0xF0);
+    func_1516F984(arg0, 0xF0);
     return 0;
 }
 void func_1516FA88(s16 arg0, s16 arg1, s16 arg2, s32 arg3, u8 arg4, s32 arg5) {
@@ -714,7 +714,7 @@ s32 func_1516FBCC(Game19A8B0Color *arg0) {
     value *= frameTicks;
     scale = arg0->scaleX;
     arg0->scaleY += value;
-    if (scale <= 0 || scale <= 0) {
+    if (scale <= 0 || scale <= 0) { // FAKE: duplicated scale <= 0 test (a second compare of the same register); one test gives fdiff 1
         arg0->scaleY = 0;
         arg0->scaleX = arg0->scaleY;
         return 1;
@@ -791,7 +791,7 @@ void func_1516FE1C(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
     } else {
         upper = (s32)(actor + 5) >> 16;
         lower = (s32)(actor + 5) & 0xFFFF;
-        arg0 = 0xFF;
+        arg0 = 0xFF; // FAKE: parameter reused for the 0xFF argument of the else branch; a separate local gives fdiff 1
         mode = 0x21;
     }
     do {
@@ -870,8 +870,7 @@ void func_15170500(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, u8 arg5, s3
 
 
 s32 func_151707E0(Game19A8B0Motion *arg0) {
-    s32 unused;
-    s32 func_151EF610(void);
+    s32 pad;
     s32 value;
     s32 x;
     s32 z;
@@ -919,7 +918,7 @@ s32 func_151707E0(Game19A8B0Motion *arg0) {
 }
 
 
-void func_151709B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, u8 arg5, s32 arg6) {
+void func_151709B4(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 speed, u8 arg5, s32 arg6) {
     s32 i;
     f32 x;
     f32 y;
@@ -931,11 +930,11 @@ void func_151709B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, u8 arg5, s3
     s16 sy = arg1;
     s16 sz = arg2;
 
-    for (i = 0; i < arg3; i++) {
+    for (i = 0; i < count; i++) {
         func_15170034(0x40, &x, &y, &z);
-        x *= arg4;
-        y *= 2.0f * arg4;
-        z *= arg4;
+        x *= speed;
+        y *= 2.0f * speed;
+        z *= speed;
         vx = (s32)x;
         vz = (s32)z;
         vy = (s32)y;
