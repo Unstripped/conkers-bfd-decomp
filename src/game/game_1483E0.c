@@ -532,7 +532,7 @@ void func_1511C540(void) {
 
 }
 f32 func_15047D60(f32);                             /* extern */
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 extern f32 D_800A31EC;
 extern f32 D_800A31F0;
 extern f32 frameDelta;
@@ -548,8 +548,8 @@ void func_1511C548(void *arg0) {
         *(f32 *)((u8 *)arg0 + 8) = cosY;
         *(f32 *)((u8 *)arg0 + 0x80) = *(f32 *)((u8 *)arg0 + 0x80) + D_800A31EC * frameDelta;
         *(f32 *)((u8 *)arg0 + 0x84) = *(f32 *)((u8 *)arg0 + 0x84) + D_800A31F0 * frameDelta;
-        *(f32 *)((u8 *)arg0 + 0x80) = func_15144B68(*(f32 *)((u8 *)arg0 + 0x80));
-        *(f32 *)((u8 *)arg0 + 0x84) = func_15144B68(*(f32 *)((u8 *)arg0 + 0x84));
+        *(f32 *)((u8 *)arg0 + 0x80) = wrapAngle(*(f32 *)((u8 *)arg0 + 0x80));
+        *(f32 *)((u8 *)arg0 + 0x84) = wrapAngle(*(f32 *)((u8 *)arg0 + 0x84));
     }
     if ((*(f32 *)((u8 *)arg0 + 8) == 0.0f) && (*(f32 *)((u8 *)arg0 + 0x84) == 0.0f)) {
         *(f32 *)((u8 *)arg0 + 0) = 7.5f;

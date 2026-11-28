@@ -75,10 +75,10 @@ void func_151AB9C8(u8 *arg0) {
 
                     yaw = func_150ADA20() & 0xFF;
                     pitch = (func_150ADA20() % 46U) - 0x3F;
-                    sinePitch = func_151423D8(pitch);
-                    cosinePitch = func_151423D8(pitch - 0x40);
-                    sineYaw = func_151423D8(yaw);
-                    cosineYaw = func_151423D8(yaw - 0x40);
+                    sinePitch = byteAngleSin(pitch);
+                    cosinePitch = byteAngleSin(pitch - 0x40);
+                    sineYaw = byteAngleSin(yaw);
+                    cosineYaw = byteAngleSin(yaw - 0x40);
                     speed = (func_150ADA68() * 713.0f + 500.0f) * 0.01f;
                     position[0] = *(f32 *)((u8 *)state->field_0 + 0x14) + 30.0f * sinePitch * cosineYaw;
                     position[1] = *(f32 *)((u8 *)state->field_0 + 0x18) - 75.0f * cosinePitch;

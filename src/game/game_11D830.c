@@ -412,7 +412,7 @@ void func_150F0BEC(u8 *arg0) {
 }
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 extern f32 D_800A1870;
 extern f32 D_800A1874;
 extern f32 frameDelta;
@@ -430,9 +430,9 @@ s32 func_150F0E48(u8 *arg0, s32 arg1) {
     tail->x += D_800A1870 * frameDelta;
     tail->y += D_800A1874 * frameDelta;
     tail->z += 0.25f * frameDelta;
-    tail->x = func_15144B68(tail->x);
-    tail->y = func_15144B68(tail->y);
-    tail->z = func_15144B68(tail->z);
+    tail->x = wrapAngle(tail->x);
+    tail->y = wrapAngle(tail->y);
+    tail->z = wrapAngle(tail->z);
     *(f32 *)(arg0 + 0x38) = func_15047D60(tail->x) * 243.0f + 780.0f;
     *(f32 *)(arg0 + 0x3C) = func_15047D60(tail->y) * 243.0f + 780.0f;
     *(u8 *)(arg0 + 0x2B) = func_15047D60(tail->z) * 50.0f + 200.0f;

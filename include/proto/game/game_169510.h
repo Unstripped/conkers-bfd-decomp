@@ -61,8 +61,8 @@ void func_1513CB58(void *);
 #ifndef PROTO_SKIP_func_1513CBA4
 void func_1513CBA4(void *);
 #endif
-#ifndef PROTO_SKIP_func_1513CBF0
-Gfx *func_1513CBF0(Gfx *, struct Game169510DrawOwner *, s16);
+#ifndef PROTO_SKIP_effectDrawEmbeddedQuad
+Gfx *effectDrawEmbeddedQuad(Gfx *, struct Game169510DrawOwner *, s16);
 #endif
 #ifndef PROTO_SKIP_func_1513CF9C
 void func_1513CF9C(s32, s32, u8);
@@ -88,8 +88,8 @@ void *func_1513D594(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, s32, s32,
 #ifndef PROTO_SKIP_func_1513D668
 void *func_1513D668(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, u8, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_1513DB00
-Gfx *func_1513DB00(Gfx *, struct R169510Quad *, s16);
+#ifndef PROTO_SKIP_effectDrawGeneratedQuad
+Gfx *effectDrawGeneratedQuad(Gfx *, struct R169510Quad *, s16);
 #endif
 #ifndef PROTO_SKIP_func_1513DF9C
 void func_1513DF9C(void *, s32, u8);

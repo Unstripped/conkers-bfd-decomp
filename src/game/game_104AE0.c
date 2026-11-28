@@ -49,7 +49,7 @@ Gfx *func_150D765C(Gfx *gdl) {
 }
 void func_10010154(s32, void *, s32, s32, s32);
 u8 *func_1506C460(f32, f32, f32, f32, s32, s32, f32, f32, s32, s32, s32);
-s32 func_1508855C(s32);
+s32 findProgressEntry(s32);
 void func_150885EC(s32, s32);
 extern u8 currentActorIndex;
 
@@ -87,7 +87,7 @@ void func_150D7790(u8 *arg0, s32 arg1) {
     }
     if (created != 0 && ((variant * 0x1E) + 0x1E) != 0x1E) {
         *(s8 *)(created + 0x221) = -1;
-        old_id = func_1508855C((s32)arg0);
+        old_id = findProgressEntry((s32)arg0);
         if (old_id != -1) {
             new_id = func_1508868C(created);
             if (new_id != -1) {

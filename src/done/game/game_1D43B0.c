@@ -120,10 +120,10 @@ void func_151A6F00(Game1D43B0Emitter *arg0, u8 arg1, u8 arg2, s32 arg3) {
     while (count--) {
         pitch = func_150ADA20() % (u32)(arg0->pitchRange + 1) + arg0->pitchBase;
         yaw = func_150ADA20() % (u32)(arg0->yawRange + 1) + arg0->yawBase;
-        sinPitch = func_151423D8(pitch - 64);
-        cosPitch = func_151423D8(pitch);
-        sinYaw = func_151423D8(yaw - 64);
-        cosYaw = func_151423D8(yaw);
+        sinPitch = byteAngleSin(pitch - 64);
+        cosPitch = byteAngleSin(pitch);
+        sinYaw = byteAngleSin(yaw - 64);
+        cosYaw = byteAngleSin(yaw);
         speed = func_150ADA68() * arg0->radius;
         horizontal = speed * cosYaw;
         desc.position.x = arg0->position.x + horizontal * sinPitch;

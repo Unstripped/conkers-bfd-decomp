@@ -800,7 +800,7 @@ void func_15162110(s32 unused) {
     }
 }
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);
+f32 wrapAngle(f32);
 void func_1515D4D4(s32, s32, s32, u8);
 
 typedef struct Light235 { f32 baseRed, baseGreen, baseBlue, amplitudeRed, amplitudeGreen, amplitudeBlue, phase, phaseSpeed; } struct235;
@@ -813,7 +813,7 @@ void func_151621B8(void *effect) {
     func_1515D4D4((u8)(state->baseRed + (sine * state->amplitudeRed)), (u8)(state->baseGreen + (sine * state->amplitudeGreen)),
                   (u8)(state->baseBlue + (sine * state->amplitudeBlue)), 0);
     state->phase += state->phaseSpeed * frameDelta;
-    state->phase = func_15144B68(state->phase);
+    state->phase = wrapAngle(state->phase);
 }
 extern s32 D_800A670C[];
 extern s32 D_800A6730[];
@@ -844,7 +844,6 @@ void *func_151623F4(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s8 updateI
     return result;
 }
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);
 
 typedef struct Light225Output { u8 pad0[5]; u8 red; u8 green; u8 blue; } Light225Output;
 typedef struct Light237 { f32 unk0[5]; Light225Output *output; struct235 colorWave; } struct237;
@@ -857,7 +856,7 @@ s32 func_15162510(struct237 *effect) {
     effect->output->green = motion->baseGreen + (sine * motion->amplitudeGreen);
     effect->output->blue = motion->baseBlue + (sine * motion->amplitudeBlue);
     motion->phase += motion->phaseSpeed * frameDelta;
-    motion->phase = func_15144B68(motion->phase);
+    motion->phase = wrapAngle(motion->phase);
     return 1;
 }
 extern f32 D_800A6760[];
@@ -1203,7 +1202,6 @@ void *func_15163604(s32 light, u8 tableIndex, u8 typeIndex, s16 lifetime, u8 fla
     return result;
 }
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);
 extern f32 D_800A6B04;
 
 s32 func_15163704(void *effect) {
@@ -1214,7 +1212,7 @@ s32 func_15163704(void *effect) {
     value = func_15047D60(state[2]);
     (*(u8 **)((u8 *)effect + 0x14))[0x2F] = (u32)(state[1] * value + state[0]);
     state[2] += state[3] * frameDelta;
-    angle = func_15144B68(state[2]);
+    angle = wrapAngle(state[2]);
     state[2] = angle;
     if (D_800A6B04 < angle) {
         return 0;
@@ -1361,7 +1359,6 @@ typedef struct LightMotionOwner {
 } LightMotionOwner;
 
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);
 
 void func_15163CF8(s32 stateAddr, s32 ownerAddr) {
     LightMotionState *state;
@@ -1374,7 +1371,7 @@ void func_15163CF8(s32 stateAddr, s32 ownerAddr) {
     owner->data[0x2F] =
         (s8)(u32)(state->base + (state->scale * factor));
     state->value += state->velocity * frameDelta;
-    state->value = func_15144B68(state->value);
+    state->value = wrapAngle(state->value);
 }
 typedef struct Light63DECState {
     f32 endpoint0;

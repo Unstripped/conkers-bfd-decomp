@@ -12,15 +12,15 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-/* Call context: func_15144BC8: unique active project prototype */
-f32 func_15144BC8(f32);
+/* Call context: wrapDegrees: unique active project prototype */
+f32 wrapDegrees(f32);
 
 f32 func_150ED1D0(f32 arg0, f32 arg1) {
     f32 temp_fv0;
     f32 var_fv1;
 
-    arg0 = func_15144BC8(arg0);
-    temp_fv0 = func_15144BC8(func_15144BC8(arg1) - arg0);
+    arg0 = wrapDegrees(arg0);
+    temp_fv0 = wrapDegrees(wrapDegrees(arg1) - arg0);
     var_fv1 = temp_fv0;
     if (temp_fv0 > 180.0f) {
         var_fv1 = -360.0f + temp_fv0;

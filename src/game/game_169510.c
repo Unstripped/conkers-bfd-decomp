@@ -395,7 +395,7 @@ s32 func_151462C8(s32, u8 *, u8, u8 *, u8, s16, f32 *, u8, s32);
 extern s32 D_800A4AC8[][2];
 extern s32 D_800D2C9C;
 
-Gfx *func_1513CBF0(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) {
+Gfx *effectDrawEmbeddedQuad(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) {
     s32 *blendMode;
     u8 changed;
     u8 renderMode;
@@ -718,7 +718,7 @@ typedef struct R169510Quad {
 
 extern void *(*D_80089E1C[])(R169510Quad *, s16);
 
-Gfx *func_1513DB00(Gfx *gdl, R169510Quad *owner, s16 viewport) {
+Gfx *effectDrawGeneratedQuad(Gfx *gdl, R169510Quad *owner, s16 viewport) {
     s32 mode;
     u8 changed;
     s16 red, green, blue, alpha;
@@ -874,7 +874,7 @@ void func_1513E084(void *effect, void *message, u8 event) {
 }
 void func_1513E134(void) {
 }
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 
 void *effectSetQuadVertices(void *effect, f32 x, f32 y, f32 z, f32 width, f32 depth, u8 angle) {
     f32 sine;
@@ -882,8 +882,8 @@ void *effectSetQuadVertices(void *effect, f32 x, f32 y, f32 z, f32 width, f32 de
     f32 widthSin, depthCos, depthSin, widthCos;
     Vtx *vtx;
 
-    cosine = func_151423D8(angle - 0x40);
-    sine = func_151423D8(angle);
+    cosine = byteAngleSin(angle - 0x40);
+    sine = byteAngleSin(angle);
     vtx = (Vtx *)((Game169510DrawOwner *)effect)->vertices;
     widthSin = width * sine;
     widthCos = width * cosine;

@@ -140,7 +140,7 @@ void func_15108850(s32 arg0) {
 f32 func_15047D60(f32);
 void func_15108B80(u8 *);
 void func_15108BC0(u8 *);
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 extern f32 D_800A2470;
 extern f32 D_800A2474;
 extern f32 D_800A2478;
@@ -155,8 +155,8 @@ s32 func_15108AB4(u8 *arg0) {
     temp_s0 += 0xF8;
     *(f32 *)(temp_s0 + 8) = *(f32 *)(temp_s0 + 8) + (D_800A2470 * frameDelta);
     *(f32 *)(temp_s0 + 0xC) += D_800A2474 * frameDelta;
-    *(f32 *)(temp_s0 + 8) = func_15144B68(*(f32 *)(temp_s0 + 8));
-    *(f32 *)(temp_s0 + 0xC) = func_15144B68(*(f32 *)(temp_s0 + 0xC));
+    *(f32 *)(temp_s0 + 8) = wrapAngle(*(f32 *)(temp_s0 + 8));
+    *(f32 *)(temp_s0 + 0xC) = wrapAngle(*(f32 *)(temp_s0 + 0xC));
     *(f32 *)temp_s0 = func_15047D60(*(f32 *)(temp_s0 + 8)) * D_800A2478;
     *(f32 *)(temp_s0 + 4) = func_15047D60(*(f32 *)(temp_s0 + 0xC)) * D_800A247C;
     func_15108B80(arg0);
@@ -213,8 +213,8 @@ s32 func_15108C38(u8 *arg0) {
     temp_s0 += 0xF8;
     *(f32 *)((u8 *)temp_s0 + 8) = (f32) (*(f32 *)((u8 *)temp_s0 + 8) + (D_800A2480 * frameDelta));
     *(f32 *)((u8 *)temp_s0 + 0xC) = (f32) (*(f32 *)((u8 *)temp_s0 + 0xC) + (D_800A2484 * frameDelta));
-    *(f32 *)((u8 *)temp_s0 + 8) = func_15144B68(*(f32 *)((u8 *)temp_s0 + 8));
-    *(f32 *)((u8 *)temp_s0 + 0xC) = func_15144B68(*(f32 *)((u8 *)temp_s0 + 0xC));
+    *(f32 *)((u8 *)temp_s0 + 8) = wrapAngle(*(f32 *)((u8 *)temp_s0 + 8));
+    *(f32 *)((u8 *)temp_s0 + 0xC) = wrapAngle(*(f32 *)((u8 *)temp_s0 + 0xC));
     *(f32 *)((u8 *)temp_s0 + 0) = (f32) (func_15047D60(*(f32 *)((u8 *)temp_s0 + 8)) * D_800A2488);
     *(f32 *)((u8 *)temp_s0 + 4) = (f32) (func_15047D60(*(f32 *)((u8 *)temp_s0 + 0xC)) * D_800A248C);
     func_15108B80(arg0);

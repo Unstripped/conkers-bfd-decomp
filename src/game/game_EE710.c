@@ -109,7 +109,7 @@ void func_150C1260(FootActor *arg0, u8 arg1) {
                 sp128 = 0x11;
                 break;
             }
-            func_15142314(temp_v1, sp128, position);
+            matrixGetTranslation(temp_v1, sp128, position);
             temp_fv0 = sp124 * 80.0f;
             sp80 = temp_fv0;
             func_1514C2F0(position[0], arg0->height, position[2], temp_fv0, 0U, 0x10, 0x10, 0U, 0, temp_fv0 * 4.0f, 0, 0xFFU);
@@ -146,8 +146,8 @@ void func_150C1260(FootActor *arg0, u8 arg1) {
                 do {
                     temp_s0 = func_150ADA20() & 0xFF;
                     temp_fs0 = ((func_150ADA68() * temp_fs4) + temp_fs5) * 18.0f * sp124;
-                    temp_fs1 = func_151423D8((temp_s0 - 0x40) & 0xFF);
-                    temp_fs2 = func_151423D8(temp_s0 & 0xFF);
+                    temp_fs1 = byteAngleSin((temp_s0 - 0x40) & 0xFF);
+                    temp_fs2 = byteAngleSin(temp_s0 & 0xFF);
                     particle.field54 = (func_150ADA20() & 0x1F) + 0xF;
                     particle.field28 = (sp80 * temp_fs1) + position[0];
                     particle.field38 = temp_fs0;

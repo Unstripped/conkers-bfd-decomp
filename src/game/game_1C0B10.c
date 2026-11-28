@@ -43,7 +43,7 @@ void func_15193660(u8 *arg0, u8 arg1, s32 arg2) {
     if (arg0 != 0 && *(s32 *)arg0 != 0) {
         temp_v0 = *(s32 *)(arg0 + 0x1D4);
         if (temp_v0 != 0) {
-            func_15142314(temp_v0, 0xA, packet.scratch);
+            matrixGetTranslation(temp_v0, 0xA, packet.scratch);
             packet.head[0] = 8;
             packet.floats3C[0] = D_800A81C8;
             packet.head[1] = 7;

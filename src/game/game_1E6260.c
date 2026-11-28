@@ -226,7 +226,7 @@ void func_151B8DB0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
 #endif
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 extern f32 frameDelta;
 
 typedef struct {
@@ -246,7 +246,7 @@ s32 func_151B9214(u8 *arg0) {
 
     s = (Osc151B9214 *)(arg0 + 0x170);
     s->phase += s->speed * frameDelta;
-    s->phase = func_15144B68(s->phase);
+    s->phase = wrapAngle(s->phase);
     s->out = func_15047D60(s->phase) * s->amp;
     if (s->timer > 0.0f) {
         s->timer -= frameDelta;

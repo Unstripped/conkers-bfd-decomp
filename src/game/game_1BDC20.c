@@ -51,7 +51,7 @@ void func_1519086C(void *arg0) {
     func_15169824(arg0);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1BDC20/func_15190898.s")
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 extern s32 frameTicks;
 
 s32 func_15190F9C(u8 *arg0) {
@@ -63,8 +63,8 @@ s32 func_15190F9C(u8 *arg0) {
     arg0[0x131] += *(s8 *)(arg0 + 0x133) * frameTicks;
     arg0[0x132] += *(s8 *)(arg0 + 0x134) * frameTicks;
     angle = arg0[0x131] - 0x40;
-    first = func_151423D8(angle);
-    second = func_151423D8(state[0x22] - 0x40);
+    first = byteAngleSin(angle);
+    second = byteAngleSin(state[0x22] - 0x40);
     *(f32 *)(arg0 + 0x2C) += ((*(f32 *)(state + 0x28) + *(f32 *)(state + 0x30) * first) - *(f32 *)(arg0 + 0x2C)) * 0.5f;
     *(f32 *)(arg0 + 0x30) += ((*(f32 *)(state + 0x2C) + *(f32 *)(state + 0x34) * second) - *(f32 *)(arg0 + 0x30)) * 0.5f;
     return 1;

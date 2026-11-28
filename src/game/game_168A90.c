@@ -315,7 +315,7 @@ s32 func_1513BBFC(Game168A90Allocated *owner, s16 arg1) {
 
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 extern f32 D_800A4A84;
 extern f32 D_800A4A88;
 extern f32 D_800A4A8C;
@@ -331,14 +331,14 @@ s32 func_1513BEB0(u8 *arg0) {
     temp_s0 += *(s32 *)((u8 *)arg0 + 0x50);
     temp_s0 += 0xF8;
     *(f32 *)((u8 *)temp_s0 + 8) = (f32) (*(f32 *)(temp_s0 + 8) + (D_800A4A84 * frameDelta));
-    temp_fv0 = func_15144B68(*(f32 *)((u8 *)temp_s0 + 8));
+    temp_fv0 = wrapAngle(*(f32 *)((u8 *)temp_s0 + 8));
     *(f32 *)((u8 *)temp_s0 + 8) = temp_fv0;
     *(f32 *)((u8 *)temp_s0) = (f32) (*(f32 *)((u8 *)temp_s0) + (D_800A4A88 * frameDelta));
     *(f32 *)((u8 *)temp_s0 + 4) = (f32) (func_15047D60(temp_fv0) * D_800A4A8C);
     *(f32 *)((u8 *)temp_s0 + 0xC) = (f32) (*(f32 *)((u8 *)temp_s0 + 0xC) + (D_800A4A90 * frameDelta));
     *(f32 *)((u8 *)temp_s0 + 0x10) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x10) + (D_800A4A94 * frameDelta));
-    *(f32 *)((u8 *)temp_s0 + 0xC) = func_15144B68(*(f32 *)((u8 *)temp_s0 + 0xC));
-    *(f32 *)((u8 *)temp_s0 + 0x10) = func_15144B68(*(f32 *)((u8 *)temp_s0 + 0x10));
+    *(f32 *)((u8 *)temp_s0 + 0xC) = wrapAngle(*(f32 *)((u8 *)temp_s0 + 0xC));
+    *(f32 *)((u8 *)temp_s0 + 0x10) = wrapAngle(*(f32 *)((u8 *)temp_s0 + 0x10));
     if (*(f32 *)((u8 *)temp_s0) > 4096.0f) {
         do {
             *(f32 *)((u8 *)temp_s0) = (f32) (*(f32 *)((u8 *)temp_s0) - 4096.0f);

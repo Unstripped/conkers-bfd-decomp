@@ -679,7 +679,7 @@ void func_1515F5C4(s32 arg0, s32 arg1) {
 }
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                        /* extern */
+f32 wrapAngle(f32);                        /* extern */
 extern f32 D_800A6530;
 extern f32 frameDelta;
 extern f32 D_800DCDA0;
@@ -699,7 +699,7 @@ void func_1515F850(s32 arg0, s32 arg1) {
     temp_ft4 = (temp_fv0 * 71.0f) + 109.0f;
     temp_ft5 = (temp_fv0 * 26.0f) + 26.0f;
     D_800DCDA0 += D_800A6530 * frameDelta;
-    D_800DCDA0 = func_15144B68(D_800DCDA0);
+    D_800DCDA0 = wrapAngle(D_800DCDA0);
     if (temp_fa1 != D_800DCD94) {
         D_800DCD94 += (temp_fa1 - D_800DCD94) * 0.5f;
         color[0] = (u8) (u32) D_800DCD94;

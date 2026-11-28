@@ -201,7 +201,7 @@ void func_15081690(GameAEB40State *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     }
 }
 s32 func_151452C4(void *, void *, Vec3f *, f32, Vec3f *, Vec3f *, f32 *, f32 *);
-s32 func_15145128(void *, void *, f32 *, f32 *);
+s32 vec3Normalize(void *, void *, f32 *, f32 *);
 
 s32 func_15081C20(void *arg0, void *arg1, GameAEB40State *arg2,
                    s32 arg3, s32 arg4, f32 *arg5, f32 *arg6) {
@@ -223,7 +223,7 @@ s32 func_15081C20(void *arg0, void *arg1, GameAEB40State *arg2,
         direction[0] = ((f32 *)arg1)[0];
         direction[1] = ((f32 *)arg1)[1] * scale;
         direction[2] = ((f32 *)arg1)[2];
-        if (func_15145128(direction, direction, NULL, NULL) == 0) {
+        if (vec3Normalize(direction, direction, NULL, NULL) == 0) {
             return 0;
         }
         center[0] = world[0];

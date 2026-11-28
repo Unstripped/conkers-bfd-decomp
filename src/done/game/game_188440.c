@@ -50,8 +50,8 @@ void func_1515AF90(s16 arg0) {
 
             angle = (roll % 41U) + offset - 0x14;
             radius = func_150ADA68() * D_800A6424 + 107.0f;
-            cosine = func_151423D8(angle);
-            sine = func_151423D8(angle - 0x40);
+            cosine = byteAngleSin(angle);
+            sine = byteAngleSin(angle - 0x40);
             packet.position.x = base->x - radius * sine;
             packet.position.z = base->z - radius * cosine;
         }

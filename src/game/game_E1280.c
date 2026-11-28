@@ -257,7 +257,7 @@ s32 func_150B4294(T1CEmitter *arg0) {
     state = arg0->state;
     entries = arg0->entries;
     state->phase += func_150ADA20() % (state->jitter10 + 1) * frameTicks;
-    state->target4C = func_151423D8(state->phase - 0x40) * state->amplitude18 + state->offset14;
+    state->target4C = byteAngleSin(state->phase - 0x40) * state->amplitude18 + state->offset14;
     state->counter = state->counter + state->rate * frameDelta;
     if (state->counter > 1.0f) {
         inverse = 1.0f / state->counter;
@@ -409,10 +409,10 @@ void func_150B5088(void *arg0) {
         speed = func_150ADA68() * preset->speedRange + preset->speed;
         angle1 = func_150ADA20() % 256;
         angle2 = func_150ADA20() % 256;
-        cosine1 = func_151423D8(angle1 - 0x40);
-        sine1 = func_151423D8(angle1);
-        cosine2 = func_151423D8(angle2 - 0x40);
-        sine2 = func_151423D8(angle2);
+        cosine1 = byteAngleSin(angle1 - 0x40);
+        sine1 = byteAngleSin(angle1);
+        cosine2 = byteAngleSin(angle2 - 0x40);
+        sine2 = byteAngleSin(angle2);
         x = *(f32 *)(state + 0) + preset->radius * sine2 * cosine1;
         y = *(f32 *)(state + 4) - preset->radius * cosine2;
         z = *(f32 *)(state + 8) + preset->radius * sine2 * sine1;

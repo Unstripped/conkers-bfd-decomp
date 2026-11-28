@@ -212,8 +212,8 @@ void func_150C0C38(GameEDE60Emitter *arg0) {
                 while (arg0->counter > 1.0f && self->last_index != -1) {
                     index = arg0->last_index;
                     random = func_150ADA20() & 0xFF;
-                    sinv = func_151423D8(random - 0x40);
-                    cosv = func_151423D8(random);
+                    sinv = byteAngleSin(random - 0x40);
+                    cosv = byteAngleSin(random);
                     radius = func_150ADA68() * 33.0f + 40.0f;
                     packet.field18 = 0x52;
                     packet.field19 = 0x6B;

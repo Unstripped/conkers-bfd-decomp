@@ -60,8 +60,8 @@ typedef struct T1ACBDB0Entry {
 } T1ACBDB0Entry;
 
 extern T1ACBDB0Entry D_80088C90[];
-s32 func_15086D48(s32);
-s32 func_15086CBC(s32, f32 *, f32 *, f32 *);
+s32 findPathNodeById(s32);
+s32 getPathNodePosition(s32, f32 *, f32 *, f32 *);
 void func_150E4928(T1ACBDB0Object *);
 void func_15173C90(s32, s32, s32);
 
@@ -101,9 +101,9 @@ s32 func_1509E900(s32 arg0, s32 arg1, T1ACBDB0Args *arg2) {
     case 12: {
         s32 id;
 
-        id = func_15086D48(arg2->first);
+        id = findPathNodeById(arg2->first);
         if (id != -1) {
-            func_15086CBC(id, &x, &y, &z);
+            getPathNodePosition(id, &x, &y, &z);
             object->field10 = (s32)x;
             object->field12 = arg2->second + (s16)(s32)y;
             object->field14 = (s32)z;

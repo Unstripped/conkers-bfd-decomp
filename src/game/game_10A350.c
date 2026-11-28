@@ -166,8 +166,8 @@ s32 func_150DCEA0(Game10A350Actor *arg0) {
             stepScale = frameDelta * inverse;
             x = state->x;
             z = state->z;
-            dx = ((func_151423D8((u8)(state->angleX - 0x40)) * state->swayX) + arg0->x) - state->x;
-            dz = ((func_151423D8((u8)(state->angleZ - 0x40)) * state->swayZ) + arg0->z) - state->z;
+            dx = ((byteAngleSin((u8)(state->angleX - 0x40)) * state->swayX) + arg0->x) - state->x;
+            dz = ((byteAngleSin((u8)(state->angleZ - 0x40)) * state->swayZ) + arg0->z) - state->z;
             if (state->count > 1.0f) {
                 stepX = dx * inverse;
                 stepZ = dz * inverse;
@@ -195,11 +195,11 @@ s32 func_150DCEA0(Game10A350Actor *arg0) {
                         do {
                             speed = func_150ADA68() * state->speedRange + state->speedBase;
                             angle = func_150ADA20();
-                            sine1 = func_151423D8(angle);
-                            cosine1 = func_151423D8((u8)(angle - 0x40));
+                            sine1 = byteAngleSin(angle);
+                            cosine1 = byteAngleSin((u8)(angle - 0x40));
                             angle2 = ((func_150ADA20() % (u32)(state->pitchRange + 1)) + state->pitchBase);
-                            sine2 = func_151423D8(angle2);
-                            cosine2 = func_151423D8((u8)(angle2 - 0x40));
+                            sine2 = byteAngleSin(angle2);
+                            cosine2 = byteAngleSin((u8)(angle2 - 0x40));
                             packet.position[0] = (s16)(arg0->x + state->radius * cosine1);
                             packet.position[2] = (s16)(arg0->z + state->radius * sine1);
                             packet.velocity_x = (s16)(speed * sine2 * cosine1);
@@ -222,7 +222,7 @@ s32 func_150DCEA0(Game10A350Actor *arg0) {
                     records[arg0->tail].z = z;
                     records[arg0->tail].speed = state->speed;
                     state->widthAngle += func_150ADA20() % (u32)(state->widthAngleRange + 1);
-                    records[arg0->tail].width = func_151423D8((u8)(state->widthAngle - 0x40)) * state->widthRange + state->widthBase;
+                    records[arg0->tail].width = byteAngleSin((u8)(state->widthAngle - 0x40)) * state->widthRange + state->widthBase;
                     records[arg0->tail].alpha = state->alpha;
                     records[arg0->tail].color = state->color;
                     state->color += state->colorStep + (func_150ADA20() % (u32)(state->colorStepRange + 1));

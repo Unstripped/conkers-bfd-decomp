@@ -132,8 +132,8 @@ void func_150C8A68(GameF5D80RadialEffect *arg0) {
                     bias = (s32)(cameras[D_80082FA4].unk380 * angleScale);
                     angle = (func_150ADA20() % 81U + bias) - 0x28;
                     heading = angle & 0xFF;
-                    cosine = func_151423D8((angle - 0x40) & 0xFF);
-                    sine = func_151423D8(heading);
+                    cosine = byteAngleSin((angle - 0x40) & 0xFF);
+                    sine = byteAngleSin(heading);
                     position[0] = arg0->x + cosine * arg0->radius;
                     position[1] = arg0->y;
                     position[2] = arg0->z + sine * arg0->radius;

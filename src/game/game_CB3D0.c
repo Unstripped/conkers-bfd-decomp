@@ -54,8 +54,8 @@ s32 func_1508DAEC(s32, s32);
 s32 func_1508B9BC(void);
 s32 func_1508D850(s32);
 s32 func_1508E89C(s32, s32);
-s32 func_15086D48(s32);
-s32 func_15086CBC(s32, f32 *, f32 *, f32 *);
+s32 findPathNodeById(s32);
+s32 getPathNodePosition(s32, f32 *, f32 *, f32 *);
 void func_1508B20C(f32, f32, f32, f32);
 void func_150870D0(s32, s32, s32);
 void func_15087350(s32, s32, f32);
@@ -116,9 +116,9 @@ s32 func_1509DFC4(s32 arg0, u32 arg1, T1ACB3D0Args *arg2) {
         f32 y;
         f32 z;
 
-        id = func_15086D48(arg2->first);
+        id = findPathNodeById(arg2->first);
         if (id != 0xFF) {
-            func_15086CBC(id, &x, &y, &z);
+            getPathNodePosition(id, &x, &y, &z);
             func_1508B20C(x, y, z, (f32)arg2->second);
         }
         break;

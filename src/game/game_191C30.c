@@ -51,7 +51,7 @@ void func_15164888(u8 *arg0) {
     arg0[0x10] |= 2;
 }
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);
+f32 wrapAngle(f32);
 void func_15164888(u8 *);
 typedef struct { u8 v[3]; } Bytes3_1516489C;
 extern s32 (*D_8008B390[])(u8 *);
@@ -91,7 +91,7 @@ void func_1516489C(u8 *arg0) {
         }
     }
     if (*(f32 *)(arg0 + 0x30) != 0.0f) {
-        *(f32 *)(arg0 + 0x48) = func_15144B68(*(f32 *)(arg0 + 0x30) * frameDelta + *(f32 *)(arg0 + 0x48));
+        *(f32 *)(arg0 + 0x48) = wrapAngle(*(f32 *)(arg0 + 0x30) * frameDelta + *(f32 *)(arg0 + 0x48));
         arg0[0x60] = *(f32 *)(arg0 + 0x48) < 3.1415927f;
         if ((arg0[0x10] & 2) && (prevA.v[0] != arg0[0x60])) {
             *(f32 *)(arg0 + 0x30) = 0.0f;
@@ -100,7 +100,7 @@ void func_1516489C(u8 *arg0) {
         ((f32 *)(&D_800DCDE0 + arg0[0x16] * 0x18))[0] += func_15047D60(*(f32 *)(arg0 + 0x48)) * *(f32 *)(arg0 + 0x18) * scale;
     }
     if (*(f32 *)(arg0 + 0x34) != 0.0f) {
-        *(f32 *)(arg0 + 0x4c) = func_15144B68(*(f32 *)(arg0 + 0x34) * frameDelta + *(f32 *)(arg0 + 0x4c));
+        *(f32 *)(arg0 + 0x4c) = wrapAngle(*(f32 *)(arg0 + 0x34) * frameDelta + *(f32 *)(arg0 + 0x4c));
         arg0[0x61] = *(f32 *)(arg0 + 0x4c) < 3.1415927f;
         if ((arg0[0x10] & 2) && (prevA.v[1] != arg0[0x61])) {
             *(f32 *)(arg0 + 0x34) = 0.0f;
@@ -109,7 +109,7 @@ void func_1516489C(u8 *arg0) {
         ((f32 *)(&D_800DCDE0 + arg0[0x16] * 0x18))[1] += func_15047D60(*(f32 *)(arg0 + 0x4c)) * *(f32 *)(arg0 + 0x1c) * scale;
     }
     if (*(f32 *)(arg0 + 0x38) != 0.0f) {
-        *(f32 *)(arg0 + 0x50) = func_15144B68(*(f32 *)(arg0 + 0x38) * frameDelta + *(f32 *)(arg0 + 0x50));
+        *(f32 *)(arg0 + 0x50) = wrapAngle(*(f32 *)(arg0 + 0x38) * frameDelta + *(f32 *)(arg0 + 0x50));
         arg0[0x62] = *(f32 *)(arg0 + 0x50) < 3.1415927f;
         if ((arg0[0x10] & 2) && (prevA.v[2] != arg0[0x62])) {
             *(f32 *)(arg0 + 0x38) = 0.0f;
@@ -118,7 +118,7 @@ void func_1516489C(u8 *arg0) {
         ((f32 *)(&D_800DCDE0 + arg0[0x16] * 0x18))[2] += func_15047D60(*(f32 *)(arg0 + 0x50)) * *(f32 *)(arg0 + 0x20) * scale;
     }
     if (*(f32 *)(arg0 + 0x3c) != 0.0f) {
-        *(f32 *)(arg0 + 0x54) = func_15144B68(*(f32 *)(arg0 + 0x3c) * frameDelta + *(f32 *)(arg0 + 0x54));
+        *(f32 *)(arg0 + 0x54) = wrapAngle(*(f32 *)(arg0 + 0x3c) * frameDelta + *(f32 *)(arg0 + 0x54));
         arg0[0x63] = *(f32 *)(arg0 + 0x54) < 3.1415927f;
         if ((arg0[0x10] & 2) && (prevB.v[0] != arg0[0x63])) {
             *(f32 *)(arg0 + 0x3c) = 0.0f;
@@ -127,7 +127,7 @@ void func_1516489C(u8 *arg0) {
         ((f32 *)(&D_800DCDE0 + arg0[0x16] * 0x18))[3] += func_15047D60(*(f32 *)(arg0 + 0x54)) * *(f32 *)(arg0 + 0x24) * scale;
     }
     if (*(f32 *)(arg0 + 0x40) != 0.0f) {
-        *(f32 *)(arg0 + 0x58) = func_15144B68(*(f32 *)(arg0 + 0x40) * frameDelta + *(f32 *)(arg0 + 0x58));
+        *(f32 *)(arg0 + 0x58) = wrapAngle(*(f32 *)(arg0 + 0x40) * frameDelta + *(f32 *)(arg0 + 0x58));
         arg0[0x64] = *(f32 *)(arg0 + 0x58) < 3.1415927f;
         if ((arg0[0x10] & 2) && (prevB.v[1] != arg0[0x64])) {
             *(f32 *)(arg0 + 0x40) = 0.0f;
@@ -136,7 +136,7 @@ void func_1516489C(u8 *arg0) {
         ((f32 *)(&D_800DCDE0 + arg0[0x16] * 0x18))[4] += func_15047D60(*(f32 *)(arg0 + 0x58)) * *(f32 *)(arg0 + 0x28) * scale;
     }
     if (*(f32 *)(arg0 + 0x44) != 0.0f) {
-        *(f32 *)(arg0 + 0x5c) = func_15144B68(*(f32 *)(arg0 + 0x44) * frameDelta + *(f32 *)(arg0 + 0x5c));
+        *(f32 *)(arg0 + 0x5c) = wrapAngle(*(f32 *)(arg0 + 0x44) * frameDelta + *(f32 *)(arg0 + 0x5c));
         arg0[0x65] = *(f32 *)(arg0 + 0x5c) < 3.1415927f;
         if ((arg0[0x10] & 2) && (prevB.v[2] != arg0[0x65])) {
             *(f32 *)(arg0 + 0x44) = 0.0f;

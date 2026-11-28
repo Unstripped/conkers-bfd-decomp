@@ -52,12 +52,12 @@ void func_150B648C(u8 arg0) {
     GameE3900Spawn spawn;
     Vec3f position;
     if (arg0 == 0) {
-        spawn.position.x = func_151423D8(0xAA) * 10.0f;
+        spawn.position.x = byteAngleSin(0xAA) * 10.0f;
         spawn.position.y = 3.0f;
-        spawn.position.z = func_151423D8(0xEA) * 10.0f;
-        position.x = D_8009FCCC - func_151423D8(0xAA) * 150.0f;
+        spawn.position.z = byteAngleSin(0xEA) * 10.0f;
+        position.x = D_8009FCCC - byteAngleSin(0xAA) * 150.0f;
         position.y = D_8009FCD0;
-        position.z = D_8009FCD4 - func_151423D8(0xEA) * 150.0f;
+        position.z = D_8009FCD4 - byteAngleSin(0xEA) * 150.0f;
     } else if (arg0 == 1) {
         func_15143794(-0x45, 0x1C, 9.349999f, &spawn.position);
         position = D_8009FC3C[arg0];

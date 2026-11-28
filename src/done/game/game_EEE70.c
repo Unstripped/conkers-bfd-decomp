@@ -22,7 +22,7 @@ s32 func_150C19C0(void *arg0, GameEEE70State *arg1, u8 arg2) {
         index = 0x15;
         break;
     }
-    func_15142314(arg1->field_1D4, index, arg0);
+    matrixGetTranslation(arg1->field_1D4, index, arg0);
     return 1;
 }
 s32 func_150C1A2C(s32 arg0, s32 arg1) {
@@ -112,8 +112,8 @@ void func_150C1A40(GameEEE70State *arg0, s32 arg1, s32 arg2) {
             do {
                 angle = func_150ADA20() & 0xFF;
                 speed = (func_150ADA68() * 0.9f + 0.1f) * 9.0f * average;
-                cosine = func_151423D8(angle - 0x40);
-                sine = func_151423D8(angle);
+                cosine = byteAngleSin(angle - 0x40);
+                sine = byteAngleSin(angle);
                 packet.lifetime = (func_150ADA20() & 0xF) + 0x1E;
                 packet.position.x = radius * cosine + position.x;
                 packet.position.y = *(f32 *)((u8 *)arg0 + 0x180) + 2.0f;

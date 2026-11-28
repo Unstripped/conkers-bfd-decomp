@@ -858,7 +858,7 @@ void func_150774B4(void) {
         func_15075400((s32) D_800D1890);
     }
 }
-s32 func_15086CBC(s32, f32 *, f32 *, f32 *);
+s32 getPathNodePosition(s32, f32 *, f32 *, f32 *);
 s32 func_15086098(f32, f32, f32, s8, s8, u8 *, u8 *);
 s32 func_15086364(s32, s8, s8, u8 *, u8 *);
 f32 func_150ADA68(void);
@@ -946,7 +946,7 @@ void func_15077508(void) {
         }
         if (target != 0xFF) {
             currentActor->field_21E = 0;
-            if (func_15086CBC(target, &x, &y, &z) != 0) {
+            if (getPathNodePosition(target, &x, &y, &z) != 0) {
                 *(s16 *)((u8 *)currentActor + 0x216) = D_800D2354;
                 currentActor->pad1E5[0x2B] = currentActor->pad1E5[0x2A];
                 currentActor->pad1E5[0x2A] = target;

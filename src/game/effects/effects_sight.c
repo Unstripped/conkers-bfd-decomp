@@ -157,7 +157,7 @@ void *func_10022EC0(void *, const void *, u32);
 void func_1510F800(s32);
 s32 func_1510FD20(s32, s32);
 f32 func_150ADA68(void);
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 void func_151C9198(void **, f32 *, s16 *, f32 *, s32, u8, u8, u8, s32);
 s32 func_151C8FCC(s32, struct Sight8FCCVector *, struct Sight8FCCVector *, u8, u8, u8, s32, u8, u8, s32);
 s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
@@ -294,7 +294,7 @@ s32 sightBeamSpawn(f32 *arg0, s16 *arg1, f32 *arg2, s16 *arg3, void *arg4, void 
             Vec3f p4;
 
             unit = desc.delta;
-            if ((func_15145128(&unit.x, &unit.x, &length, &inverse) != 0) && (arg16 != 0)) {
+            if ((vec3Normalize(&unit.x, &unit.x, &length, &inverse) != 0) && (arg16 != 0)) {
                 p1.x = arg0[0] + unit.x * 20.0f;
                 p1.y = arg0[1] + unit.y * 20.0f;
                 p1.z = arg0[2] + unit.z * 20.0f;
@@ -452,7 +452,7 @@ typedef struct SightOscillation {
 } SightOscillation;
 
 f32 func_150AD78C(f32);
-f32 func_15144B68(f32);
+f32 wrapAngle(f32);
 extern f32 frameDelta, D_800AAC50, D_800AAC54;
 extern s32 frameTicks;
 
@@ -479,8 +479,8 @@ s32 func_151C82D0(void *arg0) {
     if (state->flags & 2) {
         state->angleX += state->speedX * frameDelta;
         state->angleY += state->speedY * frameDelta;
-        state->angleX = func_15144B68(state->angleX);
-        state->angleY = func_15144B68(state->angleY);
+        state->angleX = wrapAngle(state->angleX);
+        state->angleY = wrapAngle(state->angleY);
         state->x = func_150AD78C(state->angleX) * state->radiusX + state->centerX;
         state->y = func_150AD78C(state->angleY) * state->radiusY + state->centerY;
         object = state->animation;
@@ -529,7 +529,7 @@ s32 func_151C82D0(void *arg0) {
     }
     if (state->flags & 8) {
         *((u8 *)arg0 + 0x5C) = (u32)(func_150AD78C(state->brightnessAngle) * 112.5f + D_800AAC54);
-        state->brightnessAngle = func_15144B68(state->brightnessAngle + state->brightnessSpeed * frameDelta);
+        state->brightnessAngle = wrapAngle(state->brightnessAngle + state->brightnessSpeed * frameDelta);
     }
     return 1;
 }
@@ -637,7 +637,7 @@ s32 func_151C87E0(u8 *arg0, void *arg1) {
     {
         f32 inverse;
 
-        if (func_15145128(&direction.x, &direction.x, &length, &inverse) == 0) {
+        if (vec3Normalize(&direction.x, &direction.x, &length, &inverse) == 0) {
             return 0;
         }
     }

@@ -65,7 +65,7 @@ void func_150BABE0(u8 *arg0, u8 arg1, u8 arg2) {
         type = 0x1A;
         break;
     }
-    func_15142314((void *)*(s32 *)(arg0 + 0x1D4), type, position);
+    matrixGetTranslation((void *)*(s32 *)(arg0 + 0x1D4), type, position);
     position[1] = *(f32 *)(arg0 + 0x180);
     func_15143E94(5, 0x4022);
     func_15165F80(-1, (s32)position[0], (s32)(position[1] + 6.0f),
@@ -153,8 +153,8 @@ s32 func_150BAFEC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s3
     f32 angle_cosine;
     f32 angle_sine;
 
-    cosine = func_151423D8(arg8 - 0x40);
-    sine = func_151423D8(arg8);
+    cosine = byteAngleSin(arg8 - 0x40);
+    sine = byteAngleSin(arg8);
     packet.effect = 0x29;
     packet.kind = 0xE03;
     packet.flags = 0x200005;
@@ -180,8 +180,8 @@ s32 func_150BAFEC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s3
     packet.position[1] = arg3;
     packet.position[2] = arg4;
     angle = (func_150ADA20() % 11U) - 0xC;
-    angle_cosine = func_151423D8(angle - 0x40);
-    angle_sine = func_151423D8(angle);
+    angle_cosine = byteAngleSin(angle - 0x40);
+    angle_sine = byteAngleSin(angle);
     speed = func_150ADA68() * 11.0f + 15.0f;
     packet.motion = 0xE05;
     horizontal = speed * angle_sine;

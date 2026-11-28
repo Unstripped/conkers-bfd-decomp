@@ -9,7 +9,7 @@
 void *func_10022EC0(void *, const void *, u32);
 s32 func_15144E80(void *, void *, void *, void *);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 
 void *func_15101F50(u8 *arg0, s32 arg1) {
     u8 *source;
@@ -40,8 +40,8 @@ void *func_15101F50(u8 *arg0, s32 arg1) {
         if (func_15144E80(arg0 + 0x112, first, second, NULL) == 0) {
             return NULL;
         }
-        func_15145128(first, first, NULL, NULL);
-        func_15145128(second, second, NULL, NULL);
+        vec3Normalize(first, first, NULL, NULL);
+        vec3Normalize(second, second, NULL, NULL);
         first[0] *= *(f32 *)(arg0 + 0x2C);
         first[1] *= *(f32 *)(arg0 + 0x2C);
         first[2] *= *(f32 *)(arg0 + 0x2C);
@@ -79,7 +79,7 @@ typedef struct Game12F400Animation {
     f32 alpha, targetAlpha, alphaBase, alphaRange, alphaTimer, alphaTimerRange, alphaBlend;
 } Game12F400Animation;
 
-f32 func_15144B68(f32);
+f32 wrapAngle(f32);
 f32 func_150ADA68(void);
 extern f32 frameDelta;
 
@@ -91,7 +91,7 @@ s32 func_151022AC(u8 *arg0) {
 
     state = (Game12F400Animation *)(arg0 + 0x110);
     state->angle += state->rate * frameDelta;
-    state->angle = func_15144B68(state->angle);
+    state->angle = wrapAngle(state->angle);
     state->rotation += state->velocity * frameDelta;
     while (state->rotation > 32767.0f) {
         state->rotation -= 65536.0f;
@@ -137,7 +137,7 @@ s32 func_151022AC(u8 *arg0) {
 
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 
 s32 func_151025F4(u8 *arg0, s32 arg1) {
     f32 second;
@@ -151,8 +151,8 @@ s32 func_151025F4(u8 *arg0, s32 arg1) {
     state[1] = state[5] * second + state[3];
     state[6] += state[8] * frameDelta;
     state[7] += state[9] * frameDelta;
-    state[6] = func_15144B68(state[6]);
-    state[7] = func_15144B68(state[7]);
+    state[6] = wrapAngle(state[6]);
+    state[7] = wrapAngle(state[7]);
     return 1;
 }
 typedef struct {

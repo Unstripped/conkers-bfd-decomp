@@ -56,8 +56,8 @@ s32 func_150B2EB4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     f32 magnitude;
     PipeExplodePacket packet;
 
-    cosYaw = func_151423D8(arg8 - 0x40);
-    sinYaw = func_151423D8(arg8);
+    cosYaw = byteAngleSin(arg8 - 0x40);
+    sinYaw = byteAngleSin(arg8);
     packet.flags = 0x9E8;
     packet.angle[0] = 0.0f;
     packet.angle[1] = 0.0f;
@@ -70,10 +70,10 @@ s32 func_150B2EB4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.position[2] = arg4;
     packet.field4 = D_8009FB8C;
     magnitude = func_150ADA68() * 31.0f + 18.0f;
-    cosPitch = func_151423D8((s16)(arg9 - 0x40 + (s16)(60.0f * sinYaw * arg10 * arg12)) - 0x40);
-    sinPitch = func_151423D8((s16)(arg9 - 0x40 + (s16)(60.0f * sinYaw * arg10 * arg12)));
-    cosTilt = func_151423D8((s16)((s16)(48.0f * cosYaw) - 0x14) - 0x40);
-    sinTilt = func_151423D8((s16)((s16)(48.0f * cosYaw) - 0x14));
+    cosPitch = byteAngleSin((s16)(arg9 - 0x40 + (s16)(60.0f * sinYaw * arg10 * arg12)) - 0x40);
+    sinPitch = byteAngleSin((s16)(arg9 - 0x40 + (s16)(60.0f * sinYaw * arg10 * arg12)));
+    cosTilt = byteAngleSin((s16)((s16)(48.0f * cosYaw) - 0x14) - 0x40);
+    sinTilt = byteAngleSin((s16)((s16)(48.0f * cosYaw) - 0x14));
     packet.velocity[0] = magnitude * sinTilt * cosPitch;
     packet.velocity[1] = -magnitude * cosTilt;
     packet.velocity[2] = magnitude * sinTilt * sinPitch;
@@ -136,8 +136,8 @@ s32 func_150B3188(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     void *result;
     f32 offset;
 
-    cosYaw = func_151423D8(arg8 - 0x40);
-    sinYaw = func_151423D8(arg8);
+    cosYaw = byteAngleSin(arg8 - 0x40);
+    sinYaw = byteAngleSin(arg8);
     life = func_151422DC(6, D_8009F968, 1, 0x1F4, 0x12C, D_8009F970, 0x742);
     rateBase = func_151422DC(7, D_8009F998, -0x1388, 0, 0, D_8009F9A4, 0x750) * D_8009FB9C;
     rateRange = func_151422DC(8, D_8009F9CC, -0x1388, 0, 0, D_8009F9D8, 0x752) * D_8009FBA0;
@@ -160,10 +160,10 @@ s32 func_150B3188(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.position[2] = arg4;
     packet.field4 = D_8009FBAC;
     magnitude = func_150ADA68() * speedRange + speedBase;
-    cosPitch = func_151423D8((s16)(arg9 - 0x40 + (s16)(spread * sinYaw * arg10 * arg12)) - 0x40);
-    sinPitch = func_151423D8((s16)(arg9 - 0x40 + (s16)(spread * sinYaw * arg10 * arg12)));
-    cosTilt = func_151423D8((s16)((s16)(tilt * cosYaw) - 0x14) - 0x40);
-    sinTilt = func_151423D8((s16)((s16)(tilt * cosYaw) - 0x14));
+    cosPitch = byteAngleSin((s16)(arg9 - 0x40 + (s16)(spread * sinYaw * arg10 * arg12)) - 0x40);
+    sinPitch = byteAngleSin((s16)(arg9 - 0x40 + (s16)(spread * sinYaw * arg10 * arg12)));
+    cosTilt = byteAngleSin((s16)((s16)(tilt * cosYaw) - 0x14) - 0x40);
+    sinTilt = byteAngleSin((s16)((s16)(tilt * cosYaw) - 0x14));
     packet.velocity[0] = magnitude * sinTilt * cosPitch;
     packet.velocity[1] = -magnitude * cosTilt;
     packet.velocity[2] = magnitude * sinTilt * sinPitch;

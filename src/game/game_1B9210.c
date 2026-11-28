@@ -69,8 +69,8 @@ void func_1518BD60(u8 *arg0) {
         if (actor != 0 && *(s32 *)actor != 0 && *(s32 *)(actor + 0x1D4) != 0 && arg0[0x28] == actor[0x3B]) {
             if (positionOffset < 0) {
                 angle = func_150ADA20() % (u32)(*(s16 *)(arg0 + 0x22) + 1);
-                sine = func_151423D8((u8)angle);
-                cosine = func_151423D8((u8)(angle - 0x40));
+                sine = byteAngleSin((u8)angle);
+                cosine = byteAngleSin((u8)(angle - 0x40));
                 speed = func_150ADA68() * *(f32 *)(arg0 + 0x14) + *(f32 *)(arg0 + 0x10);
                 *(s32 *)(slot + 0x2C) = func_150ADA20() % 23U + 5;
                 setup.field00 = 0;

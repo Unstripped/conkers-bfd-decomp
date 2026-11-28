@@ -55,7 +55,7 @@ s32 func_151A6600(u8 *arg0) {
     state->angle += state->speed * frameDelta;
     state->angle = func_15144528(state->angle, 2048.0f, 0.0f);
     state->phase += state->phaseRate * frameTicks;
-    state->alpha = func_151423D8(state->phase - 0x40) * 63.0f + 192.0f;
+    state->alpha = byteAngleSin(state->phase - 0x40) * 63.0f + 192.0f;
     if (!func_151464B8(*(s16 **)(arg0 + 0x60))) {
         state->pending += (0.393f + func_150ADA68() * 0.437f) * frameDelta;
         if (1.0f < state->pending) {

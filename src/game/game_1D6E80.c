@@ -536,14 +536,14 @@ void func_151AA6D8(Vec3f *start, Vec3f *end,
         func_10022EC0((u8 *)result + 0xA8, &extra, 0x28U);
     }
 }
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 extern s32 frameTicks;
 
 f32 func_151AAA4C(u8 *effect) {
     u8 *state = effect + 0x80;
     f32 result;
 
-    result = *(f32 *)(state + 0x10) + (*(f32 *)(state + 0x14) * func_151423D8((*(u32 *)(state + 0x08) >> 16) - 0x40));
+    result = *(f32 *)(state + 0x10) + (*(f32 *)(state + 0x14) * byteAngleSin((*(u32 *)(state + 0x08) >> 16) - 0x40));
     *(u32 *)(state + 0x08) += *(u32 *)(state + 0x0C) * (u32)frameTicks;
     return result;
 }
@@ -661,7 +661,7 @@ void func_151AABC4(u8 *arg0, s32 arg1) {
 
     if (arg0 != 0 && *(s32 *)(arg0 + 0x1D4) != 0) {
         color = func_151D8E20();
-        func_15142314(*(s32 *)(arg0 + 0x1D4), D_800A8F70[(u8)arg1], &joint);
+        matrixGetTranslation(*(s32 *)(arg0 + 0x1D4), D_800A8F70[(u8)arg1], &joint);
         func_1504715C(&hit, arg0);
         query.x = joint.x;
         height = joint.y + 50.0f;

@@ -40,7 +40,7 @@ f32 func_150AD78C(f32);
 void func_150E7FEC(f32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150E83AC(void *, s16, u8, s32);
 void func_15107B78(void *, s16, s16, u8, s32);
-f32 func_15144B68(f32);
+f32 wrapAngle(f32);
 void func_151D5334(void *, f32, f32, f32, u8, u8, s32);
 s32 func_1505D024(void *, s32, u16, s32);
 f32 func_150ADA68();
@@ -111,11 +111,11 @@ s32 func_150FD514(u8 *arg0) {
     }
     arg0[0x5C] = func_15047D60(sub->pulsePhase) * 57.0f + 198.0f;
     sub->pulsePhase += D_800A1F50 * frameDelta;
-    sub->pulsePhase = func_15144B68(sub->pulsePhase);
+    sub->pulsePhase = wrapAngle(sub->pulsePhase);
     sub->unk1C += D_800A1F54 * frameDelta;
     sub->unk20 += D_800A1F58 * frameDelta;
-    sub->unk1C = func_15144B68(sub->unk1C);
-    sub->unk20 = func_15144B68(sub->unk20);
+    sub->unk1C = wrapAngle(sub->unk1C);
+    sub->unk20 = wrapAngle(sub->unk20);
     sub->unk14 = func_150AD78C(sub->unk1C) * D_800A1F5C + D_800A1F60;
     sub->unk18 = func_150AD78C(sub->unk20) * 1192.0f + D_800A1F64;
     if (sub->companion != NULL) {

@@ -147,7 +147,7 @@ void func_150AE790(GameDBA60Emitter *arg0) {
         owner = link->owner;
         if (owner->field00 != 0) {
             if (owner->field1D4 != 0 && owner->field3B == link->ownerId) {
-                func_15142314((void *)owner->field1D4, link->attachPoint, &spawn.x);
+                matrixGetTranslation((void *)owner->field1D4, link->attachPoint, &spawn.x);
                 spawn.field10 = 1;
                 spawn.field0E = 1;
                 motion.field19 = 0;
@@ -168,10 +168,10 @@ void func_150AE790(GameDBA60Emitter *arg0) {
                 for (; count != 0; count--) {
                     angle = func_150ADA20() & 0xFF;
                     pitch = func_150ADA20() % 51U;
-                    sinAngle = func_151423D8(angle);
-                    cosAngle = func_151423D8(angle - 0x40);
-                    sinPitch = func_151423D8(pitch);
-                    cosPitch = func_151423D8(pitch - 0x40);
+                    sinAngle = byteAngleSin(angle);
+                    cosAngle = byteAngleSin(angle - 0x40);
+                    sinPitch = byteAngleSin(pitch);
+                    cosPitch = byteAngleSin(pitch - 0x40);
                     speed = func_150ADA68() * 0.5f + 18.8f;
                     spawn.kind = 4;
                     spawn.lifetime = (func_150ADA20() & 0xF) + 0x23;

@@ -314,14 +314,14 @@ void func_150AF7C4(GameDC6B0SmokeSource *arg0) {
 }
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 
 s32 func_150AFBF4(u8 *arg0) {
     f32 *temp_v1;
 
     temp_v1 = (f32 *)(arg0 + 0x70);
     temp_v1[2] = (temp_v1[3] * frameDelta) + temp_v1[2];
-    temp_v1[2] = func_15144B68(temp_v1[2]);
+    temp_v1[2] = wrapAngle(temp_v1[2]);
     *(f32 *)((u8 *)arg0 + 0x10) = (f32) (temp_v1[0] + (temp_v1[1] * func_15047D60(temp_v1[2])));
     return 1;
 }
@@ -436,7 +436,7 @@ typedef struct GameDC6B0Link {
 void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
 void func_15145974(void *, f32 *, f32 *);
 void *func_151B7328(void *, s32, s32, s32, s32);
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 extern Vec3f D_800A5480;
 
 void func_150B0094(Vec3f *arg0, Vec3f *arg1, u8 arg2, s32 arg3) {
@@ -452,7 +452,7 @@ void func_150B0094(Vec3f *arg0, Vec3f *arg1, u8 arg2, s32 arg3) {
     delta.x = arg1->x - arg0->x;
     delta.y = arg1->y - arg0->y;
     delta.z = arg1->z - arg0->z;
-    if (func_15145128(&delta.x, &delta.x, &length, &inverse_length) != 0) {
+    if (vec3Normalize(&delta.x, &delta.x, &length, &inverse_length) != 0) {
         packet.field4 = packet.field0 = 1.0f;
         packet.field8 = packet.fieldC = 0.7f;
         packet.position = *arg0;

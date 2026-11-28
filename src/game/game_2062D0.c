@@ -283,8 +283,8 @@ s32 func_151D9450(void *actor, void *arg1) {
     }
     m->angleX += m->stepX * frameTicks;
     m->angleY += m->stepY * frameTicks;
-    ((Local *) actor)->sizeX = func_151423D8((u8) (m->angleX - 0x40)) * m->amplitudeX + m->size;
-    ((Local *) actor)->sizeY = func_151423D8((u8) (m->angleY - 0x40)) * m->amplitudeY + m->size;
+    ((Local *) actor)->sizeX = byteAngleSin((u8) (m->angleX - 0x40)) * m->amplitudeX + m->size;
+    ((Local *) actor)->sizeY = byteAngleSin((u8) (m->angleY - 0x40)) * m->amplitudeY + m->size;
     return 1;
 }
 s32 func_1514672C(f32 *);
@@ -492,7 +492,7 @@ void *func_10022EC0(void *, const void *, u32);
 void *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32, u8, u8, s32, s32, s32, u8, s32);
 f32 func_15144A74(void *, void *);
 s32 func_15144E80(void *, void *, void *, void *);
-s32 func_15145128(Vec3f *, Vec3f *, f32 *, f32 *);
+s32 vec3Normalize(Vec3f *, Vec3f *, f32 *, f32 *);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151D9B8C CURRENT (4763) */
 void func_151D9B8C(u8 arg0, f32 arg1, s32 arg2, s32 arg3, f32 *arg4,
@@ -542,7 +542,7 @@ void func_151D9B8C(u8 arg0, f32 arg1, s32 arg2, s32 arg3, f32 *arg4,
                      timed, mode, 0, (u8)arg9, arg10) != NULL && (u8)arg8 &&
         func_15144E80((void *)arg3, &first, &second, &normal) != 0) {
         up = D_800AB3E8;
-        func_15145128(&normal, &normal, NULL, NULL);
+        vec3Normalize(&normal, &normal, NULL, NULL);
         if (func_15144A74(&normal, &up) < -0.5f) {
             secondary.timer = 0;
             timed = (s16)arg5;
@@ -727,8 +727,8 @@ s32 func_151DA368(Game1DA368Owner *arg0) {
     motion = &arg0->motion;
     motion->angle0 += motion->speed0 * frameTicks;
     motion->angle1 += motion->speed1 * frameTicks;
-    arg0->sizeX = func_151423D8(motion->angle0 - 0x40) * motion->amplitude0 + motion->center;
-    arg0->sizeY = func_151423D8(motion->angle1 - 0x40) * motion->amplitude1 + motion->center;
+    arg0->sizeX = byteAngleSin(motion->angle0 - 0x40) * motion->amplitude0 + motion->center;
+    arg0->sizeY = byteAngleSin(motion->angle1 - 0x40) * motion->amplitude1 + motion->center;
     {
         f32 average;
         Vec3f position;
@@ -748,8 +748,8 @@ s32 func_151DA368(Game1DA368Owner *arg0) {
 
                     angle = func_150ADA20() & 0xFF;
                     radius = func_150ADA68() * (average * 500.0f);
-                    cosine = func_151423D8(angle - 0x40);
-                    sine = func_151423D8(angle);
+                    cosine = byteAngleSin(angle - 0x40);
+                    sine = byteAngleSin(angle);
                     position.x = arg0->position.x + sine * radius;
                     position.y = arg0->position.y + -3.5f;
                     position.z = arg0->position.z + cosine * radius;
@@ -1071,7 +1071,7 @@ void func_151DAB58(u8 kind, f32 size, u8 selector, f32 *position, s32 arg4, u8 a
         func_10022EC0(effect + 0x110, &extension, 0xC);
     }
 }
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 
 s32 func_151DADA0(void *effect) {
     typedef struct {
@@ -1085,7 +1085,7 @@ s32 func_151DADA0(void *effect) {
     Game1DAB58Extension *m = &a->extension;
     f32 s;
 
-    s = func_151423D8((u8)((m->phase += m->step * frameTicks) - 0x40));
+    s = byteAngleSin((u8)((m->phase += m->step * frameTicks) - 0x40));
     a->sizeX = m->scaleX * s + 1.0f;
     a->sizeY = D_800AB4B0 - m->scaleY * s;
     return 1;
@@ -1344,7 +1344,7 @@ void *func_151DB5D0(s32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4,
 #endif /* CONKER_DEFERRED_CANDIDATE func_151DB5D0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DB5D0.s")
 /* Call context: func_15131918: unique active project prototype */
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 void func_15131918(void *, f32);
 
 typedef struct {
@@ -1377,9 +1377,9 @@ s32 func_151DB97C(Game2062D0Owner *effect, s32 arg1) {
         m->angle[0] += m->speed[0] * frameTicks;
         m->angle[1] += m->speed[1] * frameTicks;
         m->angle[2] += m->speed[2] * frameTicks;
-        sineX = func_151423D8(m->angle[0] - 0x40);
-        sineY = func_151423D8(m->angle[1] - 0x40);
-        sineZ = func_151423D8(m->angle[2] - 0x40);
+        sineX = byteAngleSin(m->angle[0] - 0x40);
+        sineY = byteAngleSin(m->angle[1] - 0x40);
+        sineZ = byteAngleSin(m->angle[2] - 0x40);
         effect->out[0] = m->scale[0] * sineX;
         effect->out[1] = m->scale[1] * sineY;
         effect->out[2] = m->scale[2] * sineZ;

@@ -55,7 +55,7 @@ typedef struct {
 f32 func_150ADA68(void);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
 
 void func_150F4570(Vec3f *arg0, Vec3f *arg1, u8 arg2,
@@ -71,7 +71,7 @@ void func_150F4570(Vec3f *arg0, Vec3f *arg1, u8 arg2,
     delta.x = arg1->x - arg0->x;
     delta.y = arg1->y - arg0->y;
     delta.z = arg1->z - arg0->z;
-    if (func_15145128(&delta.x, &direction.x, &length, &inverse) != 0) {
+    if (vec3Normalize(&delta.x, &direction.x, &length, &inverse) != 0) {
         motion.flags = (arg6 != 0 ? 1 : 0) | (arg7 != 0 ? 2 : 0);
         motion.duration = length * arg4;
         motion.position = *arg0;

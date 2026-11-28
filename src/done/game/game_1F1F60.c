@@ -43,7 +43,7 @@ typedef struct Game1F1F60Hit {
 } Game1F1F60Hit;
 
 void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 void func_151C2050(void *, Vec3f *, Vec3f *, s32, f32);
 extern u8 *D_800DBEF4;
@@ -60,7 +60,7 @@ s32 func_151C4B0C(Game1F1F60Hit *arg0, Game1F1F60Hit *arg1, Vec3f *arg2, Vec3f *
             arg1->end.y = arg1->hit.y - arg2->y;
             arg1->end.z = arg1->hit.z - arg2->z;
             arg1->start = *arg2;
-            if (func_15145128(&arg1->end.x, &arg1->end.x, &arg1->dist, NULL) == 0) {
+            if (vec3Normalize(&arg1->end.x, &arg1->end.x, &arg1->dist, NULL) == 0) {
                 return 0;
             }
         }
@@ -105,7 +105,7 @@ s32 func_151C4B0C(Game1F1F60Hit *arg0, Game1F1F60Hit *arg1, Vec3f *arg2, Vec3f *
             arg1->end.x = arg1->hit.x - arg2->x;
             arg1->end.y = arg1->hit.y - arg2->y;
             arg1->end.z = arg1->hit.z - arg2->z;
-            if (func_15145128(&arg1->end.x, &arg1->end.x, &arg1->dist, NULL) == 0) {
+            if (vec3Normalize(&arg1->end.x, &arg1->end.x, &arg1->dist, NULL) == 0) {
                 return 0;
             }
             dist = arg1->dist;
@@ -128,7 +128,7 @@ s32 func_151C4B0C(Game1F1F60Hit *arg0, Game1F1F60Hit *arg1, Vec3f *arg2, Vec3f *
                 arg1->end.y = arg1->hit.y - arg2->y;
                 arg1->end.z = arg1->hit.z - arg2->z;
                 arg1->start = *arg2;
-                if (func_15145128(&arg1->end.x, &arg1->end.x, &arg1->dist, NULL) == 0) {
+                if (vec3Normalize(&arg1->end.x, &arg1->end.x, &arg1->dist, NULL) == 0) {
                     return 0;
                 }
             }

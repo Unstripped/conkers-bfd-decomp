@@ -57,7 +57,7 @@ void *func_15109410(void *arg0, s16 arg1, s8 arg2, s8 arg3,
 }
 
 void func_15143134(f32 *, f32 *, s32);
-s32 func_15145128(void *, void *, f32 *, f32 *);
+s32 vec3Normalize(void *, void *, f32 *, f32 *);
 f32 func_150ADA68(void);
 extern void (*D_80088C60[])(void *);
 extern void (*D_80088C64[])(void *, Vec3f *,
@@ -119,7 +119,7 @@ void func_151094FC(void *arg0) {
                 direction.x = (((third.x - second.x) * remaining) + second.x) - first.x;
                 direction.y = (((third.y - second.y) * remaining) + second.y) - first.y;
                 direction.z = (((third.z - second.z) * remaining) + second.z) - first.z;
-                func_15145128(&direction, &direction, NULL, NULL);
+                vec3Normalize(&direction, &direction, NULL, NULL);
                 D_80088C64[state->field_11](arg0, &position, &first, &second, &third, &direction);
                 state->zero -= 1.0f;
             } while (state->zero > 1.0f);
@@ -504,7 +504,7 @@ void func_15109FB8(u8 *arg0) {
                 direction.x = (((third.x - second.x) * random) + second.x) - first.x;
                 direction.y = (((third.y - second.y) * random) + second.y) - first.y;
                 direction.z = (((third.z - second.z) * random) + second.z) - first.z;
-                func_15145128(&direction, &direction, NULL, NULL);
+                vec3Normalize(&direction, &direction, NULL, NULL);
                 D_80088C64[state->field_D](arg0, &position, &first, &second, &third, &direction);
                 state->zero -= 1.0f;
             } while (state->zero > 1.0f);

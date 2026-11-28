@@ -27,7 +27,7 @@ s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32
 f32 func_150ADA68(void);
 void *func_15102920(f32, u8, void *, f32 *, s16, u8, u8, s32, u8, s32);
 void * func_15132A4C(void *, s32, s32, s32, u8, s32);
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 void func_15145974(void *, f32 *, f32 *);
 s32 func_15145C90(s32);
 
@@ -306,7 +306,7 @@ block_9:
             packet.transform.z = 0.0f;
             packet.field56 = (s16) sp190;
             if (sp18C != 0) {
-                if (func_15145128(arg1, &normal.x, &sp80, &sp7C) != 0) {
+                if (vec3Normalize(arg1, &normal.x, &sp80, &sp7C) != 0) {
                     temp_fv1_2 = (func_150ADA68() * 12.0f) + 3.0f;
                     packet.field54 = (func_150ADA20() % 11U) + 0x1E;
                     packet.field34 = -normal.x * temp_fv1_2;
@@ -367,7 +367,7 @@ block_9:
 
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 extern f32 frameDelta;
 extern s32 frameTicks;
 
@@ -385,7 +385,7 @@ s32 func_151D3D50(u8 *arg0) {
     temp_v0 = (State *)(arg0 + 0x170);
     if (temp_v0->timer > 0) {
         temp_v0->angle += temp_v0->rate * frameDelta;
-        temp_v0->angle = func_15144B68(temp_v0->angle);
+        temp_v0->angle = wrapAngle(temp_v0->angle);
         *(f32 *)((u8 *)arg0 + 0x24) = *(f32 *)((u8 *)arg0 + 0x54) + (func_15047D60(temp_v0->angle) * temp_v0->amplitude);
         temp_v0->timer = (s16) (temp_v0->timer - frameTicks);
     } else {
@@ -930,7 +930,7 @@ void func_151D5148(void *arg0) {
     }
     *(s16 *)((u8 *)temp_v0 + 0x1AA) = (s16) (*(s16 *)((u8 *)temp_v0 + 0x1AA) + 1);
 }
-void func_151450B4(void *, void *, void *);
+void vec3Cross(void *, void *, void *);
 
 void func_151D5174(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4,
                    void *arg5, void *arg6, void **arg7, void **arg8, void *arg9) {
@@ -965,8 +965,8 @@ void func_151D5174(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4,
         f32 scale;
 
         base = &((Actor *)arg0)->node->position;
-        func_151450B4(arg2, arg3, &first);
-        func_151450B4(&first, arg4, &second);
+        vec3Cross(arg2, arg3, &first);
+        vec3Cross(&first, arg4, &second);
         if (arg9 != 0) {
             dx = ((Vec3 *)arg9)->x - base->x;
             dy = ((Vec3 *)arg9)->y - base->y;
@@ -1194,7 +1194,6 @@ void func_151D5714(void *arg0, s32 arg1, s32 arg2, u8 arg3,
 void func_151D5174(void *, void *, void *, void *, void *, void *, void *, void **, void **, void *);
 void func_151D5A18(void *, s32, void *, void *, void *, s32, u8);
 void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
 extern s32 D_8008FC8C[];
 extern u8 *D_8008FC94[];
 
@@ -1230,7 +1229,7 @@ void func_151D57F8(void *arg0, s32 arg1) {
         delta.x = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x31C) + 0xB8) - position.x;
         delta.y = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x31C) + 0xBC) - position.y;
         delta.z = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x31C) + 0xC0) - position.z;
-        if (func_15145128(&delta.x, &delta.x, &length, 0) != 0) {
+        if (vec3Normalize(&delta.x, &delta.x, &length, 0) != 0) {
             func_15081690(arg0, position.x, position.y, position.z,
                           delta.x, delta.y, delta.z,
                           *(u8 **)((u8 *)arg0 + 0x31C) + 0xB0,

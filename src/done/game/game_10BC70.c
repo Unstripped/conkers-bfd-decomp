@@ -64,7 +64,7 @@ void *func_10022EC0(void *, const void *, u32);
 f32 func_150ADA68(void);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void func_1514470C(s32, void *);
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 extern Game10BC70Pair D_800A0D00;
 extern f32 D_800A0D58;
 extern u8 D_800A4AA0;
@@ -94,7 +94,7 @@ void func_150DE7C0(Game10BC70Emitter *arg0) {
         delta.x = target.x - packet.position.x;
         delta.y = target.y - packet.position.y;
         delta.z = target.z - packet.position.z;
-        func_15145128(&delta.x, &motion.velocity.x, &length, &unused);
+        vec3Normalize(&delta.x, &motion.velocity.x, &length, &unused);
         speed = (func_150ADA68() * 30.0f) + 25.0f;
         base = speed;
         if (packet.field0 == 0xBF) {
@@ -107,7 +107,7 @@ void func_150DE7C0(Game10BC70Emitter *arg0) {
         motion.forward.x = delta.x;
         motion.forward.y = 0.0f;
         motion.forward.z = delta.z;
-        func_15145128(&motion.forward.x, &motion.forward.x, 0, 0);
+        vec3Normalize(&motion.forward.x, &motion.forward.x, 0, 0);
         motion.side.x = -motion.forward.z;
         motion.side.y = 0.0f;
         motion.side.z = motion.forward.x;

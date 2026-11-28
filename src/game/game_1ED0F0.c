@@ -627,7 +627,7 @@ typedef struct {
 
 void func_151C1D5C(void *, Vec3f *, Vec3f *, Game1ED0F0Trace *, f32, s32, s32, s32,
                    s8, s32, Vec3f *, f32 *, Game1ED0F0TraceHit *, s32);
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 extern f32 D_800AA9C0;
 
 s32 func_151C196C(Game1ED0F0Trace *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3, Vec3f *arg4,
@@ -652,7 +652,7 @@ s32 func_151C196C(Game1ED0F0Trace *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3, 
             arg0->normal.x = arg0->position.x - arg1->x;
             arg0->normal.y = arg0->position.y - arg1->y;
             arg0->normal.z = arg0->position.z - arg1->z;
-            if (func_15145128(&arg0->normal.x, &arg0->normal.x, &arg0->distance, NULL) == 0) {
+            if (vec3Normalize(&arg0->normal.x, &arg0->normal.x, &arg0->distance, NULL) == 0) {
                 return 0;
             }
         }

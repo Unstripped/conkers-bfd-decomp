@@ -118,8 +118,8 @@ s32 func_150BB498(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     GameE8710Packet packet;
     f32 temp_fv1;
 
-    spB8 = func_151423D8((u8)(arg8 - 0x40));
-    spB4 = func_151423D8((u8) arg8);
+    spB8 = byteAngleSin((u8)(arg8 - 0x40));
+    spB4 = byteAngleSin((u8) arg8);
     packet.field50 = 0x9E8;
     packet.field18 = packet.field14 = packet.field10 = 0.0f;
     packet.field24 = packet.field20 = packet.field1C = 1.0f;
@@ -128,8 +128,8 @@ s32 func_150BB498(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field30 = arg4;
     packet.field4 = D_8009FE7C;
     spBE = (func_150ADA20() % 13U) - 0x34;
-    spB0 = func_151423D8((u8)(spBE - 0x40));
-    spAC = func_151423D8((u8) spBE);
+    spB0 = byteAngleSin((u8)(spBE - 0x40));
+    spAC = byteAngleSin((u8) spBE);
     temp_fv1 = (func_150ADA68() * 9.0f) + 3.0f;
     temp_fa0 = temp_fv1 * spAC;
     packet.field34 = temp_fa0 * spB8;

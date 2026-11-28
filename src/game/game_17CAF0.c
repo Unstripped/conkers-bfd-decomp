@@ -15,7 +15,7 @@
 
 f32 func_15144A74(void *, void *);                  /* extern */
 s32 func_15144E80(void *, void *, void *, void *);  /* extern */
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);      /* extern */
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);      /* extern */
 
 void func_1514F640(s32 arg0, u8 *arg1) {
 
@@ -38,7 +38,7 @@ s32 func_1514F6E8(void *arg0) {
     var_v0 = *(u8 *)arg0;
     temp_a0 = (f32 *)((u8 *)arg0 + 4);
     if (!(var_v0 & 1)) {
-        if (func_15145128(temp_a0, temp_a0, 0, 0) == 0) {
+        if (vec3Normalize(temp_a0, temp_a0, 0, 0) == 0) {
             return 0;
         }
         *(u8 *)arg0 |= 1;
@@ -57,11 +57,11 @@ s32 func_1514F6E8(void *arg0) {
     }
     temp_a0_2 = (f32 *)((u8 *)arg0 + 0x10);
     if (!(var_v0 & 4)) {
-        if (func_15145128(temp_a0_2, temp_a0_2, 0, 0) == 0) {
+        if (vec3Normalize(temp_a0_2, temp_a0_2, 0, 0) == 0) {
             return 0;
         }
         temp_a0_3 = (f32 *)((u8 *)arg0 + 0x1C);
-        if (func_15145128(temp_a0_3, temp_a0_3, 0, 0) == 0) {
+        if (vec3Normalize(temp_a0_3, temp_a0_3, 0, 0) == 0) {
             return 0;
         }
         *(u8 *)arg0 |= 4;
@@ -156,9 +156,9 @@ void func_1514FBFC(void *arg0, u8 arg1, s32 arg2) {
     } locals;
 
     if (func_15144E80((u8 *) arg0 + 0xC, &locals.first, &locals.second, &locals.third)) {
-        func_15145128(&locals.first.x, &locals.first.x, &locals.out_58, &locals.out_54);
-        func_15145128(&locals.second.x, &locals.second.x, &locals.out_44, &locals.out_40);
-        func_15145128(&locals.third.x, &locals.third.x, &locals.out_30, &locals.out_2C);
+        vec3Normalize(&locals.first.x, &locals.first.x, &locals.out_58, &locals.out_54);
+        vec3Normalize(&locals.second.x, &locals.second.x, &locals.out_44, &locals.out_40);
+        vec3Normalize(&locals.third.x, &locals.third.x, &locals.out_30, &locals.out_2C);
         if (func_15144A74(&locals.third, arg0) < 0.0f) {
             locals.third.x = -locals.third.x;
             locals.third.y = -locals.third.y;
@@ -685,9 +685,9 @@ void func_151511FC(Game1511FCConfig *arg0, u8 arg1, s32 arg2) {
     packet.field47 = arg0->field5D;
     motion.field10 = arg0->field6C;
     if (func_15144E80(arg0->triangle, &basis1, &basis2, &basis3) != 0) {
-        func_15145128(&basis1.x, &basis1.x, &magnitude1, &inverse1);
-        func_15145128(&basis2.x, &basis2.x, &magnitude2, &inverse2);
-        func_15145128(&basis3.x, &basis3.x, &magnitude3, &inverse3);
+        vec3Normalize(&basis1.x, &basis1.x, &magnitude1, &inverse1);
+        vec3Normalize(&basis2.x, &basis2.x, &magnitude2, &inverse2);
+        vec3Normalize(&basis3.x, &basis3.x, &magnitude3, &inverse3);
         if (func_15144A74(&basis3, &arg0->normal) < 0.0f) {
             basis3.x = -basis3.x;
             basis3.y = -basis3.y;
@@ -779,9 +779,9 @@ void func_15151670(Game151670Config *arg0, u8 arg1, s32 arg2) {
 
     kind = arg1;
     if (func_15144E80(arg0->triangle, &basis1, &basis2, &basis3) != 0) {
-        func_15145128(&basis1.x, &basis1.x, &magnitude1, &inverse1);
-        func_15145128(&basis2.x, &basis2.x, &magnitude2, &inverse2);
-        func_15145128(&basis3.x, &basis3.x, &magnitude3, &inverse3);
+        vec3Normalize(&basis1.x, &basis1.x, &magnitude1, &inverse1);
+        vec3Normalize(&basis2.x, &basis2.x, &magnitude2, &inverse2);
+        vec3Normalize(&basis3.x, &basis3.x, &magnitude3, &inverse3);
         if (func_15144A74(&basis3, &arg0->normal) < 0.0f) {
             basis3.x = -basis3.x;
             basis3.y = -basis3.y;
@@ -865,10 +865,10 @@ void func_15151A38(Game151A38Config *arg0, u8 arg1, s32 arg2) {
         do {
             yaw = func_150ADA20() % (u32)(arg0->yawRange + 1) + arg0->yawBase;
             pitch = func_150ADA20() % (u32)(arg0->pitchRange + 1) + arg0->pitchBase;
-            sinePitch = func_151423D8(pitch);
-            cosinePitch = func_151423D8(pitch - 64);
-            sineYaw = func_151423D8(yaw);
-            cosineYaw = func_151423D8(yaw - 64);
+            sinePitch = byteAngleSin(pitch);
+            cosinePitch = byteAngleSin(pitch - 64);
+            sineYaw = byteAngleSin(yaw);
+            cosineYaw = byteAngleSin(yaw - 64);
             speed = func_150ADA68() * arg0->speedRange + arg0->speedBase;
             motion.alpha = func_150ADA20() % (u32)(arg0->alphaRange + 1) + arg0->alphaBase;
             spawn.fade = func_150ADA20() % (u32)(arg0->fadeRange + 1) + arg0->fadeBase;
@@ -938,9 +938,9 @@ void func_15151D6C(Game151D6CConfig *arg0, s32 *arg1, f32 *arg2, u32 arg3, u8 ar
     if (func_15144E80(arg0->triangle, &basis1, &basis2, &basis3) == 0) {
         return;
     }
-    func_15145128(&basis1.x, &basis1.x, &magnitude1, &inverse1);
-    func_15145128(&basis2.x, &basis2.x, &magnitude2, &inverse2);
-    func_15145128(&basis3.x, &basis3.x, &magnitude3, &inverse3);
+    vec3Normalize(&basis1.x, &basis1.x, &magnitude1, &inverse1);
+    vec3Normalize(&basis2.x, &basis2.x, &magnitude2, &inverse2);
+    vec3Normalize(&basis3.x, &basis3.x, &magnitude3, &inverse3);
     if (func_15144A74(&basis3, &arg0->normal) < 0.0f) {
         basis3.x = -basis3.x;
         basis3.y = -basis3.y;
@@ -1431,10 +1431,10 @@ void func_15152F70(Game152F70Config *arg0, u8 arg1) {
         do {
             yaw = func_150ADA20() % (u32)(arg0->yawRange + 1) + arg0->yawBase;
             pitch = func_150ADA20() % (u32)(arg0->pitchRange + 1) + arg0->pitchBase;
-            sinePitch = func_151423D8(pitch);
-            cosinePitch = func_151423D8(pitch - 64);
-            sineYaw = func_151423D8(yaw);
-            cosineYaw = func_151423D8(yaw - 64);
+            sinePitch = byteAngleSin(pitch);
+            cosinePitch = byteAngleSin(pitch - 64);
+            sineYaw = byteAngleSin(yaw);
+            cosineYaw = byteAngleSin(yaw - 64);
             speed = func_150ADA68() * arg0->speedRange + arg0->speedBase;
             spawn.fade = func_150ADA20() % (u32)(arg0->fadeRange + 1) + arg0->fadeBase;
             spawn.life = func_150ADA20() % (u32)(arg0->lifeRange + 1) + arg0->lifeBase;
@@ -1514,10 +1514,10 @@ void func_15153298(Game153298Config *arg0, u8 arg1, s32 arg2) {
         do {
             yaw = func_150ADA20() % (u32)(arg0->yawRange + 1) + arg0->yawBase;
             pitch = func_150ADA20() % (u32)(arg0->pitchRange + 1) + arg0->pitchBase;
-            sinePitch = func_151423D8(pitch);
-            cosinePitch = func_151423D8(pitch - 64);
-            sineYaw = func_151423D8(yaw);
-            cosineYaw = func_151423D8(yaw - 64);
+            sinePitch = byteAngleSin(pitch);
+            cosinePitch = byteAngleSin(pitch - 64);
+            sineYaw = byteAngleSin(yaw);
+            cosineYaw = byteAngleSin(yaw - 64);
             speed = func_150ADA68() * arg0->speedRange + arg0->speedBase;
             packet.life = func_150ADA20() % (u32)(arg0->lifeRange + 1) + arg0->lifeBase;
             horizontal = speed * sinePitch;
@@ -1617,10 +1617,10 @@ void func_15153634(Game153634Config *arg0, u8 arg1, u8 arg2, s32 arg3) {
         do {
             yaw = (func_150ADA20() % (u32) (arg0->yawRange + 1)) + arg0->yawBase;
             pitch = (func_150ADA20() % (u32) (arg0->pitchRange + 1)) + arg0->pitchBase;
-            sinePitch = func_151423D8(pitch);
-            cosinePitch = func_151423D8(pitch - 0x40);
-            sineYaw = func_151423D8(yaw);
-            cosineYaw = func_151423D8(yaw - 0x40);
+            sinePitch = byteAngleSin(pitch);
+            cosinePitch = byteAngleSin(pitch - 0x40);
+            sineYaw = byteAngleSin(yaw);
+            cosineYaw = byteAngleSin(yaw - 0x40);
             speed = (func_150ADA68() * arg0->speedRange) + arg0->speedBase;
             packet.life = (func_150ADA20() % (u32) (arg0->lifeRange + 1)) + arg0->lifeBase;
             packet.field10 = (func_150ADA20() % (u32) (arg0->field18 + 1)) + arg0->field14;
@@ -1695,10 +1695,10 @@ void func_151539B4(Game1539B4Config *arg0, u8 arg1) {
         do {
             yaw = func_150ADA20() % (u32)(arg0->yawRange + 1) + arg0->yawBase;
             pitch = func_150ADA20() % (u32)(arg0->pitchRange + 1) + arg0->pitchBase;
-            pitchSin = func_151423D8(pitch);
-            pitchCos = func_151423D8(pitch - 0x40);
-            yawSin = func_151423D8(yaw);
-            radius = func_151423D8(yaw - 0x40);
+            pitchSin = byteAngleSin(pitch);
+            pitchCos = byteAngleSin(pitch - 0x40);
+            yawSin = byteAngleSin(yaw);
+            radius = byteAngleSin(yaw - 0x40);
             p->direction.x = (10.0f * pitchSin) * radius;
             p->direction.y = -10.0f * pitchCos;
             p->direction.z = (10.0f * pitchSin) * yawSin;

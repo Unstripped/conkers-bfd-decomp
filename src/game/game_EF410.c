@@ -500,8 +500,8 @@ void func_150C29F0(GameEF410Emitter *arg0) {
     f32 radius;
 
     angle = func_150ADA20() & 0xFF;
-    waveX = func_151423D8(angle - 0x40);
-    waveZ = func_151423D8(angle);
+    waveX = byteAngleSin(angle - 0x40);
+    waveZ = byteAngleSin(angle);
     position = arg0->field28;
     radius = position[2] * func_150ADA68();
     packet.field20 = 0x6231; packet.field22 = 0x1A4D;
@@ -537,7 +537,7 @@ void func_150C29F0(GameEF410Emitter *arg0) {
 extern f32 frameDelta;
 f32 func_150484A0(f32, f32);
 s32 func_15144B34(s32);
-f32 func_15144C8C(f32, f32);
+f32 angleDifference(f32, f32);
 extern s32 D_80082FA4;
 void *func_10022EC0(void *, const void *, u32);
 void func_1514373C(f32, f32, f32 *, f32 *);
@@ -603,7 +603,7 @@ void func_150C2C00(GameEF410Emitter *arg0) {
             packet.field3C = 0.0f;
             do {
                 angle = func_150ADA68() * angleRange + angleBase;
-                if (func_15144C8C(func_150484A0(vector->x, vector->z), angle) < threshold) {
+                if (angleDifference(func_150484A0(vector->x, vector->z), angle) < threshold) {
                     func_1514373C(angle, func_150ADA68() * D_800A02E4 + D_800A02E8,
                                   &packet.position[0], &packet.position[2]);
                     firstScale = (func_150ADA68() * D_800A02EC + D_800A02F0) * factor;
@@ -676,7 +676,7 @@ s32 func_150C308C(void *arg0) {
             flag = sp1F;
             magnitude = *(f32 *)vector;
             if (D_800A0314 <
-                func_15144C8C(func_150484A0(magnitude,
+                angleDifference(func_150484A0(magnitude,
                                            *(f32 *)(vector + 8)),
                               *(f32 *)((u8 *)arg0 + 0x160))) {
                 flag = 1;

@@ -72,10 +72,10 @@ void func_150124A0(void) {
         for (i = 0; i < 10; i++) {
             yaw = D_8009F920[row].baseAngle + func_150ADA20() % 13U - 0x86;
             pitch = (func_150ADA20() & 0xF) - 10;
-            yawCos = func_151423D8(yaw - 0x40);
-            yawSin = func_151423D8(yaw);
-            pitchCos = func_151423D8(pitch - 0x40);
-            radius = func_151423D8(pitch);
+            yawCos = byteAngleSin(yaw - 0x40);
+            yawSin = byteAngleSin(yaw);
+            pitchCos = byteAngleSin(pitch - 0x40);
+            radius = byteAngleSin(pitch);
             radius = 10.0f * radius;
             dirX = radius * yawCos;
             dirY = -10.0f * pitchCos;

@@ -372,10 +372,10 @@ void func_15148F1C(u8 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4,
     f32 channel3;
     Struct15147DA0 colors;
 
-    channel0 = func_151423D8((u8)arg6);
-    channel1 = func_151423D8((u8)(arg6 - 0x40));
-    channel2 = func_151423D8((u8)arg5);
-    channel3 = func_151423D8((u8)(arg5 - 0x40));
+    channel0 = byteAngleSin((u8)arg6);
+    channel1 = byteAngleSin((u8)(arg6 - 0x40));
+    channel2 = byteAngleSin((u8)arg5);
+    channel3 = byteAngleSin((u8)(arg5 - 0x40));
 
     primary.active = 1;
     primary.enabled = 1;

@@ -295,8 +295,8 @@ typedef struct Game11C2B0Hit {
 } Game11C2B0Hit;
 
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+f32 wrapAngle(f32);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
 s32 func_1505D024(void *, s32, u16, s32);
 extern f32 D_800A181C;
@@ -335,16 +335,16 @@ s32 func_150EF38C(Game11C2B0Beam *arg0) {
         link->direction.x = arg0->end.x - arg0->start.x;
         link->direction.y = arg0->end.y - arg0->start.y;
         link->direction.z = arg0->end.z - arg0->start.z;
-        if (func_15145128(&link->direction.x, &link->direction.x, &link->distance, &link->inverse) != 0) {
+        if (vec3Normalize(&link->direction.x, &link->direction.x, &link->distance, &link->inverse) != 0) {
             link->flags |= 1;
         }
     }
     link->phase10 += D_800A181C * frameDelta;
-    angle = func_15144B68(link->phase10);
+    angle = wrapAngle(link->phase10);
     link->phase10 = angle;
     arg0->width = func_15047D60(angle) * 5.0f + 16.0f;
     link->phase14 += D_800A1820 * frameDelta;
-    angle = func_15144B68(link->phase14);
+    angle = wrapAngle(link->phase14);
     link->phase14 = angle;
     arg0->alpha = func_15047D60(angle) * 25.0f + 230.0f;
     if (link->flags & 1) {

@@ -48,11 +48,11 @@ s32 func_151422DC(s32, void *, s32, s32, s32, void *, s32);
 #ifndef PROTO_SKIP_func_151422F8
 s32 func_151422F8(s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15142314
-void func_15142314(void *, s32, f32 *);
+#ifndef PROTO_SKIP_matrixGetTranslation
+void matrixGetTranslation(void *, s32, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_151423D8
-f32 func_151423D8(u8);
+#ifndef PROTO_SKIP_byteAngleSin
+f32 byteAngleSin(u8);
 #endif
 #ifndef PROTO_SKIP_func_15142444
 void *func_15142444(u8, void *);
@@ -180,17 +180,17 @@ f32 func_15144AA8(s32);
 #ifndef PROTO_SKIP_func_15144B34
 s32 func_15144B34(s32);
 #endif
-#ifndef PROTO_SKIP_func_15144B68
-f32 func_15144B68(f32);
+#ifndef PROTO_SKIP_wrapAngle
+f32 wrapAngle(f32);
 #endif
-#ifndef PROTO_SKIP_func_15144BC8
-f32 func_15144BC8(f32);
+#ifndef PROTO_SKIP_wrapDegrees
+f32 wrapDegrees(f32);
 #endif
 #ifndef PROTO_SKIP_func_15144C2C
 s16 func_15144C2C(s16);
 #endif
-#ifndef PROTO_SKIP_func_15144C8C
-f32 func_15144C8C(f32, f32);
+#ifndef PROTO_SKIP_angleDifference
+f32 angleDifference(f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15144CEC
 s32 func_15144CEC(f32 *, f32 *, f32 *, f32 *, f32 *, u8);
@@ -198,11 +198,11 @@ s32 func_15144CEC(f32 *, f32 *, f32 *, f32 *, f32 *, u8);
 #ifndef PROTO_SKIP_func_15144E80
 s32 func_15144E80(void *, void *, void *, void *);
 #endif
-#ifndef PROTO_SKIP_func_151450B4
-void func_151450B4(void *, void *, void *);
+#ifndef PROTO_SKIP_vec3Cross
+void vec3Cross(void *, void *, void *);
 #endif
-#ifndef PROTO_SKIP_func_15145128
-s32 func_15145128(Vec3f *, Vec3f *, f32 *, f32 *);
+#ifndef PROTO_SKIP_vec3Normalize
+s32 vec3Normalize(Vec3f *, Vec3f *, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_151451F0
 s32 func_151451F0(void *, void *, Vec3f *, f32, f32, Vec3f *, Vec3f *, f32 *, f32 *);

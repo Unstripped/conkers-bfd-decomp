@@ -423,7 +423,7 @@ s32 func_151422F8(s32 unused0, s32 unused1, s32 unused2, s32 unused3, s32 result
 }
 extern u8 D_800C3E90;
 
-void func_15142314(void *matrices, s32 index, f32 *out) {
+void matrixGetTranslation(void *matrices, s32 index, f32 *out) {
     u8 *matrix;
 
     matrix = ((u8 *)matrices) + (index << 6);
@@ -442,7 +442,7 @@ void func_15142314(void *matrices, s32 index, f32 *out) {
 }
 extern f32 D_8009A220[];
 
-f32 func_151423D8(u8 angle) {
+f32 byteAngleSin(u8 angle) {
     u8 quadrant;
     s32 index;
 
@@ -812,7 +812,7 @@ void func_15143134(f32 *offset, f32 *result, s32 matrix) {
         }
     } else {
         D_800DCA00 = 7;
-        func_15142314(matrix, 0, result);
+        matrixGetTranslation(matrix, 0, result);
         D_800DCA00 = 8;
     }
     D_800DCA00 = 0;
@@ -854,8 +854,8 @@ void func_151432BC(Game16EE20Region *emitter, f32 *outX, f32 *outZ, f32 *outTop,
             f32 offsetZ;
 
             angle = emitter->rotation * D_800A5644;
-            cosine = func_151423D8(angle - 0x40);
-            sine = func_151423D8(angle);
+            cosine = byteAngleSin(angle - 0x40);
+            sine = byteAngleSin(angle);
             offsetX = func_150ADA68() * (2.0f * emitter->radiusX) + -emitter->radiusX;
             offsetZ = func_150ADA68() * (2.0f * emitter->radiusZ) + -emitter->radiusZ;
             *outX = emitter->x + (offsetX * sine + offsetZ * cosine);
@@ -872,8 +872,8 @@ void func_151432BC(Game16EE20Region *emitter, f32 *outX, f32 *outZ, f32 *outTop,
             f32 radius;
 
             angle = func_150ADA20() & 0xFF;
-            cosine = func_151423D8(angle - 0x40);
-            sine = func_151423D8(angle);
+            cosine = byteAngleSin(angle - 0x40);
+            sine = byteAngleSin(angle);
             radius = func_150ADA68() * emitter->radiusX;
             *outX = emitter->x + radius * sine;
             *outZ = emitter->z - radius * cosine;
@@ -889,8 +889,8 @@ void func_151432BC(Game16EE20Region *emitter, f32 *outX, f32 *outZ, f32 *outTop,
             f32 radius;
 
             angle = func_150ADA20() & 0xFF;
-            cosine = func_151423D8(angle - 0x40);
-            sine = func_151423D8(angle);
+            cosine = byteAngleSin(angle - 0x40);
+            sine = byteAngleSin(angle);
             radius = func_150ADA68() * emitter->radiusX;
             *outX = emitter->x + radius * sine;
             *outZ = emitter->z - radius * cosine;
@@ -927,7 +927,7 @@ void func_1514373C(f32 angle, f32 radius, f32 *outSine, f32 *outCosine) {
     *outSine = radius * sine;
     *outCosine = radius * cosine;
 }
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 
 void func_15143794(s16 yaw, s16 pitch, f32 radius, void *out) {
     f32 sinYaw;
@@ -939,14 +939,14 @@ void func_15143794(s16 yaw, s16 pitch, f32 radius, void *out) {
     s32 angle0;
     s32 angle1;
 
-    sinYaw = func_151423D8(yaw);
+    sinYaw = byteAngleSin(yaw);
     angle0 = yaw;
     angle0 -= 0x40;
-    cosYaw = func_151423D8(angle0);
-    sinPitch = func_151423D8(pitch);
+    cosYaw = byteAngleSin(angle0);
+    sinPitch = byteAngleSin(pitch);
     angle1 = pitch;
     angle1 -= 0x40;
-    cosPitch = func_151423D8(angle1);
+    cosPitch = byteAngleSin(angle1);
     outY = -radius * cosPitch;
     horizontal = radius * sinPitch;
     *(f32 *)((u8 *)out) = (f32) (horizontal * cosYaw);
@@ -964,10 +964,10 @@ void func_15143874(s16 yaw, f32 radius, f32 *outCosine, f32 *outSine) {
     f32 cosine;
     s32 angle;
 
-    sine = func_151423D8(yaw);
+    sine = byteAngleSin(yaw);
     angle = yaw;
     angle -= 0x40;
-    cosine = func_151423D8(angle);
+    cosine = byteAngleSin(angle);
     *outCosine = radius * cosine;
     *outSine = radius * sine;
 }
@@ -1525,9 +1525,9 @@ void func_1514470C(Game16EE20Region *region, f32 *out) {
 
             radius = func_150ADA68() * radiusX;
             angle = func_150ADA20() & 0xFF;
-            x = func_151423D8(angle - 0x40) * radius;
+            x = byteAngleSin(angle - 0x40) * radius;
             y = func_150ADA68() * height;
-            z = func_151423D8(angle) * radius;
+            z = byteAngleSin(angle) * radius;
             savedX = x;
             mixed = y * cosineX + z * sineX;
             x = x * cosineZ + mixed * sineZ;
@@ -1575,7 +1575,7 @@ s32 func_15144B34(s32 cameraIndex) {
     return (cameraIndex * 0x9A0) + cameras + 0x2F8;
 }
 
-f32 func_15144B68(f32 angle) {
+f32 wrapAngle(f32 angle) {
     f32 period = D_800A56A4;
     {
         f32 wrapped = angle;
@@ -1592,7 +1592,7 @@ f32 func_15144B68(f32 angle) {
         return wrapped;
     }
 }
-f32 func_15144BC8(f32 degrees) {
+f32 wrapDegrees(f32 degrees) {
     f32 wrapped;
 
     wrapped = degrees;
@@ -1626,15 +1626,15 @@ s16 func_15144C2C(s16 value) {
 }
 extern f32 D_800A56A8;
 extern f32 D_800A56AC;
-f32 func_15144B68(f32);
+f32 wrapAngle(f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-f32 func_15144C8C(f32 angleA, f32 angleB) {
+f32 angleDifference(f32 angleA, f32 angleB) {
     f32 delta;
 
-    angleA = func_15144B68(angleA);
-    delta = fabsf(angleA - func_15144B68(angleB));
+    angleA = wrapAngle(angleA);
+    delta = fabsf(angleA - wrapAngle(angleB));
     if (D_800A56A8 < delta) {
         delta = D_800A56AC - delta;
     }
@@ -1679,7 +1679,7 @@ s32 func_15144CEC(f32 *worldPos, f32 *screenPos, f32 *outExtra, f32 *outDepth,
     return 1;
 }
 
-void func_151450B4(void *, void *, void *);
+void vec3Cross(void *, void *, void *);
 
 s32 func_15144E80(void *triangle, void *outPerpendicular, void *outEdge, void *outNormal) {
     typedef struct {
@@ -1725,17 +1725,17 @@ s32 func_15144E80(void *triangle, void *outPerpendicular, void *outEdge, void *o
     second_edge.x = vertices[2].x - vertices[1].x;
     second_edge.y = vertices[2].y - vertices[1].y;
     second_edge.z = vertices[2].z - vertices[1].z;
-    func_151450B4(&first_edge, &second_edge, outNormal);
-    func_151450B4(&first_edge, outNormal, outPerpendicular);
+    vec3Cross(&first_edge, &second_edge, outNormal);
+    vec3Cross(&first_edge, outNormal, outPerpendicular);
     *(TriangleVector *)outEdge = first_edge;
     return 1;
 }
-void func_151450B4(void *lhs, void *rhs, void *out) {
+void vec3Cross(void *lhs, void *rhs, void *out) {
     *(f32 *)((u8 *)out) = (*(f32 *)((u8 *)lhs + 4) * *(f32 *)((u8 *)rhs + 8)) - (*(f32 *)((u8 *)rhs + 4) * *(f32 *)((u8 *)lhs + 8));
     *(f32 *)((u8 *)out + 4) = (*(f32 *)((u8 *)lhs + 8) * *(f32 *)((u8 *)rhs)) - (*(f32 *)((u8 *)rhs + 8) * *(f32 *)((u8 *)lhs));
     *(f32 *)((u8 *)out + 8) = (*(f32 *)((u8 *)lhs) * *(f32 *)((u8 *)rhs + 4)) - (*(f32 *)((u8 *)rhs) * *(f32 *)((u8 *)lhs + 4));
 }
-s32 func_15145128(Vec3f *vec, Vec3f *out,
+s32 vec3Normalize(Vec3f *vec, Vec3f *out,
     f32 *outLength, f32 *outInvLength) {
     f32 magnitude_squared;
     f32 inverse;
@@ -2067,7 +2067,7 @@ s32 func_15145AD8(Vec3f *arg0, Vec3f *arg1,
     second.x = arg1->x;
     second.y = arg1->y * scale;
     second.z = arg1->z;
-    if (func_15145128(&second, &second,
+    if (vec3Normalize(&second, &second,
                       &sp4C, &sp38) == 0) {
         return 0;
     }
@@ -2155,7 +2155,7 @@ void func_15145EA4(f32 **sources, f32 **destinations, s32 matrixAddr, s32 count)
                     output = *outputs;
                     func_150A7960(transform, input[0], input[1], input[2], output, output + 1, output + 2);
                 } else {
-                    func_15142314(matrixAddr, 0, *outputs);
+                    matrixGetTranslation(matrixAddr, 0, *outputs);
                 }
                 count--;
                 inputs++;
@@ -2173,7 +2173,7 @@ void func_15145EA4(f32 **sources, f32 **destinations, s32 matrixAddr, s32 count)
                     output = *outputs;
                     func_150A7960((void *)matrixAddr, input[0], input[1], input[2], output, output + 1, output + 2);
                 } else {
-                    func_15142314(matrixAddr, 0, *outputs);
+                    matrixGetTranslation(matrixAddr, 0, *outputs);
                 }
                 count--;
                 inputs++;
@@ -2254,10 +2254,10 @@ s32 func_15146078(f32 *direction, Vec3f *first,
         first->x = 1.0;
         ((f32 *)first)[first_axis] = 1.0;
         ((f32 *)first)[second_axis] = -direction[0] - direction[first_axis] / direction[second_axis];
-        func_151450B4(first, direction, second);
-        func_151450B4(second, direction, first);
-        func_15145128(first, first, &magnitude, &inverse);
-        func_15145128(second, second, &magnitude, &inverse);
+        vec3Cross(first, direction, second);
+        vec3Cross(second, direction, first);
+        vec3Normalize(first, first, &magnitude, &inverse);
+        vec3Normalize(second, second, &magnitude, &inverse);
     }
     return 1;
 }

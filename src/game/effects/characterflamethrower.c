@@ -104,7 +104,7 @@ typedef struct CharacterFlamethrowerActor {
     char pad20[0x5];
     u8 point_capacity;
     char pad26[0x6];
-    s8 point_count;
+    s8 pointCount;
     s8 point_index;
     s8 point_end;
     char pad2F[0x1];
@@ -1306,10 +1306,10 @@ void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1) {
         do {
             angleA = func_150ADA20();
             angleB = func_150ADA20();
-            cosA = func_151423D8(angleA - 0x40);
-            sinA = func_151423D8(angleA);
-            cosB = func_151423D8(angleB - 0x40);
-            sinB = func_151423D8(angleB);
+            cosA = byteAngleSin(angleA - 0x40);
+            sinA = byteAngleSin(angleA);
+            cosB = byteAngleSin(angleB - 0x40);
+            sinB = byteAngleSin(angleB);
             radius = next->radius * D_800A8AD8;
             packet.life = func_150ADA20() % (style->lifeRange + 1) + style->life;
             packet.start.x = next->position.x + radius * sinB * cosA;
@@ -1408,7 +1408,7 @@ s32 func_15198570(CharacterFlamethrowerActor *flame) {
                 if (flame->point_index == flame->point_capacity) {
                     flame->point_index = 0;
                 }
-                flame->point_count--;
+                flame->pointCount--;
             }
         }
     }
@@ -1460,7 +1460,7 @@ s32 func_151987CC(CharacterFlamethrowerActor *flame) {
                     if (flame->point_index == flame->point_capacity) {
                         flame->point_index = 0;
                     }
-                    flame->point_count--;
+                    flame->pointCount--;
                 }
             }
         }
@@ -1579,7 +1579,7 @@ void func_15198C90(CharacterFlamethrowerActor *actor) {
     f32 (*points)[9] = actor->points;
     u16 sound;
 
-    if (actor->point_count != 0) {
+    if (actor->pointCount != 0) {
         sound = state->jetSound;
         if (sound != 0) {
             func_1000F91C(sound, 0x7FFF, 0, 0, 0,
@@ -1592,7 +1592,7 @@ void func_15198D40(CharacterFlamethrowerActor *actor) {
     CharacterFlamethrowerState *state = actor->state;
     u16 sound;
 
-    if (actor->point_count != 0) {
+    if (actor->pointCount != 0) {
         sound = state->jetSound;
         if (sound != 0) {
             func_100111C8(sound);
@@ -1665,10 +1665,10 @@ void func_15198D88(CharacterFlamethrowerActor *actor, Vec3f *center) {
         angle1 = rnd & 255;
         rnd = func_150ADA20();
         angle2 = rnd & 255;
-        cosine1 = func_151423D8(angle1 - 64);
-        sine1 = func_151423D8(angle1);
-        cosine2 = func_151423D8(angle2 - 64);
-        sine2 = func_151423D8(angle2);
+        cosine1 = byteAngleSin(angle1 - 64);
+        sine1 = byteAngleSin(angle1);
+        cosine2 = byteAngleSin(angle2 - 64);
+        sine2 = byteAngleSin(angle2);
         x = center->x + preset->radius * sine2 * cosine1;
         y = center->y - preset->radius * cosine2;
         z = center->z + preset->radius * sine2 * sine1;
@@ -1773,10 +1773,10 @@ void func_151990AC(CharacterFlamethrowerActor *actor, Vec3f *center) {
         angle1 = rnd & 255;
         rnd = func_150ADA20();
         angle2 = rnd & 255;
-        cosine1 = func_151423D8(angle1 - 64);
-        sine1 = func_151423D8(angle1);
-        cosine2 = func_151423D8(angle2 - 64);
-        sine2 = func_151423D8(angle2);
+        cosine1 = byteAngleSin(angle1 - 64);
+        sine1 = byteAngleSin(angle1);
+        cosine2 = byteAngleSin(angle2 - 64);
+        sine2 = byteAngleSin(angle2);
         x = center->x + preset->radius * sine2 * cosine1;
         y = center->y - preset->radius * cosine2;
         z = center->z + preset->radius * sine2 * sine1;
@@ -2076,7 +2076,7 @@ s32 func_15199A10(CharacterFlamethrowerActor *actor) {
     state = actor->state;
     points = actor->points;
     state->flags150 &= ~0x10;
-    if ((actor->point_count < 2) && (actor->flags1E & 8)) {
+    if ((actor->pointCount < 2) && (actor->flags1E & 8)) {
         return 0;
     }
     if ((state->callback48 != -1) && (D_8008F8C4[state->callback48](actor) == 0)) {
@@ -2096,7 +2096,7 @@ s32 func_15199A10(CharacterFlamethrowerActor *actor) {
     }
     {
         CharacterFlamethrowerAttachment *attachment = (CharacterFlamethrowerAttachment *)state->unk148;
-        if ((attachment != 0) && (actor->point_count >= 2)) {
+        if ((attachment != 0) && (actor->pointCount >= 2)) {
             s32 idx = actor->point_index;
             position = attachment->position;
             head = (CharacterFlamethrowerMovingPoint *)(idx * 0x28 + points);
@@ -2109,7 +2109,7 @@ s32 func_15199A10(CharacterFlamethrowerActor *actor) {
         D_8008F8BC[state->callback38](actor);
     }
     state->flags150 &= ~1;
-    if (actor->point_count > 0) {
+    if (actor->pointCount > 0) {
         actor->last_position = ((CharacterFlamethrowerMovingPoint *)points)[actor->point_index].position;
     } else {
         actor->last_position.x = 0.0f;
@@ -2993,7 +2993,7 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex)
     Vtx_t *vtx;
     u8 curAlpha;
 
-    if (actor->point_count < 2) {
+    if (actor->pointCount < 2) {
         return gdl;
     }
     state = actor->state;
@@ -3247,7 +3247,7 @@ void func_1519BFBC(CharacterFlamethrowerActor *actor) {
     f32 (*points)[10] = actor->points;
     u16 sound;
 
-    if (actor->point_count != 0) {
+    if (actor->pointCount != 0) {
         sound = state->unk130;
         if (sound != 0) {
             func_1000F91C(sound, 0x7FFF, 0, 0, 0,
@@ -3779,7 +3779,7 @@ void func_1519CDB0(CharacterFlamethrowerActor *actor, f32 spacingFraction, s32 e
     state = actor->state;
     points = actor->points;
     previous = actor->position;
-    if (actor->point_count >= 2) {
+    if (actor->pointCount >= 2) {
         f32 interpolated_z;
         total = 0.0f;
         spacing = state->spacing * spacingFraction;

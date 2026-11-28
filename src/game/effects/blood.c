@@ -827,8 +827,8 @@ void *func_151356D4(Blood356D4Position *position, f32 size, f32 arg2, f32 arg3, 
                 f32 distance;
 
                 angle = func_150ADA20() & 0xFF;
-                cosine = func_151423D8(angle - 0x40);
-                sine = func_151423D8(angle);
+                cosine = byteAngleSin(angle - 0x40);
+                sine = byteAngleSin(angle);
                 distance = (func_150ADA68() * 300.0f + 1300.0f) * scale * 0.001f;
                 spark.position.x = position->x + distance * sine;
                 spark.position.y = position->y + distance * cosine;
@@ -1608,7 +1608,7 @@ void func_1513783C(Blood36C3CActor *actor, u8 arg1, s32 arg2) {
     }
     func_15145A50(actor);
 }
-s32 func_15145128(Vec3f *, Vec3f *, f32 *, f32 *);
+s32 vec3Normalize(Vec3f *, Vec3f *, f32 *, f32 *);
 s32 func_15146078(void *, void *, void *);
 
 s32 func_15137C64(Vec3f *start, Vec3f *end, Vec3f *direction,
@@ -1633,7 +1633,7 @@ s32 func_15137C64(Vec3f *start, Vec3f *end, Vec3f *direction,
         direction->x = end->x - start->x;
         direction->y = end->y - start->y;
         direction->z = end->z - start->z;
-        if (func_15145128(direction, direction, &unused0, &unused1) == 0) {
+        if (vec3Normalize(direction, direction, &unused0, &unused1) == 0) {
             return 0;
         }
     } else {

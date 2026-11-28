@@ -203,7 +203,7 @@ s32 func_15141478(u8 *arg0) {
 }
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 
 s32 func_15141564(u8 *arg0) {
     typedef struct {
@@ -222,7 +222,7 @@ s32 func_15141564(u8 *arg0) {
         temp_v1->base + temp_v1->scale * factor;
     temp_v1->value = temp_v1->value + temp_v1->velocity * frameDelta;
     sp18 = temp_v1;
-    temp_v1->value = func_15144B68(temp_v1->value);
+    temp_v1->value = wrapAngle(temp_v1->value);
     return 1;
 }
 s32 func_151415D4(void *arg0) {

@@ -436,8 +436,8 @@ void func_151AE3A8(s32 arg0) {
     actor = ((Game1D9F10Record *)arg0)->field1C;
     model = actor->nested->model;
     angle = func_15143E08((u16 *)actor) - 0x80;
-    cosine = func_151423D8((angle - 0x40) & 0xFF);
-    sine = func_151423D8(angle);
+    cosine = byteAngleSin((angle - 0x40) & 0xFF);
+    sine = byteAngleSin(angle);
     state = actor->nested;
     oldY = actor->y;
     oldX = actor->x;

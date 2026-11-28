@@ -21,8 +21,8 @@ s32 func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-s32 func_15086CBC(s32, f32 *, f32 *, f32 *);
-s32 func_15086D48(s32);
+s32 getPathNodePosition(s32, f32 *, f32 *, f32 *);
+s32 findPathNodeById(s32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern s32 maxPlayerIndex, frameTicks;
@@ -55,7 +55,7 @@ void func_1511EF40(u8 *arg0) {
         *(s16 *)(arg0 + 0x10) = (s32)*(f32 *)(player + 0x14);
         *(s16 *)(arg0 + 0x12) = (s16)*(f32 *)(player + 0x18) + 100;
         *(s16 *)(arg0 + 0x14) = (s32)*(f32 *)(player + 0x1C);
-        func_15086CBC(func_15086D48(0x28), &x, &y, &z);
+        getPathNodePosition(findPathNodeById(0x28), &x, &y, &z);
         motion->dx = (x - *(f32 *)(player + 0x14)) * 0.5f;
         dx = motion->dx;
         motion->dz = (z - *(f32 *)(player + 0x1C)) * 0.5f;

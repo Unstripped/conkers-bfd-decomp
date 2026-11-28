@@ -7,13 +7,13 @@
  */
 
 f32 func_15047D60(f32);                             /* extern */
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 extern f32 frameDelta;
 
 s32 func_151B8B40(void *arg0) {
     *(f32 *)((u8 *)arg0 + 0x3C) = (f32) (*(f32 *)((u8 *)arg0 + 0x48) + (*(f32 *)((u8 *)arg0 + 0x5C) * func_15047D60(*(f32 *)((u8 *)arg0 + 0x44))));
     *(f32 *)((u8 *)arg0 + 0x44) = (f32) ((*(f32 *)((u8 *)arg0 + 0x4C) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x44));
-    *(f32 *)((u8 *)arg0 + 0x44) = func_15144B68(*(f32 *)((u8 *)arg0 + 0x44));
+    *(f32 *)((u8 *)arg0 + 0x44) = wrapAngle(*(f32 *)((u8 *)arg0 + 0x44));
     *(f32 *)((u8 *)arg0 + 0x20) = (f32) ((*(f32 *)((u8 *)arg0 + 0x50) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x20));
     *(f32 *)((u8 *)arg0 + 0x28) = (f32) ((*(f32 *)((u8 *)arg0 + 0x58) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x28));
     return 1;
@@ -33,11 +33,11 @@ void func_151B8BE0(Game1E5FF0MotionState *arg0, void *arg1) {
     arg0->field_44 = (func_15047D60(arg0->field_58) * arg0->field_64) +
                      arg0->field_5C;
     arg0->field_58 += arg0->field_60 * frameDelta;
-    arg0->field_58 = func_15144B68(arg0->field_58);
+    arg0->field_58 = wrapAngle(arg0->field_58);
     func_151D9450(arg0, arg1);
 }
 /* Call context: func_15047D60: unique active declaration in the allowed source */
-/* Call context: func_15144B68: unique active declaration in the allowed source */
+/* Call context: wrapAngle: unique active declaration in the allowed source */
 
 s32 func_151B8C54(u8 *arg0) {
     u8 *temp_v1;
@@ -45,13 +45,13 @@ s32 func_151B8C54(u8 *arg0) {
     temp_v1 = (void *)(arg0 + 0x120);
     *(f32 *)((u8 *)arg0 + 0x58) = (f32) (*(f32 *)((u8 *)temp_v1 + 0x14) + (*(f32 *)((u8 *)temp_v1 + 0x28) * func_15047D60(*(f32 *)((u8 *)arg0 + 0x130))));
     *(f32 *)((u8 *)temp_v1 + 0x10) = (f32) ((*(f32 *)((u8 *)temp_v1 + 0x18) * frameDelta) + *(f32 *)((u8 *)temp_v1 + 0x10));
-    *(f32 *)((u8 *)temp_v1 + 0x10) = func_15144B68(*(f32 *)((u8 *)temp_v1 + 0x10));
+    *(f32 *)((u8 *)temp_v1 + 0x10) = wrapAngle(*(f32 *)((u8 *)temp_v1 + 0x10));
     *(f32 *)temp_v1 = (f32) ((*(f32 *)((u8 *)temp_v1 + 0x1C) * frameDelta) + *(f32 *)temp_v1);
     *(f32 *)((u8 *)temp_v1 + 8) = (f32) ((*(f32 *)((u8 *)temp_v1 + 0x24) * frameDelta) + *(f32 *)((u8 *)temp_v1 + 8));
     return 1;
 }
 /* Call context: func_15047D60: unique active declaration in the allowed source */
-/* Call context: func_15144B68: unique active declaration in the allowed source */
+/* Call context: wrapAngle: unique active declaration in the allowed source */
 
 s32 func_151B8CFC(u8 *arg0) {
     u8 *temp_v1;
@@ -59,7 +59,7 @@ s32 func_151B8CFC(u8 *arg0) {
     temp_v1 = (void *)(arg0 + 0x110);
     *(f32 *)((u8 *)arg0 + 0x38) = (f32) (*(f32 *)temp_v1 + (*(f32 *)((u8 *)temp_v1 + 4) * func_15047D60(*(f32 *)((u8 *)arg0 + 0x118))));
     *(f32 *)((u8 *)temp_v1 + 8) = (f32) ((*(f32 *)((u8 *)temp_v1 + 0xC) * frameDelta) + *(f32 *)((u8 *)temp_v1 + 8));
-    *(f32 *)((u8 *)temp_v1 + 8) = func_15144B68(*(f32 *)((u8 *)temp_v1 + 8));
+    *(f32 *)((u8 *)temp_v1 + 8) = wrapAngle(*(f32 *)((u8 *)temp_v1 + 8));
     *(f32 *)((u8 *)arg0 + 0x40) = (f32) ((*(f32 *)((u8 *)temp_v1 + 0x10) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x40));
     *(f32 *)((u8 *)arg0 + 0x48) = (f32) ((*(f32 *)((u8 *)temp_v1 + 0x18) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x48));
     return 1;

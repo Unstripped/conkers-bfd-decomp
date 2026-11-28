@@ -95,10 +95,10 @@ s32 func_150B3C0C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     f32 temp_fv1;
     GameE0F60Particle particle;
 
-    sp6C = func_151423D8((u8)(arg9 - 0x40));
-    sp68 = func_151423D8((u8)arg9);
-    sp64 = func_151423D8((u8)(arg8 - 0x40));
-    temp_fv1 = func_151423D8((u8)arg8);
+    sp6C = byteAngleSin((u8)(arg9 - 0x40));
+    sp68 = byteAngleSin((u8)arg9);
+    sp64 = byteAngleSin((u8)(arg8 - 0x40));
+    temp_fv1 = byteAngleSin((u8)arg8);
     temp_fv1 = 10.0f * temp_fv1;
     particle.position[0] = arg2;
     particle.position[1] = arg3;

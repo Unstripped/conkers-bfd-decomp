@@ -293,7 +293,7 @@ void *func_150D2D6C(GameFFBA0Beam *arg0, s16 arg1) {
 }
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 
 s32 func_150D317C(u8 *arg0) {
     u8 *temp_s0;
@@ -301,8 +301,8 @@ s32 func_150D317C(u8 *arg0) {
     *(f32 *)(arg0 + 0x128) += *(f32 *)(arg0 + 0x130) * frameDelta;
     *(f32 *)(arg0 + 0x12C) += *(f32 *)(arg0 + 0x134) * frameDelta;
     temp_s0 = (void *)(arg0 + 0x110);
-    *(f32 *)((u8 *)temp_s0 + 0x18) = func_15144B68(*(f32 *)((u8 *)arg0 + 0x128));
-    *(f32 *)((u8 *)temp_s0 + 0x1C) = func_15144B68(*(f32 *)((u8 *)temp_s0 + 0x1C));
+    *(f32 *)((u8 *)temp_s0 + 0x18) = wrapAngle(*(f32 *)((u8 *)arg0 + 0x128));
+    *(f32 *)((u8 *)temp_s0 + 0x1C) = wrapAngle(*(f32 *)((u8 *)temp_s0 + 0x1C));
     *(f32 *)temp_s0 = *(f32 *)(temp_s0 + 8) + *(f32 *)(temp_s0 + 0x10) * func_15047D60(*(f32 *)(temp_s0 + 0x18));
     *(f32 *)((u8 *)temp_s0 + 4) = *(f32 *)(temp_s0 + 0xC) + *(f32 *)(temp_s0 + 0x14) * func_15047D60(*(f32 *)(temp_s0 + 0x1C));
     *(f32 *)((u8 *)temp_s0 + 0x28) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x28) - frameDelta);

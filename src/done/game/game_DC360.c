@@ -57,10 +57,10 @@ void func_150AEEB0(void *arg0, u8 arg1) {
         do {
             angle = func_150ADA20() & 0xFF;
             pitch = -(func_150ADA20() % 21U + 0x28);
-            sinPitch = func_151423D8(pitch);
-            cosPitch = func_151423D8(pitch - 0x40);
-            sinAngle = func_151423D8(angle);
-            cosAngle = func_151423D8(angle - 0x40);
+            sinPitch = byteAngleSin(pitch);
+            cosPitch = byteAngleSin(pitch - 0x40);
+            sinAngle = byteAngleSin(angle);
+            cosAngle = byteAngleSin(angle - 0x40);
             speed = func_150ADA68() * 5.0f + 10.0f;
             spawn.x = *(f32 *)((u8 *)arg0 + 0x14) + 100.0f * cosAngle;
             spawn.y = *(f32 *)((u8 *)arg0 + 0x18) + 15.0f * func_150ADA68();

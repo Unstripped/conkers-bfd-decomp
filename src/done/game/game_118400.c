@@ -26,7 +26,7 @@ s32 func_150EAF50(f32 *arg0, u8 *arg1, void *arg2, u8 arg3) {
     } else {
         var_a1 = 0x1D;
     }
-    func_15142314(*(void **)(arg1 + 0x1D4), var_a1, arg0);
+    matrixGetTranslation(*(void **)(arg1 + 0x1D4), var_a1, arg0);
     if (arg2 == 0) {
         return 1;
     }

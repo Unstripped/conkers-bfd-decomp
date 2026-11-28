@@ -204,8 +204,8 @@ void func_1514AB5C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4,
         particle.field44 = 0.7f;
         do {
             angle = func_150ADA20() & 0xFF;
-            sine = func_151423D8(angle - 0x40);
-            cosine = func_151423D8(angle);
+            sine = byteAngleSin(angle - 0x40);
+            cosine = byteAngleSin(angle);
             radius = func_150ADA68() * arg3;
             xScale = func_150ADA68() * arg6 + arg5;
             yScale = func_150ADA68();

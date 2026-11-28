@@ -7,7 +7,7 @@
 
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);
+f32 wrapAngle(f32);
 extern f32 frameDelta;
 
 typedef struct Game11F890Wave {
@@ -22,13 +22,13 @@ s32 func_150F23E0(u8 *arg0) {
     Game11F890Wave *wave = (Game11F890Wave *)(arg0 + 0x170);
     *(f32 *)(arg0 + 0x20) = wave->amplitude_x * func_15047D60(wave->phase_x);
     *(f32 *)(arg0 + 0x28) = wave->amplitude_z * func_15047D60(wave->phase_z);
-    wave->phase_x = func_15144B68(wave->phase_x + wave->rate_x * frameDelta);
-    wave->phase_z = func_15144B68(wave->phase_z + wave->rate_z * frameDelta);
+    wave->phase_x = wrapAngle(wave->phase_x + wave->rate_x * frameDelta);
+    wave->phase_z = wrapAngle(wave->phase_z + wave->rate_z * frameDelta);
     return 1;
 }
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 
 s32 func_150F2480(u8 *arg0) {
     u8 *temp_s0;
@@ -38,8 +38,8 @@ s32 func_150F2480(u8 *arg0) {
     temp_s0 += 0xF8;
     *(f32 *)((u8 *)temp_s0 + 0x24) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x10) * func_15047D60(*(f32 *)((u8 *)temp_s0 + 0)));
     *(f32 *)((u8 *)temp_s0 + 0x28) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x14) * func_15047D60(*(f32 *)((u8 *)temp_s0 + 4)));
-    *(f32 *)((u8 *)temp_s0 + 0) = func_15144B68((*(f32 *)((u8 *)temp_s0 + 8) * frameDelta) + *(f32 *)((u8 *)temp_s0 + 0));
-    *(f32 *)((u8 *)temp_s0 + 4) = func_15144B68((*(f32 *)((u8 *)temp_s0 + 0xC) * frameDelta) + *(f32 *)((u8 *)temp_s0 + 4));
+    *(f32 *)((u8 *)temp_s0 + 0) = wrapAngle((*(f32 *)((u8 *)temp_s0 + 8) * frameDelta) + *(f32 *)((u8 *)temp_s0 + 0));
+    *(f32 *)((u8 *)temp_s0 + 4) = wrapAngle((*(f32 *)((u8 *)temp_s0 + 0xC) * frameDelta) + *(f32 *)((u8 *)temp_s0 + 4));
     return 1;
 }
 void func_150A7790(void *, s32);

@@ -120,8 +120,8 @@ void func_151A5660(u8 *arg0) {
                 f32 z;
 
                 angle = emitter->region->rotation * 0.7111111f;
-                cosine = func_151423D8(angle - 0x40);
-                sine = func_151423D8(angle);
+                cosine = byteAngleSin(angle - 0x40);
+                sine = byteAngleSin(angle);
                 x = func_150ADA68() * (2.0f * emitter->region->radiusX) + -emitter->region->radiusX;
                 z = func_150ADA68() * (2.0f * emitter->region->radiusZ) + -emitter->region->radiusZ;
                 particle.position.x = emitter->region->x + (x * sine + z * cosine);
@@ -136,8 +136,8 @@ void func_151A5660(u8 *arg0) {
                 f32 x;
 
                 angle = func_150ADA20() & 0xFF;
-                cosine = func_151423D8(angle - 0x40);
-                sine = func_151423D8(angle);
+                cosine = byteAngleSin(angle - 0x40);
+                sine = byteAngleSin(angle);
                 x = func_150ADA68() * emitter->region->radiusX;
                 particle.position.x = emitter->region->x + x * sine;
                 particle.position.z = emitter->region->z - x * cosine;
@@ -151,8 +151,8 @@ void func_151A5660(u8 *arg0) {
                 f32 x;
 
                 angle = func_150ADA20() & 0xFF;
-                cosine = func_151423D8(angle - 0x40);
-                sine = func_151423D8(angle);
+                cosine = byteAngleSin(angle - 0x40);
+                sine = byteAngleSin(angle);
                 x = func_150ADA68() * emitter->region->radiusX;
                 particle.position.x = emitter->region->x + x * sine;
                 particle.position.z = emitter->region->z - x * cosine;

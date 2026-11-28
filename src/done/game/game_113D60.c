@@ -227,8 +227,8 @@ void func_150E6FAC(f32 *arg0, u8 *arg1) {
 
         radius = func_150ADA68() * 100.0f + 80.0f;
         angle = func_150ADA20() & 0xFF;
-        cosine = func_151423D8(angle - 0x40);
-        sine = func_151423D8(angle);
+        cosine = byteAngleSin(angle - 0x40);
+        sine = byteAngleSin(angle);
         node = *(u8 **)((u8 *)model + 0x10);
         arg0[0] = *(f32 *)(node + 0x38) * -80.0f + *(f32 *)(arg1 + 0x14) + cosine * radius;
         arg0[1] = *(f32 *)(node + 0x3C) * -80.0f + *(f32 *)(arg1 + 0x18) + 100.0f;

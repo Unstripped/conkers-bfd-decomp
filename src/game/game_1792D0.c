@@ -10,7 +10,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1514BE20 CURRENT (2151) */
 void func_1514BE20(u8 *arg0) {
@@ -38,7 +38,7 @@ void func_1514BE20(u8 *arg0) {
     vectors.delta.y = vectors.interpolated.y - *(f32 *)(arg0 + 0x38);
     vectors.delta.z = vectors.interpolated.z - *(f32 *)(arg0 + 0x3C);
 
-    if (func_15145128(&vectors.delta.x, &vectors.delta.x, &sp34, &sp30) != 0) {
+    if (vec3Normalize(&vectors.delta.x, &vectors.delta.x, &sp34, &sp30) != 0) {
         *(f32 *)(arg0 + 0x40) = *(f32 *)(arg0 + 0x34) + (vectors.delta.x * 100.0f);
         *(f32 *)(arg0 + 0x44) = *(f32 *)(arg0 + 0x38) + (vectors.delta.y * 100.0f);
         *(f32 *)(arg0 + 0x48) = *(f32 *)(arg0 + 0x3C) + (vectors.delta.z * 100.0f);

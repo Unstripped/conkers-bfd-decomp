@@ -136,10 +136,10 @@ s32 func_151A0C0C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     f32 speed;
 
     angle = (func_150ADA20() % 15U) - 0x3F;
-    sinAngle = func_151423D8((u8)angle);
-    cosAngle = func_151423D8((u8)(angle - 0x40));
-    sinHeading = func_151423D8(arg8);
-    cosHeading = func_151423D8((u8)(arg8 - 0x40));
+    sinAngle = byteAngleSin((u8)angle);
+    cosAngle = byteAngleSin((u8)(angle - 0x40));
+    sinHeading = byteAngleSin(arg8);
+    cosHeading = byteAngleSin((u8)(arg8 - 0x40));
     speed = (func_150ADA68() * D_800A8D14) + D_800A8D18;
     horizontalSpeed = speed * sinAngle;
     particle.velocityX = (s32)(horizontalSpeed * cosHeading);

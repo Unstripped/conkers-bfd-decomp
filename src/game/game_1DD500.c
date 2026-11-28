@@ -586,7 +586,7 @@ void *func_151B14AC(u8 *arg0, s16 arg1) {
     *(s16 *)((u8 *)vertices + 0x36) = 0;
     return base;
 }
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 
 s32 func_151B1828(u8 *arg0) {
     u8 angle;
@@ -597,8 +597,8 @@ s32 func_151B1828(u8 *arg0) {
     arg0[0x120] += *(s8 *)(arg0 + 0x122) * frameTicks;
     arg0[0x121] += *(s8 *)(arg0 + 0x123) * frameTicks;
     angle = arg0[0x120] - 0x40;
-    first = func_151423D8(angle);
-    second = func_151423D8(state[0x11] - 0x40);
+    first = byteAngleSin(angle);
+    second = byteAngleSin(state[0x11] - 0x40);
     *(f32 *)(arg0 + 0x2C) += ((*(f32 *)(state + 0x14) + *(f32 *)(state + 0x1C) * first) - *(f32 *)(arg0 + 0x2C)) * 0.5f;
     *(f32 *)(arg0 + 0x30) += ((*(f32 *)(state + 0x18) + *(f32 *)(state + 0x20) * second) - *(f32 *)(arg0 + 0x30)) * 0.5f;
     return 1;

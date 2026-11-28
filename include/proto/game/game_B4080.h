@@ -3,8 +3,8 @@
 #define PROTO_GAME_GAME_B4080_H
 #include "types.h"
 struct GameB4080SearchActor;
-#ifndef PROTO_SKIP_func_15086BD0
-f32 func_15086BD0(s32, s32);
+#ifndef PROTO_SKIP_pathNodeDistance
+f32 pathNodeDistance(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15086C68
 void func_15086C68(void);
@@ -12,11 +12,11 @@ void func_15086C68(void);
 #ifndef PROTO_SKIP_func_15086C70
 void func_15086C70(s32);
 #endif
-#ifndef PROTO_SKIP_func_15086CBC
-s32 func_15086CBC(s32, f32 *, f32 *, f32 *);
+#ifndef PROTO_SKIP_getPathNodePosition
+s32 getPathNodePosition(s32, f32 *, f32 *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_15086D48
-s32 func_15086D48(s32);
+#ifndef PROTO_SKIP_findPathNodeById
+s32 findPathNodeById(s32);
 #endif
 #ifndef PROTO_SKIP_func_150870D0
 void func_150870D0(s32, s32, s32);
@@ -60,8 +60,8 @@ s8 func_150882B0(s32);
 #ifndef PROTO_SKIP_func_150882E4
 s32 func_150882E4(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1508855C
-s32 func_1508855C(s32);
+#ifndef PROTO_SKIP_findProgressEntry
+s32 findProgressEntry(s32);
 #endif
 #ifndef PROTO_SKIP_func_150885EC
 void func_150885EC(s32, s32);
@@ -78,8 +78,8 @@ s32 func_150887F8(void);
 #ifndef PROTO_SKIP_func_15088824
 void func_15088824(void *);
 #endif
-#ifndef PROTO_SKIP_func_15088A08
-s32 func_15088A08(void *, f32);
+#ifndef PROTO_SKIP_advanceProgressEntry
+s32 advanceProgressEntry(void *, f32);
 #endif
 #ifndef PROTO_SKIP_func_15088D58
 void func_15088D58(struct GameB4080SearchActor *);

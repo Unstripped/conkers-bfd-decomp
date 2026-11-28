@@ -182,10 +182,10 @@ void func_15189A00(Game1B6DB0Effect *arg0) {
                     yaw = effect->field10 - func_150ADA20() % (u32)(effect->field12 * 2 + 1) - -effect->field12;
                     pitch = func_150ADA20() % (u32)(effect->field16 + 1) + effect->field14;
                     speed = func_150ADA68() * effect->field34 + effect->field30;
-                    sinYaw = func_151423D8(yaw);
-                    cosYaw = func_151423D8(yaw - 0x40);
-                    sinPitch = func_151423D8(pitch);
-                    cosPitch = func_151423D8(pitch - 0x40);
+                    sinYaw = byteAngleSin(yaw);
+                    cosYaw = byteAngleSin(yaw - 0x40);
+                    sinPitch = byteAngleSin(pitch);
+                    cosPitch = byteAngleSin(pitch - 0x40);
                     horizontal = speed * sinPitch;
                     motion.vx = horizontal * cosYaw;
                     motion.vy = -speed * cosPitch;

@@ -647,7 +647,7 @@ s32 func_151332DC(Game15F680TransformState *arg0) {
     }
     arg0->phase149 += (s32)(576.0f * arg0->field144) * frameTicks;
     if (arg0->phase149 < 0x80) {
-        amplitude = func_151423D8((u8)(arg0->phase149 - 0x40));
+        amplitude = byteAngleSin((u8)(arg0->phase149 - 0x40));
         amplitude = (1.0f - arg0->field14) * (1.0f - arg0->field144) * amplitude;
         if (arg0->flags148 & 8) {
             arg0->field2C *= 1.0f + amplitude;
@@ -656,8 +656,8 @@ s32 func_151332DC(Game15F680TransformState *arg0) {
             arg0->field3C = arg0->origin[1] - amplitude * arg0->field10;
         }
         if (arg0->flags148 & 0x10) {
-            cosine = func_151423D8((u8)(arg0->angle14A - 0x40));
-            sine = func_151423D8((u8)arg0->angle14A);
+            cosine = byteAngleSin((u8)(arg0->angle14A - 0x40));
+            sine = byteAngleSin((u8)arg0->angle14A);
             arg0->field2C *= 1.0f - amplitude;
             arg0->field30 *= 1.0f + amplitude;
             arg0->field34 *= 1.0f - amplitude;

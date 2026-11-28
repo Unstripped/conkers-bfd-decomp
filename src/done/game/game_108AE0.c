@@ -67,8 +67,8 @@ void *func_150DB714(Game108AE0Owner *owner, s16 bufferIndex) {
     }
     angle = (s32)(*(owner->values.data[1]) * D_800A0BF0);
     values = (Game108AE0Values *)((u8 *)owner + 0x110);
-    sine = func_151423D8((u8)angle);
-    cosine = func_151423D8((u8)(angle - 0x40));
+    sine = byteAngleSin((u8)angle);
+    cosine = byteAngleSin((u8)(angle - 0x40));
     offsetX = *values->data[2] * sine;
     offsetZ = -*values->data[2] * cosine;
     ((Game108AE0Vertex *)vertices)[0].x = (s32)(values->data[0][0] + offsetX);

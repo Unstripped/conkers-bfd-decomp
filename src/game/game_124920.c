@@ -12,7 +12,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 struct Game1F1F60Hit;
 s32 func_151C4B0C(struct Game1F1F60Hit *, struct Game1F1F60Hit *, Vec3f *, Vec3f *, f32 *, f32, u8, Vec3f *,
                   Vec3f *, u8 *, u8, f32, void *, s8, u8, u8, s32, u8);
@@ -44,13 +44,13 @@ void func_150F7470(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s32
     packet[0x7C + 0xB0] = arg15;
     if (arg2 != 0 && arg3 != NULL) {
         if (!useTarget) {
-            if (func_15145128(&arg3->x, &targetDir.x, NULL, NULL) == 0) {
+            if (vec3Normalize(&arg3->x, &targetDir.x, NULL, NULL) == 0) {
                 return;
             }
             useTarget = 1;
         }
     } else if (arg1 != NULL) {
-        if (func_15145128(&arg1->x, &sourceDir.x, NULL, NULL) == 0) {
+        if (vec3Normalize(&arg1->x, &sourceDir.x, NULL, NULL) == 0) {
             return;
         }
         useSource = 1;
@@ -122,7 +122,7 @@ void func_150F7470(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s32
 #pragma GLOBAL_ASM("asm/nonmatchings/game_124920/func_150F78B4.s")
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                     /* extern */
+f32 wrapAngle(f32);                     /* extern */
 extern f32 D_800A1BD8;
 extern f32 frameDelta;
 
@@ -134,7 +134,7 @@ s32 func_150F7E20(u8 *arg0) {
     value = state[9] + state[10] * func_15047D60(state[7]);
     *(f32 *)(arg0 + 0x30) = value;
     *(f32 *)(arg0 + 0x2C) = value;
-    state[7] = func_15144B68(state[8] * frameDelta + state[7]);
+    state[7] = wrapAngle(state[8] * frameDelta + state[7]);
     state[6] -= frameDelta;
     if (state[6] < 0.0f) {
         return 0;
@@ -237,7 +237,6 @@ typedef struct GameF81BCMotion {
     f32 phase, rate, amplitude, offset, scale;
 } GameF81BCMotion;
 
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
 s32 func_15146078(void *, void *, void *);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern f32 D_800A1BE0, D_800A1BE4, D_800A1BE8, D_800A1BEC;
@@ -276,7 +275,7 @@ s32 func_150F81BC(void *arg0) {
     delta.y = *(f32 *)((u8 *)(arg0) + 0x3C) - *(f32 *)((u8 *)(arg0) + 0x178);
     delta.z = *(f32 *)((u8 *)(arg0) + 0x40) - *(f32 *)((u8 *)(arg0) + 0x17C);
     *(f32 *)((u8 *)(arg0) + 0x180) = (f32) (*(f32 *)((u8 *)(arg0) + 0x180) + frameDelta);
-    if (func_15145128(&delta.x, &normal.x, &length, &inverseLength) != 0) {
+    if (vec3Normalize(&delta.x, &normal.x, &length, &inverseLength) != 0) {
         temp_s0 = (u8 *) arg0 + 0x170;
         stepY = normal.y * 20.0f;
         stepZ = normal.z * 20.0f;

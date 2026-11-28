@@ -27,7 +27,7 @@ typedef struct Game1F1CD0Actor {
 
 f32 func_15047D60(f32);
 f32 func_150ADA68(void);
-f32 func_15144B68(f32);
+f32 wrapAngle(f32);
 void *func_151C229C(Vec3f *, Vec3f *, s32, Vec3f *, u8, s32, f32, f32, f32, f32, f32, u8, u8 *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
 extern f32 frameDelta;
 
@@ -81,8 +81,8 @@ void func_151C4820(Game1F1CD0Actor *arg0) {
             time -= timeStep;
             emission->remaining -= 1.0f;
         } while (1.0f < emission->remaining);
-        emission->phaseX = func_15144B68(phaseX);
-        emission->phaseY = func_15144B68(phaseY);
+        emission->phaseX = wrapAngle(phaseX);
+        emission->phaseY = wrapAngle(phaseY);
         emission->time = time;
     }
 }

@@ -401,11 +401,11 @@ void func_151317C8(void *arg0) {
 s32 func_15131814(s32 arg0, s32 arg1) {
     return 0;
 }
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 
 void func_15131828(void *arg0, void *arg1, void *arg2, void *arg3) {
-    *(f32 *)((u8 *)arg0 + 0x4C) = *(f32 *)((u8 *)arg1 + 0) * func_151423D8(*(u8 *)((u8 *)arg2 + 0) - 0x40);
-    *(f32 *)((u8 *)arg0 + 0x54) = *(f32 *)((u8 *)arg1 + 4) * func_151423D8(*(u8 *)((u8 *)arg2 + 1) - 0x40);
+    *(f32 *)((u8 *)arg0 + 0x4C) = *(f32 *)((u8 *)arg1 + 0) * byteAngleSin(*(u8 *)((u8 *)arg2 + 0) - 0x40);
+    *(f32 *)((u8 *)arg0 + 0x54) = *(f32 *)((u8 *)arg1 + 4) * byteAngleSin(*(u8 *)((u8 *)arg2 + 1) - 0x40);
     *(u8 *)((u8 *)arg2 + 0) += *(u8 *)((u8 *)arg3 + 0) * frameTicks;
     *(u8 *)((u8 *)arg2 + 1) += *(u8 *)((u8 *)arg3 + 1) * frameTicks;
 }
@@ -537,13 +537,13 @@ void func_15131C2C(void *arg0, s32 arg1, u8 arg2) {
         }
     }
 }
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 
 void func_15131C84(s16 *arg0, s16 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
     ((u8 *)arg0)[0] += ((s8 *)arg1)[0] * frameTicks;
     ((u8 *)arg0)[1] += ((s8 *)arg1)[1] * frameTicks;
-    *(f32 *)arg4 = *(f32 *)&arg2 + ((f32 *)arg3)[0] * func_151423D8(((u8 *)arg0)[0] - 0x40);
-    *(f32 *)arg5 = *(f32 *)&arg2 + ((f32 *)arg3)[1] * func_151423D8(((u8 *)arg0)[1] - 0x40);
+    *(f32 *)arg4 = *(f32 *)&arg2 + ((f32 *)arg3)[0] * byteAngleSin(((u8 *)arg0)[0] - 0x40);
+    *(f32 *)arg5 = *(f32 *)&arg2 + ((f32 *)arg3)[1] * byteAngleSin(((u8 *)arg0)[1] - 0x40);
 }
 typedef struct {
     s32 field_0;

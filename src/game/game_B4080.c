@@ -33,7 +33,7 @@ extern u8 *D_800D2350;
 
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-f32 func_15086BD0(s32 nodeA, s32 nodeB) {
+f32 pathNodeDistance(s32 nodeA, s32 nodeB) {
     f32 dy;
     f32 dz;
     f32 dx;
@@ -69,7 +69,7 @@ void func_15086C70(s32 node) {
 }
 extern s16 D_80087290;
 
-s32 func_15086CBC(s32 node, f32 *outX, f32 *outY, f32 *outZ) {
+s32 getPathNodePosition(s32 node, f32 *outX, f32 *outY, f32 *outZ) {
     s32 offset;
 
     if ((node < 0) || (node >= D_80087290)) {
@@ -82,7 +82,7 @@ s32 func_15086CBC(s32 node, f32 *outX, f32 *outY, f32 *outZ) {
     return 1;
 }
 
-s32 func_15086D48(s32 id) {
+s32 findPathNodeById(s32 id) {
     s32 i;
 
     for (i = 0; i < D_80087290; i++) {
@@ -217,7 +217,7 @@ void func_150870D0(s32 arg0, s32 arg1, s32 arg2) {
 
     none = 255;
     D_800872A0 = 0;
-    start = func_15086D48(arg0);
+    start = findPathNodeById(arg0);
     if (start == 255) {
         return;
     }
@@ -610,7 +610,7 @@ void *func_150883B0(s32 arg0, s32 arg1, f32 *arg2, s32 *arg3) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_150883B0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_150883B0.s")
 
-s32 func_1508855C(s32 actorAddr) {
+s32 findProgressEntry(s32 actorAddr) {
     s32 index;
     s32 i;
 
@@ -676,7 +676,7 @@ void func_15088780(s32 actorAddr) {
     s32 index;
 
     if (D_800872A0 != 0) {
-        index = func_1508855C(actorAddr);
+        index = findProgressEntry(actorAddr);
         *(s8 *)((u8 *)(D_800872A0 + (index * 0x84)) + 0x31) = 0;
         D_800D2394 &= ~(1 << (index - D_800D2398));
     }
@@ -818,7 +818,7 @@ extern s8 D_800D2390, D_800E0BE7;
 extern s16 D_800E0C10[];
 extern s32 D_800E0C18[];
 
-s32 func_15088A08(void *arg0, f32 advance) {
+s32 advanceProgressEntry(void *arg0, f32 advance) {
     GameB4080ProgressEntry *entry = arg0;
     f32 phase;
     s16 *best;
@@ -925,7 +925,7 @@ s32 func_15088A08(void *arg0, f32 advance) {
 void func_15088F30(f32 *, f32 *, f32 *, f32 *);
 f32 func_150497E0(f32 *, s32, f32);
 f32 func_150498A4(f32 *, s32, f32, f32 *);
-f32 func_15144BC8(f32);
+f32 wrapDegrees(f32);
 extern f32 D_8009DA04;
 
 void func_15088D58(GameB4080SearchActor *actor) {
@@ -946,7 +946,7 @@ void func_15088D58(GameB4080SearchActor *actor) {
     int tmp1;
     tmp1 = 0xFF;
 
-    index = func_1508855C((s32)actor);
+    index = findProgressEntry((s32)actor);
     if (index >= 0) {
         entry = (GameB4080SearchEntry *)(D_800872A0 + index * 0x84);
         entry->value0 = 0.5f;
@@ -968,7 +968,7 @@ void func_15088D58(GameB4080SearchActor *actor) {
                 cursor++;
             } while (i != 5);
             if (again != 0) {
-                func_15088A08(entry, 1.0f);
+                advanceProgressEntry(entry, 1.0f);
             }
         } while (again != 0);
         entry->phase8 = 0.0f;
@@ -976,7 +976,7 @@ void func_15088D58(GameB4080SearchActor *actor) {
         actor->field14 = func_150498A4(xs, 0, entry->phase8, &x_derivative);
         actor->field18 = func_150497E0(ys, 0, entry->phase8);
         actor->field1C = func_150498A4(zs, 0, entry->phase8, &z_derivative);
-        angle = func_15144BC8((f32)(func_1505A630(entry->direction10, entry->directionC, 0) + 0x8000) * 0.005493164f);
+        angle = wrapDegrees((f32)(func_1505A630(entry->direction10, entry->directionC, 0) + 0x8000) * 0.005493164f);
         actor->angle40 = angle;
         rotation = (s32)(short)(s32)(angle * D_8009DA04) - 0x4000;
         actor->rotation7A = rotation;
@@ -1182,9 +1182,9 @@ void func_150896EC(void *entry, void *actor, s32 arg2) {
     valid = 0;
     for (i = 0; i < 4; i++) {
         if (((GameB4080RailEntry *)entry)->nodes[i] != 0xFF) {
-            func_15086CBC(((GameB4080RailEntry *)entry)->nodes[i], &xs[i], &ys[i], &zs[i]);
+            getPathNodePosition(((GameB4080RailEntry *)entry)->nodes[i], &xs[i], &ys[i], &zs[i]);
             valid = 1;
-            func_15086CBC(func_1508907C(((GameB4080RailEntry *)entry)->nodes[i], 4, 0xFF, 0), &xs2[i], &ys2[i], &zs2[i]);
+            getPathNodePosition(func_1508907C(((GameB4080RailEntry *)entry)->nodes[i], 4, 0xFF, 0), &xs2[i], &ys2[i], &zs2[i]);
         } else if (valid == 1) {
             valid = 0;
             angle = ((GameB4080RailActor *)actor)->angle * 0.01745;

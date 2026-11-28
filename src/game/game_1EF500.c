@@ -73,7 +73,7 @@ void func_151C436C(s32, void *, s32);
 u8 func_151C43E0(void *, u8 *, f32);
 void func_151C4510(void *, void *, f32);
 s32 func_151C455C(s32, u8 *, f32);
-s32 func_15145128(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 struct Game1F1F60Hit;
 s32 func_151C4B0C(struct Game1F1F60Hit *, struct Game1F1F60Hit *, Vec3f *, Vec3f *, f32 *, f32, u8, Vec3f *,
                   Vec3f *, u8 *, u8, f32, void *, s8, u8, u8, s32, u8);
@@ -162,7 +162,7 @@ void *func_151C229C(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s3
     ext.fieldA1 = 0;
     if (arg2 != 0 && arg3 != NULL) {
         if (!useTarget) {
-            if (func_15145128(&arg3->x, &targetDir.x, NULL, NULL) != 0) {
+            if (vec3Normalize(&arg3->x, &targetDir.x, NULL, NULL) != 0) {
                 useTarget = 1;
             } else {
                 return NULL;
@@ -172,7 +172,7 @@ void *func_151C229C(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s3
         dir = &targetDir;
     } else {
         if (arg1 != NULL) {
-            if (func_15145128(&arg1->x, &sourceDir.x, NULL, NULL) != 0) {
+            if (vec3Normalize(&arg1->x, &sourceDir.x, NULL, NULL) != 0) {
                 useSource = 1;
             } else {
                 return NULL;

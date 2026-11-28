@@ -56,7 +56,7 @@ typedef struct {
 
 f32 func_150ADA68(void);
 void func_151A8340(Game1D4E00Curve *, s16, s16, f32, s16);
-void func_151450B4(void *, void *, void *);
+void vec3Cross(void *, void *, void *);
 extern s32 (*D_8008F940[])(Game1D4E00Curve *);
 extern s32 (*D_8008F948[])(Game1D4E00Curve *);
 extern f32 frameDelta;
@@ -102,7 +102,7 @@ void func_151A7A90(Game1D4E00Curve *arg0) {
             delta.y = *(f32 *)((u8 *)arg0 + 0x40) - *(f32 *)((u8 *)arg0 + 0x34);
             delta.z = *(f32 *)((u8 *)arg0 + 0x44) - *(f32 *)((u8 *)arg0 + 0x38);
             axis = *(Vec3f *)((u8 *)arg0 + 0x48);
-            func_151450B4(&delta, &axis, &cross);
+            vec3Cross(&delta, &axis, &cross);
             cross.x *= *(f32 *)((u8 *)arg0 + 0x58);
             cross.y *= *(f32 *)((u8 *)arg0 + 0x58);
             cross.z *= *(f32 *)((u8 *)arg0 + 0x58);

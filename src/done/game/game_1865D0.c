@@ -215,7 +215,7 @@ u8 func_15159594(u8 *arg0, s32 arg1) {
     }
     return result;
 }
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 extern s32 frameTicks;
 
 u8 func_151596BC(u8 *arg0, s32 arg1) {
@@ -228,8 +228,8 @@ u8 func_151596BC(u8 *arg0, s32 arg1) {
     result = 1;
     *(u8 *)(arg0 + 0xAC) += *(s8 *)(arg0 + 0xAE) * frameTicks;
     *(u8 *)(arg0 + 0xAD) += *(s8 *)(arg0 + 0xAF) * frameTicks;
-    cosA = func_151423D8(*(u8 *)(arg0 + 0xAC) - 0x40);
-    cosB = func_151423D8(*(u8 *)(motion + 5) - 0x40);
+    cosA = byteAngleSin(*(u8 *)(arg0 + 0xAC) - 0x40);
+    cosB = byteAngleSin(*(u8 *)(motion + 5) - 0x40);
     *(f32 *)(arg0 + 0x38) = *(f32 *)(motion + 8) * cosA + *(f32 *)motion;
     *(f32 *)(arg0 + 0x3C) = *(f32 *)(motion + 0xC) * cosB + *(f32 *)motion;
     if (*(f32 *)(arg0 + 0x5C) > 0.0f) {
@@ -239,8 +239,8 @@ u8 func_151596BC(u8 *arg0, s32 arg1) {
         scale = *(f32 *)(motion + 0x14) * *(f32 *)(arg0 + 0x5C);
         *(u8 *)(motion + 0x18) += *(u8 *)(motion + 0x1A) * frameTicks;
         *(u8 *)(motion + 0x19) += *(u8 *)(motion + 0x1B) * frameTicks;
-        cosA = func_151423D8(*(u8 *)(motion + 0x18) - 0x40);
-        cosB = func_151423D8(*(u8 *)(motion + 0x19) - 0x40);
+        cosA = byteAngleSin(*(u8 *)(motion + 0x18) - 0x40);
+        cosB = byteAngleSin(*(u8 *)(motion + 0x19) - 0x40);
         *(f32 *)(arg0 + 0x4C) = *(f32 *)(motion + 0x1C) * cosA * scale;
         *(f32 *)(arg0 + 0x54) = *(f32 *)(motion + 0x20) * cosB * scale;
     }
@@ -473,9 +473,9 @@ void func_15159C08(u8 *arg0) {
 }
 
 /* Call context: func_15047D60: unique active project prototype */
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_15144B68(f32);                             /* extern */
+f32 wrapAngle(f32);                             /* extern */
 
 s32 func_1515A11C(u8 *arg0, s32 arg1) {
     u8 *motion = arg0 + 0xA8;
@@ -484,15 +484,15 @@ s32 func_1515A11C(u8 *arg0, s32 arg1) {
 
     *(u8 *)(motion + 4) += *(s8 *)(motion + 6) * frameTicks;
     *(u8 *)(motion + 5) += *(s8 *)(motion + 7) * frameTicks;
-    cosA = func_151423D8(*(u8 *)(motion + 4) - 0x40);
-    cosB = func_151423D8(*(u8 *)(motion + 5) - 0x40);
+    cosA = byteAngleSin(*(u8 *)(motion + 4) - 0x40);
+    cosB = byteAngleSin(*(u8 *)(motion + 5) - 0x40);
     *(f32 *)(arg0 + 0x38) = *(f32 *)(motion + 8) * cosA + *(f32 *)motion;
     *(f32 *)(arg0 + 0x3C) = *(f32 *)(motion + 0xC) * cosB + *(f32 *)motion;
     {
         f32 angle;
 
         *(f32 *)(motion + 0x1C) += *(f32 *)(motion + 0x20) * frameDelta;
-        *(f32 *)(motion + 0x1C) = func_15144B68(*(f32 *)(motion + 0x1C));
+        *(f32 *)(motion + 0x1C) = wrapAngle(*(f32 *)(motion + 0x1C));
         angle = func_15047D60(*(f32 *)(motion + 0x1C));
         *(f32 *)(arg0 + 0x4C) = *(f32 *)(motion + 0x10) * angle;
         *(f32 *)(arg0 + 0x50) = *(f32 *)(motion + 0x14) * angle;
@@ -595,17 +595,17 @@ void *func_1515A238(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3,
     }
     return result;
 }
-/* Call context: func_151423D8: unique active project prototype */
+/* Call context: byteAngleSin: unique active project prototype */
 
 s32 func_1515A60C(u8 *arg0, s32 arg1) {
     s32 var_v0;
     u8 *temp_s1;
 
     temp_s1 = (void *)(arg0 + 0xA8);
-    *(f32 *)((u8 *)arg0 + 0x38) = *(f32 *)temp_s1 + *(f32 *)(temp_s1 + 8) * func_151423D8(*(u8 *)(arg0 + 0xAC) - 0x40);
-    *(f32 *)((u8 *)arg0 + 0x3C) = *(f32 *)temp_s1 + *(f32 *)(temp_s1 + 0xC) * func_151423D8(*(u8 *)(temp_s1 + 5) - 0x40);
-    *(f32 *)((u8 *)arg0 + 0x4C) = *(f32 *)(temp_s1 + 0x14) * func_151423D8(*(u8 *)(temp_s1 + 0x10) - 0x40);
-    *(f32 *)((u8 *)arg0 + 0x54) = *(f32 *)(temp_s1 + 0x18) * func_151423D8(*(u8 *)(temp_s1 + 0x11) - 0x40);
+    *(f32 *)((u8 *)arg0 + 0x38) = *(f32 *)temp_s1 + *(f32 *)(temp_s1 + 8) * byteAngleSin(*(u8 *)(arg0 + 0xAC) - 0x40);
+    *(f32 *)((u8 *)arg0 + 0x3C) = *(f32 *)temp_s1 + *(f32 *)(temp_s1 + 0xC) * byteAngleSin(*(u8 *)(temp_s1 + 5) - 0x40);
+    *(f32 *)((u8 *)arg0 + 0x4C) = *(f32 *)(temp_s1 + 0x14) * byteAngleSin(*(u8 *)(temp_s1 + 0x10) - 0x40);
+    *(f32 *)((u8 *)arg0 + 0x54) = *(f32 *)(temp_s1 + 0x18) * byteAngleSin(*(u8 *)(temp_s1 + 0x11) - 0x40);
     *(u8 *)(temp_s1 + 4) += *(s8 *)(temp_s1 + 6) * frameTicks;
     *(u8 *)(temp_s1 + 5) += *(s8 *)(temp_s1 + 7) * frameTicks;
     *(u8 *)(temp_s1 + 0x10) += *(u8 *)(temp_s1 + 0x12) * frameTicks;

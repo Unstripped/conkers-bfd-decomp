@@ -82,8 +82,8 @@ s32 func_150BB760(u8 *arg0) {
     if (arg0 != NULL && *(s32 *)arg0 != 0 && *(s32 *)(arg0 + 0x1D4) != 0) {
         width = *(s16 *)(arg0 + 0xE4);
         height = *(s16 *)(arg0 + 0xE6);
-        sine = func_151423D8(*(u16 *)(arg0 + 0x76) >> 8);
-        cosine = func_151423D8((*(u16 *)(arg0 + 0x76) >> 8) + 0x40);
+        sine = byteAngleSin(*(u16 *)(arg0 + 0x76) >> 8);
+        cosine = byteAngleSin((*(u16 *)(arg0 + 0x76) >> 8) + 0x40);
         offsetX = *(f32 *)(arg0 + 0x3C) * sine * 0.5f;
         offsetZ = *(f32 *)(arg0 + 0x3C) * cosine * 0.5f;
         particle.field56 = 1;
@@ -125,14 +125,14 @@ s32 func_150BB760(u8 *arg0) {
             f32 size;
 
             angle = func_150ADA20();
-            spreadSine = func_151423D8(angle);
-            spreadCosine = func_151423D8(angle - 0x40);
+            spreadSine = byteAngleSin(angle);
+            spreadCosine = byteAngleSin(angle - 0x40);
             distance = func_150ADA68() * width;
             spreadX = spreadSine * distance;
             spreadZ = -spreadCosine * distance;
             heading = (*(u16 *)(arg0 + 0x76) >> 8) - (func_150ADA20() & 0x3F) - 0x20;
-            headingSine = func_151423D8(heading);
-            headingCosine = func_151423D8(heading - 0x40);
+            headingSine = byteAngleSin(heading);
+            headingCosine = byteAngleSin(heading - 0x40);
             speed = func_150ADA68() * 5.0f + 3.0f;
             velocityX = headingCosine * speed;
             velocityZ = headingSine * speed;
@@ -218,14 +218,14 @@ s32 func_150BC488(u8 *arg0) {
             f32 sizeB;
 
             angle = func_150ADA20();
-            spreadSine = func_151423D8(angle);
-            spreadCosine = func_151423D8(angle - 0x40);
+            spreadSine = byteAngleSin(angle);
+            spreadCosine = byteAngleSin(angle - 0x40);
             distance = func_150ADA68() * width;
             spreadX = spreadSine * distance;
             spreadZ = -spreadCosine * distance;
             heading = func_150ADA20();
-            headingSine = func_151423D8(heading);
-            headingCosine = func_151423D8(heading - 0x40);
+            headingSine = byteAngleSin(heading);
+            headingCosine = byteAngleSin(heading - 0x40);
             speed = func_150ADA68() * 4.0f + 4.0f;
             velocityX = headingCosine * speed;
             velocityZ = headingSine * speed;
@@ -264,8 +264,8 @@ s32 func_150BC488(u8 *arg0) {
 
                 speed = func_150ADA68() * 7.0f + 7.0f;
                 angle = func_150ADA20() & 0xFF;
-                sine = func_151423D8(angle);
-                cosine = func_151423D8(angle - 0x40);
+                sine = byteAngleSin(angle);
+                cosine = byteAngleSin(angle - 0x40);
                 position[0] = *(f32 *)(arg0 + 0x14);
                 position[1] = *(f32 *)(arg0 + 0x18) + func_150ADA68() * 5.0f;
                 position[2] = *(f32 *)(arg0 + 0x1C);
@@ -329,10 +329,10 @@ s32 func_150BC488(u8 *arg0) {
                 speed = func_150ADA68() * 5.0f + 8.0f;
                 heading = func_150ADA20() & 0x7F;
                 pitch = 0x20 - (func_150ADA20() & 0x3F);
-                headingSine = func_151423D8(heading);
-                headingCosine = func_151423D8(heading - 0x40);
-                pitchSine = func_151423D8(pitch);
-                pitchCosine = func_151423D8(pitch - 0x40);
+                headingSine = byteAngleSin(heading);
+                headingCosine = byteAngleSin(heading - 0x40);
+                pitchSine = byteAngleSin(pitch);
+                pitchCosine = byteAngleSin(pitch - 0x40);
                 horizontal = speed * pitchSine;
                 particle.field34 = horizontal * headingCosine;
                 particle.field38 = -speed * pitchCosine;
@@ -400,8 +400,8 @@ s32 func_150BCBBC(u8 *arg0) {
             f32 velocityZ;
 
             angle = func_150ADA20();
-            spreadSine = func_151423D8(angle);
-            spreadCosine = func_151423D8(angle - 0x40);
+            spreadSine = byteAngleSin(angle);
+            spreadCosine = byteAngleSin(angle - 0x40);
             distance = func_150ADA68() * width;
             spreadX = spreadSine * distance;
             spreadZ = -spreadCosine * distance;
@@ -412,8 +412,8 @@ s32 func_150BCBBC(u8 *arg0) {
             } else {
                 heading = (u8)((*(u16 *)(arg0 + 0x76) >> 8) + (s32)(8 - (func_150ADA20() & 0xF)) - 0x80);
             }
-            headingSine = func_151423D8(heading);
-            headingCosine = func_151423D8(heading - 0x40);
+            headingSine = byteAngleSin(heading);
+            headingCosine = byteAngleSin(heading - 0x40);
             speed = func_150ADA68() * 5.0f + 3.0f;
             velocityX = headingCosine * speed;
             velocityZ = headingSine * speed;
