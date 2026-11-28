@@ -100,8 +100,8 @@ typedef struct SpatialPoint {
     u8 pad6[2];
 } SpatialPoint;
 
-extern SpatialPoint **D_800D2104;
-extern u8 *D_800D2108;
+extern SpatialPoint **pathPointTables;
+extern u8 *pathPointCounts;
 f32 func_850AD900(f32 *, f32 *);
 f32 func_850AD930(f32 *);
 void func_85049148(f32 *, f32, f32 *);
@@ -139,14 +139,14 @@ s32 soundComputePanGainOnPath(s32 index, s32 panX, s32 panY, s32 panZ, f32 rotat
     s32 segment;
 
     outside = 0;
-    count = D_800D2108[index];
+    count = pathPointCounts[index];
     bestDistance = previousDistance = 0x7FFFFFFF;
     closest = -2;
     if (count == 0) {
         return 0;
     }
     tableOffset = index * sizeof(SpatialPoint *);
-    slot = (SpatialPoint **)((u8 *)D_800D2104 + tableOffset);
+    slot = (SpatialPoint **)((u8 *)pathPointTables + tableOffset);
     point = *slot;
     for (i = 0; i < count; i++, point++) {
         dx = distanceX - point->x;
@@ -197,7 +197,7 @@ s32 soundComputePanGainOnPath(s32 index, s32 panX, s32 panY, s32 panZ, f32 rotat
             } else {
                 segment -= 8;
             }
-            slot = (SpatialPoint **)((u8 *)D_800D2104 + tableOffset);
+            slot = (SpatialPoint **)((u8 *)pathPointTables + tableOffset);
             direction.x = (f32)(((SpatialPoint *)((u8 *)*slot + segment))[1].x - ((SpatialPoint *)((u8 *)*slot + segment))->x);
             direction.y = (f32)(((SpatialPoint *)((u8 *)*slot + segment))[1].y - ((SpatialPoint *)((u8 *)*slot + segment))->y);
             direction.z = (f32)(((SpatialPoint *)((u8 *)*slot + segment))[1].z - ((SpatialPoint *)((u8 *)*slot + segment))->z);
@@ -212,7 +212,7 @@ s32 soundComputePanGainOnPath(s32 index, s32 panX, s32 panY, s32 panZ, f32 rotat
             if (dot < lengthSquared) {
                 func_85049148((f32 *)&direction, dot / lengthSquared, (f32 *)&direction);
             }
-            point = (SpatialPoint *)((u8 *)*(SpatialPoint **)((u8 *)D_800D2104 + tableOffset) + segment);
+            point = (SpatialPoint *)((u8 *)*(SpatialPoint **)((u8 *)pathPointTables + tableOffset) + segment);
             selectedX = (s16)(s32)((f32)point->x + direction.x);
             selectedY = (s16)(s32)((f32)point->y + direction.y);
             selectedZ = (s16)(s32)((f32)point->z + direction.z);

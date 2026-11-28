@@ -1197,7 +1197,7 @@ typedef struct Game58F80TileCommand {
 extern Game58F80TileExtent *D_800C5338[];
 
 u8 *func_1507E908(void *, s32);
-extern void *D_800D1C90[];
+extern void *modelInfoTable[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1502F01C CURRENT (2693) */
 void *func_1502F01C(Game58F80TileCommand *arg0, s32 arg1) {
@@ -1216,7 +1216,7 @@ void *func_1502F01C(Game58F80TileCommand *arg0, s32 arg1) {
     index = 0;
     do {
         u8 selection = actor[index + 0x6C];
-        slot = &D_800D1C90[kind];
+        slot = &modelInfoTable[kind];
         if (selection >= 10) {
             selected[index] = selection - 10;
         } else {
@@ -1562,7 +1562,7 @@ done:
 extern u8 D_800C35EA;
 extern u8 D_800C3638;
 extern u16 D_800C5A90[];
-extern void *D_800D1588[];
+extern void *modelDataTable[];
 void func_150837D4(s32, s32, s32);
 void func_1505E650(void *, u16, f32, f32, f32, f32, s32);
 
@@ -1580,7 +1580,7 @@ void func_1502FBE8(struct127 *actor) {
     if (actor->unk1C9 == 0) {
         return;
     }
-    old = D_800D1588[actor->id];
+    old = modelDataTable[actor->id];
     if (actor->unk1C9 == 0xFF) {
         actor->unk1C9 = 0;
         next = 0;
@@ -1596,7 +1596,7 @@ void func_1502FBE8(struct127 *actor) {
     if (D_800C35EA == 1) {
         D_800C3638 = 0;
     }
-    if (old != D_800D1588[selection]) {
+    if (old != modelDataTable[selection]) {
         if (actor->unk84.uh >= D_800C5A90[selection]) {
             actor->unk84.uh = 0xFFFF;
             func_1505E650(actor, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);

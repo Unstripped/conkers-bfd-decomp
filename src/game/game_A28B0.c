@@ -85,10 +85,10 @@ void func_15075548(void);
 void func_15075650(void);
 void func_150836CC(void *arg0, s32 arg1);
 
-extern u8  D_800D1890;
-extern u8  D_800D1891;
-extern u8  D_800D1892;
-extern u8  D_800D1893;
+extern u8  scriptOperand0;
+extern u8  scriptOperand1;
+extern u8  scriptOperand2;
+extern u8  scriptOperand3;
 void func_15075400(s32 target) {
     u8 count;
     u8 label;
@@ -114,17 +114,17 @@ void func_15075400(s32 target) {
 void func_15075498(void) {
     u32 value;
 
-    value = D_800D1893;
+    value = scriptOperand3;
     if ((value &= 0x7F) != 0x7F) {
         *(s16 *)((u8 *)currentActor + 0x244) = value;
     }
     *(s32 *)((u8 *)currentActor + 0xF4) = (s32) (*(s32 *)((u8 *)currentActor + 0xF4) & ~0x143E);
-    if (D_800D1890 == 0xFA) {
+    if (scriptOperand0 == 0xFA) {
         *(s32 *)((u8 *)currentActor + 0xF4) = (s32) (*(s32 *)((u8 *)currentActor + 0xF4) | 0x22);
-    } else if (D_800D1890 == 0xFB) {
+    } else if (scriptOperand0 == 0xFB) {
         *(s32 *)((u8 *)currentActor + 0xF4) = (s32) (*(s32 *)((u8 *)currentActor + 0xF4) | 4);
     }
-    if (D_800D1893 & 0x80) {
+    if (scriptOperand3 & 0x80) {
         *(s32 *)((u8 *)currentActor + 0xF4) = (s32) (*(s32 *)((u8 *)currentActor + 0xF4) | 0x10);
     }
 }
@@ -133,9 +133,9 @@ extern u8 D_800BE616;
 
 void func_15075548(void) {
     currentActor->pad223[0] = 0;
-    *(s16 *)((u8 *)currentActor + 0x21C) = (s16) (D_800D1890 * 0x64);
-    if (D_800D1892 != 0xFF) {
-        *(f32 *)((u8 *)currentActor + 0x44) = (f32) (u32) D_800D1892;
+    *(s16 *)((u8 *)currentActor + 0x21C) = (s16) (scriptOperand0 * 0x64);
+    if (scriptOperand2 != 0xFF) {
+        *(f32 *)((u8 *)currentActor + 0x44) = (f32) (u32) scriptOperand2;
         if (*(f32 *)((u8 *)currentActor + 0x44) == 1.0f) {
             *(f32 *)((u8 *)currentActor + 0x44) = 0.5f;
         }
@@ -145,7 +145,7 @@ void func_15075548(void) {
     }
     func_15075498();
 }
-extern u8 *D_800D2108;
+extern u8 *pathPointCounts;
 
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15075650 CURRENT (3069) */
@@ -158,7 +158,7 @@ void func_15075650(void) {
     u8 current;
     u8 selected;
 
-    limit = D_800D2108[currentActor->pad10F[0x30]] - 1;
+    limit = pathPointCounts[currentActor->pad10F[0x30]] - 1;
     override = currentActor->pad21F[0];
     if (override != 0) {
         limit = override;
@@ -166,12 +166,12 @@ void func_15075650(void) {
     minimum = currentActor->pad21F[1];
     count = limit;
     count -= minimum;
-    if (D_800D1891 == 0xFF) {
+    if (scriptOperand1 == 0xFF) {
         if (currentActor->pad223[0] != 13) {
             currentActor->field_21E = func_150ADA20() % count + currentActor->pad21F[1];
             goto reload_state;
         }
-    } else if (D_800D1891 == 0xFE) {
+    } else if (scriptOperand1 == 0xFE) {
         if (currentActor->pad223[0] != 13) {
             current = currentActor->field_21E;
             previous = current - 1;
@@ -184,17 +184,17 @@ void func_15075650(void) {
             }
         }
     } else {
-        if (D_800D1891 == 0xFF) {
+        if (scriptOperand1 == 0xFF) {
             currentActor->field_21E = limit - 1;
         } else {
-            currentActor->field_21E = D_800D1891;
+            currentActor->field_21E = scriptOperand1;
         }
     }
 reload_state:
     currentActor->pad223[0] = 0;
-    *(s16 *) ((u8 *) currentActor + 0x21C) = D_800D1890 * 100;
-    if (D_800D1892 != 0xFF) {
-        *(f32 *) ((u8 *) currentActor + 0x44) = (f32) (u32) D_800D1892;
+    *(s16 *) ((u8 *) currentActor + 0x21C) = scriptOperand0 * 100;
+    if (scriptOperand2 != 0xFF) {
+        *(f32 *) ((u8 *) currentActor + 0x44) = (f32) (u32) scriptOperand2;
         if (*(f32 *) ((u8 *) currentActor + 0x44) == 1.0f) {
             *(f32 *) ((u8 *) currentActor + 0x44) = 0.5f;
         }
@@ -212,7 +212,7 @@ typedef struct {
     s16 values[1][4];
 } GameA28B0ValueGrid;
 
-extern GameA28B0ValueGrid **D_800D2104;
+extern GameA28B0ValueGrid **pathPointTables;
 
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
@@ -223,11 +223,11 @@ void func_15075884(void) {
     u8 *point;
 
     func_15075548();
-    point = (u8 *) D_800D2104[currentActor->pad10F[0x30]] + currentActor->pathIndex * 8;
+    point = (u8 *) pathPointTables[currentActor->pad10F[0x30]] + currentActor->pathIndex * 8;
     x = (f32) *(s16 *) (point + 8) - currentActor->position_x;
     z = (f32) *(s16 *) (point + 12) - currentActor->position_z;
     distance = sqrtf(x * x + z * z);
-    x = (f32) (u32) D_800D1891;
+    x = (f32) (u32) scriptOperand1;
     *(f32 *) ((u8 *) currentActor + 0x44) = 2.0f * (distance / x);
 }
 void func_15075938(void) {
@@ -238,20 +238,20 @@ void func_15075938(void) {
     matched = 0;
     position = currentActor->pathIndex - (s8)currentActor->pad21F[2];
     if (position < 0) {
-        position += D_800D2108[currentActor->pad10F[0x30]] - 1;
-    } else if (position >= D_800D2108[currentActor->pad10F[0x30]] - 1) {
-        position -= D_800D2108[currentActor->pad10F[0x30]] - 1;
+        position += pathPointCounts[currentActor->pad10F[0x30]] - 1;
+    } else if (position >= pathPointCounts[currentActor->pad10F[0x30]] - 1) {
+        position -= pathPointCounts[currentActor->pad10F[0x30]] - 1;
     }
-    desired = D_800D1891 == 0xFF ? D_800D2108[currentActor->pad10F[0x30]] - 2 : D_800D1891;
-    if (D_800D1892 == 0) {
+    desired = scriptOperand1 == 0xFF ? pathPointCounts[currentActor->pad10F[0x30]] - 2 : scriptOperand1;
+    if (scriptOperand2 == 0) {
         if (desired == position) {
             matched = 1;
         }
-    } else if (D_800D1892 == 1) {
+    } else if (scriptOperand2 == 1) {
         if (desired != position) {
             matched = 1;
         }
-    } else if (D_800D1892 == 2) {
+    } else if (scriptOperand2 == 2) {
         if (desired < position) {
             matched = 1;
         }
@@ -259,7 +259,7 @@ void func_15075938(void) {
         matched = 1;
     }
     if (matched != 0) {
-        func_15075400(D_800D1890);
+        func_15075400(scriptOperand0);
     }
 }
 
@@ -268,8 +268,8 @@ void func_15075A50(void) {
     u8 pathIndex;
 
     pathIndex = currentActor->pathIndex;
-    if (((D_800D1892 == 0) && (D_800D1891 == pathIndex)) || ((D_800D1892 == 1) && (D_800D1891 != pathIndex))) {
-        func_15075400((s32) D_800D1890);
+    if (((scriptOperand2 == 0) && (scriptOperand1 == pathIndex)) || ((scriptOperand2 == 1) && (scriptOperand1 != pathIndex))) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 f32 fabsf(f32);
@@ -281,7 +281,7 @@ void func_15075AAC(void) {
     u8 *point;
 
     func_15075548();
-    point = (u8 *) D_800D2104[currentActor->pad10F[0x30]] + D_800D1891 * 8;
+    point = (u8 *) pathPointTables[currentActor->pad10F[0x30]] + scriptOperand1 * 8;
     x = (f32) *(s16 *) point - currentActor->position_x;
     z = (f32) *(s16 *) (point + 4) - currentActor->position_z;
     absolute_x = fabsf(x);
@@ -305,17 +305,17 @@ void func_15075BB8(void) {
 }
 
 void func_15075BE8(void) {
-    if (D_800D1893 != 0) {
+    if (scriptOperand3 != 0) {
         *(u16 *)((u8 *)currentActor + 0x22C) = (u16) (*(u16 *)((u8 *)currentActor + 0x22C) | 0x80);
     }
-    currentActor->pad233[0] = D_800D1890;
+    currentActor->pad233[0] = scriptOperand0;
 }
 void func_15075C24(void) {
-    if (D_800D1893 != 1) {
-        *(f32 *)((u8 *)currentActor + 0x20) = (f32) (s16) ((D_800D1892 << 8) | D_800D1890);
+    if (scriptOperand3 != 1) {
+        *(f32 *)((u8 *)currentActor + 0x20) = (f32) (s16) ((scriptOperand2 << 8) | scriptOperand0);
     }
-    if (D_800D1893 != 2) {
-        *(f32 *)((u8 *)currentActor + 0x24) = (f32) (s8) D_800D1891;
+    if (scriptOperand3 != 2) {
+        *(f32 *)((u8 *)currentActor + 0x24) = (f32) (s8) scriptOperand1;
     }
 }
 void func_15075CA0(void) {
@@ -325,7 +325,7 @@ void func_15075CA0(void) {
 void func_15075CCC(void) {
     func_15075548();
     currentActor->pad223[0] = 0x10;
-    currentActor->pad22A[7] = D_800D1891;
+    currentActor->pad22A[7] = scriptOperand1;
 }
 void func_15075D0C(void) {
     func_15075548();
@@ -350,14 +350,14 @@ void func_15075DC8(void) {
 s32 func_1507BB28(s32, s32);
 
 void func_15075DE8(void) {
-    if (D_800D1891 == 0) {
-        D_800D1891 = currentActor->field_232;
+    if (scriptOperand1 == 0) {
+        scriptOperand1 = currentActor->field_232;
     }
-    if (D_800D1893 != 0) {
-        currentActor->field_232 = D_800D1893;
+    if (scriptOperand3 != 0) {
+        currentActor->field_232 = scriptOperand3;
     }
     *(s32 *)((u8 *)currentActor + 0x218) =
-        func_1507BB28(0, D_800D1891);
+        func_1507BB28(0, scriptOperand1);
     *(s32 *)((u8 *)currentActor + 0x218) =
         *(s32 *)((u8 *)currentActor + 0x218) - 5;
 }
@@ -366,37 +366,37 @@ void func_15075E6C(void) {
     currentActor->pad223[0] = 2;
 }
 void func_15075E98(void) {
-    currentActor->field_235 = D_800D1890;
+    currentActor->field_235 = scriptOperand0;
 }
 
 void func_15075EB4(void) {
-    if ((u32) (func_150ADA20() % 100U) < (u8) D_800D1892) {
-        func_15075400((s32) D_800D1890);
+    if ((u32) (func_150ADA20() % 100U) < (u8) scriptOperand2) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 
 
 void func_15075F00(void) {
-    currentActor->pad233[1] = D_800D1890;
-    currentActor->field_236 = D_800D1891;
-    currentActor->pad237 = D_800D1892;
+    currentActor->pad233[1] = scriptOperand0;
+    currentActor->field_236 = scriptOperand1;
+    currentActor->pad237 = scriptOperand2;
 }
 void func_15075F40(void) {
     func_15075548();
     currentActor->pad223[0] = 3;
 }
 void func_15075F6C(void) {
-    if (D_800D1890 != 0) {
-        if (D_800D1892 == 0) {
-            *(f32 *)((u8 *)currentActor + 0x20) = (f32)(u32)D_800D1890;
+    if (scriptOperand0 != 0) {
+        if (scriptOperand2 == 0) {
+            *(f32 *)((u8 *)currentActor + 0x20) = (f32)(u32)scriptOperand0;
         } else {
-            *(f32 *)((u8 *)currentActor + 0x20) = (f32)-(s32)D_800D1890;
+            *(f32 *)((u8 *)currentActor + 0x20) = (f32)-(s32)scriptOperand0;
         }
     }
-    if (D_800D1891 != 0) {
-        *(f32 *)((u8 *)currentActor + 0x24) = (f32)(u32)D_800D1891;
+    if (scriptOperand1 != 0) {
+        *(f32 *)((u8 *)currentActor + 0x24) = (f32)(u32)scriptOperand1;
     }
-    currentActor->pad20[0x1A] = D_800D1893;
+    currentActor->pad20[0x1A] = scriptOperand3;
 }
 
 extern f32 D_8009A140;
@@ -408,8 +408,8 @@ void func_1507602C(void) {
     void *point;
 
     func_15075548();
-    currentActor->pathIndex = D_800D1891;
-    point = (u8 *)D_800D2104[currentActor->pad10F[0x30]] + (D_800D1891 * 8);
+    currentActor->pathIndex = scriptOperand1;
+    point = (u8 *)pathPointTables[currentActor->pad10F[0x30]] + (scriptOperand1 * 8);
     dx = (f32) *(s16 *)((u8 *)point + 8) - currentActor->position_x;
     dz = (f32) *(s16 *)((u8 *)point + 0xC) - currentActor->position_z;
     travelTime = 2.0f * (sqrtf((dx * dx) + (dz * dz)) / *(f32 *)((u8 *)currentActor + 0x44));
@@ -438,13 +438,13 @@ void func_15060778(s32, GameA28B0State *, u16, s32, s32, s32, s32);
 void func_15076250(void) {
     s32 id;
 
-    id = (D_800D1890 << 8) | D_800D1891;
-    func_15060778(id, currentActor, 0x7D00, -100, 500, 2500, D_800D1892);
+    id = (scriptOperand0 << 8) | scriptOperand1;
+    func_15060778(id, currentActor, 0x7D00, -100, 500, 2500, scriptOperand2);
 }
 extern void func_1000CBA8(u8);
 
 void func_150762B0(void) {
-    func_1000CBA8(D_800D1890);
+    func_1000CBA8(scriptOperand0);
 }
 
 void func_150762D4(void) {
@@ -454,62 +454,62 @@ void func_150762D4(void) {
 }
 void func_15076340(void) {
     if (currentActor->padB1[0x56] == 0) {
-        func_15075400((s32) D_800D1890);
+        func_15075400((s32) scriptOperand0);
     }
-    if (D_800D1891 != 0) {
+    if (scriptOperand1 != 0) {
         currentActor->padB1[0x56] = 0;
     }
 }
 void func_15076394(void) {
-    currentActor->field_236 = D_800D1890;
+    currentActor->field_236 = scriptOperand0;
 }
 void func_150763B0(void) {
-    if (D_800D1890 == 0x80) {
+    if (scriptOperand0 == 0x80) {
         currentActor->pad1E5[0] = (*(u8 **)((u8 *)currentActor + 0x144))[0xF];
     } else {
-        currentActor->pad1E5[0] = D_800D1890;
+        currentActor->pad1E5[0] = scriptOperand0;
     }
     currentActor->pad1E5[2] = 0;
-    if (D_800D1892 != 0) {
-        currentActor->pad1E5[0] += func_150ADA20() % (u8) D_800D1892;
+    if (scriptOperand2 != 0) {
+        currentActor->pad1E5[0] += func_150ADA20() % (u8) scriptOperand2;
     }
-    if (D_800D1893 == 1) {
+    if (scriptOperand3 == 1) {
         currentActor->pad1E5[1] = 0;
         currentActor->pad1E5[3] = 0;
         return;
     }
-    if (D_800D1893 == 2) {
-        currentActor->pad1E5[1] = D_800D1891;
+    if (scriptOperand3 == 2) {
+        currentActor->pad1E5[1] = scriptOperand1;
         currentActor->pad1E5[3] = 0;
         return;
     }
-    if (D_800D1891 == 0) {
+    if (scriptOperand1 == 0) {
         currentActor->pad1E5[1] = currentActor->pad1E5[0];
         currentActor->pad1E5[3] = 0;
     }
 }
 void func_150764C8(void) {
-    currentActor->field_238 = D_800D1890;
+    currentActor->field_238 = scriptOperand0;
 }
 void func_150764E4(void) {
-    currentActor->field_239 = D_800D1890;
+    currentActor->field_239 = scriptOperand0;
 }
 
 void func_15076500(void) {
-    *(s16 *)((u8 *)currentActor + 0x22E) = (s16) ((D_800D1890 << 8) | D_800D1891);
+    *(s16 *)((u8 *)currentActor + 0x22E) = (s16) ((scriptOperand0 << 8) | scriptOperand1);
 }
 extern u8 D_800CC3F5[];
 
 void func_1507652C(void) {
-    if (D_800D1891 != 0) {
-        D_800CC3F5[*(u8 *)((u8 *)currentActor + 0x124) * 0x32C] = D_800D1890;
+    if (scriptOperand1 != 0) {
+        D_800CC3F5[*(u8 *)((u8 *)currentActor + 0x124) * 0x32C] = scriptOperand0;
         return;
     }
-    *(u8 *)((u8 *)currentActor + 0x125) = D_800D1890;
+    *(u8 *)((u8 *)currentActor + 0x125) = scriptOperand0;
 }
 void func_1507659C(void) {
-    *(f32 *)((u8 *)currentActor + 0x18) = (f32) (*(f32 *)((u8 *)currentActor + 0x18) + (f32) (D_800D1890 * 0x64));
-    if (D_800D1893 != 0) {
+    *(f32 *)((u8 *)currentActor + 0x18) = (f32) (*(f32 *)((u8 *)currentActor + 0x18) + (f32) (scriptOperand0 * 0x64));
+    if (scriptOperand3 != 0) {
         *(f32 *)((u8 *)currentActor + 0x18) = 1800.0f;
     }
 }
@@ -517,15 +517,15 @@ void func_15076600(void) {
 
 }
 void func_15076608(void) {
-    currentActor->field_24A = D_800D1890;
+    currentActor->field_24A = scriptOperand0;
 }
 void func_15076624(void) {
-    s32 mask = (D_800D1890 << 24) | (D_800D1891 << 16) | (D_800D1892 << 8) | D_800D1893;
+    s32 mask = (scriptOperand0 << 24) | (scriptOperand1 << 16) | (scriptOperand2 << 8) | scriptOperand3;
 
     *(s32 *) ((u8 *) currentActor + 0xF8) |= mask;
 }
 void func_15076678(void) {
-    s32 mask = (D_800D1890 << 24) | (D_800D1891 << 16) | (D_800D1892 << 8) | D_800D1893;
+    s32 mask = (scriptOperand0 << 24) | (scriptOperand1 << 16) | (scriptOperand2 << 8) | scriptOperand3;
 
     *(s32 *) ((u8 *) currentActor + 0xF8) &= ~mask;
 }
@@ -533,7 +533,7 @@ void func_150766D0(void) {
     f32 temp_fv0;
 
     temp_fv0 = *(f32 *)((u8 *)currentActor + 0x28);
-    if (((temp_fv0 > 0.0f) && (D_800D1890 == 0)) || (((f32) (D_800D1890 * 0x32) < temp_fv0) && (D_800D1890 != 0))) {
+    if (((temp_fv0 > 0.0f) && (scriptOperand0 == 0)) || (((f32) (scriptOperand0 * 0x32) < temp_fv0) && (scriptOperand0 != 0))) {
         *(s16 *)((u8 *)currentActor + 0x21C) = 0x63;
         *(s32 *)((u8 *)currentActor + 0x218) = (s32) (*(s32 *)((u8 *)currentActor + 0x218) - 5);
     }
@@ -549,7 +549,7 @@ void func_15076768(void) {
     f32 pos[3];
     f32 sp20[9];
 
-    switch (D_800D1890) {
+    switch (scriptOperand0) {
     case 0:
         func_15197A7C(currentActor);
         break;
@@ -578,15 +578,15 @@ void func_150767F4(void) {
                         currentActor->position_z - other->position_z, 0);
     if ((((angle >> 8) -
            (*(u16 *)((u8 *)&D_800CC34A + currentActor->targetSlot * 0x32C) >> 8) +
-          D_800D1891) & 0xFF) < D_800D1891 * 2) {
-        func_15075400(D_800D1890);
+          scriptOperand1) & 0xFF) < scriptOperand1 * 2) {
+        func_15075400(scriptOperand0);
     }
 }
 typedef struct GameA28B0ObjectSlot {
     u8 bytes[0x32C];
 } GameA28B0ObjectSlot;
 
-extern void *D_800D1C90[];
+extern void *modelInfoTable[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150768DC CURRENT (800) */
 void func_150768DC(void) {
@@ -600,7 +600,7 @@ void func_150768DC(void) {
     u8 direction;
     u8 *record;
 
-    nearest = D_800D1890 * 8;
+    nearest = scriptOperand0 * 8;
     currentActor->field_A8 = 0;
     current_index = (GameA28B0ObjectSlot *)currentActor - (GameA28B0ObjectSlot *)&actors;
     other = (GameA28B0State *)&actors;
@@ -608,11 +608,11 @@ void func_150768DC(void) {
     do {
         if ((other->field_0 != 0) && (*(u8 *)((u8 *)other + 0x1CA) != 0) &&
             (*(s32 *)((u8 *)other + 0xF8) & 0x20) && (index != current_index) &&
-            ((D_800D1891 != 0) || (other->modelIndex != currentActor->modelIndex)) &&
+            ((scriptOperand1 != 0) || (other->modelIndex != currentActor->modelIndex)) &&
             !(fabsf(currentActor->position_y - other->position_y) > 50.0f)) {
             distance = func_1505A72C(currentActor, (s32 *)other);
             if (distance < nearest) {
-                record = D_800D1C90[currentActor->modelIndex];
+                record = modelInfoTable[currentActor->modelIndex];
                 width = record[0x17];
                 direction = func_1505A630(other->position_x - currentActor->position_x,
                     currentActor->position_z - other->position_z, 0) >> 8;
@@ -627,12 +627,12 @@ void func_150768DC(void) {
         other = (GameA28B0State *)((u8 *)other + 0x32C);
     } while (index != 25);
     if (currentActor->field_A8 != 0) {
-        *(s32 *)((u8 *)currentActor + 0x218) = func_1507BB28(0, D_800D1893);
+        *(s32 *)((u8 *)currentActor + 0x218) = func_1507BB28(0, scriptOperand3);
         *(s32 *)((u8 *)currentActor + 0x218) -= 5;
-        if (D_800D1892 != 0) {
+        if (scriptOperand2 != 0) {
             selected = (GameA28B0State *)((u8 *)&actors + (currentActor->field_A8 & 0x7F) * 0x32C);
             *(s32 *)((u8 *)selected + 0x218) = 0;
-            selected->field_232 = D_800D1892;
+            selected->field_232 = scriptOperand2;
             selected->field_222 = current_index;
         }
     }
@@ -643,18 +643,18 @@ void func_15076B5C(void) {
     currentActor->targetSlot = currentActor->field_A8 & 0x7F;
 }
 void func_15076B78(void) {
-    currentActor->field_5 = D_800D1890;
+    currentActor->field_5 = scriptOperand0;
 }
 
 void func_15076B94(void) {
     s32 i;
 
     i = (GameA28B0ObjectSlot *)currentActor - ((GameA28B0ObjectSlot *)&actors);
-    if (D_800D1891 != 0) {
+    if (scriptOperand1 != 0) {
         i = 25;
     }
     for (; i != 0; i--) {
-        if ((D_800D1890 == ((GameA28B0ObjectSlot *)&actors)[i - 1].bytes[4]) && (((GameA28B0ObjectSlot *)&actors)[i - 1].bytes[0x1CA] != 0)) {
+        if ((scriptOperand0 == ((GameA28B0ObjectSlot *)&actors)[i - 1].bytes[4]) && (((GameA28B0ObjectSlot *)&actors)[i - 1].bytes[0x1CA] != 0)) {
                 func_15075548();
                 currentActor->pad223[0] = 9;
                 currentActor->targetSlot = i - 1;
@@ -666,7 +666,7 @@ void func_15076B94(void) {
 void func_1506160C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
 
 void func_15076C7C(void) {
-    func_1506160C((u8 *)currentActor, 1, D_800D1890, 0, 0);
+    func_1506160C((u8 *)currentActor, 1, scriptOperand0, 0, 0);
 }
 void func_15076CB4(void) {
     currentActor->field_76 = currentActor->field_78;
@@ -679,13 +679,13 @@ void func_15076CCC(void) {
     func_15060F28((u8 *) currentActor, 1);
 }
 void func_15076D04(void) {
-    *(f32 *)((u8 *)currentActor + 0x3C) = (f32)(u32)D_800D1890;
+    *(f32 *)((u8 *)currentActor + 0x3C) = (f32)(u32)scriptOperand0;
 }
 
 void func_15076D3C(void) {
     f32 scale = 0.01f;
-    s16 x = D_800D1890 | (D_800D1891 << 8);
-    s16 y = D_800D1892 | (D_800D1893 << 8);
+    s16 x = scriptOperand0 | (scriptOperand1 << 8);
+    s16 y = scriptOperand2 | (scriptOperand3 << 8);
 
     *(f32 *) ((u8 *) currentActor + 0x14C) = (f32) x * scale;
     *(f32 *) ((u8 *) currentActor + 0x150) = (f32) y * scale;
@@ -694,11 +694,11 @@ void func_15076D3C(void) {
     func_15062BDC((u8 *)currentActor, *(f32 *) ((u8 *) currentActor + 0x14C), *(f32 *) ((u8 *) currentActor + 0x150));
 }
 void func_15076DF4(void) {
-    currentActor->field_0 = D_800D1890;
+    currentActor->field_0 = scriptOperand0;
 }
 void func_15076E10(void) {
-    currentActor->pad10F[0xC1] = D_800D1890;
-    *(u16 *)((u8 *)currentActor + 0x22C) = (u16) (*(u16 *)((u8 *)currentActor + 0x22C) | D_800D1891);
+    currentActor->pad10F[0xC1] = scriptOperand0;
+    *(u16 *)((u8 *)currentActor + 0x22C) = (u16) (*(u16 *)((u8 *)currentActor + 0x22C) | scriptOperand1);
 }
 void func_15076E48(void) {
 }
@@ -722,28 +722,28 @@ void func_15076F40(void) {
 void func_15076F78(void) {
     s32 value;
 
-    value = *(s8 *)&D_800D1890;
+    value = *(s8 *)&scriptOperand0;
     *(s16 *)((u8 *)currentActor + 0xCC) = value;
-    value = *(s8 *)&D_800D1891;
+    value = *(s8 *)&scriptOperand1;
     *(s16 *)((u8 *)currentActor + 0xCE) = value;
 }
 void func_15076FA8(void) {
     f32 *actor;
 
-    if (D_800D1893 == 0) {
+    if (scriptOperand3 == 0) {
         s16 offset;
 
-        offset = (func_150ADA20() % D_800D1890) - ((s32)D_800D1890 / 2);
+        offset = (func_150ADA20() % scriptOperand0) - ((s32)scriptOperand0 / 2);
         actor = (f32 *)currentActor;
         actor[5] += (f32)offset * 3.0f;
-        offset = (func_150ADA20() % D_800D1891) - ((s32)D_800D1891 / 2);
+        offset = (func_150ADA20() % scriptOperand1) - ((s32)scriptOperand1 / 2);
         actor = (f32 *)currentActor;
         actor[7] += (f32)offset * 3.0f;
     } else {
         f32 minimum;
 
         actor = (f32 *)currentActor;
-        minimum = (f32)(u32)D_800D1893;
+        minimum = (f32)(u32)scriptOperand3;
         if (actor[0xF] < minimum) {
             actor[0xF] = minimum;
         }
@@ -752,12 +752,12 @@ void func_15076FA8(void) {
 extern f32 D_800CC30C;
 
 void func_150770E4(void) {
-    if (*(f32 *)((u8 *) &D_800CC30C + (currentActor->targetSlot * 0x32C)) < (f32)(u32)D_800D1892) {
-        func_15075400((s32) D_800D1893);
+    if (*(f32 *)((u8 *) &D_800CC30C + (currentActor->targetSlot * 0x32C)) < (f32)(u32)scriptOperand2) {
+        func_15075400((s32) scriptOperand3);
     }
 }
 void func_15077174(void) {
-    currentActor->field_10E = D_800D1890;
+    currentActor->field_10E = scriptOperand0;
 }
 void func_10010630(u16, GameA28B0State *, s32, s32, s32);
 
@@ -765,9 +765,9 @@ void func_15077190(void) {
     s32 value;
     s32 shiftedByte;
 
-    value = (D_800D1890 << 8) | D_800D1891;
+    value = (scriptOperand0 << 8) | scriptOperand1;
     if (value != 0) {
-        shiftedByte = D_800D1892 << 7;
+        shiftedByte = scriptOperand2 << 7;
         func_10010630(value, currentActor, shiftedByte, 0x1F4, 0x9C4);
     }
 }
@@ -782,10 +782,10 @@ void func_150771F0(void) {
     s32 second;
     s32 mode;
 
-    if (D_800D1893 == 0) {
-        first = D_800D1890;
-        second = D_800D1891;
-        if (D_800D1892 != 0) {
+    if (scriptOperand3 == 0) {
+        first = scriptOperand0;
+        second = scriptOperand1;
+        if (scriptOperand2 != 0) {
             mode = 1;
         } else {
             mode = 2;
@@ -793,16 +793,16 @@ void func_150771F0(void) {
         func_1506160C((u8 *) currentActor, mode, first, second, 0U);
         return;
     }
-    if (D_800D1892 == 0) {
-        func_1502EA60((u8 *) currentActor, (s32) D_800D1890);
+    if (scriptOperand2 == 0) {
+        func_1502EA60((u8 *) currentActor, (s32) scriptOperand0);
         return;
     }
-    func_1502EA7C((u8 *) currentActor, (s32) D_800D1890);
+    func_1502EA7C((u8 *) currentActor, (s32) scriptOperand0);
 }
 void func_15077294(void) {
-    switch (D_800D1891) {                           /* irregular */
+    switch (scriptOperand1) {                           /* irregular */
     case 0:
-        currentActor->pad10F[0xBB] = D_800D1890;
+        currentActor->pad10F[0xBB] = scriptOperand0;
         return;
     case 1:
         currentActor->pad10F[0xBB] -= 1;
@@ -810,10 +810,10 @@ void func_15077294(void) {
     }
 }
 void func_150772E8(void) {
-    func_1503DE70(currentActor, (s32) D_800D1890, -1);
+    func_1503DE70(currentActor, (s32) scriptOperand0, -1);
 }
 void func_15077318(void) {
-    if (D_800D1890 != 0) {
+    if (scriptOperand0 != 0) {
         currentActor->padB1[0x50] |= 1;
         return;
     }
@@ -822,23 +822,23 @@ void func_15077318(void) {
 void func_1507735C(void) {
 }
 void func_15077364(void) {
-    if (D_800D1893 != 0) {
-        D_800D1890 += func_150ADA20() % (u8) D_800D1893;
+    if (scriptOperand3 != 0) {
+        scriptOperand0 += func_150ADA20() % (u8) scriptOperand3;
     }
-    currentActor->pad23F[7] = D_800D1890;
+    currentActor->pad23F[7] = scriptOperand0;
     currentActor->pad23F[0xA] = 0;
-    currentActor->pad23F[8] = D_800D1891;
-    currentActor->pad23F[9] = D_800D1892;
+    currentActor->pad23F[8] = scriptOperand1;
+    currentActor->pad23F[9] = scriptOperand2;
 }
 extern s32 frameTicks;
 
 void func_15077404(void) {
-    if (D_800D1893 != 0) {
+    if (scriptOperand3 != 0) {
         s16 var_v0;
         s16 delta;
 
         var_v0 = currentActor->pad23F[0xA] + ((currentActor->pad23F[7] & 0x1F) << 8);
-        delta = (D_800D1891 << 8) + D_800D1892;
+        delta = (scriptOperand1 << 8) + scriptOperand2;
         var_v0 += delta * frameTicks;
         if (var_v0 < 0) {
             var_v0 = 0;
@@ -846,7 +846,7 @@ void func_15077404(void) {
         currentActor->pad23F[7] = (var_v0 >> 8) | 0x80;
         currentActor->pad23F[0xA] = (u8) var_v0;
     } else {
-        currentActor->pad23F[7] = D_800D1890;
+        currentActor->pad23F[7] = scriptOperand0;
     }
 }
 void func_150774B4(void) {
@@ -855,14 +855,14 @@ void func_150774B4(void) {
     temp_v1 = currentActor->pad1E5[0x2C];
     if ((temp_v1 == currentActor->pad1E5[0x2A]) || (temp_v1 == 0xFF)) {
         *(s32 *)((u8 *)currentActor + 0x25C) = (s32) (*(s32 *)((u8 *)currentActor + 0x25C) | 0x800);
-        func_15075400((s32) D_800D1890);
+        func_15075400((s32) scriptOperand0);
     }
 }
 s32 getPathNodePosition(s32, f32 *, f32 *, f32 *);
 s32 func_15086098(f32, f32, f32, s8, s8, u8 *, u8 *);
 s32 func_15086364(s32, s8, s8, u8 *, u8 *);
 f32 func_150ADA68(void);
-extern u8 *D_800D2350;
+extern u8 *pathNodes;
 extern s32 D_800D2354;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15077508 CURRENT (8222) */
@@ -884,7 +884,7 @@ void func_15077508(void) {
     u8 *node;
 
     target = 0xFF;
-    if (D_800D1890 != 1) {
+    if (scriptOperand0 != 1) {
         if (currentActor->pad1E5[0x2C] == currentActor->pad1E5[0x2A]) {
             *(s16 *)((u8 *)currentActor + 0x216) = 0;
             *(s32 *)((u8 *)currentActor + 0x25C) |= 0x800;
@@ -895,7 +895,7 @@ void func_15077508(void) {
         }
     }
     *(s32 *)((u8 *)currentActor + 0x25C) &= ~0x800;
-    if (D_800D2108[currentActor->pad10F[0x30]] - 1 > 0) {
+    if (pathPointCounts[currentActor->pad10F[0x30]] - 1 > 0) {
         second_flag = 0;
         first_flag = 0;
         if (currentActor->pad1E5[0x2C] != 0xFF) {
@@ -905,7 +905,7 @@ void func_15077508(void) {
             second_flag = 1;
         }
         if (currentActor->pad1E5[0x2A] == 0xFF) {
-            if (D_800D1890 == 1) {
+            if (scriptOperand0 == 1) {
                 second_flag = 0;
                 first_flag = 0;
                 target = currentActor->pad1E5[0x2B];
@@ -916,13 +916,13 @@ void func_15077508(void) {
                     &currentActor->pad1E5[0x2C], &currentActor->pad1E5[0x2D]);
             }
         } else if (currentActor->pad1E5[0x2A] != 0xFF) {
-            if (D_800D1890 == 1) {
+            if (scriptOperand0 == 1) {
                 choice = 0xFF;
                 if (currentActor->pad1E5[0x2B] != 0xFF) {
                 }
                 best = 10.0f;
                 index = 0;
-                node = D_800D2350 + currentActor->pad1E5[0x2A] * 16;
+                node = pathNodes + currentActor->pad1E5[0x2A] * 16;
                 do {
                     if (node[9] != 0xFF && currentActor->pad1E5[0x2B] != node[9]) {
                         random = func_150ADA68();
@@ -950,7 +950,7 @@ void func_15077508(void) {
                 *(s16 *)((u8 *)currentActor + 0x216) = D_800D2354;
                 currentActor->pad1E5[0x2B] = currentActor->pad1E5[0x2A];
                 currentActor->pad1E5[0x2A] = target;
-                width = (f32)(u32)D_800D2350[target * 16 + 8];
+                width = (f32)(u32)pathNodes[target * 16 + 8];
                 dx = x - currentActor->position_x;
                 dz = z - currentActor->position_z;
                 width = 2.0f * width;
@@ -960,9 +960,9 @@ void func_15077508(void) {
                     x -= dz * length;
                     z += dx * length;
                 }
-                D_800D2104[currentActor->pad10F[0x30]]->values[0][0] = (s32)x;
-                D_800D2104[currentActor->pad10F[0x30]]->values[0][1] = (s32)y;
-                D_800D2104[currentActor->pad10F[0x30]]->values[0][2] = (s32)z;
+                pathPointTables[currentActor->pad10F[0x30]]->values[0][0] = (s32)x;
+                pathPointTables[currentActor->pad10F[0x30]]->values[0][1] = (s32)y;
+                pathPointTables[currentActor->pad10F[0x30]]->values[0][2] = (s32)z;
             }
         }
     }
@@ -974,7 +974,7 @@ void func_150778F0(void) {
     u8 override;
     u8 minimum;
 
-    limit = D_800D2108[currentActor->pad10F[0x30]] - 1;
+    limit = pathPointCounts[currentActor->pad10F[0x30]] - 1;
     override = currentActor->pad21F[0];
     if (override != 0) {
         limit = override;
@@ -1000,34 +1000,34 @@ void func_150779D4(void) {
     f32 threshold;
 
     slot = 0;
-    if (D_800D1892 != 0) {
+    if (scriptOperand2 != 0) {
         slot = currentActor->targetSlot;
     }
-    if ((slot != *(u8 *) &currentActorIndex) && ((other = (s32 *) ((u8 *) &actors + slot * 0x32C), (*(s32 *)((u8 *)other + 0) != 1)) || (*(u8 *)((u8 *)other + 0x65) == 0)) && ((distance = func_1505A6F8(currentActor, other)) < (threshold = (f32) (D_800D1893 * 8)))) {
-        func_15075400((s32) D_800D1890);
+    if ((slot != *(u8 *) &currentActorIndex) && ((other = (s32 *) ((u8 *) &actors + slot * 0x32C), (*(s32 *)((u8 *)other + 0) != 1)) || (*(u8 *)((u8 *)other + 0x65) == 0)) && ((distance = func_1505A6F8(currentActor, other)) < (threshold = (f32) (scriptOperand3 * 8)))) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 void func_15077AA0(void) {
-    currentActor->field_239 = D_800D1890;
+    currentActor->field_239 = scriptOperand0;
 }
 void func_15077ABC(void) {
-    *(u8 *)((u8 *)currentActor + 0x258) = (u8) D_800D1890;
-    *(u8 *)((u8 *)currentActor + 0x257) = D_800D1891;
+    *(u8 *)((u8 *)currentActor + 0x258) = (u8) scriptOperand0;
+    *(u8 *)((u8 *)currentActor + 0x257) = scriptOperand1;
     currentActor->pad7C[0xA] = (u8) (func_150ADA20() % 255U);
 }
 void func_15077B14(void) {
-    currentActor->pad24B[1] = D_800D1890;
-    currentActor->pad24B[2] = D_800D1891;
+    currentActor->pad24B[1] = scriptOperand0;
+    currentActor->pad24B[2] = scriptOperand1;
 }
 void func_15060A30();
 
 void func_15077B44(void) {
-    func_15060A30((D_800D1890 << 8) + D_800D1891, currentActor);
+    func_15060A30((scriptOperand0 << 8) + scriptOperand1, currentActor);
 }
 void func_15077B80(void) {
     s32 mask;
 
-    mask = (D_800D1890 << 8) + D_800D1891;
+    mask = (scriptOperand0 << 8) + scriptOperand1;
     *(s32 *)((u8 *)currentActor + 0x25C) |= mask;
 }
 struct127 *func_1505F0AC(s32);
@@ -1035,19 +1035,19 @@ struct127 *func_1505F0AC(s32);
 void func_15077BB4(void) {
     void *actor;
 
-    actor = func_1505F0AC(D_800D1891);
+    actor = func_1505F0AC(scriptOperand1);
     *(s32 *)((u8 *)actor + 0x218) = 0;
-    *(u8 *)((u8 *)actor + 0x232) = (u8) D_800D1890;
+    *(u8 *)((u8 *)actor + 0x232) = (u8) scriptOperand0;
 }
 void func_15077BE4(void) {
     s32 mask;
 
-    mask = (D_800D1890 << 8) + D_800D1891;
+    mask = (scriptOperand0 << 8) + scriptOperand1;
     mask = ~mask;
     *(s32 *)((u8 *)currentActor + 0x25C) &= mask;
 }
 void func_15077C1C(void) {
-    currentActor->field_23D = D_800D1890;
+    currentActor->field_23D = scriptOperand0;
 }
 extern f32 D_8009A148;
 
@@ -1062,10 +1062,10 @@ void func_15077C38(void) {
     for (i = 0, entry = &actors; i != 25; i++, entry = (s32 *)((u8 *)entry + 0x32C)) {
         if (*entry != 0 && *(u8 *)((u8 *)entry + 0x1CA) != 0 &&
             (*(u8 *)((u8 *)entry + 0x125) == 0 || *(u8 *)((u8 *)entry + 0x125) == 0xFF) &&
-            (*(u8 *)((u8 *)entry + 0x65) == 0 || D_800D1892 != 0) &&
-            (D_800D1890 == *(u8 *)((u8 *)entry + 4) ||
-             (D_800D1891 == *entry && *(u8 *)((u8 *)entry + 0x104) == 0))) {
-            if (D_800D1893 == 0) {
+            (*(u8 *)((u8 *)entry + 0x65) == 0 || scriptOperand2 != 0) &&
+            (scriptOperand0 == *(u8 *)((u8 *)entry + 4) ||
+             (scriptOperand1 == *entry && *(u8 *)((u8 *)entry + 0x104) == 0))) {
+            if (scriptOperand3 == 0) {
                 currentActor->targetSlot = i;
                 return;
             }
@@ -1078,33 +1078,33 @@ void func_15077C38(void) {
     }
 }
 void func_15077DA0(void) {
-    currentActor->pathIndex = D_800D1890;
+    currentActor->pathIndex = scriptOperand0;
 }
 void func_15077DBC(void) {
-    if (D_800D1890 != 0xFA) {
-        currentActor->pathIndex = D_800D1890;
+    if (scriptOperand0 != 0xFA) {
+        currentActor->pathIndex = scriptOperand0;
     }
-    currentActor->position_x = D_800D2104[currentActor->pad10F[0x30]]->values[currentActor->pathIndex][0];
-    currentActor->position_y = D_800D2104[currentActor->pad10F[0x30]]->values[currentActor->pathIndex][1];
-    currentActor->position_z = D_800D2104[currentActor->pad10F[0x30]]->values[currentActor->pathIndex][2];
+    currentActor->position_x = pathPointTables[currentActor->pad10F[0x30]]->values[currentActor->pathIndex][0];
+    currentActor->position_y = pathPointTables[currentActor->pad10F[0x30]]->values[currentActor->pathIndex][1];
+    currentActor->position_z = pathPointTables[currentActor->pad10F[0x30]]->values[currentActor->pathIndex][2];
 }
 /* Call context: func_10012718: unique active project prototype */
 void func_10012718(u16, u8 *, s32, s16, s32);
 
 void func_15077E9C(void) {
-    s32 id = (D_800D1890 << 8) + D_800D1891;
+    s32 id = (scriptOperand0 << 8) + scriptOperand1;
 
     func_10012718(id, (u8 *) currentActor, 0x5DC0, 0x1F4, 0x9C4);
 }
 void func_15077EEC(void) {
-    currentActor->field_254 = D_800D1890;
+    currentActor->field_254 = scriptOperand0;
 }
 void func_15077F08(void) {
-    *(s16 *)((u8 *)currentActor + 0x1EA) = (s16) ((D_800D1890 << 8) | D_800D1891);
+    *(s16 *)((u8 *)currentActor + 0x1EA) = (s16) ((scriptOperand0 << 8) | scriptOperand1);
 }
 void func_15077F34(void) {
-    currentActor->pad24B[4] = D_800D1890;
-    currentActor->pad24B[5] = D_800D1891;
+    currentActor->pad24B[4] = scriptOperand0;
+    currentActor->pad24B[5] = scriptOperand1;
 }
 void func_15056A00(GameA28B0State *, u8, u8);
 extern u8 D_80099A3C;
@@ -1117,8 +1117,8 @@ void func_15077F64(void) {
     f32 x;
     f32 z;
 
-    mode = D_800D1890 - 1;
-    point = (s16 *)((u8 *)D_800D2104[currentActor->pad10F[0x30]] + currentActor->pathIndex * 8);
+    mode = scriptOperand0 - 1;
+    point = (s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + currentActor->pathIndex * 8);
     x = (f32)point[4] - currentActor->position_x;
     z = currentActor->position_z - (f32)point[6];
     currentActor->field_78 = func_1505A630(x, z, 0);
@@ -1127,7 +1127,7 @@ void func_15077F64(void) {
         angle = -angle;
     }
     if ((&D_80099A3C)[mode * 10] < angle) {
-        currentActor->pad24B[5] = D_800D1891;
+        currentActor->pad24B[5] = scriptOperand1;
         func_15056A00(currentActor, angle, mode);
     }
 }
@@ -1137,10 +1137,10 @@ void func_15078074(void) {
     s32 i;
     s32 *entry;
 
-    range = (f32) (D_800D1893 * 8);
+    range = (f32) (scriptOperand3 * 8);
     for (i = 0, entry = &actors; i < 0x19; i++, entry = (s32 *) ((u8 *) entry + 0x32C)) {
         if ((*entry != 0) && (i != currentActorIndex) && (func_1505A6F8(currentActor, entry) < range)) {
-            func_15075400((s32) D_800D1890);
+            func_15075400((s32) scriptOperand0);
             return;
         }
     }
@@ -1149,14 +1149,14 @@ void func_1507813C(void) {
     s32 index = currentActor->targetSlot;
 
     if (*(s32 *) ((u8 *) &actors + index * 0x32C) == 0) {
-        func_15075400((s32) D_800D1890);
+        func_15075400((s32) scriptOperand0);
     }
 }
 void func_150781A4(void) {
-    currentActor->pad23F[0] = D_800D1891;
-    currentActor->pad23F[1] = D_800D1892;
-    currentActor->pad23F[2] = D_800D1890;
-    currentActor->pad23F[3] = D_800D1893;
+    currentActor->pad23F[0] = scriptOperand1;
+    currentActor->pad23F[1] = scriptOperand2;
+    currentActor->pad23F[2] = scriptOperand0;
+    currentActor->pad23F[3] = scriptOperand3;
 }
 void func_150781F4(void) {
     f32 x;
@@ -1165,30 +1165,30 @@ void func_150781F4(void) {
     s16 *point;
     s32 index;
 
-    index = D_800D1891 + 1;
-    point = (s16 *)((u8 *)D_800D2104[currentActor->pad10F[0x30]] + index * 8);
+    index = scriptOperand1 + 1;
+    point = (s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + index * 8);
     x = (f32)point[0] - currentActor->position_x;
     z = (f32)point[2] - currentActor->position_z;
     distance = sqrtf(x * x + z * z);
-    x = (f32)(D_800D1893 * 8);
-    if (((D_800D1892 == 0) && (distance < x)) ||
-        ((D_800D1892 != 0) && (x < distance))) {
-        func_15075400(D_800D1890);
+    x = (f32)(scriptOperand3 * 8);
+    if (((scriptOperand2 == 0) && (distance < x)) ||
+        ((scriptOperand2 != 0) && (x < distance))) {
+        func_15075400(scriptOperand0);
     }
 }
 void func_150782CC(void) {
-    currentActor->field_23E = D_800D1890;
+    currentActor->field_23E = scriptOperand0;
 }
 void func_150782E8(void) {
-    if (((D_800D1892 == 0) && (D_800D1891 == currentActor->pad20[0x1B])) || ((D_800D1892 == 1) && (D_800D1891 != currentActor->pad20[0x1B]))) {
-        func_15075400((s32) D_800D1890);
+    if (((scriptOperand2 == 0) && (scriptOperand1 == currentActor->pad20[0x1B])) || ((scriptOperand2 == 1) && (scriptOperand1 != currentActor->pad20[0x1B]))) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 
 void func_15078358(void) {
     s32 slot;
 
-    slot = func_15083FB0(D_800D1890);
+    slot = func_15083FB0(scriptOperand0);
     currentActor->targetSlot = slot;
     if (slot == -1) {
         currentActor->targetSlot = 0;
@@ -1200,23 +1200,23 @@ void func_1507839C(void) {
     f32 measured;
     f32 threshold;
 
-    if (D_800D1892 == 0) {
+    if (scriptOperand2 == 0) {
         measured = func_1505A6F8(currentActor, (s32 *)((u8 *)&actors + currentActor->targetSlot * 0x32C));
-    } else if (D_800D1892 == 1) {
+    } else if (scriptOperand2 == 1) {
         measured = func_1505A72C(currentActor, (s32 *)((u8 *)&actors + currentActor->targetSlot * 0x32C));
     } else {
         measured = fabsf(currentActor->position_y - *(f32 *)((u8 *)&D_800CC2E8 + currentActor->targetSlot * 0x32C));
     }
-    threshold = (f32) (D_800D1893 * 8);
-    if (D_800D1893 == 0xFF) {
+    threshold = (f32) (scriptOperand3 * 8);
+    if (scriptOperand3 == 0xFF) {
         threshold = (f32) (currentActor->field_23D * 8);
     }
-    if (((D_800D1891 == 0) && (measured < threshold)) || ((D_800D1891 == 1) && (threshold < measured))) {
-        func_15075400((s32) D_800D1890);
+    if (((scriptOperand1 == 0) && (measured < threshold)) || ((scriptOperand1 == 1) && (threshold < measured))) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 void func_15078520(void) {
-    func_15075400((s32) D_800D1890);
+    func_15075400((s32) scriptOperand0);
 }
 f32 func_15047D60(f32);
 f32 func_150484A0(f32, f32);
@@ -1235,14 +1235,14 @@ void func_15078544(void) {
     s32 mode;
     s32 command;
 
-    command = D_800D1890;
+    command = scriptOperand0;
     mode = command >> 6;
-    D_800D1890 = command & 0x3F;
+    scriptOperand0 = command & 0x3F;
     y = ((GameA28B0State *)((u8 *)&actors + currentActor->targetSlot * 0x32C))->position_y;
     x = ((GameA28B0State *)((u8 *)&actors + currentActor->targetSlot * 0x32C))->position_x;
     z = ((GameA28B0State *)((u8 *)&actors + currentActor->targetSlot * 0x32C))->position_z;
-    offset_x = (((s8)D_800D1891 * 16) | (D_800D1893 >> 4)) * 8;
-    offset_z = (((s8)D_800D1892 * 16) | (D_800D1893 & 15)) * 8;
+    offset_x = (((s8)scriptOperand1 * 16) | (scriptOperand3 >> 4)) * 8;
+    offset_z = (((s8)scriptOperand2 * 16) | (scriptOperand3 & 15)) * 8;
     if (mode == 0) {
         angle = (u8)(((GameA28B0State *)((u8 *)&actors + currentActor->targetSlot * 0x32C))->field_7A >> 8) - 0x40;
         cosine = func_15048A40(angle);
@@ -1257,9 +1257,9 @@ void func_15078544(void) {
     }
     x += offset_x * sine + offset_z * cosine;
     z += offset_z * sine - offset_x * cosine;
-    *(s16 *)((u8 *)D_800D2104[currentActor->pad10F[0x30]] + D_800D1890 * 8 + 8) = (s32)x;
-    *(s16 *)((u8 *)D_800D2104[currentActor->pad10F[0x30]] + D_800D1890 * 8 + 10) = (s32)y;
-    *(s16 *)((u8 *)D_800D2104[currentActor->pad10F[0x30]] + D_800D1890 * 8 + 12) = (s32)z;
+    *(s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + scriptOperand0 * 8 + 8) = (s32)x;
+    *(s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + scriptOperand0 * 8 + 10) = (s32)y;
+    *(s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + scriptOperand0 * 8 + 12) = (s32)z;
 }
 extern u8 D_800CC5A0[];
 
@@ -1269,30 +1269,30 @@ void func_1507879C(void) {
 
     state = *(f32 **)(D_800CC5A0 + currentActor->targetSlot * 0x32C);
     value = state[2];
-    if (((D_800D1892 == 0) && (value < (f32)(u32)D_800D1891)) ||
-        ((D_800D1892 == 1) && ((f32)(u32)D_800D1891 < value))) {
-        func_15075400(D_800D1890);
+    if (((scriptOperand2 == 0) && (value < (f32)(u32)scriptOperand1)) ||
+        ((scriptOperand2 == 1) && ((f32)(u32)scriptOperand1 < value))) {
+        func_15075400(scriptOperand0);
     }
 }
 void func_15078874(void) {
-    currentActor->field_251 = D_800D1890;
+    currentActor->field_251 = scriptOperand0;
 }
 void func_15078890(void) {
-    u32 mode = D_800D1892;
+    u32 mode = scriptOperand2;
 
-    if (((mode == 0) && (D_800D1891 == *(u8 *)((u8 *)currentActor + 0x251))) || ((mode == 1) && (D_800D1891 != *(u8 *)((u8 *)currentActor + 0x251)))) {
-        func_15075400((s32) D_800D1890);
+    if (((mode == 0) && (scriptOperand1 == *(u8 *)((u8 *)currentActor + 0x251))) || ((mode == 1) && (scriptOperand1 != *(u8 *)((u8 *)currentActor + 0x251)))) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 extern u8 D_800CC521;
 
 void func_15078900(void) {
-    if (D_800D1893 != 0) {
+    if (scriptOperand3 != 0) {
         if (currentActor->targetSlot == 0) {
-            func_15075400((s32) D_800D1890);
+            func_15075400((s32) scriptOperand0);
         }
-    } else if (((D_800D1892 == 0) && (D_800D1891 == *(&D_800CC521 + (currentActor->targetSlot * 0x32C)))) || ((D_800D1892 == 1) && (D_800D1891 != *(&D_800CC521 + (currentActor->targetSlot * 0x32C))))) {
-        func_15075400((s32) D_800D1890);
+    } else if (((scriptOperand2 == 0) && (scriptOperand1 == *(&D_800CC521 + (currentActor->targetSlot * 0x32C)))) || ((scriptOperand2 == 1) && (scriptOperand1 != *(&D_800CC521 + (currentActor->targetSlot * 0x32C))))) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 
@@ -1329,7 +1329,7 @@ s32 func_15078A60(s32 arg0) {
     GameA28B0State *other;
     u8 *nested;
 
-    switch (D_800D1892) {
+    switch (scriptOperand2) {
     case 0:
         value = (s32)*(f32 *)((u8 *)&D_800CC30C + arg0 * 0x32C);
         break;
@@ -1399,12 +1399,12 @@ s32 func_15078A60(s32 arg0) {
         value = *((u8 *)&D_800CC359 + arg0 * 0x32C);
         break;
     }
-    if (((D_800D1891 == 0) && (value == D_800D1893)) ||
-        ((D_800D1891 == 1) && (value != D_800D1893)) ||
-        ((D_800D1891 == 2) && (value < D_800D1893)) ||
-        ((D_800D1891 == 3) && (D_800D1893 < value)) ||
-        ((D_800D1891 == 4) && (D_800D1893 >= value)) ||
-        ((D_800D1891 == 5) && (value >= D_800D1893))) {
+    if (((scriptOperand1 == 0) && (value == scriptOperand3)) ||
+        ((scriptOperand1 == 1) && (value != scriptOperand3)) ||
+        ((scriptOperand1 == 2) && (value < scriptOperand3)) ||
+        ((scriptOperand1 == 3) && (scriptOperand3 < value)) ||
+        ((scriptOperand1 == 4) && (scriptOperand3 >= value)) ||
+        ((scriptOperand1 == 5) && (value >= scriptOperand3))) {
         return 1;
     }
     return 0;
@@ -1415,26 +1415,26 @@ s32 func_15078A60(s32);
 
 void func_1507900C(void) {
     if (func_15078A60(0U) != 0) {
-        func_15075400((s32) D_800D1890);
+        func_15075400((s32) scriptOperand0);
     }
 }
 
 void func_1507903C(void) {
     if (func_15078A60(0U) != 0) {
-        *(s32 *)((u8 *)currentActor + 0x218) = func_1507BB28(0, D_800D1890);
+        *(s32 *)((u8 *)currentActor + 0x218) = func_1507BB28(0, scriptOperand0);
         *(s32 *)((u8 *)currentActor + 0x218) = *(s32 *)((u8 *)currentActor + 0x218) - 5;
     }
 }
 
 void func_15079090(void) {
     if (func_15078A60(currentActorIndex) != 0) {
-        func_15075400((s32) D_800D1890);
+        func_15075400((s32) scriptOperand0);
     }
 }
 
 void func_150790C4(void) {
     if (func_15078A60(currentActorIndex) != 0) {
-        *(s32 *)((u8 *)currentActor + 0x218) = func_1507BB28(0, D_800D1890);
+        *(s32 *)((u8 *)currentActor + 0x218) = func_1507BB28(0, scriptOperand0);
         *(s32 *)((u8 *)currentActor + 0x218) -= 5;
     }
 }
@@ -1443,30 +1443,30 @@ void func_1507911C(void) {
     s16 coordinate;
     u8 index;
 
-    threshold = (D_800D1891 << 8) | D_800D1892;
-    index = D_800D1893 & 1;
+    threshold = (scriptOperand1 << 8) | scriptOperand2;
+    index = scriptOperand3 & 1;
     if (index) {
         index = currentActorIndex;
     }
     coordinate = (s32)((GameA28B0State *)((u8 *)&actors + index * 0x32C))->position_y;
-    if (D_800D1893 & 2) {
+    if (scriptOperand3 & 2) {
         coordinate = (s32)((GameA28B0State *)((u8 *)&actors + index * 0x32C))->position_x;
     }
     if (coordinate < threshold) {
-        func_15075400(D_800D1890);
+        func_15075400(scriptOperand0);
     }
 }
 /* Semantic role: actor_script_set_representation_override.
- * Script operand D_800D1890 is stored at actor +1C9, or 0xFF if it exceeds
+ * Script operand scriptOperand0 is stored at actor +1C9, or 0xFF if it exceeds
  * total count +2C9. Zero is stored unchanged; this handler does not apply it.
  * See docs/evidence/assets/naming/actor_representation_selection_semantics.md.
  */
 void func_150791F0(void) {
-    if ((s32) *(u8 *)((u8 *)currentActor + 0x2C9) < (s32) D_800D1890) {
+    if ((s32) *(u8 *)((u8 *)currentActor + 0x2C9) < (s32) scriptOperand0) {
         currentActor->pad10F[0xBA] = 0xFF;
         return;
     }
-    currentActor->pad10F[0xBA] = D_800D1890;
+    currentActor->pad10F[0xBA] = scriptOperand0;
 }
 /* Call context: func_1505D024: unique active project prototype */
 s32 func_1505D024();
@@ -1487,16 +1487,16 @@ void func_15079228(void) {
     if (rawAngle == 0) {
         angle = 1;
     }
-    func_1505D024(currentActor, D_800D1890, angle, -1);
+    func_1505D024(currentActor, scriptOperand0, angle, -1);
     ((struct127 *)currentActor)->unk218 -= 1;
     ((struct127 *)currentActor)->unk21C = 1;
 }
 void func_150792E0(void) {
-    currentActor->field_232 = D_800D1890;
+    currentActor->field_232 = scriptOperand0;
 }
 void func_150792FC(void) {
     *(u16 *)((u8 *)currentActor + 0x2F8) = (u16) (*(u16 *)((u8 *)currentActor + 0x2F8) & 0xFFF8);
-    *(u16 *)((u8 *)currentActor + 0x2F8) = (u16) (*(u16 *)((u8 *)currentActor + 0x2F8) | D_800D1890);
+    *(u16 *)((u8 *)currentActor + 0x2F8) = (u16) (*(u16 *)((u8 *)currentActor + 0x2F8) | scriptOperand0);
 }
 void func_15079334(void) {
     u8 *target;
@@ -1506,7 +1506,7 @@ void func_15079334(void) {
     if (selected != 0) {
         target = (u8 *) &actors + ((selected & 0x7F) * 0x32C);
         *(s32 *)((u8 *)target + 0x218) = 0;
-        *(u8 *)((u8 *)target + 0x232) = (u8) D_800D1890;
+        *(u8 *)((u8 *)target + 0x232) = (u8) scriptOperand0;
     }
 }
 /* Raw callee sign-extends arg1 to 16 bits and returns its result in v0. */
@@ -1517,9 +1517,9 @@ void func_15079390(void) {
     s32 second;
     s32 third;
 
-    first = D_800D1890;
-    second = D_800D1891;
-    third = D_800D1892;
+    first = scriptOperand0;
+    second = scriptOperand1;
+    third = scriptOperand2;
     func_1514D3B0(currentActor, first, second, third);
 }
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
@@ -1556,8 +1556,8 @@ void func_150793D8(void) {
     if (z > 1200) {
         z = 1200;
     }
-    *(s16 *)((u8 *)D_800D2104[currentActor->pad10F[0x30]] + D_800D1890 * 8 + 8) = x;
-    *(s16 *)((u8 *)D_800D2104[currentActor->pad10F[0x30]] + D_800D1890 * 8 + 0xC) = z;
+    *(s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + scriptOperand0 * 8 + 8) = x;
+    *(s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + scriptOperand0 * 8 + 0xC) = z;
 }
 
 void func_15079570(void) {
@@ -1583,10 +1583,10 @@ void func_1507965C(void) {
     s32 index;
     GameA28B0ResetState *state;
 
-    index = func_15083FB0(D_800D1890);
+    index = func_15083FB0(scriptOperand0);
     if (index != -1) {
         state = (GameA28B0ResetState *) ((u8 *) &actors + index * 0x32C);
-        state->mode = D_800D1891;
+        state->mode = scriptOperand1;
         state->timer = 0;
         state->flag = 0;
     }
@@ -1595,45 +1595,45 @@ void func_1507965C(void) {
 void func_150796CC(void) {
     s32 index;
 
-    index = func_15083FB0(D_800D1890);
-    if (D_800D1892 != 0) {
+    index = func_15083FB0(scriptOperand0);
+    if (scriptOperand2 != 0) {
         if (index != -1) {
-            D_800CC3F5[index * 0x32C] = D_800D1891;
+            D_800CC3F5[index * 0x32C] = scriptOperand1;
         }
     } else if (index != -1 && D_800CC3D4[index * 0x32C] != 0) {
-        func_15075400(D_800D1891);
+        func_15075400(scriptOperand1);
     }
 }
 void func_15079790(void) {
     s16 x;
     s16 z;
 
-    if (D_800D1892 != 0) {
+    if (scriptOperand2 != 0) {
         currentActor->modelIndex = 0xFF;
         return;
     }
     currentActor->modelIndex = 0x3A;
     x = (func_150ADA20() % 500U) - 250;
     z = (func_150ADA20() % 500U) - 250;
-    currentActor->position_x = (f32) (*(s16 *) D_800D2104[currentActor->pad10F[0x30]] + x);
-    currentActor->position_z = (f32) (*(s16 *) ((u8 *) D_800D2104[currentActor->pad10F[0x30]] + 4) + z);
+    currentActor->position_x = (f32) (*(s16 *) pathPointTables[currentActor->pad10F[0x30]] + x);
+    currentActor->position_z = (f32) (*(s16 *) ((u8 *) pathPointTables[currentActor->pad10F[0x30]] + 4) + z);
 }
 
 void func_15079880(void) {
     s32 value;
 
-    value = (s32) (*(f32 *)&D_800CC30C + (f32) (s8) D_800D1892);
-    if (value < (s32) D_800D1891) {
-        value = (s32) D_800D1891;
+    value = (s32) (*(f32 *)&D_800CC30C + (f32) (s8) scriptOperand2);
+    if (value < (s32) scriptOperand1) {
+        value = (s32) scriptOperand1;
     } else if (value >= 0xFB) {
         value = 0xFA;
     }
-    D_800D1892 = (u8) value;
+    scriptOperand2 = (u8) value;
     func_15075548();
 }
 
 void func_150798F8(void) {
-    D_800D1891 = currentActor->pathIndex;
+    scriptOperand1 = currentActor->pathIndex;
     func_150781F4();
 }
 void func_1507E7E4(GameA28B0State *, u8, u8, s32, s32);
@@ -1641,35 +1641,35 @@ void func_1507E7E4(GameA28B0State *, u8, u8, s32, s32);
 void func_15079928(void) {
     s32 value;
 
-    value = (D_800D1891 << 16) + D_800D1892;
+    value = (scriptOperand1 << 16) + scriptOperand2;
     if ((value &= 0xFFFF) == 0) {
         value = 0xFFFF;
     }
-    func_1507E7E4(currentActor, D_800D1890, D_800D1893, value, 0);
+    func_1507E7E4(currentActor, scriptOperand0, scriptOperand3, value, 0);
 }
 /* Call context: func_1507EB4C: unique active project prototype */
 void func_1507EB4C();
 
 void func_15079988(void) {
-    func_1507EB4C(currentActor, (s32) D_800D1890);
+    func_1507EB4C(currentActor, (s32) scriptOperand0);
 }
 void func_150799B4(void) {
     s32 var_a0;
 
-    var_a0 = (D_800D1890 << 8) + D_800D1891;
-    if (D_800D1892 != 0) {
-        var_a0 += func_150ADA20(var_a0) % (u8) D_800D1892;
+    var_a0 = (scriptOperand0 << 8) + scriptOperand1;
+    if (scriptOperand2 != 0) {
+        var_a0 += func_150ADA20(var_a0) % (u8) scriptOperand2;
     }
     func_15060A30(var_a0, currentActor);
 }
 void func_15079A28(void) {
-    currentActor->pad252[0] = D_800D1890;
-    currentActor->pad252[1] = D_800D1891;
+    currentActor->pad252[0] = scriptOperand0;
+    currentActor->pad252[1] = scriptOperand1;
 }
 extern s16 *D_800D2110;
 
 void func_15079A58(void) {
-    D_800D2110[currentActor->pad10F[0x30]] = (D_800D1890 << 8) + D_800D1891;
+    D_800D2110[currentActor->pad10F[0x30]] = (scriptOperand0 << 8) + scriptOperand1;
 }
 
 
@@ -1677,7 +1677,7 @@ s32 func_15079A98(s32 slot) {
     u8 *point;
     u8 *actor;
 
-    point = (u8 *)D_800D2104[currentActor->pad10F[0x30]];
+    point = (u8 *)pathPointTables[currentActor->pad10F[0x30]];
     actor = (u8 *)&actors + (slot * 0x32C);
     return func_1505A630((f32)*(s16 *)((u8 *)point + 0) - *(f32 *)(actor + 0x14),
                   *(f32 *)(actor + 0x1C) - (f32)*(s16 *)((u8 *)point + 4),
@@ -1696,7 +1696,7 @@ void func_15079B30(void) {
     u16 angle;
     s32 index;
 
-    selection = D_800D1891;
+    selection = scriptOperand1;
     if ((selection == 0) || (selection == 1)) {
         index = currentActorIndex;
     } else {
@@ -1706,7 +1706,7 @@ void func_15079B30(void) {
             return;
         }
     }
-    switch (D_800D1892) {
+    switch (scriptOperand2) {
     case 1:
         counter = (s32 *)(index * 0x32C + 0x2E4 + (u8 *)&actors);
         break;
@@ -1722,8 +1722,8 @@ void func_15079B30(void) {
         saved_index = currentActorIndex;
         currentActor = (GameA28B0State *)((u8 *)&actors + index * 0x32C);
         currentActorIndex = index;
-        if (currentActor->field_232 != D_800D1890) {
-            currentActor->field_232 = D_800D1890;
+        if (currentActor->field_232 != scriptOperand0) {
+            currentActor->field_232 = scriptOperand0;
             *(s32 *)((u8 *)currentActor + 0x218) = func_1507BB28(0, currentActor->field_232);
             *(s16 *)((u8 *)currentActor + 0x21C) = 0;
         }
@@ -1731,7 +1731,7 @@ void func_15079B30(void) {
         currentActor = saved_state;
         return;
     case 6:
-        *(f32 *)((u8 *)&D_800CC398 + index * 0x32C) = (f32)(u32)D_800D1890;
+        *(f32 *)((u8 *)&D_800CC398 + index * 0x32C) = (f32)(u32)scriptOperand0;
         return;
     case 7:
         *(f32 *)((u8 *)&D_800CC388 + index * 0x32C) = 0.0f;
@@ -1739,21 +1739,21 @@ void func_15079B30(void) {
     case 8:
         angle = func_15079A98(currentActor->field_222);
         if ((func_15079A98(currentActorIndex) - angle) & 0x8000) {
-            currentActor->pad21F[2] = D_800D1890;
+            currentActor->pad21F[2] = scriptOperand0;
         }
         return;
     case 9:
-        *(s16 *)((u8 *)currentActor + 0x244) = (D_800D1893 << 8) | D_800D1890;
+        *(s16 *)((u8 *)currentActor + 0x244) = (scriptOperand3 << 8) | scriptOperand0;
         return;
     case 10:
-        currentActor->field_236 = currentActor->field_23D + (s8)D_800D1890;
+        currentActor->field_236 = currentActor->field_23D + (s8)scriptOperand0;
         return;
     case 11:
-        currentActor->pad22A[0] = D_800D1890;
+        currentActor->pad22A[0] = scriptOperand0;
         return;
-    }    switch (D_800D1893) {
+    }    switch (scriptOperand3) {
     case 0:
-        *counter = D_800D1890;
+        *counter = scriptOperand0;
         break;
     case 1:
         *counter -= 1;
@@ -1779,18 +1779,18 @@ void func_15079B30(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A28B0/func_15079B30.s")
 
 void func_15079F24(void) {
-    *(f32 *)((u8 *)currentActor + 0x48) = D_800D1898[D_800D1890];
+    *(f32 *)((u8 *)currentActor + 0x48) = D_800D1898[scriptOperand0];
 }
 void func_15079F50(void) {
-    currentActor->field_23B = D_800D1890;
+    currentActor->field_23B = scriptOperand0;
 }
 void func_15079F6C(void) {
-    unsigned tmp0 = D_800D1890;
-    unsigned tmp1 = D_800D1891 & 0xFFu;
+    unsigned tmp0 = scriptOperand0;
+    unsigned tmp1 = scriptOperand1 & 0xFFu;
 
     ((struct127 *)currentActor)->unk224 = (tmp0 << 8) | tmp1;
-    ((struct127 *)currentActor)->unk22B = D_800D1892;
-    ((struct127 *)currentActor)->unk226 = D_800D1893;
+    ((struct127 *)currentActor)->unk22B = scriptOperand2;
+    ((struct127 *)currentActor)->unk226 = scriptOperand3;
 }
 extern f32 D_8009A1E4;
 
@@ -1799,7 +1799,7 @@ void func_15079FBC(void) {
 
     if ((*(u8 *)((u8 *)&actors + 0x65) == 0) ||
         (*(f32 *)((u8 *)&actors + 0x44) < 5.0f)) {
-        currentActor->field_232 = D_800D1891;
+        currentActor->field_232 = scriptOperand1;
         *(s32 *)((u8 *)currentActor + 0x218) = func_1507BB28(0, currentActor->field_232);
         *(s32 *)((u8 *)currentActor + 0x218) -= 5;
         return;
@@ -1811,18 +1811,18 @@ void func_15079FBC(void) {
         speed = (s32)(*(f32 *)((u8 *)&actors + 0x44) * D_8009A1E4);
     }
     if (speed < 17) {
-        D_800D1893++;
-        D_800D1890 = 8;
+        scriptOperand3++;
+        scriptOperand0 = 8;
     }
-    D_800D1892 = speed;
+    scriptOperand2 = speed;
     func_15075F40();
     *(s32 *)((u8 *)currentActor + 0xF4) |= 0x40;
 }
 void func_1507A100(void) {
     s32 value;
 
-    value = ((s8)D_800D1892 << 8) | D_800D1893;
-    D_800D2104[currentActor->pad10F[0x30]]->values[D_800D1890][D_800D1891] =
+    value = ((s8)scriptOperand2 << 8) | scriptOperand3;
+    pathPointTables[currentActor->pad10F[0x30]]->values[scriptOperand0][scriptOperand1] =
         value;
 }
 
@@ -1830,12 +1830,12 @@ void func_1507A164(void) {
     s32 speed;
     s32 var_v1;
 
-    speed = (s32) (*(f32 *) &D_800CC30C + (f32) (s8) D_800D1892);
-    var_v1 = D_800D1891;
+    speed = (s32) (*(f32 *) &D_800CC30C + (f32) (s8) scriptOperand2);
+    var_v1 = scriptOperand1;
     if (speed < var_v1) {
         speed = var_v1;
     } else {
-        var_v1 = D_800D1890;
+        var_v1 = scriptOperand0;
         if (var_v1 < speed) {
             speed = var_v1;
         }
@@ -1847,16 +1847,16 @@ void func_1507A164(void) {
 }
 void func_1507A210(void) {
     currentActor->pad223[0] = 0;
-    *(s16 *)((u8 *)currentActor + 0x21C) = (s16) (D_800D1890 * 0x64);
+    *(s16 *)((u8 *)currentActor + 0x21C) = (s16) (scriptOperand0 * 0x64);
     *(u16 *)((u8 *)currentActor + 0x22C) = (u16) (*(u16 *)((u8 *)currentActor + 0x22C) & 0xFD);
     func_15075498();
 }
 void func_1507A270(void) {
-    func_1503DE70(currentActor, (s32) D_800D1890, (s32) (s8) D_800D1891);
+    func_1503DE70(currentActor, (s32) scriptOperand0, (s32) (s8) scriptOperand1);
 }
 
 void func_1507A2A4(void) {
-    D_800D1893 = (func_150ADA20() % (u8) D_800D1891) + D_800D1893;
+    scriptOperand3 = (func_150ADA20() % (u8) scriptOperand1) + scriptOperand3;
     func_15075CA0();
 }
 void func_1507A2F8(void) {
@@ -1867,7 +1867,7 @@ void func_1507A2F8(void) {
 
     count = 0;
     for (index = 0, state = (u8 *) &actors; index < 25; index++) {
-        if (*(s32 *) state != 0 && D_800D1890 == state[4]) {
+        if (*(s32 *) state != 0 && scriptOperand0 == state[4]) {
             candidates[count++] = index;
         }
         state += 0x32C;
@@ -1882,25 +1882,25 @@ void func_1507A3B4(void) {
     currentActor->targetSlot = currentActor->field_A8;
 }
 void func_1507A3CC(void) {
-    currentActor->field_229 = D_800D1890;
+    currentActor->field_229 = scriptOperand0;
 }
 
 s32 func_1507A3E8(void) {
-    return (((((D_800D1890 << 12) << 12) | ((D_800D1891 << 8) << 8)) | ((D_800D1892 << 4) << 4)) | (D_800D1893 & 0xFF));
+    return (((((scriptOperand0 << 12) << 12) | ((scriptOperand1 << 8) << 8)) | ((scriptOperand2 << 4) << 4)) | (scriptOperand3 & 0xFF));
 }
 void func_1507A428(void) {
-    s32 tmp = ((((D_800D1890 << 12) << 12) | ((D_800D1891 << 8) << 8)) | ((D_800D1892 << 4) << 4)) | (D_800D1893 & 0xFF);
+    s32 tmp = ((((scriptOperand0 << 12) << 12) | ((scriptOperand1 << 8) << 8)) | ((scriptOperand2 << 4) << 4)) | (scriptOperand3 & 0xFF);
     ((struct127 *)currentActor)->unk94 = ~(tmp | 1);
 }
 void func_1507A47C(void)
 {
   struct127 *new_var;
-  s32 tmp = ((((D_800D1890 << 16) << 8) | (((((((((((D_800D1891 & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) << 0x10)) | ((D_800D1892 << 3) << 5)) | (D_800D1893 & 0xFFu);
+  s32 tmp = ((((scriptOperand0 << 16) << 8) | (((((((((((scriptOperand1 & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) << 0x10)) | ((scriptOperand2 << 3) << 5)) | (scriptOperand3 & 0xFFu);
   new_var = (0, (struct127 *)currentActor);
   new_var->unk94 &= ~tmp;
 }
 void func_1507A4D4(void) {
-    s32 tmp = ((((D_800D1890 << 12) << 12) | ((D_800D1891 << 8) << 8)) | ((D_800D1892 << 4) << 4)) | (D_800D1893 & 0xFF);
+    s32 tmp = ((((scriptOperand0 << 12) << 12) | ((scriptOperand1 << 8) << 8)) | ((scriptOperand2 << 4) << 4)) | (scriptOperand3 & 0xFF);
     ((struct127 *)currentActor)->unk94 |= tmp;
 }
 void func_1507A528(void) {
@@ -1908,23 +1908,23 @@ void func_1507A528(void) {
     s8 step;
     s32 count;
 
-    if (D_800D1890 == 0) {
-        currentActor->pad21F[2] = D_800D1891;
+    if (scriptOperand0 == 0) {
+        currentActor->pad21F[2] = scriptOperand1;
         return;
     }
-    if (D_800D1890 == 1) {
+    if (scriptOperand0 == 1) {
         currentActor->pad21F[2] = (u8) -(s8) currentActor->pad21F[2];
         return;
     }
-    if (D_800D1890 == 2) {
-        count = D_800D1892 ? D_800D1892 : D_800D2108[currentActor->pad10F[0x30]] - 1;
+    if (scriptOperand0 == 2) {
+        count = scriptOperand2 ? scriptOperand2 : pathPointCounts[currentActor->pad10F[0x30]] - 1;
         currentActor->pad21F[2] = -(s8)currentActor->pad21F[2];
         step = (s8) currentActor->pad21F[2];
         index = currentActor->pathIndex + step;
         if (step > 0) {
-            index += D_800D1893;
+            index += scriptOperand3;
         } else {
-            index -= D_800D1893;
+            index -= scriptOperand3;
         }
         if (index >= (s32) count) {
             index -= count;
@@ -1942,15 +1942,15 @@ void func_1507A620(void) {
 
     state = currentActor;
     angle = state->targetSlot;
-    if (D_800D1891 != 0) {
+    if (scriptOperand1 != 0) {
         angle = state->field_78 >> 8;
     } else {
         other = (GameA28B0State *) ((u8 *)&actors + angle * 0x32C);
         angle = (currentActor->field_7A - func_1505A630(other->position_x - state->position_x,
                            state->position_z - other->position_z, 0)) >> 8;
     }
-    if (((angle - D_800D1892) & 0xFF) < ((D_800D1893 - D_800D1892) & 0xFF)) {
-        func_15075400(D_800D1890);
+    if (((angle - scriptOperand2) & 0xFF) < ((scriptOperand3 - scriptOperand2) & 0xFF)) {
+        func_15075400(scriptOperand0);
     }
 }
 typedef struct GameA28B0Entry {
@@ -1967,10 +1967,10 @@ void func_1507A71C(void) {
     s32 flags;
     u16 mask;
 
-    flags = func_1507A6FC(D_800D1890);
-    mask = (D_800D1891 << 8) | D_800D1892;
+    flags = func_1507A6FC(scriptOperand0);
+    mask = (scriptOperand1 << 8) | scriptOperand2;
     if (((flags & 0xFFFF) & mask) == mask) {
-        func_15075400(D_800D1893);
+        func_15075400(scriptOperand3);
     }
 }
 extern s32 D_800BE9F0;
@@ -1978,44 +1978,44 @@ extern s32 D_800BE9F0;
 void func_1507A774(void) {
     u16 value;
 
-    value = (D_800D1891 << 8) | D_800D1892;
+    value = (scriptOperand1 << 8) | scriptOperand2;
     if (value == D_800BE9F0) {
-        func_15075400((s32)D_800D1890);
+        func_15075400((s32)scriptOperand0);
     }
 }
 void func_1507A7C0(void) {
-    currentActor->field_89 = D_800D1890;
+    currentActor->field_89 = scriptOperand0;
 }
 void func_1507A7DC(void) {
-    func_150836CC(currentActor, D_800D1890);
+    func_150836CC(currentActor, scriptOperand0);
 }
 void func_1507A808(void) {
-    *(u16 *)((u8 *)currentActor + 0x22C) = (u16) ((*(u16 *)((u8 *)currentActor + 0x22C) & D_800D1890) | D_800D1891);
+    *(u16 *)((u8 *)currentActor + 0x22C) = (u16) ((*(u16 *)((u8 *)currentActor + 0x22C) & scriptOperand0) | scriptOperand1);
 }
 void func_1507A838(void) {
-    if (D_800D1891 == currentActor->pad10F[0xBB]) {
-        func_15075400((s32) D_800D1890);
+    if (scriptOperand1 == currentActor->pad10F[0xBB]) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 void func_1512D748(void *arg0, s32 arg1, s32 arg2);
 
 void func_1507A878(void) {
-    func_1512D748(0, (s32) D_800D1890, (s32) D_800D1891);
+    func_1512D748(0, (s32) scriptOperand0, (s32) scriptOperand1);
 }
 extern u8 D_800CC335;
 
 void func_1507A8A8(void) {
     if ((D_800CC335 != 0) || (D_800BE616 != 0)) {
-        func_15075400((s32) D_800D1890);
+        func_15075400((s32) scriptOperand0);
     }
 }
 
 void func_1507A8EC(void) {
-    if (D_800D1891 == *(&D_800CC2D4 + (currentActor->targetSlot * 0x32C))) {
-        D_800D1892 ^= 1;
+    if (scriptOperand1 == *(&D_800CC2D4 + (currentActor->targetSlot * 0x32C))) {
+        scriptOperand2 ^= 1;
     }
-    if (D_800D1892 != 0) {
-        func_15075400((s32) D_800D1890);
+    if (scriptOperand2 != 0) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 void *func_15083E90(u8);
@@ -2023,17 +2023,17 @@ void *func_15083E90(u8);
 void func_1507A984(void) {
     void *target;
 
-    if (D_800D1890 != 0) {
-        target = func_15083E90(D_800D1890);
+    if (scriptOperand0 != 0) {
+        target = func_15083E90(scriptOperand0);
         if (target != 0) {
-            if (D_800D1892 == 0) {
+            if (scriptOperand2 == 0) {
                 currentActor->padB1[0x50] |= 4;
             }
-            if (D_800D1893 != 0) {
+            if (scriptOperand3 != 0) {
                 currentActor->padB1[0x50] |= 0x40;
             }
             currentActor->pad20[0x45] = ((s32) ((u8 *)target - (u8 *)&actors) / 812) + 1;
-            *(s32 *)((u8 *)currentActor + 0x5C) = (s32) D_800D1891;
+            *(s32 *)((u8 *)currentActor + 0x5C) = (s32) scriptOperand1;
         }
     } else {
         currentActor->pad20[0x45] = 0;
@@ -2049,8 +2049,8 @@ void func_1507AA48(void) {
     s16 *second;
     s16 *first;
 
-    angle = (D_800D1890 << 8) | D_800D1891;
-    switch (D_800D1892) {
+    angle = (scriptOperand0 << 8) | scriptOperand1;
+    switch (scriptOperand2) {
     case 0:
         currentActor->field_78 = currentActor->field_76 + angle;
         break;
@@ -2065,10 +2065,10 @@ void func_1507AA48(void) {
         currentActor->field_7A = currentActor->field_78;
         break;
     case 4:
-        points = D_800D2104[currentActor->pad10F[0x30]];
-        second = (s16 *)((u8 *)points + D_800D1891 * 8);
-        first = (s16 *)((u8 *)points + D_800D1890 * 8);
-        rotation = (u16)(func_150484A0(second[4] - first[4], second[6] - first[6]) * D_8009A20C) + (D_800D1893 << 8);
+        points = pathPointTables[currentActor->pad10F[0x30]];
+        second = (s16 *)((u8 *)points + scriptOperand1 * 8);
+        first = (s16 *)((u8 *)points + scriptOperand0 * 8);
+        rotation = (u16)(func_150484A0(second[4] - first[4], second[6] - first[6]) * D_8009A20C) + (scriptOperand3 << 8);
         currentActor->field_78 = rotation + 0x4000;
         break;
     case 5:
@@ -2088,21 +2088,21 @@ void func_1507AA48(void) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_1507AA48 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A28B0/func_1507AA48.s")
 void func_1507ACB0(void) {
-    currentActor->pad21F[1] = D_800D1890;
-    currentActor->pad21F[0] = D_800D1891;
+    currentActor->pad21F[1] = scriptOperand0;
+    currentActor->pad21F[0] = scriptOperand1;
 }
 void func_1507ACE0(void) {
-    currentActor->pad1E5[0] = D_800D1890;
-    currentActor->pad1E5[1] = D_800D1890;
-    currentActor->pad1E5[2] = D_800D1891;
-    currentActor->pad1E5[3] = D_800D1891;
+    currentActor->pad1E5[0] = scriptOperand0;
+    currentActor->pad1E5[1] = scriptOperand0;
+    currentActor->pad1E5[2] = scriptOperand1;
+    currentActor->pad1E5[3] = scriptOperand1;
 }
 void func_1507AD30(void) {
-    *(u8 *)((u8 *)currentActor + 0x255) = D_800D1890;
-    *(u8 *)((u8 *)currentActor + 0x256) = D_800D1891;
+    *(u8 *)((u8 *)currentActor + 0x255) = scriptOperand0;
+    *(u8 *)((u8 *)currentActor + 0x256) = scriptOperand1;
 }
 void func_1507AD60(void) {
-    currentActor->field_1E4 = D_800D1890;
+    currentActor->field_1E4 = scriptOperand0;
 }
 void func_1507AD7C(void) {
     s32 mask;
@@ -2134,26 +2134,26 @@ void func_1507ADE0(void) {
     if (difference < 0) {
         difference = -difference;
     }
-    step = difference / (s32) D_800D1890;
+    step = difference / (s32) scriptOperand0;
     currentActor->pad1E5[1] = (u8) (step >> 8);
     currentActor->pad1E5[3] = step & 0xFF;
 }
 void func_1507AE78(void) {
-    currentActor->field_229 = D_800D1890;
+    currentActor->field_229 = scriptOperand0;
 }
 void func_1507AE94(void) {
-    *(s16 *)((u8 *)currentActor + 0xD2) = (s16) ((D_800D1890 << 8) | D_800D1891);
-    *(s16 *)((u8 *)currentActor + 0xD4) = (s16) ((D_800D1892 << 8) | D_800D1893);
+    *(s16 *)((u8 *)currentActor + 0xD2) = (s16) ((scriptOperand0 << 8) | scriptOperand1);
+    *(s16 *)((u8 *)currentActor + 0xD4) = (s16) ((scriptOperand2 << 8) | scriptOperand3);
     *(s16 *)((u8 *)currentActor + 0xD2) = (s16) (s32) (*(f32 *)((u8 *)currentActor + 0x14C) * (f32) *(s16 *)((u8 *)currentActor + 0xD2));
     *(s16 *)((u8 *)currentActor + 0xD4) = (s16) (s32) (*(f32 *)((u8 *)currentActor + 0x150) * (f32) *(s16 *)((u8 *)currentActor + 0xD4));
 }
 void func_1507AF3C(void) {
-    *(s16 *)((u8 *)currentActor + 0xD6) = (s16) ((D_800D1890 << 8) | D_800D1891);
+    *(s16 *)((u8 *)currentActor + 0xD6) = (s16) ((scriptOperand0 << 8) | scriptOperand1);
     *(s16 *)((u8 *)currentActor + 0xD6) = (s16) (s32) (*(f32 *)((u8 *)currentActor + 0x150) * (f32) *(s16 *)((u8 *)currentActor + 0xD6));
 }
 void func_1507AF98(void) {
-    *(s16 *)((u8 *)currentActor + 0xD8) = (s16) ((D_800D1890 << 8) | D_800D1891);
-    *(s16 *)((u8 *)currentActor + 0xDA) = (s16) ((D_800D1892 << 8) | D_800D1893);
+    *(s16 *)((u8 *)currentActor + 0xD8) = (s16) ((scriptOperand0 << 8) | scriptOperand1);
+    *(s16 *)((u8 *)currentActor + 0xDA) = (s16) ((scriptOperand2 << 8) | scriptOperand3);
     *(s16 *)((u8 *)currentActor + 0xD8) = (s16) (s32) (*(f32 *)((u8 *)currentActor + 0x14C) * (f32) *(s16 *)((u8 *)currentActor + 0xD8));
     *(s16 *)((u8 *)currentActor + 0xDA) = (s16) (s32) (*(f32 *)((u8 *)currentActor + 0x14C) * (f32) *(s16 *)((u8 *)currentActor + 0xDA));
 }
@@ -2171,14 +2171,14 @@ void func_1507B058(void) {
     currentActor = func_15072208(currentActor, 0);
     currentActorIndex = (u8) ((s32) ((u8 *) currentActor - (u8 *) &actors) / 812);
     if (currentActor != 0) {
-        switch (D_800D1890) {
+        switch (scriptOperand0) {
         case 0:
-            func_1506160C((u8 *) currentActor, 1, (s32) D_800D1891, 0, 0U);
+            func_1506160C((u8 *) currentActor, 1, (s32) scriptOperand1, 0, 0U);
             break;
         case 1:
-            currentActor->field_232 = D_800D1891;
+            currentActor->field_232 = scriptOperand1;
         case 2:
-            *(s32 *) ((u8 *) currentActor + 0x218) = func_1507BB28(0, D_800D1891);
+            *(s32 *) ((u8 *) currentActor + 0x218) = func_1507BB28(0, scriptOperand1);
             *(s16 *) ((u8 *) currentActor + 0x21C) = 0;
             break;
         }
@@ -2187,7 +2187,7 @@ void func_1507B058(void) {
     currentActor = savedActor;
 }
 void func_1507B15C(void) {
-    currentActor->field_8A = D_800D1890;
+    currentActor->field_8A = scriptOperand0;
 }
 /* Call context: func_15062B1C: unique active project prototype */
 /* Call context: func_15062B50: unique active project prototype */
@@ -2204,12 +2204,12 @@ typedef struct GameA28B0ScaleState {
 void func_1507B178(void) {
     s16 value;
 
-    value = (D_800D1891 << 8) | D_800D1890;
-    if (D_800D1893 == 2) {
+    value = (scriptOperand1 << 8) | scriptOperand0;
+    if (scriptOperand3 == 2) {
         ((GameA28B0ScaleState *)currentActor)->value = (s16) (s32) ((f32) value * ((GameA28B0ScaleState *)currentActor)->scale);
         return;
     }
-    if (D_800D1893 == 1) {
+    if (scriptOperand3 == 1) {
         func_15062B50(currentActor, (f32) value);
         return;
     }
@@ -2319,15 +2319,15 @@ void func_1507B52C(void) {
     }
 }
 void func_1507B578(void) {
-    currentActor->padB1[0x1F] = D_800D1890;
-    *(f32 *)((u8 *)currentActor + 0x114) = (f32)(u32)D_800D1891;
+    currentActor->padB1[0x1F] = scriptOperand0;
+    *(f32 *)((u8 *)currentActor + 0x114) = (f32)(u32)scriptOperand1;
 }
 void func_1507B5C4(void) {
-    if (D_800D1891 == *(u8 *)((u8 *)currentActor->nested_31C + 0x75)) {
-        D_800D1892 ^= 1;
+    if (scriptOperand1 == *(u8 *)((u8 *)currentActor->nested_31C + 0x75)) {
+        scriptOperand2 ^= 1;
     }
-    if (D_800D1892 != 0) {
-        func_15075400((s32)D_800D1890);
+    if (scriptOperand2 != 0) {
+        func_15075400((s32)scriptOperand0);
     }
 }
 void func_1507B630(void) {
@@ -2335,9 +2335,9 @@ void func_1507B630(void) {
 
     if ((currentActor->field_89 == 0) && (*(f32 *)((u8 *) currentActor + 0x28) == 0.0f)) {
         if (*(u8 *)((u8 *) currentActor->nested_31C + 0x78) != 0) {
-            D_800D1890 ^= 1;
+            scriptOperand0 ^= 1;
         }
-        if (D_800D1890 != 0) {
+        if (scriptOperand0 != 0) {
             nested = currentActor->nested_31C;
             *(u16 *)((u8 *) nested + 0x8C) = (u16) (*(u16 *)((u8 *) nested + 0x8C) | 0x4000);
             *(s8 *)((u8 *) currentActor->nested_31C + 0x8F) = 0;
@@ -2356,14 +2356,14 @@ void func_1507B6E0(void) {
 void func_1507B734(void) {
     s32 value;
 
-    value = ((D_800D1890 << 8) | D_800D1891) & 0xFFFF;
-    if (D_800D1893 != 0) {
+    value = ((scriptOperand0 << 8) | scriptOperand1) & 0xFFFF;
+    if (scriptOperand3 != 0) {
         *(s16 *) ((u8 *) currentActor->nested_31C + 0x8C) = value;
-        *(u8 *) ((u8 *) currentActor->nested_31C + 0x8F) = (u8) D_800D1892;
+        *(u8 *) ((u8 *) currentActor->nested_31C + 0x8F) = (u8) scriptOperand2;
         return;
     }
     *(s16 *) ((u8 *) currentActor->nested_31C + 0x8A) = value;
-    *(u8 *) ((u8 *) currentActor->nested_31C + 0x8E) = (u8) D_800D1892;
+    *(u8 *) ((u8 *) currentActor->nested_31C + 0x8E) = (u8) scriptOperand2;
 }
 void func_1507B7BC(void) {
     func_15075548();
@@ -2374,10 +2374,10 @@ void func_1507B7E8(void) {
 
     target = (u8 *)&actors + (currentActor->targetSlot * 0x32C);
     if ((*(u8 *)((u8 *)target + 0x104) != 0) || (*(u8 *)((u8 *)target + 0x1CA) == 0)) {
-        D_800D1891 ^= 1;
+        scriptOperand1 ^= 1;
     }
-    if (D_800D1891 != 0) {
-        func_15075400((s32) D_800D1890);
+    if (scriptOperand1 != 0) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 typedef void (*GameA28B0Callback)(s32);
@@ -2390,7 +2390,7 @@ void func_1507B884(void) {
     u8 selector;
     GameA28B0Callback callback;
 
-    selector = D_800D1890;
+    selector = scriptOperand0;
     callback = D_80086150[selector];
     if (callback != 0) {
         saved_state = currentActor;
@@ -2403,12 +2403,12 @@ void func_1507B884(void) {
 void func_1507B8F4(void) {
     void *nested;
 
-    if ((D_800BE616 != 0) && ((D_800D1891 != 0) || ((nested = *(void **)((u8 *)currentActor + 0x31C), (nested != 0)) && (*(u8 *)((u8 *)nested + 0x84) != 0)))) {
-        func_15075400((s32) D_800D1890);
+    if ((D_800BE616 != 0) && ((scriptOperand1 != 0) || ((nested = *(void **)((u8 *)currentActor + 0x31C), (nested != 0)) && (*(u8 *)((u8 *)nested + 0x84) != 0)))) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 void func_1507B958(void) {
-    currentActor->field_B0 = D_800D1890;
+    currentActor->field_B0 = scriptOperand0;
 }
 void func_1507B974(void) {
     GameA28B0State *pathActor;
@@ -2419,11 +2419,11 @@ void func_1507B974(void) {
     if (linkedSlot != 0) {
         pathActor = (GameA28B0State *) ((linkedSlot * 0x32C - 0x32C) + (u8 *)&actors);
     }
-    if (D_800D1891 == *(u16 *) (((u8 *)D_800D2104[pathActor->pad10F[0x30]] + (pathActor->pathIndex * 8) + (D_800D1893 * 8)) + 6)) {
-        D_800D1892 ^= 1;
+    if (scriptOperand1 == *(u16 *) (((u8 *)pathPointTables[pathActor->pad10F[0x30]] + (pathActor->pathIndex * 8) + (scriptOperand3 * 8)) + 6)) {
+        scriptOperand2 ^= 1;
     }
-    if (D_800D1892 != 0) {
-        func_15075400((s32) D_800D1890);
+    if (scriptOperand2 != 0) {
+        func_15075400((s32) scriptOperand0);
     }
 }
 void func_15060A9C();
@@ -2431,9 +2431,9 @@ void func_15060A9C();
 void func_1507BA48(void) {
     u16 value;
 
-    value = (D_800D1892 << 8) | D_800D1893;
-    if (D_800D1890 != 0) {
-        value += func_150ADA20() % D_800D1890;
+    value = (scriptOperand2 << 8) | scriptOperand3;
+    if (scriptOperand0 != 0) {
+        value += func_150ADA20() % scriptOperand0;
     }
     func_15060A9C(value, currentActor);
 }
@@ -2452,8 +2452,8 @@ typedef struct GameA28B0ScriptEntry {
     u8 pad5[3];
 } GameA28B0ScriptEntry;
 
-extern void *D_800D1588[];
-extern GameA28B0ScriptEntry D_80086A88[];
+extern void *modelDataTable[];
+extern GameA28B0ScriptEntry defaultScriptEntries[];
 extern u8 D_8009A120[];
 
 s32 func_1507BB28(s32 unused, s32 scriptId) {
@@ -2461,7 +2461,7 @@ s32 func_1507BB28(s32 unused, s32 scriptId) {
     GameA28B0ScriptEntry *entries;
     s32 index;
 
-    data = D_800D1588[currentActor->modelIndex];
+    data = modelDataTable[currentActor->modelIndex];
     if (data == NULL) {
         return (s32)D_8009A120;
     }
@@ -2472,7 +2472,7 @@ s32 func_1507BB28(s32 unused, s32 scriptId) {
     for (index = 0; scriptId != entries[index].key; index++) {
         if (entries[index].value == 0) {
             index = 0;
-            entries = D_80086A88;
+            entries = defaultScriptEntries;
             while (scriptId != entries[index].key) {
                 if (entries[index].value == 0) {
                     for (;;) {
@@ -2497,7 +2497,7 @@ typedef struct GameA28B0ScriptState {
 } GameA28B0ScriptState;
 
 typedef void (*GameA28B0ScriptCommand)(void);
-extern GameA28B0ScriptCommand D_80086730[];
+extern GameA28B0ScriptCommand scriptOpcodeHandlers[];
 
 void func_1507BC14(GameA28B0ScriptState *state) {
     if ((state->timer != 0) && (state->command != 0)) {
@@ -2523,11 +2523,11 @@ void func_1507BC14(GameA28B0ScriptState *state) {
         if (*state->command >= 0xF7) {
             state->command++;
         } else {
-            D_800D1890 = state->command[1];
-            D_800D1891 = state->command[2];
-            D_800D1892 = state->command[3];
-            D_800D1893 = state->command[4];
-            D_80086730[*state->command]();
+            scriptOperand0 = state->command[1];
+            scriptOperand1 = state->command[2];
+            scriptOperand2 = state->command[3];
+            scriptOperand3 = state->command[4];
+            scriptOpcodeHandlers[*state->command]();
             state->command += 5;
         }
     }

@@ -61,7 +61,7 @@ void func_1505327C(u8 *, f32, f32, s32, s32);
 void *func_15072208(void *, s32);
 extern f32 D_8009FFF0;
 extern u8 D_800BE616;
-extern s32 D_800CC268;
+extern s32 contactSlotMask;
 extern u8 actors[];
 extern u16 D_800D18A0;
 
@@ -120,9 +120,9 @@ void func_150BDB70(GameEB020Actor *arg0) {
         func_15052F9C((u8 *) arg0, 100.0f, sp50, 4, 0, var_t0, 0, 0, 0, 0);
         return;
     }
-    if ((var_a1 == arg0->unk232) && (~D_800D18A0 & D_800CC268) && (func_15072208(arg0, 0) == 0)) {
+    if ((var_a1 == arg0->unk232) && (~D_800D18A0 & contactSlotMask) && (func_15072208(arg0, 0) == 0)) {
         var_v0 = 0;
-        temp_v1_3 = ~D_800D18A0 & D_800CC268;
+        temp_v1_3 = ~D_800D18A0 & contactSlotMask;
 loop_19:
         if (!((1 << var_v0) & temp_v1_3) && (var_v0 < 0x19)) {
 loop_21:

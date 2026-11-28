@@ -1088,7 +1088,7 @@ typedef struct {
     u16 fieldE;
 } SoundOwnerScale;
 
-extern SoundOwnerScale *D_800D1C90[];
+extern SoundOwnerScale *modelInfoTable[];
 
 s32 func_80010FFC(u16 handle, s32 sound, u16 volume, s16 cents,
                   u8 mix, SoundOwnerState *owner) {
@@ -1103,7 +1103,7 @@ s32 func_80010FFC(u16 handle, s32 sound, u16 volume, s16 cents,
     } else {
         volume = (u16)((volume + volume + volume) >> 2);
         if (owner->field4 != 0xFF) {
-            scale = (f32)(u32)D_800D1C90[owner->field4]->fieldE * owner->field14C;
+            scale = (f32)(u32)modelInfoTable[owner->field4]->fieldE * owner->field14C;
         } else {
             scale = 0.0f;
         }

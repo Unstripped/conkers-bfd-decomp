@@ -69,7 +69,7 @@ void func_150B12FC(u8 *arg0) {
     original = *(s16 *)(arg0 + 0x76);
     arg0[0x80] = 0xA;
     {
-        f32 height = (f32)D_800D2104[arg0[0x13F]][0].y;
+        f32 height = (f32)pathPointTables[arg0[0x13F]][0].y;
 
         func_15058EA4(arg0, height, 1.0f, height, D_8009F8BC, 12.0f, -16.0f);
     }
@@ -136,7 +136,7 @@ void func_150B1484(u8 *arg0) {
             offset = *(s16 *)(arg0 + 0x224);
             if (offset != 0) {
                 if (offset == 10000) {
-                    height = (f32)D_800D2104[arg0[0x13F]][arg0[0x21E] + 1].y;
+                    height = (f32)pathPointTables[arg0[0x13F]][arg0[0x21E] + 1].y;
                 } else {
                     if (arg0[4] == 0x50 || arg0[4] == 5 || arg0[4] == 0xAD || arg0[4] == 0xAE || arg0[4] == 0xAF) {
                         height = (f32)(offset * 8);
@@ -150,7 +150,7 @@ void func_150B1484(u8 *arg0) {
                 if (arg0[4] == 0x44) {
                     positive = 3.0f;
                     range = 12.0f;
-                    height = (f32)D_800D2104[arg0[0x13F]][arg0[0x21E] + 1].y;
+                    height = (f32)pathPointTables[arg0[0x13F]][arg0[0x21E] + 1].y;
                 } else {
                     positive = 5.0f;
                     range = 35.0f;

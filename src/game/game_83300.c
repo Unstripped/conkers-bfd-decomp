@@ -44,7 +44,7 @@ typedef struct Lev83Zone {
     u16 id;
 } Lev83Zone;
 
-extern Lev83Zone *D_800D18B0;
+extern Lev83Zone *zoneTable;
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
@@ -84,15 +84,15 @@ void func_15055E50(u8 *actor, s32 zoneId) {
             *(f32 *)(actor + 0x1C) = -1200.0f;
         }
     }
-    if (zoneId != 0 && D_800D18B0 != NULL && actor[0x13D] < 100) {
+    if (zoneId != 0 && zoneTable != NULL && actor[0x13D] < 100) {
         best = 1000000000.0f;
-        for (i = 0; zoneId != D_800D18B0[i].id; i++) {
-            if (D_800D18B0[i].posts == NULL) {
+        for (i = 0; zoneId != zoneTable[i].id; i++) {
+            if (zoneTable[i].posts == NULL) {
                 return;
             }
         }
-        posts = D_800D18B0[i].posts;
-        count = D_800D18B0[i].count;
+        posts = zoneTable[i].posts;
+        count = zoneTable[i].count;
         for (i = 0; i < count; i++) {
             post = &posts[i];
             if (outside || (post->radius & 0x8000)) {
@@ -140,7 +140,7 @@ void func_15055E50(u8 *actor, s32 zoneId) {
 }
 
 extern f32 D_80099440;
-extern s32 D_800D2104;
+extern s32 pathPointTables;
 
 void func_15056150(void *actor) {
     u8 *point;
@@ -154,7 +154,7 @@ void func_15056150(void *actor) {
     f32 dist;
 
     if (*(s32 *)((u8 *)actor + 0x2E8) != 0) {
-        point = ((u8 **)D_800D2104)[*(u8 *)((u8 *)actor + 0x13F)];
+        point = ((u8 **)pathPointTables)[*(u8 *)((u8 *)actor + 0x13F)];
         cx = *(s16 *)(point + 8);
         cz = *(s16 *)(point + 0xC);
         cy = *(s16 *)(point + 0xA);
@@ -209,7 +209,7 @@ s32 func_1505693C(void *owner, s32 slot) {
     u8 *entry;
     u8 *actor;
 
-    entry = ((u8 **)D_800D2104)[*(u8 *)((u8 *)owner + 0x13F)];
+    entry = ((u8 **)pathPointTables)[*(u8 *)((u8 *)owner + 0x13F)];
     if (*(u16 *)(entry + 6) == 0) {
         return 1;
     }
@@ -570,7 +570,7 @@ void func_1505A770(void *);
 void func_1505B5F8(u8 *, f32);
 void func_1505C7D8(s32 *, s32);
 void func_1505D6F0(u8 *, s32);
-extern s32 D_800CC268;
+extern s32 contactSlotMask;
 extern u8 D_800BE9A0;
 extern f32 D_800994A8;
 extern f32 D_800994AC;
@@ -584,7 +584,7 @@ void func_15059140(u8 *actor) {
     s32 step;
 
     scale = 0.5f;
-    D_800CC268 = 0;
+    contactSlotMask = 0;
     if ((actor[0x13D] == 0 || *(u16 *)(actor + 0x21C) < 16) &&
         actor[0x223] != 8) {
         func_15059C84(actor);
@@ -599,7 +599,7 @@ void func_15059140(u8 *actor) {
         func_15058898(actor, *(s32 *)(actor + 0x30));
     }
     flags = *(s32 *)(actor + 0xF4);
-    if ((flags & 0x40000) && ((flags & 0x12000) || D_800CC268 != 0)) {
+    if ((flags & 0x40000) && ((flags & 0x12000) || contactSlotMask != 0)) {
         *(u16 *)(actor + 0x21C) = 0;
     }
     value = *(s8 *)(actor + 0xB0);
@@ -724,7 +724,7 @@ typedef struct Game83300AnimationRecord {
 extern u16 D_800860C0[];
 extern f32 D_800860CC[];
 extern u16 D_800860E4[];
-extern void *D_800D1588[];
+extern void *modelDataTable[];
 s32 func_1505A630(f32, f32, s32);
 u32 func_1505E7CC(s32, void *);
 
@@ -762,8 +762,8 @@ void func_1505959C(void *actor, s32 slot, void *arg2) {
     *((u8 *)actor + 0x106) = func_1505E7CC(D_800860E4[selection], actor);
     *(u16 *)((u8 *)actor + 0x84) = 0xFFFF;
     func_1505E874(currentActorIndex, actor);
-    if (D_800D1588[*((u8 *)actor + 4)] != 0) {
-        animations = *(Game83300AnimationRecord **)((u8 *)D_800D1588[*((u8 *)actor + 4)] - 8);
+    if (modelDataTable[*((u8 *)actor + 4)] != 0) {
+        animations = *(Game83300AnimationRecord **)((u8 *)modelDataTable[*((u8 *)actor + 4)] - 8);
         if (animations != 0 && (animations[*((u8 *)actor + 0x106)].flags & 2)) {
             *(u16 *)((u8 *)actor + 0x7A) = *(u16 *)((u8 *)other + 0x7A);
         }
@@ -825,7 +825,7 @@ void func_150597FC(struct127 *arg0)
   u8 temp_v1;
   s32 one;
   one = 1;
-  new_var2 = D_800CC268;
+  new_var2 = contactSlotMask;
   for (i = 0; i < D_8008FD8C; i++)
   {
     temp = (struct127 *)((u8 *)&actors + i * 0x32C);
@@ -1380,8 +1380,8 @@ void *func_1505C1A4(void *actor) {
     u8 index;
 
     index = *(u8 *)((u8 *)actor + 4);
-    if ((index != 0xFF) && (D_800D1588[index] != 0)) {
-        header = (void **)((u8 *)D_800D1588[index] - 0xC);
+    if ((index != 0xFF) && (modelDataTable[index] != 0)) {
+        header = (void **)((u8 *)modelDataTable[index] - 0xC);
         result = *header;
     } else {
         result = &D_8009A9F8;
@@ -1534,7 +1534,7 @@ void func_1505D408(void *actor, void *other, f32 dx, f32 dy, f32 dz, f32 distSq,
     if ((dx == 0.0f) && (dz == 0.0f)) {
         dx = 1.0f;
     }
-    D_800CC268 |= 1 << slot;
+    contactSlotMask |= 1 << slot;
     if (*(s32 *)((u8 *)other + 0xF8) & 0x10) {
         D_800CC26C = slot;
         scale = D_8009952C;
@@ -1646,7 +1646,7 @@ void func_1505D6F0(u8 *arg0, s32 slot) {
     Game83300ContactActor *self;
 
     self = (Game83300ContactActor *)arg0;
-    D_800CC268 = 0;
+    contactSlotMask = 0;
     D_800CC26C = 0;
     D_800CC26D = 0;
     count = 25;
@@ -2093,7 +2093,7 @@ void func_1505E650(Game83300Actor *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
     if (temp_t0 == 0 || (u16)arg1 >= temp_v0) {
         return;
     }
-    temp_v0_2 = D_800D1588[temp_a2];
+    temp_v0_2 = modelDataTable[temp_a2];
     if (temp_v0_2 == 0) {
         func_1505DFDC(arg0);
         return;
@@ -2129,7 +2129,7 @@ u32 func_1505E7CC(s32 animationId, void *actor) {
     if (modelIndex == 0xFF) {
         return 0U;
     }
-    modelData = D_800D1588[modelIndex];
+    modelData = modelDataTable[modelIndex];
     if (modelData == 0) {
         return 0U;
     }
@@ -2520,7 +2520,7 @@ typedef struct Game83300MotionOwner {
 } Game83300MotionOwner;
 
 extern u8 D_800C3E90;
-extern u8 *D_800D1C90[];
+extern u8 *modelInfoTable[];
 
 void func_15060BE0(struct127 *arg0) {
     f32 pad0;
@@ -2543,7 +2543,7 @@ void func_15060BE0(struct127 *arg0) {
     hasMatrix = 0;
     if (arg0->id != 0xFF) {
         if ((arg0->matrices != 0) && (D_800C3E90 == 0)) {
-            modelInfo = (struct124 *)D_800D1C90[arg0->id];
+            modelInfo = (struct124 *)modelInfoTable[arg0->id];
             matrix = (u8 *)arg0->matrices;
             matrix += *(u8 *)((u8 *)modelInfo + 0x27) << 6;
             targetLength = (f32) *(s16 *)((u8 *)modelInfo + 0x14) * arg0->y_scale;
@@ -2725,7 +2725,7 @@ clear_entry:
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_15060F28.s")
 
 extern f32 D_8009968C;
-extern s32 D_800D2108;
+extern s32 pathPointCounts;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150611E8 CURRENT (10964) */
 void func_150611E8(u8 *arg0, s32 arg1) {
@@ -2768,14 +2768,14 @@ void func_150611E8(u8 *arg0, s32 arg1) {
     u8 *var_a2;
     u8 *var_a2_2;
 
-    temp_t5 = *(u8 *)(D_800D2108 + arg1);
+    temp_t5 = *(u8 *)(pathPointCounts + arg1);
     if ((s32) temp_t5 >= 3) {
         temp_ft1 = (s32) *(f32 *)((u8 *)arg0 + 0x14);
         var_t0 = 0x7FFFFFFF;
         var_a3 = 0;
         temp_ft3 = (s32) *(f32 *)((u8 *)arg0 + 0x1C);
         for (var_a3 = 0; var_a3 < temp_t5; var_a3++) {
-            var_a2 = *(u8 **)(D_800D2104 + arg1 * 4) + var_a3 * 8;
+            var_a2 = *(u8 **)(pathPointTables + arg1 * 4) + var_a3 * 8;
             temp_a0 = temp_ft1 - *(s16 *)(var_a2 + 0);
             temp_a1 = temp_ft3 - *(s16 *)(var_a2 + 4);
             if (temp_a0 * temp_a0 + temp_a1 * temp_a1 < var_t0) {
@@ -2785,7 +2785,7 @@ void func_150611E8(u8 *arg0, s32 arg1) {
         }
         var_t4_2 = sp30;
         if ((var_t4_2 != 0) && (temp_t5 != (var_t4_2 + 1))) {
-            temp_a2 = (void *)(*(u8 **)(D_800D2104 + (arg1 * 4)));
+            temp_a2 = (void *)(*(u8 **)(pathPointTables + (arg1 * 4)));
             if (var_t0 >= 0x6D61) {
                 temp_a0_6 = (void *)(temp_a2 + (var_t4_2 * 8));
                 temp_v0_5 = (s16) temp_ft1 - *(s16 *)((u8 *)temp_a0_6 + 8);
@@ -3285,13 +3285,13 @@ s32 func_150623F4(u8 *actor) {
     if ((actor[0x74] & 0xF) != 0xF) {
         return 1;
     }
-    if (((u8 *)D_800D2108)[actor[0x13F]] != 0) {
+    if (((u8 *)pathPointCounts)[actor[0x13F]] != 0) {
         clear = 1;
         for (i = 0; i < D_8008FD8C; i++) {
-            f32 dx = (f32)*(s16 *)((u8 **)D_800D2104)[actor[0x13F]] - *(f32 *)(actors + i * 0x32C + 0x14);
-            f32 dz = (f32)*(s16 *)(((u8 **)D_800D2104)[actor[0x13F]] + 4) - *(f32 *)(actors + i * 0x32C + 0x1C);
+            f32 dx = (f32)*(s16 *)((u8 **)pathPointTables)[actor[0x13F]] - *(f32 *)(actors + i * 0x32C + 0x14);
+            f32 dz = (f32)*(s16 *)(((u8 **)pathPointTables)[actor[0x13F]] + 4) - *(f32 *)(actors + i * 0x32C + 0x1C);
 
-            if (dx * dx + dz * dz < (f32)(s32)((u32)*(u16 *)(((u8 **)D_800D2104)[actor[0x13F]] + 6) * (u32)*(u16 *)(((u8 **)D_800D2104)[actor[0x13F]] + 6))) {
+            if (dx * dx + dz * dz < (f32)(s32)((u32)*(u16 *)(((u8 **)pathPointTables)[actor[0x13F]] + 6) * (u32)*(u16 *)(((u8 **)pathPointTables)[actor[0x13F]] + 6))) {
                 clear = 0;
                 break;
             }
@@ -3301,7 +3301,7 @@ s32 func_150623F4(u8 *actor) {
         }
     }
     type = actor[4];
-    height = *(f32 *)(actor + 0x150) * (f32)*(s16 *)(D_800D1C90[type] + 0x10);
+    height = *(f32 *)(actor + 0x150) * (f32)*(s16 *)(modelInfoTable[type] + 0x10);
     for (i = 0; i <= maxPlayerIndex; i++) {
         clear = 1;
         if (func_150A6360(i * 0x180 + (u8 *)D_800BE628, D_800D9C10 + i * 0x40, *(f32 *)(actor + 0x14), *(f32 *)(actor + 0x18) + height, *(f32 *)(actor + 0x1C), radius, radius, 20000.0f) != 0) {
@@ -3503,7 +3503,7 @@ void func_15062BDC(u8 *actor, f32 xzScale, f32 yScale) {
     *(f32 *)(actor + 0x14C) = xzScale;
     *(f32 *)(actor + 0x150) = yScale;
     if (modelIndex != 0xFF) {
-        modelInfo = D_800D1C90[modelIndex];
+        modelInfo = modelInfoTable[modelIndex];
         temp_fv1 = *(f32 *)(actor + 0x14C);
         temp_fv0 = *(f32 *)(actor + 0x150);
         *(s16 *)(actor + 0xD2) =
@@ -3694,7 +3694,7 @@ void func_15063168(Game83300Actor63168 *actor) {
     Game83300Nested63168 *nested;
 
     for (i = 0; i < D_8008FD8C; i++) {
-        if ((i != ((s32)actor - (s32)&actors) / 0x32C) && ((1 << i) & D_800CC268)) {
+        if ((i != ((s32)actor - (s32)&actors) / 0x32C) && ((1 << i) & contactSlotMask)) {
             other = (Game83300Actor63168 *)((u8 *)&actors + (i * 0x32C));
             nested = other->nested;
             if ((nested != 0) && (nested->active == 0)) {

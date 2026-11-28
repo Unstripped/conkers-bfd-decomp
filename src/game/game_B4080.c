@@ -29,7 +29,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern u8 *D_800D2350;
+extern u8 *pathNodes;
 
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
@@ -44,7 +44,7 @@ f32 pathNodeDistance(s32 nodeA, s32 nodeB) {
     if ((nodeA == 0xFF) || (nodeB == 0xFF)) {
         return 0.0f;
     }
-    base = (s16 (*)[8])D_800D2350;
+    base = (s16 (*)[8])pathNodes;
     pointA = (u8 *)base[nodeA];
     pointB = (u8 *)base[nodeB];
     dx = (f32) (*(s16 *)((u8 *)pointA + 0) - *(s16 *)((u8 *)pointB + 0));
@@ -63,30 +63,30 @@ void func_15086C70(s32 node) {
     u8 *entry;
 
     offset = node * 0x10;
-    entry = D_800D2350 + offset;
+    entry = pathNodes + offset;
     z = *(s16 *)((u8 *)entry + 4);
     func_150A3194(3, 0xB, *(s16 *)((u8 *)entry + 0), *(s16 *)((u8 *)entry + 2), z);
 }
-extern s16 D_80087290;
+extern s16 pathNodeCount;
 
 s32 getPathNodePosition(s32 node, f32 *outX, f32 *outY, f32 *outZ) {
     s32 offset;
 
-    if ((node < 0) || (node >= D_80087290)) {
+    if ((node < 0) || (node >= pathNodeCount)) {
         return 0;
     }
     offset = node * 0x10;
-    *outX = (f32) *(s16 *)((u8 *)D_800D2350 + offset);
-    *outY = (f32) *(s16 *)((u8 *)D_800D2350 + offset + 2);
-    *outZ = (f32) *(s16 *)((u8 *)D_800D2350 + offset + 4);
+    *outX = (f32) *(s16 *)((u8 *)pathNodes + offset);
+    *outY = (f32) *(s16 *)((u8 *)pathNodes + offset + 2);
+    *outZ = (f32) *(s16 *)((u8 *)pathNodes + offset + 4);
     return 1;
 }
 
 s32 findPathNodeById(s32 id) {
     s32 i;
 
-    for (i = 0; i < D_80087290; i++) {
-        if (id == D_800D2350[i * 0x10 + 7]) {
+    for (i = 0; i < pathNodeCount; i++) {
+        if (id == pathNodes[i * 0x10 + 7]) {
             return i;
         }
     }
@@ -128,10 +128,10 @@ f32 func_15086D94(f32 arg0, f32 arg1, volatile f32 arg2, volatile f32 arg3, f32 
     temp_v0 = func_15085DA8(arg1);
     var_t3 = 0;
     sp50 = 100.0f;
-    if (D_80087290 > 0) {
+    if (pathNodeCount > 0) {
         var_fs4 = sp54;
         do {
-            temp_t2 = (void *)((var_t3 * 0x10) + D_800D2350);
+            temp_t2 = (void *)((var_t3 * 0x10) + pathNodes);
             if (*(u8 *)((u8 *)temp_t2 + 0xE) == 1) {
                 var_t0 = 0;
                 var_t1 = temp_t2;
@@ -140,7 +140,7 @@ f32 func_15086D94(f32 arg0, f32 arg1, volatile f32 arg2, volatile f32 arg3, f32 
                         temp_v1 = *(u8 *)((u8 *)var_t1 + 9);
                         var_t0 += 1;
                         if ((temp_v1 != 0xFF) && (var_t3 < (s32) temp_v1)) {
-                            temp_a1 = (void *)((temp_v1 * 0x10) + D_800D2350);
+                            temp_a1 = (void *)((temp_v1 * 0x10) + pathNodes);
                             if (*(u8 *)(temp_a1 + 0xE) == 1) {
                                 temp_a2 = *(s16 *)(temp_a1 + 4);
                                 temp_v1_2 = *(s16 *)(temp_t2 + 4);
@@ -182,7 +182,7 @@ f32 func_15086D94(f32 arg0, f32 arg1, volatile f32 arg2, volatile f32 arg3, f32 
                 }
             }
             var_t3 += 1;
-        } while (var_t3 < D_80087290);
+        } while (var_t3 < pathNodeCount);
         sp54 = var_fs4;
     }
     if (sp50 <= 1.0f) {
@@ -196,8 +196,8 @@ f32 func_15086D94(f32 arg0, f32 arg1, volatile f32 arg2, volatile f32 arg3, f32 
 s32 func_150888A8(u8, u8, s8);
 void func_15088824(void *);
 s32 func_10003C40(s32, s32, s32, s32);
-extern s32 D_800872A0, D_800D2394;
-extern s8 D_800D23A8, D_800D2398, D_800D2399, D_800D239A, D_8008FD90;
+extern s32 pathProgressEntries, progressSlotMask;
+extern s8 D_800D23A8, progressBoundCount, progressExtraCount, D_800D239A, D_8008FD90;
 
 void func_150870D0(s32 arg0, s32 arg1, s32 arg2) {
     u8 *base;
@@ -216,13 +216,13 @@ void func_150870D0(s32 arg0, s32 arg1, s32 arg2) {
     s32 none;
 
     none = 255;
-    D_800872A0 = 0;
+    pathProgressEntries = 0;
     start = findPathNodeById(arg0);
     if (start == 255) {
         return;
     }
     priority = D_800D23A8 * 255;
-    base = D_800D2350;
+    base = pathNodes;
     chosen = 255;
     index = 0;
     cursor = base + start * 16;
@@ -257,21 +257,21 @@ void func_150870D0(s32 arg0, s32 arg1, s32 arg2) {
         path[2] = func_150888A8(path[0], path[1], 0);
         length++;
     } while (path[0] != start);
-    D_800D2399 = arg2;
-    D_800D2398 = arg1;
+    progressExtraCount = arg2;
+    progressBoundCount = arg1;
     arg1 += arg2;
-    D_800D2394 = 0;
-    D_800872A0 = func_10003C40(arg1 * 0x84, 1, 0, 0);
+    progressSlotMask = 0;
+    pathProgressEntries = func_10003C40(arg1 * 0x84, 1, 0, 0);
     index = 0;
     if (arg1 > 0) {
         do {
-            object = (u8 *)(index * 0x84 + D_800872A0);
+            object = (u8 *)(index * 0x84 + pathProgressEntries);
             func_15088824(object);
             object[0x2B] = backward;
             object[0x2C] = start;
             object[0x2D] = chosen;
             object[0x2E] = forward;
-            if (index < D_800D2398) {
+            if (index < progressBoundCount) {
                 object[0x31] = index;
             }
             object[0x30] = index >= D_8008FD90;
@@ -295,9 +295,9 @@ void func_15087CC0(void) {
     u8 *actor;
 
     D_800D23A9 = 0;
-    if (D_800872A0 != 0) {
-        for (i = 0, offset = 0; i < D_800D2398; i++, offset += 0x84) {
-            entry = (u8 *)(offset + D_800872A0);
+    if (pathProgressEntries != 0) {
+        for (i = 0, offset = 0; i < progressBoundCount; i++, offset += 0x84) {
+            entry = (u8 *)(offset + pathProgressEntries);
             actor = &actors;
             actor += *(s8 *)(entry + 0x31) * 0x32C;
             if (*(s32 *)(actor + 0x318) != 0) {
@@ -317,8 +317,8 @@ void func_15087DCC(s32 index, s32 arg1) {
     u8 *entry;
     s8 temp_v0;
 
-    if (D_800872A0 != 0) {
-        entry = (void *)((index * 0x84) + D_800872A0);
+    if (pathProgressEntries != 0) {
+        entry = (void *)((index * 0x84) + pathProgressEntries);
         if (arg1 != *(s8 *)((u8 *)entry + 0x2F)) {
             if (arg1 != 0) {
                 temp_v0 = func_150888A8((s32) *(u8 *)((u8 *)entry + 0x2B), *(u8 *)((u8 *)entry + 0x2C), 1);
@@ -338,8 +338,8 @@ void func_15087E54(s32 index, u8 *actor) {
     u16 delta;
     u8 *entry;
 
-    if (D_800872A0 != 0) {
-        entry = (void *)((index * 0x84) + D_800872A0);
+    if (pathProgressEntries != 0) {
+        entry = (void *)((index * 0x84) + pathProgressEntries);
         angle = (func_1505A630(*(f32 *)((u8 *)entry + 0x10), *(f32 *)((u8 *)entry + 0xC), 0) + 0x4000);
         targetAngle = angle;
         delta = targetAngle - *(u16 *)((u8 *)actor + 0x76);
@@ -357,8 +357,8 @@ void func_15087EF0(s32 index, u8 *actor) {
     union { u8 *entry; s32 angle; } value;
     s32 baseAngle;
 
-    if (D_800872A0 != 0) {
-        value.entry = (void *)((index * 0x84) + D_800872A0);
+    if (pathProgressEntries != 0) {
+        value.entry = (void *)((index * 0x84) + pathProgressEntries);
         baseAngle = func_1505A630(*(f32 *)((u8 *)value.entry + 0x10), *(f32 *)((u8 *)value.entry + 0xC), 0);
         if (D_800D23A8 == 0) {
             if (*(f32 *)((u8 *)value.entry + 0) < 0.5f) {
@@ -380,8 +380,8 @@ void func_15087EF0(s32 index, u8 *actor) {
 void func_15087FC4(s32 index, s32 slot) {
     u8 *entry;
 
-    if (D_800872A0 != 0) {
-        entry = (u8 *)((index * 0x84) + D_800872A0);
+    if (pathProgressEntries != 0) {
+        entry = (u8 *)((index * 0x84) + pathProgressEntries);
         *(s8 *)(entry + 0x31) = slot;
     }
 }
@@ -389,8 +389,8 @@ void func_15087FC4(s32 index, s32 slot) {
 void func_15087FEC(s32 index, s32 arg1) {
     u8 *entry;
 
-    if (D_800872A0 != 0) {
-        entry = (u8 *)((index * 0x84) + D_800872A0);
+    if (pathProgressEntries != 0) {
+        entry = (u8 *)((index * 0x84) + pathProgressEntries);
         *(f32 *)(entry + 4) = (f32) ((f32) arg1 * 0.00390625f);
     }
 }
@@ -428,10 +428,10 @@ s32 func_150880F8(s32 index, s32 scriptId) {
     s8 state;
 
     result = 0;
-    if (D_800872A0 == 0) {
+    if (pathProgressEntries == 0) {
         return 0;
     }
-    entry = (u8 *)(D_800872A0 + (index * 0x84));
+    entry = (u8 *)(pathProgressEntries + (index * 0x84));
     state = *(s8 *)(entry + 0x30);
     actor = (u8 *)&actors + (*(s8 *)(entry + 0x31) * 0x32C);
     if (state == 0) {
@@ -448,10 +448,10 @@ s32 func_150880F8(s32 index, s32 scriptId) {
 s32 func_150881CC(u8 *index) {
     f32 *entry;
 
-    if (D_800872A0 == 0) {
+    if (pathProgressEntries == 0) {
         return 0;
     }
-    entry = (f32 *)(((s32) index * 0x84) + D_800872A0);
+    entry = (f32 *)(((s32) index * 0x84) + pathProgressEntries);
     return (s32) (*entry * 256.0f);
 }
 
@@ -460,10 +460,10 @@ s32 func_15088218(s32 index) {
     s32 temp_a2;
     s32 temp_v0;
 
-    if (D_800872A0 == 0) {
+    if (pathProgressEntries == 0) {
         return 0;
     }
-    entry = (void *)((index * 0x84) + D_800872A0);
+    entry = (void *)((index * 0x84) + pathProgressEntries);
     temp_a2 = *(s16 *)((u8 *)entry + 0x24);
     temp_v0 = temp_a2 * 0x10;
     temp_v0 += (s32) (*(f32 *)((u8 *)entry + 8) * 16.0f);
@@ -472,19 +472,19 @@ s32 func_15088218(s32 index) {
 s32 func_15088270(s32 index) {
     u8 *entry;
 
-    if (D_800872A0 == 0) {
+    if (pathProgressEntries == 0) {
         return 0;
     }
-    entry = (u8 *)((index * 0x84) + D_800872A0);
+    entry = (u8 *)((index * 0x84) + pathProgressEntries);
     return (s32) *(f32 *)(entry + 0x14);
 }
 s8 func_150882B0(s32 index) {
     u8 *entry;
 
-    if (D_800872A0 == 0) {
+    if (pathProgressEntries == 0) {
         return 0;
     }
-    entry = (u8 *)((index * 0x84) + D_800872A0);
+    entry = (u8 *)((index * 0x84) + pathProgressEntries);
     return *(s8 *)(entry + 0x27);
 }
 
@@ -495,14 +495,14 @@ s32 func_150882E4(s32 index, s32 groupOffset) {
     s32 var_a3;
     s32 group;
 
-    if (D_800872A0 == 0) {
+    if (pathProgressEntries == 0) {
         return 0x10;
     }
-    entry = (void *)((index * 0x84) + D_800872A0);
+    entry = (void *)((index * 0x84) + pathProgressEntries);
     group = *(s8 *)((u8 *)entry + 0x29) + groupOffset;
     var_a3 = 0;
-    if (D_800D2398 > 0) {
-        var_a2 = D_800872A0;
+    if (progressBoundCount > 0) {
+        var_a2 = pathProgressEntries;
         do {
         if ((group == *(s8 *)((u8 *)var_a2 + 0x29)) && (var_a3 != index)) {
             var_a0 = (s32)(*(f32 *)((u8 *)entry + 8) * 16.0f) + *(s16 *)((u8 *)entry + 0x24) * 0x10;
@@ -514,7 +514,7 @@ s32 func_150882E4(s32 index, s32 groupOffset) {
         }
         var_a3++;
         var_a2 += 0x84;
-        } while (var_a3 < D_800D2398);
+        } while (var_a3 < progressBoundCount);
     }
     return 0x10;
 }
@@ -568,10 +568,10 @@ void *func_150883B0(s32 arg0, s32 arg1, f32 *arg2, s32 *arg3) {
     s8 group;
     s8 actorIndex;
 
-    if (D_800872A0 == 0) {
+    if (pathProgressEntries == 0) {
         return 0;
     }
-    entry = (GameB4080SearchEntry *)(D_800872A0 + arg0 * 0x84);
+    entry = (GameB4080SearchEntry *)(pathProgressEntries + arg0 * 0x84);
     if (arg1 >= 0) {
         sign = -1.0f;
     } else {
@@ -586,10 +586,10 @@ void *func_150883B0(s32 arg0, s32 arg1, f32 *arg2, s32 *arg3) {
     winner = 0;
     best = D_8009DA00;
     index = 0;
-    if (D_800D2398 > 0) {
+    if (progressBoundCount > 0) {
         byteOffset = 0;
         do {
-            other = (GameB4080SearchEntry *)(byteOffset + D_800872A0);
+            other = (GameB4080SearchEntry *)(byteOffset + pathProgressEntries);
             index++;
             if (actorIndex != other->actor31 &&
                 (group == 0 || group == other->group2F)) {
@@ -603,7 +603,7 @@ void *func_150883B0(s32 arg0, s32 arg1, f32 *arg2, s32 *arg3) {
                 }
             }
             byteOffset += 0x84;
-        } while (index < D_800D2398);
+        } while (index < progressBoundCount);
     }
     return winner;
 }
@@ -615,14 +615,14 @@ s32 findProgressEntry(s32 actorAddr) {
     s32 i;
 
     index = (actorAddr - (s32)&actors) / 0x32C;
-    if (D_800872A0 == 0) {
+    if (pathProgressEntries == 0) {
         return -1;
     }
     if (index == 0) {
         return 0;
     }
-    for (i = 1; i < D_800D2398 + D_800D2399; i++) {
-        if (index == ((s8 *)(D_800872A0 + i * 0x84))[0x31]) {
+    for (i = 1; i < progressBoundCount + progressExtraCount; i++) {
+        if (index == ((s8 *)(pathProgressEntries + i * 0x84))[0x31]) {
             return i;
         }
     }
@@ -634,13 +634,13 @@ void func_150885EC(s32 srcIndex, s32 dstIndex) {
     s32 savedSlot;
     s32 savedState;
 
-    if (D_800872A0 != 0) {
-        savedSlot = ((s8 *)D_800872A0 + dstIndex * 0x84)[0x31];
-        savedState = ((s8 *)D_800872A0 + dstIndex * 0x84)[0x30];
-        func_10023A10((void *)((srcIndex * 0x84) + D_800872A0),
-                      (void *)((dstIndex * 0x84) + D_800872A0), 0x84);
-        *(s8 *)(D_800872A0 + dstIndex * 0x84 + 0x31) = savedSlot;
-        *(s8 *)(D_800872A0 + dstIndex * 0x84 + 0x30) = savedState;
+    if (pathProgressEntries != 0) {
+        savedSlot = ((s8 *)pathProgressEntries + dstIndex * 0x84)[0x31];
+        savedState = ((s8 *)pathProgressEntries + dstIndex * 0x84)[0x30];
+        func_10023A10((void *)((srcIndex * 0x84) + pathProgressEntries),
+                      (void *)((dstIndex * 0x84) + pathProgressEntries), 0x84);
+        *(s8 *)(pathProgressEntries + dstIndex * 0x84 + 0x31) = savedSlot;
+        *(s8 *)(pathProgressEntries + dstIndex * 0x84 + 0x30) = savedState;
     }
 }
 
@@ -649,25 +649,25 @@ s32 func_1508868C(u8 *actor) {
     s32 index;
     s32 bit;
 
-    if (D_800872A0 == 0) {
+    if (pathProgressEntries == 0) {
         return -1;
     }
     bit = 1;
     index = 0;
-    if (D_800D2399 > 0) {
+    if (progressExtraCount > 0) {
         do {
-            if (!(D_800D2394 & bit)) {
-                D_800D2394 |= bit;
-                index += D_800D2398;
-                func_15088824((void *)((index * 0x84) + D_800872A0));
-                *(s8 *)(D_800872A0 + (index * 0x84) + 0x30) = 1;
-                *(s8 *)(D_800872A0 + (index * 0x84) + 0x31) =
+            if (!(progressSlotMask & bit)) {
+                progressSlotMask |= bit;
+                index += progressBoundCount;
+                func_15088824((void *)((index * 0x84) + pathProgressEntries));
+                *(s8 *)(pathProgressEntries + (index * 0x84) + 0x30) = 1;
+                *(s8 *)(pathProgressEntries + (index * 0x84) + 0x31) =
                     (s8)(((s32)actor - (s32)&actors) / 812);
                 return index;
             }
             index++;
             bit *= 2;
-        } while (index < D_800D2399);
+        } while (index < progressExtraCount);
     }
     return -1;
 }
@@ -675,17 +675,17 @@ s32 func_1508868C(u8 *actor) {
 void func_15088780(s32 actorAddr) {
     s32 index;
 
-    if (D_800872A0 != 0) {
+    if (pathProgressEntries != 0) {
         index = findProgressEntry(actorAddr);
-        *(s8 *)((u8 *)(D_800872A0 + (index * 0x84)) + 0x31) = 0;
-        D_800D2394 &= ~(1 << (index - D_800D2398));
+        *(s8 *)((u8 *)(pathProgressEntries + (index * 0x84)) + 0x31) = 0;
+        progressSlotMask &= ~(1 << (index - progressBoundCount));
     }
 }
 s32 func_150887F8(void) {
-    if (D_800872A0 == 0) {
+    if (pathProgressEntries == 0) {
         return 0;
     }
-    return *(u8 *)((u8 *)D_800872A0 + 0x46) == 0xFF;
+    return *(u8 *)((u8 *)pathProgressEntries + 0x46) == 0xFF;
 }
 void func_15088824(void *entry) {
     *(s8 *)((u8 *)entry + 0x2B) = 0;
@@ -739,10 +739,10 @@ s32 func_150888A8(volatile s32 arg0, volatile u8 arg1, s8 arg2) {
     } else {
         var_a0 = 2;
     }
-    temp_a2 = (void *)((arg1 * 0x10) + D_800D2350);
+    temp_a2 = (void *)((arg1 * 0x10) + pathNodes);
     temp_t0 = *(u8 *)((u8 *)temp_a2 + 9);
     if ((temp_t0 != 0xFF) && (temp_s0 != temp_t0)) {
-        temp_t1 = (void *)((temp_t0 * 0x10) + D_800D2350);
+        temp_t1 = (void *)((temp_t0 * 0x10) + pathNodes);
         if (*(u8 *)((u8 *)temp_t1 + 0xE) == 0) {
             if (var_a0 != *(u8 *)((u8 *)temp_t1 + 0xF)) {
                 var_v1 = temp_t0 & 0xFF;
@@ -758,7 +758,7 @@ s32 func_150888A8(volatile s32 arg0, volatile u8 arg1, s8 arg2) {
         temp_a2_2 = *(u8 *)((u8 *)var_t1 + 9);
         var_t0 += 2;
         if ((temp_a2_2 != 0xFF) && (temp_s0 != temp_a2_2)) {
-            temp_t3 = (void *)((temp_a2_2 * 0x10) + D_800D2350);
+            temp_t3 = (void *)((temp_a2_2 * 0x10) + pathNodes);
             if (*(u8 *)((u8 *)temp_t3 + 0xE) == 0) {
                 temp_t2 = *(u8 *)((u8 *)temp_t3 + 0xF);
                 if (var_a0 != temp_t2) {
@@ -773,7 +773,7 @@ s32 func_150888A8(volatile s32 arg0, volatile u8 arg1, s8 arg2) {
         }
         temp_t3_2 = *(u8 *)((u8 *)var_t1 + 0xA);
         if ((temp_t3_2 != 0xFF) && (temp_s0 != temp_t3_2)) {
-            temp_t2_2 = (void *)((temp_t3_2 * 0x10) + D_800D2350);
+            temp_t2_2 = (void *)((temp_t3_2 * 0x10) + pathNodes);
             if (*(u8 *)((u8 *)temp_t2_2 + 0xE) == 0) {
                 temp_a2_3 = *(u8 *)((u8 *)temp_t2_2 + 0xF);
                 if (var_a0 != temp_a2_3) {
@@ -851,23 +851,23 @@ s32 advanceProgressEntry(void *arg0, f32 advance) {
         entry->followingNode = func_150888A8(entry->node, entry->nextNode, entry->group);
         changed = 1;
         if (D_800D23A8 == 0) {
-            kind = ((u8 (*)[0x10])D_800D2350)[entry->node][0xF];
+            kind = ((u8 (*)[0x10])pathNodes)[entry->node][0xF];
             if (kind == 5) {
                 D_800D2390 = 1;
-                kind = ((u8 (*)[0x10])D_800D2350)[entry->node][0xF];
+                kind = ((u8 (*)[0x10])pathNodes)[entry->node][0xF];
             }
             if (kind == 6) {
                 D_800D2390 = 2;
             }
         } else {
-            alternateKind = ((u8 (*)[0x10])D_800D2350)[entry->node][0xF];
+            alternateKind = ((u8 (*)[0x10])pathNodes)[entry->node][0xF];
             if (alternateKind == 7) {
                 D_800D2390 = 1;
-                alternateKind = ((u8 (*)[0x10])D_800D2350)[entry->node][0xF];
+                alternateKind = ((u8 (*)[0x10])pathNodes)[entry->node][0xF];
             }
             if (alternateKind == 8) {
                 D_800D2390 = 2;
-                alternateKind = ((u8 (*)[0x10])D_800D2350)[entry->node][0xF];
+                alternateKind = ((u8 (*)[0x10])pathNodes)[entry->node][0xF];
             }
             if (alternateKind == 9) {
                 D_800D2390 = 3;
@@ -948,19 +948,19 @@ void func_15088D58(GameB4080SearchActor *actor) {
 
     index = findProgressEntry((s32)actor);
     if (index >= 0) {
-        entry = (GameB4080SearchEntry *)(D_800872A0 + index * 0x84);
+        entry = (GameB4080SearchEntry *)(pathProgressEntries + index * 0x84);
         entry->value0 = 0.5f;
         entry->value4 = 0.5f;
         entry->phase8 = 0.5f;
         do {
             again = 0;
             i = 0;
-            cursor = D_800D2350 + entry->node2C * 0x10;
+            cursor = pathNodes + entry->node2C * 0x10;
             do {
                 link = cursor[9];
                 i++;
                 if (tmp1 != link) {
-                    target = D_800D2350 + link * 0x10;
+                    target = pathNodes + link * 0x10;
                     if (target[0xE] == 4) {
                         again = target[0xF];
                     }
@@ -1000,12 +1000,12 @@ void func_15088F30(f32 *entry, f32 *xs, f32 *ys, f32 *zs) {
         link = cursor[0x2B];
         cursor++;
         if (none != link) {
-            node = (link * 0x10) + D_800D2350;
+            node = (link * 0x10) + pathNodes;
             target = node;
             for (j = 0; j < 5; j++) {
                 link = (node + j)[9];
-                if ((none != link) && (*(u8 *)((s32)D_800D2350 + (link << 4) + 0xE) == 4)) { // FAKE: shift spelling keeps the three node-address computations apart; the (s32) global-first sum keeps the target addu order
-                    target = (link * 0x10) + D_800D2350;
+                if ((none != link) && (*(u8 *)((s32)pathNodes + (link << 4) + 0xE) == 4)) { // FAKE: shift spelling keeps the three node-address computations apart; the (s32) global-first sum keeps the target addu order
+                    target = (link * 0x10) + pathNodes;
                     j = 5;
                 }
             }
@@ -1031,13 +1031,13 @@ u8 func_1508907C(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     s32 offset;
 
     fallback = 0xFF;
-    if (arg0 >= D_80087290) {
+    if (arg0 >= pathNodeCount) {
         return 0xFF;
     }
-    entry = D_800D2350 + (arg0 * 0x10);
+    entry = pathNodes + (arg0 * 0x10);
     candidate = entry[9];
     if ((candidate != 0xFF) && (arg2 != candidate) &&
-        ((neighbor = D_800D2350 + (candidate * 0x10), arg1 == neighbor[0xE]) || (arg1 == 0xFF))) {
+        ((neighbor = pathNodes + (candidate * 0x10), arg1 == neighbor[0xE]) || (arg1 == 0xFF))) {
         fallback = candidate;
         if (arg3 == neighbor[0xF]) {
             return candidate;
@@ -1048,7 +1048,7 @@ u8 func_1508907C(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 loop_9:
     candidate = cursor[9];
     if ((candidate != 0xFF) && (arg2 != candidate) &&
-        ((neighbor = D_800D2350 + (candidate * 0x10), arg1 == neighbor[0xE]) || (arg1 == 0xFF))) {
+        ((neighbor = pathNodes + (candidate * 0x10), arg1 == neighbor[0xE]) || (arg1 == 0xFF))) {
         fallback = candidate;
         if (arg3 == neighbor[0xF]) {
             return candidate;
@@ -1057,7 +1057,7 @@ loop_9:
     candidate = cursor[0xA];
     offset += 2;
     if ((candidate != 0xFF) && (arg2 != candidate) &&
-        ((neighbor = D_800D2350 + (candidate * 0x10), arg1 == neighbor[0xE]) || (arg1 == 0xFF))) {
+        ((neighbor = pathNodes + (candidate * 0x10), arg1 == neighbor[0xE]) || (arg1 == 0xFF))) {
         fallback = candidate;
         if (arg3 == neighbor[0xF]) {
             return candidate;
@@ -1150,11 +1150,11 @@ void func_150896EC(void *entry, void *actor, s32 arg2) {
     }
     if (((GameB4080RailEntry *)entry)->active == 0) {
         next = D_800D23A8 + 1;
-        for (i = 0; i < D_80087290; i++) {
-            p = D_800D2350 + i * 0x10;
+        for (i = 0; i < pathNodeCount; i++) {
+            p = pathNodes + i * 0x10;
             if (p[0xE] == 6 && next == p[0xF]) {
                 ((GameB4080RailEntry *)entry)->nodes[0] = i;
-                i = D_80087290;
+                i = pathNodeCount;
             }
         }
         ((GameB4080RailEntry *)entry)->nodes[1] = func_1508907C(((GameB4080RailEntry *)entry)->nodes[0], 6, 0xFF, 0);
@@ -1401,7 +1401,7 @@ void func_1508B2A8(u8 arg0, u8 *state) {
 
     mark = (u8 *)state + (arg0 >> 3);
     mark[0x36] |= 1 << (arg0 & 3);
-    entry = D_800D2350 + arg0 * 0x10;
+    entry = pathNodes + arg0 * 0x10;
     dx = (f32)*(s16 *)entry - *(f32 *)state;
     dz = (f32)*(s16 *)(entry + 4) - *(f32 *)(state + 4);
     dz = dx * dx + dz * dz;

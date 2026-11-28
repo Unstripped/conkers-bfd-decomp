@@ -59,7 +59,7 @@ extern u8 D_800BE616;
 extern u16 D_800BE648[];
 extern u16 D_800BE710[];
 extern u8 currentActorIndex;
-extern s32 D_800CC268;
+extern s32 contactSlotMask;
 extern s32 D_800CC280;
 extern GameFBBF0Input *D_800CC284;
 extern s32 D_800CC288;
@@ -205,7 +205,7 @@ void func_150CE740(GameFBBF0Actor *arg0) {
             func_15052F9C((u8 *) arg0, 156.0f, (s32) temp_v0_4[4], 4, 0, (s32) temp_v0_4[2], 0xFF, 0, 0, 0);
             goto block_68;
         }
-        if ((D_800CC268 & 1) && (actors[arg0->index].active65 == 0) && (arg0->flags & 0x400)) {
+        if ((contactSlotMask & 1) && (actors[arg0->index].active65 == 0) && (arg0->flags & 0x400)) {
             arg0->index = 0U;
             func_1505327C((u8 *) arg0, 50.0f, 3.0f, (s32) temp_v0_4[0], (s32) temp_v0_4[4]);
 block_68:
@@ -233,7 +233,7 @@ block_68:
         arg0->turnA = (s32) (temp_v0_5 + ((s32) ((s16) ((sp40 - arg0->angle) * 4) - (s16) temp_v0_5) / 8));
         arg0->turnB = (s32) (temp_v1_2 + ((s32) (-var_a0 - temp_v1_2) / 8));
     }
-    if ((D_800BE616 != 0) && (D_800CC268 != 0)) {
+    if ((D_800BE616 != 0) && (contactSlotMask != 0)) {
         temp_v0_6 = arg0->owner;
         if ((temp_v0_6 != 0) && (temp_v0_6->active1AC != 0)) {
             func_15063168(arg0);

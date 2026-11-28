@@ -621,7 +621,7 @@ void func_150836CC(void *arg0, s32 arg1) {
         } while (var_s1 < (s32)temp_s2->count);
     }
 }
-extern u8 *D_800D1C90[];
+extern u8 *modelInfoTable[];
 extern u16 D_800C5A90[];
 s32 func_1502B020(s32, s32, s32, s32);
 s32 func_15084D00(void *);
@@ -650,9 +650,9 @@ void func_150837D4(s32 arg0, s32 arg1, s32 arg2) {
     } else {
         u8 *p;
 
-        *(f32 *)(state + 0xC8) = (f32)*(s16 *)(D_800D1C90[arg1] + 6);
+        *(f32 *)(state + 0xC8) = (f32)*(s16 *)(modelInfoTable[arg1] + 6);
         func_15062BDC(state, *(f32 *)(state + 0x14C), *(f32 *)(state + 0x150));
-        p = D_800D1C90[arg1];
+        p = modelInfoTable[arg1];
         state[5] = p[0x12];
     }
     state[6] = func_15084D00(state);
@@ -664,13 +664,13 @@ void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
 void func_1505E650(u8 *, s32, s32, f32, f32, f32, s32);
 extern u16 D_800C5A90[];
-extern void *D_800D1588[];
+extern void *modelDataTable[];
 
 s32 func_150838EC(u8 *arg0, u16 arg1, s32 arg2, s32 arg3) {
     u8 index;
 
     index = arg0[4];
-    if (D_800D1588[index] == 0) {
+    if (modelDataTable[index] == 0) {
         return 0;
     }
     if (D_800C5A90[index] == 0) {
@@ -685,7 +685,6 @@ s32 func_150838EC(u8 *arg0, u16 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 extern u8 *D_80086CAC[];
-extern u8 *D_800D1C90[];
 
 /* Semantic role: actor_apply_character_defaults (shared, not character-specific).
  * See docs/evidence/assets/naming/character_semantic_naming.md; keep the linked symbol stable.
@@ -697,7 +696,7 @@ void func_150839B8(void *actor, s32 modelIndex, void *spawnRecord) {
 
     value = modelIndex;
     if (value != 0xFF) {
-        defaults = D_800D1C90[value];
+        defaults = modelInfoTable[value];
         if (spawnRecord != 0) {
             spawnOverride = *(u16 *)((u8 *)spawnRecord + 0x2C);
             value = spawnOverride;
@@ -791,7 +790,7 @@ s32 func_15083AC8(s32 arg0, u8 arg1, u8 arg2, s32 arg3,
     func_1503D774(arg2, 0);
     if (arg5 & 1) {
         *(u32 *)(actor + 0xF8) |= 0x4000;
-        radius = *(u16 *)(D_800D1C90[arg2] + 0xE);
+        radius = *(u16 *)(modelInfoTable[arg2] + 0xE);
         *(f32 *)(actor + 0x270) = (f32)radius * *(f32 *)(actor + 0x14C);
     }
     mode = 0;
@@ -1088,7 +1087,6 @@ void func_150843AC(GameAEB40State *arg0, s32 arg1) {
 s32 func_1503D660(s32, s32);
 s32 func_1503D774(s32, s32);
 extern u8 *D_80086CAC[];
-extern u8 *D_800D1C90[];
 
 /* Semantic role: actor_load_representation_resources.
  * Load bank-11 defaults and bank-0F routes for the spawn model's representation
@@ -1106,7 +1104,7 @@ void func_15084488(u8 *spawnRecord, s32 arg1, s32 arg2) {
     modelIndex = spawnRecord[4];
     if (modelIndex != 0xFF) {
         func_1503D774(modelIndex, arg2);
-        defaults = D_800D1C90[modelIndex];
+        defaults = modelInfoTable[modelIndex];
         modelIndices = spawnRecord + 4;
         modelCount = defaults[4];
         if (modelCount == 0) {
@@ -1174,10 +1172,10 @@ void func_15084558(GameAEB40State *arg0) {
                             if (entries[k] == list[i]) {
                                 freeShared = 0;
                             }
-                            if (D_800D1588[entries[k]] == D_800D1588[list[i]] && D_800D1588[entries[k]] != NULL) {
+                            if (modelDataTable[entries[k]] == modelDataTable[list[i]] && modelDataTable[entries[k]] != NULL) {
                                 freeRoute = 0;
                             }
-                            if (D_800D1C90[entries[k]] == D_800D1C90[list[i]] && D_800D1C90[entries[k]] != NULL) {
+                            if (modelInfoTable[entries[k]] == modelInfoTable[list[i]] && modelInfoTable[entries[k]] != NULL) {
                                 freeDefaults = 0;
                             }
                         }
@@ -1185,20 +1183,20 @@ void func_15084558(GameAEB40State *arg0) {
                 }
             }
             if (freeRoute) {
-                route = D_800D1588[list[i]];
+                route = modelDataTable[list[i]];
                 if (route != NULL) {
                     func_100043B4((s32)((u8 *)route - 0x10), 3);
                     for (k = 0; k < 187; k++) {
-                        if (route == D_800D1588[k]) {
-                            D_800D1588[k] = NULL;
+                        if (route == modelDataTable[k]) {
+                            modelDataTable[k] = NULL;
                         }
                     }
                 }
             }
             if (freeDefaults) {
-                if (D_800D1C90[list[i]] != NULL) {
-                    func_100043B4((s32)(D_800D1C90[list[i]] - 0x10), 3);
-                    D_800D1C90[list[i]] = NULL;
+                if (modelInfoTable[list[i]] != NULL) {
+                    func_100043B4((s32)(modelInfoTable[list[i]] - 0x10), 3);
+                    modelInfoTable[list[i]] = NULL;
                 }
             }
             if (freeShared) {

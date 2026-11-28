@@ -39,7 +39,7 @@ typedef struct Game184DF0Actor {
 
 extern Game184DF0Actor actors[];
 extern u8 D_800C3E90;
-extern u8 *D_800D1C90[];
+extern u8 *modelInfoTable[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15184150 CURRENT (1794) */
 void func_15184150(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
@@ -88,10 +88,10 @@ void func_15184150(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
         }
     }
     if (*arg1 == 0.0f || *arg2 == 0.0f || *arg3 == 0.0f) {
-        radius = actor->scaleXZ * (f32) *(s16 *)(D_800D1C90[actor->pad0[4]] + 0x1A);
+        radius = actor->scaleXZ * (f32) *(s16 *)(modelInfoTable[actor->pad0[4]] + 0x1A);
         *arg3 = radius;
         *arg1 = radius;
-        model = D_800D1C90[actor->pad0[4]];
+        model = modelInfoTable[actor->pad0[4]];
         *arg2 = actor->scaleY * (f32) (*(s16 *)(model + 0x1E) + *(s16 *)(model + 0x1C));
     }
 }

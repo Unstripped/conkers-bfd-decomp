@@ -56,7 +56,7 @@ void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
 extern s8 D_8008FD8C;
 extern u8 D_800D2101;
-extern u8 *D_800D2108;
+extern u8 *pathPointCounts;
 typedef struct Game43D00Entry {
     s32 offset;
     s32 kind;
@@ -69,20 +69,20 @@ void func_15017114(s32 arg0) {
 
     data = 0;
     count = D_800D2100;
-    D_800D2104 = func_10003C40(count * sizeof(*D_800D2104), 1, 0, 0);
-    D_800D2108 = func_10003C40(count * sizeof(*D_800D2108), 1, 0, 0);
-    func_100226F0(D_800D2104, count * sizeof(*D_800D2104));
-    func_100226F0(D_800D2108, count * sizeof(*D_800D2108));
+    pathPointTables = func_10003C40(count * sizeof(*pathPointTables), 1, 0, 0);
+    pathPointCounts = func_10003C40(count * sizeof(*pathPointCounts), 1, 0, 0);
+    func_100226F0(pathPointTables, count * sizeof(*pathPointTables));
+    func_100226F0(pathPointCounts, count * sizeof(*pathPointCounts));
     for (index = 0; index < D_8008FD8C; index++) {
-        D_800D2104[index] = func_10003C40(0x10, 1, 2, 0);
-        func_100226F0(D_800D2104[index], 0x10);
-        D_800D2108[index] = 2;
+        pathPointTables[index] = func_10003C40(0x10, 1, 2, 0);
+        func_100226F0(pathPointTables[index], 0x10);
+        pathPointCounts[index] = 2;
     }
     if (func_1502B7F0(&data, 2, 0x10, arg0) != 0) {
         for (index = D_800D2101; index < D_800D2100; index++) {
             if (((Game43D00Entry *)data)[index - D_800D2101].offset != 0) {
-                D_800D2108[index] = ((Game43D00Entry *)data)[index - D_800D2101].kind;
-                D_800D2104[index] = (void *)(((Game43D00Entry *)data)[index - D_800D2101].offset + data);
+                pathPointCounts[index] = ((Game43D00Entry *)data)[index - D_800D2101].kind;
+                pathPointTables[index] = (void *)(((Game43D00Entry *)data)[index - D_800D2101].offset + data);
             }
         }
     }

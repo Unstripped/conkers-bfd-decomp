@@ -50,7 +50,7 @@ extern GameAE1D0Sphere *D_80086C60[];
 extern u8 D_8009CBCC[];
 extern f32 D_8009CBD8;
 extern f32 D_8009CBDC;
-extern GameAE1D0Bounds *D_800D1C90[];
+extern GameAE1D0Bounds *modelInfoTable[];
 extern u8 actors;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15080D20 CURRENT (2025) */
@@ -99,7 +99,7 @@ s32 func_15080D20(s32 arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, s32 arg5) 
     position[2] += source->z;
     index = 0;
     modelIndex = target->model;
-    bounds = D_800D1C90[modelIndex];
+    bounds = modelInfoTable[modelIndex];
     convertedRadius = (f32)(u32)bounds->radius;
     angle = convertedRadius * target->scale;
     dx = position[0] - target->x;
@@ -214,9 +214,9 @@ s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3
     count = D_8009CBCC[type];
     *arg6 = -1.0f;
     center.x = arg0->x;
-    center.y = (f32)D_800D1C90[arg0->model]->height * arg0->heightScale + arg0->y;
+    center.y = (f32)modelInfoTable[arg0->model]->height * arg0->heightScale + arg0->y;
     center.z = arg0->z;
-    radius = (f32)D_800D1C90[arg0->model]->radius * arg0->heightScale;
+    radius = (f32)modelInfoTable[arg0->model]->radius * arg0->heightScale;
     if (func_151452C4(arg1, arg2, &center, radius, &hit, &normal, &dist, &nearDist) == 0) {
         return 0;
     }

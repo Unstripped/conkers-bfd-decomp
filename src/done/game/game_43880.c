@@ -11,23 +11,23 @@ typedef struct {
 } Game43880Record;
 
 s32 func_1502B7F0(s32 **, s32, s32, s32, s32);
-extern s32 *D_800D18B0;
+extern s32 *zoneTable;
 
 void func_150163D0(s32 arg0) {
     s32 count;
     s32 i;
 
-    if (func_1502B7F0(&D_800D18B0, 3, 0xC, arg0, 9) > 0) {
+    if (func_1502B7F0(&zoneTable, 3, 0xC, arg0, 9) > 0) {
         count = 1;
         i = 0;
-        while (((Game43880Record *) D_800D18B0)[i].offset != 0) {
+        while (((Game43880Record *) zoneTable)[i].offset != 0) {
             count++;
             i++;
         }
         for (i = 0; i < count - 1; i++) {
-            ((Game43880Record *) D_800D18B0)[i].offset += (s32) D_800D18B0;
+            ((Game43880Record *) zoneTable)[i].offset += (s32) zoneTable;
         }
     } else {
-        D_800D18B0 = 0;
+        zoneTable = 0;
     }
 }

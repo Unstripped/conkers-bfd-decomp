@@ -578,7 +578,7 @@ void func_10010630(u16, void *, s32, s32, s32);
 s32 func_10011EB8(s32, u16 *, s32);
 s32 func_1001147C(u16);
 s32 func_1510F8CC(s32);
-extern u8 *D_80086CAC[], *D_800D1C90[];
+extern u8 *D_80086CAC[], *modelInfoTable[];
 extern f32 D_80099C48;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1506BF5C CURRENT (5100) */
@@ -596,7 +596,7 @@ void func_1506BF5C(void) {
     actor = currentActor;
     sound = commandArg & 0x7FF;
     type = actor[4];
-    definition = D_800D1C90[type];
+    definition = modelInfoTable[type];
     requestedKind = (u32)commandArg >> 24;
     kind = type;
     if (definition[4] != 0) {
@@ -725,7 +725,7 @@ s32 func_15083E0C(u8);
 void *func_1505EEF4(s32);
 void func_151A3390(u8 *, u8);
 extern f32 D_80099D44;
-extern s32 D_800D2104;
+extern s32 pathPointTables;
 
 void func_1506D2E8(void) {
     u8 *actor;
@@ -749,9 +749,9 @@ void func_1506D2E8(void) {
         *(u16 *)(actor + 0x7A) = heading;
         *(u16 *)(actor + 0x76) = heading;
         func_1505A184(heading, 5000.0f, offset, &x, &z, &y);
-        *(s16 *)(*(u8 **)(D_800D2104 + actor[0x13F] * 4) + 8) = (s32)(*(f32 *)(currentActor + 0x14) + x);
-        *(s16 *)(*(u8 **)(D_800D2104 + actor[0x13F] * 4) + 0xC) = (s32)(*(f32 *)(currentActor + 0x1C) + z);
-        *(s16 *)(*(u8 **)(D_800D2104 + actor[0x13F] * 4) + 0xA) = (s32)(*(f32 *)(currentActor + 0x18) + y);
+        *(s16 *)(*(u8 **)(pathPointTables + actor[0x13F] * 4) + 8) = (s32)(*(f32 *)(currentActor + 0x14) + x);
+        *(s16 *)(*(u8 **)(pathPointTables + actor[0x13F] * 4) + 0xC) = (s32)(*(f32 *)(currentActor + 0x1C) + z);
+        *(s16 *)(*(u8 **)(pathPointTables + actor[0x13F] * 4) + 0xA) = (s32)(*(f32 *)(currentActor + 0x18) + y);
         actor[0x65] = 0;
         *(s32 *)(actor + 0x218) = 0;
         if (commandArg & 0xFF00) {
@@ -914,10 +914,10 @@ void func_1506DA94(void) {
     func_15174690(currentActorIndex, 0, 0x18, 0, 0x199, 4, 0xAA, 0xFF, 0);
 }
 void func_15076760(void);
-extern s8 D_800D1890;
+extern s8 scriptOperand0;
 
 void func_1506DB30(void) {
-    D_800D1890 = (s8) commandArg;
+    scriptOperand0 = (s8) commandArg;
     func_15076760();
 }
 void func_1506DB5C(void) {

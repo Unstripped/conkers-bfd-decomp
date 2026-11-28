@@ -245,7 +245,7 @@ s32 func_1505A630(f32, f32, s32);
 void func_1508B20C(f32, f32, f32, f32);
 void func_10010154(s32, void *, s32, s32, s32);
 extern u8 D_800BE616, currentActorIndex;
-extern s32 D_800CC268, frameTicks;
+extern s32 contactSlotMask, frameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15054F74 CURRENT (989) */
 void func_15054F74(u8 *arg0) {
@@ -265,7 +265,7 @@ void func_15054F74(u8 *arg0) {
                 func_15052F9C(arg0, 50.0f, 0, 4, 0, 12, 0, 8, 0, 0);
                 return;
             }
-            if ((D_800CC268 & 1) && (*(s32 *)(arg0 + 0x25C) & 0x400)) {
+            if ((contactSlotMask & 1) && (*(s32 *)(arg0 + 0x25C) & 0x400)) {
                 arg0[0x124] = 0;
                 func_1505327C(arg0, 39.0f, 3.0f, 0x12, 0);
             }

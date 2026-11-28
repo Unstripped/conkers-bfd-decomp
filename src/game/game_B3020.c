@@ -19,22 +19,22 @@ typedef struct {
 
 GameB3020Image *func_1502B5C8(u32 *, s32, s32, void *);
 s32 func_15085BE8(void);
-extern s16 D_80087290;
+extern s16 pathNodeCount;
 extern s16 D_80087294;
-extern u8 *D_800D2350;
+extern u8 *pathNodes;
 
 void func_15085B70(void *arg0) {
     GameB3020Image *image;
 
     image = func_1502B5C8(0, 2, 0x19, arg0);
     if (image == 0) {
-        D_80087290 = 0;
+        pathNodeCount = 0;
         D_80087294 = 0;
-        D_800D2350 = 0;
+        pathNodes = 0;
     } else {
-        D_80087290 = image->width;
+        pathNodeCount = image->width;
         D_80087294 = image->height;
-        D_800D2350 = image->data;
+        pathNodes = image->data;
     }
     func_15085BE8();
 }
@@ -57,9 +57,9 @@ s32 func_15085BE8(void) {
         minimum[i] = 10000.0f;
         maximum[i] = -10000.0f;
     }
-    for (i = 0; i < D_80087290; i++) {
-        value = *(s16 *)(D_800D2350 + i * 16 + 2);
-        slot = D_800D2350[i * 16 + 6];
+    for (i = 0; i < pathNodeCount; i++) {
+        value = *(s16 *)(pathNodes + i * 16 + 2);
+        slot = pathNodes[i * 16 + 6];
         if (value < minimum[slot]) {
             minimum[slot] = value;
         }
@@ -95,7 +95,6 @@ u8 func_15085DA8(f32 arg0) {
     return D_800D237C[i];
 }
 f32 func_15086D94(f32, f32, f32, f32, f32);         /* extern */
-extern s16 D_80087290;
 extern u8 D_8008729C;
 extern f32 D_8009D9CC;
 extern s32 D_800D2354;
@@ -129,7 +128,7 @@ s32 func_15085DF8(f32 x, f32 y, f32 z, s8 room, s8 group) {
         checkSight = 1;
     }
     if (D_8008729C != 0xFF) {
-        point = (GameB3020Point *)(D_800D2350 + (D_8008729C << 4));
+        point = (GameB3020Point *)(pathNodes + (D_8008729C << 4));
         dx = point->x - x;
         dy = point->y - y;
         dz = point->z - z;
@@ -139,8 +138,8 @@ s32 func_15085DF8(f32 x, f32 y, f32 z, s8 room, s8 group) {
         D_8008729C = 0xFF;
     }
     found = 0xFF;
-    for (i = 0; i < D_80087290; i++) {
-        point = (GameB3020Point *)(D_800D2350 + (i << 4));
+    for (i = 0; i < pathNodeCount; i++) {
+        point = (GameB3020Point *)(pathNodes + (i << 4));
         if ((group == point->group || group == -1) && (room == point->room || room == -1)) {
             dx = point->x - x;
             dy = point->y - y;

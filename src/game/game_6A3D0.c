@@ -207,7 +207,7 @@ void func_1503D484(u8 *routeRecord, s32 modelIndex) {
 }
 extern u8 *D_80084410[];
 extern u8 D_80098888[];
-extern s32 D_800D1588[];
+extern s32 modelDataTable[];
 
 void func_1503D510(s32 arg0) {
     s32 i;
@@ -218,7 +218,7 @@ void func_1503D510(s32 arg0) {
         for (j = 0; j < D_80098888[i]; j++) {
             if (arg0 == D_80084410[i][j]) {
                 for (k = 0; k < D_80098888[i]; k++) {
-                    D_800D1588[D_80084410[i][k]] = D_800D1588[arg0];
+                    modelDataTable[D_80084410[i][k]] = modelDataTable[arg0];
                     D_800C5A90[D_80084410[i][k]] = D_800C5A90[arg0];
                 }
                 return;
@@ -257,7 +257,7 @@ s32 func_1503D660(s32 arg0, s32 arg1) {
     void ***slot;
     void **data;
 
-    slot = (void ***)&D_800D1588[arg0];
+    slot = (void ***)&modelDataTable[arg0];
     if (*slot != 0) {
         return 0;
     }
@@ -285,26 +285,26 @@ s32 func_1503D660(s32 arg0, s32 arg1) {
     func_1503D510(arg0);
     return 0;
 }
-extern s32 D_800D1C90[];
+extern s32 modelInfoTable[];
 
 /* Semantic role: model_load_bank11_defaults.
- * The first relocated descriptor pointer becomes D_800D1C90[modelIndex].
+ * The first relocated descriptor pointer becomes modelInfoTable[modelIndex].
  * See docs/evidence/assets/naming/actor_representation_asset_semantics.md.
  */
 s32 func_1503D774(s32 arg0, void *arg1) {
     u32 sp2C;
     s32 *v;
 
-    if (D_800D1C90[arg0] != 0) {
+    if (modelInfoTable[arg0] != 0) {
         return 0;
     }
     v = func_1502B6BC(&sp2C, 2, 0, 2, 0x11, arg0);
     if (v == 0) {
-        D_800D1C90[arg0] = 0;
+        modelInfoTable[arg0] = 0;
         return 2;
     } else {
-        D_800D1C90[arg0] = (s32)v;
-        D_800D1C90[arg0] = *v;
+        modelInfoTable[arg0] = (s32)v;
+        modelInfoTable[arg0] = *v;
     }
     return 0;
 }
