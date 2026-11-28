@@ -3032,7 +3032,21 @@ loop_16:
 #endif /* CONKER_DEFERRED_CANDIDATE func_150619A8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_150619A8.s")
 typedef struct G83_1B4CActor {
-    u8 pad[0x32C];
+    s32 active;
+    u8 modelIndex;
+    u8 pad5[0x63];
+    u8 frame[2];
+    u8 pad6A[2];
+    u8 frameSource[2];
+    u8 pad6E[0x16];
+    u16 state;
+    u8 pad86[0x14E];
+    s32 matrices;
+    u8 pad1D8[0x114];
+    s32 scriptValue;
+    u8 pad2F0[0xA];
+    u8 visible;
+    u8 pad2FB[0x31];
 } G83_1B4CActor;
 
 typedef struct G83_1B4CState {
@@ -3046,7 +3060,6 @@ typedef struct G83_1B4CState {
     u8 fade;
 } G83_1B4CState;
 
-#define G83_1B4C_ACTOR ((u8 *)&((G83_1B4CActor *)actors)[slot])
 #define G83_1B4C_STATE ((G83_1B4CState *)D_800CC298)
 
 struct Game83300MorphObject;
@@ -3069,20 +3082,21 @@ void func_15061B4C(void) {
     s32 slot;
     s32 model;
     s32 scroll;
+    s8 level;
     u8 done[10];
     f32 blend[4];
     s32 i;
     u8 steps[4];
-    s8 level;
+    G83_1B4CActor *actor;
     s32 phase;
-    s32 temp;
+    s32 value;
     f32 fadeValue;
 
     func_100226F0(done, 10);
-    slot = 0;
-    do {
-        if (*(s32 *)G83_1B4C_ACTOR != 0 && G83_1B4C_ACTOR[0x2FA] != 0) {
-            model = G83_1B4C_ACTOR[4];
+    for (slot = 0; slot < 25; slot++) {
+        actor = &((G83_1B4CActor *)actors)[slot];
+        if (actor->active != 0 && actor->visible != 0) {
+            model = actor->modelIndex;
             if (model == 0x13 && done[0] == 0) {
                 func_15062D10(model, 0x5E, 0, -1, 0, 0);
                 func_15062D10(model, 0x60, 0, -1, 0, 0);
@@ -3125,14 +3139,14 @@ void func_15061B4C(void) {
                 done[3] = 1;
             } else if (model == 0x3A && done[4] == 0) {
                 *(s32 *)steps = D_800860F0;
-                if (*(s32 *)(G83_1B4C_ACTOR + 0x1D4) != 0) {
+                if (actor->matrices != 0) {
                     s32 j;
 
                     for (j = 0; j < 4; j++) {
                         blend[j] = (func_150489B0(G83_1B4C_STATE->offset[j]) + 1.0f) * 0.5f;
                         G83_1B4C_STATE->offset[j] += steps[j];
                     }
-                    func_1501B660(G83_1B4C_ACTOR, blend, 1);
+                    func_1501B660(actor, blend, 1);
                     done[4] = 1;
                 }
             } else if (model == 0x3F && done[5] == 0) {
@@ -3146,92 +3160,90 @@ void func_15061B4C(void) {
                     func_15062D10(model, 0x177, -1, 0, 0, 0);
                 }
                 if (G83_1B4C_STATE->timer >= 4) {
-                    phase = G83_1B4C_ACTOR[0x69];
+                    phase = actor->frame[1];
                     G83_1B4C_STATE->timer = 0;
                     if (phase == 5) {
-                        G83_1B4C_ACTOR[0x69] = 0;
+                        actor->frame[1] = 0;
                     } else {
-                        G83_1B4C_ACTOR[0x69] = phase + 1;
+                        actor->frame[1] = phase + 1;
                     }
-                    if (G83_1B4C_ACTOR[0x69] >= 3) {
-                        G83_1B4C_ACTOR[0x68] = 5 - G83_1B4C_ACTOR[0x69];
+                    if (actor->frame[1] >= 3) {
+                        actor->frame[0] = 5 - actor->frame[1];
                     } else {
-                        G83_1B4C_ACTOR[0x68] = G83_1B4C_ACTOR[0x69];
+                        actor->frame[0] = actor->frame[1];
                     }
-                    G83_1B4C_ACTOR[0x68] = G83_1B4C_ACTOR[0x68] + 0xF;
+                    actor->frame[0] += 0xF;
                 } else {
                     G83_1B4C_STATE->timer += frameTicks;
                 }
             } else if (model == 0x45) {
                 s32 pose;
 
-                pose = G83_1B4C_ACTOR[0x6D];
+                pose = actor->frameSource[1];
                 if (pose >= 0xA) {
                     pose -= 0xA;
                 } else {
                     pose = pose * 2 + 6;
                 }
-                G83_1B4C_ACTOR[0x68] = pose;
+                actor->frame[0] = pose;
             } else if (model == 0x5B) {
-                for (i = 0; i != 2; i++) {
-                    temp = G83_1B4C_ACTOR[0x6C + i];
-                    if (temp >= 0xA) {
-                        temp -= 0xA;
+                for (i = 0; i < 2; i++) {
+                    value = actor->frameSource[i];
+                    if (value >= 0xA) {
+                        value -= 0xA;
                     } else {
-                        temp = D_8009942C[temp];
+                        value = D_8009942C[value];
                     }
-                    G83_1B4C_ACTOR[0x68 + i] = temp;
+                    actor->frame[i] = value;
                 }
             } else if (model == 0x54) {
-                if (*(s32 *)(G83_1B4C_ACTOR + 0x2EC) != 0) {
-                    temp = G83_1B4C_STATE->fade;
-                    if (temp < 0xEB) {
-                        G83_1B4C_STATE->fade = temp + 0x14;
+                if (actor->scriptValue != 0) {
+                    if (G83_1B4C_STATE->fade < 0xEB) {
+                        G83_1B4C_STATE->fade += 0x14;
                     } else {
                         G83_1B4C_STATE->fade = 0xFF;
                     }
                 } else {
-                    temp = G83_1B4C_STATE->fade;
-                    if (temp >= 0x15) {
-                        G83_1B4C_STATE->fade = temp - 0x14;
+                    if (G83_1B4C_STATE->fade >= 0x15) {
+                        G83_1B4C_STATE->fade -= 0x14;
                     } else {
                         G83_1B4C_STATE->fade = 0;
                     }
                 }
                 fadeValue = (f32)(u32)G83_1B4C_STATE->fade * D_80099690;
-                func_1501B660(G83_1B4C_ACTOR, &fadeValue, 0);
+                func_1501B660(actor, &fadeValue, 0);
             } else if (model == 0x8A) {
                 if (D_800BE9F0 != 0x30) {
-                    if (*(u16 *)(G83_1B4C_ACTOR + 0x84) == 1) {
+                    if (actor->state == 1) {
                         func_15062D10(model, 0x253, 0, 0x10, 0, 0);
                         func_15062D10(model, 0x255, 0, 8, 0, 0);
                         func_15062D10(model, 0x257, 0, 4, 0, 0);
                     }
                 } else {
-                    if (*(u16 *)(G83_1B4C_ACTOR + 0x84) == 1) {
+                    if (actor->state == 1) {
                         scroll = frameTicks * -0x28;
                     } else {
                         scroll = 0;
                     }
-                    func_15062FC0((struct Game83300MorphObject *)G83_1B4C_ACTOR, 0, 0, 0x1000, 0x1000, 0xC, 0, scroll);
+                    func_15062FC0((struct Game83300MorphObject *)actor, 0, 0, 0x1000, 0x1000, 0xC, 0, scroll);
                 }
             } else if (model == 0x42) {
-                if (*(u16 *)(G83_1B4C_ACTOR + 0x84) == 2 || *(u16 *)(G83_1B4C_ACTOR + 0x84) == 1) {
-                    if (G83_1B4C_ACTOR[0x68] == 0xD) {
-                        G83_1B4C_ACTOR[0x68] = 0xC;
+                if (actor->state == 2 || actor->state == 1) {
+                    if (actor->frame[0] == 0xD) {
+                        actor->frame[0] = 0xC;
                     }
                     if ((func_150ADA20() & 3) == 0) {
-                        if (G83_1B4C_ACTOR[0x68] == 0x15) {
-                            G83_1B4C_ACTOR[0x68] = 0xC;
+                        if (actor->frame[0] == 0x15) {
+                            actor->frame[0] = 0xC;
                         } else {
-                            G83_1B4C_ACTOR[0x68] = 0x15;
+                            actor->frame[0] = 0x15;
                         }
                     }
                 } else {
-                    G83_1B4C_ACTOR[0x68] = 0xD;
+                    actor->frame[0] = 0xD;
                 }
             } else if (model == 0x7B) {
-                func_150F1CB0(G83_1B4C_ACTOR);
+                func_150F1CB0(actor);
             } else if (model == 0x92 && done[9] == 0) {
                 func_15062D10(model, 4, 0, -2, 0, 0);
                 func_15062D10(model, 0x13B, 0, -2, 0, 0);
@@ -3241,8 +3253,7 @@ void func_15061B4C(void) {
                 func_15062D10(model, 4, 0x14, 8, 0, 0);
             }
         }
-        slot++;
-    } while ((u8 *)&D_800D121C != (u8 *)&((G83_1B4CActor *)actors)[slot]);
+    }
 }
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
 extern s32 D_800BE628;
