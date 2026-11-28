@@ -2374,7 +2374,18 @@ void func_1506045C(void *actor, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 typedef struct {
-    u8 pad_0[0x318];
+    u8 pad0[0x14];
+    f32 x_position;
+    f32 y_position;
+    f32 z_position;
+    u8 pad20[0x6C];
+    u16 unk8C;
+    u16 unk8E;
+    u8 pad90[0xAF];
+    u8 spawnIndex;
+    u8 pad140[0x44];
+    u32 unk184;
+    u8 pad188[0x190];
     void *field_318;
 } Game83300DispatchState;
 
@@ -2394,27 +2405,27 @@ void func_15060778(s32 arg0, Game83300DispatchState *actor, u16 arg2, s32 arg3, 
     if (flags & 8) {
         channel = 0;
     } else {
-        channel = (*(u32 *)&actor->pad_0[0x184] >> 3) & 0x30;
+        channel = (actor->unk184 >> 3) & 0x30;
     }
     switch (flags & 3) {
     case 1:
-        slot = (u16 *)&actor->pad_0[0x8C];
-        handle = *(u16 *)&actor->pad_0[0x8C];
+        slot = &actor->unk8C;
+        handle = actor->unk8C;
         break;
     case 2:
     case 3:
-        slot = (u16 *)&actor->pad_0[0x8E];
-        handle = *(u16 *)&actor->pad_0[0x8E];
+        slot = &actor->unk8E;
+        handle = actor->unk8E;
         if ((flags & 3) == 2) {
             break;
         }
-        if ((func_1001147C(handle) == arg0) & 0x7FFF) {
+        if ((func_1001147C(handle) == arg0) & 0x7FFF) { // ORIG: target masks the compare result (sltiu then andi t4,t3,0x7fff at 0x15060834)
             if (flags & 4) {
                 func_1000F91C(handle, (u16)(arg2 + channel * 50),
-                              (s16)(actor->pad_0[0x13F] * 10 + arg3), channel & 0xFF, 0,
-                              (s32)*(f32 *)&actor->pad_0[0x14],
-                              (s32)*(f32 *)&actor->pad_0[0x18],
-                              (s32)*(f32 *)&actor->pad_0[0x1C], arg4, arg5);
+                              (s16)(actor->spawnIndex * 10 + arg3), channel & 0xFF, 0,
+                              (s32)actor->x_position,
+                              (s32)actor->y_position,
+                              (s32)actor->z_position, arg4, arg5);
             } else {
                 func_1000F85C(handle, 0x10, arg3);
                 func_1000F85C(handle, 8, arg2 + channel * 50);
@@ -2427,9 +2438,9 @@ void func_15060778(s32 arg0, Game83300DispatchState *actor, u16 arg2, s32 arg3, 
     if (flags & 4) {
         handle = func_10010E78(handle, arg0, (u16)(arg2 + channel * 50),
                               (s16)arg3, channel, 0,
-                              (s32)*(f32 *)&actor->pad_0[0x14],
-                              (s32)*(f32 *)&actor->pad_0[0x18],
-                              (s32)*(f32 *)&actor->pad_0[0x1C], arg4, arg5);
+                              (s32)actor->x_position,
+                              (s32)actor->y_position,
+                              (s32)actor->z_position, arg4, arg5);
     } else {
         handle = func_10010BE8(handle, arg0, (u16)(arg2 + channel * 50),
                               0x40, arg3, channel, 1);
