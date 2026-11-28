@@ -16,79 +16,79 @@ enum {
 
 extern s32 D_800BE9F0;
 
-s32 func_1514CA80(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+s32 func_1514CA80(struct127 *actor, s32 *outColumnIndex, s32 *outRowIndex, s32 *outIdIndex) {
     u8 flags = 0;
 
-    switch (*((u8 *)arg0 + 4)) {
+    switch (actor->id) {
         case 94:
-            *arg3 = 0x19;
+            *outIdIndex = 0x19;
             flags |= 4;
             break;
         case 154:
-            *arg3 = 0x18;
+            *outIdIndex = 0x18;
             flags |= 4;
             break;
         case 16:
         case 46:
-            *arg3 = 0x17;
+            *outIdIndex = 0x17;
             flags |= 4;
             break;
         case 127:
-            *arg3 = 0x16;
+            *outIdIndex = 0x16;
             flags |= 4;
             break;
         case 153:
-            *arg3 = 0x15;
+            *outIdIndex = 0x15;
             flags |= 4;
             break;
         case 137:
         case 186:
-            *arg3 = 0x14;
+            *outIdIndex = 0x14;
             flags |= 4;
             break;
         case 173:
-            *arg3 = 0x11;
+            *outIdIndex = 0x11;
             flags |= 4;
             break;
         case 134:
-            *arg3 = 0x12;
+            *outIdIndex = 0x12;
             flags |= 4;
             break;
         case 82:
-            *arg3 = 0x13;
+            *outIdIndex = 0x13;
             flags |= 4;
             break;
         case 95:
-            *arg3 = 0x1B;
+            *outIdIndex = 0x1B;
             flags |= 4;
             break;
         case 107:
-            *arg3 = 0x10;
+            *outIdIndex = 0x10;
             flags |= 4;
             break;
         case 148:
-            *arg3 = 0xE;
+            *outIdIndex = 0xE;
             flags |= 4;
             break;
         case 37:
-            *arg3 = 0x1A;
+            *outIdIndex = 0x1A;
             flags |= 4;
             break;
         case 146:
-            *arg3 = 0xF;
+            *outIdIndex = 0xF;
             flags |= 4;
             break;
         case 159:
         case 160:
-            *arg3 = 0xD;
+            *outIdIndex = 0xD;
             flags |= 4;
             break;
         case 147:
-            *arg3 = 0xC;
+            *outIdIndex = 0xC;
             flags |= 4;
             break;
         case 141:
-            *arg3 = 0xB;
+            *outIdIndex = 0xB;
             flags |= 4;
             break;
         case 0:
@@ -97,270 +97,270 @@ s32 func_1514CA80(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
         case 3:
         case 4:
         case 150:
-            *arg3 = 0;
+            *outIdIndex = 0;
             flags |= 4;
             break;
         case 8:
-            *arg3 = 2;
+            *outIdIndex = 2;
             flags |= 4;
             break;
         case 10:
-            *arg3 = 3;
+            *outIdIndex = 3;
             flags |= 4;
             break;
         case 41:
         case 42:
-            *arg3 = 4;
+            *outIdIndex = 4;
             flags |= 4;
             break;
         case 83:
-            *arg3 = 5;
+            *outIdIndex = 5;
             flags |= 4;
             break;
         case 119:
-            *arg3 = 6;
+            *outIdIndex = 6;
             flags |= 4;
             break;
         case 71:
-            *arg3 = 7;
+            *outIdIndex = 7;
             flags |= 4;
             break;
         case 40:
-            *arg3 = 8;
+            *outIdIndex = 8;
             flags |= 4;
             break;
         case 123:
-            *arg3 = 9;
+            *outIdIndex = 9;
             flags |= 4;
             break;
         case 18:
-            *arg3 = 0xA;
+            *outIdIndex = 0xA;
             flags |= 4;
             break;
     }
     switch (D_800BE9F0) {
         case 43:
-            *arg2 = 0x15;
+            *outRowIndex = 0x15;
             flags |= 2;
-            if (*((u8 *)arg0 + 4) == 0x9C || *((u8 *)arg0 + 4) == 0x9D) {
-                *arg1 = 0;
+            if (actor->id == 0x9C || actor->id == 0x9D) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 29:
-            *arg2 = 0x14;
+            *outRowIndex = 0x14;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 9) {
-                *arg1 = 0;
+            if (actor->unique_id == 9) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 0:
-            *arg2 = 0x10;
+            *outRowIndex = 0x10;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 44:
-            *arg2 = 0x11;
+            *outRowIndex = 0x11;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 35:
-            *arg2 = 0xF;
+            *outRowIndex = 0xF;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 47:
-            *arg2 = 0x12;
+            *outRowIndex = 0x12;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 53:
-            *arg2 = 0x13;
+            *outRowIndex = 0x13;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 40:
-            *arg2 = 0xE;
+            *outRowIndex = 0xE;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 27:
-            *arg2 = 0xA;
+            *outRowIndex = 0xA;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 30:
-            *arg2 = 0xB;
+            *outRowIndex = 0xB;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 38:
-            *arg2 = 0xC;
+            *outRowIndex = 0xC;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 28:
-            *arg2 = 0xD;
+            *outRowIndex = 0xD;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 14:
-            *arg2 = 7;
+            *outRowIndex = 7;
             flags |= 2;
-            switch (*((u8 *)arg0 + 0x3B)) {
+            switch (actor->unique_id) {
                 case 8:
-                    *arg1 = 0;
+                    *outColumnIndex = 0;
                     flags |= 1;
                     break;
                 case 1:
-                    *arg1 = 1;
+                    *outColumnIndex = 1;
                     flags |= 1;
                     break;
             }
             break;
         case 4:
-            *arg2 = 6;
+            *outRowIndex = 6;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 7:
-            *arg2 = 5;
+            *outRowIndex = 5;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 0x10) {
-                *arg1 = 0;
+            if (actor->unique_id == 0x10) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 12:
-            *arg2 = 3;
+            *outRowIndex = 3;
             flags |= 2;
             break;
         case 2:
-            *arg2 = 0;
+            *outRowIndex = 0;
             flags |= 2;
-            switch (*((u8 *)arg0 + 0x3B)) {
+            switch (actor->unique_id) {
                 case 9:
-                    *arg1 = 0;
+                    *outColumnIndex = 0;
                     flags |= 1;
                     break;
                 case 7:
-                    *arg1 = 1;
+                    *outColumnIndex = 1;
                     flags |= 1;
                     break;
                 case 14:
                 case 15:
                 case 23:
                 case 25:
-                    *arg1 = 2;
+                    *outColumnIndex = 2;
                     flags |= 1;
                     break;
                 case 13:
-                    *arg1 = 3;
+                    *outColumnIndex = 3;
                     flags |= 1;
                     break;
             }
             break;
         case 10:
-            *arg2 = 1;
+            *outRowIndex = 1;
             flags |= 2;
-            switch (*((u8 *)arg0 + 0x3B)) {
+            switch (actor->unique_id) {
                 case 6:
-                    *arg1 = 0;
+                    *outColumnIndex = 0;
                     flags |= 1;
                     break;
                 case 7:
-                    *arg1 = 1;
+                    *outColumnIndex = 1;
                     flags |= 1;
                     break;
                 case 8:
-                    *arg1 = 2;
+                    *outColumnIndex = 2;
                     flags |= 1;
                     break;
                 case 9:
-                    *arg1 = 3;
+                    *outColumnIndex = 3;
                     flags |= 1;
                     break;
                 case 10:
-                    *arg1 = 4;
+                    *outColumnIndex = 4;
                     flags |= 1;
                     break;
                 case 11:
-                    *arg1 = 5;
+                    *outColumnIndex = 5;
                     flags |= 1;
                     break;
                 case 12:
-                    *arg1 = 6;
+                    *outColumnIndex = 6;
                     flags |= 1;
                     break;
                 case 13:
-                    *arg1 = 7;
+                    *outColumnIndex = 7;
                     flags |= 1;
                     break;
                 case 15:
-                    *arg1 = 8;
+                    *outColumnIndex = 8;
                     flags |= 1;
                     break;
             }
             break;
         case 6:
-            *arg2 = 2;
+            *outRowIndex = 2;
             flags |= 2;
             break;
         case 16:
-            *arg2 = 4;
+            *outRowIndex = 4;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 6) {
-                *arg1 = 0;
+            if (actor->unique_id == 6) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 20:
-            *arg2 = 8;
+            *outRowIndex = 8;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 0x10) {
-                *arg1 = 0;
+            if (actor->unique_id == 0x10) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
         case 23:
-            *arg2 = 9;
+            *outRowIndex = 9;
             flags |= 2;
-            if (*((u8 *)arg0 + 0x3B) == 1) {
-                *arg1 = 0;
+            if (actor->unique_id == 1) {
+                *outColumnIndex = 0;
                 flags |= 1;
             }
             break;
@@ -368,7 +368,6 @@ s32 func_1514CA80(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     return flags;
 }
 void *func_15155FD4(s32);
-s32 func_1514CA80(void *, s32 *, s32 *, s32 *);
 extern void (*D_8008AACC)(void *);
 extern void (*D_8008AA70[])(void *);
 extern u8 *D_8008AB90[];
@@ -377,22 +376,22 @@ extern u8 D_800A5ED8[];
 extern u8 actors[];
 extern u8 D_800BE616;
 
-s32 func_1514D15C(u8 *arg0) {
-    s32 first;
-    s32 second;
-    s32 third;
+s32 func_1514D15C(struct127 *actor) {
+    s32 column;
+    s32 row;
+    s32 idIndex;
     u8 mask;
     void *node;
     s32 result;
     s32 actorIndex;
 
-    first = -1;
-    second = -1;
-    third = -1;
-    if (*(s32 *)(arg0 + 0x2F4) != 0) {
+    column = -1;
+    row = -1;
+    idIndex = -1;
+    if (*(s32 *)((u8 *)actor + 0x2F4) != 0) {
         return 0;
     }
-    actorIndex = ((s32)arg0 - (s32)actors) / 0x32C;
+    actorIndex = ((s32)actor - (s32)actors) / 0x32C;
     do {
         node = func_15155FD4(actorIndex);
         if (node != 0) {
@@ -402,60 +401,60 @@ s32 func_1514D15C(u8 *arg0) {
     if (actorIndex == 0 && D_800BE616 == 0) {
         func_15155780(actorIndex, 0xFF);
     }
-    D_8008AACC(arg0);
-    result = func_1514CA80(arg0, &first, &second, &third);
+    D_8008AACC(actor);
+    result = func_1514CA80(actor, &column, &row, &idIndex);
     mask = result;
     if (result == 0) {
         return 0;
     }
     if (mask & 4) {
-        if (D_800A5ED8[third] != 0) {
-            D_8008AA70[D_800A5ED8[third]](arg0);
+        if (D_800A5ED8[idIndex] != 0) {
+            D_8008AA70[D_800A5ED8[idIndex]](actor);
         }
     }
     if (mask & 2) {
-        if (D_800A5EC0[second] != 0) {
-            D_8008AA70[D_800A5EC0[second]](arg0);
+        if (D_800A5EC0[row] != 0) {
+            D_8008AA70[D_800A5EC0[row]](actor);
         }
     }
     if ((mask & 2) && (mask & 1)) {
-        if (D_8008AA70[D_8008AB90[second][first]] != 0) {
-            D_8008AA70[D_8008AB90[second][first]](arg0);
+        if (D_8008AA70[D_8008AB90[row][column]] != 0) {
+            D_8008AA70[D_8008AB90[row][column]](actor);
         }
     }
     return 1;
 }
-typedef struct {
-    u8 pad_0[0x10];
-    s32 field_10;
-    void *next;
-    u8 pad_18[4];
-    s16 dispatch_index;
-} Game179F30Node;
+typedef struct Game179F30Effect {
+    u8 pad0[0x10];
+    void *object;
+    struct Game179F30Effect *next;
+    struct Game179F30Effect *prev;
+    s16 kind;
+    u8 pad1E[2];
+} Game179F30Effect;
 
 typedef struct {
-    u8 pad_0[2];
-    s16 dispatch_id;
-} Game179F30DispatchEntry;
+    s16 commandHandler;
+    s16 releaseHandler;
+    s16 firstChild;
+    s16 nextSibling;
+} Game179F30EffectKind;
 
-extern void (*D_8008AB58[])(s32);
-extern Game179F30DispatchEntry *D_8008ABE8[];
+extern void (*D_8008AB58[])(void *);
+extern Game179F30EffectKind *D_8008ABE8[];
 
-s32 func_1514D310(void *arg0) {
-    Game179F30Node *node;
-    Game179F30Node *next;
-    s16 sentinel;
-    Game179F30DispatchEntry **entries;
+s32 func_1514D310(void *actor) {
+    Game179F30Effect *node;
+    Game179F30Effect *next;
+    Game179F30EffectKind **entries;
 
-    sentinel = -1;
-    node = *(Game179F30Node **)((u8 *)arg0 + 0x2F4);
+    node = *(Game179F30Effect **)((u8 *)actor + 0x2F4);
     if (node != 0) {
         entries = D_8008ABE8;
         do {
-            next = (Game179F30Node *)node->next;
-
-            if (sentinel != entries[node->dispatch_index]->dispatch_id) {
-                D_8008AB58[entries[node->dispatch_index]->dispatch_id](node->field_10);
+            next = node->next;
+            if (entries[node->kind]->releaseHandler != -1) {
+                D_8008AB58[entries[node->kind]->releaseHandler](node->object);
             }
             func_1516972C(node);
             node = next;
@@ -464,36 +463,36 @@ s32 func_1514D310(void *arg0) {
     return 1;
 }
 s32 func_1514D4B8(s16, s16);
-extern s32 (*D_8008AB64[])(s32, s32, s32);
+extern s32 (*D_8008AB64[])(void *, s32, s32);
 
-s32 func_1514D3B0(void *arg0, s16 arg1, s32 arg2, s32 arg3) {
+s32 func_1514D3B0(void *actor, s16 kind, s32 command, s32 commandArg) {
     s32 result;
-    Game179F30Node *node;
+    Game179F30Effect *node;
 
     result = 0;
-    node = *(Game179F30Node **)((u8 *)arg0 + 0x2F4);
+    node = *(Game179F30Effect **)((u8 *)actor + 0x2F4);
     while (node != 0) {
-        if (arg1 == node->dispatch_index ||
-            func_1514D4B8(*(s16 *)((u8 *)D_8008ABE8[arg1] + 4), node->dispatch_index) != 0) {
-            if (*(s16 *)D_8008ABE8[node->dispatch_index] != -1) {
-                result = D_8008AB64[*(s16 *)D_8008ABE8[node->dispatch_index]](node->field_10, arg2, arg3) != 0 ? 1 : 0;
+        if (kind == node->kind ||
+            func_1514D4B8(D_8008ABE8[kind]->firstChild, node->kind) != 0) {
+            if (D_8008ABE8[node->kind]->commandHandler != -1) {
+                result = D_8008AB64[D_8008ABE8[node->kind]->commandHandler](node->object, command, commandArg) != 0 ? 1 : 0;
             }
         }
-        node = (Game179F30Node *)node->next;
+        node = node->next;
     }
     return result;
 }
-s32 func_1514D4B8(s16 arg0, s16 arg1) {
-    if (arg0 == -1) {
+s32 func_1514D4B8(s16 rootKind, s16 kind) {
+    if (rootKind == -1) {
         return 0;
     }
-    if (arg0 == arg1) {
+    if (rootKind == kind) {
         return 1;
     }
-    if (func_1514D4B8(*(s16 *)((u8 *)D_8008ABE8[arg0] + 6), arg1) != 0) {
+    if (func_1514D4B8(D_8008ABE8[rootKind]->nextSibling, kind) != 0) {
         return 1;
     }
-    if (func_1514D4B8(*(s16 *)((u8 *)D_8008ABE8[arg0] + 4), arg1) != 0) {
+    if (func_1514D4B8(D_8008ABE8[rootKind]->firstChild, kind) != 0) {
         return 1;
     }
     return 0;
@@ -506,8 +505,8 @@ extern f32 D_800A5DEC;
 extern f32 D_800A5DF0;
 
 typedef struct {
-    void *sp1C;
-    u8 sp20;
+    void *owner;
+    u8 ownerId;
     s8 sp21;
     u8 pad22[2];
     f32 sp24;
@@ -529,13 +528,13 @@ typedef struct {
     u8 pad55[3];
 } Game179F30SetupTail;
 
-void func_1514D564(u8 *arg0) {
+void func_1514D564(struct127 *actor) {
     Game179F30SetupTail tail;
-    s32 temp_v0;
+    s32 object;
     Game179F30SetupHead head;
 
-    head.sp1C = arg0;
-    head.sp20 = arg0[0x3B];
+    head.owner = actor;
+    head.ownerId = actor->unique_id;
     head.sp21 = 6;
     tail.sp4C = 1;
     head.sp24 = 0.0f;
@@ -544,15 +543,15 @@ void func_1514D564(u8 *arg0) {
     tail.sp34 = D_800A5DE4;
     tail.sp38 = D_800A5DE8;
     tail.sp3C = D_800A5DEC;
-    tail.sp40 = *(f32 *)(arg0 + 0x14);
-    tail.sp44 = *(f32 *)(arg0 + 0x18);
-    tail.sp48 = *(f32 *)(arg0 + 0x1C);
+    tail.sp40 = actor->x_position;
+    tail.sp44 = actor->y_position;
+    tail.sp48 = actor->z_position;
     tail.sp54 = 1;
     tail.sp50 = D_800A5DF0;
-    temp_v0 = func_150C5370(&tail.sp34, 0x14);
-    if (temp_v0 != 0) {
-        func_10022EC0((void *)(temp_v0 + 0xC8), (void *)&head.sp1C, 0x14);
-        func_1514EC1C(temp_v0, (s32)arg0, 0x15);
+    object = func_150C5370(&tail.sp34, 0x14);
+    if (object != 0) {
+        func_10022EC0((void *)(object + 0xC8), (void *)&head.owner, 0x14);
+        func_1514EC1C(object, (s32)actor, 0x15);
     }
 }
 /* Raw US callees establish pointer arguments and the stack byte parameters. */
@@ -572,10 +571,10 @@ typedef struct {
         f32 sp60;
         f32 sp64;
         f32 sp68;
-        void * sp6C;
-        s8 sp70;
-        u8 sp71;
-        s8 sp72;
+        void * owner;
+        s8 mode;
+        u8 ownerId;
+        s8 kind;
         u8 pad_73[0x1];
         s8 sp74;
         u8 pad_75[0x1];
@@ -618,7 +617,7 @@ typedef struct {
         s8 sp123;
 } Game179F30D64CSetup;
 
-void func_1514D64C(void *arg0) {
+void func_1514D64C(struct127 *actor) {
     s32 allocated;
     Game179F30D64CSetup setup;
 
@@ -648,23 +647,23 @@ void func_1514D64C(void *arg0) {
     setup.spE4 = 0.75f;
     setup.spE8 = 0.25f;
     setup.spEC = 0.000001f;
-    setup.sp71 = *(u8 *)((u8 *)arg0 + 0x3B);
-    setup.sp6C = arg0;
+    setup.ownerId = actor->unique_id;
+    setup.owner = actor;
     setup.sp54 = 0.0f;
     setup.sp58 = 0.0f;
     setup.sp60 = 0.0f;
     setup.sp64 = 0.0f;
-    setup.sp70 = 0x2B;
+    setup.mode = 0x2B;
     setup.sp120 = 0;
     setup.sp121 = 0;
     setup.sp122 = 0;
     setup.sp123 = 0;
-    setup.sp72 = 1;
+    setup.kind = 1;
     setup.sp5C = 25.0f;
     setup.sp68 = 75.0f;
     setup.sp114 = 1.0f;
     allocated = func_15189FF0(&setup.sp74, &setup.spCC, &setup.sp54, 2, 0U, 0U, 0U);
-    func_1514EC1C(allocated, (s32)arg0, 9);
+    func_1514EC1C(allocated, (s32)actor, 9);
     setup.sp74 = 3;
     setup.sp7C = 0;
     setup.sp80 = 0;
@@ -691,14 +690,14 @@ void func_1514D64C(void *arg0) {
     setup.spE8 = 0.6f;
     setup.spD8 = 16.0f;
     setup.spEC = 0.000001f;
-    setup.sp71 = *(u8 *)((u8 *)arg0 + 0x3B);
-    setup.sp6C = arg0;
-    setup.sp70 = 5;
+    setup.ownerId = actor->unique_id;
+    setup.owner = actor;
+    setup.mode = 5;
     setup.sp120 = 0;
     setup.sp121 = 0;
     setup.sp122 = 0;
     setup.sp123 = 0;
-    setup.sp72 = 0;
+    setup.kind = 0;
     setup.sp58 = 10.0f;
     setup.sp54 = 0.0f;
     setup.sp60 = 0.0f;
@@ -707,11 +706,11 @@ void func_1514D64C(void *arg0) {
     setup.sp68 = -140.0f;
     setup.sp114 = 1.0f;
     allocated = func_15189FF0(&setup.sp74, &setup.spCC, &setup.sp54, 2, 0U, 0U, 0U);
-    func_1514EC1C(allocated, (s32)arg0, 0xA);
-    func_15160A58(arg0, 5, &setup.sp54, 2, 0x12C, 0x28, 0xFF, 0, 0, 0xFF, 0, 1, 0, 0, 0xFF, 1);
+    func_1514EC1C(allocated, (s32)actor, 0xA);
+    func_15160A58(actor, 5, &setup.sp54, 2, 0x12C, 0x28, 0xFF, 0, 0, 0xFF, 0, 1, 0, 0, 0xFF, 1);
 }
 
-void func_1514D96C(s32 arg0) {
+void func_1514D96C(s32 unused) {
 
 }
 typedef struct {
@@ -725,10 +724,9 @@ typedef struct {
     s32 field_1C;
 } Game179F30LargePacket;
 
-void *func_10022EC0(void *, const void *, u32);
 u8 *func_15158BD0();
 
-void func_1514D978(s32 arg0) {
+void func_1514D978(s32 actor) {
     Game179F30LargePacket packet;
     s32 object;
 
@@ -740,16 +738,16 @@ void func_1514D978(s32 arg0) {
     packet.field_14 = 0;
     packet.field_18 = 0;
     packet.field_1C = 0;
-    object = (s32) func_15158BD0(arg0, 1, sizeof(packet));
+    object = (s32) func_15158BD0(actor, 1, sizeof(packet));
     if (object != 0) {
         func_10022EC0((void *)(object + 0x58), &packet, sizeof(packet));
-        func_1514EC1C(object, arg0, 0x13);
+        func_1514EC1C(object, actor, 0x13);
     }
 }
 
-void func_1514D9F4(s32 arg0) {
-    func_1514D978(arg0);
-    func_1514EC1C((s32) func_151ACA60((void *) arg0, 20.0f, 0), arg0, 0x14);
+void func_1514D9F4(s32 actor) {
+    func_1514D978(actor);
+    func_1514EC1C((s32) func_151ACA60((void *) actor, 20.0f, 0), actor, 0x14);
 }
 
 typedef struct Game179F30Packet {
@@ -762,7 +760,7 @@ typedef struct Game179F30Packet {
     s32 field_18;
 } Game179F30Packet;
 
-void func_1514DA38(s32 arg0) {
+void func_1514DA38(s32 actor) {
     s32 object;
     Game179F30Packet packet;
 
@@ -772,142 +770,135 @@ void func_1514DA38(s32 arg0) {
     packet.field_4 = 0;
     packet.field_8 = 0;
     packet.field_C = 0;
-    object = (s32) func_15158BD0(arg0, 1, sizeof(packet));
+    object = (s32) func_15158BD0(actor, 1, sizeof(packet));
     if (object != 0) {
         func_10022EC0((void *)(object + 0x58), &packet, sizeof(packet));
-        func_1514EC1C(object, arg0, 0x13);
+        func_1514EC1C(object, actor, 0x13);
     }
 }
-
-typedef struct Game179F30State {
-    u8 pad0[0x94];
-    u32 flags;
-} Game179F30State;
 
 typedef struct Game179F30SmallPacket {
     s32 field_0;
     s32 field_4;
 } Game179F30SmallPacket;
 
-void func_1514DAA4(s32 arg0) {
+void func_1514DAA4(s32 actor) {
     s32 object;
 
-    ((Game179F30State *)arg0)->flags |= 2;
+    ((struct127 *)actor)->unk94 |= 2;
     {
         Game179F30SmallPacket packet;
         packet.field_0 = 0;
         packet.field_4 = 0;
-        object = (s32) func_15158BD0(arg0, 1, sizeof(packet));
+        object = (s32) func_15158BD0(actor, 1, sizeof(packet));
         if (object != 0) {
             func_10022EC0((void *)(object + 0x58), &packet, sizeof(packet));
-            func_1514EC1C(object, arg0, 0x13);
+            func_1514EC1C(object, actor, 0x13);
         }
     }
 }
 
-void func_1514DB18(s32 arg0) {
-    s32 temp_v0;
+void func_1514DB18(s32 actor) {
+    s32 object;
 
-    temp_v0 = (s32) func_15158BD0(arg0, 1, 0);
-    if (temp_v0 != 0) {
-        func_1514EC1C(temp_v0, arg0, 0x13);
+    object = (s32) func_15158BD0(actor, 1, 0);
+    if (object != 0) {
+        func_1514EC1C(object, actor, 0x13);
     }
 }
-void func_1514DB58(s32 arg0) {
+void func_1514DB58(s32 unused) {
 
 }
-void func_1514F194();
+void func_1514F194(void *);
 
-void func_1514DB64(void *arg0) {
+void func_1514DB64(void *actor) {
     if (D_800BE9F0 == 0x14) {
-        func_151B2060(arg0);
+        func_151B2060(actor);
     }
 }
-void func_1514DB98(void) {
-    func_1514F194();
+void func_1514DB98(void *actor) {
+    func_1514F194(actor);
 }
 extern u8 D_800A58A0[];
-struct225 *func_15160A58();
 
-void func_1514DBB8(void *arg0) {
-    func_15160A58(arg0, 2, D_800A58A0, 2, 0x12C, 0x28, 0xFF, 0xFF, 0xFF, 0xFF, 0, -1, 0, 0, 0xFF, 1);
-}
-
-void func_1514DC38(void *arg0) {
-    func_1500EE18(arg0, 0xFF, 1);
+void func_1514DBB8(void *actor) {
+    func_15160A58(actor, 2, D_800A58A0, 2, 0x12C, 0x28, 0xFF, 0xFF, 0xFF, 0xFF, 0, -1, 0, 0, 0xFF, 1);
 }
 
-void func_1514DC5C(void *arg0) {
-    func_151D0F60(arg0, 0, 0xFF, 1);
+void func_1514DC38(void *actor) {
+    func_1500EE18(actor, 0xFF, 1);
 }
-void func_1514DC84(u8 *arg0) {
-    *(u32 *)(arg0 + 0x94) |= 2;
+
+void func_1514DC5C(void *actor) {
+    func_151D0F60(actor, 0, 0xFF, 1);
 }
-void func_1514DC98(u8 *arg0) {
-    *(u32 *)(arg0 + 0x94) |= 0x710;
+void func_1514DC84(struct127 *actor) {
+    actor->unk94 |= 2;
 }
-void func_1514DCAC(void *arg0);
+void func_1514DC98(struct127 *actor) {
+    actor->unk94 |= 0x710;
+}
 
 s32 func_15083568(s32, s32, f32, s32);
 
 /* Descriptive role: actor_request_attachment_actions_35_and_68.
  * Evidence: docs/evidence/assets/naming/model_resource_role_names.md.
  */
-void func_1514DCAC(void *parentActor) {
-    *(s32 *)((u8 *)parentActor + 0x9C) = 0x6000;
+void func_1514DCAC(struct127 *parentActor) {
+    parentActor->unk9C = 0x6000;
     func_15083568((s32)parentActor, ACTION_SELECTOR_35, 1.0f, 0);
     func_15083568((s32)parentActor, ACTION_SELECTOR_68, 1.0f, 0);
 }
-void func_1514DCF4(void *arg0) {
-    void *temp_v0;
+void func_1514DCF4(struct127 *actor) {
+    struct126 *playerData;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x31C);
-    if (temp_v0 != 0) {
-        *(s8 *)((u8 *)temp_v0 + 0x94) = 1;
+    playerData = actor->playerData;
+    if (playerData != 0) {
+        playerData->unk94 = 1;
     }
-    func_15083568((s32)arg0, 0x17, 1.0f, 0);
+    func_15083568((s32)actor, 0x17, 1.0f, 0);
 }
-void func_1514DD2C(void *arg0) {
-    func_1514DCAC(arg0);
+void func_1514DD2C(void *actor) {
+    func_1514DCAC(actor);
 }
-void func_1514DD4C(void *arg0) {
-    func_1514DCAC(arg0);
+void func_1514DD4C(void *actor) {
+    func_1514DCAC(actor);
 }
-void func_1514DD6C(void *arg0) {
-    func_1514DCAC(arg0);
+void func_1514DD6C(void *actor) {
+    func_1514DCAC(actor);
 }
-void func_1514DD8C(void *arg0) {
-    func_1514DCAC(arg0);
+void func_1514DD8C(void *actor) {
+    func_1514DCAC(actor);
 }
-void func_1514DDAC(void *arg0) {
-    func_1514DCAC(arg0);
+void func_1514DDAC(void *actor) {
+    func_1514DCAC(actor);
 }
-void func_1514DDCC(void *arg0) {
-    func_1514DCAC(arg0);
+void func_1514DDCC(void *actor) {
+    func_1514DCAC(actor);
 }
-void func_1514DDEC(void *arg0) {
-    func_1514DCAC(arg0);
+void func_1514DDEC(void *actor) {
+    func_1514DCAC(actor);
 }
-void func_1514DE0C(void *arg0) {
-    func_1514DCAC(arg0);
+void func_1514DE0C(void *actor) {
+    func_1514DCAC(actor);
 }
-void func_1514DE2C(s32 arg0) {
+void func_1514DE2C(s32 unused) {
 
 }
-void func_1514DE38(s32 arg0) {
+void func_1514DE38(s32 unused) {
 
 }
-void func_1514DE44(s32 arg0) {
+void func_1514DE44(s32 unused) {
 
 }
 extern void *D_800D2E4C;
 
-void func_1514DE50(void *arg0) {
+void func_1514DE50(void *actor) {
     if (*(u8 *)((u8 *)D_800D2E4C + 0x11) & 8) {
-        func_1514DCAC(arg0);
+        func_1514DCAC(actor);
     }
 }
-void func_1514DE88(s32 arg0) {
+void func_1514DE88(s32 unused) {
 
 }
 s32 func_15160CDC(s32, u8, void *, void *, f32, u8, s16, s32, s32, s32, s32, u8, u8, u8, u8, s32);
@@ -917,83 +908,85 @@ extern u8 D_800A58C4[];
 extern f32 D_800A5E04;
 extern u8 D_800BE9B4;
 
-void func_1514DE94(s32 arg0) {
+void func_1514DE94(s32 actor) {
     void *effect;
 
-    func_15160CDC(arg0, 0xC, D_800A58AC, D_800A58B8, D_800A5E04,
+    func_15160CDC(actor, 0xC, D_800A58AC, D_800A58B8, D_800A5E04,
                   2, 0x12C, 0xFF, 0xFF, 0xFF, 0xFF, 0, 1, 1, 0xFF, 1);
-    effect = (void *)func_15083568(arg0, 0x3C, 1.0f, 0);
+    effect = (void *)func_15083568(actor, 0x3C, 1.0f, 0);
     if (D_800BE9B4 == 0) {
         *(s32 *)((u8 *)effect + 0x38) = 0x960;
     }
-    effect = func_15160A58((void *)arg0, 0, D_800A58C4, 2, 0x12C,
+    effect = func_15160A58((void *)actor, 0, D_800A58C4, 2, 0x12C,
                            0xB, 0xFF, 0xFF, 0xFF, 2, 0, -1, 0, 0,
                            0xFF, 1);
-    func_1514EC1C((s32)effect, arg0, 0x19);
+    func_1514EC1C((s32)effect, actor, 0x19);
 }
 /* Call context: func_15083FB0: unique active project prototype */
 
-void func_1514DFD0(void *arg0) {
-    *(s8 *)((u8 *)arg0 + 0x65) = (s8) (func_15083FB0(9U) + 1);
-    *(u8 *)((u8 *)arg0 + 0x101) = (u8) (*(u8 *)((u8 *)arg0 + 0x101) | 0x34);
+void func_1514DFD0(struct127 *actor) {
+    actor->linkedActorSlot = func_15083FB0(9U) + 1;
+    actor->unk101 |= 0x34;
 }
 extern f32 D_800A5E08;
 extern f32 D_800A5E0C;
 
-void func_1514E00C(void *arg0) {
-    struct {
-        f32 sp2C;
-        f32 sp30;
-        f32 sp34;
-        f32 sp38;
-        f32 sp3C;
-        f32 sp40;
-        void * sp44;
-        s8 sp48;
-        u8 sp49;
-        s8 sp4A;
-        u8 pad_4B[0x1];
-        s8 sp4C;
-        u8 pad_4D[0x1];
-        s16 sp4E;
-        s16 sp50;
-        u8 pad_52[0x2];
-        s32 sp54;
-        s32 sp58;
-        u8 sp5C;
-        u8 sp5D;
-        s8 sp5E;
-        u8 sp5F;
-        u8 pad_60[0x8];
-        f32 sp68;
-        f32 sp6C;
-        f32 sp70;
-        f32 sp74;
-        f32 sp78;
-        f32 sp7C;
-        u8 pad_80[0xC];
-        s32 sp8C;
-        u8 pad_90[0x1];
-        u8 sp91;
-        u8 pad_92[0x12];
-        f32 spA4;
-        f32 spA8;
-        f32 spAC;
-        f32 spB0;
-        f32 spB4;
-        f32 spB8;
-        f32 spBC;
-        f32 spC0;
-        f32 spC4;
-        u8 pad_C8[0x24];
-        f32 spEC;
-        u8 pad_F0[0x8];
-        s8 spF8;
-        s8 spF9;
-        s8 spFA;
-        s8 spFB;
-        u8 pad_FC[4];
-    } setup;
+typedef struct {
+    f32 sp2C;
+    f32 sp30;
+    f32 sp34;
+    f32 sp38;
+    f32 sp3C;
+    f32 sp40;
+    void *owner;
+    s8 mode;
+    u8 ownerId;
+    s8 kind;
+    u8 pad_4B[0x1];
+    s8 sp4C;
+    u8 pad_4D[0x1];
+    s16 sp4E;
+    s16 sp50;
+    u8 pad_52[0x2];
+    s32 sp54;
+    s32 sp58;
+    u8 sp5C;
+    u8 sp5D;
+    s8 sp5E;
+    u8 sp5F;
+    u8 pad_60[0x8];
+    f32 sp68;
+    f32 sp6C;
+    f32 sp70;
+    f32 sp74;
+    f32 sp78;
+    f32 sp7C;
+    u8 pad_80[0xC];
+    s32 sp8C;
+    u8 pad_90[0x1];
+    u8 sp91;
+    u8 pad_92[0x12];
+    f32 spA4;
+    f32 spA8;
+    f32 spAC;
+    f32 spB0;
+    f32 spB4;
+    f32 spB8;
+    f32 spBC;
+    f32 spC0;
+    f32 spC4;
+    u8 pad_C8[0x24];
+    f32 spEC;
+    u8 pad_F0[0x8];
+    s8 spF8;
+    s8 spF9;
+    s8 spFA;
+    s8 spFB;
+    u8 pad_FC[4];
+} Game179F30EffectSetup;
+
+void func_1514E00C(struct127 *actor) {
+    Game179F30EffectSetup setup;
 
     setup.sp4C = 3;
     setup.sp54 = 0;
@@ -1021,82 +1014,30 @@ void func_1514E00C(void *arg0) {
     setup.spBC = 0.5f;
     setup.spC0 = 0.5f;
     setup.spC4 = D_800A5E08;
-    setup.sp49 = *(u8 *)((u8 *)arg0 + 0x3B);
+    setup.ownerId = actor->unique_id;
     setup.sp2C = 35.0f;
     setup.sp30 = 27.0f;
     setup.sp38 = 35.0f;
     setup.sp3C = 27.0f;
-    setup.sp44 = arg0;
-    setup.sp48 = 6;
+    setup.owner = actor;
+    setup.mode = 6;
     setup.spF8 = 0;
     setup.spF9 = 0;
     setup.spFA = 0;
     setup.spFB = 0;
-    setup.sp4A = -1;
+    setup.kind = -1;
     setup.sp34 = 59.0f;
     setup.sp40 = D_800A5E0C;
     setup.spEC = 1.0f;
-    func_1514EC1C(func_15189FF0(&setup.sp4C, &setup.spA4, &setup.sp2C, 2, 0U, 0U, 0U), (s32) arg0, 6);
-    func_151D74B0(arg0, 5, -1, 0xFF, 1);
+    func_1514EC1C(func_15189FF0(&setup.sp4C, &setup.spA4, &setup.sp2C, 2, 0U, 0U, 0U), (s32) actor, 6);
+    func_151D74B0(actor, 5, -1, 0xFF, 1);
 }
 
 extern f32 D_800A5E10;
 extern f32 D_800A5E14;
 
-void func_1514E194(void *arg0) {
-    struct {
-        f32 sp2C;
-        f32 sp30;
-        f32 sp34;
-        f32 sp38;
-        f32 sp3C;
-        f32 sp40;
-        void * sp44;
-        s8 sp48;
-        u8 sp49;
-        s8 sp4A;
-        u8 pad_4B[0x1];
-        s8 sp4C;
-        u8 pad_4D[0x1];
-        s16 sp4E;
-        s16 sp50;
-        u8 pad_52[0x2];
-        s32 sp54;
-        s32 sp58;
-        u8 sp5C;
-        u8 sp5D;
-        s8 sp5E;
-        u8 sp5F;
-        u8 pad_60[0x8];
-        f32 sp68;
-        f32 sp6C;
-        f32 sp70;
-        f32 sp74;
-        f32 sp78;
-        f32 sp7C;
-        u8 pad_80[0xC];
-        s32 sp8C;
-        u8 pad_90[0x1];
-        u8 sp91;
-        u8 pad_92[0x12];
-        f32 spA4;
-        f32 spA8;
-        f32 spAC;
-        f32 spB0;
-        f32 spB4;
-        f32 spB8;
-        f32 spBC;
-        f32 spC0;
-        f32 spC4;
-        u8 pad_C8[0x24];
-        f32 spEC;
-        u8 pad_F0[0x8];
-        s8 spF8;
-        s8 spF9;
-        s8 spFA;
-        s8 spFB;
-        u8 pad_FC[4];
-    } setup;
+void func_1514E194(struct127 *actor) {
+    Game179F30EffectSetup setup;
 
     setup.sp4C = 3;
     setup.sp54 = 0;
@@ -1124,29 +1065,29 @@ void func_1514E194(void *arg0) {
     setup.spBC = 0.5f;
     setup.spC0 = 0.5f;
     setup.spC4 = D_800A5E10;
-    setup.sp49 = *(u8 *)((u8 *)arg0 + 0x3B);
+    setup.ownerId = actor->unique_id;
     setup.sp2C = 35.0f;
     setup.sp30 = 27.0f;
     setup.sp38 = 35.0f;
     setup.sp3C = 27.0f;
-    setup.sp44 = arg0;
-    setup.sp48 = 6;
+    setup.owner = actor;
+    setup.mode = 6;
     setup.spF8 = 0;
     setup.spF9 = 0;
     setup.spFA = 0;
     setup.spFB = 0;
-    setup.sp4A = -1;
+    setup.kind = -1;
     setup.sp34 = 59.0f;
     setup.sp40 = D_800A5E14;
     setup.spEC = 1.0f;
-    func_1514EC1C(func_15189FF0(&setup.sp4C, &setup.spA4, &setup.sp2C, 2, 0U, 0U, 0U), (s32) arg0, 6);
-    func_151D74B0(arg0, 5, -1, 0xFF, 1);
+    func_1514EC1C(func_15189FF0(&setup.sp4C, &setup.spA4, &setup.sp2C, 2, 0U, 0U, 0U), (s32) actor, 6);
+    func_151D74B0(actor, 5, -1, 0xFF, 1);
 }
 
 extern f32 D_800A5E18;
 extern f32 D_800A5E1C;
 
-void func_1514E31C(void *arg0) {
+void func_1514E31C(struct127 *actor) {
     struct {
         f32 sp5C;
         f32 sp60;
@@ -1154,10 +1095,10 @@ void func_1514E31C(void *arg0) {
         f32 sp68;
         f32 sp6C;
         f32 sp70;
-        void * sp74;
-        s8 sp78;
-        u8 sp79;
-        s8 sp7A;
+        void *owner;
+        s8 mode;
+        u8 ownerId;
+        s8 kind;
         u8 pad_7B[0x1];
         s8 sp7C;
         u8 pad_7D[0x1];
@@ -1227,368 +1168,353 @@ void func_1514E31C(void *arg0) {
     setup.spDC = 25.0f;
     setup.spEC = D_800A5E18;
     setup.spF4 = D_800A5E1C;
-    setup.sp79 = *(u8 *)((u8 *)arg0 + 0x3B);
+    setup.ownerId = actor->unique_id;
     setup.sp5C = 0.0f;
     setup.sp60 = 0.0f;
     setup.sp68 = 0.0f;
     setup.sp6C = 0.0f;
-    setup.sp74 = arg0;
-    setup.sp78 = 0xC;
+    setup.owner = actor;
+    setup.mode = 0xC;
     setup.sp128 = 0;
     setup.sp129 = 0;
     setup.sp12A = 0;
     setup.sp12B = 0;
-    setup.sp7A = 2;
+    setup.kind = 2;
     setup.sp64 = 100.0f;
     setup.sp70 = 600.0f;
     setup.sp11C = 1.0f;
-    func_1514EC1C(func_15189FF0(&setup.sp7C, &setup.spD4, &setup.sp5C, 2, 3U, 0U, 0U), (s32) arg0, 7);
+    func_1514EC1C(func_15189FF0(&setup.sp7C, &setup.spD4, &setup.sp5C, 2, 3U, 0U, 0U), (s32) actor, 7);
     {
         f32 effect_position[3];
 
         effect_position[0] = 0.0f;
         effect_position[1] = 0.0f;
         effect_position[2] = 150.0f;
-        func_15160A58(arg0, 0xC, effect_position, 2, 0x12C, 0x28, 0xFF, 0xB5, 0, 0xFF, 0, 2, 0, 0, 0xFF, 1);
+        func_15160A58(actor, 0xC, effect_position, 2, 0x12C, 0x28, 0xFF, 0xB5, 0, 0xFF, 0, 2, 0, 0, 0xFF, 1);
     }
 }
 
 void *func_1518D1C0(s32, s16, s16, u8, u8, s32, void *);
 
-void func_1514E508(s32 arg0) {
-    s32 temp_v1;
+void func_1514E508(s32 actor) {
+    s32 positionAddress;
 
-    func_1514EC1C((s32) func_1518D1C0(arg0, 5, 0, 1, 0xFF, 1, D_800A58D0), arg0, 0xD);
-    temp_v1 = arg0 + 0x14;
-    func_1514EC1C((s32) func_1515D5F8(-0x8000, temp_v1 >> 0x10, temp_v1 & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), arg0, 0x18);
+    func_1514EC1C((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58D0), actor, 0xD);
+    positionAddress = actor + 0x14;
+    func_1514EC1C((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
-void *func_1518D1C0(s32, s16, s16, u8, u8, s32, void *);
 
-void func_1514E5B8(s32 arg0) {
-    s32 temp_v1;
+void func_1514E5B8(s32 actor) {
+    s32 positionAddress;
 
-    func_1514EC1C((s32) func_1518D1C0(arg0, 5, 0, 1, 0xFF, 1, D_800A58E4), arg0, 0xD);
-    temp_v1 = arg0 + 0x14;
-    func_1514EC1C((s32) func_1515D5F8(-0x8000, temp_v1 >> 0x10, temp_v1 & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), arg0, 0x18);
+    func_1514EC1C((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58E4), actor, 0xD);
+    positionAddress = actor + 0x14;
+    func_1514EC1C((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
-void *func_1518D1C0(s32, s16, s16, u8, u8, s32, void *);
 
-void func_1514E668(s32 arg0) {
-    s32 temp_v1;
+void func_1514E668(s32 actor) {
+    s32 positionAddress;
 
-    func_1514EC1C((s32) func_1518D1C0(arg0, 5, 0, 1, 0xFF, 1, D_800A58F8), arg0, 0xD);
-    temp_v1 = arg0 + 0x14;
-    func_1514EC1C((s32) func_1515D5F8(-0x8000, temp_v1 >> 0x10, temp_v1 & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), arg0, 0x18);
+    func_1514EC1C((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58F8), actor, 0xD);
+    positionAddress = actor + 0x14;
+    func_1514EC1C((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
-void *func_1518D1C0(s32, s16, s16, u8, u8, s32, void *);
 
-void func_1514E718(s32 arg0) {
-    s32 temp_v1;
+void func_1514E718(s32 actor) {
+    s32 positionAddress;
 
-    func_1514EC1C((s32) func_1518D1C0(arg0, 5, 0, 1, 0xFF, 1, D_800A590C), arg0, 0xE);
-    temp_v1 = arg0 + 0x14;
-    func_1514EC1C((s32) func_1515D5F8(-0x8000, temp_v1 >> 0x10, temp_v1 & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), arg0, 0x18);
+    func_1514EC1C((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A590C), actor, 0xE);
+    positionAddress = actor + 0x14;
+    func_1514EC1C((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
-void *func_1518D1C0(s32, s16, s16, u8, u8, s32, void *);
 extern u8 D_800A5920;
 
-void func_1514E7C8(s32 arg0) {
-    void *temp_v0;
+void func_1514E7C8(s32 actor) {
+    void *object;
 
-    temp_v0 = func_1518D1C0(arg0, 7, 0, 1, 0xFF, 1, &D_800A5920);
-    func_1514EC1C((s32)temp_v0, arg0, 0xF);
+    object = func_1518D1C0(actor, 7, 0, 1, 0xFF, 1, &D_800A5920);
+    func_1514EC1C((s32)object, actor, 0xF);
 }
-void func_1514E824(s32 arg0) {
+void func_1514E824(s32 unused) {
 
-}
-
-void func_1514E830(void *arg0) {
-    func_1516972C(arg0);
 }
 
-void func_1514E850(void *arg0) {
-    func_1518E308(arg0);
-    func_1516972C(arg0);
+void func_1514E830(void *object) {
+    func_1516972C(object);
 }
 
-void func_1514E87C(void *arg0) {
-    func_1515F10C(arg0);
+void func_1514E850(void *object) {
+    func_1518E308(object);
+    func_1516972C(object);
 }
-s32 func_1514E89C(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
 
-    switch (arg1) {
+void func_1514E87C(void *object) {
+    func_1515F10C(object);
+}
+s32 func_1514E89C(void *object, s32 command, s32 commandArg) {
+    s32 flags;
+
+    switch (command) {
     case 0:
-        temp_v0 = *(s32 *)((u8 *)arg0 + 0x10);
-        if (temp_v0 & 1) {
-            *(s32 *)((u8 *)arg0 + 0x10) = temp_v0 & ~1;
+        flags = *(s32 *)((u8 *)object + 0x10);
+        if (flags & 1) {
+            *(s32 *)((u8 *)object + 0x10) = flags & ~1;
         } else {
-            *(s32 *)((u8 *)arg0 + 0x10) = temp_v0 | 1;
+            *(s32 *)((u8 *)object + 0x10) = flags | 1;
         }
         break;
     case 2:
-        *(s32 *)((u8 *)arg0 + 0x10) &= ~1;
+        *(s32 *)((u8 *)object + 0x10) &= ~1;
         break;
     case 1:
-        *(s32 *)((u8 *)arg0 + 0x10) |= 1;
+        *(s32 *)((u8 *)object + 0x10) |= 1;
         break;
     default:
         return 0;
     }
     return 1;
 }
-s32 func_1514E89C(void *, s32, s32);
-s32 func_1514E920(s32, s32, s32);
 
-s32 func_1514E920(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_1514E920(s32 object, s32 command, s32 commandArg) {
     s32 flags;
     s32 state;
-    s32 object;
+    s32 subObject;
 
-    state = arg0 + 0x110;
-    switch (arg1) {
+    state = object + 0x110;
+    switch (command) {
         case 0:
-            flags = *(s32 *)(arg0 + 0x10);
+            flags = *(s32 *)(object + 0x10);
             if (flags & 1) {
-                *(s32 *)(arg0 + 0x10) = flags & ~1;
-                object = *(s32 *)(state + 0x44);
-                if (object != 0) {
-                    *(s8 *)(object + 0x30) = 0;
+                *(s32 *)(object + 0x10) = flags & ~1;
+                subObject = *(s32 *)(state + 0x44);
+                if (subObject != 0) {
+                    *(s8 *)(subObject + 0x30) = 0;
                 }
             } else {
-                *(s32 *)(arg0 + 0x10) = flags | 1;
+                *(s32 *)(object + 0x10) = flags | 1;
             }
             break;
         case 2:
-            *(s32 *)(arg0 + 0x10) &= ~1;
-            object = *(s32 *)(state + 0x44);
-            if (object != 0) {
-                *(s8 *)(object + 0x30) = 0;
+            *(s32 *)(object + 0x10) &= ~1;
+            subObject = *(s32 *)(state + 0x44);
+            if (subObject != 0) {
+                *(s8 *)(subObject + 0x30) = 0;
             }
             break;
         case 1:
-            *(s32 *)(arg0 + 0x10) |= 1;
+            *(s32 *)(object + 0x10) |= 1;
             break;
         default:
-            return func_1514E89C((void *)arg0, arg1, arg2);
+            return func_1514E89C((void *)object, command, commandArg);
     }
     return 1;
 }
-void func_1514E9DC(s32 arg0, s32 arg1, s32 arg2) {
-    func_1514E920(arg0, arg1, arg2);
+void func_1514E9DC(s32 object, s32 command, s32 commandArg) {
+    func_1514E920(object, command, commandArg);
 }
-void func_1514E9FC(void *arg0, s32 arg1, s32 arg2) {
-    func_1514E89C(arg0, arg1, arg2);
+void func_1514E9FC(void *object, s32 command, s32 commandArg) {
+    func_1514E89C(object, command, commandArg);
 }
 void func_1518E37C(void *, u8);
 
-s32 func_1514EA1C(void *arg0, s32 arg1, s32 arg2) {
-    switch (arg1) {
+s32 func_1514EA1C(void *object, s32 command, s32 commandArg) {
+    switch (command) {
         case 3:
-            if (*(u8 *)((u8 *)arg0 + 0x22) == 2) {
-                func_1518E37C(arg0, 3);
+            if (*(u8 *)((u8 *)object + 0x22) == 2) {
+                func_1518E37C(object, 3);
             } else {
-                func_1518E37C(arg0, 2);
+                func_1518E37C(object, 2);
             }
             break;
         case 4:
-            func_1518E37C(arg0, 3);
+            func_1518E37C(object, 3);
             break;
         case 5:
-            func_1518E37C(arg0, 2);
+            func_1518E37C(object, 2);
             break;
         case 6:
-            if (*(u8 *)((u8 *)arg0 + 0x22) == 2) {
-                func_1518E37C(arg0, 5);
+            if (*(u8 *)((u8 *)object + 0x22) == 2) {
+                func_1518E37C(object, 5);
             } else {
-                func_1518E37C(arg0, 2);
+                func_1518E37C(object, 2);
             }
             break;
         case 7:
-            func_1518E37C(arg0, 5);
+            func_1518E37C(object, 5);
             break;
         case 8:
-            func_1518E37C(arg0, 2);
+            func_1518E37C(object, 2);
             break;
         case 9:
-            if (*(u8 *)((u8 *)arg0 + 0x22) == 2) {
-                func_1518E37C(arg0, 6);
+            if (*(u8 *)((u8 *)object + 0x22) == 2) {
+                func_1518E37C(object, 6);
             } else {
-                func_1518E37C(arg0, 2);
+                func_1518E37C(object, 2);
             }
             break;
         case 10:
-            func_1518E37C(arg0, 6);
+            func_1518E37C(object, 6);
             break;
         case 11:
-            func_1518E37C(arg0, 2);
+            func_1518E37C(object, 2);
             break;
         case 12:
-            func_1518E37C(arg0, 2);
+            func_1518E37C(object, 2);
             break;
         default:
-            return func_1514E89C(arg0, arg1, arg2);
+            return func_1514E89C(object, command, commandArg);
     }
     return 1;
 }
-void func_1514EB6C(void *arg0, s32 arg1, s32 arg2) {
-    func_1514E89C(arg0, arg1, arg2);
+void func_1514EB6C(void *object, s32 command, s32 commandArg) {
+    func_1514E89C(object, command, commandArg);
 }
-s32 func_1514EB8C(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_1514EB8C(s32 object, s32 command, s32 commandArg) {
     return 1;
 }
-typedef struct {
-    u8 pad0[0x10];
-    void *owner;
-    void *field_14;
-    void *field_18;
-    s16 id;
-    u8 pad1E[2];
-} Game179F30Effect;
-
-Game179F30Effect *func_1514EBA4(void *arg0, s16 arg1, s32 arg2) {
+Game179F30Effect *func_1514EBA4(void *object, s16 kind, s32 extraSize) {
     Game179F30Effect *effect;
 
-    effect = func_15167A68(0x24, 1, arg2 + sizeof(Game179F30Effect), 1, 0xFF, 1);
+    effect = func_15167A68(0x24, 1, extraSize + sizeof(Game179F30Effect), 1, 0xFF, 1);
     if (effect == 0) {
         return 0;
     }
-    effect->owner = arg0;
-    effect->field_14 = 0;
-    effect->field_18 = 0;
-    effect->id = arg1;
+    effect->object = object;
+    effect->next = 0;
+    effect->prev = 0;
+    effect->kind = kind;
     return effect;
 }
-s32 func_1514EC1C(s32 arg0, s32 arg1, s16 arg2) {
-    Game179F30Effect *var_t0;
-    s16 temp_v0_2;
+s32 func_1514EC1C(s32 object, s32 actor, s16 kind) {
+    Game179F30Effect *node;
+    s16 releaseHandler;
 
-    var_t0 = 0;
-    if (arg0 != 0) {
-        var_t0 = func_1514EBA4((void *)arg0, arg2, 0);
-        if (var_t0 != 0) {
-            var_t0->field_14 = *(Game179F30Effect **)((u8 *)arg1 + 0x2F4);
-            *(Game179F30Effect **)((u8 *)arg1 + 0x2F4) = var_t0;
-            var_t0->field_18 = 0;
-            if (var_t0->field_14 != 0) {
-                *(void **)((u8 *)var_t0->field_14 + 0x18) = var_t0;
+    node = 0;
+    if (object != 0) {
+        node = func_1514EBA4((void *)object, kind, 0);
+        if (node != 0) {
+            node->next = *(Game179F30Effect **)((u8 *)actor + 0x2F4);
+            *(Game179F30Effect **)((u8 *)actor + 0x2F4) = node;
+            node->prev = 0;
+            if (node->next != 0) {
+                node->next->prev = node;
             }
         } else {
-            temp_v0_2 = D_8008ABE8[arg2]->dispatch_id;
-            if (temp_v0_2 != -1) {
-                D_8008AB58[temp_v0_2](arg0);
+            releaseHandler = D_8008ABE8[kind]->releaseHandler;
+            if (releaseHandler != -1) {
+                D_8008AB58[releaseHandler]((void *)object);
             } else {
-                func_1516972C((void *)arg0);
+                func_1516972C((void *)object);
             }
         }
     }
-    return (s32)var_t0;
+    return (s32)node;
 }
-s32 func_1514ECE0(void *arg0, s16 arg1, void **arg2) {
-    s32 var_v1;
-    void *var_v0;
-    void *next;
+s32 func_1514ECE0(void *head, s16 kind, void **foundNode) {
+    s32 found;
+    Game179F30Effect *node;
+    Game179F30Effect *next;
 
-    var_v1 = 0;
-    var_v0 = arg0;
-    while ((var_v0 != 0) && (var_v1 == 0)) {
-        next = *(void **)((u8 *)var_v0 + 0x14);
-        if (arg1 == *(s16 *)((u8 *)var_v0 + 0x1C)) {
-            var_v1 = 1;
+    found = 0;
+    node = head;
+    while ((node != 0) && (found == 0)) {
+        next = node->next;
+        if (kind == node->kind) {
+            found = 1;
         } else {
-            var_v0 = next;
+            node = next;
         }
     }
-    if (arg2 != 0) {
-        *arg2 = var_v0;
+    if (foundNode != 0) {
+        *foundNode = node;
     }
-    return var_v1;
+    return found;
 }
-s32 func_1514ED3C(void *arg0, void *arg1, void **arg2) {
-    s32 var_v1;
-    void *var_v0;
-    void *next;
+s32 func_1514ED3C(void *head, void *object, void **foundNode) {
+    s32 found;
+    Game179F30Effect *node;
+    Game179F30Effect *next;
 
-    var_v1 = 0;
-    var_v0 = arg0;
-    while ((var_v0 != 0) && (var_v1 == 0)) {
-        next = *(void **)((u8 *)var_v0 + 0x14);
-        if (arg1 == *(void **)((u8 *)var_v0 + 0x10)) {
-            var_v1 = 1;
+    found = 0;
+    node = head;
+    while ((node != 0) && (found == 0)) {
+        next = node->next;
+        if (object == node->object) {
+            found = 1;
         } else {
-            var_v0 = next;
+            node = next;
         }
     }
-    if (arg2 != 0) {
-        *arg2 = var_v0;
+    if (foundNode != 0) {
+        *foundNode = node;
     }
-    return var_v1;
+    return found;
 }
-s32 func_1514ED8C(void *arg0, void *arg1) {
-    s32 sp1C;
-    void *temp_v0;
-    void *temp_v0_2;
+s32 func_1514ED8C(Game179F30Effect *node, void *actor) {
+    s32 object;
+    Game179F30Effect *nextNode;
+    Game179F30Effect *prevNode;
 
-    if (arg0 == *(void **)((u8 *)arg1 + 0x2F4)) {
-        *(void **)((u8 *)arg1 + 0x2F4) = (void *) *(void **)((u8 *)arg0 + 0x14);
+    if (node == *(Game179F30Effect **)((u8 *)actor + 0x2F4)) {
+        *(Game179F30Effect **)((u8 *)actor + 0x2F4) = node->next;
     }
-    temp_v0 = *(void **)((u8 *)arg0 + 0x14);
-    if (temp_v0 != 0) {
-        *(void **)((u8 *)temp_v0 + 0x18) = (void *) *(void **)((u8 *)arg0 + 0x18);
+    nextNode = node->next;
+    if (nextNode != 0) {
+        nextNode->prev = node->prev;
     }
-    temp_v0_2 = *(void **)((u8 *)arg0 + 0x18);
-    if (temp_v0_2 != 0) {
-        *(void **)((u8 *)temp_v0_2 + 0x14) = (void *) *(void **)((u8 *)arg0 + 0x14);
+    prevNode = node->prev;
+    if (prevNode != 0) {
+        prevNode->next = node->next;
     }
-    sp1C = *(s32 *)((u8 *)arg0 + 0x10);
-    func_1516972C(arg0);
-    return sp1C;
+    object = (s32)node->object;
+    func_1516972C(node);
+    return object;
 }
 /* Call context: func_1514ED8C: unique active project prototype */
 
-void func_1514EDF0(void *arg0, void *arg1) {
-    s32 temp_v0;
-    void *var_s1;
+void func_1514EDF0(void *object, void *actor) {
+    s32 matched;
+    Game179F30Effect *node;
 
-    var_s1 = *(void **)((u8 *)arg1 + 0x2F4);
+    node = *(Game179F30Effect **)((u8 *)actor + 0x2F4);
     {
-        void *sp34 = 0;
+        void *foundNode = 0;
         u8 loop_flag;
         do {
-            temp_v0 = func_1514ED3C(var_s1, arg0, &sp34);
-            loop_flag = temp_v0;
-            if (temp_v0 != 0) {
-                var_s1 = *(void **)((u8 *)sp34 + 0x14);
-                func_1514ED8C(sp34, arg1);
+            matched = func_1514ED3C(node, object, &foundNode);
+            loop_flag = matched; // FAKE: u8 copy of the call result steers the andi 0xFF in the branch delay slot
+            if (matched != 0) {
+                node = ((Game179F30Effect *)foundNode)->next;
+                func_1514ED8C(foundNode, actor);
             }
         } while (loop_flag != 0);
     }
 }
 void *func_1515BE50(void *, s32, u8, s32);
 
-void func_1514EE70(u8 *arg0) {
+void func_1514EE70(struct127 *actor) {
     struct {
-        void *field_0;
-        u8 field_4;
+        void *owner;
+        u8 ownerId;
         u8 field_5;
         s16 field_6;
-    } sp20;
-    void *temp_v0;
+    } packet;
+    void *object;
 
-    sp20.field_0 = arg0;
-    sp20.field_4 = arg0[0x3B];
-    sp20.field_5 = 0;
-    sp20.field_6 = 0x12C;
-    temp_v0 = func_1515BE50(&sp20, 0, 0xFF, 1);
-    func_1514EC1C((s32)temp_v0, (s32)arg0, 0x16);
+    packet.owner = actor;
+    packet.ownerId = actor->unique_id;
+    packet.field_5 = 0;
+    packet.field_6 = 0x12C;
+    object = func_1515BE50(&packet, 0, 0xFF, 1);
+    func_1514EC1C((s32)object, (s32)actor, 0x16);
 }
 extern Vec3i D_800A5934, D_800A5940, D_800A594C;
 
@@ -1659,11 +1585,11 @@ typedef struct {
     u8 pad1F;
 } Game179F30EECCAttachment;
 
-void func_1514EECC(void *arg0) {
+void func_1514EECC(struct127 *actor) {
     struct225 *effect;
 
-    effect = func_15160A58(arg0, 1, &D_800A5934, 2, 0x12C, 2, 0xFF, 0, 0, 0xFF, 0, 3, 0, 0, 0xFF, 1);
-    func_1514EC1C((s32)effect, (s32)arg0, 0x19);
+    effect = func_15160A58(actor, 1, &D_800A5934, 2, 0x12C, 2, 0xFF, 0, 0, 0xFF, 0, 3, 0, 0, 0xFF, 1);
+    func_1514EC1C((s32)effect, (s32)actor, 0x19);
     {
         Game179F30EECCEmitter emitter;
         Game179F30EECCParticle particle;
@@ -1709,8 +1635,8 @@ void func_1514EECC(void *arg0) {
         particle.sp80 = 0.7f;
         particle.sp84 = 0.4f;
         particle.sp88 = 0.000001f;
-        attachment.ownerId = *(u8 *)((u8 *)arg0 + 0x3B);
-        attachment.owner = arg0;
+        attachment.ownerId = actor->unique_id;
+        attachment.owner = actor;
         attachment.first = D_800A5940;
         attachment.second = D_800A594C;
         attachment.mode = 1;
@@ -1723,8 +1649,8 @@ void func_1514EECC(void *arg0) {
         func_15189FF0(&emitter, &particle, &attachment, 2, 0U, 0U, 0U);
     }
 }
-void func_1514F110(void) {
-    func_1514F194();
+void func_1514F110(void *actor) {
+    func_1514F194(actor);
 }
 typedef struct {
     u8 pad_0[9];
@@ -1736,18 +1662,17 @@ typedef struct {
     Game179F30Mode *field_14;
 } Game179F30ModeState;
 
-s32 func_1514E89C(void *, s32, s32);
 
-s32 func_1514F130(Game179F30ModeState *arg0, s32 arg1, s32 arg2) {
-    switch (arg1) {
+s32 func_1514F130(Game179F30ModeState *object, s32 command, s32 commandArg) {
+    switch (command) {
         case 0xD:
-            arg0->field_14->field_9 = 0;
+            object->field_14->field_9 = 0;
             break;
         case 0xE:
-            arg0->field_14->field_9 = 1;
+            object->field_14->field_9 = 1;
             break;
         default:
-            return func_1514E89C(arg0, arg1, arg2);
+            return func_1514E89C(object, command, commandArg);
     }
     return 1;
 }
@@ -1757,28 +1682,26 @@ void func_151BD2F8(void *, s32, s32);
 void *func_151B9F00(void *, u8, s32);
 extern u8 D_800A5958;
 extern u8 D_800A5964;
-extern u8 D_800BE616;
 
-void func_1514F194(void *arg0) {
+void func_1514F194(void *actor) {
     void *effect;
 
-    func_151D0F60(arg0, 1, 0xFF, 1);
-    func_151D0F60(arg0, 2, 0xFF, 1);
-    func_151BB044(arg0);
+    func_151D0F60(actor, 1, 0xFF, 1);
+    func_151D0F60(actor, 2, 0xFF, 1);
+    func_151BB044(actor);
     if (D_800BE616 == 0) {
-        func_151BC074((s32)arg0);
+        func_151BC074((s32)actor);
     }
-    func_151BD2F8(arg0, 0xFF, 1);
-    func_151B9F00(arg0, 0xFF, 1);
-    func_15160A58(arg0, 1, &D_800A5958, 2,
+    func_151BD2F8(actor, 0xFF, 1);
+    func_151B9F00(actor, 0xFF, 1);
+    func_15160A58(actor, 1, &D_800A5958, 2,
                    0x12C, 0xC, 0xFF, 0xFF, 0xFF, 2, 0, -1, 0, 0, 0xFF, 1);
-    effect = func_15160A58(arg0, 1, &D_800A5964, 2,
+    effect = func_15160A58(actor, 1, &D_800A5964, 2,
                             0x12C, 0xF, 0xFF, 0, 0, 0xFF, 1, -1, 0, 0, 0xFF, 1);
     if (effect != 0) {
-        func_1514EC1C((s32)effect, (s32)arg0, 0x19);
+        func_1514EC1C((s32)effect, (s32)actor, 0x19);
     }
 }
-s32 func_15160CDC(s32, u8, void *, void *, f32, u8, s16, s32, s32, s32, s32, u8, u8, u8, u8, s32);
 extern s32 D_800A5970[];
 extern s32 D_800A597C[];
 extern f32 D_800A5E58;
@@ -1789,13 +1712,13 @@ typedef struct {
     s32 third;
 } Game179F30Vec3;
 
-void func_1514F308(s32 arg0) {
-    Game179F30Vec3 sp54;
-    Game179F30Vec3 sp48;
+void func_1514F308(s32 actor) {
+    Game179F30Vec3 firstPoint;
+    Game179F30Vec3 secondPoint;
 
-    sp54 = *(Game179F30Vec3 *)D_800A5970;
-    sp48 = *(Game179F30Vec3 *)D_800A597C;
-    func_15160CDC(arg0, 5, &sp54, &sp48, D_800A5E58, 2, 0x12C, 0xFF,
+    firstPoint = *(Game179F30Vec3 *)D_800A5970;
+    secondPoint = *(Game179F30Vec3 *)D_800A597C;
+    func_15160CDC(actor, 5, &firstPoint, &secondPoint, D_800A5E58, 2, 0x12C, 0xFF,
         0xFF, 0xFF, 0xFF, 1, 0, 0, 0xFF, 1);
 }
 typedef struct Game179F30F3CCPacket {
@@ -1805,58 +1728,54 @@ typedef struct Game179F30F3CCPacket {
     f32 value;
 } Game179F30F3CCPacket;
 
-void func_1514F3CC(void *arg0) {
+void func_1514F3CC(struct127 *actor) {
     Game179F30F3CCPacket packet;
-    void *temp_v0;
+    void *object;
 
-    packet.actor = arg0;
-    packet.type = *(u8 *)((u8 *)arg0 + 0x3B);
+    packet.actor = actor;
+    packet.type = actor->unique_id;
     packet.value = 0.0f;
-    temp_v0 = func_15149130(0x12C, -1, 0x3A, -1, 0, 0x2B, 0xC, 0xFF, 1);
-    if (temp_v0 != 0) {
-        func_10022EC0((u8 *)temp_v0 + 0x28, &packet, 0xC);
+    object = func_15149130(0x12C, -1, 0x3A, -1, 0, 0x2B, 0xC, 0xFF, 1);
+    if (object != 0) {
+        func_10022EC0((u8 *)object + 0x28, &packet, 0xC);
     }
 }
 extern u8 D_800A5988;
 
-void func_1514F44C(s32 arg0) {
-    void *temp_v0;
+void func_1514F44C(s32 actor) {
+    void *object;
 
-    temp_v0 = func_1518D1C0(arg0, 5, 0, 1, 0xFF, 1, &D_800A5988);
-    func_1514EC1C((s32)temp_v0, arg0, 0xD);
+    object = func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, &D_800A5988);
+    func_1514EC1C((s32)object, actor, 0xD);
 }
-void func_1514F4A8(void *arg0) {
-    func_151D74B0(arg0, 1, -1, 0xFF, 1);
+void func_1514F4A8(void *actor) {
+    func_151D74B0(actor, 1, -1, 0xFF, 1);
 }
-void func_1514F4D8(void *arg0) {
-    func_151D74B0(arg0, 2, 1, 0xFF, 1);
+void func_1514F4D8(void *actor) {
+    func_151D74B0(actor, 2, 1, 0xFF, 1);
 }
-void func_1514F508(void *arg0) {
-    func_151D74B0(arg0, 3, 0, 0xFF, 1);
+void func_1514F508(void *actor) {
+    func_151D74B0(actor, 3, 0, 0xFF, 1);
 }
-void func_1514F538(void *arg0) {
-    func_151D74B0(arg0, 4, -1, 0xFF, 1);
+void func_1514F538(void *actor) {
+    func_151D74B0(actor, 4, -1, 0xFF, 1);
 }
 void func_150C4120(u8 *, s16, u8, s32);
 
-void func_1514F568(void *arg0) {
-    func_150C4120(arg0, -1, 0xFF, 1);
+void func_1514F568(void *actor) {
+    func_150C4120(actor, -1, 0xFF, 1);
 }
 void func_1501175C(void *, s32, s32);
 
-void func_1514F590(void *arg0) {
-    func_1501175C(arg0, 0xFF, 1);
-    func_15011A78(arg0, 0xFF, 1);
+void func_1514F590(void *actor) {
+    func_1501175C(actor, 0xFF, 1);
+    func_15011A78(actor, 0xFF, 1);
 }
-typedef struct Game179F30Actor {
-    u8 pad0[0x3B];
-    u8 type;
-} Game179F30Actor;
 
 typedef struct Game179F30EffectPacket {
     s32 field_0;
     f32 field_4;
-    Game179F30Actor *actor;
+    struct127 *actor;
     u8 type;
     u8 padD[3];
     f32 field_10;
@@ -1868,13 +1787,13 @@ typedef struct Game179F30EffectPacket {
 extern f32 D_800A5E5C;
 void *func_150C0AC0(Game179F30EffectPacket *, u8, s32);
 
-void func_1514F5CC(Game179F30Actor *arg0) {
+void func_1514F5CC(struct127 *actor) {
     Game179F30EffectPacket packet;
 
     packet.field_0 = 0;
-    packet.actor = arg0;
+    packet.actor = actor;
     packet.field_4 = 0.0f;
-    packet.type = arg0->type;
+    packet.type = actor->unique_id;
     packet.field_10 = D_800A5E5C;
     packet.field_14 = 0x14;
     packet.field_16 = 0x12C;
