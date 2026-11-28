@@ -16,52 +16,69 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-typedef struct {
-    u8 field04;
-    u8 pad05[3];
-    f32 copiedPosition[3];
+typedef struct Game1E37D0Owner {
+    u8 pad0[0x14];
+    Vec3f position;
+    u8 pad20[0x1B];
+    u8 type;
+} Game1E37D0Owner;
+
+typedef struct Game1E37D0Link {
+    Game1E37D0Owner *owner;
+    u8 type;
+    u8 pad5[3];
+    Vec3f position;
     f32 field14;
     f32 field18;
     f32 field1C;
     f32 field20;
     f32 field24;
     u8 pad28[8];
-    f32 position[3];
-    s16 field3C;
-    s16 field3E;
-    s32 field40;
-    u8 field44;
-    s8 field45;
-    u8 pad46[2];
+} Game1E37D0Link;
+
+typedef struct Game1E37D0Spawn {
+    Vec3f position;
+    s16 lifetime;
+    u16 flags;
+    s32 kind;
+    u8 pad14;
+    u8 count;
+    u8 pad16[2];
 } Game1E37D0Spawn;
+
+typedef struct Game1E37D0Effect {
+    u8 pad0[0x98];
+    void *data;
+} Game1E37D0Effect;
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 
 void func_151B6320(void *arg0, u8 arg1, s32 arg2) {
-    typedef struct { s32 words[3]; } Copy3;
-    void *result;
-    u8 local[0x48];
+    Game1E37D0Owner *owner = arg0;
+    Game1E37D0Spawn spawn;
+    Game1E37D0Link link;
+    Game1E37D0Effect *result;
 
-    *(s8 *)&local[0x45] = 0xA;
-    *(f32 *)&local[0x30] = *(f32 *)((u8 *)arg0 + 0x14);
-    *(f32 *)&local[0x34] = *(f32 *)((u8 *)arg0 + 0x18);
-    *(f32 *)&local[0x38] = *(f32 *)((u8 *)arg0 + 0x1C);
-    *(s16 *)&local[0x3C] = 0x12C;
-    *(s16 *)&local[0x3E] = 6;
-    *(void **)&local[0] = arg0;
-    local[4] = *(u8 *)((u8 *)arg0 + 0x3B);
-    *(Copy3 *)&local[8] = *(Copy3 *)&local[0x30];
-    *(f32 *)&local[0x14] = 0.0f;
-    *(f32 *)&local[0x18] = 0.0f;
-    *(f32 *)&local[0x20] = -16384.0f;
-    *(f32 *)&local[0x1C] = -16384.0f;
-    *(f32 *)&local[0x24] = 0.0f;
-    *(s32 *)&local[0x40] = 0xD;
-    result = func_15147A80(&local[0x30], (void *)0x30, 0x1C, 0xB,
+    spawn.count = 0xA;
+    spawn.position.x = owner->position.x;
+    spawn.position.y = owner->position.y;
+    spawn.position.z = owner->position.z;
+    spawn.lifetime = 0x12C;
+    spawn.flags = 6;
+    link.owner = owner;
+    link.type = owner->type;
+    link.position = spawn.position;
+    link.field14 = 0.0f;
+    link.field18 = 0.0f;
+    link.field20 = -16384.0f;
+    link.field1C = -16384.0f;
+    link.field24 = 0.0f;
+    spawn.kind = 0xD;
+    result = func_15147A80(&spawn, (void *)0x30, 0x1C, 0xB,
                            0xB, 0xB, 0, 0, 0, arg1, arg2);
     if (result != 0) {
-        func_10022EC0(*(void **)((u8 *)result + 0x98), local, 0x2C);
+        func_10022EC0(result->data, &link, 0x2C);
     }
 }
 typedef struct Game1B6420Record {
