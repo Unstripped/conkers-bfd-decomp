@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_1FC830_H
 #define PROTO_GAME_GAME_1FC830_H
 #include "types.h"
+#include "game_vec.h"
 struct Game1FC830ActorContext;
 #ifndef PROTO_SKIP_func_151CF844
 void func_151CF844(void *, s32, u8);
@@ -34,7 +35,7 @@ void func_151D0F34(void *);
 void func_151D0F60(void *, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D1074
-s32 func_151D1074(void *, void *);
+s32 func_151D1074(void *, Vec3f *);
 #endif
 #ifndef PROTO_SKIP_func_151D10A4
 void func_151D10A4(s32, s32);

@@ -141,12 +141,12 @@ Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1FC830/func_151CF380.s")
 void func_15169850(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void func_151CF844(void *arg0, s32 arg1, u8 arg2) {
-    void *temp_v0;
+void func_151CF844(void *effect, s32 arg1, u8 arg2) {
+    void *actorRef;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x98);
-    if (*(s32 *)temp_v0 != 0) {
-        func_15169850(arg1, (s32) arg2, (s32) temp_v0, (s32) temp_v0 + 4, (s32) arg0);
+    actorRef = *(void **)((u8 *)effect + 0x98);
+    if (*(s32 *)actorRef != 0) {
+        func_15169850(arg1, (s32) arg2, (s32) actorRef, (s32) actorRef + 4, (s32) effect);
     }
 }
 
@@ -161,7 +161,7 @@ extern f32 D_800AB020;
 extern f32 D_800AB024;
 extern Game71820Hit D_800D9860;
 
-void func_151CF898(void *arg0, f32 arg1, f32 arg2) {
+void func_151CF898(void *actor, f32 arg1, f32 arg2) {
     void *entity;
     Vec3f position;
     f32 *camera;
@@ -174,7 +174,7 @@ void func_151CF898(void *arg0, f32 arg1, f32 arg2) {
     } effect;
     void *result;
 
-    entity = *(void **)((u8 *)arg0 + 0x318);
+    entity = *(void **)((u8 *)actor + 0x318);
     if (entity != 0 && func_150ADA68() < D_800AB020) {
         camera = (f32 *)func_15144B34(*(u8 *)((u8 *)entity + 0x23D));
         yaw = func_15144AA8(*(u8 *)((u8 *)entity + 0x23D));
@@ -196,24 +196,24 @@ void func_151CF898(void *arg0, f32 arg1, f32 arg2) {
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1FC830/func_151CFA4C.s")
 
-void func_151D0024(void *arg0) {
+void func_151D0024(void *actor) {
     struct {
-        void *sp18;
-        u8 sp1C;
-    } sp;
+        void *object;
+        u8 objectType;
+    } packet;
 
-    sp.sp18 = arg0;
-    sp.sp1C = *(u8 *)((u8 *)arg0 + 0x3B);
-    func_151494E0(&sp, 0x18);
+    packet.object = actor;
+    packet.objectType = *(u8 *)((u8 *)actor + 0x3B);
+    func_151494E0(&packet, 0x18);
 }
 void *func_10022EC0(void *, const void *, u32);
 
-void func_151D0058(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
+void func_151D0058(void *actor, u8 arg1, u8 arg2, s32 arg3) {
     struct {
         void *object;
         u8 object_type;
         u8 pad_5;
-        u16 field_6;
+        u16 animation;
         f32 value;
         u8 random;
         u8 type;
@@ -222,120 +222,120 @@ void func_151D0058(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     } packet;
     void *result;
 
-    packet.object = arg0;
-    packet.object_type = *(u8 *)((u8 *)arg0 + 0x3B);
-    packet.value = (*(f32 *)((u8 *)arg0 + 0x150) +
-                    *(f32 *)((u8 *)arg0 + 0x14C)) * 0.5f;
+    packet.object = actor;
+    packet.object_type = *(u8 *)((u8 *)actor + 0x3B);
+    packet.value = (*(f32 *)((u8 *)actor + 0x150) +
+                    *(f32 *)((u8 *)actor + 0x14C)) * 0.5f;
     packet.type = (u8)arg1;
     packet.random = (func_150ADA20() % 56U) + 0xC8;
-    packet.field_6 = *(u16 *)((u8 *)arg0 + 0x84);
+    packet.animation = *(u16 *)((u8 *)actor + 0x84);
     result = func_15149130(0x12C, -1, 0x61, 4, 0, 0x31, 0x10, arg2, arg3);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &packet, 0x10);
     }
 }
-void func_151D0128(u8 *arg0) {
-    u8 *temp_v0;
+void func_151D0128(u8 *effect) {
+    u8 *actor;
 
-    temp_v0 = *(u8 **)(arg0 + 0x28);
-    if (*(u16 *)(temp_v0 + 0x84) != *(u16 *)(arg0 + 0x2E)) {
-        *(s16 *)(arg0 + 0xE) = -1;
+    actor = *(u8 **)(effect + 0x28);
+    if (*(u16 *)(actor + 0x84) != *(u16 *)(effect + 0x2E)) {
+        *(s16 *)(effect + 0xE) = -1;
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1FC830/func_151D014C.s")
 /* Call context: func_1516972C: unique active declaration in the allowed source */
 
-void func_151D08F0(void *arg0, u8 *arg1, u8 arg2) {
-    u8 *temp_v0;
-    s32 temp_v1;
+void func_151D08F0(void *effect, u8 *payload, u8 code) {
+    u8 *target;
+    s32 messageActor;
 
-    temp_v0 = (u8 *)arg0 + 0x28;
-    if ((arg2 == 0) || (arg2 == 0x18)) {
-        temp_v1 = *(s32 *)arg1;
-        if ((temp_v1 == *(s32 *)temp_v0) ||
-            (*(u8 *)(temp_v0 + 4) == *(u8 *)(arg1 + 4))) {
-            func_1516972C(arg0);
+    target = (u8 *)effect + 0x28;
+    if ((code == 0) || (code == 0x18)) {
+        messageActor = *(s32 *)payload;
+        if ((messageActor == *(s32 *)target) ||
+            (*(u8 *)(target + 4) == *(u8 *)(payload + 4))) {
+            func_1516972C(effect);
         }
-    } else if (arg2 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)temp_v0) {
-            *(s32 *)temp_v0 = *(s32 *)(arg1 + 4);
-            *(u8 *)(temp_v0 + 4) = *(u8 *)(arg1 + 9);
+    } else if (code == 0x2D) {
+        if (*(s32 *)payload == *(s32 *)target) {
+            *(s32 *)target = *(s32 *)(payload + 4);
+            *(u8 *)(target + 4) = *(u8 *)(payload + 9);
             return;
         }
-        if (*(s32 *)(arg1 + 4) == *(s32 *)temp_v0) {
-            *(s32 *)temp_v0 = *(s32 *)arg1;
-            *(u8 *)(temp_v0 + 4) = *(u8 *)(arg1 + 8);
+        if (*(s32 *)(payload + 4) == *(s32 *)target) {
+            *(s32 *)target = *(s32 *)payload;
+            *(u8 *)(target + 4) = *(u8 *)(payload + 8);
         }
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1FC830/func_151D09A8.s")
-void func_151D0ED8(void *arg0) {
-    void **field_A8 = (void **)((u8 *)arg0 + 0xA8);
+void func_151D0ED8(void *effect) {
+    void **linkedEffect = (void **)((u8 *)effect + 0xA8);
 
-    if (*field_A8 != 0) {
-        func_1516972C((void *)*field_A8);
+    if (*linkedEffect != 0) {
+        func_1516972C((void *)*linkedEffect);
     }
 }
 
-void func_151D0F08(void *arg0) {
-    func_151D0ED8(*(void **)&arg0);
-    func_1513173C(arg0);
+void func_151D0F08(void *effect) {
+    func_151D0ED8(effect);
+    func_1513173C(effect);
 }
-void func_151D0F34(void *arg0) {
-    func_151D0ED8(arg0);
-    func_1513175C(arg0);
+void func_151D0F34(void *effect) {
+    func_151D0ED8(effect);
+    func_1513175C(effect);
 }
 
-typedef s32 (*Game1FC830PositionCallback)(void *, Vec3i *);
+typedef s32 (*Game1FC830PositionCallback)(void *, Vec3f *);
 extern Game1FC830PositionCallback D_8008FC30[];
-extern Vec3i D_800A5480;
+extern Vec3f D_800A5480;
 
 typedef struct Game1FC830ParticlePacket {
     void *object;
     u8 object_type;
     u8 pad5[3];
-    s32 field_08;
-    Vec3i position;
-    Vec3i callback_position;
-    Vec3i default_position;
-    f32 field_30;
-    u8 type;
+    s32 spawned;
+    Vec3f previousPosition;
+    Vec3f currentPosition;
+    Vec3f delta;
+    f32 speed;
+    u8 callbackIndex;
     u8 pad35[3];
     u8 tail_pad[4];
 } Game1FC830ParticlePacket;
 
-void func_151D0F60(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
+void func_151D0F60(void *actor, u8 callbackIndex, u8 arg2, s32 arg3) {
     Game1FC830ParticlePacket packet;
-    register void *result;
+    void *result;
 
-    packet.object = arg0;
-    packet.object_type = *(u8 *)((u8 *)arg0 + 0x3B);
-    packet.field_08 = 0;
-    if (D_8008FC30[arg1](arg0, &packet.callback_position) == 0) {
-        packet.callback_position = D_800A5480;
+    packet.object = actor;
+    packet.object_type = *(u8 *)((u8 *)actor + 0x3B);
+    packet.spawned = 0;
+    if (D_8008FC30[callbackIndex](actor, &packet.currentPosition) == 0) {
+        packet.currentPosition = D_800A5480;
     }
-    packet.position = packet.callback_position;
-    packet.default_position = D_800A5480;
-    packet.field_30 = 0.0f;
-    packet.type = arg1;
+    packet.previousPosition = packet.currentPosition;
+    packet.delta = D_800A5480;
+    packet.speed = 0.0f;
+    packet.callbackIndex = callbackIndex;
     result = func_15149130(0x12C, -1, 0x5F, -1, 0, 0x48, 0x38, arg2, arg3);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &packet, 0x38);
     }
 }
-s32 func_151D1074(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)arg1 + 0) = (f32) *(f32 *)((u8 *)arg0 + 0x14);
-    *(f32 *)((u8 *)arg1 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 0x180) + 8.0f);
-    *(f32 *)((u8 *)arg1 + 8) = (f32) *(f32 *)((u8 *)arg0 + 0x1C);
+s32 func_151D1074(void *actor, Vec3f *position) {
+    position->x = *(f32 *)((u8 *)actor + 0x14);
+    position->y = *(f32 *)((u8 *)actor + 0x180) + 8.0f;
+    position->z = *(f32 *)((u8 *)actor + 0x1C);
     return 1;
 }
 s32 func_151D10E4(s32 arg0, s32 arg1, u8 arg2);
 
-void func_151D10A4(s32 arg0, s32 arg1) {
-    func_151D10E4(arg0, arg1, 0);
+void func_151D10A4(s32 actor, s32 position) {
+    func_151D10E4(actor, position, 0);
 }
-void func_151D10C4(s32 arg0, s32 arg1) {
-    func_151D10E4(arg0, arg1, 1);
+void func_151D10C4(s32 actor, s32 position) {
+    func_151D10E4(actor, position, 1);
 }
 typedef struct {
     u8 pad_0[0x1D4];
@@ -362,45 +362,45 @@ s32 func_1510F8CC(s32);
 void func_151D13E0();
 void func_151D1448(u8 *);
 
-void func_151D1138(void *arg0) {
+void func_151D1138(void *effect) {
     Game1FC830ParticlePacket *packet;
     void *actor;
     u8 failed;
     s32 mode;
 
-    packet = (Game1FC830ParticlePacket *)((u8 *)arg0 + 0x28);
+    packet = (Game1FC830ParticlePacket *)((u8 *)effect + 0x28);
     actor = packet->object;
     failed = 0;
     if (*(s32 *)actor == 0 || packet->object_type != *((u8 *)actor + 0x3B)) {
-        *(s16 *)((u8 *)arg0 + 0xE) = -1;
+        *(s16 *)((u8 *)effect + 0xE) = -1;
         return;
     }
-    packet->position = packet->callback_position;
-    if (D_8008FC30[packet->type](actor, &packet->callback_position) == 0) {
+    packet->previousPosition = packet->currentPosition;
+    if (D_8008FC30[packet->callbackIndex](actor, &packet->currentPosition) == 0) {
         failed = 1;
-        packet->callback_position = packet->position;
+        packet->currentPosition = packet->previousPosition;
     }
-    *(f32 *)&packet->default_position.x = *(f32 *)&packet->callback_position.x - *(f32 *)&packet->position.x;
-    *(f32 *)&packet->default_position.y = *(f32 *)&packet->callback_position.y - *(f32 *)&packet->position.y;
-    *(f32 *)&packet->default_position.z = *(f32 *)&packet->callback_position.z - *(f32 *)&packet->position.z;
-    packet->field_30 = func_15143E64(&packet->default_position);
+    packet->delta.x = packet->currentPosition.x - packet->previousPosition.x;
+    packet->delta.y = packet->currentPosition.y - packet->previousPosition.y;
+    packet->delta.z = packet->currentPosition.z - packet->previousPosition.z;
+    packet->speed = func_15143E64(&packet->delta);
     mode = func_1510F8CC(*(s32 *)((u8 *)actor + 0x184));
-    if (packet->field_30 > 300.0f || packet->field_30 <= 0.0f ||
+    if (packet->speed > 300.0f || packet->speed <= 0.0f ||
         *(f32 *)((u8 *)actor + 0x28) != 0.0f || *((u8 *)actor + 0xAD) != 0 ||
         mode == 5 || mode == 6 || mode == 9 || mode == 13 || mode == 14) {
         failed = 1;
     }
     if (failed != 0) {
-        func_151D13E0(arg0);
+        func_151D13E0(effect);
         return;
     }
-    if (packet->field_08 == 0) {
-        func_151D1448(arg0);
+    if (packet->spawned == 0) {
+        func_151D1448(effect);
     }
 }
 
-void func_151D1328(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, (s32) arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
+void func_151D1328(s32 effect, s32 arg1, u8 arg2) {
+    func_15169850(arg1, (s32) arg2, effect + 0x28, effect + 0x2C, effect);
 }
 void func_151D13E0();
 
@@ -408,14 +408,14 @@ void func_151D1368() {
     func_151D13E0();
 }
 
-void func_151D1388(void *arg0) {
-    func_151D1368(arg0);
-    func_1514933C(arg0);
+void func_151D1388(void *effect) {
+    func_151D1368(effect);
+    func_1514933C(effect);
 }
 
-void func_151D13B4(void *arg0) {
-    func_151D1368(arg0);
-    func_15149368(arg0);
+void func_151D13B4(void *effect) {
+    func_151D1368(effect);
+    func_15149368(effect);
 }
 typedef struct Game1FC830ActorState {
     s32 active;
@@ -428,7 +428,7 @@ typedef struct Game1FC830Actor {
     u8 pad20[0x10];
     s8 mode;
     u8 pad31[0x67];
-    Game1FC830ActorState * volatile state;
+    Game1FC830ActorState *state;
 } Game1FC830Actor;
 
 typedef struct Game1FC830ActorLink {
@@ -441,31 +441,29 @@ typedef struct Game1FC830ActorContext {
     Game1FC830ActorLink link;
 } Game1FC830ActorContext;
 
-void func_151D13E0(Game1FC830ActorContext *arg0) {
-    Game1FC830ActorState *temp_v1;
-    Game1FC830ActorLink *temp_v0;
-    s32 temp_t3;
+void func_151D13E0(Game1FC830ActorContext *effect) {
+    Game1FC830ActorState *state;
+    Game1FC830ActorLink *link;
 
-    temp_v0 = &arg0->link;
-    if (temp_v0->actor != 0) {
-        temp_t3 = 0x28;
-        temp_v1 = temp_v0->actor->state;
-        temp_v0->actor->mode = 0;
-        temp_v0->actor->flags &= 0xFFFD;
-        temp_v0->actor->flags |= 8;
-        temp_v0->actor->flags |= 1;
-        temp_v0->actor->timer = temp_t3;
-        temp_v1->active = 0;
-        temp_v0->actor = 0;
+    link = &effect->link;
+    if (link->actor != 0) {
+        state = link->actor->state;
+        link->actor->mode = 0;
+        link->actor->flags &= 0xFFFD;
+        link->actor->flags |= 8;
+        link->actor->flags |= 1;
+        link->actor->timer = 0x28;
+        state->active = 0;
+        link->actor = 0;
     }
 }
 extern s32 maxPlayerIndex;
 void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 
-void func_151D1448(u8 *arg0) {
+void func_151D1448(u8 *effect) {
     u8 *link;
     struct {
-        Vec3i position;
+        Vec3f position;
         s16 type;
         s16 subtype;
         s32 mode;
@@ -486,9 +484,9 @@ void func_151D1448(u8 *arg0) {
     u8 *state;
     u8 *result;
 
-    link = arg0 + 0x28;
+    link = effect + 0x28;
     state = *(u8 **)link;
-    packet.object = arg0;
+    packet.object = effect;
     packet.color = 0xFF;
     packet.zero = 0.0f;
     if (state[4] == 0x25) {
@@ -508,13 +506,13 @@ void func_151D1448(u8 *arg0) {
     }
     packet.source_value = *(f32 *)(*(u8 **)link + 0x14C);
     packet.value = 0x19;
-    packet.position = *(Vec3i *)(link + 0x18);
+    packet.position = *(Vec3f *)(link + 0x18);
     packet.type = 0x12C;
     packet.subtype = 0x36;
     packet.mode = 0x13;
     packet.flag = 6;
     packet.reserved = 0;
-    result = func_15147A80(&packet, (void *)0x20, 0x28, 0, 0x11, 0x12, 0, 0, 0, arg0[0xC], arg0[1]);
+    result = func_15147A80(&packet, (void *)0x20, 0x28, 0, 0x11, 0x12, 0, 0, 0, effect[0xC], effect[1]);
     if (result != 0) {
         func_10022EC0(*(void **)(result + 0x98), &packet.object, 0x20);
         *(u8 **)(link + 8) = result;
