@@ -1,4 +1,4 @@
-// func_150C56A4 (src/game/game_F2820.c): stage 3: full=222 text=222 reloc=0 shape=53 (341 vs 340 lines); frame 0xB0 matches; uopt: ours cuts the 20-load block between the six delta/toCamera defs and normal.x, the target cuts after normal.y (delta.z/toCam.z live only in the first block -> f0/f2, delta.x/y,toCam.x/y cross -> homes 0x94/0x98/0x88/0x8C; prev.y f14 prev.z f12 prev.x temploc 0x58). Tried: obj=arg1 for all 62 subsets of the six defs (only cut-before-normal.x or no cut at all), pad stores, constants for single defs/normals, f32[3] arrays in a pointer-indexed loop (not unrolled, frame 0xB8): the cut never lands after normal.y
+// func_150C56A4 (src/game/game_F2820.c): stage 3: full=222 text=222 reloc=0 shape=53 (341 vs 340, frame 0xB0 ok); D2F1 (round 2B) re-measured only, no new route tried (budget spent on 150D8FAC match / 1507C3E0). Still: uopt's 20-var-load cut lands before normal.x, target cuts after normal.y. Lead from 150D8FAC: count with uopt_trace -l 4 node antlocs (node split visible as consecutive nodes with one pred/succ) and move single statements (not pads) across the cut; prev.x temploc 88 = uncoloured CSE'd ilod
 #ifndef F3DEX_GBI_2
 #define F3DEX_GBI_2
 #endif
@@ -8,7 +8,7 @@
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-typedef struct T2DDrawObj {
+typedef struct D2F1DrawObj {
     u8 pad00[0x10];
     s32 flags;
     u8 pad14[4];
@@ -19,7 +19,7 @@ typedef struct T2DDrawObj {
     u8 pad38[8];
     Vtx_t vtx[2][4];
     f32 length;
-} T2DDrawObj;
+} D2F1DrawObj;
 
 Gfx *func_15142B7C(Gfx *, s32, s32);
 s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
@@ -34,7 +34,7 @@ extern u8 D_800D9B68[][3], D_800D9B78[][3];
 extern u8 drawBufferIndex;
 extern f32 D_800A0400;
 
-Gfx *func_150C56A4(Gfx *arg0, T2DDrawObj *arg1, s16 arg2) {
+Gfx *func_150C56A4(Gfx *arg0, D2F1DrawObj *arg1, s16 arg2) {
     s32 texV;
     u8 flag;
     Vtx_t *vtx;

@@ -1,4 +1,4 @@
-// func_1507C3E0 (src/game/game_A9820.c): stage 3: full=368 text=411 reloc=8 shape=93; control flow, 3 jtbl tables (one switch -> decision tree: tbl B4A0 0x75..0xBA 70 entries, B5B8 0x25..0x53 47 entries, B674 0..4 5 entries; D_8009B688 = 257.0f own literal) match; frame 0xA0 / insn count 305 vs 319 differ: target keeps x in fs0(f20) and y in f18 with constants 60.0/180.0 in f0/f2 (mine colours x,y f2/f0 first), reserves 17 unused words below f32 buf[13]@0x64, ra+fs0 saved; locals: f32 pos[2]@0x98 (out2=pos[0], out1=pos[1], out3=x register), f32 buf[13] store 0.0f at 0x64; 0x14C/0x150 loads not CSE'd in target
+// func_1507C3E0 (src/game/game_A9820.c): stage 3: full=205 text=195 reloc=8 shape=109 (315 vs 329 insns; was 368); D2F1: target is non-leaf without any jal (ra saved, 16-byte arg area, fs0, a1-a3 homed at entry, constrained colouring: x f20/y f18 split to f0/f2 in the p-else arm; then-arm of if(flag) ends in 'b' to the next label = a vanished else arm). A dead call under a constant-propagated local (dbg=0) gives the non-leaf flag + constrained colouring (368->205) but uopt drops the call BEFORE colouring, so x/args are not treated as live across a call (target: args homed, x callee-saved => the call was still present at colouring and vanished later). Unreachable call after goto / if(0): cfe drops it, stays leaf. Fixed constant: case (p->4E&0xF)==1 x=110.0f (0x42DC), draft had 140. Next: find a call uopt keeps through colouring but never emits; x=90 cases store pos[0] from a separate 90.0 materialization (pos[0]=90.0f literal?)
 extern u8 D_800B85A4[];
 extern u8 D_800BE616;
 
@@ -9,10 +9,12 @@ void func_1507C3E0(GameA9820Actor *a, s16 *out1, s16 *out2, s16 *out3) {
     f32 x;
     s32 flag;
     s32 kind;
+    s32 dbg; // FAKE: dead call below makes uopt/ugen treat the function as non-leaf (ra save, constrained colouring)
     GameA9820Nested *p;
     u8 *q;
 
     flag = 1;
+    dbg = 0; // FAKE: see dbg
     buf[0] = 0.0f;
     kind = *(s32 *)a;
     if (kind == 0) {
@@ -87,7 +89,7 @@ void func_1507C3E0(GameA9820Actor *a, s16 *out1, s16 *out2, s16 *out3) {
                 }
             }
             if (p != 0 && (*((u8 *)p + 0x4E) & 0xF) == 1 && *((u8 *)p + 0x4F) == 0 && *(f32 *)((u8 *)a + 0x3C) < 40.0f) {
-                x = 140.0f;
+                x = 110.0f;
                 y = 500.0f;
                 pos[0] = x;
             }
@@ -151,6 +153,8 @@ void func_1507C3E0(GameA9820Actor *a, s16 *out1, s16 *out2, s16 *out3) {
             pos[0] = pos[0] * *(f32 *)((u8 *)a + 0x14C);
             x = x * *(f32 *)((u8 *)a + 0x14C);
             pos[1] = y;
+        } else if (dbg) { // FAKE: target keeps a `b` to the join here (vanished else arm)
+            func_1507C370();
         }
     }
     if (out1 != 0) {

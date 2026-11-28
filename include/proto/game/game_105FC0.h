@@ -4,6 +4,7 @@
 #include "types.h"
 #include "PR/gbi.h"
 #include "game_vec.h"
+struct D2F1TrailState;
 struct Game105FC0State;
 #ifndef PROTO_SKIP_func_150D8B10
 void func_150D8B10(void *, void *);
@@ -22,6 +23,9 @@ void func_150D8E1C(void *);
 #endif
 #ifndef PROTO_SKIP_func_150D8E4C
 s32 func_150D8E4C(struct Game105FC0State *);
+#endif
+#ifndef PROTO_SKIP_func_150D8FAC
+s32 func_150D8FAC(struct D2F1TrailState *);
 #endif
 #ifndef PROTO_SKIP_func_150D9C7C
 Gfx *func_150D9C7C(u8 *, Gfx *, s16);

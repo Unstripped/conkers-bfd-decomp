@@ -212,7 +212,174 @@ s32 func_150D8E4C(Game105FC0State *arg0) {
     }
     return 1;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_105FC0/func_150D8FAC.s")
+typedef struct D2F1TrailSub {
+    u8 pad0[0x78];
+    u8 mode;
+    u8 pad79[0x11];
+    u16 flags;
+} D2F1TrailSub;
+typedef struct D2F1TrailOwner {
+    s32 active;
+    u8 pad4[0x37];
+    u8 kind;
+    u8 pad3C[0x18E];
+    u8 count;
+    u8 pad1CB[0x151];
+    D2F1TrailSub *sub;
+} D2F1TrailOwner;
+typedef struct D2F1TrailTimer {
+    D2F1TrailOwner *owner;
+    u8 kind;
+    u8 pad5[0xF];
+    Vec3f pos;
+    Vec3f vel;
+    f32 time;
+    u8 pad30[4];
+    f32 ratio;
+    u8 pad38[4];
+    f32 scale;
+    u8 pad40[0xC];
+    u8 flags;
+} D2F1TrailTimer;
+typedef struct D2F1TrailRecord {
+    Vec3f pos;
+    Vec3f vel;
+    f32 unk18;
+    u8 alpha;
+    u8 pad1D[3];
+    f32 unk20;
+} D2F1TrailRecord;
+typedef struct D2F1TrailState {
+    u8 pad0[0x10];
+    Vec3f origin;
+    u8 pad1C[9];
+    u8 capacity;
+    u8 pad26[6];
+    s8 mode;
+    s8 stop;
+    s8 current;
+    u8 pad2F[0x65];
+    D2F1TrailRecord *samples;
+    D2F1TrailTimer *timer;
+} D2F1TrailState;
+extern f32 D_800A0B54;
+extern f32 D_800A0B58;
+extern f32 D_800A0B5C;
+extern f32 D_800A0B60;
+extern f32 D_800A0B64;
+
+s32 func_150D8FAC(D2F1TrailState *arg0) {
+    D2F1TrailTimer *timer;
+    D2F1TrailRecord *samples;
+    D2F1TrailOwner *owner;
+    Vec3f pos;
+    Vec3f vel;
+    f32 mx;
+    f32 my;
+    f32 mz;
+    f32 step;
+    f32 dz;
+    f32 dy;
+    f32 dx;
+    Vec3f dvel;
+    Vec3f curPos;
+    Vec3f curVel;
+    f32 temp;
+
+    timer = arg0->timer;
+    samples = arg0->samples;
+    owner = timer->owner;
+    if (owner->sub->mode != 3 || owner->count <= 0) {
+        func_150D8E1C(arg0);
+    }
+    if (owner->active == 0 || owner->kind != timer->kind) {
+        return 0;
+    }
+    func_150D8B10(owner, &pos);
+    func_150D8B3C(owner, &vel);
+    arg0->origin = pos;
+    if (timer->flags & 1) {
+        u16 flags;
+
+        flags = owner->sub->flags;
+        if (flags & 0x2000) {
+            temp = D_800A0B54;
+            timer->scale += D_800A0B58 * frameDelta;
+            if (temp < timer->scale) {
+                timer->scale = temp;
+            }
+        } else {
+            temp = D_800A0B5C;
+            timer->scale -= D_800A0B60 * frameDelta;
+            if (timer->scale < temp) {
+                timer->scale = temp;
+            }
+        }
+    }
+    timer->ratio += D_800A0B64 * frameDelta;
+    if (1.0f < timer->ratio) {
+        f32 time;
+        f32 mvx;
+        f32 mvy;
+        f32 mvz;
+
+        time = timer->time + frameDelta;
+        temp = 1.0f / timer->ratio;
+        step = time * temp;
+        curPos = timer->pos;
+        curVel = timer->vel;
+        dx = pos.x - timer->pos.x;
+        dy = pos.y - timer->pos.y;
+        dz = pos.z - timer->pos.z;
+        dvel.x = vel.x - timer->vel.x;
+        dvel.y = vel.y - timer->vel.y;
+        dvel.z = vel.z - timer->vel.z;
+        mx = dx * temp;
+        my = dy * temp;
+        mz = dz * temp;
+        mvx = dvel.x * temp;
+        mvy = dvel.y * temp;
+        mvz = dvel.z * temp;
+        do {
+            D2F1TrailRecord *rec;
+
+            rec = &samples[arg0->current];
+            rec->pos = curPos;
+            rec->vel.x = timer->scale * curVel.x;
+            rec->vel.y = timer->scale * curVel.y;
+            rec->vel.z = timer->scale * curVel.z;
+            rec->unk18 = 0.0f;
+            rec->alpha = 0xFF;
+            rec->unk20 = 0.0f;
+            func_150D8D84(&rec->pos, &rec->vel, time);
+            arg0->current++;
+            time -= step;
+            if (arg0->current == arg0->capacity) {
+                arg0->current = 0;
+            }
+            arg0->mode++;
+            if (arg0->current == arg0->stop) {
+                arg0->stop++;
+                if (arg0->stop == arg0->capacity) {
+                    arg0->stop = 0;
+                }
+                arg0->mode--;
+            }
+            curPos.x += mx;
+            curPos.y += my;
+            curPos.z += mz;
+            curVel.x += mvx;
+            curVel.y += mvy;
+            curVel.z += mvz;
+            timer->ratio -= 1.0f;
+        } while (1.0f < timer->ratio);
+        timer->pos = curPos;
+        timer->vel = curVel;
+        timer->time = time;
+    }
+    return 1;
+}
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_105FC0/func_150D942C.s")
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
