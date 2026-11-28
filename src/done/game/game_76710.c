@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game_vec.h"
 
 /*
  * Reviewed source unit: src/game/game_76710.c
@@ -6,7 +7,7 @@
  */
 
 typedef struct Game76710CallArgs {
-    s32 words[9];
+    Vec3f vertices[3];
 } Game76710CallArgs;
 
 s32 func_150AAD98(Game76710CallArgs);
@@ -48,9 +49,7 @@ extern f32 D_800CC214;
 extern f32 D_800CC218;
 extern f32 D_800CC21C;
 
-void func_15049350(Game76710CallArgs args) {
-    f32 x;
-    f32 y;
+void func_15049350(Game76710CallArgs triangle) {
     f32 dx1;
     f32 dy1;
     f32 dz1;
@@ -58,19 +57,20 @@ void func_15049350(Game76710CallArgs args) {
     f32 dy2;
     f32 dz2;
     f32 nx;
+    f32 ny;
+    f32 nz;
 
-    dx1 = *(f32 *)&args.words[0] - *(f32 *)&args.words[3];
-    x = *(f32 *)&args.words[0];
-    dy1 = *(f32 *)&args.words[1] - *(f32 *)&args.words[4];
-    y = *(f32 *)&args.words[1];
-    dz1 = *(f32 *)&args.words[2] - *(f32 *)&args.words[5];
-    dx2 = *(f32 *)&args.words[0] - *(f32 *)&args.words[6];
-    dy2 = *(f32 *)&args.words[1] - *(f32 *)&args.words[7];
-    dz2 = *(f32 *)&args.words[2] - *(f32 *)&args.words[8];
+    dx1 = triangle.vertices[0].x - triangle.vertices[1].x;
+    dy1 = triangle.vertices[0].y - triangle.vertices[1].y;
+    dz1 = triangle.vertices[0].z - triangle.vertices[1].z;
+    dx2 = triangle.vertices[0].x - triangle.vertices[2].x;
+    dy2 = triangle.vertices[0].y - triangle.vertices[2].y;
+    dz2 = triangle.vertices[0].z - triangle.vertices[2].z;
     nx = (dy1 * dz2) - (dz1 * dy2);
+    ny = (-dx1 * dz2) + (dz1 * dx2);
+    nz = (dx1 * dy2) - (dy1 * dx2);
     D_800CC210 = nx;
-    D_800CC214 = (-dx1 * dz2) + (dz1 * dx2);
-    D_800CC218 = (dx1 * dy2) - (dy1 * dx2);
-    D_800CC21C = (*(f32 *)&args.words[2] * ((dx1 * dy2) - (dy1 * dx2))) +
-        ((nx * x) + (((-dx1 * dz2) + (dz1 * dx2)) * y));
+    D_800CC214 = ny;
+    D_800CC218 = nz;
+    D_800CC21C = (nx * triangle.vertices[0].x) + (ny * triangle.vertices[0].y) + (nz * triangle.vertices[0].z);
 }
