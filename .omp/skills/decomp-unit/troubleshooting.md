@@ -97,3 +97,9 @@ then tell running agents not to re-copy from `src`.
   alternate seed when it fixes a target block, record both regional and whole-function
   evidence, and do not claim the remaining diffs are consequences of that block without
   compiling the alternate.
+- `as1probe.py keep` needs a park in `#ifdef NON_MATCHING` form (it fails on `#if 1`);
+  `permute.py run` takes only the permuter directory; `uopt_trace.sh -l 6` prints no adjsave
+  (use `-l 5`); `ringfifo.py sim` can mis-model a function (func_151B8DB0 from record 46):
+  check its queue against the listing before trusting it.
+- `fdiff.sh` compiles a snapshot of the copy under a per-copy lock and deletes the old object
+  first: a failing step (e.g. `unreviewed reference to rodata`) leaves no object to objdump.
