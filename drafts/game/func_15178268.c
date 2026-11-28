@@ -1,4 +1,4 @@
-// func_15178268 (src/game/game_1A5440.c): stage 3: full=47 text=43 reloc=0 shape=34 (325 vs 328 insns, frame 0x90 OK, all stack slots but heading&0xFF spill 32 vs 28 match): named pointer local struct108 *cam = cameras coloured v0 (like target, replaces pad20); last sector test reuses diff (mfc1 v0); one var angle + angleBase=call&0x1F + compound; (u8)heading args; scale as unnamed CSE quotient; left: FP colours/schedule at start (quotient adjsave 3.0 colours f2 first, target f18), addiu a0,-15 in bnez delay slot, epilogue schedule, 3 nops
+// func_15178268 (src/game/game_1A5440.c): stage 3: full=47 text=43 reloc=0 shape=34 (325 vs 328 insns, frame 0x90 OK); R5C round5: FP order is descending adjsave: unnamed quotient cand 252 adj 3.0 (3 refs, 1 live block) coloured first -> f2, target f18 needs adj<=2.0 (live in 2 blocks); heading temploc 0x20 vs 0x1C = target has 1 fewer temp word + 1 more var word (unused f32 local last gives frame 0x98); named scale propagated back; dead 'if (near) {}' between posX/posZ breaks posX memory residency; deadsweep sweep best only 47->46 (if (D_8008CA4C) {})
 #include "game_view.h"
 
 f32 sqrtf(f32);

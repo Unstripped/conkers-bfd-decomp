@@ -249,7 +249,7 @@ void func_151BA468(void *arg0, u8 *arg1, u8 arg2) {
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1E73B0/func_151BA518.s")
-extern void func_151BB0E0(void);
+extern s32 func_151BB0E0();
 
 void func_151BB044(void *arg0) {
     func_1000FA64(0x4A7,
@@ -259,7 +259,142 @@ void func_151BB044(void *arg0) {
                   0x2000, 0x320, 0xC8, (void *)&func_151BB0E0,
                   (s32) arg0, 0, 8, 0);
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1E73B0/func_151BB0E0.s")
+
+typedef struct R5CFxOwner {
+    u8 pad00[0x14];
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 pad20[0x1C];
+    f32 speed;
+    u8 pad40[4];
+    f32 drift;
+    u8 pad48[0x70];
+    f32 gain;
+    u8 padBC[0x10E];
+    u8 active;
+} R5CFxOwner;
+
+typedef struct R5CFx {
+    u8 pad00[2];
+    s16 x;
+    s16 y;
+    s16 z;
+    u8 pad08[8];
+    s32 flags;
+    u8 pad14[4];
+    R5CFxOwner *owner;
+    u32 state;
+    u8 pad20[4];
+    u16 sound;
+} R5CFx;
+
+extern s32 frameTicks;
+s32 func_1000F568(s32, s32);
+s32 func_10010894(void *);
+void func_10010154(u16, void *, s32, s32, s32);
+void func_100111C8(u16);
+f32 fabsf(f32);
+#pragma intrinsic(fabsf)
+
+s32 func_151BB0E0(R5CFx *arg0, s32 arg1, u32 *arg2, s32 arg3, s32 *arg4, s32 arg5, u16 *arg6) {
+    R5CFxOwner *owner;
+    s32 mode;
+    s32 kind;
+    s32 sound;
+    s32 volume;
+    s32 alpha;
+    s32 timer;
+    s32 rising;
+
+    owner = arg0->owner;
+    if (owner != NULL && owner->active != 0) {
+        mode = 0;
+        sound = 0;
+        alpha = (arg0->state >> 8) & 0xFF;
+        timer = (arg0->state >> 16) & 0xFFF;
+        rising = (arg0->state >> 7) & 1;
+        arg0->x = (s32)owner->x;
+        kind = arg0->state & 0x7F;
+        arg0->y = (s32)owner->y;
+        arg0->z = (s32)owner->z;
+        if ((1.0f < owner->speed && owner->drift > 0.0f) || (owner->speed < -1.0f && owner->drift < 0.0f)) {
+            mode = 1;
+        } else if ((5.0f < owner->speed && owner->drift <= 0.0f) || (owner->speed < -5.0f && owner->drift >= 0.0f)) {
+            mode = 2;
+        }
+        if ((mode ^ kind) & 0x7F) {
+            if (((mode ^ kind) & 0x7F & 2) && (mode & 2)) {
+                sound = 0x4A5;
+            } else {
+                sound = func_1000F568(0x4A3, 4);
+                if (mode && mode && mode) {} // FAKE: lowers sound's colour priority below mode's
+            }
+            if (func_10010894(owner) == 0) {
+                func_10010154(sound, owner, 0x6D60, 0x12C, 0x708);
+            }
+            sound = 0;
+        }
+        if (mode != 0 && *arg6 == 0x4A7) {
+            sound = 0x4A8;
+            volume = 0x2EE0;
+        } else if (mode == 0 && (*arg6 == 0x4A9 || *arg6 == 0x4A8)) {
+            sound = 0x4A7;
+            if (*arg6 == 0x4A9) {
+                return 1;
+            }
+            volume = 0x2000;
+        }
+        if (sound != 0) {
+            func_1000FA64(sound, (s32)owner->x, (s32)owner->y, (s32)owner->z, volume, 0x320, 0xC8,
+                          (void *)func_151BB0E0, (s32)owner, mode | 0x12CFF00, 8, 0);
+            goto done; // FAKE: second predecessor of the shared return-1 block (stops as1 hoisting li v0,1 above the entry tests)
+        }
+        if (*arg6 != 0x4A7) {
+            if (timer == 0) {
+                *arg2 = (*arg2 * alpha) >> 8;
+                if (rising != 0) {
+                    alpha += 8;
+                    if (alpha >= 0x100) {
+                        alpha = 0xFF;
+                        timer = (func_150ADA20() & 0x200) + 0x12C;
+                        rising = 0;
+                    }
+                } else {
+                    alpha -= 8;
+                    if (alpha <= 0) {
+                        return 1;
+                    }
+                }
+            } else {
+                timer -= frameTicks;
+                if (timer <= 0) {
+                    timer = 0;
+                    if (*arg6 == 0x4A8) {
+                        func_1000FA64(0x4A9, (s32)owner->x, (s32)owner->y, (s32)owner->z, 0x2EE0, 0x320, 0xC8,
+                                      (void *)func_151BB0E0, (s32)owner, mode | 0x880, 8, 0);
+                        timer = (func_150ADA20() & 0x200) + 0x384;
+                    }
+                }
+            }
+            *arg4 = (s32)(fabsf(owner->speed) * owner->gain * 0.5f);
+        }
+        arg0->state = (rising << 7) | mode | (alpha << 8) | (timer << 16);
+        if (*arg2 == 0 || (arg0->flags & 0x80)) {
+            if (arg0->sound != 0) {
+                func_100111C8(arg0->sound);
+                arg0->sound = 0;
+            }
+            *arg6 = 0;
+            arg0->flags &= ~0x80;
+            *arg2 = 0;
+        }
+        return 0;
+    }
+    done:
+    return 1;
+}
+
 typedef struct Game1E73B0Surface {
     s16 data[9];
 } Game1E73B0Surface;

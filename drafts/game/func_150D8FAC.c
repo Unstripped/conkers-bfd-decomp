@@ -1,21 +1,21 @@
-// func_150D8FAC (src/game/game_105FC0.c): stage 3: full=130 text=136 reloc=4 shape=45 (310 vs 308 insns, frame 0x110 OK): block-scoped limit/time/inv/rec/posp/velp inside the flags/loop blocks, no named mvx/mvy/mvz (3 hoisted products are uopt temps: step lands f2 instead of f16, mv f12/f14/f16); s4=&curPos hoist ok; left: int ring phase +1 (target first temp t6, lhu flags coloured v0), early addiu block (target v1=timer+32/s4 in block A, v0=timer+20 in block B), FP colours, spill slots 136/140 vs 132/136
-typedef struct T2AFxSub {
+// func_150D8FAC (src/game/game_105FC0.c): stage 3: full=106 text=112 reloc=4 shape=78 (310 vs 308 insns, frame 0x118 vs 0x110); R5C round5: block-scoped 'u16 flags = owner->sub->flags' (R5CFx prefix) fixed int ring phase + lhu v0 colouring (first temps t6 t5 t5 t7 now match target); left: frame +8 (3 extra unused temp words between int spills and FP spills), step f2 vs f16 and dvel products f12/f14/f16 vs f2/f12/f14 (step cand bit 153 adj 3.667 coloured before dvel products 217/220/223), early addiu: target v1=timer+32 early/v0=timer+20 in ratio block (swapping curPos/curVel copy order gives that but changes copy order), limit load order in flags arms
+typedef struct R5CFxSub {
     u8 pad0[0x78];
     u8 mode;
     u8 pad79[0x11];
     u16 flags;
-} T2AFxSub;
-typedef struct T2AFxOwner {
+} R5CFxSub;
+typedef struct R5CFxOwner {
     s32 active;
     u8 pad4[0x37];
     u8 kind;
     u8 pad3C[0x18E];
     u8 count;
     u8 pad1CB[0x151];
-    T2AFxSub *sub;
-} T2AFxOwner;
-typedef struct T2AFxTimer {
-    T2AFxOwner *owner;
+    R5CFxSub *sub;
+} R5CFxOwner;
+typedef struct R5CFxTimer {
+    R5CFxOwner *owner;
     u8 kind;
     u8 pad5[0xF];
     Vec3f pos;
@@ -27,16 +27,16 @@ typedef struct T2AFxTimer {
     f32 scale;
     u8 pad40[0xC];
     u8 flags;
-} T2AFxTimer;
-typedef struct T2AFxRecord {
+} R5CFxTimer;
+typedef struct R5CFxRecord {
     Vec3f pos;
     Vec3f vel;
     f32 pad18;
     u8 alpha;
     u8 pad1D[3];
     f32 pad20;
-} T2AFxRecord;
-typedef struct T2AFxState {
+} R5CFxRecord;
+typedef struct R5CFxState {
     u8 pad0[0x10];
     Vec3f origin;
     u8 pad1C[9];
@@ -46,19 +46,19 @@ typedef struct T2AFxState {
     s8 stop;
     s8 current;
     u8 pad2F[0x65];
-    T2AFxRecord *samples;
-    T2AFxTimer *timer;
-} T2AFxState;
+    R5CFxRecord *samples;
+    R5CFxTimer *timer;
+} R5CFxState;
 extern f32 D_800A0B54;
 extern f32 D_800A0B58;
 extern f32 D_800A0B5C;
 extern f32 D_800A0B60;
 extern f32 D_800A0B64;
 
-s32 func_150D8FAC(T2AFxState *arg0) {
-    T2AFxTimer *timer;
-    T2AFxRecord *samples;
-    T2AFxOwner *owner;
+s32 func_150D8FAC(R5CFxState *arg0) {
+    R5CFxTimer *timer;
+    R5CFxRecord *samples;
+    R5CFxOwner *owner;
     Vec3f pos;
     Vec3f vel;
     f32 mx;
@@ -85,7 +85,10 @@ s32 func_150D8FAC(T2AFxState *arg0) {
     func_150D8B3C(owner, &vel);
     arg0->origin = pos;
     if (timer->flags & 1) {
-        if (owner->sub->flags & 0x2000) {
+        u16 flags;
+
+        flags = owner->sub->flags;
+        if (flags & 0x2000) {
             f32 limit;
 
             limit = D_800A0B54;
@@ -107,7 +110,7 @@ s32 func_150D8FAC(T2AFxState *arg0) {
     if (1.0f < timer->ratio) {
         f32 time;
         f32 inv;
-        T2AFxRecord *rec;
+        R5CFxRecord *rec;
         Vec3f *posp;
         Vec3f *velp;
 
