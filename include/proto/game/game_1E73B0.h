@@ -3,6 +3,7 @@
 #define PROTO_GAME_GAME_1E73B0_H
 #include "types.h"
 struct Game1E73B0Owner;
+struct R5CFx;
 #ifndef PROTO_SKIP_func_151B9F00
 void *func_151B9F00(void *, u8, s32);
 #endif
@@ -11,6 +12,9 @@ void func_151BA468(void *, u8 *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151BB044
 void func_151BB044(void *);
+#endif
+#ifndef PROTO_SKIP_func_151BB0E0
+s32 func_151BB0E0(struct R5CFx *, s32, u32 *, s32, s32 *, s32, u16 *);
 #endif
 #ifndef PROTO_SKIP_func_151BB61C
 void func_151BB61C(s32, f32 *, f32 *, u8, s32);

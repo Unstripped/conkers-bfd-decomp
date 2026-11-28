@@ -5,6 +5,7 @@
 #include "game_vec.h"
 struct GameE1280State;
 struct GameE1280TimedObject;
+struct T1CEmitter;
 #ifndef PROTO_SKIP_func_150B3DD0
 void func_150B3DD0(void);
 #endif
@@ -19,6 +20,9 @@ void *func_150B3F5C(u8 *, Vec3f *, s16);
 #endif
 #ifndef PROTO_SKIP_func_150B40E8
 s32 func_150B40E8(struct GameE1280TimedObject *);
+#endif
+#ifndef PROTO_SKIP_func_150B4294
+s32 func_150B4294(struct T1CEmitter *);
 #endif
 #ifndef PROTO_SKIP_func_150B5060
 void func_150B5060(void *);
