@@ -8,8 +8,8 @@ void func_8000F1A8(void);
 #ifndef PROTO_SKIP_func_8000F248
 void func_8000F248(s32);
 #endif
-#ifndef PROTO_SKIP_func_8000F3D0
-s32 func_8000F3D0(u16);
+#ifndef PROTO_SKIP_soundHandleIsActive
+s32 soundHandleIsActive(u16);
 #endif
 #ifndef PROTO_SKIP_func_8000F44C
 s32 func_8000F44C(u16);
@@ -59,14 +59,14 @@ void func_800100E0(void *, void *, s32, void *, void *, s32);
 #ifndef PROTO_SKIP_func_80010344
 s32 func_80010344(u16, void *, u32, s16, u16);
 #endif
-#ifndef PROTO_SKIP_func_80010BE8
-u16 func_80010BE8(u16, s32, u16, u8, s16, u8, u8);
+#ifndef PROTO_SKIP_soundStart
+u16 soundStart(u16, s32, u16, u8, s16, u8, u8);
 #endif
 #ifndef PROTO_SKIP_func_80010E78
 u16 func_80010E78(u16, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_80010F30
-s32 func_80010F30();
+#ifndef PROTO_SKIP_soundStartNew
+s32 soundStartNew();
 #endif
 #ifndef PROTO_SKIP_func_80010F88
 s32 func_80010F88(s32, u16, s16, u8, s32, s32, s32, s32, s32, s32);
@@ -77,20 +77,20 @@ void soundHandleRelease(u16);
 #ifndef PROTO_SKIP_func_8001123C
 void func_8001123C(u16);
 #endif
-#ifndef PROTO_SKIP_func_800112BC
-s32 func_800112BC(s32, s32);
+#ifndef PROTO_SKIP_soundQueueRelease
+s32 soundQueueRelease(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_80011310
-void func_80011310(void);
+#ifndef PROTO_SKIP_soundProcessReleaseQueue
+void soundProcessReleaseQueue(void);
 #endif
-#ifndef PROTO_SKIP_func_8001147C
-s32 func_8001147C(u16);
+#ifndef PROTO_SKIP_soundHandleGetSound
+s32 soundHandleGetSound(u16);
 #endif
 #ifndef PROTO_SKIP_soundListenerPanVolume
 s32 soundListenerPanVolume(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_80011BB8
-void func_80011BB8(void);
+#ifndef PROTO_SKIP_soundFrameUpdate
+void soundFrameUpdate(void);
 #endif
 #ifndef PROTO_SKIP_func_80011E88
 void func_80011E88(s32);
