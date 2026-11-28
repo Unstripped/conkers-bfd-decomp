@@ -1,10 +1,10 @@
-// func_15178268 (src/game/game_1A5440.c): stage 3: full=47 text=43 reloc=0 shape=34 (325 vs 328 insns, frame 0x90 OK); R5C round5: FP order is descending adjsave: unnamed quotient cand 252 adj 3.0 (3 refs, 1 live block) coloured first -> f2, target f18 needs adj<=2.0 (live in 2 blocks); heading temploc 0x20 vs 0x1C = target has 1 fewer temp word + 1 more var word (unused f32 local last gives frame 0x98); named scale propagated back; dead 'if (near) {}' between posX/posZ breaks posX memory residency; deadsweep sweep best only 47->46 (if (D_8008CA4C) {})
+// func_15178268 (src/game/game_1A5440.c): stage 3: full=21 text=21 reloc=0 shape=21 (326 vs 328 insns, frame 0x90 OK); D2A4: final two statements swapped (field10 = D[sector] before flipFlags ^= 0x100) fixes the tail/epilogue nop; 'length = 100.0f / length;' then posX = deltaX * length + x (variable reuse) fixes all FP colours (quotient f18); remaining: length-block schedule (target has a barrier between posY's cvt/add and the deltas: as1probe label at rec 55/56 gives n=328; bc1f nop), addiu a0,-15 order, (u8)heading temp 0x1C vs 0x20, velX/heading reload/store order
 #include "game_view.h"
 
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-typedef struct T2DFollowTarget {
+typedef struct D2A4FollowTarget {
     u8 pad00[0x18];
     s32 x;
     s32 y;
@@ -12,12 +12,12 @@ typedef struct T2DFollowTarget {
     u8 pad24[0xC];
     s16 yOffset;
     s16 radius;
-} T2DFollowTarget;
+} D2A4FollowTarget;
 
-typedef struct T2DFollower {
+typedef struct D2A4Follower {
     u8 pad00[0x10];
     s32 field10;
-    T2DFollowTarget *target;
+    D2A4FollowTarget *target;
     s32 state;
     s16 flipFlags;
     u8 pad1E[2];
@@ -34,7 +34,7 @@ typedef struct T2DFollower {
     u8 turnRate;
     u8 pad3C[8];
     s16 field44;
-} T2DFollower;
+} D2A4Follower;
 
 f32 func_15048A40(u8);
 f32 func_150489B0(u8);
@@ -43,7 +43,7 @@ u32 func_150ADA20();
 extern s32 D_8008CA4C[];
 extern f32 D_800A71E0;
 
-void func_15178268(T2DFollower *arg0) {
+void func_15178268(D2A4Follower *arg0) {
     s32 sector;
     f32 yawCos;
     s32 turnTo;
@@ -64,7 +64,7 @@ void func_15178268(T2DFollower *arg0) {
     f32 radius;
     u8 yaw;
     f32 deltaZ;
-    T2DFollowTarget *target;
+    D2A4FollowTarget *target;
     s32 near;
     s32 absDiff;
 
@@ -83,8 +83,9 @@ void func_15178268(T2DFollower *arg0) {
     deltaZ = posZ - (f32)target->z;
     length = sqrtf(deltaX * deltaX + deltaZ * deltaZ);
     if (length > 100.0f) {
-        posX = deltaX * (100.0f / length) + (f32)target->x;
-        posZ = deltaZ * (100.0f / length) + (f32)target->z;
+        length = 100.0f / length;
+        posX = deltaX * length + (f32)target->x;
+        posZ = deltaZ * length + (f32)target->z;
     }
     dir[0] = posX - (f32)arg0->x;
     dir[2] = posZ - (f32)arg0->z;
@@ -168,6 +169,6 @@ void func_15178268(T2DFollower *arg0) {
             sector = 9;
         }
     }
-    arg0->flipFlags ^= 0x100;
     arg0->field10 = D_8008CA4C[sector];
+    arg0->flipFlags ^= 0x100;
 }
