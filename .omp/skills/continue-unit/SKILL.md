@@ -5,8 +5,8 @@ description: Run the next Conker "continue unit": one session that retires whate
 
 # Conker continue unit
 
-One unit = measure the debt, apply the names queued by the last unit, keep up to 6 subagent slots
-busy on the streams with the most debt, merge each report the moment it lands, close. AGENTS.md rules
+One unit = measure the debt, keep up to 6 subagent slots busy on the streams with the most debt,
+merge each report the moment it lands, apply the queued names in one window at the close. AGENTS.md rules
 always apply (matching build, no game data, build tools only via `tools/dk`). The gate: `tools/dk make -j4`
 exits 0 and prints `build/game-integrated/us/conker.game.us.integrated.bin: OK`, then
 `build/us/original-assets/conker.us.z64: OK`. This skill only allocates work; each stream's procedure
@@ -42,13 +42,13 @@ Fallback checks and `--model` selectors: `skill://cleanup-unit` §0.
    --limit 40`; polish `rank --polish`; types `drafts/cleanup/pending.md`; names `uv run tools/debt.py
    names` ([names.md](names.md)).
 
-## 2. Names window (once per unit, at the close; a left-over queue first, nothing checked out)
+## 2. Names window (once per unit, at the close)
 
-Apply the proposals the last unit queued in `drafts/cleanup/names-queue.md` ([names.md](names.md)
-"Apply"), gate, `carry`, commit, before any worker copies a file: renames touch many files, and a
-copy taken after them never conflicts with them. An empty queue skips this step. Names windows run
-once per unit, at the close (carry cost: issue #1, 3.5-5.6 h under host contention): batch every
-rename of the unit into it.
+Renames touch many files and their carry is slow (issue #1: 3.5-5.6 h per window under host
+contention), so a unit applies names in ONE window, at the close (§5 step 1), when no worker copy
+exists and no types batch is open. During the unit, names proposals are only checked and queued
+(§4). Accepted lines a previous unit left in `drafts/cleanup/names-queue.md` wait for this unit's
+close window too; nothing renames at the start.
 
 ## 3. Slots (rolling, harness cap 6)
 
@@ -62,7 +62,7 @@ own report is enough between full runs):
   near-misses without that diagnosis yield ~0, so stop a file at its stop rule.
 - types: 1 slot while `pending.md` has an unheld item or a names worker wrote a header request
   (mixed-meaning fields: union carve keeping the dominant old name, the dominant rename then goes
-  through a names window so the ledger carries).
+  through the close names window so the ledger carries).
 - the rest split hack / names / polish in proportion to stream debt, at least 1 slot each for a
   stream with debt > 0 and an unexhausted queue item; a stream whose queue is all EXHAUSTED, held or
   blocked gets none, whatever its debt (names slots: one worker per record, per 3-7 neighbouring
@@ -94,12 +94,13 @@ slowest worker. Names yield falls once every file has had a reader: the leftover
 
 Per stream, exactly as its skill says: decomp `skill://decomp-unit/merge.md` + `ledger.py record`;
 hack/polish/types `skill://cleanup-unit` §5 (`tools/merge_record.py`, `MERGE_RECORD_OK`); names
-proposals are not merged: check each against [names.md](names.md) "Check" and apply them with
-`tools/names_window.py` as reports land (one window per 2-4 reports). A types batch whose sites move
+proposals are not merged: check each against [names.md](names.md) "Check" and append accepted ones to
+the queue as reports land; `tools/names_window.py` applies the whole queue once, in the close window
+(§2). A types batch whose sites move
 to new members stales those functions' reviews (carry: `not a pure rename`): one ledger-only
 re-review worker records them before the next window. Every commit passes the gate; a merged file's
-net hacks and cfe warnings never rise. A names window runs only when no worker copy exists anywhere and no types batch is open (a copy
-taken before a rename conflicts with it): run it before dispatching a worker, or when every worker is idle.
+net hacks and cfe warnings never rise. The close window needs no worker copy anywhere and no open types batch (a copy
+taken before a rename conflicts with it).
 `[type]`/`[local]` queue lines have no names_window mode: snapshot, edit, `protos.py gen`,
 `merge_gate.sh --commit ... --stage <headers> - - <srcs>`, then `carry` (typedef and record renames
 carry). A carry gap is a worker-sized tooling fix (patch handed over, applied by the lead in a quiet
@@ -110,8 +111,8 @@ only while no merge lands in the carried files (or from a worktree at the rename
 ## 5. Close (user asks to stop, or every stream's queue is empty/exhausted/held)
 
 1. No new dispatches; merge what lands. Once every worker is idle, in this order: carves the matching
-   rounds left (TU/data splits re-split and touch yaml/symbol files), then the names queue again
-   (step 2: the close is the next quiet window), then cleanup-unit §6 steps 2–5 (carry, knowledge
+   rounds left (TU/data splits re-split and touch yaml/symbol files), then the unit's single names
+   window (§2: the whole queue, split into 2–3 `names_window.py` runs without a deadline if large), then cleanup-unit §6 steps 2–5 (carry, knowledge
    queue, ROADMAP `## Code quality` row from `quality.py report`, `sessions.md` row).
 2. `bash autoresearch.sh` again: record start → end debt and each stream's delta in one row of
    [run-log.md](run-log.md) (keep the last ~10).

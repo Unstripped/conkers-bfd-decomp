@@ -2,8 +2,8 @@
 
 Names debt (`unkXX` field references, `D_` references, `func_` definitions) retires by reference count:
 one rename retires every reference at once, so the stream works by reference count, not by file.
-Research runs in parallel (names workers read code, propose, edit nothing); renames land only in a
-names window (unit start or close, no private copies checked out) because they touch many files.
+Research runs in parallel (names workers read code, propose, edit nothing); renames land only in the
+unit's one names window, at the close (no private copies checked out), because they touch many files.
 
 ## Queue
 
@@ -30,15 +30,13 @@ Per proposal, before appending it to the queue:
 
 ## Queue file (`drafts/cleanup/names-queue.md`, tracked)
 
-One line per accepted proposal, appended by the lead, deleted by the window that applies it:
+One line per accepted proposal, appended by the lead, deleted by the close window that applies it:
 `- [field|global|func] <seg or include/h.h> <Record|-> <old> -> <new> | <evidence, file:line> | <worker>`
 `held:` lines keep an item out of the queue until new evidence arrives.
 
 ## Apply (names window)
 
-1. Nothing checked out: no worker copy, no open types batch (`.scratch/TypesOwner/batch_*/files.txt`).
-   Names workers check out nothing, so a window may run while they work (token renames keep their
-   file:line evidence valid): apply each report's batch as it lands.
+1. Once per unit, in the close window (SKILL.md §2): no worker copy, no open types batch (`.scratch/TypesOwner/batch_*/files.txt`). Names workers check out nothing, so their research may run during the unit; their accepted proposals wait in the queue for the close window.
 2. `base=$(git rev-parse HEAD)`. Fields: all lines in one batch file, `rename.py fields <batch> --dry-run`
    (seconds; refused lines print `REFUSE`), snapshot, then without `--dry-run`. Globals/functions: per line
    `rename.py global|func --dry-run <seg> <old> <new>`, `python3 tools/merge_drafts.py snapshot <every src
