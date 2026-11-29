@@ -91,3 +91,4 @@
 {"type": "unit", "t": "2026-11-29T08:49:44Z", "unit": "2026-11-29: continue unit hack H3", "commit": "5cc298f64723c67c568d8b17037640edcb0e7bf4"}
 {"type": "unit", "t": "2026-11-29T08:53:24Z", "unit": "2026-11-29: cleanup polish recordtypes", "commit": "afb5541bc3144c87c3531785f83dae5ac129af32"}
 {"type": "unit", "t": "2026-11-29T09:39:01Z", "unit": "2026-11-29: continue unit hack H4", "commit": "f3e57345faf64612edbcf0158ea965da928abd4f"}
+{"type": "unit", "t": "2026-11-29T10:38:39Z", "unit": "2026-11-29: continue unit hack H5", "commit": "d09bc986007bb44c04db574ca59d0630d5859de1"}
