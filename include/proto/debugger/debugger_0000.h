@@ -2,7 +2,7 @@
 #ifndef PROTO_DEBUGGER_DEBUGGER_0000_H
 #define PROTO_DEBUGGER_DEBUGGER_0000_H
 #include "types.h"
-struct OSThread_s;
+#include "PR/os_thread.h"
 #ifndef PROTO_SKIP_func_16000000
 void func_16000000(void);
 #endif

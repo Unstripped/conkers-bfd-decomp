@@ -53,19 +53,25 @@ Main mixed units: `src/main/init_3C40.c`, `init_A420.c`, `init_B1B0.c` and `init
 functions are hand-written (`handwritten_asm.json`).
 
 Unlinked sources: `src/game/game_1CFE10.c` (a withdrawn raw collection) is in no splat config;
-its functions live in other units, so `tools/ledger.py rank` ignores it. The `main` asm-only
-functions in `asm/us/38C0.s`, `39B0.s` and `50A0.s` below need a split
-(`skill://decomp-unit/split.md`) before the ledger ranks them.
+its functions live in other units, so `tools/ledger.py rank` ignores it. The former `main` asm-only
+ranges `0x38C0`, `0x39B0` and `0x50A0` are C units since 2026-11-29 (`main/init_38C0`, `init_39B0`,
+`init_50A0`; a varargs stub and two empty functions, incl. the hidden `func_80005298`, written as C).
 
-Pending declaration/rodata work to apply in the same merge as a function's C (2026-11-28):
-`func_151B8DB0` (parked) owns 9 literals at `0x800AA540..0x800AA560`, contiguous with game_1E6260's
-placed pool at `0x800AA564` (move the placement to `0x800AA540`), and needs `game_36680.c:232`
-narrowed to `(void *, u8, u8, s32)`; `func_1507C3E0` owns one switch split into three tables at
-`0x8009B4A0`/`0x8009B5B8`/`0x8009B674` plus `257.0f` at `0x8009B688` (one whole-section placement);
-`func_1502E4C4` (parked) needs `src/done/game/game_6CCB0.c`'s `func_1503F904` to return `s32` (verified
-byte-identical); `func_15112520` (parked) reads `D_80089234` as a function-local static (its data placement
-comes with the match); `func_15110CFC` (`0x800A2F20`) and `func_15111AF4` (`jtbl_800A2F30`) each add a
-range to the `game_13D350` rodata split.
+Pending declaration/data work to apply in the same merge as a function's C (2026-11-29):
+`func_1507C3E0` owns one switch split into three tables at `0x8009B4A0`/`0x8009B5B8`/`0x8009B674`
+plus `257.0f` at `0x8009B688` (one whole-section placement); `func_15110CFC` (`0x800A2F20`) and
+`func_15111AF4` (`jtbl_800A2F30`) each add a range to the `game_13D350` rodata split (the
+`func_15111AF4` draft is at full 4; parked, its `--non-matching` build reports the extent change);
+`func_1509D180` owns `0x8009F0D0..0x8009F1AC` (a const `u8` table, `jtbl_8009F0D4`, `-10000.0f`,
+`20000.0f`) and `func_1506CE6C` owns `0x80099CD8..0x80099D44` (literals around `jtbl_80099CE8`);
+`func_151B118C` reads `0.706f` as a literal (`D_800AA2F0`). Declaration levers: `func_151E0424` needs
+`func_15042E3C`'s first parameter typed as a pointer (`include/game_functions.h`, `game_70200.c`);
+`func_1505C7D8` is declared `s32 func_1505C7D8(s32 *, s32)`; `func_151B03B8` calls
+`func_151D9B8C(u8, f32, u8, s32, f32 *, s16, u8, u8, u8, u8, s32)`. `func_151A2C24` matches only as
+a second TU: its callers pass `func_151A26EC`'s `s16`/`u8` parameters unnarrowed, so
+`game_1CE2F0.c` needs a split before it. `func_800050A0`/`func_800052A0` are text-identical with
+function-local `static u64` (`D_8003B260`, `D_8003BC20`) and wait for a main `.bss` carve (the TU
+owns `.bss` `0x8003B260..0x8003BC28`).
 Draft notes (`python3 tools/drafts.py show game <FUNC>`) hold each near-miss's closest diff; parks
 count as unmatched.
 
@@ -73,10 +79,10 @@ count as unmatched.
 |---|---|--:|---|
 |game|`src/game/camera/camera_camera.c`|8|func_15122C5C, func_15123568, func_15123A54, func_15125DB4, func_15126378, func_151277B0, func_151279A0, func_15128030|
 |game|`src/game/effects/blood.c`|6|func_15134E48 (stage 3), func_15135480, func_15136404, func_15136F50, func_151382E0, func_1513A594|
-|game|`src/game/effects/characterflamethrower.c`|5|func_15195AA8 (stage 5), func_15196748 (stage 5), func_15196B4C (stage 5), func_15198110 (stage 5; needs the 0.8f literal D_800A8AD8 placed), func_1519897C (stage 3)|
+|game|`src/game/effects/characterflamethrower.c`|2|func_15196748 (parked, stage 6, full 2), func_15196B4C (stage 3)|
 |game|`src/game/effects/colourframebuffer.c`|1|func_1515FDA0|
 |game|`src/game/effects/effects_sfx_w1_bee_cavern.c`|1|func_150BE494|
-|game|`src/game/effects/effects_sight.c`|7|func_151C9198 (stage 5), func_151CA6A0 (stage 5), func_151CAD28, func_151CB110 (stage 1), func_151CB5FC (stage 1), func_151CC524 (stage 5), func_151CC840 (stage 3)|
+|game|`src/game/effects/effects_sight.c`|2|func_151CB110 (stage 1), func_151CC840 (stage 3)|
 |game|`src/game/effects/holtenrope.c`|2|func_151B32C8, func_151B3FDC|
 |game|`src/game/effects/light.c`|2|func_15160E30 (stage 6, full=5), func_1516295C (stage 6, full=5)|
 |game|`src/game/effects/pipeexplode.c`|1|func_150B2740|
@@ -125,8 +131,8 @@ count as unmatched.
 |game|`src/game/game_13ABD0.c`|1|func_1510D8C0|
 |game|`src/game/game_13AE20.c`|2|func_1510DA84, func_1510E120|
 |game|`src/game/game_13BB20.c`|1|func_1510E950|
-|game|`src/game/game_13D350.c`|2|func_15110CFC, func_15111AF4|
-|game|`src/game/game_13F9D0.c`|5|func_15112520 (parked, stage 5, full 20; function-local static D_80089234), func_15112A80, func_15113218, func_15114188, func_15114A1C|
+|game|`src/game/game_13D350.c`|2|func_15110CFC (stage 3), func_15111AF4 (stage 6, full 4)|
+|game|`src/game/game_13F9D0.c`|4|func_15112A80, func_15113218, func_15114188, func_15114A1C|
 |game|`src/game/game_142560.c`|1|func_15115368|
 |game|`src/game/game_142A70.c`|3|func_1511575C, func_15115F68, func_15116058|
 |game|`src/game/game_1435C0.c`|1|func_15116110|
@@ -164,7 +170,7 @@ count as unmatched.
 |game|`src/game/game_18A8F0.c`|5|func_1515D6D0, func_1515D914, func_1515E888, func_1515EC78, func_1515FB70|
 |game|`src/game/game_191C30.c`|1|func_15164F0C|
 |game|`src/game/game_193130.c`|1|func_15165C80|
-|game|`src/game/game_1944C0.c`|3|func_15167C58, func_15167E0C, func_15168118|
+|game|`src/game/game_1944C0.c`|1|func_15168118 (parked, stage 4)|
 |game|`src/game/game_197C20.c`|1|func_1516A7B0|
 |game|`src/game/game_197F20.c`|4|func_1516AA70, func_1516B6BC, func_1516C934, func_1516D0CC|
 |game|`src/game/game_19A8B0.c`|3|func_1516D738 (stage 4), func_1516DB90, func_151700D8 (stage 4)|
@@ -197,7 +203,7 @@ count as unmatched.
 |game|`src/game/game_1CA420.c`|1|func_1519D454|
 |game|`src/game/game_1CC440.c`|3|func_1519F1C8, func_1519F7F0, func_1519FE6C|
 |game|`src/game/game_1CDEC0.c`|1|func_151A0C0C|
-|game|`src/game/game_1CE2F0.c`|6|func_151A1010, func_151A11E4 (stage 5-6), func_151A1998 (stage 5), func_151A1FB4 (stage 3), func_151A26EC (stage 6), func_151A2C24 (blocked)|
+|game|`src/game/game_1CE2F0.c`|3|func_151A1010 (stage 4), func_151A1FB4 (stage 3), func_151A2C24 (stage 6; needs a TU split before it)|
 |game|`src/game/game_1D0840.c`|1|func_151A37C0|
 |game|`src/game/game_1D3420.c`|1|func_151A6068|
 |game|`src/game/game_1D3800.c`|1|func_151A6350|
@@ -205,9 +211,8 @@ count as unmatched.
 |game|`src/game/game_1D6E80.c`|1|func_151AABC4|
 |game|`src/game/game_1D9F10.c`|4|func_151ACBD4, func_151AD174, func_151AD92C, func_151AE3A8|
 |game|`src/game/game_1DC150.c`|1|func_151AECA0|
-|game|`src/game/game_1DD500.c`|2|func_151B03B8, func_151B118C|
+|game|`src/game/game_1DD500.c`|2|func_151B03B8 (stage 3), func_151B118C (stage 3)|
 |game|`src/game/game_1E37D0.c`|2|func_151B65D4, func_151B7328|
-|game|`src/game/game_1E6260.c`|1|func_151B8DB0 (parked, stage 5, ring rotated by one; owns 9 literals)|
 |game|`src/game/game_1E6B40.c`|2|func_151B9690, func_151B9964|
 |game|`src/game/game_1E73B0.c`|2|func_151BA084, func_151BA518|
 |game|`src/game/game_1E9A30.c`|2|func_151BC794, func_151BDD8C|
@@ -228,7 +233,7 @@ count as unmatched.
 |game|`src/game/game_2062D0.c`|4|func_151D9014, func_151D9B8C, func_151DB5D0, func_151DBAA8|
 |game|`src/game/game_20AE20.c`|1|func_151DD970|
 |game|`src/game/game_20B0D0.c`|1|func_151DDC20|
-|game|`src/game/game_20BDA0.c`|5|func_151DE8F0 (stage 5), func_151DF574 (stage 5; needs a .bss carve of its function-local statics D_8008FF24..D_8008FF30), func_151E0424 (stage 4), func_151E0B70 (stage 6), func_151E1744 (stage 3)|
+|game|`src/game/game_20BDA0.c`|4|func_151DE8F0 (stage 5), func_151DF574 (stage 4; needs a .bss carve of its function-local statics D_8008FF24..D_8008FF30), func_151E0424 (stage 4), func_151E1744 (stage 3)|
 |game|`src/game/game_20F9A0.c`|9|func_151E2834, func_151E3344, func_151E43DC, func_151E50C8, func_151E565C, func_151E5FF4, func_151E6C1C, func_151E7F60, func_151E81EC|
 |game|`src/game/game_215960.c`|7|func_151E89A0, func_151E966C, func_151EA15C, func_151EB06C (stage 6), func_151EC3E8 (stage 3), func_151EC648 (stage 4), func_151EE184|
 |game|`src/game/game_2D540.c`|1|func_150000B0|
@@ -239,7 +244,6 @@ count as unmatched.
 |game|`src/game/game_33990.c`|5|func_15006590 (stage 2), func_15006BEC (stage 6 parked), func_1500707C (stage 3), func_15007440 (stage 3), func_15007778 (stage 3)|
 |game|`src/game/game_357F0.c`|1|func_15008340|
 |game|`src/game/game_3BA70.c`|1|func_1500E8C0|
-|game|`src/game/game_3C740.c`|1|func_1500F40C|
 |game|`src/game/game_3DF10.c`|1|func_15010A60|
 |game|`src/game/game_3E890.c`|1|func_1501175C|
 |game|`src/game/game_40490.c`|2|func_150130B4, func_15014094|
@@ -249,11 +253,11 @@ count as unmatched.
 |game|`src/game/game_48FD0.c`|2|func_1501BBB8, func_1501C57C|
 |game|`src/game/game_49D30.c`|9|func_1501D348, func_1501E81C (stage 5), func_1501EA18 (stage 3), func_1501EC38, func_15020388 (stage 3), func_15020878, func_15020EC4, func_1502178C (stage 3), func_15022BA4|
 |game|`src/game/game_50D80.c`|6|func_150238D8, func_150241B4, func_150242F8, func_1502460C, func_150265CC, func_15029BB8|
-|game|`src/game/game_58F80.c`|7|func_1502C408, func_1502D824, func_1502DB84 (blocked), func_1502DF38 (stage 3), func_1502E4C4 (parked, stage 4, full 8; needs func_1503F904 -> s32), func_1502F01C, func_1502F9FC|
+|game|`src/game/game_58F80.c`|6|func_1502C408, func_1502D824, func_1502DB84 (blocked), func_1502DF38 (stage 3, full 47), func_1502F01C, func_1502F9FC|
 |game|`src/game/game_5D2C0.c`|2|func_15030468, func_15031FC8|
 |game|`src/game/game_61D10.c`|1|func_15034860|
 |game|`src/game/game_623D0.c`|1|func_15035808 (stage 3)|
-|game|`src/game/game_64120.c`|8|func_15036CE8 (stage 5), func_15037698 (stage 3), func_150379DC (stage 5), func_150380C0 (stage 1), func_15038620, func_1503A08C (stage 5-6), func_1503A678 (stage 6), func_1503A830 (stage 3)|
+|game|`src/game/game_64120.c`|3|func_150379DC (stage 3), func_15038620, func_1503A830 (stage 3)|
 |game|`src/game/game_68C70.c`|2|func_1503B9BC, func_1503CB98|
 |game|`src/game/game_6B280.c`|1|func_1503DDD0|
 |game|`src/game/game_6B320.c`|1|func_1503EB78|
@@ -269,14 +273,13 @@ count as unmatched.
 |game|`src/game/game_7FC10.c`|1|func_150528C8|
 |game|`src/game/game_803A0.c`|1|func_15052F9C|
 |game|`src/game/game_80B80.c`|3|func_150538CC, func_15054F74, func_1505528C|
-|game|`src/game/game_83300.c`|15|func_150562FC (stage 5), func_15056B08, func_15058898 (stage 3), func_1505A9AC, func_1505B9C4 (stage 3), func_1505C1E4 (stage 4), func_1505C7D8 (stage 6), func_1505DADC (stage 6), func_1505E650 (stage 6, full=4; needs a u16 arg1 declaration), func_1505E874 (stage 3), func_1505F298, func_15060F28 (stage 6, full=2), func_150611E8 (stage 2), func_150619A8 (stage 3), func_15062800 (stage 5)|
+|game|`src/game/game_83300.c`|11|func_150562FC (parked, stage 6, full 11), func_15056B08, func_15058898 (stage 3), func_1505A9AC, func_1505B9C4 (stage 3), func_1505C1E4 (stage 4), func_1505C7D8 (stage 6), func_1505E874 (stage 3), func_1505F298, func_150611E8 (stage 2), func_150619A8 (stage 3)|
 |game|`src/game/game_90840.c`|2|func_150642AC, func_15065A5C|
-|game|`src/game/game_981E0.c`|10|func_1506B3B8 (stage 6), func_1506BF5C (stage 5), func_1506C460 (stage 5-6), func_1506CE6C (stage 1), func_1506D584 (stage 5), func_1506E46C (stage 6), func_15070300 (stage 4), func_150721A4 (stage 6), func_15072F10 (stage 4-5), func_15073FA0 (stage 5)|
+|game|`src/game/game_981E0.c`|3|func_1506C460 (stage 5), func_1506CE6C (stage 6), func_15073FA0 (stage 5)|
 |game|`src/game/game_A28B0.c`|6|func_15075650, func_150768DC, func_15077508, func_15078A60, func_15079B30, func_1507AA48|
-|game|`src/game/game_A9820.c`|1|func_1507C3E0 (stage 3, non-leaf frame without jal; placement 0x8009B4A0)|
+|game|`src/game/game_A9820.c`|1|func_1507C3E0 (stage 3, full 100; non-leaf without jal reproduced only by dead loops (FAKE); placement 0x8009B4A0)|
 |game|`src/game/game_A9D90.c`|1|func_1507E1D0|
 |game|`src/game/game_AB760.c`|2|func_1507E2B0, func_1507E7E4|
-|game|`src/game/game_AC030.c`|2|func_1507EFD0, func_1507F640|
 |game|`src/game/game_AE1D0.c`|1|func_15080D20|
 |game|`src/game/game_AEB40.c`|6|func_15081E78, func_150825C0, func_15082A44, func_15083AC8, func_15084044, func_15084558|
 |game|`src/game/game_B21B0.c`|2|func_15084D70, func_15085430 (stage 4 parked)|
@@ -289,7 +292,7 @@ count as unmatched.
 |game|`src/game/game_C8950.c`|2|func_1509BE40, func_1509BFB0|
 |game|`src/game/game_C98F0.c`|1|func_1509C440|
 |game|`src/game/game_C9EC0.c`|1|func_1509CE64|
-|game|`src/game/game_CA630.c`|2|func_1509D180, func_1509DBBC|
+|game|`src/game/game_CA630.c`|1|func_1509D180 (stage 5, full 10)|
 |game|`src/game/game_CCD00.c`|2|func_1509F850 (stage 5), func_1509FE0C|
 |game|`src/game/game_CD5A0.c`|1|func_150A00F0|
 |game|`src/game/game_CDE80.c`|6|func_150A09D0, func_150A11C4, func_150A1DA0, func_150A24C0, func_150A25D4, func_150A2E4C|
@@ -320,17 +323,14 @@ count as unmatched.
 |game|`src/game/game_F4D20.c`|1|func_150C79BC|
 |game|`src/game/game_F52B0.c`|1|func_150C7E00|
 |game|`src/game/game_F5D80.c`|4|func_150C88D0, func_150C8A68, func_150C8DB8, func_150CA150|
-|game|`src/game/game_F8590.c`|1|func_150CB1F4|
 |game|`src/game/game_F9430.c`|1|func_150CBF80|
 |game|`src/game/game_FB600.c`|1|func_150CE150|
 |game|`src/game/game_FBBF0.c`|1|func_150CE740|
 |game|`src/game/game_FC9E0.c`|1|func_150CF800|
 |game|`src/game/game_FD1D0.c`|2|func_150D01A0, func_150D0534|
 |game|`src/game/game_FE9E0.c`|1|func_150D1530|
-|main|`asm/us/38C0.s`|1|func_800038C0 (uninventoried)|
-|main|`asm/us/39B0.s`|1|func_800039B0 (uninventoried)|
-|main|`asm/us/50A0.s`|5|func_800050A0 (uninventoried), func_800051C8 (uninventoried), func_800051E8 (uninventoried), func_80005218 (uninventoried), func_800052A0 (uninventoried)|
 |main|`src/main/init_3C40.c`|1|func_80003C6C|
+|main|`src/main/init_50A0.c`|2|func_800050A0, func_800052A0 (stage 6, text-identical; need the `.bss` carve above)|
 |main|`src/main/init_A420.c`|2|soundComputePanGain, soundComputePanGainOnPath|
 |main|`src/main/init_B1B0.c`|1|func_8000CEAC|
 |main|`src/main/init_EB00.c`|1|func_80010630|

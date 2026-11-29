@@ -5,13 +5,13 @@
 #include "game_vec.h"
 struct Game1BF090Packed;
 #ifndef PROTO_SKIP_func_15191BE0
-s32 func_15191BE0(u8 *, Vec3i *, u8, f32, f32, s16, f32, f32, s16, s16, u8, u8, f32, f32, f32, u8, u8, s32);
+s32 func_15191BE0(u8 *, Vec3f *, u8, f32, f32, s16, f32, f32, s16, s16, u8, u8, f32, f32, f32, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15191D54
 void func_15191D54(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1519203C
-void *func_1519203C(Vec3i *, Vec3i *, f32, s32, s32, s32, f32, s32, f32, struct Game1BF090Packed *, s32, s32, s32);
+void *func_1519203C(Vec3f *, Vec3f *, f32, s16, s32, u8, f32, s32, f32, struct Game1BF090Packed *, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15192308
 s32 func_15192308(s32, s32);

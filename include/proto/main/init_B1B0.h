@@ -40,7 +40,7 @@ s32 func_8000BAFC(s32, s32, f32, f32, f32);
 s32 func_8000BBE8(s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_8000BC28
-s32 func_8000BC28(s32, s32, s32, s32);
+s32 func_8000BC28(s32, u8, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_8000BCBC
 s32 func_8000BCBC(s32, s32, f32, f32, f32);

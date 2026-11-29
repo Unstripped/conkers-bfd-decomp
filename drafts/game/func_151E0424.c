@@ -1,5 +1,9 @@
-// func_151E0424 (src/game/game_20BDA0.c): stage 4: full=145 text=144 reloc=12 shape=60; structure matches except regalloc/frame. locals shade(also y),fade(also i),count,sel(4th),sum,item(early var a1),step(f32),alpha(8th); sel=item copy leaves sel uncoloured like target. Remaining: frame 88 vs 80 (extra word), shade s2/fade s1/const -1 s0 vs target s0/s2/s1, missing hoisted lui s3 (count lda) in first beqz delay slot, D_800AB84C lda hoisted+spilled in label loop (target per-call lui/addiu), tail (-1-item)*4 folds to -4 offset (target subu with -1 reg; byte-pointer spelling nearer). Tried decl-order perms, narrow sel types, arg casts.
+// func_151E0424 (src/game/game_20BDA0.c): stage 4: full=35 text=32 reloc=3 shape=16 (D3Z, was 145; insn 463 vs 464, frame 0x50 matches) -- measured with D3Zfunc_15042E3C(void *, ...) standing in for func_15042E3C (LEVER: pointer first param; with (s32) cast the &D_800AB84C cvt is PRE-hoisted+spilled -> frame 0x58). Fixes: separate loop x local (shade s0/fade s2/ptr+(-1) s1 now match), shade=base copy inside the outer if (move s0 in bb1), count load before the 3 sb zero stores, tail temp v with D_8008FEC4[(-v - 1) << 2] (separate -1 web, li t2,-1), modeOptions symbol (was D_800E0BE0), D_800AB68C via forward struct (file's typedef is below). Remaining: v0/v1 swap (target: D_800E0A94 ucvt CSE v1, lda D_800E0A95 v0, alpha&0xFF v1 -> lda must colour before the ucvt (adj 1.0 vs 1.5)); lui s3 %hi(D_8008FE9B) as1-XBB-hoisted into the first beqz slot (mine beqzl/lw ra); alpha piece in v1 across the D_8008FE2C toggle call block (target lw v1,0x30(sp) + sw v1 in jal slot)
+/* LEVER (D3Z): func_15042E3C's first parameter must be a pointer (void * / char *), not s32: the (s32) cast makes
+   a 'cvt s32 Adt' expression that uopt PRE-hoists out of the loop and spills (frame 0x58 vs 0x50); D3Zfunc_15042E3C stands
+   in for it here (text-only test, reloc differs). With the s32 header prototype this draft scores ~full 100+. */
 void func_151E22BC(void);
+void D3Zfunc_15042E3C(void *, ...);
 extern s8 D_8008FDA0;
 extern s8 D_8008FDC4;
 extern s8 D_8008FDDC;
@@ -8,15 +12,16 @@ extern s8 D_8008FE40;
 extern s8 D_8008FE9B[];
 extern s8 D_8008FE9C[];
 extern s8 D_8008FEC4[];
-extern s16 D_800AB68C[];
+struct Game20BDA0G20BRec;
+extern struct Game20BDA0G20BRec D_800AB68C[];
 extern s8 D_800AB691[];
 extern u8 D_800AB844[];
 extern u8 D_800AB848[];
 extern u8 D_800AB84C[];
 extern f32 D_800AB990;
-extern volatile s8 D_800E0BE0[];
-extern s8 D_800E0B8C;
-extern s8 D_800E0B90;
+extern volatile s8 modeOptions[];
+extern u8 D_800E0B8C;
+extern s8 D_800E0B90[];
 
 void func_151E0424(void) {
     s32 shade;
@@ -27,9 +32,13 @@ void func_151E0424(void) {
     s32 item;
     f32 step;
     s32 alpha;
+    s32 x;
+    s32 base;
+    s32 v;
 
-    shade = D_800E0A94;
+    base = D_800E0A94;
     if (*(s8 *)(D_8008FDD4 + 0x2C) != 0) {
+        shade = base;
         if (D_800E0A96 != -1) {
             *(u16 *)(D_8008FDD4 + 0x20) &= 0xFFDF;
             fade = D_800E0A95 - (frameTicks << 5);
@@ -61,10 +70,10 @@ void func_151E0424(void) {
                 alpha = 0xFF;
             }
         }
+        count = D_8008FE9B[*(s8 *)(D_8008FDD4 + 0x2C)];
         D_8008FDA0 = 0;
         D_8008FDC4 = 0;
         D_800E0B8C = 0;
-        count = D_8008FE9B[*(s8 *)(D_8008FDD4 + 0x2C)];
         if (*(u16 *)(D_8008FDD4 + 0x20) & 0xC) {
             D_8008FE2C = 1 - D_8008FE2C;
             func_10010F30(0x62D, 0x4650, 0x40, 0, 0);
@@ -102,15 +111,15 @@ void func_151E0424(void) {
         }
         D_8008FDD4[0x42] = item + sum;
         if (count != 5) {
-            shade = 0x8C - ((count * 0x1C) >> 1);
+            x = 0x8C - ((count * 0x1C) >> 1);
             for (fade = 0; fade < count; fade++) {
-                func_150432FC(0x53, shade);
-                item = D_800AB68C[(sum + fade) * 5];
+                func_150432FC(0x53, x);
+                item = *(s16 *)((u8 *)D_800AB68C + (sum + fade) * 10);
                 if (fade == sel && D_8008FE2C == 0) {
                     item += 1;
                 }
-                func_15042E3C((s32)D_800AB84C, item);
-                shade += 0x1C;
+                D3Zfunc_15042E3C(D_800AB84C, item);
+                x += 0x1C;
             }
         } else {
             step = (f32)frameTicks * D_800AB990;
@@ -133,12 +142,12 @@ void func_151E0424(void) {
             *(u16 *)(D_8008FDD4 + 0x20) &= 0xFFDF;
             if (D_8008FE2C == 0) {
                 D_800E0A96 = 4;
-                D_800E0BE0[0] = *(s8 *)(D_8008FDD4 + 0x41);
-                item = D_800AB691[*(s8 *)(D_8008FDD4 + 0x42) * 10];
-                if (item < 0) {
-                    D_800E0B90 = *(s8 *)((u8 *)D_8008FEC4 + (-1 - item) * 4);
+                ((s8 *)modeOptions)[0] = *(s8 *)(D_8008FDD4 + 0x41);
+                v = D_800AB691[*(s8 *)(D_8008FDD4 + 0x42) * 10];
+                if (v < 0) {
+                    D_800E0B90[0] = D_8008FEC4[(-v - 1) << 2];
                 } else {
-                    D_800E0B90 = 0;
+                    D_800E0B90[0] = 0;
                 }
                 D_8008FE40 = 1;
             } else {

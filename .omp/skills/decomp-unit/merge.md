@@ -61,11 +61,11 @@ tools/merge_gate.sh --commit "<Seg>: match N/T <file> functions" [--stage <path>
   `tools/objdiff.sh` the file, gate, then message every running agent on that file.
 - A file created by a mid-unit TU split has no `expected/` object: `snapshot` it, gate with `touch` +
   `tools/dk make -j4`, commit by hand, then `tools/dk make expected`.
-- A match owning `.rodata` (C literals, a `switch` table) needs its unit's reviewed placement in
-  `config/<seg>/us-rodata.ld` (evidence: `docs/evidence/data-layout/`); a placed game unit gaining a
-  pool elsewhere also needs a `scripts/split_game_rodata.py` `LAYOUTS` range and `GAME_SPLIT_RODATA_OBJS`
-  entry (`docs/evidence/data-layout/game_rodata_literal_sub_pools.md`). `--stage` those files and
-  apply the edits only in the same merge as the src file (alone they shift the image).
+- A match owning `.rodata`/`.data` (C literals, a `switch` table, an initialised function-local static) needs a
+  reviewed INFO placement in `config/<seg>/us-rodata.ld` (evidence note in `docs/evidence/data-layout/`), its
+  owner in `config/data/us.json` (else `data-splits-check` fails) and, for a discontiguous pool, a
+  `scripts/split_game_rodata.py` `LAYOUTS` range + Makefile `GAME_SPLIT_RODATA_OBJS`. `--stage` them in the src file's
+  own merge; merge_gate merges src and copies them only once it holds the lease: merge src by hand first.
 
 ## When a merge fails
 

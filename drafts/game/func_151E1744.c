@@ -1,4 +1,4 @@
-// func_151E1744 (src/game/game_20BDA0.c): stage 3: full=442 text=433 reloc=12 shape=202 (deadsweep); 704 vs 720 insns, frame 224 vs 200. Structure matches target (non-unrolled sltu loops via 'i=0; if (n>0) do{..i++;}while(&a[i]<&a[n])', mem-resident n/p/a8(u8), struct RGB idx). Remaining: regalloc: p gets s6 (target memory), D_800E0C00 address web takes s4 (target t3, columns in s4), columns s5, ra var in t5 (target $ra), extra s5/s6 saves; main-loop bnel vs slt+bnezl; const-3 multu hoist missing. Tried permuter (no progress), decl-order perms (no effect), p removal (worse), index/ptr final loop (worse).
+// func_151E1744 (src/game/game_20BDA0.c): stage 3: full=442 text=433 reloc=12 shape=202 (unchanged; D3Z only fixed D_800E0B94 -> menuState so it compiles; target also uses D_800AB691 and D_8008FE54 symbols). 704 vs 720 insns, frame 224 vs 200. func_15042E3C pointer-param lever tested: no text change here. Prior notes: p s6 (target memory), D_800E0C00 address web s4, ra var t5, main-loop bnel vs slt+bnezl, const-3 multu hoist.
 extern s8 D_8008FDC4;
 extern s8 D_800AB710[][12];
 typedef struct G20_1744Rgb {
@@ -240,7 +240,7 @@ void func_151E1744(void) {
     i = 0;
     if (alpha == 0xFF) {
         if (*(u16 *)(p + 0x20) & 0x10) {
-            D_800E0B94 = 7;
+            menuState = 7;
             D_800E0A88 = func_151E4314;
             D_8008FD74 = 8;
             sound = 0x500;

@@ -2,6 +2,17 @@
 #ifndef PROTO_MAIN_INIT_50A0_H
 #define PROTO_MAIN_INIT_50A0_H
 #include "types.h"
+#include "PR/os_message.h"
+struct D3ESchedulerClient;
+#ifndef PROTO_SKIP_func_800051C8
+void func_800051C8(struct D3ESchedulerClient *, OSMesgQueue *);
+#endif
+#ifndef PROTO_SKIP_func_800051E8
+void func_800051E8(void);
+#endif
+#ifndef PROTO_SKIP_func_80005218
+void func_80005218(void);
+#endif
 #ifndef PROTO_SKIP_func_80005298
 void func_80005298(void);
 #endif

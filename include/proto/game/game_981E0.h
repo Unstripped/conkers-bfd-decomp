@@ -54,6 +54,9 @@ void func_1506B370(void);
 #ifndef PROTO_SKIP_func_1506B3B0
 void func_1506B3B0(void);
 #endif
+#ifndef PROTO_SKIP_func_1506B3B8
+void func_1506B3B8(void);
+#endif
 #ifndef PROTO_SKIP_func_1506B4EC
 void func_1506B4EC(void);
 #endif
@@ -162,6 +165,9 @@ void func_1506BEDC(void);
 #ifndef PROTO_SKIP_func_1506BF1C
 void func_1506BF1C(void);
 #endif
+#ifndef PROTO_SKIP_actorCmdPlaySound
+void actorCmdPlaySound(void);
+#endif
 #ifndef PROTO_SKIP_func_1506C32C
 void func_1506C32C(void);
 #endif
@@ -185,6 +191,9 @@ void func_1506D538(void);
 #endif
 #ifndef PROTO_SKIP_func_1506D570
 void func_1506D570(void);
+#endif
+#ifndef PROTO_SKIP_func_1506D584
+void func_1506D584(void);
 #endif
 #ifndef PROTO_SKIP_func_1506D6B4
 void func_1506D6B4(void);
@@ -266,6 +275,9 @@ void func_1506E0EC(void);
 #endif
 #ifndef PROTO_SKIP_func_1506E2CC
 void func_1506E2CC(void);
+#endif
+#ifndef PROTO_SKIP_func_1506E46C
+s32 func_1506E46C(u8 *, s32 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1506E5FC
 void func_1506E5FC(void);
@@ -525,6 +537,9 @@ void func_150701F4(s32);
 #ifndef PROTO_SKIP_func_15070224
 void func_15070224(s32);
 #endif
+#ifndef PROTO_SKIP_func_15070300
+void func_15070300(s32);
+#endif
 #ifndef PROTO_SKIP_func_15070690
 void func_15070690(s32);
 #endif
@@ -702,6 +717,9 @@ void func_15071FB0(void);
 #ifndef PROTO_SKIP_func_15071FDC
 void func_15071FDC(void);
 #endif
+#ifndef PROTO_SKIP_func_150721A4
+void func_150721A4(void);
+#endif
 #ifndef PROTO_SKIP_findFirstOwnedActor
 void *findFirstOwnedActor(void *);
 #endif
@@ -791,6 +809,9 @@ void func_15072EC0(void);
 #endif
 #ifndef PROTO_SKIP_func_15072EF4
 void func_15072EF4(void);
+#endif
+#ifndef PROTO_SKIP_func_15072F10
+void func_15072F10(void);
 #endif
 #ifndef PROTO_SKIP_func_1507304C
 void func_1507304C(void);

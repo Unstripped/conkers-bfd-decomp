@@ -1,4 +1,4 @@
-// func_15111AF4 (src/game/game_13D350.c): stage 6 (parked NON_MATCHING in .scratch/D3C/game_13D350.c): full=6 text=4 reloc=2 shape=6; same insn count/frame/registers. Remaining: (1) yaw (param 0x1F4) reload lwc1 f2,500(sp) must sit before the bne of the currentLevel==0x41 test (uopt emits rlod after fjp in the then-block; as1probe swap 129 fixes it; switch/ternary-fov/scope variants no help), (2) colour if: target fills the bne delay slot from the else-arm move v0,s0 and the then-arm keeps its own (crafted ugen stream with move before bne + no else move matches; shared cmd vars, labels, livereg, .loc deletions do not). reloc=2 = own jtbl_800A2F30 (6 words). Key spellings: _SHIFTL colour/TLUT/gSPTexture/G_TRI1-first tris, tex+pal operand order, start temp, count after table, vtx before first/lastKind.
+// func_15111AF4 (src/game/game_13D350.c): stage 6: full=4 text=2 reloc=2 shape=4 (D3Z; was 6). Colour if FIXED with 2 FAKE no-code CFG nodes: env = arg0 before the if needs its own uopt block (R2 = arg0-in-v0 is live in the E7 block, so env defined there cannot get v0): '{ env; do {} while (0); env = arg0;' ; and FC-else cmd def/use split by 'do {} while (0)' so its adjsave 3.0 -> 1.5 ties env (lower bit wins -> env v0, FC v1). goto L; L: splits too but its .lab blocks as1 hoisting the F2 constant (lui t0) to the E7 block. Remaining: yaw lwc1 f2,500(sp) before bne 0x41 = needs yaw appearance in the test block (bb5) AND the else-if call path out of the range (target reloads at join, no save around func_15110544); dead loop 'j=0 (earlier block); while (j) { j = yaw < 0.0f; }' puts l.s right but colours yaw across the call (36). Late-folded self stores (yaw*1.0f, yaw+=0, -(-yaw), t=yaw;yaw=t) all removed or add code. uopt source notes in .scratch/D3Z/notes.txt
 typedef struct D3CEntry {
     u16 width;
     u16 height;
@@ -84,12 +84,13 @@ Game13D350Command *func_15111AF4(Game13D350Command *arg0, f32 x, f32 y, f32 z, f
     colour[1] = ((u8 *)levelSettings)[6];
     colour[2] = ((u8 *)levelSettings)[7];
     { Game13D350Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
+    { Game13D350Command *env; do {} while (0); env = arg0; // FAKE
     if (colour[0] + colour[1] + colour[2] == 0x2FD) {
         { Game13D350Command *command = arg0++; command->w0 = 0xFCFFFFFF; command->w1 = 0xFFFCF279; }
     } else {
-        { Game13D350Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(colour[0], 24, 8) | _SHIFTL(colour[1], 16, 8) | _SHIFTL(colour[2], 8, 8) | _SHIFTL(0xFF, 0, 8); }
-        { Game13D350Command *command = arg0++; command->w0 = 0xFC129A25; command->w1 = 0xFF37FFFF; }
-    }
+        arg0++; env->w0 = 0xFB000000; env->w1 = _SHIFTL(colour[0], 24, 8) | _SHIFTL(colour[1], 16, 8) | _SHIFTL(colour[2], 8, 8) | _SHIFTL(0xFF, 0, 8);
+        { Game13D350Command *command = arg0++; do {} while (0); command->w0 = 0xFC129A25; command->w1 = 0xFF37FFFF; } // FAKE
+    } }
     { Game13D350Command *command = arg0++; command->w0 = 0xEF08AC0F; command->w1 = 0x0F0A4004; }
     { Game13D350Command *command = arg0++; command->w0 = 0xF5500000; command->w1 = 0x07000000; }
     { Game13D350Command *command = arg0++; command->w0 = 0xF5481000; command->w1 = 0x00080200; }

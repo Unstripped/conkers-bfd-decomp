@@ -3,13 +3,13 @@
 #define PROTO_GAME_GAME_12C1E0_H
 #include "types.h"
 #ifndef PROTO_SKIP_func_150FED30
-void func_150FED30(f32 *, s32, s32);
+void func_150FED30(f32 *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150FEFD0
-void func_150FEFD0(void *, s16, void *);
+void func_150FEFD0(void *, s16, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_150FF084
-void func_150FF084(u8 *, s32, s32);
+void func_150FF084(u8 *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150FF288
 s32 func_150FF288(void *);

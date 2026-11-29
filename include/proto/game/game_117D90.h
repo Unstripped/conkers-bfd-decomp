@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_117D90_H
 #define PROTO_GAME_GAME_117D90_H
 #include "types.h"
+struct Game117D90Object;
 #ifndef PROTO_SKIP_func_150EA8E0
 void func_150EA8E0(s32);
 #endif
@@ -9,6 +10,6 @@ void func_150EA8E0(s32);
 void func_150EA904(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150EA944
-void func_150EA944(void *);
+void func_150EA944(struct Game117D90Object *);
 #endif
 #endif

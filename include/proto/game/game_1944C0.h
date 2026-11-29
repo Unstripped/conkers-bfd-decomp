@@ -5,6 +5,7 @@
 struct Game168870State;
 struct Game1944C0Command;
 struct Game1944C0EffectB8;
+struct Game1944C0MovingEffect;
 struct Game1944C0RenderState;
 struct Game1944C0State;
 #ifndef PROTO_SKIP_func_15167010
@@ -36,6 +37,9 @@ void func_15167B44(void *);
 #endif
 #ifndef PROTO_SKIP_func_15167D84
 void *func_15167D84(void *, s32, s32, s8, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_15167E0C
+void func_15167E0C(struct Game1944C0MovingEffect *);
 #endif
 #ifndef PROTO_SKIP_func_1516865C
 void func_1516865C(u8 *, u8, u8, u8, u8);

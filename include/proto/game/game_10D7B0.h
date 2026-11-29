@@ -15,6 +15,6 @@ void func_150E03F8(f32, f32, f32, f32, f32, f32, void *);
 void func_150E05F8(void *);
 #endif
 #ifndef PROTO_SKIP_func_150E06D8
-void func_150E06D8(void *, s32, u8, s32);
+void func_150E06D8(void *, u8, u8, s32);
 #endif
 #endif

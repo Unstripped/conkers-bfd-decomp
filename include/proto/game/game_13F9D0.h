@@ -2,11 +2,15 @@
 #ifndef PROTO_GAME_GAME_13F9D0_H
 #define PROTO_GAME_GAME_13F9D0_H
 #include "types.h"
+struct D2B3Head;
 struct Game13F9D0Command;
 struct Game13F9D0Entry;
 struct Game13F9D0Model;
 struct Game13F9D0MovingActor;
 struct Game13F9D0SoundEntry;
+#ifndef PROTO_SKIP_func_15112520
+void func_15112520(struct D2B3Head *);
+#endif
 #ifndef PROTO_SKIP_func_15113180
 void func_15113180(void);
 #endif

@@ -8,6 +8,9 @@ s32 func_150CB0E0(f32 *, void *, s32, u8);
 #ifndef PROTO_SKIP_func_150CB1E0
 s32 func_150CB1E0(s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_150CB1F4
+void func_150CB1F4(void *, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_150CB7CC
 s32 func_150CB7CC(void *);
 #endif

@@ -9,4 +9,7 @@ s32 func_1509D780(s32, u8 *);
 #ifndef PROTO_SKIP_func_1509D8FC
 s32 func_1509D8FC(s32, s32, struct GameCA630Input *);
 #endif
+#ifndef PROTO_SKIP_func_1509DBBC
+s32 func_1509DBBC(s32, s32, s32);
+#endif
 #endif

@@ -14,18 +14,18 @@ future goal and does not currently gate progress.
 ## Project progress
 
 <!-- progress:start -->
-**Overall: 64.35%** of code bytes matched (1,349,920 / 2,097,932 bytes, 4,959 / 5,514 functions; 351 SDK library functions excluded)
+**Overall: 65.89%** of code bytes matched (1,382,304 / 2,097,904 bytes, 5,003 / 5,515 functions; 351 SDK library functions excluded)
 
 `██████████████████████████░░░░░░░░░░░░░░`
 
-**Data: 67.50%** of initialised data bytes (.data + .rodata) are C, ROM-extracted (`tools/data_inc.py`) or handwritten-asm data (14,624 / 21,664 bytes)
+**Data: 68.25%** of initialised data bytes (.data + .rodata) are C, ROM-extracted (`tools/data_inc.py`) or handwritten-asm data (15,136 / 22,176 bytes)
 
 | Segment | Contents | Progress | C bytes | Handwritten bytes | Matched / total bytes | Functions | Data |
 |---|---|---|--:|--:|--:|--:|--:|
-| `main` | main executable | `██████████████████░░` 89.6% | 48,500 | 9,936 | 58,436 / 65,224 | 224 / 236 | 3.5% (176 / 5,056) |
+| `main` | main executable | `██████████████████░░` 90.0% | 48,752 | 9,936 | 58,688 / 65,212 | 230 / 237 | 3.5% (176 / 5,056) |
 | `debugger` | US debugger image | `████████████████████` 100.0% | 13,888 | 152 | 14,040 / 14,040 | 42 / 42 | 100.0% (4,720 / 4,720) |
-| `game` | RZIP game code (0x15000000) | `█████████████░░░░░░░` 63.3% | 1,235,524 | 41,920 | 1,277,444 / 2,018,668 | 4,693 / 5,236 | 81.8% (9,728 / 11,888) |
-| **Total** |  | `█████████████░░░░░░░` 64.3% | 1,297,912 | 52,008 | 1,349,920 / 2,097,932 | 4,959 / 5,514 | 67.5% (14,624 / 21,664) |
+| `game` | RZIP game code (0x15000000) | `█████████████░░░░░░░` 64.9% | 1,267,656 | 41,920 | 1,309,576 / 2,018,652 | 4,731 / 5,236 | 82.6% (10,240 / 12,400) |
+| **Total** |  | `█████████████░░░░░░░` 65.9% | 1,330,296 | 52,008 | 1,382,304 / 2,097,904 | 5,003 / 5,515 | 68.3% (15,136 / 22,176) |
 <!-- progress:end -->
 
 Numbers come from `tools/dk python3 tools/progress.py --readme` on a matching

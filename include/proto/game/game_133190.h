@@ -64,10 +64,10 @@ void func_15106F24(struct Game133190Object *);
 void func_15106F50(struct Game133190Object *, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15106F98
-s32 func_15106F98(Vec3i *, Vec3i *, s32, struct Game133190FourTriples *, s32, u8, u8, s32);
+void *func_15106F98(Vec3i *, Vec3i *, s32, struct Game133190FourTriples *, f32, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151070F8
-void func_151070F8(s32, s16, s16, f32);
+void func_151070F8(void *, s16, s16, f32);
 #endif
 #ifndef PROTO_SKIP_func_151072BC
 void func_151072BC(struct Game133190Spawner *);

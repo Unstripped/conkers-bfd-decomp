@@ -7,6 +7,7 @@ struct Game83300Actor;
 struct Game83300ActorLink;
 struct Game83300MorphObject;
 struct Game83300State585F0;
+struct Game83300SwapActor;
 #ifndef PROTO_SKIP_func_15055E50
 void func_15055E50(u8 *, s32);
 #endif
@@ -109,6 +110,9 @@ void func_1505D5D0(void *, void *, f32, f32, f32, f32, f32, s32, f32, f32, f32, 
 #ifndef PROTO_SKIP_func_1505D6F0
 void func_1505D6F0(u8 *, s32);
 #endif
+#ifndef PROTO_SKIP_func_1505DADC
+s32 func_1505DADC();
+#endif
 #ifndef PROTO_SKIP_func_1505DDA8
 s8 func_1505DDA8(void *, s32, u16, f32);
 #endif
@@ -123,6 +127,9 @@ void func_1505E060(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1505E0C4
 void func_1505E0C4(struct Game83300Actor *, u16 *, u8 *, s32, s32, s32, s32, f32, f32, f32, f32, s32);
+#endif
+#ifndef PROTO_SKIP_func_1505E650
+void func_1505E650(struct Game83300Actor *, u16, f32, f32, f32, f32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1505E7CC
 u32 func_1505E7CC(s32, void *);
@@ -160,6 +167,9 @@ void func_15060BE0(struct127 *);
 #ifndef PROTO_SKIP_func_15060D54
 void func_15060D54(struct Game83300ActorLink *);
 #endif
+#ifndef PROTO_SKIP_func_15060F28
+void func_15060F28(u8 *, s32);
+#endif
 #ifndef PROTO_SKIP_func_150615DC
 void func_150615DC(void *);
 #endif
@@ -183,6 +193,9 @@ void func_150626EC(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150627D4
 void func_150627D4(void *);
+#endif
+#ifndef PROTO_SKIP_func_15062800
+void func_15062800(struct Game83300SwapActor *, struct Game83300SwapActor *);
 #endif
 #ifndef PROTO_SKIP_func_15062AC4
 void func_15062AC4(void *);

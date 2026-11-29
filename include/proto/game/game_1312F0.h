@@ -4,6 +4,6 @@
 #include "types.h"
 #include "game_vec.h"
 #ifndef PROTO_SKIP_func_15103E40
-void func_15103E40(s32, s32, Vec3f *, u8, s32, s32, s32);
+void func_15103E40(s32, s32, Vec3f *, u8, s32, u8, s32);
 #endif
 #endif

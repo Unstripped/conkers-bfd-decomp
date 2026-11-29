@@ -39,6 +39,9 @@ void func_151C899C(void *, void *);
 #ifndef PROTO_SKIP_func_151C8FCC
 s32 func_151C8FCC(s32, struct Sight8FCCVector *, struct Sight8FCCVector *, u8, u8, u8, s32, u8, u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_151C9198
+void func_151C9198(void **, f32 *, s16 *, f32 *, s32, u8, u8, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_151C94D4
 void func_151C94D4(void *);
 #endif
@@ -75,17 +78,26 @@ void func_151C9ED4(void *);
 #ifndef PROTO_SKIP_func_151C9F38
 void func_151C9F38(s32, u8, u8, s8, u8);
 #endif
+#ifndef PROTO_SKIP_func_151CA6A0
+void func_151CA6A0(u8 *, u8);
+#endif
 #ifndef PROTO_SKIP_func_151CAACC
 void func_151CAACC(void *, void **, u8);
 #endif
 #ifndef PROTO_SKIP_func_151CAB78
 void func_151CAB78(u8 *, u8);
 #endif
+#ifndef PROTO_SKIP_func_151CAD28
+void func_151CAD28(u8 *, u8);
+#endif
 #ifndef PROTO_SKIP_func_151CB49C
 void func_151CB49C(struct SightEffect *, struct SightMessage *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151CB510
 void func_151CB510(void *);
+#endif
+#ifndef PROTO_SKIP_func_151CB5FC
+void func_151CB5FC(s32, u8, u8, s8, u8);
 #endif
 #ifndef PROTO_SKIP_func_151CB918
 void func_151CB918(u8 *, u8 *, u8);
@@ -110,6 +122,9 @@ void func_151CC290(s32);
 #endif
 #ifndef PROTO_SKIP_func_151CC2BC
 void func_151CC2BC(void *, void **, u8);
+#endif
+#ifndef PROTO_SKIP_func_151CC524
+void func_151CC524(s32, u8, u8, u8, u8, u8);
 #endif
 #ifndef PROTO_SKIP_func_151CC77C
 s32 func_151CC77C(void *);

@@ -3,9 +3,12 @@
 #define PROTO_GAME_GAME_3C740_H
 #include "types.h"
 #ifndef PROTO_SKIP_func_1500F290
-void func_1500F290(f32, f32, f32);
+s32 func_1500F290(f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_1500F378
 void func_1500F378(s32, s32, s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_1500F40C
+void func_1500F40C(void);
 #endif
 #endif

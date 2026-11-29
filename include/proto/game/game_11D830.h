@@ -20,7 +20,7 @@ void func_150F03BC(struct Game11D830AltObject *);
 struct Game11D830AltInner *func_150F03E8(struct Game11D830AltObject *);
 #endif
 #ifndef PROTO_SKIP_func_150F07E4
-void func_150F07E4(void *, void *, u8);
+void func_150F07E4(void *, u8 *, u8);
 #endif
 #ifndef PROTO_SKIP_func_150F088C
 void func_150F088C(void *, u8 *, u8);

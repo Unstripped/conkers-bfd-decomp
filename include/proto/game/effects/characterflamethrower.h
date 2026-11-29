@@ -34,6 +34,9 @@ struct CharacterFlamethrowerPanel *func_15195984(s32, s32, s32, s32);
 #ifndef PROTO_SKIP_func_15195A84
 s16 func_15195A84(s16, s32, s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_15195AA8
+s32 func_15195AA8(s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_15195D00
 void func_15195D00(struct CharacterFlamethrowerDispatch *, s32, s32, s32);
 #endif
@@ -85,11 +88,17 @@ void *func_15197C10(struct CharacterFlamethrowerBeam *, s16);
 #ifndef PROTO_SKIP_func_15198054
 void func_15198054(struct CharacterFlamethrowerActor *, union CharacterFlamethrowerEvent *, u8);
 #endif
+#ifndef PROTO_SKIP_func_15198110
+void func_15198110(struct CharacterFlamethrowerActor *, s32);
+#endif
 #ifndef PROTO_SKIP_func_15198570
 s32 func_15198570(struct CharacterFlamethrowerActor *);
 #endif
 #ifndef PROTO_SKIP_func_151987CC
 s32 func_151987CC(struct CharacterFlamethrowerActor *);
+#endif
+#ifndef PROTO_SKIP_func_1519897C
+s32 func_1519897C(struct CharacterFlamethrowerActor *);
 #endif
 #ifndef PROTO_SKIP_func_15198C60
 void func_15198C60(void);

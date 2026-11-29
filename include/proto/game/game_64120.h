@@ -2,17 +2,27 @@
 #ifndef PROTO_GAME_GAME_64120_H
 #define PROTO_GAME_GAME_64120_H
 #include "types.h"
+struct D3MActor;
 struct Game64120ControllerView;
 struct Game64120Entry;
 struct Game64120InitState;
 #ifndef PROTO_SKIP_func_15036C70
 void func_15036C70(struct Game64120InitState *);
 #endif
+#ifndef PROTO_SKIP_func_15036CE8
+void func_15036CE8(void);
+#endif
 #ifndef PROTO_SKIP_func_15036F34
 void func_15036F34(void);
 #endif
+#ifndef PROTO_SKIP_func_15037698
+s32 func_15037698(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_15037880
 s32 func_15037880(s32, f32 *);
+#endif
+#ifndef PROTO_SKIP_func_150380C0
+s32 func_150380C0(f32 *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15038468
 void func_15038468(f32 *, f32 *, f32, f32, f32, s32);
@@ -29,8 +39,14 @@ void func_15039CC8(struct Game64120ControllerView *);
 #ifndef PROTO_SKIP_func_15039ED0
 void func_15039ED0(s32, f32 *, f32 *, f32 *, f32 *, f32, f32, s32);
 #endif
+#ifndef PROTO_SKIP_func_1503A08C
+void func_1503A08C(struct D3MActor *);
+#endif
 #ifndef PROTO_SKIP_func_1503A60C
 void func_1503A60C(void);
+#endif
+#ifndef PROTO_SKIP_func_1503A678
+void func_1503A678(void);
 #endif
 #ifndef PROTO_SKIP_func_1503A7F0
 void func_1503A7F0(void);

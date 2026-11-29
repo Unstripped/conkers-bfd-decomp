@@ -4,7 +4,7 @@
 #include "types.h"
 struct Game12BD10State;
 #ifndef PROTO_SKIP_func_150FE860
-void func_150FE860(struct Game12BD10State *, s32, s32);
+void func_150FE860(struct Game12BD10State *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150FEBC8
 void func_150FEBC8(struct Game12BD10State *, s32, s32);

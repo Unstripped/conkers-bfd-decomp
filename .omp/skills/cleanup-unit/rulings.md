@@ -39,6 +39,9 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
   never `// ORIG:` either
 - a value recomputed into the same local where the file spells it that way elsewhere (uopt CSEs it); a textbook expression
   with a single-use call inline (a lerp `a + (b - a) * t`)
+- `(void **)&typed` passed to a really generic `void **` out-parameter (callers pass different pointee types, or an SDK-style
+  `void **`/`OSMesg *` API); if every caller passes the same pointee type, retype the callee's parameter (proto path) instead.
+  A width/view respelling attached to the result keeps its own ruling
 
 ## Steers (keep `// FAKE`)
 

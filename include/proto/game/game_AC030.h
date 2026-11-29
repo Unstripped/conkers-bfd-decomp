@@ -7,7 +7,7 @@ struct GameAC030RootState;
 void func_1507EB80(u8 *, s32 *, u8);
 #endif
 #ifndef PROTO_SKIP_func_1507EBB8
-void func_1507EBB8(s32, s32 *, s32);
+void func_1507EBB8(u8 *, s32 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1507EC38
 s32 func_1507EC38(u8 *, s32, u8 *, s32 *, u8 *);
@@ -19,10 +19,13 @@ void func_1507EE58(u8, u8 *);
 void func_1507EEB8(u8, u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1507EEF4
-void func_1507EEF4(u32);
+void func_1507EEF4(void);
 #endif
 #ifndef PROTO_SKIP_func_1507EFA0
 void func_1507EFA0(s32, u8 *);
+#endif
+#ifndef PROTO_SKIP_func_1507EFD0
+void func_1507EFD0(void);
 #endif
 #ifndef PROTO_SKIP_func_1507F454
 s32 func_1507F454(void);
@@ -32,6 +35,9 @@ s32 func_1507F4C0(s32);
 #endif
 #ifndef PROTO_SKIP_func_1507F54C
 void func_1507F54C(u8 *);
+#endif
+#ifndef PROTO_SKIP_func_1507F640
+void func_1507F640(void);
 #endif
 #ifndef PROTO_SKIP_func_1507FC2C
 void func_1507FC2C(void *);
