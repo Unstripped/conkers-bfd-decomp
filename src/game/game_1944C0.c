@@ -455,41 +455,32 @@ void *func_15142FBC(void *, s32, s32, u8 *);
 void *func_15095760(void *, s16 *);
 extern Game1944C0Flags renderModePresets[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15167C58 CURRENT (736) */
-void func_15167C58(s32 arg0, Game1944C0RenderInput *arg1, s32 arg2) {
-    Game1944C0RenderLocals locals;
-    s16 frame;
+s32 func_15167C58(s32 gdl, Game1944C0RenderInput *obj, u16 view) {
     s32 **table;
-    s32 object;
-    s8 field22;
-    Game1944C0Flags *flags;
+    Game1944C0RenderLocals locals;
 
+    if (view) {} // FAKE: dead read of view advances the ugen scratch ring by one
     locals.value = 1;
-    frame = arg1->frame;
-    table = arg1->table;
-    object = func_15142E24(arg0, (s32) table, frame << 8, 2, 0x100, 0x100,
-                          (*table)[frame >> 8], 5, (s32) locals.values,
-                          (u8 *) &locals.value, 3);
-    locals.values[0] = arg1->values[0];
-    locals.values[1] = arg1->values[1];
-    locals.values[2] = arg1->values[2];
-    locals.values[3] = arg1->values[3];
-    locals.values[4] = arg1->values[4];
+    table = obj->table; gdl = func_15142E24(gdl, (s32)table, obj->frame << 8, 2, 0x100, 0x100, // LAYOUT: one line puts lh frame before lw table
+                                             (*table)[obj->frame >> 8], 5, (s32)locals.values,
+                                             (u8 *)&locals.value, 3);
+    locals.values[0] = obj->values[0];
+    locals.values[1] = obj->values[1];
+    locals.values[2] = obj->values[2];
+    locals.values[3] = obj->values[3];
+    locals.values[4] = obj->values[4];
+    locals.field1E = obj->field23;
     locals.field21 = 0;
-    locals.field1E = arg1->field23;
-    field22 = arg1->field22;
-    if (field22 != 0xFF) {
+    if (obj->field22 != 0xFF) {
         locals.mode = 3;
-    } else if (field22 == 0xFF) {
+    } else if (obj->field22 == 0xFF) {
         locals.mode = 9;
     }
-    flags = &renderModePresets[locals.mode];
-    func_15095760(func_15142FBC((void *) object, 0x2C00,
-                                flags->word1 | flags->word0 | 4,
-                                (u8 *) &locals.value), locals.values);
+    gdl = (s32)func_15142FBC((void *)gdl, 0x2C00,
+                             renderModePresets[locals.mode].word0 | renderModePresets[locals.mode].word1 | 4,
+                             (u8 *)&locals.value);
+    return (s32)func_15095760((void *)gdl, locals.values);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15167C58 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1944C0/func_15167C58.s")
 /* Call context: func_10023A10: unique active project prototype */
 
 void *func_15167D84(void *arg0, s32 arg1, s32 arg2, s8 arg3, u8 arg4, s32 arg5) {
@@ -527,13 +518,11 @@ typedef struct Game1944C0MovingEffect {
     s8 endCallback;
 } Game1944C0MovingEffect;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15167E0C CURRENT (985) */
 void func_15167E0C(Game1944C0MovingEffect *arg0) {
     s32 value;
     u8 expired;
     s32 packedX;
     s32 delta;
-    s32 yValue, xValue, zValue;
     s32 maximum;
     s32 speed;
     s32 flags;
@@ -564,21 +553,24 @@ void func_15167E0C(Game1944C0MovingEffect *arg0) {
         value = arg0->y;
         value = (value << 8) | arg0->fy;
         delta = arg0->vy * frameTicks;
-        yValue = value + delta;
-        arg0->y = yValue >> 8;
-        arg0->fy = yValue;
+        value += delta;
+        arg0->y = value >> 8;
+        value = (u8)value;
+        arg0->fy = value;
         packedX = arg0->x;
         packedX = (packedX << 8) | arg0->fx;
         delta = arg0->vx * frameTicks;
-        xValue = packedX + delta;
-        arg0->x = xValue >> 8;
-        arg0->fx = xValue;
+        packedX += delta;
+        arg0->x = packedX >> 8;
+        packedX = (u8)packedX;
+        arg0->fx = packedX;
         value = arg0->z;
         value = (value << 8) | arg0->fz;
         delta = arg0->vz * frameTicks;
-        zValue = value + delta;
-        arg0->z = zValue >> 8;
-        arg0->fz = zValue;
+        value += delta;
+        arg0->z = value >> 8;
+        value = (u8)value;
+        arg0->fz = value;
         speed = arg0->step;
         if (speed != 0) {
             maximum = (arg0->data[4] << 8) - 1;
@@ -622,8 +614,6 @@ void func_15167E0C(Game1944C0MovingEffect *arg0) {
         effectNodeDestroy(arg0);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15167E0C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1944C0/func_15167E0C.s")
 #ifdef NON_MATCHING
 typedef struct D3STexture {
     s32 *frames;

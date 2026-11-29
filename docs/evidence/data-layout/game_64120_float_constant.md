@@ -36,3 +36,17 @@ then the earlier ranges shifted by 0x10C (`.rodata.64120_10c` table,
 `.rodata.64120_3d0` and `.rodata.64120_3d4` pools). Each range keeps an exact
 size assertion and a `config/data/us.json` record; the gate's ROM verifier
 compares every linked range with the checksum-validated US game data.
+
+## func_150380C0 literals (continue unit 2026-11-29)
+
+`func_150380C0` loads three pool words through HI16/LO16 pairs: `-99999.0f`
+(`C7C34F80`) at 0x8009863C, `1600000000.0f` (`4EBEBC20`) at 0x80098640 and
+`-99999.0f` again at 0x80098644. They are literals: the fill value is held in
+`$f0` across three stores, which an extern load cannot reproduce, and the
+middle word must be a literal too so the function's pool stays contiguous. The
+function precedes `func_15038468` and `func_1503B708`, so its 0xC pool sits at
+`.rodata+0x3D0`, ahead of the degree literal (`.rodata.64120_3dc`, 0x80098648)
+and `func_1503B708`'s literal (`.rodata.64120_3e0`, 0x800986EC). The object's
+`.rodata` is now 0x3F0 bytes (payload 0x3E4); ROM 0x8009863C..0x8009864B reads
+`c7c34f80 4ebebc20 c7c34f80 42652ee0`, matching the object's `.rodata`
+0x3D0..0x3DF.
