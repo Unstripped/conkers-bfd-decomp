@@ -437,7 +437,7 @@ void func_1506B9C0(void) {
     }
     func_1507F640();
 }
-void func_10010154(s32, u8 *, s32, s32, s32);
+void func_10010154(s32, u8 *, u16, s32, s32);
 void func_100109D0(s32);
 
 void actorPlayCommandSound(s32 arg0, s32 arg1) {
@@ -471,7 +471,6 @@ void func_1506BB64(s32 arg0, s32 arg1) {
     func_10012718(D_800D1582, currentActor, 0x6D60, (s16) arg0, arg1);
 }
 /* Call context: func_10010154: unique active project prototype */
-void func_10010154(s32, u8 *, s32, s32, s32);
 void func_1506BBA8(s32, s32);
 
 void func_1506BBA8(s32 arg0, s32 arg1) {
@@ -563,33 +562,32 @@ void func_1506BF1C(void) {
 s32 func_1000F568(s32, s32);
 extern s32 D_800D187C;
 extern s32 maxPlayerIndex;
-void func_10010630(u16, void *, s32, s32, s32);
+void func_10010630(u16, void *, u16, s32, s32);
 s32 func_10011EB8(s32, u16 *, s32);
 s32 func_1001147C(u16);
 s32 func_1510F8CC(s32);
 extern u8 *D_80086CAC[], *modelInfoTable[];
 extern f32 D_80099C48;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE actorCmdPlaySound CURRENT (5100) */
 void actorCmdPlaySound(void) {
     s32 sound;
     u32 requestedKind;
     u16 volume;
     f32 speed;
     f32 limit;
-    u8 kind;
+    s32 kind;
     s32 type;
-    u8 *actor;
     u8 *definition;
+    u8 model;
 
-    actor = currentActor;
     sound = commandArg & 0x7FF;
-    type = actor[4];
-    definition = modelInfoTable[type];
+    model = currentActor[4];
+    definition = modelInfoTable[model];
     requestedKind = (u32)commandArg >> 24;
-    kind = type;
     if (definition[4] != 0) {
         kind = D_80086CAC[definition[5]][0];
+    } else {
+        kind = model;
     }
     D_800D187C = 0;
     switch (commandArg & 0xC000) {
@@ -602,7 +600,6 @@ void actorCmdPlaySound(void) {
         if (kind == requestedKind) {
             return;
         }
-        break;
     }
     if (commandArg & 0x10000) {
         D_800D187C = commandArg + 1;
@@ -614,7 +611,7 @@ void actorCmdPlaySound(void) {
         if (maxPlayerIndex >= 2) {
             return;
         }
-        type = func_1510F8CC(*(s32 *)(actor + 0x184));
+        type = func_1510F8CC(*(s32 *)(currentActor + 0x184));
         if (type == 12 && (f32)*(s16 *)(currentActor + 0xCC) > -17.0f) {
             sound = func_1000F568(156, 2);
         } else if (D_80099C48 != *(f32 *)(currentActor + 0x118) &&
@@ -624,54 +621,50 @@ void actorCmdPlaySound(void) {
         } else {
             sound = func_10011EB8(type, &volume, sound);
         }
-        if (sound != 0) {
-            actor = currentActor;
-            if (*(f32 **)(actor + 0x31C) != 0) {
-                speed = **(f32 **)(actor + 0x31C);
-            } else {
-                speed = *(f32 *)(actor + 0x20);
-            }
-            if (type == 12) {
-                limit = 10.0f;
-            } else {
-                limit = 30.0f;
-            }
-            if (limit < speed) {
-                speed = limit;
-            }
-            if (speed < 0.0f) {
-                speed = 0.0f;
-            }
-            speed *= 0.5f / limit;
-            speed += 0.5f;
-            volume = (u32)((f32)(u32)volume * speed);
-            if (type == 8) {
-                func_10010630(((u16 *)&sound)[1], actor, volume, 500, 2500);
-                return;
-            }
-            goto play;
+        if (sound == 0) {
+            break;
         }
-        break;
+        if (*(f32 **)(currentActor + 0x31C) != NULL) {
+            speed = **(f32 **)(currentActor + 0x31C);
+        } else {
+            speed = *(f32 *)(currentActor + 0x20);
+        }
+        if (type == 12) {
+            limit = 10.0f;
+        } else {
+            limit = 30.0f;
+        }
+        if (limit < speed) {
+            speed = limit;
+        }
+        if (speed < 0.0f) {
+            speed = 0.0f;
+        }
+        speed *= 0.50f / limit; // FAKE: second spelling of 0.5f keeps the two separate constant loads (Q0473)
+        speed += 0.5f;
+        volume = (u32)((f32)(u32)volume * speed);
+        if (type == 8) {
+            func_10010630(sound, currentActor, volume, 500, 2500);
+            return;
+        }
+        /* fallthrough */
     case 0:
-play:
-        func_10010154(((u16 *)&sound)[1], actor, volume, 500, 2500);
+        func_10010154((u16)sound, currentActor, volume, 500, 2500);
         return;
     case 0x1000:
-        func_10010344(((u16 *)&sound)[1], actor, 32000U, 500, 2500);
+        func_10010344((u16)sound, currentActor, 32000U, 500, 2500);
         return;
     case 0x3800:
-        if (func_1001147C(*(u16 *)(actor + 0x8E)) != sound) {
-            func_10010154(sound & 0xFFFF, currentActor, volume, 500, 2500);
+        if (func_1001147C(*(u16 *)(currentActor + 0x8E)) != sound) {
+            func_10010154((u16)sound, currentActor, volume, 500, 2500);
             return;
         }
         break;
     case 0x3000:
-        func_10010630(((u16 *)&sound)[1], actor, 32000, 500, 2500);
+        func_10010630(sound, currentActor, 32000, 500, 2500);
         break;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE actorCmdPlaySound */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/actorCmdPlaySound.s")
 
 
 void func_1506C32C(void) {

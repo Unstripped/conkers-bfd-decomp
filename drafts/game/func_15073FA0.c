@@ -1,4 +1,4 @@
-// func_15073FA0 (src/game/game_981E0.c): stage 5: full=417 text=337 reloc=8 shape=99 (fdiff whole-file 8288); text size = target, frame 0x88 + all stack offsets match; remaining regalloc/schedule: &currentActor address CSE'd in t1 (target lui/lw direct), t-ring shifted one, first-call arg order (addiu a1,s0,20 hoisted), a0/a3/f0 reload order after func_15143134, swc1 f0 save slots in 1503195C arms; key: stores via ((T*)&actors)[slot] expr (no ptr var, loads of currentActor CSE across stores), NEW.pos/NEW.hdr array-decay share addr with s0, height = a*b/c; height += 40.0f split allocates f0, 7B arm else-branch own moveFlag=1, (s32)x & 0xFFFF arg
+// func_15073FA0 (src/game/game_981E0.c): stage 5: full=213 text=205 reloc=4 shape=86 (D3W, from 417; line count now 498=target): renamed stale D_800BE616/D_800D2104 to multiplayerActive/pathPointTables; 'cur = G98_CUR;' read at the post-moveFlag join with a live use (Q0887) makes uopt PRE the currentActor reload into the func_15143134 block end (target lui a0/lw a0 there) and drops the &currentActor t1 address web; cur reused for the first two multiplayerActive-block reads (h2, 213; h1 cur only in the pos copy 215). Left: cur is its own candidate (move v0,a0 at the join; needs E's LR to end there), first-call arg order (addiu a1,s0,20 first), a3/f0 restore before the a0 reload, heading in v0 (target a1) with li a1,255 placement, t/f ring shifts, one spill slot 56 vs 60 (sp+0x38).
 typedef struct G98_3FA0Sub {
     u8 pad0[0x12];
     s16 field_12;
@@ -66,7 +66,7 @@ void func_15073FA0(void) {
     s32 moveFlag;
     s32 cmd;
     f32 height;
-    s32 padA;
+    G98_3FA0Actor *cur;
     s32 sp6C;
     u8 *obj;
     G98_3FA0Sub *sub;
@@ -116,15 +116,16 @@ void func_15073FA0(void) {
                     func_15143134(0, G98_NEW.pos, G98_CUR->field_1D4 + (sp6C << 6));
                 }
             }
+            cur = G98_CUR;
             if (moveFlag != 0) {
-                G98_NEW.pos[0] = G98_CUR->pos[0];
-                G98_NEW.pos[1] = G98_CUR->pos[1] + 100.0f;
-                G98_NEW.pos[2] = G98_CUR->pos[2];
+                G98_NEW.pos[0] = cur->pos[0];
+                G98_NEW.pos[1] = cur->pos[1] + 100.0f;
+                G98_NEW.pos[2] = cur->pos[2];
             }
-            if (D_800BE616 != 0) {
+            if (multiplayerActive != 0) {
                 mode = 5;
-                G98_NEW.field_2E4 = G98_CUR->field_31C->field_19C;
-                G98_CUR->field_31C->field_19B = 0;
+                G98_NEW.field_2E4 = cur->field_31C->field_19C;
+                cur->field_31C->field_19B = 0;
                 G98_CUR->field_31C->field_78 = 0;
                 G98_NEW.field_24 = 4.0f;
                 sub = G98_CUR->field_31C;
@@ -162,14 +163,14 @@ void func_15073FA0(void) {
                 mode = 5;
                 G98_NEW.field_3C = 0.0f;
                 func_151A3390(G98_NEW.hdr, 0xFF);
-                *(s16 *)(*(u8 **)(D_800D2104 + G98_NEW.field_13F * 4) + 8) = (s32)D_800CC2E4;
-                *(s16 *)(*(u8 **)(D_800D2104 + G98_NEW.field_13F * 4) + 0xC) = (s32)D_800CC2EC;
+                *(s16 *)(*(u8 **)(pathPointTables + G98_NEW.field_13F * 4) + 8) = (s32)D_800CC2E4;
+                *(s16 *)(*(u8 **)(pathPointTables + G98_NEW.field_13F * 4) + 0xC) = (s32)D_800CC2EC;
             } else if (G98_CUR->kind == 0x7B) {
                 if (cmd == 0x10) {
                     mode = 7;
-                    *(s16 *)(*(u8 **)(D_800D2104 + G98_NEW.field_13F * 4) + 8) = (s32)D_800CC2E4;
-                    *(s16 *)(*(u8 **)(D_800D2104 + G98_NEW.field_13F * 4) + 0xA) = 0x3D4;
-                    *(s16 *)(*(u8 **)(D_800D2104 + G98_NEW.field_13F * 4) + 0xC) = (s32)D_800CC2EC;
+                    *(s16 *)(*(u8 **)(pathPointTables + G98_NEW.field_13F * 4) + 8) = (s32)D_800CC2E4;
+                    *(s16 *)(*(u8 **)(pathPointTables + G98_NEW.field_13F * 4) + 0xA) = 0x3D4;
+                    *(s16 *)(*(u8 **)(pathPointTables + G98_NEW.field_13F * 4) + 0xC) = (s32)D_800CC2EC;
                     G98_NEW.field_3B = 0xFF - slot;
                     func_1506AC8C(G98_NEW.hdr, 0xC, 0);
                     func_150F16DC(currentActor, func_150ADA20() & 1, func_150ADA20() & 3, 0xFF, 1);
