@@ -7,75 +7,75 @@
  */
 
 s32 func_15159120(void *arg0, u8 arg1) {
-    s32 var_v1;
+    s32 result;
 
     if ((arg1 == 2) || (arg1 == 3)) {
-        var_v1 = 1;
+        result = 1;
     } else {
         if (*(f32 *)((u8 *)arg0 + 0x180) < (*(f32 *)((u8 *)arg0 + 0x118) - 35.0f)) {
-            var_v1 = 1;
+            result = 1;
         } else {
-            var_v1 = 0;
+            result = 0;
         }
     }
-    return var_v1;
+    return result;
 }
 extern u8 D_800C35EA;
 
 s32 func_15159184(void *arg0, u8 arg1) {
-    s32 var_v1;
+    s32 result;
 
     if ((arg1 == 2) || (arg1 == 3)) {
         if (D_800C35EA != 1) {
-            var_v1 = 0;
+            result = 0;
         } else if ((*(f32 *)((u8 *)arg0 + 0x118) - 75.0f) < *(f32 *)((u8 *)arg0 + 0x18)) {
-            var_v1 = 1;
+            result = 1;
         } else {
-            var_v1 = 0;
+            result = 0;
         }
     } else {
         if ((*(f32 *)((u8 *)arg0 + 0x118) - 75.0f) < *(f32 *)((u8 *)arg0 + 0x18)) {
-            var_v1 = 1;
+            result = 1;
         } else {
-            var_v1 = 0;
+            result = 0;
         }
     }
-    return var_v1;
+    return result;
 }
-s32 func_15159230(void *arg0, void *arg1, u8 arg2) {
-    s32 var_v1;
+s32 func_15159230(void *arg0, void *position, u8 arg2) {
+    s32 result;
 
-    if ((*(f32 *)((u8 *)arg1 + 0) != *(f32 *)((u8 *)arg0 + 0x14)) || (*(f32 *)((u8 *)arg1 + 4) != *(f32 *)((u8 *)arg0 + 0x18)) || (*(f32 *)((u8 *)arg1 + 8) != *(f32 *)((u8 *)arg0 + 0x1C))) {
+    if ((*(f32 *)position != *(f32 *)((u8 *)arg0 + 0x14)) || (*(f32 *)((u8 *)position + 4) != *(f32 *)((u8 *)arg0 + 0x18)) || (*(f32 *)((u8 *)position + 8) != *(f32 *)((u8 *)arg0 + 0x1C))) {
         if ((arg2 == 1) || (arg2 == 2)) {
-            var_v1 = 2;
+            result = 2;
         } else {
-            var_v1 = 1;
+            result = 1;
         }
     } else {
-        var_v1 = 0;
+        result = 0;
     }
-    return var_v1;
+    return result;
 }
 extern u16 D_8008B040;
 
 s32 func_151592B8(void *arg0, u8 arg1) {
     s32 var_v1;
-    s32 var_v0;
+    s32 matched;
     union { u16 value; u8 bytes[2]; } data;
 
     if (arg1 == 0) {
-        var_v0 = 0;
+        matched = 0;
         data.value = D_8008B040;
-        var_v1 = 1;
+        var_v1 = 1; // FAKE: the loop index var_v1 is reused for the returned result; a separate result local grows the frame by 8 bytes
         do {
             if (*(u16 *)((u8 *)arg0 + 0x84) == data.bytes[var_v1--]) {
-                var_v0 = 1;
+                matched = 1;
             }
-        } while ((var_v0 == 0) && (var_v1 >= 0));
+        } while ((matched == 0) && (var_v1 >= 0));
     } else {
-        var_v0 = 0;
+        matched = 0;
     }
-    if (var_v0 != 0) {
+    if (matched != 0) {
         var_v1 = 3;
     } else if (*(u8 *)((u8 *)arg0 + 0xAD) != 0) {
         var_v1 = 2;
@@ -88,72 +88,72 @@ s32 func_151592B8(void *arg0, u8 arg1) {
 }
 extern u8 multiplayerActive;
 
-s32 func_15159370(void *arg0, s8 *arg1) {
-    u8 var_v1;
+s32 func_15159370(void *arg0, s8 *out) {
+    u8 result;
     u8 temp_v0;
     u8 temp_v0_2;
 
-    var_v1 = 0;
+    result = 0;
     if (multiplayerActive != 0) {
-        *(u8 *)arg1 = 0;
-        var_v1 = 1;
+        *(u8 *)out = 0;
+        result = 1;
     }
     if (*(u8 *)((u8 *)arg0 + 0x3B) == 1) {
-        *(u8 *)arg1 = 0;
-        var_v1 = 1;
+        *(u8 *)out = 0;
+        result = 1;
     }
     temp_v0 = *(u8 *)((u8 *)arg0 + 5);
     if ((temp_v0 == 5) || (temp_v0 == 2)) {
-        *(u8 *)arg1 = 1;
-        var_v1 = 1;
+        *(u8 *)out = 1;
+        result = 1;
     }
     temp_v0_2 = *(u8 *)((u8 *)arg0 + 4);
     switch (temp_v0_2) {
     case 8:
-        *(u8 *)arg1 = 2;
-        var_v1 = 1;
+        *(u8 *)out = 2;
+        result = 1;
         break;
     case 10:
-        *(u8 *)arg1 = 3;
-        var_v1 = 1;
+        *(u8 *)out = 3;
+        result = 1;
         break;
     case 41:
     case 42:
-        *(u8 *)arg1 = 4;
-        var_v1 = 1;
+        *(u8 *)out = 4;
+        result = 1;
         break;
     }
-    return var_v1;
+    return result;
 }
 /* Call context: effectListFindByKind: unique active declaration in the allowed source */
 s32 effectListFindByKind();
 
 u8 func_1515942C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
     s32 actual;
-    void *sp38;
-    u8 var_t2;
-    s32 temp_v0;
+    void *effect;
+    u8 result;
+    s32 wanted;
     s32 var_a0;
     s32 var_a2;
     s32 var_a3;
     s32 var_t0;
     s32 var_t1;
-    void *temp_a1;
+    void *effectData;
 
-    var_t2 = 0;
-    if (effectListFindByKind(*(s32 *)((u8 *)arg0 + 0x2F4), 0x13, &sp38) == 0) {
+    result = 0;
+    if (effectListFindByKind(*(s32 *)((u8 *)arg0 + 0x2F4), 0x13, &effect) == 0) {
         return 0U;
     }
-    temp_a1 = *(void **)((u8 *)sp38 + 0x10);
+    effectData = *(void **)((u8 *)effect + 0x10);
     if (arg4 == -1) {
         var_t1 = 0x1E00;
     } else {
         var_t1 = 1 << (arg4 + 9);
     }
-    if ((s16) arg3 == -1) {
+    if (arg3 == -1) {
         var_t0 = 0x1C0;
     } else {
-        var_t0 = 1 << ((s16) arg3 + 6);
+        var_t0 = 1 << (arg3 + 6);
     }
     if (arg2 == -1) {
         var_a2 = 0x38;
@@ -170,12 +170,12 @@ u8 func_1515942C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
     } else {
         var_a0 = 1 << (arg5 + 0xD);
     }
-    actual = (1 << (*(u8 *)((u8 *)temp_a1 + 0x2D) + 3)) | (1 << (*(u8 *)((u8 *)temp_a1 + 0x2E) + 6)) | (1 << (*(u8 *)((u8 *)temp_a1 + 0x2F) + 9)) | (1 << (*(u8 *)((u8 *)temp_a1 + 0x30) + 0xD)) | (1 << *(u8 *)((u8 *)temp_a1 + 0x2C));
-    temp_v0 = var_a0 | var_a3 | var_a2 | var_t0 | var_t1;
-    if (temp_v0 == (temp_v0 | actual)) {
-        var_t2 = 1;
+    actual = (1 << (*(u8 *)((u8 *)effectData + 0x2D) + 3)) | (1 << (*(u8 *)((u8 *)effectData + 0x2E) + 6)) | (1 << (*(u8 *)((u8 *)effectData + 0x2F) + 9)) | (1 << (*(u8 *)((u8 *)effectData + 0x30) + 0xD)) | (1 << *(u8 *)((u8 *)effectData + 0x2C));
+    wanted = var_a0 | var_a3 | var_a2 | var_t0 | var_t1;
+    if (wanted == (wanted | actual)) {
+        result = 1;
     }
-    return var_t2;
+    return result;
 }
 u8 func_151596BC(u8 *, s32);
 u8 func_151D8E20(void);
@@ -184,28 +184,28 @@ s32 func_15046C00(f32 *, u16, f32, u8 *);
 s32 func_1514672C(f32 *);
 extern f32 D_800A63A4;
 
-u8 func_15159594(u8 *arg0, s32 arg1) {
+u8 func_15159594(u8 *particle, s32 arg1) {
     u8 result;
     s32 found;
 
     result = 1;
-    if (func_151596BC(arg0, arg1) != 0) {
-        if (*(f32 *)(arg0 + 0x5C) > 0.0f) {
+    if (func_151596BC(particle, arg1) != 0) {
+        if (*(f32 *)(particle + 0x5C) > 0.0f) {
             f32 position[3];
 
-            position[0] = *(f32 *)(arg0 + 0x4C) + *(f32 *)(arg0 + 0x40);
+            position[0] = *(f32 *)(particle + 0x4C) + *(f32 *)(particle + 0x40);
             position[1] = *(f32 *)((u8 *)arg1 + 4);
-            position[2] = *(f32 *)(arg0 + 0x54) + *(f32 *)(arg0 + 0x48);
+            position[2] = *(f32 *)(particle + 0x54) + *(f32 *)(particle + 0x48);
             if (func_1514672C(position) == 0) {
                 return 0;
             }
-            found = func_15046C00(position, 0, *(f32 *)(arg0 + 0x44), arg0 + 0x80);
+            found = func_15046C00(position, 0, *(f32 *)(particle + 0x44), particle + 0x80);
             if (found != 0) {
-                position[1] = *(f32 *)(arg0 + 0x80);
-                if (*(u8 *)(arg0 + 0x9D) == 3) {
-                    func_151DBCBC(func_151D8E20() & 0xFF, *(f32 *)(arg0 + 0xA8) * D_800A63A4,
-                                  0xFF, (s32)(arg0 + 0x84), position,
-                                  *(u8 *)(arg0 + 0xC), *(u8 *)(arg0 + 1));
+                position[1] = *(f32 *)(particle + 0x80);
+                if (*(u8 *)(particle + 0x9D) == 3) {
+                    func_151DBCBC(func_151D8E20() & 0xFF, *(f32 *)(particle + 0xA8) * D_800A63A4,
+                                  0xFF, (s32)(particle + 0x84), position,
+                                  *(u8 *)(particle + 0xC), *(u8 *)(particle + 1));
                 }
                 result = 0;
             }
@@ -218,34 +218,34 @@ u8 func_15159594(u8 *arg0, s32 arg1) {
 /* Call context: byteAngleSin: unique active project prototype */
 extern s32 frameTicks;
 
-u8 func_151596BC(u8 *arg0, s32 arg1) {
-    u8 *motion = arg0 + 0xA8;
+u8 func_151596BC(u8 *particle, s32 arg1) {
+    u8 *motion = particle + 0xA8;
     f32 cosA;
     f32 cosB;
     u8 result;
     f32 scale;
 
     result = 1;
-    *(u8 *)(arg0 + 0xAC) += *(s8 *)(arg0 + 0xAE) * frameTicks;
-    *(u8 *)(arg0 + 0xAD) += *(s8 *)(arg0 + 0xAF) * frameTicks;
-    cosA = byteAngleSin(*(u8 *)(arg0 + 0xAC) - 0x40);
+    *(u8 *)(particle + 0xAC) += *(s8 *)(particle + 0xAE) * frameTicks;
+    *(u8 *)(particle + 0xAD) += *(s8 *)(particle + 0xAF) * frameTicks;
+    cosA = byteAngleSin(*(u8 *)(particle + 0xAC) - 0x40);
     cosB = byteAngleSin(*(u8 *)(motion + 5) - 0x40);
-    *(f32 *)(arg0 + 0x38) = *(f32 *)(motion + 8) * cosA + *(f32 *)motion;
-    *(f32 *)(arg0 + 0x3C) = *(f32 *)(motion + 0xC) * cosB + *(f32 *)motion;
-    if (*(f32 *)(arg0 + 0x5C) > 0.0f) {
-        if (*(f32 *)(motion + 0x10) < *(f32 *)(arg0 + 0x5C)) {
-            *(f32 *)(arg0 + 0x5C) = *(f32 *)(motion + 0x10);
+    *(f32 *)(particle + 0x38) = *(f32 *)(motion + 8) * cosA + *(f32 *)motion;
+    *(f32 *)(particle + 0x3C) = *(f32 *)(motion + 0xC) * cosB + *(f32 *)motion;
+    if (*(f32 *)(particle + 0x5C) > 0.0f) {
+        if (*(f32 *)(motion + 0x10) < *(f32 *)(particle + 0x5C)) {
+            *(f32 *)(particle + 0x5C) = *(f32 *)(motion + 0x10);
         }
-        scale = *(f32 *)(motion + 0x14) * *(f32 *)(arg0 + 0x5C);
+        scale = *(f32 *)(motion + 0x14) * *(f32 *)(particle + 0x5C);
         *(u8 *)(motion + 0x18) += *(u8 *)(motion + 0x1A) * frameTicks;
         *(u8 *)(motion + 0x19) += *(u8 *)(motion + 0x1B) * frameTicks;
         cosA = byteAngleSin(*(u8 *)(motion + 0x18) - 0x40);
         cosB = byteAngleSin(*(u8 *)(motion + 0x19) - 0x40);
-        *(f32 *)(arg0 + 0x4C) = *(f32 *)(motion + 0x1C) * cosA * scale;
-        *(f32 *)(arg0 + 0x54) = *(f32 *)(motion + 0x20) * cosB * scale;
+        *(f32 *)(particle + 0x4C) = *(f32 *)(motion + 0x1C) * cosA * scale;
+        *(f32 *)(particle + 0x54) = *(f32 *)(motion + 0x20) * cosB * scale;
     }
-    if ((*(s32 *)(arg0 + 0x68) & 0x2000) &&
-        (*(f32 *)(motion + 0x24) < *(f32 *)(arg0 + 0x44) + *(f32 *)(arg0 + 0x50))) {
+    if ((*(s32 *)(particle + 0x68) & 0x2000) &&
+        (*(f32 *)(motion + 0x24) < *(f32 *)(particle + 0x44) + *(f32 *)(particle + 0x50))) {
         result = 0;
     }
     return result;
@@ -265,7 +265,8 @@ typedef struct {
     f32 rotation;
     s32 mode, unused5C;
     s8 field60, field61, field62, field63;
-    u8 pad64[0xC];
+    s8 field64, field65;
+    u8 pad66[0xA];
 } Game1865D0Particle;
 
 typedef struct {
@@ -282,7 +283,7 @@ void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800A63A8, D_800A63AC, D_800A63B0, D_800A63B4;
 extern f32 D_800A63B8, D_800A63BC, D_800A63C0;
 
-void *func_15159890(f32 *arg0, f32 *arg1, u8 arg2, u8 arg3) {
+void *func_15159890(f32 *position, f32 *velocity, u8 arg2, u8 arg3) {
     Game1865D0Particle particle;
     void *result;
     Game1865D0ParticleMotion motion;
@@ -308,7 +309,7 @@ void *func_15159890(f32 *arg0, f32 *arg1, u8 arg2, u8 arg3) {
     particle.field61 = 5;
     particle.field62 = 4;
     particle.field63 = -1;
-    particle.position = *(Vec3f *)arg0;
+    particle.position = *(Vec3f *)position;
     particle.zero3C = 0.0f;
     particle.zero40 = 0.0f;
     particle.zero44 = 0.0f;
@@ -319,7 +320,7 @@ void *func_15159890(f32 *arg0, f32 *arg1, u8 arg2, u8 arg3) {
     motion.limit = 1000.0f;
     motion.speed = 4.0f;
     motion.damping = 0.25f;
-    particle.velocity = *(Vec3f *)arg1;
+    particle.velocity = *(Vec3f *)velocity;
     if (func_150ADA20() & 1) particle.mode |= 0x40;
     if (func_150ADA20() & 1) particle.mode |= 0x80;
     particle.lifetime = (func_150ADA20() % 25U) + 0x1E;
@@ -346,16 +347,16 @@ void *func_15159890(f32 *arg0, f32 *arg1, u8 arg2, u8 arg3) {
 }
 void *func_15159890(f32 *, f32 *, u8, u8);
 
-void func_15159BB0(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, void *arg6) {
+void func_15159BB0(f32 x, f32 y, f32 z, s32 arg3, s32 arg4, s32 arg5, void *arg6) {
     f32 position[3];
     f32 velocity[3];
 
-    position[0] = arg0;
-    position[1] = arg1;
+    position[0] = x;
+    position[1] = y;
     velocity[0] = 0.0f;
     velocity[1] = 0.0f;
     velocity[2] = 0.0f;
-    position[2] = arg2;
+    position[2] = z;
     func_15159890(&position[0], &velocity[0], *(u8 *)((u8 *)arg6 + 0xC), *(u8 *)((u8 *)arg6 + 1));
 }
 typedef struct {
@@ -477,8 +478,8 @@ void func_15159C08(u8 *arg0) {
 f32 func_15047D60(f32);
 f32 wrapAngle(f32);                             /* extern */
 
-s32 func_1515A11C(u8 *arg0, s32 arg1) {
-    u8 *motion = arg0 + 0xA8;
+s32 func_1515A11C(u8 *particle, s32 arg1) {
+    u8 *motion = particle + 0xA8;
     f32 cosA;
     f32 cosB;
 
@@ -486,17 +487,17 @@ s32 func_1515A11C(u8 *arg0, s32 arg1) {
     *(u8 *)(motion + 5) += *(s8 *)(motion + 7) * frameTicks;
     cosA = byteAngleSin(*(u8 *)(motion + 4) - 0x40);
     cosB = byteAngleSin(*(u8 *)(motion + 5) - 0x40);
-    *(f32 *)(arg0 + 0x38) = *(f32 *)(motion + 8) * cosA + *(f32 *)motion;
-    *(f32 *)(arg0 + 0x3C) = *(f32 *)(motion + 0xC) * cosB + *(f32 *)motion;
+    *(f32 *)(particle + 0x38) = *(f32 *)(motion + 8) * cosA + *(f32 *)motion;
+    *(f32 *)(particle + 0x3C) = *(f32 *)(motion + 0xC) * cosB + *(f32 *)motion;
     {
         f32 angle;
 
         *(f32 *)(motion + 0x1C) += *(f32 *)(motion + 0x20) * frameDelta;
         *(f32 *)(motion + 0x1C) = wrapAngle(*(f32 *)(motion + 0x1C));
         angle = func_15047D60(*(f32 *)(motion + 0x1C));
-        *(f32 *)(arg0 + 0x4C) = *(f32 *)(motion + 0x10) * angle;
-        *(f32 *)(arg0 + 0x50) = *(f32 *)(motion + 0x14) * angle;
-        *(f32 *)(arg0 + 0x54) = *(f32 *)(motion + 0x18) * angle;
+        *(f32 *)(particle + 0x4C) = *(f32 *)(motion + 0x10) * angle;
+        *(f32 *)(particle + 0x50) = *(f32 *)(motion + 0x14) * angle;
+        *(f32 *)(particle + 0x54) = *(f32 *)(motion + 0x18) * angle;
     }
     return 1;
 }
@@ -513,15 +514,15 @@ typedef struct { u32 words[9]; } Game1865D0A238Collision;
 extern f32 D_800A63E4, D_800A63E8, D_800A63EC, D_800A63F0;
 extern f32 D_800A63F4, D_800A63F8, D_800A63FC, D_800A6400, D_800A6404;
 
-void *func_1515A238(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3,
-                    Game1865D0A238Collision *arg4, f32 arg5,
+void *func_1515A238(f32 *position, f32 *velocity, f32 rotation, f32 speed,
+                    Game1865D0A238Collision *arg4, f32 size,
                     s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
     void *result;
     Game1865D0Particle particle;
     Game1865D0A238Motion motion;
     Game1865D0A238Collision collision;
     f32 amount;
-    s32 first;
+    s32 randomFlag;
 
     particle.kind = 0x2F;
     particle.texture = 0x2203;
@@ -539,24 +540,24 @@ void *func_1515A238(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3,
     particle.maximum = 0xFF;
     particle.zero22 = 0;
     particle.zero24 = 0.0f;
-    if (func_150ADA20() & 1) first = 0x40;
-    else first = 0;
-    particle.mode = ((func_150ADA20() & 1) ? 0x80 : 0) | 0x1007 | first | 0x8000 | 0x4000;
+    if (func_150ADA20() & 1) randomFlag = 0x40;
+    else randomFlag = 0;
+    particle.mode = ((func_150ADA20() & 1) ? 0x80 : 0) | 0x1007 | randomFlag | 0x8000 | 0x4000;
     particle.field60 = 6;
     particle.field61 = 8;
     if (((u8 *)&arg8)[3] != 0) particle.field62 = 0x15;
     else particle.field62 = 0x14;
     particle.field63 = -1;
-    ((s8 *)particle.pad64)[0] = -1;
-    particle.position = *(Vec3f *)arg0;
+    particle.field64 = -1;
+    particle.position = *(Vec3f *)position;
     particle.zero3C = 0.0f;
     particle.zero40 = 0.0f;
     particle.zero44 = 0.0f;
     particle.duration = 1;
     particle.period = 0xFF;
-    motion.size = arg5;
-    particle.width = arg5;
-    particle.height = arg5;
+    motion.size = size;
+    particle.width = size;
+    particle.height = size;
     motion.phase0 = func_150ADA20() & 0xFF;
     motion.phase1 = func_150ADA20() & 0xFF;
     motion.step0 = func_150ADA20() % 5U + 4;
@@ -570,19 +571,19 @@ void *func_1515A238(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3,
     motion.step3 = func_150ADA20() % 5U + 4;
     motion.amount2 = (func_150ADA68() * D_800A63EC + D_800A63F0) * motion.size;
     motion.amount3 = (func_150ADA68() * D_800A63F4 + D_800A63F8) * motion.size;
-    particle.velocity = *(Vec3f *)arg1;
-    particle.pad64[1] = 0;
+    particle.velocity = *(Vec3f *)velocity;
+    particle.field65 = 0;
     particle.lifetime = ((s16 *)&arg6)[1];
     particle.alpha = ((u8 *)&arg7)[3];
-    particle.rotation = arg2;
-    motion.speed = arg3;
-    if (arg1[0] != 0 || arg1[2] != 0) {
+    particle.rotation = rotation;
+    motion.speed = speed;
+    if (velocity[0] != 0 || velocity[2] != 0) {
         motion.limit = D_800A63FC;
     } else {
         if (arg4 != 0) collision = *arg4;
         else ((u8 *)&collision)[0x1C] = 0;
-        if (func_1514672C(arg0) != 0) {
-            if (func_15046C00(arg0, 0, 19500.0, (u8 *)&collision) != 0) {
+        if (func_1514672C(position) != 0) {
+            if (func_15046C00(position, 0, 19500.0, (u8 *)&collision) != 0) {
                 arg4 = &collision;
                 motion.limit = *(f32 *)&collision;
             } else motion.limit = D_800A6400;
@@ -597,27 +598,27 @@ void *func_1515A238(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3,
 }
 /* Call context: byteAngleSin: unique active project prototype */
 
-s32 func_1515A60C(u8 *arg0, s32 arg1) {
-    s32 var_v0;
-    u8 *temp_s1;
+s32 func_1515A60C(u8 *particle, s32 arg1) {
+    s32 ticksLeft;
+    u8 *motion;
 
-    temp_s1 = (void *)(arg0 + 0xA8);
-    *(f32 *)((u8 *)arg0 + 0x38) = *(f32 *)temp_s1 + *(f32 *)(temp_s1 + 8) * byteAngleSin(*(u8 *)(arg0 + 0xAC) - 0x40);
-    *(f32 *)((u8 *)arg0 + 0x3C) = *(f32 *)temp_s1 + *(f32 *)(temp_s1 + 0xC) * byteAngleSin(*(u8 *)(temp_s1 + 5) - 0x40);
-    *(f32 *)((u8 *)arg0 + 0x4C) = *(f32 *)(temp_s1 + 0x14) * byteAngleSin(*(u8 *)(temp_s1 + 0x10) - 0x40);
-    *(f32 *)((u8 *)arg0 + 0x54) = *(f32 *)(temp_s1 + 0x18) * byteAngleSin(*(u8 *)(temp_s1 + 0x11) - 0x40);
-    *(u8 *)(temp_s1 + 4) += *(s8 *)(temp_s1 + 6) * frameTicks;
-    *(u8 *)(temp_s1 + 5) += *(s8 *)(temp_s1 + 7) * frameTicks;
-    *(u8 *)(temp_s1 + 0x10) += *(u8 *)(temp_s1 + 0x12) * frameTicks;
-    *(u8 *)(temp_s1 + 0x11) += *(u8 *)(temp_s1 + 0x13) * frameTicks;
-    var_v0 = frameTicks;
-    if (var_v0 > 0) {
+    motion = (void *)(particle + 0xA8);
+    *(f32 *)(particle + 0x38) = *(f32 *)motion + *(f32 *)(motion + 8) * byteAngleSin(*(u8 *)(particle + 0xAC) - 0x40);
+    *(f32 *)(particle + 0x3C) = *(f32 *)motion + *(f32 *)(motion + 0xC) * byteAngleSin(*(u8 *)(motion + 5) - 0x40);
+    *(f32 *)(particle + 0x4C) = *(f32 *)(motion + 0x14) * byteAngleSin(*(u8 *)(motion + 0x10) - 0x40);
+    *(f32 *)(particle + 0x54) = *(f32 *)(motion + 0x18) * byteAngleSin(*(u8 *)(motion + 0x11) - 0x40);
+    *(u8 *)(motion + 4) += *(s8 *)(motion + 6) * frameTicks;
+    *(u8 *)(motion + 5) += *(s8 *)(motion + 7) * frameTicks;
+    *(u8 *)(motion + 0x10) += *(u8 *)(motion + 0x12) * frameTicks;
+    *(u8 *)(motion + 0x11) += *(u8 *)(motion + 0x13) * frameTicks;
+    ticksLeft = frameTicks;
+    if (ticksLeft > 0) {
         do {
-            var_v0 -= 1;
-            *(f32 *)(arg0 + 0x58) *= *(f32 *)(temp_s1 + 0x1C);
-            *(f32 *)(arg0 + 0x5C) *= *(f32 *)(temp_s1 + 0x1C);
-            *(f32 *)(arg0 + 0x60) *= *(f32 *)(temp_s1 + 0x1C);
-        } while (var_v0 > 0);
+            ticksLeft -= 1;
+            *(f32 *)(particle + 0x58) *= *(f32 *)(motion + 0x1C);
+            *(f32 *)(particle + 0x5C) *= *(f32 *)(motion + 0x1C);
+            *(f32 *)(particle + 0x60) *= *(f32 *)(motion + 0x1C);
+        } while (ticksLeft > 0);
     }
     return 1;
 }
@@ -627,35 +628,35 @@ extern f32 D_800A6408;
 extern f32 D_800A640C;
 extern f32 D_800A6410;
 
-u8 func_1515A78C(u8 *arg0, s32 arg1) {
-    Game1865D0A238Motion *motion = (Game1865D0A238Motion *)(arg0 + 0xA8);
+u8 func_1515A78C(u8 *particle, s32 arg1) {
+    Game1865D0A238Motion *motion = (Game1865D0A238Motion *)(particle + 0xA8);
     u8 result;
     f32 position[3];
 
     result = 1;
-    func_1515A60C(arg0, arg1);
-    if (*(f32 *)(arg0 + 0x5C) < 0.0f) {
+    func_1515A60C(particle, arg1);
+    if (*(f32 *)(particle + 0x5C) < 0.0f) {
         return 1;
     }
-    position[0] = *(f32 *)(arg0 + 0x4C) + *(f32 *)(arg0 + 0x40);
+    position[0] = *(f32 *)(particle + 0x4C) + *(f32 *)(particle + 0x40);
     position[1] = *(f32 *)((u8 *)arg1 + 4);
-    position[2] = *(f32 *)(arg0 + 0x54) + *(f32 *)(arg0 + 0x48);
+    position[2] = *(f32 *)(particle + 0x54) + *(f32 *)(particle + 0x48);
     if (D_800A6408 == motion->limit) {
         if (func_1514672C(position) == 0) {
             return 0;
         }
-        if (func_15046C00(position, 0, *(f32 *)(arg0 + 0x44), arg0 + 0x80) != 0) {
-            position[1] = *(f32 *)(arg0 + 0x80);
+        if (func_15046C00(position, 0, *(f32 *)(particle + 0x44), particle + 0x80) != 0) {
+            position[1] = *(f32 *)(particle + 0x80);
             result = 0;
         }
-    } else if (motion->limit <= *(f32 *)(arg0 + 0x44)) {
+    } else if (motion->limit <= *(f32 *)(particle + 0x44)) {
         position[1] = motion->limit;
         result = 0;
     }
-    if (result == 0 && func_150ADA68() < D_800A640C && arg0[0x9D] == 3) {
+    if (result == 0 && func_150ADA68() < D_800A640C && particle[0x9D] == 3) {
         func_151DBCBC(func_151D8E20() & 0xFF, motion->size * D_800A6410,
-                      arg0[0x2B], (s32)(arg0 + 0x84), position,
-                      arg0[0xC], arg0[1]);
+                      particle[0x2B], (s32)(particle + 0x84), position,
+                      particle[0xC], particle[1]);
     }
     return result;
 }
@@ -665,15 +666,15 @@ typedef struct Game1865D0State {
 } Game1865D0State;
 
 
-s32 func_1515A920(Game1865D0State *arg0, s32 *arg1) {
-    void *sp1C;
-    s32 temp_v1;
+s32 func_1515A920(Game1865D0State *arg0, s32 *out) {
+    void *effect;
+    s32 effectData;
 
-    if (effectListFindByKind(arg0->field_2F4, 0x13, &sp1C, arg0) == 0) {
+    if (effectListFindByKind(arg0->field_2F4, 0x13, &effect, arg0) == 0) {
         return 0;
     }
-    temp_v1 = *(s32 *)((u8 *)sp1C + 0x10);
-    *arg1 = temp_v1 + 0x34;
+    effectData = *(s32 *)((u8 *)effect + 0x10);
+    *out = effectData + 0x34;
     return 1;
 }
 typedef struct Game1865D0A974Payload {
@@ -701,34 +702,28 @@ typedef struct Game1865D0A974Descriptor {
     u8 pad27;
 } Game1865D0A974Descriptor;
 
-typedef struct Game1865D0A974Locals {
-    Game1865D0A974Payload payload;
-    u8 pad2C[8];
-    Game1865D0A974Descriptor descriptor;
-} Game1865D0A974Locals;
-
 extern Game1865D0A974Entry D_800A636C[];
 void *func_151A8B20(void *, s16, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 
-void func_1515A974(void *arg0, s32 arg1) {
+void func_1515A974(void *owner, s32 arg1) {
     typedef struct { u8 bytes[4]; } Byte4;
     typedef struct { s32 words[10]; } Copy40;
     Game1865D0A974Descriptor descriptor;
-    Game1865D0A974Entry *temp_v0;
+    Game1865D0A974Entry *entry;
     void *result;
     Game1865D0A974Payload payload;
-    u8 temp_v1;
+    u8 index;
 
-    temp_v1 = *(u8 *)((u8 *)arg0 + 0x1F);
-    if (temp_v1 > 0) {
+    index = *(u8 *)((u8 *)owner + 0x1F);
+    if (index > 0) {
         return;
     }
-    temp_v0 = &D_800A636C[temp_v1];
+    entry = &D_800A636C[index];
     descriptor.field00 = 0xF;
-    descriptor.owner = arg0;
-    descriptor.field08 = *(f32 *)&temp_v0->bytes[0];
-    descriptor.field0C = *(f32 *)&temp_v0->bytes[4];
+    descriptor.owner = owner;
+    descriptor.field08 = *(f32 *)&entry->bytes[0];
+    descriptor.field0C = *(f32 *)&entry->bytes[4];
     descriptor.field24 = 0;
     descriptor.field25 = -1;
     descriptor.field26 = 2;
@@ -737,8 +732,8 @@ void func_1515A974(void *arg0, s32 arg1) {
     descriptor.zero18 = 0.0f;
     descriptor.zero1C = 0.0f;
     descriptor.zero20 = 0.0f;
-    *(Byte4 *)&payload.bytes[0] = *(Byte4 *)&temp_v0->bytes[8];
-    *(Copy40 *)&payload.bytes[4] = *(Copy40 *)&temp_v0->bytes[0xC];
+    *(Byte4 *)&payload.bytes[0] = *(Byte4 *)&entry->bytes[8];
+    *(Copy40 *)&payload.bytes[4] = *(Copy40 *)&entry->bytes[0xC];
     result = func_151A8B20(&descriptor, -1, 0x2C, 0xFF, 0);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x80, &payload, 0x2C);
@@ -772,15 +767,15 @@ typedef struct {
 
 void *func_10022EC0(void *, const void *, u32);
 
-void func_1515AA84(Game1865D0Arg *arg0, Game1865D0Copy12 *arg1, f32 arg2, s32 arg3) {
+void func_1515AA84(Game1865D0Arg *arg0, Game1865D0Copy12 *arg1, f32 scale, s32 arg3) {
     typedef struct { s16 base; s16 range; } Range;
     Game1865D0Spawn spawn;
-    Range *range = (Range *)((u8 *)arg0 + 0x80);
+    Range *range = (Range *)((u8 *)arg0 + 0x80); // FAKE: local Range view of the base/range halfwords already named in Game1865D0Arg; arg0-> access keeps arg0 in s0 across the call
     void *result;
 
     spawn.zero = 0.0f;
     spawn.input = *arg1;
-    spawn.scale = arg2;
+    spawn.scale = scale;
     spawn.copied = arg0->copied;
     result = func_15149130((s16)((func_150ADA20() % (u32)(range->range + 1)) + range->base), -1, 0x3F, -1, 1, 0, 0x3C,
                           arg0->valueC, arg0->value1);
@@ -825,7 +820,7 @@ void func_1515AB88(void *arg0) {
     state = (Game1865D0AB88State *)((u8 *)arg0 + 0x28);
     state->pending += (state->rateBase + func_150ADA68() * state->rateRange) * frameDelta;
     if (state->pending > 1.0f) {
-        s32 first;
+        s32 randomFlag;
 
         motion.phase0 = 0;
         motion.phase1 = 0;
@@ -879,11 +874,11 @@ void func_1515AB88(void *arg0) {
             packet.field54 = func_150ADA68() * state->rotationRange + state->rotationBase;
             packet.field1B = func_150ADA20() % (u32)(state->alphaRange + 1) + state->alphaBase;
             if (func_150ADA20() & 1) {
-                first = 0x40;
+                randomFlag = 0x40;
             } else {
-                first = 0;
+                randomFlag = 0;
             }
-            packet.flags = ((func_150ADA20() & 1) ? 0x80 : 0) | 6 | first | 0x1000 | 0x2000 | 0x4000 | 0x8000;
+            packet.flags = ((func_150ADA20() & 1) ? 0x80 : 0) | 6 | randomFlag | 0x1000 | 0x2000 | 0x4000 | 0x8000;
             result = func_15130280(&packet, 2, NULL, 0x28, *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0xA8, &motion, sizeof(motion));
