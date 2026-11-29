@@ -215,48 +215,50 @@ s32 func_1509D8FC(s32 arg0, s32 arg1, GameCA630Input *arg2) {
     }
 }
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1509DBBC CURRENT (3648) */
+/* No return statement on the fall-through paths: the caller gets the 4 the case compares left in v0. */
 s32 func_1509DBBC(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp3C = 0;
     s32 sp38 = 0;
     s32 sp34 = 0;
-    s32 result = 4;
-    s32 outer;
-    s8 inner;
-    GameCA630Node *node;
+    s32 index;
 
-    if ((arg0 != 4) && (arg0 != 5) && (arg0 != 6)) {
-        if ((arg0 == 0x19) && (arg1 == 4)) {
-            outer = 0;
-            do {
-                inner = 0;
-                do {
-                    node = *(GameCA630Node **)(effectListHeads + (outer * 0x1A0) + (D_800A6060[inner] * 4));
-                    inner++;
+    switch (arg0) {
+    case 0x19:
+        if (arg1 == 4) {
+            u8 outer;
+            s8 inner;
+            GameCA630Node *node;
+
+            for (outer = 0; outer < 2; outer++) {
+                for (inner = 0; inner < 3; inner++) {
+                    node = ((GameCA630Node *(*)[104])effectListHeads)[outer][D_800A6060[inner]];
                     while (node != 0) {
+                        GameCA630Node *next;
+
+                        next = node->next;
                         if (node->kind == 2) {
                             return 0;
                         }
-                        node = node->next;
+                        node = next;
                     }
-                } while (inner < 3);
-                outer = (outer + 1) & 0xFF;
-            } while (outer < 2);
+                }
+            }
             return 1;
         }
-        return result;
-    }
-    if ((arg1 == 0) || (arg1 == 1)) {
-        s32 index = arg0 >> 6;
-        if (index != 0) {
-            func_150E36BC(index, &sp3C, &sp38, &sp34);
-            if (arg1 == 0) {
-                sp38 = (sp3C << 16) | (sp34 & 0xFFFF);
+        break;
+    case 4:
+    case 5:
+    case 6:
+        if (arg1 == 0 || arg1 == 1) {
+            index = arg0 >> 6;
+            if (index != 0) {
+                func_150E36BC(index, &sp3C, &sp38, &sp34);
+                if (arg1 == 0) {
+                    sp38 = (sp3C << 16) | (sp34 & 0xFFFF);
+                }
+                return sp38;
             }
-            result = sp38;
         }
+        break;
     }
-    return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1509DBBC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_CA630/func_1509DBBC.s")

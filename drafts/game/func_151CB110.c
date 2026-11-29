@@ -1,5 +1,4 @@
-// func_151CB110 (src/game/effects/effects_sight.c): stage 1: score=none; old-harness candidate CURRENT 8774 not compiled this session (target: 6 fs regs, abs.s, trunc.w.s, spill words 0x68-0x88)
-struct SightWarpState_fwd;
+// func_151CB110 (src/game/effects/effects_sight.c): stage 1: score=none; not attempted this round (budget spent on DBBC/CB5FC/CAD28/2C24/1010); candidate is the in-file deferred C (volatile saved* locals, frame 0xB8 vs 0xB0).
 typedef struct SightWarpState {
     s32 field0;
     u8 *center;
@@ -8,13 +7,11 @@ typedef struct SightWarpState {
     s32 columnOffset;
 } SightWarpState;
 
-void *func_10022EC0(void *, const void *, u32);
 f32 func_15145A0C(f32, f32, f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 extern f32 D_800AAE9C, D_800AAEA0, D_800AAEA4;
-extern s32 D_800BE620;
-extern u8 D_800BEAC0, D_800BEAC1, D_800BEAC2;
+extern u8 gamePaused, pauseRequested, D_800BEAC2;
 
 void func_151CB110(u8 *arg0, u16 *arg1) {
     SightWarpState *state;
@@ -48,7 +45,7 @@ void func_151CB110(u8 *arg0, u16 *arg1) {
     s32 sourceTop;
     s32 sourceLeft;
 
-    if ((D_800BEAC0 == 0) && (D_800BEAC1 == 0)) {
+    if ((gamePaused == 0) && (pauseRequested == 0)) {
         copyRow = 0;
         copyDestination = 0;
         state = (SightWarpState *)(arg0 + 0x18);
@@ -59,7 +56,7 @@ void func_151CB110(u8 *arg0, u16 *arg1) {
                 func_10022EC0(state->pixels + copyDestination, arg1 + copySource, 0x30U);
                 copyRow++;
                 copyDestination += 0x18;
-                copySource += D_800BE620;
+                copySource += framebufferWidth;
             } while (copyRow != 0x18);
             for (y = -1.0f; y < 0.0f; y += D_800AAEA4) {
                 savedY = y;
@@ -68,8 +65,8 @@ void func_151CB110(u8 *arg0, u16 *arg1) {
                 if (radius != 0.0f) {
                     offset = y * 12.0f;
                     x = -radius;
-                    savedTop = top = (s32)(*(f32 *)(center + 0x38) + offset) * D_800BE620;
-                    savedBottom = bottom = (s32)(*(f32 *)(center + 0x38) - offset) * D_800BE620;
+                    savedTop = top = (s32)(*(f32 *)(center + 0x38) + offset) * framebufferWidth;
+                    savedBottom = bottom = (s32)(*(f32 *)(center + 0x38) - offset) * framebufferWidth;
                     if (x < 0.0f) {
                         scale = 1.0f - (1.0f - radius * D_800AAE9C);
                         do {
