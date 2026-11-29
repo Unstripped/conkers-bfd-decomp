@@ -10,18 +10,26 @@ The checksum-validated US game-data archive contains big-endian `49742400`
 With the extern symbol the function scores CURRENT 340; the `1000000.0f`
 literal reproduces the raw function (CURRENT 0).
 
-The generated `game_AC030.o` has rodata `49742400000000000000000000000000`: the
-constant followed by twelve zero alignment bytes, with no data relocations.
-The ROM words at `0x8009BD08` and `0x8009BD0C` are also zero. No matched C
-function in the unit produces rodata.
+Before `func_1507F640` was matched, the generated `game_AC030.o` had rodata
+`49742400000000000000000000000000`: the constant followed by twelve zero
+alignment bytes, with no data relocations. The ROM words at `0x8009BD08` and
+`0x8009BD0C` are also zero.
 
-The other members still reference earlier unit data as externals that this
-mapping does not own: `D_8009BBF0` (used by matched C), the
-`func_1507F640` switch table `jtbl_8009BBFC` and its constants `D_8009BCFC`
-(0.01f) and `D_8009BD00` (0.1f). They all precede `0x8009BD04`, so there is no
-overlap. When `func_1507F640` is matched in C, its table and constants precede
-this literal in the unit's `.rodata`, so this mapping must move and its extent
-assertion must grow.
+The unit also references `D_8009BBF0` (used by matched C) as an external that
+this mapping does not own; it precedes `0x8009BBFC`, so there is no overlap.
+
+## func_1507F640 table and literals (continue unit 2026-11-29)
+
+`func_1507F640` is matched in C. Its 64-entry `switch` on byte 0x78 of the
+nested state at `currentActor+0x31C` (minus 2) emits `jtbl_8009BBFC` (0x100
+bytes), followed by its two literals `0.01f` (`3C23D70A`, `D_8009BCFC`) and
+`0.1f` (`3DCCCCCD`, `D_8009BD00`); `func_1507FFD8`'s `1000000.0f` follows at
+`0x8009BD04`. They must be literals: they sit between the table and that
+constant, and an object's `.rodata` is one contiguous block. The object's
+`.rodata` is now 0x110 bytes (payload 0x10C plus four zero alignment bytes)
+and the mapping moved from `0x8009BD04` to `0x8009BBFC`, covering ROM
+`0x8009BBFC..0x8009BD0B`; the ROM zeros at `0x8009BD0C..0x8009BD13` that the
+old 0x10-byte extent covered are no longer owned by this unit.
 
 The INFO mapping retains linked bytes for verification without appending to
 the code-only payload. A size assertion detects unexpected constant-pool
