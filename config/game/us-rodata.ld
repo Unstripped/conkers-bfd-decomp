@@ -370,6 +370,8 @@ SECTIONS
     {
         *game_A28B0.o(.rodata)
     }
+    /* ROM-verified constants: docs/evidence/data-layout/game_3c740_float_constants.md. */
+    .game_rodata_3c740 0x80096250 (INFO) : SUBALIGN(4) { *game_3C740.o(.rodata) }
     /* ROM-verified constants: docs/evidence/data-layout/game_3e890_float_constants.md. */
     .game_rodata_3e890 0x800964C0 (INFO) : SUBALIGN(4) { *game_3E890.o(.rodata) }
     /* ROM-verified constant: docs/evidence/data-layout/game_3f820_float_constant.md. */
@@ -1258,6 +1260,8 @@ ASSERT(SIZEOF(.game_rodata_197f20_8) == 0x1C, "game_197F20 func_1516CC58 double 
 ASSERT(SIZEOF(.game_rodata_40490) == 0x30,
        "game_40490 literal extent changed")
 __game_rodata_40490_payload_size = 0x2C;
+ASSERT(SIZEOF(.game_rodata_3c740) == 0xD0, "game_3C740 constant pool extent changed")
+__game_rodata_3c740_payload_size = 0xCC;
 ASSERT(SIZEOF(.game_rodata_3e890) == 0x50, "game_3E890 constant pool extent changed")
 __game_rodata_3e890_payload_size = 0x48;
 ASSERT(SIZEOF(.game_rodata_3f820) == 0x10, "game_3F820 literal extent changed")

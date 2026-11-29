@@ -31,6 +31,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US game_1368C0 emitter constants](game_1368c0_float_constants.md)
 - [US game_11FF10 emitter constants](game_11ff10_float_constants.md)
 - [US game_39750 float constants](game_39750_float_constants.md)
+- [US game_3C740 path-segment constants](game_3c740_float_constants.md)
 - [US game_3E890 scene constants](game_3e890_float_constants.md)
 - [US game_3F820 impact scale constant](game_3f820_float_constant.md)
 - [US game_100810 spawn effect constants](game_100810_float_constants.md)
