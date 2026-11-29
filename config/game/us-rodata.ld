@@ -35,6 +35,9 @@ SECTIONS
     /* func_15072B44's callback-table entry (game data 0x80086388, 87 words): same-TU .data,
        docs/evidence/data-layout/game_981e0_constructor_literal_pool.md. */
     .game_rodata_981e0_data 0x80086388 (INFO) : SUBALIGN(4) { *game_981E0.o(.data) }
+    /* func_15112520's function-local `static s16 D_80089234 = 0` (same-TU .data; ROM word at
+       0x80089234 is 0x00000000, so the object's 2-byte static plus its zero halfword pad match). */
+    .game_rodata_13f9d0_data 0x80089234 (INFO) : SUBALIGN(4) { *game_13F9D0.o(.data) }
     /* ROM-verified constant: docs/evidence/data-layout/game_10bc70_float_constant.md. */
     .game_rodata_10bc70 0x800A0D5C (INFO) : SUBALIGN(4)
     {
@@ -1003,6 +1006,8 @@ ASSERT(SIZEOF(.game_rodata_981e0_1c4) == 0x18, "game_981E0 func_15072B44 first t
 ASSERT(SIZEOF(.game_rodata_981e0_1dc) == 0x12C, "game_981E0 func_15072B44 second table extent changed")
 ASSERT(SIZEOF(.game_rodata_981e0_data) == 0x160, "game_981E0 callback table extent changed")
 __game_rodata_981e0_data_payload_size = 0x15C;
+ASSERT(SIZEOF(.game_rodata_13f9d0_data) == 0x10, "game_13F9D0 func_15112520 static extent changed")
+__game_rodata_13f9d0_data_payload_size = 0x4;
 
 ASSERT(SIZEOF(.game_rodata_entrypoint) == 0x20, "entrypoint table extent changed")
 __game_rodata_entrypoint_payload_size = 0x14;

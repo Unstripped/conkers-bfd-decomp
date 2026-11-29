@@ -15,7 +15,6 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#ifdef NON_MATCHING
 typedef struct D2B3Limits {
     f32 rateTrack;
     f32 rateIdle;
@@ -57,8 +56,8 @@ void func_15112520(D2B3Head *head) {
     f32 pitch, yaw;
     f32 delta, rate;
     D2B3Limits *lim;
-    s32 state;
-    static s16 D_80089234;
+    s32 volume;
+    static s16 D_80089234 = 0;
 
     lim = head->limits;
     dx = ((struct127 *)&actors)->x_position - (f32)head->pos[0];
@@ -120,13 +119,9 @@ void func_15112520(D2B3Head *head) {
     if (lim->maxStep < absDelta) {
         delta = (delta < 0.0f ? -1.0f : 1.0f) * lim->maxStep;
     }
-    state = D_80089234;
     head->yaw = head->yaw + delta * rate;
-    if (state == 0) {
-        state = -1;
-        if (absDelta > 4.0f) {
-            D_80089234 = -1;
-        }
+    if (D_80089234 == 0 && absDelta > 4.0f) {
+        D_80089234 = -1;
     }
     if (head->yaw < 0.0f) {
         head->yaw += 360.0f;
@@ -134,33 +129,25 @@ void func_15112520(D2B3Head *head) {
         head->yaw -= 360.0f;
     }
     delta = func_15048A70(head->pitch, 360.0f - pitch);
-    state = D_80089234;
     head->pitch = head->pitch + delta * rate;
-    if (state == 0 && fabsf(delta) > 4.0f) {
-        state = -1;
+    if (D_80089234 == 0 && fabsf(delta) > 4.0f) {
+        D_80089234 = -1;
     }
     if (head->pitch < 0.0f) {
         head->pitch += 360.0f;
     } else if (head->pitch >= 360.0f) {
         head->pitch -= 360.0f;
     }
-    if (state == -1 && lim->soundDelay != 0) {
+    if (D_80089234 == -1 && lim->soundDelay != 0) {
         D_80089234 = lim->soundDelay;
-        state = (s32)(32000.0f - D_800DBEC0 * D_800A2F54);
-        if (state > 0) {
+        volume = (s32)(32000.0f - D_800DBEC0 * D_800A2F54);
+        if (volume > 0) {
             func_10010F30(lim->soundId, 0x7D00, 0x40, 0, 0);
         }
-    } else {
-        D_80089234 = state;
-        if (state > 0) {
-            D_80089234 = state - 1;
-        }
+    } else if (D_80089234 > 0) {
+        D_80089234--;
     }
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_13F9D0/func_15112520.s")
-#endif
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_13F9D0/func_15112A80.s")
 extern s32 placedObjectCount;
