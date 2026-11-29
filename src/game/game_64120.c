@@ -86,87 +86,12 @@ void func_15036C70(Game64120InitState *arg0) {
 }
 void func_150379DC(f32 *, s32, s32, s32, f32, s32, s32);
 void func_15038620(s32, s32, f32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern f32 D_80098354;
-extern f32 D_80098358;
-extern f32 D_8009835C;
 extern u8 D_800C35EA;
 extern f32 D_800C3FE8[3];
 extern void *currentActor;
 extern u8 currentActorIndex;
 extern u8 D_800C3FFA;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15036CE8 CURRENT (1995) */
-void func_15036CE8(void) {
-    Game64120Record *record;
-    Game64120InitBlock *block;
-    f32 value;
-    s32 first;
-    s32 last;
-    s32 mode;
-
-    record = &actors[currentActorIndex];
-    block = record->block324;
-    if (block != 0) {
-        switch (record->pad0[4]) {
-        case 0x3B:
-        case 0x75:
-        case 0x80:
-        case 0x88:
-        case 0x90:
-        case 0x96:
-        case 0x98:
-        case 0x9C:
-        case 0x9D:
-        case 0x9F:
-        case 0xA0:
-        case 0xB0:
-        case 0xB1:
-        case 0xB2:
-        case 0xB4:
-            if (D_800C3FFA == 0) {
-                D_800C3FFA = 1;
-                return;
-            }
-            break;
-        }
-        if (D_800C35EA == 1 && D_800C3FFA == 0) {
-            D_800C3FFA = 1;
-            return;
-        }
-        first = 0;
-        last = 1;
-        if (D_800C3FFA == 0) {
-            mode = 7;
-            last = 0;
-            first = 1;
-            if (*(u16 *)((u8 *)currentActor + 0x2F8) & 0x100) {
-                block->field3A[0] = 0x2D;
-                block->field40[0] = 0x40;
-                value = D_80098354;
-            } else {
-                value = D_80098358;
-                if (value == block->first[0]) {
-                    D_800C3FFA = 1;
-                    return;
-                }
-            }
-        } else {
-            mode = 0xC;
-            value = D_8009835C;
-        }
-        if (D_800C3FFA == 0 && !(*(u16 *)((u8 *)currentActor + 0x2F8) & 0x100)) {
-            D_800C3FE8[0] = value;
-            D_800C3FE8[1] = value;
-            D_800C3FE8[2] = value;
-        } else {
-            func_150379DC(D_800C3FE8, mode, 0, currentActorIndex, 90.0f, 0xFF, 0);
-        }
-        func_15038620(mode, 0, D_800C3FE8, currentActorIndex, first, 0,
-                       D_800C3FFA, 3, 0, 0, 0, last, 0);
-        D_800C3FFA++;
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_15036CE8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_64120/func_15036CE8.s")
 void func_1503B708(void *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
 extern f32 D_80098360;
@@ -956,31 +881,38 @@ void func_10023A10(void *, void *, s32);
 extern u8 D_80084404[];
 extern u8 D_800C3FFA;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1503A678 CURRENT (482) */
 void func_1503A678(void) {
+    Game64120Record *record;
+    Game64120Motion *motion;
     Game64120FloatBits scaleZ;
     Game64120FloatBits scaleY;
     Game64120FloatBits scaleX;
+    f32 factor;
+    f32 inv;
     u8 transform[0x40];
     u8 transformed[0x40];
     f32 original[3];
-    Game64120Record *record;
-    Game64120Motion *motion;
-    f32 factor;
+    s32 pad; // FAKE
 
     record = &actors[currentActorIndex];
     if (record->pad0[4] != 0x22) {
         return;
     }
-    factor = (f32)(u32)record->pad1D8[0x32] * 0.015625f + 1.0f;
-    if (D_800C3FFA == 0) {
+    factor = (u32)record->pad1D8[0x32];
+    factor *= 0.015625f;
+    factor += 1.0f;
+    switch (D_800C3FFA) {
+    case 0:
         scaleX.value = factor;
         scaleY.value = 1.0f;
         scaleZ.value = factor;
-    } else {
-        scaleX.value = 1.0f / factor;
+        break;
+    default:
+        inv = 1.0f / factor;
+        scaleX.value = inv;
         scaleY.value = 1.0f;
-        scaleZ.value = scaleX.value;
+        scaleZ.value = inv;
+        break;
     }
     motion = ((Game64120Motion *)record->output) + D_80084404[D_800C3FFA];
     motion->one = 1.0f;
@@ -999,8 +931,6 @@ void func_1503A678(void) {
     motion->z = original[2];
     D_800C3FFA++;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1503A678 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_64120/func_1503A678.s")
 void func_15036F34(void);
 void func_1503A678(void);
 extern u8 D_800C3FFA;

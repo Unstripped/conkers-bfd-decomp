@@ -1,14 +1,14 @@
-// func_150379DC (src/game/game_64120.c): stage 5: full=159 text=139 reloc=17 shape=133; insn stream equals target except (a) six 'beqz vN,C0C; nop' delay slots in the func_150319CC null-check chain (mine beqzl+lwc1), (b) frame 0x160 vs 0x150 (uopt temp area 24 bytes vs 4; cfe 196 -> uopt 220), (c) &D_80084400 hoisted into s2 (target lui per use), (d) 'b L; nop' after idx==25||72 inner if (mine threads), (e) lui at/lwc1 D_80098630 scheduled after prologue stores, (f) row-index form ends at D_800DCE50+0x340 (rowp do-while form gives D_800DD190 reloc). Colouring matched via shared dz/dy/dx/ex/ey/ez, dz*=dz, dy*=dy, dist=dx*dx+dz+dy, ex/ey/ez first-use order ex,ey,ez
-typedef struct G64BAux {
+// func_150379DC (src/game/game_64120.c): stage 3: full=152 text=132 reloc=18 shape=126; D3G: symbols renamed (D_800DCE50 -> effectListHeads u8[], D_800DD190 -> effectTraversalDepth u8[], types G64B* -> D3GB*); D_80098630/34/38 are this function's own literals (-99999.0f, 1600000000.0f, 250000.0f, contiguous after func_15037880's D_8009862C) -- literals 161 -> 152. Still: frame 0x168 vs 0x150 (cfe 196 -> uopt 220, 24 bytes of uopt temps vs ~4), six beqzl+lwc1 vs beqz/nop in the func_150319CC null-check chain (Q1738 goto route untried here), &D_80084400 hoisted into s2, b L; nop after idx==25||72
+typedef struct D3GBAux {
     u8 pad0[0x2C];
     s32 field2C;
     u8 pad30[0x70C];
     s16 field73C;
     u8 pad73E[2];
     Vec3f pos740;
-} G64BAux;
+} D3GBAux;
 
-typedef struct G64BActor {
+typedef struct D3GBActor {
     u8 pad0[0x14];
     f32 x;
     f32 y;
@@ -16,30 +16,30 @@ typedef struct G64BActor {
     u8 pad20[0x64];
     u16 field84;
     u8 pad86[0x318 - 0x86];
-    G64BAux *aux;
-} G64BActor;
+    D3GBAux *aux;
+} D3GBActor;
 
-typedef struct G64BHolder {
+typedef struct D3GBHolder {
     u8 pad0[0x3E8];
     struct Game71240TransformSource *transforms[2];
     u8 pad3F0[6];
     u8 field3F6;
-} G64BHolder;
+} D3GBHolder;
 
-typedef struct G64BLink {
+typedef struct D3GBLink {
     u8 id;
     u8 pad1[0x47];
-    G64BHolder *holder;
-} G64BLink;
+    D3GBHolder *holder;
+} D3GBLink;
 
-typedef struct G64BSource {
+typedef struct D3GBSource {
     u8 pad0[5];
     u8 kind;
     u8 pad6[0xE];
     Vec3f pos14;
-} G64BSource;
+} D3GBSource;
 
-typedef struct G64BEntry {
+typedef struct D3GBEntry {
     s16 x;
     s16 y;
     s16 z;
@@ -49,22 +49,22 @@ typedef struct G64BEntry {
     s16 maxX;
     s16 minX;
     s16 field12;
-} G64BEntry;
+} D3GBEntry;
 
-typedef struct G64BNode {
+typedef struct D3GBNode {
     u8 pad0[8];
-    struct G64BNode *next;
+    struct D3GBNode *next;
     u8 pad0C[0x2C];
     Vec3f pos38;
     u8 pad44[0x22];
     u16 field66;
     u8 pad68[0x30];
     Vec3f pos98;
-} G64BNode;
+} D3GBNode;
 
-typedef struct G64BList {
+typedef struct D3GBList {
     s32 v[8];
-} G64BList;
+} D3GBList;
 
 s32 func_15037698(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
 s32 func_150380C0(f32 *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
@@ -72,42 +72,39 @@ void *func_150319CC(s32, void *);
 void *func_15083E90(u8);
 void func_1507E9E8(s32, s32);
 extern u8 drawBufferIndex;
-extern f32 D_80098630;
-extern f32 D_80098634;
-extern f32 D_80098638;
 extern f32 D_800C3FD0[];
 extern u32 D_80084400;
 extern s32 D_800C6650;
 extern u32 D_800C6654;
-extern G64BList D_800843E0;
-extern u8 D_800DCE50[];
-extern u8 D_800DD190;
+extern D3GBList D_800843E0;
+extern u8 effectListHeads[];
+extern u8 effectTraversalDepth[];
 
 void func_150379DC(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, s32 arg6) {
     f32 value;
     s32 result;
-    G64BActor *actor;
+    D3GBActor *actor;
     s16 px;
     s32 found;
     s32 i;
     s32 idx;
     s32 kind;
-    G64BNode *node;
-    G64BEntry *entry;
+    D3GBNode *node;
+    D3GBEntry *entry;
     s32 padA;
     s32 bestIndex;
     f32 bestDist;
-    G64BAux *auxp;
+    D3GBAux *auxp;
     s32 padB;
     Vec3f aux;
-    G64BLink *link;
-    G64BHolder *holder;
-    G64BSource *source;
+    D3GBLink *link;
+    D3GBHolder *holder;
+    D3GBSource *source;
     Vec3f camPos;
     struct Game71240TransformSource *transform;
     f32 nodePos[3];
     f32 nearest;
-    G64BList list;
+    D3GBList list;
     f32 limit;
     f32 dz;
     f32 dy;
@@ -119,7 +116,7 @@ void func_150379DC(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, 
     f32 dist;
     f32 farDist;
 
-    value = D_80098630;
+    value = -99999.0f;
     arg0[0] = value;
     arg0[1] = value;
     arg0[2] = value;
@@ -127,7 +124,7 @@ void func_150379DC(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, 
     D_800C3FD0[1] = value;
     D_800C3FD0[2] = value;
     if (D_800C35EA != 1 && *((u8 *)&D_800C35EA + 1) != 1) {
-        actor = (G64BActor *)&actors[arg3];
+        actor = (D3GBActor *)&actors[arg3];
         auxp = actor->aux;
         if (auxp != 0 && auxp->field2C == 0x100 && auxp->field73C != 0) {
             Vec3f *src; // FAKE: block-scoped local emits .bgnb/.endb, keeps as1 from hoisting the call-block moves above the branch
@@ -158,7 +155,7 @@ void func_150379DC(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, 
                 return;
             }
         }
-        limit = D_80098634;
+        limit = 1600000000.0f;
         found = 0;
         px = actor->x;
         bestDist = limit;
@@ -173,7 +170,7 @@ void func_150379DC(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, 
             i = D_80084400;
             bestIndex = -1;
             do {
-                entry = (G64BEntry *)D_800C6650 + i;
+                entry = (D3GBEntry *)D_800C6650 + i;
                 if (px < entry->maxX && entry->minX < px && entry->field6 == 0) {
                     radius = entry->radius;
                     ex = entry->x;
@@ -202,7 +199,7 @@ void func_150379DC(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, 
             }
         }
         list = D_800843E0;
-        farDist = D_80098638;
+        farDist = 250000.0f;
         {
         s32 row;
 
@@ -210,7 +207,7 @@ void func_150379DC(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, 
         do {
             for (i = 0; i < 8; i++) {
                 idx = list.v[i];
-                for (node = ((G64BNode *(*)[104])D_800DCE50)[row][idx]; node != 0; node = node->next) {
+                for (node = ((D3GBNode *(*)[104])effectListHeads)[row][idx]; node != 0; node = node->next) {
                     if (idx == 25 || idx == 72) {
                         kind = 0;
                         if (node->field66 == 0) {
@@ -254,7 +251,7 @@ void func_150379DC(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, 
         if (found == 1) {
             func_1507E9E8((s32)actor, result - 1);
         } else if (found == 2) {
-            entry = (G64BEntry *)D_800C6650 + bestIndex;
+            entry = (D3GBEntry *)D_800C6650 + bestIndex;
             if (entry->field12 != 0) {
                 func_1507E9E8((s32)actor, entry->field12 - 1);
             }
