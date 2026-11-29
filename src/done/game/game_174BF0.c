@@ -157,7 +157,7 @@ typedef struct Game174BF0Allocation {
 
 void *func_15147A80(u8 *header, s32 dataSize, s32 arg2, s32 arg3,
                    s32 arg4, s32 arg5, s32 arg6, s32 arg7,
-                   Game174BF0Packet *packet, u8 group, s32 owner) {
+                   Game174BF0Packet *packet, u8 arg9, s32 row) {
     Game174BF0Allocation *allocation;
     s32 i;
     s32 size;
@@ -165,7 +165,7 @@ void *func_15147A80(u8 *header, s32 dataSize, s32 arg2, s32 arg3,
 
     size = header[0x15] * arg2;
     type = (*(u16 *)(header + 0xE) & 0x40) ? 0x4D : 0x22;
-    allocation = func_15167A68(type, owner, dataSize + size + 0xA0, 1, group, 1);
+    allocation = func_15167A68(type, row, dataSize + size + 0xA0, 1, arg9, 1);
     if (allocation == NULL) {
         return NULL;
     }

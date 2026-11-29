@@ -24,17 +24,17 @@ void func_100226F0(void *, s32);
  * Allocates 0x28 base bytes plus extraBytes, selects kind 0x23/0x5F from
  * flag bit 1, initializes the signed timer and callback selectors, and
  * clears only bytes +0x14..+0x23. Both kinds share the timer/draw dispatch.
- * group and owner are forwarded to the allocator unchanged.
+ * arg7 and row are forwarded to the allocator unchanged (row selects the effect list).
  */
 void *func_15149130(s16 initialTimer, s8 expiryCallbackIndex, s8 tickCallbackIndex, s8 drawCallbackIndex,
-                     u8 flags, u8 callbackSetIndex, s32 extraBytes, u8 group, s32 owner) {
+                     u8 flags, u8 callbackSetIndex, s32 extraBytes, u8 arg7, s32 row) {
     Game1765E0EffectHeader *object;
     u8 objectKind;
     s32 size;
 
     size = extraBytes + 0x28;
     objectKind = (flags & 2) ? 0x5F : 0x23;
-    object = func_15167A68(objectKind, owner, size, 1, group, 1);
+    object = func_15167A68(objectKind, row, size, 1, arg7, 1);
     if (object == 0) {
         return 0;
     }
@@ -51,11 +51,11 @@ void *func_15149130(s16 initialTimer, s8 expiryCallbackIndex, s8 tickCallbackInd
 /*
  * Descriptive role: timer_callback_object_create_without_draw_callback.
  * Uses draw-callback selector -1 and returns the constructed object, which
- * callers keep. group and owner are forwarded unchanged.
+ * callers keep. arg6 and row are forwarded unchanged.
  */
 void *func_151491F4(s16 initialTimer, s8 expiryCallbackIndex, s8 tickCallbackIndex, u8 flags, u8 callbackSetIndex,
-                    s32 extraBytes, u8 group, s32 owner) {
-    return func_15149130(initialTimer, expiryCallbackIndex, tickCallbackIndex, -1, flags, callbackSetIndex, extraBytes, group, owner);
+                    s32 extraBytes, u8 arg6, s32 row) {
+    return func_15149130(initialTimer, expiryCallbackIndex, tickCallbackIndex, -1, flags, callbackSetIndex, extraBytes, arg6, row);
 }
 typedef struct Game1765E0Effect {
     u8 pad_0[0xD];

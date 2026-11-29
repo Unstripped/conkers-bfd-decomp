@@ -439,7 +439,7 @@ void *func_151B7328(void *, s32, s32, s32, s32);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 extern Vec3f D_800A5480;
 
-void func_150B0094(Vec3f *from, Vec3f *to, u8 group, s32 owner) {
+void func_150B0094(Vec3f *from, Vec3f *to, u8 arg2, s32 arg3) {
     GameDC6B0Packet packet;
     Vec3f delta;
     f32 length;
@@ -484,12 +484,12 @@ void func_150B0094(Vec3f *from, Vec3f *to, u8 group, s32 owner) {
         packet.field74 = 0xFF;
         packet.field78 = 0;
         packet.field4C = 0.0f;
-        created = func_1513264C(&packet, 3, 0xFF, 0, 4, group, owner);
+        created = func_1513264C(&packet, 3, 0xFF, 0, 4, arg2, arg3);
         if (created != 0) {
             slot = (void **)(created + 0x170);
             func_10022EC0(slot, &link.zero, 4);
             link.object = created;
-            *slot = func_151B7328(&link, 1, 8, group, owner);
+            *slot = func_151B7328(&link, 1, 8, arg2, arg3);
         }
     }
 }
@@ -549,7 +549,7 @@ extern f32 D_8009F7DC, D_8009F7E0, D_8009F7E4, D_8009F7E8;
 extern f32 D_8009F7EC, D_8009F7F0, D_8009F7F4, D_8009F7F8;
 extern f32 D_8009F7FC, D_8009F800;
 
-void func_150B0348(void *arg0, s32 group, s32 owner) {
+void func_150B0348(void *arg0, s32 arg1, s32 arg2) {
     Vec3f position;
     GameDC6B0Burst burst;
     GameDC6B0Emission emission;
@@ -603,7 +603,7 @@ void func_150B0348(void *arg0, s32 group, s32 owner) {
     burst.field54 = D_8009F7E4;
     burst.field58 = D_8009F7E8;
     burst.field68 = D_8009F7EC;
-    func_15153634(&burst, 255, *((u8 *) &group + 3), owner);
+    func_15153634(&burst, 255, *((u8 *) &arg1 + 3), arg2);
     emission.count = 36;
     emission.countRange = 10;
     emission.position = position;
@@ -620,7 +620,7 @@ void func_150B0348(void *arg0, s32 group, s32 owner) {
     emission.scale = D_8009F7F8;
     emission.scaleRange = D_8009F7FC;
     emission.radius = D_8009F800;
-    func_15152190(&emission, D_8009F790, D_8009F7A4, 5, 65.0f, 0, *((u8 *) &group + 3), owner);
+    func_15152190(&emission, D_8009F790, D_8009F7A4, 5, 65.0f, 0, *((u8 *) &arg1 + 3), arg2);
 }
 
 /* Call context: func_151149AC: unique active project prototype */
