@@ -1,13 +1,13 @@
-// func_15168118 (src/game/game_1944C0.c): stage 3: full=174 text=166 reloc=0 shape=60; same insn count (337) and all named-local offsets match target (locals struct 0x80, block-scoped renderMode/combineMode u8 at 0x57/0x56 in the 0x100 arm = Q1650 b-delay fix, type block-scoped in else arm), but frame 0xA0 vs 0xA8 (2 bottom temp words missing: cfe/uopt temps). Remaining: target hoists 0x10000000 into v1 at entry + one code-free ring burn before changed=1 (ring t3 vs t2), view reloaded into a2 (mine a0), part-2 base/scaleX regs (target v0/a0), texture in a1 for the color compares, ring offsets. Fixed so far: index-form presets word0|word1 (gives or word1,word0), inline D_800D2C9C|0x2000|0xC00|0x80|0x20 args (direct a1), prim color u8 locals (v0/v1/t0 colouring), (D3HTexture*) compares var-first. Needs func_15168118 returning s32 (caller game_1A5C00 prototype).
-typedef struct D3HTexture {
+// func_15168118 (src/game/game_1944C0.c): stage 4 (parked NON_MATCHING in D3S copy): full=144 text=136 reloc=0 shape=29; frame 0xA8 now matches only with a FAKE s32 pad in the else-arm block (cfe area must be 92-96: any word allocated after preset/combineMode, e.g. a 2-vreg statement; unused block local works; function-scope word shifts preset), callee-saved set matches. primGreen..primAlpha assigned before primRed (G/B/A -> v0/v1/t0 like target; inline obj->primRed frees t1 for the ring = target ori t1, shape 17 but full 177). Remaining: target colours 0x10000000 in v1 (as1 hoists lui v1 to entry; one code-free ring burn t2 before changed=1) -- not reproduced by limit locals (propagated), 2-use compares (a0), ternary; view reloaded into a2 (ours a0), base/scaleX v0/a0 swapped, type in v1 (ours a0).
+typedef struct D3STexture {
     s32 *frames;
     u8 pad4[6];
     u8 type;
-} D3HTexture;
+} D3STexture;
 
-typedef struct D3HRenderObj {
+typedef struct D3SRenderObj {
     u8 pad0[0x10];
-    D3HTexture *texture;
+    D3STexture *texture;
     u32 renderMode;
     s32 yawOffset;
     s16 frame;
@@ -21,9 +21,9 @@ typedef struct D3HRenderObj {
     u8 envRed, envGreen, envBlue;
     u8 pad43;
     u16 flags;
-} D3HRenderObj;
+} D3SRenderObj;
 
-typedef struct D3HRenderLocals {
+typedef struct D3SRenderLocals {
     s32 mode;
     u8 pad4[7];
     u8 changed;
@@ -31,7 +31,7 @@ typedef struct D3HRenderLocals {
     s16 values[5];
     u8 pad1E[3];
     u8 flags;
-} D3HRenderLocals;
+} D3SRenderLocals;
 
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
@@ -45,9 +45,9 @@ extern f32 D_800A6CA4;
 extern u8 D_800907FC[];
 extern u8 D_8009053C[];
 
-s32 func_15168118(s32 gdl, D3HRenderObj *obj, s16 view) {
-    D3HTexture *texture;
-    D3HRenderLocals locals;
+s32 func_15168118(s32 gdl, D3SRenderObj *obj, s16 view) {
+    D3STexture *texture;
+    D3SRenderLocals locals;
     s32 *frames;
     s32 frameData;
     s32 value;
@@ -114,6 +114,7 @@ s32 func_15168118(s32 gdl, D3HRenderObj *obj, s16 view) {
                                  renderModePresets[preset].word0 | renderModePresets[preset].word1 | 4, &locals.changed);
     } else {
         u8 type;
+        s32 pad; // FAKE: frame (two bottom words of the 0xA8 frame)
 
         type = obj->texture->type;
         if (type != 5) {
@@ -134,20 +135,20 @@ s32 func_15168118(s32 gdl, D3HRenderObj *obj, s16 view) {
                                      renderModePresets[17].word0 | renderModePresets[17].word1 | 4, &locals.changed);
         }
     }
-    primRed = obj->primRed;
     primGreen = obj->primGreen;
     primBlue = obj->primBlue;
     primAlpha = obj->primAlpha;
+    primRed = obj->primRed;
     gdl = (s32)func_15142CF0((void *)gdl, 1, 0, primRed, primGreen, primBlue, primAlpha, &locals.changed);
     if (obj->flags & 1) {
         red = obj->envRed;
         green = obj->envGreen;
         blue = obj->envBlue;
-    } else if (obj->texture == (D3HTexture *)D_800907FC) {
+    } else if (obj->texture == (D3STexture *)D_800907FC) {
         red = 0x80;
         green = 0x80;
         blue = 0xFF;
-    } else if (obj->texture == (D3HTexture *)D_8009053C) {
+    } else if (obj->texture == (D3STexture *)D_8009053C) {
         red = 0xFF;
         green = 0xFF;
         blue = 0xFF;
