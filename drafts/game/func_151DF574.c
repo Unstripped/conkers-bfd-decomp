@@ -1,4 +1,4 @@
-// func_151DF574 (src/game/game_20BDA0.c): stage 5: full=352 text=304 reloc=48 shape=53 (deadsweep; statics make reloc diffs). Structure ~= target (frame 0xC0, 3 const hoist, statics FF24/28/2C/30, sel+sel+sel). Remaining: s4/s5 swap (sum vs &D_800AB804), $tN ring phase, 2 extra moves in fade/alpha clamp (~line 511), tail beqzl/lui FF04 hoist; D_800E9D00 must be a function-local static in my probe so const 3 beats its hoisted address (extern keeps &E9D00 in fp). FF24/FF28/FF2C/FF30 are function-local statics (separate lui/lo, no addr web). Files in .scratch/G20_F574/
+// func_151DF574 (src/game/game_20BDA0.c): stage 4: full=176 text=128 reloc=48 shape=48 (deadsweep, D3O whole-file copy; 625 insns and frame 0xC0 match, s0-s8 saved). D3O: the colour products are colored locals (target mflo v1/t0/t1, b=t2; that also fixes the ring phase at the top since t0-t2 leave the ring): 'ret = FF08[base]*b; green = FF08[base+1]*b; alpha8 = FF08[base+2]*b; func_1504332C((ret>>8)&0xFF, (green>>8)&0xFF, (alpha8>>8)&0xFF, fade)' - plain 'fade' (u8 prototype masks it; '& 0xFF' adds 2 moves), explicit &0xFF on the shifts (plain gives sra a0;andi t;move a0). -g3 frame = one home per declared local in declaration order from the top: target has exactly one s32 above again(184), so two products reuse dead locals (ret, alpha8) and 'green' replaces the old FAKE d. Remaining: s4/s5 swap (&D_800AB804 vs sum), a1/a2 swap (two global addresses, 189-264), v0/v1 (FF00 value 298-334), s3/s7/s5 permutation in the scan loop (row/FF08 ptr/order), move a1,zero position at 54-58, ring phase in the products and the tail; statics FF24/28/2C/30 + E9D00 still function-local (reloc .bss).
 void func_10010F30(s32, s32, s32, s32, s32);
 s32 func_1509CF28(s32, s32 *);
 void func_1509D054(void);
@@ -17,7 +17,7 @@ extern s8 D_800BE91B;
 extern u8 **D_800E0B88;
 
 void func_151DF574(void) {
-    s32 d; // FAKE: unused top frame word (target has an unused first local at sp+0xBC)
+    s32 green;
     s32 again;
     s32 idx;
     s32 scan;
@@ -264,8 +264,10 @@ void func_151DF574(void) {
             if (alpha < fade) {
                 fade = alpha;
             }
-            func_1504332C(((D_8008FF08[base] * b) >> 8) & 0xFF, ((D_8008FF08[base + 1] * b) >> 8) & 0xFF,
-                          ((D_8008FF08[base + 2] * b) >> 8) & 0xFF, fade & 0xFF);
+            ret = D_8008FF08[base] * b;
+            green = D_8008FF08[base + 1] * b;
+            alpha8 = D_8008FF08[base + 2] * b;
+            func_1504332C((ret >> 8) & 0xFF, (green >> 8) & 0xFF, (alpha8 >> 8) & 0xFF, fade);
             if (y >= 0x46 && y < h + 0x50 && row == 0) {
                 func_15042D94(0x94, y + 0xF, 0x81, *(s32 *)(D_800E0B88 + order[idx] + sum));
             }

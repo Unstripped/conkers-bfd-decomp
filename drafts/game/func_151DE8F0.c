@@ -1,4 +1,4 @@
-// func_151DE8F0 (src/game/game_20BDA0.c): stage 5: full=360 text=330 reloc=30 shape=150 (approx, as1probe-reduced TU of earlier build; whole-file nd=165 lines t-reg-blurred); 564-insn size and frame 0x40 match. Dispatch (switch(state) 0/1 compare chain + 2 jump-table switches), float clamp, FDDC (store via s8 *flagsP, reads direct) and FEFC (s16 *timerP=&D_8008FEFC all-access) matched. Remaining: as1 else-label hoists at top (barrier before else labels missing; as1probe: .alias before label), shift loop (target not unrolled, sources E44[j]/E0C00[j] not strength-reduced, v1=2n IV; all local spellings SR all 4 pointers), loop-top bnezl/lw vs bnez+sll hoist, FEFC web in a0 instead of ring temp, D_800C35EA branch lui hoist; reloc-only: jump-table +24 addend, E54 end pointer +16. D_8008FDA4/D_8008FD80 via u8-cast macros (file declares s8).
+// func_151DE8F0 (src/game/game_20BDA0.c): stage 5: full=126 text=99 reloc=23 shape=72 (deadsweep, D3O whole-file copy; frame 0x40 matches, 564 vs 563 insns: one extra = nop in the C35EA bne delay slot). D3O fixes: shift loop 'j = i + D_8008FD70; FE44[i] = FE44[j]; E0C00[i] = E0C00[j]' (target source index IV v1=2n, sources not strength-reduced); btn local dropped (direct D_800BE930[i]) to keep 6 locals / frame 0x40 under -g3; 'timerP = &D_8008FEFC' before the C35EA test (FEFC global web includes the first lh, store-backs like target); '.5f' spelling in the stick product (Q0473 FAKE: target reloads lui 0x3f00). Remaining: timer web v1 / alpha v0 where target has timer a0 / alpha v1 (mine hoists li a0,255, target hoists li a1/a2,50); as1 else-label hoists at top (D_8008FE30 lui into lbu stall; FD70 lda computed in FD80 block); shift loop regs (target n=a1, idx v1, dest a0, E0C00 base a1); loop-top bnezl/lw vs bnez+sll; C35EA lui hoist + nop; reloc-only: jtbl +24 addend, FE54 end pointer. Permuter (600s, .scratch/D3O/perm_de) best hints: 0.50f spelling, ~(1<<i) temp.
 typedef struct G20E8Pad {
     u8 pad0[2];
     s8 x;
@@ -90,11 +90,11 @@ void func_151E1214(void);
 
 void func_151DE8F0(void) {
     s32 i;
+    s32 j;
     s32 alpha;
     s16 *timerP;
     s8 *flagsP;
     G20E8Pad *pad;
-    u16 *btn;
 
     if (G20E8MODE < 5) {
         if (G20E8MODE == 0) {
@@ -120,8 +120,9 @@ void func_151DE8F0(void) {
     }
     if (D_8008FD70 != 0) {
         for (i = D_8008FD70; i < 16 - D_8008FD70; i++) {
-            D_8008FE44[i] = D_8008FE44[i + D_8008FD70];
-            D_800E0C00[i] = D_800E0C00[i + D_8008FD70];
+            j = i + D_8008FD70;
+            D_8008FE44[i] = D_8008FE44[j];
+            D_800E0C00[i] = D_800E0C00[j];
         }
         D_8008FD70 = 0;
     }
@@ -133,7 +134,6 @@ void func_151DE8F0(void) {
         G20E8CTL->edges[i] = 0;
         if (D_800E0B96 == 0) {
             pad = &D_800BE918[i];
-            btn = &D_800BE930[i];
             if (G20E8CTL->y[i] >= -0x31 && pad->y < -0x31) {
                 G20E8CTL->edges[i] |= 2;
             }
@@ -146,19 +146,19 @@ void func_151DE8F0(void) {
             if (G20E8CTL->x[i] < 0x32 && pad->x >= 0x32) {
                 G20E8CTL->edges[i] |= 8;
             }
-            if (*btn & 0x1000) {
+            if (D_800BE930[i] & 0x1000) {
                 G20E8CTL->edges[i] |= 0x10;
             }
-            if (*btn & 0x8000) {
+            if (D_800BE930[i] & 0x8000) {
                 G20E8CTL->edges[i] |= 0x10;
             }
-            if (*btn & 0x4000) {
+            if (D_800BE930[i] & 0x4000) {
                 G20E8CTL->edges[i] |= 0x20;
             }
-            if (*btn & 2) {
+            if (D_800BE930[i] & 2) {
                 G20E8CTL->edges[i] |= 0x40;
             }
-            if (*btn & 1) {
+            if (D_800BE930[i] & 1) {
                 G20E8CTL->edges[i] |= 0x80;
             }
             G20E8CTL->y[i] = pad->y;
@@ -188,6 +188,7 @@ void func_151DE8F0(void) {
         }
     }
     G20E8CTL->buttons = G20E8CTL->edges[0];
+    timerP = &D_8008FEFC;
     if (D_800C35EA == 1) {
         D_8008FE24 = 0;
         if (D_800E0A90 < 0x546 && D_800BE930[0] != 0) {
@@ -195,7 +196,6 @@ void func_151DE8F0(void) {
         }
         return;
     }
-    timerP = &D_8008FEFC;
     if (*timerP > 0) {
         *timerP = *timerP - frameTicks;
         if (*timerP > 0x3C) {
@@ -231,7 +231,7 @@ void func_151DE8F0(void) {
         return;
     }
     G20E8CTL->prevPage = G20E8CTL->page;
-    alpha = (s32)((G20E8CTL->stick - 0.5f) * 512.0f);
+    alpha = (s32)((G20E8CTL->stick - .5f) * 512.0f); // FAKE: literal spelling keeps two 0.5f webs (target reloads lui 0x3f00)
     if (alpha < 0) {
         alpha = 0;
     } else if (alpha >= 0x100) {
