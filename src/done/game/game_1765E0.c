@@ -24,17 +24,17 @@ void func_100226F0(void *, s32);
  * Allocates 0x28 base bytes plus extraBytes, selects kind 0x23/0x5F from
  * flag bit 1, initializes the signed timer and callback selectors, and
  * clears only bytes +0x14..+0x23. Both kinds share the timer/draw dispatch.
- * arg7 and arg8 retain their unresolved forwarding roles.
+ * group and owner are forwarded to the allocator unchanged.
  */
 void *func_15149130(s16 initialTimer, s8 expiryCallbackIndex, s8 tickCallbackIndex, s8 drawCallbackIndex,
-                     u8 flags, u8 callbackSetIndex, s32 extraBytes, u8 arg7, s32 arg8) {
+                     u8 flags, u8 callbackSetIndex, s32 extraBytes, u8 group, s32 owner) {
     Game1765E0EffectHeader *object;
     u8 objectKind;
     s32 size;
 
     size = extraBytes + 0x28;
     objectKind = (flags & 2) ? 0x5F : 0x23;
-    object = func_15167A68(objectKind, arg8, size, 1, arg7, 1);
+    object = func_15167A68(objectKind, owner, size, 1, group, 1);
     if (object == 0) {
         return 0;
     }
@@ -51,11 +51,11 @@ void *func_15149130(s16 initialTimer, s8 expiryCallbackIndex, s8 tickCallbackInd
 /*
  * Descriptive role: timer_callback_object_create_without_draw_callback.
  * Uses draw-callback selector -1 and returns the constructed object, which
- * callers keep. arg6 and arg7 remain unresolved forwarding arguments.
+ * callers keep. group and owner are forwarded unchanged.
  */
 void *func_151491F4(s16 initialTimer, s8 expiryCallbackIndex, s8 tickCallbackIndex, u8 flags, u8 callbackSetIndex,
-                    s32 extraBytes, u8 arg6, s32 arg7) {
-    return func_15149130(initialTimer, expiryCallbackIndex, tickCallbackIndex, -1, flags, callbackSetIndex, extraBytes, arg6, arg7);
+                    s32 extraBytes, u8 group, s32 owner) {
+    return func_15149130(initialTimer, expiryCallbackIndex, tickCallbackIndex, -1, flags, callbackSetIndex, extraBytes, group, owner);
 }
 typedef struct Game1765E0Effect {
     u8 pad_0[0xD];
@@ -99,17 +99,17 @@ void func_15149264(Game1765E0Effect *object) {
         effectNodeDestroy(object);
     }
 }
-void func_15149318(u8 *arg0) {
-    func_151D5E30(arg0 + 0x14, arg0);
+void func_15149318(u8 *node) {
+    func_151D5E30(node + 0x14, node);
 }
 
-void func_1514933C(void *arg0) {
-    func_15149318(arg0);
-    func_15169804(arg0);
+void func_1514933C(void *node) {
+    func_15149318(node);
+    func_15169804(node);
 }
-void func_15149368(void *arg0) {
-    func_15149318(arg0);
-    func_15169824(arg0);
+void func_15149368(void *node) {
+    func_15149318(node);
+    func_15169824(node);
 }
 typedef struct {
     u8 pad_0[0x13];
@@ -118,41 +118,41 @@ typedef struct {
 
 extern void (*D_8008A688[])(void);
 
-void func_15149394(Game1765E0State *arg0) {
-    s32 temp_v0;
+void func_15149394(Game1765E0State *state) {
+    s32 index;
 
-    temp_v0 = arg0->callbackSetIndex;
-    if (temp_v0 < 0) {
-        temp_v0 = 0;
-    } else if (temp_v0 >= 0x4A) {
-        temp_v0 = 0;
+    index = state->callbackSetIndex;
+    if (index < 0) {
+        index = 0;
+    } else if (index >= 0x4A) {
+        index = 0;
     }
-    D_8008A688[temp_v0]();
+    D_8008A688[index]();
 }
 extern void (*D_8008A7B0[])(void);
 
-void func_151493E4(Game1765E0State *arg0) {
-    s32 temp_v0;
+void func_151493E4(Game1765E0State *state) {
+    s32 index;
 
-    temp_v0 = arg0->callbackSetIndex;
-    if (temp_v0 < 0) {
-        temp_v0 = 0;
-    } else if (temp_v0 >= 0x4A) {
-        temp_v0 = 0;
+    index = state->callbackSetIndex;
+    if (index < 0) {
+        index = 0;
+    } else if (index >= 0x4A) {
+        index = 0;
     }
-    D_8008A7B0[temp_v0]();
+    D_8008A7B0[index]();
 }
 extern void (*D_8008A8D8[])(void *, void *, u8);
 
-void func_15149434(void *arg0, void *arg1, u8 arg2) {
-    s32 var_v0;
+void func_15149434(void *state, void *arg1, u8 arg2) {
+    s32 index;
 
-    var_v0 = *(u8 *)((u8 *)arg0 + 0x13);
-    if ((var_v0 < 0) || (var_v0 >= 0x4A)) {
-        var_v0 = 0;
+    index = *(u8 *)((u8 *)state + 0x13);
+    if ((index < 0) || (index >= 0x4A)) {
+        index = 0;
     }
-    if (D_8008A8D8[var_v0] != 0) {
-        D_8008A8D8[var_v0](arg0, arg1, arg2);
+    if (D_8008A8D8[index] != 0) {
+        D_8008A8D8[index](state, arg1, arg2);
     }
 }
 typedef struct {
@@ -162,12 +162,12 @@ typedef struct {
 
 extern s32 (*D_8008A670[])(s32, Game1765E0DispatchState *, s16);
 
-s32 func_15149490(s32 arg0, Game1765E0DispatchState *arg1, s16 arg2) {
-    s8 temp_v0;
+s32 func_15149490(s32 arg0, Game1765E0DispatchState *state, s16 arg2) {
+    s8 drawIndex;
 
-    temp_v0 = arg1->drawCallbackIndex;
-    if (temp_v0 != -1) {
-        arg0 = D_8008A670[temp_v0](arg0, arg1, arg2);
+    drawIndex = state->drawCallbackIndex;
+    if (drawIndex != -1) {
+        arg0 = D_8008A670[drawIndex](arg0, state, arg2);
     }
     return arg0;
 }
