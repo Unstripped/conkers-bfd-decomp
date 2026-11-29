@@ -1255,7 +1255,7 @@ extern f32 D_8002C400;
 extern f32 D_8002C404;
 extern u8 D_800BE615;
 
-typedef s32 (*SoundRecordCallback)(void *, s32 *, u32 *, s32 *, s32 *,
+typedef s32 (*SoundRecordCallback)(void *, s32 *, s32 *, s32 *, s32 *,
                                     s32 *, u16 *);
 
 void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 end) {
@@ -1263,7 +1263,7 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
     u32 flags;
     s32 pan;
     s32 temporary;
-    u32 volume;
+    s32 volume;
     s32 active;
     s32 distance;
     s32 cents;
@@ -1275,25 +1275,22 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
         s32 bits;
     } pitch;
     s32 index;
-    s32 offset;
+    s32 pitchBits;
     s32 *panOut;
     s32 fxmix;
     f32 ratio;
     f32 unclampedRatio;
     f32 pitchDelta;
 
-    index = start;
-    if ((index < *count) && (index < end)) {
-        offset = index * sizeof(*records);
-        do {
-        record = (SoundArrayRecord *)((u8 *)records + offset);
+    for (index = start; (index < *count) && (index < end); index++) {
+        record = (SoundArrayRecord *)((u8 *)records + index * sizeof(*records)); // FAKE: byte-pointer sum keeps the base-first addu s0,t7,s8 at 0x2B9C; &records[index] adds offset-first
         flags = record->flags;
         if (record->flags & 0x80) {
-            goto next_record;
+            continue;
         }
         if (record->flags & 0x1000) {
             record->flags &= ~0x1000;
-            goto next_record;
+            continue;
         }
         handle = record->handle;
         if ((flags & 1) && (handle != 0) && (soundHandleIsActive(handle) == 0)) {
@@ -1322,12 +1319,12 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
                          soundSpatialRecords->field18, soundSpatialRecords->x0,
                          soundSpatialRecords->y4, soundSpatialRecords->z8,
                          record->field8, record->fieldA, &pan,
-                         (s32 *)&volume, &distance);
+                         &volume, &distance);
                 volume = (u32)(record->valueC * volume) >> 15;
             } else {
                 active = soundListenerPanVolume(record->positionX, record->positionY,
                          record->positionZ, record->valueC, record->field8,
-                         record->fieldA, panOut, (s32 *)&volume, &distance);
+                         record->fieldA, panOut, &volume, &distance);
             }
             if (D_800BE615 != 0) {
                 volume = 0;
@@ -1337,10 +1334,10 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
             sound = record->field0;
             if ((flags & 0x10) && (record->callback != 0)) {
                 record->flags = flags;
-                if (((SoundRecordCallback)record->callback)((void *)(offset + (u32)records),
+                if (((SoundRecordCallback)record->callback)((void *)(index * sizeof(*records) + (u32)records), // FAKE: integer record address keeps its own induction variable s8 (addu a0,s8,t9 at 0x2D80); passing record reuses s0
                         &active, &volume, &pan, &cents, &mix, &sound) != 0) {
                     soundRecordStop(records, index, count);
-                    goto next_record;
+                    continue;
                 }
                 handle = record->handle;
                 flags = record->flags;
@@ -1402,9 +1399,9 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
                             pitchDelta = pitch.value - record->pitch;
                             pitch.value = record->pitch + pitchDelta * D_8002C404;
                         }
-                        start = pitch.bits;
+                        pitchBits = pitch.bits;
                         if (pitch.value != record->pitch) {
-                            soundSetParam(handle, 0x11, start);
+                            soundSetParam(handle, 0x11, pitchBits);
                         }
                     }
                     record->field28 = distance;
@@ -1420,16 +1417,12 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
                     flags &= ~1;
                 } else {
                     soundRecordStop(records, index, count);
-                    goto next_record;
+                    continue;
                 }
             }
         }
         record->handle = handle;
         record->flags = flags;
-next_record:
-        index++;
-        offset += sizeof(*records);
-        } while ((index < *count) && (index < end));
     }
 }
 

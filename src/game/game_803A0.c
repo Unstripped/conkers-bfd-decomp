@@ -123,6 +123,8 @@ void func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
 #endif /* CONKER_DEFERRED_CANDIDATE func_15052F9C */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_803A0/func_15052F9C.s")
 
+#define ACTOR_OBJECT(index) (*(u8 **)(actors + (index) * 0x32C + 0x31C))
+
 void func_1505327C(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
     u8 *source;
     u8 *actor;
@@ -144,15 +146,15 @@ void func_1505327C(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
         arg0[0x232] = arg3;
         *(s32 *)(arg0 + 0x218) = 0;
         func_1505E650(actor, 0x32, 1.3f, 4.0f, 0.0f, 0.0f, 0);
-        (*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C])[0x30] = 0x46;
-        *(f32 *)(*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C] + 0x28) = *(f32 *)(arg0 + 0x14);
-        *(f32 *)(*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C] + 0x2C) = *(f32 *)(arg0 + 0x1C);
+        ACTOR_OBJECT(arg0[0x124])[0x30] = 0x46;
+        *(f32 *)(ACTOR_OBJECT(arg0[0x124]) + 0x28) = *(f32 *)(arg0 + 0x14);
+        *(f32 *)(ACTOR_OBJECT(arg0[0x124]) + 0x2C) = *(f32 *)(arg0 + 0x1C);
         if (*(u8 **)(arg0 + 0x1D4) != NULL && arg4 != -1) {
             source = *(u8 **)(arg0 + 0x1D4) + (arg4 << 6);
             func_15043FF0(&position, (struct Game71240TransformSource *)source);
-            *(f32 *)(*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C] + 0x28) = position.x;
-            *(f32 *)(*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C] + 0x2C) = position.z;
+            *(f32 *)(ACTOR_OBJECT(arg0[0x124]) + 0x28) = position.x;
+            *(f32 *)(ACTOR_OBJECT(arg0[0x124]) + 0x2C) = position.z;
         }
-        (*(u8 **)&actors[arg0[0x124] * 0x32C + 0x31C])[0x27] = 1;
+        ACTOR_OBJECT(arg0[0x124])[0x27] = 1;
     }
 }

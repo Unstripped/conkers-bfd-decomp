@@ -1,4 +1,5 @@
 #include "types.h"
+#include "PR/mbi.h"
 
 /*
  * Reviewed source unit: src/game/game_10CD70.c
@@ -35,13 +36,12 @@ typedef struct Game10CD70Actor {
     u8 pad0[0x14];
     f32 x, y, z;
 } Game10CD70Actor;
-typedef struct Game10CD70Command { u32 first, second; } Game10CD70Command;
 
 void *func_15083E90(u8);
 void func_150A2864(u32, s32);
 void func_150A3444(s32, s16, s16, s16);
 void func_151749A0(s32, s32);
-extern Game10CD70Command *D_800B0E00;
+extern Gfx *D_800B0E00;
 extern s32 frameTicks;
 extern u8 D_800D9950[];
 
@@ -55,7 +55,7 @@ void func_150DF920(s32 arg0) {
     f32 y;
     f32 z;
     s32 active;
-    Game10CD70Command *commands;
+    Gfx *commands;
     s32 index;
     s32 opcode;
     s32 vertical;
@@ -98,32 +98,32 @@ void func_150DF920(s32 arg0) {
             }
             do {
                 index++;
-                while (*(s8 *)&commands[index].first != -3 && *(s8 *)&commands[index].first != -0x21) {
+                while (*(s8 *)&commands[index] != -3 && *(s8 *)&commands[index] != -0x21) { // FAKE: s8 view of the opcode byte (lb 0) keeps the per-pass sll/addu index addressing; the Gdma cmd bitfield or an s8 union member strength-reduce the scan to a pointer walk (score 3220), (s8)(w0 >> 24) scores 5440
                     index++;
                 }
-                if (*(s8 *)&commands[index].first == -0x21) {
+                if (*(s8 *)&commands[index] == -0x21) { // FAKE: s8 view of the opcode byte, as in the scan loop
                     index = -1;
                     break;
                 }
-            } while (commands[index].second != (iteration << 24) + 0x02000000);
+            } while (commands[index].words.w1 != (iteration << 24) + 0x02000000);
             if (index == -1) {
                 continue;
             }
-            opcode = *(s8 *)&commands[index].first;
+            opcode = *(s8 *)&commands[index]; // FAKE: s8 view of the opcode byte, as in the scan loop
             while (opcode != -0xE) {
                 index++;
-                opcode = *(s8 *)&commands[index].first;
+                opcode = *(s8 *)&commands[index]; // FAKE: s8 view of the opcode byte, as in the scan loop
             }
-            if (index != -1) { // FAKE: always-true re-test after the continue keeps the target's block split (without it 5; single merged guard 12; variants.py best 85)
+            if (index != -1) { // ORIG: the target re-tests index == -1 at 0x264 (beq s0,s5,0x2d8) after the continue test at 0x230
                 if (active != 0) {
-                    opcode = commands[index].first & 0xFFF;
-                    vertical = (commands[index].first >> 12) & 0xFFF;
+                    opcode = commands[index].words.w0 & 0xFFF;
+                    vertical = (commands[index].words.w0 >> 12) & 0xFFF;
                     opcode += (*scroll / 16) * frameTicks;
                 } else {
                     opcode = 2;
                     vertical = 2;
                 }
-                commands[index].first = ((vertical & 0xFFF) << 12) | 0xF2000000 | (opcode & 0xFFF);
+                commands[index].words.w0 = ((vertical & 0xFFF) << 12) | 0xF2000000 | (opcode & 0xFFF);
             }
         }
     }

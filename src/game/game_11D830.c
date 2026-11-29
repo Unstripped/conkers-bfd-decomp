@@ -145,27 +145,25 @@ s32 func_150F03F8(Game11D830BurstActor *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
-void func_150F07E4(void *arg0, void *arg1, u8 arg2) {
-    s32 temp_a0;
-    s32 temp_v1;
-    void *temp_v0;
+void func_150F07E4(void *arg0, u8 *arg1, u8 arg2) {
+    s32 from;
+    s32 id;
+    u8 *link;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x60);
+    link = *(u8 **)((u8 *)arg0 + 0x60);
     if (arg2 == 0) {
-        temp_v1 = *(s32 *)((u8 *)arg1 + 0);
-        if ((temp_v1 == *(s32 *)((u8 *)temp_v0 + 0)) || (*(u8 *)((u8 *)temp_v0 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
+        id = *(s32 *)arg1;
+        if ((id == *(s32 *)link) || (link[4] == arg1[4])) {
             effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x2D) {
-        temp_a0 = *(s32 *)((u8 *)arg1 + 0);
-        if (temp_a0 == *(s32 *)((u8 *)temp_v0 + 0)) {
-            *(s32 *)((u8 *)temp_v0 + 0) = *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)((u8 *)temp_v0 + 4) = (u8) *(u8 *)((u8 *)arg1 + 9);
-            return;
-        }
-        if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)((u8 *)temp_v0 + 0)) {
-            *(s32 *)((u8 *)temp_v0 + 0) = temp_a0;
-            *(u8 *)((u8 *)temp_v0 + 4) = (u8) *(u8 *)((u8 *)arg1 + 8);
+        from = *(s32 *)arg1;
+        if (from == *(s32 *)link) {
+            *(s32 *)link = *(s32 *)(arg1 + 4);
+            link[4] = arg1[9];
+        } else if (*(s32 *)(arg1 + 4) == *(s32 *)link) {
+            *(s32 *)link = from;
+            link[4] = arg1[8];
         }
     }
 }

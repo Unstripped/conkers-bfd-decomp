@@ -43,7 +43,7 @@ extern Game3FC60Group **D_800B0E30;
 extern u8 *D_800B0E34;
 extern u8 D_800B0E38;
 extern s32 D_800B0E40[4];
-extern s32 D_800BE510;
+extern u8 *D_800BE510[4];
 extern u8 ***D_800BE520;
 extern u16 *D_800BE524;
 extern u16 D_800BE528;
@@ -72,9 +72,9 @@ void func_150127B0(void) {
                 total += placedObjects[i].count;
             }
         }
-        ((u8 **)&D_800BE510)[0] = func_10003C40(total * 3, 1, 0, 0);
-        if (((u8 **)&D_800BE510)[0] == NULL) {
-            ((u8 **)&D_800BE510)[1] = NULL;
+        D_800BE510[0] = func_10003C40(total * 3, 1, 0, 0);
+        if (D_800BE510[0] == NULL) {
+            D_800BE510[1] = NULL;
             return;
         }
         D_800BE528 = 0;
@@ -82,10 +82,10 @@ void func_150127B0(void) {
         if (levelSettings->flags & 1) {
             for (i = 0; i < 4; i++) {
                 if (D_800B0E10[i] != NULL) {
-                    ((u8 **)&D_800BE510)[i] = ((u8 **)&D_800BE510)[0] + D_800BE528 * 3U;
+                    D_800BE510[i] = D_800BE510[0] + D_800BE528 * 3U;
                     func_15012C84(D_800B0E10[i], D_800B0E40[i]);
                 } else {
-                    ((u8 **)&D_800BE510)[i] = NULL;
+                    D_800BE510[i] = NULL;
                 }
             }
         }
@@ -117,7 +117,7 @@ void func_150127B0(void) {
                         colors = placedObjects[i - 4].colors;
                     }
                     for (k = 0; k < groups[j].count; k++) {
-                        D_800BE520[i][j][k * 3 + 0] = ((Game3FC60Color *)colors)[groups[j].indices[k]].r;
+                        D_800BE520[i][j][k * 3] = ((Game3FC60Color *)colors)[groups[j].indices[k]].r;
                         D_800BE520[i][j][k * 3 + 1] = ((Game3FC60Color *)colors)[groups[j].indices[k]].g;
                         D_800BE520[i][j][k * 3 + 2] = ((Game3FC60Color *)colors)[groups[j].indices[k]].b;
                     }
@@ -127,7 +127,6 @@ void func_150127B0(void) {
         func_15012ED8(D_800B0E00);
     }
 }
-extern s32 D_800BE510;
 extern u16 D_800BE528;
 
 void func_15012C84(u8 *arg0, s32 arg1) {

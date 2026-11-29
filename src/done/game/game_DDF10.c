@@ -9,35 +9,35 @@
 f32 func_150ADA68();                                /* extern */
 extern f32 D_8009F870;
 
-void func_150B0A60(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s16 *arg5) {
+void func_150B0A60(u8 *owner, u8 *player, f32 *forward, f32 *side, f32 *position, s16 *angle) {
     f32 roll;
     f32 spread;
 
-    *arg5 = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x40) * D_8009F870) - 128.0f);
+    *angle = (*(f32 *)(owner + 0x40) * D_8009F870) - 128.0f;
     roll = func_150ADA68() * 248.0f;
     spread = func_150ADA68() + -0.5f;
     if (roll < 122.0f) {
-        *(f32 *)((u8 *)arg4 + 0) = (*(f32 *)((u8 *)arg2 + 0) * -31.5f) + (*(f32 *)((u8 *)arg3 + 0) * spread * 122.0f);
-        *(f32 *)((u8 *)arg4 + 4) = 0.0f;
-        *(f32 *)((u8 *)arg4 + 8) = (*(f32 *)((u8 *)arg2 + 4) * -31.5f) + (*(f32 *)((u8 *)arg3 + 4) * spread * 122.0f);
+        position[0] = (forward[0] * -31.5f) + (side[0] * spread * 122.0f);
+        position[1] = 0.0f;
+        position[2] = (forward[1] * -31.5f) + (side[1] * spread * 122.0f);
     } else {
-        f32 side;
+        f32 lateral;
 
         roll -= 122.0f;
-        side = 61.0f;
+        lateral = 61.0f;
         if (roll < 63.0f) {
-            side = -side;
-            *arg5 += 0x40;
+            lateral = -lateral;
+            *angle += 0x40;
         } else {
-            *arg5 -= 0x40;
+            *angle -= 0x40;
         }
-        *(f32 *)((u8 *)arg4 + 0) = (*(f32 *)((u8 *)arg2 + 0) * 63.0f * spread) + (*(f32 *)((u8 *)arg3 + 0) * side);
-        *(f32 *)((u8 *)arg4 + 4) = 0.0f;
-        *(f32 *)((u8 *)arg4 + 8) = (*(f32 *)((u8 *)arg2 + 4) * 63.0f * spread) + (*(f32 *)((u8 *)arg3 + 4) * side);
+        position[0] = (forward[0] * 63.0f * spread) + (side[0] * lateral);
+        position[1] = 0.0f;
+        position[2] = (forward[1] * 63.0f * spread) + (side[1] * lateral);
     }
-    *(f32 *)((u8 *)arg4 + 0) += *(f32 *)((u8 *)arg0 + 0x14);
-    *(f32 *)((u8 *)arg4 + 4) += *(f32 *)((u8 *)arg1 + 0x118);
-    *(f32 *)((u8 *)arg4 + 8) += *(f32 *)((u8 *)arg0 + 0x1C);
+    position[0] += *(f32 *)(owner + 0x14);
+    position[1] += *(f32 *)(player + 0x118);
+    position[2] += *(f32 *)(owner + 0x1C);
 }
 extern void func_150B0C58(void *arg0, u8 arg1, s32 arg2);
 
@@ -67,7 +67,7 @@ void func_150B0C58(void *arg0, u8 arg1, s32 arg2) {
 void func_150B0CE0(s32 arg0, s32 arg1, u8 arg2) {
     func_15169850(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
 }
-void func_150B0A60(void *, void *, void *, void *, void *, s16 *);
+void func_150B0A60(u8 *, u8 *, f32 *, f32 *, f32 *, s16 *);
 void func_1514373C(f32, f32, f32 *, f32 *);
 void func_15143794(s16, s16, f32, void *);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32,
