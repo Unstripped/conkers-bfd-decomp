@@ -1,7 +1,7 @@
-// func_1505C1E4 (src/game/game_83300.c): stage 4 (frame 0x70 ok; text 186 lines off, ring temps + slot order): full=194 text=186 reloc=2 shape=79 (deadsweep; 408 expected/406 got). Head/loop shape matches target: named locals i,done,key,record,table,angle (reused s32 so cfe makes no hidden call-result vreg),val,buf[4],arg,sp4C; entry/arg3*40/first are unnamed expressions; count named; pointer IV 'move a3,v1' appears with (table+i*4)[k] indexing. Remaining: target keeps arg3*40 (0x48), arg2+temp (0x44), IV a3 (0x40), loop bound (0x3C), (s32)val CSE (0x38) as frame words in that order; ours puts named count at 0x48 and shifts the rest (target count must be an unnamed loop-invariant expression in a temploc, but any unnamed spelling is recomputed at the loop tail or LFTR-scaled 'sll v0,v1,2; slt'). val: target keeps 'move a2,v1; andi t3,a2,0x7f', ours folds to andi t4,v1. Rejected: const globals, named sel (u8/s32), volatile, named temp/first/step (uopt copy-propagates them, homes stay unused, frame grows to 0x78).
+// func_1505C1E4 (src/game/game_83300.c): stage 4: full=132 text=129 reloc=0 shape=79 (408 expected / 407 got); frame 0x70 and all homes/temps match: count is a u8 declared after key (its (s32) ucvt CSE is the 0x3C temp; byte home 0x69 unused), val = table[2] & 0x7F in one statement gives target move a2,v1/andi t3,a2/move a2,t3, `if (commandArg != 0)` after the store (val 8/0xD) gives target la v1,commandArg + sw 0(v1). Left: record = D_8009A6D8 + x*0x28 - arg3*0x28 (val 5/6/7): target computes x*40 + negu(arg3*40 temp at 0x48) + D (tried sub/neg/ptr-arith/double-negative/two-statement spellings: uopt folds to subu or loses the CSE); ours reloads the 0x44 temp (arg2+arg3*40) and arg6 early in the val==5/6 blocks; val==7 continue goes through bnezl+reload instead of bnez to the count reload; ring t-register shifts; one instruction short.
 /* needs (already declared in game_83300.c before this point): commandArg, func_1505A630, func_1505C140, func_1506E5FC;
    func_1505B9C4 / D_8009A6D8 are declared only after the function in the file (identical re-declarations below). */
-typedef struct G83AOther {
+typedef struct D3UOtherC {
     s32 kind;
     u8 pad4[0x10];
     f32 x;
@@ -20,9 +20,9 @@ typedef struct G83AOther {
     u8 b232;
     u8 pad233[0xB9];
     s32 w2EC;
-} G83AOther;
+} D3UOtherC;
 
-typedef struct G83AActor {
+typedef struct D3UActorC {
     s32 kind;
     u8 pad4[0x10];
     f32 x;
@@ -33,7 +33,7 @@ typedef struct G83AActor {
     f32 f28;
     u8 pad2C[0x10];
     f32 f3C;
-} G83AActor;
+} D3UActorC;
 
 extern const u8 D_8009A6A0[];
 extern u8 D_8009A6D8[];
@@ -47,6 +47,7 @@ s32 func_1505C1E4(s32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg
     s32 i;
     u8 done;
     u8 key;
+    u8 count;
     u8 *record;
     u8 *table;
     s32 angle;
@@ -54,7 +55,6 @@ s32 func_1505C1E4(s32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg
     u8 buf[4];
     u8 arg;
     s32 sp4C;
-    s32 count;
 
     done = 0;
     key = *((u8 *)arg2 + arg3 * 0x28) & 0x7F;
@@ -64,8 +64,7 @@ s32 func_1505C1E4(s32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg
         table = D_80086AA0[*((u8 *)arg1 + 0x239) & 0x7F];
         for (i = 0; i < count; i++) {
             if ((((table + i * 4)[2] & 0x80) == 0 && key == (table + i * 4)[1]) || (((table + i * 4)[2] & 0x80) != 0 && key != (table + i * 4)[1])) {
-                val = (table + i * 4)[2];
-                val = val & 0x7F;
+                val = (table + i * 4)[2] & 0x7F;
                 if ((table + i * 4)[0] == 1) {
                     if (func_1505C140((void *)arg0, arg1) >= 0x4001) {
                         val = 0xFF;
@@ -83,8 +82,8 @@ s32 func_1505C1E4(s32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg
                     val = 0xFF;
                 }
                 if (val < 2) {
-                    angle = func_1505A630(((G83AOther *)arg0)->x - ((G83AActor *)arg1)->x,
-                                          ((G83AActor *)arg1)->z - ((G83AOther *)arg0)->z, 0);
+                    angle = func_1505A630(((D3UOtherC *)arg0)->x - ((D3UActorC *)arg1)->x,
+                                          ((D3UActorC *)arg1)->z - ((D3UOtherC *)arg0)->z, 0);
                     angle = angle - *(u16 *)((u8 *)arg1 + 0x7A) + 0x4000;
                     if (((angle >> 15) & 0xFFFF) == val) {
                         arg3 = (table + i * 4)[3];
@@ -99,13 +98,13 @@ s32 func_1505C1E4(s32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg
                     }
                     arg6 = 0;
                 } else if (val == 5) {
-                    record = D_8009A6D8 + (table + i * 4)[3] * 0x28 - arg3 * 0x28;
+                    record = D_8009A6D8 + ((table + i * 4)[3] * 0x28 - arg3 * 0x28);
                 } else if (val == 6) {
                     arg6 = 0;
-                    record = D_8009A6D8 + (table + i * 4)[3] * 0x28 - arg3 * 0x28;
+                    record = D_8009A6D8 + ((table + i * 4)[3] * 0x28 - arg3 * 0x28);
                 } else if (val == 7) {
                     if ((((u8 *)arg2 + arg3 * 0x28)[0xF] & arg6) >= *((u8 *)arg1 + 0x1CA)) {
-                        record = D_8009A6D8 + (table + i * 4)[3] * 0x28 - arg3 * 0x28;
+                        record = D_8009A6D8 + ((table + i * 4)[3] * 0x28 - arg3 * 0x28);
                         *((u8 *)arg1 + 0x1CA) = 0;
                     } else {
                         continue;
@@ -114,51 +113,51 @@ s32 func_1505C1E4(s32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg
                     done = 1;
                     *(s32 *)((u8 *)arg1 + 0xF4) &= 0xFFFBFFBF;
                     arg5 |= 1 << (arg4 + 31);
-                    ((G83AOther *)arg0)->b108 = arg4 + 0x7F;
-                    ((G83AOther *)arg0)->b107 = 0x3C;
+                    ((D3UOtherC *)arg0)->b108 = arg4 + 0x7F;
+                    ((D3UOtherC *)arg0)->b107 = 0x3C;
                     *(s32 *)((u8 *)arg1 + 0x1C4) = 0;
                     *(s32 *)((u8 *)arg1 + 0x218) = 0;
                     *((u8 *)arg1 + 0x89) = 1;
                     *((u8 *)arg1 + 0xD0) = 0;
                     *((u8 *)arg1 + 0x232) = (table + i * 4)[3];
                     commandArg = *(s32 *)((u8 *)arg2 + arg3 * 0x28 + 4);
-                    if (*(s32 *)((u8 *)arg2 + arg3 * 0x28 + 4) != 0) {
+                    if (commandArg != 0) {
                         func_1506E5FC();
                     }
-                    if (((G83AActor *)arg1)->kind == 1) {
+                    if (((D3UActorC *)arg1)->kind == 1) {
                         if ((*(u8 **)((u8 *)arg1 + 0x31C))[0x4E] == 2 && (*(u8 **)((u8 *)arg1 + 0x31C))[0x84] == 0) {
                             (*(u8 **)((u8 *)arg1 + 0x31C))[0x50] = 0x1E;
                             *((u8 *)arg1 + 0x81) = 0;
-                            ((G83AActor *)arg1)->f20 = 50.0f;
-                            ((G83AActor *)arg1)->f24 = 2.0f;
+                            ((D3UActorC *)arg1)->f20 = 50.0f;
+                            ((D3UActorC *)arg1)->f24 = 2.0f;
                         }
                     }
                 } else if (val == 9) {
                 } else if (val == 0xA) {
                     if (*(u16 *)((u8 *)arg1 + 0x84) == 0x283) {
-                        *(u16 *)((u8 *)arg1 + 0x76) = ((G83AOther *)arg0)->angle7A;
-                        ((G83AActor *)arg1)->f3C = 25.0f;
+                        *(u16 *)((u8 *)arg1 + 0x76) = ((D3UOtherC *)arg0)->angle7A;
+                        ((D3UActorC *)arg1)->f3C = 25.0f;
                         commandArg = 0xFF0102E2;
                         func_1506E5FC();
-                        ((G83AOther *)arg0)->padD0 = 0;
-                        ((G83AOther *)arg0)->b232 = 0xD;
-                        ((G83AOther *)arg0)->w218 = 0;
+                        ((D3UOtherC *)arg0)->padD0 = 0;
+                        ((D3UOtherC *)arg0)->b232 = 0xD;
+                        ((D3UOtherC *)arg0)->w218 = 0;
                         done = 1;
                     }
                 } else if (val == 0xB) {
-                    if (8.0f < ((G83AActor *)arg1)->f28) {
+                    if (8.0f < ((D3UActorC *)arg1)->f28) {
                         done = 1;
                     }
                 } else if (val == 0xC) {
-                    if (((G83AActor *)arg1)->f28 == 0.0f) {
-                        ((G83AOther *)arg0)->w2EC = 100;
-                        ((G83AOther *)arg0)->padD0 = 0;
+                    if (((D3UActorC *)arg1)->f28 == 0.0f) {
+                        ((D3UOtherC *)arg0)->w2EC = 100;
+                        ((D3UOtherC *)arg0)->padD0 = 0;
                     }
                     done = 1;
                 } else if (val == 0xD) {
                     commandArg = *(s32 *)((u8 *)arg2 + arg3 * 0x28 + 4);
                     arg = ((u8 *)arg2 + arg3 * 0x28)[8];
-                    if (*(s32 *)((u8 *)arg2 + arg3 * 0x28 + 4) != 0) {
+                    if (commandArg != 0) {
                         func_1506E5FC();
                     }
                     D_80086694[arg](arg0, arg1, buf);
