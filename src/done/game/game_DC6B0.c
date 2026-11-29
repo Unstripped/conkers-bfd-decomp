@@ -20,17 +20,17 @@ extern u8 D_800CC3D4;
 extern s32 placedObjects;
 extern s32 D_800DBF94;
 
-void func_150AF200(s32 arg0, s32 arg1) {
+void func_150AF200(s32 firstId, s32 secondId) {
     s32 delta;
 
     if (D_800CC3D4 == 0) {
-        delta = (s32)((u32)func_151149AC((u8)arg0) - (u32)placedObjects);
+        delta = (s32)((u32)func_151149AC((u8)firstId) - (u32)placedObjects);
         delta /= 160;
         if (*(s32 *)((u32)D_800DBF94 + (u32)delta * 4U) & 1) {
             func_1505D024(&actors, 0x3F, 0x6E00, -1);
             return;
         }
-        delta = (s32)((u32)func_151149AC((u8)arg1) - (u32)placedObjects);
+        delta = (s32)((u32)func_151149AC((u8)secondId) - (u32)placedObjects);
         delta /= 160;
         if (*(s32 *)((u32)D_800DBF94 + (u32)delta * 4U) & 1) {
             func_1505D024(&actors, 0x3F, 0xEE00, -1);
@@ -76,11 +76,11 @@ f32 func_150ADA68(void);
 extern f32 frameDelta;
 void *func_10022EC0(void *, const void *, u32);
 
-void func_150AF328(u8 *arg0) {
+void func_150AF328(u8 *emitter) {
     GameAF328State *state;
     GameAF328Packet packet;
 
-    state = (GameAF328State *)(arg0 + 0x28);
+    state = (GameAF328State *)(emitter + 0x28);
     state->counter += (1352.0f + func_150ADA68() * 1698.0f) * 0.0001f * frameDelta;
     if (state->counter > 1.0f) {
         GameAF328Extension extension;
@@ -131,7 +131,7 @@ void func_150AF328(u8 *arg0) {
             packet.field1B = func_150ADA20() % 101U + 0x64;
             packet.fieldA = func_150ADA20() % 51U + 0x50;
             packet.scaleX = packet.scaleY = func_150ADA68() * 71.0f + 80.0f;
-            result = func_15130280(&packet, 0, NULL, 0x10, arg0[0xC], arg0[1]);
+            result = func_15130280(&packet, 0, NULL, 0x10, emitter[0xC], emitter[1]);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0xA8, &extension, 0x10);
             }
@@ -145,14 +145,14 @@ void func_150AF328(u8 *arg0) {
 void func_15131828(s32, s32, s32, s32);
 void func_15131958(void *, f32, s32);
 
-s32 func_150AF6E4(s32 arg0, s32 arg1) {
+s32 func_150AF6E4(s32 particle, s32 arg1) {
     s32 sp20;
-    s32 temp_a2;
+    s32 motion;
 
-    temp_a2 = arg0 + 0xA8;
-    sp20 = temp_a2;
-    func_15131828(arg0, arg0 + 0xAC, temp_a2, arg0 + 0xAA);
-    func_15131958((void *)(arg0 + 0x58), *(f32 *)((u8 *)temp_a2 + 0xC), temp_a2);
+    motion = particle + 0xA8;
+    sp20 = motion;
+    func_15131828(particle, particle + 0xAC, motion, particle + 0xAA);
+    func_15131958((void *)(particle + 0x58), *(f32 *)((u8 *)motion + 0xC), motion);
     return 1;
 }
 struct ColourFramebufferEffect;
@@ -220,7 +220,7 @@ extern f32 D_8009F7D0;
 extern f32 D_8009F7D4;
 extern s32 frameTicks;
 
-void func_150AF7C4(GameDC6B0SmokeSource *arg0) {
+void func_150AF7C4(GameDC6B0SmokeSource *source) {
     u8 *result;
     struct {
         GameDC6B0SmokeMotion motion;
@@ -229,7 +229,7 @@ void func_150AF7C4(GameDC6B0SmokeSource *arg0) {
     GameDC6B0SmokeTimers *timers;
     GameDC6B0SmokePacket spark;
 
-    timers = &arg0->timers;
+    timers = &source->timers;
     timers->puff -= frameTicks;
     if (timers->puff < 0) {
         puff.motion.x = func_150ADA68() * 280.0f + -140.0f;
@@ -243,8 +243,8 @@ void func_150AF7C4(GameDC6B0SmokeSource *arg0) {
         puff.packet.scaleX = 1.0f;
         puff.packet.scaleY = 115.0f;
         puff.packet.lifetime = func_150ADA20() % 71U + 20;
-        if (arg0->maxLifetime < puff.packet.lifetime) {
-            puff.packet.lifetime = arg0->maxLifetime;
+        if (source->maxLifetime < puff.packet.lifetime) {
+            puff.packet.lifetime = source->maxLifetime;
         }
         puff.packet.flags = 0x21;
         puff.packet.field16 = 1;
@@ -269,7 +269,7 @@ void func_150AF7C4(GameDC6B0SmokeSource *arg0) {
         puff.packet.field40 = 0;
         puff.packet.field41 = 0xA;
         puff.packet.field44 = 0;
-        result = func_1515548C(&puff.packet, 6, 0, 0, 0x10, arg0->group, arg0->owner);
+        result = func_1515548C(&puff.packet, 6, 0, 0, 0x10, source->group, source->owner);
         if (result != NULL) {
             func_10022EC0(result + 0x70, &puff.motion, sizeof(puff.motion));
         }
@@ -282,8 +282,8 @@ void func_150AF7C4(GameDC6B0SmokeSource *arg0) {
         spark.scaleX = spark.scaleY = 2.0f * func_150ADA68() + 1.0f;
         spark.selector = func_151D8E6C();
         spark.lifetime = func_150ADA20() % 7U + 5;
-        if (arg0->maxLifetime < spark.lifetime) {
-            spark.lifetime = arg0->maxLifetime;
+        if (source->maxLifetime < spark.lifetime) {
+            spark.lifetime = source->maxLifetime;
         }
         spark.flags = 1 | (func_150ADA20() ? 2 : 0) | (func_150ADA20() ? 4 : 0) | 0x20;
         spark.field16 = 1;
@@ -308,7 +308,7 @@ void func_150AF7C4(GameDC6B0SmokeSource *arg0) {
         spark.field40 = 0;
         spark.field41 = 7;
         spark.field44 = 0;
-        func_1515548C(&spark, 0, 0, 0, 0, arg0->group, arg0->owner);
+        func_1515548C(&spark, 0, 0, 0, 0, source->group, source->owner);
         timers->spark = func_150ADA20() % 11U + 3;
     }
 }
@@ -316,13 +316,13 @@ void func_150AF7C4(GameDC6B0SmokeSource *arg0) {
 f32 func_15047D60(f32);
 f32 wrapAngle(f32);                             /* extern */
 
-s32 func_150AFBF4(u8 *arg0) {
-    f32 *temp_v1;
+s32 func_150AFBF4(u8 *particle) {
+    f32 *motion;
 
-    temp_v1 = (f32 *)(arg0 + 0x70);
-    temp_v1[2] = (temp_v1[3] * frameDelta) + temp_v1[2];
-    temp_v1[2] = wrapAngle(temp_v1[2]);
-    *(f32 *)((u8 *)arg0 + 0x10) = (f32) (temp_v1[0] + (temp_v1[1] * func_15047D60(temp_v1[2])));
+    motion = (f32 *)(particle + 0x70);
+    motion[2] = (motion[3] * frameDelta) + motion[2];
+    motion[2] = wrapAngle(motion[2]);
+    *(f32 *)((u8 *)particle + 0x10) = (f32) (motion[0] + (motion[1] * func_15047D60(motion[2])));
     return 1;
 }
 void func_1516D99C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
@@ -439,7 +439,7 @@ void *func_151B7328(void *, s32, s32, s32, s32);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 extern Vec3f D_800A5480;
 
-void func_150B0094(Vec3f *arg0, Vec3f *arg1, u8 arg2, s32 arg3) {
+void func_150B0094(Vec3f *from, Vec3f *to, u8 group, s32 owner) {
     GameDC6B0Packet packet;
     Vec3f delta;
     f32 length;
@@ -449,13 +449,13 @@ void func_150B0094(Vec3f *arg0, Vec3f *arg1, u8 arg2, s32 arg3) {
     void **slot;
 
     link.zero = 0;
-    delta.x = arg1->x - arg0->x;
-    delta.y = arg1->y - arg0->y;
-    delta.z = arg1->z - arg0->z;
+    delta.x = to->x - from->x;
+    delta.y = to->y - from->y;
+    delta.z = to->z - from->z;
     if (vec3Normalize(&delta.x, &delta.x, &length, &inverse_length) != 0) {
         packet.field4 = packet.field0 = 1.0f;
         packet.field8 = packet.fieldC = 0.7f;
-        packet.position = *arg0;
+        packet.position = *from;
         packet.velocity.x = delta.x * 80.0f;
         packet.velocity.y = delta.y * 80.0f;
         packet.velocity.z = delta.z * 80.0f;
@@ -484,32 +484,32 @@ void func_150B0094(Vec3f *arg0, Vec3f *arg1, u8 arg2, s32 arg3) {
         packet.field74 = 0xFF;
         packet.field78 = 0;
         packet.field4C = 0.0f;
-        created = func_1513264C(&packet, 3, 0xFF, 0, 4, arg2, arg3);
+        created = func_1513264C(&packet, 3, 0xFF, 0, 4, group, owner);
         if (created != 0) {
             slot = (void **)(created + 0x170);
             func_10022EC0(slot, &link.zero, 4);
             link.object = created;
-            *slot = func_151B7328(&link, 1, 8, arg2, arg3);
+            *slot = func_151B7328(&link, 1, 8, group, owner);
         }
     }
 }
 void func_150B02C0(void *arg0);
 
-void func_150B02C0(void *arg0) {
-    void **field_170 = (void **)((u8 *)arg0 + 0x170);
+void func_150B02C0(void *node) {
+    void **field_170 = (void **)((u8 *)node + 0x170);
 
     if (*field_170 != 0) {
         effectNodeDestroy((void *)*field_170);
     }
 }
 
-void func_150B02F0(void *arg0) {
-    func_150B02C0(arg0);
-    func_15132570(arg0);
+void func_150B02F0(void *node) {
+    func_150B02C0(node);
+    func_15132570(node);
 }
-void func_150B031C(void *arg0) {
-    func_150B02C0(arg0);
-    func_1513259C(arg0);
+void func_150B031C(void *node) {
+    func_150B02C0(node);
+    func_1513259C(node);
 }
 typedef struct GameDC6B0Burst {
     s16 count, countRange;
@@ -549,7 +549,7 @@ extern f32 D_8009F7DC, D_8009F7E0, D_8009F7E4, D_8009F7E8;
 extern f32 D_8009F7EC, D_8009F7F0, D_8009F7F4, D_8009F7F8;
 extern f32 D_8009F7FC, D_8009F800;
 
-void func_150B0348(void *arg0, s32 arg1, s32 arg2) {
+void func_150B0348(void *arg0, s32 group, s32 owner) {
     Vec3f position;
     GameDC6B0Burst burst;
     GameDC6B0Emission emission;
@@ -603,7 +603,7 @@ void func_150B0348(void *arg0, s32 arg1, s32 arg2) {
     burst.field54 = D_8009F7E4;
     burst.field58 = D_8009F7E8;
     burst.field68 = D_8009F7EC;
-    func_15153634(&burst, 255, *((u8 *) &arg1 + 3), arg2);
+    func_15153634(&burst, 255, *((u8 *) &group + 3), owner);
     emission.count = 36;
     emission.countRange = 10;
     emission.position = position;
@@ -620,22 +620,22 @@ void func_150B0348(void *arg0, s32 arg1, s32 arg2) {
     emission.scale = D_8009F7F8;
     emission.scaleRange = D_8009F7FC;
     emission.radius = D_8009F800;
-    func_15152190(&emission, D_8009F790, D_8009F7A4, 5, 65.0f, 0, *((u8 *) &arg1 + 3), arg2);
+    func_15152190(&emission, D_8009F790, D_8009F7A4, 5, 65.0f, 0, *((u8 *) &group + 3), owner);
 }
 
 /* Call context: func_151149AC: unique active project prototype */
 
-s32 func_150B060C(u8 arg0, void *arg1) {
-    void *temp_v0;
+s32 func_150B060C(u8 objectId, void *arg1) {
+    void *object;
     void *temp_v1;
 
-    temp_v0 = func_151149AC(arg0);
-    *(void **)((u8 *)arg1 + 8) = temp_v0;
-    if (temp_v0 == 0) {
+    object = func_151149AC(objectId);
+    *(void **)((u8 *)arg1 + 8) = object;
+    if (object == 0) {
         return 0;
     }
     temp_v1 = *(void **)((u8 *)arg1 + 8);
-    *(f32 *)((u8 *)arg1 + 0) = -150.0f;
+    *(f32 *)arg1 = -150.0f;
     *(f32 *)((u8 *)arg1 + 4) = 4.5f;
     *(f32 *)((u8 *)arg1 + 0xC) = (f32) *(s16 *)((u8 *)temp_v1 + 0x10);
     *(f32 *)((u8 *)arg1 + 0x10) = (f32) *(s16 *)((u8 *)temp_v1 + 0x12);
