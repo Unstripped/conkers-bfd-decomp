@@ -371,12 +371,12 @@ s32 func_8000BBE8(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
 u8 func_80008A4C(u8, u8);
 void func_850C851C(s32);
 
-s32 func_8000BC28(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
+s32 func_8000BC28(s32 callbackState, u8 channel, s32 unusedX, s32 unusedY) {
     s32 value;
     u8 first;
 
-    first = func_80008A4C(((u8 *)&channel)[3], 0);
-    value = func_80008A4C(((u8 *)&channel)[3], 6) + first + 1;
+    first = func_80008A4C(channel, 0);
+    value = func_80008A4C(channel, 6) + first + 1;
     if (value >= 0x100) {
         value = 0xFF;
     } else if (value < 0x10) {

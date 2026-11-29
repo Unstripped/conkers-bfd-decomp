@@ -679,10 +679,8 @@ void func_151355B8(struct102 *effect, s32 *event, u8 eventKind) {
         if ((event[0] == *(s32 *)((s32)effect + 0x1C)) ||
             (*(u8 *)((s32)event + 4) == *(u8 *)((s32)effect + 0x18))) {
             s32 *p = (s32 *)((s32)effect + 0x10);
-            s32 t;
             *p &= ~1;
-            t = *p;
-            *p = t; // FAKE: self-copy store keeps the as1 read-modify-write schedule
+            *p = *p; // ORIG: the target stores the cleared flags twice (sw t6,0x10(a0) at 0x15135640 and again at 0x15135644)
         }
         break;
     }
@@ -929,7 +927,7 @@ void func_15135DD0(f32 *origin, f32 *target, f32 scatter, u8 arg3, s32 arg4) {
             velocity.y = direction.y * speed;
             velocity.z = direction.z * speed;
             life = (func_150ADA20() % 52) + 0x63;
-            func_151DB5D0(0, origin, &velocity.x, (func_150ADA68() * 50.0f) + 30.0f, (func_150ADA68() * 0) + 1.01f,
+            func_151DB5D0(0, origin, &velocity.x, (func_150ADA68() * 50.0f) + 30.0f, (func_150ADA68() * 0) + 1.01f, // ORIG: the target multiplies the second random value by 0.0f (mtc1 zero,ft0 at 0x15135FAC; mul.s ft1,fs1,ft0 at 0x15135FBC) before adding 1.01f
                           1.0f, func_150ADA68() * 0.041f, life, (func_150ADA20() % 156) + 0x64, life,
                           0xFF / life, 1, arg3, arg4);
         }
@@ -2101,17 +2099,19 @@ typedef struct {
 } BloodHitRecord;
 
 void func_15138BC0(s32 arg0, u8 arg1, s32 arg2) {
-    s32 sp50[4];
-    u8 sp28[0x20]; // FAKE: stack overlay: hit buffer starts 8 bytes below this array, sp28[0x1F] holds the valid flag
-    s32 temp_v0;
-    temp_v0 = func_15134070((void *)arg0);
-    if (temp_v0 != 0x63) {
-        sp28[0x1F] = func_151380B4((Blood1380B4State *)arg0, temp_v0, (f32 *)sp50);
-        func_15138120((Blood1380B4State *)arg0, temp_v0, 1);
-        if (sp28[0x1F] != 0) {
-            func_1504715C(sp28 - 8, (void *)arg0);
-            func_151382E0((f32 *)sp50, temp_v0, (void *)(sp28 - 8), arg1, arg2);
-            func_15138424((Blood1380B4State *)arg0, (f32 *)sp50, temp_v0, sp28 - 8, arg1, arg2);
+    s32 profile;
+    f32 position[3];
+    u8 valid;
+    Game71820Hit hit;
+
+    profile = func_15134070((void *)arg0);
+    if (profile != 0x63) {
+        valid = func_151380B4((Blood1380B4State *)arg0, profile, position);
+        func_15138120((Blood1380B4State *)arg0, profile, 1);
+        if (valid != 0) {
+            func_1504715C(&hit, (void *)arg0);
+            func_151382E0(position, profile, &hit, arg1, arg2);
+            func_15138424((Blood1380B4State *)arg0, position, profile, &hit, arg1, arg2);
         }
     }
 }
@@ -2738,7 +2738,7 @@ void func_1513A24C(Vec3f *position, s32 *arg1, f32 *arg2, s32 arg3,
     descriptor.lifetime = 0x1E0;
     descriptor.lifetimeRange = 0xF0;
     descriptor.variant = variant;
-    descriptor.sizeRange = 0 * size;
+    descriptor.sizeRange = 0 * size; // ORIG: the target multiplies size by a materialised 0.0f (mtc1 zero,ft2 at 0x1513A274; mul.s ft3,ft2,fa0 at 0x1513A2BC), as it does 1.0f for size at 0x1513A2AC
     header.tag = 4;
     mode = -1;
     descriptor.pitch = -0x40;
