@@ -75,7 +75,137 @@ void func_151A11CC(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
                   s32 arg20, s32 arg21, s32 arg22, s32 arg23,
                   s32 arg24, s32 arg25, s32 arg26, s32 arg27) {
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1CE2F0/func_151A11E4.s")
+typedef struct D3QParticle {
+    void *resource;
+    s32 surface;
+    u8 unknown08[4];
+    s16 field0C, field0E;
+    s16 x, y, z;
+    s16 velocityX, velocityZ, velocityY;
+    u8 lowX, lowZ, lowY;
+    s8 mode;
+    s16 field20, field22, size, step, lifetime;
+    s8 field2A;
+    u8 alpha;
+    u8 red, green, blue, opacity;
+    u8 unknown30[4];
+    u16 field34;
+    u8 unknown36[2];
+} D3QParticle;
+
+typedef struct D3QRamp {
+    s16 fadeStep, life0, fadeEnd, spanStep, life1, half0, half1;
+    s16 velX, velY, velZ, fracX, fracY, fracZ;
+    s16 quarter, quarterStep, half2, halfStep;
+} D3QRamp;
+
+typedef struct D3QBurst {
+    f32 x, y, z;
+    f32 spread;
+    f32 count;
+    s16 pad14, pad16;
+    s16 lifeMin, lifeRange;
+    s16 spanMin, spanRange;
+} D3QBurst;
+
+extern u8 D_80090B60[];
+extern u8 D_80090D34[];
+extern f32 frameDelta;
+f32 func_150ADA68(void);
+void *func_10022EC0(void *, const void *, u32);
+
+void func_151A11E4(u8 *arg0) {
+    void *result;
+    D3QParticle particle;
+    D3QRamp ramp;
+    D3QBurst *burst;
+    u8 rx, ry;
+    s16 span;
+    f32 inv;
+    f32 dist;
+    f32 sinA, cosA;
+    f32 nx;
+    f32 n[2];
+    f32 vx;
+    f32 sinB, cosB;
+
+    *(f32 *)(arg0 + 0x38) += *(f32 *)(arg0 + 0x3C) * frameDelta;
+    burst = (D3QBurst *)(arg0 + 0x28);
+    if (*(f32 *)(arg0 + 0x38) > 1.0f) {
+        particle.red = 0xFF;
+        particle.green = 0xFF;
+        particle.blue = 0xFF;
+        particle.unknown30[0] = 0;
+        particle.unknown30[1] = 0;
+        particle.unknown30[2] = 0;
+        particle.mode = 0x10;
+        particle.field34 = 0x120;
+        particle.surface = 0xC0001;
+        particle.field0C = 0;
+        particle.resource = D_80090D34;
+        particle.velocityX = 0;
+        particle.field20 = 0;
+        particle.velocityZ = 0;
+        particle.field22 = 0;
+        particle.field2A = 0;
+        particle.opacity = 0;
+        particle.step = 0x7D0;
+        particle.size = 0x7D0;
+        do {
+            f32 vy, vz;
+
+            rx = func_150ADA20() & 0xFF;
+            ry = func_150ADA20() & 0xFF;
+            cosA = byteAngleSin(rx - 0x40);
+            sinA = byteAngleSin(rx);
+            cosB = byteAngleSin(ry - 0x40);
+            sinB = byteAngleSin(ry);
+            dist = func_150ADA68() * burst->spread;
+            nx = burst->x + dist * sinB * cosA;
+            n[0] = burst->y - dist * cosB;
+            n[1] = burst->z + dist * sinB * sinA;
+            if (func_150ADA20() & 1) {
+                particle.field34 |= 4;
+            }
+            if (func_150ADA20() & 1) {
+                particle.field34 |= 8;
+            }
+            particle.field0E = func_150ADA20() % (u32)(burst->lifeRange + 1) + burst->lifeMin;
+            span = func_150ADA20() % (u32)(burst->spanRange + 1) + burst->spanMin;
+            particle.lifetime = D_80090B60[0x1D8] * (0x100 / particle.field0E);
+            ramp.life0 = particle.lifetime;
+            ramp.life1 = particle.lifetime;
+            ramp.fadeStep = 0xFF / (particle.lifetime - (ramp.fadeEnd = particle.lifetime - (particle.lifetime >> 2)));
+            ramp.half0 = ramp.life1 >> 1;
+            ramp.spanStep = span / (ramp.life1 - ramp.half0);
+            ramp.quarter = ramp.life0 >> 2;
+            ramp.quarterStep = 0xFF / ramp.quarter;
+            ramp.halfStep = span / (ramp.half2 = ramp.life1 >> 1);
+            particle.x = burst->x;
+            particle.y = burst->y;
+            particle.z = burst->z;
+            particle.lowX = (s32)(burst->x * 256.0f) & 0xFF;
+            particle.lowY = (s32)(burst->y * 256.0f) & 0xFF;
+            particle.lowZ = (s32)(burst->z * 256.0f) & 0xFF;
+            inv = 1.0f / ramp.half2;
+            ramp.half1 = ramp.half2;
+            vx = (nx - burst->x) * inv;
+            vy = (n[0] - burst->y) * inv;
+            vz = (n[1] - burst->z) * inv;
+            ramp.velX = vx;
+            ramp.velY = vy;
+            ramp.velZ = vz;
+            ramp.fracX = (s32)(vx * 256.0f) & 0xFF;
+            ramp.fracY = (s32)(vy * 256.0f) & 0xFF;
+            ramp.fracZ = (s32)(vz * 256.0f) & 0xFF;
+            result = func_15167D84(&particle, 0, 0x22, -1, arg0[0xC], arg0[1]);
+            if (result != NULL) {
+                func_10022EC0((u8 *)result + 0x50, &ramp, 0x22);
+            }
+            burst->count -= 1.0f;
+        } while (burst->count > 1.0f);
+    }
+}
 extern s32 frameTicks;
 
 void func_151A175C(u8 *arg0) {
@@ -135,7 +265,6 @@ void func_151A175C(u8 *arg0) {
         *(s16 *)((u8 *)arg0 + 0x34) = temp_lo_2;
     }
 }
-void *func_10022EC0(void *, const void *, u32);
 
 void func_151A18DC(void *arg0) {
     typedef struct { s32 words[3]; } Copy3;
@@ -166,7 +295,86 @@ void func_151A18DC(void *arg0) {
         func_10022EC0((u8 *)result + 0x28, &packet, 0x20);
     }
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1CE2F0/func_151A1998.s")
+typedef struct D3QTrailRamp {
+    s16 fadeStep, life0, fadeEnd, spanStep, life1, half0, quarter, quarterStep, half2, halfStep;
+} D3QTrailRamp;
+
+void func_151A1998(u8 *arg0) {
+    void *result;
+    D3QParticle particle;
+    D3QTrailRamp ramp;
+    D3QBurst *burst;
+    u8 rx, ry;
+    s16 span;
+    f32 dist;
+    f32 sinA, cosA;
+    f32 nx, ny, nz;
+    f32 sinB, cosB;
+
+    *(f32 *)(arg0 + 0x38) += *(f32 *)(arg0 + 0x3C) * frameDelta;
+    burst = (D3QBurst *)(arg0 + 0x28);
+    if (*(f32 *)(arg0 + 0x38) > 1.0f) {
+        particle.red = 0xFF;
+        particle.green = 0xFF;
+        particle.blue = 0xFF;
+        particle.unknown30[0] = 0;
+        particle.unknown30[1] = 0;
+        particle.unknown30[2] = 0;
+        particle.mode = 0x11;
+        particle.field34 = 0x120;
+        particle.surface = 0xC0001;
+        particle.field0C = 0;
+        particle.resource = D_80090D34;
+        particle.velocityX = 0;
+        particle.field20 = 0;
+        particle.velocityZ = 0;
+        particle.field22 = 0;
+        particle.field2A = 0;
+        particle.opacity = 0;
+        particle.size = particle.step = 0x7D0;
+        do {
+            rx = func_150ADA20() & 0xFF;
+            ry = func_150ADA20() & 0xFF;
+            cosA = byteAngleSin(rx - 0x40);
+            sinA = byteAngleSin(rx);
+            cosB = byteAngleSin(ry - 0x40);
+            sinB = byteAngleSin(ry);
+            dist = func_150ADA68() * burst->spread;
+            nx = burst->x + dist * sinB * cosA;
+            ny = burst->y - dist * cosB;
+            nz = burst->z + dist * sinB * sinA;
+            if (func_150ADA20() & 1) {
+                particle.field34 |= 4;
+            }
+            if (func_150ADA20() & 1) {
+                particle.field34 |= 8;
+            }
+            particle.field0E = func_150ADA20() % (u32)(burst->lifeRange + 1) + burst->lifeMin;
+            span = func_150ADA20() % (u32)(burst->spanRange + 1) + burst->spanMin;
+            particle.lifetime = D_80090B60[0x1D8] * (0x100 / particle.field0E);
+            ramp.life0 = particle.lifetime;
+            ramp.life1 = particle.lifetime;
+            ramp.fadeStep = 0xFF / (ramp.life0 - (ramp.fadeEnd = ramp.life0 - (ramp.life0 >> 2)));
+            ramp.half0 = ramp.life1 >> 1;
+            ramp.spanStep = span / (ramp.life1 - ramp.half0);
+            ramp.quarter = ramp.life0 >> 2;
+            ramp.quarterStep = 0xFF / ramp.quarter;
+            ramp.half2 = ramp.life1 >> 1;
+            ramp.halfStep = span / ramp.half2;
+            particle.x = nx;
+            particle.y = ny;
+            particle.z = nz;
+            particle.lowX = (s32)(nx * 256.0f) & 0xFF;
+            particle.lowY = (s32)(ny * 256.0f) & 0xFF;
+            particle.lowZ = (s32)(nz * 256.0f) & 0xFF;
+            result = func_15167D84(&particle, 0, 0x14, -1, arg0[0xC], arg0[1]);
+            if (result != NULL) {
+                func_10022EC0((u8 *)result + 0x50, &ramp, 0x14);
+            }
+            burst->count -= 1.0f;
+        } while (burst->count > 1.0f);
+    }
+}
 typedef struct { s16 mul; s16 base; s16 lim; } Game1CE2F0Ramp3;
 typedef struct { s16 lim; s16 mul; } Game1CE2F0Ramp2;
 typedef struct { Game1CE2F0Ramp3 a; Game1CE2F0Ramp3 b; Game1CE2F0Ramp2 c; Game1CE2F0Ramp2 d; } Game1CE2F0RampSet;
