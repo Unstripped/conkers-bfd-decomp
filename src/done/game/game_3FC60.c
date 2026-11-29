@@ -129,13 +129,13 @@ void func_150127B0(void) {
 }
 extern u16 D_800BE528;
 
-void func_15012C84(u8 *arg0, s32 arg1) {
+void func_15012C84(u8 *vertices, s32 count) {
     u32 i;
 
-    for (i = 0; i < (u32)arg1; i++) {
-        ((u8 **)&D_800BE510)[0][D_800BE528 * 3U] = ((Game3FC60Color *)arg0)[i].r;
-        ((u8 **)&D_800BE510)[0][D_800BE528 * 3U + 1] = ((Game3FC60Color *)arg0)[i].g;
-        ((u8 **)&D_800BE510)[0][D_800BE528 * 3U + 2] = ((Game3FC60Color *)arg0)[i].b;
+    for (i = 0; i < count; i++) {
+        D_800BE510[0][D_800BE528 * 3U] = ((Game3FC60Color *)vertices)[i].r;
+        D_800BE510[0][D_800BE528 * 3U + 1] = ((Game3FC60Color *)vertices)[i].g;
+        D_800BE510[0][D_800BE528 * 3U + 2] = ((Game3FC60Color *)vertices)[i].b;
         D_800BE528++;
     }
 }

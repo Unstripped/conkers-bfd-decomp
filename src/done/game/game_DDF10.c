@@ -128,7 +128,7 @@ void func_150B0D20(u8 *arg0) {
                 choice = func_150ADA20();
                 func_15143794(angle, (s16)(choice % 26U - 41),
                               func_150ADA68() * 3.77f + 4.06f, velocity);
-                velocity[0] -= *(f32 *)(motion + 0) * 0.9250001f;
+                velocity[0] -= *(f32 *)motion * 0.9250001f;
                 velocity[2] -= *(f32 *)(motion + 8) * 0.9250001f;
                 randomSize = func_150ADA68();
                 other = func_150ADA20();

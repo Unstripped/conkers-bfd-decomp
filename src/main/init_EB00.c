@@ -81,7 +81,7 @@ typedef struct {
     s32 value;
 } SoundDelayedState;
 
-s32 soundStartNew(s32, int, int, int, s32);
+s32 soundStartNew(s32, int, int, int, int);
 
 s32 func_8000EC24(SoundDelayedState *state, s32 unused, s32 *volume,
                  u8 *pan, s16 *cents, s32 *mix, u16 *sound) {
@@ -378,8 +378,8 @@ void func_8000F248(s32 mode) {
     }
     func_80011E88(mode);
     D_80041F60 = D_80041F61 = 0;
-    func_80017780(0, ((u16 *)&D_80041F54)[1]);
-    func_80017780(1, ((u16 *)&D_80041F54)[1]);
+    func_80017780(0, D_80041F54);
+    func_80017780(1, D_80041F54);
     func_80017780(2, 0x59D8);
 }
 void func_80017594(struct sndstate *);
@@ -1067,15 +1067,15 @@ u16 func_80010E78(u16 handle, s32 sound, u16 baseVolume, s32 arg3, s32 mix,
     }
     return 0;
 }
-s32 soundStartNew(sound, volume, pan, arg3, arg4)
+s32 soundStartNew(sound, volume, pan, cents, mix)
 s32 sound;
 u16 volume;
 u8 pan;
-s16 arg3;
-s32 arg4;
+s16 cents;
+u8 mix;
 {
     return soundStart(0, sound, volume, pan,
-                        arg3, ((u8 *)&arg4)[3], D_80041FD9);
+                        cents, mix, D_80041FD9);
 }
 
 s32 func_80010F88(s32 sound, u16 volume, s16 cents, u8 mix, s32 arg4,
@@ -1483,7 +1483,7 @@ void soundFrameUpdate(void) {
             func_80017780(1, 0);
         } else {
             func_80017780(0, D_80041F54);
-            func_80017780(1, ((u16 *)&D_80041F54)[1]);
+            func_80017780(1, D_80041F54);
             delta = (s32)((f32)(D_80041FDC - D_80041F54) * D_80041F58);
             if (delta != 0) {
                 D_80041F54 += delta;
