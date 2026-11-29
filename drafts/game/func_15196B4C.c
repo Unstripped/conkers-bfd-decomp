@@ -1,6 +1,5 @@
-// func_15196B4C (src/game/effects/characterflamethrower.c): stage 5: full=57 text=57 reloc=0 shape=50 n=390/392 (was 167); statement order of the 15 delta/spin/size init lines hill-climbed/annealed (order = ex,dx?... see file); pads padA-F kept (7 pads incl. padG variants worse). Left: 2-insn short, div.s/addiu/lwc1 order in prologue, dz still in a register not sp+0xF8, last bnel operand order swap at the point_index wrap. Local vector-struct for dz not yet tried
-extern f32 frameDelta;
-typedef struct FxCfMidPoint {
+// func_15196B4C (src/game/effects/characterflamethrower.c): stage 3 (n=390 vs 392): full=57 text=57 reloc=0 shape=50 (D3Y: adapted to the current struct names: textureOffset, pointCount, jetVelocityScaleFns; needs the file's extern f32 frameDelta above it). uopt -l5: the init block is cut by varreflimit (Q0556) into bb8/bb9; target colouring = dx f16, dy f18 (bb8 def, bb9 use), dz ex ey spinDelta sizeDelta uncoloured (stored 0xF8/0xE4/0xE8/0xE0/0xDC), ez f2 (bb9 only). This draft puts dz+ez after the cut (dz coloured f14). Order total,inv,pos,time,spin,size,dx,dy,dz,ex,ey,spinDelta,sizeDelta,anchor,ez (cut right after sizeDelta) reproduces that colouring and the dz store/reload (n=393) but full=120; with it, writing the three wrap compares as point_end == point_capacity, point_end == point_index, point_index == point_capacity fixes the bnel/bne operand order (-4). Left there: pendingPoints CSE f14 (target f2), baseSpin CSE f2 (target f12, total holds f12), anchor copy emitted late, spill slots 0x98/0x9C vs 0x90/0x8C and products from 0x84 (target 0x88): padA-F probably stand for CSE temp words. Notes: .scratch/D3Y/notes-15196B4C.md, order file .scratch/D3Y/f4c_W4.c
+typedef struct D3YJetPoint {
     f32 x;
     f32 y;
     f32 z;
@@ -14,7 +13,7 @@ typedef struct FxCfMidPoint {
     u8 unk20;
     u8 emitted;
     u8 pad22[2];
-} FxCfMidPoint;
+} D3YJetPoint;
 
 
 void func_15198D88(CharacterFlamethrowerActor *arg0, Vec3f *arg1);
@@ -22,7 +21,7 @@ void func_151990AC(CharacterFlamethrowerActor *arg0, Vec3f *arg1);
 
 s32 func_15196B4C(CharacterFlamethrowerActor *arg0) {
     CharacterFlamethrowerJet *jet;
-    FxCfMidPoint *points;
+    D3YJetPoint *points;
     Vec3f tmp;
     s32 matrix;
     s32 padA;
@@ -48,12 +47,12 @@ s32 func_15196B4C(CharacterFlamethrowerActor *arg0) {
     s32 padF;
 
     jet = (CharacterFlamethrowerJet *)arg0->state;
-    points = (FxCfMidPoint *)arg0->points;
+    points = (D3YJetPoint *)arg0->points;
     if (*(s32 *)((u8 *)jet->owner + 0x1D4) == 0) {
         return 0;
     }
     if (jet->velocityScaleIndex != -1) {
-        jet->targetVelocityScale = ((f32 (*)(void *))D_8008F870[jet->velocityScaleIndex])(arg0);
+        jet->targetVelocityScale = ((f32 (*)(void *))jetVelocityScaleFns[jet->velocityScaleIndex])(arg0);
     }
     matrix = *(s32 *)((u8 *)jet->owner + 0x1D4) + (jet->boneIndex << 6);
     func_15143134(&jet->baseOffset.x, arg0->position, matrix);
@@ -95,8 +94,8 @@ s32 func_15196B4C(CharacterFlamethrowerActor *arg0) {
             points[arg0->point_end].life = jet->pointLife;
             points[arg0->point_end].delay = jet->pointDelay;
             points[arg0->point_end].alpha = 0xFF;
-            points[arg0->point_end].unk20 = jet->unk50;
-            jet->unk50 += func_150ADA20() % 6 + 3;
+            points[arg0->point_end].unk20 = jet->textureOffset;
+            jet->textureOffset += func_150ADA20() % 6 + 3;
             points[arg0->point_end].vy += jet->gravity * time;
             points[arg0->point_end].x += points[arg0->point_end].vx * time;
             points[arg0->point_end].y += points[arg0->point_end].vy * time;
@@ -106,13 +105,13 @@ s32 func_15196B4C(CharacterFlamethrowerActor *arg0) {
             if (arg0->point_capacity == arg0->point_end) {
                 arg0->point_end = 0;
             }
-            arg0->unk2C++;
+            arg0->pointCount++;
             if (arg0->point_index == arg0->point_end) {
                 arg0->point_index++;
                 if (arg0->point_capacity == arg0->point_index) {
                     arg0->point_index = 0;
                 }
-                arg0->unk2C--;
+                arg0->pointCount--;
             }
             pos.x += dx * inv;
             pos.y += dy * inv;

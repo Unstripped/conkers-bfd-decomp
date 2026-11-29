@@ -784,7 +784,157 @@ void *func_15196438(void *owner, s32 templateIndex, u8 option, s32 extra) {
     return result;
 }
 
+extern f32 frameDelta;
+
+#ifdef NON_MATCHING
+typedef struct D3YMidPoint {
+    Vec3f position;
+    f32 vx;
+    f32 vy;
+    f32 vz;
+    f32 spin;
+    s16 life;
+    s8 delay;
+    u8 alpha;
+    u8 unk20;
+    u8 emitted;
+    u8 pad22[2];
+} D3YMidPoint;
+
+typedef struct D3YMidJet {
+    char pad0[6];
+    u8 flags;
+    char pad7[0x39];
+    f32 gravity;
+    char pad44[0xE];
+    u8 lifeDecay;
+    char pad53[5];
+    f32 spinRate;
+    char pad5C[5];
+    s8 keepAliveHookIndex;
+    char pad62[2];
+    s8 update64;
+    char pad65[3];
+    s8 update68;
+    char pad69;
+    u8 flameSpawnLife;
+    char pad6B[0x21];
+    u8 oldestFadeCount;
+    u8 oldestFadeStep;
+    u8 newestFadeCount;
+    u8 newestFadeStep;
+} D3YMidJet;
+
+extern void (*D_8008F894[])(void *);
+extern void (*D_8008F89C[])(void *);
+extern s32 (*D_8008F880[])(void *);
+void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1);
+
+s32 func_15196748(CharacterFlamethrowerActor *arg0) {
+    D3YMidJet *jet;
+    D3YMidPoint *points;
+    s32 index;
+    s16 count;
+    u8 step3;
+    s32 step;
+
+    jet = (D3YMidJet *)arg0->state;
+    points = (D3YMidPoint *)arg0->points;
+    if (arg0->pointCount < 2 && (jet->flags & 1)) {
+        return 0;
+    }
+    index = arg0->point_end;
+    if (index != arg0->point_index) {
+        do {
+            index--;
+            if (index < 0) {
+                index = arg0->point_capacity - 1;
+            }
+            points[index].vy += jet->gravity * frameDelta;
+            points[index].position.x += points[index].vx * frameDelta;
+            points[index].position.y += points[index].vy * frameDelta;
+            points[index].position.z += points[index].vz * frameDelta;
+            points[index].alpha = 0xFF;
+            if (points[index].delay > 0) {
+                points[index].delay -= frameTicks;
+            } else {
+                points[index].life -= jet->lifeDecay * frameTicks;
+            }
+            if (points[index].life < jet->flameSpawnLife && points[index].emitted == 0) {
+                func_15198110(arg0, index);
+            }
+            points[index].spin += jet->spinRate * frameDelta;
+            if (points[index].life < 0) {
+                jet->flags &= ~2;
+                while (index != arg0->point_index) {
+                    arg0->point_index++;
+                    if (arg0->point_index == arg0->point_capacity) {
+                        arg0->point_index = 0;
+                    }
+                    arg0->pointCount--;
+                }
+                points[arg0->point_index].life = 0;
+            }
+        } while (index != arg0->point_index);
+    }
+    index = arg0->point_index;
+    step = jet->flags; // FAKE: step doubles as the flags temp so the PRE'd flags load shares v1 with the loop-2 step
+    if (step & 2) {
+        step = 0;
+        count = jet->oldestFadeCount;
+        do {
+            points[index].alpha = step;
+            index++;
+            { typedef int D3YT; } // FAKE: as1 block boundary after index++ (loop-2 sll/addiu order)
+            step += jet->oldestFadeStep;
+            step &= 0xFF;
+            if (index == arg0->point_capacity) {
+                index = 0;
+            }
+        } while (--count != 0 && index != arg0->point_end);
+        step = jet->flags;
+    }
+    if (step & 4) {
+        step3 = 0;
+        count = jet->newestFadeCount;
+        index = arg0->point_end - 1;
+        if (index < 0) {
+            index = arg0->point_capacity - 1;
+        }
+        do {
+            points[index].alpha = (points[index].alpha * step3) >> 8;
+            index--;
+            step3 += jet->newestFadeStep;
+            do {} while (0); // FAKE: whole-file ugen side effect (Q1661): keeps func_15197148's vtx reloads with the scope above
+            if (index < 0) {
+                index = arg0->point_capacity - 1;
+            }
+        } while (--count != 0 && index != arg0->point_end);
+    }
+    if (jet->update64 != -1) {
+        D_8008F894[jet->update64](arg0);
+    }
+    if (jet->update68 != -1) {
+        D_8008F89C[jet->update68](arg0);
+    }
+    if (jet->keepAliveHookIndex != -1) {
+        if (D_8008F880[jet->keepAliveHookIndex](arg0) == 0) {
+            return 0;
+        }
+    }
+    if (arg0->pointCount > 0) {
+        arg0->last_position = points[arg0->point_index].position;
+    } else {
+        arg0->last_position.x = 0.0f;
+        arg0->last_position.y = 0.0f;
+        arg0->last_position.z = 0.0f;
+    }
+    return 1;
+}
+#else
+
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/characterflamethrower/func_15196748.s")
+#endif
 
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/characterflamethrower/func_15196B4C.s")
 typedef struct CharacterFlamethrowerBeamCamera {
@@ -1049,7 +1199,6 @@ void func_15197A7C(CharacterFlamethrowerActor *actor) {
         func_15147D64(&payload, 8, actor);
     }
 }
-extern f32 frameDelta;
 
 s32 func_15197AB4(void *effect) {
     f32 damp1;
@@ -1544,99 +1693,88 @@ extern u8 effectListHeads[];
 extern s8 effectTraversalDepth;
 extern void *effectTraversalNext[];
 extern u8 D_800DDE80[];
-void func_15183ACC(s32);
+void func_15183ACC(u8); // FAKE: callee prototype steer (definition takes s32): li a0,5 instead of reusing the hoisted 5 (Q1674)
 s32 func_1510F8D8(s32, s32, s32, s32 *);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1519897C CURRENT (3849) */
+typedef struct D3YSmallPoint {
+    Vec3f position;
+    u8 padC[0xC];
+    f32 radius;
+    u8 pad1C[8];
+} D3YSmallPoint;
+
 s32 func_1519897C(CharacterFlamethrowerActor *arg0) {
-    s32 points;
+    CharacterFlamethrowerIdentity *owner;
+    D3YSmallPoint *points[1]; // FAKE: one-element array keeps points in its stack home (a plain local would win an s-register ahead of the hoisted constants)
+    void *head;
+    void *node;
+    s32 i;
+    s32 index;
+    s32 result;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 radius;
+    CharacterFlamethrowerState *state;
     CharacterFlamethrowerGroups groups;
     Vec3f position;
-    u8 *group;
-    register CharacterFlamethrowerIdentity *owner;
-    register void *control;
-    register void *node;
-    register void **slot;
-    register s32 index;
-    register s32 depth;
-    register f32 x;
-    register f32 y;
-    register f32 z;
-    register f32 dx;
-    register f32 dy;
-    register f32 dz;
-    register f32 radius;
-    register u8 *point;
 
-    points = (s32)arg0->points;
+    state = arg0->state;
+    points[0] = arg0->points;
     groups = D_8008F8A0;
-    owner = arg0->state->identity;
-    control = *(void **)((u8 *)owner + 0x31C);
-    if (control == 0) {
+    owner = state->identity;
+    if (*(void **)((u8 *)owner + 0x31C) == 0) {
         return 0;
     }
-    if (*(u8 *)((u8 *)control + 0x58) != 1) {
+    if (*(u8 *)(*(u8 **)((u8 *)owner + 0x31C) + 0x58) != 1) {
         *(u16 *)((u8 *)owner + 0x2F8) &= 0xFEFF;
         return 0;
     }
-    group = groups.ids;
-    do {
-        control = *(void **)(effectListHeads + *group * 4);
-        node = control;
-        if (control != 0) {
+    for (i = 0; i < 3; i++) {
+        head = *(void **)(effectListHeads + groups.ids[i] * 4);
+        node = head;
+        if (head != NULL) {
             index = arg0->point_end;
-            depth = effectTraversalDepth + 1;
-            effectTraversalDepth = depth;
-            if (control != 0) {
-                slot = &effectTraversalNext[(s8)depth];
-                do {
-                    *slot = *(void **)((u8 *)node + 8);
-                    x = *(f32 *)((u8 *)node + 0x98);
-                    y = *(f32 *)((u8 *)node + 0x9C);
-                    z = *(f32 *)((u8 *)node + 0xA0);
-                    if (index != arg0->point_index) {
-                        do {
-                            index--;
-                            if (index < 0) {
-                                index = arg0->point_capacity - 1;
-                            }
-                            point = (u8 *)(points + index * 0x24);
-                            position = *(Vec3f *)point;
-                            dx = position.x - x;
-                            radius = *(f32 *)(point + 0x18);
-                            dy = position.y - y;
-                            dz = position.z - z;
-                            if (dx * dx + dy * dy + dz * dz < radius * radius + 900.0f) {
-                                func_15183ACC(5);
-                                func_15168B10((s32)node, 0x18);
-                                dx = *(f32 *)((u8 *)node + 0x98);
-                                dy = *(f32 *)((u8 *)node + 0x9C);
-                                dz = *(f32 *)((u8 *)node + 0xA0);
-                                *(s8 *)((u8 *)node + 0xED) = 5;
-                                *(s16 *)((u8 *)node + 0x92) = 9;
-                                *(f32 *)((u8 *)node + 0xB8) = 40.0f;
-                                *(f32 *)((u8 *)node + 0xA8) = 40.0f;
-                                *(f32 *)((u8 *)node + 0xB4) = 0.0f;
-                                *(s32 *)((u8 *)node + 0x94) = *(s32 *)(D_800DDE80 + 0x6C);
-                                depth = func_1510F8D8((s32)dx, (s32)dy, (s32)dz, 0);
-                                *(s8 *)((u8 *)node + 0x91) = 4;
-                                *(f32 *)((u8 *)node + 0xC8) = (f32)depth;
-                            }
-                        } while (index != arg0->point_index);
-                        slot = &effectTraversalNext[effectTraversalDepth];
+            effectTraversalDepth++;
+            for (; node != NULL; node = effectTraversalNext[effectTraversalDepth]) {
+                effectTraversalNext[effectTraversalDepth] = *(void **)((u8 *)node + 8);
+                x = *(f32 *)((u8 *)node + 0x98);
+                y = *(f32 *)((u8 *)node + 0x9C);
+                z = *(f32 *)((u8 *)node + 0xA0);
+                while (index != arg0->point_index) {
+                    index--;
+                    if (index < 0) {
+                        index = arg0->point_capacity - 1;
                     }
-                    node = *slot;
-                } while (node != 0);
+                    position = points[0][index].position;
+                    radius = points[0][index].radius;
+                    dx = position.x - x;
+                    dy = position.y - y;
+                    dz = position.z - z;
+                    if (dx * dx + dy * dy + dz * dz < radius * radius + 900.0f) {
+                        func_15183ACC(5);
+                        func_15168B10(node, 0x18);
+                        *(s8 *)((u8 *)node + 0xED) = 5;
+                        *(s32 *)((u8 *)node + 0x94) = *(s32 *)(D_800DDE80 + 0x6C);
+                        *(s16 *)((u8 *)node + 0x92) = 9;
+                        *(f32 *)((u8 *)node + 0xB8) = 40.0f;
+                        *(f32 *)((u8 *)node + 0xA8) = 40.0f;
+                        *(f32 *)((u8 *)node + 0xB4) = 0.0f;
+                        result = func_1510F8D8((s32)*(f32 *)((u8 *)node + 0x98), (s32)*(f32 *)((u8 *)node + 0x9C),
+                                              (s32)*(f32 *)((u8 *)node + 0xA0), 0);
+                        *(s8 *)((u8 *)node + 0x91) = 4;
+                        *(f32 *)((u8 *)node + 0xC8) = (f32)result;
+                    }
+                }
             }
             effectTraversalDepth--;
         }
-        group++;
-    } while (group != groups.ids + 3);
+    }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1519897C */
-
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/characterflamethrower/func_1519897C.s")
 void func_15198C60(void) {
     func_10010F30(0x1AA, 0x7FFF, 0x40, 0, 0);
 }

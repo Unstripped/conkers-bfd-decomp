@@ -1,5 +1,5 @@
-// func_15196748 (src/game/effects/characterflamethrower.c): stage 6 (parked NON_MATCHING): full=4 text=4 reloc=0 shape=4; regalloc/frame/ring all match; left: as1 order in both fade loops (target sll tN,a0,16 before addiu s1 index step; ours index step first). as1probe: a block boundary (label/.bgnb/.endb) right after index++ in loop 2 and after the step3 addu in loop 3 fixes it; no natural C found. Keys: step doubles as flags temp (PRE'd flags load in v1, FAKE), --count in the while condition (as1 hoists the s16 decrement; ring t6/t8), u8 step3, step += x; step &= 0xFF (operand order), Vec3f position member (base-first addu in last_position copy), s16 count + u8 step3 adjacent (frame 0x38)
-typedef struct D3KMidPoint {
+// func_15196748 (src/game/effects/characterflamethrower.c): stage 6 (parked NON_MATCHING by D3Y): full=2 text=2 reloc=0 shape=2; regalloc/frame/ring match; left: loop-3 `sll t8,a0,16` after `addiu s1,s1,-1` (target before). Loop 2 fixed by an as1 block boundary after index++ (typedef scope, FAKE). Loop 3: u8 step3's cvt temp (`move v1,a1` copy used by mul and add) means only a label between the step3 addu and its andi works (hand-edited t.G: full=0); no-copy forms (s16 step3 + (u8)(...), (u32)step3 + x, s32) fix the schedule but colour step3 v1 (target a1); `step3 = 0;` before `if (step & 4)` gives a1 but fills the beqz slot. One typedef scope alone changes func_15196748's TU neighbours func_15197148/func_1519CDB0 (Q1661) -> the do{}while(0) FAKE restores them. Needs the file's `extern f32 frameDelta;` above it (lever). Notes: .scratch/D3Y/notes-15196748.md
+typedef struct D3YMidPoint {
     Vec3f position;
     f32 vx;
     f32 vy;
@@ -11,9 +11,9 @@ typedef struct D3KMidPoint {
     u8 unk20;
     u8 emitted;
     u8 pad22[2];
-} D3KMidPoint;
+} D3YMidPoint;
 
-typedef struct D3KMidJet {
+typedef struct D3YMidJet {
     char pad0[6];
     u8 flags;
     char pad7[0x39];
@@ -35,24 +35,23 @@ typedef struct D3KMidJet {
     u8 oldestFadeStep;
     u8 newestFadeCount;
     u8 newestFadeStep;
-} D3KMidJet;
+} D3YMidJet;
 
-extern f32 frameDelta;
 extern void (*D_8008F894[])(void *);
 extern void (*D_8008F89C[])(void *);
 extern s32 (*D_8008F880[])(void *);
 void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1);
 
 s32 func_15196748(CharacterFlamethrowerActor *arg0) {
-    D3KMidJet *jet;
-    D3KMidPoint *points;
+    D3YMidJet *jet;
+    D3YMidPoint *points;
     s32 index;
     s16 count;
     u8 step3;
     s32 step;
 
-    jet = (D3KMidJet *)arg0->state;
-    points = (D3KMidPoint *)arg0->points;
+    jet = (D3YMidJet *)arg0->state;
+    points = (D3YMidPoint *)arg0->points;
     if (arg0->pointCount < 2 && (jet->flags & 1)) {
         return 0;
     }
@@ -98,6 +97,7 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
         do {
             points[index].alpha = step;
             index++;
+            { typedef int D3YT; } // FAKE: as1 block boundary after index++ (loop-2 sll/addiu order)
             step += jet->oldestFadeStep;
             step &= 0xFF;
             if (index == arg0->point_capacity) {
@@ -117,6 +117,7 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
             points[index].alpha = (points[index].alpha * step3) >> 8;
             index--;
             step3 += jet->newestFadeStep;
+            do {} while (0); // FAKE: whole-file ugen side effect (Q1661): keeps func_15197148's vtx reloads with the scope above
             if (index < 0) {
                 index = arg0->point_capacity - 1;
             }
