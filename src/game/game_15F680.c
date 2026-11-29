@@ -1003,23 +1003,28 @@ s32 func_15133EEC(s32 displayList, u16 entry, u8 arg2, s32 arg3) {
 }
 s32 func_15133EEC(s32, u16, u8, s32);               /* extern */
 
-s32 func_15133FD8(s32 displayList, u8 *effect, s32 unused) {
-    s32 var_s0;
-    u8 *temp_v0;
-    u8 *records;
-    u8 *count_ptr;
-    s32 next_result;
+typedef struct Game15F680SegmentTexture {
+    u16 entry;
+    u8 segment;
+    u8 pad3;
+    s32 arg;
+} Game15F680SegmentTexture;
 
-    records = effect + 0x170;
-    count_ptr = records; // FAKE: second pointer to the record count; *records as the loop bound changes the code
-    var_s0 = 0;
-    if (*records > 0) {
-        do {
-            temp_v0 = (u8 *)((s32)records + (var_s0 * 8));
-            next_result = func_15133EEC(displayList, *(u16 *)((u8 *)temp_v0 + 4), *(u8 *)((u8 *)temp_v0 + 6), *(s32 *)((u8 *)temp_v0 + 8)); // FAKE: call result held in a local before arg0 is reassigned
-            var_s0 = (u8)(var_s0 + 1);
-            displayList = next_result;
-        } while (var_s0 < *count_ptr);
+typedef struct Game15F680SegmentTextureList {
+    u8 count;
+    u8 pad1[3];
+    Game15F680SegmentTexture entries[1];
+} Game15F680SegmentTextureList;
+
+s32 func_15133FD8(s32 displayList, u8 *effect, s32 unused) {
+    u8 i;
+    Game15F680SegmentTextureList *list;
+    Game15F680SegmentTexture *texture;
+
+    list = (Game15F680SegmentTextureList *)(effect + 0x170);
+    for (i = 0; i < list->count; i++) {
+        texture = &list->entries[i];
+        displayList = func_15133EEC(displayList, texture->entry, texture->segment, texture->arg);
     }
     return displayList;
 }

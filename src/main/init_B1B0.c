@@ -163,8 +163,9 @@ void func_8000B3D4(SequenceRecordState *incoming, SequenceRecordState *outgoing)
 
     found = 0;
     i = 0;
-    if (((SequenceRecordState **)&outgoing)[0] != 0) { // FAKE: address-taken pun keeps outgoing in its stack home; plain outgoing drops reloads
-        record = ((SequenceRecordState **)&outgoing)[0]->queued; // FAKE: address-taken pun, same stack-home steer
+    if (outgoing != 0) {
+        slot = &outgoing;
+        record = (*slot)->queued;
         if (record != 0 && incoming != record) {
             if (record->id == incoming->id) {
                 incoming->id = -1;
@@ -172,17 +173,17 @@ void func_8000B3D4(SequenceRecordState *incoming, SequenceRecordState *outgoing)
             }
             record->id = -1;
         }
-        ((SequenceRecordState **)&outgoing)[0]->queued = incoming; // FAKE: address-taken pun, same stack-home steer
+        (*slot)->queued = incoming;
         return;
     }
     do {
-        if (found == 0 && ((slot = &channelSequenceRecords[i], record = *slot) == 0 ||
+        if (found == 0 && ((record = channelSequenceRecords[i]) == 0 ||
                           (record->id <= 0 && record->queued == 0))) {
             found = sequenceRecordAlloc(0);
             if (found != 0) {
                 found->index = i;
                 found->queued = incoming;
-                *slot = found;
+                channelSequenceRecords[i] = found;
             } else {
                 incoming->id = -1;
                 return;

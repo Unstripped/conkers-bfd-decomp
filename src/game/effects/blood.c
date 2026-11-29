@@ -544,28 +544,20 @@ s32 func_15134CEC(void *effect) {
 /* Call context: func_10022EC0: unique active declaration in the allowed source */
 /* Call context: func_15167A68: unique active declaration in the allowed source */
 void *func_15134DAC(void *config, s32 extraSize) {
-    void *effect;
-    void *v0;
-    void *t8;
-    s16 t9;
-    f32 f0;
+    u8 *effect;
 
     effect = func_15167A68(0x29, 0, extraSize + 0x80, 1, 0xFF, 1);
     if (effect == 0) {
         return 0;
     }
-    func_10022EC0((void *)((s32)effect + 0x18), config, 0x3C);
-    t8 = config; // FAKE: redundant alias of arg0
-    v0 = effect; // FAKE: redundant alias of v1
-    f0 = 0.0f; // FAKE: constant local shared by the three zero stores
-    t9 = ((((((((((*((s16 *)(((s32)t8) + 0x28))) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF); // FAKE: repeated 16-bit mask chosen for codegen
-    *((s16 *)(((s32)v0) + 0x54)) = -t9;
-    *((s32 *)(((s32)v0) + 0x10)) = 1;
-    *((s32 *)(((s32)v0) + 0x14)) = 0;
-    *((f32 *)(((s32)v0) + 0x70)) = f0;
-    *((f32 *)(((s32)v0) + 0x74)) = f0;
-    *((f32 *)(((s32)v0) + 0x78)) = f0;
-    return v0;
+    func_10022EC0(effect + 0x18, config, 0x3C);
+    *(s16 *)(effect + 0x54) = -*(s16 *)((u8 *)config + 0x28);
+    *(s32 *)(effect + 0x10) = 1;
+    *(s32 *)(effect + 0x14) = 0;
+    *(f32 *)(effect + 0x70) = 0.0f;
+    *(f32 *)(effect + 0x74) = 0.0f;
+    *(f32 *)(effect + 0x78) = 0.0f;
+    return effect;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/blood/func_15134E48.s")
 void func_151352EC(void *effect) {

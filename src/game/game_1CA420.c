@@ -237,38 +237,34 @@ typedef struct Game1CA420Trail {
 extern f32 frameDelta;
 extern s32 frameTicks;
 
-s32 func_1519D240(Game1CA420Trail *arg0) {
+s32 func_1519D240(Game1CA420Trail *trail) {
     s16 delay;
-    s32 offset;
-    s32 base;
+    Game1CA420Particle *particles;
     s32 index;
     Game1CA420Particle *particle;
-    Game1CA420Particle *velocity;
     Game1CA420TrailData *data;
 
-    data = arg0->data;
-    base = (s32)arg0->particles;
-    if (arg0->count < 2 && (data->flags & 1)) {
+    data = trail->data;
+    particles = trail->particles;
+    if (trail->count < 2 && (data->flags & 1)) {
         return 0;
     }
-    index = arg0->tail;
-    if (index != arg0->head) {
+    index = trail->tail;
+    if (index != trail->head) {
         do {
             index--;
             if (index < 0) {
-                index = arg0->capacity - 1;
+                index = trail->capacity - 1;
             }
-            offset = index * 0x24;
-            particle = (Game1CA420Particle *)(offset + base);
+            particle = &particles[index];
             particle->active = 0xFF;
-            velocity = &((Game1CA420Particle *)base)[index]; // FAKE: second pointer to the same particle element keeps the three position updates reading velocity through their own register
-            delay = particle->delay;
             particle->velocity.x *= data->field30;
             particle->velocity.y += data->field24 * frameDelta;
             particle->velocity.z *= data->field30;
-            particle->position.x += velocity->velocity.x * frameDelta;
-            particle->position.y += velocity->velocity.y * frameDelta;
-            particle->position.z += velocity->velocity.z * frameDelta;
+            particle->position.x += particles[index].velocity.x * frameDelta; // ORIG: the target re-reads the stored velocity through a second element address (addu t0,v1,a1 at 0x1519D2CC; lwc1 0xC/0x10/0x14(t0) at 0x1519D30C/0x1519D324/0x1519D33C for the x/y/z rows)
+            particle->position.y += particles[index].velocity.y * frameDelta;
+            particle->position.z += particles[index].velocity.z * frameDelta;
+            delay = particle->delay;
             if (delay > 0) {
                 particle->delay = delay - frameTicks;
             } else {
@@ -277,25 +273,25 @@ s32 func_1519D240(Game1CA420Trail *arg0) {
             particle->angle += frameDelta * data->field34;
             if (particle->fade < 0) {
                 data->flags &= ~2;
-                if (index != arg0->head) {
+                if (index != trail->head) {
                     do {
-                        arg0->head++;
-                        if (arg0->head == arg0->capacity) {
-                            arg0->head = 0;
+                        trail->head++;
+                        if (trail->head == trail->capacity) {
+                            trail->head = 0;
                         }
-                        arg0->count--;
-                    } while (index != arg0->head);
+                        trail->count--;
+                    } while (index != trail->head);
                 }
-                ((Game1CA420Particle *)(base + arg0->head * 0x24))->fade = 0;
+                particles[trail->head].fade = 0;
             }
-        } while (index != arg0->head);
+        } while (index != trail->head);
     }
-    if (arg0->count > 0) {
-        arg0->position = ((Game1CA420Particle *)base)[arg0->head].position;
+    if (trail->count > 0) {
+        trail->position = particles[trail->head].position;
     } else {
-        arg0->position.x = 0.0f;
-        arg0->position.y = 0.0f;
-        arg0->position.z = 0.0f;
+        trail->position.x = 0.0f;
+        trail->position.y = 0.0f;
+        trail->position.z = 0.0f;
     }
     return 1;
 }
