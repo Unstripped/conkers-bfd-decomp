@@ -208,7 +208,7 @@ s32 func_150CF800(void *arg0) {
                     packet.color4 = func_150ADA20() % 101U + 0x9B;
                     packet.selector = D_8008FCD0[2]();
                     random = func_150ADA20();
-                    func_15143874((s16)((random % 65U) - 0xA0),
+                    yawRadiusToXZOffset((s16)((random % 65U) - 0xA0),
                                    func_150ADA68() * phase + 2.5f,
                                    &motion.x, &motion.y);
                     motion.z = func_150ADA68() * 0.3330000042915344f + 0.40400001406669617f;

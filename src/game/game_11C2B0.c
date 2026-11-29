@@ -6,8 +6,8 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_selected_segments_extended.md
  */
 
-void func_15143134(f32 *, f32 *, s32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_150EEF80(void *, u8, u8, s32);
 extern u8 D_800A15F0[];
 extern u8 D_800A1638[];
@@ -24,7 +24,7 @@ void func_150EEE00(void *arg0, u8 arg1) {
     if (!(D_800A163C[arg1] & ((ActorFlags *)arg0)->flags)) {
         func_150EEF80(arg0, arg1, 0xFF, 1);
         if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) {
-            func_15143134((f32 *)&D_800A15F0[arg1 * 0xC], work.transformed,
+            matrixTransformOffset((f32 *)&D_800A15F0[arg1 * 0xC], work.transformed,
                            (u32)*(s32 *)((u8 *)arg0 + 0x1D4) + (D_800A1638[arg1] << 6));
             work.descriptor.kind = 3;
             work.descriptor.index = -1;
@@ -33,7 +33,7 @@ void func_150EEE00(void *arg0, u8 arg1) {
             work.position[0] = (s32)work.transformed[0];
             work.position[1] = (s32)work.transformed[1];
             work.position[2] = (s32)work.transformed[2];
-            func_151602C0((u8 *)&work.descriptor, work.position, 0xFF, 0xFF,
+            lightEffectCreate((u8 *)&work.descriptor, work.position, 0xFF, 0xFF,
                            0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 1);
             func_150F0A24(work.transformed);
         }
@@ -132,7 +132,7 @@ typedef struct R183640TimerData {
 
 void *func_10022EC0(void *, const void *, u32);
 f32 func_150ADA68(void);
-void *func_15083E90(u8);
+void *findActorByUniqueId(u8);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void *func_151A7950(u8 *, s32, u8, s32);
 s32 func_150EFEC8(u8 *, u8, u8, u8, u8, s32, u8, s32);
@@ -157,7 +157,7 @@ s32 func_150EEF80(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     link.phase14 = func_150ADA68() * 6.2831855f;
     link.actor = arg0;
     link.group = ((u8 *)arg0)[0x3B];
-    link.target = func_15083E90(0x12);
+    link.target = findActorByUniqueId(0x12);
     link.targetGroup = 0x12;
     link.slot = arg1;
     link.direction = D_800A5480;
@@ -236,7 +236,7 @@ s32 func_150EEF80(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         }
         timerData.beam = beam;
         timerData.value = 0.0f;
-        if ((state->timer = func_15149130(0x12C, -1, 0x22, -1, 0, 0x20, 8, arg2, arg3)) != NULL) {
+        if ((state->timer = effectTimedCreate(0x12C, -1, 0x22, -1, 0, 0x20, 8, arg2, arg3)) != NULL) {
             func_10022EC0((u8 *)state->timer + 0x28, &timerData, sizeof(timerData));
         }
         state->spark = func_150EFEC8(arg0, arg1, 0xFF, 0xD9, 0xA0, (s32)beam, arg2, arg3);
@@ -327,7 +327,7 @@ s32 func_150EF38C(Game11C2B0Beam *arg0) {
     }
     link->flags &= ~1;
     if (*(s32 *)(actor + 0x1D4) != 0) {
-        func_15143134((f32 *)&D_800A15F0[link->slot * 0xC], &arg0->start.x,
+        matrixTransformOffset((f32 *)&D_800A15F0[link->slot * 0xC], &arg0->start.x,
                       *(s32 *)(actor + 0x1D4) + (D_800A1638[link->slot] << 6));
         arg0->end.x = ((Vec3f *)(target + 0x14))->x;
         arg0->end.y = ((Vec3f *)(target + 0x14))->y;

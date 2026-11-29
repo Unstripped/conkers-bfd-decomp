@@ -135,8 +135,8 @@ void func_1506BBA8(s32, s32);
 #ifndef PROTO_SKIP_func_1506BC24
 void func_1506BC24(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1506BCA0
-void func_1506BCA0(void);
+#ifndef PROTO_SKIP_actorCmdSetYVelocity
+void actorCmdSetYVelocity(void);
 #endif
 #ifndef PROTO_SKIP_func_1506BCC8
 void func_1506BCC8(void);
@@ -144,20 +144,20 @@ void func_1506BCC8(void);
 #ifndef PROTO_SKIP_func_1506BDE8
 void func_1506BDE8(void);
 #endif
-#ifndef PROTO_SKIP_func_1506BE2C
-void func_1506BE2C(void);
+#ifndef PROTO_SKIP_actorCmdSetGravity
+void actorCmdSetGravity(void);
 #endif
-#ifndef PROTO_SKIP_func_1506BE54
-void func_1506BE54(void);
+#ifndef PROTO_SKIP_actorCmdSetGravityScaled
+void actorCmdSetGravityScaled(void);
 #endif
-#ifndef PROTO_SKIP_func_1506BE84
-void func_1506BE84(void);
+#ifndef PROTO_SKIP_actorCmdClearDisableRun
+void actorCmdClearDisableRun(void);
 #endif
-#ifndef PROTO_SKIP_func_1506BE98
-void func_1506BE98(void);
+#ifndef PROTO_SKIP_actorCmdSetTargetSpeed
+void actorCmdSetTargetSpeed(void);
 #endif
-#ifndef PROTO_SKIP_func_1506BEC0
-void func_1506BEC0(void);
+#ifndef PROTO_SKIP_actorCmdSetDisableRun
+void actorCmdSetDisableRun(void);
 #endif
 #ifndef PROTO_SKIP_func_1506BEDC
 void func_1506BEDC(void);
@@ -213,8 +213,8 @@ void actorCmdNop(void);
 #ifndef PROTO_SKIP_actorCmdSetOwnedActorFlags
 void actorCmdSetOwnedActorFlags(void);
 #endif
-#ifndef PROTO_SKIP_func_1506DA78
-void func_1506DA78(void);
+#ifndef PROTO_SKIP_actorCmdSetImmune
+void actorCmdSetImmune(void);
 #endif
 #ifndef PROTO_SKIP_func_1506DA94
 void func_1506DA94(void);
@@ -222,8 +222,8 @@ void func_1506DA94(void);
 #ifndef PROTO_SKIP_actorCmdSetScriptOperand
 void actorCmdSetScriptOperand(void);
 #endif
-#ifndef PROTO_SKIP_func_1506DB5C
-void func_1506DB5C(void);
+#ifndef PROTO_SKIP_actorCmdSetXZVelocity
+void actorCmdSetXZVelocity(void);
 #endif
 #ifndef PROTO_SKIP_func_1506DB84
 void func_1506DB84(void);
@@ -243,8 +243,8 @@ void func_1506DCA4(void);
 #ifndef PROTO_SKIP_func_1506DCC0
 void func_1506DCC0(void);
 #endif
-#ifndef PROTO_SKIP_func_1506DCDC
-void func_1506DCDC(void);
+#ifndef PROTO_SKIP_actorCmdSetHealth
+void actorCmdSetHealth(void);
 #endif
 #ifndef PROTO_SKIP_func_1506DCF8
 void func_1506DCF8(void);
@@ -276,8 +276,8 @@ void func_1506E0EC(void);
 #ifndef PROTO_SKIP_func_1506E2CC
 void func_1506E2CC(void);
 #endif
-#ifndef PROTO_SKIP_func_1506E46C
-s32 func_1506E46C(u8 *, s32 *, s32);
+#ifndef PROTO_SKIP_actorResolveSoundCommand
+s32 actorResolveSoundCommand(u8 *, s32 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1506E5FC
 void func_1506E5FC(void);
@@ -339,8 +339,8 @@ void func_1506EA98(void);
 #ifndef PROTO_SKIP_func_1506EBC0
 void func_1506EBC0(void);
 #endif
-#ifndef PROTO_SKIP_func_1506EC50
-void func_1506EC50(void);
+#ifndef PROTO_SKIP_actorCmdLoopWhileAboveGround
+void actorCmdLoopWhileAboveGround(void);
 #endif
 #ifndef PROTO_SKIP_func_1506ECD0
 void func_1506ECD0(void);
@@ -360,14 +360,14 @@ void func_1506ED68(void);
 #ifndef PROTO_SKIP_func_1506ED90
 void func_1506ED90(void);
 #endif
-#ifndef PROTO_SKIP_func_1506EDAC
-void func_1506EDAC(void);
+#ifndef PROTO_SKIP_actorCmdSetMoveFlags
+void actorCmdSetMoveFlags(void);
 #endif
-#ifndef PROTO_SKIP_func_1506EDC8
-void func_1506EDC8(void);
+#ifndef PROTO_SKIP_actorCmdClearMoveFlags
+void actorCmdClearMoveFlags(void);
 #endif
-#ifndef PROTO_SKIP_func_1506EDF0
-void func_1506EDF0(void);
+#ifndef PROTO_SKIP_actorCmdAddMoveFlags
+void actorCmdAddMoveFlags(void);
 #endif
 #ifndef PROTO_SKIP_func_1506EE14
 void func_1506EE14(void);
@@ -678,11 +678,11 @@ void func_15071B18(s32);
 #ifndef PROTO_SKIP_func_15071D08
 void func_15071D08(s32);
 #endif
-#ifndef PROTO_SKIP_func_15071D38
-void func_15071D38(void);
+#ifndef PROTO_SKIP_actorCmdRunEffectHandler
+void actorCmdRunEffectHandler(void);
 #endif
-#ifndef PROTO_SKIP_func_15071D78
-void func_15071D78(void);
+#ifndef PROTO_SKIP_actorCmdRunEffectHandlerOnOwnedActor
+void actorCmdRunEffectHandlerOnOwnedActor(void);
 #endif
 #ifndef PROTO_SKIP_func_15071DC8
 void func_15071DC8(void);
@@ -729,23 +729,23 @@ void *findOwnedActor(void *, s32);
 #ifndef PROTO_SKIP_func_150722F0
 void func_150722F0(void);
 #endif
-#ifndef PROTO_SKIP_func_1507233C
-void func_1507233C(void);
+#ifndef PROTO_SKIP_actorCmdShowOnlyParts
+void actorCmdShowOnlyParts(void);
 #endif
-#ifndef PROTO_SKIP_func_15072360
-void func_15072360(void);
+#ifndef PROTO_SKIP_actorCmdShowParts
+void actorCmdShowParts(void);
 #endif
-#ifndef PROTO_SKIP_func_15072388
-void func_15072388(void);
+#ifndef PROTO_SKIP_actorCmdHideParts
+void actorCmdHideParts(void);
 #endif
-#ifndef PROTO_SKIP_func_150723AC
-void func_150723AC(void);
+#ifndef PROTO_SKIP_actorCmdDestroyActorById
+void actorCmdDestroyActorById(void);
 #endif
-#ifndef PROTO_SKIP_func_150723E0
-void func_150723E0(void);
+#ifndef PROTO_SKIP_actorCmdDestroyActorByIdIfOwned
+void actorCmdDestroyActorByIdIfOwned(void);
 #endif
-#ifndef PROTO_SKIP_func_15072420
-void func_15072420(void);
+#ifndef PROTO_SKIP_actorCmdSpawnFromDescriptor
+void actorCmdSpawnFromDescriptor(void);
 #endif
 #ifndef PROTO_SKIP_func_1507266C
 void func_1507266C(void);
@@ -753,14 +753,14 @@ void func_1507266C(void);
 #ifndef PROTO_SKIP_func_15072740
 void func_15072740(void);
 #endif
-#ifndef PROTO_SKIP_func_150727AC
-void func_150727AC(void);
+#ifndef PROTO_SKIP_actorCmdSetAnimationSpeed
+void actorCmdSetAnimationSpeed(void);
 #endif
 #ifndef PROTO_SKIP_func_150727F0
 void func_150727F0(void);
 #endif
-#ifndef PROTO_SKIP_func_15072918
-void func_15072918(void);
+#ifndef PROTO_SKIP_actorCmdDestroySelf
+void actorCmdDestroySelf(void);
 #endif
 #ifndef PROTO_SKIP_func_15072940
 void func_15072940(void);
@@ -792,11 +792,11 @@ void actorCmdStartFollowUpAnimation(void);
 #ifndef PROTO_SKIP_func_15072DA0
 void func_15072DA0(void);
 #endif
-#ifndef PROTO_SKIP_func_15072DD8
-void func_15072DD8(void);
+#ifndef PROTO_SKIP_actorCmdStartAction
+void actorCmdStartAction(void);
 #endif
-#ifndef PROTO_SKIP_func_15072E38
-void func_15072E38(void);
+#ifndef PROTO_SKIP_actorCmdStopAction
+void actorCmdStopAction(void);
 #endif
 #ifndef PROTO_SKIP_func_15072E7C
 void func_15072E7C(void);
@@ -840,14 +840,14 @@ void func_1507342C(void);
 #ifndef PROTO_SKIP_func_150738E8
 void func_150738E8(void);
 #endif
-#ifndef PROTO_SKIP_func_150739A4
-void func_150739A4(void);
+#ifndef PROTO_SKIP_actorCmdSetLoopCounter
+void actorCmdSetLoopCounter(void);
 #endif
-#ifndef PROTO_SKIP_func_150739C0
-void func_150739C0(void);
+#ifndef PROTO_SKIP_actorCmdLoopWhileCounter
+void actorCmdLoopWhileCounter(void);
 #endif
-#ifndef PROTO_SKIP_func_15073A28
-void func_15073A28(void);
+#ifndef PROTO_SKIP_actorCmdSetMoveSpeed
+void actorCmdSetMoveSpeed(void);
 #endif
 #ifndef PROTO_SKIP_func_15073A50
 void func_15073A50(void);
@@ -867,14 +867,14 @@ void func_15073C50(void);
 #ifndef PROTO_SKIP_func_15073CB8
 void func_15073CB8(void);
 #endif
-#ifndef PROTO_SKIP_func_15073CF4
-void func_15073CF4(void);
+#ifndef PROTO_SKIP_actorCmdSetWidthFromScale
+void actorCmdSetWidthFromScale(void);
 #endif
-#ifndef PROTO_SKIP_func_15073D34
-void func_15073D34(void);
+#ifndef PROTO_SKIP_actorCmdSetHeightFromScale
+void actorCmdSetHeightFromScale(void);
 #endif
-#ifndef PROTO_SKIP_func_15073D74
-void func_15073D74(void);
+#ifndef PROTO_SKIP_actorCmdClearActorOwnerById
+void actorCmdClearActorOwnerById(void);
 #endif
 #ifndef PROTO_SKIP_func_15073DA4
 void func_15073DA4(void);
@@ -903,8 +903,8 @@ void func_15074644(void);
 #ifndef PROTO_SKIP_func_15074664
 void func_15074664(void);
 #endif
-#ifndef PROTO_SKIP_func_150746F0
-void func_150746F0(void);
+#ifndef PROTO_SKIP_actorCmdApplyDamage
+void actorCmdApplyDamage(void);
 #endif
 #ifndef PROTO_SKIP_func_150747E4
 void func_150747E4(void);
@@ -915,8 +915,8 @@ void func_15074840(void);
 #ifndef PROTO_SKIP_func_15074870
 void func_15074870(void);
 #endif
-#ifndef PROTO_SKIP_func_1507488C
-void func_1507488C(void);
+#ifndef PROTO_SKIP_actorCmdSkipEventsOnFlag
+void actorCmdSkipEventsOnFlag(void);
 #endif
 #ifndef PROTO_SKIP_func_150748F4
 void func_150748F4(void);

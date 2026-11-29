@@ -67,7 +67,7 @@ typedef struct Game11F890Work {
     f32 position_z;
 } Game11F890Work;
 
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A8050(void *, f32, f32, f32);
 
 s32 func_150F25A0(u8 *arg0) {
@@ -84,7 +84,7 @@ s32 func_150F25A0(u8 *arg0) {
     work.position_x = *(f32 *)(*link + 0x38);
     work.position_y = *(f32 *)(*link + 0x3C);
     work.position_z = *(f32 *)(*link + 0x40);
-    func_150A7960(&work, 0.0f, -495.0f, 0.0f,
+    matrixTransformPoint(&work, 0.0f, -495.0f, 0.0f,
                   &output_x, &output_y, &output_z);
     *(s16 *)(*(u8 **)(arg0 + 0x14) + 0xE) = (s32)output_x;
     *(s16 *)(*(u8 **)(arg0 + 0x14) + 0x10) = (s32)output_y;

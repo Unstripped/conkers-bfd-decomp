@@ -42,7 +42,7 @@ typedef struct Game103BE0Large {
 
 f32 func_150ADA68(void);
 void func_150D6C98(void *, void *);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_10022EC0(void *, const void *, u32);
 extern Vec3f D_800A5480;
 extern f32 D_800A0ACC;
@@ -100,7 +100,7 @@ void func_150D6730(void *arg0, u8 arg1, s32 arg2) {
         packet.size2 = packet.size1;
         random1 = func_150ADA20();
         random0 = func_150ADA20();
-        func_15143794((s16)(random1 & 0xFF), (s16)(random0 % 36U - 0x19),
+        yawPitchRadiusToVector((s16)(random1 & 0xFF), (s16)(random0 % 36U - 0x19),
                       func_150ADA68() * 30.0f + 25.0f, &packet.velocity);
         packet.field54 = func_150ADA68() * 0;
         packet.flags &= ~0xC0;

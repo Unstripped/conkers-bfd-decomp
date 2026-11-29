@@ -33,7 +33,7 @@ typedef struct {
 
 void func_100226F0(void *, s32);
 void *func_10022EC0(void *, const void *, u32);
-s32 func_15083E90(s32, void *);
+s32 findActorByUniqueId(s32, void *);
 
 void func_151B2060(void *arg0) {
     s32 id;
@@ -43,13 +43,13 @@ void func_151B2060(void *arg0) {
     if (arg0 != 0) {
         packet.field_0 = arg0;
         packet.field_4 = *(u8 *)((u8 *)arg0 + 0x3B);
-        id = func_15083E90(1, arg0);
+        id = findActorByUniqueId(1, arg0);
         packet.field_8 = id;
         packet.field_C = 1;
         packet.field_D = 0;
         func_100226F0(packet.field_10, 0xC);
         packet.field_1C = 0;
-        object = func_151491F4(0x12C, -1, 0x16, 0, 0x12, 0x20, 0xFF, 1);
+        object = effectTimedCreateNoDraw(0x12C, -1, 0x16, 0, 0x12, 0x20, 0xFF, 1);
         if (object != 0) {
             func_10022EC0(object + 0x28, &packet, 0x20);
         }
@@ -347,7 +347,7 @@ void func_151B2690(void *arg0) {
     line.end = D_800AA374;
     line.radius = 5.0f;
     line.owner = arg0;
-    slots->field_1C = func_15149130(0x12C, -1, -1, 0, 0, 0x13, 0x28, 0xFF, 1);
+    slots->field_1C = effectTimedCreate(0x12C, -1, -1, 0, 0, 0x13, 0x28, 0xFF, 1);
     if (slots->field_1C != NULL) {
         func_10022EC0((u8 *)slots->field_1C + 0x28, &line, 0x28U);
     }

@@ -33,7 +33,7 @@ typedef struct Game11D030EmitterState {
 } Game11D030EmitterState;
 
 f32 func_150ADA68(void);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_1515C2F0(void *, void *, s32, s32, u8, s32);
 
 void func_150EFB80(u8 *arg0) {
@@ -77,7 +77,7 @@ void func_150EFB80(u8 *arg0) {
                 spawn.mode = func_150ADA20() % 3U + 3;
                 spawn.life = (func_150ADA20() & 0xF) + 0x28;
                 motion.speed = func_150ADA68() * 10.0f + 22.0f;
-                func_15143794(func_150ADA20() & 0xFF, func_150ADA20() % 31U - 0x37,
+                yawPitchRadiusToVector(func_150ADA20() & 0xFF, func_150ADA20() % 31U - 0x37,
                               func_150ADA68() * 15.0f + 25.0f, &motion.direction);
                 motion.size = (func_150ADA68() * 740.0f + -1761.0f) * 0.001f;
                 motion.alpha = func_150ADA20() % 101U + 0x9B;
@@ -225,7 +225,7 @@ s32 func_150F00EC(u8 *arg0) {
     return 1;
 }
 void *func_10022EC0(void *, const void *, u32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 typedef struct Game11D030Locals {
     s32 payload;
@@ -258,7 +258,7 @@ s32 func_150F0198(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4, u8 arg5, s32 arg
     locals.position[0] = 0;
     locals.position[1] = 0;
     locals.position[2] = 0;
-    value = func_151602C0(&locals.descriptor_0, &locals.position[0], arg0, arg1, arg2,
+    value = lightEffectCreate(&locals.descriptor_0, &locals.position[0], arg0, arg1, arg2,
                           arg3, 0xFF, 0, 4, arg5, arg6);
     if (value != 0) {
         func_10022EC0((u8 *) value + 0x18, &locals.payload, 4);

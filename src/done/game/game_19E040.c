@@ -180,13 +180,13 @@ void func_15170F4C(u8 *arg0, u8 arg1, s32 arg2) {
 
 
 void func_150C3D5C(void);
-void func_15060F28(u8 *, s32);
+void actorDestroy(u8 *, s32);
 
 void func_151711C4(u8 *arg0) {
     if (arg0[4] == 0x33) {
         func_150C3D5C();
     }
-    func_15060F28(arg0, 1);
+    actorDestroy(arg0, 1);
 }
 void func_15171200(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7,
                    f32 arg8, s32 arg9, s32 arg10, f32 arg11, u8 arg12, s32 arg13) {

@@ -83,7 +83,7 @@ typedef struct GameE5E90Burst {
 
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 void *func_10022EC0(void *, const void *, u32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A8050(void *, f32, f32, f32);
 f32 func_150ADA68(void);
 void *func_1513D594(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, s32, s32, u8, s32, u8, s32);
@@ -211,7 +211,7 @@ s32 func_150B89E0(GameE5E90Object *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
         arg0->field78 = 1;
         arg0->flags &= ~0xFF;
         func_150A8050(matrix, arg0->position.x, arg0->position.y, arg0->position.z);
-        func_150A7960(matrix, 0.0f, 0.0f, 200.0f, &arg0->position.x, &arg0->position.y,
+        matrixTransformPoint(matrix, 0.0f, 0.0f, 200.0f, &arg0->position.x, &arg0->position.y,
                       &arg0->position.z);
         arg0->position.x += arg0->origin.x;
         arg0->position.y += arg0->origin.y;

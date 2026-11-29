@@ -71,7 +71,7 @@ typedef struct Game108E90Config {
 
 void func_15152F70(void *, u8);
 void func_15153298(Game108E90Config *, u8, s32);
-void *func_15196438(void *, s32, u8, s32);
+void *characterFlamethrowerJetCreate(void *, s32, u8, s32);
 extern u8 D_80090514[];
 extern f32 D_800A0C00;
 extern f32 D_800A0C04;
@@ -90,7 +90,7 @@ void func_150DB9E0(void *arg0, s32 arg1, u8 arg2) {
     if (arg0 != NULL) {
         switch (arg1) {
         case 0:
-            func_15196438(arg0, 1, arg2, 0);
+            characterFlamethrowerJetCreate(arg0, 1, arg2, 0);
             packet.field00 = D_800A0C00;
             packet.field24 = 8;
             packet.field26 = 8;
@@ -121,7 +121,7 @@ void func_150DB9E0(void *arg0, s32 arg1, u8 arg2) {
             packet.field14 = D_800A0C0C;
             packet.field18 = 0.0f;
             func_15152F70(&packet, arg2);
-            func_151491F4(0x1E, -1, 0, 1, 0, 0, arg2, 0);
+            effectTimedCreateNoDraw(0x1E, -1, 0, 1, 0, 0, arg2, 0);
             config.countBase = 6;
             config.countRange = 3;
             config.yawBase = -0x4A;
@@ -152,7 +152,7 @@ void func_150DB9E0(void *arg0, s32 arg1, u8 arg2) {
             func_15153298(&config, arg2, 1);
             break;
         case 1:
-            func_15196438(arg0, 2, arg2, 0);
+            characterFlamethrowerJetCreate(arg0, 2, arg2, 0);
             break;
         }
     }

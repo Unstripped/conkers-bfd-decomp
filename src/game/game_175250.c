@@ -238,7 +238,7 @@ s32 func_15148AF4(void *arg0) {
 typedef s32 (*Game175250HitCallback)(void *, f32, f32, f32, f32, void *);
 extern Game175250HitCallback D_8008A430[];
 extern Game175250HitCallback D_8008A450[];
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 
 s32 func_15148BA4(Game175250Trail *arg0) {
     s32 index;
@@ -269,7 +269,7 @@ s32 func_15148BA4(Game175250Trail *arg0) {
             position.x = ((Game175250Point *)((u32)points + arg0->start * 0x14))->x;
             position.y = oldPosition.y;
             position.z = ((Game175250Point *)((u32)points + arg0->start * 0x14))->z;
-            if (func_15046C80(&position.x, 0, ((Game175250Point *)((u32)points + arg0->start * 0x14))->y,
+            if (collisionFindGround(&position.x, 0, ((Game175250Point *)((u32)points + arg0->start * 0x14))->y,
                               &arg0->collision) != 0) {
                 if (arg0->collision.kind == 3) {
                     callback = motion->callback24;

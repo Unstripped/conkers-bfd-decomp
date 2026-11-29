@@ -31,7 +31,7 @@ typedef struct Game128790Locals {
     Vec3f result94;
 } Game128790Locals;
 
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
 void func_150FEC28(void *, s32, void *, void *, void *, s32, s32);
 extern Vec3f D_800A1D30;
@@ -55,7 +55,7 @@ void func_150FB324(u8 *arg0, s32 arg1, s32 arg2) {
         locals.outputs[1] = &locals.result88;
         locals.outputs[2] = &locals.result7C;
         locals.buffer = *(s32 *)(arg0 + 0x1D4) + 0x380;
-        func_15145EA4((s32 *)locals.inputs, (s32 *)locals.outputs,
+        matrixTransformOffsets((s32 *)locals.inputs, (s32 *)locals.outputs,
                       locals.buffer, 3);
         locals.result7C.x -= locals.result88.x;
         locals.result7C.y -= locals.result88.y;

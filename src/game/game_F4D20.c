@@ -178,13 +178,13 @@ void func_150C7C90(GameF4D20State7C90 *arg0) {
     *entry &= ~0xFFF;
     *entry |= angle;
 }
-/* Call context: func_15083E90: unique active project prototype */
-void * func_15083E90(u8);
+/* Call context: findActorByUniqueId: unique active project prototype */
+void * findActorByUniqueId(u8);
 
 void func_150C7D7C(void *arg0) {
     void *temp_v0;
 
-    temp_v0 = func_15083E90(0xCU);
+    temp_v0 = findActorByUniqueId(0xCU);
     *(s16 *)((u8 *)arg0 + 0x10) = (s16) (s32) (*(f32 *)((u8 *)temp_v0 + 0x14) - 30.0f);
     *(s16 *)((u8 *)arg0 + 0x12) = (s16) (s32) (*(f32 *)((u8 *)temp_v0 + 0x18) + 50.0f);
     *(s16 *)((u8 *)arg0 + 0x14) = (s16) (s32) (*(f32 *)((u8 *)temp_v0 + 0x1C) + 30.0f);

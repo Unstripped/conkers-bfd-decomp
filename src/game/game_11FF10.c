@@ -20,9 +20,9 @@ typedef struct Game11FF10Actor {
 } Game11FF10Actor;
 
 void func_10010630(u16, void *, s32, s16, u16);
-void func_15060F28(u8 *, s32);
+void actorDestroy(u8 *, s32);
 void func_1507CD64(void *, s32);
-void *func_15083E90(u8);
+void *findActorByUniqueId(u8);
 struct Blood36C3CActor;
 void func_15136C3C(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
 void func_15145A50(u8 *);
@@ -52,7 +52,7 @@ loop:
                 index = (resource - placedObjects) / 160;
                 if (*(s32 *)(D_800DBF94 + index * 4) & 1) {
                     if (D_800CC40C != 0) {
-                        func_15060F28((u8 *)(D_800CC40C * 0x32C - 81200 + (u32)&actors), 0);
+                        actorDestroy((u8 *)(D_800CC40C * 0x32C - 81200 + (u32)&actors), 0);
                     }
                     D_800CC49A = 0;
                     func_15136C3C(&actors, 0, 0, 1, 1, 0, 0xFF, 1);
@@ -63,7 +63,7 @@ loop:
                     goto loop;
                 }
             }
-            actor = func_15083E90(0xE);
+            actor = findActorByUniqueId(0xE);
             if (actor != 0) {
                 i = actor->scroll;
             } else {
@@ -99,7 +99,7 @@ void func_150F2C8C(void *arg0) {
     packet.field5 = 0;
     packet.fieldC = 0;
     packet.value = 0.0f;
-    temp_v0 = func_15149130(0x12C, -1, 0x5C, -1, 0, 0x44, 0x10, 0xFF, 1);
+    temp_v0 = effectTimedCreate(0x12C, -1, 0x5C, -1, 0, 0x44, 0x10, 0xFF, 1);
     if (temp_v0 != 0) {
         func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0x10);
     }
@@ -174,7 +174,7 @@ typedef struct Game11FF10Owner {
 } Game11FF10Owner;
 
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
-void func_15145EA4(f32 **, f32 **, s32, s32);
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 s32 func_15146078(void *, void *, void *);
 f32 func_150ADA68(void);
 extern u8 D_800C35EA;
@@ -230,7 +230,7 @@ void func_150F2D14(Game11FF10Owner *arg0) {
                     srcs[1] = &D_800A195C;
                     dsts[0] = &spawn.position1C.x;
                     dsts[1] = &dir.x;
-                    func_15145EA4(srcs, dsts, target->field1D4 + 0x3C0, 2);
+                    matrixTransformOffsets(srcs, dsts, target->field1D4 + 0x3C0, 2);
                     dir.x -= spawn.position1C.x;
                     dir.y -= spawn.position1C.y;
                     dir.z -= spawn.position1C.z;
@@ -283,7 +283,7 @@ void func_150F3194(s32 arg0, s32 arg1, u8 arg2) {
 void func_150F31D4(s32 arg0, s32 arg1, u8 arg2) {
     func_15169850(arg1, (s32) arg2, arg0 + 0x110, arg0 + 0x114, arg0);
 }
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
@@ -298,7 +298,7 @@ s32 func_150F3214(u8 *owner) {
         *(s32 *)(link + 0x1D4) == 0) {
         return 0;
     }
-    func_15143134(&D_800A1950, (f32 *)(owner + 0x34), (s32)((u32)*(s32 *)(link + 0x1D4) + 0x3C0U));
+    matrixTransformOffset(&D_800A1950, (f32 *)(owner + 0x34), (s32)((u32)*(s32 *)(link + 0x1D4) + 0x3C0U));
     scale = *(f32 *)(slot + 0x10) * sqrtf(*(f32 *)(slot + 8));
     *(f32 *)(owner + 0x30) = scale;
     *(f32 *)(owner + 0x2C) = scale;

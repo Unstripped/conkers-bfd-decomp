@@ -737,7 +737,7 @@ typedef struct Game13F9D0Pivot {
 } Game13F9D0Pivot;
 
 void func_15048190(f32 (*)[4], f32, f32, f32, f32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A7A48(void *, void *, void *);
 
 void func_15114348(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
@@ -766,25 +766,25 @@ void func_15114348(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     if (((Game13F9D0Pivot *)placedObjects)[arg0].angleX != 0.0f) {
         /* Double literals needed: 1.0f/0.0f reuse the axes constants (CURRENT 345). */
         func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].angleX, 1.0, 0.0, 0.0);
-        func_150A7960(matrix, axes[1][0], axes[1][1], axes[1][2], &axes[1][0], &axes[1][1], &axes[1][2]);
-        func_150A7960(matrix, axes[2][0], axes[2][1], axes[2][2], &axes[2][0], &axes[2][1], &axes[2][2]);
+        matrixTransformPoint(matrix, axes[1][0], axes[1][1], axes[1][2], &axes[1][0], &axes[1][1], &axes[1][2]);
+        matrixTransformPoint(matrix, axes[2][0], axes[2][1], axes[2][2], &axes[2][0], &axes[2][1], &axes[2][2]);
     }
     if (((Game13F9D0Pivot *)placedObjects)[arg0].angleZ != 0.0f) {
         func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].angleZ, axes[2][0], axes[2][1], axes[2][2]);
-        func_150A7960(matrix, axes[1][0], axes[1][1], axes[1][2], &axes[1][0], &axes[1][1], &axes[1][2]);
-        func_150A7960(matrix, axes[0][0], axes[0][1], axes[0][2], &axes[0][0], &axes[0][1], &axes[0][2]);
+        matrixTransformPoint(matrix, axes[1][0], axes[1][1], axes[1][2], &axes[1][0], &axes[1][1], &axes[1][2]);
+        matrixTransformPoint(matrix, axes[0][0], axes[0][1], axes[0][2], &axes[0][0], &axes[0][1], &axes[0][2]);
     }
     if (((Game13F9D0Pivot *)placedObjects)[arg0].angleY != 0.0f) {
         func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].angleY, axes[1][0], axes[1][1], axes[1][2]);
-        func_150A7960(matrix, axes[0][0], axes[0][1], axes[0][2], &axes[0][0], &axes[0][1], &axes[0][2]);
-        func_150A7960(matrix, axes[2][0], axes[2][1], axes[2][2], &axes[2][0], &axes[2][1], &axes[2][2]);
+        matrixTransformPoint(matrix, axes[0][0], axes[0][1], axes[0][2], &axes[0][0], &axes[0][1], &axes[0][2]);
+        matrixTransformPoint(matrix, axes[2][0], axes[2][1], axes[2][2], &axes[2][0], &axes[2][1], &axes[2][2]);
     }
     func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].spinX, axes[0][0], axes[0][1], axes[0][2]);
     func_15048190(rotation, ((Game13F9D0Pivot *)placedObjects)[arg0].spinZ, axes[2][0], axes[2][1], axes[2][2]);
     func_150A7A48(matrix, rotation, matrix);
     func_15048190(rotation, ((Game13F9D0Pivot *)placedObjects)[arg0].spinY, axes[1][0], axes[1][1], axes[1][2]);
     func_150A7A48(matrix, rotation, matrix);
-    func_150A7960(matrix, dx, dy, dz, &rx, &ry, &rz);
+    matrixTransformPoint(matrix, dx, dy, dz, &rx, &ry, &rz);
     rx = ((Game13F9D0Pivot *)placedObjects)[arg0].origin[0] + (rx - dx);
     ry = ((Game13F9D0Pivot *)placedObjects)[arg0].origin[1] + (ry - dy);
     rz = ((Game13F9D0Pivot *)placedObjects)[arg0].origin[2] + (rz - dz);

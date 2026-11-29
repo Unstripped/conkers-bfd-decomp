@@ -42,12 +42,12 @@ void func_15010880(void) {
     tmp.unk0 = 0;
     tmp.unk4 = scenePointTable + 0xEA0;
     tmp.unk8 = scenePointTable + 0xED4;
-    temp_v0 = func_15149130(300, -1, 94, -1, 0, 0, 12, 255, 1);
+    temp_v0 = effectTimedCreate(300, -1, 94, -1, 0, 0, 12, 255, 1);
     if (temp_v0 != 0) {
         func_10022EC0(&temp_v0->unk28, &tmp, 12);
     }
     if ((*((u8 *)gameFlags + 0x12) & 0x40) != 0) {
-        func_15149130(5, 9, -1, -1, 1, 0, 0, 255, 1);
+        effectTimedCreate(5, 9, -1, -1, 1, 0, 0, 255, 1);
     }
 }
 typedef struct Game3DC30PositionBlock {

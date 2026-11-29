@@ -19,7 +19,7 @@
 
 void func_150DA484(void *arg0);
 void func_100111C8(s32 arg0, u16 arg1);
-void func_15145740(void *arg0, void *arg1, void *arg2, void *arg3, f32 arg4);
+void actorGetFacingBasis(void *arg0, void *arg1, void *arg2, void *arg3, f32 arg4);
 extern f32 D_800A0B40;
 extern f32 D_800A0B44;
 extern u8 multiplayerActive;
@@ -33,7 +33,7 @@ void func_150D8B10(void *arg0, void *arg1) {
 void func_150D8B3C(void *arg0, void *arg1) {
     Vec3f first;
     Vec3f second;
-    func_15145740(arg0, &first, &second, arg1,
+    actorGetFacingBasis(arg0, &first, &second, arg1,
                   (multiplayerActive != 0) ? D_800A0B40 : D_800A0B44);
 }
 typedef struct Game105FC0Spawn {

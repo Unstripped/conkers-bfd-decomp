@@ -3,14 +3,14 @@
 #define PROTO_GAME_GAME_1765E0_H
 #include "types.h"
 struct Game1765E0Effect;
-#ifndef PROTO_SKIP_func_15149130
-void *func_15149130(s16, s8, s8, s8, u8, u8, s32, u8, s32);
+#ifndef PROTO_SKIP_effectTimedCreate
+void *effectTimedCreate(s16, s8, s8, s8, u8, u8, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151491F4
-void *func_151491F4(s16, s8, s8, u8, u8, s32, u8, s32);
+#ifndef PROTO_SKIP_effectTimedCreateNoDraw
+void *effectTimedCreateNoDraw(s16, s8, s8, u8, u8, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15149264
-void func_15149264(struct Game1765E0Effect *);
+#ifndef PROTO_SKIP_effectTimedUpdate
+void effectTimedUpdate(struct Game1765E0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_15149318
 void func_15149318(u8 *);

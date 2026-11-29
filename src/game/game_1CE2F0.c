@@ -7,8 +7,8 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_151A1010
- * - func_151A11E4
- * - func_151A1998
+ * - effectSpawnExpandingBurstParticles
+ * - effectSpawnSphereBurstParticles
  * - func_151A1FB4
  * - func_151A26EC
  * - func_151A2C24
@@ -114,7 +114,7 @@ extern f32 frameDelta;
 f32 func_150ADA68(void);
 void *func_10022EC0(void *, const void *, u32);
 
-void func_151A11E4(u8 *arg0) {
+void effectSpawnExpandingBurstParticles(u8 *arg0) {
     void *result;
     D3QParticle particle;
     D3QRamp ramp;
@@ -288,7 +288,7 @@ void func_151A18DC(void *arg0) {
     packet.value4E = *(s16 *)((u8 *)arg0 + 0x40);
     packet.value50 = *(s16 *)((u8 *)arg0 + 0x42);
     packet.value52 = *(s16 *)((u8 *)arg0 + 0x44);
-    result = func_151491F4(*(s16 *)((u8 *)arg0 + 0x3C), -1, 3, 1, 0,
+    result = effectTimedCreateNoDraw(*(s16 *)((u8 *)arg0 + 0x3C), -1, 3, 1, 0,
                            0x20, *(u8 *)((u8 *)arg0 + 0xC),
                            *(u8 *)((u8 *)arg0 + 1));
     if (result != 0) {
@@ -299,7 +299,7 @@ typedef struct D3QTrailRamp {
     s16 fadeStep, life0, fadeEnd, spanStep, life1, half0, quarter, quarterStep, half2, halfStep;
 } D3QTrailRamp;
 
-void func_151A1998(u8 *arg0) {
+void effectSpawnSphereBurstParticles(u8 *arg0) {
     void *result;
     D3QParticle particle;
     D3QTrailRamp ramp;
@@ -427,7 +427,7 @@ void func_151A1EE8(u8 *arg0) {
     params.fields.values18[3] = *(s16 *)(arg0 + 0x44);
     params.fields.values18[4] = *(s16 *)(arg0 + 0x46);
     params.fields.values18[5] = *(s16 *)(arg0 + 0x48);
-    result = func_151491F4(*(s16 *)(arg0 + 0x3C), -1, 4, 1, 0, 0x24,
+    result = effectTimedCreateNoDraw(*(s16 *)(arg0 + 0x3C), -1, 4, 1, 0, 0x24,
                            *(u8 *)(arg0 + 0xC), *(u8 *)(arg0 + 1));
     if (result != 0) {
         func_10022EC0((void *)(result + 0x28), &params, 0x24);
@@ -659,11 +659,11 @@ void func_151A2B84(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, void *arg
     *(f32 *)((u8 *)arg5 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 4) * temp_fv0);
     *(f32 *)((u8 *)arg5 + 8) = (f32) (*(f32 *)((u8 *)arg0 + 8) * temp_fv0);
 }
-/* Call context: func_15143794: unique active project prototype */
-void func_15143794(s16, s16, f32, void *);
+/* Call context: yawPitchRadiusToVector: unique active project prototype */
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 
 void func_151A2BD0(s32 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, void *arg5) {
-    func_15143794(arg1, arg2, (1.0f - arg4) * arg3, arg5);
+    yawPitchRadiusToVector(arg1, arg2, (1.0f - arg4) * arg3, arg5);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1CE2F0/func_151A2C24.s")
 

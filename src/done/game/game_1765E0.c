@@ -26,7 +26,7 @@ void func_100226F0(void *, s32);
  * clears only bytes +0x14..+0x23. Both kinds share the timer/draw dispatch.
  * arg7 and row are forwarded to the allocator unchanged (row selects the effect list).
  */
-void *func_15149130(s16 initialTimer, s8 expiryCallbackIndex, s8 tickCallbackIndex, s8 drawCallbackIndex,
+void *effectTimedCreate(s16 initialTimer, s8 expiryCallbackIndex, s8 tickCallbackIndex, s8 drawCallbackIndex,
                      u8 flags, u8 callbackSetIndex, s32 extraBytes, u8 arg7, s32 row) {
     Game1765E0EffectHeader *object;
     u8 objectKind;
@@ -53,9 +53,9 @@ void *func_15149130(s16 initialTimer, s8 expiryCallbackIndex, s8 tickCallbackInd
  * Uses draw-callback selector -1 and returns the constructed object, which
  * callers keep. arg6 and row are forwarded unchanged.
  */
-void *func_151491F4(s16 initialTimer, s8 expiryCallbackIndex, s8 tickCallbackIndex, u8 flags, u8 callbackSetIndex,
+void *effectTimedCreateNoDraw(s16 initialTimer, s8 expiryCallbackIndex, s8 tickCallbackIndex, u8 flags, u8 callbackSetIndex,
                     s32 extraBytes, u8 arg6, s32 row) {
-    return func_15149130(initialTimer, expiryCallbackIndex, tickCallbackIndex, -1, flags, callbackSetIndex, extraBytes, arg6, row);
+    return effectTimedCreate(initialTimer, expiryCallbackIndex, tickCallbackIndex, -1, flags, callbackSetIndex, extraBytes, arg6, row);
 }
 typedef struct Game1765E0Effect {
     u8 pad_0[0xD];
@@ -75,7 +75,7 @@ extern void (*D_8008A4E8[])(Game1765E0Effect *);
  * selected tick callback. If negative, the timer permits the expiry callback.
  * Removal requires a negative timer even after any expiry callback and reload.
  */
-void func_15149264(Game1765E0Effect *object) {
+void effectTimedUpdate(Game1765E0Effect *object) {
     s16 timerValue;
     s8 tickCallbackIndex;
     s8 expiryCallbackIndex;
@@ -171,11 +171,11 @@ s32 func_15149490(s32 arg0, Game1765E0DispatchState *state, s16 arg2) {
     }
     return arg0;
 }
-void func_15169260(void *, s32, void *, u8);
+void effectBroadcastMessage(void *, s32, void *, u8);
 extern u8 D_800A5770;
 
 void func_151494E0(void *arg0, u8 arg1) {
-    func_15169260(&D_800A5770, 2, arg0, arg1);
+    effectBroadcastMessage(&D_800A5770, 2, arg0, arg1);
 }
 void func_15169850(s32, u8, s32, s32, s32);
 

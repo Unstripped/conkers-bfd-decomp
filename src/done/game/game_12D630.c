@@ -37,7 +37,7 @@ void func_151001B4(Game12D630Actor *arg0) {
     packet.actor = arg0;
     packet.field4 = arg0->field3B;
     packet.field6 = 0;
-    effect = func_15149130(0x12C, -1, 0x4E, -1, 0, 0x3B, 8, 0xFF, 1);
+    effect = effectTimedCreate(0x12C, -1, 0x4E, -1, 0, 0x3B, 8, 0xFF, 1);
     if (effect != 0) {
         func_10022EC0(effect + 0x28, &packet, sizeof(packet));
     }

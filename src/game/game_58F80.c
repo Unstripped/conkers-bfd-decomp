@@ -1526,7 +1526,7 @@ extern Game58F80Tri *D_800C6070[];
 extern s32 modelStreamBase[];
 extern u16 D_800C5EF8[];
 extern Game58F80Seg *D_800C5C08[];
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 
 void func_1502F490(struct127 *actor, f32 *x, f32 *y, f32 *z, s32 triangle) {
     f32 delta[3];
@@ -1578,7 +1578,7 @@ void func_1502F490(struct127 *actor, f32 *x, f32 *y, f32 *z, s32 triangle) {
             mtx = *(u8 **)((u8 *)actor + 0x1D4);
         }
         for (k = 0; k < 3; k++) {
-            func_150A7960(mtx + (idx[k] << 6), verts[k][0], verts[k][1], verts[k][2],
+            matrixTransformPoint(mtx + (idx[k] << 6), verts[k][0], verts[k][1], verts[k][2],
                           &tri[i][k][0], &tri[i][k][1], &tri[i][k][2]);
         }
     }
@@ -1707,7 +1707,7 @@ extern u8 D_800C3638;
 extern u16 D_800C5A90[];
 extern void *modelDataTable[];
 void func_150837D4(s32, s32, s32);
-void func_1505E650(void *, u16, f32, f32, f32, f32, s32);
+void actorStartAnimation(void *, u16, f32, f32, f32, f32, s32);
 
 /* Semantic role: actor_apply_representation_override.
  * Zero returns; 0xFF clears the override and applies entry zero. Other selectors
@@ -1742,12 +1742,12 @@ void func_1502FBE8(struct127 *actor) {
     if (old != modelDataTable[selection]) {
         if (actor->animationIndex.uh >= D_800C5A90[selection]) {
             actor->animationIndex.uh = 0xFFFF;
-            func_1505E650(actor, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+            actorStartAnimation(actor, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
         } else {
             s32 anim = actor->animationIndex.uh;
 
             actor->animationIndex.uh = 0xFFFF;
-            func_1505E650(actor, anim, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+            actorStartAnimation(actor, anim, 1.0f, 0.0f, 0.0f, 0.0f, 0);
         }
     }
     if (D_800C35EA == 1) {

@@ -18,8 +18,8 @@ extern f32 D_800AA294;
 extern f32 D_800AA298;
 extern f32 D_800AA29C;
 f32 func_150ADA68(void);
-void func_15143794(s16, s16, f32, void *);
-void *func_151DA6F8(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
+void *particleSpawn(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
 
 s32 func_151B0050(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7, s16 arg8, s16 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, u8 arg14) {
     f32 position[3];
@@ -35,13 +35,13 @@ s32 func_151B0050(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s3
     position[1] = arg3;
     position[2] = arg4;
     random_speed = func_150ADA68();
-    func_15143794(arg9, arg8, (random_speed * D_800AA28C) + D_800AA290, velocity);
+    yawPitchRadiusToVector(arg9, arg8, (random_speed * D_800AA28C) + D_800AA290, velocity);
     random_float0 = func_150ADA68();
     random_int0 = func_150ADA20();
     random_int1 = func_150ADA20();
     random_float1 = func_150ADA68();
     random_int2 = func_150ADA20();
-    func_151DA6F8(position, velocity, (random_float0 * 0) + D_800AA294, (s16) ((random_int0 % 20U) + 0x1F), (random_int1 % 101U) + 0x9B, (random_float1 * D_800AA298) + D_800AA29C, (random_int2 & 1) + 3, 1, 1.0f, 1.0f, 0, 0, 0, 0x10, 0xF, 0, arg14, 1);
+    particleSpawn(position, velocity, (random_float0 * 0) + D_800AA294, (s16) ((random_int0 % 20U) + 0x1F), (random_int1 % 101U) + 0x9B, (random_float1 * D_800AA298) + D_800AA29C, (random_int2 & 1) + 3, 1, 1.0f, 1.0f, 0, 0, 0, 0x10, 0xF, 0, arg14, 1);
     return 1;
 }
 typedef struct Game1DD500Impact {
@@ -71,10 +71,10 @@ typedef struct Game1DD500Impact {
     s32 field48;
 } Game1DD500Impact;
 typedef struct Game1DD500Hit { f32 height; u8 geometry[0x20]; } Game1DD500Hit;
-void func_1504715C(void *, void *);
+void collisionHitFromState(void *, void *);
 s32 func_15134070(void *);
-void func_15143134(f32 *, f32 *, s32);
-void func_15153F18(s16 *, void *, s32, s32, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
+void particleBurstEmit(s16 *, void *, s32, s32, s32);
 extern u8 fragmentEffectProfiles[];
 extern f32 D_800AA120;
 extern f32 D_800AA2A0;
@@ -95,14 +95,14 @@ void func_151B01B8(void *arg0, void *arg1) {
     s32 effectProfileIndex;
 
     if ((arg0 != 0) && (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) && ((*(u8 *)((u8 *)arg0 + 0x74) & 0xF) != 0xF)) {
-        func_1504715C(&hit, arg0);
+        collisionHitFromState(&hit, arg0);
         effectProfileIndex = arg1 != 0 ?
             ((*(u8 *)((u8 *)arg1 + 4) == 0x53 || *(u8 *)((u8 *)arg1 + 4) == 0xA5) ?
                 4 : func_15134070(arg1)) : 4;
         if (effectProfileIndex != 0x63) {
             if (fragmentEffectProfiles[effectProfileIndex * 0x10 + 0xE] != 2) {
                 shade = ((s32) *(u16 *)((u8 *)arg0 + 0x7A) >> 8) + 0x40;
-                func_15143134(&D_800AA120, &packet.position[0], *(s32 *)((u8 *)arg0 + 0x1D4) + 0x180);
+                matrixTransformOffset(&D_800AA120, &packet.position[0], *(s32 *)((u8 *)arg0 + 0x1D4) + 0x180);
                 packet.field2C = 0xA;
                 packet.field2E = 0x14;
                 packet.field00 = shade - 0x68;
@@ -130,7 +130,7 @@ void func_151B01B8(void *arg0, void *arg1) {
                 packet.field44 = 0x10;
                 packet.field46 = 0xF;
                 packet.field48 = 0;
-                func_15153F18(&packet.field00, &packet.position[0], (s32) &hit, 0xFF, 1);
+                particleBurstEmit(&packet.field00, &packet.position[0], (s32) &hit, 0xFF, 1);
             }
         }
     }
@@ -229,7 +229,7 @@ void *func_151B09BC(Game1DD500Owner *arg0, u8 *arg1, s16 arg2, u8 arg3, s32 arg4
             packet.nodes[index].next = 0;
         }
     }
-    result = func_151491F4(lifetime, -1, 0x13, timed, 0xF, 0x98, arg3, arg4);
+    result = effectTimedCreateNoDraw(lifetime, -1, 0x13, timed, 0xF, 0x98, arg3, arg4);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x28, &packet, 0x98);
     }
@@ -316,7 +316,7 @@ void func_151B0B88(u8 *arg0) {
 
                 if (node->object != NULL) {
                     node->object->previous = node->object->position;
-                    func_15143134(list->owner->kind == 0x36 ? &D_800AA1DC[i].offset.x : &D_800AA12C[i].offset.x,
+                    matrixTransformOffset(list->owner->kind == 0x36 ? &D_800AA1DC[i].offset.x : &D_800AA12C[i].offset.x,
                                   &node->object->position.x,
                                   list->owner->kind == 0x36 ? (D_800AA1DC[i].joint << 6) + list->owner->transform : (D_800AA12C[i].joint << 6) + list->owner->transform);
                     node->state -= frameTicks;
@@ -395,7 +395,7 @@ void func_151B0B88(u8 *arg0) {
                         motion.field12 = func_150ADA20() % 5 + 4;
                         motion.field13 = func_150ADA20() % 5 + 4;
                         motion.fieldC = (func_150ADA68() * 506.0f + D_800AA2E8) * D_800AA2EC;
-                        func_15143134(&D_800AA12C[index].offset.x, &packet.position.x, (D_800AA12C[index].joint << 6) + list->owner->transform);
+                        matrixTransformOffset(&D_800AA12C[index].offset.x, &packet.position.x, (D_800AA12C[index].joint << 6) + list->owner->transform);
                         packet.direction = packet.position;
                         result = func_1513D524(&packet, 0x11, 0, 0, 0x10, ((func_150ADA20() % 1) ? 1 : 0) | 2, 0x28, arg0[0xC], arg0[1]);
                         head->object = result;
@@ -422,7 +422,7 @@ void func_151B0B88(u8 *arg0) {
         *(s16 *)(arg0 + 0xE) = -1;
     }
 }
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 extern f32 D_800AA2F0;
 extern f32 D_800AA2F4;
@@ -479,7 +479,7 @@ s32 func_151B118C(void *arg0) {
         collisionPosition[0] = x;
         collisionPosition[1] = oldY - *(f32 *)((u8 *)arg0 + 0x30);
         collisionPosition[2] = *(f32 *)((u8 *)arg0 + 0x3C);
-        if (func_15046C80(collisionPosition, 0,
+        if (collisionFindGround(collisionPosition, 0,
                          *(f32 *)((u8 *)arg0 + 0x38) - *(f32 *)((u8 *)arg0 + 0x30),
                          (u8 *)arg0 + 0x78) != 0) {
             effectPosition[0] = collisionPosition[0];

@@ -29,7 +29,7 @@ void func_150C5C9C(void *);
 void func_150F6DB0(void *);
 void func_151CD394(s32);
 void func_151D2718(s16);
-void *func_1505EEF4(s32);
+void *findActorBySpawnIndex(s32);
 void func_150C522C(void);
 void func_150E35DC(s32);
 void func_150EB8C4(void);
@@ -50,7 +50,7 @@ s32 func_1509D780(s32 arg0, u8 *arg1) {
         func_151616D0(0x29, 0x18, 0);
         return;
     case 36:
-        temp_v0 = func_1505EEF4(*(s32 *)(arg1 + 4) & 0xFFF);
+        temp_v0 = findActorBySpawnIndex(*(s32 *)(arg1 + 4) & 0xFFF);
         if (temp_v0 != 0) {
             func_150F6DB0(temp_v0);
         }
@@ -73,7 +73,7 @@ s32 func_1509D780(s32 arg0, u8 *arg1) {
         func_150B3DD0();
         return;
     case 9:
-        temp_v0 = func_1505EEF4(*(s32 *)(arg1 + 4) & 0xFFF);
+        temp_v0 = findActorBySpawnIndex(*(s32 *)(arg1 + 4) & 0xFFF);
         if (temp_v0 == 0) {
             return 0;
         }
@@ -122,7 +122,7 @@ s32 func_1509D8FC(s32 arg0, s32 arg1, GameCA630Input *arg2) {
     switch (arg0) {
     case 0x34:
         if (arg1 == 3) {
-            func_15197A7C(func_1505EEF4(arg2->object & 0xFFF));
+            func_15197A7C(findActorBySpawnIndex(arg2->object & 0xFFF));
             return;
         }
     default:

@@ -145,7 +145,7 @@ s32 func_150C5B88(void *arg0) {
     *(f32 *)((u8 *)arg0 + 0x2C) = *(f32 *)((u8 *)*temp_v1 + 0x1C);
     return 1;
 }
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 
 s32 func_150C5BD4(void *arg0) {
     u8 *temp_t0;
@@ -166,7 +166,7 @@ s32 func_150C5BD4(void *arg0) {
         *(f32 *)((u8 *)arg0 + 0x28) = *(f32 *)((u8 *)*(void **)temp_v0 + 0x18);
         *(f32 *)((u8 *)arg0 + 0x2C) = *(f32 *)((u8 *)*(void **)temp_v0 + 0x1C);
     } else {
-        func_15143134((f32 *)((u8 *)temp_v0 + 8), (f32 *)((u8 *)arg0 + 0x24),
+        matrixTransformOffset((f32 *)((u8 *)temp_v0 + 8), (f32 *)((u8 *)arg0 + 0x24),
                       (s32)((u8 (*)[0x40])temp_t0)[*(u8 *)((u8 *)temp_v0 + 5)]);
     }
     return 1;

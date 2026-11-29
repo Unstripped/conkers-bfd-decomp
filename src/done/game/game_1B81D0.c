@@ -298,7 +298,7 @@ typedef struct Game1B81D0Ground {
 } Game1B81D0Ground;
 
 f32 func_150ADA68(void);
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 
 void func_1518B2A8(f32 *arg0, f32 arg1, f32 arg2, s32 arg3, u16 arg4, s32 arg5, u8 arg6) {
@@ -360,7 +360,7 @@ void func_1518B2A8(f32 *arg0, f32 arg1, f32 arg2, s32 arg3, u16 arg4, s32 arg5, 
             particle.field30 = arg0[2] - byteAngleSin(angle - 0x40) * spread;
             particle.field40 = 25.0f - func_150ADA68() * 50.0f;
             particle.field44 = 25.0f - func_150ADA68() * 50.0f;
-            if (func_15046C80(&particle.field28, 0, -10000.0f, &ground) != 0) {
+            if (collisionFindGround(&particle.field28, 0, -10000.0f, &ground) != 0) {
                 particle.field62 = 2;
                 spawned = func_15132A4C(&particle, 3, 0xFF, 4, arg6, 0);
                 if (spawned != NULL) {

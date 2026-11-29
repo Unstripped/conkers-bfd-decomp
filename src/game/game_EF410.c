@@ -725,10 +725,10 @@ void func_15059C84(void *);
 void func_1505A770(void *);
 void func_15058898(u8 *, s32);
 void func_1505B5F8(u8 *, f32);
-void func_1505E650(void *, s32, f32, f32, f32, f32, s32);
+void actorStartAnimation(void *, s32, f32, f32, f32, f32, s32);
 void func_1507C324(void *, void *);
 void func_1508B20C(f32, f32, f32, f32);
-void func_15060F28(u8 *, s32);
+void actorDestroy(u8 *, s32);
 void func_1506AC8C(void *, s32, void *);
 extern u8 multiplayerActive;
 extern s32 frameTicks;
@@ -781,7 +781,7 @@ void func_150C3230(u8 *arg0) {
     } else {
         index = 0;
     }
-    func_1505E650(arg0, index & 0xFFFF, 0.0f, 0.0f, 0.0f, 0.0f, 0);
+    actorStartAnimation(arg0, index & 0xFFFF, 0.0f, 0.0f, 0.0f, 0.0f, 0);
     index = arg0[0x65];
     if (index != 0) {
         func_1507C324(arg0, index * 0x32C - 0x32C + actors);
@@ -825,7 +825,7 @@ void func_150C3230(u8 *arg0) {
                 reason = 0xB;
             }
             func_1506AC8C(arg0, reason, &release);
-            func_15060F28(arg0, 1);
+            actorDestroy(arg0, 1);
         }
     }
 }
@@ -837,7 +837,7 @@ void func_1505A3A8(f32, void *, f32, f32, u8);
 void func_15056B08(u8 *);
 void func_150562FC(u8 *);
 void func_15059140(u8 *);
-s32 func_1505A630(f32, f32, s32);
+s32 yawFromXZDelta(f32, f32, s32);
 u8 func_150599C8(u8 *, u8, u16);
 void func_15052490(void *, u16, f32, f32);
 void func_1506E5FC(void);
@@ -910,7 +910,7 @@ void func_150C3574(u8 *arg0) {
     }
     arg0[0x87] *= 2;
     if (dist > 0.5f && arg0[0x13D] == 0) {
-        *(u16 *)(arg0 + 0x78) = func_1505A630(*(f32 *)(arg0 + 0x14) - *(f32 *)(arg0 + 0x2C),
+        *(u16 *)(arg0 + 0x78) = yawFromXZDelta(*(f32 *)(arg0 + 0x14) - *(f32 *)(arg0 + 0x2C),
                                               *(f32 *)(arg0 + 0x34) - *(f32 *)(arg0 + 0x1C), 0);
     }
     angle = *(u16 *)(arg0 + 0x78);
@@ -956,7 +956,6 @@ void func_150C3574(u8 *arg0) {
     }
 }
 void func_15059140(u8 *);
-void func_15060F28(u8 *, s32);
 void func_1506AC8C(void *, s32, void *);
 void func_150C1660(f32, f32, f32, u8);
 void func_150C3D5C(u8 *);
@@ -1010,7 +1009,7 @@ void func_150C3994(u8 *arg0) {
         arg0[0x107] != 0 || arg0[0x1CA] == 0) {
         func_150C3D5C(arg0);
         func_10010630(0x93, arg0, 0x7D00, 0xC8, 0x9C4);
-        func_15060F28(arg0, 1);
+        actorDestroy(arg0, 1);
     }
 }
 s32 func_150C3D48(s32 arg0) {
@@ -1027,7 +1026,7 @@ void func_10004074(void *);
 void func_151EF040(s32, s32 *);
 void func_151709B4(s32, s32, s32, s32, f32, u8, s32);
 void func_15171200(s32, s32, f32, f32, f32, f32, f32, f32, f32, s32, s32, f32, u8, s32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_1516D99C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 extern f32 D_800A0338;
 
@@ -1069,6 +1068,6 @@ void func_150C3D5C(u8 *arg0) {
     position[0] = *(f32 *)(arg0 + 0x14);
     position[1] = *(f32 *)(arg0 + 0x18);
     position[2] = *(f32 *)(arg0 + 0x1C);
-    func_151602C0(&light.type, position, func_150ADA20() % 52U + 40,
+    lightEffectCreate(&light.type, position, func_150ADA20() % 52U + 40,
                    255, 255, 90, 255, 0, 0, 255, 1);
 }

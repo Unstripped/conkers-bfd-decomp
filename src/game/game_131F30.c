@@ -109,7 +109,7 @@ typedef struct Game104C44State {
 typedef struct Game104C44Pair { f32 x, z; } Game104C44Pair;
 struct Game133190Object;
 struct Game133190Object *func_15105CE0(Game104C44Beam *, s32, u8, s32);
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 s32 func_1000FD38();
 s32 D_1000EF40();
 f32 func_150ADA68(void);
@@ -149,14 +149,14 @@ void func_15104C44(u8 *arg0) {
                 beam.axis0.y = state->position.y + state->height - 180.0f;
                 do {
                     random = func_150ADA20();
-                    func_15143874((s16)(random & 0xFF), (func_150ADA68() * 0.5f + 0.5f) * state->radius, &point.x, &point.z);
+                    yawRadiusToXZOffset((s16)(random & 0xFF), (func_150ADA68() * 0.5f + 0.5f) * state->radius, &point.x, &point.z);
                     point.x += state->position.x;
                     point.z += state->position.z;
-                    if (func_15046C80(&point.x, 0, state->position.y, &state->contactHeight) != 0) {
+                    if (collisionFindGround(&point.x, 0, state->position.y, &state->contactHeight) != 0) {
                         random = func_150ADA20();
-                        func_15143874((s16)(random & 0xFF), func_150ADA68() * 220.0f, &first.x, &first.z);
+                        yawRadiusToXZOffset((s16)(random & 0xFF), func_150ADA68() * 220.0f, &first.x, &first.z);
                         random = func_150ADA20();
-                        func_15143874((s16)(random & 0xFF), func_150ADA68() * 220.0f, &second.x, &second.z);
+                        yawRadiusToXZOffset((s16)(random & 0xFF), func_150ADA68() * 220.0f, &second.x, &second.z);
                         beam.axis0.x = state->position.x + first.x;
                         beam.contact.x = point.x;
                         beam.axis0.z = state->position.z + first.z;
@@ -426,7 +426,7 @@ typedef struct Game131F30Motion {
 } Game131F30Motion;
 
 void func_151432BC(void *, f32 *, f32 *, f32 *, f32 *);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_1515C2F0(void *, void *, s32, s32, u8, s32);
 
 void func_151058B4(void *arg0) {
@@ -475,7 +475,7 @@ void func_151058B4(void *arg0) {
                 func_151432BC(handle->shape, &spawn.position.x, &spawn.position.z, &upper, &lower);
                 spawn.lifetime = func_150ADA20() % 31U + 0x1E;
                 motion.size = func_150ADA68() * 10.13f + 7.3999996f;
-                func_15143794(func_150ADA20() & 0xFF, func_150ADA20() % 22U - 0x36,
+                yawPitchRadiusToVector(func_150ADA20() & 0xFF, func_150ADA20() % 22U - 0x36,
                               func_150ADA68() * 20.0f + 30.0f, &motion.velocity);
                 motion.spread = func_150ADA68() * 1.4860001f + -3.048f;
                 func_1515C2F0(&spawn, NULL, (s32)m, 0,

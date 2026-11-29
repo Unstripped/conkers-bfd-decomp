@@ -14,7 +14,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_15141A7C
- * - func_15145740
+ * - actorGetFacingBasis
  * - func_15145AD8
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -276,7 +276,7 @@ void func_15141E38(void *actor, s32 handlerIndex) {
         packet.id = handlerIndex;
         packet.owner = actor;
         packet.flag = *(u8 *)((u8 *)actor + 0x3B);
-        created = func_15149130((s16)*(s32 *)((u8 *)D_8008A0B4 + handlerIndex * 8 + 4), -1, -1, -1,
+        created = effectTimedCreate((s16)*(s32 *)((u8 *)D_8008A0B4 + handlerIndex * 8 + 4), -1, -1, -1,
                                1, 0x32, 0xC, 0xFF, 1);
         if (created != 0) {
             func_10022EC0(created + 0x28, &packet, 0xC);
@@ -349,7 +349,7 @@ s32 func_151420F8(s32 actorAddress) {
     }
     return 1;
 }
-void func_15153F18(s16 *, void *, s32, s32, s32);
+void particleBurstEmit(s16 *, void *, s32, s32, s32);
 extern f32 D_800A5470;
 extern f32 D_800A5474;
 
@@ -408,7 +408,7 @@ void func_15142180(u8 effectKind, void *position, s32 hitParam, f32 scaleA, f32 
     packet.field40 = 0.0f;
     packet.field48 = hitParam;
     packet.field3C = effectKind;
-    func_15153F18(&packet.field00, &packet.position, 0, 0xFF, 1);
+    particleBurstEmit(&packet.field00, &packet.position, 0, 0xFF, 1);
 }
 s32 func_151422C0(s32 unused0, void *unused1, s32 low, s32 high, void *unused4, s32 unused5) {
     return (high + low) >> 1;
@@ -455,8 +455,8 @@ f32 byteAngleSin(u8 angle) {
     }
     return -D_8009A220[index];
 }
-/* Call context: func_15083E90: unique active project prototype */
-void * func_15083E90(u8);
+/* Call context: findActorByUniqueId: unique active project prototype */
+void * findActorByUniqueId(u8);
 
 void *func_15142444(u8 playerId, void *actor) {
     void *target;
@@ -473,7 +473,7 @@ void *func_15142444(u8 playerId, void *actor) {
         }
         return 0;
     }
-    target = func_15083E90(playerId);
+    target = findActorByUniqueId(playerId);
     if ((target != 0) && (*(s32 *)((u8 *)target + 0x1D4) != 0)) {
         return target;
     }
@@ -776,7 +776,7 @@ s32 func_1514306C(s32 source, s32 index, s32 subIndex, u8 mode) {
     }
     return value;
 }
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151EFEB8(void *, s32);
 extern s32 D_800DCA00;
 extern s32 D_800DCA04;
@@ -784,7 +784,7 @@ extern f32 D_800DCA08;
 extern f32 D_800DCA0C;
 extern f32 D_800DCA10;
 
-void func_15143134(f32 *offset, f32 *result, s32 matrix) {
+void matrixTransformOffset(f32 *offset, f32 *result, s32 matrix) {
     D_800DCA00 = 1;
     if (offset != 0 && (offset[0] != 0.0f || offset[1] != 0.0f || offset[2] != 0.0f)) {
         D_800DCA00 = 2;
@@ -797,13 +797,13 @@ void func_15143134(f32 *offset, f32 *result, s32 matrix) {
             D_800DCA00 = 3;
             D_800DCA04 = matrix;
             func_151EFEB8(transform, matrix);
-            func_150A7960(transform, offset[0], offset[1], offset[2],
+            matrixTransformPoint(transform, offset[0], offset[1], offset[2],
                           &result[0], &result[1], &result[2]);
             D_800DCA00 = 4;
         } else {
             D_800DCA00 = 5;
             D_800DCA04 = matrix;
-            func_150A7960((void *)matrix, offset[0], offset[1], offset[2],
+            matrixTransformPoint((void *)matrix, offset[0], offset[1], offset[2],
                           &result[0], &result[1], &result[2]);
             D_800DCA00 = 6;
         }
@@ -926,7 +926,7 @@ void func_1514373C(f32 angle, f32 radius, f32 *outSine, f32 *outCosine) {
 }
 /* Call context: byteAngleSin: unique active project prototype */
 
-void func_15143794(s16 yaw, s16 pitch, f32 radius, void *out) {
+void yawPitchRadiusToVector(s16 yaw, s16 pitch, f32 radius, void *out) {
     f32 sinYaw;
     f32 cosYaw;
     f32 sinPitch;
@@ -950,13 +950,13 @@ void func_15143794(s16 yaw, s16 pitch, f32 radius, void *out) {
     *(f32 *)((u8 *)out + 4) = outY;
     *(f32 *)((u8 *)out + 8) = (f32) (horizontal * sinYaw);
 }
-extern void func_15143794(s16 arg0, s16 arg1, f32 arg2, void *arg3);
+extern void yawPitchRadiusToVector(s16 arg0, s16 arg1, f32 arg2, void *arg3);
 
 void func_15143834(s16 yaw, s16 pitch, f32 radius, void *out) {
-    func_15143794(yaw, pitch, radius, out);
+    yawPitchRadiusToVector(yaw, pitch, radius, out);
 }
 
-void func_15143874(s16 yaw, f32 radius, f32 *outCosine, f32 *outSine) {
+void yawRadiusToXZOffset(s16 yaw, f32 radius, f32 *outCosine, f32 *outSine) {
     f32 sine;
     f32 cosine;
     s32 angle;
@@ -1917,8 +1917,8 @@ void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 extern f32 D_800A56B4;
 extern f32 D_800A56B8;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15145740 CURRENT (1849) */
-void func_15145740(Game145740Actor *arg0, Vec3f *arg1,
+#if 0 /* CONKER_DEFERRED_CANDIDATE actorGetFacingBasis CURRENT (1849) */
+void actorGetFacingBasis(Game145740Actor *arg0, Vec3f *arg1,
                    Vec3f *arg2, Vec3f *arg3, f32 arg4) {
     s16 yaw;
     f32 pitch;
@@ -1963,8 +1963,8 @@ void func_15145740(Game145740Actor *arg0, Vec3f *arg1,
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15145740 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_16EE20/func_15145740.s")
+#endif /* CONKER_DEFERRED_CANDIDATE actorGetFacingBasis */
+#pragma GLOBAL_ASM("asm/nonmatchings/game_16EE20/actorGetFacingBasis.s")
 
 /* Call context: func_150484A0: unique active project prototype */
 f32 func_150484A0(f32, f32);
@@ -2090,7 +2090,6 @@ s32 func_15145C90(s32 surfaceIndex) {
     }
     return ((((u8 (*)[0xA0])placedObjects)[surfaceIndex][0x6F] & 0x80) == 0x80) & 0xFF;
 }
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 
 typedef struct Game16EE20Transform {
     f32 values[12];
@@ -2115,7 +2114,7 @@ void func_15145CD0(u8 *params, f32 **inputs, f32 **outputs, s32 count) {
     do {
         in = *src;
         out = *dst;
-        func_150A7960(matrix, in[0], in[1], in[2], out, out + 1, out + 2);
+        matrixTransformPoint(matrix, in[0], in[1], in[2], out, out + 1, out + 2);
         count--;
         src++;
         dst++;
@@ -2130,11 +2129,11 @@ void func_15145DB4(u8 *params, Vec3f *inputs, Vec3f *outputs, s32 count) {
     matrix[3][1] = *(s16 *)(params + 0x12);
     matrix[3][2] = *(s16 *)(params + 0x14);
     for (i = 0; count > 0; i++) {
-        func_150A7960(matrix, inputs[i].x, inputs[i].y, inputs[i].z, &outputs[i].x, &outputs[i].y, &outputs[i].z);
+        matrixTransformPoint(matrix, inputs[i].x, inputs[i].y, inputs[i].z, &outputs[i].x, &outputs[i].y, &outputs[i].z);
         count--;
     }
 }
-void func_15145EA4(f32 **sources, f32 **destinations, s32 matrixAddr, s32 count) {
+void matrixTransformOffsets(f32 **sources, f32 **destinations, s32 matrixAddr, s32 count) {
     f32 *input;
     f32 transform[4][4];
     f32 *output;
@@ -2150,7 +2149,7 @@ void func_15145EA4(f32 **sources, f32 **destinations, s32 matrixAddr, s32 count)
                 input = *inputs;
                 if (input != NULL && (input[0] != 0.0f || input[1] != 0.0f || input[2] != 0.0f)) {
                     output = *outputs;
-                    func_150A7960(transform, input[0], input[1], input[2], output, output + 1, output + 2);
+                    matrixTransformPoint(transform, input[0], input[1], input[2], output, output + 1, output + 2);
                 } else {
                     matrixGetTranslation(matrixAddr, 0, *outputs);
                 }
@@ -2168,7 +2167,7 @@ void func_15145EA4(f32 **sources, f32 **destinations, s32 matrixAddr, s32 count)
                 input = *inputs;
                 if (input != NULL && (input[0] != 0.0f || input[1] != 0.0f || input[2] != 0.0f)) {
                     output = *outputs;
-                    func_150A7960((void *)matrixAddr, input[0], input[1], input[2], output, output + 1, output + 2);
+                    matrixTransformPoint((void *)matrixAddr, input[0], input[1], input[2], output, output + 1, output + 2);
                 } else {
                     matrixGetTranslation(matrixAddr, 0, *outputs);
                 }
@@ -2352,7 +2351,7 @@ typedef struct Game16EE20TransformNode {
 
 s32 func_15031070(void *, void *, s32 *, s32 *);
 void *func_1503195C(void *, s32, s32);
-void func_15145EA4(f32 **, f32 **, s32, s32);
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 
 s32 func_1514654C(u8 *actor, Game16EE20TransformNode *node, s32 index,
                    f32 **inputs, f32 **outputs, s32 count) {
@@ -2390,13 +2389,13 @@ s32 func_1514654C(u8 *actor, Game16EE20TransformNode *node, s32 index,
     } else if (node->transforms != 0) {
         matrix = node->transforms + (drawBufferIndex << 6);
     } else {
-        func_15145EA4(inputs, outputs, (s32)base[node->transformIndex], count);
+        matrixTransformOffsets(inputs, outputs, (s32)base[node->transformIndex], count);
         return 1;
     }
     if (matrix != 0) {
         func_151EFEB8(transform, matrix);
         for (i = 0; i < count; i++) {
-            func_150A7960(transform, inputs[i][0], inputs[i][1], inputs[i][2],
+            matrixTransformPoint(transform, inputs[i][0], inputs[i][1], inputs[i][2],
                           outputs[i], outputs[i] + 1, outputs[i] + 2);
         }
     } else {

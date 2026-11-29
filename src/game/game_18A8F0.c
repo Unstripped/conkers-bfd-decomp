@@ -403,7 +403,7 @@ Game18A8F0SearchEntry *func_1515EB84(s32 x, s32 y, s32 z, s32 mask,
     }
     return 0;
 }
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 f32 sqrtf(f32);
 #pragma intrinsic (sqrtf)
 extern u8 D_800D9C10[];
@@ -461,7 +461,7 @@ void func_1515EC78(u8 *light, s32 slot, u8 *output, s32 x, s32 y,
         position[2] = *(s16 *)(cache + 0x18);
     } else {
         u8 *cache;
-        func_150A7960(D_800D9C10 + (slot << 6),
+        matrixTransformPoint(D_800D9C10 + (slot << 6),
                      (f32)position[0], (f32)position[1], (f32)position[2],
                      transformed, transformed + 1, transformed + 2);
         position[0] = (s32)transformed[0];

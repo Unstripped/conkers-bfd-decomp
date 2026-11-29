@@ -103,7 +103,7 @@ void func_150FC438(Game128D70Actor *arg0, Game128D70Actor *arg1, u8 arg2, u8 arg
     } else {
         owner.otherType = 0xFF;
     }
-    object = func_15149130(0x12C, -1, 0x27, -1, 0, 0x25, 0x20, 0xFF, 1);
+    object = effectTimedCreate(0x12C, -1, 0x27, -1, 0, 0x25, 0x20, 0xFF, 1);
     result = (Game128D70Owner *)((u32)object + 0x28U);
     if (object != 0) {
         func_10022EC0(result, &owner, 0x20);

@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_direct_call_singletons.md
  */
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 void func_151C329C(f32 *, u8, s32);
 
 void func_150F2230(void *arg0, u8 arg1, s32 arg2) {
@@ -20,9 +20,9 @@ void func_150F2230(void *arg0, u8 arg1, s32 arg2) {
     vector[0] = 0.0f;
     vector[1] = 0.0f;
     vector[2] = 0.0f;
-    func_15143874((s16)(func_150ADA20() & 0xFF), 100.0f,
+    yawRadiusToXZOffset((s16)(func_150ADA20() & 0xFF), 100.0f,
                   &vector[0], &vector[2]);
-    func_15143134(&vector[0], &transformed[0],
+    matrixTransformOffset(&vector[0], &transformed[0],
                   *(s32 *)((u8 *)arg0 + 0x1D4) + 0x4C0);
     func_151C329C(&transformed[0], arg1, arg2);
 }

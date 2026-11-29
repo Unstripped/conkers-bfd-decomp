@@ -39,7 +39,7 @@ s32 func_150106D0(Game3DB80Object *arg0) {
     if (temp_v0 == 0) {
         return 1;
     }
-    temp_v0_2 = func_15149130(0x12C, -1, 0x59, -1, 0, 0, 0x10, 0xFF, 0);
+    temp_v0_2 = effectTimedCreate(0x12C, -1, 0x59, -1, 0, 0, 0x10, 0xFF, 0);
     if (temp_v0_2 != 0) {
         func_10022EC0((u8 *)temp_v0_2 + 0x28, &payload, sizeof(payload));
     }

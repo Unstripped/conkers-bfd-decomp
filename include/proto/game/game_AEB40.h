@@ -22,11 +22,11 @@ void func_150832AC(u8 *);
 #ifndef PROTO_SKIP_func_15083384
 void func_15083384(struct GameAEB40CommandState *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15083568
-s32 func_15083568(s32, s32, f32, s32);
+#ifndef PROTO_SKIP_actorStartActionList
+s32 actorStartActionList(s32, s32, f32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150836CC
-void func_150836CC(void *, s32);
+#ifndef PROTO_SKIP_actorStopActionList
+void actorStopActionList(void *, s32);
 #endif
 #ifndef PROTO_SKIP_func_150837D4
 void func_150837D4(s32, s32, s32);
@@ -40,14 +40,14 @@ void func_150839B8(void *, s32, void *);
 #ifndef PROTO_SKIP_func_15083DA0
 s32 func_15083DA0(void);
 #endif
-#ifndef PROTO_SKIP_func_15083E0C
-s32 func_15083E0C(u8);
+#ifndef PROTO_SKIP_findDescriptorIndexById
+s32 findDescriptorIndexById(u8);
 #endif
-#ifndef PROTO_SKIP_func_15083E90
-void *func_15083E90(u8);
+#ifndef PROTO_SKIP_findActorByUniqueId
+void *findActorByUniqueId(u8);
 #endif
-#ifndef PROTO_SKIP_func_15083FB0
-s32 func_15083FB0(u8);
+#ifndef PROTO_SKIP_findActorIndexByUniqueId
+s32 findActorIndexByUniqueId(u8);
 #endif
 #ifndef PROTO_SKIP_func_15084000
 s32 func_15084000(s32);

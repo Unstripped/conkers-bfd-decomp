@@ -24,7 +24,7 @@ void func_15192920(void *arg0) {
     packet.owner = arg0;
     packet.type = *(u8 *)((u8 *)arg0 + 0x3B);
     packet.value = 0.0f;
-    result = func_151491F4(0x23, -1, 0x14, 1, 0x10, 0xC, 0xFF, 1);
+    result = effectTimedCreateNoDraw(0x23, -1, 0x14, 1, 0x10, 0xC, 0xFF, 1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &packet, 0xC);
     }
@@ -106,7 +106,7 @@ void func_151929A4(void *arg0) {
             } else {
                 speed = -20.0f;
             }
-            func_15143874((s16)(*(u16 *)((u8 *)packet->owner + 0x7A) >> 8), speed, &emitter.x, &emitter.z);
+            yawRadiusToXZOffset((s16)(*(u16 *)((u8 *)packet->owner + 0x7A) >> 8), speed, &emitter.x, &emitter.z);
             emitter.x += *(f32 *)((u8 *)packet->owner + 0x14);
             emitter.z += *(f32 *)((u8 *)packet->owner + 0x1C);
             emitter.y = *(f32 *)((u8 *)packet->owner + 0x180) + 20.0f;
@@ -140,7 +140,7 @@ s32 func_15192D48(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
     packet.owner = arg0;
     packet.type = *(u8 *)((u8 *)arg0 + 0x3B);
     packet.value = 0.0f;
-    result = func_151491F4(arg1, -1, 0x18, 1, 0x16, 0xC, (s32)arg2, arg3);
+    result = effectTimedCreateNoDraw(arg1, -1, 0x18, 1, 0x16, 0xC, (s32)arg2, arg3);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &packet, 0xC);
     }

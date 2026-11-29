@@ -34,7 +34,7 @@ void func_10023A10(void *, void *, s32);
 void func_15004A4C(void);
 void func_150A44F0(s32, void *, s32);
 void func_150A7790(void *, s32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A7BC0(void *);
 void func_1511490C(void *, void *);
 void func_1510E7A4(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
@@ -95,7 +95,7 @@ void func_150045C4(s32 arg0) {
                 vertexOffset = 0;
                 if (*(u16 *)(object + 0x16) > 0) {
                     do {
-                        func_150A7960(matrix, *(s16 *)(*(u8 **)(object + 0x28) + vertexOffset + 0), *(s16 *)(*(u8 **)(object + 0x28) + vertexOffset + 2), *(s16 *)(*(u8 **)(object + 0x28) + vertexOffset + 4), &x, &y, &z);
+                        matrixTransformPoint(matrix, *(s16 *)(*(u8 **)(object + 0x28) + vertexOffset + 0), *(s16 *)(*(u8 **)(object + 0x28) + vertexOffset + 2), *(s16 *)(*(u8 **)(object + 0x28) + vertexOffset + 4), &x, &y, &z);
                         vertexIndex++;
                         *(s16 *)(*(u8 **)(object + 0x20) + vertexOffset) = (s32)x;
                         *(s16 *)(*(u8 **)(object + 0x20) + vertexOffset + 2) = (s32)y;

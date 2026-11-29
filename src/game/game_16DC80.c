@@ -291,7 +291,7 @@ typedef struct {
     s32 field_4;
 } Game16DC80Pair;
 
-void func_15169260(s32 *, s32, u8 *, u8);
+void effectBroadcastMessage(s32 *, s32, u8 *, u8);
 extern Game16DC80Pair D_8008A074;
 
 void func_151417C4(u8 arg0, u8 arg1) {
@@ -302,12 +302,12 @@ void func_151417C4(u8 arg0, u8 arg1) {
 
     message.pair = D_8008A074;
     payload[0] = arg0;
-    func_15169260(message.ids, 2, payload, arg1);
+    effectBroadcastMessage(message.ids, 2, payload, arg1);
 }
 s32 func_15141818(s32 arg0, s32 arg1) {
     return 0;
 }
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A8050(void *, f32, f32, f32);
 
 void func_1514182C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
@@ -318,7 +318,7 @@ void func_1514182C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) 
     matrix[3][0] = arg1[0];
     matrix[3][1] = arg1[1];
     matrix[3][2] = arg1[2];
-    func_150A7960(matrix, 0.0f, arg2, 0.0f, (f32 *)(arg0 + 0x34), (f32 *)(arg0 + 0x38), (f32 *)(arg0 + 0x3C));
+    matrixTransformPoint(matrix, 0.0f, arg2, 0.0f, (f32 *)(arg0 + 0x34), (f32 *)(arg0 + 0x38), (f32 *)(arg0 + 0x3C));
     dx = (*(f32 *)(arg0 + 0x34) - arg1[0]) * arg3;
     dy = (*(f32 *)(arg0 + 0x38) - arg1[1]) * arg3;
     dz = (*(f32 *)(arg0 + 0x3C) - arg1[2]) * arg3;

@@ -93,7 +93,7 @@ void *func_150F6DE4(void *arg0) {
         i = (i + 1) & 0xFF;
     } while (i < 2);
     spawn.active = 0;
-    result = func_15149130(300, -1, 0x43, -1, 0, 0x37, 0x78, 255, 1);
+    result = effectTimedCreate(300, -1, 0x43, -1, 0, 0x37, 0x78, 255, 1);
     if (result != 0) {
         target = (Game124260Spawn *)((u8 *)result + 0x28);
         func_10022EC0(target, &spawn, 0x78U);
@@ -170,7 +170,7 @@ typedef struct Game124260Root {
     Game124260Spawn state;
 } Game124260Root;
 
-void func_15145740(void *, void *, void *, void *, f32);
+void actorGetFacingBasis(void *, void *, void *, void *, f32);
 void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
 extern f32 D_800D9A50[3];
 extern f32 D_800A1BB4, D_800A1BB8;
@@ -199,7 +199,7 @@ void func_150F706C(Game124260Root *arg0) {
         work.position.x = owner->position.x;
         work.position.y = owner->position.y + 46.0f;
         work.position.z = owner->position.z;
-        func_15145740(owner, D_800D9A50, 0, 0, 0.0f);
+        actorGetFacingBasis(owner, D_800D9A50, 0, 0, 0.0f);
         D_800D9A50[0] *= D_800A1BB4;
         D_800D9A50[1] *= D_800A1BB4;
         D_800D9A50[2] *= D_800A1BB4;

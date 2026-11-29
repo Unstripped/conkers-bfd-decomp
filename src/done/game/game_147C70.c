@@ -63,7 +63,7 @@ void func_1511A7C0(Game147C70State *arg0) {
     }
 }
 void *func_10003C40(s32, s32, s32, s32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_1511490C(void *, void *);
 void func_1511A494(void *, void *, void *);
 f32 sqrtf(f32);
@@ -196,9 +196,9 @@ void func_1511A838(Game147C70State *arg0) {
             if (output->field_1E != 0) {
                 offsetY = values[i] * scales[i];
             }
-            func_150A7960(matrix, vertices->ob[0] + offsetX, vertices->ob[1] + offsetY, vertices->ob[2] + offsetZ, &x, &y, &z);
+            matrixTransformPoint(matrix, vertices->ob[0] + offsetX, vertices->ob[1] + offsetY, vertices->ob[2] + offsetZ, &x, &y, &z);
         } else {
-            func_150A7960(matrix, vertices->ob[0], vertices->ob[1], vertices->ob[2], &x, &y, &z);
+            matrixTransformPoint(matrix, vertices->ob[0], vertices->ob[1], vertices->ob[2], &x, &y, &z);
         }
         list->ob[0] = x;
         list->ob[1] = y;

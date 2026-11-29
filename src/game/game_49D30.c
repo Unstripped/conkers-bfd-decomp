@@ -501,7 +501,7 @@ void func_1501DE18(s32);
 s32 func_100127D0(void);
 void func_151F2BA8(void);
 void *findOwnedActor(void *, s32);
-void func_15060F28(u8 *, s32);
+void actorDestroy(u8 *, s32);
 void func_1000E17C(void);
 extern u8 D_800C35A9;
 extern u8 D_800C35C4;
@@ -525,7 +525,7 @@ void func_1501DF04(s32 set) {
     }
     found = findOwnedActor(actors, 0);
     if (found != 0) {
-        func_15060F28(found, 0);
+        actorDestroy(found, 0);
     }
     retry = D_800C3C99;
     func_1501DE18(set);
@@ -730,7 +730,7 @@ void func_1501E540(s32 set) {
         D_800C3668[set] = 0;
     }
 }
-void *func_15083E90(u8);
+void *findActorByUniqueId(u8);
 extern Game49D30Selection *D_800C35F0[];
 
 void func_1501E73C(s32 set) {
@@ -741,7 +741,7 @@ void func_1501E73C(s32 set) {
     for (i = 0; i < D_800C363A[set]; i++) {
         entry = (u8 *)D_800C35F0[set] + i * 8;
         if (*(u16 *)entry == 2) {
-            obj = func_15083E90(entry[2]);
+            obj = findActorByUniqueId(entry[2]);
             if (obj == NULL) {
                 continue;
             }
@@ -1267,7 +1267,6 @@ typedef struct Game49D30Object {
 } Game49D30Object;
 
 void func_1507E7E4(void *, u8, u8, s32, s32);
-void *func_15083E90(u8);
 
 void func_150222E0(s32 index, s32 set) {
     Game49D30Object *object;
@@ -1277,7 +1276,7 @@ void func_150222E0(s32 index, s32 set) {
     if (D_800C35C8[set][index] != 0) {
         selection = &D_800C35F0[set][index];
         if (selection->kind == 2) {
-            object = (Game49D30Object *)func_15083E90(selection->actor);
+            object = (Game49D30Object *)findActorByUniqueId(selection->actor);
             if (object != 0) {
                 object->field_6C = 0;
                 object->field_6D = 0;
@@ -1295,10 +1294,10 @@ void func_150222E0(s32 index, s32 set) {
         }
     }
 }
-void func_1505E650(u8 *, s32, f32, f32, f32, f32, s32);
-u8 *func_1505EEF4(s32);
+void actorStartAnimation(u8 *, s32, f32, f32, f32, f32, s32);
+u8 *findActorBySpawnIndex(s32);
 void func_15082A44(void *, s32, s32, s32, s32);
-s32 func_15083E0C(u8);
+s32 findDescriptorIndexById(u8);
 void func_1502225C(s32, s32);
 extern u8 *actorDescriptors;
 extern u8 D_800D2100;
@@ -1311,9 +1310,9 @@ void func_15022398(s32 index, s32 set) {
     if (D_800C35C8[set][index] != 0) {
         if (D_800C35F0[set][index].kind == 2) {
             kind = D_800C35F0[set][index].actor;
-            id = func_15083E0C(kind);
+            id = findDescriptorIndexById(kind);
             if (id != -1) {
-                actor = func_1505EEF4(id);
+                actor = findActorBySpawnIndex(id);
                 if (actor != NULL) {
                     if (actor[5] == 3) {
                         if (D_800C35F0 != &D_800C35F0[set]) {
@@ -1327,9 +1326,9 @@ void func_15022398(s32 index, s32 set) {
                     }
                 } else if (id < D_800D2100) {
                     func_15082A44(actorDescriptors + id * 0x30, id, 0, set, 0);
-                    actor = func_1505EEF4(id);
+                    actor = findActorBySpawnIndex(id);
                     if (actor != NULL) {
-                        func_1505E650(actor, 0, 0.0f, 0.0f, 0.0f, 0.0f, 1);
+                        actorStartAnimation(actor, 0, 0.0f, 0.0f, 0.0f, 0.0f, 1);
                         func_1502225C((actor - actors) / 0x32C, set);
                     }
                 }
@@ -1338,7 +1337,6 @@ void func_15022398(s32 index, s32 set) {
     }
 }
 void func_1502178C(void *, s32, s32);
-void *func_15083E90(u8);
 
 void func_15022528(s32 set) {
     s32 i;
@@ -1353,7 +1351,7 @@ void func_15022528(s32 set) {
             continue;
         }
         if (D_800C35F0[set][i].kind == 2) {
-            actor = func_15083E90(D_800C35F0[set][i].actor);
+            actor = findActorByUniqueId(D_800C35F0[set][i].actor);
             if (actor != NULL) {
                 func_1502178C(actor, set, i);
             }
@@ -1441,7 +1439,6 @@ void func_15022848(s32 set) {
         D_800C3638 = 1;
     }
 }
-void func_15060F28(u8 *, s32);
 
 void func_150228E4(s32 set) {
     s32 i;
@@ -1454,7 +1451,7 @@ void func_150228E4(s32 set) {
     for (i = 0; i < count; i++) {
         actor = ((u8 (*)[0x32C])actors)[*(set * 0x19 + D_800C3518 + i)];
         if (*(s32 *)actor != 0) {
-            func_15060F28(actor, 0);
+            actorDestroy(actor, 0);
             count = *countp;
         }
     }
@@ -1711,7 +1708,6 @@ typedef struct Game49D30Actor235DC {
 } Game49D30Actor235DC;
 
 void func_1507F640(void);
-void *func_15083E90(u8);
 void *func_1508F060(void *, u8 *);
 extern f32 D_80096A1C;
 extern u8 D_800C35AA;
@@ -1725,7 +1721,7 @@ void func_150235DC(s32 arg0) {
 
     *(s32 *)((u8 *)actors + 0x25C) &= ~0x200;
     if (D_800C35AA == 0) {
-        actor = (Game49D30Actor235DC *)func_15083E90(1);
+        actor = (Game49D30Actor235DC *)findActorByUniqueId(1);
         if (actor != 0) {
             currentActorIndex = (s8)(((u8 *)actor - actors) / 0x32C);
             playerData = actor->field31C;

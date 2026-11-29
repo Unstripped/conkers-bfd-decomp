@@ -70,7 +70,7 @@ s32 func_1501374C(u8 *arg0) {
     return 1;
 }
 void *func_10022EC0(void *, const void *, u32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A8050(f32 *, f32, f32, f32);
 extern u8 D_1000EF40[];
 extern f32 D_80096640;
@@ -108,12 +108,12 @@ s32 func_15013778(u8 *arg0) {
         packet.position[1] = (f32)*(s16 *)(arg0 + 2);
         packet.position[2] = (f32)*(s16 *)(arg0 + 4);
         func_150A8050((f32 *)matrix, *(f32 *)(arg0 + 0xC), *(f32 *)(arg0 + 0x10), 0.0f);
-        func_150A7960(matrix, 0.0f, packet.height, 0.0f,
+        matrixTransformPoint(matrix, 0.0f, packet.height, 0.0f,
                       &packet.direction[0], &packet.direction[1], &packet.direction[2]);
         packet.direction[0] *= inverse;
         packet.direction[1] *= inverse;
         packet.direction[2] *= inverse;
-        result = (s32)func_15149130(0x12C, -1, 0x19, -1, 0, 0x17, 0x34, 0xFF, 0);
+        result = (s32)effectTimedCreate(0x12C, -1, 0x19, -1, 0, 0x17, 0x34, 0xFF, 0);
         if (result != 0) {
             func_10022EC0((void *)(result + 0x28), &packet, 0x34);
         }
@@ -235,7 +235,7 @@ s32 func_150139AC(u8 *arg0) {
     } else {
         packet.sound = 0;
     }
-    template = func_151491F4(0x12C, -1, 6, 0, 0xA, 0x70, 0xFF, 0);
+    template = effectTimedCreateNoDraw(0x12C, -1, 6, 0, 0xA, 0x70, 0xFF, 0);
     if (template != NULL) {
         func_10022EC0((u8 *)template + 0x28, &packet, 0x70);
     }
@@ -446,7 +446,7 @@ void func_15014094(void *arg0) {
     func_1510F800(0);
     sp40 = func_1510FD20(*(s16 *)((u8 *)arg0 + 0), *(s16 *)((u8 *)arg0 + 4), arg0);
     sp60 = 0;
-    temp_v0 = func_15149130(0x12C, -1, 0x21, -1, 0, 0, 0x34, 0xFF, 1);
+    temp_v0 = effectTimedCreate(0x12C, -1, 0x21, -1, 0, 0, 0x34, 0xFF, 1);
     if (temp_v0 != 0) {
         func_10022EC0((void *)(temp_v0 + 0x28), &sp34, 0x34);
     }
@@ -490,7 +490,7 @@ s32 func_15014220(void *arg0) {
     packet.active = 1;
     packet.owner = arg0;
     packet.value = 0.0f;
-    temp_v0 = func_15149130(0x12C, -1, 0x26, -1, 0, 0x24, 0xC, 0xFF, 0);
+    temp_v0 = effectTimedCreate(0x12C, -1, 0x26, -1, 0, 0x24, 0xC, 0xFF, 0);
     if (temp_v0 != 0) {
         func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0xC);
     }
@@ -550,7 +550,7 @@ s32 func_150142EC(Game40490CallbackState *arg0) {
     packet.x = low1;
     packet.y = high1;
     packet.zero = 0.0f;
-    first = (u32)func_15149130(0x12C, -1, 0x29, -1, 0, 0, 0x18, 0xFF, 0);
+    first = (u32)effectTimedCreate(0x12C, -1, 0x29, -1, 0, 0, 0x18, 0xFF, 0);
     if (first != 0) {
         func_10022EC0((void *)(first + 0x28), &packet, 0x18);
     }
@@ -581,7 +581,7 @@ s32 func_150144B8(u8 *arg0) {
         return 1;
     }
     func_150A8050(scratch.matrix, *(f32 *)(arg0 + 0xC), *(f32 *)(arg0 + 0x10), 0.0f);
-    func_150A7960(scratch.matrix, 0.0f, 100.0f, 0.0f, &scratch.direction[0], &scratch.direction[1], &scratch.direction[2]);
+    matrixTransformPoint(scratch.matrix, 0.0f, 100.0f, 0.0f, &scratch.direction[0], &scratch.direction[1], &scratch.direction[2]);
     func_15145974(scratch.direction, &packet.angleX, &packet.angleY);
     packet.angleX *= 0.017453292f;
     packet.angleY *= 0.017453292f;
@@ -599,7 +599,7 @@ s32 func_150144B8(u8 *arg0) {
     packet.height = (f32)*(s16 *)(arg0 + 8) * packet.inverse;
     packet.arc = func_150484A0((f32)*(s16 *)(arg0 + 6), (f32)*(s16 *)(arg0 + 8));
     packet.factor = (f32)((*(u32 *)(arg0 + 0x1C) >> 16) & 0xFFU) * 0.00390625f * 0.7853982f;
-    value = (u32)func_15149130(0x12C, -1, 0x2A, -1, 0, 0, 0x38, 0xFF, 0);
+    value = (u32)effectTimedCreate(0x12C, -1, 0x2A, -1, 0, 0, 0x38, 0xFF, 0);
     if (value != 0) {
         func_10022EC0((void *)((u32)value + 0x28U), &packet, 0x38);
     }
@@ -668,14 +668,14 @@ s32 func_1501474C(void *arg) {
     packet.bytes[1] = (*(u32 *)(arg0 + 0x18) >> 8) & 0xFF;
     packet.bytes[2] = (*(u32 *)(arg0 + 0x18) >> 16) & 0xFF;
     packet.bytes[3] = (*(u32 *)(arg0 + 0x18) >> 24) & 0xFF;
-    result = func_15149130(0x12C, -1, 0x2C, -1, 0, 0, 0x40, 0xFF, 0);
+    result = effectTimedCreate(0x12C, -1, 0x2C, -1, 0, 0, 0x40, 0xFF, 0);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x28, &packet, 0x40);
     }
     return 1;
 }
 u32 func_10024770(void);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_800A0938[][3];
 
 typedef struct Game40490LightDescriptor {
@@ -724,12 +724,12 @@ s32 func_15014B60(u8 *arg0) {
         light.mode = -1;
         light.lifetime = 0x12C;
         light.field4 = 0;
-        packet.lights[i] = (void *)func_151602C0((u8 *)&light, lightPosition, 5,
+        packet.lights[i] = (void *)lightEffectCreate((u8 *)&light, lightPosition, 5,
                                                  (currentLevel == 0x40) ? 0xFF : D_800A0938[i][0],
                                                  (currentLevel == 0x40) ? 0 : D_800A0938[i][1],
                                                  (currentLevel == 0x40) ? 0 : D_800A0938[i][2], 0xFF, 0, 0, 0xFF, 0);
     }
-    result = func_15149130(0x12C, -1, 0x2E, -1, 0, 0x29, 0x48, 0xFF, 0);
+    result = effectTimedCreate(0x12C, -1, 0x2E, -1, 0, 0x29, 0x48, 0xFF, 0);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x28, &packet, 0x48);
     } else {
@@ -794,7 +794,7 @@ s32 func_15014F6C(struct134 *arg0) {
     p.mtx[3][0] = (f32) arg0->unk0;
     p.mtx[3][1] = (f32) (s16) arg0->unk2;
     p.mtx[3][2] = (f32) arg0->unk4;
-    v0 = func_15149130(0x12C, -1, 0x31, -1, 0, 0x2A, 0x54, 0xFF, 0);
+    v0 = effectTimedCreate(0x12C, -1, 0x31, -1, 0, 0x2A, 0x54, 0xFF, 0);
     if (v0 != 0) {
         func_10022EC0((u8 *) v0 + 0x28, &p, 0x54);
     }
@@ -851,7 +851,7 @@ s32 func_15015104(u8 *arg0) {
     }
     packet.valueC = flag2 | flag1;
     packet.value10 = 0;
-    result = func_15149130(0x12C, -1, -1, -1, 0, 0x2C, 0x14, 0xFF,
+    result = effectTimedCreate(0x12C, -1, -1, -1, 0, 0x2C, 0x14, 0xFF,
                            0);
     if (result != 0) {
         func_10022EC0((void *)(result + 0x28), &packet, 0x14);
@@ -897,7 +897,7 @@ s32 func_150151D4(u8 *arg0) {
     packet.constant20 = D_800966B4;
     func_1510F800(0);
     packet.value44 = func_1510FD20(*(s16 *)(arg0 + 0), *(s16 *)(arg0 + 4), arg0);
-    result = func_15149130(0x12C, -1, 0x3C, -1, 0, 0x2D, 0x48, 0xFF, 0);
+    result = effectTimedCreate(0x12C, -1, 0x3C, -1, 0, 0x2D, 0x48, 0xFF, 0);
     if (result != 0) {
         func_10022EC0((void *)(result + 0x28), &packet, sizeof(packet));
     }
@@ -967,7 +967,7 @@ void func_15015354(void *arg0) {
     matrix[13] = origin.y;
     matrix[14] = origin.z;
     do {
-        func_150A7960(matrix, corners[index].x, corners[index].y, corners[index].z,
+        matrixTransformPoint(matrix, corners[index].x, corners[index].y, corners[index].z,
                      &packet.corners[index].x, &packet.corners[index].y, &packet.corners[index].z);
         index++;
     } while (index < 4);
@@ -986,7 +986,7 @@ void func_15015354(void *arg0) {
     func_1510F800(0);
     packet.region = func_1510FD20(*(s16 *)arg0, *(s16 *)((u8 *)arg0 + 4));
     packet.zero = 0;
-    result = func_15149130(300, -1, 0x3D, -1, 0, 0x2E, sizeof(packet), 0xFF, 0);
+    result = effectTimedCreate(300, -1, 0x3D, -1, 0, 0x2E, sizeof(packet), 0xFF, 0);
     if (result != 0) {
         func_10022EC0((void *)(result + 0x28), &packet, sizeof(packet));
     }
@@ -1004,7 +1004,7 @@ s32 func_15015644(void *arg0, void *arg1) {
     func_1510F800(0);
     packet.index = func_1510FD20(*(s16 *)((u8 *)arg0 + 0), *(s16 *)((u8 *)arg0 + 4), arg0);
     packet.flag = 0;
-    temp_v0 = func_15149130(0x12C, -1, 0x44, -1, 0, 0x2F, 0x10, 0xFF, 0);
+    temp_v0 = effectTimedCreate(0x12C, -1, 0x44, -1, 0, 0x2F, 0x10, 0xFF, 0);
     if (temp_v0 != 0) {
         func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0x10);
     }
@@ -1047,7 +1047,7 @@ s32 func_150156F4(u8 *arg0) {
     matrix[3][0] = (f32)*(s16 *)(arg0 + 0);
     matrix[3][1] = (f32)*(s16 *)(arg0 + 2);
     matrix[3][2] = (f32)*(s16 *)(arg0 + 4);
-    func_150A7960(matrix, 0.0f, (f32)*(s16 *)(arg0 + 8), 0.0f,
+    matrixTransformPoint(matrix, 0.0f, (f32)*(s16 *)(arg0 + 8), 0.0f,
                   &points[1].x, &points[1].y, &points[1].z);
     points[0].x = (f32)*(s16 *)(arg0 + 0);
     points[0].y = (f32)*(s16 *)(arg0 + 2);

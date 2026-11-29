@@ -839,15 +839,15 @@ void func_1514DC98(struct127 *actor) {
     actor->hiddenPartMask |= 0x710;
 }
 
-s32 func_15083568(s32, s32, f32, s32);
+s32 actorStartActionList(s32, s32, f32, s32);
 
 /* Descriptive role: actor_request_attachment_actions_35_and_68.
  * Evidence: docs/evidence/assets/naming/model_resource_role_names.md.
  */
 void func_1514DCAC(struct127 *parentActor) {
     parentActor->unk9C = 0x6000;
-    func_15083568((s32)parentActor, ACTION_SELECTOR_35, 1.0f, 0);
-    func_15083568((s32)parentActor, ACTION_SELECTOR_68, 1.0f, 0);
+    actorStartActionList((s32)parentActor, ACTION_SELECTOR_35, 1.0f, 0);
+    actorStartActionList((s32)parentActor, ACTION_SELECTOR_68, 1.0f, 0);
 }
 void func_1514DCF4(struct127 *actor) {
     struct126 *playerData;
@@ -856,7 +856,7 @@ void func_1514DCF4(struct127 *actor) {
     if (playerData != 0) {
         playerData->unk94 = 1;
     }
-    func_15083568((s32)actor, 0x17, 1.0f, 0);
+    actorStartActionList((s32)actor, 0x17, 1.0f, 0);
 }
 void func_1514DD2C(void *actor) {
     func_1514DCAC(actor);
@@ -913,7 +913,7 @@ void func_1514DE94(s32 actor) {
 
     func_15160CDC(actor, 0xC, D_800A58AC, D_800A58B8, D_800A5E04,
                   2, 0x12C, 0xFF, 0xFF, 0xFF, 0xFF, 0, 1, 1, 0xFF, 1);
-    effect = (void *)func_15083568(actor, 0x3C, 1.0f, 0);
+    effect = (void *)actorStartActionList(actor, 0x3C, 1.0f, 0);
     if (D_800BE9B4 == 0) {
         *(s32 *)((u8 *)effect + 0x38) = 0x960;
     }
@@ -922,10 +922,10 @@ void func_1514DE94(s32 actor) {
                            0xFF, 1);
     actorAddEffect((s32)effect, actor, 0x19);
 }
-/* Call context: func_15083FB0: unique active project prototype */
+/* Call context: findActorIndexByUniqueId: unique active project prototype */
 
 void func_1514DFD0(struct127 *actor) {
-    actor->linkedActorSlot = func_15083FB0(9U) + 1;
+    actor->linkedActorSlot = findActorIndexByUniqueId(9U) + 1;
     actor->unk101 |= 0x34;
 }
 extern f32 D_800A5E08;
@@ -1735,7 +1735,7 @@ void func_1514F3CC(struct127 *actor) {
     packet.actor = actor;
     packet.type = actor->unique_id;
     packet.value = 0.0f;
-    object = func_15149130(0x12C, -1, 0x3A, -1, 0, 0x2B, 0xC, 0xFF, 1);
+    object = effectTimedCreate(0x12C, -1, 0x3A, -1, 0, 0x2B, 0xC, 0xFF, 1);
     if (object != 0) {
         func_10022EC0((u8 *)object + 0x28, &packet, 0xC);
     }

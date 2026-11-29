@@ -46,7 +46,7 @@ typedef struct GameA9260Character {
     u8 pad21E[0x10E];
 } GameA9260Character;
 
-f32 func_1506AD30(void *, f32, u8);
+f32 actorRunEventTimeline(void *, f32, u8);
 extern f32 frameDelta;
 extern s32 frameTicks;
 extern u8 D_800BEA0C;
@@ -101,7 +101,7 @@ void func_1507BDB0(GameA9260Anim *arg0, f32 arg1, GameA9260Character *arg2, s32 
     }
     changed = 0;
     if (arg2 != NULL && (D_800C35EA[arg3] != 1 || D_800C365E[arg3] != 0)) {
-        result = func_1506AD30(currentActor, time, 0);
+        result = actorRunEventTimeline(currentActor, time, 0);
         if (result != 0.0f) {
             time = result;
         }
@@ -176,7 +176,7 @@ void func_1507BDB0(GameA9260Anim *arg0, f32 arg1, GameA9260Character *arg2, s32 
     }
     if (arg2 != NULL) {
         if (changed) {
-            func_1506AD30(currentActor, arg0->time, 0);
+            actorRunEventTimeline(currentActor, arg0->time, 0);
         }
         arg2->animTime = arg0->time;
     }

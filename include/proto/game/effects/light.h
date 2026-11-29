@@ -6,8 +6,8 @@ struct GameLightDescriptor;
 struct Light237;
 struct LightEffectActor;
 struct LightEntry;
-#ifndef PROTO_SKIP_func_151602C0
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_lightEffectCreate
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516037C
 void *func_1516037C(struct GameLightDescriptor *, s32, s32, u8, s32);

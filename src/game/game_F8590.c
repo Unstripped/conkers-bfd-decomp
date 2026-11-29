@@ -11,9 +11,9 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void func_15143134(f32 *, f32 *, s32);
-s32 func_15046C80(f32 *, u16, f32, void *);
-void func_1504715C(void *, void *);
+void matrixTransformOffset(f32 *, f32 *, s32);
+s32 collisionFindGround(f32 *, u16, f32, void *);
+void collisionHitFromState(void *, void *);
 extern f32 D_800A05E0;
 extern f32 D_800A05EC;
 
@@ -35,15 +35,15 @@ s32 func_150CB0E0(f32 *arg0, void *arg1, s32 arg2, u8 arg3) {
     } else {
         var_a2 = *(s32 *)((u8 *)arg1 + 0x1D4) + 0xBC0;
     }
-    func_15143134(var_a0, arg0, var_a2);
+    matrixTransformOffset(var_a0, arg0, var_a2);
     if (arg2 == 0) {
         return 1;
     }
     position[0] = arg0[0];
     position[1] = arg0[1] + 100.0f;
     position[2] = arg0[2];
-    func_1504715C((void *)arg2, arg1);
-    return func_15046C80(position, 0, arg0[1] - 500.0f, (void *)arg2);
+    collisionHitFromState((void *)arg2, arg1);
+    return collisionFindGround(position, 0, arg0[1] - 500.0f, (void *)arg2);
 }
 s32 func_150CB1E0(s32 arg0, s32 arg1) {
     return 0xB;
@@ -205,7 +205,7 @@ s32 func_150CB7CC(void *arg0) {
     }
     return 1;
 }
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 
 typedef struct GameF8590EffectPacket {
     f32 field0;
@@ -277,7 +277,7 @@ s32 func_150CB800(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field4 = D_800A0604;
     random = func_150ADA20();
     fraction = func_150ADA68();
-    func_15143794(((s16 *)&arg8)[1], (s16)((random % 36U) - 0x37),
+    yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16)((random % 36U) - 0x37),
                  ((fraction * 200.0f) + 200.0f) * D_800A0608, &packet.field34);
     packet.field40 = ((func_150ADA68() * 300.0f) + -149.0f) * D_800A060C;
     packet.field48 = ((func_150ADA68() * 300.0f) + -149.0f) * D_800A0610;
@@ -388,7 +388,7 @@ s32 func_150CBABC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.size1 = size;
     sp24 = func_150ADA20();
     fraction = func_150ADA68();
-    func_15143794(((s16 *)&arg8)[1], (s16) ((sp24 % 26U) - 0x19), ((fraction * 500.0f) + 1000.0f) * D_800A0628, &packet.direction);
+    yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16) ((sp24 % 26U) - 0x19), ((fraction * 500.0f) + 1000.0f) * D_800A0628, &packet.direction);
     packet.flags58 = 0xE05;
     packet.field54 = 0.0f;
     if (func_150ADA20() & 1) {

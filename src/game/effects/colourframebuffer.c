@@ -169,11 +169,11 @@ typedef struct {
 } ColourFramebufferArgs;
 
 extern ColourFramebufferArgs D_800A6670;
-void func_15169260(ColourFramebufferArgs *, s32, s32, u8);
+void effectBroadcastMessage(ColourFramebufferArgs *, s32, s32, u8);
 
 void func_15160274(s32 arg0, u8 arg1) {
     ColourFramebufferArgs sp1C;
 
     sp1C = D_800A6670;
-    func_15169260(&sp1C, 1, arg0, arg1);
+    effectBroadcastMessage(&sp1C, 1, arg0, arg1);
 }

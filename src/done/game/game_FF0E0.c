@@ -28,7 +28,7 @@ typedef struct {
 } GameFF0E0Motion;
 
 void func_150A8050(void *, f32, f32, f32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 extern f32 D_800A08F0[][3];
 extern f32 frameDelta;
@@ -52,7 +52,7 @@ void func_150D1C30(u8 *arg0) {
                 f32 pointZ, pointY, pointX;
                 f32 fraction;
 
-                func_150A7960(matrix, D_800A08F0[index][0], D_800A08F0[index][1],
+                matrixTransformPoint(matrix, D_800A08F0[index][0], D_800A08F0[index][1],
                               D_800A08F0[index][2], &targetX, &targetY, &targetZ);
                 if (func_150AC9C0(state->position[0], state->position[1], state->position[2],
                                   targetX, targetY, targetZ, NULL, NULL,

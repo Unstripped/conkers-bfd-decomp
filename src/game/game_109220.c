@@ -131,7 +131,7 @@ typedef struct Game109220Spawn {
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
-void *func_15083E90(u8);
+void *findActorByUniqueId(u8);
 extern u8 D_800903C8[];
 extern u8 D_80090414[];
 
@@ -252,7 +252,7 @@ void *func_150DBD70(u8 arg0) {
     case 2:
     case 3:
     case 4: {
-        void *actor = func_15083E90(6);
+        void *actor = findActorByUniqueId(6);
 
         if (actor == 0) {
             return 0;

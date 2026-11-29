@@ -11,7 +11,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 void *func_1503195C(void *, s32, s32);
 s32 func_1514654C(void *, s32, s32, void **, void **, s32);
 
@@ -47,7 +47,7 @@ s32 func_15102D90(void *arg0) {
             return 0;
         }
     } else {
-        func_15145EA4((s32 *)sources, (s32 *)targets,
+        matrixTransformOffsets((s32 *)sources, (s32 *)targets,
                       *(s32 *)(link + 8) + *(s32 *)(owner + 0x1D4), 2);
     }
     link[0x14] |= 1;

@@ -1245,7 +1245,7 @@ void func_15169070(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
 void func_1516968C(void *, u8 *, u8);
 
 
-void func_15169260(s32 *arg0, s32 arg1, u8 *arg2, u8 arg3) {
+void effectBroadcastMessage(s32 *arg0, s32 arg1, u8 *arg2, u8 arg3) {
     s32 row;
     s32 i;
     Game1944C0Node *node;

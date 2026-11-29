@@ -329,8 +329,8 @@ void func_15087DCC(s32 index, s32 arg1) {
         }
     }
 }
-/* Call context: func_1505A630: unique active project prototype */
-s32 func_1505A630(f32, f32, s32);
+/* Call context: yawFromXZDelta: unique active project prototype */
+s32 yawFromXZDelta(f32, f32, s32);
 
 void func_15087E54(s32 index, u8 *actor) {
     s32 angle;
@@ -340,7 +340,7 @@ void func_15087E54(s32 index, u8 *actor) {
 
     if (pathProgressEntries != 0) {
         entry = (void *)((index * 0x84) + pathProgressEntries);
-        angle = (func_1505A630(*(f32 *)((u8 *)entry + 0x10), *(f32 *)((u8 *)entry + 0xC), 0) + 0x4000);
+        angle = (yawFromXZDelta(*(f32 *)((u8 *)entry + 0x10), *(f32 *)((u8 *)entry + 0xC), 0) + 0x4000);
         targetAngle = angle;
         delta = targetAngle - *(u16 *)((u8 *)actor + 0x76);
         if (delta & 0x8000) {
@@ -360,7 +360,7 @@ void func_15087EF0(s32 index, u8 *actor) {
 
     if (pathProgressEntries != 0) {
         entry = (u8 *)((index * 0x84) + pathProgressEntries);
-        baseAngle = func_1505A630(*(f32 *)(entry + 0x10), *(f32 *)(entry + 0xC), 0);
+        baseAngle = yawFromXZDelta(*(f32 *)(entry + 0x10), *(f32 *)(entry + 0xC), 0);
         if (D_800D23A8 == 0) {
             if (*(f32 *)entry < 0.5f) {
                 angle = (baseAngle + 0x4A00) & 0xFFFF;
@@ -395,7 +395,7 @@ void func_15087FEC(s32 index, s32 arg1) {
         *(f32 *)(entry + 4) = (f32) ((f32) arg1 * 0.00390625f);
     }
 }
-s32 func_1507BB28(s32, s32);
+s32 actorFindScript(s32, s32);
 extern s8 currentActorIndex;
 extern void *currentActor;
 extern u16 D_800D18A0;
@@ -415,7 +415,7 @@ s32 func_1508802C(u8 *entry, u8 *actor, s32 scriptId) {
     *(s8 *)(actor + 0x232) = scriptId;
     currentActor = actor;
     currentActorIndex = *(s8 *)(entry + 0x31);
-    *(s32 *)(actor + 0x218) = func_1507BB28(0, scriptId);
+    *(s32 *)(actor + 0x218) = actorFindScript(0, scriptId);
     *(s16 *)(actor + 0x21C) = 0;
     *(u8 *)(actor + 0x125) = 0xFF;
     *(s8 *)(entry + 0x30) = 2;
@@ -977,7 +977,7 @@ void func_15088D58(GameB4080SearchActor *actor) {
         actor->field14 = func_150498A4(xs, 0, entry->phase8, &x_derivative);
         actor->field18 = func_150497E0(ys, 0, entry->phase8);
         actor->field1C = func_150498A4(zs, 0, entry->phase8, &z_derivative);
-        angle = wrapDegrees((f32)(func_1505A630(entry->direction10, entry->directionC, 0) + 0x8000) * 0.005493164f);
+        angle = wrapDegrees((f32)(yawFromXZDelta(entry->direction10, entry->directionC, 0) + 0x8000) * 0.005493164f);
         actor->angle40 = angle;
         rotation = (s32)(short)(s32)(angle * D_8009DA04) - 0x4000;
         actor->rotation7A = rotation;
@@ -1725,7 +1725,7 @@ typedef struct GameB4080SightActor {
     GameB4080SightInner *inner;
 } GameB4080SightActor;
 
-void *func_1505EEF4(s32);
+void *findActorBySpawnIndex(s32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *,
                   f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 f32 func_15086D94(f32, f32, f32, f32, f32);
@@ -1753,8 +1753,8 @@ void func_1508C1A4(s32 fromIndex, s32 toIndex) {
 
     seen = 0;
     blocked = 0;
-    from = func_1505EEF4(fromIndex & 0xFFFF0FFF);
-    to = func_1505EEF4(toIndex & 0xFFFF0FFF);
+    from = findActorBySpawnIndex(fromIndex & 0xFFFF0FFF);
+    to = findActorBySpawnIndex(toIndex & 0xFFFF0FFF);
     if (from != NULL && to != NULL) {
         x0 = from->x;
         z0 = from->z;

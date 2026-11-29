@@ -27,8 +27,8 @@ typedef struct Game1C02A0Particle {
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_15130374(void *, u8, s32, u8, s32);
-void func_15143134(f32 *, f32 *, s32);
-void func_15143794(s16, s16, f32, void *);
+void matrixTransformOffset(f32 *, f32 *, s32);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 f32 func_150ADA68(void);
 extern f32 D_800A8194;
 extern f32 D_800A8198;
@@ -97,9 +97,9 @@ void func_15192DF0(void *arg0) {
                 packet.duration = (func_150ADA20() % 11U) + 0x1E;
                 packet.color1[3] = (func_150ADA20() % 101U) + 0x64;
                 packet.size0 = packet.size1 = func_150ADA68() * 150.0f + 100.0f;
-                func_15143134(offset, packet.position, *(s32 *)(*(u8 **)data + 0x1D4) + 0x40);
+                matrixTransformOffset(offset, packet.position, *(s32 *)(*(u8 **)data + 0x1D4) + 0x40);
                 random = func_150ADA20();
-                func_15143794(angle, (s16)((random % 28U) - 0x19),
+                yawPitchRadiusToVector(angle, (s16)((random % 28U) - 0x19),
                               func_150ADA68() * D_800A81A4 * D_800A81A8, packet.direction);
                 packet.flags58 &= ~0xC0;
                 if (func_150ADA20() & 1) {

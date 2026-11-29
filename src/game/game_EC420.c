@@ -129,7 +129,7 @@ void func_15114D24(void *, s32, s32, s16, s32, s32);
 void func_15114F04(s32, s32, s32);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A7A48(void *, void *, void *);
 void func_150A7DA0(void *, f32, f32, f32);
 void func_15043F6C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
@@ -234,7 +234,7 @@ void func_150BF21C(Game150BF21CObj *arg0) {
     src = arg0->src;
     dst = arg0->dst[drawBufferIndex];
     for (i = 0; i < arg0->count; i++) {
-        func_150A7960(mtx1, src->x, src->y, src->z, &spE8, &spE4, &spE0);
+        matrixTransformPoint(mtx1, src->x, src->y, src->z, &spE8, &spE4, &spE0);
         dst->x = spE8;
         dst->y = spE4;
         dst->z = spE0;
@@ -242,10 +242,10 @@ void func_150BF21C(Game150BF21CObj *arg0) {
         dst++;
     }
 }
-void func_15060F28(u8 *, s32);
+void actorDestroy(u8 *, s32);
 void func_150825C0(s32, s32);
-s32 func_15083E0C(u8);
-void *func_15083E90(u8);
+s32 findDescriptorIndexById(u8);
+void *findActorByUniqueId(u8);
 void func_1511B51C(void *);
 extern s32 D_800902B8;
 extern f32 D_800A0124, D_800A0128, D_800A012C, D_800A0130;
@@ -263,7 +263,7 @@ void func_150BF760(u8 *arg0) {
         if (*(void **)(arg0 + 0x124) == 0) {
             *(void **)(arg0 + 0x124) = func_15195FB0((struct CharacterFlamethrowerDispatch *)arg0, D_800902B8, 1, -1, 0, 0, -8);
         }
-        actor = func_15083E90(0x14);
+        actor = findActorByUniqueId(0x14);
         mode = arg0[0x73] & 3;
         if (actor != 0) {
             motion = *(f32 **)(actor + 0x2D0);
@@ -275,10 +275,10 @@ void func_150BF760(u8 *arg0) {
                 *(f32 *)(arg0 + 0xA8) = -func_15047D60(ratio * D_800A0124 * D_800A0128) * 10.0f;
             }
             if (actor == 0) {
-                index = func_15083E0C(0x14);
+                index = findDescriptorIndexById(0x14);
                 actorDescriptors[index * 0x30 + 2] = 0;
                 func_150825C0(index, 0);
-                actor = func_15083E90(0x14);
+                actor = findActorByUniqueId(0x14);
             }
             if (actor[0x232] != 2) {
                 actor[0x232] = 2;
@@ -286,24 +286,24 @@ void func_150BF760(u8 *arg0) {
             }
         } else if (mode == 3) {
             if (actor != 0 && ratio >= 1.0f) {
-                func_15060F28(actor, 0);
+                actorDestroy(actor, 0);
             }
         } else if (mode == 0) {
             if (ratio >= 0.25f) {
                 *(f32 *)(arg0 + 0xA8) = func_15047D60(ratio * D_800A012C - D_800A012C) * 10.0f;
             }
             if (actor != 0 && ratio >= 1.0f) {
-                func_15060F28(actor, 0);
+                actorDestroy(actor, 0);
             }
         } else if (mode == 1) {
             if (ratio >= 0.25f) {
                 *(f32 *)(arg0 + 0xA8) = func_15047D60(ratio * D_800A0130 - D_800A0130) * 10.0f;
             }
             if (actor == 0) {
-                index = func_15083E0C(0x14);
+                index = findDescriptorIndexById(0x14);
                 actorDescriptors[index * 0x30 + 2] = 0;
                 func_150825C0(index, 0);
-                actor = func_15083E90(0x14);
+                actor = findActorByUniqueId(0x14);
             }
             /* Preserve the null test in the original US routine. */
             if (actor == 0 && actor[0x232] != 3) {

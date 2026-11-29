@@ -153,7 +153,7 @@ void func_151CF844(void *effect, s32 arg1, u8 arg2) {
 f32 func_150ADA68(void);
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
-s32 func_15046C80(Vec3f *, u16, f32, Game71820Hit *);
+s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
 f32 func_15144AA8(s32);
 s32 func_15144B34(s32);
 void *func_10022EC0(void *, const void *, u32);
@@ -183,11 +183,11 @@ void func_151CF898(void *actor, f32 arg1, f32 arg2) {
         position.x = camera[0] - (func_15047D60(angle) * distance);
         position.y = arg1;
         position.z = camera[2] - (func_15047C00(angle) * distance);
-        if (func_15046C80(&position, 0, arg2, &D_800D9860) != 0) {
+        if (collisionFindGround(&position, 0, arg2, &D_800D9860) != 0) {
             position.y = D_800D9860.height;
             effect.position = position;
             effect.extra = 0.0f;
-            result = func_15149130((s16)((func_150ADA20() % 131U) + 0x33), -1, 0x20, -1, 1, 0, 0x10, 0xFF, 1);
+            result = effectTimedCreate((s16)((func_150ADA20() % 131U) + 0x33), -1, 0x20, -1, 1, 0, 0x10, 0xFF, 1);
             if (result != 0) {
                 func_10022EC0((u8 *)result + 0x28, &effect, 0x10);
             }
@@ -229,7 +229,7 @@ void func_151D0058(void *actor, u8 arg1, u8 arg2, s32 arg3) {
     packet.type = (u8)arg1;
     packet.random = (func_150ADA20() % 56U) + 0xC8;
     packet.animation = *(u16 *)((u8 *)actor + 0x84);
-    result = func_15149130(0x12C, -1, 0x61, 4, 0, 0x31, 0x10, arg2, arg3);
+    result = effectTimedCreate(0x12C, -1, 0x61, 4, 0, 0x31, 0x10, arg2, arg3);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &packet, 0x10);
     }
@@ -318,7 +318,7 @@ void func_151D0F60(void *actor, u8 callbackIndex, u8 arg2, s32 arg3) {
     packet.delta = D_800A5480;
     packet.speed = 0.0f;
     packet.callbackIndex = callbackIndex;
-    result = func_15149130(0x12C, -1, 0x5F, -1, 0, 0x48, 0x38, arg2, arg3);
+    result = effectTimedCreate(0x12C, -1, 0x5F, -1, 0, 0x48, 0x38, arg2, arg3);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &packet, 0x38);
     }
@@ -342,7 +342,7 @@ typedef struct {
     s32 field_1D4;
 } Game1FC830State;
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 extern f32 D_800AAF9C[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151D10E4 CURRENT (845) */
@@ -353,7 +353,7 @@ s32 func_151D10E4(s32 arg0, s32 arg1, u8 arg2) {
     if (temp_v0 == 0) {
         return 0;
     }
-    func_15143134((f32 *)((u8 *)D_800AAF9C + (arg2 * 0xC)), (f32 *)arg1, temp_v0);
+    matrixTransformOffset((f32 *)((u8 *)D_800AAF9C + (arg2 * 0xC)), (f32 *)arg1, temp_v0);
     return 1;
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151D10E4 */

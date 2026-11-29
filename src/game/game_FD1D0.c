@@ -147,7 +147,7 @@ struct GameFD1D0Object *func_150CFF10(u8 arg0, u8 *arg1, s16 arg2, s32 arg3,
     packet.field_1C = 0;
     packet.field_20 = 0;
     len1 = func_150CFDB8(arg1) + 1;
-    obj = func_15149130(arg2, -1, -1, 5, 3, 0x47, arg3 + 0x28 + len1 * 2, arg6, arg7);
+    obj = effectTimedCreate(arg2, -1, -1, 5, 3, 0x47, arg3 + 0x28 + len1 * 2, arg6, arg7);
     if (obj != NULL) {
         text = &obj->text;
         func_10022EC0(text, &packet, 0x28);

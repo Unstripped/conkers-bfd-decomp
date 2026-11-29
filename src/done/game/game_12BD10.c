@@ -11,14 +11,14 @@ typedef struct Game12BD10State {
     s32 field1D4;
 } Game12BD10State;
 
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 
 extern u8 D_80088BA0;
 extern s32 D_800A2000;
 
 f32 func_150ADA68(void);
 void func_150FEC28(void *, s32, void *, void *, void *, s32, s32);
-void func_15145740(void *, void *, void *, void *, f32);
+void actorGetFacingBasis(void *, void *, void *, void *, f32);
 void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
 void func_151D5148(void *);
 void *func_151C229C(void *, void *, void *, void *, u8, s32, f32, f32, f32, f32, f32, u8, void *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
@@ -42,7 +42,7 @@ void func_150FE860(Game12BD10State *arg0, u8 arg1, s32 arg2) {
     s32 matrix;
 
     func_151D5148(arg0);
-    func_15145740(arg0, &direction, &right, &up, 0.81100005f);
+    actorGetFacingBasis(arg0, &direction, &right, &up, 0.81100005f);
     if (arg0->field1D4 != 0) {
         s32 sources[3];
         s32 destinations[3];
@@ -54,7 +54,7 @@ void func_150FE860(Game12BD10State *arg0, u8 arg1, s32 arg2) {
         destinations[0] = (s32)&position;
         destinations[1] = (s32)&origin;
         destinations[2] = (s32)&delta;
-        func_15145EA4(sources, destinations, matrix, 3);
+        matrixTransformOffsets(sources, destinations, matrix, 3);
         delta.x -= origin.x;
         delta.y -= origin.y;
         delta.z -= origin.z;
@@ -98,7 +98,7 @@ void func_150FEBC8(Game12BD10State *arg0, s32 arg1, s32 arg2) {
     matrix = arg0->field1D4 + (D_80088BA0 << 6);
     source = (s32) &D_800A2000;
     destination = arg2;
-    func_15145EA4(&source, &destination, matrix, 1);
+    matrixTransformOffsets(&source, &destination, matrix, 1);
 }
 f32 func_150ADA68(void);
 void func_15102B38(s32, u8, s32, s32, f32 *, s32, s32, f32, s32,

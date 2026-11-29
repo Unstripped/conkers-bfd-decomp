@@ -10,7 +10,7 @@ typedef struct Game1F2730PointPair {
     void *points[2];
 } Game1F2730PointPair;
 
-void func_15145740(void *, void *, void *, void *, f32);
+void actorGetFacingBasis(void *, void *, void *, void *, f32);
 s32 func_1514654C(void *, s32, s32, void **, void **, s32);
 void *func_1503195C(void *, s32, s32);
 void func_151C56A4(void *, u8, s32);
@@ -36,7 +36,7 @@ void func_151C5280(void *arg0, u8 arg1, s32 arg2) {
     f32 random1;
 
     if (arg0 != 0) {
-        func_15145740(arg0, &direction, &side, 0, 0.0f);
+        actorGetFacingBasis(arg0, &direction, &side, 0, 0.0f);
         direction.x *= 0.001f;
         direction.y *= 0.001f;
         direction.z *= 0.001f;
@@ -117,7 +117,7 @@ typedef struct {
     s8 zero;
 } Game1F2730Descriptor;
 
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_151C56A4(void *arg0, u8 arg1, s32 arg2) {
     Game1F2730Descriptor descriptor;
@@ -130,7 +130,7 @@ void func_151C56A4(void *arg0, u8 arg1, s32 arg2) {
     position[0] = (s32)*(f32 *)arg0;
     position[1] = (s32)*(f32 *)((u8 *)arg0 + 4);
     position[2] = (s32)*(f32 *)((u8 *)arg0 + 8);
-    func_151602C0((u8 *)&descriptor, position,
+    lightEffectCreate((u8 *)&descriptor, position,
                   (func_150ADA20(arg0) & 1) + 6,
                   0xFF, 0xE8, 0xAB, 0xFF, 0, 0, arg1, arg2);
 }
@@ -151,10 +151,10 @@ typedef struct {
 
 s32 func_15137C64(void *, Vec3f *, Vec3f *, Vec3f *, Vec3f *, s32, s32, s32);
 void func_151DC034(void *, f32, u8, s16, u8, u8, s32);
-void *func_151DA6F8(void *, Vec3f *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
+void *particleSpawn(void *, Vec3f *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32, f32,
                    f32, s32, s32, s32, s32, u8, s32);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_10022EC0(void *, const void *, u32);
 
 void func_151C577C(s32 arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7) {
@@ -185,11 +185,11 @@ void func_151C577C(s32 arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 a
         i = func_150ADA20() % 3U + 5;
         while (i != 0) {
             dist = (func_150ADA68() * 33.0f + 60.0f) * 0.1f;
-            func_15143874(func_150ADA20() & 0xFF, dist, &cosv, &sinv);
+            yawRadiusToXZOffset(func_150ADA20() & 0xFF, dist, &cosv, &sinv);
             offset.x = right.x * cosv + up.x * sinv;
             offset.y = right.y * cosv + up.y * sinv;
             offset.z = right.z * cosv + up.z * sinv;
-            func_151DA6F8(handle, &offset, func_150ADA68() * 0.162f + 0.193f, func_150ADA20() % 9U + 0x12,
+            particleSpawn(handle, &offset, func_150ADA68() * 0.162f + 0.193f, func_150ADA20() % 9U + 0x12,
                           func_150ADA20() % 156U + 100, func_150ADA68() * 4.0f + 4.0f, 3, func_150ADA20() % 1U, 1.0f, 1.0f, 1, 1, 0,
                           0x10, 0xF, 0, arg6, arg7);
             i--;
@@ -239,7 +239,7 @@ void func_151C577C(s32 arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 a
         packet.velocity.y = 0.0f;
         packet.velocity.z = 0.0f;
         for (; k > 0; k--) {
-            func_15143794(func_150ADA20() & 0xFF, -(func_150ADA20() & 0x3F), func_150ADA68() * 7.0f + 2.0f, &packet.direction);
+            yawPitchRadiusToVector(func_150ADA20() & 0xFF, -(func_150ADA20() & 0x3F), func_150ADA68() * 7.0f + 2.0f, &packet.direction);
             packet.field54 = (func_150ADA68() * 117.0f + -197.0f) * 0.001f;
             packet.flags &= ~0xC0;
             bits = ((func_150ADA20() & 1) ? 0x80 : 0) | ((func_150ADA20() & 1) ? 0x40 : 0);

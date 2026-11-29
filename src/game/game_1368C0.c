@@ -48,7 +48,7 @@ void *func_15109410(void *arg0, s16 arg1, s8 arg2, s8 arg3,
     spawn.field_11 = arg3;
     spawn.source = arg0;
     spawn.type = *(u8 *)((u8 *)arg0 + 0x3B);
-    result = func_15149130(type, -1, 0x1A, -1, enabled, 0x1A,
+    result = effectTimedCreate(type, -1, 0x1A, -1, enabled, 0x1A,
                           arg5 + 0x14, arg6, arg7);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &spawn, 0x14U);
@@ -56,7 +56,7 @@ void *func_15109410(void *arg0, s16 arg1, s8 arg2, s8 arg3,
     return result;
 }
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 s32 vec3Normalize(void *, void *, f32 *, f32 *);
 f32 func_150ADA68(void);
 extern void (*D_80088C60[])(void *);
@@ -111,10 +111,10 @@ void func_151094FC(void *arg0) {
                 local.y = ((segment[1].y - segment->y) * remaining) + segment->y;
                 local.z = ((segment[1].z - segment->z) * remaining) + segment->z;
                 transform = *(s32 *)((u8 *)savedSource + 0x1D4) + 0x240;
-                func_15143134(&local.x, &position.x, transform);
-                func_15143134(&segment->x, &first.x, transform);
-                func_15143134(&segment[1].x, &second.x, transform);
-                func_15143134((f32 *)((u8 *)D_800A2520 + offset), &third.x, transform);
+                matrixTransformOffset(&local.x, &position.x, transform);
+                matrixTransformOffset(&segment->x, &first.x, transform);
+                matrixTransformOffset(&segment[1].x, &second.x, transform);
+                matrixTransformOffset((f32 *)((u8 *)D_800A2520 + offset), &third.x, transform);
                 remaining = func_150ADA68();
                 direction.x = (((third.x - second.x) * remaining) + second.x) - first.x;
                 direction.y = (((third.y - second.y) * remaining) + second.y) - first.y;
@@ -434,7 +434,7 @@ s32 func_15109ED4(s32 arg0, s16 arg1, s8 arg2, s8 arg3,
     spawn.field_D = arg3;
     spawn.source = (void *)arg0;
     /* The size addition wraps in the 32-bit target; signed overflow is not valid C. */
-    value = func_15149130(var_a0, -1, 0x1B, -1, enabled,
+    value = effectTimedCreate(var_a0, -1, 0x1B, -1, enabled,
                              0x1B, (s32)((u32)arg5 + 0x10U), arg6, arg7);
     if (value != 0) {
         func_10022EC0((u8 *)value + 0x28, &spawn, 0x10);
@@ -442,7 +442,7 @@ s32 func_15109ED4(s32 arg0, s16 arg1, s8 arg2, s8 arg3,
     /* Preserve the existing s32 return ABI for the target pointer bits. */
     return (s32)value;
 }
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_1511490C(void *, void *);
 extern Vec3f D_800A2568[], D_800A25BC[];
 
@@ -489,16 +489,16 @@ void func_15109FB8(u8 *arg0) {
                 x = segment->x;
                 y = segment->y;
                 z = segment->z;
-                func_150A7960(matrix, ((segment[1].x - x) * random) + x,
+                matrixTransformPoint(matrix, ((segment[1].x - x) * random) + x,
                     ((segment[1].y - y) * random) + y,
                     ((segment[1].z - z) * random) + z,
                     &position.x, &position.y, &position.z);
-                func_150A7960(matrix, segment->x, segment->y, segment->z,
+                matrixTransformPoint(matrix, segment->x, segment->y, segment->z,
                     &first.x, &first.y, &first.z);
-                func_150A7960(matrix, segment[1].x, segment[1].y, segment[1].z,
+                matrixTransformPoint(matrix, segment[1].x, segment[1].y, segment[1].z,
                     &second.x, &second.y, &second.z);
                 thirdPoint = (Vec3f *)((u8 *)D_800A25BC + offset);
-                func_150A7960(matrix, thirdPoint->x, thirdPoint->y, thirdPoint->z,
+                matrixTransformPoint(matrix, thirdPoint->x, thirdPoint->y, thirdPoint->z,
                     &third.x, &third.y, &third.z);
                 random = func_150ADA68();
                 direction.x = (((third.x - second.x) * random) + second.x) - first.x;
@@ -553,7 +553,7 @@ void *func_1510A344(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
     locals.zero = 0.0f;
     locals.value_1 = D_800A2684;
     locals.value_2 = D_800A2688;
-    value = func_15149130(arg1, -1, 0x1C, -1, 1, 0x1C, 0x14, arg2, arg3);
+    value = effectTimedCreate(arg1, -1, 0x1C, -1, 1, 0x1C, 0x14, arg2, arg3);
     if (value != 0) {
         func_10022EC0((u8 *) value + 0x28, &locals.source, 0x14);
     }
@@ -583,10 +583,10 @@ void func_1510A40C(u8 *arg0) {
     state->zero += (state->value_1 + func_150ADA68() * state->value_2) * frameDelta;
     if (state->zero > 1.0f && *(s32 *)(source + 0x1D4) != 0) {
         transform = *(s32 *)(source + 0x1D4) + 0x240;
-        func_15143134(&D_800A2604.x, &origins[0].x, transform);
-        func_15143134(&D_800A2610.x, &origins[1].x, transform);
-        func_15143134(&D_800A261C.x, &directions[0].x, transform);
-        func_15143134(&D_800A2628.x, &directions[1].x, transform);
+        matrixTransformOffset(&D_800A2604.x, &origins[0].x, transform);
+        matrixTransformOffset(&D_800A2610.x, &origins[1].x, transform);
+        matrixTransformOffset(&D_800A261C.x, &directions[0].x, transform);
+        matrixTransformOffset(&D_800A2628.x, &directions[1].x, transform);
         directions[0].x -= origins[0].x;
         directions[0].y -= origins[0].y;
         directions[0].z -= origins[0].z;

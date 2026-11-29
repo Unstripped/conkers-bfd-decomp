@@ -46,8 +46,8 @@ typedef struct GameDDB60Particles {
 } GameDDB60Particles;
 s16 func_15143E24(void *);
 void func_15152190(void *, void *, void *, u32, f32, u8, u8, s32);
-void func_1504715C(void *, void *);
-void func_15153F18(s16 *, void *, void *, s32, s32);
+void collisionHitFromState(void *, void *);
+void particleBurstEmit(s16 *, void *, void *, s32, s32);
 void func_151C329C(void *, u8, s32);
 extern u8 D_8009F810[], D_8009F814[], D_8009F818[], D_8009F81C[];
 extern f32 D_8009F820, D_8009F824, D_8009F828, D_8009F82C, D_8009F830;
@@ -71,7 +71,7 @@ void func_150B06B0(GameDDB60Actor *arg0, void *arg1, s32 arg2, s32 arg3) {
     position.y = arg0->position.y;
     position.z = arg0->position.z;
     angle = func_15143E24(arg1) + 0x40;
-    func_1504715C(&hit, arg0);
+    collisionHitFromState(&hit, arg0);
     if (arg0->kind == 0xA6) {
         raised.y = position.y + 50.0f;
         raised.x = position.x;
@@ -137,9 +137,9 @@ void func_150B06B0(GameDDB60Actor *arg0, void *arg1, s32 arg2, s32 arg3) {
     particles.field1C = D_8009F858;
     particles.field20 = D_8009F85C;
     particles.field38 = 0.5f;
-    func_15153F18(direction, &particles, &hit, (u8)flags, arg3);
+    particleBurstEmit(direction, &particles, &hit, (u8)flags, arg3);
     particles.mode = 1;
-    func_15153F18(direction, &particles, &hit, (u8)flags, arg3);
+    particleBurstEmit(direction, &particles, &hit, (u8)flags, arg3);
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150B06B0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_DDB60/func_150B06B0.s")

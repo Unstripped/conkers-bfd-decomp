@@ -107,7 +107,7 @@ void func_150DF4B8(Vec3f *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     func_15149550(&particle.position.x, 10, 0, 0, arg3, arg4);
     count = func_150ADA20() % 3 + 1;
     for (; count > 0; count--) {
-        func_15143874(func_150ADA20() & 0xFF, 30.0f, &particle.position.x, &particle.position.z);
+        yawRadiusToXZOffset(func_150ADA20() & 0xFF, 30.0f, &particle.position.x, &particle.position.z);
         particle.position.x += arg0->x;
         particle.position.z += arg0->z;
         firstScale = func_150ADA68() * 0.5f + 0.75f;

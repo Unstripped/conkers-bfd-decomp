@@ -10,7 +10,7 @@ void func_150DDED0(void *arg0) {
     void *object;
     s32 tag;
 
-    object = func_151491F4(0x64, 2, -1, 1, 0, 1, 0xFF, 0);
+    object = effectTimedCreateNoDraw(0x64, 2, -1, 1, 0, 1, 0xFF, 0);
     if (object == 0) {
         return;
     }

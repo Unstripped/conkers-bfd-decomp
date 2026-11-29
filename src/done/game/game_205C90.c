@@ -167,11 +167,11 @@ void func_151D8D5C(void *arg0, s32 arg1, u8 arg2) {
         effectNodeDestroy(arg0);
     }
 }
-void func_15169260(void *arg0, s32 arg1, s32 arg2, u8 arg3);
+void effectBroadcastMessage(void *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern u8 D_800AB300;
 
 void func_151D8DB4(s32 arg0, u8 arg1) {
-    func_15169260(&D_800AB300, 1, arg0, arg1);
+    effectBroadcastMessage(&D_800AB300, 1, arg0, arg1);
 }
 void func_151D8DB4(s32 arg0, u8 arg1);
 extern s8 D_800E0A00;

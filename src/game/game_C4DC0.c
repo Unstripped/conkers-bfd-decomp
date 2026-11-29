@@ -12,8 +12,8 @@
  */
 
 s32 func_15082A44(void *, s32, s32, s32, s32);
-s32 func_15083E0C(s32);
-void *func_15083E90(u8, s32);
+s32 findDescriptorIndexById(s32);
+void *findActorByUniqueId(u8, s32);
 extern s32 actorDescriptors;
 
 s32 func_15097910(s32 arg0, u8 arg1) {
@@ -23,15 +23,15 @@ s32 func_15097910(s32 arg0, u8 arg1) {
     void *entry;
 
     selector = arg0 & 0xFF;
-    result = func_15083E0C(selector);
+    result = findDescriptorIndexById(selector);
     if (result != -1) {
-        entry = func_15083E90(((u8 *)&selector)[3], result);
+        entry = findActorByUniqueId(((u8 *)&selector)[3], result);
         if (entry == 0) {
             *(u8 *)((u8 *)actorDescriptors + result * 0x30 + 2) = 0;
             if (func_15082A44((void *)(result * 0x30 + actorDescriptors), result, 0, 0, 0) == 0) {
                 return -1;
             }
-            index = func_15083E0C(((u8 *)&selector)[3]);
+            index = findDescriptorIndexById(((u8 *)&selector)[3]);
             result = index;
         } else {
             result = *(u8 *)((u8 *)entry + 0x13F);
@@ -42,16 +42,16 @@ s32 func_15097910(s32 arg0, u8 arg1) {
     }
     return result;
 }
-void func_15060F28(u8 *, s32);
+void actorDestroy(u8 *, s32);
 s32 func_15053430(u8 *);
-u8 *func_1505EEF4(s32);
+u8 *findActorBySpawnIndex(s32);
 extern u8 D_800D2100;
 extern s32 D_800D3840;
 
 s32 func_150979CC(s32 arg0, void *arg1) {
     u8 *object;
 
-    object = func_1505EEF4(arg0);
+    object = findActorBySpawnIndex(arg0);
     if (object == NULL) {
         return 0;
     }
@@ -60,12 +60,12 @@ s32 func_150979CC(s32 arg0, void *arg1) {
     }
     if (D_800D3840 == 2) {
         if (*(s32 *)((u8 *)arg1 + 4) == 0) {
-            func_15060F28(object, 0);
+            actorDestroy(object, 0);
         } else {
             func_15053430(object);
         }
     } else {
-        func_15060F28(object, 0);
+        actorDestroy(object, 0);
     }
     return 0xF423F;
 }

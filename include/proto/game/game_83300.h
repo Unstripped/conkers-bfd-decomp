@@ -71,14 +71,14 @@ void func_1505A3A8(f32, void *, f32, f32, u8);
 #ifndef PROTO_SKIP_func_1505A5CC
 f32 func_1505A5CC(void *);
 #endif
-#ifndef PROTO_SKIP_func_1505A630
-s32 func_1505A630(f32, f32, s32);
+#ifndef PROTO_SKIP_yawFromXZDelta
+s32 yawFromXZDelta(f32, f32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1505A6F8
-f32 func_1505A6F8(void *, void *);
+#ifndef PROTO_SKIP_actorDistanceXZ
+f32 actorDistanceXZ(void *, void *);
 #endif
-#ifndef PROTO_SKIP_func_1505A72C
-f32 func_1505A72C(void *, void *);
+#ifndef PROTO_SKIP_actorDistance3D
+f32 actorDistance3D(void *, void *);
 #endif
 #ifndef PROTO_SKIP_func_1505A770
 void func_1505A770(void *);
@@ -128,29 +128,29 @@ void func_1505E060(u8 *);
 #ifndef PROTO_SKIP_func_1505E0C4
 void func_1505E0C4(struct Game83300Actor *, u16 *, u8 *, s32, s32, s32, s32, f32, f32, f32, f32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1505E650
-void func_1505E650(struct Game83300Actor *, u16, f32, f32, f32, f32, s32);
+#ifndef PROTO_SKIP_actorStartAnimation
+void actorStartAnimation(struct Game83300Actor *, u16, f32, f32, f32, f32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1505E7CC
 u32 func_1505E7CC(s32, void *);
 #endif
-#ifndef PROTO_SKIP_func_1505ED34
-u8 *func_1505ED34(void);
+#ifndef PROTO_SKIP_actorAllocateSlot
+u8 *actorAllocateSlot(void);
 #endif
 #ifndef PROTO_SKIP_func_1505EEB0
 struct127 *func_1505EEB0(s32, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_1505EEF4
-struct127 *func_1505EEF4(s32);
+#ifndef PROTO_SKIP_findActorBySpawnIndex
+struct127 *findActorBySpawnIndex(s32);
 #endif
 #ifndef PROTO_SKIP_func_1505EFD0
 struct127 *func_1505EFD0(s32);
 #endif
-#ifndef PROTO_SKIP_func_1505F0AC
-struct127 *func_1505F0AC(s32);
+#ifndef PROTO_SKIP_findActorById
+struct127 *findActorById(s32);
 #endif
-#ifndef PROTO_SKIP_func_1505F188
-void func_1505F188(u32);
+#ifndef PROTO_SKIP_actorResetSlot
+void actorResetSlot(u32);
 #endif
 #ifndef PROTO_SKIP_func_1506045C
 void func_1506045C(void *, s32, s32, s32, s32);
@@ -167,8 +167,8 @@ void func_15060BE0(struct127 *);
 #ifndef PROTO_SKIP_func_15060D54
 void func_15060D54(struct Game83300ActorLink *);
 #endif
-#ifndef PROTO_SKIP_func_15060F28
-void func_15060F28(u8 *, s32);
+#ifndef PROTO_SKIP_actorDestroy
+void actorDestroy(u8 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_150615DC
 void func_150615DC(void *);
@@ -197,20 +197,20 @@ void func_150627D4(void *);
 #ifndef PROTO_SKIP_func_15062800
 void func_15062800(struct Game83300SwapActor *, struct Game83300SwapActor *);
 #endif
-#ifndef PROTO_SKIP_func_15062AC4
-void func_15062AC4(void *);
+#ifndef PROTO_SKIP_actorUpdateAspectRatios
+void actorUpdateAspectRatios(void *);
 #endif
-#ifndef PROTO_SKIP_func_15062B1C
-void func_15062B1C(void *, f32);
+#ifndef PROTO_SKIP_actorSetWidthFromScale
+void actorSetWidthFromScale(void *, f32);
 #endif
-#ifndef PROTO_SKIP_func_15062B50
-void func_15062B50(void *, f32);
+#ifndef PROTO_SKIP_actorSetHeightFromScale
+void actorSetHeightFromScale(void *, f32);
 #endif
 #ifndef PROTO_SKIP_func_15062B84
 void func_15062B84(void *);
 #endif
-#ifndef PROTO_SKIP_func_15062BDC
-void func_15062BDC(u8 *, f32, f32);
+#ifndef PROTO_SKIP_actorSetScale
+void actorSetScale(u8 *, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15062D10
 void func_15062D10(s32, s32, s32, s32, s32, s32);

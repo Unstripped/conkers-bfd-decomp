@@ -178,7 +178,7 @@ s32 func_15103AA0(void *arg0, s32 *arg1, u32 *arg2, s32 *arg3,
 typedef s32 (*Game130CB0SoundCallback)(void *, s32 *, u32 *, s32 *, s32 *, s32 *, u16 *);
 
 s32 func_10010894(void *);
-void *func_1505EEF4(s32);
+void *findActorBySpawnIndex(s32);
 s32 func_15103910(void *, s32 *, u32 *, s32 *, s32 *, s32 *, u16 *);
 s32 func_15103AA0(void *, s32 *, u32 *, s32 *, s32 *, s32 *, u16 *);
 
@@ -188,7 +188,7 @@ void func_15103C14(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
 
     special = 0;
     if (D_800D9AB0[arg3] == 0 || arg0 == 0x58D) {
-        actor = func_1505EEF4(arg1);
+        actor = findActorBySpawnIndex(arg1);
         if (actor != 0 && func_10010894(actor) == 0) {
             if (arg2 != 0) {
                 if (arg4 != 0) {

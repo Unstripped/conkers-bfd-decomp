@@ -178,7 +178,7 @@ void func_150F5C08(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
     packet.field_0 = arg0;
     packet.field_4 = *(u8 *)((u8 *)arg0 + 0x3B);
     packet.field_8 = 0.0f;
-    temp_v0 = func_15149130(arg1, -1, 0x51, -1, 1, 0x3E, 0xC, (s32) arg2, arg3);
+    temp_v0 = effectTimedCreate(arg1, -1, 0x51, -1, 1, 0x3E, 0xC, (s32) arg2, arg3);
     if (temp_v0 != 0) {
         func_10022EC0(temp_v0 + 0x28, (void **)&packet, 0xC);
     }
@@ -220,7 +220,7 @@ extern f32 D_800A1B58;
 extern f32 D_800A1B5C;
 extern Vec3f D_800A5480;
 extern f32 frameDelta;
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 
 void func_150F5C98(u8 *arg0) {
     u8 *state;
@@ -260,7 +260,7 @@ void func_150F5C98(u8 *arg0) {
             sources[1] = D_800A1B0C;
             targets[0] = &start;
             targets[1] = &end;
-            func_15145EA4((s32 *)sources, (s32 *)targets, *(s32 *)(actor + 0x1D4) + 0x140, 2);
+            matrixTransformOffsets((s32 *)sources, (s32 *)targets, *(s32 *)(actor + 0x1D4) + 0x140, 2);
             packet.colors[9] = 0x6C;
             packet.kind = 0x5103;
             packet.config = 0x200005;
@@ -329,7 +329,6 @@ extern void func_15149514(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_150F6138(s32 arg0, s32 arg1, u8 arg2) {
     func_15149514(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
 }
-void func_15145EA4(s32 *, s32 *, s32, s32);
 extern u8 D_800A1B18[];
 extern u8 D_800A1B24[];
 
@@ -361,7 +360,7 @@ void func_150F6178(u8 *arg0) {
         source[1] = D_800A1B24;
         target[0] = vector0;
         target[1] = vector1;
-        func_15145EA4((s32 *)source, (s32 *)target, *(s32 *)(actor + 0x1D4), 2);
+        matrixTransformOffsets((s32 *)source, (s32 *)target, *(s32 *)(actor + 0x1D4), 2);
         link = *(u8 **)(entry + 8);
         if (link != 0) {
             link[0x168] |= 1;

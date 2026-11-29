@@ -108,8 +108,8 @@ s16 func_15143044(u8, s32);
 #ifndef PROTO_SKIP_func_1514306C
 s32 func_1514306C(s32, s32, s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_15143134
-void func_15143134(f32 *, f32 *, s32);
+#ifndef PROTO_SKIP_matrixTransformOffset
+void matrixTransformOffset(f32 *, f32 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_151432BC
 void func_151432BC(struct Game16EE20Region *, f32 *, f32 *, f32 *, f32 *);
@@ -120,14 +120,14 @@ void func_151436B4(f32, f32, f32, f32 *);
 #ifndef PROTO_SKIP_func_1514373C
 void func_1514373C(f32, f32, f32 *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_15143794
-void func_15143794(s16, s16, f32, void *);
+#ifndef PROTO_SKIP_yawPitchRadiusToVector
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 #endif
 #ifndef PROTO_SKIP_func_15143834
 void func_15143834(s16, s16, f32, void *);
 #endif
-#ifndef PROTO_SKIP_func_15143874
-void func_15143874(s16, f32, f32 *, f32 *);
+#ifndef PROTO_SKIP_yawRadiusToXZOffset
+void yawRadiusToXZOffset(s16, f32, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_15143D18
 void func_15143D18(s32 *, s32 *, s32, s32);
@@ -237,8 +237,8 @@ void func_15145CD0(u8 *, f32 **, f32 **, s32);
 #ifndef PROTO_SKIP_func_15145DB4
 void func_15145DB4(u8 *, Vec3f *, Vec3f *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15145EA4
-void func_15145EA4(f32 **, f32 **, s32, s32);
+#ifndef PROTO_SKIP_matrixTransformOffsets
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15146078
 s32 func_15146078(f32 *, Vec3f *, Vec3f *);

@@ -46,7 +46,7 @@ typedef struct LightCallData {
 
 void *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
-s32 func_151602C0(u8 *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg4,
+s32 lightEffectCreate(u8 *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg4,
                   s32 arg5, s32 arg6, s32 arg7, s32 payloadSize, s32 arg9, s32 arg10) {
     void *result;
     void *allocated;
@@ -164,7 +164,7 @@ s32 func_15160684(s32 effect) {
     func_15163DEC(effect, effect + 0x18);
     return 1;
 }
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A8050(void *, f32, f32, f32);
 extern f32 D_800A66B4[];
 
@@ -184,7 +184,7 @@ s32 func_151606A8(void *effect) {
     locals.matrix[12] = (f32)*(s16 *)((u8 *)*source + 0x10);
     locals.matrix[13] = (f32)*(s16 *)((u8 *)*source + 0x12);
     locals.matrix[14] = (f32)*(s16 *)((u8 *)*source + 0x14);
-    func_150A7960(locals.matrix, D_800A66B4[0], D_800A66B4[1],
+    matrixTransformPoint(locals.matrix, D_800A66B4[0], D_800A66B4[1],
                   D_800A66B4[2], &locals.output[0], &locals.output[1],
                   &locals.output[2]);
     *(s16 *)((u8 *)*(void **)((u8 *)effect + 0x14) + 0xE) =
@@ -300,13 +300,13 @@ struct225 *func_15160A58(struct127 *owner, u8 arg1, void *offset, u8 flags, s16 
     s.h2.unk8 = 0;
     s.tmp.unk14 = argB;
     s.tmp.unk15 = argD;
-    effect = (struct225 *)func_151602C0((u8 *)&s.h, (s32 *)&s.h2, arg5, arg6, arg7, arg8, 0xFF, 0, extraSize + sizeof(s.tmp), argE, argF);
+    effect = (struct225 *)lightEffectCreate((u8 *)&s.h, (s32 *)&s.h2, arg5, arg6, arg7, arg8, 0xFF, 0, extraSize + sizeof(s.tmp), argE, argF);
     if (effect != 0) {
         func_10022EC0(&effect->unk18, &s.tmp, sizeof(s.tmp));
     }
     return effect;
 }
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 extern u8 (*D_8008B1F8[])(void *);
 
 u8 func_15160B74(void *effect) {
@@ -327,7 +327,7 @@ u8 func_15160B74(void *effect) {
     if (*(s32 *)(entity + 0x1D4) != 0 && (entity[0x74] & 0xF) != 0xF) {
         f32 transformed[3];
 
-        func_15143134((f32 *)(slot + 8), transformed,
+        matrixTransformOffset((f32 *)(slot + 8), transformed,
                        (slot[5] << 6) + *(s32 *)(entity + 0x1D4));
         *(s16 *)(*(u8 **)((u8 *)effect + 0x14) + 0xE) = (s16)(s32)transformed[0];
         *(s16 *)(*(u8 **)((u8 *)effect + 0x14) + 0x10) = (s16)(s32)transformed[1];
@@ -363,7 +363,7 @@ typedef struct Light60CDCPayload {
     u8 pad26[2];
 } Light60CDCPayload;
 
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 func_15160CDC(void *owner, u8 arg1, void *vector, void *otherVector, f32 scale,
                   u8 flags, s16 lifetime, s32 arg7, s32 arg8, s32 arg9,
@@ -392,7 +392,7 @@ s32 func_15160CDC(void *owner, u8 arg1, void *vector, void *otherVector, f32 sca
     position[0] = 0;
     position[1] = 0;
     position[2] = 0;
-    result = func_151602C0((u8 *)&descriptor, position, arg7, arg8, arg9,
+    result = lightEffectCreate((u8 *)&descriptor, position, arg7, arg8, arg9,
                            arg10, 0xFF, 0, 0x28, arg14, arg15);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 0x28);
@@ -615,7 +615,6 @@ void func_151618BC(u16 arg0, s16 arg1, u8 arg2, s32 arg3,
                    (s32)*(f32 *)((u8 *)position + 4),
                    (s32)*(f32 *)((u8 *)position + 8), arg5, arg6);
 }
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 func_151619A0(s32 payloadWord, s16 lifetime, u8 arg2, s32 arg3) {
     s32 result;
@@ -631,7 +630,7 @@ s32 func_151619A0(s32 payloadWord, s16 lifetime, u8 arg2, s32 arg3) {
     position[0] = 0;
     position[1] = 0;
     position[2] = 0;
-    result = func_151602C0((u8 *)&descriptor, position, 0xFF, 0xFF, 0xFF, 0xFF,
+    result = lightEffectCreate((u8 *)&descriptor, position, 0xFF, 0xFF, 0xFF, 0xFF,
                            0xFF, 0, 4, arg2, arg3);
     if (result != 0) {
         func_10022EC0((void *)(result + 0x18), &payload, 4);
@@ -682,7 +681,6 @@ typedef struct LightEffectActor {
     u8 field3B;
 } LightEffectActor;
 
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 func_15161E24(LightEffectActor *actor, u8 payloadByte, u8 flags, s16 lifetime,
                  s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
@@ -709,7 +707,7 @@ s32 func_15161E24(LightEffectActor *actor, u8 payloadByte, u8 flags, s16 lifetim
     position[0] = (s32)actor->position[0];
     position[1] = (s32)actor->position[1];
     position[2] = (s32)actor->position[2];
-    result = func_151602C0((u8 *)&descriptor, position, arg4, arg5, arg6, arg7,
+    result = lightEffectCreate((u8 *)&descriptor, position, arg4, arg5, arg6, arg7,
                           0xFF, 0, 8, (u8)arg8, arg9);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 8);
@@ -794,7 +792,7 @@ void func_15162110(s32 unused) {
     payload.values[0] = 42.5f;
     payload.values[3] = 37.5f;
     payload.values[7] = D_800A6AF4;
-    created = func_15149130(0x12C, -1, 0x1E, -1, 0, 0, 0x20, 0xFF, 1);
+    created = effectTimedCreate(0x12C, -1, 0x1E, -1, 0, 0, 0x20, 0xFF, 1);
     if (created != 0) {
         func_10022EC0((u8 *)created + 0x28, payload.values, 0x20);
     }
@@ -892,7 +890,6 @@ void *func_15162740(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s16 lifeti
     }
     return result;
 }
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_800A6AFC;
 
 s32 func_1516284C(u8 *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg4,
@@ -912,7 +909,7 @@ s32 func_1516284C(u8 *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg4,
     values[5] = 10.0f;
     values[6] = D_800A6AFC;
     values[7] = 127.0f;
-    result = func_151602C0(descriptor, position, 0, arg2, arg3, arg4,
+    result = lightEffectCreate(descriptor, position, 0, arg2, arg3, arg4,
                             (s32)arg5, (s32)arg6, extraSize + 0x20,
                             (s32)arg9, arg10);
     if (result != 0) {
@@ -1134,7 +1131,7 @@ s32 func_15163414(u8 *descriptor, f32 *sourceX, f32 *sourceY, f32 *sourceZ, s8 p
     position[0] = (s32)*sourceX;
     position[1] = (s32)*sourceY;
     position[2] = (s32)*sourceZ;
-    result = func_151602C0(descriptor, position, (s32)arg6, (s32)arg7,
+    result = lightEffectCreate(descriptor, position, (s32)arg6, (s32)arg7,
                             (s32)arg8, (s32)arg9, (s32)arg10, (s32)arg11,
                             extraSize + 0x10, (s32)arg13, arg14);
     if (result != 0) {
@@ -1294,7 +1291,7 @@ s32 func_15163A60(u8 actorId, u8 arg1, s32 arg2) {
     descriptor.flags = 0x11;
     descriptor.time = 0x12C;
     descriptor.mode = 5;
-    effect = func_151602C0((u8 *)&descriptor, position, (s32)D_800A697C, 0, 0xFF, 0, 0xFF, 0, 0x14, arg1, arg2);
+    effect = lightEffectCreate((u8 *)&descriptor, position, (s32)D_800A697C, 0, 0xFF, 0, 0xFF, 0, 0x14, arg1, arg2);
     if (effect != 0) {
         func_10022EC0((void *)(effect + 0x18), values, 0x10);
         func_10022EC0((void *)(effect + 0x28), &target, 4);
@@ -1631,7 +1628,6 @@ s32 func_151644A8(void *effect) {
     func_151644F4(effect, (u8 *)effect + 0x24, *(s32 *)((u8 *)effect + 0x18), *(f32 *)vector * scale, *(f32 *)((u8 *)vector + 8) * scale);
     return 1;
 }
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A8050(void *, f32, f32, f32);
 
 void func_151644F4(void *effect, void *anchor, s32 heightBits, f32 angleX, f32 angleZ) {
@@ -1647,7 +1643,7 @@ void func_151644F4(void *effect, void *anchor, s32 heightBits, f32 angleX, f32 a
     locals.input[0] = ((f32 *)anchor)[0];
     locals.input[1] = ((f32 *)anchor)[1];
     locals.input[2] = ((f32 *)anchor)[2];
-    func_150A7960(locals.matrix, 0.0f, *(f32 *)&heightBits, 0.0f,
+    matrixTransformPoint(locals.matrix, 0.0f, *(f32 *)&heightBits, 0.0f,
                   &locals.output[0], &locals.output[1], &locals.output[2]);
     *(s16 *)(*(u8 **)((u8 *)effect + 0x14) + 0xE) = (s16)(s32)locals.output[0];
     *(s16 *)(*(u8 **)((u8 *)effect + 0x14) + 0x10) = (s16)(s32)locals.output[1];

@@ -45,7 +45,7 @@ typedef struct { u16 buttons; s8 x, y; } GameFBBF0Input;
 
 void func_15052F9C(u8 *, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_1505327C(u8 *, f32, f32, s32, s32);
-s32 func_1505A630(f32, f32, s32);
+s32 yawFromXZDelta(f32, f32, s32);
 
 f32 func_1505A5CC(void *);                          /* extern */
 void func_15063168(void *);                        /* extern */
@@ -137,7 +137,7 @@ void func_150CE740(GameFBBF0Actor *arg0) {
             if (temp_v0_2 != 0) {
                 temp_t8 = &cameras[currentActorIndex];
                 D_800CC280 = (s32) (temp_t8->yaw * D_800A0820);
-                sp42 = func_1505A630((f32) D_800CC284->x, (f32) D_800CC284->y, 0) + D_800CC280;
+                sp42 = yawFromXZDelta((f32) D_800CC284->x, (f32) D_800CC284->y, 0) + D_800CC280;
                 arg0->desiredSpeed = func_1505A5CC(D_800CC284);
             } else {
                 temp_v0_3 = &actors[arg0->index];

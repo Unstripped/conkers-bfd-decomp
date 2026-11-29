@@ -159,7 +159,7 @@ s32 func_150BB760(u8 *arg0) {
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_E8C10/func_150BBB5C.s")
-void *func_151DA6F8(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
+void *particleSpawn(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
 
 s32 func_150BC488(u8 *arg0) {
     f32 width;
@@ -272,7 +272,7 @@ s32 func_150BC488(u8 *arg0) {
                 velocity[0] = cosine * speed;
                 velocity[1] = 0.0f;
                 velocity[2] = sine * speed;
-                func_151DA6F8(position, velocity, 1.6f, (func_150ADA20() & 7) + 0x19,
+                particleSpawn(position, velocity, 1.6f, (func_150ADA20() & 7) + 0x19,
                               (func_150ADA20() & 0x7F) + 0x80,
                               func_150ADA68() * 0.2f * width + 5.0f, (func_150ADA20() & 1) + 2, 0,
                               1.0f, 1.0f, 1, 1, 0, 0x10, 0xF, 0, 0xFF, 0);
@@ -463,7 +463,7 @@ s32 func_150BCFB8(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_E8C10/func_150BD070.s")
 f32 func_150ADA68(void);
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 void func_1514C470(f32, f32, f32, f32, f32, f32, f32, s32, s32, f32, s32, u8);
 extern f32 D_8009FF40[12];
 extern f32 D_8009FF70[12];
@@ -486,9 +486,9 @@ void func_150BD740(u8 *arg0, u8 arg1, s32 arg2) {
     if (arg0 != 0) {
         if (*(s32 *)(arg0 + 0x1D4) != 0) {
             for (i = 0; i < 4; i++) {
-                func_15143134(&D_8009FF40[i * 3], &pointsA[i * 3], *(s32 *)(arg0 + 0x1D4));
-                func_15143134(&D_8009FF70[i * 3], &pointsB[i * 3], *(s32 *)(arg0 + 0x1D4));
-                func_15143134(&D_8009FFA0[i * 3], &pointsC[i * 3], *(s32 *)(arg0 + 0x1D4));
+                matrixTransformOffset(&D_8009FF40[i * 3], &pointsA[i * 3], *(s32 *)(arg0 + 0x1D4));
+                matrixTransformOffset(&D_8009FF70[i * 3], &pointsB[i * 3], *(s32 *)(arg0 + 0x1D4));
+                matrixTransformOffset(&D_8009FFA0[i * 3], &pointsC[i * 3], *(s32 *)(arg0 + 0x1D4));
             }
             direction0[0] = pointsC[6] - pointsB[6];
             direction0[1] = pointsC[7] - pointsB[7];

@@ -730,7 +730,7 @@ s32 func_151B7678(void *arg0, f32 *arg1) {
     arg1[2] = *(f32 *)((u8 *)temp_a2 + 0x1C);
     return 1;
 }
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A8050(f32 *, s32, f32, s32);
 
 typedef struct Game1E37D0TransformLocals {
@@ -763,7 +763,7 @@ s32 func_151B76CC(void *arg0, f32 *arg1) {
     local.matrix[8] *= *(f32 *)((u8 *)data + 0x18);
     local.matrix[9] *= *(f32 *)((u8 *)data + 0x18);
     local.matrix[10] *= *(f32 *)((u8 *)data + 0x18);
-    func_150A7960(local.matrix, 0.0f, 0.0f, -250.0f, arg1,
+    matrixTransformPoint(local.matrix, 0.0f, 0.0f, -250.0f, arg1,
                   (f32 *)((u8 *)arg1 + 4), (f32 *)((u8 *)arg1 + 8));
     return 1;
 }

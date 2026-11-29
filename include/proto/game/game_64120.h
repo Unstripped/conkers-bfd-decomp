@@ -15,8 +15,8 @@ void func_15036CE8(void);
 #ifndef PROTO_SKIP_func_15036F34
 void func_15036F34(void);
 #endif
-#ifndef PROTO_SKIP_func_15037698
-s32 func_15037698(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
+#ifndef PROTO_SKIP_actorJointPointWithinAngle
+s32 actorJointPointWithinAngle(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15037880
 s32 func_15037880(s32, f32 *);

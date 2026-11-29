@@ -7,8 +7,8 @@
  */
 
 void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, s32, u8);
-s32 func_15046C80(f32 *, u16, f32, f32 *);
-void func_1504715C(f32 *, void *);
+s32 collisionFindGround(f32 *, u16, f32, f32 *);
+void collisionHitFromState(f32 *, void *);
 extern f32 D_800A07B0;
 
 void func_150CDBB0(void *arg0, u8 arg1, s32 arg2) {
@@ -20,11 +20,11 @@ void func_150CDBB0(void *arg0, u8 arg1, s32 arg2) {
     {
         Game71820Hit hit;
 
-        func_1504715C(&hit.height, arg0);
+        collisionHitFromState(&hit.height, arg0);
         position[0] = *(f32 *)((u8 *)arg0 + 0x14);
         position[1] = *(f32 *)((u8 *)arg0 + 0x18) + 1000.0f;
         position[2] = *(f32 *)((u8 *)arg0 + 0x1C);
-        if (func_15046C80(position, 0, *(f32 *)((u8 *)arg0 + 0x18) - D_800A07B0, &hit.height) == 0) {
+        if (collisionFindGround(position, 0, *(f32 *)((u8 *)arg0 + 0x18) - D_800A07B0, &hit.height) == 0) {
             return;
         }
         position[1] = hit.height;
@@ -55,7 +55,7 @@ typedef struct GameFB060Particle {
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_15130374(s32, u8, s32, u8, s32);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 f32 func_150ADA68(void);
 extern f32 D_800A07B4, D_800A07B8, D_800A07BC, D_800A07C0;
 
@@ -95,7 +95,7 @@ s32 func_150CDCF4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.size1 = size;
     sp24 = func_150ADA20();
     fraction = func_150ADA68();
-    func_15143794(((s16 *)&arg8)[1], (s16) ((sp24 % 20U) - 0x13), ((fraction * 150.0f) + 150.0f) * D_800A07B8, &packet.direction);
+    yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16) ((sp24 % 20U) - 0x13), ((fraction * 150.0f) + 150.0f) * D_800A07B8, &packet.direction);
     packet.flags58 = 0xE05;
     packet.field54 = 0.0f;
     if (func_150ADA20() & 1) {
@@ -162,7 +162,7 @@ s32 func_150CDF10(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field4 = D_800A07C4;
     random = func_150ADA20();
     magnitude = func_150ADA68();
-    func_15143794(((s16 *)&arg8)[1], (s16)((random % 41U) - 0x3D),
+    yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16)((random % 41U) - 0x3D),
                  ((magnitude * 101.0f) + 150.0f) * D_800A07C8,
                  packet.velocity);
     packet.rotationRate[0] = ((func_150ADA68() * 260.0f) + -130.0f) * D_800A07CC;

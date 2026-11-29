@@ -35,7 +35,7 @@ typedef struct {
 } GameF52B0Camera;
 void func_151254F4(void *, s32);
 void func_15124B18(void *);
-void *func_15083E90(u8);
+void *findActorByUniqueId(u8);
 s32 func_1509BE40(s32, s32, s32, ...);
 void func_1509BFB0(s32, s32, s32, ...);
 extern s32 D_80088800;
@@ -129,7 +129,7 @@ void func_150C7E00(GameF52B0Camera *arg0) {
             }
             D_80088800 = 0;
             if (arg0->flags5F0 & 4) {
-                temp_v0 = func_15083E90(0x10);
+                temp_v0 = findActorByUniqueId(0x10);
                 if (temp_v0 != 0) {
                     temp_v1 = arg0->actor;
                     if (temp_v1->active != 0) {

@@ -75,8 +75,8 @@ typedef struct Game11D830Motion {
 } Game11D830Motion;
 
 f32 func_150ADA68(void);
-void func_15145EA4(f32 **, f32 **, s32, s32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
 void *func_151C229C(Vec3f *, Vec3f *, s32, Vec3f *, u8, s32, f32, f32, f32, f32, f32, u8, u8 *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
 extern u8 D_800A1640[], D_800A1658[], D_800A1670[];
@@ -107,7 +107,7 @@ s32 func_150F03F8(Game11D830BurstActor *arg0, s32 arg1, s32 arg2, s32 arg3) {
     outputs[0] = &position.x;
     outputs[1] = &direction.x;
     bone = &D_800A1670[((u8 *)&arg1)[3]];
-    func_15145EA4(inputs, outputs,
+    matrixTransformOffsets(inputs, outputs,
                   (s32)(arg0->matrices + (*bone << 6)), 2);
     direction.x -= position.x;
     direction.y -= position.y;
@@ -127,7 +127,7 @@ s32 func_150F03F8(Game11D830BurstActor *arg0, s32 arg1, s32 arg2, s32 arg3) {
     lightPosition[0] = (s32)position.x;
     lightPosition[1] = (s32)position.y;
     lightPosition[2] = (s32)position.z;
-    func_151602C0((u8 *)&light, lightPosition, func_150ADA20() % 51U + 80,
+    lightEffectCreate((u8 *)&light, lightPosition, func_150ADA20() % 51U + 80,
                   255, 255, 255, 255, 0, 0, ((u8 *)&arg2)[3], arg3);
     motion.values[1] = (func_150ADA68() * D_800A1840 + D_800A1844) * D_800A1848;
     motion.values[0] = (func_150ADA68() * D_800A184C + 628.0f) * D_800A1850;
@@ -484,7 +484,7 @@ void func_150F10D4(void *arg0) {
     packet.field_C = *(f32 *)((u8 *)arg0 + 0x14);
     packet.field_10 = *(f32 *)((u8 *)arg0 + 0x18);
     packet.field_14 = *(f32 *)((u8 *)arg0 + 0x1C);
-    temp_v0 = func_15149130(0x12C, -1, 0x4C, -1, 0, 0x3A, 0x18, 0xFF, 1);
+    temp_v0 = effectTimedCreate(0x12C, -1, 0x4C, -1, 0, 0x3A, 0x18, 0xFF, 1);
     if (temp_v0 != 0) {
         func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0x18);
     }
@@ -631,7 +631,6 @@ void func_150F1684(u8 *arg0, u8 *arg1, u8 arg2) {
     }
 }
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_800A168C[], D_800A174C[], D_800A180C[];
 typedef union { u16 word; u8 bytes[2]; } Game11D830Flags;
 extern Game11D830Flags D_800A1810;
@@ -667,7 +666,7 @@ void func_150F16DC(void *volatile arg0, u8 volatile arg1, u8 volatile arg2, u8 v
             bone = variant * 2 + arg1 + D_800A180C;
             input = (f32 *)(row + arg1 * 12);
             output = position;
-            func_15145EA4(&input, &output,
+            matrixTransformOffsets(&input, &output,
                           (*bone << 6) + *(s32 *)((u8 *)arg0 + 0x1D4), 1);
             light.kind = 3;
             light.mode = -1;
@@ -676,7 +675,7 @@ void func_150F16DC(void *volatile arg0, u8 volatile arg1, u8 volatile arg2, u8 v
             lightPosition[0] = position[0];
             lightPosition[1] = position[1];
             lightPosition[2] = position[2];
-            func_151602C0((u8 *)&light, lightPosition, func_150ADA20() % 51U + 0x50,
+            lightEffectCreate((u8 *)&light, lightPosition, func_150ADA20() % 51U + 0x50,
                           255, 255, 255, 255, 0, 0, arg3, arg4);
             motion.values[1] = (func_150ADA68() * D_800A1898 + D_800A189C) * D_800A18A0;
             motion.values[0] = (func_150ADA68() * D_800A18A4 + D_800A18A8) * D_800A18AC;

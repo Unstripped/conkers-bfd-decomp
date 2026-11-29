@@ -59,7 +59,7 @@ void func_151AE984(f32 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4,
                   shade, (u8)arg4,
                   1.0f, 1.0f, 0, 0, 1, 0, (u8)arg5, 1);
 }
-void func_151DA6F8(f32 *, f32 *, f32, s16, s32, f32, s32, s32,
+void particleSpawn(f32 *, f32 *, f32, s16, s32, f32, s32, s32,
                    f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_800A9D98;
 extern f32 D_800A9D9C;
@@ -100,7 +100,7 @@ void func_151AEAB4(f32 *arg0, s32 arg1, u8 arg2) {
         randomInt0 = func_150ADA20();
         randomInt1 = func_150ADA20();
         randomFloat1 = func_150ADA68();
-        func_151DA6F8(arg0, velocity, randomFloat0 * D_800A9D9C + D_800A9DA0,
+        particleSpawn(arg0, velocity, randomFloat0 * D_800A9D9C + D_800A9DA0,
                       (s16)(randomInt0 % 41U + 0x3C), randomInt1 % 101U + 0x9B,
                       randomFloat1 * 4.0f + D_800A9DA4, func_150ADA20() % 5U + 3,
                       (u8)arg1, 1.0f, 1.0f, 0, 0, 0, 0x10, 0xF, 0, arg2, 1);

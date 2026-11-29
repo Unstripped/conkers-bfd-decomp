@@ -35,7 +35,7 @@ s32 func_151D71B0(s16 arg0, u8 arg1, u8 arg2, f32 arg3,
     packet.vector8[2] = 0.0f;
     packet.value14 = arg3;
     packet.field4 = arg2;
-    result = func_15149130((s16)arg0, -1, 0x42, -1,
+    result = effectTimedCreate((s16)arg0, -1, 0x42, -1,
                             (s32)arg1, 0x36, arg4 + 0x18,
                             (s32)arg5, arg6);
     if (result != 0) {
@@ -165,7 +165,7 @@ void func_151D7538(void *arg0, void *arg1, u8 arg2) {
         func_15149514((s32) arg1, arg2, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) arg0);
     }
 }
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 extern s32 (*D_8008FCA8[])(void *);
 extern f32 D_800AB280[];
 extern u8 D_800AB2D4[];
@@ -210,7 +210,7 @@ s32 func_151D75C4(void *arg0) {
         link->flags &= ~1;
         return 1;
     }
-    func_15143134((f32 *)((u8 *)D_800AB280 + packet->unk5 * 0xC), link->vector,
+    matrixTransformOffset((f32 *)((u8 *)D_800AB280 + packet->unk5 * 0xC), link->vector,
                   (*(s32 *)(object + 0x1D4)) + (D_800AB2D4[packet->unk5] << 6));
     link->flags |= 1;
     if (packet->unk6 != -1) {

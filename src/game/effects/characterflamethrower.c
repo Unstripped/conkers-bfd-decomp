@@ -691,11 +691,11 @@ extern CharacterFlamethrowerJetTemplate characterFlamethrowerJetTemplates[];
 extern f32 (*jetVelocityScaleFns[])(void *, s32);
 extern void (*jetSpawnHooks[])(void *);
 extern s16 (*jetSoundFns[])(void);
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 
-void *func_15196438(void *owner, s32 templateIndex, u8 option, s32 extra) {
+void *characterFlamethrowerJetCreate(void *owner, s32 templateIndex, u8 option, s32 extra) {
     s8 kind;
     CharacterFlamethrowerJetSpawn spawn;
     CharacterFlamethrowerJet local;
@@ -758,8 +758,8 @@ void *func_15196438(void *owner, s32 templateIndex, u8 option, s32 extra) {
         local.sound = 0;
     }
     matrix = *(s32 *)((u8 *)local.owner + 0x1D4) + (local.boneIndex << 6);
-    func_15143134(&local.baseOffset.x, &local.worldPosition.x, matrix);
-    func_15143134(&local.tipOffset.x, &local.worldTipPosition.x, matrix);
+    matrixTransformOffset(&local.baseOffset.x, &local.worldPosition.x, matrix);
+    matrixTransformOffset(&local.tipOffset.x, &local.worldTipPosition.x, matrix);
     spawn.flags = 3;
     spawn.position[0] = local.worldPosition.x;
     spawn.position[1] = local.worldPosition.y;
@@ -2103,7 +2103,7 @@ typedef struct {
     u8 pad16[6];
 } CharacterFlamethrowerFullSpawn;
 
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 s32 func_1519C09C(s32, f32 *, u8, u8, u8, u8, u8, s32);
 extern void (*D_8008F8A4[])(void *);
 extern s16 (*D_8008F8B8[])(void);
@@ -2131,7 +2131,7 @@ void *func_151994B8(s32 extraSize, CharacterFlamethrowerSetup *setup, u8 option,
     inputs[1] = &initial.seed.second;
     outputs[0] = &initial.firstPosition;
     outputs[1] = &initial.secondPosition;
-    func_15145EA4((s32 *)inputs, (s32 *)outputs,
+    matrixTransformOffsets((s32 *)inputs, (s32 *)outputs,
                    *(s32 *)((u8 *)owner + 0x1D4) + (initial.seed.joint << 6), 2);
     {
         s32 flag8;
@@ -2494,7 +2494,7 @@ typedef struct FxCf9C34Tail {
     u8 pad7[5];
 } FxCf9C34Tail;
 
-void func_15145740(void *, void *, void *, void *, f32);
+void actorGetFacingBasis(void *, void *, void *, void *, f32);
 s32 func_15146078(void *, void *, void *);
 void *func_151D8868(u8 *, s32, u8, s32);
 
@@ -2530,13 +2530,13 @@ s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
         out[1] = &endPos;
         out[2] = &vec280;
         out[3] = &vec274;
-        func_15145EA4((s32 *)in, (s32 *)out, (s32)identity->joints + (state->joint << 6), 4);
+        matrixTransformOffsets((s32 *)in, (s32 *)out, (s32)identity->joints + (state->joint << 6), 4);
         state->flags150 &= ~1;
     } else {
         Vec3f fwd;
         Vec3f up;
 
-        func_15145740(identity, &fwd, &up, 0, 0.0f);
+        actorGetFacingBasis(identity, &fwd, &up, 0, 0.0f);
         pos.x = identity->position.x;
         pos.y = identity->position.y + 33.0f;
         pos.z = identity->position.z;
@@ -2655,7 +2655,7 @@ s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
                     dir.z -= spawn.position.z;
                     if (func_15146078(&dir, &basisA, &basisB) != 0) {
                         scale = func_150ADA68() * state->scaleRange + state->scaleBase;
-                        func_15143874((s16)(func_150ADA20() & 0xFF), func_150ADA68() * state->angleRange, &cosv, &sinv);
+                        yawRadiusToXZOffset((s16)(func_150ADA20() & 0xFF), func_150ADA68() * state->angleRange, &cosv, &sinv);
                         motion.velocity.x = (basisA.x * cosv + basisB.x * sinv + dir.x) * scale;
                         motion.velocity.y = (basisA.y * cosv + basisB.y * sinv + dir.y) * scale;
                         motion.velocity.z = (basisA.z * cosv + basisB.z * sinv + dir.z) * scale;
@@ -2718,7 +2718,7 @@ s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
                     dir2.z -= packet.position.z;
                     if (func_15146078(&dir2, &basisA2, &basisB2) != 0) {
                         scale2 = func_150ADA68() * state->scaleRangeB + state->scaleBaseB;
-                        func_15143874((s16)(func_150ADA20() & 0xFF), func_150ADA68() * state->angleRangeB, &cos2, &sin2);
+                        yawRadiusToXZOffset((s16)(func_150ADA20() & 0xFF), func_150ADA68() * state->angleRangeB, &cos2, &sin2);
                         packet.velocity.x = (basisA2.x * cos2 + basisB2.x * sin2 + dir2.x) * scale2;
                         packet.velocity.y = (basisA2.y * cos2 + basisB2.y * sin2 + dir2.y) * scale2;
                         packet.velocity.z = (basisA2.z * cos2 + basisB2.z * sin2 + dir2.z) * scale2;
@@ -2870,7 +2870,7 @@ typedef struct FxCfA9A4Motion {
 } FxCfA9A4Motion;
 
 f32 func_15144528(f32, f32, f32);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_1508B20C(f32, f32, f32, f32);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, s32, void *, void *, void *, f32 *, s32, s32, f32);
@@ -3125,7 +3125,7 @@ s32 func_1519A9A4(FxCfA9A4Actor *actor) {
                     packet.kind = 0x14;
                 }
                 packet.life = func_150ADA20() % (u32)(state->lifeRange + 1) + state->lifeBase;
-                func_15143794((s16)(func_150ADA20() & 0xFF), (s16)((func_150ADA20() & 0x7F) - 0x3F), spawnValue, &jitter);
+                yawPitchRadiusToVector((s16)(func_150ADA20() & 0xFF), (s16)((func_150ADA20() & 0x7F) - 0x3F), spawnValue, &jitter);
                 packet.start.x = spawnPos.x + jitter.x;
                 packet.start.y = spawnPos.y + jitter.y;
                 packet.start.z = spawnPos.z + jitter.z;
@@ -3477,7 +3477,7 @@ typedef struct CharacterFlamethrowerLightDescriptor {
 } CharacterFlamethrowerLightDescriptor;
 
 void *func_10022EC0(void *, const void *, u32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_800A8AF8;
 
 s32 func_1519C09C(s32 ownerAddr, f32 *source, u8 lightA, u8 lightB, u8 lightC,
@@ -3504,7 +3504,7 @@ s32 func_1519C09C(s32 ownerAddr, f32 *source, u8 lightA, u8 lightB, u8 lightC,
     position[0] = (s32)source[0];
     position[1] = (s32)source[1];
     position[2] = (s32)source[2];
-    result = func_151602C0((u8 *)&descriptor, position, lightA, lightB, lightC,
+    result = lightEffectCreate((u8 *)&descriptor, position, lightA, lightB, lightC,
                           lightD, 0xFF, 0, 0x24, option, extra);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x20);

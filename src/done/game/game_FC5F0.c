@@ -15,9 +15,9 @@ typedef struct GameFC5F0Surface {
     void *object;
 } GameFC5F0Surface;
 
-void func_1504715C(GameFC5F0Surface *, void *);
+void collisionHitFromState(GameFC5F0Surface *, void *);
 f32 func_150ADA68(void);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32,
                       f32, f32, s32, void *, s32, s32, s32, s32);
 extern f32 frameDelta;
@@ -42,14 +42,14 @@ void func_150CF140(u8 *arg0) {
         *(f32 *)(state + 8) += (0.06f + func_150ADA68() * 0.0704f) * frameDelta;
         func_1515C244(owner, &origin, &upper, &lower);
         radius = (upper + lower) * 0.5f;
-        func_1504715C(&surface, owner);
+        collisionHitFromState(&surface, owner);
         while (*(f32 *)(state + 8) > 1.0f) {
             angle = func_150ADA20() & 0xFF;
-            func_15143794(angle, (s16)((func_150ADA20() % 76U) - 0x40), radius, &position);
+            yawPitchRadiusToVector(angle, (s16)((func_150ADA20() % 76U) - 0x40), radius, &position);
             position.x += origin.x;
             position.y += origin.y;
             position.z += origin.z;
-            func_15143794(angle, (s16)((func_150ADA20() % 54U) - 0x38),
+            yawPitchRadiusToVector(angle, (s16)((func_150ADA20() % 54U) - 0x38),
                            func_150ADA68() * 1.4430001f + 2.2680001f, &direction);
             func_151D9014(&position.x, &direction.x, 5, func_150ADA68() * 0.286f + -0.78700006f,
                            (func_150ADA20() % 21U) + 0x1E, (func_150ADA20() % 156U) + 0x64,

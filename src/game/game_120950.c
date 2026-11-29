@@ -92,12 +92,12 @@ void func_1505959C(void *, s32);
 u8 func_150599C8(u8 *, u8, u16);
 void func_1505A3A8(f32, void *, f32, f32, u8);
 f32 func_1505A5CC(void *);
-s32 func_1505A630(f32, f32, s32);
+s32 yawFromXZDelta(f32, f32, s32);
 void func_1506E5FC(void);
 void func_1506E8D8(void);
 f32 func_150F34A0(s32, f32);
 
-void func_1505E650(void *, s32, f32, f32, f32, f32, s32);
+void actorStartAnimation(void *, s32, f32, f32, f32, f32, s32);
 /* Raw callee consumes global commandArg, not incoming arguments. */
 void func_15073FA0(void);
 f32 fabsf(f32);
@@ -228,7 +228,7 @@ void func_150F34F4(u8 *arg0) {
         }
     } else if (((Game120950Actor *) arg0)->field_102 == 0) {
         ((Game120950Actor *) arg0)->field_AD = 0;
-        sp7E = func_1505A630((f32) ((Game120950Input *) D_800CC284)->stickX, (f32) ((Game120950Input *) D_800CC284)->stickY, 0);
+        sp7E = yawFromXZDelta((f32) ((Game120950Input *) D_800CC284)->stickX, (f32) ((Game120950Input *) D_800CC284)->stickY, 0);
         var_fv1 = func_1505A5CC(D_800CC284);
         if (((Game120950Input *) D_800CC284)->buttons & 0x10) {
             var_fv1 = 0.0f;
@@ -283,7 +283,7 @@ void func_150F34F4(u8 *arg0) {
                     sp50 = var_v1;
                     sp34 = var_a1;
                     sp48 = var_fv1_2;
-                    temp_fv0 = func_1505A6F8(currentActor, var_a1);
+                    temp_fv0 = actorDistanceXZ(currentActor, var_a1);
                     temp_cond = temp_fv0 < var_fv1_2;
                     if (temp_cond) {
                         ((Game120950Actor *) arg0)->field_222 = (s8) var_v1;
@@ -509,7 +509,7 @@ block_80:
             var_v0_3 = 0x17;
             var_fv1_3 += D_800A19D4;
         }
-        func_1505E650(arg0, var_v0_3 & 0xFFFF, var_fv1_3, 9.0f, 0.0f, 0.0f, 0);
+        actorStartAnimation(arg0, var_v0_3 & 0xFFFF, var_fv1_3, 9.0f, 0.0f, 0.0f, 0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150F34F4 */

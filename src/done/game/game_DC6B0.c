@@ -349,7 +349,7 @@ void func_150AFDB0(void) {
     }
     effectTraversalDepth--;
 }
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150E1AB0(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 void func_150E2DB4(s32, u8, s16, s32, f32, f32, f32, f32, f32, f32, s16, s16, u16, u8);
 extern void *currentActor;
@@ -377,11 +377,11 @@ void func_150AFE64(s32 arg0) {
         near_x = 0.0f;
         near_y = 0.0f;
         near_z = -20.0f;
-        func_150A7960(matrix[0], 0.0f, 0.0f, -20.0f, &near_x, &near_y, &near_z);
+        matrixTransformPoint(matrix[0], 0.0f, 0.0f, -20.0f, &near_x, &near_y, &near_z);
         far_x = 0.0f;
         far_y = 0.0f;
         far_z = -150.0f;
-        func_150A7960(matrix[0], 0.0f, 0.0f, -150.0f, &far_x, &far_y, &far_z);
+        matrixTransformPoint(matrix[0], 0.0f, 0.0f, -150.0f, &far_x, &far_y, &far_z);
         func_150E1AB0(0, near_x, near_y, near_z, far_x, far_y, far_z,
                      40.0f, 0.0f, 2.0f, 120.0f, 60, 35,
                      0, 0, 0, 0, 0, 0, 0, 0, 0,

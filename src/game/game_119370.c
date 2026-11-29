@@ -23,13 +23,13 @@ typedef struct {
     u8 flags;
 } Game119370Light;
 
-void func_15145EA4(f32 **, f32 **, s32, s32);
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 u32 func_150ADA20();
 f32 func_150ADA68();
-void func_15143874(s16, f32, f32 *, f32 *);
+void yawRadiusToXZOffset(s16, f32, f32 *, f32 *);
 s32 func_151C229C(R4DVec *, R4DVec *, s32, s32, u8, s32, f32, f32, f32, f32, f32, u8, void *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void *func_15102B38(void *, u8, R4DVec *, R4DVec *, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
 extern f32 D_800A1500[];
 extern f32 D_800A150C[];
@@ -67,7 +67,7 @@ s32 func_150EBEC0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     sources[1] = D_800A150C;
     targets[0] = &start.x;
     targets[1] = &dir.x;
-    func_15145EA4(sources, targets, *(s32 *)((u8 *)arg0 + 0x1D4) + 0x80, 2);
+    matrixTransformOffsets(sources, targets, *(s32 *)((u8 *)arg0 + 0x1D4) + 0x80, 2);
     dir.x -= start.x;
     dir.y -= start.y;
     dir.z -= start.z;
@@ -78,12 +78,12 @@ s32 func_150EBEC0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
 
         source = (f32 *)(s32)&D_800A1518[arg1]; // FAKE: int round trip keeps arg1 * 12 out of CSE with the later &D_800A1518[arg1]
         target = &muzzle.x;
-        func_15145EA4(&source, &target, *(s32 *)((u8 *)arg0 + 0x1D4) + (D_800A1548[arg1] << 6), 1);
+        matrixTransformOffsets(&source, &target, *(s32 *)((u8 *)arg0 + 0x1D4) + (D_800A1548[arg1] << 6), 1);
         if (func_150AC9C0(start.x, start.y, start.z, dir.x, dir.y, dir.z, 0, 0, &hit.x, &hit.y, &hit.z, 0, 0, 0, 0.0f) != 0) {
             f32 dz;
             f32 dx;
 
-            func_15143874(func_150ADA20() & 0xFF, func_150ADA68() * 80.0f, &dx, &dz);
+            yawRadiusToXZOffset(func_150ADA20() & 0xFF, func_150ADA68() * 80.0f, &dx, &dz);
             hit.x += dx;
             hit.z += dz;
             aim = &delta;
@@ -109,7 +109,7 @@ s32 func_150EBEC0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         lightPos[0] = muzzle.x;
         lightPos[1] = muzzle.y;
         lightPos[2] = muzzle.z;
-        func_151602C0(&light.type, lightPos, (func_150ADA20() % 13U) + 0x5A, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg2, arg3);
+        lightEffectCreate(&light.type, lightPos, (func_150ADA20() % 13U) + 0x5A, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg2, arg3);
         size[1] = ((func_150ADA68() * D_800A1550) + D_800A1554) * D_800A1558;
         size[0] = ((func_150ADA68() * D_800A155C) + 968.0f) * D_800A1560;
         func_15102B38(arg0, D_800A1548[arg1], &D_800A1518[arg1], &D_800A1530[arg1], size, (func_150ADA20() % 6U) + 6,

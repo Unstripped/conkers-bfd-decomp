@@ -22,7 +22,7 @@ void func_150BA4C0(void *arg0, u8 arg1, s32 arg2) {
     packet.field_0 = arg0;
     packet.field_4 = *(u8 *)((u8 *)arg0 + 0x3B);
     packet.field_8 = 0.0f;
-    temp_v0 = func_15149130((s16) ((func_150ADA20() % 9U) + 0xF), -1, 0x52, -1, 1, 0x3F, 0xC, (s32) arg1, arg2);
+    temp_v0 = effectTimedCreate((s16) ((func_150ADA20() % 9U) + 0xF), -1, 0x52, -1, 1, 0x3F, 0xC, (s32) arg1, arg2);
     if (temp_v0 != 0) {
         func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0xC);
     }
@@ -42,7 +42,7 @@ typedef struct GameBA55COwner {
 } GameBA55COwner;
 
 f32 func_150ADA68(void);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_1518A3C0(void *, f32 *, f32, f32 *, f32 *, f32, f32, u8, s16, u8, s32, u8, s32);
 extern f32 frameDelta;
 
@@ -77,7 +77,7 @@ void func_150BA55C(u8 *arg0) {
             growth[1] = 0.0f;
             do {
                 randomYaw = func_150ADA20();
-                func_15143794((s16)((randomYaw % 127U) + heading - 0x3F),
+                yawPitchRadiusToVector((s16)((randomYaw % 127U) + heading - 0x3F),
                               (s16)(func_150ADA20() % 31U - 0x32), radius, spawnPosition);
                 spawnPosition[1] *= owner->verticalScale;
                 spawnPosition[0] += position[0];

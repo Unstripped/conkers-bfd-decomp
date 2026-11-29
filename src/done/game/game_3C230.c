@@ -42,7 +42,7 @@ void func_1500EE18(Game3C230Actor *arg0, s32 arg1, s32 arg2) {
 
     packet.owner = arg0;
     packet.type = arg0->type;
-    object = func_15149130(0x12C, -1, 0x45, -1, 0, 0, 8, 0xFF, 1);
+    object = effectTimedCreate(0x12C, -1, 0x45, -1, 0, 0, 8, 0xFF, 1);
     if (object != 0) {
         func_10022EC0(object + 0x28, &packet, sizeof(packet));
     }
@@ -55,7 +55,7 @@ void func_1500EE94(void *arg0) {
     packet.owner = arg0;
     packet.value = 0.0f;
     packet.type = *(u8 *)((u8 *)arg0 + 0x14);
-    temp_v0 = func_15149130(0x12C, -1, 0x46, -1, 0, 0x39, 0xC, 0xFF, 1);
+    temp_v0 = effectTimedCreate(0x12C, -1, 0x46, -1, 0, 0x39, 0xC, 0xFF, 1);
     if (temp_v0 != 0) {
         func_10022EC0(temp_v0 + 0x28, &packet, 0xC);
     }

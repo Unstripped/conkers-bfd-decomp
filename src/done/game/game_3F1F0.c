@@ -98,7 +98,7 @@ s32 func_15011D60(void *arg0) {
         }
     }
 
-    object = func_15149130(0x12C, -1, -1, -1, 0, 0x38, 0x4C, 0xFF, 1);
+    object = effectTimedCreate(0x12C, -1, -1, -1, 0, 0x38, 0x4C, 0xFF, 1);
     if (object != 0) {
         func_10022EC0(object + 0x28, &state, sizeof(state));
     }

@@ -57,7 +57,7 @@ typedef struct Game108320Geometry {
     Game108320BeamMotion motion;
 } Game108320Geometry;
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
 f32 sqrtf(f32);
 f32 fabsf(f32);
@@ -93,8 +93,8 @@ void func_150DAE70(Game108320BeamOwner *arg0, s32 arg1, s32 arg2, s32 arg3) {
             work.transform = arg0->transform + (D_80088928[arg1] << 6);
             wordOffset = arg1 * 4;
             vectorOffset = arg1 * 12;
-            func_15143134((f32 *)((u8 *)D_80088910 + vectorOffset), &work.first.x, work.transform);
-            func_15143134((f32 *)((u8 *)D_8008891C + vectorOffset), &work.second.x, work.transform);
+            matrixTransformOffset((f32 *)((u8 *)D_80088910 + vectorOffset), &work.first.x, work.transform);
+            matrixTransformOffset((f32 *)((u8 *)D_8008891C + vectorOffset), &work.second.x, work.transform);
             speed = *(f32 *)((u8 *)D_8008892C + wordOffset);
             x = speed * (work.second.x - work.first.x);
             work.delta.y = speed * (work.second.y - work.first.y);

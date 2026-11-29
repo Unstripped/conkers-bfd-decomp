@@ -11,8 +11,8 @@ typedef struct Game118400Record Game118400Record;
 s32 func_151420F8();
 extern s32 currentLevel;
 
-s32 func_15046C80(f32 *, u16, f32, void *);
-void func_1504715C(void *, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
+void collisionHitFromState(void *, void *);
 
 s32 func_150EAF50(f32 *arg0, u8 *arg1, void *arg2, u8 arg3) {
     f32 position[3];
@@ -33,8 +33,8 @@ s32 func_150EAF50(f32 *arg0, u8 *arg1, void *arg2, u8 arg3) {
     position[0] = arg0[0];
     position[1] = arg0[1] + 10.0f;
     position[2] = arg0[2];
-    func_1504715C(arg2, arg1);
-    return func_15046C80(position, 0, arg0[1] - 50.0f, arg2);
+    collisionHitFromState(arg2, arg1);
+    return collisionFindGround(position, 0, arg0[1] - 50.0f, arg2);
 }
 
 s32 func_150EB030(s32 arg0, Game118400Record *arg1) {

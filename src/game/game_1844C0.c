@@ -296,7 +296,7 @@ s32 func_15157860(s32 arg0) {
     func_150A7BC0((s32)((u8 *)arg0 + (drawBufferIndex << 6) + 0x7C), arg0);
     return 1;
 }
-void func_15169260(void *arg0, s32 arg1, s32 arg2, u8 arg3);
+void effectBroadcastMessage(void *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern u8 D_800A6060;
 void *func_10022EC0(void *, const void *, u32);
 s32 func_15157010(s32, s32, f32, s32, s32, s32, s32, s32);
@@ -474,5 +474,5 @@ Game1844C0DisplayCommand *func_15157FE8(Game1844C0DisplayCommand *arg0, s32 arg1
     return arg0;
 }
 void func_15158078(s32 arg0, u8 arg1) {
-    func_15169260(&D_800A6060, 3, arg0, arg1);
+    effectBroadcastMessage(&D_800A6060, 3, arg0, arg1);
 }

@@ -66,8 +66,8 @@ s32 func_150880F8(s32, s32);
 void func_1508B1D4(s32);
 void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
 void func_15049688(void *, f32, void *, f32, f32, f32);
-void *func_15083E90(u8);
-void func_15060F28(u8 *, s32);
+void *findActorByUniqueId(u8);
+void actorDestroy(u8 *, s32);
 
 s32 func_1509DFC4(s32 arg0, u32 arg1, T1ACB3D0Args *arg2) {
     s32 id;
@@ -158,10 +158,10 @@ s32 func_1509DFC4(s32 arg0, u32 arg1, T1ACB3D0Args *arg2) {
         return (s32)(D_800D2FD8[arg2->first] * 65536.0f);
     }
     case 24: {
-        void *actor = func_15083E90((u8)arg2->first);
+        void *actor = findActorByUniqueId((u8)arg2->first);
 
         if (actor != 0) {
-            func_15060F28(actor, 0);
+            actorDestroy(actor, 0);
         }
         break;
     }
@@ -247,7 +247,7 @@ s32 func_1509E3DC(s32 arg0, u32 arg1, GameCB3D0Query *arg2) {
     case 21:
         return (s32)(D_800D2FD8[arg2->first] * 65536.0f);
     case 18: {
-        GameCB3D0Position *actor = func_15083E90(arg2->first);
+        GameCB3D0Position *actor = findActorByUniqueId(arg2->first);
 
         if (actor != 0) {
             s32 dx = (s32)actor->x;
@@ -258,7 +258,7 @@ s32 func_1509E3DC(s32 arg0, u32 arg1, GameCB3D0Query *arg2) {
         return 0;
     }
     case 19: {
-        GameCB3D0Position *actor = func_15083E90(arg2->first);
+        GameCB3D0Position *actor = findActorByUniqueId(arg2->first);
 
         if (actor != 0) {
             return (s16)(s32)actor->y;

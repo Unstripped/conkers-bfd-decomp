@@ -89,7 +89,7 @@ void func_1515AF90(s16 cameraIndex) {
         packet.zero = 0.0f;
         if (valid) {
             angle = (func_150ADA20() % 61U) + 5;
-            result = func_151491F4(angle, -1, 0xC, 1, 7, 0x18, 0xFF, 0);
+            result = effectTimedCreateNoDraw(angle, -1, 0xC, 1, 7, 0x18, 0xFF, 0);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x28, &packet, sizeof(packet));
             }

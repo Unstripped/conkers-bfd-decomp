@@ -154,8 +154,8 @@ typedef struct {
 } Game1C0098Hit;
 
 void func_1514FCE8(s16 *, u8, s32);
-void func_1504715C(Game1C0098Hit *, void *);
-s32 func_15046C80(Vec3f *, u16, f32, Game1C0098Hit *);
+void collisionHitFromState(Game1C0098Hit *, void *);
+s32 collisionFindGround(Vec3f *, u16, f32, Game1C0098Hit *);
 extern f32 D_800AA990, D_800AA994, D_800AA998;
 
 void func_151C0098(Vec3f *origin, void *surface, s32 spawnBurst, u8 screen, s32 layer) {
@@ -201,8 +201,8 @@ void func_151C0098(Vec3f *origin, void *surface, s32 spawnBurst, u8 screen, s32 
         start.x = origin->x;
         start.y = origin->y + 100.0f;
         start.z = origin->z;
-        func_1504715C(&hit, surface);
-        if (func_15046C80(&start, 0, origin->y - 1000.0f, &hit) != 0) {
+        collisionHitFromState(&hit, surface);
+        if (collisionFindGround(&start, 0, origin->y - 1000.0f, &hit) != 0) {
             position.x = start.x;
             position.y = hit.height;
             position.z = start.z;
@@ -245,7 +245,7 @@ void func_151C0360(s32 surface, s32 position, u8 screen, s32 layer) {
                   (random.duration % 205U) + 0x12B,
                   1, 1, 0, 0, 0, (s32)screen, 0);
 }
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 typedef struct Game1ED0F0Particle {
     u8 type;
@@ -265,7 +265,7 @@ void func_151C0418(void *origin, u8 screen, s32 layer) {
     position.x = (s32)((Vec3f *)origin)->x;
     position.y = (s32)((Vec3f *)origin)->y;
     position.z = (s32)((Vec3f *)origin)->z;
-    func_151602C0((u8 *)&particle, &position.x,
+    lightEffectCreate((u8 *)&particle, &position.x,
                    (func_150ADA20(origin) % 121U) + 0x3C,
                    0xFF, 0xFF, 0xFF, 0xFF, 0, 0, screen, layer);
 }
@@ -519,7 +519,7 @@ typedef struct {
     s32 transform;
 } Game1ED0F0Object;
 
-void func_15143134(f32 *, f32 *, s32); /* extern */
+void matrixTransformOffset(f32 *, f32 *, s32); /* extern */
 extern u8 D_800AA954[];
 extern Vec3f D_800AA958[];
 
@@ -537,7 +537,7 @@ void func_151C1798(Game1ED0F0Object *object, f32 *out) {
     } else {
         index = 2;
     }
-    func_15143134(&D_800AA958[index].x, out,
+    matrixTransformOffset(&D_800AA958[index].x, out,
                   (D_800AA954[index] << 6) + object->transform);
 }
 void func_151C1814(u8 *effect, u8 *payload, u8 code) {
@@ -567,7 +567,7 @@ void func_151C1860(void *origin, u8 screen, s32 layer) {
     position.x = (s32)((Vec3f *)origin)->x;
     position.y = (s32)((Vec3f *)origin)->y;
     position.z = (s32)((Vec3f *)origin)->z;
-    func_151602C0((u8 *)&particle, &position.x,
+    lightEffectCreate((u8 *)&particle, &position.x,
                    (func_150ADA20(origin) % 11U) + 5,
                    0xFF, 0xFF, 0xFF, 0xFF, 0, 0, screen, layer);
 }

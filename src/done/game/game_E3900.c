@@ -39,7 +39,7 @@ typedef struct {
     f32 field3C;
 } GameE3900Spawn;
 
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_150B3F5C(GameE3900Spawn *, Vec3f *, s16);
 extern Vec3f D_8009FC3C[];
 extern f32 D_8009FC60[], D_8009FC6C[], D_8009FC78[];
@@ -59,10 +59,10 @@ void func_150B648C(u8 arg0) {
         position.y = D_8009FCD0;
         position.z = D_8009FCD4 - byteAngleSin(0xEA) * 150.0f;
     } else if (arg0 == 1) {
-        func_15143794(-0x45, 0x1C, 9.349999f, &spawn.position);
+        yawPitchRadiusToVector(-0x45, 0x1C, 9.349999f, &spawn.position);
         position = D_8009FC3C[arg0];
     } else {
-        func_15143794(0x18, 0xF, 9.349999f, &spawn.position);
+        yawPitchRadiusToVector(0x18, 0xF, 9.349999f, &spawn.position);
         position = D_8009FC3C[arg0];
     }
     spawn.field10 = 4;

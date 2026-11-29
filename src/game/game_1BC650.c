@@ -90,7 +90,7 @@ s32 func_1518F384(u8 *arg0) {
     *(f32 *)(arg0 + 0x2C) += (state->firstValue - *(f32 *)(arg0 + 0x2C)) * D_800A7B78;
     return 1;
 }
-extern void func_15169260(s32 *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void effectBroadcastMessage(s32 *arg0, s32 arg1, s32 arg2, u8 arg3);
 typedef struct {
     s32 value;
 } Game1BC650DispatchDescriptor;
@@ -99,7 +99,7 @@ extern Game1BC650DispatchDescriptor D_800A74D4;
 void func_1518F45C(s32 arg0, u8 arg1) {
     Game1BC650DispatchDescriptor sp1C = D_800A74D4;
 
-    func_15169260(&sp1C.value, 1, arg0, arg1);
+    effectBroadcastMessage(&sp1C.value, 1, arg0, arg1);
 }
 void func_15169850(s32, u8, void *, void *, void *);
 
@@ -251,7 +251,7 @@ void func_1518F89C(void *arg0) {
     *temp_v0 = temp_v0[3] + (temp_v0[4] * func_150ADA68());
     func_1518F8E0(arg0);
 }
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 void *func_1514B8E4(Vec3f *, f32 *, s16, u8, Vec3f *, f32, f32, f32,
                     u8, u8, u8, s32, u8, s16, s16, s32, u8, s32);
 void *func_151D2BA4(void *, void *, s32, u8, s32);
@@ -292,7 +292,7 @@ void func_1518F8E0(void *arg0) {
                     entry = (u8 *)D_800E0990[model] + (func_150ADA20() % (u16)D_800E0968[model]) * 16;
                     sizes[0] = *(f32 *)(state + 0x14) + *(f32 *)(state + 0x1C) * func_150ADA68();
                     sizes[1] = *(f32 *)(state + 0x18) + *(f32 *)(state + 0x20) * func_150ADA68();
-                    func_15143134((f32 *)(entry + 4), (f32 *)&position, (entry[0] << 6) + *(s32 *)(source + 0x1D4));
+                    matrixTransformOffset((f32 *)(entry + 4), (f32 *)&position, (entry[0] << 6) + *(s32 *)(source + 0x1D4));
                     effect = func_1514B8E4(&position, sizes, -1,
                         state[0x24] + func_150ADA20() % (u32)(state[0x25] + 1),
                         (Vec3f *)D_800A5480, 0.0f, 1.0f, *(f32 *)(state + 0x50),
@@ -666,7 +666,7 @@ typedef struct Game19021CLocals {
 } Game19021CLocals;
 
 void *func_10022EC0(void *, const void *, u32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_800A6760[];
 extern f32 D_800A67C0[];
 extern f32 D_800A6820[];
@@ -698,7 +698,7 @@ s32 func_1519021C(s32 arg0, u8 *arg1, u8 arg2, s16 arg3, u8 arg4,
     locals.position[0] = (s32)*(f32 *)(arg1 + 0x14);
     locals.position[1] = (s32)*(f32 *)(arg1 + 0x18);
     locals.position[2] = (s32)*(f32 *)(arg1 + 0x1C);
-    result = func_151602C0((u8 *)&locals.descriptor, locals.position,
+    result = lightEffectCreate((u8 *)&locals.descriptor, locals.position,
                            0, 0xFF, 0xD1, 0, 0xFF, 0, 0x30, arg4, arg5);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &locals.node, 8);

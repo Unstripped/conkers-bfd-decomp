@@ -472,7 +472,7 @@ void func_1503ECA0(s32 actorIndex) {
 void func_1503EEB8(void) {
 
 }
-void func_15060F28(u8 *, s32);
+void actorDestroy(u8 *, s32);
 void func_1503ECA0(s32);
 
 void func_1503EEC0(s32 actorIndex) {
@@ -485,7 +485,7 @@ void func_1503EEC0(s32 actorIndex) {
     timer -= frameTicks;
     slot->timer = timer;
     if (timer <= 0) {
-        func_15060F28(actors + (actorIndex * 0x32C), 1);
+        actorDestroy(actors + (actorIndex * 0x32C), 1);
     }
 }
 s32 func_1503EF4C(s32 type, s32 group, s32 actorIndex) {

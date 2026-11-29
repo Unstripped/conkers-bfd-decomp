@@ -55,10 +55,10 @@ typedef struct Game116D40Flash {
 } Game116D40Flash;
 
 f32 func_150ADA68(void);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_15130374(s32, u8, s32, u8, s32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
-s32 func_151602C0(void *, Vec3i *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(void *, Vec3i *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_150E9890(void *arg0, void *arg1, f32 arg2, u8 arg3, s32 arg4) {
     Game116D40Spawn spawn;
@@ -135,7 +135,7 @@ void func_150E9890(void *arg0, void *arg1, f32 arg2, u8 arg3, s32 arg4) {
         burst.position = *(Vec3f *)arg0;
         burst.life = (func_150ADA20() % 41U) + 29;
         burst.colors[0] = (func_150ADA20() % 76U) + 180;
-        func_15143794((s16)(func_150ADA20() & 0xFF), (s16)-(func_150ADA20() % 65U),
+        yawPitchRadiusToVector((s16)(func_150ADA20() & 0xFF), (s16)-(func_150ADA20() % 65U),
                       (func_150ADA68() * 2031.0f + 1641.0f) * 0.01f, &burst.velocity);
         burst.width = burst.height = (func_150ADA68() * 3047.0f + 1016.0f) * 0.0001f * arg2;
         burst.scalar4C = (func_150ADA68() * 99.0f + -206.0f) * 0.01f;
@@ -150,7 +150,7 @@ void func_150E9890(void *arg0, void *arg1, f32 arg2, u8 arg3, s32 arg4) {
     pos.x = ((Vec3f *)arg0)->x;
     pos.y = ((Vec3f *)arg0)->y;
     pos.z = ((Vec3f *)arg0)->z;
-    func_151602C0(&flash, &pos, (func_150ADA20() % 31U) + 70, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg3, arg4);
+    lightEffectCreate(&flash, &pos, (func_150ADA20() % 31U) + 70, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg3, arg4);
 }
 typedef struct Game116D40EmitterState {
     s32 target;
@@ -163,7 +163,6 @@ typedef struct Game116D40EmitterState {
 
 f32 func_150ADA68(void);
 void func_1514470C(s32, void *);
-void func_15143794(s16, s16, f32, void *);
 void func_150E9890(void *, void *, f32, u8, s32);
 extern f32 frameDelta;
 
@@ -183,7 +182,7 @@ void func_150E9E34(u8 *arg0) {
             func_1514470C(state->target, &sp80);
             first = func_150ADA20();
             second = func_150ADA20();
-            func_15143794((s16)(first & 0xFF),
+            yawPitchRadiusToVector((s16)(first & 0xFF),
                            (s16)(0x40 - (second % 129U)),
                            func_150ADA68() * 600.0f * 0.01f,
                            &sp74);

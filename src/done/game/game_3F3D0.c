@@ -15,7 +15,7 @@ void func_15011F20(s32 arg0) {
     sp34[0] = 50.0f;
     sp34[1] = 50.0f;
     sp34[2] = 0.0f;
-    temp_v0 = func_15149130(0x12C, -1, 0x47, -1, 0, 0, 0xC, 0xFF, 1);
+    temp_v0 = effectTimedCreate(0x12C, -1, 0x47, -1, 0, 0, 0xC, 0xFF, 1);
     if (temp_v0 != 0) {
         func_10022EC0((u8 *)temp_v0 + 0x28, sp34, 0xC);
     }

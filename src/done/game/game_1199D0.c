@@ -37,7 +37,7 @@ void func_150EC520(u8 *arg0) {
             do {
                 void *spawned;
                 func_151432BC(state->shape, &point.x, &point.z, &upper, &point.y);
-                spawned = func_15149130(func_150ADA20() % 131U + 0x50, -1, 0x5A, -1, 1, 0, 0x10, arg0[0xC], arg0[1]);
+                spawned = effectTimedCreate(func_150ADA20() % 131U + 0x50, -1, 0x5A, -1, 1, 0, 0x10, arg0[0xC], arg0[1]);
                 if (spawned != NULL) {
                     func_10022EC0((u8 *)spawned + 0x28, &point, 0x10);
                 }
@@ -158,7 +158,7 @@ void func_150ECA68(void *arg0, u8 arg1, u8 arg2, u8 arg3,
     params.field_7 = arg3;
     params.field_8 = arg4;
     params.field_9 = arg5;
-    result = func_15149130((arg6 == -1) ? 0x12C : arg6, -1, 0x5D, -1,
+    result = effectTimedCreate((arg6 == -1) ? 0x12C : arg6, -1, 0x5D, -1,
                            (arg6 == -1) ? 0 : 1, 0x45, 0xC, arg7, arg8);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &params, 0xC);

@@ -107,7 +107,7 @@ void func_150FCBC0(u8 arg0) {
                 do {
                     angle = D_800A1EE0[arg0][0] + func_150ADA20() % (D_800A1EE0[arg0][1] + 1);
                     particle.angle = angle - 40;
-                    func_15143874(angle, (f32)region[3], &particle.position.value0, &particle.position.value2);
+                    yawRadiusToXZOffset(angle, (f32)region[3], &particle.position.value0, &particle.position.value2);
                     particle.position.value0 += (f32)region[0];
                     particle.position.value2 += (f32)region[2];
                     particle.position.value1 = (f32)region[1] + (f32)region[4] * func_150ADA68();

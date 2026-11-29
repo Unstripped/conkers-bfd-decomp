@@ -310,7 +310,7 @@ void func_1514B034(Vec3f *arg0, u8 arg1, s32 arg2) {
         particle.field2A = 1;
         particle.field34 = 0x1C;
         do {
-            func_15143874((s16)(func_150ADA20() & 0xFF), func_150ADA68() * 42.0f,
+            yawRadiusToXZOffset((s16)(func_150ADA20() & 0xFF), func_150ADA68() * 42.0f,
                           &particle.position.x, &particle.position.z);
             particle.position.x += arg0->x;
             particle.position.z += arg0->z;
@@ -395,7 +395,7 @@ typedef struct Game1514B364Packet {
     s16 field56;
 } Game1514B364Packet;
 
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 void func_15152B38(void *, u8, s32);
 void func_15152F70(void *, u8);
 
@@ -412,7 +412,7 @@ void func_1514B364(Vec3f *arg0, s32 arg1, u8 arg2, s32 arg3) {
         probe.x = arg0->x;
         probe.y = arg0->y + 200.0f;
         probe.z = arg0->z;
-        if (func_15046C80(&probe.x, 0, arg0->y - 200.0f, (void *)arg1) != 0) {
+        if (collisionFindGround(&probe.x, 0, arg0->y - 200.0f, (void *)arg1) != 0) {
             burst.countBase = 10;
             burst.countRange = 0;
             burst.sizeBase = 9.900001f;

@@ -33,7 +33,7 @@ typedef struct Game7F710MotionObject {
     Game7F710MotionController *controller;
 } Game7F710MotionObject;
 
-void func_1505E650(Game7F710MotionObject *, s32, f32, f32, f32, f32, s32);
+void actorStartAnimation(Game7F710MotionObject *, s32, f32, f32, f32, f32, s32);
 void func_1505A770(Game7F710MotionObject *);
 extern f32 D_8009933C;
 extern f32 D_80099340;
@@ -53,13 +53,13 @@ void func_15052260(Game7F710MotionObject *arg0) {
         arg0->x = arg0->x + ((f32)controller->targetX - arg0->x) * factor;
         arg0->y = arg0->y + ((f32)(controller->targetY - 0x50) - arg0->y) * factor;
         arg0->z = arg0->z + ((f32)controller->targetZ - arg0->z) * factor;
-        func_1505E650(arg0, 0x14, 1.0f, 6.0f, 0.0f, 0.0f, 0);
+        actorStartAnimation(arg0, 0x14, 1.0f, 6.0f, 0.0f, 0.0f, 0);
         arg0->speed = -10.0f;
     } else {
         if ((s32)arg0->timer == 0) {
             controller->mode = 0;
         } else {
-            func_1505E650(arg0, 0x38, 1.0f, 6.0f, 0.0f, 0.0f, 0);
+            actorStartAnimation(arg0, 0x38, 1.0f, 6.0f, 0.0f, 0.0f, 0);
         }
         func_1505A770(arg0);
     }
@@ -116,11 +116,11 @@ void func_15052408(Game7F710State *arg0) {
 void func_15052458(s32 arg0) {
 
 }
-void func_15060F28(u8 *arg0, s32 arg1);
+void actorDestroy(u8 *arg0, s32 arg1);
 
 void func_15052464(u8 *arg0) {
     if (arg0[0x1CA] == 0) {
-        func_15060F28(arg0, 1);
+        actorDestroy(arg0, 1);
     }
 }
 extern f32 D_800D1550;

@@ -36,10 +36,10 @@ typedef struct {
     f32 field_40;
 } Game11A680Position;
 
-s32 func_1505A630(f32, f32, s32);
+s32 yawFromXZDelta(f32, f32, s32);
 
 void func_150ED234(Game11A680Position *arg0, Game11A680Position *arg1) {
-    func_150ED1D0((f32)(func_1505A630(arg1->field_14 - arg0->field_14,
+    func_150ED1D0((f32)(yawFromXZDelta(arg1->field_14 - arg0->field_14,
                                      arg0->field_1C - arg1->field_1C, 0) + 0x4000) * 0.005493164f,
                   arg0->field_40);
 }
@@ -49,7 +49,7 @@ f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 f32 func_15048408(f32);
 f32 func_150484A0(f32, f32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151EFEB8(void *, s32);
 extern f32 D_800A1590, D_800A1594, D_800A1598, D_800A159C;
 extern f32 D_800A15A0, D_800A15A4, D_800A15A8;
@@ -74,7 +74,7 @@ f32 func_150ED298(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) 
     transform = *(s32 *)((u8 *)arg0 + 0x1D4);
     if (transform != 0) {
         func_151EFEB8(matrix, transform + 0xC0);
-        func_150A7960(matrix, 0.0f, 0.0f, 1.0f, &x, &y, &z);
+        matrixTransformPoint(matrix, 0.0f, 0.0f, 1.0f, &x, &y, &z);
         x -= matrix[12];
         z -= matrix[14];
         y -= matrix[13];

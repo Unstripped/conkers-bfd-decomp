@@ -59,7 +59,7 @@ void func_150B0C58(void *arg0, u8 arg1, s32 arg2) {
     packet.owner = arg0;
     packet.type = *(u8 *)((u8 *)arg0 + 0x3B);
     packet.value = 0.0f;
-    temp_v0 = func_15149130(0x12C, -1, 0x58, -1, 0, 0x43, 0xC, arg1, arg2);
+    temp_v0 = effectTimedCreate(0x12C, -1, 0x58, -1, 0, 0x43, 0xC, arg1, arg2);
     if (temp_v0 != 0) {
         func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0xC);
     }
@@ -69,7 +69,7 @@ void func_150B0CE0(s32 arg0, s32 arg1, u8 arg2) {
 }
 void func_150B0A60(u8 *, u8 *, f32 *, f32 *, f32 *, s16 *);
 void func_1514373C(f32, f32, f32 *, f32 *);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32,
                   f32, f32, s32, s32, s32, s32, s32, s32);
 extern f32 D_8009F860[], D_8009F868[];
@@ -126,7 +126,7 @@ void func_150B0D20(u8 *arg0) {
             do {
                 func_150B0A60(owner, player, forward, side, position, &angle);
                 choice = func_150ADA20();
-                func_15143794(angle, (s16)(choice % 26U - 41),
+                yawPitchRadiusToVector(angle, (s16)(choice % 26U - 41),
                               func_150ADA68() * 3.77f + 4.06f, velocity);
                 velocity[0] -= *(f32 *)motion * 0.9250001f;
                 velocity[2] -= *(f32 *)(motion + 8) * 0.9250001f;

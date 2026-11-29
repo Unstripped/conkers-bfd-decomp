@@ -73,7 +73,7 @@ typedef struct {
 
 void *func_15149550(f32 *, u8, u8, u8, u8, s32);
 f32 func_150ADA68(void);
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 extern f32 frameDelta;
 
 void func_151A5660(u8 *arg0) {
@@ -172,7 +172,7 @@ void func_151A5660(u8 *arg0) {
                 probe.x = particle.position.x;
                 probe.y = high;
                 probe.z = particle.position.z;
-                if (func_15046C80(&probe.x, 0, low, &emitter->groundY) != 0) {
+                if (collisionFindGround(&probe.x, 0, low, &emitter->groundY) != 0) {
                     particle.position.y = emitter->groundY;
                 } else {
                     particle.position.y = low;

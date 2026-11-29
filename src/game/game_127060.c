@@ -165,7 +165,7 @@ void func_150F9BB0(u8 *arg0, u8 arg1, s32 arg2) {
     burst.sparks[1] = 0;
     burst.glows[0] = 0;
     burst.glows[1] = 0;
-    object = func_15149130(0x46, -1, 0x4D, -1, 1, 0x33, 0x18, arg1, arg2);
+    object = effectTimedCreate(0x46, -1, 0x4D, -1, 1, 0x33, 0x18, arg1, arg2);
     if (object != NULL) {
         data = (Game127060BurstData *)((u8 *)object + 0x28);
         func_10022EC0(data, &burst, sizeof(burst));
@@ -352,7 +352,7 @@ typedef struct {
     Game127060Group group;
 } Game127060Effect;
 
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 extern Vec3f D_800A1CCC, D_800A1CD8, D_800A1CE4, D_800A1CF0;
 extern f32 D_800A1D94;
 
@@ -387,7 +387,7 @@ void func_150FA1B8(Game127060Effect *effect) {
         outputs[1] = &first[1];
         outputs[2] = &second[0];
         outputs[3] = &second[1];
-        func_15145EA4((s32 *)inputs, (s32 *)outputs, (s32)(owner->transform + 0x40), 4);
+        matrixTransformOffsets((s32 *)inputs, (s32 *)outputs, (s32)(owner->transform + 0x40), 4);
         i = 0;
         do {
             cursor = (Game127060Group *)((u8 *)group + i * 4);
@@ -527,7 +527,7 @@ typedef struct Game127060SparkMotion {
 } Game127060SparkMotion;
 
 f32 func_150ADA68(void);
-void func_15153F18(s16 *, void *, void *, u8, s32);
+void particleBurstEmit(s16 *, void *, void *, u8, s32);
 void func_15150178(s16 *, f32 *, void *, u8, s32);
 extern Vec3f D_800A1CFC[];
 extern f32 D_800A1D98;
@@ -551,8 +551,8 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
 
     transform = *(s32 *)((u8 *)arg0 + 0x1D4);
     if (transform != 0) {
-        func_15143134((f32 *)&D_800A1CFC[arg1], (f32 *)&origin, transform + 0x140);
-        func_1504715C(&hit, (struct Game71820CollisionState *)arg0);
+        matrixTransformOffset((f32 *)&D_800A1CFC[arg1], (f32 *)&origin, transform + 0x140);
+        collisionHitFromState(&hit, (struct Game71820CollisionState *)arg0);
         {
         void *result;
         primary.field00 = 0;
@@ -579,7 +579,7 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         primary.field24 = 12.0f;
         primary.field28 = D_800A1DA4;
         primary.field40 = 1.0f;
-        func_15153F18(&primary.field00, &primary.position, &hit, arg2, arg3);
+        particleBurstEmit(&primary.field00, &primary.position, &hit, arg2, arg3);
         {
         s32 first;
         secondary.position = origin;
@@ -674,7 +674,7 @@ void func_150FAA40(u8 arg0, s32 arg1) {
         packet.first = scenePointTable + 0x71C;
         packet.second = scenePointTable + 0x6E8;
         packet.value = 0.0f;
-        temp_v0 = func_15149130(0x12C, -1, 0x57, -1, 0, 0x46, 0xC, (s32)arg0, arg1);
+        temp_v0 = effectTimedCreate(0x12C, -1, 0x57, -1, 0, 0x46, 0xC, (s32)arg0, arg1);
         if (temp_v0 != 0) {
             D_80088B60 = 1;
         }

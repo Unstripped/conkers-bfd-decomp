@@ -90,7 +90,7 @@ typedef struct Game10D280Light {
 f32 func_150ADA68(void);
 void *func_15107700(void *, s16, s16, s16, s32, f32, f32, s16, s16, u8 *, u8, s32);
 void func_15107B78(void *, s16, s16, u8, s32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 frameTicks;
 
 void func_150DFEFC(Game10D280Effect *arg0) {
@@ -117,7 +117,7 @@ void func_150DFEFC(Game10D280Effect *arg0) {
         light.mode = -1;
         light.duration = func_150ADA20() % 11U + 5;
         light.flags = 0;
-        func_151602C0(&light.type, position, func_150ADA20() % 121U + 50,
+        lightEffectCreate(&light.type, position, func_150ADA20() % 121U + 50,
                        255, 255, 255, 255, 0, 0, arg0->flags, arg0->kind);
         state->lightTimer = func_150ADA20() % 81U + 69;
     }

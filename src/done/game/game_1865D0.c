@@ -370,7 +370,7 @@ typedef struct {
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
 void func_150A8050(void *, f32, f32, f32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 s32 func_151454BC(u8, f32, void *);
 extern u8 D_800BE9EB;
 extern f32 frameDelta;
@@ -428,7 +428,7 @@ void func_15159C08(u8 *arg0) {
             x = func_15047D60(angle) * radius;
             z = func_15047C00(angle) * radius;
             func_150A8050(matrix, emitter[8], emitter[9], 0.0f);
-            func_150A7960(matrix, x, 0.0f, z, &motion.offset.x, &motion.offset.y, &motion.offset.z);
+            matrixTransformPoint(matrix, x, 0.0f, z, &motion.offset.x, &motion.offset.y, &motion.offset.z);
             motion.angle = func_150ADA68() * 6.2831855f;
             motion.spin = (func_150ADA68() * 320.0f + -160.0f) * 0.001f;
             {
@@ -777,7 +777,7 @@ void func_1515AA84(Game1865D0Arg *arg0, Game1865D0Copy12 *arg1, f32 scale, s32 a
     spawn.input = *arg1;
     spawn.scale = scale;
     spawn.copied = arg0->copied;
-    result = func_15149130((s16)((func_150ADA20() % (u32)(range->range + 1)) + range->base), -1, 0x3F, -1, 1, 0, 0x3C,
+    result = effectTimedCreate((s16)((func_150ADA20() % (u32)(range->range + 1)) + range->base), -1, 0x3F, -1, 1, 0, 0x3C,
                           arg0->valueC, arg0->value1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &spawn, 0x3C);

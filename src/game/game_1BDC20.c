@@ -168,7 +168,7 @@ void func_15191400(u8 *arg0) {
     func_100226F0(*(void **)(arg0 + 0x24), 0x2D0);
 }
 s32 func_1514672C(f32 *);
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 void func_151DBCBC(u8, f32, s16, s32, f32 *, u8, s32);
 void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 extern f32 frameDelta, D_800A801C, D_800A8020;
@@ -217,7 +217,7 @@ s32 func_15191520(u8 *arg0) {
     if (func_1514672C(position) == 0) {
         return 0;
     }
-    if (func_15046C80(position, 0, *(f32 *)(arg0 + 0x38) - *(f32 *)(arg0 + 0x30), (u8 *)motion + 0x38) != 0) {
+    if (collisionFindGround(position, 0, *(f32 *)(arg0 + 0x38) - *(f32 *)(arg0 + 0x30), (u8 *)motion + 0x38) != 0) {
         position[1] = motion[14];
         if (((u8 *)motion)[0x55] == 3) {
             func_151DBCBC(((u8 *)motion)[0x5C], *(f32 *)(arg0 + 0x2C) * *(f32 *)(arg0 + 0x30) * 0.25f,
@@ -335,7 +335,7 @@ void func_15191A84(void *arg0, void *arg1, u8 arg2) {
         func_15169850(arg1, arg2, (s32 *)temp_a2, temp_a2 + 4, arg0);
     }
 }
-void func_15169260(s32 *, s32, void *, u8);
+void effectBroadcastMessage(s32 *, s32, void *, u8);
 extern s32 D_800A8010;
 
 void func_15191B8C(void *arg0, u8 arg1) {
@@ -343,5 +343,5 @@ void func_15191B8C(void *arg0, u8 arg1) {
 
     sp1C = D_800A8010;
     func_151494E0(arg0, arg1);
-    func_15169260(&sp1C, 1, arg0, arg1);
+    effectBroadcastMessage(&sp1C, 1, arg0, arg1);
 }

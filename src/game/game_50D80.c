@@ -390,7 +390,7 @@ extern u8 D_800C35E8[];
 extern Game50D80DispatchEntry *D_800C35F0[];
 extern Game50D80DispatchState *D_800C3958[];
 extern u8 D_800C3C88;
-void *func_15083E90(u8);
+void *findActorByUniqueId(u8);
 s32 func_1502460C(void *, s32, s32, s32, s32, void *, void *, void *, s32);
 s32 func_150265CC(void *, s32, s32, s32, s32, void *, void *, void *, s32);
 s32 func_15029BB8(void *, s32, s32, s32, s32, void *, void *, void *, s32, s32);
@@ -408,7 +408,7 @@ void func_1502A8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     entry = &D_800C35F0[arg4][arg1];
     state = 0;
     if (entry->kind == 2) {
-        actor = func_15083E90(entry->index);
+        actor = findActorByUniqueId(entry->index);
         if (actor == 0) {
             return;
         }

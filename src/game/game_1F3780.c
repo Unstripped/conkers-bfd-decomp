@@ -21,7 +21,7 @@ void func_151C6974(s32 arg0, s32 arg1, s32 arg2) {
 void func_151C69A0(s32 arg0, s32 arg1, s32 arg2) {
     func_151C69CC(arg0, arg2, 1, arg2);
 }
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
 f32 func_150ADA68(void);
 extern s32 D_800AAB00[];
@@ -41,7 +41,7 @@ u8 arg2;
     s32 matrixAddress;
 
     matrixAddress = *(s32 *)((u8 *)arg0 + 0x1D4) + D_800AAB00[arg2];
-    func_15143134((f32 *)((u8 *)D_800AAB08 + (arg2 * 0xC)), (f32 *)arg1,
+    matrixTransformOffset((f32 *)((u8 *)D_800AAB08 + (arg2 * 0xC)), (f32 *)arg1,
                    matrixAddress);
 }
 
@@ -57,7 +57,7 @@ typedef struct Game1F3780EffectPacket {
 
 void func_150F7470(Vec3f *, Vec3f *, s32, Vec3f *, u8, s32, f32, f32, f32, u8 *, u8, u8, u8, u8, s32, s8, s32, u8, u8, s32);
 s32 func_15142A5C(void *);
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 s32 effectListFindByKind(void *, s16, void **);
 void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
 void func_151D5148(void *);
@@ -94,7 +94,7 @@ void func_151C6A28(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
             outputs[0] = &first.x;
             outputs[1] = &second.x;
             outputs[2] = &third.x;
-            func_15145EA4(inputs, (s32 *)outputs, transform, 3);
+            matrixTransformOffsets(inputs, (s32 *)outputs, transform, 3);
             third.x -= second.x;
             third.y -= second.y;
             third.z -= second.z;

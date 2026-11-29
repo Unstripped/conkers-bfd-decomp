@@ -195,7 +195,7 @@ s32 func_150CD17C(GameFA360Drifter *arg0) {
     return 1;
 }
 void *func_10022EC0(void *, const void *, u32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A8050(void *, f32, f32, f32);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 
@@ -246,7 +246,7 @@ void *func_150CD59C(u8 *arg0, s16 arg1) {
         }
         for (i = 0; i < 4; i++) {
             f32 *point = corners[i];
-            func_150A7960(matrix, point[0], point[1], zero,
+            matrixTransformPoint(matrix, point[0], point[1], zero,
                          &point[0], &point[1], &point[2]);
             *(s16 *)vertices = (s32)point[0];
             *(s16 *)((u8 *)vertices + 2) = (s32)point[1];

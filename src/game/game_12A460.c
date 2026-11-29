@@ -73,8 +73,8 @@ void *func_10022EC0(void *, const void *, u32);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void *func_1513D594(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, s32, s32, u8, s32, u8, s32);
 s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
-s32 func_15046C80(Vec3f *, u16, f32, Game71820Hit *);
-void func_1504715C(Game71820Hit *, void *);
+s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
+void collisionHitFromState(Game71820Hit *, void *);
 s32 func_1505D024(void *, s32, u16, s32);
 f32 func_150ADA68();
 extern f32 D_800A1F30;
@@ -104,8 +104,8 @@ void func_150FCFD4(u8 *arg0, u8 arg1, s32 arg2) {
     ray.y = *(f32 *)(arg0 + 0x18) + 100.0f;
     pos.z = *(f32 *)(arg0 + 0x1C);
     ray.z = pos.z;
-    func_1504715C(&hit, arg0);
-    if (func_15046C80(&ray, 0, -10000.0f, &hit) != 0) {
+    collisionHitFromState(&hit, arg0);
+    if (collisionFindGround(&ray, 0, -10000.0f, &hit) != 0) {
         onGround = 1;
         pos.y = hit.height;
     } else {

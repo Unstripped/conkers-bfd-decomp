@@ -47,33 +47,33 @@ typedef struct Game90840Value {
     f32 field_18;
 } Game90840Value;
 
-s32 func_1505A630(f32, f32, s32);
+s32 yawFromXZDelta(f32, f32, s32);
 extern Game90840Actor actors[];
 
 s16 func_15063390(Game90840Actor *arg0) {
     Game90840Actor *other = &actors[arg0->field_222];
 
-    return func_1505A630(other->x - arg0->x, arg0->z - other->z, 0);
+    return yawFromXZDelta(other->x - arg0->x, arg0->z - other->z, 0);
 }
-s32 func_15083568(void *, s32, f32, s32);
-void func_1505E650(void *, s32, f32, f32, f32, f32, s32);
+s32 actorStartActionList(void *, s32, f32, s32);
+void actorStartAnimation(void *, s32, f32, f32, f32, f32, s32);
 
 void func_15063404(Game90840Actor *arg0) {
     Game90840Actor *temp_v0;
 
     temp_v0 = &actors[arg0 - actors];
     temp_v0->field_31C->pad14[0x64] = 9;
-    func_15083568(arg0, 0x1D, 1.0f, 0);
-    func_15083568(arg0, 0x1E, 1.0f, 0);
+    actorStartActionList(arg0, 0x1D, 1.0f, 0);
+    actorStartActionList(arg0, 0x1E, 1.0f, 0);
     *((u8 *)arg0 + 0x8A) = 0x14;
     *((u8 *)arg0 + 0x89) = 0;
     *((u8 *)arg0 + 0x83) = 0;
     *(s16 *)((u8 *)temp_v0->field_31C + 0x24) = 0x3C;
     temp_v0->field_31C->pad14[0x106] = 2;
-    func_1505E650(arg0, 0x7F, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+    actorStartAnimation(arg0, 0x7F, 1.0f, 0.0f, 0.0f, 0.0f, 0);
 }
 
-void func_150836CC(void *, s32);
+void actorStopActionList(void *, s32);
 
 void func_150634E4(Game90840Actor *arg0) {
     Game90840Actor *temp_v0;
@@ -81,8 +81,8 @@ void func_150634E4(Game90840Actor *arg0) {
     temp_v0 = &actors[arg0 - actors];
     temp_v0->field_31C->pad14[0x64] = 0;
     temp_v0->field_31C->pad14[0x106] = 0;
-    func_150836CC(arg0, 0x1D);
-    func_150836CC(arg0, 0x1E);
+    actorStopActionList(arg0, 0x1D);
+    actorStopActionList(arg0, 0x1E);
     *(u8 *)((u8 *)arg0 + 0x8A) = 0;
     *(u8 *)((u8 *)arg0 + 0x89) = 0;
     *(u8 *)((u8 *)arg0 + 0x83) = 0;
@@ -93,11 +93,11 @@ void func_15063570(Game90840Actor *arg0) {
     actor = &actors[arg0 - actors];
     actor->field_31C->pad14[0x64] = 0x3B;
     actor->field_31C->pad14[0x106] = 2;
-    func_15083568(arg0, 0x89, 1.0f, 0);
+    actorStartActionList(arg0, 0x89, 1.0f, 0);
     *((u8 *)arg0 + 0x8A) = 0x14;
     *((u8 *)arg0 + 0x89) = 0;
     *((u8 *)arg0 + 0x83) = 0;
-    func_1505E650(arg0, 0x221, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+    actorStartAnimation(arg0, 0x221, 1.0f, 0.0f, 0.0f, 0.0f, 0);
 }
 
 void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
@@ -295,7 +295,7 @@ s32 func_15063A38(Game90840Actor *arg0, s32 arg1, s32 arg2) {
 }
 void *func_1503195C(void *, s32, s32);
 void func_1506AC8C(void *, s32, void *);
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 
 typedef struct Game90840ActionPacket {
     Game90840Actor *actor;
@@ -315,7 +315,7 @@ void func_15063B64(Game90840Actor *arg0) {
     }
     if (func_1503195C(arg0, animation, 0) != 0) {
         if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) {
-            func_15143134(0, packet.position, *(s32 *)((u8 *)arg0 + 0x1D4) + 0x100);
+            matrixTransformOffset(0, packet.position, *(s32 *)((u8 *)arg0 + 0x1D4) + 0x100);
         } else {
             packet.position[0] = arg0->x;
             packet.position[1] = *(f32 *)((u8 *)arg0 + 0x18);
@@ -324,7 +324,7 @@ void func_15063B64(Game90840Actor *arg0) {
         packet.actorIndex = (arg0 - actors) + 1;
         packet.actor = arg0;
         func_1506AC8C(arg0, 0xB, &packet);
-        func_150836CC(arg0, animation);
+        actorStopActionList(arg0, animation);
         count = *(u8 *)((u8 *)arg0->field_31C + 0x19A);
         if (count != 0) {
             *(u8 *)((u8 *)arg0->field_31C + 0x19A) = count - 1;
@@ -544,7 +544,7 @@ void func_15064A14(Game90840Actor *arg0) {
             }
         }
     }
-    func_1505E650(arg0, animation & 0xFFFF, 1.0f, 6.0f,
+    actorStartAnimation(arg0, animation & 0xFFFF, 1.0f, 6.0f,
                    0.0f, 0.0f, 0);
     func_150649A0(*((u8 *)arg0 + 0x65) - 1, currentActorIndex);
 }
@@ -907,7 +907,7 @@ s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
         }
     }
     if (anim != 0 && anim != 999) {
-        func_1505E650(arg0, anim & 0xFFFF, speed, blend, 0.0f, 0.0f, 0);
+        actorStartAnimation(arg0, anim & 0xFFFF, speed, blend, 0.0f, 0.0f, 0);
     }
     return anim;
 }

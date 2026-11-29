@@ -44,7 +44,7 @@ typedef struct GameAE1D0Sphere {
 
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 void func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 extern GameAE1D0Sphere *D_80086C60[];
 extern u8 D_8009CBCC[];
@@ -117,7 +117,7 @@ s32 func_15080D20(s32 arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, s32 arg5) 
             local[0] = ((GameAE1D0Sphere *)arg2)->x;
             local[1] = ((GameAE1D0Sphere *)arg2)->y;
             local[2] = ((GameAE1D0Sphere *)arg2)->z;
-            func_15143134(local, world, transform + (((GameAE1D0Sphere *)arg2)->joint << 6));
+            matrixTransformOffset(local, world, transform + (((GameAE1D0Sphere *)arg2)->joint << 6));
             dx = position[0] - world[0];
             dy = position[1] - world[1];
             dz = position[2] - world[2];
@@ -230,7 +230,7 @@ s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3
                 localPos.x = sphere->x;
                 localPos.y = sphere->y;
                 localPos.z = sphere->z;
-                func_15143134(&localPos.x, &center.x, (s32)((u8 *)transform + (sphere->joint << 6)));
+                matrixTransformOffset(&localPos.x, &center.x, (s32)((u8 *)transform + (sphere->joint << 6)));
                 if (func_151452C4(arg1, arg2, &center, (f32)sphere->radius * arg0->radiusScale,
                                   &hit, &normal, &dist, &nearDist) != 0
                     && (*arg6 == -1.0f || (dist < *arg6 && sphere->priority >= bestPriority))) {

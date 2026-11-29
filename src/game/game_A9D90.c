@@ -224,7 +224,7 @@ typedef struct GameA9D90Actor {
 } GameA9D90Actor;
 
 void func_1504BAF0(void *);
-void func_1505E650(void *, s32, f32, f32, f32, f32, s32);
+void actorStartAnimation(void *, s32, f32, f32, f32, f32, s32);
 void func_1507CD64(GameA9D90Actor *, s32);
 void func_15085710(s32, s32, s32);
 f32 func_150ADA68(void);
@@ -351,7 +351,7 @@ void func_1507CD64(GameA9D90Actor *arg0, s32 arg1) {
                 break;
             }
             if (sound != -1) {
-                func_1505E650(arg0, sound & 0xFFFF, 1.0f, 3.0f, 0.0f, 0.0f, flag);
+                actorStartAnimation(arg0, sound & 0xFFFF, 1.0f, 3.0f, 0.0f, 0.0f, flag);
             }
             arg0->field_1CA = 0;
             arg0->field_125 = 0xFF;
@@ -405,7 +405,7 @@ void func_1507D158(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_1509BFB0(3, temp_v0 | 0x2000, arg1, arg2, arg3, arg4);
 }
 void func_150054C4(u8 *, u32, s16, s32);
-void func_15060F28(u8 *, s32);
+void actorDestroy(u8 *, s32);
 void func_15085430(void *, s32, s32);
 void func_15085710(s32, s32, s32);
 s32 func_150859AC(s32, s32);
@@ -456,7 +456,7 @@ void func_1507D1D8(GameA9D90Object *arg0) {
     }
     slot = ((u8 *)arg0 - &actors) / 812;
     index.word = slot * 0x30;
-    func_15060F28((u8 *)arg0, 0);
+    actorDestroy((u8 *)arg0, 0);
     D_800D18A8 = 1;
     func_15082A44(index.word + actorDescriptors, slot, 0, 0, 0);
     *(s8 *)((u8 *)arg0->field_31C + 0x1B0) = state;
@@ -776,17 +776,17 @@ GameA9D90Command *func_1507DB6C(GameA9D90Command *arg0, s32 arg1) {
     gSPTextureRectangle(arg0++, left, top, right, bottom, 0, 0, 0, scale, scale);
     return arg0;
 }
-void func_150836CC(void *, s32);
+void actorStopActionList(void *, s32);
 
 void func_1507DE4C(void *arg0) {
     s32 temp_v0;
 
     if (*(s32 *)arg0 == 1) {
-        func_150836CC(arg0, 0x44);
-        func_150836CC(arg0, 0x23);
+        actorStopActionList(arg0, 0x44);
+        actorStopActionList(arg0, 0x23);
         *(s32 *)((u8 *)arg0 + 0x9C) |= 0xF000;
-        func_150836CC(arg0, 0x44);
-        func_150836CC(arg0, 0x23);
+        actorStopActionList(arg0, 0x44);
+        actorStopActionList(arg0, 0x23);
         return;
     }
     temp_v0 = *(u8 *)((u8 *)arg0 + 4);
@@ -893,7 +893,7 @@ s32 func_1507E114(s32 arg0) {
     return sp5C + 1;
 }
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1507E1D0 CURRENT (300) */
 void func_1507E1D0(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
@@ -911,7 +911,7 @@ void func_1507E1D0(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
         } else if (*(s32 *)arg0 == 0x1E) {
             var_a2 += 0xC0;
         }
-        func_15143134(&input.x, &output.x, var_a2);
+        matrixTransformOffset(&input.x, &output.x, var_a2);
         *arg1 = output.x;
         *arg2 = output.y;
         *arg3 = output.z;

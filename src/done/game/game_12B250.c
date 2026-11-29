@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_slot_motion_attachment_groups.md
  */
 
-void func_15145740(void *, void *, void *, void *, f32);
+void actorGetFacingBasis(void *, void *, void *, void *, f32);
 f32 func_150ADA68(void);
 s32 func_151C229C(Vec3f *, Vec3f *, s32, s32, u8, s32, f32, f32, f32, f32, f32, u8, void *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
 extern f32 D_800A1F94;
@@ -28,7 +28,7 @@ s32 func_150FDDA0(void *arg0, u8 arg1, s32 arg2) {
     if (arg0 == 0) {
         return 0;
     }
-    func_15145740(arg0, &locals.sp98, &locals.spB0, 0, 0.0f);
+    actorGetFacingBasis(arg0, &locals.sp98, &locals.spB0, 0, 0.0f);
     func_150FDF38(arg0, arg1, arg2, &locals.spA4, &locals.sp8C);
     locals.sp7C = func_150ADA68();
     locals.sp80 = func_150ADA68();
@@ -42,7 +42,7 @@ s32 func_150FDDA0(void *arg0, u8 arg1, s32 arg2) {
                           0.0f, 0xFF, -1, 0, arg1, arg2);
 }
 
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 void func_151D3E6C(void *, void *, void *, s32);
 void func_150FE0B8(u8 *, Vec3f *, u8, s32);
 void func_150FE288(void *);
@@ -69,7 +69,7 @@ void func_150FDF38(void *arg0, u8 arg1, s32 arg2,
         locals.target_ptr = &D_800A1F88;
         locals.input_ptr = &locals.input;
         locals.output_ptr = &locals.output;
-        func_15145EA4((s32 *)&locals.source_ptr, (s32 *)&locals.input_ptr,
+        matrixTransformOffsets((s32 *)&locals.source_ptr, (s32 *)&locals.input_ptr,
                       *(s32 *)((u8 *)arg0 + 0x1D4) + (D_80088B80 << 6), 2);
     } else {
         locals.input.x = *(f32 *)((u8 *)arg0 + 0x14);

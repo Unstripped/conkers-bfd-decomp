@@ -291,7 +291,7 @@ s32 func_151A37C0(Game1D0840TimedObject *object) {
         (func_151A4E34(state, &object->position10.x) == 0)) {
         func_151A4E9C(object);
         func_10022EC0(&snapshot, state, 0x30);
-        spawned = func_151491F4(0x12C, -1, 0xA, 0, 5, 0x30,
+        spawned = effectTimedCreateNoDraw(0x12C, -1, 0xA, 0, 5, 0x30,
                                object->fieldC, 0);
         if (spawned != 0) {
             func_10022EC0((void *) (spawned + 0x28), &snapshot, 0x30);
@@ -801,7 +801,7 @@ void func_151A499C(void *arg0, u8 arg1) {
     packet.field_14 = 0.0f;
     packet.field_18 = 0.0f;
     packet.field_1C = 0.0f;
-    temp_v0 = func_151491F4(0x12C, -1, 5, 0, 1, 0x20, (s32) arg1, 0);
+    temp_v0 = effectTimedCreateNoDraw(0x12C, -1, 5, 0, 1, 0x20, (s32) arg1, 0);
     if (temp_v0 != 0) {
         func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0x20);
     }
@@ -853,7 +853,7 @@ typedef struct Game1D0840BurstPacket {
     f32 field68;
 } Game1D0840BurstPacket;
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 void func_15153634(Game1D0840BurstPacket *, u8, u8, s32);
 
 void func_151A4A38(u8 *object) {
@@ -875,7 +875,7 @@ void func_151A4A38(u8 *object) {
         state->field_C += state->field_8 * frameDelta;
         if (state->field_C > 1.0f) {
             angle = (*(u16 *) (((u8 *) state->field_0) + 0x76) >> 8) - 0x40;
-            func_15143134(&state->field_14, &position.x,
+            matrixTransformOffset(&state->field_14, &position.x,
                          (s32) *(u8 **) (((u8 *) state->field_0) + 0x1D4) +
                          (state->field_10 << 6));
             packet.count = (s32) state->field_C;
@@ -986,7 +986,6 @@ typedef struct Game1D0840TransformRequest {
     f32 input[3];
 } Game1D0840TransformRequest;
 
-void func_15143134(f32 *, f32 *, s32);
 
 s32 func_151A4E34(Game1D0840TransformRequest *arg0, f32 *arg1) {
     u8 *temp_v1;
@@ -1000,7 +999,7 @@ s32 func_151A4E34(Game1D0840TransformRequest *arg0, f32 *arg1) {
     if ((temp_v0->flags & 0xF) == 0xF) {
         return 0;
     }
-    func_15143134(arg0->input, arg1, (s32)temp_v1 + (arg0->transformIndex << 6));
+    matrixTransformOffset(arg0->input, arg1, (s32)temp_v1 + (arg0->transformIndex << 6));
     return 1;
 }
 void func_151A4E9C(void *arg0) {

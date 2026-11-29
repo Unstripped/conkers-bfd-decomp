@@ -255,7 +255,7 @@ void func_150AEB9C(void *arg0) {
         offset = 0;
         if (D_800886E0 > 0) {
             do {
-                effect = func_151491F4(*(s16 *)((u8 *)D_800886E4 + offset + 2),
+                effect = effectTimedCreateNoDraw(*(s16 *)((u8 *)D_800886E4 + offset + 2),
                                        0, -1, 1, 0x27, 8, 0xFF, 0);
                 if (effect == 0) {
                     return;

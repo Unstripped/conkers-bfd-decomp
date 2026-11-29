@@ -37,7 +37,7 @@ typedef struct {
 void func_1508B20C(f32, f32, f32, f32);
 f32 func_15144528(f32, f32, f32);
 f32 func_150ADA68(void);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 extern f32 frameDelta;
 extern s32 frameTicks;
 extern f32 D_800A8DA0, D_800A8DA4, D_800A8DA8, D_800A8DAC;
@@ -88,7 +88,7 @@ s32 func_151A6600(u8 *arg0) {
             packet.field65 = 0;
             do {
                 first = func_150ADA20();
-                func_15143874((u8)first, state->origin[3] * func_150ADA68(), &packet.position.x, &packet.position.z);
+                yawRadiusToXZOffset((u8)first, state->origin[3] * func_150ADA68(), &packet.position.x, &packet.position.z);
                 packet.position.x += state->origin[0];
                 packet.position.y = state->origin[1];
                 packet.position.z += state->origin[2];
@@ -97,7 +97,7 @@ s32 func_151A6600(u8 *arg0) {
                 packet.size1 = packet.size2 = func_150ADA68() * 205.0f + 98.0f;
                 second = func_150ADA20();
                 first = func_150ADA20();
-                func_15143794((u8)second, first % 35 - 0x40, func_150ADA68() * 10.0f + 10.0f, &packet.velocity);
+                yawPitchRadiusToVector((u8)second, first % 35 - 0x40, func_150ADA68() * 10.0f + 10.0f, &packet.velocity);
                 packet.field54 = func_150ADA68() * 0.284f + -0.91f;
                 func_15130280(&packet, 1, 0, 0, arg0[0xC], arg0[1]);
                 state->pending -= 1.0f;

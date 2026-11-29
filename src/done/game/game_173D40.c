@@ -6,8 +6,8 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_dispatch_position_groups.md
  */
 
-s32 func_15046C80(f32 *, u16, f32, void *);
-void func_1504715C(void *, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
+void collisionHitFromState(void *, void *);
 
 s32 func_15146890(f32 *arg0, void *arg1, s32 arg2, u8 arg3) {
     f32 position[3];
@@ -28,8 +28,8 @@ s32 func_15146890(f32 *arg0, void *arg1, s32 arg2, u8 arg3) {
     position[0] = arg0[0];
     position[1] = arg0[1] + 10.0f;
     position[2] = arg0[2];
-    func_1504715C((void *)arg2, arg1);
-    return func_15046C80(position, 0, arg0[1] - 50.0f, (void *)arg2);
+    collisionHitFromState((void *)arg2, arg1);
+    return collisionFindGround(position, 0, arg0[1] - 50.0f, (void *)arg2);
 }
 s32 func_151420F8();
 s32 func_150A2AEC(s32, s32, s32 *, s32);
@@ -258,7 +258,7 @@ typedef struct Game173D40Particle {
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_15130374(s32, u8, s32, u8, s32);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 f32 func_150ADA68(void);
 extern f32 D_800A5730, D_800A5734, D_800A5738;
 
@@ -296,7 +296,7 @@ s32 func_151470FC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.size0 = packet.size1;
     sp24 = func_150ADA20();
     fraction = func_150ADA68();
-    func_15143794(((s16 *)&arg8)[1], (s16) ((sp24 % 11U) - 0xB), ((fraction * 396.0f) + 202.0f) * D_800A5730, &packet.direction);
+    yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16) ((sp24 % 11U) - 0xB), ((fraction * 396.0f) + 202.0f) * D_800A5730, &packet.direction);
     packet.flags58 = 0xE05;
     packet.field54 = 0.0f;
     if (func_150ADA20() & 1) {

@@ -23,7 +23,7 @@ void func_150EB430(Vec3f *arg0, Vec3f *arg1, void *arg2) {
     func_150EB484(arg0, sp1C, arg2);
 }
 void func_150A2864(u32, s32);
-void *func_15083E90(u8);
+void *findActorByUniqueId(u8);
 s32 func_150A34B0();
 void func_150EBC80(void *, u8, s32);
 extern s32 D_80088AA0[];
@@ -33,7 +33,7 @@ extern u8 *scenePointTable;
 s32 func_150EB484(Vec3f *arg0, f32 *arg1, void *arg2) {
     s32 i;
     s32 id;
-    u8 *spawned = func_15083E90(9);
+    u8 *spawned = findActorByUniqueId(9);
 
     if (spawned != 0) {
         for (i = 0; i < 4; i++) {
@@ -189,7 +189,7 @@ void *func_15164F0C(u8, u8, void *, u8, s32);
 void func_151D5514(void *, u8, s32);
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
 void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 extern Vec3f D_800A1490, D_800A149C;
 extern Vec3f D_800A14A8[], D_800A5480;
 extern u8 D_800A14D8[], D_800BE9EB;
@@ -245,7 +245,7 @@ void func_150EB8C4(void) {
         packet.position = D_800A14A8[index];
         yaw = func_150ADA20();
         pitch = func_150ADA20();
-        func_15143794((s16)(yaw % 26U + 45), (s16)((pitch & 15) - 25),
+        yawPitchRadiusToVector((s16)(yaw % 26U + 45), (s16)((pitch & 15) - 25),
                      func_150ADA68() * 30.0f + 15.0f, &packet.velocity);
         packet.field40.x = func_150ADA68() * range40 + base40;
         packet.field40.z = func_150ADA68() * range40 + base40;

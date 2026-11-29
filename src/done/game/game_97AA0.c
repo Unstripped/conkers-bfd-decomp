@@ -119,7 +119,7 @@ typedef struct {
 } Game97AA0Spawn;
 
 void *func_10022EC0(void *, const void *, u32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32,
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32,
                    s32, s32);
 extern f32 D_80099A28;
 
@@ -138,7 +138,7 @@ void func_1506A864(void *arg0, s32 arg1) {
     spawn.descriptor.count = 5;
     spawn.values[1] = 80.0f;
     spawn.values[3] = D_80099A28;
-    result = (void *)func_151602C0((u8 *)&spawn.descriptor,
+    result = (void *)lightEffectCreate((u8 *)&spawn.descriptor,
                                    spawn.position, 0, 0xFF, 0xFF, 0x5A,
                                    0xFF, 0, 0x10, 0xFF, 1);
     if (result != 0) {
@@ -179,7 +179,7 @@ void func_1506AA48(void *arg0, void *arg1) {
     packet.arg0 = arg0;
     packet.byte = *(u8 *)((u8 *)arg0 + 0x3B);
     *(Copy2 *)packet.values = *(Copy2 *)arg1;
-    temp_v0 = func_15149130(0xA, 7, 0x23, -1, 1, 0x21, 0x10, 0xFF, 1);
+    temp_v0 = effectTimedCreate(0xA, 7, 0x23, -1, 1, 0x21, 0x10, 0xFF, 1);
     if (temp_v0 != 0) {
         func_10022EC0((u8 *)temp_v0 + 0x28, &packet, 0x10);
     }

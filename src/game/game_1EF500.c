@@ -557,7 +557,7 @@ typedef struct Game1EF500EmitterOwner {
 } Game1EF500EmitterOwner;
 
 s32 func_15102920(f32, u8, void *, void *, s16, u8, u8, s32, u8, s32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_15152B38(void *, u8, s32);
 f32 func_150ADA68();
 extern f32 D_800AAA3C;
@@ -582,7 +582,7 @@ void func_151C2F48(Game1EF500EmitterOwner *arg0) {
         coordinates[0] = (s32)state->position30.x;
         coordinates[1] = (s32)state->position30.y;
         coordinates[2] = (s32)state->position30.z;
-        func_151602C0((u8 *)&light, coordinates, (func_150ADA20() % 9U) + 0xC,
+        lightEffectCreate((u8 *)&light, coordinates, (func_150ADA20() % 9U) + 0xC,
                      0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg0->fieldC, arg0->field1);
         {
             Game1EF500EmitterParticle descriptor;
@@ -786,7 +786,7 @@ void func_151C329C(Vec3f *arg0, u8 arg1, s32 arg2) {
     coordinates[0] = (s32)arg0->x;
     coordinates[1] = (s32)arg0->y;
     coordinates[2] = (s32)arg0->z;
-    func_151602C0((u8 *)&light, coordinates, (func_150ADA20() & 1) + 5,
+    lightEffectCreate((u8 *)&light, coordinates, (func_150ADA20() & 1) + 5,
                  0xFF, 0xFF, 0xFF, 0xFF, 0, 0, (s32)arg1, arg2);
 }
 void func_151C36D8(Vec3f *arg0, u8 arg1, s32 arg2) {
@@ -892,7 +892,7 @@ void func_151C36D8(Vec3f *arg0, u8 arg1, s32 arg2) {
     coordinates[0] = (s32)arg0->x;
     coordinates[1] = (s32)arg0->y;
     coordinates[2] = (s32)arg0->z;
-    func_151602C0((u8 *)&light, coordinates, (func_150ADA20() & 1) + 5,
+    lightEffectCreate((u8 *)&light, coordinates, (func_150ADA20() & 1) + 5,
                  0xFF, 0xFF, 0xFF, 0xFF, 0, 0, (s32)arg1, arg2);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1EF500/func_151C3B0C.s")
@@ -1042,7 +1042,7 @@ void func_151C4644(Game1EF500TimedOwner *arg0) {
         values[14] = emitter->field2C;
         values[15] = emitter->field30;
         values[16] = emitter->field34;
-        object = func_15149130((s16)((func_150ADA20() % (u32)(emitter->lifeRange + 1)) + emitter->minimumLife),
+        object = effectTimedCreate((s16)((func_150ADA20() % (u32)(emitter->lifeRange + 1)) + emitter->minimumLife),
                                -1, 0x2B, -1, 1, 0, 0x44, arg0->group, arg0->category);
         if (object != 0) {
             func_10022EC0(object + 0x28, values, 0x44);

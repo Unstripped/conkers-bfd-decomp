@@ -90,7 +90,7 @@ typedef struct GameFB600Actor {
     GameFB600Remap remap;
 } GameFB600Actor;
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 s32 func_15144CEC(f32 *, f32 *, f32 *, f32 *, f32 *, s32);
 extern s32 renderPlayerIndex;
 extern f32 D_800A07F0[3];
@@ -112,7 +112,7 @@ s32 func_150CE200(GameFB600Actor *arg0) {
     if (remap->object->transform == 0) {
         remap->flags &= 0xFFFE;
     } else {
-        func_15143134(D_800A07F0, transformed, remap->object->transform + 0xD00);
+        matrixTransformOffset(D_800A07F0, transformed, remap->object->transform + 0xD00);
         if (func_15144CEC(transformed, remap->center, &projectedZ, &projectedW, &scale, renderPlayerIndex)) {
             f32 width = remap->width * scale;
             f32 height = remap->height * scale;

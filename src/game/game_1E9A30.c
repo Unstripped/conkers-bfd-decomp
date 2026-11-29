@@ -746,7 +746,7 @@ void func_151BD828(u8 *arg0, u8 arg1, s32 arg2) {
     burst.sparks[1] = 0;
     burst.glows[0] = 0;
     burst.glows[1] = 0;
-    object = func_15149130(0x12C, -1, 0x40, -1, 0, 0x33, 0x18, arg1, arg2);
+    object = effectTimedCreate(0x12C, -1, 0x40, -1, 0, 0x33, 0x18, arg1, arg2);
     if (object != NULL) {
         data = (Game1E9A30BurstData *)((u8 *)object + 0x28);
         func_10022EC0(data, &burst, sizeof(burst));
@@ -880,7 +880,7 @@ void func_151BD828(u8 *arg0, u8 arg1, s32 arg2) {
         }
     }
 }
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 extern Vec3i D_800AA778, D_800AA784, D_800AA790, D_800AA79C;
 extern u16 **D_800BE728;
 extern u8 actors[];
@@ -922,7 +922,7 @@ void func_151BDD8C(void *arg0) {
         outputs[1] = &starts[1];
         outputs[2] = &ends[0];
         outputs[3] = &ends[1];
-        func_15145EA4((s32 *)inputs, (s32 *)outputs, *(s32 *)(owner + 0x1D4) + 0x40, 4);
+        matrixTransformOffsets((s32 *)inputs, (s32 *)outputs, *(s32 *)(owner + 0x1D4) + 0x40, 4);
         i = 0;
         do {
             entry = payload + i * 4;

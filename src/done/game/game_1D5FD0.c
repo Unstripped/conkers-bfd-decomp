@@ -49,7 +49,7 @@ void *func_151A8B20(void *arg0, s16 arg1, s32 arg2, u8 arg3, s32 arg4) {
     packet.state4C = 0;
     packet.time = 0.0f;
     packet.limit = D_800A8F50;
-    result = func_15149130(arg1 == -1 ? 0x12C : arg1, -1, 0x25, -1,
+    result = effectTimedCreate(arg1 == -1 ? 0x12C : arg1, -1, 0x25, -1,
                            arg1 == -1 ? 0 : 1, 0x22,
                            arg2 + 0x58, arg3, arg4);
     if (result != 0) {
@@ -87,7 +87,7 @@ typedef struct {
 } Game1D5FD0State;
 
 f32 func_150ADA68(void);
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 void func_151A8F1C(Game1D5FD0State *, f32 *, f32 *, f32 *);
 void func_151A8F6C(Game1D5FD0State *, f32 *, f32 *, f32 *);
 extern s32 (*D_8008F980[])(Game1D5FD0State *);
@@ -122,7 +122,7 @@ void func_151A8CEC(Game1D5FD0State *arg0) {
             if (payload->flags & 8) {
                 unavailable = 1;
                 position[1] = lower;
-            } else if (func_15046C80(position, 0, lower, &payload->limit) != 0) {
+            } else if (collisionFindGround(position, 0, lower, &payload->limit) != 0) {
                 position[1] = payload->limit;
             } else {
                 position[1] = lower;
@@ -147,7 +147,7 @@ void func_151A8F6C(Game1D5FD0State *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     u8 *state;
 
     state = (u8 *)arg0 + 0x28;
-    func_15143874((s16)(func_150ADA20() & 0xFF), *(f32 *)(state + 0x20) * func_150ADA68(),
+    yawRadiusToXZOffset((s16)(func_150ADA20() & 0xFF), *(f32 *)(state + 0x20) * func_150ADA68(),
                   arg1, arg1 + 2);
     arg1[0] += *(f32 *)(state + 0x10);
     arg1[2] += *(f32 *)(state + 0x18);

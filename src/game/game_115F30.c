@@ -30,7 +30,7 @@ void func_150E8A80(void) {
     packet.field_0 = D_800A137C;
     packet.field_4 = D_800A1380;
     packet.field_8 = 0.0f;
-    temp_v0 = func_15149130((s16) ((func_150ADA20() % 41U) + 0x1E), -1, 0x33, -1, 1, 0, 0xC, 0xFF, 1);
+    temp_v0 = effectTimedCreate((s16) ((func_150ADA20() % 41U) + 0x1E), -1, 0x33, -1, 1, 0, 0xC, 0xFF, 1);
     if (temp_v0 != 0) {
         func_10022EC0(temp_v0 + 0x28, &packet, 0xC);
     }
@@ -84,7 +84,7 @@ void func_150E8B1C(u8 *arg0) {
             packet[3] = 0.31712f;
             packet[4] = 1.04651f;
             packet[5] = 0.0f;
-            result = func_15149130((s16)((func_150ADA20() % 13U) + 5),
+            result = effectTimedCreate((s16)((func_150ADA20() % 13U) + 5),
                                   -1, 0x34, -1, 1, 0, 0x18,
                                   arg0[0xC], arg0[1]);
             if (result == 0) {
@@ -183,7 +183,7 @@ void func_150E90DC(void) {
     packet.field_0 = D_800A13B0;
     packet.field_4 = D_800A13B4;
     packet.field_8 = 0.0f;
-    temp_v0 = func_15149130((s16) ((func_150ADA20() % 26U) + 5), -1, 0x36, -1, 1, 0, 0xC, 0xFF, 1);
+    temp_v0 = effectTimedCreate((s16) ((func_150ADA20() % 26U) + 5), -1, 0x36, -1, 1, 0, 0xC, 0xFF, 1);
     if (temp_v0 != 0) {
         func_10022EC0(temp_v0 + 0x28, &packet, 0xC);
     }
@@ -232,7 +232,7 @@ void func_150E9178(u8 *arg0) {
             packet.bytes[0x34] = 0;
             packet.bytes[0x35] = 0;
             packet.integers[14] = 0;
-            result = func_15149130((s16)((func_150ADA20() % 13U) + 5),
+            result = effectTimedCreate((s16)((func_150ADA20() % 13U) + 5),
                                   -1, 0x37, -1, 1, 0, 0x3C,
                                   arg0[0xC], arg0[1]);
             if (result == 0) {

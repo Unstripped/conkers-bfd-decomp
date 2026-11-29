@@ -42,7 +42,7 @@ typedef struct Game117FC0Actor {
 } Game117FC0Actor;
 
 void *func_10022EC0(void *, const void *, u32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 f32 func_150ADA68(void);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
@@ -106,7 +106,7 @@ void func_150EAB10(Game117FC0Actor *arg0) {
                     position[0] = (s32)effect.position.x;
                     position[1] = (s32)emitter->values[8];
                     position[2] = (s32)effect.position.y;
-                    result = func_151602C0((u8 *)&descriptor, position,
+                    result = lightEffectCreate((u8 *)&descriptor, position,
                         emitter->colour[3], emitter->colour[0], emitter->colour[1],
                         emitter->colour[2], 0xFF, 0, 0x40, arg0->fieldC, arg0->field1);
                     if (result != 0) {
@@ -131,7 +131,7 @@ typedef struct {
     Game117FC0Effect effect;
 } Game117FC0Motion;
 
-s32 func_15046C80(Vec3f *, u16, f32, Game71820Hit *);
+s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
 
 s32 func_150EAE24(Game117FC0Motion *arg0) {
     Game117FC0Effect *effect = &arg0->effect;
@@ -144,7 +144,7 @@ s32 func_150EAE24(Game117FC0Motion *arg0) {
     position.z = arg0->effect.position.y;
     arg0->position->x = (s16)(s32)arg0->effect.position.x;
     arg0->position->y = (s16)(s32)arg0->effect.position.y;
-    if (func_15046C80(&position, 0, arg0->effect.field14, &arg0->effect.hit) != 0) {
+    if (collisionFindGround(&position, 0, arg0->effect.field14, &arg0->effect.hit) != 0) {
         arg0->position->height = (s16)(s32)effect->hit.height;
     } else {
         arg0->position->height = (s16)(s32)effect->height;

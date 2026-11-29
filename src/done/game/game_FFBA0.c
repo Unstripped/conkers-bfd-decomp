@@ -54,14 +54,14 @@ void func_150D278C(s32 arg0, void *arg1, u8 arg2, s32 arg3) {
         packet[0x5D] = object[1];
         packet[0x5E] = object[2];
     }
-    object = func_15149130((s16)((func_150ADA20() % 101U) + 0x64), -1,
+    object = effectTimedCreate((s16)((func_150ADA20() % 101U) + 0x64), -1,
                            0x32, -1, 1, 0, 0x60, arg2, arg3);
     if (object != 0) {
         func_10022EC0(object + 0x28, packet, 0x60);
     }
 }
 void func_1514373C(f32, f32, f32 *, f32 *);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern u8 defaultVertexColors;
 extern f32 frameDelta;
@@ -165,7 +165,7 @@ void func_150D2924(u8 *arg0) {
 
                 func_1514373C(emitter->angle, record[3], &point[0], &point[2]);
                 point[1] = record[4];
-                func_150A7960(emitter->matrix, point[0], point[1], point[2],
+                matrixTransformPoint(emitter->matrix, point[0], point[1], point[2],
                               &spawn.field28.x, &spawn.field28.y, &spawn.field28.z);
                 spawn.field14 = func_150ADA68() * 25.0f + 50.0f;
                 spark.field0 = spark.field8 = func_150ADA68() * 1024.0f + -2560.0f + 2048.0f;

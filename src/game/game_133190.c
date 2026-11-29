@@ -412,7 +412,7 @@ void func_15106610(Game133190Object *object) {
             Game133190CurvePoint *src = curControl;
 
             random = func_150ADA20();
-            func_15143874((s16)(random & 0xFF), func_150ADA68() * object->beam.width, &sp50, &sp54);
+            yawRadiusToXZOffset((s16)(random & 0xFF), func_150ADA68() * object->beam.width, &sp50, &sp54);
             dst[0] = src->pos[0] + ((src->v28[0] * sp54) + (src->v1C[0] * sp50));
             dst[1] = src->pos[1] + ((src->v28[1] * sp54) + (src->v1C[1] * sp50));
             dst[2] = src->pos[2] + ((src->v28[2] * sp54) + (src->v1C[2] * sp50));
@@ -622,7 +622,7 @@ void *func_15106F98(Vec3i *start, Vec3i *end,
     packet.field44 = 0;
     packet.positions = *config;
     packet.field80 = mode;
-    result = func_15149130(0, -1, 0x3E, -1, 0, 0x30,
+    result = effectTimedCreate(0, -1, 0x3E, -1, 0, 0x30,
                            (packet.count * 0xC) + 0x48, generation, type);
     if (result != 0) {
         object = (u8 *)result + 0x28;
@@ -677,7 +677,7 @@ typedef struct Game133190Contact {
 
 
 Game133190Object *func_15105CE0(Game133190Beam *, s32, u8, s32);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 
 void func_151072BC(Game133190Spawner *spawner) {
     Game133190BeamChain *chain;
@@ -703,13 +703,13 @@ void func_151072BC(Game133190Spawner *spawner) {
         beam.upper = config->upper;
         beam.position = chain->points[chain->index];
         beam.contact = chain->points[chain->index + 1];
-        func_15143794((s16)(func_150ADA20() & 0xFF),
+        yawPitchRadiusToVector((s16)(func_150ADA20() & 0xFF),
             (s16)(func_150ADA20() % (u32)(config->spread + 1) - (config->spread >> 1) - 0x40),
             func_150ADA68() * config->speedRange + config->speedBase, &direction);
         beam.axis0.x = beam.position.x + direction.x;
         beam.axis0.y = beam.position.y + direction.y;
         beam.axis0.z = beam.position.z + direction.z;
-        func_15143794((s16)(func_150ADA20() & 0xFF),
+        yawPitchRadiusToVector((s16)(func_150ADA20() & 0xFF),
             (s16)(func_150ADA20() % (u32)(config->spread + 1) - (config->spread >> 1) - 0x40),
             func_150ADA68() * config->speedRange + config->speedBase, &direction);
         beam.axis1.x = beam.contact.x + direction.x;
@@ -862,7 +862,7 @@ void func_15107A20(struct127 *actor, s16 first, s16 second, Vec3f *position, Vec
     f32 sp24;
 
     func_1515C244(actor, sp2C, &sp28, &sp24);
-    func_15143794(first, second, sp28, position);
+    yawPitchRadiusToVector(first, second, sp28, position);
     position->y *= actor->unkF0;
     position->x += sp2C[0];
     position->y += sp2C[1];
@@ -901,7 +901,7 @@ void func_15107B78(struct127 *actor, s16 first, s16 second, u8 arg3, s32 arg4) {
 
     if (actor->matrices != 0) {
         func_1515C244(actor, offsets, &temp_1, &temp_2);
-        func_15143794(first, second, temp_1, result);
+        yawPitchRadiusToVector(first, second, temp_1, result);
         result[1] = actor->unkF0 * result[1];
         result[0] = offsets[0] + result[0];
         result[1] = offsets[1] + result[1];
@@ -949,7 +949,7 @@ Game133190Object *func_15107C1C(void *actor, u8 transform, f32 *offset,
     beam.color = *color;
     beam.mode = 3;
     func_15107F54(actor, transform, offset, &beam.position.x);
-    func_15143794(first, second, 1.0f, &direction);
+    yawPitchRadiusToVector(first, second, 1.0f, &direction);
     func_15081690(actor, beam.position.x, beam.position.y, beam.position.z,
                   direction.x, direction.y, direction.z,
                   &contact, 300.0f, 0, 1, 1, -1, 0, 0);
@@ -993,11 +993,11 @@ s32 func_15107E48(u8 *object, s8 *changed) {
     }
     return 1;
 }
-/* Call context: func_15143134: unique active project prototype */
-void func_15143134(f32 *, f32 *, s32);
+/* Call context: matrixTransformOffset: unique active project prototype */
+void matrixTransformOffset(f32 *, f32 *, s32);
 
 void func_15107F54(void *actor, u8 arg1, f32 *arg2, f32 *arg3) {
-    func_15143134(arg2, arg3, *(s32 *)((u8 *)actor + 0x1D4) + (arg1 << 6));
+    matrixTransformOffset(arg2, arg3, *(s32 *)((u8 *)actor + 0x1D4) + (arg1 << 6));
 }
 void func_15107F98(Game133190Object *object, s32 arg1, u8 arg2) {
     s32 temp_a2;

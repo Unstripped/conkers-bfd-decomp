@@ -505,7 +505,7 @@ void func_1511BB04(Game1483E0State *arg0, f32 arg1, f32 arg2,
 }
 
 
-Game1483E0Reference *func_15083E90(u8);
+Game1483E0Reference *findActorByUniqueId(u8);
 void func_1511BB04(Game1483E0State *, f32, f32, f32, f32);
 
 void func_1511BDF4(Game1483E0State *arg0) {
@@ -514,7 +514,7 @@ void func_1511BDF4(Game1483E0State *arg0) {
     if (arg0->reference != 0) {
         reference = arg0->reference;
     } else {
-        reference = func_15083E90(arg0->reference_id);
+        reference = findActorByUniqueId(arg0->reference_id);
     }
     if (reference != 0) {
         func_1511BB04(arg0, reference->x, reference->z, 1.0f, 1.0f);

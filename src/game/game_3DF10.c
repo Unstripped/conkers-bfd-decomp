@@ -41,7 +41,7 @@ void func_1510F800();
 void *func_1510FD20(s32, s32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 void *func_1513B5E0(s8 *, u8, s32, u8, s32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern Vec3f D_80096450[];
 extern u8 D_80096498[], D_8009649E[];
 extern f32 D_800964A0, D_800964A4, D_800964A8, D_800964AC, D_800964B0;
@@ -162,7 +162,7 @@ void func_15010A60(void) {
             light.life = 300;
             light.flags = 0;
             position[2] = (s32) entry->z;
-            lightEffect = func_151602C0((u8 *) &light, position, 12, 255, 255, 255, 255, 0, 4, 255, 1);
+            lightEffect = lightEffectCreate((u8 *) &light, position, 12, 255, 255, 255, 255, 0, 4, 255, 1);
             if (lightEffect != 0) {
                 func_10022EC0((u8 *) lightEffect + 0x18, &owner, 4);
             }

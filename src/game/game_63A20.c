@@ -9,7 +9,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 extern f32 D_80097D80;
 extern u8 D_800C3FC0[];
 extern u8 D_800C3FC4[];
@@ -36,7 +36,7 @@ void func_15036570(s32 index, void *firstTransform, void *secondTransform) {
     if (anim == 0x3E || anim == 0x41 ||
         (anim == 0x138 && frame >= 36.0f) ||
         ((anim == 0x3D || anim == 0xD9) && frame > 21.0f)) {
-        func_150A7960(firstTransform, -7.0f, -17.0f, -7.0f, &x, &y, &z);
+        matrixTransformPoint(firstTransform, -7.0f, -17.0f, -7.0f, &x, &y, &z);
         position[0] = x;
         position[1] = y;
         position[2] = z;
@@ -50,7 +50,7 @@ void func_15036570(s32 index, void *firstTransform, void *secondTransform) {
         x = (*(s16 *)(model + 0x20) + *(s16 *)(model + 0x30)) * 0.5f;
         y = (*(s16 *)(model + 0x22) + *(s16 *)(model + 0x32)) * 0.5f;
         z = (*(s16 *)(model + 0x24) + *(s16 *)(model + 0x34)) * 0.5f;
-        func_150A7960(secondTransform, x, y, z, &targetX, &targetY, &targetZ);
+        matrixTransformPoint(secondTransform, x, y, z, &targetX, &targetY, &targetZ);
         delta = targetX - position[0];
         position[0] += delta * blend;
         delta = targetY - position[1];

@@ -29,8 +29,8 @@ s32 func_15189FF0(void *arg0, void *arg1, void *arg2, u8 arg3, u8 arg4, u8 arg5,
 }
 typedef s32 (*Game18A094Callback)(void *, u8 *);
 extern Game18A094Callback D_8008D5A0[];
-void *func_15083E90(u8);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void *findActorByUniqueId(u8);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1518A094 CURRENT (2483) */
 s32 func_1518A094(void *arg0) {
@@ -45,7 +45,7 @@ s32 func_1518A094(void *arg0) {
     s32 flags;
 
     if (*(void **)((u8 *)arg0 + 0x188) == 0) {
-        target = (u8 *)func_15083E90(inner[0x1D]);
+        target = (u8 *)findActorByUniqueId(inner[0x1D]);
         *(u8 **)(inner + 0x18) = target;
         if (target == 0) {
             return 0;
@@ -69,10 +69,10 @@ s32 func_1518A094(void *arg0) {
     frame = *(void **)(target + 0x1D4);
     if (frame != 0) {
         frame = (u8 *)frame + (inner[0x1C] << 6);
-        func_150A7960(frame, *(f32 *)(inner + 0), *(f32 *)(inner + 4),
+        matrixTransformPoint(frame, *(f32 *)(inner + 0), *(f32 *)(inner + 4),
                        *(f32 *)(inner + 8), (f32 *)((u8 *)arg0 + 0x34),
                        (f32 *)((u8 *)arg0 + 0x38), (f32 *)((u8 *)arg0 + 0x3C));
-        func_150A7960(frame, *(f32 *)(inner + 0xC), *(f32 *)(inner + 0x10),
+        matrixTransformPoint(frame, *(f32 *)(inner + 0xC), *(f32 *)(inner + 0x10),
                        *(f32 *)(inner + 0x14), (f32 *)((u8 *)arg0 + 0x40),
                        (f32 *)((u8 *)arg0 + 0x44), (f32 *)((u8 *)arg0 + 0x48));
         flags = *(s32 *)((u8 *)arg0 + 0x58) | 2;

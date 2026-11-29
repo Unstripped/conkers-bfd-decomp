@@ -347,7 +347,7 @@ typedef struct Game1AC2F0Player {
     u8 unknown320[0xC];
 } Game1AC2F0Player;
 
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 extern f32 D_800A7260[];
 extern f32 D_800A7270[];
 extern u8 D_800BE9B4;
@@ -439,7 +439,7 @@ void func_151814FC(void) {
                     model += 0x300;
                 }
                 height = actor->height * 40.0f;
-                func_150A7960(model, 0.0f, height, 0.0f, &x, &y, &z);
+                matrixTransformPoint(model, 0.0f, height, 0.0f, &x, &y, &z);
             } else {
                 x = actor->x;
                 y = actor->y;
@@ -728,7 +728,7 @@ void func_15182670(u8 red, u8 green, u8 blue, u8 alpha, s16 duration,
     payload.alpha = alpha;
     payload.player = player;
     payload.step = alpha / duration;
-    result = func_15149130(duration, -1, 0x39, 3, 1, 0, 8, arg6, arg7);
+    result = effectTimedCreate(duration, -1, 0x39, 3, 1, 0, 8, arg6, arg7);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &payload, 8);
     }

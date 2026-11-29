@@ -122,7 +122,7 @@ void *func_151B9F00(void *arg0, u8 arg1, s32 arg2) {
     return result;
 }
 void func_150A7790(void *, s32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151EFEB8(void *, s32);
 extern f32 D_800AA7B8;
 extern u8 multiplayerActive, drawBufferIndex, D_800C3E90;
@@ -198,8 +198,8 @@ block_18:
     camera[7] = 0.0f;
     camera[11] = 0.0f;
     camera[15] = 1.0f;
-    func_150A7960(&matrix, 0.0f, 67.0f, 159.0f, &spA0, &spA4, &spA8);
-    func_150A7960(&camera, spA0, spA4, spA8, &spAC, &spB0, &spB4);
+    matrixTransformPoint(&matrix, 0.0f, 67.0f, 159.0f, &spA0, &spA4, &spA8);
+    matrixTransformPoint(&camera, spA0, spA4, spA8, &spAC, &spB0, &spB4);
     temp_fs0 = D_800AA7B8;
     temp_fv0 = spAC * temp_fs0;
     var_s1 = 0;
@@ -208,8 +208,8 @@ block_18:
     spB0 = temp_fv1;
     do {
         temp_s0_2 = (s16 *) (*(s32 *)((u8 *)(((u8 *) ((u8 *) arg0 + (drawBufferIndex * 0x10)) + (arg1 * 4))) + 0x58) + (var_s1 * 0x10));
-        func_150A7960(&matrix, (f32) *(s16 *)((u8 *)(temp_s0_2) + 0), (f32) *(s16 *)((u8 *)(temp_s0_2) + 2), (f32) *(s16 *)((u8 *)(temp_s0_2) + 4), &sp84, &sp88, &sp8C);
-        func_150A7960(&camera, sp84, sp88, sp8C, &sp78, &sp7C, &sp80);
+        matrixTransformPoint(&matrix, (f32) *(s16 *)((u8 *)(temp_s0_2) + 0), (f32) *(s16 *)((u8 *)(temp_s0_2) + 2), (f32) *(s16 *)((u8 *)(temp_s0_2) + 4), &sp84, &sp88, &sp8C);
+        matrixTransformPoint(&camera, sp84, sp88, sp8C, &sp78, &sp7C, &sp80);
         var_s1 += 1;
         sp78 *= temp_fs0;
         sp7C *= temp_fs0;
@@ -594,8 +594,8 @@ void func_15152190(void *, void *, void *, u32, f32, u8, u8, s32);
 void func_151BBEE4(void *, u8, s32);
 void func_151BBFBC(s32, s32, u8, s32);
 void func_151C0644(void *, u8, s32);
-s32 func_15046C80(f32 *, u16, f32, void *);
-void func_1504715C(void *, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
+void collisionHitFromState(void *, void *);
 extern s32 maxPlayerIndex;
 extern Vec3f D_8008FBA0;
 extern Vec3f D_8008FBAC;
@@ -660,11 +660,11 @@ void func_151BBA9C(s32 arg0, f32 *arg1, f32 *arg2, u8 arg3, s32 arg4) {
             effect.field58 = 0;
         }
         func_1514FCE8(&effect.field00, arg3, arg4);
-        func_1504715C(&ground, (void *)arg0);
+        collisionHitFromState(&ground, (void *)arg0);
         probe.x = center.x;
         probe.y = center.y + 100.0f;
         probe.z = center.z;
-        if (func_15046C80(&probe.x, 0, center.y - 1000.0f, &ground) != 0) {
+        if (collisionFindGround(&probe.x, 0, center.y - 1000.0f, &ground) != 0) {
             hit.x = probe.x;
             hit.y = ground;
             hit.z = probe.z;
@@ -698,7 +698,7 @@ void func_151BBA9C(s32 arg0, f32 *arg1, f32 *arg2, u8 arg3, s32 arg4) {
         }
     }
 }
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 typedef struct {
     u8 type;
@@ -718,7 +718,7 @@ void func_151BBEE4(void *arg0, u8 arg1, s32 arg2) {
     position[0] = (s32)*(f32 *)arg0;
     position[1] = (s32)*(f32 *)((u8 *)arg0 + 4);
     position[2] = (s32)*(f32 *)((u8 *)arg0 + 8);
-    func_151602C0((u8 *)&descriptor, position,
+    lightEffectCreate((u8 *)&descriptor, position,
                   (func_150ADA20() % 21U) + 0x1E,
                   0xFF, 0x61, 0x36, 0xFF, 0, 0, arg1, arg2);
 }

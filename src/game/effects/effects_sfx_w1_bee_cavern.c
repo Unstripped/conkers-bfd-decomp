@@ -24,7 +24,7 @@ void func_150BDE90(s32 arg0, u8 arg1, s32 arg2) {
 
     packet.field4 = 0;
     packet.value = arg0;
-    effect = func_15149130(0x12C, -1, 0x4F, -1, 0, 0x3C, 8, arg1, arg2);
+    effect = effectTimedCreate(0x12C, -1, 0x4F, -1, 0, 0x3C, 8, arg1, arg2);
     if (effect != 0) {
         func_10022EC0(effect + 0x28, &packet, sizeof(packet));
     }
@@ -247,10 +247,10 @@ typedef struct BeeCavernParticles {
     s16 field3C, field3E;
     s32 field40;
 } BeeCavernParticles;
-void func_1504715C(void *, void *);
+void collisionHitFromState(void *, void *);
 void func_1515080C(void *, s32 *, f32 *, s32, void *, s32, u8, u8, s8, void *, f32, u8, u8, u8, s32);
 void func_15152190(void *, void *, void *, u32, f32, u8, u8, s32);
-void func_15153F18(s16 *, void *, void *, s32, s32);
+void particleBurstEmit(s16 *, void *, void *, s32, s32);
 extern s32 D_800A0010[], D_800A0060[];
 extern f32 D_800A0038[], D_800A0064[];
 extern f32 D_800A006C, D_800A0070, D_800A0074, D_800A0078;
@@ -273,7 +273,7 @@ void func_150BE494(void *arg0, u8 arg1, s32 arg2) {
     if (arg0 != NULL) {
         radius = (((BeeCavernBounds *)arg0)->lower + ((BeeCavernBounds *)arg0)->upper) * 0.5f;
         func_1515C244(arg0, &position, &upper, &lower);
-        func_1504715C(&hit, arg0);
+        collisionHitFromState(&hit, arg0);
         primary.count = 10;
         primary.countRange = 0;
         primary.position = position;
@@ -334,11 +334,11 @@ void func_150BE494(void *arg0, u8 arg1, s32 arg2) {
         particles.field1C = D_800A009C;
         particles.field20 = D_800A00A0;
         particles.field38 = 0.5f;
-        func_15153F18(&angles.yaw, &particles, &hit, (u8)arg1, arg2);
+        particleBurstEmit(&angles.yaw, &particles, &hit, (u8)arg1, arg2);
         particles.kind = 2;
-        func_15153F18(&angles.yaw, &particles, &hit, (u8)arg1, arg2);
+        particleBurstEmit(&angles.yaw, &particles, &hit, (u8)arg1, arg2);
         particles.kind = 0xA;
-        func_15153F18(&angles.yaw, &particles, &hit, (u8)arg1, arg2);
+        particleBurstEmit(&angles.yaw, &particles, &hit, (u8)arg1, arg2);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150BE494 */

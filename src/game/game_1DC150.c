@@ -28,10 +28,10 @@ typedef struct {
     s32 word40;
 } Game1DC150Params;
 typedef struct { u8 pad00[0x14]; Vec3f position; } Game1DC150Actor;
-void func_1504715C(void *, void *);
-s32 func_15046C80(void *, u16, f32, void *);
+void collisionHitFromState(void *, void *);
+s32 collisionFindGround(void *, u16, f32, void *);
 f32 func_150ADA68(void);
-void func_15153F18(s16 *, void *, void *, s32, s32);
+void particleBurstEmit(s16 *, void *, void *, s32, s32);
 void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 void *func_15136698(f32, f32, u8, u8, s16, void *, void *, u8, u8, u8, s32);
 extern f32 D_800A9DA8, D_800A9DAC, D_800A9DB0, D_800A9DB4, D_800A9DB8;
@@ -55,7 +55,7 @@ void func_151AECA0(Game1DC150Actor *arg0, s32 arg1, s32 arg2) {
 
     channel = arg1 & 0xFF;
     if (arg0 == 0) return;
-    func_1504715C(&hit, arg0);
+    collisionHitFromState(&hit, arg0);
     params.position.x = arg0->position.x;
     params.position.y = arg0->position.y;
     params.position.z = arg0->position.z;
@@ -82,18 +82,18 @@ void func_151AECA0(Game1DC150Actor *arg0, s32 arg1, s32 arg2) {
     params.values[4] = 18.0f;
     params.values[5] = D_800A9DB8;
     params.scale = 0.5f;
-    func_15153F18(angles, &params, &hit, 255, 1);
+    particleBurstEmit(angles, &params, &hit, 255, 1);
     count = (func_150ADA20() % 6U) + 7;
     top.y = arg0->position.y + 100.0f;
     if (count != 0) {
         do {
             angle = func_150ADA20();
-            func_15143874((s16) (angle & 255), func_150ADA68() * 59.0f + 90.0f, &point.x, &point.z);
+            yawRadiusToXZOffset((s16) (angle & 255), func_150ADA68() * 59.0f + 90.0f, &point.x, &point.z);
             point.x += arg0->position.x;
             top.x = point.x;
             point.z += arg0->position.z;
             top.z = point.z;
-            if (func_15046C80(&top, 0, arg0->position.y - 500.0f, &hit) == 0 || hit.kind == 3) return;
+            if (collisionFindGround(&top, 0, arg0->position.y - 500.0f, &hit) == 0 || hit.kind == 3) return;
             point.y = hit.height + 10.0f;
             if (func_150ADA20() & 1) {
                 randomA = func_150ADA68();
@@ -111,7 +111,7 @@ void func_151AECA0(Game1DC150Actor *arg0, s32 arg1, s32 arg2) {
     center.z = arg0->position.z;
     centerTop.y = center.y + 100.0f;
     centerTop.z = center.z;
-    if (func_15046C80(&centerTop, 0, center.y - 500.0f, &hit) != 0 && hit.kind != 3) {
+    if (collisionFindGround(&centerTop, 0, center.y - 500.0f, &hit) != 0 && hit.kind != 3) {
         center.y = hit.height + 10.0f;
         randomA = func_150ADA68();
         randomB = func_150ADA68();

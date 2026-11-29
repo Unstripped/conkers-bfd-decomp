@@ -3,23 +3,23 @@
 #define PROTO_GAME_GAME_A28B0_H
 #include "types.h"
 struct GameA28B0ScriptState;
-#ifndef PROTO_SKIP_func_15075400
-void func_15075400(s32);
+#ifndef PROTO_SKIP_scriptJump
+void scriptJump(s32);
 #endif
 #ifndef PROTO_SKIP_func_15075498
 void func_15075498(void);
 #endif
-#ifndef PROTO_SKIP_func_15075548
-void func_15075548(void);
+#ifndef PROTO_SKIP_scriptBeginMove
+void scriptBeginMove(void);
 #endif
-#ifndef PROTO_SKIP_func_15075884
-void func_15075884(void);
+#ifndef PROTO_SKIP_scriptOpMoveToPathPointInTime
+void scriptOpMoveToPathPointInTime(void);
 #endif
-#ifndef PROTO_SKIP_func_15075938
-void func_15075938(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfPathPosition
+void scriptOpJumpIfPathPosition(void);
 #endif
-#ifndef PROTO_SKIP_func_15075A50
-void func_15075A50(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfPathIndex
+void scriptOpJumpIfPathIndex(void);
 #endif
 #ifndef PROTO_SKIP_func_15075AAC
 void func_15075AAC(void);
@@ -36,8 +36,8 @@ void func_15075BB8(void);
 #ifndef PROTO_SKIP_func_15075BE8
 void func_15075BE8(void);
 #endif
-#ifndef PROTO_SKIP_func_15075C24
-void func_15075C24(void);
+#ifndef PROTO_SKIP_scriptOpSetYVelocityAndGravity
+void scriptOpSetYVelocityAndGravity(void);
 #endif
 #ifndef PROTO_SKIP_func_15075CA0
 void func_15075CA0(void);
@@ -60,8 +60,8 @@ void func_15075D9C(void);
 #ifndef PROTO_SKIP_func_15075DC8
 void func_15075DC8(void);
 #endif
-#ifndef PROTO_SKIP_func_15075DE8
-void func_15075DE8(void);
+#ifndef PROTO_SKIP_scriptOpSwitchScript
+void scriptOpSwitchScript(void);
 #endif
 #ifndef PROTO_SKIP_func_15075E6C
 void func_15075E6C(void);
@@ -69,8 +69,8 @@ void func_15075E6C(void);
 #ifndef PROTO_SKIP_func_15075E98
 void func_15075E98(void);
 #endif
-#ifndef PROTO_SKIP_func_15075EB4
-void func_15075EB4(void);
+#ifndef PROTO_SKIP_scriptOpJumpRandom
+void scriptOpJumpRandom(void);
 #endif
 #ifndef PROTO_SKIP_func_15075F00
 void func_15075F00(void);
@@ -81,8 +81,8 @@ void func_15075F40(void);
 #ifndef PROTO_SKIP_func_15075F6C
 void func_15075F6C(void);
 #endif
-#ifndef PROTO_SKIP_func_1507602C
-void func_1507602C(void);
+#ifndef PROTO_SKIP_scriptOpJumpToPathPoint
+void scriptOpJumpToPathPoint(void);
 #endif
 #ifndef PROTO_SKIP_func_150761C8
 void func_150761C8(void);
@@ -93,8 +93,8 @@ void func_150761F4(void);
 #ifndef PROTO_SKIP_func_15076220
 void func_15076220(void);
 #endif
-#ifndef PROTO_SKIP_func_15076250
-void func_15076250(void);
+#ifndef PROTO_SKIP_scriptOpPlayTrackedSound
+void scriptOpPlayTrackedSound(void);
 #endif
 #ifndef PROTO_SKIP_func_150762B0
 void func_150762B0(void);
@@ -123,8 +123,8 @@ void func_15076500(void);
 #ifndef PROTO_SKIP_func_1507652C
 void func_1507652C(void);
 #endif
-#ifndef PROTO_SKIP_func_1507659C
-void func_1507659C(void);
+#ifndef PROTO_SKIP_scriptOpOffsetYPosition
+void scriptOpOffsetYPosition(void);
 #endif
 #ifndef PROTO_SKIP_func_15076600
 void func_15076600(void);
@@ -138,8 +138,8 @@ void func_15076624(void);
 #ifndef PROTO_SKIP_func_15076678
 void func_15076678(void);
 #endif
-#ifndef PROTO_SKIP_func_150766D0
-void func_150766D0(void);
+#ifndef PROTO_SKIP_scriptOpWaitUntilNearGround
+void scriptOpWaitUntilNearGround(void);
 #endif
 #ifndef PROTO_SKIP_func_15076760
 void func_15076760(void);
@@ -168,11 +168,11 @@ void func_15076CB4(void);
 #ifndef PROTO_SKIP_func_15076CCC
 void func_15076CCC(void);
 #endif
-#ifndef PROTO_SKIP_func_15076D04
-void func_15076D04(void);
+#ifndef PROTO_SKIP_scriptOpSetXZVelocity
+void scriptOpSetXZVelocity(void);
 #endif
-#ifndef PROTO_SKIP_func_15076D3C
-void func_15076D3C(void);
+#ifndef PROTO_SKIP_scriptOpSetScale
+void scriptOpSetScale(void);
 #endif
 #ifndef PROTO_SKIP_func_15076DF4
 void func_15076DF4(void);
@@ -195,8 +195,8 @@ void func_15076F78(void);
 #ifndef PROTO_SKIP_func_15076FA8
 void func_15076FA8(void);
 #endif
-#ifndef PROTO_SKIP_func_150770E4
-void func_150770E4(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfTargetSpeedBelow
+void scriptOpJumpIfTargetSpeedBelow(void);
 #endif
 #ifndef PROTO_SKIP_func_15077174
 void func_15077174(void);
@@ -228,8 +228,8 @@ void func_15077404(void);
 #ifndef PROTO_SKIP_func_150774B4
 void func_150774B4(void);
 #endif
-#ifndef PROTO_SKIP_func_150778F0
-void func_150778F0(void);
+#ifndef PROTO_SKIP_scriptOpAdvancePathIndex
+void scriptOpAdvancePathIndex(void);
 #endif
 #ifndef PROTO_SKIP_func_150779A8
 void func_150779A8(void);
@@ -246,14 +246,14 @@ void func_15077ABC(void);
 #ifndef PROTO_SKIP_func_15077B14
 void func_15077B14(void);
 #endif
-#ifndef PROTO_SKIP_func_15077B44
-void func_15077B44(void);
+#ifndef PROTO_SKIP_scriptOpPlaySound
+void scriptOpPlaySound(void);
 #endif
 #ifndef PROTO_SKIP_func_15077B80
 void func_15077B80(void);
 #endif
-#ifndef PROTO_SKIP_func_15077BB4
-void func_15077BB4(void);
+#ifndef PROTO_SKIP_scriptOpStartScriptOnActorById
+void scriptOpStartScriptOnActorById(void);
 #endif
 #ifndef PROTO_SKIP_func_15077BE4
 void func_15077BE4(void);
@@ -261,14 +261,14 @@ void func_15077BE4(void);
 #ifndef PROTO_SKIP_func_15077C1C
 void func_15077C1C(void);
 #endif
-#ifndef PROTO_SKIP_func_15077C38
-void func_15077C38(void);
+#ifndef PROTO_SKIP_scriptOpFindTargetActor
+void scriptOpFindTargetActor(void);
 #endif
-#ifndef PROTO_SKIP_func_15077DA0
-void func_15077DA0(void);
+#ifndef PROTO_SKIP_scriptOpSetPathIndex
+void scriptOpSetPathIndex(void);
 #endif
-#ifndef PROTO_SKIP_func_15077DBC
-void func_15077DBC(void);
+#ifndef PROTO_SKIP_scriptOpMoveToPathPoint
+void scriptOpMoveToPathPoint(void);
 #endif
 #ifndef PROTO_SKIP_func_15077E9C
 void func_15077E9C(void);
@@ -285,32 +285,32 @@ void func_15077F34(void);
 #ifndef PROTO_SKIP_func_15077F64
 void func_15077F64(void);
 #endif
-#ifndef PROTO_SKIP_func_15078074
-void func_15078074(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfAnyActorNear
+void scriptOpJumpIfAnyActorNear(void);
 #endif
-#ifndef PROTO_SKIP_func_1507813C
-void func_1507813C(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfTargetGone
+void scriptOpJumpIfTargetGone(void);
 #endif
 #ifndef PROTO_SKIP_func_150781A4
 void func_150781A4(void);
 #endif
-#ifndef PROTO_SKIP_func_150781F4
-void func_150781F4(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfPathPointDistance
+void scriptOpJumpIfPathPointDistance(void);
 #endif
 #ifndef PROTO_SKIP_func_150782CC
 void func_150782CC(void);
 #endif
-#ifndef PROTO_SKIP_func_150782E8
-void func_150782E8(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfUniqueId
+void scriptOpJumpIfUniqueId(void);
 #endif
-#ifndef PROTO_SKIP_func_15078358
-void func_15078358(void);
+#ifndef PROTO_SKIP_scriptOpSetTargetById
+void scriptOpSetTargetById(void);
 #endif
-#ifndef PROTO_SKIP_func_1507839C
-void func_1507839C(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfTargetDistance
+void scriptOpJumpIfTargetDistance(void);
 #endif
-#ifndef PROTO_SKIP_func_15078520
-void func_15078520(void);
+#ifndef PROTO_SKIP_scriptOpJump
+void scriptOpJump(void);
 #endif
 #ifndef PROTO_SKIP_func_15078544
 void func_15078544(void);
@@ -330,20 +330,20 @@ void func_15078900(void);
 #ifndef PROTO_SKIP_func_15078A08
 void func_15078A08(void);
 #endif
-#ifndef PROTO_SKIP_func_1507900C
-void func_1507900C(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfPlayerCondition
+void scriptOpJumpIfPlayerCondition(void);
 #endif
-#ifndef PROTO_SKIP_func_1507903C
-void func_1507903C(void);
+#ifndef PROTO_SKIP_scriptOpSwitchScriptIfPlayerCondition
+void scriptOpSwitchScriptIfPlayerCondition(void);
 #endif
-#ifndef PROTO_SKIP_func_15079090
-void func_15079090(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfSelfCondition
+void scriptOpJumpIfSelfCondition(void);
 #endif
-#ifndef PROTO_SKIP_func_150790C4
-void func_150790C4(void);
+#ifndef PROTO_SKIP_scriptOpSwitchScriptIfSelfCondition
+void scriptOpSwitchScriptIfSelfCondition(void);
 #endif
-#ifndef PROTO_SKIP_func_1507911C
-void func_1507911C(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfPositionBelow
+void scriptOpJumpIfPositionBelow(void);
 #endif
 #ifndef PROTO_SKIP_func_150791F0
 void func_150791F0(void);
@@ -351,8 +351,8 @@ void func_150791F0(void);
 #ifndef PROTO_SKIP_func_15079228
 void func_15079228(void);
 #endif
-#ifndef PROTO_SKIP_func_150792E0
-void func_150792E0(void);
+#ifndef PROTO_SKIP_scriptOpSetScriptId
+void scriptOpSetScriptId(void);
 #endif
 #ifndef PROTO_SKIP_func_150792FC
 void func_150792FC(void);
@@ -360,14 +360,14 @@ void func_150792FC(void);
 #ifndef PROTO_SKIP_func_15079334
 void func_15079334(void);
 #endif
-#ifndef PROTO_SKIP_func_15079390
-void func_15079390(void);
+#ifndef PROTO_SKIP_scriptOpActorEffectsCommand
+void scriptOpActorEffectsCommand(void);
 #endif
 #ifndef PROTO_SKIP_func_150793D8
 void func_150793D8(void);
 #endif
-#ifndef PROTO_SKIP_func_15079570
-void func_15079570(void);
+#ifndef PROTO_SKIP_scriptOpSetJumpVelocityToTarget
+void scriptOpSetJumpVelocityToTarget(void);
 #endif
 #ifndef PROTO_SKIP_func_1507965C
 void func_1507965C(void);
@@ -378,11 +378,11 @@ void func_150796CC(void);
 #ifndef PROTO_SKIP_func_15079790
 void func_15079790(void);
 #endif
-#ifndef PROTO_SKIP_func_15079880
-void func_15079880(void);
+#ifndef PROTO_SKIP_scriptOpBeginMoveAtPlayerSpeed
+void scriptOpBeginMoveAtPlayerSpeed(void);
 #endif
-#ifndef PROTO_SKIP_func_150798F8
-void func_150798F8(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfCurrentPathPointDistance
+void scriptOpJumpIfCurrentPathPointDistance(void);
 #endif
 #ifndef PROTO_SKIP_func_15079928
 void func_15079928(void);
@@ -390,8 +390,8 @@ void func_15079928(void);
 #ifndef PROTO_SKIP_func_15079988
 void func_15079988(void);
 #endif
-#ifndef PROTO_SKIP_func_150799B4
-void func_150799B4(void);
+#ifndef PROTO_SKIP_scriptOpPlaySoundRandomVariant
+void scriptOpPlaySoundRandomVariant(void);
 #endif
 #ifndef PROTO_SKIP_func_15079A28
 void func_15079A28(void);
@@ -417,11 +417,11 @@ void func_15079FBC(void);
 #ifndef PROTO_SKIP_func_1507A100
 void func_1507A100(void);
 #endif
-#ifndef PROTO_SKIP_func_1507A164
-void func_1507A164(void);
+#ifndef PROTO_SKIP_scriptOpMatchPlayerSpeed
+void scriptOpMatchPlayerSpeed(void);
 #endif
-#ifndef PROTO_SKIP_func_1507A210
-void func_1507A210(void);
+#ifndef PROTO_SKIP_scriptOpWait
+void scriptOpWait(void);
 #endif
 #ifndef PROTO_SKIP_func_1507A270
 void func_1507A270(void);
@@ -429,8 +429,8 @@ void func_1507A270(void);
 #ifndef PROTO_SKIP_func_1507A2A4
 void func_1507A2A4(void);
 #endif
-#ifndef PROTO_SKIP_func_1507A2F8
-void func_1507A2F8(void);
+#ifndef PROTO_SKIP_scriptOpTargetRandomActorOfKind
+void scriptOpTargetRandomActorOfKind(void);
 #endif
 #ifndef PROTO_SKIP_func_1507A3B4
 void func_1507A3B4(void);
@@ -438,20 +438,20 @@ void func_1507A3B4(void);
 #ifndef PROTO_SKIP_func_1507A3CC
 void func_1507A3CC(void);
 #endif
-#ifndef PROTO_SKIP_func_1507A3E8
-s32 func_1507A3E8(void);
+#ifndef PROTO_SKIP_scriptReadOperandWord
+s32 scriptReadOperandWord(void);
 #endif
-#ifndef PROTO_SKIP_func_1507A428
-void func_1507A428(void);
+#ifndef PROTO_SKIP_scriptOpShowOnlyParts
+void scriptOpShowOnlyParts(void);
 #endif
-#ifndef PROTO_SKIP_func_1507A47C
-void func_1507A47C(void);
+#ifndef PROTO_SKIP_scriptOpShowParts
+void scriptOpShowParts(void);
 #endif
-#ifndef PROTO_SKIP_func_1507A4D4
-void func_1507A4D4(void);
+#ifndef PROTO_SKIP_scriptOpHideParts
+void scriptOpHideParts(void);
 #endif
-#ifndef PROTO_SKIP_func_1507A528
-void func_1507A528(void);
+#ifndef PROTO_SKIP_scriptOpSetPathStep
+void scriptOpSetPathStep(void);
 #endif
 #ifndef PROTO_SKIP_func_1507A620
 void func_1507A620(void);
@@ -462,14 +462,14 @@ u16 func_1507A6FC(s32);
 #ifndef PROTO_SKIP_func_1507A71C
 void func_1507A71C(void);
 #endif
-#ifndef PROTO_SKIP_func_1507A774
-void func_1507A774(void);
+#ifndef PROTO_SKIP_scriptOpJumpIfLevel
+void scriptOpJumpIfLevel(void);
 #endif
 #ifndef PROTO_SKIP_func_1507A7C0
 void func_1507A7C0(void);
 #endif
-#ifndef PROTO_SKIP_func_1507A7DC
-void func_1507A7DC(void);
+#ifndef PROTO_SKIP_scriptOpStopActionList
+void scriptOpStopActionList(void);
 #endif
 #ifndef PROTO_SKIP_func_1507A808
 void func_1507A808(void);
@@ -489,8 +489,8 @@ void func_1507A8EC(void);
 #ifndef PROTO_SKIP_func_1507A984
 void func_1507A984(void);
 #endif
-#ifndef PROTO_SKIP_func_1507ACB0
-void func_1507ACB0(void);
+#ifndef PROTO_SKIP_scriptOpSetPathRange
+void scriptOpSetPathRange(void);
 #endif
 #ifndef PROTO_SKIP_func_1507ACE0
 void func_1507ACE0(void);
@@ -501,11 +501,11 @@ void func_1507AD30(void);
 #ifndef PROTO_SKIP_func_1507AD60
 void func_1507AD60(void);
 #endif
-#ifndef PROTO_SKIP_func_1507AD7C
-void func_1507AD7C(void);
+#ifndef PROTO_SKIP_scriptOpAddMoveFlags
+void scriptOpAddMoveFlags(void);
 #endif
-#ifndef PROTO_SKIP_func_1507ADAC
-void func_1507ADAC(void);
+#ifndef PROTO_SKIP_scriptOpClearMoveFlags
+void scriptOpClearMoveFlags(void);
 #endif
 #ifndef PROTO_SKIP_func_1507ADE0
 void func_1507ADE0(void);
@@ -531,8 +531,8 @@ void func_1507B058(void);
 #ifndef PROTO_SKIP_func_1507B15C
 void func_1507B15C(void);
 #endif
-#ifndef PROTO_SKIP_func_1507B178
-void func_1507B178(void);
+#ifndef PROTO_SKIP_scriptOpSetDimensionFromScale
+void scriptOpSetDimensionFromScale(void);
 #endif
 #ifndef PROTO_SKIP_func_1507B234
 void func_1507B234(void);
@@ -588,8 +588,8 @@ void func_1507B7BC(void);
 #ifndef PROTO_SKIP_func_1507B7E8
 void func_1507B7E8(void);
 #endif
-#ifndef PROTO_SKIP_func_1507B884
-void func_1507B884(void);
+#ifndef PROTO_SKIP_scriptOpRunEffectHandler
+void scriptOpRunEffectHandler(void);
 #endif
 #ifndef PROTO_SKIP_func_1507B8F4
 void func_1507B8F4(void);
@@ -612,10 +612,10 @@ void func_1507BAF8(void);
 #ifndef PROTO_SKIP_func_1507BB20
 void func_1507BB20(void);
 #endif
-#ifndef PROTO_SKIP_func_1507BB28
-s32 func_1507BB28(s32, s32);
+#ifndef PROTO_SKIP_actorFindScript
+s32 actorFindScript(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1507BC14
-void func_1507BC14(struct GameA28B0ScriptState *);
+#ifndef PROTO_SKIP_actorRunScript
+void actorRunScript(struct GameA28B0ScriptState *);
 #endif
 #endif

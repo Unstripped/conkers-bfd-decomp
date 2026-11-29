@@ -21,8 +21,8 @@ typedef struct Game10DD20Hit {
 } Game10DD20Hit;
 
 void func_10010630(u16, void *, s32, s16, u16);
-s32 func_15046C80(void *, u16, f32, void *);
-void func_1504715C(void *, void *);
+s32 collisionFindGround(void *, u16, f32, void *);
+void collisionHitFromState(void *, void *);
 f32 func_150ADA68(void);
 void func_150E7FEC(f32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150E83AC(void *, s16, u8, s32);
@@ -55,8 +55,8 @@ void func_150E0870(Game10DD20Object *arg0, u8 arg1, s32 arg2) {
             top.x = origin.x;
             top.y = origin.y + 100.0f;
             top.z = origin.z;
-            func_1504715C(&hit, arg0);
-            if (func_15046C80(&top, 0, origin.y - 200.0f, &hit) && (hit.flags & 1)) {
+            collisionHitFromState(&hit, arg0);
+            if (collisionFindGround(&top, 0, origin.y - 200.0f, &hit) && (hit.flags & 1)) {
                 impact.x = top.x;
                 hitValid = 1;
                 impact.y = hit.height;

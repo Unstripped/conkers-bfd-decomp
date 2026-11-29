@@ -386,7 +386,7 @@ typedef struct GameC3E20View {
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
 f32 func_150AD900(f32 *, f32 *);
-u8 *func_1505EEF4(s32);
+u8 *findActorBySpawnIndex(s32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern s32 D_800DC020;
@@ -420,7 +420,7 @@ s32 func_1509759C(s32 arg0, s32 arg1, s32 *arg2) {
         dz = view->secondZ - pose->z;
         return (s32)sqrtf(dx * dx + dz * dz);
     case 33:
-        actor = func_1505EEF4(arg2[2] & 0xFFF);
+        actor = findActorBySpawnIndex(arg2[2] & 0xFFF);
         if (actor == 0) return -1;
         angle = view->angle + 1.5707964f;
         direction[0] = func_15047D60(angle);

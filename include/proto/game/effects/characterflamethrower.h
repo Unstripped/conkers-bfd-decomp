@@ -58,8 +58,8 @@ void func_15196330(void *);
 #ifndef PROTO_SKIP_func_151963B4
 void func_151963B4(void *);
 #endif
-#ifndef PROTO_SKIP_func_15196438
-void *func_15196438(void *, s32, u8, s32);
+#ifndef PROTO_SKIP_characterFlamethrowerJetCreate
+void *characterFlamethrowerJetCreate(void *, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15197148
 Gfx *func_15197148(u8 *, Gfx *, s16);

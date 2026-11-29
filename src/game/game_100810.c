@@ -695,7 +695,7 @@ typedef struct {
 } Game100810Descriptor;
 
 f32 func_150ADA68(void);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 extern Vec3f D_800A5480;
 
 void func_150D4D58(Vec3f *arg0, Vec3f *arg1, f32 arg2, u8 arg3, s32 arg4) {
@@ -746,7 +746,7 @@ void func_150D4D58(Vec3f *arg0, Vec3f *arg1, f32 arg2, u8 arg3, s32 arg4) {
         packet.size1 = packet.size2 = (func_150ADA68() * 233.0f) + 199.0f;
         random1 = func_150ADA20();
         random0 = func_150ADA20();
-        func_15143794((random1 % 130U) + yaw, (random0 % 81U) - 64,
+        yawPitchRadiusToVector((random1 % 130U) + yaw, (random0 % 81U) - 64,
                       (func_150ADA68() * 10.0f) + 5.0f, &packet.velocity);
         packet.velocity.x -= arg1->x * speed;
         packet.velocity.z -= arg1->z * speed;

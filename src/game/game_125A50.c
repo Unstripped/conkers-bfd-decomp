@@ -55,7 +55,7 @@ typedef struct Game125A50Position {
 
 /* The raw callee consumes only a0-a2; incoming a3 is not saved before its call. */
 void func_15152B38(void *, u8, s32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_800A1C60;
 extern f32 D_800A1C64;
 extern f32 D_800A1C68;
@@ -79,7 +79,7 @@ void func_150F85A0(s32 arg0, Game125A50Position *arg1, s32 arg2) {
         light.field4 = 0;
         coordinates[1] = (s32) position.y;
         coordinates[2] = (s32) position.z;
-        func_151602C0((u8 *)&light, coordinates, (func_150ADA20() % 31U) + 0x5A,
+        lightEffectCreate((u8 *)&light, coordinates, (func_150ADA20() % 31U) + 0x5A,
                      0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 1);
         descriptor.field0 = 8;
         descriptor.field4 = 0xC;

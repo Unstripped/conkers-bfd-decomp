@@ -12,7 +12,7 @@
  */
 
 void *func_10022EC0(void *, const void *, u32);
-s32 func_15083E90(u8);
+s32 findActorByUniqueId(u8);
 extern f32 D_800AA418;
 
 s32 func_151B5240(s16 arg0, u8 arg1, s32 arg2) {
@@ -22,15 +22,15 @@ s32 func_151B5240(s16 arg0, u8 arg1, s32 arg2) {
 
     packet[0x584] = 0x17;
     packet[0x58C] = 0x16;
-    *(s32 *)(packet + 0x580) = func_15083E90(0x17);
-    *(s32 *)(packet + 0x588) = func_15083E90(packet[0x58C]);
+    *(s32 *)(packet + 0x580) = findActorByUniqueId(0x17);
+    *(s32 *)(packet + 0x588) = findActorByUniqueId(packet[0x58C]);
     temp_fv0 = 250.0f;
     *(f32 *)(packet + 0x598) = temp_fv0;
     *(f32 *)(packet + 0x590) = 18.0f;
     *(f32 *)(packet + 0x594) = 0.0f;
     *(f32 *)(packet + 0x5A0) = D_800AA418;
     *(f32 *)(packet + 0x59C) = 1.0f / temp_fv0;
-    temp_v0 = func_15149130(arg0, -1, -1, 1, 1, 0x15, 0x5A8, arg1, arg2);
+    temp_v0 = effectTimedCreate(arg0, -1, -1, 1, 1, 0x15, 0x5A8, arg1, arg2);
     if (temp_v0 != 0) {
         func_10022EC0((void *)(temp_v0 + 0x28), packet, 0x5A8);
     }
@@ -58,7 +58,7 @@ typedef struct {
     f32 fadeMax;
 } Game1E26F0State;
 f32 func_15047D60(f32);
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *func_15142B7C(Gfx *, s32, s32);
 Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
@@ -110,8 +110,8 @@ Gfx *func_151B5328(Gfx *gdl, u8 *arg1, s16 arg2) {
         failed = 1;
     }
     if (!failed && *(s32 *)(state->first + 0x1D4) != 0 && *(s32 *)(state->second + 0x1D4) != 0) {
-        func_15143134(D_800AA400, &start.x, *(s32 *)(state->first + 0x1D4) + (D_8008FB80 << 6));
-        func_15143134(D_800AA40C, &end.x, *(s32 *)(state->second + 0x1D4) + (D_8008FB84 << 6));
+        matrixTransformOffset(D_800AA400, &start.x, *(s32 *)(state->first + 0x1D4) + (D_8008FB80 << 6));
+        matrixTransformOffset(D_800AA40C, &end.x, *(s32 *)(state->second + 0x1D4) + (D_8008FB84 << 6));
         changed = 1;
         vtx = state->vertices[drawBufferIndex];
         pos = (Vec3f *)&cameras[arg2].x_position;

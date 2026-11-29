@@ -87,7 +87,7 @@ void func_151DC8BC(void *arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5) {
     packet.header = *(Copy3 *)arg0;
     packet.value = 0.0f;
     packet.byte = arg3;
-    temp_v0 = func_15149130(arg1, -1, 0x5B, -1, 1, 0, 0x14, (s32)arg4, arg5);
+    temp_v0 = effectTimedCreate(arg1, -1, 0x5B, -1, 1, 0, 0x14, (s32)arg4, arg5);
     if (temp_v0 != 0) {
         func_10022EC0((u8 *)temp_v0 + 0x28, &packet, 0x14U);
     }

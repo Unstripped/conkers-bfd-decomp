@@ -837,13 +837,13 @@ typedef struct Game20F9A0SpawnPosition {
     u8 angle, pad7;
 } Game20F9A0SpawnPosition;
 
-void func_15060F28(u8 *, s32);
-s32 func_15083E0C(u8);
+void actorDestroy(u8 *, s32);
+s32 findDescriptorIndexById(u8);
 void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, u32);
 s32 func_15082A44(void *, s32, s32, s32, s32);
 void func_15083384(void *, s32);
-void func_1505E650(void *, s32, f32, f32, f32, f32, s32);
+void actorStartAnimation(void *, s32, f32, f32, f32, f32, s32);
 extern Game20F9A0SpawnConfig D_800AB57C[];
 extern Game20F9A0SpawnPosition D_800AB940[];
 extern u8 D_800CC2C0[];
@@ -868,9 +868,9 @@ void func_151E7F60(s32 arg0, s32 arg1) {
     slot = &D_800E0BA0 + arg0;
     previous = (u8 *)*slot;
     if (previous != 0) {
-        func_15060F28(previous, 1);
+        actorDestroy(previous, 1);
     }
-    descriptorId = func_15083E0C((arg0 + 0x10) & 0xFF);
+    descriptorId = findDescriptorIndexById((arg0 + 0x10) & 0xFF);
     config = &D_800AB57C[arg1];
     model = config->model;
     positionId = arg0;
@@ -911,7 +911,7 @@ void func_151E7F60(s32 arg0, s32 arg1) {
         }
         slot = (s32 *)previous;
         func_15083384(slot, config->appearance);
-        func_1505E650(slot, 0xF, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+        actorStartAnimation(slot, 0xF, 1.0f, 0.0f, 0.0f, 0.0f, 0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151E7F60 */

@@ -42,7 +42,7 @@ void func_15010538(void *arg0) {
         packet.x = 0;
         packet.y = 0;
         packet.z = 0;
-        object = func_15149130(0x12C, -1, 0x50, -1, 0, 0x3D, 0xC, 0xFF, 1);
+        object = effectTimedCreate(0x12C, -1, 0x50, -1, 0, 0x3D, 0xC, 0xFF, 1);
         if (object != 0) {
             func_10022EC0(object + 0x28, &packet, sizeof(packet));
         }

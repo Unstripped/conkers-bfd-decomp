@@ -175,11 +175,11 @@ void func_150FF084(u8 *arg0, u8 arg1, s32 arg2) {
 s32 func_150FF288(void *arg0) {
     return func_1503195C(arg0, 0x82, 0);
 }
-void func_15145740(void *arg0, void *arg1, void *arg2, void *arg3, f32 arg4);
+void actorGetFacingBasis(void *arg0, void *arg1, void *arg2, void *arg3, f32 arg4);
 extern f32 D_800A211C;
 
 void func_150FF2AC(void *arg0, void *arg1, void *arg2, void *arg3) {
-    func_15145740(arg0, arg1, arg2, arg3, D_800A211C);
+    actorGetFacingBasis(arg0, arg1, arg2, arg3, D_800A211C);
 }
 s32 func_150FF6E0(void *, void *, void *, void *, void *, void *, s32);
 void func_151D5174(void *, void *, void *, s32, s32, s32, s32, s32, s32, void *);

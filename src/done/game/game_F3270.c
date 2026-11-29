@@ -316,7 +316,7 @@ typedef struct GameF3270ParticleState {
     f32 interpolation;
 } GameF3270ParticleState;
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 u8 func_151D8E20(void);
 extern GameF3270Vector D_800887D0;
 extern u8 D_800AB414[][3];
@@ -331,7 +331,7 @@ s32 func_150C6460(void *arg0) {
     if (*(s32 *)((u8 *)actor + 0x1D4)) {
         GameF3270Vector anchor = D_800887D0;
 
-        func_15143134(anchor.coordinates, position.coordinates,
+        matrixTransformOffset(anchor.coordinates, position.coordinates,
                       *(s32 *)((u8 *)actor + 0x1D4));
     } else {
         position.coordinates[0] = *(f32 *)((u8 *)actor + 0x14);

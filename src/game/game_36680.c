@@ -594,7 +594,7 @@ void func_1500A990(s32 unused) {
     parameters[9] = D_80095BD0;
     parameters[10] = D_80095BD4;
     parameters[11] = D_80095BD8;
-    result = func_15149130(0x12C, -1, 0x2D, -1, 0, 0, 0x30, 255, 1);
+    result = effectTimedCreate(0x12C, -1, 0x2D, -1, 0, 0, 0x30, 255, 1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, parameters, 0x30);
     }

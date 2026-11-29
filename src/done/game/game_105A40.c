@@ -33,8 +33,8 @@ typedef struct GameDC6B0Burst {
     f32 field68;
 } GameDC6B0Burst;
 
-void func_1504715C(Game71820Hit *, void *);
-s32 func_15046C80(Vec3f *, u16, f32, Game71820Hit *);
+void collisionHitFromState(Game71820Hit *, void *);
+s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
 f32 func_150ADA68(void);
 void func_150E7FEC(f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150E83AC(void *, s16, u8, s32);
@@ -54,8 +54,8 @@ void func_150D85AC(void *arg0) {
         probe[0] = position[0];
         probe[1] = position[1] + 100.0f;
         probe[2] = position[2];
-        func_1504715C(&hit, arg0);
-        if (func_15046C80((Vec3f *)probe, 0, position[1] - 200.0f, &hit) != 0 && (hit.flags & 1)) {
+        collisionHitFromState(&hit, arg0);
+        if (collisionFindGround((Vec3f *)probe, 0, position[1] - 200.0f, &hit) != 0 && (hit.flags & 1)) {
             position[0] = probe[0];
             position[1] = hit.height;
             position[2] = probe[2];

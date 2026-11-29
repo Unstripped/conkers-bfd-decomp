@@ -8,11 +8,11 @@
  */
 
 /* Call context: func_1505A184: unique active project prototype */
-/* Call context: func_1505A630: unique active project prototype */
-/* Call context: func_1505E650: unique active project prototype */
+/* Call context: yawFromXZDelta: unique active project prototype */
+/* Call context: actorStartAnimation: unique active project prototype */
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
-s32 func_1505A630(f32, f32, s32);
-void func_1505E650(u8 *, s32, f32, f32, f32, f32, s32);
+s32 yawFromXZDelta(f32, f32, s32);
+void actorStartAnimation(u8 *, s32, f32, f32, f32, f32, s32);
 extern u8 actors;
 extern f32 D_800CC2E8;
 extern f32 D_800D1550;
@@ -31,8 +31,8 @@ void func_150B10F0(u8 *arg0) {
     *(f32 *)((u8 *)arg0 + 0x178) = (f32) *(f32 *)((u8 *)arg0 + 0x1C);
     *(s8 *)((u8 *)arg0 + 0x125) = 0x64;
     *(f32 *)((u8 *)arg0 + 0x40) = (f32) ((f32) (s16) (*(u16 *)((u8 *)arg0 + 0x7A) + 0x4000) * 0.005493164f);
-    if (func_1505A6F8(&actors, arg0) < 1100.0f) {
-        temp_fv0 = func_1505A6F8(arg0, &actors);
+    if (actorDistanceXZ(&actors, arg0) < 1100.0f) {
+        temp_fv0 = actorDistanceXZ(arg0, &actors);
         temp_ft4 = temp_fv0;
         temp_fv1 = *(f32 *)((u8 *)arg0 + 0x18) - *(f32 *)((u8 *)&actors + 0x18);
         if (temp_fv1 < 0.0f) {
@@ -42,7 +42,7 @@ void func_150B10F0(u8 *arg0) {
         }
         if ((temp_fv0 < temp_fv1) && (*(u8 *)((u8 *)&actors + 0xAD) == 1)) {
             temp_fv0_2 = 1100.0f - temp_ft4;
-            temp_v1 = func_1505A630(*(f32 *)((u8 *)arg0 + 0x174) - *(f32 *)((u8 *)&actors + 0x14), *(f32 *)((u8 *)&actors + 0x1C) - *(f32 *)((u8 *)arg0 + 0x178), 0) & 0xFFFF;
+            temp_v1 = yawFromXZDelta(*(f32 *)((u8 *)arg0 + 0x174) - *(f32 *)((u8 *)&actors + 0x14), *(f32 *)((u8 *)&actors + 0x1C) - *(f32 *)((u8 *)arg0 + 0x178), 0) & 0xFFFF;
             if (850.0f < temp_fv0_2) {
                 D_800CC2E8 = *(f32 *)((u8 *)&actors + 0x18) - ((temp_fv0_2 - 820.0f) * 0.09f * D_800D1550);
             }
@@ -51,7 +51,7 @@ void func_150B10F0(u8 *arg0) {
             *(f32 *)((u8 *)&actors + 0x168) = sp4C;
         }
     }
-    func_1505E650(arg0, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+    actorStartAnimation(arg0, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
 }
 void func_1502178C(void *, s32, s32);
 s32 func_150535F4(u8 *);
@@ -125,7 +125,7 @@ void func_150B1484(u8 *arg0) {
             }
         }
         if (arg0[0x223] == 14) {
-            f32 travelTime = func_1505A6F8(&actors + arg0[0x222] * 0x32C, arg0) / *(f32 *)(arg0 + 0x3C);
+            f32 travelTime = actorDistanceXZ(&actors + arg0[0x222] * 0x32C, arg0) / *(f32 *)(arg0 + 0x3C);
 
             *(f32 *)(arg0 + 0x20) = (*(f32 *)((u8 *)&D_800CC2E8 + arg0[0x222] * 0x32C) + (f32)*(s16 *)(arg0 + 0x224) - *(f32 *)(arg0 + 0x18)) / travelTime;
             *(f32 *)(arg0 + 0x24) = 0.0f;
@@ -173,11 +173,10 @@ void func_150B1484(u8 *arg0) {
 }
 /* Call context: func_15056B08: unique active declaration in the allowed source */
 /* Call context: func_1505A184: unique active declaration in the allowed source */
-/* Call context: func_1505A630: unique active declaration in the allowed source */
+/* Call context: yawFromXZDelta: unique active declaration in the allowed source */
 /* Call context: func_150AD78C: unique active project prototype */
 void func_15056B08(u8 *);
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
-s32 func_1505A630(f32, f32, s32);
 f32 func_150AD78C(f32);
 
 void func_1505A770(void *);
@@ -220,7 +219,7 @@ void func_150B17DC(u8 *arg0) {
         *(f32 *)((u8 *)temp_s0 + 0x16C) = 0.0f;
         *(f32 *)((u8 *)temp_s0 + 0x170) = 0.0f;
     }
-    *(s16 *)((u8 *)arg0 + 0x7A) = func_1505A630(*(f32 *)((u8 *)&actors + 0x14) - *(f32 *)((u8 *)arg0 + 0x14), *(f32 *)((u8 *)arg0 + 0x1C) - *(f32 *)((u8 *)&actors + 0x1C), 0);
+    *(s16 *)((u8 *)arg0 + 0x7A) = yawFromXZDelta(*(f32 *)((u8 *)&actors + 0x14) - *(f32 *)((u8 *)arg0 + 0x14), *(f32 *)((u8 *)arg0 + 0x1C) - *(f32 *)((u8 *)&actors + 0x1C), 0);
     *(f32 *)((u8 *)arg0 + 0x40) = (s16)(*(u16 *)((u8 *)arg0 + 0x7A) + 0x4000) * 0.005493164f;
 }
 void func_150562FC(u8 *);
@@ -292,7 +291,7 @@ void func_150B19E0(u8 *arg0) {
     func_15059140(arg0);
     func_150597FC(arg0);
     target = 0.0f;
-    func_1505E650(arg0, 0, 1.0f, 0.0f, target, target, 0);
+    actorStartAnimation(arg0, 0, 1.0f, 0.0f, target, target, 0);
     func_1502178C(arg0, 0, -1);
     if (arg0[0x13D] != 0 && (func_150ADA20() & 0xFF) < 40U) {
         cosine = (f32)(func_150ADA20() % 40U);

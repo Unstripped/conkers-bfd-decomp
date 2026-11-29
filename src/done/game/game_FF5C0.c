@@ -34,7 +34,7 @@ void func_150D2110(s16 arg0, f32 arg1, f32 arg2, u8 arg3, u8 arg4,
     packet.field4 = 0.0f;
     packet.field14 = arg3;
     packet.field15 = arg4;
-    temp_v0 = func_15149130(arg0, -1, 0x2F, 2, 1, 0x26, 0x18, arg5, arg6);
+    temp_v0 = effectTimedCreate(arg0, -1, 0x2F, 2, 1, 0x26, 0x18, arg5, arg6);
     if (temp_v0 != 0) {
         func_10022EC0((u8 *)temp_v0 + 0x28, &packet, sizeof(packet));
     }

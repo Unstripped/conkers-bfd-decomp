@@ -71,7 +71,7 @@ void func_150C4120(u8 *arg0, s16 arg1, u8 arg2, s32 arg3) {
         state.kind = 0x54;
         state.flags = 1;
     }
-    result = func_15149130(arg1 == -1 ? 0x12C : arg1, -1, 0x53, -1,
+    result = effectTimedCreate(arg1 == -1 ? 0x12C : arg1, -1, 0x53, -1,
         arg1 == -1 ? 0 : 1, 0x40, 0x1C, arg2, arg3);
     if (result != NULL) {
         parentData = (GameF15D0State *)(result + 0x28);
@@ -129,12 +129,12 @@ void func_150C4120(u8 *arg0, s16 arg1, u8 arg2, s32 arg3) {
     }
 }
 s32 func_150A29C8(u32, s32);
-void func_15143134(f32 *, f32 *, s32);
-void func_15143794(s16, s16, f32, void *);
+void matrixTransformOffset(f32 *, f32 *, s32);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 s32 func_1514654C(void *, void *, s32, void **, void **, s32);
 s32 func_10010154(s32, void *, s32, s32, s32);
 void *func_1503195C(void *, s32, s32);
-void func_1504715C(void *, void *);
+void collisionHitFromState(void *, void *);
 void func_151C36D8(Vec3f *, u8, s32);
 void *func_151D9014(f32 *, f32 *, u8, f32, s16, u8, f32, u8, f32, f32, u8, void *, u8, u8, u8, s32);
 extern Vec3f D_800A0350[];
@@ -173,7 +173,7 @@ void func_150C44A4(u8 *arg0) {
         }
         return;
     }
-    func_1504715C(surface, owner);
+    collisionHitFromState(surface, owner);
     if (state->field18 == 0) {
         state->field18 = func_10010154(0x96, owner, 0x36B0, 0x190, 0x4268);
     }
@@ -216,7 +216,7 @@ void func_150C44A4(u8 *arg0) {
         offset.x = D_800A0350[index].x * scale;
         offset.y = D_800A0350[index].y * scale;
         offset.z = D_800A0350[index].z * scale;
-        func_15143134(&offset.x, &pos.x, *(s32 *)(owner + 0x1D4) + (D_800A0374[index] << 6));
+        matrixTransformOffset(&offset.x, &pos.x, *(s32 *)(owner + 0x1D4) + (D_800A0374[index] << 6));
     }
     if (state->child != NULL) {
         *((s8 *)state->child + 0x74) = -1;
@@ -239,7 +239,7 @@ void func_150C44A4(u8 *arg0) {
             wind = &D_800A5480;
         }
         do {
-            func_15143794(func_150ADA20() & 0xFF, (func_150ADA20() % 25U) - 0x40, func_150ADA68() * 2.5970001f + 4.8700004f, &vel);
+            yawPitchRadiusToVector(func_150ADA20() & 0xFF, (func_150ADA20() % 25U) - 0x40, func_150ADA68() * 2.5970001f + 4.8700004f, &vel);
             vel.x -= wind->x * 0.6f;
             vel.z -= wind->z * 0.6f;
             func_151D9014(&pos.x, &vel.x, 0xC, func_150ADA68() * 0.25800002f + (-0.60800004f), (func_150ADA20() % 41U) + 0x3C, (func_150ADA20() % 56U) + 0xC8,

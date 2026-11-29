@@ -325,7 +325,7 @@ void func_151BF340(u8 arg0, s32 arg1) {
     anim.timer = 110.0f;
     anim.amount = func_15047D60(D_800AA910);
     anim.flags = 0;
-    slot = func_15149130(0x12C, -1, 0x60, -1, 0, 0x49, 0x18, arg0, arg1);
+    slot = effectTimedCreate(0x12C, -1, 0x60, -1, 0, 0x49, 0x18, arg0, arg1);
     if (slot != NULL) {
         slot = (T2CAnim *)((u8 *)slot + 0x28);
         func_10022EC0(slot, &anim, 0x18);

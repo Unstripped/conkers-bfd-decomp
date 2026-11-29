@@ -74,7 +74,7 @@ typedef struct EffectDescriptor193E50 {
     s16 field34;
 } EffectDescriptor193E50;
 
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151EFEB8(void *, s32);
 extern u8 *D_8008CA4C[];
 
@@ -112,7 +112,7 @@ void func_15166B50(void *arg0) {
         effect.field34 = 0;
         for (i = 0; i < 3; i++) {
             func_151EFEB8(transform, (s32) (object + 0x10 + i * 0x40));
-            func_150A7960(transform, -400.0f, 10.0f, 0.0f, &x, &y, &z);
+            matrixTransformPoint(transform, -400.0f, 10.0f, 0.0f, &x, &y, &z);
             effect.field0E = (func_150ADA20() & 0x7F) + 0x55;
             effect.x = (s32) x;
             effect.y = (s32) y;

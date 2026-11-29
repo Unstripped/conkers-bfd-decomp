@@ -57,10 +57,10 @@ void func_150E0348(void *arg0, u8 arg1, s32 arg2) {
 }
 /* Call context: func_150ADA20: unique active declaration in the allowed source */
 /* Call context: func_150ADA68: unique active declaration in the allowed source */
-/* Call context: func_15143794: matched US definition in src/game/game_16EE20.c */
+/* Call context: yawPitchRadiusToVector: matched US definition in src/game/game_16EE20.c */
 /* Call context: func_151A26EC: unique active project prototype */
 f32 func_150ADA68(void);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 extern f32 frameDeltaInverse;
@@ -81,7 +81,7 @@ void func_150E03F8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, v
     random_a = func_150ADA20();
     random_b = func_150ADA20();
     alpha_random = func_150ADA68();
-    func_15143794((s16) (random_a & 0xFF), (s16) ((random_b % 65U) - 0x20), alpha_random * 5.87f, &direction[0]);
+    yawPitchRadiusToVector((s16) (random_a & 0xFF), (s16) ((random_b % 65U) - 0x20), alpha_random * 5.87f, &direction[0]);
     scale = (func_150ADA68() * 0.16900001f) + 0.186f;
     acceleration[0] = 0.0f;
     acceleration[1] = 0.0f;
@@ -120,7 +120,7 @@ void func_150E05F8(void *arg0) {
     *(s8 *)((u8 *)arg0 + 0x8A) = var_v0;
 }
 void *func_15102B38(void *, u8, Vec3f *, Vec3f *, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
-void func_15145EA4(f32 **, f32 **, s32, s32);
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 f32 func_150ADA68(void);
 extern u8 D_80088988;
 extern Vec3f D_800A0F70[];
@@ -137,7 +137,7 @@ void func_150E06D8(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     }
     source = &D_800A0F70[*(u8 *)&arg1].x; // FAKE: address-taken read keeps arg1 in its home, so the index is recomputed from lbu sp+0x77 after the calls instead of CSEd and spilled
     target = position;
-    func_15145EA4(&source, &target,
+    matrixTransformOffsets(&source, &target,
                   *(s32 *)((u8 *)arg0 + 0x1D4) + (D_80088988 << 6), 1);
     dimensions[1] = (func_150ADA68() * 1) + 2.0f;
     dimensions[0] = (func_150ADA68() * 14.0f) + 28.0f;

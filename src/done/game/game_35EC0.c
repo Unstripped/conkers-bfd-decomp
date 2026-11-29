@@ -5,17 +5,17 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_compact_multi_function_units.md
  */
 
-void *func_15083E90(u8);
+void *findActorByUniqueId(u8);
 extern void *D_80088720;
 extern f32 D_80088724[];
 extern void *D_80088730;
 
 void func_15008A10(void) {
-    D_80088720 = func_15083E90(1);
+    D_80088720 = findActorByUniqueId(1);
     D_80088724[0] = 0.0f;
     D_80088724[1] = 0.0f;
     D_80088724[2] = 0.0f;
-    D_80088730 = func_15083E90(1);
+    D_80088730 = findActorByUniqueId(1);
 }
 extern s8 screenFadeOut[4];
 extern s32 screenFadeElapsed[4];

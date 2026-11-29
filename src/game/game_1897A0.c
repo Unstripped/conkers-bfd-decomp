@@ -224,7 +224,7 @@ s32 func_1515D088(void *arg0) {
     }
     packet.owner = arg0;
     packet.value = 0.0f;
-    temp_v0 = (s32)func_151491F4(0x12C, -1, 0x11, 0, 0xD, 0xC, 0xFF, 1);
+    temp_v0 = (s32)effectTimedCreateNoDraw(0x12C, -1, 0x11, 0, 0xD, 0xC, 0xFF, 1);
     if (temp_v0 != 0) {
         func_10022EC0((u8 *)temp_v0 + 0x28, &packet, 0xC);
     }
@@ -297,7 +297,7 @@ typedef struct Game1897A0EmitterOwner {
     Game1897A0EmitterState state28;
 } Game1897A0EmitterOwner;
 
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_15152B38(void *, u8, s32);
 f32 func_150ADA68();
 extern Game1897A0EmitterSettings D_800A64A0[];
@@ -363,7 +363,7 @@ void func_1515D130(Game1897A0EmitterOwner *arg0) {
             descriptor.fields70[0] = -1;
             descriptor.fields70[1] = 0;
             random = func_150ADA20();
-            func_15143794((s16)(random & 0xFF),
+            yawPitchRadiusToVector((s16)(random & 0xFF),
                          (s16)(0x40 - (func_150ADA20() & 0x7F)),
                          (f32)state->origin[3], &descriptor.position8);
             descriptor.position8.x += (f32)state->origin[0];

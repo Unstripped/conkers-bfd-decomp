@@ -262,7 +262,7 @@ s32 func_15108D24(u8 *arg0, s32 arg1) {
     return 1;
 }
 
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *,
                   f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 extern f32 D_800A2494;
@@ -289,7 +289,7 @@ s32 func_15108E10(u8 *arg0) {
     matrix[8] *= scale;
     matrix[9] *= scale;
     matrix[10] *= scale;
-    func_150A7960(matrix, 0.0f, -1108.0f, 0.0f, &point.x, &point.y, &point.z);
+    matrixTransformPoint(matrix, 0.0f, -1108.0f, 0.0f, &point.x, &point.y, &point.z);
     {
         f32 difference = point.y - *(f32 *)(state + 0x10);
         f32 height = *(f32 *)(state + 0x10);
@@ -324,7 +324,7 @@ typedef struct Game135D00DispatchMessage {
 } Game135D00DispatchMessage;
 
 extern Game135D00DispatchDescriptor D_80088C50;
-void func_15169260(Game135D00DispatchDescriptor *, s32, Game135D00DispatchMessage *, u8);
+void effectBroadcastMessage(Game135D00DispatchDescriptor *, s32, Game135D00DispatchMessage *, u8);
 
 void func_15108FFC(s32 arg0, s32 arg1, u8 arg2) {
     Game135D00DispatchMessage message;
@@ -334,7 +334,7 @@ void func_15108FFC(s32 arg0, s32 arg1, u8 arg2) {
     message.arg0 = arg0;
     message.arg1 = arg1;
     message.arg2 = arg2;
-    func_15169260(&descriptor, 2, &message, 0x1D);
+    effectBroadcastMessage(&descriptor, 2, &message, 0x1D);
 }
 void func_15109064(u8 *arg0, u8 *arg1, u8 arg2) {
     u8 *temp_v0;
@@ -366,7 +366,7 @@ void func_151090DC(void) {
     Game135D00DispatchDescriptor sp18;
 
     sp18 = D_80088C58;
-    func_15169260(&sp18, 2, 0, 0x1E);
+    effectBroadcastMessage(&sp18, 2, 0, 0x1E);
 }
 typedef struct Game109120Vertex {
     s16 x, y, z, flag;
@@ -427,7 +427,7 @@ s32 func_15109120(u8 *arg0, s16 arg1) {
         x = vertex->x;
         y = vertex->y;
         z = vertex->z;
-        func_150A7960(matrix, x, y, z, &output.x, &output.y, &output.z);
+        matrixTransformPoint(matrix, x, y, z, &output.x, &output.y, &output.z);
         textureT = output.y * 0.358f + 81.0f;
         textureS = (output.x * horizontalX + output.z * horizontalZ) * 0.21300001f + 26.0f;
         vertex->s = textureS * 32.0f;

@@ -1209,7 +1209,7 @@ s32 func_15046C00(Vec3f *position, u16 arg1, f32 limitY, Game71820Hit *hit) {
 }
 s32 func_1504697C(Vec3f *, u16, f32, Game71820Hit *);              /* extern */
 
-s32 func_15046C80(Vec3f *position, u16 arg1, f32 limitY, Game71820Hit *hit) {
+s32 collisionFindGround(Vec3f *position, u16 arg1, f32 limitY, Game71820Hit *hit) {
     /* func_15047004 returns only 0, 1, or 2. */
     switch (func_15047004(position, limitY, hit)) {
     case 0:
@@ -1323,7 +1323,7 @@ typedef struct Game71820CollisionState {
 
 s32 func_15145C90(s32);
 
-void func_1504715C(Game71820Hit *hit, Game71820CollisionState *state) {
+void collisionHitFromState(Game71820Hit *hit, Game71820CollisionState *state) {
     s32 index;
     u16 id;
 

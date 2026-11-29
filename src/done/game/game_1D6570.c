@@ -302,7 +302,7 @@ void func_151A9634(Game1D6570Actor *arg0, s32 arg1, s32 arg2, s32 arg3) {
 typedef void (*Game1D6570ParticleCallback)(f32 *, f32 *, s32, u8, s32);
 f32 func_150ADA68(void);
 void func_1514373C(f32, f32, f32 *, f32 *);
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 extern Game1D6570ParticleCallback D_8008FA60[];
 extern f32 D_800A8F68;
 extern f32 D_800A8F6C;
@@ -333,7 +333,7 @@ void func_151A9834(f32 *arg0, f32 arg1, f32 arg2, f32 *arg3,
                            &position[0], &position[2]);
             position[0] += arg0[0];
             position[2] += arg0[2];
-            if (func_15046C80(position, 0, arg1, arg3) != 0) {
+            if (collisionFindGround(position, 0, arg1, arg3) != 0) {
                 callbackPosition[0] = position[0];
                 callbackPosition[1] = arg3[0];
                 callbackPosition[2] = position[2];

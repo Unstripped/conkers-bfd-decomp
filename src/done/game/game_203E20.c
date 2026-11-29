@@ -69,8 +69,8 @@ typedef struct {
     f32 field44;
 } Game203E20Secondary;
 
-void func_1504715C(void *, void *);
-void func_15153F18(s16 *, void *, void *, s32, s32);
+void collisionHitFromState(void *, void *);
+void particleBurstEmit(s16 *, void *, void *, s32, s32);
 void func_15150178(s16 *, f32 *, void *, u8, s32);
 extern f32 D_800AB25C;
 extern f32 D_800AB260;
@@ -84,7 +84,7 @@ void func_151D69B4(void *arg0, void *arg1) {
     struct { u32 words[9]; } hit;
     Game203E20Primary primary;
 
-    func_1504715C(&hit, arg1);
+    collisionHitFromState(&hit, arg1);
     primary.position[0] = (f32) *(s16 *)((u8 *)arg0 + 0x10);
     primary.position[1] = (f32) *(s16 *)((u8 *)arg0 + 0x12);
     primary.position[2] = (f32) *(s16 *)((u8 *)arg0 + 0x14);
@@ -111,7 +111,7 @@ void func_151D69B4(void *arg0, void *arg1) {
     primary.field24 = 17.0f;
     primary.field28 = 3.5f;
     primary.field40 = D_800AB26C;
-    func_15153F18(&primary.field00, &primary.position[0], &hit, 0xFF, 1);
+    particleBurstEmit(&primary.field00, &primary.position[0], &hit, 0xFF, 1);
     {
         Game203E20Secondary secondary;
 

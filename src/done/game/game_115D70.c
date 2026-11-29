@@ -41,7 +41,7 @@ typedef struct Game115D70Spawn {
 extern Game115D70Pair D_80088A80;
 extern u8 D_800BE9EB;
 extern s32 D_800DCDC4;
-void func_15169260(Game115D70Pair *, s32, s32, u8);
+void effectBroadcastMessage(Game115D70Pair *, s32, s32, u8);
 void func_15164F0C(u8, u8, void *, u8, s32);
 void *func_151D8868(Game115D70Spawn *, s32, u8, s32);
 void func_150E8A80(void);
@@ -54,7 +54,7 @@ void func_150E8930(void) {
     s32 active;
 
     sp30 = D_80088A80;
-    func_15169260(&sp30, 2, 0, 0x1B);
+    effectBroadcastMessage(&sp30, 2, 0, 0x1B);
     func_15164F0C(0, D_800BE9EB, 0, 0xFF, 1);
     sp28.active = 1;
     sp28.duration = (func_150ADA20() % 21U) + 0x14;

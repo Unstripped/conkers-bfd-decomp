@@ -32,7 +32,7 @@ typedef struct Sight71Parameters {
 } Sight71Parameters;
 
 void func_150A8050(void *, f32, f32, f32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *,
                   f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 s32 sightBeamSpawn(f32 *, s16 *, f32 *, s16 *, void *, void *,
@@ -61,7 +61,7 @@ s32 func_151C71A0(Sight71Parameters *arg0) {
     origin.y = arg0->position[1];
     origin.z = arg0->position[2];
     func_150A8050(matrix, arg0->rotationX, arg0->rotationY, 0.0f);
-    func_150A7960(matrix, 0.0f, (f32)arg0->length, 0.0f,
+    matrixTransformPoint(matrix, 0.0f, (f32)arg0->length, 0.0f,
                   &end.x, &end.y, &end.z);
     end.x += origin.x;
     end.y += origin.y;
@@ -653,7 +653,7 @@ f32 func_150ADA68(void);
 void func_15164F0C(u8, u8, void *, u8, s32);
 void *func_151D8868(s8 *, s32, u8, s32);
 s32 func_1505D024(void *, s32, u16, s32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_1514FBFC(void *, u8, s32);
 extern s32 D_800AAC30[];
 extern u8 D_1000EC24[];
@@ -733,12 +733,12 @@ void func_151C899C(void *actor, void *effect) {
     light.field1 = -1;
     light.field2 = (func_150ADA20() % 9) + 0x11;
     light.field4 = 0;
-    func_151602C0((u8 *)&light, position, (func_150ADA20() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
+    lightEffectCreate((u8 *)&light, position, (func_150ADA20() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
                   *((u8 *)effect + 0xC), *((u8 *)effect + 1));
     position[0] = *(f32 *)((u8 *)effect + 0x40);
     position[1] = *(f32 *)((u8 *)effect + 0x44);
     position[2] = *(f32 *)((u8 *)effect + 0x48);
-    func_151602C0((u8 *)&light, position, (func_150ADA20() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
+    lightEffectCreate((u8 *)&light, position, (func_150ADA20() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
                   *((u8 *)effect + 0xC), *((u8 *)effect + 1));
     func_150E7FEC((func_150ADA68() * 101.0f) + 55.0f, ((func_150ADA20() % 66) + 0xBE) & 0xFF,
                   (s32)(state + 0x5A), (s32)((u8 *)effect + 0x34), -1, 1, 1, 0, 0, 0, *((u8 *)effect + 0xC), 0);
@@ -1094,8 +1094,8 @@ typedef struct EffectsSightActor {
 
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150E7FEC(f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_15046C80(f32 *, u16, f32, void *);
-void func_1504715C(EffectsSightTransform *, EffectsSightActor *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
+void collisionHitFromState(EffectsSightTransform *, EffectsSightActor *);
 void func_150E83AC(void *, s16, u8, s32);
 void func_15136C3C(void *, u8, u8, u8, u8, u8, u8, s32);
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
@@ -1125,8 +1125,8 @@ void func_151C9740(EffectsSightActor *actor, u8 arg1, s32 arg2) {
         query.x = origin.x;
         query.y = origin.y;
         query.z = origin.z;
-        func_1504715C(&collision.transform, actor);
-        if (func_15046C80(&query.x, 0, origin.y - 200.0f, &collision.transform) != 0 &&
+        collisionHitFromState(&collision.transform, actor);
+        if (collisionFindGround(&query.x, 0, origin.y - 200.0f, &collision.transform) != 0 &&
             (collision.transform.bytes[0x1C] & 1)) {
             impact.x = query.x;
             hit = 1;
@@ -1156,7 +1156,6 @@ void func_151C9740(EffectsSightActor *actor, u8 arg1, s32 arg2) {
 }
 
 
-void func_1504715C(EffectsSightTransform *, EffectsSightActor *);
 void func_151ABE40(Vec3f *, EffectsSightTransform *, s32, s32, s32);
 
 void func_151C9AC0(EffectsSightActor *actor, u8 arg1, s32 arg2) {
@@ -1166,7 +1165,7 @@ void func_151C9AC0(EffectsSightActor *actor, u8 arg1, s32 arg2) {
     position.x = actor->x;
     position.y = actor->y + 2.0f;
     position.z = actor->z;
-    func_1504715C(&transform, actor);
+    collisionHitFromState(&transform, actor);
     func_151ABE40(&position, &transform, 2, arg1, arg2);
 }
 s32 func_151C9B30(void *effect) {

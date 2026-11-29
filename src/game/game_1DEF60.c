@@ -22,7 +22,7 @@ void func_151B1AB0(void *arg0) {
         packet.owner = arg0;
         packet.type = *(u8 *)((u8 *)packet.owner + 0x3B);
         packet.value = 0.0f;
-        temp_v0 = func_151491F4(0x3C, -1, 0x15, 1, 0x11, 0xC, 0xFF, 1);
+        temp_v0 = effectTimedCreateNoDraw(0x3C, -1, 0x15, 1, 0x11, 0xC, 0xFF, 1);
         if (temp_v0 != 0) {
             func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0xC);
         }
@@ -51,7 +51,7 @@ typedef struct T1DEmitter {
 } T1DEmitter;
 
 void *func_15130374(void *, u8, s32, u8, s32);
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 f32 func_150ADA68(void);
 extern Vec3f D_8008FAD0, D_8008FADC;
 extern f32 frameDelta;
@@ -73,12 +73,12 @@ void func_151B1B34(void *arg0) {
             {
                 Vec3f in1 = D_8008FAD0;
                 pa = &out[1].x;
-                func_15143134(&in1.x, pa, *(s32 *)(*(u8 **)data + 0x1D4) + 0x800);
+                matrixTransformOffset(&in1.x, pa, *(s32 *)(*(u8 **)data + 0x1D4) + 0x800);
             }
             {
                 Vec3f in0 = D_8008FADC;
                 pb = &out[0].x;
-                func_15143134(&in0.x, pb, *(s32 *)(*(u8 **)data + 0x1D4) + 0x640);
+                matrixTransformOffset(&in0.x, pb, *(s32 *)(*(u8 **)data + 0x1D4) + 0x640);
             }
             {
                 u8 base;
@@ -119,12 +119,12 @@ void func_151B1B34(void *arg0) {
                     }
                     base = (*(u16 *)(*(u8 **)data + 0x7A) >> 8) + 0x40;
                     angle = (func_150ADA20() % 100U) + base - 0x31;
-                    func_15143874(angle, 36.0f, &emitter.x, &emitter.z);
+                    yawRadiusToXZOffset(angle, 36.0f, &emitter.x, &emitter.z);
                     emitter.y = 0.0f;
                     emitter.x += src[0];
                     emitter.y = src[1];
                     emitter.z += src[2];
-                    func_15143874(angle, (func_150ADA68() * 1497.0f + 995.0f) * 0.01f,
+                    yawRadiusToXZOffset(angle, (func_150ADA68() * 1497.0f + 995.0f) * 0.01f,
                                   &emitter.velocityX, &emitter.velocityZ);
                     emitter.velocityY = 0.0f;
                     {

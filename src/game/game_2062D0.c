@@ -288,7 +288,7 @@ s32 func_151D9450(void *actor, void *arg1) {
     return 1;
 }
 s32 func_1514672C(f32 *);
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 void func_151D9FC0(u8, f32, u8, s32, f32 *, u8, s32);
 f32 fabsf(f32);
@@ -308,7 +308,7 @@ s32 func_151D9534(u8 *actor, s32 arg1) {
         point[1] = *(f32 *)(arg1 + 4);
         point[2] = *(f32 *)(actor + 0x48);
         if (func_1514672C(point) == 0) return 0;
-        if (func_15046C80(point, 0, *(f32 *)(actor + 0x44), actor + 0x80) != 0) {
+        if (collisionFindGround(point, 0, *(f32 *)(actor + 0x44), actor + 0x80) != 0) {
             point[1] = *(f32 *)(actor + 0x80) + 2.0f;
             if (actor[0xC1] & 2) {
                 damping = D_800AB44C;
@@ -553,7 +553,7 @@ void func_151D9B8C(u8 arg0, f32 arg1, s32 arg2, s32 arg3, f32 *arg4,
             secondary.kind = arg0;
             if ((s16)arg5 == -1) timed = 300;
             mode = (s16)arg5 == -1 ? 0 : 1;
-            object = func_15149130((s16)timed, -1, 0x4A, -1, mode, 0, 0x18, (u8)arg9, arg10);
+            object = effectTimedCreate((s16)timed, -1, 0x4A, -1, mode, 0, 0x18, (u8)arg9, arg10);
             if (object != NULL) func_10022EC0((u8 *)object + 0x28, &secondary, 0x18);
         }
     }
@@ -823,7 +823,7 @@ void *func_10022EC0(void *, const void *, u32);
 extern u8 D_800AB3F4[], D_800AB404[], D_800AB330[];
 extern f32 D_800AB498;
 
-void *func_151DA6F8(Game2062D0Vector3 *position, Game2062D0Vector3 *velocity,
+void *particleSpawn(Game2062D0Vector3 *position, Game2062D0Vector3 *velocity,
                     f32 scale, s16 lifetime, u8 arg4, f32 magnitude, s32 arg6,
                     u8 arg7, f32 scaleX, f32 scaleY, u8 arg10, u8 kind,
                     s32 arg12, s16 arg13, s16 arg14, s32 arg15,
@@ -1415,7 +1415,7 @@ typedef struct {
     s32 field6C;
 } Game2062D0Params;
 
-void func_15153F18(s16 *, void *, s32, s32, s32);
+void particleBurstEmit(s16 *, void *, s32, s32, s32);
 extern f32 D_800AB4C0;
 extern f32 D_800AB4C4;
 extern f32 D_800AB4C8;
@@ -1449,7 +1449,7 @@ void func_151DBAA8(Game2062D0Vector3 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4
     params.field4C = D_800AB4CC;
     params.field64 = 0.5f;
     params.field60 = arg2;
-    func_15153F18(&params.field24, &params.vector, 0, arg3, arg4);
+    particleBurstEmit(&params.field24, &params.vector, 0, arg3, arg4);
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151DBAA8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DBAA8.s")
@@ -1703,7 +1703,7 @@ void func_151DC260(Game2062D0Vector3 *position, s32 geometry, u8 variant, u8 arg
     params.field4C = 11.0f;
     params.field64 = 1.0f;
     params.field60 = variant;
-    func_15153F18(&params.field24, &params.vector, geometry, arg3, arg4);
+    particleBurstEmit(&params.field24, &params.vector, geometry, arg3, arg4);
     {
         Game2062D0SecondaryParams secondary;
 
@@ -1760,7 +1760,7 @@ void func_151DC484(Game2062D0Vector3 *position, s32 geometry, u8 variant, u8 arg
     params.field4C = 5.0f;
     params.field64 = 1.0f;
     params.field60 = variant;
-    func_15153F18(&params.field24, &params.vector, geometry, arg3, arg4);
+    particleBurstEmit(&params.field24, &params.vector, geometry, arg3, arg4);
     {
         Game2062D0SecondaryParams secondary;
 

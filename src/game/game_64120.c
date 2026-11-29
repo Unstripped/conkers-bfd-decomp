@@ -8,7 +8,7 @@
  * TODO: Implement these source-unit functions:
  * - func_15036CE8
  * - func_15036F34
- * - func_15037698
+ * - actorJointPointWithinAngle
  * - func_150379DC
  * - func_150380C0
  * - func_15038620
@@ -538,7 +538,7 @@ typedef struct D3SActorMatrices {
 
 #define D3S_ACTOR_MATRICES ((D3SActorMatrices *)&D_800CC4A4)
 
-s32 func_15037698(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4,
+s32 actorJointPointWithinAngle(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4,
                    f32 arg5, f32 *arg6, f32 arg7, s32 arg8, s32 arg9) {
     f32 *first;
     f32 *second;
@@ -629,7 +629,7 @@ s32 func_15037880(s32 arg0, f32 *arg1) {
     return 0;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_64120/func_150379DC.s")
-s32 func_15037698(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
+s32 actorJointPointWithinAngle(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
 extern u8 D_800CC40B[];
 
 s32 func_150380C0(f32 *output, s32 arg1, s32 arg2, s32 ownerIndex, f32 arg4,
@@ -712,7 +712,7 @@ s32 func_150380C0(f32 *output, s32 arg1, s32 arg2, s32 ownerIndex, f32 arg4,
         }
         if ((distance < radius && distance < *bestDistance) ||
             preferredType == actors[index].pad0[4]) {
-            if (func_15037698(ownerIndex, arg1, arg2,
+            if (actorJointPointWithinAngle(ownerIndex, arg1, arg2,
                               (f32)*(s16 *)((u8 *)&actors[index] + 0x1A4),
                               (f32)*(s16 *)((u8 *)&actors[index] + 0x1AA),
                               (f32)*(s16 *)((u8 *)&actors[index] + 0x1A8),

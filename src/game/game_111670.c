@@ -209,7 +209,7 @@ typedef struct GameE4928Vertex {
 
 s32 func_150A43E0(s32, s32, s32, void *);
 void func_150A44F0(s32, void *, s32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_1510F800(s32);
 s32 func_151EF610(void);
 void func_1511490C(void *, void *);
@@ -299,7 +299,7 @@ void func_150E4928(GameE4928State *arg0) {
                 vertices[1] = (GameE4928Vertex *)(selected[1] + (u32)arg0->buffers[drawBufferIndex]);
                 vertices[2] = (GameE4928Vertex *)(selected[2] + (u32)arg0->buffers[drawBufferIndex]);
                 do {
-                    func_150A7960(matrix, (f32)(*vertex)->x, (f32)(*vertex)->y,
+                    matrixTransformPoint(matrix, (f32)(*vertex)->x, (f32)(*vertex)->y,
                                   (f32)(*vertex)->z, &outX, &outY, &outZ);
                     vertex++;
                     output->x = (s32)outX;
@@ -439,7 +439,7 @@ void func_150E4E04(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         nz /= length;
         if (arg6 != 0xFF && fabsf(ny) < 0.9f) {
             func_150440A0(matrix, 0.0f, 0.0f, 0.0f, nx, ny, nz, 0.0f, 1.0f, 0.0f);
-            func_150A7960(matrix, 0.0f, 0.0f, 1.0f, (f32 *)(D_800D9960 + arg6 * 0x1C + 0x10),
+            matrixTransformPoint(matrix, 0.0f, 0.0f, 1.0f, (f32 *)(D_800D9960 + arg6 * 0x1C + 0x10),
                           (f32 *)(D_800D9960 + arg6 * 0x1C + 0x14), (f32 *)(D_800D9960 + arg6 * 0x1C + 0x18));
         } else {
             noMatrix = 1;
@@ -504,7 +504,7 @@ void func_150E4E04(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s
             nz = func_150489B0(angle);
         } else {
             scale = func_15048A40(angle);
-            func_150A7960(matrix, scale * 0.5f, func_150489B0(angle) * 0.5f, 1.0f,
+            matrixTransformPoint(matrix, scale * 0.5f, func_150489B0(angle) * 0.5f, 1.0f,
                           &nx, &ny, &nz);
         }
         x = 0.315f * nx;

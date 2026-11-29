@@ -428,7 +428,7 @@ void func_151319A4(Game15D730Particle *particle, Vec3f *previous) {
     func_151319C4(particle, previous, (Game15D730Bounce *)((u8 *)particle + 0xA8));
 }
 s32 func_1514672C(f32 *);
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 extern s32 (*D_80089874[])();
 extern f32 D_800A3844;
 
@@ -448,7 +448,7 @@ s32 func_151319C4(Game15D730Particle *particle, Vec3f *previous, Game15D730Bounc
         if (func_1514672C(position) == 0) {
             return 0;
         }
-        if (func_15046C80(position, 0,
+        if (collisionFindGround(position, 0,
                           particle->spawn.position.y -
                               (particle->spawn.height * D_800A3844),
                           &particle->block.hit) != 0) {
@@ -528,13 +528,13 @@ typedef struct {
 } Game15D730Args;
 
 extern Game15D730Args D_800A37F0;
-void func_15169260(Game15D730Args *, s32, void *, u8);
+void effectBroadcastMessage(Game15D730Args *, s32, void *, u8);
 
 void func_15131D4C(void *arg0, u8 arg1) {
     Game15D730Args descriptor;
 
     descriptor = D_800A37F0;
-    func_15169260(&descriptor, 3, arg0, arg1);
+    effectBroadcastMessage(&descriptor, 3, arg0, arg1);
 }
 typedef struct {
     u8 pad_0[0x38];

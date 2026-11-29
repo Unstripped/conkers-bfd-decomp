@@ -32,8 +32,8 @@ void func_1000DE1C(s32, s32);
 void func_1001263C(s32, s32, s32);
 u16 func_1000EA94(s32);
 void func_15007668(void);
-s32 func_1507BB28(s32, s32);
-void *func_15083E90(u8);
+s32 actorFindScript(s32, s32);
+void *findActorByUniqueId(u8);
 s32 func_151F2CDC(void);
 void func_151E7E9C(void);
 extern f32 D_8008FDE8;
@@ -58,7 +58,7 @@ void func_151DF1BC(void) {
     s32 animation;
     GameDF1BCActor *actor;
 
-    actor = func_15083E90(9);
+    actor = findActorByUniqueId(9);
     if (D_800E0A96 != -1) {
         alpha = D_800E0A95 - (frameTicks << 5);
         if (alpha <= 0) {
@@ -75,7 +75,7 @@ void func_151DF1BC(void) {
                 actor->animationId = animation;
                 currentActor = actor;
                 currentActorIndex = ((u8 *)currentActor - actors) / 0x32C;
-                actor->animation = func_1507BB28(0, actor->animationId);
+                actor->animation = actorFindScript(0, actor->animationId);
                 actor->frame = 0;
                 actor->duration = 0x14;
             }
@@ -341,7 +341,7 @@ extern s8 D_800E0B90[];
 extern u8 *D_800E0BA0[];
 extern s8 D_800E0C00[];
 void func_151E7F60(s32, s32);
-void func_15060F28(u8 *, s32);
+void actorDestroy(u8 *, s32);
 
 void func_151E0B70(void) {
     s32 alpha;
@@ -368,7 +368,7 @@ void func_151E0B70(void) {
             D_800E0A96 = -1;
             for (i = 0; i < 4; i++) {
                 if (D_800E0BA0[i] != 0) {
-                    func_15060F28(D_800E0BA0[i], 1);
+                    actorDestroy(D_800E0BA0[i], 1);
                     D_800E0BA0[i] = 0;
                 }
             }

@@ -11,13 +11,13 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-/* Call context: func_1505E650: unique active project prototype */
-void func_1505E650(u8 *, s32, f32, f32, f32, f32, s32);
+/* Call context: actorStartAnimation: unique active project prototype */
+void actorStartAnimation(u8 *, s32, f32, f32, f32, f32, s32);
 
 void func_15052EF0(u8 *arg0) {
     *(s8 *)((u8 *)arg0 + 0x125) = 0x64;
     *(f32 *)((u8 *)arg0 + 0x40) = (f32) ((f32) (s16) (*(u16 *)((u8 *)arg0 + 0x7A) + 0x4000) * 0.005493164f);
-    func_1505E650(arg0, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+    actorStartAnimation(arg0, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
 }
 extern u8 actors[];
 
@@ -31,8 +31,8 @@ void func_15052F58(s32 arg0, s32 arg1) {
 }
 void *func_15033E84(void *);
 void func_1506E5FC(void);
-s32 func_15083568(s32, s32, f32, s32);
-void func_15060F28(u8 *, s32);
+s32 actorStartActionList(s32, s32, f32, s32);
+void actorDestroy(u8 *, s32);
 void func_1506160C(u8 *, u8, u8, u8, u8);
 extern s32 currentLevel;
 extern u8 currentActorIndex;
@@ -78,8 +78,8 @@ void func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
                     arg0[0x65] = arg0[0x124] + 1;
                     *(s32 *)(arg0 + 0x5C) = arg2;
                     arg0[0x101] |= arg3;
-                    func_1505E650(actor, 5, 1.0f, 0.0f, 0.0f, 0.0f, 0);
-                    func_15083568((s32)actor, 0x79, 1.0f, 0);
+                    actorStartAnimation(actor, 5, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+                    actorStartActionList((s32)actor, 0x79, 1.0f, 0);
                     removeOwner = 1;
                 }
             } else {
@@ -117,7 +117,7 @@ void func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
         }
     }
     if (removeOwner != 0) {
-        func_15060F28(arg0, 0);
+        actorDestroy(arg0, 0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15052F9C */
@@ -145,7 +145,7 @@ void func_1505327C(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
         *(u16 *)(actor + 0x76) = *(u16 *)(arg0 + 0x7A);
         arg0[0x232] = arg3;
         *(s32 *)(arg0 + 0x218) = 0;
-        func_1505E650(actor, 0x32, 1.3f, 4.0f, 0.0f, 0.0f, 0);
+        actorStartAnimation(actor, 0x32, 1.3f, 4.0f, 0.0f, 0.0f, 0);
         ACTOR_OBJECT(arg0[0x124])[0x30] = 0x46;
         *(f32 *)(ACTOR_OBJECT(arg0[0x124]) + 0x28) = *(f32 *)(arg0 + 0x14);
         *(f32 *)(ACTOR_OBJECT(arg0[0x124]) + 0x2C) = *(f32 *)(arg0 + 0x1C);

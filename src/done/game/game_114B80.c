@@ -146,7 +146,7 @@ void *func_150E7994(s16 arg0, f32 arg1, u8 arg2, s32 arg3) {
     header.count = arg0;
     header.index = 0;
     header.pending = 0.0f;
-    result = func_151491F4(0x12C, -1, 0x10, 1, 0xC, arg0 * 8 + 0x10, arg2, arg3);
+    result = effectTimedCreateNoDraw(0x12C, -1, 0x10, 1, 0xC, arg0 * 8 + 0x10, arg2, arg3);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x28, &header, 0xC);
         points[0][0] = -146.0f;
@@ -359,7 +359,7 @@ void func_150E83AC(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
 
     packet.header = *(Copy3 *)arg0;
     packet.value = 0.0f;
-    temp_v0 = func_15149130(arg1 == -1 ? 0x12C : arg1, -1, 0x28, -1, arg1 == -1 ? 0 : 1, 0, 0x10,
+    temp_v0 = effectTimedCreate(arg1 == -1 ? 0x12C : arg1, -1, 0x28, -1, arg1 == -1 ? 0 : 1, 0, 0x10,
         (s32)arg2, arg3);
     if (temp_v0 == 0) {
         return;
@@ -474,7 +474,7 @@ void func_150E8854(void) {
     f32 value;
 
     value = 10.0f;
-    object = func_15149130(0x12C, -1, 0x35, -1, 0, 0, 4, 0xFF, 1);
+    object = effectTimedCreate(0x12C, -1, 0x35, -1, 0, 0, 4, 0xFF, 1);
     if (object != 0) {
         func_10022EC0(object + 0x28, &value, 4);
     }

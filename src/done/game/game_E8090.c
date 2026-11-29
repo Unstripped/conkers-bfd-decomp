@@ -29,8 +29,8 @@ typedef struct GameBABE0Packet {
 u8 func_15143E94(s32, s32);
 void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, s32, u8);
 f32 func_150ADA68(void);
-s32 func_15046C80(f32 *, u16, f32, void *);
-void func_1504715C(void *, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
+void collisionHitFromState(void *, void *);
 s32 func_1518ABD0(void *, void *, u8);
 extern void *D_80088750;
 extern s32 renderPlayerIndex;
@@ -72,11 +72,11 @@ void func_150BABE0(u8 *arg0, u8 arg1, u8 arg2) {
                  (s32)position[2], 0x19, 0x12, 0, arg2, 1);
     func_1514C678(position[0], position[1], position[2], func_150ADA68() * 50.0f + 40.0f,
                  (s16)(angle + 0x3C), (s16)(angle - 0x3C), (func_150ADA20() % 11U) + 0x1E, 5, 0, 0.0f, 0, arg2);
-    func_1504715C(&hit, arg0);
+    collisionHitFromState(&hit, arg0);
     probe[0] = position[0];
     probe[1] = position[1] + 100.0f;
     probe[2] = position[2];
-    if (func_15046C80(probe, 0, position[1] - 100.0f, &hit) != 0) {
+    if (collisionFindGround(probe, 0, position[1] - 100.0f, &hit) != 0) {
         scale = func_150ADA68() * 200.0f + 200.0f;
         packet.field_6 = 0x2A;
         packet.field_7 = 0;

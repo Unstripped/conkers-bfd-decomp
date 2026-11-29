@@ -103,7 +103,7 @@ void *func_151D2BA4(s32 data, void *position, s32 extraSize, u8 arg3, s32 arg4) 
     return motion;
 }
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 extern s32 frameTicks;
 extern s32 (*D_8008FC40[])(void *, void *);
 extern void (*D_8008FC48[])(void *, void *);
@@ -120,7 +120,7 @@ void func_151D2C40(Game1FFF60Motion *motion) {
         return;
     }
     frame = (s32)(source->frames + (motion->frame << 6));
-    func_15143134(motion->position, &position.x, frame);
+    matrixTransformOffset(motion->position, &position.x, frame);
     if (motion->flags & 1) {
         motion->timer -= frameTicks;
         if (motion->timer < 0) {
@@ -372,7 +372,7 @@ void func_151D33FC(void *effect, void *payload) {
         effectNodeDestroy(effect);
     }
 }
-extern void func_15169260(s32 *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void effectBroadcastMessage(s32 *arg0, s32 arg1, s32 arg2, u8 arg3);
 typedef struct {
     s32 value;
 } Game1FFF60DispatchDescriptor;
@@ -382,5 +382,5 @@ void func_151D343C(s32 arg0, u8 arg1) {
     Game1FFF60DispatchDescriptor descriptor;
 
     descriptor = D_800AB168;
-    func_15169260(&descriptor.value, 1, arg0, arg1);
+    effectBroadcastMessage(&descriptor.value, 1, arg0, arg1);
 }

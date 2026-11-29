@@ -637,10 +637,10 @@ typedef struct Game1D6E80ImpactHit {
     u8 geometry[0x20];
 } Game1D6E80ImpactHit;
 
-void func_15153F18(s16 *, void *, s32, s32, s32);
+void particleBurstEmit(s16 *, void *, s32, s32, s32);
 u8 func_151D8E20(void);
 s32 func_1504697C(void *, u16, f32, void *);
-void func_1504715C(void *, void *);
+void collisionHitFromState(void *, void *);
 void func_151DBCBC(u8, f32, s16, s32, f32 *, u8, s32);
 extern u8 D_800A8F70[];
 extern f32 D_800A8FCC;
@@ -662,7 +662,7 @@ void func_151AABC4(u8 *arg0, s32 arg1) {
     if (arg0 != 0 && *(s32 *)(arg0 + 0x1D4) != 0) {
         color = func_151D8E20();
         matrixGetTranslation(*(s32 *)(arg0 + 0x1D4), D_800A8F70[(u8)arg1], &joint);
-        func_1504715C(&hit, arg0);
+        collisionHitFromState(&hit, arg0);
         query.x = joint.x;
         height = joint.y + 50.0f;
         query.y = height;
@@ -696,7 +696,7 @@ void func_151AABC4(u8 *arg0, s32 arg1) {
             packet.value28 = D_800A8FDC;
             packet.color = color;
             packet.value40 = 0.0f;
-            func_15153F18(&packet.type, &packet.position, (s32)&hit, 255, 1);
+            particleBurstEmit(&packet.type, &packet.position, (s32)&hit, 255, 1);
         }
     }
 }

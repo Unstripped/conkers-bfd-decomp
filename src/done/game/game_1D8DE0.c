@@ -32,12 +32,12 @@ void func_151AB930(void *arg0) {
     packet.field_10 = D_800A9014;
     packet.field_14 = 3.0f;
     packet.field_18 = func_151D8E20();
-    temp_v0 = func_151491F4(0x3C, -1, 0xE, 1, 9, 0x1C, 0xFF, 0);
+    temp_v0 = effectTimedCreateNoDraw(0x3C, -1, 0xE, 1, 9, 0x1C, 0xFF, 0);
     if (temp_v0 != 0) {
         func_10022EC0((u8 *)temp_v0 + 0x28, (void *)&packet.field_0, 0x1C);
     }
 }
-void func_1504715C(void *, void *);
+void collisionHitFromState(void *, void *);
 f32 func_150ADA68(void);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32,
                    f32, f32, s32, void *, s32, s32, s32, s32);
@@ -62,7 +62,7 @@ void func_151AB9C8(u8 *arg0) {
     if (!invalid) {
         state->field_C += (state->field_10 + func_150ADA68() * state->field_14) * frameDelta;
         if (state->field_C > 1.0f) {
-            func_1504715C(surface, state->field_0);
+            collisionHitFromState(surface, state->field_0);
             do {
                 {
                     f32 sinePitch;

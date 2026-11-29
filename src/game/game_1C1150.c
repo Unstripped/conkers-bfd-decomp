@@ -85,8 +85,8 @@ typedef struct Game194408Packet {
     s32 field48;
 } Game194408Packet;
 
-void func_1504715C(void *, void *);
-void func_15153F18(s16 *, void *, s32, s32, s32);
+void collisionHitFromState(void *, void *);
+void particleBurstEmit(s16 *, void *, s32, s32, s32);
 void *func_151AE7B0(void *, f32, s16, u8, s32);
 
 void func_15194408(s32 unused, Game1C1150Event *arg1) {
@@ -102,7 +102,7 @@ void func_15194408(s32 unused, Game1C1150Event *arg1) {
     case 3:
     case 4:
         func_151AE7B0(arg1, 0.6f, 0x5A, 0xFF, 1);
-        func_1504715C(locals.scratch, arg1);
+        collisionHitFromState(locals.scratch, arg1);
         locals.packet.position.x = arg1->x;
         locals.packet.position.y = arg1->y + 50.0f;
         locals.packet.position.z = arg1->z;
@@ -129,7 +129,7 @@ void func_15194408(s32 unused, Game1C1150Event *arg1) {
         locals.packet.directionBase = 13.0f;
         locals.packet.directionRange = 8.0f;
         locals.packet.chance = 0.3f;
-        func_15153F18(&locals.packet.yawBase, &locals.packet.position,
+        particleBurstEmit(&locals.packet.yawBase, &locals.packet.position,
                        (s32)locals.scratch, 0xFF, 1);
         break;
     }
@@ -158,7 +158,7 @@ void func_151945CC(void *arg0, Game1E2180Actor *arg1, s32 unused) {
         s32 slot;
         s32 kind;
 
-        func_1504715C(scratch, arg1);
+        collisionHitFromState(scratch, arg1);
         slot = func_15134070(arg1);
         if (slot != 0x63) {
             kind = D_800A3FE6[slot * 0x10];
@@ -191,7 +191,7 @@ void func_151945CC(void *arg0, Game1E2180Actor *arg1, s32 unused) {
                 } else {
                     packet.kind = 0;
                 }
-                func_15153F18(&packet.yawBase, &packet.position, (s32)scratch, 0xFF, 1);
+                particleBurstEmit(&packet.yawBase, &packet.position, (s32)scratch, 0xFF, 1);
                 func_151B4CD0(arg1, 0xFF, 1);
             }
         }
@@ -251,7 +251,7 @@ void func_15194810(s32 arg0, Game1C1150Event *arg1, s32 arg2) {
         u8 scratch[0x24];
         Game1C1150EventPacket event;
 
-        func_1504715C(scratch, arg1);
+        collisionHitFromState(scratch, arg1);
         packet.position = position;
         packet.countBase = 0xF;
         packet.countRange = 0xA;
@@ -276,7 +276,7 @@ void func_15194810(s32 arg0, Game1C1150Event *arg1, s32 arg2) {
         packet.scaleRange = D_800A82E8;
         packet.directionRange = D_800A82EC;
         packet.chance = 0.5f;
-        func_15153F18(&packet.yawBase, &packet.position, (s32)scratch, 0xFF, 1);
+        particleBurstEmit(&packet.yawBase, &packet.position, (s32)scratch, 0xFF, 1);
         event.field_0 = 1;
         event.value = func_150ADA20() % 11U + 0x14;
         event.field_4 = 8;
@@ -318,7 +318,7 @@ void func_15194A68(s32 arg0, s32 arg1, s32 unused) {
     func_15138BC0(arg1, 0xFF, 1);
     func_151949F4(0, (Game1C1150ActorState *)arg0, arg1);
 }
-s32 func_15083568(s32, s32, f32, s32);
+s32 actorStartActionList(s32, s32, f32, s32);
 
 void func_15194AB4(void *arg0) {
     s32 actionSelector;
@@ -336,7 +336,7 @@ void func_15194AB4(void *arg0) {
         break;
     }
     if (actionSelector != -1) {
-        func_15083568((s32)arg0, actionSelector, 1.0f, 0);
+        actorStartActionList((s32)arg0, actionSelector, 1.0f, 0);
     }
 }
 void func_15138120(void *, s32, u8);
@@ -447,7 +447,7 @@ void func_15194DC8(s32 arg0, s32 arg1, s32 arg2) {
     } else {
         func_1518D1C0((Game1C1150Event *)arg1, 0xB, 0, 1, 0xFF, 1, &D_800A8244);
     }
-    func_1504715C(scratch, (void *)arg1);
+    collisionHitFromState(scratch, (void *)arg1);
     func_1514B364((f32 *)((u8 *)arg1 + 0x14), scratch, 0xFF, 1);
 }
 typedef struct {

@@ -61,7 +61,7 @@ s32 func_150A03B0(s32 arg0, u32 arg1, void *arg2) {
     }
     return 0;
 }
-void *func_1505EEF4(s32);
+void *findActorBySpawnIndex(s32);
 s32 func_150A29C8(s32, s32);
 s32 func_150A2D84(s32, s32);
 void func_150A3330(s32, s32 *, s32 *, s32 *, s32 *);
@@ -112,7 +112,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         case 0x2000: {
             u8 *actor;
 
-            actor = (u8 *)func_1505EEF4(id);
+            actor = (u8 *)findActorBySpawnIndex(id);
             if (actor == 0) {
                 return 0;
             }
@@ -195,7 +195,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         kind = *(s32 *)((u8 *)arg2 + 8) & 0xF000;
         switch (kind) {
         case 0x2000:
-            actor = (u8 *)func_1505EEF4(id);
+            actor = (u8 *)findActorBySpawnIndex(id);
             idx = (actor - actors) / 0x32C;
             res = func_150A2EE4(idx, arg0);
             break;

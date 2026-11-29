@@ -7,7 +7,7 @@
  */
 
 void func_1509499C(u8 *, u8 *);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 extern void *D_800D2C20;
 
 void func_150948C0(u8 *arg0, s32 arg1) {
@@ -19,7 +19,7 @@ void func_150948C0(u8 *arg0, s32 arg1) {
     for (index = 0; index < 16; index++) {
         if (items[index] != 0) {
             output = (f32 *)(arg1 + index * 0xC);
-            func_150A7960(D_800D2C20, items[index][0], items[index][1], items[index][2],
+            matrixTransformPoint(D_800D2C20, items[index][0], items[index][1], items[index][2],
                           output, output + 1, output + 2);
         }
     }

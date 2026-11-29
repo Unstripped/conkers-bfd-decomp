@@ -127,7 +127,7 @@ void func_151827D0(void) {
     }
 }
 void func_150A8050(void *, f32, f32, f32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 f32 func_15182F58(s32, s32);
 extern u8 D_8008D060[];
 extern u8 D_8008D062[];
@@ -169,7 +169,7 @@ void func_15182C5C(u8 *object) {
             weighted.left = table[sample].component2 * (1.0f - fraction);
             weighted.right = table[next].component2 * fraction;
             vertex = *(u8 **)(object + 0x28) + offset;
-            func_150A7960(matrix, (f32)*(s16 *)vertex,
+            matrixTransformPoint(matrix, (f32)*(s16 *)vertex,
                          (f32)(*(s16 *)(vertex + 2) + ((s32)(weighted.right + weighted.left) >> 4)),
                          (f32)*(s16 *)(vertex + 4), &output.x, &output.y, &output.z);
             count++;
@@ -209,7 +209,6 @@ typedef struct {
 
 extern Game1AFC80Contribution D_8008D066[];
 void func_150A8050(void *, f32, f32, f32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15182FDC CURRENT (4870) */
 s32 func_15182FDC(void *arg0, s32 arg1, s32 arg2) {
@@ -242,7 +241,7 @@ s32 func_15182FDC(void *arg0, s32 arg1, s32 arg2) {
     deltaX = ((Game1AFC80Actor *)arg0)->x14 - originX;
     deltaZ = ((Game1AFC80Actor *)arg0)->z1C - originZ;
     func_150A8050(matrix, 0.0f, (f32)((s16 *)preset->unknown0C)[2], 0.0f);
-    func_150A7960(matrix, deltaX, 0.0f, deltaZ, &localX, &localY, &localZ);
+    matrixTransformPoint(matrix, deltaX, 0.0f, deltaZ, &localX, &localY, &localZ);
     mappedZ = localZ;
     if (mappedZ > 0.0f ||
         (preset = &D_8008D050[*bank], mappedX = localX, mappedZ < (f32)((s16 *)preset->unknown0C)[0]) ||

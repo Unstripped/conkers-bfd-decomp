@@ -238,7 +238,7 @@ typedef struct {
     s16 minX, maxX, minY, maxY, minZ, maxZ;
 } Game15017FA4Bounds;
 
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A7A48(void *, void *, void *);
 void func_150A7CB0(void *, f32, f32, f32);
 void func_150A7DA0(void *, f32, f32, f32);
@@ -301,7 +301,7 @@ void func_15017FA4(Game15017FA4Shape *arg0, Game15017FA4Bounds *arg1) {
             } else {
                 signZ = -1.0f;
             }
-            func_150A7960(transform, signX, signY, signZ, &x, &y, &z);
+            matrixTransformPoint(transform, signX, signY, signZ, &x, &y, &z);
             if (x < minX) {
                 minX = x;
             } else if (maxX < x) {

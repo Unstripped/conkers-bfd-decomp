@@ -56,7 +56,7 @@ typedef struct GameF9430Particle {
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_15130374(s32, u8, s32, u8, s32);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 f32 func_150ADA68(void);
 
 extern f32 D_800A06CC;
@@ -96,7 +96,7 @@ s32 func_150CC6B8(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.size1 = size;
     sp24 = func_150ADA20();
     magnitude = ((func_150ADA68() * 200.0f) + 350.0f) * 0.1f;
-    func_15143794(((s16 *)&arg8)[1], (s16) ((sp24 % 21U) - 0x19), magnitude, &packet.direction);
+    yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16) ((sp24 % 21U) - 0x19), magnitude, &packet.direction);
     packet.flags58 = 0xE05;
     packet.field54 = 0.0f;
     if (func_150ADA20() & 1) {
@@ -178,7 +178,7 @@ s32 func_150CCA7C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field4 = D_800A06DC;
     random = func_150ADA20();
     magnitude = func_150ADA68();
-    func_15143794(((s16 *)&arg8)[1], (s16)((random % 44U) - 0x3F),
+    yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16)((random % 44U) - 0x3F),
                  ((magnitude * 200.0f) + 300.0f) * D_800A06E0,
                  packet.velocity);
     packet.rotationRate[0] = ((func_150ADA68() * 260.0f) + -130.0f) * D_800A06E4;

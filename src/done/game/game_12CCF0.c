@@ -11,7 +11,7 @@ typedef struct Game12CCF0State {
     s32 field1D4;
 } Game12CCF0State;
 
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 
 extern u8 D_80088BB0;
 extern s32 D_800A2130;
@@ -103,7 +103,7 @@ void func_150FFBDC(Game12CCF0State *arg0, s32 arg1, s32 arg2) {
 
     sp1C = &D_800A2130;
     sp18 = arg2;
-    func_15145EA4((s32 *) &sp1C, &sp18,
+    matrixTransformOffsets((s32 *) &sp1C, &sp18,
                   arg0->field1D4 + (D_80088BB0 << 6), 1);
 }
 void *func_151D8868(s8 *, s32, u8, s32);
@@ -170,7 +170,7 @@ typedef struct Game12CCF0Colors {
     s32 value[4];
 } Game12CCF0Colors;
 
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_15145974(void *, f32 *, f32 *);
 extern Game12CCF0Colors D_800A2160;
 extern Vec3f D_800A5480;
@@ -230,7 +230,7 @@ void func_150FFD84(f32 *arg0, f32 *arg1, u8 arg2, s32 arg3) {
         packet.size0 = packet.size1 = (func_150ADA68() * 155.0f) + 75.0f;
         random1 = func_150ADA20();
         random0 = func_150ADA20();
-        func_15143794((random1 % 21U) + x, (random0 % 21U) + y,
+        yawPitchRadiusToVector((random1 % 21U) + x, (random0 % 21U) + y,
                       (func_150ADA68() * 20.0f) + 20.0f, &packet.field48);
         packet.field54 = func_150ADA68() * 0.62100005f + -0.657f;
         packet.flags58 &= ~0xC0;

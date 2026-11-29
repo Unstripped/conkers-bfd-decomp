@@ -42,27 +42,27 @@ void func_15053750(u8 *actor) {
     if (delta != 0.0f) {
         limit = *(f32 *)(actor + 0x15C);
         if (fabsf(delta) < limit) {
-            func_15062BDC(actor, *(f32 *)(actor + 0x154), *(f32 *)(actor + 0x150));
+            actorSetScale(actor, *(f32 *)(actor + 0x154), *(f32 *)(actor + 0x150));
         } else {
-            func_15062BDC(actor, *(f32 *)(actor + 0x14C) + ((delta < 0.0f) ? -1 : 1) * limit, *(f32 *)(actor + 0x150));
+            actorSetScale(actor, *(f32 *)(actor + 0x14C) + ((delta < 0.0f) ? -1 : 1) * limit, *(f32 *)(actor + 0x150));
         }
     }
     delta = *(f32 *)(actor + 0x158) - *(f32 *)(actor + 0x150);
     if (delta != 0.0f) {
         limit = *(f32 *)(actor + 0x15C);
         if (fabsf(delta) < limit) {
-            func_15062BDC(actor, *(f32 *)(actor + 0x14C), *(f32 *)(actor + 0x158));
+            actorSetScale(actor, *(f32 *)(actor + 0x14C), *(f32 *)(actor + 0x158));
         } else {
-            func_15062BDC(actor, *(f32 *)(actor + 0x14C), *(f32 *)(actor + 0x150) + ((delta < 0.0f) ? -1 : 1) * limit);
+            actorSetScale(actor, *(f32 *)(actor + 0x14C), *(f32 *)(actor + 0x150) + ((delta < 0.0f) ? -1 : 1) * limit);
         }
     }
 }
-/* Call context: func_15060F28: unique active project prototype */
-void func_15060F28(u8 *, s32);
+/* Call context: actorDestroy: unique active project prototype */
+void actorDestroy(u8 *, s32);
 
 void func_15053894(u8 *actor) {
     if (++actor[0x7F] >= 0x1F) {
-        func_15060F28(actor, 1);
+        actorDestroy(actor, 1);
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_80B80/func_150538CC.s")
@@ -98,17 +98,17 @@ void func_15054A0C(u8 *actor) {
 
     animation = *(void **)((u8 *)actor + 0x2D0);
     if ((animation != 0) && ((*(f32 *)((u8 *)animation + 0x18) - 1.0f) <= *(f32 *)((u8 *)animation + 8))) {
-        func_15060F28(actor, 0);
+        actorDestroy(actor, 0);
     }
 }
 void func_15054A5C(u8 *actor, void *target) {
     *(s8 *)((u8 *)*(void **)((u8 *)target + 0x31C) + 0x11A) = 0;
     func_151027E8(target);
-    func_15060F28(actor, 0);
+    actorDestroy(actor, 0);
 }
-void func_1505E650(u8 *, s32, f32, f32, f32, f32, s32);
-s32 func_15083568(u8 *, s32, f32, s32);
-void func_150836CC(u8 *, s32);
+void actorStartAnimation(u8 *, s32, f32, f32, f32, f32, s32);
+s32 actorStartActionList(u8 *, s32, f32, s32);
+void actorStopActionList(u8 *, s32);
 void func_1507C324(void *, void *);
 s32 func_151026BC(void *, s16, u8, u8, u8, s32);
 void func_15188810(u8 *, s32, s32);
@@ -138,17 +138,17 @@ void func_15054A94(u8 *actor) {
     }
     if (actor[4] == 0x41) {
         if (*(u16 *)(other + 0x84) != 0x48 && *(u16 *)(other + 0x84) != 0x4B) {
-            func_15060F28(actor, 0);
+            actorDestroy(actor, 0);
             return;
         }
         if (*(u16 *)(actor + 0x84) == 0 && *(f32 *)(anim + 8) == 0.0f) {
             func_15188810(actor, 0x64, 0);
         }
         if (*(u16 *)(actor + 0x84) == 0 && *(u16 *)(other + 0x84) == 0x4B) {
-            func_1505E650(actor, 1, 1.0f, 3.0f, 0.0f, 0.0f, 0);
+            actorStartAnimation(actor, 1, 1.0f, 3.0f, 0.0f, 0.0f, 0);
         }
         if (*(u16 *)(actor + 0x84) == 1 && *(f32 *)(anim + 0x18) - 1.0f <= *(f32 *)(anim + 8)) {
-            func_15060F28(actor, 0);
+            actorDestroy(actor, 0);
         }
         return;
     }
@@ -191,16 +191,16 @@ void func_15054A94(u8 *actor) {
         if (*(s32 *)(actor + 0x2E4) == 0) {
             if (*(f32 *)(otherAnim + 8) >= 6.0f && *(f32 *)(otherAnim + 8) < 11.0f) {
                 *(s32 *)(actor + 0x2E4) = 1;
-                func_15083568(actor, action, 1.0f, 0);
+                actorStartActionList(actor, action, 1.0f, 0);
             }
         } else if (*(f32 *)(otherAnim + 8) >= 11.0f) {
             *(s32 *)(actor + 0x2E4) = 0;
-            func_150836CC(actor, action);
+            actorStopActionList(actor, action);
         }
     } else {
         if (*(s32 *)(actor + 0x2E4) == 1) {
             *(s32 *)(actor + 0x2E4) = 0;
-            func_150836CC(actor, action);
+            actorStopActionList(actor, action);
         }
         if (enter == *(u16 *)(other + 0x84)) {
             motion = 0;
@@ -211,7 +211,7 @@ void func_15054A94(u8 *actor) {
             attach = 0;
         }
     }
-    func_1505E650(actor, motion & 0xFFFF, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+    actorStartAnimation(actor, motion & 0xFFFF, 1.0f, 0.0f, 0.0f, 0.0f, 0);
     if (attach) {
         func_1507C324(actor, other);
     }
@@ -241,7 +241,7 @@ void func_15054A94(u8 *actor) {
 void func_15052F9C(u8 *, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_1505327C(u8 *, f32, f32, s32, s32);
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
-s32 func_1505A630(f32, f32, s32);
+s32 yawFromXZDelta(f32, f32, s32);
 void func_1508B20C(f32, f32, f32, f32);
 void func_10010154(s32, void *, s32, s32, s32);
 extern u8 multiplayerActive, currentActorIndex;
@@ -280,7 +280,7 @@ void func_15054F74(u8 *arg0) {
             ((u32)(s32)((f32)(s16)(s32)x + offsetX) << 16) |
             ((u32)(s32)((f32)(s16)(s32)z + offsetZ) & 0xFFFF);
         if (mode != 15) {
-            desired = (s16)func_1505A630(*(f32 *)((u8 *)&actors + 0x14) - x,
+            desired = (s16)yawFromXZDelta(*(f32 *)((u8 *)&actors + 0x14) - x,
                 z - *(f32 *)((u8 *)&actors + 0x1C), 0);
         } else {
             desired = (s16)(*(u16 *)(arg0 + 0x7A) - 0x800);
@@ -337,17 +337,16 @@ void func_15055A2C(s32 unused, f32 x, f32 y, f32 z, s32 arg4) {
     }
     func_10010F88(snd, 0x7FBC, (s16)(func_150ADA20() % 500), 0, 0, x, y, z, vol, 3000);
 }
-/* Call context: func_1505E650: unique active project prototype */
-void func_1505E650(u8 *, s32, f32, f32, f32, f32, s32);
+/* Call context: actorStartAnimation: unique active project prototype */
 
 void func_15055B0C(u8 *actor, s32 timer) {
     *(s32 *)actor = 0x27;
-    func_1505E650(actor, (s32) *(u16 *)((u8 *)actor + 0x84), 0.0, 0.0f, 0.0f, 0.0f, 0);
+    actorStartAnimation(actor, (s32) *(u16 *)((u8 *)actor + 0x84), 0.0, 0.0f, 0.0f, 0.0f, 0);
     *(s16 *)((u8 *)actor + 0xE4) = 0;
     *(s16 *)((u8 *)actor + 0xE6) = 0;
     *(s16 *)((u8 *)actor + 0x21C) = (s16) timer;
 }
-/* Call context: func_15060F28: unique active project prototype */
+/* Call context: actorDestroy: unique active project prototype */
 extern u8 frameSteps;
 extern s32 frameTicks;
 
@@ -363,10 +362,10 @@ void func_15055B64(u8 *actor) {
     }
     *(u16 *)((u8 *)actor + 0x21C) = 0U;
     if (*(s32 *)((u8 *)actor + 0x1D4) == 0) {
-        func_15060F28(actor, 1);
+        actorDestroy(actor, 1);
     }
 }
-/* Call context: func_15060F28: unique active project prototype */
+/* Call context: actorDestroy: unique active project prototype */
 extern f32 frameDelta;
 
 void func_15055BF8(u8 *actor) {
@@ -374,12 +373,12 @@ void func_15055BF8(u8 *actor) {
     *(s32 *)((u8 *)actor + 0xF8) = (s32) (*(s32 *)((u8 *)actor + 0xF8) | 0x01000000);
     *(f32 *)((u8 *)actor + 0x18) = (f32) (*(f32 *)((u8 *)actor + 0x18) - frameDelta);
     if (*(f32 *)((u8 *)actor + 0x18) < (*(f32 *)((u8 *)actor + 0x180) - 100.0f)) {
-        func_15060F28(actor, 0);
+        actorDestroy(actor, 0);
     }
 }
 void func_1506160C(u8 *, u8, u8, u8, u8);
-s32 func_1506E46C(u8 *, s32 *, s32);
-void func_15060A30();
+s32 actorResolveSoundCommand(u8 *, s32 *, s32);
+void actorPlaySound();
 void func_1507CD64(u8 *, s32);
 extern f32 D_80099418;
 
@@ -387,8 +386,8 @@ void func_15055C88(u8 *actor) {
     s32 sp2C;
 
     sp2C = 0x2007E4;
-    if (!(*(s32 *)(actor + 0x9C) & 0x1000) && func_1506E46C(actor, &sp2C, 1) != 0) {
-        func_15060A30(sp2C, actor);
+    if (!(*(s32 *)(actor + 0x9C) & 0x1000) && actorResolveSoundCommand(actor, &sp2C, 1) != 0) {
+        actorPlaySound(sp2C, actor);
     }
     *(s8 *)(*(u8 **)(actor + 0x31C) + 0x36) = 0x64;
     func_1506160C(actor, 2, 0, 6, 0);

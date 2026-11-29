@@ -28,7 +28,7 @@ typedef struct {
 } GameAE36CVertex;
 
 void *func_10022EC0(void *, const void *, u32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_15142914(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 extern f32 cameraAngleSine[], cameraAngleCosine[];
@@ -59,7 +59,7 @@ void *func_150AE36C(u8 *arg0, s16 arg1) {
     }
     func_15142914(transform, (*(f32 **)(arg0 + 0x160))[6], (*(f32 **)(arg0 + 0x160))[7], (*(f32 **)(arg0 + 0x160))[8],
         (*(f32 **)(arg0 + 0x160))[9], (*(f32 **)(arg0 + 0x160))[10], (*(f32 **)(arg0 + 0x160))[14], (*(f32 **)(arg0 + 0x160))[15], (*(f32 **)(arg0 + 0x160))[16]);
-    func_150A7960(transform, *(f32 *)(arg0 + 0x34),
+    matrixTransformPoint(transform, *(f32 *)(arg0 + 0x34),
         *(f32 *)(arg0 + 0x38), *(f32 *)(arg0 + 0x3C), &x, &y, &z);
     dx = (*(f32 *)(arg0 + 0x2C)) * *(f32 *)((u8 *)cameraAngleCosine + offset);
     dz = (*(f32 *)(arg0 + 0x2C)) * *(f32 *)((u8 *)cameraAngleSine + offset);

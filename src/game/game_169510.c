@@ -950,7 +950,7 @@ typedef struct Game169510ScaledVertex {
 
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 void func_150A8050(void *, f32, f32, f32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 
 void *func_1513E83C(Game169510ScaledOwner *owner, s16 viewport) {
     f32 matrix[4][4];
@@ -996,7 +996,7 @@ void *func_1513E83C(Game169510ScaledOwner *owner, s16 viewport) {
     matrix[2][2] *= owner->sz;
     for (index = 0; index < 4; index++) {
         f32 *point = coords[index];
-        func_150A7960(matrix, point[0], point[1], 0.0f, &point[0], &point[1], &point[2]);
+        matrixTransformPoint(matrix, point[0], point[1], 0.0f, &point[0], &point[1], &point[2]);
         vertices->x = (s32)point[0];
         vertices->y = (s32)point[1];
         vertices->z = (s32)point[2];
@@ -1106,10 +1106,10 @@ void *func_1513EE14(Game169510ScaledOwner *owner, s16 viewport) {
     corners[2][1] = -owner->height;
     corners[3][0] = owner->width;
     corners[3][1] = -owner->height;
-    func_150A7960(matrix, corners[0][0], corners[0][1], 0.0f, &points[0][0], &points[0][1], &points[0][2]);
-    func_150A7960(matrix, corners[1][0], corners[1][1], 0.0f, &points[1][0], &points[1][1], &points[1][2]);
-    func_150A7960(matrix, corners[2][0], corners[2][1], 0.0f, &points[2][0], &points[2][1], &points[2][2]);
-    func_150A7960(matrix, corners[3][0], corners[3][1], 0.0f, &points[3][0], &points[3][1], &points[3][2]);
+    matrixTransformPoint(matrix, corners[0][0], corners[0][1], 0.0f, &points[0][0], &points[0][1], &points[0][2]);
+    matrixTransformPoint(matrix, corners[1][0], corners[1][1], 0.0f, &points[1][0], &points[1][1], &points[1][2]);
+    matrixTransformPoint(matrix, corners[2][0], corners[2][1], 0.0f, &points[2][0], &points[2][1], &points[2][2]);
+    matrixTransformPoint(matrix, corners[3][0], corners[3][1], 0.0f, &points[3][0], &points[3][1], &points[3][2]);
     vertices->x = (s32)points[0][0];
     vertices->y = (s32)points[0][1];
     vertices->z = (s32)points[0][2];
@@ -1393,7 +1393,6 @@ typedef struct Game169510Vertex {
 } Game169510Vertex;
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 void func_150A8050(void *, f32, f32, f32);
-void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 
 void *func_15140190(Game169510RenderOwner *owner, s16 viewport) {
     Game169510Vertex *vertices;
@@ -1434,7 +1433,7 @@ void *func_15140190(Game169510RenderOwner *owner, s16 viewport) {
     matrix[3][2] = owner->z;
     for (index = 0; index < 4; index++) {
         f32 *point = coords[index];
-        func_150A7960(matrix, point[0], point[1], 0.0f, &point[0], &point[1], &point[2]);
+        matrixTransformPoint(matrix, point[0], point[1], 0.0f, &point[0], &point[1], &point[2]);
         vertices->x = (s32)point[0];
         vertices->y = (s32)point[1];
         vertices->z = (s32)point[2];
@@ -1443,16 +1442,16 @@ void *func_15140190(Game169510RenderOwner *owner, s16 viewport) {
     }
     return result;
 }
-void func_15169260(void *arg0, s32 arg1, s32 arg2, u8 arg3);
+void effectBroadcastMessage(void *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern u8 D_800A5168;
 
 void func_151403A8(void *arg0, u8 arg1) {
-    func_15169260(&D_800A5168, 4, (s32) arg0, arg1);
+    effectBroadcastMessage(&D_800A5168, 4, (s32) arg0, arg1);
 }
 extern u8 D_800A5178;
 
 void func_151403DC(s32 arg0, u8 arg1) {
-    func_15169260(&D_800A5178, 3, arg0, arg1);
+    effectBroadcastMessage(&D_800A5178, 3, arg0, arg1);
 }
 s32 func_15140410(s32 owner, s32 axisA, s32 axisB, s16 viewport) {
     Game169510Vertex *vertices;

@@ -57,7 +57,7 @@ typedef struct Game1D9A00EmitterOwner {
 } Game1D9A00EmitterOwner;
 
 f32 func_150ADA68(void);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32,
                    s32, f32, f32, s32, s32, s32, s32, s32, s32);
 extern s8 D_800A9023[];
@@ -82,7 +82,7 @@ s32 func_151AC61C(s32 arg0, s16 arg1, f32 arg2, f32 arg3, f32 arg4,
     position[0] = arg2;
     position[1] = arg3;
     position[2] = arg4;
-    func_15143794((s16)arg8,
+    yawPitchRadiusToVector((s16)arg8,
         (s16)((func_150ADA20() % (u32)(config->angleRange + 1)) + config->angle),
         func_150ADA68() * config->speedRange + config->speed, direction);
     func_151D9014(position, direction, owner->kind,

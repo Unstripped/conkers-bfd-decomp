@@ -58,7 +58,7 @@ void func_1500FFCC(void) {
     func_1500FE30();
     func_1500FF9C();
     first = 0.0f;
-    object = func_151491F4(0x12C, -1, 0x12, 0, 0xE, 4, 0xFF, 0);
+    object = effectTimedCreateNoDraw(0x12C, -1, 0x12, 0, 0xE, 4, 0xFF, 0);
     if (object != 0) {
         func_10022EC0(object + 0x28, &first, 4);
     }
@@ -67,7 +67,7 @@ void func_1500FFCC(void) {
 
         second[0] = 0.0f;
         second[1] = 0.0f;
-        D_80088870 = (s32)func_15149130(0x12C, -1, 0x17, -1, 0, 0x14, 8, 0xFF, 1);
+        D_80088870 = (s32)effectTimedCreate(0x12C, -1, 0x17, -1, 0, 0x14, 8, 0xFF, 1);
         if (D_80088870 != 0) {
             func_10022EC0((u8 *)D_80088870 + 0x28, second, 8);
         }

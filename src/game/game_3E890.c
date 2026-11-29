@@ -169,7 +169,7 @@ typedef struct Game3E890Light {
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_80096508, D_8009650C, D_80096510, D_80096514;
 extern f32 D_80096518, D_8009651C, D_80096520, D_80096524;
 extern Game3E890Words D_800A5480;
@@ -190,7 +190,7 @@ void func_1501175C(void *arg0, u8 arg1, s32 arg2) {
     controller.id = *(u8 *)((u8 *)arg0 + 0x3B);
     controller.effect = 0;
     controller.light = 0;
-    created = func_15149130(0x12C, -1, 0x54, -1, 0, 0x34, 0x10, arg1, arg2);
+    created = effectTimedCreate(0x12C, -1, 0x54, -1, 0, 0x34, 0x10, arg1, arg2);
     state = (u8 *)created + 0x28;
     if (created != NULL) {
         func_10022EC0(state, &controller, 0x10);
@@ -254,7 +254,7 @@ void func_1501175C(void *arg0, u8 arg1, s32 arg2) {
         light.position[0] = 0;
         light.position[1] = 0;
         light.position[2] = 0;
-        *(s32 *)(state + 0xC) = func_151602C0(&light.kind, light.position, 0x28, 0xFF, 0xFF,
+        *(s32 *)(state + 0xC) = lightEffectCreate(&light.kind, light.position, 0x28, 0xFF, 0xFF,
                                     0xFF, 0xFF, 1, 0, arg1, arg2);
     }
 }
@@ -276,7 +276,7 @@ void func_15011A78(void *arg0, u8 arg1, s32 arg2) {
     packet.owner = arg0;
     packet.type = *(u8 *)((u8 *)arg0 + 0x3B);
     packet.field6 = 0;
-    temp_v0 = func_15149130(0x12C, -1, 0x55, -1, 0, 0x42, 8, (s32)arg1, arg2);
+    temp_v0 = effectTimedCreate(0x12C, -1, 0x55, -1, 0, 0x42, 8, (s32)arg1, arg2);
     if (temp_v0 != 0) {
         func_10022EC0(temp_v0 + 0x28, &packet, 8);
     }

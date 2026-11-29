@@ -512,7 +512,7 @@ s32 *func_15132B80(s32 *arg0, Game15F680TransformState *arg1, s32 arg2) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_15132B80 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_15F680/func_15132B80.s")
 void *func_10022EC0(void *, const void *, u32);
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 f32 func_150484A0(f32, f32);
 s32 func_15044380(f32, f32, f32, void *, s32, s32);
 extern f32 frameDelta;
@@ -574,7 +574,7 @@ s32 func_15132DDC(Game15F680TransformState *effect) {
         test.x = effect->field38;
         test.y = prior.y;
         test.z = effect->field40;
-        if (func_15046C80(&test.x, 0, effect->field3C - effect->field10, &effect->field110) != 0) {
+        if (collisionFindGround(&test.x, 0, effect->field3C - effect->field10, &effect->field110) != 0) {
             if (effect->field12D == 1 || (effect->field12D == 2 && (effect->field12C & 1))) {
                 effect->flags148 |= 1;
                 if (effect->flags60 & 0x10) {
@@ -778,7 +778,6 @@ s32 func_151337C0(void *arg0) {
     return 1;
 }
 s32 func_151337C0(void *);
-s32 func_15046C80(f32 *, u16, f32, void *);
 typedef s32 (*Game15F680MotionCallback)(void *, f32, f32, f32, f32, void *);
 extern Game15F680MotionCallback D_80089934[];
 
@@ -800,7 +799,7 @@ s8 func_15133894(void *arg0) {
         test.x = *(f32 *)(state + 0x38);
         test.y = *(f32 *)(state + 0x10) + prior.y;
         test.z = *(f32 *)(state + 0x40);
-        if (func_15046C80(&test.x, 0,
+        if (collisionFindGround(&test.x, 0,
                           *(f32 *)(state + 0x3C) - *(f32 *)(state + 0x10),
                           state + 0x110) != 0) {
             temp_a0 = *(u8 **)(state + 0x130);
@@ -937,7 +936,7 @@ void func_15133DE8(Game15F680TransformState *effect, s32 *message, u8 messageTyp
         }
     }
 }
-void func_15169260(void *, s32, s32, u8);
+void effectBroadcastMessage(void *, s32, s32, u8);
 typedef struct {
     s32 field0;
     s32 field4;
@@ -948,7 +947,7 @@ void func_15133E3C(s32 arg0, u8 arg1) {
     Func15133E3CData sp18;
 
     sp18 = D_800A3860;
-    func_15169260(&sp18, 2, arg0, arg1);
+    effectBroadcastMessage(&sp18, 2, arg0, arg1);
 }
 /* Call context: func_15133EEC: unique active project prototype */
 s32 func_15133EEC(s32, u16, u8, s32);

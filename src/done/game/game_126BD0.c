@@ -41,7 +41,7 @@ void func_150F97C0(void *arg0) {
     func_15149368(arg0);
 }
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 f32 func_150ADA68(void);
 extern u8 D_80088B50;
 extern s32 D_800A1C48;
@@ -60,7 +60,7 @@ void func_150F97EC(void *arg0, u8 arg1, s32 arg2) {
     source = &D_800A1C48;
     target = position;
     matrix = *(s32 *)((u8 *)arg0 + 0x1D4) + (D_80088B50 << 6);
-    func_15145EA4((s32 *)&source, (s32 *)&target, matrix, 1);
+    matrixTransformOffsets((s32 *)&source, (s32 *)&target, matrix, 1);
     dimensions[1] = (func_150ADA68() * 1) + 2.0f;
     dimensions[0] = (func_150ADA68() * 14.0f) + 28.0f;
     func_15102B38((s32)arg0, D_80088B50, (s32)&D_800A1C48, (s32)&D_800A1C54,

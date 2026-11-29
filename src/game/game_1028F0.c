@@ -27,7 +27,7 @@ void func_150D5440(void *arg0, u8 arg1, s32 arg2) {
     packet.owner = arg0;
     packet.type = *(u8 *)((u8 *)arg0 + 0x3B);
     packet.value = 0.0f;
-    temp_v0 = func_15149130(0x12C, -1, 0x38, -1, 0, 0x28, 0xC, (s32)arg1, arg2);
+    temp_v0 = effectTimedCreate(0x12C, -1, 0x38, -1, 0, 0x28, 0xC, (s32)arg1, arg2);
     if (temp_v0 != 0) {
         func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0xC);
     }

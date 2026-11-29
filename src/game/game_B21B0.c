@@ -117,7 +117,7 @@ typedef struct GameB21B0Desc {
 } GameB21B0Desc;
 
 void func_15084D70(s32, s32, s32, void *, void *, void *, void *, void *, void *, s32, s32 *);
-void func_1506AD30(void *, s32, s32);
+void actorRunEventTimeline(void *, s32, s32);
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
 void func_1505D6F0(void *, s32);
 void func_15005818(s32, void *, void *);
@@ -145,7 +145,7 @@ void func_15085430(GameB21B0Actor *arg0, s32 arg1, s32 arg2) {
     savedIndex = currentActorIndex;
     currentActor = arg0;
     currentActorIndex = ((u8 *)arg0 - actors) / 0x32C;
-    func_1506AD30(arg0, 0x44480000, 1);
+    actorRunEventTimeline(arg0, 0x44480000, 1);
     currentActor = savedActor;
     currentActorIndex = savedIndex;
     arg0->f14 = sp78[0];

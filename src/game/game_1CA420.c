@@ -371,7 +371,7 @@ s32 func_1519D454(Game1CA420Trail *arg0) {
         link.generation = ((Game1CA420TrailOwner *)data->owner)->generation;
         link.value = data->field4C;
         spawnFlags = (arg0->flags & 1) ? 1 : 0;
-        effect = func_151491F4(arg0->lifetime, -1, 8, spawnFlags & 0xFF,
+        effect = effectTimedCreateNoDraw(arg0->lifetime, -1, 8, spawnFlags & 0xFF,
                               2, 0xC, 0xFF, 0);
         if (effect != 0) {
             func_10022EC0((u8 *)effect + 0x28, &link, sizeof(link));
@@ -706,7 +706,7 @@ typedef struct Game1CA420Transform {
     f32 position[3];
 } Game1CA420Transform;
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 
 s32 func_1519E304(Game1CA420Transform *arg0, f32 *arg1,
                     f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
@@ -717,7 +717,7 @@ s32 func_1519E304(Game1CA420Transform *arg0, f32 *arg1,
     if (matrix == 0) {
         return 0;
     }
-    func_15143134(arg0->position, transformed, (s32)matrix + (arg0->index << 6));
+    matrixTransformOffset(arg0->position, transformed, (s32)matrix + (arg0->index << 6));
     arg1[0] = ((transformed[0] - arg2) * arg5) + arg2;
     arg1[1] = ((transformed[1] - arg3) * arg5) + arg3;
     arg1[2] = ((transformed[2] - arg4) * arg5) + arg4;
@@ -730,7 +730,7 @@ void func_1519E3BC(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
     func_1519E688();
     func_1519D030(arg0, 3, 0x12C, 0, arg2, arg3);
     func_1519D030(arg0, 4, 0x12C, 0, arg2, arg3);
-    func_151491F4(arg1, 6, -1, 1, 3, 0, arg2, arg3);
+    effectTimedCreateNoDraw(arg1, 6, -1, 1, 3, 0, arg2, arg3);
 }
 typedef struct Game1CA420Owner {
     s32 active;
@@ -864,7 +864,7 @@ void func_1519E6BC(u8 *arg0) {
         link.value = 0;
         link.actor = arg0;
         link.generation = arg0[0x3B];
-        result = func_151491F4(0x12C, -1, 9, 0, 4, 0xC, 0xFF, 0);
+        result = effectTimedCreateNoDraw(0x12C, -1, 9, 0, 4, 0xC, 0xFF, 0);
         if ((D_800E0920[0] = result) != 0) {
             func_10022EC0((u8 *)result + 0x28, &link, sizeof(link));
         }

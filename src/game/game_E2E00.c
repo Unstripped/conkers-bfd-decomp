@@ -313,7 +313,7 @@ void func_150B5E34(void *arg0, u8 arg1, s32 arg2) {
     spawn.fields60[5] = 4;
     func_15130280(&spawn, 1, 0, 0, arg1, arg2);
 }
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_150B6000(void *arg0, u8 arg1, s32 arg2) {
     struct {
@@ -331,13 +331,13 @@ void func_150B6000(void *arg0, u8 arg1, s32 arg2) {
     position[0] = (s32)*(f32 *)((u8 *)arg0 + 0);
     position[1] = (s32)*(f32 *)((u8 *)arg0 + 4);
     position[2] = (s32)*(f32 *)((u8 *)arg0 + 8);
-    func_151602C0((u8 *)&descriptor, position, (func_150ADA20(arg0) % 201U) + 0x37,
+    lightEffectCreate((u8 *)&descriptor, position, (func_150ADA20(arg0) % 201U) + 0x37,
                   0xFF, 0xFF, 0xFF, 0xFF, 0, 0, (s32)arg1, arg2);
 }
-/* Call context: func_15143134: unique active project prototype */
-void func_15143134(f32 *, f32 *, s32);
+/* Call context: matrixTransformOffset: unique active project prototype */
+void matrixTransformOffset(f32 *, f32 *, s32);
 extern f32 D_8009FC30;
 
 void func_150B60E0(void *arg0, f32 *arg1) {
-    func_15143134(&D_8009FC30, arg1, *(s32 *)((u8 *)arg0 + 0x1D4) + 0x140);
+    matrixTransformOffset(&D_8009FC30, arg1, *(s32 *)((u8 *)arg0 + 0x1D4) + 0x140);
 }

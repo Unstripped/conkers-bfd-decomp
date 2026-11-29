@@ -145,7 +145,7 @@ void func_151B8668(s32 arg0, u8 arg1, s32 arg2) {
     packet.extra = 0;
     func_15134908(&packet, 0, arg1, arg2);
 }
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32,
                     s32, s32, s32, s32, s32, s32, s32, s32);
 f32 func_150ADA68(void);
@@ -168,7 +168,7 @@ void func_151B86F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     random0 = func_150ADA20();
     random1 = func_150ADA20();
     randomScale0 = func_150ADA68();
-    func_15143794((s16)(random0 & 0xFF), (s16)((random1 % 65U) - 0x20),
+    yawPitchRadiusToVector((s16)(random0 & 0xFF), (s16)((random1 % 65U) - 0x20),
                    randomScale0 * 945.0f * 0.01f, velocity);
     velocityScale = ((func_150ADA68() * 157.0f) + 604.0f) * 0.001f;
     zero[0] = 0.0f;

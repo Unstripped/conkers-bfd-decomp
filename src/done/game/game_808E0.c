@@ -13,7 +13,7 @@ void func_15053694(u8 *);
 void func_150536D0(u8 *);
 extern s16 *D_800D2110;
 extern u8 *modelInfoTable[];
-void func_15060F28(u8 *, s32);
+void actorDestroy(u8 *, s32);
 
 s32 func_15053430(u8 *arg0) {
     u8 flags;
@@ -21,7 +21,7 @@ s32 func_15053430(u8 *arg0) {
 
     index = arg0[4];
     if (index == 0xFF) {
-        func_15060F28(arg0, 1);
+        actorDestroy(arg0, 1);
         return 1;
     }
     flags = modelInfoTable[index][0x28];
@@ -44,19 +44,18 @@ s32 func_15053430(u8 *arg0) {
             func_15053694(arg0);
         } else if (flags & 0x40) {
             D_800D2110[arg0[0x13F]] = 0x4E2;
-            func_15060F28(arg0, 1);
+            actorDestroy(arg0, 1);
         } else if (result == 1) {
             func_150536D0(arg0);
         } else if (result == 0) {
-            func_15060F28(arg0, 1);
+            actorDestroy(arg0, 1);
         }
         return 1;
     }
     return 0;
 }
 
-/* Call context: func_15060F28: unique active project prototype */
-void func_15060F28(u8 *, s32);
+/* Call context: actorDestroy: unique active project prototype */
 s32 func_15053430(u8 *);
 
 s32 func_150535F4(u8 *arg0) {
@@ -66,7 +65,7 @@ s32 func_150535F4(u8 *arg0) {
     if (*(u8 *)(arg0 + 0x1CA) == 0) {
         temp_v1 = *(u8 *)(arg0 + 4);
         if (temp_v1 == 0xFF) {
-            func_15060F28(arg0, 1);
+            actorDestroy(arg0, 1);
             return 1;
         }
         temp_v0 = modelInfoTable[temp_v1][0x28];

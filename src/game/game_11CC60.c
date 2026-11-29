@@ -102,7 +102,7 @@ void func_150EF910(u8 *arg0, u8 *arg1, u8 arg2) {
         }
     }
 }
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 extern f32 D_800A1620[][3];
 extern u8 D_800A1638[];
 
@@ -126,7 +126,7 @@ s32 func_150EFA4C(u8 *arg0) {
             *(Copy12 *)(arg0 + 0x3C) = *(Copy12 *)(temp_v1 + 0x40);
             *(f32 *)(arg0 + 0x54) = *(f32 *)(temp_t0 + 0x3C);
             *(f32 *)(arg0 + 0x58) = *(f32 *)(temp_t0 + 0x40);
-            func_15143134(D_800A1620[temp_v0], (f32 *)(arg0 + 0x48),
+            matrixTransformOffset(D_800A1620[temp_v0], (f32 *)(arg0 + 0x48),
                           (D_800A1638[temp_v0] << 6) +
                               *(s32 *)(temp_t1 + 0x1D4));
             *(f32 *)(arg0 + 0x48) -= *(f32 *)(arg0 + 0x30);

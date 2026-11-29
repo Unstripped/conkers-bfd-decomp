@@ -165,7 +165,7 @@ void func_151A55D4(void *arg0, s32 arg1, u8 arg2) {
         temp_v0(arg0, arg1, arg2);
     }
 }
-extern void func_15169260(s32 *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void effectBroadcastMessage(s32 *arg0, s32 arg1, s32 arg2, u8 arg3);
 typedef struct {
     s32 value;
 } Game1D2480DispatchDescriptor;
@@ -175,5 +175,5 @@ void func_151A561C(s32 arg0, u8 arg1) {
     Game1D2480DispatchDescriptor sp1C;
 
     sp1C = D_800A8D70;
-    func_15169260(&sp1C.value, 1, arg0, arg1);
+    effectBroadcastMessage(&sp1C.value, 1, arg0, arg1);
 }

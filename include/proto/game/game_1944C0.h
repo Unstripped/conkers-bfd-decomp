@@ -92,8 +92,8 @@ void func_15169040(s32, u8);
 #ifndef PROTO_SKIP_func_15169070
 void func_15169070(s32, s32, s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_15169260
-void func_15169260(s32 *, s32, u8 *, u8);
+#ifndef PROTO_SKIP_effectBroadcastMessage
+void effectBroadcastMessage(s32 *, s32, u8 *, u8);
 #endif
 #ifndef PROTO_SKIP_func_1516944C
 void func_1516944C(s32, s8 *, u8);

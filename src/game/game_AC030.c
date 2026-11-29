@@ -347,7 +347,7 @@ s32 func_1507F4C0(s32 arg0) {
     random = func_150ADA20(range);
     return (random % range) + base;
 }
-void func_1505E650(u8 *, s32, f32, f32, f32, f32, s32);
+void actorStartAnimation(u8 *, s32, f32, f32, f32, f32, s32);
 extern u8 D_800B85A4[];
 
 void func_1507F54C(u8 *arg0) {
@@ -375,11 +375,11 @@ void func_1507F54C(u8 *arg0) {
             id = 0x1FA;
             break;
         }
-        func_1505E650(arg0, id & 0xFFFF, 1.0f, 4.0f,
+        actorStartAnimation(arg0, id & 0xFFFF, 1.0f, 4.0f,
                       0.0f, 0.0f, 0);
         return;
     }
-    func_1505E650(arg0, 0xF, 1.0f, 3.0f, 0.0f, 0.0f, 0);
+    actorStartAnimation(arg0, 0xF, 1.0f, 3.0f, 0.0f, 0.0f, 0);
 }
 typedef struct GameFC2CFrame { u16 anim; u8 speed; u8 blend; u8 next; u8 pad5; u8 flags; u8 pad7; } GameFC2CFrame;
 extern GameFC2CFrame D_8009B8B0[];
@@ -444,7 +444,7 @@ void func_1507F640(void) {
         if (func_150ADA20() & 3) {
             idle = 0x4D;
         }
-        func_1505E650(currentActor, idle & 0xFFFF, speed, blend, 0.0f, 0.0f, 0);
+        actorStartAnimation(currentActor, idle & 0xFFFF, speed, blend, 0.0f, 0.0f, 0);
         return;
     }
     anim = -1;
@@ -532,7 +532,7 @@ void func_1507F640(void) {
         blend = 8.0f;
     }
     if (anim != -1) {
-        func_1505E650(currentActor, anim & 0xFFFF, speed, blend, 0.0f, 0.0f, 0);
+        actorStartAnimation(currentActor, anim & 0xFFFF, speed, blend, 0.0f, 0.0f, 0);
         return;
     }
     if (((u8 *)currentActor)[0x13C] >= 0x64) {
@@ -540,7 +540,7 @@ void func_1507F640(void) {
         return;
     }
     if (multiplayerActive != 0 && (*(u8 **)((u8 *)currentActor + 0x31C))[0x78] != 0x23 && (*(u8 **)((u8 *)currentActor + 0x31C))[0x78] != 0x16 && (*(u8 **)((u8 *)currentActor + 0x31C))[0x78] != 9) {
-        func_1505E650(currentActor, 0xF, 1.0f, 3.0f, 0.0f, 0.0f, 0);
+        actorStartAnimation(currentActor, 0xF, 1.0f, 3.0f, 0.0f, 0.0f, 0);
         return;
     }
     if (func_1507F454() != 0) {
@@ -563,7 +563,7 @@ void func_1507F640(void) {
                 return;
             }
             if (anim != -1) {
-                func_1505E650(currentActor, anim & 0xFFFF, 1.0f, 4.0f, 0.0f, 0.0f, 0);
+                actorStartAnimation(currentActor, anim & 0xFFFF, 1.0f, 4.0f, 0.0f, 0.0f, 0);
                 return;
             }
         }
@@ -598,7 +598,7 @@ void func_1507F640(void) {
             entry = &D_8009B8B0[alt];
         }
     }
-    func_1505E650(currentActor, entry->anim, (u32)entry->speed * 0.01f, (u32)entry->blend * 0.1f, 0.0f, 0.0f, 0);
+    actorStartAnimation(currentActor, entry->anim, (u32)entry->speed * 0.01f, (u32)entry->blend * 0.1f, 0.0f, 0.0f, 0);
     state->pad1 = entry->next;
     state->mode = 1;
 }
@@ -743,7 +743,7 @@ typedef struct GameAC030TargetGroups {
 } GameAC030TargetGroups;
 
 s32 func_150A3194(s32, s32, s32, s32, s32);
-s32 func_15037698(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
+s32 actorJointPointWithinAngle(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
 extern GameAC030TargetGroups D_80086C50;
 extern GameAC030Target *effectListHeads[];
 
@@ -787,7 +787,7 @@ s32 func_1507FFD8(void *arg0) {
                     squared += (z - ((GameAC030Position *)arg0)->position[2]) *
                                (z - ((GameAC030Position *)arg0)->position[2]);
                     if (squared < limit &&
-                        func_15037698(((u8 *)arg0 - actors) / 812, 0, 0, x, y, z,
+                        actorJointPointWithinAngle(((u8 *)arg0 - actors) / 812, 0, 0, x, y, z,
                                       output, 90.0f, 0, 0) != 0) {
                         return 1;
                     }

@@ -156,7 +156,7 @@ s32 func_1513416C(void *effect) {
     return 1;
 }
 void *func_10022EC0(void *, const void *, u32);
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 
 typedef struct {
     u8 pad0[0x10];
@@ -200,7 +200,7 @@ void *func_1513418C(void *template, s32 extraSize, u8 arg2, s32 arg3) {
         }
         bones = *(u8 **)((u8 *)owner + 0x1D4);
         if ((bones != 0) && ((*(u8 *)((u8 *)owner + 0x74) & 0xF) != 0xF)) {
-            func_15143134(drip->offset, &drip->previous.x,
+            matrixTransformOffset(drip->offset, &drip->previous.x,
                           (s32)((u8 (*)[0x40])bones)[drip->field20]);
         } else {
             drip->flags = flags | 8;
@@ -269,7 +269,7 @@ void func_151342BC(BloodDrip *drip) {
         } else {
             return;
         }
-        func_15143134(drip->offset, position, target);
+        matrixTransformOffset(drip->offset, position, target);
     }
     deltaX = source[0] - position[0];
     deltaY = source[1] - position[1];
@@ -606,7 +606,7 @@ void func_151353A8(struct102 *effect) {
     }
     tbl[idx](effect);
 }
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 
 void func_15135424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 sp20[2];
@@ -616,7 +616,7 @@ void func_15135424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     sp20[1] = arg2;
     sp18[0] = arg3;
     sp18[1] = arg4;
-    func_15145EA4(sp20, sp18, arg0, 2);
+    matrixTransformOffsets(sp20, sp18, arg0, 2);
 }
 void func_1513555C(void *, void *, u8);
 void func_151355B8(struct102 *, s32 *, u8);
@@ -889,10 +889,10 @@ s32 func_15135BF8(u8 *effect) {
     return inBounds;
 }
 s32 func_15046460(Vec3f *, u16, f32, Game71820Hit *);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151DB5D0(s32, void *, f32 *, f32, f32, f32, f32, s32, s32, s32,
                    s32, s32, u8, s32);
-void *func_151DA6F8(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
+void *particleSpawn(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32, f32,
                    f32, s32, s32, s32, s32, u8, s32);
 f32 func_150ADA68(void);
@@ -943,12 +943,12 @@ void func_15135DD0(f32 *origin, f32 *target, f32 scatter, u8 arg3, s32 arg4) {
 
                     offsetSpeed = ((func_150ADA68() * 618.0f) + 201.0f) * 0.001f;
                     offsetAngle = func_150ADA20();
-                    func_15143794(offsetAngle & 0xFF, (func_150ADA20() & 0x7F) - 0x3F, scatter, &offset);
+                    yawPitchRadiusToVector(offsetAngle & 0xFF, (func_150ADA20() & 0x7F) - 0x3F, scatter, &offset);
                     offset.x += direction.x * offsetSpeed;
                     offset.y += direction.y * offsetSpeed;
                     offset.z += direction.z * offsetSpeed;
                 }
-                func_151DA6F8(origin, &offset.x, func_150ADA68() * 1.013f, (func_150ADA20() % 21) + 0x14,
+                particleSpawn(origin, &offset.x, func_150ADA68() * 1.013f, (func_150ADA20() % 21) + 0x14,
                               (func_150ADA20() % 101) + 0x64, (func_150ADA68() * 4.2000003f) + 1.9f,
                               (func_150ADA20() % 3) + 3, 0, 1.0f, 1.0f, 0, 0, 0, 0x10, 0xF, 0, arg3, arg4);
             }
@@ -963,7 +963,7 @@ void func_15135DD0(f32 *origin, f32 *target, f32 scatter, u8 arg3, s32 arg4) {
 
                     spreadSpeed = func_150ADA68() * 200.0f * 0.001f;
                     angle = func_150ADA20();
-                    func_15143794(angle & 0xFF, (func_150ADA20() & 0x7F) - 0x3F, scatter, &spread);
+                    yawPitchRadiusToVector(angle & 0xFF, (func_150ADA20() & 0x7F) - 0x3F, scatter, &spread);
                     spread.x += direction.x * spreadSpeed;
                     spread.y += direction.y * spreadSpeed;
                     spread.z += direction.z * spreadSpeed;
@@ -993,9 +993,9 @@ typedef struct Blood364Hit {
     void *surface;
 } Blood364Hit;
 
-void func_1504715C(void *, void *);
+void collisionHitFromState(void *, void *);
 void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
 f32 func_150ADA68(void);
 extern f32 D_800A460C;
 extern f32 D_800A4610;
@@ -1018,18 +1018,18 @@ void func_15136404(Blood364Actor *actor, f32 radius, volatile s32 kind, s32 mode
     if (actor != 0) {
         scale = D_800A460C * radius * radius;
         count = ((func_150ADA68() * D_800A4610) + 108.0f) * D_800A4614 * scale;
-        func_1504715C(&hit, actor);
+        collisionHitFromState(&hit, actor);
         vertices = hit.vertices;
         position = &output.x;
         if (count > 1.0f) {
             cutoff = D_800A4618;
             do {
                 random = func_150ADA20();
-                func_15143874((s16)(random & 0xFF), func_150ADA68() * radius, &probe.x, &probe.z);
+                yawRadiusToXZOffset((s16)(random & 0xFF), func_150ADA68() * radius, &probe.x, &probe.z);
                 probe.x += actor->position.x;
                 probe.z += actor->position.z;
                 probe.y = actor->position.y + 500.0f;
-                if ((func_15046C80(&probe.x, 0, actor->position.y - cutoff, &hit) != 0) && (hit.type != 3)) {
+                if ((collisionFindGround(&probe.x, 0, actor->position.y - cutoff, &hit) != 0) && (hit.type != 3)) {
                     output.x = probe.x;
                     output.y = hit.height;
                     output.z = probe.z;
@@ -1343,7 +1343,7 @@ void func_15136C3C(Blood36C3CActor *actor, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
     if (kind == 0x63) {
         return;
     }
-    func_1504715C(&hit, actor);
+    collisionHitFromState(&hit, actor);
     if (arg3 != 0) {
         func_1513A24C(&position, D_80089A20[kind], &D_800A3C30,
                       ((arg5 != 0) || ((kind == 4) && (actor->unk4 != 0x16)))
@@ -1544,14 +1544,14 @@ void func_1513783C(Blood36C3CActor *actor, u8 arg1, s32 arg2) {
     }
     halfHeight = (actor->unk14C + actor->unk150) * 0.5f;
     func_1515C244(actor, &position, &unused0, &unused1);
-    func_1504715C(&hit, actor);
+    collisionHitFromState(&hit, actor);
     probe.x = position.x;
     probe.y = position.y + 100.0f;
     probe.z = position.z;
     if (func_1514672C(&probe.x) == 0) {
         return;
     }
-    if (func_15046C80(&probe.x, 0, probe.y - 500.0f, &hit) != 0) {
+    if (collisionFindGround(&probe.x, 0, probe.y - 500.0f, &hit) != 0) {
         if (hit.flags & 1) {
             heavy = 1;
         } else {
@@ -1698,7 +1698,6 @@ typedef struct {
     u8 *field_1D4;
 } Blood1380B4State;
 
-void func_15143134(f32 *, f32 *, s32);
 
 /*
  * Descriptive role: actor_transform_effect_profile_offset.
@@ -1717,7 +1716,7 @@ s32 func_151380B4(Blood1380B4State *actor, s32 effectProfileIndex, f32 *outPosit
     if ((actor->field_74 & 0xF) == 0xF) {
         return 0;
     }
-    func_15143134(fragmentEffectProfiles[effectProfileIndex].offset, outPosition, (s32)(actorMatrices + 0x300));
+    matrixTransformOffset(fragmentEffectProfiles[effectProfileIndex].offset, outPosition, (s32)(actorMatrices + 0x300));
     return 1;
 }
 extern BloodProfile D_800A4058;
@@ -1818,7 +1817,7 @@ typedef struct Blood382E0Packet {
     s32 field_48;
 } Blood382E0Packet;
 
-void func_15153F18(s16 *, void *, s32, s32, s32);
+void particleBurstEmit(s16 *, void *, s32, s32, s32);
 extern u8 D_800A3FE6[];
 extern f32 D_800A4830;
 extern f32 D_800A4834;
@@ -1861,7 +1860,7 @@ void func_151382E0(f32 *arg0, s32 arg1, void *arg2, u8 arg3, s32 arg4) {
         } else {
             packet.field_3C = 0;
         }
-        func_15153F18(&packet.field_00, &packet.position, (s32)arg2,
+        particleBurstEmit(&packet.field_00, &packet.position, (s32)arg2,
                        arg3, arg4);
     }
 }
@@ -1883,7 +1882,6 @@ typedef struct {
     u8 pad76[6];
 } Blood38424Burst;
 void func_1503F404(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_15143794(s16, s16, f32, void *);
 void *func_1503195C(void *, s32, s32);
 void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
@@ -1951,7 +1949,7 @@ void func_15138424(Blood1380B4State *actor, f32 *position, s32 profile, void *hi
     burst.width = burst.height;
     burst.field4C = ((func_150ADA68() * 292.0f) + D_800A484C) * D_800A4850;
     burst.position = *(Vec3f *)position;
-    func_15143794(func_150ADA20() & 0xFF, (func_150ADA20() % 21U) - 0x53,
+    yawPitchRadiusToVector(func_150ADA20() & 0xFF, (func_150ADA20() % 21U) - 0x53,
                   (func_150ADA68() * 8.0f) + 9.0f, &burst.velocity);
     burst.angles = angles;
     burst.field40 = ((func_150ADA68() * D_800A4854) + D_800A4858) * D_800A485C;
@@ -2109,14 +2107,13 @@ void func_15138BC0(s32 arg0, u8 arg1, s32 arg2) {
         valid = func_151380B4((Blood1380B4State *)arg0, profile, position);
         func_15138120((Blood1380B4State *)arg0, profile, 1);
         if (valid != 0) {
-            func_1504715C(&hit, (void *)arg0);
+            collisionHitFromState(&hit, (void *)arg0);
             func_151382E0(position, profile, &hit, arg1, arg2);
             func_15138424((Blood1380B4State *)arg0, position, profile, &hit, arg1, arg2);
         }
     }
 }
 
-void func_1504715C(void *, void *);
 void func_151382E0(f32 *, s32, void *, u8, s32);
 void func_15138E98(Blood1380B4State *, f32 *, u8, void *, u8, s32);
 void func_15139768(Blood1380B4State *, f32 *, f32, void *, u8, s32);
@@ -2137,7 +2134,7 @@ void func_15138C80(Blood1380B4State *actor, u8 arg1, s32 arg2) {
         valid = func_151380B4(actor, kind, &position.x);
         func_15138120(actor, kind, 1);
         if (valid != 0) {
-            func_1504715C(&hit, actor);
+            collisionHitFromState(&hit, actor);
             func_151382E0(&position.x, kind, &hit, arg1, arg2);
             switch (kind) {
             case 16:
@@ -2323,10 +2320,10 @@ void func_15138E98(Blood1380B4State *actor, f32 *position, u8 arg2, void *hit, u
         for (j = 0, bit = 1; j < 4; j++, bit <<= 1) {
             if (!(D_800A4160[index] & bit)) {
                 packet.field56 = D_800A4178[j];
-                func_15143134(&D_800A4188[j].x, &packet.position.x, (s32)(actor->field_1D4 + 0x300));
+                matrixTransformOffset(&D_800A4188[j].x, &packet.position.x, (s32)(actor->field_1D4 + 0x300));
                 yaw = func_150ADA20();
                 pitch = func_150ADA20();
-                func_15143794((u8)yaw, (s16)(pitch % 35U - 0x54), func_150ADA68() * 6.12f + 3.0f,
+                yawPitchRadiusToVector((u8)yaw, (s16)(pitch % 35U - 0x54), func_150ADA68() * 6.12f + 3.0f,
                               &packet.velocity);
                 packet.field40.x = func_150ADA68() * 30.746002f + -15.373001f;
                 packet.field40.z = func_150ADA68() * 30.746002f + -15.373001f;
@@ -2364,10 +2361,10 @@ void func_15138E98(Blood1380B4State *actor, f32 *position, u8 arg2, void *hit, u
         spray.field68 = 2;
         spray.field63 = 0xB;
         spray.field56 = 0x48;
-        func_15143134(&D_800A41B8.x, &spray.position.x, (s32)(actor->field_1D4 + 0x300));
+        matrixTransformOffset(&D_800A41B8.x, &spray.position.x, (s32)(actor->field_1D4 + 0x300));
         yaw = func_150ADA20();
         pitch = func_150ADA20();
-        func_15143794((u8)yaw, (s16)(pitch % 16U - 0x3C), func_150ADA68() * 7.1499996f + 10.889999f,
+        yawPitchRadiusToVector((u8)yaw, (s16)(pitch % 16U - 0x3C), func_150ADA68() * 7.1499996f + 10.889999f,
                       &spray.velocity);
         spray.field40.x = func_150ADA68() * 48.158f + -24.079f;
         spray.field40.z = func_150ADA68() * 48.158f + -24.079f;
@@ -2504,7 +2501,7 @@ void func_15139768(Blood1380B4State *actor, f32 *position, f32 scale, void *hit,
         while (count > 0) {
             Vec3f direction;
 
-            func_15143794(func_150ADA20() & 0xFF, func_150ADA20() % 71U - 0x3C, func_150ADA68() * 6.0f + 6.0f,
+            yawPitchRadiusToVector(func_150ADA20() & 0xFF, func_150ADA20() % 71U - 0x3C, func_150ADA68() * 6.0f + 6.0f,
                           &direction);
             func_151C5F44(position, &direction, func_150ADA68() * 0.117000006f + -0.19700001f, 0.950865f,
                           func_150ADA20() % 66U + 0xBE, func_150ADA20() % 45U + 0x2C, func_150ADA68() * 20.0f + 50.0f,
@@ -2550,8 +2547,8 @@ void func_15139768(Blood1380B4State *actor, f32 *position, f32 scale, void *hit,
         for (j = 0, bit = 1; j < 4; j++, bit <<= 1) {
             if (!(D_800A41C4[index] & bit)) {
                 packet.field56 = D_800A41D8[j];
-                func_15143134(&D_800A41E8[j].x, &packet.position.x, (s32)(actor->field_1D4 + 0x300));
-                func_15143794(func_150ADA20() & 0xFF, func_150ADA20() % 35U - 0x54, func_150ADA68() * 6.12f + 3.0f,
+                matrixTransformOffset(&D_800A41E8[j].x, &packet.position.x, (s32)(actor->field_1D4 + 0x300));
+                yawPitchRadiusToVector(func_150ADA20() & 0xFF, func_150ADA20() % 35U - 0x54, func_150ADA68() * 6.12f + 3.0f,
                               &packet.velocity);
                 packet.field40.x = func_150ADA68() * 30.746002f + -15.373001f;
                 packet.field40.z = func_150ADA68() * 30.746002f + -15.373001f;
@@ -2676,10 +2673,10 @@ void func_15139D74(Blood1380B4State *actor, f32 *position, void *hit, u8 arg3, s
         for (j = 0, bit = 1; j < 3; j++, bit <<= 1) {
             if (!(D_800A4218[index] & bit)) {
                 packet.field56 = D_800A4228[j];
-                func_15143134(&D_800A4234[j].x, &packet.position.x, (s32)(actor->field_1D4 + 0x300));
+                matrixTransformOffset(&D_800A4234[j].x, &packet.position.x, (s32)(actor->field_1D4 + 0x300));
                 yaw = func_150ADA20();
                 pitch = func_150ADA20();
-                func_15143794((u8)yaw, (s16)(pitch % 35U - 0x54), func_150ADA68() * 6.12f + 3.0f,
+                yawPitchRadiusToVector((u8)yaw, (s16)(pitch % 35U - 0x54), func_150ADA68() * 6.12f + 3.0f,
                               &packet.velocity);
                 packet.field40.x = func_150ADA68() * 30.746002f + -15.373001f;
                 packet.field40.z = func_150ADA68() * 30.746002f + -15.373001f;
@@ -3007,10 +3004,10 @@ void func_1513A6E0(Blood1380B4State *actor, f32 *position, void *hit, u8 arg3, s
         for (j = 0, bit = 1; j < 4; j++, bit <<= 1) {
             if (!(D_800A4278[index] & bit)) {
                 packet.field56 = D_800A4290[j];
-                func_15143134(&D_800A42A0[j].x, &packet.position.x, (s32)(actor->field_1D4 + 0x300));
+                matrixTransformOffset(&D_800A42A0[j].x, &packet.position.x, (s32)(actor->field_1D4 + 0x300));
                 yaw = func_150ADA20();
                 pitch = func_150ADA20();
-                func_15143794((u8)yaw, (s16)(pitch % 35U - 0x54), func_150ADA68() * 6.12f + 3.0f,
+                yawPitchRadiusToVector((u8)yaw, (s16)(pitch % 35U - 0x54), func_150ADA68() * 6.12f + 3.0f,
                               &packet.velocity);
                 packet.field40.x = func_150ADA68() * 30.746002f + -15.373001f;
                 packet.field40.z = func_150ADA68() * 30.746002f + -15.373001f;
@@ -3135,10 +3132,10 @@ void func_1513ABB8(Blood1380B4State *actor, f32 *position, u8 variant, void *hit
         for (j = 0, bit = 1; j < 2; j++, bit <<= 1) {
             if (!(D_800A42D0[index] & bit)) {
                 packet.field56 = D_800A42E4[variant][j];
-                func_15143134(&D_800A42F4[variant][j].x, &packet.position.x, (s32)(actor->field_1D4 + 0x300));
+                matrixTransformOffset(&D_800A42F4[variant][j].x, &packet.position.x, (s32)(actor->field_1D4 + 0x300));
                 yaw = func_150ADA20();
                 pitch = func_150ADA20();
-                func_15143794((u8)yaw, (s16)(pitch % 35U - 0x54), func_150ADA68() * 6.12f + 3.0f,
+                yawPitchRadiusToVector((u8)yaw, (s16)(pitch % 35U - 0x54), func_150ADA68() * 6.12f + 3.0f,
                               &packet.velocity);
                 packet.field40.x = func_150ADA68() * 30.746002f + -15.373001f;
                 packet.field40.z = func_150ADA68() * 30.746002f + -15.373001f;
@@ -3272,10 +3269,10 @@ void func_1513B0F8(Blood1380B4State *actor, f32 *position, void *hit, u8 arg3, s
             u32 random;
 
             drop.field56 = D_800A4330[i];
-            func_15143134(D_800A4338[i], &drop.position.x, (s32)(actor->field_1D4 + 0x300));
+            matrixTransformOffset(D_800A4338[i], &drop.position.x, (s32)(actor->field_1D4 + 0x300));
             yaw = func_150ADA20();
             pitch = func_150ADA20();
-            func_15143794((u8)yaw, (pitch % 35U) - 0x54, (func_150ADA68() * 6.12f) + 3.0f, &drop.velocity);
+            yawPitchRadiusToVector((u8)yaw, (pitch % 35U) - 0x54, (func_150ADA68() * 6.12f) + 3.0f, &drop.velocity);
             drop.field40.x = (func_150ADA68() * 30.746002f) + -15.373001f;
             drop.field40.z = (func_150ADA68() * 30.746002f) + -15.373001f;
             drop.field4C = (func_150ADA68() * 0.208f) + -0.708f;

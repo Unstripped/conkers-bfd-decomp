@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_singletons_continued.md
  */
 
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32,
                     s32, s32, s32, s32, s32, s32, s32, s32);
 f32 func_150ADA68(void);
@@ -29,7 +29,7 @@ void func_151BC370(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     random0 = func_150ADA20();
     random1 = func_150ADA20();
     randomScale0 = func_150ADA68();
-    func_15143794((s16)(random0 & 0xFF), (s16)((random1 % 65U) - 0x20),
+    yawPitchRadiusToVector((s16)(random0 & 0xFF), (s16)((random1 % 65U) - 0x20),
                    randomScale0 * 1680.0f * 0.01f, velocity);
     velocityScale = ((func_150ADA68() * 202.0f) + 208.0f) * 0.001f;
     zero[0] = 0.0f;

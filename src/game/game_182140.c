@@ -158,12 +158,12 @@ typedef struct {
     s32 field_4;
 } Game182140Pair;
 
-void func_15169260(Game182140Pair *, s32, s32, u8);
+void effectBroadcastMessage(Game182140Pair *, s32, s32, u8);
 extern Game182140Pair D_800A6038;
 
 void func_1515572C(s32 arg0, u8 arg1) {
     Game182140Pair sp18;
 
     sp18 = D_800A6038;
-    func_15169260(&sp18, 2, arg0, arg1);
+    effectBroadcastMessage(&sp18, 2, arg0, arg1);
 }

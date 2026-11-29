@@ -480,7 +480,7 @@ typedef struct Game1D4E00Beam {
 } Game1D4E00Beam;
 
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 s32 func_15145C90(s32);
 s32 func_15146078(void *, void *, void *);
 
@@ -496,7 +496,7 @@ s32 func_151A87F8(Game1D4E00Beam *arg0) {
     if (owner->transform != 0) {
         Vec3f delta;
 
-        func_15143134(&data->position.x, &arg0->position.x, (s32)owner->transform + (data->style << 6));
+        matrixTransformOffset(&data->position.x, &arg0->position.x, (s32)owner->transform + (data->style << 6));
         if (!(data->flag25 & 1)) {
             s32 hit;
             f32 dx;

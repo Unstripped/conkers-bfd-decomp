@@ -533,7 +533,7 @@ typedef struct {
     f32 secondaryVector[3];
 } HoltenRopePair;
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 
 s32 func_151B47D8(HoltenRopeEffect *arg0, HoltenRopePair *arg1, f32 *arg2, u8 arg3) {
     f32 *input;
@@ -556,7 +556,7 @@ s32 func_151B47D8(HoltenRopeEffect *arg0, HoltenRopePair *arg1, f32 *arg2, u8 ar
     } else {
         input = arg1->secondaryVector;
     }
-    func_15143134(input, arg2,
+    matrixTransformOffset(input, arg2,
                   arg3 ? primary->transform + (arg1->primaryOffset << 6)
                        : secondary->transform + (arg1->secondaryOffset << 6));
     return 1;

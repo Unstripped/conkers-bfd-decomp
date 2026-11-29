@@ -244,7 +244,7 @@ void func_150F4D5C(s32 arg0, s8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     packet.field_4 = 0.0f;
     packet.field_8 = arg1;
     packet.field_9 = arg2;
-    temp_v0 = func_15149130(0x12C, -1, 0x56, -1, 0, 0, 0xC, (s32) arg3, arg4);
+    temp_v0 = effectTimedCreate(0x12C, -1, 0x56, -1, 0, 0, 0xC, (s32) arg3, arg4);
     if (temp_v0 != 0) {
         func_10022EC0(temp_v0 + 0x28, &packet, 0xC);
     }
@@ -286,12 +286,12 @@ void func_150F4DEC(u8 *arg0) {
         camera = (Vec3f *)func_15144B34(state->owner[0x23D]);
         base = (*(f32 *)(state->owner + 0x380) + 180.0f) * 0.7111111f;
         do {
-            func_15143874(base + 0x15, func_150ADA68() * 381 + 254.0f, &first.x, &first.z);
+            yawRadiusToXZOffset(base + 0x15, func_150ADA68() * 381 + 254.0f, &first.x, &first.z);
             first.y = func_150ADA68() * 212.0f + -133.0f;
             first.x += camera->x;
             first.y += camera->y;
             first.z += camera->z;
-            func_15143874(base - 0x15, func_150ADA68() * 381 + 254.0f, &second.x, &second.z);
+            yawRadiusToXZOffset(base - 0x15, func_150ADA68() * 381 + 254.0f, &second.x, &second.z);
             second.y = func_150ADA68() * 212.0f + -133.0f;
             second.x += camera->x;
             second.y += camera->y;

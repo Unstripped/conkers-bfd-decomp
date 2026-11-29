@@ -161,7 +161,7 @@ void func_1504BAF0(void *arg0) {
     func_1506EBC0();
 }
 extern void func_1504BAF0(void *arg0);
-extern void func_1505E650(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+extern void actorStartAnimation(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 
 void func_1504BB88(u8 *arg0) {
     s32 var_v0;
@@ -171,7 +171,7 @@ void func_1504BB88(u8 *arg0) {
         arg0[0x83] = 0xFF;
         arg0[0x89] = 0xFF;
         if (*(s32 *)arg0 == 1) {
-            func_1505E650(arg0, 0xD6, 1.15f, 3.0f, 0.0f, 0.0f, 0);
+            actorStartAnimation(arg0, 0xD6, 1.15f, 3.0f, 0.0f, 0.0f, 0);
         }
         var_v0 = (*(s32 *)(arg0 + 0x25C) &= ~0x10);
     }
@@ -477,11 +477,11 @@ void func_1504C0E8(u8 *arg0, s32 arg1, f32 arg2) {
             }
         }
         if (anim != 999) {
-            func_1505E650(arg0, anim & 0xFFFF, speed, blend, start, 0.0f, 0);
+            actorStartAnimation(arg0, anim & 0xFFFF, speed, blend, start, 0.0f, 0);
         }
     } else if (*(u16 *)(arg0 + 0x84) == 0x21 && D_800CC2B1 == 0 && *(f32 *)(arg0 + 0x44) == 0.0f &&
                (*(u16 *)D_800CC284 & 0x2000)) {
-        func_1505E650(arg0, 0x16, 1.5f, 6.0f, 0.0f, 0.0f, 0);
+        actorStartAnimation(arg0, 0x16, 1.5f, 6.0f, 0.0f, 0.0f, 0);
     }
 }
 

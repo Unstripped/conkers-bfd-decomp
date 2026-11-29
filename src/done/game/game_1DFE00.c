@@ -49,7 +49,7 @@ typedef struct Game1DFE00Beam {
 } Game1DFE00Beam;
 
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
@@ -86,8 +86,8 @@ Gfx *func_151B2974(Gfx *arg0, Game1DFE00Beam *arg1, s16 arg2) {
             return arg0;
         }
         matrix = link->target->matrices + (link->bone << 6);
-        func_15143134(&link->start.x, &start.x, matrix);
-        func_15143134(&link->end.x, &end.x, matrix);
+        matrixTransformOffset(&link->start.x, &start.x, matrix);
+        matrixTransformOffset(&link->end.x, &end.x, matrix);
         flag = 1;
         camera = (Vec3f *)&cameras[arg2].x_position;
         arg0 = func_15142B7C(arg0, 0x200005, 0x60600);

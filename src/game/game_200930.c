@@ -393,15 +393,15 @@ s32 func_151D3D50(u8 *arg0) {
     }
     return 1;
 }
-/* Call context: func_15143134: unique active project prototype */
-void func_15143134(f32 *, f32 *, s32);
+/* Call context: matrixTransformOffset: unique active project prototype */
+void matrixTransformOffset(f32 *, f32 *, s32);
 
 void func_151D3E04(void *arg0, f32 *arg1, f32 *arg2, u8 arg3, f32 arg4) {
     u8 *temp_v0;
 
     temp_v0 = *(u8 **)((u8 *)arg0 + 0x1D4);
     if (temp_v0 != 0) {
-        func_15143134(arg2, arg1, (s32)((u8 (*)[0x40])temp_v0)[arg3]);
+        matrixTransformOffset(arg2, arg1, (s32)((u8 (*)[0x40])temp_v0)[arg3]);
         return;
     }
     *(f32 *)((u8 *)arg1) = *(f32 *)((u8 *)arg0 + 0x14);
@@ -434,7 +434,7 @@ void func_151D3E6C(void *arg0, void *arg1, void *arg2, s32 arg3) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151D3E6C */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_200930/func_151D3E6C.s")
-s32 func_151602C0(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 typedef struct Game200930Particle {
     u8 type;
@@ -454,7 +454,7 @@ void func_151D3F14(void *arg0, u8 arg1, s32 arg2) {
     position.x = (s32)*(f32 *)((u8 *)arg0);
     position.y = (s32)*(f32 *)((u8 *)arg0 + 4);
     position.z = (s32)*(f32 *)((u8 *)arg0 + 8);
-    func_151602C0((u8 *)&particle, &position.x,
+    lightEffectCreate((u8 *)&particle, &position.x,
                    (func_150ADA20() % 13U) + 0x14,
                    0xFF, 0xE8, 0xAB, 0xFF, 0, 0, arg1, arg2);
 }
@@ -469,7 +469,7 @@ void func_151D3FF4(f32 *arg0, u8 arg1, s32 arg2) {
     position.x = (s32)arg0[0];
     position.y = (s32)arg0[1];
     position.z = (s32)arg0[2];
-    func_151602C0((u8 *)&particle, &position.x,
+    lightEffectCreate((u8 *)&particle, &position.x,
                    (func_150ADA20() % 24U) + 0x22,
                    0xFF, 0xA1, 0xA2, 0xFF, 0, 0, arg1, arg2);
 }
@@ -664,7 +664,7 @@ void func_151D469C(u8 *arg0, u8 arg1, s16 arg2, u8 arg3, s32 arg4) {
         D_8008FC70[arg1](arg0, packet.variant, packet.callback_data);
         packet.flags |= 1;
     }
-    result = func_15149130(arg2, -1, 0x41, -1, 1, 0x35, 0x20, arg3, arg4);
+    result = effectTimedCreate(arg2, -1, 0x41, -1, 1, 0x35, 0x20, arg3, arg4);
     if (result != 0) {
         func_10022EC0(result + 0x28, &packet, 0x20U);
     }
@@ -1157,7 +1157,7 @@ void func_151D5648(f32 *arg0, u8 arg1, s32 arg2) {
     func_151541B8(arg0, (random_float * 4.0f) + 12.0f, 1.6409999f,
                   (f32)random_value, 0.0f, arg1, arg2);
 }
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
 
 typedef struct Game200930RayLocals {
@@ -1184,7 +1184,7 @@ void func_151D5714(void *arg0, s32 arg1, s32 arg2, u8 arg3,
         locals.input[1] = arg2;
         locals.second_ptr = &locals.second;
         locals.first_ptr = &locals.first;
-        func_15145EA4(locals.input, (s32 *)&locals.second_ptr, locals.transform, 2);
+        matrixTransformOffsets(locals.input, (s32 *)&locals.second_ptr, locals.transform, 2);
         locals.first.x -= locals.second.x;
         locals.first.y -= locals.second.y;
         locals.first.z -= locals.second.z;
@@ -1239,10 +1239,9 @@ void func_151D57F8(void *arg0, s32 arg1) {
     func_150636A4(arg0);
 }
 
-/* Call context: func_15145740: unique active project prototype */
-/* Call context: func_15145EA4: unique active project prototype */
-void func_15145740(void *, void *, void *, void *, f32);
-void func_15145EA4(s32 *, s32 *, s32, s32);
+/* Call context: actorGetFacingBasis: unique active project prototype */
+/* Call context: matrixTransformOffsets: unique active project prototype */
+void actorGetFacingBasis(void *, void *, void *, void *, f32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
@@ -1255,11 +1254,11 @@ void func_151D5A18(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, s32
     f32 directionX;
     f32 directionZ;
 
-    func_15145740(arg0, arg2, arg3, arg4, 0.81100005f);
+    actorGetFacingBasis(arg0, arg2, arg3, arg4, 0.81100005f);
     if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) {
         sp40 = arg1;
         sp44 = arg5;
-        func_15145EA4(&sp44, &sp40, *(s32 *)((u8 *)arg0 + 0x1D4) + (arg6 << 6), 1);
+        matrixTransformOffsets(&sp44, &sp40, *(s32 *)((u8 *)arg0 + 0x1D4) + (arg6 << 6), 1);
     } else {
         f32 x;
 

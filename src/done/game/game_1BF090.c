@@ -30,7 +30,7 @@ typedef struct Game1BF090Payload {
     u8 pad65[3];
 } Game1BF090Payload;
 
-void func_1504715C(void *, void *);
+void collisionHitFromState(void *, void *);
 void *func_10022EC0(void *, const void *, u32);
 
 s32 func_15191BE0(u8 *arg0, Vec3f *arg1, u8 arg2,
@@ -50,7 +50,7 @@ s32 func_15191BE0(u8 *arg0, Vec3f *arg1, u8 arg2,
     payload.zero = 0.0f;
     payload.start = arg3;
     payload.end = arg4;
-    func_1504715C(payload.scratch, arg0);
+    collisionHitFromState(payload.scratch, arg0);
     payload.scaleX = arg6;
     payload.scaleY = arg7;
     payload.field50 = arg8;
@@ -61,7 +61,7 @@ s32 func_15191BE0(u8 *arg0, Vec3f *arg1, u8 arg2,
     payload.field5C = arg13;
     payload.field60 = arg14;
     payload.field64 = arg15;
-    effect = func_15149130((arg5 == -1) ? 0x12C : arg5, -1, 0x1D, -1, (arg5 == -1) ? 0 : 1, 0x1D, 0x68, arg16, arg17);
+    effect = effectTimedCreate((arg5 == -1) ? 0x12C : arg5, -1, 0x1D, -1, (arg5 == -1) ? 0 : 1, 0x1D, 0x68, arg16, arg17);
     if (effect != 0) {
         func_10022EC0((u8 *)effect + 0x28, &payload, 0x68);
     }
@@ -69,7 +69,7 @@ s32 func_15191BE0(u8 *arg0, Vec3f *arg1, u8 arg2,
 }
 struct Game1BF090Packed;
 f32 func_150ADA68(void);
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 s32 func_1514672C(f32 *);
 s32 func_15046F84(f32 *, u16, f32, void *);
 void *func_1519203C(Vec3f *, Vec3f *, f32, s16, s32,
@@ -96,7 +96,7 @@ void func_15191D54(u8 *arg0) {
     if (payload->zero > 1.0f) {
         transform = *(s32 *)(owner + 0x1D4);
         if (transform != 0) {
-            func_15143134(&payload->origin.x, &position.x, (s32)((u8 *)transform + payload->radius));
+            matrixTransformOffset(&payload->origin.x, &position.x, (s32)((u8 *)transform + payload->radius));
             if (payload->field60 > 0.0f) {
                 if (func_1514672C(&position.x) == 0) {
                     height = D_800A80E8;
@@ -289,7 +289,7 @@ typedef struct Game1BF090Effect {
 } Game1BF090Effect;
 
 void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
-void *func_151DA6F8(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
+void *particleSpawn(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
 f32 func_150ADA68(void);
 
 s32 func_15192358(s32 arg0, s32 arg1) {
@@ -326,7 +326,7 @@ s32 func_15192358(s32 arg0, s32 arg1) {
         size_random = func_150ADA68();
         duration_random = func_150ADA20();
         count_random = func_150ADA20();
-        func_151DA6F8(position.values, direction.values, size_random * 0.20600002f + 0.20600002f,
+        particleSpawn(position.values, direction.values, size_random * 0.20600002f + 0.20600002f,
                       (s16)(duration_random % 21U + 35), effect->index,
                       emitter->scale * 0.02495f, count_random % 7U + 5, 0,
                       1.0f, 1.0f, 1, emitter->kind, 0, 0x10, 0xF, 0,

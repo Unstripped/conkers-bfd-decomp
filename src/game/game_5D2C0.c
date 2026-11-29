@@ -380,8 +380,8 @@ void func_15030D54(GameCoreNode *node, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f
         }
     }
 }
-/* Call context: func_15083E90: unique active project prototype */
-void * func_15083E90(u8);
+/* Call context: findActorByUniqueId: unique active project prototype */
+void * findActorByUniqueId(u8);
 s32 func_150311C4(Game5D2C0Command *, u8 *, u8 *, s32, s32);
 
 s32 func_15030E08(s32 dl, s32 view, s32 arg2) {
@@ -398,7 +398,7 @@ s32 func_15030E08(s32 dl, s32 view, s32 arg2) {
             node = next;
             continue;
         }
-        actor = func_15083E90(*(u8 *)node);
+        actor = findActorByUniqueId(*(u8 *)node);
         if ((actor == 0) || (*(s32 *)((u8 *)actor + 0x1D4) == 0) || (mask = 1 << view, (mask == (*(u8 *)((u8 *)actor + 0x74) & mask)))) {
             node = next;
             continue;
@@ -746,7 +746,7 @@ void func_15031C14(GameCoreNode *node) {
     GameCoreMessage first;
     GameCoreMessage second;
 
-    actor = func_15083E90(node->owner);
+    actor = findActorByUniqueId(node->owner);
     if (actor != 0) {
         switch (node->type) {
         case 0x5A:
@@ -1039,7 +1039,7 @@ void func_15048B10(u8 *, void *);
 void func_150A7A48(void *, void *, void *);
 void func_150A9B0C(void *, f32, f32, s32, f32, f32, f32);
 void func_151EFEB8(void *, s32);
-s32 func_15083568(s32, s32, f32, s32);
+s32 actorStartActionList(s32, s32, f32, s32);
 
 void *func_150335C8(void *source, void *actor, s32 type, s32 index, s32 arg4, s32 arg5) {
     GameCoreNode *sp164;
@@ -1062,7 +1062,7 @@ void *func_150335C8(void *source, void *actor, s32 type, s32 index, s32 arg4, s3
     if (*(s32 *)((u8 *)actor + 0x1D4) == 0) {
         return 0;
     }
-    temp_v0 = (GameCoreNode *)func_15083568((s32)actor, type, 1.0f, 0);
+    temp_v0 = (GameCoreNode *)actorStartActionList((s32)actor, type, 1.0f, 0);
     sp164 = temp_v0;
     if (temp_v0 != 0) {
         temp_v0->index = (s8) index;

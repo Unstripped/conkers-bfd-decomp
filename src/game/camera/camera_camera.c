@@ -1586,7 +1586,7 @@ void func_15126138(struct108 *camera) {
     func_15124C38(camera, 0);
 }
 
-void func_15143134(f32 *, f32 *, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
 
 void func_1512623C(u8 *arg0, u8 *arg1, s32 arg2, f32 *arg3, f32 *arg4,
                    f32 *arg5, s32 arg6) {
@@ -1615,7 +1615,7 @@ void func_1512623C(u8 *arg0, u8 *arg1, s32 arg2, f32 *arg3, f32 *arg4,
         if (result == 0) {
             arg2 = *(s32 *)(arg0 + 0x1D4);
             arg2 += mode << 6;
-            func_15143134(&input.x, &output.x, (saved_result = result, arg2)); // FAKE: comma expression stores result to its home across the call
+            matrixTransformOffset(&input.x, &output.x, (saved_result = result, arg2)); // FAKE: comma expression stores result to its home across the call
             result = saved_result;
             *arg3 = output.x;
             *arg4 = output.y;

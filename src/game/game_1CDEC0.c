@@ -48,7 +48,7 @@ void func_151A0A10(u8 *arg0, s16 arg1, u8 arg2, s32 arg3) {
                     packet.field_C = 1;
                     break;
             }
-            temp_v0_2 = func_151491F4(arg1, -1, 1, 1, 0, 0x14, arg2, arg3);
+            temp_v0_2 = effectTimedCreateNoDraw(arg1, -1, 1, 1, 0, 0x14, arg2, arg3);
             if (temp_v0_2 != 0) {
                 func_10022EC0((u8 *)temp_v0_2 + 0x28, &packet, 0x14);
             }

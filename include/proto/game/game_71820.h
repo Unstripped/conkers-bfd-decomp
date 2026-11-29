@@ -97,8 +97,8 @@ s32 func_1504697C(Vec3f *, u16, f32, Game71820Hit *);
 #ifndef PROTO_SKIP_func_15046C00
 s32 func_15046C00(Vec3f *, u16, f32, Game71820Hit *);
 #endif
-#ifndef PROTO_SKIP_func_15046C80
-s32 func_15046C80(Vec3f *, u16, f32, Game71820Hit *);
+#ifndef PROTO_SKIP_collisionFindGround
+s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
 #endif
 #ifndef PROTO_SKIP_func_15046D00
 s32 func_15046D00(Vec3f *, u16, f32, Game71820Hit *);
@@ -112,8 +112,8 @@ s32 func_15047004(Vec3f *, f32, Game71820Hit *);
 #ifndef PROTO_SKIP_func_150470B0
 s32 func_150470B0(Vec3f *, f32, Game71820Hit *);
 #endif
-#ifndef PROTO_SKIP_func_1504715C
-void func_1504715C(Game71820Hit *, struct Game71820CollisionState *);
+#ifndef PROTO_SKIP_collisionHitFromState
+void collisionHitFromState(Game71820Hit *, struct Game71820CollisionState *);
 #endif
 #ifndef PROTO_SKIP_func_150472C0
 void func_150472C0(Game71820Hit *, void *);

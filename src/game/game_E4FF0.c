@@ -13,7 +13,7 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_E4FF0/func_150B7B40.s")
 f32 func_150ADA68(void);
-void func_15143794(s16, s16, f32, void *);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_1518A3C0(Vec3f *, Vec3f *, f32, Vec3f *, Vec3f *, f32, f32, u8, s16, u8, s32, u8, s32);
 
 void func_150B82D0(f32 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
@@ -30,7 +30,7 @@ void func_150B82D0(f32 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
         do {
             yaw = func_150ADA20() & 0xFF;
             pitch = (func_150ADA20() % 61U) - 0x3F;
-            func_15143794(yaw, pitch, *arg2, &position);
+            yawPitchRadiusToVector(yaw, pitch, *arg2, &position);
             position.y *= *arg3;
             position.x += arg0[0];
             position.y += arg0[1];
@@ -38,7 +38,7 @@ void func_150B82D0(f32 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
             rotation.x = func_150ADA68() * 360.0f;
             rotation.y = func_150ADA68() * 360.0f;
             rotation.z = func_150ADA68() * 360.0f;
-            func_15143794(yaw, pitch,
+            yawPitchRadiusToVector(yaw, pitch,
                            (func_150ADA68() * 1221.0f + 1806.0f) * 0.00999999978f,
                            &velocity);
             acceleration.x = (func_150ADA68() * 3140.0f + -1570.0f) * 0.00999999978f;
@@ -182,7 +182,7 @@ s32 func_150B879C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     descriptor.velocity.y = 0.0f;
     descriptor.velocity.z = 0.0f;
     angle = arg8;
-    func_15143874(angle, (func_150ADA68() * 154.0f + 205.0f) * D_8009FD9C,
+    yawRadiusToXZOffset(angle, (func_150ADA68() * 154.0f + 205.0f) * D_8009FD9C,
                    &descriptor.acceleration.x, &descriptor.acceleration.z);
     descriptor.acceleration.y = 0.0f;
     descriptor.field54 = 0.0f;
