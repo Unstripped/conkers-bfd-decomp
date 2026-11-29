@@ -2442,8 +2442,6 @@ def _carry_job(job):
     # a header since)
     old = analyze(path, seg, text=old_text, hdrs=hdrs, rev=rev, keep=True, warns=old_warns)
     new = analyze(path, seg, text=new_text, keep=True, warns=new_warns)  # HEAD's text with the current headers: also the equivalence checks' HEAD parse
-    if len(old["functions"]) != len(new["functions"]):
-        return [("skip", f"{path}: function count changed")]
     full = os.path.join(ROOT, path)
     otu = clint.parse(path, unsaved=[(full, old_text)])  # REV's text with the current headers (not `old`'s parse)
     otoks = [(t.location.line, t) for t in file_tokens(otu, path)]
@@ -2451,7 +2449,21 @@ def _carry_job(job):
     oscope, nscope = Scope(otu), new["scope"]
     onames, nnames = idents_by_line(t for _, t in otoks), new["by_line"]
     types, acts = None, []  # `renamed_types` of REV's parse and HEAD's, once a function needs them
-    for fo, fn in zip(old["functions"], new["functions"]):
+    if len(old["functions"]) == len(new["functions"]):
+        paired = list(zip(old["functions"], new["functions"]))  # by position: REV names may not resolve
+    else:
+        # a match turns a GLOBAL_ASM pragma into a function (a park or carve can drop one): pair by
+        # identity; a function on one side only has no results to carry (a new match starts unreviewed)
+        by_vram = {fn["vram"]: fn for fn in new["functions"] if fn["vram"] is not None}
+        paired = []
+        for fo in old["functions"]:
+            fn = by_vram.get(fo["vram"]) if fo["vram"] is not None else None
+            if fn is None:
+                if not funcs or fo["name"] in funcs:
+                    acts.append(("skip", f"{path}: {fo['name']}: not at HEAD under its address (function count changed)"))
+                continue
+            paired.append((fo, fn))
+    for fo, fn in paired:
         if funcs and fo["name"] not in funcs and fn["name"] not in funcs:
             continue
         if fn["vram"] is None or fo["vram"] not in (None, fn["vram"]):
