@@ -272,7 +272,7 @@ typedef struct D3UActor {
 
 extern u8 actors[];
 extern u8 currentActorIndex;
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern u8 D_800BE9B4;
 extern void *modelDataTable[];
 extern f32 D_80099448;
@@ -319,7 +319,7 @@ void func_150562FC(D3UActor *arg0) {
     arg0->field24 = 4.5f;
     arg0->field20 = 0; // FAKE: int-0 spelling keeps this single-use zero out of the shared 0.0f constant web
     if (arg0->timer < 0x1E) {
-        arg0->timer += D_800BE9A0;
+        arg0->timer += frameSteps;
     }
     if (arg0->id == 0x57) {
         arg0->field5C = 9;
@@ -827,7 +827,7 @@ void func_1505B5F8(u8 *, f32);
 void func_1505C7D8(s32 *, s32);
 void func_1505D6F0(u8 *, s32);
 extern s32 contactSlotMask;
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern f32 D_800994A8;
 extern f32 D_800994AC;
 extern f32 D_800994B0;
@@ -888,7 +888,7 @@ void func_15059140(u8 *actor) {
         func_1505C7D8((s32 *)actor, currentActorIndex);
     }
     if (actor[0x13D] == 0) {
-        value = D_800BE9A0;
+        value = frameSteps;
         step = actor[0x10F];
         if (value >= step) {
             actor[0x10F] = 0;
@@ -902,7 +902,7 @@ void func_15059140(u8 *actor) {
     }
     step = actor[0x125];
     if (step != 255) {
-        value = D_800BE9A0;
+        value = frameSteps;
         if (value >= step) {
             actor[0x125] = 0;
         } else {
@@ -1092,7 +1092,7 @@ void func_150597FC(struct127 *arg0) {
             state = other->unk31C;
             if (state->unk27 == 0 && other->unk1CA != 0 && arg0->unk13D == 0 &&
                 (arg0->stunned != 0 || (arg0->unk25C & 0x1000) || arg0->id == 0x57) &&
-                arg0->unk28 == 0.0f && other->unk28 == 0.0f && (arg0->unk25C & 8) &&
+                arg0->heightAboveGround == 0.0f && other->unk28 == 0.0f && (arg0->unk25C & 8) &&
                 state->unk19B == 0 && ((id = arg0->id) != 0xA9 || other->unk128 == 0) &&
                 (id != 0xA8 || other->unk128 != 0)) {
                 other->unk13C = currentActorIndex + 0x64;
@@ -1373,7 +1373,7 @@ void func_1505A3A8(f32 targetSpeed, void *arg1, f32 accel, f32 decel, u8 arg4) {
 
     accel *= D_800D1550;
     decel *= D_800D1550;
-    if ((D_800CC27C != 0) && (actor->unk28 < 5.0f) && (actor->interaction_state != 0x1E)) {
+    if ((D_800CC27C != 0) && (actor->heightAboveGround < 5.0f) && (actor->interaction_state != 0x1E)) {
         accel = 0.0f;
     }
     if (actor->interaction_state == 1) {
@@ -3754,7 +3754,7 @@ void func_15062BDC(u8 *actor, f32 xzScale, f32 yScale) {
     }
 }
 extern u8 D_800C4488[];
-extern u8 D_800D19A0[];
+extern u8 modelStreamBase[];
 
 void func_15062D10(s32 modelIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                    s32 absolute) {
@@ -3770,7 +3770,7 @@ void func_15062D10(s32 modelIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 
     temp_v0 = modelIndex * 4;
     temp_v1 = arg4 * 4;
-    if (*(s32 *)(D_800D19A0 + temp_v0) != 0) {
+    if (*(s32 *)(modelStreamBase + temp_v0) != 0) {
         row = *(u8 **)(*(u8 **)(D_800C4488 + modelIndex * 4) + temp_v1);
         temp_a2 = *(s32 *)(row + 4 + (arg1 * 8));
         temp_a3 = row + (arg1 * 8);

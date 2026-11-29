@@ -785,7 +785,7 @@ typedef struct Game179F30SmallPacket {
 void func_1514DAA4(s32 actor) {
     s32 object;
 
-    ((struct127 *)actor)->unk94 |= 2;
+    ((struct127 *)actor)->hiddenPartMask |= 2;
     {
         Game179F30SmallPacket packet;
         packet.field_0 = 0;
@@ -833,10 +833,10 @@ void func_1514DC5C(void *actor) {
     func_151D0F60(actor, 0, 0xFF, 1);
 }
 void func_1514DC84(struct127 *actor) {
-    actor->unk94 |= 2;
+    actor->hiddenPartMask |= 2;
 }
 void func_1514DC98(struct127 *actor) {
-    actor->unk94 |= 0x710;
+    actor->hiddenPartMask |= 0x710;
 }
 
 s32 func_15083568(s32, s32, f32, s32);

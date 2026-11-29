@@ -83,7 +83,7 @@ extern u8 D_800D9E21;
 extern u8 D_800D9E28[];
 extern u8 D_800BEAAA;
 extern u8 D_800DBE62;
-extern Gfx *D_800B0E00;
+extern Gfx *levelAssetCommands;
 extern Gfx *D_800B0E04;
 extern Gfx *D_800B0E08;
 
@@ -156,9 +156,9 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
                 gDPPipeSync(gdl++);
                 if (D_800DBE62 != 0) {
                     if (currentLevel != 0x14 && currentLevel != 0x33 && currentLevel != 0x32) {
-                        gdl = func_150A5378(D_800B0E00, gdl, D_800D9C10 + arg1 * 64, 0, 0, 1 << arg1);
+                        gdl = func_150A5378(levelAssetCommands, gdl, D_800D9C10 + arg1 * 64, 0, 0, 1 << arg1);
                     } else {
-                        gSPDisplayList(gdl++, D_800B0E00);
+                        gSPDisplayList(gdl++, levelAssetCommands);
                     }
                     if (D_800B0E04 != NULL) {
                         gDPPipeSync(gdl++);
@@ -175,12 +175,12 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
                         gDPPipeSync(gdl++);
                     }
                 } else {
-                    gSPDisplayList(gdl++, D_800B0E00);
+                    gSPDisplayList(gdl++, levelAssetCommands);
                 }
             } else if (D_800BEAAA != 0) {
-                gdl = func_150A50C0(D_800B0E00, gdl, D_800D9C10 + arg1 * 64, 0, 0, 0);
+                gdl = func_150A50C0(levelAssetCommands, gdl, D_800D9C10 + arg1 * 64, 0, 0, 0);
             } else {
-                gSPDisplayList(gdl++, D_800B0E00);
+                gSPDisplayList(gdl++, levelAssetCommands);
             }
         }
         gdl = (Gfx *)func_1515E544((u32 *)gdl, D_800D9E10[arg1], D_800D9E20, D_800D9E21, (s32)D_800D9BD0[arg1][drawBufferIndex]);

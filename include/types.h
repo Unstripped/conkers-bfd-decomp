@@ -293,7 +293,7 @@ struct struct127 {
     /* 0x1C */  f32 z_position;
     /* 0x20 */  f32 y_velocity;
     /* 0x24 */  f32 gravity;
-    f32 unk28;
+    f32 heightAboveGround;
     /* 0x2C */  f32 old_x_position;
     /* 0x30 */  f32 old_y_position;
     /* 0x34 */  f32 old_z_position;
@@ -303,7 +303,7 @@ struct struct127 {
     /* 0x3B */  u8  unique_id;
     /* 0x3C */  f32 xz_velocity;
     f32 yawDegrees;  // used
-    f32 unk44;
+    f32 moveSpeed;
     f32 unk48;
     /* 0x4C */  f32 animation_speed;
     u32 pad50;
@@ -335,7 +335,7 @@ struct struct127 {
     union {
         u16 uh;
         u8  ub[2];
-    }   unk84;
+    }   animationIndex;
     u8  unk86;
     u8  unk87;
     u8  unk88;
@@ -345,7 +345,7 @@ struct struct127 {
     u16 unk8E;  // used
     u16 unk90;
     u16 unk92;
-    s32 unk94;
+    s32 hiddenPartMask;
     u32 pad98;
     u32 unk9C;
     u32 padA0;
@@ -384,7 +384,7 @@ struct struct127 {
     u16 unkEA;
     f32 unkEC;
     f32 unkF0;
-    s32 unkF4;
+    s32 moveFlags;
     s32 unkF8;
     s32 unkFC;
     u8  unk100;   // used
@@ -404,7 +404,7 @@ struct struct127 {
     u8  unk10F;
     u32 pad110;
     f32 unk114;
-    f32 unk118;
+    f32 groundY;
     f32 unk11C;
     u8  unk120;
     u8  unk121;
@@ -467,7 +467,7 @@ struct struct127 {
     u32 pad1C0;
     u32 pad1C4;
     u8  pad1C8;
-    u8  unk1C9;
+    u8  representationOverride;
     /* 0x1CA */ u8  health;
     u8  unk1CB;
     f32 unk1CC;
@@ -511,7 +511,7 @@ struct struct127 {
     u8  unk220;
     s8  unk221;
     u8  unk222;
-    u8  unk223;
+    u8  moveMode;
     u16 unk224;
     u8  unk226;
     u8  pad227;
@@ -758,7 +758,7 @@ struct struct108 {
     /* 0x73E */ u8  pad73E[0x42];
                 f32 unk780;
                 u8  pad784[0x30];
-    /* 0x7B4 */ f32 unk7B4; // used
+    /* 0x7B4 */ f32 smoothingStep; // used
     /* 0x7B8 */ f32 unk7B8;
     /* 0x7BC */ f32 unk7BC;
     /* 0x7C0 */ u8  pad7C0[0x8];

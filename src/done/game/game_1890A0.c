@@ -32,7 +32,7 @@ void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, 
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 extern s32 D_80090B60[][3];
 extern s32 renderModePresets[][2];
-extern s32 D_800D2C9C;
+extern s32 textureLutMode;
 
 void *func_1515BBF0(s32 *arg0, u8 *arg1, s32 arg2) {
     Gfx *gdl;
@@ -57,7 +57,7 @@ void *func_1515BBF0(s32 *arg0, u8 *arg1, s32 arg2) {
     } else {
         flags = 0;
     }
-    gdl = func_15142FBC(gdl, flags | 0x80000 | D_800D2C9C | 0x2000 | 0xC00 | 0x80 | 0x20,
+    gdl = func_15142FBC(gdl, flags | 0x80000 | textureLutMode | 0x2000 | 0xC00 | 0x80 | 0x20,
         renderModePresets[arg1[0x2B]][0] | renderModePresets[arg1[0x2B]][1], &state);
     gSPVertex(gdl++, arg1 + 0x50, 4, 0);
     gSP1Triangle(gdl++, 0, 1, 2, 0);

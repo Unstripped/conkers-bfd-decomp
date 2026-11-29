@@ -16,7 +16,7 @@ typedef struct Game3C3D0Spark {
 void *func_10022EC0(void *, const void *, u32);
 void func_15195AA8(s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_800902B8;
-extern s32 D_800B0E00;
+extern s32 levelAssetCommands;
 extern s32 D_800B0E04;
 extern f32 D_80096220;
 extern f32 D_80096224;
@@ -38,7 +38,7 @@ void func_1500EF20(void) {
     void *result;
     Game3C3D0Spark spark;
 
-    func_15195AA8(D_800B0E00, D_800902B8, 1, -1, 0, 0, 0, -8);
+    func_15195AA8(levelAssetCommands, D_800902B8, 1, -1, 0, 0, 0, -8);
     func_15195AA8(D_800B0E04, D_800902B8, 1, -1, 0, 1, 0, -8);
     spark.x = D_80096220;
     spark.y = D_80096224;

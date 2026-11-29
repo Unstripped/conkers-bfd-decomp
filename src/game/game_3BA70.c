@@ -155,7 +155,7 @@ typedef struct Game3BA70Descriptor {
 void func_15189900(void *, u8);
 void func_15195AA8(s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_1000EF40;
-extern s32 D_800B0E00, D_800B0E04, D_800902E8, currentLevel;
+extern s32 levelAssetCommands, D_800B0E04, D_800902E8, currentLevel;
 extern f32 D_80096210, D_80096214, D_80096218, D_8009621C;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1500E8C0 CURRENT (1600) */
@@ -163,7 +163,7 @@ void func_1500E8C0(void) {
     Game3BA70Descriptor descriptor;
     s16 index;
 
-    func_15195AA8(D_800B0E00, D_800902E8, 0, -1, 0, 0, 0, -6);
+    func_15195AA8(levelAssetCommands, D_800902E8, 0, -1, 0, 0, 0, -6);
     func_15195AA8(D_800B0E04, D_800902E8, 0, -1, 0, 1, 0, -6);
     descriptor.field28 = D_80096210;
     descriptor.field30 = 5.0f;
@@ -200,10 +200,10 @@ void func_1500E8C0(void) {
 /* Call context: func_15195AA8: unique active project prototype */
 void func_15195AA8(s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_80090320;
-extern s32 D_800B0E00;
+extern s32 levelAssetCommands;
 extern s32 D_800B0E04;
 
 void func_1500EAA0(void) {
-    func_15195AA8(D_800B0E00, D_80090320, 0, -1, 0, 0, 0, -8);
+    func_15195AA8(levelAssetCommands, D_80090320, 0, -1, 0, 0, 0, -8);
     func_15195AA8(D_800B0E04, D_80090320, 0, -1, 0, 1, 0, -8);
 }

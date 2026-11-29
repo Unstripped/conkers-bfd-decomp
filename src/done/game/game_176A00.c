@@ -290,8 +290,8 @@ s32 func_15149C58(void *arg0) {
 }
 void *func_10022EC0(void *, const void *, u32);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-extern f32 D_800DD1D8[];
-extern f32 D_800DD1E8[];
+extern f32 cameraAngleSine[];
+extern f32 cameraAngleCosine[];
 
 typedef struct Game176A00QuadVertex {
     s16 x, y, z, flag;
@@ -325,8 +325,8 @@ void *func_15149D18(Game176A00QuadOwner *arg0, s16 arg1) {
     } else {
         return 0;
     }
-    offsetZ = D_800DD1D8[arg1] * arg0->scale;
-    offsetX = D_800DD1E8[arg1] * arg0->scale;
+    offsetZ = cameraAngleSine[arg1] * arg0->scale;
+    offsetX = cameraAngleCosine[arg1] * arg0->scale;
     vertices[0].x = vertices[3].x = (s32)(arg0->x + offsetX);
     vertices[0].y = vertices[1].y = (s32)arg0->y;
     vertices[0].z = vertices[3].z = (s32)(arg0->z - offsetZ);

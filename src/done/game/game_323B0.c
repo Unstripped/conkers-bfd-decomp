@@ -5,11 +5,11 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_small_multi_function_units.md
  */
 
-extern s32 D_800C3EE0;
+extern s32 coreNodeHead;
 extern s8 D_800C4000;
 
 void func_15004F00(void) {
-    D_800C3EE0 = 0;
+    coreNodeHead = 0;
 }
 void func_15004F10(void) {
     D_800C4000 = 0xF;

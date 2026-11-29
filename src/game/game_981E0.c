@@ -800,8 +800,8 @@ void func_1506D6B4(void)
   struct127 *actorAlias;
   actorAlias = (struct127 *)currentActor;
   actor = actorAlias;
-  groundY = actor->unk118;
-  if (actor->unk118 == D_80099D4C)
+  groundY = actor->groundY;
+  if (actor->groundY == D_80099D4C)
   {
     return;
   }
@@ -924,7 +924,7 @@ void func_1506DC10(void) {
     s32 a0;
     s32 roll;
 
-    if (((actor->unk118 - 60.0f) < actor->y_position) || (D_80099D50 == actor->unk118)) {
+    if (((actor->groundY - 60.0f) < actor->y_position) || (D_80099D50 == actor->groundY)) {
         roll = func_150ADA20() & 3;
         if (roll >= 2) {
             a0 = roll + 0x612;
@@ -2720,12 +2720,12 @@ void func_15071B18(s32 unused) {
 void func_15071D08(s32 unused) {
     func_150F2230(currentActor, 0xFF, 1);
 }
-extern void (*D_80086150[])(s32);
+extern void (*actorEffectHandlers[])(s32);
 
 void func_15071D38(void) {
     void (*temp_v0)(s32);
 
-    temp_v0 = D_80086150[commandArg];
+    temp_v0 = actorEffectHandlers[commandArg];
     if (temp_v0 != 0) {
         temp_v0(commandArg);
     }
@@ -2960,7 +2960,7 @@ typedef struct {
 
 void func_1505F188(u32);
 s32 func_15082A44(Game72420Entry *, s32, s32, s32, s32);
-extern Game72420Entry *D_800D20FC;
+extern Game72420Entry *actorDescriptors;
 extern u8 *D_800D210C;
 
 void func_15072420(void) {
@@ -2987,8 +2987,8 @@ void func_15072420(void) {
                 func_1505F188((u32)object);
             }
         }
-        D_800D20FC[index].field2 = 0;
-        result = func_15082A44(&D_800D20FC[index], index, 0, 0, 0);
+        actorDescriptors[index].field2 = 0;
+        result = func_15082A44(&actorDescriptors[index], index, 0, 0, 0);
         if (result != 0) {
             actor = (Game72420Actor *)&actors + result - 1;
             if (actor != 0) {
@@ -3507,12 +3507,12 @@ void func_150738E8(void) {
 void func_150739A4(void) {
     currentActor[0x64] = (s8)commandArg;
 }
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern f32 D_800D1878;
 extern s32 D_800D1880;
 
 void func_150739C0(void) {
-    *(s8 *)((u8 *)currentActor + 0x64) = (s8) (*(s8 *)((u8 *)currentActor + 0x64) - D_800BE9A0);
+    *(s8 *)((u8 *)currentActor + 0x64) = (s8) (*(s8 *)((u8 *)currentActor + 0x64) - frameSteps);
     if (*(s8 *)((u8 *)currentActor + 0x64) >= 0) {
         D_800D1880 = 0;
         *(u8 *)((u8 *)currentActor + 0x138) = (u8) (*(u8 *)((u8 *)currentActor + 0x138) - 1);

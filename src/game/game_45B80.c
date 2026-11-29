@@ -97,7 +97,7 @@ extern s32 D_800DC9F0;
 extern s16 D_800BEAA8;
 extern u8 D_800BE615;
 extern u8 D_800BE614;
-extern s32 D_800BE9C8[];
+extern s32 gfxListBuffers[];
 extern s32 D_800BE9CC;
 extern u8 D_800D9AF0;
 extern u8 D_800D9B18;
@@ -133,9 +133,9 @@ s32 func_1501878C(void) {
         }
         D_800BEAA8--;
         if (D_800BE615 != 0 && D_800BEAA8 == 0) {
-            func_10004074(D_800BE9C8[0]);
+            func_10004074(gfxListBuffers[0]);
             func_10004074(D_800BE9CC);
-            D_800BE9C8[0] = 0;
+            gfxListBuffers[0] = 0;
             return 0;
         }
         break;
@@ -180,7 +180,7 @@ s32 func_1501878C(void) {
                             renderPlayerIndex = D_800BE630[i];
                             gfxListCursor = func_1515D6D0(gfxListCursor, renderPlayerIndex);
                             gfxListCursor = func_150195A0((Game45B80Command *)gfxListCursor, renderPlayerIndex);
-                            if ((D_800BEBA4 < (gfxListCursor - D_800BE9C8[drawBufferIndex]) >> 3) ? 1 : 0) {
+                            if ((D_800BEBA4 < (gfxListCursor - gfxListBuffers[drawBufferIndex]) >> 3) ? 1 : 0) {
                                 gfxListCursor = saved;
                             }
                         }
@@ -676,7 +676,7 @@ extern f32 D_800BE5E8[10];
 extern u32 D_800BE610;
 extern u8 D_800BE619;
 extern u8 D_800BE61A;
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern f32 frameDelta;
 extern f32 frameDeltaInverse;
 extern s32 D_800BE9AC;
@@ -725,7 +725,7 @@ void func_15019F20(void) {
     }
     D_800BE5E0 = (u8)D_800BE5E0 & 1;
     D_800BE5E0 = (u8)((u32)(u8)D_800BE5E0 + (u32)ticks);
-    D_800BE9A0 = (u8)D_800BE5E0 >> 1;
+    frameSteps = (u8)D_800BE5E0 >> 1;
     if (frameDelta != 0.0f) {
         frameDeltaInverse = 1.0f / frameDelta;
     } else {

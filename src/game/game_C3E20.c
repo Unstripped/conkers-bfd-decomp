@@ -80,7 +80,7 @@ void func_1512D560(void *, s32, s32);
 extern u8 *cameras;
 extern s32 D_800DC020;
 extern s32 D_800D2E30[];
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern u8 D_800DBFF4[];
 extern f32 D_800D2DB8;
 extern GameC3E20Packet D_800C3600;
@@ -125,7 +125,7 @@ s32 func_15096A68(s32 arg0) {
     }
     case 2: {
         GameC3E20Actor *actor;
-        entry->timer -= D_800BE9A0;
+        entry->timer -= frameSteps;
         actor = (GameC3E20Actor *)(cameras + entry->actor * 0x9A0);
         if (actor->child->active == 0) {
             entry->timer = 0;

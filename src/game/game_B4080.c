@@ -197,7 +197,7 @@ s32 func_150888A8(u8, u8, s8);
 void func_15088824(void *);
 s32 func_10003C40(s32, s32, s32, s32);
 extern s32 pathProgressEntries, progressSlotMask;
-extern s8 D_800D23A8, progressBoundCount, progressExtraCount, D_800D239A, D_8008FD90;
+extern s8 D_800D23A8, progressBoundCount, progressExtraCount, D_800D239A, humanPlayerCount;
 
 void func_150870D0(s32 arg0, s32 arg1, s32 arg2) {
     u8 *base;
@@ -274,7 +274,7 @@ void func_150870D0(s32 arg0, s32 arg1, s32 arg2) {
             if (index < progressBoundCount) {
                 object[0x31] = index;
             }
-            object[0x30] = index >= D_8008FD90;
+            object[0x30] = index >= humanPlayerCount;
             object[0x26] = length;
             index++;
         } while (index != arg1);
@@ -886,7 +886,7 @@ s32 advanceProgressEntry(void *arg0, f32 advance) {
         currentLap = entry->lap;
         if (entry->bestLap < currentLap) {
             entry->bestLap = currentLap;
-            if ((actor < D_8008FD90) && (entry->computer == 0)) {
+            if ((actor < humanPlayerCount) && (entry->computer == 0)) {
                 elapsed = entry->elapsed;
                 if (elapsed > 0) {
                     currentLap = entry->bestLap;
@@ -1365,7 +1365,7 @@ extern s32 D_8008FDD4;
 s16 func_1508B194(s32 index) {
     s32 offset;
 
-    if (index >= D_8008FD90) {
+    if (index >= humanPlayerCount) {
         return 0;
     }
     offset = index * 0xC;
@@ -1373,7 +1373,7 @@ s16 func_1508B194(s32 index) {
 }
 
 void func_1508B1D4(s32 index) {
-    if (index < D_8008FD90) {
+    if (index < humanPlayerCount) {
         *(s16 *)((u8 *)(D_8008FDD4 + (index * 0xC)) + 0x70) = 0;
     }
 }
@@ -1847,7 +1847,7 @@ s32 func_1508C9CC(void) {
 
 s8 func_1508CA88(void) {
     (*(s8 *)((u8 *)D_800D23B0 + 0x1703))++;
-    if (*(s8 *)((u8 *)D_800D23B0 + 0x1703) >= D_8008FD90) {
+    if (*(s8 *)((u8 *)D_800D23B0 + 0x1703) >= humanPlayerCount) {
         *(s8 *)((u8 *)D_800D23B0 + 0x1703) = 0;
     }
     return *(s8 *)((u8 *)D_800D23B0 + 0x1703);

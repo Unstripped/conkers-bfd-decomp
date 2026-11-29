@@ -432,7 +432,7 @@ Gfx *func_1513F4E4(Gfx *, u8, u8 *);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 extern u8 D_80090D70[];
 extern s32 renderModePresets[][2];
-extern s32 D_800D2C9C;
+extern s32 textureLutMode;
 
 Gfx *func_151067B8(Gfx *gdl, Game133190Object *object, s16 view) {
     Vec3f *camera;
@@ -458,7 +458,7 @@ Gfx *func_151067B8(Gfx *gdl, Game133190Object *object, s16 view) {
     gdl = func_15142C10(gdl, object->beam.color.bytes[0], object->beam.color.bytes[1], object->beam.color.bytes[2], object->beam.color.bytes[3], &flag);
     gdl = func_15142B7C(gdl, 0x200005, 0x1F0600);
     gdl = func_1513F4E4(gdl, 0x44, &flag);
-    gdl = func_15142FBC(gdl, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[1][0] | renderModePresets[1][1], &flag);
+    gdl = func_15142FBC(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[1][0] | renderModePresets[1][1], &flag);
     delta.x = points[1].x - points[0].x;
     delta.y = points[1].y - points[0].y;
     delta.z = points[1].z - points[0].z;

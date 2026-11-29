@@ -37,7 +37,7 @@ void func_100226F0(void *, s32);
 void func_15012C84(u8 *, s32);
 void func_15012ED8(u32 *);
 extern Game3FC60Scene *levelSettings;
-extern u32 *D_800B0E00;
+extern u32 *levelAssetCommands;
 extern u8 *D_800B0E10[4];
 extern Game3FC60Group **D_800B0E30;
 extern u8 *D_800B0E34;
@@ -124,7 +124,7 @@ void func_150127B0(void) {
                 }
             }
         }
-        func_15012ED8(D_800B0E00);
+        func_15012ED8(levelAssetCommands);
     }
 }
 extern u16 D_800BE528;

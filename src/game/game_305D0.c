@@ -14,8 +14,8 @@
 
 extern s32 D_800B0E30;
 extern s32 D_800B0E34;
-extern s32 D_800B0E00[];
-extern s32 D_800D3300[];
+extern s32 levelAssetCommands[];
+extern s32 groundHits[];
 void func_15001460(void *);
 void func_15001970(void);
 void func_15002754(void);
@@ -100,7 +100,7 @@ void func_150031EC(s32 level) {
     entries = func_1502B6BC(&success, 0, &count, 2, 4, level);
     D_800B0E50 = entries;
     for (index = 1; index != 4; index++) {
-        D_800B0E00[index] = 0;
+        levelAssetCommands[index] = 0;
         D_800B0E10[index] = 0;
         D_800B0E40[index] = 0;
     }
@@ -129,7 +129,7 @@ void func_150031EC(s32 level) {
                     func_15003120(index, (s32)asset, asset->field20);
                     if ((u32)index < 4) {
                         value = asset->commands;
-                        commandSlot = &D_800B0E00[index];
+                        commandSlot = &levelAssetCommands[index];
                         vertexSlot = &D_800B0E10[index];
                         vertices = (u8 *)asset + 0x28;
                         *vertexSlot = (s32)vertices;
@@ -264,14 +264,14 @@ void func_15003668(s32 arg0) {
     func_15001970();
     D_800D2C68 = 0;
     func_150026C4(0);
-    func_15002724(D_800B0E00[0]);
+    func_15002724(levelAssetCommands[0]);
     func_15002754();
-    func_15001460((void *)D_800B0E00[0]);
+    func_15001460((void *)levelAssetCommands[0]);
     func_150026E8(0);
     func_150026C4(1);
-    func_15002724(D_800B0E00[3]);
+    func_15002724(levelAssetCommands[3]);
     func_15002754();
-    func_15001460((void *)D_800B0E00[3]);
+    func_15001460((void *)levelAssetCommands[3]);
     func_150026E8(1);
     func_150026C4(2);
     for (index = 0, offset = 0; index < placedObjectCount; index++, offset += 0xA0) {
@@ -298,8 +298,8 @@ void func_15003668(s32 arg0) {
     }
     func_150026E8(2);
     D_800D2C68 = 0;
-    D_800D3300[0] = 0;
-    D_800D3300[1] = D_800DBE3C << 8;
+    groundHits[0] = 0;
+    groundHits[1] = D_800DBE3C << 8;
     func_1510F800(0);
     size = (func_15002878() + 7) & ~7;
     D_800D3668[0] = D_8003809C;

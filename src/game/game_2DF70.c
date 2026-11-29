@@ -692,7 +692,7 @@ s32 func_15002FA0(s32 arg0) {
 }
 
 extern s32 activityCode;
-extern s8 D_8008FD90;
+extern s8 humanPlayerCount;
 extern void *levelSettings;
 extern u8 D_800D2F3C;
 extern s32 D_800D2F40;
@@ -735,7 +735,7 @@ void func_15002FB4(s32 arg0) {
         D_800D2F3C = 0;
         D_800D2F40 = 0;
     }
-    if ((D_8008FD90 >= 2) && (*((u8 *)levelSettings + 8) == 4)) {
+    if ((humanPlayerCount >= 2) && (*((u8 *)levelSettings + 8) == 4)) {
         *((u8 *)levelSettings + 8) = 2;
     }
 }

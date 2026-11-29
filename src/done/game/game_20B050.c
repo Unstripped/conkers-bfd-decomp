@@ -10,7 +10,7 @@ void func_151E557C(void);
 void func_1000E934(void);
 void func_1000F1A8(void);
 extern s8 playerActorCount;
-extern s8 D_8008FD90;
+extern s8 humanPlayerCount;
 extern s8 D_8008FDA4;
 extern s8 pauseRequested;
 extern s8 D_800D2E40;
@@ -26,5 +26,5 @@ void func_151DDBA0(void) {
     func_1000F1A8();
     func_1000E934();
     playerActorCount = 1;
-    D_8008FD90 = 1;
+    humanPlayerCount = 1;
 }

@@ -147,7 +147,7 @@ extern f32 D_800D9B20;
 extern f32 D_800D9B1C;
 extern u8 drawBufferIndex;
 extern s16 D_800DD450;
-extern s32 D_800D2C9C;
+extern s32 textureLutMode;
 extern u8 D_8008CDF0[];
 
 void *func_1517A3A0(u32 *gdl, void *arg1, s16 view) {
@@ -187,7 +187,7 @@ void *func_1517A3A0(u32 *gdl, void *arg1, s16 view) {
         } else {
             mode = 0x504240;
         }
-        gdl = func_15142FBC(gdl, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, mode, &flag);
+        gdl = func_15142FBC(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, mode, &flag);
     }
     { u32 *g = gdl; gdl += 2; g[0] = 0xDE000000; g[1] = (u32)D_8008CDF0; }
     return gdl;

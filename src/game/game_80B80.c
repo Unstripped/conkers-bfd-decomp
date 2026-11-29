@@ -348,7 +348,7 @@ void func_15055B0C(u8 *actor, s32 timer) {
     *(s16 *)((u8 *)actor + 0x21C) = (s16) timer;
 }
 /* Call context: func_15060F28: unique active project prototype */
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern s32 frameTicks;
 
 void func_15055B64(u8 *actor) {
@@ -357,7 +357,7 @@ void func_15055B64(u8 *actor) {
     *(f32 *)((u8 *)actor + 0x40) = (f32) ((f32) (s16) (*(u16 *)((u8 *)actor + 0x7A) + 0x4000) * 0.005493164f);
     *(s32 *)((u8 *)actor + 0xF8) = (s32) (*(s32 *)((u8 *)actor + 0xF8) | 0x01000000);
     timer = *(u16 *)((u8 *)actor + 0x21C);
-    if ((s32) D_800BE9A0 < (s32) timer) {
+    if ((s32) frameSteps < (s32) timer) {
         *(u16 *)((u8 *)actor + 0x21C) = (u16) (timer - frameTicks);
         return;
     }
@@ -408,7 +408,7 @@ extern u16 D_800D18A0;
 void func_15055D48(u8 *actor) {
     f32 scale;
 
-    (*(u8 **)(actor + 0x31C))[0x36] += D_800BE9A0;
+    (*(u8 **)(actor + 0x31C))[0x36] += frameSteps;
     if ((*(u8 **)(actor + 0x31C))[0x36] >= 0x8D) {
         if ((D_800D18A0 |= (1 << ((actor - &actors) / 812))) != 0) {
             actor[0x125] = 0xFF;

@@ -28,7 +28,7 @@ typedef struct Game43B20Source {
     u8 type;
 } Game43B20Source;
 
-extern Game43B20Source *D_800D20FC;
+extern Game43B20Source *actorDescriptors;
 extern s32 D_800D2120;
 extern s32 D_800D2124;
 extern u32 D_800D2128;
@@ -55,15 +55,15 @@ void func_15016690(s32 arg0) {
     if (count == 0) {
         D_800D212C = func_10003C40(0x18, 1, 0, 0);
         D_800D2128 = 1;
-        if (D_800D20FC != 0) {
-            D_800D212C->x = D_800D20FC->x;
-            D_800D212C->y = D_800D20FC->y;
-            D_800D212C->z = D_800D20FC->z;
-            D_800D212C->offsetX = D_800D20FC->x + 100;
-            D_800D212C->offsetY = D_800D20FC->y + 100;
-            D_800D212C->offsetZ = D_800D20FC->z;
+        if (actorDescriptors != 0) {
+            D_800D212C->x = actorDescriptors->x;
+            D_800D212C->y = actorDescriptors->y;
+            D_800D212C->z = actorDescriptors->z;
+            D_800D212C->offsetX = actorDescriptors->x + 100;
+            D_800D212C->offsetY = actorDescriptors->y + 100;
+            D_800D212C->offsetZ = actorDescriptors->z;
             D_800D212C->unk6 = 0;
-            D_800D212C->type = D_800D20FC->type;
+            D_800D212C->type = actorDescriptors->type;
             D_800D212C->unk15 = 0;
             return;
         }

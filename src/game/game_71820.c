@@ -402,7 +402,7 @@ extern f32 D_80098D40;
 extern f32 D_80098D44;
 extern f32 D_80098D48;
 extern f32 D_80098D4C;
-extern Game71820Candidate D_800D3300[];
+extern Game71820Candidate groundHits[];
 extern u8 *D_800DBE3C;
 extern s32 **D_800DBE5C;
 extern f32 D_800DBE68;
@@ -427,7 +427,7 @@ s32 func_15044ED0(Vec3f *position, f32 limitY, Game71820Hit *hit) {
     count = func_150A3A70((s32)position->x, (s32)position->z);
     scan_index = 0;
     if (count > 0) {
-        Game71820Candidate *scan = D_800D3300;
+        Game71820Candidate *scan = groundHits;
 
         do {
             height = (f32)scan->height * 0.00390625f;
@@ -447,7 +447,7 @@ s32 func_15044ED0(Vec3f *position, f32 limitY, Game71820Hit *hit) {
         u8 *output;
         s32 offset;
 
-        candidate = &D_800D3300[best];
+        candidate = &groundHits[best];
         source = candidate->sources;
         copy_index = 0;
         output = (u8 *)hit;
@@ -495,7 +495,7 @@ s32 func_150450CC(Vec3f *position, f32 limitY, Game71820Hit *hit) {
     count = func_150A3A70((s32)position->x, (s32)position->z);
     scan_index = 0;
     if (count > 0) {
-        Game71820Candidate *scan = D_800D3300;
+        Game71820Candidate *scan = groundHits;
 
         do {
             height = (f32)scan->height * 0.00390625f;
@@ -516,7 +516,7 @@ s32 func_150450CC(Vec3f *position, f32 limitY, Game71820Hit *hit) {
         s32 offset;
         s32 **objects;
 
-        candidate = &D_800D3300[best];
+        candidate = &groundHits[best];
         source = candidate->sources;
         copy_index = 0;
         output = (u8 *)hit;
@@ -577,7 +577,7 @@ s32 func_15045384(Vec3f *position, f32 limitY, Game71820Hit *hit) {
     count = func_150A4FA0((s32)position->x, (s32)position->z);
     scan_index = 0;
     if (count > 0) {
-        Game71820Candidate *scan = D_800D3300;
+        Game71820Candidate *scan = groundHits;
 
         do {
             height = (f32)scan->height * 0.00390625f;
@@ -599,7 +599,7 @@ s32 func_15045384(Vec3f *position, f32 limitY, Game71820Hit *hit) {
         s32 updated_flags;
         s32 active;
 
-        candidate = &D_800D3300[best];
+        candidate = &groundHits[best];
         source = candidate->sources;
         offset = candidate->index;
         copy_index = 0;
@@ -639,7 +639,7 @@ s32 func_1504554C(Vec3f *position, f32 limitY, Game71820Hit *hit) {
     count = func_150A4FA0((s32)position->x, (s32)position->z);
     scan_index = 0;
     if (count > 0) {
-        Game71820Candidate *scan = D_800D3300;
+        Game71820Candidate *scan = groundHits;
 
         do {
             height = (f32)scan->height * 0.00390625f;
@@ -661,7 +661,7 @@ s32 func_1504554C(Vec3f *position, f32 limitY, Game71820Hit *hit) {
         s32 updated_flags;
         s32 active;
 
-        candidate = &D_800D3300[best];
+        candidate = &groundHits[best];
         source = candidate->sources;
         offset = candidate->index;
         copy_index = 0;
@@ -751,7 +751,7 @@ u8 func_15045880(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
     count = func_150A43E0((s32)position->x, (s32)position->z, *set, D_800D37E0);
     scan_index = 0;
     if (count > 0) {
-        Game71820Candidate *scan = D_800D3300;
+        Game71820Candidate *scan = groundHits;
         do {
             height = (f32)scan->height * 0.00390625f;
             if ((position->y <= height) && (height < hit->height)) {
@@ -772,7 +772,7 @@ u8 func_15045880(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
         s32 *materials;
         u32 surface_index;
 
-        candidate = &D_800D3300[best];
+        candidate = &groundHits[best];
         source = candidate->sources;
         offset = candidate->index;
         copy_index = 0;
@@ -825,7 +825,7 @@ u8 func_15045AE4(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
     count = func_150A43E0((s32)position->x, (s32)position->z, *set, D_800D37E0);
     scan_index = 0;
     if (count > 0) {
-        Game71820Candidate *scan = D_800D3300;
+        Game71820Candidate *scan = groundHits;
         do {
             height = (f32)scan->height * 0.00390625f;
             if ((height <= position->y) && (hit->height < height)) {
@@ -846,7 +846,7 @@ u8 func_15045AE4(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
         s32 *materials;
         u32 surface_index;
 
-        candidate = &D_800D3300[best];
+        candidate = &groundHits[best];
         source = candidate->sources;
         offset = candidate->index;
         copy_index = 0;
@@ -898,7 +898,7 @@ s32 func_15045D48(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
     count = func_150A43E0((s32)position->x, (s32)position->z, *set, D_800D3830);
     scan_index = 0;
     if (count > 0) {
-        Game71820Candidate *scan = D_800D3300;
+        Game71820Candidate *scan = groundHits;
         do {
             height = (f32)scan->height * 0.00390625f;
             if ((position->y <= height) && (height < hit->height)) {
@@ -919,7 +919,7 @@ s32 func_15045D48(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
         s32 offset;
         s32 *materials;
 
-        candidate = &D_800D3300[best];
+        candidate = &groundHits[best];
         source = candidate->sources;
         offset = candidate->index;
         copy_index = 0;
@@ -968,7 +968,7 @@ s32 func_15045F8C(Vec3f *position, f32 limitY, void *set, Game71820Hit *hit) {
     count = func_150A43E0((s32)position->x, (s32)position->z, *(s32 *)set, D_800D3830);
     scan_index = 0;
     if (count > 0) {
-        Game71820Candidate *scan = D_800D3300;
+        Game71820Candidate *scan = groundHits;
         do {
             height = (f32)scan->height * 0.00390625f;
             if ((height <= position->y) && (hit->height < height)) {
@@ -989,7 +989,7 @@ s32 func_15045F8C(Vec3f *position, f32 limitY, void *set, Game71820Hit *hit) {
         s32 offset;
         s32 *materials;
 
-        candidate = &D_800D3300[best];
+        candidate = &groundHits[best];
         source = candidate->sources;
         offset = candidate->index;
         copy_index = 0;

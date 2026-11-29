@@ -56,7 +56,7 @@ void func_151DD8C0(void);
 extern Game48FD0Queue D_800BE900;
 extern void *D_800BE990;
 extern u8 D_80084060[4];
-extern s8 D_8008FD90;
+extern s8 humanPlayerCount;
 extern u16 D_800BE700[4];
 extern u16 D_800BE708[4];
 extern u16 D_800BE710[4];
@@ -110,7 +110,7 @@ s32 func_1501BBB8(void) {
     }
     playerCount = 4;
     if (currentLevel != 0x1D) {
-        playerCount = D_8008FD90;
+        playerCount = humanPlayerCount;
     }
     for (channel = 0; channel != 4; channel++) {
         physical = D_80084060[channel];

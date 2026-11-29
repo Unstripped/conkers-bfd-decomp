@@ -34,8 +34,8 @@ void func_151A99D0(Game1D6E80Effect *effect) {
         Vec3f position;
 
         position.x = object->x_position;
-        if (D_800A8F74 < object->unk118) {
-            position.y = object->unk118 + 100.0f;
+        if (D_800A8F74 < object->groundY) {
+            position.y = object->groundY + 100.0f;
         } else {
             position.y = object->y_position + 150.0f;
         }
@@ -60,7 +60,7 @@ void func_151A9AA4(Game1D6E80Effect *effect) {
         f32 height;
 
         position.x = object->x_position;
-        height = object->unk118;
+        height = object->groundY;
         if (D_800A8F78 < height) {
             position.y = height + 100.0f;
         } else {
@@ -87,7 +87,7 @@ void func_151A9BA0(Game1D6E80Effect *effect) {
         f32 height;
 
         position.x = object->x_position;
-        height = object->unk118;
+        height = object->groundY;
         if (D_800A8F7C < height) {
             position.y = height + 100.0f;
         } else {
@@ -112,8 +112,8 @@ void func_151A9CA0(Game1D6E80Effect *effect) {
     object = effect->object;
     if ((*(u8 **)((u8 *)object + 0x31C) == 0) || (*(u8 *)(*(u8 **)((u8 *)object + 0x31C) + 0x95) == 0)) {
         position.x = object->x_position;
-        if (D_800A8F80 < object->unk118) {
-            position.y = object->unk118 + 100.0f;
+        if (D_800A8F80 < object->groundY) {
+            position.y = object->groundY + 100.0f;
         } else {
             position.y = object->y_position + 150.0f;
         }
@@ -140,7 +140,7 @@ void func_151A9DC0(Game1D6E80Effect *effect) {
         f32 height;
 
         position.x = object->x_position;
-        height = object->unk118;
+        height = object->groundY;
         if (D_800A8F84 < height) {
             position.y = height + 100.0f;
         } else {
@@ -166,7 +166,7 @@ void func_151A9EC0(Game1D6E80Effect *effect) {
         f32 height;
 
         position.x = object->x_position;
-        height = object->unk118;
+        height = object->groundY;
         if (D_800A8F88 < height) {
             position.y = height + 100.0f;
         } else {
@@ -193,8 +193,8 @@ void func_151A9FC8(Game1D6E80Effect *effect) {
         Vec3f position;
 
         position.x = object->x_position;
-        if (D_800A8F8C < object->unk118) {
-            position.y = object->unk118 + 100.0f;
+        if (D_800A8F8C < object->groundY) {
+            position.y = object->groundY + 100.0f;
         } else {
             position.y = object->y_position + 150.0f;
         }
@@ -216,8 +216,8 @@ void func_151AA09C(Game1D6E80Effect *effect) {
         Vec3f position;
 
         position.x = object->x_position;
-        if (D_800A8F90 < object->unk118) {
-            position.y = object->unk118 + 100.0f;
+        if (D_800A8F90 < object->groundY) {
+            position.y = object->groundY + 100.0f;
         } else {
             position.y = object->y_position + 150.0f;
         }
@@ -878,7 +878,7 @@ void func_151AB1C4(Game1D6E80Effect *effect) {
         f32 height;
 
         position.x = object->x_position;
-        height = object->unk118;
+        height = object->groundY;
         if (D_800A8FEC < height) {
             position.y = height + 100.0f;
         } else {

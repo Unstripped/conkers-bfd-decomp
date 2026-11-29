@@ -97,7 +97,7 @@ extern f32 D_800A3700;
 extern f32 D_800A3704;
 extern f32 D_800A3708;
 extern f32 D_800A370C;
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern f32 frameDelta;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1512D980 CURRENT (2045) */
@@ -175,7 +175,7 @@ void func_1512D980(void *arg0) {
             } else {
                 func_1512D6F0(arg0);
             }
-            var_ft3 = (f32)(u32)D_800BE9A0;
+            var_ft3 = (f32)(u32)frameSteps;
             *(f32 *)((u8 *)temp_s0 + 0x28) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x28) + var_ft3);
             return;
         }

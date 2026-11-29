@@ -288,7 +288,7 @@ Gfx *func_15142B7C(Gfx *, s32, s32);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 extern u8 D_80090CD4[];
 extern s32 renderModePresets[][2];
-extern s32 D_800D2C9C;
+extern s32 textureLutMode;
 
 Gfx *func_151B6928(Game1B6420Actor *arg0, Gfx *arg1, s16 arg2) {
     Vtx_t *vtx;
@@ -319,7 +319,7 @@ Gfx *func_151B6928(Game1B6420Actor *arg0, Gfx *arg1, s16 arg2) {
             arg1 = func_15142C10(arg1, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
             arg1 = func_1513F4E4(arg1, 0x4E, &flag);
             arg1 = func_15142B7C(arg1, 0x200005, 0x1F0600);
-            arg1 = func_15142FBC(arg1, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
+            arg1 = func_15142FBC(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
             if (arg0->flags & 2) {
                 index = arg0->tail - 1;
                 if (index < 0) {
@@ -924,7 +924,7 @@ Gfx *func_151B7C38(Game1E37D0RingObject *arg0, Gfx *arg1, s16 arg2) {
     arg1 = (Gfx *)func_15142E24((s32)arg1, (s32)D_80091100, 0, 0, 0, 0, 0x78, 0, 0, &flag, 3);
     arg1 = func_15142B7C(arg1, 0x200005, 0x1F0600);
     arg1 = func_1513F4E4(arg1, 0x56, &flag);
-    arg1 = func_15142FBC(arg1, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
+    arg1 = func_15142FBC(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
     previous = arg0->head - 1;
     if (previous < 0) {
         previous = arg0->capacity - 1;

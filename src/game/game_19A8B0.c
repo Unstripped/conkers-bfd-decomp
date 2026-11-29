@@ -50,7 +50,7 @@ void func_1516D4E8(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 a
 
 s32 func_151EF610();
 
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern u8 D_800DD2A0[4];
 extern u8 D_800DD2A1;
 extern u8 D_800DD2A2;
@@ -62,7 +62,7 @@ void func_1516D400(void) {
 
     for (i = 0; i < 4; i++) {
         if (D_800DD2A0[i] < 0xFF) {
-            v = D_800DD2A0[i] + D_800BE9A0;
+            v = D_800DD2A0[i] + frameSteps;
             if (v >= 0x100) {
                 v = 0xFF;
             }
@@ -169,7 +169,7 @@ typedef struct Game19A8B0Sprite {
 } Game19A8B0Sprite;
 
 extern Game19A8B0Resource *D_8008CA4C[];
-extern s32 D_800D2C9C;
+extern s32 textureLutMode;
 extern u8 D_800D2DA8;
 extern u8 D_800D2DA9;
 extern u8 D_800D2DAA;
@@ -219,7 +219,7 @@ Game19A8B0Command *func_1516D738(Game19A8B0Command *arg0, Game19A8B0Motion *arg1
             { Game19A8B0Command *command = arg0++; command->word0 = 0xFC30B5FF; command->word1 = 0x5FFEFE38; }
         }
     }
-    arg0 = func_15142FBC(arg0, local.renderFlags | D_800D2C9C | 0x2C00, 0x5049DC, (u8 *)&local.sync);
+    arg0 = func_15142FBC(arg0, local.renderFlags | textureLutMode | 0x2C00, 0x5049DC, (u8 *)&local.sync);
     local.sprite.x = arg1->x;
     local.sprite.y = arg1->y;
     local.sprite.z = arg1->z;

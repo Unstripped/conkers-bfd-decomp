@@ -393,7 +393,7 @@ void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, 
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, u8 *, u8, u8 *, u8, s16, f32 *, u8, s32);
 extern s32 renderModePresets[][2];
-extern s32 D_800D2C9C;
+extern s32 textureLutMode;
 
 Gfx *effectDrawEmbeddedQuad(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) {
     s32 *blendMode;
@@ -438,7 +438,7 @@ Gfx *effectDrawEmbeddedQuad(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) 
         gdl = func_15142CF0(gdl, 0, 0, red, green, blue, alpha, &changed);
         gdl = func_1513F4E4(gdl, combineMode, &changed);
         blendMode = renderModePresets[renderMode];
-        gdl = func_15142FBC(gdl, ((owner->texture == 255) ? 0 : D_800D2C9C) | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20,
+        gdl = func_15142FBC(gdl, ((owner->texture == 255) ? 0 : textureLutMode) | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20,
                            blendMode[0] | blendMode[1], &changed);
         gSPVertex(gdl++, owner->vertices, 4, 0);
         gSP1Triangle(gdl++, 0, 1, 2, 0);
@@ -787,7 +787,7 @@ Gfx *effectDrawGeneratedQuad(Gfx *gdl, R169510Quad *owner, s16 viewport) {
         gdl = func_1513F4E4(gdl, combineMode, &changed);
         mode = (owner->flags & 0x20000000) ? 0x100000 : 0;
         renderFlags = mode | 0x80000;
-        gdl = func_15142FBC(gdl, ((owner->texture == 255) ? 0 : D_800D2C9C) | renderFlags | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[renderMode][0] | renderModePresets[renderMode][1], &changed);
+        gdl = func_15142FBC(gdl, ((owner->texture == 255) ? 0 : textureLutMode) | renderFlags | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[renderMode][0] | renderModePresets[renderMode][1], &changed);
         gSPVertex(gdl++, vertices, 4, 0);
         gSP2Triangles(gdl++, 0, 1, 2, 0, 0, 2, 3, 0);
     }
@@ -1006,7 +1006,7 @@ void *func_1513E83C(Game169510ScaledOwner *owner, s16 viewport) {
     return result;
 }
 
-extern f32 D_800DD1D8[], D_800DD1E8[];
+extern f32 cameraAngleSine[], cameraAngleCosine[];
 
 void *func_1513EAD8(void *owner, s32 flip, s16 viewport) {
     Game169510ScaledVertex *vertices;
@@ -1025,8 +1025,8 @@ void *func_1513EAD8(void *owner, s32 flip, s16 viewport) {
     } else {
         return 0;
     }
-    directionZ = D_800DD1D8[viewport] * ((Game169510ScaledOwner *)owner)->width;
-    directionX = D_800DD1E8[viewport] * ((Game169510ScaledOwner *)owner)->width;
+    directionZ = cameraAngleSine[viewport] * ((Game169510ScaledOwner *)owner)->width;
+    directionX = cameraAngleCosine[viewport] * ((Game169510ScaledOwner *)owner)->width;
     heightScale = ((Game169510ScaledOwner *)owner)->sy * ((Game169510ScaledOwner *)owner)->height;
     heightDelta = ((Game169510ScaledOwner *)owner)->height - heightScale;
     vertices[0].flag = 0;
@@ -1165,8 +1165,8 @@ void *func_1513F114(Game169510ScaledOwner *owner, s16 arg1) {
         return NULL;
     }
     width = owner->height;
-    directionZ = D_800DD1D8[arg1];
-    directionX = D_800DD1E8[arg1];
+    directionZ = cameraAngleSine[arg1];
+    directionX = cameraAngleCosine[arg1];
     lower = -(owner->sy * width);
     upper = width + lower;
     cosine = -1.0f;

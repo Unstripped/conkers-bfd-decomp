@@ -74,7 +74,7 @@ extern s32 renderModePresets[][2];
 extern f32 D_800AA400[];
 extern f32 D_800AA40C[];
 extern u8 drawBufferIndex;
-extern s32 D_800D2C9C;
+extern s32 textureLutMode;
 
 Gfx *func_151B5328(Gfx *gdl, u8 *arg1, s16 arg2) {
     Game1E26F0State *state;
@@ -120,7 +120,7 @@ Gfx *func_151B5328(Gfx *gdl, u8 *arg1, s16 arg2) {
         gdl = func_15142C10(gdl, 0xFF, 0xFF, 0xFF, 0xFF, &changed);
         gdl = func_15142CF0(gdl, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, &changed);
         gdl = func_1513F4E4(gdl, 0x2E, &changed);
-        gdl = func_15142FBC(gdl, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[5][0] | renderModePresets[5][1], &changed);
+        gdl = func_15142FBC(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[5][0] | renderModePresets[5][1], &changed);
         dir.x = end.x - start.x;
         dir.y = end.y - start.y;
         dir.z = end.z - start.z;

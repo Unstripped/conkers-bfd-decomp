@@ -269,12 +269,12 @@ s32 func_15082A44(void *, s32, s32, s32, s32);
 extern s8 playerActorCount;
 extern f32 D_8009CC30, D_8009CC34, D_8009CC38, D_8009CC3C;
 extern s32 renderViews;
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern u8 *D_800D210C;
 extern s16 *D_800D2110;
 extern u8 D_800D2138[];
 extern u8 D_800D9C10[];
-extern u8 *D_800D20FC;
+extern u8 *actorDescriptors;
 extern s32 maxPlayerIndex;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150825C0 CURRENT (1876) */
@@ -299,7 +299,7 @@ s32 func_150825C0(s32 arg0, s32 arg1) {
         return 0;
     }
     offset = arg0 * 0x30;
-    record = D_800D20FC + offset;
+    record = actorDescriptors + offset;
     if (record[2] == 1) {
         return 0;
     }
@@ -310,7 +310,7 @@ s32 func_150825C0(s32 arg0, s32 arg1) {
     timer = (u16 *)D_800D2110 + arg0;
     remaining = *timer;
     if (remaining != 0) {
-        decrement = D_800BE9A0;
+        decrement = frameSteps;
         if (decrement >= remaining) {
             *timer = 0;
             return 0;
@@ -369,7 +369,7 @@ advance_actor:
         if (maxPlayerIndex >= 0) {
             matrix = D_800D9C10;
             do {
-                record = D_800D20FC + offset;
+                record = actorDescriptors + offset;
                 if (func_150A6360((void *)(objectOffset + renderViews), matrix,
                         (f32)*(s16 *)(record + 6),
                         (f32)(*(s16 *)(record + 8) + 150),
@@ -386,7 +386,7 @@ advance_actor:
             return 0;
         }
     }
-    return func_15082A44(offset + D_800D20FC, arg0, 0, 0, 0);
+    return func_15082A44(offset + actorDescriptors, arg0, 0, 0, 0);
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150825C0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_AEB40/func_150825C0.s")
@@ -555,7 +555,7 @@ typedef struct {
     u8 pad5[3];
 } GameAEB40EntryList;
 
-extern GameAEB40EntryList D_80086CC4[];
+extern GameAEB40EntryList actionLists[];
 s32 func_15083AC8(s32, u8, u8, s32, s32, s32, s32, s32, f32);
 s32 func_15030AF4(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
 
@@ -567,8 +567,8 @@ s32 func_15083568(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
 
     arg1 -= 1;
     result = 0;
-    entries = D_80086CC4[arg1].entries;
-    for (index = 0; index < D_80086CC4[arg1].count; index++) {
+    entries = actionLists[arg1].entries;
+    for (index = 0; index < actionLists[arg1].count; index++) {
         entry = entries + index * 0x10;
         if (entry[3] == 0) {
             result = func_15083AC8(arg0, entry[1], entry[0], 0,
@@ -602,7 +602,7 @@ void func_150836CC(void *arg0, s32 arg1) {
 
     func_150302F0(arg0, arg1);
     arg1 -= 1;
-    temp_s2 = &D_80086CC4[arg1];
+    temp_s2 = &actionLists[arg1];
     first = (s32)temp_s2->entries;
     var_s1 = 0;
     if ((s32)temp_s2->count > 0) {
@@ -828,7 +828,6 @@ s32 func_15083AC8(s32 arg0, u8 arg1, u8 arg2, s32 arg3,
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15083AC8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_AEB40/func_15083AC8.s")
-extern u8 *D_800D20FC;
 extern u8 D_800D2100;
 
 s32 func_15083DA0(void) {
@@ -840,7 +839,7 @@ s32 func_15083DA0(void) {
     var_v0 = 0;
     if ((s32) D_800D2100 > 0) {
         do {
-            if (var_v1 == *(u8 *)((s32)D_800D20FC + (var_v0 * 0x30) + 0x28)) {
+            if (var_v1 == *(u8 *)((s32)actorDescriptors + (var_v0 * 0x30) + 0x28)) {
                 var_v1 += 1;
                 var_v0 = 0;
             }
@@ -865,8 +864,8 @@ s32 func_15083E0C(u8 arg0) {
         return -1;
     }
     for (i = 0; i < D_800D2100; i++) {
-        if (((GameAEB40Slot *)D_800D20FC)[i].id == arg0) {
-            return (i + (GameAEB40Slot *)D_800D20FC) - (GameAEB40Slot *)D_800D20FC;
+        if (((GameAEB40Slot *)actorDescriptors)[i].id == arg0) {
+            return (i + (GameAEB40Slot *)actorDescriptors) - (GameAEB40Slot *)actorDescriptors;
         }
     }
     return -1;
@@ -916,7 +915,7 @@ void func_10004074(s32);
 void func_10023A10(void *, void *, s32);
 extern u8 D_800C57A0[];
 extern u8 D_800CC0E8[];
-extern void *D_800D19A0[];
+extern void *modelStreamBase[];
 extern u8 D_800D1F80[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15084044 CURRENT (1934) */
@@ -951,7 +950,7 @@ s32 func_15084044(void *arg0, s32 arg1) {
         mode = 2;
     }
     resource = *(void **)(pair + 0x28C);
-    shared = &D_800D19A0[model];
+    shared = &modelStreamBase[model];
     if ((resource != 0) && (*(void **)(pair + 0x290) != 0)) {
         return 0;
     }
@@ -1059,7 +1058,6 @@ void func_1508434C(GameAEB40State *arg0) {
     }
 }
 void func_100043B4(s32, s32);
-extern void *D_800D19A0[];
 extern u8 D_800D1F80[];
 
 void func_150843AC(GameAEB40State *arg0, s32 arg1) {
@@ -1075,7 +1073,7 @@ void func_150843AC(GameAEB40State *arg0, s32 arg1) {
             if (resource == 0) {
                 continue;
             }
-            if (resource != (s32)D_800D19A0[resource_index]) {
+            if (resource != (s32)modelStreamBase[resource_index]) {
                 func_100043B4(resource, 3);
             } else {
                 D_800D1F80[resource_index] -= 1;
@@ -1150,7 +1148,7 @@ void func_15084558(GameAEB40State *arg0) {
     void *resource;
 
     model = arg0->pad0[4];
-    if (model != 0xFF && D_800D19A0[model] != NULL) {
+    if (model != 0xFF && modelStreamBase[model] != NULL) {
         count = arg0->field_2C9;
         list = arg0->field_2C4;
         func_1508434C(arg0);
@@ -1200,7 +1198,7 @@ void func_15084558(GameAEB40State *arg0) {
                 }
             }
             if (freeShared) {
-                if (D_800D19A0[list[i]] != NULL) {
+                if (modelStreamBase[list[i]] != NULL) {
                     if (D_800C5C08[model] != 0) {
                         func_10004074(D_800C5C08[model]);
                         D_800C5C08[model] = 0;
@@ -1272,13 +1270,13 @@ void func_15084A18(void) {
         if (D_800D2040[i] == 0xFF || D_800D2040[i] == 0) {
             continue;
         }
-        if (D_800D2040[i] == 1 && D_800D19A0[i] != NULL && D_800C5C08[i] == 0) {
+        if (D_800D2040[i] == 1 && modelStreamBase[i] != NULL && D_800C5C08[i] == 0) {
             for (n = 0; n < 0x19; n++) {
                 actor = (GameAEB40State *)((u8 *)&actors + n * 0x32C);
                 if (*(s32 *)actor != 0) {
                     for (j = 0; j < actor->field_2C9; j++) {
                         for (k = 0; k < 2; k++) {
-                            if (((void *(*)[2])((u8 *)actor + 0x28C))[j][k] == D_800D19A0[i]) {
+                            if (((void *(*)[2])((u8 *)actor + 0x28C))[j][k] == modelStreamBase[i]) {
                                 ((void *(*)[2])((u8 *)actor + 0x28C))[j][k] = NULL;
                             }
                         }
@@ -1294,9 +1292,9 @@ void func_15084A18(void) {
                     func_1510D720(*(s32 *)(entry + k * 0xC + 4));
                 }
             }
-            func_10004074((s32)((u8 *)D_800D19A0[i] - 0x38));
+            func_10004074((s32)((u8 *)modelStreamBase[i] - 0x38));
             D_800D1F80[i] = 0;
-            D_800D19A0[i] = NULL;
+            modelStreamBase[i] = NULL;
         }
         D_800D2040[i]--;
     }

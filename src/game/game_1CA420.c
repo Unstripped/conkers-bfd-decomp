@@ -482,9 +482,9 @@ Gfx *func_15142B7C(Gfx *, s32, s32);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 extern u8 D_80090CD4[];
-extern s32 D_800D2C9C;
-extern f32 D_800DD1D8[];
-extern f32 D_800DD1E8[];
+extern s32 textureLutMode;
+extern f32 cameraAngleSine[];
+extern f32 cameraAngleCosine[];
 
 Gfx *func_1519D9F4(Game1CA420Trail *arg0, Gfx *arg1, s16 arg2) {
     Game1CA420Vertex *vtx;
@@ -552,7 +552,7 @@ Gfx *func_1519D9F4(Game1CA420Trail *arg0, Gfx *arg1, s16 arg2) {
             arg1 = func_15142C10(arg1, data->field40, data->field40, data->field40, 0xFF, &flag);
             arg1 = func_1513F4E4(arg1, 6, &flag);
             arg1 = func_15142B7C(arg1, 1, 0x160600);
-            arg1 = func_15142FBC(arg1, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
+            arg1 = func_15142FBC(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
             if (arg0->flags & 2) {
                 index = arg0->tail - 1;
                 if (index < 0) {
@@ -560,8 +560,8 @@ Gfx *func_1519D9F4(Game1CA420Trail *arg0, Gfx *arg1, s16 arg2) {
                 }
                 position = arg0->current;
                 previousShade = particles[index].shade;
-                previousWidthX = particles[index].angle * D_800DD1E8[arg2];
-                previousWidthZ = particles[index].angle * D_800DD1D8[arg2];
+                previousWidthX = particles[index].angle * cameraAngleCosine[arg2];
+                previousWidthZ = particles[index].angle * cameraAngleSine[arg2];
                 previousAlpha = (particles[index].fade * particles[index].active) >> 8;
             } else {
                 previous = arg0->tail - 1;
@@ -573,16 +573,16 @@ Gfx *func_1519D9F4(Game1CA420Trail *arg0, Gfx *arg1, s16 arg2) {
                     index = arg0->capacity - 1;
                 }
                 position = particles[previous].position;
-                previousWidthX = particles[previous].angle * D_800DD1E8[arg2];
+                previousWidthX = particles[previous].angle * cameraAngleCosine[arg2];
                 previousShade = particles[previous].shade;
-                previousWidthZ = particles[previous].angle * D_800DD1D8[arg2];
+                previousWidthZ = particles[previous].angle * cameraAngleSine[arg2];
                 previousAlpha = (particles[previous].fade * particles[previous].active) >> 8;
             }
             next = particles[index].position;
             alpha = (particles[index].fade * particles[index].active) >> 8;
             shade = particles[index].shade;
-            widthX = particles[index].angle * D_800DD1E8[arg2];
-            widthZ = particles[index].angle * D_800DD1D8[arg2];
+            widthX = particles[index].angle * cameraAngleCosine[arg2];
+            widthZ = particles[index].angle * cameraAngleSine[arg2];
             vtx->x = position.x + previousWidthX;
             vtx->y = position.y;
             vtx->z = position.z - previousWidthZ;
@@ -648,9 +648,9 @@ Gfx *func_1519D9F4(Game1CA420Trail *arg0, Gfx *arg1, s16 arg2) {
                     position = particles[previous].position;
                     next = particles[index].position;
                     alpha = (particles[index].fade * particles[index].active) >> 8;
-                    widthX = particles[index].angle * D_800DD1E8[arg2];
+                    widthX = particles[index].angle * cameraAngleCosine[arg2];
                     shade = particles[index].shade;
-                    widthZ = particles[index].angle * D_800DD1D8[arg2];
+                    widthZ = particles[index].angle * cameraAngleSine[arg2];
                 }
             } while (previous != arg0->head);
         }

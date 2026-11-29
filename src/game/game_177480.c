@@ -13,8 +13,8 @@
 
 void *func_10022EC0(void *, const void *, u32);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-extern f32 D_800DD1D8[];
-extern f32 D_800DD1E8[];
+extern f32 cameraAngleSine[];
+extern f32 cameraAngleCosine[];
 
 typedef struct Game177480Vertex {
     s16 x, y, z, flag;
@@ -48,8 +48,8 @@ void *func_15149FD0(Game177480Owner *arg0, s16 arg1) {
     } else {
         return 0;
     }
-    offsetZ = D_800DD1D8[arg1] * arg0->scale;
-    offsetX = D_800DD1E8[arg1] * arg0->scale;
+    offsetZ = cameraAngleSine[arg1] * arg0->scale;
+    offsetX = cameraAngleCosine[arg1] * arg0->scale;
     vertices[0].flag = 0;
     vertices[1].flag = 0;
     vertices[2].flag = 0;

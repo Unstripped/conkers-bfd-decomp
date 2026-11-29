@@ -33,7 +33,7 @@ s32 func_1503D774(s32, void *);
 s32 func_1503D660(s32, s32);
 void func_1503DD1C(s32);
 void func_10004074(void *);
-extern s32 D_800D19A0[];
+extern s32 modelStreamBase[];
 extern void *D_800C4020[];
 extern u32 **D_800C4488[];
 extern u32 *D_800C48F0[];
@@ -67,14 +67,14 @@ s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadText
         return 0;
     }
     result = 0;
-    if (D_800D19A0[modelIndex] != 0) {
+    if (modelStreamBase[modelIndex] != 0) {
         return 0;
     }
     hdr = (M6A3D0ModelHeader *)func_1502B6BC(&size, 7, 0, 2, 1, modelIndex);
     if (hdr == NULL) {
         return 1;
     }
-    D_800D19A0[modelIndex] = (s32)hdr + 0x38;
+    modelStreamBase[modelIndex] = (s32)hdr + 0x38;
     D_800C4020[modelIndex] = hdr->unk0;
     D_800C4488[modelIndex] = hdr->unk8;
     D_800C48F0[modelIndex] = hdr->unk28;
@@ -132,9 +132,9 @@ s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadText
             func_10004074((void *)D_800C6070[modelIndex]);
             D_800C6070[modelIndex] = 0;
         }
-        if (D_800D19A0[modelIndex] != 0) {
-            func_10004074((void *)(D_800D19A0[modelIndex] - 0x38));
-            D_800D19A0[modelIndex] = 0;
+        if (modelStreamBase[modelIndex] != 0) {
+            func_10004074((void *)(modelStreamBase[modelIndex] - 0x38));
+            modelStreamBase[modelIndex] = 0;
         }
     }
     return result;
@@ -309,7 +309,6 @@ s32 func_1503D774(s32 modelIndex, void *arg1) {
     return 0;
 }
 void *func_10003C40(s32, s32, s32, s32);
-extern s32 D_800D19A0[];
 
 s32 func_1503D804(s32 arg0) {
     s32 count;
@@ -329,7 +328,7 @@ s32 func_1503D804(s32 arg0) {
     if (D_800C6360[arg0] != 0) {
         return 0;
     }
-    source = (u8 *)D_800D19A0[arg0];
+    source = (u8 *)modelStreamBase[arg0];
     if (selected != -1) {
         source += *(s32 *)((u8 *)D_800C4020[arg0] + selected * 4) * 0x10;
     }
@@ -384,7 +383,7 @@ s32 func_1503DA3C(s32 modelIndex, s32 index) {
     u8 value;
     u32 header;
 
-    streamAddress = D_800D19A0[modelIndex];
+    streamAddress = modelStreamBase[modelIndex];
     header = (u32)streamAddress - 0x38U;
     if (streamAddress == 0) {
         return 0xFF;
@@ -412,7 +411,7 @@ s32 func_1503DA9C(u8 *actor, s32 modelIndex, s32 arg2, s32 loadTextures) {
     u32 *dl;
 
     node = *(u8 **)(actor + 0x144);
-    if (D_800D19A0[modelIndex] == 0) {
+    if (modelStreamBase[modelIndex] == 0) {
         result = modelLoadBank01Resources(modelIndex, 0, node, loadTextures, actor[0xAC]);
     } else {
         result = 0;

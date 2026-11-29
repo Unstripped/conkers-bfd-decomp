@@ -110,7 +110,7 @@ extern u8 D_8009DEB0[];
 extern u8 D_8009DEB4[];
 extern u8 D_8009DEB8[];
 extern u8 D_8009DEBC[];
-extern s32 D_800D2C9C;
+extern s32 textureLutMode;
 
 s32 func_150950D4(Gfx *arg0, GameC2350Output *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     s32 width;
@@ -177,9 +177,9 @@ s32 func_150950D4(Gfx *arg0, GameC2350Output *arg1, s32 arg2, s32 arg3, s32 arg4
         gDPSetTextureImage(arg0++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, D_800D2CA0 + (arg1->field_4 * arg1->field_6 * bits) / 8);
         gDPLoadSync(arg0++);
         gDPLoadTLUTCmd(arg0++, G_TX_LOADTILE - 1, count);
-        D_800D2C9C = 0x8000;
+        textureLutMode = 0x8000;
     } else {
-        D_800D2C9C = 0;
+        textureLutMode = 0;
     }
     return (s32)arg0;
 }

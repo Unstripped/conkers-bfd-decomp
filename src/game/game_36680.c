@@ -751,31 +751,31 @@ u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
     if (recordIndex >= levelSettings->count - 1) {
         return levelSettings->count - 1;
     }
-    D_800DDD18[recordIndex].x = posX;
-    D_800DDD18[recordIndex].y = posY;
-    D_800DDD18[recordIndex].z = posZ;
+    recordTable[recordIndex].x = posX;
+    recordTable[recordIndex].y = posY;
+    recordTable[recordIndex].z = posZ;
     if (slotFrameCount[slot] >= 2) {
         if ((1 << slot) & D_800DDC00) {
-            D_800DDD18[recordIndex].frame = (slot << 2) + (arg8 & 1);
+            recordTable[recordIndex].frame = (slot << 2) + (arg8 & 1);
         } else {
-            D_800DDD18[recordIndex].frame = (recordIndex & 3) + (slot << 2);
+            recordTable[recordIndex].frame = (recordIndex & 3) + (slot << 2);
         }
     } else {
-        D_800DDD18[recordIndex].frame = 0x3C;
+        recordTable[recordIndex].frame = 0x3C;
     }
-    D_800DDD18[recordIndex].type = (typeBits << 5) | slot;
-    D_800DDD18[recordIndex].alpha = alpha;
-    D_800DDD18[recordIndex].resource = D_800DDBC0[slot];
+    recordTable[recordIndex].type = (typeBits << 5) | slot;
+    recordTable[recordIndex].alpha = alpha;
+    recordTable[recordIndex].resource = D_800DDBC0[slot];
     if (jitter != 0) {
         scale = func_151EF610() % jitter + jitter - jitter + 0x100; // FAKE: no-op + arg6 - arg6 renumbers the sum so uopt keeps the target's operand order and registers (natural form 143, no variants.py recipe below 149)
-        D_800DDD18[recordIndex].scaleX = (D_800BE438[slot][0] * scale) >> 10;
+        recordTable[recordIndex].scaleX = (D_800BE438[slot][0] * scale) >> 10;
         if (recordResourceInfo[D_800DDBC0[slot]].flags & 4) {
             scale = scale + (func_151EF610() % jitter) * 4;
         }
-        D_800DDD18[recordIndex].scaleY = (D_800BE438[slot][1] * scale) >> 10;
+        recordTable[recordIndex].scaleY = (D_800BE438[slot][1] * scale) >> 10;
     } else {
-        D_800DDD18[recordIndex].scaleX = D_800BE438[slot][0] >> 2;
-        D_800DDD18[recordIndex].scaleY = D_800BE438[slot][1] >> 2;
+        recordTable[recordIndex].scaleX = D_800BE438[slot][0] >> 2;
+        recordTable[recordIndex].scaleY = D_800BE438[slot][1] >> 2;
     }
     return recordIndex + 1;
 }
@@ -1004,7 +1004,7 @@ void func_1500BEC0(void) {
             func_1500AD84(i, choice->id, choice->flags);
             choice++;
         }
-        D_800DDD18 = func_10003C40(levelSettings->count * 14, 1, 2, 0);
+        recordTable = func_10003C40(levelSettings->count * 14, 1, 2, 0);
         func_1510F800(0);
         if (D_800DBE5C != 0) {
             for (i = 0; i < D_800DBE4C; i++) {
@@ -1020,7 +1020,7 @@ void func_1500BEC0(void) {
             }
         }
         for (i = 0; i < D_800DDD20; i++) {
-            D_800DDD18[i].padB = 0;
+            recordTable[i].padB = 0;
         }
         D_8008CEB4 = 0;
         func_1517B89C(0, D_800DDD20 - 1);

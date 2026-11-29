@@ -215,7 +215,7 @@ s32 func_151EF610(void);
 void func_1511490C(void *, void *);
 extern f32 D_800A1128;
 extern u8 drawBufferIndex;
-extern u8 D_800D3300[];
+extern u8 groundHits[];
 extern s32 placedObjectCount, placedObjects;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150E4928 CURRENT (3705) */
@@ -264,7 +264,7 @@ void func_150E4928(GameE4928State *arg0) {
                 hits--;
                 attempts = 0;
                 if (hits + 1 != 0) {
-                    scan = hits * 0x10 + (u32)D_800D3300;
+                    scan = hits * 0x10 + (u32)groundHits;
                     do {
                         recordHeight = *(s32 *)scan;
                         if (bestHeight < recordHeight) {

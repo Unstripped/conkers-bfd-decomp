@@ -78,12 +78,12 @@ extern u8 D_8003A5E8[];
 extern OSMesgQueue D_8003B1E8;
 extern s32 maxPlayerIndex;
 extern u8 D_800BE617, drawBufferIndex, D_800BEBA0;
-extern Gfx *D_800BE9C8[], *D_800BE9D8[];
+extern Gfx *gfxListBuffers[], *D_800BE9D8[];
 extern Gfx *gfxListCursor;
 extern OSMesgQueue D_800BEA10;
 extern u8 D_800BEA68[][0x20];
 extern s16 D_800BEAA8;
-extern Game1C880Task *D_800BEAD4, D_800BEAD8[];
+extern Game1C880Task *gfxTask, D_800BEAD8[];
 extern u8 D_800CBE10[];
 extern u8 *D_800BEB9C;
 extern u8 *D_800BEAD0;
@@ -98,17 +98,17 @@ void func_1501C880(s32 arg0, s32 swapBuffers) {
     s32 limit;
     Gfx *base;
 
-    capacity = D_800BE9C8[1] - D_800BE9C8[0];
-    D_800BEAD4 = D_800BEAD8 + drawBufferIndex;
-    D_800BEAD4->next = NULL;
-    base = *(D_800BE9C8 + drawBufferIndex);
+    capacity = gfxListBuffers[1] - gfxListBuffers[0];
+    gfxTask = D_800BEAD8 + drawBufferIndex;
+    gfxTask->next = NULL;
+    base = *(gfxListBuffers + drawBufferIndex);
     used = gfxListCursor - base;
     if (used < 0 || capacity < used) {
         func_1501A39C();
         gfxListCursor = *(D_800BE9D8 + drawBufferIndex);
         { Gfx *packet = gfxListCursor++; packet->words.w0 = 0xE9000000; packet->words.w1 = 0; }
         { Gfx *packet = gfxListCursor++; packet->words.w0 = 0xDF000000; packet->words.w1 = 0; }
-        base = *(D_800BE9C8 + drawBufferIndex);
+        base = *(gfxListBuffers + drawBufferIndex);
         used = gfxListCursor - base;
     }
     limit = capacity - 0x190;
@@ -116,40 +116,40 @@ void func_1501C880(s32 arg0, s32 swapBuffers) {
         gfxListCursor = (Gfx *)((s32)base + (limit << 3));
         { Gfx *packet = gfxListCursor++; packet->words.w0 = 0xE9000000; packet->words.w1 = 0; }
         { Gfx *packet = gfxListCursor++; packet->words.w0 = 0xDF000000; packet->words.w1 = 0; }
-        base = *(D_800BE9C8 + drawBufferIndex);
+        base = *(gfxListBuffers + drawBufferIndex);
     }
-    D_800BEAD4->task.t.data_ptr = (u64 *)base;
-    D_800BEAD4->task.t.data_size = (gfxListCursor - *(D_800BE9C8 + drawBufferIndex)) * 8;
+    gfxTask->task.t.data_ptr = (u64 *)base;
+    gfxTask->task.t.data_size = (gfxListCursor - *(gfxListBuffers + drawBufferIndex)) * 8;
     func_1501CC3C();
-    D_800BEAD4->task.t.type = 1;
-    D_800BEAD4->task.t.flags = 4;
-    D_800BEAD4->task.t.ucode_boot = (u64 *)D_100290D0;
-    D_800BEAD4->task.t.ucode_boot_size = D_100291A0 - D_100290D0;
+    gfxTask->task.t.type = 1;
+    gfxTask->task.t.flags = 4;
+    gfxTask->task.t.ucode_boot = (u64 *)D_100290D0;
+    gfxTask->task.t.ucode_boot_size = D_100291A0 - D_100290D0;
     if (D_800BEBA0 != 0) {
-        D_800BEAD4->task.t.ucode = (u64 *)D_800C1060;
-        D_800BEAD4->task.t.ucode_data = (u64 *)D_800BEB9C;
+        gfxTask->task.t.ucode = (u64 *)D_800C1060;
+        gfxTask->task.t.ucode_data = (u64 *)D_800BEB9C;
     } else {
-        D_800BEAD4->task.t.ucode = (u64 *)D_800BEBB0;
-        D_800BEAD4->task.t.ucode_data = (u64 *)D_800BEAD0;
+        gfxTask->task.t.ucode = (u64 *)D_800BEBB0;
+        gfxTask->task.t.ucode_data = (u64 *)D_800BEAD0;
     }
-    D_800BEAD4->task.t.ucode_data_size = 0x800;
-    D_800BEAD4->task.t.dram_stack = (u64 *)D_800CBE10;
-    D_800BEAD4->task.t.dram_stack_size = 0x400;
-    D_800BEAD4->task.t.output_buff = D_80038090;
-    D_800BEAD4->task.t.output_buff_size = D_80038094;
-    D_800BEAD4->task.t.yield_data_ptr = (u64 *)D_8003A5E8;
-    D_800BEAD4->task.t.yield_data_size = 0xC00;
-    D_800BEAD4->flags = 0x23;
-    if (swapBuffers != 0) D_800BEAD4->flags |= 0x40;
+    gfxTask->task.t.ucode_data_size = 0x800;
+    gfxTask->task.t.dram_stack = (u64 *)D_800CBE10;
+    gfxTask->task.t.dram_stack_size = 0x400;
+    gfxTask->task.t.output_buff = D_80038090;
+    gfxTask->task.t.output_buff_size = D_80038094;
+    gfxTask->task.t.yield_data_ptr = (u64 *)D_8003A5E8;
+    gfxTask->task.t.yield_data_size = 0xC00;
+    gfxTask->flags = 0x23;
+    if (swapBuffers != 0) gfxTask->flags |= 0x40;
     if (D_800BE617 != 0) {
-        D_800BEAD4->flags |= (maxPlayerIndex + 1) << 16;
+        gfxTask->flags |= (maxPlayerIndex + 1) << 16;
         D_800BE617 = 0;
     }
-    D_800BEAD4->queue = &D_800BEA10;
-    D_800BEAD4->message = *(D_800BEA68 + drawBufferIndex);
-    D_800BEAD4->framebuffer = *(D_8002AAE8 + drawBufferIndex);
+    gfxTask->queue = &D_800BEA10;
+    gfxTask->message = *(D_800BEA68 + drawBufferIndex);
+    gfxTask->framebuffer = *(D_8002AAE8 + drawBufferIndex);
     func_10024F10();
-    func_10023580(&D_8003B1E8, D_800BEAD4, 1);
+    func_10023580(&D_8003B1E8, gfxTask, 1);
     if (swapBuffers != 0) drawBufferIndex ^= 1;
     D_800BEAA8++;
 }
@@ -681,7 +681,7 @@ void func_1501E400(s32 set) {
 }
 void func_10004074(s32);
 extern s32 D_800C35E0[];
-extern Game49D30Spline *D_800C3A50[];
+extern Game49D30Spline *trackSplines[];
 extern u8 *D_800C3958[];
 
 void func_1501E540(s32 set) {
@@ -694,15 +694,15 @@ void func_1501E540(s32 set) {
         if ((s32)*count > 0) {
             do {
                 if (D_800C35C8[set][index] != 0) {
-                    func_10004074((s32)D_800C3A50[set][index].keyTimes);
-                    func_10004074((s32)D_800C3A50[set][index].sampleTimes);
+                    func_10004074((s32)trackSplines[set][index].keyTimes);
+                    func_10004074((s32)trackSplines[set][index].sampleTimes);
                 }
                 index++;
             } while (index < (s32)*count);
             index = 0;
         }
-        func_10004074((s32)D_800C3A50[set]);
-        D_800C3A50[set] = 0;
+        func_10004074((s32)trackSplines[set]);
+        trackSplines[set] = 0;
         func_10004074((s32)D_800C3958[set]);
         D_800C3958[set] = 0;
         if ((s32)*count > 0) {
@@ -935,7 +935,7 @@ s32 func_1501F72C(s32 track, f32 time, f32 *positions, s32 set, s32 *keyOut) {
     lo = 0;
     hi = D_800C35C8[set][track] - 1;
     if (hi >= 0) {
-        times = D_800C3A50[set][track].keyTimes;
+        times = trackSplines[set][track].keyTimes;
         do {
             key = (lo + hi) / 2;
             if (time < times[key]) {
@@ -949,7 +949,7 @@ s32 func_1501F72C(s32 track, f32 time, f32 *positions, s32 set, s32 *keyOut) {
         } while (hi >= lo);
     }
     *keyOut = key;
-    if (key != D_800C3A50[set][track].cachedKey) {
+    if (key != trackSplines[set][track].cachedKey) {
         func_15020878(track, key, set);
     }
     interp = D_800C3868[set][track][key].flags;
@@ -958,7 +958,7 @@ s32 func_1501F72C(s32 track, f32 time, f32 *positions, s32 set, s32 *keyOut) {
     if (interp == 0) {
         hi = 100;
         lo = 0;
-        times = D_800C3A50[set][track].sampleTimes;
+        times = trackSplines[set][track].sampleTimes;
         do {
             sample = (lo + hi) / 2;
             if (time < times[sample]) {
@@ -973,14 +973,14 @@ s32 func_1501F72C(s32 track, f32 time, f32 *positions, s32 set, s32 *keyOut) {
         j = 0;
         for (i = 0; i < 2; i++) {
             t = (f32)(sample + i) * 0.01f;
-            ((Vec3f *)positions)[j].x = ((D_800C3A50[set][track].coeff[3][0] * t + D_800C3A50[set][track].coeff[2][0]) * t + D_800C3A50[set][track].coeff[1][0]) * t + D_800C3A50[set][track].coeff[0][0];
-            ((Vec3f *)positions)[j].y = ((D_800C3A50[set][track].coeff[3][1] * t + D_800C3A50[set][track].coeff[2][1]) * t + D_800C3A50[set][track].coeff[1][1]) * t + D_800C3A50[set][track].coeff[0][1];
-            ((Vec3f *)positions)[j].z = ((D_800C3A50[set][track].coeff[3][2] * t + D_800C3A50[set][track].coeff[2][2]) * t + D_800C3A50[set][track].coeff[1][2]) * t + D_800C3A50[set][track].coeff[0][2];
+            ((Vec3f *)positions)[j].x = ((trackSplines[set][track].coeff[3][0] * t + trackSplines[set][track].coeff[2][0]) * t + trackSplines[set][track].coeff[1][0]) * t + trackSplines[set][track].coeff[0][0];
+            ((Vec3f *)positions)[j].y = ((trackSplines[set][track].coeff[3][1] * t + trackSplines[set][track].coeff[2][1]) * t + trackSplines[set][track].coeff[1][1]) * t + trackSplines[set][track].coeff[0][1];
+            ((Vec3f *)positions)[j].z = ((trackSplines[set][track].coeff[3][2] * t + trackSplines[set][track].coeff[2][2]) * t + trackSplines[set][track].coeff[1][2]) * t + trackSplines[set][track].coeff[0][2];
             j ^= 1;
         }
     } else {
-        t = D_800C3A50[set][track].keyTimes[key + 1] - D_800C3A50[set][track].keyTimes[key];
-        time = time - D_800C3A50[set][track].keyTimes[key];
+        t = trackSplines[set][track].keyTimes[key + 1] - trackSplines[set][track].keyTimes[key];
+        time = time - trackSplines[set][track].keyTimes[key];
         if (t != 0) {
             time = time / t;
         } else {
@@ -1015,10 +1015,10 @@ void func_1501FC8C(s32 track, f32 percent, f32 *outX, f32 *outY, f32 *outZ, s32 
         if (percent < 0.0f) {
             percent = 0.0f;
         }
-        time = D_800C3A50[set][track].duration * percent * D_800969D4;
+        time = trackSplines[set][track].duration * percent * D_800969D4;
         sample_index = func_1501F72C(track, time, positions, set, &key_index);
         if (D_800C3868[set][track][key_index].flags == 0) {
-            times = D_800C3A50[set][track].sampleTimes + sample_index;
+            times = trackSplines[set][track].sampleTimes + sample_index;
             percent = times[1] - times[0];
             numerator = time - times[0];
             if (percent != 0) {
@@ -1059,7 +1059,7 @@ void func_1501FE68(s32 track, f32 percent, f32 *heading, s32 set) {
     if (percent < 0.0f) {
         percent = 0.0f;
     }
-    t = D_800C3A50[set][track].duration * percent * D_800969D8;
+    t = trackSplines[set][track].duration * percent * D_800969D8;
     func_1501F72C(track, t, (f32 *)pos, set, &key);
     if (D_800C3868[set][track][key].flags == 0) {
         dx = pos[0].x - pos[1].x;
@@ -1300,7 +1300,7 @@ u8 *func_1505EEF4(s32);
 void func_15082A44(void *, s32, s32, s32, s32);
 s32 func_15083E0C(u8);
 void func_1502225C(s32, s32);
-extern u8 *D_800D20FC;
+extern u8 *actorDescriptors;
 extern u8 D_800D2100;
 
 void func_15022398(s32 index, s32 set) {
@@ -1326,7 +1326,7 @@ void func_15022398(s32 index, s32 set) {
                         *(s32 *)(actor + 0xF4) &= ~0x2A;
                     }
                 } else if (id < D_800D2100) {
-                    func_15082A44(D_800D20FC + id * 0x30, id, 0, set, 0);
+                    func_15082A44(actorDescriptors + id * 0x30, id, 0, set, 0);
                     actor = func_1505EEF4(id);
                     if (actor != NULL) {
                         func_1505E650(actor, 0, 0.0f, 0.0f, 0.0f, 0.0f, 1);

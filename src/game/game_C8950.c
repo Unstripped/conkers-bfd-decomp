@@ -29,7 +29,7 @@ typedef struct GameC8950List {
     GameC8950Node *tail;
 } GameC8950List;
 
-extern GameC8950List D_800D2F48;
+extern GameC8950List flagNodeList;
 
 void func_15096970(void);
 void func_1509C120(void);
@@ -104,9 +104,9 @@ GameC8950Node *func_1509B704(s16 arg0) {
     s32 mask;
     GameC8950Node *node;
 
-    node = D_800D2F48.head;
+    node = flagNodeList.head;
     mask = 0xFFFF03FF;
-    for (index = 0; index < (s32) D_800D2F48.count; index++) {
+    for (index = 0; index < (s32) flagNodeList.count; index++) {
         if (arg0 == (node->key & mask)) {
             return node;
         }
@@ -117,25 +117,25 @@ GameC8950Node *func_1509B704(s16 arg0) {
 void func_10004074(s32);
 
 void func_1509B764(GameC8950Node *arg0) {
-    if (D_800D2F48.count == 1) {
-        D_800D2F48.head = 0;
-        D_800D2F48.tail = 0;
+    if (flagNodeList.count == 1) {
+        flagNodeList.head = 0;
+        flagNodeList.tail = 0;
     } else {
-        if (arg0 == D_800D2F48.head) {
-            D_800D2F48.head = arg0->next;
+        if (arg0 == flagNodeList.head) {
+            flagNodeList.head = arg0->next;
             arg0->next->prev = 0;
         } else {
             arg0->prev->next = arg0->next;
         }
-        if (arg0 == D_800D2F48.tail) {
-            D_800D2F48.tail = arg0->prev;
+        if (arg0 == flagNodeList.tail) {
+            flagNodeList.tail = arg0->prev;
             arg0->prev->next = 0;
         } else {
             arg0->next->prev = arg0->prev;
         }
     }
     func_10004074((s32)arg0);
-    D_800D2F48.count -= 1;
+    flagNodeList.count -= 1;
 }
 void func_1509B810(GameC8950Node *arg0) {
     GameC8950Node *temp_v0;
@@ -145,45 +145,45 @@ void func_1509B810(GameC8950Node *arg0) {
     s32 key;
 
     mask = 0xFFFF03FF;
-    var_v0 = D_800D2F48.tail;
+    var_v0 = flagNodeList.tail;
     key = arg0->key & mask;
-    if (D_800D2F48.count == 0) {
-        D_800D2F48.head = arg0;
-        D_800D2F48.tail = arg0;
+    if (flagNodeList.count == 0) {
+        flagNodeList.head = arg0;
+        flagNodeList.tail = arg0;
         arg0->next = 0;
         arg0->prev = 0;
-        D_800D2F48.count += 1;
+        flagNodeList.count += 1;
         return;
     }
     var_a3 = 0;
-    if ((s32) D_800D2F48.count > 0) {
+    if ((s32) flagNodeList.count > 0) {
         do {
         var_a3 += 1;
         if ((var_v0->key & mask) < key) {
-            if (var_v0 == D_800D2F48.tail) {
+            if (var_v0 == flagNodeList.tail) {
                 arg0->prev = var_v0;
                 arg0->next = 0;
                 var_v0->next = arg0;
-                D_800D2F48.tail = arg0;
-                D_800D2F48.count += 1;
+                flagNodeList.tail = arg0;
+                flagNodeList.count += 1;
                 return;
             }
             arg0->prev = var_v0;
             arg0->next = var_v0->next;
             var_v0->next->prev = arg0;
             var_v0->next = arg0;
-            D_800D2F48.count += 1;
+            flagNodeList.count += 1;
             return;
         }
         var_v0 = var_v0->prev;
-        } while (var_a3 < (s32)D_800D2F48.count);
+        } while (var_a3 < (s32)flagNodeList.count);
     }
-    temp_v0 = D_800D2F48.head;
-    D_800D2F48.head = arg0;
+    temp_v0 = flagNodeList.head;
+    flagNodeList.head = arg0;
     arg0->prev = 0;
     arg0->next = temp_v0;
     temp_v0->prev = arg0;
-    D_800D2F48.count += 1;
+    flagNodeList.count += 1;
 }
 typedef struct {
     u16 field_0;
@@ -248,8 +248,8 @@ void func_1509BA04(s32 arg0) {
     s32 mask;
     s32 original;
 
-    count = D_800D2F48.count;
-    node = D_800D2F48.head;
+    count = flagNodeList.count;
+    node = flagNodeList.head;
     if (D_800D2E69 != 0) {
         func_1509C228();
         D_800D2E69 = 0;
@@ -298,14 +298,14 @@ void func_1509BBA0(s32 mode) {
     s32 index;
     s32 flags;
 
-    node = D_800D2F48.head;
+    node = flagNodeList.head;
     func_15096D08();
     if ((multiplayerActive == 0) && (currentLevel != 0x32) &&
         (func_1509BE40(0, 0x2000, 0x93) == 0) && (mode == 2)) {
         return;
     }
     func_1509C228();
-    for (index = 0; index < (s32)D_800D2F48.count; index++) {
+    for (index = 0; index < (s32)flagNodeList.count; index++) {
         key = node->key & 0x3FF;
         D_800D2E48 = key;
         flags = node->key;

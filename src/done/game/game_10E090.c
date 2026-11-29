@@ -12,7 +12,7 @@ void func_150585F0(u8 *, f32);
 void func_15059140(u8 *);
 u8 func_150599C8(u8 *, u8, u16);
 void func_1506E8D8(void);
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern u8 actors;
 extern u16 D_800CC346;
 extern u8 *currentActor;
@@ -27,7 +27,7 @@ void func_150E0BE0(u8 *actor) {
     if (actor[0x87] != 0) {
         counter = actor[0x83];
         if (counter < 0x64) {
-            updated = (s32)counter + D_800BE9A0;
+            updated = (s32)counter + frameSteps;
             actor[0x83] = updated;
             counter = updated & 0xFF;
         }

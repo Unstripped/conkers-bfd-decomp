@@ -147,19 +147,19 @@ void func_1517B89C(s32 first, s32 last) {
         right = last;
         while (1) {
             if (D_8008CEB4 == 0) {
-                pivot = D_800DDD18[last].x;
-                while (D_800DDD18[left].x < pivot && left < last) left++;
-                while (pivot < D_800DDD18[right].x && first < right) right--;
+                pivot = recordTable[last].x;
+                while (recordTable[left].x < pivot && left < last) left++;
+                while (pivot < recordTable[right].x && first < right) right--;
             } else {
-                pivot = D_800DDD18[last].z;
-                while (D_800DDD18[left].z < pivot && left < last) left++;
-                while (pivot < D_800DDD18[right].z && first < right) right--;
+                pivot = recordTable[last].z;
+                while (recordTable[left].z < pivot && left < last) left++;
+                while (pivot < recordTable[right].z && first < right) right--;
             }
             if (left < right) {
                 {
-                    Game36680Record swap = D_800DDD18[left];
-                    D_800DDD18[left] = D_800DDD18[right];
-                    D_800DDD18[right] = swap;
+                    Game36680Record swap = recordTable[left];
+                    recordTable[left] = recordTable[right];
+                    recordTable[right] = swap;
                 }
                 left++;
                 right--;
@@ -168,9 +168,9 @@ void func_1517B89C(s32 first, s32 last) {
             }
         }
         {
-            Game36680Record pivotSwap = D_800DDD18[left];
-            D_800DDD18[left] = D_800DDD18[last];
-            D_800DDD18[last] = pivotSwap;
+            Game36680Record pivotSwap = recordTable[left];
+            recordTable[left] = recordTable[last];
+            recordTable[last] = pivotSwap;
             func_1517B89C(first, left - 1);
             func_1517B89C(left + 1, last);
         }

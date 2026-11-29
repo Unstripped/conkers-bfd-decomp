@@ -17,7 +17,7 @@ s32 func_1502B7F0(s32 *, s32, ...);
 extern u8 D_800BE590;
 extern u16 D_800BE598[];
 extern s32 D_800BE5A8[];
-extern u8 *D_800D20FC;
+extern u8 *actorDescriptors;
 extern u8 D_800D2100;
 
 void func_15016850(void) {
@@ -30,7 +30,7 @@ void func_15016850(void) {
     D_800BE590 = 0;
     size = 0;
     for (i = 0; i < D_800D2100; i++) {
-        id = *(u8 *)((s32)D_800D20FC + i * 0x30 + 4);
+        id = *(u8 *)((s32)actorDescriptors + i * 0x30 + 4);
         found = 0;
         for (j = 0; j < D_800BE590; j++) {
             if (id == D_800BE598[j]) {

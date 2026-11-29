@@ -78,7 +78,7 @@ enum {
 /*
  * Descriptive role: actor_get_fragment_effect_profile_index.
  * Actor model byte +0x04 selects a shared 20-entry descriptor/fragment
- * profile, or 99 when unsupported. The profile indexes D_800A3FD8,
+ * profile, or 99 when unsupported. The profile indexes fragmentEffectProfiles,
  * D_80089A20 and D_800A3F14; it is not a bank or model ID.
  */
 extern f32 frameDelta;
@@ -1317,7 +1317,7 @@ extern s32 *D_80089A20[];
 extern f32 D_800A3C30;
 extern s32 D_800A3F14[];
 extern s32 D_800A3F64[];
-extern BloodProfile D_800A3FD8[];
+extern BloodProfile fragmentEffectProfiles[];
 extern BloodProfile D_800A3FF8;
 extern BloodProfile D_800A40C8;
 extern BloodProfile D_800A40F8;
@@ -1352,7 +1352,7 @@ void func_15136C3C(Blood36C3CActor *actor, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
                       halfHeight, kind, D_800A3F64[kind], (u8 *)actor, &hit, arg6,
                       arg7);
     }
-    if (D_800A3FD8[kind].style == 2) {
+    if (fragmentEffectProfiles[kind].style == 2) {
         return;
     }
     if (arg1 != 0) {
@@ -1368,8 +1368,8 @@ void func_15136C3C(Blood36C3CActor *actor, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
         spray.maxDistance = D_800A4630;
         spray.sizeBase = 25.0f;
         spray.sizeRange = 10.0f;
-        if ((&D_800A3FF8 == &D_800A3FD8[kind]) || (&D_800A40C8 == &D_800A3FD8[kind]) ||
-            (&D_800A40F8 == &D_800A3FD8[kind])) {
+        if ((&D_800A3FF8 == &fragmentEffectProfiles[kind]) || (&D_800A40C8 == &fragmentEffectProfiles[kind]) ||
+            (&D_800A40F8 == &fragmentEffectProfiles[kind])) {
             spray.kind = 1;
         } else {
             spray.kind = 0;
@@ -1377,8 +1377,8 @@ void func_15136C3C(Blood36C3CActor *actor, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
         func_15150D1C(&spray, arg6, arg7);
     }
     if (arg2 != 0) {
-        if ((&D_800A3FF8 == &D_800A3FD8[kind]) || (&D_800A40C8 == &D_800A3FD8[kind]) ||
-            (&D_800A40F8 == &D_800A3FD8[kind])) {
+        if ((&D_800A3FF8 == &fragmentEffectProfiles[kind]) || (&D_800A40C8 == &fragmentEffectProfiles[kind]) ||
+            (&D_800A40F8 == &fragmentEffectProfiles[kind])) {
             heavy = 1;
         } else {
             heavy = 0;
@@ -1387,7 +1387,7 @@ void func_15136C3C(Blood36C3CActor *actor, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
                       (func_150ADA20() % 6U) + 0x12, 0, &heavy, arg6, arg7);
     }
     if (arg4 != 0) {
-        if ((&D_800A3FF8 == &D_800A3FD8[kind]) || (&D_800A40C8 == &D_800A3FD8[kind])) {
+        if ((&D_800A3FF8 == &fragmentEffectProfiles[kind]) || (&D_800A40C8 == &fragmentEffectProfiles[kind])) {
             func_151C61A0((s32)&position, (s32)&hit, arg6, arg7);
         } else {
             func_1513A48C((Vec3i *)&position, arg6, arg7);
@@ -1565,7 +1565,7 @@ void func_1513783C(Blood36C3CActor *actor, u8 arg1, s32 arg2) {
     func_1513A24C(&position, D_80089A20[kind] + 2, &D_800A3C30,
                   D_800A3F14[kind] - 2, halfHeight, kind, D_800A3F64[kind],
                   (u8 *)actor, &hit, arg1, arg2);
-    if (D_800A3FD8[kind].style != 2) {
+    if (fragmentEffectProfiles[kind].style != 2) {
         func_1513A48C((Vec3i *)&position, arg1, arg2);
         if (heavy != 0) {
             func_15136698(((func_150ADA68() * 25.0f) + 75.0f) * D_800A481C,
@@ -1717,7 +1717,7 @@ s32 func_151380B4(Blood1380B4State *actor, s32 effectProfileIndex, f32 *outPosit
     if ((actor->field_74 & 0xF) == 0xF) {
         return 0;
     }
-    func_15143134(D_800A3FD8[effectProfileIndex].offset, outPosition, (s32)(actorMatrices + 0x300));
+    func_15143134(fragmentEffectProfiles[effectProfileIndex].offset, outPosition, (s32)(actorMatrices + 0x300));
     return 1;
 }
 extern BloodProfile D_800A4058;
@@ -1748,7 +1748,7 @@ void func_15138120(Blood1380B4State *actor, s32 profile, u8 arg2) {
         s8 byte39;
     } packet;
 
-    if (D_800A3FD8[profile].style == 2) {
+    if (fragmentEffectProfiles[profile].style == 2) {
         return;
     }
     packet.color = actor->pad_0[0x3B];
@@ -1767,13 +1767,13 @@ void func_15138120(Blood1380B4State *actor, s32 profile, u8 arg2) {
     packet.values[3] = 0.0f;
     packet.values[5] = 0.0f;
     packet.values[4] = 20.0f;
-    if (&D_800A4058 == &D_800A3FD8[profile] || &D_800A4068 == &D_800A3FD8[profile]) {
+    if (&D_800A4058 == &fragmentEffectProfiles[profile] || &D_800A4068 == &fragmentEffectProfiles[profile]) {
         packet.alpha = (*(s32 *)((u8 *)actor + 0x94) & 0xE) ? 0x78 : 0xF0;
     } else {
         packet.alpha = 0x258;
     }
     packet.count = 5;
-    if (D_800A3FD8[profile].style == 0) {
+    if (fragmentEffectProfiles[profile].style == 0) {
         packet.amount = 5;
     } else {
         packet.amount = 6;
@@ -1933,21 +1933,21 @@ void func_15138424(Blood1380B4State *actor, f32 *position, s32 profile, void *hi
     burst.scale.x = 1.0f;
     burst.first = 20.0f;
     burst.second = D_800A4844;
-    if (D_800A3FD8[profile].style == 1) {
+    if (fragmentEffectProfiles[profile].style == 1) {
         burst.scale.y = 1.0f;
     } else {
         burst.scale.y = 0.0f;
     }
-    if (D_800A3FD8[profile].style == 2) {
+    if (fragmentEffectProfiles[profile].style == 2) {
         burst.scale.y = 2.0f;
     }
     burst.scale.z = 1.0f;
     burst.flags = 0x39E9;
     burst.field44 = 0.0f;
     burst.life = (func_150ADA20() % 51U) + 0xFA;
-    burst.kind = D_800A3FD8[profile].kind;
+    burst.kind = fragmentEffectProfiles[profile].kind;
     burst.height = ((*(f32 *)((u8 *)actor + 0x14C) + *(f32 *)((u8 *)actor + 0x150)) * 0.5f) *
-                   ((&D_800A40C8 == &D_800A3FD8[profile]) ? D_800A4848 : 1.0f);
+                   ((&D_800A40C8 == &fragmentEffectProfiles[profile]) ? D_800A4848 : 1.0f);
     burst.width = burst.height;
     burst.field4C = ((func_150ADA68() * 292.0f) + D_800A484C) * D_800A4850;
     burst.position = *(Vec3f *)position;
@@ -1973,7 +1973,7 @@ void func_15138424(Blood1380B4State *actor, f32 *position, s32 profile, void *hi
     burst.value72 = 0xC;
     burst.value74 = 0x15;
     func_1513264C(&burst, 3, 0xFF, (s32)hit, 0, arg4, arg5);
-    if (&D_800A4018 == &D_800A3FD8[profile]) {
+    if (&D_800A4018 == &fragmentEffectProfiles[profile]) {
         Blood38424Ids3 checks = D_800A4118;
         u8 i;
         u8 found;
@@ -1993,7 +1993,7 @@ void func_15138424(Blood1380B4State *actor, f32 *position, s32 profile, void *hi
             burst.kind = sounds.value[i];
             func_15132A4C(&burst, 3, 0xFF, 0, arg4, arg5);
         }
-    } else if (&D_800A4028 == &D_800A3FD8[profile]) {
+    } else if (&D_800A4028 == &fragmentEffectProfiles[profile]) {
         Blood38424Ids4 masks = D_800A4130;
         u8 i;
         Blood38424Ids4 kinds = D_800A4140;
@@ -2004,7 +2004,7 @@ void func_15138424(Blood1380B4State *actor, f32 *position, s32 profile, void *hi
                 func_15132A4C(&burst, 3, 0xFF, 0, arg4, arg5);
             }
         }
-    } else if (&D_800A4038 == &D_800A3FD8[profile]) {
+    } else if (&D_800A4038 == &fragmentEffectProfiles[profile]) {
         Blood38424Ids2 masks = D_800A4150;
         u8 i;
         Blood38424Ids2 kinds = D_800A4158;

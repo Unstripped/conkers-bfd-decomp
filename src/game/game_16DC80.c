@@ -227,7 +227,7 @@ s32 func_15141564(u8 *arg0) {
 }
 s32 func_151415D4(void *arg0) {
     typedef struct {
-        f32 unk0, unk4, unk8, unkC, unk10, unk14, unk18, unk1C, unk20;
+        f32 holdValue, baseValue, rampRange, time, riseStart, riseEnd, fallStart, period, rampRate;
     } EffectPulse;
     typedef struct {
         u8 pad[0x158];
@@ -238,23 +238,23 @@ s32 func_151415D4(void *arg0) {
     Local *a = arg0;
     EffectPulse *m = &a->unk170;
     f32 d;
-    if (m->unkC < m->unk10) {
-        a->unk158 = m->unk4;
-    } else if (m->unkC < m->unk14) {
+    if (m->time < m->riseStart) {
+        a->unk158 = m->baseValue;
+    } else if (m->time < m->riseEnd) {
         f32 s;
-        s = (m->unkC - m->unk10) * m->unk20;
-        a->unk158 = m->unk4 + (m->unk8 * s);
-    } else if (m->unkC < m->unk18) {
-        a->unk158 = m->unk0;
+        s = (m->time - m->riseStart) * m->rampRate;
+        a->unk158 = m->baseValue + (m->rampRange * s);
+    } else if (m->time < m->fallStart) {
+        a->unk158 = m->holdValue;
     } else {
-        d = 1.0f - ((m->unkC - m->unk18) * m->unk20);
-        a->unk158 = m->unk4 + (m->unk8 * d);
+        d = 1.0f - ((m->time - m->fallStart) * m->rampRate);
+        a->unk158 = m->baseValue + (m->rampRange * d);
 
     }
-    m->unkC = m->unkC + frameDelta;
+    m->time = m->time + frameDelta;
 
-    while (m->unk1C < m->unkC) {
-        m->unkC = m->unkC - m->unk1C;
+    while (m->period < m->time) {
+        m->time = m->time - m->period;
     }
     return 1;
 }

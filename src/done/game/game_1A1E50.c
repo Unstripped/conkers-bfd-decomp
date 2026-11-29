@@ -27,7 +27,7 @@ typedef struct {
 } Game1A1E50State;
 
 extern void *levelSettings;
-extern s32 D_800B0E00[];
+extern s32 levelAssetCommands[];
 extern u8 multiplayerActive;
 extern u16 D_800CBD4E;
 extern void (*D_8008CD04[])(s32);
@@ -41,7 +41,7 @@ void func_151749F8(s32 arg0, s32 arg1) {
     u8 callback;
 
     func_15165F70();
-    func_15195FF0(D_800B0E00[0], D_800B0E00[1]);
+    func_15195FF0(levelAssetCommands[0], levelAssetCommands[1]);
     func_1510C8A8();
     callback = ((Game1A1E50State *)levelSettings)->update_callback;
     if (callback != 0) {

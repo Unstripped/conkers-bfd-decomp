@@ -44,7 +44,7 @@ Gfx *func_15142B7C(Gfx *, s32, s32);
 Gfx *func_1513F4E4(Gfx *, u8, u8 *);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 extern s32 renderModePresets[][2];
-extern s32 D_800D2C9C;
+extern s32 textureLutMode;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151CF380 */
 Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
@@ -78,7 +78,7 @@ Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
     arg1 = func_15142C10(arg1, 0xED, 0xD2, 0x85, 0xC8, &flag);
     arg1 = func_15142B7C(arg1, 0x200005, 0x1F0600);
     arg1 = func_1513F4E4(arg1, 0x54, &flag);
-    arg1 = func_15142FBC(arg1, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[1][0] | renderModePresets[1][1], &flag);
+    arg1 = func_15142FBC(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[1][0] | renderModePresets[1][1], &flag);
     previous = *(s8 *)(arg0 + 0x2E) - 1;
     if (previous < 0) {
         previous = arg0[0x25] - 1;

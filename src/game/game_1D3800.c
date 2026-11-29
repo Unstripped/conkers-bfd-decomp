@@ -31,7 +31,7 @@ typedef struct {
 } Game1D3800Owner;
 void *func_10022EC0(void *, const void *, u32);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-extern f32 D_800DD1D8[], D_800DD1E8[];
+extern f32 cameraAngleSine[], cameraAngleCosine[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151A6350 CURRENT (3944) */
 Game1D3800Vertex *func_151A6350(Game1D3800Owner *owner, s32 arg1) {
@@ -56,11 +56,11 @@ Game1D3800Vertex *func_151A6350(Game1D3800Owner *owner, s32 arg1) {
     } else {
         return 0;
     }
-    offsetZ = *(f32 *)((u8 *)D_800DD1D8 + tableOffset);
+    offsetZ = *(f32 *)((u8 *)cameraAngleSine + tableOffset);
     scale = owner->scale;
     texture = owner->textureStart;
     offsetZ *= scale;
-    offsetX = *(f32 *)((u8 *)D_800DD1E8 + tableOffset) * scale;
+    offsetX = *(f32 *)((u8 *)cameraAngleCosine + tableOffset) * scale;
     firstS = (s32)texture;
     lastS = (s32)(texture + owner->textureLength);
     vertices->x = (s16)(s32)(owner->x + offsetX);

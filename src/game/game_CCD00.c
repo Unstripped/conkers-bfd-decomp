@@ -29,7 +29,7 @@ extern s8 D_80087270[];
 extern u16 D_800D18A0;
 extern s8 D_800BE3DF;
 extern u8 D_800BE3E0;
-extern s8 D_8008FD90;
+extern s8 humanPlayerCount;
 extern s8 D_800E0BB1;
 extern u16 D_8008FDBC;
 extern u16 D_800BE930[];
@@ -106,7 +106,7 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
         }
         return arg2[2] - 1;
     case 35:
-        return D_8008FD90;
+        return humanPlayerCount;
     case 36:
         return D_800E0BB1;
     case 37:

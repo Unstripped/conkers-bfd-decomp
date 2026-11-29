@@ -1890,18 +1890,18 @@ s32 func_1507A3E8(void) {
 }
 void func_1507A428(void) {
     s32 tmp = ((((scriptOperand0 << 12) << 12) | ((scriptOperand1 << 8) << 8)) | ((scriptOperand2 << 4) << 4)) | (scriptOperand3 & 0xFF);
-    ((struct127 *)currentActor)->unk94 = ~(tmp | 1);
+    ((struct127 *)currentActor)->hiddenPartMask = ~(tmp | 1);
 }
 void func_1507A47C(void)
 {
   struct127 *new_var;
   s32 tmp = ((((scriptOperand0 << 16) << 8) | (((((((((((scriptOperand1 & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) << 0x10)) | ((scriptOperand2 << 3) << 5)) | (scriptOperand3 & 0xFFu);
   new_var = (0, (struct127 *)currentActor);
-  new_var->unk94 &= ~tmp;
+  new_var->hiddenPartMask &= ~tmp;
 }
 void func_1507A4D4(void) {
     s32 tmp = ((((scriptOperand0 << 12) << 12) | ((scriptOperand1 << 8) << 8)) | ((scriptOperand2 << 4) << 4)) | (scriptOperand3 & 0xFF);
-    ((struct127 *)currentActor)->unk94 |= tmp;
+    ((struct127 *)currentActor)->hiddenPartMask |= tmp;
 }
 void func_1507A528(void) {
     s32 index;
@@ -2382,7 +2382,7 @@ void func_1507B7E8(void) {
 }
 typedef void (*GameA28B0Callback)(s32);
 
-extern GameA28B0Callback D_80086150[];
+extern GameA28B0Callback actorEffectHandlers[];
 
 void func_1507B884(void) {
     GameA28B0State *saved_state;
@@ -2391,7 +2391,7 @@ void func_1507B884(void) {
     GameA28B0Callback callback;
 
     selector = scriptOperand0;
-    callback = D_80086150[selector];
+    callback = actorEffectHandlers[selector];
     if (callback != 0) {
         saved_state = currentActor;
         saved_index = currentActorIndex;

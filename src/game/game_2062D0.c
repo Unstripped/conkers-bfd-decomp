@@ -1109,8 +1109,8 @@ typedef struct Game2062D0QuadMesh {
 } Game2062D0QuadMesh;
 
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-extern f32 D_800DD1D8[];
-extern f32 D_800DD1E8[];
+extern f32 cameraAngleSine[];
+extern f32 cameraAngleCosine[];
 void *func_151DAE28(Game2062D0QuadMesh *quad, s16 index) {
     Game2062D0MeshVertex *vertices;
     void *result;
@@ -1132,8 +1132,8 @@ void *func_151DAE28(Game2062D0QuadMesh *quad, s16 index) {
     }
     scale = quad->scale * quad->scaleMultiplier;
     height = quad->height * quad->heightMultiplier;
-    offsetZ = D_800DD1D8[index] * scale;
-    offsetX = D_800DD1E8[index] * scale;
+    offsetZ = cameraAngleSine[index] * scale;
+    offsetX = cameraAngleCosine[index] * scale;
     vertices[0].flag = 0;
     vertices[1].flag = 0;
     vertices[2].flag = 0;

@@ -31,7 +31,7 @@ void *func_10022EC0(void *, const void *, u32);
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_15142914(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-extern f32 D_800DD1D8[], D_800DD1E8[];
+extern f32 cameraAngleSine[], cameraAngleCosine[];
 
 void *func_150AE36C(u8 *arg0, s16 arg1) {
     GameAE36CVertex *vertices;
@@ -61,8 +61,8 @@ void *func_150AE36C(u8 *arg0, s16 arg1) {
         (*(f32 **)(arg0 + 0x160))[9], (*(f32 **)(arg0 + 0x160))[10], (*(f32 **)(arg0 + 0x160))[14], (*(f32 **)(arg0 + 0x160))[15], (*(f32 **)(arg0 + 0x160))[16]);
     func_150A7960(transform, *(f32 *)(arg0 + 0x34),
         *(f32 *)(arg0 + 0x38), *(f32 *)(arg0 + 0x3C), &x, &y, &z);
-    dx = (*(f32 *)(arg0 + 0x2C)) * *(f32 *)((u8 *)D_800DD1E8 + offset);
-    dz = (*(f32 *)(arg0 + 0x2C)) * *(f32 *)((u8 *)D_800DD1D8 + offset);
+    dx = (*(f32 *)(arg0 + 0x2C)) * *(f32 *)((u8 *)cameraAngleCosine + offset);
+    dz = (*(f32 *)(arg0 + 0x2C)) * *(f32 *)((u8 *)cameraAngleSine + offset);
     vertices[0].flag = 0;
     vertices[1].flag = 0;
     vertices[2].flag = 0;

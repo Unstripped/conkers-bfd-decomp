@@ -20,10 +20,10 @@ void func_15011CA0(void) {
 void func_15195AA8(s32, s32, s32, s32, s32, s32, s32, s32);
 
 extern s32 D_800902E4;
-extern s32 D_800B0E00;
+extern s32 levelAssetCommands;
 extern s32 D_800B0E04;
 
 void func_15011CC0(void) {
-    func_15195AA8(D_800B0E00, D_800902E4, 0, -1, 0, 0, 0, 4);
+    func_15195AA8(levelAssetCommands, D_800902E4, 0, -1, 0, 0, 0, 4);
     func_15195AA8(D_800B0E04, D_800902E4, 0, -1, 0, 1, 0, 4);
 }

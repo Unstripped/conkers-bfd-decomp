@@ -413,7 +413,7 @@ void func_15181DC8(s32);
 void func_15082A44(s32, s32, s32, s32, s32);
 void func_15088D58(GameA9D90Object *);
 extern s16 D_800BE9F2;
-extern s32 D_800D20FC;
+extern s32 actorDescriptors;
 extern u8 *cameras;
 extern u8 D_800D18A8;
 extern s8 D_8008726C;
@@ -448,9 +448,9 @@ void func_1507D1D8(GameA9D90Object *arg0) {
             choice = (func_150ADA20() & 0xF) + 0x11;
             func_15085710(index.halves[1], 0, choice);
             if (choice < 0x1D) {
-                *(u8 *)(D_800D20FC + slot * 0x30 + 4) = 0x9C;
+                *(u8 *)(actorDescriptors + slot * 0x30 + 4) = 0x9C;
             } else {
-                *(u8 *)(D_800D20FC + slot * 0x30 + 4) = 0x9D;
+                *(u8 *)(actorDescriptors + slot * 0x30 + 4) = 0x9D;
             }
         }
     }
@@ -458,7 +458,7 @@ void func_1507D1D8(GameA9D90Object *arg0) {
     index.word = slot * 0x30;
     func_15060F28((u8 *)arg0, 0);
     D_800D18A8 = 1;
-    func_15082A44(index.word + D_800D20FC, slot, 0, 0, 0);
+    func_15082A44(index.word + actorDescriptors, slot, 0, 0, 0);
     *(s8 *)((u8 *)arg0->field_31C + 0x1B0) = state;
     *(s8 *)((u8 *)arg0->field_31C + 0x1AF) = mode;
     *(s8 *)((u8 *)arg0 + 0x328) = actorState;

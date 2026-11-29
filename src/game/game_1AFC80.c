@@ -41,7 +41,7 @@ typedef struct Game1AFC80Actor {
 
 extern s8 D_800DDE50;
 extern u8 D_800DDE54[];
-extern Game362B0Sample *D_800DDE60[];
+extern Game362B0Sample *waveSamples[];
 extern Game362B0Preset D_8008D050[];
 extern Game1AFC80Actor actors[];
 extern s32 frameTicks;
@@ -86,21 +86,21 @@ void func_151827D0(void) {
         }
         for (pass = 0; pass < 3; pass++) {
             for (sample = 1; sample < 39; sample++) {
-                left = (s32)(D_800DDE60[bank][sample - 1].component2 -
-                             D_800DDE60[bank][sample].component2);
-                right = (s32)(D_800DDE60[bank][sample + 1].component2 -
-                              D_800DDE60[bank][sample].component2);
-                D_800DDE60[bank][sample].component0 = (f32)(left + right) + force;
-                D_800DDE60[bank][sample].component0 += (f32)contributions[sample];
-                D_800DDE60[bank][sample].component1 += D_800DDE60[bank][sample].component0;
-                D_800DDE60[bank][sample].component1 *= damping;
-                if (fabsf(D_800DDE60[bank][sample].component1) < 1.0f) {
-                    D_800DDE60[bank][sample].component1 = 0.0f;
+                left = (s32)(waveSamples[bank][sample - 1].component2 -
+                             waveSamples[bank][sample].component2);
+                right = (s32)(waveSamples[bank][sample + 1].component2 -
+                              waveSamples[bank][sample].component2);
+                waveSamples[bank][sample].component0 = (f32)(left + right) + force;
+                waveSamples[bank][sample].component0 += (f32)contributions[sample];
+                waveSamples[bank][sample].component1 += waveSamples[bank][sample].component0;
+                waveSamples[bank][sample].component1 *= damping;
+                if (fabsf(waveSamples[bank][sample].component1) < 1.0f) {
+                    waveSamples[bank][sample].component1 = 0.0f;
                 }
             }
             for (sample = 1; sample < 39; sample++) {
-                D_800DDE60[bank][sample].component2 += D_800DDE60[bank][sample].component1;
-                if (lastActor != 0 && D_800DDE60[bank][sample].component1 < -30.0f) {
+                waveSamples[bank][sample].component2 += waveSamples[bank][sample].component1;
+                if (lastActor != 0 && waveSamples[bank][sample].component1 < -30.0f) {
                     moving = 1;
                 }
             }
@@ -158,7 +158,7 @@ void func_15182C5C(u8 *object) {
     if (*(u16 *)((u32)placedObjects +
         *(s16 *)(D_8008D062 + *bank * 0x18) * 0xA0 + 0x16) > 0) {
         cursor = destination;
-        samples = D_800DDE60 + index;
+        samples = waveSamples + index;
         do {
             position = func_15182F58(*(s16 *)(*(u8 **)(object + 0x28) + offset + 4), index);
             sample = (s32)position;
@@ -233,7 +233,7 @@ s32 func_15182FDC(void *arg0, s32 arg1, s32 arg2) {
     placement = (Game1AFC80Placement *)(placedObjects +
                  ((s16 *)preset->unknown0C)[3] * 0xA0);
     originX = (f32)placement->x;
-    originY = D_800DDE60[arg2][arg1].component2 * 0.0625f + (f32)placement->y;
+    originY = waveSamples[arg2][arg1].component2 * 0.0625f + (f32)placement->y;
     originZ = (f32)placement->z;
     actorY = ((Game1AFC80Actor *)arg0)->y18;
     if (actorY < originY - 300.0f || originY + 300.0f < actorY) {

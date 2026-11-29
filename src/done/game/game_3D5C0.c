@@ -23,13 +23,13 @@ f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 extern s32 D_80090298[];
 extern s32 D_800963A0[];
-extern s32 D_800B0E00[];
+extern s32 levelAssetCommands[];
 
 void func_15010110(void) {
     Game3D5C0Request request;
     s32 i;
-    func_15195AA8(D_800B0E00[0], D_80090298[0x50 / 4], 0, -1, 0, 0, 0, -8);
-    func_15195AA8(D_800B0E00[1], D_80090298[0x50 / 4], 0, -1, 0, 1, 0, -8);
+    func_15195AA8(levelAssetCommands[0], D_80090298[0x50 / 4], 0, -1, 0, 0, 0, -8);
+    func_15195AA8(levelAssetCommands[1], D_80090298[0x50 / 4], 0, -1, 0, 1, 0, -8);
     request.unused = 0;
     for (i = 0; i < 6; i++) {
         request.position = ((Game3D5C0PositionBlock *)D_800963A0)[i];

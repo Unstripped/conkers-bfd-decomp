@@ -47,7 +47,7 @@ typedef struct GameCoreNode {
     struct GameCoreNode *next;
     struct GameCoreNode *previous;
 } GameCoreNode;
-extern GameCoreNode *D_800C3EE0;
+extern GameCoreNode *coreNodeHead;
 
 GameCoreNode *func_1503195C(struct127 *actor, s32 type, s32 occurrence);
 void func_15031A50(GameCoreNode *node, struct127 *actor);
@@ -200,8 +200,8 @@ void func_15030158(GameCoreNode *node, s32 immediate) {
             func_100043B4(*(s32 *)((u8 *)node + 0x50), 4);
         }
     }
-    if (node == D_800C3EE0) {
-        D_800C3EE0 = node->next;
+    if (node == coreNodeHead) {
+        coreNodeHead = node->next;
     }
     if (node->previous != NULL) {
         node->previous->next = node->next;
@@ -225,7 +225,7 @@ s32 func_15030310(struct127 *actor, s32 type, s32 occurrence) {
     if (actor->unique_id == 0) {
         return 0;
     }
-    node = D_800C3EE0;
+    node = coreNodeHead;
     found = 0;
     while (node != NULL) {
         next = node->next;
@@ -254,7 +254,7 @@ s32 func_150303E4(struct127 *actor) {
     if (actor->unique_id == 0) {
         return 0;
     }
-    node = D_800C3EE0;
+    node = coreNodeHead;
     found = 0;
     if (node != 0) {
         do {
@@ -285,7 +285,7 @@ GameCoreNode *func_15030AF4(struct127 *actor, s32 type, s32 index, s32 flags,
         return 0;
     }
     if (!(flags & 8)) {
-        node = D_800C3EE0;
+        node = coreNodeHead;
         while (node != 0) {
             next = node->next;
             if ((owner == node->owner) && (tag == node->tag) &&
@@ -300,12 +300,12 @@ GameCoreNode *func_15030AF4(struct127 *actor, s32 type, s32 index, s32 flags,
         return 0;
     }
     failed = 0;
-    if (D_800C3EE0 != 0) {
-        D_800C3EE0->previous = node;
+    if (coreNodeHead != 0) {
+        coreNodeHead->previous = node;
     }
-    node->next = D_800C3EE0;
+    node->next = coreNodeHead;
     node->previous = 0;
-    D_800C3EE0 = node;
+    coreNodeHead = node;
     node->owner = actor->unique_id;
     node->type = type;
     node->index = index;
@@ -391,7 +391,7 @@ s32 func_15030E08(s32 dl, s32 view, s32 arg2) {
     void *actor;
     void *node;
 
-    node = D_800C3EE0;
+    node = coreNodeHead;
     while (node != 0) {
         next = *(void **)((u8 *)node + 0x54);
         if (*(u8 *)((u8 *)node + 3) == 0) {
@@ -434,7 +434,7 @@ s32 func_15030F94(s32 dl, void *actor, s32 view, s32 arg3) {
     if ((actor == 0) || (*(s32 *)((u8 *)actor + 0x1D4) == 0) || (*(u8 *)((u8 *)actor + 0x3B) == 0)) {
         return dl;
     }
-    node = D_800C3EE0;
+    node = coreNodeHead;
     while (node != 0) {
         next = *(void **)((u8 *)node + 0x54);
         if ((*(u8 *)((u8 *)actor + 0x3B) != *(u8 *)node) || (*(u8 *)((u8 *)node + 3) == 0)) {
@@ -487,7 +487,7 @@ Game5D2C0Command *func_15035D6C(Game5D2C0Command *, u8 *, s32, s32, s32);
 extern u8 D_80082FC0[];
 extern u8 D_80083140[];
 extern u8 *levelSettings;
-extern s32 D_800BE9C8[];
+extern s32 gfxListBuffers[];
 extern s32 D_800BEBA4;
 extern u8 actors[];
 extern u8 D_800D9E28[];
@@ -599,7 +599,7 @@ s32 func_150311C4(Game5D2C0Command *dl, u8 *arg1, u8 *arg2, s32 view, s32 altern
         { Game5D2C0Command *g = dl++; g->w0 = 0xD9FFFFFF; g->w1 = 0x200; }
         dl = func_15035D6C(dl, arg1, envR, envG, envB);
     }
-    exceeded = (D_800BEBA4 < (((s32)dl - D_800BE9C8[drawBufferIndex]) >> 3)) ? 1 : 0;
+    exceeded = (D_800BEBA4 < (((s32)dl - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
     if (exceeded) {
         return original;
     }
@@ -624,7 +624,7 @@ GameCoreNode *func_1503195C(struct127 *actor, s32 type, s32 occurrence) {
     if (key == 0) {
         return 0;
     }
-    node = D_800C3EE0;
+    node = coreNodeHead;
     while (node != 0) {
         next = node->next;
         if ((key == node->owner) && (type == node->tag)) {
@@ -645,7 +645,7 @@ GameCoreNode *func_150319CC(s32 type, struct127 *actor) {
     GameCoreNode *node;
 
     if (actor != 0) {
-        node = D_800C3EE0;
+        node = coreNodeHead;
         if (node != 0) {
             key = actor->unique_id;
             do {
@@ -657,7 +657,7 @@ GameCoreNode *func_150319CC(s32 type, struct127 *actor) {
             } while (next != 0);
         }
     }
-    node = D_800C3EE0;
+    node = coreNodeHead;
     if (node != 0) {
         do {
             next = node->next;
@@ -842,9 +842,9 @@ s32 func_15031E7C(GameCoreNode *node, struct127 *actor) {
     if (commands == 0) {
         return 0;
     }
-    if (actor->unk84.uh == 0x55) {
+    if (actor->animationIndex.uh == 0x55) {
         factor = 1.0f;
-    } else if (actor->unk84.uh == 0x56) {
+    } else if (actor->animationIndex.uh == 0x56) {
         factor = 0.0f;
     } else {
         progress = object->unk8;
@@ -920,7 +920,7 @@ s32 func_15033328(GameCoreNode *node, struct127 *actor) {
     if (D_800C35EA == 1) {
         return 0;
     }
-    if ((actor->in_water == 0) && (actor->unk118 < actor->unk180)) {
+    if ((actor->in_water == 0) && (actor->groundY < actor->unk180)) {
         if (node->field_38 > frameTicks) {
             node->field_38 = (s32) (node->field_38 - frameTicks);
             return 0;
@@ -945,7 +945,7 @@ s32 func_150333A8(GameCoreNode *node, struct127 *actor) {
         }
         return 1;
     }
-    if ((D_80097B68 != actor->unk118) && (actor->y_position < (actor->unk118 + 300.0f))) {
+    if ((D_80097B68 != actor->groundY) && (actor->y_position < (actor->groundY + 300.0f))) {
         node->visible = 0;
     } else {
         node->visible = 0xFF;
@@ -1098,7 +1098,7 @@ void *func_150335C8(void *source, void *actor, s32 type, s32 index, s32 arg4, s3
 s32 func_1503378C(GameCoreNode *node, struct127 *actor) {
     u16 state;
 
-    state = actor->unk84.uh;
+    state = actor->animationIndex.uh;
     if ((node->type == 0x11) && ((state == 0x3E) || (state == 0x3D) || (state == 0x41) || (state == 0xD9) || (state == 0x138) || (state == 0x139))) {
         return 0;
     }
@@ -1126,19 +1126,19 @@ s32 func_15033838(GameCoreNode *node, struct127 *actor) {
     valid = 0;
     if (node->tag == 0x16) {
         mode = 4;
-        if (actor->unk84.uh == 0x165) {
+        if (actor->animationIndex.uh == 0x165) {
             valid = 1;
         }
     } else if (node->tag == 0x89) {
         mode = 6;
-        if ((actor->unk84.uh == 0x221 || actor->unk84.uh == 0x223 ||
-             actor->unk84.uh == 0x31B) &&
+        if ((actor->animationIndex.uh == 0x221 || actor->animationIndex.uh == 0x223 ||
+             actor->animationIndex.uh == 0x31B) &&
             actor->playerData->unk198 == 2) {
             valid = 1;
         }
     } else {
         mode = 5;
-        if (actor->unk84.uh == 0x157) {
+        if (actor->animationIndex.uh == 0x157) {
             valid = 1;
         }
     }
@@ -1314,11 +1314,11 @@ s32 func_15033E28(struct127 *actor, void **nodes) {
     GameCoreNode *node;
 
     count = 0;
-    if (D_800C3EE0 == 0) {
+    if (coreNodeHead == 0) {
         return 0;
     }
-    node = D_800C3EE0;
-    if (D_800C3EE0 != 0) {
+    node = coreNodeHead;
+    if (coreNodeHead != 0) {
         do {
             next = node->next;
             if (actor->unique_id == *(u8 *)node) {
@@ -1335,7 +1335,7 @@ GameCoreNode *func_15033E84(struct127 *actor) {
     GameCoreNode *next;
     GameCoreNode *node;
 
-    node = D_800C3EE0;
+    node = coreNodeHead;
     while (node != 0) {
         next = node->next;
         if (node->owner == actor->unique_id) {
@@ -1349,7 +1349,7 @@ void func_15033EC4(s32 idA, s32 idB) {
     GameCoreNode *next;
     GameCoreNode *node;
 
-    node = D_800C3EE0;
+    node = coreNodeHead;
     if (node != NULL) {
         do {
             next = node->next;

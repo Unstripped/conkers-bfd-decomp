@@ -415,7 +415,7 @@ s32 func_150CF5E8(s32);
 s32 func_150A50C0(s32, s32, u8 *, s32, s32, s32);
 extern u8 D_80083D40[];
 extern u8 D_80083EC0[];
-extern s32 D_800BE9C8[];
+extern s32 gfxListBuffers[];
 extern s32 D_800BEBA4;
 extern u8 D_800D9C10[];
 
@@ -480,7 +480,7 @@ s32 func_151137D4(s32 arg0, Game13F9D0Model *arg1, s32 arg2, s32 arg3, s32 arg4,
     }
     { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xD9EEFFFF; command->word1 = 0;
       command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xE7000000; command->word1 = 0; }
-    overflow = (D_800BEBA4 < ((arg0 - D_800BE9C8[drawBufferIndex]) >> 3)) ? 1 : 0;
+    overflow = (D_800BEBA4 < ((arg0 - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
     if (overflow != 0) {
         return start;
     }

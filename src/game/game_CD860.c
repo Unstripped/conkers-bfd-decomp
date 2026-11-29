@@ -70,7 +70,7 @@ s32 func_150A2FA4(s32, s32);
 s32 func_150A2CA4(s32);
 extern u8 actors[];
 extern u8 D_800C35EA;
-extern s8 D_8008FD90;
+extern s8 humanPlayerCount;
 extern s32 D_800D3840;
 extern void *D_800CC5EC;
 
@@ -216,7 +216,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         if (func_150A2CA4(arg0) == -1) {
             s32 i;
 
-            for (i = 0; i < D_8008FD90; i++) {
+            for (i = 0; i < humanPlayerCount; i++) {
                 if (func_150A2D84(i, arg0) == 0) {
                     if (D_800D3840 == 2) {
                         return 1;

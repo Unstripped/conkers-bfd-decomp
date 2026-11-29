@@ -104,7 +104,7 @@ void func_1502BD84(struct127 *actor, s32 index) {
         func_1502C608(index);
         return;
     }
-    if (actor->unk1C9 != 0) {
+    if (actor->representationOverride != 0) {
         func_1502FBE8(actor);
     }
     func_1502E4C4(index);
@@ -564,7 +564,7 @@ void func_1502D630(struct127 *, s32 *, s32);
 void *func_1502CCFC(Game58F80Command *, s32, void *, s32, s32, s32 *, s32, s32);
 u8 func_150849CC(void *, s32 *);
 extern void *levelSettings;
-extern s32 D_800BE9C8[], D_800BEBA4, D_800DF7C0;
+extern s32 gfxListBuffers[], D_800BEBA4, D_800DF7C0;
 extern u8 D_800DF7C4;
 
 #define RENDER_ACTOR(index) ((Game58F80RenderActor *)(&actors + (index) * 0x32C))
@@ -616,7 +616,7 @@ s32 func_1502C974(s32 dl, s32 arg1, s32 view, s32 mode, s32 arg4) {
         model = RENDER_ACTOR(arg1)->model;
     }
     dl = (s32)func_1502CCFC((void *)dl, arg1, (void *)view, model, opacity, color, mode, arg4);
-    exceeded = (D_800BEBA4 < ((dl - D_800BE9C8[drawBufferIndex]) >> 3)) ? 1 : 0;
+    exceeded = (D_800BEBA4 < ((dl - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
     if (exceeded) {
         return original;
     }
@@ -1523,7 +1523,7 @@ typedef struct {
 } Game58F80Tri;
 
 extern Game58F80Tri *D_800C6070[];
-extern s32 D_800D19A0[];
+extern s32 modelStreamBase[];
 extern u16 D_800C5EF8[];
 extern Game58F80Seg *D_800C5C08[];
 void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
@@ -1550,7 +1550,7 @@ void func_1502F490(struct127 *actor, f32 *x, f32 *y, f32 *z, s32 triangle) {
         return;
     }
     for (i = 0; i < 3; i++) {
-        verts[i] = (s16 *)(D_800C6070[model][triangle].offset[i] + D_800D19A0[model]);
+        verts[i] = (s16 *)(D_800C6070[model][triangle].offset[i] + modelStreamBase[model]);
     }
     j = 0;
     found = 0;
@@ -1720,15 +1720,15 @@ void func_1502FBE8(struct127 *actor) {
     void *old;
     s32 selection;
 
-    if (actor->unk1C9 == 0) {
+    if (actor->representationOverride == 0) {
         return;
     }
     old = modelDataTable[actor->id];
-    if (actor->unk1C9 == 0xFF) {
-        actor->unk1C9 = 0;
+    if (actor->representationOverride == 0xFF) {
+        actor->representationOverride = 0;
         next = 0;
     } else {
-        next = actor->unk1C9 - 1;
+        next = actor->representationOverride - 1;
         if (next >= actor->unk2C9 || next == ((u8 *)actor)[0x1C8]) {
             return;
         }
@@ -1740,13 +1740,13 @@ void func_1502FBE8(struct127 *actor) {
         D_800C3638 = 0;
     }
     if (old != modelDataTable[selection]) {
-        if (actor->unk84.uh >= D_800C5A90[selection]) {
-            actor->unk84.uh = 0xFFFF;
+        if (actor->animationIndex.uh >= D_800C5A90[selection]) {
+            actor->animationIndex.uh = 0xFFFF;
             func_1505E650(actor, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
         } else {
-            s32 anim = actor->unk84.uh;
+            s32 anim = actor->animationIndex.uh;
 
-            actor->unk84.uh = 0xFFFF;
+            actor->animationIndex.uh = 0xFFFF;
             func_1505E650(actor, anim, 1.0f, 0.0f, 0.0f, 0.0f, 0);
         }
     }

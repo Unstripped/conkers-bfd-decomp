@@ -103,7 +103,7 @@ void *func_10003C40(s32, s32, s32, s32);
 s32 func_151EFF94(u8 *, const u8 *, ...);
 extern u8 D_80085CC0[];
 extern u8 D_80085CC4;
-extern s8 D_8008FD90;
+extern s8 humanPlayerCount;
 extern s32 D_80098B90;
 extern s32 D_80098B94;
 extern Game70200TextNode *D_800CBD68;
@@ -226,7 +226,7 @@ void func_15042ECC(u8 *format, s32 *argumentWords) {
             node->yOrVerticalOffset = D_800CBD7C;
             flags = node->flagsRaw | 1;
             node->flagsRaw = (node->flagsRaw = flags);
-            if (D_8008FD90 >= 2) {
+            if (humanPlayerCount >= 2) {
                 node->scale = D_800CBD80 + D_800CBD80;
             } else {
                 node->scale = D_800CBD80;

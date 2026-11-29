@@ -14,7 +14,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern s64 D_800885B0;
+extern s64 randomState;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150AD9A0 CURRENT (2775) */
 s32 func_150AD9A0(s32 arg0, s32 arg1, s32 arg2) {
@@ -58,11 +58,11 @@ u32 func_150ADA20(void) {
     u64 state;
     u64 next;
 
-    state = (u64) D_800885B0;
+    state = (u64) randomState;
     next = (((state << 63) >> 31) | ((state << 31) >> 32)) ^
            ((state << 44) >> 32);
     next ^= (next >> 20) & 0xFFF;
-    *(u64 *)&D_800885B0 = next;
+    *(u64 *)&randomState = next;
     return (u32) next;
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150ADA20 */
@@ -74,11 +74,11 @@ f32 func_150ADA68(void) {
     u64 state;
     u64 next;
 
-    state = (u64) D_800885B0;
+    state = (u64) randomState;
     next = (((state << 63) >> 31) | ((state << 31) >> 32)) ^
            ((state << 44) >> 32);
     next ^= (next >> 20) & 0xFFF;
-    *(u64 *)&D_800885B0 = next;
+    *(u64 *)&randomState = next;
     return (f32) (s32) ((u32) next & 0xFFFF) * D_8009F740;
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150ADA68 */
@@ -86,7 +86,7 @@ f32 func_150ADA68(void) {
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150ADACC CURRENT (1520) */
 void func_150ADACC(s32 arg0) {
-    D_800885B0 = (s64) arg0 + 1;
+    randomState = (s64) arg0 + 1;
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150ADACC */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_DAE50/func_150ADACC.s")

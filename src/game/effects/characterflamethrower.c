@@ -988,7 +988,7 @@ Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern CharacterFlamethrowerTexel D_800915B0;
-extern s32 D_800D2C9C;
+extern s32 textureLutMode;
 
 Gfx *func_15197148(u8 *actor, Gfx *gdl, s16 cameraIndex) {
     Vtx_t *vtx;
@@ -1033,7 +1033,7 @@ Gfx *func_15197148(u8 *actor, Gfx *gdl, s16 cameraIndex) {
             gdl = func_15142C10(gdl, settings->shade, settings->shade, settings->shade, 0xFF, &flag);
             gdl = func_15142B7C(gdl, 1, 0x160600);
             gdl = func_1513F4E4(gdl, 0xB, &flag);
-            gdl = func_15142FBC(gdl, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
+            gdl = func_15142FBC(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
             if (*(u16 *)(actor + 0x1E) & 2) {
                 index = *(s8 *)(actor + 0x2E) - 1;
                 if (index < 0) {
@@ -3176,7 +3176,6 @@ extern u8 multiplayerActive;
 extern u8 D_800D9C10[];
 extern u8 D_80091064[];
 extern s32 renderModePresets[][2];
-extern s32 D_800D2C9C;
 
 Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex) {
     CharacterFlamethrowerState *state;
@@ -3245,7 +3244,7 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex)
     gdl = (Gfx *)func_15142E24((s32)gdl, (s32)D_80091064, 0, 0, 0, 0, 0x6B, 0, 0, &flag, 3);
     gdl = func_15142B7C(gdl, 0x200005, 0x1F0600);
     gdl = func_1513F4E4(gdl, 0x4C, &flag);
-    gdl = func_15142FBC(gdl, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
+    gdl = func_15142FBC(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
     if (actor->flags1E & 2) {
         index = actor->point_end - 1;
         if (index < 0) {

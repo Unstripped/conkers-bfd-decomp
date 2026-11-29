@@ -105,8 +105,8 @@ void func_151D5D60(void *, s16, s32, void **, u8 *);
 extern f32 D_800A7B60;
 extern f32 D_800A7B64;
 extern f32 frameDeltaInverse;
-extern f32 D_800DD1D8[];
-extern f32 D_800DD1E8[];
+extern f32 cameraAngleSine[];
+extern f32 cameraAngleCosine[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1518E73C CURRENT (5356) */
 void *func_1518E73C(void *arg0, s16 arg1) {
@@ -146,8 +146,8 @@ void *func_1518E73C(void *arg0, s16 arg1) {
             func_10022EC0((*(u8 **)((u8 *)temp_v0 + 0x100)) + 0x40, temp_a1, 0x40U);
         }
         temp_t0 = arg1 * 4;
-        temp_ft5 = *(f32 *)((u8 *)D_800DD1D8 + temp_t0);
-        temp_fs0 = *(f32 *)((u8 *)D_800DD1E8 + temp_t0);
+        temp_ft5 = *(f32 *)((u8 *)cameraAngleSine + temp_t0);
+        temp_fs0 = *(f32 *)((u8 *)cameraAngleCosine + temp_t0);
         var_v1 = -1;
         var_fa0 = ((((*(f32 *)((u8 *)arg0 + 0x40)) - (*(f32 *)((u8 *)arg0 + 0x34))) * temp_fs0) - (temp_ft5 * ((*(f32 *)((u8 *)arg0 + 0x48)) - (*(f32 *)((u8 *)arg0 + 0x3C))))) * frameDeltaInverse;
         if (var_fa0 < 0.0f) {

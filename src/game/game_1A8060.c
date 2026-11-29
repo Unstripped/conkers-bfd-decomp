@@ -44,9 +44,9 @@ typedef struct {
     u8 timer;
 } Game1A8060Entry;
 
-extern Game1A8060Entry **D_800DD460[];
+extern Game1A8060Entry **morphFrameCache[];
 extern Game1A8060Actor actors[];
-extern s32 D_800D19A0[];
+extern s32 modelStreamBase[];
 extern s32 *D_800C4020[];
 extern u8 drawBufferIndex;
 extern s32 frameTicks;
@@ -62,7 +62,7 @@ void func_10004074(s32);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1517ABB0 CURRENT (2305) */
 void func_1517ABB0(void) {
-    u8 **groups = D_800DD460;
+    u8 **groups = morphFrameCache;
     u8 *configs = D_800A7230;
     u16 *counts = D_800C4310;
     s32 groupIndex = 0;
@@ -141,7 +141,7 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
     if (index != 0) {
         index = 0;
         type = kind;
-        if (actors[arg2].unk28C[index][drawBufferIndex] == 0 || D_800D19A0[type] == 0) {
+        if (actors[arg2].unk28C[index][drawBufferIndex] == 0 || modelStreamBase[type] == 0) {
             if (arg0 == blend->cur) {
                 if (gamePaused == 0) {
                     blend->blend += blend->rate * frameTicks;
@@ -164,7 +164,7 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
             return -1;
         }
     }
-    if (D_800D19A0[type] == 0) {
+    if (modelStreamBase[type] == 0) {
         return -1;
     }
     if (actors[arg2].unk28C[index][drawBufferIndex] == 0) {
@@ -186,26 +186,26 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
         blend->hold = 3;
         blend->rate = 1.0f / arg1;
     }
-    if (D_800DD460[group] == NULL) {
+    if (morphFrameCache[group] == NULL) {
         s32 failed;
 
-        D_800DD460[group] = func_10003C40(D_800C4310[config->set] * 4, 1, 0, 2);
-        if (D_800DD460[group] == NULL) {
+        morphFrameCache[group] = func_10003C40(D_800C4310[config->set] * 4, 1, 0, 2);
+        if (morphFrameCache[group] == NULL) {
             return -1;
         }
         failed = 0;
         for (i = 0; i < D_800C4310[config->set]; i++) {
-            D_800DD460[group][i] = func_10003C40(config->slots * 8, 1, 0, 2);
-            if (D_800DD460[group][i] != NULL) {
-                func_100226F0(D_800DD460[group][i], config->slots * 8);
+            morphFrameCache[group][i] = func_10003C40(config->slots * 8, 1, 0, 2);
+            if (morphFrameCache[group][i] != NULL) {
+                func_100226F0(morphFrameCache[group][i], config->slots * 8);
             } else {
                 failed = 1;
             }
         }
         if (failed) {
             for (i = 0; i < D_800C4310[config->set]; i++) {
-                if (D_800DD460[group][i] != NULL) {
-                    func_10004074((s32)D_800DD460[group][i]);
+                if (morphFrameCache[group][i] != NULL) {
+                    func_10004074((s32)morphFrameCache[group][i]);
                 }
             }
             return -1;
@@ -219,24 +219,24 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
     }
     vtxBase = (Vtx *)actors[arg2].unk28C[index][drawBufferIndex];
     for (j = 0; j < D_800C4310[config->set]; j++) {
-        if (D_800DD460[group][j][blend->cur].resource == 0) {
-            D_800DD460[group][j][blend->cur].resource = func_1502B5C8(&size, 4, 0x13, group, j, blend->cur);
-            if (D_800DD460[group][j][blend->cur].resource == 0) {
+        if (morphFrameCache[group][j][blend->cur].resource == 0) {
+            morphFrameCache[group][j][blend->cur].resource = func_1502B5C8(&size, 4, 0x13, group, j, blend->cur);
+            if (morphFrameCache[group][j][blend->cur].resource == 0) {
                 return -1;
             }
         }
-        if (D_800DD460[group][j][blend->prev].resource == 0) {
-            D_800DD460[group][j][blend->prev].resource = func_1502B5C8(&size, 4, 0x13, group, j, blend->prev);
-            if (D_800DD460[group][j][blend->prev].resource == 0) {
-                func_10004074(D_800DD460[group][j][blend->cur].resource);
-                D_800DD460[group][j][blend->cur].resource = 0;
+        if (morphFrameCache[group][j][blend->prev].resource == 0) {
+            morphFrameCache[group][j][blend->prev].resource = func_1502B5C8(&size, 4, 0x13, group, j, blend->prev);
+            if (morphFrameCache[group][j][blend->prev].resource == 0) {
+                func_10004074(morphFrameCache[group][j][blend->cur].resource);
+                morphFrameCache[group][j][blend->cur].resource = 0;
                 return -1;
             }
         }
-        D_800DD460[group][j][blend->cur].timer = 3;
-        D_800DD460[group][j][blend->prev].timer = 3;
-        a = (s16 (*)[3])D_800DD460[group][j][blend->prev].resource;
-        b = (s16 (*)[3])D_800DD460[group][j][blend->cur].resource;
+        morphFrameCache[group][j][blend->cur].timer = 3;
+        morphFrameCache[group][j][blend->prev].timer = 3;
+        a = (s16 (*)[3])morphFrameCache[group][j][blend->prev].resource;
+        b = (s16 (*)[3])morphFrameCache[group][j][blend->cur].resource;
         vtx = &vtxBase[D_800C4020[type][j]];
         for (i = 0; i < config->vertexCounts[j]; i++) {
             vtx[i].v.ob[0] = a[i][0] + ((f32)b[i][0] - a[i][0]) * blend->blend;

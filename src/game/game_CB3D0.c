@@ -147,14 +147,14 @@ s32 func_1509DFC4(s32 arg0, u32 arg1, T1ACB3D0Args *arg2) {
         struct108 *cam = cameras;
 
         func_150495B0(&D_800D2FD8[arg2->first], (f32)arg2->second * 0.000015258789f, &D_800D2FC0[arg2->first],
-                      (f32)arg2->third * 0.000015258789f, (f32)arg2->fourth * 0.000015258789f, cam->unk7B4);
+                      (f32)arg2->third * 0.000015258789f, (f32)arg2->fourth * 0.000015258789f, cam->smoothingStep);
         return (s32)(D_800D2FD8[arg2->first] * 65536.0f);
     }
     case 26: {
         struct108 *cam = cameras;
 
         func_15049688(&D_800D2FD8[arg2->first], (f32)arg2->second * 0.000015258789f, &D_800D2FC0[arg2->first],
-                      (f32)arg2->third * 0.000015258789f, (f32)arg2->fourth * 0.000015258789f, cam->unk7B4);
+                      (f32)arg2->third * 0.000015258789f, (f32)arg2->fourth * 0.000015258789f, cam->smoothingStep);
         return (s32)(D_800D2FD8[arg2->first] * 65536.0f);
     }
     case 24: {

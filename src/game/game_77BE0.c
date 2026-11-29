@@ -222,35 +222,35 @@ typedef struct Game77BE0State {
     Game77BE0TimerState *field_31C;
 } Game77BE0State;
 
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern s32 frameTicks;
 
 void func_1504BC38(Game77BE0State *arg0) {
 
     if (arg0->field89 != 0 && arg0->field89 < 250) {
-        if (D_800BE9A0 >= arg0->field89) arg0->field89 = 0;
-        else arg0->field89 = arg0->field89 - D_800BE9A0;
+        if (frameSteps >= arg0->field89) arg0->field89 = 0;
+        else arg0->field89 = arg0->field89 - frameSteps;
     }
     if (arg0->field228 != 0) {
         s32 timer = arg0->field228;
-        if (D_800BE9A0 >= arg0->field228) arg0->field228 = 0;
-        else arg0->field228 = timer - D_800BE9A0;
+        if (frameSteps >= arg0->field228) arg0->field228 = 0;
+        else arg0->field228 = timer - frameSteps;
     }
     if (arg0->fieldAE != 0) arg0->fieldAE = arg0->fieldAE - 1;
     if (arg0->field8A != 255) {
-        if (D_800BE9A0 >= arg0->field8A) arg0->field8A = 0;
-        else arg0->field8A = arg0->field8A - D_800BE9A0;
+        if (frameSteps >= arg0->field8A) arg0->field8A = 0;
+        else arg0->field8A = arg0->field8A - frameSteps;
     }
     if (arg0->field125 != 255) {
-        if (D_800BE9A0 >= arg0->field125) arg0->field125 = 0;
-        else arg0->field125 = arg0->field125 - D_800BE9A0;
+        if (frameSteps >= arg0->field125) arg0->field125 = 0;
+        else arg0->field125 = arg0->field125 - frameSteps;
     }
-    if (arg0->field_31C->field4A > 0) arg0->field_31C->field4A = arg0->field_31C->field4A - D_800BE9A0;
-    if (arg0->field_31C->field4B > 0) arg0->field_31C->field4B = arg0->field_31C->field4B - D_800BE9A0;
-    if (arg0->field_31C->field44 > 0) arg0->field_31C->field44 = arg0->field_31C->field44 - D_800BE9A0;
+    if (arg0->field_31C->field4A > 0) arg0->field_31C->field4A = arg0->field_31C->field4A - frameSteps;
+    if (arg0->field_31C->field4B > 0) arg0->field_31C->field4B = arg0->field_31C->field4B - frameSteps;
+    if (arg0->field_31C->field44 > 0) arg0->field_31C->field44 = arg0->field_31C->field44 - frameSteps;
     if (arg0->field107 != 0) arg0->field107 = arg0->field107 - 1;
-    if (arg0->field1D0 > 0) arg0->field1D0 = arg0->field1D0 - D_800BE9A0;
-    if (arg0->field_31C->field54 > 0) arg0->field_31C->field54 = arg0->field_31C->field54 - D_800BE9A0;
+    if (arg0->field1D0 > 0) arg0->field1D0 = arg0->field1D0 - frameSteps;
+    if (arg0->field_31C->field54 > 0) arg0->field_31C->field54 = arg0->field_31C->field54 - frameSteps;
     if (arg0->field_31C->field55 != 0) arg0->field_31C->field55 = arg0->field_31C->field55 - 1;
     arg0->field_31C->field52 >>= 1;
     if (arg0->field_31C->field19E != 0) {
@@ -485,7 +485,6 @@ void func_1504C0E8(u8 *arg0, s32 arg1, f32 arg2) {
     }
 }
 
-extern u8 D_800BE9A0;
 extern s32 D_800CC288;
 
 void func_1504C854(Game77BE0State *arg0) {
@@ -498,14 +497,14 @@ void func_1504C854(Game77BE0State *arg0) {
     temp_v0 = arg0->field_31C;
     temp_v1 = temp_v0->field_8E;
     if (temp_v1 > 0) {
-        temp_v0->field_8E = temp_v1 - D_800BE9A0;
+        temp_v0->field_8E = temp_v1 - frameSteps;
     } else {
         temp_v0->field_8A = 0;
     }
     temp_v0_2 = arg0->field_31C;
     temp_v1_2 = temp_v0_2->field_8F;
     if (temp_v1_2 > 0) {
-        temp_v0_2->field_8F = temp_v1_2 - D_800BE9A0;
+        temp_v0_2->field_8F = temp_v1_2 - frameSteps;
         return;
     }
     temp_v0_2->field_8C = 0;

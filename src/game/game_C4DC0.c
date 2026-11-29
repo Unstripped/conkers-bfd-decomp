@@ -14,7 +14,7 @@
 s32 func_15082A44(void *, s32, s32, s32, s32);
 s32 func_15083E0C(s32);
 void *func_15083E90(u8, s32);
-extern s32 D_800D20FC;
+extern s32 actorDescriptors;
 
 s32 func_15097910(s32 arg0, u8 arg1) {
     s32 result;
@@ -27,8 +27,8 @@ s32 func_15097910(s32 arg0, u8 arg1) {
     if (result != -1) {
         entry = func_15083E90(((u8 *)&selector)[3], result);
         if (entry == 0) {
-            *(u8 *)((u8 *)D_800D20FC + result * 0x30 + 2) = 0;
-            if (func_15082A44((void *)(result * 0x30 + D_800D20FC), result, 0, 0, 0) == 0) {
+            *(u8 *)((u8 *)actorDescriptors + result * 0x30 + 2) = 0;
+            if (func_15082A44((void *)(result * 0x30 + actorDescriptors), result, 0, 0, 0) == 0) {
                 return -1;
             }
             index = func_15083E0C(((u8 *)&selector)[3]);
@@ -56,7 +56,7 @@ s32 func_150979CC(s32 arg0, void *arg1) {
         return 0;
     }
     if (arg0 < D_800D2100) {
-        *(u8 *)((u8 *)D_800D20FC + arg0 * 0x30 + 2) = 1;
+        *(u8 *)((u8 *)actorDescriptors + arg0 * 0x30 + 2) = 1;
     }
     if (D_800D3840 == 2) {
         if (*(s32 *)((u8 *)arg1 + 4) == 0) {

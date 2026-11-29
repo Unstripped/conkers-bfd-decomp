@@ -30,7 +30,7 @@ typedef struct Game131A90Surface {
 s32 func_150A3A70(s32, s32);
 void func_1510F800(s32);
 extern f32 D_800A2370;
-extern Game131A90Surface D_800D3300[];
+extern Game131A90Surface groundHits[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15104634 CURRENT (5352) */
 s32 func_15104634(f32 arg0, f32 arg1, f32 arg2, f32 *arg3) {
@@ -56,7 +56,7 @@ s32 func_15104634(f32 arg0, f32 arg1, f32 arg2, f32 *arg3) {
         return 0;
     }
     selectedCount = 0;
-    surface = D_800D3300;
+    surface = groundHits;
     for (i = 0; i < count; i++, surface++) {
         offset = surface->vertexOffsets;
         for (j = 0; j < 3; j++, offset++) {
@@ -77,16 +77,16 @@ s32 func_15104634(f32 arg0, f32 arg1, f32 arg2, f32 *arg3) {
     nearest = D_800A2370;
     for (i = 0; i < selectedCount; i++) {
         j = selected[i];
-        distance = (f32) D_800D3300[j].height * 0.00390625f - arg2;
+        distance = (f32) groundHits[j].height * 0.00390625f - arg2;
         if (distance < 0.0f) {
-            distance = -((f32) D_800D3300[j].height * 0.00390625f - arg2);
+            distance = -((f32) groundHits[j].height * 0.00390625f - arg2);
         }
         if (distance < nearest || best == -1) {
             nearest = distance;
             best = j;
         }
     }
-    *arg3 = (f32) D_800D3300[best].height * 0.00390625f;
+    *arg3 = (f32) groundHits[best].height * 0.00390625f;
     return 1;
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15104634 */

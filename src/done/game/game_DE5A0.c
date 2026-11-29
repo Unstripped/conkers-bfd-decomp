@@ -96,9 +96,9 @@ void func_150B12FC(u8 *arg0) {
 }
 void func_15052760(void *, s16);
 void func_150585F0(u8 *, f32);
-extern u8 *D_800D20FC;
+extern u8 *actorDescriptors;
 
-/* 0x30-byte records behind D_800D20FC (y at 0x8, as in Game43B20Source). */
+/* 0x30-byte records behind actorDescriptors (y at 0x8, as in Game43B20Source). */
 typedef struct GameDE5A0Track {
     u8 pad0[8];
     s16 y;
@@ -116,7 +116,7 @@ void func_150B1484(u8 *arg0) {
     if (arg0[0x104] == 0) {
         f32 height;
 
-        height = (f32)((GameDE5A0Track *)D_800D20FC)[arg0[0x13F]].y + 210.0f;
+        height = (f32)((GameDE5A0Track *)actorDescriptors)[arg0[0x13F]].y + 210.0f;
         if (!(*(u16 *)(arg0 + 0x22C) & 8)) {
             if (arg0[0x223] != 3) {
                 *(f32 *)(arg0 + 0xB8) = *(f32 *)(arg0 + 0x20) * -0.5f;
@@ -183,7 +183,7 @@ f32 func_150AD78C(f32);
 void func_1505A770(void *);
 extern f32 D_8009F8C4;
 extern f32 D_8009F8C8;
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern u8 currentActorIndex;
 
 void func_150B17DC(u8 *arg0) {
@@ -213,8 +213,8 @@ void func_150B17DC(u8 *arg0) {
         func_1505A184(*(u16 *)((u8 *)temp_s0 + 0x7A), *(f32 *)((u8 *)temp_s0 + 0xB8) * -7.0f, 0.0f, &sp34, &sp30, &sp2C);
         *(f32 *)((u8 *)temp_s0 + 0x14) = (f32) (*(f32 *)((u8 *)arg0 + 0x14) + sp34);
         *(f32 *)((u8 *)temp_s0 + 0x1C) = (f32) (*(f32 *)((u8 *)arg0 + 0x1C) + sp30);
-        *(u16 *)((u8 *)temp_s0 + 0x7A) = (u16) (*(u16 *)((u8 *)temp_s0 + 0x7A) + (D_800BE9A0 << 8));
-        *(u8 *)((u8 *)arg0 + 0x7E) = (u8) (*(u8 *)((u8 *)arg0 + 0x7E) + D_800BE9A0);
+        *(u16 *)((u8 *)temp_s0 + 0x7A) = (u16) (*(u16 *)((u8 *)temp_s0 + 0x7A) + (frameSteps << 8));
+        *(u8 *)((u8 *)arg0 + 0x7E) = (u8) (*(u8 *)((u8 *)arg0 + 0x7E) + frameSteps);
         *(s8 *)((u8 *)temp_s0 + 0xAD) = 0;
         *(f32 *)((u8 *)temp_s0 + 0x3C) = 0.0f;
         *(f32 *)((u8 *)temp_s0 + 0x16C) = 0.0f;

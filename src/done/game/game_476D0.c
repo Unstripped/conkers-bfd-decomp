@@ -72,7 +72,7 @@ typedef union Game476D0DisplayCommand {
     u64 alignment;
 } Game476D0DisplayCommand;
 
-extern Game476D0DisplayCommand *D_800BE9C8[];
+extern Game476D0DisplayCommand *gfxListBuffers[];
 extern Game476D0DisplayCommand *D_800BE9D8[];
 
 void func_1501A39C(void) {
@@ -80,7 +80,7 @@ void func_1501A39C(void) {
     Game476D0DisplayCommand *gdl;
 
     for (i = 0; i < 2; i++) {
-        gdl = D_800BE9C8[i];
+        gdl = gfxListBuffers[i];
         { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xDB060000; command->words.word1 = 0; }
         { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xDB060000; command->words.word1 = 0; }
         { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xDE000000; command->words.word1 = (u32)&D_8002C930; }

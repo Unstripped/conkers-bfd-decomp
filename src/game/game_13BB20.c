@@ -19,7 +19,7 @@ typedef struct Game13BB20Surface {
     s32 owner;
 } Game13BB20Surface;
 
-extern Game13BB20Surface D_800D3300[];
+extern Game13BB20Surface groundHits[];
 
 s32 func_1510E670(s32 arg0) {
     u8 **verts;
@@ -32,8 +32,8 @@ s32 func_1510E670(s32 arg0) {
     f32 normal[3];
     f32 normal_y;
 
-    verts = D_800D3300[arg0].vertices;
-    offset = D_800D3300[arg0].offset;
+    verts = groundHits[arg0].vertices;
+    offset = groundHits[arg0].offset;
     if (verts != 0) {
         v0 = (s16 *)(verts[0] + offset);
         v1 = (s16 *)(verts[1] + offset);
@@ -117,7 +117,7 @@ f32 func_1510F648(f32 arg0, f32 arg1, f32 arg2) {
     func_150A44F0(output, &D_800D3830, 0);
     found = func_150A43E0((s32)arg0, (s32)arg2, output, &D_800D3830);
     if (found != 0) {
-        result = (f32)D_800D3300[0].height * 0.00390625f;
+        result = (f32)groundHits[0].height * 0.00390625f;
     } else {
         result = D_800A2D98;
     }
@@ -218,18 +218,18 @@ s32 func_1510F8D8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     }
     best = 0;
     target = arg1;
-    bestDiff = target - D_800D3300[0].height * 0.00390625f;
+    bestDiff = target - groundHits[0].height * 0.00390625f;
     for (i = 1; i < count; i++) {
-        diff = target - D_800D3300[i].height * 0.00390625f;
+        diff = target - groundHits[i].height * 0.00390625f;
         if ((bestDiff >= 0.0f && diff < bestDiff && diff >= 0.0f) || (bestDiff < 0.0f && bestDiff < diff)) {
             bestDiff = diff;
             best = i;
         }
     }
     if (arg3 != NULL) {
-        *arg3 = (s32)D_800D3300[best].vertices;
+        *arg3 = (s32)groundHits[best].vertices;
     }
-    return D_800D3300[best].height * 0.00390625f;
+    return groundHits[best].height * 0.00390625f;
 }
 
 Game13BB20Node *func_1510FD20(s32, s32);

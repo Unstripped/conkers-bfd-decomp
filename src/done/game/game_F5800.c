@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_narrow_effect_record_cores.md
  */
 
-extern u8 D_800BE9A0;
+extern u8 frameSteps;
 extern s32 frameTicks;
 
 typedef struct GameF5800Record {
@@ -50,7 +50,7 @@ void func_150C8350(void) {
                 D_800BE4E0[i].speed = D_800BE4E0[i].speed + step * sign;
             }
         }
-        D_800BE4E0[i].pos += D_800BE4E0[i].speed * D_800BE4E0[i].dir * D_800BE9A0;
+        D_800BE4E0[i].pos += D_800BE4E0[i].speed * D_800BE4E0[i].dir * frameSteps;
         pos = D_800BE4E0[i].pos;
         if (pos >= 0x500) {
             D_800BE4E0[i].pos = pos - 0x500;

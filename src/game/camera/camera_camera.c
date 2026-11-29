@@ -39,7 +39,7 @@ void func_15122AE0(void) {
     for (i = 0; maxPlayerIndex >= i; i = (s16)(i + 1)) {
         camera = cameras + i;
         if (func_150859AC((s16)i, 0) != 0 || i == 0) {
-            camera->unk7B4 = scale;
+            camera->smoothingStep = scale;
             if (gamePaused == 0 || D_800C35EA != 0 || D_800D2DB4 != 0) {
                 func_151239CC(camera, 5);
                 func_15122C5C(camera);
@@ -283,9 +283,9 @@ void func_1512317C(struct108 *camera) {
         (*(u8 **)((u8 *)camera + 0x3D4))[0x198] = camera->unk73C;
         if (camera->unk73C != 0 || camera->unk73C == 3) {
             func_150495B0((f32 *)((u8 *)camera + 0x74C), 0.0f, (f32 *)((u8 *)camera + 0x79C),
-                4.0f, 9.0f, camera->unk7B4);
+                4.0f, 9.0f, camera->smoothingStep);
             func_150495B0((f32 *)((u8 *)camera + 0x754), 0.0f, (f32 *)((u8 *)camera + 0x7A0),
-                4.0f, 9.0f, camera->unk7B4);
+                4.0f, 9.0f, camera->smoothingStep);
         }
         if (camera->unk2C != 0x100 && camera->unk73C != 0) {
             camera->unk73C = 0;
@@ -808,7 +808,7 @@ void func_151247C0(void *arg0) {
         } else {
             func_150495B0(&camera->unk670, camera->unk674,
                 (f32 *)((u8 *)camera + 0x678), *(f32 *)((u8 *)camera + 0x3B4) * 0.25f,
-                *(f32 *)((u8 *)camera + 0x3B8) * 0.25f, camera->unk7B4);
+                *(f32 *)((u8 *)camera + 0x3B8) * 0.25f, camera->smoothingStep);
         }
         if (camera->unk244 != 0) {
             if (camera->snapToTarget != 0) {
@@ -840,7 +840,7 @@ void func_151247C0(void *arg0) {
                 *(f32 *)((u8 *)camera + 0x998) = 0.0f;
             } else {
                 func_150495B0((f32 *)((u8 *)camera + 0x994), *(f32 *)((u8 *)camera + 0x99C), (f32 *)((u8 *)camera + 0x998),
-                    4.0f, 6.0f, camera->unk7B4);
+                    4.0f, 6.0f, camera->smoothingStep);
             }
             offset_x = *(f32 *)((u8 *)camera + 0x994) * func_15047D60(camera->unk39C - D_800A34FC);
             offset_z = *(f32 *)((u8 *)camera + 0x994) * func_15047C00(camera->unk39C - D_800A3500);
@@ -961,7 +961,7 @@ void func_15124C38(struct108 *camera, f32 *arg1) {
 
             func_1507E1D0(*(void **)((u8 *)camera + 0x3D0), &sp40, &anchorY, &sp48);
             func_150495B0((f32 *)((u8 *)camera + 0x2C0), anchorY, (f32 *)((u8 *)camera + 0x2A0), 4.0f, 8.0f,
-                          camera->unk7B4);
+                          camera->smoothingStep);
             return;
         }
         {
@@ -1032,7 +1032,7 @@ void func_15124C38(struct108 *camera, f32 *arg1) {
                 limit += limit;
             }
             func_150495B0((f32 *)((u8 *)camera + 0x2C0), target, (f32 *)((u8 *)camera + 0x2A0), speed, limit,
-                          camera->unk7B4);
+                          camera->smoothingStep);
         }
     }
 }

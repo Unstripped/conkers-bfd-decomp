@@ -75,7 +75,7 @@ void func_1504715C(void *, void *);
 s32 func_15134070(void *);
 void func_15143134(f32 *, f32 *, s32);
 void func_15153F18(s16 *, void *, s32, s32, s32);
-extern u8 D_800A3FD8[];
+extern u8 fragmentEffectProfiles[];
 extern f32 D_800AA120;
 extern f32 D_800AA2A0;
 extern f32 D_800AA2A4;
@@ -100,7 +100,7 @@ void func_151B01B8(void *arg0, void *arg1) {
             ((*(u8 *)((u8 *)arg1 + 4) == 0x53 || *(u8 *)((u8 *)arg1 + 4) == 0xA5) ?
                 4 : func_15134070(arg1)) : 4;
         if (effectProfileIndex != 0x63) {
-            if (D_800A3FD8[effectProfileIndex * 0x10 + 0xE] != 2) {
+            if (fragmentEffectProfiles[effectProfileIndex * 0x10 + 0xE] != 2) {
                 shade = ((s32) *(u16 *)((u8 *)arg0 + 0x7A) >> 8) + 0x40;
                 func_15143134(&D_800AA120, &packet.position[0], *(s32 *)((u8 *)arg0 + 0x1D4) + 0x180);
                 packet.field2C = 0xA;
@@ -122,7 +122,7 @@ void func_151B01B8(void *arg0, void *arg1) {
                 packet.field24 = 6.0f;
                 packet.field28 = D_800AA2B0;
                 packet.field40 = 0.5f;
-                if (D_800A3FD8[effectProfileIndex * 0x10 + 0xE] == 1) {
+                if (fragmentEffectProfiles[effectProfileIndex * 0x10 + 0xE] == 1) {
                     packet.field3C = 1;
                 } else {
                     packet.field3C = 0;
@@ -522,8 +522,8 @@ f32 sqrtf(f32);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-extern f32 D_800DD1D8[];
-extern f32 D_800DD1E8[];
+extern f32 cameraAngleSine[];
+extern f32 cameraAngleCosine[];
 
 void *func_151B14AC(u8 *arg0, s16 arg1) {
     void *vertices;
@@ -550,8 +550,8 @@ void *func_151B14AC(u8 *arg0, s16 arg1) {
         return 0;
     }
     sign = -1.0f;
-    negativeWidth = (D_800DD1E8[arg1] * (*(f32 *)(arg0 + 0x40) - *(f32 *)(arg0 + 0x34)) -
-             (*(f32 *)(arg0 + 0x48) - *(f32 *)(arg0 + 0x3C)) * D_800DD1D8[arg1]) * frameDeltaInverse;
+    negativeWidth = (cameraAngleCosine[arg1] * (*(f32 *)(arg0 + 0x40) - *(f32 *)(arg0 + 0x34)) -
+             (*(f32 *)(arg0 + 0x48) - *(f32 *)(arg0 + 0x3C)) * cameraAngleSine[arg1]) * frameDeltaInverse;
     if (negativeWidth < 0.0f) {
         sign = 1.0f;
         negativeWidth = -negativeWidth;
@@ -566,23 +566,23 @@ void *func_151B14AC(u8 *arg0, s16 arg1) {
     heightCos = *(f32 *)(arg0 + 0x30) * cosine;
     heightSin = *(f32 *)(arg0 + 0x30) * sine;
     negativeWidth = -widthCos;
-    *(s16 *)vertices = (s32)(*(f32 *)(arg0 + 0x34) + D_800DD1E8[arg1] * negativeWidth);
+    *(s16 *)vertices = (s32)(*(f32 *)(arg0 + 0x34) + cameraAngleCosine[arg1] * negativeWidth);
     *(s16 *)((u8 *)vertices + 2) = (s32)(*(f32 *)(arg0 + 0x38) + widthSin);
-    *(s16 *)((u8 *)vertices + 4) = (s32)(*(f32 *)(arg0 + 0x3C) - D_800DD1D8[arg1] * negativeWidth);
+    *(s16 *)((u8 *)vertices + 4) = (s32)(*(f32 *)(arg0 + 0x3C) - cameraAngleSine[arg1] * negativeWidth);
     *(s16 *)((u8 *)vertices + 6) = 0;
-    *(s16 *)((u8 *)vertices + 0x10) = (s32)(*(f32 *)(arg0 + 0x34) + D_800DD1E8[arg1] * widthCos);
+    *(s16 *)((u8 *)vertices + 0x10) = (s32)(*(f32 *)(arg0 + 0x34) + cameraAngleCosine[arg1] * widthCos);
     *(s16 *)((u8 *)vertices + 0x12) = (s32)(*(f32 *)(arg0 + 0x38) - widthSin);
-    *(s16 *)((u8 *)vertices + 0x14) = (s32)(*(f32 *)(arg0 + 0x3C) - D_800DD1D8[arg1] * widthCos);
+    *(s16 *)((u8 *)vertices + 0x14) = (s32)(*(f32 *)(arg0 + 0x3C) - cameraAngleSine[arg1] * widthCos);
     *(s16 *)((u8 *)vertices + 0x16) = 0;
     cosine = widthCos - heightSin;
-    *(s16 *)((u8 *)vertices + 0x20) = (s32)(*(f32 *)(arg0 + 0x34) + D_800DD1E8[arg1] * cosine);
+    *(s16 *)((u8 *)vertices + 0x20) = (s32)(*(f32 *)(arg0 + 0x34) + cameraAngleCosine[arg1] * cosine);
     *(s16 *)((u8 *)vertices + 0x22) = (s32)(*(f32 *)(arg0 + 0x38) - widthSin - heightCos);
-    *(s16 *)((u8 *)vertices + 0x24) = (s32)(*(f32 *)(arg0 + 0x3C) - D_800DD1D8[arg1] * cosine);
+    *(s16 *)((u8 *)vertices + 0x24) = (s32)(*(f32 *)(arg0 + 0x3C) - cameraAngleSine[arg1] * cosine);
     *(s16 *)((u8 *)vertices + 0x26) = 0;
     cosine = -(widthCos + heightSin);
-    *(s16 *)((u8 *)vertices + 0x30) = (s32)(*(f32 *)(arg0 + 0x34) + D_800DD1E8[arg1] * cosine);
+    *(s16 *)((u8 *)vertices + 0x30) = (s32)(*(f32 *)(arg0 + 0x34) + cameraAngleCosine[arg1] * cosine);
     *(s16 *)((u8 *)vertices + 0x32) = (s32)(*(f32 *)(arg0 + 0x38) + widthSin - heightCos);
-    *(s16 *)((u8 *)vertices + 0x34) = (s32)(*(f32 *)(arg0 + 0x3C) - D_800DD1D8[arg1] * cosine);
+    *(s16 *)((u8 *)vertices + 0x34) = (s32)(*(f32 *)(arg0 + 0x3C) - cameraAngleSine[arg1] * cosine);
     *(s16 *)((u8 *)vertices + 0x36) = 0;
     return base;
 }
