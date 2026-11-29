@@ -434,9 +434,9 @@ void func_1509C120(void) {
     void *entries[4];
     void *old;
 
-    n = func_150ADA20() & 3;
+    n = randomU32() & 3;
     old = gameFlags;
-    if (old == NULL || (func_150ADA20() & 4)) {
+    if (old == NULL || (randomU32() & 4)) {
         for (i = 0; i <= n; i++) {
             entries[i] = func_10003C40(0x1B, 0xFF, 2, 0);
         }

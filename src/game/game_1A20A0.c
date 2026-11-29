@@ -65,27 +65,27 @@ void func_15174BF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
         do {
             actor = func_15167A68(0xA, 0, 0xF8, 1, 0xFF, 1);
             if (actor == NULL) return;
-            x = (s32)(func_150ADA20() & 0x7F) + arg2 - 0x3F;
-            z = (s32)(func_150ADA20() & 0x7F) + arg4 - 0x3F;
+            x = (s32)(randomU32() & 0x7F) + arg2 - 0x3F;
+            z = (s32)(randomU32() & 0x7F) + arg4 - 0x3F;
             actor->group = arg1;
             actor->flags = 3;
             actor->y = height;
             actor->x = (f32)x;
             actor->z = (f32)z;
-            actor->timer = func_150ADA20() % 15U + 0xA;
+            actor->timer = randomU32() % 15U + 0xA;
             actor->enabled = 1;
-            angle = (s32)(func_150ADA20() & 0x1F) + baseAngle - 0xF;
+            angle = (s32)(randomU32() & 0x1F) + baseAngle - 0xF;
             if (angle < 0) angle += 0x168;
             else if (angle >= 0x168) angle -= 0x168;
-            pitch = (s32)(func_150ADA20() & 0x1F) - 0xF;
+            pitch = (s32)(randomU32() & 0x1F) - 0xF;
             actor->roll = 0.0f;
             actor->velocity = -1.0f;
             actor->pitch = (f32)pitch;
             actor->yaw = (f32)angle;
-            actor->yawStep = (f32)((s32)(func_150ADA20() & 0xFF) - 0x80) * 0.01f;
+            actor->yawStep = (f32)((s32)(randomU32() & 0xFF) - 0x80) * 0.01f;
             actor->fieldBC = 0.0f;
-            actor->scale = (f32)(s32)(func_150ADA20() & 0xFFFF) * 0.000030517578125f * arg7 + arg6;
-            modelIndex = func_150ADA20() & 1;
+            actor->scale = (f32)(s32)(randomU32() & 0xFFFF) * 0.000030517578125f * arg7 + arg6;
+            modelIndex = randomU32() & 1;
             actor->model = D_800DDE88[modelIndex].model;
             actor->modelIndex = modelIndex;
             if (index == 0) actor->sound = func_10010E78(0, 0xA2, 0x7D00, 0, 0, 0, x, arg3, z, 0x3E8, 0xFA0);
@@ -144,21 +144,21 @@ void func_15174FA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
             if (actor == NULL) return;
             radius = arg5 >> 1;
             height = (f32)initialHeight;
-            x = (func_150ADA20() % (u32)arg5) + initialX - radius;
-            z = (func_150ADA20() % (u32)arg5) + arg4 - radius;
+            x = (randomU32() % (u32)arg5) + initialX - radius;
+            z = (randomU32() % (u32)arg5) + arg4 - radius;
             actor->group = arg1;
             actor->x = (f32)x;
             actor->y = height;
             actor->z = (f32)z;
-            actor->timer = func_150ADA20() % 3U + 4;
+            actor->timer = randomU32() % 3U + 4;
             actor->enabled = 0;
-            actor->pitch = (f32)((s32)(func_150ADA20() & 0x1F) - 0xF);
-            actor->yaw = (f32)(func_150ADA20() % 360U);
-            actor->roll = (f32)((s32)(func_150ADA20() & 0x1F) - 0xF);
+            actor->pitch = (f32)((s32)(randomU32() & 0x1F) - 0xF);
+            actor->yaw = (f32)(randomU32() % 360U);
+            actor->roll = (f32)((s32)(randomU32() & 0x1F) - 0xF);
             actor->velocity = 0.0f;
             actor->fieldBC = 0.0f;
             actor->yawStep = 3.0f;
-            actor->scale = (f32)(s32)(func_150ADA20() & 0xFFFF) * 0.000030517578125f * arg9 + arg8;
+            actor->scale = (f32)(s32)(randomU32() & 0xFFFF) * 0.000030517578125f * arg9 + arg8;
             actor->model = (u8 *)D_800DDF14;
             actor->modelIndex = 7;
             count = func_150A3A70(x, z);
@@ -180,8 +180,8 @@ void func_15174FA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
                 } else {
                     actor->phase = 2;
                     actor->flags = 4;
-                    *(f32 *)((u8 *)actor + 0xE4) = (f32)((s32)(func_150ADA20() & 0x7F) + minimum + 300);
-                    actor->y = (f32)((s32)(func_150ADA20() & 0x7F) + minimum + 300);
+                    *(f32 *)((u8 *)actor + 0xE4) = (f32)((s32)(randomU32() & 0x7F) + minimum + 300);
+                    actor->y = (f32)((s32)(randomU32() & 0x7F) + minimum + 300);
                 }
                 *(f32 *)((u8 *)actor + 0xCC) = 0;
                 *(s16 *)((u8 *)actor + 0xD0) = initialX;
@@ -224,18 +224,18 @@ void func_15175390(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         }
         for (index = 0; index < arg0; index++) {
             if (arg11 != 0) {
-                slot = func_150ADA20() % arg11;
+                slot = randomU32() % arg11;
             } else {
                 slot = 0;
             }
             actor = func_15167A68(arg10 + slot, 0, 0xF8, 1, 0xFF, 1);
             if (actor == NULL) return;
             range = arg5 - arg8;
-            x = (s32)func_150ADA20() % range;
+            x = (s32)randomU32() % range;
             y = arg3;
             x = (x < 0) ? x - arg8 : x + arg8;
             x += arg2;
-            z = (s32)func_150ADA20() % range;
+            z = (s32)randomU32() % range;
             z = (z < 0) ? z - arg8 : z + arg8;
             z += arg4;
             if (arg14 == 0 || (arg17 & 1)) {
@@ -244,7 +244,7 @@ void func_15175390(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
             if (arg14 == 0) {
                 y = (s32)actor->baseHeight;
             } else if (arg7 != 0) {
-                y += func_150ADA20() % (u32)arg7;
+                y += randomU32() % (u32)arg7;
             }
             actor->group = arg1;
             actor->flags = arg9;
@@ -252,17 +252,17 @@ void func_15175390(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
             actor->x = (f32)x;
             actor->y = (f32)y;
             actor->z = (f32)z;
-            actor->timer = func_150ADA20() % 15U + 0xA;
+            actor->timer = randomU32() % 15U + 0xA;
             actor->enabled = 0;
             if (arg9 & 0x10000) {
-                angle = (s32)(func_150ADA20() & 0x1F) + baseAngle - 0xF;
+                angle = (s32)(randomU32() & 0x1F) + baseAngle - 0xF;
                 if (angle < 0) angle += 0x168;
                 else if (angle >= 0x168) angle -= 0x168;
             } else {
-                angle = func_150ADA20() % 360U;
+                angle = randomU32() % 360U;
             }
             if (arg9 & 0x20000) {
-                actor->pitch = (f32)((s32)(func_150ADA20() & 0x1F) - 0xF);
+                actor->pitch = (f32)((s32)(randomU32() & 0x1F) - 0xF);
                 actor->velocity = -1.0f;
             } else {
                 actor->pitch = 0.0f;
@@ -270,11 +270,11 @@ void func_15175390(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
             }
             actor->roll = 0.0f;
             actor->yaw = (f32)angle;
-            actor->yawStep = (f32)((s32)(func_150ADA20() & 0xFF) - 0x80) * D_800A7178;
+            actor->yawStep = (f32)((s32)(randomU32() & 0xFF) - 0x80) * D_800A7178;
             actor->fieldBC = 0.0f;
-            actor->scale = (f32)(s32)(func_150ADA20() & 0xFFFF) * 0.000030517578125f * arg16 + arg15;
+            actor->scale = (f32)(s32)(randomU32() & 0xFFFF) * 0.000030517578125f * arg16 + arg15;
             if (arg13 != -1) {
-                if (arg13 != 0) slot = func_150ADA20() & arg13;
+                if (arg13 != 0) slot = randomU32() & arg13;
                 else slot = 0;
             }
             slot += arg12;
@@ -355,7 +355,7 @@ void func_1517685C(Game17685CActor *arg0) {
         case 0:
             if (func_150AD960((s32) actors.x, (s32) actors.z, (s32) arg0->x, (s32) arg0->z) < 0x190) {
                 arg0->phase = 1U;
-                temp_ft3 = (f32) (-1 - (s32)(func_150ADA20() & 3));
+                temp_ft3 = (f32) (-1 - (s32)(randomU32() & 3));
                 arg0->velocity = temp_ft3;
                 arg0->angle = -8.0f;
                 return;
@@ -369,7 +369,7 @@ void func_1517685C(Game17685CActor *arg0) {
                 temp_fv0 = arg0->angle;
                 if (temp_fv0 > 45.0f) {
                     arg0->angleStep = -5.0f;
-                } else if ((arg0->angleStep < 0) && (temp_fv0 > 25.0f) && ((s32)(func_150ADA20() & 0xFF) < 0x33)) {
+                } else if ((arg0->angleStep < 0) && (temp_fv0 > 25.0f) && ((s32)(randomU32() & 0xFF) < 0x33)) {
                     arg0->angleStep = 5.0f;
                 }
                 if (arg0->angle <= 10.0f) {
@@ -377,11 +377,11 @@ void func_1517685C(Game17685CActor *arg0) {
                     return;
                 }
             } else {
-                temp_v1 = func_150ADA20() & 0xFF;
+                temp_v1 = randomU32() & 0xFF;
                 if (temp_v1 < 0x19) {
                     arg0->angleStep = 5.0f;
                     if (temp_v1 < 0xD) {
-                        arg0->yawStep = (f32) ((s32)(func_150ADA20() % 6U) - 3);
+                        arg0->yawStep = (f32) ((s32)(randomU32() % 6U) - 3);
                         return;
                     }
                     arg0->yawStep = 0.0f;
@@ -393,7 +393,7 @@ void func_1517685C(Game17685CActor *arg0) {
                 arg0->phase = 2U;
                 arg0->flags = (s16) (arg0->flags & 0xFFFE);
                 arg0->flags = (s16) (arg0->flags | 4);
-                arg0->targetHeight = (f32) ((f32) (s32)(func_150ADA20() & 0x7F) + (300.0f + arg0->baseHeight));
+                arg0->targetHeight = (f32) ((f32) (s32)(randomU32() & 0x7F) + (300.0f + arg0->baseHeight));
             }
             func_15175958(arg0);
             return;
@@ -472,7 +472,7 @@ void func_15176B84(Game176B84Actor *arg0) {
     case 0:
         if (func_150AD960(actors.x, actors.z, arg0->x, arg0->z) < 0xC8) {
             arg0->phase = 2;
-            arg0->delay = (f32)(func_150ADA20() % arg0->delayRange) + arg0->delayBase;
+            arg0->delay = (f32)(randomU32() % arg0->delayRange) + arg0->delayBase;
             arg0->model = D_800DDE88[arg0->slot].model;
         } else {
             arg0->model = *(u8 **)(D_800DDE84 + arg0->slot * 0x14);

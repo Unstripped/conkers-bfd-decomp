@@ -76,7 +76,7 @@ s32 func_150A3058(s32, s16, s16, s16);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 void *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32, u8, u8, s32, s32, s32, u8, s32);
 s32 func_15145C90(s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_151511FC(GameE7380Spray *, u8, s32);
 void func_151E7EF8(void);
 void func_151E7F60(void);
@@ -137,10 +137,10 @@ void func_150B9ED0(void *arg0, f32 arg1, f32 arg2, u8 arg3, s32 arg4) {
                 particle.kind = 6;
                 particle.mode = 0;
                 particle.flags = 0x9F01;
-                particle.lifetime = (func_150ADA20() % 51U) + 100;
+                particle.lifetime = (randomU32() % 51U) + 100;
                 particle.field8 = 0;
                 particle.fieldC = 0;
-                particle.field10 = (func_150ADA20() % 101U) + 155;
+                particle.field10 = (randomU32() % 101U) + 155;
                 particle.field11 = 0xFF;
                 particle.field12 = 0xFF;
                 particle.field13 = 0xFF;
@@ -152,9 +152,9 @@ void func_150B9ED0(void *arg0, f32 arg1, f32 arg2, u8 arg3, s32 arg4) {
                 particle.field22 = 0x19;
                 particle.field24 = 0xA;
                 result = func_1513C650((s32)&particle, 0, 0, (s32)&triangle, hit.x, hit.y, hit.z,
-                    func_150ADA68() * 20.0f + 40.0f, func_150ADA68() * 20.0f + 40.0f,
-                    func_150ADA20() & 0xFF,
-                    (func_150ADA20() & 1) * 2 + (func_150ADA20() & 1), 3, 0xFF, 0, arg3, arg4);
+                    randomUnitFloat() * 20.0f + 40.0f, randomUnitFloat() * 20.0f + 40.0f,
+                    randomU32() & 0xFF,
+                    (randomU32() & 1) * 2 + (randomU32() & 1), 3, 0xFF, 0, arg3, arg4);
             }
             spray.countBase = 0xF;
             spray.countRange = 0xA;

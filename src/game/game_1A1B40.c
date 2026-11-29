@@ -47,11 +47,11 @@ void func_15174690(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, s
         x -= 10.0f * func_15047D60(angle);
         z -= 10.0f * func_15047C00(angle);
         if (arg1 != 0) {
-            x += (f32)((random = func_150ADA20()) % arg1);
-            z += (f32)((random = func_150ADA20()) % arg1);
+            x += (f32)((random = randomU32()) % arg1);
+            z += (f32)((random = randomU32()) % arg1);
         }
         if (arg3 != 0) {
-            arg2 += (u32)func_150ADA20() % arg3;
+            arg2 += (u32)randomU32() % arg3;
         }
         effect.resource = D_8008CA4C;
         effect.value = arg2;

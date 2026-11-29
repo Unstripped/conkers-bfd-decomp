@@ -76,7 +76,7 @@ s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
 s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
 void collisionHitFromState(Game71820Hit *, void *);
 s32 func_1505D024(void *, s32, u16, s32);
-f32 func_150ADA68();
+f32 randomUnitFloat();
 extern f32 D_800A1F30;
 extern f32 D_800A1F34;
 extern f32 D_800A1F38;
@@ -117,12 +117,12 @@ void func_150FCFD4(u8 *arg0, u8 arg1, s32 arg2) {
     sub.targetUniqueId = arg0[0x3B];
     sub.peakScale = 60.0f;
     sub.timeRemaining = 50.0f;
-    sub.pulsePhase = func_150ADA68() * D_800A1F30;
+    sub.pulsePhase = randomUnitFloat() * D_800A1F30;
     sub.endTriggered = 0;
     sub.unk14 = -2048.0f;
     sub.unk18 = -2048.0f;
-    sub.unk1C = func_150ADA68() * D_800A1F34;
-    sub.unk20 = func_150ADA68() * D_800A1F38;
+    sub.unk1C = randomUnitFloat() * D_800A1F34;
+    sub.unk20 = randomUnitFloat() * D_800A1F38;
     sub.unk24 = 0;
     sub.companion = NULL;
     sub.pendingSpawns = 0.0f;
@@ -272,9 +272,9 @@ s32 func_150FD514(u8 *arg0) {
     }
     if (obj != NULL) {
         func_1502EA98(obj, 0xFF, 0, 0, 0xFF, 0, 4);
-        sub->pendingSpawns += (D_800A1F40 + func_150ADA68() * D_800A1F44) * frameDelta;
+        sub->pendingSpawns += (D_800A1F40 + randomUnitFloat() * D_800A1F44) * frameDelta;
         while (sub->pendingSpawns > 1.0f) {
-            func_15107B78(obj, func_150ADA20() & 0xFF, func_150ADA20() % 101 - 0x3F, arg0[0xC], arg0[1]);
+            func_15107B78(obj, randomU32() & 0xFF, randomU32() % 101 - 0x3F, arg0[0xC], arg0[1]);
             sub->pendingSpawns -= 1.0f;
         }
     }
@@ -296,8 +296,8 @@ s32 func_150FD514(u8 *arg0) {
                 pos[0] = *(f32 *)(arg0 + 0x34);
                 pos[1] = sub->unk30;
                 pos[2] = *(f32 *)(arg0 + 0x3C);
-                func_150E7FEC(func_150ADA68() * 78.0f + 125.0f, (func_150ADA20() % 76 + 0xB4) & 0xFF, sub->unk34, pos, func_150ADA20() % 207 + 0x12E, 0, 1, 0, 0, 0, arg0[0xC], 0);
-                func_150E83AC(pos, func_150ADA20() % 80 + 0xF3, arg0[0xC], arg0[1]);
+                func_150E7FEC(randomUnitFloat() * 78.0f + 125.0f, (randomU32() % 76 + 0xB4) & 0xFF, sub->unk34, pos, randomU32() % 207 + 0x12E, 0, 1, 0, 0, 0, arg0[0xC], 0);
+                func_150E83AC(pos, randomU32() % 80 + 0xF3, arg0[0xC], arg0[1]);
             }
         }
     }

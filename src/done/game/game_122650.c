@@ -35,11 +35,11 @@ void func_150F51E8(s32 arg0) {
             }
             D_80088B44 -= frameTicks;
         } else {
-            D_80088B44 = (func_150ADA20() & 0x3F) + 0xC0;
+            D_80088B44 = (randomU32() & 0x3F) + 0xC0;
             func_10010F30(
                 0xF,
                 0x4650,
-                ((func_150ADA20() & 0x3F) + 0x20) & 0xFF,
+                ((randomU32() & 0x3F) + 0x20) & 0xFF,
                 0,
                 0
             );

@@ -54,7 +54,7 @@ typedef struct {
     f32 (*points)[6];
 } Game1D4E00Curve;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_151A8340(Game1D4E00Curve *, s16, s16, f32, s16);
 void vec3Cross(void *, void *, void *);
 extern s32 (*D_8008F940[])(Game1D4E00Curve *);
@@ -95,7 +95,7 @@ void func_151A7A90(Game1D4E00Curve *arg0) {
         if (*(f32 *)((u8 *)arg0 + 0x68) < 0.0f) {
             func_151A8340(arg0, 0, (s16)(*(s16 *)((u8 *)arg0 + 0x12) - 1),
                           *(f32 *)((u8 *)arg0 + 0x20), 100);
-            *(f32 *)((u8 *)arg0 + 0x68) = func_150ADA68() * *(f32 *)((u8 *)arg0 + 0x18) + *(f32 *)((u8 *)arg0 + 0x14);
+            *(f32 *)((u8 *)arg0 + 0x68) = randomUnitFloat() * *(f32 *)((u8 *)arg0 + 0x18) + *(f32 *)((u8 *)arg0 + 0x14);
         }
         if (arg0->pad0[0x1C] & 2) {
             delta.x = *(f32 *)((u8 *)arg0 + 0x3C) - *(f32 *)((u8 *)arg0 + 0x30);
@@ -280,7 +280,6 @@ Gfx *func_151A7D6C(Gfx *gdl, Game1D4E00Bolt *arg1, s16 arg2) {
 }
 
 
-f32 func_150ADA68(void);
 
 void func_151A8340(Game1D4E00Curve *arg0, s16 first, s16 last, f32 amp, s16 depth) {
     s16 middle;
@@ -307,8 +306,8 @@ void func_151A8340(Game1D4E00Curve *arg0, s16 first, s16 last, f32 amp, s16 dept
             dy = b[1] - arg0->points[first][1];
             dz = b[2] - arg0->points[first][2];
         }
-        arg0->points[middle][0] = (a[0] + dx * 0.5f) + (func_150ADA68() * (amp + amp) + -amp);
-        arg0->points[middle][1] = (a[1] + dy * 0.5f) + (func_150ADA68() * (amp + amp) + -amp);
+        arg0->points[middle][0] = (a[0] + dx * 0.5f) + (randomUnitFloat() * (amp + amp) + -amp);
+        arg0->points[middle][1] = (a[1] + dy * 0.5f) + (randomUnitFloat() * (amp + amp) + -amp);
         arg0->points[middle][2] = a[2] + dz * 0.5f;
     }
     func_151A8340(arg0, first, middle, amp, depth - 1);

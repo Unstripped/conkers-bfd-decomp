@@ -574,7 +574,7 @@ s32 func_15131DEC(Game15D730Particle *particle, Vec3f *unused) {
     }
     return 1;
 }
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800A3850;
 extern Vec3f D_800A5480;
 
@@ -587,8 +587,8 @@ void *func_15131EE4(void *position, f32 scale, u8 arg2, s32 arg3) {
 
     fade.elapsed = 0.0f;
     fade.scale = D_800A3850 * scale;
-    fade.duration = 2.0f * func_150ADA68() + 5.0f;
-    fade.brightness = func_150ADA68() * 15.0f + 240.0f;
+    fade.duration = 2.0f * randomUnitFloat() + 5.0f;
+    fade.brightness = randomUnitFloat() * 15.0f + 240.0f;
     fade.decay = fade.brightness / (fade.duration * fade.duration);
     spawn.secondaryA = (u8)(u32)fade.brightness;
     spawn.effect = 0x69;
@@ -611,8 +611,8 @@ void *func_15131EE4(void *position, f32 scale, u8 arg2, s32 arg3) {
     spawn.fadeRate = 0xFF;
     spawn.resizeStart = 1;
     spawn.resizeRate = 1.0f;
-    firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
-    if (func_150ADA20() & 1) {
+    firstFlag = (randomU32() & 1) ? 0x40 : 0;
+    if (randomU32() & 1) {
         secondFlag = 0x80;
     } else {
         secondFlag = 0;

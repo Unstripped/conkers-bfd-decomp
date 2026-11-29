@@ -133,7 +133,7 @@ void func_150B6754(u8 arg0, s32 arg1) {
     u32 time;
     u32 value;
 
-    value = func_150ADA20();
-    time = func_150ADA20();
+    value = randomU32();
+    time = randomU32();
     func_15182670(0xCC, 0xCC, 0xFF, ((value % 56U) + 0xC8) & 0xFF, (time % 11U) + 0xF, 0, (s32) arg0, arg1);
 }

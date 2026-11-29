@@ -36,7 +36,7 @@ void func_1503B7C0(Game68C70Actor *arg0) {
     arg0->field_31C->field_11C = func_10003C40(0x50, 1, 0, 0);
     func_100226F0(arg0->field_31C->field_11C, 0x50);
     arg0->field_31C->field_11C->field_44 = 30.0f;
-    arg0->field_31C->field_11C->field_4C = (s16)(func_150ADA20() % 30U);
+    arg0->field_31C->field_11C->field_4C = (s16)(randomU32() % 30U);
 }
 
 typedef struct Game68C70Status {

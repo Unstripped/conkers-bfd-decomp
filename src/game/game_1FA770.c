@@ -234,7 +234,7 @@ s32 func_151CD674(u8 *actor) {
 }
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
-f32 func_150ADA68();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 f32 wrapAngle(f32);                             /* extern */
 extern f32 D_800AAFC8;
 extern f32 D_800AAFCC;
@@ -286,7 +286,7 @@ s32 func_151CD7BC(u8 *arg0) {
     *(f32 *)((u8 *)temp_s1 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x2C) + (*(f32 *)((u8 *)temp_s1 + 0x30) * frameDelta));
     *(f32 *)((u8 *)temp_s1 + 0x2C) = wrapAngle(*(f32 *)((u8 *)temp_s1 + 0x2C));
     *(f32 *)((u8 *)temp_s1 + 0x40) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x40) + (D_800AAFC8 * frameDelta));
-    *(f32 *)((u8 *)temp_s1 + 0x3C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x3C) + ((D_800AAFCC + (func_150ADA68() * D_800AAFD0)) * D_800AAFD4 * frameDelta));
+    *(f32 *)((u8 *)temp_s1 + 0x3C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x3C) + ((D_800AAFCC + (randomUnitFloat() * D_800AAFD0)) * D_800AAFD4 * frameDelta));
     if (*(f32 *)((u8 *)temp_s1 + 0x3C) >= 16384.0f) {
         do {
             *(f32 *)((u8 *)temp_s1 + 0x3C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x3C) - 16384.0f);

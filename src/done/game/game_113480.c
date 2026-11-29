@@ -85,12 +85,12 @@ void *func_150E5FD0(Vec3f *arg0, Vec3f *arg1, f32 arg2, f32 arg3, f32 arg4, u8 a
             impact.side = 1.0f;
         }
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         flipY = 2;
     } else {
         flipY = 0;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         flipX = 1;
     } else {
         flipX = 0;

@@ -111,7 +111,7 @@ typedef struct D3QBurst {
 extern u8 D_80090B60[];
 extern u8 D_80090D34[];
 extern f32 frameDelta;
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_10022EC0(void *, const void *, u32);
 
 void effectSpawnExpandingBurstParticles(u8 *arg0) {
@@ -154,24 +154,24 @@ void effectSpawnExpandingBurstParticles(u8 *arg0) {
         do {
             f32 vy, vz;
 
-            rx = func_150ADA20() & 0xFF;
-            ry = func_150ADA20() & 0xFF;
+            rx = randomU32() & 0xFF;
+            ry = randomU32() & 0xFF;
             cosA = byteAngleSin(rx - 0x40);
             sinA = byteAngleSin(rx);
             cosB = byteAngleSin(ry - 0x40);
             sinB = byteAngleSin(ry);
-            dist = func_150ADA68() * burst->spread;
+            dist = randomUnitFloat() * burst->spread;
             nx = burst->x + dist * sinB * cosA;
             n[0] = burst->y - dist * cosB;
             n[1] = burst->z + dist * sinB * sinA;
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 particle.field34 |= 4;
             }
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 particle.field34 |= 8;
             }
-            particle.field0E = func_150ADA20() % (u32)(burst->lifeRange + 1) + burst->lifeMin;
-            span = func_150ADA20() % (u32)(burst->spanRange + 1) + burst->spanMin;
+            particle.field0E = randomU32() % (u32)(burst->lifeRange + 1) + burst->lifeMin;
+            span = randomU32() % (u32)(burst->spanRange + 1) + burst->spanMin;
             particle.lifetime = D_80090B60[0x1D8] * (0x100 / particle.field0E);
             ramp.life0 = particle.lifetime;
             ramp.life1 = particle.lifetime;
@@ -333,24 +333,24 @@ void effectSpawnSphereBurstParticles(u8 *arg0) {
         particle.opacity = 0;
         particle.size = particle.step = 0x7D0;
         do {
-            rx = func_150ADA20() & 0xFF;
-            ry = func_150ADA20() & 0xFF;
+            rx = randomU32() & 0xFF;
+            ry = randomU32() & 0xFF;
             cosA = byteAngleSin(rx - 0x40);
             sinA = byteAngleSin(rx);
             cosB = byteAngleSin(ry - 0x40);
             sinB = byteAngleSin(ry);
-            dist = func_150ADA68() * burst->spread;
+            dist = randomUnitFloat() * burst->spread;
             nx = burst->x + dist * sinB * cosA;
             ny = burst->y - dist * cosB;
             nz = burst->z + dist * sinB * sinA;
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 particle.field34 |= 4;
             }
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 particle.field34 |= 8;
             }
-            particle.field0E = func_150ADA20() % (u32)(burst->lifeRange + 1) + burst->lifeMin;
-            span = func_150ADA20() % (u32)(burst->spanRange + 1) + burst->spanMin;
+            particle.field0E = randomU32() % (u32)(burst->lifeRange + 1) + burst->lifeMin;
+            span = randomU32() % (u32)(burst->spanRange + 1) + burst->spanMin;
             particle.lifetime = D_80090B60[0x1D8] * (0x100 / particle.field0E);
             ramp.life0 = particle.lifetime;
             ramp.life1 = particle.lifetime;
@@ -591,8 +591,8 @@ s32 func_151A26EC(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2, f32 arg3, f32 arg4, f32
     descriptor.field22 = 1;
     descriptor.field54 = arg4;
     descriptor.field24 = 1.0f;
-    first = (func_150ADA20() & 1) ? 0x40 : 0;
-    second = (func_150ADA20() & 1) ? 0x80 : 0;
+    first = (randomU32() & 1) ? 0x40 : 0;
+    second = (randomU32() & 1) ? 0x80 : 0;
     descriptor.field58 = second | 7 | first | 0x8000 | 0x4000 | 0x1000 | 0x200 | 0x800000;
     descriptor.field60 = 7;
     descriptor.field61 = 2;

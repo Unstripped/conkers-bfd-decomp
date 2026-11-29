@@ -101,7 +101,7 @@ typedef struct {
 } Game117490Extra;
 
 void *func_151303BC(s32, u8, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800A1418, D_800A141C, D_800A1420, D_800A1424;
 extern f32 D_800A1428, D_800A142C, D_800A1430, D_800A1434;
 
@@ -151,20 +151,20 @@ void func_150EA11C(Vec3f *arg0, Vec3f *arg1,
     particle.position.x += particle.velocity.x * arg4;
     particle.position.y += particle.velocity.y * arg4;
     particle.position.z += particle.velocity.z * arg4;
-    if (func_150ADA20() & 1) particle.flags58 |= 0x40;
-    if (func_150ADA20() & 1) particle.flags58 |= 0x80;
-    particle.life = (func_150ADA20() % 51U) + 0x32;
-    particle.bytes14[7] = (func_150ADA20() % 101U) + 0x64;
-    extra.scale = particle.scale0 = particle.scale1 = func_150ADA68() * 39.0f + 31.0f;
-    extra.modes0[2] = (func_150ADA20() % 5U) + 4;
-    extra.modes0[3] = (func_150ADA20() % 5U) + 4;
-    extra.values0[0] = (func_150ADA68() * 0.25f + D_800A141C) * extra.scale;
-    extra.values0[1] = (func_150ADA68() * 0.25f + D_800A1420) * extra.scale;
-    extra.modes1[2] = (func_150ADA20() % 5U) + 4;
-    extra.modes1[3] = (func_150ADA20() % 5U) + 4;
-    extra.values1[0] = (func_150ADA68() * D_800A1424 + D_800A1428) * extra.scale;
-    extra.values1[1] = (func_150ADA68() * D_800A142C + D_800A1430) * extra.scale;
-    particle.field54 = (func_150ADA68() * 70.0f + 73.0f) * D_800A1434;
+    if (randomU32() & 1) particle.flags58 |= 0x40;
+    if (randomU32() & 1) particle.flags58 |= 0x80;
+    particle.life = (randomU32() % 51U) + 0x32;
+    particle.bytes14[7] = (randomU32() % 101U) + 0x64;
+    extra.scale = particle.scale0 = particle.scale1 = randomUnitFloat() * 39.0f + 31.0f;
+    extra.modes0[2] = (randomU32() % 5U) + 4;
+    extra.modes0[3] = (randomU32() % 5U) + 4;
+    extra.values0[0] = (randomUnitFloat() * 0.25f + D_800A141C) * extra.scale;
+    extra.values0[1] = (randomUnitFloat() * 0.25f + D_800A1420) * extra.scale;
+    extra.modes1[2] = (randomU32() % 5U) + 4;
+    extra.modes1[3] = (randomU32() % 5U) + 4;
+    extra.values1[0] = (randomUnitFloat() * D_800A1424 + D_800A1428) * extra.scale;
+    extra.values1[1] = (randomUnitFloat() * D_800A142C + D_800A1430) * extra.scale;
+    particle.field54 = (randomUnitFloat() * 70.0f + 73.0f) * D_800A1434;
     result = func_151303BC((s32)&particle, 2U, 0x28);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0xA8, &extra, 0x28U);

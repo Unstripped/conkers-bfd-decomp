@@ -168,7 +168,7 @@ void func_15075650(void) {
     count -= minimum;
     if (scriptOperand1 == 0xFF) {
         if (currentActor->pad223[0] != 13) {
-            currentActor->field_21E = func_150ADA20() % count + currentActor->pad21F[1];
+            currentActor->field_21E = randomU32() % count + currentActor->pad21F[1];
             goto reload_state;
         }
     } else if (scriptOperand1 == 0xFE) {
@@ -178,7 +178,7 @@ void func_15075650(void) {
             if (minimum >= current) {
                 previous = limit - 1;
             }
-            selected = func_150ADA20() % count + currentActor->pad21F[1];
+            selected = randomU32() % count + currentActor->pad21F[1];
             if (previous != selected) {
                 currentActor->field_21E = selected;
             }
@@ -370,7 +370,7 @@ void func_15075E98(void) {
 }
 
 void scriptOpJumpRandom(void) {
-    if ((u32) (func_150ADA20() % 100U) < (u8) scriptOperand2) {
+    if ((u32) (randomU32() % 100U) < (u8) scriptOperand2) {
         scriptJump((s32) scriptOperand0);
     }
 }
@@ -471,7 +471,7 @@ void func_150763B0(void) {
     }
     currentActor->pad1E5[2] = 0;
     if (scriptOperand2 != 0) {
-        currentActor->pad1E5[0] += func_150ADA20() % (u8) scriptOperand2;
+        currentActor->pad1E5[0] += randomU32() % (u8) scriptOperand2;
     }
     if (scriptOperand3 == 1) {
         currentActor->pad1E5[1] = 0;
@@ -706,10 +706,10 @@ void func_15076E48(void) {
 
 void func_15076E50(void) {
     scriptBeginMove();
-    *(f32 *)((u8 *)currentActor + 0x20) = (f32) ((f32) (func_150ADA20() % 20U) + 55.0f);
+    *(f32 *)((u8 *)currentActor + 0x20) = (f32) ((f32) (randomU32() % 20U) + 55.0f);
     *(f32 *)((u8 *)currentActor + 0x24) = 2.0f;
-    currentActor->field_78 = (u16) (func_150ADA20(&currentActor) % 65535U);
-    *(f32 *)((u8 *)currentActor + 0x3C) = (f32) ((func_150ADA20(&currentActor) % 20U) + 0xF);
+    currentActor->field_78 = (u16) (randomU32(&currentActor) % 65535U);
+    *(f32 *)((u8 *)currentActor + 0x3C) = (f32) ((randomU32(&currentActor) % 20U) + 0xF);
     *(f32 *)((u8 *)currentActor + 0x44) = (f32) *(f32 *)((u8 *)currentActor + 0x3C);
     currentActor->pad223[0] = 7;
 }
@@ -733,10 +733,10 @@ void func_15076FA8(void) {
     if (scriptOperand3 == 0) {
         s16 offset;
 
-        offset = (func_150ADA20() % scriptOperand0) - ((s32)scriptOperand0 / 2);
+        offset = (randomU32() % scriptOperand0) - ((s32)scriptOperand0 / 2);
         actor = (f32 *)currentActor;
         actor[5] += (f32)offset * 3.0f;
-        offset = (func_150ADA20() % scriptOperand1) - ((s32)scriptOperand1 / 2);
+        offset = (randomU32() % scriptOperand1) - ((s32)scriptOperand1 / 2);
         actor = (f32 *)currentActor;
         actor[7] += (f32)offset * 3.0f;
     } else {
@@ -823,7 +823,7 @@ void func_1507735C(void) {
 }
 void func_15077364(void) {
     if (scriptOperand3 != 0) {
-        scriptOperand0 += func_150ADA20() % (u8) scriptOperand3;
+        scriptOperand0 += randomU32() % (u8) scriptOperand3;
     }
     currentActor->pad23F[7] = scriptOperand0;
     currentActor->pad23F[0xA] = 0;
@@ -861,7 +861,7 @@ void func_150774B4(void) {
 s32 getPathNodePosition(s32, f32 *, f32 *, f32 *);
 s32 func_15086098(f32, f32, f32, s8, s8, u8 *, u8 *);
 s32 func_15086364(s32, s8, s8, u8 *, u8 *);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern u8 *pathNodes;
 extern s32 D_800D2354;
 
@@ -925,7 +925,7 @@ void func_15077508(void) {
                 node = pathNodes + currentActor->pad1E5[0x2A] * 16;
                 do {
                     if (node[9] != 0xFF && currentActor->pad1E5[0x2B] != node[9]) {
-                        random = func_150ADA68();
+                        random = randomUnitFloat();
                         if (random < best) {
                             best = random;
                             choice = node[9];
@@ -956,7 +956,7 @@ void func_15077508(void) {
                 width = 2.0f * width;
                 length = sqrtf(dx * dx + dz * dz);
                 if (length > 1.0f) {
-                    length = func_150ADA68() * width / length;
+                    length = randomUnitFloat() * width / length;
                     x -= dz * length;
                     z += dx * length;
                 }
@@ -1013,7 +1013,7 @@ void func_15077AA0(void) {
 void func_15077ABC(void) {
     *(u8 *)((u8 *)currentActor + 0x258) = (u8) scriptOperand0;
     *(u8 *)((u8 *)currentActor + 0x257) = scriptOperand1;
-    currentActor->pad7C[0xA] = (u8) (func_150ADA20() % 255U);
+    currentActor->pad7C[0xA] = (u8) (randomU32() % 255U);
 }
 void func_15077B14(void) {
     currentActor->pad24B[1] = scriptOperand0;
@@ -1539,7 +1539,7 @@ void func_150793D8(void) {
         x = 0;
         z = 0;
     }
-    random = func_150ADA20();
+    random = randomU32();
     angle = random;
     func_1505A184(angle, 550.0f, 0.0f, &offset_x, &offset_z, &offset_y);
     x = (s32)(x + offset_x);
@@ -1613,8 +1613,8 @@ void func_15079790(void) {
         return;
     }
     currentActor->modelIndex = 0x3A;
-    x = (func_150ADA20() % 500U) - 250;
-    z = (func_150ADA20() % 500U) - 250;
+    x = (randomU32() % 500U) - 250;
+    z = (randomU32() % 500U) - 250;
     currentActor->position_x = (f32) (*(s16 *) pathPointTables[currentActor->pad10F[0x30]] + x);
     currentActor->position_z = (f32) (*(s16 *) ((u8 *) pathPointTables[currentActor->pad10F[0x30]] + 4) + z);
 }
@@ -1658,7 +1658,7 @@ void scriptOpPlaySoundRandomVariant(void) {
 
     var_a0 = (scriptOperand0 << 8) + scriptOperand1;
     if (scriptOperand2 != 0) {
-        var_a0 += func_150ADA20(var_a0) % (u8) scriptOperand2;
+        var_a0 += randomU32(var_a0) % (u8) scriptOperand2;
     }
     actorPlaySound(var_a0, currentActor);
 }
@@ -1856,7 +1856,7 @@ void func_1507A270(void) {
 }
 
 void func_1507A2A4(void) {
-    scriptOperand3 = (func_150ADA20() % (u8) scriptOperand1) + scriptOperand3;
+    scriptOperand3 = (randomU32() % (u8) scriptOperand1) + scriptOperand3;
     func_15075CA0();
 }
 void scriptOpTargetRandomActorOfKind(void) {
@@ -1873,7 +1873,7 @@ void scriptOpTargetRandomActorOfKind(void) {
         state += 0x32C;
     }
     if (count != 0) {
-        index = func_150ADA20() % count;
+        index = randomU32() % count;
         currentActor->field_A8 = currentActor->targetSlot;
         currentActor->targetSlot = candidates[index];
     }
@@ -2072,7 +2072,7 @@ void func_1507AA48(void) {
         currentActor->field_78 = rotation + 0x4000;
         break;
     case 5:
-        currentActor->field_78 = func_150ADA20();
+        currentActor->field_78 = randomU32();
         break;
     case 6:
         currentActor->field_78 = currentActor->field_76;
@@ -2433,7 +2433,7 @@ void func_1507BA48(void) {
 
     value = (scriptOperand2 << 8) | scriptOperand3;
     if (scriptOperand0 != 0) {
-        value += func_150ADA20() % scriptOperand0;
+        value += randomU32() % scriptOperand0;
     }
     func_15060A9C(value, currentActor);
 }

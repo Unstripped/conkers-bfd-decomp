@@ -107,11 +107,11 @@ void func_150D10E4(u8 *arg0, u8 arg1, void *arg2, s32 arg3) {
     packet.value34 = D_800A0890;
     func_15134DAC(&packet.id, 0, arg2, arg3);
 }
-f32 func_150ADA68();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 extern f32 D_800A0894;
 
 s32 func_150D11B4(void *arg0) {
-    *(f32 *)((u8 *)arg0 + 0x74) = (f32) (((func_150ADA68() * 150.0f) + 350.0f) * D_800A0894);
+    *(f32 *)((u8 *)arg0 + 0x74) = (f32) (((randomUnitFloat() * 150.0f) + 350.0f) * D_800A0894);
     return 1;
 }
 
@@ -142,8 +142,8 @@ void func_150D1204(Vec3f *arg0, Vec3f *arg1,
     delta[1] = (endY - start.y) * arg5->unk74;
     delta[2] = (endZ - start.z) * arg5->unk74;
     func_151DB5D0(0, &start, delta,
-                  func_150ADA68() * 61.0f + 60.0f, D_800A0898, D_800A089C,
-                  func_150ADA68() * D_800A08A0 + D_800A08A4,
-                  (func_150ADA20() & 0xF) + 0x23, (func_150ADA20() % 156U) + 0x64,
+                  randomUnitFloat() * 61.0f + 60.0f, D_800A0898, D_800A089C,
+                  randomUnitFloat() * D_800A08A0 + D_800A08A4,
+                  (randomU32() & 0xF) + 0x23, (randomU32() % 156U) + 0x64,
                   0x1E, 8, 0, arg5->unkC, arg5->unk1);
 }

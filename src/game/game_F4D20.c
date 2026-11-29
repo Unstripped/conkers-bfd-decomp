@@ -115,14 +115,14 @@ void func_150C79BC(s32 arg0) {
         height = (s32)*(f32 *)(cameras + offset + 0x2FC);
     }
     if (height - 0x62F < 0 && x * x + z * z < 0xC5C10 &&
-        (func_150ADA20() & 0xFFFF) < 0x2000U) {
-        z = func_150ADA20() % 900U;
-        angle = func_150ADA20();
+        (randomU32() & 0xFFFF) < 0x2000U) {
+        z = randomU32() % 900U;
+        angle = randomU32();
         sine = func_150489B0(angle);
         radius = (f32)z;
         x = (s32)(sine * radius + D_800A04D0);
         z = (s32)(func_15048A40(angle) * radius + D_800A04D4);
-        func_15179FE0((s32)((f32)((func_150ADA20() & 0xFFFF) * 2) *
+        func_15179FE0((s32)((f32)((randomU32() & 0xFFFF) * 2) *
                       0.0000152587890625f) & 0xFF,
                       (s16)x, 0x62F, (s16)z, 7, 0x4B0, 0x25, 0xA, 0x1E, 3, 8);
     }

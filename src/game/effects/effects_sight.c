@@ -156,7 +156,7 @@ struct Sight8FCCVector;
 void *func_10022EC0(void *, const void *, u32);
 void func_1510F800(s32);
 s32 func_1510FD20(s32, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 void func_151C9198(void **, f32 *, s16 *, f32 *, s32, u8, u8, u8, s32);
 s32 func_151C8FCC(s32, struct Sight8FCCVector *, struct Sight8FCCVector *, u8, u8, u8, s32, u8, u8, s32);
@@ -195,16 +195,16 @@ s32 sightBeamSpawn(f32 *startPosition, s16 *startTriangle, f32 *endPosition, s16
     state.field84 = arg10 + arg11;
     state.field7E = arg10;
     state.field80 = arg11;
-    state.values[2] = func_150ADA68() * 1024.0f + -2560.0f + 2048.0f;
+    state.values[2] = randomUnitFloat() * 1024.0f + -2560.0f + 2048.0f;
     state.values[0] = state.values[2];
-    state.values[3] = func_150ADA68() * 1024.0f + 1536.0f + 2048.0f;
+    state.values[3] = randomUnitFloat() * 1024.0f + 1536.0f + 2048.0f;
     state.values[1] = state.values[3];
-    state.values[4] = func_150ADA68() * 768.0f + 768.0f;
-    state.values[5] = func_150ADA68() * 768.0f + 768.0f;
-    state.values[6] = func_150ADA68() * D_800AAC40;
-    state.values[7] = func_150ADA68() * D_800AAC44;
-    state.values[8] = (func_150ADA68() * 80.0f + 50.0f) * D_800AAC48;
-    state.values[9] = (func_150ADA68() * 80.0f + 50.0f) * D_800AAC4C;
+    state.values[4] = randomUnitFloat() * 768.0f + 768.0f;
+    state.values[5] = randomUnitFloat() * 768.0f + 768.0f;
+    state.values[6] = randomUnitFloat() * D_800AAC40;
+    state.values[7] = randomUnitFloat() * D_800AAC44;
+    state.values[8] = (randomUnitFloat() * 80.0f + 50.0f) * D_800AAC48;
+    state.values[9] = (randomUnitFloat() * 80.0f + 50.0f) * D_800AAC4C;
     {
         u8 cmp;
 
@@ -320,7 +320,7 @@ s32 sightBeamSpawn(f32 *startPosition, s16 *startTriangle, f32 *endPosition, s16
         }
         if (effectState->glow != 0) {
             func_1000FA64(0x4D0, ipos[0], ipos[1], ipos[2], 0x1F40, 0xFA, 0x64, (void *)func_151C87AC,
-                          (s32)effectState, 0, 8, func_150ADA20() & 0xFF);
+                          (s32)effectState, 0, 8, randomU32() & 0xFF);
         }
     }
     return (s32)effect;
@@ -649,7 +649,6 @@ s32 func_151C87E0(u8 *actor, void *effect) {
 }
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150E7FEC(f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-f32 func_150ADA68(void);
 void func_15164F0C(u8, u8, void *, u8, s32);
 void *func_151D8868(s8 *, s32, u8, s32);
 s32 func_1505D024(void *, s32, u16, s32);
@@ -731,18 +730,18 @@ void func_151C899C(void *actor, void *effect) {
     position[2] = *(f32 *)((u8 *)effect + 0x3C);
     light.kind = 3;
     light.field1 = -1;
-    light.field2 = (func_150ADA20() % 9) + 0x11;
+    light.field2 = (randomU32() % 9) + 0x11;
     light.field4 = 0;
-    lightEffectCreate((u8 *)&light, position, (func_150ADA20() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
+    lightEffectCreate((u8 *)&light, position, (randomU32() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
                   *((u8 *)effect + 0xC), *((u8 *)effect + 1));
     position[0] = *(f32 *)((u8 *)effect + 0x40);
     position[1] = *(f32 *)((u8 *)effect + 0x44);
     position[2] = *(f32 *)((u8 *)effect + 0x48);
-    lightEffectCreate((u8 *)&light, position, (func_150ADA20() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
+    lightEffectCreate((u8 *)&light, position, (randomU32() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
                   *((u8 *)effect + 0xC), *((u8 *)effect + 1));
-    func_150E7FEC((func_150ADA68() * 101.0f) + 55.0f, ((func_150ADA20() % 66) + 0xBE) & 0xFF,
+    func_150E7FEC((randomUnitFloat() * 101.0f) + 55.0f, ((randomU32() % 66) + 0xBE) & 0xFF,
                   (s32)(state + 0x5A), (s32)((u8 *)effect + 0x34), -1, 1, 1, 0, 0, 0, *((u8 *)effect + 0xC), 0);
-    func_150E7FEC((func_150ADA68() * 101.0f) + 55.0f, ((func_150ADA20() % 66) + 0xBE) & 0xFF,
+    func_150E7FEC((randomUnitFloat() * 101.0f) + 55.0f, ((randomU32() % 66) + 0xBE) & 0xFF,
                   (s32)(state + 0x6C), (s32)((u8 *)effect + 0x40), -1, 1, 1, 0, 0, 0, *((u8 *)effect + 0xC), 0);
     if (actor != NULL) {
         func_15164F0C(2, *(u8 *)(*(u8 **)((u8 *)actor + 0x318) + 0x23D), NULL, *((u8 *)effect + 0xC),
@@ -757,10 +756,10 @@ void func_151C899C(void *actor, void *effect) {
     if (actor != NULL) {
         func_1505D024(actor, D_800AAC30[state[0x94]], 0, -1);
     }
-    func_10010F88(0x2F5, 0x7FFF, (s16)(func_150ADA20() % 500), 0, 0, *(f32 *)((u8 *)effect + 0x34),
+    func_10010F88(0x2F5, 0x7FFF, (s16)(randomU32() % 500), 0, 0, *(f32 *)((u8 *)effect + 0x34),
                   *(f32 *)((u8 *)effect + 0x38), *(f32 *)((u8 *)effect + 0x3C), 0x7D0, 0x898);
     func_1000FA64(0x2F6, *(f32 *)((u8 *)effect + 0x40), *(f32 *)((u8 *)effect + 0x44), *(f32 *)((u8 *)effect + 0x48),
-                  0x7FFF, 0x898, 0x7D0, D_1000EC24, 5, 0, 0, func_150ADA20() % 500);
+                  0x7FFF, 0x898, 0x7D0, D_1000EC24, 5, 0, 0, randomU32() % 500);
     effectNodeDestroy(effect);
 }
 void *func_10022EC0(void *, const void *, u32);
@@ -1132,19 +1131,19 @@ void func_151C9740(EffectsSightActor *actor, u8 arg1, s32 arg2) {
             hit = 1;
             impact.y = collision.values[0];
             impact.z = query.z;
-            func_150E7FEC(func_150ADA68() * 125.0f + 204.0f,
-                (func_150ADA20() % 101U + 0x9B) & 0xFF,
+            func_150E7FEC(randomUnitFloat() * 125.0f + 204.0f,
+                (randomU32() % 101U + 0x9B) & 0xFF,
                 (s32)&collision.values[1], (s32)&impact,
-                func_150ADA20() % 302U + 0x1F4, 0, 1, 0, 0, 0, arg1, 0);
+                randomU32() % 302U + 0x1F4, 0, 1, 0, 0, 0, arg1, 0);
         }
     }
     func_151D5404(&origin, 506.0f, 1013.0f, 0.000987166888f, 0xF, 0x14, arg1, arg2);
     func_151D5334(&origin, 506.0f, 1013.0f, 0.000987166888f, 5, arg1, arg2);
     func_151D5514(&origin, arg1, arg2);
     func_151D3FF4(&origin.x, arg1, arg2);
-    func_150E83AC(hit ? &impact.x : &origin.x, (s16)(func_150ADA20() % 62U + 0x78), arg1, arg2);
-    func_151541B8(&origin, 2.0f * func_150ADA68() + 8.0f, 2.4641099f,
-        (f32)(func_150ADA20() % 56U + 0xC8), 0.0f, arg1, arg2);
+    func_150E83AC(hit ? &impact.x : &origin.x, (s16)(randomU32() % 62U + 0x78), arg1, arg2);
+    func_151541B8(&origin, 2.0f * randomUnitFloat() + 8.0f, 2.4641099f,
+        (f32)(randomU32() % 56U + 0xC8), 0.0f, arg1, arg2);
     if (!airborne) {
         func_15136C3C(actor, 0, 0, 1, 0, 0, arg1, arg2);
     }

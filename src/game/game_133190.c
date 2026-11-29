@@ -174,7 +174,7 @@ Game133190Object *func_15105CE0(Game133190Beam *arg0, s32 arg1, u8 arg2, s32 arg
     func_10022EC0((u8 *)result + 0x10, arg0, 0x50);
     result->holder = (Game133190Holder *)((u8 *)result + count * (u32)0x34 + vectorBytes + 0x88);
     result->step = 1.0f / (f32)(arg0->count + 1);
-    result->timer = func_150ADA20() % (u32)(arg0->upper + 1) + arg0->lower;
+    result->timer = randomU32() % (u32)(arg0->upper + 1) + arg0->lower;
     func_15106214((s32)result);
     func_15106610(result);
     result->ends[0] = NULL;
@@ -224,12 +224,12 @@ Game133190Object *func_15105CE0(Game133190Beam *arg0, s32 arg1, u8 arg2, s32 arg
             secondFlip = 0;
         }
         descriptor.position = *(Vec3i *)((u8 *)arg0 + secondFlip * 12 + 4);
-        if (func_150ADA20() != 0) {
+        if (randomU32() != 0) {
             vectorBytes = 0x40;
         } else {
             vectorBytes = 0;
         }
-        if (func_150ADA20() != 0) {
+        if (randomU32() != 0) {
             secondFlip = 0x80;
         } else {
             secondFlip = 0;
@@ -266,7 +266,7 @@ void func_1510608C(Game133190Object *object) {
     object->timer = (s16)(object->timer - frameTicks);
     if (object->timer < 0) {
         func_15106610(object);
-        object->timer = (s16)(object->beam.lower + (func_150ADA20() % (u32)(object->beam.upper + 1)));
+        object->timer = (s16)(object->beam.lower + (randomU32() % (u32)(object->beam.upper + 1)));
     }
     if (object->ends[0] != 0) {
         *(Vec3i *)((u8 *)object->ends[0] + 0x40) = *(Vec3i *)&object->beam.position;
@@ -390,7 +390,7 @@ f32 func_151065BC(f32 arg0) {
 f32 func_151065EC(f32 arg0) {
     return 3.0f * arg0 * arg0;
 }
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 void func_15106610(Game133190Object *object) {
     Game133190CurvePoint *control;
@@ -411,8 +411,8 @@ void func_15106610(Game133190Object *object) {
             f32 *dst = curOutput; // ORIG: the target copies both loop cursors each pass (or s1,s3 at 0x151066BC; or s0,s4 at 0x151066C4) and addresses dst/src through the copies
             Game133190CurvePoint *src = curControl;
 
-            random = func_150ADA20();
-            yawRadiusToXZOffset((s16)(random & 0xFF), func_150ADA68() * object->beam.width, &sp50, &sp54);
+            random = randomU32();
+            yawRadiusToXZOffset((s16)(random & 0xFF), randomUnitFloat() * object->beam.width, &sp50, &sp54);
             dst[0] = src->pos[0] + ((src->v28[0] * sp54) + (src->v1C[0] * sp50));
             dst[1] = src->pos[1] + ((src->v28[1] * sp54) + (src->v1C[1] * sp50));
             dst[2] = src->pos[2] + ((src->v28[2] * sp54) + (src->v1C[2] * sp50));
@@ -657,7 +657,7 @@ void func_151070F8(void *object, s16 first, s16 last, f32 roughness) {
     dx = curve->points[last].x - curve->points[first].x;
     dy = curve->points[last].y - curve->points[first].y;
     dz = curve->points[last].z - curve->points[first].z;
-    t = func_150ADA68() * (roughness + roughness) + (0.5f - roughness);
+    t = randomUnitFloat() * (roughness + roughness) + (0.5f - roughness);
     curve->points[mid].x = lo->x + dx * t;
     curve->points[mid].y = lo->y + dy * t;
     curve->points[mid].z = lo->z + dz * t;
@@ -697,31 +697,31 @@ void func_151072BC(Game133190Spawner *spawner) {
         beam.enabled = 1;
         beam.flag = -1;
         config = &chain->config;
-        beam.scale = func_150ADA68() * config->scaleRange + config->scaleBase;
+        beam.scale = randomUnitFloat() * config->scaleRange + config->scaleBase;
         beam.width = config->width;
         beam.lower = config->lower;
         beam.upper = config->upper;
         beam.position = chain->points[chain->index];
         beam.contact = chain->points[chain->index + 1];
-        yawPitchRadiusToVector((s16)(func_150ADA20() & 0xFF),
-            (s16)(func_150ADA20() % (u32)(config->spread + 1) - (config->spread >> 1) - 0x40),
-            func_150ADA68() * config->speedRange + config->speedBase, &direction);
+        yawPitchRadiusToVector((s16)(randomU32() & 0xFF),
+            (s16)(randomU32() % (u32)(config->spread + 1) - (config->spread >> 1) - 0x40),
+            randomUnitFloat() * config->speedRange + config->speedBase, &direction);
         beam.axis0.x = beam.position.x + direction.x;
         beam.axis0.y = beam.position.y + direction.y;
         beam.axis0.z = beam.position.z + direction.z;
-        yawPitchRadiusToVector((s16)(func_150ADA20() & 0xFF),
-            (s16)(func_150ADA20() % (u32)(config->spread + 1) - (config->spread >> 1) - 0x40),
-            func_150ADA68() * config->speedRange + config->speedBase, &direction);
+        yawPitchRadiusToVector((s16)(randomU32() & 0xFF),
+            (s16)(randomU32() % (u32)(config->spread + 1) - (config->spread >> 1) - 0x40),
+            randomUnitFloat() * config->speedRange + config->speedBase, &direction);
         beam.axis1.x = beam.contact.x + direction.x;
         beam.axis1.y = beam.contact.y + direction.y;
         beam.axis1.z = beam.contact.z + direction.z;
         beam.color.bytes[0] = config->red;
         beam.color.bytes[1] = config->green;
         beam.color.bytes[2] = config->blue;
-        beam.life = func_150ADA20() % (u32)(config->lifeRange + 1) + config->lifeBase;
-        beam.color.bytes[3] = func_150ADA20() % (u32)(config->alphaRange + 1) + config->alphaBase;
+        beam.life = randomU32() % (u32)(config->lifeRange + 1) + config->lifeBase;
+        beam.color.bytes[3] = randomU32() % (u32)(config->alphaRange + 1) + config->alphaBase;
         beam.mode = 1;
-        beam.count = func_150ADA20() % (u32)(config->countRange + 1) + config->countBase;
+        beam.count = randomU32() % (u32)(config->countRange + 1) + config->countBase;
         chain->child = func_15105CE0(&beam, 4, spawner->generation, spawner->type);
         if (chain->child != NULL) {
             func_10022EC0(chain->child->holder, &owner, 4U);

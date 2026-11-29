@@ -116,7 +116,7 @@ void func_150CF680(s16 arg0, u8 arg1, s32 arg2) {
     }
 }
 f32 func_15047D60(f32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern s32 (*D_8008FCD0[])(void);
 extern f32 D_800A0860, D_800A0864, D_800A0868, D_800A086C;
 extern f32 D_800A0870, D_800A0874;
@@ -172,7 +172,7 @@ s32 func_150CF800(void *arg0) {
         if (phase >= 1.0f) {
             state->phase = 1.0f;
             state->flags &= 0xFFFE;
-            selectedCount = (func_150ADA20() & 3) + 2;
+            selectedCount = (randomU32() & 3) + 2;
             copiedCount = selectedCount;
             motion.height = *(f32 *)((u8 *)arg0 + 0x14) + 15.0f;
             count = copiedCount;
@@ -205,18 +205,18 @@ s32 func_150CF800(void *arg0) {
             if (selectedCount > 0) {
                 phase = 2.0f;
                 do {
-                    packet.color4 = func_150ADA20() % 101U + 0x9B;
+                    packet.color4 = randomU32() % 101U + 0x9B;
                     packet.selector = D_8008FCD0[2]();
-                    random = func_150ADA20();
+                    random = randomU32();
                     yawRadiusToXZOffset((s16)((random % 65U) - 0xA0),
-                                   func_150ADA68() * phase + 2.5f,
+                                   randomUnitFloat() * phase + 2.5f,
                                    &motion.x, &motion.y);
-                    motion.z = func_150ADA68() * 0.3330000042915344f + 0.40400001406669617f;
-                    packet.scaleY = packet.scaleX = func_150ADA68() * 1.7899999618530273f + 1.6999999284744263f;
-                    packet.lifetime = func_150ADA20() % 26U + 0x1E;
-                    if (func_150ADA20() & 1) flags1 = 2;
+                    motion.z = randomUnitFloat() * 0.3330000042915344f + 0.40400001406669617f;
+                    packet.scaleY = packet.scaleX = randomUnitFloat() * 1.7899999618530273f + 1.6999999284744263f;
+                    packet.lifetime = randomU32() % 26U + 0x1E;
+                    if (randomU32() & 1) flags1 = 2;
                     else flags1 = 0;
-                    if (func_150ADA20() & 1) random = 4;
+                    if (randomU32() & 1) random = 4;
                     else random = 0;
                     packet.flags = random | 1 | flags1 | 0x38;
                     result = func_1515548C(&packet, 0xD, 0, 0, 0x10,

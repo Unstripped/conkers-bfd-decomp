@@ -7,7 +7,7 @@
  */
 
 void actorGetFacingBasis(void *, void *, void *, void *, f32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 s32 func_151C229C(Vec3f *, Vec3f *, s32, s32, u8, s32, f32, f32, f32, f32, f32, u8, void *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
 extern f32 D_800A1F94;
 extern f32 D_800A1F98;
@@ -30,9 +30,9 @@ s32 func_150FDDA0(void *arg0, u8 arg1, s32 arg2) {
     }
     actorGetFacingBasis(arg0, &locals.sp98, &locals.spB0, 0, 0.0f);
     func_150FDF38(arg0, arg1, arg2, &locals.spA4, &locals.sp8C);
-    locals.sp7C = func_150ADA68();
-    locals.sp80 = func_150ADA68();
-    random = func_150ADA20();
+    locals.sp7C = randomUnitFloat();
+    locals.sp80 = randomUnitFloat();
+    random = randomU32();
     return func_151C229C(&locals.sp8C, 0, (s32)&locals.sp8C, (s32)&locals.sp98,
                           0, 0, 300.0f, D_800A1F94,
                           (locals.sp7C * 10.0f) + 25.0f,
@@ -103,8 +103,8 @@ void func_150FE0B8(u8 *arg0, Vec3f *arg1, u8 arg2, s32 arg3) {
     u32 random0;
 
     if ((*(s32 *)(arg0 + 0x1D4) != 0) && ((arg0[0x74] & 0xF) != 0xF)) {
-        values[1] = (func_150ADA68() * 1.5f) + 2.0f;
-        values[0] = (func_150ADA68() * D_800A1F9C) + D_800A1FA0;
+        values[1] = (randomUnitFloat() * 1.5f) + 2.0f;
+        values[0] = (randomUnitFloat() * D_800A1F9C) + D_800A1FA0;
         object = *(u8 **)(arg0 + 0x31C);
         if ((object != 0) && (object[0x197] != 0) &&
             ((object = *(u8 **)(arg0 + 0x318)) != 0)) {
@@ -112,12 +112,12 @@ void func_150FE0B8(u8 *arg0, Vec3f *arg1, u8 arg2, s32 arg3) {
         } else {
             mask = 0xFF;
         }
-        random0 = func_150ADA20();
-        random1 = func_150ADA20();
+        random0 = randomU32();
+        random1 = randomU32();
         func_15102B38((s32)arg0, D_80088B80, (s32)&D_800A1F70,
                        (s32)&D_800A1F7C, values,
                        (random0 % 5U) + 6, (random1 % 101U) + 0x9B,
-                       (func_150ADA68() * 199.0f) + D_800A1FA4,
+                       (randomUnitFloat() * 199.0f) + D_800A1FA4,
                        (s32)arg1, mask, 0, -1, arg2, arg3);
     }
 }
@@ -142,9 +142,9 @@ void func_150FE288(void *arg0) {
 
     if (*(void **)((u8 *)arg0 + 0x318) != 0) {
         packet.field_0 = 1;
-        packet.field_2 = (func_150ADA20(arg0) % 9U) + 0xF;
+        packet.field_2 = (randomU32(arg0) % 9U) + 0xF;
         packet.field_5 = 1 << *(u8 *)((u8 *)*(void **)((u8 *)arg0 + 0x318) + 0x23D);
-        packet.field_4 = (func_150ADA20(arg0) & 3) + 3;
+        packet.field_4 = (randomU32(arg0) & 3) + 3;
         packet.field_6 = -1;
         func_151D8868(&packet.field_0, 0, 0xFF, 1);
     }

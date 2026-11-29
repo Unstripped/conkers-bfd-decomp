@@ -40,7 +40,7 @@ void func_150B1EE0(void *arg0, GameDF2D0Packet *arg1, s32 arg2, s32 arg3) {
 
     *(Copy3 *)&packet = *(Copy3 *)arg1;
     packet.field_C = 0.0f;
-    temp_a0 = (func_150ADA20() % 133U) + 0x45;
+    temp_a0 = (randomU32() % 133U) + 0x45;
     temp_v0 = effectTimedCreate(temp_a0, -1, 0x49, -1, 1, 0, 0x10,
         *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
     if (temp_v0 != 0) {
@@ -69,7 +69,7 @@ typedef struct GameDF2D0Extension {
     f32 field4, field8, fieldC;
 } GameDF2D0Extension;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 frameDelta;
 
 void func_150B1F90(void *arg0) {
@@ -77,7 +77,7 @@ void func_150B1F90(void *arg0) {
     GameDF2D0Descriptor packet;
 
     state = (GameDF2D0Packet *)((u8 *)arg0 + 0x28);
-    state->field_C += (0.0786f + func_150ADA68() * 0.0346f) * frameDelta;
+    state->field_C += (0.0786f + randomUnitFloat() * 0.0346f) * frameDelta;
     if (state->field_C > 1.0f) {
         GameDF2D0Extension extension;
         extension.fieldC = 0.979401f;
@@ -117,16 +117,16 @@ void func_150B1F90(void *arg0) {
         packet.z50 = 0.0f;
         do {
             void *result;
-            extension.field2 = func_150ADA20() % 5U + 4;
-            extension.field3 = func_150ADA20() % 5U + 4;
-            extension.field4 = func_150ADA68() * 27.0f;
-            extension.field8 = func_150ADA68() * 27.0f;
-            packet.field54 = func_150ADA68() * 0.209f + 0.135f;
+            extension.field2 = randomU32() % 5U + 4;
+            extension.field3 = randomU32() % 5U + 4;
+            extension.field4 = randomUnitFloat() * 27.0f;
+            extension.field8 = randomUnitFloat() * 27.0f;
+            packet.field54 = randomUnitFloat() * 0.209f + 0.135f;
             packet.flags &= ~0xC0;
-            packet.flags |= (func_150ADA20() & 1 ? 0x40 : 0) | (func_150ADA20() & 1 ? 0x80 : 0);
-            packet.field1B = func_150ADA20() % 101U + 0x64;
-            packet.field0A = func_150ADA20() % 78U + 0x7E;
-            packet.scaleY = packet.scaleX = func_150ADA68() * 503 + 405;
+            packet.flags |= (randomU32() & 1 ? 0x40 : 0) | (randomU32() & 1 ? 0x80 : 0);
+            packet.field1B = randomU32() % 101U + 0x64;
+            packet.field0A = randomU32() % 78U + 0x7E;
+            packet.scaleY = packet.scaleX = randomUnitFloat() * 503 + 405;
             result = func_15130280(&packet, 1, NULL, 0x10, *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0xA8, &extension, 0x10);

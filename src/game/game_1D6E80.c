@@ -308,7 +308,7 @@ void func_151AA264(struct127 *object, Game71820Hit *hit) {
     }
 }
 void func_1515A238(f32 *, f32 *, f32, s32, s32, f32, s32, s32, s32, s32, s32);
-f32 func_150ADA68();
+f32 randomUnitFloat();
 extern f32 D_800A8F98;
 extern f32 D_800A8F9C;
 extern f32 D_800A8FA0;
@@ -328,15 +328,15 @@ void func_151AA30C(f32 x, f32 y, f32 z, s32 arg3,
         reference = 0;
     }
     velocity[0] = 0.0f;
-    velocity[1] = -(((func_150ADA68() * 196.0f) + 199.0f) * D_800A8F98 * scale);
+    velocity[1] = -(((randomUnitFloat() * 196.0f) + 199.0f) * D_800A8F98 * scale);
     velocity[2] = 0.0f;
     position[0] = x;
     position[1] = y;
     position[2] = z;
-    func_1515A238(position, velocity, ((func_150ADA68() * D_800A8F9C) + 454.0f) * D_800A8FA0, 0x3F7901C1,
-                   reference, (func_150ADA68() * 101.0f) + 101.0f,
-                   (func_150ADA20() % 31U) + 0x32,
-                   (func_150ADA20() % 101U) + 0x64, 1,
+    func_1515A238(position, velocity, ((randomUnitFloat() * D_800A8F9C) + 454.0f) * D_800A8FA0, 0x3F7901C1,
+                   reference, (randomUnitFloat() * 101.0f) + 101.0f,
+                   (randomU32() % 31U) + 0x32,
+                   (randomU32() % 101U) + 0x64, 1,
                    *(u8 *)((u8 *)effect + 0xC), *(u8 *)((u8 *)effect + 1));
 }
 typedef struct {
@@ -427,7 +427,7 @@ s32 func_151AA5A4(void *effect) {
 
     object = effect;
     *(s32 *)(object + 0x88) = 0;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         func_10010F88(0xA, 0x55F0,
                       (s16)((func_151EF610() % 1200) - 0x258), 0, 0,
                       (s32)*(f32 *)(object + 0x58),
@@ -467,7 +467,7 @@ typedef struct {
 } Game1D6E80Extra;
 
 void *func_151303BC(s32, u8, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800A8FAC, D_800A8FB0, D_800A8FB4, D_800A8FB8;
 extern f32 D_800A8FBC, D_800A8FC0, D_800A8FC4, D_800A8FC8;
 
@@ -517,20 +517,20 @@ void func_151AA6D8(Vec3f *start, Vec3f *end,
     particle.position.x += particle.velocity.x * time;
     particle.position.y += particle.velocity.y * time;
     particle.position.z += particle.velocity.z * time;
-    if (func_150ADA20() & 1) particle.flags58 |= 0x40;
-    if (func_150ADA20() & 1) particle.flags58 |= 0x80;
-    particle.life = (func_150ADA20() % 51U) + 0x32;
-    particle.bytes14[7] = (func_150ADA20() % 101U) + 0x64;
-    extra.scale = particle.scale0 = particle.scale1 = func_150ADA68() * 39.0f + 31.0f;
-    extra.modes0[2] = (func_150ADA20() % 5U) + 4;
-    extra.modes0[3] = (func_150ADA20() % 5U) + 4;
-    extra.values0[0] = (func_150ADA68() * 0.25f + D_800A8FB0) * extra.scale;
-    extra.values0[1] = (func_150ADA68() * 0.25f + D_800A8FB4) * extra.scale;
-    extra.modes1[2] = (func_150ADA20() % 5U) + 4;
-    extra.modes1[3] = (func_150ADA20() % 5U) + 4;
-    extra.values1[0] = (func_150ADA68() * D_800A8FB8 + D_800A8FBC) * extra.scale;
-    extra.values1[1] = (func_150ADA68() * D_800A8FC0 + D_800A8FC4) * extra.scale;
-    particle.field54 = (func_150ADA68() * 70.0f + 73.0f) * D_800A8FC8;
+    if (randomU32() & 1) particle.flags58 |= 0x40;
+    if (randomU32() & 1) particle.flags58 |= 0x80;
+    particle.life = (randomU32() % 51U) + 0x32;
+    particle.bytes14[7] = (randomU32() % 101U) + 0x64;
+    extra.scale = particle.scale0 = particle.scale1 = randomUnitFloat() * 39.0f + 31.0f;
+    extra.modes0[2] = (randomU32() % 5U) + 4;
+    extra.modes0[3] = (randomU32() % 5U) + 4;
+    extra.values0[0] = (randomUnitFloat() * 0.25f + D_800A8FB0) * extra.scale;
+    extra.values0[1] = (randomUnitFloat() * 0.25f + D_800A8FB4) * extra.scale;
+    extra.modes1[2] = (randomU32() % 5U) + 4;
+    extra.modes1[3] = (randomU32() % 5U) + 4;
+    extra.values1[0] = (randomUnitFloat() * D_800A8FB8 + D_800A8FBC) * extra.scale;
+    extra.values1[1] = (randomUnitFloat() * D_800A8FC0 + D_800A8FC4) * extra.scale;
+    particle.field54 = (randomUnitFloat() * 70.0f + 73.0f) * D_800A8FC8;
     result = func_151303BC((s32)&particle, 2U, 0x28);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0xA8, &extra, 0x28U);
@@ -752,7 +752,6 @@ typedef struct Game1D6E80GlowState {
 } Game1D6E80GlowState;
 
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
 extern u8 D_800AB414[][3];
 
 void func_151AADF8(void *effect) {
@@ -785,7 +784,7 @@ void func_151AADF8(void *effect) {
         if (func_15045800(&position, 0, position.y - 300.0f, (u8 *)effect + 0x34) != 0) {
             color = func_151D8E20();
             position.y = *(f32 *)((u8 *)effect + 0x34);
-            scale = func_150ADA68() * 30.0f + 50.0f;
+            scale = randomUnitFloat() * 30.0f + 50.0f;
             state.owner = effect;
             state.request = 1;
             state.base = 26214.4f;
@@ -809,9 +808,9 @@ void func_151AADF8(void *effect) {
             descriptor.field18 = 0x440001;
             descriptor.field16 = 0;
             descriptor.field17 = 6;
-            firstRandom = func_150ADA20();
-            secondRandom = func_150ADA20();
-            thirdRandom = func_150ADA20();
+            firstRandom = randomU32();
+            secondRandom = randomU32();
+            thirdRandom = randomU32();
             *(void **)(sub + 0x18) = func_1513C73C((s32)&descriptor, 7, 1, (s32)((u8 *)effect + 0x38),
                                      position.x, position.y, position.z, scale, scale,
                                      (u8)(firstRandom & 0xFF), (u8)(((thirdRandom & 1) * 2) + (secondRandom & 1)),
@@ -822,7 +821,7 @@ void func_151AADF8(void *effect) {
         }
     }
 }
-f32 func_150ADA68();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 
 typedef struct {
     u8 pad0[4];
@@ -850,8 +849,8 @@ s8 func_151AB090(u8 *effect) {
     timer->unk4 = 0;
     timer->unk14 = timer->unk14 - frameTicks;
     if (timer->unk14 < 0) {
-        timer->unk14 = timer->unk16 + (func_150ADA20() % (u32) (timer->unk18 + 1));
-        timer->unk10 = timer->unk8 + (timer->unkC * func_150ADA68());
+        timer->unk14 = timer->unk16 + (randomU32() % (u32) (timer->unk18 + 1));
+        timer->unk10 = timer->unk8 + (timer->unkC * randomUnitFloat());
     }
     *(s32 *)(effect + 0x24) += (s32) ((timer->unk10 - (f32) *(s32 *)(effect + 0x24)) * timer->unk1C);
     return result;
@@ -1023,20 +1022,20 @@ void func_151AB3A4(f32 x, f32 y, f32 z, f32 dirX,
     burst.vx = -dirX * 0.2f;
     burst.vy = 0.0f;
     burst.vz = -dirZ * 0.2f;
-    if (func_150ADA20() & 1) burst.mode |= 0x40;
-    if (func_150ADA20() & 1) burst.mode |= 0x80;
-    burst.lifetime = func_150ADA20() % 51U + 106;
-    burst.alpha = func_150ADA20() % 101U + 100;
-    motion.size = burst.width = burst.height = func_150ADA68() * 62.0f + 41.0f;
-    motion.count0 = func_150ADA20() % 5U + 4;
-    motion.count1 = func_150ADA20() % 5U + 4;
-    motion.amount0 = (func_150ADA68() * 0.25f + D_800A8FF8) * motion.size;
-    motion.amount1 = (func_150ADA68() * 0.25f + D_800A8FFC) * motion.size;
-    motion.count2 = func_150ADA20() % 5U + 4;
-    motion.count3 = func_150ADA20() % 5U + 4;
-    motion.amount2 = (func_150ADA68() * D_800A9000 + D_800A9004) * motion.size;
-    motion.amount3 = (func_150ADA68() * D_800A9008 + D_800A900C) * motion.size;
-    burst.rotation = (func_150ADA68() * 60.0f + 21.0f) * D_800A9010;
+    if (randomU32() & 1) burst.mode |= 0x40;
+    if (randomU32() & 1) burst.mode |= 0x80;
+    burst.lifetime = randomU32() % 51U + 106;
+    burst.alpha = randomU32() % 101U + 100;
+    motion.size = burst.width = burst.height = randomUnitFloat() * 62.0f + 41.0f;
+    motion.count0 = randomU32() % 5U + 4;
+    motion.count1 = randomU32() % 5U + 4;
+    motion.amount0 = (randomUnitFloat() * 0.25f + D_800A8FF8) * motion.size;
+    motion.amount1 = (randomUnitFloat() * 0.25f + D_800A8FFC) * motion.size;
+    motion.count2 = randomU32() % 5U + 4;
+    motion.count3 = randomU32() % 5U + 4;
+    motion.amount2 = (randomUnitFloat() * D_800A9000 + D_800A9004) * motion.size;
+    motion.amount3 = (randomUnitFloat() * D_800A9008 + D_800A900C) * motion.size;
+    burst.rotation = (randomUnitFloat() * 60.0f + 21.0f) * D_800A9010;
     spawned = func_151303BC((s32)&burst, 2, 0x28);
     if (spawned != NULL) func_10022EC0((u8 *)spawned + 0xA8, &motion, 0x28);
 }

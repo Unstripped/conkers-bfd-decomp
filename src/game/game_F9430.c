@@ -57,7 +57,7 @@ typedef struct GameF9430Particle {
 void *func_10022EC0(void *, const void *, u32);
 void *func_15130374(s32, u8, s32, u8, s32);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 extern f32 D_800A06CC;
 s32 func_150CC6B8(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
@@ -74,7 +74,7 @@ s32 func_150CC6B8(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.kind = 0xE03;
     packet.flags = 0x200005;
     packet.field4 = 0;
-    packet.duration = (func_150ADA20() & 0xF) + 0x14;
+    packet.duration = (randomU32() & 0xF) + 0x14;
     packet.fieldC = 0;
     packet.field10 = 0;
     packet.color1[0] = 0xB0;
@@ -84,25 +84,25 @@ s32 func_150CC6B8(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.color0[1] = 0xB;
     packet.color0[2] = 0x6A;
     packet.color0[3] = 0xFF;
-    packet.color1[3] = (func_150ADA20() % 156U) + 0x64;
+    packet.color1[3] = (randomU32() % 156U) + 0x64;
     packet.field1C = 0xFF;
     packet.field60 = 3;
     packet.field61 = 3;
-    size = (func_150ADA68() * D_800A06CC) + 300.0f;
+    size = (randomUnitFloat() * D_800A06CC) + 300.0f;
     packet.position[0] = arg2;
     packet.position[1] = arg3;
     packet.position[2] = arg4;
     packet.size0 = size;
     packet.size1 = size;
-    sp24 = func_150ADA20();
-    magnitude = ((func_150ADA68() * 200.0f) + 350.0f) * 0.1f;
+    sp24 = randomU32();
+    magnitude = ((randomUnitFloat() * 200.0f) + 350.0f) * 0.1f;
     yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16) ((sp24 % 21U) - 0x19), magnitude, &packet.direction);
     packet.flags58 = 0xE05;
     packet.field54 = 0.0f;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x40;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x80;
     }
     packet.field62 = 8;
@@ -176,21 +176,21 @@ s32 func_150CCA7C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.resource = 0x20;
     packet.position[2] = arg4;
     packet.field4 = D_800A06DC;
-    random = func_150ADA20();
-    magnitude = func_150ADA68();
+    random = randomU32();
+    magnitude = randomUnitFloat();
     yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16)((random % 44U) - 0x3F),
                  ((magnitude * 200.0f) + 300.0f) * D_800A06E0,
                  packet.velocity);
-    packet.rotationRate[0] = ((func_150ADA68() * 260.0f) + -130.0f) * D_800A06E4;
-    packet.rotationRate[2] = ((func_150ADA68() * 260.0f) + -130.0f) * D_800A06E8;
-    packet.lifetime = (func_150ADA20() % 51U) + 0x32;
-    packet.field4C = ((func_150ADA68() * D_800A06EC) + D_800A06F0) * D_800A06F4;
-    size = ((func_150ADA68() * 500.0f) + 100.0f) * D_800A06F8;
+    packet.rotationRate[0] = ((randomUnitFloat() * 260.0f) + -130.0f) * D_800A06E4;
+    packet.rotationRate[2] = ((randomUnitFloat() * 260.0f) + -130.0f) * D_800A06E8;
+    packet.lifetime = (randomU32() % 51U) + 0x32;
+    packet.field4C = ((randomUnitFloat() * D_800A06EC) + D_800A06F0) * D_800A06F4;
+    size = ((randomUnitFloat() * 500.0f) + 100.0f) * D_800A06F8;
     packet.field58 = 0;
     packet.field5C = 0;
     packet.size0 = size;
     packet.size1 = size;
-    packet.alpha = (func_150ADA20() % 101U) + 0x9B;
+    packet.alpha = (randomU32() % 101U) + 0x9B;
     packet.update = 3;
     packet.secondary = 0;
     packet.field63 = 0;

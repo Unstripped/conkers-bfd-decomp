@@ -13,7 +13,7 @@
 extern s32 frameTicks;
 
 extern s16 D_80089260[][6];
-u32 func_150ADA20();
+u32 randomU32();
 f32 func_15047D60(f32);
 void func_15114D24(s32, s32, s32, s16, s32, s32);
 
@@ -129,7 +129,7 @@ void func_1511E780(void *arg0) {
         *(f32 *)((u8 *)arg0 + 0x84) = *(f32 *)((u8 *)arg0 + 0x84) + 0.04f * (f32)frameTicks;
         *(f32 *)((u8 *)arg0 + 0x8) = func_15047D60(*(f32 *)((u8 *)arg0 + 0x84)) * 10.0f;
         if (12.566371f < *(f32 *)((u8 *)arg0 + 0x84)) {
-            *(f32 *)((u8 *)arg0 + 0x84) -= 12.566371f * (f32)((func_150ADA20() & 4) + 1);
+            *(f32 *)((u8 *)arg0 + 0x84) -= 12.566371f * (f32)((randomU32() & 4) + 1);
             func_15114D24((s32)arg0, 0x503, 0x1F40, 0x96, 0x258, 0);
         }
         break;

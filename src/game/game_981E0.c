@@ -322,7 +322,7 @@ void func_1506B634(s32 count) {
     u32 roll;
     u8 *record;
 
-    roll = (u32)func_150ADA20() % (u8)count;
+    roll = (u32)randomU32() % (u8)count;
     choice = roll;
     record = *(u8 **)(currentActor + 0x31C);
     if (record[0x16] != 0) {
@@ -336,7 +336,7 @@ void func_1506B634(s32 count) {
     if (*(u16 *)(*(u8 **)(currentActor + 0x31C) + 0xE) == 0xA7) {
         commandArg = 0xFF020144;
         *(s8 *)(*(u8 **)(currentActor + 0x31C) + 0xC) =
-            (func_150ADA20() % 3U) + 2;
+            (randomU32() % 3U) + 2;
         func_1506E8D8();
         *(f32 *)(currentActor + 0x3C) *= D_80099C38;
     }
@@ -347,7 +347,7 @@ void func_1506B740(void) {
     u8 *record;
 
     /* Redundant after u8 conversion, but keeps IDO's move/ANDI/move sequence. */
-    roll = func_150ADA20() & 0xFFFF;
+    roll = randomU32() & 0xFFFF;
     /* Keep this expression shape: a named 0x118 local reverses the FP compare
      * operands in IDO. */
     if (((*(f32 *)((u8 *)currentActor + 0x118)) != D_80099C3C) &&
@@ -925,7 +925,7 @@ void func_1506DC10(void) {
     s32 roll;
 
     if (((actor->groundY - 60.0f) < actor->y_position) || (D_80099D50 == actor->groundY)) {
-        roll = func_150ADA20() & 3;
+        roll = randomU32() & 3;
         if (roll >= 2) {
             a0 = roll + 0x612;
         } else {
@@ -1007,7 +1007,7 @@ void func_1506DE84(void) {
         }
         return;
     case 1:
-        if ((u32)(func_150ADA20() & 0xFF) < 0x40U) {
+        if ((u32)(randomU32() & 0xFF) < 0x40U) {
             func_151875E0(*(f32 *)(currentActor + 0x14),
                           *(f32 *)(currentActor + 0x18),
                           *(f32 *)(currentActor + 0x1C),
@@ -1192,7 +1192,7 @@ s32 actorResolveSoundCommand(u8 *arg0, s32 *arg1, s32 arg2) {
     field = (u32)value >> 16;
     value |= 0; // FAKE: kills copy propagation of field into the field != 0 compare (srl lands in field's v1, no ushr candidate)
     if (field != 0) {
-        if ((u32)value >> 24 >= (func_150ADA20() & 0xFF)) {
+        if ((u32)value >> 24 >= (randomU32() & 0xFF)) {
             u8 count;
 
             count = field & 0x1F;
@@ -1816,13 +1816,13 @@ void func_1519EF70(s32, s32, s32);
 void func_1506F8C0(s32 unused) {
     func_1519EF70((s32) currentActor, 0, 0);
 }
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_80099E98;
 
 void func_1506F8F0(s32 actorAddr) {
     register f32 random;
 
-    random = func_150ADA68();
+    random = randomUnitFloat();
     actorAddr = (s32)currentActor;
     func_150E2EA4(actorAddr, *(u8 *)(actorAddr + 0x3B), 0x14, -1, 482.0f,
                   -127.0f, -45.0f, D_80099E98, -211.0f, -114.0f,
@@ -1832,7 +1832,7 @@ void func_1506F8F0(s32 actorAddr) {
 void func_1506F9C0(s32 actorAddr) {
     register f32 random;
 
-    random = func_150ADA68();
+    random = randomUnitFloat();
     actorAddr = (s32)currentActor;
     func_150E2EA4(actorAddr, *(u8 *)(actorAddr + 0x3B), 0x14, -1, 241.0f,
                   -127.0f, -45.0f, 418.0f, -211.0f, -114.0f,
@@ -1844,7 +1844,7 @@ extern f32 D_80099E9C;
 void func_1506FA90(s32 actorAddr) {
     register f32 random;
 
-    random = func_150ADA68();
+    random = randomUnitFloat();
     actorAddr = (s32)currentActor;
     func_150E2EA4(actorAddr, *(u8 *)(actorAddr + 0x3B), 0x1A, -1, -181.0f,
                   -218.0f, -1.0f, D_80099E9C, -584.0f, -2.0f,
@@ -1891,13 +1891,12 @@ void func_1506FCC8(s32 unused) {
 void func_1506FCFC(s32 unused) {
     characterFlamethrowerJetCreate(currentActor, 5, 0xFF, 0);
 }
-f32 func_150ADA68(void);
 extern f32 D_80099EA0;
 
 void func_1506FD30(s32 unused) {
     register f32 random;
 
-    random = func_150ADA68();
+    random = randomUnitFloat();
     func_150E2EA4((s32)currentActor, *(u8 *)((s32)currentActor + 0x3B), 1, -1,
                   0.0f, 0, D_80099EA0, 0.0f, 0, 414.0f,
                   3, 3, 5, 20.0f, (random * 10.0f) + 40.0f,
@@ -2031,13 +2030,13 @@ void func_15070224(s32 unused) {
 
     descriptor.type = 3;
     descriptor.neg_one = -1;
-    descriptor.lifetime = (func_150ADA20() % 5U) + 4;
+    descriptor.lifetime = (randomU32() % 5U) + 4;
     descriptor.zero = 0;
     position[0] = (s32)*(f32 *)(currentActor + 0x14);
     position[1] = (s32)*(f32 *)(currentActor + 0x18);
     position[2] = (s32)*(f32 *)(currentActor + 0x1C);
     lightEffectCreate((u8 *)&descriptor, position,
-                  (func_150ADA20() % 3U) + 4,
+                  (randomU32() % 3U) + 4,
                   0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 1);
 }
 typedef struct Game981E0CopiedVector {
@@ -2119,17 +2118,17 @@ void func_15070300(s32 arg0) {
 
         input = D_80099B70;
         second = D_80099B7C;
-        ranges[0] = func_150ADA68() * 30.0f + 40.0f;
-        ranges[1] = func_150ADA68() * D_80099EA4 + D_80099EA8;
+        ranges[0] = randomUnitFloat() * 30.0f + 40.0f;
+        ranges[1] = randomUnitFloat() * D_80099EA4 + D_80099EA8;
         inputPointer = input.values;
         outputPointer = transformed;
         matrixTransformOffsets((s32 *)&inputPointer, (s32 *)&outputPointer,
                       *(s32 *)(currentActor + 0x1D4) + 0x100, 1);
-        firstRandom = func_150ADA20();
-        secondRandom = func_150ADA20();
+        firstRandom = randomU32();
+        secondRandom = randomU32();
         func_15102B38((s32)currentActor, 4, (s32)&input, (s32)&second,
                       ranges, firstRandom % 5U + 5, secondRandom % 56U + 200,
-                      func_150ADA68() * 510.0f + 1296.0f,
+                      randomUnitFloat() * 510.0f + 1296.0f,
                       (s32)transformed, 0xFF, 0, -1, 0xFF, 1);
         func_151C1860(transformed, 0xFF, 1);
     }
@@ -2331,24 +2330,24 @@ void func_15070D24(s32 unused) {
     second = D_80099B94;
     if ((*(s32 *)(currentActor + 0x1D4) != 0) &&
         ((currentActor[0x74] & 0xF) != 0xF)) {
-        ranges[0] = func_150ADA68() * 101.0f + 151.0f;
-        ranges[1] = func_150ADA68() * 4.0f + 4.0f;
+        ranges[0] = randomUnitFloat() * 101.0f + 151.0f;
+        ranges[1] = randomUnitFloat() * 4.0f + 4.0f;
         matrixTransformOffset(input.values, transformed,
                       *(s32 *)(currentActor + 0x1D4) + 0x40);
         func_15102B38((s32)currentActor, 1, (s32)&input, (s32)&second,
-                      ranges, func_150ADA20() % 6U + 5,
-                      func_150ADA20() % 156U + 100,
-                      func_150ADA68() * 2496.0f + D_80099F2C,
+                      ranges, randomU32() % 6U + 5,
+                      randomU32() % 156U + 100,
+                      randomUnitFloat() * 2496.0f + D_80099F2C,
                       (s32)transformed, 0xFF, 0, -1, 0xFF, 0);
         descriptor.type = 3;
         descriptor.neg_one = -1;
-        descriptor.lifetime = func_150ADA20() % 6U + 10;
+        descriptor.lifetime = randomU32() % 6U + 10;
         descriptor.zero = 0;
         position[0] = (s32)transformed[0];
         position[1] = (s32)transformed[1];
         position[2] = (s32)transformed[2];
         lightEffectCreate((u8 *)&descriptor, position,
-                      func_150ADA20() % 201U + 55,
+                      randomU32() % 201U + 55,
                       0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 0);
     }
 }
@@ -2369,25 +2368,25 @@ void func_15070F60(s32 arg0) {
     second = D_80099BAC;
     if ((*(s32 *)(currentActor + 0x1D4) != 0) &&
         ((currentActor[0x74] & 0xF) != 0xF)) {
-        ranges[0] = func_150ADA68() * 180.0f + 150.0f;
-        ranges[1] = 2.0f * func_150ADA68() + 2.5f;
+        ranges[0] = randomUnitFloat() * 180.0f + 150.0f;
+        ranges[1] = 2.0f * randomUnitFloat() + 2.5f;
         matrixTransformOffset(input.values, (f32 *)&transformed,
                       *(s32 *)(currentActor + 0x1D4) + ((((u8 *)&arg0)[3] != 0 ? 1 : 2) << 6));
         func_15102B38((s32)currentActor, ((u8 *)&arg0)[3] != 0 ? 1 : 2,
                       (s32)&input, (s32)&second, ranges,
-                      func_150ADA20() % 5U + 5,
-                      func_150ADA20() % 156U + 100,
-                      func_150ADA68() * 4000.0f + 4000.0f,
+                      randomU32() % 5U + 5,
+                      randomU32() % 156U + 100,
+                      randomUnitFloat() * 4000.0f + 4000.0f,
                       (s32)&transformed, 0xFF, 0, -1, 0xFF, 0);
         descriptor.type = 3;
         descriptor.neg_one = -1;
-        descriptor.lifetime = func_150ADA20() % 5U + 3;
+        descriptor.lifetime = randomU32() % 5U + 3;
         descriptor.zero = 0;
         position[0] = (s32)transformed.x;
         position[1] = (s32)transformed.y;
         position[2] = (s32)transformed.z;
         lightEffectCreate((u8 *)&descriptor, position,
-                      func_150ADA20() % 201U + 55,
+                      randomU32() % 201U + 55,
                       0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 0);
         func_151D5404(&transformed, 506.0f, 1013.0f,
                       0.0009871669f, 0xF, 0x14, 0xFF, 0);
@@ -2423,9 +2422,9 @@ void func_150712AC(s32 unused) {
     func_150FE860(currentActor, 0xFF, 1);
     if (*(void **)((u8 *)currentActor + 0x318) != 0) {
         packet.field_0 = 1;
-        packet.field_2 = (s16) ((func_150ADA20() % 7U) + 0xA);
+        packet.field_2 = (s16) ((randomU32() % 7U) + 0xA);
         packet.field_5 = (s8) (1 << *(u8 *)((u8 *)*(void **)((u8 *)currentActor + 0x318) + 0x23D));
-        packet.field_4 = (s8) ((func_150ADA20() % 7U) + 2);
+        packet.field_4 = (s8) ((randomU32() % 7U) + 2);
         packet.field_6 = -1;
         func_151D8868(&packet.field_0, 0, 0xFF, 1);
     }
@@ -2451,9 +2450,9 @@ void func_15071360(s32 unused) {
     }
     if (*(void **)((u8 *)currentActor + 0x318) != 0) {
         packet.field_0 = 1;
-        packet.field_2 = (s16)((func_150ADA20() % 5U) + 0xF);
+        packet.field_2 = (s16)((randomU32() % 5U) + 0xF);
         packet.field_5 = (s8)(1 << *(u8 *)((u8 *)*(void **)((u8 *)currentActor + 0x318) + 0x23D));
-        packet.field_4 = (s8)((func_150ADA20() & 3) + 3);
+        packet.field_4 = (s8)((randomU32() & 3) + 3);
         packet.field_6 = -1;
         func_151D8868(&packet.field_0, 0, 0xFF, 1);
     }
@@ -2596,7 +2595,7 @@ void func_150718E4(s32 unused) {
         ((*(u8 *)(currentActor + 0x74) & 0xF) == 0xF)) {
         matrixTransformOffset(&D_800A5480[0], packet.vector,
                       *(s32 *)(currentActor + 0x1D4) +
-                      (((u8 *)&packet.seed)[func_150ADA20() & 3] << 6));
+                      (((u8 *)&packet.seed)[randomU32() & 3] << 6));
         packet.vector[1] = *(f32 *)(currentActor + 0x180) + 20.0f;
         func_151C329C(packet.vector, 0xFF, 1);
     }
@@ -2628,7 +2627,7 @@ void func_15071A64(s32 unused) {
         u8 pad[8];
     } locals;
 
-    if (!(func_150ADA20() & 1) &&
+    if (!(randomU32() & 1) &&
         (*(s32 *)((u8 *)currentActor + 0x1D4) != 0) &&
         ((*(u8 *)((u8 *)currentActor + 0x74) & 0xF) != 0xF) &&
         (*(u8 *)((u8 *)&actors + 0x104) != 0) &&
@@ -2679,17 +2678,17 @@ void func_15071B18(s32 unused) {
 
     if ((*(s32 *)(currentActor + 0x1D4) != 0) &&
         ((currentActor[0x74] & 0xF) != 0xF)) {
-        matrixTransformOffset(D_80099BC8[func_150ADA20() % 3U], point.values,
+        matrixTransformOffset(D_80099BC8[randomU32() % 3U], point.values,
                       *(s32 *)(currentActor + 0x1D4) + 0x1C0);
         collisionHitFromState(collision, currentActor);
-        if (func_150ADA20() & 1) {
-            if (func_150ADA20() & 1) {
+        if (randomU32() & 1) {
+            if (randomU32() & 1) {
                 func_151DC260(point.values, collision, 0, 0xFF, 1);
             } else {
                 func_151DC484(point.values, collision, 0, 0xFF, 1);
             }
         }
-        if (func_150ADA20() & 1) {
+        if (randomU32() & 1) {
             Game981E0SmokeConfig config;
 
             config.kind = 8;
@@ -3121,7 +3120,7 @@ void func_15072A7C(void) {
     counter_state = ((Game981E0CounterOwner *)currentActor)->counter_state;
     if (counter_state != 0) {
         counter_state->counter++;
-        if ((u32)(func_150ADA20() & 7) <
+        if ((u32)(randomU32() & 7) <
             ((Game981E0CounterOwner *)currentActor)->counter_state->counter) {
             actorStartAnimation(currentActor, 0x18A, 1.0f, 4.0f, 0.0f, 0.0f, 0);
         }
@@ -3432,7 +3431,7 @@ void func_1507342C(void) {
         if (actorJointPointWithinAngle((currentActor - (u8 *)&actors) / 0x32C, 0x17, 0x17,
                           *(f32 *)(target + 0x2F8), *(f32 *)(target + 0x2FC), *(f32 *)(target + 0x300),
                           &dist, 30.0f, 0, 0) != 0 &&
-            func_150ADA20() % 1000 < 200) {
+            randomU32() % 1000 < 200) {
             hit = 1;
         }
         obj = func_15073118(currentActor, 0x17, 0x1F, 0.0f, 0.0f, 16.0f, 0.0f, D_8009A09C, D_8009A0A0, D_8009A0A4, 100);
@@ -3461,11 +3460,11 @@ void func_1507342C(void) {
         f32 spread;
 
         spread = *(s32 *)(currentActor + 0x2E4) * D_8009A0B0;
-        t = (s32)(func_150ADA20() % 40 - 20) * spread;
+        t = (s32)(randomU32() % 40 - 20) * spread;
         y = D_8009A0B4 + t;
-        t = (s32)(func_150ADA20() % 40 - 20) * spread;
+        t = (s32)(randomU32() % 40 - 20) * spread;
         x = D_8009A0B8 + t;
-        func_15073118(currentActor, 0xE, 0x42, 0.0f, 0.0f, 16.0f, (s32)(func_150ADA20() % 40 - 20) * spread, x, y, D_8009A0BC, 100);
+        func_15073118(currentActor, 0xE, 0x42, 0.0f, 0.0f, 16.0f, (s32)(randomU32() % 40 - 20) * spread, x, y, D_8009A0BC, 100);
     } else if (commandArg == 2) {
         obj = func_15073118(currentActor, 9, 0x35, 0.0f, D_8009A0C0, 0.0f, 180.0f, D_8009A0C4, D_8009A0C8, 3.5f, 100);
         *(f32 *)(obj + 0xB8) = 180.0f;
@@ -3473,11 +3472,11 @@ void func_1507342C(void) {
     } else if (commandArg == 3) {
         f32 t;
 
-        t = (s32)(func_150ADA20() % 40 - 20) * 10.0f;
+        t = (s32)(randomU32() % 40 - 20) * 10.0f;
         y = D_8009A0CC + t;
-        t = (s32)(func_150ADA20() % 40 - 20) * 10.0f;
+        t = (s32)(randomU32() % 40 - 20) * 10.0f;
         x = D_8009A0D0 + t;
-        func_15073118(currentActor, 0xE, 0x88, 0.0f, 0.0f, 16.0f, (s32)(func_150ADA20() % 40 - 20) * 10.0f, x, y, D_8009A0D4, 100);
+        func_15073118(currentActor, 0xE, 0x88, 0.0f, 0.0f, 16.0f, (s32)(randomU32() % 40 - 20) * 10.0f, x, y, D_8009A0D4, 100);
     }
 }
 /* Call context: actorStartAnimation: unique active project prototype */

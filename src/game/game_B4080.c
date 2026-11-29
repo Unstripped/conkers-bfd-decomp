@@ -1515,7 +1515,7 @@ s32 func_1508B9BC(void) {
     return 0;
 }
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern s8 playerActorCount;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1508BC20 CURRENT (3749) */
@@ -1542,8 +1542,8 @@ void func_1508BC20(void) {
             do {
                 *cursor++ = 0;
             } while (cursor != used + 16);
-            index = (s32)(func_150ADA68() * countFloat);
-            if (func_150ADA68() > 0.5f) direction = 1;
+            index = (s32)(randomUnitFloat() * countFloat);
+            if (randomUnitFloat() > 0.5f) direction = 1;
             mark = used + index;
             written = 0;
             row++;
@@ -1917,7 +1917,7 @@ s32 func_1508D850(s32 arg0) {
     }
     if (*temp_a3 == 0) {
         temp_t1->state31C->active12A = 0;
-        if (D_800872E8[D_800E0BD0] < (s32)(func_150ADA68() * 100.0f)) {
+        if (D_800872E8[D_800E0BD0] < (s32)(randomUnitFloat() * 100.0f)) {
             temp_t1->state31C->active12A = 1;
         }
     }

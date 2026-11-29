@@ -1506,7 +1506,7 @@ void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1) {
         packet.field18 = (motion.fieldC + motion.field10) * 0.5f;
         motion.field18 = packet.field18;
         packet.scale.y = 0.0f;
-        if (func_150ADA20() & 1) {
+        if (randomU32() & 1) {
             packet.kind = 0x13;
         } else {
             packet.kind = 0x14;
@@ -1520,23 +1520,23 @@ void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1) {
         motion.end = next->origin;
         motion.start = current->origin;
         do {
-            angleA = func_150ADA20();
+            angleA = randomU32();
             angleA = (u8)(angleA & 0xFF); // FAKE: double mask keeps ugen's andi+move copy (as1 deletes one andi)
-            angleB = func_150ADA20();
+            angleB = randomU32();
             angleB = (u8)(angleB & 0xFF); // FAKE: double mask keeps ugen's andi+move copy (as1 deletes one andi)
             cosA = byteAngleSin(angleA - 0x40);
             sinA = byteAngleSin(angleA);
             cosB = byteAngleSin(angleB - 0x40);
             sinB = byteAngleSin(angleB);
             radius = next->radius * 0.8f;
-            packet.life = func_150ADA20() % (style->lifeRange + 1) + style->life;
+            packet.life = randomU32() % (style->lifeRange + 1) + style->life;
             packet.start.x = next->position.x + radius * sinB * cosA;
             packet.start.y = next->position.y + -radius * cosB;
             packet.start.z = next->position.z + radius * sinB * sinA;
             packet.end.x = current->position.x + radius * sinB * cosA;
             packet.end.y = current->position.y + -radius * cosB;
             packet.end.z = current->position.z + radius * sinB * sinA;
-            result = func_1513D524(&packet, 0xA, 0xB, 0, 9, ((func_150ADA20() & 1) ? 1 : 0) | 2, 0x5C, 0xFF, 0);
+            result = func_1513D524(&packet, 0xA, 0xB, 0, 9, ((randomU32() & 1) ? 1 : 0) | 2, 0x5C, 0xFF, 0);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x110, &motion, sizeof(motion));
             }
@@ -1828,7 +1828,7 @@ typedef struct {
     u8 pad1C[4];
 } CharacterFlamethrowerBurstMotion;
 extern CharacterFlamethrowerBurstPreset burstPresets[];
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 void func_15198D88(CharacterFlamethrowerActor *actor, Vec3f *center) {
     CharacterFlamethrowerBurstFlags flags;
@@ -1866,10 +1866,10 @@ void func_15198D88(CharacterFlamethrowerActor *actor, Vec3f *center) {
     flags.callback = 0;
     flags.endCallback = 9;
     do {
-        speed = func_150ADA68() * preset->speedRange + preset->speed;
-        rnd = func_150ADA20();
+        speed = randomUnitFloat() * preset->speedRange + preset->speed;
+        rnd = randomU32();
         angle1 = rnd & 255;
-        rnd = func_150ADA20();
+        rnd = randomU32();
         angle2 = rnd & 255;
         cosine1 = byteAngleSin(angle1 - 64);
         sine1 = byteAngleSin(angle1);
@@ -1878,10 +1878,10 @@ void func_15198D88(CharacterFlamethrowerActor *actor, Vec3f *center) {
         x = center->x + preset->radius * sine2 * cosine1;
         y = center->y - preset->radius * cosine2;
         z = center->z + preset->radius * sine2 * sine1;
-        spawn.id = func_150ADA20() % (u32)(preset->fadeRange + 1) + preset->fade;
-        spawn.lifetime = func_150ADA20() % (u32)(preset->lifeRange + 1) + preset->life;
-        motion.size = func_150ADA68() * preset->sizeRange + preset->size;
-        motion.growth = func_150ADA68() * preset->growthRange + preset->growth;
+        spawn.id = randomU32() % (u32)(preset->fadeRange + 1) + preset->fade;
+        spawn.lifetime = randomU32() % (u32)(preset->lifeRange + 1) + preset->life;
+        motion.size = randomUnitFloat() * preset->sizeRange + preset->size;
+        motion.growth = randomUnitFloat() * preset->growthRange + preset->growth;
         motion.velocity.x = (x - actor->position[0]) * speed;
         motion.velocity.y = (y - actor->position[1]) * speed;
         motion.velocity.z = (z - actor->position[2]) * speed;
@@ -1932,7 +1932,6 @@ typedef struct CharacterFlamethrowerEmission {
     char pad36[2];
 } CharacterFlamethrowerEmission;
 
-f32 func_150ADA68(void);
 extern u8 D_80090514[];
 extern CharacterFlamethrowerEmissionPreset emissionPresets[];
 
@@ -1974,10 +1973,10 @@ void func_151990AC(CharacterFlamethrowerActor *actor, Vec3f *center) {
     packet.texture = D_80090514;
     packet.lifetime = 300;
     do {
-        speed = func_150ADA68() * preset->speed_range + preset->speed;
-        rnd = func_150ADA20();
+        speed = randomUnitFloat() * preset->speed_range + preset->speed;
+        rnd = randomU32();
         angle1 = rnd & 255;
-        rnd = func_150ADA20();
+        rnd = randomU32();
         angle2 = rnd & 255;
         cosine1 = byteAngleSin(angle1 - 64);
         sine1 = byteAngleSin(angle1);
@@ -1989,9 +1988,9 @@ void func_151990AC(CharacterFlamethrowerActor *actor, Vec3f *center) {
         packet.velocity_x = (x - actor->position[0]) * speed;
         packet.velocity_y = (y - actor->position[1]) * speed;
         packet.velocity_z = (z - actor->position[2]) * speed;
-        packet.acceleration = func_150ADA20() % (u32)(preset->acceleration_range + 1) + preset->acceleration;
-        packet.fade = func_150ADA20() % (u32)(preset->fade_range + 1) + preset->fade;
-        packet.width = packet.height = func_150ADA20() % (u32)(preset->size_range + 1) + preset->size;
+        packet.acceleration = randomU32() % (u32)(preset->acceleration_range + 1) + preset->acceleration;
+        packet.fade = randomU32() % (u32)(preset->fade_range + 1) + preset->fade;
+        packet.width = packet.height = randomU32() % (u32)(preset->size_range + 1) + preset->size;
         func_15167D84(&packet, 0, 0, -1, *((u8 *)actor + 0xC), *((u8 *)actor + 1));
         state->pendingEmissions -= 1.0f;
     } while (state->pendingEmissions > 1.0f);
@@ -2614,7 +2613,7 @@ s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
         state->prevT = t;
     }
     if (identity->joints != 0 && (identity->flags74 & 0xF) != 0xF) {
-        state->accumA += (state->fieldA9C + func_150ADA68() * state->fieldAA0) * frameDelta;
+        state->accumA += (state->fieldA9C + randomUnitFloat() * state->fieldAA0) * frameDelta;
         if (state->accumA > 1.0f) {
             FxCf9C34Spawn spawn;
             FxCf9C34Motion motion;
@@ -2638,9 +2637,9 @@ s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
             motion.field1C = state->tintA;
             motion.field1E = state->tintB;
             do {
-                spawn.id = func_150ADA20() % (u32)(state->fieldA8 + 1) + state->fieldA4;
-                spawn.lifetime = func_150ADA20() % (u32)(state->lifeRange + 1) + state->lifeBase;
-                motion.size = func_150ADA68() * state->sizeRange + state->sizeBase;
+                spawn.id = randomU32() % (u32)(state->fieldA8 + 1) + state->fieldA4;
+                spawn.lifetime = randomU32() % (u32)(state->lifeRange + 1) + state->lifeBase;
+                motion.size = randomUnitFloat() * state->sizeRange + state->sizeBase;
                 {
                     Vec3f dir;
                     Vec3f basisA;
@@ -2654,13 +2653,13 @@ s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
                     dir.y -= spawn.position.y;
                     dir.z -= spawn.position.z;
                     if (func_15146078(&dir, &basisA, &basisB) != 0) {
-                        scale = func_150ADA68() * state->scaleRange + state->scaleBase;
-                        yawRadiusToXZOffset((s16)(func_150ADA20() & 0xFF), func_150ADA68() * state->angleRange, &cosv, &sinv);
+                        scale = randomUnitFloat() * state->scaleRange + state->scaleBase;
+                        yawRadiusToXZOffset((s16)(randomU32() & 0xFF), randomUnitFloat() * state->angleRange, &cosv, &sinv);
                         motion.velocity.x = (basisA.x * cosv + basisB.x * sinv + dir.x) * scale;
                         motion.velocity.y = (basisA.y * cosv + basisB.y * sinv + dir.y) * scale;
                         motion.velocity.z = (basisA.z * cosv + basisB.z * sinv + dir.z) * scale;
-                        motion.growth = func_150ADA68() * state->growthRange + state->growthBase;
-                        motion.alpha = (u8)(func_150ADA68() * state->alphaRange + state->alphaBase);
+                        motion.growth = randomUnitFloat() * state->growthRange + state->growthBase;
+                        motion.alpha = (u8)(randomUnitFloat() * state->alphaRange + state->alphaBase);
                         func_15147DA0(&spawn, &motion, 0, 1, 0, 0, 0, 0, 0, 0, 0, &flags, 0,
                                       actor->flags0C, actor->flags01);
                     }
@@ -2670,7 +2669,7 @@ s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
         }
     }
     if (identity->joints != 0 && (identity->flags74 & 0xF) != 0xF) {
-        state->accumB += (state->fieldE0 + func_150ADA68() * state->fieldE4) * frameDelta;
+        state->accumB += (state->fieldE0 + randomUnitFloat() * state->fieldE4) * frameDelta;
         if (state->accumB > 1.0f) {
             FxCf9C34Packet packet;
             packet.flags = 0x28;
@@ -2702,9 +2701,9 @@ s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
             packet.tail[4] = -1;
             packet.tail[5] = 0;
             do {
-                packet.life = func_150ADA20() % (u32)(state->fadeRange + 1) + state->fadeBase;
-                packet.fade = func_150ADA20() % (u32)(state->lifeRangeB + 1) + state->lifeBaseB;
-                packet.a = packet.b = func_150ADA68() * state->sizeRangeB + state->sizeBaseB;
+                packet.life = randomU32() % (u32)(state->fadeRange + 1) + state->fadeBase;
+                packet.fade = randomU32() % (u32)(state->lifeRangeB + 1) + state->lifeBaseB;
+                packet.a = packet.b = randomUnitFloat() * state->sizeRangeB + state->sizeBaseB;
                 {
                     Vec3f dir2;
                     Vec3f basisA2;
@@ -2717,12 +2716,12 @@ s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
                     dir2.y -= packet.position.y;
                     dir2.z -= packet.position.z;
                     if (func_15146078(&dir2, &basisA2, &basisB2) != 0) {
-                        scale2 = func_150ADA68() * state->scaleRangeB + state->scaleBaseB;
-                        yawRadiusToXZOffset((s16)(func_150ADA20() & 0xFF), func_150ADA68() * state->angleRangeB, &cos2, &sin2);
+                        scale2 = randomUnitFloat() * state->scaleRangeB + state->scaleBaseB;
+                        yawRadiusToXZOffset((s16)(randomU32() & 0xFF), randomUnitFloat() * state->angleRangeB, &cos2, &sin2);
                         packet.velocity.x = (basisA2.x * cos2 + basisB2.x * sin2 + dir2.x) * scale2;
                         packet.velocity.y = (basisA2.y * cos2 + basisB2.y * sin2 + dir2.y) * scale2;
                         packet.velocity.z = (basisA2.z * cos2 + basisB2.z * sin2 + dir2.z) * scale2;
-                        packet.size = func_150ADA68() * state->growthRangeB + state->growthBaseB;
+                        packet.size = randomUnitFloat() * state->growthRangeB + state->growthBaseB;
                         func_15130280(&packet, 1, 0, 0, actor->flags0C, actor->flags01);
                     }
                 }
@@ -2743,12 +2742,12 @@ s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
             FxCf9C34Tail tail;
 
             tail.one = 1;
-            tail.life = func_150ADA20() % 0x15U + 0x14;
+            tail.life = randomU32() % 0x15U + 0x14;
             tail.bit = 1 << identity->aux->shift;
-            tail.flag = func_150ADA20() % 7U + 2;
+            tail.flag = randomU32() % 7U + 2;
             tail.mode = -1;
             func_151D8868(&tail.one, 0, actor->flags0C, actor->flags01);
-            state->timer = func_150ADA20() % 0x15U + 0x78;
+            state->timer = randomU32() % 0x15U + 0x78;
         }
     }
     return 1;
@@ -3040,7 +3039,7 @@ s32 func_1519A9A4(FxCfA9A4Actor *actor) {
         } while (scrollIdx != actor->head);
     }
     if ((actor->count >= 3) && (!(state->flags150 & 0x20) || !(state->flags150 & 0x10)) && (reach <= state->spacing)) {
-        state->emitAccum += (state->rateBase + func_150ADA68() * state->rateRange) * points[actor->head].value * frameDelta;
+        state->emitAccum += (state->rateBase + randomUnitFloat() * state->rateRange) * points[actor->head].value * frameDelta;
         if (state->emitAccum > 1.0f) {
             spawnValue = 0.0f;
             headIdx = actor->head;
@@ -3107,9 +3106,9 @@ s32 func_1519A9A4(FxCfA9A4Actor *actor) {
             headPt = &points[headIdx];
             nextPt = &points[nextIdx];
             do {
-                randX = func_150ADA68() * state->xRange + state->xBase;
-                randY = func_150ADA68() * state->yRange + state->yBase;
-                randZ = func_150ADA68() * state->speedRange + state->speedBase;
+                randX = randomUnitFloat() * state->xRange + state->xBase;
+                randY = randomUnitFloat() * state->yRange + state->yBase;
+                randZ = randomUnitFloat() * state->speedRange + state->speedBase;
                 packet.field14 = 24.222889f * randX;
                 packet.field18 = 3.4404585f * randY;
                 motion.a.x = nextPt->direction.x * randZ;
@@ -3118,23 +3117,23 @@ s32 func_1519A9A4(FxCfA9A4Actor *actor) {
                 motion.b.x = headPt->direction.x * randZ;
                 motion.b.y = headPt->direction.y * randZ;
                 motion.b.z = headPt->direction.z * randZ;
-                motion.c = func_150ADA68() * state->angleRange + state->angleBase;
-                if (func_150ADA20() & 1) {
+                motion.c = randomUnitFloat() * state->angleRange + state->angleBase;
+                if (randomU32() & 1) {
                     packet.kind = 0x13;
                 } else {
                     packet.kind = 0x14;
                 }
-                packet.life = func_150ADA20() % (u32)(state->lifeRange + 1) + state->lifeBase;
-                yawPitchRadiusToVector((s16)(func_150ADA20() & 0xFF), (s16)((func_150ADA20() & 0x7F) - 0x3F), spawnValue, &jitter);
+                packet.life = randomU32() % (u32)(state->lifeRange + 1) + state->lifeBase;
+                yawPitchRadiusToVector((s16)(randomU32() & 0xFF), (s16)((randomU32() & 0x7F) - 0x3F), spawnValue, &jitter);
                 packet.start.x = spawnPos.x + jitter.x;
                 packet.start.y = spawnPos.y + jitter.y;
                 packet.start.z = spawnPos.z + jitter.z;
                 packet.end.x = packet.start.x + spawnDir.x;
                 packet.end.y = packet.start.y + spawnDir.y;
                 packet.end.z = packet.start.z + spawnDir.z;
-                packet.field44 = func_150ADA20() % (u32)(state->tintRange + 1) + state->tintBase;
+                packet.field44 = randomU32() % (u32)(state->tintRange + 1) + state->tintBase;
                 {
-                    result = (u8 *)func_1513D2F0(&packet, defaultVertexColors, 0x1F, 0x22, 0, 0x1A, ((func_150ADA20() & 1) ? 1 : 0) | 2, 0, 0, 0x2C, actor->flags0C, actor->flags01);
+                    result = (u8 *)func_1513D2F0(&packet, defaultVertexColors, 0x1F, 0x22, 0, 0x1A, ((randomU32() & 1) ? 1 : 0) | 2, 0, 0, 0x2C, actor->flags0C, actor->flags01);
                     if (result != 0) {
                         func_10022EC0(result + 0x110, &motion, 0x2C);
                     }

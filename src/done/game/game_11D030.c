@@ -32,7 +32,7 @@ typedef struct Game11D030EmitterState {
     f32 accumulator;
 } Game11D030EmitterState;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_1515C2F0(void *, void *, s32, s32, u8, s32);
 
@@ -43,7 +43,7 @@ void func_150EFB80(u8 *arg0) {
     Game11D030Emission spawn;
     Game11D030Motion motion;
     state = (Game11D030EmitterState *)(arg0 + 0x28);
-    state->accumulator += (364.0f + func_150ADA68() * 300.0f) * 0.001f;
+    state->accumulator += (364.0f + randomUnitFloat() * 300.0f) * 0.001f;
     if (state->accumulator > 1.0f) {
         actor = state->actor;
         if (actor[0x128] & 1) {
@@ -74,13 +74,13 @@ void func_150EFB80(u8 *arg0) {
             motion.field39 = 0;
             m = &motion;
             do {
-                spawn.mode = func_150ADA20() % 3U + 3;
-                spawn.life = (func_150ADA20() & 0xF) + 0x28;
-                motion.speed = func_150ADA68() * 10.0f + 22.0f;
-                yawPitchRadiusToVector(func_150ADA20() & 0xFF, func_150ADA20() % 31U - 0x37,
-                              func_150ADA68() * 15.0f + 25.0f, &motion.direction);
-                motion.size = (func_150ADA68() * 740.0f + -1761.0f) * 0.001f;
-                motion.alpha = func_150ADA20() % 101U + 0x9B;
+                spawn.mode = randomU32() % 3U + 3;
+                spawn.life = (randomU32() & 0xF) + 0x28;
+                motion.speed = randomUnitFloat() * 10.0f + 22.0f;
+                yawPitchRadiusToVector(randomU32() & 0xFF, randomU32() % 31U - 0x37,
+                              randomUnitFloat() * 15.0f + 25.0f, &motion.direction);
+                motion.size = (randomUnitFloat() * 740.0f + -1761.0f) * 0.001f;
+                motion.alpha = randomU32() % 101U + 0x9B;
                 func_1515C2F0(&spawn, NULL, (s32)m, 0, arg0[0xC], arg0[1]);
                 state->accumulator -= 1.0f;
             } while (state->accumulator > 1.0f);

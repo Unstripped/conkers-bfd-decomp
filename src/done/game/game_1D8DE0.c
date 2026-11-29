@@ -38,7 +38,7 @@ void func_151AB930(void *arg0) {
     }
 }
 void collisionHitFromState(void *, void *);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32,
                    f32, f32, s32, void *, s32, s32, s32, s32);
 extern f32 frameDelta;
@@ -60,7 +60,7 @@ void func_151AB9C8(u8 *arg0) {
         invalid = 1;
     }
     if (!invalid) {
-        state->field_C += (state->field_10 + func_150ADA68() * state->field_14) * frameDelta;
+        state->field_C += (state->field_10 + randomUnitFloat() * state->field_14) * frameDelta;
         if (state->field_C > 1.0f) {
             collisionHitFromState(surface, state->field_0);
             do {
@@ -73,13 +73,13 @@ void func_151AB9C8(u8 *arg0) {
                     s16 yaw;
                     s16 pitch;
 
-                    yaw = func_150ADA20() & 0xFF;
-                    pitch = (func_150ADA20() % 46U) - 0x3F;
+                    yaw = randomU32() & 0xFF;
+                    pitch = (randomU32() % 46U) - 0x3F;
                     sinePitch = byteAngleSin(pitch);
                     cosinePitch = byteAngleSin(pitch - 0x40);
                     sineYaw = byteAngleSin(yaw);
                     cosineYaw = byteAngleSin(yaw - 0x40);
-                    speed = (func_150ADA68() * 713.0f + 500.0f) * 0.01f;
+                    speed = (randomUnitFloat() * 713.0f + 500.0f) * 0.01f;
                     position[0] = *(f32 *)((u8 *)state->field_0 + 0x14) + 30.0f * sinePitch * cosineYaw;
                     position[1] = *(f32 *)((u8 *)state->field_0 + 0x18) - 75.0f * cosinePitch;
                     position[2] = *(f32 *)((u8 *)state->field_0 + 0x1C) + 30.0f * sinePitch * sineYaw;
@@ -88,8 +88,8 @@ void func_151AB9C8(u8 *arg0) {
                     velocity[2] = speed * sinePitch * sineYaw;
                 }
                 func_151D9014(position, velocity, state->field_18,
-                    func_150ADA68() * 0.5f + -1.0f, func_150ADA20() % 26U + 0x20,
-                    func_150ADA20() % 101U + 0x64, func_150ADA68() * 34.0f + 52.0f,
+                    randomUnitFloat() * 0.5f + -1.0f, randomU32() % 26U + 0x20,
+                    randomU32() % 101U + 0x64, randomUnitFloat() * 34.0f + 52.0f,
                     1, 1.0f, 1.0f, 1, surface, 1, 0, arg0[0xC], arg0[1]);
                 state->field_C -= 1.0f;
             } while (state->field_C > 1.0f);

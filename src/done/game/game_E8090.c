@@ -28,7 +28,7 @@ typedef struct GameBABE0Packet {
 } GameBABE0Packet;
 u8 func_15143E94(s32, s32);
 void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, s32, u8);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 s32 collisionFindGround(f32 *, u16, f32, void *);
 void collisionHitFromState(void *, void *);
 s32 func_1518ABD0(void *, void *, u8);
@@ -70,20 +70,20 @@ void func_150BABE0(u8 *arg0, u8 arg1, u8 arg2) {
     func_15143E94(5, 0x4022);
     func_15165F80(-1, (s32)position[0], (s32)(position[1] + 6.0f),
                  (s32)position[2], 0x19, 0x12, 0, arg2, 1);
-    func_1514C678(position[0], position[1], position[2], func_150ADA68() * 50.0f + 40.0f,
-                 (s16)(angle + 0x3C), (s16)(angle - 0x3C), (func_150ADA20() % 11U) + 0x1E, 5, 0, 0.0f, 0, arg2);
+    func_1514C678(position[0], position[1], position[2], randomUnitFloat() * 50.0f + 40.0f,
+                 (s16)(angle + 0x3C), (s16)(angle - 0x3C), (randomU32() % 11U) + 0x1E, 5, 0, 0.0f, 0, arg2);
     collisionHitFromState(&hit, arg0);
     probe[0] = position[0];
     probe[1] = position[1] + 100.0f;
     probe[2] = position[2];
     if (collisionFindGround(probe, 0, position[1] - 100.0f, &hit) != 0) {
-        scale = func_150ADA68() * 200.0f + 200.0f;
+        scale = randomUnitFloat() * 200.0f + 200.0f;
         packet.field_6 = 0x2A;
         packet.field_7 = 0;
         packet.field_0 = 0x7340;
         packet.field_4 = 0x12C;
         packet.field_8 = 0;
-        packet.field_C = (func_150ADA20() % 2001U) + 0x7D0;
+        packet.field_C = (randomU32() % 2001U) + 0x7D0;
         packet.field_10 = 0xFF;
         packet.field_11 = 0xFF;
         packet.field_12 = 0;
@@ -97,7 +97,7 @@ void func_150BABE0(u8 *arg0, u8 arg1, u8 arg2) {
         packet.field_18 = 0x170002;
         created = func_1513C73C((s32)&packet, 0, 0, (s32)&hit.points[0],
                                 position[0], hit.height, position[2], scale, scale,
-                                func_150ADA20() & 0xFF, (func_150ADA20() & 1) * 2 + (func_150ADA20() & 1),
+                                randomU32() & 0xFF, (randomU32() & 1) * 2 + (randomU32() & 1),
                                 4, arg2, 0);
         if (created != NULL) {
             if (func_1518ABD0(D_80088750, created, 1) == 0) {
@@ -105,8 +105,8 @@ void func_150BABE0(u8 *arg0, u8 arg1, u8 arg2) {
             }
         }
     }
-    func_1514C678(position[0], position[1], position[2], func_150ADA68() * 40.0f + 60.0f,
-                 (s16)(angle + 0x3C), (s16)(angle - 0x3C), (func_150ADA20() % 7U) + 6, 6, 0, 0.0f, 0, arg2);
+    func_1514C678(position[0], position[1], position[2], randomUnitFloat() * 40.0f + 60.0f,
+                 (s16)(angle + 0x3C), (s16)(angle - 0x3C), (randomU32() % 7U) + 6, 6, 0, 0.0f, 0, arg2);
 }
 typedef struct GameBAFECPacket {
     u32 flags;
@@ -135,7 +135,6 @@ typedef struct GameBAFECPacket {
 typedef union GameBAFECAngle { s16 value; u8 byte[2]; } GameBAFECAngle;
 void *func_10022EC0(void *, const void *, u32);
 void *func_15130374(s32, u8, s32, u8, s32);
-f32 func_150ADA68(void);
 extern f32 D_8009FE74;
 extern f32 D_8009FE78;
 
@@ -159,7 +158,7 @@ s32 func_150BAFEC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s3
     packet.kind = 0xE03;
     packet.flags = 0x200005;
     packet.owner = 0;
-    packet.lifetime = (func_150ADA20() % 36U) + 0x46;
+    packet.lifetime = (randomU32() % 36U) + 0x46;
     packet.wordC = 0;
     packet.word10 = 0;
     packet.color1[0] = 0xB0;
@@ -169,30 +168,30 @@ s32 func_150BAFEC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s3
     packet.color0[1] = 0xB;
     packet.color0[2] = 0x6A;
     packet.color0[3] = 0xFF;
-    packet.color1[3] = (func_150ADA20() % 52U) + 0x5A;
+    packet.color1[3] = (randomU32() % 52U) + 0x5A;
     packet.mode = 0xFF;
     packet.dimensions[0] = 3;
     packet.dimensions[1] = 3;
-    scale = func_150ADA68() * 165.0f + 800.0f;
+    scale = randomUnitFloat() * 165.0f + 800.0f;
     packet.scale[0] = scale;
     packet.scale[1] = scale;
     packet.position[0] = arg2;
     packet.position[1] = arg3;
     packet.position[2] = arg4;
-    angle = (func_150ADA20() % 11U) - 0xC;
+    angle = (randomU32() % 11U) - 0xC;
     angle_cosine = byteAngleSin(angle - 0x40);
     angle_sine = byteAngleSin(angle);
-    speed = func_150ADA68() * 11.0f + 15.0f;
+    speed = randomUnitFloat() * 11.0f + 15.0f;
     packet.motion = 0xE05;
     horizontal = speed * angle_sine;
     packet.velocity[0] = horizontal * cosine;
     packet.velocity[1] = -speed * angle_cosine;
     packet.velocity[2] = horizontal * sine;
     packet.zero = 0.0f;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.motion |= 0x40;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.motion |= 0x80;
     }
     packet.dimensions[2] = 2;

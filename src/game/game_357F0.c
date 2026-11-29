@@ -55,11 +55,11 @@ void func_15008340(Game357F0Region *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *
         sine2 = func_15047D60(angle2);
         cosine2 = func_15047C00(angle2);
         ticks = func_10024770();
-        randomValue = (f32) ((func_150ADA20() * ticks) & 0xFFFF);
+        randomValue = (f32) ((randomU32() * ticks) & 0xFFFF);
         radius = arg0->radiusX;
         offsetX = randomValue * D_80095B14 * (2.0f * (f32) radius) + (f32) -radius;
         ticks = func_10024770();
-        randomValue = (f32) ((func_150ADA20() * ticks) & 0xFFFF);
+        randomValue = (f32) ((randomU32() * ticks) & 0xFFFF);
         radius = arg0->radiusZ;
         offsetZ = randomValue * D_80095B18 * (2.0f * (f32) radius) + (f32) -radius;
         *arg1 = (f32) arg0->x + (offsetX * cosine2 + offsetZ * sine2);
@@ -69,12 +69,12 @@ void func_15008340(Game357F0Region *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *
         break;
     case 0:
         ticks = func_10024770();
-        randomValue = (f32) ((func_150ADA20() * ticks) & 0xFFFF) * D_80095B1C;
+        randomValue = (f32) ((randomU32() * ticks) & 0xFFFF) * D_80095B1C;
         angle0 = (randomValue + randomValue) * D_80095B20;
         sine0 = func_15047D60(angle0);
         cosine0 = func_15047C00(angle0);
         ticks = func_10024770();
-        distance0 = (f32) ((func_150ADA20() * ticks) & 0xFFFF) * D_80095B24 * (f32) arg0->radiusX;
+        distance0 = (f32) ((randomU32() * ticks) & 0xFFFF) * D_80095B24 * (f32) arg0->radiusX;
         *arg1 = (f32) arg0->x + distance0 * cosine0;
         *arg2 = (f32) arg0->z - distance0 * sine0;
         *arg3 = (f32) arg0->y + (f32) arg0->radiusY;
@@ -82,12 +82,12 @@ void func_15008340(Game357F0Region *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *
         break;
     case 1:
         ticks = func_10024770();
-        randomValue = (f32) ((func_150ADA20() * ticks) & 0xFFFF) * D_80095B28;
+        randomValue = (f32) ((randomU32() * ticks) & 0xFFFF) * D_80095B28;
         angle1 = (randomValue + randomValue) * D_80095B2C;
         sine1 = func_15047D60(angle1);
         cosine1 = func_15047C00(angle1);
         ticks = func_10024770();
-        distance1 = (f32) ((func_150ADA20() * ticks) & 0xFFFF) * D_80095B30 * (f32) arg0->radiusX;
+        distance1 = (f32) ((randomU32() * ticks) & 0xFFFF) * D_80095B30 * (f32) arg0->radiusX;
         *arg1 = (f32) arg0->x + distance1 * cosine1;
         *arg2 = (f32) arg0->z - distance1 * sine1;
         *arg3 = (f32) arg0->y + (f32) arg0->radiusX;

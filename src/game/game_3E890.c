@@ -240,7 +240,7 @@ void func_1501175C(void *arg0, u8 arg1, s32 arg2) {
         effect.field46 = 0;
         effect.field47 = 7;
         effect.field48 = 0;
-        mode = (func_150ADA20() & 1) ? 2 : 0;
+        mode = (randomU32() & 1) ? 2 : 0;
         spawned = func_1513D2F0((s32)&effect, (s32)&defaultVertexColors, 0, 0x25, 0,
                                 0x1D, mode + 1, 0, 0, 0x5C, arg1, arg2);
         *(s32 *)(state + 8) = (s32)spawned;

@@ -42,7 +42,7 @@ void func_150F97C0(void *arg0) {
 }
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
 void matrixTransformOffsets(s32 *, s32 *, s32, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern u8 D_80088B50;
 extern s32 D_800A1C48;
 extern s32 D_800A1C54;
@@ -61,12 +61,12 @@ void func_150F97EC(void *arg0, u8 arg1, s32 arg2) {
     target = position;
     matrix = *(s32 *)((u8 *)arg0 + 0x1D4) + (D_80088B50 << 6);
     matrixTransformOffsets((s32 *)&source, (s32 *)&target, matrix, 1);
-    dimensions[1] = (func_150ADA68() * 1) + 2.0f;
-    dimensions[0] = (func_150ADA68() * 14.0f) + 28.0f;
+    dimensions[1] = (randomUnitFloat() * 1) + 2.0f;
+    dimensions[0] = (randomUnitFloat() * 14.0f) + 28.0f;
     func_15102B38((s32)arg0, D_80088B50, (s32)&D_800A1C48, (s32)&D_800A1C54,
-                   dimensions, (func_150ADA20() % 3U) + 4,
-                   (func_150ADA20() % 156U) + 0x64,
-                   (func_150ADA68() * 300.0f) + 400.0f,
+                   dimensions, (randomU32() % 3U) + 4,
+                   (randomU32() % 156U) + 0x64,
+                   (randomUnitFloat() * 300.0f) + 400.0f,
                    (s32)position, 0xFF, 0, -1, arg1, arg2);
 }
 typedef struct Game126BD0Workspace {

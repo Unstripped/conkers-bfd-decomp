@@ -123,7 +123,7 @@ typedef struct GameDBA60Particle {
     u8 pad36[2];
 } GameDBA60Particle;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern s32 D_8008CB14;
 
 void func_150AE790(GameDBA60Emitter *arg0) {
@@ -155,7 +155,7 @@ void func_150AE790(GameDBA60Emitter *arg0) {
                 motion.field14 = link->owner->field180;
                 motion.field18 = 8;
                 motion.alpha = 0xFF;
-                count = func_150ADA20() % 9U + 12;
+                count = randomU32() % 9U + 12;
                 options.field00 = 0;
                 options.field04 = 1;
                 options.field08 = 0x160600;
@@ -166,17 +166,17 @@ void func_150AE790(GameDBA60Emitter *arg0) {
                 options.field1C = 0;
                 options.field1D = 9;
                 for (; count != 0; count--) {
-                    angle = func_150ADA20() & 0xFF;
-                    pitch = func_150ADA20() % 51U;
+                    angle = randomU32() & 0xFF;
+                    pitch = randomU32() % 51U;
                     sinAngle = byteAngleSin(angle);
                     cosAngle = byteAngleSin(angle - 0x40);
                     sinPitch = byteAngleSin(pitch);
                     cosPitch = byteAngleSin(pitch - 0x40);
-                    speed = func_150ADA68() * 0.5f + 18.8f;
+                    speed = randomUnitFloat() * 0.5f + 18.8f;
                     spawn.kind = 4;
-                    spawn.lifetime = (func_150ADA20() & 0xF) + 0x23;
-                    motion.size = func_150ADA68() * 2.3f + 2.9f;
-                    motion.scale = func_150ADA68() * 0.1f + 0.7f;
+                    spawn.lifetime = (randomU32() & 0xF) + 0x23;
+                    motion.size = randomUnitFloat() * 2.3f + 2.9f;
+                    motion.scale = randomUnitFloat() * 0.1f + 0.7f;
                     horizontal = speed * sinPitch;
                     motion.vx = horizontal * cosAngle;
                     motion.vy = -speed * cosPitch;
@@ -184,8 +184,8 @@ void func_150AE790(GameDBA60Emitter *arg0) {
                     func_15147DA0(&spawn, &motion, 0, 1, 2, 0, 0, 0, 0, 0, 0,
                                   &options, 0, arg0->field0C, arg0->field01);
                 }
-                duration = func_150ADA68() + 2.5f;
-                distance = func_150ADA68() * 200.0f + 600.0f;
+                duration = randomUnitFloat() + 2.5f;
+                distance = randomUnitFloat() * 200.0f + 600.0f;
                 particle.field1A = distance;
                 particle.field26 = 0;
                 particle.field04 = distance / duration;

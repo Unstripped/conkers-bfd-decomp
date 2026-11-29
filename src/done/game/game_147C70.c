@@ -117,7 +117,7 @@ void func_1511A838(Game147C70State *arg0) {
             inv = 1.0f / radius;
         }
         for (i = 0; i < arg0->value_count; i++) {
-            bytes[i] = func_150ADA20() % 255;
+            bytes[i] = randomU32() % 255;
             dx = vertices[i].ob[0];
             dz = vertices[i].ob[2];
             dx *= dx;
@@ -130,7 +130,7 @@ void func_1511A838(Game147C70State *arg0) {
             }
         }
         for (i = 0; i < arg0->value_count; i++) {
-            bytes[i] = func_150ADA20();
+            bytes[i] = randomU32();
             for (j = 0; j < arg0->value_count; j++) {
                 if (vertices[i].ob[0] == vertices[j].ob[0] && vertices[i].ob[1] == vertices[j].ob[1] && vertices[i].ob[2] == vertices[j].ob[2]) {
                     bytes[j] = bytes[i];

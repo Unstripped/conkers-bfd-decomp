@@ -36,7 +36,7 @@ typedef struct GameE35C0Descriptor {
     u8 pad2D[3];
 } GameE35C0Descriptor;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_1514373C(f32, f32, f32 *, f32 *);
 void *func_15106F98(void *, void *, s32, void *, f32, u8, u8, s32);
 extern f32 frameDelta;
@@ -55,7 +55,7 @@ void func_150B6110(GameE35C0Object *arg0) {
         }
     } else {
         effect = &arg0->effect;
-        effect->accumulator += (0.15f + func_150ADA68() * 0.155f) * frameDelta;
+        effect->accumulator += (0.15f + randomUnitFloat() * 0.155f) * frameDelta;
         if (effect->accumulator > 1.0f) {
             GameE35C0Descriptor descriptor;
             Vec3f first;
@@ -83,12 +83,12 @@ void func_150B6110(GameE35C0Object *arg0) {
             first.y = (f32)(owner->y + owner->height);
             second.y = (f32)(owner->y + owner->height);
             do {
-                random = func_150ADA20();
+                random = randomU32();
                 angle = random;
                 func_1514373C((f32)(random & 0xFF), (f32)owner->radius, &first.x, &first.z);
                 first.x += (f32)owner->x;
                 first.z += (f32)owner->z;
-                angle += func_150ADA20() % 129U + 0x40;
+                angle += randomU32() % 129U + 0x40;
                 func_1514373C((f32)(u32)angle, (f32)owner->radius, &second.x, &second.z);
                 second.x += (f32)owner->x;
                 second.z += (f32)owner->z;

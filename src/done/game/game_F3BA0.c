@@ -32,7 +32,7 @@ void func_150C66F0(void *arg0) {
     }
 }
 
-f32 func_150ADA68();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 extern s32 frameTicks;
 
 s8 func_150C673C(u8 *arg0) {
@@ -47,8 +47,8 @@ s8 func_150C673C(u8 *arg0) {
     timer->unk4 = 0;
     timer->unk14 = timer->unk14 - frameTicks;
     if (timer->unk14 < 0) {
-        timer->unk14 = timer->unk16 + (func_150ADA20() % (u32) (timer->unk18 + 1));
-        timer->unk10 = timer->unk8 + (timer->unkC * func_150ADA68());
+        timer->unk14 = timer->unk16 + (randomU32() % (u32) (timer->unk18 + 1));
+        timer->unk10 = timer->unk8 + (timer->unkC * randomUnitFloat());
     }
     *(s32 *)(arg0 + 0x24) += (s32) ((timer->unk10 - (f32) *(s32 *)(arg0 + 0x24)) * timer->unk1C);
     return var_a2;
@@ -224,20 +224,20 @@ void func_150C6A08(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     burst.vx = -arg3 * 0.2f;
     burst.vy = 0.0f;
     burst.vz = -arg5 * 0.2f;
-    if (func_150ADA20() & 1) burst.mode |= 0x40;
-    if (func_150ADA20() & 1) burst.mode |= 0x80;
-    burst.lifetime = func_150ADA20() % 51U + 106;
-    burst.alpha = func_150ADA20() % 101U + 100;
-    motion.size = burst.width = burst.height = func_150ADA68() * 62.0f + 41.0f;
-    motion.count0 = func_150ADA20() % 5U + 4;
-    motion.count1 = func_150ADA20() % 5U + 4;
-    motion.amount0 = (func_150ADA68() * 0.25f + D_800A0460) * motion.size;
-    motion.amount1 = (func_150ADA68() * 0.25f + D_800A0464) * motion.size;
-    motion.count2 = func_150ADA20() % 5U + 4;
-    motion.count3 = func_150ADA20() % 5U + 4;
-    motion.amount2 = (func_150ADA68() * D_800A0468 + D_800A046C) * motion.size;
-    motion.amount3 = (func_150ADA68() * D_800A0470 + D_800A0474) * motion.size;
-    burst.rotation = (func_150ADA68() * 60.0f + 21.0f) * D_800A0478;
+    if (randomU32() & 1) burst.mode |= 0x40;
+    if (randomU32() & 1) burst.mode |= 0x80;
+    burst.lifetime = randomU32() % 51U + 106;
+    burst.alpha = randomU32() % 101U + 100;
+    motion.size = burst.width = burst.height = randomUnitFloat() * 62.0f + 41.0f;
+    motion.count0 = randomU32() % 5U + 4;
+    motion.count1 = randomU32() % 5U + 4;
+    motion.amount0 = (randomUnitFloat() * 0.25f + D_800A0460) * motion.size;
+    motion.amount1 = (randomUnitFloat() * 0.25f + D_800A0464) * motion.size;
+    motion.count2 = randomU32() % 5U + 4;
+    motion.count3 = randomU32() % 5U + 4;
+    motion.amount2 = (randomUnitFloat() * D_800A0468 + D_800A046C) * motion.size;
+    motion.amount3 = (randomUnitFloat() * D_800A0470 + D_800A0474) * motion.size;
+    burst.rotation = (randomUnitFloat() * 60.0f + 21.0f) * D_800A0478;
     spawned = func_151303BC((s32)&burst, 2, 0x28);
     if (spawned != NULL) func_10022EC0((u8 *)spawned + 0xA8, &motion, 0x28);
 }
@@ -343,7 +343,7 @@ s32 func_150C6D90(void *arg0) {
                       (u8 *)arg0 + 0x34) != 0) {
         color = func_151D8E20();
         query.coordinates[1] = *(f32 *)((u8 *)arg0 + 0x34);
-        scale = func_150ADA68() * 100.0f + 200.0f;
+        scale = randomUnitFloat() * 100.0f + 200.0f;
         state.owner = arg0;
         state.request = 1;
         state.base = 26214.4f;
@@ -367,12 +367,12 @@ s32 func_150C6D90(void *arg0) {
         descriptor.field18 = 0x440001;
         descriptor.field16 = 0;
         descriptor.field17 = 6;
-        firstRandom = func_150ADA20();
-        secondRandom = func_150ADA20();
+        firstRandom = randomU32();
+        secondRandom = randomU32();
         particle = func_1513C73C((s32)&descriptor, 9, 3, (s32)((u8 *)arg0 + 0x38),
                                  query.coordinates[0], query.coordinates[1], query.coordinates[2],
                                  scale, scale, (u8)(firstRandom & 0xFF),
-                                 (u8)(((func_150ADA20() & 1) * 2) + (secondRandom & 1)),
+                                 (u8)(((randomU32() & 1) * 2) + (secondRandom & 1)),
                                  0x20, *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
         result = particle;
         if (particle != 0) {

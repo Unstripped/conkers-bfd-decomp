@@ -112,7 +112,7 @@ struct Game133190Object *func_15105CE0(Game104C44Beam *, s32, u8, s32);
 s32 collisionFindGround(f32 *, u16, f32, void *);
 s32 func_1000FD38();
 s32 D_1000EF40();
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800A23AC, D_800A23B0, frameDelta;
 extern s32 frameTicks;
 
@@ -130,7 +130,7 @@ void func_15104C44(u8 *arg0) {
         state->timer -= frameTicks;
         if (state->timer < 0) func_1000FD38(D_1000EF40, state->owner, 0);
         if (func_151464B8(state->shape) == 0) {
-            state->pending += (D_800A23AC + func_150ADA68() * D_800A23B0) * frameDelta;
+            state->pending += (D_800A23AC + randomUnitFloat() * D_800A23B0) * frameDelta;
             if (state->pending > 1.0f) {
                 beam.enabled = 1;
                 beam.flag = -1;
@@ -148,15 +148,15 @@ void func_15104C44(u8 *arg0) {
                 beam.color[2] = 0xFF;
                 beam.axis0.y = state->position.y + state->height - 180.0f;
                 do {
-                    random = func_150ADA20();
-                    yawRadiusToXZOffset((s16)(random & 0xFF), (func_150ADA68() * 0.5f + 0.5f) * state->radius, &point.x, &point.z);
+                    random = randomU32();
+                    yawRadiusToXZOffset((s16)(random & 0xFF), (randomUnitFloat() * 0.5f + 0.5f) * state->radius, &point.x, &point.z);
                     point.x += state->position.x;
                     point.z += state->position.z;
                     if (collisionFindGround(&point.x, 0, state->position.y, &state->contactHeight) != 0) {
-                        random = func_150ADA20();
-                        yawRadiusToXZOffset((s16)(random & 0xFF), func_150ADA68() * 220.0f, &first.x, &first.z);
-                        random = func_150ADA20();
-                        yawRadiusToXZOffset((s16)(random & 0xFF), func_150ADA68() * 220.0f, &second.x, &second.z);
+                        random = randomU32();
+                        yawRadiusToXZOffset((s16)(random & 0xFF), randomUnitFloat() * 220.0f, &first.x, &first.z);
+                        random = randomU32();
+                        yawRadiusToXZOffset((s16)(random & 0xFF), randomUnitFloat() * 220.0f, &second.x, &second.z);
                         beam.axis0.x = state->position.x + first.x;
                         beam.contact.x = point.x;
                         beam.axis0.z = state->position.z + first.z;
@@ -165,9 +165,9 @@ void func_15104C44(u8 *arg0) {
                         beam.contact.z = point.z;
                         beam.axis1.z = point.z + second.z;
                         beam.axis1.y = beam.contact.y + 180.0f;
-                        beam.life = func_150ADA20() % 13U + 8;
-                        beam.color[3] = func_150ADA20() % 156U + 0x64;
-                        beam.count = func_150ADA20() % 3U + 5;
+                        beam.life = randomU32() % 13U + 8;
+                        beam.color[3] = randomU32() % 156U + 0x64;
+                        beam.count = randomU32() % 3U + 5;
                         func_15105CE0(&beam, 0, arg0[0xC], arg0[1]);
                     }
                     state->pending -= 1.0f;
@@ -246,7 +246,7 @@ void func_151050B0(u8 *arg0) {
         func_151494E0(NULL, 0x4B);
     }
     if (func_151464B8(spark->shape) == 0) {
-        spark->pending += (0.040000003f + func_150ADA68() * 0.07f) * frameDelta;
+        spark->pending += (0.040000003f + randomUnitFloat() * 0.07f) * frameDelta;
         if (spark->pending > 1.0f) {
             burst.scales[0] = 10.0f;
             burst.scales[1] = 15.0f;
@@ -266,16 +266,16 @@ void func_151050B0(u8 *arg0) {
             burst.color[3] = 0x37;
             burst.color[4] = 0xC8;
             do {
-                first = func_150ADA68() * 3.0f;
-                second = func_150ADA68() * 2 + 1 + first;
+                first = randomUnitFloat() * 3.0f;
+                second = randomUnitFloat() * 2 + 1 + first;
                 if (second >= 4) {
                     second -= 4;
                 }
-                t = func_150ADA68();
+                t = randomUnitFloat();
                 from.x = spark->points[first].x + spark->spans[first].x * t;
                 from.y = spark->points[first].y + spark->spans[first].y * t;
                 from.z = spark->points[first].z + spark->spans[first].z * t;
-                t = func_150ADA68();
+                t = randomUnitFloat();
                 to.x = spark->points[second].x + spark->spans[second].x * t;
                 to.y = spark->points[second].y + spark->spans[second].y * t;
                 to.z = spark->points[second].z + spark->spans[second].z * t;
@@ -327,7 +327,6 @@ typedef struct Game131F30Emitter {
 } Game131F30Emitter;
 
 s32 func_15102920(f32, s32, void *, void *, s32, s32, s32, s32, s32, s32);
-f32 func_150ADA68(void);
 void func_151C329C(void *, u8, s32);
 void func_15151D6C(Game131F30Descriptor *, Game131F30Color *, Game131F30Factor *, u32, u8, s32);
 extern Game131F30Color D_800A23A4;
@@ -348,22 +347,22 @@ void func_1510558C(Game131F30Emitter *arg0) {
     f32 fraction;
 
     part = (Game131F30Part *)((u8 *)arg0 + 0x110);
-    fraction = func_150ADA68();
-    random = func_150ADA20();
-    lifetime = func_150ADA20() % 81U + 0x32;
+    fraction = randomUnitFloat();
+    random = randomU32();
+    lifetime = randomU32() % 81U + 0x32;
     func_15102920(fraction * 25.0f + 15.0f, ((random % 56U) + 0xC8) & 0xFF,
                   &part->surface, &part->position, lifetime, 1, 1,
                   part->flags, arg0->mode, arg0->group);
     flags = part->flags;
     if ((flags & 0x1F) == 9) {
-        if (func_150ADA68() < D_800A23C0) {
+        if (randomUnitFloat() < D_800A23C0) {
             func_151C329C(&part->position, arg0->mode, arg0->group);
         }
     } else {
-        if (func_150ADA68() < D_800A23C4) {
+        if (randomUnitFloat() < D_800A23C4) {
             func_151C329C(&part->position, arg0->mode, arg0->group);
         }
-        if (func_150ADA68() < D_800A23C8) {
+        if (randomUnitFloat() < D_800A23C8) {
             work.color = D_800A23A4;
             work.factor = D_800A23A8;
             work.descriptor.count = 1;
@@ -440,7 +439,7 @@ void func_151058B4(void *arg0) {
 
     if (func_151464B8(*(s16 **)((u8 *)arg0 + 0x30)) == 0) {
         handle = (Game131F30Handle *)((u8 *)arg0 + 0x28);
-        count = (func_150ADA68() * 0.0013f + 0.0018999999f) * handle->scale;
+        count = (randomUnitFloat() * 0.0013f + 0.0018999999f) * handle->scale;
         if (count > 1.0f) {
             spawn.kind = 0x15;
             spawn.flags = 0xA;
@@ -470,14 +469,14 @@ void func_151058B4(void *arg0) {
             spawn.position.y = handle->shape[1];
             m = &motion;
             do {
-                motion.field1A = func_150ADA20() % 101U + 0x9B;
-                spawn.count = (func_150ADA20() & 3) + 3;
+                motion.field1A = randomU32() % 101U + 0x9B;
+                spawn.count = (randomU32() & 3) + 3;
                 func_151432BC(handle->shape, &spawn.position.x, &spawn.position.z, &upper, &lower);
-                spawn.lifetime = func_150ADA20() % 31U + 0x1E;
-                motion.size = func_150ADA68() * 10.13f + 7.3999996f;
-                yawPitchRadiusToVector(func_150ADA20() & 0xFF, func_150ADA20() % 22U - 0x36,
-                              func_150ADA68() * 20.0f + 30.0f, &motion.velocity);
-                motion.spread = func_150ADA68() * 1.4860001f + -3.048f;
+                spawn.lifetime = randomU32() % 31U + 0x1E;
+                motion.size = randomUnitFloat() * 10.13f + 7.3999996f;
+                yawPitchRadiusToVector(randomU32() & 0xFF, randomU32() % 22U - 0x36,
+                              randomUnitFloat() * 20.0f + 30.0f, &motion.velocity);
+                motion.spread = randomUnitFloat() * 1.4860001f + -3.048f;
                 func_1515C2F0(&spawn, NULL, (s32)m, 0,
                               *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
                 count -= 1.0f;

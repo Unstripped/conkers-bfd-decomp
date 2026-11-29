@@ -224,7 +224,7 @@ void func_150D3360(void *arg0, u8 arg1, s32 arg2) {
         sparkParameters.mode = -1;
         sparkParameters.values[7] = 0.8f;
         sparkParameters.values[8] = 0.000001f;
-        spark.kind = D_800A09C0[func_150ADA20() & 3];
+        spark.kind = D_800A09C0[randomU32() & 3];
         spark.mode = 3;
         spark.flags = 0x2203;
         spark.lifetime = 0x12C;
@@ -668,9 +668,9 @@ s32 func_150D4CC4(void *arg0) {
         (s16)(*(s16 *)((u8 *)arg0 + 0x170) - frameTicks);
     if (*(s16 *)((u8 *)arg0 + 0x170) < 0) {
         *(s8 *)((u8 *)arg0 + 0x18) =
-            (s8)D_800A09C0[func_150ADA20() & 3];
+            (s8)D_800A09C0[randomU32() & 3];
         *(s16 *)((u8 *)arg0 + 0x170) =
-            (s16)((func_150ADA20() & 7) + 3);
+            (s16)((randomU32() & 7) + 3);
     }
     temp_fv0 = *(f32 *)((u8 *)temp_v1 + 0x48);
     *(f32 *)((u8 *)temp_v1 + 0x48) +=
@@ -694,7 +694,7 @@ typedef struct {
     u8 field65, field66, pad67[9];
 } Game100810Descriptor;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 extern Vec3f D_800A5480;
 
@@ -706,7 +706,7 @@ void func_150D4D58(Vec3f *arg0, Vec3f *arg1, f32 arg2, u8 arg3, s32 arg4) {
     s16 yaw;
     f32 speed;
 
-    count = (func_150ADA20() % 11U) + 10;
+    count = (randomU32() % 11U) + 10;
     packet.field08 = 0x2203;
     packet.field00 = 0x200005;
     packet.field04 = 0;
@@ -739,21 +739,21 @@ void func_150D4D58(Vec3f *arg0, Vec3f *arg1, f32 arg2, u8 arg3, s32 arg4) {
     yaw >>= 8;
     yaw += 0x40;
     do {
-        speed = func_150ADA68() * 0.223f + 0.80500007f;
-        packet.field1D = D_800A09C0[func_150ADA20() & 3];
-        packet.field0A = (func_150ADA20() % 18U) + 27;
-        packet.colors[7] = (func_150ADA20() % 156U) + 100;
-        packet.size1 = packet.size2 = (func_150ADA68() * 233.0f) + 199.0f;
-        random1 = func_150ADA20();
-        random0 = func_150ADA20();
+        speed = randomUnitFloat() * 0.223f + 0.80500007f;
+        packet.field1D = D_800A09C0[randomU32() & 3];
+        packet.field0A = (randomU32() % 18U) + 27;
+        packet.colors[7] = (randomU32() % 156U) + 100;
+        packet.size1 = packet.size2 = (randomUnitFloat() * 233.0f) + 199.0f;
+        random1 = randomU32();
+        random0 = randomU32();
         yawPitchRadiusToVector((random1 % 130U) + yaw, (random0 % 81U) - 64,
-                      (func_150ADA68() * 10.0f) + 5.0f, &packet.velocity);
+                      (randomUnitFloat() * 10.0f) + 5.0f, &packet.velocity);
         packet.velocity.x -= arg1->x * speed;
         packet.velocity.z -= arg1->z * speed;
-        packet.field54 = func_150ADA68() * 0.646f + -0.794f;
+        packet.field54 = randomUnitFloat() * 0.646f + -0.794f;
         packet.flags &= ~0xC0;
-        random1 = (func_150ADA20() & 1) ? 0x80 : 0;
-        random0 = (func_150ADA20() & 1) ? 0x40 : 0;
+        random1 = (randomU32() & 1) ? 0x80 : 0;
+        random0 = (randomU32() & 1) ? 0x40 : 0;
         packet.flags |= (s32)(random0 | random1);
         func_15130280(&packet, 1, NULL, 0, arg3, arg4);
         count--;

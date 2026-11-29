@@ -62,7 +62,7 @@ typedef struct D2A4Child {
 
 extern s32 D_8008CA64;
 void *func_15167A68(); // PROTO: unprototyped in this unit: u8 arg8 is promoted (ucvt candidate, s7)
-u32 func_150ADA20();
+u32 randomU32();
 f32 func_15048A40(u8);
 f32 func_150489B0(u8);
 void func_10023A10(void *, void *, s32);
@@ -125,14 +125,14 @@ void func_15177F90(u8 arg0, s32 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     packet.f34 = 0;
     count = arg0; // FAKE: dead store; ends the pre-test block so i = 0 sits in the preheader (shares s3 with arg2) and the hoisted ucvt(arg0) bound takes s4
     for (i = 0; i < arg0; i++) {
-        angle = func_150ADA20() & 0xFF;
+        angle = randomU32() & 0xFF;
         sinv = func_15048A40(angle);
         cosv = func_150489B0(angle);
-        dist = (func_150ADA20() & 0xFFFF) * 50.0f * 0.0000152587890625f;
+        dist = (randomU32() & 0xFFFF) * 50.0f * 0.0000152587890625f;
         x = (f32)arg3 + dist * sinv;
         z = (f32)arg5 + dist * cosv;
-        y = (func_150ADA20() & 0xFF) + arg4 - 0x4E;
-        packet.f2B = (func_150ADA20() & 7) + 7;
+        y = (randomU32() & 0xFF) + arg4 - 0x4E;
+        packet.f2B = (randomU32() & 7) + 7;
         packet.fC = 0;
         packet.fE = 0;
         packet.f10 = x;
@@ -242,7 +242,7 @@ void func_15178268(D2E1Follower *arg0) {
     step = arg0->state & 0xF;
     if (step == 0) {
         angle = func_150490A8(dir);
-        angleBase = func_150ADA20() & 0x1F; angle = angle + angleBase - 0xF; // FAKE: one source line (no .loc between the call and the sum) keeps as1 from filling the bnez delay slot with addiu -15
+        angleBase = randomU32() & 0x1F; angle = angle + angleBase - 0xF; // FAKE: one source line (no .loc between the call and the sum) keeps as1 from filling the bnez delay slot with addiu -15
         if (near == 0) {
             step = 0xA;
         } else {
@@ -283,8 +283,8 @@ void func_15178268(D2E1Follower *arg0) {
     arg0->velX = velX;
     arg0->velZ = (s32)(-yawCos * radius);
     arg0->heading = heading;
-    randomOffset = (func_150ADA20() & 0x7F) + 0x64;
-    if ((f32)(func_150ADA20() & 0x3F) + (posY + 50.0f) < (f32)arg0->field22) {
+    randomOffset = (randomU32() & 0x7F) + 0x64;
+    if ((f32)(randomU32() & 0x3F) + (posY + 50.0f) < (f32)arg0->field22) {
         arg0->field32 = -randomOffset;
     } else {
         arg0->field32 = randomOffset;

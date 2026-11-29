@@ -2511,7 +2511,7 @@ void actorResetSlot(u32 actorAddr) {
     *(u8 *)((u8 *)actorAddr + 4) = 0xFF;
     *(s8 *)((u8 *)actorAddr + 0x2CB) = 0x32;
     *(f32 *)((u8 *)actorAddr + 0x48) = one;
-    *(s8 *)((u8 *)actorAddr + 0x6E) = (s8) ((func_150ADA20() % 50U) + 0x32);
+    *(s8 *)((u8 *)actorAddr + 0x6E) = (s8) ((randomU32() % 50U) + 0x32);
     func_150615DC((void *) actorAddr);
     *(u8 *)((u8 *)actorAddr + 0x1DD) = 0xFF;
     *(u8 *)((u8 *)actorAddr + 0x1DE) = 0xFF;
@@ -3342,8 +3342,8 @@ void func_15061B4C(void) {
                 func_15062D10(model, 0x1EF, 0, -1, 0, 0);
                 done[1] = 1;
             } else if (model == 0x24 && done[2] == 0) {
-                if (func_150ADA20() % 1000U < 300) {
-                    G83_1B4C_STATE->jitter = func_150ADA20() % 5U - 2;
+                if (randomU32() % 1000U < 300) {
+                    G83_1B4C_STATE->jitter = randomU32() % 5U - 2;
                 }
                 func_15062D10(model, 4, -4, G83_1B4C_STATE->jitter, 0, 0);
                 if (D_800C4020[model] != NULL) {
@@ -3464,7 +3464,7 @@ void func_15061B4C(void) {
                     if (actor->frame[0] == 0xD) {
                         actor->frame[0] = 0xC;
                     }
-                    if ((func_150ADA20() & 3) == 0) {
+                    if ((randomU32() & 3) == 0) {
                         if (actor->frame[0] == 0x15) {
                             actor->frame[0] = 0xC;
                         } else {

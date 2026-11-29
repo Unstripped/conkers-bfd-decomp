@@ -100,7 +100,7 @@ typedef struct Game1B6DB0Options {
     u8 field1C, field1D;
 } Game1B6DB0Options;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern s32 maxPlayerIndex;
 extern f32 D_800A73A0;
 extern f32 D_800A73A4;
@@ -142,7 +142,7 @@ void func_15189A00(Game1B6DB0Effect *arg0) {
                 return;
             }
         }
-        effect->field64 += (effect->field38 + func_150ADA68() * effect->field3C) * frameDelta;
+        effect->field64 += (effect->field38 + randomUnitFloat() * effect->field3C) * frameDelta;
         if (effect->field64 > 1.0f) {
             height = effect->field68;
             spawn.field10 = 1;
@@ -163,25 +163,25 @@ void func_15189A00(Game1B6DB0Effect *arg0) {
             options.field1C = 0;
             options.field1D = 7;
             do {
-                spawn.kind = func_150ADA20() % (u32)(effect->field5C + 1) + effect->field58;
+                spawn.kind = randomU32() % (u32)(effect->field5C + 1) + effect->field58;
                 {
                     f32 random;
 
-                    random = func_150ADA68();
+                    random = randomUnitFloat();
                     spawn.x = arg0->field18 + random * effect->field24;
                     spawn.y = arg0->field1C + random * effect->field28;
                     spawn.z = arg0->field20 + random * effect->field2C;
                 }
-                motion.size = func_150ADA68() * effect->field44 + effect->field40;
+                motion.size = randomUnitFloat() * effect->field44 + effect->field40;
                 {
                     s16 yaw, pitch;
                     f32 speed;
                     f32 sinYaw, cosYaw, sinPitch, cosPitch;
                     f32 horizontal;
 
-                    yaw = effect->field10 - func_150ADA20() % (u32)(effect->field12 * 2 + 1) - -effect->field12;
-                    pitch = func_150ADA20() % (u32)(effect->field16 + 1) + effect->field14;
-                    speed = func_150ADA68() * effect->field34 + effect->field30;
+                    yaw = effect->field10 - randomU32() % (u32)(effect->field12 * 2 + 1) - -effect->field12;
+                    pitch = randomU32() % (u32)(effect->field16 + 1) + effect->field14;
+                    speed = randomUnitFloat() * effect->field34 + effect->field30;
                     sinYaw = byteAngleSin(yaw);
                     cosYaw = byteAngleSin(yaw - 0x40);
                     sinPitch = byteAngleSin(pitch);
@@ -191,9 +191,9 @@ void func_15189A00(Game1B6DB0Effect *arg0) {
                     motion.vy = -speed * cosPitch;
                     motion.vz = horizontal * sinYaw;
                 }
-                motion.scale = func_150ADA68() * effect->field50 + effect->field4C;
-                motion.alpha = func_150ADA20() % (u32)(effect->field4A + 1) + effect->field48;
-                spawn.lifetime = func_150ADA20() % (u32)(effect->field56 + 1) + effect->field54;
+                motion.scale = randomUnitFloat() * effect->field50 + effect->field4C;
+                motion.alpha = randomU32() % (u32)(effect->field4A + 1) + effect->field48;
+                spawn.lifetime = randomU32() % (u32)(effect->field56 + 1) + effect->field54;
                 if (effect->field70 & 1) {
                     flag = 10;
                 } else {
@@ -241,7 +241,6 @@ typedef struct Game1B6DB0RouteObject {
 
 u8 func_151D8E20(void);
 void func_151DBCBC(s32, f32, u8, s32, f32 *, s32, s32);
-f32 func_150ADA68(void);
 extern f64 D_800A73A8;
 extern f32 D_800A73B0;
 
@@ -254,7 +253,7 @@ s32 func_15189EBC(Game1B6DB0RouteObject *arg0) {
     point = arg0->route;
     emitter = arg0->emitter;
     if (point[arg0->route_index].y < emitter->height) {
-        chance = (f64)func_150ADA68();
+        chance = (f64)randomUnitFloat();
         if (chance < D_800A73A8) {
             position[0] = point[arg0->route_index].x;
             position[1] = emitter->height;

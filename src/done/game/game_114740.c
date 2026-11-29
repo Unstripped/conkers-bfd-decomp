@@ -15,7 +15,7 @@ typedef struct Game114740Event {
     u8 pad7;
 } Game114740Event;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_10010F30(s32, s32, s32, s32, s32);
 void func_150E75A0(void *, f32, s16, u8, u8, u8, s16, s16, s32, s32, u8, s32);
 void func_150E76D0(f32, s16, u8, u8, u8, s16, s16, s32, s32, u8, s32);
@@ -34,37 +34,37 @@ void func_150E7290(u8 arg0, u8 arg1, s32 arg2) {
     u32 random;
     f32 scale;
 
-    if (func_150ADA68() < D_800A1340) {
+    if (randomUnitFloat() < D_800A1340) {
         pair = D_80088A5C;
-        if (func_150ADA68() < D_800A1344) {
-            position[0] = func_150ADA68() * 300.0f + -150.0f;
-            position[1] = func_150ADA68() * 200.0f + -100.0f;
-            scale = func_150ADA68();
-            random = func_150ADA20();
-            choice = func_150ADA20() & 1;
+        if (randomUnitFloat() < D_800A1344) {
+            position[0] = randomUnitFloat() * 300.0f + -150.0f;
+            position[1] = randomUnitFloat() * 200.0f + -100.0f;
+            scale = randomUnitFloat();
+            random = randomU32();
+            choice = randomU32() & 1;
             if (choice) flags2 = 2;
             else flags2 = 0;
-            if (func_150ADA20() & 1) flags4 = 4;
+            if (randomU32() & 1) flags4 = 4;
             else flags4 = 0;
             func_150E75A0(position, (scale * 150.0f + 200.0f) * D_800A1348,
                 random % 201U + 0x1F4,
                 (u8)(flags4 | flags2) | 9, // FAKE: no-op (u8) burns one ugen $t slot for the or/ori/andi at 0x150E73DC
-                func_150ADA20() % 26U + 0x64, 0xFF, 0x40, 3,
+                randomU32() % 26U + 0x64, 0xFF, 0x40, 3,
                 (s32)&pair, 2, arg1, arg2);
         } else {
-            scale = func_150ADA68();
-            flags4 = func_150ADA20(); // ORIG: second value of flags4 spills to its home 72(sp) (sw v0 at 0x150E7460; then-branch flags4 sw v1 at 0x150E7388)
+            scale = randomUnitFloat();
+            flags4 = randomU32(); // ORIG: second value of flags4 spills to its home 72(sp) (sw v0 at 0x150E7460; then-branch flags4 sw v1 at 0x150E7388)
             func_150E76D0((scale * 100.0f + 150.0f) * D_800A134C,
                 flags4 % 201U + 0x1F4, 9,
-                func_150ADA20() % 26U + 0x64, 0xFF, 0x40, 3,
+                randomU32() % 26U + 0x64, 0xFF, 0x40, 3,
                 (s32)&pair, 2, arg1, arg2);
         }
         func_10010F30(0x360, 0x7FFF, 0, 0, 0);
         func_15164F0C(1, arg0, 0, arg1, arg2);
         event.type = 1;
-        event.duration = func_150ADA20() % 26U + 0x19;
+        event.duration = randomU32() % 26U + 0x19;
         event.field5 = 1;
-        event.field4 = func_150ADA20() % 6U + 3;
+        event.field4 = randomU32() % 6U + 3;
         event.field6 = -1;
         func_151D8868(&event, 0, 0xFF, 0);
     }

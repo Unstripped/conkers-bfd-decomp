@@ -58,7 +58,7 @@ void func_150EA500(void *arg0, s16 arg1, s32 arg2, s32 arg3) {
     packet.field2D = 6;
     func_1513418C(&packet, 0, 0xFF, 0);
 }
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_10022EC0(void *, const void *, u32);
 
 typedef struct Game1179B0Burst {
@@ -133,20 +133,20 @@ void func_150EA5CC(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     burst.vx = -arg3 * 0.2f;
     burst.vy = 0.0f;
     burst.vz = -arg5 * 0.2f;
-    if (func_150ADA20() & 1) burst.mode |= 0x40;
-    if (func_150ADA20() & 1) burst.mode |= 0x80;
-    burst.lifetime = func_150ADA20() % 51U + 106;
-    burst.alpha = func_150ADA20() % 101U + 100;
-    motion.size = burst.width = burst.height = func_150ADA68() * 62.0f + 41.0f;
-    motion.count0 = func_150ADA20() % 5U + 4;
-    motion.count1 = func_150ADA20() % 5U + 4;
-    motion.amount0 = (func_150ADA68() * 0.25f + D_800A1440) * motion.size;
-    motion.amount1 = (func_150ADA68() * 0.25f + D_800A1444) * motion.size;
-    motion.count2 = func_150ADA20() % 5U + 4;
-    motion.count3 = func_150ADA20() % 5U + 4;
-    motion.amount2 = (func_150ADA68() * D_800A1448 + D_800A144C) * motion.size;
-    motion.amount3 = (func_150ADA68() * D_800A1450 + D_800A1454) * motion.size;
-    burst.rotation = (func_150ADA68() * 60.0f + 21.0f) * D_800A1458;
+    if (randomU32() & 1) burst.mode |= 0x40;
+    if (randomU32() & 1) burst.mode |= 0x80;
+    burst.lifetime = randomU32() % 51U + 106;
+    burst.alpha = randomU32() % 101U + 100;
+    motion.size = burst.width = burst.height = randomUnitFloat() * 62.0f + 41.0f;
+    motion.count0 = randomU32() % 5U + 4;
+    motion.count1 = randomU32() % 5U + 4;
+    motion.amount0 = (randomUnitFloat() * 0.25f + D_800A1440) * motion.size;
+    motion.amount1 = (randomUnitFloat() * 0.25f + D_800A1444) * motion.size;
+    motion.count2 = randomU32() % 5U + 4;
+    motion.count3 = randomU32() % 5U + 4;
+    motion.amount2 = (randomUnitFloat() * D_800A1448 + D_800A144C) * motion.size;
+    motion.amount3 = (randomUnitFloat() * D_800A1450 + D_800A1454) * motion.size;
+    burst.rotation = (randomUnitFloat() * 60.0f + 21.0f) * D_800A1458;
     spawned = func_151303BC((s32)&burst, 2, 0x28);
     if (spawned != NULL) func_10022EC0((u8 *)spawned + 0xA8, &motion, 0x28);
 }

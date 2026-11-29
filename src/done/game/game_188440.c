@@ -9,7 +9,7 @@
  */
 
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 typedef struct GameAF90Packet {
     Vec3f position;
     f32 scale;
@@ -26,7 +26,7 @@ extern f32 D_800A6430;
 extern f32 D_800A6434;
 
 void func_1515AF90(s16 cameraIndex) {
-    if (!(func_150ADA20() & 0xF)) {
+    if (!(randomU32() & 0xF)) {
         void *result;
         GameAF90Packet packet;
         Vec3f *base;
@@ -46,10 +46,10 @@ void func_1515AF90(s16 cameraIndex) {
         base = (Vec3f *)&cameras[cameraIndex].x_position;
         offset = cameras[cameraIndex].viewYawDegrees * D_800A6420;
         {
-            u32 roll = func_150ADA20();
+            u32 roll = randomU32();
 
             angle = (roll % 41U) + offset - 0x14;
-            radius = func_150ADA68() * D_800A6424 + 107.0f;
+            radius = randomUnitFloat() * D_800A6424 + 107.0f;
             cosine = byteAngleSin(angle);
             sine = byteAngleSin(angle - 0x40);
             packet.position.x = base->x - radius * sine;
@@ -84,11 +84,11 @@ void func_1515AF90(s16 cameraIndex) {
                 packet.position.y = lowerHeight;
             }
         }
-        func_150ADA68();
+        randomUnitFloat();
         packet.scale = 195.0f * D_800A6434;
         packet.zero = 0.0f;
         if (valid) {
-            angle = (func_150ADA20() % 61U) + 5;
+            angle = (randomU32() % 61U) + 5;
             result = effectTimedCreateNoDraw(angle, -1, 0xC, 1, 7, 0x18, 0xFF, 0);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x28, &packet, sizeof(packet));
@@ -128,7 +128,6 @@ typedef struct {
 } GameB21CEmitter;
 
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
 void *func_151303BC(void *, u8, s32);
 extern f32 frameDelta;
 
@@ -178,24 +177,24 @@ void func_1515B21C(void *source) {
         motion.speed = 1.2f;
         motion.damping = 0.8333333f;
         motion.limit = emitter->limit;
-        if (func_150ADA20() & 1) particle.mode |= 0x40;
-        if (func_150ADA20() & 1) particle.mode |= 0x80;
+        if (randomU32() & 1) particle.mode |= 0x40;
+        if (randomU32() & 1) particle.mode |= 0x80;
         do {
-            particle.velocity.y = func_150ADA68() * 12.0f * 0.1f;
-            particle.lifetime = func_150ADA20() % 152U + 150;
-            particle.alpha = func_150ADA20() % 151U + 55;
-            particle.height = func_150ADA68() * 200.0f + 100.0f;
+            particle.velocity.y = randomUnitFloat() * 12.0f * 0.1f;
+            particle.lifetime = randomU32() % 152U + 150;
+            particle.alpha = randomU32() % 151U + 55;
+            particle.height = randomUnitFloat() * 200.0f + 100.0f;
             particle.width = particle.height;
             motion.size = particle.height;
-            motion.step0 = func_150ADA20() % 5U + 4;
-            motion.step1 = func_150ADA20() % 5U + 4;
-            motion.amount0 = (func_150ADA68() * 0.25f + 0.15f) * motion.size;
-            motion.amount1 = (func_150ADA68() * 0.25f + 0.15f) * motion.size;
-            motion.step2 = (func_150ADA20() & 3) + 2;
-            motion.step3 = (func_150ADA20() & 3) + 2;
-            motion.amount2 = (func_150ADA68() * 0.07f + 0.06f) * motion.size;
-            motion.amount3 = (func_150ADA68() * 0.07f + 0.06f) * motion.size;
-            particle.rotation = (func_150ADA68() * 1005.0f + 600.0f) * 0.001f;
+            motion.step0 = randomU32() % 5U + 4;
+            motion.step1 = randomU32() % 5U + 4;
+            motion.amount0 = (randomUnitFloat() * 0.25f + 0.15f) * motion.size;
+            motion.amount1 = (randomUnitFloat() * 0.25f + 0.15f) * motion.size;
+            motion.step2 = (randomU32() & 3) + 2;
+            motion.step3 = (randomU32() & 3) + 2;
+            motion.amount2 = (randomUnitFloat() * 0.07f + 0.06f) * motion.size;
+            motion.amount3 = (randomUnitFloat() * 0.07f + 0.06f) * motion.size;
+            particle.rotation = (randomUnitFloat() * 1005.0f + 600.0f) * 0.001f;
             result = func_151303BC(&particle, 2, 0x28);
             if (result != 0) func_10022EC0((u8 *)result + 0xA8, &motion, 0x28);
             emitter->count -= 1.0f;
@@ -221,7 +220,6 @@ void func_1515B62C(void *node, s16 *owner, u8 arg2) {
 }
 void *func_10022EC0(void *, const void *, u32);
 u8 func_151D8E20(void);
-f32 func_150ADA68(void);
 extern s32 (*D_8008FD04[])(void);
 
 typedef struct {
@@ -254,7 +252,7 @@ void func_1515B674(s16 owner) {
     void *result;
     Game188440Motion motion;
 
-    count = (func_150ADA20() % 1U) + 10;
+    count = (randomU32() % 1U) + 10;
     particle.flags = 0x19;
     particle.mode = 1;
     particle.duration = 20;
@@ -279,19 +277,19 @@ void func_1515B674(s16 owner) {
     particle.field38 = 128;
     particle.field3C = 32;
     while (count--) {
-        motion.acceleration = (func_150ADA68() * 105.0f + 105.0f) * 0.001f;
-        motion.velocity = func_150ADA68() * 3008.0f * 0.001f;
-        motion.base = (func_150ADA68() * 1579.0f + 489.0f) * 0.01f;
+        motion.acceleration = (randomUnitFloat() * 105.0f + 105.0f) * 0.001f;
+        motion.velocity = randomUnitFloat() * 3008.0f * 0.001f;
+        motion.base = (randomUnitFloat() * 1579.0f + 489.0f) * 0.01f;
         particle.width = motion.base;
         particle.height = motion.base;
-        motion.scale = (func_150ADA68() * 301.0f + 94.0f) * 0.01f;
-        particle.x = func_150ADA68() * 200.0f + -100.0f;
-        particle.y = func_150ADA68() * 148.0f + -100.0f;
+        motion.scale = (randomUnitFloat() * 301.0f + 94.0f) * 0.01f;
+        particle.x = randomUnitFloat() * 200.0f + -100.0f;
+        particle.y = randomUnitFloat() * 148.0f + -100.0f;
         particle.texture = D_8008FD04[func_151D8E20()]();
-        particle.lifetime = (func_150ADA20() % 51U) + 50;
-        particle.alpha = (func_150ADA20() % 101U) + 100;
-        if (func_150ADA20() & 1) particle.flags |= 2;
-        if (func_150ADA20() & 1) particle.flags |= 4;
+        particle.lifetime = (randomU32() % 51U) + 50;
+        particle.alpha = (randomU32() % 101U) + 100;
+        if (randomU32() & 1) particle.flags |= 2;
+        if (randomU32() & 1) particle.flags |= 4;
         result = func_1515548C(&particle, 2, 0, 0, 0x18, 255, 1);
         if (result != 0) {
             func_10022EC0((u8 *)result + 0x70, &motion, 0x18);

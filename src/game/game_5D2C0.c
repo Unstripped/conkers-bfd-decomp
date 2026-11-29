@@ -1270,7 +1270,7 @@ s32 func_15033BDC(GameCoreSoundHandle *arg0, s32 arg1, s32 *arg2,
                 kind = actor->kind;
                 sound = -1;
                 if ((kind != (previousSound & 0xFFFF)) && (kind == 0x15F)) {
-                    sound = (func_150ADA20() & 3) + 0x444;
+                    sound = (randomU32() & 3) + 0x444;
                 }
                 if (sound != -1) {
                     func_10010FFC(0, sound, 0x5DC0, 0, 0, actor);

@@ -70,8 +70,8 @@ void func_150124A0(void) {
         s32 i;
 
         for (i = 0; i < 10; i++) {
-            yaw = D_8009F920[row].baseAngle + func_150ADA20() % 13U - 0x86;
-            pitch = (func_150ADA20() & 0xF) - 10;
+            yaw = D_8009F920[row].baseAngle + randomU32() % 13U - 0x86;
+            pitch = (randomU32() & 0xF) - 10;
             yawCos = byteAngleSin(yaw - 0x40);
             yawSin = byteAngleSin(yaw);
             pitchCos = byteAngleSin(pitch - 0x40);

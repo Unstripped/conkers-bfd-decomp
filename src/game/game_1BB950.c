@@ -29,10 +29,10 @@ void func_1518E524(s8 *arg0, u8 *arg1, s8 *arg2, s8 *arg3, s8 *arg4, u8 *arg5, s
     s32 temp_v1;
 
     *arg1 = 2;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         *arg1 |= 1;
     }
-    temp_v1 = func_150ADA20() & 1;
+    temp_v1 = randomU32() & 1;
     switch (temp_v1) {                              /* irregular */
     case 0:
         *arg0 = 0x13;
@@ -53,11 +53,11 @@ void func_151429E0(u8, u8 *, u8 *, u8 *);
 void func_1518E5D8(s8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg5, s16 *arg6) {
     s32 var_v0;
 
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         *arg1 |= 1;
     }
     *arg0 = 0x16;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         var_v0 = 3;
     } else {
         var_v0 = 4;

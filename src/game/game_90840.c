@@ -213,7 +213,7 @@ void func_150636F0(void) {
                         if (requests->soundPending != 0) {
                             requests->soundPending = 0;
                             if (func_10010894(actor) == 0) {
-                                func_10010558((u16)(func_150ADA20() % 3 + 0x53B),
+                                func_10010558((u16)(randomU32() % 3 + 0x53B),
                                              actor, 0x7D00, 0x320, 0xBB8, 0x1E);
                             }
                         }
@@ -462,7 +462,7 @@ u16 func_150641D8(void *arg0, u16 arg1, u16 arg2, u16 arg3) {
 
     output = 0;
     selected = arg1;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         selected = arg2;
     }
     if ((arg1 == *(u16 *)(actor + 0x84)) || (arg2 == *(u16 *)(actor + 0x84))) {
@@ -899,8 +899,8 @@ s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
         speed = arg4 / 5.0f + 0.3f;
         blend = 8.0f;
         anim = 0x64;
-        if (func_150ADA20() % 1000 >= 988) {
-            anim = (func_150ADA20() & 1) + 0x65;
+        if (randomU32() % 1000 >= 988) {
+            anim = (randomU32() & 1) + 0x65;
             speed = 0.65f;
             arg0[0x89] = 0xFF;
             arg0[0x83] = 0xFF;

@@ -108,9 +108,9 @@ void func_151827D0(void) {
                 D_8008D050[D_800DDE54[bank]].state17 = 0;
             }
             if (moving != 0 && D_8008D050[D_800DDE54[bank]].state17 == 0) {
-                D_8008D050[D_800DDE54[bank]].state17 = (func_150ADA20() & 0x3F) + 180;
+                D_8008D050[D_800DDE54[bank]].state17 = (randomU32() & 0x3F) + 180;
                 if (D_800DDE54[bank] == 2 || D_800DDE54[bank] == 3) {
-                    func_10010F88((func_150ADA20() & 8) + 0x507, 0x5DC0U, 0, 0, 0,
+                    func_10010F88((randomU32() & 8) + 0x507, 0x5DC0U, 0, 0, 0,
                                   actors[lastActor - 1].x14, actors[lastActor - 1].y18, actors[lastActor - 1].z1C, 300, 800);
                 } else {
                     func_10010F88(15, 0x5DC0U, 0, 0, 0,

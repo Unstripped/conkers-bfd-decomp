@@ -77,7 +77,7 @@ typedef struct T1DParams {
 } T1DParams;
 
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_1510F800(s32);
 s32 func_1510FD20(s32, s32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
@@ -100,7 +100,7 @@ void func_151B8DB0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     osc.out = 0.0f;
     osc.amp = 17.316f;
     osc.targetAmp = 17.316f;
-    osc.phase = func_150ADA68() * 6.2831855f;
+    osc.phase = randomUnitFloat() * 6.2831855f;
     osc.speed = 0.088f;
     osc.targetSpeed = 0.088f;
     burst.first = 1.0f;

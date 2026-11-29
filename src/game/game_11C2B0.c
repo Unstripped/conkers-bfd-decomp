@@ -28,7 +28,7 @@ void func_150EEE00(void *arg0, u8 arg1) {
                            (u32)*(s32 *)((u8 *)arg0 + 0x1D4) + (D_800A1638[arg1] << 6));
             work.descriptor.kind = 3;
             work.descriptor.index = -1;
-            work.descriptor.life = (func_150ADA20() % 3U) + 4;
+            work.descriptor.life = (randomU32() % 3U) + 4;
             work.descriptor.flags = 0;
             work.position[0] = (s32)work.transformed[0];
             work.position[1] = (s32)work.transformed[1];
@@ -131,7 +131,7 @@ typedef struct R183640TimerData {
 } R183640TimerData;
 
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *findActorByUniqueId(u8);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void *func_151A7950(u8 *, s32, u8, s32);
@@ -153,8 +153,8 @@ s32 func_150EEF80(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     if (arg1 >= 2) {
         return 0;
     }
-    link.phase10 = func_150ADA68() * 6.2831855f;
-    link.phase14 = func_150ADA68() * 6.2831855f;
+    link.phase10 = randomUnitFloat() * 6.2831855f;
+    link.phase14 = randomUnitFloat() * 6.2831855f;
     link.actor = arg0;
     link.group = ((u8 *)arg0)[0x3B];
     link.target = findActorByUniqueId(0x12);

@@ -46,7 +46,7 @@ void func_15108120(void *arg0, u8 arg1, s32 arg2) {
         source.x = *(f32 *)((u8 *)arg0 + 0x14);
         source.y = *(f32 *)((u8 *)arg0 + 0x18) + 30.0f;
         source.z = *(f32 *)((u8 *)arg0 + 0x1C);
-        r = (func_150ADA20() % 201U) + 0x1F4;
+        r = (randomU32() % 201U) + 0x1F4;
         func_150E83AC(&target, r, arg1, arg2);
     }
     packet.field00 = 0xF;

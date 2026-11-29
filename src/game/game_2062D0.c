@@ -37,7 +37,7 @@ u8 func_151D8E6C(void) {
     Func151D8E6CBytes sp1C;
 
     sp1C = D_800AB340;
-    return sp1C.values[func_150ADA20() % 3U];
+    return sp1C.values[randomU32() % 3U];
 }
 s32 func_151D8EB0(void) {
     return 0x75;
@@ -49,7 +49,7 @@ s32 func_151D8EBC(void) {
 s32 func_151D8EC8(void) {
     s32 id;
 
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         id = 0x11;
     } else {
         id = 0x93;
@@ -59,7 +59,7 @@ s32 func_151D8EC8(void) {
 s32 func_151D8EFC(void) {
     s32 id;
 
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         id = 0x5A;
     } else {
         id = 0x5B;
@@ -73,14 +73,14 @@ u8 func_151D8F30(void) {
     u32 index;
 
     sp20 = D_800AB344;
-    index = func_150ADA20() % 5U;
+    index = randomU32() % 5U;
     return sp20.values[index];
 }
 
 s32 func_151D8F7C(void) {
     s32 id;
 
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         id = 0x66;
     } else {
         id = 0x67;
@@ -107,7 +107,7 @@ s32 func_151D8FE0(void) {
     Game2062D0Bytes4 sp1C;
 
     sp1C = D_800AB34C;
-    return sp1C.values[func_150ADA20() & 3];
+    return sp1C.values[randomU32() & 3];
 }
 typedef struct {
     s32 words[3];
@@ -153,7 +153,7 @@ extern u8 D_800AB330[];
 extern f32 D_800A5480;
 extern f32 D_800AB43C, D_800AB440, D_800AB444, D_800AB448;
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151D9014 CURRENT (380) */
 void *func_151D9014(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3,
@@ -194,9 +194,9 @@ void *func_151D9014(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3,
     packet.field24 = 1.0f;
     if (((u8 *)&arg10)[3] != 0) mask = 0x10000;
     else mask = 0;
-    if (func_150ADA20() & 1) random1 = 0x80;
+    if (randomU32() & 1) random1 = 0x80;
     else random1 = 0;
-    if (func_150ADA20() & 1) random2 = 0x40;
+    if (randomU32() & 1) random2 = 0x40;
     else random2 = 0;
     if (((s16 *)&arg4)[1] == -0x63) enabled = 0;
     else enabled = 1;
@@ -223,17 +223,17 @@ void *func_151D9014(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3,
     packet.field66 = 0xFF;
     packet.field68 = 0;
     packet.field6C = D_800AB43C;
-    motion.angleX = func_150ADA20();
-    motion.angleY = func_150ADA20();
+    motion.angleX = randomU32();
+    motion.angleY = randomU32();
     if (packet.field1D == 0x40 || packet.field1D == 0x67) {
         motion.size = packet.scaleY = packet.scaleX = arg6 * D_800AB440;
     } else {
         motion.size = packet.scaleY = packet.scaleX = arg6;
     }
-    motion.stepX = func_150ADA20() % 6U + 5;
-    motion.stepY = func_150ADA20() % 6U + 5;
-    motion.amplitudeX = (func_150ADA68() * 0.25f + D_800AB444) * motion.size;
-    motion.amplitudeY = (func_150ADA68() * 0.25f + D_800AB448) * motion.size;
+    motion.stepX = randomU32() % 6U + 5;
+    motion.stepY = randomU32() % 6U + 5;
+    motion.amplitudeX = (randomUnitFloat() * 0.25f + D_800AB444) * motion.size;
+    motion.amplitudeY = (randomUnitFloat() * 0.25f + D_800AB448) * motion.size;
     motion.scaleX = arg8;
     motion.kind = ((u8 *)&arg2)[3];
     motion.scaleY = arg9;
@@ -330,7 +330,7 @@ s32 func_151D9534(u8 *actor, s32 arg1) {
                 if (actor[0x9D] == 3) {
                     func_151D9FC0(sub->kind, sub->scaleY * average,
                         actor[0x2B], (s32)(actor + 0x84), point, actor[0xC], actor[1]);
-                } else if (func_150ADA20() & 1) {
+                } else if (randomU32() & 1) {
                     func_151D9B8C(sub->kind, average * D_800AB45C * sub->scaleX,
                         actor[0x2B], (s32)(actor + 0x84), point, 0x64, 0, 1, 0, actor[0xC], actor[1]);
                 } else {
@@ -352,7 +352,7 @@ u8 func_151D97A8(void) {
     Game2062D0Septuple sp1C;
 
     sp1C = D_800AB350;
-    return sp1C.values[func_150ADA20() % 7U];
+    return sp1C.values[randomU32() % 7U];
 }
 
 typedef struct {
@@ -375,13 +375,13 @@ u8 func_151D9820(void) {
     Game2062D0Triple sp1C;
 
     sp1C = D_800AB36C;
-    return sp1C.values[func_150ADA20() % 3U];
+    return sp1C.values[randomU32() % 3U];
 }
 u8 func_151D9878(void) {
     Game2062D0Triple sp1C;
 
     sp1C = D_800AB378;
-    return sp1C.values[func_150ADA20() % 3U];
+    return sp1C.values[randomU32() % 3U];
 }
 typedef struct Game2062D0Pair {
     s32 values[2];
@@ -394,7 +394,7 @@ u8 func_151D98D0(void) {
     u32 index;
 
     sp20 = D_800AB384;
-    index = func_150ADA20() % 2U;
+    index = randomU32() % 2U;
     return sp20.values[index];
 }
 extern Game2062D0Pair D_800AB38C;
@@ -404,7 +404,7 @@ u8 func_151D9918(void) {
     u32 index;
 
     sp20 = D_800AB38C;
-    index = func_150ADA20() % 2U;
+    index = randomU32() % 2U;
     return sp20.values[index];
 }
 typedef struct Game2062D0Quint {
@@ -417,13 +417,13 @@ u8 func_151D9960(void) {
     Game2062D0Quint sp1C;
 
     sp1C = D_800AB394;
-    return sp1C.values[func_150ADA20() % 5U];
+    return sp1C.values[randomU32() % 5U];
 }
 u8 func_151D99C8(void) {
     Game2062D0Triple sp1C;
 
     sp1C = D_800AB3A8;
-    return sp1C.values[func_150ADA20() % 3U];
+    return sp1C.values[randomU32() % 3U];
 }
 extern Game2062D0Pair D_800AB3B4;
 
@@ -432,14 +432,14 @@ u8 func_151D9A20(void) {
     u32 index;
 
     sp20 = D_800AB3B4;
-    index = func_150ADA20() % 2U;
+    index = randomU32() % 2U;
     return sp20.values[index];
 }
 u8 func_151D9A68(void) {
     Game2062D0Triple sp1C;
 
     sp1C = D_800AB3BC;
-    return sp1C.values[func_150ADA20() % 3U];
+    return sp1C.values[randomU32() % 3U];
 }
 typedef union Game2062D0Word {
     s32 value;
@@ -458,14 +458,14 @@ u8 func_151D9ADC(void) {
     Game2062D0Triple sp1C;
 
     sp1C = D_800AB3CC;
-    return sp1C.values[func_150ADA20() % 3U];
+    return sp1C.values[randomU32() % 3U];
 }
 u8 func_151D9B34(void) {
     Game2062D0Quad sp20;
     s32 pad;
 
     sp20 = D_800AB3D8;
-    return sp20.values[func_150ADA20() & 3];
+    return sp20.values[randomU32() & 3];
 }
 typedef struct {
     s32 flags;
@@ -532,9 +532,9 @@ void func_151D9B8C(u8 arg0, f32 arg1, s32 arg2, s32 arg3, f32 *arg4,
     particle.field17 = 7;
     particle.field20 = 255;
     particle.field1C = 0;
-    random1 = func_150ADA20();
-    random2 = func_150ADA20();
-    random3 = func_150ADA20();
+    random1 = randomU32();
+    random2 = randomU32();
+    random3 = randomU32();
     timed = (u8)arg7 ? 3 : 0;
     mode = (u8)arg7 ? 255 : 0;
     if (func_1513C650((s32)&particle, 0, 0, arg3, arg4[0], arg4[1], arg4[2],
@@ -560,7 +560,6 @@ void func_151D9B8C(u8 arg0, f32 arg1, s32 arg2, s32 arg3, f32 *arg4,
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151D9B8C */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151D9B8C.s")
-f32 func_150ADA68(void);
 void *func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32, f32,
                    f32, s32, s32, s32, s32, s32, s32);
 extern f32 D_800A5480;
@@ -576,13 +575,13 @@ void func_151D9EB0(u8 *effect) {
         emitter = effect + 0x28;
         func_151D9014((f32 *)(emitter + 8), &D_800A5480,
                        (s32)emitter[0x16],
-                       (func_150ADA68() * D_800AB464) + D_800AB468,
-                       (func_150ADA20() % 41U) + 0x23,
+                       (randomUnitFloat() * D_800AB464) + D_800AB468,
+                       (randomU32() % 41U) + 0x23,
                        (s32)emitter[0x14], *(f32 *)(emitter + 4), 0,
                        1.0f, 1.0f, (s32)emitter[0x15], 0, 1, 0,
                        (s32)effect[0xC], (s32)effect[1]);
         *(s16 *)emitter =
-            (s16)((func_150ADA20() % 111U) + 0x1E);
+            (s16)((randomU32() % 111U) + 0x1E);
     }
 }
 void func_151DBCBC(u8, f32, s16, s32, f32 *, u8, s32);
@@ -647,10 +646,10 @@ void *func_151DA08C(u8 kind, f32 size, f32 decay, u8 selector, s16 lifetime, s32
     motion.angle0 = 0;
     motion.angle1 = 0;
     motion.center = size;
-    motion.speed0 = func_150ADA20() % 5U + 2;
-    motion.speed1 = func_150ADA20() % 5U + 2;
-    motion.amplitude0 = (func_150ADA68() * 0.2f + 0.1f) * motion.center;
-    motion.amplitude1 = (func_150ADA68() * 0.2f + 0.1f) * motion.center;
+    motion.speed0 = randomU32() % 5U + 2;
+    motion.speed1 = randomU32() % 5U + 2;
+    motion.amplitude0 = (randomUnitFloat() * 0.2f + 0.1f) * motion.center;
+    motion.amplitude1 = (randomUnitFloat() * 0.2f + 0.1f) * motion.center;
     motion.kind = kind;
     motion.phase = 0.0f;
     packet.type = D_8008FD04[kind]();
@@ -698,8 +697,8 @@ void *func_151DA08C(u8 kind, f32 size, f32 decay, u8 selector, s16 lifetime, s32
     packet.field48 = 0;
     packet.field4C = 0xFF;
     packet.field50 = 0;
-    result = func_1513D668((s32)&packet, 0, 0xE, 0x13, 0, (func_150ADA20() & 1) + (func_150ADA20() & 1),
-                           func_150ADA20() & 0xFF, 500.0f, 500.0f, 0, geometry, 0, 0x1C, 0xFF, 0);
+    result = func_1513D668((s32)&packet, 0, 0xE, 0x13, 0, (randomU32() & 1) + (randomU32() & 1),
+                           randomU32() & 0xFF, 500.0f, 500.0f, 0, geometry, 0, 0x1C, 0xFF, 0);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x128, &motion, 0x1C);
     }
@@ -738,7 +737,7 @@ s32 func_151DA368(Game1DA368Owner *arg0) {
         f32 radius;
         f32 speed;
 
-        motion->phase += (0.15f + func_150ADA68() * 0.1f) * frameDelta;
+        motion->phase += (0.15f + randomUnitFloat() * 0.1f) * frameDelta;
         average = (arg0->sizeX + arg0->sizeY) * 0.5f;
         if (motion->phase > 1.0f) {
             do {
@@ -746,8 +745,8 @@ s32 func_151DA368(Game1DA368Owner *arg0) {
                     f32 cosine;
                     f32 sine;
 
-                    angle = func_150ADA20() & 0xFF;
-                    radius = func_150ADA68() * (average * 500.0f);
+                    angle = randomU32() & 0xFF;
+                    radius = randomUnitFloat() * (average * 500.0f);
                     cosine = byteAngleSin(angle - 0x40);
                     sine = byteAngleSin(angle);
                     position.x = arg0->position.x + sine * radius;
@@ -757,11 +756,11 @@ s32 func_151DA368(Game1DA368Owner *arg0) {
                 velocity.x = 0.0f;
                 velocity.y = 0.0f;
                 velocity.z = 0.0f;
-                lifetime = (func_150ADA20() % 51U) + 0x96;
-                speed = func_150ADA68();
+                lifetime = (randomU32() % 51U) + 0x96;
+                speed = randomUnitFloat();
                 func_151DB5D0(motion->kind, &position.x, &velocity.x, average * 471.0f,
                               ((speed * 154.0f) + 10106.0f) * 0.0001f,
-                              1.0f, ((func_150ADA68() * 25.0f) + -50.0f) * 0.001f,
+                              1.0f, ((randomUnitFloat() * 25.0f) + -50.0f) * 0.001f,
                               lifetime, 0x9B, lifetime, 0xFF / lifetime, 1, arg0->priority, arg0->owner);
                 motion->phase -= 1.0f;
             } while (motion->phase > 1.0f);
@@ -929,7 +928,7 @@ s32 func_151DA938(u8 *owner, s32 arg1, s32 arg2, s32 arg3, f32 height,
     position[1] = height + 2.0f;
     position[2] = base[*(s8 *)(owner + 0x2D)].z;
     extension = &effect->extension;
-    random = func_150ADA20();
+    random = randomU32();
     if (random & 1) {
         func_151D9B8C(extension->kind, effect->magnitude * 3.0f * extension->scaleX,
                        effect->field1B, geometry, position, 0x64, 0, 1, 0,
@@ -1040,16 +1039,16 @@ void func_151DAB58(u8 kind, f32 size, u8 selector, f32 *position, s32 arg4, u8 a
     packet.field46 = 0;
     packet.field47 = 7;
     extension.phase = 0;
-    extension.step = (func_150ADA20() % 3U) + 6;
-    extension.scaleX = func_150ADA68() * D_800AB4A0 + D_800AB4A4;
-    extension.scaleY = func_150ADA68() * D_800AB4A8 + D_800AB4AC;
+    extension.step = (randomU32() % 3U) + 6;
+    extension.scaleX = randomUnitFloat() * D_800AB4A0 + D_800AB4A4;
+    extension.scaleY = randomUnitFloat() * D_800AB4A8 + D_800AB4AC;
     packet.mode = 0;
     packet.field48 = 0;
     packet.field4C = 0xFF;
     packet.field50 = 0;
     packet.field54 = 0x20;
     packet.field56 = 7;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         flags = 1;
     } else {
         flags = 0;
@@ -1147,10 +1146,10 @@ void *func_151DAE28(Game2062D0QuadMesh *quad, s16 index) {
     return result;
 }
 void func_151DB004(void *packet) {
-    *(s8 *)((u8 *)packet + 0x14) = (s8) ((func_150ADA20() % 56U) + 0x50);
+    *(s8 *)((u8 *)packet + 0x14) = (s8) ((randomU32() % 56U) + 0x50);
     *(s8 *)((u8 *)packet + 0x15) = 0;
     *(s8 *)((u8 *)packet + 0x16) = 0;
-    *(s8 *)((u8 *)packet + 0x18) = (s8) ((func_150ADA20() % 46U) + 0xB4);
+    *(s8 *)((u8 *)packet + 0x18) = (s8) ((randomU32() % 46U) + 0xB4);
     *(s8 *)((u8 *)packet + 0x19) = 0;
     *(s8 *)((u8 *)packet + 0x1A) = 0;
 }
@@ -1158,37 +1157,37 @@ void func_151DB068(void *packet) {
     s8 startValue;
     s8 endValue;
 
-    startValue = (func_150ADA20() % 56U) + 0x64;
+    startValue = (randomU32() % 56U) + 0x64;
     *(s8 *)((u8 *)packet + 0x15) = startValue;
     *(s8 *)((u8 *)packet + 0x14) = startValue;
     *(s8 *)((u8 *)packet + 0x16) = 0;
-    endValue = (func_150ADA20() % 46U) + 0xB4;
+    endValue = (randomU32() % 46U) + 0xB4;
     *(s8 *)((u8 *)packet + 0x19) = endValue;
     *(s8 *)((u8 *)packet + 0x18) = endValue;
     *(s8 *)((u8 *)packet + 0x1A) = 0;
 }
 void func_151DB0CC(void *packet) {
-    *(s8 *)((u8 *)packet + 0x14) = (s8) ((func_150ADA20() % 56U) + 0x50);
-    *(s8 *)((u8 *)packet + 0x15) = (s8) ((func_150ADA20() % 56U) + 0x50);
+    *(s8 *)((u8 *)packet + 0x14) = (s8) ((randomU32() % 56U) + 0x50);
+    *(s8 *)((u8 *)packet + 0x15) = (s8) ((randomU32() % 56U) + 0x50);
     *(s8 *)((u8 *)packet + 0x16) = 0;
-    *(s8 *)((u8 *)packet + 0x18) = (s8) ((func_150ADA20() % 46U) + 0xB4);
-    *(s8 *)((u8 *)packet + 0x19) = (s8) ((func_150ADA20() % 46U) + 0xB4);
+    *(s8 *)((u8 *)packet + 0x18) = (s8) ((randomU32() % 46U) + 0xB4);
+    *(s8 *)((u8 *)packet + 0x19) = (s8) ((randomU32() % 46U) + 0xB4);
     *(s8 *)((u8 *)packet + 0x1A) = 0;
 }
 void func_151DB15C(void *packet) {
-    *(s8 *)((u8 *)packet + 0x14) = (s8) ((func_150ADA20() % 56U) + 0x50);
-    *(s8 *)((u8 *)packet + 0x15) = (s8) ((func_150ADA20() % 56U) + 0x50);
+    *(s8 *)((u8 *)packet + 0x14) = (s8) ((randomU32() % 56U) + 0x50);
+    *(s8 *)((u8 *)packet + 0x15) = (s8) ((randomU32() % 56U) + 0x50);
     *(s8 *)((u8 *)packet + 0x16) = 0;
-    *(s8 *)((u8 *)packet + 0x18) = (s8) ((func_150ADA20() % 46U) + 0xB4);
-    *(s8 *)((u8 *)packet + 0x19) = (s8) ((func_150ADA20() % 46U) + 0xB4);
+    *(s8 *)((u8 *)packet + 0x18) = (s8) ((randomU32() % 46U) + 0xB4);
+    *(s8 *)((u8 *)packet + 0x19) = (s8) ((randomU32() % 46U) + 0xB4);
     *(s8 *)((u8 *)packet + 0x1A) = 0;
 }
 void func_151DB1EC(void *packet) {
-    *(s8 *)((u8 *)packet + 0x14) = (s8) ((func_150ADA20() % 56U) + 0x50);
-    *(s8 *)((u8 *)packet + 0x15) = (s8) ((func_150ADA20() % 56U) + 0x50);
+    *(s8 *)((u8 *)packet + 0x14) = (s8) ((randomU32() % 56U) + 0x50);
+    *(s8 *)((u8 *)packet + 0x15) = (s8) ((randomU32() % 56U) + 0x50);
     *(s8 *)((u8 *)packet + 0x16) = 0;
-    *(s8 *)((u8 *)packet + 0x18) = (s8) ((func_150ADA20() % 46U) + 0xB4);
-    *(s8 *)((u8 *)packet + 0x19) = (s8) ((func_150ADA20() % 46U) + 0xB4);
+    *(s8 *)((u8 *)packet + 0x18) = (s8) ((randomU32() % 46U) + 0xB4);
+    *(s8 *)((u8 *)packet + 0x19) = (s8) ((randomU32() % 46U) + 0xB4);
     *(s8 *)((u8 *)packet + 0x1A) = 0;
 }
 void func_151DB27C(void *packet) {
@@ -1209,48 +1208,48 @@ void func_151DB2A8(void *packet) {
 }
 void func_151DB2CC(void *packet) {
     *(s8 *)((u8 *)packet + 0x14) = 0;
-    *(s8 *)((u8 *)packet + 0x15) = (s8) ((func_150ADA20() % 56U) + 0x50);
+    *(s8 *)((u8 *)packet + 0x15) = (s8) ((randomU32() % 56U) + 0x50);
     *(s8 *)((u8 *)packet + 0x16) = 0;
     *(s8 *)((u8 *)packet + 0x18) = 0;
-    *(s8 *)((u8 *)packet + 0x19) = (s8) ((func_150ADA20() % 46U) + 0xB4);
+    *(s8 *)((u8 *)packet + 0x19) = (s8) ((randomU32() % 46U) + 0xB4);
     *(s8 *)((u8 *)packet + 0x1A) = 0;
 }
 void func_151DB330(void *packet) {
-    *(s8 *)((u8 *)packet + 0x14) = (s8) ((func_150ADA20() % 21U) + 0x5F);
-    *(s8 *)((u8 *)packet + 0x15) = (s8) ((func_150ADA20() % 21U) + 0x5F);
-    *(s8 *)((u8 *)packet + 0x16) = (s8) ((func_150ADA20() % 11U) + 0x2D);
-    *(s8 *)((u8 *)packet + 0x18) = (s8) ((func_150ADA20() & 0xF) + 0x3A);
-    *(s8 *)((u8 *)packet + 0x19) = (s8) ((func_150ADA20() & 0xF) + 0x3C);
-    *(s8 *)((u8 *)packet + 0x1A) = (s8) ((func_150ADA20() % 11U) + 0x19);
+    *(s8 *)((u8 *)packet + 0x14) = (s8) ((randomU32() % 21U) + 0x5F);
+    *(s8 *)((u8 *)packet + 0x15) = (s8) ((randomU32() % 21U) + 0x5F);
+    *(s8 *)((u8 *)packet + 0x16) = (s8) ((randomU32() % 11U) + 0x2D);
+    *(s8 *)((u8 *)packet + 0x18) = (s8) ((randomU32() & 0xF) + 0x3A);
+    *(s8 *)((u8 *)packet + 0x19) = (s8) ((randomU32() & 0xF) + 0x3C);
+    *(s8 *)((u8 *)packet + 0x1A) = (s8) ((randomU32() % 11U) + 0x19);
 }
 void func_151DB3D8(void *packet) {
     s8 startValue;
     s8 endValue;
 
     *(s8 *)((u8 *)packet + 0x14) = 0;
-    startValue = (func_150ADA20() % 56U) + 0x50;
+    startValue = (randomU32() % 56U) + 0x50;
     *(s8 *)((u8 *)packet + 0x16) = startValue;
     *(s8 *)((u8 *)packet + 0x15) = startValue;
     *(s8 *)((u8 *)packet + 0x18) = 0;
-    endValue = (func_150ADA20() % 46U) + 0xB4;
+    endValue = (randomU32() % 46U) + 0xB4;
     *(s8 *)((u8 *)packet + 0x1A) = endValue;
     *(s8 *)((u8 *)packet + 0x19) = endValue;
 }
 void func_151DB43C(void *packet) {
-    *(s8 *)((u8 *)packet + 0x14) = (s8) ((func_150ADA20() % 56U) + 0x50);
+    *(s8 *)((u8 *)packet + 0x14) = (s8) ((randomU32() % 56U) + 0x50);
     *(s8 *)((u8 *)packet + 0x15) = 0;
-    *(s8 *)((u8 *)packet + 0x16) = (s8) ((func_150ADA20() % 56U) + 0x50);
-    *(s8 *)((u8 *)packet + 0x18) = (s8) ((func_150ADA20() % 46U) + 0xB4);
+    *(s8 *)((u8 *)packet + 0x16) = (s8) ((randomU32() % 56U) + 0x50);
+    *(s8 *)((u8 *)packet + 0x18) = (s8) ((randomU32() % 46U) + 0xB4);
     *(s8 *)((u8 *)packet + 0x19) = 0;
-    *(s8 *)((u8 *)packet + 0x1A) = (s8) ((func_150ADA20() % 46U) + 0xB4);
+    *(s8 *)((u8 *)packet + 0x1A) = (s8) ((randomU32() % 46U) + 0xB4);
 }
 void func_151DB4CC(void *packet) {
-    *(s8 *)((u8 *)packet + 0x14) = (s8) ((func_150ADA20() % 56U) + 0xC8);
-    *(s8 *)((u8 *)packet + 0x15) = (s8) ((func_150ADA20() % 56U) + 0xC8);
-    *(s8 *)((u8 *)packet + 0x16) = (s8) ((func_150ADA20() % 56U) + 0xC8);
-    *(s8 *)((u8 *)packet + 0x18) = (s8) ((func_150ADA20() % 56U) + 0xC8);
-    *(s8 *)((u8 *)packet + 0x19) = (s8) ((func_150ADA20() % 56U) + 0xC8);
-    *(s8 *)((u8 *)packet + 0x1A) = (s8) ((func_150ADA20() % 56U) + 0xC8);
+    *(s8 *)((u8 *)packet + 0x14) = (s8) ((randomU32() % 56U) + 0xC8);
+    *(s8 *)((u8 *)packet + 0x15) = (s8) ((randomU32() % 56U) + 0xC8);
+    *(s8 *)((u8 *)packet + 0x16) = (s8) ((randomU32() % 56U) + 0xC8);
+    *(s8 *)((u8 *)packet + 0x18) = (s8) ((randomU32() % 56U) + 0xC8);
+    *(s8 *)((u8 *)packet + 0x19) = (s8) ((randomU32() % 56U) + 0xC8);
+    *(s8 *)((u8 *)packet + 0x1A) = (s8) ((randomU32() % 56U) + 0xC8);
 }
 
 
@@ -1287,12 +1286,12 @@ void *func_151DB5D0(s32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4,
     extension.angleY = 0;
     extension.angleZ = 0;
     if (((u8 *)&arg11)[3] != 0) {
-        extension.stepX = func_150ADA20() % 7U - 3;
-        extension.stepY = func_150ADA20() % 7U - 3;
-        extension.stepZ = func_150ADA20() % 7U - 3;
-        extension.amplitude.x = (func_150ADA68() * D_800AB4B4 + D_800AB4B4) * arg3;
-        extension.amplitude.y = (func_150ADA68() * D_800AB4B8 + D_800AB4B8) * arg3;
-        extension.amplitude.z = (func_150ADA68() * D_800AB4BC + D_800AB4BC) * arg3;
+        extension.stepX = randomU32() % 7U - 3;
+        extension.stepY = randomU32() % 7U - 3;
+        extension.stepZ = randomU32() % 7U - 3;
+        extension.amplitude.x = (randomUnitFloat() * D_800AB4B4 + D_800AB4B4) * arg3;
+        extension.amplitude.y = (randomUnitFloat() * D_800AB4B8 + D_800AB4B8) * arg3;
+        extension.amplitude.z = (randomUnitFloat() * D_800AB4BC + D_800AB4BC) * arg3;
     } else {
         extension.stepX = 0;
         extension.stepY = 0;
@@ -1322,8 +1321,8 @@ void *func_151DB5D0(s32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4,
     if (((s16 *)&arg7)[1] == -1) packet.field22 = 1;
     else packet.field22 = ((s16 *)&arg7)[1];
     packet.field24 = arg4;
-    random1 = (func_150ADA20() & 1) ? 0x80 : 0;
-    random2 = (func_150ADA20() & 1) ? 0x40 : 0;
+    random1 = (randomU32() & 1) ? 0x80 : 0;
+    random2 = (randomU32() & 1) ? 0x40 : 0;
     timed = ((s16 *)&arg7)[1] == -1 ? 0 : 1;
     mode = ((u8 *)&arg11)[3] != 0 ? 0x1000 : 0;
     packet.flags = mode | timed | 6 | random2 | random1 | 0xCE00 | 0x40000 | 0x800000;
@@ -1453,7 +1452,6 @@ void func_151DBAA8(Game2062D0Vector3 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151DBAA8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DBAA8.s")
-f32 func_150ADA68(void);
 void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 
 typedef struct {
@@ -1471,15 +1469,15 @@ void func_151DBBD4(f32 *position, s32 arg1, u8 *arg2, u8 arg3, s32 arg4) {
     spawn.position[1] = position[1] + 5.0f;
     spawn.position[2] = position[2];
     spawn.type = *arg2;
-    spawn.random_f = func_150ADA68();
-    spawn.random_i = func_150ADA20();
+    spawn.random_f = randomUnitFloat();
+    spawn.random_i = randomU32();
     func_151D9B8C(
         spawn.type,
         (spawn.random_f * 25.0f) + 10.0f,
         ((spawn.random_i % 56U) + 0xC8) & 0xFF,
         arg1 + 4,
         spawn.position,
-        (func_150ADA20() % 151U) + 0x96,
+        (randomU32() % 151U) + 0x96,
         0,
         1,
         0,
@@ -1531,7 +1529,7 @@ void func_151DBCBC(u8 kind, f32 size, s16 selector, s32 geometry, f32 *position,
     if (geometry != 0) {
         func_1513C73C((s32)&packet, 0, 0, geometry,
                        position[0], position[1], position[2], size, size,
-                       func_150ADA20() & 0xFF, (func_150ADA20() & 1) + ((func_150ADA20() & 1) * 2),
+                       randomU32() & 0xFF, (randomU32() & 1) + ((randomU32() & 1) * 2),
                        0, arg5, arg6);
         return;
     }
@@ -1576,8 +1574,8 @@ void func_151DBE80(u8 kind, f32 size, f32 magnitude, s16 duration, s32 *position
     packet.field2C = 0.0f;
     packet.field30 = 0.0f;
     func_1513D668((s32)&packet, 0, 0xB, 0x11, 0,
-                   (func_150ADA20() & 1) + (func_150ADA20() & 1),
-                   func_150ADA20() & 0xFF, size, size, 0, geometry,
+                   (randomU32() & 1) + (randomU32() & 1),
+                   randomU32() & 0xFF, size, size, 0, geometry,
                    0, 0, arg8, arg9);
 }
 extern u8 D_800AB320[];
@@ -1616,8 +1614,8 @@ void func_151DC034(Game2062D0Vector3 *position, f32 size, u8 selector,
     packet.field22 = 1;
     packet.field54 = 0.0f;
     packet.field24 = 1.0f;
-    random1 = (func_150ADA20() & 1) ? 0x80 : 0;
-    random2 = (func_150ADA20() & 1) ? 0x40 : 0;
+    random1 = (randomU32() & 1) ? 0x80 : 0;
+    random2 = (randomU32() & 1) ? 0x40 : 0;
     flags = (D_800AB330[kind] != 0) ? 0x800000 : 0;
     packet.flags = flags | 1 | random2 | random1 | 0x8000 | 0x4000 | 0x200 | 0x10000;
     packet.field60 = 6;

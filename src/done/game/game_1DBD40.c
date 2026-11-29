@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_emission_trio.md
  */
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32, f32,
                    f32, s32, s32, s32, s32, s32, s32);
 void func_151AE984(f32 *, f32, f32, f32, s32, s32);
@@ -24,15 +24,15 @@ void func_151AE890(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     sp2C[0] = arg0;
     sp2C[1] = arg1;
     sp2C[2] = arg2;
-    temp_fv0 = func_150ADA68();
+    temp_fv0 = randomUnitFloat();
     if (!(temp_fv0 < D_800A9D84)) {
         if (temp_fv0 < 0.25f) {
-            temp_fv0 = func_150ADA68();
+            temp_fv0 = randomUnitFloat();
             var_a1 = (0.0f < temp_fv0) ? 1 : 0;
             func_151AEAB4(sp2C, var_a1, arg6[0xC]);
             return;
         }
-        temp_fv0 = func_150ADA68();
+        temp_fv0 = randomUnitFloat();
         var_v0 = (D_800A9D88 < temp_fv0) ? 1 : 0;
         func_151AE984(sp2C, arg3, arg4, arg5, var_v0, arg6[0xC]);
     }
@@ -50,10 +50,10 @@ void func_151AE984(f32 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4,
     sp58[0] = -arg1 * scale;
     sp58[1] = -arg2 * scale;
     sp58[2] = -arg3 * scale;
-    sp48 = func_150ADA68();
-    sp4C = func_150ADA20();
-    sp50 = func_150ADA20();
-    shade = (func_150ADA68() * 219.0f) + 77.0f;
+    sp48 = randomUnitFloat();
+    sp4C = randomU32();
+    sp50 = randomU32();
+    shade = (randomUnitFloat() * 219.0f) + 77.0f;
     func_151D9014(arg0, sp58, 0, (sp48 * 0.60200006f) + -1.0450001f,
                   (sp4C % 31U) + 0x3C, (sp50 % 101U) + 0x9B,
                   shade, (u8)arg4,
@@ -78,14 +78,14 @@ void func_151AEAB4(f32 *arg0, s32 arg1, u8 arg2) {
     f32 pitchCos;
     f32 speed;
 
-    yaw = func_150ADA20() & 0xFF;
-    pitch = (func_150ADA20() & 0x7F) - 0x3F;
+    yaw = randomU32() & 0xFF;
+    pitch = (randomU32() & 0x7F) - 0x3F;
     yawSin = byteAngleSin(yaw);
     phase = yaw - 0x40;
     yawCos = byteAngleSin(phase);
     pitchSin = byteAngleSin(pitch);
     pitchCos = byteAngleSin(pitch - 0x40);
-    speed = ((func_150ADA68() * 80.0f) + 20.0f) * D_800A9D98;
+    speed = ((randomUnitFloat() * 80.0f) + 20.0f) * D_800A9D98;
     horizontal = speed * pitchSin;
     velocity[0] = horizontal * yawCos;
     velocity[1] = -speed * pitchCos;
@@ -96,13 +96,13 @@ void func_151AEAB4(f32 *arg0, s32 arg1, u8 arg2) {
         u32 randomInt0;
         f32 randomFloat0;
 
-        randomFloat0 = func_150ADA68();
-        randomInt0 = func_150ADA20();
-        randomInt1 = func_150ADA20();
-        randomFloat1 = func_150ADA68();
+        randomFloat0 = randomUnitFloat();
+        randomInt0 = randomU32();
+        randomInt1 = randomU32();
+        randomFloat1 = randomUnitFloat();
         particleSpawn(arg0, velocity, randomFloat0 * D_800A9D9C + D_800A9DA0,
                       (s16)(randomInt0 % 41U + 0x3C), randomInt1 % 101U + 0x9B,
-                      randomFloat1 * 4.0f + D_800A9DA4, func_150ADA20() % 5U + 3,
+                      randomFloat1 * 4.0f + D_800A9DA4, randomU32() % 5U + 3,
                       (u8)arg1, 1.0f, 1.0f, 0, 0, 0, 0x10, 0xF, 0, arg2, 1);
     }
 }

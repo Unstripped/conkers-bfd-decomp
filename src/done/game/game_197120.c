@@ -145,8 +145,8 @@ void func_15169C70(Game197120Debris *arg0) {
             func_151718F0(arg0->x, (arg0->y - (f32)(u32)arg0->floorOffset) + 15.0f, arg0->z,
                           20.0f, 0x32, 0.00045776367f, 0, 4, arg0->field_C, arg0->field_1);
             if (arg0->kind == 2) {
-                if (func_150ADA20() & 0x8000) {
-                    arg0->spinX = ((f32)((s32)func_150ADA20() >> 16) * 0.00015258789f) + 40.0f;
+                if (randomU32() & 0x8000) {
+                    arg0->spinX = ((f32)((s32)randomU32() >> 16) * 0.00015258789f) + 40.0f;
                 }
             } else if (arg0->kind == 5) {
                 func_151709B4(arg0->x, arg0->y + 10.0f, arg0->z, 4, arg0->velY * 200.0f,
@@ -243,9 +243,9 @@ void func_1516A538(u8 *arg0) {
     s32 alpha;
 
     if (*(s16 *)(arg0 + 0x14) >= 0x300) {
-        type = func_150ADA20(arg0) % 3U;
+        type = randomU32(arg0) % 3U;
         alpha = arg0[0x25];
-        angle = func_150ADA20(arg0) % 360U;
+        angle = randomU32(arg0) % 360U;
         func_15171D4C((f32)*(s16 *)(arg0 + 0x18),
                       (f32)(*(s16 *)(arg0 + 0x1A) - 0xA),
                       (f32)*(s16 *)(arg0 + 0x1C), 0x64, 0,

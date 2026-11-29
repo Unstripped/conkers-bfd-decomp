@@ -157,7 +157,7 @@ void *func_151C229C(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s3
     ext.fieldA8 = arg23;
     ext.field9C = arg19;
     ext.fieldA4 = arg20;
-    ext.chance = (func_150ADA20() & 0xFF) < arg16 ? 1 : 0;
+    ext.chance = (randomU32() & 0xFF) < arg16 ? 1 : 0;
     ext.field9E = 0;
     ext.fieldA1 = 0;
     if (arg2 != 0 && arg3 != NULL) {
@@ -319,7 +319,7 @@ s8 func_151C2734(Game1C2734Owner *arg0) {
         sound = 0;
         selected = NULL;
         if (state->sound == 0) {
-            random = func_150ADA20();
+            random = randomU32();
             for (index = 0; index <= maxPlayerIndex; index++) {
                 selected = &cameras[index];
                 dx = selected->position.x - arg0->position.x;
@@ -559,7 +559,7 @@ typedef struct Game1EF500EmitterOwner {
 s32 func_15102920(f32, u8, void *, void *, s16, u8, u8, s32, u8, s32);
 s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_15152B38(void *, u8, s32);
-f32 func_150ADA68();
+f32 randomUnitFloat();
 extern f32 D_800AAA3C;
 extern f32 D_800AAA40;
 extern u8 D_800DCA20;
@@ -571,18 +571,18 @@ void func_151C2F48(Game1EF500EmitterOwner *arg0) {
     s32 coordinates[3];
 
     state = &arg0->state110;
-    func_15102920(func_150ADA68() * 30.0f + 8.0f, 0xFF, &state->vector6C, &state->position30,
-                 (func_150ADA20() % 46U) + 0x19, 1, 1, state->field88,
+    func_15102920(randomUnitFloat() * 30.0f + 8.0f, 0xFF, &state->vector6C, &state->position30,
+                 (randomU32() % 46U) + 0x19, 1, 1, state->field88,
                  arg0->fieldC, arg0->field1);
-    if (func_150ADA68() < D_800AAA3C * D_800DCA24) {
+    if (randomUnitFloat() < D_800AAA3C * D_800DCA24) {
         light.field0 = 3;
         light.field1 = -1;
-        light.field2 = (func_150ADA20() % 7U) + 4;
+        light.field2 = (randomU32() % 7U) + 4;
         light.field4 = 0;
         coordinates[0] = (s32)state->position30.x;
         coordinates[1] = (s32)state->position30.y;
         coordinates[2] = (s32)state->position30.z;
-        lightEffectCreate((u8 *)&light, coordinates, (func_150ADA20() % 9U) + 0xC,
+        lightEffectCreate((u8 *)&light, coordinates, (randomU32() % 9U) + 0xC,
                      0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg0->fieldC, arg0->field1);
         {
             Game1EF500EmitterParticle descriptor;
@@ -746,7 +746,7 @@ void func_151C329C(Vec3f *arg0, u8 arg1, s32 arg2) {
     spawn.field8 = 0x4403;
     spawn.field0 = 0x200005;
     spawn.field4 = 0x20000;
-    spawn.fieldA = (func_150ADA20() % 7U) + 6;
+    spawn.fieldA = (randomU32() % 7U) + 6;
     spawn.fieldC = 0;
     spawn.field10 = 0;
     spawn.colors14[0] = 0xFF;
@@ -758,7 +758,7 @@ void func_151C329C(Vec3f *arg0, u8 arg1, s32 arg2) {
     spawn.colors14[6] = 0xFF;
     spawn.colors14[7] = 0xFF;
     spawn.colors14[8] = 0xFF;
-    spawn.field28 = spawn.field2C = func_150ADA68() * 196.0f + 106.0f;
+    spawn.field28 = spawn.field2C = randomUnitFloat() * 196.0f + 106.0f;
     spawn.position30 = *arg0;
     spawn.field1E = 3;
     spawn.field20 = 0x55;
@@ -771,7 +771,7 @@ void func_151C329C(Vec3f *arg0, u8 arg1, s32 arg2) {
     spawn.field50 = 0.0f;
     spawn.field54 = 0.0f;
     spawn.field24 = 1.0f;
-    spawn.field58 = 1 | ((func_150ADA20() & 1) ? 0x40 : 0) | ((func_150ADA20() & 1) ? 0x80 : 0) | 0x8000 | 0x4000 | 0x200;
+    spawn.field58 = 1 | ((randomU32() & 1) ? 0x40 : 0) | ((randomU32() & 1) ? 0x80 : 0) | 0x8000 | 0x4000 | 0x200;
     spawn.fields60[0] = 6;
     spawn.fields60[1] = 6;
     spawn.fields60[2] = -1;
@@ -781,12 +781,12 @@ void func_151C329C(Vec3f *arg0, u8 arg1, s32 arg2) {
     func_15130280(&spawn, 1, 0, 0, arg1, arg2);
     light.field0 = 3;
     light.field1 = -1;
-    light.field2 = (func_150ADA20() % 7U) + 6;
+    light.field2 = (randomU32() % 7U) + 6;
     light.field4 = 0;
     coordinates[0] = (s32)arg0->x;
     coordinates[1] = (s32)arg0->y;
     coordinates[2] = (s32)arg0->z;
-    lightEffectCreate((u8 *)&light, coordinates, (func_150ADA20() & 1) + 5,
+    lightEffectCreate((u8 *)&light, coordinates, (randomU32() & 1) + 5,
                  0xFF, 0xFF, 0xFF, 0xFF, 0, 0, (s32)arg1, arg2);
 }
 void func_151C36D8(Vec3f *arg0, u8 arg1, s32 arg2) {
@@ -852,7 +852,7 @@ void func_151C36D8(Vec3f *arg0, u8 arg1, s32 arg2) {
     spawn.field8 = 0x4403;
     spawn.field0 = 0x200005;
     spawn.field4 = 0x20000;
-    spawn.fieldA = (func_150ADA20() % 5U) + 4;
+    spawn.fieldA = (randomU32() % 5U) + 4;
     spawn.fieldC = 0;
     spawn.field10 = 0;
     spawn.colors14[0] = 0xFF;
@@ -864,7 +864,7 @@ void func_151C36D8(Vec3f *arg0, u8 arg1, s32 arg2) {
     spawn.colors14[6] = 0xFF;
     spawn.colors14[7] = 0xFF;
     spawn.colors14[8] = 0xFF;
-    spawn.field28 = spawn.field2C = func_150ADA68() * 60.0f + 80.0f;
+    spawn.field28 = spawn.field2C = randomUnitFloat() * 60.0f + 80.0f;
     spawn.position30 = *arg0;
     spawn.field1E = 2;
     spawn.field20 = 0x7F;
@@ -877,7 +877,7 @@ void func_151C36D8(Vec3f *arg0, u8 arg1, s32 arg2) {
     spawn.field50 = 0.0f;
     spawn.field54 = 0.0f;
     spawn.field24 = 1.0f;
-    spawn.field58 = 1 | ((func_150ADA20() & 1) ? 0x40 : 0) | ((func_150ADA20() & 1) ? 0x80 : 0) | 0x8000 | 0x4000 | 0x200;
+    spawn.field58 = 1 | ((randomU32() & 1) ? 0x40 : 0) | ((randomU32() & 1) ? 0x80 : 0) | 0x8000 | 0x4000 | 0x200;
     spawn.fields60[0] = 6;
     spawn.fields60[1] = 6;
     spawn.fields60[2] = -1;
@@ -887,12 +887,12 @@ void func_151C36D8(Vec3f *arg0, u8 arg1, s32 arg2) {
     func_15130280(&spawn, 1, 0, 0, arg1, arg2);
     light.field0 = 3;
     light.field1 = -1;
-    light.field2 = (func_150ADA20() % 7U) + 6;
+    light.field2 = (randomU32() % 7U) + 6;
     light.field4 = 0;
     coordinates[0] = (s32)arg0->x;
     coordinates[1] = (s32)arg0->y;
     coordinates[2] = (s32)arg0->z;
-    lightEffectCreate((u8 *)&light, coordinates, (func_150ADA20() & 1) + 5,
+    lightEffectCreate((u8 *)&light, coordinates, (randomU32() & 1) + 5,
                  0xFF, 0xFF, 0xFF, 0xFF, 0, 0, (s32)arg1, arg2);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1EF500/func_151C3B0C.s")
@@ -1027,14 +1027,14 @@ void func_151C4644(Game1EF500TimedOwner *arg0) {
     if (arg0->emitter.timer < 0) {
         values[0] = emitter->field1C;
         values[1] = emitter->field20;
-        values[2] = func_150ADA68() * emitter->spread;
-        values[3] = func_150ADA68() * emitter->spread;
-        values[4] = func_150ADA68() * D_800AAA80;
-        values[5] = func_150ADA68() * D_800AAA84;
+        values[2] = randomUnitFloat() * emitter->spread;
+        values[3] = randomUnitFloat() * emitter->spread;
+        values[4] = randomUnitFloat() * D_800AAA80;
+        values[5] = randomUnitFloat() * D_800AAA84;
         values[6] = emitter->field28;
         values[7] = emitter->field28;
         values[8] = 0.0f;
-        values[9] = func_150ADA68() * emitter->jitter + emitter->base;
+        values[9] = randomUnitFloat() * emitter->jitter + emitter->base;
         values[10] = 0.0f;
         values[11] = emitter->position[0];
         values[12] = emitter->position[1];
@@ -1042,11 +1042,11 @@ void func_151C4644(Game1EF500TimedOwner *arg0) {
         values[14] = emitter->field2C;
         values[15] = emitter->field30;
         values[16] = emitter->field34;
-        object = effectTimedCreate((s16)((func_150ADA20() % (u32)(emitter->lifeRange + 1)) + emitter->minimumLife),
+        object = effectTimedCreate((s16)((randomU32() % (u32)(emitter->lifeRange + 1)) + emitter->minimumLife),
                                -1, 0x2B, -1, 1, 0, 0x44, arg0->group, arg0->category);
         if (object != 0) {
             func_10022EC0(object + 0x28, values, 0x44);
         }
-        emitter->timer = (func_150ADA20() % ((u32)emitter->delayRange + 1)) + emitter->minimumDelay;
+        emitter->timer = (randomU32() % ((u32)emitter->delayRange + 1)) + emitter->minimumDelay;
     }
 }

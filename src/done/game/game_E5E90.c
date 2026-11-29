@@ -85,7 +85,7 @@ s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 void *func_10022EC0(void *, const void *, u32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A8050(void *, f32, f32, f32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_1513D594(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, s32, s32, u8, s32, u8, s32);
 void func_15151A38(GameE5E90Burst *, u8, s32);
 extern s32 D_80088734[];
@@ -108,7 +108,7 @@ s32 func_150B89E0(GameE5E90Object *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
             descriptor.kind = 4;
             descriptor.field01 = 0;
             descriptor.mode = 0x3B02;
-            descriptor.lifetime = (func_150ADA20() % 31U) + 0x28;
+            descriptor.lifetime = (randomU32() % 31U) + 0x28;
             descriptor.field08 = 0;
             descriptor.field0C = 0;
             descriptor.color[0] = 0xFF;
@@ -116,7 +116,7 @@ s32 func_150B89E0(GameE5E90Object *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
             descriptor.color[2] = 0xFF;
             descriptor.color[3] = 0xFF;
             descriptor.scale14 = descriptor.scale18 =
-                (func_150ADA68() * 25.0f + 25.0f) * D_8009FDB0;
+                (randomUnitFloat() * 25.0f + 25.0f) * D_8009FDB0;
             descriptor.flags = 0x0C5C0001;
             descriptor.field44 = 0xFF;
             descriptor.field45 = 0xFF;
@@ -131,11 +131,11 @@ s32 func_150B89E0(GameE5E90Object *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
             descriptor.acceleration.z = 0.0f;
             descriptor.position.y = arg4;
             descriptor.position.z = arg3;
-            rate = (func_150ADA68() * 80.0f + 50.0f) * D_8009FDB4;
+            rate = (randomUnitFloat() * 80.0f + 50.0f) * D_8009FDB4;
             descriptor.field50 = arg0->field128;
             object = func_1513D594((s32)&descriptor, (s32)defaultVertexColors, 0x18, 0, 0,
-                                   (func_150ADA20() & 1) * 2 + (func_150ADA20() & 1),
-                                   func_150ADA20() & 0xFF, 500.0f, 500.0f, 0,
+                                   (randomU32() & 1) * 2 + (randomU32() & 1),
+                                   randomU32() & 0xFF, 500.0f, 500.0f, 0,
                                    arg5, arg0->field14C, arg0->field168, 0, 8,
                                    arg0->field0C, arg0->field01);
             if (object != NULL) {
@@ -192,7 +192,7 @@ s32 func_150B89E0(GameE5E90Object *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
                 burst.field84 = arg0->field128;
                 func_15151A38(&burst, arg0->field0C, arg0->field01);
             }
-            func_10010F88(D_80088734[func_150ADA20() & 1], 0x7D00, 0, 0, 0,
+            func_10010F88(D_80088734[randomU32() & 1], 0x7D00, 0, 0, 0,
                           arg0->origin.x, arg4 + 25.0f, arg0->origin.z, 1000, 4000);
             return 0;
         }
@@ -289,7 +289,7 @@ s32 func_150B8F44(GameE5E90Object *arg0, GameE5E90Target *arg1, f32 arg2, f32 ar
                     descriptor.kind = 4;
                     descriptor.field01 = 0;
                     descriptor.mode = 0x3B02;
-                    descriptor.lifetime = (func_150ADA20() % 31U) + 0x28;
+                    descriptor.lifetime = (randomU32() % 31U) + 0x28;
                     descriptor.field08 = 0;
                     descriptor.field0C = 0;
                     descriptor.color[0] = 0xFF;
@@ -297,7 +297,7 @@ s32 func_150B8F44(GameE5E90Object *arg0, GameE5E90Target *arg1, f32 arg2, f32 ar
                     descriptor.color[2] = 0xFF;
                     descriptor.color[3] = 0xFF;
                     descriptor.scale14 = descriptor.scale18 =
-                        (func_150ADA68() * 25.0f + 25.0f) * D_8009FDBC;
+                        (randomUnitFloat() * 25.0f + 25.0f) * D_8009FDBC;
                     descriptor.position = hit;
                     descriptor.flags = 0x0C5C0001;
                     descriptor.field44 = 0xFF;
@@ -310,11 +310,11 @@ s32 func_150B8F44(GameE5E90Object *arg0, GameE5E90Target *arg1, f32 arg2, f32 ar
                     descriptor.acceleration.x = 0.0f;
                     descriptor.acceleration.y = 0.0f;
                     descriptor.acceleration.z = 0.0f;
-                    rate = (func_150ADA68() * 80.0f + 50.0f) * D_8009FDC0;
+                    rate = (randomUnitFloat() * 80.0f + 50.0f) * D_8009FDC0;
                     descriptor.field50 = arg0->field128;
                     object = func_1513D594((s32)&descriptor, (s32)defaultVertexColors, 0x18, 0, 0,
-                                           (func_150ADA20() & 1) * 2 + (func_150ADA20() & 1),
-                                           func_150ADA20() & 0xFF, 500.0f, 500.0f, 0,
+                                           (randomU32() & 1) * 2 + (randomU32() & 1),
+                                           randomU32() & 0xFF, 500.0f, 500.0f, 0,
                                            (s32)&surface, arg0->field14C, arg0->field168, 0, 8,
                                            arg0->field0C, arg0->field01);
                     if (object != NULL) {
@@ -374,7 +374,7 @@ s32 func_150B8F44(GameE5E90Object *arg0, GameE5E90Target *arg1, f32 arg2, f32 ar
                 }
             }
         }
-        func_10010F88(D_80088734[func_150ADA20() & 1], 0x7D00, 0, 0, 0,
+        func_10010F88(D_80088734[randomU32() & 1], 0x7D00, 0, 0, 0,
                       arg0->origin.x, arg0->origin.y, arg0->origin.z, 1000, 4000);
         return 0;
     }

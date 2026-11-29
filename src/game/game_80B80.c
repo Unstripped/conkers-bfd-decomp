@@ -82,7 +82,7 @@ void func_150548E4(u8 *actor) {
     for (i = 0; i < playerActorCount; i++) {
         if (((actor - &actors) / 0x32C + 1 == (&actors)[i * 0x32C + 0x274]) && (other[0x232] == 1)) {
             *(s32 *)(other + 0x218) = 0;
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 other[0x232] = 2;
                 sfx = 0x1DB;
             } else {
@@ -333,9 +333,9 @@ void func_15055A2C(s32 unused, f32 x, f32 y, f32 z, s32 arg4) {
     if (arg4 == 1) {
         vol = 100;
     } else {
-        snd = D_8009919C[func_150ADA20() % 6];
+        snd = D_8009919C[randomU32() % 6];
     }
-    func_10010F88(snd, 0x7FBC, (s16)(func_150ADA20() % 500), 0, 0, x, y, z, vol, 3000);
+    func_10010F88(snd, 0x7FBC, (s16)(randomU32() % 500), 0, 0, x, y, z, vol, 3000);
 }
 /* Call context: actorStartAnimation: unique active project prototype */
 

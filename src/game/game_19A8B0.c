@@ -816,10 +816,10 @@ void func_15170034(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     s32 angle;
 
     mask = (arg0 & 0x40) ? 0x3F : 0x7F;
-    angle = func_150ADA20() & mask;
+    angle = randomU32() & mask;
     *arg2 = func_150489B0(angle);
     cosine = func_15048A40(angle);
-    angle = func_150ADA20() & 0xFF;
+    angle = randomU32() & 0xFF;
     sine = func_150489B0(angle);
     other = func_15048A40(angle);
     *arg1 = cosine * other;
@@ -878,7 +878,7 @@ s32 func_151707E0(Game19A8B0Motion *arg0) {
     value = arg0->alpha;
     if (arg0->active != 0) {
         if (value == 0) {
-            arg0->active = (func_150ADA20() % 25U) + 0xC8;
+            arg0->active = (randomU32() % 25U) + 0xC8;
         }
         if (value != 0xFE) {
             value += (u32)frameTicks << 6;

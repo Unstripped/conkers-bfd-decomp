@@ -11,7 +11,7 @@ typedef struct Game115D70State {
     f32 timer_28;
 } Game115D70State;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_150E8930();
 extern f32 D_800A1378;
 extern f32 frameDelta;
@@ -19,7 +19,7 @@ extern f32 frameDelta;
 void func_150E88C0(Game115D70State *arg0) {
     arg0->timer_28 -= frameDelta;
     if (arg0->timer_28 < 0.0f) {
-        arg0->timer_28 = (func_150ADA68() * D_800A1378) + 201.0f;
+        arg0->timer_28 = (randomUnitFloat() * D_800A1378) + 201.0f;
         func_150E8930(arg0);
     }
 }
@@ -57,9 +57,9 @@ void func_150E8930(void) {
     effectBroadcastMessage(&sp30, 2, 0, 0x1B);
     func_15164F0C(0, D_800BE9EB, 0, 0xFF, 1);
     sp28.active = 1;
-    sp28.duration = (func_150ADA20() % 21U) + 0x14;
+    sp28.duration = (randomU32() % 21U) + 0x14;
     sp28.enabled = 1;
-    sp28.size = (func_150ADA20() % 6U) + 3;
+    sp28.size = (randomU32() % 6U) + 3;
     sp28.sentinel = -1;
     func_151D8868(&sp28, 0, 0xFF, 1);
     active = D_800DCDC4;
@@ -71,7 +71,7 @@ void func_150E8930(void) {
         func_150E90DC();
     }
     func_10010F30(0x4C8, 0x7FFF, 0x40,
-                   (s16)(0x200 - (func_150ADA20() & 0x400)), 0);
+                   (s16)(0x200 - (randomU32() & 0x400)), 0);
     func_10010F30(0x4CD, 0x5DC0, 0x40,
-                   (s16)(0x200 - (func_150ADA20() & 0x400)), 0);
+                   (s16)(0x200 - (randomU32() & 0x400)), 0);
 }

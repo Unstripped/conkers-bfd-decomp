@@ -415,7 +415,7 @@ s32 func_1519D454(Game1CA420Trail *arg0) {
             particle->fade = data->field42;
             particle->delay = data->field44;
             data->pad7 = data->pad7 + data->field48 +
-                         func_150ADA20() % (u32)(data->field4A + 1);
+                         randomU32() % (u32)(data->field4A + 1);
             particle->active = 0xFF;
             particle->velocity.y += data->field24 * time;
             particle->position.x += particle->velocity.x * time;

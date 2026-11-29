@@ -82,7 +82,7 @@ typedef struct Game1B81D0Splash {
     f32 ground;
 } Game1B81D0Splash;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 void func_151429E0(u8, u8 *, u8 *, u8 *);
 void func_1518CA80();
@@ -138,12 +138,12 @@ s32 func_1518AD20(Game1B81D0Splash *arg0) {
         particle.field70 = 0;
         particle.field72 = 1;
         particle.field74 = 0xFF;
-        count = (func_150ADA20() & 3) + 4;
+        count = (randomU32() & 3) + 4;
         while (count > 0) {
-            size = func_150ADA68() * (arg0->scale * 0.5f) + D_800A73D8;
-            angle = func_150ADA20() & 0xFF;
-            pitch = -0x20 - (func_150ADA20() & 0x1F);
-            speed = func_150ADA68() * 10.0f + 5.0f;
+            size = randomUnitFloat() * (arg0->scale * 0.5f) + D_800A73D8;
+            angle = randomU32() & 0xFF;
+            pitch = -0x20 - (randomU32() & 0x1F);
+            speed = randomUnitFloat() * 10.0f + 5.0f;
             cos_angle = byteAngleSin(angle - 0x40);
             sin_angle = byteAngleSin(angle);
             cos_pitch = byteAngleSin(pitch - 0x40);
@@ -155,11 +155,11 @@ s32 func_1518AD20(Game1B81D0Splash *arg0) {
             particle.field34 = horizontal * cos_angle;
             particle.field38 = -speed * cos_pitch;
             particle.field3C = horizontal * sin_angle;
-            particle.field10 = func_150ADA68() * 360.0f;
-            particle.field14 = func_150ADA68() * 360.0f;
-            particle.field18 = func_150ADA68() * 360.0f;
-            particle.field40 = 25.0f - func_150ADA68() * 50.0f;
-            particle.field44 = 25.0f - func_150ADA68() * 50.0f;
+            particle.field10 = randomUnitFloat() * 360.0f;
+            particle.field14 = randomUnitFloat() * 360.0f;
+            particle.field18 = randomUnitFloat() * 360.0f;
+            particle.field40 = 25.0f - randomUnitFloat() * 50.0f;
+            particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
             if (0.25f < size) {
                 particle.field62 = 2;
             } else {
@@ -186,10 +186,10 @@ s32 func_1518AD20(Game1B81D0Splash *arg0) {
         ring.y = *ground;
         ring.z = arg0->z;
         ring.field18 = ring.field16 = arg0->scale * 200.0f;
-        ring.delta_low = ring.delta_high = (func_150ADA68() * 10.0f + 20.0f) * arg0->scale;
+        ring.delta_low = ring.delta_high = (randomUnitFloat() * 10.0f + 20.0f) * arg0->scale;
         ring.field1E = 0;
         ring.field20 = 0;
-        ring.field22 = (func_150ADA20() % 201) + 300;
+        ring.field22 = (randomU32() % 201) + 300;
         ring.field24 = 0;
         ring.field26 = 600;
         func_151429E0(colour, &ring.color0[0], &ring.color0[1], &ring.color0[2]);
@@ -297,7 +297,6 @@ typedef struct Game1B81D0Ground {
     s32 field20;
 } Game1B81D0Ground;
 
-f32 func_150ADA68(void);
 s32 collisionFindGround(f32 *, u16, f32, void *);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 
@@ -347,42 +346,42 @@ void func_1518B2A8(f32 *arg0, f32 arg1, f32 arg2, s32 arg3, u16 arg4, s32 arg5, 
         particle.field4 = 0.4f;
         particle.field4C = -1.3f;
         for (; arg3 > 0; arg3--) {
-            angle = func_150ADA20() & 0xFF;
-            spread = func_150ADA68() * arg1;
+            angle = randomU32() & 0xFF;
+            spread = randomUnitFloat() * arg1;
             particle.field8 = arg2;
             particle.fieldC = arg2;
             particle.field0 = arg2;
-            particle.field10 = func_150ADA68() * 360.0f;
-            particle.field14 = func_150ADA68() * 360.0f;
-            particle.field18 = func_150ADA68() * 360.0f;
+            particle.field10 = randomUnitFloat() * 360.0f;
+            particle.field14 = randomUnitFloat() * 360.0f;
+            particle.field18 = randomUnitFloat() * 360.0f;
             particle.field28 = arg0[0] + byteAngleSin(angle) * spread;
-            particle.field2C = arg0[1] + arg1 - func_150ADA68() * 2.0f * arg1;
+            particle.field2C = arg0[1] + arg1 - randomUnitFloat() * 2.0f * arg1;
             particle.field30 = arg0[2] - byteAngleSin(angle - 0x40) * spread;
-            particle.field40 = 25.0f - func_150ADA68() * 50.0f;
-            particle.field44 = 25.0f - func_150ADA68() * 50.0f;
+            particle.field40 = 25.0f - randomUnitFloat() * 50.0f;
+            particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
             if (collisionFindGround(&particle.field28, 0, -10000.0f, &ground) != 0) {
                 particle.field62 = 2;
                 spawned = func_15132A4C(&particle, 3, 0xFF, 4, arg6, 0);
                 if (spawned != NULL) {
                     *(f32 *)((u8 *)spawned + 0x170) = ground.height;
                 }
-                count = (func_150ADA20() & 3) + 1;
+                count = (randomU32() & 3) + 1;
                 baseX = particle.field28;
                 baseY = arg2 * 16.0f + particle.field2C;
                 baseZ = particle.field30;
                 for (; count > 0; count--) {
-                    angle = func_150ADA20() & 0xFF;
-                    spread = func_150ADA68() * arg2 * 16.0f;
-                    scale = func_150ADA68() * 0.3f + 0.1f;
+                    angle = randomU32() & 0xFF;
+                    spread = randomUnitFloat() * arg2 * 16.0f;
+                    scale = randomUnitFloat() * 0.3f + 0.1f;
                     particle.field0 = particle.field8 = particle.fieldC = scale;
-                    particle.field10 = func_150ADA68() * 360.0f;
-                    particle.field14 = func_150ADA68() * 360.0f;
-                    particle.field18 = func_150ADA68() * 360.0f;
+                    particle.field10 = randomUnitFloat() * 360.0f;
+                    particle.field14 = randomUnitFloat() * 360.0f;
+                    particle.field18 = randomUnitFloat() * 360.0f;
                     particle.field28 = byteAngleSin(angle) * spread + baseX;
-                    particle.field2C = func_150ADA68() * 25.0f + baseY;
+                    particle.field2C = randomUnitFloat() * 25.0f + baseY;
                     particle.field30 = baseZ - byteAngleSin(angle - 0x40) * spread;
-                    particle.field40 = 25.0f - func_150ADA68() * 50.0f;
-                    particle.field44 = 25.0f - func_150ADA68() * 50.0f;
+                    particle.field40 = 25.0f - randomUnitFloat() * 50.0f;
+                    particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
                     particle.field62 = 3;
                     spawned = func_15132A4C(&particle, 3, 0xFF, 4, arg6, 0);
                     if (spawned != NULL) {

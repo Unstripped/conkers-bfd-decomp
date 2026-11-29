@@ -12,7 +12,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800A7440;
 extern s32 frameTicks;
 
@@ -68,11 +68,11 @@ void func_1518BD60(u8 *arg0) {
         actor = *(u8 **)(arg0 + 0x24);
         if (actor != 0 && *(s32 *)actor != 0 && *(s32 *)(actor + 0x1D4) != 0 && arg0[0x28] == actor[0x3B]) {
             if (positionOffset < 0) {
-                angle = func_150ADA20() % (u32)(*(s16 *)(arg0 + 0x22) + 1);
+                angle = randomU32() % (u32)(*(s16 *)(arg0 + 0x22) + 1);
                 sine = byteAngleSin((u8)angle);
                 cosine = byteAngleSin((u8)(angle - 0x40));
-                speed = func_150ADA68() * *(f32 *)(arg0 + 0x14) + *(f32 *)(arg0 + 0x10);
-                *(s32 *)(slot + 0x2C) = func_150ADA20() % 23U + 5;
+                speed = randomUnitFloat() * *(f32 *)(arg0 + 0x14) + *(f32 *)(arg0 + 0x10);
+                *(s32 *)(slot + 0x2C) = randomU32() % 23U + 5;
                 setup.field00 = 0;
                 setup.field04 = 1;
                 setup.field08 = 0x160600;
@@ -82,12 +82,12 @@ void func_1518BD60(u8 *arg0) {
                 setup.field18 = 0x20;
                 setup.field1C = 0;
                 setup.field1D = 9;
-                spawn.count = func_150ADA20() % (u32)(*(s16 *)(arg0 + 0x20) + 1) + 3;
+                spawn.count = randomU32() % (u32)(*(s16 *)(arg0 + 0x20) + 1) + 3;
                 spawn.kind = 1;
                 spawn.flags = 1;
-                spawn.lifetime = func_150ADA20() % 21U + 0x50;
+                spawn.lifetime = randomU32() % 21U + 0x50;
                 motion.color = arg0[0x29];
-                randomFloat = func_150ADA68();
+                randomFloat = randomUnitFloat();
                 motion.zero = 0.0f;
                 motion.scale = scale;
                 motion.x = speed * cosine;
@@ -345,7 +345,7 @@ s32 func_1518C57C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     packet.field8C = (s32)positions[*(s8 *)(arg0 + 0x2D)].x;
     packet.field8E = (s32)arg4;
     packet.field90 = (s32)positions[*(s8 *)(arg0 + 0x2D)].z;
-    packet.field92 = packet.field94 = (func_150ADA20() % 21U) + 0x23;
+    packet.field92 = packet.field94 = (randomU32() % 21U) + 0x23;
     packet.fieldA2 = -1;
     packet.fieldA0 = 0x12;
     packet.field98 = 0xC;
@@ -358,7 +358,6 @@ s32 func_1518C57C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
 }
 
 u8 func_151D8E20(void);
-f32 func_150ADA68(void);
 void func_151DBCBC(u8, f32, s16, s32, f32 *, u8, s32);
 
 s32 func_1518C69C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
@@ -374,7 +373,7 @@ s32 func_1518C69C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
     packet.field8C = (s32)positions[*(s8 *)(arg0 + 0x2D)].x;
     packet.field8E = (s32)arg4;
     packet.field90 = (s32)positions[*(s8 *)(arg0 + 0x2D)].z;
-    packet.field92 = packet.field94 = (func_150ADA20() % 21U) + 0x23;
+    packet.field92 = packet.field94 = (randomU32() % 21U) + 0x23;
     packet.fieldA2 = -1;
     packet.fieldA0 = 0x12;
     packet.field98 = 0xC;
@@ -391,7 +390,7 @@ s32 func_1518C69C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
         position[1] = arg4;
         position[2] = positions[*(s8 *)(arg0 + 0x2D)].z;
         kind = func_151D8E20();
-        func_151DBCBC(kind, func_150ADA68() * 40.0f + 100.0f, 0xFF,
+        func_151DBCBC(kind, randomUnitFloat() * 40.0f + 100.0f, 0xFF,
                       arg5, position, arg0[0xC], arg0[1]);
     }
     return 1;

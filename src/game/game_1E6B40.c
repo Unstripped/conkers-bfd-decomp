@@ -48,7 +48,7 @@ void func_151B9690(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5,
 
     initialHeight = arg3;
     arg6 += 180.0f;
-    angle = (arg6 + (f32)(s32)(func_150ADA20() %
+    angle = (arg6 + (f32)(s32)(randomU32() %
         (u32)*(s16 *)((u8 *)&arg7 + 2) -
         (u32)(*(s16 *)((u8 *)&arg7 + 2) >> 1))) * D_800AA580;
     sine = func_15047D60(angle);
@@ -59,7 +59,7 @@ void func_151B9690(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5,
         range = 1;
     }
     *(s16 *)((u8 *)&arg11 + 2) = range;
-    magnitude = angle + (f32)(s32)(func_150ADA20() %
+    magnitude = angle + (f32)(s32)(randomU32() %
         (u32)*(s16 *)((u8 *)&arg11 + 2) -
         (u32)(*(s16 *)((u8 *)&arg11 + 2) >> 1));
     radius = (f32)*(s16 *)((u8 *)&arg12 + 2);
@@ -70,7 +70,7 @@ void func_151B9690(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5,
     arg2 = (s16)(s32)deltaX;
     arg4 = (s16)(s32)deltaZ;
     lifetime = *(s16 *)((u8 *)&arg8 + 2) +
-        (s32)(func_150ADA20() % (u32)*(s16 *)((u8 *)&arg9 + 2) -
+        (s32)(randomU32() % (u32)*(s16 *)((u8 *)&arg9 + 2) -
         (u32)(*(s16 *)((u8 *)&arg9 + 2) >> 1));
     if (arg1 == 0 || arg1 == 1) {
         blue = 0xFF;
@@ -109,7 +109,7 @@ void func_151B9690(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5,
     packet.z = arg4;
     packet.velocityX = (s16)(s32)(magnitude * sine);
     packet.velocityZ = (s16)(s32)(magnitude * cosine);
-    packet.phase = func_150ADA20();
+    packet.phase = randomU32();
     packet.alpha = 0xFF;
     packet.trailing = 0;
     packet.red = red;
@@ -186,14 +186,14 @@ void func_151B9964(Game1E6B40Pulse *arg0) {
         arg0->contact = 0;
         if (mode == 0) {
             height = (s16)packed;
-            if ((s32)(func_150ADA20() & 0xFF) < 0x40) {
+            if ((s32)(randomU32() & 0xFF) < 0x40) {
                 y = height;
                 func_15171D4C((f32)arg0->x, (f32)y, (f32)arg0->z,
                     0xA, 0, 0x13, 0.0f, 0, 0x32, 0xF, 0x100, 0,
                     arg0->owner, arg0->kind);
             }
-            if ((s32)(func_150ADA20() & 0xFF) < 0xF) {
-                func_150ADA20();
+            if ((s32)(randomU32() & 0xFF) < 0xF) {
+                randomU32();
                 func_10010F88(0x70, 0x1388, 0, 0, 0, arg0->x, height, arg0->z, 0x1F4, 0x7D0);
             }
         }

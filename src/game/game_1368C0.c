@@ -58,7 +58,7 @@ void *func_15109410(void *arg0, s16 arg1, s8 arg2, s8 arg3,
 
 void matrixTransformOffset(f32 *, f32 *, s32);
 s32 vec3Normalize(void *, void *, f32 *, f32 *);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern void (*D_80088C60[])(void *);
 extern void (*D_80088C64[])(void *, Vec3f *,
     Vec3f *, Vec3f *,
@@ -96,7 +96,7 @@ void func_151094FC(void *arg0) {
             savedSource = source;
             do {
                 index = 0;
-                remaining = func_150ADA68();
+                remaining = randomUnitFloat();
                 remaining = D_800A2504.total * remaining;
                 source = D_800A2504.weights;
                 while (*(f32 *)source < remaining) {
@@ -104,7 +104,7 @@ void func_151094FC(void *arg0) {
                     index++;
                     source = (u8 *)source + 4;
                 }
-                remaining = func_150ADA68();
+                remaining = randomUnitFloat();
                 offset = index * 0xC;
                 segment = (Vec3f *)((u8 *)D_800A24B0 + offset);
                 local.x = ((segment[1].x - segment->x) * remaining) + segment->x;
@@ -115,7 +115,7 @@ void func_151094FC(void *arg0) {
                 matrixTransformOffset(&segment->x, &first.x, transform);
                 matrixTransformOffset(&segment[1].x, &second.x, transform);
                 matrixTransformOffset((f32 *)((u8 *)D_800A2520 + offset), &third.x, transform);
-                remaining = func_150ADA68();
+                remaining = randomUnitFloat();
                 direction.x = (((third.x - second.x) * remaining) + second.x) - first.x;
                 direction.y = (((third.y - second.y) * remaining) + second.y) - first.y;
                 direction.z = (((third.z - second.z) * remaining) + second.z) - first.z;
@@ -206,7 +206,7 @@ typedef struct Game1368C0EmitterOwner {
 
 void *func_15130374(s32, u8, s32, u8, s32);
 void func_15152B38(void *, u8, s32);
-f32 func_150ADA68();
+f32 randomUnitFloat();
 extern f32 D_800A2634;
 extern f32 D_800A2638;
 extern f32 D_800A263C;
@@ -223,12 +223,12 @@ void func_15109848(Game1368C0EmitterOwner *arg0, Vec3f *arg1,
     s32 flag80;
     s32 flag40;
 
-    speed = (func_150ADA68() * D_800A2634 + D_800A2638) * D_800A263C;
+    speed = (randomUnitFloat() * D_800A2634 + D_800A2638) * D_800A263C;
     spawn.field1D = 0x2B;
     spawn.field8 = 0x4401;
     spawn.field0 = 0x200005;
     spawn.field4 = 0x20000;
-    spawn.fieldA = (func_150ADA20() & 0xF) + 0xA;
+    spawn.fieldA = (randomU32() & 0xF) + 0xA;
     spawn.fieldC = 0;
     spawn.field10 = 0;
     spawn.colors14[0] = 0xFF;
@@ -240,7 +240,7 @@ void func_15109848(Game1368C0EmitterOwner *arg0, Vec3f *arg1,
     spawn.colors14[6] = 0xFF;
     spawn.colors14[7] = 0xFF;
     spawn.colors14[8] = 0xFF;
-    spawn.field28 = spawn.field2C = func_150ADA68() * 25.0f + 35.0f;
+    spawn.field28 = spawn.field2C = randomUnitFloat() * 25.0f + 35.0f;
     spawn.position30 = *arg1;
     spawn.field3C = 0.0f;
     spawn.field40 = 0.0f;
@@ -253,12 +253,12 @@ void func_15109848(Game1368C0EmitterOwner *arg0, Vec3f *arg1,
     spawn.field22 = 1;
     spawn.field54 = 0.0f;
     spawn.field24 = 1.0f;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         flag40 = 0x40;
     } else {
         flag40 = 0;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         flag80 = 0x80;
     } else {
         flag80 = 0;
@@ -357,15 +357,15 @@ void func_15109C20(Game1368C0BurstOwner *arg0, Vec3f *arg1,
     Game1368C0Burst burst;
 
     parent = arg0->parent;
-    speed = (func_150ADA68() * D_800A2650 + D_800A2654) * D_800A2658;
+    speed = (randomUnitFloat() * D_800A2650 + D_800A2654) * D_800A2658;
     burst.first = 1.0f;
     burst.second = 1.0f;
-    size = (func_150ADA68() * D_800A265C + D_800A2660) * D_800A2664;
+    size = (randomUnitFloat() * D_800A265C + D_800A2660) * D_800A2664;
     burst.width = size;
     burst.height = size;
-    burst.angles.x = func_150ADA68() * 360.0f;
-    burst.angles.y = func_150ADA68() * 360.0f;
-    burst.angles.z = func_150ADA68() * 360.0f;
+    burst.angles.x = randomUnitFloat() * 360.0f;
+    burst.angles.y = randomUnitFloat() * 360.0f;
+    burst.angles.z = randomUnitFloat() * 360.0f;
     burst.scale.x = 1.0f;
     burst.scale.y = 1.0f;
     burst.scale.z = 1.0f;
@@ -373,13 +373,13 @@ void func_15109C20(Game1368C0BurstOwner *arg0, Vec3f *arg1,
     burst.velocity.x = arg5->x * speed;
     burst.velocity.y = arg5->y * speed;
     burst.velocity.z = arg5->z * speed;
-    burst.acceleration.x = (func_150ADA68() * D_800A2668 + D_800A266C) * D_800A2670;
+    burst.acceleration.x = (randomUnitFloat() * D_800A2668 + D_800A266C) * D_800A2670;
     burst.acceleration.y = 0.0f;
-    burst.acceleration.z = (func_150ADA68() * D_800A2674 + D_800A2678) * D_800A267C;
-    burst.scalar4C = (func_150ADA68() * 124.0f + -231.0f) * D_800A2680;
+    burst.acceleration.z = (randomUnitFloat() * D_800A2674 + D_800A2678) * D_800A267C;
+    burst.scalar4C = (randomUnitFloat() * 124.0f + -231.0f) * D_800A2680;
     burst.flags = 0x29E8;
-    burst.life = ((u32)func_150ADA20() % 15U) + 20;
-    if (func_150ADA20() & 1) burst.kind = 0x23;
+    burst.life = ((u32)randomU32() % 15U) + 20;
+    if (randomU32() & 1) burst.kind = 0x23;
     else burst.kind = 0x24;
     burst.byte58 = 0;
     burst.word5C = 0;
@@ -475,7 +475,7 @@ void func_15109FB8(u8 *arg0) {
             do {
                 index = 0;
                 func_1511490C(matrix, state->source);
-                remaining = func_150ADA68();
+                remaining = randomUnitFloat();
                 remaining = D_800A2504.total * remaining;
                 weight = D_800A2504.weights;
                 while (*weight < remaining) {
@@ -483,7 +483,7 @@ void func_15109FB8(u8 *arg0) {
                     index++;
                     weight++;
                 }
-                random = func_150ADA68();
+                random = randomUnitFloat();
                 offset = index * 0xC;
                 segment = (Vec3f *)((u8 *)D_800A2568 + offset);
                 x = segment->x;
@@ -500,7 +500,7 @@ void func_15109FB8(u8 *arg0) {
                 thirdPoint = (Vec3f *)((u8 *)D_800A25BC + offset);
                 matrixTransformPoint(matrix, thirdPoint->x, thirdPoint->y, thirdPoint->z,
                     &third.x, &third.y, &third.z);
-                random = func_150ADA68();
+                random = randomUnitFloat();
                 direction.x = (((third.x - second.x) * random) + second.x) - first.x;
                 direction.y = (((third.y - second.y) * random) + second.y) - first.y;
                 direction.z = (((third.z - second.z) * random) + second.z) - first.z;
@@ -580,7 +580,7 @@ void func_1510A40C(u8 *arg0) {
         *(s16 *)(arg0 + 0xE) = -1;
         return;
     }
-    state->zero += (state->value_1 + func_150ADA68() * state->value_2) * frameDelta;
+    state->zero += (state->value_1 + randomUnitFloat() * state->value_2) * frameDelta;
     if (state->zero > 1.0f && *(s32 *)(source + 0x1D4) != 0) {
         transform = *(s32 *)(source + 0x1D4) + 0x240;
         matrixTransformOffset(&D_800A2604.x, &origins[0].x, transform);
@@ -626,20 +626,20 @@ void func_1510A40C(u8 *arg0) {
         spawn.field54 = 0.0f;
         packet = &spawn;
         do {
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 spawn.field58 |= 0x40;
             } else {
                 spawn.field58 &= ~0x40;
             }
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 spawn.field58 |= 0x80;
             } else {
                 spawn.field58 &= ~0x80;
             }
-            index = func_150ADA20() & 1;
-            speed = (func_150ADA68() * 203.0f + 96.0f) * 0.001f;
-            spawn.fieldA = (func_150ADA20() & 0xF) + 0x14;
-            spawn.field28 = spawn.field2C = func_150ADA68() * 60.0f + 60.0f;
+            index = randomU32() & 1;
+            speed = (randomUnitFloat() * 203.0f + 96.0f) * 0.001f;
+            spawn.fieldA = (randomU32() & 0xF) + 0x14;
+            spawn.field28 = spawn.field2C = randomUnitFloat() * 60.0f + 60.0f;
             spawn.position30 = origins[index];
             spawn.field48 = directions[index].x * speed;
             spawn.field4C = directions[index].y * speed;

@@ -304,7 +304,7 @@ typedef struct Game141F78Packet {
 
 void *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32,
                      u8, u8, s32, s32, s32, u8, s32);
-f32 func_150ADA68();
+f32 randomUnitFloat();
 
 void func_15141F78(u8 effectKind, void *hit, f32 sizeScale, u8 angle,
                    void *position, u8 surfaceType) {
@@ -314,10 +314,10 @@ void func_15141F78(u8 effectKind, void *hit, f32 sizeScale, u8 angle,
     packet.kind = effectKind;
     packet.zero7 = 0;
     packet.code = 0x6F701;
-    packet.value = (func_150ADA20() % 61U) + 0x64;
+    packet.value = (randomU32() % 61U) + 0x64;
     packet.zero8 = 0;
     packet.zeroC = 0;
-    packet.color[0] = (func_150ADA20() & 0x7F) + 0x80;
+    packet.color[0] = (randomU32() & 0x7F) + 0x80;
     packet.color[1] = 0xFF;
     packet.color[2] = 0xFF;
     packet.color[3] = 0xFF;
@@ -330,7 +330,7 @@ void func_15141F78(u8 effectKind, void *hit, f32 sizeScale, u8 angle,
     packet.owner = *(s32 *)((u8 *)hit + 0x18);
     packet.size = 0x28;
     packet.count = 6;
-    scale = ((func_150ADA68() * 5.0f) + 10.0f) * sizeScale;
+    scale = ((randomUnitFloat() * 5.0f) + 10.0f) * sizeScale;
     func_1513C650((s32)&packet, 0, 0, (s32)((u8 *)hit + 4),
                    *(f32 *)position, *(f32 *)hit, *(f32 *)((u8 *)position + 8),
                    scale, scale, angle, surfaceType == 2 ? 1 : 0, 3, 1, 0, 0xFF, 1);
@@ -598,7 +598,7 @@ extern u8 D_8008A160[];
 void func_151429E0(u8 palette, u8 *outRed, u8 *outGreen, u8 *outBlue) {
     u8 *entry;
 
-    entry = ((func_150ADA20() & 3) * 3) + (palette * 0xC) + D_8008A160;
+    entry = ((randomU32() & 3) * 3) + (palette * 0xC) + D_8008A160;
     *outRed = entry[0];
     *outGreen = entry[1];
     *outBlue = entry[2];
@@ -853,8 +853,8 @@ void func_151432BC(Game16EE20Region *emitter, f32 *outX, f32 *outZ, f32 *outTop,
             angle = emitter->rotation * D_800A5644;
             cosine = byteAngleSin(angle - 0x40);
             sine = byteAngleSin(angle);
-            offsetX = func_150ADA68() * (2.0f * emitter->radiusX) + -emitter->radiusX;
-            offsetZ = func_150ADA68() * (2.0f * emitter->radiusZ) + -emitter->radiusZ;
+            offsetX = randomUnitFloat() * (2.0f * emitter->radiusX) + -emitter->radiusX;
+            offsetZ = randomUnitFloat() * (2.0f * emitter->radiusZ) + -emitter->radiusZ;
             *outX = emitter->x + (offsetX * sine + offsetZ * cosine);
             *outZ = emitter->z + (offsetZ * sine - offsetX * cosine);
             *outTop = emitter->y + emitter->height;
@@ -868,10 +868,10 @@ void func_151432BC(Game16EE20Region *emitter, f32 *outX, f32 *outZ, f32 *outTop,
             f32 sine;
             f32 radius;
 
-            angle = func_150ADA20() & 0xFF;
+            angle = randomU32() & 0xFF;
             cosine = byteAngleSin(angle - 0x40);
             sine = byteAngleSin(angle);
-            radius = func_150ADA68() * emitter->radiusX;
+            radius = randomUnitFloat() * emitter->radiusX;
             *outX = emitter->x + radius * sine;
             *outZ = emitter->z - radius * cosine;
             *outTop = emitter->y + emitter->height;
@@ -885,10 +885,10 @@ void func_151432BC(Game16EE20Region *emitter, f32 *outX, f32 *outZ, f32 *outTop,
             f32 sine;
             f32 radius;
 
-            angle = func_150ADA20() & 0xFF;
+            angle = randomU32() & 0xFF;
             cosine = byteAngleSin(angle - 0x40);
             sine = byteAngleSin(angle);
-            radius = func_150ADA68() * emitter->radiusX;
+            radius = randomUnitFloat() * emitter->radiusX;
             *outX = emitter->x + radius * sine;
             *outZ = emitter->z - radius * cosine;
             *outTop = emitter->y + emitter->height;
@@ -1222,8 +1222,8 @@ u8 func_15143E94(s32 cameraMode, s32 flagId) {
 
                 func_1512D748(D_800BE9E8 * 0x9A0 + (u8 *)cameras, cameraMode, 1);
                 packet.type = 1;
-                packet.lifetime = (func_150ADA20() & 0xF) + 0x14;
-                packet.size = (func_150ADA20() & 3) + 4;
+                packet.lifetime = (randomU32() & 0xF) + 0x14;
+                packet.size = (randomU32() & 3) + 4;
                 packet.negative = -1;
                 packet.one = 1;
                 func_151D8868(&packet, 0, 0xFF, 0);
@@ -1497,9 +1497,9 @@ void func_1514470C(Game16EE20Region *region, f32 *out) {
             f32 savedX;
             f32 rotatedZ;
 
-            x = func_150ADA68() * (2.0f * radiusX) - radiusX;
-            y = func_150ADA68() * height;
-            z = func_150ADA68() * (2.0f * radiusZ) - radiusZ;
+            x = randomUnitFloat() * (2.0f * radiusX) - radiusX;
+            y = randomUnitFloat() * height;
+            z = randomUnitFloat() * (2.0f * radiusZ) - radiusZ;
             savedX = x;
             mixed = y * cosineX + z * sineX;
             x = x * cosineZ + mixed * sineZ;
@@ -1520,10 +1520,10 @@ void func_1514470C(Game16EE20Region *region, f32 *out) {
             f32 radius;
             u8 angle;
 
-            radius = func_150ADA68() * radiusX;
-            angle = func_150ADA20() & 0xFF;
+            radius = randomUnitFloat() * radiusX;
+            angle = randomU32() & 0xFF;
             x = byteAngleSin(angle - 0x40) * radius;
-            y = func_150ADA68() * height;
+            y = randomUnitFloat() * height;
             z = byteAngleSin(angle) * radius;
             savedX = x;
             mixed = y * cosineX + z * sineX;
@@ -1538,8 +1538,8 @@ void func_1514470C(Game16EE20Region *region, f32 *out) {
         {
             Vec3f offset;
 
-            func_151436B4(func_150ADA68() * 6.2831855f, func_150ADA68() * 6.2831855f,
-                          func_150ADA68() * radiusX, &offset.x);
+            func_151436B4(randomUnitFloat() * 6.2831855f, randomUnitFloat() * 6.2831855f,
+                          randomUnitFloat() * radiusX, &offset.x);
             out[0] = region->x + offset.x;
             out[1] = region->y + offset.y;
             out[2] = region->z + offset.z;
@@ -2416,18 +2416,18 @@ s32 func_1514672C(struct17 *vec) {
         return 1;
     }
 }
-f32 func_150ADA68();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 extern f32 frameDelta;
 
 void func_151467A4(f32 *timer, f32 maxDelay, f32 *target, f32 rangeMin, f32 rangeMid, f32 rangeMax, f32 rate, f32 *current) {
 
     *timer -= frameDelta;
     if (*timer < 0.0f) {
-        *timer = func_150ADA68() * maxDelay;
-        if (func_150ADA20(timer) & 3) {
-            *target = (func_150ADA68() * (rangeMid - rangeMin)) + rangeMin;
+        *timer = randomUnitFloat() * maxDelay;
+        if (randomU32(timer) & 3) {
+            *target = (randomUnitFloat() * (rangeMid - rangeMin)) + rangeMin;
         } else {
-            *target = (func_150ADA68() * (rangeMax - rangeMid)) + rangeMid;
+            *target = (randomUnitFloat() * (rangeMax - rangeMid)) + rangeMid;
         }
     }
     *current = (*target - *current) * rate + *current;

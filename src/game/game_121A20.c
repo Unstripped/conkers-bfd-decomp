@@ -52,7 +52,7 @@ typedef struct {
     u8 flags;
 } Game121A20Motion;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
@@ -75,14 +75,14 @@ void func_150F4570(Vec3f *arg0, Vec3f *arg1, u8 arg2,
         motion.flags = (arg6 != 0 ? 1 : 0) | (arg7 != 0 ? 2 : 0);
         motion.duration = length * arg4;
         motion.position = *arg0;
-        motion.angle = func_150ADA68() * 6.2831855f;
-        motion.rate = func_150ADA68() * 0.2f + 0.080000006f;
-        if (func_150ADA20() & 1) {
+        motion.angle = randomUnitFloat() * 6.2831855f;
+        motion.rate = randomUnitFloat() * 0.2f + 0.080000006f;
+        if (randomU32() & 1) {
             motion.rate = -motion.rate;
         }
-        motion.radius = func_150ADA68() * 21.0f + 13.0f;
+        motion.radius = randomUnitFloat() * 21.0f + 13.0f;
         {
-            f32 angle = func_150ADA68() * 6.2831855f;
+            f32 angle = randomUnitFloat() * 6.2831855f;
             motion.cosine = func_15047C00(angle);
             motion.sine = func_15047D60(angle);
         }
@@ -90,9 +90,9 @@ void func_150F4570(Vec3f *arg0, Vec3f *arg1, u8 arg2,
         descriptor.field04 = 1.0f;
         descriptor.field0C = arg5;
         descriptor.field08 = arg5;
-        descriptor.angles.x = func_150ADA68() * 360.0f;
-        descriptor.angles.y = func_150ADA68() * 360.0f;
-        descriptor.angles.z = func_150ADA68() * 360.0f;
+        descriptor.angles.x = randomUnitFloat() * 360.0f;
+        descriptor.angles.y = randomUnitFloat() * 360.0f;
+        descriptor.angles.z = randomUnitFloat() * 360.0f;
         descriptor.scale.x = 1.0f;
         descriptor.scale.y = 1.0f;
         descriptor.scale.z = 1.0f;
@@ -100,9 +100,9 @@ void func_150F4570(Vec3f *arg0, Vec3f *arg1, u8 arg2,
         descriptor.velocity.x = direction.x * arg3;
         descriptor.velocity.y = direction.y * arg3;
         descriptor.velocity.z = direction.z * arg3;
-        descriptor.field40 = func_150ADA68() * 21.903002f + -10.951501f;
+        descriptor.field40 = randomUnitFloat() * 21.903002f + -10.951501f;
         descriptor.field44 = 0.0f;
-        descriptor.field48 = func_150ADA68() * 21.903002f + -10.951501f;
+        descriptor.field48 = randomUnitFloat() * 21.903002f + -10.951501f;
         descriptor.flags = 0x14900;
         descriptor.lifetime = 0x12C;
         descriptor.kind = arg2;
@@ -209,7 +209,7 @@ s32 func_150F4A38(GameF4A38Actor *arg0) {
                          (s16) (s32) arg0->position.y, (s16) (s32) arg0->position.z);
         } else if (distance < 200.0f) {
             handle = func_10010F88(arg0->sound & 0xFFFF,
-                (u16) ((func_150ADA20() & 0x3FFF) + 0x4000), 0, 0, -1,
+                (u16) ((randomU32() & 0x3FFF) + 0x4000), 0, 0, -1,
                 (s32) arg0->position.x, (s32) arg0->position.y, (s32) arg0->position.z,
                 10000, 20000);
             arg0->sound |= handle << 16;
@@ -281,31 +281,31 @@ void func_150F4DEC(u8 *arg0) {
 
     state = (GameF4DECState *)(arg0 + 0x28);
     if (state->callback != -1 && D_80088B38[state->callback]() == 0) return;
-    state->pending += (0.051000003f + func_150ADA68() * 0.15300001f) * frameDelta;
+    state->pending += (0.051000003f + randomUnitFloat() * 0.15300001f) * frameDelta;
     if (state->pending > 1.0f) {
         camera = (Vec3f *)func_15144B34(state->owner[0x23D]);
         base = (*(f32 *)(state->owner + 0x380) + 180.0f) * 0.7111111f;
         do {
-            yawRadiusToXZOffset(base + 0x15, func_150ADA68() * 381 + 254.0f, &first.x, &first.z);
-            first.y = func_150ADA68() * 212.0f + -133.0f;
+            yawRadiusToXZOffset(base + 0x15, randomUnitFloat() * 381 + 254.0f, &first.x, &first.z);
+            first.y = randomUnitFloat() * 212.0f + -133.0f;
             first.x += camera->x;
             first.y += camera->y;
             first.z += camera->z;
-            yawRadiusToXZOffset(base - 0x15, func_150ADA68() * 381 + 254.0f, &second.x, &second.z);
-            second.y = func_150ADA68() * 212.0f + -133.0f;
+            yawRadiusToXZOffset(base - 0x15, randomUnitFloat() * 381 + 254.0f, &second.x, &second.z);
+            second.y = randomUnitFloat() * 212.0f + -133.0f;
             second.x += camera->x;
             second.y += camera->y;
             second.z += camera->z;
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 swap = first;
                 first = second;
                 second = swap;
             }
             choices = &D_80088B20[state->group];
-            index = ((u32)func_150ADA20() % choices->count) & 0xFF;
-            duration = func_150ADA68() * 10.0f + 5.0f;
+            index = ((u32)randomU32() % choices->count) & 0xFF;
+            duration = randomUnitFloat() * 10.0f + 5.0f;
             func_150F4570(&first, &second, choices->kinds[index * 2 + 1], duration, 1.0f / duration,
-                         choices->scales[index] * (func_150ADA68() * 0.075f + 0.075f),
+                         choices->scales[index] * (randomUnitFloat() * 0.075f + 0.075f),
                          0, 0, arg0[0xC], arg0[1]);
             state->pending -= 1.0f;
         } while (state->pending > 1.0f);

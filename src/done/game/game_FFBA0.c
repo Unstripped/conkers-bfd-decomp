@@ -24,23 +24,23 @@ void func_150D26F0(u8 *arg0) {
     if (arg0[0x78] & 1) {
         if ((state->countdown -= frameTicks) < 0) {
             func_150D278C(state->arg, state->data, arg0[0xC], arg0[1]);
-            state->countdown = state->baseDelay + (func_150ADA20() % (u32)(state->delayRange + 1));
+            state->countdown = state->baseDelay + (randomU32() % (u32)(state->delayRange + 1));
         }
     }
 }
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 void func_150D278C(s32 arg0, void *arg1, u8 arg2, s32 arg3) {
     u8 packet[0x60];
     u8 *object;
 
     *(s32 *)(packet + 0) = arg0;
-    *(f32 *)(packet + 4) = (2.0f * func_150ADA68()) * 3.1415927f;
-    *(f32 *)(packet + 8) = (func_150ADA68() * 0.4f) + 0.3f;
+    *(f32 *)(packet + 4) = (2.0f * randomUnitFloat()) * 3.1415927f;
+    *(f32 *)(packet + 8) = (randomUnitFloat() * 0.4f) + 0.3f;
     *(f32 *)(packet + 0xC) = 1.0f / *(f32 *)(packet + 8);
-    *(f32 *)(packet + 0x10) = (func_150ADA68() * 0.13000001f) + 0.3f;
-    if (func_150ADA20() & 1) {
+    *(f32 *)(packet + 0x10) = (randomUnitFloat() * 0.13000001f) + 0.3f;
+    if (randomU32() & 1) {
         *(f32 *)(packet + 0x10) = -*(f32 *)(packet + 0x10);
     }
     *(f32 *)(packet + 0x14) = 0.0f;
@@ -49,12 +49,12 @@ void func_150D278C(s32 arg0, void *arg1, u8 arg2, s32 arg3) {
     {
         const u8 choices[9] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00 };
 
-        object = (u8 *)choices + (((func_150ADA20() % 3U) & 0xFF) * 3);
+        object = (u8 *)choices + (((randomU32() % 3U) & 0xFF) * 3);
         packet[0x5C] = object[0];
         packet[0x5D] = object[1];
         packet[0x5E] = object[2];
     }
-    object = effectTimedCreate((s16)((func_150ADA20() % 101U) + 0x64), -1,
+    object = effectTimedCreate((s16)((randomU32() % 101U) + 0x64), -1,
                            0x32, -1, 1, 0, 0x60, arg2, arg3);
     if (object != 0) {
         func_10022EC0(object + 0x28, packet, 0x60);
@@ -167,14 +167,14 @@ void func_150D2924(u8 *arg0) {
                 point[1] = record[4];
                 matrixTransformPoint(emitter->matrix, point[0], point[1], point[2],
                               &spawn.field28.x, &spawn.field28.y, &spawn.field28.z);
-                spawn.field14 = func_150ADA68() * 25.0f + 50.0f;
-                spark.field0 = spark.field8 = func_150ADA68() * 1024.0f + -2560.0f + 2048.0f;
-                spark.fieldC = func_150ADA68() * 1024.0f + 1536.0f + 2048.0f;
+                spawn.field14 = randomUnitFloat() * 25.0f + 50.0f;
+                spark.field0 = spark.field8 = randomUnitFloat() * 1024.0f + -2560.0f + 2048.0f;
+                spark.fieldC = randomUnitFloat() * 1024.0f + 1536.0f + 2048.0f;
                 spark.field4 = spark.fieldC;
-                spark.field10 = func_150ADA68() * 768.0f + 768.0f;
-                spark.field14 = func_150ADA68() * 768.0f + 768.0f;
-                spark.field20 = (func_150ADA68() * 80.0f + 50.0f) * 0.001f;
-                spark.field24 = (func_150ADA68() * 80.0f + 50.0f) * 0.001f;
+                spark.field10 = randomUnitFloat() * 768.0f + 768.0f;
+                spark.field14 = randomUnitFloat() * 768.0f + 768.0f;
+                spark.field20 = (randomUnitFloat() * 80.0f + 50.0f) * 0.001f;
+                spark.field24 = (randomUnitFloat() * 80.0f + 50.0f) * 0.001f;
                 spawn.field44 = spark.field2C * spark.field28;
                 result = func_1513D2F0(&spawn, &defaultVertexColors, 0, 0x26, 0, 0x1F, 0, 0, 0, 0x30,
                                        arg0[0xC], arg0[1]);

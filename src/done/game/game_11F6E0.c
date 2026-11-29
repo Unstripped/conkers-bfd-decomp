@@ -20,7 +20,7 @@ void func_150F2230(void *arg0, u8 arg1, s32 arg2) {
     vector[0] = 0.0f;
     vector[1] = 0.0f;
     vector[2] = 0.0f;
-    yawRadiusToXZOffset((s16)(func_150ADA20() & 0xFF), 100.0f,
+    yawRadiusToXZOffset((s16)(randomU32() & 0xFF), 100.0f,
                   &vector[0], &vector[2]);
     matrixTransformOffset(&vector[0], &transformed[0],
                   *(s32 *)((u8 *)arg0 + 0x1D4) + 0x4C0);

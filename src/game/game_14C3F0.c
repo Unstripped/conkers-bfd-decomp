@@ -263,7 +263,7 @@ void func_1511F788(void *arg0) {
     limit = *(s32 *)((u8 *)arg0 + 0x3C);
     limit = limit * 60 / 60;
     if (D_800BE9B4 != 0) {
-        *(s32 *)((u8 *)arg0 + 0x7C) = func_150ADA20() & 0xFFFF;
+        *(s32 *)((u8 *)arg0 + 0x7C) = randomU32() & 0xFFFF;
     }
     angle = (f32)*(s32 *)((u8 *)arg0 + 0x7C) * 0.005493164f;
     bob = func_15047C00(angle) * 25.0f;

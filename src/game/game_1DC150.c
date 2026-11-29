@@ -30,7 +30,7 @@ typedef struct {
 typedef struct { u8 pad00[0x14]; Vec3f position; } Game1DC150Actor;
 void collisionHitFromState(void *, void *);
 s32 collisionFindGround(void *, u16, f32, void *);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void particleBurstEmit(s16 *, void *, void *, s32, s32);
 void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 void *func_15136698(f32, f32, u8, u8, s16, void *, void *, u8, u8, u8, s32);
@@ -83,24 +83,24 @@ void func_151AECA0(Game1DC150Actor *arg0, s32 arg1, s32 arg2) {
     params.values[5] = D_800A9DB8;
     params.scale = 0.5f;
     particleBurstEmit(angles, &params, &hit, 255, 1);
-    count = (func_150ADA20() % 6U) + 7;
+    count = (randomU32() % 6U) + 7;
     top.y = arg0->position.y + 100.0f;
     if (count != 0) {
         do {
-            angle = func_150ADA20();
-            yawRadiusToXZOffset((s16) (angle & 255), func_150ADA68() * 59.0f + 90.0f, &point.x, &point.z);
+            angle = randomU32();
+            yawRadiusToXZOffset((s16) (angle & 255), randomUnitFloat() * 59.0f + 90.0f, &point.x, &point.z);
             point.x += arg0->position.x;
             top.x = point.x;
             point.z += arg0->position.z;
             top.z = point.z;
             if (collisionFindGround(&top, 0, arg0->position.y - 500.0f, &hit) == 0 || hit.kind == 3) return;
             point.y = hit.height + 10.0f;
-            if (func_150ADA20() & 1) {
-                randomA = func_150ADA68();
-                func_151D9B8C(0, randomA * 4.5f + 15.0f, (u32) (func_150ADA68() * 100.0f + 155.0f) & 255, (s32) hit.vertices, &point.x, 100, 0, 1, 0, channel, arg2);
+            if (randomU32() & 1) {
+                randomA = randomUnitFloat();
+                func_151D9B8C(0, randomA * 4.5f + 15.0f, (u32) (randomUnitFloat() * 100.0f + 155.0f) & 255, (s32) hit.vertices, &point.x, 100, 0, 1, 0, channel, arg2);
             } else {
-                randomA = func_150ADA68();
-                func_151DAB58(0, randomA * D_800A9DBC + D_800A9DC0, (u32) (func_150ADA68() * 100.0f + 155.0f) & 255, &point.x, 1, (u8) channel, arg2);
+                randomA = randomUnitFloat();
+                func_151DAB58(0, randomA * D_800A9DBC + D_800A9DC0, (u32) (randomUnitFloat() * 100.0f + 155.0f) & 255, &point.x, 1, (u8) channel, arg2);
             }
             count--;
         } while (count != 0);
@@ -113,11 +113,11 @@ void func_151AECA0(Game1DC150Actor *arg0, s32 arg1, s32 arg2) {
     centerTop.z = center.z;
     if (collisionFindGround(&centerTop, 0, center.y - 500.0f, &hit) != 0 && hit.kind != 3) {
         center.y = hit.height + 10.0f;
-        randomA = func_150ADA68();
-        randomB = func_150ADA68();
-        colorA = func_150ADA20();
-        colorB = func_150ADA20();
-        func_15136698((randomA * 30.0f + 90.0f) * D_800A9DC4, (randomB * 103.0f + 103.0f) * D_800A9DC8, ((colorA % 101U) + 155) & 255, ((colorB % 101U) + 100) & 255, (func_150ADA20() % 56U) + 70, hit.vertices, &center, 0, 1, channel, arg2);
+        randomA = randomUnitFloat();
+        randomB = randomUnitFloat();
+        colorA = randomU32();
+        colorB = randomU32();
+        func_15136698((randomA * 30.0f + 90.0f) * D_800A9DC4, (randomB * 103.0f + 103.0f) * D_800A9DC8, ((colorA % 101U) + 155) & 255, ((colorB % 101U) + 100) & 255, (randomU32() % 56U) + 70, hit.vertices, &center, 0, 1, channel, arg2);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151AECA0 */

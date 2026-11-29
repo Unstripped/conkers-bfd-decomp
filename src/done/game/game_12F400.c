@@ -80,7 +80,7 @@ typedef struct Game12F400Animation {
 } Game12F400Animation;
 
 f32 wrapAngle(f32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 frameDelta;
 
 s32 func_151022AC(u8 *arg0) {
@@ -101,20 +101,20 @@ s32 func_151022AC(u8 *arg0) {
     }
     state->timer -= frameDelta;
     if (state->timer < 0.0f) {
-        state->timer = func_150ADA68() * state->timerRange;
-        state->targetVelocity = func_150ADA68() * (2.0f * state->velocityRange) - state->velocityRange;
+        state->timer = randomUnitFloat() * state->timerRange;
+        state->targetVelocity = randomUnitFloat() * (2.0f * state->velocityRange) - state->velocityRange;
     }
     state->velocity += (state->targetVelocity - state->velocity) * state->velocityBlend;
     state->field38 += (state->field3C - state->field38) * state->field40;
     if (state->linked28 != NULL) {
         scaleLink = state->linked28;
         *(f32 *)(scaleLink + 0x2C) = *(f32 *)(scaleLink + 0x30) =
-            (func_150ADA68() * 0.2f + 0.4f) * state->field38;
+            (randomUnitFloat() * 0.2f + 0.4f) * state->field38;
     }
     state->alphaTimer -= frameDelta;
     if (state->alphaTimer < 0.0f) {
-        state->alphaTimer = func_150ADA68() * state->alphaTimerRange;
-        state->targetAlpha = func_150ADA68() * state->alphaRange + state->alphaBase;
+        state->alphaTimer = randomUnitFloat() * state->alphaTimerRange;
+        state->targetAlpha = randomUnitFloat() * state->alphaRange + state->alphaBase;
     }
     state->alpha += (state->targetAlpha - state->alpha) * state->alphaBlend;
     arg0[0x5C] = state->alpha;
@@ -126,11 +126,11 @@ s32 func_151022AC(u8 *arg0) {
     }
     if (state->linked2C != NULL) {
         particleLink = state->linked2C;
-        (*(u8 **)(particleLink + 0x14))[0x2F] = (func_150ADA20() & 3) + 2;
+        (*(u8 **)(particleLink + 0x14))[0x2F] = (randomU32() & 3) + 2;
     }
     if (state->linked34 != NULL) {
         child = (Game12F400Animation *)state->linked34;
-        child->field38 = child->field3C = func_150ADA68() * 10.0f + 120.0f;
+        child->field38 = child->field3C = randomUnitFloat() * 10.0f + 120.0f;
     }
     return 1;
 }

@@ -299,7 +299,7 @@ typedef struct Game1897A0EmitterOwner {
 
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_15152B38(void *, u8, s32);
-f32 func_150ADA68();
+f32 randomUnitFloat();
 extern Game1897A0EmitterSettings D_800A64A0[];
 
 void func_1515D130(Game1897A0EmitterOwner *arg0) {
@@ -310,7 +310,7 @@ void func_1515D130(Game1897A0EmitterOwner *arg0) {
 
     settings = &D_800A64A0[arg0->state28.selector];
     state = &arg0->state28;
-    state->accumulator += settings->field0 + func_150ADA68() * settings->field4;
+    state->accumulator += settings->field0 + randomUnitFloat() * settings->field4;
     if (state->accumulator > 1.0f) {
         do {
             descriptor.field0 = settings->field8;
@@ -362,9 +362,9 @@ void func_1515D130(Game1897A0EmitterOwner *arg0) {
             descriptor.field6C = settings->field3C;
             descriptor.fields70[0] = -1;
             descriptor.fields70[1] = 0;
-            random = func_150ADA20();
+            random = randomU32();
             yawPitchRadiusToVector((s16)(random & 0xFF),
-                         (s16)(0x40 - (func_150ADA20() & 0x7F)),
+                         (s16)(0x40 - (randomU32() & 0x7F)),
                          (f32)state->origin[3], &descriptor.position8);
             descriptor.position8.x += (f32)state->origin[0];
             descriptor.position8.y += (f32)state->origin[1];

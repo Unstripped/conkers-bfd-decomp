@@ -18,7 +18,7 @@ void func_150B2494(void *arg0, s32 arg1, s32 arg2) {
     position[1] = *(f32 *)((u8 *)arg0 + 0x180);
     position[2] = *(f32 *)((u8 *)arg0 + 0x1C);
     func_1514C678(position[0], position[1], position[2], 135.0f,
-                  0, 0xFF, (func_150ADA20() % 15U) + 0x1B,
+                  0, 0xFF, (randomU32() % 15U) + 0x1B,
                   7, 0, 0.0f, 0, 0xFF);
     func_151D5404(position, 1502.0f, 3000.0f, 0.00033333333f,
                   0xC, 0xF, 0xFF, 0);
@@ -26,7 +26,7 @@ void func_150B2494(void *arg0, s32 arg1, s32 arg2) {
 }
 void func_151429E0(u8, u8 *, u8 *, u8 *);
 void streakSpawn(s32, u8, s32, u8, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_8009F900;
 extern f32 D_8009F904;
 extern f32 D_8009F908;
@@ -62,7 +62,7 @@ s32 func_150B2570(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
 
     directionCos = byteAngleSin((u8)(arg8 - 0x40));
     directionSin = byteAngleSin((u8)arg8);
-    angle = (func_150ADA20() % 21U) - 0x1E;
+    angle = (randomU32() % 21U) - 0x1E;
     pitchCos = byteAngleSin((u8)(angle - 0x40));
     scale = byteAngleSin((u8)angle);
     scale = 10.0f * scale;
@@ -72,15 +72,15 @@ s32 func_150B2570(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     particle.velocity[0] = scale * directionCos;
     particle.velocity[1] = -10.0f * pitchCos;
     particle.velocity[2] = scale * directionSin;
-    particle.start = func_150ADA68() * D_8009F900 + D_8009F904;
-    particle.end = func_150ADA68() * D_8009F908 + D_8009F90C;
+    particle.start = randomUnitFloat() * D_8009F900 + D_8009F904;
+    particle.end = randomUnitFloat() * D_8009F908 + D_8009F90C;
     func_151429E0(8, &particle.color0[0], &particle.color0[1], &particle.color0[2]);
     func_151429E0(8, &particle.color1[0], &particle.color1[1], &particle.color1[2]);
     particle.color0[3] = 0xFF;
     particle.color1[3] = 0xFF;
     particle.mode = 9;
-    particle.count = func_150ADA20() % 7U + 0x12;
-    particle.size = func_150ADA68() * D_8009F910 + D_8009F914;
+    particle.count = randomU32() % 7U + 0x12;
+    particle.size = randomUnitFloat() * D_8009F910 + D_8009F914;
     particle.flags = 0x1601;
     particle.alpha = 0xFF;
     particle.kind = 8;

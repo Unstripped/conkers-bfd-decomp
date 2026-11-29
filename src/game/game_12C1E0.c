@@ -12,7 +12,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 s32 func_150FF288(void *);
 void func_150FF2AC(void *, void *, void *, void *);
 void func_150FF2D4(u8 *, void *, f32 *, void *, void *, f32 *, s32, s32,
@@ -67,9 +67,9 @@ void func_150FED30(f32 *arg0, u8 arg1, s32 arg2) {
         func_150FF2D4(&valid, points, position, hit, normal, direction,
                      (s32)axis0, (s32)axis1, (s32)output0, (s32)output1,
                      (s32)&value0, (s32)&value1, endpoint, arg0, lookup);
-        random0 = func_150ADA68();
-        random1 = func_150ADA68();
-        randomWord = func_150ADA20();
+        random0 = randomUnitFloat();
+        random1 = randomUnitFloat();
+        randomWord = randomU32();
         if (multiplayerActive != 0) {
             kind = 0x35;
         } else {
@@ -160,7 +160,7 @@ void func_150FF084(u8 *arg0, u8 arg1, s32 arg2) {
                         (s32)&value0, (s32)&value1, endpoint, (f32 *)arg0, lookup);
         func_150F7470(position, direction, value0, value1, value1 == 0 ? 0 : 1, 0,
                         D_800A2114, D_800A2118, 300.0f, arg0, 1, 1, 1, 0,
-                        0x1A, 1, ((u32)func_150ADA20() % 5U) + 0x327, 0,
+                        0x1A, 1, ((u32)randomU32() % 5U) + 0x327, 0,
                         arg1, arg2);
         if (valid != 0) {
             func_151D3F14(position, arg1, arg2);
@@ -238,7 +238,6 @@ typedef struct Game12C1E0Particle {
     u8 tail[0xB];
 } Game12C1E0Particle;
 
-f32 func_150ADA68(void);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern f32 D_800A2124, D_800A2128, D_800A212C;
 extern u8 defaultVertexColors;
@@ -271,17 +270,17 @@ void func_150FF474(void *arg0, void *arg1, u8 arg2, s32 arg3) {
     packet.field47 = 7;
     packet.field4C = 0xFF;
     packet.field48 = 0;
-    packet.duration = (func_150ADA20() & 3) + 3;
+    packet.duration = (randomU32() & 3) + 3;
     magnitudeBase = D_800A2124;
     magnitudeRange = D_800A2128;
     sizeRange = D_800A212C;
     index = 0;
     do {
-        packet.size = func_150ADA68() * sizeRange + 5.0f;
-        packet.magnitude = func_150ADA68() * magnitudeRange + magnitudeBase;
+        packet.size = randomUnitFloat() * sizeRange + 5.0f;
+        packet.magnitude = randomUnitFloat() * magnitudeRange + magnitudeBase;
         packet.direction = ((Vec3i *)arg1)[index];
-        packet.brightness = ((u32)func_150ADA20() % 156U) + 0x64;
-        if (func_150ADA20() & 1) {
+        packet.brightness = ((u32)randomU32() % 156U) + 0x64;
+        if (randomU32() & 1) {
             variant = 2;
         } else {
             variant = 0;
@@ -323,7 +322,7 @@ s32 func_150FF6E0(s32 arg0, void *arg1, void *arg2, f32 *arg3,
     s32 index;
     s32 variant;
 
-    variant = (func_150ADA20() & 1) * 0x48;
+    variant = (randomU32() & 1) * 0x48;
     input.head[0] = &D_800A2050;
     input.head[1] = &D_800A2068;
     input.head[2] = &D_800A2074;

@@ -329,26 +329,26 @@ void func_15156B54(u8 *arg0) {
     s32 position[3];
     *(s16 *)(arg0 + 0x2C) -= frameTicks;
     if (*(s16 *)(arg0 + 0x2C) < 0) {
-        row = func_150ADA20() % 3U;
-        index = func_150ADA20() % 10U;
+        row = randomU32() % 3U;
+        index = randomU32() % 10U;
         if (D_800DCA30[row][index].x != 0.0f && D_800DCA30[row][index].y != 0.0f && D_800DCA30[row][index].z != 0.0f) {
             func_15156D24(&D_800DCA30[row][index], arg0[0xC]);
             light.kind = 3;
             light.mode = -1;
-            light.lifetime = func_150ADA20() % 11U + 5;
+            light.lifetime = randomU32() % 11U + 5;
             light.state = 0;
             position[0] = D_800DCA30[row][index].x;
             position[1] = D_800DCA30[row][index].y;
             position[2] = D_800DCA30[row][index].z;
-            lightEffectCreate((u8 *)&light, position, func_150ADA20() % 156U + 0x64,
+            lightEffectCreate((u8 *)&light, position, randomU32() % 156U + 0x64,
                          0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg0[0xC], arg0[1]);
         }
         timers = (s16 *)(arg0 + 0x28);
-        timers[2] = timers[0] + func_150ADA20() % (timers[1] + 1);
+        timers[2] = timers[0] + randomU32() % (timers[1] + 1);
     }
 }
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_151568F8(Game183640CombinedRecord *, u8);
 
 void func_15156D24(void *arg0, u8 arg1) {
@@ -388,26 +388,26 @@ void func_15156D24(void *arg0, u8 arg1) {
     record.field_1C = 3.37f;
     record.field_38 = 2.01f;
     record.field_3C = 3.02f;
-    record.field_54 = (func_150ADA20() % 3U) + 7;
+    record.field_54 = (randomU32() % 3U) + 7;
     record.field_58 = 0;
     record.field_5C = 0;
     record.field_60 = 255;
     record.field_61 = 255;
     record.field_62 = 255;
     record.field_63 = 255;
-    func_150ADA20();
+    randomU32();
     record.field_67 = 255;
     record.field_68 = 255;
-    record.pair_6C.first = record.pair_6C.second = (func_150ADA68() * 150.0f) + 196.0f;
+    record.pair_6C.first = record.pair_6C.second = (randomUnitFloat() * 150.0f) + 196.0f;
     record.field_74 = 4;
     record.field_76 = 63;
     record.field_78 = 22;
     record.field_80 = 0xE01;
     record.field_7C = 1.25f;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         record.field_80 |= 0x40;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         record.field_80 |= 0x80;
     }
     record.field_84 = 4;

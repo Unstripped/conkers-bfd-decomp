@@ -86,7 +86,7 @@ typedef struct Game1D3420Light {
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern u8 defaultVertexColors[], D_1000EF40[];
 extern f32 D_800A8D98, D_800A8D9C;
 
@@ -102,12 +102,12 @@ void func_151A6068(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 
     extension.owner = arg0;
     extension.angle = 0.0f;
-    extension.velocity = func_150ADA68() * 80.0f + -380.0f;
-    speed = func_150ADA68() * D_800A8D98;
+    extension.velocity = randomUnitFloat() * 80.0f + -380.0f;
+    speed = randomUnitFloat() * D_800A8D98;
     extension.light = 0;
     extension.scale = speed + D_800A8D9C;
-    extension.phase = func_150ADA20();
-    extension.step = (func_150ADA20() & 3) + 4;
+    extension.phase = randomU32();
+    extension.step = (randomU32() & 3) + 4;
     extension.brightness = 255;
     spawn.kind = 0x6B;
     spawn.subtype = 10;
@@ -159,7 +159,7 @@ void func_151A6068(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     if ((u8)arg2 != 0) {
         func_1000FA64(0x1AA, ((s16 *)arg0)[0], ((s16 *)arg0)[1],
             ((s16 *)arg0)[2], 0x4000, 1000, 750, D_1000EF40,
-            (s32)arg0, 0, 8, func_150ADA20() & 0x300);
+            (s32)arg0, 0, 8, randomU32() & 0x300);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151A6068 */

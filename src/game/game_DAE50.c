@@ -7,8 +7,8 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_150AD9A0
- * - func_150ADA20
- * - func_150ADA68
+ * - randomU32
+ * - randomUnitFloat
  * - func_150ADACC
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -53,8 +53,8 @@ s32 func_150AD9A0(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150AD9A0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_DAE50/func_150AD9A0.s")
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150ADA20 CURRENT (3600) */
-u32 func_150ADA20(void) {
+#if 0 /* CONKER_DEFERRED_CANDIDATE randomU32 CURRENT (3600) */
+u32 randomU32(void) {
     u64 state;
     u64 next;
 
@@ -65,12 +65,12 @@ u32 func_150ADA20(void) {
     *(u64 *)&randomState = next;
     return (u32) next;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150ADA20 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_DAE50/func_150ADA20.s")
+#endif /* CONKER_DEFERRED_CANDIDATE randomU32 */
+#pragma GLOBAL_ASM("asm/nonmatchings/game_DAE50/randomU32.s")
 extern f32 D_8009F740;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150ADA68 CURRENT (5000) */
-f32 func_150ADA68(void) {
+#if 0 /* CONKER_DEFERRED_CANDIDATE randomUnitFloat CURRENT (5000) */
+f32 randomUnitFloat(void) {
     u64 state;
     u64 next;
 
@@ -81,8 +81,8 @@ f32 func_150ADA68(void) {
     *(u64 *)&randomState = next;
     return (f32) (s32) ((u32) next & 0xFFFF) * D_8009F740;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150ADA68 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_DAE50/func_150ADA68.s")
+#endif /* CONKER_DEFERRED_CANDIDATE randomUnitFloat */
+#pragma GLOBAL_ASM("asm/nonmatchings/game_DAE50/randomUnitFloat.s")
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150ADACC CURRENT (1520) */
 void func_150ADACC(s32 arg0) {

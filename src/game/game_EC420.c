@@ -651,7 +651,7 @@ typedef struct GameEC420CollisionPacket {
     f32 *basePointer;
 } GameEC420CollisionPacket;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 s32 func_15133B98(void *, f32, f32, f32, f32, s32);
 extern GameEC420Head D_800A010C;
 extern f32 D_800A0194;
@@ -666,7 +666,7 @@ extern f32 D_800A01B0;
 s32 func_150C0648(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) {
     s32 enabled;
 
-    if (func_150ADA68() < *(f32 *)((u8 *)arg0 + 0x170)) {
+    if (randomUnitFloat() < *(f32 *)((u8 *)arg0 + 0x170)) {
         {
             GameEC420CollisionPacket packet;
 

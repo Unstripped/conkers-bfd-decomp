@@ -36,7 +36,7 @@ typedef struct {
 
 void func_1508B20C(f32, f32, f32, f32);
 f32 func_15144528(f32, f32, f32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 extern f32 frameDelta;
 extern s32 frameTicks;
@@ -57,7 +57,7 @@ s32 func_151A6600(u8 *arg0) {
     state->phase += state->phaseRate * frameTicks;
     state->alpha = byteAngleSin(state->phase - 0x40) * 63.0f + 192.0f;
     if (!func_151464B8(*(s16 **)(arg0 + 0x60))) {
-        state->pending += (0.393f + func_150ADA68() * 0.437f) * frameDelta;
+        state->pending += (0.393f + randomUnitFloat() * 0.437f) * frameDelta;
         if (1.0f < state->pending) {
             packet.field1D = 0x28;
             packet.field08 = 0x2203;
@@ -87,18 +87,18 @@ s32 func_151A6600(u8 *arg0) {
             packet.field64 = -1;
             packet.field65 = 0;
             do {
-                first = func_150ADA20();
-                yawRadiusToXZOffset((u8)first, state->origin[3] * func_150ADA68(), &packet.position.x, &packet.position.z);
+                first = randomU32();
+                yawRadiusToXZOffset((u8)first, state->origin[3] * randomUnitFloat(), &packet.position.x, &packet.position.z);
                 packet.position.x += state->origin[0];
                 packet.position.y = state->origin[1];
                 packet.position.z += state->origin[2];
-                packet.field0A = (func_150ADA20() & 0xF) + 0x19;
-                packet.colors[7] = func_150ADA20() % 101 + 100;
-                packet.size1 = packet.size2 = func_150ADA68() * 205.0f + 98.0f;
-                second = func_150ADA20();
-                first = func_150ADA20();
-                yawPitchRadiusToVector((u8)second, first % 35 - 0x40, func_150ADA68() * 10.0f + 10.0f, &packet.velocity);
-                packet.field54 = func_150ADA68() * 0.284f + -0.91f;
+                packet.field0A = (randomU32() & 0xF) + 0x19;
+                packet.colors[7] = randomU32() % 101 + 100;
+                packet.size1 = packet.size2 = randomUnitFloat() * 205.0f + 98.0f;
+                second = randomU32();
+                first = randomU32();
+                yawPitchRadiusToVector((u8)second, first % 35 - 0x40, randomUnitFloat() * 10.0f + 10.0f, &packet.velocity);
+                packet.field54 = randomUnitFloat() * 0.284f + -0.91f;
                 func_15130280(&packet, 1, 0, 0, arg0[0xC], arg0[1]);
                 state->pending -= 1.0f;
     } while (1.0f < state->pending);

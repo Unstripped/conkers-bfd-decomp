@@ -176,7 +176,7 @@ typedef struct Game11FF10Owner {
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 s32 func_15146078(void *, void *, void *);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern u8 D_800C35EA;
 extern f32 D_800A1950;
 extern f32 D_800A195C;
@@ -217,9 +217,9 @@ void func_150F2D14(Game11FF10Owner *arg0) {
                 packet.owner = target;
                 packet.type = target->field3B;
                 packet.field8 = 0.0f;
-                packet.fieldC = func_150ADA68() * 6.0f + 13.0f;
+                packet.fieldC = randomUnitFloat() * 6.0f + 13.0f;
                 packet.field10 = 58.14f;
-                packet.field14 = func_150ADA68() * 40.0f + 60.0f;
+                packet.field14 = randomUnitFloat() * 40.0f + 60.0f;
                 packet.field18 = packet.field14 / (packet.fieldC * packet.fieldC);
                 {
                     f32 *srcs[2];

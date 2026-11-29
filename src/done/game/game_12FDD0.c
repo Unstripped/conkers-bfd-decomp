@@ -89,8 +89,8 @@ void *func_15102920(f32 arg0, u8 arg1, s32 arg2, f32 *arg3, s16 arg4, u8 arg5, u
         sp5C = 0;
     }
     result = func_1513C650((s32)&particle, 0, 0, arg2, arg3[0], arg3[1],
-        arg3[2], arg0, arg0, func_150ADA20() & 0xFF,
-        (func_150ADA20() & 1) + ((func_150ADA20() & 1) * 2), sp60, sp5C, 0,
+        arg3[2], arg0, arg0, randomU32() & 0xFF,
+        (randomU32() & 1) + ((randomU32() & 1) * 2), sp60, sp5C, 0,
         arg8, arg9);
     return result;
 }
@@ -198,7 +198,7 @@ void *func_15102B38(Game12FDD0Object *arg0, u8 arg1, Game12FDD0Copy3 *arg2,
     effect.field47 = 7;
     effect.field4C = arg9;
     result = func_1513D2F0((s32)&effect, (s32)&defaultVertexColors, 0x29, 0, 0,
-        0x16, ((func_150ADA20() & 1) ? 2 : 0) + 1, 0, 0,
+        0x16, ((randomU32() & 1) ? 2 : 0) + 1, 0, 0,
         arg10 + 0x30, arg12, arg13);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x110, &extra, 0x30);

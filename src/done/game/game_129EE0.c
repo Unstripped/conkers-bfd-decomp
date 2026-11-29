@@ -39,7 +39,7 @@ void func_150FCA30(void) {
     spawn[6] = -1;
     func_151D8868((s8 *)spawn, 0, 0xFF, 0);
 }
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_1514FCE8(s16 *, u8, s32);
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
 extern void *D_800D9AA0;
@@ -77,8 +77,8 @@ void func_150FCBC0(u8 arg0) {
             position.value0 = (f32)region[0];
             position.value1 = (f32)region[4] * 0.5f + (f32)region[1];
             position.value2 = (f32)region[2];
-            func_151541B8(&position, func_150ADA68() * 4.0f + 12.0f, 6.694309711456299f, (f32)(func_150ADA20() % 56U + 200), D_800A1F14, 0xFF, 1);
-            count = (func_150ADA20() & 1) + 3;
+            func_151541B8(&position, randomUnitFloat() * 4.0f + 12.0f, 6.694309711456299f, (f32)(randomU32() % 56U + 200), D_800A1F14, 0xFF, 1);
+            count = (randomU32() & 1) + 3;
             if (count > 0) {
                 particle.field1C = 249.0f;
                 particle.field20 = D_800A1F18;
@@ -105,12 +105,12 @@ void func_150FCBC0(u8 arg0) {
                 particle.field44 = -2.0f;
                 particle.field48 = D_800A1F28;
                 do {
-                    angle = D_800A1EE0[arg0][0] + func_150ADA20() % (D_800A1EE0[arg0][1] + 1);
+                    angle = D_800A1EE0[arg0][0] + randomU32() % (D_800A1EE0[arg0][1] + 1);
                     particle.angle = angle - 40;
                     yawRadiusToXZOffset(angle, (f32)region[3], &particle.position.value0, &particle.position.value2);
                     particle.position.value0 += (f32)region[0];
                     particle.position.value2 += (f32)region[2];
-                    particle.position.value1 = (f32)region[1] + (f32)region[4] * func_150ADA68();
+                    particle.position.value1 = (f32)region[1] + (f32)region[4] * randomUnitFloat();
                     func_1514FCE8((s16 *)&particle, 0xFF, 1);
                     count--;
                 } while (count > 0);

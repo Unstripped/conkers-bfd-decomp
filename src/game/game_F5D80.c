@@ -130,7 +130,7 @@ void func_150C8A68(GameF5D80RadialEffect *arg0) {
                 angleScale = D_800A0534;
                 do {
                     bias = (s32)(cameras[renderPlayerIndex].unk380 * angleScale);
-                    angle = (func_150ADA20() % 81U + bias) - 0x28;
+                    angle = (randomU32() % 81U + bias) - 0x28;
                     heading = angle & 0xFF;
                     cosine = byteAngleSin((angle - 0x40) & 0xFF);
                     sine = byteAngleSin(heading);
@@ -190,7 +190,7 @@ typedef struct GameF5D80Emitter {
     f32 scale;
 } GameF5D80Emitter;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_15130374(s32, u8, s32, u8, s32);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 extern f32 D_800A0570, D_800A0574, D_800A0578, D_800A057C;
@@ -207,7 +207,7 @@ void func_150C99B4(GameF5D80Emitter *arg0, GameF5D80Vector *arg1, u8 arg2, s32 a
     packet.kind = 0xC01;
     packet.flags = 0x200005;
     packet.field4 = 0;
-    packet.duration = func_150ADA20() % 81U + 25;
+    packet.duration = randomU32() % 81U + 25;
     packet.fieldC = 0;
     packet.field10 = 0;
     packet.field60 = 5;
@@ -219,25 +219,25 @@ void func_150C99B4(GameF5D80Emitter *arg0, GameF5D80Vector *arg1, u8 arg2, s32 a
     packet.color1[0] = 0;
     packet.color1[1] = 0;
     packet.color1[2] = 0;
-    packet.color1[3] = func_150ADA20() % 156U + 100;
+    packet.color1[3] = randomU32() % 156U + 100;
     packet.field1C = 0xFF;
-    packet.size0 = packet.size1 = func_150ADA68() * 500.0f + 500.0f;
+    packet.size0 = packet.size1 = randomUnitFloat() * 500.0f + 500.0f;
     packet.position = *arg1;
     packet.velocity[0] = 0.0f;
     packet.velocity[1] = 0.0f;
     packet.velocity[2] = 0.0f;
-    packet.field54 = (func_150ADA68() * D_800A0570 + -1416.0f) * D_800A0574;
+    packet.field54 = (randomUnitFloat() * D_800A0570 + -1416.0f) * D_800A0574;
     packet.field1E = 20;
     packet.field20 = 12;
     packet.field22 = 0;
     packet.field24 = 1.0f;
-    flip0 = (func_150ADA20() & 1) ? 0x40 : 0;
-    flip1 = (func_150ADA20() & 1) ? 0x80 : 0;
+    flip0 = (randomU32() & 1) ? 0x40 : 0;
+    flip1 = (randomU32() & 1) ? 0x80 : 0;
     packet.flags58 = 7 | flip1 | flip0 | 0x200;
     packet.field62 = -1;
     packet.field63 = -1;
-    angle = func_150ADA20() % 11U - 18;
-    fraction = func_150ADA68();
+    angle = randomU32() % 11U - 18;
+    fraction = randomUnitFloat();
     magnitude = (f32)fraction * (arg0->scale * D_800A0578) + arg0->scale * D_800A057C;
     yawPitchRadiusToVector(arg2, angle, magnitude, &packet.direction);
     func_15130374((s32)&packet, 1, 0, arg0->mode, arg0->group);
@@ -352,24 +352,24 @@ void func_150C9DC4(GameF5D80Emitter *arg0, GameF5D80Vector *arg1,
     packet.scale[1] = 1.0f;
     packet.scale[2] = 1.0f;
     packet.flags = 0x29E8;
-    packet.rotation[0] = func_150ADA68() * 360.0f;
-    packet.rotation[1] = func_150ADA68() * 360.0f;
-    packet.rotation[2] = func_150ADA68() * 360.0f;
+    packet.rotation[0] = randomUnitFloat() * 360.0f;
+    packet.rotation[1] = randomUnitFloat() * 360.0f;
+    packet.rotation[2] = randomUnitFloat() * 360.0f;
     packet.resource = 0x20;
     packet.field4 = D_800A0580;
     packet.rotationRate[1] = 0.0f;
     packet.field0 = 1.0f;
-    yawPitchRadiusToVector(arg2, (s16)((func_150ADA20() % 26U) - 0x2D),
-                 ((func_150ADA68() * 81.0f) + 60.0f) * arg0->scale * D_800A0584,
+    yawPitchRadiusToVector(arg2, (s16)((randomU32() % 26U) - 0x2D),
+                 ((randomUnitFloat() * 81.0f) + 60.0f) * arg0->scale * D_800A0584,
                  packet.velocity);
-    packet.rotationRate[0] = ((func_150ADA68() * 260.0f) + -130.0f) * D_800A0588;
-    packet.rotationRate[2] = ((func_150ADA68() * 260.0f) + -130.0f) * D_800A058C;
-    packet.lifetime = (func_150ADA20() % 41U) + 0x28;
-    packet.field4C = ((func_150ADA68() * D_800A0590) + D_800A0594) * D_800A0598;
-    packet.size0 = packet.size1 = ((func_150ADA68() * 400.0f) + 199.0f) * D_800A059C;
+    packet.rotationRate[0] = ((randomUnitFloat() * 260.0f) + -130.0f) * D_800A0588;
+    packet.rotationRate[2] = ((randomUnitFloat() * 260.0f) + -130.0f) * D_800A058C;
+    packet.lifetime = (randomU32() % 41U) + 0x28;
+    packet.field4C = ((randomUnitFloat() * D_800A0590) + D_800A0594) * D_800A0598;
+    packet.size0 = packet.size1 = ((randomUnitFloat() * 400.0f) + 199.0f) * D_800A059C;
     packet.field58 = 0;
     packet.field5C = 0;
-    packet.alpha = (func_150ADA20() % 101U) + 0x9B;
+    packet.alpha = (randomU32() % 101U) + 0x9B;
     packet.update = 7;
     packet.secondary = 0;
     packet.field63 = 0;
@@ -400,17 +400,16 @@ s32 func_150CA07C(void *arg0) {
     return 1;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_F5D80/func_150CA150.s")
-f32 func_150ADA68(void);
 void func_1514C678(f32, f32, s32, f32, s32, s32, s32, s32, s32, f32, s32, s32);
 
 void func_150CA930(void *arg0) {
     s16 sp3E;
 
-    sp3E = (s16)((func_150ADA20() % 21U) + 0xA);
+    sp3E = (s16)((randomU32() % 21U) + 0xA);
     func_1514C678(*(f32 *)((u8 *)arg0 + 0),
                   *(f32 *)((u8 *)arg0 + 4),
                   *(s32 *)((u8 *)arg0 + 8),
-                  (func_150ADA68() * 59.0f) + 170.0f,
+                  (randomUnitFloat() * 59.0f) + 170.0f,
                   0, 0xFF, (s32)sp3E, 0x13, 0, 0.0f, 0, 0xFF);
 }
 s32 func_150CA9D0(void *arg0) {
@@ -445,7 +444,7 @@ s32 func_150CAA04(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.kind = 0xE03;
     packet.flags = 0x200005;
     packet.field4 = 0;
-    packet.duration = (func_150ADA20() % 26U) + 0x19;
+    packet.duration = (randomU32() % 26U) + 0x19;
     packet.fieldC = 0;
     packet.field10 = 0;
     packet.color1[0] = 0xB0;
@@ -455,25 +454,25 @@ s32 func_150CAA04(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.color0[1] = 0xB;
     packet.color0[2] = 0x6A;
     packet.color0[3] = 0xFF;
-    packet.color1[3] = (func_150ADA20() % 156U) + 0x64;
+    packet.color1[3] = (randomU32() % 156U) + 0x64;
     packet.field1C = 0xFF;
     packet.field60 = 3;
     packet.field61 = 3;
-    size = (func_150ADA68() * D_800A05AC) + 800.0f;
+    size = (randomUnitFloat() * D_800A05AC) + 800.0f;
     packet.position.values[0] = arg2;
     packet.position.values[1] = arg3;
     packet.position.values[2] = arg4;
     packet.size0 = size;
     packet.size1 = size;
-    sp24 = func_150ADA20();
-    fraction = func_150ADA68();
+    sp24 = randomU32();
+    fraction = randomUnitFloat();
     yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16) ((sp24 % 12U) - 0x15), ((fraction * 300.0f) + 498.0f) * D_800A05B0, &packet.direction);
     packet.flags58 = 0xE05;
     packet.field54 = 0.0f;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x40;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x80;
     }
     packet.field62 = 9;
@@ -572,20 +571,20 @@ s32 func_150CADD0(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field0 = 1.0f;
     packet.field56 = 0x20;
     packet.field4 = D_800A05BC;
-    random = func_150ADA20();
-    fraction = func_150ADA68();
+    random = randomU32();
+    fraction = randomUnitFloat();
     yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16)((random % 21U) - 0x28),
                  ((fraction * 204.0f) + 500.0f) * D_800A05C0, &packet.field34);
-    packet.field40 = ((func_150ADA68() * 260.0f) + -130.0f) * D_800A05C4;
-    packet.field48 = ((func_150ADA68() * 260.0f) + -130.0f) * D_800A05C8;
-    packet.field54 = (func_150ADA20() % 51U) + 0x32;
-    packet.field4C = ((func_150ADA68() * 1008.0f) + D_800A05CC) * D_800A05D0;
-    fraction = ((func_150ADA68() * D_800A05D4) + 200.0f) * D_800A05D8;
+    packet.field40 = ((randomUnitFloat() * 260.0f) + -130.0f) * D_800A05C4;
+    packet.field48 = ((randomUnitFloat() * 260.0f) + -130.0f) * D_800A05C8;
+    packet.field54 = (randomU32() % 51U) + 0x32;
+    packet.field4C = ((randomUnitFloat() * 1008.0f) + D_800A05CC) * D_800A05D0;
+    fraction = ((randomUnitFloat() * D_800A05D4) + 200.0f) * D_800A05D8;
     packet.field58 = 0;
     packet.field5C = 0;
     packet.field8 = fraction;
     packet.fieldC = fraction;
-    packet.field60 = (func_150ADA20() % 76U) + 0xB4;
+    packet.field60 = (randomU32() % 76U) + 0xB4;
     packet.field61 = 4;
     packet.field62 = 0;
     packet.field63 = 0;

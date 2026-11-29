@@ -201,7 +201,7 @@ void func_15103254(s32 arg0, s32 arg1, f32 arg2, Vec3f *arg3,
     s32 second;
     s32 first;
 
-    index = func_150ADA20() & 3;
+    index = randomU32() & 3;
     descriptor.kind = D_80088BD0[index];
     descriptor.field8 = 0x2203;
     descriptor.flags = 0x200005;
@@ -232,8 +232,8 @@ void func_15103254(s32 arg0, s32 arg1, f32 arg2, Vec3f *arg3,
     descriptor.acceleration.z = 0.0f;
     descriptor.field54 = 0.0f;
     descriptor.field24 = 1.0f;
-    first = (func_150ADA20() & 1) ? 0x40 : 0;
-    if (func_150ADA20() & 1) {
+    first = (randomU32() & 1) ? 0x40 : 0;
+    if (randomU32() & 1) {
         second = 0x80;
     } else {
         second = 0;

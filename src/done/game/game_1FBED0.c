@@ -58,7 +58,7 @@ typedef struct Game1FBED0Spawn {
     u8 pad16[2];
 } Game1FBED0Spawn;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800AB008;
@@ -94,8 +94,8 @@ void *func_151CEAAC(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
         mode = 0;
     }
     locals.link.mode = mode;
-    locals.link.random0 = func_150ADA68() * 400.0f + 400.0f;
-    random = func_150ADA68();
+    locals.link.random0 = randomUnitFloat() * 400.0f + 400.0f;
+    random = randomUnitFloat();
     locals.link.random1 = (random + random) * D_800AB008;
     if (func_151CEC10(locals.spawn.position, arg0, (void *)arg1) == 0) {
         locals.spawn.position[0] = 0.0f;

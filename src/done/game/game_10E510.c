@@ -82,7 +82,7 @@ typedef struct Game10E510Descriptor {
     u8 pad66[0xA];
 } Game10E510Descriptor;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_15145CD0(Game10E510Object1060 *, f32 **, f32 **, s32);
 void *func_15130374(void *, u8, s32, u8, s32);
 extern s32 maxPlayerIndex;
@@ -99,7 +99,7 @@ void func_150E114C(u8 *arg0) {
     f32 offset[3];
 
     payload = (Game10E510Payload1060 *)(arg0 + 0x28);
-    payload->zero += (204.0f + func_150ADA68() * 159.0f) * 0.001f * frameDelta;
+    payload->zero += (204.0f + randomUnitFloat() * 159.0f) * 0.001f * frameDelta;
     if (payload->zero > 1.0f) {
         i = 0;
         mask = 0;
@@ -159,17 +159,17 @@ void func_150E114C(u8 *arg0) {
             f32 speed;
 
             descriptor.field58 &= ~0xC0;
-            second = (func_150ADA20() & 1) ? 0x80 : 0;
-            descriptor.field58 |= ((func_150ADA20() & 1) ? 0x40 : 0) | second;
+            second = (randomU32() & 1) ? 0x80 : 0;
+            descriptor.field58 |= ((randomU32() & 1) ? 0x40 : 0) | second;
             descriptor.velocity[0] = 0.0f;
             descriptor.velocity[1] = 0.0f;
             descriptor.velocity[2] = 0.0f;
             descriptor.color18[3] = 0xFF;
-            descriptor.lifetime = (func_150ADA20() % 17U) + 0x32;
-            size = func_150ADA68() * 165.0f + 357.0f;
+            descriptor.lifetime = (randomU32() % 17U) + 0x32;
+            size = randomUnitFloat() * 165.0f + 357.0f;
             descriptor.field28 = size;
             descriptor.field2C = size;
-            speed = (func_150ADA68() * 195.0f + 356.0f) * 0.001f;
+            speed = (randomUnitFloat() * 195.0f + 356.0f) * 0.001f;
             descriptor.acceleration[0] = offset[0] * speed;
             descriptor.acceleration[1] = offset[1] * speed;
             descriptor.acceleration[2] = offset[2] * speed;

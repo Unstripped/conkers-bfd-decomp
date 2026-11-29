@@ -86,7 +86,7 @@ typedef struct {
     s32 field_2C;
 } Game1D5FD0State;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 s32 collisionFindGround(f32 *, u16, f32, void *);
 void func_151A8F1C(Game1D5FD0State *, f32 *, f32 *, f32 *);
 void func_151A8F6C(Game1D5FD0State *, f32 *, f32 *, f32 *);
@@ -112,7 +112,7 @@ void func_151A8CEC(Game1D5FD0State *arg0) {
     if (!(payload->flags & 1)) {
         return;
     }
-    payload->time += (payload->rate + func_150ADA68() * payload->randomRate) *
+    payload->time += (payload->rate + randomUnitFloat() * payload->randomRate) *
                      frameDelta * payload->squaredRadius;
     if (payload->time > 1.0f) {
         generate = ((payload->flags & 2) && payload->owner != 0) ?
@@ -141,13 +141,12 @@ void func_151A8F1C(Game1D5FD0State *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     func_151432BC(arg0->field_2C, arg1, arg1 + 2, arg2, arg3);
     arg1[1] = *arg2;
 }
-f32 func_150ADA68(void);
 
 void func_151A8F6C(Game1D5FD0State *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     u8 *state;
 
     state = (u8 *)arg0 + 0x28;
-    yawRadiusToXZOffset((s16)(func_150ADA20() & 0xFF), *(f32 *)(state + 0x20) * func_150ADA68(),
+    yawRadiusToXZOffset((s16)(randomU32() & 0xFF), *(f32 *)(state + 0x20) * randomUnitFloat(),
                   arg1, arg1 + 2);
     arg1[0] += *(f32 *)(state + 0x10);
     arg1[2] += *(f32 *)(state + 0x18);

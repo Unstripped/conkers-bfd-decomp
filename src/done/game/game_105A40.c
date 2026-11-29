@@ -35,7 +35,7 @@ typedef struct GameDC6B0Burst {
 
 void collisionHitFromState(Game71820Hit *, void *);
 s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_150E7FEC(f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150E83AC(void *, s16, u8, s32);
 void func_15153634(GameDC6B0Burst *, u8, u8, s32);
@@ -59,12 +59,12 @@ void func_150D85AC(void *arg0) {
             position[0] = probe[0];
             position[1] = hit.height;
             position[2] = probe[2];
-            func_150E7FEC(func_150ADA68() * 109.0f + 140.0f, (u8)((func_150ADA20() % 86U) + 170),
-                (s32)hit.points, (s32)position, (func_150ADA20() % 251U) + 500,
+            func_150E7FEC(randomUnitFloat() * 109.0f + 140.0f, (u8)((randomU32() % 86U) + 170),
+                (s32)hit.points, (s32)position, (randomU32() % 251U) + 500,
                 0, 1, 0, 0, 0, 255, 0);
         }
     }
-    func_150E83AC(position, (s16)((func_150ADA20() % 62U) + 120), 255, 1);
+    func_150E83AC(position, (s16)((randomU32() % 62U) + 120), 255, 1);
     {
         GameDC6B0Burst packet;
 

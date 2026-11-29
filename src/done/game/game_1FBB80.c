@@ -43,7 +43,7 @@ typedef struct Game1FBB80Packet {
 } Game1FBB80Packet;
 
 s32 func_1504530C(void *, f32, void *);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void func_151432BC(void *, f32 *, f32 *, f32 *, f32 *);
 extern s32 maxPlayerIndex;
@@ -56,7 +56,7 @@ void func_151CE6D0(Game1FBB80Object *arg0) {
     s16 mask;
 
     effect = &arg0->effect;
-    effect->accumulator += (5624.0f + func_150ADA68() * 3973.0f) * 1.0e-10f * frameDelta * effect->rate;
+    effect->accumulator += (5624.0f + randomUnitFloat() * 3973.0f) * 1.0e-10f * frameDelta * effect->rate;
     if (effect->accumulator > 1.0f) {
         index = 0;
         mask = 0;
@@ -93,14 +93,14 @@ void func_151CE6D0(Game1FBB80Object *arg0) {
             packet.field47 = 7;
             packet.owner = effect->owner;
             do {
-                packet.field28 = (func_150ADA68() * 409.0f + -1308.0f) * 0.001f;
-                packet.field34 = (func_150ADA68() * 121.0f + 23.0f) * 0.001f;
-                packet.field14 = func_150ADA68() * 25.0f + 10.0f;
-                packet.field18 = func_150ADA68() * 60.0f + 60.0f;
+                packet.field28 = (randomUnitFloat() * 409.0f + -1308.0f) * 0.001f;
+                packet.field34 = (randomUnitFloat() * 121.0f + 23.0f) * 0.001f;
+                packet.field14 = randomUnitFloat() * 25.0f + 10.0f;
+                packet.field18 = randomUnitFloat() * 60.0f + 60.0f;
                 func_151432BC(effect->shape, &packet.x, &packet.z, &upperHeight, &packet.y);
                 if (func_1504530C(&packet.x, upperHeight, (u8 *)effect + 0x10) != 0) {
                     packet.y = effect->height;
-                    packet.field44 = func_150ADA20() % 101U + 0x9B;
+                    packet.field44 = randomU32() % 101U + 0x9B;
                     func_1513D2F0(&packet, defaultVertexColors, 0x1C, 0, 0, 0x22, 0, 0, 0, 0, arg0->flags0C, arg0->flags01);
                 }
                 effect->accumulator -= 1.0f;

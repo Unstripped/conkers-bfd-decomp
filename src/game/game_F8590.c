@@ -78,7 +78,7 @@ typedef struct D3RSprayTail {
 void func_1512D748(void *, s32, s32);
 void func_150CCD90(f32, f32 *, f32 *, f32 *);
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 s32 func_1518ABD0(void *, s32, u8);
 void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, s32, u8);
 extern s32 D_800BE9E8;
@@ -154,7 +154,7 @@ void func_150CB1F4(void *arg0, s32 arg1, s32 arg2) {
         packet.color[1] = 0xFF;
         packet.color[2] = 0xFF;
         packet.color[3] = 0xFF;
-        packet.size0 = packet.size1 = ((func_150ADA68() * 50.0f) + D_800A05F8) * D_800A05FC;
+        packet.size0 = packet.size1 = ((randomUnitFloat() * 50.0f) + D_800A05F8) * D_800A05FC;
         packet.flags = 0x401C0000;
         packet.scale[0] = 1.0f;
         packet.scale[1] = 1.0f;
@@ -165,10 +165,10 @@ void func_150CB1F4(void *arg0, s32 arg1, s32 arg2) {
         packet.rotation[2] = 0.0f;
         packet.position[1] = ground + 10.0f;
         packet.position[2] = position[2];
-        packet.field44 = (func_150ADA20() % 51U) + 0xA0;
+        packet.field44 = (randomU32() % 51U) + 0xA0;
         packet.field45 = 0xFF;
-        tail.duration = (func_150ADA20() & 3) + 7;
-        tail.scale = ((func_150ADA68() * 30.0f) + 30.0f) * packet.size0 * D_800A0600;
+        tail.duration = (randomU32() & 3) + 7;
+        tail.scale = ((randomUnitFloat() * 30.0f) + 30.0f) * packet.size0 * D_800A0600;
         packet.field46 = 0;
         packet.field47 = 6;
         offset = (arg1 == 1) ? -8 : 8;
@@ -181,14 +181,14 @@ void func_150CB1F4(void *arg0, s32 arg1, s32 arg2) {
                 effectNodeDestroy(result);
             }
         }
-        count = (func_150ADA20() & 0xF) + 0xA;
-        func_1514C678(position[0], position[1], position[2], (func_150ADA68() * 59.0f) + 80.0f, 0, 0xFF,
+        count = (randomU32() & 0xF) + 0xA;
+        func_1514C678(position[0], position[1], position[2], (randomUnitFloat() * 59.0f) + 80.0f, 0, 0xFF,
                       count, 0xE, 0, 0.0f, 0, 0xFF);
-        count2 = (func_150ADA20() & 0xF) + 5;
+        count2 = (randomU32() & 0xF) + 5;
         rgb[0] = r;
         rgb[1] = g;
         rgb[2] = b;
-        func_1514C678(position[0], position[1], position[2], (func_150ADA68() * 59.0f) + 70.0f, 0, 0xFF,
+        func_1514C678(position[0], position[1], position[2], (randomUnitFloat() * 59.0f) + 70.0f, 0, 0xFF,
                       count2, 0xF, 0, 0.0f, (s32)rgb, 0xFF);
     }
 }
@@ -275,20 +275,20 @@ s32 func_150CB800(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field0 = 1.0f;
     packet.field56 = 0x20;
     packet.field4 = D_800A0604;
-    random = func_150ADA20();
-    fraction = func_150ADA68();
+    random = randomU32();
+    fraction = randomUnitFloat();
     yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16)((random % 36U) - 0x37),
                  ((fraction * 200.0f) + 200.0f) * D_800A0608, &packet.field34);
-    packet.field40 = ((func_150ADA68() * 300.0f) + -149.0f) * D_800A060C;
-    packet.field48 = ((func_150ADA68() * 300.0f) + -149.0f) * D_800A0610;
-    packet.field54 = (func_150ADA20() % 33U) + 0x20;
-    packet.field4C = ((func_150ADA68() * D_800A0614) + D_800A0618) * D_800A061C;
-    fraction = ((func_150ADA68() * 300.0f) + 101.0f) * D_800A0620;
+    packet.field40 = ((randomUnitFloat() * 300.0f) + -149.0f) * D_800A060C;
+    packet.field48 = ((randomUnitFloat() * 300.0f) + -149.0f) * D_800A0610;
+    packet.field54 = (randomU32() % 33U) + 0x20;
+    packet.field4C = ((randomUnitFloat() * D_800A0614) + D_800A0618) * D_800A061C;
+    fraction = ((randomUnitFloat() * 300.0f) + 101.0f) * D_800A0620;
     packet.field58 = 0;
     packet.field5C = 0;
     packet.field8 = fraction;
     packet.fieldC = fraction;
-    packet.field60 = (func_150ADA20() % 101U) + 0x9B;
+    packet.field60 = (randomU32() % 101U) + 0x9B;
     packet.field61 = 2;
     packet.field62 = 0;
     packet.field63 = 0;
@@ -366,7 +366,7 @@ s32 func_150CBABC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.kind = 0xE03;
     packet.flags = 0x200005;
     packet.field4 = 0;
-    packet.duration = (func_150ADA20() % 41U) + 0x28;
+    packet.duration = (randomU32() % 41U) + 0x28;
     packet.fieldC = 0;
     packet.field10 = 0;
     packet.color1[0] = 0xB0;
@@ -376,25 +376,25 @@ s32 func_150CBABC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.color0[1] = 0xB;
     packet.color0[2] = 0x6A;
     packet.color0[3] = 0xFF;
-    packet.color1[3] = (func_150ADA20() % 157U) + 0x64;
+    packet.color1[3] = (randomU32() % 157U) + 0x64;
     packet.field1C = 0xFF;
     packet.field60 = 3;
     packet.field61 = 3;
-    size = (func_150ADA68() * D_800A0624) + 300.0f;
+    size = (randomUnitFloat() * D_800A0624) + 300.0f;
     packet.position[0] = arg2;
     packet.position[1] = arg3;
     packet.position[2] = arg4;
     packet.size0 = size;
     packet.size1 = size;
-    sp24 = func_150ADA20();
-    fraction = func_150ADA68();
+    sp24 = randomU32();
+    fraction = randomUnitFloat();
     yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16) ((sp24 % 26U) - 0x19), ((fraction * 500.0f) + 1000.0f) * D_800A0628, &packet.direction);
     packet.flags58 = 0xE05;
     packet.field54 = 0.0f;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x40;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x80;
     }
     packet.field62 = 7;

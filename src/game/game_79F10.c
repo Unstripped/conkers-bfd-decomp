@@ -33,7 +33,7 @@ void func_1504CA60(u8 *arg0) {
             *(f32 *)(arg0 + 0x20) = 45.0f;
         }
     } else if (*(f32 *)(arg0 + 0x28) < 20.0f) {
-        if (!(func_150ADA20() & 0x3F)) {
+        if (!(randomU32() & 0x3F)) {
             *(f32 *)(arg0 + 0x20) = 25.0f;
         }
     }

@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_recovered_pointer_helper_groups_continued.md
  */
 
-f32 func_150ADA68();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 extern f32 frameDelta;
 
 typedef struct Game1EB6C0State {
@@ -41,24 +41,24 @@ s32 func_151BE210(u8 *node) {
 
     s->field_24 -= frameDelta;
     if (s->field_24 < 0.0f) {
-        s->field_24 = func_150ADA68() * 4.0f;
-        s->field_18 = func_150ADA68() * s->field_10 + s->field_8;
+        s->field_24 = randomUnitFloat() * 4.0f;
+        s->field_18 = randomUnitFloat() * s->field_10 + s->field_8;
     }
     *(f32 *)(node + 0x2C) += (s->field_18 - *(f32 *)(node + 0x2C)) * 0.35f;
     s->field_28 -= frameDelta;
     if (s->field_28 < 0.0f) {
-        s->field_28 = func_150ADA68() * 9.0f;
-        if (func_150ADA20() & 1) {
-            s->field_1C = func_150ADA68() * s->field_14 + s->field_C;
+        s->field_28 = randomUnitFloat() * 9.0f;
+        if (randomU32() & 1) {
+            s->field_1C = randomUnitFloat() * s->field_14 + s->field_C;
         } else {
-            s->field_1C = func_150ADA68() * s->field_20 + s->field_C;
+            s->field_1C = randomUnitFloat() * s->field_20 + s->field_C;
         }
     }
     *(f32 *)(node + 0x30) += (s->field_1C - *(f32 *)(node + 0x30)) * 0.4f;
     s->field_38 -= frameDelta;
     if (s->field_38 < 0.0f) {
-        s->field_38 = func_150ADA68() * 10.0f;
-        s->field_34 = func_150ADA68() * s->field_30 + s->field_2C;
+        s->field_38 = randomUnitFloat() * 10.0f;
+        s->field_34 = randomUnitFloat() * s->field_30 + s->field_2C;
     }
     scale = 0.65000004f;
     s->field_3C += (s->field_34 - s->field_3C) * 0.4f;
@@ -158,8 +158,8 @@ s32 func_151BE6CC(void *node) {
     state = (State *)((u8 *)node + 0x110);
     *(s16 *)((u8 *)node + 0x170) -= frameTicks;
     if (*(s16 *)((u8 *)node + 0x170) < 0) {
-        *(s8 *)((u8 *)node + 0x18) = (s8)choices.values[func_150ADA20() & 3];
-        *(s16 *)((u8 *)node + 0x170) = (s16)((func_150ADA20() & 7) + 3);
+        *(s8 *)((u8 *)node + 0x18) = (s8)choices.values[randomU32() & 3];
+        *(s16 *)((u8 *)node + 0x170) = (s16)((randomU32() & 7) + 3);
     }
     current = state->value;
     state->value += (*(f32 *)((u8 *)node + 0x174) - current) * D_800AA8AC;

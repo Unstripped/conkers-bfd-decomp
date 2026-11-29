@@ -74,8 +74,8 @@ void func_150E42F8(s32 arg0) {
     baseZ = (s32) D_800D99F0[2];
     for (i = 0; i < arg0; i++) {
         y = 10000;
-        x = ((s32)func_150ADA20() % 500) + baseX;
-        z = ((s32)func_150ADA20() % 500) + baseZ;
+        x = ((s32)randomU32() % 500) + baseX;
+        z = ((s32)randomU32() % 500) + baseZ;
         y = func_1510F8D8(x, y, z, &surface);
         if ((limit != (f32) y) && (surface != 0)) {
             index = (s32) (surface - D_800DBE3C) / 12;
@@ -374,7 +374,7 @@ typedef struct GameE4E04Packet {
 } GameE4E04Packet;
 
 void func_150440A0(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_15049350();
 void func_150E5558(f32, f32, f32, f32, f32, f32, s32, s32);
 extern f32 D_800CC210, D_800CC214, D_800CC218;
@@ -493,7 +493,7 @@ void func_150E4E04(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     }
     while (count-- && ok) {
         f32 velocity;
-        velocity = func_150ADA68() * 957.0f + speed;
+        velocity = randomUnitFloat() * 957.0f + speed;
         angle = func_151EF610() % 256;
         if (doubled != 0) {
             velocity += velocity;
@@ -516,8 +516,8 @@ void func_150E4E04(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         packet.velocityZ = velocity * z;
         func_151EF610();
         packet.field2A = 0xA;
-        packet.field24 = func_150ADA68() * range + base;
-        packet.field26 = func_150ADA68() * range + base;
+        packet.field24 = randomUnitFloat() * range + base;
+        packet.field26 = randomUnitFloat() * range + base;
         if (func_15167D84(&packet, 0, 0, -1, 0xFF, 0) == NULL) {
             ok = 0;
         }
@@ -543,7 +543,6 @@ typedef struct Game111670Effect {
 
 void func_100226F0(void *, s32);
 f32 func_150484A0(f32, f32);
-f32 func_150ADA68(void);
 s32 func_151EF610(void);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 
@@ -590,15 +589,15 @@ void func_150E5558(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     }
     packet.duration = func_151EF610() % 60 + 60;
     packet.flags = 0x29E9;
-    fraction = func_150ADA68();
+    fraction = randomUnitFloat();
     packet.field4C = -0.78f;
     yaw = fraction * 4.6f + 1.5f;
     packet.velocity[0] = yaw * arg3;
     packet.velocity[1] = -yaw * arg4;
     packet.velocity[2] = yaw * arg5;
-    packet.acceleration[0] = func_150ADA68() * 6.0f + -3.0f;
-    packet.acceleration[2] = func_150ADA68() * 6.0f + -3.0f;
-    fraction = func_150ADA68() * 6.0f + -3.0f;
+    packet.acceleration[0] = randomUnitFloat() * 6.0f + -3.0f;
+    packet.acceleration[2] = randomUnitFloat() * 6.0f + -3.0f;
+    fraction = randomUnitFloat() * 6.0f + -3.0f;
     packet.field58 = 0;
     packet.field5C = 0;
     packet.acceleration[1] = fraction;

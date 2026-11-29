@@ -6,7 +6,7 @@
  */
 
 void matrixTransformOffset(f32 *, f32 *, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_15135DD0(f32 *, f32 *, f32, u8, s32);
 extern u8 D_800A9DF0[];
 extern f32 D_800AA0E4;
@@ -26,7 +26,7 @@ void func_151AF4D0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
             matrixTransformOffset((f32 *)(temp_v0 + 4), sp44, temp_a2);
             matrixTransformOffset((f32 *)(temp_v0 + 0x10), sp38, temp_a2);
             func_15135DD0(sp44, sp38,
-                          ((func_150ADA68() * 170.0f) + 71.0f) * D_800AA0E4,
+                          ((randomUnitFloat() * 170.0f) + 71.0f) * D_800AA0E4,
                           arg2, arg3);
         }
     }

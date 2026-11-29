@@ -65,7 +65,7 @@ void func_15137F30(void *, void *, void *, void *, f32, void *, void *, void *,
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32, f32, f32,
                    s32, s32, s32, s32, s32, s32);
 void collisionHitFromState(f32 *, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 void func_150F695C(void *arg0, void *arg1, void *arg2, void *arg3,
                     f32 arg4, u8 *arg5) {
@@ -94,9 +94,9 @@ void func_150F695C(void *arg0, void *arg1, void *arg2, void *arg3,
                    local.vectorA4, local.field98, local.vector8C,
                    &local.field88, &local.field86, &local.field85,
                    &local.scale);
-    random = func_150ADA68();
+    random = randomUnitFloat();
     local.scale *= 1.0f + (random + random);
-    selected = func_150ADA68() < 0.6f;
+    selected = randomUnitFloat() < 0.6f;
     if (selected != 0) {
         collisionHitFromState(&local.value, *(s32 *)(arg5 + 0x1C));
     } else {
@@ -107,7 +107,7 @@ void func_150F695C(void *arg0, void *arg1, void *arg2, void *arg3,
         local.value = -10000.0f;
     }
     if (selected) {
-        variant = func_150ADA68() < 0.5f;
+        variant = randomUnitFloat() < 0.5f;
     } else {
         variant = 0;
     }

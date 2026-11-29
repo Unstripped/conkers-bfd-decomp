@@ -71,7 +71,7 @@ typedef struct {
 
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 void func_1514C2F0(f32, f32, f32, f32, u8, s8, s16, u8, s32, f32, s32, u8);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800A01D0, D_800A01D4, D_800A01D8, D_800A01DC, D_800A01E0;
 
 /* Raw callers select foot 0 or 1 and supply the active actor. */
@@ -138,32 +138,32 @@ void func_150C1260(FootActor *arg0, u8 arg1) {
             particle.field72 = 0x10;
             particle.field74 = 0xF;
             particle.field70 = arg0->channel;
-            temp_v1_2 = (func_150ADA20() & 7) + 5;
+            temp_v1_2 = (randomU32() & 7) + 5;
             var_s1 = temp_v1_2 - 1;
             if (temp_v1_2 != 0) {
                 temp_fs5 = D_800A01D8;
                 temp_fs4 = D_800A01DC;
                 do {
-                    temp_s0 = func_150ADA20() & 0xFF;
-                    temp_fs0 = ((func_150ADA68() * temp_fs4) + temp_fs5) * 18.0f * sp124;
+                    temp_s0 = randomU32() & 0xFF;
+                    temp_fs0 = ((randomUnitFloat() * temp_fs4) + temp_fs5) * 18.0f * sp124;
                     temp_fs1 = byteAngleSin((temp_s0 - 0x40) & 0xFF);
                     temp_fs2 = byteAngleSin(temp_s0 & 0xFF);
-                    particle.field54 = (func_150ADA20() & 0x1F) + 0xF;
+                    particle.field54 = (randomU32() & 0x1F) + 0xF;
                     particle.field28 = (sp80 * temp_fs1) + position[0];
                     particle.field38 = temp_fs0;
                     particle.field2C = arg0->height + 2.0f;
                     particle.field30 = (sp80 * temp_fs2) + position[2];
                     particle.field34 = temp_fs0 * temp_fs1;
                     particle.field3C = temp_fs0 * temp_fs2;
-                    temp_fv1 = ((func_150ADA68() * temp_fs4) + temp_fs5) * sp124 * D_800A01E0;
+                    temp_fv1 = ((randomUnitFloat() * temp_fs4) + temp_fs5) * sp124 * D_800A01E0;
                     particle.field8 = temp_fv1;
                     particle.fieldC = temp_fv1;
                     particle.field0 = temp_fv1;
-                    particle.field10 = func_150ADA68() * 360.0f;
-                    particle.field14 = func_150ADA68() * 360.0f;
-                    particle.field18 = func_150ADA68() * 360.0f;
-                    particle.field40 = 25.0f - (func_150ADA68() * 50.0f);
-                    particle.field44 = 25.0f - (func_150ADA68() * 50.0f);
+                    particle.field10 = randomUnitFloat() * 360.0f;
+                    particle.field14 = randomUnitFloat() * 360.0f;
+                    particle.field18 = randomUnitFloat() * 360.0f;
+                    particle.field40 = 25.0f - (randomUnitFloat() * 50.0f);
+                    particle.field44 = 25.0f - (randomUnitFloat() * 50.0f);
                     temp_v0 = func_15132A4C(&particle, 3, 0xFF, 4, 0xFFU, 0);
                     if (temp_v0 != 0) {
                         *(f32 *)((u8 *)temp_v0 + 0x170) = (f32) arg0->height;

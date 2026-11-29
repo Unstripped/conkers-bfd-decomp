@@ -73,7 +73,7 @@ typedef struct Game1DCA70SprayTail {
 
 void func_150CCD90(f32, f32 *, f32 *, f32 *);
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_1514C678(f32, f32, s32, f32, s32, s32, s32, s32, s32, f32, s32, s32);
 extern f32 D_800AA108;
 extern f32 D_800AA10C;
@@ -136,14 +136,14 @@ void func_151AF6D4(void *arg0, s32 arg1, s32 arg2) {
     colors[3][4] = 0;
     packet.field0 = 0x50;
     packet.kind = 0x2502;
-    packet.duration = (func_150ADA20() % 61U) + 0x58;
+    packet.duration = (randomU32() % 61U) + 0x58;
     packet.field8 = 0;
     packet.fieldC = 0;
     packet.color[0] = 0xFF;
     packet.color[1] = 0xFF;
     packet.color[2] = 0xFF;
     packet.color[3] = 0xFF;
-    packet.size0 = packet.size1 = ((func_150ADA68() * 21.0f) + 91.0f) * D_800AA108;
+    packet.size0 = packet.size1 = ((randomUnitFloat() * 21.0f) + 91.0f) * D_800AA108;
     packet.flags = 0x401C0001;
     packet.scale[0] = 1.0f;
     packet.scale[1] = 1.0f;
@@ -154,10 +154,10 @@ void func_151AF6D4(void *arg0, s32 arg1, s32 arg2) {
     packet.rotation[2] = 0.0f;
     packet.position[1] = ground;
     packet.position[2] = position[2];
-    packet.field44 = (func_150ADA20() % 41U) + 0x50;
+    packet.field44 = (randomU32() % 41U) + 0x50;
     packet.field45 = 0xFF;
-    tail.duration = packet.duration - (func_150ADA20() % 6U) - 8;
-    tail.scale = ((func_150ADA68() * 40.0f) + 51.0f) * packet.size0 * D_800AA10C;
+    tail.duration = packet.duration - (randomU32() % 6U) - 8;
+    tail.scale = ((randomUnitFloat() * 40.0f) + 51.0f) * packet.size0 * D_800AA10C;
     packet.field46 = 0;
     packet.field47 = 6;
     {
@@ -169,9 +169,9 @@ void func_151AF6D4(void *arg0, s32 arg1, s32 arg2) {
             func_10022EC0((u8 *)result + 0x128, &tail, 8);
         }
     }
-    count = (func_150ADA20() % 11U) + 5;
+    count = (randomU32() % 11U) + 5;
     func_1514C678(position[0], position[1], *(s32 *)&position[2],
-                  (func_150ADA68() * 17.0f) + 29.0f, 0, 0xFF, count, 0x10, 0, 0.0f, 0, 0xFF);
+                  (randomUnitFloat() * 17.0f) + 29.0f, 0, 0xFF, count, 0x10, 0, 0.0f, 0, 0xFF);
 }
 s32 func_151AFBD4(void *arg0) {
     s16 temp_v0;
@@ -231,7 +231,6 @@ typedef struct Game1DCA70Particle {
 void *func_10022EC0(void *, const void *, u32);
 void *func_15130374(s32, u8, s32, u8, s32);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
-f32 func_150ADA68(void);
 extern f32 D_800AA110, D_800AA114, D_800AA118, D_800AA11C;
 
 s32 func_151AFC88(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
@@ -248,7 +247,7 @@ s32 func_151AFC88(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.kind = 0xE03;
     packet.flags = 0x200005;
     packet.field4 = 0;
-    packet.duration = (func_150ADA20() & 0xF) + 0x19;
+    packet.duration = (randomU32() & 0xF) + 0x19;
     packet.fieldC = 0;
     packet.field10 = 0;
     packet.color1[0] = 0xB0;
@@ -258,25 +257,25 @@ s32 func_151AFC88(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.color0[1] = 0xB;
     packet.color0[2] = 0x6A;
     packet.color0[3] = 0xFF;
-    packet.color1[3] = (func_150ADA20() % 156U) + 0x64;
+    packet.color1[3] = (randomU32() % 156U) + 0x64;
     packet.field1C = 0xFF;
     packet.field60 = 3;
     packet.field61 = 3;
-    packet.size1 = (func_150ADA68() * 202.0f) + 101.0f;
+    packet.size1 = (randomUnitFloat() * 202.0f) + 101.0f;
     packet.position[0] = arg2;
     packet.position[1] = arg3;
     packet.position[2] = arg4;
     size = packet.size1;
     packet.size0 = size;
-    sp24 = func_150ADA20();
-    fraction = func_150ADA68();
+    sp24 = randomU32();
+    fraction = randomUnitFloat();
     yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16) ((sp24 % 21U) - 0x14), ((fraction * D_800AA110) + 500.0f) * D_800AA114, &packet.direction);
     packet.flags58 = 0xE05;
     packet.field54 = 0.0f;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x40;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x80;
     }
     packet.field62 = 6;

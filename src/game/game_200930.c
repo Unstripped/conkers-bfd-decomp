@@ -24,7 +24,7 @@ void func_100043B4(void *, s32);
 u16 func_10010E78(s32, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 void *func_10022EC0(void *, const void *, u32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_15102920(f32, u8, void *, f32 *, s16, u8, u8, s32, u8, s32);
 void * func_15132A4C(void *, s32, s32, s32, u8, s32);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
@@ -206,14 +206,14 @@ block_9:
             sp19F = 1;
         }
         sp197 = func_15145C90(sp198);
-        if ((func_150ADA20() & 1) || (sp197 == 0)) {
+        if ((randomU32() & 1) || (sp197 == 0)) {
             sp18C = 1;
         } else {
             sp18C = 0;
         }
         if (var_v1 == 1) {
             if (sp18C != 0) {
-                sp180 = (func_150ADA20() % 3U) + 0x459;
+                sp180 = (randomU32() % 3U) + 0x459;
                 if (maxPlayerIndex == 0) {
                     func_1000FA64((u16)sp180, (s16) (s32) *(f32 *)((u8 *)arg0 + 0), (s16) (s32) *(f32 *)((u8 *)arg0 + 4), (s16) (s32) *(f32 *)((u8 *)arg0 + 8), 0x4000, 0x4B0, 0x320, D_1000EC24, 0x28, 0, 0, 0);
                     sp180 = 0x106;
@@ -221,9 +221,9 @@ block_9:
             } else {
                 sp180 = 0xB0;
             }
-            func_10010E78(0, sp180, 0x6590U, (s32) (s16) ((func_150ADA20() % 500U) - 0xFA), 0, 0, (s32) *(f32 *)((u8 *)arg0 + 0), (s32) *(f32 *)((u8 *)arg0 + 4), (s32) *(f32 *)((u8 *)arg0 + 8), 0x1F4, 0x320);
+            func_10010E78(0, sp180, 0x6590U, (s32) (s16) ((randomU32() % 500U) - 0xFA), 0, 0, (s32) *(f32 *)((u8 *)arg0 + 0), (s32) *(f32 *)((u8 *)arg0 + 4), (s32) *(f32 *)((u8 *)arg0 + 8), 0x1F4, 0x320);
         }
-        if (func_150ADA68() < D_800DCA24) {
+        if (randomUnitFloat() < D_800DCA24) {
             emitter.field00 = 5 >> D_800DCA20;
             emitter.field04 = 4 >> D_800DCA20;
             emitter.position = *(Vec3 *)arg0;
@@ -307,25 +307,25 @@ block_9:
             packet.field56 = (s16) sp190;
             if (sp18C != 0) {
                 if (vec3Normalize(arg1, &normal.x, &sp80, &sp7C) != 0) {
-                    temp_fv1_2 = (func_150ADA68() * 12.0f) + 3.0f;
-                    packet.field54 = (func_150ADA20() % 11U) + 0x1E;
+                    temp_fv1_2 = (randomUnitFloat() * 12.0f) + 3.0f;
+                    packet.field54 = (randomU32() % 11U) + 0x1E;
                     packet.field34 = -normal.x * temp_fv1_2;
                     packet.field38 = -normal.y * temp_fv1_2;
                     packet.field3C = -normal.z * temp_fv1_2;
-                    packet.rotation.x = ((func_150ADA68() * D_800AB190) + D_800AB194) * D_800AB198;
-                    packet.rotation.y = ((func_150ADA68() * D_800AB19C) + D_800AB1A0) * D_800AB1A4;
-                    packet.rotation.z = ((func_150ADA68() * D_800AB1A8) + D_800AB1AC) * D_800AB1B0;
-                    temp_ft1 = (func_150ADA68() * D_800AB1B4) + -744.0f;
+                    packet.rotation.x = ((randomUnitFloat() * D_800AB190) + D_800AB194) * D_800AB198;
+                    packet.rotation.y = ((randomUnitFloat() * D_800AB19C) + D_800AB1A0) * D_800AB1A4;
+                    packet.rotation.z = ((randomUnitFloat() * D_800AB1A8) + D_800AB1AC) * D_800AB1B0;
+                    temp_ft1 = (randomUnitFloat() * D_800AB1B4) + -744.0f;
                     packet.field50 = 0x39E8;
                     packet.field61 = 8;
                     packet.field4C = temp_ft1 * D_800AB1B8;
                     func_15132A4C(&packet.field00, 3, 0xFF, 0, (u8) (s32) arg4, arg5);
                 }
             } else {
-                aux.timer = (func_150ADA20() & 0xF) + 0x14;
+                aux.timer = (randomU32() & 0xF) + 0x14;
                 aux.angle = 0.0f;
-                aux.rate = ((func_150ADA68() * D_800AB1BC) + D_800AB1BC) * D_800AB1C0;
-                temp_ft0 = func_150ADA68() * D_800AB1C4;
+                aux.rate = ((randomUnitFloat() * D_800AB1BC) + D_800AB1BC) * D_800AB1C0;
+                temp_ft0 = randomUnitFloat() * D_800AB1C4;
                 packet.field54 = 0x12C;
                 packet.field34 = 0.0f;
                 packet.field38 = 0.0f;
@@ -342,7 +342,7 @@ block_9:
             }
         }
         if ((sp19F != 0) && (sp197 != 0)) {
-            func_15102920((func_150ADA68() * 20.0f) + 15.0f, 0xFF, &surface.words[0], &position.x, 0x12C, 1, 1, 0, (s32)(u8)arg4, arg5);
+            func_15102920((randomUnitFloat() * 20.0f) + 15.0f, 0xFF, &surface.words[0], &position.x, 0x12C, 1, 1, 0, (s32)(u8)arg4, arg5);
         }
         break;
     case 2:
@@ -449,13 +449,13 @@ void func_151D3F14(void *arg0, u8 arg1, s32 arg2) {
 
     particle.type = 3;
     particle.subtype = -1;
-    particle.duration = (func_150ADA20() % 3U) + 4;
+    particle.duration = (randomU32() % 3U) + 4;
     particle.flags = 0;
     position.x = (s32)*(f32 *)((u8 *)arg0);
     position.y = (s32)*(f32 *)((u8 *)arg0 + 4);
     position.z = (s32)*(f32 *)((u8 *)arg0 + 8);
     lightEffectCreate((u8 *)&particle, &position.x,
-                   (func_150ADA20() % 13U) + 0x14,
+                   (randomU32() % 13U) + 0x14,
                    0xFF, 0xE8, 0xAB, 0xFF, 0, 0, arg1, arg2);
 }
 void func_151D3FF4(f32 *arg0, u8 arg1, s32 arg2) {
@@ -464,13 +464,13 @@ void func_151D3FF4(f32 *arg0, u8 arg1, s32 arg2) {
 
     particle.type = 3;
     particle.subtype = -1;
-    particle.duration = (func_150ADA20() % 11U) + 0x14;
+    particle.duration = (randomU32() % 11U) + 0x14;
     particle.flags = 0;
     position.x = (s32)arg0[0];
     position.y = (s32)arg0[1];
     position.z = (s32)arg0[2];
     lightEffectCreate((u8 *)&particle, &position.x,
-                   (func_150ADA20() % 24U) + 0x22,
+                   (randomU32() % 24U) + 0x22,
                    0xFF, 0xA1, 0xA2, 0xFF, 0, 0, arg1, arg2);
 }
 f32 func_150484A0(f32, f32);
@@ -525,7 +525,6 @@ void func_151D42E8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
                   (arg2 - (s32)actors) / 0x32C, var_v0, 0, 0);
 }
 void func_1503F404(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-f32 func_150ADA68(void);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 
 typedef struct Game200930TransformPacket {
@@ -581,7 +580,7 @@ void func_151D4408(void *arg0, void *arg1, s32 arg2, void *arg3,
                   (s32)&second[1], (s32)&second[2]);
     packet.rotation[0] += 180.0f;
     }
-    random = func_150ADA68();
+    random = randomUnitFloat();
     packet.field00 = 1.0f;
     packet.field04 = 1.0f;
     packet.field0C = 0.042000003f * arg4;
@@ -594,12 +593,12 @@ void func_151D4408(void *arg0, void *arg1, s32 arg2, void *arg3,
     packet.velocity[0] = *(f32 *)arg1 * speed;
     packet.velocity[1] = *(f32 *)((u8 *)arg1 + 4) * speed;
     packet.velocity[2] = *(f32 *)((u8 *)arg1 + 8) * speed;
-    packet.field40 = ((func_150ADA68() * 6378.0f) + -3189.0f) * 0.001f;
+    packet.field40 = ((randomUnitFloat() * 6378.0f) + -3189.0f) * 0.001f;
     packet.field44 = 0.0f;
-    packet.field48 = ((func_150ADA68() * 6378.0f) + -3189.0f) * 0.001f;
-    packet.field4C = ((func_150ADA68() * 320.0f) + -707.0f) * 0.001f;
+    packet.field48 = ((randomUnitFloat() * 6378.0f) + -3189.0f) * 0.001f;
+    packet.field4C = ((randomUnitFloat() * 320.0f) + -707.0f) * 0.001f;
     packet.field50 = 0x29E8;
-    packet.field54 = (func_150ADA20() & 7) + 0x1C;
+    packet.field54 = (randomU32() & 7) + 0x1C;
     packet.field56 = 0x25;
     packet.field58 = 0;
     packet.field5C = 0;
@@ -762,7 +761,7 @@ void func_151D4794(void *arg0) {
         delta.y = *(f32 *)((u8 *)temp_s0 + 0x18) - position.y;
         delta.z = *(f32 *)((u8 *)temp_s0 + 0x1C) - position.z;
         if (!(func_15143E64(&delta.x) > 5.0f)) {
-            temp_s0->value = (f32) (temp_s0->value + ((D_800AB1FC + (func_150ADA68() * D_800AB200)) * frameDelta));
+            temp_s0->value = (f32) (temp_s0->value + ((D_800AB1FC + (randomUnitFloat() * D_800AB200)) * frameDelta));
             if (temp_s0->value > 1.0f) {
                 descriptor.field1D = 0x6C;
                 descriptor.field08 = 0x5103;
@@ -795,35 +794,35 @@ void func_151D4794(void *arg0) {
                 aux.fieldC = D_800AB204;
                 descriptor.field24 = D_800AB208;
                 do {
-                    temp_fv0 = func_150ADA68();
+                    temp_fv0 = randomUnitFloat();
                     descriptor.field30 = (delta.x * temp_fv0) + position.x;
                     descriptor.field34 = (delta.y * temp_fv0) + position.y;
                     descriptor.field38 = (delta.z * temp_fv0) + position.z;
                     descriptor.field48 = delta.x * frameDeltaInverse * temp_fs0;
                     descriptor.field4C = delta.y * frameDeltaInverse * temp_fs0;
                     descriptor.field50 = delta.z * frameDeltaInverse * temp_fs0;
-                    aux.field0 = func_150ADA20();
-                    aux.field1 = func_150ADA20();
-                    aux.field2 = (func_150ADA20() % 5U) + 4;
-                    aux.field3 = (func_150ADA20() % 5U) + 4;
-                    aux.field4 = func_150ADA68() * 6.0f;
-                    aux.field8 = func_150ADA68() * 6.0f;
-                    temp_ft5 = func_150ADA68() * D_800AB210;
+                    aux.field0 = randomU32();
+                    aux.field1 = randomU32();
+                    aux.field2 = (randomU32() % 5U) + 4;
+                    aux.field3 = (randomU32() % 5U) + 4;
+                    aux.field4 = randomUnitFloat() * 6.0f;
+                    aux.field8 = randomUnitFloat() * 6.0f;
+                    temp_ft5 = randomUnitFloat() * D_800AB210;
                     descriptor.field58 &= ~0xC0;
                     descriptor.field54 = temp_ft5 + D_800AB214;
                     var_v1 = 0;
-                    if (func_150ADA20() & 1) {
+                    if (randomU32() & 1) {
                         var_v1 = 0x80;
                     }
-                                    if (func_150ADA20() & 1) {
+                                    if (randomU32() & 1) {
                         var_v0 = 0x40;
                     } else {
                         var_v0 = 0;
                     }
                     descriptor.field58 |= var_v0 | var_v1;
-                    descriptor.field1B = (func_150ADA20() % 61U) + 0x3C;
-                    descriptor.field0A = (func_150ADA20() % 11U) + 0x46;
-                    temp_ft3 = (func_150ADA68() * 40.0f) + 40.0f;
+                    descriptor.field1B = (randomU32() % 61U) + 0x3C;
+                    descriptor.field0A = (randomU32() % 11U) + 0x46;
+                    temp_ft3 = (randomUnitFloat() * 40.0f) + 40.0f;
                     descriptor.field2C = temp_ft3;
                     descriptor.field28 = temp_ft3;
                     temp_v0 = func_15130280(&descriptor.field00, 1, 0, 0x10, (s32) *(u8 *)((u8 *)arg0 + 0xC), (s32) *(u8 *)((u8 *)arg0 + 1));
@@ -1061,7 +1060,7 @@ void func_151D5404(void *arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4,
     locals.descriptor.field0 = 1;
     locals.payload.value3 = arg3;
     locals.descriptor.field2 =
-        (s16)((func_150ADA20() % (u32)(arg5 + 1)) + arg4);
+        (s16)((randomU32() % (u32)(arg5 + 1)) + arg4);
     locals.descriptor.field4 = 0;
     locals.descriptor.field6 = 0;
     var_s0 = 0;
@@ -1141,7 +1140,6 @@ void func_151D5514(f32 *arg0, u8 arg1, s32 arg2) {
     func_1514FCE8(&effect.field00, arg1, arg2);
 }
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
-f32 func_150ADA68(void);
 void func_151D5514(f32 *, u8, s32);
 
 void func_151D5648(f32 *arg0, u8 arg1, s32 arg2) {
@@ -1151,8 +1149,8 @@ void func_151D5648(f32 *arg0, u8 arg1, s32 arg2) {
 
     func_151D5514(arg0, arg1, arg2);
     func_151D3FF4(arg0, arg1, arg2);
-    random_float = func_150ADA68();
-    random = func_150ADA20();
+    random_float = randomUnitFloat();
+    random = randomU32();
     random_value = (random % 56U) + 0xC8;
     func_151541B8(arg0, (random_float * 4.0f) + 12.0f, 1.6409999f,
                   (f32)random_value, 0.0f, arg1, arg2);

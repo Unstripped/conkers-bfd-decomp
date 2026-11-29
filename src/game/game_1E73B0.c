@@ -357,7 +357,7 @@ s32 func_151BB0E0(R5CFx *arg0, s32 arg1, u32 *arg2, s32 arg3, s32 *arg4, s32 arg
                     alpha += 8;
                     if (alpha >= 0x100) {
                         alpha = 0xFF;
-                        timer = (func_150ADA20() & 0x200) + 0x12C;
+                        timer = (randomU32() & 0x200) + 0x12C;
                         rising = 0;
                     }
                 } else {
@@ -373,7 +373,7 @@ s32 func_151BB0E0(R5CFx *arg0, s32 arg1, u32 *arg2, s32 arg3, s32 *arg4, s32 arg
                     if (*arg6 == 0x4A8) {
                         func_1000FA64(0x4A9, (s32)owner->x, (s32)owner->y, (s32)owner->z, 0x2EE0, 0x320, 0xC8,
                                       (void *)func_151BB0E0, (s32)owner, mode | 0x880, 8, 0);
-                        timer = (func_150ADA20() & 0x200) + 0x384;
+                        timer = (randomU32() & 0x200) + 0x384;
                     }
                 }
             }
@@ -713,17 +713,17 @@ void func_151BBEE4(void *arg0, u8 arg1, s32 arg2) {
 
     descriptor.type = 3;
     descriptor.neg_one = -1;
-    descriptor.lifetime = (func_150ADA20() & 0xF) + 5;
+    descriptor.lifetime = (randomU32() & 0xF) + 5;
     descriptor.zero = 0;
     position[0] = (s32)*(f32 *)arg0;
     position[1] = (s32)*(f32 *)((u8 *)arg0 + 4);
     position[2] = (s32)*(f32 *)((u8 *)arg0 + 8);
     lightEffectCreate((u8 *)&descriptor, position,
-                  (func_150ADA20() % 21U) + 0x1E,
+                  (randomU32() % 21U) + 0x1E,
                   0xFF, 0x61, 0x36, 0xFF, 0, 0, arg1, arg2);
 }
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_150E7FEC(f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_151BBFBC(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
@@ -734,12 +734,12 @@ void func_151BBFBC(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
         s32 pad1;
     } locals;
 
-    locals.scale = func_150ADA68();
-    locals.random_value = func_150ADA20();
+    locals.scale = randomUnitFloat();
+    locals.random_value = randomU32();
     func_150E7FEC((locals.scale * 75.0f) + 75.0f,
                   ((locals.random_value % 56U) + 0xC8) & 0xFF,
                   arg0, arg1,
-                  (func_150ADA20() % 205U) + 0x12B,
+                  (randomU32() % 205U) + 0x12B,
                   1, 1, 0, 0, 0, (s32)arg2, 0);
 }
 void func_151BC074(s32 arg0) {

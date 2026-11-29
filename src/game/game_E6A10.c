@@ -125,9 +125,9 @@ void func_150B9D8C(void *arg0) {
         packet.field_14 = 0;
         packet.field_15 = 0xFF;
         packet.flags = 0x30001;
-        random0 = func_150ADA20();
-        random1 = func_150ADA20();
-        random2 = func_150ADA20();
+        random0 = randomU32();
+        random1 = randomU32();
+        random2 = randomU32();
         func_1513C4EC(&packet, 0, 2, 0, (f32) *(s16 *)((u8 *)arg0 + 0x9C),
             (f32) (*(s16 *)((u8 *)arg0 + 0xA6) + 2),
             (f32) *(s16 *)((u8 *)arg0 + 0xA0), ((f32) *(s16 *)((u8 *)arg0 + 0xA2)), ((f32) *(s16 *)((u8 *)arg0 + 0xA2)),

@@ -49,7 +49,7 @@ typedef struct {
     u8 tail14[0x44];
 } BeeCavernPayload;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800A0000, D_800A0004;
 extern s32 frameTicks;
 
@@ -61,10 +61,10 @@ void func_150BDF0C(u8 *arg0) {
 
     *(s16 *)(arg0 + 0x2C) -= frameTicks;
     if (*(s16 *)(arg0 + 0x2C) < 0) {
-        spawn.field0 = func_150ADA68() * 270.0f + -135.0f;
+        spawn.field0 = randomUnitFloat() * 270.0f + -135.0f;
         spawn.field4 = -120.0f;
-        spawn.field8 = func_150ADA68() * 10.0f + 3.0f;
-        spawn.fieldC = func_150ADA68() * 17.0f + 9.0f;
+        spawn.field8 = randomUnitFloat() * 10.0f + 3.0f;
+        spawn.fieldC = randomUnitFloat() * 17.0f + 9.0f;
         spawn.field10 = 0xAB;
         spawn.field12 = 1000;
         spawn.field14 = 0x31;
@@ -74,7 +74,7 @@ void func_150BDF0C(u8 *arg0) {
         spawn.field1B = 0xFF;
         spawn.field1C = 0xFF;
         spawn.field1D = 0xFF;
-        spawn.field1E = (u32)func_150ADA20() % 156U + 100;
+        spawn.field1E = (u32)randomU32() % 156U + 100;
         spawn.field1F = 0xFF;
         spawn.field20 = 0xFF;
         spawn.field21 = 0xFF;
@@ -97,12 +97,12 @@ void func_150BDF0C(u8 *arg0) {
         payload.owner = (void *)state->value;
         payload.fieldD = 0;
         payload.fieldC = 0;
-        payload.field10 = func_150ADA68() * D_800A0000 + D_800A0004;
+        payload.field10 = randomUnitFloat() * D_800A0000 + D_800A0004;
         effect = func_1515548C(&spawn, 10, 0, 0, 0x58, arg0[0xC], 0);
         if (effect != 0) {
             func_10022EC0(effect + 0x70, &payload, 0x58);
         }
-        state->field4 = (u32)func_150ADA20() % 151U + 25;
+        state->field4 = (u32)randomU32() % 151U + 25;
     }
 }
 

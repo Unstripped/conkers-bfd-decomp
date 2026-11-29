@@ -16,7 +16,7 @@ typedef struct GameFC5F0Surface {
 } GameFC5F0Surface;
 
 void collisionHitFromState(GameFC5F0Surface *, void *);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32,
                       f32, f32, s32, void *, s32, s32, s32, s32);
@@ -39,21 +39,21 @@ void func_150CF140(u8 *arg0) {
         return;
     }
     if (*(s32 *)(owner + 0x1D4) != 0) {
-        *(f32 *)(state + 8) += (0.06f + func_150ADA68() * 0.0704f) * frameDelta;
+        *(f32 *)(state + 8) += (0.06f + randomUnitFloat() * 0.0704f) * frameDelta;
         func_1515C244(owner, &origin, &upper, &lower);
         radius = (upper + lower) * 0.5f;
         collisionHitFromState(&surface, owner);
         while (*(f32 *)(state + 8) > 1.0f) {
-            angle = func_150ADA20() & 0xFF;
-            yawPitchRadiusToVector(angle, (s16)((func_150ADA20() % 76U) - 0x40), radius, &position);
+            angle = randomU32() & 0xFF;
+            yawPitchRadiusToVector(angle, (s16)((randomU32() % 76U) - 0x40), radius, &position);
             position.x += origin.x;
             position.y += origin.y;
             position.z += origin.z;
-            yawPitchRadiusToVector(angle, (s16)((func_150ADA20() % 54U) - 0x38),
-                           func_150ADA68() * 1.4430001f + 2.2680001f, &direction);
-            func_151D9014(&position.x, &direction.x, 5, func_150ADA68() * 0.286f + -0.78700006f,
-                           (func_150ADA20() % 21U) + 0x1E, (func_150ADA20() % 156U) + 0x64,
-                           func_150ADA68() * 50.0f + 48.0f, 1, 1.0f, 1.0f,
+            yawPitchRadiusToVector(angle, (s16)((randomU32() % 54U) - 0x38),
+                           randomUnitFloat() * 1.4430001f + 2.2680001f, &direction);
+            func_151D9014(&position.x, &direction.x, 5, randomUnitFloat() * 0.286f + -0.78700006f,
+                           (randomU32() % 21U) + 0x1E, (randomU32() % 156U) + 0x64,
+                           randomUnitFloat() * 50.0f + 48.0f, 1, 1.0f, 1.0f,
                            0, &surface, 1, 0, arg0[0xC], arg0[1]);
             *(f32 *)(state + 8) -= 1.0f;
         }

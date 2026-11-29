@@ -66,7 +66,7 @@ typedef struct GameFA360DriftInit {
 } GameFA360DriftInit;
 
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
 
 void *func_150CCEB0(GameFA360Emitter *arg0, u8 arg1, u8 arg2) {
@@ -85,9 +85,9 @@ void *func_150CCEB0(GameFA360Emitter *arg0, u8 arg1, u8 arg2) {
     packet.color[3] = 0xFF;
     packet.range = arg0->range;
     packet.position = arg0->position;
-    packet.direction.x = func_150ADA68() * 360.0f;
-    packet.direction.y = func_150ADA68() * 360.0f;
-    packet.direction.z = func_150ADA68() * 360.0f;
+    packet.direction.x = randomUnitFloat() * 360.0f;
+    packet.direction.y = randomUnitFloat() * 360.0f;
+    packet.direction.z = randomUnitFloat() * 360.0f;
     packet.mode = 0xC03E1;
     packet.scale.x = 0.0f;
     packet.scale.y = 0.0f;
@@ -100,15 +100,15 @@ void *func_150CCEB0(GameFA360Emitter *arg0, u8 arg1, u8 arg2) {
     drift.minVy = arg0->minVy;
     drift.drag = arg0->drag;
     drift.gravity = arg0->gravity;
-    drift.offsetX = (func_150ADA68() * 20000.0f + -10000.0f) * 0.001f;
-    drift.offsetY = (func_150ADA68() * 20000.0f + -10000.0f) * 0.001f;
-    drift.offsetZ = (func_150ADA68() * 20000.0f + -10000.0f) * 0.001f;
+    drift.offsetX = (randomUnitFloat() * 20000.0f + -10000.0f) * 0.001f;
+    drift.offsetY = (randomUnitFloat() * 20000.0f + -10000.0f) * 0.001f;
+    drift.offsetZ = (randomUnitFloat() * 20000.0f + -10000.0f) * 0.001f;
     drift.swayAngle = 0.0f;
-    drift.swaySpeed = (func_150ADA68() * 206.0f + 58.0f) * 0.001f;
-    drift.swayRadius = func_150ADA68() * 360.0f;
+    drift.swaySpeed = (randomUnitFloat() * 206.0f + 58.0f) * 0.001f;
+    drift.swayRadius = randomUnitFloat() * 360.0f;
     drift.phase = 0.0f;
-    drift.phaseSpeed = func_150ADA68() * 1210.0f * 0.0001f;
-    drift.phaseScale = (func_150ADA68() * 12960.0f + 15241.0f) * 0.0001f;
+    drift.phaseSpeed = randomUnitFloat() * 1210.0f * 0.0001f;
+    drift.phaseScale = (randomUnitFloat() * 12960.0f + 15241.0f) * 0.0001f;
     result = func_1513D524(&packet, 0x13, 0x1E, 0, 0x11, 0, 0x40, arg1, arg2);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x110, &drift, 0x40);
@@ -271,7 +271,6 @@ typedef struct {
 } GameFA360Particle;
 typedef struct { f32 values[5]; } GameFA360Angles;
 
-f32 func_150ADA68(void);
 void func_1514373C(f32, f32, f32 *, f32 *);
 void func_15152874(GameFA360Particle *, u8, s32);
 f32 fabsf(f32);
@@ -300,8 +299,8 @@ void func_150CD7F8(u8 *arg0) {
         particle.field48 = -10.1175995f;
         do {
             angles = D_80088874;
-            index = func_150ADA20() % 5U;
-            angle = func_150ADA68() * 0.59999996f;
+            index = randomU32() % 5U;
+            angle = randomUnitFloat() * 0.59999996f;
             angle += angles.values[index];
             yaw = *(f32 *)(cameras + 0x380 + renderPlayerIndex * 0x9A0) - 180.0f;
             while (yaw > 360.0f) {
@@ -313,7 +312,7 @@ void func_150CD7F8(u8 *arg0) {
             yaw *= 0.017453292f;
             diff = angle - yaw;
             if (fabsf(diff) < 0.39269912f) {
-                random = func_150ADA68();
+                random = randomUnitFloat();
                 particle.position.y = 1613.5835f * random + 2411.0085f + 500.0f;
                 func_1514373C(angle, random * (10426.68 - 8400.0) + 8400.0,
                               &particle.position.x, &particle.position.z);

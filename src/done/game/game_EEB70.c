@@ -23,7 +23,7 @@ typedef struct {
     u8 mode, count, pad1E[2];
 } GameEEB70Descriptor;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 s32 func_150C16C0(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
                   s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
@@ -55,16 +55,16 @@ s32 func_150C16C0(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     position.y = arg3;
     position.z = arg4;
     do {
-        angle = (func_150ADA20() % 13U) - 63;
+        angle = (randomU32() % 13U) - 63;
         angleSin = byteAngleSin(angle);
         angleCos = byteAngleSin(angle - 64);
         directionSin = byteAngleSin(arg8);
         directionCos = byteAngleSin(arg8 - 64);
-        speed = func_150ADA68() * 17.4f + 25.5f;
-        position.count = func_150ADA20() % 9U + 5;
-        position.life = (func_150ADA20() & 0x3F) + 90;
-        motion.first = func_150ADA68() * 20.2f + 24.7f;
-        motion.second = func_150ADA68() * 0.2f + 0.4f;
+        speed = randomUnitFloat() * 17.4f + 25.5f;
+        position.count = randomU32() % 9U + 5;
+        position.life = (randomU32() & 0x3F) + 90;
+        motion.first = randomUnitFloat() * 20.2f + 24.7f;
+        motion.second = randomUnitFloat() * 0.2f + 0.4f;
         motion.x = speed * angleSin * directionCos;
         motion.y = -speed * angleCos;
         motion.z = speed * angleSin * directionSin;

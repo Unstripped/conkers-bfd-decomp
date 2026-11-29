@@ -66,10 +66,10 @@ void func_151DF1BC(void) {
             D_8008FEF8 = D_8008FEF8 == 0;
             if (D_8008FEF8 == 0) {
                 animation = 0xE;
-                func_1001263C((func_150ADA20() & 1) + 0xC8, 0x7D00, 0x40);
+                func_1001263C((randomU32() & 1) + 0xC8, 0x7D00, 0x40);
             } else {
                 animation = 0xF;
-                func_1001263C(func_150ADA20() % 3U + 0xBE, 0x7D00, 0x40);
+                func_1001263C(randomU32() % 3U + 0xBE, 0x7D00, 0x40);
             }
             if (actor != NULL) {
                 actor->animationId = animation;

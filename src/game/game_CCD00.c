@@ -20,7 +20,7 @@ typedef struct GameCCD00Node {
 
 GameCCD00Node *func_1509B704(s16);
 s32 func_151E5F64(s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern u8 *gameFlags;
 extern s32 currentLevel;
 extern s32 previousLevel;
@@ -90,7 +90,7 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
                 sumEntry++;
             } while (sumEntry < arg2 + arg2[2]);
         }
-        threshold = (s32)(func_150ADA68() * (f32)total);
+        threshold = (s32)(randomUnitFloat() * (f32)total);
         total = 0;
         entry = arg2;
         if (arg2[2] > 0) {

@@ -55,11 +55,11 @@ void func_150E0348(void *arg0, u8 arg1, s32 arg2) {
     packet.sp3C = D_800A0FB8;
     func_1513418C(&packet, 0, arg1, arg2);
 }
-/* Call context: func_150ADA20: unique active declaration in the allowed source */
-/* Call context: func_150ADA68: unique active declaration in the allowed source */
+/* Call context: randomU32: unique active declaration in the allowed source */
+/* Call context: randomUnitFloat: unique active declaration in the allowed source */
 /* Call context: yawPitchRadiusToVector: matched US definition in src/game/game_16EE20.c */
 /* Call context: func_151A26EC: unique active project prototype */
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -78,21 +78,21 @@ void func_150E03F8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, v
     position[0] = arg0;
     position[1] = arg1;
     position[2] = arg2;
-    random_a = func_150ADA20();
-    random_b = func_150ADA20();
-    alpha_random = func_150ADA68();
+    random_a = randomU32();
+    random_b = randomU32();
+    alpha_random = randomUnitFloat();
     yawPitchRadiusToVector((s16) (random_a & 0xFF), (s16) ((random_b % 65U) - 0x20), alpha_random * 5.87f, &direction[0]);
-    scale = (func_150ADA68() * 0.16900001f) + 0.186f;
+    scale = (randomUnitFloat() * 0.16900001f) + 0.186f;
     acceleration[0] = 0.0f;
     acceleration[1] = 0.0f;
     acceleration[2] = 0.0f;
     direction[0] += -arg3 * frameDeltaInverse * scale;
     direction[1] += -arg4 * frameDeltaInverse * scale;
     direction[2] += -arg5 * frameDeltaInverse * scale;
-    alpha_random = func_150ADA68();
-    size_random = func_150ADA68();
-    random_a = func_150ADA20();
-    random_b = func_150ADA20();
+    alpha_random = randomUnitFloat();
+    size_random = randomUnitFloat();
+    random_a = randomU32();
+    random_b = randomU32();
     func_151A26EC(&position[0], &acceleration[0], &direction[0], 0.986891f, (alpha_random * 0.23f) + -0.337f, (size_random * 200.0f) + 150.0f, (random_a % 26U) + 0x28, (random_b % 201U) + 0x37, 0x1E, 0x14, 0, -1, 0x34, 0x35, 0x34, (s32) *((u8 *)arg6 + 0xC), (s32) *((u8 *)arg6 + 1));
 }
 extern f32 D_800A0FD4;
@@ -121,7 +121,6 @@ void func_150E05F8(void *arg0) {
 }
 void *func_15102B38(void *, u8, Vec3f *, Vec3f *, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
 void matrixTransformOffsets(f32 **, f32 **, s32, s32);
-f32 func_150ADA68(void);
 extern u8 D_80088988;
 extern Vec3f D_800A0F70[];
 extern Vec3f D_800A0F88[];
@@ -139,11 +138,11 @@ void func_150E06D8(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     target = position;
     matrixTransformOffsets(&source, &target,
                   *(s32 *)((u8 *)arg0 + 0x1D4) + (D_80088988 << 6), 1);
-    dimensions[1] = (func_150ADA68() * 1) + 2.0f;
-    dimensions[0] = (func_150ADA68() * 14.0f) + 28.0f;
+    dimensions[1] = (randomUnitFloat() * 1) + 2.0f;
+    dimensions[0] = (randomUnitFloat() * 14.0f) + 28.0f;
     func_15102B38(arg0, D_80088988, &D_800A0F70[arg1], &D_800A0F88[arg1],
-                   dimensions, (func_150ADA20() % 3U) + 4,
-                   (func_150ADA20() % 156U) + 0x64,
-                   (func_150ADA68() * 300.0f) + 400.0f,
+                   dimensions, (randomU32() % 3U) + 4,
+                   (randomU32() % 156U) + 0x64,
+                   (randomUnitFloat() * 300.0f) + 400.0f,
                    (s32)position, 0xFF, 0, -1, arg2, arg3);
 }

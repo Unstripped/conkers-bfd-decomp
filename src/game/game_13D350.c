@@ -434,8 +434,8 @@ void func_15111858(void) {
         s32 temp_ft3;
         union { f32 value; u16 half[2]; } sp78;
 
-        temp_fs1 = (f32) (func_150ADA20() % 36000U) * 0.00017453292f;
-        temp_fv1 = (f32) (s32) ((func_150ADA20() % 1584400U) - 0xC1624) * 0.01f;
+        temp_fs1 = (f32) (randomU32() % 36000U) * 0.00017453292f;
+        temp_fv1 = (f32) (s32) ((randomU32() % 1584400U) - 0xC1624) * 0.01f;
         if (temp_fv1 >= 0.0f) {
             var_fa0 = 89.0f - sqrtf(temp_fv1);
         } else {
@@ -450,8 +450,8 @@ void func_15111858(void) {
         var_s0[var_s1].x = sp78.half[0];
         sp78.value = (f32) (s32) (func_150AD780(temp_fs1) * temp_fs0);
         var_s0[var_s1].z = sp78.half[0];
-        var_s0[var_s1].alpha = (s8) ((func_150ADA20() % 191U) + 0x40);
-        var_s0[var_s1].kind = (s8) (func_150ADA20() % 5U);
+        var_s0[var_s1].alpha = (s8) ((randomU32() % 191U) + 0x40);
+        var_s0[var_s1].kind = (s8) (randomU32() % 5U);
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_13D350/func_15111AF4.s")

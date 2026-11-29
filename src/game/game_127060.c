@@ -221,7 +221,7 @@ void func_150F9BB0(u8 *arg0, u8 arg1, s32 arg2) {
             sparkEffect.field48 = 0;
             for (spark.index = 0; spark.index < 2; spark.index++) {
                 data->sparks[spark.index] = func_1513D2F0(&sparkEffect, defaultVertexColors, 0, 0x25, 0, 0x1D,
-                    ((func_150ADA20() & 1) ? 2 : 0) + 1, 0, 0, 0x5C, arg1, arg2);
+                    ((randomU32() & 1) ? 2 : 0) + 1, 0, 0, 0x5C, arg1, arg2);
                 if (data->sparks[spark.index] != 0) {
                     func_10022EC0((u8 *)data->sparks[spark.index] + 0x110, &spark, sizeof(spark));
                 }
@@ -526,7 +526,7 @@ typedef struct Game127060SparkMotion {
     f32 field00, field04, field08, field0C, field10;
 } Game127060SparkMotion;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void particleBurstEmit(s16 *, void *, void *, u8, s32);
 void func_15150178(s16 *, f32 *, void *, u8, s32);
 extern Vec3f D_800A1CFC[];
@@ -607,8 +607,8 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         func_15150178(&secondary.field00, (f32 *)&secondary.position, &hit, arg2, arg3);
         motion.field00 = 0.0f;
         motion.field08 = D_800A1DB4;
-        motion.field04 = func_150ADA68() * 3.0f + 10.0f;
-        motion.field0C = func_150ADA68() * 100.0f + 100.0f;
+        motion.field04 = randomUnitFloat() * 3.0f + 10.0f;
+        motion.field0C = randomUnitFloat() * 100.0f + 100.0f;
         motion.field10 = motion.field0C / (motion.field04 * motion.field04);
         spark.field1B = (u32)motion.field0C;
         spark.field1D = 0x79;
@@ -631,12 +631,12 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         spark.field20 = 0xFF;
         spark.field22 = 1;
         spark.field24 = 1.0f;
-        if (func_150ADA20() & 1) {
+        if (randomU32() & 1) {
             first = 0x40;
         } else {
             first = 0;
         }
-        spark.flags = ((func_150ADA20() & 1) ? 0x80 : 0) | 0x4C000 | first;
+        spark.flags = ((randomU32() & 1) ? 0x80 : 0) | 0x4C000 | first;
         spark.field60 = 6;
         spark.field61 = 6;
         spark.field62 = 0x27;
@@ -709,18 +709,18 @@ void func_150FAAEC(u8 *arg0) {
     Game127060Emission *emission;
 
     emission = (Game127060Emission *)(arg0 + 0x28);
-    emission->count += (D_800A1DB8 + func_150ADA68() * D_800A1DBC) * frameDelta;
+    emission->count += (D_800A1DB8 + randomUnitFloat() * D_800A1DBC) * frameDelta;
     if (emission->count > 1.0f) {
         range = 1.0f;
         do {
             func_1514470C(emission->first, first);
             func_1514470C(emission->second, second);
-            index = (func_150ADA20() % D_80088B2C) & 0xFF;
-            duration = func_150ADA68() * 25.0f + 30.0f;
-            random = func_150ADA68();
+            index = (randomU32() % D_80088B2C) & 0xFF;
+            duration = randomUnitFloat() * 25.0f + 30.0f;
+            random = randomUnitFloat();
             func_150F4570(first, second, D_80088B30[index * 2 + 1], duration,
                 1.0f / duration, (random * range + range) * D_80088B34[index],
-                1, func_150ADA20() % 3U + 750, arg0[0xC], arg0[1]);
+                1, randomU32() % 3U + 750, arg0[0xC], arg0[1]);
             emission->count -= 1.0f;
         } while (emission->count > 1.0f);
     }

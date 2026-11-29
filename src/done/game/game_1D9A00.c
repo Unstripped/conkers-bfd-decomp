@@ -56,7 +56,7 @@ typedef struct Game1D9A00EmitterOwner {
     u8 kind;
 } Game1D9A00EmitterOwner;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32,
                    s32, f32, f32, s32, s32, s32, s32, s32, s32);
@@ -83,14 +83,14 @@ s32 func_151AC61C(s32 arg0, s16 arg1, f32 arg2, f32 arg3, f32 arg4,
     position[1] = arg3;
     position[2] = arg4;
     yawPitchRadiusToVector((s16)arg8,
-        (s16)((func_150ADA20() % (u32)(config->angleRange + 1)) + config->angle),
-        func_150ADA68() * config->speedRange + config->speed, direction);
+        (s16)((randomU32() % (u32)(config->angleRange + 1)) + config->angle),
+        randomUnitFloat() * config->speedRange + config->speed, direction);
     func_151D9014(position, direction, owner->kind,
-        func_150ADA68() * config->rateRange + config->rate,
-        (func_150ADA20() % (u32)(config->lifeRange + 1)) + config->life,
-        (func_150ADA20() % (u32)(config->alphaRange + 1)) + config->alpha,
-        func_150ADA68() * config->sizeRange + config->size,
-        func_150ADA68() < config->probability,
+        randomUnitFloat() * config->rateRange + config->rate,
+        (randomU32() % (u32)(config->lifeRange + 1)) + config->life,
+        (randomU32() % (u32)(config->alphaRange + 1)) + config->alpha,
+        randomUnitFloat() * config->sizeRange + config->size,
+        randomUnitFloat() < config->probability,
         scale, scale, 1, owner->first, 1, 0, (u8)arg14, owner->second);
     return 1;
 }

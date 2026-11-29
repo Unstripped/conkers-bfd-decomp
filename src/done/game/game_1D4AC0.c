@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_table_runs.md
  */
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 frameDeltaInverse;
 
@@ -26,7 +26,7 @@ void func_151A7610(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u
     position[0] = arg0;
     position[1] = arg1;
     position[2] = arg2;
-    factor = func_150ADA68();
+    factor = randomUnitFloat();
     zero[0] = 0.0f;
     zero[1] = 0.0f;
     zero[2] = 0.0f;
@@ -34,10 +34,10 @@ void func_151A7610(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u
     velocity[0] = -arg3 * frameDeltaInverse * factor;
     velocity[1] = -arg4 * frameDeltaInverse * factor;
     velocity[2] = -arg5 * frameDeltaInverse * factor;
-    random0 = func_150ADA68();
-    random1 = func_150ADA68();
-    random2 = func_150ADA20();
-    random3 = func_150ADA20();
+    random0 = randomUnitFloat();
+    random1 = randomUnitFloat();
+    random2 = randomU32();
+    random3 = randomU32();
     spread = ((random0 * 591.0f) + -600.0f) * 0.001f;
     func_151A26EC(position, zero, velocity, 1.0f, spread,
                   ((random1 * 500.0f + 400.0f) * radius),

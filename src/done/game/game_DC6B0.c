@@ -72,7 +72,7 @@ typedef struct GameAF328Extension {
     u8 field0, field1, field2, field3;
     f32 x, y, scale;
 } GameAF328Extension;
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 frameDelta;
 void *func_10022EC0(void *, const void *, u32);
 
@@ -81,7 +81,7 @@ void func_150AF328(u8 *emitter) {
     GameAF328Packet packet;
 
     state = (GameAF328State *)(emitter + 0x28);
-    state->counter += (1352.0f + func_150ADA68() * 1698.0f) * 0.0001f * frameDelta;
+    state->counter += (1352.0f + randomUnitFloat() * 1698.0f) * 0.0001f * frameDelta;
     if (state->counter > 1.0f) {
         GameAF328Extension extension;
         extension.scale = 0.97047f;
@@ -121,16 +121,16 @@ void func_150AF328(u8 *emitter) {
         packet.field50 = 0.0f;
         do {
             void *result;
-            extension.field2 = func_150ADA20() % 5U + 4;
-            extension.field3 = func_150ADA20() % 5U + 4;
-            extension.x = func_150ADA68() * 11.0f;
-            extension.y = func_150ADA68() * 11.0f;
-            packet.speed = func_150ADA68() * 0.172f + 0.098000005f;
+            extension.field2 = randomU32() % 5U + 4;
+            extension.field3 = randomU32() % 5U + 4;
+            extension.x = randomUnitFloat() * 11.0f;
+            extension.y = randomUnitFloat() * 11.0f;
+            packet.speed = randomUnitFloat() * 0.172f + 0.098000005f;
             packet.spriteFlags &= ~0xC0;
-            packet.spriteFlags |= (func_150ADA20() & 1 ? 0x40 : 0) | (func_150ADA20() & 1 ? 0x80 : 0);
-            packet.field1B = func_150ADA20() % 101U + 0x64;
-            packet.fieldA = func_150ADA20() % 51U + 0x50;
-            packet.scaleX = packet.scaleY = func_150ADA68() * 71.0f + 80.0f;
+            packet.spriteFlags |= (randomU32() & 1 ? 0x40 : 0) | (randomU32() & 1 ? 0x80 : 0);
+            packet.field1B = randomU32() % 101U + 0x64;
+            packet.fieldA = randomU32() % 51U + 0x50;
+            packet.scaleX = packet.scaleY = randomUnitFloat() * 71.0f + 80.0f;
             result = func_15130280(&packet, 0, NULL, 0x10, emitter[0xC], emitter[1]);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0xA8, &extension, 0x10);
@@ -232,17 +232,17 @@ void func_150AF7C4(GameDC6B0SmokeSource *source) {
     timers = &source->timers;
     timers->puff -= frameTicks;
     if (timers->puff < 0) {
-        puff.motion.x = func_150ADA68() * 280.0f + -140.0f;
-        puff.motion.y = func_150ADA68() * 50.0f;
-        puff.motion.speed = 2.0f * (func_150ADA68() * D_8009F7D0);
-        puff.motion.angle = func_150ADA68() * D_8009F7D4;
+        puff.motion.x = randomUnitFloat() * 280.0f + -140.0f;
+        puff.motion.y = randomUnitFloat() * 50.0f;
+        puff.motion.speed = 2.0f * (randomUnitFloat() * D_8009F7D0);
+        puff.motion.angle = randomUnitFloat() * D_8009F7D4;
         puff.packet.x = 0.0f;
         puff.packet.y = 0.0f;
-        func_150ADA68();
+        randomUnitFloat();
         puff.packet.selector = 0xFF;
         puff.packet.scaleX = 1.0f;
         puff.packet.scaleY = 115.0f;
-        puff.packet.lifetime = func_150ADA20() % 71U + 20;
+        puff.packet.lifetime = randomU32() % 71U + 20;
         if (source->maxLifetime < puff.packet.lifetime) {
             puff.packet.lifetime = source->maxLifetime;
         }
@@ -253,7 +253,7 @@ void func_150AF7C4(GameDC6B0SmokeSource *source) {
         puff.packet.color1 = 0xFF;
         puff.packet.color2 = 0xFF;
         puff.packet.color3 = 0xFF;
-        puff.packet.color4 = func_150ADA20() % 71U + 40;
+        puff.packet.color4 = randomU32() % 71U + 40;
         puff.packet.color5 = 0xFF;
         puff.packet.color6 = 0xFF;
         puff.packet.color7 = 0xFF;
@@ -273,26 +273,26 @@ void func_150AF7C4(GameDC6B0SmokeSource *source) {
         if (result != NULL) {
             func_10022EC0(result + 0x70, &puff.motion, sizeof(puff.motion));
         }
-        timers->puff = func_150ADA20() % 41U + 45;
+        timers->puff = randomU32() % 41U + 45;
     }
     timers->spark -= frameTicks;
     if (timers->spark < 0) {
-        spark.x = func_150ADA68() * 280.0f + -140.0f;
-        spark.y = func_150ADA68() * 200.0f + -100.0f;
-        spark.scaleX = spark.scaleY = 2.0f * func_150ADA68() + 1.0f;
+        spark.x = randomUnitFloat() * 280.0f + -140.0f;
+        spark.y = randomUnitFloat() * 200.0f + -100.0f;
+        spark.scaleX = spark.scaleY = 2.0f * randomUnitFloat() + 1.0f;
         spark.selector = func_151D8E6C();
-        spark.lifetime = func_150ADA20() % 7U + 5;
+        spark.lifetime = randomU32() % 7U + 5;
         if (source->maxLifetime < spark.lifetime) {
             spark.lifetime = source->maxLifetime;
         }
-        spark.flags = 1 | (func_150ADA20() ? 2 : 0) | (func_150ADA20() ? 4 : 0) | 0x20;
+        spark.flags = 1 | (randomU32() ? 2 : 0) | (randomU32() ? 4 : 0) | 0x20;
         spark.field16 = 1;
         spark.field18 = 0xFF;
         spark.color0 = 0;
         spark.color1 = 0xFF;
         spark.color2 = 0xFF;
         spark.color3 = 0xFF;
-        spark.color4 = func_150ADA20() % 121U + 80;
+        spark.color4 = randomU32() % 121U + 80;
         spark.color5 = 0xFF;
         spark.color6 = 0xFF;
         spark.color7 = 0xFF;
@@ -309,7 +309,7 @@ void func_150AF7C4(GameDC6B0SmokeSource *source) {
         spark.field41 = 7;
         spark.field44 = 0;
         func_1515548C(&spark, 0, 0, 0, 0, source->group, source->owner);
-        timers->spark = func_150ADA20() % 11U + 3;
+        timers->spark = randomU32() % 11U + 3;
     }
 }
 /* Call context: func_15047D60: unique active project prototype */

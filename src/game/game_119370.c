@@ -25,8 +25,8 @@ typedef struct {
 
 void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
-u32 func_150ADA20();
-f32 func_150ADA68();
+u32 randomU32();
+f32 randomUnitFloat();
 void yawRadiusToXZOffset(s16, f32, f32 *, f32 *);
 s32 func_151C229C(R4DVec *, R4DVec *, s32, s32, u8, s32, f32, f32, f32, f32, f32, u8, void *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
 s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -83,7 +83,7 @@ s32 func_150EBEC0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
             f32 dz;
             f32 dx;
 
-            yawRadiusToXZOffset(func_150ADA20() & 0xFF, func_150ADA68() * 80.0f, &dx, &dz);
+            yawRadiusToXZOffset(randomU32() & 0xFF, randomUnitFloat() * 80.0f, &dx, &dz);
             hit.x += dx;
             hit.z += dz;
             aim = &delta;
@@ -93,8 +93,8 @@ s32 func_150EBEC0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         } else {
             aim = &dir;
         }
-        result = func_151C229C(&muzzle, aim, 0, 0, 0, 0, 130.0f, D_800A154C, (func_150ADA68() * 18.0f) + 29.0f,
-                               (func_150ADA68() * 400.0f) + 262.0f, 100.0f, (func_150ADA20() % 1U) + 0xFF, arg0, 1, 1, 0, 0, 0, 1, 3, 0x1A, 0.0f,
+        result = func_151C229C(&muzzle, aim, 0, 0, 0, 0, 130.0f, D_800A154C, (randomUnitFloat() * 18.0f) + 29.0f,
+                               (randomUnitFloat() * 400.0f) + 262.0f, 100.0f, (randomU32() % 1U) + 0xFF, arg0, 1, 1, 0, 0, 0, 1, 3, 0x1A, 0.0f,
                                0xFF, -1, 0, arg2, arg3);
     }
     {
@@ -104,16 +104,16 @@ s32 func_150EBEC0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
 
         light.type = 3;
         light.mode = -1;
-        light.duration = (func_150ADA20() % 3U) + 3;
+        light.duration = (randomU32() % 3U) + 3;
         light.flags = 0;
         lightPos[0] = muzzle.x;
         lightPos[1] = muzzle.y;
         lightPos[2] = muzzle.z;
-        lightEffectCreate(&light.type, lightPos, (func_150ADA20() % 13U) + 0x5A, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg2, arg3);
-        size[1] = ((func_150ADA68() * D_800A1550) + D_800A1554) * D_800A1558;
-        size[0] = ((func_150ADA68() * D_800A155C) + 968.0f) * D_800A1560;
-        func_15102B38(arg0, D_800A1548[arg1], &D_800A1518[arg1], &D_800A1530[arg1], size, (func_150ADA20() % 6U) + 6,
-                      (func_150ADA20() % 52U) + 0xC1, (func_150ADA68() * D_800A1564) + 4000.0f, (s32)&muzzle, 0xFF, 0, -1, arg2, arg3);
+        lightEffectCreate(&light.type, lightPos, (randomU32() % 13U) + 0x5A, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg2, arg3);
+        size[1] = ((randomUnitFloat() * D_800A1550) + D_800A1554) * D_800A1558;
+        size[0] = ((randomUnitFloat() * D_800A155C) + 968.0f) * D_800A1560;
+        func_15102B38(arg0, D_800A1548[arg1], &D_800A1518[arg1], &D_800A1530[arg1], size, (randomU32() % 6U) + 6,
+                      (randomU32() % 52U) + 0xC1, (randomUnitFloat() * D_800A1564) + 4000.0f, (s32)&muzzle, 0xFF, 0, -1, arg2, arg3);
     }
     return result;
 }

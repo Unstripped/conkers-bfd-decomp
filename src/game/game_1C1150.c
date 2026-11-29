@@ -278,7 +278,7 @@ void func_15194810(s32 arg0, Game1C1150Event *arg1, s32 arg2) {
         packet.chance = 0.5f;
         particleBurstEmit(&packet.yawBase, &packet.position, (s32)scratch, 0xFF, 1);
         event.field_0 = 1;
-        event.value = func_150ADA20() % 11U + 0x14;
+        event.value = randomU32() % 11U + 0x14;
         event.field_4 = 8;
         event.field_6 = -1;
         event.field_5 = 1;
@@ -477,9 +477,9 @@ void func_15194EA8(s32 arg0, void *arg1, s32 unused) {
 
     locals.result = 0;
     if (*(void **)((u8 *)arg1 + 0x318) != 0) {
-        locals.random = func_150ADA20();
+        locals.random = randomU32();
         func_15182670(0xFF, 0xFF, 0xFF, 0xFF,
-                      (func_150ADA20() % 11U) + 0x23,
+                      (randomU32() % 11U) + 0x23,
                       *(u8 *)((u8 *)*(void **)((u8 *)arg1 + 0x318) + 0x23D),
                       0xFF, 1);
     }
@@ -584,7 +584,7 @@ void func_15194FF4(s32 arg0, s32 arg1, u8 arg2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1C1150/func_151951E0.s")
 void func_15137610(void *, void *, void *, s32, u8, s32);
 void func_1514373C(f32, f32, f32 *, f32 *);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800A8708;
 
 typedef struct Game1C1150BoundsLocals {
@@ -602,7 +602,7 @@ void func_15195528(void *arg0, Game1C1150Position *arg1, s32 unused) {
     } else if (arg1 != 0) {
         angle = *(f32 *)((u8 *)arg1 + 0x40) - 90.0f;
     } else {
-        angle = func_150ADA68() * 360.0f;
+        angle = randomUnitFloat() * 360.0f;
     }
     func_1514373C(angle * D_800A8708, 1.0f, &locals.direction.x, &locals.direction.z);
     locals.direction.y = 0.0f;
@@ -641,7 +641,7 @@ void func_15195738(s32 arg0, s32 arg1, s32 arg2) {
     Game1C1150EventPacket packet;
 
     packet.field_0 = 1;
-    packet.value = (func_150ADA20() % 11U) + 0x14;
+    packet.value = (randomU32() % 11U) + 0x14;
     packet.field_4 = 8;
     packet.field_6 = -1;
     packet.field_5 = 1;

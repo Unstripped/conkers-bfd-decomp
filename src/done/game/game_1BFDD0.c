@@ -52,7 +52,7 @@ typedef struct Game1BFDD0Emitter {
 } Game1BFDD0Emitter;
 
 void *func_15130374(void *, u8, s32, u8, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 frameDelta;
 
 void func_151929A4(void *arg0) {
@@ -66,7 +66,7 @@ void func_151929A4(void *arg0) {
     u8 *velocity;
 
     packet = (Game1BFDD0Packet *)((u8 *)arg0 + 0x28);
-    packet->value += (312.0f + func_150ADA68() * 599.0f) * 0.001f * frameDelta;
+    packet->value += (312.0f + randomUnitFloat() * 599.0f) * 0.001f * frameDelta;
     if ((packet->value > 1.0f) && (func_1515C0F8(packet->owner, &velocity) != 0)) {
         emitter.kind = 0x29;
         emitter.effect = 0xE03;
@@ -95,10 +95,10 @@ void func_151929A4(void *arg0) {
         extra = 0.95000005f;
         scale = -1.516f;
         do {
-            side = func_150ADA20() & 1;
-            emitter.lifetime = func_150ADA20() % 31U + 0x14;
-            emitter.field1B = func_150ADA20() % 156U + 0x64;
-            speed = func_150ADA68() * 150.0f + 100.0f;
+            side = randomU32() & 1;
+            emitter.lifetime = randomU32() % 31U + 0x14;
+            emitter.field1B = randomU32() % 156U + 0x64;
+            speed = randomUnitFloat() * 150.0f + 100.0f;
             emitter.field28 = speed;
             emitter.field2C = speed;
             if (side != 0) {
@@ -111,10 +111,10 @@ void func_151929A4(void *arg0) {
             emitter.z += *(f32 *)((u8 *)packet->owner + 0x1C);
             emitter.y = *(f32 *)((u8 *)packet->owner + 0x180) + 20.0f;
             emitter.soundFlags &= ~0xC0;
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 emitter.soundFlags |= 0x40;
             }
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 emitter.soundFlags |= 0x80;
             }
             emitter.velocityX = *(f32 *)(velocity + 0) * scale;

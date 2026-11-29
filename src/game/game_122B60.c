@@ -211,7 +211,7 @@ typedef struct Game122B60SparkPacket {
     f32 field_6C;
 } Game122B60SparkPacket;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern u8 D_800A1B00[];
 extern u8 D_800A1B0C[];
 extern f32 D_800A1B50;
@@ -248,7 +248,7 @@ void func_150F5C98(u8 *arg0) {
         return;
     }
     if (*(s32 *)(actor + 0x1D4) != 0) {
-        *(f32 *)(state + 8) += (D_800A1B50 + func_150ADA68() * D_800A1B54) * frameDelta;
+        *(f32 *)(state + 8) += (D_800A1B50 + randomUnitFloat() * D_800A1B54) * frameDelta;
         if (*(f32 *)(state + 8) > 1.0f) {
             packet.colors[0] = 0xFF;
             packet.colors[1] = 0xFF;
@@ -287,29 +287,29 @@ void func_150F5C98(u8 *arg0) {
             tail = D_800A1B58;
             packet.scale = D_800A1B5C;
             do {
-                n = (s16)(func_150ADA20() % 21U + 20);
+                n = (s16)(randomU32() % 21U + 20);
                 packet.field_22 = n;
                 packet.field_1E = n;
                 packet.field_20 = 255 / n;
                 packet.lifetime = n;
-                packet.colors[7] = func_150ADA20() % 26U + 8;
-                packet.width = packet.height = func_150ADA68() * 70.0f + 148.0f;
-                packet.field_54 = func_150ADA68() * 0.21900001f + 0.086f;
-                scale = func_150ADA68() * 0.041f + 0.078f;
+                packet.colors[7] = randomU32() % 26U + 8;
+                packet.width = packet.height = randomUnitFloat() * 70.0f + 148.0f;
+                packet.field_54 = randomUnitFloat() * 0.21900001f + 0.086f;
+                scale = randomUnitFloat() * 0.041f + 0.078f;
                 packet.vector2.x = dx * scale;
                 packet.vector2.y = dy * scale;
                 packet.vector2.z = dz * scale;
-                t = func_150ADA68() * frameDelta;
+                t = randomUnitFloat() * frameDelta;
                 packet.flags &= ~0xC0;
                 packet.position.x = packet.vector2.x * t + start.x;
                 packet.position.y = packet.vector2.y * t + start.y;
                 packet.position.z = packet.vector2.z * t + start.z;
-                if (func_150ADA20() & 1) {
+                if (randomU32() & 1) {
                     flags2 = 0x80;
                 } else {
                     flags2 = 0;
                 }
-                if (func_150ADA20() & 1) {
+                if (randomU32() & 1) {
                     flags1 = 0x40;
                 } else {
                     flags1 = 0;

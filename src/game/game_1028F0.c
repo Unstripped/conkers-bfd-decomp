@@ -32,7 +32,7 @@ void func_150D5440(void *arg0, u8 arg1, s32 arg2) {
         func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0xC);
     }
 }
-f32 func_150ADA68();
+f32 randomUnitFloat();
 extern f32 frameDelta;
 extern Vec3f D_800A5480;
 void func_1514373C(f32, f32, f32 *, f32 *);
@@ -86,7 +86,7 @@ void func_150D54C8(void *arg0) {
         return;
     }
     if ((*(f32 *)(obj + 0x28) < 8.0f) && ((*(s32 *)(obj + 0x184) & 0x1F) == 0xE)) {
-        state->pending += (3.0000002f + func_150ADA68() * 1) * frameDelta; // ORIG: target multiplies the random value by a loaded 1.0f (lui 0x3F80 at 0x150D5570, mul.s at 0x150D5580); x * 1.0f folds away
+        state->pending += (3.0000002f + randomUnitFloat() * 1) * frameDelta; // ORIG: target multiplies the random value by a loaded 1.0f (lui 0x3F80 at 0x150D5570, mul.s at 0x150D5580); x * 1.0f folds away
         if (state->pending > 1.0f) {
             if (func_1515C0F8((void *)obj, &ground) == 0) {
                 ground = (void *)&D_800A5480;
@@ -125,9 +125,9 @@ void func_150D54C8(void *arg0) {
             packet.field3C.y = 0.0f;
             packet.field3C.z = 0.0f;
             do {
-                bit = func_150ADA20() & 1;
-                dist = func_150ADA68();
-                vel = func_150ADA68();
+                bit = randomU32() & 1;
+                dist = randomUnitFloat();
+                vel = randomUnitFloat();
                 side = bit ? 35.0f : -35.0f;
                 packet.position.x = (sc[0] * 180.0f) * dist + ((*(f32 *)(obj + 0x14) + tx * side) - (sc[0] * 180.0f) * 0.5f);
                 packet.position.y = *(f32 *)(obj + 0x180);
@@ -136,13 +136,13 @@ void func_150D54C8(void *arg0) {
                 if (sc == 0) {}  // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
                 packet.field48.y = 3.1560001f * vel;
                 packet.field48.z = (bit ? vel : -vel) * tz - *(f32 *)(ground + 8) * 0.56400001f; // ORIG: loads a second 0.564f pool word with the same bits (lwc1 D_800A0A58 at 0x150D580C; the x row reads D_800A0A50 at 0x150D57C8)
-                packet.duration = (func_150ADA20() % 10U) + 0x1F;
-                packet.color1[3] = (func_150ADA20() % 76U) + 0xB4;
-                packet.size0 = packet.size1 = func_150ADA68() * 364.0f + 111.0f;
-                packet.field54 = func_150ADA68() * 0.157f + -2.111f;
+                packet.duration = (randomU32() % 10U) + 0x1F;
+                packet.color1[3] = (randomU32() % 76U) + 0xB4;
+                packet.size0 = packet.size1 = randomUnitFloat() * 364.0f + 111.0f;
+                packet.field54 = randomUnitFloat() * 0.157f + -2.111f;
                 packet.flags58 &= ~0xC0;
-                flip1 = (func_150ADA20() & 1) ? 0x80 : 0;
-                if (func_150ADA20() & 1) {
+                flip1 = (randomU32() & 1) ? 0x80 : 0;
+                if (randomU32() & 1) {
                     flip2 = 0x40;
                 } else {
                     flip2 = 0;
@@ -182,7 +182,6 @@ void func_150D5A4C(void *arg0) {
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1028F0/func_150D5A6C.s")
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
-f32 func_150ADA68();
 
 void func_150D6388(f32 *arg0, u8 arg1, s32 arg2) {
     struct {
@@ -190,8 +189,8 @@ void func_150D6388(f32 *arg0, u8 arg1, s32 arg2) {
         u32 random;
     } locals;
 
-    locals.value = func_150ADA68();
-    locals.random = func_150ADA20();
+    locals.value = randomUnitFloat();
+    locals.random = randomU32();
     func_151541B8(arg0, (locals.value * 4.0f) + 15.0f, 1.37457f,
                  (f32)((locals.random % 56U) + 0xC8), 0.0f, arg1, arg2);
 }
@@ -204,9 +203,9 @@ void func_150D6434(s32 arg0, u8 arg1, s32 arg2) {
     f32 rand2;
     f32 rand1;
 
-    rand1 = func_150ADA68();
-    rand2 = func_150ADA68();
-    rand3 = func_150ADA68();
+    rand1 = randomUnitFloat();
+    rand2 = randomUnitFloat();
+    rand3 = randomUnitFloat();
     func_15154884((void *)arg0, (rand1 * 3.0f) + 8.0f,
                   (rand2 * D_800A0AB0) + D_800A0AB4,
                   (rand3 * 50.0f) + 100.0f, arg1, arg2);
@@ -256,9 +255,9 @@ void func_150D65F0(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
         u32 final_random;
     } locals;
 
-    locals.value = func_150ADA68();
-    locals.random_value = func_150ADA20();
-    locals.final_random = func_150ADA20();
+    locals.value = randomUnitFloat();
+    locals.random_value = randomU32();
+    locals.final_random = randomU32();
     func_151A5D58((locals.value * 100.0f) + 150.0f,
                   (locals.random_value % 71U) + 0x82,
                   arg0, (f32 *)arg1, (locals.final_random % 31U) + 0x32,
@@ -270,7 +269,7 @@ void func_150D66A4(u8 arg0, u8 arg1, s32 arg2) {
     u32 time;
     u32 value;
 
-    value = func_150ADA20();
-    time = func_150ADA20();
+    value = randomU32();
+    time = randomU32();
     func_15182670(0xFF, 0xFF, 0xFF, ((value % 56U) + 0xC8) & 0xFF, (time % 6U) + 0x19, (s32) arg0, (s32) arg1, arg2);
 }

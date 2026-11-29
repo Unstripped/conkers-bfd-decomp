@@ -74,12 +74,12 @@ void func_150F85A0(s32 arg0, Game125A50Position *arg1, s32 arg2) {
 
         light.field0 = 3;
         light.field1 = -1;
-        light.field2 = (func_150ADA20() % 9U) + 5;
+        light.field2 = (randomU32() % 9U) + 5;
         coordinates[0] = (s32) position.x;
         light.field4 = 0;
         coordinates[1] = (s32) position.y;
         coordinates[2] = (s32) position.z;
-        lightEffectCreate((u8 *)&light, coordinates, (func_150ADA20() % 31U) + 0x5A,
+        lightEffectCreate((u8 *)&light, coordinates, (randomU32() % 31U) + 0x5A,
                      0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 1);
         descriptor.field0 = 8;
         descriptor.field4 = 0xC;

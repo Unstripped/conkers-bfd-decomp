@@ -65,7 +65,7 @@ typedef struct Game1D43B0Emitter {
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
-f32 func_150ADA68();
+f32 randomUnitFloat();
 extern f32 D_800A8DC0;
 extern f32 D_800A8DC4;
 
@@ -118,13 +118,13 @@ void func_151A6F00(Game1D43B0Emitter *arg0, u8 arg1, u8 arg2, s32 arg3) {
     desc.field72 = 0x20;
     desc.field74 = 7;
     while (count--) {
-        pitch = func_150ADA20() % (u32)(arg0->pitchRange + 1) + arg0->pitchBase;
-        yaw = func_150ADA20() % (u32)(arg0->yawRange + 1) + arg0->yawBase;
+        pitch = randomU32() % (u32)(arg0->pitchRange + 1) + arg0->pitchBase;
+        yaw = randomU32() % (u32)(arg0->yawRange + 1) + arg0->yawBase;
         sinPitch = byteAngleSin(pitch - 64);
         cosPitch = byteAngleSin(pitch);
         sinYaw = byteAngleSin(yaw - 64);
         cosYaw = byteAngleSin(yaw);
-        speed = func_150ADA68() * arg0->radius;
+        speed = randomUnitFloat() * arg0->radius;
         horizontal = speed * cosYaw;
         desc.position.x = arg0->position.x + horizontal * sinPitch;
         desc.position.y = arg0->position.y - speed * sinYaw;
@@ -132,8 +132,8 @@ void func_151A6F00(Game1D43B0Emitter *arg0, u8 arg1, u8 arg2, s32 arg3) {
         switch (arg1) {
         case 0: {
             f32 a;
-            a = func_150ADA68() * arg0->speedRange + arg0->speedBase;
-            speed = func_150ADA68() * arg0->upRange + arg0->upBase;
+            a = randomUnitFloat() * arg0->speedRange + arg0->speedBase;
+            speed = randomUnitFloat() * arg0->upRange + arg0->upBase;
             desc.velocity.x = a * sinPitch;
             desc.velocity.y = speed;
             desc.velocity.z = a * cosPitch;
@@ -141,7 +141,7 @@ void func_151A6F00(Game1D43B0Emitter *arg0, u8 arg1, u8 arg2, s32 arg3) {
             break;
         case 1: {
             f32 h;
-            speed = func_150ADA68() * arg0->speedRange + arg0->speedBase;
+            speed = randomUnitFloat() * arg0->speedRange + arg0->speedBase;
             h = speed * cosYaw;
             desc.velocity.x = h * sinPitch;
             desc.velocity.y = -speed * sinYaw;
@@ -152,17 +152,17 @@ void func_151A6F00(Game1D43B0Emitter *arg0, u8 arg1, u8 arg2, s32 arg3) {
             desc.velocity = arg0->direction;
             break;
         case 3:
-            speed = func_150ADA68() * arg0->speedRange + arg0->speedBase;
+            speed = randomUnitFloat() * arg0->speedRange + arg0->speedBase;
             desc.velocity.x = arg0->direction.x * speed;
             desc.velocity.y = arg0->direction.y * speed;
             desc.velocity.z = arg0->direction.z * speed;
             break;
         }
-        size = desc.field08 = desc.field0C = func_150ADA68() * arg0->sizeRange + arg0->sizeBase;
+        size = desc.field08 = desc.field0C = randomUnitFloat() * arg0->sizeRange + arg0->sizeBase;
         desc.field00 = size * 30.0f;
-        desc.field4C = func_150ADA68() * arg0->spinRange + arg0->spinBase;
-        desc.field40 = func_150ADA68() * arg0->rollRange + arg0->rollBase;
-        desc.field48 = func_150ADA68() * arg0->rollRange + arg0->rollBase;
+        desc.field4C = randomUnitFloat() * arg0->spinRange + arg0->spinBase;
+        desc.field40 = randomUnitFloat() * arg0->rollRange + arg0->rollBase;
+        desc.field48 = randomUnitFloat() * arg0->rollRange + arg0->rollBase;
         result = func_15132A4C(&desc, 0, 0, 0x10, arg2, arg3);
         if (result != NULL) {
             state = (Game1D43B0Entry *)((u8 *)result + 0x170);
@@ -255,7 +255,7 @@ s32 func_151A743C(Game1D4140State *arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4)
                 alternate = 1;
             }
             func_1514AB5C(arg1, arg4, arg3, arg0->scale * 35.0f,
-                         func_150ADA20() % 3U + 2,
+                         randomU32() % 3U + 2,
                          arg0->scale, arg0->scale * 0.5f,
                          arg0->scale, arg0->scale * 0.5f,
                          state->first, state->last, alternate);

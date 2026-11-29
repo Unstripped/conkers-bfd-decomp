@@ -113,7 +113,7 @@ void func_1512D980(void *arg0) {
     void *temp_s0;
 
     temp_s0 = (*(u8 *)((u8 *)arg0 + 0x23D) * 0x68) + D_800DC2C0;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         var_fa1 = 1.0f;
     } else {
         var_fa1 = -1.0f;

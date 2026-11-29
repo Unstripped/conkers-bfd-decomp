@@ -52,7 +52,7 @@ typedef struct T1DEmitter {
 
 void *func_15130374(void *, u8, s32, u8, s32);
 void matrixTransformOffset(f32 *, f32 *, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern Vec3f D_8008FAD0, D_8008FADC;
 extern f32 frameDelta;
 
@@ -67,7 +67,7 @@ void func_151B1B34(void *arg0) {
     Vec3f out[2];
 
     data = (u8 *)arg0 + 0x28;
-    *(f32 *)(data + 8) += (697.0f + func_150ADA68() * 342.0f) * 0.001f * frameDelta;
+    *(f32 *)(data + 8) += (697.0f + randomUnitFloat() * 342.0f) * 0.001f * frameDelta;
     if (*(f32 *)(data + 8) > 1.0f) {
         if (*(s32 *)(*(u8 **)data + 0x1D4) != 0) {
             {
@@ -109,33 +109,33 @@ void func_151B1B34(void *arg0) {
                 emitter.field24 = 1.0270001f;
                 extra = 0.924f;
                 do {
-                    emitter.lifetime = (func_150ADA20() % 41U) + 0x1E;
-                    emitter.field1B = (func_150ADA20() % 156U) + 0x64;
-                    emitter.field28 = emitter.field2C = func_150ADA68() * 104.0f + 199.0f;
-                    if (func_150ADA20() & 1) {
+                    emitter.lifetime = (randomU32() % 41U) + 0x1E;
+                    emitter.field1B = (randomU32() % 156U) + 0x64;
+                    emitter.field28 = emitter.field2C = randomUnitFloat() * 104.0f + 199.0f;
+                    if (randomU32() & 1) {
                         src = pa;
                     } else {
                         src = pb;
                     }
                     base = (*(u16 *)(*(u8 **)data + 0x7A) >> 8) + 0x40;
-                    angle = (func_150ADA20() % 100U) + base - 0x31;
+                    angle = (randomU32() % 100U) + base - 0x31;
                     yawRadiusToXZOffset(angle, 36.0f, &emitter.x, &emitter.z);
                     emitter.y = 0.0f;
                     emitter.x += src[0];
                     emitter.y = src[1];
                     emitter.z += src[2];
-                    yawRadiusToXZOffset(angle, (func_150ADA68() * 1497.0f + 995.0f) * 0.01f,
+                    yawRadiusToXZOffset(angle, (randomUnitFloat() * 1497.0f + 995.0f) * 0.01f,
                                   &emitter.velocityX, &emitter.velocityZ);
                     emitter.velocityY = 0.0f;
                     {
                         u32 roll;
 
                         emitter.soundFlags &= ~0xC0;
-                        roll = func_150ADA20();
+                        roll = randomU32();
                         if (roll & 1) {
                             emitter.soundFlags |= 0x40;
                         }
-                        roll = func_150ADA20();
+                        roll = randomU32();
                         if (roll & 1) {
                             emitter.soundFlags |= 0x80;
                         }

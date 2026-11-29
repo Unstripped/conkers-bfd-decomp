@@ -33,7 +33,7 @@ typedef struct GameE2E00Owner5950 {
     u8 field_2C;
 } GameE2E00Owner5950;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_150B5A3C(void *, u8, s32, void *);
 void func_150B60E0(void *, f32 *);
 extern f32 D_8009FC98;
@@ -53,13 +53,13 @@ void func_150B5950(GameE2E00Owner5950 *arg0) {
         return;
     }
     if (target->field_1D4 != 0) {
-        if (func_150ADA68() < D_8009FC98) {
+        if (randomUnitFloat() < D_8009FC98) {
             local.position[0] = target->position[0];
             local.position[1] = target->position[1];
             local.position[2] = target->position[2];
             func_150B5A3C(local.position, arg0->field_C, arg0->field_1, target);
         }
-        if (func_150ADA68() < D_8009FC9C) {
+        if (randomUnitFloat() < D_8009FC9C) {
             func_150B60E0(target, local.position);
             func_150B5A3C(local.position, arg0->field_C, arg0->field_1, target);
         }
@@ -269,7 +269,7 @@ void func_150B5E34(void *arg0, u8 arg1, s32 arg2) {
     spawn.field8 = 0x4403;
     spawn.field0 = 0x200005;
     spawn.field4 = 0x20000;
-    spawn.fieldA = (func_150ADA20() % 7U) + 4;
+    spawn.fieldA = (randomU32() % 7U) + 4;
     spawn.fieldC = 0;
     spawn.field10 = 0;
     spawn.colors14[0] = 0xFF;
@@ -281,7 +281,7 @@ void func_150B5E34(void *arg0, u8 arg1, s32 arg2) {
     spawn.colors14[6] = 0xFF;
     spawn.colors14[7] = 0xFF;
     spawn.colors14[8] = 0xFF;
-    spawn.field28 = spawn.field2C = func_150ADA68() * 500.0f + 500.0f;
+    spawn.field28 = spawn.field2C = randomUnitFloat() * 500.0f + 500.0f;
     spawn.position30 = *(Vec3f *)arg0;
     spawn.field1E = 3;
     spawn.field20 = 0x55;
@@ -294,12 +294,12 @@ void func_150B5E34(void *arg0, u8 arg1, s32 arg2) {
     spawn.field50 = 0.0f;
     spawn.field54 = 0.0f;
     spawn.field24 = 1.0f;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         var_v1 = 0x40;
     } else {
         var_v1 = 0;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         var_v0 = 0x80;
     } else {
         var_v0 = 0;
@@ -326,12 +326,12 @@ void func_150B6000(void *arg0, u8 arg1, s32 arg2) {
 
     descriptor.type = 3;
     descriptor.subtype = -1;
-    descriptor.lifetime = (func_150ADA20() % 9U) + 3;
+    descriptor.lifetime = (randomU32() % 9U) + 3;
     descriptor.flag = 0;
     position[0] = (s32)*(f32 *)((u8 *)arg0 + 0);
     position[1] = (s32)*(f32 *)((u8 *)arg0 + 4);
     position[2] = (s32)*(f32 *)((u8 *)arg0 + 8);
-    lightEffectCreate((u8 *)&descriptor, position, (func_150ADA20(arg0) % 201U) + 0x37,
+    lightEffectCreate((u8 *)&descriptor, position, (randomU32(arg0) % 201U) + 0x37,
                   0xFF, 0xFF, 0xFF, 0xFF, 0, 0, (s32)arg1, arg2);
 }
 /* Call context: matrixTransformOffset: unique active project prototype */

@@ -26,7 +26,7 @@ typedef struct Game1F1CD0Actor {
 } Game1F1CD0Actor;
 
 f32 func_15047D60(f32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 f32 wrapAngle(f32);
 void *func_151C229C(Vec3f *, Vec3f *, s32, Vec3f *, u8, s32, f32, f32, f32, f32, f32, u8, u8 *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
 extern f32 frameDelta;
@@ -69,12 +69,12 @@ void func_151C4820(Game1F1CD0Actor *arg0) {
             x = emission->x + sineX * emission->amplitudeX;
             y = emission->y + sineY * emission->amplitudeY;
             func_151436B4(x, y, 5.0f, &direction.x);
-            randomX = func_150ADA68();
-            randomY = func_150ADA68();
+            randomX = randomUnitFloat();
+            randomY = randomUnitFloat();
             func_151C229C(&emission->position, &direction, 0, 0, 0, 0,
                           emission->scaleX, emission->scaleY, randomX * 40.0f + 55.0f,
                           randomY * 300.0f + 250.0f, emission->parameter,
-                          func_150ADA20() % 56U + 0xC8, 0, 0, 0, 0, 0, 0, 0,
+                          randomU32() % 56U + 0xC8, 0, 0, 0, 0, 0, 0, 0,
                           -1, 0, time, 0xFF, -1, 0, arg0->owner, arg0->kind);
             phaseX += phaseStepX;
             phaseY += phaseStepY;

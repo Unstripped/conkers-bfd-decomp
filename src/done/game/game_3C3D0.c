@@ -44,26 +44,26 @@ void func_1500EF20(void) {
     spark.y = D_80096224;
     spark.z = D_80096228;
     spark.size = 400.0f;
-    result = effectTimedCreateNoDraw(func_150ADA20() % 51U + 25, 5, -1, 1, 0, 0x10, 0xFF, 0);
+    result = effectTimedCreateNoDraw(randomU32() % 51U + 25, 5, -1, 1, 0, 0x10, 0xFF, 0);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x28, &spark, 0x10);
     }
     spark.x = D_8009622C;
     spark.y = D_80096230;
     spark.z = D_80096234;
-    result = effectTimedCreateNoDraw(func_150ADA20() % 51U + 25, 5, -1, 1, 0, 0x10, 0xFF, 0);
+    result = effectTimedCreateNoDraw(randomU32() % 51U + 25, 5, -1, 1, 0, 0x10, 0xFF, 0);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x28, &spark, 0x10);
     }
     spark.y = D_80096238;
-    result = effectTimedCreateNoDraw(func_150ADA20() % 51U + 25, 5, -1, 1, 0, 0x10, 0xFF, 0);
+    result = effectTimedCreateNoDraw(randomU32() % 51U + 25, 5, -1, 1, 0, 0x10, 0xFF, 0);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x28, &spark, 0x10);
     }
     spark.x = D_8009623C;
     spark.y = D_80096240;
     spark.z = D_80096244;
-    result = effectTimedCreateNoDraw(func_150ADA20() % 51U + 25, 5, -1, 1, 0, 0x10, 0xFF, 0);
+    result = effectTimedCreateNoDraw(randomU32() % 51U + 25, 5, -1, 1, 0, 0x10, 0xFF, 0);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x28, &spark, 0x10);
     }

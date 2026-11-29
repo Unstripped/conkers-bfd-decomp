@@ -233,12 +233,12 @@ s32 func_151C02E4(void *candidate, void *self, s32 excludeCount, void **excluded
 void func_150E7FEC(f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_151C0360(s32 surface, s32 position, u8 screen, s32 layer) {
-    f32 func_150ADA68(void);
+    f32 randomUnitFloat(void);
     struct { f32 scale; u32 value; u32 duration; } random;
 
-    random.scale = func_150ADA68();
-    random.value = func_150ADA20();
-    random.duration = func_150ADA20();
+    random.scale = randomUnitFloat();
+    random.value = randomU32();
+    random.duration = randomU32();
     func_150E7FEC((random.scale * 75.0f) + 75.0f,
                   ((random.value % 56U) + 0xC8) & 0xFF,
                   surface, position,
@@ -260,24 +260,24 @@ void func_151C0418(void *origin, u8 screen, s32 layer) {
 
     particle.type = 3;
     particle.subtype = -1;
-    particle.duration = (func_150ADA20() % 11U) + 0x14;
+    particle.duration = (randomU32() % 11U) + 0x14;
     particle.flags = 0;
     position.x = (s32)((Vec3f *)origin)->x;
     position.y = (s32)((Vec3f *)origin)->y;
     position.z = (s32)((Vec3f *)origin)->z;
     lightEffectCreate((u8 *)&particle, &position.x,
-                   (func_150ADA20(origin) % 121U) + 0x3C,
+                   (randomU32(origin) % 121U) + 0x3C,
                    0xFF, 0xFF, 0xFF, 0xFF, 0, 0, screen, layer);
 }
 void *func_151541B8(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, s32 arg6);
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 void func_151C04F8(f32 *position, u8 screen, s32 layer) {
     struct { f32 scale; u32 duration; } random;
 
-    random.scale = func_150ADA68();
-    random.duration = func_150ADA20();
+    random.scale = randomUnitFloat();
+    random.duration = randomU32();
     func_151541B8(position, (random.scale * 4.0f) + 14.0f, 1.1820899f,
                   (f32)((random.duration % 56U) + 0xC8), 0.0f, screen, layer);
 }
@@ -292,7 +292,7 @@ void func_151C05F0(f32 *position, u8 screen, s32 layer) {
 void func_150E83AC(s32, s16, u8, s32);
 
 void func_151C0644(s32 position, u8 screen, s32 layer) {
-    func_150E83AC(position, (s16) ((func_150ADA20() % 62U) + 0x78), screen, layer);
+    func_150E83AC(position, (s16) ((randomU32() % 62U) + 0x78), screen, layer);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1ED0F0/func_151C0698.s")
 s32 func_151C110C(void *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5, s16 *arg6) {
@@ -562,13 +562,13 @@ void func_151C1860(void *origin, u8 screen, s32 layer) {
 
     particle.type = 3;
     particle.subtype = -1;
-    particle.duration = (func_150ADA20() % 5U) + 5;
+    particle.duration = (randomU32() % 5U) + 5;
     particle.flags = 0;
     position.x = (s32)((Vec3f *)origin)->x;
     position.y = (s32)((Vec3f *)origin)->y;
     position.z = (s32)((Vec3f *)origin)->z;
     lightEffectCreate((u8 *)&particle, &position.x,
-                   (func_150ADA20(origin) % 11U) + 5,
+                   (randomU32(origin) % 11U) + 5,
                    0xFF, 0xFF, 0xFF, 0xFF, 0, 0, screen, layer);
 }
 s32 func_151C02E4(void *arg0, void *arg1, s32 arg2, void **arg3);
@@ -732,9 +732,9 @@ void func_151C1FB8(void *actor) {
 
     if (*(void **)((u8 *)actor + 0x318) != 0) {
         packet.field_0 = 1;
-        packet.field_2 = (func_150ADA20(actor) & 7) + 0xD;
+        packet.field_2 = (randomU32(actor) & 7) + 0xD;
         packet.field_5 = 1 << *(u8 *)((u8 *)*(void **)((u8 *)actor + 0x318) + 0x23D);
-        packet.field_4 = (func_150ADA20(actor) % 3U) + 6;
+        packet.field_4 = (randomU32(actor) % 3U) + 6;
         packet.field_6 = -1;
         func_151D8868(&packet.field_0, 0, 0xFF, 1);
     }

@@ -62,7 +62,7 @@ void *func_15149FD0(Game177480Owner *arg0, s16 arg1) {
     vertices[1].z = vertices[2].z = (s32)(arg0->z + offsetZ);
     return result;
 }
-f32 func_150ADA68();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 extern f32 D_800A5794;
 extern f32 D_800A5798;
 extern f32 D_800A579C;
@@ -91,24 +91,24 @@ s32 func_1514A19C(Game177480InterpolationOwner *arg0) {
 
     state->timer1 -= frameTicks;
     if (state->timer1 < 0) {
-        state->timer1 = func_150ADA20() % 6U;
-        if (func_150ADA20() & 3) {
-            state->target1 = func_150ADA68() * (state->split1 - state->low1) + state->low1;
+        state->timer1 = randomU32() % 6U;
+        if (randomU32() & 3) {
+            state->target1 = randomUnitFloat() * (state->split1 - state->low1) + state->low1;
         } else {
-            state->target1 = func_150ADA68() * (state->high1 - state->split1) + state->split1;
+            state->target1 = randomUnitFloat() * (state->high1 - state->split1) + state->split1;
         }
     }
     arg0->height += (state->target1 - arg0->height) * D_800A5794;
     state->timer0 -= frameTicks;
     if (state->timer0 < 0) {
-        state->timer0 = func_150ADA20() % 17U;
-        state->target0 = func_150ADA68() * (state->high0 - state->low0) + state->low0;
+        state->timer0 = randomU32() % 17U;
+        state->target0 = randomUnitFloat() * (state->high0 - state->low0) + state->low0;
     }
     arg0->scale += (state->target0 - arg0->scale) * D_800A5798;
     state->timer2 -= frameTicks;
     if (state->timer2 < 0) {
-        state->timer2 = func_150ADA20() % 15U;
-        state->target2 = func_150ADA68() * (state->high2 - state->low2) + state->low2;
+        state->timer2 = randomU32() % 15U;
+        state->target2 = randomUnitFloat() * (state->high2 - state->low2) + state->low2;
     }
     arg0->integer += (s32)((state->target2 - arg0->integer) * D_800A579C);
     return 1;

@@ -366,7 +366,7 @@ s32 func_15013DE8(u8 *arg0) {
     packet.zero = 0.0f;
     packet.value70 = D_80096660;
     packet.value74 = D_80096664;
-    packet.bytes5C[0] = (func_150ADA20() % 56U) + 200;
+    packet.bytes5C[0] = (randomU32() % 56U) + 200;
     packet.offsets[0] = D_80096668 * scaledX; packet.offsets[2] = D_8009666C * scaledX;
     packet.offsets[1] = D_80096670 * scaledY; packet.offsets[3] = D_80096674 * scaledY; packet.offsets[4] = D_80096678 * scaledY;
     mode = *(s32 *)(arg0 + 0x18) ? 2 : 1;
@@ -587,7 +587,7 @@ s32 func_150144B8(u8 *arg0) {
     packet.angleY *= 0.017453292f;
     packet.low = *(u32 *)(arg0 + 0x18) & 0xFFU;
     packet.range = (*(u32 *)(arg0 + 0x18) >> 8) & 0xFFU;
-    value = func_150ADA20();
+    value = randomU32();
     packet.owner = arg0;
     packet.choice = value % (u32)(packet.range + 1) + packet.low;
     packet.countX = (*(u32 *)(arg0 + 0x18) >> 16) & 0xFFU;
@@ -707,9 +707,9 @@ s32 func_15014B60(u8 *arg0) {
     packet.position[0] = *(s16 *)(arg0 + 0);
     packet.position[1] = *(s16 *)(arg0 + 2);
     packet.position[2] = *(s16 *)(arg0 + 4);
-    packet.angle[0] = (f32)((func_10024770() * func_150ADA20()) & 0xFFFF) * 0.000015259022f * 360.0f;
-    packet.angle[1] = (f32)((func_10024770() * func_150ADA20()) & 0xFFFF) * 0.000015259022f * 360.0f;
-    packet.angle[2] = (f32)((func_10024770() * func_150ADA20()) & 0xFFFF) * 0.000015259022f * 360.0f;
+    packet.angle[0] = (f32)((func_10024770() * randomU32()) & 0xFFFF) * 0.000015259022f * 360.0f;
+    packet.angle[1] = (f32)((func_10024770() * randomU32()) & 0xFFFF) * 0.000015259022f * 360.0f;
+    packet.angle[2] = (f32)((func_10024770() * randomU32()) & 0xFFFF) * 0.000015259022f * 360.0f;
     packet.scale[0] = (f32)(*(u32 *)(arg0 + 0x18) & 0xFFFF) * 0.15258789f * 0.001f;
     packet.scale[1] = (f32)((*(u32 *)(arg0 + 0x18) >> 16) & 0xFFFF) * 0.15258789f * 0.001f;
     packet.scale[2] = (f32)(*(u32 *)(arg0 + 0x1C) & 0xFFFF) * 0.15258789f * 0.001f;
@@ -789,7 +789,7 @@ s32 func_15014F6C(struct134 *arg0) {
     p.unk0 = arg0;
     p.unk4 = arg0->unk18 & 0xFFFF;
     p.unk8 = ((u32) arg0->unk18 >> 16) & 0xFFFF;
-    p.unkC = (func_150ADA20() % (u32) (p.unk8 + 1)) + p.unk4;
+    p.unkC = (randomU32() % (u32) (p.unk8 + 1)) + p.unk4;
     func_150A8050((f32 *)p.mtx, *(f32 *) &arg0->unkC, *(f32 *) &arg0->unk10, 0.0f);
     p.mtx[3][0] = (f32) arg0->unk0;
     p.mtx[3][1] = (f32) (s16) arg0->unk2;

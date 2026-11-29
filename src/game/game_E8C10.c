@@ -59,7 +59,7 @@ typedef struct GameE8C10Particle {
     u8 pad76[0x6];
 } GameE8C10Particle;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 extern f32 D_8009FE94;
 extern f32 D_8009FE98;
@@ -124,36 +124,36 @@ s32 func_150BB760(u8 *arg0) {
             f32 velocityZ;
             f32 size;
 
-            angle = func_150ADA20();
+            angle = randomU32();
             spreadSine = byteAngleSin(angle);
             spreadCosine = byteAngleSin(angle - 0x40);
-            distance = func_150ADA68() * width;
+            distance = randomUnitFloat() * width;
             spreadX = spreadSine * distance;
             spreadZ = -spreadCosine * distance;
-            heading = (*(u16 *)(arg0 + 0x76) >> 8) - (func_150ADA20() & 0x3F) - 0x20;
+            heading = (*(u16 *)(arg0 + 0x76) >> 8) - (randomU32() & 0x3F) - 0x20;
             headingSine = byteAngleSin(heading);
             headingCosine = byteAngleSin(heading - 0x40);
-            speed = func_150ADA68() * 5.0f + 3.0f;
+            speed = randomUnitFloat() * 5.0f + 3.0f;
             velocityX = headingCosine * speed;
             velocityZ = headingSine * speed;
-            size = func_150ADA68() * D_8009FE94 + D_8009FE98;
-            distance = func_150ADA68() * D_8009FE9C + D_8009FEA0;
+            size = randomUnitFloat() * D_8009FE94 + D_8009FE98;
+            distance = randomUnitFloat() * D_8009FE9C + D_8009FEA0;
             particle.field8 = size;
             particle.fieldC = distance;
             particle.field0 = (size + distance) * 0.5f;
-            particle.field10 = func_150ADA68() * 360.0f;
-            particle.field14 = func_150ADA68() * 360.0f;
-            particle.field18 = func_150ADA68() * 360.0f;
+            particle.field10 = randomUnitFloat() * 360.0f;
+            particle.field14 = randomUnitFloat() * 360.0f;
+            particle.field18 = randomUnitFloat() * 360.0f;
             particle.field28 = *(f32 *)(arg0 + 0x14) + spreadX;
-            particle.field2C = *(f32 *)(arg0 + 0x18) + func_150ADA68() * height + 4.0f;
+            particle.field2C = *(f32 *)(arg0 + 0x18) + randomUnitFloat() * height + 4.0f;
             particle.field30 = *(f32 *)(arg0 + 0x1C) + spreadZ;
             particle.field34 = velocityX + offsetX;
-            particle.field38 = func_150ADA68() * 5.0f + 3.0f;
+            particle.field38 = randomUnitFloat() * 5.0f + 3.0f;
             particle.field3C = velocityZ + offsetZ;
-            particle.field40 = 25.0f - func_150ADA68() * 50.0f;
-            particle.field44 = 25.0f - func_150ADA68() * 50.0f;
-            particle.field54 = (func_150ADA20() & 0x1F) + 0x3C;
-            particle.field4 = func_150ADA68() * D_8009FEA4 + 0.25f;
+            particle.field40 = 25.0f - randomUnitFloat() * 50.0f;
+            particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
+            particle.field54 = (randomU32() & 0x1F) + 0x3C;
+            particle.field4 = randomUnitFloat() * D_8009FEA4 + 0.25f;
             func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 0);
         }
     }
@@ -174,7 +174,7 @@ s32 func_150BC488(u8 *arg0) {
     }
     if (arg0 != NULL && *(s32 *)arg0 != 0) {
         width = *(s16 *)(arg0 + 0xE4);
-        count = (func_150ADA20() & 3) + 6;
+        count = (randomU32() & 3) + 6;
         particle.field56 = 1;
         particle.field50 = 0x29E9;
         particle.field58 = 0;
@@ -217,43 +217,43 @@ s32 func_150BC488(u8 *arg0) {
             f32 sizeA;
             f32 sizeB;
 
-            angle = func_150ADA20();
+            angle = randomU32();
             spreadSine = byteAngleSin(angle);
             spreadCosine = byteAngleSin(angle - 0x40);
-            distance = func_150ADA68() * width;
+            distance = randomUnitFloat() * width;
             spreadX = spreadSine * distance;
             spreadZ = -spreadCosine * distance;
-            heading = func_150ADA20();
+            heading = randomU32();
             headingSine = byteAngleSin(heading);
             headingCosine = byteAngleSin(heading - 0x40);
-            speed = func_150ADA68() * 4.0f + 4.0f;
+            speed = randomUnitFloat() * 4.0f + 4.0f;
             velocityX = headingCosine * speed;
             velocityZ = headingSine * speed;
             velocityY = *(f32 *)(arg0 + 0x20) * 0.05f;
-            sizeA = func_150ADA68() * 0.04f + 0.02f;
-            sizeB = func_150ADA68() * 0.04f + 0.02f;
+            sizeA = randomUnitFloat() * 0.04f + 0.02f;
+            sizeB = randomUnitFloat() * 0.04f + 0.02f;
             particle.field8 = sizeA;
             particle.fieldC = sizeB;
             particle.field0 = (sizeA + sizeB) * 0.5f;
-            particle.field10 = func_150ADA68() * 360.0f;
-            particle.field14 = func_150ADA68() * 360.0f;
-            particle.field18 = func_150ADA68() * 360.0f;
+            particle.field10 = randomUnitFloat() * 360.0f;
+            particle.field14 = randomUnitFloat() * 360.0f;
+            particle.field18 = randomUnitFloat() * 360.0f;
             particle.field28 = *(f32 *)(arg0 + 0x14) + spreadX;
             particle.field2C = *(f32 *)(arg0 + 0x18);
             particle.field30 = *(f32 *)(arg0 + 0x1C) + spreadZ;
             particle.field34 = velocityX;
             particle.field38 = velocityY;
             particle.field3C = velocityZ;
-            particle.field40 = 25.0f - func_150ADA68() * 50.0f;
-            particle.field44 = 25.0f - func_150ADA68() * 50.0f;
-            particle.field54 = (func_150ADA20() & 0x3F) + 0x64;
+            particle.field40 = 25.0f - randomUnitFloat() * 50.0f;
+            particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
+            particle.field54 = (randomU32() & 0x3F) + 0x64;
             if (func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 0) == NULL) {
                 ok = 0;
             }
             count--;
         }
         {
-            n = (func_150ADA20() & 3) + 2;
+            n = (randomU32() & 3) + 2;
             for (; n > 0; n--) {
                 f32 position[3];
                 f32 velocity[3];
@@ -262,28 +262,28 @@ s32 func_150BC488(u8 *arg0) {
                 f32 sine;
                 f32 cosine;
 
-                speed = func_150ADA68() * 7.0f + 7.0f;
-                angle = func_150ADA20() & 0xFF;
+                speed = randomUnitFloat() * 7.0f + 7.0f;
+                angle = randomU32() & 0xFF;
                 sine = byteAngleSin(angle);
                 cosine = byteAngleSin(angle - 0x40);
                 position[0] = *(f32 *)(arg0 + 0x14);
-                position[1] = *(f32 *)(arg0 + 0x18) + func_150ADA68() * 5.0f;
+                position[1] = *(f32 *)(arg0 + 0x18) + randomUnitFloat() * 5.0f;
                 position[2] = *(f32 *)(arg0 + 0x1C);
                 velocity[0] = cosine * speed;
                 velocity[1] = 0.0f;
                 velocity[2] = sine * speed;
-                particleSpawn(position, velocity, 1.6f, (func_150ADA20() & 7) + 0x19,
-                              (func_150ADA20() & 0x7F) + 0x80,
-                              func_150ADA68() * 0.2f * width + 5.0f, (func_150ADA20() & 1) + 2, 0,
+                particleSpawn(position, velocity, 1.6f, (randomU32() & 7) + 0x19,
+                              (randomU32() & 0x7F) + 0x80,
+                              randomUnitFloat() * 0.2f * width + 5.0f, (randomU32() & 1) + 2, 0,
                               1.0f, 1.0f, 1, 1, 0, 0x10, 0xF, 0, 0xFF, 0);
             }
         }
-        total = (func_150ADA20() & 1) + (func_150ADA20() & 1);
+        total = (randomU32() & 1) + (randomU32() & 1);
         if (total != 0) {
             s8 j;
 
             particle.field56 = 0;
-            particle.field54 = (func_150ADA20() & 0xF) + 0x10;
+            particle.field54 = (randomU32() & 0xF) + 0x10;
             particle.field4 = 0.6f;
             particle.field10 = *(f32 *)(arg0 + 0xB8);
             particle.field14 = *(f32 *)(arg0 + 0x40);
@@ -326,9 +326,9 @@ s32 func_150BC488(u8 *arg0) {
                 f32 pitchCosine;
                 f32 horizontal;
 
-                speed = func_150ADA68() * 5.0f + 8.0f;
-                heading = func_150ADA20() & 0x7F;
-                pitch = 0x20 - (func_150ADA20() & 0x3F);
+                speed = randomUnitFloat() * 5.0f + 8.0f;
+                heading = randomU32() & 0x7F;
+                pitch = 0x20 - (randomU32() & 0x3F);
                 headingSine = byteAngleSin(heading);
                 headingCosine = byteAngleSin(heading - 0x40);
                 pitchSine = byteAngleSin(pitch);
@@ -337,8 +337,8 @@ s32 func_150BC488(u8 *arg0) {
                 particle.field34 = horizontal * headingCosine;
                 particle.field38 = -speed * pitchCosine;
                 particle.field3C = horizontal * headingSine;
-                particle.field40 = 30.0f - func_150ADA68() * 60.0f;
-                particle.field44 = 30.0f - func_150ADA68() * 60.0f;
+                particle.field40 = 30.0f - randomUnitFloat() * 60.0f;
+                particle.field44 = 30.0f - randomUnitFloat() * 60.0f;
                 func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 0);
             }
         }
@@ -357,7 +357,7 @@ s32 func_150BCBBC(u8 *arg0) {
     if (arg0 != NULL && *(s32 *)arg0 != 0) {
         width = *(s16 *)(arg0 + 0xE4);
         height = *(s16 *)(arg0 + 0xE6);
-        count = func_150ADA20() & 1;
+        count = randomU32() & 1;
         particle.field56 = 1;
         particle.field54 = 0x96;
         particle.field50 = 0x29E9;
@@ -399,38 +399,38 @@ s32 func_150BCBBC(u8 *arg0) {
             f32 velocityX;
             f32 velocityZ;
 
-            angle = func_150ADA20();
+            angle = randomU32();
             spreadSine = byteAngleSin(angle);
             spreadCosine = byteAngleSin(angle - 0x40);
-            distance = func_150ADA68() * width;
+            distance = randomUnitFloat() * width;
             spreadX = spreadSine * distance;
             spreadZ = -spreadCosine * distance;
-            distance = func_150ADA68() * 0.03f + 0.01f;
-            sizeA = func_150ADA68() * 0.03f + 0.01f;
-            if (func_150ADA20() & 1) {
-                heading = (u8)((*(u16 *)(arg0 + 0x76) >> 8) + (s32)(8 - (func_150ADA20() & 0xF)));
+            distance = randomUnitFloat() * 0.03f + 0.01f;
+            sizeA = randomUnitFloat() * 0.03f + 0.01f;
+            if (randomU32() & 1) {
+                heading = (u8)((*(u16 *)(arg0 + 0x76) >> 8) + (s32)(8 - (randomU32() & 0xF)));
             } else {
-                heading = (u8)((*(u16 *)(arg0 + 0x76) >> 8) + (s32)(8 - (func_150ADA20() & 0xF)) - 0x80);
+                heading = (u8)((*(u16 *)(arg0 + 0x76) >> 8) + (s32)(8 - (randomU32() & 0xF)) - 0x80);
             }
             headingSine = byteAngleSin(heading);
             headingCosine = byteAngleSin(heading - 0x40);
-            speed = func_150ADA68() * 5.0f + 3.0f;
+            speed = randomUnitFloat() * 5.0f + 3.0f;
             velocityX = headingCosine * speed;
             velocityZ = headingSine * speed;
             particle.field8 = distance;
             particle.fieldC = sizeA;
             particle.field0 = (distance + sizeA) * 0.5f;
-            particle.field10 = func_150ADA68() * 360.0f;
-            particle.field14 = func_150ADA68() * 360.0f;
-            particle.field18 = func_150ADA68() * 360.0f;
+            particle.field10 = randomUnitFloat() * 360.0f;
+            particle.field14 = randomUnitFloat() * 360.0f;
+            particle.field18 = randomUnitFloat() * 360.0f;
             particle.field28 = *(f32 *)(arg0 + 0x14) + spreadX;
-            particle.field2C = *(f32 *)(arg0 + 0x18) + func_150ADA68() * height + 4.0f;
+            particle.field2C = *(f32 *)(arg0 + 0x18) + randomUnitFloat() * height + 4.0f;
             particle.field30 = *(f32 *)(arg0 + 0x1C) + spreadZ;
             particle.field34 = velocityX;
-            particle.field38 = func_150ADA68() * 5.0f + 3.0f;
+            particle.field38 = randomUnitFloat() * 5.0f + 3.0f;
             particle.field3C = velocityZ;
-            particle.field40 = 25.0f - func_150ADA68() * 50.0f;
-            particle.field44 = 25.0f - func_150ADA68() * 50.0f;
+            particle.field40 = 25.0f - randomUnitFloat() * 50.0f;
+            particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
             if (func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 0) == NULL) {
                 ok = 0;
             }
@@ -462,7 +462,6 @@ s32 func_150BCFB8(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     return 1;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_E8C10/func_150BD070.s")
-f32 func_150ADA68(void);
 void matrixTransformOffset(f32 *, f32 *, s32);
 void func_1514C470(f32, f32, f32, f32, f32, f32, f32, s32, s32, f32, s32, u8);
 extern f32 D_8009FF40[12];
@@ -495,7 +494,7 @@ void func_150BD740(u8 *arg0, u8 arg1, s32 arg2) {
             direction0[2] = pointsC[8] - pointsB[8];
             start0 = &pointsA[6];
             end0 = &pointsA[9];
-            width0 = (func_150ADA68() * 6.0f) + 14.0f;
+            width0 = (randomUnitFloat() * 6.0f) + 14.0f;
             func_1514C470(start0[0], start0[1], start0[2], end0[0], end0[1], end0[2],
                            width0, 0xD, 0, 0.0f, (s32)direction0, arg1);
             direction1[0] = pointsC[9] - pointsB[9];
@@ -503,13 +502,12 @@ void func_150BD740(u8 *arg0, u8 arg1, s32 arg2) {
             direction1[2] = pointsC[11] - pointsB[11];
             start1 = &pointsA[9];
             end1 = &pointsA[0];
-            width1 = (func_150ADA68() * 6.0f) + 14.0f;
+            width1 = (randomUnitFloat() * 6.0f) + 14.0f;
             func_1514C470(start1[0], start1[1], start1[2], end1[0], end1[1], end1[2],
                            width1, 0xD, 0, 0.0f, (s32)direction1, arg1);
         }
     }
 }
-f32 func_150ADA68(void);
 extern f32 D_8009FFD0, D_8009FFD4, D_8009FFD8, D_8009FFDC, D_8009FFE0, D_8009FFE4;
 
 typedef struct GameE8C10Emission {
@@ -552,15 +550,15 @@ s32 func_150BD954(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     emission.mode = 8;
     emission.z = arg4;
     direction = arg13;
-    scale = ((func_150ADA68() * 127.0f) + 85.0f) * D_8009FFD0;
+    scale = ((randomUnitFloat() * 127.0f) + 85.0f) * D_8009FFD0;
     emission.dx = direction[0] * scale;
     emission.dy = direction[1] * scale;
     emission.dz = direction[2] * scale;
-    emission.random = (func_150ADA20() % 86U) + 0xB4;
-    emission.variant = (func_150ADA20() & 3) + 3;
-    emission.count = (func_150ADA20() % 31U) + 0x27;
-    emission.angle = ((func_150ADA68() * D_8009FFD4) + D_8009FFD8) * D_8009FFDC;
-    emission.speed = ((func_150ADA68() * 356.0f) + D_8009FFE0) * D_8009FFE4;
+    emission.random = (randomU32() % 86U) + 0xB4;
+    emission.variant = (randomU32() & 3) + 3;
+    emission.count = (randomU32() % 31U) + 0x27;
+    emission.angle = ((randomUnitFloat() * D_8009FFD4) + D_8009FFD8) * D_8009FFDC;
+    emission.speed = ((randomUnitFloat() * 356.0f) + D_8009FFE0) * D_8009FFE4;
     func_15147DA0(&emission.x, &emission.angle, 0, 1, 0xB, 0, 0, 0, 0, 0, 0, &emission.zero, 0, arg14, 1);
     return 1;
 }

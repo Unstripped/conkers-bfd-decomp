@@ -142,7 +142,7 @@ typedef struct GameEDE60Emitter {
 extern f32 D_800A01C0;
 extern f32 frameDelta;
 extern s32 frameTicks;
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 void func_150C0C38(GameEDE60Emitter *arg0) {
     GameEDE60Emitter *self;
@@ -211,26 +211,26 @@ void func_150C0C38(GameEDE60Emitter *arg0) {
                 owner = arg0;
                 while (arg0->counter > 1.0f && self->last_index != -1) {
                     index = arg0->last_index;
-                    random = func_150ADA20() & 0xFF;
+                    random = randomU32() & 0xFF;
                     sinv = byteAngleSin(random - 0x40);
                     cosv = byteAngleSin(random);
-                    radius = func_150ADA68() * 33.0f + 40.0f;
+                    radius = randomUnitFloat() * 33.0f + 40.0f;
                     packet.field18 = 0x52;
                     packet.field19 = 0x6B;
                     packet.field1A = 0x97;
                     packet.field14 = 0x87;
                     packet.field15 = 0x6B;
                     packet.field16 = 0x97;
-                    packet.field1B = func_150ADA20() % 121U + 0x50;
-                    packet.scaleX = packet.scaleY = func_150ADA68() * 17.0f + 67.0f;
+                    packet.field1B = randomU32() % 121U + 0x50;
+                    packet.scaleX = packet.scaleY = randomUnitFloat() * 17.0f + 67.0f;
                     packet.position = position;
                     packet.field3C = radius * sinv;
                     packet.field40 = 0.0f;
                     packet.field44 = radius * cosv;
                     packet.flags &= ~0xC0;
-                    flip = func_150ADA20() & 1 ? 0x80 : 0;
-                    packet.flags |= (func_150ADA20() & 1 ? 0x40 : 0) | flip;
-                    packet.field0A = packet.field22 = func_150ADA20() % 22U + 0x46;
+                    flip = randomU32() & 1 ? 0x80 : 0;
+                    packet.flags |= (randomU32() & 1 ? 0x40 : 0) | flip;
+                    packet.field0A = packet.field22 = randomU32() % 22U + 0x46;
                     packet.field24 = D_800A01C0;
                     arg0->entries[index].resource = func_15130280(&packet, 1, NULL, 4, arg0->field0C, arg0->field01);
                     if (arg0->entries[index].resource != NULL) {

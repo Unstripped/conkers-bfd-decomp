@@ -26,7 +26,7 @@ void func_15100340(s32 arg0) {
         var_s2 = 0;
         do {
             var_s0 = *var_s1 != 0 ? 0x46 : 0x23;
-            if ((func_150ADA20() % 1000U) < var_s0) {
+            if ((randomU32() % 1000U) < var_s0) {
                 temp_s0 = &sp44.bytes[var_s2];
                 if ((*var_s1 ^= 1) != 0) {
                     func_151616D0(*temp_s0, 0x18, 0);

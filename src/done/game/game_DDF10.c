@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_audio_owner_emitters.md
  */
 
-f32 func_150ADA68();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 extern f32 D_8009F870;
 
 void func_150B0A60(u8 *owner, u8 *player, f32 *forward, f32 *side, f32 *position, s16 *angle) {
@@ -14,8 +14,8 @@ void func_150B0A60(u8 *owner, u8 *player, f32 *forward, f32 *side, f32 *position
     f32 spread;
 
     *angle = (*(f32 *)(owner + 0x40) * D_8009F870) - 128.0f;
-    roll = func_150ADA68() * 248.0f;
-    spread = func_150ADA68() + -0.5f;
+    roll = randomUnitFloat() * 248.0f;
+    spread = randomUnitFloat() + -0.5f;
     if (roll < 122.0f) {
         position[0] = (forward[0] * -31.5f) + (side[0] * spread * 122.0f);
         position[1] = 0.0f;
@@ -114,7 +114,7 @@ void func_150B0D20(u8 *arg0) {
         }
     }
     if (big != 0) {
-        state->value += (D_8009F860[big] + func_150ADA68() * D_8009F868[big]) * frameDelta;
+        state->value += (D_8009F860[big] + randomUnitFloat() * D_8009F868[big]) * frameDelta;
         if (state->value > 1.0f) {
             if (func_1515C0F8((struct Game1890A0State *)owner, &motion) == 0) {
                 motion = (u8 *)D_800A5480;
@@ -125,20 +125,20 @@ void func_150B0D20(u8 *arg0) {
             side[1] = -forward[0];
             do {
                 func_150B0A60(owner, player, forward, side, position, &angle);
-                choice = func_150ADA20();
+                choice = randomU32();
                 yawPitchRadiusToVector(angle, (s16)(choice % 26U - 41),
-                              func_150ADA68() * 3.77f + 4.06f, velocity);
+                              randomUnitFloat() * 3.77f + 4.06f, velocity);
                 velocity[0] -= *(f32 *)motion * 0.9250001f;
                 velocity[2] -= *(f32 *)(motion + 8) * 0.9250001f;
-                randomSize = func_150ADA68();
-                other = func_150ADA20();
-                choice = func_150ADA20();
-                randomAlpha = func_150ADA68();
+                randomSize = randomUnitFloat();
+                other = randomU32();
+                choice = randomU32();
+                randomAlpha = randomUnitFloat();
                 func_151D9014(position, velocity, 5,
                               randomSize * 0.178f + -0.44200003f,
                               other % 21U + 20, choice % 101U + 155,
                               randomAlpha * 50.0f + 80.0f,
-                              func_150ADA68() < 0.044000003f,
+                              randomUnitFloat() < 0.044000003f,
                               1.4f, 1.4f, 1, 0, 1, 0, arg0[0xC], arg0[1]);
                 state->value -= 1.0f;
             } while (state->value > 1.0f);

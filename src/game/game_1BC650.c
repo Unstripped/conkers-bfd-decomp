@@ -11,7 +11,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-f32 func_150ADA68();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 extern f32 frameDelta;
 extern f32 D_800A7B68;
 extern f32 D_800A7B6C;
@@ -40,24 +40,24 @@ s32 func_1518F1A0(Game1BC650InterpolationOwner *arg0) {
 
     state->timer1 -= frameTicks;
     if (state->timer1 < 0) {
-        state->timer1 = func_150ADA20() % 6U;
-        if (func_150ADA20() & 3) {
-            state->target1 = func_150ADA68() * (state->split1 - state->low1) + state->low1;
+        state->timer1 = randomU32() % 6U;
+        if (randomU32() & 3) {
+            state->target1 = randomUnitFloat() * (state->split1 - state->low1) + state->low1;
         } else {
-            state->target1 = func_150ADA68() * (state->high1 - state->split1) + state->split1;
+            state->target1 = randomUnitFloat() * (state->high1 - state->split1) + state->split1;
         }
     }
     arg0->height += (state->target1 - arg0->height) * D_800A7B68;
     state->timer0 -= frameTicks;
     if (state->timer0 < 0) {
-        state->timer0 = func_150ADA20() % 17U;
-        state->target0 = func_150ADA68() * (state->high0 - state->low0) + state->low0;
+        state->timer0 = randomU32() % 17U;
+        state->target0 = randomUnitFloat() * (state->high0 - state->low0) + state->low0;
     }
     arg0->scale += (state->target0 - arg0->scale) * D_800A7B6C;
     state->timer2 -= frameTicks;
     if (state->timer2 < 0) {
-        state->timer2 = func_150ADA20() % 15U;
-        state->target2 = func_150ADA68() * (state->high2 - state->low2) + state->low2;
+        state->timer2 = randomU32() % 15U;
+        state->target2 = randomUnitFloat() * (state->high2 - state->low2) + state->low2;
     }
     arg0->integer += (s32)((state->target2 - arg0->integer) * D_800A7B70);
     return 1;
@@ -79,11 +79,11 @@ s32 func_1518F384(u8 *arg0) {
     } *state = (struct RangeState *)(arg0 + 0x110);
 
     if (*(s16 *)(arg0 + 0x12C) == 0) {
-        state->firstValue = func_150ADA68() * (state->firstHigh - state->firstLow) + state->firstLow;
+        state->firstValue = randomUnitFloat() * (state->firstHigh - state->firstLow) + state->firstLow;
         state->firstReady = 1;
     }
     if (state->secondReady == 0) {
-        state->secondValue = func_150ADA68() * (state->secondHigh - state->secondLow) + state->secondLow;
+        state->secondValue = randomUnitFloat() * (state->secondHigh - state->secondLow) + state->secondLow;
         state->secondReady = 1;
     }
     *(f32 *)(arg0 + 0x30) += (state->secondValue - *(f32 *)(arg0 + 0x30)) * D_800A7B74;
@@ -227,7 +227,7 @@ extern void func_1518F8E0(void *arg0);
 s32 func_1518F7C4(void *arg0) {
     f32 *p = (f32 *)((u8 *)arg0 + 0x30);
 
-    p[0] += (p[1] + (func_150ADA68() * p[2])) * frameDelta;
+    p[0] += (p[1] + (randomUnitFloat() * p[2])) * frameDelta;
     func_1518F8E0(arg0);
     if (((s8 *)p)[0x58] != -1) {
         return D_8008D67C[((s8 *)p)[0x58]](arg0);
@@ -248,7 +248,7 @@ void func_1518F89C(void *arg0) {
     f32 *temp_v0;
 
     temp_v0 = (f32 *)((u8 *)arg0 + 0x30);
-    *temp_v0 = temp_v0[3] + (temp_v0[4] * func_150ADA68());
+    *temp_v0 = temp_v0[3] + (temp_v0[4] * randomUnitFloat());
     func_1518F8E0(arg0);
 }
 void matrixTransformOffset(f32 *, f32 *, s32);
@@ -289,21 +289,21 @@ void func_1518F8E0(void *arg0) {
             do {
                 if (*(s16 *)((u8 *)arg0 + 0x20) < *(s32 *)(state + 0x2C)) {
                     model = *(s32 *)(state + 0x48);
-                    entry = (u8 *)D_800E0990[model] + (func_150ADA20() % (u16)D_800E0968[model]) * 16;
-                    sizes[0] = *(f32 *)(state + 0x14) + *(f32 *)(state + 0x1C) * func_150ADA68();
-                    sizes[1] = *(f32 *)(state + 0x18) + *(f32 *)(state + 0x20) * func_150ADA68();
+                    entry = (u8 *)D_800E0990[model] + (randomU32() % (u16)D_800E0968[model]) * 16;
+                    sizes[0] = *(f32 *)(state + 0x14) + *(f32 *)(state + 0x1C) * randomUnitFloat();
+                    sizes[1] = *(f32 *)(state + 0x18) + *(f32 *)(state + 0x20) * randomUnitFloat();
                     matrixTransformOffset((f32 *)(entry + 4), (f32 *)&position, (entry[0] << 6) + *(s32 *)(source + 0x1D4));
                     effect = func_1514B8E4(&position, sizes, -1,
-                        state[0x24] + func_150ADA20() % (u32)(state[0x25] + 1),
+                        state[0x24] + randomU32() % (u32)(state[0x25] + 1),
                         (Vec3f *)D_800A5480, 0.0f, 1.0f, *(f32 *)(state + 0x50),
-                        0, 0x23, 0, (func_150ADA20() & 1) ? 0x13 : 0x14, 1, 1, 255, 0,
+                        0, 0x23, 0, (randomU32() & 1) ? 0x13 : 0x14, 1, 1, 255, 0,
                         *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));
                     if (effect != NULL) {
                         motion.source = source;
                         motion.owner = source[0x3B];
                         motion.position = *(Vec3f *)(entry + 4);
                         motion.frame = entry[0];
-                        motion.duration = *(s16 *)(state + 0x26) + func_150ADA20() % (u32)(*(s16 *)(state + 0x28) + 1);
+                        motion.duration = *(s16 *)(state + 0x26) + randomU32() % (u32)(*(s16 *)(state + 0x28) + 1);
                         motion.enabled = 1;
                         if (state[0x4C] & 1) motion.callback = 1;
                         else motion.callback = 0;
@@ -376,12 +376,12 @@ void func_1518FC84(u8 *arg0, f32 *arg1) {
     transform = object + 0x110;
     fields = settings + 0x30;
     *(f32 *)(transform + 0x44) = *(f32 *)(fields + 0x34) +
-                                  *(f32 *)(fields + 0x38) * func_150ADA68();
+                                  *(f32 *)(fields + 0x38) * randomUnitFloat();
     *(f32 *)(transform + 0x48) = *(f32 *)(fields + 0x3C);
     *(s16 *)(object + 0x6C) = *(s16 *)(fields + 0x40);
     *(s16 *)(object + 0x6E) = *(s16 *)(fields + 0x42);
     *(s16 *)(object + 0x1C) = *(s16 *)(fields + 0x44) +
-                              func_150ADA20() % (u32)(*(s16 *)(fields + 0x46) + 1);
+                              randomU32() % (u32)(*(s16 *)(fields + 0x46) + 1);
     if (fields[0x4C] & 1) {
         object[0x70] = 0x21;
     } else {

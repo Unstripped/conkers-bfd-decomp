@@ -150,10 +150,10 @@ void func_150CE740(GameFBBF0Actor *arg0) {
             }
             if (var_t0 != 0) {
                 if (arg0->desiredSpeed < 5.0f) {
-                    sp42 = func_150ADA20();
-                    arg0->desiredSpeed = (f32) ((f32) (func_150ADA20() % 60U) + 20.0f);
+                    sp42 = randomU32();
+                    arg0->desiredSpeed = (f32) ((f32) (randomU32() % 60U) + 20.0f);
                 }
-                temp_t9_3 = ((func_150ADA20() % 10000U) + sp42) - 0x1388;
+                temp_t9_3 = ((randomU32() % 10000U) + sp42) - 0x1388;
                 temp_ft4 = (arg0->desiredSpeed * 0.5f) + 22.0f;
                 arg0->desiredAngle = temp_t9_3;
                 arg0->desiredSpeed = temp_ft4;

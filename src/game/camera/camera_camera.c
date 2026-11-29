@@ -599,7 +599,7 @@ void func_15123A54(u8 *arg0) {
             temp_fv0 = (*(f32 *)((u8 *)(arg0) + 0x37C)) * D_800A34E4;
             (*(f32 *)((u8 *)(arg0) + 0x39C)) = temp_fv0;
             sp114 = temp_fv0;
-        } else if (func_150ADA20() & 1) {
+        } else if (randomU32() & 1) {
             (*(f32 *)((u8 *)(arg0) + 0x7E0)) = -1.0f;
         } else {
             (*(f32 *)((u8 *)(arg0) + 0x7E0)) = 1.0f;
@@ -1280,7 +1280,7 @@ void func_151256BC(u8 *camera) {
 
     flags = *(s32 *)(camera + 0x2C);
     if ((flags & 0x80000) || ((*(s32 *)(camera + 0x5F0) & 8) && !(flags & 0x40000))) {
-        random_bits = func_150ADA20() % 3U;
+        random_bits = randomU32() % 3U;
         bound = D_800A3534;
         *(f32 *)(camera + 0x29C) += ((f32)random_bits + (f32)random_bits) * D_800A3538 * frameDelta;
         while (bound < *(f32 *)(camera + 0x29C)) {

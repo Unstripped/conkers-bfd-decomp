@@ -40,7 +40,7 @@ typedef struct {
 } PipeExplodePacket;
 
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_8009FB8C, D_8009FB90, D_8009FB94, D_8009FB98;
 
 s32 func_150B2EB4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
@@ -69,7 +69,7 @@ s32 func_150B2EB4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.position[1] = arg3;
     packet.position[2] = arg4;
     packet.field4 = D_8009FB8C;
-    magnitude = func_150ADA68() * 31.0f + 18.0f;
+    magnitude = randomUnitFloat() * 31.0f + 18.0f;
     cosPitch = byteAngleSin((s16)(arg9 - 0x40 + (s16)(60.0f * sinYaw * arg10 * arg12)) - 0x40);
     sinPitch = byteAngleSin((s16)(arg9 - 0x40 + (s16)(60.0f * sinYaw * arg10 * arg12)));
     cosTilt = byteAngleSin((s16)((s16)(48.0f * cosYaw) - 0x14) - 0x40);
@@ -77,13 +77,13 @@ s32 func_150B2EB4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.velocity[0] = magnitude * sinTilt * cosPitch;
     packet.velocity[1] = -magnitude * cosTilt;
     packet.velocity[2] = magnitude * sinTilt * sinPitch;
-    packet.acceleration[0] = func_150ADA68() * 80.0f + -40.0f;
+    packet.acceleration[0] = randomUnitFloat() * 80.0f + -40.0f;
     packet.acceleration[1] = 0.0f;
-    packet.acceleration[2] = func_150ADA68() * 80.0f + -40.0f;
+    packet.acceleration[2] = randomUnitFloat() * 80.0f + -40.0f;
     packet.duration = 100;
-    packet.field4C = func_150ADA68() * D_8009FB90 + D_8009FB94;
+    packet.field4C = randomUnitFloat() * D_8009FB90 + D_8009FB94;
     packet.field0 = 1.0f;
-    size = func_150ADA68() * 72.5f + D_8009FB98;
+    size = randomUnitFloat() * 72.5f + D_8009FB98;
     packet.kind = 0x1C;
     packet.field58 = 0;
     packet.field8 = size;
@@ -159,7 +159,7 @@ s32 func_150B3188(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.position[1] = arg3;
     packet.position[2] = arg4;
     packet.field4 = D_8009FBAC;
-    magnitude = func_150ADA68() * speedRange + speedBase;
+    magnitude = randomUnitFloat() * speedRange + speedBase;
     cosPitch = byteAngleSin((s16)(arg9 - 0x40 + (s16)(spread * sinYaw * arg10 * arg12)) - 0x40);
     sinPitch = byteAngleSin((s16)(arg9 - 0x40 + (s16)(spread * sinYaw * arg10 * arg12)));
     cosTilt = byteAngleSin((s16)((s16)(tilt * cosYaw) - 0x14) - 0x40);
@@ -167,12 +167,12 @@ s32 func_150B3188(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.velocity[0] = magnitude * sinTilt * cosPitch;
     packet.velocity[1] = -magnitude * cosTilt;
     packet.velocity[2] = magnitude * sinTilt * sinPitch;
-    packet.acceleration[0] = func_150ADA68() * 4.0f + -2.0f;
+    packet.acceleration[0] = randomUnitFloat() * 4.0f + -2.0f;
     packet.acceleration[1] = 0.0f;
-    packet.acceleration[2] = func_150ADA68() * 4.0f + -2.0f;
+    packet.acceleration[2] = randomUnitFloat() * 4.0f + -2.0f;
     packet.duration = life + 0x20;
-    packet.field4C = func_150ADA68() * rateRange + rateBase;
-    size = func_150ADA68() * sizeRange + sizeBase;
+    packet.field4C = randomUnitFloat() * rateRange + rateBase;
+    size = randomUnitFloat() * sizeRange + sizeBase;
     packet.field8 = size;
     packet.field0 = size * D_8009FBB0;
     packet.kind = 0x1C;
@@ -289,8 +289,8 @@ s32 func_150B37C8(PipeExplodeActor *arg0, s32 arg1, s32 arg2, s32 arg3,
     points = *(PipeExplodeEntry **)((u8 *)arg0 + 0x94);
     kinds = D_80088700;
     state[0x20] = 4;
-    size = func_150ADA68() * 50.0f + 50.0f;
-    particle.kind = kinds.kind[func_150ADA20() % 3U];
+    size = randomUnitFloat() * 50.0f + 50.0f;
+    particle.kind = kinds.kind[randomU32() % 3U];
     particle.frame = 0;
     particle.rate = 0;
     particle.flags = 0x11;
@@ -304,8 +304,8 @@ s32 func_150B37C8(PipeExplodeActor *arg0, s32 arg1, s32 arg2, s32 arg3,
     particle.renderMode = 0x30002;
     /* The disabled option flags leave these copied bytes unused. */
     func_1513C73C((s32)&particle, 1, 0, arg5, points[*(s8 *)((u8 *)arg0 + 0x2D)].x, arg4,
-                  points[*(s8 *)((u8 *)arg0 + 0x2D)].z, size, size, func_150ADA20() & 0xFF,
-                  (func_150ADA20() & 1) + (func_150ADA20() & 1), 0, ((u8 *)arg0)[0xC], ((u8 *)arg0)[1]);
+                  points[*(s8 *)((u8 *)arg0 + 0x2D)].z, size, size, randomU32() & 0xFF,
+                  (randomU32() & 1) + (randomU32() & 1), 0, ((u8 *)arg0)[0xC], ((u8 *)arg0)[1]);
     {
         PipeExplodeTrail trail;
         PipeExplodeMotion motion;
@@ -334,7 +334,7 @@ s32 func_150B37C8(PipeExplodeActor *arg0, s32 arg1, s32 arg2, s32 arg3,
         motion.width = *(f32 *)state * 0.75f;
         motion.acceleration = *(f32 *)(state + 0x10);
         motion.velocityX = *(f32 *)(state + 4);
-        motion.velocityY = func_150ADA68() * 15.0f + 15.0f;
+        motion.velocityY = randomUnitFloat() * 15.0f + 15.0f;
         motion.velocityZ = *(f32 *)(state + 0xC);
         func_15147DA0(&trail, &motion, 0, 1, 7, 0, 0, 0, 0, 0, 0, &render, 0,
                       ((u8 *)arg0)[0xC], ((u8 *)arg0)[1]);

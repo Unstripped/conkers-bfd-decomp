@@ -68,7 +68,7 @@ void func_1508F7BC(void) {
     f32 value;
 
     D_800D2456--;
-    D_800D2890[0] = (f32)(func_150ADA20() % 5U);
+    D_800D2890[0] = (f32)(randomU32() % 5U);
     value = D_800D2890[0];
     D_800D2890[2] = sqrtf(25.0f - value * value);
     node = func_10003C40(sizeof(*node), 1, 1, 0);
@@ -81,12 +81,12 @@ void func_1508F7BC(void) {
                   (s32)&node->field9C[0], (s32)&node->field9C[1],
                   (s32)&node->field9C[2], (s32)&unused, (s32)&unused,
                   (s32)&unused);
-    node->field90[0] = (f32)((func_150ADA20() & 0xFU) + 10);
-    node->field90[1] = (f32)((func_150ADA20() & 0x1FU) + 20);
+    node->field90[0] = (f32)((randomU32() & 0xFU) + 10);
+    node->field90[1] = (f32)((randomU32() & 0x1FU) + 20);
     node->field90[2] = 0.0f;
-    node->fieldA8[0] = (f32)(func_150ADA20() & 0xFU);
-    node->fieldA8[1] = (f32)(func_150ADA20() & 0xFU);
-    node->fieldA8[2] = (f32)(func_150ADA20() & 0xFU);
+    node->fieldA8[0] = (f32)(randomU32() & 0xFU);
+    node->fieldA8[1] = (f32)(randomU32() & 0xFU);
+    node->fieldA8[2] = (f32)(randomU32() & 0xFU);
     node->fieldB4 = 0x78;
 }
 extern f32 D_800D2410[];
@@ -162,7 +162,7 @@ void func_1508F9F4(void) {
                 entry->y = 0x60;
                 entry->size = 0;
                 entry->acceleration = 0;
-                value = func_150ADA20();
+                value = randomU32();
                 entry->angle = value;
                 entry->radius = 0x500;
                 entry->originX = 0xFC - ((s32)(func_15048A40(value) * (f32)entry->radius) >> 8);
@@ -460,10 +460,10 @@ GameBC510Command *func_15090630(GameBC510Command *dl) {
             sprite.height = entry->size;
             x = entry->x;
             y = entry->y;
-            if ((func_150ADA20() & 0xFFU) < 0x80U) {
+            if ((randomU32() & 0xFFU) < 0x80U) {
                 flags = 1;
             }
-            if ((func_150ADA20() & 0xFFU) < 0x80U) {
+            if ((randomU32() & 0xFFU) < 0x80U) {
                 flags |= 2;
             }
             sprite.flags = flags;

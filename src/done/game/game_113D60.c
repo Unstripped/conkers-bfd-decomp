@@ -49,7 +49,7 @@ extern f32 D_800A12FC;
 extern f32 D_800A1300;
 extern u8 D_800C35E8;
 extern u8 D_800C35EA;
-f32 func_150ADA68();
+f32 randomUnitFloat();
 
 void func_150E68B0(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
     Game113D60Source *source;
@@ -61,7 +61,7 @@ void func_150E68B0(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
 
     if ((arg0 != 0) && ((D_800C35EA != 1) || (D_800C35E8 != 9))) {
         source = &D_800A1190[arg3];
-        if ((func_150ADA68() < source->chance) && (source->start != -1)) {
+        if ((randomUnitFloat() < source->chance) && (source->start != -1)) {
             if (source->end != -1) {
                 D_80088A2C[source->end](&end, arg0);
             } else {
@@ -90,15 +90,15 @@ void func_150E68B0(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
                     emission.amplitudeY = 0.0f;
                     emission.phaseY = 0.0f;
                 }
-                emission.rate = func_150ADA68() * D_800A12F8 + D_800A12FC;
+                emission.rate = randomUnitFloat() * D_800A12F8 + D_800A12FC;
                 emission.remaining = 0.0f;
                 emission.position = start;
                 emission.time = 0.0f;
-                emission.scale = (func_150ADA68() * 100.0f + 150.0f) * D_800A1300;
+                emission.scale = (randomUnitFloat() * 100.0f + 150.0f) * D_800A1300;
                 emission.duration = source->duration;
                 emission.durationRange = source->durationRange;
                 emission.color = source->color;
-                result = effectTimedCreateNoDraw(func_150ADA68() * 70.0f + 30.0f, -1, 0xF, 1, 0xB, 0x44, 0xFF, 1);
+                result = effectTimedCreateNoDraw(randomUnitFloat() * 70.0f + 30.0f, -1, 0xF, 1, 0xB, 0x44, 0xFF, 1);
                 if (result != NULL) {
                     func_10022EC0((u8 *)result + 0x28, &emission, 0x44);
                 }
@@ -108,7 +108,6 @@ void func_150E68B0(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
 }
 
 f32 func_15047D60(f32);
-f32 func_150ADA68();
 f32 func_15144528(f32, f32, f32);
 void *func_150E5FD0(Vec3f *, Vec3f *, f32, f32, f32, u8, s32, u8, u8, s16, s8);
 extern f32 frameDelta;
@@ -152,10 +151,10 @@ void func_150E6B84(Game113D60Effect *arg0) {
             sineY = func_15047D60(phaseY);
             func_151436B4(emission->x + sineX * emission->amplitudeX,
                 emission->y + sineY * emission->amplitudeY, 5.0f, &direction);
-            randomX = func_150ADA68();
-            randomY = func_150ADA68();
-            randomColor = func_150ADA20();
-            randomDuration = func_150ADA20();
+            randomX = randomUnitFloat();
+            randomY = randomUnitFloat();
+            randomColor = randomU32();
+            randomDuration = randomU32();
             func_150E5FD0(&emission->position, &direction, emission->scale,
                 (randomX * 300.0f + 100.0f) * factor,
                 (randomY * 700.0f + 300.0f) * factor,
@@ -173,7 +172,7 @@ void func_150E6B84(Game113D60Effect *arg0) {
         emission->time = time;
     }
 }
-f32 func_150ADA68();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 typedef struct Game113D60Segment {
     Vec3f start;
     Vec3f end;
@@ -186,13 +185,13 @@ extern f32 D_800A130C;
 void func_150E6E34(Vec3f *arg0) {
     Game113D60Segment *segment;
 
-    if (func_150ADA68() < D_800A130C) {
+    if (randomUnitFloat() < D_800A130C) {
         segment = D_80088A3C;
     } else {
         segment = D_80088A40;
     }
     {
-        f32 r = func_150ADA68();
+        f32 r = randomUnitFloat();
 
         arg0->x = (segment->end.x - segment->start.x) * r + segment->start.x;
         arg0->y = (segment->end.y - segment->start.y) * r + segment->start.y;
@@ -203,11 +202,11 @@ extern s32 D_800D9A20[];
 extern void func_1514470C(s32 arg0, s32 arg1);
 
 void func_150E6ED8(s32 arg0) {
-    func_1514470C(D_800D9A20[func_150ADA20() & 1], arg0);
+    func_1514470C(D_800D9A20[randomU32() & 1], arg0);
 }
 void func_150E6F18(Vec3f *arg0) {
-    Game113D60Segment *segment = D_80088A44[func_150ADA20() % 6U];
-    f32 t = func_150ADA68();
+    Game113D60Segment *segment = D_80088A44[randomU32() % 6U];
+    f32 t = randomUnitFloat();
 
     arg0->x = (segment->end.x - segment->start.x) * t + segment->start.x;
     arg0->y = (segment->end.y - segment->start.y) * t + segment->start.y;
@@ -225,8 +224,8 @@ void func_150E6FAC(f32 *arg0, u8 *arg1) {
         f32 cosine;
         f32 sine;
 
-        radius = func_150ADA68() * 100.0f + 80.0f;
-        angle = func_150ADA20() & 0xFF;
+        radius = randomUnitFloat() * 100.0f + 80.0f;
+        angle = randomU32() & 0xFF;
         cosine = byteAngleSin(angle - 0x40);
         sine = byteAngleSin(angle);
         node = *(u8 **)((u8 *)model + 0x10);
@@ -259,15 +258,15 @@ void func_150E70EC(s32 arg0, s32 arg1, void *arg2, void *arg3) {
     f32 temp_fv1;
 
     *(f32 *)((u8 *)arg3 + 0) = func_150484A0(*(f32 *)((u8 *)arg2 + 0), *(f32 *)((u8 *)arg2 + 8));
-    *(f32 *)((u8 *)arg3 + 8) = (f32) (func_150ADA68() * D_800A1310);
-    *(f32 *)((u8 *)arg3 + 0x10) = (f32) (func_150ADA68() * D_800A1314);
-    *(f32 *)((u8 *)arg3 + 0x18) = (f32) (func_150ADA68() * 0.5f);
+    *(f32 *)((u8 *)arg3 + 8) = (f32) (randomUnitFloat() * D_800A1310);
+    *(f32 *)((u8 *)arg3 + 0x10) = (f32) (randomUnitFloat() * D_800A1314);
+    *(f32 *)((u8 *)arg3 + 0x18) = (f32) (randomUnitFloat() * 0.5f);
     temp_fv1 = *(f32 *)((u8 *)arg2 + 0);
     temp_ft4 = *(f32 *)((u8 *)arg2 + 8);
     *(f32 *)((u8 *)arg3 + 4) = (f32) (func_150484A0(sqrtf((temp_fv1 * temp_fv1) + (temp_ft4 * temp_ft4)), *(f32 *)((u8 *)arg2 + 4)) - D_800A1318);
-    *(f32 *)((u8 *)arg3 + 0xC) = (f32) (func_150ADA68() * D_800A131C);
-    *(f32 *)((u8 *)arg3 + 0x14) = (f32) (func_150ADA68() * D_800A1320);
-    *(f32 *)((u8 *)arg3 + 0x1C) = (f32) (func_150ADA68() * 0.5f);
+    *(f32 *)((u8 *)arg3 + 0xC) = (f32) (randomUnitFloat() * D_800A131C);
+    *(f32 *)((u8 *)arg3 + 0x14) = (f32) (randomUnitFloat() * D_800A1320);
+    *(f32 *)((u8 *)arg3 + 0x1C) = (f32) (randomUnitFloat() * 0.5f);
 }
 f32 func_150484A0(f32, f32);                        /* extern */
 extern f32 D_800A1324;
@@ -281,10 +280,10 @@ extern f32 D_800A133C;
 void func_150E71E4(s32 arg0, s32 arg1, void *arg2, void *arg3) {
     *(f32 *)((u8 *)arg3 + 0) = func_150484A0(*(f32 *)((u8 *)arg2 + 0), *(f32 *)((u8 *)arg2 + 8));
     *(f32 *)((u8 *)arg3 + 8) = (f32) D_800A1324;
-    *(f32 *)((u8 *)arg3 + 0x10) = (f32) (func_150ADA68() * D_800A1328);
-    *(f32 *)((u8 *)arg3 + 0x18) = (f32) (func_150ADA68() * D_800A132C);
+    *(f32 *)((u8 *)arg3 + 0x10) = (f32) (randomUnitFloat() * D_800A1328);
+    *(f32 *)((u8 *)arg3 + 0x18) = (f32) (randomUnitFloat() * D_800A132C);
     *(f32 *)((u8 *)arg3 + 4) = (f32) D_800A1330;
     *(f32 *)((u8 *)arg3 + 0xC) = (f32) D_800A1334;
-    *(f32 *)((u8 *)arg3 + 0x14) = (f32) (func_150ADA68() * D_800A1338);
-    *(f32 *)((u8 *)arg3 + 0x1C) = (f32) (func_150ADA68() * D_800A133C);
+    *(f32 *)((u8 *)arg3 + 0x14) = (f32) (randomUnitFloat() * D_800A1338);
+    *(f32 *)((u8 *)arg3 + 0x1C) = (f32) (randomUnitFloat() * D_800A133C);
 }

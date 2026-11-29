@@ -183,7 +183,7 @@ typedef struct Game146E84Work {
 
 
 s32 func_15146890(f32 *, void *, s32, u8);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 u8 func_151D8E20(void);
 void func_151D9B8C(u8, f32, s32, s32, f32 *, s32,
                    s32, s32, s32, s32, s32);
@@ -208,21 +208,20 @@ void func_15146E84(void *arg0, s32 arg1, s32 arg2) {
     copy[0] = work.position[0];
     copy[1] = *(f32 *)work.data;
     copy[2] = work.position[2];
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         func_151D9B8C(kind,
-                       func_150ADA68() * 10.0f + 10.0f,
-                       (func_150ADA20() % 101U + 0x64) & 0xFF,
+                       randomUnitFloat() * 10.0f + 10.0f,
+                       (randomU32() % 101U + 0x64) & 0xFF,
                        (s32)(work.data + 4), copy,
-                       (func_150ADA20() % 41U) + 0x50,
+                       (randomU32() % 41U) + 0x50,
                        1, 1, 0, 0xFF, 1);
         return;
     }
-    func_151DAB58(kind, func_150ADA68() * 8.0f + 5.0f,
-                   func_150ADA20() % 101U + 0x64,
+    func_151DAB58(kind, randomUnitFloat() * 8.0f + 5.0f,
+                   randomU32() % 101U + 0x64,
                    copy, 1, 0xFF, 1);
 }
 s32 func_15146890(f32 *, void *, s32, u8);
-f32 func_150ADA68(void);
 void func_1514C678(f32, f32, s32, f32, s32, s32, s32, s32, s32, f32, s32, s32);
 
 void func_15147040(void *arg0, s32 arg1, s32 arg2) {
@@ -233,8 +232,8 @@ void func_15147040(void *arg0, s32 arg1, s32 arg2) {
         return;
     }
     func_15146890(coordinates, arg0, 0, (u8)arg1);
-    sp42 = (s16)((func_150ADA20() % 11U) + 5);
-    func_1514C678(coordinates[0], coordinates[1], *(s32 *)&coordinates[2], func_150ADA68() * 11.0f,
+    sp42 = (s16)((randomU32() % 11U) + 5);
+    func_1514C678(coordinates[0], coordinates[1], *(s32 *)&coordinates[2], randomUnitFloat() * 11.0f,
                   0, 0xFF, sp42, 0x16, 0, 0.0f, 0, 0xFF);
 }
 typedef struct Game173D40Particle {
@@ -259,7 +258,6 @@ typedef struct Game173D40Particle {
 void *func_10022EC0(void *, const void *, u32);
 void *func_15130374(s32, u8, s32, u8, s32);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
-f32 func_150ADA68(void);
 extern f32 D_800A5730, D_800A5734, D_800A5738;
 
 s32 func_151470FC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
@@ -275,7 +273,7 @@ s32 func_151470FC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.kind = 0xE03;
     packet.flags = 0x200005;
     packet.field4 = 0;
-    packet.duration = (func_150ADA20() & 0xFU) + 0x14;
+    packet.duration = (randomU32() & 0xFU) + 0x14;
     packet.fieldC = 0;
     packet.field10 = 0;
     packet.color1[0] = 0xB0;
@@ -285,24 +283,24 @@ s32 func_151470FC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.color0[1] = 0xB;
     packet.color0[2] = 0x6A;
     packet.color0[3] = 0xFF;
-    packet.color1[3] = (func_150ADA20() % 101U) + 0x64;
+    packet.color1[3] = (randomU32() % 101U) + 0x64;
     packet.field1C = 0xFF;
     packet.field60 = 3;
     packet.field61 = 3;
-    packet.size1 = (func_150ADA68() * 95.0f) + 101.0f;
+    packet.size1 = (randomUnitFloat() * 95.0f) + 101.0f;
     packet.position[0] = arg2;
     packet.position[1] = arg3;
     packet.position[2] = arg4;
     packet.size0 = packet.size1;
-    sp24 = func_150ADA20();
-    fraction = func_150ADA68();
+    sp24 = randomU32();
+    fraction = randomUnitFloat();
     yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16) ((sp24 % 11U) - 0xB), ((fraction * 396.0f) + 202.0f) * D_800A5730, &packet.direction);
     packet.flags58 = 0xE05;
     packet.field54 = 0.0f;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x40;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x80;
     }
     packet.field62 = 0xA;

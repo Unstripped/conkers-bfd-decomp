@@ -51,7 +51,7 @@ void func_1507E2B0(struct GameAB760State *arg0) {
             state[0x6A] = temp_t6;
             state[0x6B] ^= 1;
             if (!(temp_t6 & 0xFF)) {
-                state[0x6E] = (func_150ADA20() % 140U) + 0xA;
+                state[0x6E] = (randomU32() % 140U) + 0xA;
                 return;
             }
             state[0x6E] = one;

@@ -68,7 +68,7 @@ typedef struct {
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 void func_151429E0(u8, u8 *, u8 *, u8 *);
 void func_1518CA80();
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 void func_1518B6B0(f32 arg0, f32 arg1, f32 arg2, u8 arg3, s32 arg4) {
     ParticleSpawn particle;
@@ -108,33 +108,33 @@ void func_1518B6B0(f32 arg0, f32 arg1, f32 arg2, u8 arg3, s32 arg4) {
     particle.field4 = 0.4f;
     particle.field48 = 0.0f;
     particle.field4C = -1.3f;
-    count = (func_150ADA20() & 7) + 3;
+    count = (randomU32() & 7) + 3;
     if (count > 0) {
         do {
-            scale = (func_150ADA68() * 0.7f) + 0.3f;
-            yaw = func_150ADA20() & 0xFF;
-            pitch = -0x10 - (func_150ADA20() & 0x1F);
-            speed = (func_150ADA68() * 10.0f) + 5.0f;
+            scale = (randomUnitFloat() * 0.7f) + 0.3f;
+            yaw = randomU32() & 0xFF;
+            pitch = -0x10 - (randomU32() & 0x1F);
+            speed = (randomUnitFloat() * 10.0f) + 5.0f;
             sinYaw = byteAngleSin(yaw - 0x40);
             cosYaw = byteAngleSin(yaw);
             sinPitch = byteAngleSin(pitch - 0x40);
             cosPitch = byteAngleSin(pitch);
-            spread = func_150ADA68() * 20.0f;
+            spread = randomUnitFloat() * 20.0f;
             particle.field28 = (spread * sinYaw) + arg0;
             particle.field2C = arg1;
             particle.field30 = (spread * cosYaw) + arg2;
             particle.field34 = speed * cosPitch * sinYaw;
             particle.field38 = -speed * sinPitch;
             particle.field3C = speed * cosPitch * cosYaw;
-            particle.field54 = (func_150ADA20() & 0x1F) + 0x14;
+            particle.field54 = (randomU32() & 0x1F) + 0x14;
             particle.field0 = scale;
             particle.field8 = scale;
             particle.fieldC = scale;
-            particle.field10 = func_150ADA68() * 360.0f;
-            particle.field14 = func_150ADA68() * 360.0f;
-            particle.field18 = func_150ADA68() * 360.0f;
-            particle.field40 = 25.0f - (func_150ADA68() * 50.0f);
-            particle.field44 = 25.0f - (func_150ADA68() * 50.0f);
+            particle.field10 = randomUnitFloat() * 360.0f;
+            particle.field14 = randomUnitFloat() * 360.0f;
+            particle.field18 = randomUnitFloat() * 360.0f;
+            particle.field40 = 25.0f - (randomUnitFloat() * 50.0f);
+            particle.field44 = 25.0f - (randomUnitFloat() * 50.0f);
             func_15132A4C(&particle, 3, 0xFF, 0, arg3, arg4);
             count -= 1;
         } while (count != 0);
@@ -144,11 +144,11 @@ void func_1518B6B0(f32 arg0, f32 arg1, f32 arg2, u8 arg3, s32 arg4) {
     ring.x = arg0;
     ring.y = arg1;
     ring.z = arg2;
-    ring.delta_high = (func_150ADA20() & 0xF) + 0x32;
-    ring.delta_low = (func_150ADA20() & 0xF) + 0x32;
+    ring.delta_high = (randomU32() & 0xF) + 0x32;
+    ring.delta_low = (randomU32() & 0xF) + 0x32;
     ring.field1E = 0;
     ring.field20 = 0;
-    ring.field22 = (func_150ADA20() % 201U) + 0x12C;
+    ring.field22 = (randomU32() % 201U) + 0x12C;
     ring.field24 = 0;
     ring.field26 = 0x258;
     func_151429E0(1U, &ring.color0[0], &ring.color0[1], &ring.color0[2]);

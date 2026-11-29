@@ -28,7 +28,7 @@ void func_1500FE30(void) {
     for (index = 0; index < 10; index++) {
         ((Entry *)D_800BE4E0)[index].group = index / 5;
         ((Entry *)D_800BE4E0)[index].mode = -1;
-        ((Entry *)D_800BE4E0)[index].choice = func_150ADA20() % 5U;
+        ((Entry *)D_800BE4E0)[index].choice = randomU32() % 5U;
     }
     func_150C851C(0x64);
     for (index = 0; index < 10; index++) {

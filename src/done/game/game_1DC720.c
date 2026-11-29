@@ -77,7 +77,7 @@ void func_151AF338(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     sp24[2] = arg2;
     func_151AF388(sp24, arg3, arg4, arg5, arg6->field_C);
 }
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32,
                    f32, f32, s32, s32, s32, s32, s32, s32);
 extern const f32 D_800A9DD4;
@@ -93,16 +93,16 @@ void func_151AF388(f32 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
     vector[0] = -arg1 * factor;
     vector[1] = -arg2 * factor;
     vector[2] = -arg3 * factor;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         flag = 1;
     } else {
         flag = 0;
     }
     func_151D9014(arg0, vector, 0,
-                   (func_150ADA68() * 0.126f) + -0.702f,
-                   (func_150ADA20() & 0xF) + 0xA,
-                   (func_150ADA20() % 45U) + 0x89,
-                   (func_150ADA68() * 202.0f) + 142.0f,
+                   (randomUnitFloat() * 0.126f) + -0.702f,
+                   (randomU32() & 0xF) + 0xA,
+                   (randomU32() % 45U) + 0x89,
+                   (randomUnitFloat() * 202.0f) + 142.0f,
                    flag, 1.7f, 1.7f, 0, 0, 1, 0,
                    (u8)arg4, 1);
 }

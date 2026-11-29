@@ -79,9 +79,9 @@ void *func_1518A3C0(Vec3f *arg0, Vec3f *arg1,
     descriptor.field3 = 1;
     descriptor.life = (s16)arg8;
     if ((u8)arg9 != 0) {
-        descriptor.image = D_8008D5B8[func_150ADA20() & 1];
+        descriptor.image = D_8008D5B8[randomU32() & 1];
     } else {
-        descriptor.image = D_8008D5B0[func_150ADA20() & 1];
+        descriptor.image = D_8008D5B0[randomU32() & 1];
     }
     descriptor.fieldC = 0x220205;
     descriptor.field10 = 0x40600;

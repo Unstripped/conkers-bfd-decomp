@@ -64,7 +64,7 @@ typedef struct Game1CDEC0Emitter {
 
 void func_1514C678(f32, f32, s32, f32, s32, s32, s32, s32, s32, f32,
                    s32, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800A8D10;
 extern f32 frameDelta;
 
@@ -77,7 +77,7 @@ void func_151A0AF8(Game1CDEC0Emitter *arg0) {
         do {
             func_1514C678(packet->field_0, packet->field_4,
                           *(s32 *)&packet->field_8,
-                          (func_150ADA68() * 25.0f) + 15.0f, 0, 0xFF, 5, 4,
+                          (randomUnitFloat() * 25.0f) + 15.0f, 0, 0xFF, 5, 4,
                           *(u8 *)&packet->field_C, 0.0f, 0, arg0->field_C);
             packet->field_10 -= 1.0f;
         } while (packet->field_10 > 1.0f);
@@ -135,19 +135,19 @@ s32 func_151A0C0C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     f32 horizontalSpeed;
     f32 speed;
 
-    angle = (func_150ADA20() % 15U) - 0x3F;
+    angle = (randomU32() % 15U) - 0x3F;
     sinAngle = byteAngleSin((u8)angle);
     cosAngle = byteAngleSin((u8)(angle - 0x40));
     sinHeading = byteAngleSin(arg8);
     cosHeading = byteAngleSin((u8)(arg8 - 0x40));
-    speed = (func_150ADA68() * D_800A8D14) + D_800A8D18;
+    speed = (randomUnitFloat() * D_800A8D14) + D_800A8D18;
     horizontalSpeed = speed * sinAngle;
     particle.velocityX = (s32)(horizontalSpeed * cosHeading);
     particle.velocityY = (s32)(-speed * cosAngle);
     particle.velocityZ = (s32)(horizontalSpeed * sinHeading);
-    particle.acceleration = (func_150ADA20() % 41U) - 0x82;
-    particle.field2A = (func_150ADA20() % 3U) + 6;
-    particle.lifetime = particle.initialLifetime = (func_150ADA20() % 451U) + 0xFA;
+    particle.acceleration = (randomU32() % 41U) - 0x82;
+    particle.field2A = (randomU32() % 3U) + 6;
+    particle.lifetime = particle.initialLifetime = (randomU32() % 451U) + 0xFA;
     particle.field30 = 0;
     particle.field31 = 0;
     particle.field32 = 0;

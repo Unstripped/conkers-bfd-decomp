@@ -176,7 +176,7 @@ typedef struct Game1938FCMotion {
 } Game1938FCMotion;
 
 s32 func_15157898(s32, s32, s32, f32, s32, s32, s32, u8, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern f32 D_800A81EC;
@@ -218,7 +218,7 @@ void func_151938FC(Vec3f *arg0, Vec3f *arg1, s32 arg2, s32 arg3, f32 arg4, Game1
                 descriptor.field02 = 1;
                 descriptor.field03 = -1;
                 descriptor.field04 = -1;
-                descriptor.lifetime = func_150ADA20() % 41U + 0x5A;
+                descriptor.lifetime = randomU32() % 41U + 0x5A;
                 descriptor.field08 = 0xA0;
                 descriptor.field0C = 0x13;
                 descriptor.flags14 = 0x220405;
@@ -248,22 +248,22 @@ void func_151938FC(Vec3f *arg0, Vec3f *arg1, s32 arg2, s32 arg3, f32 arg4, Game1
                 descriptor.position.x += motion.velocity.x * arg4;
                 descriptor.position.y += motion.velocity.y * arg4;
                 descriptor.position.z += motion.velocity.z * arg4;
-                motion.rotationX = func_150ADA68() * 360.0f;
-                motion.rotationY = func_150ADA68() * 360.0f;
-                motion.rotationZ = func_150ADA68() * 360.0f;
-                func_150ADA68();
+                motion.rotationX = randomUnitFloat() * 360.0f;
+                motion.rotationY = randomUnitFloat() * 360.0f;
+                motion.rotationZ = randomUnitFloat() * 360.0f;
+                randomUnitFloat();
                 motion.speed = 340.0f * D_800A81F0;
-                random = func_150ADA68() * 1000.0f;
+                random = randomUnitFloat() * 1000.0f;
                 motion.field1C = (random + -500.0f) * D_800A81F4;
                 motion.field20 = 0.0f;
-                motion.field24 = (func_150ADA68() * 1000.0f + -500.0f) * D_800A81F8;
-                random = func_150ADA68() * 121.0f + -135.0f;
+                motion.field24 = (randomUnitFloat() * 1000.0f + -500.0f) * D_800A81F8;
+                random = randomUnitFloat() * 121.0f + -135.0f;
                 descriptor.field54 = 0x19;
                 descriptor.field56 = 0xA;
                 motion.flags = 0xF;
                 motion.field28 = random * D_800A81FC;
                 motion.field2C = D_800A8200;
-                func_15157898((s32)&descriptor, (s32)&motion, 0, func_150ADA68() * D_800A8204 * D_800A8208,
+                func_15157898((s32)&descriptor, (s32)&motion, 0, randomUnitFloat() * D_800A8204 * D_800A8208,
                     0, 0, 0, arg5->field0C, arg5->field01);
             }
         }

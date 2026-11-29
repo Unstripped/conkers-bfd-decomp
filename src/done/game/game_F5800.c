@@ -85,7 +85,7 @@ void func_150C851C(s32 arg0) {
         range = ((s32)(arg0 * 0x32) >> 8) + 0x32; base = (s32)(arg0 * 0x12C) >> 8;
         for (i = 0; i < 10; i++) {
             arg0 = base;
-            arg0 += func_150ADA20() % (u32)range;
+            arg0 += randomU32() % (u32)range;
             *(s16 *)((u8 *)D_800BE4E0 + i * 10 + 8) = arg0;
         }
     }

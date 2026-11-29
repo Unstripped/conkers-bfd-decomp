@@ -161,7 +161,7 @@ void func_15191400(u8 *arg0) {
             *(f32 *)(state + 8) = 0.0f;
             delay = (Game1BDC20Delay *)&D_800A9D40[state[0x20] * 0x14];
             func_1513F680(*entry, 0xD, 0x12, 0, 0xD);
-            *(s16 *)(*entry + 0x1C) = (func_150ADA20() % (u32)(delay->range + 1)) + delay->base;
+            *(s16 *)(*entry + 0x1C) = (randomU32() % (u32)(delay->range + 1)) + delay->base;
             *(s32 *)(*entry + 0x58) |= 1;
         }
     }
@@ -222,9 +222,9 @@ s32 func_15191520(u8 *arg0) {
         if (((u8 *)motion)[0x55] == 3) {
             func_151DBCBC(((u8 *)motion)[0x5C], *(f32 *)(arg0 + 0x2C) * *(f32 *)(arg0 + 0x30) * 0.25f,
                          arg0[0x5C], (s32)((u8 *)motion + 0x3C), position, arg0[0xC], arg0[1]);
-        } else if (func_150ADA20() & 1) {
+        } else if (randomU32() & 1) {
             func_151D9B8C(((u8 *)motion)[0x5C], *(f32 *)(arg0 + 0x2C) * *(f32 *)(arg0 + 0x30) * D_800A801C,
-                         arg0[0x5C], (s32)((u8 *)motion + 0x3C), position, func_150ADA20() % 41U + 0x50,
+                         arg0[0x5C], (s32)((u8 *)motion + 0x3C), position, randomU32() % 41U + 0x50,
                          1, 1, 0, arg0[0xC], arg0[1]);
         } else {
             func_151DAB58(((u8 *)motion)[0x5C], *(f32 *)(arg0 + 0x2C) * *(f32 *)(arg0 + 0x30) * D_800A8020,

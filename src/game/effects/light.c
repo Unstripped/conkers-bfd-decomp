@@ -25,7 +25,7 @@ void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800A6AE4;
 extern f32 D_800A6AE8;
 extern f32 D_800A6AEC;
-f32 func_150ADA68();
+f32 randomUnitFloat();
 extern f32 D_800A6AD8;
 extern f32 D_800A6ADC;
 extern f32 D_800A6AE0;
@@ -218,8 +218,8 @@ s32 func_151607A4(void *effect) {
         } else {
             motion[3] = limit - frameDelta;
         }
-    } else if (func_150ADA68() < D_800A6AD4) {
-        *(s16 *)((u8 *)motion + 0x10) = (func_150ADA20() % 5U) + 1;
+    } else if (randomUnitFloat() < D_800A6AD4) {
+        *(s16 *)((u8 *)motion + 0x10) = (randomU32() % 5U) + 1;
         func_15160954(&motion[1], motion, &motion[2], &motion[3], effect);
     }
     *(s8 *)(*(u8 **)(actor + 0x14) + 0x2F) = (s8)(u32)motion[1];
@@ -247,9 +247,9 @@ void func_15160954(f32 *value, f32 *maxValue, f32 *speed, f32 *delay,
 
     state = effect;
     *value = 0.0f;
-    rand = func_150ADA68();
+    rand = randomUnitFloat();
     *speed = *maxValue / ((rand * 12.0f) + 8.0f);
-    rand = func_150ADA68();
+    rand = randomUnitFloat();
     *delay = (rand * 28.0f) + 1.0f;
     position[0] = (f32) state->position->x;
     position[1] = (f32) state->position->y;
@@ -421,7 +421,7 @@ void *func_1516127C(s32 light, u8 arg1, s32 arg2) {
 
     values[0] = 50.0f;
     values[1] = 40.0f;
-    values[2] = func_150ADA68() * D_800A6AD8;
+    values[2] = randomUnitFloat() * D_800A6AD8;
     descriptor.flags = 0;
     descriptor.updateIndex = 1;
     descriptor.lifetime = 0x12C;
@@ -498,7 +498,7 @@ void *func_15161540(s32 light, u8 arg1, s32 arg2) {
 
     values[0] = 28.0f;
     values[1] = 27.0f;
-    values[2] = func_150ADA68() * D_800A6AE8;
+    values[2] = randomUnitFloat() * D_800A6AE8;
     descriptor.flags = 0;
     descriptor.updateIndex = 1;
     descriptor.lifetime = 0x12C;
@@ -610,7 +610,7 @@ void func_151618BC(u16 arg0, s16 arg1, u8 arg2, s32 arg3,
     GameLightSoundIds soundIds;
 
     soundIds = D_800A66E4;
-    func_10010F88(soundIds.values[func_150ADA20() % 10U], arg0, arg1, arg2,
+    func_10010F88(soundIds.values[randomU32() % 10U], arg0, arg1, arg2,
                    arg3, (s32)*(f32 *)position,
                    (s32)*(f32 *)((u8 *)position + 4),
                    (s32)*(f32 *)((u8 *)position + 8), arg5, arg6);
@@ -1086,8 +1086,8 @@ s32 func_151630F4(void *effect) {
     if (state->field_14 > 0) {
         state->field_20 -= frameDelta;
         if (state->field_20 < 0.0f) {
-            state->field_0 = func_150ADA68() * state->field_30 + state->field_2C;
-            state->field_20 = func_150ADA68() * state->field_28 + state->field_24;
+            state->field_0 = randomUnitFloat() * state->field_30 + state->field_2C;
+            state->field_20 = randomUnitFloat() * state->field_28 + state->field_24;
             {
                 s32 pitch;
                 s32 volume;
@@ -1103,9 +1103,9 @@ s32 func_151630F4(void *effect) {
     } else {
         state->field_8 -= frameDelta;
         if (state->field_8 < 0.0f) {
-            state->field_14 = func_150ADA20() % (u32)(state->field_1C + 1) + state->field_18;
+            state->field_14 = randomU32() % (u32)(state->field_1C + 1) + state->field_18;
             state->field_20 = 0.0f;
-            state->field_8 = func_150ADA68() * state->field_10 + state->field_C;
+            state->field_8 = randomUnitFloat() * state->field_10 + state->field_C;
         }
     }
     return 1;
@@ -1186,7 +1186,7 @@ void *func_15163604(s32 light, u8 tableIndex, u8 typeIndex, s16 lifetime, u8 fla
     }
     values[0] = D_800A6964[tableIndex];
     values[1] = D_800A699C[tableIndex];
-    values[2] = func_150ADA68() * D_800A6B00;
+    values[2] = randomUnitFloat() * D_800A6B00;
     values[3] = D_800A69D4[tableIndex];
     descriptor.flags = flags;
     descriptor.updateIndex = 1;
@@ -1282,7 +1282,7 @@ s32 func_15163A60(u8 actorId, u8 arg1, s32 arg2) {
     }
     values[0] = D_800A697C;
     values[1] = D_800A69B4;
-    values[2] = func_150ADA68() * D_800A6B08;
+    values[2] = randomUnitFloat() * D_800A6B08;
     values[3] = D_800A69EC;
     position[0] = *(s16 *)((u8 *)target + 0x10);
     position[1] = *(s16 *)((u8 *)target + 0x12);
@@ -1331,7 +1331,7 @@ s32 func_15163BE8(void *owner, u8 arg1, s32 arg2) {
 
     values[0] = D_800A697C;
     values[1] = D_800A69B4;
-    values[2] = func_150ADA68() * D_800A6B0C;
+    values[2] = randomUnitFloat() * D_800A6B0C;
     values[3] = D_800A69EC;
     effect = (s32)func_15160A58(owner, 1, &D_800A6A0C, 2, 0x12C, 0x64, 0, 0xFF, 0, 0xFF, 0, 0, 0x10, 1, arg1, arg2);
     if (effect != 0) {
@@ -1387,12 +1387,12 @@ void func_15163DEC(s32 effectAddr, s32 stateAddr) {
 
     state->timer -= frameDelta;
     if (state->timer < 0.0f) {
-        state->timer = func_150ADA68() * state->duration;
-        if (func_150ADA20() & 3) {
-            state->target = func_150ADA68() *
+        state->timer = randomUnitFloat() * state->duration;
+        if (randomU32() & 3) {
+            state->target = randomUnitFloat() *
                 (state->endpoint0 - state->endpoint1) + state->endpoint1;
         } else {
-            state->target = func_150ADA68() *
+            state->target = randomUnitFloat() *
                 (state->endpoint2 - state->endpoint0) + state->endpoint0;
         }
     }

@@ -150,7 +150,7 @@ void func_151CF844(void *effect, s32 arg1, u8 arg2) {
     }
 }
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
 s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
@@ -175,11 +175,11 @@ void func_151CF898(void *actor, f32 arg1, f32 arg2) {
     void *result;
 
     entity = *(void **)((u8 *)actor + 0x318);
-    if (entity != 0 && func_150ADA68() < D_800AB020) {
+    if (entity != 0 && randomUnitFloat() < D_800AB020) {
         camera = (f32 *)func_15144B34(*(u8 *)((u8 *)entity + 0x23D));
         yaw = func_15144AA8(*(u8 *)((u8 *)entity + 0x23D));
-        angle = ((func_150ADA68() * 80.0f) + (yaw - 40.0f)) * D_800AB024;
-        distance = func_150ADA68() * 2000.0f;
+        angle = ((randomUnitFloat() * 80.0f) + (yaw - 40.0f)) * D_800AB024;
+        distance = randomUnitFloat() * 2000.0f;
         position.x = camera[0] - (func_15047D60(angle) * distance);
         position.y = arg1;
         position.z = camera[2] - (func_15047C00(angle) * distance);
@@ -187,7 +187,7 @@ void func_151CF898(void *actor, f32 arg1, f32 arg2) {
             position.y = D_800D9860.height;
             effect.position = position;
             effect.extra = 0.0f;
-            result = effectTimedCreate((s16)((func_150ADA20() % 131U) + 0x33), -1, 0x20, -1, 1, 0, 0x10, 0xFF, 1);
+            result = effectTimedCreate((s16)((randomU32() % 131U) + 0x33), -1, 0x20, -1, 1, 0, 0x10, 0xFF, 1);
             if (result != 0) {
                 func_10022EC0((u8 *)result + 0x28, &effect, 0x10);
             }
@@ -227,7 +227,7 @@ void func_151D0058(void *actor, u8 arg1, u8 arg2, s32 arg3) {
     packet.value = (*(f32 *)((u8 *)actor + 0x150) +
                     *(f32 *)((u8 *)actor + 0x14C)) * 0.5f;
     packet.type = (u8)arg1;
-    packet.random = (func_150ADA20() % 56U) + 0xC8;
+    packet.random = (randomU32() % 56U) + 0xC8;
     packet.animation = *(u16 *)((u8 *)actor + 0x84);
     result = effectTimedCreate(0x12C, -1, 0x61, 4, 0, 0x31, 0x10, arg2, arg3);
     if (result != 0) {

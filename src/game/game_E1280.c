@@ -94,7 +94,7 @@ void *func_150B3F5C(u8 *arg0, Vec3f *arg1, s16 arg2) {
                            7, 7, 7, 0, 0, 0, 0xFF, 1);
     if (result != 0) {
         func_1000FA64(0x221, position->x, position->y, position->z, 0x61A8, 0xFA0, 0x258,
-                      D_1000EF40, 0, 0, 8, func_150ADA20() & 0x40);
+                      D_1000EF40, 0, 0, 8, randomU32() & 0x40);
         func_10022EC0(*(void **)((u8 *)result + 0x98), &packet, 0x58);
     }
     return result;
@@ -238,7 +238,7 @@ typedef struct T1CEmitter {
     T1CEmitState *state;
 } T1CEmitter;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_150B5088(void *);
 
 s32 func_150B4294(T1CEmitter *arg0) {
@@ -256,7 +256,7 @@ s32 func_150B4294(T1CEmitter *arg0) {
 
     state = arg0->state;
     entries = arg0->entries;
-    state->phase += func_150ADA20() % (state->jitter10 + 1) * frameTicks;
+    state->phase += randomU32() % (state->jitter10 + 1) * frameTicks;
     state->target4C = byteAngleSin(state->phase - 0x40) * state->amplitude18 + state->offset14;
     state->counter = state->counter + state->rate * frameDelta;
     if (state->counter > 1.0f) {
@@ -280,7 +280,7 @@ s32 func_150B4294(T1CEmitter *arg0) {
             entries[arg0->head].state1C = 0xFF;
             entries[arg0->head].life1E = state->life36;
             entries[arg0->head].channel20 = state->channel48;
-            random = func_150ADA68();
+            random = randomUnitFloat();
             state->channel48 = state->channel48 + (state->base30 + random * state->range31);
             entries[arg0->head].velocity10 += state->gravity * delta;
             entries[arg0->head].position.x += entries[arg0->head].velocityC * delta;
@@ -315,7 +315,6 @@ void func_150B5060(void *arg0) {
     *(u16 *)((u8 *)arg0 + 0x1E) = (u16) (*(u16 *)((u8 *)arg0 + 0x1E) & 0xFFFD);
     *(u8 *)((u8 *)temp_v0 + 0x1C) = (u8) (*(u8 *)((u8 *)temp_v0 + 0x1C) | 1);
 }
-f32 func_150ADA68(void);
 extern u8 D_8009FBF0[];
 
 typedef struct GameE1280TrailHeader {
@@ -402,9 +401,9 @@ void func_150B5088(void *arg0) {
     parameters.alpha = (s8)*(s16 *)(state + 0x26);
     header.position = *(Vec3f *)((u8 *)arg0 + 0x10);
     do {
-        speed = func_150ADA68() * preset->speedRange + preset->speed;
-        angle1 = func_150ADA20() % 256;
-        angle2 = func_150ADA20() % 256;
+        speed = randomUnitFloat() * preset->speedRange + preset->speed;
+        angle1 = randomU32() % 256;
+        angle2 = randomU32() % 256;
         cosine1 = byteAngleSin(angle1 - 0x40);
         sine1 = byteAngleSin(angle1);
         cosine2 = byteAngleSin(angle2 - 0x40);
@@ -412,10 +411,10 @@ void func_150B5088(void *arg0) {
         x = *(f32 *)(state + 0) + preset->radius * sine2 * cosine1;
         y = *(f32 *)(state + 4) - preset->radius * cosine2;
         z = *(f32 *)(state + 8) + preset->radius * sine2 * sine1;
-        header.capacity = func_150ADA20() % (u32)(preset->capacityRange + 1) + preset->capacity;
-        header.life = func_150ADA20() % (u32)(preset->lifeRange + 1) + preset->life;
-        parameters.width = func_150ADA68() * preset->widthRange + preset->width;
-        parameters.gravity = func_150ADA68() * preset->gravityRange + preset->gravity;
+        header.capacity = randomU32() % (u32)(preset->capacityRange + 1) + preset->capacity;
+        header.life = randomU32() % (u32)(preset->lifeRange + 1) + preset->life;
+        parameters.width = randomUnitFloat() * preset->widthRange + preset->width;
+        parameters.gravity = randomUnitFloat() * preset->gravityRange + preset->gravity;
         parameters.velocity.x = speed * x;
         parameters.velocity.y = speed * y;
         parameters.velocity.z = speed * z;

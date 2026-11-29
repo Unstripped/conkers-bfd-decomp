@@ -48,11 +48,11 @@ void func_150B3AB0(GameE0F60Entity *arg0, u8 arg1) {
         matrixTransformOffset(&D_8009FBC0, &position.x, arg0->field1D4 + 0x640);
         func_1514C858(position.x, position.y, position.z, 10.0f,
                        position.fieldE, 0, 0xFF,
-                       (func_150ADA20() % 31U) + 0x28, 8, 0, 0.0f, 0,
+                       (randomU32() % 31U) + 0x28, 8, 0, 0.0f, 0,
                        arg1);
         packet.field0 = 1;
-        packet.field2 = (func_150ADA20() & 0xF) + 0xC;
-        packet.field4 = (func_150ADA20() & 3) + 5;
+        packet.field2 = (randomU32() & 0xF) + 0xC;
+        packet.field4 = (randomU32() & 3) + 5;
         packet.field6 = -1;
         packet.field5 = 1;
         func_151D8868(&packet.field0, 0, arg1, 0);
@@ -78,7 +78,7 @@ typedef struct GameE0F60Particle {
 void func_151429E0(u8, u8 *, u8 *, u8 *);
 void streakSpawn(void *, u8, s32, u8, s32);
 void func_15156388();
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_8009FBCC;
 extern f32 D_8009FBD0;
 extern f32 D_8009FBD4;
@@ -106,15 +106,15 @@ s32 func_150B3C0C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     particle.velocity[0] = temp_fv1 * sp6C;
     particle.velocity[1] = -10.0f * sp64;
     particle.velocity[2] = temp_fv1 * sp68;
-    particle.field18 = (func_150ADA68() * D_8009FBCC) + D_8009FBD0;
-    particle.field1C = (func_150ADA68() * D_8009FBD4) + D_8009FBD8;
+    particle.field18 = (randomUnitFloat() * D_8009FBCC) + D_8009FBD0;
+    particle.field1C = (randomUnitFloat() * D_8009FBD4) + D_8009FBD8;
     func_151429E0(8, &particle.color20[0], &particle.color20[1], &particle.color20[2]);
     func_151429E0(8, &particle.color24[0], &particle.color24[1], &particle.color24[2]);
     particle.color20[3] = 0xFF;
     particle.color24[3] = 0xFF;
     particle.flags = 9;
-    particle.lifetime = (func_150ADA20() & 0xF) + 0xF;
-    temp_fv1 = func_150ADA68();
+    particle.lifetime = (randomU32() & 0xF) + 0xF;
+    temp_fv1 = randomUnitFloat();
     particle.sprite = 0x1601;
     particle.field34 = 0xFF;
     particle.field36 = 0xA;

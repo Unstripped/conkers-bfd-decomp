@@ -55,7 +55,7 @@ typedef struct GameEEE70SpawnPacket {
 
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 void func_1514C2F0(f32, f32, f32, f32, u8, s8, s16, u8, s32, f32, s32, u8);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 void func_150C1A40(GameEEE70State *arg0, s32 arg1, s32 arg2) {
     Vec3f position;
@@ -106,30 +106,30 @@ void func_150C1A40(GameEEE70State *arg0, s32 arg1, s32 arg2) {
         packet.layer = arg0->pad0[0x3B];
         packet.field72 = 0x10;
         packet.field74 = 0xF;
-        count = (func_150ADA20() & 7) + 5;
+        count = (randomU32() & 7) + 5;
         direction = count - 1;
         if (count != 0) {
             do {
-                angle = func_150ADA20() & 0xFF;
-                speed = (func_150ADA68() * 0.9f + 0.1f) * 9.0f * average;
+                angle = randomU32() & 0xFF;
+                speed = (randomUnitFloat() * 0.9f + 0.1f) * 9.0f * average;
                 cosine = byteAngleSin(angle - 0x40);
                 sine = byteAngleSin(angle);
-                packet.lifetime = (func_150ADA20() & 0xF) + 0x1E;
+                packet.lifetime = (randomU32() & 0xF) + 0x1E;
                 packet.position.x = radius * cosine + position.x;
                 packet.position.y = *(f32 *)((u8 *)arg0 + 0x180) + 2.0f;
                 packet.position.z = radius * sine + position.z;
                 packet.velocity.x = speed * cosine;
                 packet.velocity.y = 2.0f * speed;
                 packet.velocity.z = speed * sine;
-                size = (func_150ADA68() * 0.9f + 0.1f) * average * 1.5f;
+                size = (randomUnitFloat() * 0.9f + 0.1f) * average * 1.5f;
                 packet.scaleY = size;
                 packet.scaleZ = size;
                 packet.scaleX = size;
-                packet.rotation.x = func_150ADA68() * 360.0f;
-                packet.rotation.y = func_150ADA68() * 360.0f;
-                packet.rotation.z = func_150ADA68() * 360.0f;
-                packet.angularVelocity.x = 25.0f - func_150ADA68() * 50.0f;
-                packet.angularVelocity.y = 25.0f - func_150ADA68() * 50.0f;
+                packet.rotation.x = randomUnitFloat() * 360.0f;
+                packet.rotation.y = randomUnitFloat() * 360.0f;
+                packet.rotation.z = randomUnitFloat() * 360.0f;
+                packet.angularVelocity.x = 25.0f - randomUnitFloat() * 50.0f;
+                packet.angularVelocity.y = 25.0f - randomUnitFloat() * 50.0f;
                 result = func_15132A4C(&packet, 3, 0xFF, 4, 0xFF, 0);
                 if (result != NULL) {
                     *(f32 *)((u8 *)result + 0x170) = *(f32 *)((u8 *)arg0 + 0x180);
@@ -171,7 +171,7 @@ s32 func_150C1E34(s32 arg0, s32 arg1, f32 arg2, f32 arg3,
     func_151429E0(0, &packet.colors[3], &packet.colors[4], &packet.colors[5]);
     packet.colors[6] = 0xFF;
     packet.colors[7] = 0xFF;
-    packet.colors[8] = (func_150ADA20() & 0xF) + 0xC;
+    packet.colors[8] = (randomU32() & 0xF) + 0xC;
     packet.colors[9] = 1;
     func_1518CA80(&packet, 1);
     return 1;

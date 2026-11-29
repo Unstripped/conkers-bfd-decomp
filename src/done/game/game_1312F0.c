@@ -20,7 +20,7 @@ typedef struct Game1312F0Hit {
 s32 collisionFindGround(void *, u16, f32, void *);
 void collisionHitFromState(void *, s32);
 void func_15055A2C(s32, f32, f32, f32, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_150E7FEC(f32, u8, s32, f32 *, s16, u8, u8, u8, u8, u8, u8, s32);
 void func_150E83AC(void *, s16, u8, s32);
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
@@ -48,9 +48,9 @@ void func_15103E40(s32 arg0, s32 arg1, Vec3f *arg2, u8 arg3, s32 arg4, u8 arg5, 
             hit_valid = 1;
             impact.y = hit.height;
             impact.z = top.z;
-            func_150E7FEC((func_150ADA68() * 125.0f) + 204.0f, (func_150ADA20() % 101U) + 0x9B, (s32)hit.vertices, &impact.x, (func_150ADA20() % 302U) + 0x1F4, 0, 1, 0, 0, 0, arg5, 0);
+            func_150E7FEC((randomUnitFloat() * 125.0f) + 204.0f, (randomU32() % 101U) + 0x9B, (s32)hit.vertices, &impact.x, (randomU32() % 302U) + 0x1F4, 0, 1, 0, 0, 0, arg5, 0);
         }
-        func_150E83AC((hit_valid != 0) ? &impact : arg2, (s16)((func_150ADA20() % 62U) + 0x78), arg5, arg6);
+        func_150E83AC((hit_valid != 0) ? &impact : arg2, (s16)((randomU32() % 62U) + 0x78), arg5, arg6);
         func_151D5404(arg2, 506.0f, 1013.0f, 0.0009871669f, 0xF, 0x14, arg5, arg6);
         func_151D5334(arg2, 506.0f, 1013.0f, 0.0009871669f, 5, arg5, arg6);
         func_151D5514(&arg2->x, arg5, arg6);
@@ -65,6 +65,6 @@ void func_15103E40(s32 arg0, s32 arg1, Vec3f *arg2, u8 arg3, s32 arg4, u8 arg5, 
             func_151D40D4(arg2, 0, arg0, arg1, 0, effect0, effect1, arg4);
         }
         func_15055A2C(0, arg2->x, arg2->y, arg2->z, 1);
-        func_151541B8(arg2, (func_150ADA68() * 4.0f) + 12.0f, 1.6409999f, (f32)((func_150ADA20() % 56U) + 0xC8), 0.0f, arg5, arg6);
+        func_151541B8(arg2, (randomUnitFloat() * 4.0f) + 12.0f, 1.6409999f, (f32)((randomU32() % 56U) + 0xC8), 0.0f, arg5, arg6);
     }
 }

@@ -583,13 +583,13 @@ void func_1500A990(s32 unused) {
     parameters[4] = 30.0f;
     parameters[5] = 50.0f;
     seed = func_10024770();
-    fraction = (f32)((func_150ADA20() * seed) & 0xFFFFU) * D_80095BB8;
+    fraction = (f32)((randomU32() * seed) & 0xFFFFU) * D_80095BB8;
     parameters[6] = (fraction + fraction) * D_80095BBC;
     seed = func_10024770();
-    fraction = (f32)((func_150ADA20() * seed) & 0xFFFFU) * D_80095BC0;
+    fraction = (f32)((randomU32() * seed) & 0xFFFFU) * D_80095BC0;
     parameters[7] = (fraction + fraction) * D_80095BC4;
     seed = func_10024770();
-    fraction = (f32)((func_150ADA20() * seed) & 0xFFFFU) * D_80095BC8;
+    fraction = (f32)((randomU32() * seed) & 0xFFFFU) * D_80095BC8;
     parameters[8] = (fraction + fraction) * D_80095BCC;
     parameters[9] = D_80095BD0;
     parameters[10] = D_80095BD4;

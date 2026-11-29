@@ -145,14 +145,14 @@ void func_1507EEF4(void) {
         return;
     }
     if (temp_v0 == 1) {
-        func_150ADA20();
+        randomU32();
         if ((s32) *(u8 *)((u8 *)temp_v1 + 0xD) >= 3) {
             *(s8 *)((u8 *)temp_v1 + 0xC) = 2;
             *(u8 *)((u8 *)temp_v1 + 0xD) = 0;
             return;
         }
     } else {
-        if ((s32) *(u8 *)((u8 *)temp_v1 + 0xD) >= ((s32)(func_150ADA20() & 3) + 8)) {
+        if ((s32) *(u8 *)((u8 *)temp_v1 + 0xD) >= ((s32)(randomU32() & 3) + 8)) {
             *(s8 *)((u8 *)temp_v1 + 0xC) = 1;
             *(u8 *)((u8 *)temp_v1 + 0xD) = 0U;
         }
@@ -261,7 +261,7 @@ void func_1507EFD0(void) {
     }
     found = func_1507EC38(candidates, count, output, &output_count, state + 7);
     if (output_count >= 2) {
-        random = func_150ADA20();
+        random = randomU32();
         index = random % output_count;
     } else {
         index = 0;
@@ -344,7 +344,7 @@ s32 func_1507F4C0(s32 arg0) {
             range = 0x1E;
         }
     }
-    random = func_150ADA20(range);
+    random = randomU32(range);
     return (random % range) + base;
 }
 void actorStartAnimation(u8 *, s32, f32, f32, f32, f32, s32);
@@ -441,7 +441,7 @@ void func_1507F640(void) {
         s32 idle;
 
         idle = 0x4F;
-        if (func_150ADA20() & 3) {
+        if (randomU32() & 3) {
             idle = 0x4D;
         }
         actorStartAnimation(currentActor, idle & 0xFFFF, speed, blend, 0.0f, 0.0f, 0);

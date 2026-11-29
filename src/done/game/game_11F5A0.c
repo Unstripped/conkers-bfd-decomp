@@ -39,8 +39,8 @@ void func_150F20F0(s32 arg0) {
         func_100114D0(0, (s32)*(f32 *)(arg0 * 0x32C + actors + 0x18), 0, 0x7FFF,
                        0x4E20, 0x4A38, &sp4C, &sp48, &sp44);
         sp4C += 0x80;
-        D_800D98F0 = (func_150ADA20() & 0x7F) + 0x80;
-        func_10010F30((func_150ADA20() % 3U) + 0x6C,
+        D_800D98F0 = (randomU32() & 0x7F) + 0x80;
+        func_10010F30((randomU32() % 3U) + 0x6C,
                        0x5DC0, *((u8 *)&sp4C + 3), 0, 0);
     }
 }

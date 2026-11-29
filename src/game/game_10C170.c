@@ -36,11 +36,11 @@ void func_150DF334(void *arg0) {
         alternate.z = position->z;
         flag = 1;
     }
-    func_150E83AC(flag ? &alternate : position, (s16)((func_150ADA20() % 62U) + 0x78),
+    func_150E83AC(flag ? &alternate : position, (s16)((randomU32() % 62U) + 0x78),
                   *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
     result = *(flag ? &alternate : position);
     result.y += 500.0f;
-    func_151A9834(&result, result.y - 1000.0f, 250.0f, &hit.height, (func_150ADA20() % 3U) + 3, 1, 0,
+    func_151A9834(&result, result.y - 1000.0f, 250.0f, &hit.height, (randomU32() % 3U) + 3, 1, 0,
                   *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
 }
 typedef struct Game10C170Particle {
@@ -70,7 +70,7 @@ typedef struct Game10C170Particle {
     f32 field44;
 } Game10C170Particle;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_15149550(f32 *, u8, u8, u8, u8, s32);
 
 void func_150DF4B8(Vec3f *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
@@ -80,21 +80,21 @@ void func_150DF4B8(Vec3f *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     s32 count;
 
     particle.position = *arg0;
-    firstScale = func_150ADA68() * 0.5f + 1.0f;
-    secondScale = func_150ADA68() * 0.5f + 1.0f;
+    firstScale = randomUnitFloat() * 0.5f + 1.0f;
+    secondScale = randomUnitFloat() * 0.5f + 1.0f;
     particle.field0C = 22.6f * firstScale;
     particle.field14 = 13.786f * firstScale;
     particle.field10 = 57.969f * secondScale;
     particle.field18 = 42.714f * secondScale;
     particle.field1C = 118.763f * secondScale;
     particle.field20 = 0x6231; particle.field22 = 0x1A4D;
-    particle.field24 = func_150ADA20() % 151 + 150;
+    particle.field24 = randomU32() % 151 + 150;
     particle.field26 = 0;
     particle.field27 = 0;
     particle.field28 = 0;
     particle.field29 = 0xFF;
     particle.field2A = 1;
-    particle.field2C = func_150ADA20() % 156 + 100;
+    particle.field2C = randomU32() % 156 + 100;
     particle.field2D = 0xFF;
     particle.field2E = 0;
     particle.field2F = 1;
@@ -105,20 +105,20 @@ void func_150DF4B8(Vec3f *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     particle.field40 = 0.045f;
     particle.field44 = 0.7f;
     func_15149550(&particle.position.x, 10, 0, 0, arg3, arg4);
-    count = func_150ADA20() % 3 + 1;
+    count = randomU32() % 3 + 1;
     for (; count > 0; count--) {
-        yawRadiusToXZOffset(func_150ADA20() & 0xFF, 30.0f, &particle.position.x, &particle.position.z);
+        yawRadiusToXZOffset(randomU32() & 0xFF, 30.0f, &particle.position.x, &particle.position.z);
         particle.position.x += arg0->x;
         particle.position.z += arg0->z;
-        firstScale = func_150ADA68() * 0.5f + 0.75f;
-        secondScale = func_150ADA68() * 0.5f + 0.75f;
+        firstScale = randomUnitFloat() * 0.5f + 0.75f;
+        secondScale = randomUnitFloat() * 0.5f + 0.75f;
         particle.field0C = 22.6f * firstScale;
         particle.field14 = 13.786f * firstScale;
         particle.field10 = 57.969f * secondScale;
         particle.field18 = 42.714f * secondScale;
         particle.field1C = 118.763f * secondScale;
-        particle.field24 = func_150ADA20() % 151 + 150;
-        particle.field2C = func_150ADA20() % 156 + 100;
+        particle.field24 = randomU32() % 151 + 150;
+        particle.field2C = randomU32() % 156 + 100;
         particle.field2F = 0;
         func_15149550(&particle.position.x, 10, 0, 0, arg3, arg4);
     }

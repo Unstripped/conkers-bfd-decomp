@@ -9,7 +9,7 @@
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32,
                     s32, s32, s32, s32, s32, s32, s32, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 frameDeltaInverse;
 
 void func_151BC370(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
@@ -26,22 +26,22 @@ void func_151BC370(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     position[0] = arg0;
     position[1] = arg1;
     position[2] = arg2;
-    random0 = func_150ADA20();
-    random1 = func_150ADA20();
-    randomScale0 = func_150ADA68();
+    random0 = randomU32();
+    random1 = randomU32();
+    randomScale0 = randomUnitFloat();
     yawPitchRadiusToVector((s16)(random0 & 0xFF), (s16)((random1 % 65U) - 0x20),
                    randomScale0 * 1680.0f * 0.01f, velocity);
-    velocityScale = ((func_150ADA68() * 202.0f) + 208.0f) * 0.001f;
+    velocityScale = ((randomUnitFloat() * 202.0f) + 208.0f) * 0.001f;
     zero[0] = 0.0f;
     zero[1] = 0.0f;
     zero[2] = 0.0f;
     velocity[0] += -arg3 * frameDeltaInverse * velocityScale;
     velocity[1] += -arg4 * frameDeltaInverse * velocityScale;
     velocity[2] += -arg5 * frameDeltaInverse * velocityScale;
-    randomScale0 = func_150ADA68();
-    randomScale1 = func_150ADA68();
-    random0 = func_150ADA20();
-    random1 = func_150ADA20();
+    randomScale0 = randomUnitFloat();
+    randomScale1 = randomUnitFloat();
+    random0 = randomU32();
+    random1 = randomU32();
     func_151A26EC(position, zero, velocity, 1.0f,
                    ((randomScale0 * 1049.0f) + -1022.0f) * 0.001f,
                    (randomScale1 * 124.0f) + 202.0f,

@@ -80,11 +80,11 @@ void func_15179008(s32 arg0) {
     timer -= frameTicks;
     if (timer <= 0) {
         if (D_800DD433 < 40) {
-            timer = func_150ADA20() % 31 + 20;
-            D_800DD433 = (func_150ADA20() & 0xF) + 170;
+            timer = randomU32() % 31 + 20;
+            D_800DD433 = (randomU32() & 0xF) + 170;
         } else {
-            timer = func_150ADA20() % 63 + 60;
-            D_800DD433 = (func_150ADA20() & 0xF) + 20;
+            timer = randomU32() % 63 + 60;
+            D_800DD433 = (randomU32() & 0xF) + 20;
         }
     }
     D_800DD432 = timer;
@@ -223,14 +223,14 @@ void func_15179600(s32 arg0, s32 arg1) {
     base_x = (s32)*(f32 *)(camera + 0x2F8);
     base_y = (s32)*(f32 *)(camera + 0x2FC);
     base_z = (s32)*(f32 *)(camera + 0x300);
-    x = ((s32)func_150ADA20() % 500) + base_x;
-    z = ((s32)func_150ADA20() % 500) + base_z;
+    x = ((s32)randomU32() % 500) + base_x;
+    z = ((s32)randomU32() % 500) + base_z;
     if (arg0 == 0) {
         y = base_y + 500;
     } else {
-        y = ((s32)func_150ADA20() % 500) + base_y;
+        y = ((s32)randomU32() % 500) + base_y;
     }
-    random = (u32)func_150ADA20() % 10U;
+    random = (u32)randomU32() % 10U;
     *(s16 *)(packet + 0x8C) = x;
     *(s16 *)(packet + 0x90) = z;
     *(s16 *)(packet + 0x8E) = y;
@@ -272,7 +272,7 @@ void func_151797B0(u8 *arg0) {
     }
     temp = *(u16 *)(arg0 + 0xAE);
     arg0[0xB4] = value;
-    temp += ((u32)(D_800DD433 * 0x10 * ((func_150ADA20() & 0xFF) + 0x80))) >> 9;
+    temp += ((u32)(D_800DD433 * 0x10 * ((randomU32() & 0xFF) + 0x80))) >> 9;
     temp = (f32)temp * D_800A7204;
     if (temp > 0x3200) {
         temp = 0x3200;
@@ -373,8 +373,8 @@ void func_15179B14(s32 arg0) {
     if (arg0 > 0) {
         sentinel = D_800A7208;
         do {
-            x = baseX + (s32)func_150ADA20() % 500;
-            z = baseZ + (s32)func_150ADA20() % 500;
+            x = baseX + (s32)randomU32() % 500;
+            z = baseZ + (s32)randomU32() % 500;
             value = func_1510F8D8(x, 0x2710, z, 0);
             if (sentinel != (f32)value) {
                 u8 packet[0xB0];

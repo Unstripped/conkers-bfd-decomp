@@ -183,7 +183,7 @@ typedef struct Game1188E0Particle {
     s32 field78;
 } Game1188E0Particle;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_150E83AC(void *, s16, u8, s32);
 void *func_15164F0C(u8, u8, void *, u8, s32);
 void func_151D5514(void *, u8, s32);
@@ -203,12 +203,12 @@ void func_150EB8C4(void) {
     u8 index;
 
     func_15164F0C(2, D_800BE9EB, NULL, 255, 1);
-    func_150E83AC(&D_800A149C, (s16)(func_150ADA20() % 62U + 120), 255, 1);
+    func_150E83AC(&D_800A149C, (s16)(randomU32() % 62U + 120), 255, 1);
     func_151D5514(&D_800A1490, 255, 1);
     func_151D3FF4(&D_800A1490.x, 255, 1);
-    range40 = func_150ADA68();
+    range40 = randomUnitFloat();
     func_151541B8(&D_800A1490, range40 * 4.0f + 12.0f, 1.6409999f,
-                 (f32)(func_150ADA20() % 56U + 200), 0.0f, 255, 1);
+                 (f32)(randomU32() % 56U + 200), 0.0f, 255, 1);
     packet.fieldC = 1.0f;
     packet.field8 = 1.0f;
     packet.field0 = 9.0f;
@@ -243,14 +243,14 @@ void func_150EB8C4(void) {
     index = 0;
     do {
         packet.position = D_800A14A8[index];
-        yaw = func_150ADA20();
-        pitch = func_150ADA20();
+        yaw = randomU32();
+        pitch = randomU32();
         yawPitchRadiusToVector((s16)(yaw % 26U + 45), (s16)((pitch & 15) - 25),
-                     func_150ADA68() * 30.0f + 15.0f, &packet.velocity);
-        packet.field40.x = func_150ADA68() * range40 + base40;
-        packet.field40.z = func_150ADA68() * range40 + base40;
-        packet.field4C = func_150ADA68() * range4C + base4C;
-        packet.field54 = func_150ADA20() % 51U + 50;
+                     randomUnitFloat() * 30.0f + 15.0f, &packet.velocity);
+        packet.field40.x = randomUnitFloat() * range40 + base40;
+        packet.field40.z = randomUnitFloat() * range40 + base40;
+        packet.field4C = randomUnitFloat() * range4C + base4C;
+        packet.field54 = randomU32() % 51U + 50;
         packet.field56 = D_800A14D8[index];
         func_1513264C(&packet, 3, 255, 0, 0, 255, 1);
         index++;
@@ -283,10 +283,10 @@ void func_150EBC80(void *arg0, u8 arg1, s32 arg2) {
     position.y = ((s16 *)arg0)[1];
     position.z = ((s16 *)arg0)[2];
     step = ((s16 *)arg0)[4] * 0.5f;
-    func_150E83AC(&position, (s16)((func_150ADA20() % 101U) + 0x12C),
+    func_150E83AC(&position, (s16)((randomU32() % 101U) + 0x12C),
                   arg1, arg2);
     event.type = 1;
-    event.duration = (func_150ADA20() % 21U) + 0xF;
+    event.duration = (randomU32() % 21U) + 0xF;
     event.field4 = 0;
     event.field6 = -1;
     event.field5 = 1;
@@ -297,9 +297,9 @@ void func_150EBC80(void *arg0, u8 arg1, s32 arg2) {
     do {
         func_151D3FF4(&position, arg1, arg2);
         func_151D5514(&position, arg1, arg2);
-        random = func_150ADA68();
+        random = randomUnitFloat();
         func_151541B8(&position, random * 4.0f + 12.0f, scale,
-                     (f32)((func_150ADA20() % 56U) + 0xC8), 0.0f, arg1, arg2);
+                     (f32)((randomU32() % 56U) + 0xC8), 0.0f, arg1, arg2);
         index++;
         position.y += step;
     } while (index < 2);

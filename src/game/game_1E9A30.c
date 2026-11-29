@@ -512,7 +512,7 @@ typedef struct Game1E9A30Owner {
 } Game1E9A30Owner;
 
 void *func_15130374(void *, u8, s32, u8, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800AA854, D_800AA858, D_800AA85C;
 
 typedef struct Game1E9A30Emitter {
@@ -540,10 +540,10 @@ void func_151BD43C(Vec3f *arg0, Vec3f *arg1, s32 arg2, s32 arg3, f32 arg4, Game1
         particle.zero4 = 0;
         particle.zeroC = 0;
         particle.zero10 = 0;
-        particle.rotation = (func_150ADA68() * 251.0f + 44.0f) * D_800AA854;
+        particle.rotation = (randomUnitFloat() * 251.0f + 44.0f) * D_800AA854;
         particle.duration = 0x14;
         particle.period = 0xC;
-        particle.mode = ((func_150ADA20() & 1) ? 0x40 : 0) | (((func_150ADA20() & 1) ? 0x80 : 0) | 7) | 0x8000 | 0x4000 | 0x1000 | 0x800 | 0x400 | 0x200;
+        particle.mode = ((randomU32() & 1) ? 0x40 : 0) | (((randomU32() & 1) ? 0x80 : 0) | 7) | 0x8000 | 0x4000 | 0x1000 | 0x800 | 0x400 | 0x200;
         particle.field60 = 3;
         particle.field61 = 3;
         particle.field63 = -1;
@@ -559,10 +559,10 @@ void func_151BD43C(Vec3f *arg0, Vec3f *arg1, s32 arg2, s32 arg3, f32 arg4, Game1
         particle.blue1 = 0x5A;
         scale = D_800AA858;
         particle.field24 = D_800AA85C;
-        particle.alpha = func_150ADA20() % 156U + 0x64;
+        particle.alpha = randomU32() % 156U + 0x64;
         particle.maximum = 0xFF;
-        particle.lifetime = func_150ADA20() % 18U + 0x19;
-        particle.width = particle.height = func_150ADA68() * 53.0f + 49.0f;
+        particle.lifetime = randomU32() % 18U + 0x19;
+        particle.width = particle.height = randomUnitFloat() * 53.0f + 49.0f;
         particle.vx = (arg1->x - arg0->x) * arg5->scale;
         particle.vy = (arg1->y - arg0->y) * arg5->scale;
         particle.vz = (arg1->z - arg0->z) * arg5->scale;
@@ -802,7 +802,7 @@ void func_151BD828(u8 *arg0, u8 arg1, s32 arg2) {
             sparkEffect.field48 = 0;
             for (spark.index = 0; spark.index < 2; spark.index++) {
                 data->sparks[spark.index] = func_1513D2F0(&sparkEffect, defaultVertexColors, 0, 0x25, 0, 0x1D,
-                    ((func_150ADA20() & 1) ? 2 : 0) + 1, 0, 0, 0x5C, arg1, arg2);
+                    ((randomU32() & 1) ? 2 : 0) + 1, 0, 0, 0x5C, arg1, arg2);
                 if (data->sparks[spark.index] != 0) {
                     func_10022EC0((u8 *)data->sparks[spark.index] + 0x110, &spark, sizeof(spark));
                 }

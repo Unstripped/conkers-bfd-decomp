@@ -118,13 +118,13 @@ void func_150D2374(GameFF5C0Controller *arg0) {
     arg0->params.next_delay -= frameTicks;
     if (arg0->params.next_delay < 0) {
         temp_v1 = &arg0->params;
-        temp_a0 = (func_150ADA20() % (u32)(temp_v1->random_id + 1))
+        temp_a0 = (randomU32() % (u32)(temp_v1->random_id + 1))
                 + temp_v1->base_id;
         func_150D2110(temp_a0, temp_v1->value0, temp_v1->value1,
                        temp_v1->field18, temp_v1->field19, arg0->fieldC,
                        arg0->field1);
         temp_v1->next_delay =
-            (func_150ADA20() % (u32)(temp_v1->random_delay + 1))
+            (randomU32() % (u32)(temp_v1->random_delay + 1))
             + temp_v1->base_delay;
     }
 }

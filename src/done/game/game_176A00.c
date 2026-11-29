@@ -105,7 +105,7 @@ void *func_15149550(Game176A00Emitter *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
         break;
     case 0:
     default:
-        if (func_150ADA20() & 1) {
+        if (randomU32() & 1) {
             packet.kind = 0x13;
         } else {
             packet.kind = 0x14;
@@ -153,7 +153,7 @@ void *func_15149550(Game176A00Emitter *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
     packet.range[1] = 0.0f;
     motion.effect = arg0->effect;
     motion.field4C = arg0->field4C;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         flip = 1;
     } else {
         flip = 0;
@@ -183,7 +183,7 @@ typedef struct Game176A00Motion {
     u8 effect;
 } Game176A00Motion;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern s32 frameTicks;
 
 s32 func_15149838(u8 *arg0) {
@@ -194,24 +194,24 @@ s32 func_15149838(u8 *arg0) {
     motion = (Game176A00Motion *)(arg0 + 0x110);
     motion->timerA -= frameTicks;
     if (motion->timerA < 0) {
-        motion->timerA = func_150ADA20() % (u32)motion->rangeA;
-        motion->targetA = func_150ADA68() * (motion->maxA - motion->minA) + motion->minA;
+        motion->timerA = randomU32() % (u32)motion->rangeA;
+        motion->targetA = randomUnitFloat() * (motion->maxA - motion->minA) + motion->minA;
     }
     *(f32 *)(arg0 + 0x2C) += (motion->targetA - *(f32 *)(arg0 + 0x2C)) * motion->factorA;
     motion->timerB -= frameTicks;
     if (motion->timerB < 0) {
-        motion->timerB = func_150ADA20() % (u32)motion->rangeB;
-        if (func_150ADA20() & 3) {
-            motion->targetB = func_150ADA68() * (motion->maxB - motion->minB) + motion->minB;
+        motion->timerB = randomU32() % (u32)motion->rangeB;
+        if (randomU32() & 3) {
+            motion->targetB = randomUnitFloat() * (motion->maxB - motion->minB) + motion->minB;
         } else {
-            motion->targetB = func_150ADA68() * (motion->alternateB - motion->maxB) + motion->maxB;
+            motion->targetB = randomUnitFloat() * (motion->alternateB - motion->maxB) + motion->maxB;
         }
     }
     *(f32 *)(arg0 + 0x30) += (motion->targetB - *(f32 *)(arg0 + 0x30)) * motion->factorB;
     motion->timerC -= frameTicks;
     if (motion->timerC < 0) {
-        motion->timerC = func_150ADA20() % (u32)motion->rangeC;
-        random = func_150ADA20();
+        motion->timerC = randomU32() % (u32)motion->rangeC;
+        random = randomU32();
         minimumC = motion->minC;
         motion->targetC = random % (u32)(motion->maxC - minimumC + 1) + minimumC;
     }
@@ -373,18 +373,18 @@ s32 func_15149EC4(void *arg0) {
     effect->position = *(Game176A00Position *)((u8 *)arg0 + 0x34);
     effect->field16 = 0;
     effect->field18 = 0;
-    effect->field1C = (func_150ADA20() % 6U) + 8;
+    effect->field1C = (randomU32() % 6U) + 8;
     effect->field1A = effect->field1C;
     effect->field1E = 0;
     effect->field20 = 0;
-    effect->field22 = (func_150ADA20() % 201U) + 0x64;
-    effect->field24 = (func_150ADA20() % 5U) + 3;
+    effect->field22 = (randomU32() % 201U) + 0x64;
+    effect->field24 = (randomU32() % 5U) + 3;
     effect->field26 = 0x258;
     func_151429E0(3, &effect->field28, &effect->field29, &effect->field2A);
     func_151429E0(4, &effect->field2B, &effect->field2C, &effect->field2D);
     effect->field2E = 0xFF;
-    effect->field2F = (func_150ADA20() % 65U) + 0x5C;
-    effect->field30 = (func_150ADA20() % 3U) + 1;
+    effect->field2F = (randomU32() % 65U) + 0x5C;
+    effect->field30 = (randomU32() % 3U) + 1;
     effect->field31 = 0;
     func_1518CA80(effect, 1);
     return 0;

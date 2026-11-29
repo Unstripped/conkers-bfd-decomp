@@ -254,6 +254,6 @@ struct Game1D9F10Record *func_151ACA60(void *, f32, s32);
  * declaration is deliberately unprototyped to fit that call contract. A (void)
  * prototype was rejected: docs/evidence/matching/rng_shared_prototype.md.
  */
-u32 func_150ADA20();
+u32 randomU32();
 
 #endif

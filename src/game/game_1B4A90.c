@@ -52,29 +52,29 @@ void func_151875E0(f32 arg0, f32 arg1, f32 arg2, s32 arg3,
         owner->scaleX = arg7;
         for (i = 0; i < 12; i++) {
             if (i < 4) {
-                owner->children[i].rotationX = 7U - (func_150ADA20() & 15U);
+                owner->children[i].rotationX = 7U - (randomU32() & 15U);
                 owner->children[i].rotationY = 0.0f;
-                owner->children[i].rotationZ = (func_150ADA20() & 63U) + (i * 90 - 30);
+                owner->children[i].rotationZ = (randomU32() & 63U) + (i * 90 - 30);
                 owner->children[i].mode = 0;
             } else if (i < 8) {
                 owner->children[i].rotationX = 0.0f;
-                owner->children[i].rotationY = (func_150ADA20() & 63U) + (i * 90 - 570);
-                owner->children[i].rotationZ = 7U - (func_150ADA20() & 15U);
+                owner->children[i].rotationY = (randomU32() & 63U) + (i * 90 - 570);
+                owner->children[i].rotationZ = 7U - (randomU32() & 15U);
                 owner->children[i].mode = 0;
             } else {
-                owner->children[i].rotationX = (func_150ADA20() & 63U) + (i * 90 - 30);
-                owner->children[i].rotationY = 97U - (func_150ADA20() & 15U);
+                owner->children[i].rotationX = (randomU32() & 63U) + (i * 90 - 30);
+                owner->children[i].rotationY = 97U - (randomU32() & 15U);
                 owner->children[i].rotationZ = 0.0f;
                 owner->children[i].mode = 1;
             }
             if (arg3 >= 4) {
-                owner->children[i].speed = func_150ADA20() % (u32)(arg3 >> 2) + arg3;
+                owner->children[i].speed = randomU32() % (u32)(arg3 >> 2) + arg3;
             } else {
                 owner->children[i].speed = (f32)arg3;
             }
-            owner->children[i].translation = func_150ADA20() & 15U;
+            owner->children[i].translation = randomU32() & 15U;
             owner->children[i].elapsed = 0;
-            owner->children[i].duration = arg4 - (func_150ADA20() & arg5);
+            owner->children[i].duration = arg4 - (randomU32() & arg5);
         }
     }
 }

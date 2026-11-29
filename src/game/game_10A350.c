@@ -11,7 +11,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 frameDelta;
 extern s32 frameTicks;
 
@@ -146,8 +146,8 @@ s32 func_150DCEA0(Game10A350Actor *arg0) {
 
     state = arg0->state;
     records = arg0->records;
-    state->angleX += (func_150ADA20() % (u32)(state->angleXRange + 1)) * frameTicks;
-    state->angleZ += (func_150ADA20() % (u32)(state->angleZRange + 1)) * frameTicks;
+    state->angleX += (randomU32() % (u32)(state->angleXRange + 1)) * frameTicks;
+    state->angleZ += (randomU32() % (u32)(state->angleZRange + 1)) * frameTicks;
     state->count += state->rate * frameDelta;
     if (state->count > 0.99999f) {
         inverse = 1.0f / state->count;
@@ -193,11 +193,11 @@ s32 func_150DCEA0(Game10A350Actor *arg0) {
                         packet.position[1] = (s16)arg0->y;
                         packet.lifetime = state->lifetime;
                         do {
-                            speed = func_150ADA68() * state->speedRange + state->speedBase;
-                            angle = func_150ADA20();
+                            speed = randomUnitFloat() * state->speedRange + state->speedBase;
+                            angle = randomU32();
                             sine1 = byteAngleSin(angle);
                             cosine1 = byteAngleSin((u8)(angle - 0x40));
-                            angle2 = ((func_150ADA20() % (u32)(state->pitchRange + 1)) + state->pitchBase);
+                            angle2 = ((randomU32() % (u32)(state->pitchRange + 1)) + state->pitchBase);
                             sine2 = byteAngleSin(angle2);
                             cosine2 = byteAngleSin((u8)(angle2 - 0x40));
                             packet.position[0] = (s16)(arg0->x + state->radius * cosine1);
@@ -205,9 +205,9 @@ s32 func_150DCEA0(Game10A350Actor *arg0) {
                             packet.velocity_x = (s16)(speed * sine2 * cosine1);
                             packet.velocity_y = (s16)(-speed * cosine2);
                             packet.velocity_z = (s16)(speed * sine2 * sine1);
-                            packet.acceleration = (s16)(func_150ADA68() * state->accelRange + state->accelBase);
-                            packet.fade = (func_150ADA20() % (u32)(state->fadeRange + 1)) + state->fadeBase;
-                            packet.width = packet.height = (s32)(func_150ADA68() * state->sizeRange + state->sizeBase);
+                            packet.acceleration = (s16)(randomUnitFloat() * state->accelRange + state->accelBase);
+                            packet.fade = (randomU32() % (u32)(state->fadeRange + 1)) + state->fadeBase;
+                            packet.width = packet.height = (s32)(randomUnitFloat() * state->sizeRange + state->sizeBase);
                             if (func_15167D84(&packet, 0, 0, -1, arg0->fieldC, arg0->field1) == NULL) {
                                 ok = 0;
                             }
@@ -221,11 +221,11 @@ s32 func_150DCEA0(Game10A350Actor *arg0) {
                     records[arg0->tail].y = arg0->y;
                     records[arg0->tail].z = z;
                     records[arg0->tail].speed = state->speed;
-                    state->widthAngle += func_150ADA20() % (u32)(state->widthAngleRange + 1);
+                    state->widthAngle += randomU32() % (u32)(state->widthAngleRange + 1);
                     records[arg0->tail].width = byteAngleSin((u8)(state->widthAngle - 0x40)) * state->widthRange + state->widthBase;
                     records[arg0->tail].alpha = state->alpha;
                     records[arg0->tail].color = state->color;
-                    state->color += state->colorStep + (func_150ADA20() % (u32)(state->colorStepRange + 1));
+                    state->color += state->colorStep + (randomU32() % (u32)(state->colorStepRange + 1));
                     records[arg0->tail].speed += state->gravity * scale;
                     records[arg0->tail].y += records[arg0->tail].speed * scale;
                     arg0->tail++;

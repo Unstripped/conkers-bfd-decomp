@@ -72,7 +72,7 @@ typedef struct {
 } Game1D2B10Particle;
 
 void *func_15149550(f32 *, u8, u8, u8, u8, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 s32 collisionFindGround(f32 *, u16, f32, void *);
 extern f32 frameDelta;
 
@@ -122,8 +122,8 @@ void func_151A5660(u8 *arg0) {
                 angle = emitter->region->rotation * 0.7111111f;
                 cosine = byteAngleSin(angle - 0x40);
                 sine = byteAngleSin(angle);
-                x = func_150ADA68() * (2.0f * emitter->region->radiusX) + -emitter->region->radiusX;
-                z = func_150ADA68() * (2.0f * emitter->region->radiusZ) + -emitter->region->radiusZ;
+                x = randomUnitFloat() * (2.0f * emitter->region->radiusX) + -emitter->region->radiusX;
+                z = randomUnitFloat() * (2.0f * emitter->region->radiusZ) + -emitter->region->radiusZ;
                 particle.position.x = emitter->region->x + (x * sine + z * cosine);
                 particle.position.z = emitter->region->z + (z * sine - x * cosine);
                 high = emitter->region->y + emitter->region->height;
@@ -135,10 +135,10 @@ void func_151A5660(u8 *arg0) {
                 f32 sine;
                 f32 x;
 
-                angle = func_150ADA20() & 0xFF;
+                angle = randomU32() & 0xFF;
                 cosine = byteAngleSin(angle - 0x40);
                 sine = byteAngleSin(angle);
-                x = func_150ADA68() * emitter->region->radiusX;
+                x = randomUnitFloat() * emitter->region->radiusX;
                 particle.position.x = emitter->region->x + x * sine;
                 particle.position.z = emitter->region->z - x * cosine;
                 high = emitter->region->y + emitter->region->height;
@@ -150,10 +150,10 @@ void func_151A5660(u8 *arg0) {
                 f32 sine;
                 f32 x;
 
-                angle = func_150ADA20() & 0xFF;
+                angle = randomU32() & 0xFF;
                 cosine = byteAngleSin(angle - 0x40);
                 sine = byteAngleSin(angle);
-                x = func_150ADA68() * emitter->region->radiusX;
+                x = randomUnitFloat() * emitter->region->radiusX;
                 particle.position.x = emitter->region->x + x * sine;
                 particle.position.z = emitter->region->z - x * cosine;
                 high = emitter->region->y + emitter->region->height;
@@ -180,18 +180,18 @@ void func_151A5660(u8 *arg0) {
             } else {
                 particle.position.y = low;
             }
-            xScale = func_150ADA68() * emitter->xScaleRange + emitter->xScaleBase;
-            yScale = func_150ADA68() * emitter->yScaleRange + emitter->yScaleBase;
+            xScale = randomUnitFloat() * emitter->xScaleRange + emitter->xScaleBase;
+            yScale = randomUnitFloat() * emitter->yScaleRange + emitter->yScaleBase;
             particle.field0C = 22.6f * xScale;
             particle.field14 = 13.786f * xScale;
             particle.field10 = 57.969f * yScale;
             particle.field18 = 42.714f * yScale;
             particle.field1C = 118.763f * yScale;
-            particle.field24 = func_150ADA20() % (emitter->field24Range + 1) + emitter->field24Base;
-            particle.field38 = func_150ADA68() * emitter->field38Range + emitter->field38Base;
-            particle.field40 = func_150ADA68() * emitter->field40Range + emitter->field40Base;
-            particle.field44 = func_150ADA68() * emitter->field44Range + emitter->field44Base;
-            particle.field2C = func_150ADA20() % (emitter->field2CRange + 1) + emitter->field2CBase;
+            particle.field24 = randomU32() % (emitter->field24Range + 1) + emitter->field24Base;
+            particle.field38 = randomUnitFloat() * emitter->field38Range + emitter->field38Base;
+            particle.field40 = randomUnitFloat() * emitter->field40Range + emitter->field40Base;
+            particle.field44 = randomUnitFloat() * emitter->field44Range + emitter->field44Base;
+            particle.field2C = randomU32() % (emitter->field2CRange + 1) + emitter->field2CBase;
             func_15149550(&particle.position.x, 10, 0, 0, arg0[0xC], arg0[1]);
             emitter->pending -= 1.0f;
         } while (emitter->pending > 1.0f);
@@ -272,6 +272,6 @@ void *func_151A5D58(f32 arg0, u8 arg1, s32 arg2, f32 *arg3, s16 arg4, u8 arg5, u
     effect.field16 = 0;
     effect.field17 = 6;
     effect.field20 = 0xFF;
-    return func_1513C650((s32)&effect, 0, 0, arg2, arg3[0], arg3[1], arg3[2], arg0, arg0, func_150ADA20() & 0xFF,
-                         (func_150ADA20() & 1) + (func_150ADA20() & 1) * 2, arg5 ? 3 : 0, arg5 ? 0xFF : 0, 0, arg7, arg8);
+    return func_1513C650((s32)&effect, 0, 0, arg2, arg3[0], arg3[1], arg3[2], arg0, arg0, randomU32() & 0xFF,
+                         (randomU32() & 1) + (randomU32() & 1) * 2, arg5 ? 3 : 0, arg5 ? 0xFF : 0, 0, arg7, arg8);
 }

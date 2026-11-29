@@ -23,7 +23,7 @@ void func_151C69A0(s32 arg0, s32 arg1, s32 arg2) {
 }
 void matrixTransformOffset(f32 *, f32 *, s32);
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern s32 D_800AAB00[];
 extern f32 D_800AAB08[];
 extern u8 D_800AAB20[];
@@ -142,12 +142,12 @@ void func_151C6D70(s32 arg0, u8 arg1, s32 arg2, s16 arg3, u8 arg4,
     u32 random1;
     u32 random0;
 
-    values[1] = (func_150ADA68() * D_800AAC10) + D_800AAC14;
-    values[0] = (func_150ADA68() * D_800AAC18) + D_800AAC1C;
-    random0 = func_150ADA20();
+    values[1] = (randomUnitFloat() * D_800AAC10) + D_800AAC14;
+    values[0] = (randomUnitFloat() * D_800AAC18) + D_800AAC1C;
+    random0 = randomU32();
     /* Range form shared with the other func_15102B38 callers; here lo == hi == 0xFF. */
-    random1 = func_150ADA20();
-    angle = func_150ADA68();
+    random1 = randomU32();
+    angle = randomUnitFloat();
     func_15102B38(arg0, (u32)D_800AAB00[arg1] >> 6,
                   (s32)((u8 *)D_800AAB08 + arg1 * 0xC), (s32)(D_800AAB20 + arg1 * 0xC), values,
                   (random0 % 4U) + 6,

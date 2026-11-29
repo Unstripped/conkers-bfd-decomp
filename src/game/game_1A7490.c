@@ -50,8 +50,8 @@ void func_15179FE0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4,
         effect->pos94 = arg3;
         effect->speedA2 = arg4;
         range = arg7;
-        effect->speedA0 = (func_150ADA20() % range) - (range >> 1);
-        effect->speedA4 = (func_150ADA20() % range) - (range >> 1);
+        effect->speedA0 = (randomU32() % range) - (range >> 1);
+        effect->speedA4 = (randomU32() % range) - (range >> 1);
         if (arg6 == 5) {
             effect->pos90 += effect->speedA0 * 4;
             effect->pos92 -= effect->speedA2 * 4;
@@ -61,10 +61,10 @@ void func_15179FE0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4,
         effect->pos98 = 0;
         effect->pos9A = 0;
         range = arg8;
-        effect->inc9C = (func_150ADA20() % range) - (range >> 1);
-        effect->inc9D = (func_150ADA20() % range) - (range >> 1);
-        effect->inc9E = (func_150ADA20() % range) - (range >> 1);
-        effect->fieldA8 = (s32)((func_150ADA20() & 0x7F) + 0x8C) * D_800A7220;
+        effect->inc9C = (randomU32() % range) - (range >> 1);
+        effect->inc9D = (randomU32() % range) - (range >> 1);
+        effect->inc9E = (randomU32() % range) - (range >> 1);
+        effect->fieldA8 = (s32)((randomU32() & 0x7F) + 0x8C) * D_800A7220;
         effect->timerA6 = arg5;
         effect->field9F = arg0;
         effect->stateAC = arg6;
@@ -101,14 +101,14 @@ void func_1517A1EC(Game1A7490Motion *arg0) {
     }
     timer = arg0->timerA6;
     if (timer < arg0->stateAC) {
-        random = func_150ADA20() % arg0->divisorAE;
+        random = randomU32() % arg0->divisorAE;
         velocity = arg0->speedA0;
         signA = 1;
         if (velocity < 0) {
             signA = -1;
         }
         arg0->speedA0 = velocity + (-signA * random);
-        random = func_150ADA20() % arg0->divisorAE;
+        random = randomU32() % arg0->divisorAE;
         velocity = arg0->speedA4;
         signB = 1;
         if (velocity < 0) {
@@ -214,19 +214,19 @@ void func_1517A644(f32 arg0, u8 arg1, s16 arg2, s16 arg3, s16 arg4) {
             effect->pos90 = arg2;
             effect->pos94 = arg4;
             effect->pos96 = 0x5A;
-            effect->pos98 = func_150ADA20() % 360U;
+            effect->pos98 = randomU32() % 360U;
             effect->pos9A = 0;
             effect->speedA0 = 0;
             effect->speedA4 = 0;
             effect->field9F = arg1;
-            random = (func_150ADA20() % 80U) + 100;
+            random = (randomU32() % 80U) + 100;
             effect->fieldA8 = (f32)random * D_800A7224;
             effect->speedA2 = (s32)(arg0 * D_800A7228);
-            random = func_150ADA20() % (u32)divisor;
+            random = randomU32() % (u32)divisor;
             half = (s32)(arg0 * 0.5f);
             effect->inc9C = random - half;
-            effect->inc9D = (func_150ADA20() % (u32)divisor) - half;
-            effect->inc9E = (func_150ADA20() % (u32)divisor) - half;
+            effect->inc9D = (randomU32() % (u32)divisor) - half;
+            effect->inc9E = (randomU32() % (u32)divisor) - half;
             effect->timerA6 = 0;
             effect->fadeB3 = 0xFF;
         }
@@ -323,12 +323,12 @@ void func_1517AA20(f32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         divisor = (s32)(arg0 * 8.0f);
         arg0 *= 0.5f;
         for (i = 0; i < arg4; i++) {
-            offsetX = func_150ADA20() & 0x3F;
-            offsetZ = func_150ADA20() & 0x3F;
+            offsetX = randomU32() & 0x3F;
+            offsetZ = randomU32() & 0x3F;
             offsetX -= 0x20;
             offsetZ -= 0x20;
-            position = (f32)((u32)(func_150ADA20() % (u32)divisor) >> 4) + arg0;
-            func_1517A644(position, func_150ADA20() & 1, arg1 + offsetX, arg2,
+            position = (f32)((u32)(randomU32() % (u32)divisor) >> 4) + arg0;
+            func_1517A644(position, randomU32() & 1, arg1 + offsetX, arg2,
                           arg3 + offsetZ);
         }
     }

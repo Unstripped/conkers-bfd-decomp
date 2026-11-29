@@ -30,7 +30,7 @@ void func_150E8A80(void) {
     packet.field_0 = D_800A137C;
     packet.field_4 = D_800A1380;
     packet.field_8 = 0.0f;
-    temp_v0 = effectTimedCreate((s16) ((func_150ADA20() % 41U) + 0x1E), -1, 0x33, -1, 1, 0, 0xC, 0xFF, 1);
+    temp_v0 = effectTimedCreate((s16) ((randomU32() % 41U) + 0x1E), -1, 0x33, -1, 1, 0, 0xC, 0xFF, 1);
     if (temp_v0 != 0) {
         func_10022EC0(temp_v0 + 0x28, &packet, 0xC);
     }
@@ -42,7 +42,7 @@ typedef struct Game115F30WeightedNode {
     struct Game115F30WeightedNode *next;
 } Game115F30WeightedNode;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 s32 func_15144B34(s32);
 void func_1514470C(void *, f32 *);
 extern f32 frameDelta;
@@ -65,9 +65,9 @@ void func_150E8B1C(u8 *arg0) {
 
     reference = (f32 *)func_15144B34(D_800BE9E8);
     state = (f32 *)(arg0 + 0x28);
-    state[2] += (state[0] + func_150ADA68() * state[1]) * frameDelta * D_800DCD90;
+    state[2] += (state[0] + randomUnitFloat() * state[1]) * frameDelta * D_800DCD90;
     for (; state[2] > 1.0f; state[2] -= 1.0f) {
-        selection = func_150ADA68() * D_800DCD90;
+        selection = randomUnitFloat() * D_800DCD90;
         node = D_800DCDC4;
         weight = node->weight;
         while (weight < selection) {
@@ -84,7 +84,7 @@ void func_150E8B1C(u8 *arg0) {
             packet[3] = 0.31712f;
             packet[4] = 1.04651f;
             packet[5] = 0.0f;
-            result = effectTimedCreate((s16)((func_150ADA20() % 13U) + 5),
+            result = effectTimedCreate((s16)((randomU32() % 13U) + 5),
                                   -1, 0x34, -1, 1, 0, 0x18,
                                   arg0[0xC], arg0[1]);
             if (result == 0) {
@@ -116,7 +116,7 @@ void func_150E8D5C(u8 *arg0) {
     f32 *state;
 
     state = (f32 *)(arg0 + 0x28);
-    state[5] += (state[3] + func_150ADA68() * state[4]) * frameDelta;
+    state[5] += (state[3] + randomUnitFloat() * state[4]) * frameDelta;
     if (state[5] > 1.0f) {
         Game115F30Billboard descriptor;
         u8 *result;
@@ -148,26 +148,26 @@ void func_150E8D5C(u8 *arg0) {
         descriptor.field50 = 0.0f;
         do {
             spin = 0.9701f;
-            descriptor.field22 = descriptor.lifetime = (func_150ADA20() & 0xF) + 0x28;
-            descriptor.color[7] = func_150ADA20() % 119U + 100;
-            descriptor.width = descriptor.height = func_150ADA68() * 59.0f + 80.0f;
-            descriptor.size = (func_150ADA68() * 3727.0f + 99979.0f) * 0.00001f;
+            descriptor.field22 = descriptor.lifetime = (randomU32() & 0xF) + 0x28;
+            descriptor.color[7] = randomU32() % 119U + 100;
+            descriptor.width = descriptor.height = randomUnitFloat() * 59.0f + 80.0f;
+            descriptor.size = (randomUnitFloat() * 3727.0f + 99979.0f) * 0.00001f;
             descriptor.flags58 &= ~0xC0;
-            flip = (func_150ADA20() & 1) ? 0x80 : 0;
-            descriptor.flags58 |= ((func_150ADA20() & 1) ? 0x40 : 0) | flip;
+            flip = (randomU32() & 1) ? 0x80 : 0;
+            descriptor.flags58 |= ((randomU32() & 1) ? 0x40 : 0) | flip;
             descriptor.color[4] = 0x44;
             descriptor.color[5] = 0x3C;
             descriptor.color[6] = 0x27;
             descriptor.color[0] = 0xF;
             descriptor.color[1] = 0x11;
             descriptor.color[2] = 5;
-            yaw = func_150ADA68();
-            pitch = func_150ADA68();
-            func_151436B4(yaw * 6.2831855f, pitch * 6.2831855f, func_150ADA68() * 20.0f, descriptor.position);
+            yaw = randomUnitFloat();
+            pitch = randomUnitFloat();
+            func_151436B4(yaw * 6.2831855f, pitch * 6.2831855f, randomUnitFloat() * 20.0f, descriptor.position);
             descriptor.position[0] += state[0];
             descriptor.position[1] += state[1];
             descriptor.position[2] += state[2];
-            descriptor.field4C = (func_150ADA68() * 471.0f + -1242.0f) * 0.01f;
+            descriptor.field4C = (randomUnitFloat() * 471.0f + -1242.0f) * 0.01f;
             result = func_15130374(&descriptor, 0, 4, arg0[0xC], arg0[1]);
             if (result != NULL) {
                 func_10022EC0(result + 0xA8, &spin, 4);
@@ -183,7 +183,7 @@ void func_150E90DC(void) {
     packet.field_0 = D_800A13B0;
     packet.field_4 = D_800A13B4;
     packet.field_8 = 0.0f;
-    temp_v0 = effectTimedCreate((s16) ((func_150ADA20() % 26U) + 5), -1, 0x36, -1, 1, 0, 0xC, 0xFF, 1);
+    temp_v0 = effectTimedCreate((s16) ((randomU32() % 26U) + 5), -1, 0x36, -1, 1, 0, 0xC, 0xFF, 1);
     if (temp_v0 != 0) {
         func_10022EC0(temp_v0 + 0x28, &packet, 0xC);
     }
@@ -209,9 +209,9 @@ void func_150E9178(u8 *arg0) {
 
     reference = (f32 *)func_15144B34(D_800BE9E8);
     state = (f32 *)(arg0 + 0x28);
-    state[2] += (state[0] + func_150ADA68() * state[1]) * frameDelta * D_800DCD90;
+    state[2] += (state[0] + randomUnitFloat() * state[1]) * frameDelta * D_800DCD90;
     for (; state[2] > 1.0f; state[2] -= 1.0f) {
-        selection = func_150ADA68() * D_800DCD90;
+        selection = randomUnitFloat() * D_800DCD90;
         node = D_800DCDC4;
         weight = node->weight;
         while (weight < selection) {
@@ -232,7 +232,7 @@ void func_150E9178(u8 *arg0) {
             packet.bytes[0x34] = 0;
             packet.bytes[0x35] = 0;
             packet.integers[14] = 0;
-            result = effectTimedCreate((s16)((func_150ADA20() % 13U) + 5),
+            result = effectTimedCreate((s16)((randomU32() % 13U) + 5),
                                   -1, 0x37, -1, 1, 0, 0x3C,
                                   arg0[0xC], arg0[1]);
             if (result == 0) {
@@ -279,7 +279,7 @@ void func_150E93DC(u8 *arg0) {
     s32 index;
 
     state = (f32 *)(arg0 + 0x28);
-    *(volatile f32 *)&state[5] += (state[3] + func_150ADA68() * state[4]) * frameDelta;
+    *(volatile f32 *)&state[5] += (state[3] + randomUnitFloat() * state[4]) * frameDelta;
     if (*(volatile f32 *)&state[5] > 1.0f) {
         range = D_800A13C8;
         particle.field00 = 0.0f;
@@ -309,22 +309,22 @@ void func_150E93DC(u8 *arg0) {
         particle.field74 = 0xFF;
         scale = D_800A13CC;
         do {
-            index = func_150ADA20() % 1U;
+            index = randomU32() % 1U;
             particle.kind = *(D_800A12F0 + index);
-            size = ((func_150ADA68() * D_800A13D0) + 400.0f) * *(D_800A12F4 + index) * scale;
+            size = ((randomUnitFloat() * D_800A13D0) + 400.0f) * *(D_800A12F4 + index) * scale;
             particle.field08 = size;
             particle.field0C = size;
-            particle.rotation[0] = func_150ADA68() * 360.0f;
-            particle.rotation[1] = func_150ADA68() * 360.0f;
-            particle.rotation[2] = func_150ADA68() * 360.0f;
-            particle.field4C = ((func_150ADA68() * D_800A13D4) + D_800A13D8) * scale;
-            particle.lifetime = (func_150ADA20() % 1U) + 100;
-            particle.field40 = ((func_150ADA68() * range) + D_800A13DC) * scale;
-            particle.field48 = ((func_150ADA68() * range) + D_800A13E0) * scale;
-            random0 = func_150ADA68();
-            random1 = func_150ADA68();
+            particle.rotation[0] = randomUnitFloat() * 360.0f;
+            particle.rotation[1] = randomUnitFloat() * 360.0f;
+            particle.rotation[2] = randomUnitFloat() * 360.0f;
+            particle.field4C = ((randomUnitFloat() * D_800A13D4) + D_800A13D8) * scale;
+            particle.lifetime = (randomU32() % 1U) + 100;
+            particle.field40 = ((randomUnitFloat() * range) + D_800A13DC) * scale;
+            particle.field48 = ((randomUnitFloat() * range) + D_800A13E0) * scale;
+            random0 = randomUnitFloat();
+            random1 = randomUnitFloat();
             func_151436B4(random0 * D_800A13E4, random1 * D_800A13E4,
-                          func_150ADA68() * 50.0f, particle.position);
+                          randomUnitFloat() * 50.0f, particle.position);
             particle.position[0] += state[0];
             particle.position[1] += state[1];
             particle.channels[1] = 8;
@@ -376,7 +376,6 @@ typedef struct Game115F30Effect {
 } Game115F30Effect;
 
 s32 func_151337C0(void *);
-f32 func_150ADA68(void);
 
 s32 func_150E971C(Game115F30Owner *arg0) {
     s32 random;
@@ -388,7 +387,7 @@ s32 func_150E971C(Game115F30Owner *arg0) {
     timing = &arg0->field170;
     if (arg0->field3C < *timing) {
         if ((((s32 *)timing)[1] & 0x1F) == 0xA) {
-            scale = func_150ADA68() * 20.0f + 20.0f;
+            scale = randomUnitFloat() * 20.0f + 20.0f;
             effect.field6 = 0xB;
             effect.field0 = 0x9701;
             effect.field4 = 100;
@@ -406,7 +405,7 @@ s32 func_150E971C(Game115F30Owner *arg0) {
             effect.field17 = 7;
             effect.field22 = 0x14;
             effect.field24 = 0xC;
-            random = func_150ADA20();
+            random = randomU32();
             func_1513C73C((s32)&effect, 0, 0, (s32)(timing + 2),
                           arg0->field38, *timing + 5.0f, arg0->field40,
                           scale, scale, random & 0xFF, 0, 0,

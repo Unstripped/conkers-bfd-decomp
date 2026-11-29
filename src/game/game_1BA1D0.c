@@ -29,7 +29,7 @@ typedef struct Game1BA1D0Spawn {
 
 void *func_10003C6C(s32, s32, s32, s32, s32);
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_1514373C(f32, f32, f32 *, f32 *);
 void func_15145DB4(void *, Vec3f *, Vec3f *, s32);
 extern f32 D_800A7450, D_800A7454, D_800A7458, D_800A745C;
@@ -52,7 +52,7 @@ void func_1518CD20(void *arg0, u8 arg1, s32 arg2) {
     s32 flag;
     s32 flag2;
 
-    count = func_150ADA20() % 11U + 25;
+    count = randomU32() % 11U + 25;
     remaining = count;
     if (count > 0) {
         bytes = (count + 1) * sizeof(Vec3f);
@@ -63,7 +63,7 @@ void func_1518CD20(void *arg0, u8 arg1, s32 arg2) {
             if (count > 0) {
                 factor = D_800A7450;
                 do {
-                    func_1514373C(func_150ADA68() * factor + factor, 114.0f, &points[i].x, &points[i].z);
+                    func_1514373C(randomUnitFloat() * factor + factor, 114.0f, &points[i].x, &points[i].z);
                     points[i].y = -90.0f;
                     points[i].x += 111.0f;
                     i++;
@@ -107,27 +107,27 @@ void func_1518CD20(void *arg0, u8 arg1, s32 arg2) {
             do {
                 spawn.motionFlags &= ~0xC0;
                 flag = 0;
-                if (func_150ADA20() & 1) {
+                if (randomU32() & 1) {
                     flag = 0x80;
                 }
-                if (func_150ADA20() & 1) {
+                if (randomU32() & 1) {
                     flag2 = 0x40;
                 } else {
                     flag2 = 0;
                 }
                 spawn.motionFlags |= flag2 | flag;
-                speed = (func_150ADA68() * 202.0f + 250.0f) * factor;
-                spawn.short22 = func_150ADA20() % 26U + 25;
+                speed = (randomUnitFloat() * 202.0f + 250.0f) * factor;
+                spawn.short22 = randomU32() % 26U + 25;
                 spawn.life = spawn.short22;
-                spawn.scaleY = func_150ADA68() * 105.0f + 150.0f;
+                spawn.scaleY = randomUnitFloat() * 105.0f + 150.0f;
                 spawn.scaleX = spawn.scaleY;
                 point = &transformed[i];
                 spawn.position = *point;
                 spawn.velocity.x = (point->x - center->x) * speed;
                 spawn.velocity.y = (point->y - center->y) * speed;
                 spawn.velocity.z = (point->z - center->z) * speed;
-                spawn.acceleration = (func_150ADA68() * 880.0f + 13.0f) * factor;
-                spawn.color2[3] = func_150ADA20() % 176U + 80;
+                spawn.acceleration = (randomUnitFloat() * 880.0f + 13.0f) * factor;
+                spawn.color2[3] = randomU32() % 176U + 80;
                 result = func_15130280(&spawn, 1, 0, 4, arg1, arg2);
                 if (result != 0) {
                     func_10022EC0(result + 0xA8, &extra, 4);

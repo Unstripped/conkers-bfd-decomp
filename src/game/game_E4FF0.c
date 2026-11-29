@@ -12,7 +12,7 @@
  */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_E4FF0/func_150B7B40.s")
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_1518A3C0(Vec3f *, Vec3f *, f32, Vec3f *, Vec3f *, f32, f32, u8, s16, u8, s32, u8, s32);
 
@@ -25,30 +25,30 @@ void func_150B82D0(f32 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
     Vec3f acceleration;
     s32 count;
 
-    count = (func_150ADA20() % 26U) + 0x23;
+    count = (randomU32() % 26U) + 0x23;
     if (count > 0) {
         do {
-            yaw = func_150ADA20() & 0xFF;
-            pitch = (func_150ADA20() % 61U) - 0x3F;
+            yaw = randomU32() & 0xFF;
+            pitch = (randomU32() % 61U) - 0x3F;
             yawPitchRadiusToVector(yaw, pitch, *arg2, &position);
             position.y *= *arg3;
             position.x += arg0[0];
             position.y += arg0[1];
             position.z += arg0[2];
-            rotation.x = func_150ADA68() * 360.0f;
-            rotation.y = func_150ADA68() * 360.0f;
-            rotation.z = func_150ADA68() * 360.0f;
+            rotation.x = randomUnitFloat() * 360.0f;
+            rotation.y = randomUnitFloat() * 360.0f;
+            rotation.z = randomUnitFloat() * 360.0f;
             yawPitchRadiusToVector(yaw, pitch,
-                           (func_150ADA68() * 1221.0f + 1806.0f) * 0.00999999978f,
+                           (randomUnitFloat() * 1221.0f + 1806.0f) * 0.00999999978f,
                            &velocity);
-            acceleration.x = (func_150ADA68() * 3140.0f + -1570.0f) * 0.00999999978f;
+            acceleration.x = (randomUnitFloat() * 3140.0f + -1570.0f) * 0.00999999978f;
             acceleration.y = 0.0f;
-            acceleration.z = (func_150ADA68() * 3140.0f + -1570.0f) * 0.00999999978f;
+            acceleration.z = (randomUnitFloat() * 3140.0f + -1570.0f) * 0.00999999978f;
             func_1518A3C0(&position, &rotation,
-                           (func_150ADA68() * 104.0f + 78.0f) * 0.001f,
+                           (randomUnitFloat() * 104.0f + 78.0f) * 0.001f,
                            &velocity, &acceleration,
-                           (func_150ADA68() * 633.0f + -1064.0f) * 0.001f,
-                           0.94253397f, 1, (func_150ADA20() % 51U) + 0x4B,
+                           (randomUnitFloat() * 633.0f + -1064.0f) * 0.001f,
+                           0.94253397f, 1, (randomU32() % 51U) + 0x4B,
                            0, 0, 0xFF, 1);
             count--;
         } while (count != 0);
@@ -99,7 +99,7 @@ void func_150B85C0(Vec3f *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
     descriptor.field8 = 0xE03;
     descriptor.flags = 0x200005;
     descriptor.field4 = 0;
-    descriptor.fieldA = (func_150ADA20() % 11U) + 0x23;
+    descriptor.fieldA = (randomU32() % 11U) + 0x23;
     descriptor.fieldC = 0;
     descriptor.field10 = 0;
     descriptor.color18[0] = 0xB0;
@@ -109,7 +109,7 @@ void func_150B85C0(Vec3f *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
     descriptor.color14[1] = 0xB;
     descriptor.color14[2] = 0x6A;
     descriptor.color14[3] = 0xFF;
-    descriptor.color18[3] = (func_150ADA20() % 51U) + 0x64;
+    descriptor.color18[3] = (randomU32() % 51U) + 0x64;
     descriptor.alpha = 0xFF;
     descriptor.field60 = 3;
     descriptor.field61 = 3;
@@ -123,8 +123,8 @@ void func_150B85C0(Vec3f *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
     descriptor.acceleration.y = 0.0f;
     descriptor.acceleration.z = 0.0f;
     descriptor.field54 = 0.0f;
-    first = (func_150ADA20() & 1) ? 0x40 : 0;
-    second = (func_150ADA20() & 1) ? 0x80 : 0;
+    first = (randomU32() & 1) ? 0x40 : 0;
+    second = (randomU32() & 1) ? 0x80 : 0;
     descriptor.field58 = second | 0xE01 | first | 0x8000 | 0x4000;
     descriptor.field62 = -1;
     descriptor.field63 = -1;
@@ -136,7 +136,6 @@ void func_150B85C0(Vec3f *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
     descriptor.field24 = D_8009FD88;
     func_15130374((s32)&descriptor, 1, 0, (u8)arg3, arg4);
 }
-f32 func_150ADA68(void);
 void *func_10022EC0(void *, const void *, u32);
 extern f32 D_8009FD8C;
 extern f32 D_8009FD90;
@@ -160,7 +159,7 @@ s32 func_150B879C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     descriptor.flags = 0x200005;
     descriptor.field4 = 0;
     extra = D_8009FD8C;
-    descriptor.fieldA = (func_150ADA20() & 0xF) + 0x19;
+    descriptor.fieldA = (randomU32() & 0xF) + 0x19;
     descriptor.fieldC = 0;
     descriptor.field10 = 0;
     descriptor.color18[0] = 0xB0;
@@ -170,11 +169,11 @@ s32 func_150B879C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     descriptor.color14[1] = 0xB;
     descriptor.color14[2] = 0x6A;
     descriptor.color14[3] = 0xFF;
-    descriptor.color18[3] = (func_150ADA20() % 71U) + 0x3C;
+    descriptor.color18[3] = (randomU32() % 71U) + 0x3C;
     descriptor.alpha = 0xFF;
     descriptor.field60 = 3;
     descriptor.field61 = 3;
-    descriptor.field28 = descriptor.field2C = (func_150ADA68() * D_8009FD90 + D_8009FD94) * D_8009FD98;
+    descriptor.field28 = descriptor.field2C = (randomUnitFloat() * D_8009FD90 + D_8009FD94) * D_8009FD98;
     descriptor.position.x = arg2;
     descriptor.position.y = arg3;
     descriptor.position.z = arg4;
@@ -182,12 +181,12 @@ s32 func_150B879C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     descriptor.velocity.y = 0.0f;
     descriptor.velocity.z = 0.0f;
     angle = arg8;
-    yawRadiusToXZOffset(angle, (func_150ADA68() * 154.0f + 205.0f) * D_8009FD9C,
+    yawRadiusToXZOffset(angle, (randomUnitFloat() * 154.0f + 205.0f) * D_8009FD9C,
                    &descriptor.acceleration.x, &descriptor.acceleration.z);
     descriptor.acceleration.y = 0.0f;
     descriptor.field54 = 0.0f;
-    first = (func_150ADA20() & 1) ? 0x40 : 0;
-    if (func_150ADA20() & 1) {
+    first = (randomU32() & 1) ? 0x40 : 0;
+    if (randomU32() & 1) {
         second = 0x80;
     } else {
         second = 0;

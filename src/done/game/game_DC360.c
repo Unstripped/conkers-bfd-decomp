@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_selected_particle_resource_groups.md
  */
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 typedef struct GameDC360Spawn {
     f32 x, y, z;
@@ -55,20 +55,20 @@ void func_150AEEB0(void *arg0, u8 arg1) {
         motion.field18 = 0x28;
         motion.alpha = 0xFF;
         do {
-            angle = func_150ADA20() & 0xFF;
-            pitch = -(func_150ADA20() % 21U + 0x28);
+            angle = randomU32() & 0xFF;
+            pitch = -(randomU32() % 21U + 0x28);
             sinPitch = byteAngleSin(pitch);
             cosPitch = byteAngleSin(pitch - 0x40);
             sinAngle = byteAngleSin(angle);
             cosAngle = byteAngleSin(angle - 0x40);
-            speed = func_150ADA68() * 5.0f + 10.0f;
+            speed = randomUnitFloat() * 5.0f + 10.0f;
             spawn.x = *(f32 *)((u8 *)arg0 + 0x14) + 100.0f * cosAngle;
-            spawn.y = *(f32 *)((u8 *)arg0 + 0x18) + 15.0f * func_150ADA68();
+            spawn.y = *(f32 *)((u8 *)arg0 + 0x18) + 15.0f * randomUnitFloat();
             spawn.z = *(f32 *)((u8 *)arg0 + 0x1C) + 100.0f * sinAngle;
-            spawn.kind = func_150ADA20() % 7U + 3;
-            spawn.lifetime = func_150ADA20() % 26U + 0x23;
-            motion.size = func_150ADA68() * 6.0f + 2.0f;
-            motion.scale = func_150ADA68() + 1.0f;
+            spawn.kind = randomU32() % 7U + 3;
+            spawn.lifetime = randomU32() % 26U + 0x23;
+            motion.size = randomUnitFloat() * 6.0f + 2.0f;
+            motion.scale = randomUnitFloat() + 1.0f;
             motion.vx = speed * sinPitch * cosAngle;
             motion.vy = -speed * cosPitch;
             motion.vz = speed * sinPitch * sinAngle;

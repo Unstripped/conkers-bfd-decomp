@@ -9,7 +9,7 @@
 void func_150C4AD8(void *arg0);
 
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 
 typedef struct { s32 values[4]; } GameF15D0Choices;
 extern GameF15D0Choices D_800A0340;
@@ -77,16 +77,16 @@ void func_150C4120(u8 *arg0, s16 arg1, u8 arg2, s32 arg3) {
         parentData = (GameF15D0State *)(result + 0x28);
         func_10022EC0(parentData, &state, 0x1C);
         choices = D_800A0340;
-        extra.phaseX = func_150ADA20() & 0xFF;
-        extra.phaseY = func_150ADA20() & 0xFF;
+        extra.phaseX = randomU32() & 0xFF;
+        extra.phaseY = randomU32() & 0xFF;
         packet.height = 700.0f;
         packet.width = 700.0f;
         extra.size = 700.0f;
-        extra.rateX = (func_150ADA20() % 6U) + 5;
-        extra.rateY = (func_150ADA20() % 6U) + 5;
-        extra.field08 = ((func_150ADA68() * 0.25f) + D_800A03AC) * extra.size;
-        extra.field0C = ((func_150ADA68() * 0.25f) + D_800A03B0) * extra.size;
-        packet.colors[9] = *(choices.values + (func_150ADA20() & 3));
+        extra.rateX = (randomU32() % 6U) + 5;
+        extra.rateY = (randomU32() % 6U) + 5;
+        extra.field08 = ((randomUnitFloat() * 0.25f) + D_800A03AC) * extra.size;
+        extra.field0C = ((randomUnitFloat() * 0.25f) + D_800A03B0) * extra.size;
+        packet.colors[9] = *(choices.values + (randomU32() & 3));
         packet.kind = 0x2203;
         packet.flags = 0x200005;
         packet.field04 = 0;
@@ -107,8 +107,8 @@ void func_150C4120(u8 *arg0, s16 arg1, u8 arg2, s32 arg3) {
         packet.field22 = 1;
         packet.field54 = 0.0f;
         packet.size = 1.0f;
-        packet.flags58 = ((func_150ADA20() & 1) ? 0x40 : 0) |
-            ((func_150ADA20() & 1) ? 0x80 : 0) | 0x4000 | 0x8000;
+        packet.flags58 = ((randomU32() & 1) ? 0x40 : 0) |
+            ((randomU32() & 1) ? 0x80 : 0) | 0x4000 | 0x8000;
         packet.life = 0x12C;
         packet.field1E = 1;
         packet.field20 = 0xFF;
@@ -227,23 +227,23 @@ void func_150C44A4(u8 *arg0) {
         enabled = 0;
     }
     if (enabled) {
-        state->field08 += (0.12900001f + func_150ADA68() * 0.117000006f) * frameDelta;
+        state->field08 += (0.12900001f + randomUnitFloat() * 0.117000006f) * frameDelta;
         while (state->field08 > 1.0f) {
             func_151C36D8(&pos, arg0[0xC], arg0[1]);
             state->field08 -= 1.0f;
         }
     }
-    state->field10 += (0.13000001f + func_150ADA68() * 0.2f) * frameDelta;
+    state->field10 += (0.13000001f + randomUnitFloat() * 0.2f) * frameDelta;
     if (state->field10 > 1.0f) {
         if (func_1515C0F8((struct Game1890A0State *)owner, (u8 **)&wind) == 0) {
             wind = &D_800A5480;
         }
         do {
-            yawPitchRadiusToVector(func_150ADA20() & 0xFF, (func_150ADA20() % 25U) - 0x40, func_150ADA68() * 2.5970001f + 4.8700004f, &vel);
+            yawPitchRadiusToVector(randomU32() & 0xFF, (randomU32() % 25U) - 0x40, randomUnitFloat() * 2.5970001f + 4.8700004f, &vel);
             vel.x -= wind->x * 0.6f;
             vel.z -= wind->z * 0.6f;
-            func_151D9014(&pos.x, &vel.x, 0xC, func_150ADA68() * 0.25800002f + (-0.60800004f), (func_150ADA20() % 41U) + 0x3C, (func_150ADA20() % 56U) + 0xC8,
-                          func_150ADA68() * 160.0f + 121.0f, func_150ADA68() < 0.70000005f, 1.0f, 1.0f, 0, surface, 1, 1, arg0[0xC], arg0[1]);
+            func_151D9014(&pos.x, &vel.x, 0xC, randomUnitFloat() * 0.25800002f + (-0.60800004f), (randomU32() % 41U) + 0x3C, (randomU32() % 56U) + 0xC8,
+                          randomUnitFloat() * 160.0f + 121.0f, randomUnitFloat() < 0.70000005f, 1.0f, 1.0f, 0, surface, 1, 1, arg0[0xC], arg0[1]);
             state->field10 -= 1.0f;
         } while (state->field10 > 1.0f);
     }

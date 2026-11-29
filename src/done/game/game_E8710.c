@@ -97,7 +97,7 @@ typedef struct GameE8710Packet {
     u8 unknown76[6];
 } GameE8710Packet;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 
 extern const f32 D_8009FE7C;
@@ -127,21 +127,21 @@ s32 func_150BB498(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field2C = arg3;
     packet.field30 = arg4;
     packet.field4 = D_8009FE7C;
-    spBE = (func_150ADA20() % 13U) - 0x34;
+    spBE = (randomU32() % 13U) - 0x34;
     spB0 = byteAngleSin((u8)(spBE - 0x40));
     spAC = byteAngleSin((u8) spBE);
-    temp_fv1 = (func_150ADA68() * 9.0f) + 3.0f;
+    temp_fv1 = (randomUnitFloat() * 9.0f) + 3.0f;
     temp_fa0 = temp_fv1 * spAC;
     packet.field34 = temp_fa0 * spB8;
     packet.field38 = -temp_fv1 * spB0;
     packet.field3C = temp_fa0 * spB4;
-    packet.field40 = func_150ADA68() * 50.0f + -25.0f;
+    packet.field40 = randomUnitFloat() * 50.0f + -25.0f;
     packet.field44 = 0.0f;
-    packet.field48 = (func_150ADA68() * 50.0f) + -25.0f;
-    packet.field54 = (func_150ADA20() % 68U) + 0x26;
-    packet.field4C = func_150ADA68() * D_8009FE80 + D_8009FE84;
+    packet.field48 = (randomUnitFloat() * 50.0f) + -25.0f;
+    packet.field54 = (randomU32() % 68U) + 0x26;
+    packet.field4C = randomUnitFloat() * D_8009FE80 + D_8009FE84;
     packet.field0 = 1.0f;
-    temp_fv1 = (func_150ADA68() * D_8009FE88) + D_8009FE8C;
+    temp_fv1 = (randomUnitFloat() * D_8009FE88) + D_8009FE8C;
     packet.field56 = 0x1F;
     packet.field58 = 0;
     packet.field5C = 0;

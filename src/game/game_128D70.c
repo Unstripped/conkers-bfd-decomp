@@ -129,7 +129,7 @@ void func_150FC438(Game128D70Actor *arg0, Game128D70Actor *arg1, u8 arg2, u8 arg
         }
     }
 }
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void func_150FB8C0(void *, s32, f32, s32, s32, s32);
 void *func_151D8868(s8 *, s32, u8, s32);
 extern f32 frameDelta;
@@ -165,20 +165,20 @@ void func_150FC614(u8 *arg0) {
                     *(s16 *)(state + 0x1AA) += 1;
                 }
             }
-            owner->value += 4.0f + func_150ADA68() * 4.0f;
+            owner->value += 4.0f + randomUnitFloat() * 4.0f;
         } while (owner->value < 0.0f);
     }
     if (owner->player != -1) {
         owner->field14 -= frameTicks;
         if (owner->field14 < 0) {
             event[0] = 1;
-            func_150ADA20();
+            randomU32();
             *(s16 *)&event[2] = 0x1E;
             event[5] = 1 << owner->player;
-            event[4] = (func_150ADA20() % 6U) + 3;
+            event[4] = (randomU32() % 6U) + 3;
             event[6] = -1;
             func_151D8868(event, 0, arg0[0xC], arg0[1]);
-            func_150ADA20();
+            randomU32();
             owner->field14 = 0xFA;
         }
     }

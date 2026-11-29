@@ -180,7 +180,7 @@ void func_1514143C(void *arg0) {
         m->unk44->unk8 = a->unk3C;
     }
 }
-f32 func_150ADA68();                                /* extern */
+f32 randomUnitFloat();                                /* extern */
 extern f32 frameDelta;
 
 s32 func_15141478(u8 *arg0) {
@@ -191,11 +191,11 @@ s32 func_15141478(u8 *arg0) {
 
     range->timer -= frameDelta;
     if (range->timer < 0.0f) {
-        range->timer = func_150ADA68() * range->period;
-        if (func_150ADA20() & 3) {
-            range->target = func_150ADA68() * (range->base - range->low) + range->low;
+        range->timer = randomUnitFloat() * range->period;
+        if (randomU32() & 3) {
+            range->target = randomUnitFloat() * (range->base - range->low) + range->low;
         } else {
-            range->target = func_150ADA68() * (range->high - range->base) + range->base;
+            range->target = randomUnitFloat() * (range->high - range->base) + range->base;
         }
     }
     out->value = out->value + (range->target - out->value) * range->rate;

@@ -63,7 +63,7 @@ s32 func_15011D60(void *arg0) {
 
     func_100226F0(&state, sizeof(state));
     state.unk8 = 0;
-    state.randomValue = (func_150ADA20() % 121U) + 0x12C;
+    state.randomValue = (randomU32() % 121U) + 0x12C;
     state.owner = arg0;
     state.index = ((s32 *)arg0)[7];
     if (state.index >= 4) {

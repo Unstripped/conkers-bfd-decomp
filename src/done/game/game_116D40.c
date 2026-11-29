@@ -54,7 +54,7 @@ typedef struct Game116D40Flash {
     u8 pad5[3];
 } Game116D40Flash;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_15130374(s32, u8, s32, u8, s32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
@@ -67,11 +67,11 @@ void func_150E9890(void *arg0, void *arg1, f32 arg2, u8 arg3, s32 arg4) {
     Vec3i pos;
     s32 i;
 
-    spawn.field1E = spawn.field22 = spawn.fieldA = (func_150ADA20() % 31U) + 20;
+    spawn.field1E = spawn.field22 = spawn.fieldA = (randomU32() % 31U) + 20;
     spawn.field20 = 0xFF / spawn.field22;
     spawn.colors14[7] = 0xFF;
-    spawn.field28 = spawn.field2C = (func_150ADA68() * 608.0f + 808.0f) * arg2;
-    spawn.field24 = (func_150ADA68() * 18.0f + 1016.0f) * 0.001f;
+    spawn.field28 = spawn.field2C = (randomUnitFloat() * 608.0f + 808.0f) * arg2;
+    spawn.field24 = (randomUnitFloat() * 18.0f + 1016.0f) * 0.001f;
     spawn.field1D = 0x16;
     spawn.field8 = 0x2001;
     spawn.field0 = 0x200005;
@@ -88,10 +88,10 @@ void func_150E9890(void *arg0, void *arg1, f32 arg2, u8 arg3, s32 arg4) {
     spawn.field3C.x = 0.0f;
     spawn.field3C.y = 0.0f;
     spawn.field3C.z = 0.0f;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         spawn.field58 |= 0x40;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         spawn.field58 |= 0x80;
     }
     spawn.colors14[4] = 0xFF;
@@ -104,7 +104,7 @@ void func_150E9890(void *arg0, void *arg1, f32 arg2, u8 arg3, s32 arg4) {
     spawn.field48 = *(Vec3f *)arg1;
     spawn.field54 = 0.0f;
     func_15130374((s32)&spawn, 0, 0, arg3, arg4);
-    i = (func_150ADA20() & 7) + 5;
+    i = (randomU32() & 7) + 5;
     burst.flags = 0x21E8;
     burst.kind = 0x1B;
     burst.first = 0.0f;
@@ -133,24 +133,24 @@ void func_150E9890(void *arg0, void *arg1, f32 arg2, u8 arg3, s32 arg4) {
     burst.second = 0.2f;
     for (; i > 0; i--) {
         burst.position = *(Vec3f *)arg0;
-        burst.life = (func_150ADA20() % 41U) + 29;
-        burst.colors[0] = (func_150ADA20() % 76U) + 180;
-        yawPitchRadiusToVector((s16)(func_150ADA20() & 0xFF), (s16)-(func_150ADA20() % 65U),
-                      (func_150ADA68() * 2031.0f + 1641.0f) * 0.01f, &burst.velocity);
-        burst.width = burst.height = (func_150ADA68() * 3047.0f + 1016.0f) * 0.0001f * arg2;
-        burst.scalar4C = (func_150ADA68() * 99.0f + -206.0f) * 0.01f;
-        burst.acceleration.x = func_150ADA68() * 101.0f + -49.0f;
-        burst.acceleration.z = func_150ADA68() * 101.0f + -49.0f;
+        burst.life = (randomU32() % 41U) + 29;
+        burst.colors[0] = (randomU32() % 76U) + 180;
+        yawPitchRadiusToVector((s16)(randomU32() & 0xFF), (s16)-(randomU32() % 65U),
+                      (randomUnitFloat() * 2031.0f + 1641.0f) * 0.01f, &burst.velocity);
+        burst.width = burst.height = (randomUnitFloat() * 3047.0f + 1016.0f) * 0.0001f * arg2;
+        burst.scalar4C = (randomUnitFloat() * 99.0f + -206.0f) * 0.01f;
+        burst.acceleration.x = randomUnitFloat() * 101.0f + -49.0f;
+        burst.acceleration.z = randomUnitFloat() * 101.0f + -49.0f;
         func_15132A4C(&burst, 3, 0xFF, 0, arg3, arg4);
     }
     flash.field0 = 3;
     flash.field1 = -1;
-    flash.field2 = (func_150ADA20() % 13U) + 8;
+    flash.field2 = (randomU32() % 13U) + 8;
     flash.field4 = 0;
     pos.x = ((Vec3f *)arg0)->x;
     pos.y = ((Vec3f *)arg0)->y;
     pos.z = ((Vec3f *)arg0)->z;
-    lightEffectCreate(&flash, &pos, (func_150ADA20() % 31U) + 70, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg3, arg4);
+    lightEffectCreate(&flash, &pos, (randomU32() % 31U) + 70, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg3, arg4);
 }
 typedef struct Game116D40EmitterState {
     s32 target;
@@ -161,7 +161,6 @@ typedef struct Game116D40EmitterState {
     f32 accumulator;
 } Game116D40EmitterState;
 
-f32 func_150ADA68(void);
 void func_1514470C(s32, void *);
 void func_150E9890(void *, void *, f32, u8, s32);
 extern f32 frameDelta;
@@ -175,16 +174,16 @@ void func_150E9E34(u8 *arg0) {
     u32 second;
 
     state = (Game116D40EmitterState *)(arg0 + 0x28);
-    state->accumulator += (state->base + func_150ADA68() * state->range) * frameDelta;
+    state->accumulator += (state->base + randomUnitFloat() * state->range) * frameDelta;
     if (state->accumulator > 1.0f) {
         do {
-            value = func_150ADA68() * state->spread + state->offset;
+            value = randomUnitFloat() * state->spread + state->offset;
             func_1514470C(state->target, &sp80);
-            first = func_150ADA20();
-            second = func_150ADA20();
+            first = randomU32();
+            second = randomU32();
             yawPitchRadiusToVector((s16)(first & 0xFF),
                            (s16)(0x40 - (second % 129U)),
-                           func_150ADA68() * 600.0f * 0.01f,
+                           randomUnitFloat() * 600.0f * 0.01f,
                            &sp74);
             func_150E9890(&sp80, &sp74, value, arg0[0xC], arg0[1]);
             state->accumulator -= 1.0f;

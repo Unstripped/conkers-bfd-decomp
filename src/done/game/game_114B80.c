@@ -24,7 +24,7 @@ typedef struct Game114B80Rectangle {
     f32 scaleX, scaleY, offsetX, offsetY;
 } Game114B80Rectangle;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern Game114B80Choices D_80088A68, D_80088A74;
 
 void func_150E76D0(f32 arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4,
@@ -33,7 +33,7 @@ void func_150E76D0(f32 arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4,
     Game114B80Rectangle rectangle;
     u8 selector;
 
-    random = func_150ADA20();
+    random = randomU32();
     selector = random & 3;
     rectangle.height = arg0;
     rectangle.width = arg0;
@@ -65,8 +65,8 @@ void func_150E76D0(f32 arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4,
     case 1: {
         Game114B80Choices horizontal = D_80088A68;
 
-        rectangle.kind = horizontal.value[func_150ADA20() % 3U];
-        rectangle.y = func_150ADA68() * 160.0f + -80.0f;
+        rectangle.kind = horizontal.value[randomU32() % 3U];
+        rectangle.y = randomUnitFloat() * 160.0f + -80.0f;
         switch (selector) {
         case 0:
             rectangle.flags |= 2;
@@ -81,8 +81,8 @@ void func_150E76D0(f32 arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4,
     case 3: {
         Game114B80Choices vertical = D_80088A74;
 
-        rectangle.kind = vertical.value[func_150ADA20() % 3U];
-        rectangle.x = func_150ADA68() * 260.0f + -130.0f;
+        rectangle.kind = vertical.value[randomU32() % 3U];
+        rectangle.x = randomUnitFloat() * 260.0f + -130.0f;
         switch (selector) {
         case 2:
             rectangle.flags |= 4;
@@ -111,7 +111,6 @@ typedef struct Game114B80CurveHeader {
 } Game114B80CurveHeader;
 
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
 void func_1512D748(void *, s32, s32);
 f32 func_15142A80(f32);
 f32 func_15142AC0(f32);
@@ -137,7 +136,7 @@ void *func_150E7994(s16 arg0, f32 arg1, u8 arg2, s32 arg3) {
     }
     func_1512D748((void *)(D_800BE9E8 * 0x9A0 + cameras), 0, 1);
     cue.kind = 1;
-    cue.duration = func_150ADA20() % 11U + 0x1E;
+    cue.duration = randomU32() % 11U + 0x1E;
     cue.field4 = 8;
     cue.field6 = -1;
     cue.field5 = 1;
@@ -150,13 +149,13 @@ void *func_150E7994(s16 arg0, f32 arg1, u8 arg2, s32 arg3) {
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x28, &header, 0xC);
         points[0][0] = -146.0f;
-        points[0][1] = func_150ADA68() * 160.0f - 80.0f;
+        points[0][1] = randomUnitFloat() * 160.0f - 80.0f;
         points[1][0] = -50.0f;
-        points[1][1] = func_150ADA68() * 160.0f - 80.0f;
+        points[1][1] = randomUnitFloat() * 160.0f - 80.0f;
         points[2][0] = 50.0f;
-        points[2][1] = func_150ADA68() * 160.0f - 80.0f;
+        points[2][1] = randomUnitFloat() * 160.0f - 80.0f;
         points[3][0] = 146.0f;
-        points[3][1] = func_150ADA68() * 160.0f - 80.0f;
+        points[3][1] = randomUnitFloat() * 160.0f - 80.0f;
         t = -1.0f;
         dst = (f32 *)((u8 *)result + 0x38);
         for (i = 0; i < arg0; i++) {
@@ -210,13 +209,13 @@ void func_150E7C9C(Game114B80PointEffect *arg0) {
     while ((queue->pending > 1.0f) && (queue->index != queue->count)) {
         point[0] = queue->points[queue->index * 2];
         point[1] = queue->points[queue->index * 2 + 1];
-        fraction = func_150ADA68();
-        flip2 = (func_150ADA20() & 1) ? 4 : 0;
-        flip1 = (func_150ADA20() & 1) ? 2 : 0;
+        fraction = randomUnitFloat();
+        flip2 = (randomU32() & 1) ? 4 : 0;
+        flip1 = (randomU32() & 1) ? 2 : 0;
         flags = flip1 | flip2;
         func_150E75A0(point, fraction * 12.0f + 30.0f, 0x12C,
                       flags,
-                      (u8)(u32)(func_150ADA68() * 25.0f + 100.0f),
+                      (u8)(u32)(randomUnitFloat() * 25.0f + 100.0f),
                       0xFF, 1, 0xFF, 0, 0, arg0->mode, arg0->group);
         func_10010F30(0x360, 0x7FFF, (u32)(point[0] * 0.43150684f + 64.0f) & 0xFF, 0, 0);
         queue->pending -= 1.0f;
@@ -276,8 +275,8 @@ void *func_150E7FEC(f32 arg0, u8 arg1, s32 arg2, f32 *arg3, s16 arg4, u8 arg5, u
         alphaMode = 0;
         alpha = 0;
     }
-    result = func_1513C650((s32)&local, 0, 0, arg2, arg3[0], arg3[1], arg3[2], arg0, arg0, func_150ADA20() & 0xFF,
-                           (func_150ADA20() & 1) + ((func_150ADA20() & 1) * 2), alphaMode, alpha, 0, arg10, arg11);
+    result = func_1513C650((s32)&local, 0, 0, arg2, arg3[0], arg3[1], arg3[2], arg0, arg0, randomU32() & 0xFF,
+                           (randomU32() & 1) + ((randomU32() & 1) * 2), alphaMode, alpha, 0, arg10, arg11);
     return result;
 }
 
@@ -340,7 +339,7 @@ void func_150E81A8(u8 arg0, u8 arg1, s32 arg2) {
         effect.field48 = D_800A1364;
         func_1514FCE8(&effect.field00, arg1, arg2);
         event.field0 = 1;
-        event.field2 = ((u32)func_150ADA20() % 11U) + 0x1E;
+        event.field2 = ((u32)randomU32() % 11U) + 0x1E;
         event.field4 = 8;
         event.field6 = -1;
         event.field5 = 1;
@@ -401,7 +400,7 @@ void func_150E8470(void *arg0) {
     GameE8470State *state;
 
     state = (GameE8470State *)((u8 *)arg0 + 0x28);
-    state->pending += (D_800A1368 + func_150ADA68() * D_800A136C) * frameDelta;
+    state->pending += (D_800A1368 + randomUnitFloat() * D_800A136C) * frameDelta;
     if (state->pending > 1.0f) {
         f32 speedScale;
         packet.field1D = 0x6C;
@@ -440,19 +439,19 @@ void func_150E8470(void *arg0) {
         packet.y4C = 0.0f;
         packet.z50 = 0.0f;
         do {
-            extension.field2 = (u32)func_150ADA20() % 5U + 4;
-            extension.field3 = (u32)func_150ADA20() % 5U + 4;
-            extension.field4 = func_150ADA68() * 13.0f;
-            extension.field8 = func_150ADA68() * 13.0f;
-            packet.field54 = (func_150ADA68() * 40.0f + 68.0f) * speedScale;
+            extension.field2 = (u32)randomU32() % 5U + 4;
+            extension.field3 = (u32)randomU32() % 5U + 4;
+            extension.field4 = randomUnitFloat() * 13.0f;
+            extension.field8 = randomUnitFloat() * 13.0f;
+            packet.field54 = (randomUnitFloat() * 40.0f + 68.0f) * speedScale;
             packet.flags &= ~0xC0;
-            firstFlip = (func_150ADA20() & 1) ? 0x80 : 0;
-            if (func_150ADA20() & 1) secondFlip = 0x40;
+            firstFlip = (randomU32() & 1) ? 0x80 : 0;
+            if (randomU32() & 1) secondFlip = 0x40;
             else secondFlip = 0;
             packet.flags = (u32)packet.flags | (u32)(secondFlip | firstFlip);
-            packet.field1B = (u32)func_150ADA20() % 156U + 0x64;
-            packet.field0A = (u32)func_150ADA20() % 34U + 0x8D;
-            packet.scaleY = packet.scaleX = func_150ADA68() * 71.0f + 80.0f;
+            packet.field1B = (u32)randomU32() % 156U + 0x64;
+            packet.field0A = (u32)randomU32() % 34U + 0x8D;
+            packet.scaleY = packet.scaleX = randomUnitFloat() * 71.0f + 80.0f;
             result = func_15130280(&packet, 1, NULL, 0xC, *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));
             if (result != NULL) func_10022EC0((u8 *)result + 0xA8, &extension, 0xC);
             state->pending -= 1.0f;

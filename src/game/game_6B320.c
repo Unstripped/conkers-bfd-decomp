@@ -401,7 +401,7 @@ void func_1503EB78(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
     sp50[2] = arg1;
     sp50[1] = arg2 * D_80098920;
     do {
-        arg3 = func_150ADA20();
+        arg3 = randomU32();
         arg1 = *var_s1;
         arg2 = *(f32 *)(var_s0 + 0x48);
         var_s1++;
@@ -413,7 +413,7 @@ void func_1503EB78(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
     var_s2 = 0;
     var_s0 = arg0;
     do {
-        arg3 = func_150ADA20();
+        arg3 = randomU32();
         var_s2 += 1;
         var_s0 += 4;
         *(f32 *)(var_s0 + 0x50) =
@@ -516,7 +516,7 @@ void func_1503EFC4(s32 actorIndex) {
     count = D_80098914[slot->type];
     for (i = 0; i < count; i++) {
         slot->bones[i].velocityY =
-            (f32)((s32)(func_150ADA20() % 20U) - 5);
+            (f32)((s32)(randomU32() % 20U) - 5);
     }
 }
 /* Call context: func_1503EB78: unique active project prototype */

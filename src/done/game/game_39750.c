@@ -87,7 +87,7 @@ void func_1500C2F0(void *arg0, f32 arg1) {
             func_15008340(arg0, &particle.position.x, &particle.position.z, &high, &low);
             range = high - low;
             ticks = func_10024770();
-            y = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * (range * 0.5f) + (low + range * 0.25f);
+            y = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * (range * 0.5f) + (low + range * 0.25f);
             particle.motion[1] = y;
             {
                 f32 above = fabsf(y - high);
@@ -98,31 +98,31 @@ void func_1500C2F0(void *arg0, f32 arg1) {
                 below = fabsf(y - low);
                 dist = (below < above) ? below : above;
                 ticks = func_10024770();
-                particle.motion[6] = ((f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.75f + 0.25f) * dist;
+                particle.motion[6] = ((f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.75f + 0.25f) * dist;
             }
             ticks = func_10024770();
-            particle.motion[0] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 2.0f * 3.1415927f;
+            particle.motion[0] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 2.0f * 3.1415927f;
             ticks = func_10024770();
-            particle.motion[2] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.013f + 0.0050000004f;
+            particle.motion[2] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.013f + 0.0050000004f;
             ticks = func_10024770();
-            particle.scale[4] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
+            particle.scale[4] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
             ticks = func_10024770();
-            particle.scale[5] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
+            particle.scale[5] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
             ticks = func_10024770();
-            particle.scale[6] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
+            particle.scale[6] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
             ticks = func_10024770();
-            particle.motion[3] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
+            particle.motion[3] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
             ticks = func_10024770();
-            particle.motion[5] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
+            particle.motion[5] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
             ticks = func_10024770();
-            particle.resource = resources[(func_150ADA20() * ticks) % 9];
+            particle.resource = resources[(randomU32() * ticks) % 9];
             if (particle.resource == 0x4B || particle.resource == 0x48 || particle.resource == 0x4E ||
                 particle.resource == 0x4F || particle.resource == 0x50 || particle.resource == 0x51) {
                 ticks = func_10024770();
-                particle.scale[3] = particle.scale[2] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.25f + 0.5f;
+                particle.scale[3] = particle.scale[2] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.25f + 0.5f;
             } else {
                 ticks = func_10024770();
-                particle.scale[3] = particle.scale[2] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.25f + 1.0f;
+                particle.scale[3] = particle.scale[2] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.25f + 1.0f;
             }
             func_1510F800(0);
             particle.surface = func_1510FD20((s32)particle.position.x, (s32)particle.position.z);
@@ -159,7 +159,7 @@ void *func_10022EC0(void *, const void *, u32);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern u8 defaultVertexColors[];
 
-#define RANDF() ((f32)((func_10024770() * func_150ADA20()) & 0xFFFF) * inv)
+#define RANDF() ((f32)((func_10024770() * randomU32()) & 0xFFFF) * inv)
 
 typedef struct Game39750Spark {
     s32 flags0;
@@ -259,7 +259,7 @@ void func_1500C8D0(void *arg0, f32 arg1) {
                     u32 bit40;
 
                     size = RANDF() * 350.0f + 50.0f;
-                    if (func_150ADA20() & 1) {
+                    if (randomU32() & 1) {
                         packet.byte1D = 0x58;
                         packet.sizeY = size;
                         packet.sizeX = size;
@@ -270,13 +270,13 @@ void func_1500C8D0(void *arg0, f32 arg1) {
                         packet.sizeX = size * 0.7f;
                         extra.size = size * 0.7f;
                     }
-                    packet.alpha = (func_10024770() * func_150ADA20()) % 101 + 50;
-                    extra.bytes4[2] = ((func_10024770() * func_150ADA20()) & 3) + 2;
-                    extra.bytes4[3] = ((func_10024770() * func_150ADA20()) & 3) + 2;
+                    packet.alpha = (func_10024770() * randomU32()) % 101 + 50;
+                    extra.bytes4[2] = ((func_10024770() * randomU32()) & 3) + 2;
+                    extra.bytes4[3] = ((func_10024770() * randomU32()) & 3) + 2;
                     extra.rangeX = (RANDF() * 0.25f + 0.2f) * extra.size;
                     extra.rangeZ = (RANDF() * 0.25f + 0.2f) * extra.size;
-                    bit40 = (func_150ADA20() & 1) ? 0x40 : 0;
-                    packet.flags = bit40 | ((func_150ADA20() & 1) ? 0x80 : 0) | 0x4000 | 0x8000 | 0x10000 | 0x20000;
+                    bit40 = (randomU32() & 1) ? 0x40 : 0;
+                    packet.flags = bit40 | ((randomU32() & 1) ? 0x80 : 0) | 0x4000 | 0x8000 | 0x10000 | 0x20000;
                     func_15008340(arg0, &packet.position.x, &packet.position.z, &top, &bottom);
                     range = top - bottom;
                     y = RANDF() * (range * 0.5f) + (bottom + range * 0.25f);
@@ -360,7 +360,7 @@ void func_1500CE4C(void *arg0, f32 arg1) {
             effect.rot[0] = RANDF() * 360.0f;
             effect.rot[1] = RANDF() * 360.0f;
             effect.rot[2] = RANDF() * 360.0f;
-            effect.field44 = (func_10024770() * func_150ADA20()) % 156 + 100;
+            effect.field44 = (func_10024770() * randomU32()) % 156 + 100;
             func_1510F800(0);
             effect.field48 = func_1510FD20(effect.pos[0], effect.pos[2]);
             result = func_1513D2F0(&effect, defaultVertexColors, 0x23, 0, 0, 0x1E, 0, 3, 0xFF, 0x1C, 0xFF, 1);
@@ -411,7 +411,7 @@ void func_1500D3AC(void *arg0, f32 arg1) {
             func_15008340(arg0, &particle.position.x, &particle.position.z, &high, &low);
             range = high - low;
             ticks = func_10024770();
-            y = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * (range * 0.5f) + (low + range * 0.25f);
+            y = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * (range * 0.5f) + (low + range * 0.25f);
             particle.motion[1] = y;
             {
                 f32 above = fabsf(y - high);
@@ -422,24 +422,24 @@ void func_1500D3AC(void *arg0, f32 arg1) {
                 below = fabsf(y - low);
                 dist = (below < above) ? below : above;
                 ticks = func_10024770();
-                particle.motion[6] = ((f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.75f + 0.25f) * dist;
+                particle.motion[6] = ((f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.75f + 0.25f) * dist;
             }
             ticks = func_10024770();
-            particle.motion[0] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 2.0f * 3.1415927f;
+            particle.motion[0] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 2.0f * 3.1415927f;
             ticks = func_10024770();
-            particle.motion[2] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.013f + 0.0050000004f;
+            particle.motion[2] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.013f + 0.0050000004f;
             ticks = func_10024770();
-            particle.scale[4] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
+            particle.scale[4] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
             ticks = func_10024770();
-            particle.scale[5] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
+            particle.scale[5] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
             ticks = func_10024770();
-            particle.scale[6] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
+            particle.scale[6] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
             ticks = func_10024770();
-            particle.motion[3] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
+            particle.motion[3] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
             ticks = func_10024770();
-            particle.motion[5] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
+            particle.motion[5] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
             ticks = func_10024770();
-            particle.scale[3] = particle.scale[2] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.25f + 1.0f;
+            particle.scale[3] = particle.scale[2] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.25f + 1.0f;
             func_1510F800(0);
             particle.surface = func_1510FD20((s32)particle.position.x, (s32)particle.position.z);
             func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 1);
@@ -487,7 +487,7 @@ void func_1500D8C8(void *arg0, f32 arg1) {
             func_15008340(arg0, &particle.position.x, &particle.position.z, &high, &low);
             range = high - low;
             ticks = func_10024770();
-            y = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * (range * 0.5f) + (low + range * 0.25f);
+            y = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * (range * 0.5f) + (low + range * 0.25f);
             particle.motion[1] = y;
             {
                 f32 above = fabsf(y - high);
@@ -498,26 +498,26 @@ void func_1500D8C8(void *arg0, f32 arg1) {
                 below = fabsf(y - low);
                 dist = (below < above) ? below : above;
                 ticks = func_10024770();
-                particle.motion[6] = ((f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.75f + 0.25f) * dist;
+                particle.motion[6] = ((f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.75f + 0.25f) * dist;
             }
             ticks = func_10024770();
-            particle.motion[0] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 2.0f * 3.1415927f;
+            particle.motion[0] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 2.0f * 3.1415927f;
             ticks = func_10024770();
-            particle.motion[2] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.013f + 0.0050000004f;
+            particle.motion[2] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.013f + 0.0050000004f;
             ticks = func_10024770();
-            particle.scale[4] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
+            particle.scale[4] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
             ticks = func_10024770();
-            particle.scale[5] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
+            particle.scale[5] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
             ticks = func_10024770();
-            particle.scale[6] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
+            particle.scale[6] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 360.0f;
             ticks = func_10024770();
-            particle.motion[3] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
+            particle.motion[3] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
             ticks = func_10024770();
-            particle.motion[5] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
+            particle.motion[5] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 1.6f;
             ticks = func_10024770();
-            particle.resource = resources[(func_150ADA20() * ticks) % 14];
+            particle.resource = resources[(randomU32() * ticks) % 14];
             ticks = func_10024770();
-            particle.scale[3] = (f32)((func_150ADA20() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.25f + 0.5f;
+            particle.scale[3] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.25f + 0.5f;
             particle.scale[2] = particle.scale[3];
             if (particle.resource == 0x39) {
                 particle.scale[2] *= 0.35f;
@@ -530,7 +530,7 @@ void func_1500D8C8(void *arg0, f32 arg1) {
         } while (count > 1.0f);
     }
 }
-#define RANDF_LIT() ((f32)((func_10024770() * func_150ADA20()) & 0xFFFF) * 1.5259022e-05f)
+#define RANDF_LIT() ((f32)((func_10024770() * randomU32()) & 0xFFFF) * 1.5259022e-05f)
 
 void func_1500DE88(void *arg0, f32 arg1) {
     f32 count;
@@ -590,15 +590,15 @@ void func_1500DE88(void *arg0, f32 arg1) {
                     packet.sizeY = size;
                     packet.sizeX = size;
                     extra.size = size;
-                    packet.alpha = (func_10024770() * func_150ADA20()) % 71 + 50;
-                    extra.bytes4[2] = (func_10024770() * func_150ADA20()) % 3;
-                    extra.bytes4[3] = (func_10024770() * func_150ADA20()) % 3;
+                    packet.alpha = (func_10024770() * randomU32()) % 71 + 50;
+                    extra.bytes4[2] = (func_10024770() * randomU32()) % 3;
+                    extra.bytes4[3] = (func_10024770() * randomU32()) % 3;
                     extra.rangeX = (RANDF_LIT() * 0.15f + 0.3f) * extra.size;
                     extra.rangeZ = (RANDF_LIT() * 0.15f + 0.3f) * extra.size;
-                    bit40 = (func_150ADA20() & 1) ? 0x40 : 0;
-                    packet.flags = bit40 | ((func_150ADA20() & 1) ? 0x80 : 0) | 0x4000 | 0x8000 | 0x20000 | 0x800000;
-                    packet.bytes18[0] = (func_10024770() * func_150ADA20()) % 56 + 80;
-                    packet.bytes14[0] = (func_10024770() * func_150ADA20()) % 46 + 180;
+                    bit40 = (randomU32() & 1) ? 0x40 : 0;
+                    packet.flags = bit40 | ((randomU32() & 1) ? 0x80 : 0) | 0x4000 | 0x8000 | 0x20000 | 0x800000;
+                    packet.bytes18[0] = (func_10024770() * randomU32()) % 56 + 80;
+                    packet.bytes14[0] = (func_10024770() * randomU32()) % 46 + 180;
                     func_15008340(arg0, &packet.position.x, &packet.position.z, &top, &bottom);
                     range = top - bottom;
                     y = RANDF_LIT() * (range * 0.5f) + (bottom + range * 0.25f);

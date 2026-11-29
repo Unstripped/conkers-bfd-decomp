@@ -1021,7 +1021,7 @@ Gfx *func_151EDBDC(Gfx *arg0, Game1ED90CObject *arg1,
     { Gfx *command = arg0++; command->words.w0 = 0xDB060004; command->words.w1 = (u32)arg1->field1C; }
     if ((s32)arg1 == D_80090058) {
         if (--arg1->flags == 0) {
-            arg1->flags = (func_150ADA20() & 0x7F) + 15;
+            arg1->flags = (randomU32() & 0x7F) + 15;
         }
         if (arg1->flags < 7) resource = (s32)D_507;
         else resource = (s32)D_508;

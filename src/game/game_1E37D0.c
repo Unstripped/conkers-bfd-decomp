@@ -506,7 +506,7 @@ typedef struct Game1E37D0ParticleSpawn {
     u8 pad66[0xA];
 } Game1E37D0ParticleSpawn;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800AA47C;
 
 void func_151B7144(u8 *arg0, u8 arg1, s32 arg2) {
@@ -522,12 +522,12 @@ void func_151B7144(u8 *arg0, u8 arg1, s32 arg2) {
     spawn.zero10 = 0;
     spawn.width = 0x12;
     spawn.height = 0xE;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         firstFlag = 0x40;
     } else {
         firstFlag = 0;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         secondFlag = 0x80;
     } else {
         secondFlag = 0;
@@ -556,9 +556,9 @@ void func_151B7144(u8 *arg0, u8 arg1, s32 arg2) {
     spawn.velocity[0] = 0.0f;
     spawn.velocity[1] = 0.0f;
     spawn.velocity[2] = 0.0f;
-    spawn.colors[7] = (func_150ADA20() % 56U) + 0xC8;
-    spawn.lifetime = (func_150ADA20() % 10U) + 0x1E;
-    spawn.sizeX = spawn.sizeY = (func_150ADA68() * 50.0f) + 89.0f;
+    spawn.colors[7] = (randomU32() % 56U) + 0xC8;
+    spawn.lifetime = (randomU32() % 10U) + 0x1E;
+    spawn.sizeX = spawn.sizeY = (randomUnitFloat() * 50.0f) + 89.0f;
     spawn.acceleration[0] = 0.0f;
     spawn.acceleration[1] = 0.0f;
     spawn.acceleration[2] = 0.0f;
@@ -646,7 +646,7 @@ Game1E37D0RingObject *func_151B7328(void *arg0, s32 arg1, u32 arg2, s32 arg3, s3
             return 0;
         }
         choices = D_800AA460;
-        packet.fields.kind = choices.values[func_150ADA20() & 3];
+        packet.fields.kind = choices.values[randomU32() & 3];
         packet.fields.texture = 0x1303;
         packet.fields.code = 0x200005;
         packet.fields.zero4 = 0;
@@ -662,7 +662,7 @@ Game1E37D0RingObject *func_151B7328(void *arg0, s32 arg1, u32 arg2, s32 arg3, s3
         packet.fields.colors[6] = 0xFF;
         packet.fields.colors[7] = 0xFF;
         packet.fields.alpha = 0xFF;
-        size = func_150ADA68();
+        size = randomUnitFloat();
         packet.fields.sizeX = packet.fields.sizeY = size * 800.0f + D_800AA480;
         *(Vec3f *)packet.fields.position = config.position;
         *(Vec3f *)packet.fields.velocity = D_800A5480;
@@ -672,8 +672,8 @@ Game1E37D0RingObject *func_151B7328(void *arg0, s32 arg1, u32 arg2, s32 arg3, s3
         packet.fields.duration = 1;
         packet.fields.zero54 = 0.0f;
         packet.fields.scale = 1.0f;
-        firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
-        secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
+        firstFlag = (randomU32() & 1) ? 0x40 : 0;
+        secondFlag = (randomU32() & 1) ? 0x80 : 0;
         packet.fields.flags = secondFlag | firstFlag | 0xC000 | 0x40000;
         packet.fields.mode0 = 6;
         packet.fields.mode1 = 5;

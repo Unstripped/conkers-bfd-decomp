@@ -293,10 +293,10 @@ void func_150B19E0(u8 *arg0) {
     target = 0.0f;
     actorStartAnimation(arg0, 0, 1.0f, 0.0f, target, target, 0);
     func_1502178C(arg0, 0, -1);
-    if (arg0[0x13D] != 0 && (func_150ADA20() & 0xFF) < 40U) {
-        cosine = (f32)(func_150ADA20() % 40U);
+    if (arg0[0x13D] != 0 && (randomU32() & 0xFF) < 40U) {
+        cosine = (f32)(randomU32() % 40U);
         radius = *(f32 *)(arg0 + 0x14C) * cosine;
-        angle = func_150ADA20();
+        angle = randomU32();
         sine = func_150489B0(angle);
         cosine = func_15048A40(angle);
         particle.field0C = 0;
@@ -315,7 +315,7 @@ void func_150B19E0(u8 *arg0) {
         particle.mode = 7;
         particle.field20 = 0;
         particle.field22 = -80;
-        random = func_150ADA20() & 0xFF;
+        random = randomU32() & 0xFF;
         particle.alpha = random;
         particle.size = (random << 12) / 5100 + 0xCC;
         particle.step = (random << 12) / 12750 + 0x51;

@@ -147,7 +147,7 @@ u32 func_1509F354(s32 arg0, s32 arg1, u32 arg2, u32 arg3, s32 arg4, s32 arg5, s3
         }
         count = arg1 - arg0 + 1;
         do {
-            pick = func_150ADA20() % count;
+            pick = randomU32() % count;
         } while (!((1 << pick) & arg2));
         if (func_10010344((u16)(pick + arg0), result, arg3, arg5, arg6) != 0) {
             arg2 ^= 1 << pick;

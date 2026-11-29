@@ -308,8 +308,8 @@ void func_1504BE2C(Game77BE0State *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
     if ((type == 0x2C) || (type == 0xE0)) {
         *arg3 = *((s8 *)D_800CC284 + 3) >> 1;
     } else {
-        if (!(func_150ADA20() & 0x3F)) {
-            *(s16 *)((u8 *)arg0->field_31C + 0x14) = func_150ADA20() % 25000U - 0x30D4;
+        if (!(randomU32() & 0x3F)) {
+            *(s16 *)((u8 *)arg0->field_31C + 0x14) = randomU32() % 25000U - 0x30D4;
         }
         D_800CC2B2 = *(u16 *)((u8 *)arg0->field_31C + 0x14);
         if (*((u8 *)arg0->field_31C + 0x16) != 0) {

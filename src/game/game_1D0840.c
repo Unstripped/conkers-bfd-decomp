@@ -322,7 +322,7 @@ s32 func_151A37C0(Game1D0840TimedObject *object) {
                 entry->field12 = state->field1A;
                 entry->field15 = state->field44;
                 state->field44 += state->field28 +
-                    func_150ADA20() % (u32) (state->field29 + 1);
+                    randomU32() % (u32) (state->field29 + 1);
                 entry->field14 = 0xFF;
                 object->field2E++;
                 if (object->field25 == object->field2E) {
@@ -671,7 +671,7 @@ typedef struct Game1D0840EmitterPacket {
     u8 pad64[0xC];
 } Game1D0840EmitterPacket;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_15130374(s32, u8, s32, u8, s32);
 extern f32 D_800A8D60;
 extern f32 frameDeltaInverse;
@@ -687,7 +687,7 @@ void func_151A4638(f32 x, f32 y, f32 z, f32 velocityX, f32 velocityY,
     packet.field08 = 0x1401;
     packet.field00 = 0x200005;
     packet.field04 = 0;
-    packet.lifetime = (func_150ADA20() % 5U) + 0xF;
+    packet.lifetime = (randomU32() % 5U) + 0xF;
     packet.field0C = 0;
     packet.field10 = 0;
     packet.field14 = 0x8A;
@@ -701,7 +701,7 @@ void func_151A4638(f32 x, f32 y, f32 z, f32 velocityX, f32 velocityY,
     packet.field20 = 0xFF;
     packet.field22 = 1;
     packet.field24 = 1.0f;
-    packet.field28 = packet.field2C = func_150ADA68() * 50.0f + 500.0f;
+    packet.field28 = packet.field2C = randomUnitFloat() * 50.0f + 500.0f;
     packet.position.x = x;
     packet.position.y = y;
     packet.position.z = z;
@@ -713,10 +713,10 @@ void func_151A4638(f32 x, f32 y, f32 z, f32 velocityX, f32 velocityY,
     packet.field61 = 1;
     packet.velocity.z = -velocityZ * scale;
     packet.field54 = 0.0f;
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x40;
     }
-    if (func_150ADA20() & 1) {
+    if (randomU32() & 1) {
         packet.flags58 |= 0x80;
     }
     packet.field1B = 0xFF;
@@ -915,10 +915,10 @@ void func_151A4A38(u8 *object) {
             packet.field58 = -0.5f;
             packet.field4C = 0.0f;
             packet.field50 = 15.0f;
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 packet.flags5C |= 0x40;
             }
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 packet.flags5C |= 0x80;
             }
             packet.field23 = 0xFF;

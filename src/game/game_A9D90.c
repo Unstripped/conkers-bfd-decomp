@@ -227,7 +227,7 @@ void func_1504BAF0(void *);
 void actorStartAnimation(void *, s32, f32, f32, f32, f32, s32);
 void func_1507CD64(GameA9D90Actor *, s32);
 void func_15085710(s32, s32, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_150E7994(s16, f32, u8, s32);
 void func_15169040(s32, u8);
 extern void *currentActor;
@@ -383,8 +383,8 @@ void func_1507CD64(GameA9D90Actor *arg0, s32 arg1) {
                 u32 random;
                 f32 scale;
 
-                random = func_150ADA20();
-                scale = func_150ADA68() * 0.1f + 0.3f;
+                random = randomU32();
+                scale = randomUnitFloat() * 0.1f + 0.3f;
                 func_150E7994((random % 3) + 4, scale, 0xFF, 0);
             }
         }
@@ -445,7 +445,7 @@ void func_1507D1D8(GameA9D90Object *arg0) {
         index.word = (s16)slot;
         value = func_150859AC(index.word, 1);
         if (value >= 0x11 && value < 0x21) {
-            choice = (func_150ADA20() & 0xF) + 0x11;
+            choice = (randomU32() & 0xF) + 0x11;
             func_15085710(index.halves[1], 0, choice);
             if (choice < 0x1D) {
                 *(u8 *)(actorDescriptors + slot * 0x30 + 4) = 0x9C;

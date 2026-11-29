@@ -148,7 +148,7 @@ void func_151B8668(s32 arg0, u8 arg1, s32 arg2) {
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32,
                     s32, s32, s32, s32, s32, s32, s32, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 frameDeltaInverse;
 
 void func_151B86F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
@@ -165,22 +165,22 @@ void func_151B86F4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     position[0] = arg0;
     position[1] = arg1;
     position[2] = arg2;
-    random0 = func_150ADA20();
-    random1 = func_150ADA20();
-    randomScale0 = func_150ADA68();
+    random0 = randomU32();
+    random1 = randomU32();
+    randomScale0 = randomUnitFloat();
     yawPitchRadiusToVector((s16)(random0 & 0xFF), (s16)((random1 % 65U) - 0x20),
                    randomScale0 * 945.0f * 0.01f, velocity);
-    velocityScale = ((func_150ADA68() * 157.0f) + 604.0f) * 0.001f;
+    velocityScale = ((randomUnitFloat() * 157.0f) + 604.0f) * 0.001f;
     zero[0] = 0.0f;
     zero[1] = 0.0f;
     zero[2] = 0.0f;
     velocity[0] += -arg3 * frameDeltaInverse * velocityScale;
     velocity[1] += -arg4 * frameDeltaInverse * velocityScale;
     velocity[2] += -arg5 * frameDeltaInverse * velocityScale;
-    randomScale0 = func_150ADA68();
-    randomScale1 = func_150ADA68();
-    random0 = func_150ADA20();
-    random1 = func_150ADA20();
+    randomScale0 = randomUnitFloat();
+    randomScale1 = randomUnitFloat();
+    random0 = randomU32();
+    random1 = randomU32();
     func_151A26EC(position, zero, velocity, 1.0f,
                    ((randomScale0 * 157.0f) + -151.0f) * 0.001f,
                    (randomScale1 * 55.0f) + 75.0f,
@@ -228,7 +228,7 @@ void *func_151B8908(void *arg0) {
     Game1E58B0ChoiceTable choices;
 
     choices = D_800AA4B8;
-    descriptor.field1D = choices.values[func_150ADA20() & 3];
+    descriptor.field1D = choices.values[randomU32() & 3];
     descriptor.field08 = 0x1303;
     descriptor.field00 = 0x200005;
     descriptor.field04 = 0;
@@ -244,7 +244,7 @@ void *func_151B8908(void *arg0) {
     descriptor.fields14[6] = 0xFF;
     descriptor.fields14[7] = 0xFF;
     descriptor.fields14[8] = 0xFF;
-    descriptor.field28 = descriptor.field2C = (func_150ADA68() * 500.0f) + 900.0f;
+    descriptor.field28 = descriptor.field2C = (randomUnitFloat() * 500.0f) + 900.0f;
     descriptor.field30 = *(Vec3i *)((u8 *)arg0 + 0x38);
     descriptor.field3C = D_800A5480;
     descriptor.field48 = D_800A5480;
@@ -253,7 +253,7 @@ void *func_151B8908(void *arg0) {
     descriptor.field22 = 1;
     descriptor.field54 = 0.0f;
     descriptor.field24 = 1.0f;
-    flags = ((func_150ADA20() & 1) ? 0x40 : 0) | ((func_150ADA20() & 1) ? 0x80 : 0);
+    flags = ((randomU32() & 1) ? 0x40 : 0) | ((randomU32() & 1) ? 0x80 : 0);
     descriptor.field58 = flags | 0x8000 | 0x4000 | 0x40000 | 0x800000;
     descriptor.fields60[0] = 6;
     descriptor.fields60[1] = 5;

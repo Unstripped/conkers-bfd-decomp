@@ -16,7 +16,7 @@ void *func_1503195C(void *, s32, s32);
 void func_151C56A4(void *, u8, s32);
 void func_151C5588(s32, s32, s16, u8, s32);
 s32 func_151C229C(f32 *, f32 *, s32, s32, u8, s32, f32, f32, f32, f32, f32, u8, void *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern s32 D_800AAA90;
 extern u8 D_800AAAA8[];
 extern u8 multiplayerActive;
@@ -53,7 +53,7 @@ void func_151C5280(void *arg0, u8 arg1, s32 arg2) {
                 return;
             }
             func_151C56A4(&position, arg1, arg2);
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 func_151C5588((s32)arg0, (s32)&position, 0x46, arg1, arg2);
             }
         } else {
@@ -67,9 +67,9 @@ void func_151C5280(void *arg0, u8 arg1, s32 arg2) {
             position.y -= direction.y * -120.0f;
             position.z -= direction.z * -120.0f;
         }
-        random1 = func_150ADA68();
-        random2 = func_150ADA68();
-        random = func_150ADA20();
+        random1 = randomUnitFloat();
+        random2 = randomUnitFloat();
+        random = randomU32();
         if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) {
             alpha = 0xFF;
         } else {
@@ -88,7 +88,6 @@ void func_151C5280(void *arg0, u8 arg1, s32 arg2) {
     }
 }
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
-f32 func_150ADA68(void);
 extern s32 D_800AAA90;
 extern s32 D_800AAA9C;
 extern f32 D_800AAABC;
@@ -101,11 +100,11 @@ void func_151C5588(s32 arg0, s32 arg1, s16 arg2, u8 arg3, s32 arg4) {
     f32 random_angle;
     u32 random[2];
 
-    scale[1] = ((func_150ADA68() * D_800AAABC) + 604.0f) * D_800AAAC0;
-    scale[0] = ((func_150ADA68() * 59.0f) + 141.0f) * D_800AAAC4;
-    random[0] = func_150ADA20();
-    random[1] = func_150ADA20();
-    random_angle = func_150ADA68();
+    scale[1] = ((randomUnitFloat() * D_800AAABC) + 604.0f) * D_800AAAC0;
+    scale[0] = ((randomUnitFloat() * 59.0f) + 141.0f) * D_800AAAC4;
+    random[0] = randomU32();
+    random[1] = randomU32();
+    random_angle = randomUnitFloat();
     func_15102B38(arg0, 0, (s32)&D_800AAA90, (s32)&D_800AAA9C,
                   scale, (random[0] & 3) + 6, 0xFF, (random_angle * 270.0f) + D_800AAAC8,
                   arg1, 0xFF, 0, arg2, arg3, arg4);
@@ -125,13 +124,13 @@ void func_151C56A4(void *arg0, u8 arg1, s32 arg2) {
 
     descriptor.type = 3;
     descriptor.neg_one = -1;
-    descriptor.lifetime = (func_150ADA20() % 3U) + 3;
+    descriptor.lifetime = (randomU32() % 3U) + 3;
     descriptor.zero = 0;
     position[0] = (s32)*(f32 *)arg0;
     position[1] = (s32)*(f32 *)((u8 *)arg0 + 4);
     position[2] = (s32)*(f32 *)((u8 *)arg0 + 8);
     lightEffectCreate((u8 *)&descriptor, position,
-                  (func_150ADA20(arg0) & 1) + 6,
+                  (randomU32(arg0) & 1) + 6,
                   0xFF, 0xE8, 0xAB, 0xFF, 0, 0, arg1, arg2);
 }
 typedef struct {
@@ -179,35 +178,35 @@ void func_151C577C(s32 arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 a
     if (func_15137C64(handle, &origin, &forward, &right, &up, arg0, arg1, arg2) == 0) {
         return;
     }
-    func_151DC034(handle, func_150ADA68() * 24.0f + 168.0f, func_150ADA20() % 101U + 0x9B,
-                  (func_150ADA20() & 7) + 0xF, 1, arg6, arg7);
+    func_151DC034(handle, randomUnitFloat() * 24.0f + 168.0f, randomU32() % 101U + 0x9B,
+                  (randomU32() & 7) + 0xF, 1, arg6, arg7);
     if (arg4 != 0) {
-        i = func_150ADA20() % 3U + 5;
+        i = randomU32() % 3U + 5;
         while (i != 0) {
-            dist = (func_150ADA68() * 33.0f + 60.0f) * 0.1f;
-            yawRadiusToXZOffset(func_150ADA20() & 0xFF, dist, &cosv, &sinv);
+            dist = (randomUnitFloat() * 33.0f + 60.0f) * 0.1f;
+            yawRadiusToXZOffset(randomU32() & 0xFF, dist, &cosv, &sinv);
             offset.x = right.x * cosv + up.x * sinv;
             offset.y = right.y * cosv + up.y * sinv;
             offset.z = right.z * cosv + up.z * sinv;
-            particleSpawn(handle, &offset, func_150ADA68() * 0.162f + 0.193f, func_150ADA20() % 9U + 0x12,
-                          func_150ADA20() % 156U + 100, func_150ADA68() * 4.0f + 4.0f, 3, func_150ADA20() % 1U, 1.0f, 1.0f, 1, 1, 0,
+            particleSpawn(handle, &offset, randomUnitFloat() * 0.162f + 0.193f, randomU32() % 9U + 0x12,
+                          randomU32() % 156U + 100, randomUnitFloat() * 4.0f + 4.0f, 3, randomU32() % 1U, 1.0f, 1.0f, 1, 1, 0,
                           0x10, 0xF, 0, arg6, arg7);
             i--;
         }
     }
     if (arg3 != 0) {
-        for (j = func_150ADA20() % 6U + 5; j != 0; j--) {
-            dist = (func_150ADA68() * 150.0f + 200.0f) * 0.1f;
+        for (j = randomU32() % 6U + 5; j != 0; j--) {
+            dist = (randomUnitFloat() * 150.0f + 200.0f) * 0.1f;
             velocity.x = forward.x * dist;
             velocity.y = forward.y * dist;
             velocity.z = forward.z * dist;
-            func_151D9014(&origin.x, &velocity.x, 1, func_150ADA68() * 0.68200004f + -0.41200003f, func_150ADA20() % 11U + 5,
-                          func_150ADA20() % 156U + 100, func_150ADA68() * 60.0f + 80.0f, 0, 1.0f, 1.0f,
+            func_151D9014(&origin.x, &velocity.x, 1, randomUnitFloat() * 0.68200004f + -0.41200003f, randomU32() % 11U + 5,
+                          randomU32() % 156U + 100, randomUnitFloat() * 60.0f + 80.0f, 0, 1.0f, 1.0f,
                           1, 0, 1, 0, arg6, arg7);
         }
     }
     if (arg5 != 0) {
-        k = func_150ADA20() % 7U + 3;
+        k = randomU32() % 7U + 3;
         value = 0.950865f;
         packet.field1D = 0x6C;
         packet.field08 = 0x5103;
@@ -239,14 +238,14 @@ void func_151C577C(s32 arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 a
         packet.velocity.y = 0.0f;
         packet.velocity.z = 0.0f;
         for (; k > 0; k--) {
-            yawPitchRadiusToVector(func_150ADA20() & 0xFF, -(func_150ADA20() & 0x3F), func_150ADA68() * 7.0f + 2.0f, &packet.direction);
-            packet.field54 = (func_150ADA68() * 117.0f + -197.0f) * 0.001f;
+            yawPitchRadiusToVector(randomU32() & 0xFF, -(randomU32() & 0x3F), randomUnitFloat() * 7.0f + 2.0f, &packet.direction);
+            packet.field54 = (randomUnitFloat() * 117.0f + -197.0f) * 0.001f;
             packet.flags &= ~0xC0;
-            bits = ((func_150ADA20() & 1) ? 0x80 : 0) | ((func_150ADA20() & 1) ? 0x40 : 0);
+            bits = ((randomU32() & 1) ? 0x80 : 0) | ((randomU32() & 1) ? 0x40 : 0);
             packet.flags |= bits;
-            packet.colors[7] = func_150ADA20() % 66U + 0xBE;
-            packet.lifetime = func_150ADA20() % 45U + 0x2C;
-            packet.field28 = packet.field2C = func_150ADA68() * 122.0f + 77.0f;
+            packet.colors[7] = randomU32() % 66U + 0xBE;
+            packet.lifetime = randomU32() % 45U + 0x2C;
+            packet.field28 = packet.field2C = randomUnitFloat() * 122.0f + 77.0f;
             result = func_15130280(&packet, 1, NULL, 4, arg6, arg7);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0xA8, &value, 4U);
@@ -317,9 +316,9 @@ void *func_151C5F44(Vec3f *arg0, Vec3f *arg1,
     packet.field10 = 0;
     packet.field1E = 0x14;
     packet.field20 = 0xC;
-    first_flag = (func_150ADA20() & 1) ? 0x40 : 0;
+    first_flag = (randomU32() & 1) ? 0x40 : 0;
     has_lifetime = (arg5 == -1) ? 0 : 1;
-    second_flag = (func_150ADA20() & 1) ? 0x80 : 0;
+    second_flag = (randomU32() & 1) ? 0x80 : 0;
     packet.flags = second_flag | has_lifetime | 2 | 4 | first_flag | 0x8000 | 0x4000 | 0x200 | 0x800000;
     packet.controls[0] = 8;
     packet.controls[1] = 6;

@@ -61,7 +61,7 @@ typedef struct Game10BC70Emitter {
 } Game10BC70Emitter;
 
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void func_1514470C(s32, void *);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
@@ -88,14 +88,14 @@ void func_150DE7C0(Game10BC70Emitter *arg0) {
     link->timer -= frameTicks;
     if (link->timer < 0) {
         kinds = D_800A0D00;
-        packet.field0 = *(kinds.value + (func_150ADA20() & 1));
+        packet.field0 = *(kinds.value + (randomU32() & 1));
         func_1514470C(link->source, &packet.position);
         func_1514470C(link->target, &target);
         delta.x = target.x - packet.position.x;
         delta.y = target.y - packet.position.y;
         delta.z = target.z - packet.position.z;
         vec3Normalize(&delta.x, &motion.velocity.x, &length, &unused);
-        speed = (func_150ADA68() * 30.0f) + 25.0f;
+        speed = (randomUnitFloat() * 30.0f) + 25.0f;
         base = speed;
         if (packet.field0 == 0xBF) {
             speed = base * D_800A0D58;
@@ -121,7 +121,7 @@ void func_150DE7C0(Game10BC70Emitter *arg0) {
         packet.colour[1] = 0xFF;
         packet.colour[2] = 0xFF;
         packet.colour[3] = 0xFF;
-        func_150ADA68();
+        randomUnitFloat();
         packet.scale[1] = 706.0f;
         packet.scale[0] = 706.0f;
         packet.rotation = D_800A5480;
@@ -143,7 +143,7 @@ void func_150DE7C0(Game10BC70Emitter *arg0) {
         if (result != 0) {
             func_10022EC0((u8 *)result + 0x110, &motion, sizeof(motion));
         }
-        link->timer = (func_150ADA20() % 201U) + 0xC8;
+        link->timer = (randomU32() % 201U) + 0xC8;
     }
 }
 extern f32 frameDelta;

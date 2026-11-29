@@ -277,7 +277,7 @@ typedef struct {
     f32 amount2, amount3, limit;
 } Game1865D0ParticleMotion;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_151303BC(void *, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800A63A8, D_800A63AC, D_800A63B0, D_800A63B4;
@@ -321,24 +321,24 @@ void *func_15159890(f32 *position, f32 *velocity, u8 arg2, u8 arg3) {
     motion.speed = 4.0f;
     motion.damping = 0.25f;
     particle.velocity = *(Vec3f *)velocity;
-    if (func_150ADA20() & 1) particle.mode |= 0x40;
-    if (func_150ADA20() & 1) particle.mode |= 0x80;
-    particle.lifetime = (func_150ADA20() % 25U) + 0x1E;
+    if (randomU32() & 1) particle.mode |= 0x40;
+    if (randomU32() & 1) particle.mode |= 0x80;
+    particle.lifetime = (randomU32() % 25U) + 0x1E;
     particle.duration = 0x1E;
     particle.period = 8;
-    particle.alpha = (func_150ADA20() % 101U) + 0x64;
-    particle.height = func_150ADA68() * 20.0f + 49.0f;
+    particle.alpha = (randomU32() % 101U) + 0x64;
+    particle.height = randomUnitFloat() * 20.0f + 49.0f;
     particle.width = particle.height;
     motion.size = particle.height;
-    motion.step0 = (func_150ADA20() % 5U) + 4;
-    motion.step1 = (func_150ADA20() % 5U) + 4;
-    motion.amount0 = (func_150ADA68() * 0.25f + D_800A63A8) * motion.size;
-    motion.amount1 = (func_150ADA68() * 0.25f + D_800A63AC) * motion.size;
-    motion.step2 = (func_150ADA20() % 5U) + 4;
-    motion.step3 = (func_150ADA20() % 5U) + 4;
-    motion.amount2 = (func_150ADA68() * D_800A63B0 + D_800A63B4) * motion.size;
-    motion.amount3 = (func_150ADA68() * D_800A63B8 + D_800A63BC) * motion.size;
-    particle.rotation = (func_150ADA68() * 254.0f + 108.0f) * D_800A63C0;
+    motion.step0 = (randomU32() % 5U) + 4;
+    motion.step1 = (randomU32() % 5U) + 4;
+    motion.amount0 = (randomUnitFloat() * 0.25f + D_800A63A8) * motion.size;
+    motion.amount1 = (randomUnitFloat() * 0.25f + D_800A63AC) * motion.size;
+    motion.step2 = (randomU32() % 5U) + 4;
+    motion.step3 = (randomU32() % 5U) + 4;
+    motion.amount2 = (randomUnitFloat() * D_800A63B0 + D_800A63B4) * motion.size;
+    motion.amount3 = (randomUnitFloat() * D_800A63B8 + D_800A63BC) * motion.size;
+    particle.rotation = (randomUnitFloat() * 254.0f + 108.0f) * D_800A63C0;
     result = func_151303BC(&particle, 2, 0x28);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0xA8, &motion, 0x28);
@@ -384,7 +384,7 @@ void func_15159C08(u8 *arg0) {
     if (!func_151454BC(D_800BE9EB, 3000.0f, emitter)) {
         return;
     }
-    emitter[10] += (emitter[11] + func_150ADA68() * emitter[12]) * frameDelta;
+    emitter[10] += (emitter[11] + randomUnitFloat() * emitter[12]) * frameDelta;
     if (emitter[10] > 1.0f) {
         f32 angle;
         f32 radius;
@@ -423,24 +423,24 @@ void func_15159C08(u8 *arg0) {
         motion.phase1 = 0;
         particle.rotation = 0.0f;
         do {
-            angle = func_150ADA68() * 6.2831855f;
-            radius = emitter[7] * func_150ADA68();
+            angle = randomUnitFloat() * 6.2831855f;
+            radius = emitter[7] * randomUnitFloat();
             x = func_15047D60(angle) * radius;
             z = func_15047C00(angle) * radius;
             func_150A8050(matrix, emitter[8], emitter[9], 0.0f);
             matrixTransformPoint(matrix, x, 0.0f, z, &motion.offset.x, &motion.offset.y, &motion.offset.z);
-            motion.angle = func_150ADA68() * 6.2831855f;
-            motion.spin = (func_150ADA68() * 320.0f + -160.0f) * 0.001f;
+            motion.angle = randomUnitFloat() * 6.2831855f;
+            motion.spin = (randomUnitFloat() * 320.0f + -160.0f) * 0.001f;
             {
                 f32 dist;
                 f32 spread;
                 s32 duration;
                 void *result;
 
-                speed = (func_150ADA68() * 161.0f + 446.0f) * 0.01f;
+                speed = (randomUnitFloat() * 161.0f + 446.0f) * 0.01f;
                 inv = 1.0f / speed;
                 dist = emitter[6] * inv;
-                spread = (func_150ADA68() * 6596.0f + 2402.0f) * 0.1f * inv;
+                spread = (randomUnitFloat() * 6596.0f + 2402.0f) * 0.1f * inv;
                 particle.velocity.x = emitter[3] * speed;
                 particle.velocity.y = emitter[4] * speed;
                 particle.velocity.z = emitter[5] * speed;
@@ -453,16 +453,16 @@ void func_15159C08(u8 *arg0) {
                 particle.period = 255 / duration;
                 particle.mode &= ~0xC0;
                 particle.duration = duration;
-                if (func_150ADA20() & 1) particle.mode |= 0x40;
-                if (func_150ADA20() & 1) particle.mode |= 0x80;
-                particle.alpha = (func_150ADA20() % 51U) + 0x7C;
-                particle.height = func_150ADA68() * 100.0f + 240.0f;
+                if (randomU32() & 1) particle.mode |= 0x40;
+                if (randomU32() & 1) particle.mode |= 0x80;
+                particle.alpha = (randomU32() % 51U) + 0x7C;
+                particle.height = randomUnitFloat() * 100.0f + 240.0f;
                 particle.width = particle.height;
                 motion.size = particle.height;
-                motion.step0 = (func_150ADA20() % 5U) + 4;
-                motion.step1 = (func_150ADA20() % 5U) + 4;
-                motion.amount0 = (func_150ADA68() * 0.25f + 0.15f) * motion.size;
-                motion.amount1 = (func_150ADA68() * 0.25f + 0.15f) * motion.size;
+                motion.step0 = (randomU32() % 5U) + 4;
+                motion.step1 = (randomU32() % 5U) + 4;
+                motion.amount0 = (randomUnitFloat() * 0.25f + 0.15f) * motion.size;
+                motion.amount1 = (randomUnitFloat() * 0.25f + 0.15f) * motion.size;
                 result = func_151303BC(&particle, 2, 0x24);
                 if (result != NULL) {
                     func_10022EC0((u8 *)result + 0xA8, &motion, 0x24);
@@ -540,9 +540,9 @@ void *func_1515A238(f32 *position, f32 *velocity, f32 rotation, f32 speed,
     particle.maximum = 0xFF;
     particle.zero22 = 0;
     particle.zero24 = 0.0f;
-    if (func_150ADA20() & 1) randomFlag = 0x40;
+    if (randomU32() & 1) randomFlag = 0x40;
     else randomFlag = 0;
-    particle.mode = ((func_150ADA20() & 1) ? 0x80 : 0) | 0x1007 | randomFlag | 0x8000 | 0x4000;
+    particle.mode = ((randomU32() & 1) ? 0x80 : 0) | 0x1007 | randomFlag | 0x8000 | 0x4000;
     particle.field60 = 6;
     particle.field61 = 8;
     if (((u8 *)&arg8)[3] != 0) particle.field62 = 0x15;
@@ -558,19 +558,19 @@ void *func_1515A238(f32 *position, f32 *velocity, f32 rotation, f32 speed,
     motion.size = size;
     particle.width = size;
     particle.height = size;
-    motion.phase0 = func_150ADA20() & 0xFF;
-    motion.phase1 = func_150ADA20() & 0xFF;
-    motion.step0 = func_150ADA20() % 5U + 4;
-    motion.step1 = func_150ADA20() % 5U + 4;
-    motion.amount0 = (func_150ADA68() * 0.25f + D_800A63E4) * motion.size;
-    amount = func_150ADA68() * 0.25f;
+    motion.phase0 = randomU32() & 0xFF;
+    motion.phase1 = randomU32() & 0xFF;
+    motion.step0 = randomU32() % 5U + 4;
+    motion.step1 = randomU32() % 5U + 4;
+    motion.amount0 = (randomUnitFloat() * 0.25f + D_800A63E4) * motion.size;
+    amount = randomUnitFloat() * 0.25f;
     motion.phase2 = 0;
     motion.phase3 = 0;
     motion.amount1 = (amount + D_800A63E8) * motion.size;
-    motion.step2 = func_150ADA20() % 5U + 4;
-    motion.step3 = func_150ADA20() % 5U + 4;
-    motion.amount2 = (func_150ADA68() * D_800A63EC + D_800A63F0) * motion.size;
-    motion.amount3 = (func_150ADA68() * D_800A63F4 + D_800A63F8) * motion.size;
+    motion.step2 = randomU32() % 5U + 4;
+    motion.step3 = randomU32() % 5U + 4;
+    motion.amount2 = (randomUnitFloat() * D_800A63EC + D_800A63F0) * motion.size;
+    motion.amount3 = (randomUnitFloat() * D_800A63F4 + D_800A63F8) * motion.size;
     particle.velocity = *(Vec3f *)velocity;
     particle.field65 = 0;
     particle.lifetime = ((s16 *)&arg6)[1];
@@ -623,7 +623,6 @@ s32 func_1515A60C(u8 *particle, s32 arg1) {
     return 1;
 }
 s32 func_1515A60C(u8 *, s32);
-f32 func_150ADA68(void);
 extern f32 D_800A6408;
 extern f32 D_800A640C;
 extern f32 D_800A6410;
@@ -653,7 +652,7 @@ u8 func_1515A78C(u8 *particle, s32 arg1) {
         position[1] = motion->limit;
         result = 0;
     }
-    if (result == 0 && func_150ADA68() < D_800A640C && particle[0x9D] == 3) {
+    if (result == 0 && randomUnitFloat() < D_800A640C && particle[0x9D] == 3) {
         func_151DBCBC(func_151D8E20() & 0xFF, motion->size * D_800A6410,
                       particle[0x2B], (s32)(particle + 0x84), position,
                       particle[0xC], particle[1]);
@@ -777,7 +776,7 @@ void func_1515AA84(Game1865D0Arg *arg0, Game1865D0Copy12 *arg1, f32 scale, s32 a
     spawn.input = *arg1;
     spawn.scale = scale;
     spawn.copied = arg0->copied;
-    result = effectTimedCreate((s16)((func_150ADA20() % (u32)(range->range + 1)) + range->base), -1, 0x3F, -1, 1, 0, 0x3C,
+    result = effectTimedCreate((s16)((randomU32() % (u32)(range->range + 1)) + range->base), -1, 0x3F, -1, 1, 0, 0x3C,
                           arg0->valueC, arg0->value1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &spawn, 0x3C);
@@ -818,7 +817,7 @@ void func_1515AB88(void *arg0) {
     Game1865D0AB88State *state;
 
     state = (Game1865D0AB88State *)((u8 *)arg0 + 0x28);
-    state->pending += (state->rateBase + func_150ADA68() * state->rateRange) * frameDelta;
+    state->pending += (state->rateBase + randomUnitFloat() * state->rateRange) * frameDelta;
     if (state->pending > 1.0f) {
         s32 randomFlag;
 
@@ -862,23 +861,23 @@ void func_1515AB88(void *arg0) {
         packet.y40 = 0.0f;
         packet.z44 = 0.0f;
         do {
-            motion.step0 = func_150ADA20() % 5U + 4;
-            motion.step1 = func_150ADA20() % 5U + 4;
-            motion.size = packet.scaleY = packet.scaleX = func_150ADA68() * state->sizeRange + state->sizeBase;
-            motion.amount0 = (func_150ADA68() * 0.25f + 0.15f) * motion.size;
-            motion.amount1 = (func_150ADA68() * 0.25f + 0.15f) * motion.size;
-            motion.step2 = func_150ADA20() % 5U + 4;
-            motion.step3 = func_150ADA20() % 5U + 4;
-            motion.amount2 = (func_150ADA68() * 0.1f + 0.08f) * motion.size;
-            motion.amount3 = (func_150ADA68() * 0.1f + 0.08f) * motion.size;
-            packet.field54 = func_150ADA68() * state->rotationRange + state->rotationBase;
-            packet.field1B = func_150ADA20() % (u32)(state->alphaRange + 1) + state->alphaBase;
-            if (func_150ADA20() & 1) {
+            motion.step0 = randomU32() % 5U + 4;
+            motion.step1 = randomU32() % 5U + 4;
+            motion.size = packet.scaleY = packet.scaleX = randomUnitFloat() * state->sizeRange + state->sizeBase;
+            motion.amount0 = (randomUnitFloat() * 0.25f + 0.15f) * motion.size;
+            motion.amount1 = (randomUnitFloat() * 0.25f + 0.15f) * motion.size;
+            motion.step2 = randomU32() % 5U + 4;
+            motion.step3 = randomU32() % 5U + 4;
+            motion.amount2 = (randomUnitFloat() * 0.1f + 0.08f) * motion.size;
+            motion.amount3 = (randomUnitFloat() * 0.1f + 0.08f) * motion.size;
+            packet.field54 = randomUnitFloat() * state->rotationRange + state->rotationBase;
+            packet.field1B = randomU32() % (u32)(state->alphaRange + 1) + state->alphaBase;
+            if (randomU32() & 1) {
                 randomFlag = 0x40;
             } else {
                 randomFlag = 0;
             }
-            packet.flags = ((func_150ADA20() & 1) ? 0x80 : 0) | 6 | randomFlag | 0x1000 | 0x2000 | 0x4000 | 0x8000;
+            packet.flags = ((randomU32() & 1) ? 0x80 : 0) | 6 | randomFlag | 0x1000 | 0x2000 | 0x4000 | 0x8000;
             result = func_15130280(&packet, 2, NULL, 0x28, *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0xA8, &motion, sizeof(motion));

@@ -41,7 +41,7 @@ s32 func_150C73E0(GameF4890LightState *arg0, void *arg1) {
         return 0;
     } else {
         if (remaining < 60) {
-            random = func_150ADA20();
+            random = randomU32();
             remaining = arg0->remaining;
             brightness = (f32)(random & 1U) * (((f32)remaining / 60.0f) * 0.25f);
         } else if (remaining < 300) {
@@ -64,7 +64,7 @@ s32 func_150C73E0(GameF4890LightState *arg0, void *arg1) {
         arg0->brightness = (s32)(brightness * 255.0f);
         if (brightness != 0.0f) {
             if (arg0->state != 2) {
-                func_10010F30((func_150ADA20() & 7U) + 0x44B, 0x7D00, 0x40, 0, 0);
+                func_10010F30((randomU32() & 7U) + 0x44B, 0x7D00, 0x40, 0, 0);
             }
             arg0->state = 2;
             if (*(s32 *)((u8 *)arg1 + 0x2E4) != 1) {

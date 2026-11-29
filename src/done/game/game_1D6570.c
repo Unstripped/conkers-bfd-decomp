@@ -94,7 +94,7 @@ typedef struct Game1D6570Choices {
     s16 values[3];
 } Game1D6570Choices;
 
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32, u8, u8, s32, s32, s32, u8, s32);
 extern Game1D6570Choices D_8008F9A4;
 
@@ -110,8 +110,8 @@ void func_151A91AC(Game1D6570ParticleOwner *arg0, f32 *arg1, s32 arg2, s32 arg3)
     } random;
 
     choices = D_8008F9A4;
-    size = func_150ADA68() * 50.0f + 50.0f;
-    particle.field6 = choices.values[func_150ADA20() % 3U];
+    size = randomUnitFloat() * 50.0f + 50.0f;
+    particle.field6 = choices.values[randomU32() % 3U];
     particle.field7 = 0;
     particle.field16 = 0;
     particle.field17 = 7;
@@ -126,9 +126,9 @@ void func_151A91AC(Game1D6570ParticleOwner *arg0, f32 *arg1, s32 arg2, s32 arg3)
     particle.field14 = 0;
     particle.field15 = 0xFF;
     particle.field18 = 0x3B0002;
-    random.first = func_150ADA20();
-    random.second = func_150ADA20();
-    random.third = func_150ADA20();
+    random.first = randomU32();
+    random.second = randomU32();
+    random.third = randomU32();
     result = func_1513C650((s32)&particle, 1, 0, (s32)&arg0->field58,
                   arg1[0], arg1[1], arg1[2], size, size,
                   random.first & 0xFF, (random.third & 1) + (random.second & 1),
@@ -257,7 +257,6 @@ typedef struct Game1D6570Payload {
 } Game1D6570Payload;
 
 void *func_10022EC0(void *, const void *, u32);
-f32 func_150ADA68(void);
 s32 func_1514B8E4(s32, f32 *, s16, s32, s32, f32, f32, f32,
     s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -273,16 +272,16 @@ void func_151A9634(Game1D6570Actor *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 random1;
 
     emitter = &arg0->emitter;
-    position[0] = func_150ADA68() * emitter->field8 + emitter->field0;
-    position[1] = func_150ADA68() * emitter->fieldC + emitter->field4;
-    payload.field0 = func_150ADA68() * emitter->field24 + emitter->field20;
-    payload.field4 = func_150ADA20() % (u32)(emitter->field16 + 1) + emitter->field14;
-    random1 = func_150ADA20();
-    random2 = func_150ADA20();
+    position[0] = randomUnitFloat() * emitter->field8 + emitter->field0;
+    position[1] = randomUnitFloat() * emitter->fieldC + emitter->field4;
+    payload.field0 = randomUnitFloat() * emitter->field24 + emitter->field20;
+    payload.field4 = randomU32() % (u32)(emitter->field16 + 1) + emitter->field14;
+    random1 = randomU32();
+    random2 = randomU32();
     if (emitter->flags28 & 1) {
         kind = 0x71;
     } else {
-        if (func_150ADA20() & 1) {
+        if (randomU32() & 1) {
             choice = 0x13;
         } else {
             choice = 0x14;
@@ -300,7 +299,6 @@ void func_151A9634(Game1D6570Actor *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 typedef void (*Game1D6570ParticleCallback)(f32 *, f32 *, s32, u8, s32);
-f32 func_150ADA68(void);
 void func_1514373C(f32, f32, f32 *, f32 *);
 s32 collisionFindGround(f32 *, u16, f32, void *);
 extern Game1D6570ParticleCallback D_8008FA60[];
@@ -327,9 +325,9 @@ void func_151A9834(f32 *arg0, f32 arg1, f32 arg2, f32 *arg3,
     if (arg4 > 0) {
         angleScale = D_800A8F6C;
         do {
-            random = func_150ADA68();
+            random = randomUnitFloat();
             func_1514373C((random + random) * angleScale,
-                           func_150ADA68() * arg2,
+                           randomUnitFloat() * arg2,
                            &position[0], &position[2]);
             position[0] += arg0[0];
             position[2] += arg0[2];

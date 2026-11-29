@@ -17,7 +17,7 @@ extern f32 D_800AA290;
 extern f32 D_800AA294;
 extern f32 D_800AA298;
 extern f32 D_800AA29C;
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *particleSpawn(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
 
@@ -34,13 +34,13 @@ s32 func_151B0050(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s3
     position[0] = arg2;
     position[1] = arg3;
     position[2] = arg4;
-    random_speed = func_150ADA68();
+    random_speed = randomUnitFloat();
     yawPitchRadiusToVector(arg9, arg8, (random_speed * D_800AA28C) + D_800AA290, velocity);
-    random_float0 = func_150ADA68();
-    random_int0 = func_150ADA20();
-    random_int1 = func_150ADA20();
-    random_float1 = func_150ADA68();
-    random_int2 = func_150ADA20();
+    random_float0 = randomUnitFloat();
+    random_int0 = randomU32();
+    random_int1 = randomU32();
+    random_float1 = randomUnitFloat();
+    random_int2 = randomU32();
     particleSpawn(position, velocity, (random_float0 * 0) + D_800AA294, (s16) ((random_int0 % 20U) + 0x1F), (random_int1 % 101U) + 0x9B, (random_float1 * D_800AA298) + D_800AA29C, (random_int2 & 1) + 3, 1, 1.0f, 1.0f, 0, 0, 0, 0x10, 0xF, 0, arg14, 1);
     return 1;
 }
@@ -347,7 +347,7 @@ void func_151B0B88(u8 *arg0) {
                 }
             }
             if (count != 0) {
-                list->time += func_150ADA68() * D_800AA2E0 * D_800AA2E4 * frameDelta;
+                list->time += randomUnitFloat() * D_800AA2E0 * D_800AA2E4 * frameDelta;
                 if (list->time > 1.0f) {
                     Game1DD500SparkPacket packet;
                     Game1DD500SparkMotion motion;
@@ -355,7 +355,7 @@ void func_151B0B88(u8 *arg0) {
                     last->next = head;
                     packet.kind = D_800AB310[list->kind];
                     packet.flags = 0x1001;
-                    packet.life = func_150ADA20() % 51 + 0x34;
+                    packet.life = randomU32() % 51 + 0x34;
                     packet.field8 = 0;
                     packet.fieldC = 0;
                     packet.color[0] = 0;
@@ -372,7 +372,7 @@ void func_151B0B88(u8 *arg0) {
                     packet.direction.y = 0.0f;
                     packet.direction.z = 0.0f;
                     motion.field25 = list->kind;
-                    motion.field24 = func_150ADA20() & 1;
+                    motion.field24 = randomU32() & 1;
                     packet.range[0] = 0.0f;
                     packet.range[1] = 0.0f;
                     motion.field14 = 5.0f;
@@ -384,24 +384,24 @@ void func_151B0B88(u8 *arg0) {
                         s32 index;
                         void *result;
 
-                        skip = func_150ADA20() % count;
+                        skip = randomU32() % count;
                         while (skip--) {
                             last = head;
                             head = head->next;
                         }
                         index = head - list->nodes;
-                        packet.field45 = func_150ADA20() % 101 + 100;
-                        packet.field44 = func_150ADA20() % 101 + 0x9B;
-                        motion.field12 = func_150ADA20() % 5 + 4;
-                        motion.field13 = func_150ADA20() % 5 + 4;
-                        motion.fieldC = (func_150ADA68() * 506.0f + D_800AA2E8) * D_800AA2EC;
+                        packet.field45 = randomU32() % 101 + 100;
+                        packet.field44 = randomU32() % 101 + 0x9B;
+                        motion.field12 = randomU32() % 5 + 4;
+                        motion.field13 = randomU32() % 5 + 4;
+                        motion.fieldC = (randomUnitFloat() * 506.0f + D_800AA2E8) * D_800AA2EC;
                         matrixTransformOffset(&D_800AA12C[index].offset.x, &packet.position.x, (D_800AA12C[index].joint << 6) + list->owner->transform);
                         packet.direction = packet.position;
-                        result = func_1513D524(&packet, 0x11, 0, 0, 0x10, ((func_150ADA20() % 1) ? 1 : 0) | 2, 0x28, arg0[0xC], arg0[1]);
+                        result = func_1513D524(&packet, 0x11, 0, 0, 0x10, ((randomU32() % 1) ? 1 : 0) | 2, 0x28, arg0[0xC], arg0[1]);
                         head->object = result;
                         if (result != NULL) {
                             func_10022EC0((u8 *)result + 0x110, &motion, sizeof(motion));
-                            head->state = func_150ADA20() % 31 + 20;
+                            head->state = randomU32() % 31 + 20;
                             head = head->next;
                             count--;
                             last->next = head;
@@ -487,7 +487,7 @@ s32 func_151B118C(void *arg0) {
             effectPosition[1] = *(f32 *)((u8 *)arg0 + 0x78) + 5.0f;
             effectSize = (*(f32 *)(motion + 0x14) + *(f32 *)(motion + 0x1C) * 0.5f +
                           (*(f32 *)(motion + 0x18) + *(f32 *)(motion + 0x20) * 0.5f)) * 0.5f;
-            if (func_150ADA20() & 1) {
+            if (randomU32() & 1) {
                 func_151D9B8C(motion[0x25], effectSize * D_800AA2F4,
                              *((u8 *)arg0 + 0x5C), (s32)((u8 *)arg0 + 0x7C),
                              effectPosition, 0x64, 0, 1, 0,

@@ -41,8 +41,8 @@ void func_150D0730(s32 arg0) {
         selected = 0x20;
     }
     if (selected != 0) {
-        D_800D98F0 = (func_150ADA20() & 0x7F) + 0x80;
-        random = func_150ADA20();
+        D_800D98F0 = (randomU32() & 0x7F) + 0x80;
+        random = randomU32();
         entry = ((u8 (*)[0x34])scenePointTable)[selected];
         func_10010F88((random % 3U) + 0x6C, 0x5DC0U, 0, 0, 0,
                       *(s16 *)(entry + 0), *(s16 *)(entry + 2),

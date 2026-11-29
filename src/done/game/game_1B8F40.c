@@ -143,7 +143,7 @@ Game1B8F40Effect *func_1518BCD0(void *arg0, u8 arg1, s32 arg2) {
         return 0;
     }
     func_10022EC0((u8 *)temp_v0 + 0x10, arg0, 0x1C);
-    temp_v0->field2C = func_150ADA20() & 0x1F;
-    temp_v0->field30 = func_150ADA20() & 0x1F;
+    temp_v0->field2C = randomU32() & 0x1F;
+    temp_v0->field30 = randomU32() & 0x1F;
     return temp_v0;
 }

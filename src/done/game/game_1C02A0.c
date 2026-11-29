@@ -29,7 +29,7 @@ void *func_10022EC0(void *, const void *, u32);
 void *func_15130374(void *, u8, s32, u8, s32);
 void matrixTransformOffset(f32 *, f32 *, s32);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
-f32 func_150ADA68(void);
+f32 randomUnitFloat(void);
 extern f32 D_800A8194;
 extern f32 D_800A8198;
 extern f32 D_800A819C;
@@ -50,7 +50,7 @@ void func_15192DF0(void *arg0) {
     s16 base;
 
     data = (u8 *)arg0 + 0x28;
-    *(f32 *)(data + 8) += (792.0f + func_150ADA68() * D_800A8194) * D_800A8198 * frameDelta;
+    *(f32 *)(data + 8) += (792.0f + randomUnitFloat() * D_800A8194) * D_800A8198 * frameDelta;
     if (*(f32 *)(data + 8) > 1.0f) {
         owner = *(u8 **)data;
         if (*(s32 *)(owner + 0x1D4) == 0) {
@@ -84,28 +84,28 @@ void func_15192DF0(void *arg0) {
             packet.field24 = D_800A819C;
             factor = D_800A81A0;
             do {
-                angle = (func_150ADA20() % 51U) - 0x82;
-                offset[0] = func_150ADA68() * 20.0f + 30.0f;
-                offset[1] = func_150ADA68() * 60.0f + -20.0f;
+                angle = (randomU32() % 51U) - 0x82;
+                offset[0] = randomUnitFloat() * 20.0f + 30.0f;
+                offset[1] = randomUnitFloat() * 60.0f + -20.0f;
                 offset[2] = 0.0f;
-                if (func_150ADA20() & 1) {
+                if (randomU32() & 1) {
                     offset[0] = -offset[0];
                     angle = angle + base;
                 } else {
                     angle = base - angle;
                 }
-                packet.duration = (func_150ADA20() % 11U) + 0x1E;
-                packet.color1[3] = (func_150ADA20() % 101U) + 0x64;
-                packet.size0 = packet.size1 = func_150ADA68() * 150.0f + 100.0f;
+                packet.duration = (randomU32() % 11U) + 0x1E;
+                packet.color1[3] = (randomU32() % 101U) + 0x64;
+                packet.size0 = packet.size1 = randomUnitFloat() * 150.0f + 100.0f;
                 matrixTransformOffset(offset, packet.position, *(s32 *)(*(u8 **)data + 0x1D4) + 0x40);
-                random = func_150ADA20();
+                random = randomU32();
                 yawPitchRadiusToVector(angle, (s16)((random % 28U) - 0x19),
-                              func_150ADA68() * D_800A81A4 * D_800A81A8, packet.direction);
+                              randomUnitFloat() * D_800A81A4 * D_800A81A8, packet.direction);
                 packet.flags58 &= ~0xC0;
-                if (func_150ADA20() & 1) {
+                if (randomU32() & 1) {
                     packet.flags58 |= 0x40;
                 }
-                if (func_150ADA20() & 1) {
+                if (randomU32() & 1) {
                     packet.flags58 |= 0x80;
                 }
                 spawned = func_15130374(&packet, 1, 4, ((u8 *)arg0)[0xC], ((u8 *)arg0)[1]);

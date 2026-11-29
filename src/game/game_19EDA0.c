@@ -49,14 +49,14 @@ void func_151718F0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4,
                 packedZ = (s32)(200.0f * cosine);
                 highZ = (packedZ >> 8) & 0xFF;
                 lowZ = packedZ & 0xFF;
-                randomScale = (f32)(func_150ADA20() & 0xFFFF) * 0.000015258789f + 100.0f;
-                size = (s32)((f32)(func_150ADA20() & 0xFFFF) * arg5 + (f32)arg4);
+                randomScale = (f32)(randomU32() & 0xFFFF) * 0.000015258789f + 100.0f;
+                size = (s32)((f32)(randomU32() & 0xFFFF) * arg5 + (f32)arg4);
                 packedX = (s32)(200.0f * sine);
                 func_1516D4E8((s16)(s32)(arg3 * sine + arg0), (s16)height,
                     (s16)(s32)z, 0xD, 0, color[0], color[1], color[2],
                     0, 0, 0, 0, 2, (packedX >> 8) & 0xFF, packedX & 0xFF,
                     highZ, lowZ, 0, 0, 5, 0, 0, 0, (s16)size, (s16)size,
-                    (func_150ADA20() & 0xF) + 0xA, (s32)randomScale,
+                    (randomU32() & 0xF) + 0xA, (s32)randomScale,
                     0, 0, arg8, arg9);
                 index++;
                 angle += step;
