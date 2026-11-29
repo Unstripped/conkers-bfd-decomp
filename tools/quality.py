@@ -58,7 +58,9 @@ method ladder that exhausts them, and the per-function `review` coverage.
                                          declarations changed only by record carves keeping size, offsets,
                                          alignment and field types (clint layout_diff; REV parsed with REV's
                                          headers); any other reached change (prototype, macro, typedef,
-                                         enum, layout) is listed as skipped.
+                                         enum, layout) is listed as skipped. Only files holding
+                                         automatic results (their events' `file`, or the function's
+                                         name when that file is gone) are parsed.
                                          --file-renames (no --func/files): instead carry every result
                                          (automatic ones too) of the src files REV..HEAD renamed with
                                          `rename.py files` (src/<seg>/.../<old>.c or src/done/<seg>/...
@@ -1658,10 +1660,17 @@ def macro_renames(old_toks, new_toks):
 
 def file_tokens(tu, path):
     """Non-comment tokens of PATH's own text, in order."""
-    want = os.path.realpath(os.path.join(ROOT, path))
-    return [t for t in tu.get_tokens(extent=tu.cursor.extent)
-            if t.kind != TokenKind.COMMENT and t.location.file is not None
-            and os.path.realpath(os.path.join(ROOT, t.location.file.name)) == want]
+    want, own = os.path.realpath(os.path.join(ROOT, path)), {}
+    out = []
+    for t in tu.get_tokens(extent=tu.cursor.extent):
+        if t.kind == TokenKind.COMMENT or t.location.file is None:
+            continue
+        name = t.location.file.name
+        if name not in own:
+            own[name] = os.path.realpath(os.path.join(ROOT, name)) == want
+        if own[name]:
+            out.append(t)
+    return out
 
 
 def rename_map(old_toks, new_toks, addr_old, addr_new, types=None):
@@ -2421,6 +2430,121 @@ def params_renamed(old_closure, new_closure, old_name, new_name):
     return out
 
 
+def _carry_job(job):
+    """carry_renames' work on one file, in its order: [("skip", line) | ("carry", fo, fn, pairs, how,
+    hdr_moved)], plain data (runs in a spawn pool). JOB = (path, seg, rev, hdrs, old_text, old_warns,
+    new_warns, funcs)."""
+    path, seg, rev, hdrs, old_text, old_warns, new_warns, funcs = job
+    new_text = open(os.path.join(ROOT, path), encoding="utf-8", errors="replace").read()
+    # REV's sites (its warning sites compiled against REV's headers) and fingerprints, so events
+    # recorded at REV are found; the equivalence checks below parse both texts against the current
+    # headers (header changes are --header-carve's; REV's scope only for declarations moved out of
+    # a header since)
+    old = analyze(path, seg, text=old_text, hdrs=hdrs, rev=rev, keep=True, warns=old_warns)
+    new = analyze(path, seg, text=new_text, keep=True, warns=new_warns)  # HEAD's text with the current headers: also the equivalence checks' HEAD parse
+    if len(old["functions"]) != len(new["functions"]):
+        return [("skip", f"{path}: function count changed")]
+    full = os.path.join(ROOT, path)
+    otu = clint.parse(path, unsaved=[(full, old_text)])  # REV's text with the current headers (not `old`'s parse)
+    otoks = [(t.location.line, t) for t in file_tokens(otu, path)]
+    ntoks = [(t.location.line, t) for t in new["toks"]]
+    oscope, nscope = Scope(otu), new["scope"]
+    onames, nnames = idents_by_line(t for _, t in otoks), new["by_line"]
+    types, acts = None, []  # `renamed_types` of REV's parse and HEAD's, once a function needs them
+    for fo, fn in zip(old["functions"], new["functions"]):
+        if funcs and fo["name"] not in funcs and fn["name"] not in funcs:
+            continue
+        if fn["vram"] is None or fo["vram"] not in (None, fn["vram"]):
+            acts.append(("skip", f"{path}: {fn['name']}: identity changed"))
+            continue
+        if fo["fp_local"] == fn["fp_local"]:
+            continue  # same text: its events are as fresh as they were (header changes: --header-carve)
+        # file-scope sites (skip and declaration lines above the function) may be tagged, retagged
+        # (`// PROTO:` -> `// FAKE: callee prototype steer`) or untagged: comments only, the tokens
+        # are compared below. Body sites must keep their kinds; file-scope ones pair by key, so a
+        # new or retagged one starts its own ladder.
+        ob = [s for s in fo["sites"] if fo["line"] <= s["line"] <= fo["end"]]
+        nb = [s for s in fn["sites"] if fn["line"] <= s["line"] <= fn["end"]]
+        sites_match = [s["kind"] for s in ob] == [s["kind"] for s in nb]
+        nkeys = {s["key"]: s for s in fn["sites"] if s not in nb}
+        pairs = list(zip(ob, nb)) + [(s, nkeys[s["key"]]) for s in fo["sites"]
+                                     if s not in ob and s["key"] in nkeys]
+        lo = carry_lines(old["functions"], fo, old_text.count("\n") + 1)
+        ln = carry_lines(new["functions"], fn, new_text.count("\n") + 1)
+        how, hdr_moved = "identifier renames only", False
+        otop, ntop = [t for i, t in otoks if i in lo], [t for i, t in ntoks if i in ln]
+        # type names respelled through an alias and macros renamed take the full check below, which
+        # compares the declarations they reach with REV's (automatic results carry too)
+        if not sites_match or type_respellings(otop, ntop) or macro_renames(otop, ntop) or not rename_equivalent(
+                otop, ntop, lambda n: sym_addr(seg, n, rev), lambda n: sym_addr(seg, n, None)):
+            how = "unrelated file-scope changes only"
+            if not sites_match:
+                acts.append(("skip", f"{path}: {fn['name']}: sites changed"))
+                continue
+            ocl = oscope.closure(body_names(onames, fo), pastes=True)
+            ncl = nscope.closure(body_names(nnames, fn), pastes=True)
+            paste = oscope.unbounded(ocl) or nscope.unbounded(ncl)
+            if paste:
+                acts.append(("skip", f"{path}: {fn['name']}: token-pasting macro {paste}: dependencies not tracked"))
+                continue
+            rnames = body_names(old["by_line"], fo)
+            obody = [t for i, t in otoks if fo["line"] <= i <= fo["end"]]
+            nbody = [t for i, t in ntoks if fn["line"] <= i <= fn["end"]]
+            # a body differing only by renames of its own locals/params (each keeping its
+            # type) is compared at file scope as REV's body: renamed names are never
+            # file-scope (rename_equivalent rejects globals/functions), so the reach is the same;
+            # type names respelled through an alias and macro names are file-scope names: not such a body
+            body_renamed = len(obody) == len(nbody) and any(
+                x.spelling != y.spelling for x, y in zip(obody, nbody)) and not type_respellings(
+                obody, nbody) and not macro_renames(obody, nbody) and rename_equivalent(
+                obody, nbody, lambda n: sym_addr(seg, n, rev), lambda n: sym_addr(seg, n, None))
+            if body_renamed:
+                ncl = params_renamed(ocl, ncl, fo["name"], fn["name"])
+            moved, why = scope_equivalent(
+                path, obody, obody if body_renamed else nbody, ocl, ncl, oscope, nscope,
+                rev=(old["scope"], old["scope"].closure(rnames, pastes=True)))
+            if moved is None:
+                # renamed fields of a reached record only resolve in REV's text against REV's
+                # headers: compare that parse of the body with HEAD's (identical, or renaming
+                # names), and every declaration the body reaches (the .c's own ones too, so unused
+                # file-scope text may differ) modulo the renames
+                obt = [t for t in old["toks"] if fo["line"] <= t.location.line <= fo["end"]]
+                if types is None:
+                    types = renamed_types(old["scope"], nscope)
+                fwd = rename_map(obt, nbody, lambda n: sym_addr(seg, n, rev), lambda n: sym_addr(seg, n, None),
+                                 types)
+                recs = None
+                if fwd is not None:
+                    ocl = old["scope"].closure(rnames, pastes=True)
+                    paste = old["scope"].unbounded(ocl)
+                    recs, hmoved, hwhy = (None, None, f"token-pasting macro {paste}") if paste else header_renames(
+                        path, old["scope"], ocl, nscope, nscope.closure(body_names(nnames, fn), pastes=True),
+                        fwd, obt, nbody, lambda n: sym_addr(seg, n, rev), lambda n: sym_addr(seg, n, None),
+                        types)
+                    why = why or hwhy
+                if recs is None:
+                    acts.append(("skip", f"{path}: {fn['name']}: not a pure rename; body or a declaration it uses changed"
+                                 + (f" ({why})" if why else "")))
+                    continue
+                # every reached declaration unchanged apart from the renames: automatic results carry too
+                trs = type_respellings(obt, nbody)
+                how = "; ".join((["renames"] if fwd else []) + (
+                    ["record field renames: " + ", ".join(recs)] if recs else []) + (
+                    [f"type names respelled ({', '.join(trs)}), same canonical types"] if trs else [])
+                    + sorted(set(hmoved.values()))) or how
+                moved, body_renamed, hdr_moved = {}, False, True
+            if moved:
+                how = "; ".join(sorted({m for m in moved.values() if m}))
+                # the reached include/ declarations apart from the moved ones unchanged since REV:
+                # automatic results carry too
+                hdr_moved = old["scope"].fp_hdr2(rnames, fo["fp_hdr"], skip=moved) == nscope.fp_hdr2(
+                    body_names(nnames, fn), fn["fp_hdr"], skip=moved)
+            if body_renamed:
+                how = f"renames; {how}"
+        acts.append(("carry", fo, fn, pairs, how, hdr_moved))
+    return acts
+
+
 def carry_renames(a, by_site, by_func):
     """(events, skipped, carried lines) re-stamping the newest fresh-at-REV events of every function
     that changed from REV to HEAD only by renames of declared names (`rename_equivalent` over its
@@ -2433,120 +2557,36 @@ def carry_renames(a, by_site, by_func):
     or by declarations it uses moving unchanged between the .c and an include/ header
     (`scope_equivalent`), with HEAD's fingerprints and site keys.
     REV's text is analysed (parsed, fingerprinted and compiled for its warning sites) with REV's
-    headers. A.func: only functions so named at REV or HEAD."""
-    files = a.files or [p for p in ledger.git("diff", "--name-only", a.rev, "HEAD", "--", "src").split()
-                        if p.endswith(".c") and os.path.exists(os.path.join(ROOT, p))]
-    out, skipped, lines = [], [], []
+    headers. A.func: only functions so named at REV or HEAD. Files run in a spawn pool
+    (`_carry_job`); REV's and HEAD's cfe warnings are compiled first, one `cwarn.collect` per side."""
+    files = [rel(p) for p in a.files or [
+        p for p in ledger.git("diff", "--name-only", a.rev, "HEAD", "--", "src").split()
+        if p.endswith(".c") and os.path.exists(os.path.join(ROOT, p))]]
+    if not files:
+        return [], [], []
     hdrs = rev_headers(a.rev)
-    for path in files:
-        path, seg = rel(path), seg_of(path)
-        old_text = subprocess.run(["git", "show", f"{a.rev}:{path}"], cwd=ROOT, capture_output=True, text=True).stdout
-        new_text = open(os.path.join(ROOT, path), encoding="utf-8", errors="replace").read()
-        # REV's sites (its warning sites compiled against REV's headers) and fingerprints, so events
-        # recorded at REV are found; the equivalence checks below parse both texts against the current
-        # headers (header changes are --header-carve's; REV's scope only for declarations moved out of
-        # a header since)
-        old, new = analyze(path, seg, text=old_text, hdrs=hdrs, rev=a.rev, keep=True), analyze(path, seg)
-        if len(old["functions"]) != len(new["functions"]):
-            skipped.append(f"{path}: function count changed")
-            continue
-        full = os.path.join(ROOT, path)
-        otu, ntu = clint.parse(path, unsaved=[(full, old_text)]), clint.parse(path, unsaved=[(full, new_text)])
-        otoks = [(t.location.line, t) for t in file_tokens(otu, path)]
-        ntoks = [(t.location.line, t) for t in file_tokens(ntu, path)]
-        oscope, nscope = Scope(otu), Scope(ntu)
-        onames, nnames = idents_by_line(t for _, t in otoks), idents_by_line(t for _, t in ntoks)
-        types = None  # `renamed_types` of REV's parse and HEAD's, once a function needs them
-        for fo, fn in zip(old["functions"], new["functions"]):
-            if a.func and fo["name"] not in a.func and fn["name"] not in a.func:
+    segs = [seg_of(p) for p in files]
+    olds = [subprocess.run(["git", "show", f"{a.rev}:{p}"], cwd=ROOT, capture_output=True, text=True).stdout
+            for p in files]
+    try:  # as `analyze`: REV's headers equal to the working tree's use the shared working-tree cache
+        owarns = cwarn.collect([(p, t, None) for p, t in zip(files, olds)], rev=a.rev if hdrs else None)
+    except cwarn.CompileError as ex:
+        ex.rev = ex.rev or a.rev
+        raise
+    nwarns = cwarn.collect([(p, None, None) for p in files])
+    jobs = [(p, s, a.rev, hdrs, t, ow, nw, a.func) for p, s, t, ow, nw in zip(files, segs, olds, owarns, nwarns)]
+    if len(jobs) <= 2:
+        results = [_carry_job(j) for j in jobs]
+    else:
+        with multiprocessing.get_context("spawn").Pool(min(os.cpu_count() or 4, len(jobs))) as pool:
+            results = pool.map(_carry_job, jobs, chunksize=1)
+    out, skipped, lines = [], [], []
+    for path, seg, acts in zip(files, segs, results):
+        for act in acts:
+            if act[0] == "skip":
+                skipped.append(act[1])
                 continue
-            if fn["vram"] is None or fo["vram"] not in (None, fn["vram"]):
-                skipped.append(f"{path}: {fn['name']}: identity changed")
-                continue
-            if fo["fp_local"] == fn["fp_local"]:
-                continue  # same text: its events are as fresh as they were (header changes: --header-carve)
-            # file-scope sites (skip and declaration lines above the function) may be tagged, retagged
-            # (`// PROTO:` -> `// FAKE: callee prototype steer`) or untagged: comments only, the tokens
-            # are compared below. Body sites must keep their kinds; file-scope ones pair by key, so a
-            # new or retagged one starts its own ladder.
-            ob = [s for s in fo["sites"] if fo["line"] <= s["line"] <= fo["end"]]
-            nb = [s for s in fn["sites"] if fn["line"] <= s["line"] <= fn["end"]]
-            sites_match = [s["kind"] for s in ob] == [s["kind"] for s in nb]
-            nkeys = {s["key"]: s for s in fn["sites"] if s not in nb}
-            pairs = list(zip(ob, nb)) + [(s, nkeys[s["key"]]) for s in fo["sites"]
-                                         if s not in ob and s["key"] in nkeys]
-            lo = carry_lines(old["functions"], fo, old_text.count("\n") + 1)
-            ln = carry_lines(new["functions"], fn, new_text.count("\n") + 1)
-            how, hdr_moved = "identifier renames only", False
-            otop, ntop = [t for i, t in otoks if i in lo], [t for i, t in ntoks if i in ln]
-            # type names respelled through an alias and macros renamed take the full check below, which
-            # compares the declarations they reach with REV's (automatic results carry too)
-            if not sites_match or type_respellings(otop, ntop) or macro_renames(otop, ntop) or not rename_equivalent(
-                    otop, ntop, lambda n: sym_addr(seg, n, a.rev), lambda n: sym_addr(seg, n, None)):
-                how = "unrelated file-scope changes only"
-                if not sites_match:
-                    skipped.append(f"{path}: {fn['name']}: sites changed")
-                    continue
-                ocl = oscope.closure(body_names(onames, fo), pastes=True)
-                ncl = nscope.closure(body_names(nnames, fn), pastes=True)
-                paste = oscope.unbounded(ocl) or nscope.unbounded(ncl)
-                if paste:
-                    skipped.append(f"{path}: {fn['name']}: token-pasting macro {paste}: dependencies not tracked")
-                    continue
-                rnames = body_names(old["by_line"], fo)
-                obody = [t for i, t in otoks if fo["line"] <= i <= fo["end"]]
-                nbody = [t for i, t in ntoks if fn["line"] <= i <= fn["end"]]
-                # a body differing only by renames of its own locals/params (each keeping its
-                # type) is compared at file scope as REV's body: renamed names are never
-                # file-scope (rename_equivalent rejects globals/functions), so the reach is the same;
-                # type names respelled through an alias and macro names are file-scope names: not such a body
-                body_renamed = len(obody) == len(nbody) and any(
-                    x.spelling != y.spelling for x, y in zip(obody, nbody)) and not type_respellings(
-                    obody, nbody) and not macro_renames(obody, nbody) and rename_equivalent(
-                    obody, nbody, lambda n: sym_addr(seg, n, a.rev), lambda n: sym_addr(seg, n, None))
-                if body_renamed:
-                    ncl = params_renamed(ocl, ncl, fo["name"], fn["name"])
-                moved, why = scope_equivalent(
-                    path, obody, obody if body_renamed else nbody, ocl, ncl, oscope, nscope,
-                    rev=(old["scope"], old["scope"].closure(rnames, pastes=True)))
-                if moved is None:
-                    # renamed fields of a reached record only resolve in REV's text against REV's
-                    # headers: compare that parse of the body with HEAD's (identical, or renaming
-                    # names), and every declaration the body reaches (the .c's own ones too, so unused
-                    # file-scope text may differ) modulo the renames
-                    obt = [t for t in old["toks"] if fo["line"] <= t.location.line <= fo["end"]]
-                    if types is None:
-                        types = renamed_types(old["scope"], nscope)
-                    fwd = rename_map(obt, nbody, lambda n: sym_addr(seg, n, a.rev), lambda n: sym_addr(seg, n, None),
-                                     types)
-                    recs = None
-                    if fwd is not None:
-                        ocl = old["scope"].closure(rnames, pastes=True)
-                        paste = old["scope"].unbounded(ocl)
-                        recs, hmoved, hwhy = (None, None, f"token-pasting macro {paste}") if paste else header_renames(
-                            path, old["scope"], ocl, nscope, nscope.closure(body_names(nnames, fn), pastes=True),
-                            fwd, obt, nbody, lambda n: sym_addr(seg, n, a.rev), lambda n: sym_addr(seg, n, None),
-                            types)
-                        why = why or hwhy
-                    if recs is None:
-                        skipped.append(f"{path}: {fn['name']}: not a pure rename; body or a declaration it uses changed"
-                                       + (f" ({why})" if why else ""))
-                        continue
-                    # every reached declaration unchanged apart from the renames: automatic results carry too
-                    trs = type_respellings(obt, nbody)
-                    how = "; ".join((["renames"] if fwd else []) + (
-                        ["record field renames: " + ", ".join(recs)] if recs else []) + (
-                        [f"type names respelled ({', '.join(trs)}), same canonical types"] if trs else [])
-                        + sorted(set(hmoved.values()))) or how
-                    moved, body_renamed, hdr_moved = {}, False, True
-                if moved:
-                    how = "; ".join(sorted({m for m in moved.values() if m}))
-                    # the reached include/ declarations apart from the moved ones unchanged since REV:
-                    # automatic results carry too
-                    hdr_moved = old["scope"].fp_hdr2(rnames, fo["fp_hdr"], skip=moved) == nscope.fp_hdr2(
-                        body_names(nnames, fn), fn["fp_hdr"], skip=moved)
-                if body_renamed:
-                    how = f"renames; {how}"
+            _, fo, fn, pairs, how, hdr_moved = act
             nfp = (fn["fp_local"], fn["fp_hdr"], fn.get("fp_hdr2"))
             restamp(a, seg, path, fo, fn, pairs, how,
                     lambda e: hdr_fresh(e, nfp) or (hdr_moved and e.get("fp_hdr2") is not None),
@@ -2844,12 +2884,23 @@ def carry_carves(a, by_site, by_func):
     and site keys are unchanged and whose reached include/ declarations changed only by layout-
     keeping record carves or typedef/record renames (`carve_changes`, `renamed_types`). The other
     methods depend on fp_local alone and stay fresh by themselves. A function is listed as skipped
-    only when it had something to carry."""
+    only when it had something to carry. Only files holding automatic events (their `file`, or the
+    function's name when that file is gone) are parsed, so file-level skips print only for them."""
     hdrs = rev_headers(a.rev)
     added = {p for p, t in hdrs.items() if t is None}
+    # only a function with automatic events fresh at REV is carried or listed: parse only the files those
+    # events were recorded or carried in and, for events whose file is gone (`rename.py files` keeps the
+    # text, so they stay fresh under the old path), any file naming their function. A function moved
+    # text-identically into another existing file is missed (its automatic rungs go stale)
+    auto = [e for evs in (*by_site.values(), *by_func.values()) for e in evs if e["method"] in AUTO]
+    owned = {e["file"] for e in auto}
+    gone = sorted({e["name"] for e in auto if not os.path.exists(os.path.join(ROOT, e["file"]))})
+    named = re.compile(r"\b(?:" + "|".join(map(re.escape, gone)) + r")\b") if gone else None
     jobs = []
     for path in [rel(p) for p in a.files] or clint.src_files():
         text = open(os.path.join(ROOT, path), encoding="utf-8", errors="replace").read()
+        if path not in owned and not (named and named.search(text)):
+            continue
         if hdrs and set(included(text, os.path.dirname(path))) & set(hdrs):
             jobs.append((path, seg_of(path), a.rev, hdrs, added))
     if len(jobs) <= 2:
@@ -2896,7 +2947,8 @@ def cmd_carry(a):
     makes them stale."""
     if a.file_renames and (a.header_carve or a.func or a.files):
         sys.exit("quality: carry --file-renames: not with --header-carve, --func or files")
-    by_site, by_func = index_events(load_events())
+    events = load_events()
+    by_site, by_func = index_events(events)
     out, skipped, lines = (carry_file_renames if a.file_renames else carry_carves if a.header_carve
                            else carry_renames)(a, by_site, by_func)
     for s in skipped:
@@ -2907,7 +2959,7 @@ def cmd_carry(a):
         print(f"would carry {len(out)} events from {a.rev}")
         return
     if out:
-        append_events(unit_events(a.unit, load_events()) + out)
+        append_events(unit_events(a.unit, events) + out)
     print(f"carried {len(out)} events from {a.rev} to {rel(LEDGER)}")
 
 
