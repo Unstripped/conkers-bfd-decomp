@@ -10,7 +10,6 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#ifdef NON_MATCHING
 typedef struct T1DVec3 {
     f32 x, y, z;
 } T1DVec3;
@@ -97,7 +96,6 @@ void func_151B8DB0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     T1DLight light;
     T1DPayload payload;
     u8 *dst;
-    s32 padX; // FAKE: unused frame word between payload and params (target hole)
 
     osc.out = 0.0f;
     osc.amp = 17.316f;
@@ -129,7 +127,7 @@ void func_151B8DB0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     burst.scalar4C = 0.0f;
     func_1510F800(0);
     burst.word5C = func_1510FD20((s32)burst.position.x, (s32)burst.position.z);
-    burst.flags = (burst.word5C != 0 ? 0x400 : 0) | 0x900;
+    burst.flags = (burst.word5C ? 0x400 : 0) | 0x800 | 0x100;
     burst.byte58 = 0;
     burst.colors[0] = 0xFF;
     burst.colors[1] = 9;
@@ -147,7 +145,11 @@ void func_151B8DB0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     burst.value74 = 0xFF;
     spawned = func_15132A4C(&burst, 3, 0xFF, 0x24, arg2, arg3);
     if (spawned != 0) {
-        func_10022EC0(spawned + 0x170, &osc, 0x24);
+        {
+            T1DOsc *state = (T1DOsc *)(spawned + 0x170);
+
+            func_10022EC0(state, &osc, sizeof(T1DOsc));
+        }
         payload.owner = spawned;
         payload.zero = 0;
         payload.value = 1.0f / D_800AA528[arg1];
@@ -157,73 +159,73 @@ void func_151B8DB0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         light.kind = 0x12;
         lamp = func_1516037C(&light, (s32)arg0, 0xC, arg2, arg3);
         if (lamp != 0) {
-            T1DParams params;
-            T1DDesc desc;
             dst = lamp + 0x18;
             func_10022EC0(dst, &payload, 0xC);
-            params.values[1] = D_800AA528[arg1] * 43.3f;
-            params.values[0] = params.values[1];
-            params.values[3] = D_800AA528[arg1] * 30.2f;
-            params.values[2] = params.values[3];
-            params.values[4] = 0.2f;
-            params.values[5] = 0.25f;
-            params.values[6] = 0.8f;
-            params.values[7] = 0.6f;
-            params.values[8] = 0.000001f;
-            params.handles[0] = -1;
-            params.links[0] = -1;
-            params.handles[1] = -1;
-            params.links[1] = -1;
-            params.handles[2] = -1;
-            params.links[2] = -1;
-            params.handles[3] = -1;
-            params.links[3] = -1;
-            params.count = 0;
-            params.multiplier = 1.0f;
-            params.angles[0] = 0;
-            params.angles[1] = 0;
-            params.angles[2] = 0;
-            params.angles[3] = 0;
-            params.colors[0] = 0;
-            params.colors[1] = 0;
-            params.colors[2] = 0;
-            params.colors[3] = 0;
-            params.state = 0;
-            params.mode = -1;
-            desc.kind = 0x69;
-            desc.mode = 3;
-            desc.flags = 0x3403;
-            desc.lifetime = 0x12C;
-            desc.callback0 = 0;
-            desc.callback1 = 0;
-            desc.colors[0] = 0xFF;
-            desc.colors[1] = 0xFF;
-            desc.colors[2] = 0xFF;
-            desc.colors[3] = 0xFF;
-            desc.field18 = 100.0f;
-            desc.field14 = 100.0f;
-            desc.position = burst.position;
-            desc.direction.x = burst.position.x;
-            desc.direction.y = burst.position.y - 500.0f;
-            desc.direction.z = burst.position.z;
-            desc.scales.x = 1.0f;
-            desc.scales.y = 1.0f;
-            desc.scales.z = 1.0f;
-            desc.options = 0x1CD2006;
-            desc.channels[0] = 0xFF;
-            desc.channels[1] = 0xFF;
-            desc.channels[2] = 0;
-            desc.channels[3] = 6;
-            desc.parameter = burst.word5C;
-            desc.field98 = 0xFF;
-            *(s32 *)(dst + 4) = func_151407D0(&params, 0x60, &desc, 0, 0, 0, 0, -1, arg2, arg3);
+            {
+                T1DParams params;
+                T1DDesc desc;
+
+                params.values[1] = D_800AA528[arg1] * 43.3f;
+                params.values[0] = params.values[1];
+                params.values[3] = D_800AA528[arg1] * 30.2f;
+                params.values[2] = params.values[3];
+                params.values[4] = 0.2f;
+                params.values[5] = 0.25f;
+                params.values[6] = 0.8f;
+                params.values[7] = 0.6f;
+                params.values[8] = 0.000001f;
+                params.handles[0] = -1;
+                params.links[0] = -1;
+                params.handles[1] = -1;
+                params.links[1] = -1;
+                params.handles[2] = -1;
+                params.links[2] = -1;
+                params.handles[3] = -1;
+                params.links[3] = -1;
+                params.count = 0;
+                params.multiplier = 1.0f;
+                params.angles[0] = 0;
+                params.angles[1] = 0;
+                params.angles[2] = 0;
+                params.angles[3] = 0;
+                params.colors[0] = 0;
+                params.colors[1] = 0;
+                params.colors[2] = 0;
+                params.colors[3] = 0;
+                params.state = 0;
+                params.mode = -1;
+                desc.kind = 0x69;
+                desc.mode = 3;
+                desc.flags = 0x3403;
+                desc.lifetime = 0x12C;
+                desc.callback0 = 0;
+                desc.callback1 = 0;
+                desc.colors[0] = 0xFF;
+                desc.colors[1] = 0xFF;
+                desc.colors[2] = 0xFF;
+                desc.colors[3] = 0xFF;
+                desc.field14 = 100.0f;
+                desc.field18 = 100.0f;
+                desc.position = burst.position;
+                desc.direction.x = burst.position.x;
+                desc.direction.y = burst.position.y - 500.0f;
+                desc.direction.z = burst.position.z;
+                desc.scales.x = 1.0f;
+                desc.scales.y = 1.0f;
+                desc.scales.z = 1.0f;
+                desc.options = 0x1CD2006;
+                desc.channels[0] = 0xFF;
+                desc.channels[1] = 0xFF;
+                desc.channels[2] = 0;
+                desc.channels[3] = 6;
+                desc.parameter = burst.word5C;
+                desc.field98 = 0xFF;
+                *(s32 *)(dst + 4) = func_151407D0(&params, 0x60, &desc, 0, 0, 0, 0, -1, arg2, arg3);
+            }
         }
     }
 }
-#else
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1E6260/func_151B8DB0.s")
-#endif
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
 f32 wrapAngle(f32);                             /* extern */
