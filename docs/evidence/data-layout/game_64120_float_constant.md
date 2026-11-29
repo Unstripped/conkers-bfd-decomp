@@ -21,3 +21,18 @@ object's `.rodata` is the table (0x2C4) followed by the two literals (0x2D0
 extent, 0x2CC payload); the splitter layout has the table range and the two
 pools, renamed `.rodata.64120_2c4` and `.rodata.64120_2c8`, each with an exact
 size assertion and a `config/data/us.json` record.
+
+## func_15036CE8 jump table and literals (continue unit 2026-11-29)
+
+`func_15036CE8` (object text offset 0x78) dispatches through `jtbl_80098254_game`:
+64 words at 0x80098254..0x80098353, loaded by the HI16/LO16 pair at object text
+offsets 0xE0/0xE8. It then loads `-99999.0f` (`C7C34F80`) three times from three
+separate words, 0x80098354, 0x80098358 and 0x8009835C (pairs 0x18C/0x190,
+0x178/0x1A0, 0x1C4/0x1CC): the literal is written at each use after a join, so
+uopt reloads it per incoming branch and each load gets its own pool word. The
+matched C's `switch` and literals precede `func_15036F34`'s table in the
+object, so `.rodata` is now 0x3E0 bytes: the new table (0x100) and pool (0xC),
+then the earlier ranges shifted by 0x10C (`.rodata.64120_10c` table,
+`.rodata.64120_3d0` and `.rodata.64120_3d4` pools). Each range keeps an exact
+size assertion and a `config/data/us.json` record; the gate's ROM verifier
+compares every linked range with the checksum-validated US game data.

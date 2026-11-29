@@ -1,4 +1,4 @@
-// func_1503A08C (src/game/game_64120.c): stage 5-6: full=15 text=15 reloc=0 shape=4; D3G: rows in two statements (rows = actor->field1D4; rows = (f32 *)((u8 *)rows + (field26 << 6))) fixed the ring phase (84 -> 21); else path: field1AC/1B2 copies after field1A6 and field2CA (21 -> 15); D_800D1C90 is now modelInfoTable (u8 *[]). Left: sec1 len spilled to temp 0x24 (target: len home 0x48; norm = len / norm gives len f18 instead, 155); cx*(127/len) operand order (target cx*inv); else-arm mov.s f12/f14 order; radius spilled to home 0x38 (target temp 0x2C; radius = ternary no change); 1A8/1AA copy regs a0/v1 (ours v1/v0)
+// func_1503A08C (src/game/game_64120.c): stage 6: full=8 text=8 reloc=0 shape=2 (D3M, from 15): else-arm zeroing cz/cy/cx order (Q0396-like order fix, 15->13); sec3 quotient through a named local (Q0997: x * (127/len) CSE is emitted divisor-first; named local keeps cx first) reusing sq hoisted to function scope (13->10); declaration order ... bz; sq; height, width, depth; radius (radius home 0x2C = target spill slot; 10->8). Left: sec1 len spilled to temp 0x24 (target len home 0x48; norm = len / norm colours len whole), else-path copies 1A8 v1->a0 / 1AA v0->v1 (1AA candidate sits in a later uopt block than 1A4/1A8).
 extern u8 *modelInfoTable[];
 s32 func_1503D774(s32, void *);
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
@@ -50,8 +50,9 @@ void func_1503A08C(D3GActor *actor) {
     f32 ax, ay, az;
     f32 len;
     f32 bx, by, bz;
-    s32 radius;
+    f32 sq;
     s16 height, width, depth;
+    s32 radius;
 
     if (actor->kind != 0xFF) {
         if (actor->field1D4 != 0 && modelInfoTable[actor->kind] != 0) {
@@ -65,7 +66,7 @@ void func_1503A08C(D3GActor *actor) {
                     cy = rows[1];
                     cz = rows[2];
                     {
-                        f32 sq = cx * cx + cy * cy + cz * cz;
+                        sq = cx * cx + cy * cy + cz * cz;
 
                         norm = sq;
                         if (sq != 0.0f) {
@@ -112,9 +113,10 @@ void func_1503A08C(D3GActor *actor) {
                     cx = cx * norm;
                     cy = cy * norm;
                     cz = cz * norm;
-                    actor->field1B8 = (s32)(cx * (127.0f / len));
-                    actor->field1B9 = (s32)(cy * (127.0f / len));
-                    actor->field1BA = (s32)(cz * (127.0f / len));
+                    sq = 127.0f / len;
+                    actor->field1B8 = (s32)(cx * sq);
+                    actor->field1B9 = (s32)(cy * sq);
+                    actor->field1BA = (s32)(cz * sq);
                 } else {
                     norm = sqrtf(cx * cx + cy * cy + cz * cz);
                     if (norm != 0.0f) {
@@ -123,9 +125,9 @@ void func_1503A08C(D3GActor *actor) {
                     actor->field1B8 = (s32)(cx * norm);
                     actor->field1B9 = (s32)(cy * norm);
                     actor->field1BA = (s32)(cz * norm);
-                    cx = 0;
-                    cy = 0;
                     cz = 0;
+                    cy = 0;
+                    cx = 0;
                 }
                 actor->field1A4 = (s32)(rows[12] + cx);
                 actor->field1A6 = (s32)(rows[13] + cy);
