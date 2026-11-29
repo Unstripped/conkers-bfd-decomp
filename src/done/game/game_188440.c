@@ -25,7 +25,7 @@ extern f32 D_800A642C;
 extern f32 D_800A6430;
 extern f32 D_800A6434;
 
-void func_1515AF90(s16 arg0) {
+void func_1515AF90(s16 cameraIndex) {
     if (!(func_150ADA20() & 0xF)) {
         void *result;
         GameAF90Packet packet;
@@ -43,8 +43,8 @@ void func_1515AF90(s16 arg0) {
         f32 lowerHeight;
 
         valid = 1;
-        base = (Vec3f *)&cameras[arg0].x_position;
-        offset = cameras[arg0].viewYawDegrees * D_800A6420;
+        base = (Vec3f *)&cameras[cameraIndex].x_position;
+        offset = cameras[cameraIndex].viewYawDegrees * D_800A6420;
         {
             u32 roll = func_150ADA20();
 
@@ -132,10 +132,10 @@ f32 func_150ADA68(void);
 void *func_151303BC(void *, u8, s32);
 extern f32 frameDelta;
 
-void func_1515B21C(void *arg0) {
+void func_1515B21C(void *source) {
     GameB21CEmitter *emitter;
 
-    emitter = (GameB21CEmitter *)((u8 *)arg0 + 0x28);
+    emitter = (GameB21CEmitter *)((u8 *)source + 0x28);
     emitter->count += emitter->rate * frameDelta;
     if (emitter->count > 1.0f) {
         GameB21CParticle particle;
@@ -205,18 +205,18 @@ void func_1515B21C(void *arg0) {
 
 void func_1515572C(s16 *arg0, s32 arg1, s16 arg2);
 
-void func_1515B5F4(s16 arg0) {
+void func_1515B5F4(s16 owner) {
     struct {
         s16 sp1C;
         s16 pad1E;
     } sp;
 
-    sp.sp1C = arg0;
-    func_1515572C(&sp.sp1C, 0xB, arg0);
+    sp.sp1C = owner;
+    func_1515572C(&sp.sp1C, 0xB, owner);
 }
-void func_1515B62C(void *arg0, s16 *arg1, u8 arg2) {
-    if ((arg2 == 0xB) && (*(s16 *)((u8 *)arg0 + 0x70) == *arg1)) {
-        effectNodeDestroy(arg0);
+void func_1515B62C(void *node, s16 *owner, u8 arg2) {
+    if ((arg2 == 0xB) && (*(s16 *)((u8 *)node + 0x70) == *owner)) {
+        effectNodeDestroy(node);
     }
 }
 void *func_10022EC0(void *, const void *, u32);
@@ -248,7 +248,7 @@ typedef struct {
     f32 pad14;
 } Game188440Motion;
 
-void func_1515B674(s16 arg0) {
+void func_1515B674(s16 owner) {
     s16 count;
     Game188440Particle particle;
     void *result;
@@ -263,8 +263,8 @@ void func_1515B674(s16 arg0) {
     particle.green = 255;
     particle.blue = 255;
     particle.maximum = 255;
-    motion.owner = arg0;
-    particle.owner = arg0;
+    motion.owner = owner;
+    particle.owner = owner;
     particle.endRed = 255;
     particle.endGreen = 255;
     particle.endBlue = 255;
@@ -327,18 +327,18 @@ s32 func_1515B994(void *arg0) {
 void func_1515BA10(s32 arg0) {
 
 }
-void func_1515BA1C(s16 arg0) {
-    func_1515AF90(arg0);
+void func_1515BA1C(s16 cameraIndex) {
+    func_1515AF90(cameraIndex);
 }
 void func_1515BA48(s32 arg0) {
 
 }
-void func_1515BA54(s16 arg0) {
-    func_1515B674(arg0);
+void func_1515BA54(s16 owner) {
+    func_1515B674(owner);
 }
-void func_1515BA80(s16 arg0) {
-    func_1515B5F4(arg0);
+void func_1515BA80(s16 owner) {
+    func_1515B5F4(owner);
 }
-void func_1515BAAC(s16 arg0) {
-    func_1515B5F4(arg0);
+void func_1515BAAC(s16 owner) {
+    func_1515B5F4(owner);
 }
