@@ -1,4 +1,4 @@
-// func_800052A0 (src/main/init_50A0.c): from .scratch/D3EM/func_800052A0_best.c
+// func_800052A0 (src/main/init_50A0.c): stage 6: full=19 text=0 reloc=19 shape=19; text-identical with a function-local static u64 D_8003BC20 (only a function-scope static stops uopt hoisting &G into an s-register; D3E 2026-11-29); needs the same main .bss carve as func_800050A0 (TU .bss 0x8003B260..0x8003BC28)
 typedef struct ThreadState ThreadState;
 extern OSMesgQueue D_8003B9D0;
 extern OSMesg D_8003B9E8[];

@@ -1,4 +1,4 @@
-// func_800050A0 (src/main/init_50A0.c): from .scratch/D3EM/func_800050A0_best.c
+// func_800050A0 (src/main/init_50A0.c): stage 6: full=3 text=0 reloc=3 shape=3; text-identical with a function-local static u64 D_8003B260 (D3E 2026-11-29); needs a main .bss carve: the object then owns .bss and the TU's statics (0x8003B260 stack 0x400, D_8003B9D0 queue, D_8003B9F0 thread, D_8003BC20 u64 ...) must sit at their addresses; extern u64 gives two lui at (Q0308)
 typedef struct ThreadState ThreadState;
 
 typedef struct D3ESchedulerClient {

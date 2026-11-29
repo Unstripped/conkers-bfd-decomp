@@ -1,4 +1,4 @@
-// func_15062800 (src/game/game_83300.c): stage 6: full=33 text=33 reloc=0 shape=2 with 2 deadsweep FAKEs (clean form without them: full=54 shape=20; old draft 90 in this copy). D3F fixes (natural): arg1->view = &cameras[secondIndex] + cameras[secondIndex].child = ... (target addu v1,t7 operand order and cameras t0 / 812 t4), tail table index (u8)(temp - 100) through ((Game83300SwapActor *)actors)[...] (u32 stride constant -> target shift chain, secondIndex+100 hoisted). FAKE if (actors) {} after the index divisions fixes the spill slots (target t2@32 t1@36, 5th slot 40 unused); if (temp && temp) {} in the tail -> 33. Left: secondIndex/firstIndex a2<->a3 (target colours firstIndex first: adjsave firstIndex 4.0 = 24/bucket(18)=6 vs secondIndex 4.33 = 26/6; secondIndex needs n>=22), loop constants 812 t0 / 25 a1 (tie 3.33, 812 bit lower). Tried: for/continue loop forms, &table[i]/table copy (copy-propagated), sizeof/array forms for actor (no change).
+// func_15062800 (src/game/game_83300.c): stage 6: full=16 text=16 reloc=0 shape=18, NO FAKEs (D3M). Natural fixes: for (i = 0; i != 25; i++) with 'if (i == secondIndex || i == firstIndex) continue;' (fixes secondIndex/firstIndex a3/a2 AND loop consts 812 t0 / 25 a1), firstIndex assigned before secondIndex, tail 'if (arg1->link >= 100) { link = arg1->link - 100; ((T *)actors)[link].peer = secondIndex + 100; }' with u8 link in the old viewOffset slot (6 scalar locals keep frame 0x378). Left: caller-save slots t2/t1 at 0x24/0x28 vs target 0x20/0x24 (target reserves an unused slot 0x28 = t0, cameras address web spanning 2 uopt blocks; D3F's FAKE if (actors) {} after the divisions restores it).
 void func_15062800(Game83300SwapActor *arg0, Game83300SwapActor *arg1) {
     s32 firstIndex;
     s32 secondIndex;
@@ -6,15 +6,14 @@ void func_15062800(Game83300SwapActor *arg0, Game83300SwapActor *arg1) {
     s32 temp;
     s32 i;
     Game83300SwapActor *actor;
-    s32 viewOffset;
+    u8 link;
 
     func_15146508(arg0, arg1);
     func_10023A10(arg1, &copy, 0x32C);
     func_10023A10(arg0, arg1, 0x32C);
     func_10023A10(&copy, arg0, 0x32C);
-    secondIndex = arg1 - (Game83300SwapActor *) actors;
     firstIndex = arg0 - (Game83300SwapActor *) actors;
-    if (actors) {}  // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
+    secondIndex = arg1 - (Game83300SwapActor *) actors;
     arg1->slot127 = secondIndex;
     arg1->generation = secondIndex + 1;
     arg1->slot13F = secondIndex;
@@ -38,9 +37,10 @@ void func_15062800(Game83300SwapActor *arg0, Game83300SwapActor *arg1) {
         arg0->effect = 0;
     }
     func_150615DC(arg1);
-    i = 0;
-    do {
-        if (i != secondIndex && i != firstIndex) {
+    for (i = 0; i != 25; i++) {
+        if (i == secondIndex || i == firstIndex) {
+            continue;
+        }
             actor = (Game83300SwapActor *) ((u8 *) &actors + i * 0x32C);
             if (actor->active != 0) {
                 temp = actor->owner;
@@ -53,13 +53,10 @@ void func_15062800(Game83300SwapActor *arg0, Game83300SwapActor *arg1) {
                     }
                 }
             }
-        }
-        i++;
-    } while (i != 25);
-    temp = arg1->link;
-    if (temp >= 100) {
-        ((Game83300SwapActor *) actors)[(u8)(temp - 100)].peer = secondIndex + 100;
-        if (temp && temp) {}  // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
+    }
+    if (arg1->link >= 100) {
+        link = arg1->link - 100;
+        ((Game83300SwapActor *) actors)[link].peer = secondIndex + 100;
     }
     func_150627D4(arg1);
 }

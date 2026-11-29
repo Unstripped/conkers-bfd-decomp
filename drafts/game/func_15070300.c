@@ -1,6 +1,8 @@
-// func_15070300 (src/game/game_981E0.c): stage 4: full=106 text=104 reloc=0 shape=30 (was 146); names updated (D_800BE616 -> multiplayerActive, func_1507515C -> findFirstActiveOwnedActor). Index/partner now Game981E0ActorRecord (0x32C bytes) pointer arithmetic: '(Game981E0ActorRecord *)currentActor - (Game981E0ActorRecord *)&actors' gives the target div 812 with 'li at,812', '(Game981E0ActorRecord *)&actors + kind' gives the target's in-place sll/subu/addu chain in t8 (ixa expansion) -- both match now. Remaining regalloc: target currentActor in a0 (also the findFirstActiveOwnedActor arg, no move), kind v0, owner uncoloured (sw a0,0xA8 at once, reloads), mode a3; ours currentActor v0, kind v1, owner a3, mode t0.
+// func_15070300 (src/game/game_981E0.c): stage 6: full=2 text=2 reloc=0 shape=2 (was 106). Levers applied in D3I copy (whole-file fdiff OK): K&R 's32 *findFirstActiveOwnedActor();' + call with currentActor (currentActor precoloured a0, kind v0, no move a0); 'void func_151C0698(u8 *, s32, s32 *, u8, u8, s32);' (callee reads params 4/5 by lbu home+3; mode precoloured a3, owner uncoloured as target) with func_15070144 passing var_v0 instead of var_v0 & 0xFF (still matches); second kind as 's8 slot' declared right after 'u8 active' (packs into active's word: index v0 / slot v1, no new frame word; s32 slot grew frame 0xB0->0xB8); 'mode = 1' inside the 0x77 arm (as1 then fills the bne delay slot with li a3,1); active = X ? 1 : 0 in both arms (0x28 arm matches). Left (2 lines): 0x77 else arm: target hoists 'move a1,zero' above the lw/lbu test and keeps an empty else block 'b join+1; lw a0,0xA8(sp)'; ours puts 'move a1,zero' in that else block's b delay slot. Tried active=0 + if (4), if/else, else-if chains, ==0 forms (6), dead else stores (8), block pointer local (120).
+/* needs (applied in .scratch/D3I/game_981E0.c): s32 *findFirstActiveOwnedActor(); (K&R; definition in this file takes s32) and void func_151C0698(u8 *, s32, s32 *, u8, u8, s32); (callee reads params 4/5 with lbu home+3) with func_15070144 passing var_v0 (no & 0xFF) */
 void func_15070300(s32 arg0) {
     u8 active;
+    s8 slot;
     u8 *owner;
     u8 mode;
     u8 *partner;
@@ -18,25 +20,19 @@ void func_15070300(s32 arg0) {
 
     partner = NULL;
     kind = currentActor[4];
-    mode = 1;
     if (kind == 0x77) {
+        mode = 1;
         index = ((Game981E0ActorRecord *)currentActor - (Game981E0ActorRecord *)&actors) & 0xFF;
         owner = currentActor;
-        if (index < 2 && (kind = D_800E0BCE[index], active = 1, kind != 0)) {
-            partner = (u8 *)((Game981E0ActorRecord *)&actors + kind);
+        if (index < 2 && (slot = D_800E0BCE[index], active = 1, slot != 0)) {
+            partner = (u8 *)((Game981E0ActorRecord *)&actors + slot);
         } else {
-            active = 0;
-            if ((*(u8 **)(owner + 0x31C))[0x197] != 0) {
-                active = 1;
-            }
+            active = (*(u8 **)(owner + 0x31C))[0x197] != 0 ? 1 : 0;
         }
     } else if (kind == 0x28) {
-        owner = (u8 *)findFirstActiveOwnedActor((s32)currentActor);
+        owner = (u8 *)findFirstActiveOwnedActor(currentActor);
         mode = 0;
-        active = 0;
-        if ((*(u8 **)(owner + 0x31C))[0x197] != 0) {
-            active = 1;
-        }
+        active = (*(u8 **)(owner + 0x31C))[0x197] != 0 ? 1 : 0;
     } else {
         return;
     }

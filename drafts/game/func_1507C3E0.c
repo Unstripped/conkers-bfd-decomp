@@ -1,6 +1,6 @@
-// func_1507C3E0 (src/game/game_A9820.c): stage 3: full=205 text=195 reloc=8 shape=109 (315 vs 329 insns; was 368); D2F1: target is non-leaf without any jal (ra saved, 16-byte arg area, fs0, a1-a3 homed at entry, constrained colouring: x f20/y f18 split to f0/f2 in the p-else arm; then-arm of if(flag) ends in 'b' to the next label = a vanished else arm). A dead call under a constant-propagated local (dbg=0) gives the non-leaf flag + constrained colouring (368->205) but uopt drops the call BEFORE colouring, so x/args are not treated as live across a call (target: args homed, x callee-saved => the call was still present at colouring and vanished later). Unreachable call after goto / if(0): cfe drops it, stays leaf. Fixed constant: case (p->4E&0xF)==1 x=110.0f (0x42DC), draft had 140. Next: find a call uopt keeps through colouring but never emits; x=90 cases store pos[0] from a separate 90.0 materialization (pos[0]=90.0f literal?)
+// func_1507C3E0 (src/game/game_A9820.c): stage 3 (prologue/frame/callee-saved set now match, 324 vs 329 insns): full=100 text=92 reloc=8 shape=27 (was 205). D3B: the target's non-leaf-without-jal comes from a DEAD LOOP with calls that uopt keeps through colouring and ugen deletes (uopt folds only the pre-test to 'ldc 0; fjp'; plain 'if (dbg) f()' folds before colouring, Q1776). Draft uses two FAKE dead loops in the else arm of if(flag): a counter loop (i caller-saved+spilled -> its home = lowest local = frame 0xA0 via pad[8]; its dead init 'move' is what as1 deletes behind the then-arm's b) and a call-result-style loop with 3 calls (x crosses >=3 loop calls -> f20; 1-2 calls give f2/f12). Fixed: 0x2D/4/0x2C/a5 arms go through y; (f32)E6+(f32)E6; x += 120*..; then-arm order; multiplayerActive arms swapped (target tests !=0 first). Remaining: (1) the four x=90 cases store pos[0] from a separate ring temp (target: pos[0] not uopt-promoted; ours promotes pos[0] (M-8) to f14 -> 4 missing mtc1); (2) y colours f0 not f18 and the p-else arm's x/y split pieces (target f0/f2 with mov.s) differ; (3) pos[0]=x+x needs a second add.s. Tried: pos address passed to the dead call / v[15] array (still promoted), chained x=pos[0]=90 (no change).
 extern u8 D_800B85A4[];
-extern u8 D_800BE616;
+extern u8 multiplayerActive;
 
 void func_1507C3E0(GameA9820Actor *a, s16 *out1, s16 *out2, s16 *out3) {
     f32 pos[2];
@@ -9,9 +9,12 @@ void func_1507C3E0(GameA9820Actor *a, s16 *out1, s16 *out2, s16 *out3) {
     f32 x;
     s32 flag;
     s32 kind;
-    s32 dbg; // FAKE: dead call below makes uopt/ugen treat the function as non-leaf (ra save, constrained colouring)
+    s32 dbg; // FAKE: constant 0 that uopt folds only after colouring (dead loops below)
+    s32 r; // FAKE: dead-loop control, redefined after the calls (no callee-saved register)
     GameA9820Nested *p;
     u8 *q;
+    s32 pad[8]; // FAKE: 8 frame words so that i's spill home is the lowest local (sp+0x20, frame 0xA0)
+    s32 i; // FAKE: dead-loop counter: caller-saved + spilled around the dead call (frame bottom), its init is the as1-deleted record behind the then-arm's `b`
 
     flag = 1;
     dbg = 0; // FAKE: see dbg
@@ -23,22 +26,25 @@ void func_1507C3E0(GameA9820Actor *a, s16 *out1, s16 *out2, s16 *out3) {
         pos[0] = x;
     } else if (kind == 0x2D) {
         q = *(u8 **)((u8 *)a + 0x318);
-        pos[1] = *(f32 *)(q + 0x960);
+        y = *(f32 *)(q + 0x960);
         x = *(f32 *)(q + 0x95C);
+        pos[1] = y;
         pos[0] = x;
     } else if (kind == 4) {
-        pos[1] = (f32)*(s16 *)((u8 *)a + 0xE6) * 6.0f;
+        y = (f32)*(s16 *)((u8 *)a + 0xE6) * 6.0f;
         x = (f32)*(s16 *)((u8 *)a + 0xE4) * 3.0f;
+        pos[1] = y;
         pos[0] = x;
     } else if (kind == 0x2C) {
         x = 80.0f;
+        y = 160.0f;
         pos[0] = x;
-        pos[1] = 160.0f;
+        pos[1] = y;
     } else if (*((u8 *)a + 5) == 5) {
+        y = (f32)*(s16 *)((u8 *)a + 0xE6) + (f32)*(s16 *)((u8 *)a + 0xE6);
         x = (f32)*(s16 *)((u8 *)a + 0xE4);
-        y = (f32)*(s16 *)((u8 *)a + 0xE6);
         pos[0] = x;
-        pos[1] = y + y;
+        pos[1] = y;
     } else {
         switch (*((u8 *)a + 4)) {
         case 0:
@@ -73,8 +79,8 @@ void func_1507C3E0(GameA9820Actor *a, s16 *out1, s16 *out2, s16 *out3) {
                 pos[0] = x;
             } else if (*((u8 *)a + 0xAD) != 0) {
                 y = 180.0f;
-                x = 90.0f;
-                pos[0] = x;
+                pos[0] = 90.0f;
+                x = pos[0];
             } else {
                 x = 60.0f;
                 y = 180.0f;
@@ -82,8 +88,7 @@ void func_1507C3E0(GameA9820Actor *a, s16 *out1, s16 *out2, s16 *out3) {
                 if (p != 0) {
                     q = *(u8 **)((u8 *)a + 0x318);
                     if ((q != 0 && *(s16 *)(q + 0x73C) != 0) || *((u8 *)p + 0x197) != 0 || *((u8 *)p + 0x1B3) != 0) {
-                        x = x + x;
-                        pos[0] = x;
+                        x = pos[0] = x + x;
                     }
                     y = y + (f32)(u32) * (u16 *)((u8 *)p + 0x1A6);
                 }
@@ -97,13 +102,13 @@ void func_1507C3E0(GameA9820Actor *a, s16 *out1, s16 *out2, s16 *out3) {
         case 0x25:
         case 0x2E:
             y = 70.0f;
-            x = 90.0f;
-            pos[0] = x;
+            pos[0] = 90.0f;
+            x = pos[0];
             break;
         case 0x36:
             y = 257.0f;
-            x = 90.0f;
-            pos[0] = x;
+            pos[0] = 90.0f;
+            x = pos[0];
             break;
         case 0x9A:
             y = 60.0f;
@@ -125,36 +130,47 @@ void func_1507C3E0(GameA9820Actor *a, s16 *out1, s16 *out2, s16 *out3) {
             pos[0] = x;
             break;
         case 0x53:
-            if (D_800BE616 == 0) {
-                y = 250.0f;
-                x = 90.0f;
-                pos[0] = x;
-            } else {
+            if (multiplayerActive != 0) {
                 x = 150.0f;
                 y = 300.0f;
                 pos[0] = x;
+            } else {
+                y = 250.0f;
+                pos[0] = 90.0f;
+                x = pos[0];
             }
             break;
         default:
-            y = (f32)*(s16 *)((u8 *)a + 0xE6);
+            y = (f32)*(s16 *)((u8 *)a + 0xE6) + (f32)*(s16 *)((u8 *)a + 0xE6);
             x = (f32)*(s16 *)((u8 *)a + 0xE4);
             flag = 0;
-            y = y + y;
             pos[0] = x;
             break;
         }
         if (*((u8 *)a + 0x13C) >= 0x65 && D_800B85A4[*((u8 *)a + 0x13C) * 0x32C] == 0x13) {
-            x = x + 120.0f * *(f32 *)((u8 *)a + 0x14C);
-            y = y + 100.0f * *(f32 *)((u8 *)a + 0x150);
+            x += 120.0f * *(f32 *)((u8 *)a + 0x14C);
+            y += 100.0f * *(f32 *)((u8 *)a + 0x150);
         }
         pos[1] = y;
         if (flag != 0) {
-            y = y * *(f32 *)((u8 *)a + 0x150);
-            pos[0] = pos[0] * *(f32 *)((u8 *)a + 0x14C);
-            x = x * *(f32 *)((u8 *)a + 0x14C);
+            y *= *(f32 *)((u8 *)a + 0x150);
             pos[1] = y;
-        } else if (dbg) { // FAKE: target keeps a `b` to the join here (vanished else arm)
-            func_1507C370();
+            x *= *(f32 *)((u8 *)a + 0x14C);
+            pos[0] *= *(f32 *)((u8 *)a + 0x14C);
+        } else {
+            // FAKE: two dead loops: uopt keeps them (and their calls) through colouring, then folds the
+            // pre-test to `ldc 0; fjp` and ugen deletes them. Target: non-leaf without jal, a1-a3 homed,
+            // x callee-saved f20 (needs >= 3 calls in a loop), `b` to the join, frame 0xA0.
+            for (i = dbg; i != 0; i--) {
+                func_1507C370();
+            }
+            r = dbg;
+            while (r != 0) {
+                func_1507C370();
+                func_1507C370();
+                func_1507C370();
+                r = dbg;
+            }
         }
     }
     if (out1 != 0) {
