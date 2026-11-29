@@ -260,7 +260,7 @@ void func_80018E0C(void *);
 extern u8 D_8002AC5C;
 extern u32 D_8002AE44;
 
-void func_80009400(s32 arg0) {
+void func_80009400(s32 unused) {
     u32 done;
     AudioTaskRecord *previous;
     void *message;
@@ -540,31 +540,31 @@ void func_800099BC(void) {
     D_8002AE48 = 0;
     D_8002AE44++;
 }
-void func_80009B2C(void *arg0) {
-    if (((u32)arg0 & 1) == 0) {
-        ((AudioBufferState *)arg0)->count--;
+void func_80009B2C(void *record) {
+    if (((u32)record & 1) == 0) {
+        ((AudioBufferState *)record)->count--;
     }
 }
 void func_80009BE4(void *);
 
-void func_80009B4C(void *arg0) {
-    if (((u32)arg0 & 1) == 0) {
-        ((AudioBufferState *)arg0)->count--;
-        if (((AudioBufferState *)arg0)->count == 0) {
-            func_80009BE4(arg0);
+void func_80009B4C(void *record) {
+    if (((u32)record & 1) == 0) {
+        ((AudioBufferState *)record)->count--;
+        if (((AudioBufferState *)record)->count == 0) {
+            func_80009BE4(record);
         }
     }
 }
-void func_80009B90(void *arg0) {
-    if (((u32)arg0 & 1) == 0) {
-        if (((AudioBufferState *)arg0)->state == 1) {
-            if (((AudioBufferState *)arg0)->field16 == 1) {
-                ((AudioBufferState *)arg0)->count++;
+void func_80009B90(void *record) {
+    if (((u32)record & 1) == 0) {
+        if (((AudioBufferState *)record)->state == 1) {
+            if (((AudioBufferState *)record)->field16 == 1) {
+                ((AudioBufferState *)record)->count++;
             }
-            ((AudioBufferState *)arg0)->state = 2;
+            ((AudioBufferState *)record)->state = 2;
             return;
         }
-        ((AudioBufferState *)arg0)->count++;
+        ((AudioBufferState *)record)->count++;
     }
 }
 void func_850AD770(void);
@@ -617,7 +617,7 @@ void func_80023D20(void *, s32);
 extern u32 D_8002AE50;
 extern TransferIoMessage D_80041330[];
 
-void *func_80009CBC(void *arg0, s32 mode) {
+void *func_80009CBC(void *slot, s32 mode) {
     AudioBufferState *record;
     AudioBufferState *reuse;
     s32 size;
@@ -628,7 +628,7 @@ void *func_80009CBC(void *arg0, s32 mode) {
     extern AudioBufferState *D_800406A4;
 
     reuse = 0;
-    value = *(u32 *)arg0;
+    value = *(u32 *)slot;
     if (value & 1) {
         if (mode == 0) {
             size = (value & 0xFF) + 1;
@@ -699,7 +699,7 @@ void *func_80009CBC(void *arg0, s32 mode) {
             record->savedValue = value;
             record->count = 0;
             record->field16 = mode;
-            record->ownerSlot = arg0;
+            record->ownerSlot = slot;
             record->state = 0;
             if (D_8002AE50 < 0x28U) {
                 alignedSize = (size + 0xF) & ~0xF;
@@ -714,12 +714,12 @@ void *func_80009CBC(void *arg0, s32 mode) {
                 func_80024920(&D_80041330[D_8002AE50++], 1, 0,
                              (value >> 5) & ~7U, record->buffer, alignedSize,
                              &D_800416F0);
-                *(u32 *)arg0 = (u32)record;
+                *(u32 *)slot = (u32)record;
             }
         }
         return 0;
     }
-    *(u32 *)arg0 = value;
+    *(u32 *)slot = value;
     record = (AudioBufferState *)value;
     if (record->state != 0) {
         if (mode == 1) {
