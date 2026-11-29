@@ -93,3 +93,4 @@
 {"type": "unit", "t": "2026-11-29T09:39:01Z", "unit": "2026-11-29: continue unit hack H4", "commit": "f3e57345faf64612edbcf0158ea965da928abd4f"}
 {"type": "unit", "t": "2026-11-29T10:38:39Z", "unit": "2026-11-29: continue unit hack H5", "commit": "d09bc986007bb44c04db574ca59d0630d5859de1"}
 {"type": "unit", "t": "2026-11-29T11:12:57Z", "unit": "2026-11-29: continue unit lead-measure carry", "commit": "f52ec75dabaf1c6300cef4958e2cf24bf645b022"}
+{"type": "unit", "t": "2026-11-29T12:50:11Z", "unit": "2026-11-29: continue unit names window", "commit": "b1a35ce347ba1207efca37126aba26544b3d5768"}
