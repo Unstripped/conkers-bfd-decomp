@@ -18,6 +18,11 @@ typedef struct T1ACBDB0Args {
     s32 third;
 } T1ACBDB0Args;
 
+typedef union GameCBDB0Value {
+    s32 i;
+    f32 f;
+} GameCBDB0Value;
+
 typedef struct T1ACBDB0Object {
     f32 x0;
     f32 x4;
@@ -46,7 +51,7 @@ typedef struct T1ACBDB0Object {
     u8 flags73;
     u8 pad74[4];
     s32 field78;
-    s32 values[3];
+    GameCBDB0Value values[3];
     s16 field88;
     u8 field8A;
     u8 pad8B[7];
@@ -70,8 +75,7 @@ s32 func_1509E900(s32 arg0, s32 arg1, T1ACBDB0Args *arg2) {
     f32 x;
     f32 y;
     f32 z;
-    s32 pad1; // FAKE: frame word below the locals (original had two more words)
-    s32 pad2; // FAKE: frame word below the locals (original had two more words)
+    s32 pad;
 
     object = func_151149AC(arg0);
     if (object == NULL) {
@@ -105,31 +109,31 @@ s32 func_1509E900(s32 arg0, s32 arg1, T1ACBDB0Args *arg2) {
         if (id != -1) {
             getPathNodePosition(id, &x, &y, &z);
             object->field10 = (s32)x;
-            object->field12 = arg2->second + (s16)(s32)y;
+            object->field12 = arg2->second + (s16)y;
             object->field14 = (s32)z;
         }
         return 1;
     }
     case 3:
         if (2013265920.0f != (f32)arg2->first) {
-            *(f32 *)&object->values[0] = (f32)arg2->first / 65536.0f;
+            object->values[0].f = (f32)arg2->first / 65536.0f;
         }
         if (2013265920.0f != (f32)arg2->second) {
-            *(f32 *)&object->values[1] = (f32)arg2->second / 65536.0f;
+            object->values[1].f = (f32)arg2->second / 65536.0f;
         }
         if (2013265920.0f != (f32)arg2->third) {
-            *(f32 *)&object->values[2] = (f32)arg2->third / 65536.0f;
+            object->values[2].f = (f32)arg2->third / 65536.0f;
         }
         return 1;
     case 4:
         if (arg2->first != 0x7FFFFFFF) {
-            object->values[0] = arg2->first;
+            object->values[0].i = arg2->first;
         }
         if (arg2->second != 0x7FFFFFFF) {
-            object->values[1] = arg2->second;
+            object->values[1].i = arg2->second;
         }
         if (arg2->third != 0x7FFFFFFF) {
-            object->values[2] = arg2->third;
+            object->values[2].i = arg2->third;
         }
         return 1;
     case 5:
@@ -149,7 +153,7 @@ s32 func_1509E900(s32 arg0, s32 arg1, T1ACBDB0Args *arg2) {
     case 8:
         object->field3C &= 0xFFFF;
         object->field3C |= arg2->first << 16;
-        object->values[0] = arg2->second;
+        object->values[0].i = arg2->second;
         return 1;
     case 9:
         func_150E4928(object);
@@ -221,7 +225,7 @@ typedef struct GameCBDB0Object {
     u8 pad6F[4];
     u8 flags73;
     u8 pad74[8];
-    s32 values[3];
+    GameCBDB0Value values[3];
 } GameCBDB0Object;
 
 typedef struct GameCBDB0Actor {
@@ -273,7 +277,7 @@ s32 func_1509ED74(s32 arg0, s32 arg1, GameCBDB0Query *arg2) {
     case 24:
         return object->flags4F;
     case 25:
-        if (object->values[2] == object->values[0]) {
+        if (object->values[2].i == object->values[0].i) {
             return 1;
         }
         return 0;
@@ -293,24 +297,24 @@ s32 func_1509ED74(s32 arg0, s32 arg1, GameCBDB0Query *arg2) {
         return object->x;
     case 33:
         if (arg2->args[2] == 0) {
-            return object->values[0];
+            return object->values[0].i;
         }
         if (arg2->args[2] == 1) {
-            return object->values[1];
+            return object->values[1].i;
         }
         if (arg2->args[2] == 2) {
-            return object->values[2];
+            return object->values[2].i;
         }
         break;
     case 34:
         if (arg2->args[2] == 0) {
-            return *(f32 *)&object->values[0];
+            return object->values[0].f;
         }
         if (arg2->args[2] == 1) {
-            return *(f32 *)&object->values[1];
+            return object->values[1].f;
         }
         if (arg2->args[2] == 2) {
-            return *(f32 *)&object->values[2];
+            return object->values[2].f;
         }
         break;
     case 35:

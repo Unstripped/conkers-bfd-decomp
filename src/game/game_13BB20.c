@@ -12,7 +12,14 @@
  */
 
 void func_150AD8B0(f32 *, f32 *, f32 *);
-extern s32 D_800D3300;
+typedef struct Game13BB20Surface {
+    s32 height;
+    u8 **vertices;
+    s32 offset;
+    s32 owner;
+} Game13BB20Surface;
+
+extern Game13BB20Surface D_800D3300[];
 
 s32 func_1510E670(s32 arg0) {
     u8 **verts;
@@ -99,7 +106,6 @@ void func_150A64C8(s16, s16, void *, s32);
 void func_1510F800(s32);
 extern f32 D_800A2D98;
 extern u8 D_800D3830;
-extern s32 D_800D3300;
 
 f32 func_1510F648(f32 arg0, f32 arg1, f32 arg2) {
     f32 result;
@@ -111,7 +117,7 @@ f32 func_1510F648(f32 arg0, f32 arg1, f32 arg2) {
     func_150A44F0(output, &D_800D3830, 0);
     found = func_150A43E0((s32)arg0, (s32)arg2, output, &D_800D3830);
     if (found != 0) {
-        result = (f32)D_800D3300 * 0.00390625f;
+        result = (f32)D_800D3300[0].height * 0.00390625f;
     } else {
         result = D_800A2D98;
     }
@@ -196,7 +202,6 @@ s32 func_1510F8CC(s32 arg0) {
     return arg0 & 0x1F;
 }
 s32 func_150A3A70(s32, s32);                        /* extern */
-extern s32 D_800D3300;
 
 s32 func_1510F8D8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 count;
@@ -213,18 +218,18 @@ s32 func_1510F8D8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     }
     best = 0;
     target = arg1;
-    bestDiff = target - *(s32 *)((u8 *)&D_800D3300 + 0) * 0.00390625f;
+    bestDiff = target - D_800D3300[0].height * 0.00390625f;
     for (i = 1; i < count; i++) {
-        diff = target - *(s32 *)((u8 *)&D_800D3300 + i * 0x10) * 0.00390625f;
+        diff = target - D_800D3300[i].height * 0.00390625f;
         if ((bestDiff >= 0.0f && diff < bestDiff && diff >= 0.0f) || (bestDiff < 0.0f && bestDiff < diff)) {
             bestDiff = diff;
             best = i;
         }
     }
     if (arg3 != NULL) {
-        *arg3 = *(s32 *)((u8 *)&D_800D3300 + best * 0x10 + 4);
+        *arg3 = (s32)D_800D3300[best].vertices;
     }
-    return *(s32 *)((u8 *)&D_800D3300 + best * 0x10) * 0.00390625f;
+    return D_800D3300[best].height * 0.00390625f;
 }
 
 Game13BB20Node *func_1510FD20(s32, s32);

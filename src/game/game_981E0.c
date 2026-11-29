@@ -2439,8 +2439,8 @@ void func_150712AC(s32 unused) {
     }
 }
 u8 func_151044F4(void);
-void func_150FED30(u8 *, s32, s32);
-void func_150FF084(u8 *, s32, s32);
+void func_150FED30(u8 *, u8, s32);
+void func_150FF084(u8 *, u8, s32);
 
 void func_15071360(s32 unused) {
     struct {

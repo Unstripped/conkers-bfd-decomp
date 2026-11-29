@@ -119,31 +119,29 @@ void func_150E05F8(void *arg0) {
     }
     *(s8 *)((u8 *)arg0 + 0x8A) = var_v0;
 }
-void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
-void func_15145EA4(s32 *, s32 *, s32, s32);
+void *func_15102B38(void *, u8, Vec3f *, Vec3f *, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
+void func_15145EA4(f32 **, f32 **, s32, s32);
 f32 func_150ADA68(void);
 extern u8 D_80088988;
-extern u8 D_800A0F70[];
-extern u8 D_800A0F88[];
+extern Vec3f D_800A0F70[];
+extern Vec3f D_800A0F88[];
 
-void func_150E06D8(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
-    s32 position[3];
+void func_150E06D8(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
+    f32 position[3];
     f32 dimensions[3];
-    s32 *source;
-    s32 *target;
+    f32 *source;
+    f32 *target;
 
     if (*(s32 *)((u8 *)arg0 + 0x1D4) == 0) {
         return;
     }
-    source = (s32 *)(D_800A0F70 + (((u8 *)&arg1)[3] * 0xC));
+    source = &D_800A0F70[*(u8 *)&arg1].x; // FAKE: address-taken read keeps arg1 in its home, so the index is recomputed from lbu sp+0x77 after the calls instead of CSEd and spilled
     target = position;
-    func_15145EA4((s32 *)&source, (s32 *)&target,
+    func_15145EA4(&source, &target,
                   *(s32 *)((u8 *)arg0 + 0x1D4) + (D_80088988 << 6), 1);
     dimensions[1] = (func_150ADA68() * 1) + 2.0f;
     dimensions[0] = (func_150ADA68() * 14.0f) + 28.0f;
-    func_15102B38((s32)arg0, D_80088988,
-                   (s32)(D_800A0F70 + (((u8 *)&arg1)[3] * 0xC)),
-                   (s32)(D_800A0F88 + (((u8 *)&arg1)[3] * 0xC)),
+    func_15102B38(arg0, D_80088988, &D_800A0F70[arg1], &D_800A0F88[arg1],
                    dimensions, (func_150ADA20() % 3U) + 4,
                    (func_150ADA20() % 156U) + 0x64,
                    (func_150ADA68() * 300.0f) + 400.0f,

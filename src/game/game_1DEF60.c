@@ -72,13 +72,13 @@ void func_151B1B34(void *arg0) {
         if (*(s32 *)(*(u8 **)data + 0x1D4) != 0) {
             {
                 Vec3f in1 = D_8008FAD0;
-                pa = (f32 *)&out[1];
-                func_15143134((f32 *)&in1, pa, *(s32 *)(*(u8 **)data + 0x1D4) + 0x800);
+                pa = &out[1].x;
+                func_15143134(&in1.x, pa, *(s32 *)(*(u8 **)data + 0x1D4) + 0x800);
             }
             {
                 Vec3f in0 = D_8008FADC;
-                pb = (f32 *)&out[0];
-                func_15143134((f32 *)&in0, pb, *(s32 *)(*(u8 **)data + 0x1D4) + 0x640);
+                pb = &out[0].x;
+                func_15143134(&in0.x, pb, *(s32 *)(*(u8 **)data + 0x1D4) + 0x640);
             }
             {
                 u8 base;
@@ -128,12 +128,15 @@ void func_151B1B34(void *arg0) {
                                   &emitter.velocityX, &emitter.velocityZ);
                     emitter.velocityY = 0.0f;
                     {
-                        s32 flagsTmp; // FAKE: as1 barrier keeps velocityY store ahead of the soundFlags load
+                        u32 roll;
+
                         emitter.soundFlags &= ~0xC0;
-                        if (func_150ADA20() & 1) {
+                        roll = func_150ADA20();
+                        if (roll & 1) {
                             emitter.soundFlags |= 0x40;
                         }
-                        if (func_150ADA20() & 1) {
+                        roll = func_150ADA20();
+                        if (roll & 1) {
                             emitter.soundFlags |= 0x80;
                         }
                     }
@@ -144,10 +147,10 @@ void func_151B1B34(void *arg0) {
                     *(f32 *)(data + 8) -= 1.0f;
                 } while (*(f32 *)(data + 8) > 1.0f);
             }
-        } else if (*(f32 *)(data + 8) > 1.0f) {
-            do {
+        } else {
+            while (*(f32 *)(data + 8) > 1.0f) {
                 *(f32 *)(data + 8) -= 1.0f;
-            } while (*(f32 *)(data + 8) > 1.0f);
+            }
         }
     }
 }

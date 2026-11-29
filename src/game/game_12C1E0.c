@@ -33,7 +33,7 @@ typedef struct Game12C1E0EmissionOwner {
     u8 (*resource1D4)[0x40];
 } Game12C1E0EmissionOwner;
 
-void func_150FED30(f32 *arg0, s32 arg1, s32 arg2) {
+void func_150FED30(f32 *arg0, u8 arg1, s32 arg2) {
     f32 position[3];
     f32 endpoint[3];
     f32 direction[3];
@@ -85,12 +85,12 @@ void func_150FED30(f32 *arg0, s32 arg1, s32 arg2) {
                      random1 * 200.0f + 600.0f, 50.0f,
                      ((u32)randomWord % 156U) + 0x64, arg0,
                      0x63, 1, 1, 1, 0, 1, 0, kind, 0.0f, 0xFF,
-                     directionSign, 0, *(u8 *)((u8 *)&arg1 + 3), arg2);
+                     directionSign, 0, arg1, arg2);
         if (valid != 0) {
-            func_151D3F14(position, *(u8 *)((u8 *)&arg1 + 3), arg2);
+            func_151D3F14(position, arg1, arg2);
             func_151D4408(hit, normal,
-                (s32)((Game12C1E0EmissionOwner *)arg0)->resource1D4[*(u8 *)(lookup + 2)], arg0, 1.0f, *(u8 *)((u8 *)&arg1 + 3), arg2);
-            func_150FF474(position, points, *(u8 *)((u8 *)&arg1 + 3), arg2);
+                (s32)((Game12C1E0EmissionOwner *)arg0)->resource1D4[*(u8 *)(lookup + 2)], arg0, 1.0f, arg1, arg2);
+            func_150FF474(position, points, arg1, arg2);
         }
     }
 }
@@ -98,27 +98,27 @@ extern s32 func_1503195C(void *arg0, s32 arg1, s32 arg2);
 s32 func_1514654C(void *, s32, s32, void **, void **, s32);
 extern u8 D_800A2050;
 
-void func_150FEFD0(void *arg0, s16 arg1, void *arg2) {
-    u8 *sp34;
-    void *sp30;
+void func_150FEFD0(void *arg0, s16 arg1, f32 *arg2) {
+    void *input;
+    void *output;
     s32 result;
 
     if (arg1 == -1) {
-        *(f32 *)((u8 *)arg2 + 0) = *(f32 *)((u8 *)arg0 + 0x14);
-        *(f32 *)((u8 *)arg2 + 4) = *(f32 *)((u8 *)arg0 + 0x18);
-        *(f32 *)((u8 *)arg2 + 8) = *(f32 *)((u8 *)arg0 + 0x1C);
+        arg2[0] = *(f32 *)((u8 *)arg0 + 0x14);
+        arg2[1] = *(f32 *)((u8 *)arg0 + 0x18);
+        arg2[2] = *(f32 *)((u8 *)arg0 + 0x1C);
         return;
     }
     result = func_1503195C(arg0, arg1, 0);
     if (result == 0) {
-        *(f32 *)((u8 *)arg2 + 0) = *(f32 *)((u8 *)arg0 + 0x14);
-        *(f32 *)((u8 *)arg2 + 4) = *(f32 *)((u8 *)arg0 + 0x18);
-        *(f32 *)((u8 *)arg2 + 8) = *(f32 *)((u8 *)arg0 + 0x1C);
+        arg2[0] = *(f32 *)((u8 *)arg0 + 0x14);
+        arg2[1] = *(f32 *)((u8 *)arg0 + 0x18);
+        arg2[2] = *(f32 *)((u8 *)arg0 + 0x1C);
         return;
     }
-    sp34 = &D_800A2050;
-    sp30 = arg2;
-    func_1514654C(arg0, result, 0, (void **)&sp34, &sp30, 1);
+    input = &D_800A2050;
+    output = arg2;
+    func_1514654C(arg0, result, 0, &input, &output, 1);
 }
 s32 func_150FF288(void *);
 void func_150FF2AC(void *, void *, void *, void *);
@@ -130,7 +130,7 @@ void func_151D5148(void *);
 void func_150F7470(f32 *, f32 *, s32, s32, u8, s32, f32, f32, f32, void *, u8, u8, u8, u8, s32, s8, s32, u8, u8, s32);
 extern f32 D_800A2114, D_800A2118;
 
-void func_150FF084(u8 *arg0, s32 arg1, s32 arg2) {
+void func_150FF084(u8 *arg0, u8 arg1, s32 arg2) {
     f32 position[3];
     f32 endpoint[3];
     f32 direction[3];
@@ -161,13 +161,13 @@ void func_150FF084(u8 *arg0, s32 arg1, s32 arg2) {
         func_150F7470(position, direction, value0, value1, value1 == 0 ? 0 : 1, 0,
                         D_800A2114, D_800A2118, 300.0f, arg0, 1, 1, 1, 0,
                         0x1A, 1, ((u32)func_150ADA20() % 5U) + 0x327, 0,
-                        *(u8 *)((u8 *)&arg1 + 3), arg2);
+                        arg1, arg2);
         if (valid != 0) {
-            func_151D3F14(position, *(u8 *)((u8 *)&arg1 + 3), arg2);
+            func_151D3F14(position, arg1, arg2);
             func_151D4408(hit, normal,
                             (s32)((Game12C1E0EmissionOwner *)arg0)->resource1D4[*(u8 *)(lookup + 2)],
-                            arg0, 1.0f, *(u8 *)((u8 *)&arg1 + 3), arg2);
-            func_150FF474(position, points, *(u8 *)((u8 *)&arg1 + 3), arg2);
+                            arg0, 1.0f, arg1, arg2);
+            func_150FF474(position, points, arg1, arg2);
         }
     }
 }

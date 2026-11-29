@@ -2381,17 +2381,17 @@ s32 characterFlamethrowerUpdate(FxCf9C34Actor *actor) {
         state->flags150 &= ~0x10;
     }
     if (identity->joints != 0) {
-        s32 *in[4];
-        s32 *out[4];
+        Vec3f *in[4];
+        Vec3f *out[4];
 
-        in[0] = (s32 *)&state->anchor08;
-        in[1] = (s32 *)&state->anchor14;
-        in[2] = (s32 *)&state->anchor90;
-        in[3] = (s32 *)&state->anchorD4;
-        out[0] = (s32 *)&pos;
-        out[1] = (s32 *)&endPos;
-        out[2] = (s32 *)&vec280;
-        out[3] = (s32 *)&vec274;
+        in[0] = &state->anchor08;
+        in[1] = &state->anchor14;
+        in[2] = &state->anchor90;
+        in[3] = &state->anchorD4;
+        out[0] = &pos;
+        out[1] = &endPos;
+        out[2] = &vec280;
+        out[3] = &vec274;
         func_15145EA4((s32 *)in, (s32 *)out, (s32)identity->joints + (state->joint << 6), 4);
         state->flags150 &= ~1;
     } else {
