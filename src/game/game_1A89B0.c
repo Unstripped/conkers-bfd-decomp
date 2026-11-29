@@ -74,22 +74,22 @@ s32 func_1517B500(Game36680Record *arg0, Game36680Record *arg1, s32 *arg2, s16 a
     arg1->z = arg0->z;
     return 0;
 }
-s32 func_1517B6E8(void *arg0, void *arg1, s32 *arg2, u8 *arg3) {
-    s32 temp_t1;
+s32 func_1517B6E8(Game36680Record *arg0, Game36680Record *arg1, s32 *arg2, u8 *arg3) {
+    s32 value;
 
-    if ((*arg2) >= 0x600) {
-        *(s16 *)((u8 *)arg1 + 2) = (s16) ((*(s16 *)((u8 *)arg0 + 2) + ((*arg2) >> 6)) - 0x18);
-        *(s16 *)((u8 *)arg1 + 0) = (s16) ((*(s16 *)((u8 *)arg0 + 0) + ((s32) *arg2 >> 8)) - 6);
-        temp_t1 = (s32) ((s32) (*arg3 << 7) / (s32) (((s32) *arg2 >> 6) - 0x17)) >> 4;
-        if (temp_t1 < (s32) *arg3) {
-            *arg3 = (u8) temp_t1;
+    if (*arg2 >= 0x600) {
+        arg1->y = (arg0->y + (*arg2 >> 6)) - 0x18;
+        arg1->x = (arg0->x + (*arg2 >> 8)) - 6;
+        value = ((*arg3 << 7) / ((*arg2 >> 6) - 0x17)) >> 4;
+        if (value < *arg3) {
+            *arg3 = value;
         }
         *arg2 = 0x600;
     } else {
-        *(s16 *)((u8 *)arg1 + 0) = (s16) *(s16 *)((u8 *)arg0 + 0);
-        *(s16 *)((u8 *)arg1 + 2) = (s16) *(s16 *)((u8 *)arg0 + 2);
+        arg1->x = arg0->x;
+        arg1->y = arg0->y;
     }
-    *(s16 *)((u8 *)arg1 + 4) = (s16) *(s16 *)((u8 *)arg0 + 4);
+    arg1->z = arg0->z;
     return 0;
 }
 s32 func_1517B7A8(void *arg0, void *arg1, s32 *arg2, s32 arg3) {

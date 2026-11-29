@@ -176,7 +176,7 @@ typedef struct T1CSphere {
 } T1CSphere;
 
 s32 func_1508108C(void *);
-extern u8 D_8009BD32;
+extern u8 D_8009BD32[];
 s32 func_151452C4(void *, void *, T1CVec3 *, f32, T1CVec3 *, T1CVec3 *, f32 *, f32 *);
 
 s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3 *arg4,
@@ -209,7 +209,7 @@ s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3
     if (sel == -1) {
         return -1;
     }
-    type = ((u8 *)&D_8009BD32)[sel * 4];
+    type = D_8009BD32[sel * 4];
     spheres = (T1CSphere *)D_80086C60[type];
     count = D_8009CBCC[type];
     *arg6 = -1.0f;
@@ -230,7 +230,7 @@ s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3
                 localPos.x = sphere->x;
                 localPos.y = sphere->y;
                 localPos.z = sphere->z;
-                func_15143134((f32 *)&localPos, (f32 *)&center, (s32)((u8 *)transform + (sphere->joint << 6)));
+                func_15143134(&localPos.x, &center.x, (s32)((u8 *)transform + (sphere->joint << 6)));
                 if (func_151452C4(arg1, arg2, &center, (f32)sphere->radius * arg0->radiusScale,
                                   &hit, &normal, &dist, &nearDist) != 0
                     && (*arg6 == -1.0f || (dist < *arg6 && sphere->priority >= bestPriority))) {
@@ -251,12 +251,11 @@ s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3
     }
     *arg6 = dist;
     *arg7 = bestIndex;
-    sphere = (T1CSphere *)((u8 *)spheres + bestIndex * 10);
-    *arg9 = sphere->priority;
-    *arg8 = sphere->joint;
-    arg10[0] = sphere->x;
-    arg10[1] = sphere->y;
-    arg10[2] = sphere->z;
+    *arg9 = spheres[bestIndex].priority;
+    *arg8 = spheres[bestIndex].joint;
+    arg10[0] = spheres[bestIndex].x;
+    arg10[1] = spheres[bestIndex].y;
+    arg10[2] = spheres[bestIndex].z;
     *arg3 = bestHit;
     if (D_80086C60) {}  // FAKE: deadsweep dead read: as1 schedule/int temp ring after the copies
     *arg4 = bestNormal;

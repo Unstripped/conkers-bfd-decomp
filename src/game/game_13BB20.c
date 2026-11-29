@@ -32,8 +32,8 @@ s32 func_1510E670(s32 arg0) {
     f32 normal[3];
     f32 normal_y;
 
-    verts = *(u8 ***)((u8 *)&D_800D3300 + (arg0 * 0x10) + 4);
-    offset = *(s32 *)((u8 *)&D_800D3300 + (arg0 * 0x10) + 8);
+    verts = D_800D3300[arg0].vertices;
+    offset = D_800D3300[arg0].offset;
     if (verts != 0) {
         v0 = (s16 *)(verts[0] + offset);
         v1 = (s16 *)(verts[1] + offset);

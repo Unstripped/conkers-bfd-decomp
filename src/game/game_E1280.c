@@ -244,7 +244,7 @@ void func_150B5088(void *);
 s32 func_150B4294(T1CEmitter *arg0) {
     T1CEmitState *state;
     T1CEmitEntry *entries;
-    T1CEmitEntry *entry;
+    s32 pad;
     f32 random;
     f32 diff;
     Vec3f velocity;
@@ -282,14 +282,10 @@ s32 func_150B4294(T1CEmitter *arg0) {
             entries[arg0->head].channel20 = state->channel48;
             random = func_150ADA68();
             state->channel48 = state->channel48 + (state->base30 + random * state->range31);
-            entry = &entries[0] + arg0->head; // FAKE: base-first addu (Q0813)
-            entry->velocity10 = entry->velocity10 + state->gravity * delta;
-            entry = &entries[0] + arg0->head; // FAKE: base-first addu (Q0813)
-            entry->position.x = entry->position.x + entry->velocityC * delta;
-            entry = &entries[0] + arg0->head; // FAKE: base-first addu (Q0813)
-            entry->position.y = entry->position.y + entry->velocity10 * delta;
-            entry = &entries[0] + arg0->head; // FAKE: base-first addu (Q0813)
-            entry->position.z = entry->position.z + entry->velocity14 * delta;
+            entries[arg0->head].velocity10 += state->gravity * delta;
+            entries[arg0->head].position.x += entries[arg0->head].velocityC * delta;
+            entries[arg0->head].position.y += entries[arg0->head].velocity10 * delta;
+            entries[arg0->head].position.z += entries[arg0->head].velocity14 * delta;
             arg0->head = arg0->head + 1;
             if (arg0->head == arg0->capacity) {
                 arg0->head = 0;

@@ -34,9 +34,9 @@ typedef struct Game209B50Secondary {
     f32 field44;
 } Game209B50Secondary;
 
-void func_151DC6A0(void *arg0, s32 arg1, s32 arg2) {
+void func_151DC6A0(void *arg0, u8 arg1, s32 arg2) {
     func_15103254((s16)((func_150ADA20() % 5U) + 0xC), ((func_150ADA20() % 56U) + 0xC8) & 0xFF,
-                  (func_150ADA68() * 600.0f) + D_800AB518, arg0, 0xFF, ((u8 *)&arg1)[3], arg2);
+                  (func_150ADA68() * 600.0f) + D_800AB518, arg0, 0xFF, *(u8 *)&arg1, arg2); // FAKE: address-taken read keeps u8 arg1 in its home, every use reloads lbu 0x87(sp)
     {
         Game209B50Secondary packet;
 
@@ -62,14 +62,14 @@ void func_151DC6A0(void *arg0, s32 arg1, s32 arg2) {
         packet.field34 = 390.0f;
         packet.field3C = D_800AB524;
         packet.field44 = 1.0f;
-        func_15150178(&packet.field00, packet.position.values, 0, ((u8 *)&arg1)[3], arg2);
+        func_15150178(&packet.field00, packet.position.values, 0, arg1, arg2);
     }
-    func_151D3F14(arg0, ((u8 *)&arg1)[3], arg2);
+    func_151D3F14(arg0, arg1, arg2);
     func_15182670(0xFF, 0xFF, 0xFF, ((func_150ADA20() % 51U) + 0x96) & 0xFF,
-                  (func_150ADA20() % 5U) + 8, 0, ((u8 *)&arg1)[3], arg2);
+                  (func_150ADA20() % 5U) + 8, 0, arg1, arg2);
 }
 
-void func_151DC6A0(void *, s32, s32);
+void func_151DC6A0(void *, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 
 void func_151DC8BC(void *arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5) {

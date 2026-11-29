@@ -2408,7 +2408,7 @@ void func_150FC438(struct Game128D70Actor *arg0, struct Game128D70Actor *arg1, u
 void func_15071278(s32 unused) {
     func_150FC438((struct Game128D70Actor *)currentActor, 0, 1, currentActor[0x85]);
 }
-void func_150FE860(u8 *, s32, s32);
+void func_150FE860(u8 *, u8, s32);
 void *func_151D8868(s8 *, s32, u8, s32);
 
 void func_150712AC(s32 unused) {

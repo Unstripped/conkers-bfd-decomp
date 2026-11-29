@@ -336,7 +336,7 @@ typedef struct GameA25D4Color {
     u8 b;
 } GameA25D4Color;
 
-void func_150E7290(s32, s32, s32);
+void func_150E7290(u8, u8, s32);
 void func_150E68B0(void *, s32, void *, u8);
 void func_10010344(s32, void *, s32, s32, s32);
 void func_151C8674(void *, s32);

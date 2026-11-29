@@ -1071,44 +1071,37 @@ typedef struct Game83300InteractionActor {
 
 extern s8 playerActorCount;
 
-void func_150597FC(struct127 *arg0)
-{
-  s32 i;
-  struct126 *temp_a2;
-  struct127 *new_var;
-  s32 new_var2;
-  struct127 *temp;
-  u8 temp_v1;
-  s32 one;
-  one = 1;
-  new_var2 = contactSlotMask;
-  for (i = 0; i < playerActorCount; i++)
-  {
-    temp = (struct127 *)((u8 *)&actors + i * 0x32C);
-    if (((((((1 << i) & new_var2) && (temp->unk13C == 0)) && (temp->disable_run == 0)) && (temp->interaction_state == one)) && (temp->stunned == 0)) && (temp->playerIndex != 0xFF))
-    {
-      break;
-    }
-  }
+void func_150597FC(struct127 *arg0) {
+    s32 i;
+    Game83300InteractionState *state;
+    Game83300InteractionActor *other;
+    s32 mask;
+    s32 id;
 
-  if (i != playerActorCount)
-  {
-    temp = (struct127 *)((u8 *)&actors + i * 0x32C);
-    if (temp->unk13C == 0)
-    {
-      temp_a2 = temp->playerData;
-      if ((((((((((temp_a2->unk27 == 0) && (temp->health != 0)) && (arg0->unk13D == (one * 0))) && (((arg0->stunned != 0) || (arg0->unk25C & 0x1000)) || (arg0->id == 0x57))) && (arg0->unk28 == 0.0f)) && (temp->unk28 == 0.0f)) && (arg0->unk25C & 8)) && (temp_a2->unk19B == 0)) && (((temp_v1 = arg0->id, temp_v1 != 0xA9)) || ((*((u8 *) (&temp->pad128))) == 0))) && ((temp_v1 != 0xA8) || ((*((u8 *) (&temp->pad128))) != 0)))
-      {
-        if (temp_v1)
-        {
+    mask = contactSlotMask;
+    for (i = 0; i < playerActorCount; i++) {
+        other = (Game83300InteractionActor *)actors + i;
+        if (((1 << i) & mask) && other->unk13C == 0 && other->unk89 == 0 &&
+            other->unk0 == 1 && other->unk104 == 0 && other->unk127 != 0xFF) {
+            break;
         }
-        (new_var = temp)->unk13C = currentActorIndex + 0x64;
-        new_var->xz_velocity = 0.0f;
-        *((s16 *) (((u8 *) temp_a2) + 0x18)) = 0;
-        func_1505959C(arg0, i, temp_a2);
-      }
     }
-  }
+    if (i != playerActorCount) {
+        other = (Game83300InteractionActor *)actors + i;
+        if (other->unk13C == 0) {
+            state = other->unk31C;
+            if (state->unk27 == 0 && other->unk1CA != 0 && arg0->unk13D == 0 &&
+                (arg0->stunned != 0 || (arg0->unk25C & 0x1000) || arg0->id == 0x57) &&
+                arg0->unk28 == 0.0f && other->unk28 == 0.0f && (arg0->unk25C & 8) &&
+                state->unk19B == 0 && ((id = arg0->id) != 0xA9 || other->unk128 == 0) &&
+                (id != 0xA8 || other->unk128 != 0)) {
+                other->unk13C = currentActorIndex + 0x64;
+                other->unk3C = 0.0f;
+                state->unk18 = 0;
+                func_1505959C(arg0, i, state);
+            }
+        }
+    }
 }
 
 u8 func_150599C8(Game83300State585F0 *actor, u8 arg1, u16 targetAngle) {
@@ -1373,66 +1366,67 @@ extern f32 D_800994CC;
 extern f32 D_800994D0;
 extern u8 D_800CC27C;
 
-void func_1505A3A8(f32 targetSpeed, void *actor, f32 arg2, f32 arg3, u8 arg4) {
+void func_1505A3A8(f32 targetSpeed, void *arg1, f32 accel, f32 decel, u8 arg4) {
+    struct127 *actor = arg1;
     u8 flags;
-    f32 dummy = arg3; // FAKE: dead copy numbers arg3 before arg2 so arg2 gets $f20
+    f32 dummy = decel; // FAKE: dead copy numbers decel before accel so accel gets $f20
 
-    arg2 *= D_800D1550;
-    arg3 *= D_800D1550;
-    if ((D_800CC27C != 0) && (*(f32 *)((u8 *)actor + 0x28) < 5.0f) && (*(s32 *)((u8 *)actor + 0) != 0x1E)) {
-        arg2 = 0.0f;
+    accel *= D_800D1550;
+    decel *= D_800D1550;
+    if ((D_800CC27C != 0) && (actor->unk28 < 5.0f) && (actor->interaction_state != 0x1E)) {
+        accel = 0.0f;
     }
-    if (*(s32 *)((u8 *)actor + 0) == 1) {
-        if (*(u8 *)((u8 *)actor + 0xAD) != 0) {
-            arg3 *= D_800994C0;
-            arg2 = 2.0f;
+    if (actor->interaction_state == 1) {
+        if (actor->in_water != 0) {
+            decel *= D_800994C0;
+            accel = 2.0f;
         }
-        if (*(u8 *)((u8 *)actor + 0xA8) != 0) {
-            arg3 *= 0.25f;
+        if (actor->unkA8 != 0) {
+            decel *= 0.25f;
         }
-        flags = *(u8 *)((u8 *)actor + 0x81);
+        flags = actor->unk81;
         if (flags != 0) {
             if (flags & 0x40) {
                 if (flags & 0x20) {
-                    arg3 = 0.0f;
+                    decel = 0.0f;
                 } else {
-                    arg3 = D_800994C4;
+                    decel = D_800994C4;
                 }
             } else {
-                arg3 *= D_800994C8;
-                if ((s32) arg4 >= 0x2E) {
-                    arg2 *= 0.5f;
+                decel *= D_800994C8;
+                if (arg4 >= 0x2E) {
+                    accel *= 0.5f;
                 }
-                if ((s32) arg4 >= 0x5B) {
+                if (arg4 >= 0x5B) {
                     targetSpeed *= 0.5f;
                 }
             }
         }
-        if (*(u8 *)((u8 *)actor + 0xAE) != 0) {
-            arg3 *= D_800994CC;
+        if (actor->unkAE != 0) {
+            decel *= D_800994CC;
         }
     }
     if (targetSpeed < 0.0f) {
-        if (*(f32 *)((u8 *)actor + 0x3C) > 0.0f) {
-            arg3 += arg2;
+        if (actor->xz_velocity > 0.0f) {
+            decel += accel;
         } else {
-            arg3 = arg2;
+            decel = accel;
         }
-    } else if (*(f32 *)((u8 *)actor + 0x3C) < 0.0f) {
-        arg2 += arg3;
+    } else if (actor->xz_velocity < 0.0f) {
+        accel += decel;
     }
-    if (targetSpeed < *(f32 *)((u8 *)actor + 0x3C)) {
-        *(f32 *)((u8 *)actor + 0x3C) = *(f32 *)((u8 *)actor + 0x3C) - arg3;
-        if (*(f32 *)((u8 *)actor + 0x3C) < targetSpeed) {
-            *(f32 *)((u8 *)actor + 0x3C) = targetSpeed;
+    if (targetSpeed < actor->xz_velocity) {
+        actor->xz_velocity -= decel;
+        if (actor->xz_velocity < targetSpeed) {
+            actor->xz_velocity = targetSpeed;
         }
     } else {
-        if ((targetSpeed - 1.0f) < *(f32 *)((u8 *)actor + 0x3C)) {
-            arg2 *= D_800994D0;
+        if ((targetSpeed - 1.0f) < actor->xz_velocity) {
+            accel *= D_800994D0;
         }
-        *(f32 *)((u8 *)actor + 0x3C) = *(f32 *)((u8 *)actor + 0x3C) + arg2;
-        if (targetSpeed < *(f32 *)((u8 *)actor + 0x3C)) {
-            *(f32 *)((u8 *)actor + 0x3C) = targetSpeed;
+        actor->xz_velocity += accel;
+        if (targetSpeed < actor->xz_velocity) {
+            actor->xz_velocity = targetSpeed;
         }
     }
 }

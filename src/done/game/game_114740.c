@@ -24,7 +24,7 @@ void *func_151D8868(void *, s32, u8, s32);
 extern Game114740Pair D_80088A5C;
 extern f32 D_800A1340, D_800A1344, D_800A1348, D_800A134C;
 
-void func_150E7290(s32 arg0, s32 arg1, s32 arg2) {
+void func_150E7290(u8 arg0, u8 arg1, s32 arg2) {
     Game114740Pair pair;
     f32 position[2];
     Game114740Event event;
@@ -47,19 +47,20 @@ void func_150E7290(s32 arg0, s32 arg1, s32 arg2) {
             if (func_150ADA20() & 1) flags4 = 4;
             else flags4 = 0;
             func_150E75A0(position, (scale * 150.0f + 200.0f) * D_800A1348,
-                (s16)(random % 201U + 0x1F4), (u8)(flags4 | flags2) | 9,
-                (func_150ADA20() % 26U + 0x64), 0xFF, 0x40, 3,
-                (s32)&pair, 2, *((u8 *)&arg1 + 3), arg2);
+                random % 201U + 0x1F4,
+                (u8)(flags4 | flags2) | 9, // FAKE: no-op (u8) burns one ugen $t slot for the or/ori/andi at 0x150E73DC
+                func_150ADA20() % 26U + 0x64, 0xFF, 0x40, 3,
+                (s32)&pair, 2, arg1, arg2);
         } else {
             scale = func_150ADA68();
-            flags4 = func_150ADA20();
+            flags4 = func_150ADA20(); // ORIG: second value of flags4 spills to its home 72(sp) (sw v0 at 0x150E7460; then-branch flags4 sw v1 at 0x150E7388)
             func_150E76D0((scale * 100.0f + 150.0f) * D_800A134C,
-                (s16)(flags4 % 201U + 0x1F4), 9,
-                (u8)(func_150ADA20() % 26U + 0x64), 0xFF, 0x40, 3,
-                (s32)&pair, 2, *((u8 *)&arg1 + 3), arg2);
+                flags4 % 201U + 0x1F4, 9,
+                func_150ADA20() % 26U + 0x64, 0xFF, 0x40, 3,
+                (s32)&pair, 2, arg1, arg2);
         }
         func_10010F30(0x360, 0x7FFF, 0, 0, 0);
-        func_15164F0C(1, *((u8 *)&arg0 + 3), 0, *((u8 *)&arg1 + 3), arg2);
+        func_15164F0C(1, arg0, 0, arg1, arg2);
         event.type = 1;
         event.duration = func_150ADA20() % 26U + 0x19;
         event.field5 = 1;

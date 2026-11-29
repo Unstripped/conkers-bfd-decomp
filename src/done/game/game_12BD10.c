@@ -30,7 +30,7 @@ f32 sqrtf(f32);
 #pragma intrinsic(fabsf)
 #pragma intrinsic(sqrtf)
 
-void func_150FE860(Game12BD10State *arg0, s32 arg1, s32 arg2) {
+void func_150FE860(Game12BD10State *arg0, u8 arg1, s32 arg2) {
     Vec3f position;
     Vec3f direction;
     Vec3f right;
@@ -79,14 +79,14 @@ void func_150FE860(Game12BD10State *arg0, s32 arg1, s32 arg2) {
     }
     func_151C229C(&position, &direction, 0, 0, 0, 0, 300.0f, 0.0033333334f,
                    func_150ADA68() * 10.0f + 25.0f, func_150ADA68() * 200.0f + 400.0f, 50.0f,
-                   (u32)func_150ADA20() % 156U + 0x64, arg0, 1, 1, 0, 0, 1, 1,
-                   0, 0x35, 0.0f, 0xFF, -1, 0, ((u8 *)&arg1)[3], arg2);
+                   func_150ADA20() % 156U + 0x64, arg0, 1, 1, 0, 0, 1, 1,
+                   0, 0x35, 0.0f, 0xFF, -1, 0, *(u8 *)&arg1, arg2); // FAKE: address-taken read keeps u8 arg1 in its home, every use reloads lbu 0x117(sp)
     if (arg0->field1D4 != 0 && (*((u8 *)arg0 + 0x74) & 0xF) != 0xF) {
-        func_151D3F14(&position, ((u8 *)&arg1)[3], arg2);
-        func_151D4408(&origin, &delta, matrix, arg0, 1.0f, ((u8 *)&arg1)[3], arg2);
+        func_151D3F14(&position, arg1, arg2);
+        func_151D4408(&origin, &delta, matrix, arg0, 1.0f, arg1, arg2);
         if (func_150ADA20() & 1) {
             func_150FEC28(arg0, D_80088BA0, &D_800A2000, D_800A200C, &position,
-                          ((u8 *)&arg1)[3], arg2);
+                          arg1, arg2);
         }
     }
 }

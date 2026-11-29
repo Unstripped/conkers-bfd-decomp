@@ -153,33 +153,33 @@ void func_151B2EC4(s32 arg0, s32 arg1, u8 arg2) {
     func_15169850(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
 }
 void func_151B2F04(u8 *arg0, u8 *arg1, u8 arg2) {
-    s32 temp_a2;
-    s32 temp_v1;
-    s32 replacement;
-    u8 *temp_v0;
+    s32 current;
+    s32 first;
+    s32 second;
+    u8 *slots;
 
-    temp_v0 = (void *)(arg0 + 0x28);
+    slots = arg0 + 0x28;
     if (arg2 == 0x2D) {
-        temp_v1 = *(s32 *)((u8 *)arg1 + 0);
-        temp_a2 = *(s32 *)temp_v0;
-        if (temp_v1 == temp_a2) {
-            *(s32 *)temp_v0 = (s32) *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)((u8 *)temp_v0 + 4) = (u8) *(u8 *)((u8 *)arg1 + 9);
-        } else if ((replacement = *(s32 *)((u8 *)arg1 + 4)) == temp_a2) {
-            *(s32 *)temp_v0 = temp_v1;
-            *(u8 *)((u8 *)temp_v0 + 4) = (u8) *(u8 *)((u8 *)arg1 + 8);
+        first = *(s32 *)arg1;
+        current = *(s32 *)slots;
+        if (first == current) {
+            *(s32 *)slots = *(s32 *)(arg1 + 4);
+            slots[4] = arg1[9];
+        } else if ((second = *(s32 *)(arg1 + 4)) == current) {
+            *(s32 *)slots = first;
+            slots[4] = arg1[8];
         }
-        replacement = *(s32 *)(arg1 + 4);
-        temp_v1 = *(s32 *)arg1;
-        temp_a2 = *(s32 *)((u8 *)temp_v0 + 8);
-        if (temp_v1 == temp_a2) {
-            *(s32 *)((u8 *)temp_v0 + 8) = replacement;
-            *(u8 *)((u8 *)temp_v0 + 0xC) = (u8) *(u8 *)((u8 *)arg1 + 9);
+        second = *(s32 *)(arg1 + 4);
+        first = *(s32 *)arg1;
+        current = *(s32 *)(slots + 8);
+        if (first == current) {
+            *(s32 *)(slots + 8) = second;
+            slots[0xC] = arg1[9];
             return;
         }
-        if (replacement == temp_a2) {
-            *(s32 *)((u8 *)temp_v0 + 8) = temp_v1;
-            *(u8 *)((u8 *)temp_v0 + 0xC) = (u8) *(u8 *)((u8 *)arg1 + 8);
+        if (second == current) {
+            *(s32 *)(slots + 8) = first;
+            slots[0xC] = arg1[8];
         }
     }
 }
