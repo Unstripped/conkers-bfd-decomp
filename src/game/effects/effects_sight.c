@@ -884,9 +884,8 @@ typedef struct SightSpawnCommands {
     SightSpawnCommand entries[2];
 } SightSpawnCommands;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151C9198 CURRENT (760) */
-void func_151C9198(struct Game15F680TransformState **arg0, Sight8FCCVector *arg1,
-                   void *arg2, s32 arg3, s32 arg4, volatile u8 arg5, u8 arg6, u8 arg7, s32 arg8) {
+void func_151C9198(void **arg0, f32 *arg1, s16 *arg2, f32 *arg3, s32 arg4, u8 arg5, u8 arg6,
+                   u8 arg7, s32 arg8) {
     Sight8FCCVector vector0, vector1, vector2;
     SightSpawnDescriptor descriptor;
     struct Game15F680TransformState *result;
@@ -906,7 +905,7 @@ void func_151C9198(struct Game15F680TransformState **arg0, Sight8FCCVector *arg1
         descriptor.pitch += 90.0f;
         descriptor.field08 = D_800AAC7C;
         descriptor.roll = 0.0f;
-        descriptor.position = *arg1;
+        descriptor.position = *(Sight8FCCVector *)arg1;
         descriptor.motion[0] = 0.0f;
         descriptor.motion[1] = 0.0f;
         descriptor.motion[2] = 0.0f;
@@ -919,10 +918,11 @@ void func_151C9198(struct Game15F680TransformState **arg0, Sight8FCCVector *arg1
         } else {
             flags = 0;
         }
-        descriptor.flags = flags | 0x900 | 0x10000 | 0x4000 | 0x40000 | 0x80000;
+        descriptor.flags = flags | 0x800 | 0x100 | 0x10000 | 0x4000 | 0x40000 | 0x80000;
         descriptor.lifetime = 0x12C;
         descriptor.kind = 0x36;
         descriptor.field58 = 0;
+        descriptor.owner = arg4;
         descriptor.channels[0] = 0xFF;
         descriptor.channels[1] = 0;
         descriptor.channels[2] = 0;
@@ -938,16 +938,13 @@ void func_151C9198(struct Game15F680TransformState **arg0, Sight8FCCVector *arg1
         descriptor.field72 = 1;
         descriptor.field74 = 0xFF;
         descriptor.field69 = -1;
-        descriptor.owner = arg4;
         result = func_15132A4C(&descriptor, 3, 0xFF, 0, arg7, arg8);
         arg0[0] = result;
         if (result != 0) {
-            offset = 0;
-            do {
+            for (offset = 0; offset < 2; offset++) {
                 effect = arg0[0];
-                func_15133760((s32)((u8 *)effect + offset + 0x90), effect);
-                offset += 0x40;
-            } while (offset != 0x80);
+                func_15133760((s32)((u8 *)effect + offset * 0x40 + 0x90), effect);
+            }
         }
         descriptor.field69 = 2;
         commands.count = 2;
@@ -955,7 +952,7 @@ void func_151C9198(struct Game15F680TransformState **arg0, Sight8FCCVector *arg1
         commands.entries[1].mode = 6;
         commands.entries[0].value = 0x3E;
         commands.entries[1].value = 0x3E;
-        if (arg5 != 0) {
+        if (arg5) {
             commands.entries[0].id = 0x87;
             commands.entries[1].id = 0x88;
         } else {
@@ -967,16 +964,14 @@ void func_151C9198(struct Game15F680TransformState **arg0, Sight8FCCVector *arg1
         result = func_15132A4C(&descriptor, 3, 0xFF, 0x14, arg7, arg8);
         arg0[1] = result;
         if (result != 0) {
-            offset = 0;
-            do {
+            for (offset = 0; offset < 2; offset++) {
                 effect = arg0[1];
-                func_15133760((s32)((u8 *)effect + offset + 0x90), effect);
-                offset += 0x40;
-            } while (offset != 0x80);
+                func_15133760((s32)((u8 *)effect + offset * 0x40 + 0x90), effect);
+            }
             func_10022EC0((u8 *)arg0[1] + 0x170, &commands, 0x14);
         }
         descriptor.kind = 0x38;
-        if (arg5 != 0) {
+        if (arg5) {
             commands.entries[0].id = 0x89;
             commands.entries[1].id = 0x8A;
         } else {
@@ -986,18 +981,14 @@ void func_151C9198(struct Game15F680TransformState **arg0, Sight8FCCVector *arg1
         result = func_15132A4C(&descriptor, 3, 0xFF, 0x14, arg7, arg8);
         arg0[2] = result;
         if (result != 0) {
-            offset = 0;
-            do {
+            for (offset = 0; offset < 2; offset++) {
                 effect = arg0[2];
-                func_15133760((s32)((u8 *)effect + offset + 0x90), effect);
-                offset += 0x40;
-            } while (offset != 0x80);
+                func_15133760((s32)((u8 *)effect + offset * 0x40 + 0x90), effect);
+            }
             func_10022EC0((u8 *)arg0[2] + 0x170, &commands, 0x14);
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151C9198 */
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/effects_sight/func_151C9198.s")
 void func_1000FD38(void *, void *, s32);
 
 void func_151C94D4(void *effect) {
@@ -1201,7 +1192,7 @@ s32 func_151C9B64(void *effect, s8 *arg1) {
     return 1;
 }
 struct SightSpawnOwner;
-void func_151CA6A0(u8 *, s32);
+void func_151CA6A0(u8 *, u8);
 void func_151CAD28(u8 *, s32);
 void func_151CCE94(struct SightSpawnOwner *);
 void func_151CCD1C(void *, u8, u8, u8);
@@ -1445,7 +1436,164 @@ void func_151C9F38(s32 arg0, u8 arg1, u8 arg2, s8 arg3, u8 arg4) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/effects_sight/func_151CA6A0.s")
+extern f32 D_800AAE8C;
+extern f32 D_800AAE90;
+extern f32 D_800AAE94;
+extern f32 D_800AAE98;
+
+void func_151CA6A0(u8 *arg0, u8 arg1) {
+    struct {
+        f32 x;
+        f32 y;
+        f32 width;
+        f32 height;
+        u8 type;
+        u8 pad11;
+        s16 angle;
+        u16 flags;
+        s16 count;
+        s16 color;
+        u8 mode;
+        u8 arg1;
+        u8 arg2;
+        u8 arg3;
+        u8 time;
+        u8 color0;
+        u8 color1;
+        u8 color2;
+        u8 color3;
+        u8 color4;
+        s32 field24;
+        s32 field28;
+        s32 field2C;
+        s32 field30;
+        s32 field34;
+        s32 field38;
+        s32 field3C;
+        u8 field40;
+        u8 field41;
+        u8 pad42[2];
+        u8 field44;
+        u8 pad45[0x13];
+    } spawn;
+    struct {
+        u8 *owner;
+        f32 zero;
+        f32 scale;
+        u8 bytes[2];
+        u8 pad0E[0xA];
+        f32 field18;
+        f32 field1C;
+        f32 field20;
+        f32 field24;
+        f32 field28;
+        u8 pad2C[0x30];
+    } payload;
+    void *object;
+
+    payload.bytes[1] = 0;
+    payload.bytes[0] = 0;
+    spawn.height = 25.0f;
+    spawn.width = 25.0f;
+    payload.owner = arg0;
+    payload.zero = 0.0f;
+    payload.scale = 130.0f;
+    if (maxPlayerIndex > 0) {
+        spawn.type = 0x73;
+    } else {
+        spawn.type = 0x5D;
+    }
+    spawn.angle = 300;
+    spawn.flags = (1 << (arg0[0x23D] + 11)) | 0x50;
+    spawn.count = 1;
+    spawn.color = 0xFF;
+    spawn.mode = 7;
+    spawn.arg1 = 0;
+    spawn.arg2 = 0xFF;
+    spawn.arg3 = 0;
+    spawn.time = 0x82;
+    spawn.color0 = 0xFF;
+    spawn.color1 = 0xFF;
+    spawn.color2 = 0xFF;
+    spawn.color3 = 0xFF;
+    spawn.color4 = 0xFF;
+    spawn.field24 = 0;
+    spawn.field28 = 0x200004;
+    spawn.field2C = 0x1F0601;
+    spawn.field30 = 8;
+    spawn.field34 = 0x44;
+    spawn.field38 = 0x80;
+    spawn.field3C = 0x20;
+    spawn.field40 = 0;
+    spawn.field41 = 10;
+    spawn.field44 = arg0[0x23D];
+    spawn.flags &= ~6;
+    spawn.flags |= 6;
+    spawn.x = 25.0f;
+    spawn.y = 25.0f;
+    object = func_1515548C(&spawn, arg1 ? 4 : 0, 0, 0, 0x58, 0xFF, 1);
+    if (object != NULL) {
+        func_10022EC0((u8 *)object + 0x70, &payload, 0x58);
+    }
+    spawn.flags &= ~6;
+    spawn.flags |= 4;
+    spawn.x = -25.0f;
+    spawn.y = 25.0f;
+    object = func_1515548C(&spawn, arg1 ? 4 : 0, 0, 0, 0x58, 0xFF, 1);
+    if (object != NULL) {
+        func_10022EC0((u8 *)object + 0x70, &payload, 0x58);
+    }
+    spawn.flags &= ~6;
+    spawn.flags |= 0; // ORIG: no-bit corner case; its hidden temps give andi t7 at 0x151CA8C8
+    spawn.x = -25.0f;
+    spawn.y = -25.0f;
+    object = func_1515548C(&spawn, arg1 ? 4 : 0, 0, 0, 0x58, 0xFF, 1);
+    if (object != NULL) {
+        func_10022EC0((u8 *)object + 0x70, &payload, 0x58);
+    }
+    spawn.flags &= ~6;
+    spawn.flags |= 2;
+    spawn.x = 25.0f;
+    spawn.y = -25.0f;
+    object = func_1515548C(&spawn, arg1 ? 4 : 0, 0, 0, 0x58, 0xFF, 1);
+    if (object != NULL) {
+        func_10022EC0((u8 *)object + 0x70, &payload, 0x58);
+    }
+    {
+        s32 i;
+
+        spawn.x = 0.0f;
+        spawn.y = 0.0f;
+        spawn.height = 3.0f;
+        spawn.width = 3.0f;
+        spawn.type = 0x99;
+        spawn.flags = (1 << (arg0[0x23D] + 11)) | 0x50;
+        spawn.field30 = 8;
+        spawn.field34 = 0x44;
+        payload.field28 = D_800AAE8C;
+        if (maxPlayerIndex == 1) {
+            payload.field18 = -62.0f;
+        } else {
+            payload.field18 = -50.0f;
+        }
+        payload.field1C = 0.0f;
+        if (maxPlayerIndex == 1) {
+            payload.field20 = D_800AAE90;
+        } else {
+            payload.field20 = D_800AAE94;
+        }
+        i = 0;
+        payload.field24 = 0.0f;
+        do {
+            object = func_1515548C(&spawn, 7, 0, 0, 0x58, 0xFF, 1);
+            if (object != NULL) {
+                func_10022EC0((u8 *)object + 0x70, &payload, 0x58);
+            }
+            payload.field24 += D_800AAE98;
+            i++;
+        } while (i != 12);
+    }
+}
 extern void (*D_8008FC10[])(void *, void **, u8);
 
 void func_151CAACC(void *effect, void **message, u8 messageType) {
@@ -2235,39 +2383,32 @@ extern f32 D_800AAEC8;
 extern f32 D_800AAECC;
 extern f32 D_800AAED0;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151CC524 CURRENT (5208) */
 void func_151CC524(s32 arg0, u8 arg1, u8 arg2, u8 arg3,
                    u8 arg4, u8 arg5) {
     SightTwinSpawn spawn;
-    SightTwinPayload payload;
-    u32 flags;
     void *object;
+    SightTwinPayload payload;
 
     payload.value_04 = 0.0f;
     payload.selector = 0;
     payload.flags = 0;
     spawn.value_50 = 0.0f;
     spawn.value_54 = 0.0f;
-    spawn.lifetime = 300;
     payload.owner = (u8 *)arg0;
+    spawn.lifetime = 300;
     payload.value_08 = 130.0f;
-    if ((u8)arg4 != 0) {
-        flags = 0x40;
-    } else {
-        flags = 0;
-    }
+    spawn.flags = ((arg4 != 0) ? 0x40 : 0) | 0x200 | 0x100 | 0x80 | 0x10 |
+                  (1 << (((SightESAView *)arg0)->player + 11));
     spawn.value_16 = 1;
-    spawn.flags = flags | 0x390U |
-                  (1U << ((((u8 *)arg0)[0x23D] + 11) & 31));
-    spawn.red = (u8)arg1;
-    spawn.green = (u8)arg2;
+    spawn.value_18 = 255;
     spawn.value_1A = 7;
+    spawn.red = arg1;
+    spawn.green = arg2;
+    spawn.blue = arg3;
     spawn.value_1E = 0x82;
     spawn.value_1F = 255;
     spawn.value_20 = 255;
     spawn.value_21 = 255;
-    spawn.blue = (u8)arg3;
-    spawn.value_18 = 255;
     spawn.value_22 = 255;
     spawn.value_23 = 255;
     spawn.value_24 = 0;
@@ -2279,15 +2420,15 @@ void func_151CC524(s32 arg0, u8 arg1, u8 arg2, u8 arg3,
     spawn.value_3C = 0x20;
     spawn.value_40 = 0;
     spawn.value_41 = 10;
+    spawn.value_44 = ((SightESAView *)arg0)->player;
     spawn.kind = 0x9A;
     spawn.x = 0.0f;
     spawn.value_48 = D_800AAEC4;
-    spawn.value_44 = ((u8 *)arg0)[0x23D];
     spawn.value_4C = 1.0f;
     spawn.z = 28.0f;
     spawn.value_0C = D_800AAEC8;
     spawn.y = -37.0f;
-    object = func_1515548C(&spawn, 9, 0, 0, 0x58, (u8)arg5, 1);
+    object = func_1515548C(&spawn, 9, 0, 0, 0x58, arg5, 1);
     if (object != 0) {
         func_10022EC0((u8 *)object + 0x70, &payload, 0x58);
     }
@@ -2298,13 +2439,11 @@ void func_151CC524(s32 arg0, u8 arg1, u8 arg2, u8 arg3,
     spawn.z = D_800AAED0;
     spawn.value_0C = 28.0f;
     spawn.x = -37.0f;
-    object = func_1515548C(&spawn, 9, 0, 0, 0x58, (u8)arg5, 1);
+    object = func_1515548C(&spawn, 9, 0, 0, 0x58, arg5, 1);
     if (object != 0) {
         func_10022EC0((u8 *)object + 0x70, &payload, 0x58);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151CC524 */
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/effects_sight/func_151CC524.s")
 void func_15145974(void *, f32 *, f32 *);
 extern f32 D_800AAED4;
 extern f32 D_800AAED8;
