@@ -1,4 +1,5 @@
 #include "types.h"
+#include <PR/os_thread.h>
 
 /*
  * Debugger source unit: debugger UI, rendering, and controller I/O.
@@ -61,7 +62,7 @@ void func_16000058(void) {
         func_16001338(0xFF, 0xFF, 0xFF);
     }
     if (D_16003AF0 != 0) {
-        if ((((u32 *)D_1600389C)[0x120 / 4] == 0x20) && (D_160038A4 == 0)) {
+        if ((D_1600389C->context.cause == 0x20) && (D_160038A4 == 0)) {
             func_160012B0(position, D_160046DC);
         } else if (D_16003AF0 != 0) {
             func_160012B0(position, D_160046E8);
@@ -179,11 +180,11 @@ void func_16000424(struct OSThread_s *thread) {
 
     func_16001338(0xFF, 0xFF, 0xFF);
     func_160012B0(0x23, D_16004728);
-    func_16001044(0x2B, 0, ((u32 *)thread)[0x11C / 4]);
+    func_16001044(0x2B, 0, thread->context.pc);
     func_160012B0(0x43, D_1600472C);
-    func_16001044(0x4B, 0, ((u32 *)thread)[0x120 / 4]);
+    func_16001044(0x4B, 0, thread->context.cause);
     func_16001338(0x80, 0x80, 0xFF);
-    cause = ((u32 *)thread)[0x120 / 4];
+    cause = thread->context.cause;
     exception = (cause >> 2) & 0xF;
     func_160012B0(0x6B, D_16003848[exception]);
     if (exception == 0xB) {
@@ -192,11 +193,11 @@ void func_16000424(struct OSThread_s *thread) {
     }
     func_16001338(0xFF, 0xFF, 0xFF);
     func_160012B0(0x83, D_16004734);
-    func_16001044(0x8B, 0, ((u32 *)thread)[0x118 / 4]);
+    func_16001044(0x8B, 0, thread->context.sr);
     func_160012B0(0xA3, D_16004738);
-    func_16001044(0xAB, 0, ((u32 *)thread)[0x124 / 4]);
+    func_16001044(0xAB, 0, thread->context.badvaddr);
     func_160012B0(0xC3, D_16004740);
-    func_16001044(0xCB, 1, ((u32 *)thread)[0x14 / 4]);
+    func_16001044(0xCB, 1, thread->id);
     if (D_160038A4 != 0) {
         func_160012B0(0x34, D_16004748);
     }
@@ -214,7 +215,7 @@ void func_16000590(struct OSThread_s *thread) {
     u32 page = 0;
     u32 *words = (u32 *)thread;
 
-    bits = words[0x12C / 4];
+    bits = thread->context.fpcsr;
     func_160012B0(3, D_160047A4);
     func_16001044(0xA, 0, bits);
     bits >>= 12;
@@ -285,7 +286,7 @@ void func_1600078C(void) {
     u32 value;
     u32 *address;
 
-    stack = (u32 *)(u32)((u64 *)D_1600389C)[0xF0 / 8];
+    stack = (u32 *)(u32)D_1600389C->context.sp;
     func_16001338(0, 0xFF, 0);
     func_160012B0(0xB, D_160047B0);
     address = stack + D_16003B4C;
@@ -413,19 +414,15 @@ s32 func_16001700(void);
 void func_16001830(DebuggerControllerPad *data);
 
 s32 func_16000B14(struct OSThread_s *thread) {
-    u32 *context;
+    s32 pad;
     u32 *frame;
     u32 entryLo;
     s32 first;
     s32 state;
     s32 stick;
-    u32 pc;
     u32 page;
     s32 odd;
-    u32 flags;
     s32 offset;
-    s32 *entry;
-    u32 *saved;
     void (*draw)(void);
     s32 (*input)(void);
 
@@ -441,25 +438,21 @@ s32 func_16000B14(struct OSThread_s *thread) {
         return 0;
     }
     func_16003650();
-    context = D_8003C8E8;
-    saved = context;
-    D_160038AC[15] = saved[0];
-    D_1600392C[15] = saved[1];
-    D_160039E8 = saved[2];
-    D_16003A68 = saved[3];
-    if ((((u32 *)thread)[0x11C / 4] & 0xFF000000) != 0x15000000) {
+    D_160038AC[15] = D_8003C8E8[0];
+    D_1600392C[15] = D_8003C8E8[1];
+    D_160039E8 = D_8003C8E8[2];
+    D_16003A68 = D_8003C8E8[3];
+    if ((thread->context.pc & 0xFF000000) != 0x15000000) {
         D_16003AF0 = 1;
     } else {
-        page = ((u32 *)thread)[0x11C / 4] & ~0xFFF;
+        page = thread->context.pc & ~0xFFF;
         odd = page & 0x1000;
-        pc = page & ~0x1000;
-        page = pc;
+        page &= ~0x1000;
         D_16003AF0 = 0;
         for (offset = 0; offset < 32; offset++) {
             if (page == D_160039AC[offset]) {
                 entryLo = odd ? D_1600392C[offset] : D_160038AC[offset];
-                flags = entryLo;
-                if (flags & 2) {
+                if (entryLo & 2) {
                     D_16003AF0 = 1;
                 }
             }
@@ -469,14 +462,14 @@ s32 func_16000B14(struct OSThread_s *thread) {
         thread = &D_80031AE0;
     }
     frame = (u32 *)D_8002BDE0->framep;
-    if ((saved = frame) == (u32 *)D_8002AAE8[1]) {
-        *(s8 *)&D_16003888 = 1;
+    if (frame == (u32 *)D_8002AAE8[1]) {
+        *(s8 *)&D_16003888 = 1; // FAKE: s8 store view of a u8 flag; a plain u8 store gets its own li 1 instead of sharing the register with D_16003AF0 = 1
     }
     D_1600389C = thread;
     D_160038A4 = 0;
-    if ((((s32 *)thread)[0x120 / 4] == 0x20) &&
-        ((u32)D_150AD770 == ((u32 *)thread)[0x11C / 4])) {
-        *(s8 *)&D_160038A4 = 1;
+    if ((thread->context.cause == 0x20) &&
+        (thread->context.pc == (u32)D_150AD770)) {
+        *(s8 *)&D_160038A4 = 1; // FAKE: s8 store view of a u8 flag; a plain u8 store gets its own li 1 instead of sharing the register with D_16003AF0 = 1
     }
     do {
         if ((first == 0) && (state & 2)) {
@@ -519,12 +512,12 @@ s32 func_16000B14(struct OSThread_s *thread) {
         first = 0;
     } while (!(state & 4));
     if (D_16003AF0 == 0) {
-        ((s16 *)thread)[0x10 / 2] = 4;
-        ((s16 *)thread)[0x12 / 2] = 0;
+        thread->state = OS_STATE_RUNNING;
+        thread->flags = 0;
         return 1;
     }
-    if ((((s32 *)thread)[0x120 / 4] == 0x20) && (D_160038A4 == 0)) {
-        ((s32 *)thread)[0x11C / 4] += 4;
+    if ((thread->context.cause == 0x20) && (D_160038A4 == 0)) {
+        thread->context.pc += 4;
         return 1;
     }
     return 0;
@@ -545,7 +538,7 @@ void func_16000F8C(s32 position, f32 value) {
         copy = value;
         exponent = (u32)(*(s32 *)&copy & 0x7F800000) >> 23;
         if (((exponent == 0) || (exponent >= 0xFF)) &&
-            ((exponent = *(s32 *)&copy * 2) != 0)) {
+            ((exponent = *(s32 *)&copy * 2) != 0)) { // FAKE: the doubled bits are also assigned to exponent, which is not read again; picks $v0 for the test
             func_160012B0(position, D_160047D0);
             return;
         }
@@ -695,7 +688,7 @@ u8 *func_160014F0(u8 *destination, u8 character) {
 
     pixel = (u16 *)destination;
     color = D_1600388C;
-    column = character;
+    column = character; // FAKE: character is copied through column and bits before code; the extra locals steer the register assignment of the glyph loops
     bits = column;
     code = bits;
     if (code < 0x20) {
@@ -777,7 +770,7 @@ s32 func_16001700(void) {
         }
         func_160016F4(dummy);
     }
-    cursor = (u32 *)D_80042A10, end = (u32 *)&D_80042A50;
+    cursor = (u32 *)D_80042A10; end = (u32 *)&D_80042A50; // LAYOUT: both assignments share a line; as1 schedules by line
     do {
         *cursor++ = 0xFF;
     } while (cursor < end);
