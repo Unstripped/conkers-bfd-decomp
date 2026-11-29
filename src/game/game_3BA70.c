@@ -75,58 +75,58 @@ void func_1500E70C(s32 arg0) {
 }
 extern s32 maxPlayerIndex;
 extern s8 playerActorCount;
-extern s8 D_800DCA20;
+extern u8 D_800DCA20;
 extern f32 D_800DCA24;
-extern s8 D_800DCA28;
+extern u8 D_800DCA28;
 extern f32 D_800DCA2C;
 
 void func_1500E738(void) {
-    switch (maxPlayerIndex) {                           /* switch 1; irregular */
-    case 0:                                         /* switch 1 */
-        *(u8 *)&D_800DCA20 = 0;
+    switch (maxPlayerIndex) {
+    case 0:
+        D_800DCA20 = 0;
         D_800DCA24 = 1.0f;
         break;
-    case 1:                                         /* switch 1 */
-        *(u8 *)&D_800DCA20 = 1;
+    case 1:
+        D_800DCA20 = 1;
         D_800DCA24 = 0.5f;
         break;
-    case 2:                                         /* switch 1 */
-    case 3:                                         /* switch 1 */
-        *(u8 *)&D_800DCA20 = 2;
+    case 2:
+    case 3:
+        D_800DCA20 = 2;
         D_800DCA24 = 0.25f;
         break;
     }
-    switch (playerActorCount) {                           /* switch 2 */
-    case 2:                                         /* switch 2 */
-        *(u8 *)&D_800DCA28 = 1;
+    switch (playerActorCount) {
+    case 2:
+        D_800DCA28 = 1;
         D_800DCA2C = 0.5f;
         return;
-    case 3:                                         /* switch 2 */
-    case 4:                                         /* switch 2 */
-        *(u8 *)&D_800DCA28 = 2;
+    case 3:
+    case 4:
+        D_800DCA28 = 2;
         D_800DCA2C = 0.25f;
         return;
-    case 5:                                         /* switch 2 */
-    case 6:                                         /* switch 2 */
-    case 7:                                         /* switch 2 */
-    case 8:                                         /* switch 2 */
-        *(u8 *)&D_800DCA28 = 3;
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        D_800DCA28 = 3;
         D_800DCA2C = 0.125f;
         return;
-    case 9:                                         /* switch 2 */
-    case 10:                                        /* switch 2 */
-    case 11:                                        /* switch 2 */
-    case 12:                                        /* switch 2 */
-    case 13:                                        /* switch 2 */
-    case 14:                                        /* switch 2 */
-    case 15:                                        /* switch 2 */
-    case 16:                                        /* switch 2 */
-        *(u8 *)&D_800DCA28 = 4;
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+        D_800DCA28 = 4;
         D_800DCA2C = 0.0625f;
         return;
     case 1:
-    default:                                        /* switch 2 */
-        *(u8 *)&D_800DCA28 = 0;
+    default:
+        D_800DCA28 = 0;
         D_800DCA2C = 1.0f;
         return;
     }

@@ -10,7 +10,7 @@ typedef struct Game1BF090Payload {
     void *owner;
     u8 mode;
     u8 pad5[3];
-    Vec3i origin;
+    Vec3f origin;
     s32 radius;
     f32 zero;
     f32 start;
@@ -33,7 +33,7 @@ typedef struct Game1BF090Payload {
 void func_1504715C(void *, void *);
 void *func_10022EC0(void *, const void *, u32);
 
-s32 func_15191BE0(u8 *arg0, Vec3i *arg1, u8 arg2,
+s32 func_15191BE0(u8 *arg0, Vec3f *arg1, u8 arg2,
                   f32 arg3, f32 arg4, s16 arg5, f32 arg6, f32 arg7,
                   s16 arg8, s16 arg9, u8 arg10, u8 arg11, f32 arg12,
                   f32 arg13, f32 arg14, u8 arg15, u8 arg16, s32 arg17) {
@@ -72,23 +72,23 @@ f32 func_150ADA68(void);
 void func_15143134(f32 *, f32 *, s32);
 s32 func_1514672C(f32 *);
 s32 func_15046F84(f32 *, u16, f32, void *);
-void *func_1519203C(Vec3i *, Vec3i *, f32, s32, s32,
-                    s32, f32, s32, f32, struct Game1BF090Packed *, s32, s32, s32);
+void *func_1519203C(Vec3f *, Vec3f *, f32, s16, s32,
+                    u8, f32, s32, f32, struct Game1BF090Packed *, u8, u8, s32);
 extern f32 D_800A80E8, D_800A80EC, D_800A80F0, frameDelta;
 
 void func_15191D54(u8 *arg0) {
     f32 limit;
     f32 height;
-    Vec3i position;
+    Vec3f position;
     s32 enabled;
-    Vec3i direction;
+    Vec3f direction;
     s32 transform;
     u8 *owner;
     Game1BF090Payload *payload;
 
     owner = *(u8 **)(arg0 + 0x28);
     payload = (Game1BF090Payload *)(arg0 + 0x28);
-    if (*(s32 *)owner == 0 || ((u8 *)payload)[4] != owner[0x3B]) {
+    if (*(s32 *)owner == 0 || payload->mode != owner[0x3B]) {
         *(s16 *)(arg0 + 0xE) = -1;
         return;
     }
@@ -96,13 +96,13 @@ void func_15191D54(u8 *arg0) {
     if (payload->zero > 1.0f) {
         transform = *(s32 *)(owner + 0x1D4);
         if (transform != 0) {
-            func_15143134((f32 *)&payload->origin, (f32 *)&position, (s32)((u8 *)transform + payload->radius));
+            func_15143134(&payload->origin.x, &position.x, (s32)((u8 *)transform + payload->radius));
             if (payload->field60 > 0.0f) {
-                if (func_1514672C((f32 *)&position) == 0) {
+                if (func_1514672C(&position.x) == 0) {
                     height = D_800A80E8;
                 } else {
                     limit = D_800A80EC;
-                    height = (func_15046F84((f32 *)&position, 0, limit, payload->scratch) != 0) ? *(f32 *)payload->scratch : limit;
+                    height = (func_15046F84(&position.x, 0, limit, payload->scratch) != 0) ? *(f32 *)payload->scratch : limit;
                 }
             } else {
                 height = D_800A80F0;
@@ -110,12 +110,12 @@ void func_15191D54(u8 *arg0) {
             do {
                 limit = func_150ADA68();
                 enabled = (limit < payload->field60) ? 1 : 0;
-                ((f32 *)&direction)[0] = 0.0f;
-                ((f32 *)&direction)[1] = 0.0f;
-                ((f32 *)&direction)[2] = 0.0f;
+                direction.x = 0.0f;
+                direction.y = 0.0f;
+                direction.z = 0.0f;
                 func_1519203C(&position, &direction,
                     func_150ADA68() * payload->scaleY + payload->scaleX,
-                    (s16)(func_150ADA20() % (u32)(payload->field52 + 1) + payload->field50),
+                    func_150ADA20() % (u32)(payload->field52 + 1) + payload->field50,
                     func_150ADA20() % (u32)(payload->field55 + 1) + payload->field54,
                     0xFF, func_150ADA68() * payload->field5C + payload->scaleZ,
                     enabled, height, (struct Game1BF090Packed *)(payload->scratch + 4),
@@ -141,9 +141,9 @@ typedef struct Game1BF090Spawn {
     u8 field18, field19, field1A, mode, group, kind;
     s16 field1E, field20, count;
     f32 scale, scaleX, scaleY;
-    Vec3i position;
+    Vec3f position;
     f32 rotation[3];
-    Vec3i direction;
+    Vec3f direction;
     f32 speed;
     s32 flags;
     u8 pad5C[4];
@@ -167,14 +167,14 @@ typedef struct Game1BF090Fragment {
 } Game1BF090Fragment;
 
 f32 func_150ADA68(void);
-void *func_15130374(s32, u8, s32, u8, s32);
+void *func_15130374(void *, u8, s32, u8, s32);
 extern s32 (*D_8008FCD0[])(void);
 extern f32 D_800A80F4, D_800A80F8;
 
-void *func_1519203C(Vec3i *position, Vec3i *direction,
-                    f32 speed, s32 lifetime, s32 mode, s32 group,
+void *func_1519203C(Vec3f *position, Vec3f *direction,
+                    f32 speed, s16 lifetime, s32 mode, u8 group,
                     f32 scale, s32 unused, f32 height, Game1BF090Packed *body,
-                    s32 kind, s32 priority, s32 owner) {
+                    u8 kind, u8 priority, s32 owner) {
     void *effect;
     Game1BF090Spawn spawn;
     Game1BF090Fragment fragment;
@@ -193,8 +193,8 @@ void *func_1519203C(Vec3i *position, Vec3i *direction,
     spawn.field18 = 0;
     spawn.field19 = 0;
     spawn.field1A = 0;
-    spawn.mode = ((u8 *)&mode)[3];
-    spawn.group = ((u8 *)&group)[3];
+    spawn.mode = ((u8 *)&mode)[3]; // FAKE: lbu 0xDB(sp) low byte of the int-passed mode (callers pass it unmasked; spawn.mode = mode loads lw)
+    spawn.group = group;
     spawn.position = *position;
     spawn.rotation[0] = 0.0f;
     spawn.rotation[1] = 0.0f;
@@ -214,7 +214,7 @@ void *func_1519203C(Vec3i *position, Vec3i *direction,
         second = 0;
     }
     spawn.flags = second | 0xC207 | first | 0x10000;
-    spawn.lifetime = (s16)lifetime + 0x12;
+    spawn.lifetime = lifetime + 0x12;
     spawn.field1E = 0x12;
     spawn.field20 = 0xE;
     spawn.channel0 = 6;
@@ -225,7 +225,7 @@ void *func_1519203C(Vec3i *position, Vec3i *direction,
     spawn.channel5 = 3;
     fragment.random[0] = func_150ADA20() & 0xFF;
     fragment.random[1] = func_150ADA20() & 0xFF;
-    spawn.kind = D_8008FCD0[((u8 *)&kind)[3]]();
+    spawn.kind = D_8008FCD0[kind]();
     spawn.scaleY = scale;
     spawn.scaleX = scale;
     fragment.scale = scale;
@@ -235,8 +235,8 @@ void *func_1519203C(Vec3i *position, Vec3i *direction,
     fragment.scaleY = (func_150ADA68() * 0.25f + D_800A80F8) * fragment.scale;
     fragment.height = height;
     fragment.body = *body;
-    fragment.kind = ((u8 *)&kind)[3];
-    effect = func_15130374((s32)&spawn, 1, 0x28, ((u8 *)&priority)[3], owner);
+    fragment.kind = kind;
+    effect = func_15130374(&spawn, 1, 0x28, priority, owner);
     if (effect != 0) {
         func_10022EC0((u8 *)effect + 0xA8, &fragment, 0x28U);
     }
@@ -294,44 +294,43 @@ f32 func_150ADA68(void);
 
 s32 func_15192358(s32 arg0, s32 arg1) {
     u8 result;
-    f32 factor;
+    Game1BF090Effect *effect;
     Game1BF090FloatVector position;
     Game1BF090FloatVector direction;
     f32 size_random;
     f32 speed_random;
     f32 angle_random;
-    register u32 count_random;
+    u32 count_random;
     u32 duration_random;
     Game1BF090Emitter *emitter;
 
+    effect = (Game1BF090Effect *)arg0;
     result = 1;
-    emitter = &((Game1BF090Effect *)arg0)->emitter;
-    if (((Game1BF090Effect *)arg0)->position[1] < ((Game1BF090Effect *)arg0)->emitter.height) {
+    emitter = &effect->emitter;
+    if (effect->position[1] < effect->emitter.height) {
         result = 0;
-        position.values[0] = ((Game1BF090Effect *)arg0)->position[0];
+        position.values[0] = effect->position[0];
         position.values[1] = emitter->height + 2.0f;
-        position.values[2] = ((Game1BF090Effect *)arg0)->position[2];
+        position.values[2] = effect->position[2];
         func_151D9B8C(emitter->kind, emitter->scale * 0.08308f,
-                      ((Game1BF090Effect *)arg0)->index, (s32)emitter->data, (f32 *)&position,
-                      100, 0, 1, 0, ((Game1BF090Effect *)arg0)->mode,
-                      ((Game1BF090Effect *)arg0)->group);
+                      effect->index, (s32)emitter->data, position.values,
+                      100, 0, 1, 0, effect->mode,
+                      effect->group);
         angle_random = func_150ADA68();
         speed_random = func_150ADA68();
         size_random = func_150ADA68();
-        factor = 0.001f;
         func_151436B4(angle_random * 6.2831855f,
-                      (speed_random * 1000.0f + -1207.0f) * factor,
-                      (size_random * 3557.0f + 5336.0f) * factor,
-                      (f32 *)&direction);
+                      (speed_random * 1000.0f + -1207.0f) * 0.001f,
+                      (size_random * 3557.0f + 5336.0f) * 0.001f,
+                      direction.values);
         size_random = func_150ADA68();
         duration_random = func_150ADA20();
         count_random = func_150ADA20();
-        factor = 1.0f;
-        func_151DA6F8((f32 *)&position, (f32 *)&direction, size_random * 0.20600002f + 0.20600002f,
-                      (s16)(duration_random % 21U + 35), ((Game1BF090Effect *)arg0)->index,
+        func_151DA6F8(position.values, direction.values, size_random * 0.20600002f + 0.20600002f,
+                      (s16)(duration_random % 21U + 35), effect->index,
                       emitter->scale * 0.02495f, count_random % 7U + 5, 0,
-                      factor, factor, 1, emitter->kind, 0, 0x10, 0xF, 0,
-                      ((Game1BF090Effect *)arg0)->mode, ((Game1BF090Effect *)arg0)->group);
+                      1.0f, 1.0f, 1, emitter->kind, 0, 0x10, 0xF, 0,
+                      effect->mode, effect->group);
     }
     return result;
 }
@@ -349,7 +348,7 @@ s32 func_1519257C(s32 arg0, s32 arg1) {
     }
     return var_v1;
 }
-extern Vec3i D_800A8030[];
+extern Vec3f D_800A8030[];
 extern u8 D_800A8060[];
 extern f32 D_800A8064[];
 extern f32 D_800A8074[];
@@ -362,7 +361,7 @@ extern f32 D_800A80C4[];
 extern f32 D_800A80D4[];
 extern u8 D_800A80E4[];
 
-s32 func_15191BE0(u8 *, Vec3i *, u8, f32, f32, s16,
+s32 func_15191BE0(u8 *, Vec3f *, u8, f32, f32, s16,
                   f32, f32, s16, s16, u8, u8, f32, f32, f32,
                   u8, u8, s32);
 

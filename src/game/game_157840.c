@@ -16,8 +16,9 @@
  */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_157840/func_1512A390.s")
-typedef struct Game157840Record {
+typedef union Game157840Record {
     u8 bytes[8];
+    s16 halves[4];
 } Game157840Record;
 
 void func_100226F0(void *, s32);
@@ -36,12 +37,12 @@ void func_1512ABF8(void) {
         while (column < 4) {
             D_800DC200[row][column] = D_80089590[column];
             if ((maxPlayerIndex > 0) && (maxPlayerIndex < 4)) {
-                *(s16 *)&D_800DC200[row][column].bytes[0] = *(s16 *)&D_800DC200[row][column].bytes[0] * 0.5f;
-                *(s16 *)&D_800DC200[row][column].bytes[2] = *(s16 *)&D_800DC200[row][column].bytes[2] * 0.5f;
+                D_800DC200[row][column].halves[0] *= 0.5f;
+                D_800DC200[row][column].halves[1] *= 0.5f;
             }
             if ((currentLevel == 0x1B) || (currentLevel == 0x1E)) {
-                *(s16 *)&D_800DC200[row][column].bytes[0] = *(s16 *)&D_800DC200[row][column].bytes[0] * 0.75f;
-                *(s16 *)&D_800DC200[row][column].bytes[2] = *(s16 *)&D_800DC200[row][column].bytes[2] * 0.75f;
+                D_800DC200[row][column].halves[0] *= 0.75f;
+                D_800DC200[row][column].halves[1] *= 0.75f;
             }
             column++;
         }

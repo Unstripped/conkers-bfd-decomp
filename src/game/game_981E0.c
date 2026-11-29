@@ -2315,7 +2315,7 @@ void func_15070C18(s32 unused) {
 }
 void func_15070C40(u8 arg0);
 
-void func_15103E40(struct127 *, struct127 *, struct17 *, u8, s32, s32, s32);
+void func_15103E40(struct127 *, struct127 *, struct17 *, u8, s32, u8, s32);
 
 void func_15070C40(u8 arg0) {
     struct17 tmp;
