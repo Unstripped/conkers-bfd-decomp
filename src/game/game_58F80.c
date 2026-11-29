@@ -998,7 +998,6 @@ void func_1502E474(void) {
     D_800C3E90 = 1;
 }
 
-#ifdef NON_MATCHING
 extern u16 D_800D2340;
 extern u8 D_800D9C10[];
 extern s32 renderViews;
@@ -1016,7 +1015,9 @@ void func_1502E4C4(s32 index) {
     s32 id;
     s32 maxHit;
     f32 radius;
-    f32 floats[3];
+    f32 height;
+    f32 yoff;
+    f32 minDist;
     s32 i;
     s32 failed;
     s32 limit;
@@ -1027,7 +1028,7 @@ void func_1502E4C4(s32 index) {
     f32 y;
     s32 action;
     u16 kind;
-    s32 slot;
+    s32 temp;
 
     mask = 1;
     actor = (struct127 *)((u32)&actors + index * 0x32C);
@@ -1036,10 +1037,11 @@ void func_1502E4C4(s32 index) {
         actor->unk74 &= ~0xF;
         return;
     }
-    old = actor->unk74;
-    actor->unk74 |= 0xF;
+    temp = actor->unk74;
+    actor->unk74 = temp | 0xF;
+    old = temp;
     if ((D_800C3638 == 0 || D_800C3656 != 0 || func_150229E4(actor) != 0) &&
-        ((slot = *((u8 *)actor + 0x127)) == 0xFF || (D_800D2340 & (1 << slot))) &&
+        ((temp = *((u8 *)actor + 0x127)) == 0xFF || (D_800D2340 & (1 << temp))) &&
         (actor->unk101 & 1) != 1 && actor->unk7 != 0) {
         if (actor->linkedActorSlot != 0) {
             actor->unk74 = GAME58F80_ACTORS[actor->linkedActorSlot - 1].unk74;
@@ -1049,27 +1051,24 @@ void func_1502E4C4(s32 index) {
         xz = actor->xz_scale;
         radius = radius * xz;
         y = actor->y_scale;
-        floats[2] = (f32)(u32)*(u16 *)((u8 *)modelInfoTable[id] + 0xE) * y;
-        floats[1] = (f32)(*(s16 *)((u8 *)modelInfoTable[id] + 0x10) + actor->unkCC) * y;
-        {
-            f32 *rangeOut = (f32 *)((u8 *)actor + 0x270);
-            *rangeOut = radius;
-        }
+        height = (f32)(u32)*(u16 *)((u8 *)modelInfoTable[id] + 0xE) * y;
+        yoff = (f32)(*(s16 *)((u8 *)modelInfoTable[id] + 0x10) + actor->unkCC) * y;
+        *(f32 *)((u8 *)actor + 0x270) = radius;
         value = *(u16 *)((u8 *)actor + 0x10);
         if (D_800C35EA == 1 && D_800C3660 == 0) {
             value = 0;
         }
         maxHit = 0;
         if (actor->unk101 & 0x80) {
-            floats[0] = 0.0f;
+            minDist = 0.0f;
         } else {
             kind = *(u16 *)((u8 *)modelInfoTable[id] + 0x3E);
             if (kind == 0) {
-                floats[0] = (f32)*(s16 *)((u8 *)actor + 0xE4);
+                minDist = (f32)*(s16 *)((u8 *)actor + 0xE4);
             } else if (kind == 1) {
-                floats[0] = 0.0f;
+                minDist = 0.0f;
             } else {
-                floats[0] = (f32)(u32)kind * xz;
+                minDist = (f32)(u32)kind * xz;
             }
         }
         i = 0;
@@ -1084,7 +1083,7 @@ void func_1502E4C4(s32 index) {
                 } else {
                     limit = value;
                 }
-                hit = func_150A6360(view, clip, actor->x_position, actor->y_position + floats[1], actor->z_position, radius, floats[2], D_80096F00);
+                hit = func_150A6360(view, clip, actor->x_position, actor->y_position + yoff, actor->z_position, radius, height, D_80096F00);
                 if (hit == 0) {
                     failed = 1;
                 } else {
@@ -1094,7 +1093,7 @@ void func_1502E4C4(s32 index) {
                     if (maxHit < hit) {
                         maxHit = hit;
                     }
-                    if ((actor->pad66 & 0x80) != 0x80 && (f32)hit <= floats[0] && D_800C35EA != 1) {
+                    if ((actor->pad66 & 0x80) != 0x80 && (f32)hit <= minDist && D_800C35EA != 1) {
                         failed = 1;
                     }
                 }
@@ -1140,11 +1139,6 @@ void func_1502E4C4(s32 index) {
         }
     }
 }
-
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_58F80/func_1502E4C4.s")
-#endif
 void func_1502E9FC(s32 arg0, s32 arg1) {
 }
 void func_1502EA0C(u8 *actor, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {

@@ -1,4 +1,5 @@
-// func_1502DF38 (src/game/game_58F80.c): stage 3: full=107 text=99 reloc=2 shape=38 (359 vs 362 lines; D2E3 no improvement): frame 0xC8 ok; slot/flags/idx locals make it worse (frame +0x10, (slot-1) stays folded into the %lo offset); target has ONE spill temp (best, 0x70) = 3 words below lowest counted named word 0x7C, draft counts 5 scalars (temp 0x68); open: D_80096EFC lwc1 before c.eq.s, link/slot/flags colours, LFTR IV (target a2 pointer, mine i*16 counter), zero in f0 vs f16 in the parent==0 arm; as1probe keep+scan notes in .scratch/D2E3/NOTES.md
+// func_1502DF38 (src/game/game_58F80.c): stage 3: full=47 text=42 reloc=5 shape=15 (360 vs 362 lines); D3A from 114: matrix[3][3] = 1.0f in both arms; best declared 6th (home 0x70 = target spill slot); init = D_80096EFC loaded before the y_scale test; f32 (*rows)[4] 2D rows (removed the i*16 LFTR IV in loop B); sqrt sum r0²+r1²+r2² left-assoc; value = linkedActorSlot - 1 index (explicit addiu v1,a0,-1); int 0 stores in the parent==0 arm (fresh mtc1 zero,f0). open: 2 insns short: path-B end needs mtc1/nop/swc1 then b with lw arg1 in the delay slot (block boundary before the b?), parent path folds -812 differently (target addu v1,t6,actors; lw -344(v1); addiu a0,v1,-812; parent in a0), link v0 vs v1, scale f0 vs f2, ring t7/t9 shifts
+
 extern s32 D_80082FA4;
 extern u8 currentActorIndex;
 extern f32 D_80096EF8;
@@ -15,12 +16,12 @@ void func_1502DF38(s32 index, s32 arg1) {
     f32 matrix[4][4];
     struct127 *actor;
     struct127 *parent;
-    f32 *rows;
+    f32 (*rows)[4];
     u8 *link;
     s32 draw;
+    s32 best;
     s32 i;
     s32 j;
-    s32 best;
     s32 value;
     f32 init;
     f32 scale;
@@ -32,8 +33,8 @@ void func_1502DF38(s32 index, s32 arg1) {
         actor->xz_scale = init;
         actor->unk154 = init;
     }
+    init = D_80096EFC;
     if (actor->y_scale == 0.0f) {
-        init = D_80096EFC;
         actor->y_scale = init;
         actor->unk158 = init;
     }
@@ -79,11 +80,12 @@ void func_1502DF38(s32 index, s32 arg1) {
     }
     currentActorIndex = index;
     if (actor->linkedActorSlot != 0 && (actor->unk101 & 0x10) == 0) {
-        rows = (f32 *)*(s32 *)((u8 *)&D_800CC4A4 + (actor->linkedActorSlot - 1) * 0x32C);
+        value = actor->linkedActorSlot - 1;
+        rows = (f32 (*)[4])*(s32 *)((u8 *)&D_800CC4A4 + value * 0x32C);
         if (rows == 0) {
             return;
         }
-        rows = (f32 *)((u8 *)rows + (actor->unk5C << 6));
+        rows = (f32 (*)[4])((u8 *)rows + (actor->unk5C << 6));
         if ((actor->unk101 & 4) == 0) {
             for (i = 0; i < 3; i++) {
                 if (i == 1) {
@@ -92,42 +94,43 @@ void func_1502DF38(s32 index, s32 arg1) {
                     scale = actor->xz_scale;
                 }
                 for (j = 0; j < 3; j++) {
-                    matrix[i][j] = rows[i * 4 + j] * scale;
+                    matrix[i][j] = rows[i][j] * scale;
                 }
                 matrix[i][3] = 0.0f;
-                matrix[3][i] = rows[12 + i];
+                matrix[3][i] = rows[3][i];
             }
+            matrix[3][3] = 1.0f;
         } else {
             for (i = 0; i < 3; i++) {
-                scale = sqrtf(rows[i * 4 + 2] * rows[i * 4 + 2] + (rows[i * 4] * rows[i * 4] + rows[i * 4 + 1] * rows[i * 4 + 1]));
+                scale = sqrtf(rows[i][0] * rows[i][0] + rows[i][1] * rows[i][1] + rows[i][2] * rows[i][2]);
                 if (i == 1) {
                     scale = actor->y_scale / scale;
                 } else {
                     scale = actor->xz_scale / scale;
                 }
                 for (j = 0; j < 3; j++) {
-                    matrix[i][j] = rows[i * 4 + j] * scale;
+                    matrix[i][j] = rows[i][j] * scale;
                 }
                 matrix[i][3] = 0.0f;
-                matrix[3][i] = rows[12 + i];
+                matrix[3][i] = rows[3][i];
             }
+            matrix[3][3] = 1.0f;
         }
-        matrix[3][3] = 1.0f;
     } else {
         scale = actor->xz_scale;
         func_150A9B0C(&matrix[0][0], *(s32 *)((u8 *)actor + 0xB8), *(s32 *)((u8 *)actor + 0x40), *(s32 *)((u8 *)actor + 0xC4), scale, actor->y_scale, scale);
         if ((actor->unk101 & 0x10) != 0) {
             parent = &GAME58F80_ACTORS[actor->linkedActorSlot - 1];
-            rows = (f32 *)parent->matrices;
+            rows = (f32 (*)[4])parent->matrices;
             if (rows == 0) {
-                matrix[3][0] = 0.0f;
-                matrix[3][1] = 0.0f;
-                matrix[3][2] = 0.0f;
+                matrix[3][0] = 0;
+                matrix[3][1] = 0;
+                matrix[3][2] = 0;
             } else {
-                rows = (f32 *)((u8 *)rows + (actor->unk5C << 6));
-                matrix[3][0] = rows[12];
-                matrix[3][1] = rows[13];
-                matrix[3][2] = rows[14];
+                rows = (f32 (*)[4])((u8 *)rows + (actor->unk5C << 6));
+                matrix[3][0] = rows[3][0];
+                matrix[3][1] = rows[3][1];
+                matrix[3][2] = rows[3][2];
             }
         } else {
             parent = actor;
