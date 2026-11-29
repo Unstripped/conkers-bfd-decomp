@@ -6,7 +6,7 @@
 s32 func_1503F800(void *, s16, s16, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1503F904
-void func_1503F904(void *, s32, s32);
+s32 func_1503F904(void *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1503F964
 void func_1503F964(void);

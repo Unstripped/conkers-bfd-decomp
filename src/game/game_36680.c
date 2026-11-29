@@ -229,7 +229,7 @@ void func_150097CC(s32 light, s32 effectId) {
         func_150121C0(effect);
     }
 }
-void func_151B8DB0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_151B8DB0(void *arg0, u8 arg1, u8 arg2, s32 arg3);
 
 void func_15009818(void *light, u8 effectId) {
     func_151B8DB0(light, 0, 0xFF, 1);
