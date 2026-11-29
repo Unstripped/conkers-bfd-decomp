@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include "game_record.h"
 
 /*
  * Reviewed source unit: src/game/game_36680.c
@@ -734,19 +735,6 @@ void func_1500AD84(s32 slot, s32 resourceId, s32 flagsIn) {
     cursor[0] = resourceId;
     cursor[1] = resourceId;
 }
-typedef struct Game36680Record {
-    s16 x;
-    s16 y;
-    s16 z;
-    u8 type;
-    u8 frame;
-    u8 resource;
-    u8 pad9;
-    u8 alpha;
-    u8 padB;
-    s8 scaleX;
-    s8 scaleY;
-} Game36680Record;
 
 typedef struct Game36680RecordHeader {
     u8 pad0[0x18];
@@ -754,7 +742,6 @@ typedef struct Game36680RecordHeader {
 } Game36680RecordHeader;
 
 extern Game36680RecordHeader *levelSettings;
-extern Game36680Record *D_800DDD18;
 s32 func_151EF610(void);
 
 u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,

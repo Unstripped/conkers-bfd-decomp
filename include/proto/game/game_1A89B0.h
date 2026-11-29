@@ -3,6 +3,10 @@
 #define PROTO_GAME_GAME_1A89B0_H
 #include "types.h"
 #include "PR/gbi.h"
+#include "game_record.h"
+#ifndef PROTO_SKIP_func_1517B500
+s32 func_1517B500(Game36680Record *, Game36680Record *, s32 *, s16);
+#endif
 #ifndef PROTO_SKIP_func_1517B6E8
 s32 func_1517B6E8(void *, void *, s32 *, u8 *);
 #endif

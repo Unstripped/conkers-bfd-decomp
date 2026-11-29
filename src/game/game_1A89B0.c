@@ -3,6 +3,7 @@
 #define F3DEX_GBI_2
 #endif
 #include <PR/mbi.h>
+#include "game_record.h"
 
 /*
  * Reviewed source unit: src/game/game_1A89B0.c
@@ -36,15 +37,6 @@ typedef struct {
     f32 unkC;
 } Game1A89B0Record;
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[2];
-    u8 unk8;
-    u8 pad9[4];
-    s8 unkD;
-} Game1A89B0Position;
 
 extern Game1A89B0Record D_800DDD28[];
 
@@ -54,32 +46,32 @@ s32 func_151EF610();
 s32 func_1517D074(Gfx *, s16, s16, s16, f32, s32, s32, u8, u8, s32);
 void func_1517D578(s16, s16, s16, f32, s32, s32, u8);
 
-s32 func_1517B500(Game1A89B0Position *arg0, Game1A89B0Position *arg1, s32 *arg2, s16 arg3) {
+s32 func_1517B500(Game36680Record *arg0, Game36680Record *arg1, s32 *arg2, s16 arg3) {
     s32 diff;
     s32 limit;
     s32 rand1;
 
     *arg2 = (*arg2 * 3) / 2;
-    limit = D_80095CE1[arg0->unk8 * 10] << 8;
+    limit = D_80095CE1[arg0->resource * 10] << 8;
     if (*arg2 >= limit) {
         *arg2 -= limit;
     }
-    arg1->unk0 = arg0->unk0;
-    arg1->unk2 = arg0->unk2;
-    arg1->unk4 = arg0->unk4;
-    diff = 0x29 - arg0->unkD;
+    arg1->x = arg0->x;
+    arg1->y = arg0->y;
+    arg1->z = arg0->z;
+    diff = 0x29 - arg0->scaleY;
     if (diff == 0) {
-        arg0->unkD = (arg0->unkD - (func_151EF610() % 8)) + 4;
+        arg0->scaleY = (arg0->scaleY - (func_151EF610() % 8)) + 4;
     } else if (diff < 0) {
         rand1 = func_151EF610();
-        arg0->unkD = ((arg0->unkD - ((func_151EF610() % -diff) >> 1)) - (rand1 % 8)) + 4;
+        arg0->scaleY = ((arg0->scaleY - ((func_151EF610() % -diff) >> 1)) - (rand1 % 8)) + 4;
     } else {
         rand1 = func_151EF610();
-        arg0->unkD += ((func_151EF610() % diff) >> 1) + (rand1 % 8) - 4;
+        arg0->scaleY += ((func_151EF610() % diff) >> 1) + (rand1 % 8) - 4;
     }
-    arg1->unk0 = arg0->unk0;
-    arg1->unk2 = arg0->unk2;
-    arg1->unk4 = arg0->unk4;
+    arg1->x = arg0->x;
+    arg1->y = arg0->y;
+    arg1->z = arg0->z;
     return 0;
 }
 s32 func_1517B6E8(void *arg0, void *arg1, s32 *arg2, u8 *arg3) {
@@ -144,7 +136,6 @@ s32 func_1517B7F8(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
     return 0;
 }
 extern s32 D_8008CEB4;
-extern Game1A89B0Position *D_800DDD18;
 
 void func_1517B89C(s32 first, s32 last) {
     s32 left;
@@ -156,17 +147,17 @@ void func_1517B89C(s32 first, s32 last) {
         right = last;
         while (1) {
             if (D_8008CEB4 == 0) {
-                pivot = D_800DDD18[last].unk0;
-                while (D_800DDD18[left].unk0 < pivot && left < last) left++;
-                while (pivot < D_800DDD18[right].unk0 && first < right) right--;
+                pivot = D_800DDD18[last].x;
+                while (D_800DDD18[left].x < pivot && left < last) left++;
+                while (pivot < D_800DDD18[right].x && first < right) right--;
             } else {
-                pivot = D_800DDD18[last].unk4;
-                while (D_800DDD18[left].unk4 < pivot && left < last) left++;
-                while (pivot < D_800DDD18[right].unk4 && first < right) right--;
+                pivot = D_800DDD18[last].z;
+                while (D_800DDD18[left].z < pivot && left < last) left++;
+                while (pivot < D_800DDD18[right].z && first < right) right--;
             }
             if (left < right) {
                 {
-                    Game1A89B0Position swap = D_800DDD18[left];
+                    Game36680Record swap = D_800DDD18[left];
                     D_800DDD18[left] = D_800DDD18[right];
                     D_800DDD18[right] = swap;
                 }
@@ -177,7 +168,7 @@ void func_1517B89C(s32 first, s32 last) {
             }
         }
         {
-            Game1A89B0Position pivotSwap = D_800DDD18[left];
+            Game36680Record pivotSwap = D_800DDD18[left];
             D_800DDD18[left] = D_800DDD18[last];
             D_800DDD18[last] = pivotSwap;
             func_1517B89C(first, left - 1);

@@ -159,17 +159,17 @@ void func_1514143C(void *arg0) {
     typedef struct {
         u8 pad[0x44];
         Vec *unk44;
-    } Mid;
+    } EffectPositionLink;
     typedef struct {
         u8 pad0[0x34];
         f32 unk34;
         f32 unk38;
         f32 unk3C;
         u8 pad40[0xD0];
-        Mid unk110;
+        EffectPositionLink unk110;
     } Local;
     Local *a = arg0;
-    Mid *m;
+    EffectPositionLink *m;
 
     if (a->unk110.unk44 != 0) {
     def_:
@@ -228,15 +228,15 @@ s32 func_15141564(u8 *arg0) {
 s32 func_151415D4(void *arg0) {
     typedef struct {
         f32 unk0, unk4, unk8, unkC, unk10, unk14, unk18, unk1C, unk20;
-    } Mid;
+    } EffectPulse;
     typedef struct {
         u8 pad[0x158];
         f32 unk158;
         u8 pad15C[0x14];
-        Mid unk170;
+        EffectPulse unk170;
     } Local;
     Local *a = arg0;
-    Mid *m = &a->unk170;
+    EffectPulse *m = &a->unk170;
     f32 d;
     if (m->unkC < m->unk10) {
         a->unk158 = m->unk4;
