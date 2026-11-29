@@ -38,18 +38,18 @@ f32 pathNodeDistance(s32 nodeA, s32 nodeB) {
     f32 dz;
     f32 dx;
     s16 (*base)[8];
-    u8 *pointB;
-    u8 *pointA;
+    s16 *pointB;
+    s16 *pointA;
 
     if ((nodeA == 0xFF) || (nodeB == 0xFF)) {
         return 0.0f;
     }
     base = (s16 (*)[8])pathNodes;
-    pointA = (u8 *)base[nodeA];
-    pointB = (u8 *)base[nodeB];
-    dx = (f32) (*(s16 *)((u8 *)pointA + 0) - *(s16 *)((u8 *)pointB + 0));
-    dy = (f32) (*(s16 *)((u8 *)pointA + 2) - *(s16 *)((u8 *)pointB + 2));
-    dz = (f32) (*(s16 *)((u8 *)pointA + 4) - *(s16 *)((u8 *)pointB + 4));
+    pointA = base[nodeA];
+    pointB = base[nodeB];
+    dx = (f32) (pointA[0] - pointB[0]);
+    dy = (f32) (pointA[1] - pointB[1]);
+    dz = (f32) (pointA[2] - pointB[2]);
     return sqrtf((dx * dx) + (dy * dy) + (dz * dz));
 }
 void func_15086C68(void) {

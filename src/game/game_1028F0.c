@@ -89,7 +89,7 @@ void func_150D54C8(void *arg0) {
         state->pending += (3.0000002f + func_150ADA68() * 1) * frameDelta; // ORIG: target multiplies the random value by a loaded 1.0f (lui 0x3F80 at 0x150D5570, mul.s at 0x150D5580); x * 1.0f folds away
         if (state->pending > 1.0f) {
             if (func_1515C0F8((void *)obj, &ground) == 0) {
-                ground = (u8 *)&D_800A5480;
+                ground = (void *)&D_800A5480;
             }
             func_1514373C(*(f32 *)(obj + 0x40) * 0.017453292f, 1.0f, &sc[0], &sc[1]);
             tx = sc[1];
@@ -220,11 +220,11 @@ extern f32 D_800A0AC4;
 extern f32 D_800A0AC8;
 
 void func_150D64E8(void *arg0, f32 *arg1) {
-    *(s32 *)((u8 *)arg0 + 0) = 6;
+    *(s32 *)arg0 = 6;
     *(s32 *)((u8 *)arg0 + 4) = 3;
     *arg1 = D_800A0AB8;
-    *(f32 *)((u8 *)arg0 + 0x14) = (f32) D_800A0ABC;
-    *(f32 *)((u8 *)arg0 + 0x18) = (f32) D_800A0AC0;
+    *(f32 *)((u8 *)arg0 + 0x14) = D_800A0ABC;
+    *(f32 *)((u8 *)arg0 + 0x18) = D_800A0AC0;
     *(f32 *)((u8 *)arg0 + 0x1C) = 150.0f;
     *(f32 *)((u8 *)arg0 + 0x20) = 105.0f;
     *(f32 *)((u8 *)arg0 + 0x24) = 396.0f;
@@ -232,9 +232,9 @@ void func_150D64E8(void *arg0, f32 *arg1) {
     *(s32 *)((u8 *)arg0 + 0x2C) = 4;
     *(s32 *)((u8 *)arg0 + 0x30) = 3;
     *(f32 *)((u8 *)arg0 + 0x34) = 25.0f;
-    *(f32 *)((u8 *)arg0 + 0x38) = (f32) D_800A0AC4;
+    *(f32 *)((u8 *)arg0 + 0x38) = D_800A0AC4;
     *(f32 *)((u8 *)arg0 + 0x3C) = -2.0f;
-    *(f32 *)((u8 *)arg0 + 0x40) = (f32) D_800A0AC8;
+    *(f32 *)((u8 *)arg0 + 0x40) = D_800A0AC8;
     *(s16 *)((u8 *)arg0 + 0x44) = 0x14;
     *(s16 *)((u8 *)arg0 + 0x46) = 0x1E;
     *(s16 *)((u8 *)arg0 + 0x48) = 0x64;

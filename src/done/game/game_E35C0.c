@@ -38,7 +38,7 @@ typedef struct GameE35C0Descriptor {
 
 f32 func_150ADA68(void);
 void func_1514373C(f32, f32, f32 *, f32 *);
-s32 func_15106F98(void *, void *, s32, void *, f32, u8, u8, s32);
+void *func_15106F98(void *, void *, s32, void *, f32, u8, u8, s32);
 extern f32 frameDelta;
 
 void func_150B6110(GameE35C0Object *arg0) {

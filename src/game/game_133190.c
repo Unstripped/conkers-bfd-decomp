@@ -408,7 +408,7 @@ void func_15106610(Game133190Object *object) {
     ((Vec3i *)output)[object->beam.count + 1] = *(Vec3i *)&object->beam.contact;
     for (i = 1, curOutput = output + 3, curControl = control; i < object->beam.count + 1; i++) {
         {
-            f32 *dst = curOutput; // FAKE: scope-only dst/src aliases of the loop cursors
+            f32 *dst = curOutput; // ORIG: the target copies both loop cursors each pass (or s1,s3 at 0x151066BC; or s0,s4 at 0x151066C4) and addresses dst/src through the copies
             Game133190CurvePoint *src = curControl;
 
             random = func_150ADA20();
@@ -608,12 +608,12 @@ typedef struct Game133190SpawnPacket {
     u8 pad81[3];
 } Game133190SpawnPacket;
 
-void func_151070F8(s32, s16, s16, f32);
+void func_151070F8(void *, s16, s16, f32);
 
-s32 func_15106F98(Vec3i *start, Vec3i *end,
-                  s32 subdivisions, Game133190FourTriples *config, s32 roughness,
+void *func_15106F98(Vec3i *start, Vec3i *end,
+                  s32 subdivisions, Game133190FourTriples *config, f32 roughness,
                   u8 mode, u8 generation, s32 type) {
-    s32 result;
+    void *result;
     Game133190SpawnPacket packet;
     u8 *object;
 
@@ -630,7 +630,7 @@ s32 func_15106F98(Vec3i *start, Vec3i *end,
         *(Vec3i **)(object + 0xC) = (Vec3i *)(object + 0x48);
         (*(Vec3i **)(object + 0xC))[0] = *start;
         (*(Vec3i **)(object + 0xC))[packet.count - 1] = *end;
-        func_151070F8(result, 0, (s16)(packet.count - 1), *(f32 *)&roughness);
+        func_151070F8(result, 0, (s16)(packet.count - 1), roughness);
     }
     return result;
 }
@@ -639,7 +639,7 @@ typedef struct Game133190Curve {
     Vec3f *points;
 } Game133190Curve;
 
-void func_151070F8(s32 arg0, s16 first, s16 last, f32 roughness) {
+void func_151070F8(void *object, s16 first, s16 last, f32 roughness) {
     Game133190Curve *curve;
     s16 mid;
     Vec3f *lo;
@@ -648,8 +648,7 @@ void func_151070F8(s32 arg0, s16 first, s16 last, f32 roughness) {
     f32 dz;
     f32 t;
 
-    mid = 0x28; // FAKE: offset routed through mid keeps curve a register variable (uopt substitutes a param + constant def into each load)
-    curve = (Game133190Curve *)(arg0 + mid);
+    curve = (Game133190Curve *)((u8 *)object + 0x28);
     if (last - first < 2) {
         return;
     }
@@ -662,8 +661,8 @@ void func_151070F8(s32 arg0, s16 first, s16 last, f32 roughness) {
     curve->points[mid].x = lo->x + dx * t;
     curve->points[mid].y = lo->y + dy * t;
     curve->points[mid].z = lo->z + dz * t;
-    func_151070F8(arg0, first, mid, roughness);
-    func_151070F8(arg0, mid, last, roughness);
+    func_151070F8(object, first, mid, roughness);
+    func_151070F8(object, mid, last, roughness);
 }
 
 
@@ -755,14 +754,14 @@ void func_15107678(Game133190Spawner *spawner) {
     func_1510761C(spawner);
     func_15149368(spawner);
 }
-extern u8 D_80088C38;
+extern void (*D_80088C38[])(Game133190Spawner *, s32, u8);
 
 void func_151076A4(Game133190Spawner *spawner, s32 arg1, u8 arg2) {
-    u8 *handler;
+    u8 *mode;
 
-    handler = &spawner->mode;
-    if (*(void **)(((u8 (*)[4])&D_80088C38)[spawner->mode]) != 0) {
-        (*(void (**)(void *, s32, u8))(((u8 (*)[4])&D_80088C38)[*handler]))(spawner, arg1, arg2);
+    mode = &spawner->mode;
+    if (D_80088C38[*mode] != NULL) {
+        D_80088C38[*mode](spawner, arg1, arg2);
     }
 }
 
@@ -973,23 +972,22 @@ Game133190Object *func_15107C1C(void *actor, u8 transform, f32 *offset,
 }
 
 s32 func_15107E48(u8 *object, s8 *changed) {
-    typedef struct { f32 values[3]; } Copy3;
     u8 *owner;
     u8 *holder;
-    f32 sp24[3];
+    Vec3f previous;
 
-    holder = (void *)(*(void **)((u8 *)object + 0x60));
-    owner = (void *)(*(void **)((u8 *)holder + 0));
-    if ((*(s32 *)((u8 *)owner + 0) == 0) || (*(u8 *)((u8 *)holder + 4) != *(u8 *)((u8 *)owner + 0x3B))) {
+    holder = *(u8 **)(object + 0x60);
+    owner = *(u8 **)holder;
+    if ((*(s32 *)owner == 0) || (holder[4] != owner[0x3B])) {
         return 0;
     }
-    if (*(s32 *)((u8 *)owner + 0x1D4) == 0) {
+    if (*(s32 *)(owner + 0x1D4) == 0) {
         return 0;
     }
     *changed = 0;
-    *(Copy3 *)sp24 = *(Copy3 *)(object + 0x14);
-    func_15107F54(owner, *(u8 *)((u8 *)holder + 0x14), (f32 *) (holder + 8), (f32 *)(object + 0x14));
-    if ((sp24[0] != *(f32 *)((u8 *)object + 0x14)) || (sp24[1] != *(f32 *)((u8 *)object + 0x18)) || (sp24[2] != *(f32 *)((u8 *)object + 0x1C))) {
+    previous = *(Vec3f *)(object + 0x14);
+    func_15107F54(owner, holder[0x14], (f32 *)(holder + 8), (f32 *)(object + 0x14));
+    if ((previous.x != *(f32 *)(object + 0x14)) || (previous.y != *(f32 *)(object + 0x18)) || (previous.z != *(f32 *)(object + 0x1C))) {
         *changed = 1;
         func_15107AE0((f32 *)(object + 0x14), object + 0x38, object + 0x20, object + 0x2C);
     }

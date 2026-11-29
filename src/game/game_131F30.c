@@ -223,7 +223,7 @@ typedef struct Game131F30Spark {
     Vec3f spans[4];
     s16 *shape;
 } Game131F30Spark;
-s32 func_15106F98(Vec3f *, Vec3f *, s32, Game131F30Burst *, f32, u8, u8, s32);
+void *func_15106F98(Vec3f *, Vec3f *, s32, Game131F30Burst *, f32, u8, u8, s32);
 
 void func_151050B0(u8 *arg0) {
     Game131F30Spark *spark;
