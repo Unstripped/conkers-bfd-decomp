@@ -114,7 +114,7 @@ void func_150DF920(s32 arg0) {
                 index++;
                 opcode = *(s8 *)&commands[index]; // FAKE: s8 view of the opcode byte, as in the scan loop
             }
-            if (index != -1) { // ORIG: the target re-tests index == -1 at 0x264 (beq s0,s5,0x2d8) after the continue test at 0x230
+            if (index != -1) { // ORIG: the target re-tests index == -1 (beq s0,s5 at 0x150DFB24) after the continue test at 0x150DFAF0
                 if (active != 0) {
                     opcode = commands[index].words.w0 & 0xFFF;
                     vertical = (commands[index].words.w0 >> 12) & 0xFFF;
