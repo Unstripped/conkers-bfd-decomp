@@ -53,107 +53,107 @@ extern s32 D_800C6070[];
  * Install model-indexed geometry/draw/texture tables; this is a shared loader.
  * See docs/evidence/assets/naming/actor_representation_asset_semantics.md.
  */
-s32 modelLoadBank01Resources(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadTextures, s32 arg4) {
     s32 result;
     s32 i;
     u32 size;
     u32 tmp;
     M6A3D0ModelHeader *hdr;
 
-    if (arg0 == 0xFF) {
+    if (modelIndex == 0xFF) {
         return 0;
     }
-    if (arg0 >= 0xBB) {
+    if (modelIndex >= 0xBB) {
         return 0;
     }
     result = 0;
-    if (D_800D19A0[arg0] != 0) {
+    if (D_800D19A0[modelIndex] != 0) {
         return 0;
     }
-    hdr = (M6A3D0ModelHeader *)func_1502B6BC(&size, 7, 0, 2, 1, arg0);
+    hdr = (M6A3D0ModelHeader *)func_1502B6BC(&size, 7, 0, 2, 1, modelIndex);
     if (hdr == NULL) {
         return 1;
     }
-    D_800D19A0[arg0] = (s32)hdr + 0x38;
-    D_800C4020[arg0] = hdr->unk0;
-    D_800C4488[arg0] = hdr->unk8;
-    D_800C48F0[arg0] = hdr->unk28;
-    D_800C4BE0[arg0] = hdr->unk10;
-    D_800C5338[arg0] = hdr->unk18;
-    D_800C5048[arg0] = hdr->unk20;
-    D_800C4310[arg0] = hdr->unk4 >> 2;
-    tmp = (D_800C4020[arg0] != NULL) ? (u32)D_800C4020[arg0] : (u32)D_800C4488[arg0];
-    D_800C57A0[arg0] = (tmp - (u32)hdr - 0x38) >> 4;
-    D_800C4778[arg0] = hdr->unkC >> 2;
-    for (i = 0; i < D_800C4778[arg0]; i++) {
-        func_1503D438((s32 *)&D_800C4488[arg0][i], (s32)hdr);
-        func_1503D368((s8 *)D_800C4488[arg0][i], (s32)hdr);
+    D_800D19A0[modelIndex] = (s32)hdr + 0x38;
+    D_800C4020[modelIndex] = hdr->unk0;
+    D_800C4488[modelIndex] = hdr->unk8;
+    D_800C48F0[modelIndex] = hdr->unk28;
+    D_800C4BE0[modelIndex] = hdr->unk10;
+    D_800C5338[modelIndex] = hdr->unk18;
+    D_800C5048[modelIndex] = hdr->unk20;
+    D_800C4310[modelIndex] = hdr->unk4 >> 2;
+    tmp = (D_800C4020[modelIndex] != NULL) ? (u32)D_800C4020[modelIndex] : (u32)D_800C4488[modelIndex];
+    D_800C57A0[modelIndex] = (tmp - (u32)hdr - 0x38) >> 4;
+    D_800C4778[modelIndex] = hdr->unkC >> 2;
+    for (i = 0; i < D_800C4778[modelIndex]; i++) {
+        func_1503D438((s32 *)&D_800C4488[modelIndex][i], (s32)hdr);
+        func_1503D368((s8 *)D_800C4488[modelIndex][i], (s32)hdr);
     }
     tmp = hdr->unk2C >> 2;
     for (i = 0; i < tmp; i++) {
-        func_1503D438((s32 *)&D_800C48F0[arg0][i], (s32)hdr);
-        func_1503D368((s8 *)D_800C48F0[arg0][i], (s32)hdr);
+        func_1503D438((s32 *)&D_800C48F0[modelIndex][i], (s32)hdr);
+        func_1503D368((s8 *)D_800C48F0[modelIndex][i], (s32)hdr);
     }
-    D_800C5628[arg0] = hdr->unk1C / 12;
-    D_800C4ED0[arg0] = hdr->unk14 >> 4;
-    if (arg3 != 0) {
-        result |= func_1503DC3C(arg0);
+    D_800C5628[modelIndex] = hdr->unk1C / 12;
+    D_800C4ED0[modelIndex] = hdr->unk14 >> 4;
+    if (loadTextures != 0) {
+        result |= func_1503DC3C(modelIndex);
         if (result == 0) {
-            for (i = 0; i < D_800C4778[arg0]; i++) {
-                func_1510CE60((s32)D_800C4488[arg0][i], 0, 0, 0x3E, 0);
+            for (i = 0; i < D_800C4778[modelIndex]; i++) {
+                func_1510CE60((s32)D_800C4488[modelIndex][i], 0, 0, 0x3E, 0);
             }
         }
     }
     if (result == 0) {
-        func_1503D984(arg0);
-        result |= func_1503D804(arg0);
+        func_1503D984(modelIndex);
+        result |= func_1503D804(modelIndex);
     }
-    if (result == 0 && ((arg2 != NULL && (*(s32 *)((u8 *)arg2 + 0x18) & 0x4000)) || (arg4 & 1))) {
-        if (func_150028BC(arg0) != 0) {
+    if (result == 0 && ((actor != NULL && (*(s32 *)((u8 *)actor + 0x18) & 0x4000)) || (arg4 & 1))) {
+        if (func_150028BC(modelIndex) != 0) {
             result |= 8;
         }
     }
     if (result == 0) {
-        result |= func_1503D774(arg0, 0);
+        result |= func_1503D774(modelIndex, 0);
         if (result == 0) {
-            result |= func_1503D660(arg0, 0);
+            result |= func_1503D660(modelIndex, 0);
         }
     }
     if (result != 0) {
-        if (D_800C6360[arg0] != NULL) {
-            func_10004074(D_800C6360[arg0]);
+        if (D_800C6360[modelIndex] != NULL) {
+            func_10004074(D_800C6360[modelIndex]);
         }
-        func_1503DD1C(arg0);
-        if (D_800C5C08[arg0] != 0) {
-            func_10004074((void *)D_800C5C08[arg0]);
-            D_800C5C08[arg0] = 0;
+        func_1503DD1C(modelIndex);
+        if (D_800C5C08[modelIndex] != 0) {
+            func_10004074((void *)D_800C5C08[modelIndex]);
+            D_800C5C08[modelIndex] = 0;
         }
-        if (D_800C6070[arg0] != 0) {
-            func_10004074((void *)D_800C6070[arg0]);
-            D_800C6070[arg0] = 0;
+        if (D_800C6070[modelIndex] != 0) {
+            func_10004074((void *)D_800C6070[modelIndex]);
+            D_800C6070[modelIndex] = 0;
         }
-        if (D_800D19A0[arg0] != 0) {
-            func_10004074((void *)(D_800D19A0[arg0] - 0x38));
-            D_800D19A0[arg0] = 0;
+        if (D_800D19A0[modelIndex] != 0) {
+            func_10004074((void *)(D_800D19A0[modelIndex] - 0x38));
+            D_800D19A0[modelIndex] = 0;
         }
     }
     return result;
 }
 
-void func_1503D368(s8 *arg0, s32 arg1) {
+void func_1503D368(s8 *displayList, s32 baseAddress) {
     s32 i;
     s8 *entry;
 
-    if (arg0 != NULL) {
-        for (i = 0; arg0[i << 3] != -0x21; i++) {
-            entry = &arg0[i << 3];
+    if (displayList != NULL) {
+        for (i = 0; displayList[i << 3] != -0x21; i++) {
+            entry = &displayList[i << 3];
             switch (entry[0]) {
             case 1:
-                func_1503D438((s32 *)&entry[4], arg1);
+                func_1503D438((s32 *)&entry[4], baseAddress);
                 break;
             case -0x24:
                 if ((u8)entry[3] == 0xE) {
-                    func_1503D438((s32 *)&entry[4], arg1);
+                    func_1503D438((s32 *)&entry[4], baseAddress);
                 }
                 break;
             }
@@ -172,16 +172,16 @@ void func_1503D438(s32 *offsetSlot, s32 baseAddress) {
         *offsetSlot = offset + baseAddress;
     }
 }
-void func_1503D45C(s32 *arg0, s32 arg1) {
-    s32 var_v0;
+void func_1503D45C(s32 *entries, s32 baseAddress) {
+    s32 value;
 
-    var_v0 = *arg0;
-    if (var_v0 != 0) {
+    value = *entries;
+    if (value != 0) {
         do {
-            *arg0 = var_v0 + arg1;
-            var_v0 = *(s32 *)((u8 *)arg0 + 8);
-            arg0 = (s32 *)((u8 *)arg0 + 8);
-        } while (var_v0 != 0);
+            *entries = value + baseAddress;
+            value = *(s32 *)((u8 *)entries + 8);
+            entries = (s32 *)((u8 *)entries + 8);
+        } while (value != 0);
     }
 }
 extern u16 D_800C5A90[];
@@ -209,17 +209,17 @@ extern u8 *D_80084410[];
 extern u8 D_80098888[];
 extern s32 modelDataTable[];
 
-void func_1503D510(s32 arg0) {
+void func_1503D510(s32 modelIndex) {
     s32 i;
     s32 j;
     s32 k;
 
     for (i = 0; i < 5; i++) {
         for (j = 0; j < D_80098888[i]; j++) {
-            if (arg0 == D_80084410[i][j]) {
+            if (modelIndex == D_80084410[i][j]) {
                 for (k = 0; k < D_80098888[i]; k++) {
-                    modelDataTable[D_80084410[i][k]] = modelDataTable[arg0];
-                    D_800C5A90[D_80084410[i][k]] = D_800C5A90[arg0];
+                    modelDataTable[D_80084410[i][k]] = modelDataTable[modelIndex];
+                    D_800C5A90[D_80084410[i][k]] = D_800C5A90[modelIndex];
                 }
                 return;
             }
@@ -227,18 +227,18 @@ void func_1503D510(s32 arg0) {
     }
 }
 
-s32 func_1503D5F0(s32 arg0) {
+s32 func_1503D5F0(s32 modelIndex) {
     s32 i;
     s32 j;
 
     for (i = 0; i < 5; i++) {
         for (j = 0; j < D_80098888[i]; j++) {
-            if (arg0 == D_80084410[i][j]) {
+            if (modelIndex == D_80084410[i][j]) {
                 return *D_80084410[i];
             }
         }
     }
-    return arg0;
+    return modelIndex;
 }
 typedef struct Game6A3D0Resource {
     u8 *field0;
@@ -252,27 +252,27 @@ void func_1503D45C(s32 *, s32);
 void func_1503D484(u8 *, s32);
 void func_1503D510(s32);
 
-s32 func_1503D660(s32 arg0, s32 arg1) {
+s32 func_1503D660(s32 modelIndex, s32 arg1) {
     u32 size;
     void ***slot;
     void **data;
 
-    slot = (void ***)&modelDataTable[arg0];
+    slot = (void ***)&modelDataTable[modelIndex];
     if (*slot != 0) {
         return 0;
     }
-    data = (void **)func_1503D5F0(arg0);
+    data = (void **)func_1503D5F0(modelIndex);
     data = (void **)func_1502B5C8(&size, 2, 0xF, data);
     if (data == 0) {
         *slot = 0;
-        D_800C5A90[arg0] = 0;
-        func_1503D510(arg0);
+        D_800C5A90[modelIndex] = 0;
+        func_1503D510(modelIndex);
         return 4;
     }
     *slot = data;
     if ((*slot)[0] != 0) {
         (*slot)[0] = (u8 *)*slot + (s32)(*slot)[0];
-        func_1503D45C((*slot)[0], (u8 *)*slot + 0x10);
+        func_1503D45C((*slot)[0], (s32)((u8 *)*slot + 0x10));
     }
     if ((*slot)[1] != 0) {
         (*slot)[1] = (u8 *)*slot + (s32)(*slot)[1];
@@ -281,8 +281,8 @@ s32 func_1503D660(s32 arg0, s32 arg1) {
         (*slot)[2] = (u8 *)*slot + (s32)(*slot)[2];
     }
     *slot = (void **)((u8 *)*slot + 0x10);
-    func_1503D484((u8 *)*slot, arg0);
-    func_1503D510(arg0);
+    func_1503D484((u8 *)*slot, modelIndex);
+    func_1503D510(modelIndex);
     return 0;
 }
 extern s32 modelInfoTable[];
@@ -291,20 +291,20 @@ extern s32 modelInfoTable[];
  * The first relocated descriptor pointer becomes modelInfoTable[modelIndex].
  * See docs/evidence/assets/naming/actor_representation_asset_semantics.md.
  */
-s32 func_1503D774(s32 arg0, void *arg1) {
+s32 func_1503D774(s32 modelIndex, void *arg1) {
     u32 sp2C;
     s32 *v;
 
-    if (modelInfoTable[arg0] != 0) {
+    if (modelInfoTable[modelIndex] != 0) {
         return 0;
     }
-    v = func_1502B6BC(&sp2C, 2, 0, 2, 0x11, arg0);
+    v = func_1502B6BC(&sp2C, 2, 0, 2, 0x11, modelIndex);
     if (v == 0) {
-        modelInfoTable[arg0] = 0;
+        modelInfoTable[modelIndex] = 0;
         return 2;
     } else {
-        modelInfoTable[arg0] = (s32)v;
-        modelInfoTable[arg0] = *v;
+        modelInfoTable[modelIndex] = (s32)v;
+        modelInfoTable[modelIndex] = *v;
     }
     return 0;
 }
@@ -337,7 +337,7 @@ s32 func_1503D804(s32 arg0) {
         return 1;
     }
     destination = D_800C6360[arg0];
-    for (arg0 = 0; arg0 < count; arg0++) {
+    for (arg0 = 0; arg0 < count; arg0++) { // FAKE: the model index parameter is reused as the copy loop counter; a separate counter local grows the frame by 8 bytes (fdiff 1)
         *(s16 *)(destination + arg0 * 4) = *(s16 *)(((u8 (*)[0x10])source)[arg0] + 8);
         *(s16 *)(destination + arg0 * 4 + 2) = *(s16 *)(((u8 (*)[0x10])source)[arg0] + 0xA);
     }
@@ -378,57 +378,57 @@ typedef struct Game6A3D0StreamHeader {
     u32 length;
 } Game6A3D0StreamHeader;
 
-s32 func_1503DA3C(s32 arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    u8 var_v1;
-    u32 temp_v1;
+s32 func_1503DA3C(s32 modelIndex, s32 index) {
+    s32 streamAddress;
+    s32 dataAddress;
+    u8 value;
+    u32 header;
 
-    temp_v0 = D_800D19A0[arg0];
-    temp_v1 = (u32)temp_v0 - 0x38U;
-    if (temp_v0 == 0) {
+    streamAddress = D_800D19A0[modelIndex];
+    header = (u32)streamAddress - 0x38U;
+    if (streamAddress == 0) {
         return 0xFF;
     }
-    if (((Game6A3D0StreamHeader *)temp_v1)->length < ((u32)arg1 + 1U)) {
+    if (((Game6A3D0StreamHeader *)header)->length < ((u32)index + 1U)) {
         return 0xFF;
     }
-    temp_v0_2 = ((Game6A3D0StreamHeader *)temp_v1)->data_address;
-    if (temp_v0_2 != 0) {
-        var_v1 = *((u8 *)temp_v0_2 + arg1);
+    dataAddress = ((Game6A3D0StreamHeader *)header)->data_address;
+    if (dataAddress != 0) {
+        value = *((u8 *)dataAddress + index);
     } else {
-        var_v1 = 0xFF;
+        value = 0xFF;
     }
-    return var_v1;
+    return value;
 }
 s32 modelLoadBank01Resources(s32, s32, void *, s32, s32);
 s32 func_15084044(void *, s32);
 extern u8 *D_800C5338[];
 extern u16 D_800C5628[];
 
-s32 func_1503DA9C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_1503DA9C(u8 *actor, s32 modelIndex, s32 arg2, s32 loadTextures) {
     u8 *node;
     s32 i;
     s32 result;
     u32 *dl;
 
-    node = *(u8 **)(arg0 + 0x144);
-    if (D_800D19A0[arg1] == 0) {
-        result = modelLoadBank01Resources(arg1, 0, node, arg3, arg0[0xAC]);
+    node = *(u8 **)(actor + 0x144);
+    if (D_800D19A0[modelIndex] == 0) {
+        result = modelLoadBank01Resources(modelIndex, 0, node, loadTextures, actor[0xAC]);
     } else {
         result = 0;
-        if (((node != 0 && (*(s32 *)(node + 0x18) & 0x4000)) || (arg0[0xAC] & 1)) && D_800C5C08[arg1] == 0) {
-            func_150028BC(arg1);
+        if (((node != 0 && (*(s32 *)(node + 0x18) & 0x4000)) || (actor[0xAC] & 1)) && D_800C5C08[modelIndex] == 0) {
+            func_150028BC(modelIndex);
         }
-        if (arg3 != 0 && D_800C5628[arg1] != 0 && *(u32 *)D_800C5338[arg1] < 0x10000000U) {
-            result = func_1503DC3C(arg1);
-            for (i = 0; i < D_800C4778[arg1]; i++) {
-                dl = D_800C4488[arg1][i];
+        if (loadTextures != 0 && D_800C5628[modelIndex] != 0 && *(u32 *)D_800C5338[modelIndex] < 0x10000000U) {
+            result = func_1503DC3C(modelIndex);
+            for (i = 0; i < D_800C4778[modelIndex]; i++) {
+                dl = D_800C4488[modelIndex][i];
                 func_1510CE60((s32)dl, 0, 0, 0x3E, 0);
             }
         }
     }
     if (result == 0) {
-        result = func_15084044(arg0, arg2);
+        result = func_15084044(actor, arg2);
     }
     return result;
 }
@@ -445,18 +445,18 @@ typedef struct Game6A3D0Entry {
     s32 extra;
 } Game6A3D0Entry;
 
-s32 func_1503DC3C(s32 arg0) {
+s32 func_1503DC3C(s32 modelIndex) {
     Game6A3D0Entry *entry;
     u16 *count;
     u8 **table;
     s32 flags;
     s32 i;
 
-    count = &D_800C5628[arg0];
+    count = &D_800C5628[modelIndex];
     flags = 0;
     i = 0;
     if (*count > 0) {
-        table = &D_800C5338[arg0];
+        table = &D_800C5338[modelIndex];
         entry = (Game6A3D0Entry *)*table;
         do {
             ((Game6A3D0Entry *)*table)[i].value = func_1510D0EC(entry->key, 0, 0x3E, 1);
@@ -471,13 +471,13 @@ s32 func_1503DC3C(s32 arg0) {
     return flags;
 }
 
-void func_1503DD1C(s32 arg0) {
+void func_1503DD1C(s32 modelIndex) {
     Game6A3D0Entry *entry;
     s32 key;
     s32 i;
 
-    for (i = 0; i < D_800C5628[arg0]; i++) {
-        entry = &((Game6A3D0Entry *)D_800C5338[arg0])[i];
+    for (i = 0; i < D_800C5628[modelIndex]; i++) {
+        entry = &((Game6A3D0Entry *)D_800C5338[modelIndex])[i];
         if (entry->value != (s32)0x80000000) {
             if (entry->key != entry->value) {
                 key = entry->key;
