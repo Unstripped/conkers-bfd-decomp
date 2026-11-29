@@ -80,8 +80,9 @@ class Runner:
         print(f"== {name}", flush=True)
         self.name = name
 
-    def run(self, cmd, ok=lambda out: True):
-        """Run CMD in ROOT echoing its output; Fail on a non-zero exit or when OK(output) is false."""
+    def run(self, cmd, ok=lambda out: True, tolerate=None):
+        """Run CMD in ROOT echoing its output; Fail on a non-zero exit or when OK(output) is false.
+        TOLERATE(output), when given, accepts a non-zero exit (OK still applies)."""
         print("$ " + " ".join(cmd), flush=True)
         if self.dry:
             return ""
@@ -92,7 +93,8 @@ class Runner:
             sys.stdout.flush()
             out.append(line)
         text = "".join(out)
-        if p.wait() != 0 or not ok(text):
+        rc = p.wait()
+        if (rc != 0 and not (tolerate and tolerate(text))) or not ok(text):
             raise Fail(self.name)
         return text
 
@@ -153,7 +155,10 @@ def main(argv=None):
             r.step("make expected")
             r.run(dk_argv("make", "expected"))
             r.step("sweep")
-            r.run(QUALITY + ["sweep", *a.srcs, "-j", "4", "--record", "--unit", a.unit])
+            # sweep exits 1 when a recipe scan could not compile its start body (RECIPE-FAIL): the sweep still
+            # recorded every other event (and left those sites' recipe rung open), so that exit is not a failure.
+            r.run(QUALITY + ["sweep", *a.srcs, "-j", "4", "--record", "--unit", a.unit],
+                  tolerate=lambda out: "recipe scans FAILED" in out and re.search(r"(?m)^recorded \d+ events", out))
             r.step("re-record at merge")
             at_merge = os.path.join(copy_dir, "ledger_at_merge.txt")
             lines = apply_keymap(open(os.path.join(ROOT, a.ledger)).read().split("\n"), keymap)
