@@ -1,5 +1,5 @@
-// func_1506E46C (src/game/game_981E0.c): stage 6: full=16 text=16 reloc=0 shape=4; frame 0x30, 101 insns, blocks match; only regs differ: or a3,t5,t4 vs t4,t5; sel web srl v0 pre-call (expr cand val>>16 coloured v0, var t v1) vs v1; (t&0x1F) cand v0 + val&0x7FFF t8 vs ring t8,t9; final lw t9 vs t0 (permuter variant adds u16 new_var=func_150ADA20()&0xFF scoring 135). Needs real callee arity func_100107F8(u8*), func_151F2CDC(void); t=*arg1&0x7FFF (ilod stops copy-prop so v1 is saved across calls); t is 6th local at 0x18, val 2nd at 0x28 (pads FAKE); case2 newv=f()==1 and block-scoped pad1 in then-arm fix schedule.
-/* needs: s32 func_100107F8(u8 *); s32 func_151F2CDC(void); (callee arities: EF410 defines func_100107F8(u8 *), others call func_151F2CDC(void)); s32 func_10010894(s32); extern u8 *D_800BE5A8[]; */
+// func_1506E46C (src/game/game_981E0.c): stage 6: full=11 text=11 reloc=0 shape=5 (was 16); needs callee arity func_100107F8(u8 *), func_151F2CDC(void). Fixed: 'or a3,t4,t5' order via 'temp &= 0xFFFFFF; val = val | temp;' in the then-arm; '(s32)t & 0x1F' as the call arg stops uopt CSE-ing t&0x1F into a v0 candidate (now ring t9 like target's t8). Remaining: (1) val>>16 is a uopt expression candidate {446|1} coloured v0 (target srl straight into v1, t's register): t != 0 compare propagation; tried (s32)t/t>0/t/t>>=16//0x10000/u16/s16/s32 t, assignment-in-if: no change; (2) target computes t&0x1F (t8) before val&0x7FFF (t9); ours val&0x7FFF first (t8) and 'andi a1,v1,0x1f' not CSE'd into move a1,t8; sel local/else-arm forms worse. deadsweep --extra t val temp: no hit. Pads pad0/pad2/pad3/pad1 still FAKE.
+/* needs (file declares these for this function only; change lines 1154-1155 to): s32 func_100107F8(u8 *); s32 func_151F2CDC(void); (func_100107F8 takes one arg, func_151F2CDC none -- other callers use (void)) */
 s32 func_1506E46C(u8 *arg0, s32 *arg1, s32 arg2) {
     s32 pad0;
     s32 val;
@@ -38,7 +38,8 @@ s32 func_1506E46C(u8 *arg0, s32 *arg1, s32 arg2) {
         }
         val = val & 0xFF200000;
         if (val != 0) {
-            val = (temp & 0xFFFFFF) | val;
+            temp &= 0xFFFFFF;
+            val = val | temp;
         } else {
             val = val | temp;
         }
@@ -49,7 +50,7 @@ s32 func_1506E46C(u8 *arg0, s32 *arg1, s32 arg2) {
             s32 pad1;
             val = val & 0x7FFF;
             if ((t & 0x1F) != 0) {
-                val = func_1000F568(val, t & 0x1F);
+                val = func_1000F568(val, (s32)t & 0x1F);
             }
         } else {
             return 0;

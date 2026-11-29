@@ -6,16 +6,12 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_dispatcher_callback_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1506B3B8
  * - actorCmdPlaySound
  * - func_1506C460
  * - func_1506CE6C
- * - func_1506D584
  * - func_1506E46C
  * - func_15070300
- * - func_150721A4
  * - actorCmdStartFollowUpAnimation
- * - func_15072F10
  * - func_15073118
  * - func_15073FA0
  * - func_1507490C
@@ -232,45 +228,38 @@ extern u8 D_80099A3C;
 extern u8 D_80099A3E;
 extern u8 D_80099A43;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1506B3B8 CURRENT (1259) */
 void func_1506B3B8(void) {
-    u8 sp19;
-    s16 temp_t0;
-    s32 temp_a3;
-    s32 temp_v1;
-    s32 var_a2;
-    s32 var_a0_2;
-    u8 var_a0;
+    u8 pad; // FAKE: frame pad, puts index at sp+0x19
+    s16 diff;
+    u8 sign;
+    u8 absDiff;
+    u8 index;
 
-    sp19 = 0;
-    var_a0 = sp19;
-    temp_t0 = (*(u16 *)((u8 *)currentActor + 0x7A) + (*(u8 *)((u8 *)currentActor + 0x1FD) << 8)) - func_1505A630(*(f32 *)((u8 *)&actors + 0x14) - *(f32 *)((u8 *)currentActor + 0x14), *(f32 *)((u8 *)currentActor + 0x1C) - *(f32 *)((u8 *)&actors + 0x1C), 0);
-    temp_v1 = temp_t0 >> 8;
-    temp_a3 = temp_v1 & 0xFF;
-    var_a2 = temp_v1 & 0xFF;
-    if (temp_a3 & 0x80) {
-        var_a2 = -temp_a3 & 0xFF;
+    index = 0;
+    diff = (*(u16 *)((u8 *)currentActor + 0x7A) + (*(u8 *)((u8 *)currentActor + 0x1FD) << 8)) - func_1505A630(*(f32 *)((u8 *)&actors + 0x14) - *(f32 *)((u8 *)currentActor + 0x14), *(f32 *)((u8 *)currentActor + 0x1C) - *(f32 *)((u8 *)&actors + 0x1C), 0);
+    sign = diff >> 8;
+    absDiff = diff >> 8;
+    if (sign & 0x80) {
+        absDiff = -sign;
     }
-    if (var_a2 < (s32) D_80099A3C) {
-        var_a0_2 = 1;
+    if (absDiff < D_80099A3C) {
+        index = 1;
     } else {
-        if ((s32) D_80099A43 < var_a2) {
-            var_a0 = 5;
-        } else if ((s32) D_80099A3E < var_a2) {
-            var_a0 = 2;
+        if (D_80099A43 < absDiff) {
+            index = 5;
+        } else if (D_80099A3E < absDiff) {
+            index = 2;
         }
-        if (temp_t0 < 0) {
-            var_a0_2 = (var_a0 + 4) & 0xFF;
+        if (diff < 0) {
+            index = index + 4;
         } else {
-            var_a0_2 = (var_a0 + 3) & 0xFF;
+            index = index + 3;
         }
     }
     *(s8 *)((u8 *)currentActor + 0x138) = 0;
-    *(s16 *)((u8 *)currentActor + 0x244) = (s16) (&D_80099A3C)[var_a0_2];
+    *(s16 *)((u8 *)currentActor + 0x244) = (&D_80099A3E)[index - 2]; // FAKE: table read through another symbol (same address 0x80099A3C) so its lda is not CSE'd with the threshold read
     *(s16 *)((u8 *)currentActor + 0x21C) = 0x4E20;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1506B3B8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506B3B8.s")
 void func_1506B4EC(void) {
     func_1506B3B8();
 }
@@ -788,32 +777,27 @@ void func_1506D570(void) {
 void func_1507E7E4(u8 *, s32, s32, s32, s32);
 extern f32 D_80099D48;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1506D584 CURRENT (465) */
 void func_1506D584(void) {
     f32 scale;
     s32 packed;
     s32 channel1;
     s32 channel2;
-    s32 *packed_ptr;
 
-    packed_ptr = &commandArg;
     if (currentActor[0x70] != 0x2A) {
+        channel1 = (commandArg >> 24) & 0xFF;
+        channel2 = (u16)(commandArg >> 16) & 0xFF;
+        packed = commandArg & 0xFFFF;
+        packed &= 0xFFFF; // ORIG: in-place andi t0,a3,0xffff at 0x6D5CC (as1 deletes the first mask and loads into a3)
         scale = *(f32 *)(*(u8 **)(currentActor + 0x2D0) + 0x10);
-        packed = *packed_ptr;
-        channel1 = (packed >> 24) & 0xFF;
-        channel2 = packed >> 16;
-        packed &= 0xFFFF;
         if (scale == 0.0f) {
             scale = D_80099D48;
         }
         if (packed != 0xFFFF) {
             packed = (u32)((f32)(u32)packed / scale) & 0xFFFF;
         }
-        func_1507E7E4(currentActor, channel1, channel2 & 0xFF, packed, 0);
+        func_1507E7E4(currentActor, channel1, channel2, packed, 0);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1506D584 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506D584.s")
 extern f32 D_80099D4C;
 void func_1506D6B4(void)
 {
@@ -2893,17 +2877,14 @@ void func_15071FDC(void) {
 }
 extern void func_1506160C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150721A4 CURRENT (40) */
 void func_150721A4(void) {
     s32 green;
-    s32 red;
+    u8 red;
 
-    green = commandArg >> 8;
+    green = (u16)commandArg >> 8;
     red = commandArg >> 16;
     func_1506160C(currentActor, red & 0xFF, commandArg & 0xFF, green & 0xFF, 0U);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150721A4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_150721A4.s")
 void *findOwnedActor(void *arg0, s32 arg1);
 
 void *findFirstOwnedActor(void *owner) {
@@ -3323,40 +3304,34 @@ void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 s32 func_150E1570(u8 *, f32, f32, f32, f32, f32, f32, s32, s32);
 extern f32 D_8009A094;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15072F10 CURRENT (261) */
+typedef struct D3DActorPos {
+    u8 pad0[0x14];
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 pad20[0xB6];
+    s16 unkD6;
+} D3DActorPos;
+
 void func_15072F10(void) {
-    f32 sp4C;
-    f32 sp48;
-    f32 sp44;
-    f32 temp_ft1;
-    f32 temp_ft4;
-    f32 temp_ft5;
-    register s32 angle;
-    void *temp_v0;
+    f32 offsetX;
+    f32 offsetZ;
+    f32 offsetY;
+    s32 angle;
+    u8 *obj;
 
     angle = (s16)(*(s8 *)(currentActor + 0x1D1) * 0xC8);
-    temp_v0 = *(void **)(currentActor + 0x31C);
-    *(s16 *)((u8 *)temp_v0 + 0x24) -= 1;
-    func_1505A184(
-        (*(u16 *)(currentActor + 0x7A) -
-         *(s16 *)(*(u8 **)(currentActor + 0x31C) + 0x12)) & 0xFFFF,
-        2000.0f, (f32)angle * 0.005493164f,
-        &sp4C, &sp48, &sp44);
-    temp_ft1 = (sp4C * D_8009A094) + *(f32 *)(currentActor + 0x14);
-    sp4C = temp_ft1;
-    temp_ft5 = (sp48 * D_8009A094) + *(f32 *)(currentActor + 0x1C);
-    sp48 = temp_ft5;
-    temp_ft4 = (sp44 * D_8009A094) + *(f32 *)(currentActor + 0x18);
-    sp44 = temp_ft4;
-    func_150E1570(currentActor,
-                  *(f32 *)(currentActor + 0x14),
-                  *(f32 *)(currentActor + 0x18) +
-                      (f32)*(s16 *)(currentActor + 0xD6),
-                  *(f32 *)(currentActor + 0x1C),
-                  temp_ft1, temp_ft4, temp_ft5, currentActorIndex, 0x12);
+    obj = *(u8 **)(currentActor + 0x31C);
+    *(s16 *)(obj + 0x24) -= 1;
+    func_1505A184(*(u16 *)(currentActor + 0x7A) - *(s16 *)(*(u8 **)(currentActor + 0x31C) + 0x12),
+                  2000.0f, (f32)angle * 0.005493164f, &offsetX, &offsetZ, &offsetY);
+    offsetX = offsetX * D_8009A094 + ((D3DActorPos *)currentActor)->x;
+    offsetZ = offsetZ * D_8009A094 + ((D3DActorPos *)currentActor)->z;
+    offsetY = offsetY * D_8009A094 + ((D3DActorPos *)currentActor)->y;
+    func_150E1570(currentActor, ((D3DActorPos *)currentActor)->x,
+                  ((D3DActorPos *)currentActor)->y + (f32)((D3DActorPos *)currentActor)->unkD6,
+                  ((D3DActorPos *)currentActor)->z, offsetX, offsetY, offsetZ, currentActorIndex, 0x12);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15072F10 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15072F10.s")
 void func_1507304C(void) {
 }
 void func_15073054(void) {
@@ -4113,9 +4088,6 @@ s32 *findFirstActiveOwnedActor(s32 owner) {
 }
 
 /* Callback table at 0x80086388 (87 entries), indexed through D_800863FC (entry 29). */
-/* Called without a declaration earlier in the file (implicit int): declared to match. */
-int func_1506B3B8();
-int func_1506D584();
 void func_15155F3C(void);
 
 Game6AD30Callback *actorCommandHandlers[87] = {
