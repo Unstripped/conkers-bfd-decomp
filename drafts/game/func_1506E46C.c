@@ -1,5 +1,5 @@
-// func_1506E46C (src/game/game_981E0.c): stage 6: full=11 text=11 reloc=0 shape=5 (D3D draft; lever s32 func_100107F8(u8 *); s32 func_151F2CDC(void); applied in D3I copy, whole-file fdiff OK). D3I diagnosis: 'val>>16' {446|1} is copy-propagated into 't != 0' by GLOBAL copy propagation (a no-code label between def and compare does not stop it; is_incr is only param+-const so 't = val; t >>= 16' changes nothing); the candidate interferes with t (v1) so takes v0. In-place 't &= 0x1F; val &= 0x7FFF; if (t) val = f(val, t);' reproduces the target t8 (t&0x1F) / t9 (val&0x7FFF) ring order and 'move a1,t8' (y4 with t = val & 0x7FFF: second half matches but t colours a1, first part recomputed: 19), but with t = *arg1 & 0x7FFF t becomes -ve save and uncoloured (46). Needs a way to keep the ushr out of the compare so t keeps v1; tried inline >>16 twice (60/46), mask locals n (15), if/else arms (55-69).
-/* needs (applied in .scratch/D3I/game_981E0.c lines 1154-1155): s32 func_100107F8(u8 *); s32 func_151F2CDC(void); */
+// func_1506E46C (src/game/game_981E0.c): stage 6: full=8 text=8 reloc=0 shape=4 (D3N; was 11). Fixed: FAKE 'val |= 0;' right after 't = (u32)val >> 16;' kills uopt copy propagation of t into 't != 0' (no ushr candidate in v0; srl/beql/sw v1 now match); 'u8 n = t & 0x1F; val &= 0x7FFF; if (n) val = f(val, n);' makes ugen carry t&0x1F in a ring temp to 'move a1,tN' (no recompute). Remaining (8 lines): ring order in the block after the rand compare: target andi t8,v1,0x1f (t&0x1F) before andi t9,a3,0x7fff (val), ours val first (uopt sinks n's def to its fjp use, after val's store: n first in source, comma in condition, u8/u16/s8/s16/s32 n, temp-local, if/else both-arm mask (no PRE; swaps val/t regs) all fail); that also moves lw v1,24(sp) after andi t7. Permuter 600s (base e0): best hint 'newv = 0x1F; t & newv' (not better in deadsweep). Decl levers needed: s32 func_100107F8(u8 *); s32 func_151F2CDC(void);
+/* needs (applied in .scratch/D3N/game_981E0.c lines 1154-1155): s32 func_100107F8(u8 *); s32 func_151F2CDC(void); */
 s32 func_1506E46C(u8 *arg0, s32 *arg1, s32 arg2) {
     s32 pad0;
     s32 val;
@@ -8,6 +8,7 @@ s32 func_1506E46C(u8 *arg0, s32 *arg1, s32 arg2) {
     s32 pad3;
     u32 t;
     s32 temp;
+    u8 n;
 
     val = *arg1;
     t = *arg1 & 0x7FFF;
@@ -45,12 +46,14 @@ s32 func_1506E46C(u8 *arg0, s32 *arg1, s32 arg2) {
         }
     }
     t = (u32)val >> 16;
+    val |= 0; // FAKE: kills copy propagation of t into the t != 0 compare (srl lands in t's v1, no ushr candidate)
     if (t != 0) {
         if ((u32)val >> 24 >= (func_150ADA20() & 0xFF)) {
-            s32 pad1;
+            s32 pad1; // FAKE: scope's .bgnb/.endb keeps the tail schedule (removing it: 8 -> 11)
+            n = t & 0x1F;
             val = val & 0x7FFF;
-            if ((t & 0x1F) != 0) {
-                val = func_1000F568(val, (s32)t & 0x1F);
+            if (n) {
+                val = func_1000F568(val, n);
             }
         } else {
             return 0;

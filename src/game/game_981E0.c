@@ -1151,8 +1151,8 @@ void func_1506E2CC(void) {
     }
 }
 s32 func_10010894(s32);
-s32 func_100107F8(u8 *, s32 *);
-s32 func_151F2CDC(u8 *, s32 *);
+s32 func_100107F8(u8 *);
+s32 func_151F2CDC(void);
 extern u8 *D_800BE5A8[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1506E46C CURRENT (3639) */
@@ -2009,7 +2009,7 @@ void func_150700E4(s32 unused) {
 void func_15070114(s32 unused) {
     func_151937F4(currentActor, 0xFF, 1);
 }
-void func_151C0698(u8 *, s32, s32 *, s32, s32, s32);
+void func_151C0698(u8 *, s32, s32 *, u8, u8, s32);
 void func_15070144(s32 unused) {
     struct { s32 flags; u8 *owner; s32 zero8; s32 zeroC; } packet;
     s32 var_v0;
@@ -2025,7 +2025,7 @@ void func_15070144(s32 unused) {
     } else {
         var_v0 = 0;
     }
-    func_151C0698(owner, 0, &packet.flags, var_v0 & 0xFF, 0xFF, 1);
+    func_151C0698(owner, 0, &packet.flags, var_v0, 0xFF, 1);
     func_151C1FB8(currentActor);
 }
 void func_151C5280(void *arg0, u8 arg1, s32 arg2);
@@ -2066,7 +2066,7 @@ typedef struct Game981E0CopiedVector {
     f32 values[3];
 } Game981E0CopiedVector;
 
-s32 *findFirstActiveOwnedActor(s32);
+s32 *findFirstActiveOwnedActor();
 void func_1506CE6C(void);
 void func_15145EA4(s32 *, s32 *, s32, s32);
 void func_151C1860(void *, u8, s32);
@@ -2076,9 +2076,9 @@ extern f32 D_80099EA4, D_80099EA8;
 extern s8 D_800E0BCE[];
 extern u8 multiplayerActive;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15070300 CURRENT (3564) */
 void func_15070300(s32 arg0) {
     u8 active;
+    s8 slot;
     u8 *owner;
     u8 mode;
     u8 *partner;
@@ -2090,31 +2090,24 @@ void func_15070300(s32 arg0) {
     f32 transformed[3];
     f32 *inputPointer;
     f32 *outputPointer;
-    s32 index;
-    u32 secondRandom;
-    u32 firstRandom;
 
     partner = NULL;
     kind = currentActor[4];
-    mode = 1;
     if (kind == 0x77) {
-        index = ((s32)((u32)currentActor - (u32)&actors) / 0x32C) & 0xFF;
+        s32 index;
+
+        mode = 1;
+        index = ((Game981E0ActorRecord *)currentActor - (Game981E0ActorRecord *)&actors) & 0xFF;
         owner = currentActor;
-        if (index < 2 && (kind = D_800E0BCE[index], active = 1, kind != 0)) {
-            partner = (u8 *)((u32)&actors + ((((((((((u32)kind << 2) - kind) << 2) + kind) << 2) - kind) << 2) - kind) << 2));
+        if (index < 2 && (slot = D_800E0BCE[index], active = 1, slot != 0)) {
+            partner = (u8 *)((Game981E0ActorRecord *)&actors + slot);
         } else {
-            active = 0;
-            if ((*(u8 **)(owner + 0x31C))[0x197] != 0) {
-                active = 1;
-            }
+            active = (*(u8 **)(owner + 0x31C))[0x197] != 0 ? 1 : 0;
         }
     } else if (kind == 0x28) {
-        owner = (u8 *)findFirstActiveOwnedActor((s32)currentActor);
+        owner = (u8 *)findFirstActiveOwnedActor(currentActor);
         mode = 0;
-        active = 0;
-        if ((*(u8 **)(owner + 0x31C))[0x197] != 0) {
-            active = 1;
-        }
+        active = (*(u8 **)(owner + 0x31C))[0x197] != 0 ? 1 : 0;
     } else {
         return;
     }
@@ -2143,6 +2136,9 @@ void func_15070300(s32 arg0) {
         func_1506CE6C();
     }
     if (*(s32 *)(currentActor + 0x1D4) != 0 && (currentActor[0x74] & 0xF) != 0xF) {
+        u32 secondRandom;
+        u32 firstRandom;
+
         input = D_80099B70;
         second = D_80099B7C;
         ranges[0] = func_150ADA68() * 30.0f + 40.0f;
@@ -2160,8 +2156,6 @@ void func_15070300(s32 arg0) {
         func_151C1860(transformed, 0xFF, 1);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15070300 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15070300.s")
 
 void func_150EEE00(u8 *arg0, s32 arg1, s32 arg2);
 
