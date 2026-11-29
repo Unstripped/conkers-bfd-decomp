@@ -191,6 +191,7 @@ debuggerReserved3AAC = 0x16003AAC; // size:0x44
 debuggerReserved3B18 = 0x16003B18; // size:0x4
 debuggerReserved3B2C = 0x16003B2C; // size:0x4
 debuggerReserved3C68 = 0x16003C68; // size:0x8
+func_80005298 = 0x80005298; // type:func size:0x8
 soundComputePanGain = 0x8000A420; // type:func
 soundComputePanGainOnPath = 0x8000A750; // type:func
 soundPanFromVector = 0x8000B060; // type:func
