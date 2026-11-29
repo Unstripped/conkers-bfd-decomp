@@ -72,9 +72,9 @@ void func_150D54C8(void *arg0) {
     T2BParticle packet;
     f32 sc[2];
     f32 dist;
-    f32 rnd;
-    Vec3f *ground;
     f32 vel;
+    u8 *ground;
+    f32 pad;
     f32 tx;
     f32 tz;
     s32 flip1;
@@ -86,10 +86,10 @@ void func_150D54C8(void *arg0) {
         return;
     }
     if ((*(f32 *)(obj + 0x28) < 8.0f) && ((*(s32 *)(obj + 0x184) & 0x1F) == 0xE)) {
-        state->pending += (3.0000002f + func_150ADA68() * 1) * frameDelta; // FAKE: int 1 keeps the mul.s by 1.0f that x * 1.0f folds away
+        state->pending += (3.0000002f + func_150ADA68() * 1) * frameDelta; // ORIG: target multiplies the random value by a loaded 1.0f (lui 0x3F80 at 0x150D5570, mul.s at 0x150D5580); x * 1.0f folds away
         if (state->pending > 1.0f) {
-            if (func_1515C0F8((void *)obj, (u8 **)&ground) == 0) {
-                ground = &D_800A5480;
+            if (func_1515C0F8((void *)obj, &ground) == 0) {
+                ground = (u8 *)&D_800A5480;
             }
             func_1514373C(*(f32 *)(obj + 0x40) * 0.017453292f, 1.0f, &sc[0], &sc[1]);
             tx = sc[1];
@@ -127,16 +127,15 @@ void func_150D54C8(void *arg0) {
             do {
                 bit = func_150ADA20() & 1;
                 dist = func_150ADA68();
-                rnd = func_150ADA68();
-                vel = rnd; // FAKE: separate vel web (colours f2) and frame word; rnd itself stays the f0 call result
+                vel = func_150ADA68();
                 side = bit ? 35.0f : -35.0f;
                 packet.position.x = (sc[0] * 180.0f) * dist + ((*(f32 *)(obj + 0x14) + tx * side) - (sc[0] * 180.0f) * 0.5f);
                 packet.position.y = *(f32 *)(obj + 0x180);
                 packet.position.z = (sc[1] * 180.0f) * dist + ((*(f32 *)(obj + 0x1C) + tz * side) - (sc[1] * 180.0f) * 0.5f);
-                packet.field48.x = (bit ? (vel = vel * 2.907f + 6.0000005f) : -(vel = vel * 2.907f + 6.00000048f)) * tx - ground->x * 0.564f; // FAKE: second spelling of the same f32 keeps its own literal-pool word (ROM 0x800A0A4C / 0x800A0A58)
+                packet.field48.x = (bit ? (vel = vel * 2.907f + 6.0000005f) : -(vel = vel * 2.907f + 6.00000048f)) * tx - *(f32 *)ground * 0.564f; // ORIG: the else arm loads a second pool word with the same bits (lwc1 D_800A0A4C at 0x150D57B8; the bit arm reads D_800A0A48 at 0x150D57A4)
                 if (sc == 0) {}  // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
                 packet.field48.y = 3.1560001f * vel;
-                packet.field48.z = (bit ? vel : -vel) * tz - ground->z * 0.56400001f; // FAKE: second spelling of the same f32 keeps its own literal-pool word (ROM 0x800A0A4C / 0x800A0A58)
+                packet.field48.z = (bit ? vel : -vel) * tz - *(f32 *)(ground + 8) * 0.56400001f; // ORIG: loads a second 0.564f pool word with the same bits (lwc1 D_800A0A58 at 0x150D580C; the x row reads D_800A0A50 at 0x150D57C8)
                 packet.duration = (func_150ADA20() % 10U) + 0x1F;
                 packet.color1[3] = (func_150ADA20() % 76U) + 0xB4;
                 packet.size0 = packet.size1 = func_150ADA68() * 364.0f + 111.0f;

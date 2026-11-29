@@ -681,7 +681,7 @@ GameBC510Command *func_150938BC(GameBC510Command *dl) {
         }
         digit--;
     } while (digit != 0);
-    func_150A7D00((volatile s64 *)((drawBufferIndex << 6) + (u8 *)D_800D244C), x, y, z); // FAKE: index-first sum keeps the target's addu operand order (&buf[i] is base-first)
+    func_150A7D00((s64 *)((drawBufferIndex << 6) + (u8 *)D_800D244C), x, y, z);
     { GameBC510Command *packet = dl++; packet->w0 = 0xDA380003; packet->w1 = (u32)((drawBufferIndex << 6) + (u8 *)D_800D244C); }
     { GameBC510Command *packet = dl++; packet->w0 = 0xDE000000; packet->w1 = D_800D2448; }
     return dl;
