@@ -1,15 +1,15 @@
-// func_15060F28 (src/game/game_83300.c): stage 6: full=2 text=2 reloc=0 shape=0 (G83Near); no `flags` stays u16 local (phantom web takes v1) -> slot a0 / cvt a1 / temp v0 right; header copy lands a2 instead of v1 (move a2,v0 / sb t6,2(a2)). Needs header coloured before the phantom flags web yet after the entry webs: adjsave header 1.0 < slot 1.67 < phantom 2.0 < entry 3.0; 3 header refs flip it to v0 (temp v1), 2 refs stay below slot. Tried: arm1/arm3/flag-test header-vs-actor->header grid, Q0546 copy+dead reassign (5-6), no-flags-var (7), reassign header (Q1049) no change, decl order neutral.
-typedef struct Game83300CleanupHeaderX {
+// func_15060F28 (src/game/game_83300.c): stage 6: full=2 text=2 reloc=0 shape=0 (D3F, unchanged from G83Near); only header copy a2 vs v1. Adjsave (Q1417 bucket formula) from uopt_trace -l 5: ILOD actor->header 2.5 (v0), u16 flags phantom 2.0 (takes v1), slot 1.67 (a0), cvt flags 1.5 (a1), header 1.0 (a2). Phantom interferes with header, slot and cvt, so header=v1 needs no phantom + header>slot (S>=4 at n<=5) + ILOD>slot: total refs short by one. Tried: header assigned in the else arm (h1: regs right, but as1 leaves move v1,v0 in bb14's delay slot instead of bb12's stall, also with move/andi swapped by as1probe), 78-variant grid (null test expr/var/assign x header position x flags/arm1/arm3 header-vs-actor->header x u16/s32/none: best = base), deadsweep --rounds 1 --extra header flags slot (1302 variants, none), permuter 570s (no improvement). Next: a different source structure for the flags/header block (two webs, copy in bb12).
+typedef struct D3FCleanupHeader {
     u16 flags;
     u8 released;
-} Game83300CleanupHeaderX;
-typedef struct Game83300CleanupChildX {
+} D3FCleanupHeader;
+typedef struct D3FCleanupChild {
     u8 pad0[0x11C];
     s32 allocation;
-} Game83300CleanupChildX;
-typedef struct Game83300CleanupActorX {
+} D3FCleanupChild;
+typedef struct D3FCleanupActor {
     u8 pad0[5], kind, pad6[0x139], slot, pad140[4];
-    Game83300CleanupHeaderX *header;
+    D3FCleanupHeader *header;
     u8 pad148[0x90];
     s32 allocation1D8;
     u8 pad1DC[0x84];
@@ -25,9 +25,9 @@ typedef struct Game83300CleanupActorX {
     u32 child;
     u8 pad320[4];
     s32 allocation324;
-} Game83300CleanupActorX;
+} D3FCleanupActor;
 
-s32 func_1514D310(void *);
+s32 actorReleaseEffects(void *);
 void func_151695F0(void *, u8);
 void func_15084558(void *);
 void func_150626EC(s32, s32);
@@ -39,19 +39,22 @@ void func_10010AA8(u8 *);
 s32 func_150303E4(void *);
 void func_15060D54(Game83300ActorLink *);
 void func_15188AD0(s32);
+void func_1505F188(u32);
 extern u8 *D_800D210C;
+extern u8 actors[];
+extern s32 maxPlayerIndex;
 
 void func_15060F28(u8 *arg0, s32 arg1) {
-    Game83300CleanupActorX *actor;
-    Game83300CleanupHeaderX *header;
+    D3FCleanupActor *actor;
+    D3FCleanupHeader *header;
     u8 *entry;
     s32 slot;
     u16 flags;
     s32 allocation;
     u8 *effect;
 
-    actor = (Game83300CleanupActorX *)arg0;
-    func_1514D310(arg0);
+    actor = (D3FCleanupActor *)arg0;
+    actorReleaseEffects(arg0);
     func_151695F0(arg0, 0);
     if (actor->kind != 2 && actor->kind != 3) {
         func_15084558(arg0);
@@ -93,7 +96,7 @@ void func_15060F28(u8 *arg0, s32 arg1) {
     if (actor->allocations[2] != 0) func_10004074(actor->allocations[2]);
     if (actor->allocation1D8 != 0) func_10004074(actor->allocation1D8);
     effect = actor->effect;
-    if (effect != 0) func_1516972C(effect);
+    if (effect != 0) effectNodeDestroy(effect);
     if (actor->viewAllocations[0] != 0) {
         arg1 = 0;
         if (maxPlayerIndex >= 0) {
@@ -107,7 +110,7 @@ void func_15060F28(u8 *arg0, s32 arg1) {
     if (actor->allocation2D0 != 0) func_10004074(actor->allocation2D0);
     if (actor->allocation324 != 0) func_10004074(actor->allocation324);
     if (actor->child != 0) {
-        if (((Game83300CleanupChildX *)actor->child)->allocation != 0) func_10004074(((Game83300CleanupChildX *)actor->child)->allocation);
+        if (((D3FCleanupChild *)actor->child)->allocation != 0) func_10004074(((D3FCleanupChild *)actor->child)->allocation);
     }
     func_10010AA8(arg0);
     func_150303E4(arg0);

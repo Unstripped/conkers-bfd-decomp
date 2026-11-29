@@ -304,7 +304,7 @@ extern f32 D_80099468;
 extern f32 D_8009946C;
 extern f32 D_80099470;
 extern f32 D_80099474;
-void func_1505E650(Game83300Actor *, s32, f32, f32, f32, f32, s32);
+void func_1505E650(Game83300Actor *, u16, f32, f32, f32, f32, s32);
 
 void func_1505841C(Game83300Actor *actor, f32 idleRate) {
     Game83300Inner *inner;
@@ -1739,50 +1739,52 @@ f32 func_1505DF10(void *, u8, s16 *, f32 *, f32 *, s32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *,
                    f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1505DADC CURRENT (3102) */
-s32 func_1505DADC(Game83300AimActor *self, u16 *angleOut,
-                   s32 pitch, s32 excluded, s32 range) {
-    s16 angle;
+s32 func_1505DADC(self, angleOut, pitch, excluded, range)
+Game83300AimActor *self;
+u16 *angleOut;
+u8 pitch;
+u8 excluded;
+u8 range;
+{
+    u8 priority;
+    u8 result;
+    u16 angle;
+    f32 x;
+    f32 y;
+    f32 z;
     f32 horizontalSquared;
     f32 vertical;
+    f32 distance;
     s32 hit;
     s16 vertices[9];
     f32 hitX;
     f32 hitY;
     f32 hitZ;
     f32 hitDistance;
-    f32 distance;
     f32 bestDistance;
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 index;
-    s32 result;
-    s32 excludeIndex;
-    u8 priority;
+    u8 index;
     Game83300AimActor *other;
 
-    excludeIndex = excluded & 0xFF;
     bestDistance = D_80099534;
     priority = 0;
     result = 0xFF;
-    if (excludeIndex == 0xFE) {
+    if (excluded == 0xFE) {
         bestDistance = D_80099538;
     }
-    index = 0;
-    do {
-        other = (Game83300AimActor *)((u8 *)&actors + index * 0x32C);
+    for (index = 0; index < 0x19; index++) {
+        if (index) {}  // FAKE: deadsweep dead statement (steers uopt: two extra loop blocks put priority above the actors/812 constants and the excluded cvt above result)
+        other = (Game83300AimActor *)&actors + index;
         if ((other->state != 0) && (other->active != 0) &&
-            ((((s32)self - (s32)&actors) / 812) & 0xFF) != index &&
-            (other->flags & 0x40) && (excludeIndex != index) &&
+            index != ((self - (Game83300AimActor *)&actors) & 0xFF) &&
+            (other->flags & 0x40) && (index != excluded) &&
             (other->enabled != 0)) {
-            distance = func_1505DF10(self, index & 0xFF, &angle,
+            distance = func_1505DF10(self, index, (s16 *)&angle,
                                       &horizontalSquared, &vertical, 0);
             if ((distance < bestDistance) || ((other->priority == 0) && (priority != 0))) {
                 if ((((s32)((u16)angle - self->heading) >> 8) +
-                     (u8)range & 0xFF) < (u8)range * 2) {
+                     range & 0xFF) < range * 2) {
                     if (((((func_1505A630(sqrtf(horizontalSquared), -vertical, 0) >> 8) &
-                           0xFF) - (u8)pitch + 0x10) & 0xFF) < 0x20) {
+                           0xFF) - pitch + 0x10) & 0xFF) < 0x20) {
                         y = self->y;
                         z = self->z;
                         x = self->x;
@@ -1792,7 +1794,7 @@ s32 func_1505DADC(Game83300AimActor *self, u16 *angleOut,
                                              0, 0, 0.0f) == 0) ||
                             (hitDistance *= hitDistance, !(hitDistance < distance))) {
                             priority = other->priority;
-                            result = index & 0xFF;
+                            result = index;
                             bestDistance = distance;
                             *angleOut = angle;
                         }
@@ -1800,12 +1802,9 @@ s32 func_1505DADC(Game83300AimActor *self, u16 *angleOut,
                 }
             }
         }
-        index = (index + 1) & 0xFF;
-    } while (index < 0x19);
+    }
     return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1505DADC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505DADC.s")
 extern s32 maxPlayerIndex;
 
 
@@ -2056,67 +2055,56 @@ extern u8 D_800C3638;
 extern u8 D_800C3654;
 extern u16 D_800C5A90[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1505E650 CURRENT (4967) */
-void func_1505E650(Game83300Actor *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, s32 arg6) {
-    s32 sp40;
-    Game83300Inner *sp38;
-    Game83300Inner *temp_t0;
-    f32 var_fa0;
-    u16 *temp_a1;
-    u16 temp_v0;
-    u16 temp_v0_3;
-    u8 temp_a2;
-    u8 temp_v1;
-    u8 *temp_v0_2;
+void func_1505E650(Game83300Actor *arg0, u16 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
+    u16 *entry;
+    s32 model;
+    s32 count;
+    Game83300Inner *inner;
 
-    var_fa0 = *(f32 *)&arg3;
-    temp_a2 = arg0->modelIndex;
+    model = arg0->modelIndex;
     if (D_800C3638 != 0) {
         if (D_800C3654 == 0) {
             return;
         }
-        sp40 = temp_a2;
         if (func_150229E4(arg0) != 0) {
             return;
         }
     }
-    temp_v1 = arg0->modelIndex;
-    if (temp_v1 == 0xFF) {
+    if (arg0->modelIndex == 0xFF) {
         return;
     }
-    temp_v0 = D_800C5A90[temp_v1];
-    if (temp_v0 == 0) {
+    count = D_800C5A90[arg0->modelIndex];
+    if (count == 0) {
         return;
     }
-    temp_t0 = arg0->field_2D0;
-    sp38 = temp_t0;
-    if (temp_t0 == 0 || (u16)arg1 >= temp_v0) {
+    inner = arg0->field_2D0;
+    if (inner == NULL || count == 0 || arg1 >= count) {
         return;
     }
-    temp_v0_2 = modelDataTable[temp_a2];
-    if (temp_v0_2 == 0) {
+    if (modelDataTable[model] == NULL) {
         func_1505DFDC(arg0);
         return;
     }
-    if ((u16)arg1 >= D_800C5A90[temp_a2]) {
+    if (arg1 >= D_800C5A90[model]) {
         return;
     }
-    temp_a1 = (u16 *)(temp_v0_2 + (arg1 * 8));
-    if (*(u16 *)temp_v0_2 == 0x3E7 || *temp_a1 == 0x3E7) {
+    entry = modelDataTable[model];
+    if (*entry == 999) {
         return;
     }
-    temp_v0_3 = *temp_a1;
-    if (temp_v0_3 >= 0x7530) {
+    entry = ((u16 (*)[4])entry)[arg1];
+    if (*entry == 999) {
+        return;
+    }
+    if (*entry >= 30000) {
         func_1505DFDC(arg0);
         return;
     }
-    if (*(u8 *)((u8 *)arg0 + 0x2FF) == 0) {
-        var_fa0 = 0.0f;
+    if (*((u8 *)arg0 + 0x2FF) == 0) {
+        arg3 = 0.0f;
     }
-    func_1505E0C4(var_fa0, arg0, temp_a1, sp38, 0, 0, arg1, 0, *(f32 *)&arg2, var_fa0, arg4, arg5, arg6);
+    func_1505E0C4(arg0, entry, (u8 *)inner, 0, 0, arg1, 0, arg2, arg3, arg4, arg5, arg6);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1505E650 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505E650.s")
 u32 func_1505E7CC(s32 animationId, void *actor) {
     u32 count;
     u32 index;
