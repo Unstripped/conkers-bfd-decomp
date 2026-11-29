@@ -58,6 +58,9 @@ Tooling rules (were Q0626/Q0634/Q0638):
   The permuter and `variants.py try` score a commutative `beq` swap or a moved local branch target (a statement moved across a `}`) as 0: fdiff every zero. Hack-free weights do not stop every steer: zeros can be `if (x && x && x) {}` or the site re-inserted.
 - A `best=0` or review rewrite that only swaps one steer for another (`if (1) {}`, empty do-while, goto,
   `(0, x)`, `& 0xFFFFFFFFu`, a copy temp, a selector local of another width in place of a dead read) is `nohit`; keep the tagged site.
+- A sweep/fakehunt hit that moves every use to `<name>_2` and leaves the original local unused is a rename: `nohit`, not a fix.
+- fdiff of a copy written seconds earlier has returned a stale exit code (both ways): trust only a separate re-run with captured
+  output. `clint uninit --base` matches pre-existing uninitialised reads by local name: renaming such a local reports NEW UNINIT.
 - The permuter's pycparser rejects `x * sizeof(T) + sizeof(s32)`, a one-line `p = x; do {` and `va_arg`: rewrite them in the permuter base only, then translate the hint back. `va_arg` stub (fdiff 0): `__builtin_alignof(T)` -> `sizeof(T)`, drop the `__builtin_classof` ternary for non-double modes, keep `va_arg_d` for double.
 - A `// FAKE` comment containing dead/kill/no-code/web/ghost on a single-assignment line classifies the site as `dead-store`; word the tag so the kind is right. A `// LAYOUT: ...; FAKE:` comment counts only the LAYOUT (a dead store it names is no site): give the FAKE its own line.
 - Never write `'` in a `//` comment (FAKE notes): cfe reads it as a char literal; two in one comment hide the code between them. sweep `classify` reports `no guard` for one-line dead tests that need their LAYOUT join: classify them by hand in place, note it in `diagnose`.

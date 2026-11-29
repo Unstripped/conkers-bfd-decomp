@@ -76,8 +76,8 @@ commit the split alone.
    per idle worker (never more items than free workers). An idle worker takes the next item with
    its whole context: past ~120 requests, copy the route (`jq '.agent="<P>F_<arm>"'` into
    `.scratch/routes/<P>F_<arm>.json`) and push to a fresh pool of that name. Check `drafts/spawns.jsonl`
-   shows the pool's model before waiting. A single routed agent: `ledger.py route --agent <A> ...`,
-   then spawn it named `<A>`.
+   shows the pool's model before waiting. A single routed agent: `ledger.py route --agent <A> ...`, and only
+   after it returns spawn it named `<A>` (in one parallel batch the spawn logs model null).
 5. As each agent reports: check the report against its list and the stage of anything parked,
    and its section-3 knowledge IDs (an attempted function with none: put the lookups into its
    next task); append it to `.scratch/all-reports.md`. A zero-yield copy is merged only for parks

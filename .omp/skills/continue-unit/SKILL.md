@@ -111,8 +111,11 @@ only while no merge lands in the carried files (or from a worktree at the rename
 ## 5. Close (user asks to stop, or every stream's queue is empty/exhausted/held)
 
 1. No new dispatches; merge what lands. Once every worker is idle, in this order: carves the matching
-   rounds left (TU/data splits re-split and touch yaml/symbol files), then the unit's single names
-   window (§2: the whole queue, split into 2–3 `names_window.py` runs without a deadline if large), then cleanup-unit §6 steps 2–5 (carry, knowledge
+   rounds left (TU/data splits re-split and touch yaml/symbol files), then `quality.py carry --rev <unit start>`
+   over every file a match merge touched (a match changes its file's top level, so every review there goes
+   stale; carry pairs functions by address since a0edbc0e), plus `--rev <merge>` for cleanup reviews a later
+   match in the same file staled, then the unit's single names window (§2: the whole queue, split into 2–3
+   detached `names_window.py` runs if large), then cleanup-unit §6 steps 2–5 (carry, knowledge
    queue, ROADMAP `## Code quality` row from `quality.py report`, `sessions.md` row).
 2. `bash autoresearch.sh` again: record start → end debt and each stream's delta in one row of
    [run-log.md](run-log.md) (keep the last ~10).

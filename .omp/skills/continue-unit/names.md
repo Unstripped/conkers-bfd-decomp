@@ -49,7 +49,10 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
    one glob never swallows the other's files). It snapshots, renames, splits, builds, gates, then
    runs `carry --rev <gate>^` over the touched files (aliasing renamed `assets/inc` and function `asm/nonmatchings` files for REV's
    text) and `carry --header-carve` when a header changed: without it every function reaching a
-   renamed field loses its automatic rungs. Read `NAMES_WINDOW_OK`; commit `drafts/quality`.
+   renamed field loses its automatic rungs. Read `NAMES_WINDOW_OK`; commit `drafts/quality` (and any draft rename the gate
+   left staged), then delete the applied queue lines. A window prints nothing between its dry-run line and the carry results and
+   runs 1-3 h on a busy host: run it detached (`nohup ... > log &`) and watch the log for `NAMES_WINDOW_OK|FAIL`; split a large
+   queue (fields + globals, functions, then very wide functions such as the RNG pair alone) and weigh a 200-file window against its debt.
 4. Macro uses: a field spelled as a macro argument at the call site (`MIN(p->unkD, x)`) or a global in
    a `#define` body is renamed only after reading that line: `--macro-arg` with the exact column,
    `--in-macros` per global. A field used inside a macro's own body stays unnamed (rename the macro).
@@ -60,4 +63,6 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
    `config/symbols/<profile>.txt` and `game-<profile>.txt` and `PROVIDE` every referenced named data entry
    (`scripts/create_bootstrap_symbols.py --symbol-file`; a name bound to two addresses fails the build). A failed window leaves
    its renames applied and uncommitted: `git restore --staged --worktree` only the paths `git status` lists for it (the tree was
-   clean at the start), then re-run without the refused items.
+   clean at the start), then `tools/dk make split`, touch src, `make expected` and a build (the window re-split and rebuilt with
+   the new names), then re-run without the refused items. Hand-written functions (`handwritten_asm.json`, keyed by pragma path)
+   rename since d7d3e30d: rename.py moves the key and names_window stages the file (before it, `vanished` failed the window).
