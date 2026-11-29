@@ -64,8 +64,8 @@ void func_15086C70(s32 node) {
 
     offset = node * 0x10;
     entry = pathNodes + offset;
-    z = *(s16 *)((u8 *)entry + 4);
-    func_150A3194(3, 0xB, *(s16 *)((u8 *)entry + 0), *(s16 *)((u8 *)entry + 2), z);
+    z = *(s16 *)(entry + 4);
+    func_150A3194(3, 0xB, *(s16 *)entry, *(s16 *)(entry + 2), z);
 }
 extern s16 pathNodeCount;
 
@@ -354,26 +354,27 @@ void func_15087E54(s32 index, u8 *actor) {
 }
 
 void func_15087EF0(s32 index, u8 *actor) {
-    union { u8 *entry; s32 angle; } value;
+    u8 *entry;
     s32 baseAngle;
+    s32 angle;
 
     if (pathProgressEntries != 0) {
-        value.entry = (void *)((index * 0x84) + pathProgressEntries);
-        baseAngle = func_1505A630(*(f32 *)((u8 *)value.entry + 0x10), *(f32 *)((u8 *)value.entry + 0xC), 0);
+        entry = (u8 *)((index * 0x84) + pathProgressEntries);
+        baseAngle = func_1505A630(*(f32 *)(entry + 0x10), *(f32 *)(entry + 0xC), 0);
         if (D_800D23A8 == 0) {
-            if (*(f32 *)((u8 *)value.entry + 0) < 0.5f) {
-                value.angle = (baseAngle + 0x4A00) & 0xFFFF;
+            if (*(f32 *)entry < 0.5f) {
+                angle = (baseAngle + 0x4A00) & 0xFFFF;
             } else {
-                value.angle = (baseAngle + 0x3600) & 0xFFFF;
+                angle = (baseAngle + 0x3600) & 0xFFFF;
             }
         } else {
-            if (*(f32 *)value.entry >= 0.5f) {
-                value.angle = (baseAngle + 0x4A00) & 0xFFFF;
+            if (*(f32 *)entry >= 0.5f) {
+                angle = (baseAngle + 0x4A00) & 0xFFFF;
             } else {
-                value.angle = (baseAngle + 0x3600) & 0xFFFF;
+                angle = (baseAngle + 0x3600) & 0xFFFF;
             }
         }
-        *(s16 *)((u8 *)actor + 0x76) = value.angle;
+        *(s16 *)(actor + 0x76) = angle;
     }
 }
 
@@ -698,7 +699,7 @@ void func_15088824(void *entry) {
     *(s32 *)((u8 *)entry + 0x20) = -1;
     *(s8 *)((u8 *)entry + 0x2F) = 0;
     *(f32 *)((u8 *)entry + 8) = 0.0f;
-    *(f32 *)((u8 *)entry + 0) = 0.5f;
+    *(f32 *)entry = 0.5f;
     *(f32 *)((u8 *)entry + 4) = 0.5f;
     *(s16 *)((u8 *)entry + 0x24) = 0;
     *(s8 *)((u8 *)entry + 0x26) = 0;

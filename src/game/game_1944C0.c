@@ -857,9 +857,9 @@ void func_15168B44(void *arg0)
   a = arg0;
   hi = 0x1E;
   v1 = a->unk14;
-  new_var2 = v1;
-  t6 = ((u16) new_var2) ^ 0;
-  new_var = t6 - (1 & 0xFFFFFFFFu);
+  new_var2 = v1; // FAKE: redundant alias of v1 feeding the ^ 0 below
+  t6 = ((u16) new_var2) ^ 0; // FAKE: alias plus ^ 0 on the low half keep andi t6 and addiu v0 in place (plain (u16) v1 gives 20)
+  new_var = t6 - 1;
   if (t6 != 0)
   {
     c0 = v1;
@@ -870,41 +870,28 @@ void func_15168B44(void *arg0)
     z4 = 0;
     z5 = 0;
     keep = new_var & 0xFFFF;
-    new_var = keep * 0;
-    if (a)
-    {
-    }
-    hi++;
-    hi--;
+    new_var = keep * 0; // FAKE: zero redefinition keeps count - 1 coloured in v0 (removal gives 14)
+    if (a) {} // FAKE: block split, if (1) also matches (removal gives 12)
+    hi++; // FAKE: increment/decrement pair keeps hi a variable so li t8,0x1E sits at entry (removal gives 8)
+    hi--; // FAKE: second half of the hi++ pair
     t9 = (v1 & 0xFFFF0000) | new_var;
-    v1 = 0;
+    v1 = 0; // FAKE: dead store; with the * 0 chain it spends one ugen temp so the final or lands in t1 (removal gives 8)
     a->unk14 = t9;
     a->unk38 = hi;
-    if (keep)
-    {
-      ;
-    }
-    *((s32 *) (((s8 *) arg0) + 0x14)) = ((t9 | keep) | (((((((c0 * 0) | (z0 * 0)) | (z1 * 0)) | (z2 * 0)) | (z3 * 0)) | (z4 * 0)) | (z4 = z5 * 0))) & 0xFFFFFFFFu;
+    *((s32 *) (((s8 *) arg0) + 0x14)) = ((t9 | keep) | (((((((c0 * 0) | (z0 * 0)) | (z1 * 0)) | (z2 * 0)) | (z3 * 0)) | (z4 * 0)) | (z4 = z5 * 0))) & 0xFFFFFFFFu; // FAKE: * 0 chain spends one ugen temp (t0) so the or is t1 (removal gives 8); the raw arg0 + 0x14 store keeps the first unk14 store alive (Q0073)
     return;
   }
   hi = (u16) (v1 >> 16);
   v1 = a->unk3F;
-  if (0)
-  {
-  }
   a2 = v1;
   if (hi < a2)
   {
     a->unk3F = a2 - hi;
-    if (1)
-    {
-    }
     a->unk38 = 0x1E;
   }
   else
   {
-    a2 = 0;
-    a->unk38 = (a2, 0);
+    a->unk38 = 0;
   }
 }
 typedef void (*Game1944C0Callback)(void);
