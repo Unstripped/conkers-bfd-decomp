@@ -7,6 +7,7 @@
   uv run tools/rename.py func <seg> <old> <new>      function: \\b<old>\\b tokens (GLOBAL_ASM paths included),
                                                        PROTO_SKIP_<old>, D_<VRAM8>, the symbol-file line
                                                        (the segment's first tools/project.py symbol file),
+                                                       the handwritten_asm.json key of its GLOBAL_ASM path,
                                                        drafts/<seg>/<old>.c, then tools/protos.py gen
   uv run tools/rename.py global <seg> <old> <new>    data symbol: the same without drafts/
   uv run tools/rename.py field <path> <Struct> <field> <new>
@@ -282,6 +283,22 @@ def data_inc_edits(seg, old, new):
     return edits
 
 
+def handwritten_edits(old, new):
+    """Renames of OLD in `handwritten_asm.json` keys: a hand-written body is registered under its GLOBAL_ASM
+    pragma path (`asm/nonmatchings/<unit>/<old>.s`), and the pragma path itself moves with the token rename,
+    so a key left behind makes `unit_check.py vanished` count the body as gone. The reason text after the
+    key is prose and stays."""
+    mf = "handwritten_asm.json"
+    if not os.path.exists(os.path.join(ROOT, mf)):
+        return []
+    rx, edits = word(old), []
+    for i, line in enumerate(read(mf).split("\n"), 1):
+        m = re.match(r'(\s*")([^"]*)(":)', line)
+        if m:
+            edits += [(mf, i, m.start(2) + mm.start() + 1, old, new) for mm in rx.finditer(m.group(2))]
+    return edits
+
+
 def cmd_symbol(a, func):
     old, new, seg = a.old, a.new, a.seg
     check_name(new)
@@ -319,6 +336,7 @@ def cmd_symbol(a, func):
     edits += symbol_edits(seg, old, new, vram, func)
     inc = data_inc_edits(seg, old, new)
     edits += inc
+    edits += handwritten_edits(old, new)
     apply(edits, a.dry_run)
     if inc and not a.dry_run:
         r = subprocess.run([sys.executable, "tools/data_inc.py", "gen"], cwd=ROOT)

@@ -8,7 +8,7 @@
 (tab or space separated) for `rename.py global|func <SEG>`. Steps: dry-run everything (refusals printed and skipped;
 `--dry-run` stops here), snapshot every src file a rename touches, apply, `tools/dk make split`, touch src, `tools/dk
 make -j4` (must exit 0 printing both tools/project.py GATE_OK_LINES), `make expected`, `unit_check.py vanished`, one
-`merge_gate.sh --commit` staging every changed include/, symbol (config/symbols/) and data_inc file, then
+`merge_gate.sh --commit` staging every changed include/, symbol (config/symbols/), data_inc and handwritten_asm.json file, then
 `quality.py carry --rev <gate>^` over the touched src
 files with functions (data-only files skipped). Prints `NAMES_WINDOW_OK gate=<sha> renamed=<n> refused=<n>` or
 `NAMES_WINDOW_FAIL: <step>`; the ledger commit is left to the caller (`drafts/quality`)."""
@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import project  # noqa: E402
 from shadow import dk_argv, script_argv  # noqa: E402
 
-LOC = re.compile(r"^((?:src|include|config/symbols)/[^:\s]+|data_inc\.us\.txt):\d+:\d+ ")
+LOC = re.compile(r"^((?:src|include|config/symbols)/[^:\s]+|data_inc\.us\.txt|handwritten_asm\.json):\d+:\d+ ")
 
 
 def run(cmd, **kw):
@@ -64,8 +64,8 @@ def main(argv=None):
 
     # everything the gate stages must be this window's own change: refuse any pre-existing edit
     if run(["git", "status", "--porcelain", "--", "src", "include", "config/symbols", "config/profiles",
-            "config/game", "data_inc.us.txt"]).stdout.strip():
-        fail("src/, include/, config/{symbols,profiles,game}/ or data_inc.us.txt have uncommitted changes")
+            "config/game", "data_inc.us.txt", "handwritten_asm.json"]).stdout.strip():
+        fail("src/, include/, config/{symbols,profiles,game}/, data_inc.us.txt or handwritten_asm.json have uncommitted changes")
     batch = os.path.join(ROOT, ".scratch", "names_window_fields.txt")
     rows = [l for f in a.fields for l in open(os.path.join(ROOT, f)) if l.strip() and not l.lstrip().startswith("#")]
     os.makedirs(os.path.dirname(batch), exist_ok=True)
@@ -138,7 +138,7 @@ def main(argv=None):
     changed = run(["git", "status", "--porcelain"]).stdout.splitlines()
     paths = [l[3:] for l in changed]
     src = [x for x in paths if x.startswith("src/")]
-    stage = [x for x in paths if x.startswith(("include/", "config/symbols/", "data_inc.us.txt"))]
+    stage = [x for x in paths if x.startswith(("include/", "config/symbols/", "data_inc.us.txt", "handwritten_asm.json"))]
     cmd = script_argv("tools/merge_gate.sh", "--commit", a.message)
     for s in stage:
         cmd += ["--stage", s]
