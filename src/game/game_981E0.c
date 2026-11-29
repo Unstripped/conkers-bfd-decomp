@@ -1155,81 +1155,67 @@ s32 func_100107F8(u8 *);
 s32 func_151F2CDC(void);
 extern u8 *D_800BE5A8[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1506E46C CURRENT (3639) */
 s32 func_1506E46C(u8 *arg0, s32 *arg1, s32 arg2) {
-    s32 sp28;
-    u32 sp18;
-    s32 temp_t4;
-    s32 temp_t8;
-    s32 temp_t9;
-    s32 temp_v0;
-    s32 var_a3;
-    u32 temp_v1;
-    u32 temp_v1_2;
+    s32 pad0;
+    s32 value;
+    s32 pad1;
+    s32 pad2;
+    s32 pad3;
+    u32 field;
+    s32 entry;
 
-    var_a3 = *arg1;
-    temp_v1 = var_a3 & 0x7FFF;
-    if (var_a3 & 0x200000) {
+    value = *arg1;
+    field = *arg1 & 0x7FFF;
+    if (value & 0x200000) {
         switch (arg2) {
         case 0:
-            sp18 = temp_v1;
-            sp28 = var_a3;
-            if (func_100107F8(arg0, arg1) != 0) {
+            if (func_100107F8(arg0) != 0) {
                 return 0;
             }
-            goto block_11;
+            break;
         case 1:
-            sp18 = temp_v1;
-            sp28 = var_a3;
             if (func_10010894((s32)arg0) != 0) {
                 return 0;
             }
-            goto block_11;
+            break;
         case 2:
-            sp18 = temp_v1;
-            sp28 = var_a3;
-            if (func_151F2CDC(arg0, arg1) == 1) {
+            if (func_151F2CDC() == 1) {
                 return 0;
             }
-            goto block_11;
+            break;
         }
     }
-block_11:
-        if (temp_v1 >= 0x7D0U) {
-            temp_t4 = var_a3 & 0xFF200000;
-            temp_v0 = *(s32 *)(D_800BE5A8[arg0[0x288]] + (temp_v1 * 4) - 0x1F40);
-            if (temp_v0 == 0) {
-                return 0;
-            }
-            if (temp_t4 != 0) {
-                var_a3 = temp_t4 | (temp_v0 & 0xFFFFFF);
-            } else {
-                var_a3 = temp_t4 | temp_v0;
-            }
-            goto block_17;
-        }
-block_17:
-        temp_v1_2 = (u32)var_a3 >> 16;
-        if (temp_v1_2 != 0) {
-            sp18 = temp_v1_2;
-            sp28 = var_a3;
-            temp_t8 = temp_v1_2 & 0x1F;
-            if ((u32)((u32)var_a3 >> 24) >= (u32)(func_150ADA20() & 0xFF)) {
-                temp_t9 = var_a3 & 0x7FFF;
-                var_a3 = temp_t9;
-                if (temp_t8 != 0) {
-                    var_a3 = func_1000F568(temp_t9, temp_t8);
-                }
-                goto block_22;
-            }
+    if (field >= 0x7D0U) {
+        entry = *(s32 *)(D_800BE5A8[arg0[0x288]] + field * 4 - 0x1F40);
+        if (entry == 0) {
             return 0;
         }
-block_22:
-        *arg1 = var_a3;
-        return 1;
+        value &= 0xFF200000;
+        if (value != 0) {
+            value |= entry & 0xFFFFFF;
+        } else {
+            value |= entry;
+        }
+    }
+    field = (u32)value >> 16;
+    value |= 0; // FAKE: kills copy propagation of field into the field != 0 compare (srl lands in field's v1, no ushr candidate)
+    if (field != 0) {
+        if ((u32)value >> 24 >= (func_150ADA20() & 0xFF)) {
+            u8 count;
+
+            count = field & 0x1F;
+            field = value & 0x7FFF;
+            value = field;
+            if (count) {
+                value = func_1000F568(value, count);
+            }
+        } else {
+            return 0;
+        }
+    }
+    *arg1 = value;
+    return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1506E46C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506E46C.s")
 extern void actorPlayCommandSound(s32 arg0, s32 arg1);
 extern s32 func_1506E46C(u8 *arg0, s32 *arg1, s32 arg2);
 

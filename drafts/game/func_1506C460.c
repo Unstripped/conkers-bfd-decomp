@@ -1,4 +1,4 @@
-// func_1506C460 (src/game/game_981E0.c): stage 5-6: full=147 text=142 reloc=9 shape=41 (643 vs 644 insns, frame 0x100 ok). Remaining: sra a2/andi t7/move a2 in-place mask for func_1505DADC arg3; dy sub.s order before dx*dx; li a0,0x1C0 + li 5,5 hoisted above if(arg9&0x20) (uopt constant cands: mine CSEs 255 into a0); sb 0x284 order; arg5 lw/sw v1 order. Needs: dead 'if (angle) {}' FAKE, 5 unreferenced pad locals (pad1..4, flags), u8 other, local protos changed to u8* return (later callers at 15073DA4/15073E2C declare void/s32).
+// func_1506C460 (src/game/game_981E0.c): stage 5: full=135 text=125 reloc=10 shape=27 (D3R, from 151 on the current file): func_15083568 now declared 's32 (s32, s32, f32, s32)' to agree with the file's later prototype (call passes 1.0f); arg9&0x20 arm 'other = currentActor->f222; actor->f80 = other; actor->f126 = other;' (one load like the target, drops the 'if (angle) {}' FAKE: 151 -> 143); 'dy = ...' before 'dz = ...' (143 -> 135). Left: angle trunc/mfc1 goes straight into t0 (target mfc1 t8, addiu t0,t8,-0x4000; ring 2 behind; (s16)/(s16)(s32) casts 145, (u16) 176); func_1505DADC arg3 sra tN/andi a2 vs target sra a2/andi t7/move a2 (u8 or K&R protos, count/i temp: 151-190, no gain); li 5/li 5/li 0x1C0 hoists above if(arg9&0x20) and 255 CSE into a0; loop end 'actors+20300' vs target label (reloc only).
 typedef struct G98C460Actor {
     s32 kind;
     u8 pad4[0x1];
@@ -105,7 +105,7 @@ void func_10010154(s32, u8 *, s32, s32, s32);
 void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
 void func_1506AC8C(void *, s32, s32);
-void func_15083568(void *, s32, s32, s32);
+s32 func_15083568(s32, s32, f32, s32);
 
 u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32 arg6, f32 arg7, f32 *arg8, s32 arg9, s32 arg10) {
     G98C460Actor *actor;
@@ -226,7 +226,7 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
             anim = 0x50;
             break;
         }
-        func_15083568(actor, anim, 0x3F800000, 0);
+        func_15083568((s32)actor, anim, 1.0f, 0);
     }
     angle = (s32)(arg0 * D_80099C90) - 0x4000;
     if (D_800BE616 != 0 && !(arg9 & 1) && arg5 != 5 && arg5 != 9 && arg5 != 10 && arg5 != 4) {
@@ -260,8 +260,8 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
         tz = rec->z + oz;
         ty2 = rec->y + 30.0f + rec->vy * 4.0f;
         dx = tx - actor->x;
-        dz = tz - actor->z;
         dy = ty2 - actor->y;
+        dz = tz - actor->z;
         pitch = func_150484A0(dy, sqrtf(dx * dx + dz * dz)) * D_80099C94;
         angle = func_1505A630(dx, -dz, 0);
         func_1505A184((s32)pitch & 0xFFFF, arg1, 0.0f, &arg1, &arg2, &oy2);
@@ -278,9 +278,9 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
     actor->f80 = 0xFF;
     actor->f83 = arg4;
     if (arg9 & 0x20) {
-        if (angle) {} // FAKE: dead read keeps angle live across the arm so uopt colours it t0 (other gets v1)
-        actor->f80 = ((G98C460Actor *)currentActor)->f222;
-        actor->f126 = ((G98C460Actor *)currentActor)->f222;
+        other = ((G98C460Actor *)currentActor)->f222;
+        actor->f80 = other;
+        actor->f126 = other;
     }
     actor->f82 = 0x26;
     if (arg10 == 0) {
