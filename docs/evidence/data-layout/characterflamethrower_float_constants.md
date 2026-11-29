@@ -106,3 +106,18 @@ so the splitter layout has two pools: `.rodata.characterflamethrower_0` (0x1C at
 0x800A8ADC) and `.rodata.characterflamethrower_1c` (0x8 at 0x800A8AFC, the
 preset pool), each with an exact linker size assertion and a
 `config/data/us.json` record. The word 0x800A8AF8 stays an extern read.
+
+## func_15198110 literals (continue unit 2026-11-29)
+
+`func_15198110` (at 0x15198110, ahead of every other literal user in the
+object) loads eleven single-precision constants through HI16/LO16 pairs
+addressing `D_800A8AB0..D_800A8AD8`: 25137.0, 6733.0, 0.828, 0.753, -0.012,
+30.090544, 18.355232, 3.96174, 2.919177, 8.116549 and 0.8. They are C
+literals: with externs, the constants' colouring puts 0.8 and the 25137/6733
+pair in the wrong FPRs (extern loads become CSE candidates with more adjsave);
+as literals they colour after the three-use 0.5f exactly as the target does.
+The object's `.rodata` is now 0x50 bytes: this 0x2C pool first, then the
+earlier pools shifted by 0x2C (`.rodata.characterflamethrower_2c` at
+0x800A8ADC, `.rodata.characterflamethrower_48` at 0x800A8AFC). The ROM words
+at 0x800A8AB0..0x800A8ADB are compared with the linked pool by the gate's
+verifier.

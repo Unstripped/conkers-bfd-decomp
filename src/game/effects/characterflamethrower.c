@@ -275,7 +275,84 @@ s16 func_15195A84(s16 index, s32 panel, s32 dimensions, s32 doubled) {
 }
 s32 func_15195868(s32, s32, s32, s32 *);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/characterflamethrower/func_15195AA8.s")
+s32 func_15195AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    s32 dimensions;
+    s32 position;
+    s32 index;
+    s32 count;
+    s32 occurrence;
+    s32 slot;
+    s32 first;
+    CharacterFlamethrowerPanel *panel;
+
+    occurrence = arg3;
+    panel = 0;
+    if (arg0 == 0) {
+        return 0;
+    }
+    if (arg3 == -1) {
+        occurrence = 0;
+    }
+    do {
+        index = func_15195868(arg0, arg1, occurrence, &count);
+        if (arg4 != 0) {
+        } // FAKE: empty read of arg4 so uopt gives it a register with entry lw / exit sw of its home
+        if (index == -1) {
+            arg3 = 0;
+        } else {
+            if (arg1 == 0) {
+                arg1 = nextAutoPanelKey;
+            }
+            dimensions = ((Gfx *)arg0)[index].words.w1;
+            position = ((Gfx *)arg0)[index].words.w0;
+            panel = (CharacterFlamethrowerPanel *)panelListFirst;
+            while (panel != 0 && panel->identity != 0) {
+                panel = (CharacterFlamethrowerPanel *)panel->links.previous;
+            }
+            if (panel == 0) {
+                panel = func_15195984(arg1, dimensions, position, arg2);
+                if (panel != 0) {
+                    arg4 = 0;
+                    panel->scrollSpeedX = arg6;
+                    panel->scrollSpeedY = arg7;
+                } else {
+                    return 0;
+                }
+            } else {
+                index = func_15195A84((s16)index, (s32)panel, dimensions, arg2);
+                arg4 = 0;
+            }
+            if (panel->active < count) {
+                panel->active = count;
+            }
+            if (arg5 == 0) {
+                first = 0;
+                while (first < 5 && panel->first[first] != -1) {
+                    first++;
+                }
+                if (first < 5) {
+                    panel->first[first] = index;
+                    panel->pad30[first] = count;
+                }
+            } else {
+                slot = 0;
+                while (slot < 5 && panel->second[slot] != -1) {
+                    slot++;
+                }
+                if (slot < 5) {
+                    panel->second[slot] = index;
+                    panel->pad30[slot + 5] = count;
+                }
+            }
+            occurrence++;
+        }
+    } while (arg3 == -1);
+    slot = nextAutoPanelKey; // FAKE: dead loop counter holds the key so the tail needs no CSE temp word (frame 0x60 with 8 locals)
+    if (arg1 == slot) {
+        nextAutoPanelKey = slot - 1;
+    }
+    return (s32)panel;
+}
 typedef struct CharacterFlamethrowerBinding {
     CharacterFlamethrowerListNode links;
     s32 identity;
@@ -706,7 +783,9 @@ void *func_15196438(void *owner, s32 templateIndex, u8 option, s32 extra) {
     }
     return result;
 }
+
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/characterflamethrower/func_15196748.s")
+
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/characterflamethrower/func_15196B4C.s")
 typedef struct CharacterFlamethrowerBeamCamera {
     u8 unknown0[0x2F8];
@@ -1220,19 +1299,6 @@ typedef struct CharacterFlamethrowerFlameMotion {
 
 void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
 extern CharacterFlamethrowerFlameStyle flameStyles[];
-extern f32 D_800A8AB0;
-extern f32 D_800A8AB4;
-extern f32 D_800A8AB8;
-extern f32 D_800A8ABC;
-extern f32 D_800A8AC0;
-extern f32 D_800A8AC4;
-extern f32 D_800A8AC8;
-extern f32 D_800A8ACC;
-extern f32 D_800A8AD0;
-extern f32 D_800A8AD4;
-extern f32 D_800A8AD8;
-
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15198110 CURRENT (8109) */
 void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1) {
     u8 *state;
     CharacterFlamethrowerFlamePoint *points;
@@ -1240,56 +1306,57 @@ void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1) {
     CharacterFlamethrowerFlameStyle *style;
     CharacterFlamethrowerFlamePacket packet;
     CharacterFlamethrowerFlameMotion motion;
-    CharacterFlamethrowerFlamePoint *next;
     s32 nextIndex;
-    u8 angleA;
-    u8 angleB;
-    f32 cosA;
-    f32 sinA;
-    f32 cosB;
-    f32 sinB;
-    f32 radius;
-    void *result;
 
     state = (u8 *)arg0->state;
     points = arg0->points;
     *(f32 *)(state + 0x70) += *(f32 *)(state + 0x6C);
-    current = &points[arg1];
-    current->emitted = 1;
+    current = (CharacterFlamethrowerFlamePoint *)((u8 *)points + arg1 * 0x24);
     style = &flameStyles[state[0x69]];
+    current->emitted = 1;
     nextIndex = arg1 + 1;
-    if (nextIndex == arg0->point_capacity) {
+    if (arg1 + 1 == arg0->point_capacity) {
         nextIndex = 0;
     }
     if (*(f32 *)(state + 0x70) > 1.0f && nextIndex != arg0->point_end) {
+        CharacterFlamethrowerFlamePoint *next;
+        s32 angleA;
+        s32 angleB;
+        f32 cosA;
+        f32 sinA;
+        f32 cosB;
+        f32 sinB;
+        f32 radius;
+        void *result;
+
         packet.field8 = 0;
-        motion.field20 = D_800A8AB0;
-        motion.field24 = D_800A8AB4;
+        motion.field20 = 25137.0f;
+        motion.field24 = 6733.0f;
         motion.field2C = 0;
         packet.fieldC = (motion.field20 + motion.field24) * 0.5f;
+        motion.field48 = *(f32 *)(state + 0x40);
         motion.field58 = 8;
         motion.field5A = 0x20;
-        motion.field4C = D_800A8AB8;
-        motion.field50 = D_800A8ABC;
-        motion.field54 = D_800A8AC0;
-        motion.field48 = *(f32 *)(state + 0x40);
-        motion.field0 = style->width * D_800A8AC4;
-        motion.field4 = style->width * D_800A8AC8;
+        motion.field4C = 0.828f;
+        motion.field50 = 0.753f;
+        motion.field54 = -0.012f;
+        motion.field0 = style->width * 30.090544f;
+        motion.field4 = style->width * 18.355232f;
         motion.field1C = 0;
         packet.field14 = (motion.field0 + motion.field4) * 0.5f;
         motion.field8 = packet.field14;
-        motion.fieldC = style->height * D_800A8ACC;
-        motion.field10 = style->height * D_800A8AD0;
-        motion.field14 = style->height * D_800A8AD4;
+        motion.fieldC = style->height * 3.96174f;
+        motion.field10 = style->height * 2.919177f;
+        motion.field14 = style->height * 8.116549f;
         motion.field1E = 0;
         packet.scale.x = 1.0f;
         packet.scale.z = 1.0f;
         packet.mode = 0x40000001;
         packet.field44 = 0xFF;
         packet.field45 = 0xFF;
-        packet.scale.y = 0.0f;
         packet.field18 = (motion.fieldC + motion.field10) * 0.5f;
         motion.field18 = packet.field18;
+        packet.scale.y = 0.0f;
         if (func_150ADA20() & 1) {
             packet.kind = 0x13;
         } else {
@@ -1300,17 +1367,19 @@ void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1) {
         packet.color[2] = 0;
         packet.color[3] = 0x68;
         packet.flags = 0x301;
-        next = &points[nextIndex];
+        next = (CharacterFlamethrowerFlamePoint *)((u8 *)points + nextIndex * 0x24);
         motion.end = next->origin;
         motion.start = current->origin;
         do {
             angleA = func_150ADA20();
+            angleA = (u8)(angleA & 0xFF); // FAKE: double mask keeps ugen's andi+move copy (as1 deletes one andi)
             angleB = func_150ADA20();
+            angleB = (u8)(angleB & 0xFF); // FAKE: double mask keeps ugen's andi+move copy (as1 deletes one andi)
             cosA = byteAngleSin(angleA - 0x40);
             sinA = byteAngleSin(angleA);
             cosB = byteAngleSin(angleB - 0x40);
             sinB = byteAngleSin(angleB);
-            radius = next->radius * D_800A8AD8;
+            radius = next->radius * 0.8f;
             packet.life = func_150ADA20() % (style->lifeRange + 1) + style->life;
             packet.start.x = next->position.x + radius * sinB * cosA;
             packet.start.y = next->position.y + -radius * cosB;
@@ -1326,8 +1395,6 @@ void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1) {
         } while (*(f32 *)(state + 0x70) > 1.0f);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15198110 */
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/characterflamethrower/func_15198110.s")
 
 typedef struct CharacterFlamethrowerPoint {
     Vec3f position;
@@ -1568,6 +1635,7 @@ s32 func_1519897C(CharacterFlamethrowerActor *arg0) {
     return 1;
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1519897C */
+
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/characterflamethrower/func_1519897C.s")
 void func_15198C60(void) {
     func_10010F30(0x1AA, 0x7FFF, 0x40, 0, 0);

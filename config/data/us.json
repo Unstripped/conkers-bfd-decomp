@@ -2786,7 +2786,7 @@
         }
       },
       {
-        "address": "0x800A8ADC",
+        "address": "0x800A8AB0",
         "section": ".rodata.characterflamethrower_0",
         "owner": {
           "sources": [
@@ -2796,8 +2796,18 @@
         }
       },
       {
+        "address": "0x800A8ADC",
+        "section": ".rodata.characterflamethrower_2c",
+        "owner": {
+          "sources": [
+            "src/game/effects/characterflamethrower.c",
+            "src/done/game/effects/characterflamethrower.c"
+          ]
+        }
+      },
+      {
         "address": "0x800A8AFC",
-        "section": ".rodata.characterflamethrower_1c",
+        "section": ".rodata.characterflamethrower_48",
         "owner": {
           "sources": [
             "src/game/effects/characterflamethrower.c",

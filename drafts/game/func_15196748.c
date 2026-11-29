@@ -1,8 +1,6 @@
-// func_15196748 (src/game/effects/characterflamethrower.c): stage 5: full=34 text=34 reloc=0 shape=4 (was 54); frame 0x38 matches. Reusing s16 count as the jet->flags temp (flags=count; count&2 / count&4; FAKE-class steer: unrelated role) gives the PRE'd flags load in v1-ish but loop2 head still lbu a0 vs v1, loop2/3 step/count regs (step a1 vs v1) and sll/sra order differ; separate step2 for loop 3 tried (worse, frame +8); u8/s32 flags locals, declaration permutations, inlined jet/points: no gain
-typedef struct FxCfMidPoint {
-    f32 x;
-    f32 y;
-    f32 z;
+// func_15196748 (src/game/effects/characterflamethrower.c): stage 6 (parked NON_MATCHING): full=4 text=4 reloc=0 shape=4; regalloc/frame/ring all match; left: as1 order in both fade loops (target sll tN,a0,16 before addiu s1 index step; ours index step first). as1probe: a block boundary (label/.bgnb/.endb) right after index++ in loop 2 and after the step3 addu in loop 3 fixes it; no natural C found. Keys: step doubles as flags temp (PRE'd flags load in v1, FAKE), --count in the while condition (as1 hoists the s16 decrement; ring t6/t8), u8 step3, step += x; step &= 0xFF (operand order), Vec3f position member (base-first addu in last_position copy), s16 count + u8 step3 adjacent (frame 0x38)
+typedef struct D3KMidPoint {
+    Vec3f position;
     f32 vx;
     f32 vy;
     f32 vz;
@@ -13,9 +11,9 @@ typedef struct FxCfMidPoint {
     u8 unk20;
     u8 emitted;
     u8 pad22[2];
-} FxCfMidPoint;
+} D3KMidPoint;
 
-typedef struct FxCfMidJet {
+typedef struct D3KMidJet {
     char pad0[6];
     u8 flags;
     char pad7[0x39];
@@ -37,7 +35,7 @@ typedef struct FxCfMidJet {
     u8 oldestFadeStep;
     u8 newestFadeCount;
     u8 newestFadeStep;
-} FxCfMidJet;
+} D3KMidJet;
 
 extern f32 frameDelta;
 extern void (*D_8008F894[])(void *);
@@ -46,15 +44,16 @@ extern s32 (*D_8008F880[])(void *);
 void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1);
 
 s32 func_15196748(CharacterFlamethrowerActor *arg0) {
-    FxCfMidJet *jet;
-    FxCfMidPoint *points;
+    D3KMidJet *jet;
+    D3KMidPoint *points;
     s32 index;
     s16 count;
+    u8 step3;
     s32 step;
 
-    jet = (FxCfMidJet *)arg0->state;
-    points = (FxCfMidPoint *)arg0->points;
-    if (arg0->unk2C < 2 && (jet->flags & 1)) {
+    jet = (D3KMidJet *)arg0->state;
+    points = (D3KMidPoint *)arg0->points;
+    if (arg0->pointCount < 2 && (jet->flags & 1)) {
         return 0;
     }
     index = arg0->point_end;
@@ -65,9 +64,9 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
                 index = arg0->point_capacity - 1;
             }
             points[index].vy += jet->gravity * frameDelta;
-            points[index].x += points[index].vx * frameDelta;
-            points[index].y += points[index].vy * frameDelta;
-            points[index].z += points[index].vz * frameDelta;
+            points[index].position.x += points[index].vx * frameDelta;
+            points[index].position.y += points[index].vy * frameDelta;
+            points[index].position.z += points[index].vz * frameDelta;
             points[index].alpha = 0xFF;
             if (points[index].delay > 0) {
                 points[index].delay -= frameTicks;
@@ -85,42 +84,43 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
                     if (arg0->point_index == arg0->point_capacity) {
                         arg0->point_index = 0;
                     }
-                    arg0->unk2C--;
+                    arg0->pointCount--;
                 }
                 points[arg0->point_index].life = 0;
             }
         } while (index != arg0->point_index);
     }
     index = arg0->point_index;
-    count = jet->flags;
-    if (count & 2) {
+    step = jet->flags; // FAKE: step doubles as the flags temp so the PRE'd flags load shares v1 with the loop-2 step
+    if (step & 2) {
         step = 0;
         count = jet->oldestFadeCount;
         do {
             points[index].alpha = step;
-            index++; count--; step = (step + jet->oldestFadeStep) & 0xFF; // LAYOUT: one source line keeps as1's loop-2 schedule
+            index++;
+            step += jet->oldestFadeStep;
+            step &= 0xFF;
             if (index == arg0->point_capacity) {
                 index = 0;
             }
-        } while (count != 0 && index != arg0->point_end);
+        } while (--count != 0 && index != arg0->point_end);
+        step = jet->flags;
     }
-    count = jet->flags;
-    if (count & 4) {
-        step = 0;
+    if (step & 4) {
+        step3 = 0;
         count = jet->newestFadeCount;
         index = arg0->point_end - 1;
         if (index < 0) {
             index = arg0->point_capacity - 1;
         }
         do {
-            count--;
-            points[index].alpha = (points[index].alpha * step) >> 8;
+            points[index].alpha = (points[index].alpha * step3) >> 8;
             index--;
-            step = (step + jet->newestFadeStep) & 0xFF;
+            step3 += jet->newestFadeStep;
             if (index < 0) {
                 index = arg0->point_capacity - 1;
             }
-        } while (count != 0 && index != arg0->point_end);
+        } while (--count != 0 && index != arg0->point_end);
     }
     if (jet->update64 != -1) {
         D_8008F894[jet->update64](arg0);
@@ -133,8 +133,8 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
             return 0;
         }
     }
-    if (arg0->unk2C > 0) {
-        arg0->last_position = *(Vec3f *)&points[arg0->point_index];
+    if (arg0->pointCount > 0) {
+        arg0->last_position = points[arg0->point_index].position;
     } else {
         arg0->last_position.x = 0.0f;
         arg0->last_position.y = 0.0f;
