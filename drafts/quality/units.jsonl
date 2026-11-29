@@ -87,3 +87,4 @@
 {"type": "unit", "t": "2026-11-29T07:06:13Z", "unit": "2026-11-29: continue unit hack H2", "commit": "0e0ac97ff8482dfefcb0a5a7937ac66bbddcd444"}
 {"type": "unit", "t": "2026-11-29T07:16:06Z", "unit": "2026-11-29: cleanup polish game_174BF0", "commit": "276e186ffed5bac22c71a31832ecb0a5866a641b"}
 {"type": "unit", "t": "2026-11-29T07:34:16Z", "unit": "2026-11-29: cleanup polish game_6A3D0", "commit": "ef596826ad96574ae252b86c6bafaf0d60b31f65"}
+{"type": "unit", "t": "2026-11-29T08:13:24Z", "unit": "2026-11-29: cleanup polish rowfix", "commit": "98c63966d69cec2fa160db931c201d5d87d749fc"}
