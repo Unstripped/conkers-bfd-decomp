@@ -32,24 +32,24 @@ typedef struct Game11D830AltObject {
     Game11D830AltInner *inner;
 } Game11D830AltObject;
 
-Game11D830Inner *func_150F0380(Game11D830Object *arg0) {
-    Game11D830Inner *inner = arg0->inner;
+Game11D830Inner *func_150F0380(Game11D830Object *object) {
+    Game11D830Inner *inner = object->inner;
 
     inner->field_138 = 0;
     return inner;
 }
 Game11D830AltInner *func_150F03E8(Game11D830AltObject *arg0);
 
-void func_150F0390(Game11D830AltObject *arg0) {
-    func_150F03E8(arg0);
-    func_151617C4(arg0);
+void func_150F0390(Game11D830AltObject *object) {
+    func_150F03E8(object);
+    func_151617C4(object);
 }
-void func_150F03BC(Game11D830AltObject *arg0) {
-    func_150F03E8(arg0);
-    func_151617E4(arg0);
+void func_150F03BC(Game11D830AltObject *object) {
+    func_150F03E8(object);
+    func_151617E4(object);
 }
-Game11D830AltInner *func_150F03E8(Game11D830AltObject *arg0) {
-    Game11D830AltInner *inner = arg0->inner;
+Game11D830AltInner *func_150F03E8(Game11D830AltObject *object) {
+    Game11D830AltInner *inner = object->inner;
 
     inner->field_13C = 0;
     return inner;
@@ -145,47 +145,47 @@ s32 func_150F03F8(Game11D830BurstActor *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
-void func_150F07E4(void *arg0, u8 *arg1, u8 arg2) {
+void func_150F07E4(void *effect, u8 *message, u8 messageId) {
     s32 from;
     s32 id;
     u8 *link;
 
-    link = *(u8 **)((u8 *)arg0 + 0x60);
-    if (arg2 == 0) {
-        id = *(s32 *)arg1;
-        if ((id == *(s32 *)link) || (link[4] == arg1[4])) {
-            effectNodeDestroy(arg0);
+    link = *(u8 **)((u8 *)effect + 0x60);
+    if (messageId == 0) {
+        id = *(s32 *)message; // FAKE: id holds the load across the compare; reading *(s32 *)message inline changes the register allocation
+        if ((id == *(s32 *)link) || (link[4] == message[4])) {
+            effectNodeDestroy(effect);
         }
-    } else if (arg2 == 0x2D) {
-        from = *(s32 *)arg1;
+    } else if (messageId == 0x2D) {
+        from = *(s32 *)message; // FAKE: from holds the load across the compares; reading *(s32 *)message inline changes the register allocation
         if (from == *(s32 *)link) {
-            *(s32 *)link = *(s32 *)(arg1 + 4);
-            link[4] = arg1[9];
-        } else if (*(s32 *)(arg1 + 4) == *(s32 *)link) {
+            *(s32 *)link = *(s32 *)(message + 4);
+            link[4] = message[9];
+        } else if (*(s32 *)(message + 4) == *(s32 *)link) {
             *(s32 *)link = from;
-            link[4] = arg1[8];
+            link[4] = message[8];
         }
     }
 }
 /* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
-void func_150F088C(void *arg0, u8 *arg1, u8 arg2) {
-    u8 *temp_v0;
+void func_150F088C(void *effect, u8 *message, u8 messageId) {
+    u8 *link;
     s32 first;
 
-    temp_v0 = (u8 *)arg0 + 0x170;
-    if (arg2 == 0) {
-        first = *(s32 *)arg1;
-        if ((first == *(s32 *)temp_v0) || (temp_v0[4] == arg1[4])) {
-            effectNodeDestroy(arg0);
+    link = (u8 *)effect + 0x170;
+    if (messageId == 0) {
+        first = *(s32 *)message;
+        if ((first == *(s32 *)link) || (link[4] == message[4])) {
+            effectNodeDestroy(effect);
         }
-    } else if (arg2 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)temp_v0) {
-            *(s32 *)temp_v0 = *(s32 *)(arg1 + 4);
-            temp_v0[4] = arg1[9];
-        } else if (*(s32 *)(arg1 + 4) == *(s32 *)temp_v0) {
-            *(s32 *)temp_v0 = *(s32 *)arg1;
-            temp_v0[4] = arg1[8];
+    } else if (messageId == 0x2D) {
+        if (*(s32 *)message == *(s32 *)link) {
+            *(s32 *)link = *(s32 *)(message + 4);
+            link[4] = message[9];
+        } else if (*(s32 *)(message + 4) == *(s32 *)link) {
+            *(s32 *)link = *(s32 *)message;
+            link[4] = message[8];
         }
     }
 }
@@ -193,10 +193,10 @@ struct225 *func_15160A58();
 extern u8 D_800A1674;
 extern u8 D_800A1680;
 
-void func_150F0938(s32 arg0) {
-    func_15160A58(arg0, 0x25, &D_800A1674, 2, 0x12C, 4, 0, 0xFF,
+void func_150F0938(s32 owner) {
+    func_15160A58(owner, 0x25, &D_800A1674, 2, 0x12C, 4, 0, 0xFF,
                   0, 0xFF, 0, -1, 0, 0, 0xFF, 1);
-    func_15160A58(arg0, 2, &D_800A1680, 2, 0x12C, 0xD, 0xFF, 0xFF,
+    func_15160A58(owner, 2, &D_800A1680, 2, 0x12C, 0xD, 0xFF, 0xFF,
                   0xFF, 0xFF, 0, -1, 0, 0, 0xFF, 1);
 }
 
@@ -240,12 +240,12 @@ extern f32 D_800A1854;
 extern f32 D_800A1858;
 extern f32 D_800A185C;
 
-void func_150F0A24(void *arg0) {
+void func_150F0A24(void *position) {
     Game11D830EffectPacket packet;
 
     packet.field_0 = 9;
     packet.field_4 = 6;
-    packet.position = *(Vec3f *)arg0;
+    packet.position = *(Vec3f *)position;
     packet.field_14 = 14.88f;
     packet.field_18 = 14.88f;
     packet.field_1C = D_800A1858;
@@ -295,7 +295,7 @@ void func_150F0A24(void *arg0) {
     packet.field_71 = 0;
     packet.field_72 = -1;
     packet.field_73 = -1;
-    func_15152B38(&packet, 0xFF, 1, arg0);
+    func_15152B38(&packet, 0xFF, 1, position);
 }
 typedef struct Game11D830EffectInitPacket {
     s32 config;
@@ -341,7 +341,7 @@ extern f32 D_800A186C;
 extern Vec3f D_800A5480;
 void *func_10022EC0(void *, const void *, u32);
 
-void func_150F0BEC(u8 *arg0) {
+void func_150F0BEC(u8 *actor) {
     Game11D830EffectInitPacket packet;
     Game11D830SpawnTail tail;
     void *result;
@@ -366,9 +366,9 @@ void func_150F0BEC(u8 *arg0) {
     packet.colors[8] = 0xFF;
     packet.height = 250.0f;
     packet.width = 250.0f;
-    packet.position.x = *(f32 *)(arg0 + 0x14);
-    packet.position.y = *(f32 *)(arg0 + 0x18);
-    packet.position.z = *(f32 *)(arg0 + 0x1C);
+    packet.position.x = *(f32 *)(actor + 0x14);
+    packet.position.y = *(f32 *)(actor + 0x18);
+    packet.position.z = *(f32 *)(actor + 0x1C);
     packet.vector1 = D_800A5480;
     packet.vector2 = D_800A5480;
     packet.field_1E = 1;
@@ -396,9 +396,9 @@ void func_150F0BEC(u8 *arg0) {
     packet.field_5C = 0;
     packet.field_66 = 0xFF;
     packet.field_68 = 0;
-    tail.actor = arg0;
+    tail.actor = actor;
     packet.field_6C = D_800A1860;
-    tail.mode = arg0[0x3B];
+    tail.mode = actor[0x3B];
     tail.x = 2.0f * randomUnitFloat() * D_800A1864;
     tail.y = 2.0f * randomUnitFloat() * D_800A1868;
     tail.z = 2.0f * randomUnitFloat() * D_800A186C;
@@ -414,50 +414,48 @@ extern f32 D_800A1870;
 extern f32 D_800A1874;
 extern f32 frameDelta;
 
-s32 func_150F0E48(u8 *arg0, s32 arg1) {
-    Game11D830SpawnTail *tail = (Game11D830SpawnTail *)(arg0 + 0xA8);
+s32 func_150F0E48(u8 *effect, s32 unused) {
+    Game11D830SpawnTail *tail = (Game11D830SpawnTail *)(effect + 0xA8);
     u8 *actor = tail->actor;
 
     if (tail->mode != actor[0x3B]) {
         return 0;
     }
-    *(f32 *)(arg0 + 0x40) = *(f32 *)(actor + 0x14);
-    *(f32 *)(arg0 + 0x44) = *(f32 *)(actor + 0x18);
-    *(f32 *)(arg0 + 0x48) = *(f32 *)(actor + 0x1C);
+    *(f32 *)(effect + 0x40) = *(f32 *)(actor + 0x14);
+    *(f32 *)(effect + 0x44) = *(f32 *)(actor + 0x18);
+    *(f32 *)(effect + 0x48) = *(f32 *)(actor + 0x1C);
     tail->x += D_800A1870 * frameDelta;
     tail->y += D_800A1874 * frameDelta;
     tail->z += 0.25f * frameDelta;
     tail->x = wrapAngle(tail->x);
     tail->y = wrapAngle(tail->y);
     tail->z = wrapAngle(tail->z);
-    *(f32 *)(arg0 + 0x38) = func_15047D60(tail->x) * 243.0f + 780.0f;
-    *(f32 *)(arg0 + 0x3C) = func_15047D60(tail->y) * 243.0f + 780.0f;
-    *(u8 *)(arg0 + 0x2B) = func_15047D60(tail->z) * 50.0f + 200.0f;
+    *(f32 *)(effect + 0x38) = func_15047D60(tail->x) * 243.0f + 780.0f;
+    *(f32 *)(effect + 0x3C) = func_15047D60(tail->y) * 243.0f + 780.0f;
+    *(u8 *)(effect + 0x2B) = func_15047D60(tail->z) * 50.0f + 200.0f;
     return 1;
 }
 
-void func_150F1020(void *arg0, void *arg1, u8 arg2) {
-    s32 temp_t6;
-    u8 *temp_v0;
+void func_150F1020(void *effect, void *message, u8 messageId) {
+    u8 *link;
 
-    temp_t6 = arg2;
-    temp_v0 = (u8 *)arg0 + 0xA8;
-    if (temp_t6 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)temp_v0) {
-            *(s32 *)temp_v0 = *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)(temp_v0 + 4) = *(u8 *)((u8 *)arg1 + 9);
-        } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)temp_v0) {
-            u8 *dst = temp_v0;
+    link = (u8 *)effect + 0xA8;
+    if (messageId == 0x2D) {
+        if (*(s32 *)message == *(s32 *)link) {
+            *(s32 *)link = *(s32 *)((u8 *)message + 4);
+            link[4] = *(u8 *)((u8 *)message + 9);
+        } else if (*(s32 *)((u8 *)message + 4) == *(s32 *)link) {
+            u8 *dst = link; // FAKE: dst alias of link; storing through link directly changes the register allocation
 
-            *(s32 *)dst = *(s32 *)arg1;
-            *(u8 *)(dst + 4) = *(u8 *)((u8 *)arg1 + 8);
+            *(s32 *)dst = *(s32 *)message;
+            dst[4] = *(u8 *)((u8 *)message + 8);
         }
-    } else if ((temp_t6 == 0) || (temp_t6 == 0x43)) {
-        s32 temp_v1 = *(s32 *)arg1;
+    } else if ((messageId == 0) || (messageId == 0x43)) {
+        s32 first = *(s32 *)message;
 
-        if ((temp_v1 == *(s32 *)temp_v0) ||
-            (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
-            effectNodeDestroy(arg0);
+        if ((first == *(s32 *)link) ||
+            (link[4] == *(u8 *)((u8 *)message + 4))) {
+            effectNodeDestroy(effect);
         }
     }
 }
@@ -473,19 +471,19 @@ typedef struct Game11D830SpawnPacket {
     f32 field_14;
 } Game11D830SpawnPacket;
 
-void func_150F10D4(void *arg0) {
+void func_150F10D4(void *actor) {
     Game11D830SpawnPacket packet;
-    u8 *temp_v0;
+    u8 *effect;
 
-    packet.field_0 = arg0;
-    packet.field_4 = *(u8 *)((u8 *)arg0 + 0x3B);
+    packet.field_0 = actor;
+    packet.field_4 = *(u8 *)((u8 *)actor + 0x3B);
     packet.field_8 = 0.0f;
-    packet.field_C = *(f32 *)((u8 *)arg0 + 0x14);
-    packet.field_10 = *(f32 *)((u8 *)arg0 + 0x18);
-    packet.field_14 = *(f32 *)((u8 *)arg0 + 0x1C);
-    temp_v0 = effectTimedCreate(0x12C, -1, 0x4C, -1, 0, 0x3A, 0x18, 0xFF, 1);
-    if (temp_v0 != 0) {
-        func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0x18);
+    packet.field_C = *(f32 *)((u8 *)actor + 0x14);
+    packet.field_10 = *(f32 *)((u8 *)actor + 0x18);
+    packet.field_14 = *(f32 *)((u8 *)actor + 0x1C);
+    effect = effectTimedCreate(0x12C, -1, 0x4C, -1, 0, 0x3A, 0x18, 0xFF, 1);
+    if (effect != 0) {
+        func_10022EC0((void *)(effect + 0x28), &packet, 0x18);
     }
 }
 extern f32 frameDeltaInverse;
@@ -500,7 +498,7 @@ typedef struct Game11D830SparkTail {
     f32 field_C;
 } Game11D830SparkTail;
 
-void func_150F1170(u8 *arg0) {
+void func_150F1170(u8 *effect) {
     Game11D830SpawnPacket *state;
     u8 *target;
     Vec3f old;
@@ -509,11 +507,11 @@ void func_150F1170(u8 *arg0) {
     f32 dz;
     Game11D830EffectInitPacket packet;
 
-    target = *(u8 **)(arg0 + 0x28);
-    old = *(Vec3f *)(arg0 + 0x34);
-    state = (Game11D830SpawnPacket *)(arg0 + 0x28);
+    target = *(u8 **)(effect + 0x28);
+    old = *(Vec3f *)(effect + 0x34);
+    state = (Game11D830SpawnPacket *)(effect + 0x28);
     if (*(s32 *)target == 0 || state->field_4 != target[0x3B]) {
-        *(s16 *)(arg0 + 0xE) = -1;
+        *(s16 *)(effect + 0xE) = -1;
         return;
     }
     state->field_C = *(f32 *)(target + 0x14);
@@ -563,7 +561,7 @@ void func_150F1170(u8 *arg0) {
 
             t = randomUnitFloat();
             {
-                Vec3f *pos = &packet.position;
+                Vec3f *pos = &packet.position; // FAKE: pos alias of packet.position; the direct stores change the register allocation
                 pos->x = dx * t + old.x;
                 pos->y = dy * t + old.y;
                 pos->z = dz * t + old.z;
@@ -593,7 +591,7 @@ void func_150F1170(u8 *arg0) {
             packet.colors[7] = randomU32() % 71 + 0x50;
             packet.lifetime = randomU32() % 31 + 0x3C;
             packet.width = packet.height = randomUnitFloat() * 514.0f + 404.0f;
-            result = func_15130280(&packet, 1, NULL, 0x10, arg0[0xC], arg0[1]);
+            result = func_15130280(&packet, 1, NULL, 0x10, effect[0xC], effect[1]);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0xA8, &tail, 0x10);
             }
@@ -603,30 +601,30 @@ void func_150F1170(u8 *arg0) {
 }
 void func_15149514(s32, u8, s32, s32, s32);
 
-void func_150F15F8(void *arg0, void *arg1, u8 arg2) {
-    u8 *temp_a2;
+void func_150F15F8(void *effect, void *message, u8 messageId) {
+    u8 *link;
     s32 word;
 
-    temp_a2 = (u8 *)arg0 + 0x28;
-    if (arg2 == 0x43) {
-        if ((word = *(s32 *)arg1) == *(s32 *)temp_a2) {
+    link = (u8 *)effect + 0x28;
+    if (messageId == 0x43) {
+        if ((word = *(s32 *)message) == *(s32 *)link) {
             goto hit;
         }
-        if (temp_a2[4] == ((u8 *)arg1)[4]) {
+        if (link[4] == ((u8 *)message)[4]) {
         hit:
-            effectNodeDestroy(arg0);
+            effectNodeDestroy(effect);
         }
     } else {
-        func_15149514((s32) arg1, arg2, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) arg0);
+        func_15149514((s32) message, messageId, (s32) link, (s32) (link + 4), (s32) effect);
     }
 }
-void func_150F1684(u8 *arg0, u8 *arg1, u8 arg2) {
+void func_150F1684(u8 *effect, u8 *message, u8 messageId) {
     s32 word;
-    u8 *temp_v1;
+    u8 *link;
 
-    temp_v1 = arg0 + 0x18;
-    if ((arg2 == 0x43) && (((word = *(s32 *)arg1) == *(s32 *)temp_v1) || (*(u8 *)(temp_v1 + 4) == *(u8 *)((u8 *)arg1 + 4)))) {
-        effectNodeDestroy(arg0);
+    link = effect + 0x18;
+    if ((messageId == 0x43) && (((word = *(s32 *)message) == *(s32 *)link) || (link[4] == message[4]))) { // FAKE: word holds the first load; comparing *(s32 *)message directly changes the register allocation
+        effectNodeDestroy(effect);
     }
 }
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
@@ -702,7 +700,7 @@ extern f32 D_800A18F0;
 extern s32 frameTicks;
 extern u8 D_800CC298[];
 
-void func_150F1A00(void *arg0) {
+void func_150F1A00(void *actor) {
     s32 i;
     Game11D830Weights weights;
     s32 j;
@@ -716,7 +714,7 @@ void func_150F1A00(void *arg0) {
 
     weights = D_80088B00;
     index = 0;
-    flags = *(s32 *)((u8 *)arg0 + 0x2E4);
+    flags = *(s32 *)((u8 *)actor + 0x2E4);
     if ((flags & 3) == 3) {
         index = 1;
     }
@@ -728,7 +726,7 @@ void func_150F1A00(void *arg0) {
     *angle += weight * frameTicks;
     scale = ((func_15047C00((f32)*angle * D_800A18E8) + 1.0f)
              * 0.5f * D_800A18EC) + D_800A18F0;
-    base = *(u8 **)((u8 *)arg0 + 0x1D4);
+    base = *(u8 **)((u8 *)actor + 0x1D4);
     for (i = 0, row = (f32 *)(base + 0xF80); i != 3; i++, row += 4) {
         for (j = 0; j != 3; j++) {
             row[j] *= scale;
@@ -739,13 +737,13 @@ extern u8 D_800CC354[];
 extern f32 D_800A18F4;
 extern f32 D_800A18F8;
 
-GameCommand *func_150F1B48(GameCommand *arg0, s32 arg1) {
+GameCommand *func_150F1B48(GameCommand *commands, s32 index) {
     s32 matched;
     s32 increment;
     s32 value;
     s32 i;
 
-    if (*(u16 *)(D_800CC354 + arg1 * 0x32C) == 0x21) {
+    if (*(u16 *)(D_800CC354 + index * 0x32C) == 0x21) {
         matched = 1;
     } else {
         matched = 0;
@@ -767,24 +765,24 @@ GameCommand *func_150F1B48(GameCommand *arg0, s32 arg1) {
         }
     }
     for (i = 0; i < 6; i++) {
-        arg0->opcode = i * 6 + 0xB2;
-        arg0->value = *(s16 *)(D_800CC298 + 0x12);
-        arg0++;
+        commands->opcode = i * 6 + 0xB2;
+        commands->value = *(s16 *)(D_800CC298 + 0x12);
+        commands++;
     }
-    return arg0;
+    return commands;
 }
-void func_150F1CB0(void *arg0) {
-    if (*(u16 *)((u8 *)arg0 + 0x84) == 0x14) {
-        *(u8 *)((u8 *)arg0 + 0x68) = 0x1B;
+void func_150F1CB0(void *actor) {
+    if (*(u16 *)((u8 *)actor + 0x84) == 0x14) {
+        *(u8 *)((u8 *)actor + 0x68) = 0x1B;
     } else {
-        *(u8 *)((u8 *)arg0 + 0x68) = 0xC;
+        *(u8 *)((u8 *)actor + 0x68) = 0xC;
     }
-    *(u8 *)((u8 *)arg0 + 0x69) = 0x13;
-    if ((*(s32 *)((u8 *)arg0 + 0x2E4) & 3) == 3) {
-        *(u8 *)((u8 *)arg0 + 0x69) = 0x14;
+    *(u8 *)((u8 *)actor + 0x69) = 0x13;
+    if ((*(s32 *)((u8 *)actor + 0x2E4) & 3) == 3) {
+        *(u8 *)((u8 *)actor + 0x69) = 0x14;
     }
-    if ((*(s32 *)((u8 *)arg0 + 0x2E4) & 0xC) == 0xC) {
-        *(u8 *)((u8 *)arg0 + 0x69) = 0x17;
+    if ((*(s32 *)((u8 *)actor + 0x2E4) & 0xC) == 0xC) {
+        *(u8 *)((u8 *)actor + 0x69) = 0x17;
     }
 }
 typedef struct GameF1D10Burst {
@@ -815,15 +813,15 @@ extern u8 D_800A18D8[], D_800A18E0[];
 extern f32 D_800A18FC, D_800A1900, D_800A1904, D_800A1908;
 extern f32 D_800A190C, D_800A1910, D_800A1914, D_800A1918;
 
-void func_150F1D10(u8 *arg0, u8 arg1, s32 arg2) {
+void func_150F1D10(u8 *actor, u8 arg1, s32 arg2) {
     Vec3f position;
     f32 scale;
 
-    if (arg0 != NULL) {
-        position.x = *(f32 *)(arg0 + 0x14);
-        position.y = *(f32 *)(arg0 + 0x18) + 20.0f;
-        position.z = *(f32 *)(arg0 + 0x1C);
-        scale = (*(f32 *)(arg0 + 0x150) + *(f32 *)(arg0 + 0x14C)) * 0.5f;
+    if (actor != NULL) {
+        position.x = *(f32 *)(actor + 0x14);
+        position.y = *(f32 *)(actor + 0x18) + 20.0f;
+        position.z = *(f32 *)(actor + 0x1C);
+        scale = (*(f32 *)(actor + 0x150) + *(f32 *)(actor + 0x14C)) * 0.5f;
         func_151D5404(&position, 506.0f, 1013.0f, 0.0009871669f, 15, 20, arg1, arg2);
         func_151D5334(&position, 506.0f, 1013.0f, 0.0009871669f, 5, arg1, arg2);
         func_151D5514(&position, arg1, arg2);
