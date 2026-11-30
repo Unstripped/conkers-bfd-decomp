@@ -1,4 +1,4 @@
-// func_15134E48 (src/game/effects/blood.c): stage 3: full=190 text=190 reloc=0 shape=109; frame 0x110 vs 0x128, 305 vs 297 insns; named step locals sx..sc (6 fp, homes at 0x84/0x80 spills), pp/pq pointer locals (homes 0x7C/0x78), dx..ez named (B0-C4), 4 idx locals + matrix between ex and sb; see report
+// func_15134E48 (src/game/effects/blood.c): stage 3 (D4R re-check): full=190, frame 0x110 vs 0x128; named homes match target (owner..matrix). uopt_trace: dec (-72) wins f24 (adjsave 3.67 tied with the 6 hoisted products, lower bit) where target leaves dec in memory (0xE0 reload in loop) and gives products fs2-fs5 + f2/f12; target colours dx/dy (f16/f18) and leaves dz/ex/ey/ez in homes, inv in f14. Next: lower dec's priority / product order, then the 0x68/0x78-0x84 spill words | stage 3: full=190 text=190 reloc=0 shape=109; frame 0x110 vs 0x128, 305 vs 297 insns; named step locals sx..sc (6 fp, homes at 0x84/0x80 spills), pp/pq pointer locals (homes 0x7C/0x78), dx..ez named (B0-C4), 4 idx locals + matrix between ex and sb; see report
 void func_15135424(s32, s32, s32, s32, s32);
 extern s32 (*D_80089B1C[])(void *);
 extern f32 (*D_80089B5C[])(void *);

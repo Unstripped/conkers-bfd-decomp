@@ -620,42 +620,42 @@ void func_15135424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 void func_1513555C(void *, void *, u8);
 void func_151355B8(struct102 *, s32 *, u8);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15135480 CURRENT (20) */
-void func_15135480(void *arg0, s32 *arg1, u8 arg2) {
-    s32 current;
-    s32 first;
+#ifdef NON_MATCHING
+void func_15135480(void *arg0, void *arg1, u8 arg2) {
+    s32 *event;
+    s32 owner;
 
+    event = arg1;
     if (arg2 == 0x2D) {
-        first = arg1[0];
-        current = *(s32 *)((u8 *)arg0 + 0x1C);
-        if (first == current) {
-            *(s32 *)((u8 *)arg0 + 0x1C) = arg1[1];
-            *((u8 *)arg0 + 0x18) = *((u8 *)arg1 + 9);
-        } else if (arg1[1] == current) {
-            *(s32 *)((u8 *)arg0 + 0x1C) = first;
-            *((u8 *)arg0 + 0x18) = *((u8 *)arg1 + 8);
+        if (event[0] == *(s32 *)((u8 *)arg0 + 0x1C)) {
+            *(s32 *)((u8 *)arg0 + 0x1C) = event[1];
+            *((u8 *)arg0 + 0x18) = *((u8 *)event + 9);
+        } else if (event[1] == *(s32 *)((u8 *)arg0 + 0x1C)) {
+            *(s32 *)((u8 *)arg0 + 0x1C) = event[0];
+            *((u8 *)arg0 + 0x18) = *((u8 *)event + 8);
         }
     }
     switch (*((u8 *)arg0 + 0x50)) {
     case 1:
-        func_151355B8(arg0, arg1, arg2);
+        func_151355B8(arg0, event, arg2);
         break;
     case 2:
-        func_1513555C(arg0, arg1, arg2);
+        func_1513555C(arg0, event, arg2);
         break;
     default:
         if (arg2 == 0) {
-            current = *(s32 *)((u8 *)arg0 + 0x1C);
-            if ((arg1[0] == current) ||
-                (*((u8 *)arg1 + 4) == *((u8 *)arg0 + 0x18))) {
+            owner = *(s32 *)((u8 *)arg0 + 0x1C);
+            if ((event[0] == owner) || (*((u8 *)event + 4) == *((u8 *)arg0 + 0x18))) {
                 effectNodeDestroy(arg0);
             }
         }
         break;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15135480 */
+#else
+
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/blood/func_15135480.s")
+#endif
 
 void func_1513555C(void *effect, void *event, u8 eventKind) {
     if (((eventKind == 0) || (eventKind == 0x12)) &&
@@ -999,49 +999,6 @@ extern f32 D_800A4610;
 extern f32 D_800A4614;
 extern f32 D_800A4618;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15136404 CURRENT (1329) */
-void func_15136404(Blood364Actor *actor, f32 radius, volatile s32 kind, s32 mode) {
-    Blood364Hit hit;
-    Vec3f probe;
-    Vec3f output;
-    register f32 scale;
-    register f32 count;
-    register f32 cutoff;
-    register u32 random;
-    register u32 spread = 201;
-    register s16 *vertices;
-    register f32 *position;
-
-    if (actor != 0) {
-        scale = D_800A460C * radius * radius;
-        count = ((randomUnitFloat() * D_800A4610) + 108.0f) * D_800A4614 * scale;
-        collisionHitFromState(&hit, actor);
-        vertices = hit.vertices;
-        position = &output.x;
-        if (count > 1.0f) {
-            cutoff = D_800A4618;
-            do {
-                random = randomU32();
-                yawRadiusToXZOffset((s16)(random & 0xFF), randomUnitFloat() * radius, &probe.x, &probe.z);
-                probe.x += actor->position.x;
-                probe.z += actor->position.z;
-                probe.y = actor->position.y + 500.0f;
-                if ((collisionFindGround(&probe.x, 0, actor->position.y - cutoff, &hit) != 0) && (hit.type != 3)) {
-                    output.x = probe.x;
-                    output.y = hit.height;
-                    output.z = probe.z;
-                    scale = randomUnitFloat();
-                    random = randomU32();
-                    func_151D9B8C(0, (scale * 20.0f) + 10.0f, ((random % 101U) + 100) & 0xFF,
-                        (s32)vertices, position, (randomU32() % spread) + 400,
-                        1, 1, 0, (u8)kind, mode);
-                }
-                count -= 1.0f;
-            } while (count > 1.0f);
-        }
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_15136404 */
 #pragma GLOBAL_ASM("asm/nonmatchings/effects/blood/func_15136404.s")
 
 typedef struct {
@@ -1813,7 +1770,7 @@ typedef struct Blood382E0Packet {
     s32 field_48;
 } Blood382E0Packet;
 
-void particleBurstEmit(s16 *, void *, s32, s32, s32);
+void particleBurstEmit(s16 *, void *, s32, u8, s32); // PROTO: u8 4th parameter as in game_127060.c (func_151382E0 keeps its u8 arg3 in a3)
 extern u8 D_800A3FE6[];
 extern f32 D_800A4830;
 extern f32 D_800A4834;
@@ -1821,14 +1778,13 @@ extern f32 D_800A4838;
 extern f32 D_800A483C;
 extern f32 D_800A4840;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151382E0 CURRENT (1000) */
-void func_151382E0(f32 *arg0, s32 arg1, void *arg2, u8 arg3, s32 arg4) {
+void func_151382E0(f32 *position, s32 profile, void *hit, u8 arg3, s32 arg4) {
     Blood382E0Packet packet;
-    u8 kind;
+    s32 style;
 
-    kind = D_800A3FE6[arg1 * 0x10];
-    if (kind != 2) {
-        packet.position = *(Vec3i *)arg0;
+    style = D_800A3FE6[profile * 0x10];
+    if (style != 2) {
+        packet.position = *(Vec3i *)position;
         packet.field_14 = D_800A4830;
         packet.field_2C = 0x12;
         packet.field_2E = 7;
@@ -1851,17 +1807,15 @@ void func_151382E0(f32 *arg0, s32 arg1, void *arg2, u8 arg3, s32 arg4) {
         packet.field_24 = 4.0f;
         packet.field_28 = 9.0f;
         packet.field_40 = D_800A4840;
-        if (kind == 1) {
+        if (style == 1) {
             packet.field_3C = 1;
         } else {
             packet.field_3C = 0;
         }
-        particleBurstEmit(&packet.field_00, &packet.position, (s32)arg2,
-                       arg3, arg4);
+        particleBurstEmit(&packet.field_00, &packet.position, (s32)hit, arg3, arg4);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151382E0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/blood/func_151382E0.s")
+
 typedef struct {
     f32 first, second, width, height;
     Vec3f angles, scale, position, velocity;
@@ -2117,7 +2071,7 @@ void func_15139D74(Blood1380B4State *, f32 *, void *, u8, s32);
 void func_1513A6E0(Blood1380B4State *, f32 *, void *, u8, s32);
 void func_1513ABB8(Blood1380B4State *, f32 *, u8, void *, u8, s32);
 void func_1513B0F8(Blood1380B4State *, f32 *, void *, u8, s32);
-void func_1513A594(void *, s32, s32, u8, s32);
+void func_1513A594(Blood1380B4State *, s32, s32, u8, s32);
 
 void func_15138C80(Blood1380B4State *actor, u8 arg1, s32 arg2) {
     s32 kind;
@@ -2829,18 +2783,15 @@ void func_1513A48C(Vec3i *position, u8 arg1, s32 arg2) {
     func_15152190(&config, D_800A4260, D_800A4264, 1, 0.0f, 1,
                   (s32)arg1, arg2);
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1513A594 CURRENT (924) */
-void func_1513A594(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_t6;
-
-    temp_t6 = arg3 & 0xFF;
-    func_1513A5E0(arg1, temp_t6 & 0xFF, arg4, temp_t6);
-    if (*(s32 *)((u8 *)arg0 + 0x1D4) == 0) {
+void func_1513A594(Blood1380B4State *actor, s32 position, s32 hit, u8 arg3, s32 arg4) {
+    func_1513A5E0(position, arg3, arg4);
+    if (actor->field_1D4 == NULL) {
+        return;
+    }
+    if ((actor->field_74 & 0xF) == 0xF) {
         return;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1513A594 */
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/blood/func_1513A594.s")
 
 typedef struct {
     s32 field_0;
