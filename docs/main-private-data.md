@@ -5,8 +5,10 @@ as well as matching text. `config/main/private-data.json` contains reviewed
 mappings; `scripts/main_private_data.py` supplies focused comparison and build
 verification through that same contract. It supports initialized `.data`,
 `.sdata` and `.rodata` sections whose emitted bytes need no relocations.
-Private BSS, pointer initializers and GP-relative relocations require separate
-reviewed support.
+Pointer initializers and GP-relative relocations require separate reviewed
+support. Private BSS is not part of this manifest: a main C unit owns its
+`.bss` through a splat `.bss` subsegment in `config/profiles/us.yaml`
+(`main/init_50A0`, 9380b640).
 
 For a new mapping, first document original instruction accesses, original data
 boundaries, source-unit ownership and the checksum-validated US bytes under
