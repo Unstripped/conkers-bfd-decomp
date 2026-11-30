@@ -54,11 +54,12 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | blood | 0x204 | 0x5C | 0x800A4554 | table, sites 0x3C / 0x44 | `5147d2f6…6188c3` |
 | blood | 0x260 | 0x54 | 0x800A45B8 | pool (func_151356D4, func_15135DD0) | 8 + 13 words (round-23, below) |
 | blood | 0x2B4 | 0x10 | 0x800A460C | pool (func_15136404) | `40490FDB 43988000 358637BD 459C4000` (3.1415927, 305.0, 1e-6, 5000.0; continue unit 2026-11-30, below) |
-| blood | 0x2C4 | 0x1CC | 0x800A4650 | table, sites 0x3604 / 0x360C | func_15137610 switch (nov14) |
-| blood | 0x490 | 0x50 | 0x800A4874 | table, sites 0x4CB0 / 0x4CB8 | 20 targets ([func_15138C80](game_blood_jump_tables.md)) |
-| blood | 0x4E0 | 0x34 | 0x800A48C4 | pool (func_15138E98) | 13 words (round-23, below) |
-| blood | 0x514 | 0x38 | 0x800A4900 | pool (func_15139768, func_15139D74) | `3DEF9DB3 BE49BA5F 3F2624DE C175F7D0 41F5F7D0 40C3D70A 3E54FDF4 BF353F7D`, `3F2624DE BF353F7D 3E54FDF4 40C3D70A C175F7D0 41F5F7D0` (round-23) |
-| blood | 0x54C | 0x68 | 0x800A4950 | pool (func_1513A48C, func_1513A5E0, func_1513A6E0, func_1513ABB8, func_1513B0F8) | `3D8F5C29 BF808313 3E820C4A 41BB9169 3CA4A8C1 BEDC28F6 3E8B4396 41A17EFA`, then `3F2624DE BF353F7D 3E54FDF4 40C3D70A C175F7D0 41F5F7D0` ×3 (round-23) |
+| blood | 0x2C4 | 0x1C | 0x800A4634 | pool (func_15136F50) | `3DBE425B 3D83AFB8 3F844D98 3F75A4AD 3FA66667 3FF33333 44F9E000` (0.0929, 0.0643, 1.033618, 0.959544, 1.3000001, 1.9, 1999.0; continue unit 2026-11-30, below) |
+| blood | 0x2E0 | 0x1CC | 0x800A4650 | table, sites 0x3604 / 0x360C | func_15137610 switch (nov14) |
+| blood | 0x4AC | 0x50 | 0x800A4874 | table, sites 0x4CB0 / 0x4CB8 | 20 targets ([func_15138C80](game_blood_jump_tables.md)) |
+| blood | 0x4FC | 0x34 | 0x800A48C4 | pool (func_15138E98) | 13 words (round-23, below) |
+| blood | 0x530 | 0x38 | 0x800A4900 | pool (func_15139768, func_15139D74) | `3DEF9DB3 BE49BA5F 3F2624DE C175F7D0 41F5F7D0 40C3D70A 3E54FDF4 BF353F7D`, `3F2624DE BF353F7D 3E54FDF4 40C3D70A C175F7D0 41F5F7D0` (round-23) |
+| blood | 0x568 | 0x68 | 0x800A4950 | pool (func_1513A48C, func_1513A5E0, func_1513A6E0, func_1513ABB8, func_1513B0F8) | `3D8F5C29 BF808313 3E820C4A 41BB9169 3CA4A8C1 BEDC28F6 3E8B4396 41A17EFA`, then `3F2624DE BF353F7D 3E54FDF4 40C3D70A C175F7D0 41F5F7D0` ×3 (round-23) |
 | game_1C1150 | 0x28 | 0x14 | 0x800A8280 | table, sites 0x78C / 0x794 | `15194440` ×5 |
 | game_1C1150 | 0x3C | 0x28 | 0x800A8294 | pool (func_15194408, func_151945CC) | `3E570A3D 3ECFDF3B 3E99999A` (0.21, 0.406, 0.3), then `4070E000 00000000` (f64 270.0) `40D66666 40151EB8 3F2E147B 408CCCCD 40A9999A` (round-28, [record](game_1c1150_jump_tables.md)) |
 | game_1C1150 | 0x64 | 0x14 | 0x800A82BC | table, sites 0xB40 / 0xB48 | `151947F4` ×5 |
@@ -257,6 +258,12 @@ keep their runtime addresses.
   later ranges move to object offsets 0x2C4, 0x490, 0x4E0, 0x514 and 0x54C with
   their runtime addresses and HI16/LO16 sites unchanged, and the object
   `.rodata` is 0x5C0 bytes (payload 0x5B4).
+  Same unit: `func_15136F50` loads seven literals in first-use order from
+  0x800A4634..0x800A464F (`0.0929f`, `0.0643f`, `1.033618f`, `0.959544f`,
+  `1.3000001f`, `1.9f`, `1999.0f`; reloaded each iteration, so literals), now
+  `.rodata.blood_2c4` (0x1C at 0x800A4634); the later ranges move to object
+  offsets 0x2E0, 0x4AC, 0x4FC, 0x530 and 0x568 with runtime addresses and sites
+  unchanged; the object `.rodata` is 0x5D0 bytes.
 - **game_1C1150:** `func_15194408` adds a five-case switch. The raw dispatch
   loads `jtbl_800A8280_game` at 0x1519442C/0x15194434 (text offsets
   0x78C/0x794). All five entries are 0x15194440, the shared spawn block. Its

@@ -2146,7 +2146,7 @@
         }
       },
       {
-        "address": "0x800A4650",
+        "address": "0x800A4634",
         "section": ".rodata.blood_2c4",
         "owner": {
           "sources": [
@@ -2156,8 +2156,18 @@
         }
       },
       {
+        "address": "0x800A4650",
+        "section": ".rodata.blood_2e0",
+        "owner": {
+          "sources": [
+            "src/game/effects/blood.c",
+            "src/done/game/effects/blood.c"
+          ]
+        }
+      },
+      {
         "address": "0x800A4874",
-        "section": ".rodata.blood_490",
+        "section": ".rodata.blood_4ac",
         "owner": {
           "sources": [
             "src/game/effects/blood.c",
@@ -2167,7 +2177,7 @@
       },
       {
         "address": "0x800A48C4",
-        "section": ".rodata.blood_4e0",
+        "section": ".rodata.blood_4fc",
         "owner": {
           "sources": [
             "src/game/effects/blood.c",
@@ -2177,7 +2187,7 @@
       },
       {
         "address": "0x800A4900",
-        "section": ".rodata.blood_514",
+        "section": ".rodata.blood_530",
         "owner": {
           "sources": [
             "src/game/effects/blood.c",
@@ -2187,7 +2197,7 @@
       },
       {
         "address": "0x800A4950",
-        "section": ".rodata.blood_54c",
+        "section": ".rodata.blood_568",
         "owner": {
           "sources": [
             "src/game/effects/blood.c",

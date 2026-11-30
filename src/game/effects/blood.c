@@ -620,10 +620,8 @@ void func_15135424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 void func_1513555C(void *, void *, u8);
 void func_151355B8(struct102 *, s32 *, u8);
 
-#ifdef NON_MATCHING
 void func_15135480(void *arg0, void *arg1, u8 arg2) {
     s32 *event;
-    s32 owner;
 
     event = arg1;
     if (arg2 == 0x2D) {
@@ -644,18 +642,14 @@ void func_15135480(void *arg0, void *arg1, u8 arg2) {
         break;
     default:
         if (arg2 == 0) {
-            owner = *(s32 *)((u8 *)arg0 + 0x1C);
-            if ((event[0] == owner) || (*((u8 *)event + 4) == *((u8 *)arg0 + 0x18))) {
+            if ((event[0] == *(s32 *)((u8 *)arg0 + 0x1C)) || (*((u8 *)event + 4) == *((u8 *)arg0 + 0x18))) {
+                if (*(s32 *)((u8 *)arg0 + 0x1C)) {} // FAKE: second owner read keeps the owner load a coloured CSE (v0) right of event[0] in beq
                 effectNodeDestroy(arg0);
             }
         }
         break;
     }
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/blood/func_15135480.s")
-#endif
 
 void func_1513555C(void *effect, void *event, u8 eventKind) {
     if (((eventKind == 0) || (eventKind == 0x12)) &&
@@ -889,7 +883,7 @@ s32 func_15135BF8(u8 *effect) {
 }
 s32 func_15046460(Vec3f *, u16, f32, Game71820Hit *);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
-void func_151DB5D0(s32, void *, f32 *, f32, f32, f32, f32, s32, s32, s32,
+void func_151DB5D0(u8, void *, f32 *, f32, f32, f32, f32, s32, s32, s32,
                    s32, s32, u8, s32);
 void *particleSpawn(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32, f32,
@@ -1375,7 +1369,98 @@ void func_15136C3C(Blood36C3CActor *actor, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
         }
     }
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/blood/func_15136F50.s")
+void func_151DC034(void *, f32, u8, s16, u8, u8, s32);
+u8 func_15137C64(Vec3f *, Vec3f *, Vec3f *, s32, s32, Vec3f *, Vec3f *, Vec3f *);
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
+s32 func_15145C90(s32);
+extern u8 multiplayerActive;
+
+void func_15136F50(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2, u8 arg3, u8 arg4, s32 arg5) {
+    Vec3f start;
+    Vec3f end;
+    Vec3f direction;
+    Vec3f right;
+    Vec3f up;
+    u8 result;
+    u8 spray;
+    u8 decals;
+
+    spray = 1;
+    decals = 1;
+    result = func_15137C64(&start, &end, &direction, (s32)&right, (s32)&up, arg0, arg1, arg2);
+    if (result == 0) {
+        return;
+    }
+    if (result == 2) {
+        spray = 0;
+        decals = 0;
+    }
+    func_151DC034(&start, randomUnitFloat() * 192.0f + 192.0f, randomU32() % 101U + 0x9B,
+                  (randomU32() & 7) + 0xF, arg3, arg4, arg5);
+    {
+        s32 count;
+        f32 sinv;
+        f32 cosv;
+        Vec3f velocity;
+        f32 scale;
+
+        for (count = (randomU32() & 3) + 4; count > 0; count--) {
+            scale = randomUnitFloat() * 0.0929f + 0.0643f;
+            yawRadiusToXZOffset(randomU32() & 0xFF, randomUnitFloat() * 50.0f, &cosv, &sinv);
+            velocity.x = (direction.x * 100.0f + right.x * cosv + up.x * sinv) * scale;
+            velocity.y = (direction.y * 100.0f + right.y * cosv + up.y * sinv) * scale;
+            velocity.z = (direction.z * 100.0f + right.z * cosv + up.z * sinv) * scale;
+            func_151DB5D0(arg3, &end, &velocity.x, randomUnitFloat() * 80.0f + 120.0f, 1.033618f, 0.959544f,
+                          randomUnitFloat() * 0, randomU32() % 31U + 0x1E, randomU32() % 156U + 0x64, 0x2E, 5, 0,
+                          arg4, arg5);
+        }
+    }
+    if (spray != 0) {
+        s16 i;
+        f32 sin2;
+        f32 cos2;
+        Vec3f offset;
+
+        i = (randomU32() & 3) + 4;
+        while (i != 0) {
+            yawRadiusToXZOffset(randomU32() & 0xFF, randomUnitFloat() * 2 + 6.0f, &cos2, &sin2); // ORIG: mul.s by a materialised 2.0f at 0x15137298 (x * 2.0f folds to add.s)
+            offset.x = right.x * cos2 + up.x * sin2;
+            offset.y = right.y * cos2 + up.y * sin2;
+            offset.z = right.z * cos2 + up.z * sin2;
+            particleSpawn(&start.x, &offset.x, 0.0f, randomU32() % 6U + 8, 0xFF,
+                          randomUnitFloat() * 1.3000001f + 1.9f, randomU32() % 3U + 4, 0, 1.0f, 1.0f, 1,
+                          arg3, 0, 0x10, 0xF, 0, arg4, arg5);
+            i--;
+        }
+    }
+    if (decals != 0 && multiplayerActive != 0) {
+        s32 k;
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 sin3;
+        f32 cos3;
+        s16 vertices[9];
+        Vec3f point;
+        f32 dist;
+        s32 object;
+
+        k = (randomU32() & 3) + 3;
+        while (k != 0) {
+            yawRadiusToXZOffset(randomU32() & 0xFF, randomUnitFloat() * 140.0f, &cos3, &sin3);
+            x = direction.x * 100.0f + right.x * cos3 + up.x * sin3;
+            y = direction.y * 100.0f + right.y * cos3 + up.y * sin3;
+            z = direction.z * 100.0f + right.z * cos3 + up.z * sin3;
+            if (func_150AC9C0(end.x, end.y, end.z, x, y, z, NULL, vertices, &point.x, &point.y, &point.z, &dist,
+                              &object, NULL, 0.0f) != 0 &&
+                func_15145C90(object) != 0 && dist < 1999.0f) {
+                func_151D9B8C(arg3, randomUnitFloat() * 16.0f + 25.0f, (randomU32() % 156U + 0x64) & 0xFF, vertices,
+                              &point.x, randomU32() % 101U + 0x64, 1, 1, 1, arg4, arg5);
+            }
+            k--;
+        }
+    }
+}
 typedef struct BloodImpactActor {
     u8 pad0[4];
     u8 kind;
@@ -1582,7 +1667,7 @@ void func_1513783C(Blood36C3CActor *actor, u8 arg1, s32 arg2) {
 s32 vec3Normalize(Vec3f *, Vec3f *, f32 *, f32 *);
 s32 func_15146078(void *, void *, void *);
 
-s32 func_15137C64(Vec3f *start, Vec3f *end, Vec3f *direction,
+u8 func_15137C64(Vec3f *start, Vec3f *end, Vec3f *direction,
                     s32 arg3, s32 arg4, Vec3f *from,
                     Vec3f *to, Vec3f *directionIn) {
     f32 unused0;
@@ -2693,7 +2778,6 @@ void func_1515080C(BloodA24CDescriptor *, s32 *, f32 *, s32,
 extern BloodA24CLookup D_800A4258;
 extern f32 D_800A4938, D_800A493C, D_800A4940;
 extern f32 D_800A4944, D_800A4948, D_800A494C;
-extern u8 multiplayerActive;
 extern s32 currentLevel;
 
 void func_1513A24C(Vec3f *position, s32 *arg1, f32 *arg2, s32 arg3,

@@ -1,4 +1,4 @@
-// func_15134E48 (src/game/effects/blood.c): stage 3 (D4R re-check): full=190, frame 0x110 vs 0x128; named homes match target (owner..matrix). uopt_trace: dec (-72) wins f24 (adjsave 3.67 tied with the 6 hoisted products, lower bit) where target leaves dec in memory (0xE0 reload in loop) and gives products fs2-fs5 + f2/f12; target colours dx/dy (f16/f18) and leaves dz/ex/ey/ez in homes, inv in f14. Next: lower dec's priority / product order, then the 0x68/0x78-0x84 spill words | stage 3: full=190 text=190 reloc=0 shape=109; frame 0x110 vs 0x128, 305 vs 297 insns; named step locals sx..sc (6 fp, homes at 0x84/0x80 spills), pp/pq pointer locals (homes 0x7C/0x78), dx..ez named (B0-C4), 4 idx locals + matrix between ex and sb; see report
+// func_15134E48 (src/game/effects/blood.c): stage 3: full=72 text=72 reloc=0 shape=73 (was 190); D5D: an in-loop copy 'step = inv;' (permuter hint, FAKE) fixes FP colouring to the target's (products f24-f30 + f2/f12 spilled at jalr, inv f14 spilled to its home, dx/dy f16/f18, dec memory 0xE0), instruction count now 316=316. Remaining: frame 0x118 vs 0x128 (+4 words) and uopt temp-slot order (target: 9 unknown words below matrix 0xAC, then f2/f12 product spills 0x84/0x80, then &arg0->pos/&arg0->vel spills 0x7C/0x78, 3 words, ugen dz spill 0x68; mine: step 0x98, v0/v1 spills 0x94/0x90, 5 words, f2/f12 0x78/0x74, 2 words, dz 0x68), the integer ring phase in the entry blocks (t5/t3 vs t4/t1), and &pos/&vel (s2/s3) set in block 18 in the target (as1 hoist from the then-block start). Tried: dec placement after the call/before the loop, named step products, Vec3f* pointer locals, goto loop, decrement in the while condition, compare order, while(1)/break (all worse or equal); 2x600 s permuter (best hints only add pad locals).
 void func_15135424(s32, s32, s32, s32, s32);
 extern s32 (*D_80089B1C[])(void *);
 extern f32 (*D_80089B5C[])(void *);
@@ -60,6 +60,7 @@ void func_15134E48(T2BEmitter *arg0) {
     f32 ey;
     f32 ex;
     u8 *matrix;
+    f32 step;
 
     done = 0;
     owner = arg0->owner;
@@ -108,12 +109,13 @@ void func_15134E48(T2BEmitter *arg0) {
                             if (arg0->cb47 != -1) {
                                 D_80089B38[arg0->cb47](&pos, &vel, &vA, &vB, fs, arg0);
                             }
-                            pos.x += dx * inv;
-                            pos.y += dy * inv;
-                            pos.z += dz * inv;
-                            vel.x += ex * inv;
-                            vel.y += ey * inv;
-                            vel.z += ez * inv;
+                            step = inv; // FAKE: an in-loop copy of inv lowers inv/dec colouring priority below the hoisted products (target: products f24-f30/f2/f12, inv f14, dec in memory)
+                            pos.x += dx * step;
+                            pos.y += dy * step;
+                            pos.z += dz * step;
+                            vel.x += ex * step;
+                            vel.y += ey * step;
+                            vel.z += ez * step;
                             fs -= dec;
                             arg0->count -= 1.0f;
                         } while (arg0->count > 1.0f);
@@ -135,6 +137,6 @@ void func_15134E48(T2BEmitter *arg0) {
         }
     }
     if (done != 0) {
-        func_1516972C(arg0);
+        effectNodeDestroy(arg0);
     }
 }
