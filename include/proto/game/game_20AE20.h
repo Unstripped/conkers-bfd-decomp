@@ -2,6 +2,9 @@
 #ifndef PROTO_GAME_GAME_20AE20_H
 #define PROTO_GAME_GAME_20AE20_H
 #include "types.h"
+#ifndef PROTO_SKIP_func_151DD970
+void func_151DD970(void);
+#endif
 #ifndef PROTO_SKIP_func_151DD9E4
 void func_151DD9E4(void);
 #endif
@@ -34,6 +37,9 @@ void func_151DF1BC(void);
 #endif
 #ifndef PROTO_SKIP_func_151DFF38
 void func_151DFF38(void);
+#endif
+#ifndef PROTO_SKIP_func_151E0424
+void func_151E0424(void);
 #endif
 #ifndef PROTO_SKIP_func_151E09DC
 void func_151E09DC(void);
@@ -89,6 +95,9 @@ void func_151E4EE8(void);
 #ifndef PROTO_SKIP_func_151E5034
 void func_151E5034(void);
 #endif
+#ifndef PROTO_SKIP_func_151E50C8
+void func_151E50C8(void);
+#endif
 #ifndef PROTO_SKIP_func_151E51EC
 void func_151E51EC(void);
 #endif
@@ -133,6 +142,9 @@ void func_151E7EF8(void);
 #endif
 #ifndef PROTO_SKIP_func_151E7F60
 void func_151E7F60(s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_151E81EC
+void func_151E81EC(void);
 #endif
 #ifndef PROTO_SKIP_func_151E8214
 void func_151E8214(void);

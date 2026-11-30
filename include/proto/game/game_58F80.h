@@ -38,6 +38,9 @@ void func_1502D630(struct127 *, s32 *, s32);
 #ifndef PROTO_SKIP_func_1502DB20
 s32 func_1502DB20(s32);
 #endif
+#ifndef PROTO_SKIP_func_1502DF38
+void func_1502DF38(s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_1502E474
 void func_1502E474(void);
 #endif

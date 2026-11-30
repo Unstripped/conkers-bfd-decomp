@@ -13,7 +13,7 @@ void func_15042D78(u8);
 void func_15042D94(s32, s32, u8, s32, ...);
 #endif
 #ifndef PROTO_SKIP_func_15042E3C
-void func_15042E3C(s32, ...);
+void func_15042E3C(u8 *, ...);
 #endif
 #ifndef PROTO_SKIP_func_15042ECC
 void func_15042ECC(u8 *, s32 *);
