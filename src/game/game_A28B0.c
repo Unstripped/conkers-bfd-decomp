@@ -148,65 +148,50 @@ void scriptBeginMove(void) {
 extern u8 *pathPointCounts;
 
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15075650 CURRENT (3069) */
 void func_15075650(void) {
     u8 count;
-    u8 previous;
-    u8 limit;
-    u8 minimum;
-    u8 override;
-    u8 current;
-    u8 selected;
+    u8 index;
 
-    limit = pathPointCounts[currentActor->pad10F[0x30]] - 1;
-    override = currentActor->pad21F[0];
-    if (override != 0) {
-        limit = override;
+    index = pathPointCounts[currentActor->pad10F[0x30]] - 1;
+    if (currentActor->pad21F[0] != 0) {
+        index = currentActor->pad21F[0];
     }
-    minimum = currentActor->pad21F[1];
-    count = limit;
-    count -= minimum;
+    count = index - currentActor->pad21F[1];
     if (scriptOperand1 == 0xFF) {
         if (currentActor->pad223[0] != 13) {
-            currentActor->field_21E = randomU32() % count + currentActor->pad21F[1];
-            goto reload_state;
+            currentActor->pathIndex = currentActor->pad21F[1] + randomU32() % count;
         }
     } else if (scriptOperand1 == 0xFE) {
         if (currentActor->pad223[0] != 13) {
-            current = currentActor->field_21E;
-            previous = current - 1;
-            if (minimum >= current) {
-                previous = limit - 1;
+            u8 previous;
+
+            previous = currentActor->pathIndex - 1;
+            if (currentActor->pad21F[1] >= currentActor->pathIndex) {
+                previous = index - 1;
             }
-            selected = randomU32() % count + currentActor->pad21F[1];
-            if (previous != selected) {
-                currentActor->field_21E = selected;
+            index = currentActor->pad21F[1] + randomU32() % count;
+            if (index != previous) {
+                currentActor->pathIndex = index;
             }
         }
+    } else if (scriptOperand1 == 0xFF) {
+        currentActor->pathIndex = index - 1;
     } else {
-        if (scriptOperand1 == 0xFF) {
-            currentActor->field_21E = limit - 1;
-        } else {
-            currentActor->field_21E = scriptOperand1;
-        }
+        currentActor->pathIndex = scriptOperand1;
     }
-reload_state:
     currentActor->pad223[0] = 0;
-    *(s16 *) ((u8 *) currentActor + 0x21C) = scriptOperand0 * 100;
+    *(s16 *)((u8 *)currentActor + 0x21C) = (s16) (scriptOperand0 * 0x64);
     if (scriptOperand2 != 0xFF) {
-        *(f32 *) ((u8 *) currentActor + 0x44) = (f32) (u32) scriptOperand2;
-        if (*(f32 *) ((u8 *) currentActor + 0x44) == 1.0f) {
-            *(f32 *) ((u8 *) currentActor + 0x44) = 0.5f;
+        *(f32 *)((u8 *)currentActor + 0x44) = (f32) (u32) scriptOperand2;
+        if (*(f32 *)((u8 *)currentActor + 0x44) == 1.0f) {
+            *(f32 *)((u8 *)currentActor + 0x44) = 0.5f;
         }
     }
-    current = currentActor->pad21F[1];
-    if (currentActor->field_21E < current) {
-        currentActor->field_21E = current;
+    if (currentActor->pathIndex < currentActor->pad21F[1]) {
+        currentActor->pathIndex = currentActor->pad21F[1];
     }
     func_15075498();
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15075650 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_A28B0/func_15075650.s")
 typedef struct {
     u8 pad_0[8];
     s16 values[1][4];
@@ -588,56 +573,6 @@ typedef struct GameA28B0ObjectSlot {
 
 extern void *modelInfoTable[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150768DC CURRENT (800) */
-void func_150768DC(void) {
-    f32 distance;
-    f32 nearest;
-    GameA28B0State *other;
-    GameA28B0State *selected;
-    s32 index;
-    s32 current_index;
-    s32 width;
-    u8 direction;
-    u8 *record;
-
-    nearest = scriptOperand0 * 8;
-    currentActor->field_A8 = 0;
-    current_index = (GameA28B0ObjectSlot *)currentActor - (GameA28B0ObjectSlot *)&actors;
-    other = (GameA28B0State *)&actors;
-    index = 0;
-    do {
-        if ((other->field_0 != 0) && (*(u8 *)((u8 *)other + 0x1CA) != 0) &&
-            (*(s32 *)((u8 *)other + 0xF8) & 0x20) && (index != current_index) &&
-            ((scriptOperand1 != 0) || (other->modelIndex != currentActor->modelIndex)) &&
-            !(fabsf(currentActor->position_y - other->position_y) > 50.0f)) {
-            distance = actorDistance3D(currentActor, (s32 *)other);
-            if (distance < nearest) {
-                record = modelInfoTable[currentActor->modelIndex];
-                width = record[0x17];
-                direction = yawFromXZDelta(other->position_x - currentActor->position_x,
-                    currentActor->position_z - other->position_z, 0) >> 8;
-                if ((((s8)currentActor->pad255[0x75] + (currentActor->field_76 >> 8) -
-                    direction + width / 2) & 0xFF) < width) {
-                    currentActor->field_A8 = index + 0x80;
-                    nearest = distance;
-                }
-            }
-        }
-        index++;
-        other = (GameA28B0State *)((u8 *)other + 0x32C);
-    } while (index != 25);
-    if (currentActor->field_A8 != 0) {
-        *(s32 *)((u8 *)currentActor + 0x218) = actorFindScript(0, scriptOperand3);
-        *(s32 *)((u8 *)currentActor + 0x218) -= 5;
-        if (scriptOperand2 != 0) {
-            selected = (GameA28B0State *)((u8 *)&actors + (currentActor->field_A8 & 0x7F) * 0x32C);
-            *(s32 *)((u8 *)selected + 0x218) = 0;
-            selected->field_232 = scriptOperand2;
-            selected->field_222 = current_index;
-        }
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_150768DC */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A28B0/func_150768DC.s")
 void func_15076B5C(void) {
     currentActor->targetSlot = currentActor->field_A8 & 0x7F;
@@ -865,109 +800,6 @@ f32 randomUnitFloat(void);
 extern u8 *pathNodes;
 extern s32 D_800D2354;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15077508 CURRENT (8222) */
-void func_15077508(void) {
-    s32 target;
-    f32 x;
-    f32 y;
-    f32 z;
-    s8 first_flag;
-    s8 second_flag;
-    s32 index;
-    s32 choice;
-    f32 best;
-    f32 random;
-    f32 width;
-    f32 dx;
-    f32 dz;
-    f32 length;
-    u8 *node;
-
-    target = 0xFF;
-    if (scriptOperand0 != 1) {
-        if (currentActor->pad1E5[0x2C] == currentActor->pad1E5[0x2A]) {
-            *(s16 *)((u8 *)currentActor + 0x216) = 0;
-            *(s32 *)((u8 *)currentActor + 0x25C) |= 0x800;
-            return;
-        }
-        if (currentActor->pad1E5[0x2C] == 0xFF) {
-            *(s16 *)((u8 *)currentActor + 0x216) = 0;
-        }
-    }
-    *(s32 *)((u8 *)currentActor + 0x25C) &= ~0x800;
-    if (pathPointCounts[currentActor->pad10F[0x30]] - 1 > 0) {
-        second_flag = 0;
-        first_flag = 0;
-        if (currentActor->pad1E5[0x2C] != 0xFF) {
-            first_flag = 1;
-        }
-        if (currentActor->pad1E5[0x2D] != 0xFF) {
-            second_flag = 1;
-        }
-        if (currentActor->pad1E5[0x2A] == 0xFF) {
-            if (scriptOperand0 == 1) {
-                second_flag = 0;
-                first_flag = 0;
-                target = currentActor->pad1E5[0x2B];
-            }
-            if (target == 0xFF) {
-                target = func_15086098(currentActor->position_x, currentActor->position_y,
-                    currentActor->position_z, first_flag, second_flag,
-                    &currentActor->pad1E5[0x2C], &currentActor->pad1E5[0x2D]);
-            }
-        } else if (currentActor->pad1E5[0x2A] != 0xFF) {
-            if (scriptOperand0 == 1) {
-                choice = 0xFF;
-                if (currentActor->pad1E5[0x2B] != 0xFF) {
-                }
-                best = 10.0f;
-                index = 0;
-                node = pathNodes + currentActor->pad1E5[0x2A] * 16;
-                do {
-                    if (node[9] != 0xFF && currentActor->pad1E5[0x2B] != node[9]) {
-                        random = randomUnitFloat();
-                        if (random < best) {
-                            best = random;
-                            choice = node[9];
-                        }
-                    }
-                    index++;
-                    node++;
-                } while (index != 5);
-                target = choice;
-                if (choice == 0xFF) {
-                    *(s32 *)((u8 *)currentActor + 0x25C) |= 0x800;
-                    target = currentActor->pad1E5[0x2B];
-                }
-            } else {
-                target = func_15086364(currentActor->pad1E5[0x2A], first_flag, second_flag,
-                    &currentActor->pad1E5[0x2C], &currentActor->pad1E5[0x2D]);
-            }
-        }
-        if (target != 0xFF) {
-            currentActor->field_21E = 0;
-            if (getPathNodePosition(target, &x, &y, &z) != 0) {
-                *(s16 *)((u8 *)currentActor + 0x216) = D_800D2354;
-                currentActor->pad1E5[0x2B] = currentActor->pad1E5[0x2A];
-                currentActor->pad1E5[0x2A] = target;
-                width = (f32)(u32)pathNodes[target * 16 + 8];
-                dx = x - currentActor->position_x;
-                dz = z - currentActor->position_z;
-                width = 2.0f * width;
-                length = sqrtf(dx * dx + dz * dz);
-                if (length > 1.0f) {
-                    length = randomUnitFloat() * width / length;
-                    x -= dz * length;
-                    z += dx * length;
-                }
-                pathPointTables[currentActor->pad10F[0x30]]->values[0][0] = (s32)x;
-                pathPointTables[currentActor->pad10F[0x30]]->values[0][1] = (s32)y;
-                pathPointTables[currentActor->pad10F[0x30]]->values[0][2] = (s32)z;
-            }
-        }
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_15077508 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A28B0/func_15077508.s")
 void scriptOpAdvancePathIndex(void) {
     u8 limit;
@@ -1321,95 +1153,6 @@ extern s32 D_800CC5BC;
 extern void *D_800CC5EC;
 extern u8 D_800CC2D4;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE scriptEvalActorCondition CURRENT (1620) */
-s32 scriptEvalActorCondition(s32 arg0) {
-    s32 value;
-    u8 heading;
-    s32 difference;
-    GameA28B0State *other;
-    u8 *nested;
-
-    switch (scriptOperand2) {
-    case 0:
-        value = (s32)*(f32 *)((u8 *)&D_800CC30C + arg0 * 0x32C);
-        break;
-    case 1:
-        value = *(s32 *)((u8 *)&D_800CC5B4 + arg0 * 0x32C);
-        break;
-    case 2:
-        value = *(s32 *)((u8 *)&D_800CC5B8 + arg0 * 0x32C);
-        break;
-    case 3:
-        value = *(s32 *)((u8 *)&D_800CC5BC + arg0 * 0x32C);
-        break;
-    case 4:
-        value = (s32)*(f32 *)((u8 *)&D_800CC2E8 + arg0 * 0x32C);
-        break;
-    case 5:
-        value = (s32)*(f32 *)((u8 *)&D_800CC314 + arg0 * 0x32C);
-        break;
-    case 6:
-        other = (GameA28B0State *)((u8 *)&actors + arg0 * 0x32C);
-        heading = (other->field_7A >> 8) - 0x40;
-        difference = ((u32)(func_150484A0(other->position_x - currentActor->position_x,
-            other->position_z - currentActor->position_z) * D_8009A198) - heading) & 0xFF;
-        value = difference;
-        if (difference > 128) {
-            value = 256 - difference;
-        }
-        break;
-    case 7:
-        value = *((u8 *)&D_800CC40C + arg0 * 0x32C);
-        break;
-    case 8:
-        value = D_800CC3D4[arg0 * 0x32C];
-        break;
-    case 9:
-        nested = *(u8 **)((u8 *)&D_800CC5EC + arg0 * 0x32C);
-        value = 0;
-        if (*(s16 *)(nested + 8) != 0 && nested[0x16] != 0) {
-            value = 2;
-        }
-        break;
-    case 10:
-        value = (s32)*(f32 *)((u8 *)&D_800CC2F8 + arg0 * 0x32C);
-        break;
-    case 11:
-        value = *((u8 *)D_800CC5EC + 0x78);
-        break;
-    case 12:
-        value = *((u8 *)D_800CC5EC + 0x7D);
-        break;
-    case 13:
-        value = D_800CC3D2;
-        break;
-    case 14:
-        value = D_800BE9EC;
-        break;
-    case 15:
-        value = *((u8 *)&D_800CC2D4 + currentActor->field_222 * 0x32C);
-        break;
-    case 16:
-        value = *((u8 *)&D_800CC49A + arg0 * 0x32C);
-        break;
-    case 17:
-        value = *((u8 *)&D_800CC502 + currentActor->field_222 * 0x32C);
-        break;
-    case 18:
-        value = *((u8 *)&D_800CC359 + arg0 * 0x32C);
-        break;
-    }
-    if (((scriptOperand1 == 0) && (value == scriptOperand3)) ||
-        ((scriptOperand1 == 1) && (value != scriptOperand3)) ||
-        ((scriptOperand1 == 2) && (value < scriptOperand3)) ||
-        ((scriptOperand1 == 3) && (scriptOperand3 < value)) ||
-        ((scriptOperand1 == 4) && (scriptOperand3 >= value)) ||
-        ((scriptOperand1 == 5) && (value >= scriptOperand3))) {
-        return 1;
-    }
-    return 0;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE scriptEvalActorCondition */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A28B0/scriptEvalActorCondition.s")
 s32 scriptEvalActorCondition(s32);
 
@@ -1687,95 +1430,6 @@ extern s16 D_800CC264;
 extern f32 D_800CC388;
 extern f32 D_800CC398;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15079B30 CURRENT (1230) */
-void func_15079B30(void) {
-    s32 selection;
-    s32 *counter;
-    GameA28B0State *saved_state;
-    s32 saved_index;
-    u16 angle;
-    s32 index;
-
-    selection = scriptOperand1;
-    if ((selection == 0) || (selection == 1)) {
-        index = currentActorIndex;
-    } else {
-        selection = findActorIndexByUniqueId((selection - 2) & 0xFF);
-        index = selection;
-        if (selection == -1) {
-            return;
-        }
-    }
-    switch (scriptOperand2) {
-    case 1:
-        counter = (s32 *)(index * 0x32C + 0x2E4 + (u8 *)&actors);
-        break;
-    case 2:
-        counter = (s32 *)(index * 0x32C + 0x2E8 + (u8 *)&actors);
-        break;
-    case 3:
-        counter = (s32 *)(index * 0x32C + 0x2EC + (u8 *)&actors);
-        break;
-    case 4:
-    case 5:
-        saved_state = currentActor;
-        saved_index = currentActorIndex;
-        currentActor = (GameA28B0State *)((u8 *)&actors + index * 0x32C);
-        currentActorIndex = index;
-        if (currentActor->field_232 != scriptOperand0) {
-            currentActor->field_232 = scriptOperand0;
-            *(s32 *)((u8 *)currentActor + 0x218) = actorFindScript(0, currentActor->field_232);
-            *(s16 *)((u8 *)currentActor + 0x21C) = 0;
-        }
-        currentActorIndex = saved_index;
-        currentActor = saved_state;
-        return;
-    case 6:
-        *(f32 *)((u8 *)&D_800CC398 + index * 0x32C) = (f32)(u32)scriptOperand0;
-        return;
-    case 7:
-        *(f32 *)((u8 *)&D_800CC388 + index * 0x32C) = 0.0f;
-        return;
-    case 8:
-        angle = func_15079A98(currentActor->field_222);
-        if ((func_15079A98(currentActorIndex) - angle) & 0x8000) {
-            currentActor->pad21F[2] = scriptOperand0;
-        }
-        return;
-    case 9:
-        *(s16 *)((u8 *)currentActor + 0x244) = (scriptOperand3 << 8) | scriptOperand0;
-        return;
-    case 10:
-        currentActor->field_236 = currentActor->field_23D + (s8)scriptOperand0;
-        return;
-    case 11:
-        currentActor->pad22A[0] = scriptOperand0;
-        return;
-    }    switch (scriptOperand3) {
-    case 0:
-        *counter = scriptOperand0;
-        break;
-    case 1:
-        *counter -= 1;
-        break;
-    case 2:
-        *counter += frameTicks;
-        break;
-    case 3:
-        *counter += 1;
-        break;
-    case 4:
-        *counter -= frameTicks;
-        break;
-    case 5:
-        *counter -= D_800CC264;
-        break;
-    case 6:
-        *counter += D_800CC264;
-        break;
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_15079B30 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A28B0/func_15079B30.s")
 
 void func_15079F24(void) {
@@ -2041,51 +1695,6 @@ void func_1507A984(void) {
 }
 extern f32 D_8009A20C;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1507AA48 CURRENT (620) */
-void func_1507AA48(void) {
-    u16 angle;
-    s32 rotation;
-    GameA28B0ValueGrid *points;
-    s16 *second;
-    s16 *first;
-
-    angle = (scriptOperand0 << 8) | scriptOperand1;
-    switch (scriptOperand2) {
-    case 0:
-        currentActor->field_78 = currentActor->field_76 + angle;
-        break;
-    case 1:
-        currentActor->field_78 = currentActor->field_76 - angle;
-        break;
-    case 2:
-        currentActor->field_78 = angle;
-        break;
-    case 3:
-        currentActor->field_76 = currentActor->field_78;
-        currentActor->field_7A = currentActor->field_78;
-        break;
-    case 4:
-        points = pathPointTables[currentActor->pad10F[0x30]];
-        second = (s16 *)((u8 *)points + scriptOperand1 * 8);
-        first = (s16 *)((u8 *)points + scriptOperand0 * 8);
-        rotation = (u16)(func_150484A0(second[4] - first[4], second[6] - first[6]) * D_8009A20C) + (scriptOperand3 << 8);
-        currentActor->field_78 = rotation + 0x4000;
-        break;
-    case 5:
-        currentActor->field_78 = randomU32();
-        break;
-    case 6:
-        currentActor->field_78 = currentActor->field_76;
-        break;
-    case 7:
-        currentActor->field_76 = *(u16 *)((u8 *)&D_800CC34A + currentActor->field_222 * 0x32C) + angle;
-        break;
-    case 8:
-        currentActor->field_76 = currentActor->field_7A;
-        break;
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_1507AA48 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A28B0/func_1507AA48.s")
 void scriptOpSetPathRange(void) {
     currentActor->pad21F[1] = scriptOperand0;
