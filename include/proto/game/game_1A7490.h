@@ -2,6 +2,8 @@
 #ifndef PROTO_GAME_GAME_1A7490_H
 #define PROTO_GAME_GAME_1A7490_H
 #include "types.h"
+#include "PR/gbi.h"
+struct Game1A7490Motion;
 #ifndef PROTO_SKIP_func_15179FE0
 void func_15179FE0(u8, s16, s16, s16, s8, u16, u16, u8, u8, u8, s32);
 #endif
@@ -9,13 +11,13 @@ void func_15179FE0(u8, s16, s16, s16, s8, u16, u16, u8, u8, u8, s32);
 s32 func_1517A394(s32);
 #endif
 #ifndef PROTO_SKIP_func_1517A3A0
-void *func_1517A3A0(u32 *, void *, s16);
+Gfx *func_1517A3A0(Gfx *, void *, s16);
 #endif
 #ifndef PROTO_SKIP_func_1517A644
 void func_1517A644(f32, u8, s16, s16, s16);
 #endif
 #ifndef PROTO_SKIP_func_1517A84C
-void func_1517A84C(u8 *);
+void func_1517A84C(struct Game1A7490Motion *);
 #endif
 #ifndef PROTO_SKIP_func_1517A958
 s32 func_1517A958(s32, s32, s32, s32);

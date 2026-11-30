@@ -1,4 +1,8 @@
 #include "types.h"
+#ifndef F3DEX_GBI_2
+#define F3DEX_GBI_2
+#endif
+#include <PR/mbi.h>
 #include "game_functions.h"
 
 /*
@@ -13,7 +17,8 @@
 
 typedef struct Game1A7490Motion {
     u8 kind;
-    u8 pad1[0x8F];
+    u8 pad1[0xF];
+    Mtx matrices[2];
     s16 pos90;
     s16 pos92;
     s16 pos94;
@@ -44,7 +49,7 @@ void func_15179FE0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4,
     u8 range;
 
     effect = func_15167A68(arg10, 0, 0xB8, 1, 0xFF, 1);
-    if (effect != 0) {
+    if (effect != NULL) {
         effect->pos90 = arg1;
         effect->pos92 = arg2;
         effect->pos94 = arg3;
@@ -150,7 +155,7 @@ extern s16 D_800DD450;
 extern s32 textureLutMode;
 extern u8 D_8008CDF0[];
 
-void *func_1517A3A0(u32 *gdl, void *arg1, s16 view) {
+Gfx *func_1517A3A0(Gfx *gdl, void *arg1, s16 view) {
     Game1A7490Motion *effect;
     s32 mode;
 
@@ -167,15 +172,15 @@ void *func_1517A3A0(u32 *gdl, void *arg1, s16 view) {
     if (effect->kind != 9) {
         effect->phaseB2 |= 1 << view;
     }
-    gdl = (u32 *)func_1517A9A8((s32)gdl, effect->field9F);
-    func_15043D90((s32)(((u8 *)effect + 0x10) + (drawBufferIndex << 6)),
+    gdl = (Gfx *)func_1517A9A8((s32)gdl, effect->field9F);
+    func_15043D90((s32)&effect->matrices[drawBufferIndex],
                   effect->pos96, effect->pos98, effect->pos9A,
                   effect->fieldA8, effect->fieldA8, effect->fieldA8,
                   effect->pos90, effect->pos92, effect->pos94);
-    { u32 *g = gdl; gdl += 2; g[0] = 0xDA380003; g[1] = (u32)(((u8 *)effect + 0x10) + (drawBufferIndex << 6)); }
+    gSPMatrix(gdl++, &effect->matrices[drawBufferIndex], G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     if (D_800DD450 != effect->fadeB3) {
-        { u32 *g = gdl; gdl += 2; g[0] = 0xE7000000; g[1] = 0; }
-        { u32 *g = gdl; gdl += 2; g[0] = 0xFA000000; g[1] = ((0 & 0xFF) << 24) | ((0 & 0xFF) << 16) | ((0 & 0xFF) << 8) | ((effect->fadeB3 & 0xFF) << 0); }
+        gDPPipeSync(gdl++);
+        gDPSetPrimColor(gdl++, 0, 0, 0, 0, 0, effect->fadeB3);
         D_800DD450 = effect->fadeB3;
     }
     {
@@ -189,7 +194,7 @@ void *func_1517A3A0(u32 *gdl, void *arg1, s16 view) {
         }
         gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, mode, &flag);
     }
-    { u32 *g = gdl; gdl += 2; g[0] = 0xDE000000; g[1] = (u32)D_8008CDF0; }
+    gSPDisplayList(gdl++, D_8008CDF0);
     return gdl;
 }
 void func_1510E82C(s32, s32, s32, s32, s32, s32,
@@ -204,13 +209,13 @@ void func_1517A644(f32 arg0, u8 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s32 random;
     s32 half;
 
-    divisor = (s32)arg0;
+    divisor = arg0;
     if (divisor != 0) {
         effect = func_15167A68(9, 0, 0xB8, 1, 0xFF, 1);
-        if (effect != 0) {
+        if (effect != NULL) {
             func_1510E82C(0, 0, (s32)&height, 0, 0, 0,
-                          (f32)arg2, (f32)arg3, (f32)arg4, (f32)arg3, 0, 0);
-            effect->pos92 = effect->posB0 = (s32)(height + 3.0f);
+                          arg2, arg3, arg4, arg3, 0, 0);
+            effect->pos92 = effect->posB0 = height + 3.0f;
             effect->pos90 = arg2;
             effect->pos94 = arg4;
             effect->pos96 = 0x5A;
@@ -220,58 +225,58 @@ void func_1517A644(f32 arg0, u8 arg1, s16 arg2, s16 arg3, s16 arg4) {
             effect->speedA4 = 0;
             effect->field9F = arg1;
             random = (randomU32() % 80U) + 100;
-            effect->fieldA8 = (f32)random * D_800A7224;
-            effect->speedA2 = (s32)(arg0 * D_800A7228);
-            random = randomU32() % (u32)divisor;
-            half = (s32)(arg0 * 0.5f);
+            effect->fieldA8 = random * D_800A7224;
+            effect->speedA2 = arg0 * D_800A7228;
+            random = randomU32() % divisor;
+            half = arg0 * 0.5f;
             effect->inc9C = random - half;
-            effect->inc9D = (randomU32() % (u32)divisor) - half;
-            effect->inc9E = (randomU32() % (u32)divisor) - half;
+            effect->inc9D = (randomU32() % divisor) - half;
+            effect->inc9E = (randomU32() % divisor) - half;
             effect->timerA6 = 0;
             effect->fadeB3 = 0xFF;
         }
     }
 }
 
-void func_1517A84C(u8 *arg0) {
-    s16 temp_v0_2;
-    s32 height_delta;
-    s16 temp_v1;
+void func_1517A84C(Game1A7490Motion *effect) {
+    s16 speed;
+    s32 height;
+    s16 ground;
     s32 remaining_time;
 
-    remaining_time = *(u16 *)(arg0 + 0xA6);
+    remaining_time = effect->timerA6;
     if (remaining_time == 0) {
-        *(s16 *)(arg0 + 0x90) += *(s16 *)(arg0 + 0xA0);
-        temp_v0_2 = *(s16 *)(arg0 + 0xA2);
-        *(s16 *)(arg0 + 0x92) += temp_v0_2;
-        *(s16 *)(arg0 + 0x94) += *(s16 *)(arg0 + 0xA4);
-        if (temp_v0_2 > 0) {
-            *(s16 *)(arg0 + 0xA2) = temp_v0_2 - 1;
-            if (*(s16 *)(arg0 + 0xA2) <= 0) {
-                *(s16 *)(arg0 + 0xA2) = -3;
+        effect->pos90 += effect->speedA0;
+        speed = effect->speedA2;
+        effect->pos92 += speed;
+        effect->pos94 += effect->speedA4;
+        if (speed > 0) {
+            effect->speedA2 = speed - 1;
+            if (effect->speedA2 <= 0) {
+                effect->speedA2 = -3;
             }
         }
-        temp_v1 = *(s16 *)(arg0 + 0xB0);
-        height_delta = *(s16 *)(arg0 + 0x92) - temp_v1;
-        if (height_delta <= 0) {
-            *(s16 *)(arg0 + 0x96) = 0x5A;
-            *(s16 *)(arg0 + 0x9A) = 0;
-            *(u16 *)(arg0 + 0xA6) = 0x3C;
-            *(s16 *)(arg0 + 0x92) = temp_v1;
+        ground = effect->posB0;
+        height = effect->pos92 - ground;
+        if (height <= 0) {
+            effect->pos96 = 0x5A;
+            effect->pos9A = 0;
+            effect->timerA6 = 0x3C;
+            effect->pos92 = ground;
             return;
         }
-        *(s16 *)(arg0 + 0x96) += *(s8 *)(arg0 + 0x9C);
-        *(s16 *)(arg0 + 0x98) += *(s8 *)(arg0 + 0x9D);
-        *(s16 *)(arg0 + 0x9A) += *(s8 *)(arg0 + 0x9E);
+        effect->pos96 += effect->inc9C;
+        effect->pos98 += effect->inc9D;
+        effect->pos9A += effect->inc9E;
         return;
     }
-    remaining_time = (u32)remaining_time - (u32)frameTicks;
+    remaining_time -= frameTicks;
     if (remaining_time > 0) {
-        *(u16 *)(arg0 + 0xA6) = remaining_time;
-        *(s8 *)(arg0 + 0xB3) = (s32)((u32)remaining_time << 8) / 60;
+        effect->timerA6 = remaining_time;
+        effect->fadeB3 = (remaining_time << 8) / 60;
         return;
     }
-    effectNodeDestroy(arg0);
+    effectNodeDestroy(effect);
 }
 extern s16 D_800DD450;
 
@@ -305,7 +310,7 @@ s32 func_1517A9A8(s32 arg0, s32 arg1) {
     Game1A7490Owner owner;
 
     if (effectCachedTexture != arg1) {
-        arg0 = spriteLoadTexture(arg0, &D_80090614, (u32)arg1 << 8, &owner, 0, 0, 0, 2, 3);
+        arg0 = spriteLoadTexture(arg0, &D_80090614, (u32)arg1 << 8, &owner, 0, 0, 0, 2, 3); // FAKE: (u32) cast makes the shift reload arg1 from its home (lw a2,0x4c(sp) at 0x9ec)
         effectCachedTexture = arg1;
     }
     return arg0;
@@ -320,14 +325,14 @@ void func_1517AA20(f32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 divisor;
 
     if (!(arg0 < 12.0f)) {
-        divisor = (s32)(arg0 * 8.0f);
+        divisor = arg0 * 8.0f;
         arg0 *= 0.5f;
         for (i = 0; i < arg4; i++) {
             offsetX = randomU32() & 0x3F;
             offsetZ = randomU32() & 0x3F;
             offsetX -= 0x20;
             offsetZ -= 0x20;
-            position = (f32)((u32)(randomU32() % (u32)divisor) >> 4) + arg0;
+            position = (f32)((randomU32() % divisor) >> 4) + arg0;
             func_1517A644(position, randomU32() & 1, arg1 + offsetX, arg2,
                           arg3 + offsetZ);
         }
