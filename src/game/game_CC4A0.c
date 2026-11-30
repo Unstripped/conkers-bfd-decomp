@@ -5,24 +5,53 @@
  * Reviewed source unit: src/game/game_CC4A0.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_dispatch_position_groups.md
  *
- * TODO: Implement these source-unit functions:
- * - func_1509EFF0
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
+ * Handlers of the sound category (descriptor type 7) of the command dispatchers func_1509BE40 and
+ * func_1509BFB0 (game_C8950.c). They read the words the dispatcher stores in D_800D2F60; D_800D3840
+ * holds how many words the current command has.
  */
 
+/* Command words: [0] descriptor, [1] command type, [2..] arguments (the layout depends on the type). */
 typedef struct GameCC4A0Command {
-    s32 field0;
+    s32 descriptor;
     u32 type;
-    s32 field8;
-    s32 fieldC;
-    s32 field10;
-    s32 field14;
-    s32 field18;
-    s32 field1C;
+    union {
+        struct {
+            s32 volume;
+            s32 pitch;
+            s32 pan;
+        } single;
+        struct {
+            s32 lastSound;
+            s32 unplayedMask;
+            s32 volume;
+            s32 target;
+            s32 nearDistance;
+            s32 farDistance;
+        } range;
+        struct {
+            s32 volume;
+            s32 actor;
+            s32 nearDistance;
+            s32 farDistance;
+            s32 forcePlay;
+        } actorSound;
+    } args;
 } GameCC4A0Command;
 
 extern s32 D_800D3840;
+extern s32 scenePointTable;
+void func_100111C8(u16);
+void func_15103C14(s32, s32, u32, s32, s32);
+s32 func_1000F568(s32, s32);
+s32 func_10010344(s32, struct127 *, u32, s16, s32);
+s32 func_10010894(struct127 *);
+s32 func_10010F30(s32, u16, u8, s16, s32);
+s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_100109D0(struct127 *);
+void func_10010A3C(struct127 *);
+void func_1000F91C(u16, s32, s16, s32, s32, s32, s32, s32, s32, s32);
+void func_15114D24(void *, s32, s32, s16, s32, s32);
+struct127 *findActorBySpawnIndex(s32);
 u32 func_1509F354(s32, s32, u32, u32, s32, s32, s32);
 void func_1509F47C(s32, s32, s32, s32, s32, s32);
 s32 func_1509F4E8(s32, s32, s32, s32, u32);
@@ -31,60 +60,70 @@ void func_1509F5F4(); // ORIG: called unprototyped (field10 passed as a full wor
 s32 func_1509F6B0(s32, s32, s32, s32);
 s32 func_1509F6E8(s32, s32, s32, s32, s32);
 
-s32 func_1509EFF0(s32 arg0, GameCC4A0Command *arg1) {
+s32 func_1509EFF0(s32 sound, GameCC4A0Command *command) {
     s32 result;
-    s32 volume;
+    u32 type;
+    s32 pitch;
     s32 pan;
-    s32 flag;
+    s32 forcePlay;
 
     if (D_800D3840 == 1) {
-        result = func_1509F6B0(arg0, 0x7FFF, 0, 0x40);
+        result = func_1509F6B0(sound, 0x7FFF, 0, 0x40);
     } else {
-        result = arg1->type;
-        switch (result) {
+        type = command->type;
+        switch (type) {
         case 1:
             pan = 0x40;
             if (D_800D3840 >= 4) {
-                volume = arg1->fieldC;
+                pitch = command->args.single.pitch;
                 if (D_800D3840 == 5) {
-                    pan = arg1->field10;
+                    pan = command->args.single.pan;
                 }
             } else {
-                volume = 0;
+                pitch = 0;
             }
-            result = func_1509F6B0(arg0, arg1->field8, volume, pan);
+            result = func_1509F6B0(sound, command->args.single.volume, pitch, pan);
             break;
         case 0:
-            switch (arg1->field14 & 0xF000) {
+            switch (command->args.range.target & 0xF000) {
             case 0x2000:
-                return func_1509F354(arg0, arg1->field8 & 0xFFF, arg1->fieldC, arg1->field10,
-                                     arg1->field14 & 0xFFF, arg1->field18, arg1->field1C);
+                return func_1509F354(sound, command->args.range.lastSound & 0xFFF,
+                                     command->args.range.unplayedMask, command->args.range.volume,
+                                     command->args.range.target & 0xFFF,
+                                     command->args.range.nearDistance, command->args.range.farDistance);
             case 0x3000:
-                func_1509F47C(arg0, arg1->field8 & 0xFFF, arg1->field10, arg1->field14 & 0xFFF,
-                              arg1->field18, arg1->field1C);
+                func_1509F47C(sound, command->args.range.lastSound & 0xFFF, command->args.range.volume,
+                              command->args.range.target & 0xFFF, command->args.range.nearDistance,
+                              command->args.range.farDistance);
                 return 0;
             case 0x4000:
-                return func_1509F4E8(arg0, arg1->field8 & 0xFFF, arg1->field10, arg1->field14 & 0xFFF,
-                                     arg1->field18);
+                return func_1509F4E8(sound, command->args.range.lastSound & 0xFFF,
+                                     command->args.range.volume, command->args.range.target & 0xFFF,
+                                     command->args.range.nearDistance);
             default:
-                result = func_1509F5A8(arg0, arg1->field8 & 0xFFF, arg1->field10);
+                result = func_1509F5A8(sound, command->args.range.lastSound & 0xFFF,
+                                       command->args.range.volume);
                 break;
             }
             break;
         case 2:
-            flag = 0;
-            if (D_800D3840 >= 7 && arg1->field18 != 0) {
-                flag = 1;
+            forcePlay = 0;
+            if (D_800D3840 >= 7 && command->args.actorSound.forcePlay != 0) {
+                forcePlay = 1;
             }
-            func_1509F5F4(arg0 & 0xFFF, arg1->field8, arg1->fieldC & 0xFFF, arg1->field10,
-                          arg1->field14, flag);
+            func_1509F5F4(sound & 0xFFF, command->args.actorSound.volume,
+                          command->args.actorSound.actor & 0xFFF, command->args.actorSound.nearDistance,
+                          command->args.actorSound.farDistance, forcePlay);
             result = 0;
             break;
         case 3:
-            result = func_1509F6E8(arg0, arg1->fieldC & 0xFFF, arg1->field8, arg1->field10, arg1->field14);
+            result = func_1509F6E8(sound, command->args.actorSound.actor & 0xFFF,
+                                   command->args.actorSound.volume, command->args.actorSound.nearDistance,
+                                   command->args.actorSound.farDistance);
             break;
         case 4:
-            func_15103C14(arg0, arg1->fieldC & 0xFFF, arg1->field8, arg1->field10, arg1->field14);
+            func_15103C14(sound, command->args.actorSound.actor & 0xFFF, command->args.actorSound.volume,
+                          command->args.actorSound.nearDistance, command->args.actorSound.farDistance);
             return 0x7000;
         default:
             return 0;
@@ -95,27 +134,25 @@ s32 func_1509EFF0(s32 arg0, GameCC4A0Command *arg1) {
     }
     return result;
 }
-s32 func_1509F248(s32 arg0, s32 *arg1) {
+s32 func_1509F248(s32 arg0, s32 *words) {
     if (arg0 != 0) {
-        func_100111C8(((u32) (*arg1 & 0xFFFF0000) >> 0x10) & 0xFFFF);
+        func_100111C8((u32)(*words & 0xFFFF0000) >> 16);
     }
     return 1;
 }
-/* Call context: func_1509F660: unique active declaration in the allowed source */
-/* Call context: func_1509F77C: unique active declaration in the allowed source */
 void func_1509F660(s32, s32);
 void func_1509F77C(s32, s32, s32, s32, s32);
 
-s32 func_1509F284(s32 arg0, s32 arg1, s32 *arg2) {
-    switch (arg1) {
+s32 func_1509F284(s32 unused, s32 type, s32 *words) {
+    switch (type) {
     case 1:
-        func_1509F660(arg2[2] & 0xFFF, 0);
+        func_1509F660(words[2] & 0xFFF, 0);
         return 1;
     case 0:
-        func_1509F660(arg2[2] & 0xFFF, 1);
+        func_1509F660(words[2] & 0xFFF, 1);
         return 1;
     case 2:
-        func_1509F77C((u32)(arg2[0] & 0xFFFF0000) >> 16, arg2[2] & 0xFFF, arg2[3], arg2[4], arg2[5]);
+        func_1509F77C((u32)(words[0] & 0xFFFF0000) >> 16, words[2] & 0xFFF, words[3], words[4], words[5]);
         return 1;
     default:
         return 0;
@@ -125,73 +162,65 @@ s32 func_1509F284(s32 arg0, s32 arg1, s32 *arg2) {
 s32 func_1509F33C(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
-s32 func_10010344(s32, s32, u32, s16, s32);         /* extern */
-s32 func_10010894(s32);                             /* extern */
-s32 findActorBySpawnIndex(s32);                             /* extern */
 
-u32 func_1509F354(s32 arg0, s32 arg1, u32 arg2, u32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    s32 result;
-    u8 count;
-    u8 pick;
+u32 func_1509F354(s32 firstSound, s32 lastSound, u32 unplayedMask, u32 volume, s32 actorIndex,
+                  s32 nearDistance, s32 farDistance) {
+    struct127 *actor;
+    u8 variantCount;
+    u8 variant;
 
-    result = findActorBySpawnIndex(arg4);
-    if (arg3 >= 0x8000) {
-        arg3 = 0x7FFF;
+    actor = findActorBySpawnIndex(actorIndex);
+    if (volume >= 0x8000) {
+        volume = 0x7FFF;
     }
-    if (result == 0) {
-        return arg2;
+    if (actor == 0) {
+        return unplayedMask;
     }
-    if (func_10010894(result) == 0) {
-        if (arg2 == 0) {
-            arg2 = -1U >> (32 - (u8)(arg1 - arg0 + 1));
+    if (func_10010894(actor) == 0) {
+        variantCount = lastSound - firstSound + 1;
+        if (unplayedMask == 0) {
+            unplayedMask = -1U >> (32 - variantCount);
         }
-        count = arg1 - arg0 + 1;
         do {
-            pick = randomU32() % count;
-        } while (!((1 << pick) & arg2));
-        if (func_10010344((u16)(pick + arg0), result, arg3, arg5, arg6) != 0) {
-            arg2 ^= 1 << pick;
+            variant = randomU32() % variantCount;
+        } while (!((1 << variant) & unplayedMask));
+        if (func_10010344((u16)(variant + firstSound), actor, volume, nearDistance, farDistance) != 0) {
+            unplayedMask ^= 1 << variant;
         }
     }
-    return arg2;
+    return unplayedMask;
 }
-s32 func_1000F568(s32, s32);
-void func_15114D24(void *, s32, s32, s16, s32, s32);
 
-void func_1509F47C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    void *sp24;
+void func_1509F47C(s32 firstSound, s32 lastSound, s32 volume, s32 objectIndex, s32 nearDistance,
+                   s32 farDistance) {
+    void *object;
 
-    sp24 = func_151149AC(arg3);
-    func_15114D24(sp24, func_1000F568(arg0, ((arg1 - arg0) + 1) & 0xFF),
-                  arg2, arg4, arg5, 0);
+    object = func_151149AC(objectIndex);
+    func_15114D24(object, func_1000F568(firstSound, ((lastSound - firstSound) + 1) & 0xFF),
+                  volume, nearDistance, farDistance, 0);
 }
-s32 func_1000F568(s32, s32);
-s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 scenePointTable;
 
-s32 func_1509F4E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4) {
-    u8 *entry;
-    s32 limit;
+s32 func_1509F4E8(s32 firstSound, s32 lastSound, s32 volume, s32 scenePointIndex, u32 nearDistance) {
+    u8 *point;
+    s32 farDistance;
 
-    entry = arg3 * 0x34 + (u8 *)scenePointTable;
-    limit = *(s16 *)(entry + 6);
-    if (arg4 >= (u32)limit) {
-        arg4 = (u32)(limit - 1);
+    point = scenePointIndex * 0x34 + (u8 *)scenePointTable;
+    farDistance = *(s16 *)(point + 6);
+    if (nearDistance >= farDistance) {
+        nearDistance = farDistance - 1;
     }
-    return func_10010F88(func_1000F568(arg0, ((arg1 - arg0) + 1) & 0xFF), arg2,
+    return func_10010F88(func_1000F568(firstSound, ((lastSound - firstSound) + 1) & 0xFF), volume,
                    0, 0, 0,
-                   *(s16 *)(entry + 0), *(s16 *)(entry + 2), *(s16 *)(entry + 4),
-                   (s32)arg4, limit);
+                   *(s16 *)point, *(s16 *)(point + 2), *(s16 *)(point + 4),
+                   nearDistance, farDistance);
 }
-/* Call context: func_10010F30: unique active project prototype */
-s32 func_10010F30(s32, s32, s32, s32, s32);
 
 s32 func_1509F5A8(arg0, arg1, arg2) // ORIG: K&R definition: func_1509EFF0 passes field10 unconverted (lw a2 at 0x1509F15C) and this reads arg2 back as u16 from its home slot (lhu)
     s32 arg0;
     s32 arg1;
     u16 arg2;
 {
-    return func_10010F30(func_1000F568(arg0, ((arg1 - arg0) + 1) & 0xFF), (s32) arg2, 0x40, 0, 0);
+    return func_10010F30(func_1000F568(arg0, ((arg1 - arg0) + 1) & 0xFF), arg2, 0x40, 0, 0);
 }
 void func_1509F5F4(arg0, arg1, arg2, arg3, arg4, arg5) // ORIG: K&R definition: func_1509EFF0 passes words unconverted (lw a3 at 0x1509F1A4) and this reads arg0 back as u16 from its home slot (lhu)
     u16 arg0;
@@ -201,69 +230,63 @@ void func_1509F5F4(arg0, arg1, arg2, arg3, arg4, arg5) // ORIG: K&R definition: 
     s32 arg4;
     s32 arg5;
 {
-    s32 result;
+    struct127 *actor;
 
-    result = findActorBySpawnIndex(arg2);
-    if (result == 0) {
+    actor = findActorBySpawnIndex(arg2);
+    if (actor == 0) {
         return;
     }
     if (arg5 == 0) {
-        if (func_10010894(result) != 0) {
+        if (func_10010894(actor) != 0) {
             return;
         }
     }
-    func_10010344((s32) arg0, result, arg1, arg3, arg4);
+    func_10010344(arg0, actor, arg1, arg3, arg4);
 }
-void func_100109D0(s32);
-void func_10010A3C(s32);
 
-void func_1509F660(s32 arg0, s32 arg1) {
-    s32 temp_v0;
+void func_1509F660(s32 actorIndex, s32 arg1) {
+    struct127 *actor;
 
-    temp_v0 = findActorBySpawnIndex(arg0);
-    if (temp_v0 != 0) {
+    actor = findActorBySpawnIndex(actorIndex);
+    if (actor != 0) {
         if (arg1 != 0) {
-            func_10010A3C(temp_v0);
+            func_10010A3C(actor);
             return;
         }
-        func_100109D0(temp_v0);
+        func_100109D0(actor);
     }
 }
-/* Call context: func_10010F30: unique active project prototype */
 
-s32 func_1509F6B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return func_10010F30(arg0, (u16)arg1, (u8)arg3, (s16)arg2, 0);
+s32 func_1509F6B0(s32 sound, s32 volume, s32 pitch, s32 pan) {
+    return func_10010F30(sound, volume, pan, pitch, 0);
 }
-s32 findActorBySpawnIndex(s32);
-s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 
-s32 func_1509F6E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_v0;
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 temp_a2;
+s32 func_1509F6E8(s32 sound, s32 actorIndex, s32 volume, s32 nearDistance, s32 farDistance) {
+    struct127 *actor;
+    s32 x;
+    s32 y;
+    s32 z;
 
-    temp_v0 = findActorBySpawnIndex(arg1);
-    if (temp_v0 == 0) {
+    actor = findActorBySpawnIndex(actorIndex);
+    if (actor == 0) {
         return 0;
     }
-    temp_a0 = (s32)*(f32 *)((u8 *)temp_v0 + 0x14);
-    temp_a1 = (s32)*(f32 *)((u8 *)temp_v0 + 0x18);
-    temp_a2 = (s32)*(f32 *)((u8 *)temp_v0 + 0x1C);
-    return func_10010F88(arg0, arg2, 0, 0, 0, temp_a0, temp_a1, temp_a2, arg3, arg4);
+    x = (s32)actor->x_position;
+    y = (s32)actor->y_position;
+    z = (s32)actor->z_position;
+    return func_10010F88(sound, volume, 0, 0, 0, x, y, z, nearDistance, farDistance);
 }
-void func_1000F91C(u16, s32, s16, s32, s32, s32, s32, s32, s32, s32);
 
-void func_1509F77C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 temp_a2;
-    s32 temp_v0;
+void func_1509F77C(s32 sound, s32 actorIndex, s32 arg2, s32 nearDistance, s32 farDistance) {
+    s32 x;
+    s32 y;
+    s32 z;
+    struct127 *actor;
 
-    temp_v0 = findActorBySpawnIndex(arg1);
-    temp_a0 = (s32)*(f32 *)((u8 *)temp_v0 + 0x14);
-    temp_a1 = (s32)*(f32 *)((u8 *)temp_v0 + 0x18);
-    temp_a2 = (s32)*(f32 *)((u8 *)temp_v0 + 0x1C);
-    func_1000F91C(arg0, 0x7FFF, arg2, 0, 0,
-                  temp_a0, temp_a1, temp_a2, arg3, arg4);
+    actor = findActorBySpawnIndex(actorIndex);
+    x = (s32)actor->x_position;
+    y = (s32)actor->y_position;
+    z = (s32)actor->z_position;
+    func_1000F91C(sound, 0x7FFF, arg2, 0, 0,
+                  x, y, z, nearDistance, farDistance);
 }
