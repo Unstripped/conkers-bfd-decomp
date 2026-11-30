@@ -316,6 +316,25 @@ def test_reloc_equivalent_named_symbol(monkeypatch):
     assert objdiff.reloc_equivalent(b, e)
 
 
+REAL_SYMBOL_ADDRESSES = objdiff.symbol_addresses
+
+
+def test_reloc_equivalent_resolves_the_other_segments_link_symbols(monkeypatch):
+    """Game C naming main's `frameSteps` (config/symbols/us.txt, which the game link PROVIDEs too)
+    against expected's `D_800BE9A0`: resolved through the real symbol files, not the game file alone."""
+    b, e = _reloc_objects(monkeypatch,
+                          (_hi_lo(0, 0), [(0, "R_MIPS_HI16", "frameSteps"), (4, "R_MIPS_LO16", "frameSteps")]),
+                          (_hi_lo(0, 0), [(0, "R_MIPS_HI16", "D_800BE9A0"), (4, "R_MIPS_LO16", "D_800BE9A0")]))
+    monkeypatch.setattr(objdiff, "symbol_addresses", REAL_SYMBOL_ADDRESSES)
+    monkeypatch.setattr(objdiff, "absolute_symbols", lambda: {})
+    assert objdiff.reloc_equivalent(b, e)
+    game_only = objdiff.project.symbols("game")
+    monkeypatch.setattr(objdiff, "symbol_addresses", lambda p: dict(game_only))
+    assert not objdiff.reloc_equivalent(b, e)
+    main_syms = REAL_SYMBOL_ADDRESSES("expected/build/us/src/done/main/init_1050.o")
+    assert main_syms.items() >= objdiff.project.symbols("game").items() - objdiff.project.symbols("main").items()
+
+
 @pytest.mark.parametrize("built_lo, syms", [(4, {}), (5, None)])
 def test_reloc_equivalent_rejects_other_address_or_unknown_symbol(monkeypatch, built_lo, syms):
     name = "D_150506D0" if syms is not None else "gUnknown"

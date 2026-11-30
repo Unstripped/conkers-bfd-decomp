@@ -155,17 +155,45 @@ def seg_of(src: str | Path) -> str:
     return "main"
 
 
-@lru_cache(maxsize=None)
-def symbols(seg: str) -> dict[str, int]:
+def _symbol_file(rel: str) -> dict[str, int]:
+    """{name: address} of one symbol file (later lines of a name win); {} when it is missing."""
     table: dict[str, int] = {}
-    for rel in SEGMENTS[seg].symbol_files:
-        path = ROOT / rel
-        if not path.is_file():
-            continue
+    path = ROOT / rel
+    if path.is_file():
         for line in path.read_text(encoding="utf-8").splitlines():
             match = _SYMBOL_LINE.match(line)
             if match:
                 table[match.group(1)] = int(match.group(2), 16)
+    return table
+
+
+@lru_cache(maxsize=None)
+def symbols(seg: str) -> dict[str, int]:
+    table: dict[str, int] = {}
+    for rel in SEGMENTS[seg].symbol_files:
+        table.update(_symbol_file(rel))
+    return table
+
+
+# The symbol files each link reads: the ROM link of main and debugger takes the Makefile's
+# PROFILE_SYMBOL_FILES, the game link GAME_SYMBOL_FILES, and scripts/create_bootstrap_symbols.py
+# PROVIDEs every referenced named entry of all of them. So an object resolves a name the other
+# segment's file defines (game C referencing main's `frameSteps`); its own segment's files come first.
+LINK_SYMBOL_FILES: dict[str, tuple[str, ...]] = {
+    "main": ("config/symbols/us.txt", "config/symbols/game-us.txt"),
+    "debugger": ("config/symbols/us.txt", "config/symbols/game-us.txt"),
+    "game": ("config/symbols/game-us.txt", "config/symbols/us.txt"),
+}
+
+
+@lru_cache(maxsize=None)
+def link_symbols(seg: str) -> dict[str, int]:
+    """{name: address} of every symbol file SEG's link reads (LINK_SYMBOL_FILES); a name an earlier
+    file defines keeps that address (a name bound to two addresses fails the build anyway)."""
+    table: dict[str, int] = {}
+    for rel in LINK_SYMBOL_FILES[seg]:
+        for name, address in _symbol_file(rel).items():
+            table.setdefault(name, address)
     return table
 
 

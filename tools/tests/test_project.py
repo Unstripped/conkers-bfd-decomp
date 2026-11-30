@@ -1,5 +1,6 @@
 """tools/project.py against the real Conker config (host-runnable, no container)."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -63,6 +64,26 @@ def test_seg_of_func():
     assert project.seg_of_func("func_16003650") == "debugger"
     assert project.seg_of_func("func_80003C6C") == "main"
     assert project.seg_of_func("no_such_symbol_anywhere") is None
+
+
+def test_link_symbols_follow_the_makefile_links():
+    """Both links read both symbol files (Makefile PROFILE_SYMBOL_FILES for main/debugger, GAME_SYMBOL_FILES
+    for game): game C resolves main's names, its own file first."""
+    mk = (project.ROOT / "Makefile").read_text(encoding="utf-8")
+
+    def files(var):
+        line = next(l for l in mk.splitlines() if l.startswith(f"{var} :="))
+        text = re.sub(r"\$\((?:GAME_)?PROFILE\)", "us", line.split(":=", 1)[1])
+        return tuple(re.sub(r"\$\(wildcard ([^)]*)\)", r"\1", text).split())
+
+    assert project.LINK_SYMBOL_FILES["main"] == project.LINK_SYMBOL_FILES["debugger"] == files("PROFILE_SYMBOL_FILES")
+    assert project.LINK_SYMBOL_FILES["game"] == files("GAME_SYMBOL_FILES")
+    for seg in project.SEGMENTS:
+        own = project.SEGMENTS[seg].symbol_files
+        assert project.LINK_SYMBOL_FILES[seg][:len(own)] == own
+    assert "frameSteps" not in project.symbols("game")
+    assert project.link_symbols("game")["frameSteps"] == project.symbols("main")["frameSteps"] == 0x800BE9A0
+    assert project.link_symbols("game").items() >= project.symbols("game").items()
 
 
 def test_c_sources_partition_the_config():

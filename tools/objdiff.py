@@ -383,8 +383,10 @@ def text_matches(built_o, expected_o):
     return True
 
 def symbol_addresses(obj_path):
-    """{name: address} from the symbol files of the object's segment (its C source decides; an
-    object outside a build tree's src/ takes every segment's), and the absolute linker symbols."""
+    """{name: address} from the symbol files the object's segment links with (its C source decides;
+    `project.link_symbols`: its own segment's, then the other segment's, whose referenced names the
+    link PROVIDEs too, so game C naming main's `frameSteps` resolves), or every segment's for an object
+    outside a build tree's src/, and the absolute linker symbols."""
     syms = dict(absolute_symbols())
     path = obj_path.replace(os.sep, "/").removeprefix("expected/")
     seg = None
@@ -393,8 +395,11 @@ def symbol_addresses(obj_path):
         if path.startswith(prefix):
             seg = project.seg_of("src/" + path[len(prefix):].removesuffix(".o") + ".c")
             break
-    for name in ([seg] if seg else list(project.SEGMENTS)):
-        syms.update(project.symbols(name))
+    if seg:
+        syms.update(project.link_symbols(seg))
+    else:
+        for name in project.SEGMENTS:
+            syms.update(project.symbols(name))
     return syms
 
 def reloc_address(name, addend, syms):
