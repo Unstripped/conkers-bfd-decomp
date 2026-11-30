@@ -6,92 +6,31 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_descriptor_attachment_cores.md
  */
 
-void func_15158A20(u8 *arg0);
-void *func_151580B0(void *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, u8 arg5, s32 arg6);
+struct Game185560Node;
+void func_15158A20(struct Game185560Node *);
+void *func_151580B0(const void *source, s32 attachmentCount, s32 arg2, u8 variant, s32 extraSize, u8 arg5, s32 row);
 
 void *func_10022EC0(void *, const void *, u32);
 s32 func_1515D480(s32);
 extern s32 maxPlayerIndex;
 
-void *func_151580B0(void *arg0, s32 arg1, s32 arg2, u8 arg3,
-                    s32 arg4, u8 arg5, s32 arg6) {
-    s32 var_a0;
-    s32 var_s1;
-    void *temp_v0;
-    u8 *var_s0;
+/* Per-view buffers of 0x60-byte records plus one shared 0x10-byte buffer, freed by func_15158A20. */
+typedef struct Game185560Attachments {
+    s32 count;
+    s8 flag;
+    u8 pad5[3];
+    s32 viewBuffers[4];
+    s32 sharedBuffer;
+    s32 arg2;
+} Game185560Attachments;
 
-    var_s0 = arg0;
-    if (arg3) {
-        var_a0 = 0x55;
-    } else {
-        var_a0 = 0x37;
-    }
-    temp_v0 = func_15167A68(var_a0, arg6, (s32)((u32)arg4 + 0xF8U), 1, arg5, 1);
-    if (temp_v0 == 0) {
-        return 0;
-    }
-    func_10022EC0((u8 *)temp_v0 + 0x10, var_s0, 0x44);
-    *(s32 *)((u8 *)temp_v0 + 0xD8) = arg1;
-    *(s32 *)((u8 *)temp_v0 + 0xF4) = arg2;
-    *(s8 *)((u8 *)temp_v0 + 0xDC) = 0;
-    var_s1 = 0;
-    var_s0 = temp_v0;
-    do {
-        var_s1++;
-        var_s0 += 4;
-        *(s32 *)(var_s0 + 0xDC) = 0;
-    } while (var_s1 < 4);
-    *(void **)((u8 *)temp_v0 + 0xF0) = 0;
-    if (arg1 != 0) {
-        var_s1 = 0;
-        var_s0 = temp_v0;
-        if (maxPlayerIndex >= 0) {
-            do {
-                *(s32 *)((u8 *)var_s0 + 0xE0) = func_1515D480(arg1);
-                var_s1++;
-                var_s0 = (u8 *)var_s0 + 4;
-            } while (maxPlayerIndex >= var_s1);
-        }
-        *(void **)((u8 *)temp_v0 + 0xF0) = func_1515D440();
-    }
-    return temp_v0;
-}
-void func_151581D8(void *arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
-    func_151580B0(arg0, 0, 0, arg1, arg2, arg3, arg4);
-}
-typedef s32 (*Game185560Callback)(void *);
-
-extern Game185560Callback D_8008AE00[];
-extern s32 frameTicks;
-
-void func_15158224(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    u8 pending = 0;
-
-    if (p[0x10] & 1) {
-        *(s16 *)(p + 0x14) = (s16)((s16)(*(s16 *)(p + 0x14)) - frameTicks);
-        if (*(s16 *)(p + 0x14) < 0) {
-            pending = 1;
-        }
-    }
-    if (pending == 0) {
-        s8 cb = *(s8 *)(p + 0x12);
-        if (cb != -1) {
-            if (D_8008AE00[cb](arg0) == 0) {
-                pending = 1;
-            }
-        }
-    }
-    if (pending) {
-        effectNodeDestroy(arg0);
-    }
-}
-typedef struct Game185560RenderActor {
+typedef struct Game185560Node {
     u8 pad0[0x10];
     u8 flags;
-    u8 pad11[2];
+    u8 pad11;
+    s8 updateIndex;
     s8 drawCallback;
-    u8 pad14[2];
+    s16 timer;
     u8 listIndex, pad17;
     s32 state, geometry0, geometry1, presetIndex;
     u8 pad28[3];
@@ -106,9 +45,72 @@ typedef struct Game185560RenderActor {
     f32 position[3];
     u8 pad54[4];
     u8 matrices[0x80];
-    u8 attachments[0x20];
-} Game185560RenderActor;
+    Game185560Attachments attachments;
+    s16 fadeTime;
+    u8 padFA[2];
+    s32 fadeRate;
+} Game185560Node;
 
+void *func_151580B0(const void *source, s32 attachmentCount, s32 arg2, u8 variant, s32 extraSize, u8 arg5, s32 row) {
+    s32 i;
+    s32 kind;
+    Game185560Node *node;
+
+    if (variant) {
+        kind = 0x55;
+    } else {
+        kind = 0x37;
+    }
+    node = func_15167A68(kind, row, extraSize + 0xF8, 1, arg5, 1);
+    if (node == 0) {
+        return 0;
+    }
+    func_10022EC0((u8 *)node + 0x10, source, 0x44);
+    node->attachments.count = attachmentCount;
+    node->attachments.arg2 = arg2;
+    node->attachments.flag = 0;
+    for (i = 0; i < 4; i++) {
+        node->attachments.viewBuffers[i] = 0;
+    }
+    node->attachments.sharedBuffer = 0;
+    if (attachmentCount != 0) {
+        for (i = 0; i <= maxPlayerIndex; i++) {
+            node->attachments.viewBuffers[i] = (s32)func_1515D480(attachmentCount);
+        }
+        node->attachments.sharedBuffer = (s32)func_1515D440();
+    }
+    return node;
+}
+void func_151581D8(void *source, u8 variant, s32 extraSize, u8 arg3, s32 row) {
+    func_151580B0(source, 0, 0, variant, extraSize, arg3, row);
+}
+typedef s32 (*Game185560Callback)(void *);
+
+extern Game185560Callback D_8008AE00[];
+extern s32 frameTicks;
+
+void func_15158224(Game185560Node *node) {
+    s32 pad;
+    u8 pending = 0;
+
+    if (node->flags & 1) {
+        node->timer = (s16)(node->timer - frameTicks);
+        if (node->timer < 0) {
+            pending = 1;
+        }
+    }
+    if (pending == 0) {
+        s8 callback = node->updateIndex;
+        if (callback != -1) {
+            if (D_8008AE00[callback](node) == 0) {
+                pending = 1;
+            }
+        }
+    }
+    if (pending) {
+        effectNodeDestroy(node);
+    }
+}
 typedef struct Game185560RenderColor {
     s16 alpha, blue, green, red;
 } Game185560RenderColor;
@@ -121,7 +123,7 @@ typedef struct Game185560Command {
     u32 opcode, data;
 } Game185560Command;
 
-typedef s32 (*Game185560DrawCallback)(void *, Game185560RenderActor *);
+typedef s32 (*Game185560DrawCallback)(void *, Game185560Node *);
 extern Game185560DrawCallback D_8008AE0C[];
 extern u32 D_8008AFB8[];
 extern Game185560RenderPreset renderModePresets[];
@@ -135,7 +137,7 @@ void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, 
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, void *, u8, s32, u8, s16, void *, u8, s32);
 
-Game185560Command *func_151582C8(Game185560Command *arg0, Game185560RenderActor *arg1, s32 arg2) {
+Game185560Command *func_151582C8(Game185560Command *list, Game185560Node *node, s32 viewIndex) {
     s32 callback;
     Game185560RenderColor first;
     Game185560RenderColor second;
@@ -144,63 +146,59 @@ Game185560Command *func_151582C8(Game185560Command *arg0, Game185560RenderActor 
     s32 attached;
 
     sync = 1;
-    callback = arg1->drawCallback;
-    if (callback != -1 && D_8008AE0C[callback]((u8 *) arg1 + (drawBufferIndex << 6) + 0x58, arg1) == 0) {
-        return arg0;
+    callback = node->drawCallback;
+    if (callback != -1 && D_8008AE0C[callback]((u8 *) node + (drawBufferIndex << 6) + 0x58, node) == 0) {
+        return list;
     }
-    arg0 = (Game185560Command *) func_15142B7C((s32 *) arg0, arg1->geometry0, arg1->geometry1);
+    list = (Game185560Command *) func_15142B7C((s32 *) list, node->geometry0, node->geometry1);
     func_151441A4(&first.red, &first.green, &first.blue, &first.alpha,
-        arg1->color1[0], arg1->color1[1], arg1->color1[2], arg1->color1[3],
-        arg1->color0[0], arg1->color0[1], arg1->color0[2], arg1->color0[3],
-        255, (u8) arg1->colorMode0);
+        node->color1[0], node->color1[1], node->color1[2], node->color1[3],
+        node->color0[0], node->color0[1], node->color0[2], node->color0[3],
+        255, (u8) node->colorMode0);
     func_151442FC(&second.red, &second.green, &second.blue, &second.alpha,
-        arg1->color1[0], arg1->color1[1], arg1->color1[2], arg1->color1[3],
-        arg1->color0[0], arg1->color0[1], arg1->color0[2], arg1->color0[3],
-        255, (u8) arg1->colorMode1);
-    arg0 = func_15142C10(arg0, second.red, second.green, second.blue, second.alpha, &sync);
-    arg0 = func_15142CF0(arg0, 0, 0, first.red, first.green, first.blue, first.alpha, &sync);
-    arg0 = func_1513F4E4(arg0, arg1->combine, &sync);
-    arg0 = func_15142FBC(arg0, arg1->state | 0x80000 | 0x2000 | 0xC00 | arg1->flags2C | arg1->flags30,
-                        renderModePresets[arg1->presetIndex].first | renderModePresets[arg1->presetIndex].second, &sync);
-    flags = arg1->flags;
+        node->color1[0], node->color1[1], node->color1[2], node->color1[3],
+        node->color0[0], node->color0[1], node->color0[2], node->color0[3],
+        255, (u8) node->colorMode1);
+    list = func_15142C10(list, second.red, second.green, second.blue, second.alpha, &sync);
+    list = func_15142CF0(list, 0, 0, first.red, first.green, first.blue, first.alpha, &sync);
+    list = func_1513F4E4(list, node->combine, &sync);
+    list = func_15142FBC(list, node->state | 0x80000 | 0x2000 | 0xC00 | node->flags2C | node->flags30,
+                        renderModePresets[node->presetIndex].first | renderModePresets[node->presetIndex].second, &sync);
+    flags = node->flags;
     if (flags & 2) {
         if (flags & 4) {
             attached = 1;
         } else {
             attached = 0;
         }
-        arg0 = (Game185560Command *) func_151462C8((s32) arg0, arg1->attachments, arg1->attachmentMode,
-            (s32) arg1->owner, arg1->generation, *((s16 *) &arg2 + 1), arg1->position, attached, 0);
+        list = (Game185560Command *) func_151462C8((s32) list, &node->attachments, node->attachmentMode,
+            (s32) node->owner, node->generation, *((s16 *) &viewIndex + 1), node->position, attached, 0);
     }
-    { Game185560Command *command = arg0++; command->opcode = 0xDA380003; command->data = (u32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x58); }
-    { Game185560Command *command = arg0++; command->opcode = 0xDE000000; command->data = D_8008AFB8[arg1->listIndex]; }
-    return arg0;
+    { Game185560Command *command = list++; command->opcode = 0xDA380003; command->data = (u32)((u8 *)node + (drawBufferIndex << 6) + 0x58); }
+    { Game185560Command *command = list++; command->opcode = 0xDE000000; command->data = D_8008AFB8[node->listIndex]; }
+    return list;
 }
 
+/* Node of the kinds whose update callbacks build a matrix from position, rotation and scale. */
 typedef struct Game185560TransformArgs {
     u8 pad0[0x48];
-    f32 field48;
-    f32 field4C;
-    f32 field50;
+    Vec3f position;
     u8 pad54[0xA4];
-    f32 fieldF8;
-    f32 fieldFC;
-    f32 field100;
-    f32 field104;
+    f32 rotationScale[4];
 } Game185560TransformArgs;
 
 void func_150A7790(void *, s32);
 void func_150A8050(void *, f32, f32, f32);
 
-s32 func_1515858C(s32 arg0, Game185560TransformArgs *arg1) {
+s32 func_1515858C(s32 destination, Game185560TransformArgs *node) {
     f32 *rotation;
     f32 matrix[4][4];
 
-    rotation = &arg1->fieldF8;
+    rotation = node->rotationScale;
     func_150A8050(matrix, rotation[0], rotation[1], rotation[2]);
-    matrix[3][0] = arg1->field48;
-    matrix[3][1] = arg1->field4C;
-    matrix[3][2] = arg1->field50;
+    matrix[3][0] = node->position.x;
+    matrix[3][1] = node->position.y;
+    matrix[3][2] = node->position.z;
     matrix[0][0] *= rotation[3];
     matrix[0][1] *= rotation[3];
     matrix[0][2] *= rotation[3];
@@ -210,7 +208,7 @@ s32 func_1515858C(s32 arg0, Game185560TransformArgs *arg1) {
     matrix[2][0] *= rotation[3];
     matrix[2][1] *= rotation[3];
     matrix[2][2] *= rotation[3];
-    func_150A7790(matrix, arg0);
+    func_150A7790(matrix, destination);
     return 1;
 }
 
@@ -233,12 +231,12 @@ typedef struct Game185560MovingActor {
 extern f32 frameDelta;
 extern f32 frameDeltaInverse;
 
-s32 func_15158684(Game185560MovingActor *arg0) {
+s32 func_15158684(Game185560MovingActor *node) {
     Game185560Motion *motion;
     Vec3f initialVelocity;
     u32 remaining;
 
-    motion = &arg0->motion;
+    motion = &node->motion;
     initialVelocity = motion->velocity;
     remaining = (u32)frameTicks;
     if (remaining != 0U) {
@@ -257,9 +255,9 @@ s32 func_15158684(Game185560MovingActor *arg0) {
         accelerationX = (motion->velocity.x - initialVelocity.x) * frameDeltaInverse;
         accelerationY = motion->acceleration;
         accelerationZ = (motion->velocity.z - initialVelocity.z) * frameDeltaInverse;
-        arg0->position.x = arg0->position.x + (initialVelocity.x + (0.5f * accelerationX) * frameDelta) * frameDelta;
-        arg0->position.y = arg0->position.y + (initialVelocity.y + (0.5f * accelerationY) * frameDelta) * frameDelta;
-        arg0->position.z = arg0->position.z + (initialVelocity.z + (0.5f * accelerationZ) * frameDelta) * frameDelta;
+        node->position.x = node->position.x + (initialVelocity.x + (0.5f * accelerationX) * frameDelta) * frameDelta;
+        node->position.y = node->position.y + (initialVelocity.y + (0.5f * accelerationY) * frameDelta) * frameDelta;
+        node->position.z = node->position.z + (initialVelocity.z + (0.5f * accelerationZ) * frameDelta) * frameDelta;
     }
     motion->angle.x = motion->angle.x + motion->angularVelocity.x * frameDelta;
     motion->angle.y = motion->angle.y + motion->angularVelocity.y * frameDelta;
@@ -270,20 +268,27 @@ typedef struct {
     f32 values[16];
 } Game185560Matrix;
 
+/* Node of the kind whose update callback scales the matrix by one size value. */
+typedef struct Game185560ScaleNode {
+    u8 pad0[0x48];
+    Vec3f position;
+    u8 pad54[0xA4];
+    f32 size;
+} Game185560ScaleNode;
+
 extern Game185560Matrix D_8008AE18;
 extern f32 D_800A6070;
 
-s32 func_15158920(s32 arg0, Game185560TransformArgs *arg1) {
-    s32 node;
+s32 func_15158920(s32 destination, Game185560ScaleNode *node) {
+    s32 pad;
     f32 scale;
     Game185560Matrix matrix;
 
-    node = arg0;
     matrix = D_8008AE18;
-    scale = arg1->fieldF8 * D_800A6070;
-    matrix.values[12] = arg1->field48;
-    matrix.values[13] = arg1->field4C;
-    matrix.values[14] = arg1->field50;
+    scale = node->size * D_800A6070;
+    matrix.values[12] = node->position.x;
+    matrix.values[13] = node->position.y;
+    matrix.values[14] = node->position.z;
     matrix.values[0] *= scale;
     matrix.values[1] *= scale;
     matrix.values[2] *= scale;
@@ -293,62 +298,63 @@ s32 func_15158920(s32 arg0, Game185560TransformArgs *arg1) {
     matrix.values[8] *= scale;
     matrix.values[9] *= scale;
     matrix.values[10] *= scale;
-    func_150A7790(&matrix, node);
+    func_150A7790(&matrix, destination);
     return 1;
 }
 void func_100043B4(void *, s32);
 
-void func_15158A20(u8 *arg0) {
+void func_15158A20(Game185560Node *node) {
     s32 i;
 
     for (i = 0; i <= maxPlayerIndex; i++) {
-        if (((s32 *)((u8 *)arg0 + 0xE0))[i] != 0) {
-            func_100043B4((void *)((s32 *)((u8 *)arg0 + 0xE0))[i], 4);
+        if (node->attachments.viewBuffers[i] != 0) {
+            func_100043B4((void *)node->attachments.viewBuffers[i], 4);
         }
     }
-    if (*(s32 *)((u8 *)arg0 + 0xF0) != 0) {
-        func_100043B4((void *)*(s32 *)((u8 *)arg0 + 0xF0), 4);
+    if (node->attachments.sharedBuffer != 0) {
+        func_100043B4((void *)node->attachments.sharedBuffer, 4);
     }
 }
-void func_15158AA4(void *arg0) {
-    func_15158A20(arg0);
-    func_15169804(arg0);
+void func_15158AA4(Game185560Node *node) {
+    func_15158A20(node);
+    func_15169804(node);
 }
-void func_15158AD0(void *arg0) {
-    func_15158A20(arg0);
-    func_15169824(arg0);
+void func_15158AD0(Game185560Node *node) {
+    func_15158A20(node);
+    func_15169824(node);
 }
-s32 func_15158AFC(void *arg0) {
-    s16 temp_v0;
-    s32 temp_lo;
+s32 func_15158AFC(Game185560Node *node) {
+    s16 timer;
+    s32 faded;
 
-    temp_v0 = *(s16 *)((u8 *)arg0 + 0x14);
-    if (temp_v0 < *(s16 *)((u8 *)arg0 + 0xF8)) {
-        temp_lo = temp_v0;
-        temp_lo *= *(s32 *)((u8 *)arg0 + 0xFC);
-        if (temp_lo < (s32) *(u8 *)((u8 *)arg0 + 0x3B)) {
-            *(u8 *)((u8 *)arg0 + 0x3B) = (u8) temp_lo;
+    timer = node->timer;
+    if (timer < node->fadeTime) {
+        faded = timer;
+        faded *= node->fadeRate;
+        if (faded < (s32) node->color0[3]) {
+            node->color0[3] = (u8) faded;
         }
     }
     return 1;
 }
-void func_15158B3C(void *arg0, void *arg1, u8 arg2) {
-    if (arg2 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)((u8 *)arg0 + 0x40)) {
-            *(s32 *)((u8 *)arg0 + 0x40) = *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)((u8 *)arg0 + 0x44) = *(u8 *)((u8 *)arg1 + 9);
-        } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)((u8 *)arg0 + 0x40)) {
-            u8 *dst = arg0;
 
-            *(s32 *)(dst + 0x40) = *(s32 *)arg1;
-            *(u8 *)(dst + 0x44) = *(u8 *)((u8 *)arg1 + 8);
+void func_15158B3C(void *node, void *message, u8 type) {
+    if (type == 0x2D) {
+        if (*(s32 *)message == *(s32 *)((u8 *)node + 0x40)) {
+            *(s32 *)((u8 *)node + 0x40) = *(s32 *)((u8 *)message + 4);
+            *(u8 *)((u8 *)node + 0x44) = *(u8 *)((u8 *)message + 9);
+        } else if (*(s32 *)((u8 *)message + 4) == *(s32 *)((u8 *)node + 0x40)) {
+            u8 *dst = node; // FAKE: cursor copy of the node parameter steers the order of the two stores
+
+            *(s32 *)(dst + 0x40) = *(s32 *)message;
+            *(u8 *)(dst + 0x44) = *(u8 *)((u8 *)message + 8);
         }
-    } else if (arg2 == 0) {
-        s32 id = *(s32 *)arg1;
+    } else if (type == 0) {
+        s32 id = *(s32 *)message;
 
-        if ((id == *(s32 *)((u8 *)arg0 + 0x40)) || (*(u8 *)((u8 *)arg0 + 0x44) == *(u8 *)((u8 *)arg1 + 4))) {
-            *(s32 *)((u8 *)arg0 + 0x40) = 0;
-            *(u8 *)((u8 *)arg0 + 0x44) = 0;
+        if ((id == *(s32 *)((u8 *)node + 0x40)) || (*(u8 *)((u8 *)node + 0x44) == *(u8 *)((u8 *)message + 4))) {
+            *(s32 *)((u8 *)node + 0x40) = 0;
+            *(u8 *)((u8 *)node + 0x44) = 0;
         }
     }
 }

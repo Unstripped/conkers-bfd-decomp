@@ -3,7 +3,7 @@
 #define PROTO_GAME_GAME_AD9B0_H
 #include "types.h"
 #ifndef PROTO_SKIP_func_15080500
-void func_15080500(u8 *, void *, s32, s32);
+void func_15080500(struct127 *, void *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15080620
 void func_15080620(s32, s32, s32, s32);

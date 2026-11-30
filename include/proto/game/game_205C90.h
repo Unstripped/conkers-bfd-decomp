@@ -2,23 +2,25 @@
 #ifndef PROTO_GAME_GAME_205C90_H
 #define PROTO_GAME_GAME_205C90_H
 #include "types.h"
+struct Game205C90Descriptor;
+struct Game205C90Node;
 #ifndef PROTO_SKIP_func_151D87E0
 s32 func_151D87E0(u8);
 #endif
 #ifndef PROTO_SKIP_func_151D8868
-void *func_151D8868(u8 *, s32, u8, s32);
+void *func_151D8868(struct Game205C90Descriptor *, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D8A24
 void func_151D8A24(void *);
 #endif
 #ifndef PROTO_SKIP_func_151D8B24
-void func_151D8B24(u8 *);
+void func_151D8B24(struct Game205C90Node *);
 #endif
 #ifndef PROTO_SKIP_func_151D8B88
-void func_151D8B88(void *);
+void func_151D8B88(struct Game205C90Node *);
 #endif
 #ifndef PROTO_SKIP_func_151D8BB4
-void func_151D8BB4(void *);
+void func_151D8BB4(struct Game205C90Node *);
 #endif
 #ifndef PROTO_SKIP_func_151D8BE0
 void func_151D8BE0(s32);

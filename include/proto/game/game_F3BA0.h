@@ -2,14 +2,17 @@
 #ifndef PROTO_GAME_GAME_F3BA0_H
 #define PROTO_GAME_GAME_F3BA0_H
 #include "types.h"
+struct GameF3BA0Owner;
+struct GameF3BA0Particle;
+struct GameF3BA0Spawn;
 #ifndef PROTO_SKIP_func_150C66F0
 void func_150C66F0(void *);
 #endif
 #ifndef PROTO_SKIP_func_150C673C
-s8 func_150C673C(u8 *);
+s8 func_150C673C(struct GameF3BA0Particle *);
 #endif
 #ifndef PROTO_SKIP_func_150C682C
-s32 func_150C682C(void *);
+s32 func_150C682C(struct GameF3BA0Particle *);
 #endif
 #ifndef PROTO_SKIP_func_150C6870
 void func_150C6870(void *);
@@ -21,15 +24,15 @@ s32 func_150C68C4(void *, void *);
 void func_150C6A08(f32, f32, f32, f32, f32, f32, void *);
 #endif
 #ifndef PROTO_SKIP_func_150C6D1C
-s32 func_150C6D1C(void *);
+s32 func_150C6D1C(struct GameF3BA0Spawn *);
 #endif
 #ifndef PROTO_SKIP_func_150C6D40
-void func_150C6D40(u8 *);
+void func_150C6D40(struct GameF3BA0Spawn *);
 #endif
 #ifndef PROTO_SKIP_func_150C6D68
-void func_150C6D68(u8 *);
+void func_150C6D68(struct GameF3BA0Spawn *);
 #endif
 #ifndef PROTO_SKIP_func_150C6D90
-s32 func_150C6D90(void *);
+s32 func_150C6D90(struct GameF3BA0Owner *);
 #endif
 #endif

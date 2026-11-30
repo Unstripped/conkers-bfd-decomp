@@ -4,19 +4,20 @@
 #include "types.h"
 struct Game185560Command;
 struct Game185560MovingActor;
-struct Game185560RenderActor;
+struct Game185560Node;
+struct Game185560ScaleNode;
 struct Game185560TransformArgs;
 #ifndef PROTO_SKIP_func_151580B0
-void *func_151580B0(void *, s32, s32, u8, s32, u8, s32);
+void *func_151580B0(const void *, s32, s32, u8, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151581D8
 void func_151581D8(void *, u8, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15158224
-void func_15158224(void *);
+void func_15158224(struct Game185560Node *);
 #endif
 #ifndef PROTO_SKIP_func_151582C8
-struct Game185560Command *func_151582C8(struct Game185560Command *, struct Game185560RenderActor *, s32);
+struct Game185560Command *func_151582C8(struct Game185560Command *, struct Game185560Node *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1515858C
 s32 func_1515858C(s32, struct Game185560TransformArgs *);
@@ -25,19 +26,19 @@ s32 func_1515858C(s32, struct Game185560TransformArgs *);
 s32 func_15158684(struct Game185560MovingActor *);
 #endif
 #ifndef PROTO_SKIP_func_15158920
-s32 func_15158920(s32, struct Game185560TransformArgs *);
+s32 func_15158920(s32, struct Game185560ScaleNode *);
 #endif
 #ifndef PROTO_SKIP_func_15158A20
-void func_15158A20(u8 *);
+void func_15158A20(struct Game185560Node *);
 #endif
 #ifndef PROTO_SKIP_func_15158AA4
-void func_15158AA4(void *);
+void func_15158AA4(struct Game185560Node *);
 #endif
 #ifndef PROTO_SKIP_func_15158AD0
-void func_15158AD0(void *);
+void func_15158AD0(struct Game185560Node *);
 #endif
 #ifndef PROTO_SKIP_func_15158AFC
-s32 func_15158AFC(void *);
+s32 func_15158AFC(struct Game185560Node *);
 #endif
 #ifndef PROTO_SKIP_func_15158B3C
 void func_15158B3C(void *, void *, u8);

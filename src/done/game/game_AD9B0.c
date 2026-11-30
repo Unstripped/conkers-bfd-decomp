@@ -12,53 +12,53 @@ extern void *D_800D199C;
 extern u8 D_800D2E60[];
 extern s32 scenePointTable;
 
-void func_15080500(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
-    u8 *temp_v0;
+void func_15080500(struct127 *actor, void *scenePoint, s32 slot, s32 messageId) {
+    u8 *playerData;
 
-    if ((arg0 != 0) && (*(s32 *)arg0 != 0) && (arg0[0x127] != 0xFF)) {
-        if ((arg3 == 0x2B) || (arg3 == 0x2C)) {
-            D_800D1940 = arg3;
-            D_800D199C = arg1;
-            arg3 = 0x2A;
+    if ((actor != 0) && (actor->interaction_state != 0) && (actor->playerIndex != 0xFF)) {
+        if ((messageId == 0x2B) || (messageId == 0x2C)) {
+            D_800D1940 = messageId;
+            D_800D199C = scenePoint;
+            messageId = 0x2A;
         } else {
-            if (func_15080738(arg3) != 0) {
-                D_800D1940 = arg3;
-                if (!(D_800D2E60[arg3 >> 3] & (1 << (arg3 & 7)))) {
-                    arg3 = 0x1A;
+            if (func_15080738(messageId) != 0) {
+                D_800D1940 = messageId;
+                if (!(D_800D2E60[messageId >> 3] & (1 << (messageId & 7)))) {
+                    messageId = 0x1A;
                 }
             }
         }
-        if (arg2 == 0) {
-            temp_v0 = *(u8 **)(arg0 + 0x31C);
-            if (!(temp_v0[0x74] & 0x80)) {
-                temp_v0[0x74] = arg3;
+        if (slot == 0) {
+            playerData = (u8 *)actor->playerData;
+            if (!(playerData[0x74] & 0x80)) {
+                playerData[0x74] = messageId;
             }
         } else {
-            temp_v0 = *(u8 **)(arg0 + 0x31C);
-            if (!(temp_v0[0x75] & 0x80)) {
-                temp_v0[0x75] = arg3;
-                (*(u8 **)(arg0 + 0x31C))[0x7A] =
-                    ((s32)arg1 - scenePointTable) / 52;
+            playerData = (u8 *)actor->playerData;
+            if (!(playerData[0x75] & 0x80)) {
+                playerData[0x75] = messageId;
+                ((u8 *)actor->playerData)[0x7A] =
+                    ((s32)scenePoint - scenePointTable) / 52;
             }
         }
     }
 }
 extern void * D_800CC5EC;
 
-void func_15080620(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg2 != 0) {
-        arg2 |= 0x80;
+void func_15080620(s32 actorIndex, s32 slot, s32 messageId, s32 arg3) {
+    if (messageId != 0) {
+        messageId |= 0x80;
     }
-    if (arg1 == 0) {
-        *(s8 *)((u8 *)*(u8 **)((u8 *)&D_800CC5EC + (arg0 * 0x32C)) + 0x74) = arg2;
+    if (slot == 0) {
+        *(s8 *)((u8 *)*(u8 **)((u8 *)&D_800CC5EC + (actorIndex * 0x32C)) + 0x74) = messageId;
         return;
     }
-    *(s8 *)((u8 *)*(u8 **)((u8 *)&D_800CC5EC + (arg0 * 0x32C)) + 0x75) = arg2;
+    *(s8 *)((u8 *)*(u8 **)((u8 *)&D_800CC5EC + (actorIndex * 0x32C)) + 0x75) = messageId;
 }
 typedef struct GameAD9B0Nested {
     u8 pad0[0x74];
-    u8 field_74;
-    u8 field_75;
+    u8 modeRequest;
+    u8 pointModeRequest;
 } GameAD9B0Nested;
 
 typedef struct GameAD9B0Actor {
@@ -69,36 +69,36 @@ typedef struct GameAD9B0Actor {
 
 extern GameAD9B0Actor actors[];
 
-void func_150806A8(s32 arg0) {
+void func_150806A8(s32 actorIndex) {
     GameAD9B0Actor *actor;
     GameAD9B0Nested *nested;
-    u8 value_74;
-    u8 value_75;
+    u8 request;
+    u8 pointRequest;
 
-    actor = &actors[arg0];
+    actor = &actors[actorIndex];
     nested = actor->nested;
-    value_74 = nested->field_74;
-    if ((value_74 != 0) && !(value_74 & 0x80)) {
-        nested->field_74 = 0;
+    request = nested->modeRequest;
+    if ((request != 0) && !(request & 0x80)) {
+        nested->modeRequest = 0;
     }
     nested = actor->nested;
-    value_75 = nested->field_75;
-    if ((value_75 != 0) && !(value_75 & 0x80)) {
-        nested->field_75 = 0;
+    pointRequest = nested->pointModeRequest;
+    if ((pointRequest != 0) && !(pointRequest & 0x80)) {
+        nested->pointModeRequest = 0;
     }
 }
-void func_15080718(s32 arg0, s32 *arg1, s32 *arg2) {
-    *arg2 = 1 << (arg0 & 7);
-    *arg1 = arg0 >> 3;
+void func_15080718(s32 bit, s32 *byteIndex, s32 *mask) {
+    *mask = 1 << (bit & 7);
+    *byteIndex = bit >> 3;
 }
 extern u8 D_800BE580[];
 
-s32 func_15080738(s32 arg0) {
-    s32 sp1C;
-    s32 sp18;
+s32 func_15080738(s32 messageId) {
+    s32 byteIndex;
+    s32 mask;
 
-    func_15080718(arg0, &sp1C, &sp18);
-    if (D_800BE580[sp1C] & sp18) {
+    func_15080718(messageId, &byteIndex, &mask);
+    if (D_800BE580[byteIndex] & mask) {
         return 1;
     }
     return 0;
@@ -109,21 +109,21 @@ extern u8 D_800D1995;
 extern u16 *D_800D1998;
 
 void func_15080784(void) {
-    s32 value;
+    s32 code;
 
     if (D_800D1998 != 0) {
         if (D_800D1994 != D_800D1995) {
-            value = D_800D1998[D_800D1994];
-            if (value != 0) {
-                func_1001263C(value, 0x7FFF, 0x40);
+            code = D_800D1998[D_800D1994];
+            if (code != 0) {
+                func_1001263C(code, 0x7FFF, 0x40);
             }
             D_800D1994++;
         }
     }
 }
 
-void func_150807F4(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg2 == 0x20) {
+void func_150807F4(s32 arg0, s32 arg1, s32 event) {
+    if (event == 0x20) {
         func_15080784();
     }
 }
@@ -150,9 +150,9 @@ void *func_10003C40(s32, s32, s32, s32);
 void *func_1502B6BC(u32 *, s32, s32 *, s32, ...);
 void *func_1516A7B0(s32, s32, s32, void (*)(s32, s32, s32), void *, s32);
 extern u8 D_800D1941;
-extern s32 D_800D1944;
-extern void *D_800D1948;
-extern s32 D_800D194C;
+extern GameAD9B0TextResource *D_800D1944;
+extern GameAD9B0TextResource *D_800D1948;
+extern u8 *D_800D194C;
 extern void *D_800D1950;
 extern u8 D_800BEAAB, D_800D2E40, D_800D2E68;
 extern GameAD9B0TextDescriptor D_800D1958;
@@ -173,12 +173,12 @@ void func_15080828(s32 arg0) {
     } else {
         prepend = 0;
     }
-    D_800D1944 = (s32)func_1502B6BC(0, 0, 0, 3, 0x1A, D_800BEAAB,
+    D_800D1944 = func_1502B6BC(0, 0, 0, 3, 0x1A, D_800BEAAB,
                                    (u8)D_800D1940);
     if (D_800D1944 != 0) {
         D_800D1994 = 0;
-        D_800D1998 = ((GameAD9B0TextResource *)D_800D1944)->codes;
-        D_800D1995 = ((GameAD9B0TextResource *)D_800D1944)->codeBytes >> 1;
+        D_800D1998 = D_800D1944->codes;
+        D_800D1995 = D_800D1944->codeBytes >> 1;
         if (prepend != 0) {
             s32 length;
             s32 total;
@@ -188,21 +188,21 @@ void func_15080828(s32 arg0) {
             if (D_800D1944 == 0) {
                 return;
             }
-            firstLength = func_10022EEC(((GameAD9B0TextResource *)D_800D1948)->text) + 1;
-            secondLength = func_10022EEC(((GameAD9B0TextResource *)D_800D1944)->text) + 1;
+            firstLength = func_10022EEC(D_800D1948->text) + 1;
+            secondLength = func_10022EEC(D_800D1944->text) + 1;
             length = firstLength + secondLength + 1;
-            D_800D194C = (s32)func_10003C40(length, 1, 0, 0);
-            func_10023A10(((GameAD9B0TextResource *)D_800D1948)->text,
-                         (void *)D_800D194C, firstLength);
-            ((u8 *)D_800D194C)[firstLength - 1] = 0xBD;
-            func_10023A10(((GameAD9B0TextResource *)D_800D1944)->text,
-                         (u8 *)D_800D194C + firstLength, secondLength);
-            codeBytes = ((GameAD9B0TextResource *)D_800D1948)->codeBytes >> 1;
+            D_800D194C = func_10003C40(length, 1, 0, 0);
+            func_10023A10(D_800D1948->text,
+                         D_800D194C, firstLength);
+            D_800D194C[firstLength - 1] = 0xBD;
+            func_10023A10(D_800D1944->text,
+                         D_800D194C + firstLength, secondLength);
+            codeBytes = D_800D1948->codeBytes >> 1;
             total = D_800D1995 + codeBytes;
             D_800D1998 = func_10003C40(total * 2, 1, 0, 0);
-            func_10023A10(((GameAD9B0TextResource *)D_800D1948)->codes,
+            func_10023A10(D_800D1948->codes,
                          D_800D1998, codeBytes * 2);
-            func_10023A10(((GameAD9B0TextResource *)D_800D1944)->codes,
+            func_10023A10(D_800D1944->codes,
                          D_800D1998 + codeBytes, D_800D1995 * 2);
             D_800D1995 = total;
         } else {
@@ -210,9 +210,9 @@ void func_15080828(s32 arg0) {
         }
         D_800D1941 = 1;
         if (prepend != 0) {
-            text = (void *)D_800D194C;
+            text = D_800D194C;
         } else {
-            text = ((GameAD9B0TextResource *)D_800D1944)->text;
+            text = D_800D1944->text;
         }
         D_800D1958.flags = 0x38013;
         if ((prepend != 0 || arg0 != 0 ||
@@ -244,23 +244,20 @@ void func_15080828(s32 arg0) {
 
 void func_10004074(s32);
 void func_151F2D6C(s32, s32);
-extern void *D_800D199C;
-extern u8 D_800D2E60[];
 extern s32 currentLevel;
 
 void func_15080BE8(void) {
     D_800D1941 = 0;
-    func_1516D2E0((void *)D_800D1950);
-    func_10004074(D_800D1944);
-    if ((void *)D_800D1948 != 0) {
+    func_1516D2E0(D_800D1950);
+    func_10004074((s32)D_800D1944);
+    if (D_800D1948 != 0) {
         func_10004074((s32)D_800D1948);
-        func_10004074(D_800D194C);
+        func_10004074((s32)D_800D194C);
         func_10004074((s32)D_800D1998);
         D_800D1948 = 0;
     }
     func_151F2D6C(0, 0x5622);
 }
-void func_15080BE8(void);
 
 void func_15080C64(void) {
     if ((D_800D1941 != 0) && (*(u8 *)((u8 *)D_800D1950 + 0x15) == 0)) {

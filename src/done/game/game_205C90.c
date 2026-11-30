@@ -9,23 +9,22 @@
 extern u8 D_80084060[4];
 extern u8 D_800BE944[4];
 
-s32 func_151D87E0(u8 arg0) {
+s32 func_151D87E0(u8 playerMask) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
-        if (arg0 & (1 << i)) {
-            u8 temp_a0 = D_80084060[i];
-            if (temp_a0 >= 4) {
+        if (playerMask & (1 << i)) {
+            u8 mapped = D_80084060[i];
+            if (mapped >= 4) {
                 return 0;
             }
-            if (D_800BE944[temp_a0] != 0) {
+            if (D_800BE944[mapped] != 0) {
                 return 1;
             }
         }
     }
     return 0;
 }
-s32 func_151D87E0(u8);
 s32 func_15181CC8(s32);
 s32 func_1517EF00(s32);
 void *func_10022EC0(void *, const void *, u32);
@@ -37,14 +36,42 @@ extern u8 D_800BEAC2;
 extern u8 D_800BEAC3;
 extern u8 menuState;
 
-void *func_151D8868(u8 *arg0, s32 arg1, u8 arg2, s32 arg3) {
+/* The 8 bytes callers pass in and the node keeps at +0xE. */
+typedef struct Game205C90Descriptor {
+    u8 flags;
+    u8 pad1;
+    s16 timer;
+    u8 level;
+    u8 playerMask;
+    s8 updateIndex;
+    u8 pad7;
+} Game205C90Descriptor;
+
+/* Distance fade payload that follows the node header. */
+typedef struct Game205C90Fade {
+    Vec3f position;
+    f32 innerRadius;
+    f32 outerRange;
+    f32 falloffScale;
+    u8 viewIndex;
+} Game205C90Fade;
+
+typedef struct Game205C90Node {
+    u8 pad0[0xE];
+    Game205C90Descriptor descriptor;
+    u8 appliedLevel;
+    u8 pad17;
+    Game205C90Fade fade;
+} Game205C90Node;
+
+void *func_151D8868(Game205C90Descriptor *descriptor, s32 extraSize, u8 arg2, s32 row) {
     u8 i;
-    u8 *result;
+    Game205C90Node *node;
 
     if (menuState != 0) {
         return 0;
     }
-    if (func_151D87E0(arg0[5]) == 0) {
+    if (func_151D87E0(descriptor->playerMask) == 0) {
         return 0;
     }
     if (gamePaused != 0 || pauseRequested != 0 || D_800BEAC2 != 0 || D_800BEAC3 != 0) {
@@ -54,126 +81,121 @@ void *func_151D8868(u8 *arg0, s32 arg1, u8 arg2, s32 arg3) {
         u8 slot;
 
         for (slot = 0; slot <= maxPlayerIndex; slot++) {
-            if (arg0[5] & (1 << slot)) {
+            if (descriptor->playerMask & (1 << slot)) {
                 if (func_15181CC8(slot) == 0 || func_1517EF00(slot) != 0) {
                     return 0;
                 }
             }
         }
     }
-    result = func_15167A68(0x3F, arg3, arg1 + 0x18, 1, arg2, 1);
-    if (result == 0) {
+    node = func_15167A68(0x3F, row, extraSize + 0x18, 1, arg2, 1);
+    if (node == 0) {
         return 0;
     }
-    func_10022EC0(result + 0xE, arg0, 8);
+    func_10022EC0(&node->descriptor, descriptor, sizeof(Game205C90Descriptor));
     for (i = 0; i < 4; i++) {
-        if (result[0x13] & (1 << i)) {
-            func_1501C010(i, arg0[4]);
+        if (node->descriptor.playerMask & (1 << i)) {
+            func_1501C010(i, descriptor->level);
         }
     }
-    result[0x16] = arg0[4];
-    return result;
+    node->appliedLevel = descriptor->level;
+    return node;
 }
 void func_1501C17C(u8);
 extern void (*D_8008FCC0[])(void *);
 extern s32 frameTicks;
 
-void func_151D8A24(void *arg0) {
-    s32 sp24;
-    u8 sp23;
+void func_151D8A24(void *node) {
+    s32 pad;
+    u8 expired;
     u8 i;
-    s8 temp_v0;
+    s8 updateIndex;
 
-    sp23 = 0;
-    if (*(u8 *)((u8 *)arg0 + 0xE) & 1) {
-        *(s16 *)((u8 *)arg0 + 0x10) = *(s16 *)((u8 *)arg0 + 0x10) - frameTicks;
-        if (*(s16 *)((u8 *)arg0 + 0x10) < 0) {
-            sp23 = 1;
+    expired = 0;
+    if (*(u8 *)((u8 *)node + 0xE) & 1) {
+        *(s16 *)((u8 *)node + 0x10) = *(s16 *)((u8 *)node + 0x10) - frameTicks;
+        if (*(s16 *)((u8 *)node + 0x10) < 0) {
+            expired = 1;
         }
     }
-    temp_v0 = *(s8 *)((u8 *)arg0 + 0x14);
-    if (temp_v0 != -1) {
-        D_8008FCC0[temp_v0](arg0);
+    updateIndex = *(s8 *)((u8 *)node + 0x14);
+    if (updateIndex != -1) {
+        D_8008FCC0[updateIndex](node);
     }
-    if (*(u8 *)((u8 *)arg0 + 0x12) != *(u8 *)((u8 *)arg0 + 0x16)) {
+    if (*(u8 *)((u8 *)node + 0x12) != *(u8 *)((u8 *)node + 0x16)) {
         for (i = 0; i < 4; i++) {
-            if (*(u8 *)((u8 *)arg0 + 0x13) & (1 << i)) {
+            if (*(u8 *)((u8 *)node + 0x13) & (1 << i)) {
                 func_1501C17C(i);
-                func_1501C010(i, *(u8 *)((u8 *)arg0 + 0x12));
+                func_1501C010(i, *(u8 *)((u8 *)node + 0x12));
             }
         }
-        *(u8 *)((u8 *)arg0 + 0x16) = *(u8 *)((u8 *)arg0 + 0x12);
+        *(u8 *)((u8 *)node + 0x16) = *(u8 *)((u8 *)node + 0x12);
     }
-    if (sp23 != 0) {
-        effectNodeDestroy(arg0);
+    if (expired != 0) {
+        effectNodeDestroy(node);
     }
 }
-/* Call context: func_1501C17C: unique active project prototype */
-void func_1501C17C(u8);
-void func_151D8B24(u8 *);
 
-void func_151D8B24(u8 *arg0) {
+void func_151D8B24(Game205C90Node *node) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
-        if (*(u8 *)((u8 *)arg0 + 0x13) & (1 << i)) {
+        if (node->descriptor.playerMask & (1 << i)) {
             func_1501C17C(i);
         }
     }
 }
-void func_151D8B24(u8 *arg0);
 
-void func_151D8B88(void *arg0) {
-    func_151D8B24(arg0);
-    func_15169804(arg0);
+void func_151D8B88(Game205C90Node *node) {
+    func_151D8B24(node);
+    func_15169804(node);
 }
-void func_151D8BB4(void *arg0) {
-    func_151D8B24(arg0);
-    func_15169824(arg0);
+void func_151D8BB4(Game205C90Node *node) {
+    func_151D8B24(node);
+    func_15169824(node);
 }
 void func_151D8C00(void *, u8 *);
-void func_151D8BE0(s32 arg0) {
-    func_151D8C00((void *)arg0, (u8 *)(arg0 + 0x18));
+void func_151D8BE0(s32 node) {
+    func_151D8C00((void *)node, (u8 *)(node + 0x18));
 }
 s32 func_15144B34(s32);
 
-void func_151D8C00(void *arg0, u8 *arg1) {
+void func_151D8C00(void *node, u8 *fade) {
     f32 delta;
     Vec3f difference;
     f32 distance;
     f32 alpha;
     f32 *origin;
 
-    origin = (f32 *)func_15144B34(arg1[0x18]);
-    difference.x = *(f32 *)(arg1 + 0) - origin[0];
-    difference.y = *(f32 *)(arg1 + 4) - origin[1];
-    difference.z = *(f32 *)(arg1 + 8) - origin[2];
+    origin = (f32 *)func_15144B34(fade[0x18]);
+    difference.x = *(f32 *)(fade) - origin[0];
+    difference.y = *(f32 *)(fade + 4) - origin[1];
+    difference.z = *(f32 *)(fade + 8) - origin[2];
     distance = func_15143E64(&difference.x);
-    if (distance < *(f32 *)(arg1 + 0xC)) {
+    if (distance < *(f32 *)(fade + 0xC)) {
         alpha = 1.0f;
-    } else if ((*(f32 *)(arg1 + 0x10) + *(f32 *)(arg1 + 0xC)) < distance) {
+    } else if ((*(f32 *)(fade + 0x10) + *(f32 *)(fade + 0xC)) < distance) {
         alpha = 0.0f;
     } else {
-        alpha = 1.0f - (*(f32 *)(arg1 + 0x14) * (distance - *(f32 *)(arg1 + 0xC)));
+        alpha = 1.0f - (*(f32 *)(fade + 0x14) * (distance - *(f32 *)(fade + 0xC)));
     }
-    *(s8 *)((u8 *)arg0 + 0x12) = (s8)(u32)(alpha * 8.0f);
+    *(s8 *)((u8 *)node + 0x12) = (s8)(u32)(alpha * 8.0f);
 }
-void func_151D8D5C(void *arg0, s32 arg1, u8 arg2) {
-    if (arg2 == 0x58) {
-        effectNodeDestroy(arg0);
+void func_151D8D5C(void *node, s32 message, u8 type) {
+    if (type == 0x58) {
+        effectNodeDestroy(node);
         return;
     }
-    if (arg2 == 0x47) {
-        effectNodeDestroy(arg0);
+    if (type == 0x47) {
+        effectNodeDestroy(node);
     }
 }
 void effectBroadcastMessage(void *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern u8 D_800AB300;
 
-void func_151D8DB4(s32 arg0, u8 arg1) {
-    effectBroadcastMessage(&D_800AB300, 1, arg0, arg1);
+void func_151D8DB4(s32 message, u8 type) {
+    effectBroadcastMessage(&D_800AB300, 1, message, type);
 }
-void func_151D8DB4(s32 arg0, u8 arg1);
 extern s8 D_800E0A00;
 
 void func_151D8DE8(void) {

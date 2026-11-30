@@ -6,76 +6,115 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_paired_owner_streams.md
  */
 
-s32 func_150C6D90();                                  /* extern */
+struct GameF3BA0Owner;
 
-typedef struct {
-    u8 pad0[4];
-    u8 unk4;
+/* Eased intensity of a spawned particle, kept inside it; the owner refreshes it every frame. */
+typedef struct GameF3BA0State {
+    struct GameF3BA0Owner *owner;
+    u8 refreshed;
+    f32 base;
+    f32 range;
+    f32 current;
+    s16 timer;
+    s16 basePeriod;
+    s16 periodRange;
+    f32 easing;
+} GameF3BA0State;
+
+typedef struct GameF3BA0Particle {
+    u8 pad0[0x18];
+    s32 flags;
+    u8 pad1C[8];
+    s32 level;
+    u8 pad28[0x88];
+    GameF3BA0State state;
+} GameF3BA0Particle;
+
+typedef struct GameF3BA0Ray {
+    struct GameF3BA0Owner *source;
+    u8 refreshed;
     u8 pad5[3];
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
-    u8 pad1A[2];
-    f32 unk1C;
-} GameF3BA0Timer;
+    f32 groundY;
+} GameF3BA0Ray;
 
-void func_150C66F0(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x6C) != 0) {
-        GameF3BA0Timer *timer = (GameF3BA0Timer *)(*(u8 **)((u8 *)arg0 + 0x6C) + 0xB0);
+typedef struct GameF3BA0Spawn {
+    u8 pad0[0x58];
+    GameF3BA0Ray ray;
+} GameF3BA0Spawn;
 
-        timer->unk4 = 1;
+/* The part of an owner node that holds its spawned child: a particle or a ray spawn. */
+typedef struct GameF3BA0OwnerData {
+    u8 pad0[0x14];
+    GameF3BA0Particle *particle;
+    GameF3BA0Spawn *spawn;
+} GameF3BA0OwnerData;
+
+/* Effect node that owns one spawned child. */
+typedef struct GameF3BA0Owner {
+    u8 pad0[0x18];
+    struct127 *actor;
+    u8 pad1C[0x18];
+    f32 groundY;
+    u8 pad38[0x20];
+    GameF3BA0OwnerData data;
+} GameF3BA0Owner;
+
+s32 func_150C6D90(GameF3BA0Owner *);
+
+void func_150C66F0(void *owner) {
+    if (*(s32 *)((u8 *)owner + 0x6C) != 0) {
+        GameF3BA0State *state = &((GameF3BA0Particle *)*(u8 **)((u8 *)owner + 0x6C))->state;
+
+        state->refreshed = 1;
     } else {
-        *(s32 *)((u8 *)arg0 + 0x6C) = func_150C6D90();
+        *(s32 *)((u8 *)owner + 0x6C) = func_150C6D90(owner);
     }
 }
 
 f32 randomUnitFloat();                                /* extern */
 extern s32 frameTicks;
 
-s8 func_150C673C(u8 *arg0) {
-    s8 var_a2;
-    GameF3BA0Timer *timer;
+s8 func_150C673C(GameF3BA0Particle *particle) {
+    s8 refreshed;
+    GameF3BA0State *state;
 
-    var_a2 = 1;
-    timer = (GameF3BA0Timer *)(arg0 + 0xB0);
-    if (timer->unk4 == 0) {
-        var_a2 = 0;
+    refreshed = 1;
+    state = &particle->state;
+    if (state->refreshed == 0) {
+        refreshed = 0;
     }
-    timer->unk4 = 0;
-    timer->unk14 = timer->unk14 - frameTicks;
-    if (timer->unk14 < 0) {
-        timer->unk14 = timer->unk16 + (randomU32() % (u32) (timer->unk18 + 1));
-        timer->unk10 = timer->unk8 + (timer->unkC * randomUnitFloat());
+    state->refreshed = 0;
+    state->timer = state->timer - frameTicks;
+    if (state->timer < 0) {
+        state->timer = state->basePeriod + (randomU32() % (u32) (state->periodRange + 1));
+        state->current = state->base + (state->range * randomUnitFloat());
     }
-    *(s32 *)(arg0 + 0x24) += (s32) ((timer->unk10 - (f32) *(s32 *)(arg0 + 0x24)) * timer->unk1C);
-    return var_a2;
+    particle->level += (s32) ((state->current - (f32) particle->level) * state->easing);
+    return refreshed;
 }
 
-s32 func_150C682C(void *arg0) {
-    u8 (*temp_v0)[0x58];
+s32 func_150C682C(GameF3BA0Particle *particle) {
+    GameF3BA0OwnerData *data;
 
-    temp_v0 = *(void **)((u8 *) arg0 + 0xB0);
-    *(s32 *)((++temp_v0)[0] + 0x14) = 0;
-    *(void **)((u8 *) arg0 + 0xB0) = 0;
-    *(s32 *)((u8 *) arg0 + 0x18) |= 2;
-    func_1513F6C0(arg0, 0, 0);
+    data = &particle->state.owner->data;
+    data->particle = 0;
+    particle->state.owner = 0;
+    particle->flags |= 2;
+    func_1513F6C0(particle, 0, 0);
     return 0;
 }
 s32 func_150C68C4(void *, void *);
 
-void func_150C6870(void *arg0) {
-    s32 temp_a2;
+void func_150C6870(void *owner) {
+    s32 actor;
 
-    temp_a2 = *(s32 *)((u8 *)arg0 + 0x18);
-    if (*(volatile s32 *)((u8 *)arg0 + 0x70) != 0) {
-        GameF3BA0Timer *timer = (GameF3BA0Timer *)(*(u8 **)((u8 *)arg0 + 0x70) + 0x58);
+    actor = *(s32 *)((u8 *)owner + 0x18);
+    if (*(s32 *)((u8 *)owner + 0x70) != 0) {
+        GameF3BA0Ray *ray = &((GameF3BA0Spawn *)*(u8 **)((u8 *)owner + 0x70))->ray;
 
-        timer->unk4 = 1;
+        ray->refreshed = 1;
     } else {
-        *(s32 *)((u8 *)arg0 + 0x70) = func_150C68C4((void *)temp_a2, arg0);
+        *(s32 *)((u8 *)owner + 0x70) = func_150C68C4((void *)actor, owner);
     }
 }
 extern f32 D_800A0450;
@@ -104,37 +143,30 @@ typedef struct GameF3BA0SpawnPacket {
     u8 field_2D;
 } GameF3BA0SpawnPacket;
 
-typedef struct GameF3BA0RayPacket {
-    void *source;
-    u8 flag;
-    u8 pad_11[3];
-    f32 result;
-} GameF3BA0RayPacket;
-
-s32 func_150C68C4(void *arg0, void *arg1) {
+s32 func_150C68C4(void *actor, void *owner) {
     GameF3BA0SpawnPacket packet;
-    GameF3BA0RayPacket ray;
-    void *spawned;
+    GameF3BA0Ray ray;
+    GameF3BA0Spawn *spawned;
 
     {
         f32 coordinates[3];
 
-        ray.source = arg1;
-        ray.flag = 1;
-        coordinates[0] = *(f32 *)((u8 *)arg0 + 0x14);
-        coordinates[1] = *(f32 *)((u8 *)arg0 + 0x18) + D_800A0450;
-        coordinates[2] = *(f32 *)((u8 *)arg0 + 0x1C);
-        if (func_15045800(coordinates, 0, *(f32 *)((u8 *)arg0 + 0x18) - 100.0f,
-                          (u8 *)arg1 + 0x34) != 0) {
-            ray.result = *(f32 *)((u8 *)arg1 + 0x34);
+        ray.source = owner;
+        ray.refreshed = 1;
+        coordinates[0] = *(f32 *)((u8 *)actor + 0x14);
+        coordinates[1] = *(f32 *)((u8 *)actor + 0x18) + D_800A0450;
+        coordinates[2] = *(f32 *)((u8 *)actor + 0x1C);
+        if (func_15045800(coordinates, 0, *(f32 *)((u8 *)actor + 0x18) - 100.0f,
+                          (u8 *)owner + 0x34) != 0) {
+            ray.groundY = *(f32 *)((u8 *)owner + 0x34);
         } else {
-            ray.result = *(f32 *)((u8 *)arg0 + 0x18) + D_800A0454;
+            ray.groundY = *(f32 *)((u8 *)actor + 0x18) + D_800A0454;
         }
     }
     packet.field_0 = 0;
     packet.field_4 = 0;
-    packet.field_8 = *(u8 *)((u8 *)arg0 + 0x3B);
-    packet.owner = arg0;
+    packet.field_8 = *(u8 *)((u8 *)actor + 0x3B);
+    packet.owner = actor;
     packet.field_10 = 0;
     packet.field_14 = 0.0f;
     packet.field_18 = 0.0f;
@@ -148,7 +180,7 @@ s32 func_150C68C4(void *arg0, void *arg1) {
     packet.field_2D = 3;
     spawned = func_1513418C(&packet, 0xC, 0xFF, 0);
     if (spawned != 0) {
-        func_10022EC0((u8 *)spawned + 0x58, &ray, 0xC);
+        func_10022EC0(&spawned->ray, &ray, sizeof(GameF3BA0Ray));
     }
     return (s32)spawned;
 }
@@ -180,8 +212,8 @@ void *func_151303BC(s32, u8, s32);
 extern f32 D_800A045C, D_800A0460, D_800A0464, D_800A0468;
 extern f32 D_800A046C, D_800A0470, D_800A0474, D_800A0478;
 
-void func_150C6A08(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
-                  f32 arg4, f32 arg5, void *arg6) {
+void func_150C6A08(f32 x, f32 y, f32 z, f32 directionX,
+                  f32 arg4, f32 directionZ, void *source) {
     GameF3BA0Burst burst;
     void *spawned;
     GameF3BA0BurstMotion motion;
@@ -206,24 +238,24 @@ void func_150C6A08(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     burst.field61 = 5;
     burst.field62 = 4;
     burst.field63 = -1;
-    burst.x = arg0;
-    burst.y = arg1;
+    burst.x = x;
+    burst.y = y;
     burst.zero3C = 0.0f;
     burst.zero40 = 0.0f;
     burst.zero44 = 0.0f;
     burst.duration = 30;
     burst.period = 8;
-    burst.z = arg2;
-    motion.sourceScale = *(f32 *)((u8 *)arg6 + 0x60);
+    burst.z = z;
+    motion.sourceScale = *(f32 *)((u8 *)source + 0x60);
     motion.speed = 4.0f;
     motion.damping = 0.25f;
     motion.mode0 = 0;
     motion.mode1 = 0;
     motion.mode2 = 0;
     motion.mode3 = 0;
-    burst.vx = -arg3 * 0.2f;
+    burst.vx = -directionX * 0.2f;
     burst.vy = 0.0f;
-    burst.vz = -arg5 * 0.2f;
+    burst.vz = -directionZ * 0.2f;
     if (randomU32() & 1) burst.mode |= 0x40;
     if (randomU32() & 1) burst.mode |= 0x80;
     burst.lifetime = randomU32() % 51U + 106;
@@ -241,31 +273,31 @@ void func_150C6A08(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     spawned = func_151303BC((s32)&burst, 2, 0x28);
     if (spawned != NULL) func_10022EC0((u8 *)spawned + 0xA8, &motion, 0x28);
 }
-s32 func_150C6D1C(void *arg0) {
-    s32 var_v1;
+s32 func_150C6D1C(GameF3BA0Spawn *spawn) {
+    s32 refreshed;
 
-    var_v1 = 1;
-    if (*(u8 *)((u8 *)arg0 + 0x5C) == 0) {
-        var_v1 = 0;
+    refreshed = 1;
+    if (spawn->ray.refreshed == 0) {
+        refreshed = 0;
     }
-    *(u8 *)((u8 *)arg0 + 0x5C) = 0U;
-    return var_v1;
+    spawn->ray.refreshed = 0U;
+    return refreshed;
 }
 
-void func_150C6D40(u8 *arg0) {
-    u8 *temp_v0;
+void func_150C6D40(GameF3BA0Spawn *spawn) {
+    GameF3BA0OwnerData *data;
 
-    temp_v0 = *(u8 **)(arg0 + 0x58) + 0x58;
-    *(s32 *)(temp_v0 + 0x18) = 0;
-    func_151346EC(arg0);
+    data = &spawn->ray.source->data;
+    data->spawn = 0;
+    func_151346EC(spawn);
 }
 
-void func_150C6D68(u8 *arg0) {
-    u8 *temp_v0;
+void func_150C6D68(GameF3BA0Spawn *spawn) {
+    GameF3BA0OwnerData *data;
 
-    temp_v0 = *(u8 **)(arg0 + 0x58) + 0x58;
-    *(s32 *)(temp_v0 + 0x18) = 0;
-    func_1513470C(arg0);
+    data = &spawn->ray.source->data;
+    data->spawn = 0;
+    func_1513470C(spawn);
 }
 typedef struct GameF3BA0Vector {
     f32 coordinates[3];
@@ -292,47 +324,35 @@ typedef struct GameF3BA0ParticleDescriptor {
     s16 field24;
 } GameF3BA0ParticleDescriptor;
 
-typedef struct GameF3BA0ParticleState {
-    void *owner;
-    u8 request;
-    f32 base;
-    f32 range;
-    f32 current;
-    s16 timer;
-    s16 basePeriod;
-    s16 periodRange;
-    f32 interpolation;
-} GameF3BA0ParticleState;
-
 void matrixTransformOffset(f32 *, f32 *, s32);
 u8 func_151D8E20(void);
 extern GameF3BA0Vector D_800887E0;
 extern u8 D_800AB414[][3];
 
-s32 func_150C6D90(void *arg0) {
-    void *result;
+s32 func_150C6D90(GameF3BA0Owner *owner) {
+    GameF3BA0Particle *result;
     GameF3BA0Vector position;
-    void *actor;
+    struct127 *actor;
 
     result = 0;
-    actor = *(void **)((u8 *)arg0 + 0x18);
-    if (*(s32 *)((u8 *)actor + 0x1D4)) {
+    actor = owner->actor;
+    if (actor->matrices) {
         GameF3BA0Vector anchor = D_800887E0;
 
         matrixTransformOffset(anchor.coordinates, position.coordinates,
-                      *(s32 *)((u8 *)actor + 0x1D4));
+                      (s32)actor->matrices);
     } else {
-        position.coordinates[0] = *(f32 *)((u8 *)actor + 0x14);
-        position.coordinates[1] = *(f32 *)((u8 *)actor + 0x18);
-        position.coordinates[2] = *(f32 *)((u8 *)actor + 0x1C);
+        position.coordinates[0] = actor->x_position;
+        position.coordinates[1] = actor->y_position;
+        position.coordinates[2] = actor->z_position;
     }
     {
     GameF3BA0Vector query;
     GameF3BA0ParticleDescriptor descriptor;
-    GameF3BA0ParticleState state;
+    GameF3BA0State state;
     f32 scale;
     u8 color;
-    void *particle;
+    GameF3BA0Particle *particle;
     u32 secondRandom;
     u32 firstRandom;
 
@@ -340,19 +360,19 @@ s32 func_150C6D90(void *arg0) {
     query.coordinates[1] = position.coordinates[1] + 200.0f;
     query.coordinates[2] = position.coordinates[2];
     if (func_15045800(query.coordinates, 0, position.coordinates[1] - 200.0f,
-                      (u8 *)arg0 + 0x34) != 0) {
+                      &owner->groundY) != 0) {
         color = func_151D8E20();
-        query.coordinates[1] = *(f32 *)((u8 *)arg0 + 0x34);
+        query.coordinates[1] = owner->groundY;
         scale = randomUnitFloat() * 100.0f + 200.0f;
-        state.owner = arg0;
-        state.request = 1;
+        state.owner = owner;
+        state.refreshed = 1;
         state.base = 26214.4f;
         state.range = 32768.0f;
         state.current = 0.0f;
         state.timer = 0;
         state.basePeriod = 10;
         state.periodRange = 10;
-        state.interpolation = 0.231f;
+        state.easing = 0.231f;
         descriptor.fieldC = (s32)(state.base + state.range * 0.5f);
         descriptor.field6 = 0x38;
         descriptor.field0 = 0x20300;
@@ -369,14 +389,14 @@ s32 func_150C6D90(void *arg0) {
         descriptor.field17 = 6;
         firstRandom = randomU32();
         secondRandom = randomU32();
-        particle = func_1513C73C((s32)&descriptor, 9, 3, (s32)((u8 *)arg0 + 0x38),
+        particle = func_1513C73C((s32)&descriptor, 9, 3, (s32)((u8 *)owner + 0x38),
                                  query.coordinates[0], query.coordinates[1], query.coordinates[2],
                                  scale, scale, (u8)(firstRandom & 0xFF),
                                  (u8)(((randomU32() & 1) * 2) + (secondRandom & 1)),
-                                 0x20, *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
+                                 0x20, *(u8 *)((u8 *)owner + 0xC), *(u8 *)((u8 *)owner + 1));
         result = particle;
         if (particle != 0) {
-            func_10022EC0((u8 *)particle + 0xB0, &state, 0x20);
+            func_10022EC0(&particle->state, &state, sizeof(GameF3BA0State));
         }
     }
     }
