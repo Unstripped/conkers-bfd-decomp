@@ -2,7 +2,6 @@
 #ifndef PROTO_GAME_GAME_AC030_H
 #define PROTO_GAME_GAME_AC030_H
 #include "types.h"
-struct GameAC030RootState;
 #ifndef PROTO_SKIP_func_1507EB80
 void func_1507EB80(u8 *, s32 *, u8);
 #endif
@@ -34,21 +33,21 @@ s32 func_1507F454(void);
 s32 func_1507F4C0(s32);
 #endif
 #ifndef PROTO_SKIP_func_1507F54C
-void func_1507F54C(u8 *);
+void func_1507F54C(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1507F640
 void func_1507F640(void);
 #endif
 #ifndef PROTO_SKIP_func_1507FC2C
-void func_1507FC2C(void *);
+void func_1507FC2C(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1507FEA0
-void func_1507FEA0(struct GameAC030RootState *);
+void func_1507FEA0(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1507FF94
-void func_1507FF94(void *);
+void func_1507FF94(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1507FFD8
-s32 func_1507FFD8(void *);
+s32 func_1507FFD8(struct127 *);
 #endif
 #endif
