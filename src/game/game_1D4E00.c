@@ -20,34 +20,6 @@
 void *func_10022EC0(void *, const void *, u32);
 void func_100226F0(void *, s32, void *, s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151A7950 CURRENT (445) */
-void *func_151A7950(u8 *arg0, s32 arg1, u8 arg2, s32 arg3) {
-    u8 *result;
-    u8 *data;
-
-    result = func_15167A68(0x2D, arg3,
-                           *(s16 *)(arg0 + 2) * 0x18U + arg1 + 0x80,
-                           1, arg2, 1);
-    if (result == 0) {
-        return 0;
-    }
-    func_10022EC0(result + 0x10, arg0, 0x50);
-    data = result + 0x80;
-    *(u8 **)(result + 0x64) = data;
-    *(f32 *)(result + 0x68) = 0.0f;
-    *(u8 **)(result + 0x60) = *(u8 **)(result + 0x64) +
-                              *(s16 *)(arg0 + 2) * 0x18;
-    *(f32 *)*(u8 **)(result + 0x64) = 0.0f;
-    *(f32 *)(*(u8 **)(result + 0x64) + 4) = 0.0f;
-    *(f32 *)(*(u8 **)(result + 0x64) + 8) = 0.0f;
-    *(f32 *)(*(u8 **)(result + 0x64) + *(s16 *)(arg0 + 2) * 0x18 - 0x18) = 0.0f;
-    *(f32 *)(*(u8 **)(result + 0x64) + *(s16 *)(arg0 + 2) * 0x18 - 0x14) = 0.0f;
-    *(f32 *)(*(u8 **)(result + 0x64) + *(s16 *)(arg0 + 2) * 0x18 - 0x10) = 1.0f;
-    func_100226F0(result + 0x6C, 0x10, data, 0x18);
-    *(s32 *)(result + 0x7C) = (*(s16 *)(result + 0x12) << 6) + 0x140;
-    return result;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_151A7950 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1D4E00/func_151A7950.s")
 typedef struct {
     u8 pad0[0x64];
@@ -380,24 +352,20 @@ typedef struct {
 extern f32 D_800A8DE0;
 void *func_151A7950(u8 *, s32, u8, s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151A8624 CURRENT (1828) */
-void *func_151A8624(u8 *arg0, Vec3f *arg1, s32 arg2, s32 arg3,
+void *func_151A8624(u8 *arg0, Vec3f *arg1, u8 arg2, s16 arg3,
                    f32 arg4, f32 arg5, Game1D4E00Colour *arg6, f32 arg7,
-                   Vec3f *arg8, s32 arg9, s32 arg10, s32 arg11,
-                   s32 arg12, s32 arg13, s32 arg14) {
+                   Vec3f *arg8, u8 arg9, u8 arg10, s8 arg11,
+                   s32 arg12, u8 arg13, s32 arg14) {
     void *result;
     Game1D4E00Descriptor descriptor;
     Game1D4E00OwnerData owner;
-    u8 mode;
+    u8 timed;
 
-    arg2 = (u8)arg2;
-    arg3 = (s16)arg3;
-    mode = arg9;
     if (arg0 == 0) {
         return 0;
     }
-    if (mode >= 2) {
-        mode = 0;
+    if (arg9 >= 2) {
+        arg9 = 0;
     }
     owner.position = *arg1;
     owner.style = arg2;
@@ -421,14 +389,15 @@ void *func_151A8624(u8 *arg0, Vec3f *arg1, s32 arg2, s32 arg3,
     descriptor.field04 = arg4;
     descriptor.field08 = arg5;
     if (arg3 == -1) {
-        descriptor.timed = 0;
+        timed = 0;
     } else {
-        descriptor.timed = 1;
+        timed = 1;
     }
+    descriptor.timed = timed;
     descriptor.field10 = D_800A8DE0;
     descriptor.colour = *arg6;
     descriptor.field18 = arg7;
-    if (mode != 0 && mode == 1) {
+    if (arg9 != 0 && arg9 == 1) { // ORIG: both arms store 1 (sb at 0x151A8764 and 0x151A876C)
         descriptor.mode = 1;
     } else {
         descriptor.mode = 1;
@@ -443,8 +412,8 @@ void *func_151A8624(u8 *arg0, Vec3f *arg1, s32 arg2, s32 arg3,
     descriptor.field20[7] = 0.0f;
     descriptor.field20[8] = 0.0f;
     descriptor.field20[9] = 0.0f;
-    descriptor.field4C = 2;
     descriptor.type = arg11;
+    descriptor.field4C = 2;
     descriptor.field48 = 1.0f;
     result = func_151A7950((u8 *)&descriptor, arg12 + 0x28, arg13, arg14);
     if (result != 0) {
@@ -452,8 +421,6 @@ void *func_151A8624(u8 *arg0, Vec3f *arg1, s32 arg2, s32 arg3,
     }
     return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151A8624 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1D4E00/func_151A8624.s")
 typedef struct Game1D4E00Owner {
     s32 active;
     u8 type;
