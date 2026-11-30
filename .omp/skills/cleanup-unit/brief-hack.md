@@ -94,7 +94,8 @@ Start state (`uv run tools/quality.py status --func <FUNC>` at the base):
   an empty `else` it keeps), replace `// FAKE: ...` with `// ORIG: <what the target does at 0x..>`
   and record `<base key> diagnose fixed quirks=... note="ORIG: ..."`.
 - A `warning` site whose fix needs another file's prototype: `retype blocked` naming that owner
-  file and the exact prototype change; never a silencing cast.
+  file and the exact prototype change; never a silencing cast. A punned-cast site blocked the same
+  way records `diagnose blocked` (`record` takes `retype` only on warning keys).
 - Before keeping regalloc hacks: a named pointer local for a repeated `p->a->b` load (Q0601),
   removing coupled steers together (Q0602), an inner `switch` for a reused selector (Q0600), a
   callee's real return width (Q0486), a compare operand swap after a field rewrite (Q0604), bare
