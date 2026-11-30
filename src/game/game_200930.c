@@ -31,30 +31,324 @@ s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 void func_15145974(void *, f32 *, f32 *);
 s32 func_15145C90(s32);
 
-void func_15152B38(void *, u8, s32);
 extern u8 D_1000EC24[];
 extern s32 maxPlayerIndex;
-extern f32 D_800AB188;
-extern f32 D_800AB18C;
-extern f32 D_800AB190;
-extern f32 D_800AB194;
-extern f32 D_800AB198;
-extern f32 D_800AB19C;
-extern f32 D_800AB1A0;
-extern f32 D_800AB1A4;
-extern f32 D_800AB1A8;
-extern f32 D_800AB1AC;
-extern f32 D_800AB1B0;
-extern f32 D_800AB1B4;
-extern f32 D_800AB1B8;
-extern f32 D_800AB1BC;
-extern f32 D_800AB1C0;
-extern f32 D_800AB1C4;
-extern f32 D_800AB1C8;
 extern u8 D_800DCA20;
 extern f32 D_800DCA24;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_200930/func_151D3480.s")
+typedef struct D5H2Surface {
+    s16 words[9];
+} D5H2Surface;
+
+/* Spawn descriptor handed to func_15152B38 (0x74 bytes). */
+typedef struct D5H2Emitter {
+    s32 field00;
+    s32 field04;
+    Vec3f position;
+    f32 field14;
+    f32 field18;
+    f32 field1C;
+    f32 field20;
+    f32 field24;
+    f32 field28;
+    s16 field2C;
+    s16 field2E;
+    s16 field30;
+    s16 field32;
+    s32 field34;
+    s32 field38;
+    s16 field3C;
+    s16 field3E;
+    s16 field40;
+    u8 field42;
+    u8 field43;
+    u8 field44;
+    u8 field45;
+    u8 field46;
+    u8 field47;
+    u8 field48;
+    u8 field49;
+    u8 field4A;
+    u8 field4B;
+    u8 field4C;
+    u8 field4D;
+    u8 field4E;
+    u8 field4F;
+    u8 field50;
+    u8 field51;
+    u8 field52;
+    u8 field53;
+    u8 field54;
+    u8 field55;
+    u8 field56;
+    u8 field57;
+    u8 field58;
+    u8 pad59[0x3];
+    s32 field5C;
+    s32 field60;
+    s16 field64;
+    s16 field66;
+    s16 field68;
+    s8 field6A;
+    u8 pad6B[0x1];
+    f32 field6C;
+    s8 field70;
+    s8 field71;
+    s8 field72;
+    s8 field73;
+} D5H2Emitter;
+
+/* Packet for func_15132A4C: Game200930TransformPacket's layout, with Vec3f members. */
+typedef struct D5H2ImpactPacket {
+    f32 field00;
+    f32 field04;
+    f32 field08;
+    f32 field0C;
+    Vec3f rotation;
+    Vec3f scale;
+    Vec3f position;
+    Vec3f velocity;
+    Vec3f field40;
+    f32 field4C;
+    s32 field50;
+    s16 field54;
+    s16 field56;
+    u8 field58;
+    u8 pad59[3];
+    s32 field5C;
+    u8 field60;
+    u8 field61;
+    u8 field62;
+    u8 field63;
+    u8 field64;
+    u8 field65;
+    u8 field66;
+    u8 field67;
+    u8 field68;
+    u8 pad69;
+    u8 field6A;
+    u8 pad6B;
+    void *owner;
+    u8 owner_type;
+    u8 pad71;
+    s16 field72;
+    s16 field74;
+} D5H2ImpactPacket;
+
+/* Copied into the spawned effect at +0x170. */
+typedef struct D5H2Motion {
+    s16 timer;
+    u8 pad2[2];
+    f32 angle;
+    f32 rate;
+    f32 amplitude;
+} D5H2Motion;
+
+void func_151D3480(Vec3f *arg0, f32 *arg1, void *arg2, u8 arg3, u8 arg4, s32 arg5) {
+    Vec3f position;
+    D5H2Surface surface;
+    u8 hasHit;
+    s32 hitObject;
+    u8 hitValid;
+    s32 effectId;
+    s32 scatter;
+    void *hitSurface;
+    f32 hitValue;
+    s32 sound;
+    D5H2Emitter emitter;
+    void *effect;
+    D5H2ImpactPacket packet;
+    Vec3f normal;
+    f32 length;
+    f32 unused;
+    f32 speed;
+    D5H2Motion motion;
+
+    if (arg3 >= 6) {
+        return;
+    }
+    switch (arg3) {
+    case 4:
+        effectId = 0xC;
+        break;
+    case 2:
+        effectId = 0x57;
+        break;
+    case 3:
+        effectId = 0x58;
+        break;
+    case 0:
+        effectId = 0x34;
+        break;
+    case 1:
+        effectId = 0x4D;
+        break;
+    case 5:
+    default:
+        effectId = 0;
+        break;
+    }
+    if (arg2 == 0) {
+        s32 hit;
+
+        hit = func_150AC9C0(arg0->x - arg1[0], arg0->y - arg1[1], arg0->z - arg1[2], arg1[0], arg1[1], arg1[2],
+                            &hitSurface, &surface.words[0], &position.x, &position.y, &position.z, &hitValue,
+                            &hitObject, 0, 0);
+        if (hit != 0) {
+            hasHit = 1;
+        } else {
+            hasHit = 0;
+            hitObject = -1;
+        }
+    } else {
+        hitObject = -1;
+        position = *arg0;
+        surface = *(D5H2Surface *)arg2;
+        hasHit = 1;
+    }
+    hitValid = func_15145C90(hitObject);
+    if ((randomU32() & 1) || (hitValid == 0)) {
+        scatter = 1;
+    } else {
+        scatter = 0;
+    }
+    if (arg3 == 1) {
+        if (scatter != 0) {
+            sound = (randomU32() % 3U) + 0x459;
+            if (maxPlayerIndex == 0) {
+                func_1000FA64((u16)sound, (s16)(s32)arg0->x, (s16)(s32)arg0->y, (s16)(s32)arg0->z, 0x4000, 0x4B0,
+                              0x320, D_1000EC24, 0x28, 0, 0, 0);
+                sound = 0x106;
+            }
+        } else {
+            sound = 0xB0;
+        }
+        func_10010E78(0, sound, 0x6590U, (s32)(s16)((randomU32() % 500U) - 0xFA), 0, 0, (s32)arg0->x,
+                      (s32)arg0->y, (s32)arg0->z, 0x1F4, 0x320);
+    }
+    if (randomUnitFloat() < D_800DCA24) {
+        void func_15152B38(void *, u8, s32);
+
+        emitter.field00 = 5 >> D_800DCA20;
+        emitter.field04 = 4 >> D_800DCA20;
+        emitter.position = *arg0;
+        emitter.field14 = 8.25f;
+        emitter.field18 = 5.8599997f;
+        emitter.field1C = 0.0f;
+        emitter.field20 = 0.0f;
+        emitter.field24 = 7.0f;
+        emitter.field28 = 16.0f;
+        emitter.field2C = 0;
+        emitter.field2E = 0xFF;
+        emitter.field30 = -0x3D;
+        emitter.field32 = 0x50;
+        emitter.field34 = 3;
+        emitter.field38 = 1;
+        emitter.field3C = 0xC;
+        emitter.field3E = 0xA;
+        emitter.field40 = 1;
+        emitter.field42 = 4;
+        emitter.field43 = 2;
+        emitter.field44 = 3;
+        emitter.field45 = 0xFF;
+        emitter.field46 = 0xFF;
+        emitter.field47 = 0xFF;
+        emitter.field48 = 0xFF;
+        emitter.field49 = 0;
+        emitter.field4A = 0;
+        emitter.field4B = 0;
+        emitter.field4C = 0;
+        emitter.field4D = 0xFF;
+        emitter.field4E = 0xFF;
+        emitter.field4F = 0xFF;
+        emitter.field50 = 0xFF;
+        emitter.field51 = 0;
+        emitter.field52 = 0;
+        emitter.field53 = 0;
+        emitter.field54 = 0;
+        emitter.field55 = 0xFF;
+        emitter.field56 = 0;
+        emitter.field57 = 1;
+        emitter.field58 = 0x24;
+        emitter.field5C = 0x200005;
+        emitter.field60 = 0x60600;
+        emitter.field64 = 0xA;
+        emitter.field66 = 0x19;
+        emitter.field68 = 1;
+        emitter.field6A = 0;
+        emitter.field6C = 1.0f;
+        emitter.field70 = -1;
+        emitter.field71 = 0;
+        emitter.field72 = -1;
+        emitter.field73 = -1;
+        func_15152B38(&emitter, arg4, arg5);
+    }
+    if ((effectId != 0) && (maxPlayerIndex < 2)) {
+        packet.position = *arg0;
+        func_15145974(arg1, &packet.rotation.y, &packet.rotation.x);
+        packet.field00 = 1.0f;
+        packet.field04 = 1.0f;
+        packet.field0C = 0.65f;
+        packet.field08 = 0.65f;
+        packet.rotation.z = 0.0f;
+        packet.scale.x = 1.0f;
+        packet.scale.y = 1.0f;
+        packet.scale.z = 1.0f;
+        packet.field56 = effectId;
+        packet.field58 = 0;
+        packet.field5C = 0;
+        packet.field60 = 0xFF;
+        packet.field62 = 0;
+        packet.field63 = 0;
+        packet.field64 = 0;
+        packet.field65 = 0;
+        packet.field66 = 0;
+        packet.field67 = 0;
+        packet.field68 = 2;
+        packet.field6A = 0;
+        packet.owner = 0;
+        packet.owner_type = 0;
+        packet.field72 = 0xC;
+        packet.field74 = 0x15;
+        if (scatter != 0) {
+            if (vec3Normalize(arg1, &normal.x, &length, &unused) != 0) {
+                speed = (randomUnitFloat() * 12.0f) + 3.0f;
+                packet.field54 = (randomU32() % 11U) + 0x1E;
+                packet.velocity.x = -normal.x * speed;
+                packet.velocity.y = -normal.y * speed;
+                packet.velocity.z = -normal.z * speed;
+                packet.field40.x = ((randomUnitFloat() * 203280.0f) + -101640.0f) * 0.0001f;
+                packet.field40.y = ((randomUnitFloat() * 203280.0f) + -101640.0f) * 0.0001f;
+                packet.field40.z = ((randomUnitFloat() * 203280.0f) + -101640.0f) * 0.0001f;
+                packet.field4C = ((randomUnitFloat() * 449.0f) + -744.0f) * 0.001f;
+                packet.field50 = 0x39E8;
+                packet.field61 = 8;
+                func_15132A4C(&packet, 3, 0xFF, 0, arg4, arg5);
+            }
+        } else {
+            motion.timer = (randomU32() & 0xF) + 0x14;
+            motion.angle = 0.0f;
+            motion.rate = ((randomUnitFloat() * 10000.0f) + 10000.0f) * 0.0001f;
+            motion.amplitude = ((randomUnitFloat() * 21000.0f) + 4000.0f) * 0.0001f;
+            packet.field54 = 0x12C;
+            packet.velocity.x = 0.0f;
+            packet.velocity.y = 0.0f;
+            packet.velocity.z = 0.0f;
+            packet.field40 = packet.rotation;
+            packet.field50 = 0x3980;
+            packet.field61 = 0xC;
+            packet.field4C = 0.0f;
+            effect = func_15132A4C(&packet, 3, 0xFF, 0x10, arg4, arg5);
+            if (effect != 0) {
+                func_10022EC0((u8 *)effect + 0x170, &motion, sizeof(motion));
+            }
+        }
+    }
+    if ((hasHit != 0) && (hitValid != 0)) {
+        func_15102920((randomUnitFloat() * 20.0f) + 15.0f, 0xFF, &surface.words[0], &position.x, 0x12C, 1, 1, 0,
+                      arg4, arg5);
+    }
+}
 
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);

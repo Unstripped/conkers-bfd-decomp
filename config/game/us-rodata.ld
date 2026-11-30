@@ -239,6 +239,7 @@ SECTIONS
     .game_rodata_2062d0_0 0x800AB470 (INFO) : SUBALIGN(4) { *game_2062D0.o(.rodata.2062d0_0) }
     .game_rodata_2062d0_10 0x800AB480 (INFO) : SUBALIGN(4) { *game_2062D0.o(.rodata.2062d0_10) }
     .game_rodata_2062d0_28 0x800AB49C (INFO) : SUBALIGN(4) { *game_2062D0.o(.rodata.2062d0_28) }
+    .game_rodata_2062d0_2c 0x800AB4B4 (INFO) : SUBALIGN(4) { *game_2062D0.o(.rodata.2062d0_2c) }
     /* ROM-verified constants: docs/evidence/data-layout/game_360a0_float_constants.md. */
     .game_rodata_360a0 0x80095B40 (INFO) : SUBALIGN(4)
     {
@@ -472,8 +473,10 @@ SECTIONS
         *game_1DBD40.o(.rodata)
     }
     /* ROM-verified constants: docs/evidence/data-layout/game_200930_float_constants.md. */
-    .game_rodata_200930_0 0x800AB1D4 (INFO) : SUBALIGN(4) { *game_200930.o(.rodata.200930_0) }
-    .game_rodata_200930_44 0x800AB21C (INFO) : SUBALIGN(4) { *game_200930.o(.rodata.200930_44) }
+    .game_rodata_200930_0 0x800AB170 (INFO) : SUBALIGN(4) { *game_200930.o(.rodata.200930_0) }
+    .game_rodata_200930_18 0x800AB188 (INFO) : SUBALIGN(4) { *game_200930.o(.rodata.200930_18) }
+    .game_rodata_200930_5c 0x800AB1D4 (INFO) : SUBALIGN(4) { *game_200930.o(.rodata.200930_5c) }
+    .game_rodata_200930_a0 0x800AB21C (INFO) : SUBALIGN(4) { *game_200930.o(.rodata.200930_a0) }
     /* ROM-verified constants: docs/evidence/data-layout/game_12ccf0_float_constants.md. */
     .game_rodata_12ccf0 0x800A2170 (INFO) : SUBALIGN(4)
     {
@@ -800,7 +803,9 @@ __game_rodata_111670_4_base = ADDR(.game_rodata_111670_4) - 0x4;
 __game_rodata_114b80_0_base = ADDR(.game_rodata_114b80_0);
 __game_rodata_114b80_4_base = ADDR(.game_rodata_114b80_4) - 0x4;
 __game_rodata_200930_0_base = ADDR(.game_rodata_200930_0);
-__game_rodata_200930_44_base = ADDR(.game_rodata_200930_44) - 0x44;
+__game_rodata_200930_18_base = ADDR(.game_rodata_200930_18) - 0x18;
+__game_rodata_200930_5c_base = ADDR(.game_rodata_200930_5c) - 0x5C;
+__game_rodata_200930_a0_base = ADDR(.game_rodata_200930_a0) - 0xA0;
 __game_rodata_dc6b0_0_base = ADDR(.game_rodata_dc6b0_0);
 __game_rodata_dc6b0_18_base = ADDR(.game_rodata_dc6b0_18) - 0x18;
 __game_rodata_1a20a0_0_base = ADDR(.game_rodata_1a20a0_0);
@@ -818,6 +823,7 @@ __game_rodata_characterflamethrower_48_base = ADDR(.game_rodata_characterflameth
 __game_rodata_2062d0_0_base = ADDR(.game_rodata_2062d0_0);
 __game_rodata_2062d0_10_base = ADDR(.game_rodata_2062d0_10) - 0x10;
 __game_rodata_2062d0_28_base = ADDR(.game_rodata_2062d0_28) - 0x28;
+__game_rodata_2062d0_2c_base = ADDR(.game_rodata_2062d0_2c) - 0x2C;
 __game_rodata_1d6e80_0_base = ADDR(.game_rodata_1d6e80_0);
 __game_rodata_1d6e80_c_base = ADDR(.game_rodata_1d6e80_c) - 0xC;
 __game_rodata_f3ba0_0_base = ADDR(.game_rodata_f3ba0_0);
@@ -1139,6 +1145,7 @@ __game_rodata_71820_payload_size = 0xC;
 ASSERT(SIZEOF(.game_rodata_2062d0_0) == 0x10, "game_2062D0 func_151DA08C literal extent changed")
 ASSERT(SIZEOF(.game_rodata_2062d0_10) == 0x18, "game_2062D0 func_151DA368 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_2062d0_28) == 0x4, "game_2062D0 effect literal extent changed")
+ASSERT(SIZEOF(.game_rodata_2062d0_2c) == 0xC, "game_2062D0 func_151DB5D0 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_360a0) == 0x20, "game_360A0 descriptor literal extent changed")
 __game_rodata_360a0_payload_size = 0x18;
 ASSERT(SIZEOF(.game_rodata_36680) == 0x40, "game_36680 table extent changed")
@@ -1246,9 +1253,13 @@ __game_rodata_123d40_payload_size = 0xC;
 ASSERT(SIZEOF(.game_rodata_1dbd40) == 0x10,
        "game_1DBD40 emission literal extent changed")
 __game_rodata_1dbd40_payload_size = 0xC;
-ASSERT(SIZEOF(.game_rodata_200930_0) == 0x44,
+ASSERT(SIZEOF(.game_rodata_200930_0) == 0x18,
+       "game_200930 func_151D3480 jump table extent changed")
+ASSERT(SIZEOF(.game_rodata_200930_18) == 0x44,
+       "game_200930 func_151D3480 literal extent changed")
+ASSERT(SIZEOF(.game_rodata_200930_5c) == 0x44,
        "game_200930 func_151D4408/func_151D4794 literal extent changed")
-ASSERT(SIZEOF(.game_rodata_200930_44) == 0x2C,
+ASSERT(SIZEOF(.game_rodata_200930_a0) == 0x2C,
        "game_200930 effect literal extent changed")
 ASSERT(SIZEOF(.game_rodata_12ccf0) == 0x30,
        "game_12CCF0 sparkle literal extent changed")
