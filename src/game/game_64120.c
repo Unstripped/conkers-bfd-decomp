@@ -54,14 +54,25 @@ typedef struct Game64120Output {
 } Game64120Output;
 
 typedef struct Game64120Record {
-    u8 pad0[0x18];
+    s32 active;
+    u8 kind;
+    u8 pad5[0xF];
+    f32 posX;
     f32 y;
-    u8 pad1C[0x158];
+    f32 posZ;
+    u8 pad20[0x154];
     f32 x;
     f32 z;
-    u8 pad17C[0x58];
+    u8 pad17C[0x28];
+    s16 aimX;
+    u8 pad1A6[2];
+    s16 aimZ;
+    s16 aimY;
+    u8 pad1AC[0x28];
     Game64120Output *output;
-    u8 pad1D8[0x14C];
+    u8 pad1D8[0x120];
+    u16 flags;
+    u8 pad2FA[0x2A];
     Game64120InitBlock *block324;
     u8 pad328[4];
 } Game64120Record;
@@ -86,7 +97,7 @@ void func_15036C70(Game64120InitState *arg0) {
 }
 void func_150379DC(f32 *, s32, s32, s32, f32, s32, s32);
 void func_15038620(s32, s32, f32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_800C35EA;
+extern u8 D_800C35EA[];
 extern f32 D_800C3FE8[3];
 extern void *currentActor;
 extern u8 currentActorIndex;
@@ -105,7 +116,7 @@ void func_15036CE8(void) {
     record = &actors[currentActorIndex];
     block = record->block324;
     if (block != 0) {
-        switch (record->pad0[4]) {
+        switch (record->kind) {
         case 0x3B:
         case 0x75:
         case 0x80:
@@ -127,7 +138,7 @@ void func_15036CE8(void) {
             }
             break;
         }
-        if (D_800C35EA == 1 && D_800C3FFA == 0) {
+        if (D_800C35EA[0] == 1 && D_800C3FFA == 0) {
             D_800C3FFA = 1;
             return;
         }
@@ -165,8 +176,11 @@ void func_15036CE8(void) {
 void func_1503B708(void *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
 extern f32 D_80098360;
 extern f32 D_80098628;
-struct Game64120Entry;
-extern struct Game64120Entry D_80098068[];
+typedef struct Game64120Entry {
+    u8 data[0x18];
+} Game64120Entry;
+
+extern Game64120Entry D_80098068[];
 extern u8 multiplayerActive;
 
 void func_15036F34(void) {
@@ -202,7 +216,7 @@ void func_15036F34(void) {
     yOffset = 0.0f;
     l = 0;
     probe = D_80098360;
-    switch (actors[currentActorIndex].pad0[4]) {
+    switch (actors[currentActorIndex].kind) {
     case 130:
         a = 0xC;
         b = 1;
@@ -611,7 +625,7 @@ s32 func_15037880(s32 arg0, f32 *arg1) {
         return 1;
     }
     if (temp_t8 == 2) {
-        if (temp_v0->pad0[5] == 4) {
+        if (temp_v0->pad5[0] == 4) {
             temp_fv0 = *(f32 *)((u8 *)temp_v0 + 0x14) - (f32)D_800C3FF4[0];
             temp_fv1 = *(f32 *)((u8 *)temp_v0 + 0x1C) - (f32)D_800C3FF4[2];
             if (D_8009862C < ((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1))) {
@@ -630,11 +644,10 @@ s32 func_15037880(s32 arg0, f32 *arg1) {
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_64120/func_150379DC.s")
 s32 actorJointPointWithinAngle(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
-extern u8 D_800CC40B[];
 
-s32 func_150380C0(f32 *output, s32 arg1, s32 arg2, s32 ownerIndex, f32 arg4,
-                   s32 preferredType, f32 *bestDistance, s32 arg7,
-                   s32 arg8, s32 arg9, s32 arg10) {
+s32 func_150380C0(f32 *output, s32 originJoint, s32 facingJoint, s32 ownerIndex, f32 maxAngle,
+                   s32 preferredType, f32 *bestDistance, s32 ignoreAngle,
+                   s32 arg8, s32 unlimitedRange, s32 forwardAxis) {
     s32 index;
     f32 distance;
     f32 dx;
@@ -650,57 +663,57 @@ s32 func_150380C0(f32 *output, s32 arg1, s32 arg2, s32 ownerIndex, f32 arg4,
     found = -1;
     includeSameType = 1;
     excludedType = -1;
-    if (D_800C35EA == 1 || *((u8 *)&D_800C35EA + 1) == 1) {
+    if (D_800C35EA[0] == 1 || D_800C35EA[1] == 1) {
         output[0] = -99999.0f;
         output[1] = -99999.0f;
         output[2] = -99999.0f;
         return 0;
     }
     ownerLink = ownerIndex + 1;
-    type = actors[ownerIndex].pad0[4];
+    type = actors[ownerIndex].kind;
     if (type == 5 || type == 0xAD || type == 0xAE || type == 0xAF) {
         includeSameType = 0;
     }
     if (type == 0x2D) {
         excludedType = 0x2C;
     }
-    if (arg9 == 0) {
+    if (unlimitedRange == 0) {
         radius = (f32)(actors[ownerIndex].pad1D8[0x65] * 8);
         radius = radius * radius;
     } else {
         radius = 1600000000.0f;
     }
     for (index = 0; index != 0x19; index++) {
-        if (*(s32 *)&actors[index] == 0) {
+        if (actors[index].active == 0) {
             continue;
         }
-        if (actors[index].pad0[4] == 0xFF) {
+        if (actors[index].kind == 0xFF) {
             continue;
         }
         if (index == ownerIndex) {
             continue;
         }
-        if (ownerLink == actors[index].pad1C[0x49]) {
+        if (ownerLink == actors[index].pad20[0x45]) {
             continue;
         }
-        if (index + 1 == actors[ownerIndex].pad1C[0x49]) {
+        if (index + 1 == actors[ownerIndex].pad20[0x45]) {
             continue;
         }
-        if (includeSameType == 0 && type == actors[index].pad0[4]) {
+        if (includeSameType == 0 && type == actors[index].kind) {
             continue;
         }
-        if (excludedType == actors[index].pad0[4]) {
+        if (excludedType == actors[index].kind) {
             continue;
         }
-        if ((arg8 != 0 || (*(u16 *)((u8 *)&actors[ownerIndex] + 0x2F8) & 7) == 4) &&
-            actors[index].pad1C[0x10B] == 0xFF) {
+        if ((arg8 != 0 || (actors[ownerIndex].flags & 7) == 4) &&
+            actors[index].pad20[0x107] == 0xFF) {
             continue;
         }
-        if ((*(u16 *)((u8 *)&actors[ownerIndex] + 0x2F8) & 7) == 5 && actors[index].pad1C[0x10B] != 0xFF) {
+        if ((actors[ownerIndex].flags & 7) == 5 && actors[index].pad20[0x107] != 0xFF) {
             continue;
         }
-        dx = *(f32 *)((u8 *)&actors[ownerIndex] + 0x14) - *(f32 *)((u8 *)&actors[index] + 0x14);
-        dz = *(f32 *)((u8 *)&actors[ownerIndex] + 0x1C) - *(f32 *)((u8 *)&actors[index] + 0x1C);
+        dx = actors[ownerIndex].posX - actors[index].posX;
+        dz = actors[ownerIndex].posZ - actors[index].posZ;
         dy = actors[ownerIndex].y - actors[index].y;
         dx *= dx;
         dz *= dz;
@@ -711,22 +724,22 @@ s32 func_150380C0(f32 *output, s32 arg1, s32 arg2, s32 ownerIndex, f32 arg4,
             distance = 0.0f;
         }
         if ((distance < radius && distance < *bestDistance) ||
-            preferredType == actors[index].pad0[4]) {
-            if (actorJointPointWithinAngle(ownerIndex, arg1, arg2,
-                              (f32)*(s16 *)((u8 *)&actors[index] + 0x1A4),
-                              (f32)*(s16 *)((u8 *)&actors[index] + 0x1AA),
-                              (f32)*(s16 *)((u8 *)&actors[index] + 0x1A8),
-                              output, arg4, arg7, arg10) != 0) {
+            preferredType == actors[index].kind) {
+            if (actorJointPointWithinAngle(ownerIndex, originJoint, facingJoint,
+                              actors[index].aimX,
+                              actors[index].aimY,
+                              actors[index].aimZ,
+                              output, maxAngle, ignoreAngle, forwardAxis) != 0) {
                 *bestDistance = distance;
                 found = index;
-                if (preferredType == actors[index].pad0[4]) {
+                if (preferredType == actors[index].kind) {
                     break;
                 }
             }
         }
     }
     if (found != -1) {
-        return D_800CC40B[found * sizeof(Game64120Record)] + 1;
+        return actors[found].pad20[0x11B] + 1;
     }
     output[0] = -99999.0f;
     output[1] = -99999.0f;
@@ -777,12 +790,6 @@ void func_15038468(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5)
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_64120/func_15038620.s")
-typedef struct Game64120Entry {
-    u8 data[0x18];
-} Game64120Entry;
-
-extern Game64120Entry D_80098068[];
-
 Game64120Entry *func_15039A54(s32 arg0, s32 arg1) {
     return &D_80098068[arg1];
 }
@@ -1130,7 +1137,7 @@ void func_1503A678(void) {
     s32 pad; // FAKE
 
     record = &actors[currentActorIndex];
-    if (record->pad0[4] != 0x22) {
+    if (record->kind != 0x22) {
         return;
     }
     factor = (u32)record->pad1D8[0x32];
