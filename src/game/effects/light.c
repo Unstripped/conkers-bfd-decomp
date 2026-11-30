@@ -1198,7 +1198,7 @@ s32 func_1000E770(s32 *, s32 *, ...);
 s32 func_151EF610(void);
 
 s32 func_151630F4(void *effect) {
-    s32 sound[4]; // FAKE: 4-word array stays memory-resident; its two dead stores below reproduce the sp+0x20/0x24 homes and frame 0x30
+    s32 sound[4]; // ORIG: 4-word record at sp+0x20..0x2F that fills the 0x30 frame (addiu sp,sp,-0x30 at 0x151630F4); only the two stores below write it
     Light62FACPayload *state;
     u8 *light;
 
@@ -1207,8 +1207,8 @@ s32 func_151630F4(void *effect) {
     if (light[9] == 1) {
         return 1;
     }
-    *(s8 *)(light + 0x2F) = (u32)state->field_0;
-    { // FAKE: nested scope with a local = as1 block barrier before the decay loop (Q1647)
+    light[0x2F] = (u32)state->field_0;
+    {
         s32 ticks;
 
         for (ticks = frameTicks; ticks != 0; ticks--) {
@@ -1226,8 +1226,8 @@ s32 func_151630F4(void *effect) {
 
                 pitch = func_151EF610() % 1200 + state->field_14 * 800 - 2400;
                 volume = 60 - state->field_14 * 10;
-                sound[0] = volume; // FAKE: dead store, keeps the sp+0x20 home
-                sound[1] = pitch; // FAKE: dead store, keeps the sp+0x24 home
+                sound[0] = volume; // ORIG: target stores volume to the record (sw a2,0x20(sp) at 0x15163360), never reloaded; the call takes a2
+                sound[1] = pitch; // ORIG: target stores pitch to the record (sw a3,0x24(sp) at 0x15163364), never reloaded; the call takes a3
                 func_1000E770(0, 0, volume, pitch);
             }
             state->field_14--;
