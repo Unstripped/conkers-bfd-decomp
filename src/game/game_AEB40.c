@@ -76,10 +76,10 @@ typedef struct {
     Vec3fAEB40 start;
     Vec3fAEB40 end;
     s16 surface[9];
-    s16 field_56;
-    s8 field_58;
-    s8 type;
-    s8 field_5A;
+    u16 field_56;
+    u8 field_58;
+    u8 type;
+    u8 field_5A;
     u8 pad5B;
     u8 *field_5C;
     s32 field_60;
@@ -272,7 +272,239 @@ void func_15081E0C(GameAEB40State *arg0, u16 arg1, u8 arg2) {
         }
     }
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_AEB40/func_15081E78.s")
+extern s32 currentLevel;
+
+typedef struct D5A3Nested {
+    u8 pad0[0x1AA];
+    s16 hits;
+    u8 pad1AC;
+    u8 alerted;
+} D5A3Nested;
+
+typedef struct D5A3Actor {
+    u8 pad0[4];
+    u8 model;
+    u8 pad5[0xFF];
+    u8 field_104;
+    u8 pad105[0x1F];
+    u8 field_124;
+    u8 field_125;
+    u8 pad126[0x26];
+    f32 field_14C;
+    f32 field_150;
+    u8 pad154[0x76];
+    u8 field_1CA;
+    u8 pad1CB[0x121];
+    s32 field_2EC;
+    u8 pad2F0[0x2C];
+    D5A3Nested *nested;
+} D5A3Actor;
+
+typedef struct D5A3Spawn {
+    u8 pad0[0x14];
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 pad20[0x20];
+    f32 yaw;
+    u8 pad44[0x74];
+    f32 pitch;
+    u8 padBC[8];
+    f32 roll;
+    u8 padC8[0x84];
+    f32 field_14C;
+    f32 field_150;
+    u8 pad154[0x1D8];
+} D5A3Spawn;
+
+void func_150D728C(void *, void *, void *, u8, s32);
+s32 func_150EB484(void *, void *, void *);
+void func_15104608(f32, f32, f32, s32);
+void func_1506AC8C(void *, s32, s32);
+void func_151D3480(void *, void *, void *, u8, u8, s32);
+void func_15145974(void *, f32 *, f32 *);
+void func_150B5C38(void *, s32, s32);
+void func_150B6754(u8, s32);
+void func_1507DE4C(void *);
+void func_15060A9C(s32, void *);
+void func_15138C80(void *, u8, s32);
+void actorPlaySound(s32, void *);
+void func_15137610(void *, void *, void *, void *, u8, s32);
+void func_150D7120(void *, u8, s32);
+s32 func_1505D024(void *, s32, u16, s32);
+extern u8 D_80099AC4[];
+extern f32 D_8009CC28;
+
+s32 func_15081E78(D5A3Actor *arg0, HitAEB40 *arg1, u32 arg2) {
+    s32 sound;
+    f32 yaw;
+    f32 pitch;
+    u8 doEffect;
+    D5A3Actor *other;
+    s32 effect;
+    s32 noFlinch;
+    s32 far;
+
+    doEffect = 1;
+    if (arg0->nested != NULL) {
+        arg0->nested->hits++;
+    }
+    if (arg1->type == 0) {
+        return 0;
+    }
+    if (arg1->type == 1) {
+        s32 sfx;
+
+        switch (arg2) {
+            case 18:
+                sfx = 4;
+                break;
+            case 6:
+                sfx = 0;
+                break;
+            case 2:
+                sfx = 1;
+                break;
+            case 7:
+                sfx = 5;
+                break;
+            case 11:
+                sfx = 3;
+                break;
+            case 12:
+                sfx = 2;
+                break;
+            case 13:
+                sfx = -1;
+                func_150D728C(arg1->surface, &arg1->hit, &arg1->end, 0xFF, 1);
+                break;
+            case 5:
+                if (currentLevel == 14) {
+                    f32 out[3];
+                    f32 front[3];
+                    f32 back[3];
+
+                    front[0] = arg1->hit.x + arg1->end.x * 5.0f;
+                    front[1] = arg1->hit.y + arg1->end.y * 5.0f;
+                    front[2] = arg1->hit.z + arg1->end.z * 5.0f;
+                    back[0] = arg1->hit.x - arg1->end.x * 5.0f;
+                    back[1] = arg1->hit.y - arg1->end.y * 5.0f;
+                    back[2] = arg1->hit.z - arg1->end.z * 5.0f;
+                    func_150EB484(front, back, out);
+                }
+                /* fallthrough */
+            case 9:
+            case 10:
+                sfx = -1;
+                func_15104608(arg1->hit.x, arg1->hit.y, arg1->hit.z, arg0->field_124);
+                func_1506AC8C(arg0, 2, 0);
+                break;
+            default:
+                sfx = 5;
+                break;
+        }
+        if (sfx != -1) {
+            func_151D3480(&arg1->hit, &arg1->end, arg1->surface, sfx, 0xFF, 1);
+        }
+        return 1;
+    }
+    other = (D5A3Actor *)arg1->actor;
+    if (arg2 == 5 || arg2 == 9 || arg2 == 10) {
+        func_1506AC8C(arg0, 3, 0);
+    }
+    if (other->field_1CA == 0) {
+        noFlinch = 1;
+    } else {
+        noFlinch = 0;
+    }
+    if ((other->field_125 != 0 || other->field_104 != 0) && noFlinch == 0) {
+        return 2;
+    }
+    far = 0;
+    sound = D_80099AC4[arg2];
+    if (arg2 == 7 && currentLevel == 0x2B) {
+        sound = 0x27;
+    }
+    func_15145974(&arg1->end, &yaw, &pitch);
+    if (arg1->type == 2) {
+        if (other->model == 0x94) {
+            doEffect = 0;
+            func_150B5C38(&arg1->hit, 0xFF, 1);
+            func_150B6754(0xFF, 1);
+        }
+    } else if (arg1->type == 3) {
+        if (multiplayerActive == 0 && (other->model == 0x9F || other->model == 0xA0) && 1000.0f < arg1->dist) {
+            far = 1;
+        }
+        if (arg1->field_58 == 10 && (other->nested == NULL || other->nested->alerted == 0) && far == 0) {
+            if (arg2 != 2 && arg2 != 18 && arg2 != 11 && arg2 != 12) {
+                func_1507DE4C(other);
+                if (other->nested != NULL) {
+                    other->nested->alerted = 1;
+                }
+                if (other->model == 0x80 && arg1->field_5A == 0 && arg1->normal.y < arg1->hit.y - 5.5f) {
+                    func_15060A9C((randomU32() & 7) + 0x2E3, other);
+                }
+                func_15138C80(other, 0xFF, 1);
+                sound = 0x20;
+                if ((other->model == 0x9F || other->model == 0xA0) && other->field_2EC != 0) {
+                    sound = 0x3D;
+                }
+                actorPlaySound(0xAA, other);
+            } else {
+                actorPlaySound(0x107, other);
+            }
+            if (arg2 != 11 && arg2 != 12 && other->field_1CA != 0) {
+                other->field_1CA = 1;
+            }
+        } else if (other->model == 0x9F || other->model == 0xA0) {
+            func_15081E0C((GameAEB40State *)other, arg1->field_58, far);
+        }
+        switch (arg2) {
+            case 2:
+                effect = 0x2A;
+                break;
+            case 18:
+                effect = 0x22;
+                break;
+            case 12:
+                effect = 0x6B;
+                break;
+            case 11:
+                effect = 0x6D;
+                break;
+            default:
+                effect = 0;
+                break;
+        }
+        if (effect != 0 && other->field_1CA < 2) {
+            D5A3Spawn spawn;
+
+            spawn.x = arg1->hit.x;
+            spawn.y = arg1->hit.y;
+            spawn.z = arg1->hit.z;
+            spawn.pitch = pitch;
+            spawn.yaw = yaw + 180.0f;
+            spawn.roll = 0.0f;
+            spawn.field_14C = other->field_14C;
+            spawn.field_150 = other->field_150;
+            func_150335C8(&spawn, other, effect, arg1->field_56, 1, 0);
+            if (arg1->field_58 == 10) {
+                sound = 0x20;
+            }
+        }
+    }
+    if (doEffect) {
+        func_15137610(arg1->actor, &arg1->hit, &arg1->point, &arg1->end, 0xFF, 1);
+    }
+    if (arg2 == 13) {
+        func_150D7120(&arg1->hit, 0xFF, 1);
+    }
+    if (noFlinch == 0) {
+        func_1505D024(other, sound | 0x80000, (yaw - 90.0f) * D_8009CC28, ((u8 *)arg0 - actors) / 0x32C);
+    }
+    return 2;
+}
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
 s32 func_15082A44(void *, s32, s32, s32, s32);
 extern s8 playerActorCount;
@@ -429,8 +661,6 @@ void func_1508295C(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern s32 currentLevel;
-
 void func_150829D8(GameAEB40State *arg0) {
     arg0->flags_F8 &= 0xF7FFFFFD;
     arg0->flags_F8 |= 4;
@@ -456,7 +686,379 @@ void func_150829D8(GameAEB40State *arg0) {
         }
     }
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_AEB40/func_15082A44.s")
+typedef struct D5A3Descriptor {
+    u16 flags;
+    u8 pad2;
+    u8 state;
+    u8 model;
+    u8 pad5;
+    s16 x;
+    s16 y;
+    s16 z;
+    u8 angle;
+    u8 field_D;
+    u8 field_E;
+    u8 field_F;
+    u8 field_10;
+    u8 field_11;
+    u8 pad12;
+    u8 field_13;
+    s16 field_14;
+    u8 pad16[2];
+    u32 flags_18;
+    u8 field_1C;
+    u8 field_1D;
+    u8 pad1E[2];
+    f32 field_20;
+    f32 field_24;
+    u8 field_28;
+    u8 actionList;
+    u8 pad2A[4];
+    u8 field_2E;
+    u8 pad2F;
+} D5A3Descriptor;
+
+typedef struct D5A3SpawnNested {
+    u8 pad0[0x84];
+    u8 field_84;
+    u8 pad85[0x115];
+    s8 field_19A;
+    u8 pad19B[0x14];
+    u8 field_1AF;
+    s8 field_1B0;
+    u8 pad1B1[7];
+    f32 field_1B8;
+} D5A3SpawnNested;
+
+typedef struct D5A3Extra {
+    f32 field_0;
+    f32 field_4;
+    u8 field_8;
+    u8 field_9;
+} D5A3Extra;
+
+typedef struct D5A3SpawnActor {
+    s32 state;
+    u8 model;
+    u8 field_5;
+    u8 pad6[0xE];
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 pad20[4];
+    f32 field_24;
+    u8 pad28[4];
+    f32 oldX;
+    f32 oldY;
+    f32 oldZ;
+    s16 field_38;
+    u8 pad3A;
+    u8 field_3B;
+    u8 pad3C[4];
+    f32 yaw;
+    u8 pad44[0x22];
+    u8 field_66;
+    u8 pad67;
+    u8 field_68;
+    u8 pad69[0xD];
+    u16 field_76;
+    u16 field_78;
+    u16 field_7A;
+    u8 pad7C[0x14];
+    s16 field_90;
+    s16 field_92;
+    u8 pad94[0x1E];
+    s16 field_B2;
+    u8 padB4[0x44];
+    u32 flags;
+    u8 padFC[0x2B];
+    u8 field_127;
+    u8 field_128;
+    u8 pad129[0x16];
+    u8 field_13F;
+    u8 field_140;
+    u8 pad141[3];
+    void *descriptor;
+    u8 pad148[4];
+    f32 field_14C;
+    f32 field_150;
+    f32 field_154;
+    f32 field_158;
+    u8 pad15C[0x6E];
+    u8 field_1CA;
+    u8 pad1CB;
+    f32 field_1CC;
+    u8 field_1D0;
+    u8 pad1D1[0xC];
+    u8 field_1DD;
+    u8 field_1DE;
+    u8 field_1DF;
+    u8 field_1E0;
+    u8 field_1E1;
+    u8 field_1E2;
+    u8 pad1E3;
+    u8 field_1E4;
+    u8 field_1E5;
+    u8 field_1E6;
+    u8 pad1E7[0x15];
+    u8 field_1FC;
+    u8 pad1FD[0x12];
+    u8 field_20F;
+    u8 field_210;
+    u8 field_211;
+    u8 field_212;
+    u8 pad213[0xE];
+    s8 field_221;
+    u8 pad222[2];
+    s16 field_224;
+    u8 pad226[0xC];
+    u8 field_232;
+    u8 pad233[9];
+    u8 field_23C;
+    u8 field_23D;
+    u8 field_23E;
+    u8 pad23F[7];
+    u8 field_246;
+    u8 field_247;
+    u8 field_248;
+    u8 pad249[0x17];
+    D5A3Extra *field_260;
+    u8 pad264[0x24];
+    u8 field_288;
+    u8 pad289[0x3B];
+    u8 *field_2C4;
+    u8 pad2C8;
+    u8 field_2C9;
+    u8 pad2CA[0x4A];
+    s32 field_314;
+    u8 pad318[4];
+    D5A3SpawnNested *nested;
+    u8 pad320[0xC];
+} D5A3SpawnActor;
+
+void actorResetSlot(void *);
+u8 *actorAllocateSlot(void);
+void func_15084488(u8 *spawnRecord, s32 arg1, s32 arg2);
+void *func_10003C40(s32, s32, s32, s32);
+void func_1506160C(u8 *, u8, u8, u8, u8);
+s32 func_151E5F64(s32);
+void func_150839B8(void *actor, s32 modelIndex, void *spawnRecord);
+void func_150837D4(s32 arg0, s32 arg1, s32 arg2);
+s32 func_150838EC(u8 *arg0, s32 arg1, s32 arg2, f32 arg3);
+s32 func_1503DA9C(u8 *, s32, s32, s32);
+s32 actorStartActionList(s32, s32, f32, s32);
+s32 func_150859AC(s16, s16);
+struct GameAEB40CommandState;
+void func_15083384(struct GameAEB40CommandState *arg0, s32 arg1);
+void func_150832AC(u8 *arg0);
+s32 func_15084CB0(s32 arg0);
+s32 func_1514D15C(struct127 *);
+s32 func_150849A0(void *actor);
+void func_15084C30(void *arg0);
+extern s8 D_8008FE44[];
+extern s8 D_800D2130;
+extern s16 D_800D2132;
+extern u8 D_800C67F0;
+extern u8 D_80038080;
+extern u8 D_800A7230[];
+extern u8 D_800D2040[];
+
+s32 func_15082A44(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 model;
+    D5A3SpawnActor *actor;
+    s32 index;
+
+    if (D_800D210C[arg1] & ~0x80) {
+        return 0;
+    }
+    model = ((D5A3Descriptor *)arg0)->model;
+    if (arg4 != 0) {
+        actor = &((D5A3SpawnActor *)actors)[arg4 - 1];
+        actorResetSlot(actor);
+    } else if (arg1 != -1 && arg1 < playerActorCount) {
+        actor = &((D5A3SpawnActor *)actors)[arg1];
+        actorResetSlot(actor);
+    } else {
+        actor = (D5A3SpawnActor *)actorAllocateSlot();
+    }
+    index = actor - (D5A3SpawnActor *)actors;
+    if (index == 25) {
+        return 0;
+    }
+    if (arg1 != -1) {
+        if (((D5A3Descriptor *)arg0)->flags & 0x21) {
+            D_800D210C[arg1] = index + 1;
+        } else {
+            D_800D210C[arg1] = index + 0x81;
+        }
+        actor->field_13F = arg1;
+        if (arg1 < playerActorCount) {
+            actor->field_127 = arg1;
+        } else {
+            actor->field_127 = 0xFF;
+        }
+    }
+    actor->descriptor = arg0;
+    func_15084488(arg0, actor->field_13F, arg3);
+    if (index < playerActorCount || model == 0x98 || model == 0x28) {
+        actor->nested = func_10003C40(0x1C0, 1, 0, 0);
+        func_100226F0(actor->nested, 0x1C0);
+        actor->nested->field_1B8 = 5.0f;
+    }
+    actor->field_3B = ((D5A3Descriptor *)arg0)->field_28;
+    actor->field_1D0 = 2;
+    actor->field_14C = ((D5A3Descriptor *)arg0)->field_20;
+    actor->field_150 = ((D5A3Descriptor *)arg0)->field_24;
+    actor->field_154 = ((D5A3Descriptor *)arg0)->field_20;
+    actor->field_158 = ((D5A3Descriptor *)arg0)->field_24;
+    actor->state = ((D5A3Descriptor *)arg0)->state;
+    actor->x = ((D5A3Descriptor *)arg0)->x;
+    actor->y = ((D5A3Descriptor *)arg0)->y;
+    actor->z = ((D5A3Descriptor *)arg0)->z;
+    actor->field_212 = 0xFF;
+    actor->field_20F = 0xFF;
+    actor->field_210 = 0xFF;
+    actor->field_211 = 0xFF;
+    actor->field_128 = 0xFF;
+    actor->oldX = actor->x;
+    actor->oldY = actor->y;
+    actor->field_1CC = actor->y;
+    actor->oldZ = actor->z;
+    if ((((D5A3Descriptor *)arg0)->flags & 6) || (((D5A3Descriptor *)arg0)->flags & 4) || (((D5A3Descriptor *)arg0)->flags & 2)) {
+        func_1506160C((u8 *)actor, 4, 0, 0, 0);
+    }
+    actor->field_232 = ((D5A3Descriptor *)arg0)->field_D;
+    if (arg1 < playerActorCount && D_8008FE44[arg1] == -2) {
+        actor->nested->field_84 = 1;
+        actor->field_232 = 1;
+    }
+    {
+        s32 count;
+        s32 i;
+        s32 found;
+        s32 kind;
+        D5A3Extra *extra;
+        s32 n;
+        s32 mode;
+
+        if (actor->field_127 != 0xFF) {
+            actor->field_128 = func_151E5F64(actor->field_127);
+            actor->nested->field_19A = D_800D2130;
+            actor->nested->field_1AF = 0x40;
+            actor->nested->field_1B0 = -1;
+        }
+        actor->field_1CA = ((D5A3Descriptor *)arg0)->field_E & 0xF;
+        actor->field_1E5 = ((D5A3Descriptor *)arg0)->field_F;
+        actor->field_1E6 = actor->field_1E5;
+        actor->field_221 = 1;
+        actor->field_23C = ((D5A3Descriptor *)arg0)->field_1C;
+        actor->field_23D = ((D5A3Descriptor *)arg0)->field_1D;
+        actor->field_76 = ((D5A3Descriptor *)arg0)->angle << 8;
+        actor->field_7A = actor->field_76;
+        actor->field_78 = actor->field_76;
+        actor->yaw = (actor->field_76 + 0x4000) * 0.0054931640625f;
+        actor->field_140 = arg2;
+        actor->field_24 = 6.0f;
+        actor->flags = ((D5A3Descriptor *)arg0)->flags_18;
+        if (actor->flags & 0x200000) {
+            actor->field_224 = actor->y;
+        }
+        if (actor->flags & 0x10000000) {
+            actor->field_38 = actor->y - 500.0f;
+        }
+        if (actor->flags & 0x800000) {
+            D_800C67F0 = 1;
+        }
+        actor->field_1E4 = ((D5A3Descriptor *)arg0)->field_11;
+        actor->field_66 = ((D5A3Descriptor *)arg0)->field_10;
+        actor->field_1DD = 0x78;
+        actor->field_1DE = 0x78;
+        actor->field_1DF = 0x78;
+        actor->field_1E0 = 0xFF;
+        actor->field_1E1 = 0xFF;
+        actor->field_1E2 = 0xFF;
+        actor->field_23E = 4;
+        actor->field_246 = 1;
+        actor->field_247 = 0x64;
+        actor->field_248 = 0x64;
+        actor->field_1FC |= 2;
+        func_150839B8(actor, model, arg0);
+        kind = ((D5A3Descriptor *)arg0)->field_13;
+        n = kind & 0x7F;
+        kind &= 0x80;
+        actor->field_92 = (kind << 8) | n;
+        actor->field_90 = ((D5A3Descriptor *)arg0)->field_14;
+        func_150837D4(index, model, 1);
+        if (model != 0xFF) {
+            func_150838EC((u8 *)actor, 0, 0, 1.0f);
+        } else {
+            actor->field_5 = 3;
+        }
+        if (actor->flags & 0x4000) {
+            func_1503DA9C((u8 *)actor, actor->model, 0, 0);
+        }
+        if (((D5A3Descriptor *)arg0)->actionList) {
+            actorStartActionList((s32)actor, ((D5A3Descriptor *)arg0)->actionList, 1.0f, 0);
+        }
+        if (actor->field_127 != 0xFF) {
+            actor->field_1CA = func_150859AC(actor->field_127, 4);
+            actor->field_B2 = D_800D2132;
+            func_150829D8((GameAEB40State *)actor);
+            func_15083384((struct GameAEB40CommandState *)actor, func_150859AC(index, 1));
+        }
+        mode = actor->field_66 & 0xC;
+        if (mode == 8 || mode == 0xC) {
+            func_150832AC((u8 *)actor);
+        } else {
+            actor->field_314 = 0;
+        }
+        actor->field_288 = func_15084CB0(model);
+        if (multiplayerActive != 0) {
+            n = func_151E5F64(actor->field_127);
+            if (n >= 4) {
+                n = 3;
+            }
+            if (model == 0x3B) {
+                actor->field_68 = n + 1;
+            } else if (model == 0x77) {
+                actor->field_68 = n + 0x10;
+            }
+        }
+        if (D_80038080 == 0 && currentLevel != 0x1D && ((D5A3Descriptor *)arg0)->field_2E == 0xFF) {
+            count = actor->field_2C9;
+            if (count == 0) {
+                count = 1;
+            }
+            for (i = 0; i < count; i++) {
+                D_800D2040[actor->field_2C4[i]] = 0xFF;
+            }
+        }
+        if (currentLevel == 0x1D) {
+            actor->field_66 &= ~0x20;
+        }
+        func_1514D15C((struct127 *)actor);
+        kind = func_150849A0(actor);
+        found = 0;
+        for (i = 0; i < 2; i++) {
+            if (kind == D_800A7230[i * 8]) {
+                found = 1;
+                break;
+            }
+        }
+        if (found) {
+            extra = func_10003C40(0xC, 1, 0, 2);
+            actor->field_260 = extra;
+            if (extra != NULL) {
+                extra->field_8 = 0;
+                extra->field_9 = 0xFF;
+                extra->field_0 = 0.0f;
+                extra->field_4 = 1.0f;
+            }
+        }
+        func_15084C30(actor);
+    }
+    return index + 1;
+}
 void *func_1515D480(s32);                              /* extern */
 
 void func_150832AC(u8 *arg0) {
@@ -488,7 +1090,6 @@ typedef struct GameAEB40CommandState {
     u8 pad98[0x284];
     u8 *nested;
 } GameAEB40CommandState;
-s32 actorStartActionList(s32, s32, f32, s32);
 
 void func_15083384(GameAEB40CommandState *arg0, s32 arg1) {
     s32 command = -1;
@@ -667,7 +1268,6 @@ void func_150837D4(s32 arg0, s32 arg1, s32 arg2) {
         *(s32 *)(state + 0x58) = func_1502B020(0, 2, 2, state[6]);
     }
 }
-void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
 void actorStartAnimation(u8 *, u16, f32, f32, f32, f32, s32);
 extern u16 D_800C5A90[];
@@ -740,7 +1340,6 @@ void func_150839B8(void *actor, s32 modelIndex, void *spawnRecord) {
 }
 s32 func_1503D660(s32, s32);
 s32 func_1503D774(s32, s32);
-u8 *actorAllocateSlot(void);
 void func_150615DC(void *);
 void func_150837D4(s32, s32, s32);
 extern u8 D_800C35EA;
@@ -1223,7 +1822,6 @@ void func_10004074(s32);
 void func_1510D720(s32);
 extern u8 *D_800C5338[];
 extern u16 D_800C5628[];
-extern u8 D_800D2040[];
 
 void func_15084A18(void) {
     s32 i;

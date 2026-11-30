@@ -9,6 +9,7 @@ US code identify these original game-data addresses:
 | --- | --- | --- | --- |
 | game_433F0 | func_15015F40 | 0x800966C0 | 160 / 160 |
 | game_58F80 | func_1502DB20 | 0x80096DF8 | 256 / 256 |
+| game_AEB40 | func_15081E78 | 0x8009CBE4 | 68 |
 | game_AEB40 | func_150829D8 | 0x8009CC40 | 276 / 288 |
 | game_B4080 | func_1508E6D0, func_1508E780 | 0x8009DA94, 0x8009DB90 | 480 / 480 combined |
 | game_16EE20 | func_15141CC0 | 0x800A5430 | 64 |
@@ -211,3 +212,16 @@ accepted source declares the `group` local inside each case block
 `-O2 -g3`, so the end of a block that declares a local emits a block-end label,
 which keeps the last `sw` out of the following `b` delay slot. No label,
 unused local or other no-op construct remains.
+
+## func_15081E78 table and the game_AEB40 split (continue unit 2026-11-30)
+
+`func_15081E78` handles a hit by kind with a seventeen-case `switch` (cases 2..18) that dispatches through
+`jtbl_8009CBE4` (HI16 at object `.text` 0x850, LO16 at 0x858). The checksum-validated ROM holds
+`15081F04 1508202C 1508202C 15081F50 15081EFC 15081F0C 1508202C 15081FF4 15081FF4 15081F14 15081F1C 15081F24
+1508202C 1508202C 1508202C 1508202C 15081EF4` there, the function's case targets. With the real `switch` the function
+is text-identical to the target. The table comes first in the object, ahead of the `func_150829D8` and
+`func_15083384` tables, and `0x8009CC28:0x8009CC40` (`D_8009CC28`, a zero word, `func_150825C0`'s words) lies between
+it and them, so game_AEB40 is now a split unit: `scripts/split_game_rodata.py` splits the 0x1D0-byte object rodata into
+`.rodata.aeb40_0` (0x44 at 0x8009CBE4), `.rodata.aeb40_44` (the `func_150829D8` table, 0x114, still at 0x8009CC40) and
+`.rodata.aeb40_158` (the `func_15083384` table, 0x78 at 0x8009CD54), each a reviewed dispatch range with an exact linker
+size assertion; the former payload-size comparison is replaced by those assertions.
