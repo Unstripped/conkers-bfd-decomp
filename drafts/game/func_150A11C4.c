@@ -1,0 +1,2 @@
+// func_150A11C4 (src/game/game_CDE80.c): stage 1: score=none; not attempted by D5C (budget spent on the CDE80 near-miss levers); m2c fails without the jump table (jr at func_150A11C4.s line 379): pass the jtbl rodata to m2c first.
+/* func_150A11C4: not attempted (D5C ran out of budget after the near-miss levers). m2c fails without the jump table (jr at func_150A11C4.s line 379): pass the jtbl rodata to m2c. */
