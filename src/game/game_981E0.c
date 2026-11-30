@@ -3545,12 +3545,12 @@ void func_15073A50(void) {
 void func_15073B38(void) {
     f32 a;
     f32 b;
-    struct127 **p = (struct127 **)&currentActor;
-    a = (f32)(commandArg & 0xFFFF);
-    (*p)->playerData->unkA8 = a;
-    b = (f32)((commandArg >> 0x10) & 0xFF);
-    (*p)->playerData->unkAC = (u8)((u32)b);
-    (*p)->playerData->unkAD = (char)((u8)(commandArg >> 0x18));
+
+    a = commandArg & 0xFFFF;
+    ((struct127 *)currentActor)->playerData->unkA8 = a;
+    b = (commandArg >> 0x10) & 0xFF;
+    ((struct127 *)currentActor)->playerData->unkAC = b;
+    ((struct127 *)currentActor)->playerData->unkAD = (commandArg >> 0x18) & 0xFF;
 }
 void func_15073C28(void) {
     func_1507F640();
@@ -3558,7 +3558,9 @@ void func_15073C28(void) {
 void func_15073C48(void) {
 }
 void func_15073C50(void) {
-    *(s16 *)((u8 *)currentActor + 0x224) = (s16) (s32) (*(f32 *)((u8 *) &D_800CC2E8 + (*(u8 *)((u8 *)currentActor + 0x222) * 0x32C)) + (f32) commandArg);
+    struct127 *actor = (struct127 *)currentActor;
+
+    actor->unk224 = (s32)(((struct127 *)&actors)[actor->unk222].y_position + commandArg);
 }
 /* Call context: findActorById: unique active project prototype */
 struct127 *findActorById(s32);
@@ -3762,18 +3764,16 @@ void func_150748F4(void) {
     D_800CC3D7 = (s8)commandArg;
 }
 void func_1507490C(void) {
-    u8 kind;
     u8 index;
-    u8 *actor;
+    struct127 *actor;
 
-    kind = *(u8 *)((u8 *)currentActor + 0x13C);
-    index = *(u8 *)((u8 *)currentActor + 0x13C) - 100;
-    actor = (u8 *)&actors + index * 0x32C;
-    if (kind != 0) {
-        if (actor[0x13D] >= 100) {
-            actor[0x232] = commandArg;
-            *(s32 *)(actor + 0x218) = 0;
-            actor[0x104] = 0;
+    index = ((struct127 *)currentActor)->unk13C - 100;
+    actor = &((struct127 *)&actors)[index];
+    if (((struct127 *)currentActor)->unk13C != 0) {
+        if (actor->unk13D >= 100) {
+            actor->unk232 = commandArg;
+            actor->unk218 = 0;
+            actor->stunned = 0;
         }
     }
 }
@@ -3782,14 +3782,16 @@ extern s8 playerActorCount;
 void func_15074980(void) {
     f32 range;
     s32 i;
-    void *state;
+    struct127 *actor;
+    struct126 *playerData;
 
-    range = (f32)(commandArg * 8);
+    range = commandArg * 8;
     for (i = 0; i < playerActorCount; i++) {
-        if (actorDistance3D(currentActor, (u8 *)&actors + i * 0x32C) < range) {
-            state = *(void **)((u8 *)&actors + i * 0x32C + 0x31C);
-            if (state != 0) {
-                *(s8 *)((u8 *)state + 0x4B) = 0x14;
+        actor = &((struct127 *)&actors)[i];
+        if (actorDistance3D(currentActor, actor) < range) {
+            playerData = actor->playerData;
+            if (playerData != 0) {
+                playerData->chasing = 20;
             }
         }
     }
