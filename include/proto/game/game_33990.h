@@ -14,6 +14,9 @@ void func_1500727C(void);
 #ifndef PROTO_SKIP_func_15007360
 void func_15007360(void);
 #endif
+#ifndef PROTO_SKIP_func_15007440
+void func_15007440(void);
+#endif
 #ifndef PROTO_SKIP_func_15007558
 void func_15007558(void);
 #endif
@@ -40,5 +43,8 @@ void func_15007718(s32);
 #endif
 #ifndef PROTO_SKIP_func_15007750
 void func_15007750(s32);
+#endif
+#ifndef PROTO_SKIP_func_15007778
+void func_15007778(void);
 #endif
 #endif

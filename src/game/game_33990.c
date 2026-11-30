@@ -10,14 +10,26 @@
  * - func_15006BEC
  * - func_1500707C
  * - func_15007440
- * - func_15007778
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
+/* The TU's .bss, 0x800BE2F0..0x800BE42F, in address order; config/game/us-rodata.ld places it:
+ * docs/evidence/data-layout/game_33990_bss.md. */
+u8 D_800BE2F0[0x68];
+u8 D_800BE358[0x80];
+u8 D_800BE3D8[4];
+s16 D_800BE3DC;
+s8 D_800BE3DE;
+s8 D_800BE3DF;
+u8 D_800BE3E0;
+u32 D_800BE3E4;
+s32 D_800BE3E8;
+s8 D_800BE3EC;
+u8 *D_800BE3F0;
+u8 D_800BE3F8[0x30];
+
 extern void func_15017790(void);
-extern s8 D_800BE3DF;
-extern s32 D_800BE3E8;
 extern s32 D_800C3A60;
 extern s32 D_800C3A64;
 extern s32 D_800C3A68[];
@@ -42,8 +54,6 @@ void func_150064E0(void) {
 void func_10024F10(void);
 s32 func_151DD4E0(u8 *, u8, u8 *);
 extern u8 D_8002AC5C;
-extern u8 D_800BE358[];
-extern u8 D_800BE3D8[];
 extern u8 D_800BE900[];
 typedef struct Game33990Record {
     u32 time;
@@ -54,13 +64,9 @@ typedef struct Game33990Record {
     s8 bank;
     u8 padF;
 } Game33990Record;
-extern u8 D_800BE3F8[];
-extern u8 *D_800BE3F0;
 extern u8 *gameFlags;
 extern u8 D_800D2E60[];
 extern u8 D_800BE35A;
-extern u8 D_800BE3E0;
-extern u32 D_800BE3E4;
 s32 func_1502B5C8(u32 *, s32, ...);
 s32 func_150859AC(s16, s16);
 s32 func_151DCEF0(u8 *, u8, u8 *, s32);
@@ -202,7 +208,6 @@ typedef struct Game33990Slot {
     s8 f8;
     s8 f9;
 } Game33990Slot;
-extern u8 D_800BE2F0[];
 extern Game33990Slot *D_80082BBC;
 void func_15007168(void) {
     s32 i;
@@ -258,7 +263,6 @@ void func_1500727C(void) {
     }
 }
 extern u8 D_8002AC5C;
-extern u8 D_800BE2F0[];
 extern u8 D_800BE900[];
 
 void func_15007360(void) {
@@ -320,7 +324,6 @@ void func_15007644(void) {
 
 }
 extern s8 D_80082BB4;
-extern s8 D_800BE3EC;
 
 void func_1500764C(void) {
     D_80082BB4 = 6;
@@ -362,11 +365,27 @@ void func_15007750(s32 arg0) {
         D_800BE3EC = arg0;
     }
 }
-extern s16 D_800BE3DC;
-extern s8 D_800BE3DE;
 extern s8 D_80082BC0;
-extern s8 D_800BE3DB;
-extern u8 D_800BE3D8[];
-extern u8 D_800D2E69[];
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15007778.s")
+void func_15007778(void) {
+    Game33990Record *records;
+    s32 i;
+
+    records = (Game33990Record *)D_800BE3F8;
+    records[0].index = -1;
+    records[1].index = -1;
+    records[2].index = -1;
+    records[0].bank = -1;
+    records[1].bank = -1;
+    records[2].bank = -1;
+    D_800BE3DC = -1;
+    D_800BE3DE = 0;
+    D_80082BC0 = 1;
+    for (i = 0; i < 0x1B; i++) {
+        gameFlags[i] = 0;
+    }
+    for (i = 0; i < 9; i++) {
+        D_800D2E60[i] = 0;
+    }
+    for (i = 0; i < 4; i++) ((s8 *)D_800BE3D8)[i] = -1; // LAYOUT: one-line for gives the unrolled li order t9,t0,t1,t2 (Q1842)
+}

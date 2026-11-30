@@ -18,6 +18,8 @@ SECTIONS
     .game_rodata_32740 0x800959E0 (INFO) : SUBALIGN(4) { *game_32740.o(.rodata) }
     /* func_15007168 slot-default switch: docs/evidence/data-layout/game_33990_jump_table.md. */
     .game_rodata_33990 0x80095A00 (INFO) : SUBALIGN(4) { *game_33990.o(.rodata) }
+    /* The TU's own .bss, defined in C: docs/evidence/data-layout/game_33990_bss.md. */
+    .game_bss_33990 0x800BE2F0 (NOLOAD) : SUBALIGN(16) { *game_33990.o(.bss) }
     /* Entrypoint dispatch: docs/evidence/data-layout/entrypoint_jump_table.md. */
     .game_rodata_entrypoint 0x80095A30 (INFO) : SUBALIGN(4)
     {
@@ -1029,6 +1031,7 @@ ASSERT(SIZEOF(.game_rodata_32740) == 0x10, "game_32740 constant pool extent chan
 __game_rodata_32740_payload_size = 0x10;
 ASSERT(SIZEOF(.game_rodata_33990) == 0x30, "game_33990 func_15007168 table extent changed")
 __game_rodata_33990_payload_size = 0x28;
+ASSERT(SIZEOF(.game_bss_33990) == 0x140, "game_33990 .bss extent changed")
 ASSERT(SIZEOF(.game_rodata_34f20) == 0xC0, "game_34F20 table extent changed")
 __game_rodata_34f20_payload_size = 0xB4;
 
