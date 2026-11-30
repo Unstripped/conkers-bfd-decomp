@@ -6,11 +6,6 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_code_selected_callback_groups.md
  * (second TU of the former game_1CE2F0 range: func_151A2C24 passes func_151A26EC's narrow
  * parameters unnarrowed, impossible in the TU of its ANSI f32 definition, Q1837)
- *
- * TODO: Implement these source-unit functions:
- * - func_151A2C24
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 extern u8 multiplayerActive;
@@ -37,17 +32,15 @@ void func_151A2960(u8 *arg0, s32 arg1) {
     }
     func_1513170C(arg0, arg1);
 }
-extern void func_151A2C24(s32, s32, s32, s32, f32, f32, f32, s32,
-    f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_151A2C24(s32, s32, s16, s16, f32, f32, f32, s32,
+    f32, f32, f32, f32, s16, s16, s16, s16, s16, s16, s8, u8, s32, u8);
 void func_151A2A14(s32 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6,
     f32 arg7, f32 arg8, f32 arg9, f32 arg10, s16 arg11, s16 arg12, s16 arg13,
     s16 arg14, s16 arg15, s16 arg16, s8 arg17, u8 arg18, s32 arg19) {
-    func_151A2C24(arg0, 0, (s32)arg1, (s32)arg2, arg3, arg4, arg5, arg6,
-        arg7, arg8, arg9, arg10, (s32)arg11, (s32)arg12, (s32)arg13,
-        (s32)arg14, (s32)arg15, (s32)arg16, (s32)arg17, (s32)arg18, arg19, 1);
+    func_151A2C24(arg0, 0, arg1, arg2, arg3, arg4, arg5, arg6,
+        arg7, arg8, arg9, arg10, arg11, arg12, arg13,
+        arg14, arg15, arg16, arg17, arg18, arg19, 1);
 }
-extern void func_151A2C24(s32, s32, s32, s32, f32, f32, f32, s32,
-    f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_151A2AD4(Vec3f *arg0, Vec3f *arg1, f32 arg2, f32 arg3, s32 arg4,
     f32 arg5, f32 arg6, f32 arg7, f32 arg8, s16 arg9, s16 arg10,
@@ -71,7 +64,70 @@ void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151A2BD0(s32 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, void *arg5) {
     yawPitchRadiusToVector(arg1, arg2, (1.0f - arg4) * arg3, arg5);
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1CFE10/func_151A2C24.s")
+s32 func_151A26EC(Vec3f *, Vec3f *, Vec3f *, f32, f32, f32, s32, s32, s16, s16, s16, s8, u8,
+                  u8, u8, u8, s32);
+f32 randomUnitFloat(void);
+typedef void (*Game1CFE10TrailFn)(s32, s16, s16, f32, f32, void *);
+typedef struct Game1CFE10TrailColors {
+    u8 rgb[4][3];
+} Game1CFE10TrailColors;
+extern Game1CFE10TrailColors D_8008F8E8;
+extern f32 D_800A8D2C;
+
+void func_151A2C24(s32 arg0, s32 arg1, s16 arg2, s16 arg3, f32 arg4, f32 arg5, f32 arg6, s32 arg7,
+                   f32 arg8, f32 arg9, f32 arg10, f32 arg11, s16 arg12, s16 arg13, s16 arg14,
+                   s16 arg15, s16 arg16, s16 arg17, s8 arg18, u8 arg19, s32 arg20, u8 arg21) {
+    s16 life;
+    f32 t;
+    f32 step;
+    Game1CFE10TrailFn trail;
+    Vec3f velocity;
+    Vec3f acceleration;
+    s32 span;
+    Game1CFE10TrailColors colors;
+
+    if (arg21 == 0) {
+        trail = (Game1CFE10TrailFn)func_151A2B84;
+    } else {
+        trail = func_151A2BD0;
+    }
+    if (arg16 < arg17) {
+        life = arg16;
+    } else {
+        life = arg17;
+    }
+    step = 1.0f / arg7;
+    span = arg13 + 1;
+    t = 0.0f;
+    for (; arg7 != 0; arg7--) {
+        s16 lifetime;
+        u32 rx;
+        u32 ry;
+        s32 shade;
+        f32 spread;
+
+        lifetime = randomU32() % span + arg12;
+        rx = randomU32();
+        ry = randomU32();
+        spread = randomUnitFloat();
+        yawPitchRadiusToVector((u8)rx, (u8)ry, spread * arg8, &velocity);
+        trail(arg1, arg2, arg3, arg4, t, &acceleration);
+        colors = D_8008F8E8;
+        shade = randomU32() & 3;
+        spread = randomUnitFloat();
+        rx = randomU32();
+        if (randomUnitFloat() < D_800A8D2C) {
+            ry = 0x19;
+        } else {
+            ry = -1;
+        }
+        func_151A26EC((Vec3f *)arg0, &velocity, &acceleration, arg9, spread * arg11 + arg10,
+                      arg6 * t + arg5, lifetime + life, rx % (arg15 + 1) + arg14, arg16, arg17,
+                      ry, arg18, colors.rgb[shade][0], colors.rgb[shade][1], colors.rgb[shade][2],
+                      arg19, arg20);
+        t += step;
+    }
+}
 
 typedef struct Game1CE2F0EmitterParticle {
     s32 field0;
