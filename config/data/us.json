@@ -3267,7 +3267,7 @@
       },
       {
         "address": "0x800AB21C",
-        "section": ".rodata.200930_28",
+        "section": ".rodata.200930_44",
         "owner": {
           "sources": [
             "src/game/game_200930.c",

@@ -658,13 +658,6 @@ void func_151D469C(u8 *arg0, u8 arg1, s16 arg2, u8 arg3, s32 arg4) {
         func_10022EC0(result + 0x28, &packet, 0x20U);
     }
 }
-extern f32 D_800AB1FC;
-extern f32 D_800AB200;
-extern f32 D_800AB204;
-extern f32 D_800AB208;
-extern f32 D_800AB20C;
-extern f32 D_800AB210;
-extern f32 D_800AB214;
 extern f32 frameDeltaInverse;
 
 typedef struct Game200930TrailDescriptor {
@@ -674,16 +667,16 @@ typedef struct Game200930TrailDescriptor {
     s16 field0A;
     s32 field0C;
     s32 field10;
-    s8 field14;
-    s8 field15;
-    s8 field16;
-    s8 field17;
-    s8 field18;
-    s8 field19;
-    s8 field1A;
-    s8 field1B;
-    s8 field1C;
-    s8 field1D;
+    u8 field14;
+    u8 field15;
+    u8 field16;
+    u8 field17;
+    u8 field18;
+    u8 field19;
+    u8 field1A;
+    u8 field1B;
+    u8 field1C;
+    u8 field1D;
     s16 field1E;
     s16 field20;
     s16 field22;
@@ -716,43 +709,42 @@ typedef struct Game200930TrailAux {
     f32 field4, field8, fieldC;
 } Game200930TrailAux;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151D4794 CURRENT (11658) */
 void func_151D4794(void *arg0) {
-    typedef struct { f32 x, y, z; } Vec3;
-    Vec3 position;
-    Vec3 delta;
-    Game200930TrailDescriptor descriptor;
-    Game200930TrailAux aux;
-    f32 temp_fs0;
-    f32 temp_ft3;
-    f32 temp_ft5;
-    f32 temp_fv0;
-    s32 temp_s1;
-    void *temp_v0;
-    s32 var_v0;
-    s32 var_v1;
-    u8 *temp_a3;
-    Game200930SpawnPacket *temp_s0;
+    u8 *owner;
+    Game200930SpawnPacket *packet;
+    Vec3f position;
+    u8 trail;
+    Vec3f delta;
 
-    temp_a3 = *(u8 **)((u8 *)arg0 + 0x28);
-    position = *(Vec3 *)((u8 *)arg0 + 0x3C);
-    temp_s0 = (Game200930SpawnPacket *)((u8 *)arg0 + 0x28);
-    temp_s1 = *(u8 *)((u8 *)arg0 + 0x38) & 1;
-    if ((*(s32 *)((u8 *)temp_a3 + 0) == 0) || (temp_s0->type != *(u8 *)((u8 *)temp_a3 + 0x3B))) {
+    owner = *(u8 **)((u8 *)arg0 + 0x28);
+    position = *(Vec3f *)((u8 *)arg0 + 0x3C);
+    packet = (Game200930SpawnPacket *)((u8 *)arg0 + 0x28);
+    trail = *((u8 *)arg0 + 0x38) & 1;
+    if ((*(s32 *)owner == 0) || (packet->type != owner[0x3B])) {
         *(s16 *)((u8 *)arg0 + 0xE) = -1;
         return;
     }
-    if ((*(s32 *)((u8 *)temp_a3 + 0x1D4) != 0) && ((*(u8 *)((u8 *)temp_a3 + 0x74) & 0xF) != 0xF)) {
-        D_8008FC70[temp_s0->subtype](temp_a3, temp_s0->variant, (u8 *)temp_s0 + 0x14);
-        temp_s0->flags = (u8) (temp_s0->flags | 1);
+    if ((*(s32 *)(owner + 0x1D4) != 0) && ((owner[0x74] & 0xF) != 0xF)) {
+        D_8008FC70[packet->subtype](owner, packet->variant, packet->callback_data);
+        packet->flags |= 1;
     }
-    if (temp_s1 != 0) {
-        delta.x = *(f32 *)((u8 *)(u8 *)temp_s0 + 0x14) - position.x;
-        delta.y = *(f32 *)((u8 *)temp_s0 + 0x18) - position.y;
-        delta.z = *(f32 *)((u8 *)temp_s0 + 0x1C) - position.z;
-        if (!(func_15143E64(&delta.x) > 5.0f)) {
-            temp_s0->value = (f32) (temp_s0->value + ((D_800AB1FC + (randomUnitFloat() * D_800AB200)) * frameDelta));
-            if (temp_s0->value > 1.0f) {
+    if (trail != 0) {
+        delta.x = ((Vec3f *)packet->callback_data)->x - position.x;
+        delta.y = ((Vec3f *)packet->callback_data)->y - position.y;
+        delta.z = ((Vec3f *)packet->callback_data)->z - position.z;
+        if (!(func_15143E64(&delta) > 5.0f)) {
+            Game200930TrailDescriptor descriptor;
+            Game200930TrailAux aux;
+            f32 t;
+
+            t = randomUnitFloat();
+            packet->value += (0.2f + t * 0.209f) * frameDelta;
+            if (packet->value > 1.0f) {
+                f32 r;
+                void *effect;
+
+                aux.fieldC = 0.915686f;
+                descriptor.field24 = 1.02555f;
                 descriptor.field1D = 0x6C;
                 descriptor.field08 = 0x5103;
                 descriptor.field00 = 0x200005;
@@ -780,53 +772,45 @@ void func_151D4794(void *arg0) {
                 descriptor.field3C = 0.0f;
                 descriptor.field40 = 0.0f;
                 descriptor.field44 = 0.0f;
-                temp_fs0 = D_800AB20C;
-                aux.fieldC = D_800AB204;
-                descriptor.field24 = D_800AB208;
                 do {
-                    temp_fv0 = randomUnitFloat();
-                    descriptor.field30 = (delta.x * temp_fv0) + position.x;
-                    descriptor.field34 = (delta.y * temp_fv0) + position.y;
-                    descriptor.field38 = (delta.z * temp_fv0) + position.z;
-                    descriptor.field48 = delta.x * frameDeltaInverse * temp_fs0;
-                    descriptor.field4C = delta.y * frameDeltaInverse * temp_fs0;
-                    descriptor.field50 = delta.z * frameDeltaInverse * temp_fs0;
-                    aux.field0 = randomU32();
-                    aux.field1 = randomU32();
-                    aux.field2 = (randomU32() % 5U) + 4;
-                    aux.field3 = (randomU32() % 5U) + 4;
-                    aux.field4 = randomUnitFloat() * 6.0f;
-                    aux.field8 = randomUnitFloat() * 6.0f;
-                    temp_ft5 = randomUnitFloat() * D_800AB210;
-                    descriptor.field58 &= ~0xC0;
-                    descriptor.field54 = temp_ft5 + D_800AB214;
-                    var_v1 = 0;
-                    if (randomU32() & 1) {
-                        var_v1 = 0x80;
+                    r = randomUnitFloat();
+                    descriptor.field30 = delta.x * r + position.x;
+                    descriptor.field34 = delta.y * r + position.y;
+                    descriptor.field38 = delta.z * r + position.z;
+                    {
+                        s32 flipY;
+                        s32 flipX;
+
+                        descriptor.field48 = delta.x * frameDeltaInverse * 0.298f;
+                        descriptor.field4C = delta.y * frameDeltaInverse * 0.298f;
+                        descriptor.field50 = delta.z * frameDeltaInverse * 0.298f;
+                        aux.field0 = randomU32() % 256U;
+                        aux.field1 = randomU32() % 256U;
+                        aux.field2 = (randomU32() % 5U) + 4;
+                        aux.field3 = (randomU32() % 5U) + 4;
+                        aux.field4 = randomUnitFloat() * 6.0f;
+                        aux.field8 = randomUnitFloat() * 6.0f;
+                        descriptor.field54 = randomUnitFloat() * 0.18f + 0.13000001f;
+                        descriptor.field58 &= ~0xC0;
+                        flipX = (randomU32() & 1) ? 0x80 : 0;
+                        flipY = (randomU32() & 1) ? 0x40 : 0;
+                        descriptor.field58 |= (u32)(flipY | flipX);
+                        descriptor.field1B = (randomU32() % 61U) + 0x3C;
+                        descriptor.field0A = (randomU32() % 11U) + 0x46;
+                        descriptor.field2C = randomUnitFloat() * 40.0f + 40.0f;
+                        descriptor.field28 = descriptor.field2C;
+                        effect = func_15130280(&descriptor, 1, 0, 0x10, *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));
+                        if (effect != 0) {
+                            func_10022EC0((u8 *)effect + 0xA8, &aux, 0x10U);
+                        }
                     }
-                                    if (randomU32() & 1) {
-                        var_v0 = 0x40;
-                    } else {
-                        var_v0 = 0;
-                    }
-                    descriptor.field58 |= var_v0 | var_v1;
-                    descriptor.field1B = (randomU32() % 61U) + 0x3C;
-                    descriptor.field0A = (randomU32() % 11U) + 0x46;
-                    temp_ft3 = (randomUnitFloat() * 40.0f) + 40.0f;
-                    descriptor.field2C = temp_ft3;
-                    descriptor.field28 = temp_ft3;
-                    temp_v0 = func_15130280(&descriptor.field00, 1, 0, 0x10, (s32) *(u8 *)((u8 *)arg0 + 0xC), (s32) *(u8 *)((u8 *)arg0 + 1));
-                    if (temp_v0 != 0) {
-                        func_10022EC0((u8 *)temp_v0 + 0xA8, &aux.field0, 0x10U);
-                    }
-                    temp_s0->value = (f32) (temp_s0->value - 1.0f);
-                } while (temp_s0->value > 1.0f);
+                    packet->value -= 1.0f;
+                } while (packet->value > 1.0f);
             }
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151D4794 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_200930/func_151D4794.s")
+
 
 void func_15149514(s32, u8, s32, s32, s32);
 
