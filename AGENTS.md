@@ -51,7 +51,7 @@ The first `tools/dk` call starts a persistent per-checkout container `conker-<ha
 | `drafts/<seg>/<FUNC>.c`, `tools/drafts.py` | tracked in-progress C of still-`GLOBAL_ASM` functions: `save SEG FUNC FILE --note "stage N: ..."`, `show`, `list`, `collect`, `prune`, `paste`, `unpark` |
 | `drafts/attempts.jsonl`, `tools/ledger.py` | append-only attempt ledger keyed by (segment, VRAM): `record`, `rank [--seg] [--file] [--limit]`, `show`, `plan` (model routing by Thompson sampling), `route`. Seeded with the former Conker inventory (`blocked` reasons and approximate `attempted` deferrals) |
 | `.omp/extensions/decomp-router.ts`, `.omp/config.yml` | applies `ledger.py route`/`plan --write` routes to subagent spawns (`CONKER_ROUTER=off` disables), logs `drafts/spawns.jsonl` |
-| `knowledge/ido/`, `tools/quirks.py` | IDO matching knowledge base (entries Q0001–Q1642 and guides imported from decomp_dk64@9d5aabb3; their functions/sources name DK64 code): `python3 tools/quirks.py search [--symptom TAG]... WORDS`, `func NAME`, `get ID`, `tags`, `add`, `check` |
+| `knowledge/ido/`, `tools/quirks.py` | IDO matching knowledge base (entries Q0001–Q1642 and guides imported from decomp_dk64@9d5aabb3; Q1908–Q1961 = decomp_dk64 Q1643–Q1696 plus 8 corrections to imported entries, from decomp_dk64@f3267058, each naming its dk64 ID; those entries' functions/sources name DK64 code): `python3 tools/quirks.py search [--symptom TAG]... WORDS`, `func NAME`, `get ID`, `tags`, `add`, `check` |
 | `tools/deadsweep.py` | stage 5–6 dead-statement sweep: `tools/dk python3 tools/deadsweep.py score <copy.c> <src> FUNC`, `sweep ...` |
 | `tools/variants.py` | natural respellings scored vs `expected/`: `tools/dk python3 tools/variants.py scan <copy.c> <src> FUNC` |
 | `tools/uopt_trace.sh` | regalloc trace with `/opt/ido5.3-trace`: `tools/uopt_trace.sh [-l LEVEL] [-n] [-s src/...c] <file.c> [FUNC]` → `.scratch/trace/` |
@@ -75,7 +75,7 @@ The first `tools/dk` call starts a persistent per-checkout container `conker-<ha
 
 ## Decompiling a function
 
-Query the IDO knowledge base throughout (mandatory): `python3 tools/quirks.py` searches `knowledge/ido/` (~1,640 quirks and guides imported from decomp_dk64; their functions/sources name DK64 code). `func <FUNC>` before writing C; `search --symptom <tag> <words from the diff>` at every stage change and whenever a diff stops shrinking (`tags` maps diff symptoms to tags); `search` before any trick you would otherwise work out yourself; `get <ID>` for full text. Record new findings with `add` (orchestrator only; subagents report them).
+Query the IDO knowledge base throughout (mandatory): `python3 tools/quirks.py` searches `knowledge/ido/` (~1,960 quirks and guides, most imported from decomp_dk64; those name DK64 functions/sources). `func <FUNC>` before writing C; `search --symptom <tag> <words from the diff>` at every stage change and whenever a diff stops shrinking (`tags` maps diff symptoms to tags); `search` before any trick you would otherwise work out yourself; `get <ID>` for full text. Record new findings with `add` (orchestrator only; subagents report them).
 
 1. Its file must be linked C (`python3 tools/project.py sources`); an `asm` range becomes C per `skill://decomp-unit/split.md` (`[0xOFF, c, <dir>/<name>]` in the segment's splat config, `tools/dk make split`).
 2. Replace the function's `#pragma GLOBAL_ASM(...)` line with C; `tools/dk python3 tools/m2c.py [-s main|debugger|game] FUNC` gives starter C.

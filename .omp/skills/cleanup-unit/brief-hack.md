@@ -70,8 +70,8 @@ Start state (`uv run tools/quality.py status --func <FUNC>` at the base):
 - A permuter result is a hint: rewrite it into natural C; never paste it.
 - Knowledge lookups (mandatory) at every site: `python3 tools/quirks.py func <FUNC>`,
   `python3 tools/quirks.py search --symptom <tag> <words from the site or diff>`
-  (`python3 tools/quirks.py tags` lists tags); cite the IDs you used. Entries Q0001–Q1642 were
-  imported from decomp_dk64: their function names are DK64 code, their rules are IDO's.
+  (`python3 tools/quirks.py tags` lists tags); cite the IDs you used. Entries Q0001–Q1642 and Q1908–Q1961
+  were imported from decomp_dk64: their function names are DK64 code, their rules are IDO's.
 - `lsp` (clangd, `compile_commands.json` at the repo root) resolves definitions and references.
 - Start each function with `uv run tools/quality.py history <FUNC>` and its dossier
   `drafts/quality/dossiers/<seg>/<FUNC>.md` (if any). Never repeat an attempt listed there.

@@ -18,8 +18,8 @@ Read the matched functions already in your file and REUSE its declarations and s
 their owners; the C needs `void func_ADDR(void) {}` right after the owner>
 
 # Knowledge lookups (mandatory, frequent)
-`knowledge/ido/` holds ~1,640 IDO quirks and guides (Q0001–Q1642 imported from decomp_dk64;
-their functions/sources name DK64 code); most problems you meet are already solved there,
+`knowledge/ido/` holds ~1,960 IDO quirks and guides (Q0001–Q1642 and Q1908–Q1961 imported from
+decomp_dk64; their functions/sources name DK64 code); most problems you meet are already solved there,
 and re-deriving a known rule wastes budget. Query it with `python3 tools/quirks.py`
 (host-side, compact output) at least:
 - before writing C for a function: `func <FUNC>` (what earlier attempts learned about it);
