@@ -46,12 +46,12 @@ typedef struct Game18A8F0Light {
     s16 x;
     s16 y;
     s16 z;
-    u8 pad14[0x2C - 0x14];
+    s16 cachedPos[4][3];
     s8 field2C;
     s8 field2D;
     s8 field2E;
     u8 intensity;
-    s8 field30;
+    u8 field30;
     u8 pad31[3];
 } Game18A8F0Light;
 
@@ -164,27 +164,29 @@ typedef struct Game18A8F0Command {
     u32 w1;
 } Game18A8F0Command;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1515D6D0 CURRENT (290) */
+#define GAME18A8F0_PACK(hi, lo) (((hi) << 16) | ((lo) & 0xFFFF))
+#define GAME18A8F0_INT(x) ((x) >> 16)
+#define GAME18A8F0_FRAC(x) ((x) & 0xFFFF)
+
 Game18A8F0Command *func_1515D6D0(Game18A8F0Command *arg0, s32 arg1) {
     { Game18A8F0Command *command = arg0++; command->w0 = 0xDB020000; command->w1 = 0; }
     { Game18A8F0Command *command = arg0++; command->w0 = 0xD9FFFFFF; command->w1 = 0x20000; }
     func_1515EF74((u32)renderViews + arg1 * 0x180 + (drawBufferIndex << 6) + 0x100);
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100000; command->w1 = (((D_800DCD10[0] >> 16) << 16) | ((D_800DCD10[1] >> 16) & 0xFFFF)); }
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100008; command->w1 = (((D_800DCD10[0] >> 16) << 16) | ((D_800DCD10[1] >> 16) & 0xFFFF)); }
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100004; command->w1 = ((D_800DCD10[2] >> 16) << 16); }
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB10000C; command->w1 = ((D_800DCD10[2] >> 16) << 16); }
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100010; command->w1 = (((D_800DCD10[0] & 0xFFFF) << 16) | (D_800DCD10[1] & 0xFFFF)); }
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100018; command->w1 = (((D_800DCD10[0] & 0xFFFF) << 16) | (D_800DCD10[1] & 0xFFFF)); }
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100014; command->w1 = ((D_800DCD10[2] & 0xFFFF) << 16); }
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB10001C; command->w1 = ((D_800DCD10[2] & 0xFFFF) << 16); }
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100020; command->w1 = 0; }
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100024; command->w1 = ((D_800DCD10[3] & 0xFFFF) << 16); }
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100028; command->w1 = 0; }
-    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB10002C; command->w1 = ((D_800DCD10[3] & 0xFFFF) << 16); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100000; command->w1 = GAME18A8F0_PACK(GAME18A8F0_INT(D_800DCD10[0]), GAME18A8F0_INT(D_800DCD10[1])); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100008; command->w1 = GAME18A8F0_PACK(GAME18A8F0_INT(D_800DCD10[0]), GAME18A8F0_INT(D_800DCD10[1])); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100004; command->w1 = GAME18A8F0_PACK(GAME18A8F0_INT(D_800DCD10[2]), 0); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB10000C; command->w1 = GAME18A8F0_PACK(GAME18A8F0_INT(D_800DCD10[2]), 0); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100010; command->w1 = GAME18A8F0_PACK(GAME18A8F0_FRAC(D_800DCD10[0]), GAME18A8F0_FRAC(D_800DCD10[1])); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100018; command->w1 = GAME18A8F0_PACK(GAME18A8F0_FRAC(D_800DCD10[0]), GAME18A8F0_FRAC(D_800DCD10[1])); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100014; command->w1 = GAME18A8F0_PACK(GAME18A8F0_FRAC(D_800DCD10[2]), 0); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB10001C; command->w1 = GAME18A8F0_PACK(GAME18A8F0_FRAC(D_800DCD10[2]), 0); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100020; command->w1 = GAME18A8F0_PACK(0, 0); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100024; command->w1 = GAME18A8F0_PACK(D_800DCD10[3], 0); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB100028; command->w1 = GAME18A8F0_PACK(0, 0); }
+    { Game18A8F0Command *command = arg0++; command->w0 = 0xDB10002C; command->w1 = GAME18A8F0_PACK(D_800DCD10[3], 0); }
     return arg0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1515D6D0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515D6D0.s")
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515D914.s")
 struct Game18A8F0SearchNode;
 typedef struct Game18A8F0SearchEntry {
@@ -304,56 +306,69 @@ void func_1515E278(s32, s32, s32, s32, u8 *, u32, s32);
 extern u8 D_800D9E21;
 extern u8 *D_800D9E28[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1515E888 CURRENT (12477) */
-void func_1515E888(s32 arg0, s32 x, s32 y, s32 z, s32 mode,
-                   u8 *color, u32 flags, s32 options) {
+void func_1515E888(s32 arg0, s32 x, s32 y, s32 z, s32 mode, u8 *color, u32 flags, s32 options) {
+    f32 position[5]; // FAKE: two spare words give the target's 0x70 frame (8 unreferenced bytes above position)
     f32 channels[3];
-    f32 position[3];
-    f32 dx, dy, dz, amount;
-    s32 count, index, value;
+    f32 numerator;
+    f32 distance;
+    f32 amount;
+    s32 numLights;
+    s32 count;
+    s32 index;
+    s32 value;
     u8 **slot;
-    u8 *light;
+    f32 *pos;
+    Game18A8F0Light *light;
 
     func_1515E278(x, y, z, mode, color, flags, options);
-    channels[0] = (f32)(u32)color[0];
-    channels[1] = (f32)(u32)color[1];
-    channels[2] = (f32)(u32)color[2];
+    channels[0] = color[0];
+    channels[1] = color[1];
+    channels[2] = color[2];
+    pos = position; // FAKE: reading the deltas through a pointer colours them $f2/$f12/$f14 behind the hidden $f0 web
     index = 0;
-    count = (D_800D9E21 & 0x7F) - 1;
+    numLights = D_800D9E21 & 0x7F;
+    count = numLights - 1;
     if (count > 0) {
         slot = D_800D9E28;
-        do {
-            light = *slot;
+        for (;;) {
+            light = (Game18A8F0Light *)*slot;
             index++;
-            if (light != 0) {
-                position[0] = *(s16 *)(light + 0xE);
-                position[1] = *(s16 *)(light + 0x10);
-                position[2] = *(s16 *)(light + 0x12);
-                dz = position[2] - (f32)z;
-                dx = position[0] - (f32)x;
-                dy = position[1] - (f32)y;
-                amount = ((f32)(u32)light[0x2F] * 2048.0f) /
-                         (dz * dz + (dx * dx + dy * dy));
-                if (amount > 1.0f) amount = 1.0f;
-                channels[0] += amount * (f32)(u32)light[5];
-                channels[1] += amount * (f32)(u32)light[6];
-                channels[2] += amount * (f32)(u32)light[7];
+            if (light != NULL) {
+                position[0] = light->x;
+                position[1] = light->y;
+                position[2] = light->z;
+                numerator = light->intensity * 2048.0f;
+                distance = ((pos[0] - x) * (pos[0] - x) + (pos[1] - y) * (pos[1] - y)) + (pos[2] - z) * (pos[2] - z);
+                amount = numerator / distance;
+                if (amount > 1.0f) {
+                    amount = 1.0f;
+                }
+                channels[0] += amount * light->red;
+                channels[1] += amount * light->green;
+                channels[2] += amount * light->blue;
             }
             slot++;
-        } while (index != count);
+            if (index == count) {
+                break;
+            }
+        }
     }
-    value = (s32)channels[0];
-    if (value >= 256) value = 255;
+    value = channels[0];
+    if (value >= 0x100) {
+        value = 0xFF;
+    }
     color[0] = value;
-    value = (s32)channels[1];
-    if (value >= 256) value = 255;
+    value = channels[1];
+    if (value >= 0x100) {
+        value = 0xFF;
+    }
     color[1] = value;
-    value = (s32)channels[2];
-    if (value >= 256) value = 255;
+    value = channels[2];
+    if (value >= 0x100) {
+        value = 0xFF;
+    }
     color[2] = value;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1515E888 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515E888.s")
 
 typedef struct Game18A8F0SearchActor {
     u8 pad0[0x14];
@@ -408,96 +423,74 @@ f32 sqrtf(f32);
 #pragma intrinsic (sqrtf)
 extern u8 D_800D9C10[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1515EC78 CURRENT (6744) */
-void func_1515EC78(u8 *light, s32 slot, u8 *output, s32 x, s32 y,
-                   s32 z, s32 flags) {
+void func_1515EC78(Game18A8F0Light *light, s32 slot, u8 *output, s32 x, s32 y, s32 z, s32 flags) {
+    s32 i;
     f32 transformed[3];
-    s32 position[3];
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 distance;
     s32 normal[3];
-    u32 mask;
+    s32 position[3];
+    f32 *source;
 
-    position[0] = *(s16 *)(light + 0xE);
+    position[0] = light->x;
     if (position[0] != -0x8000) {
-        position[1] = *(s16 *)(light + 0x10);
-        position[2] = *(s16 *)(light + 0x12);
+        position[1] = light->y;
+        position[2] = light->z;
     } else {
-        f32 *source;
-        source = (f32 *)(((u32)*(s16 *)(light + 0x12) & 0xFFFFU) |
-                         ((u32)*(s16 *)(light + 0x10) << 16));
-        position[0] = (s32)source[0];
-        position[1] = (s32)source[1];
-        position[2] = (s32)source[2];
+        source = (f32 *)((light->z & 0xFFFF) | (light->y << 16));
+        position[0] = source[0];
+        position[1] = source[1];
+        position[2] = source[2];
     }
     if (flags & 2) {
-        f32 dx, dy, dz, distance, scale;
-        dx = (f32)(s32)((u32)position[0] - (u32)x);
-        dy = (f32)(s32)((u32)position[1] - (u32)y);
-        dz = (f32)(s32)((u32)position[2] - (u32)z);
-        distance = sqrtf((dx * dx + dy * dy) + dz * dz);
-        if (distance != 0.0f) {
-            scale = 127.0f / distance;
-            dx *= scale;
-            dy *= scale;
-            dz *= scale;
+        dx = position[0] - x;
+        dy = position[1] - y;
+        dz = position[2] - z;
+        distance = sqrtf(dx * dx + dy * dy + dz * dz);
+        if (distance != 0) {
+            distance = 127.0f / distance;
+            dx *= distance;
+            dy *= distance;
+            dz *= distance;
         } else {
-            dz = 0.0f;
             dx = 127.0f;
             dy = 0.0f;
+            dz = 0.0f;
         }
-        normal[0] = (s32)dx;
-        normal[1] = (s32)dy;
-        normal[2] = (s32)dz;
+        normal[0] = dx;
+        normal[1] = dy;
+        normal[2] = dz;
     } else {
         normal[0] = 0;
         normal[1] = 0;
         normal[2] = 127;
     }
-    mask = 1U << slot;
-    if (light[0x30] & mask) {
-        u8 *cache;
-        cache = (u8 *)((u32)light + (u32)(slot * 6));
-        position[0] = *(s16 *)(cache + 0x14);
-        position[1] = *(s16 *)(cache + 0x16);
-        position[2] = *(s16 *)(cache + 0x18);
+    if (light->field30 & (1 << slot)) {
+        position[0] = light->cachedPos[slot][0];
+        position[1] = light->cachedPos[slot][1];
+        position[2] = light->cachedPos[slot][2];
     } else {
-        u8 *cache;
-        matrixTransformPoint(D_800D9C10 + (slot << 6),
-                     (f32)position[0], (f32)position[1], (f32)position[2],
-                     transformed, transformed + 1, transformed + 2);
-        position[0] = (s32)transformed[0];
-        position[1] = (s32)transformed[1];
-        position[2] = (s32)transformed[2];
-        cache = (u8 *)((u32)light + (u32)(slot * 6));
-        *(s16 *)(cache + 0x14) = position[0];
-        *(s16 *)(cache + 0x16) = position[1];
-        *(s16 *)(cache + 0x18) = position[2];
-        light[0x30] |= mask;
+        matrixTransformPoint(D_800D9C10 + (slot << 6), position[0], position[1], position[2],
+                             &transformed[0], &transformed[1], &transformed[2]);
+        position[0] = transformed[0];
+        position[1] = transformed[1];
+        position[2] = transformed[2];
+        light->cachedPos[slot][0] = position[0];
+        light->cachedPos[slot][1] = position[1];
+        light->cachedPos[slot][2] = position[2];
+        light->field30 |= 1 << slot;
     }
-    {
-        u8 *half_output, *color, *byte_output;
-        s32 *direction, *point;
-        half_output = output;
-        color = light;
-        direction = normal;
-        point = position;
-        byte_output = output;
-        do {
-            point++;
-            byte_output++;
-            byte_output[-1] = color[5];
-            byte_output[3] = color[5];
-            color++;
-            direction++;
-            half_output += 2;
-            byte_output[7] = direction[-1];
-            *(s16 *)(half_output + 0x1E) = point[-1];
-            *(s16 *)(half_output + 0x26) = point[-1];
-        } while (point != position + 3);
+    for (i = 0; i < 3; i++) {
+        output[i] = (&light->red)[i];
+        output[i + 4] = (&light->red)[i];
+        output[i + 8] = normal[i];
+        ((s16 *)(output + 0x20))[i] = position[i];
+        ((s16 *)(output + 0x28))[i] = position[i];
     }
-    output[0xC] = light[0x2F];
+    output[0xC] = light->intensity;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1515EC78 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515EC78.s")
 
 f32 func_1515F008(s32, s32);
 void func_1515F040(f32, s32);
@@ -727,14 +720,15 @@ void func_1515F850(s32 arg0, s32 arg1) {
     }
     func_1515D4D4((s32) color[0], (s32) color[1], (s32) color[2], 0);
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1515FB70 CURRENT (725) */
-void func_1515FB70(void *arg0, void *arg1) {
-    if ((*(u8 *)((u8 *)arg0 + 0x3B) == 1) && (*(s32 *)((u8 *)arg1 + 0x1C) >= 0)) {
+void func_1515FB70(Game18A8F0State *arg0, Game18A8F0Selection *arg1) {
+    s32 selector;
 
+    if (arg0->field_3B == 1) {
+        selector = arg1->field_1C;
+        if ((selector >= 0) && (selector < 3)) { // FAKE: empty dispatch test: the target keeps only lw/bltz at 0x1515FB80; the `< 3` bound (copied from func_1515F2E8) is not in the target and only keeps the >= 0 test alive (Q1893)
+        }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1515FB70 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515FB70.s")
 void func_1515FB94(void *arg0, s32 unused) {
     func_1505D024(arg0, 0x6002D, *(u16 *)((u8 *)arg0 + 0x7A), -1);
 }
