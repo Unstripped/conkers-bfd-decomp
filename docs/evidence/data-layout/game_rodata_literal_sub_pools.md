@@ -130,7 +130,8 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_981E0 | 0x1DC | 0x12C | 0x80099F68 | table, sites 0x7EC0 / 0x7EC8 | 75 targets (func_15072B44; continue unit 2026-11-26) |
 | game_49D30 | 0x0 | 0x4 | 0x800969C0 | pool (func_1501D044) | `4479C000` (999.0) |
 | game_49D30 | 0x4 | 0x4 | 0x800969D0 | pool (func_1501F72C) | `3C23D70A` (0.01) |
-| game_49D30 | 0x8 | 0x4 | 0x80096A14 | pool (func_15022024) | `C61C3C00` (-9999.0; round-24) |
+| game_49D30 | 0x8 | 0xC | 0x80096A00 | pool (func_1502178C) | `C61C3C00 C61C4000 3C23D70A` (-9999.0, -10000.0, 0.01: the hoisted fill/sentinel constants of the D5G match; `D_80096A0C` 182.04445 stays extern; continue unit 2026-11-30) |
+| game_49D30 | 0x14 | 0x4 | 0x80096A14 | pool (func_15022024) | `C61C3C00` (-9999.0; round-24) |
 | game_1865D0 | 0x0 | 0x20 | 0x800A63C4 | pool (func_15159C08) | 8 words ([record](game_1865d0_float_constants.md); round-23) |
 | game_1865D0 | 0x20 | 0xC | 0x800A6414 | pool (func_1515AB88) | `3DA3D70A 3DCCCCCD 3E19999A` (unchanged) |
 | game_197F20 | 0x0 | 0x8 | 0x800A6DBC | pool (func_1516CC58) | `3C23D70A 3C8EFA35` (0.01, 0.017453292; round-23) |
@@ -156,6 +157,8 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_B4080 | 0x40 | 0x8 | 0x8009DA60 | pool (func_1508B9BC) | `3F4CCCCD 3B808081` (0.8, 0.003921569; nov14) |
 | game_B4080 | 0x48 | 0xFC | 0x8009DA94 | table, sites 0x7B10 / 0x7B18 | unchanged |
 | game_B4080 | 0x144 | 0xE4 | 0x8009DB90 | table, sites 0x7BD4 / 0x7BDC | unchanged |
+| game_BC510 | 0x0 | 0x8 | 0x8009DD20 | pool (func_15090630) | `BE4CCCCD 3E4CCCCD` (-0.2, 0.2; [record](game_bc510_float_constants.md)) |
+| game_BC510 | 0x8 | 0xC | 0x8009DD40 | pool (func_150911F4) | `4081999A 4426C000 C4D08000` (4.05, 667.0, -1668.0) |
 | game_11D830 | 0x0 | 0x4 | 0x800A1854 | pool (func_150F0A24) | `416E147B` (14.88) |
 | game_11D830 | 0x4 | 0x20 | 0x800A1878 | pool (func_150F1170) | `3DDF3B65 3E916873 3F7C82E0 3F83D19A 3EAA7EFA 3F039581 3F27EF9E 44008000` |
 | game_1E73B0 | 0x0 | 0x48 | 0x800AA718 | pool (func_151BB61C `const` arrays) | `4 4 7 8 18 19 1D 1E 20`, `3F800000 3F800000 3E19999A 3E19999A 3F800000 3F800000 3DC6A7F0 3F800000 3E4CCCCD` |

@@ -112,106 +112,6 @@ typedef struct GameBC510Entry {
 extern u8 actors[];
 extern s32 frameTicks;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1508F9F4 CURRENT (4979) */
-void func_1508F9F4(void) {
-    GameBC510Entry *entry;
-    s32 timer;
-    s32 enabled;
-    s32 value;
-    s32 duration;
-    s32 i;
-    s32 step;
-    f32 wave;
-
-    if (D_800D24C0 != 0) {
-        timer = D_800D24C0 - frameTicks;
-        if (timer < 0) timer = 0;
-        D_800D24C0 = timer;
-    }
-    if (actors[0xAD] != 0) {
-        value = *(u16 *)(actors + 0xB2);
-    } else {
-        value = 0;
-    }
-    /* The original leaves enabled and duration unset on some paths. */
-    if (value >= 0x5B) {
-        duration = value / 240;
-        if (duration >= 7) duration = 6;
-        duration = 6 - duration;
-        duration *= 9;
-        if (duration == 0) enabled = 0;
-    } else {
-        enabled = 0;
-    }
-    entry = (GameBC510Entry *)D_800D2460;
-    do {
-        if (entry->state == 2) {
-            timer = entry->timer - frameTicks;
-            if (timer <= 0) {
-                timer = 6;
-                entry->state = 3;
-            }
-            entry->timer = timer;
-        }
-        switch (entry->state) {
-        case 0:
-            if (enabled != 0 && D_800D24C0 == 0) {
-                D_800D24C0 = 10;
-                entry->state = 1;
-                entry->x = 0xFC;
-                entry->y = 0x60;
-                entry->size = 0;
-                entry->acceleration = 0;
-                value = randomU32();
-                entry->angle = value;
-                entry->radius = 0x500;
-                entry->originX = 0xFC - ((s32)(func_15048A40(value) * (f32)entry->radius) >> 8);
-                entry->phase = 0;
-                entry->timer = duration;
-            }
-            break;
-        case 1:
-            timer = entry->size + frameTicks * 200;
-            if (timer >= 0x666) {
-                entry->state = 2;
-                timer = 0x666;
-            }
-            entry->size = timer;
-            break;
-        case 2:
-            step = frameTicks;
-            value = entry->acceleration;
-            i = 0;
-            if (value < 0x20) {
-                value += step;
-                if (value >= 0x21) value = 0x20;
-                entry->acceleration = value;
-                value = (u8)value;
-            }
-            entry->y -= (step * value) >> 4;
-            timer = entry->size;
-            if (step > 0) {
-                do {
-                    i++;
-                    timer = (timer * 0x104) >> 8;
-                } while (i < step);
-            }
-            entry->size = timer;
-            value = entry->angle + step * 5;
-            entry->angle = value;
-            entry->radius += step * 30;
-            wave = func_15048A40(value) * (f32)entry->radius;
-            entry->phase += frameTicks * 10;
-            entry->x = ((s32)wave >> 8) + entry->originX;
-            break;
-        case 3:
-            if (entry->timer == 0) entry->state = 0;
-            break;
-        }
-        entry++;
-    } while (entry != (GameBC510Entry *)&D_800D24C0);
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_1508F9F4 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_1508F9F4.s")
 typedef struct GameBC510Command {
     u32 w0;
@@ -391,75 +291,51 @@ s32 func_1510D0EC(s32, s32 *, s32, s32);
 s32 spriteLoadTexture();
 extern s32 D_800903D4;
 extern s32 D_80091840;
-extern f32 D_8009DD20;
-extern f32 D_8009DD24;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15090630 CURRENT (2940) */
+#define D5F_ENTRIES ((GameBC510Entry *)D_800D2460)
+
 GameBC510Command *func_15090630(GameBC510Command *dl) {
     GameBC510Sprite sprite;
-    f32 scaleY;
-    f32 scaleX;
-    GameBC510Entry *entry;
+    s32 i;
     s32 first;
-    s32 loaded;
     f32 wave;
-    f32 size;
+    s32 size;
     s16 x;
     s16 y;
     s32 flags;
     s32 remaining;
+    s32 loaded;
 
     sprite.alpha = 0xFF;
     sprite.flags = 0;
-    {
-        GameBC510Command *packet = dl;
-        packet->w0 = 0xE7000000;
-        packet->w1 = 0;
-        dl++;
-    }
-    {
-        GameBC510Command *packet = dl;
-        packet->w0 = 0xFCFFB5FF;
-        packet->w1 = 0xFFFCFE38;
-        dl++;
-    }
-    {
-        GameBC510Command *packet = dl;
-        packet->w0 = 0xEF102C0F;
-        packet->w1 = 0x0C184244;
-        dl++;
-    }
-    scaleY = D_8009DD20;
-    scaleX = D_8009DD24;
+    { GameBC510Command *packet = dl++; packet->w0 = 0xE7000000; packet->w1 = 0; }
+    { GameBC510Command *packet = dl++; packet->w0 = 0xFCFFB5FF; packet->w1 = 0xFFFCFE38; }
+    { GameBC510Command *packet = dl++; packet->w0 = 0xEF102C0F; packet->w1 = 0x0C184244; }
     first = 1;
-    entry = (GameBC510Entry *)D_800D2460;
-    do {
-        if (entry->state == 1 || entry->state == 2) {
+    for (i = 0; i < 6; i++) {
+        if (D5F_ENTRIES[i].state == 1 || D5F_ENTRIES[i].state == 2) {
             if (first != 0) {
-                first = 0;
                 func_1510D0EC(D_80091840, &loaded, 3, 0);
-                dl = (GameBC510Command *)spriteLoadTexture((s32)dl, &D_800903D4,
-                                                       0, &sprite, 0, 0, 0, 2, 3);
+                first = 0;
+                dl = (GameBC510Command *)spriteLoadTexture((s32)dl, &D_800903D4, 0, &sprite, 0, 0, 0, 2, 3);
             }
-            wave = func_15048A40(entry->phase);
-            size = (f32)entry->size;
-            x = entry->x;
-            y = entry->y;
-            sprite.width = (s32)(size * ((scaleX * wave) + 1.0f));
-            sprite.height = (s32)(size * ((scaleY * wave) + 1.0f));
+            wave = func_15048A40(D5F_ENTRIES[i].phase);
+            x = D5F_ENTRIES[i].x;
+            y = D5F_ENTRIES[i].y;
+            sprite.width = (s32)((f32)D5F_ENTRIES[i].size * ((0.2f * wave) + 1.0f));
+            sprite.height = (s32)((f32)D5F_ENTRIES[i].size * ((-0.2f * wave) + 1.0f));
             dl = (GameBC510Command *)spriteDrawScreen((s32)dl, &sprite, (f32)x, (f32)y);
         }
-        entry++;
-    } while ((u32)entry < (u32)&D_800D24C0);
+    }
     first = 1;
-    entry = (GameBC510Entry *)D_800D2460;
-    do {
+    for (i = 0; i < 6; i++) {
         flags = 0;
-        if (entry->state == 3) {
-            sprite.width = entry->size;
-            sprite.height = entry->size;
-            x = entry->x;
-            y = entry->y;
+        if (D5F_ENTRIES[i].state == 3) {
+            x = D5F_ENTRIES[i].x;
+            y = D5F_ENTRIES[i].y;
+            size = D5F_ENTRIES[i].size;
+            sprite.width = size;
+            sprite.height = size;
             if ((randomU32() & 0xFFU) < 0x80U) {
                 flags = 1;
             }
@@ -469,26 +345,23 @@ GameBC510Command *func_15090630(GameBC510Command *dl) {
             sprite.flags = flags;
             if (first != 0) {
                 first = 0;
-                dl = (GameBC510Command *)spriteLoadTexture((s32)dl, &D_80091840,
-                                                       0, &sprite, 0, 0, 0, 2, 3);
+                dl = (GameBC510Command *)spriteLoadTexture((s32)dl, &D_80091840, 0, &sprite, 0, 0, 0, 2, 3);
             }
             dl = (GameBC510Command *)spriteDrawScreen((s32)dl, &sprite, (f32)x, (f32)y);
-            remaining = entry->timer - frameTicks;
+            remaining = D5F_ENTRIES[i].timer;
+            remaining -= frameTicks;
             if (remaining < 0) {
                 remaining = 0;
             }
-            entry->timer = remaining;
+            D5F_ENTRIES[i].timer = remaining;
         }
-        entry++;
-    } while (entry != (GameBC510Entry *)&D_800D24C0);
+    }
     return dl;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15090630 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_15090630.s")
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_1509093C.s")
 void func_15043D90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern u8 D_80083440[], D_800835C0[], D_80084160[], D_80084190[];
-extern f32 D_8009DD40, D_8009DD44, D_8009DD48;
 
 typedef struct GameBC510DisplayState {
     u8 matrices[0x80];
@@ -503,62 +376,68 @@ typedef struct GameBC510DisplayState {
 } GameBC510DisplayState;
 extern u8 D_800D24C8[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150911F4 CURRENT (2853) */
-GameBC510Command *func_150911F4(GameBC510Command *dl) {
-    s32 resource0, resource1, resource2, resource3;
-    s32 address;
-    s32 loaded;
-    GameBC510DisplayState *state;
+#define D5F_STATE ((GameBC510DisplayState *)D_800D24C8)
 
-    state = (GameBC510DisplayState *)(u32)D_800D24C8;
-    if (state->alpha == 0) {
+GameBC510Command *func_150911F4(GameBC510Command *dl) {
+    u16 resource0, resource1, resource2, resource3;
+    s32 address;
+    f32 angleX;
+    f32 angleY;
+    s32 loaded;
+    f32 posX;
+    f32 posY;
+    f32 posZ;
+
+    if (D5F_STATE->alpha == 0) {
         return dl;
     }
     { GameBC510Command *packet = dl++; packet->w0 = 0xDE000000; packet->w1 = (u32)D_80084160; }
     { GameBC510Command *packet = dl++; packet->w0 = 0xD9FFFFFF; packet->w1 = 0x400; }
     { GameBC510Command *packet = dl++; packet->w0 = 0xD9F1FDFE; packet->w1 = 0; }
     { GameBC510Command *packet = dl++; packet->w0 = 0xD9BDFFFF; packet->w1 = 0; }
-    if (state->alpha < 0xFF) {
+    if (D5F_STATE->alpha < 0xFF) {
         { GameBC510Command *packet = dl++; packet->w0 = 0xDB060020; packet->w1 = (u32)D_80083440; }
     } else {
         { GameBC510Command *packet = dl++; packet->w0 = 0xDB060020; packet->w1 = (u32)D_800835C0; }
     }
-    func_15043D90((s32)(state->matrices + (drawBufferIndex << 6)),
-                  -1.0f - state->x, -11.0f + state->y, 0.0f,
-                  D_8009DD40, D_8009DD40, D_8009DD40,
-                  D_8009DD44, 152.0f, D_8009DD48);
-    { GameBC510Command *packet = dl++; packet->w0 = 0xDA380003; packet->w1 = (u32)(state->matrices + (drawBufferIndex << 6)); }
+    posX = 667.0f;
+    posY = 152.0f;
+    posZ = -1668.0f;
+    angleY = -11.0f;
+    angleY += D5F_STATE->y;
+    angleX = -1.0f - D5F_STATE->x;
+    func_15043D90((s32)(D5F_STATE->matrices + (drawBufferIndex << 6)), angleX, angleY, 0.0f,
+                  4.05f, 4.05f, 4.05f, posX, posY, posZ);
+    { GameBC510Command *packet = dl++; packet->w0 = 0xDA380003; packet->w1 = (u32)(D5F_STATE->matrices + (drawBufferIndex << 6)); }
     { GameBC510Command *packet = dl++; packet->w0 = 0xF8000000; packet->w1 = 0xFF; }
     { GameBC510Command *packet = dl++; packet->w0 = 0xFA00F200; packet->w1 = 0; }
-    { GameBC510Command *packet = dl++; packet->w0 = 0xFB000000; packet->w1 = state->alpha; }
-    { GameBC510Command *packet = dl++; packet->w0 = 0xDB06000C; packet->w1 = (u32)(state->matrices + (drawBufferIndex << 6)); }
-    { GameBC510Command *packet = dl++; packet->w0 = 0xDB060004; packet->w1 = state->buffers[drawBufferIndex]; }
-    resource0 = state->resources[0];
-    if (resource0 != 0) {
+    { GameBC510Command *packet = dl++; packet->w0 = 0xFB000000; packet->w1 = D5F_STATE->alpha & 0xFF; }
+    { GameBC510Command *packet = dl++; packet->w0 = 0xDB06000C; packet->w1 = (u32)(D5F_STATE->matrices + (drawBufferIndex << 6)); }
+    { GameBC510Command *packet = dl++; packet->w0 = 0xDB060004; packet->w1 = D5F_STATE->buffers[drawBufferIndex]; }
+    resource0 = D5F_STATE->resources[0];
+    if (resource0) {
         address = func_1510D0EC(resource0, &loaded, 3, 0);
         { GameBC510Command *packet = dl++; packet->w0 = 0xdb060018; packet->w1 = address; }
     }
-    resource1 = state->resources[1];
-    if (resource1 != 0) {
+    resource1 = D5F_STATE->resources[1];
+    if (resource1) {
         address = func_1510D0EC(resource1, &loaded, 3, 0);
         { GameBC510Command *packet = dl++; packet->w0 = 0xdb06001c; packet->w1 = address; }
     }
-    resource2 = state->resources[2];
-    if (resource2 != 0) {
+    resource2 = D5F_STATE->resources[2];
+    if (resource2) {
         address = func_1510D0EC(resource2, &loaded, 3, 0);
         { GameBC510Command *packet = dl++; packet->w0 = 0xdb060028; packet->w1 = address; }
     }
-    resource3 = state->resources[3];
-    if (resource3 != 0) {
+    resource3 = D5F_STATE->resources[3];
+    if (resource3) {
         address = func_1510D0EC(resource3, &loaded, 3, 0);
         { GameBC510Command *packet = dl++; packet->w0 = 0xdb06002c; packet->w1 = address; }
     }
-    { GameBC510Command *packet = dl++; packet->w0 = 0xDE000000; packet->w1 = state->displayList; }
+    { GameBC510Command *packet = dl++; packet->w0 = 0xDE000000; packet->w1 = D5F_STATE->displayList; }
     { GameBC510Command *packet = dl++; packet->w0 = 0xDE000000; packet->w1 = (u32)D_80084190; }
     return dl;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150911F4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_150911F4.s")
 s32 func_1510D0EC(s32, s32 *, s32, s32);
 extern u8 D_D16;
 
