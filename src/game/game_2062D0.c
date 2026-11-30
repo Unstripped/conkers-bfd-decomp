@@ -155,11 +155,9 @@ extern f32 D_800AB43C, D_800AB440, D_800AB444, D_800AB448;
 void *func_10022EC0(void *, const void *, u32);
 f32 randomUnitFloat(void);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151D9014 CURRENT (380) */
-void *func_151D9014(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3,
-                   s32 arg4, s32 arg5, f32 arg6, s32 arg7, f32 arg8,
-                   f32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13,
-                   s32 arg14, s32 arg15) {
+void *func_151D9014(f32 *arg0, f32 *arg1, u8 arg2, f32 arg3, s16 arg4, u8 arg5,
+                    f32 arg6, u8 arg7, f32 arg8, f32 arg9, u8 arg10, s32 arg11,
+                    u8 arg12, u8 arg13, u8 arg14, s32 arg15) {
     void *result;
     Game1DC034Packet packet;
     Game1D9014Motion motion;
@@ -169,9 +167,8 @@ void *func_151D9014(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3,
     s32 random1;
     s32 mask;
 
-    packet.field1D = D_8008FCD0[((u8 *)&arg2)[3]]();
-    if (((u8 *)&arg10)[3] != 0) mode = 0x44;
-    else mode = 0x22;
+    packet.field1D = D_8008FCD0[arg2]();
+    mode = arg10 ? 0x44 : 0x22;
     packet.field08 = (mode << 8) + 3;
     packet.field00 = 0x200005;
     packet.field04 = 0;
@@ -184,7 +181,7 @@ void *func_151D9014(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3,
     packet.field18 = 0;
     packet.field19 = 0;
     packet.field1A = 0;
-    packet.field1B = ((u8 *)&arg5)[3];
+    packet.field1B = arg5;
     packet.field1C = 0xFF;
     packet.position = *(Game2062D0Vector3 *)arg0;
     packet.vector3C = *(Game2062D0Vector3 *)&D_800A5480;
@@ -192,39 +189,33 @@ void *func_151D9014(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3,
     packet.field22 = 1;
     packet.field54 = arg3;
     packet.field24 = 1.0f;
-    if (((u8 *)&arg10)[3] != 0) mask = 0x10000;
-    else mask = 0;
-    if (randomU32() & 1) random1 = 0x80;
-    else random1 = 0;
-    if (randomU32() & 1) random2 = 0x40;
-    else random2 = 0;
-    if (((s16 *)&arg4)[1] == -0x63) enabled = 0;
-    else enabled = 1;
-    if (D_800AB330[((u8 *)&arg2)[3]] != 0) mode = 0x800000;
-    else mode = 0;
-    packet.flags = mode | enabled | 6 | random2 | random1 | 0xC200 | mask;
-    if (((s16 *)&arg4)[1] == -0x63) {
-        packet.field0A = 0x12C;
+    mask = arg10 ? 0x10000 : 0;
+    random1 = (randomU32() & 1) ? 0x80 : 0;
+    random2 = (randomU32() & 1) ? 0x40 : 0;
+    enabled = arg4 == -0x63 ? 0 : 1;
+    mode = D_800AB330[arg2] != 0 ? 0x800000 : 0;
+    packet.flags = mode | enabled | 4 | 2 | random2 | random1 | 0x8000 | 0x4000 | 0x200 | mask;
+    if (arg4 == -0x63) {
+        packet.field0A = 300;
         packet.field1E = 1;
         packet.field20 = 0xFF;
     } else {
-        packet.field0A = ((s16 *)&arg4)[1] + 0x12;
+        packet.field0A = arg4 + 0x12;
         packet.field1E = 0x12;
         packet.field20 = 0xE;
     }
     packet.field60 = 6;
     packet.field61 = 8;
     packet.field64 = -1;
-    if (((u8 *)&arg7)[3] != 0) packet.field62 = 0x21;
-    else packet.field62 = 0x22;
+    packet.field62 = arg7 ? 0x21 : 0x22;
     packet.field63 = -1;
     packet.field65 = 0;
     packet.field5C = 0;
     packet.field66 = 0xFF;
     packet.field68 = 0;
     packet.field6C = D_800AB43C;
-    motion.angleX = randomU32();
-    motion.angleY = randomU32();
+    motion.angleX = randomU32() & 0xFF;
+    motion.angleY = randomU32() & 0xFF;
     if (packet.field1D == 0x40 || packet.field1D == 0x67) {
         motion.size = packet.scaleY = packet.scaleX = arg6 * D_800AB440;
     } else {
@@ -235,20 +226,17 @@ void *func_151D9014(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3,
     motion.amplitudeX = (randomUnitFloat() * 0.25f + D_800AB444) * motion.size;
     motion.amplitudeY = (randomUnitFloat() * 0.25f + D_800AB448) * motion.size;
     motion.scaleX = arg8;
-    motion.kind = ((u8 *)&arg2)[3];
+    motion.kind = arg2;
     motion.scaleY = arg9;
-    if (((u8 *)&arg12)[3] != 0) enabled = 0;
-    else enabled = 1;
-    if (((u8 *)&arg13)[3] != 0) mode = 2;
-    else mode = 0;
+    enabled = arg12 ? 0 : 1; mode = arg13 ? 2 : 0; // LAYOUT: one line puts the arg13 lbu before li v1,1
     motion.flags = mode | enabled;
-    result = func_15130280(&packet, 1, (struct Game15D730CopyBlock *)arg11,
-                          0x1C, ((u8 *)&arg14)[3], arg15);
-    if (result != NULL) func_10022EC0((u8 *)result + 0xA8, &motion, 0x1C);
+    result = func_15130280(&packet, 1, (struct Game15D730CopyBlock *)arg11, 0x1C, arg14, arg15);
+    if (result != NULL) {
+        func_10022EC0((u8 *)result + 0xA8, &motion, 0x1C);
+    }
     return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151D9014 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151D9014.s")
+
 
 
 s32 func_151D9534(u8 *, s32);
@@ -289,7 +277,7 @@ s32 func_151D9450(void *actor, void *arg1) {
 }
 s32 func_1514672C(f32 *);
 s32 collisionFindGround(f32 *, u16, f32, void *);
-void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
+void func_151D9B8C(u8, f32, u8, s32, f32 *, s16, u8, u8, u8, u8, s32);
 void func_151D9FC0(u8, f32, u8, s32, f32 *, u8, s32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
@@ -494,38 +482,40 @@ f32 func_15144A74(void *, void *);
 s32 func_15144E80(void *, void *, void *, void *);
 s32 vec3Normalize(Vec3f *, Vec3f *, f32 *, f32 *);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151D9B8C CURRENT (4763) */
-void func_151D9B8C(u8 arg0, f32 arg1, s32 arg2, s32 arg3, f32 *arg4,
-                   s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+void func_151D9B8C(u8 arg0, f32 arg1, u8 arg2, s32 arg3, f32 *arg4, s16 arg5,
+                   u8 arg6, u8 arg7, u8 arg8, u8 arg9, s32 arg10) {
     Game2062D0Particle particle;
     s32 timed;
     Vec3f first, second, normal, up;
     s32 mode;
     Game2062D0Secondary secondary;
+    s32 random3;
+    s32 lifetime;
+    s32 enabled;
     s32 random2;
     s32 random1;
-    s32 random3;
-    void *object;
 
     particle.field22 = 32;
     particle.field24 = 7;
     particle.kind = D_8008FD04[arg0]();
-    timed = (s16)arg5 == -1 ? 0 : 1;
+    timed = arg5 == -1 ? 0 : 1;
     mode = D_800AB330[arg0] != 0 ? 0x20000 : 0;
-    particle.flags = mode | timed | 0xF700;
-    if ((s16)arg5 == -1) particle.lifetime = 300;
-    else particle.lifetime = (s16)arg5;
+    particle.flags = mode | timed | 0x8000 | 0x4000 | 0x2000 | 0x1000 | 0x400 | 0x200 | 0x100;
+    if (arg5 == -1) {
+        particle.lifetime = 300;
+    } else {
+        particle.lifetime = arg5;
+    }
     particle.field8 = 0;
     particle.fieldC = 0;
+    particle.color = arg2;
     particle.alpha = 255;
     particle.b = 0;
     particle.g = 0;
     particle.r = 0;
     particle.field15 = 255;
-    particle.color = (u8)arg2;
-    timed = (u8)arg6 ? 2 : 3;
-    mode = 0x22;
-    if ((u8)arg7) mode = 0x3B;
+    timed = arg6 ? 2 : 3;
+    mode = arg7 ? 0x3B : 0x22;
     particle.mode = (mode << 16) + timed;
     particle.field7 = 0;
     particle.field16 = 0;
@@ -535,33 +525,34 @@ void func_151D9B8C(u8 arg0, f32 arg1, s32 arg2, s32 arg3, f32 *arg4,
     random1 = randomU32();
     random2 = randomU32();
     random3 = randomU32();
-    timed = (u8)arg7 ? 3 : 0;
-    mode = (u8)arg7 ? 255 : 0;
+    timed = arg7 ? 3 : 0;
+    mode = arg7 ? 255 : 0;
     if (func_1513C650((s32)&particle, 0, 0, arg3, arg4[0], arg4[1], arg4[2],
-                     arg1, arg1, random1 & 255, ((random3 & 1) * 2) + (random2 & 1),
-                     timed, mode, 0, (u8)arg9, arg10) != NULL && (u8)arg8 &&
+                      arg1, arg1, random1 & 255, ((random3 & 1) * 2) + (random2 & 1),
+                      timed, mode, 0, arg9, arg10) != NULL && arg8 &&
         func_15144E80((void *)arg3, &first, &second, &normal) != 0) {
         up = D_800AB3E8;
         vec3Normalize(&normal, &normal, NULL, NULL);
         if (func_15144A74(&normal, &up) < -0.5f) {
+            void *object;
+
             secondary.timer = 0;
-            timed = (s16)arg5;
             secondary.size = arg1 * 4.5f;
             secondary.direction = *(Vec3f *)arg4;
-            secondary.color = (u8)arg2;
-            secondary.mode = (u8)arg7;
+            secondary.color = arg2;
+            secondary.mode = arg7;
             secondary.kind = arg0;
-            if ((s16)arg5 == -1) timed = 300;
-            mode = (s16)arg5 == -1 ? 0 : 1;
-            object = effectTimedCreate((s16)timed, -1, 0x4A, -1, mode, 0, 0x18, (u8)arg9, arg10);
-            if (object != NULL) func_10022EC0((u8 *)object + 0x28, &secondary, 0x18);
+            lifetime = arg5 == -1 ? 300 : arg5;
+            enabled = arg5 == -1 ? 0 : 1;
+            object = effectTimedCreate(lifetime, -1, 0x4A, -1, enabled, 0, 0x18, arg9, arg10);
+            if (object != NULL) {
+                func_10022EC0((u8 *)object + 0x28, &secondary, 0x18);
+            }
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151D9B8C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151D9B8C.s")
-void *func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32, f32,
-                   f32, s32, s32, s32, s32, s32, s32);
+void *func_151D9014(f32 *, f32 *, u8, f32, s16, u8, f32, u8, f32,
+                   f32, u8, s32, u8, u8, u8, s32);
 extern f32 D_800A5480;
 extern f32 D_800AB464;
 extern f32 D_800AB468;
@@ -704,8 +695,8 @@ void *func_151DA08C(u8 kind, f32 size, f32 decay, u8 selector, s16 lifetime, s32
     }
     return result;
 }
-void *func_151DB5D0(s32, f32 *, f32 *, f32, f32, f32, f32,
-                    s32, s32, s32, s32, s32, s32, s32);
+void *func_151DB5D0(u8, f32 *, f32 *, f32, f32, f32, f32,
+                    s16, u8, s16, s16, u8, u8, s32);
 extern f32 frameDelta;
 
 
@@ -897,7 +888,6 @@ void *particleSpawn(Game2062D0Vector3 *position, Game2062D0Vector3 *velocity,
     return result;
 }
 
-void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 typedef struct {
     f32 x;
     u8 pad4[4];
@@ -1264,83 +1254,7 @@ typedef struct Game1DB5D0Extension {
 } Game1DB5D0Extension;
 
 extern void (*D_8008FD38[])(void *);
-extern f32 D_800AB4B4, D_800AB4B8, D_800AB4BC;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151DB5D0 CURRENT (2232) */
-void *func_151DB5D0(s32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4,
-                    f32 arg5, f32 arg6, s32 arg7, s32 arg8, s32 arg9,
-                    s32 arg10, s32 arg11, s32 arg12, s32 arg13) {
-    Game1DC034Packet packet;
-    void *result;
-    Game1DB5D0Extension extension;
-    s32 random2;
-    s32 timed;
-    s32 mode;
-    register s32 random1;
-
-    timed = ((u8 *)&arg11)[3] != 0 ? 1 : 0;
-    mode = arg5 == 1.0f ? 0 : 2;
-    extension.flags = mode | timed;
-    extension.scale = arg5;
-    extension.angleX = 0;
-    extension.angleY = 0;
-    extension.angleZ = 0;
-    if (((u8 *)&arg11)[3] != 0) {
-        extension.stepX = randomU32() % 7U - 3;
-        extension.stepY = randomU32() % 7U - 3;
-        extension.stepZ = randomU32() % 7U - 3;
-        extension.amplitude.x = (randomUnitFloat() * D_800AB4B4 + D_800AB4B4) * arg3;
-        extension.amplitude.y = (randomUnitFloat() * D_800AB4B8 + D_800AB4B8) * arg3;
-        extension.amplitude.z = (randomUnitFloat() * D_800AB4BC + D_800AB4BC) * arg3;
-    } else {
-        extension.stepX = 0;
-        extension.stepY = 0;
-        extension.stepZ = 0;
-        extension.amplitude = *(Vec3f *)&D_800A5480;
-    }
-    D_8008FD38[((u8 *)&arg0)[3]](&packet);
-    packet.field1D = 0x6C;
-    packet.field08 = 0x5103;
-    packet.field00 = 0x200005;
-    packet.field04 = 0x9F0600;
-    if (((s16 *)&arg7)[1] == -1) packet.field0A = 300;
-    else packet.field0A = ((s16 *)&arg7)[1];
-    packet.field0C = 0;
-    packet.field10 = 0;
-    packet.field17 = 255;
-    packet.field1C = 255;
-    packet.scaleX = arg3;
-    packet.scaleY = arg3;
-    packet.field1B = ((u8 *)&arg8)[3];
-    packet.position = *(Game2062D0Vector3 *)arg1;
-    packet.vector3C = *(Game2062D0Vector3 *)&D_800A5480;
-    packet.vector48 = *(Game2062D0Vector3 *)arg2;
-    packet.field54 = arg6;
-    packet.field1E = ((s16 *)&arg9)[1];
-    packet.field20 = ((s16 *)&arg10)[1];
-    if (((s16 *)&arg7)[1] == -1) packet.field22 = 1;
-    else packet.field22 = ((s16 *)&arg7)[1];
-    packet.field24 = arg4;
-    random1 = (randomU32() & 1) ? 0x80 : 0;
-    random2 = (randomU32() & 1) ? 0x40 : 0;
-    timed = ((s16 *)&arg7)[1] == -1 ? 0 : 1;
-    mode = ((u8 *)&arg11)[3] != 0 ? 0x1000 : 0;
-    packet.flags = mode | timed | 6 | random2 | random1 | 0xCE00 | 0x40000 | 0x800000;
-    packet.field60 = 8;
-    packet.field61 = 6;
-    packet.field62 = 5;
-    packet.field63 = -1;
-    packet.field64 = -1;
-    packet.field65 = 0;
-    packet.field5C = 0;
-    packet.field66 = 255;
-    packet.field68 = 1000;
-    packet.field6C = 1000.0f;
-    result = func_15130280(&packet, 1, NULL, 0x1C, ((u8 *)&arg12)[3], arg13);
-    if (result != NULL) func_10022EC0((u8 *)result + 0xA8, &extension, 0x1C);
-    return result;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_151DB5D0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DB5D0.s")
 /* Call context: func_15131918: unique active project prototype */
 /* Call context: byteAngleSin: unique active project prototype */
@@ -1414,18 +1328,17 @@ typedef struct {
     s32 field6C;
 } Game2062D0Params;
 
-void particleBurstEmit(s16 *, void *, s32, s32, s32);
+void particleBurstEmit(s16 *, void *, s32, u8, s32); // PROTO: u8 4th parameter as in game_127060.c (func_151DBAA8 keeps its u8 arg3 in a3)
 extern f32 D_800AB4C0;
 extern f32 D_800AB4C4;
 extern f32 D_800AB4C8;
 extern f32 D_800AB4CC;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151DBAA8 CURRENT (630) */
 void func_151DBAA8(Game2062D0Vector3 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
     Game2062D0Params params;
 
     params.vector = *arg0;
-    params.field50 = (s16) arg1;
+    params.field50 = arg1;
     params.field26 = 0xFF;
     params.field28 = -0x40;
     params.field2A = 0x2E;
@@ -1450,9 +1363,6 @@ void func_151DBAA8(Game2062D0Vector3 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4
     params.field60 = arg2;
     particleBurstEmit(&params.field24, &params.vector, 0, arg3, arg4);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151DBAA8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DBAA8.s")
-void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 
 typedef struct {
     f32 random_f;
@@ -1474,7 +1384,7 @@ void func_151DBBD4(f32 *position, s32 arg1, u8 *arg2, u8 arg3, s32 arg4) {
     func_151D9B8C(
         spawn.type,
         (spawn.random_f * 25.0f) + 10.0f,
-        ((spawn.random_i % 56U) + 0xC8) & 0xFF,
+        (spawn.random_i % 56U) + 0xC8,
         arg1 + 4,
         spawn.position,
         (randomU32() % 151U) + 0x96,
