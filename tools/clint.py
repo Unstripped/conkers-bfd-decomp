@@ -56,6 +56,22 @@ NOOP_OPS = {"^", "|", "+", "&", "*"}
 # `// ORIG:` citing an offset in the function's target asm: a construct the original object really
 # performs, not a hack (without an offset it stays a hack site)
 ORIG_OK = re.compile(r"// ORIG: .*\b0x[0-9A-Fa-f]{2,}\b")
+INT_HEX = re.compile(r"0[xX][0-9A-Fa-f]+")
+INT_OCT = re.compile(r"0[0-7]*")
+INT_DEC = re.compile(r"[1-9][0-9]*")
+
+
+def int_spelling_value(s):
+    """Value of a suffix-free non-negative C integer literal spelling (hex, octal, decimal), or None
+    (quality.py carry pairs such literals with same-value enum constants and macros)."""
+    if INT_HEX.fullmatch(s):
+        return int(s, 16)
+    if INT_OCT.fullmatch(s):
+        return int(s, 8)
+    if INT_DEC.fullmatch(s):
+        return int(s, 10)
+    return None
+
 
 _index = None
 

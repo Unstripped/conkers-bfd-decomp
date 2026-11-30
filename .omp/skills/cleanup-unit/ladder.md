@@ -112,13 +112,15 @@ A function with 3+ non-kept sites (warning sites not counted) also needs a fresh
   `func_ADDR` name). Note similarity never stales (similar notes re-ran the same attempts for
   rounds); a retry must instead name what is new (`new=`).
   An entry naming the function whose `unit` (`quirks.py add --unit`) produced the event (a carried event: the event it
-  copies; a re-keyed site's carried event has no producer: re-record the worker's lines with the new keys) does
+  copies, looked up under every key the function's sites had, so a re-keyed site's carried event keeps its producer) does
   not stale it; a later entry edit (correction) stales all its functions' rungs.
   Write notes in concrete register/offset terms (`$s1 holds sp+0x34 across the jal`): `history` and dossiers.
 - A method counts through its newest event by time (carried events keep their original time) if that is fresh and
   not `blocked`. A fresh `hit` makes the site OPEN `next=apply` (the sweep found a match nobody merged yet).
 - `carry` re-stamps a body that differs only by renames (local/param/global, beside unrelated file-scope edits;
-  layout-keeping `include/` fields; a re-keyed site); `--func NAME` avoids duplicate events; `--file-renames` carries
+  layout-keeping `include/` fields; a re-keyed site; the function itself renamed, identified through REV's symbol file)
+  or by same-value respellings (literal <-> enum constant or macro, enum renamed in place, an enum that only gained
+  constants); `--func NAME` avoids duplicate events; `--file-renames` carries
   `rename.py files` TU renames. Never carried: a fold (`D_x` → `base.field`), a reached type change, and ANY comment
   edit in the body (lead tag, FAKE->ORIG: "sites changed"): every agent rung goes stale, so a tag belongs in the worker's own merge.
 

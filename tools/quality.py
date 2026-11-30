@@ -21,7 +21,8 @@ method ladder that exhausts them, and the per-function `review` coverage.
                                          copies + list.tsv for `tools/permute.py batch`, plus
                                          DIR/headers/ (the tools/project.py include dirs the rows build against)
   uv run tools/quality.py report [--baseline REV] [--markdown]
-  uv run tools/quality.py carry --rev REV --unit U [--header-carve | --file-renames | --merged-from OLD.c...] [--dry-run] [--func NAME]... [src.c...]
+  uv run tools/quality.py carry --rev REV --unit U [--header-carve | --file-renames | --merged-from OLD.c...] [--dry-run] [--func NAME]...
+                                [--chunk N] [--jobs N] [src.c...]
                                          re-stamp results of functions that
                                          changed since REV only by renames of declared names (same type,
                                          field offset or symbol address; clang-checked) or only by
@@ -52,7 +53,12 @@ method ladder that exhausts them, and the per-function `review` coverage.
                                          (old name gone at HEAD, new one absent at REV, same tokens and
                                          clint record_layout once renamed) is a rename in the body, locals'
                                          types, field types and prototypes: "(type <old> renamed <new>,
-                                         identical)"; with --header-carve too.
+                                         identical)"; with --header-carve too. Integer literals
+                                         respelled as enum constants of the same value (the enum new in
+                                         the .c or an include/ header) compare as the literals, the
+                                         constants left out of the body's reach (automatic results
+                                         carry too): "(literals respelled as enum constants (NAME = v,
+                                         ...))".
                                          --header-carve: instead carry the automatic results of functions
                                          whose fp_local and sites are unchanged and whose reached include/
                                          declarations changed only by record carves keeping size, offsets,
@@ -86,6 +92,15 @@ method ladder that exhausts them, and the per-function `review` coverage.
                                          --func NAME (repeatable; REV's or HEAD's name): only those functions.
                                          A result already recorded or carried at HEAD's fingerprints (same
                                          method, time and outcome) is not carried again: reruns add nothing.
+                                         Files (REV..HEAD's changed src files by default) go in chunks of
+                                         --chunk N (default 25): one batched cfe compile per side per
+                                         chunk, the files analysed by --jobs N worker processes (default
+                                         every core, as Conker's pooled carry always ran; --header-carve's too), each chunk's
+                                         lines printed and its events appended to the ledger as it
+                                         finishes, with `carry: chunk I/N: E events: <files>` on stderr. An
+                                         interrupted run keeps its finished chunks. A file whose cfe compile
+                                         fails is left out (`carry: not carried <file>: <error>` on stderr)
+                                         and the run exits 1 once the other chunks are done.
 
 Ledger: drafts/quality/ (env CONKER_QUALITY_LEDGER overrides), append-only, sharded: units.jsonl plus
 <seg>/<VRAM top 16 bits>.jsonl (one function's events always share a shard). Functions are keyed
@@ -165,6 +180,7 @@ record line: <site-key|func:<seg>:<name>> <method> <outcome> [quirks=Q1,Q2] [sec
 """
 import argparse
 import collections
+import contextlib
 import datetime
 import hashlib
 import itertools
@@ -558,7 +574,8 @@ def analyze(path, seg, text=None, uninit=False, src=None, hdrs=None, keep=False,
     rev; SRC: the src file PATH is a copy of, for function identity; HDRS: {include/ path: text or
     None} overriding the working-tree headers, as `included`; KEEP adds tu, scope, toks (the file's
     own tokens) and by_line). REV: TEXT is REV's, analysed with REV's headers (HDRS default
-    `rev_headers(REV)`) and compiled against them. WARNINGS (not with HDRS unless REV is given): the
+    `rev_headers(REV)`) and compiled against them, its functions identified by REV's own symbol file
+    first (`sym_addr`: a function renamed since REV). WARNINGS (not with HDRS unless REV is given): the
     IDO cfe warnings of the matching compile (`cwarn.collect`, or WARNS when given) become `warning`
     sites (plus `warning`: "<code> <msg>") and `warnings` counts them all (header paths included; None
     without WARNINGS). A failed compile raises `cwarn.CompileError`."""
@@ -594,7 +611,7 @@ def analyze(path, seg, text=None, uninit=False, src=None, hdrs=None, keep=False,
     top = "\n".join(l for i, l in enumerate(lines) if i not in inside)
     hdr = fp_hdr(text, os.path.dirname(path), hdrs)
     toks = file_tokens(tu, path)
-    scope, by_line = Scope(tu), idents_by_line(toks)
+    scope, by_line = Scope(tu, [(full, text), *over]), idents_by_line(toks)
     raw, park, paired = collections.defaultdict(list), parked_lines(lines), set()
     for i, l in enumerate(lines):
         hack_tag = "// FAKE" in l or "// PROTO:" in l or ("// ORIG" in l and not clint.ORIG_OK.search(l))
@@ -626,7 +643,10 @@ def analyze(path, seg, text=None, uninit=False, src=None, hdrs=None, keep=False,
         raw[k] += [((line - 1,), kind, False, None) for line, kind, _ in d.pop("untagged") if line - 1 not in on_tagged]
     unresolved = []
     for k, d in enumerate(defs):
-        v = d["vram"] = resolve_vram(seg, d["name"], src or path)
+        v = sym_addr(seg, d["name"], rev, own_only=True) if rev is not None else None
+        if v is None:
+            v = resolve_vram(seg, d["name"], src or path)
+        d["vram"] = v
         if v is None:
             unresolved.append(d["name"])
         d["fp_local"] = ledger.sha1("\n".join(lines[d["line"] - 1:d["end"]]) + "\0" + top)[:16]
@@ -688,13 +708,44 @@ def load_events():
     return [json.loads(line) for p in paths for line in open(p) if line.strip()]
 
 
-def index_events(events):
-    """(site key -> events, (seg, VRAM8) -> function-level events), each in ledger order."""
-    by_site, by_func = collections.defaultdict(list), collections.defaultdict(list)
+def index_events(events, by_site=None, by_func=None):
+    """(site key -> events, (seg, VRAM8) -> function-level events), each in ledger order (added to BY_SITE and
+    BY_FUNC when given). BY_SITE also maps
+    (seg, VRAM8) to the function's site events under every key its sites had (a site whose line changed is
+    re-keyed, and carry copies its events to the new key): where `origin_unit` finds what they copy."""
+    if by_site is None:
+        by_site, by_func = collections.defaultdict(list), collections.defaultdict(list)
     for e in events:
         if e.get("type") == "quality":
-            (by_site[e["site"]] if e["site"] else by_func[(e["seg"], e["vram"])]).append(e)
+            if e["site"]:
+                by_site[e["site"]].append(e)
+                by_site[(e["seg"], e["vram"])].append(e)
+            else:
+                by_func[(e["seg"], e["vram"])].append(e)
     return by_site, by_func
+
+
+def load_units():
+    """The ledger's unit records (units.jsonl), the only events `unit_events` reads."""
+    p = os.path.join(LEDGER, "units.jsonl")
+    return [json.loads(line) for line in open(p) if line.strip()] if os.path.exists(p) else []
+
+
+class Shards:
+    """`index_events` of the ledger read one shard at a time: `need(seg, vram)` indexes the shard holding
+    that function's events (`_shard`: all of them share it) the first time a function in it is asked for,
+    so a reader of a few functions skips most of the ledger."""
+
+    def __init__(self):
+        self.by_site, self.by_func, self.read = collections.defaultdict(list), collections.defaultdict(list), set()
+
+    def need(self, seg, vram):
+        p = _shard({"seg": seg, "vram": f"{vram:08X}"})
+        if p not in self.read:
+            self.read.add(p)
+            if os.path.exists(p):
+                with open(p) as f:
+                    index_events((json.loads(line) for line in f if line.strip()), self.by_site, self.by_func)
 
 
 def append_events(events):
@@ -776,8 +827,9 @@ def hdr_fresh(e, now_fp):
 
 def origin_unit(e, evs=()):
     """The unit whose agent produced E. A carried event (agent `carry`) holds an earlier result under
-    the carrying unit: its producer is the uncarried event of the same method and time in EVS (None
-    when that is not among them, e.g. a re-keyed site)."""
+    the carrying unit: its producer is the uncarried event of the same method and time in EVS (for a
+    site event, `index_events`' events of the function's every site key: a re-keyed site's carried
+    events copy ones recorded under its earlier key), None when that is not among them."""
     if e.get("agent") != "carry":
         return e.get("unit")
     return next((x.get("unit") for x in evs
@@ -796,28 +848,28 @@ def fresh(e, now_fp, name, evs=()):
     return not knowledge_after(name or e["name"], e["t"], origin_unit(e, evs))
 
 
-def mark(evs, method, now_fp, name):
+def mark(evs, method, now_fp, name, origins=None):
     """('✓' | 'stale' | '—', newest event of METHOD or None, whether it is fresh). Newest by `t`
     (ties: ledger order): carried events keep their original time, so one appended after a later
-    agent event must not win."""
+    agent event must not win. ORIGINS: the events `origin_unit` searches (default EVS)."""
     e = None
     for x in evs:
         if x["method"] == method and (e is None or x["t"] >= e["t"]):
             e = x
     if e is None:
         return "—", None, False
-    if not fresh(e, now_fp, name, evs):
+    if not fresh(e, now_fp, name, evs if origins is None else origins):
         return "stale", e, False
     return ("—" if e["outcome"] == "blocked" else "✓"), e, True
 
 
-def ladder(site, events, now_fp):
-    """dict(done, next, marks={method: mark}, kept) of one site."""
+def ladder(site, events, now_fp, origins=None):
+    """dict(done, next, marks={method: mark}, kept) of one site. ORIGINS: `mark`'s."""
     evs = [e for e in events if e.get("site") == site["key"]]
     kind, name = site["kind"], site.get("name")
     marks, last = {}, {}
     for m in dict.fromkeys([*LADDER[kind], *(e["method"] for e in evs)]):
-        marks[m], last[m], _ = mark(evs, m, now_fp, name)
+        marks[m], last[m], _ = mark(evs, m, now_fp, name, origins)
     term = {"dead-if": "classify", "goto": "goto-hand", "warning": "retype"}.get(kind)
     kept = bool(term) and marks.get(term) == "✓" and last[term]["outcome"] == "kept"
     shown = {m: marks[m] for m in LADDER[kind]}
@@ -840,12 +892,12 @@ def exhausted(site, events, now_fp):
 def function_state(fn, by_site, by_func):
     """dict(done, next, review, reconstruct, sites=[(site, ladder)], open=[(site, ladder)], waived, fake):
     FAKE = its FAKE-kind sites; such a function is never done (next=retry once nothing else is missing)."""
-    fp, name = (fn["fp_local"], fn["fp_hdr"], fn.get("fp_hdr2")), fn["name"]
-    fevs = by_func.get((fn["seg"], f"{fn['vram']:08X}"), [])
+    fp, name, fk = (fn["fp_local"], fn["fp_hdr"], fn.get("fp_hdr2")), fn["name"], (fn["seg"], f"{fn['vram']:08X}")
+    fevs = by_func.get(fk, [])
     review = mark(fevs, "review", fp, name)[0]
     _, ve, vf = mark(fevs, "views", fp, name)
     waived = vf and ve["outcome"] == "blocked" and bool(ve["note"])
-    sites = [(s, ladder(s, by_site.get(s["key"], []), fp)) for s in fn["sites"]]
+    sites = [(s, ladder(s, by_site.get(s["key"], []), fp, by_site.get(fk))) for s in fn["sites"]]
     open_ = [(s, r) for s, r in sites if not r["done"] and not (s["kind"] == "proto-type" and waived)]
     rec = (mark(fevs, "reconstruct", fp, name)[0]
            if sum(not r["kept"] for s, r in sites if s["kind"] != "warning") >= 3 else None)
@@ -1604,8 +1656,11 @@ def attempts(fn, by_site, by_func, models):
     event it copies) the strongest model, `best` the strongest unit (-1: none), `units` their
     count, `strong` the units at strength 3, `last` the newest counted event's time ("": none; a
     carried event keeps its original time). MODELS: load_models()."""
+    fk = (fn["seg"], f"{fn['vram']:08X}")
     evs = [e for s in fn["sites"] if s["kind"] in HACK_KINDS for e in by_site.get(s["key"], [])]
-    evs += [e for e in by_func.get((fn["seg"], f"{fn['vram']:08X}"), []) if e["method"] == "reconstruct"]
+    rec = [e for e in by_func.get(fk, []) if e["method"] == "reconstruct"]
+    evs += rec
+    origins = by_site[fk] + rec if fk in by_site else evs  # what carried events copy: earlier site keys too
     per_unit, last = {}, ""
     for e in evs:
         if e["method"] not in HARD or e.get("agent") == "sweep":
@@ -1613,9 +1668,9 @@ def attempts(fn, by_site, by_func, models):
         last = max(last, e["t"])
         src = e
         if e.get("agent") == "carry":
-            src = next((x for x in evs if x.get("agent") != "carry" and x["method"] == e["method"]
+            src = next((x for x in origins if x.get("agent") != "carry" and x["method"] == e["method"]
                         and x["t"] == e["t"]), e)
-        unit = (origin_unit(e, evs) or e["unit"]) if e.get("agent") == "carry" else e["unit"]
+        unit = (origin_unit(e, origins) or e["unit"]) if e.get("agent") == "carry" else e["unit"]
         sel = e.get("model") or src.get("model") or models.get((src["unit"], src["agent"]))
         per_unit[unit] = max(per_unit.get(unit, 0), strength(sel))
     return dict(best=max(per_unit.values(), default=-1), units=len(per_unit),
@@ -1736,14 +1791,17 @@ ADDR_NAME = re.compile(r"(?:D|func)_([0-9A-F]{8})")
 _symtext = {}
 
 
-def sym_addr(seg, name, rev):
+def sym_addr(seg, name, rev, own_only=False):
     """Address of global symbol NAME seen from segment SEG in the symbol files at REV (None: the
-    working tree), or None: SEG's own symbol files, then main's (every segment links against it).
+    working tree), or None: SEG's own symbol files, then main's and game's (main-segment files reference
+    names game-us.txt defines); OWN_ONLY: SEG's own symbol files only (a function SEG's C defines).
     `D_XXXXXXXX`/`func_XXXXXXXX` names carry their address."""
     m = ADDR_NAME.fullmatch(name)
     if m:
         return int(m.group(1), 16)
-    for f in dict.fromkeys([*project.SEGMENTS[seg].symbol_files, *project.SEGMENTS["main"].symbol_files, *project.SEGMENTS["game"].symbol_files]):
+    own = project.SEGMENTS[seg].symbol_files
+    for f in dict.fromkeys([*own] + ([] if own_only else [*project.SEGMENTS["main"].symbol_files,
+                                                          *project.SEGMENTS["game"].symbol_files])):
         if (f, rev) not in _symtext:
             if rev:
                 text = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=ROOT, capture_output=True, text=True).stdout
@@ -1794,9 +1852,19 @@ def field_record(tok):
     return p.type.get_canonical().spelling if p is not None else None
 
 
+def token_cursor(tok):
+    """TOK's cursor, read once per token: `Token.cursor` annotates the token anew (clang_annotateTokens,
+    about 0.5 ms) on every read, and carry checks a file's top-level tokens again for each function."""
+    try:
+        return tok.quality_cursor
+    except AttributeError:
+        tok.quality_cursor = c = tok.cursor
+        return c
+
+
 def type_ref(tok):
     """`type_spelling` of the type a type-name token (a typedef or record tag reference) names, else None."""
-    c = tok.cursor
+    c = token_cursor(tok)
     return type_spelling(c.type) if c is not None and c.kind == CursorKind.TYPE_REF else None
 
 
@@ -1824,7 +1892,7 @@ def respell(v, m):
 
 def macro_def(tok):
     """The MACRO_DEFINITION cursor a macro-name token expands, else None."""
-    c = tok.cursor
+    c = token_cursor(tok)
     ref = c.referenced if c is not None and c.kind == CursorKind.MACRO_INSTANTIATION else None
     return ref if ref is not None and ref.kind == CursorKind.MACRO_DEFINITION else None
 
@@ -1850,14 +1918,280 @@ def macro_renames(old_toks, new_toks):
                    and macro_def(x) is not None and macro_def(y) is not None})
 
 
-def file_tokens(tu, path):
-    """Non-comment tokens of PATH's own text, in order."""
-    want, own = os.path.realpath(os.path.join(ROOT, path)), {}
-    out = []
-    for t in tu.get_tokens(extent=tu.cursor.extent):
-        if t.kind == TokenKind.COMMENT or t.location.file is None:
+def enum_literal_pairs(old_toks, new_toks):
+    """{id(new token): old token} for each position where OLD_TOKS has a suffix-free non-negative integer
+    literal and NEW_TOKS an identifier naming an enum constant of the same value (`enum_value`); {} when the
+    lists differ in length or no position pairs."""
+    if len(old_toks) != len(new_toks):
+        return {}
+    out = {}
+    for x, y in zip(old_toks, new_toks):
+        if x.kind != TokenKind.LITERAL or y.kind != TokenKind.IDENTIFIER:
             continue
-        name = t.location.file.name
+        v = clint.int_spelling_value(x.spelling)
+        if v is None:
+            continue
+        c = y.cursor
+        ref = (c.referenced if c is not None else None) or c
+        if ref is not None and ref.kind == CursorKind.ENUM_CONSTANT_DECL and ref.enum_value == v:
+            out[id(y)] = x
+    return out
+
+
+MACRO_ALIAS_DEPTH = 8
+
+
+def macro_int_value(d, scope=None, chain=None):
+    """Value of object-like macro definition D whose replacement list is one suffix-free non-negative integer
+    literal, parenthesized or not (`#define G_IM_SIZ_8b 1`), or with SCOPE (a `Scope`) the name of another such
+    macro, followed up to MACRO_ALIAS_DEPTH links (`#define PFS_ERR_CONTRFAIL CONT_OVERRUN_ERROR`; every
+    definition of a link must agree, a cycle ends the chain), else None. CHAIN (a list) receives the names of the
+    macros followed after D."""
+    seen = set()
+    for _ in range(MACRO_ALIAS_DEPTH):
+        params, body = macro_signature(d)
+        if params is not None:
+            return None
+        if len(body) == 3 and body[0] == "(" and body[2] == ")":
+            body = body[1:2]
+        if len(body) != 1:
+            return None
+        v = clint.int_spelling_value(body[0])
+        if v is not None or scope is None or not re.fullmatch(r"[A-Za-z_]\w*", body[0]) or body[0] in seen:
+            return v
+        seen.add(body[0])
+        defs = [c for c in scope.idx.get(body[0], ()) if c.kind == CursorKind.MACRO_DEFINITION]
+        if not defs or len({macro_signature(c) for c in defs}) != 1:
+            return None
+        if chain is not None:
+            chain.append(body[0])
+        d = defs[0]
+    return None
+
+
+def macro_unchanged(names, old_scope, new_scope):
+    """Whether every macro of NAMES has the same definition text at REV (OLD_SCOPE) and HEAD (NEW_SCOPE)."""
+    return all(new_scope.direct(n)[0] and new_scope.direct(n)[0] == old_scope.direct(n)[0] for n in names)
+
+
+def macro_literal_pairs(old_toks, new_toks, old_scope, new_scope):
+    """{id(new token): old token} for each position where OLD_TOKS has a suffix-free non-negative integer
+    literal and NEW_TOKS an object-like macro of that value (`macro_int_value`, through alias chains) whose
+    definition, and every alias it follows, has the same text at REV (OLD_SCOPE, REV's text parsed with REV's
+    headers) and HEAD (NEW_SCOPE); {} when the lists differ in length or no position pairs."""
+    if len(old_toks) != len(new_toks):
+        return {}
+    out = {}
+    for x, y in zip(old_toks, new_toks):
+        if x.kind != TokenKind.LITERAL or y.kind != TokenKind.IDENTIFIER:
+            continue
+        v, d, chain = clint.int_spelling_value(x.spelling), macro_def(y), [y.spelling]
+        if v is None or d is None or macro_int_value(d, new_scope, chain) != v:
+            continue
+        if macro_unchanged(chain, old_scope, new_scope):
+            out[id(y)] = x
+    return out
+
+
+def value_of(tok, scope):
+    """(integer, macros followed) a value spelling TOK denotes in SCOPE: a suffix-free non-negative integer
+    literal, a reference to an enum constant (`enum_value`; not its declarator) or an object-like macro
+    (`macro_int_value`, alias chains followed); (None, []) for anything else."""
+    if tok.kind == TokenKind.LITERAL:
+        return clint.int_spelling_value(tok.spelling), []
+    if tok.kind != TokenKind.IDENTIFIER:
+        return None, []
+    d = macro_def(tok)
+    if d is not None:
+        chain = [tok.spelling]
+        return macro_int_value(d, scope, chain), chain
+    c = tok.cursor
+    ref = c.referenced if c is not None and c.kind == CursorKind.DECL_REF_EXPR else None
+    return (ref.enum_value, []) if ref is not None and ref.kind == CursorKind.ENUM_CONSTANT_DECL else (None, [])
+
+
+def value_pairs(old_toks, rev_toks, new_toks, old_scope, new_scope, taken=()):
+    """({id(new token): old token}, [(old, new, value)]) for each position (not in TAKEN, ids of NEW_TOKS already
+    paired) where OLD_TOKS and NEW_TOKS spell the same int-range integer differently, each a literal, an enum
+    constant or an object-like macro (`value_of`: `AL_MIDI_Stop` -> `CSP_CTRL_FADE_SET`, both 252): the old side
+    read from REV_TOKS (OLD_TOKS' text parsed with REV's headers, OLD_SCOPE), the new from NEW_SCOPE, and every
+    macro followed on either side keeping its definition text (`macro_unchanged`); ({}, []) when the lists differ
+    in length or no position pairs."""
+    out, respelled = {}, []
+    if not len(old_toks) == len(rev_toks) == len(new_toks):
+        return out, respelled
+    for x, r, y in zip(old_toks, rev_toks, new_toks):
+        if id(y) in taken or x.spelling == y.spelling or x.spelling != r.spelling:
+            continue
+        (ov, oc), (nv, nc) = value_of(r, old_scope), value_of(y, new_scope)
+        if ov is None or ov != nv or not -0x80000000 <= ov < 0x80000000 or not macro_unchanged(
+                oc + nc, old_scope, new_scope):
+            continue
+        out[id(y)] = x
+        respelled.append((x.spelling, y.spelling, ov))
+    return out, respelled
+
+
+def enum_decl(scope, name):
+    """The ENUM_DECL cursor declaring enum constant NAME in SCOPE (`top_index`), else None."""
+    return next((c for c in scope.idx.get(name, ()) if c.kind == CursorKind.ENUM_DECL), None)
+
+
+def enum_constants(e):
+    """[(name, value)] of the constants enum declaration E declares, in order."""
+    return [(c.spelling, c.enum_value) for c in e.get_children() if c.kind == CursorKind.ENUM_CONSTANT_DECL]
+
+
+def enum_renamed(old_scope, new_scope, old_name, new_name):
+    """(enum spelling, {old constant: new}, every name of the enum on both sides) when enum constant
+    OLD_NAME of OLD_SCOPE (REV) was renamed in place to NEW_NAME of NEW_SCOPE (HEAD): both enums in the
+    same file, the same constant values in order, each renamed name declared on its own side only, and
+    the declaration tokens equal once the renames apply; else None."""
+    oe, ne = enum_decl(old_scope, old_name), enum_decl(new_scope, new_name)
+    if oe is None or ne is None or rel(os.path.join(ROOT, oe.location.file.name)) != rel(
+            os.path.join(ROOT, ne.location.file.name)):
+        return None
+    oc, nc = enum_constants(oe), enum_constants(ne)
+    if len(oc) != len(nc) or any(ov != nv for (_, ov), (_, nv) in zip(oc, nc)):
+        return None
+    m = {o: n for (o, _), (n, _) in zip(oc, nc) if o != n}
+    if m.get(old_name) != new_name or any(new_scope.idx.get(o) for o in m) or any(
+            old_scope.idx.get(n) for n in m.values()):
+        return None
+    if [m.get(t.spelling, t.spelling) for t in decl_tokens(oe)] != [t.spelling for t in decl_tokens(ne)]:
+        return None
+    names = {n for n in (oe.spelling, ne.spelling) if re.fullmatch(r"\w+", n)} | {n for n, _ in oc + nc}
+    return oe.spelling, m, names
+
+
+def enum_superset(old_scope, new_scope, old_name, new_name):
+    """'enum <tag> superset, N constants added' when NEW_NAME is the tag or a constant (`top_index`) of an enum of
+    NEW_SCOPE (HEAD) that extends, in the same file and under the same tag, the one enum of OLD_SCOPE (REV) declaring
+    the constants they share: each constant that enum had at REV is still declared with the same value. OLD_NAME
+    must be that REV enum's tag or constant, or undeclared at REV (a constant added). Else None: a constant removed
+    or revalued, or moved in from another enum."""
+    ncur, ocur = new_scope.idx.get(new_name, []), old_scope.idx.get(old_name, [])
+    if len(ncur) != 1 or ncur[0].kind != CursorKind.ENUM_DECL or len(ocur) > 1:
+        return None
+    ne = ncur[0]
+    nc = dict(enum_constants(ne))
+
+    def key(c):
+        return rel(os.path.join(ROOT, c.location.file.name)), c.extent.start.offset
+
+    olds = {key(e): e for e in (enum_decl(old_scope, n) for n in nc) if e is not None}
+    if len(olds) != 1:
+        return None
+    (oe,) = olds.values()
+    if (ocur and key(ocur[0]) != key(oe)) or key(oe)[0] != key(ne)[0]:
+        return None
+    tags = [e.spelling if re.fullmatch(r"\w+", e.spelling) else None for e in (oe, ne)]
+    oc = enum_constants(oe)
+    if tags[0] != tags[1] or any(nc.get(n) != v for n, v in oc):
+        return None
+    added = len(nc) - len(oc)
+    return f"enum {tags[1] or 'of ' + oc[0][0]} superset, {added} constant{'' if added == 1 else 's'} added"
+
+
+def enum_constant_renames(old_toks, rev_toks, new_toks, old_scope, new_scope):
+    """({id(new token): old token}, [(old, new, value, enum spelling)], names of those enums) for each
+    position where REV_TOKS (OLD_TOKS' text parsed with REV's headers, OLD_SCOPE) names an enum constant
+    and NEW_TOKS (NEW_SCOPE) another constant of the same value (`enum_value`) of the same enum renamed in
+    place (`enum_renamed`); ({}, [], set()) when the lists differ in length or no position pairs."""
+    out, renames, names = {}, [], set()
+    if not len(old_toks) == len(rev_toks) == len(new_toks):
+        return out, renames, names
+    for x, r, y in zip(old_toks, rev_toks, new_toks):
+        if r.kind != TokenKind.IDENTIFIER or y.kind != TokenKind.IDENTIFIER or r.spelling == y.spelling \
+                or x.spelling != r.spelling:
+            continue
+        rref, yref = ((c.referenced if c is not None else None) or c for c in (r.cursor, y.cursor))
+        if rref is None or yref is None or rref.kind != CursorKind.ENUM_CONSTANT_DECL \
+                or yref.kind != CursorKind.ENUM_CONSTANT_DECL or rref.enum_value != yref.enum_value:
+            continue
+        hit = enum_renamed(old_scope, new_scope, r.spelling, y.spelling)
+        if hit is None:
+            continue
+        out[id(y)] = x
+        renames.append((r.spelling, y.spelling, yref.enum_value, hit[0]))
+        names |= hit[2]
+    return out, renames, names
+
+
+def respelling_notes(new_toks, lit, mac, renamed, values=()):
+    """Carry notes for the respellings in NEW_TOKS: `enum_literal_pairs` (LIT), `macro_literal_pairs` (MAC),
+    `enum_constant_renames`' renames (RENAMED) and `value_pairs`' respellings (VALUES)."""
+    notes = []
+    for pairs_of, what in ((lit, "enum constants"), (mac, "macros of unchanged definitions")):
+        if pairs_of:
+            notes.append(f"literals respelled as {what} (" + ", ".join(sorted(
+                {f"{t.spelling} = {clint.int_spelling_value(pairs_of[id(t)].spelling)}" for t in new_toks
+                 if id(t) in pairs_of})) + ")")
+    if renamed:
+        notes.append("enum constants renamed in place (" + ", ".join(sorted(
+            {f"{o} -> {n} = {v}" for o, n, v, _ in renamed})) + "), " + ", ".join(sorted(
+            {e or "their enum" for *_, e in renamed})) + " otherwise identical")
+    if values:
+        notes.append("values respelled, same value (" + ", ".join(sorted({f"{o} -> {n} = {v}" for o, n, v in values}))
+                     + ")")
+    return notes
+
+
+def value_respelled(old_scope, old_name, new_scope, new_name, m=None):
+    """(`NEW_NAME <respelling notes>`, names) when OLD_NAME's top-level declarations in OLD_SCOPE (REV's text
+    parsed with REV's headers) and NEW_NAME's in NEW_SCOPE pair one-to-one, file by file in order, with the
+    same tokens once M's identifier renames apply to the old ones, apart from integer literals respelled as
+    enum constants of the same value (`enum_literal_pairs`) or as object-like macros of the same value whose
+    definition is unchanged (`macro_literal_pairs`), enum constants renamed in place keeping their value
+    (`enum_constant_renames`), and any other value spelling respelled with the same value (`value_pairs`):
+    `s32 gInitialMap = 0x28;` -> `= MAP_STARTUP;`. NAMES: every name of the enums renamed in place (their two
+    versions differ only by the renames). None when nothing was respelled or anything else differs, another
+    value included."""
+    m = m or {}
+
+    def decls(scope, name):
+        return sorted(scope.idx.get(name, []), key=lambda c: (
+            rel(os.path.join(ROOT, c.location.file.name)), c.extent.start.offset))
+
+    ocs, ncs = decls(old_scope, old_name), decls(new_scope, new_name)
+    if not ocs or len(ocs) != len(ncs):
+        return None
+    toks, lit, mac, ren, renamed, names, val, values = [], {}, {}, {}, [], set(), {}, []
+    for oc, nc in zip(ocs, ncs):
+        ot, nt = decl_tokens(oc), decl_tokens(nc)
+        if len(ot) != len(nt) or rel(os.path.join(ROOT, oc.location.file.name)) != rel(
+                os.path.join(ROOT, nc.location.file.name)):
+            return None
+        lit.update(enum_literal_pairs(ot, nt))
+        mac.update(macro_literal_pairs(ot, nt, old_scope, new_scope))
+        r, rn, nm = enum_constant_renames(ot, ot, nt, old_scope, new_scope)
+        ren.update(r)
+        renamed += rn
+        names |= nm
+        v, vs = value_pairs(ot, ot, nt, old_scope, new_scope, taken={**lit, **mac, **ren})
+        val.update(v)
+        values += vs
+        for x, y in zip(ot, nt):
+            if id(y) not in lit and id(y) not in mac and id(y) not in ren and id(y) not in val and y.spelling != (
+                    m.get(x.spelling, x.spelling) if x.kind == TokenKind.IDENTIFIER else x.spelling):
+                return None
+        toks += nt
+    if not (lit or mac or ren or val):
+        return None
+    return f"{new_name} " + "; ".join(respelling_notes(toks, lit, mac, renamed, values)), names
+
+
+def file_tokens(tu, path):
+    """Non-comment tokens of PATH's own text, in order. `realpath` runs once per distinct file a token
+    comes from (per token it cost seconds per file on Windows)."""
+    want, own, out = os.path.realpath(os.path.join(ROOT, path)), {}, []
+    for t in tu.get_tokens(extent=tu.cursor.extent):
+        if t.kind == TokenKind.COMMENT:
+            continue
+        f = t.location.file
+        if f is None:
+            continue
+        name = f.name
         if name not in own:
             own[name] = os.path.realpath(os.path.join(ROOT, name)) == want
         if own[name]:
@@ -2154,9 +2488,25 @@ def header_renames(path, old_scope, old_closure, new_scope, new_closure, fwd, ol
         return None, None, clash
     olds, recs, moved = {sfwd.get(k, k): k for k in old_closure}, [], {}
     oneside, leaves = [], set()
+    # declarations whose text differs only by literals respelled as same-value enum constants or macros, or by
+    # enum constants renamed in place (`value_respelled`); the enums renamed in place compare as unchanged
+    vresp, vnames = {}, set()
+    for name in sorted(set(olds) & set(new_closure)):
+        if renamed_texts(old_scope, olds[name], sfwd) != new_closure[name]:
+            vr = value_respelled(old_scope, olds[name], new_scope, name, sfwd)
+            if vr is not None:
+                vresp[name] = vr[0]
+                vnames |= vr[1]
     for name in sorted(set(olds) | set(new_closure)):
+        if name in vnames and name not in vresp:
+            continue
         if name not in olds or name not in new_closure:
-            oneside.append((name, name in new_closure))
+            # a constant added to an enum that only gained constants (`enum_superset`)
+            sup = enum_superset(old_scope, new_scope, name, name) if name in new_closure else None
+            if sup is not None:
+                moved[name] = sup
+            else:
+                oneside.append((name, name in new_closure))
             continue
         o, nv = olds[name], new_closure[name]
         if renamed_texts(old_scope, o, sfwd) == nv:
@@ -2189,6 +2539,10 @@ def header_renames(path, old_scope, old_closure, new_scope, new_closure, fwd, ol
             if how is None and resp is None:
                 resp = respelled(o, name, sfwd)
             if how is None and resp is None:
+                resp = vresp.get(name)
+            if how is None and resp is None:
+                resp = enum_superset(old_scope, new_scope, o, name)
+            if how is None and resp is None:
                 return None, None, mwhy or f"{name} changed"
             moved[name] = f"{how}, identical" if how is not None else resp
             if how is None:
@@ -2213,6 +2567,9 @@ def header_renames(path, old_scope, old_closure, new_scope, new_closure, fwd, ol
                 if tag is not None:  # layout checked above
                     resp = f"record {name} tag added, same layout" + (
                         f"; type names respelled ({', '.join(tag)}), same canonical types" if tag else "")
+            if resp is None:
+                vr = value_respelled(old_scope, o, new_scope, name, fmap)
+                resp = f"record {vr[0]}" if vr is not None else None
             if resp is None:
                 frn = None
         if frn is None:
@@ -2272,11 +2629,52 @@ def decl_tokens(c):
     return [t for t in c.get_tokens() if t.kind != TokenKind.COMMENT and (stop is None or t.extent.start.offset < stop)]
 
 
-class Scope:
-    """Name reachability over one TU's top-level declarations (`top_index`), memoized per name."""
+_DECLS = {}  # `Scope.decl` of every Scope of the process: (file, its text's sha1, extent, kind) -> result
 
-    def __init__(self, tu):
+
+def _text_sha(b):
+    return hashlib.sha1(b).hexdigest()
+
+
+class Scope:
+    """Name reachability over one TU's top-level declarations (`top_index`), memoized per name. TEXTS:
+    the TU's unsaved files [(path, text)] (`clint.parse`): with them, each declaration's tokens are read
+    once per process for every Scope seeing the same file text (`decl`), not once per Scope."""
+
+    def __init__(self, tu, texts=None):
         self.idx, self.memo, self.pasting, self.paste_memo = top_index(tu), {}, set(), {}
+        self.texts = None if texts is None else {
+            self.real(p): _text_sha(t.encode("utf-8", "replace")) for p, t in texts}
+        self.files = {}  # a cursor's file name -> (real path, sha1 of the text the TU parsed)
+
+    @staticmethod
+    def real(name):
+        return os.path.normcase(os.path.realpath(os.path.join(ROOT, name)))
+
+    def decl(self, c):
+        """(repo path, token text, identifiers, uses `##`) of top-level cursor C (`decl_tokens`). They are
+        fixed by C's file text, extent and kind: keyed by those, shared by the process's Scopes (a file
+        not among TEXTS is hashed as it is on disk now, once per Scope)."""
+        key = None
+        if self.texts is not None:
+            name = c.location.file.name
+            if name not in self.files:
+                p = self.real(name)
+                if p not in self.texts:
+                    with open(p, "rb") as f:
+                        self.texts[p] = _text_sha(f.read())
+                self.files[name] = (p, self.texts[p])
+            e = c.extent
+            key = (*self.files[name], e.start.offset, e.end.offset, c.kind.value)
+            if key in _DECLS:
+                return _DECLS[key]
+        dt = decl_tokens(c)
+        out = (rel(os.path.join(ROOT, c.location.file.name)), " ".join(t.spelling for t in dt),
+               frozenset(t.spelling for t in dt if t.kind == TokenKind.IDENTIFIER),
+               c.kind == CursorKind.MACRO_DEFINITION and any(t.spelling == "##" for t in dt))
+        if key is not None:
+            _DECLS[key] = out
+        return out
 
     def direct(self, name):
         """(sorted (file, text) of NAME's top-level declarations, identifiers their tokens name).
@@ -2285,10 +2683,10 @@ class Scope:
         if name not in self.memo:
             vals, names = set(), set()
             for c in self.idx[name]:
-                dt = decl_tokens(c)
-                vals.add((rel(os.path.join(ROOT, c.location.file.name)), " ".join(t.spelling for t in dt)))
-                names.update(t.spelling for t in dt if t.kind == TokenKind.IDENTIFIER)
-                if c.kind == CursorKind.MACRO_DEFINITION and any(t.spelling == "##" for t in dt):
+                path, text, ids, pasting = self.decl(c)
+                vals.add((path, text))
+                names.update(ids)
+                if pasting:
                     self.pasting.add(name)
             self.memo[name] = (sorted(vals), names)
         return self.memo[name]
@@ -2560,15 +2958,20 @@ def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_sco
     every top-level declaration, typedef, record, enum or macro it reaches (its `Scope.closure` in
     each version, OLD_CLOSURE and NEW_CLOSURE) has the same text in both versions, only moved,
     identical, between PATH's file scope and an include/ header (`moved_decl`), or is a function
-    or variable declaration respelled with the same canonical type (`respelled_decl`); names only
-    reached through respelled declarations (a `size_t` in the new prototype) may appear or vanish
-    and map to None; else (None, why: '' or the changed moved declaration). Callers parse both
-    versions against the current headers; REV = (scope, closure) of the old text parsed with REV's
-    headers supplies the old side of a name whose declarations differ (the current headers may
-    already hold a declaration moved into them, or no longer one moved out). A file-local typedef,
-    record or enum renamed with an otherwise identical declaration (`type_renames`) maps old name to
-    new in the body and closures: 'type OLD renamed NEW, identical'. MERGE (`carry --merged-from`):
-    a function or variable declaration changed otherwise is described by `merged_decl`."""
+    or variable declaration respelled with the same canonical type (`respelled_decl`), or one whose
+    tokens differ only by literals respelled as same-value enum constants or macros, by enum
+    constants renamed in place, or by other same-value respellings (`value_respelled`; those enums
+    compare as unchanged), or is an enum that only gained constants, the others keeping their values
+    (`enum_superset`: 'enum <tag> superset, N constants added', its added constants too); names only
+    reached through respelled declarations (a `size_t` in the new prototype, the enum of a new
+    constant) may appear or vanish and map to None; else (None, why: '' or the changed moved
+    declaration). Callers parse both versions against the current headers; REV = (scope, closure) of
+    the old text parsed with REV's headers supplies the old side of a name whose declarations differ
+    (the current headers may already hold a declaration moved into them, or no longer one moved out).
+    A file-local typedef, record or enum renamed with an otherwise identical declaration
+    (`type_renames`) maps old name to new in the body and closures: 'type OLD renamed NEW, identical'.
+    MERGE (`carry --merged-from`): a function or variable declaration changed otherwise is described
+    by `merged_decl`."""
     tr = type_renames(path, old_body, new_body, old_closure, new_closure,
                       rev[0] if rev is not None else old_scope, new_scope)
     if tr is None:
@@ -2580,7 +2983,7 @@ def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_sco
             rev = (rev[0], renamer(rev[0], rev[1]))
         old_body = new_body
     moved = {n: f"type {o} renamed {n}, identical" for o, n in renamed.items()}
-    oneside = []
+    oneside, failed, vleaves, vnames = [], [], set(), set()
     for name in sorted(set(old_closure) | set(new_closure)):
         ov, nv, oscope = old_closure.get(name), new_closure.get(name), old_scope
         if ov == nv:
@@ -2589,6 +2992,12 @@ def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_sco
             oscope, ov = rev[0], rev[1].get(name)
             if ov == nv:
                 continue
+        # an enum that only gained constants, the others keeping their values (`enum_superset`), reached under
+        # its tag, a kept constant or an added one
+        sup = enum_superset(oscope, new_scope, name, name) if nv is not None else None
+        if sup is not None:
+            moved[name] = sup
+            continue
         if ov is None or nv is None:
             oneside.append((name, ov is None))
             continue
@@ -2600,11 +3009,26 @@ def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_sco
         if resp is None and merge:
             resp = merged_decl(name, oscope, new_scope)
         if resp is None:
-            return None, why or ""
+            # literals respelled as same-value enum constants or macros, or enum constants renamed in place
+            # (`value_respelled`: `s32 gInitialMap = 0x28;` -> `= MAP_STARTUP;`): the enums renamed in place
+            # compare as unchanged, and the declaration is a leaf (its new names reached through it only)
+            vr = value_respelled(oscope, name, new_scope, name)
+            if vr is None:
+                failed.append((name, why or ""))
+                continue
+            resp = vr[0]
+            vleaves.add(name)
+            vnames |= vr[1]
         moved[name] = resp
+    failed = [why for name, why in failed if name not in vnames]
+    if failed:
+        return None, failed[0]
+    for name in vnames & (set(old_closure) | set(new_closure)):
+        moved.setdefault(name, None)
+    oneside = [(name, new_only) for name, new_only in oneside if name not in vnames]
     if oneside:
         # a name on one side only is unchanged when only respelled declarations reach it there
-        leaves = {n for n, m in moved.items() if m.endswith((", same type", MERGED))}
+        leaves = {n for n, m in moved.items() if m and m.endswith((", same type", MERGED))} | vleaves
         if not leaves:
             return None, ""
         roots = {t.spelling for t in old_body if t.kind == TokenKind.IDENTIFIER}
@@ -2652,26 +3076,140 @@ def params_renamed(old_closure, new_closure, old_name, new_name):
     return out
 
 
+CARRY_CHUNK = 25  # files per `carry` chunk: one batched compile per side and one ledger append each
+
+
+def carry_pool_size():
+    """Default `carry --jobs`: every core, as Conker's pooled carry ran since 061000c7 (dk64's default of half the
+    cores, at most 4, took 1405 s against 1118 s for names window run4's 21 files on a 12-core host, 2026-11-30)."""
+    return max(1, os.cpu_count() or 4)
+
+
+def _collect_each(items, rev, at=None):
+    """`cwarn.collect(ITEMS, rev=REV)` as ([warnings, or None for a file that failed], {path: error}): one
+    batch, or after a failed batch one call per item, so the failing file is named and the others still
+    compile. AT: the rev a failure names (REV's text compiled against the working tree's headers)."""
+    try:
+        return cwarn.collect(items, rev=rev), {}
+    except cwarn.CompileError as ex:
+        if len(items) == 1:
+            ex.rev = ex.rev or at
+            return [None], {items[0][0]: str(ex)}
+    out, bad = [], {}
+    for it in items:
+        try:
+            out += cwarn.collect([it], rev=rev)
+        except cwarn.CompileError as ex:
+            ex.rev = ex.rev or at
+            out.append(None)
+            bad[it[0]] = str(ex)
+    return out, bad
+
+
+def _carry_prepare(a, items, hdrs, merge=False):
+    """(`_carry_job` jobs, {path: compile error}) of ITEMS [(path, the path whose REV text it carries
+    from)]: REV's texts, and REV's and HEAD's cfe warnings, compiled in one `cwarn.collect` per side (as
+    `analyze` would: REV's headers equal to the working tree's use the shared working-tree cache). A
+    file whose compile fails gets no job."""
+    files = [p for p, _ in items]
+    olds = [subprocess.run(["git", "show", f"{a.rev}:{q}"], cwd=ROOT, capture_output=True, text=True).stdout
+            for _, q in items]
+    owarns, bad = _collect_each([(p, t, None) for p, t in zip(files, olds)], a.rev if hdrs else None, a.rev)
+    keep = [i for i, p in enumerate(files) if p not in bad]
+    nwarns, nbad = _collect_each([(files[i], None, None) for i in keep], None)
+    bad.update(nbad)
+    return [(files[i], a.rev, hdrs, olds[i], owarns[i], nw, a.func, merge)
+            for i, nw in zip(keep, nwarns) if files[i] not in nbad], bad
+
+
+def carry_renames(a, emit):
+    """Re-stamp the newest fresh-at-REV events of every function
+    that changed from REV to HEAD only by renames of declared names (`rename_equivalent` over its
+    body and the file's top level), or by renames in its body or none (REV's parsed with REV's
+    headers, so renamed fields of an include/ record resolve) with every declaration it reaches
+    equal modulo the renames (`header_renames`: records, include/ or the .c's own, keeping their
+    layout modulo field names; declarations moved or respelled with the same type; typedefs and
+    records renamed with the same declaration, `renamed_types` of REV's and HEAD's parse, applied to
+    the body's and those declarations' types), or only by file-scope text of the .c it does not use,
+    by declarations it uses moving unchanged between the .c and an include/ header, or by an enum it
+    reaches only gaining constants (`scope_equivalent`, `enum_superset`; in `header_renames` too), or by
+    integer literals respelled as enum constants of the same value (`enum_literal_pairs`; the enum may be
+    new in the .c or an include/ header) or as object-like macros of the same value whose definition,
+    alias chain included, is unchanged (`macro_literal_pairs`), or by enum constants renamed in place
+    with the same value, their enum otherwise identical (`enum_constant_renames`), or by any other
+    literal, enum constant or object-like macro respelled as another of the same value (`value_pairs`:
+    `AL_MIDI_Stop` -> `CSP_CTRL_FADE_SET`), in its body or in a declaration it reaches
+    (`value_respelled`: `s32 gInitialMap = 0x28;` -> `= MAP_STARTUP;`), with HEAD's fingerprints and
+    site keys.
+    REV's text is analysed (parsed, fingerprinted and compiled for its warning sites) with REV's
+    headers. A.func: only functions so named at REV or HEAD. A.merged_from (`carry --merged-from OLD.c...`
+    with the one merged src file): a TU merge; the functions of each OLD.c at REV (and of the merged
+    file's own REV text, if any) pair with the merged file's by address, `scope_equivalent` with MERGE.
+    Files go in chunks of A.chunk: per chunk REV's and HEAD's cfe warnings compile in one `cwarn.collect`
+    each (`_carry_prepare`; the next chunk's compile runs while this one is analysed), the files'
+    analyses (`_carry_job`) run in a spawn pool of A.jobs workers (in-process for one worker or at most
+    two files) and replay in file order through `restamp`, which reads the ledger one shard at a time
+    (`Shards`: only the shards of the functions it re-stamps), and EMIT(chunk number, chunk count, its
+    analysed files, events, skipped, carried lines) takes each chunk's results as it finishes.
+    Returns {path: cfe compile error} of the files left out."""
+    files = [rel(p) for p in a.files or [
+        p for p in ledger.git("diff", "--name-only", a.rev, "HEAD", "--", "src").split()
+        if p.endswith(".c") and "/libultra/" not in p and os.path.exists(os.path.join(ROOT, p))]]
+    for p in files:
+        seg_of(p)  # a path outside src/<seg>/ exits before anything is compiled
+    merge = bool(getattr(a, "merged_from", None))
+    items = [(p, p) for p in files]
+    if merge:
+        if len(a.files or []) != 1:
+            sys.exit("quality: carry --merged-from: name exactly one src file, the merged TU")
+        items = [(files[0], q) for q in dict.fromkeys([files[0], *(rel(p) for p in a.merged_from)])
+                 if subprocess.run(["git", "cat-file", "-e", f"{a.rev}:{q}"], cwd=ROOT).returncode == 0]
+    hdrs = rev_headers(a.rev)
+    chunks = [items[i:i + a.chunk] for i in range(0, len(items), a.chunk)]
+    workers = min(a.jobs, len(items)) if len(items) > 2 else 1
+    failed, ledger_shards = {}, Shards()
+    with (multiprocessing.get_context("spawn").Pool(workers) if workers > 1 else contextlib.nullcontext()) as pool:
+        nxt = _carry_prepare(a, chunks[0], hdrs, merge) if chunks else None
+        for i in range(len(chunks)):
+            jobs, bad = nxt
+            failed.update(bad)
+            pending = pool.map_async(_carry_job, jobs, chunksize=1) if pool is not None else None
+            nxt = _carry_prepare(a, chunks[i + 1], hdrs, merge) if i + 1 < len(chunks) else None
+            results = pending.get() if pending is not None else [_carry_job(j) for j in jobs]
+            out, skipped, lines = [], [], []
+            for job, acts in zip(jobs, results):
+                path = job[0]
+                for act in acts:
+                    if act[0] == "skip":
+                        skipped.append(act[1])
+                        continue
+                    _, fo, fn, pairs, how, hdr_moved, auto = act
+                    nfp = (fn["fp_local"], fn["fp_hdr"], fn.get("fp_hdr2"))
+                    ledger_shards.need(seg_of(path), fn["vram"])
+                    restamp(a, seg_of(path), path, fo, fn, pairs, how,
+                            lambda e: auto and (hdr_fresh(e, nfp) or (hdr_moved and e.get("fp_hdr2") is not None)),
+                            ledger_shards.by_site, ledger_shards.by_func, out, lines)
+            emit(i + 1, len(chunks), list(dict.fromkeys(j[0] for j in jobs)), out, skipped, lines)
+    return failed
+
+
 def _carry_job(job):
-    """carry_renames' work on one file, in its order: [("skip", line) | ("carry", fo, fn, pairs, how,
-    hdr_moved, auto)], plain data (runs in a spawn pool). JOB = (path, seg, rev, hdrs, old_text,
-    old_warns, new_warns, funcs, merge): MERGE (`carry --merged-from`) pairs by address and lets
-    `scope_equivalent` accept the declaration changes of a TU merge (`merged_decl`), carrying only
-    the non-automatic results (AUTO False) of a function that reaches one."""
-    path, seg, rev, hdrs, old_text, old_warns, new_warns, funcs, merge = job
+    """carry_renames' analysis of one file: [("skip", line) | ("carry", fo, fn, pairs, how, hdr_moved, auto)]
+    in its order, plain data (it runs in a spawn pool). JOB = (path, REV, REV's headers (`rev_headers`),
+    REV's text, REV's and HEAD's cfe warnings, function names (`--func`), merge): MERGE (`carry
+    --merged-from`) pairs by address and lets `scope_equivalent` accept the declaration changes of a TU
+    merge (`merged_decl`), carrying only the non-automatic results (AUTO False) of a function that
+    reaches one."""
+    path, rev, hdrs, old_text, old_warns, new_warns, funcs, merge = job
+    seg = seg_of(path)
     new_text = open(os.path.join(ROOT, path), encoding="utf-8", errors="replace").read()
     # REV's sites (its warning sites compiled against REV's headers) and fingerprints, so events
     # recorded at REV are found; the equivalence checks below parse both texts against the current
     # headers (header changes are --header-carve's; REV's scope only for declarations moved out of
-    # a header since)
+    # a header since). HEAD's analysis keeps its parse (HEAD's text, the current headers): the
+    # equivalence checks' HEAD side, so HEAD is parsed once
     old = analyze(path, seg, text=old_text, hdrs=hdrs, rev=rev, keep=True, warns=old_warns)
-    new = analyze(path, seg, text=new_text, keep=True, warns=new_warns)  # HEAD's text with the current headers: also the equivalence checks' HEAD parse
-    full = os.path.join(ROOT, path)
-    otu = clint.parse(path, unsaved=[(full, old_text)])  # REV's text with the current headers (not `old`'s parse)
-    otoks = [(t.location.line, t) for t in file_tokens(otu, path)]
-    ntoks = [(t.location.line, t) for t in new["toks"]]
-    oscope, nscope = Scope(otu), new["scope"]
-    onames, nnames = idents_by_line(t for _, t in otoks), new["by_line"]
+    new = analyze(path, seg, keep=True, warns=new_warns)
     types, acts = None, []  # `renamed_types` of REV's parse and HEAD's, once a function needs them
     if len(old["functions"]) == len(new["functions"]) and not merge:
         paired = list(zip(old["functions"], new["functions"]))  # by position: REV names may not resolve
@@ -2687,6 +3225,12 @@ def _carry_job(job):
                     acts.append(("skip", f"{path}: {fo['name']}: not at HEAD under its address (function count changed)"))
                 continue
             paired.append((fo, fn))
+    full = os.path.join(ROOT, path)
+    otu = clint.parse(path, unsaved=[(full, old_text)])  # REV's text with the current headers (not `old`'s parse)
+    otoks = [(t.location.line, t) for t in file_tokens(otu, path)]
+    ntoks = [(t.location.line, t) for t in new["toks"]]
+    oscope, nscope = Scope(otu, [(full, old_text)]), new["scope"]
+    onames, nnames = idents_by_line(t for _, t in otoks), new["by_line"]
     for fo, fn in paired:
         if funcs and fo["name"] not in funcs and fn["name"] not in funcs:
             continue
@@ -2707,8 +3251,39 @@ def _carry_job(job):
                                      if s not in ob and s["key"] in nkeys]
         lo = carry_lines(old["functions"], fo, old_text.count("\n") + 1)
         ln = carry_lines(new["functions"], fn, new_text.count("\n") + 1)
+        obody = [t for i, t in otoks if fo["line"] <= i <= fo["end"]]
+        nbody = [t for i, t in ntoks if fn["line"] <= i <= fn["end"]]
         how, hdr_moved, auto = "identifier renames only", False, True
         otop, ntop = [t for i, t in otoks if i in lo], [t for i, t in ntoks if i in ln]
+        # integer literals respelled as enum constants or as object-like macros of the same value (the macro's
+        # definition unchanged since REV), enum constants renamed in place keeping their value, and any other
+        # value spelling respelled with the same value (`value_pairs`), compare as REV's tokens; the new names
+        # (and the old names of those other respellings) are left out of the body's reach, and a renamed enum
+        # (equal to REV's modulo the renames) out of the reached declarations compared and hashed
+        obt = [t for t in old["toks"] if fo["line"] <= t.location.line <= fo["end"]]
+        lit = enum_literal_pairs(obody, nbody)
+        mac = macro_literal_pairs(obody, nbody, old["scope"], nscope)
+        ren, renamed, enum_skip = enum_constant_renames(obody, obt, nbody, old["scope"], nscope)
+        val, values = value_pairs(obody, obt, nbody, old["scope"], nscope, taken={**lit, **mac, **ren})
+        sub, enum_names, old_names, note = {**lit, **mac, **ren, **val}, set(), set(), None
+        if sub:
+            enum_names = {t.spelling for t in nbody if id(t) in sub} - {
+                t.spelling for t in nbody if id(t) not in sub and t.kind == TokenKind.IDENTIFIER}
+            vold = {id(x) for x in val.values()}
+            old_names = {x.spelling for x in val.values()} - {
+                t.spelling for t in obody if id(t) not in vold and t.kind == TokenKind.IDENTIFIER}
+            note = "; ".join(respelling_notes(nbody, lit, mac, renamed, values))
+            nbody = [sub.get(id(t), t) for t in nbody]
+            ntop = [sub.get(id(t), t) for t in ntop]
+        nfn_names = [n for n in body_names(nnames, fn) if n not in enum_names]
+
+        def ofn_names(by_line):  # REV's body names without the old spellings of values respelled
+            return [n for n in body_names(by_line, fo) if n not in old_names]
+
+        def unrenamed(cl):  # CL without the names of the enums renamed in place
+            return {k: v for k, v in cl.items() if k not in enum_skip} if enum_skip else cl
+
+        via_rename_map = False
         # type names respelled through an alias and macros renamed take the full check below, which
         # compares the declarations they reach with REV's (automatic results carry too)
         if not sites_match or type_respellings(otop, ntop) or macro_renames(otop, ntop) or not rename_equivalent(
@@ -2717,15 +3292,13 @@ def _carry_job(job):
             if not sites_match:
                 acts.append(("skip", f"{path}: {fn['name']}: sites changed"))
                 continue
-            ocl = oscope.closure(body_names(onames, fo), pastes=True)
-            ncl = nscope.closure(body_names(nnames, fn), pastes=True)
+            ocl = unrenamed(oscope.closure(ofn_names(onames), pastes=True))
+            ncl = unrenamed(nscope.closure(nfn_names, pastes=True))
             paste = oscope.unbounded(ocl) or nscope.unbounded(ncl)
             if paste:
                 acts.append(("skip", f"{path}: {fn['name']}: token-pasting macro {paste}: dependencies not tracked"))
                 continue
-            rnames = body_names(old["by_line"], fo)
-            obody = [t for i, t in otoks if fo["line"] <= i <= fo["end"]]
-            nbody = [t for i, t in ntoks if fn["line"] <= i <= fn["end"]]
+            rnames = ofn_names(old["by_line"])
             # a body differing only by renames of its own locals/params (each keeping its
             # type) is compared at file scope as REV's body: renamed names are never
             # file-scope (rename_equivalent rejects globals/functions), so the reach is the same;
@@ -2738,7 +3311,7 @@ def _carry_job(job):
                 ncl = params_renamed(ocl, ncl, fo["name"], fn["name"])
             moved, why = scope_equivalent(
                 path, obody, obody if body_renamed else nbody, ocl, ncl, oscope, nscope,
-                rev=(old["scope"], old["scope"].closure(rnames, pastes=True)), merge=merge)
+                rev=(old["scope"], unrenamed(old["scope"].closure(rnames, pastes=True))), merge=merge)
             if moved and any(m and m.endswith(MERGED) for m in moved.values()):
                 auto = False  # a TU merge's retyped or now-defined declaration: automatic results stay stale
             if moved is None:
@@ -2746,23 +3319,22 @@ def _carry_job(job):
                 # headers: compare that parse of the body with HEAD's (identical, or renaming
                 # names), and every declaration the body reaches (the .c's own ones too, so unused
                 # file-scope text may differ) modulo the renames
-                obt = [t for t in old["toks"] if fo["line"] <= t.location.line <= fo["end"]]
                 if types is None:
                     types = renamed_types(old["scope"], nscope)
                 fwd = rename_map(obt, nbody, lambda n: sym_addr(seg, n, rev), lambda n: sym_addr(seg, n, None),
                                  types)
                 recs = None
                 if fwd is not None:
-                    ocl = old["scope"].closure(rnames, pastes=True)
+                    ocl = unrenamed(old["scope"].closure(rnames, pastes=True))
                     paste = old["scope"].unbounded(ocl)
                     recs, hmoved, hwhy = (None, None, f"token-pasting macro {paste}") if paste else header_renames(
-                        path, old["scope"], ocl, nscope, nscope.closure(body_names(nnames, fn), pastes=True),
+                        path, old["scope"], ocl, nscope, unrenamed(nscope.closure(nfn_names, pastes=True)),
                         fwd, obt, nbody, lambda n: sym_addr(seg, n, rev), lambda n: sym_addr(seg, n, None),
                         types)
                     why = why or hwhy
                 if recs is None:
-                    acts.append(("skip", f"{path}: {fn['name']}: not a pure rename; body or a declaration it uses changed"
-                                 + (f" ({why})" if why else "")))
+                    acts.append(("skip", f"{path}: {fn['name']}: not a pure rename; body or a declaration it uses "
+                                 "changed" + (f" ({why})" if why else "")))
                     continue
                 # every reached declaration unchanged apart from the renames: automatic results carry too
                 trs = type_respellings(obt, nbody)
@@ -2770,78 +3342,25 @@ def _carry_job(job):
                     ["record field renames: " + ", ".join(recs)] if recs else []) + (
                     [f"type names respelled ({', '.join(trs)}), same canonical types"] if trs else [])
                     + sorted(set(hmoved.values()))) or how
-                moved, body_renamed, hdr_moved = {}, False, True
-            if moved:
-                how = "; ".join(sorted({m for m in moved.values() if m}))
+                moved, body_renamed, hdr_moved, via_rename_map = {}, False, True, True
+            if moved or (sub and not via_rename_map):
+                if moved:
+                    how = "; ".join(sorted({m for m in moved.values() if m}))
                 # the reached include/ declarations apart from the moved ones unchanged since REV:
                 # automatic results carry too
-                hdr_moved = old["scope"].fp_hdr2(rnames, fo["fp_hdr"], skip=moved) == nscope.fp_hdr2(
-                    body_names(nnames, fn), fn["fp_hdr"], skip=moved)
+                hdr_moved = old["scope"].fp_hdr2(rnames, fo["fp_hdr"], skip=set(moved) | enum_skip) == nscope.fp_hdr2(
+                    nfn_names, fn["fp_hdr"], skip=set(moved) | enum_skip)
             if body_renamed:
                 how = f"renames; {how}"
+        elif sub:
+            # the reached include/ declarations unchanged since REV apart from the new enum constants and
+            # the enums renamed in place
+            hdr_moved = old["scope"].fp_hdr2(ofn_names(old["by_line"]), fo["fp_hdr"],
+                                             skip=enum_skip) == nscope.fp_hdr2(nfn_names, fn["fp_hdr"], skip=enum_skip)
+        if sub:
+            how = note if how == "identifier renames only" else f"{how}; {note}"
         acts.append(("carry", fo, fn, pairs, how, hdr_moved, auto))
     return acts
-
-
-def carry_renames(a, by_site, by_func):
-    """(events, skipped, carried lines) re-stamping the newest fresh-at-REV events of every function
-    that changed from REV to HEAD only by renames of declared names (`rename_equivalent` over its
-    body and the file's top level), or by renames in its body or none (REV's parsed with REV's
-    headers, so renamed fields of an include/ record resolve) with every declaration it reaches
-    equal modulo the renames (`header_renames`: records, include/ or the .c's own, keeping their
-    layout modulo field names; declarations moved or respelled with the same type; typedefs and
-    records renamed with the same declaration, `renamed_types` of REV's and HEAD's parse, applied to
-    the body's and those declarations' types), or only by file-scope text of the .c it does not use
-    or by declarations it uses moving unchanged between the .c and an include/ header
-    (`scope_equivalent`), with HEAD's fingerprints and site keys.
-    REV's text is analysed (parsed, fingerprinted and compiled for its warning sites) with REV's
-    headers. A.func: only functions so named at REV or HEAD. Files run in a spawn pool
-    (`_carry_job`); REV's and HEAD's cfe warnings are compiled first, one `cwarn.collect` per side.
-    A.merged_from (`carry --merged-from OLD.c...` with the one merged src file): a TU merge; the
-    functions of each OLD.c at REV (and of the merged file's own REV text, if any) pair with the
-    merged file's by address, `scope_equivalent` with MERGE."""
-    files = [rel(p) for p in a.files or [
-        p for p in ledger.git("diff", "--name-only", a.rev, "HEAD", "--", "src").split()
-        if p.endswith(".c") and os.path.exists(os.path.join(ROOT, p))]]
-    if not files:
-        return [], [], []
-    merge = bool(a.merged_from)
-    srcs = files
-    if merge:
-        if len(a.files) != 1:
-            sys.exit("quality: carry --merged-from: name exactly one src file, the merged TU")
-        srcs = [q for q in dict.fromkeys([files[0], *(rel(p) for p in a.merged_from)])
-                if subprocess.run(["git", "cat-file", "-e", f"{a.rev}:{q}"], cwd=ROOT).returncode == 0]
-        files = [files[0]] * len(srcs)
-    hdrs = rev_headers(a.rev)
-    segs = [seg_of(p) for p in files]
-    olds = [subprocess.run(["git", "show", f"{a.rev}:{q}"], cwd=ROOT, capture_output=True, text=True).stdout
-            for q in srcs]
-    try:  # as `analyze`: REV's headers equal to the working tree's use the shared working-tree cache
-        owarns = cwarn.collect([(p, t, None) for p, t in zip(files, olds)], rev=a.rev if hdrs else None)
-    except cwarn.CompileError as ex:
-        ex.rev = ex.rev or a.rev
-        raise
-    nwarns = cwarn.collect([(p, None, None) for p in files])
-    jobs = [(p, s, a.rev, hdrs, t, ow, nw, a.func, merge)
-            for p, s, t, ow, nw in zip(files, segs, olds, owarns, nwarns)]
-    if len(jobs) <= 2:
-        results = [_carry_job(j) for j in jobs]
-    else:
-        with multiprocessing.get_context("spawn").Pool(min(os.cpu_count() or 4, len(jobs))) as pool:
-            results = pool.map(_carry_job, jobs, chunksize=1)
-    out, skipped, lines = [], [], []
-    for path, seg, acts in zip(files, segs, results):
-        for act in acts:
-            if act[0] == "skip":
-                skipped.append(act[1])
-                continue
-            _, fo, fn, pairs, how, hdr_moved, auto = act
-            nfp = (fn["fp_local"], fn["fp_hdr"], fn.get("fp_hdr2"))
-            restamp(a, seg, path, fo, fn, pairs, how,
-                    lambda e: auto and (hdr_fresh(e, nfp) or (hdr_moved and e.get("fp_hdr2") is not None)),
-                    by_site, by_func, out, lines)
-    return out, skipped, lines
 
 
 def restamp(a, seg, path, fo, fn, pairs, how, auto_ok, by_site, by_func, out, lines):
@@ -2851,7 +3370,8 @@ def restamp(a, seg, path, fo, fn, pairs, how, auto_ok, by_site, by_func, out, li
     AUTO_OK(event). Results already recorded or carried at HEAD's fingerprints are not carried again.
     Appends FN's carried line to LINES."""
     vram, n0 = f"{fn['vram']:08X}", len(out)
-    keys = [(None, None)] + [(so["key"], sn_) for so, sn_ in pairs]
+    # a REV site of a function unresolved at REV has no key: its events are unknown
+    keys = [(None, None)] + [(so["key"], sn_) for so, sn_ in pairs if so["key"] is not None]
     nfp = (fn["fp_local"], fn["fp_hdr"], fn.get("fp_hdr2"))
     ofp = (fo["fp_local"], fo["fp_hdr"], fo.get("fp_hdr2"))
     for okey, nsite in keys:
@@ -3035,9 +3555,10 @@ def carve_changes(old_scope, new_scope, old_names, new_names, body, types=None):
     accesses that field) or that only one version declares (a type introduced or dropped by such a
     carve). A typedef or record renamed with the same declaration (TYPES: `renamed_types`) is
     unchanged under its new name, as is a declaration whose text, record field types (`respell`)
-    or, for a function or variable declaration, `decl_signature` only differ by such renames
-    (RENAMES: "type <old> renamed <new>, identical", "<name> declaration respelled, same type");
-    else (names so far, reason, renames so far)."""
+    or, for a function or variable declaration, `decl_signature` only differ by such renames, and
+    an enum that only gained constants, the others keeping their values (`enum_superset`)
+    (RENAMES: "type <old> renamed <new>, identical", "<name> declaration respelled, same type",
+    "enum <tag> superset, N constants added"); else (names so far, reason, renames so far)."""
     types = types or {}
     ocl, ncl = old_scope.closure(old_names), new_scope.closure(new_names)
     olds = {types.get(k, k): k for k in ocl}
@@ -3052,6 +3573,11 @@ def carve_changes(old_scope, new_scope, old_names, new_names, body, types=None):
         if types and ocur and renamed_texts(old_scope, o, types) == nv:
             if o != name:
                 renames.append(f"type {o} renamed {name}, identical")
+            continue
+        sup = enum_superset(old_scope, new_scope, o, name)
+        if sup is not None:
+            if sup not in renames:
+                renames.append(sup)
             continue
         ot, nt = record_type(ocur), record_type(ncur)
         if (ocur and ot is None) or (ncur and nt is None):
@@ -3132,31 +3658,36 @@ def carry_carves(a, by_site, by_func):
     """(events, skipped, carried lines) re-stamping the newest automatic-method events fresh at REV
     (REV's text of the file and REV's headers) of every function whose fp_local (so its body text)
     and site keys are unchanged and whose reached include/ declarations changed only by layout-
-    keeping record carves or typedef/record renames (`carve_changes`, `renamed_types`). The other
-    methods depend on fp_local alone and stay fresh by themselves. A function is listed as skipped
-    only when it had something to carry. Only files holding automatic events (their `file`, or the
-    function's name when that file is gone) are parsed, so file-level skips print only for them."""
+    keeping record carves, typedef/record renames or enums gaining constants (`carve_changes`,
+    `renamed_types`, `enum_superset`). The other methods depend on fp_local alone and stay fresh by
+    themselves. A function is listed as skipped only when it had something to carry. Only files holding
+    automatic events (their `file`, or the function's name when that file is gone) are parsed, so
+    file-level skips print only for them."""
     hdrs = rev_headers(a.rev)
     added = {p for p, t in hdrs.items() if t is None}
     # only a function with automatic events fresh at REV is carried or listed: parse only the files those
     # events were recorded or carried in and, for events whose file is gone (`rename.py files` keeps the
     # text, so they stay fresh under the old path), any file naming their function. A function moved
     # text-identically into another existing file is missed (its automatic rungs go stale)
-    auto = [e for evs in (*by_site.values(), *by_func.values()) for e in evs if e["method"] in AUTO]
-    owned = {e["file"] for e in auto}
-    gone = sorted({e["name"] for e in auto if not os.path.exists(os.path.join(ROOT, e["file"]))})
+    auto = [e for evs in by_func.values() for e in evs if e["method"] in AUTO] + [
+        e for k, evs in by_site.items() if isinstance(k, str) for e in evs if e["method"] in AUTO]  # not (seg, vram)
+    exists = {}
+    for e in auto:
+        if e["file"] not in exists:
+            exists[e["file"]] = os.path.exists(os.path.join(ROOT, e["file"]))
+    gone = sorted({e["name"] for e in auto if not exists[e["file"]]})
     named = re.compile(r"\b(?:" + "|".join(map(re.escape, gone)) + r")\b") if gone else None
     jobs = []
     for path in [rel(p) for p in a.files] or clint.src_files():
         text = open(os.path.join(ROOT, path), encoding="utf-8", errors="replace").read()
-        if path not in owned and not (named and named.search(text)):
+        if not exists.get(path) and not (named and named.search(text)):
             continue
         if hdrs and set(included(text, os.path.dirname(path))) & set(hdrs):
             jobs.append((path, seg_of(path), a.rev, hdrs, added))
-    if len(jobs) <= 2:
+    if len(jobs) <= 2 or a.jobs == 1:
         results = [_carve_job(j) for j in jobs]
     else:
-        with multiprocessing.get_context("spawn").Pool(min(os.cpu_count() or 4, len(jobs))) as pool:
+        with multiprocessing.get_context("spawn").Pool(min(a.jobs, len(jobs))) as pool:
             results = pool.map(_carve_job, jobs, chunksize=2)
     out, skipped, lines = [], [], []
     for res, skips in results:
@@ -3194,25 +3725,51 @@ def cmd_carry(a):
     """Re-stamp results across renames and file-scope edits (`carry_renames`; with --merged-from
     across a TU merge), with --header-carve across layout-keeping header carves (`carry_carves`), or
     with --file-renames across src file renames (`carry_file_renames`). Events keep their time, so
-    knowledge filed after them still makes them stale."""
+    knowledge filed after them still makes them stale. `carry_renames` prints and appends each chunk of
+    --chunk files as it finishes (stderr `carry: chunk I/N: E events: <files>`), so an interrupted run
+    keeps its finished chunks and a rerun adds nothing for them; a file whose cfe compile fails is left
+    out and named on stderr (`carry: not carried <file>: <error>`), and the run exits 1 after every
+    other chunk."""
     if a.file_renames and (a.header_carve or a.func or a.files or a.merged_from):
         sys.exit("quality: carry --file-renames: not with --header-carve, --merged-from, --func or files")
     if a.merged_from and a.header_carve:
         sys.exit("quality: carry --merged-from: not with --header-carve")
-    events = load_events()
-    by_site, by_func = index_events(events)
-    out, skipped, lines = (carry_file_renames if a.file_renames else carry_carves if a.header_carve
-                           else carry_renames)(a, by_site, by_func)
-    for s in skipped:
-        print(f"carry: skipped {s}")
-    if a.dry_run:
-        for line in lines:
-            print(f"carry: would carry {line}")
-        print(f"would carry {len(out)} events from {a.rev}")
-        return
-    if out:
-        append_events(unit_events(a.unit, events) + out)
-    print(f"carried {len(out)} events from {a.rev} to {rel(LEDGER)}")
+    if a.chunk < 1 or a.jobs < 1:
+        sys.exit("quality: carry: --chunk and --jobs need a positive number")
+    if a.file_renames or a.header_carve:
+        events = load_events()  # once: the whole ledger takes seconds to read
+        by_site, by_func = index_events(events)
+    else:
+        events = load_units()  # carry_renames reads only the shards of the functions it re-stamps
+    unit, total = unit_events(a.unit, events), 0
+
+    def emit(i, n, files, out, skipped, lines):
+        nonlocal unit, total
+        for s in skipped:
+            print(f"carry: skipped {s}")
+        if a.dry_run:
+            for line in lines:
+                print(f"carry: would carry {line}")
+        elif out:
+            append_events(unit + out)
+            unit = []
+        total += len(out)
+        sys.stdout.flush()
+        if n is not None:
+            print(f"carry: chunk {i}/{n}: {len(out)} events{' (dry run)' if a.dry_run else ''}: {' '.join(files)}",
+                  file=sys.stderr, flush=True)
+
+    failed = {}
+    if a.file_renames or a.header_carve:
+        emit(None, None, None, *(carry_file_renames if a.file_renames else carry_carves)(a, by_site, by_func))
+    else:
+        failed = carry_renames(a, emit)
+    print(f"would carry {total} events from {a.rev}" if a.dry_run else
+          f"carried {total} events from {a.rev} to {rel(LEDGER)}", flush=True)
+    if failed:
+        for p, err in failed.items():
+            print(f"carry: not carried {p}: {err}", file=sys.stderr)
+        sys.exit(f"quality: carry: {len(failed)} file(s) not carried (cfe compile failed): {' '.join(failed)}")
 
 
 TEXT_ROWS = ["FAKE", *(f"FAKE {k}" for k in KINDS if k in FAKE_KINDS), "LAYOUT", "ORIG",
@@ -3343,6 +3900,10 @@ def main(argv=None):
                    help="only this function (REV's or HEAD's name; repeatable)")
     c.add_argument("--merged-from", action="append", default=[], metavar="OLD.c",
                    help="TU merge: a src file at REV whose functions now live in the one named file (repeatable)")
+    c.add_argument("--chunk", type=int, default=CARRY_CHUNK, metavar="N",
+                   help=f"files per chunk: one batched compile per side, one ledger append (default {CARRY_CHUNK})")
+    c.add_argument("--jobs", type=int, default=carry_pool_size(), metavar="N",
+                   help="worker processes analysing files (default every core)")
     c.add_argument("files", nargs="*", type=cli_path)
     c.set_defaults(fn=cmd_carry)
     c = s.add_parser("backfill-models")

@@ -47,8 +47,10 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
    [--fields F]... [--globals SEG:F.tsv]... [--funcs SEG:F.tsv]... [--macro-arg FILE:LINE:COL]...
    [--in-macros D_X]...` (dry-run first with `--dry-run`; keep func and global tsv names distinct so
    one glob never swallows the other's files). It snapshots, renames, splits, builds, gates, then
-   runs `carry --rev <gate>^` over the touched files (aliasing renamed `assets/inc` and function `asm/nonmatchings` files for REV's
-   text) and `carry --header-carve` when a header changed: without it every function reaching a
+   runs one `carry --rev <gate>^` over every touched file (aliasing renamed `assets/inc` and function `asm/nonmatchings`
+   files for REV's text; carry works in chunks of 25 files and appends each finished chunk to the ledger; a failure prints
+   the command, exit code and stderr tail, the files of no finished chunk and a `retry:` command) and `carry --header-carve`
+   when a header changed: without it every function reaching a
    renamed field loses its automatic rungs. Read `NAMES_WINDOW_OK`; commit `drafts/quality` (and any draft rename the gate
    left staged), then delete the applied queue lines. A window prints nothing between its dry-run line and the carry results and
    runs 1-3 h on a busy host: run it detached (`nohup ... > log &`) and watch the log for `NAMES_WINDOW_OK|FAIL`; split a large

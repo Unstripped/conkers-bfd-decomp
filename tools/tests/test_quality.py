@@ -157,6 +157,66 @@ def _toks(tmp_path, name, text):
     return q.file_tokens(q.clint.parse(str(p)), str(p))
 
 
+def test_type_and_macro_lookups_read_each_token_cursor_once(tmp_path, monkeypatch):
+    import clang.cindex as ci
+    head = "typedef int A;\ntypedef int B;\n#define M 1\n#define N 1\n"
+    old = _toks(tmp_path, "old.c", head + "A f(void) { return M; }\n")
+    new = _toks(tmp_path, "new.c", head + "B f(void) { return N; }\n")
+    reads, real = [], ci.Token.cursor
+    monkeypatch.setattr(ci.Token, "cursor", property(lambda t: reads.append(t.spelling) or real.fget(t)))
+    for _ in range(3):  # carry asks again for every function of the file
+        assert q.type_respellings(old, new) == ["A -> B"]
+        assert q.macro_renames(old, new) == ["M -> N"]
+    assert sorted(reads) == ["A", "B", "M", "N"]  # the only respelled tokens, each annotated once
+
+
+def test_file_tokens_resolves_each_file_once(tmp_path, monkeypatch):
+    c = tmp_path / "x.c"
+    c.write_text("typedef int s32;\ns32 g;\ns32 f(s32 x) {\n    return x + g; /* c */\n}\n")
+    tu = q.clint.parse(str(c))
+    want = os.path.realpath(str(c))
+    # the per-token filter file_tokens replaced: same tokens, in order
+    expect = [t.spelling for t in tu.get_tokens(extent=tu.cursor.extent)
+              if t.kind != q.TokenKind.COMMENT and t.location.file is not None
+              and os.path.realpath(os.path.join(q.ROOT, t.location.file.name)) == want]
+    calls, real = [], os.path.realpath
+    monkeypatch.setattr(os.path, "realpath", lambda p, *a, **k: calls.append(p) or real(p, *a, **k))
+    assert [t.spelling for t in q.file_tokens(tu, str(c))] == expect
+    assert len(expect) > 10 and len(calls) == 2  # PATH, then x.c once (not once per token)
+
+
+def test_scope_shares_declaration_text_only_for_the_same_file_text(tmp_path, monkeypatch):
+    repo = tmp_path.resolve() / "repo"
+    (repo / "include").mkdir(parents=True)
+    (repo / "src" / "game").mkdir(parents=True)
+    for mod in (q, q.clint, q.ledger):
+        monkeypatch.setattr(mod, "ROOT", str(repo))
+    monkeypatch.setattr(q, "_DECLS", {})
+    hdr, c = repo / "include" / "s.h", "src/game/x.c"
+    hdr.write_text("typedef int A;\n#define M(x) x##1\n")
+    (repo / c).write_text('#include "s.h"\nA f(void) {\n    return M(0);\n}\n')
+    calls, real = [], q.decl_tokens
+    monkeypatch.setattr(q, "decl_tokens", lambda cur: calls.append(cur) or real(cur))
+
+    def scope(header=None, cached=True):
+        unsaved = [(str(repo / c), (repo / c).read_text())] + ([(str(hdr), header)] if header else [])
+        return q.Scope(q.clint.parse(c, unsaved=unsaved), unsaved if cached else None)
+
+    def state(s):
+        return {n: s.direct(n) for n in sorted(s.idx)}, s.pasting
+
+    want = state(scope(cached=False))
+    assert want[0]["A"][0] == [("include/s.h", "typedef int A")] and want[1] == {"M"}
+    assert state(scope()) == want
+    n = len(calls)
+    assert state(scope()) == want and len(calls) == n  # a second Scope of the same texts reads no tokens
+    # REV's text of the header at the same offsets: its own entries, never the disk text's
+    rev = "typedef int B;\n#define M(x) x##2\n"
+    want_rev = state(scope(rev, cached=False))
+    assert want_rev[0]["B"][0] == [("include/s.h", "typedef int B")] and "A" not in want_rev[0]
+    assert state(scope(rev)) == want_rev and state(scope()) == want
+
+
 def _equiv(tmp_path, old, new, addr_new=lambda n: None):
     return q.rename_equivalent(_toks(tmp_path, "old.c", old), _toks(tmp_path, "new.c", new),
                                lambda n: q.sym_addr("game", n, None) if n.startswith("D_") else None, addr_new)
@@ -790,6 +850,22 @@ def test_recipe_scan_failure_is_not_a_nohit(tmp_path, monkeypatch, rc, msg):
     monkeypatch.setattr(q.subprocess, "run", run)
     with pytest.raises(q.ScanError, match=msg):
         q.recipe_check("int x;\n", "src/game/x.c", "src/game/x.c", "f")
+
+
+def test_recipe_scan_scores_every_variant(tmp_path, monkeypatch):
+    """The recorded recipe rung is a complete negative search: its scan is uncapped (`--max 0`)."""
+    import subprocess
+    monkeypatch.setattr(q, "SCRATCH", str(tmp_path / "scratch"))
+    cmds = []
+
+    def run(cmd, **kw):
+        cmds.append(cmd)
+        Path(q.ROOT, cmd[cmd.index("--json") + 1]).write_text("[]\n")
+        return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(q.subprocess, "run", run)
+    assert q.recipe_check("int x;\n", "src/global/x.c", "src/global/x.c", "f") is None
+    assert cmds[0][cmds[0].index("--max") + 1] == "0"
 
 
 def test_recipe_scan_scores_every_variant(tmp_path, monkeypatch):
@@ -1511,6 +1587,94 @@ def test_carry_func_limits_functions(tmp_path, monkeypatch, capsys):
     assert "x.c: h:" not in out
 
 
+def _two_file_repo(tmp_path, monkeypatch):
+    """Repo with f in src/game/x.c and h in src/game/y.c, a review of each recorded, then a pure local
+    rename in both bodies. Returns the rev before the renames."""
+    repo = tmp_path.resolve() / "repo"
+    (repo / "src" / "game").mkdir(parents=True)
+    monkeypatch.chdir(repo)
+    for mod in (q, q.clint, q.ledger):
+        monkeypatch.setattr(mod, "ROOT", str(repo))
+    monkeypatch.setattr(q, "LEDGER", str(tmp_path / "quality"))
+    monkeypatch.setattr(q, "_know", {})
+    monkeypatch.setattr(q, "_symtext", {})
+    monkeypatch.setattr(q, "resolve_vram", lambda seg, name, src: {"f": 0x80600000, "h": 0x80610000}[name])
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "t@example.com")
+    _git(repo, "config", "user.name", "t")
+    body = "int %s(int x) {\n    int %s;\n    %s = x + 1;\n    return %s;\n}\n"
+    for name, f in (("f", "x.c"), ("h", "y.c")):
+        (repo / "src" / "game" / f).write_text(body % (name, "y", "y", "y"))
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "a")
+    rev_a = _git(repo, "rev-parse", "HEAD")
+    for name, f in (("f", "x.c"), ("h", "y.c")):
+        fn = dict(q.analyze(f"src/game/{f}", "game")["functions"][0], file=f"src/game/{f}")
+        q.append_events([q.event("u1", "a", fn, None, "review", "nohit", note=REVIEW)])
+        (repo / "src" / "game" / f).write_text(body % (name, "total", "total", "total"))
+    _git(repo, "commit", "-qam", "b")
+    return rev_a
+
+
+def _carried():
+    return sorted(e["name"] for e in q.load_events() if e.get("agent") == "carry")
+
+
+def test_carry_appends_each_chunk_and_names_a_file_that_does_not_compile(tmp_path, monkeypatch, capsys):
+    rev_a = _two_file_repo(tmp_path, monkeypatch)
+
+    def collect(items, rev=None):
+        if any(p == "src/game/y.c" for p, _, _ in items):
+            raise q.cwarn.CompileError("src/game/y.c", "cfe: Error: y.c, line 2: boom\n", rev)
+        return [[] for _ in items]
+
+    monkeypatch.setattr(q.cwarn, "collect", collect)
+    capsys.readouterr()
+    with pytest.raises(SystemExit) as ex:
+        q.main(["carry", "--rev", rev_a, "--unit", "u2", "--chunk", "1", "src/game/x.c", "src/game/y.c"])
+    assert "1 file(s) not carried (cfe compile failed): src/game/y.c" in str(ex.value.code)
+    out, err = capsys.readouterr()
+    assert f"carried 1 events from {rev_a}" in out
+    assert "carry: chunk 1/2: 1 events: src/game/x.c\n" in err
+    assert f"carry: not carried src/game/y.c: cannot compile src/game/y.c at {rev_a}: cfe: Error" in err
+    assert _carried() == ["f"]  # x.c's chunk was appended; y.c is left for a rerun
+
+
+def test_carry_keeps_finished_chunks_when_a_later_chunk_dies(tmp_path, monkeypatch, capsys):
+    rev_a = _two_file_repo(tmp_path, monkeypatch)
+    job = q._carry_job
+
+    def dies_on_y(j):
+        if j[0] == "src/game/y.c":
+            raise RuntimeError("killed")
+        return job(j)
+
+    monkeypatch.setattr(q, "_carry_job", dies_on_y)
+    args = ["carry", "--rev", rev_a, "--unit", "u2", "--chunk", "1", "src/game/x.c", "src/game/y.c"]
+    with pytest.raises(RuntimeError):
+        q.main(args)
+    assert _carried() == ["f"]
+    units = [e for e in q.load_events() if e.get("type") == "unit" and e["unit"] == "u2"]
+    assert len(units) == 1
+    monkeypatch.setattr(q, "_carry_job", job)
+    q.main(args)  # the rerun carries y.c and adds nothing for x.c
+    assert _carried() == ["f", "h"]
+    assert len([e for e in q.load_events() if e.get("type") == "unit" and e["unit"] == "u2"]) == 1
+
+
+def test_carry_reads_only_the_shards_of_the_functions_it_restamps(tmp_path, monkeypatch, capsys):
+    rev_a = _two_file_repo(tmp_path, monkeypatch)
+    # h's shard (global/8061.jsonl) unreadable: carrying x.c (f, global/8060.jsonl) never opens it
+    h_shard = tmp_path / "quality" / "game" / "8061.jsonl"
+    good = h_shard.read_text()
+    h_shard.write_text("not json\n")
+    q.main(["carry", "--rev", rev_a, "--unit", "u2", "src/game/x.c"])
+    h_shard.write_text(good)
+    assert _carried() == ["f"]
+    q.main(["carry", "--rev", rev_a, "--unit", "u2", "src/game/x.c", "src/game/y.c"])
+    assert _carried() == ["f", "h"]  # and nothing again for f
+
+
 def test_carry_header_carve_rejects_shifted_offset(tmp_path, monkeypatch, capsys):
     _, rev_a = _carve_repo(tmp_path, monkeypatch, CARVE_H.replace(
         "    char pad4[4];\n", "    short unk4;\n    char pad6[4];\n"))
@@ -1583,6 +1747,32 @@ def test_carry_header_carve_field_type_through_renamed_record(tmp_path, monkeypa
         return
     assert "would carry src/game/x.c: f: remove, views (type G renamed V, identical)" in out
     assert "would carry 2 events" in out and "skipped" not in out
+
+
+CARVE_ENUM = "enum MapKind {\n    MAP_SPLIT = 0,\n    MAP_LEAF = 2,\n    MAP_HUB = 4\n};\n"
+
+
+@pytest.mark.parametrize("new,reason", [
+    # fa50c402: MapId gained 61 maps, every other one kept its value
+    (CARVE_ENUM.replace("    MAP_LEAF", "    MAP_ROOT = 1,\n    MAP_LEAF").replace("= 4\n", "= 4,\n    MAP_END = 7\n"),
+     None),
+    # one the body does not use revalued (beside one added), or one removed
+    (CARVE_ENUM.replace("MAP_SPLIT = 0", "MAP_SPLIT = 1").replace("    MAP_HUB", "    MAP_ROOT = 3,\n    MAP_HUB"),
+     "enum MAP_HUB changed"),
+    (CARVE_ENUM.replace(",\n    MAP_HUB = 4", ""), "enum MAP_HUB changed"),
+])
+def test_carry_header_carve_enum_superset(tmp_path, monkeypatch, capsys, new, reason):
+    _, rev_a = _carve_repo(tmp_path, monkeypatch, CARVE_H + new, ret="p->b + MAP_LEAF", old_header=CARVE_H + CARVE_ENUM)
+    capsys.readouterr()
+    q.main(["carry", "--rev", rev_a, "--unit", "u2", "--header-carve", "--dry-run"])
+    out = capsys.readouterr().out
+    if reason is not None:
+        assert f"skipped src/game/x.c: f: {reason}" in out and "would carry 0 events" in out, out
+        return
+    assert "would carry src/game/x.c: f: remove, views (enum MapKind superset, 2 constants added)" in out, out
+    assert "would carry 2 events" in out and "skipped" not in out
+    q.main(["carry", "--rev", rev_a, "--unit", "u2", "--header-carve"])
+    assert _carve_state()["f"] == {"views": "✓", "review": "✓", "remove": "✓"}
 
 
 MOVE_REC = "    int a;\n    char b;\n    short pad6;\n"
@@ -1660,6 +1850,276 @@ def test_carry_declaration_moved_between_file_and_header(tmp_path, monkeypatch, 
     fp, fevs = (new["fp_local"], new["fp_hdr"], new["fp_hdr2"]), by_func[("game", "15000000")]
     assert {m: q.mark(fevs, m, fp, "f")[0] for m in ("views", "review")} == {"views": "✓", "review": "✓"}
     assert q.mark(by_site[new["sites"][0]["key"]], "remove", fp, "f")[0] == "✓"
+
+
+ENUM_FN = "int f(int k) {\n    switch (k) {\n    case %s:\n        return 1;\n    }\n    return 0;\n}\n"
+ENUM_G = "int g(int k) {\n    return k + 1;\n}\n"
+ENUM_DEF = "enum MapKind {\n    MAP_SPLIT = 0,\n    MAP_LEAF = %d\n};\n"
+
+
+def _enum_repo(tmp_path, monkeypatch, old, new, diagnose=False, syms=None):
+    """Repo with (include/s.h, src/game/x.c) texts OLD committed, review/views events on every function
+    (DIAGNOSE: and a diagnose on each of its sites), then NEW committed; returns REV of OLD. SYMS: the (OLD,
+    NEW) config/symbols/game-us.txt texts the functions resolve through, else f and g at fixed VRAMs."""
+    repo = tmp_path.resolve() / "repo"
+    (repo / "src" / "game").mkdir(parents=True)
+    (repo / "include").mkdir()
+    monkeypatch.chdir(repo)
+    for mod in (q, q.clint, q.ledger):
+        monkeypatch.setattr(mod, "ROOT", str(repo))
+    monkeypatch.setattr(q, "LEDGER", str(tmp_path / "quality"))
+    monkeypatch.setattr(q, "_know", {})
+    monkeypatch.setattr(q, "_symtext", {})
+    monkeypatch.setattr(q, "_htext", {})
+    if syms:
+        monkeypatch.setattr(q, "resolve_vram", lambda seg, name, src: q.sym_addr(seg, name, None))
+        (repo / "config" / "symbols").mkdir(parents=True)
+        (repo / "config" / "symbols" / "game-us.txt").write_text(syms[0])
+    else:
+        vrams = {"f": 0x80600000, "g": 0x80600100}
+        monkeypatch.setattr(q, "resolve_vram", lambda seg, name, src: vrams[name])
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "t@example.com")
+    _git(repo, "config", "user.name", "t")
+    hdr, src = repo / "include" / "s.h", repo / "src" / "game" / "x.c"
+    hdr.write_text(old[0])
+    src.write_text(old[1])
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "a")
+    rev_a = _git(repo, "rev-parse", "HEAD")
+    evs = []
+    for fn in q.analyze("src/game/x.c", "game")["functions"]:
+        fn = dict(fn, file="src/game/x.c")
+        evs += [q.event("u1", "a", fn, None, "views", "nohit", note="no views left"),
+                q.event("u1", "a", fn, None, "review", "nohit", note=REVIEW)]
+        evs += [q.event("u1", "a", fn, s, "diagnose", "nohit", quirks=["Q0001"]) for s in fn["sites"] if diagnose]
+    q.append_events(evs)
+    hdr.write_text(new[0])
+    src.write_text(new[1])
+    if syms:
+        (repo / "config" / "symbols" / "game-us.txt").write_text(syms[1])
+    _git(repo, "commit", "-qam", "b")
+    monkeypatch.setattr(q, "_htext", {})
+    monkeypatch.setattr(q, "_symtext", {})
+    return rev_a
+
+
+def _enum_carry(rev_a, capsys):
+    capsys.readouterr()
+    q.main(["carry", "--rev", rev_a, "--unit", "u2", "--dry-run"])
+    return capsys.readouterr().out
+
+
+def test_carry_literal_to_enum_header(tmp_path, monkeypatch, capsys):
+    base = "typedef int s32;\n"
+    rev_a = _enum_repo(tmp_path, monkeypatch, (base, '#include "s.h"\n' + ENUM_FN % "2"),
+                       (base + ENUM_DEF % 2, '#include "s.h"\n' + ENUM_FN % "MAP_LEAF"))
+    out = _enum_carry(rev_a, capsys)
+    assert ("would carry src/game/x.c: f: review, views (literals respelled as enum constants (MAP_LEAF = 2))"
+            in out), out
+    assert "would carry 2 events" in out and "skipped" not in out
+
+
+def test_carry_literal_to_enum_file_scope(tmp_path, monkeypatch, capsys):
+    rev_a = _enum_repo(tmp_path, monkeypatch, ("typedef int s32;\n", '#include "s.h"\n' + ENUM_FN % "2" + ENUM_G),
+                       ("typedef int s32;\n", '#include "s.h"\n' + ENUM_DEF % 2 + ENUM_FN % "MAP_LEAF" + ENUM_G))
+    out = _enum_carry(rev_a, capsys)
+    assert ("would carry src/game/x.c: f: review, views (unrelated file-scope changes only; literals respelled "
+            "as enum constants (MAP_LEAF = 2))" in out), out
+    assert "would carry src/game/x.c: g: review, views (unrelated file-scope changes only)" in out
+    assert "would carry 4 events" in out and "skipped" not in out
+
+
+def test_carry_literal_to_enum_value_mismatch(tmp_path, monkeypatch, capsys):
+    base = "typedef int s32;\n"
+    rev_a = _enum_repo(tmp_path, monkeypatch, (base, '#include "s.h"\n' + ENUM_FN % "2"),
+                       (base + ENUM_DEF % 1, '#include "s.h"\n' + ENUM_FN % "MAP_LEAF"))
+    out = _enum_carry(rev_a, capsys)
+    assert "skipped src/game/x.c: f: not a pure rename" in out, out
+    assert "would carry 0 events" in out
+
+
+ENUM_RENAMED = "enum MapKind {\n    MAP_SPLIT = 0,\n    MAP_LEAF_NODE = %d\n};\n"
+
+
+@pytest.mark.parametrize("value,carried", [(2, True), (3, False)])
+def test_carry_enum_constant_renamed_in_place(tmp_path, monkeypatch, capsys, value, carried):
+    # 4a2f4d0f: CAM_MODE_CROUCH -> CAM_MODE_GUN_CROUCH in include/actor.h and its users, value kept
+    base = "typedef int s32;\n"
+    rev_a = _enum_repo(tmp_path, monkeypatch, (base + ENUM_DEF % 2, '#include "s.h"\n' + ENUM_FN % "MAP_LEAF"),
+                       (base + ENUM_RENAMED % value, '#include "s.h"\n' + ENUM_FN % "MAP_LEAF_NODE"))
+    out = _enum_carry(rev_a, capsys)
+    if carried:
+        assert ("would carry src/game/x.c: f: review, views (enum constants renamed in place "
+                "(MAP_LEAF -> MAP_LEAF_NODE = 2), MapKind otherwise identical)" in out), out
+        assert "would carry 2 events" in out and "skipped" not in out
+    else:
+        assert "skipped src/game/x.c: f: not a pure rename" in out, out
+        assert "would carry 0 events" in out
+
+
+@pytest.mark.parametrize("old_value,new_value,carried", [(1, 1, True), (2, 2, False), (2, 1, False)])
+def test_carry_literal_to_macro(tmp_path, monkeypatch, capsys, old_value, new_value, carried):
+    # b9b56c11: `case 1:` -> `case G_IM_SIZ_8b:` (`#define G_IM_SIZ_8b 1`, unchanged); a macro of another
+    # value, or one whose definition changed since REV, is no respelling
+    hdr = "typedef int s32;\n#define SIZ_8b %d\n"
+    rev_a = _enum_repo(tmp_path, monkeypatch, (hdr % old_value, '#include "s.h"\n' + ENUM_FN % "1"),
+                       (hdr % new_value, '#include "s.h"\n' + ENUM_FN % "SIZ_8b"))
+    out = _enum_carry(rev_a, capsys)
+    if carried:
+        assert ("would carry src/game/x.c: f: review, views (literals respelled as macros of unchanged "
+                "definitions (SIZ_8b = 1))" in out), out
+        assert "would carry 2 events" in out and "skipped" not in out
+    else:
+        assert "skipped src/game/x.c: f: not a pure rename" in out, out
+        assert "would carry 0 events" in out
+
+
+@pytest.mark.parametrize("old_hdr,new_hdr,carried", [
+    # e4f0bf54: `== 4` -> `== PFS_ERR_CONTRFAIL` (`#define PFS_ERR_CONTRFAIL CONT_OVERRUN_ERROR`, `... 0x4`)
+    ("#define OVERRUN 0x4\n#define CONTRFAIL OVERRUN\n",) * 2 + (True,),
+    ("#define OVERRUN 0x5\n#define CONTRFAIL OVERRUN\n",) * 2 + (False,),  # another value
+    ("#define OVERRUN 0x5\n#define CONTRFAIL OVERRUN\n", "#define OVERRUN 0x4\n#define CONTRFAIL OVERRUN\n",
+     False),  # a link's definition changed since REV
+    ("#define OVERRUN CONTRFAIL\n#define CONTRFAIL OVERRUN\n",) * 2 + (False,),  # a cycle
+])
+def test_carry_literal_to_macro_alias_chain(tmp_path, monkeypatch, capsys, old_hdr, new_hdr, carried):
+    base = "typedef int s32;\n"
+    rev_a = _enum_repo(tmp_path, monkeypatch, (base + old_hdr, '#include "s.h"\n' + ENUM_FN % "4"),
+                       (base + new_hdr, '#include "s.h"\n' + ENUM_FN % "CONTRFAIL"))
+    out = _enum_carry(rev_a, capsys)
+    if carried:
+        assert ("would carry src/game/x.c: f: review, views (literals respelled as macros of unchanged "
+                "definitions (CONTRFAIL = 4))" in out), out
+        assert "would carry 2 events" in out and "skipped" not in out
+    else:
+        assert "skipped src/game/x.c: f: not a pure rename" in out, out
+        assert "would carry 0 events" in out
+
+
+VALUE_HDR = "typedef int s32;\n#define MIDI_STOP_M 0xFC\nenum MidiOp {\n    MIDI_STOP = 0xFC\n};\n" \
+            "enum CspCtrl {\n    CSP_FADE_SET = %d\n};\n#define CSP_FADE_M %d\n"
+
+
+@pytest.mark.parametrize("old,new,value,carried", [
+    ("MIDI_STOP", "CSP_FADE_SET", 252, True),  # e4f0bf54: AL_MIDI_Stop -> CSP_CTRL_FADE_SET, two enums
+    ("MIDI_STOP_M", "CSP_FADE_SET", 252, True),  # macro -> enum constant
+    ("MIDI_STOP", "CSP_FADE_M", 252, True),  # enum constant -> macro
+    ("MIDI_STOP", "CSP_FADE_SET", 251, False),  # another value
+    ("MIDI_STOP_M", "CSP_FADE_M", 251, False),
+])
+def test_carry_constant_respelled_same_value(tmp_path, monkeypatch, capsys, old, new, value, carried):
+    hdr = VALUE_HDR % (value, value)
+    rev_a = _enum_repo(tmp_path, monkeypatch, (hdr, '#include "s.h"\n' + ENUM_FN % old),
+                       (hdr, '#include "s.h"\n' + ENUM_FN % new))
+    out = _enum_carry(rev_a, capsys)
+    if carried:
+        assert (f"would carry src/game/x.c: f: review, views (values respelled, same value ({old} -> {new} = 252))"
+                in out), out
+        assert "would carry 2 events" in out and "skipped" not in out
+    else:
+        assert "skipped src/game/x.c: f: not a pure rename" in out, out
+        assert "would carry 0 events" in out
+
+
+LOCAL_ENUM = "enum MapKind {\n    MAP_SPLIT = 0,\n    MAP_LEAF = 2,\n    MAP_HUB = 4\n};\n"
+LOCAL_ENUM_FN = "int f(int k) {\n    switch (k) {\n    case MAP_LEAF:\n        return 1;\n    case %s:\n" \
+                "        return 2;\n    }\n    return 0;\n}\n"
+
+
+@pytest.mark.parametrize("new,case,reason", [
+    # 4b359ee6 / e4f0bf54: a file-local enum gained constants (CamPathCommand 22/32, CamBoundaryCondition 0-3/7),
+    # its old constants keeping their values; the body unchanged, or a literal respelled as an added constant
+    (LOCAL_ENUM.replace("    MAP_LEAF", "    MAP_ROOT = 1,\n    MAP_LEAF").replace("= 4\n", "= 4,\n    MAP_END = 7\n"),
+     "MAP_HUB", "enum MapKind superset, 2 constants added"),
+    (LOCAL_ENUM.replace("    MAP_LEAF", "    MAP_ROOT = 1,\n    MAP_LEAF"), "MAP_ROOT",
+     "enum MapKind superset, 1 constant added; literals respelled as enum constants (MAP_ROOT = 1)"),
+    # one revalued (beside one added), or one removed
+    (LOCAL_ENUM.replace("MAP_SPLIT = 0", "MAP_SPLIT = 1").replace("    MAP_HUB", "    MAP_ROOT = 3,\n    MAP_HUB"),
+     "MAP_HUB", None),
+    (LOCAL_ENUM.replace("    MAP_SPLIT = 0,\n", ""), "MAP_HUB", None),
+])
+def test_carry_file_local_enum_superset(tmp_path, monkeypatch, capsys, new, case, reason):
+    base = "typedef int s32;\n"
+    old_case = "1" if case == "MAP_ROOT" else case
+    rev_a = _enum_repo(tmp_path, monkeypatch,
+                       (base, '#include "s.h"\n' + LOCAL_ENUM + LOCAL_ENUM_FN % old_case + ENUM_G),
+                       (base, '#include "s.h"\n' + new + LOCAL_ENUM_FN % case + ENUM_G))
+    out = _enum_carry(rev_a, capsys)
+    assert "would carry src/game/x.c: g: review, views (unrelated file-scope changes only)" in out, out
+    if reason is None:
+        assert "skipped src/game/x.c: f: not a pure rename" in out, out
+        assert "would carry 2 events" in out
+        return
+    assert f"would carry src/game/x.c: f: review, views ({reason})" in out, out
+    assert "would carry 4 events" in out and "skipped" not in out
+
+
+GLOBAL_FN = "s32 gInit = %s;\n\nint f(int k) {\n    return k + gInit;\n}\n"
+
+
+@pytest.mark.parametrize("value,carried", [(2, True), (1, False)])
+def test_carry_global_initializer_literal_to_enum(tmp_path, monkeypatch, capsys, value, carried):
+    # 85a8ba70: `s32 gInitialMap = 0x28;` -> `= MAP_STARTUP;`, reached by the carried function's body; a
+    # constant of another value is a changed initializer
+    base = "typedef int s32;\n"
+    rev_a = _enum_repo(tmp_path, monkeypatch, (base, '#include "s.h"\n' + GLOBAL_FN % "2"),
+                       (base + ENUM_DEF % value, '#include "s.h"\n' + GLOBAL_FN % "MAP_LEAF"))
+    out = _enum_carry(rev_a, capsys)
+    if carried:
+        assert ("would carry src/game/x.c: f: review, views (gInit literals respelled as enum constants "
+                "(MAP_LEAF = 2))" in out), out
+        assert "would carry 2 events" in out and "skipped" not in out
+    else:
+        assert "skipped src/game/x.c: f: not a pure rename" in out, out
+        assert "would carry 0 events" in out
+
+
+SITE_FN = "int %s(int k) {\n    if (k == %s) {} // FAKE: steers\n    return k + 1;\n}\n"
+
+
+@pytest.mark.parametrize("value,carried", [(2, True), (1, False)])
+def test_carry_fake_line_literal_to_enum(tmp_path, monkeypatch, capsys, value, carried):
+    # 85a8ba70: `displayMode == 2` -> `== SLOT_DISPLAY_VALUE` on FCCD0 slotQueueDrawLabel's FAKE line re-keys its
+    # site; the diagnose carries to the new key and stays fresh under an entry its own unit filed naming the
+    # function (the event it copies sits under the old key). A constant of another value carries nothing
+    base = "typedef int s32;\n"
+    rev_a = _enum_repo(tmp_path, monkeypatch, (base, '#include "s.h"\n' + SITE_FN % ("f", "2")),
+                       (base + ENUM_DEF % value, '#include "s.h"\n' + SITE_FN % ("f", "MAP_LEAF")), diagnose=True)
+    old_key = next(e["site"] for e in q.load_events() if e["method"] == "diagnose")
+    out = _enum_carry(rev_a, capsys)
+    if carried:
+        assert ("would carry src/game/x.c: f: diagnose, review, views (literals respelled as enum constants "
+                "(MAP_LEAF = 2))" in out), out
+        assert "would carry 3 events" in out and "skipped" not in out
+    else:
+        assert "skipped src/game/x.c: f: not a pure rename" in out, out
+        assert "would carry 0 events" in out
+    q.main(["carry", "--rev", rev_a, "--unit", "u2"])
+    fn = dict(q.analyze("src/game/x.c", "game")["functions"][0], file="src/game/x.c")
+    assert fn["sites"][0]["key"] != old_key
+    monkeypatch.setattr(q, "knowledge_after", lambda name, t, unit=None: unit != "u1")  # u1's entry names f
+    by_site, by_func = q.index_events(q.load_events())
+    assert q.function_state(fn, by_site, by_func)["sites"][0][1]["marks"]["diagnose"] == ("✓" if carried else "—")
+    # rank counts the carried attempt for the unit and agent it copies
+    assert q.attempts(fn, by_site, by_func, {("u1", "a"): "anthropic/x:xhigh"})["best"] == (3 if carried else -1)
+
+
+def test_carry_renamed_function_keeps_site_events(tmp_path, monkeypatch, capsys):
+    # a64f1cbb: playerStateApproachVelocity -> playerStateAirAttack (0x806D4758). REV's name resolves only through
+    # REV's symbol file: unresolved, REV's site keys were None and carry re-stamped the function's review onto the
+    # unchanged dead-if site in place of the site's diagnose
+    base, sym = "typedef int s32;\n", "%s = 0x80600000; // type:func\n"
+    rev_a = _enum_repo(tmp_path, monkeypatch, (base, '#include "s.h"\n' + SITE_FN % ("f", "2")),
+                       (base, '#include "s.h"\n' + SITE_FN % ("fNew", "2")), diagnose=True,
+                       syms=(sym % "f", sym % "fNew"))
+    key = next(e["site"] for e in q.load_events() if e["method"] == "diagnose")
+    out = _enum_carry(rev_a, capsys)
+    assert "would carry src/game/x.c: fNew: diagnose, review, views (identifier renames only)" in out, out
+    assert "would carry 3 events" in out and "skipped" not in out
+    q.main(["carry", "--rev", rev_a, "--unit", "u2"])
+    carried = {(e["method"], e["site"]) for e in q.load_events() if e.get("agent") == "carry"}
+    assert carried == {("review", None), ("views", None), ("diagnose", key)}
 
 
 PROTO_H = ("/* Generated by tools/protos.py gen from %s: do not edit. */\n"

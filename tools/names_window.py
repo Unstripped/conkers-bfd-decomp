@@ -9,13 +9,17 @@
 `--dry-run` stops here), snapshot every src file a rename touches, apply, `tools/dk make split`, touch src, `tools/dk
 make -j4` (must exit 0 printing both tools/project.py GATE_OK_LINES), `make expected`, `unit_check.py vanished`, one
 `merge_gate.sh --commit` staging every changed include/, symbol (config/symbols/), data_inc and handwritten_asm.json file, then
-`quality.py carry --rev <gate>^` over the touched src
-files with functions (data-only files skipped). Prints `NAMES_WINDOW_OK gate=<sha> renamed=<n> refused=<n>` or
-`NAMES_WINDOW_FAIL: <step>`; the ledger commit is left to the caller (`drafts/quality`)."""
+one `quality.py carry --rev <gate>^` over every touched src file with functions (data-only files skipped; carry works
+in chunks and appends each finished chunk to the ledger; its last output line is printed). A failing carry prints its
+command, exit code and stderr tail, names the files not yet carried (those of no finished chunk) and the retry
+command, and ends `NAMES_WINDOW_FAIL: carry (not yet carried: <files>)`. Prints
+`NAMES_WINDOW_OK gate=<sha> renamed=<n> refused=<n>` or `NAMES_WINDOW_FAIL: <step>`; the ledger commit is left to
+the caller (`drafts/quality`)."""
 import argparse
 import glob
 import os
 import re
+import shlex
 import subprocess
 import sys
 
@@ -23,6 +27,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import project  # noqa: E402
 from shadow import dk_argv, script_argv  # noqa: E402
+
+STDERR_TAIL = 20  # lines of a failed carry's stderr printed
+CHUNK = re.compile(r"^carry: chunk \d+/\d+: \d+ events(?: \(dry run\))?: (.*)$")  # a finished carry chunk's files
 
 LOC = re.compile(r"^((?:src|include|config/symbols)/[^:\s]+|data_inc\.us\.txt|handwritten_asm\.json):\d+:\d+ ")
 
@@ -45,6 +52,38 @@ def pairs(spec):
         if len(f) >= 2 and not line.lstrip().startswith("#"):
             out.append((seg, f[0], f[1]))
     return out
+
+
+def carry_files(files, gate, unit, runner=None):
+    """One `quality.py carry --rev GATE^` over FILES (it appends each finished chunk of files to the ledger and
+    lists the chunk's files on stderr), printing its last output line. None when every file carried (or there
+    were none); else (command, result, files not yet carried: those of no finished chunk, in FILES' order)."""
+    if not files:
+        return None  # carry without files would take every src file changed since GATE^
+    runner = runner or run
+    cmd = ["uv", "run", "tools/quality.py", "carry", "--rev", f"{gate}^", "--unit", unit, *files]
+    r = runner(cmd)
+    out = r.stdout.strip()
+    print(f"carry: {out.splitlines()[-1] if out else 'nothing'}", flush=True)
+    if r.returncode:
+        done = {f for line in (r.stderr or "").splitlines() if (m := CHUNK.match(line)) for f in m.group(1).split()}
+        return cmd, r, [f for f in files if f not in done]
+    return None
+
+
+def carry_failed(cmd, r, left, gate, unit, header_carve=False):
+    """Report a failed carry command (the command, its exit code, the tail of its stderr, what is not yet
+    carried and the command that finishes it) and exit through `fail`. HEADER_CARVE: the `--header-carve`
+    carry has not run either (the file carry failed first)."""
+    tail = "\n".join((r.stderr or "").rstrip().splitlines()[-STDERR_TAIL:])
+    sys.stderr.write(f"carry failed: {shlex.join(cmd)}\nexit code: {r.returncode}\nstderr tail:\n{tail}\n")
+    if left:
+        retry = ["uv", "run", "tools/quality.py", "carry", "--rev", f"{gate}^", "--unit", unit, *left]
+        sys.stderr.write(f"not yet carried ({len(left)}): {' '.join(left)}\nretry: {shlex.join(retry)}\n")
+    if header_carve:
+        sys.stderr.write("not yet run: carry --header-carve\n")
+    fail("carry" + (f" (not yet carried: {' '.join(left)})" if left else " --header-carve" if "--header-carve" in cmd
+                    else ""))
 
 
 def main(argv=None):
@@ -171,19 +210,19 @@ def main(argv=None):
                     open(dst_s, "w", newline="\n").write(open(src_s).read())
                     aliases.append(dst_s)
         try:
-            r = run(["uv", "run", "tools/quality.py", "carry", "--rev", f"{gate}^", "--unit", a.unit, *funcs])
+            failed = carry_files(funcs, gate, a.unit)
         finally:
             for p_ in aliases:
                 os.unlink(p_)
-        if r.returncode:
-            fail("carry", r.stdout + r.stderr)
-        print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "carry: nothing")
+        if failed:
+            carry_failed(*failed, gate, a.unit, header_carve=any(s.startswith("include/") for s in stage))
         if any(s.startswith("include/") for s in stage):
             # functions whose body did not change but which reach a renamed header field: their automatic
             # rungs carry only with --header-carve (field renames keep every layout)
-            r = run(["uv", "run", "tools/quality.py", "carry", "--rev", f"{gate}^", "--unit", a.unit, "--header-carve"])
+            cmd = ["uv", "run", "tools/quality.py", "carry", "--rev", f"{gate}^", "--unit", a.unit, "--header-carve"]
+            r = run(cmd)
             if r.returncode:
-                fail("carry --header-carve", r.stdout + r.stderr)
+                carry_failed(cmd, r, [], gate, a.unit)
             print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "carry --header-carve: nothing")
     print(f"NAMES_WINDOW_OK gate={gate} renamed={n_fields + len(ok_syms)} refused={len(refused)}")
     return 0
