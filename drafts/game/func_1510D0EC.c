@@ -1,4 +1,4 @@
-// func_1510D0EC (src/game/game_139FC0.c): stage 1: score=none (the candidate's 'volatile s32 arg2' conflicts with the file prototype s32 func_1510D0EC(s32, s32 *, s32, s32)); not attempted this unit (budget). Old Conker candidate as-is: register/volatile FAKEs; target spills almost every local (only s0 callee-saved, frame 0x50, homes 0x28-0x4C, params homed 0x54-0x5C).
+// func_1510D0EC (src/game/game_139FC0.c): stage 5: full=76 text=89 reloc=0 shape=6; frame 0x50 + s0 + instruction count match with 6 named locals (compressedSize, romAddress, output, odd, buffer, size-unused) and inline ((u16*)&D_80091D20)[arg0] / D_800B0E58[arg0] / D_800B87A0[arg0] / (cs+15)&~15 expressions (their CSE spills land at the target's 0x34/0x30 temps); 'compressedSize += odd' (r2) gives compressedSize v1 like the target. Remaining: target reloads compressedSize into a0 after func_1510D374 and puts the sum in v0 (a separate size variable), odd v1/romAddress t0 (ours t0/t1), output uncoloured (sw v0,0x44 in the bnez slot; ours a1 then spill), alignedSize temp 0x28 (target has one more cross-block temp between entry and alignedSize; ours 0x2C) and the ring shift that follows. 10-local layout (offset/entry/result/alignedSize named, e0) gives frame 0x60: they are copy-propagated into temps (offset=arg0;offset*=2, <<1, register keyword: no change). Permuter 600s: no useful hint.
 void func_10004074(s32);
 void func_10004514(s32, s32, s32, s32);
 void func_10006240(s32, void *, s32);
@@ -12,20 +12,13 @@ extern s8 D_800BC448[];
 extern s32 D_800D9F58, D_800D9F5C, D_8003809C;
 extern u8 D_800DBDBA;
 
-s32 func_1510D0EC(s32 arg0, s32 *arg1, volatile s32 arg2, s32 arg3) {
-    register s32 compressedSize;
-    register s32 romAddress;
-    register s32 buffer;
-    register s32 output;
-    register s32 odd;
-    register s32 offset;
-    register s32 *entry;
-    register s32 alignedSize;
-    register s32 size;
-    register s32 result;
-    s8 *state;
-    u8 *count;
-    s32 previousCount;
+s32 func_1510D0EC(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
+    s32 compressedSize;
+    s32 romAddress;
+    s32 output;
+    s32 odd;
+    s32 buffer;
+    s32 size;
 
     if (arg0 < D_800D9F58) {
         D_800D9F58 = arg0;
@@ -34,67 +27,50 @@ s32 func_1510D0EC(s32 arg0, s32 *arg1, volatile s32 arg2, s32 arg3) {
         D_800D9F5C = arg0;
     }
     if (arg0 >= 0x1E52 || arg0 < 0) {
-        return (s32)0x80000000U;
+        return 0x80000000;
     }
-    offset = arg0 * 2;
-    compressedSize = *(u16 *)(&D_80091D20 + offset);
+    compressedSize = ((u16 *)&D_80091D20)[arg0];
     if (compressedSize == 0) {
-        entry = &D_800B0E58[arg0];
-        *entry = (s32)0x80000000U;
-        goto ready;
-    }
-    entry = &D_800B0E58[arg0];
-    if (*entry == -1) {
+        D_800B0E58[arg0] = 0x80000000;
+    } else if (D_800B0E58[arg0] == -1) {
         D_800DBDBA = 5;
         if (arg2 == 0x3F) {
             arg2 = 0x3E;
         }
-        size = (s32)func_1510D374(arg0);
-        romAddress = size;
-        if (size & 1) {
-            romAddress = (s32)((u32)size - 1U);
+        romAddress = (s32)func_1510D374(arg0);
+        if (romAddress & 1) {
+            romAddress--;
             odd = 1;
         } else {
             odd = 0;
         }
-        size = compressedSize + odd;
-        if (size & 1) {
-            size++;
+        compressedSize += odd;
+        if (compressedSize & 1) {
+            compressedSize++;
         }
-        alignedSize = (size + 15) & ~15;
-        buffer = (s32)func_10003C6C(alignedSize, 1, 2, 1, 2);
+        buffer = (s32)func_10003C6C((compressedSize + 15) & ~15, 1, 2, 1, 2);
         if (buffer == 0) {
-            return (s32)0x80000000U;
+            return 0x80000000;
         }
-        func_10004514(romAddress, buffer, alignedSize, 1);
-        output = (s32)func_10003C6C(*(u16 *)((u8 *)D_800B87A0 + offset),
-                                    1, 1, 0, 2);
+        func_10004514(romAddress, buffer, (compressedSize + 15) & ~15, 1);
+        output = (s32)func_10003C6C(D_800B87A0[arg0], 1, 1, 0, 2);
         if (output == 0) {
             func_10004074(buffer);
-            return (s32)0x80000000U;
+            return 0x80000000;
         }
-        func_10006240((s32)((u32)buffer + (u32)odd),
-                       (void *)output, D_8003809C);
+        func_10006240(buffer + odd, (void *)output, D_8003809C);
         func_10004074(buffer);
-        *entry = output;
+        D_800B0E58[arg0] = output;
         D_800D9F68[arg0] = 0;
     }
-ready:
     if (arg1 != 0) {
-        *arg1 = *(u16 *)((u8 *)D_800B87A0 + offset);
+        *arg1 = D_800B87A0[arg0];
     }
-    result = *entry;
-    state = &D_800BC448[arg0];
-    size = arg2;
-    if (*state < size) {
-        *state = size;
+    if (D_800BC448[arg0] < arg2) {
+        D_800BC448[arg0] = arg2;
     }
-    count = &D_800D9F68[arg0];
-    if (arg3 != 0) {
-        previousCount = *count;
-        if (previousCount < 255) {
-            *count = previousCount + 1;
-        }
+    if (arg3 != 0 && D_800D9F68[arg0] < 255) {
+        D_800D9F68[arg0]++;
     }
-    return result;
+    return D_800B0E58[arg0];
 }

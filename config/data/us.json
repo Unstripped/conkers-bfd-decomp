@@ -2016,6 +2016,16 @@
         }
       },
       {
+        "address": "0x800A315C",
+        "section": ".rodata",
+        "owner": {
+          "sources": [
+            "src/game/game_144C70.c",
+            "src/done/game/game_144C70.c"
+          ]
+        }
+      },
+      {
         "address": "0x800A3170",
         "section": ".rodata",
         "owner": {

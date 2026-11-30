@@ -645,9 +645,76 @@ typedef struct {
 
 void func_151194D4(void *, void *, s32, s32);
 f32 func_150484A0(f32, f32);
-extern f32 D_800A315C;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_144C70/func_151196D4.s")
+void func_151196D4(Game144C70VertexState *arg0) {
+    Game144C70Vertex *vertex;
+    Game144C70Vertex *base;
+    s32 threshold;
+    s32 group;
+    s32 i;
+    s32 sumX;
+    s32 sumZ;
+    s32 angle;
+    u8 inverse;
+    f32 cosine;
+    f32 sine;
+    f32 x;
+    f32 z;
+
+    vertex = arg0->vertices;
+    threshold = 100;
+    if (arg0->kind == 0x21 || arg0->kind == 0x22) {
+        threshold = 400;
+    }
+    arg0->active = 1;
+    group = 0;
+    for (i = 0; i < arg0->count; i++, vertex++) {
+        if (vertex->group == 0) {
+            sumZ = vertex->z;
+            sumX = vertex->x;
+            sumX = sumZ * sumZ + sumX * sumX;
+            if (threshold < sumX) {
+                group++;
+                vertex->group = group;
+                func_151194D4(arg0, vertex, threshold, group);
+            }
+        }
+    }
+    if (group != 0) {
+        do {
+            base = arg0->vertices;
+            sumX = 0;
+            sumZ = 0;
+            vertex = base;
+            for (i = 0; i < arg0->count; i++, vertex++) {
+                if (group == vertex->group) {
+                    sumX += vertex->x;
+                    sumZ += vertex->z;
+                }
+            }
+            if (sumX != 0 || sumZ != 0) {
+                vertex = base;
+                z = sumZ;
+                x = sumX;
+                angle = (s32)(func_150484A0(x, z) * 40.743664f) & 0xFF;
+                if (group < angle) {
+                    inverse = -angle;
+                    cosine = func_15048A40(inverse);
+                    sine = func_150489B0(inverse);
+                    for (i = 0; i < arg0->count; i++, vertex++) {
+                        if (group == vertex->group) {
+                            vertex->group = (((group - 1) & 3) << 8) | angle;
+                            z = vertex->z;
+                            sumX = vertex->x;
+                            vertex->x = z * cosine + sumX * sine;
+                            vertex->z = z * sine - sumX * cosine;
+                        }
+                    }
+                }
+            }
+        } while (--group != 0);
+    }
+}
 s32 func_151EF610(void);
 struct127 *func_1505EFD0(s32);
 extern f32 D_800A3160;
