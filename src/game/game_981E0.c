@@ -871,9 +871,10 @@ void actorCmdSetOwnedActorFlags(void) {
     s32 i;
 
     for (i = 0; i < 25; i++) {
-        if ((*(s32 *)((u8 (*)[0x32C])&actors)[i] != 0) && (id == ((u8 (*)[0x32C])&actors)[i][0xAB]) && ((currentActorIndex + 1) == ((u8 (*)[0x32C])&actors)[i][0x65])) {
-            ((u8 (*)[0x32C])&actors)[i][0x101] &= ~1;
-            ((u8 (*)[0x32C])&actors)[i][0x101] |= flag;
+        if (((struct127 *)&actors)[i].interaction_state != 0 && id == ((struct127 *)&actors)[i].unkAB
+            && currentActorIndex + 1 == ((struct127 *)&actors)[i].linkedActorSlot) {
+            ((struct127 *)&actors)[i].unk101 &= ~1;
+            ((struct127 *)&actors)[i].unk101 |= flag;
             return;
         }
     }
