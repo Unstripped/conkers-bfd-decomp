@@ -32,13 +32,13 @@ void func_1508F060(void) {
     D_800D24C0 = 0;
 }
 void func_1508F9F4(void);
+void func_1508F0D4(void);
 
 void func_1508F0A4(void) {
     func_1508F0D4();
     func_1508F9F4();
     func_1509093C();
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_1508F0D4.s")
 typedef struct GameBC510Node {
     u8 pad0[0x80];
     struct GameBC510Node *next;
@@ -60,6 +60,122 @@ extern GameBC510Node *D_800D245C;
 extern u8 drawBufferIndex;
 extern u8 D_800D2590[];
 extern f32 D_800D2890[];
+
+void func_100043B4(void *, s32);
+void func_10010F30(s32, s32, s32, s32, s32);
+void func_1508F7BC(void);
+void func_1508F9C4(void);
+extern u8 D_800D2457;
+extern u8 D_800CC49A;
+extern s32 D_800D2444;
+extern s16 D_8009DCB4;
+extern s16 D_8009DCBA;
+extern f32 D_800D2428;
+extern f32 D_800D2410[];
+extern f32 D_800D2438[];
+extern s32 frameTicks;
+
+void func_1508F0D4(void) {
+    s32 i;
+    s32 j;
+    s32 lifetime;
+    f32 speed;
+    s32 count;
+    GameBC510Node *node;
+    GameBC510Node **link;
+
+    link = &D_800D245C;
+    node = D_800D245C;
+    while (node != NULL) {
+        node->field90[1] -= 5.0f;
+        node->field84[0] += node->field90[0];
+        node->field84[1] += node->field90[1];
+        node->field84[2] += node->field90[2];
+        node->field9C[0] += node->fieldA8[0];
+        node->field9C[1] += node->fieldA8[1];
+        node->field9C[2] += node->fieldA8[2];
+        lifetime = node->fieldB4;
+        lifetime -= frameTicks;
+        if (lifetime <= 0) {
+            *link = node->next;
+            func_100043B4(node, 3);
+        } else {
+            node->fieldB4 = lifetime;
+            link = &node->next;
+        }
+        node = node->next;
+    }
+    if (D_800CC49A < D_800D2457) {
+        D_800D2444 = 240;
+        while (D_800CC49A != D_800D2457) {
+            D_800D2457--;
+            if (D_800D2428 == (f32)D_8009DCBA) {
+                func_1508F7BC();
+            }
+        }
+        func_10010F30(0x1A6, 0x7FFF, 0x40, 0, 0);
+    } else if (D_800D2457 < D_800CC49A) {
+        D_800D2444 = 240;
+        while (D_800CC49A != D_800D2457) {
+            D_800D2457++;
+            if (D_800D2428 == (f32)D_8009DCBA) {
+                func_1508F9C4();
+            }
+        }
+    }
+    if (D_800D2444 != 0) {
+        if (D_800D2428 == (f32)D_8009DCBA) {
+            D_800D2444 -= frameTicks;
+            if (D_800D2444 <= 0) {
+                D_800D2444 = 0;
+            }
+            for (i = 0; i < 3; i += 2) {
+                for (j = 0; j < frameTicks; j++) {
+                    D_800D2890[i] += D_800D2438[i] * -0.1f;
+                    D_800D2890[i] *= 0.85f;
+                    D_800D2438[i] += D_800D2890[i] * frameTicks;
+                }
+            }
+        } else if (D_800D2457 < D_800D2456) {
+            D_800D2428 += 50.0f * frameTicks;
+            if ((f32)D_8009DCBA <= D_800D2428) {
+                D_800D2428 = (f32)D_8009DCBA;
+                count = D_800D2456 - D_800D2457;
+                for (j = 0; j < count; j++) {
+                    func_1508F7BC();
+                }
+                func_10010F30(0x1A6, 0x7FFF, 0x40, 0, 0);
+            }
+        } else {
+            D_800D2428 += 50.0f * frameTicks;
+            if ((f32)D_8009DCBA <= D_800D2428) {
+                D_800D2428 = (f32)D_8009DCBA;
+                count = D_800D2457 - D_800D2456;
+                for (j = 0; j < count; j++) {
+                    func_1508F9C4();
+                }
+            }
+        }
+    } else if (D_800D2428 != (f32)D_8009DCB4) {
+        speed = ((f32)D_8009DCBA - D_800D2428) * 0.1f;
+        if (speed < 0.01f) {
+            speed = 0.01f;
+        }
+        D_800D2428 -= speed * frameTicks;
+        if (D_800D2428 < (f32)D_8009DCB4) {
+            D_800D2428 = (f32)D_8009DCB4;
+        }
+    }
+    for (j = 0; j < 6; j++) {
+        if (D_800D2410[j] != 1.0f) {
+            speed = frameTicks * 0.03f;
+            D_800D2410[j] += speed;
+            if (D_800D2410[j] > 1.0f) {
+                D_800D2410[j] = 1.0f;
+            }
+        }
+    }
+}
 
 void func_1508F7BC(void) {
     f32 matrix[4][4];
@@ -89,7 +205,6 @@ void func_1508F7BC(void) {
     node->fieldA8[2] = (f32)(randomU32() & 0xFU);
     node->fieldB4 = 0x78;
 }
-extern f32 D_800D2410[];
 extern u8 D_800D2456;
 
 void func_1508F9C4(void) {
@@ -110,9 +225,114 @@ typedef struct GameBC510Entry {
 } GameBC510Entry;
 
 extern u8 actors[];
-extern s32 frameTicks;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_1508F9F4.s")
+#define D5F2_ENTRY(i) (((GameBC510Entry *)D_800D2460)[i])
+
+void func_1508F9F4(void) {
+    s32 i;
+    s32 timer;
+    s32 enabled;
+    s32 value;
+    s32 duration;
+
+    value = D_800D24C0;
+    if (value != 0) {
+        value -= frameTicks;
+        if (value < 0) value = 0;
+        D_800D24C0 = value;
+    }
+    if (actors[0xAD] != 0) {
+        value = *(u16 *)(actors + 0xB2);
+    } else {
+        value = 0;
+    }
+    /* The original leaves enabled and duration unset on some paths. */
+    if (value >= 0x5B) {
+        duration = value / 240;
+        if (duration >= 7) duration = 6;
+        duration = 6 - duration;
+        duration *= 9;
+        if (duration == 0) enabled = 0;
+    } else {
+        enabled = 0;
+    }
+    for (i = 0; i < 6; i++) {
+        if (D5F2_ENTRY(i).state == 2) {
+            value = D5F2_ENTRY(i).timer;
+            value -= frameTicks;
+            if (value <= 0) {
+                value = 6;
+                D5F2_ENTRY(i).state = 3;
+            }
+            D5F2_ENTRY(i).timer = value;
+        }
+        switch (D5F2_ENTRY(i).state) {
+            s32 j; // LAYOUT: a switch-body scope start is the as1 barrier after the dispatch (keeps `li at,1` in the beqz slot)
+
+        case 0:
+            if (enabled != 0 && D_800D24C0 == 0) {
+                D_800D24C0 = 10;
+                D5F2_ENTRY(i).state = 1;
+                D5F2_ENTRY(i).x = 0xFC;
+                D5F2_ENTRY(i).y = 0x60;
+                D5F2_ENTRY(i).size = 0;
+                D5F2_ENTRY(i).acceleration = 0;
+                value = randomU32();
+                D5F2_ENTRY(i).angle = value;
+                D5F2_ENTRY(i).radius = 0x500;
+                D5F2_ENTRY(i).originX = 0xFC - ((s32)((f32)D5F2_ENTRY(i).radius * func_15048A40(value)) >> 8);
+                D5F2_ENTRY(i).phase = 0;
+                D5F2_ENTRY(i).timer = duration;
+            }
+            break;
+        case 1:
+            value = D5F2_ENTRY(i).size;
+            value += frameTicks * 200;
+            if (value >= 0x666) {
+                D5F2_ENTRY(i).state = 2;
+                value = 0x666;
+            }
+            D5F2_ENTRY(i).size = value;
+            break;
+        case 2: {
+            s32 step;
+
+            step = frameTicks;
+            timer = D5F2_ENTRY(i).acceleration;
+            j = 0;
+            if (timer < 0x20) {
+                timer += step;
+                if (timer >= 0x21) timer = 0x20;
+                D5F2_ENTRY(i).acceleration = timer;
+            }
+            {
+                s32 y;
+
+                y = D5F2_ENTRY(i).y;
+                y -= (step * D5F2_ENTRY(i).acceleration) >> 4;
+                D5F2_ENTRY(i).y = y;
+            }
+            timer = D5F2_ENTRY(i).size;
+            if (step > 0) {
+                do {
+                    j++;
+                    timer *= 0x104;
+                    timer >>= 8;
+                } while (j < step);
+            }
+            D5F2_ENTRY(i).size = timer;
+            D5F2_ENTRY(i).angle += step * 5;
+            D5F2_ENTRY(i).radius += step * 30;
+            D5F2_ENTRY(i).x = D5F2_ENTRY(i).originX + ((s32)((f32)D5F2_ENTRY(i).radius * func_15048A40(D5F2_ENTRY(i).angle)) >> 8);
+            D5F2_ENTRY(i).phase += frameTicks * 10;
+        }
+            break;
+        case 3:
+            if (D5F2_ENTRY(i).timer == 0) D5F2_ENTRY(i).state = 0;
+            break;
+        }
+    }
+}
 typedef struct GameBC510Command {
     u32 w0;
     u32 w1;
@@ -128,7 +348,6 @@ void *func_15096934(void *);
 void func_1518CA04(s32);
 extern u8 D_8008CD00, multiplayerActive, D_800C35EA, D_800D2458;
 extern f32 D_8008FE1C, D_800D2428;
-extern s16 D_8009DCB4;
 extern u16 D_800D2454;
 extern s32 currentLevel, D_800BEBA4, D_800D2588;
 extern GameBC510Command *gfxListBuffers[];
@@ -177,11 +396,9 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
     return arg0;
 }
 extern s16 D_8009DC90[][3];
-extern u8 D_800CC49A;
 extern s16 D_8008FDCC;
 extern s32 func_1518C900(s32 arg0);
 extern f32 D_8009DD1C;
-extern f32 D_800D2438[];
 void func_150A8050(void *, f32, f32, f32);
 void func_150A7CB0(void *, f32, f32, f32);
 void func_150A7A48(void *, void *, void *);
