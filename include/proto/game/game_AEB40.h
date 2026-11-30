@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_AEB40_H
 #define PROTO_GAME_GAME_AEB40_H
 #include "types.h"
+struct D5AModelActor;
 struct GameAEB40CommandState;
 struct GameAEB40State;
 #ifndef PROTO_SKIP_func_15081C20
@@ -9,6 +10,9 @@ s32 func_15081C20(void *, void *, struct GameAEB40State *, s32, s32, f32 *, f32 
 #endif
 #ifndef PROTO_SKIP_func_15081E0C
 void func_15081E0C(struct GameAEB40State *, u16, u8);
+#endif
+#ifndef PROTO_SKIP_func_150825C0
+s32 func_150825C0(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1508295C
 void func_1508295C(s32, s32, s32);
@@ -32,10 +36,13 @@ void actorStopActionList(void *, s32);
 void func_150837D4(s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150838EC
-s32 func_150838EC(u8 *, u16, s32, s32);
+s32 func_150838EC(u8 *, s32, s32, f32);
 #endif
 #ifndef PROTO_SKIP_func_150839B8
 void func_150839B8(void *, s32, void *);
+#endif
+#ifndef PROTO_SKIP_func_15083AC8
+s32 func_15083AC8(s32, s32, s32, s32, s32, s32, s32, s32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15083DA0
 s32 func_15083DA0(void);
@@ -51,6 +58,9 @@ s32 findActorIndexByUniqueId(u8);
 #endif
 #ifndef PROTO_SKIP_func_15084000
 s32 func_15084000(s32);
+#endif
+#ifndef PROTO_SKIP_func_15084044
+s32 func_15084044(struct D5AModelActor *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1508434C
 void func_1508434C(struct GameAEB40State *);

@@ -3,6 +3,7 @@
 #define PROTO_GAME_EFFECTS_BLOOD_H
 #include "types.h"
 #include "game_vec.h"
+struct Blood364Actor;
 struct Blood36C3CActor;
 struct Blood39578Particle;
 struct BloodImpactActor;
@@ -82,6 +83,9 @@ s32 func_15135BF8(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_15135DD0
 void func_15135DD0(f32 *, f32 *, f32, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_15136404
+void func_15136404(struct Blood364Actor *, f32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15136698
 void *func_15136698(f32, f32, u8, u8, s16, s32, void *, u8, u8, u8, s32);
