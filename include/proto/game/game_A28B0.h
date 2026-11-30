@@ -12,6 +12,9 @@ void func_15075498(void);
 #ifndef PROTO_SKIP_scriptBeginMove
 void scriptBeginMove(void);
 #endif
+#ifndef PROTO_SKIP_func_15075650
+void func_15075650(void);
+#endif
 #ifndef PROTO_SKIP_scriptOpMoveToPathPointInTime
 void scriptOpMoveToPathPointInTime(void);
 #endif

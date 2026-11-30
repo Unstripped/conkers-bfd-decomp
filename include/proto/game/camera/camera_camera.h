@@ -8,6 +8,9 @@ struct CameraCameraTransition;
 #ifndef PROTO_SKIP_func_15122AE0
 void func_15122AE0(void);
 #endif
+#ifndef PROTO_SKIP_func_15122C5C
+void func_15122C5C(struct108 *);
+#endif
 #ifndef PROTO_SKIP_func_15123070
 void func_15123070(struct108 *);
 #endif
@@ -16,6 +19,9 @@ void func_1512317C(struct108 *);
 #endif
 #ifndef PROTO_SKIP_func_15123508
 void func_15123508(struct108 *);
+#endif
+#ifndef PROTO_SKIP_func_15123568
+void func_15123568(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_151236D0
 void func_151236D0(u8 *);
@@ -80,6 +86,9 @@ void func_15125A6C(struct108 *);
 #ifndef PROTO_SKIP_func_15125C40
 void func_15125C40(struct CameraCameraTransition *);
 #endif
+#ifndef PROTO_SKIP_func_15125DB4
+void func_15125DB4(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_15126138
 void func_15126138(struct108 *);
 #endif
@@ -88,6 +97,9 @@ void func_1512623C(u8 *, u8 *, s32, f32 *, f32 *, f32 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15127520
 s32 func_15127520(u8 *, s32, s32, s32, s32, s32, u16 *);
+#endif
+#ifndef PROTO_SKIP_func_151277B0
+s32 func_151277B0(u8 *, s32, s32, s32, s32, s32, u16 *);
 #endif
 #ifndef PROTO_SKIP_func_15127EB8
 void func_15127EB8(struct108 *);
