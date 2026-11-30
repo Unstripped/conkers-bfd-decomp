@@ -264,93 +264,69 @@ extern s32 maxPlayerIndex;
 extern u8 actors;
 extern u8 D_800DBF08[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15113218 CURRENT (4727) */
 void func_15113218(void) {
-    Game13F9D0Transform matrix;
-    s32 view;
-    f32 translation[3];
-    s32 offset;
-    u16 *count;
-    u8 ***table;
+    s32 index;
     Game13F9D0MotionArgs *motion;
+    s32 kind;
+    Game13F9D0Transform matrix;
     Game13F9D0AttachedActor *actor;
+    s32 view;
     Game13F9D0Transform *parent;
-    u16 index;
-    u16 countValue;
-    u8 kind;
+    s32 pad; // FAKE: frame layout (translation at sp+0x70)
+    f32 translation[3];
+    s32 pad2[4]; // FAKE: frame layout (frame 0xD8)
 
-    if (maxPlayerIndex >= 0) {
-        view = 0;
-        do {
-            if (func_150859AC((s16)view, 0) != 0) {
-                count = &D_800DBEE8[view];
-                countValue = *count;
-                if (countValue > 0) {
-                    table = &D_80089240 + view;
-                    offset = 0;
-                    do {
-                        index = ((Game13F9D0DrawEntry *)(**table + offset))->index;
-                        motion = (Game13F9D0MotionArgs *)(index * 0xA0 + placedObjects);
-                        if ((motion->flags70 & 1) == 1) {
-                            func_150A7B80(*D_80089250[drawBufferIndex] + (index << 6));
-                            countValue = *count;
-                        } else {
-                            kind = motion->kind4E;
-                            if (kind == 3) {
-                            } else if (kind < 3) {
-                                func_1511490C(&matrix, motion);
-                                func_150A7790(&matrix,
-                                    (s32)(*D_80089250[drawBufferIndex] +
-                                    (((Game13F9D0DrawEntry *)(**table + offset))->index << 6)));
-                                countValue = *count;
-                            } else if (kind >= 0x65 && kind < 0x7D) {
-                                actor = &((Game13F9D0AttachedActor *)&actors)[kind - 100];
-                                if (actor->transform1D4 == 0) {
-                                    func_150A7CB0((Game13F9D0Matrix *)&matrix,
-                                        motion->scaleX, motion->scaleY, motion->scaleZ);
-                                    matrix.position_x = actor->xyz[0];
-                                    matrix.position_y = actor->xyz[1];
-                                    matrix.position_z = actor->xyz[2];
-                                    func_150A7790(&matrix,
-                                        (s32)(*D_80089250[drawBufferIndex] +
-                                        (((Game13F9D0DrawEntry *)(**table + offset))->index << 6)));
-                                    countValue = *count;
-                                } else {
-                                    translation[2] = 0.0f;
-                                    translation[0] = translation[2];
-                                    translation[1] = (f32)actor->field90;
-                                    parent = actor->transform1D4;
-                                    func_150A7CB0((Game13F9D0Matrix *)&matrix,
-                                        motion->scaleX, motion->scaleY, motion->scaleZ);
-                                    matrix.position_x = parent->position_x;
-                                    matrix.position_y = parent->position_y;
-                                    matrix.position_z = parent->position_z;
-                                    func_150442C0((f32 (*)[4])&matrix,
-                                        translation[0], translation[1], translation[2]);
-                                    motion->positionX = (s32)matrix.position_x;
-                                    motion->positionY = (s32)matrix.position_y;
-                                    motion->positionZ = (s32)matrix.position_z;
-                                    func_150A7790(&matrix,
-                                        (s32)(*D_80089250[drawBufferIndex] +
-                                        (((Game13F9D0DrawEntry *)(**table + offset))->index << 6)));
-                                    countValue = *count;
-                                }
-                            } else {
-                                func_150A7790(D_800DBF08 + (drawBufferIndex << 6),
-                                    (s32)(*D_80089250[drawBufferIndex] + (index << 6)));
-                                countValue = *count;
-                            }
-                        }
-                        offset += 4;
-                    } while (offset < countValue * 4);
-                }
+    for (view = 0; view <= maxPlayerIndex; view++) {
+        if (func_150859AC(view, 0) == 0) {
+            continue;
+        }
+        for (index = 0; index < D_800DBEE8[view]; index++) {
+            motion = (Game13F9D0MotionArgs *)(((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index * 0xA0 + placedObjects);
+            if ((motion->flags70 & 1) == 1) {
+                func_150A7B80(*D_80089250[drawBufferIndex] + (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6));
+                continue;
             }
-            view++;
-        } while (maxPlayerIndex >= view);
+            kind = motion->kind4E;
+            if (kind == 3) {
+                continue;
+            }
+            if (kind < 3) {
+                func_1511490C(&matrix, motion);
+                func_150A7790(&matrix, (s32)(*D_80089250[drawBufferIndex] +
+                                             (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
+            } else if (kind > 100 && kind < 125) {
+                actor = (Game13F9D0AttachedActor *)((kind - 100) * 0x32C + (s32)&actors);
+                if (actor->transform1D4 == NULL) {
+                    func_150A7CB0((Game13F9D0Matrix *)&matrix, motion->scaleX, motion->scaleY, motion->scaleZ);
+                    matrix.position_x = actor->xyz[0];
+                    matrix.position_y = actor->xyz[1];
+                    matrix.position_z = actor->xyz[2];
+                    func_150A7790(&matrix, (s32)(*D_80089250[drawBufferIndex] +
+                                                 (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
+                } else {
+                    translation[2] = 0.0f;
+                    translation[0] = translation[2];
+                    translation[1] = actor->field90;
+                    parent = actor->transform1D4;
+                    func_150A7CB0((Game13F9D0Matrix *)&matrix, motion->scaleX, motion->scaleY, motion->scaleZ);
+                    matrix.position_x = parent->position_x;
+                    matrix.position_y = parent->position_y;
+                    matrix.position_z = parent->position_z;
+                    func_150442C0((f32 (*)[4])&matrix, translation[0], translation[1], translation[2]);
+                    motion->positionX = matrix.position_x;
+                    motion->positionY = matrix.position_y;
+                    motion->positionZ = matrix.position_z;
+                    func_150A7790(&matrix, (s32)(*D_80089250[drawBufferIndex] +
+                                                 (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
+                }
+            } else {
+                func_150A7790(D_800DBF08 + (drawBufferIndex << 6),
+                              (s32)(*D_80089250[drawBufferIndex] +
+                                    (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
+            }
+        }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15113218 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_13F9D0/func_15113218.s")
 
 
 typedef struct Game13F9D0Command {
@@ -655,73 +631,60 @@ s32 func_151140C4(u8 *placedObject) {
 struct Game13F9D0MovingActor;
 void func_1511473C(struct Game13F9D0MovingActor *, s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15114188 CURRENT (1150) */
-void func_15114188(void) {
-    struct ActorSlot {
-        u8 pad[0x127];
-        u8 flag;
-        u8 rest[0x204];
-    };
-    s32 index;
-    s32 offset;
-    s32 actorOffset;
-    s32 bit;
-    u32 mask;
-    u32 *maskPointer;
-    u32 bitMask;
-    u8 *entry;
-    u8 *actor;
-    void (*callback)(void *);
+#ifdef NON_MATCHING
+typedef struct D5KActorSlot {
+    u8 pad0[0x127];
+    u8 flag127;
+    u8 pad128[0x204];
+} D5KActorSlot;
 
-    index = 0;
-    offset = 0;
-    if (placedObjectCount > 0) {
-        do {
-            maskPointer = (u32 *)((u8 *)D_800DBF94 + offset);
-            mask = *maskPointer;
-            bit = 0;
-            if (mask != 0) {
-                actorOffset = index * 0xA0;
-                if (mask != 0) {
-                    do {
-                        bitMask = 1U << bit;
-                        if (mask & bitMask) {
-                            *maskPointer = mask ^ bitMask;
-                            entry = (u8 *)placedObjects + actorOffset;
-                            callback = *(void (**)(void *))(entry + 0x78);
-                            if (callback != 0) {
-                                actor = (u8 *)&((struct ActorSlot *)&actors)[bit];
-                                if (entry[0x92] != 0 || actor[0x127] != 0xFF) {
-                                    ((void (*)(void *, void *, void *, void *))callback)(
-                                        (void *)(actorOffset + placedObjects), actor,
-                                        (void *)placedObjects, (void *)callback);
-                                    entry = (u8 *)placedObjects + actorOffset;
-                                }
-                            }
-                            if ((entry[0x4F] & 4) == 4) {
-                                if (!(entry[0x4F] & 8)) {
-                                    func_1511473C((struct Game13F9D0MovingActor *)&((struct ActorSlot *)&actors)[bit], index);
-                                }
-                            }
-                        }
-                        bit++;
-                        if (bit >= 0x19) {
-                            break;
-                        }
-                        maskPointer = (u32 *)((u8 *)D_800DBF94 + offset);
-                        mask = *maskPointer;
-                    } while (mask != 0);
+typedef struct D5KPlacedObject {
+    u8 pad0[0x4F];
+    u8 flags4F;
+    u8 pad50[0x28];
+    void (*callback)(s32, D5KActorSlot *);
+    u8 pad7C[0x16];
+    u8 field92;
+    u8 pad93[0xD];
+} D5KPlacedObject;
+
+/* Stage 6: s2/s4/s5 rotation only (offset IV, &D_800DBF94, &placedObjects). */
+void func_15114188(void) {
+    s32 index;
+    s32 bit;
+    D5KPlacedObject *entry;
+    D5KActorSlot *actor;
+    void (*callback)(s32, D5KActorSlot *);
+
+    for (index = 0; index < placedObjectCount; index++) {
+        if (D_800DBF94[index] == 0) {
+            continue;
+        }
+        for (bit = 0; bit < 25 && D_800DBF94[index] != 0; bit++) {
+            if (D_800DBF94[index] & (1 << bit)) {
+                D_800DBF94[index] ^= 1 << bit;
+                entry = &((D5KPlacedObject *)placedObjects)[index];
+                callback = entry->callback;
+                actor = &((D5KActorSlot *)&actors)[bit];
+                if (callback != NULL) {
+                    if (entry->field92 != 0 || actor->flag127 != 0xFF) {
+                        callback(index * 0xA0 + (s32)placedObjects, actor);
+                        entry = &((D5KPlacedObject *)placedObjects)[index];
+                    }
                 }
-                entry = (u8 *)placedObjects + actorOffset;
-                entry[0x4F] &= 0xFF73;
+                if ((entry->flags4F & 4) == 4 && !(entry->flags4F & 8)) {
+                    func_1511473C((struct Game13F9D0MovingActor *)&((D5KActorSlot *)&actors)[bit], index);
+                }
             }
-            index++;
-            offset += 4;
-        } while (index < placedObjectCount);
+        }
+        entry = &((D5KPlacedObject *)placedObjects)[index];
+        entry->flags4F &= ~0x8C;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15114188 */
+#else
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_13F9D0/func_15114188.s")
+#endif
 typedef struct Game13F9D0Pivot {
     f32 angleX;
     f32 angleY;
@@ -886,54 +849,6 @@ void func_10004074(s32);
 extern s32 D_800DBEF8;
 extern s32 D_800DBEFC;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15114A1C CURRENT (1361) */
-void func_15114A1C(void) {
-    s32 temp_a1;
-    s32 temp_s1;
-    s32 var_a0;
-    s32 var_s0;
-    s32 var_s4;
-    u8 *temp_v0_2;
-    u8 temp_v1;
-    u8 *temp_v0;
-
-    var_a0 = placedObjectCount;
-    var_s0 = 0;
-    var_s4 = 0;
-    if (var_a0 > 0) {
-        do {
-            temp_v0 = (void *)(placedObjects + var_s4);
-            if ((*(u8 *)((u8 *)temp_v0 + 0x70) & 1) != 1) {
-                temp_s1 = var_s0 * 4;
-                temp_a1 = *(s32 *)(D_800DBEF8 + temp_s1);
-                if (temp_a1 != 0) {
-                    if ((*(u8 *)((u8 *)temp_v0 + 0x4E) != 3) && !(*(u8 *)((u8 *)temp_v0 + 0x6F) & 0x80)) {
-                        func_10004074(temp_a1);
-                        *(s32 *)(D_800DBEF8 + temp_s1) = 0;
-                        var_a0 = placedObjectCount;
-                    } else {
-                        temp_v0_2 = (void *)(D_800DBEFC + var_s0);
-                        temp_v1 = *temp_v0_2;
-                        if (temp_v1 != 0) {
-                            *temp_v0_2 = temp_v1 - 1;
-                            var_a0 = placedObjectCount;
-                        } else {
-                            func_10004074(temp_a1);
-                            *(s32 *)(D_800DBEF8 + temp_s1) = 0;
-                            var_a0 = placedObjectCount;
-                        }
-                    }
-                }
-            } else if (!(*(u8 *)((u8 *)temp_v0 + 0x6F) & 0x80)) {
-                *(s32 *)(D_800DBEF8 + (var_s0 * 4)) = 0;
-                var_a0 = placedObjectCount;
-            }
-            var_s0 += 1;
-            var_s4 += 0xA0;
-        } while (var_s0 < var_a0);
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_15114A1C */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_13F9D0/func_15114A1C.s")
 extern s32 D_800DBF98;
 
