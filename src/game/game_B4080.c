@@ -234,7 +234,7 @@ void func_150870D0(s32 startNodeId, s32 arg1, s32 extraCount) {
     s32 node;
     s32 none;
 
-    none = 255;
+    none = 255; // FAKE: sentinel kept in a local (value-named constant web; the literal compare changes later registers)
     pathProgressEntries = 0;
     start = findPathNodeById(startNodeId);
     if (start == 255) {
@@ -947,7 +947,7 @@ void func_15088D58(GameB4080SearchActor *actor) {
     u8 *target;
     u8 *cursor;
     int tmp1;
-    tmp1 = 0xFF;
+    tmp1 = 0xFF; // FAKE: sentinel kept in a local (value-named constant web; the literal compare changes later registers)
 
     index = findProgressEntry((s32)actor);
     if (index >= 0) {
