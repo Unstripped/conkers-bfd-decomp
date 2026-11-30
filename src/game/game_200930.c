@@ -411,29 +411,26 @@ void func_151D3E04(void *arg0, f32 *arg1, f32 *arg2, u8 arg3, f32 arg4) {
 extern u8 actors[];
 void func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151D3E6C CURRENT (740) */
-void func_151D3E6C(void *arg0, void *arg1, void *arg2, s32 arg3) {
+void func_151D3E6C(void *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
     f32 x;
     f32 y;
     f32 z;
-    s32 offset;
-    u16 var_v1;
-    void *temp_v0;
 
-    x = (*(f32 *)arg1 + *(f32 *)arg2) * 0.5f;
-    y = (*(f32 *)((u8 *)arg1 + 4) + *(f32 *)((u8 *)arg2 + 4)) * 0.5f;
-    z = (*(f32 *)((u8 *)arg1 + 8) + *(f32 *)((u8 *)arg2 + 8)) * 0.5f;
-    offset = (s32)arg0 - (s32)actors;
-    temp_v0 = *(void **)((u8 *)arg0 + 0x31C);
-    if (temp_v0 != 0) {
-        var_v1 = (u16)(*(u16 *)((u8 *)arg0 + 0x76) - *(s16 *)((u8 *)temp_v0 + 0x12));
-    } else {
-        var_v1 = *(u16 *)((u8 *)arg0 + 0x76);
+    x = (arg2[0] + arg1[0]) * 0.5f;
+    y = (arg2[1] + arg1[1]) * 0.5f;
+    z = (arg2[2] + arg1[2]) * 0.5f;
+    {
+        void *parent = *(void **)((u8 *)arg0 + 0x31C);
+        u16 angle;
+
+        if (parent != 0) {
+            angle = *(u16 *)((u8 *)arg0 + 0x76) - *(s16 *)((u8 *)parent + 0x12);
+        } else {
+            angle = *(u16 *)((u8 *)arg0 + 0x76);
+        }
+        func_1505D1C4(x, y, z, arg3, ((s32)arg0 - (s32)actors) / 0x32C, angle, 0, 0);
     }
-    func_1505D1C4(x, y, z, arg3, offset / 0x32C, var_v1, 0, 0);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151D3E6C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_200930/func_151D3E6C.s")
 s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 typedef struct Game200930Particle {
@@ -477,36 +474,29 @@ f32 func_150484A0(f32, f32);
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
 extern f32 D_800AB1CC;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151D40D4 CURRENT (1532) */
-void func_151D40D4(void *arg0, void *arg1, s32 arg2, void *arg3,
-                   s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    typedef struct { f32 x, y, z; } Vec3;
+void func_151D40D4(f32 *arg0, f32 *arg1, s32 arg2, void *arg3, f32 arg4, s32 arg5, s32 arg6,
+                   s32 arg7) {
     u16 direction;
-    Vec3 position;
+    Vec3f position;
     s16 height;
-    s32 index;
 
     if (arg1 != 0) {
-        direction = ((u32)(func_150484A0(*(f32 *)((u8 *)arg1 + 0), *(f32 *)((u8 *)arg1 + 8)) * D_800AB1CC) - 0x4000) | 1;
-        position.x = *(f32 *)((u8 *)arg0 + 0) + (*(f32 *)((u8 *)arg1 + 0) * -90.0f);
-        position.y = *(f32 *)((u8 *)arg0 + 4) + (*(f32 *)((u8 *)arg1 + 4) * -90.0f);
-        position.z = *(f32 *)((u8 *)arg0 + 8) + (*(f32 *)((u8 *)arg1 + 8) * -90.0f);
+        arg4 = func_150484A0(arg1[0], arg1[2]); // FAKE: unused 5th param (callers pass an int) holds the angle: a named f32 local takes a frame word the target lacks, the inline call misses the .loc split
+        direction = (u16)(arg4 * D_800AB1CC) - 0x4000 | 1;
+        position.x = arg1[0] * -90.0f + arg0[0];
+        position.y = arg1[1] * -90.0f + arg0[1];
+        position.z = arg1[2] * -90.0f + arg0[2];
     } else {
-        position = *(Vec3 *)arg0;
+        position = *(Vec3f *)arg0;
         if (arg3 != 0) {
             func_1507C3E0(arg3, &height, 0, 0);
-            position.y += (f32)(height >> 1);
+            position.y += height >> 1;
         }
         direction = 0;
     }
-    index = (arg2 - (s32)actors) / 0x32C;
-    func_1505D1C4(*(f32 *)((u8 *)arg0 + 0), *(f32 *)((u8 *)arg0 + 4), *(f32 *)((u8 *)arg0 + 8), arg5, index, direction,
-                  arg7, (s32)&position);
-    func_1505D1C4(*(f32 *)((u8 *)arg0 + 0), *(f32 *)((u8 *)arg0 + 4), *(f32 *)((u8 *)arg0 + 8), arg6, index, direction,
-                  arg7, (s32)&position);
+    func_1505D1C4(arg0[0], arg0[1], arg0[2], arg5, (arg2 - (s32)actors) / 0x32C, direction, arg7, (s32)&position);
+    func_1505D1C4(arg0[0], arg0[1], arg0[2], arg6, (arg2 - (s32)actors) / 0x32C, direction, arg7, (s32)&position);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151D40D4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_200930/func_151D40D4.s")
 
 f32 func_150484A0(f32, f32);
 extern f32 D_800AB1D0;
@@ -990,39 +980,26 @@ void func_151D5174(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4,
         *arg8 = 0;
     }
 }
-void func_15164F0C(u8, u8, void *, u8, s32);
+void func_15164F0C(u8, u8, s32, u8, s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151D5334 CURRENT (928) */
 void func_151D5334(void *arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4,
                    u8 arg5, s32 arg6) {
-    typedef struct {
-        s32 x;
-        s32 y;
-        s32 z;
-    } Position;
+    s32 i;
     struct {
-        Position position;
+        Vec3i position;
         f32 value1;
         f32 value2;
         f32 value3;
-        u32 pad_18;
-    } data;
-    s32 i;
+    } payload;
 
-    i = 0;
-    data.position = *(Position *)arg0;
-    data.value1 = arg1;
-    data.value2 = arg2;
-    data.value3 = arg3;
-    if ((maxPlayerIndex + 1) > 0) {
-        do {
-            func_15164F0C(arg4, i, &data, arg5, arg6);
-            i++;
-        } while (maxPlayerIndex >= i);
+    payload.position = *(Vec3i *)arg0;
+    payload.value1 = arg1;
+    payload.value2 = arg2;
+    payload.value3 = arg3;
+    for (i = 0; i < maxPlayerIndex + 1; i++) {
+        func_15164F0C(arg4, i, (s32)&payload, arg5, arg6);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151D5334 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_200930/func_151D5334.s")
 u8 *func_151D8868(s8 *, s32, u8, s32);
 
 typedef struct {
