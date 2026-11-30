@@ -37,6 +37,9 @@ void func_1515D6C8(void);
 #ifndef PROTO_SKIP_func_1515D6D0
 struct Game18A8F0Command *func_1515D6D0(struct Game18A8F0Command *, s32);
 #endif
+#ifndef PROTO_SKIP_func_1515D914
+u32 *func_1515D914(u32 *, s32, s32, s32, s32, u32, s32, s32, u8 *, u8 *, s32, u8 *, s32, struct Game18A8F0Light **);
+#endif
 #ifndef PROTO_SKIP_func_1515E278
 void func_1515E278(s32, s32, s32, s32, u8 *, u32, s32);
 #endif
