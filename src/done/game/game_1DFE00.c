@@ -50,12 +50,12 @@ typedef struct Game1DFE00Beam {
 
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 void matrixTransformOffset(f32 *, f32 *, s32);
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142B7C(Gfx *, s32, s32);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 extern u8 D_80090DE8[];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
@@ -90,12 +90,12 @@ Gfx *func_151B2974(Gfx *arg0, Game1DFE00Beam *arg1, s16 arg2) {
         matrixTransformOffset(&link->end.x, &end.x, matrix);
         flag = 1;
         camera = (Vec3f *)&cameras[arg2].x_position;
-        arg0 = func_15142B7C(arg0, 0x200005, 0x60600);
-        arg0 = (Gfx *)func_15142E24((s32)arg0, (s32)D_80090DE8, 0, 0, 0, 0, 0x36, 0, 0, &flag, 3);
-        arg0 = func_15142C10(arg0, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
+        arg0 = effectGfxSetGeometryMode(arg0, 0x200005, 0x60600);
+        arg0 = (Gfx *)effectGfxSetTexture((s32)arg0, (s32)D_80090DE8, 0, 0, 0, 0, 0x36, 0, 0, &flag, 3);
+        arg0 = effectGfxSetEnvColor(arg0, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
         arg0 = effectGfxSetPrimColor(arg0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
-        arg0 = func_1513F4E4(arg0, 0x2B, &flag);
-        arg0 = func_15142FBC(arg0, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[5][0] | renderModePresets[5][1], &flag);
+        arg0 = effectGfxSetCombine(arg0, 0x2B, &flag);
+        arg0 = effectGfxSetOtherMode(arg0, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[5][0] | renderModePresets[5][1], &flag);
         delta.x = end.x - start.x;
         toCamera.x = delta.x * 0.5f + start.x - camera->x;
         delta.y = end.y - start.y;

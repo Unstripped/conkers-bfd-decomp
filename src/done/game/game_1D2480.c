@@ -98,7 +98,7 @@ typedef struct Game1D2480View {
 } Game1D2480View;
 
 Game1D2480Command *func_1501A490(Game1D2480Command *, s16, s32, s32, s32, s32);
-Game1D2480Command *func_15142FBC(Game1D2480Command *, s32, s32, u8 *);
+Game1D2480Command *effectGfxSetOtherMode(Game1D2480Command *, s32, s32, u8 *);
 extern s32 D_8002AAE8[];
 extern s32 framebufferWidth;
 extern Game1D2480View *renderViews;
@@ -119,7 +119,7 @@ void func_151A5170(Game1D2480Command *arg0, Game1D2480Effect *arg1, s32 arg2) {
     { Game1D2480Command *command = arg0++; command->w0 = _SHIFTL(0xFA, 24, 8) | _SHIFTL(1, 8, 8) | _SHIFTL(0, 0, 8); command->w1 = _SHIFTL((u8)arg1->field_15, 24, 8) | _SHIFTL((u8)arg1->field_16, 16, 8) | _SHIFTL((u8)arg1->field_17, 8, 8) | _SHIFTL(0xFF, 0, 8); }
     func_1501A490(arg0, arg2, 0, 0, 0, 3);
     sync = 0;
-    arg0 = func_15142FBC(arg0, 0xC00, 0x0F0A4004, &sync);
+    arg0 = effectGfxSetOtherMode(arg0, 0xC00, 0x0F0A4004, &sync);
     width = renderViews[(u8)arg1->field_1A].width;
     height = renderViews[(u8)arg1->field_1A].height;
     for (pass = 0; pass < 2; pass++) {
@@ -153,7 +153,7 @@ void func_151A5170(Game1D2480Command *arg0, Game1D2480Effect *arg1, s32 arg2) {
         }
     }
     { Game1D2480Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-    func_15142FBC(arg0, 0x2C00, 0x0F0A4004, &sync);
+    effectGfxSetOtherMode(arg0, 0x2C00, 0x0F0A4004, &sync);
 }
 extern void (*D_8008F904[])(void *, s32, u8);
 

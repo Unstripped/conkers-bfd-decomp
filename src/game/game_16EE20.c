@@ -630,7 +630,7 @@ f32 func_15142B44(f32 t) {
 extern s32 effectCachedGeometrySet;
 extern s32 effectCachedGeometryClear;
 
-Gfx *func_15142B7C(Gfx *gdl, s32 setBits, s32 clearBits) {
+Gfx *effectGfxSetGeometryMode(Gfx *gdl, s32 setBits, s32 clearBits) {
     if ((~effectCachedGeometryClear) & clearBits) {
         gSPClearGeometryMode(gdl++, clearBits);
         effectCachedGeometryClear |= clearBits;
@@ -646,7 +646,7 @@ extern s16 effectCachedEnvGreen;
 extern s16 effectCachedEnvBlue;
 extern s16 effectCachedEnvAlpha;
 
-Gfx *func_15142C10(Gfx *gdl, s32 red, s32 green, s32 blue, s32 alpha, u8 *syncFlag) {
+Gfx *effectGfxSetEnvColor(Gfx *gdl, s32 red, s32 green, s32 blue, s32 alpha, u8 *syncFlag) {
     if ((red != effectCachedEnvRed) || (green != effectCachedEnvGreen) || (blue != effectCachedEnvBlue) || (alpha != effectCachedEnvAlpha)) {
         if (*syncFlag == 1) {
             gDPPipeSync(gdl++);
@@ -691,7 +691,7 @@ extern s32 effectCachedTextureOriginS;
 extern s32 effectCachedTextureOriginT;
 extern s32 effectCachedTextureSprite;
 
-s32 func_15142E24(s32 dlist, s32 source, s32 packedIndex, s32 paramA, s32 paramB, s32 paramC, s32 index, u8 mode, s32 paramD, u8 *syncFlag, s32 flags) {
+s32 effectGfxSetTexture(s32 dlist, s32 source, s32 packedIndex, s32 paramA, s32 paramB, s32 paramC, s32 index, u8 mode, s32 paramD, u8 *syncFlag, s32 flags) {
     s32 resolved;
     s32 newDlist;
 
@@ -716,7 +716,7 @@ s32 func_15142E24(s32 dlist, s32 source, s32 packedIndex, s32 paramA, s32 paramB
 extern s32 effectCachedOtherModeHi;
 extern s32 effectCachedOtherModeLo;
 
-Gfx *func_15142FBC(Gfx *gdl, s32 modeHi, s32 modeLo, u8 *syncFlag) {
+Gfx *effectGfxSetOtherMode(Gfx *gdl, s32 modeHi, s32 modeLo, u8 *syncFlag) {
     if ((modeHi != effectCachedOtherModeHi) || (modeLo != effectCachedOtherModeLo)) {
         if (*syncFlag == 1) {
             gDPPipeSync(gdl++);

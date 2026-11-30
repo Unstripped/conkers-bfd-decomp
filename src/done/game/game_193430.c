@@ -246,7 +246,7 @@ Gfx *func_15166268(Gfx *gdl, u8 *effect, s32 arg2) {
     }
     return gdl;
 }
-void *func_15142FBC(void *, s32, s32, u8 *);
+void *effectGfxSetOtherMode(void *, s32, s32, u8 *);
 s32 spriteLoadTexture();
 extern s32 D_800903F4;
 extern s32 renderModePresets[][2];
@@ -270,7 +270,7 @@ void func_151668B8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         D_800DCE40 = 0;
     }
     D_800DD224 = 1;
-    func_15142FBC((void *)spriteLoadTexture(arg0, D_800DD228, D_800DD220, &D_800DD230, 0, 0, 0, D_800DD224, 3),
+    effectGfxSetOtherMode((void *)spriteLoadTexture(arg0, D_800DD228, D_800DD220, &D_800DD230, 0, 0, 0, D_800DD224, 3),
                   textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20,
                   renderModePresets[3][0] | renderModePresets[3][1], &changed);
 }

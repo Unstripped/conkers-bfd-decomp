@@ -426,8 +426,8 @@ void func_15132A88(Game15F680TransformState *effect) {
     }
 }
 
-s32 *func_15142B7C(s32 *, s32, s32);
-void *func_15142C10(void *, s32, s32, s32, s32, u8 *);
+s32 *effectGfxSetGeometryMode(s32 *, s32, s32);
+void *effectGfxSetEnvColor(void *, s32, s32, s32, s32, u8 *);
 s32 func_151462C8(s32, u8 *, u8, u8 *, u8, s16, f32 *, u8, s32);
 typedef s32 *(*Game15F680Draw)(s32 *, Game15F680TransformState *, s32);
 extern Game15F680Draw D_800899A4[];
@@ -476,7 +476,7 @@ s32 *func_15132B80(s32 *arg0, Game15F680TransformState *arg1, s32 arg2) {
             cursor = D_800899A4[callback](cursor, arg1, (s16)arg2);
         }
     }
-    cursor = func_15142C10(cursor, 0, 0, 0, arg1->alpha70, &enabled);
+    cursor = effectGfxSetEnvColor(cursor, 0, 0, 0, arg1->alpha70, &enabled);
     flags = arg1->flags60;
     blend = flags & 0x800;
     lighting = flags & 0x1000;
@@ -488,7 +488,7 @@ s32 *func_15132B80(s32 *arg0, Game15F680TransformState *arg1, s32 arg2) {
     else clear1 = 0x20000;
     if (lighting != 0) clear2 = 0;
     else clear2 = 0x400000;
-    cursor = func_15142B7C(cursor, set2 | set1 | 5 | 0x200000,
+    cursor = effectGfxSetGeometryMode(cursor, set2 | set1 | 5 | 0x200000,
                          clear2 | clear1 | 0x600 | 0x10000 | 0x40000 | 0x80000);
     flags = arg1->flags60;
     if (flags & 0x800) {

@@ -178,8 +178,8 @@ extern s16 effectCachedTextureMode;
 extern s16 effectCachedEnvRed;
 extern s16 effectCachedEnvGreen;
 extern s16 effectCachedEnvBlue;
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-void *func_15142FBC(void *, s32, s32, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+void *effectGfxSetOtherMode(void *, s32, s32, u8 *);
 void *spriteDrawWorld(void *, Game19A8B0Sprite *, u8, u8);
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -202,7 +202,7 @@ Game19A8B0Command *func_1516D738(Game19A8B0Command *arg0, Game19A8B0Motion *arg1
     local.sync = 0;
     D_800D2DAB = 0;
     local.resource = D_8008CA4C[arg1->pad1A[0]];
-    arg0 = (Game19A8B0Command *)func_15142E24((s32)arg0, (s32)local.resource, arg1->pad1A[1] << 8,
+    arg0 = (Game19A8B0Command *)effectGfxSetTexture((s32)arg0, (s32)local.resource, arg1->pad1A[1] << 8,
         2, 0x100, 0x100, 0, 6, (s32)&local.sprite, (u8 *)&local.sync, 3);
     mode = local.resource->type == 5 ? 2 : 1;
     if (mode != effectCachedTextureMode) {
@@ -219,7 +219,7 @@ Game19A8B0Command *func_1516D738(Game19A8B0Command *arg0, Game19A8B0Motion *arg1
             { Game19A8B0Command *command = arg0++; command->word0 = 0xFC30B5FF; command->word1 = 0x5FFEFE38; }
         }
     }
-    arg0 = func_15142FBC(arg0, local.renderFlags | textureLutMode | 0x2C00, 0x5049DC, (u8 *)&local.sync);
+    arg0 = effectGfxSetOtherMode(arg0, local.renderFlags | textureLutMode | 0x2C00, 0x5049DC, (u8 *)&local.sync);
     local.sprite.x = arg1->x;
     local.sprite.y = arg1->y;
     local.sprite.z = arg1->z;

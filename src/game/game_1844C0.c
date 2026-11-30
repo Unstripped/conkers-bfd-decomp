@@ -216,11 +216,11 @@ extern u8 D_80083740[];
 extern u8 D_800838C0[];
 extern u8 D_80083A40[];
 extern u8 D_80083BC0[];
-Gfx *func_15142B7C(Gfx *, s32, s32);
-Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, void *, u8, s32, u8, s16, void *, u8, s32);
@@ -248,7 +248,7 @@ Gfx *func_15157420(Gfx *arg0, Game1844C0RenderActor *arg1, s16 arg2) {
     if ((arg1->flags & 8) && arg1->mask != NULL && !(arg1->mask->bits & (1 << arg2))) {
         return arg0;
     }
-    arg0 = func_15142B7C(arg0, arg1->geometry0, arg1->geometry1);
+    arg0 = effectGfxSetGeometryMode(arg0, arg1->geometry0, arg1->geometry1);
     func_151441A4(&red0, &green0, &blue0, &alpha0,
         arg1->color1[0], arg1->color1[1], arg1->color1[2], arg1->color1[3],
         arg1->color0[0], arg1->color0[1], arg1->color0[2], arg1->color0[3],
@@ -257,10 +257,10 @@ Gfx *func_15157420(Gfx *arg0, Game1844C0RenderActor *arg1, s16 arg2) {
         arg1->color1[0], arg1->color1[1], arg1->color1[2], arg1->color1[3],
         arg1->color0[0], arg1->color0[1], arg1->color0[2], arg1->color0[3],
         255, arg1->colorMode1);
-    arg0 = func_15142C10(arg0, red1, green1, blue1, alpha1, &sync);
+    arg0 = effectGfxSetEnvColor(arg0, red1, green1, blue1, alpha1, &sync);
     arg0 = effectGfxSetPrimColor(arg0, 0, 0, red0, green0, blue0, alpha0, &sync);
-    arg0 = func_1513F4E4(arg0, arg1->combine, &sync);
-    arg0 = func_15142FBC(arg0, arg1->state | 0x80000 | 0x2000 | 0xC00 | arg1->flags34 | arg1->flags38,
+    arg0 = effectGfxSetCombine(arg0, arg1->combine, &sync);
+    arg0 = effectGfxSetOtherMode(arg0, arg1->state | 0x80000 | 0x2000 | 0xC00 | arg1->flags34 | arg1->flags38,
                         renderModePresets[arg1->presetIndex].first | renderModePresets[arg1->presetIndex].second, &sync);
     if (arg1->flags & 2) {
         if (arg1->flags & 4) {

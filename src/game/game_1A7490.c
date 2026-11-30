@@ -140,7 +140,7 @@ s32 func_1517A394(s32 arg0) {
 s32 func_1510AEE0(f32 *, f32, f32, f32, f32, f32, f32, f32, f32 *, f32 *);
 s32 func_1517A9A8(s32, s32);
 void func_15043D90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-void *func_15142FBC(void *, s32, s32, u8 *);
+void *effectGfxSetOtherMode(void *, s32, s32, u8 *);
 extern u8 D_800D9C10[];
 extern f32 D_800D35E0, D_800D35E4;
 extern f32 D_800D9B20;
@@ -187,7 +187,7 @@ void *func_1517A3A0(u32 *gdl, void *arg1, s16 view) {
         } else {
             mode = 0x504240;
         }
-        gdl = func_15142FBC(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, mode, &flag);
+        gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, mode, &flag);
     }
     { u32 *g = gdl; gdl += 2; g[0] = 0xDE000000; g[1] = (u32)D_8008CDF0; }
     return gdl;

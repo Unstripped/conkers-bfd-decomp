@@ -383,12 +383,12 @@ typedef struct Game169510DrawOwner {
     u8 auxiliary[1];
 } Game169510DrawOwner;
 
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142B7C(Gfx *, s32, s32);
-Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, u8 *, u8, u8 *, u8, s16, f32 *, u8, s32);
@@ -428,17 +428,17 @@ Gfx *effectDrawEmbeddedQuad(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) 
         if (savedFlags & 0x20) {
             geometry |= 0x400;
         }
-        gdl = func_15142B7C(gdl, ((owner->flags & 0x400) ? 0x20000 : 0) | geometry | 1, 0x600);
+        gdl = effectGfxSetGeometryMode(gdl, ((owner->flags & 0x400) ? 0x20000 : 0) | geometry | 1, 0x600);
         if (owner->texture != 255) {
-            gdl = (Gfx *)func_15142E24((s32)gdl, (s32)&D_80090B60[owner->texture],
+            gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)&D_80090B60[owner->texture],
                                      owner->frame, 2, 0, 0, owner->texture, 0, 0,
                                      &changed, (owner->flags & 0x20000) ? 0x3E : 3);
         }
-        gdl = func_15142C10(gdl, red2, green2, blue2, alpha2, &changed);
+        gdl = effectGfxSetEnvColor(gdl, red2, green2, blue2, alpha2, &changed);
         gdl = effectGfxSetPrimColor(gdl, 0, 0, red, green, blue, alpha, &changed);
-        gdl = func_1513F4E4(gdl, combineMode, &changed);
+        gdl = effectGfxSetCombine(gdl, combineMode, &changed);
         blendMode = renderModePresets[renderMode];
-        gdl = func_15142FBC(gdl, ((owner->texture == 255) ? 0 : textureLutMode) | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20,
+        gdl = effectGfxSetOtherMode(gdl, ((owner->texture == 255) ? 0 : textureLutMode) | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20,
                            blendMode[0] | blendMode[1], &changed);
         gSPVertex(gdl++, owner->vertices, 4, 0);
         gSP1Triangle(gdl++, 0, 1, 2, 0);
@@ -775,19 +775,19 @@ Gfx *effectDrawGeneratedQuad(Gfx *gdl, R169510Quad *owner, s16 viewport) {
         if (owner->flags & 0x100000) {
             geometry |= 0x20000;
         }
-        gdl = func_15142B7C(gdl, geometry | 1, 0x600);
+        gdl = effectGfxSetGeometryMode(gdl, geometry | 1, 0x600);
         if (owner->texture != 255) {
-            gdl = (Gfx *)func_15142E24((s32)gdl, (s32)&D_80090B60[owner->texture],
+            gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)&D_80090B60[owner->texture],
                                      owner->frame, (owner->flags & 0x200000) ? 0 : 2, 0, 0, owner->texture, 0, 0,
                                      &changed, (owner->flags & 0x40000000) ? 0x3E : 3);
         textured:; // FAKE: no-code label block keeps gdl's post-call reload (lw a0,0x90(sp)) out of as1's store forwarding
         }
-        gdl = func_15142C10(gdl, red2, green2, blue2, alpha2, &changed);
+        gdl = effectGfxSetEnvColor(gdl, red2, green2, blue2, alpha2, &changed);
         gdl = effectGfxSetPrimColor(gdl, 0xF2, 0, red, green, blue, alpha, &changed);
-        gdl = func_1513F4E4(gdl, combineMode, &changed);
+        gdl = effectGfxSetCombine(gdl, combineMode, &changed);
         mode = (owner->flags & 0x20000000) ? 0x100000 : 0;
         renderFlags = mode | 0x80000;
-        gdl = func_15142FBC(gdl, ((owner->texture == 255) ? 0 : textureLutMode) | renderFlags | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[renderMode][0] | renderModePresets[renderMode][1], &changed);
+        gdl = effectGfxSetOtherMode(gdl, ((owner->texture == 255) ? 0 : textureLutMode) | renderFlags | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[renderMode][0] | renderModePresets[renderMode][1], &changed);
         gSPVertex(gdl++, vertices, 4, 0);
         gSP2Triangles(gdl++, 0, 1, 2, 0, 0, 2, 3, 0);
     }
@@ -1225,7 +1225,7 @@ extern u8 combineModeTable[];
 extern s16 effectCachedCombineKey;
 
 
-Gfx *func_1513F4E4(Gfx *gdl, u8 combineMode, u8 *syncFlag) {
+Gfx *effectGfxSetCombine(Gfx *gdl, u8 combineMode, u8 *syncFlag) {
     s32 combineKey;
     u8 *combine;
 

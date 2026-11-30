@@ -59,12 +59,12 @@ typedef struct {
 } Game1E26F0State;
 f32 func_15047D60(f32);
 void matrixTransformOffset(f32 *, f32 *, s32);
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-Gfx *func_15142B7C(Gfx *, s32, s32);
-Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern u8 D_8008FB80;
@@ -115,12 +115,12 @@ Gfx *func_151B5328(Gfx *gdl, u8 *arg1, s16 arg2) {
         changed = 1;
         vtx = state->vertices[drawBufferIndex];
         pos = (Vec3f *)&cameras[arg2].x_position;
-        gdl = func_15142B7C(gdl, 0x200005, 0x60600);
-        gdl = (Gfx *)func_15142E24((s32)gdl, (s32)D_80090F68, 0, 0, 0, 0, 0x56, 0, 0, &changed, 3);
-        gdl = func_15142C10(gdl, 0xFF, 0xFF, 0xFF, 0xFF, &changed);
+        gdl = effectGfxSetGeometryMode(gdl, 0x200005, 0x60600);
+        gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)D_80090F68, 0, 0, 0, 0, 0x56, 0, 0, &changed, 3);
+        gdl = effectGfxSetEnvColor(gdl, 0xFF, 0xFF, 0xFF, 0xFF, &changed);
         gdl = effectGfxSetPrimColor(gdl, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, &changed);
-        gdl = func_1513F4E4(gdl, 0x2E, &changed);
-        gdl = func_15142FBC(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[5][0] | renderModePresets[5][1], &changed);
+        gdl = effectGfxSetCombine(gdl, 0x2E, &changed);
+        gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[5][0] | renderModePresets[5][1], &changed);
         dir.x = end.x - start.x;
         dir.y = end.y - start.y;
         dir.z = end.z - start.z;

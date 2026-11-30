@@ -87,20 +87,20 @@ f32 func_15142B04(f32);
 #ifndef PROTO_SKIP_func_15142B44
 f32 func_15142B44(f32);
 #endif
-#ifndef PROTO_SKIP_func_15142B7C
-Gfx *func_15142B7C(Gfx *, s32, s32);
+#ifndef PROTO_SKIP_effectGfxSetGeometryMode
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15142C10
-Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+#ifndef PROTO_SKIP_effectGfxSetEnvColor
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 #endif
 #ifndef PROTO_SKIP_effectGfxSetPrimColor
 Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
 #endif
-#ifndef PROTO_SKIP_func_15142E24
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+#ifndef PROTO_SKIP_effectGfxSetTexture
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15142FBC
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
+#ifndef PROTO_SKIP_effectGfxSetOtherMode
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 #endif
 #ifndef PROTO_SKIP_effectGfxCombineKey
 s16 effectGfxCombineKey(u8, s32);

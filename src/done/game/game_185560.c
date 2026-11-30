@@ -128,11 +128,11 @@ extern Game185560DrawCallback D_8008AE0C[];
 extern u32 D_8008AFB8[];
 extern Game185560RenderPreset renderModePresets[];
 extern u8 drawBufferIndex;
-s32 *func_15142B7C(s32 *, s32, s32);
-void *func_15142C10(void *, s32, s32, s32, s32, u8 *);
+s32 *effectGfxSetGeometryMode(s32 *, s32, s32);
+void *effectGfxSetEnvColor(void *, s32, s32, s32, s32, u8 *);
 void *effectGfxSetPrimColor(void *, s32, s32, s32, s32, s32, s32, u8 *);
-void *func_1513F4E4(void *, u8, u8 *);
-void *func_15142FBC(void *, s32, s32, u8 *);
+void *effectGfxSetCombine(void *, u8, u8 *);
+void *effectGfxSetOtherMode(void *, s32, s32, u8 *);
 void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, void *, u8, s32, u8, s16, void *, u8, s32);
@@ -150,7 +150,7 @@ Game185560Command *func_151582C8(Game185560Command *list, Game185560Node *node, 
     if (callback != -1 && D_8008AE0C[callback]((u8 *) node + (drawBufferIndex << 6) + 0x58, node) == 0) {
         return list;
     }
-    list = (Game185560Command *) func_15142B7C((s32 *) list, node->geometry0, node->geometry1);
+    list = (Game185560Command *) effectGfxSetGeometryMode((s32 *) list, node->geometry0, node->geometry1);
     func_151441A4(&first.red, &first.green, &first.blue, &first.alpha,
         node->color1[0], node->color1[1], node->color1[2], node->color1[3],
         node->color0[0], node->color0[1], node->color0[2], node->color0[3],
@@ -159,10 +159,10 @@ Game185560Command *func_151582C8(Game185560Command *list, Game185560Node *node, 
         node->color1[0], node->color1[1], node->color1[2], node->color1[3],
         node->color0[0], node->color0[1], node->color0[2], node->color0[3],
         255, (u8) node->colorMode1);
-    list = func_15142C10(list, second.red, second.green, second.blue, second.alpha, &sync);
+    list = effectGfxSetEnvColor(list, second.red, second.green, second.blue, second.alpha, &sync);
     list = effectGfxSetPrimColor(list, 0, 0, first.red, first.green, first.blue, first.alpha, &sync);
-    list = func_1513F4E4(list, node->combine, &sync);
-    list = func_15142FBC(list, node->state | 0x80000 | 0x2000 | 0xC00 | node->flags2C | node->flags30,
+    list = effectGfxSetCombine(list, node->combine, &sync);
+    list = effectGfxSetOtherMode(list, node->state | 0x80000 | 0x2000 | 0xC00 | node->flags2C | node->flags30,
                         renderModePresets[node->presetIndex].first | renderModePresets[node->presetIndex].second, &sync);
     flags = node->flags;
     if (flags & 2) {

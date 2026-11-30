@@ -475,11 +475,11 @@ typedef struct Game1CA420Vertex {
     u8 r, g, b, a;
 } Game1CA420Vertex;
 
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142B7C(Gfx *, s32, s32);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 extern u8 D_80090CD4[];
 extern s32 textureLutMode;
@@ -548,11 +548,11 @@ Gfx *func_1519D9F4(Game1CA420Trail *arg0, Gfx *arg1, s16 arg2) {
                     remaining--;
                 } while (remaining != 0 && cursor != arg0->tail);
             }
-            arg1 = (Gfx *)func_15142E24((s32)arg1, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 3);
-            arg1 = func_15142C10(arg1, data->field40, data->field40, data->field40, 0xFF, &flag);
-            arg1 = func_1513F4E4(arg1, 6, &flag);
-            arg1 = func_15142B7C(arg1, 1, 0x160600);
-            arg1 = func_15142FBC(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
+            arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 3);
+            arg1 = effectGfxSetEnvColor(arg1, data->field40, data->field40, data->field40, 0xFF, &flag);
+            arg1 = effectGfxSetCombine(arg1, 6, &flag);
+            arg1 = effectGfxSetGeometryMode(arg1, 1, 0x160600);
+            arg1 = effectGfxSetOtherMode(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
             if (arg0->flags & 2) {
                 index = arg0->tail - 1;
                 if (index < 0) {

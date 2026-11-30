@@ -450,8 +450,8 @@ typedef struct {
     s8 field21;
 } Game1944C0RenderLocals;
 
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-void *func_15142FBC(void *, s32, s32, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+void *effectGfxSetOtherMode(void *, s32, s32, u8 *);
 void *spriteDrawWorld(void *, s16 *);
 extern Game1944C0Flags renderModePresets[];
 
@@ -461,7 +461,7 @@ s32 func_15167C58(s32 gdl, Game1944C0RenderInput *obj, u16 view) {
 
     if (view) {} // FAKE: dead read of view advances the ugen scratch ring by one
     locals.value = 1;
-    table = obj->table; gdl = func_15142E24(gdl, (s32)table, obj->frame << 8, 2, 0x100, 0x100, // LAYOUT: one line puts lh frame before lw table
+    table = obj->table; gdl = effectGfxSetTexture(gdl, (s32)table, obj->frame << 8, 2, 0x100, 0x100, // LAYOUT: one line puts lh frame before lw table
                                              (*table)[obj->frame >> 8], 5, (s32)locals.values,
                                              (u8 *)&locals.value, 3);
     locals.values[0] = obj->values[0];
@@ -476,7 +476,7 @@ s32 func_15167C58(s32 gdl, Game1944C0RenderInput *obj, u16 view) {
     } else if (obj->field22 == 0xFF) {
         locals.mode = 9;
     }
-    gdl = (s32)func_15142FBC((void *)gdl, 0x2C00,
+    gdl = (s32)effectGfxSetOtherMode((void *)gdl, 0x2C00,
                              renderModePresets[locals.mode].word0 | renderModePresets[locals.mode].word1 | 4,
                              (u8 *)&locals.value);
     return (s32)spriteDrawWorld((void *)gdl, locals.values);
@@ -651,10 +651,10 @@ typedef struct D3SRenderLocals {
 
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
-s32 *func_15142B7C(s32 *, s32, s32);
-s32 *func_1513F4E4(s32 *, u8, u8 *);
+s32 *effectGfxSetGeometryMode(s32 *, s32, s32);
+s32 *effectGfxSetCombine(s32 *, u8, u8 *);
 void *effectGfxSetPrimColor(void *, s32, s32, s32, s32, s32, s32, u8 *);
-void *func_15142C10(void *, s32, s32, s32, s32, u8 *);
+void *effectGfxSetEnvColor(void *, s32, s32, s32, s32, u8 *);
 extern s32 textureLutMode;
 extern f32 D_800A6CA0;
 extern f32 D_800A6CA4;
@@ -688,7 +688,7 @@ s32 func_15168118(s32 gdl, D3SRenderObj *obj, s16 view) {
     } else {
         frameData = frames[obj->frame >> 8];
     }
-    gdl = func_15142E24(gdl, (s32)texture, obj->frame << 8, 2, 0x100, 0x100, frameData, 5,
+    gdl = effectGfxSetTexture(gdl, (s32)texture, obj->frame << 8, 2, 0x100, 0x100, frameData, 5,
                         (s32)locals.values, &locals.changed, 3);
     locals.values[0] = obj->values[0];
     locals.values[1] = obj->values[1];
@@ -724,9 +724,9 @@ s32 func_15168118(s32 gdl, D3SRenderObj *obj, s16 view) {
 
         preset = obj->renderMode;
         combineMode = (obj->renderMode & 0xFFFF0000) >> 16;
-        gdl = (s32)func_15142B7C((s32 *)gdl, 5, 0);
-        gdl = (s32)func_1513F4E4((s32 *)gdl, combineMode, &locals.changed);
-        gdl = (s32)func_15142FBC((void *)gdl, ((obj->flags & 0x200) ? 0x100000 : 0) | textureLutMode | 0x2000 | 0xC00 | 0x80 | 0x20,
+        gdl = (s32)effectGfxSetGeometryMode((s32 *)gdl, 5, 0);
+        gdl = (s32)effectGfxSetCombine((s32 *)gdl, combineMode, &locals.changed);
+        gdl = (s32)effectGfxSetOtherMode((void *)gdl, ((obj->flags & 0x200) ? 0x100000 : 0) | textureLutMode | 0x2000 | 0xC00 | 0x80 | 0x20,
                                  renderModePresets[preset].word0 | renderModePresets[preset].word1 | 4, &locals.changed);
     } else {
         u8 type;
@@ -734,20 +734,20 @@ s32 func_15168118(s32 gdl, D3SRenderObj *obj, s16 view) {
 
         type = obj->texture->type;
         if (type != 5) {
-            gdl = (s32)func_1513F4E4((s32 *)gdl, 0xD, &locals.changed);
-            gdl = (s32)func_15142FBC((void *)gdl, textureLutMode | 0x2000 | 0xC00 | 0x80 | 0x20,
+            gdl = (s32)effectGfxSetCombine((s32 *)gdl, 0xD, &locals.changed);
+            gdl = (s32)effectGfxSetOtherMode((void *)gdl, textureLutMode | 0x2000 | 0xC00 | 0x80 | 0x20,
                                      renderModePresets[3].word0 | renderModePresets[3].word1 | 4, &locals.changed);
         } else if (type == 3) {
-            gdl = (s32)func_1513F4E4((s32 *)gdl, 0xE, &locals.changed);
-            gdl = (s32)func_15142FBC((void *)gdl, textureLutMode | 0x2000 | 0xC00 | 0x80 | 0x20,
+            gdl = (s32)effectGfxSetCombine((s32 *)gdl, 0xE, &locals.changed);
+            gdl = (s32)effectGfxSetOtherMode((void *)gdl, textureLutMode | 0x2000 | 0xC00 | 0x80 | 0x20,
                                      renderModePresets[3].word0 | renderModePresets[3].word1 | 4, &locals.changed);
         } else if (obj->flags & 0x10) {
-            gdl = (s32)func_1513F4E4((s32 *)gdl, 0xD, &locals.changed);
-            gdl = (s32)func_15142FBC((void *)gdl, textureLutMode | 0x2000 | 0xC00 | 0x80 | 0x20,
+            gdl = (s32)effectGfxSetCombine((s32 *)gdl, 0xD, &locals.changed);
+            gdl = (s32)effectGfxSetOtherMode((void *)gdl, textureLutMode | 0x2000 | 0xC00 | 0x80 | 0x20,
                                      renderModePresets[18].word0 | renderModePresets[18].word1 | 4, &locals.changed);
         } else {
-            gdl = (s32)func_1513F4E4((s32 *)gdl, 0xF, &locals.changed);
-            gdl = (s32)func_15142FBC((void *)gdl, textureLutMode | 0x100000 | 0x2000 | 0xC00 | 0x80 | 0x20,
+            gdl = (s32)effectGfxSetCombine((s32 *)gdl, 0xF, &locals.changed);
+            gdl = (s32)effectGfxSetOtherMode((void *)gdl, textureLutMode | 0x100000 | 0x2000 | 0xC00 | 0x80 | 0x20,
                                      renderModePresets[17].word0 | renderModePresets[17].word1 | 4, &locals.changed);
         }
     }
@@ -773,7 +773,7 @@ s32 func_15168118(s32 gdl, D3SRenderObj *obj, s16 view) {
         green = 0;
         blue = 0;
     }
-    return (s32)spriteDrawWorld(func_15142C10((void *)gdl, red, green, blue, 0, &locals.changed), locals.values);
+    return (s32)spriteDrawWorld(effectGfxSetEnvColor((void *)gdl, red, green, blue, 0, &locals.changed), locals.values);
 }
 #else
 
@@ -1120,7 +1120,7 @@ void *func_15168C4C(Game1944C0Command *displayList, Game1944C0RenderState *arg1,
     case 2: texture = 0x504A50; break;
     }
     loaded = 0;
-    result = func_15142FBC(displayList, 0x8ACA0, texture, &loaded);
+    result = effectGfxSetOtherMode(displayList, 0x8ACA0, texture, &loaded);
     displayList = result;
     if (arg1->mode == 1) {
         { Game1944C0Command *command = displayList++; command->w0 = 0xFC123824; command->w1 = 0xFF73FFFF; }

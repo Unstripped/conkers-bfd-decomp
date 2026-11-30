@@ -980,11 +980,11 @@ typedef struct CharacterFlamethrowerTexture {
 } CharacterFlamethrowerTexture;
 
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142B7C(Gfx *, s32, s32);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern CharacterFlamethrowerTexel D_800915B0;
@@ -1028,12 +1028,12 @@ Gfx *func_15197148(u8 *actor, Gfx *gdl, s16 cameraIndex) {
                 texture.height = D_800915B0.height;
                 texture.field8 = D_800915B0.field8;
                 texture.field9 = D_800915B0.field9;
-                gdl = (Gfx *)func_15142E24((s32)gdl, (s32)&texture, 0, 0, 0x100, 0x100, 0, 4, 0, &flag, 3);
+                gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)&texture, 0, 0, 0x100, 0x100, 0, 4, 0, &flag, 3);
             }
-            gdl = func_15142C10(gdl, settings->shade, settings->shade, settings->shade, 0xFF, &flag);
-            gdl = func_15142B7C(gdl, 1, 0x160600);
-            gdl = func_1513F4E4(gdl, 0xB, &flag);
-            gdl = func_15142FBC(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
+            gdl = effectGfxSetEnvColor(gdl, settings->shade, settings->shade, settings->shade, 0xFF, &flag);
+            gdl = effectGfxSetGeometryMode(gdl, 1, 0x160600);
+            gdl = effectGfxSetCombine(gdl, 0xB, &flag);
+            gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
             if (*(u16 *)(actor + 0x1E) & 2) {
                 index = *(s8 *)(actor + 0x2E) - 1;
                 if (index < 0) {
@@ -3167,10 +3167,6 @@ f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 s32 func_15144B34(s32);
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142B7C(Gfx *, s32, s32);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 extern u8 multiplayerActive;
 extern u8 D_800D9C10[];
 extern u8 D_80091064[];
@@ -3240,10 +3236,10 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex)
     }
     camera = (Vec3f *)func_15144B34(cameraIndex);
     flag = 1;
-    gdl = (Gfx *)func_15142E24((s32)gdl, (s32)D_80091064, 0, 0, 0, 0, 0x6B, 0, 0, &flag, 3);
-    gdl = func_15142B7C(gdl, 0x200005, 0x1F0600);
-    gdl = func_1513F4E4(gdl, 0x4C, &flag);
-    gdl = func_15142FBC(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
+    gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)D_80091064, 0, 0, 0, 0, 0x6B, 0, 0, &flag, 3);
+    gdl = effectGfxSetGeometryMode(gdl, 0x200005, 0x1F0600);
+    gdl = effectGfxSetCombine(gdl, 0x4C, &flag);
+    gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
     if (actor->flags1E & 2) {
         index = actor->point_end - 1;
         if (index < 0) {

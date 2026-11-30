@@ -130,14 +130,14 @@ void func_151A7A90(Game1D4E00Curve *arg0) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1D4E00/func_151A7A90.s")
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 s32 func_15144B34(s32);
 void func_15145548(void *, void *, void *, void *, f32 *);
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142B7C(Gfx *, s32, s32);
-Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 extern u8 D_80090D70[];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
@@ -197,11 +197,11 @@ Gfx *func_151A7D6C(Gfx *gdl, Game1D4E00Bolt *arg1, s16 arg2) {
             last = arg1->count - 1;
             j = 0;
             i = 1;
-            gdl = (Gfx *)func_15142E24((s32)gdl, (s32)D_80090D70, 0, 0, 0, 0, 0x2C, 0, 0, &changed, 3);
-            gdl = func_15142B7C(gdl, 0x200005, 0x1F0600);
-            gdl = func_15142C10(gdl, arg1->r, arg1->g, arg1->b, arg1->a, &changed);
-            gdl = func_1513F4E4(gdl, 0x19, &changed);
-            gdl = func_15142FBC(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &changed);
+            gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)D_80090D70, 0, 0, 0, 0, 0x2C, 0, 0, &changed, 3);
+            gdl = effectGfxSetGeometryMode(gdl, 0x200005, 0x1F0600);
+            gdl = effectGfxSetEnvColor(gdl, arg1->r, arg1->g, arg1->b, arg1->a, &changed);
+            gdl = effectGfxSetCombine(gdl, 0x19, &changed);
+            gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &changed);
             dir.x = arg1->points[0].pos.x - arg1->points[last].pos.x;
             dir.y = arg1->points[0].pos.y - arg1->points[last].pos.y;
             dir.z = arg1->points[0].pos.z - arg1->points[last].pos.z;

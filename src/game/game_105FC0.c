@@ -385,10 +385,10 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 s32 func_15144B34(s32);
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142B7C(Gfx *, s32, s32);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 extern u8 D_80091238[];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
@@ -422,10 +422,10 @@ Gfx *func_150D9C7C(u8 *arg0, Gfx *arg1, s16 arg2) {
     }
     camera = (Vec3f *)func_15144B34(arg2);
     flag = 1;
-    arg1 = (Gfx *)func_15142E24((s32)arg1, (s32)D_80091238, 0, 0, 0, 0, 0x92, 0, 0, &flag, 3);
-    arg1 = func_15142B7C(arg1, 0x220005, 0x1D0600);
-    arg1 = func_1513F4E4(arg1, 0x4E, &flag);
-    arg1 = func_15142FBC(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
+    arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80091238, 0, 0, 0, 0, 0x92, 0, 0, &flag, 3);
+    arg1 = effectGfxSetGeometryMode(arg1, 0x220005, 0x1D0600);
+    arg1 = effectGfxSetCombine(arg1, 0x4E, &flag);
+    arg1 = effectGfxSetOtherMode(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
     if (*(u16 *)(arg0 + 0x1E) & 2) {
         index = *(s8 *)(arg0 + 0x2E) - 1;
         if (index < 0) {

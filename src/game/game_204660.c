@@ -596,10 +596,10 @@ typedef struct Game204660TrailVertex {
 } Game204660TrailVertex;
 
 void func_151D5D60(void *, s16, s32, void **, u8 *);
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-Gfx *func_15142B7C(Gfx *, s32, s32);
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 extern u8 D_80090CD4[];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
@@ -633,10 +633,10 @@ Gfx *func_151D80C4(Game204660Trail *trail, Gfx *gdl, s16 arg2) {
         return gdl;
     }
     flag = 1;
-    gdl = (Gfx *)func_15142E24((s32)gdl, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 0x3E);
-    gdl = func_15142B7C(gdl, 0x200005, 0x1F0600);
-    gdl = func_1513F4E4(gdl, 0x4C, &flag);
-    gdl = func_15142FBC(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[1][0] | renderModePresets[1][1], &flag);
+    gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 0x3E);
+    gdl = effectGfxSetGeometryMode(gdl, 0x200005, 0x1F0600);
+    gdl = effectGfxSetCombine(gdl, 0x4C, &flag);
+    gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[1][0] | renderModePresets[1][1], &flag);
     if (*(u16 *)((u8 *)trail + 0x1E) & 2) {
         index = trail->end - 1;
         if (index < 0) {

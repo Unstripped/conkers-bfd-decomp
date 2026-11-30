@@ -130,8 +130,8 @@ void *func_1513EE14(struct Game169510ScaledOwner *, s16);
 #ifndef PROTO_SKIP_func_1513F4B0
 void func_1513F4B0(s32, s16);
 #endif
-#ifndef PROTO_SKIP_func_1513F4E4
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+#ifndef PROTO_SKIP_effectGfxSetCombine
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1513F680
 void func_1513F680(void *, u8, u8, u8, u8);

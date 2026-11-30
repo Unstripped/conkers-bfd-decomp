@@ -493,7 +493,7 @@ void func_15176B84(Game176B84Actor *arg0) {
 void func_150A7790(void *, s32);
 void func_150A8050(void *, f32, f32, f32);
 void func_150A7A48(void *, void *, void *);
-void *func_15142FBC(void *, s32, s32, u8 *);
+void *effectGfxSetOtherMode(void *, s32, s32, u8 *);
 extern u8 drawBufferIndex, D_800DDE80[], D_800A7170[];
 extern u32 D_800DDE8C[];
 
@@ -554,7 +554,7 @@ void *func_15176DF0(u32 *gdl, u8 *state, s16 arg2) {
         color.red = brightness;
         loaded = 0;
         color.blue = brightness;
-        gdl = func_15142FBC(gdl, 0x82CA0, 0x504A50, &loaded);
+        gdl = effectGfxSetOtherMode(gdl, 0x82CA0, 0x504A50, &loaded);
     }
     { u32 *g = gdl; gdl += 2; g[0] = 0xFB000000; g[1] = ((color.red & 0xFF) << 24) | ((color.green & 0xFF) << 16) | ((color.blue & 0xFF) << 8) | state[0xF0]; }
     { u32 *g = gdl; gdl += 2; g[0] = 0xDE000000; g[1] = D_800DDE8C[state[0xED] * 5]; }

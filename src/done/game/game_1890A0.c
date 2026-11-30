@@ -22,12 +22,12 @@ typedef struct Game1890A0Node {
 
 s32 effectListFindByKind();
 
-s32 *func_15142B7C(s32 *, s32, s32);
-void *func_15142C10(void *, s32, s32, s32, s32, u8 *);
+s32 *effectGfxSetGeometryMode(s32 *, s32, s32);
+void *effectGfxSetEnvColor(void *, s32, s32, s32, s32, u8 *);
 void *effectGfxSetPrimColor(void *, s32, s32, s32, s32, s32, s32, u8 *);
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-s32 *func_1513F4E4(s32 *, u8, u8 *);
-void *func_15142FBC(void *, s32, s32, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+s32 *effectGfxSetCombine(s32 *, u8, u8 *);
+void *effectGfxSetOtherMode(void *, s32, s32, u8 *);
 void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 extern s32 D_80090B60[][3];
@@ -46,18 +46,18 @@ void *func_1515BBF0(s32 *arg0, u8 *arg1, s32 arg2) {
         arg1[0x24], arg1[0x25], arg1[0x26], arg1[0x27], arg1[0x28], arg1[0x29]);
     func_151442FC(&e, &f, &g, &h, arg1[0x20], arg1[0x21], arg1[0x22], arg1[0x23],
         arg1[0x24], arg1[0x25], arg1[0x26], arg1[0x27], arg1[0x28], arg1[0x2A]);
-    gdl = func_15142C10(func_15142B7C(arg0, *(s32 *)(arg1 + 0x30), *(s32 *)(arg1 + 0x34)),
+    gdl = effectGfxSetEnvColor(effectGfxSetGeometryMode(arg0, *(s32 *)(arg1 + 0x30), *(s32 *)(arg1 + 0x34)),
         e, f, g, h, &state);
     gdl = effectGfxSetPrimColor(gdl, 0, 0, a, b, c, d, &state);
-    gdl = (Gfx *)func_15142E24((s32)gdl, (s32)D_80090B60[arg1[0x10]],
+    gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)D_80090B60[arg1[0x10]],
         *(s32 *)(arg1 + 0x18), 0, 0, 0, arg1[0x10], 0, 0, &state, 3);
-    gdl = (Gfx *)func_1513F4E4((s32 *)gdl, arg1[0x2C], &state);
+    gdl = (Gfx *)effectGfxSetCombine((s32 *)gdl, arg1[0x2C], &state);
     if (arg1[0x11] & 2) {
         flags = 0x100000;
     } else {
         flags = 0;
     }
-    gdl = func_15142FBC(gdl, flags | 0x80000 | textureLutMode | 0x2000 | 0xC00 | 0x80 | 0x20,
+    gdl = effectGfxSetOtherMode(gdl, flags | 0x80000 | textureLutMode | 0x2000 | 0xC00 | 0x80 | 0x20,
         renderModePresets[arg1[0x2B]][0] | renderModePresets[arg1[0x2B]][1], &state);
     gSPVertex(gdl++, arg1 + 0x50, 4, 0);
     gSP1Triangle(gdl++, 0, 1, 2, 0);
