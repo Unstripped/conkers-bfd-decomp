@@ -15,7 +15,9 @@
 # Shadow headers (tools/shadow.py): a header beside the copy at an include/ path (`actor.h`,
 # `proto/game/game_83300.h`), or in a --shadow DIR (ahead of `-I include`), replaces include/'s;
 # every include/ header quote-including a shadowed one is shadowed too, unchanged, so nested
-# includes reach the private version. stderr names them (`shadow: ...`).
+# includes reach the private version. stderr names them (`shadow: ...`). A src file given as its own
+# copy (`--shadow DIR src/x.c src/x.c`: an includer of an edited header) is shadowed by the DIRs
+# only; the headers beside it in src/ are make's own.
 set -e
 
 if [ ! -f /.dockerenv ] && [ ! -d /opt/ido5.3 ]; then
@@ -76,12 +78,15 @@ rm -f "$OBJ"
 STEP_ARGS=(--source "$SNAP")
 [ -z "$NON_MATCHING" ] || STEP_ARGS+=(--define NON_MATCHING)
 for flag in $EXTRA_CFLAGS; do STEP_ARGS+=(--extra "$flag"); done
+SHADOW_I=""
 if [ "$COPY" != "$ORIG" ]; then
     SHADOW_I=$(python3 tools/shadow.py "$COPY" --out "${OBJ%.o}.shadow" "${SHADOW_ARGS[@]}")
-    for token in $SHADOW_I; do
-        [ "$token" = "-I" ] || STEP_ARGS+=(--include-first "$token")
-    done
+elif [ ${#SHADOW_ARGS[@]} -gt 0 ]; then
+    SHADOW_I=$(python3 tools/shadow.py "$COPY" --no-beside --out "${OBJ%.o}.shadow" "${SHADOW_ARGS[@]}")
 fi
+for token in $SHADOW_I; do
+    [ "$token" = "-I" ] || STEP_ARGS+=(--include-first "$token")
+done
 
 # The build's own steps for the original, retargeted at the copy and its private object.
 STEPS=$(python3 tools/project.py steps "$ORIG" "$OBJ" "${STEP_ARGS[@]}")
