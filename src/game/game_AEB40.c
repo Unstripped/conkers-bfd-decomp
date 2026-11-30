@@ -50,7 +50,7 @@ s32 func_15081C20(void *arg0, void *arg1, GameAEB40State *arg2, s32 arg3, s32 ar
 extern s32 (*D_80086C90[])(GameAEB40State *, void *, s32);
 extern f32 D_8009CBE0;
 extern u8 *placedObjects;
-extern s32 actors;
+extern u8 actors[];
 
 typedef struct {
     f32 x;
@@ -1089,29 +1089,27 @@ void func_15084488(u8 *spawnRecord, s32 arg1, s32 arg2) {
         }
     }
 }
-extern s32 D_800C5C08[];
+extern u32 D_800C5C08[];
 extern s32 D_800C6070[];
 extern s32 D_800C6360[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15084558 CURRENT (2213) */
 void func_15084558(GameAEB40State *arg0) {
     void *route;
-    s32 pad0;
-    s32 pad1;
-    s32 pad2;
-    s32 count;
+    u8 *resource;
+    s32 self;
     u8 *list;
+    s32 count;
     s32 model;
     s32 i;
     s32 j;
     s32 k;
-    s32 n;
+    u8 n;
     s32 freeShared;
     s32 freeRoute;
     s32 freeDefaults;
     u8 *other;
     u8 *entries;
-    void *resource;
+    u32 *slot;
 
     model = arg0->pad0[4];
     if (model != 0xFF && modelStreamBase[model] != NULL) {
@@ -1119,16 +1117,17 @@ void func_15084558(GameAEB40State *arg0) {
         list = arg0->field_2C4;
         func_1508434C(arg0);
         for (i = 0; i < count; i++) {
+            self = ((u8 *)arg0 - actors) / 0x32C;
             freeShared = 1;
             freeRoute = 1;
             freeDefaults = 1;
-            for (j = 0; j < i; j++) {
+            for (j = 0; j < i; j++) { // ORIG: body-less j < i scan the target keeps as an empty unrolled IV loop (0x84610-0x84648)
                 if (list[j] == list[i]) {
                 }
             }
             for (j = 0; j < 25; j++) {
-                if (j != ((u8 *)arg0 - (u8 *)&actors) / 0x32C) {
-                    other = (u8 *)&actors + j * 0x32C;
+                if (j != self) {
+                    other = actors + j * 0x32C;
                     if (*(s32 *)other != 0 && other[4] != 0xFF && other[5] != 2) {
                         n = other[0x2C9];
                         entries = *(u8 **)(other + 0x2C4);
@@ -1147,8 +1146,8 @@ void func_15084558(GameAEB40State *arg0) {
                 }
             }
             if (freeRoute) {
-                route = modelDataTable[list[i]];
-                if (route != NULL) {
+                if (modelDataTable[list[i]] != NULL) {
+                    route = modelDataTable[list[i]];
                     func_100043B4((s32)((u8 *)route - 0x10), 3);
                     for (k = 0; k < 187; k++) {
                         if (route == modelDataTable[k]) {
@@ -1158,16 +1157,19 @@ void func_15084558(GameAEB40State *arg0) {
                 }
             }
             if (freeDefaults) {
-                if (modelInfoTable[list[i]] != NULL) {
-                    func_100043B4((s32)(modelInfoTable[list[i]] - 0x10), 3);
+                resource = modelInfoTable[list[i]];
+                if (resource != NULL) {
+                    resource -= 0x10;
+                    func_100043B4((s32)resource, 3);
                     modelInfoTable[list[i]] = NULL;
                 }
             }
             if (freeShared) {
                 if (modelStreamBase[list[i]] != NULL) {
-                    if (D_800C5C08[model] != 0) {
-                        func_10004074(D_800C5C08[model]);
-                        D_800C5C08[model] = 0;
+                    slot = &D_800C5C08[model];
+                    if (*slot != 0) {
+                        func_10004074(*slot);
+                        *slot = 0;
                         func_10004074(D_800C6070[model]);
                         D_800C6070[model] = 0;
                     }
@@ -1180,8 +1182,6 @@ void func_15084558(GameAEB40State *arg0) {
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15084558 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_AEB40/func_15084558.s")
 /* Semantic role: actor_get_override_or_base_representation_model.
  * Override selector zero uses the first model, not the applied ordinal at +1C8.
  * Nonzero selectors are one-based; no sentinel or bounds normalization occurs.
@@ -1221,7 +1221,6 @@ void func_10004074(s32);
 void func_1510D720(s32);
 extern u8 *D_800C5338[];
 extern u16 D_800C5628[];
-extern s32 D_800C5C08[];
 extern u8 D_800D2040[];
 
 void func_15084A18(void) {
