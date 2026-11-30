@@ -1320,56 +1320,56 @@ void func_1505E874(u8, void *);
 
 void func_1506EA98(void) {
     u8 index;
-    u8 *actor;
-    u8 *player;
+    struct127 *actor;
+    struct127 *holder;
 
-    player = currentActor;
-    index = player[0x13C] - 0x64;
-    if (player[0x13C] == 0) {
+    holder = (struct127 *)currentActor;
+    index = holder->unk13C - 100;
+    if (holder->unk13C == 0) {
         return;
     }
-    actor = (u8 *)&actors + index * 0x32C;
-    if ((s32) *(u8 *)(actor + 0x13D) >= 0x64) {
-        *(u8 *)(actor + 0x13D) = 0;
-        *(f32 *)(actor + 0x3C) = 18.0f;
-        *(f32 *)(actor + 0x20) = 40.0f;
-        *(f32 *)(actor + 0x24) = 6.0f;
-        *(u16 *)(actor + 0x76) = *(u16 *)(player + 0x7A);
-        *(u8 *)(actor + 0x65) = 0;
-        if (*(u8 *)(actor + 4) == 0x20) {
-            *(f32 *)(actor + 0x20) = 0.0f;
-            *(s32 *)(actor + 0xF8) |= 0x200;
-            *(f32 *)(actor + 0x24) = 0.0f;
-            *(f32 *)(actor + 0x3C) = 0.0f;
+    actor = &((struct127 *)&actors)[index];
+    if (actor->unk13D >= 100) {
+        actor->unk13D = 0;
+        actor->xz_velocity = 18.0f;
+        actor->y_velocity = 40.0f;
+        actor->gravity = 6.0f;
+        actor->movingAngle = holder->unk7A;
+        actor->linkedActorSlot = 0;
+        if (actor->id == 0x20) {
+            actor->y_velocity = 0.0f;
+            actor->unkF8 |= 0x200;
+            actor->gravity = 0.0f;
+            actor->xz_velocity = 0.0f;
         }
-        *(u8 *)(actor + 0x104) = 0xFE;
-        *(u8 *)(actor + 0x105) = 0;
-        *(u8 *)(actor + 0x106) = func_1505E7CC(0xC, actor);
-        *(u16 *)(actor + 0x84) = 0xFFFF;
-        *(f32 *)(actor + 0x1CC) = 1000000.0f;
+        actor->stunned = 0xFE;
+        actor->unk105 = 0;
+        actor->unk106 = func_1505E7CC(0xC, actor);
+        actor->animationIndex.uh = 0xFFFF;
+        actor->unk1CC = 1000000.0f;
         func_1505E874(index, actor);
-        *(s32 *)(actor + 0x25C) |= 0x40;
+        actor->unk25C |= 0x40;
     }
-    player = currentActor;
-    player[0x13C] = 0;
+    holder = (struct127 *)currentActor;
+    holder->unk13C = 0;
 }
 
 void func_1506EBC0(void) {
     u8 index;
 
-    index = currentActor[0x13C] - 0x64;
-    if (currentActor[0x13C] == 0) {
+    index = ((struct127 *)currentActor)->unk13C - 100;
+    if (((struct127 *)currentActor)->unk13C == 0) {
         return;
     }
-    if ((s32) *(u8 *)((u8 *)&actors + index * 0x32C + 0x13D) >= 0x64) {
-        *(s8 *)((u8 *)&actors + index * 0x32C + 0x65) = 0;
-        *(u8 *)((u8 *)&actors + index * 0x32C + 0x13D) = 0U;
-        *(f32 *)((u8 *)&actors + index * 0x32C + 0x3C) = 0.0f;
-        *(f32 *)((u8 *)&actors + index * 0x32C + 0x20) = 0.0f;
-        *(f32 *)((u8 *)&actors + index * 0x32C + 0x24) = 6.0f;
-        *(f32 *)((u8 *)&actors + index * 0x32C + 0x1CC) = 1000000.0f;
+    if (((struct127 *)&actors)[index].unk13D >= 100) {
+        ((struct127 *)&actors)[index].linkedActorSlot = 0;
+        ((struct127 *)&actors)[index].unk13D = 0;
+        ((struct127 *)&actors)[index].xz_velocity = 0.0f;
+        ((struct127 *)&actors)[index].y_velocity = 0.0f;
+        ((struct127 *)&actors)[index].gravity = 6.0f;
+        ((struct127 *)&actors)[index].unk1CC = 1000000.0f;
     }
-    currentActor[0x13C] = 0U;
+    ((struct127 *)currentActor)->unk13C = 0;
 }
 extern f32 D_800CC2E8;
 extern f32 D_800D1878;
