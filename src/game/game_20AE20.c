@@ -83,44 +83,13 @@ extern s8 D_8008FE54[23];
 extern s8 D_8008FE6C[23];
 extern s8 D_8008FE84[23];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151DD970 CURRENT (1030) */
 void func_151DD970(void) {
-    u32 src;
-    u32 end;
-    u32 dst;
-    s8 byte_1;
-    s8 byte_2;
-    s8 byte_3;
-    s8 byte_0;
+    s32 i;
 
-    src = (u32)&D_8008FE54[3];
-    dst = (u32)&modeOptions[3];
-    byte_0 = D_8008FE54[0];
-    byte_1 = D_8008FE54[1];
-    byte_2 = D_8008FE54[2];
-    modeOptions[2] = byte_2;
-    *(s8 *)((u32)&modeOptions[2] - 1) = byte_1;
-    *(s8 *)((u32)&modeOptions[2] - 2) = byte_0;
-    end = (u32)&D_8008FE54[23];
-copy_bytes:
-    {
-        byte_1 = *(s8 *)(src + 1);
-        byte_2 = *(s8 *)(src + 2);
-        byte_3 = *(s8 *)(src + 3);
-        byte_0 = *(s8 *)(src + 0);
-        src += 4;
-        dst += 4;
-        *(s8 *)(dst - 3) = byte_1;
-        *(s8 *)(dst - 2) = byte_2;
-        *(s8 *)(dst - 1) = byte_3;
-        *(s8 *)(dst - 4) = byte_0;
-    }
-    if (src != end) {
-        goto copy_bytes;
+    for (i = 0; i < 23; i++) {
+        modeOptions[i] = D_8008FE54[i];
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151DD970 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_20AE20/func_151DD970.s")
 
 void func_151DD9E4(void) {
     s32 i;
@@ -1262,58 +1231,23 @@ void func_151E5034(void) {
 }
 void func_151E6BFC(void);
 
-extern s8 D_8008FE55;
-extern s8 D_8008FE56;
-extern s8 D_8008FE57[];
-extern s8 D_8008FE6B[];
 extern u8 D_800AB570[];
-extern s8 D_800E0BE1;
-extern s8 D_800E0BE2;
-extern s8 D_800E0BE3[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151E50C8 CURRENT (730) */
 void func_151E50C8(void) {
-    s8 *var_v0;
-    u32 end;
-    s8 *var_v1;
-    s8 temp_t0;
-    s8 temp_t1;
-    s8 temp_t2;
-    s8 temp_t9;
+    s32 i;
 
-    var_v0 = D_8008FE57;
-    var_v1 = D_800E0BE3;
-    temp_t9 = D_8008FE54;
-    temp_t0 = D_8008FE55;
-    temp_t1 = D_8008FE56;
-    D_800E0BE2 = temp_t1;
-    *(s8 *)((u32)&D_800E0BE2 - 1) = temp_t0;
-    *(s8 *)((u32)&D_800E0BE2 - 2) = temp_t9;
-    end = (u32)D_8008FE6B;
-copy_bytes:
-    {
-        temp_t9 = *((s8 *)var_v0 + 0);
-        temp_t0 = *((s8 *)var_v0 + 1);
-        temp_t1 = *((s8 *)var_v0 + 2);
-        temp_t2 = *((s8 *)var_v0 + 3);
-        var_v0 += 4;
-        var_v1 += 4;
-        *((s8 *)var_v1 - 4) = temp_t9;
-        *((s8 *)var_v1 - 3) = temp_t0;
-        *((s8 *)var_v1 - 2) = temp_t1;
-        *((s8 *)var_v1 - 1) = temp_t2;
-    }
-    if ((u32)var_v0 != end) {
-        goto copy_bytes;
-    }
+    i = 0;
+    do {
+        modeOptions[i] = D_8008FE54[i];
+        i++;
+    } while (i < 23);
     menuStateTimer = 0;
     func_151E6BFC();
     if (D_8008FDD4 == 0) {
         D_8008FDD4 = D_800E0AF0;
         func_151E5034();
         if (*(s8 *)((u8 *)D_8008FDD4 + 0x3E) == 1) {
-            s8 index = *(s8 *)((u8 *)D_8008FDD4 + 0x2C);
-            *(s8 *)((u8 *)D_8008FDD4 + 0x2C) = D_800AB570[index];
+            *(s8 *)((u8 *)D_8008FDD4 + 0x2C) = D_800AB570[*(s8 *)((u8 *)D_8008FDD4 + 0x2C)];
         }
     }
     func_15017790();
@@ -1322,8 +1256,7 @@ copy_bytes:
     func_1501C730(6, 0x25, 0, 0, 1);
     D_800E0B95 = menuState;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151E50C8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_20AE20/func_151E50C8.s")
+
 void func_151E6964(s32);
 extern s32 activityCode;
 extern void (*D_8008FDEC[])(void);
@@ -1692,20 +1625,16 @@ void func_151E7F60(s32 arg0, s32 arg1) {
     }
 }
 extern s8 D_8008FD84;
-extern s32 D_800E0BA4;
-extern s32 D_800E0BA8;
-extern s32 D_800E0BAC;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151E81EC CURRENT (400) */
 void func_151E81EC(void) {
-    D_800E0BA4 = 0;
-    D_800E0BA0 = 0;
-    D_800E0BA8 = 0;
-    D_800E0BAC = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        D_800E0BA0[i] = 0;
+    }
     D_8008FD84 = 0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151E81EC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_20AE20/func_151E81EC.s")
+
 s32 func_1517EFDC();                                /* extern */
 extern s8 D_800D2E43;
 

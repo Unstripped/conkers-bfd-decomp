@@ -1,9 +1,10 @@
-// func_151E0424 (src/game/game_20AE20.c): stage 4: full=35 text=32 reloc=3 shape=16 (D3Z, was 145; insn 463 vs 464, frame 0x50 matches) -- measured with D3Zfunc_15042E3C(void *, ...) standing in for func_15042E3C (LEVER: pointer first param; with (s32) cast the &D_800AB84C cvt is PRE-hoisted+spilled -> frame 0x58). Fixes: separate loop x local (shade s0/fade s2/ptr+(-1) s1 now match), shade=base copy inside the outer if (move s0 in bb1), count load before the 3 sb zero stores, tail temp v with D_8008FEC4[(-v - 1) << 2] (separate -1 web, li t2,-1), modeOptions symbol (was D_800E0BE0), D_800AB68C via forward struct (file's typedef is below). Remaining: v0/v1 swap (target: D_800E0A94 ucvt CSE v1, lda D_800E0A95 v0, alpha&0xFF v1 -> lda must colour before the ucvt (adj 1.0 vs 1.5)); lui s3 %hi(D_8008FE9B) as1-XBB-hoisted into the first beqz slot (mine beqzl/lw ra); alpha piece in v1 across the D_8008FE2C toggle call block (target lw v1,0x30(sp) + sw v1 in jal slot)
-/* LEVER (D3Z): func_15042E3C's first parameter must be a pointer (void * / char *), not s32: the (s32) cast makes
-   a 'cvt s32 Adt' expression that uopt PRE-hoists out of the loop and spills (frame 0x58 vs 0x50); D3Zfunc_15042E3C stands
-   in for it here (text-only test, reloc differs). With the s32 header prototype this draft scores ~full 100+. */
+// func_151E0424 (src/game/game_20AE20.c): stage 6 (lever-blocked): full=1 text=0 reloc=1 shape=1 with a (void *, ...) stand-in for func_15042E3C; whole-TU fdiff --reloc-ok --shadow (include/game_functions.h void func_15042E3C(u8 *, ...)) = RELOC-EQUIV OK, game_70200.c (u8 *format definition) OK, game_204310.c ((u8 *)&D_800AB254) OK (D4L 2026-11-29b); with the current s32 prototype full=69 text=65 reloc=4 shape=23 (frame 0x58). Fix vs D3Z: alpha = D_800E0A94 at the top (no base local), shade = alpha, then-arm alpha = D_800E0A95 read back after the store, else-arm alpha = (alpha * fade) >> 8; this also brings the lui s3 XBB hoist
+/* Text-identical (RELOC-EQUIV OK for the whole TU, D4L 2026-11-29b) once func_15042E3C takes a pointer:
+ * include/game_functions.h `void func_15042E3C(u8 *, ...);` + game_70200.c `void func_15042E3C(u8 *format, ...)`
+ * + the other callers without their (s32) casts. With the s32 prototype the (s32)&D_800AB84C loop argument is
+ * PRE-hoisted and spilled (frame 0x58, full=69). alpha starts as D_800E0A94 and the then-arm reads the stored
+ * u8 back (`alpha = D_800E0A95;`): the read keeps alpha a real variable (v1 pieces, sw at the arm end). */
 void func_151E22BC(void);
-void D3Zfunc_15042E3C(void *, ...);
 extern s8 D_8008FDA0;
 extern s8 D_8008FDC4;
 extern s8 D_8008FDDC;
@@ -12,16 +13,12 @@ extern s8 D_8008FE40;
 extern s8 D_8008FE9B[];
 extern s8 D_8008FE9C[];
 extern s8 D_8008FEC4[];
-struct Game20BDA0G20BRec;
-extern struct Game20BDA0G20BRec D_800AB68C[];
+extern s8 D_800AB68C[];
 extern s8 D_800AB691[];
 extern u8 D_800AB844[];
 extern u8 D_800AB848[];
 extern u8 D_800AB84C[];
 extern f32 D_800AB990;
-extern volatile s8 modeOptions[];
-extern u8 D_800E0B8C;
-extern s8 D_800E0B90[];
 
 void func_151E0424(void) {
     s32 shade;
@@ -33,12 +30,11 @@ void func_151E0424(void) {
     f32 step;
     s32 alpha;
     s32 x;
-    s32 base;
     s32 v;
 
-    base = D_800E0A94;
+    alpha = D_800E0A94;
     if (*(s8 *)(D_8008FDD4 + 0x2C) != 0) {
-        shade = base;
+        shade = alpha;
         if (D_800E0A96 != -1) {
             *(u16 *)(D_8008FDD4 + 0x20) &= 0xFFDF;
             fade = D_800E0A95 - (frameTicks << 5);
@@ -55,7 +51,7 @@ void func_151E0424(void) {
                 return;
             }
             D_800E0A95 = fade;
-            alpha = fade & 0xFF;
+            alpha = D_800E0A95;
             if (D_800E0A96 != 2) {
                 shade = alpha;
             }
@@ -65,7 +61,7 @@ void func_151E0424(void) {
                 fade = 0xFF;
             }
             D_800E0A95 = fade;
-            alpha = (D_800E0A94 * fade) >> 8;
+            alpha = (alpha * fade) >> 8;
             if (alpha >= 0xFE) {
                 alpha = 0xFF;
             }
@@ -118,7 +114,7 @@ void func_151E0424(void) {
                 if (fade == sel && D_8008FE2C == 0) {
                     item += 1;
                 }
-                D3Zfunc_15042E3C(D_800AB84C, item);
+                func_15042E3C(D_800AB84C, item);
                 x += 0x1C;
             }
         } else {
@@ -142,7 +138,7 @@ void func_151E0424(void) {
             *(u16 *)(D_8008FDD4 + 0x20) &= 0xFFDF;
             if (D_8008FE2C == 0) {
                 D_800E0A96 = 4;
-                ((s8 *)modeOptions)[0] = *(s8 *)(D_8008FDD4 + 0x41);
+                modeOptions[0] = *(s8 *)(D_8008FDD4 + 0x41);
                 v = D_800AB691[*(s8 *)(D_8008FDD4 + 0x42) * 10];
                 if (v < 0) {
                     D_800E0B90[0] = D_8008FEC4[(-v - 1) << 2];
