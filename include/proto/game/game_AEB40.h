@@ -71,6 +71,9 @@ void func_150843AC(struct GameAEB40State *, s32);
 #ifndef PROTO_SKIP_func_15084488
 void func_15084488(u8 *, s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_15084558
+void func_15084558(struct GameAEB40State *);
+#endif
 #ifndef PROTO_SKIP_func_150849A0
 s32 func_150849A0(void *);
 #endif

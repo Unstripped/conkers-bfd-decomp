@@ -66,6 +66,9 @@ void func_151353A8(struct102 *);
 #ifndef PROTO_SKIP_func_15135424
 void func_15135424(s32, s32, s32, s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_15135480
+void func_15135480(void *, void *, u8);
+#endif
 #ifndef PROTO_SKIP_func_1513555C
 void func_1513555C(void *, void *, u8);
 #endif
@@ -108,6 +111,9 @@ void func_15136AE4(f32, f32, f32, f32, f32, f32, void *);
 #ifndef PROTO_SKIP_func_15136C3C
 void func_15136C3C(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_15136F50
+void func_15136F50(Vec3f *, Vec3f *, Vec3f *, u8, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_15137610
 void func_15137610(struct BloodImpactActor *, Vec3f *, Vec3f *, Vec3f *, u8, s32);
 #endif
@@ -115,7 +121,7 @@ void func_15137610(struct BloodImpactActor *, Vec3f *, Vec3f *, Vec3f *, u8, s32
 void func_1513783C(struct Blood36C3CActor *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15137C64
-s32 func_15137C64(Vec3f *, Vec3f *, Vec3f *, s32, s32, Vec3f *, Vec3f *, Vec3f *);
+u8 func_15137C64(Vec3f *, Vec3f *, Vec3f *, s32, s32, Vec3f *, Vec3f *, Vec3f *);
 #endif
 #ifndef PROTO_SKIP_func_15137E10
 s32 func_15137E10(void *);

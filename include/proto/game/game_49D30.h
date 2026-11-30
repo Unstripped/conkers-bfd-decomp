@@ -75,6 +75,9 @@ void cutsceneTrackHeading(s32, f32, f32 *, s32);
 #ifndef PROTO_SKIP_cutsceneTrackSegmentPoints
 void cutsceneTrackSegmentPoints(void *, void *, s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_1502178C
+void func_1502178C(void *, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_15021DB8
 s32 func_15021DB8(f32 *, f32 *, f32 *, f32 *, s32, s32);
 #endif
