@@ -229,14 +229,15 @@ extern u8 D_80099A3E;
 extern u8 D_80099A43;
 
 void func_1506B3B8(void) {
-    u8 pad; // FAKE: frame pad, puts index at sp+0x19
-    s16 diff;
+    s32 diff;
     u8 sign;
     u8 absDiff;
     u8 index;
 
     index = 0;
-    diff = (*(u16 *)((u8 *)currentActor + 0x7A) + (*(u8 *)((u8 *)currentActor + 0x1FD) << 8)) - yawFromXZDelta(*(f32 *)((u8 *)&actors + 0x14) - *(f32 *)((u8 *)currentActor + 0x14), *(f32 *)((u8 *)currentActor + 0x1C) - *(f32 *)((u8 *)&actors + 0x1C), 0);
+    diff = (s16)((((struct127 *)currentActor)->unk7A + (((struct127 *)currentActor)->unk1FD << 8))
+                 - yawFromXZDelta(((struct127 *)&actors)->x_position - ((struct127 *)currentActor)->x_position,
+                                  ((struct127 *)currentActor)->z_position - ((struct127 *)&actors)->z_position, 0));
     sign = diff >> 8;
     absDiff = diff >> 8;
     if (sign & 0x80) {
@@ -256,9 +257,9 @@ void func_1506B3B8(void) {
             index = index + 3;
         }
     }
-    *(s8 *)((u8 *)currentActor + 0x138) = 0;
-    *(s16 *)((u8 *)currentActor + 0x244) = (&D_80099A3E)[index - 2]; // FAKE: table read through another symbol (same address 0x80099A3C) so its lda is not CSE'd with the threshold read
-    *(s16 *)((u8 *)currentActor + 0x21C) = 0x4E20;
+    ((struct127 *)currentActor)->unk138 = 0;
+    ((struct127 *)currentActor)->unk244 = (&D_80099A3E)[index - 2]; // FAKE: table read through another symbol (same address 0x80099A3C) so its lda is not CSE'd with the threshold read
+    ((struct127 *)currentActor)->unk21C = 0x4E20;
 }
 void func_1506B4EC(void) {
     func_1506B3B8();
