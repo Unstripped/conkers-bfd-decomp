@@ -80,6 +80,9 @@ void func_151E7E9C(void);
 #ifndef PROTO_SKIP_func_151E7EF8
 void func_151E7EF8(void);
 #endif
+#ifndef PROTO_SKIP_func_151E7F60
+void func_151E7F60(s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_151E8214
 void func_151E8214(void);
 #endif
