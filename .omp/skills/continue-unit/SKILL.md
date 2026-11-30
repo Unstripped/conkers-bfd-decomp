@@ -107,15 +107,20 @@ carry). A carry gap is a worker-sized tooling fix (patch handed over, applied by
 window), not a lead re-review. `carry` compares REV with the LIVE tree, not the rename commit: run it
 only while no merge lands in the carried files (or from a worktree at the rename commit; ok-fine
 `notes/quality-carry-gotchas`).
+The lead commits build inputs (`include/proto` regenerations, headers, configs) only while no gate
+runs: a build-input commit during a gate ends it `COMMIT_FAILED: HEAD moved during the gate`
+(re-run that merge_record whole: it failed before recording anything).
 
 ## 5. Close (user asks to stop, or every stream's queue is empty/exhausted/held)
 
 1. No new dispatches; merge what lands. Once every worker is idle, in this order: carves the matching
    rounds left (TU/data splits re-split and touch yaml/symbol files), then `quality.py carry --rev <unit start>`
    over every file a match merge touched (a match changes its file's top level, so every review there goes
-   stale; carry pairs functions by address since a0edbc0e), plus `--rev <merge>` for cleanup reviews a later
-   match in the same file staled, then the unit's single names window (§2: the whole queue, split into 2–3
-   detached `names_window.py` runs if large), then cleanup-unit §6 steps 2–5 (carry, knowledge
+   stale; carry pairs functions by address since a0edbc0e; `asm/` must hold the start's pragmas:
+   `tools/restore_split_asm.sh <unit start>` first; a TU merge adds `--merged-from OLD.c` per old file; a split's
+   new file reports `not at HEAD under its address`, harmless when `quality.py status` shows no prior review),
+   plus `--rev <merge>` for cleanup reviews a later match in the same file staled, then the unit's single names window
+   (§2: the whole queue, split into 2–3 detached `names_window.py` runs if large), then cleanup-unit §6 steps 2–5 (carry, knowledge
    queue, ROADMAP `## Code quality` row from `quality.py report`, `sessions.md` row).
 2. `bash autoresearch.sh` again: record start → end debt and each stream's delta in one row of
    [run-log.md](run-log.md) (keep the last ~10).

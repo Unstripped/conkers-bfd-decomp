@@ -73,6 +73,9 @@ then tell running agents not to re-copy from `src`.
   strays into `.scratch/`.
 - fdiff does not resolve symbols: a misspelled extern passes fdiff and breaks the link; the
   gate catches it.
+- A function can match only while a LATER function in its file is C (func_150A24C0 with
+  func_150A2E4C below it): keep both drafts and merge them together; after any change below a
+  matched function run whole-file `fdiff.sh`, never a reduced TU only.
 
 ## Tools
 

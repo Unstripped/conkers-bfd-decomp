@@ -36,7 +36,7 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
 
 ## Apply (names window)
 
-1. Once per unit, in the close window (SKILL.md §2): no worker copy, no open types batch (`.scratch/TypesOwner/batch_*/files.txt`). Names workers check out nothing, so their research may run during the unit; their accepted proposals wait in the queue for the close window.
+1. Once per unit, in the close window (SKILL.md §2): no worker copy, no open types batch (`.scratch/TypesOwner/batch_*/files.txt`). Names workers check out nothing, so their research may run during the unit; their accepted proposals wait in the queue for the close window. Prepare the window inputs (fields file, `SEG:F.tsv` per run, dry-run logs) during the unit in a clean temp worktree at HEAD; at the close re-run every `--dry-run` at the new HEAD (2026-11-29b: 178 lines, 0 refused).
 2. `base=$(git rev-parse HEAD)`. Fields: all lines in one batch file, `rename.py fields <batch> --dry-run`
    (seconds; refused lines print `REFUSE`), snapshot, then without `--dry-run`. Globals/functions: per line
    `rename.py global|func --dry-run <seg> <old> <new>`, `python3 tools/merge_drafts.py snapshot <every src

@@ -66,6 +66,15 @@ even with byte-identical data points to another TU: a hidden one (12-byte 16-ali
 both `.data` and `.bss`) or a data-only TU linked ahead (`.bss` is ordered by symbol number mod
 256, Q1470).
 
+**Game TU `.bss`** (a match needs a shared `lui` into objects the TU defines, Q1855): define the
+objects at file scope in address order above every function and every extern of them (an earlier
+extern reorders `.bss`), then place the object in `config/game/us-rodata.ld`:
+`.game_bss_<tu> 0xADDR (NOLOAD) : SUBALIGN(16) { *<tu>.o(.bss) }` plus
+`ASSERT(SIZEOF(.game_bss_<tu>) == N)`; interior labels resolve by the link's PROVIDE lines. Extent
+proof in `docs/evidence/data-layout/<tu>_bss.md` (precedents game_20ae20, game_33990): previous TU's
+last object end, next TU's first reference, every 16-aligned candidate start inside the run (a TU's
+`.bss` is 16-aligned and size-padded to 16), then gate, `make expected`, `datadiff.py game`.
+
 **Data inside `.text`** (a data subsegment between C text files, like `D_150A9C40`): a
 data-only TU whose `.data` the linker script places at that text position:
 `{ start: 0xOFF, type: .data, name: <dir>/<name>, linker_section_order: .text }`. The image
@@ -103,7 +112,10 @@ scout can map the next range of a busy yaml. Brief: fill [data-brief.md](data-br
 `git cherry-pick` the worktree commit, then one lease:
 `tools/dk --hold sh -c 'tools/dk make split && tools/restore_split_asm.sh <oldest base>'`,
 `find src -name '*.c' -exec touch {} +`, the gate, `tools/dk make expected`. Parallel carves all
-append to `data_inc.us.txt`: on a cherry-pick conflict keep both sides' rows.
+append to `data_inc.us.txt`: on a cherry-pick conflict keep both sides' rows. While other gates
+run, land in ONE lease script (pick, split, restore, gate, `make expected`, revert on failure) run
+as `tools/dk --hold <script path>`: never `--hold bash x.sh` (Windows `bash` is the WSL launcher,
+drops `CONKER_LEASE`, and the script deadlocks on its own lease).
 
 ## 7. Close
 
