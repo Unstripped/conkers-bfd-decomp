@@ -22,11 +22,6 @@
  */
 
 typedef void *(*Game215960Dispatch)(void *);
-typedef struct {
-    u8 pad0[0x1D0];
-    s32 field_1D0;
-} Game215960State;
-
 typedef struct Game215960Command Game215960Command;
 struct Game215960Command {
     u32 w0;
@@ -47,18 +42,18 @@ extern Game215960Dispatch D_8008FFF4[];
 extern u8 multiplayerActive;
 extern u8 D_800BE740;
 extern s8 D_800E0BD3;
-extern Game215960State *textStringTable;
+extern u8 **textStringTable;
 extern u8 menuState;
 
-void *func_151E84B0(void *arg0) {
+void *func_151E84B0(void *dl) {
     s32 effect = 0;
     Game215960Dispatch callback;
 
     activityCode = 0x09000001;
-    arg0 = func_151ED1E0(arg0);
+    dl = func_151ED1E0(dl);
     callback = D_8008FFF4[menuState];
     if (callback != 0) {
-        arg0 = callback(arg0);
+        dl = callback(dl);
     }
     if (D_80000300 != 0) {
         if ((multiplayerActive != 0) && (humanPlayerCount >= 2)) {
@@ -79,10 +74,10 @@ void *func_151E84B0(void *arg0) {
     }
     if (effect != 0) {
         func_1504332C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_15042D94(0x94, 0xC8, 0x81, ((s32 *)textStringTable)[effect]);
+        func_15042D94(0x94, 0xC8, 0x81, (s32)textStringTable[effect]);
     }
     activityCode = 0;
-    return arg0;
+    return dl;
 }
 typedef s32 (*Game215960Callback)(s32, s32);
 
@@ -93,25 +88,25 @@ extern s32 gfxListBuffers[];
 extern s32 D_800BEBA4;
 extern s16 D_800E0C78;
 
-s32 func_151E8620(s32 arg0) {
+s32 func_151E8620(s32 dl) {
     Game215960Callback callback;
     s32 original;
     s32 result;
     u8 mode;
 
     mode = menuState;
-    original = arg0;
+    original = dl;
     activityCode = 0x09000000;
     callback = D_8008FFC0[mode];
     if (callback != 0) {
-        arg0 = callback(arg0, (s32) callback);
+        dl = callback(dl, (s32) callback);
     }
     if (menuState != 0) {
         D_80090058 = 0;
         D_800E0C78 = 0;
     }
     activityCode = 0;
-    if (D_800BEBA4 < ((arg0 - gfxListBuffers[drawBufferIndex]) >> 3)) {
+    if (D_800BEBA4 < ((dl - gfxListBuffers[drawBufferIndex]) >> 3)) {
         result = 1;
     } else {
         result = 0;
@@ -119,12 +114,12 @@ s32 func_151E8620(s32 arg0) {
     if (result != 0) {
         return original;
     }
-    return arg0;
+    return dl;
 }
 extern f32 D_8008FE1C;
 extern f32 D_8008FE20;
 
-Game215960Command *func_151E86E4(Game215960Command *arg0, s32 xl, s32 yl, s32 xh, s32 yh, s32 tile, s32 sStart, s32 tStart, s32 dsdx, s32 dtdy) {
+Game215960Command *func_151E86E4(Game215960Command *dl, s32 xl, s32 yl, s32 xh, s32 yh, s32 tile, s32 sStart, s32 tStart, s32 dsdx, s32 dtdy) {
     f32 sx;
     f32 sy;
 
@@ -138,8 +133,8 @@ Game215960Command *func_151E86E4(Game215960Command *arg0, s32 xl, s32 yl, s32 xh
         dsdx /= sx;
         dtdy /= sy;
     }
-    { Game215960Command *command = arg0++; command->w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(MAX((s16)(xh), 0), 12, 12) | _SHIFTL(MAX((s16)(yh), 0), 0, 12)); command->w1 = (_SHIFTL((tile), 24, 3) | _SHIFTL(MAX((s16)(xl), 0), 12, 12) | _SHIFTL(MAX((s16)(yl), 0), 0, 12)); { Game215960Command *command = arg0++; command->w0 = _SHIFTL(0xE1, 24, 8); command->w1 = (u32)((_SHIFTL(((sStart) - (((s16)(xl) < 0) ? (((s16)(dsdx) < 0) ? (MAX((((s16)(xl) * (s16)(dsdx)) >> 7), 0)) : (MIN((((s16)(xl) * (s16)(dsdx)) >> 7), 0))) : 0)), 16, 16) | _SHIFTL(((tStart) - (((yl) < 0) ? (((s16)(dtdy) < 0) ? (MAX((((s16)(yl) * (s16)(dtdy)) >> 7), 0)) : (MIN((((s16)(yl) * (s16)(dtdy)) >> 7), 0))) : 0)), 0, 16))); } { Game215960Command *command = arg0++; command->w0 = _SHIFTL(0xF1, 24, 8); command->w1 = (u32)((_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16))); } }
-    return arg0;
+    { Game215960Command *command = dl++; command->w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(MAX((s16)(xh), 0), 12, 12) | _SHIFTL(MAX((s16)(yh), 0), 0, 12)); command->w1 = (_SHIFTL((tile), 24, 3) | _SHIFTL(MAX((s16)(xl), 0), 12, 12) | _SHIFTL(MAX((s16)(yl), 0), 0, 12)); { Game215960Command *command = dl++; command->w0 = _SHIFTL(0xE1, 24, 8); command->w1 = (u32)((_SHIFTL(((sStart) - (((s16)(xl) < 0) ? (((s16)(dsdx) < 0) ? (MAX((((s16)(xl) * (s16)(dsdx)) >> 7), 0)) : (MIN((((s16)(xl) * (s16)(dsdx)) >> 7), 0))) : 0)), 16, 16) | _SHIFTL(((tStart) - (((yl) < 0) ? (((s16)(dtdy) < 0) ? (MAX((((s16)(yl) * (s16)(dtdy)) >> 7), 0)) : (MIN((((s16)(yl) * (s16)(dtdy)) >> 7), 0))) : 0)), 0, 16))); } { Game215960Command *command = dl++; command->w0 = _SHIFTL(0xF1, 24, 8); command->w1 = (u32)((_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16))); } }
+    return dl;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151E89A0.s")
@@ -266,7 +261,7 @@ s32 func_150859AC(s16, s16);
 s32 func_1510D0EC(s32, s32 *, s32, s32);
 Game215960Command *func_151E86E4(Game215960Command *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-Game215960Command *func_151E9D18(Game215960Command *arg0, s32 arg1, s32 arg2) {
+Game215960Command *func_151E9D18(Game215960Command *dl, s32 baseY, s32 update) {
     s32 texture;
     s32 t;
     s32 resource;
@@ -280,7 +275,7 @@ Game215960Command *func_151E9D18(Game215960Command *arg0, s32 arg1, s32 arg2) {
     s32 i;
     s32 flags;
 
-    y = arg1 - 0x10;
+    y = baseY - 0x10;
     if ((D_8008FDC0 & 0x4000) || D_8008FDD4->rules == 8) {
         if (D_8008FDD4->rules == 8) {
             resource = (s32)(D_D10 + 2);
@@ -298,16 +293,16 @@ Game215960Command *func_151E9D18(Game215960Command *arg0, s32 arg1, s32 arg2) {
     }
     texture = func_1510D0EC(resource, NULL, 3, 0);
     if (texture == (s32)0x80000000) {
-        return arg0;
+        return dl;
     }
-    gDPPipeSync(arg0++);
-    gDPLoadTextureBlockS(arg0++, texture, G_IM_FMT_RGBA, G_IM_SIZ_32b, width, 32, 0, G_TX_CLAMP, G_TX_CLAMP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-    gDPSetOtherMode(arg0++, 0xC3F, 0x504244);
-    gDPSetEnvColor(arg0++, 0xFF, 0xFF, 0xFF, 0xFF);
+    gDPPipeSync(dl++);
+    gDPLoadTextureBlockS(dl++, texture, G_IM_FMT_RGBA, G_IM_SIZ_32b, width, 32, 0, G_TX_CLAMP, G_TX_CLAMP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
+    gDPSetOtherMode(dl++, 0xC3F, 0x504244);
+    gDPSetEnvColor(dl++, 0xFF, 0xFF, 0xFF, 0xFF);
     t = 0;
     red = 0;
     blue = 0;
-    if (arg2 != 0) {
+    if (update != 0) {
         flags = D_8008FDC0;
         if (flags & 0x6040) {
             red = func_150859AC(0, 6);
@@ -348,12 +343,12 @@ Game215960Command *func_151E9D18(Game215960Command *arg0, s32 arg1, s32 arg2) {
         red = D_800E0AA0[0];
         blue = D_800E0AA0[1];
     }
-    arg0 = func_151E86E4(arg0, 0x108, y, 0x148, y + 0x40, 0, leftS, t, 0x400, 0x400);
-    arg0 = func_151E86E4(arg0, 0x318, y, 0x358, y + 0x40, 0, 0, t + rightS, 0x400, 0x400);
+    dl = func_151E86E4(dl, 0x108, y, 0x148, y + 0x40, 0, leftS, t, 0x400, 0x400);
+    dl = func_151E86E4(dl, 0x318, y, 0x358, y + 0x40, 0, 0, t + rightS, 0x400, 0x400);
     func_1504332C(0xC0, 0xC0, 0xC0, 0xFF);
     func_15042D94(0x4F, (y >> 2) + 1, 0x80, (s32)D_800ABAA0, blue);
     func_15042D94(0xD3, (y >> 2) + 1, 0x80, (s32)D_800ABAA4, red);
-    return arg0;
+    return dl;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151EA15C.s")
 typedef struct GameEADFCPowers { s32 value[7]; } GameEADFCPowers;
@@ -362,7 +357,7 @@ extern s32 D_80090074[];
 s32 func_1510D0EC(s32, s32 *, s32, s32);
 Game215960Command *func_151E86E4(Game215960Command *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-Game215960Command *func_151EADFC(Game215960Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
+Game215960Command *func_151EADFC(Game215960Command *dl, s32 x, s32 y, s32 number) {
     s32 i;
     s32 digit;
     s32 started;
@@ -370,44 +365,44 @@ Game215960Command *func_151EADFC(Game215960Command *arg0, s32 arg1, s32 arg2, s3
     GameEADFCPowers powers;
 
     powers = D_8009009C;
-    arg1 <<= 2; arg2 <<= 2;
-    if (arg3 >= 10000000) {
-        arg3 = 9999999;
+    x <<= 2; y <<= 2;
+    if (number >= 10000000) {
+        number = 9999999;
     }
     started = 0;
-    if (arg3 < 0) {
-        arg3 = 0;
+    if (number < 0) {
+        number = 0;
     }
     for (i = 6; i >= 0; i--) {
-        digit = arg3 / powers.value[i];
-        arg3 %= powers.value[i];
+        digit = number / powers.value[i];
+        number %= powers.value[i];
         if (digit > 0 || started != 0 || i == 0) {
             texture = func_1510D0EC(D_80090074[digit], NULL, 3, 0);
             started = 1;
             if (texture != (s32)0x80000000) {
-                gDPLoadTextureBlockS(arg0++, texture, G_IM_FMT_RGBA, G_IM_SIZ_32b, 32, 32, 0, G_TX_CLAMP, G_TX_CLAMP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-                arg0 = func_151E86E4(arg0, arg1, arg2, arg1 + 0x80, arg2 + 0x80, 0, 0, 0, 0x400, 0x400);
+                gDPLoadTextureBlockS(dl++, texture, G_IM_FMT_RGBA, G_IM_SIZ_32b, 32, 32, 0, G_TX_CLAMP, G_TX_CLAMP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
+                dl = func_151E86E4(dl, x, y, x + 0x80, y + 0x80, 0, 0, 0, 0x400, 0x400);
             }
-            arg1 += 0x60;
+            x += 0x60;
         }
     }
-    return arg0;
+    return dl;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151EB06C.s")
 extern s16 D_8008FDCC;
 extern s32 func_151EA15C(s32, s32, s16, s32);
 
-s32 func_151EB930(s32 arg0) {
+s32 func_151EB930(s32 dl) {
     if (D_8008FDCC != 0) {
-        arg0 = func_151EA15C(arg0, 0x6A, D_8008FDCC, 0);
+        dl = func_151EA15C(dl, 0x6A, D_8008FDCC, 0);
     }
-    return arg0;
+    return dl;
 }
 extern s16 D_800E0A80;
 extern s32 menuStateTimer;
 
-s32 func_151EB96C(s32 arg0) {
+s32 func_151EB96C(s32 dl) {
     s32 pad1; // FAKE: frame
     s32 pad2; // FAKE: frame
     s32 count;
@@ -420,7 +415,7 @@ s32 func_151EB96C(s32 arg0) {
     u8 *text;
 
     if (D_800E0A80 < 0) {
-        return arg0;
+        return dl;
     }
     if (menuStateTimer < 0x168) {
         alpha = menuStateTimer * 4;
@@ -440,7 +435,7 @@ s32 func_151EB96C(s32 arg0) {
     index = D_800E0A80;
     count = 0;
     opacity = alpha;
-    while (((u8 **)textStringTable)[index][0] != 0x2A) {
+    while (textStringTable[index][0] != 0x2A) {
         index++;
         count++;
     }
@@ -453,7 +448,7 @@ s32 func_151EB96C(s32 arg0) {
     x = (0xD0 - count * spacing) >> 1;
     firstX = x;
     index = D_800E0A80;
-    text = ((u8 **)textStringTable)[index];
+    text = textStringTable[index];
     while (text[0] != 0x2A) {
         func_15042D94(0x94, x, 1, (s32)text);
         func_1504332C(0xFF, 0xFF, 0xFF, opacity);
@@ -461,10 +456,10 @@ s32 func_151EB96C(s32 arg0) {
             x += 0xC;
         }
         index++;
-        text = ((u8 **)textStringTable)[index];
+        text = textStringTable[index];
         x += spacing;
     }
-    return arg0;
+    return dl;
 }
 void *func_1501A6CC(void *, s32, s32, s32, s32);
 void func_150432BC(f32);
@@ -490,7 +485,7 @@ typedef struct Game215960Sprite {
 extern Game215960Sprite D_80090060;
 extern f32 D_800ABAE8;
 
-Game215960Command *func_151EBB50(Game215960Command *arg0) {
+Game215960Command *func_151EBB50(Game215960Command *dl) {
     s32 alpha;
 
     alpha = 0xFF - ((menuStateTimer - 0xF0) << 3);
@@ -500,15 +495,15 @@ Game215960Command *func_151EBB50(Game215960Command *arg0) {
     if (alpha >= 0x100) {
         alpha = 0xFF;
     }
-    { Game215960Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-    { Game215960Command *command = arg0++; command->w0 = 0xEF082C3F; command->w1 = 0x504340; }
-    { Game215960Command *command = arg0++; command->w0 = 0xFCFFFFFF; command->w1 = 0xFFFEFB7D; }
-    { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = 0xFF; }
-    arg0 = func_1501A6CC(arg0, 0, 0, framebufferWidth, framebufferHeight);
+    { Game215960Command *command = dl++; command->w0 = 0xE7000000; command->w1 = 0; }
+    { Game215960Command *command = dl++; command->w0 = 0xEF082C3F; command->w1 = 0x504340; }
+    { Game215960Command *command = dl++; command->w0 = 0xFCFFFFFF; command->w1 = 0xFFFEFB7D; }
+    { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = 0xFF; }
+    dl = func_1501A6CC(dl, 0, 0, framebufferWidth, framebufferHeight);
     if (D_80000300 == 0) {
-        return arg0;
+        return dl;
     }
-    { Game215960Command *command = arg0++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
+    { Game215960Command *command = dl++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
     if (menuStateTimer < 0xF0) {
         f32 scale;
         alpha = 0xFF - ((menuStateTimer - 0xB4) << 3);
@@ -524,7 +519,7 @@ Game215960Command *func_151EBB50(Game215960Command *arg0) {
         }
         func_150432BC(scale);
         func_1504332C(0xFF, 0, 0, alpha);
-        func_15042D94(0x94, 0x69, 1, ((s32 *)textStringTable)[0x238 / 4]);
+        func_15042D94(0x94, 0x69, 1, (s32)textStringTable[0x238 / 4]);
         func_150432BC(1.0f);
     } else if (menuStateTimer < 0x21C) {
         if (menuStateTimer < 0x12C) {
@@ -541,34 +536,34 @@ Game215960Command *func_151EBB50(Game215960Command *arg0) {
                 alpha = 0xFF;
             }
         }
-        { Game215960Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-        { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha >> 2, 0, 8); }
-        arg0 = func_151ED430(arg0, D_800917F8, 0x92, 0x67, 5, 6, 1.0f, 0);
-        { Game215960Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-        { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8); }
-        arg0 = func_151ED430(arg0, D_800917EC, 0x92, 0x1C, 2, 1, 1.0f, 0);
+        { Game215960Command *command = dl++; command->w0 = 0xE7000000; command->w1 = 0; }
+        { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha >> 2, 0, 8); }
+        dl = func_151ED430(dl, D_800917F8, 0x92, 0x67, 5, 6, 1.0f, 0);
+        { Game215960Command *command = dl++; command->w0 = 0xE7000000; command->w1 = 0; }
+        { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8); }
+        dl = func_151ED430(dl, D_800917EC, 0x92, 0x1C, 2, 1, 1.0f, 0);
         func_1504332C(0xFF, 0xFF, 0xFF, alpha);
-        func_15042D94(0x94, 0x9D, 1, ((s32 *)textStringTable)[0x204 / 4]);
-        func_15042D94(0x94, 0xAA, 1, ((s32 *)textStringTable)[0x208 / 4]);
-        func_15042D94(0x94, 0xBC, 1, ((s32 *)textStringTable)[0x20C / 4]);
+        func_15042D94(0x94, 0x9D, 1, (s32)textStringTable[0x204 / 4]);
+        func_15042D94(0x94, 0xAA, 1, (s32)textStringTable[0x208 / 4]);
+        func_15042D94(0x94, 0xBC, 1, (s32)textStringTable[0x20C / 4]);
         func_150432BC(D_800ABAE8);
-        func_15042D94(0x94, 0x2D, 1, ((s32 *)textStringTable)[0x210 / 4]);
-        func_15042D94(0x94, 0x37, 1, ((s32 *)textStringTable)[0x214 / 4]);
-        func_15042D94(0x94, 0x41, 1, ((s32 *)textStringTable)[0x218 / 4]);
-        func_15042D94(0x94, 0x4B, 1, ((s32 *)textStringTable)[0x21C / 4]);
-        func_15042D94(0x94, 0x55, 1, ((s32 *)textStringTable)[0x220 / 4]);
-        func_15042D94(0x94, 0x5F, 1, ((s32 *)textStringTable)[0x224 / 4]);
-        func_15042D94(0x94, 0x69, 1, ((s32 *)textStringTable)[0x228 / 4]);
-        func_15042D94(0x94, 0x73, 1, ((s32 *)textStringTable)[0x22C / 4]);
-        func_15042D94(0x94, 0x7D, 1, ((s32 *)textStringTable)[0x230 / 4]);
-        func_15042D94(0x94, 0x87, 1, ((s32 *)textStringTable)[0x234 / 4]);
+        func_15042D94(0x94, 0x2D, 1, (s32)textStringTable[0x210 / 4]);
+        func_15042D94(0x94, 0x37, 1, (s32)textStringTable[0x214 / 4]);
+        func_15042D94(0x94, 0x41, 1, (s32)textStringTable[0x218 / 4]);
+        func_15042D94(0x94, 0x4B, 1, (s32)textStringTable[0x21C / 4]);
+        func_15042D94(0x94, 0x55, 1, (s32)textStringTable[0x220 / 4]);
+        func_15042D94(0x94, 0x5F, 1, (s32)textStringTable[0x224 / 4]);
+        func_15042D94(0x94, 0x69, 1, (s32)textStringTable[0x228 / 4]);
+        func_15042D94(0x94, 0x73, 1, (s32)textStringTable[0x22C / 4]);
+        func_15042D94(0x94, 0x7D, 1, (s32)textStringTable[0x230 / 4]);
+        func_15042D94(0x94, 0x87, 1, (s32)textStringTable[0x234 / 4]);
         func_150432BC(1.0f);
-        { Game215960Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-        { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8); }
+        { Game215960Command *command = dl++; command->w0 = 0xE7000000; command->w1 = 0; }
+        { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8); }
         D_80090060.resource = (s32)D_89C;
         D_80090060.width = 0x10;
         D_80090060.height = 0x10;
-        arg0 = func_151ED430(arg0, &D_80090060, 0xC7, 0xB0, 1, 1, 1.0f, 0);
+        dl = func_151ED430(dl, &D_80090060, 0xC7, 0xB0, 1, 1, 1.0f, 0);
         D_80090060.width = 0x20;
         D_80090060.height = 0x20;
     } else {
@@ -586,23 +581,23 @@ Game215960Command *func_151EBB50(Game215960Command *arg0) {
                 alpha = 0xFF;
             }
         }
-        { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(0, 16, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(alpha, 0, 8); }
+        { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(0, 16, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(alpha, 0, 8); }
         D_80090060.format = G_IM_FMT_I;
         D_80090060.size = G_IM_SIZ_8b;
         D_80090060.resource = (s32)D_85D;
         D_80090060.width = 0x40;
         D_80090060.height = 0x40;
-        arg0 = func_151ED430(arg0, &D_80090060, 0x94, 0x69, 3, 1, 1.0f, 0);
+        dl = func_151ED430(dl, &D_80090060, 0x94, 0x69, 3, 1, 1.0f, 0);
         D_80090060.width = 0x20;
         D_80090060.height = 0x20;
         D_80090060.format = G_IM_FMT_RGBA;
         D_80090060.size = G_IM_SIZ_32b;
     }
-    return arg0;
+    return dl;
 }
 
 
-s32 func_151EC178(s32 arg0) {
+s32 func_151EC178(s32 dl) {
     s32 alpha;
 
     if (menuStateTimer >= 0x5DD) {
@@ -612,9 +607,9 @@ s32 func_151EC178(s32 arg0) {
             alpha = 0xFF;
         }
         func_1504332C(0xFF, 0xFF, 0xFF, alpha);
-        func_15042D94(0xDC, 0x130, 1, textStringTable->field_1D0);
+        func_15042D94(0xDC, 0x130, 1, (s32)textStringTable[0x1D0 / 4]);
     }
-    return arg0;
+    return dl;
 }
 
 /* Raw helper15096934 returns its incoming command pointer plus eight bytes. */
@@ -629,11 +624,11 @@ extern s32 D_800E0A74;
 extern u8 D_800E0B97;
 extern u8 D_800E0B96;
 
-Game215960Command *func_151EC1F0(Game215960Command *arg0) {
+Game215960Command *func_151EC1F0(Game215960Command *dl) {
     s32 alpha;
 
-    if (currentLevel == 33) return arg0;
-    { Game215960Command *command = arg0++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
+    if (currentLevel == 33) return dl;
+    { Game215960Command *command = dl++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
     alpha = menuStateTimer;
     if (alpha >= 301) {
         alpha = 428 - alpha;
@@ -644,14 +639,14 @@ Game215960Command *func_151EC1F0(Game215960Command *arg0) {
         if (alpha >= 256) alpha = 255;
     }
     if (alpha != 0) {
-        { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8); }
-        arg0 = func_151ED430(arg0, D_800917F8, 146, 99, 5, 6, 1.0f, 0);
+        { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8); }
+        dl = func_151ED430(dl, D_800917F8, 146, 99, 5, 6, 1.0f, 0);
     }
-    { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(255, 0, 8); }
-    arg0 = func_151ED430(arg0, D_80091804, 146, 203, 5, 2, 1.0f, 0);
-    { Game215960Command *command = arg0++; command->w0 = 0xFCFFD3FF; command->w1 = 0xFFA6FF7F; }
-    { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0x20, 24, 8) | _SHIFTL(0xFF, 16, 8) | _SHIFTL(0x20, 8, 8) | _SHIFTL(D_800E0B97, 0, 8); }
-    arg0 = func_15096934(func_151ED430(arg0, D_80091810, 146, 203, 5, 2, 1.0f, 0));
+    { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(255, 0, 8); }
+    dl = func_151ED430(dl, D_80091804, 146, 203, 5, 2, 1.0f, 0);
+    { Game215960Command *command = dl++; command->w0 = 0xFCFFD3FF; command->w1 = 0xFFA6FF7F; }
+    { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0x20, 24, 8) | _SHIFTL(0xFF, 16, 8) | _SHIFTL(0x20, 8, 8) | _SHIFTL(D_800E0B97, 0, 8); }
+    dl = func_15096934(func_151ED430(dl, D_80091810, 146, 203, 5, 2, 1.0f, 0));
     alpha = 490 - D_800E0A74;
     if (alpha < 0) alpha = 0;
     else {
@@ -660,7 +655,7 @@ Game215960Command *func_151EC1F0(Game215960Command *arg0) {
     }
     alpha = 255 - alpha;
     D_800E0B96 = alpha;
-    return arg0;
+    return dl;
 }
 
 typedef struct {
@@ -748,74 +743,74 @@ extern u8 D_8009181C[];
 extern u8 D_80091828[];
 extern u8 D_800E0B97;
 
-Game215960Command *func_151ED09C(Game215960Command *arg0) {
+Game215960Command *func_151ED09C(Game215960Command *dl) {
     s32 alpha;
 
-    { Game215960Command *command = arg0++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
+    { Game215960Command *command = dl++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
     alpha = menuStateTimer * 4;
     if (alpha >= 256) alpha = 255;
-    { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8); }
-    arg0 = func_151ED430(arg0, D_8009181C, 146, 108, 8, 3, 1.0f, 0);
-    { Game215960Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-    { Game215960Command *command = arg0++; command->w0 = 0xFCFFD3FF; command->w1 = 0xFFA6FF7F; }
-    { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0x80, 16, 8) | _SHIFTL(0x20, 8, 8) | _SHIFTL((D_800E0B97 * (alpha + 1)) >> 8, 0, 8); }
-    return func_15096934(func_151ED430(arg0, D_80091828, 146, 108, 8, 3, 1.0f, 0));
+    { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8); }
+    dl = func_151ED430(dl, D_8009181C, 146, 108, 8, 3, 1.0f, 0);
+    { Game215960Command *command = dl++; command->w0 = 0xE7000000; command->w1 = 0; }
+    { Game215960Command *command = dl++; command->w0 = 0xFCFFD3FF; command->w1 = 0xFFA6FF7F; }
+    { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0x80, 16, 8) | _SHIFTL(0x20, 8, 8) | _SHIFTL((D_800E0B97 * (alpha + 1)) >> 8, 0, 8); }
+    return func_15096934(func_151ED430(dl, D_80091828, 146, 108, 8, 3, 1.0f, 0));
 }
 void *func_1501A6CC(void *, s32, s32, s32, s32);
 extern u8 D_800E0B96;
 
-Game215960Command *func_151ED1E0(Game215960Command *arg0) {
+Game215960Command *func_151ED1E0(Game215960Command *dl) {
     if (D_800E0B96 == 0) {
-        return arg0;
+        return dl;
     }
-    { Game215960Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-    { Game215960Command *command = arg0++; command->w0 = 0xEF082C3F; command->w1 = 0x00504340; }
-    { Game215960Command *command = arg0++; command->w0 = 0xFCFFFFFF; command->w1 = 0xFFFEFB7D; }
-    { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0, 24, 8) | _SHIFTL(0, 16, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(D_800E0B96, 0, 8); }
-    return func_1501A6CC(arg0, 0, 0, framebufferWidth, framebufferHeight);
+    { Game215960Command *command = dl++; command->w0 = 0xE7000000; command->w1 = 0; }
+    { Game215960Command *command = dl++; command->w0 = 0xEF082C3F; command->w1 = 0x00504340; }
+    { Game215960Command *command = dl++; command->w0 = 0xFCFFFFFF; command->w1 = 0xFFFEFB7D; }
+    { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0, 24, 8) | _SHIFTL(0, 16, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(D_800E0B96, 0, 8); }
+    return func_1501A6CC(dl, 0, 0, framebufferWidth, framebufferHeight);
 }
 extern u8 D_8009DEB0[];
 extern u8 D_8009DEB4[];
 extern u8 D_8009DEB8[];
 extern u8 D_8009DEBC[];
 
-void *func_151ED29C(Gfx *arg0, u8 *arg1, s32 *arg2) {
+void *func_151ED29C(Gfx *dl, u8 *sprite, s32 *outBlockSize) {
     s32 masks;
     s32 maskt;
     s32 i;
     s32 fmt;
     s32 size;
 
-    size = *(u16 *)(arg1 + 6) * *(u16 *)(arg1 + 8) + D_8009DEB0[arg1[0xB]];
-    size >>= D_8009DEB4[arg1[0xB]];
-    *arg2 = size;
+    size = *(u16 *)(sprite + 6) * *(u16 *)(sprite + 8) + D_8009DEB0[sprite[0xB]];
+    size >>= D_8009DEB4[sprite[0xB]];
+    *outBlockSize = size;
     masks = 1;
-    for (i = 2; i < *(u16 *)(arg1 + 6); i *= 2) {
+    for (i = 2; i < *(u16 *)(sprite + 6); i *= 2) {
         masks++;
     }
     maskt = 1;
-    for (i = 2; i < *(u16 *)(arg1 + 8); i *= 2) {
+    for (i = 2; i < *(u16 *)(sprite + 8); i *= 2) {
         maskt++;
     }
-    fmt = arg1[0xA];
-    gDPPipeSync(arg0++);
-    gDPSetTile(arg0++, fmt, D_8009DEBC[arg1[0xB]], 0, 0, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
-    gDPSetTile(arg0++, fmt, arg1[0xB], ((*(u16 *)(arg1 + 6) * D_8009DEB8[arg1[0xB]]) + 7) >> 3, 0, G_TX_RENDERTILE, 0,
+    fmt = sprite[0xA];
+    gDPPipeSync(dl++);
+    gDPSetTile(dl++, fmt, D_8009DEBC[sprite[0xB]], 0, 0, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
+    gDPSetTile(dl++, fmt, sprite[0xB], ((*(u16 *)(sprite + 6) * D_8009DEB8[sprite[0xB]]) + 7) >> 3, 0, G_TX_RENDERTILE, 0,
                G_TX_CLAMP, maskt, G_TX_NOLOD, G_TX_CLAMP, masks, G_TX_NOLOD);
     {
-        Gfx *tileSize = arg0++;
+        Gfx *tileSize = dl++;
 
         tileSize->words.w0 = _SHIFTL(G_SETTILESIZE, 24, 8);
-        tileSize->words.w1 = _SHIFTL((*(u16 *)(arg1 + 8) - 1) << G_TEXTURE_IMAGE_FRAC, 0, 12) |
-                             _SHIFTL((*(u16 *)(arg1 + 6) - 1) << G_TEXTURE_IMAGE_FRAC, 12, 12);
+        tileSize->words.w1 = _SHIFTL((*(u16 *)(sprite + 8) - 1) << G_TEXTURE_IMAGE_FRAC, 0, 12) |
+                             _SHIFTL((*(u16 *)(sprite + 6) - 1) << G_TEXTURE_IMAGE_FRAC, 12, 12);
     }
-    return arg0;
+    return dl;
 }
 
 extern u8 D_8009DEBC[];
 void *func_151ED29C(Gfx *, u8 *, s32 *);
 
-Game215960Command *func_151ED430(Game215960Command *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, s32 arg7) {
+Game215960Command *func_151ED430(Game215960Command *dl, void *sprite, s32 x, s32 y, s32 columns, s32 rows, f32 heightScale, s32 resourceOffset) {
     s32 column;
     s32 row;
     s32 width;
@@ -831,50 +826,50 @@ Game215960Command *func_151ED430(Game215960Command *arg0, void *arg1, s32 arg2, 
     f32 scale;
 
     continued = 0;
-    arg0 = func_151ED29C((Gfx *)arg0, arg1, &blockSize);
-    if (arg7 < 0) {
+    dl = func_151ED29C((Gfx *)dl, sprite, &blockSize);
+    if (resourceOffset < 0) {
         scale = 1.0f;
-        arg7 = 0;
+        resourceOffset = 0;
     } else {
-        scale = arg6;
+        scale = heightScale;
     }
-    resource = ((Game215960Sprite *)arg1)->resource + arg7;
-    width = (u32)((Game215960Sprite *)arg1)->width * scale * D_8008FE1C;
-    height = (u32)((Game215960Sprite *)arg1)->height * arg6 * D_8008FE20;
-    dtdy = 1024.0f / (arg6 * D_8008FE20);
+    resource = ((Game215960Sprite *)sprite)->resource + resourceOffset;
+    width = (u32)((Game215960Sprite *)sprite)->width * scale * D_8008FE1C;
+    height = (u32)((Game215960Sprite *)sprite)->height * heightScale * D_8008FE20;
+    dtdy = 1024.0f / (heightScale * D_8008FE20);
     dsdx = 1024.0f / (scale * D_8008FE1C);
-    arg2 = arg2 * D_8008FE1C;
-    arg3 = arg3 * D_8008FE20;
-    arg2 -= (width * arg4) >> 1;
-    top = arg3 - ((height * arg5) >> 1);
-    for (column = 0; column < arg4; column++) {
-        arg3 = top;
-        for (row = 0; row < arg5; row++) {
+    x = x * D_8008FE1C;
+    y = y * D_8008FE20;
+    x -= (width * columns) >> 1;
+    top = y - ((height * rows) >> 1);
+    for (column = 0; column < columns; column++) {
+        y = top;
+        for (row = 0; row < rows; row++) {
             if (!continued) {
                 address = func_1510D0EC(resource, &remaining, 3, 0);
             }
             if (address != (s32)0x80000000) {
-                gDPPipeSync(arg0++);
-                gDPSetTextureImage(arg0++, ((Game215960Sprite *)arg1)->format, D_8009DEBC[((Game215960Sprite *)arg1)->size], 1, address);
-                gDPLoadBlock(arg0++, G_TX_LOADTILE, 0, 0, blockSize - 1, 0);
-                { Game215960Command *command = arg0++; command->w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(MAX((s16)(((arg2 + width) << 2)), 0), 12, 12) | _SHIFTL(MAX((s16)(((arg3 + height) << 2)), 0), 0, 12)); command->w1 = (_SHIFTL((0), 24, 3) | _SHIFTL(MAX((s16)((arg2 << 2)), 0), 12, 12) | _SHIFTL(MAX((s16)((arg3 << 2)), 0), 0, 12)); { Game215960Command *command = arg0++; command->w0 = _SHIFTL(0xE1, 24, 8); command->w1 = (u32)((_SHIFTL(((0) - (((s16)((arg2 << 2)) < 0) ? (((s16)(dsdx) < 0) ? (MAX((((s16)((arg2 << 2)) * (s16)(dsdx)) >> 7), 0)) : (MIN((((s16)((arg2 << 2)) * (s16)(dsdx)) >> 7), 0))) : 0)), 16, 16) | _SHIFTL(((0) - ((((arg3 << 2)) < 0) ? (((s16)(dtdy) < 0) ? (MAX((((s16)((arg3 << 2)) * (s16)(dtdy)) >> 7), 0)) : (MIN((((s16)((arg3 << 2)) * (s16)(dtdy)) >> 7), 0))) : 0)), 0, 16))); } { Game215960Command *command = arg0++; command->w0 = _SHIFTL(0xF1, 24, 8); command->w1 = (u32)((_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16))); } }
+                gDPPipeSync(dl++);
+                gDPSetTextureImage(dl++, ((Game215960Sprite *)sprite)->format, D_8009DEBC[((Game215960Sprite *)sprite)->size], 1, address);
+                gDPLoadBlock(dl++, G_TX_LOADTILE, 0, 0, blockSize - 1, 0);
+                { Game215960Command *command = dl++; command->w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(MAX((s16)(((x + width) << 2)), 0), 12, 12) | _SHIFTL(MAX((s16)(((y + height) << 2)), 0), 0, 12)); command->w1 = (_SHIFTL((0), 24, 3) | _SHIFTL(MAX((s16)((x << 2)), 0), 12, 12) | _SHIFTL(MAX((s16)((y << 2)), 0), 0, 12)); { Game215960Command *command = dl++; command->w0 = _SHIFTL(0xE1, 24, 8); command->w1 = (u32)((_SHIFTL(((0) - (((s16)((x << 2)) < 0) ? (((s16)(dsdx) < 0) ? (MAX((((s16)((x << 2)) * (s16)(dsdx)) >> 7), 0)) : (MIN((((s16)((x << 2)) * (s16)(dsdx)) >> 7), 0))) : 0)), 16, 16) | _SHIFTL(((0) - ((((y << 2)) < 0) ? (((s16)(dtdy) < 0) ? (MAX((((s16)((y << 2)) * (s16)(dtdy)) >> 7), 0)) : (MIN((((s16)((y << 2)) * (s16)(dtdy)) >> 7), 0))) : 0)), 0, 16))); } { Game215960Command *command = dl++; command->w0 = _SHIFTL(0xF1, 24, 8); command->w1 = (u32)((_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16))); } }
             }
-            arg3 += height;
+            y += height;
             if (remaining > 0x1000) {
                 continued = 1;
                 if (address != 0) {
-                    address += (blockSize << ((Game215960Sprite *)arg1)->size) >> 1;
+                    address += (blockSize << ((Game215960Sprite *)sprite)->size) >> 1;
                 }
-                remaining -= (blockSize << ((Game215960Sprite *)arg1)->size) >> 1;
+                remaining -= (blockSize << ((Game215960Sprite *)sprite)->size) >> 1;
             } else {
                 continued = 0;
                 resource++;
             }
         }
-        arg2 += width;
+        x += width;
     }
-    gDPPipeSync(arg0++);
-    return arg0;
+    gDPPipeSync(dl++);
+    return dl;
 }
 
 typedef struct {
@@ -886,8 +881,7 @@ typedef struct {
     void *field1C;
     void *field20;
     Game6C960Actor *actor;
-    f32 matrix0[16];
-    f32 matrix1[16];
+    f32 matrices[2][16];
 } Game1ED90CObject;
 
 s32 func_10003C40(s32, s32, s32, s32);
@@ -916,9 +910,9 @@ Game1ED90CObject *func_151ED90C(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
         func_10004074((s32)object);
         return NULL;
     }
-    matrix0 = object->matrix0;
+    matrix0 = object->matrices[0];
     func_150A7BC0(matrix0);
-    matrix1 = object->matrix1;
+    matrix1 = object->matrices[1];
     func_150A7BC0(matrix1);
     object->actor->matrix0 = matrix0;
     object->actor->matrix1 = matrix1;
@@ -973,7 +967,7 @@ void func_151EDB58(void *uiModel) {
         func_1503F7B8(*(void **)((u8 *)uiModel + 0x24));
         func_100043B4(uiModel, 4);
         displayListIndex = 0;
-        displayListCursor = uiModel;
+        displayListCursor = uiModel; // FAKE: hand-incremented walker over the copies; indexing the copies array gives fdiff 1 (measured this pass, Q1683)
         if ((s32) *(u8 *)((u8 *)uiModel + 0x14) > 0) {
             do {
                 func_100043B4(*(void **)((u8 *)displayListCursor + 4), 4);
@@ -987,54 +981,54 @@ void func_1503F4B0(void *);
 extern u8 D_507[], D_508[], D_80089470[], D_80090110[], D_80090128[], D_800E0C38[];
 extern s16 D_800E0C30;
 
-Gfx *func_151EDBDC(Gfx *arg0, Game1ED90CObject *arg1,
-                                f32 arg2, f32 arg3, f32 arg4) {
+Gfx *func_151EDBDC(Gfx *dl, Game1ED90CObject *object,
+                                f32 x, f32 y, f32 scale) {
     s32 index;
     Gfx *original;
     s32 resource;
     s32 texture;
 
-    original = arg0;
+    original = dl;
     if (D_8008FE1C != 1.0f) {
-        arg2 *= D_8008FE1C;
-        arg3 *= D_8008FE20;
-        arg4 *= D_8008FE1C;
+        x *= D_8008FE1C;
+        y *= D_8008FE20;
+        scale *= D_8008FE1C;
     }
-    func_150A7BC0((u8 *)arg1 + (drawBufferIndex << 6) + 0x28);
-    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x58) = arg2;
-    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x5C) = arg3;
-    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x60) = -100.0f;
-    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x28) = arg4;
-    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x3C) = arg4;
-    *(f32 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x50) = arg4;
-    func_1503F4B0(arg1->actor);
-    { Gfx *command = arg0++; command->words.w0 = 0xDA380003; command->words.w1 = (u32)D_80089470; }
-    { Gfx *command = arg0++; command->words.w0 = 0xDA380007; command->words.w1 = (u32)D_800E0C38; }
-    { Gfx *command = arg0++; command->words.w0 = 0xDE000000; command->words.w1 = (u32)D_80090110; }
-    { Gfx *command = arg0++; command->words.w0 = 0xFC12FE25; command->words.w1 = 0xFFFFFBFD; }
-    { Gfx *command = arg0++; command->words.w0 = 0xD9000000; command->words.w1 = 0; }
-    { Gfx *command = arg0++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x200404; }
-    { Gfx *command = arg0++; command->words.w0 = 0xFA000000; command->words.w1 = 0xFFFFFFFF; }
-    { Gfx *command = arg0++; command->words.w0 = 0xFB000000; command->words.w1 = (D_800E0C30 & 0xFF) | 0xFFFFFF00; }
-    { Gfx *command = arg0++; command->words.w0 = 0xF8000000; command->words.w1 = 0xFF; }
-    { Gfx *command = arg0++; command->words.w0 = 0xDB06000C; command->words.w1 = *(u32 *)((u8 *)arg1->actor + drawBufferIndex * 4 + 0x3E8); }
-    { Gfx *command = arg0++; command->words.w0 = 0xDB060004; command->words.w1 = (u32)arg1->field1C; }
-    if ((s32)arg1 == D_80090058) {
-        if (--arg1->flags == 0) {
-            arg1->flags = (randomU32() & 0x7F) + 15;
+    func_150A7BC0(object->matrices[drawBufferIndex]);
+    object->matrices[drawBufferIndex][12] = x;
+    object->matrices[drawBufferIndex][13] = y;
+    object->matrices[drawBufferIndex][14] = -100.0f;
+    object->matrices[drawBufferIndex][0] = scale;
+    object->matrices[drawBufferIndex][5] = scale;
+    object->matrices[drawBufferIndex][10] = scale;
+    func_1503F4B0(object->actor);
+    { Gfx *command = dl++; command->words.w0 = 0xDA380003; command->words.w1 = (u32)D_80089470; }
+    { Gfx *command = dl++; command->words.w0 = 0xDA380007; command->words.w1 = (u32)D_800E0C38; }
+    { Gfx *command = dl++; command->words.w0 = 0xDE000000; command->words.w1 = (u32)D_80090110; }
+    { Gfx *command = dl++; command->words.w0 = 0xFC12FE25; command->words.w1 = 0xFFFFFBFD; }
+    { Gfx *command = dl++; command->words.w0 = 0xD9000000; command->words.w1 = 0; }
+    { Gfx *command = dl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x200404; }
+    { Gfx *command = dl++; command->words.w0 = 0xFA000000; command->words.w1 = 0xFFFFFFFF; }
+    { Gfx *command = dl++; command->words.w0 = 0xFB000000; command->words.w1 = (D_800E0C30 & 0xFF) | 0xFFFFFF00; }
+    { Gfx *command = dl++; command->words.w0 = 0xF8000000; command->words.w1 = 0xFF; }
+    { Gfx *command = dl++; command->words.w0 = 0xDB06000C; command->words.w1 = *(u32 *)((u8 *)object->actor + drawBufferIndex * 4 + 0x3E8); }
+    { Gfx *command = dl++; command->words.w0 = 0xDB060004; command->words.w1 = (u32)object->field1C; }
+    if ((s32)object == D_80090058) {
+        if (--object->flags == 0) {
+            object->flags = (randomU32() & 0x7F) + 15;
         }
-        if (arg1->flags < 7) resource = (s32)D_507;
+        if (object->flags < 7) resource = (s32)D_507;
         else resource = (s32)D_508;
         texture = func_1510D0EC(resource, 0, 3, 0);
         if (texture == (s32)0x80000000) return original;
-        { Gfx *command = arg0++; command->words.w0 = 0xDB060018; command->words.w1 = texture; }
-        { Gfx *command = arg0++; command->words.w0 = 0xDB06001C; command->words.w1 = texture; }
+        { Gfx *command = dl++; command->words.w0 = 0xDB060018; command->words.w1 = texture; }
+        { Gfx *command = dl++; command->words.w0 = 0xDB06001C; command->words.w1 = texture; }
     }
-    for (index = 0; index < (s32)arg1->count; index++) {
-        { Gfx *command = arg0++; command->words.w0 = 0xDE000000; command->words.w1 = (u32)arg1->copies[index]; }
+    for (index = 0; index < (s32)object->count; index++) {
+        { Gfx *command = dl++; command->words.w0 = 0xDE000000; command->words.w1 = (u32)object->copies[index]; }
     }
-    { Gfx *command = arg0++; command->words.w0 = 0xDE000000; command->words.w1 = (u32)D_80090128; }
-    return arg0;
+    { Gfx *command = dl++; command->words.w0 = 0xDE000000; command->words.w1 = (u32)D_80090128; }
+    return dl;
 }
 /* The 0x1A8 owner contains two text banks and thirty 12-byte resources. */
 typedef struct {
@@ -1146,43 +1140,43 @@ extern u8 D_800E0A94;
 extern u8 D_800E0C85;
 extern s32 D_8009013C;
 
-Game215960Command *func_151EEBE8(Game215960Command *arg0, s32 arg1) {
+Game215960Command *func_151EEBE8(Game215960Command *dl, s32 entry) {
     s32 texture;
 
-    gDPPipeSync(arg0++);
-    gDPSetEnvColor(arg0++, 0xFF, 0xFF, 0xFF, D_800E0A94);
+    gDPPipeSync(dl++);
+    gDPSetEnvColor(dl++, 0xFF, 0xFF, 0xFF, D_800E0A94);
     texture = func_1510D0EC((s32)D_7FB, NULL, 3, 0);
     if (texture != (s32)0x80000000) {
-        gDPLoadTextureBlockS(arg0++, texture, G_IM_FMT_RGBA, G_IM_SIZ_16b, 48, 32, 0, G_TX_CLAMP, G_TX_MIRROR, 6, 5, G_TX_NOLOD, G_TX_NOLOD);
-        gDPSetOtherMode(arg0++, 0x2C3F, 0x504244);
-        arg0 = func_151E86E4(arg0, 0x190, 0x100, 0x250, 0x200, 0, 0, 0, 0x400, 0x400);
-        arg0 = func_151E86E4(arg0, 0x250, 0x100, 0x310, 0x200, 0, 0x5E0, 0, -0x400, 0x400);
+        gDPLoadTextureBlockS(dl++, texture, G_IM_FMT_RGBA, G_IM_SIZ_16b, 48, 32, 0, G_TX_CLAMP, G_TX_MIRROR, 6, 5, G_TX_NOLOD, G_TX_NOLOD);
+        gDPSetOtherMode(dl++, 0x2C3F, 0x504244);
+        dl = func_151E86E4(dl, 0x190, 0x100, 0x250, 0x200, 0, 0, 0, 0x400, 0x400);
+        dl = func_151E86E4(dl, 0x250, 0x100, 0x310, 0x200, 0, 0x5E0, 0, -0x400, 0x400);
     }
-    gDPPipeSync(arg0++);
+    gDPPipeSync(dl++);
     texture = func_1510D0EC((s32)D_887, NULL, 3, 0);
     if (texture != (s32)0x80000000) {
-        gDPLoadTextureBlockS(arg0++, texture, G_IM_FMT_RGBA, G_IM_SIZ_32b, 32, 32, 0, G_TX_CLAMP, G_TX_CLAMP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-        arg0 = func_151E86E4(arg0, 0x250, 0xBC, 0x290, 0xFC, 0, 0, 0, 0x400, 0x400);
-        arg0 = func_151E86E4(arg0, 0x180, 0xBC, 0x1D0, 0xFC, 0, 0x200, 0x200, 0x400, 0x400);
+        gDPLoadTextureBlockS(dl++, texture, G_IM_FMT_RGBA, G_IM_SIZ_32b, 32, 32, 0, G_TX_CLAMP, G_TX_CLAMP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
+        dl = func_151E86E4(dl, 0x250, 0xBC, 0x290, 0xFC, 0, 0, 0, 0x400, 0x400);
+        dl = func_151E86E4(dl, 0x180, 0xBC, 0x1D0, 0xFC, 0, 0x200, 0x200, 0x400, 0x400);
     }
-    if (D_800E0C85 != arg1 + 1) {
+    if (D_800E0C85 != entry + 1) {
         s32 table = 0;
         u16 *entries;
 
-        if ((u32)arg1 < func_1502B7F0(&table, 1, 0x1D) >> 1) {
+        if ((u32)entry < func_1502B7F0(&table, 1, 0x1D) >> 1) {
             entries = (u16 *)table;
-            D_8009013C = entries[arg1];
+            D_8009013C = entries[entry];
         } else {
             D_8009013C = 0;
         }
         func_10004074(table);
-        D_800E0C85 = arg1 + 1;
+        D_800E0C85 = entry + 1;
     }
     if (D_8009013C != 0) {
-        gDPPipeSync(arg0++);
-        arg0 = func_151ED430(arg0, &D_8009013C, 0x94, 0x60, 1, 2, 1.0f, 0);
+        gDPPipeSync(dl++);
+        dl = func_151ED430(dl, &D_8009013C, 0x94, 0x60, 1, 2, 1.0f, 0);
     }
-    return arg0;
+    return dl;
 }
 extern s32 D_800E9D00;
 
