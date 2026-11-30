@@ -6,14 +6,26 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_recovered_pointer_helper_groups_continued.md
  */
 
-void func_15164F0C(u8, s32, void *, u8, s32);
+/* The 8-byte descriptor func_151D8868 takes (game_205C90.c Game205C90Descriptor). */
+typedef struct Game129EE0Descriptor {
+    u8 flags;
+    u8 pad1;
+    s16 timer;
+    u8 level;
+    u8 playerMask;
+    s8 updateIndex;
+    u8 pad7;
+} Game129EE0Descriptor;
+
+void func_15164F0C(u8, u8, void *, u8, s32);
 void func_150FCBC0(u8);
-void *func_151D8868(s8 *, s32, u8, s32);
+void *func_151D8868(Game129EE0Descriptor *, s32, u8, s32);
 extern u8 D_1000EC24[];
 extern s32 maxPlayerIndex;
 
 void func_150FCA30(void) {
-    s8 spawn[11];
+    s32 pad;
+    Game129EE0Descriptor spawn;
     s32 index;
 
     func_150FCBC0(0);
@@ -28,21 +40,21 @@ void func_150FCA30(void) {
     index = 0;
     if (maxPlayerIndex + 1 > 0) {
         do {
-            func_15164F0C(4, (u8)index, 0, 0xFF, 1);
+            func_15164F0C(4, index, 0, 0xFF, 1);
             index++;
         } while (maxPlayerIndex >= index);
     }
-    spawn[0] = 1;
-    *(s16 *)&spawn[2] = 0x64;
-    spawn[5] = 0xF;
-    spawn[4] = 8;
-    spawn[6] = -1;
-    func_151D8868((s8 *)spawn, 0, 0xFF, 0);
+    spawn.flags = 1;
+    spawn.timer = 0x64;
+    spawn.playerMask = 0xF;
+    spawn.level = 8;
+    spawn.updateIndex = -1;
+    func_151D8868(&spawn, 0, 0xFF, 0);
 }
 f32 randomUnitFloat(void);
 void func_1514FCE8(s16 *, u8, s32);
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
-extern void *D_800D9AA0;
+extern void *D_800D9AA0[];
 extern s16 D_800A1EE0[][2];
 extern f32 D_800A1F14, D_800A1F18, D_800A1F1C, D_800A1F20;
 extern f32 D_800A1F24, D_800A1F28;
@@ -72,7 +84,7 @@ void func_150FCBC0(u8 arg0) {
     s16 *region;
 
     if (arg0 < 3) {
-        region = ((s16 **)&D_800D9AA0)[arg0];
+        region = D_800D9AA0[arg0];
         if (region != 0) {
             position.value0 = (f32)region[0];
             position.value1 = (f32)region[4] * 0.5f + (f32)region[1];
@@ -111,7 +123,7 @@ void func_150FCBC0(u8 arg0) {
                     particle.position.value0 += (f32)region[0];
                     particle.position.value2 += (f32)region[2];
                     particle.position.value1 = (f32)region[1] + (f32)region[4] * randomUnitFloat();
-                    func_1514FCE8((s16 *)&particle, 0xFF, 1);
+                    func_1514FCE8(&particle.angle, 0xFF, 1);
                     count--;
                 } while (count > 0);
             }
@@ -123,15 +135,15 @@ extern f32 D_800A1F2C;
 
 f32 func_150FCF1C(void *arg0) {
     s16 *source;
-    Game129EE0Values sp20;
+    Game129EE0Values position;
 
-    source = (s16 *)D_800D9AA0;
+    source = D_800D9AA0[0];
 
     if (source == 0) {
         return 1.0f;
     }
-    sp20.value0 = (f32)source[0];
-    sp20.value1 = (f32)source[1];
-    sp20.value2 = (f32)source[2];
-    return func_15165BB0(arg0, &sp20, 2007.0f, 9005.0f, D_800A1F2C);
+    position.value0 = (f32)source[0];
+    position.value1 = (f32)source[1];
+    position.value2 = (f32)source[2];
+    return func_15165BB0(arg0, &position, 2007.0f, 9005.0f, D_800A1F2C);
 }

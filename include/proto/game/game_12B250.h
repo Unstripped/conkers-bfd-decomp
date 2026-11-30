@@ -13,7 +13,7 @@ void func_150FDF38(void *, u8, s32, Vec3f *, Vec3f *);
 void func_150FE0B8(u8 *, Vec3f *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150FE248
-void func_150FE248(s32, s32, s32);
+void func_150FE248(void *, s32, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_150FE288
 void func_150FE288(void *);

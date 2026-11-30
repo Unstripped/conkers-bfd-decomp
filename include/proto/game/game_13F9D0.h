@@ -14,6 +14,9 @@ void func_15112520(struct D2B3Head *);
 #ifndef PROTO_SKIP_func_15113180
 void func_15113180(void);
 #endif
+#ifndef PROTO_SKIP_func_15113218
+void func_15113218(void);
+#endif
 #ifndef PROTO_SKIP_func_151135C4
 struct Game13F9D0Command *func_151135C4(struct Game13F9D0Command *, s32, s16);
 #endif

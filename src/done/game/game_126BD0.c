@@ -23,9 +23,9 @@ void func_150F9720(u8 arg0) {
 
     message.value = 0;
     message.selector = D_800A1C40[arg0].first;
-    func_151494E0((void *)(s32)&message, 0x42);
+    func_151494E0((void *)(s32)&message, 0x42); // FAKE: integer round-trip makes &message a CSE value: a0 = sp+0x20 saved to 0x18(sp) and reloaded at 0x44 instead of rematerialised
     message.selector = D_800A1C40[arg0].second;
-    func_151494E0((void *)(s32)&message, 0x42);
+    func_151494E0((void *)(s32)&message, 0x42); // FAKE: integer round-trip makes &message a CSE value: a0 = sp+0x20 saved to 0x18(sp) and reloaded at 0x44 instead of rematerialised
 }
 void func_150F9788(u8 *arg0) {
 
@@ -40,30 +40,30 @@ void func_150F97C0(void *arg0) {
     func_150F9788(arg0);
     func_15149368(arg0);
 }
-void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
-void matrixTransformOffsets(s32 *, s32 *, s32, s32);
+void *func_15102B38(void *, u8, Vec3f *, Vec3f *, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 f32 randomUnitFloat(void);
 extern u8 D_80088B50;
-extern s32 D_800A1C48;
-extern s32 D_800A1C54;
+extern Vec3f D_800A1C48;
+extern Vec3f D_800A1C54;
 
 void func_150F97EC(void *arg0, u8 arg1, s32 arg2) {
-    s32 position[3];
+    f32 position[3];
     s32 matrix;
     f32 dimensions[2];
-    s32 *source;
-    s32 *target;
+    f32 *source;
+    f32 *target;
 
     if (*(s32 *)((u8 *)arg0 + 0x1D4) == 0) {
         return;
     }
-    source = &D_800A1C48;
+    source = &D_800A1C48.x;
     target = position;
     matrix = *(s32 *)((u8 *)arg0 + 0x1D4) + (D_80088B50 << 6);
-    matrixTransformOffsets((s32 *)&source, (s32 *)&target, matrix, 1);
+    matrixTransformOffsets(&source, &target, matrix, 1);
     dimensions[1] = (randomUnitFloat() * 1) + 2.0f;
     dimensions[0] = (randomUnitFloat() * 14.0f) + 28.0f;
-    func_15102B38((s32)arg0, D_80088B50, (s32)&D_800A1C48, (s32)&D_800A1C54,
+    func_15102B38(arg0, D_80088B50, &D_800A1C48, &D_800A1C54,
                    dimensions, (randomU32() % 3U) + 4,
                    (randomU32() % 156U) + 0x64,
                    (randomUnitFloat() * 300.0f) + 400.0f,

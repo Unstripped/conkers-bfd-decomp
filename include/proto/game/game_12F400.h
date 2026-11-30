@@ -2,10 +2,11 @@
 #ifndef PROTO_GAME_GAME_12F400_H
 #define PROTO_GAME_GAME_12F400_H
 #include "types.h"
+struct Game12F400Quad;
 struct Game12F400State;
 struct Game12F400WideState;
 #ifndef PROTO_SKIP_func_15101F50
-void *func_15101F50(u8 *, s32);
+void *func_15101F50(struct Game12F400Quad *, s16);
 #endif
 #ifndef PROTO_SKIP_func_151022AC
 s32 func_151022AC(u8 *);

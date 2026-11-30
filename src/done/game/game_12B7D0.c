@@ -13,79 +13,73 @@ extern f32 D_800A1FEC;
 
 s32 func_150FE320(void *arg0, u8 arg1, s32 arg2) {
     u32 random;
-    struct {
-        f32 sp78;
-        f32 sp7C;
-        s32 unused80;
-        Vec3f sp84;
-        Vec3f sp90;
-        Vec3f sp9C;
-        Vec3f spA8;
-    } locals;
+    Vec3f up;
+    Vec3f origin;
+    Vec3f position;
+    Vec3f forward;
+    s32 pad;
+    f32 speed;
+    f32 size;
 
     if (arg0 == 0) {
         return 0;
     }
-    actorGetFacingBasis(arg0, &locals.sp84, &locals.spA8, 0, 0.0f);
-    func_150FE49C(arg0, arg1, arg2, &locals.sp9C, &locals.sp90);
-    locals.sp78 = randomUnitFloat();
-    locals.sp7C = randomUnitFloat();
+    actorGetFacingBasis(arg0, &forward, &up, 0, 0.0f);
+    func_150FE49C(arg0, arg1, arg2, &origin, &position);
+    size = randomUnitFloat();
+    speed = randomUnitFloat();
     random = randomU32();
-    return func_151C229C(&locals.sp90, &locals.sp84, 0, 0, 0, 0, 300.0f, D_800A1FEC,
-                          (locals.sp78 * 10.0f) + 25.0f, (locals.sp7C * 200.0f) + 600.0f,
+    return func_151C229C(&position, &forward, 0, 0, 0, 0, 300.0f, D_800A1FEC,
+                          (size * 10.0f) + 25.0f, (speed * 200.0f) + 600.0f,
                           50.0f, (random % 56U) + 0xC8, arg0,
                           1, 1, 0, 0xFF, 1, 1, 0, 0x23, 0.0f, 0xFF, -1,
                           0, arg1, arg2);
 }
 
-void matrixTransformOffsets(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 void func_151D3E6C(void *, void *, void *, s32);
 void func_150FE604(void *, Vec3f *, u8, s32);
 void func_150FE7D4(void *);
-extern s32 D_800A1FC8;
-extern s32 D_800A1FD4;
+extern Vec3f D_800A1FC8;
+extern Vec3f D_800A1FD4;
 extern u8 D_80088B94;
 
 void func_150FE49C(void *arg0, u8 arg1, s32 arg2,
                    Vec3f *arg3, Vec3f *arg4) {
-    struct {
-        Vec3f *input_ptr;
-        Vec3f *output_ptr;
-        void *source_ptr;
-        void *target_ptr;
-        Vec3f output;
-        Vec3f input;
-    } locals;
+    Vec3f input;
+    Vec3f output;
+    f32 *sources[2];
+    f32 *targets[2];
 
     if (arg0 == 0) {
         return;
     }
     if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) {
-        locals.source_ptr = &D_800A1FC8;
-        locals.target_ptr = &D_800A1FD4;
-        locals.input_ptr = &locals.input;
-        locals.output_ptr = &locals.output;
-        matrixTransformOffsets((s32 *)&locals.source_ptr, (s32 *)&locals.input_ptr,
+        sources[0] = &D_800A1FC8.x;
+        sources[1] = &D_800A1FD4.x;
+        targets[0] = &input.x;
+        targets[1] = &output.x;
+        matrixTransformOffsets(sources, targets,
                       *(s32 *)((u8 *)arg0 + 0x1D4) + (D_80088B94 << 6), 2);
     } else {
-        locals.input.x = *(f32 *)((u8 *)arg0 + 0x14);
-        locals.input.y = *(f32 *)((u8 *)arg0 + 0x18) + 70.0f;
-        locals.input.z = *(f32 *)((u8 *)arg0 + 0x1C);
-        locals.output = locals.input;
+        input.x = *(f32 *)((u8 *)arg0 + 0x14);
+        input.y = *(f32 *)((u8 *)arg0 + 0x18) + 70.0f;
+        input.z = *(f32 *)((u8 *)arg0 + 0x1C);
+        output = input;
     }
-    func_151D3E6C(arg0, &locals.input, &locals.output, 0x23);
-    func_151D3F14(&locals.input, arg1, arg2);
-    func_150FE604(arg0, &locals.input, arg1, arg2);
+    func_151D3E6C(arg0, &input, &output, 0x23);
+    func_151D3F14(&input, arg1, arg2);
+    func_150FE604(arg0, &input, arg1, arg2);
     func_150FE7D4(arg0);
     if (arg3 != 0) {
-        *arg3 = locals.input;
+        *arg3 = input;
     }
     if (arg4 != 0) {
-        *arg4 = locals.output;
+        *arg4 = output;
     }
 }
-void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
-extern s32 D_800A1FE0;
+void *func_15102B38(void *, u8, Vec3f *, Vec3f *, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
+extern Vec3f D_800A1FE0;
 
 void func_150FE604(void *arg0, Vec3f *arg1, u8 arg2, s32 arg3) {
     f32 values[2];
@@ -95,9 +89,7 @@ void func_150FE604(void *arg0, Vec3f *arg1, u8 arg2, s32 arg3) {
     u32 random0;
 
     if ((*(s32 *)((u8 *)arg0 + 0x1D4) != 0) && ((((u8 *)arg0)[0x74] & 0xF) != 0xF)) {
-        f32 factor = 2.0f;
-
-        values[1] = (randomUnitFloat() * factor) + 3.7099998f;
+        values[1] = (randomUnitFloat() * 2) + 3.7099998f;
         values[0] = (randomUnitFloat() * 15.0f) + 35.0f;
         object = *(u8 **)((u8 *)arg0 + 0x31C);
         if ((object != 0) && (object[0x197] != 0) &&
@@ -108,39 +100,41 @@ void func_150FE604(void *arg0, Vec3f *arg1, u8 arg2, s32 arg3) {
         }
         random0 = randomU32();
         random1 = randomU32();
-        func_15102B38((s32)arg0, D_80088B94, (s32)&D_800A1FC8,
-                       (s32)&D_800A1FE0, values,
+        func_15102B38(arg0, D_80088B94, &D_800A1FC8,
+                       &D_800A1FE0, values,
                        (random0 % 3U) + 4, (random1 % 56U) + 0xC8,
                        (randomUnitFloat() * 301.0f) + 500.0f,
                        (s32)arg1, mask, 0, -1, arg2, arg3);
     }
 }
 void func_151D3E04(void *, f32 *, f32 *, u8, f32);
-extern u8 D_80088B94;
-extern s32 D_800A1FC8;
 
-void func_150FE794(s32 arg0, s32 arg1, s32 arg2) {
-    func_151D3E04((void *) arg0, (f32 *) arg2, (f32 *) &D_800A1FC8, D_80088B94, 0.0f);
+void func_150FE794(void *arg0, s32 arg1, f32 *arg2) {
+    func_151D3E04(arg0, arg2, &D_800A1FC8.x, D_80088B94, 0.0f);
 }
-void *func_151D8868(s8 *, s32, u8, s32);
+/* The 8-byte descriptor func_151D8868 takes (game_205C90.c Game205C90Descriptor). */
+typedef struct Game12B7D0Descriptor {
+    u8 flags;
+    u8 pad1;
+    s16 timer;
+    u8 level;
+    u8 playerMask;
+    s8 updateIndex;
+    u8 pad7;
+} Game12B7D0Descriptor;
+
+void *func_151D8868(Game12B7D0Descriptor *, s32, u8, s32);
 
 void func_150FE7D4(void *arg0) {
-    struct {
-        s8 field_0;
-        s8 pad1;
-        s16 field_2;
-        s8 field_4;
-        s8 field_5;
-        s8 field_6;
-    } sp18;
+    Game12B7D0Descriptor descriptor;
 
     if (*(void **)((u8 *)arg0 + 0x318) != 0) {
-        sp18.field_0 = 1;
-        sp18.field_2 = (s16) ((randomU32(arg0) % 13U) + 0x14);
-        sp18.field_5 = (s8) (1 << *(u8 *)((u8 *)*(void **)((u8 *)arg0 + 0x318) + 0x23D));
-        randomU32(arg0);
-        sp18.field_4 = 8;
-        sp18.field_6 = -1;
-        func_151D8868(&sp18.field_0, 0, 0xFF, 1);
+        descriptor.flags = 1;
+        descriptor.timer = (randomU32() % 13U) + 0x14;
+        descriptor.playerMask = 1 << *(u8 *)((u8 *)*(void **)((u8 *)arg0 + 0x318) + 0x23D);
+        randomU32();
+        descriptor.level = 8;
+        descriptor.updateIndex = -1;
+        func_151D8868(&descriptor, 0, 0xFF, 1);
     }
 }

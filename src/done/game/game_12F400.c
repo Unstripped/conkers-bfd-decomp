@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include <PR/mbi.h>
 
 /*
  * Reviewed source unit: src/game/game_12F400.c
@@ -8,64 +9,72 @@
 
 void *func_10022EC0(void *, const void *, u32);
 s32 func_15144E80(void *, void *, void *, void *);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void func_151D5D60(void **, s16, s32, void **, u8 *);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 
-void *func_15101F50(u8 *arg0, s32 arg1) {
-    u8 *source;
-    void *vertices;
-    void *result;
+/* A ground quad rebuilt into its double-buffered vertices from a source triangle. */
+typedef struct Game12F400Quad {
+    u8 pad0[0x2C];
+    f32 halfWidth;
+    f32 halfLength;
+    f32 position[3];
+    u8 pad40[0x80];
+    Vtx_t vertexTemplate[4];
+    void *buffers[4];
+    u8 flags;
+    u8 pad111;
+    s16 triangle[3][3];
+} Game12F400Quad;
+
+void *func_15101F50(Game12F400Quad *arg0, s16 arg1) {
+    s32 pad;
+    Vtx_t *vertices;
+    Vtx_t *result;
     f32 first[3];
     f32 second[3];
     u8 fresh;
-    u8 *slot;
 
-    func_151D5D60(arg0 + 0x100, ((s16 *)&arg1)[1], 0x40, &vertices, &fresh);
+    func_151D5D60(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {
-            slot = arg0;
-            slot += ((s16 *)&arg1)[1] * 4;
-            source = arg0 + 0xC0;
-            func_10022EC0(*(void **)(slot + 0x100), source, 0x40U);
-            func_10022EC0(*(u8 **)(slot + 0x100) + 0x40, source, 0x40U);
+            func_10022EC0(arg0->buffers[arg1], arg0->vertexTemplate, 0x40U);
+            func_10022EC0((u8 *)arg0->buffers[arg1] + 0x40, arg0->vertexTemplate, 0x40U);
         }
     } else {
         return NULL;
     }
-    {
-        if (!(arg0[0x110] & 1)) {
-            return NULL;
-        }
-        if (func_15144E80(arg0 + 0x112, first, second, NULL) == 0) {
-            return NULL;
-        }
-        vec3Normalize(first, first, NULL, NULL);
-        vec3Normalize(second, second, NULL, NULL);
-        first[0] *= *(f32 *)(arg0 + 0x2C);
-        first[1] *= *(f32 *)(arg0 + 0x2C);
-        first[2] *= *(f32 *)(arg0 + 0x2C);
-        second[0] *= *(f32 *)(arg0 + 0x30);
-        second[1] *= *(f32 *)(arg0 + 0x30);
-        second[2] *= *(f32 *)(arg0 + 0x30);
-        ((s16 *)vertices)[0] = (s32)(second[0] + (*(f32 *)(arg0 + 0x34) - first[0]));
-        ((s16 *)vertices)[1] = (s32)(second[1] + (*(f32 *)(arg0 + 0x38) - first[1]));
-        ((s16 *)vertices)[2] = (s32)(second[2] + (*(f32 *)(arg0 + 0x3C) - first[2]));
-        ((s16 *)vertices)[3] = 0;
-        ((s16 *)vertices)[8] = (s32)(second[0] + (first[0] + *(f32 *)(arg0 + 0x34)));
-        ((s16 *)vertices)[9] = (s32)(second[1] + (first[1] + *(f32 *)(arg0 + 0x38)));
-        ((s16 *)vertices)[10] = (s32)(second[2] + (first[2] + *(f32 *)(arg0 + 0x3C)));
-        ((s16 *)vertices)[11] = 0;
-        ((s16 *)vertices)[16] = (s32)((*(f32 *)(arg0 + 0x34) + first[0]) - second[0]);
-        ((s16 *)vertices)[17] = (s32)((*(f32 *)(arg0 + 0x38) + first[1]) - second[1]);
-        ((s16 *)vertices)[18] = (s32)((*(f32 *)(arg0 + 0x3C) + first[2]) - second[2]);
-        ((s16 *)vertices)[19] = 0;
-        ((s16 *)vertices)[24] = (s32)((*(f32 *)(arg0 + 0x34) - first[0]) - second[0]);
-        ((s16 *)vertices)[25] = (s32)((*(f32 *)(arg0 + 0x38) - first[1]) - second[1]);
-        ((s16 *)vertices)[26] = (s32)((*(f32 *)(arg0 + 0x3C) - first[2]) - second[2]);
-        ((s16 *)vertices)[27] = 0;
-        return result;
+    if (!(arg0->flags & 1)) {
+        return NULL;
     }
+    if (func_15144E80(arg0->triangle, first, second, NULL) == 0) {
+        return NULL;
+    }
+    vec3Normalize(first, first, NULL, NULL);
+    vec3Normalize(second, second, NULL, NULL);
+    first[0] *= arg0->halfWidth;
+    first[1] *= arg0->halfWidth;
+    first[2] *= arg0->halfWidth;
+    second[0] *= arg0->halfLength;
+    second[1] *= arg0->halfLength;
+    second[2] *= arg0->halfLength;
+    vertices[0].ob[0] = (s32)(second[0] + (arg0->position[0] - first[0]));
+    vertices[0].ob[1] = (s32)(second[1] + (arg0->position[1] - first[1]));
+    vertices[0].ob[2] = (s32)(second[2] + (arg0->position[2] - first[2]));
+    vertices[0].flag = 0;
+    vertices[1].ob[0] = (s32)(second[0] + (first[0] + arg0->position[0]));
+    vertices[1].ob[1] = (s32)(second[1] + (first[1] + arg0->position[1]));
+    vertices[1].ob[2] = (s32)(second[2] + (first[2] + arg0->position[2]));
+    vertices[1].flag = 0;
+    vertices[2].ob[0] = (s32)((arg0->position[0] + first[0]) - second[0]);
+    vertices[2].ob[1] = (s32)((arg0->position[1] + first[1]) - second[1]);
+    vertices[2].ob[2] = (s32)((arg0->position[2] + first[2]) - second[2]);
+    vertices[2].flag = 0;
+    vertices[3].ob[0] = (s32)((arg0->position[0] - first[0]) - second[0]);
+    vertices[3].ob[1] = (s32)((arg0->position[1] - first[1]) - second[1]);
+    vertices[3].ob[2] = (s32)((arg0->position[2] - first[2]) - second[2]);
+    vertices[3].flag = 0;
+    return result;
 }
 typedef struct Game12F400Animation {
     u8 pad0[0x24];
@@ -208,7 +217,7 @@ s32 func_151026BC(Game12F400Object *arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4, s
     }
     offset = arg2 * 0xC;
     return func_15100600(arg0, D_800A21A0 + offset, D_800A21F4 + offset, D_800A2248[arg2],
-                         arg1, var_v1, var_t0, 0, 20.0f, (f32) 20, 4.0f, D_800A233C,
+                         arg1, var_v1, var_t0, 0, 20.0f, 20, 4.0f, D_800A233C,
                          arg3, arg4, arg5);
 }
 void func_151403A8();
@@ -233,11 +242,15 @@ typedef struct Game12F400LinkedState {
     Game12F400DeepState *deep;
 } Game12F400LinkedState;
 
+typedef struct Game12F400Link {
+    Game12F400LinkedState *linked;
+    u8 pad4[0x1E];
+    u8 selector;
+} Game12F400Link;
+
 typedef struct Game12F400ControlState {
     u8 pad0[0x110];
-    Game12F400LinkedState *linked;
-    u8 pad114[0x1E];
-    u8 selector;
+    Game12F400Link link;
 } Game12F400ControlState;
 
 typedef struct Game12F400State {
@@ -247,13 +260,13 @@ typedef struct Game12F400State {
 } Game12F400State;
 
 s32 func_1510281C(Game12F400State *arg0, s16 arg1) {
-    Game12F400LinkedState **temp_v0;
-    Game12F400LinkedState *temp_v1;
+    Game12F400Link *link;
+    Game12F400LinkedState *linked;
 
-    temp_v0 = (Game12F400LinkedState **)((u8 (*)[1])arg0->control)[0x110];
-    if (arg1 == *(u8 *)((u8 *)temp_v0 + 0x22)) {
-        temp_v1 = *temp_v0;
-        if ((temp_v1 == 0) || (temp_v1->deep->active != 0)) {
+    link = &arg0->control->link;
+    if (arg1 == link->selector) {
+        linked = link->linked;
+        if ((linked == 0) || (linked->deep->active != 0)) {
             return 0;
         }
     }
@@ -276,13 +289,13 @@ typedef struct Game12F400WideState {
 } Game12F400WideState;
 
 s32 func_151028AC(Game12F400WideState *arg0, s16 arg1) {
-    Game12F400LinkedState **temp_v0;
-    Game12F400LinkedState *temp_v1;
+    Game12F400Link *link;
+    Game12F400LinkedState *linked;
 
-    temp_v0 = (Game12F400LinkedState **)((u8 (*)[1])arg0->control)[0x110];
-    if (arg1 == *(u8 *)((u8 *)temp_v0 + 0x22)) {
-        temp_v1 = *temp_v0;
-        if ((temp_v1 == 0) || (temp_v1->deep->active != 0)) {
+    link = &arg0->control->link;
+    if (arg1 == link->selector) {
+        linked = link->linked;
+        if ((linked == 0) || (linked->deep->active != 0)) {
             return 0;
         }
     }
