@@ -16,23 +16,23 @@ s32 func_1517B7A8(void *, void *, s32 *, s32);
 #ifndef PROTO_SKIP_func_1517B7F8
 s32 func_1517B7F8(void *, void *, s32 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1517B89C
-void func_1517B89C(s32, s32);
+#ifndef PROTO_SKIP_recordTableSort
+void recordTableSort(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1517CFC4
 void func_1517CFC4(void);
 #endif
-#ifndef PROTO_SKIP_func_1517D074
-s32 func_1517D074(Gfx *, s16, s16, s16, f32, s32, s32, u8, u8, s32);
+#ifndef PROTO_SKIP_billboardQuadDraw
+s32 billboardQuadDraw(Gfx *, s16, s16, s16, f32, s32, s32, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_1517D578
-void func_1517D578(s16, s16, s16, f32, s32, s32, u8);
+#ifndef PROTO_SKIP_billboardQueuePush
+void billboardQueuePush(s16, s16, s16, f32, s32, s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_1517D5FC
-void func_1517D5FC(s16, s16, s16, s32, s32, s32);
+#ifndef PROTO_SKIP_billboardQueuePushForCamera
+void billboardQueuePushForCamera(s16, s16, s16, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1517D690
-s32 func_1517D690(s32, s32);
+#ifndef PROTO_SKIP_billboardQueueFlush
+s32 billboardQueueFlush(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1517DE5C
 void func_1517DE5C(void);

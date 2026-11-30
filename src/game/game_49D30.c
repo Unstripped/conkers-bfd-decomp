@@ -458,9 +458,9 @@ void func_1501DAAC(s32 set) {
             if ((event != NULL) && ((best == -1) || (result < best))) {
                 best = result;
                 if (((Game49D30ColorEvent *)event)->mode == 1) {
-                    func_1517EE40(D_80084110[((Game49D30ColorEvent *)event)->color * 3], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 1], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 2], 0, 1, 0);
+                    screenFadeStart(D_80084110[((Game49D30ColorEvent *)event)->color * 3], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 1], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 2], 0, 1, 0);
                 } else {
-                    func_1517EE40(D_80084110[((Game49D30ColorEvent *)event)->color * 3], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 1], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 2], 0, 0, 0);
+                    screenFadeStart(D_80084110[((Game49D30ColorEvent *)event)->color * 3], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 1], D_80084110[((Game49D30ColorEvent *)event)->color * 3 + 2], 0, 0, 0);
                 }
             }
         }
@@ -535,7 +535,7 @@ void cutsceneSkip(s32 set) {
         } while ((retryAgain != 0) && (D_800C35C4 == 0));
     }
     if ((D_800C35A9 == 0) && (D_800C3C8A != 1) && (D_800C3C8D == 0)) {
-        func_1517EE40(0, 0, 0, 0x1E, 0, 0);
+        screenFadeStart(0, 0, 0, 0x1E, 0, 0);
     }
     end = (cursor = actors, &D_800D121C);
     do {
@@ -610,7 +610,7 @@ void cutsceneUpdateSkip(s32 set) {
         }
         D_800C3C88 = 1;
         D_800C3C89 = 0x1E;
-        func_1517EE40(0, 0, 0, 0x1E, 1, 0);
+        screenFadeStart(0, 0, 0, 0x1E, 1, 0);
         func_1000E17C();
         if ((func_151F2CDC() == 1) || (func_151F2CDC() == 2)) {
             func_151F2D6C(0, 0x2B02);
@@ -824,7 +824,7 @@ void func_1501E81C(s32 arg0, s32 arg1) {
             return;
         }
         if (D_800C3C8B != 0) {
-            func_1517EE40(0, 0, 0, 0x1E, 0, 0);
+            screenFadeStart(0, 0, 0, 0x1E, 0, 0);
         }
         D_8008FD84 = 0;
         D_800C3670 = 0;

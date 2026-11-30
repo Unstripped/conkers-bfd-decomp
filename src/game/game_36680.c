@@ -941,25 +941,25 @@ void func_1500BC7C(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex,
     }
     slotFrameCount[slot] = 0x21;
 }
-extern s32 D_800DDD0C;
-extern s32 D_800DDD10[];
+extern s32 billboardQuadLimit;
+extern s32 billboardVertexBuffers[];
 
 void func_1500BE40(s32 unused) {
-    D_800DDD10[0] = 0;
-    D_800DDD10[1] = 0;
-    D_800DDD0C = 0x6E;
+    billboardVertexBuffers[0] = 0;
+    billboardVertexBuffers[1] = 0;
+    billboardQuadLimit = 0x6E;
 }
 /* Call context: func_1500BE40: unique active project prototype */
-extern s8 D_8008CEB0;
+extern s8 billboardQueueCount;
 extern s32 D_800DDC00;
 extern s32 D_800DDC04;
 extern s32 D_800DDC08;
-extern s8 D_800DDD1C;
+extern s8 billboardAnimationTimer;
 extern s32 D_800DDD20;
 
 void func_1500BE68(void) {
-    D_800DDD1C = 0;
-    D_8008CEB0 = 0;
+    billboardAnimationTimer = 0;
+    billboardQueueCount = 0;
     D_800DDC04 = D_800DDC00 = D_800DDC08 = 0;
     D_800DDD20 = 0;
     func_1500BE40(0);
@@ -976,9 +976,9 @@ typedef struct {
 
 void func_1500AD84(s32, s32, s32);
 void func_1510F800(s32);
-void func_1517B89C(s32, s32);
+void recordTableSort(s32, s32);
 extern u8 D_80038080;
-extern s32 D_8008CEB4;
+extern s32 recordSortAxis;
 extern Game36680Creator recordCreators[];
 extern Game36680CreationChoice recordCreationChoices[][8];
 extern s16 **D_800DBE3C;
@@ -1022,8 +1022,8 @@ void func_1500BEC0(void) {
         for (i = 0; i < D_800DDD20; i++) {
             recordTable[i].padB = 0;
         }
-        D_8008CEB4 = 0;
-        func_1517B89C(0, D_800DDD20 - 1);
+        recordSortAxis = 0;
+        recordTableSort(0, D_800DDD20 - 1);
         for (i = 0, phase = D_800DDC90; i != 60; i++, phase++) {
             resource = i >> 2;
             frames = &slotFrameCount[resource];

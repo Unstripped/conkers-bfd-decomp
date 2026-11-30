@@ -56,7 +56,7 @@ void func_1507CD0C(void *);
 void func_1507D4F8(s32);
 void func_1507E1D0(void *, f32 *, f32 *, f32 *);
 s32 func_150859AC(s32, s32);
-void func_1517F814(s32, f32, f32, f32, s32);
+void screenProjectPoint(s32, f32, f32, f32, s32);
 extern s8 playerActorCount;
 extern u16 D_8008FDBC;
 extern s32 maxPlayerIndex;
@@ -93,12 +93,12 @@ void func_1507C8FC(void) {
                     player->status->timer = 60;
                 }
                 if (player->status->state == 11) {
-                    func_1517EE40(0, 0, 0, 15, 1, i);
+                    screenFadeStart(0, 0, 0, 15, 1, i);
                     player->status->state = 12;
                     continue;
                 }
                 if (player->status->state == 12) {
-                    if (func_1517EFAC(i) != 0) {
+                    if (screenFadeIsOpaque(i) != 0) {
                         func_1507D4F8(i);
                     }
                     continue;
@@ -126,7 +126,7 @@ void func_1507C8FC(void) {
                     player->status->finished = 0;
                 }
                 func_1507E1D0(player, &x, &y, &z);
-                func_1517F814(0, x, y, z, i);
+                screenProjectPoint(0, x, y, z, i);
                 if (player->status->finished != 0 && player->status->state == 5) {
                     player->status->state = 6;
                 }
@@ -465,8 +465,8 @@ void func_1507D1D8(GameA9D90Object *arg0) {
     if (maxPlayerIndex >= slot) {
         func_150054C4(slot * 0x9A0 + cameras, slot, D_800BE9F2, (s8)player);
         func_15181DC8(slot);
-        func_1517EE40(0, 0, 0, 0, 1, slot);
-        func_1517EE40(0, 0, 0, 0x1E, 0, slot);
+        screenFadeStart(0, 0, 0, 0, 1, slot);
+        screenFadeStart(0, 0, 0, 0x1E, 0, slot);
     } else {
         func_15085430(arg0, (s8)player, 0);
     }
@@ -755,7 +755,7 @@ GameA9D90Command *func_1507DB6C(GameA9D90Command *arg0, s32 arg1) {
         } else {
             D_800D18A2 &= ~(1 << arg1);
             func_15181DC8(arg1);
-            func_1517EE40(0, 0, 0, 120, 0, arg1);
+            screenFadeStart(0, 0, 0, 120, 0, arg1);
             return arg0;
         }
     } else {

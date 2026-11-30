@@ -29,7 +29,7 @@ extern ColourFramebufferEffect *effectTraversalNext[];
 extern s8 effectTraversalDepth;
 extern u8 D_800C35EA;
 extern void (*D_8008B0D8[])(ColourFramebufferEffect *, s32);
-s32 func_1517EF00(s32);
+s32 screenFadeAlpha(s32);
 s32 func_15181CC8(s32);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1515FDA0 CURRENT (5566) */
@@ -62,7 +62,7 @@ void func_1515FDA0(s32 arg0) {
                     if ((flags & 2) && D_800C35EA == 1) {
                         enabled = 0;
                     }
-                    if ((flags & 8) && (func_15181CC8(0) == 0 || func_1517EF00(0) != 0)) {
+                    if ((flags & 8) && (func_15181CC8(0) == 0 || screenFadeAlpha(0) != 0)) {
                         enabled = 0;
                     }
                     if (enabled != 0) {

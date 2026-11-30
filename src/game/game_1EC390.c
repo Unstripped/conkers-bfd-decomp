@@ -435,7 +435,7 @@ typedef struct Game1EC390Animation {
     u8 flags;
 } Game1EC390Animation;
 
-s32 func_1517EF00(s32);
+s32 screenFadeAlpha(s32);
 s32 func_15181CC8(s32);
 extern f32 D_800AA918, D_800AA91C, D_800AA920;
 extern f32 D_800AA924, D_800AA928, D_800AA92C;
@@ -454,7 +454,7 @@ void func_151BF81C(void *arg0) {
     if (!(animation->flags & 1)) {
         if (D_800C35EA == 1) return;
         if (func_15181CC8(0) == 0) return;
-        if (func_1517EF00(0) != 0 || D_800BE9B4 != 0) return;
+        if (screenFadeAlpha(0) != 0 || D_800BE9B4 != 0) return;
         animation->flags |= 1;
     }
     if (animation->timer < D_800AA918) {

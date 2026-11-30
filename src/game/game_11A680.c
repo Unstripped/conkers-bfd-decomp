@@ -172,7 +172,7 @@ void func_150ED638(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150ED748.s")
 void func_151254F4(void *, s32);
-void func_1517F488(s32, s32, s32, s32, s32, s32);
+void screenTintStart(s32, s32, s32, s32, s32, s32);
 extern u8 D_800BE748[];
 
 void func_150EEC84(u8 *arg0) {
@@ -195,7 +195,7 @@ void func_150EEC84(u8 *arg0) {
         temp_v1 = actors + var_a1 * 0x32C;
         temp_v1[0x2FC] |= 1 << temp_s0[0x23D];
         if (temp_v1[0x10A] != 0) {
-            func_1517F488(0xFF, 0, 0, 0xB4, 0x14, temp_s0[0x23D]);
+            screenTintStart(0xFF, 0, 0, 0xB4, 0x14, temp_s0[0x23D]);
             temp_v1[0x10A] = 0;
         }
     }

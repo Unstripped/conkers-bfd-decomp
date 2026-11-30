@@ -135,7 +135,7 @@ typedef struct Game131620ScaleState {
     u8 scale;
 } Game131620ScaleState;
 
-s32 func_1517F08C(s32, s32, s32, s32, s32, s32);
+s32 screenOverlayFill(s32, s32, s32, s32, s32, s32);
 
 s32 func_1510448C(s32 arg0, Game131620ScaleState *arg1, s16 arg2) {
     Game131620ScaleState *state = arg1;
@@ -143,7 +143,7 @@ s32 func_1510448C(s32 arg0, Game131620ScaleState *arg1, s16 arg2) {
     if (arg2 != 0 || state->scale == 0) {
         return arg0;
     }
-    return func_1517F08C(arg0, (state->scale * 0x3F) >> 8, 0, 0, 0, arg2);
+    return screenOverlayFill(arg0, (state->scale * 0x3F) >> 8, 0, 0, 0, arg2);
 }
 extern void *D_800CC5EC;
 

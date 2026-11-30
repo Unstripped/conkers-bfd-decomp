@@ -127,7 +127,7 @@ s32 func_150B66DC(GameE3900State *arg0) {
     }
     return 1;
 }
-void func_15182670(s32, s32, s32, s32, s32, s32, s32, s32);
+void screenFlashSpawn(s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_150B6754(u8 arg0, s32 arg1) {
     u32 time;
@@ -135,5 +135,5 @@ void func_150B6754(u8 arg0, s32 arg1) {
 
     value = randomU32();
     time = randomU32();
-    func_15182670(0xCC, 0xCC, 0xFF, ((value % 56U) + 0xC8) & 0xFF, (time % 11U) + 0xF, 0, (s32) arg0, arg1);
+    screenFlashSpawn(0xCC, 0xCC, 0xFF, ((value % 56U) + 0xC8) & 0xFF, (time % 11U) + 0xF, 0, (s32) arg0, arg1);
 }

@@ -4,50 +4,50 @@
 #include "types.h"
 struct Game1AC2F0FillCommand;
 struct Game1AC2F0Flash;
-#ifndef PROTO_SKIP_func_1517EE40
-void func_1517EE40(s32, s32, s32, s32, s8, s32);
+#ifndef PROTO_SKIP_screenFadeStart
+void screenFadeStart(s32, s32, s32, s32, s8, s32);
 #endif
-#ifndef PROTO_SKIP_func_1517EF00
-s32 func_1517EF00(s32);
+#ifndef PROTO_SKIP_screenFadeAlpha
+s32 screenFadeAlpha(s32);
 #endif
-#ifndef PROTO_SKIP_func_1517EFAC
-s32 func_1517EFAC(s32);
+#ifndef PROTO_SKIP_screenFadeIsOpaque
+s32 screenFadeIsOpaque(s32);
 #endif
 #ifndef PROTO_SKIP_func_1517EFDC
 s32 func_1517EFDC(void);
 #endif
-#ifndef PROTO_SKIP_func_1517F08C
-s32 func_1517F08C(s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_screenOverlayFill
+s32 screenOverlayFill(s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1517F3A0
-s32 func_1517F3A0(s32, s32);
+#ifndef PROTO_SKIP_screenFadeDraw
+s32 screenFadeDraw(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1517F40C
-s32 func_1517F40C(s32);
+#ifndef PROTO_SKIP_screenFadeIsDone
+s32 screenFadeIsDone(s32);
 #endif
-#ifndef PROTO_SKIP_func_1517F448
-void func_1517F448(s32);
+#ifndef PROTO_SKIP_screenFadeUpdate
+void screenFadeUpdate(s32);
 #endif
-#ifndef PROTO_SKIP_func_1517F488
-void func_1517F488(s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_screenTintStart
+void screenTintStart(s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1517F4D8
-s32 func_1517F4D8(s32, s32);
+#ifndef PROTO_SKIP_screenTintDraw
+s32 screenTintDraw(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1517F720
-void func_1517F720(s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_screenPulseStart
+void screenPulseStart(s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1517F75C
-void func_1517F75C(void);
+#ifndef PROTO_SKIP_screenTintUpdate
+void screenTintUpdate(void);
 #endif
-#ifndef PROTO_SKIP_func_1517F7B4
-void func_1517F7B4(void);
+#ifndef PROTO_SKIP_screenPulseUpdate
+void screenPulseUpdate(void);
 #endif
-#ifndef PROTO_SKIP_func_1517F814
-void func_1517F814(s32, f32, f32, f32, s32);
+#ifndef PROTO_SKIP_screenProjectPoint
+void screenProjectPoint(s32, f32, f32, f32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1517F9F4
-void *func_1517F9F4(struct Game1AC2F0FillCommand *, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_screenFillRectCommand
+void *screenFillRectCommand(struct Game1AC2F0FillCommand *, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_151814FC
 void func_151814FC(void);
@@ -67,13 +67,13 @@ void func_15181DC8(s32);
 #ifndef PROTO_SKIP_func_15181E18
 void func_15181E18(s32);
 #endif
-#ifndef PROTO_SKIP_func_15182670
-void func_15182670(u8, u8, u8, u8, s16, u8, u8, s32);
+#ifndef PROTO_SKIP_screenFlashSpawn
+void screenFlashSpawn(u8, u8, u8, u8, s16, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15182748
-void func_15182748(struct Game1AC2F0Flash *);
+#ifndef PROTO_SKIP_screenFlashUpdate
+void screenFlashUpdate(struct Game1AC2F0Flash *);
 #endif
-#ifndef PROTO_SKIP_func_15182768
-s32 func_15182768(s32, struct Game1AC2F0Flash *, s16);
+#ifndef PROTO_SKIP_screenFlashDraw
+s32 screenFlashDraw(s32, struct Game1AC2F0Flash *, s16);
 #endif
 #endif

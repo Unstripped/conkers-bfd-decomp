@@ -26,7 +26,7 @@ s32 func_151D87E0(u8 playerMask) {
     return 0;
 }
 s32 func_15181CC8(s32);
-s32 func_1517EF00(s32);
+s32 screenFadeAlpha(s32);
 void *func_10022EC0(void *, const void *, u32);
 void func_1501C010(u8, u8);
 extern s32 maxPlayerIndex;
@@ -82,7 +82,7 @@ void *func_151D8868(Game205C90Descriptor *descriptor, s32 extraSize, u8 arg2, s3
 
         for (slot = 0; slot <= maxPlayerIndex; slot++) {
             if (descriptor->playerMask & (1 << slot)) {
-                if (func_15181CC8(slot) == 0 || func_1517EF00(slot) != 0) {
+                if (func_15181CC8(slot) == 0 || screenFadeAlpha(slot) != 0) {
                     return 0;
                 }
             }

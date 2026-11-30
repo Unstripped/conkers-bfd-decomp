@@ -18,13 +18,13 @@
 
 extern s16 D_800DD470[];
 extern void *cameras;
-extern u8 D_8008CEB0;
+extern u8 billboardQueueCount;
 extern u8 D_80095CE1[];
-extern u8 D_800DDD1C;
+extern u8 billboardAnimationTimer;
 extern s32 D_8003809C;
 extern s32 D_800DD478[];
 extern s32 D_800DDA90;
-extern s32 D_800DDD58;
+extern s32 billboardQuadsDrawn;
 
 typedef struct {
     s16 unk0;
@@ -38,13 +38,13 @@ typedef struct {
 } Game1A89B0Record;
 
 
-extern Game1A89B0Record D_800DDD28[];
+extern Game1A89B0Record billboardQueue[];
 
 void func_10004074(s32);
 void func_10006240(s32, s32, s32);
 s32 func_151EF610();
-s32 func_1517D074(Gfx *, s16, s16, s16, f32, s32, s32, u8, u8, s32);
-void func_1517D578(s16, s16, s16, f32, s32, s32, u8);
+s32 billboardQuadDraw(Gfx *, s16, s16, s16, f32, s32, s32, u8, u8, s32);
+void billboardQueuePush(s16, s16, s16, f32, s32, s32, u8);
 
 s32 func_1517B500(Game36680Record *arg0, Game36680Record *arg1, s32 *arg2, s16 arg3) {
     s32 diff;
@@ -135,9 +135,9 @@ s32 func_1517B7F8(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
     *(s16 *)((u8 *)arg1 + 4) = (s16) *(s16 *)((u8 *)arg0 + 4);
     return 0;
 }
-extern s32 D_8008CEB4;
+extern s32 recordSortAxis;
 
-void func_1517B89C(s32 first, s32 last) {
+void recordTableSort(s32 first, s32 last) {
     s32 left;
     s32 right;
     s32 pivot;
@@ -146,7 +146,7 @@ void func_1517B89C(s32 first, s32 last) {
     if (first < last) {
         right = last;
         while (1) {
-            if (D_8008CEB4 == 0) {
+            if (recordSortAxis == 0) {
                 pivot = recordTable[last].x;
                 while (recordTable[left].x < pivot && left < last) left++;
                 while (pivot < recordTable[right].x && first < right) right--;
@@ -171,8 +171,8 @@ void func_1517B89C(s32 first, s32 last) {
             Game36680Record pivotSwap = recordTable[left];
             recordTable[left] = recordTable[last];
             recordTable[last] = pivotSwap;
-            func_1517B89C(first, left - 1);
-            func_1517B89C(left + 1, last);
+            recordTableSort(first, left - 1);
+            recordTableSort(left + 1, last);
         }
     }
 }
@@ -190,23 +190,23 @@ void func_1517CFC4(void) {
         }
     }
 }
-extern Vtx *D_800DDD10[];
+extern Vtx *billboardVertexBuffers[];
 extern u8 drawBufferIndex;
-extern u32 D_800DDD0C;
-extern Gfx D_8008CFA0[];
+extern u32 billboardQuadLimit;
+extern Gfx billboardSetupList[];
 extern f32 D_800A7248;
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-s32 func_1517D074(Gfx *gdl, s16 arg1, s16 arg2, s16 arg3, f32 angle, s32 radius, s32 height, u8 width, u8 texHeight, s32 texture) {
-    s32 count = D_800DDD58;
+s32 billboardQuadDraw(Gfx *gdl, s16 arg1, s16 arg2, s16 arg3, f32 angle, s32 radius, s32 height, u8 width, u8 texHeight, s32 texture) {
+    s32 count = billboardQuadsDrawn;
     s16 dx;
     s16 dz;
-    Vtx *v = &D_800DDD10[drawBufferIndex][count * 4];
+    Vtx *v = &billboardVertexBuffers[drawBufferIndex][count * 4];
 
-    if (D_800DDD58 >= D_800DDD0C) {
+    if (billboardQuadsDrawn >= billboardQuadLimit) {
         return (s32)gdl;
     }
-    gSPDisplayList(gdl++, D_8008CFA0);
+    gSPDisplayList(gdl++, billboardSetupList);
     gDPSetCombineLERP(gdl++, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL1, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
     gSPClearGeometryMode(gdl++, G_CULL_BACK);
     gDPSetOtherMode(gdl++, 0x182C3F, 0x0C184B50);
@@ -222,63 +222,63 @@ s32 func_1517D074(Gfx *gdl, s16 arg1, s16 arg2, s16 arg3, f32 angle, s32 radius,
     v[1].v.ob[2] = v[2].v.ob[2] = arg3 + dz;
     v[1].v.tc[0] = v[2].v.tc[0] = (width << 5) - 1;
     v[2].v.tc[1] = v[3].v.tc[1] = (texHeight << 5) - 1;
-    gSPVertex(gdl++, &D_800DDD10[drawBufferIndex][count * 4], 4, 0);
+    gSPVertex(gdl++, &billboardVertexBuffers[drawBufferIndex][count * 4], 4, 0);
     gDPLoadTextureBlock(gdl++, texture, G_IM_FMT_RGBA, G_IM_SIZ_16b, width, (texHeight * 5 + 3) >> 2, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
     gDPSetTile(gdl++, G_IM_FMT_I, G_IM_SIZ_4b, ((width >> 1) + 7) >> 3, (width * texHeight) >> 2, 1, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
     gDPSetTileSize(gdl++, 1, 0, 0, (width - 1) << G_TEXTURE_IMAGE_FRAC, (texHeight - 1) << G_TEXTURE_IMAGE_FRAC);
-    D_800DDD10[drawBufferIndex][count * 4 + 3].v.flag = 0;
-    D_800DDD10[drawBufferIndex][count * 4 + 0].v.flag = D_800DDD10[drawBufferIndex][count * 4 + 1].v.flag = D_800DDD10[drawBufferIndex][count * 4 + 2].v.flag = D_800DDD10[drawBufferIndex][count * 4 + 3].v.flag;
+    billboardVertexBuffers[drawBufferIndex][count * 4 + 3].v.flag = 0;
+    billboardVertexBuffers[drawBufferIndex][count * 4 + 0].v.flag = billboardVertexBuffers[drawBufferIndex][count * 4 + 1].v.flag = billboardVertexBuffers[drawBufferIndex][count * 4 + 2].v.flag = billboardVertexBuffers[drawBufferIndex][count * 4 + 3].v.flag;
     gSP1Triangle(gdl++, 0, 2, 1, 0);
     gSP1Triangle(gdl++, 0, 3, 2, 0);
     gSPSetGeometryMode(gdl++, G_SHADING_SMOOTH);
-    D_800DDD58++;
+    billboardQuadsDrawn++;
     return (s32)gdl;
 }
-void func_1517D578(s16 arg0, s16 arg1, s16 arg2, f32 arg3, s32 arg4, s32 arg5, u8 arg6) {
+void billboardQueuePush(s16 arg0, s16 arg1, s16 arg2, f32 arg3, s32 arg4, s32 arg5, u8 arg6) {
     s32 temp_v0;
 
-    temp_v0 = D_8008CEB0;
+    temp_v0 = billboardQueueCount;
     if (temp_v0 < 3) {
-        (&D_800DDD28[temp_v0])->unk0 = arg0;
-        (&D_800DDD28[temp_v0])->unk2 = arg1;
-        (&D_800DDD28[temp_v0])->unk4 = arg2;
-        (&D_800DDD28[temp_v0])->unkC = arg3;
-        (&D_800DDD28[temp_v0])->unk8 = arg4;
-        (&D_800DDD28[temp_v0])->unkA = arg5;
-        (&D_800DDD28[temp_v0])->unk6 = arg6;
-        D_8008CEB0 = temp_v0 + 1;
+        (&billboardQueue[temp_v0])->unk0 = arg0;
+        (&billboardQueue[temp_v0])->unk2 = arg1;
+        (&billboardQueue[temp_v0])->unk4 = arg2;
+        (&billboardQueue[temp_v0])->unkC = arg3;
+        (&billboardQueue[temp_v0])->unk8 = arg4;
+        (&billboardQueue[temp_v0])->unkA = arg5;
+        (&billboardQueue[temp_v0])->unk6 = arg6;
+        billboardQueueCount = temp_v0 + 1;
     }
 }
-void func_1517D5FC(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    func_1517D578(
+void billboardQueuePushForCamera(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    billboardQueuePush(
         arg0,
         arg1,
         arg2,
         *(f32 *)((u8 *)cameras + (arg3 * 0x9A0) + 0x380),
         arg4,
         arg5,
-        D_800DDD1C >> 3);
+        billboardAnimationTimer >> 3);
 }
-s32 func_1517D690(s32 arg0, s32 arg1) {
+s32 billboardQueueFlush(s32 arg0, s32 arg1) {
     s32 saved;
     s32 v;
 
-    saved = D_800DDD58;
-    D_800DDD1C += 5;
-    v = D_800DDD1C;
+    saved = billboardQuadsDrawn;
+    billboardAnimationTimer += 5;
+    v = billboardAnimationTimer;
     if (v >= 200) {
-        D_800DDD1C = v - 200;
+        billboardAnimationTimer = v - 200;
     }
-    while (D_8008CEB0 != 0) {
-        D_8008CEB0--;
+    while (billboardQueueCount != 0) {
+        billboardQueueCount--;
         if (arg1 != 0) {
-            arg0 = func_1517D074((Gfx *)arg0, D_800DDD28[D_8008CEB0].unk0, D_800DDD28[D_8008CEB0].unk2,
-                                 D_800DDD28[D_8008CEB0].unk4, D_800DDD28[D_8008CEB0].unkC,
-                                 (u16)D_800DDD28[D_8008CEB0].unk8, (u16)D_800DDD28[D_8008CEB0].unkA, 0x10,
-                                 0x20, ((D_800DDD28[D_8008CEB0].unk6 * 0x280) << 1) + arg1);
+            arg0 = billboardQuadDraw((Gfx *)arg0, billboardQueue[billboardQueueCount].unk0, billboardQueue[billboardQueueCount].unk2,
+                                 billboardQueue[billboardQueueCount].unk4, billboardQueue[billboardQueueCount].unkC,
+                                 (u16)billboardQueue[billboardQueueCount].unk8, (u16)billboardQueue[billboardQueueCount].unkA, 0x10,
+                                 0x20, ((billboardQueue[billboardQueueCount].unk6 * 0x280) << 1) + arg1);
         }
     }
-    D_800DDD58 = saved;
+    billboardQuadsDrawn = saved;
     return arg0;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1A89B0/func_1517D7B0.s")

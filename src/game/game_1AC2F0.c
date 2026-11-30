@@ -26,7 +26,7 @@ extern u8 screenFadeOverride[];
 extern s8 screenFadeOut[];
 extern s32 screenFadeDuration[];
 extern s32 screenFadeElapsed[];
-void func_1517EE40(s32 red, s32 green, s32 blue, s32 duration, s8 fadeOut, s32 playerIndex) {
+void screenFadeStart(s32 red, s32 green, s32 blue, s32 duration, s8 fadeOut, s32 playerIndex) {
     Game1AC2F0Color *color;
     s8 *fadeOutFlag;
 
@@ -43,7 +43,7 @@ void func_1517EE40(s32 red, s32 green, s32 blue, s32 duration, s8 fadeOut, s32 p
     }
 }
 
-s32 func_1517EF00(s32 playerIndex) {
+s32 screenFadeAlpha(s32 playerIndex) {
     s32 intensity;
 
     if (screenFadeOverride[playerIndex] != 0) {
@@ -62,10 +62,10 @@ s32 func_1517EF00(s32 playerIndex) {
     return intensity;
 }
 
-s32 func_1517EF00(s32);
+s32 screenFadeAlpha(s32);
 
-s32 func_1517EFAC(s32 playerIndex) {
-    if (func_1517EF00(playerIndex) == 0xFF) {
+s32 screenFadeIsOpaque(s32 playerIndex) {
+    if (screenFadeAlpha(playerIndex) == 0xFF) {
         return 1;
     }
     return 0;
@@ -83,7 +83,7 @@ s32 func_1517EFDC(void) {
     player = 0;
     if (lastIndex >= 0) {
         do {
-            if ((func_1517EF00(player) > 0) || (D_800DDDC8[player] > 0.0f)) {
+            if ((screenFadeAlpha(player) > 0) || (D_800DDDC8[player] > 0.0f)) {
                 activeIndex += 1;
             }
             player += 1;
@@ -100,7 +100,7 @@ typedef struct Game1AC2F0FillCommand {
 } Game1AC2F0FillCommand;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-s32 func_1517F08C(s32 list, s32 alpha, s32 red, s32 green, s32 blue, s32 viewport_index) {
+s32 screenOverlayFill(s32 list, s32 alpha, s32 red, s32 green, s32 blue, s32 viewport_index) {
     { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = _SHIFTL(0xE7, 24, 8); command->word1 = 0; }
     { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = 0xFCFFFFFF; command->word1 = 0xFFFDF6FB; }
     { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = _SHIFTL(0xFA, 24, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(0, 0, 8); command->word1 = _SHIFTL(red, 24, 8) | _SHIFTL(green, 16, 8) | _SHIFTL(blue, 8, 8) | _SHIFTL(alpha, 0, 8); }
@@ -109,68 +109,68 @@ s32 func_1517F08C(s32 list, s32 alpha, s32 red, s32 green, s32 blue, s32 viewpor
     return list;
 }
 
-s32 func_1517F08C(s32, s32, s32, s32, s32, s32);
+s32 screenOverlayFill(s32, s32, s32, s32, s32, s32);
 
-s32 func_1517F3A0(s32 list, s32 playerIndex) {
+s32 screenFadeDraw(s32 list, s32 playerIndex) {
     s32 intensity;
     Game1AC2F0Color *color;
 
-    intensity = func_1517EF00(playerIndex);
+    intensity = screenFadeAlpha(playerIndex);
     if (intensity == 0) {
         return list;
     }
     color = &screenFadeColor[playerIndex];
-    return func_1517F08C(list, intensity, color->red, color->green,
+    return screenOverlayFill(list, intensity, color->red, color->green,
                           color->blue, playerIndex);
 }
 extern s32 frameTicks;
 
-s32 func_1517F40C(s32 playerIndex) {
+s32 screenFadeIsDone(s32 playerIndex) {
     if (screenFadeElapsed[playerIndex] >= screenFadeDuration[playerIndex]) {
         return 1;
     }
     return 0;
 }
-void func_1517F448(s32 playerIndex) {
+void screenFadeUpdate(s32 playerIndex) {
     if (screenFadeElapsed[playerIndex] != screenFadeDuration[playerIndex]) {
         screenFadeElapsed[playerIndex] += frameTicks;
     }
 }
-extern Game1AC2F0Color D_800DDD90[];
-extern s8 D_800DDD9C[];
-extern u16 D_800DDE10[];
+extern Game1AC2F0Color screenTintColor[];
+extern s8 screenTintIntensity[];
+extern u16 screenTintTimer[];
 
-void func_1517F488(s32 red, s32 green, s32 blue, s32 intensity, s32 duration, s32 playerIndex) {
-    Game1AC2F0Color *color = &D_800DDD90[playerIndex];
+void screenTintStart(s32 red, s32 green, s32 blue, s32 intensity, s32 duration, s32 playerIndex) {
+    Game1AC2F0Color *color = &screenTintColor[playerIndex];
 
     color->red = red;
     color->green = green;
     color->blue = blue;
-    D_800DDD9C[playerIndex] = intensity;
-    D_800DDE10[playerIndex] = duration;
+    screenTintIntensity[playerIndex] = intensity;
+    screenTintTimer[playerIndex] = duration;
 }
-s32 func_1517F4D8(s32 list, s32 playerIndex) {
+s32 screenTintDraw(s32 list, s32 playerIndex) {
     s32 intensity;
     u8 *color;
-    u8 *intensityEntry = (u8 *)D_800DDD9C + playerIndex;
+    u8 *intensityEntry = (u8 *)screenTintIntensity + playerIndex;
 
-    if (*(u16 *)((u8 *)D_800DDE10 + (playerIndex * 2)) == 0) {
+    if (*(u16 *)((u8 *)screenTintTimer + (playerIndex * 2)) == 0) {
         return list;
     }
     intensity = *intensityEntry;
     if (intensity == 0) {
         return list;
     }
-    color = (u8 *)D_800DDD90 + (playerIndex * 3);
-    return func_1517F08C(list, (s32)intensity, color[0], color[1], color[2], playerIndex);
+    color = (u8 *)screenTintColor + (playerIndex * 3);
+    return screenOverlayFill(list, (s32)intensity, color[0], color[1], color[2], playerIndex);
 }
-extern s8 D_800DDD88;
-extern s8 D_800DDD89;
-extern s8 D_800DDD8A;
-extern s8 D_800DDD8B;
-extern s8 D_800DDD8C;
-extern s16 D_800DDE08;
-extern u8 D_8008D010[][6];
+extern s8 screenPulsePhaseRate;
+extern s8 screenPulsePhase;
+extern s8 screenPulseColorIndex;
+extern s8 screenPulseIntensity;
+extern s8 screenPulseOscillates;
+extern s16 screenPulseTimer;
+extern u8 screenPulseColors[][6];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1517F564 CURRENT (3177) */
 s32 func_1517F564(s32 arg0) {
@@ -185,70 +185,70 @@ s32 func_1517F564(s32 arg0) {
     u8 green0;
     u8 blue0;
 
-    if ((u16)D_800DDE08 == 0) {
+    if ((u16)screenPulseTimer == 0) {
         return arg0;
     }
-    if ((u8)D_800DDD8B == 0) {
+    if ((u8)screenPulseIntensity == 0) {
         return arg0;
     }
-    intensity = (u8)D_800DDD8B;
-    if ((u8)D_800DDD8C != 0) {
-        scale = (func_15048A40((u8)D_800DDD89, intensity) + 1.0f) * 0.5f;
-        intensity = (s32)((f32)(u8)D_800DDD8B * scale);
+    intensity = (u8)screenPulseIntensity;
+    if ((u8)screenPulseOscillates != 0) {
+        scale = (func_15048A40((u8)screenPulsePhase, intensity) + 1.0f) * 0.5f;
+        intensity = (s32)((f32)(u8)screenPulseIntensity * scale);
         fraction = 0.0f;
     }
-    colors = D_8008D010[(u8)D_800DDD8A];
+    colors = screenPulseColors[(u8)screenPulseColorIndex];
     red0 = colors[0];
     red = (f32)red0 + (f32)(colors[3] - red0) * fraction;
     green0 = colors[1];
     green = (f32)green0 + (f32)(colors[4] - green0) * fraction;
     blue0 = colors[2];
     blue = (f32)blue0 + (f32)(colors[5] - blue0) * fraction;
-    return func_1517F08C(arg0, intensity, (s32)red, (s32)green, (s32)blue, 0);
+    return screenOverlayFill(arg0, intensity, (s32)red, (s32)green, (s32)blue, 0);
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1517F564 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1AC2F0/func_1517F564.s")
 
-void func_1517F720(s32 colorIndex, s32 duration, s32 rate, s32 intensity, s32 pulse) {
-    D_800DDE08 = duration;
-    D_800DDD88 = rate;
-    D_800DDD89 = 0;
-    D_800DDD8A = colorIndex;
-    D_800DDD8B = intensity;
-    D_800DDD8C = (s8) pulse;
+void screenPulseStart(s32 colorIndex, s32 duration, s32 rate, s32 intensity, s32 pulse) {
+    screenPulseTimer = duration;
+    screenPulsePhaseRate = rate;
+    screenPulsePhase = 0;
+    screenPulseColorIndex = colorIndex;
+    screenPulseIntensity = intensity;
+    screenPulseOscillates = (s8) pulse;
 }
 
-void func_1517F75C(void) {
+void screenTintUpdate(void) {
     s32 i;
 
     for (i = 0; i <= maxPlayerIndex; i++) {
-        if (frameTicks < D_800DDE10[i]) {
-            D_800DDE10[i] -= frameTicks;
+        if (frameTicks < screenTintTimer[i]) {
+            screenTintTimer[i] -= frameTicks;
         } else {
-            D_800DDE10[i] = 0;
+            screenTintTimer[i] = 0;
         }
     }
 }
-void func_1517F7B4(void) {
+void screenPulseUpdate(void) {
     u32 remaining;
     s32 elapsed;
 
-    if ((u16) D_800DDE08 != 0) {
+    if ((u16) screenPulseTimer != 0) {
         elapsed = frameTicks;
-        remaining = (u16)D_800DDE08;
+        remaining = (u16)screenPulseTimer;
         if (elapsed < (s32)remaining) {
-            D_800DDE08 = (u32)(u16) D_800DDE08 - (u32)elapsed;
+            screenPulseTimer = (u32)(u16) screenPulseTimer - (u32)elapsed;
         } else {
-            D_800DDE08 = 0;
+            screenPulseTimer = 0;
         }
-        D_800DDD89 = (u32)(u8) D_800DDD89 + ((u32)(u8) D_800DDD88 * (u32)elapsed);
+        screenPulsePhase = (u32)(u8) screenPulsePhase + ((u32)(u8) screenPulsePhaseRate * (u32)elapsed);
     }
 }
 void func_150A7A00(void *, f32, f32, f32, f32 *, f32 *, f32 *, f32 *);
 extern u8 D_800D9D10[];
-extern u8 D_800DDDE8[];
+extern u8 projectedScreenOffset[];
 
-void func_1517F814(s32 screenSpace, f32 inX, f32 inY, f32 inZ, s32 viewportIndex) {
+void screenProjectPoint(s32 screenSpace, f32 inX, f32 inY, f32 inZ, s32 viewportIndex) {
     f32 x;
     f32 y;
     f32 z;
@@ -283,11 +283,11 @@ void func_1517F814(s32 screenSpace, f32 inX, f32 inY, f32 inZ, s32 viewportIndex
     } else if (y < -10000.0f) {
         y = -10000.0f;
     }
-    output = (f32 *)(D_800DDDE8 + viewportIndex * 8);
+    output = (f32 *)(projectedScreenOffset + viewportIndex * 8);
     output[0] = x - view->field0C;
     output[1] = y - view->field10;
 }
-void *func_1517F9F4(Game1AC2F0FillCommand *list, s32 x1, s32 y1, s32 x2, s32 y2, s32 viewport_index) {
+void *screenFillRectCommand(Game1AC2F0FillCommand *list, s32 x1, s32 y1, s32 x2, s32 y2, s32 viewport_index) {
     s32 left;
     s32 bottom;
     s32 top;
@@ -445,11 +445,11 @@ void func_151814FC(void) {
                 y = actor->y;
                 z = actor->z;
             }
-            prevX = ((f32 *)(D_800DDDE8 + i * 8))[0];
-            prevY = ((f32 *)(D_800DDDE8 + i * 8))[1];
-            func_1517F814(0, x, y, z, i);
-            x = ((f32 *)(D_800DDDE8 + i * 8))[0];
-            y = ((f32 *)(D_800DDDE8 + i * 8))[1];
+            prevX = ((f32 *)(projectedScreenOffset + i * 8))[0];
+            prevY = ((f32 *)(projectedScreenOffset + i * 8))[1];
+            screenProjectPoint(0, x, y, z, i);
+            x = ((f32 *)(projectedScreenOffset + i * 8))[0];
+            y = ((f32 *)(projectedScreenOffset + i * 8))[1];
             if (D_800BE9B4 != 0) {
                 rate = 1.0f;
             } else {
@@ -473,8 +473,8 @@ void func_151814FC(void) {
             }
             step *= rate;
             prevY += step;
-            ((f32 *)(D_800DDDE8 + i * 8))[0] = prevX;
-            ((f32 *)(D_800DDDE8 + i * 8))[1] = prevY;
+            ((f32 *)(projectedScreenOffset + i * 8))[0] = prevX;
+            ((f32 *)(projectedScreenOffset + i * 8))[1] = prevY;
             if (D_800DDE3C[i] == 1) {
                 if (D_800DDDC8[i] <= 0.9f) {
                     D_800DDD70[i] = 30;
@@ -546,7 +546,6 @@ typedef struct Game1AC2F0Vector {
 
 extern f32 D_800A72AC;
 extern f32 D_800DDDD8[];
-extern u8 D_800DDDE8[];
 extern s8 D_800DDE1C[];
 
 void func_15181D00(s32 playerIndex, s32 active) {
@@ -556,7 +555,7 @@ void func_15181D00(s32 playerIndex, s32 active) {
         D_800DDDC8[playerIndex] = 0.0f;
     } else {
         D_800DDDD8[playerIndex] = 0.0f;
-        vector = (Game1AC2F0Vector *)(D_800DDDE8 + (playerIndex * 8));
+        vector = (Game1AC2F0Vector *)(projectedScreenOffset + (playerIndex * 8));
         D_800DDDC8[playerIndex] = D_800A72AC;
         vector->field_0 = 0.0f;
         vector->field_4 = 0.0f;
@@ -566,7 +565,6 @@ void func_15181D00(s32 playerIndex, s32 active) {
 extern f32 D_800A72B0;
 extern f32 D_800DDDD8[];
 extern f32 D_800DDDC8[];
-extern u8 D_800DDDE8[];
 extern u8 D_800DDE20[];
 
 void func_15181D70(s32 playerIndex) {
@@ -574,13 +572,12 @@ void func_15181D70(s32 playerIndex) {
 
     D_800DDDD8[playerIndex] = D_800A72B0;
     D_800DDDC8[playerIndex] = 0.0f;
-    offset = D_800DDDE8 + (playerIndex * 8);
+    offset = projectedScreenOffset + (playerIndex * 8);
     *(f32 *)offset = 0.0f;
     *(f32 *)((u8 *)offset + 4) = 0.0f;
     D_800DDE20[playerIndex] = 1;
 }
 extern f32 D_800DDDD8[];
-extern u8 D_800DDDE8[];
 extern u8 D_800DDE20[];
 
 void func_15181DC8(s32 playerIndex) {
@@ -590,7 +587,7 @@ void func_15181DC8(s32 playerIndex) {
     temp_ft0 = 0.0f;
     D_800DDDD8[playerIndex] = 0;
     D_800DDDC8[playerIndex] = temp_ft0;
-    pair = (f32 *)(D_800DDDE8 + playerIndex * 8);
+    pair = (f32 *)(projectedScreenOffset + playerIndex * 8);
     pair[0] = temp_ft0;
     pair[1] = temp_ft0;
     D_800DDE20[playerIndex] = 0;
@@ -616,7 +613,7 @@ void func_15181E18(s32 playerIndex) {
     }
     D_800DDE3C[playerIndex] = 1;
     D_800DDDC8[playerIndex] = 1.0f;
-    offset = (playerIndex * 8) + D_800DDDE8;
+    offset = (playerIndex * 8) + projectedScreenOffset;
     *(f32 *)offset = 0.0f;
     *(f32 *)((u8 *)offset + 4) = 0.0f;
     D_800DDDD8[playerIndex] = D_800A72B4;
@@ -670,10 +667,10 @@ Gfx *func_15181EE0(Gfx *gdl) {
     right = ((Game1AC2F0RectView *)renderViews)->right;
     y1 = (topf - 30.0f) +
          ((((Game1AC2F0RectView *)renderViews)->field08 * D_800A72BC) + 30.0f) * alpha;
-    gdl = func_1517F9F4((Game1AC2F0FillCommand *)gdl, left, (s16)topf, right, (s16)y1, 0);
+    gdl = screenFillRectCommand((Game1AC2F0FillCommand *)gdl, left, (s16)topf, right, (s16)y1, 0);
     y2 = (((Game1AC2F0RectView *)renderViews)->bottom + 30.0f) -
          ((((Game1AC2F0RectView *)renderViews)->field08 * (1.0f - D_800A72C0)) + 30.0f) * alpha;
-    gdl = func_1517F9F4((Game1AC2F0FillCommand *)gdl, left, (s16)y2, right, bottom, 0);
+    gdl = screenFillRectCommand((Game1AC2F0FillCommand *)gdl, left, (s16)y2, right, bottom, 0);
     gDPPipeSync(gdl++);
     gSPTexture(gdl++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     gDPSetOtherMode(gdl++, 0x2CFF, 0x5011C4);
@@ -714,7 +711,7 @@ typedef struct Game1AC2F0Flash {
     Game1AC2F0FlashPayload payload;
 } Game1AC2F0Flash;
 
-void func_15182670(u8 red, u8 green, u8 blue, u8 alpha, s16 duration,
+void screenFlashSpawn(u8 red, u8 green, u8 blue, u8 alpha, s16 duration,
                    u8 player, u8 arg6, s32 arg7) {
     void *result;
     Game1AC2F0FlashPayload payload;
@@ -734,17 +731,17 @@ void func_15182670(u8 red, u8 green, u8 blue, u8 alpha, s16 duration,
     }
 }
 
-void func_15182748(Game1AC2F0Flash *flash) {
+void screenFlashUpdate(Game1AC2F0Flash *flash) {
     flash->payload.alpha = flash->payload.step * flash->lifetime;
 }
-s32 func_1517F08C(s32, s32, s32, s32, s32, s32);  /* extern */
+s32 screenOverlayFill(s32, s32, s32, s32, s32, s32);  /* extern */
 
-s32 func_15182768(s32 list, Game1AC2F0Flash *flash, s16 player) {
+s32 screenFlashDraw(s32 list, Game1AC2F0Flash *flash, s16 player) {
     Game1AC2F0FlashPayload *payload;
 
     payload = &flash->payload;
     if (player == flash->payload.player) {
-        list = func_1517F08C(list, payload->alpha,
+        list = screenOverlayFill(list, payload->alpha,
                                 payload->red,
                                 payload->green,
                                 payload->blue,

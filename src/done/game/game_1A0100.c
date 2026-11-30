@@ -25,8 +25,8 @@ void func_15172CA8(s32 arg0) {
     temp_v0 = &D_800DD2B0[arg0];
     if (*temp_v0 != -1) {
         *temp_v0 = -1;
-        func_1517EE40(0, 0, 0, 0, 1, arg0);
-        func_1517EE40(0, 0, 0, 0x32, 0, arg0);
+        screenFadeStart(0, 0, 0, 0, 1, arg0);
+        screenFadeStart(0, 0, 0, 0x32, 0, arg0);
     }
 }
 void func_15085430(void *, s32, s32);
@@ -45,7 +45,7 @@ void func_15172D28(void *arg0, s32 arg1) {
     }
 }
 void func_1501C730(s32, s32, s32, s32, s32);
-s32 func_1517F40C(s32);
+s32 screenFadeIsDone(s32);
 extern s32 currentLevel;
 typedef struct Game1A0100Attachment {
     u8 pad0[0x23];
@@ -71,9 +71,9 @@ void func_15172D80(s32 arg0) {
     if (D_800DD2B0[arg0] != -1) {
         if (actors[arg0].active == 0) {
             D_800DD2B0[arg0] = -1;
-            func_1517EE40(0, 0, 0, 0x32, 0, arg0);
+            screenFadeStart(0, 0, 0, 0x32, 0, arg0);
         }
-        if (func_1517F40C(arg0) != 0) {
+        if (screenFadeIsDone(arg0) != 0) {
             if (currentLevel != D_800DD2B0[arg0]) {
                 func_1501C730(1, D_800DD2B0[arg0], 0, 0, 0);
                 return;
@@ -91,7 +91,7 @@ void func_15172E7C(Game1A0100Actor *arg0, s32 arg1, s32 arg2) {
         (arg0->attachment == 0 || arg0->attachment->state <= 0)) {
         if (arg0->field318 != 0) {
             if (D_800DD2B0[slot] == -1) {
-                func_1517EE40(0, 0, 0, 0xA, 1, slot);
+                screenFadeStart(0, 0, 0, 0xA, 1, slot);
                 arg0->flags |= 0x10;
                 D_800DD2B0[slot] = arg1;
                 D_800DD2C0[slot] = arg2;

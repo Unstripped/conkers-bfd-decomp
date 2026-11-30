@@ -21,7 +21,7 @@ extern s8 screenFadeOut[4];
 extern s32 screenFadeElapsed[4];
 extern f32 D_800DDDC8[4];
 extern f32 D_800DDDD8[4];
-extern s16 D_800DDE08;
+extern s16 screenPulseTimer;
 extern s32 D_800DDE18;
 extern s8 D_800DDE1C[4];
 extern s8 D_800DDE20[4];
@@ -33,7 +33,7 @@ extern s8 D_800DDE40;
 void func_15008A60(void) {
     s32 i;
 
-    D_800DDE08 = 0;
+    screenPulseTimer = 0;
     D_800DDE40 = 0;
     for (i = 0; i < 4; i++) {
         screenFadeOut[i] = 0;

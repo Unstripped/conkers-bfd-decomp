@@ -367,59 +367,59 @@ void func_15167B44(void *arg0)
   typedef struct
   {
     u8 pad[4];
-    u8 unk4;
+    u8 frameCount;
   } Inner;
   typedef struct
   {
     u8 pad0[0x10];
-    Inner *unk10;
-    s16 unk14;
-    s16 unk16;
+    Inner *animation;
+    s16 frame;
+    s16 frameStep;
     u8 pad18[0xA];
-    s8 unk22;
-    u8 unk23;
-    u8 unk24;
+    s8 fadeRate;
+    u8 alpha;
+    u8 callbackIndex;
   } Local;
   Local *a = arg0;
   s8 v1;
   u32 v0;
   s16 a2;
-  if (a->unk24 != 0)
+  if (a->callbackIndex != 0)
   {
-    ((void (*)(void *))D_8008CA20[a->unk24])(a);
+    ((void (*)(void *))D_8008CA20[a->callbackIndex])(a);
   }
-  v1 = a->unk22;
+  v1 = a->fadeRate;
   if (v1 > 0)
   {
-    v0 = a->unk23;
+    v0 = a->alpha;
     if (v1 < ((s32) v0))
     {
-      a->unk23 = v0 - v1;
+      a->alpha = v0 - v1;
     }
     else
     {
-      a->unk14 = a->unk10->unk4 << 8;
+      a->frame = a->animation->frameCount << 8;
     }
   }
   else
     if (v1 < 0)
   {
-    a2 = a->unk14;
-    if ((a2 / 256) >= (a->unk10->unk4 - 1))
+    a2 = a->frame;
+    if ((a2 / 256) >= (a->animation->frameCount - 1))
     {
       if ((v1 && v1) && v1) // FAKE: dead (v1 && v1) && v1 test colours v1 across the branch
       {
       }
-      v0 = a->unk23;
+      v0 = a->alpha;
       if ((-v1) < ((s32) v0))
       {
-        a->unk23 = v0 - (-v1);
-        a->unk14 = a2 - a->unk16;
+        a->alpha = v0 - (-v1);
+        a->frame = a2 - a->frameStep;
       }
     }
   }
-  a->unk14 = a->unk14 + a->unk16;
-  if ((a->unk14 / 256) >= ((s32) a->unk10->unk4))
+  a->frame = a->frame + a->frameStep;
+  if ((a->frame / 256) >= ((s32) a->animation->frameCount))
   {
     effectNodeDestroy((struct102 *) a);
   }

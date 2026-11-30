@@ -3676,7 +3676,7 @@ void func_15074664(void) {
         state->field_94 = (u8) commandArg;
     }
 }
-void func_1517F488(s32, s32, s32, s32, s32, s32);
+void screenTintStart(s32, s32, s32, s32, s32, s32);
 
 void actorCmdApplyDamage(void)
 {
@@ -3720,7 +3720,7 @@ void actorCmdApplyDamage(void)
         camera = target->camera;
         if ((camera != 0) && (playerData->aimMode != 0))
         {
-          func_1517F488(0xFF, 0, 0, 0xB4, 0x14, (s32) camera->playerIndex);
+          screenTintStart(0xFF, 0, 0, 0xB4, 0x14, (s32) camera->playerIndex);
         }
       }
     }

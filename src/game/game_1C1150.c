@@ -465,7 +465,7 @@ void func_15194E54(s32 arg0, Game1C1150Data *arg1, s32 unused) {
         func_150B06B0(arg1, arg0, 0xFF, 1);
     }
 }
-void func_15182670(u8, u8, u8, u8, s16, u8, u8, s32);
+void screenFlashSpawn(u8, u8, u8, u8, s16, u8, u8, s32);
 void func_15194BF0(s32, void *, s8 *);
 
 void func_15194EA8(s32 arg0, void *arg1, s32 unused) {
@@ -478,7 +478,7 @@ void func_15194EA8(s32 arg0, void *arg1, s32 unused) {
     locals.result = 0;
     if (*(void **)((u8 *)arg1 + 0x318) != 0) {
         locals.random = randomU32();
-        func_15182670(0xFF, 0xFF, 0xFF, 0xFF,
+        screenFlashSpawn(0xFF, 0xFF, 0xFF, 0xFF,
                       (randomU32() % 11U) + 0x23,
                       *(u8 *)((u8 *)*(void **)((u8 *)arg1 + 0x318) + 0x23D),
                       0xFF, 1);

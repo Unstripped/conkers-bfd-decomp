@@ -307,8 +307,8 @@ s32 func_15018F08(s32 arg0, s16 arg1) {
     func_1517D7B0(&arg0, 2);
     return arg0;
 }
-s32 func_1517F40C(s32);
-void func_1517F448(s32);
+s32 screenFadeIsDone(s32);
+void screenFadeUpdate(s32);
 /* Both callers load a0 before the jal (func_15018F80: or a0,s0,zero; func_15007B3C:
  * or a0,zero,zero) although the definition in game_487D0.c ignores it. */
 void func_1501B640(s32);
@@ -320,8 +320,8 @@ void func_15018F80(s16 arg0) {
 
     sp24 = cameras + (arg0 * 0x9A0);
     activityCode = 0x0A000000;
-    if ((func_1517F40C(arg0) == 0) && (gamePaused == 0)) {
-        func_1517F448(arg0);
+    if ((screenFadeIsDone(arg0) == 0) && (gamePaused == 0)) {
+        screenFadeUpdate(arg0);
     }
     func_1501B640(arg0);
     D_800D3674 = (*(f32 *)(sp24 + 0x388) < 0.0f) ? -0x3E8 : 0x1388;
@@ -384,8 +384,8 @@ void func_15183D28(void);
 void func_151670C0(void);
 void func_15177A94(void);
 void func_151814FC(void);
-void func_1517F75C(void);
-void func_1517F7B4(void);
+void screenTintUpdate(void);
+void screenPulseUpdate(void);
 void func_15036148(void);
 void func_1515D6C8(void);
 void func_1509BA04(s32);
@@ -478,8 +478,8 @@ s32 func_15019130(void) {
     if (gamePaused == 0) {
         func_151814FC();
     }
-    func_1517F75C();
-    func_1517F7B4();
+    screenTintUpdate();
+    screenPulseUpdate();
     func_15036148();
     func_1515D6C8();
     for (index = 0; index < 508; index++) {
@@ -519,7 +519,7 @@ s32 func_15019464(Game45B80Command *arg0, s16 arg1) {
         return (s32)arg0;
     }
     arg0 = (Game45B80Command *)func_1510FEA0((s32)arg0, currentLevel);
-    if ((func_1517EFAC(arg1) != 0) || (D_800D18A0 & (1 << arg1))) {
+    if ((screenFadeIsOpaque(arg1) != 0) || (D_800D18A0 & (1 << arg1))) {
         return (s32)arg0;
     }
     return func_1510B9D0(func_1515D6D0((s32)arg0, arg1), arg1);
@@ -543,7 +543,7 @@ s32 func_150195A0(Game45B80Command *arg0, s16 arg1) {
     if (D_80084480 != 0) {
         return (s32)arg0;
     }
-    if ((func_1517EFAC(arg1) != 0) || (D_800D18A0 & (1 << arg1))) {
+    if ((screenFadeIsOpaque(arg1) != 0) || (D_800D18A0 & (1 << arg1))) {
         return (s32)arg0;
     }
     if (maxPlayerIndex > 0) {
@@ -609,7 +609,7 @@ void func_150198FC(Game45B80Command *arg0) {
     } else {
         D_80082F90 = 0;
     }
-    if (func_1517EFAC(0) == 0) {
+    if (screenFadeIsOpaque(0) == 0) {
         arg0 = func_15181EE0(func_15172F70(func_1517E28C(arg0, currentLevel)));
     }
     arg0 = func_1517F564(arg0);
@@ -620,16 +620,16 @@ void func_150198FC(Game45B80Command *arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150198FC */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_45B80/func_150198FC.s")
-s32 func_1517F4D8(s32, s32);
-s32 func_1517F3A0(s32, s32);
+s32 screenTintDraw(s32, s32);
+s32 screenFadeDraw(s32, s32);
 s32 func_15180580(s32, s32);
 s32 func_1507DB6C(s32, s32);
 
 s32 func_15019BB8(Game45B80Command *arg0, s32 arg1) {
     { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)renderViews + (arg1 * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
     arg0 = func_1501A490(arg0, arg1, 0, 0, 0, 0);
-    arg0 = (Game45B80Command *)func_1517F4D8((s32)arg0, arg1);
-    arg0 = (Game45B80Command *)func_1517F3A0((s32)arg0, arg1);
+    arg0 = (Game45B80Command *)screenTintDraw((s32)arg0, arg1);
+    arg0 = (Game45B80Command *)screenFadeDraw((s32)arg0, arg1);
     arg0 = (Game45B80Command *)func_15180580((s32)arg0, arg1);
     if ((D_800D18A0 & (1 << arg1)) || (D_800D18A2 & (1 << arg1))) {
         arg0 = (Game45B80Command *)func_1507DB6C((s32)arg0, arg1);

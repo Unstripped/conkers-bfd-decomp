@@ -78,13 +78,13 @@ typedef struct GameFF5C0Params {
     u8 field_3D;
 } GameFF5C0Params;
 
-s32 func_1517F08C(s32, s32, s32, s32, s32, s32);
+s32 screenOverlayFill(s32, s32, s32, s32, s32, s32);
 
 s32 func_150D22F4(s32 arg0, GameFF5C0Params *arg1, s16 arg2) {
     if (arg1->field_28 == 1) {
-        arg0 = func_1517F08C(arg0, arg1->field_3C, 0xFF, 0xFF, 0xFF, arg2);
+        arg0 = screenOverlayFill(arg0, arg1->field_3C, 0xFF, 0xFF, 0xFF, arg2);
     } else {
-        arg0 = func_1517F08C(arg0, arg1->field_3D, 0, 0, 0, arg2);
+        arg0 = screenOverlayFill(arg0, arg1->field_3D, 0, 0, 0, arg2);
     }
     return arg0;
 }

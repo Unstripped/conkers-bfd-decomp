@@ -12,7 +12,7 @@ typedef struct Game209B50Vector {
 
 void func_15103254(s32, s32, f32, void *, s32, s32, s32);
 void func_15150178(s16 *, f32 *, s32, u8, s32);
-void func_15182670(s32, s32, s32, s32, s32, s32, s32, s32);
+void screenFlashSpawn(s32, s32, s32, s32, s32, s32, s32, s32);
 f32 randomUnitFloat(void);
 extern f32 D_800AB518, D_800AB51C, D_800AB520, D_800AB524;
 
@@ -65,7 +65,7 @@ void func_151DC6A0(void *arg0, u8 arg1, s32 arg2) {
         func_15150178(&packet.field00, packet.position.values, 0, arg1, arg2);
     }
     func_151D3F14(arg0, arg1, arg2);
-    func_15182670(0xFF, 0xFF, 0xFF, ((randomU32() % 51U) + 0x96) & 0xFF,
+    screenFlashSpawn(0xFF, 0xFF, 0xFF, ((randomU32() % 51U) + 0x96) & 0xFF,
                   (randomU32() % 5U) + 8, 0, arg1, arg2);
 }
 

@@ -5,7 +5,7 @@
 
 /* 14-byte scenery record: built by the record creators (game_36680.c:
  * func_1500AF08 and its callers) and sorted in place by game_1A89B0.c
- * (func_1517B89C). recordTable holds levelSettings->count of them;
+ * (recordTableSort). recordTable holds levelSettings->count of them;
  * resource indexes recordResourceInfo (10-byte stride).
  */
 typedef struct Game36680Record {
