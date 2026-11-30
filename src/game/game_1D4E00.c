@@ -18,9 +18,47 @@
  */
 
 void *func_10022EC0(void *, const void *, u32);
-void func_100226F0(void *, s32, void *, s32);
+void func_100226F0(void *, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1D4E00/func_151A7950.s")
+typedef struct D5B2TrailDesc {
+    s16 lifetime;
+    s16 count;
+    u8 pad4[0x4C];
+} D5B2TrailDesc;
+
+typedef struct D5B2Trail {
+    u8 pad0[0x10];
+    D5B2TrailDesc desc; /* 0x10: copy of the 0x50-byte descriptor */
+    f32 (*end)[6];      /* 0x60 */
+    f32 (*points)[6];   /* 0x64 */
+    f32 timer;          /* 0x68 */
+    u8 pad6C[0x10];     /* 0x6C */
+    s32 field7C;        /* 0x7C */
+    f32 data[1][6];     /* 0x80 */
+} D5B2Trail;
+
+void *func_151A7950(u8 *arg0, s32 arg1, u8 arg2, s32 arg3) {
+    D5B2Trail *trail;
+    D5B2TrailDesc *desc = (D5B2TrailDesc *)arg0;
+
+    trail = func_15167A68(0x2D, arg3, desc->count * sizeof(f32[6]) + arg1 + 0x80, 1, arg2, 1);
+    if (trail == 0) {
+        return 0;
+    }
+    func_10022EC0(&trail->desc, desc, sizeof(D5B2TrailDesc));
+    trail->points = trail->data;
+    trail->end = trail->points + desc->count;
+    trail->timer = 0.0f;
+    trail->points[0][0] = 0.0f;
+    trail->points[0][1] = 0.0f;
+    trail->points[0][2] = 0.0f;
+    trail->points[desc->count - 1][0] = 0.0f;
+    trail->points[desc->count - 1][1] = 0.0f;
+    trail->points[desc->count - 1][2] = 1.0f;
+    func_100226F0(trail->pad6C, 0x10);
+    trail->field7C = (trail->desc.count << 6) + 0x140;
+    return trail;
+}
 typedef struct {
     u8 pad0[0x64];
     f32 (*points)[6];

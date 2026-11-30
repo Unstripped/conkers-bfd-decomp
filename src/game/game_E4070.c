@@ -146,15 +146,16 @@ typedef struct {
 
 extern u8 D_80091918;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150B6E3C CURRENT (625) */
 void func_150B6E3C(GameE4070Effect *effect) {
+    f32 diff;
     s32 distance;
     s32 opacity;
 
-    if (effect->cycles == 0 || effect->target_phase != effect->phase ||
-        (effect->y < (f32)effect->target_y ?
-            -(effect->y - (f32)effect->target_y) :
-            effect->y - (f32)effect->target_y) > (f32)(frameTicks * 3)) {
+    diff = 0.0f; // FAKE: numbers diff before effect->y: unconstrained first-fit colouring gives diff f0, y f2, (f32)target_y f12
+    if (effect->cycles == 0 || effect->phase != effect->target_phase ||
+        ((effect->y < (f32)effect->target_y) ?
+            (diff = -(effect->y - (f32)effect->target_y)) :
+            (diff = effect->y - (f32)effect->target_y)) > (f32)(frameTicks * 3)) {
         effect->y -= (f32)(frameTicks * 3);
         if (effect->y <= 140.0f) {
             effect->phase += 0x100;
@@ -176,9 +177,9 @@ void func_150B6E3C(GameE4070Effect *effect) {
     } else {
         effect->y = (f32)effect->target_y;
         if (effect->target_y == 170) {
-            opacity = effect->opacity + frameTicks * 8;
+            opacity = effect->opacity;
+            opacity += frameTicks * 8;
             if (opacity >= 0x100) {
-                opacity = 0;
                 effect->cycles++;
                 if (effect->cycles == 3) {
                     effect->resource = &D_80091918;
@@ -190,6 +191,7 @@ void func_150B6E3C(GameE4070Effect *effect) {
                     effect->target_phase = 0;
                     return;
                 }
+                opacity = 0;
             }
             effect->opacity = opacity;
         } else {
@@ -206,8 +208,6 @@ void func_150B6E3C(GameE4070Effect *effect) {
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150B6E3C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_E4070/func_150B6E3C.s")
 void func_150B709C(void *arg0) {
     s32 var_v0;
     s32 var_v1;
@@ -280,66 +280,6 @@ typedef struct {
 extern u8 D_80091924;
 extern s32 D_800BE638;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150B7220 CURRENT (4246) */
-void func_150B7220(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    GameE4070Descriptor descriptor;
-    s32 packed_x;
-    s32 packed_y;
-    s32 extent;
-    s32 top, bottom, left, right;
-
-    packed_x = (u32)arg0 << 16;
-    packed_y = arg1 & 0xFFFF;
-    descriptor.field2A = 0x1000;
-    descriptor.resource = &D_80091924;
-    descriptor.field08 = packed_x | packed_y;
-    descriptor.field28 = 0x1000;
-    descriptor.field0C = arg2;
-    descriptor.position[0] = arg2;
-    descriptor.position[2] = 0;
-    descriptor.field24 = 0;
-    descriptor.field26 = 0;
-    descriptor.field2C = 0x10;
-    descriptor.field2E = 0x10;
-    descriptor.field30 = 7;
-    descriptor.field31 = 2;
-    descriptor.field32 = 0xFF;
-    descriptor.field33 = 0;
-    descriptor.field34 = 0;
-    descriptor.field35 = 0xFF;
-    descriptor.field36 = 7;
-    descriptor.field37 = 0x11;
-    if (arg0 < (D_800BE638 >> 1)) {
-        extent = D_800BE638 - arg0;
-    } else {
-        extent = arg0;
-    }
-    top = arg1 - extent;
-    descriptor.field10 = packed_x | (top & 0xFFFF);
-    descriptor.field39 = 0;
-    descriptor.position[1] = 0;
-    descriptor.scale_x = arg0;
-    descriptor.scale_y = top;
-    func_15169900(&descriptor, arg3);
-    bottom = arg1 + extent;
-    descriptor.field10 = packed_x | (bottom & 0xFFFF);
-    descriptor.field39 = 8;
-    descriptor.scale_y = bottom;
-    func_15169900(&descriptor, arg3);
-    left = arg0 - extent;
-    descriptor.scale_x = left;
-    descriptor.field10 = ((u32)left << 16) | packed_y;
-    descriptor.field39 = 4;
-    descriptor.position[1] = 0x100;
-    descriptor.scale_y = arg1;
-    func_15169900(&descriptor, arg3);
-    right = arg0 + extent;
-    descriptor.field10 = ((u32)right << 16) | packed_y;
-    descriptor.field39 = 0;
-    descriptor.scale_x = right;
-    func_15169900(&descriptor, arg3);
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_150B7220 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_E4070/func_150B7220.s")
 void func_150B73F0(void *arg0) {
     s16 target_y;

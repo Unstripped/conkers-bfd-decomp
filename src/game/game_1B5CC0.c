@@ -304,64 +304,57 @@ void func_15188E48(u8 *arg0) {
 extern u8 **D_80089240;
 extern u8 **D_80089250[];
 extern u16 D_800DBEE8[];
-extern u8 *placedObjects;
+extern s32 placedObjects;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15188F84 CURRENT (3198) */
+typedef struct D5B2FrameCopy {
+    u8 unk0;
+    u8 count;    /* 0x01 */
+    u8 progress; /* 0x02 */
+    u8 pad3[5];
+    u8 *frames;  /* 0x08: count 0x40-byte frames per draw buffer */
+    u8 pad0C[4];
+    s32 owner;   /* 0x10: placed object */
+} D5B2FrameCopy;
+
 void func_15188F84(u8 *arg0) {
-    s32 temp_s0;
-    s32 temp_s5;
-    s32 var_s1;
-    s32 var_v1;
-    s32 var_v1_2;
-    u8 *var_v0;
-    u8 temp_t1;
-    u8 temp_v0;
-    u8 *temp_s4;
-    u8 *var_a0;
-    u16 *count = D_800DBEE8;
+    s32 count;
+    s32 cur;
+    s32 other;
+    s32 i;
+    s32 j;
+    u8 *target;
+    u8 *dst;
+    D5B2FrameCopy *copy;
+    s32 view;
 
-    temp_t1 = arg0[1];
-    var_v1 = 0;
-    temp_s5 = (drawBufferIndex ^ 1) * temp_t1;
-    if (count[0] > 0) {
-        var_v0 = *D_80089240;
-loop_2:
-        if (*(u8 **)(arg0 + 0x10) != placedObjects + (*(u16 *)var_v0 * 0xA0)) {
-            var_v1 += 1;
-            var_v0 += 4;
-            if (var_v1 < count[0]) {
-                goto loop_2;
-            }
+    copy = (D5B2FrameCopy *)arg0;
+    view = 0;
+    count = copy->count;
+    cur = drawBufferIndex * count;
+    other = (drawBufferIndex ^ 1) * count;
+    for (i = 0; i < D_800DBEE8[view]; i++) {
+        if (copy->owner == *(u16 *)(*(&D_80089240)[view] + i * 4) * 0xA0 + placedObjects) {
+            break;
         }
     }
-    if (var_v1 == count[0]) {
-        arg0[2] = 0;
+    if (i == D_800DBEE8[view]) {
+        copy->progress = 0;
         return;
     }
-    var_v1_2 = 0;
-    var_s1 = drawBufferIndex * temp_t1;
-    temp_s4 = *D_80089250[drawBufferIndex] +
-              (*(u16 *)(*D_80089240 + (var_v1 * 4)) << 6);
-    if (temp_t1 > 0) {
-        do {
-            temp_s0 = var_v1_2 + 1;
-            if (temp_t1 == temp_s0) {
-                var_a0 = temp_s4;
-            } else {
-                var_a0 = *(u8 **)(arg0 + 8) + ((var_v1_2 + temp_s5 + 1) << 6);
-            }
-            func_10023A10(var_a0, *(u8 **)(arg0 + 8) + (var_s1 << 6), 0x40);
-            var_v1_2 = temp_s0;
-            var_s1 += 1;
-        } while (temp_s0 != temp_t1);
+    target = *D_80089250[drawBufferIndex] + (*(u16 *)(*(&D_80089240)[view] + i * 4) << 6);
+    for (i = 0; i < count; i++) {
+        j = i + 1;
+        if (count == j) {
+            dst = target;
+        } else {
+            dst = copy->frames + ((i + other + 1) << 6);
+        }
+        func_10023A10(dst, copy->frames + ((cur + i) << 6), 0x40);
     }
-    temp_v0 = arg0[2];
-    if (arg0[1] != temp_v0) {
-        arg0[2] = temp_v0 + 1;
+    if (copy->progress != copy->count) {
+        copy->progress++;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15188F84 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1B5CC0/func_15188F84.s")
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1B5CC0/func_15189118.s")
 void func_100043B4(s32 arg0, s32 arg1, void *arg2);
 
@@ -378,94 +371,9 @@ extern u8 actors;
 extern s32 D_800DF7C0;
 extern s8 D_800DF7C4;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151895F4 CURRENT (3031) */
-s32 func_151895F4(s32 arg0, u8 *arg1, s16 arg2) {
-    s32 output;
-    s32 previous;
-    s32 actor_index;
-    s32 rate;
-    s32 stride;
-    s32 offset;
-    s32 phase;
-    s32 count;
-    s32 channel;
-    u8 total;
-    u8 scale;
-    u8 step;
-    u8 *actor;
-
-    if (arg1[2] == 0) {
-        return arg0;
-    }
-    func_1503DA9C(*(u8 **)(arg1 + 0x10),
-                   func_150849CC(*(u8 **)(arg1 + 0x10), &output), output, 1);
-    scale = arg1[1];
-    step = arg1[3];
-    rate = func_1502DB20((*(u8 **)(arg1 + 0x10))[4]);
-    actor = *(u8 **)(arg1 + 0x10);
-    stride = drawBufferIndex * rate * scale;
-    actor_index = (actor - &actors) / 0x32C;
-    total = arg1[2];
-    if ((actor_index < 0) || (actor_index >= 0x19)) {
-        return arg0;
-    }
-    previous = *(s32 *)(actor + 0x94);
-    count = 0;
-    *(s32 *)(actor + 0x94) = *(s32 *)(arg1 + 0x14);
-    if (total > 0) {
-        phase = step * 0x60;
-        channel = stride;
-        do {
-            D_800DF7C0 = *(s32 *)(arg1 + 8) + (channel << 6);
-            D_800DF7C4 = phase >> 8;
-            arg0 = func_1502C974(arg0, actor_index, arg2, 4, 1);
-            count += 1;
-            phase += step << 5;
-            channel += rate;
-        } while (count != total);
-    }
-    *(s32 *)(*(u8 **)(arg1 + 0x10) + 0x94) = previous;
-    return arg0;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_151895F4 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1B5CC0/func_151895F4.s")
 s32 func_151137D4(s32, void *, s32, s32, s32, s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151897A4 CURRENT (677) */
-s32 func_151897A4(s32 arg0, u8 *arg1, s16 arg2) {
-    s32 saved;
-    register s32 var_s0;
-    register s32 var_s1;
-    register s32 var_s2;
-    register s32 var_s5;
-    u8 temp_a0;
-    u8 temp_a3;
-
-    temp_a3 = arg1[2];
-    if (temp_a3 == 0) {
-        return arg0;
-    }
-    temp_a0 = arg1[3];
-    var_s1 = temp_a0 * 0x60;
-    var_s0 = 0;
-    var_s5 = temp_a3;
-    var_s2 = drawBufferIndex * arg1[1];
-    saved = (*(u8 **)(arg1 + 0x10))[0x8A];
-    if (temp_a3 > 0) {
-        do {
-            (*(u8 **)(arg1 + 0x10))[0x8A] = var_s1 >> 8;
-            arg0 = func_151137D4(
-                arg0, *(void **)(arg1 + 0x10),
-                *(s32 *)(arg1 + 8) + (var_s2 << 6), arg2, 0, 0);
-            var_s0++;
-            var_s1 += temp_a0 << 5;
-            var_s2++;
-        } while (var_s0 != var_s5);
-    }
-    (*(u8 **)(arg1 + 0x10))[0x8A] = saved;
-    return arg0;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_151897A4 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1B5CC0/func_151897A4.s")
 void func_151898C0(s32 arg0, s32 arg1) {
     void *node;
