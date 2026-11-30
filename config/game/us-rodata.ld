@@ -634,6 +634,8 @@ SECTIONS
     .game_rodata_ca630 0x8009F1AC (INFO) : SUBALIGN(4) { *game_CA630.o(.rodata) }
     /* Ten switch targets: docs/evidence/data-layout/game_e4070_jump_table.md. */
     .game_rodata_e4070 0x8009FD00 (INFO) : SUBALIGN(4) { *game_E4070.o(.rodata) }
+    /* The TU's own .bss, defined in C: docs/evidence/data-layout/game_e4070_bss.md. */
+    .game_bss_e4070 0x800D9890 (NOLOAD) : SUBALIGN(16) { *game_E4070.o(.bss) }
     /* Literals and forty-one switch targets: docs/evidence/data-layout/game_12f400_jump_table.md. */
     .game_rodata_12f400 0x800A228C (INFO) : SUBALIGN(4) { *game_12F400.o(.rodata) }
     /* Thirty switch targets: docs/evidence/data-layout/game_15bd90_jump_table.md. */
@@ -947,6 +949,7 @@ __game_rodata_15d730_payload_size = 0x44;
 ASSERT(SIZEOF(.game_rodata_15bd90) == 0x80, "game_15BD90 table extent changed")
 __game_rodata_15bd90_payload_size = 0x78;
 ASSERT(SIZEOF(.game_rodata_e4070) == 0x30, "game_E4070 table extent changed")
+ASSERT(SIZEOF(.game_bss_e4070) == 0x30, "game_E4070 .bss extent changed")
 __game_rodata_e4070_payload_size = 0x28;
 ASSERT(SIZEOF(.game_rodata_1bfcb0) == 0x20, "game_1BFCB0 table extent changed")
 __game_rodata_1bfcb0_payload_size = 0x14;
