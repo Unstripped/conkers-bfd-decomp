@@ -573,7 +573,58 @@ typedef struct GameA28B0ObjectSlot {
 
 extern void *modelInfoTable[];
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_A28B0/func_150768DC.s")
+typedef struct D4IActorView {
+    u8 pad0[0x2CA];
+    s8 field_2CA;
+} D4IActorView;
+
+void func_150768DC(void) {
+    f32 distance;
+    f32 nearest;
+    GameA28B0State *other;
+    GameA28B0State *target;
+    s32 index;
+    s32 selfIndex;
+    s32 width;
+    u8 direction;
+    u8 *record;
+
+    nearest = scriptOperand0 * 8;
+    currentActor->field_A8 = 0;
+    selfIndex = (GameA28B0ObjectSlot *)currentActor - (GameA28B0ObjectSlot *)&actors;
+    other = (GameA28B0State *)&actors;
+    for (index = 0; index != 25; index++, other = (GameA28B0State *)((u8 *)other + 0x32C)) {
+        if (other->field_0 != 0 && *((u8 *)other + 0x1CA) != 0 && (*(s32 *)((u8 *)other + 0xF8) & 0x20) &&
+            index != selfIndex && (scriptOperand1 != 0 || other->modelIndex != currentActor->modelIndex)) {
+            if (fabsf(currentActor->position_y - other->position_y) > 50.0f) {
+                continue;
+            }
+            distance = actorDistance3D(currentActor, other);
+            if (distance < nearest) {
+                record = modelInfoTable[currentActor->modelIndex];
+                width = record[0x17];
+                direction = yawFromXZDelta(other->position_x - currentActor->position_x,
+                                           currentActor->position_z - other->position_z, 0) >> 8;
+                if ((((currentActor->field_76 >> 8) + ((D4IActorView *)currentActor)->field_2CA - direction +
+                      width / 2) & 0xFF) < width) {
+                    currentActor->field_A8 = index + 0x80;
+                    nearest = distance;
+                }
+            }
+        }
+    }
+    if (currentActor->field_A8 != 0) {
+        *(s32 *)((u8 *)currentActor + 0x218) = actorFindScript(0, scriptOperand3);
+        *(s32 *)((u8 *)currentActor + 0x218) -= 5;
+        if (scriptOperand2 != 0) {
+            direction = currentActor->field_A8;
+            target = (GameA28B0State *)((u8 *)&actors + (direction & 0x7F) * 0x32C);
+            *(s32 *)((u8 *)target + 0x218) = 0;
+            target->field_232 = scriptOperand2;
+            target->targetSlot = selfIndex;
+        }
+    }
+}
 void func_15076B5C(void) {
     currentActor->targetSlot = currentActor->field_A8 & 0x7F;
 }

@@ -1,9 +1,9 @@
-// scriptEvalActorCondition (src/game/game_A28B0.c): stage 1: score=none; not attempted/scored this pass (budget): retired-tool candidate with field_222 -> targetSlot; 19-case switch on scriptOperand2 + 6 comparison modes. Next: m2c/similar, jtbl, case-6 angle conversion.
+// scriptEvalActorCondition (src/game/game_A28B0.c): stage 5: full=88 text=86 reloc=2 shape=22 (reloc = own jtbl_8009A14C 19 words); D4I first pass: frame 0x28 needs two word locals declared between value (0x24) and heading (0x1B) (s32 difference, other); value stays in memory (uninitialised on the default path) as in the target. Left: case 6 only, a register web: target has a1 for the field_7A load and the post-call heading reload (lbu a1 after consuming ring slot t3), so value's per-case pieces take a2; ours value=a1, heading uncoloured (both pieces adjsave 0: 1 ref - reload/regsave cost). 'heading = field_7A >> 8; heading -= 0x40;' colours heading a1 (pre-call part matches, value=a2, shape 10) but its post-call rlod no longer consumes t3, shifting every later ring temp (full 140). Next: a post-call a1 candidate fed from the uncoloured heading load (ucvt web, Q0927) with the pre-call a1.
 s32 scriptEvalActorCondition(s32 arg0) {
     s32 value;
-    u8 heading;
     s32 difference;
     GameA28B0State *other;
+    u8 heading;
     u8 *nested;
 
     switch (scriptOperand2) {
