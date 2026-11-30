@@ -399,7 +399,96 @@ s32 func_15160CDC(void *owner, u8 arg1, void *vector, void *otherVector, f32 sca
     }
     return result;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/light/func_15160E30.s")
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
+void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
+
+s32 func_15160E30(void *arg0) {
+    u8 *state;
+    u8 *actor;
+    f32 *direction;
+    f32 hitPos[3];
+    f32 delta[3];
+    u32 hit[25];
+
+    actor = *(u8 **)((u8 *)arg0 + 0x18);
+    state = (u8 *)arg0 + 0x18;
+    if (*(s32 *)actor == 0) {
+        return 0;
+    }
+    if (state[4] != actor[0x3B]) {
+        return 0;
+    }
+    if (*(s32 *)(actor + 0x1D4) != 0 && (state[0x24] & 1) && (actor[0x74] & 0xF) != 0xF) {
+        direction = delta;
+        {
+            f32 *src[2];
+            f32 *dst[2];
+
+            src[0] = (f32 *)(state + 8);
+            src[1] = (f32 *)(state + 0x14);
+            dst[0] = hitPos;
+            dst[1] = direction;
+            matrixTransformOffsets(src, dst, (state[5] << 6) + *(s32 *)(actor + 0x1D4), 2);
+        }
+        direction[0] -= hitPos[0];
+        direction[1] -= hitPos[1];
+        direction[2] -= hitPos[2];
+        {
+            f32 length;
+            f32 invLength;
+            u8 *obj;
+
+            if (vec3Normalize(direction, direction, &length, &invLength) == 0) {
+                *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0xE) = *(f32 *)(actor + 0x14);
+                *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x10) = *(f32 *)(actor + 0x18);
+                *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x12) = *(f32 *)(actor + 0x1C);
+                (*(u8 **)((u8 *)arg0 + 0x14))[0x2F] = 0;
+                (*(u8 **)((u8 *)arg0 + 0x14))[9] = 1;
+                return 1;
+            }
+            func_15081690(actor, hitPos[0], hitPos[1], hitPos[2], direction[0], direction[1], direction[2],
+                          hit, 0.0f, 0, 0, 1, -1, 0, 0);
+            if (((u8 *)hit)[0x59] == 0) {
+                *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0xE) = *(f32 *)(actor + 0x14);
+                *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x10) = *(f32 *)(actor + 0x18);
+                *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x12) = *(f32 *)(actor + 0x1C);
+                (*(u8 **)((u8 *)arg0 + 0x14))[0x2F] = 0;
+                (*(u8 **)((u8 *)arg0 + 0x14))[9] = 1;
+                return 1;
+            }
+            if (state[0x24] & 2) {
+                obj = *(u8 **)hit;
+                if (((u8 *)hit)[0x59] >= 2 && obj[4] == 0x9E) {
+                    *(s32 *)(obj + 0x2E4) = 1;
+                }
+            }
+            *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0xE) = ((f32 *)hit)[2];
+            *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x10) = ((f32 *)hit)[3];
+            *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x12) = ((f32 *)hit)[4];
+            {
+                f32 value;
+
+                value = ((f32 *)hit)[1] * *(f32 *)(state + 0x20);
+                if (value > 255.0f) {
+                    value = 255.0f;
+                }
+                if (value < 0.0f) {
+                    value = 0.0f;
+                }
+                (*(u8 **)((u8 *)arg0 + 0x14))[0x2F] = value;
+            }
+            (*(u8 **)((u8 *)arg0 + 0x14))[9] = 0;
+        }
+    } else {
+        *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0xE) = *(f32 *)(actor + 0x14);
+        *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x10) = *(f32 *)(actor + 0x18);
+        *(s16 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x12) = *(f32 *)(actor + 0x1C);
+        (*(u8 **)((u8 *)arg0 + 0x14))[0x2F] = 0;
+        (*(u8 **)((u8 *)arg0 + 0x14))[9] = 1;
+    }
+    return 1;
+}
 
 s32 func_15161238(LightEntry *entry, LightEntry *other) {
     if (entry->unk0 == 0) {
@@ -936,7 +1025,50 @@ typedef struct Light6295CLocals {
     void *saved;
 } Light6295CLocals;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/light/func_1516295C.s")
+void *func_1516295C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
+                   s8 arg5, s8 arg6, s8 arg7, s8 arg8, s8 arg9,
+                   s32 arg10, u8 arg11, s32 arg12) {
+    void *result;
+    GameLightDescriptor descriptor;
+    Light6295CPayload payload;
+
+    if (arg1 >= 5) {
+        return 0;
+    }
+    payload.color[0] = arg6;
+    payload.color[1] = arg7;
+    payload.color[2] = arg8;
+    payload.color[3] = arg9;
+    payload.values[0] = D_800A6880[arg1];
+    payload.values[1] = D_800A6894[arg1];
+    payload.values[2] = D_800A6880[arg1] - D_800A6894[arg1];
+    payload.values[3] = D_800A68A8[arg1];
+    payload.values[4] = D_800A68BC[arg1];
+    payload.values[5] = D_800A68BC[arg1] + D_800A68D0[arg1];
+    payload.values[6] = D_800A68BC[arg1] + D_800A68D0[arg1] + D_800A68E4[arg1];
+    payload.values[7] = D_800A68BC[arg1] + D_800A68D0[arg1] + D_800A68E4[arg1] + D_800A68D0[arg1];
+    if (payload.values[3] < D_800A68BC[arg1]) {
+        payload.phase = 0;
+    } else if (payload.values[3] < payload.values[5]) {
+        payload.phase = 1;
+    } else if (payload.values[3] < payload.values[6]) {
+        payload.phase = 2;
+    } else if (payload.values[3] < payload.values[7]) {
+        payload.phase = 3;
+    } else {
+        payload.phase = 4;
+    }
+    descriptor.flags = arg3;
+    descriptor.updateIndex = arg5;
+    descriptor.lifetime = arg4;
+    descriptor.typeIndex = arg2;
+    payload.values[8] = 1.0f / D_800A68D0[arg1];
+    result = func_1516037C(&descriptor, arg0, arg10 + 0x30, arg11, arg12);
+    if (result != 0) {
+        func_10022EC0((u8 *)result + 0x18, &payload, 0x30);
+    }
+    return result;
+}
 extern void (*D_8008B364[])(void *);
 
 s32 func_15162B28(u8 *effect) {
