@@ -148,3 +148,9 @@
 {"ts":"2026-11-29T15:41:20Z","spawn_key":"lead-measure.KQB","agent":"KQB","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-11-29T15:41:21Z","spawn_key":"lead-measure.KQC","agent":"KQC","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-11-29T15:41:22Z","spawn_key":"lead-measure.KQD","agent":"KQD","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-11-30T02:21:22Z","spawn_key":"lead-decomp.D4A","agent":"D4A","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-11-30T02:21:23Z","spawn_key":"lead-decomp.D4B","agent":"D4B","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-11-30T02:21:24Z","spawn_key":"lead-decomp.D4C","agent":"D4C","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-11-30T02:21:26Z","spawn_key":"lead-decomp.D4D","agent":"D4D","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-11-30T02:21:28Z","spawn_key":"lead-decomp.Cleanfunc_150380C0","agent":"Cleanfunc_150380C0","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-11-30T02:55:07Z","spawn_key":"lead-decomp.D4E","agent":"D4E","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
