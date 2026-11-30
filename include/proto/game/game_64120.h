@@ -52,6 +52,6 @@ void func_1503A678(void);
 void func_1503A7F0(void);
 #endif
 #ifndef PROTO_SKIP_func_1503B708
-void func_1503B708(void *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
+void func_1503B708(f32 *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
 #endif
 #endif
