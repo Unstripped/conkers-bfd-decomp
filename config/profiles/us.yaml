@@ -272,6 +272,8 @@ segments:
       - [0x2C930, rodata]
       - [0x2C960, lib, librsp, asp_data, .rodata]
       - { type: bss, name: 2D4B0, vram: 0x8002D4B0 }
+      - { type: .bss, name: main/init_50A0, vram: 0x8003B260 }
+      - { type: bss, name: 3BC30, vram: 0x8003BC30 }
       - { start: 0x2D4B0, type: lib, name: libultrare, object: osc, section: .bss, vram: 0x80042800 }
       - { start: 0x2D4B0, type: lib, name: libultrare, object: n_csplayer, section: .bss, vram: 0x80042810 }
       - { type: bss, name: 42850, vram: 0x80042850 }

@@ -1,7 +1,7 @@
 #include "types.h"
 #include "libultra_os.h"
 
-typedef struct ThreadState ThreadState;
+typedef OSThread ThreadState;
 
 typedef struct D3ESchedulerClient {
     struct D3ESchedulerClient *next;
@@ -9,12 +9,50 @@ typedef struct D3ESchedulerClient {
     u32 flags;
 } D3ESchedulerClient;
 
+/* Stack of D_8003B6A0; its top is D_8003B660. */
+u64 D_8003B260[0x80];
+OSMesg D_8003B660[4];
+OSMesg D_8003B670[4];
+OSMesg D_8003B680[8];
+ThreadState D_8003B6A0;
+/* Stack of D_8003B9F0; its top is D_8003B9D0. */
+u64 D_8003B850[0x30];
+OSMesgQueue D_8003B9D0;
+OSMesg D_8003B9E8[2];
+ThreadState D_8003B9F0;
+u8 D_8003BBA0[0x80];
+
 extern D3ESchedulerClient *D_8003B234;
 extern OSMesgQueue *D_8003B230;
+extern u8 D_8003B238;
+extern u8 D_8003B239;
+extern u8 D_8003B23A;
+extern OSMesgQueue D_8003B1E8;
+extern OSMesgQueue D_8003B200;
+extern OSMesgQueue D_8003B218;
+void D_100049E0(void *);
 void func_800037F0(ThreadState *, s32, void (*)(void *), void *, void *, s32);
 void func_80022A60(ThreadState *);
+void func_800039C0(void);
+void func_80024EA0(OSMesgQueue *, OSMesg, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/init_50A0/func_800050A0.s")
+void func_800050A0(OSMesgQueue *arg0) {
+    D_8003B260[0] = 0xFEFEFEFE;
+    D_8003B234 = NULL;
+    D_8003B230 = arg0;
+    D_8003B238 = 0xFF;
+    D_8003B239 = 0;
+    D_8003B23A = 0;
+    func_80023790(&D_8003B1E8, D_8003B660, 3);
+    func_80023790(&D_8003B200, D_8003B670, 1);
+    func_80023790(&D_8003B218, D_8003B680, 8);
+    func_800039C0();
+    func_80024EA0(&D_8003B218, NULL, 1);
+    func_800237C0(9, &D_8003B218, (OSMesg)1);
+    func_800237C0(4, &D_8003B218, (OSMesg)2);
+    func_800037F0(&D_8003B6A0, 0x14, D_100049E0, NULL, &D_8003B660, 0xD);
+    func_80022A60(&D_8003B6A0);
+}
 
 void func_800051C8(D3ESchedulerClient *client, OSMesgQueue *queue) {
     client->queue = queue;
@@ -28,9 +66,6 @@ void func_800051E8(void) {
     func_80023580(D_8003B230, D_8003B240, 0);
 }
 
-extern OSMesgQueue D_8003B9D0;
-extern OSMesg D_8003B9E8[];
-extern ThreadState D_8003B9F0;
 void D_100052A0(void *);
 
 void func_80005218(void) {
@@ -51,6 +86,61 @@ typedef struct D3EPakDevice {
     u8 activeBank;
 } D3EPakDevice;
 
+extern s32 __osShutdown;
+extern u8 D_8002AAE0;
+extern u8 D_8002AAE4;
+extern u8 D_8002AC5C;
+extern ThreadState D_80031AE0;
+extern ThreadState D_80035910;
+extern u8 D_80084064;
+extern D3EPakDevice D_800BE760[4];
+extern OSMesgQueue D_800BE900;
+extern u8 D_800BE944[4];
+extern u8 D_800BE948[4];
+extern OSMesg D_800BE990;
+void func_80022E00(ThreadState *);
+void func_80022BB0(ThreadState *, s32);
+void func_800093CC(void);
+u64 func_80024F40(void);
+void func_800242B0(void);
+void func_80024F10(void);
+s32 func_800057E0(OSMesgQueue *, D3EPakDevice *, s32);
+s32 func_80005570(D3EPakDevice *);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/init_50A0/func_800052A0.s")
+void func_800052A0(void *arg0) {
+    static u64 D_8003BC20;
+    OSMesg msg;
+    s32 i;
 
+    msg = NULL;
+    if (__osShutdown == 0) {
+        func_80023440(&D_8003B9D0, &msg, 1);
+    }
+    D_8002AC5C = 1;
+    func_80022E00(&D_80035910);
+    func_80022E00(&D_80031AE0);
+    func_800093CC();
+    D_8003BC20 = func_80024F40();
+    func_800242B0();
+    D_8002AAE0 = 1;
+    func_80022BB0(NULL, 0xB);
+    if (D_8002AAE4 != 0) {
+        if (D_80084064 == 0) {
+            func_80023440(&D_800BE900, &D_800BE990, 1);
+        }
+        for (i = 0; i < 4; i++) {
+            if (D_800BE944[i] != 0) {
+                func_800057E0(&D_800BE900, &D_800BE760[i], i);
+                func_80005570(&D_800BE760[i]);
+                D_800BE948[i] = 0;
+            }
+        }
+    }
+    while (func_80024F40() < D_8003BC20 + 0x22ADD7) {
+    }
+    while (func_80024F40() < D_8003BC20 + 0x7270E0) {
+    }
+    func_80024F10();
+    while (1) {
+    }
+}
