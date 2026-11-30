@@ -41,17 +41,9 @@ void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
 extern f32 D_80098250;
 
-typedef struct Game64120OutputBlock {
-    u8 pad0[0x30];
-    f32 x;
-    f32 y;
-    f32 z;
-} Game64120OutputBlock;
-
-typedef struct Game64120Output {
-    u8 pad0[0x40];
-    Game64120OutputBlock block;
-} Game64120Output;
+typedef struct Game64120Matrix {
+    f32 values[16];
+} Game64120Matrix;
 
 typedef struct Game64120Record {
     s32 active;
@@ -60,7 +52,9 @@ typedef struct Game64120Record {
     f32 posX;
     f32 y;
     f32 posZ;
-    u8 pad20[0x154];
+    u8 pad20[0x64];
+    u16 unk84;
+    u8 pad86[0xEE];
     f32 x;
     f32 z;
     u8 pad17C[0x28];
@@ -69,10 +63,14 @@ typedef struct Game64120Record {
     s16 aimZ;
     s16 aimY;
     u8 pad1AC[0x28];
-    Game64120Output *output;
-    u8 pad1D8[0x120];
+    Game64120Matrix *matrices;
+    u8 pad1D8[0x110];
+    s32 unk2E8;
+    u8 pad2EC[0xC];
     u16 flags;
-    u8 pad2FA[0x2A];
+    u8 pad2FA[0x1E];
+    void *entity;
+    u8 pad31C[8];
     Game64120InitBlock *block324;
     u8 pad328[4];
 } Game64120Record;
@@ -173,11 +171,16 @@ void func_15036CE8(void) {
         D_800C3FFA++;
     }
 }
-void func_1503B708(void *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
+void func_1503B708(f32 *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
 extern f32 D_80098360;
 extern f32 D_80098628;
 typedef struct Game64120Entry {
-    u8 data[0x18];
+    f32 angleMax;
+    f32 angleMin;
+    f32 elevationMax;
+    f32 elevationMin;
+    f32 angleMargin;
+    f32 elevationMargin;
 } Game64120Entry;
 
 extern Game64120Entry D_80098068[];
@@ -185,372 +188,365 @@ extern u8 multiplayerActive;
 
 void func_15036F34(void) {
     f32 value;
-    s32 a;
+    s32 originJoint;
     s32 c;
-    s32 d;
+    s32 limitIndex;
     s32 e;
-    s32 b;
-    f32 probe;
+    s32 facingJoint;
+    f32 bestDistance;
     f32 yOffset;
-    s32 g;
-    s32 flags;
-    s32 l;
+    s32 ignoreAngle;
+    s32 preferredType;
+    s32 skipTarget;
     s32 i;
     s32 h;
-    s32 j;
-    s32 f;
+    s32 unlimitedRange;
+    s32 forceTarget;
     s32 n;
-    s32 k;
+    s32 forwardAxis;
 
-    flags = 0x100;
+    preferredType = 0x100;
     n = 1;
     c = 1;
-    d = 2;
+    limitIndex = 2;
     e = 3;
-    f = 0;
-    g = 0;
+    forceTarget = 0;
+    ignoreAngle = 0;
     h = 0;
     i = 0;
-    j = 0;
-    k = 0;
+    unlimitedRange = 0;
+    forwardAxis = 0;
     yOffset = 0.0f;
-    l = 0;
-    probe = D_80098360;
+    skipTarget = 0;
+    bestDistance = D_80098360;
     switch (actors[currentActorIndex].kind) {
     case 130:
-        a = 0xC;
-        b = 1;
+        originJoint = 0xC;
+        facingJoint = 1;
         break;
     case 162:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 164:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 94:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 151:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 49:
-        a = 5;
-        b = 4;
+        originJoint = 5;
+        facingJoint = 4;
         break;
     case 139:
-        a = 0x21;
-        b = 0x20;
+        originJoint = 0x21;
+        facingJoint = 0x20;
         break;
     case 135:
     case 181:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 134:
         if (D_800C3FFA == 0) {
-            a = 4;
-            b = 3;
+            originJoint = 4;
+            facingJoint = 3;
             c = 0xA;
         } else {
-            a = 5;
-            b = 4;
+            originJoint = 5;
+            facingJoint = 4;
         }
         break;
     case 153:
         if (D_800C3FFA == 0) {
-            a = 4;
-            b = 3;
+            originJoint = 4;
+            facingJoint = 3;
             c = 0xA;
         } else {
-            a = 5;
-            b = 4;
+            originJoint = 5;
+            facingJoint = 4;
         }
         break;
     case 17:
         if (D_800C3FFA == 0) {
-            a = 4;
-            b = 3;
+            originJoint = 4;
+            facingJoint = 3;
             c = 0xA;
         } else {
-            a = 5;
-            b = 4;
+            originJoint = 5;
+            facingJoint = 4;
         }
         break;
     case 20:
         if (D_800C3FFA == 0) {
-            a = 4;
-            b = 3;
+            originJoint = 4;
+            facingJoint = 3;
             c = 0xA;
         } else {
-            a = 5;
-            b = 4;
+            originJoint = 5;
+            facingJoint = 4;
         }
         break;
     case 121:
-        a = 0x1B;
-        b = 0x1A;
+        originJoint = 0x1B;
+        facingJoint = 0x1A;
         break;
     case 33:
-        a = 0x19;
-        b = 0x18;
+        originJoint = 0x19;
+        facingJoint = 0x18;
         break;
     case 123:
         if (D_800C3FFA == 0) {
-            a = 3;
-            b = 2;
+            originJoint = 3;
+            facingJoint = 2;
         } else {
             yOffset = -165.0f;
-            d = 0xA;
+            limitIndex = 0xA;
             c = 7;
-            switch (*(u16 *)((u8 *)&actors[currentActorIndex] + 0x84)) {
+            switch (actors[currentActorIndex].unk84) {
             case 7:
             case 9:
                 h = 1;
                 break;
             case 0x14:
-                flags = 0x7E;
+                preferredType = 0x7E;
                 yOffset = 0.0f;
                 c = 9;
-                d = 0xB;
+                limitIndex = 0xB;
                 break;
             default:
-                l = 1;
+                skipTarget = 1;
             }
             if (D_800C3FFA == 1) {
-                a = 0x16;
-                b = 0x16;
-                k = 2;
-                f = 1;
+                originJoint = 0x16;
+                facingJoint = 0x16;
+                forwardAxis = 2;
+                forceTarget = 1;
             } else {
-                a = 0x1A;
-                b = 0x1A;
-                k = 1;
+                originJoint = 0x1A;
+                facingJoint = 0x1A;
+                forwardAxis = 1;
             }
         }
-        j = 1;
+        unlimitedRange = 1;
         break;
     case 124:
-        a = 1;
-        b = 0;
+        originJoint = 1;
+        facingJoint = 0;
         h = 1;
-        k = 3;
+        forwardAxis = 3;
         break;
     case 108:
-        a = 0x11;
-        b = 0x10;
+        originJoint = 0x11;
+        facingJoint = 0x10;
         break;
     case 52:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 118:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 105:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 138:
         if (multiplayerActive != 0) {
             return;
         }
-        a = 4;
-        if (*(s32 *)((u8 *)&actors[currentActorIndex] + 0x2E8) == 1) {
+        originJoint = 4;
+        if (actors[currentActorIndex].unk2E8 == 1) {
             return;
         }
-        b = 0;
+        facingJoint = 0;
         yOffset = -100.0f;
         e = 2;
-        d = 0xC;
+        limitIndex = 0xC;
         break;
     case 90:
     case 95:
     case 116:
     case 122:
     case 141:
-        a = 3;
-        b = 2;
+        originJoint = 3;
+        facingJoint = 2;
         break;
     case 88:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 91:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 84:
-        a = 0x1D;
-        b = 0x1C;
+        originJoint = 0x1D;
+        facingJoint = 0x1C;
         h = 1;
         break;
     case 41:
-        a = 2;
-        b = 1;
+        originJoint = 2;
+        facingJoint = 1;
         break;
     case 75:
         if (D_800C3FFA == 0) {
-            a = 0x2B;
-            b = 4;
+            originJoint = 0x2B;
+            facingJoint = 4;
             c = 6;
             n = 0;
             h = 1;
         } else {
-            a = 0x2C;
-            b = 4;
+            originJoint = 0x2C;
+            facingJoint = 4;
             h = 1;
         }
-        j = 1;
+        unlimitedRange = 1;
         break;
     case 80:
     case 154:
     case 155:
-        a = 0xD;
-        b = 2;
+        originJoint = 0xD;
+        facingJoint = 2;
         break;
     case 74:
-        a = 1;
-        b = 0;
+        originJoint = 1;
+        facingJoint = 0;
         e = 1;
-        g = 1;
+        ignoreAngle = 1;
         break;
     case 71:
-        a = 1;
-        b = 0;
+        originJoint = 1;
+        facingJoint = 0;
         e = 1;
-        g = 1;
+        ignoreAngle = 1;
         break;
     case 68:
-        a = 3;
-        b = 3;
+        originJoint = 3;
+        facingJoint = 3;
         break;
     case 40:
         if (D_800C3FFA == 0) {
-            a = 2;
-            b = 0;
+            originJoint = 2;
+            facingJoint = 0;
             e = 1;
-            g = 1;
+            ignoreAngle = 1;
             c = 4;
             i = 1;
         } else {
-            a = 3;
-            b = 2;
+            originJoint = 3;
+            facingJoint = 2;
             e = 2;
-            g = 1;
+            ignoreAngle = 1;
             c = 4;
             i = 1;
         }
         break;
     case 43:
-        a = 1;
-        b = 0;
-        d = 3;
+        originJoint = 1;
+        facingJoint = 0;
+        limitIndex = 3;
         c = 3;
         e = 1;
-        g = 1;
+        ignoreAngle = 1;
         h = 1;
         break;
     case 58:
     case 61:
-        a = 5;
-        b = 4;
-        d = 5;
+        originJoint = 5;
+        facingJoint = 4;
+        limitIndex = 5;
         break;
     case 83:
     case 165:
-        a = 5;
-        b = 0;
-        d = 7;
+        originJoint = 5;
+        facingJoint = 0;
+        limitIndex = 7;
         break;
     case 54:
-        a = 4;
-        b = 3;
-        d = 4;
+        originJoint = 4;
+        facingJoint = 3;
+        limitIndex = 4;
         break;
     case 45:
-        a = 5;
-        b = 4;
+        originJoint = 5;
+        facingJoint = 4;
         h = 1;
         break;
     case 12:
     case 22:
     case 34:
     case 179:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 125:
-        a = 4;
-        b = 3;
+        originJoint = 4;
+        facingJoint = 3;
         break;
     case 32:
     case 140:
     case 147:
-        a = 2;
-        b = 1;
+        originJoint = 2;
+        facingJoint = 1;
         break;
     case 5:
     case 173:
     case 174:
     case 175:
         if (D_800C3FFA == 0) {
-            a = 1;
-            b = 0;
+            originJoint = 1;
+            facingJoint = 0;
             c = 2;
             n = 0;
         } else {
-            a = 0x10;
-            b = 1;
+            originJoint = 0x10;
+            facingJoint = 1;
         }
         break;
     case 18:
         e = 2;
-        d = 8;
-        j = 1;
+        limitIndex = 8;
+        unlimitedRange = 1;
         if (D_800C3FFA == 0) {
-            a = 1;
-            b = 0;
+            originJoint = 1;
+            facingJoint = 0;
         } else if (D_800C3FFA == 1) {
-            a = 3;
-            b = 0;
+            originJoint = 3;
+            facingJoint = 0;
         } else {
-            a = 5;
-            b = 0;
+            originJoint = 5;
+            facingJoint = 0;
         }
         h = 1;
         break;
     default:
         return;
     }
-    if (l != 0) {
+    if (skipTarget != 0) {
         value = D_80098628;
         D_800C3FE8[0] = value;
         D_800C3FE8[1] = value;
         D_800C3FE8[2] = value;
-    } else if (D_800C3FFA == 0 || f != 0) {
-        func_1503B708(D_800C3FE8, a, b, currentActorIndex,
-                      *(f32 *)((u8 *)D_80098068 + d * 24 - 24) + *(f32 *)((u8 *)D_80098068 + d * 24 - 8), flags, &probe, g, h, j, k);
+    } else if (D_800C3FFA == 0 || forceTarget != 0) {
+        func_1503B708(D_800C3FE8, originJoint, facingJoint, currentActorIndex,
+                      D_80098068[limitIndex - 1].angleMax + D_80098068[limitIndex - 1].angleMargin,
+                      preferredType, &bestDistance, ignoreAngle, h, unlimitedRange, forwardAxis);
         D_800C3FE8[1] += yOffset;
     }
-    func_15038620(a, b, D_800C3FE8, currentActorIndex, d, c, D_800C3FFA, e, g, i, 0, n, k);
+    func_15038620(originJoint, facingJoint, D_800C3FE8, currentActorIndex, limitIndex, c, D_800C3FFA, e,
+                  ignoreAngle, i, 0, n, forwardAxis);
     D_800C3FFA++;
 }
 
-extern s32 D_800CC4A4;
 void func_15038468(f32 *, f32 *, f32, f32, f32, s32);
-
-
-typedef struct D3SActorMatrices {
-    f32 (*matrices)[16];
-    u8 pad4[0x328];
-} D3SActorMatrices;
-
-#define D3S_ACTOR_MATRICES ((D3SActorMatrices *)&D_800CC4A4)
 
 s32 actorJointPointWithinAngle(s32 actorIndex, s32 originJoint, s32 facingJoint, f32 pointX,
                                f32 pointY, f32 pointZ, f32 *output, f32 maxAngle, s32 ignoreAngle,
@@ -572,12 +568,12 @@ s32 actorJointPointWithinAngle(s32 actorIndex, s32 originJoint, s32 facingJoint,
         output[2] = pointZ;
         return 1;
     }
-    first = D3S_ACTOR_MATRICES[actorIndex].matrices[originJoint];
-    if (D3S_ACTOR_MATRICES[actorIndex].matrices == NULL) {
+    first = actors[actorIndex].matrices[originJoint].values;
+    if (actors[actorIndex].matrices == NULL) {
         return 0;
     }
     do { // FAKE: ends the uopt block after the w-column stores so the 20-load cut (Q0556) does not split x from the call (x keeps f0, pointX f14)
-        second = D3S_ACTOR_MATRICES[actorIndex].matrices[facingJoint];
+        second = actors[actorIndex].matrices[facingJoint].values;
         second[11] = 0.0f;
         second[7] = 0.0f;
         second[3] = 0.0f;
@@ -609,34 +605,34 @@ extern f32 D_8009862C;
 extern s16 D_800C3FF4[];
 extern void *cameras;
 
-s32 func_15037880(s32 arg0, f32 *arg1) {
-    Game64120Record *temp_v0;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    s32 temp_t8;
+s32 func_15037880(s32 actorIndex, f32 *output) {
+    Game64120Record *actor;
+    f32 dx;
+    f32 dz;
+    s32 mode;
 
-    temp_v0 = &actors[arg0];
-    temp_t8 = (*(u16 *)((u8 *)temp_v0 + 0x2F8)) & 7;
-    if (temp_t8 == 1) {
-        arg1[0] = *(f32 *)((u8 *)cameras + 0x2F8);
-        arg1[1] = *(f32 *)((u8 *)cameras + 0x2FC);
-        arg1[2] = *(f32 *)((u8 *)cameras + 0x300);
+    actor = &actors[actorIndex];
+    mode = actor->flags & 7;
+    if (mode == 1) {
+        output[0] = *(f32 *)((u8 *)cameras + 0x2F8);
+        output[1] = *(f32 *)((u8 *)cameras + 0x2FC);
+        output[2] = *(f32 *)((u8 *)cameras + 0x300);
         return 1;
     }
-    if (temp_t8 == 2) {
-        if (temp_v0->pad5[0] == 4) {
-            temp_fv0 = *(f32 *)((u8 *)temp_v0 + 0x14) - (f32)D_800C3FF4[0];
-            temp_fv1 = *(f32 *)((u8 *)temp_v0 + 0x1C) - (f32)D_800C3FF4[2];
-            if (D_8009862C < ((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1))) {
+    if (mode == 2) {
+        if (actor->pad5[0] == 4) {
+            dx = actor->posX - (f32)D_800C3FF4[0];
+            dz = actor->posZ - (f32)D_800C3FF4[2];
+            if (D_8009862C < ((dx * dx) + (dz * dz))) {
                 return 1;
             }
         }
-        arg1[0] = (f32)D_800C3FF4[0];
-        arg1[1] = (f32)D_800C3FF4[1];
-        arg1[2] = (f32)D_800C3FF4[2];
+        output[0] = (f32)D_800C3FF4[0];
+        output[1] = (f32)D_800C3FF4[1];
+        output[2] = (f32)D_800C3FF4[2];
         return 1;
     }
-    if (temp_t8 == 3) {
+    if (mode == 3) {
         return 1;
     }
     return 0;
@@ -705,10 +701,10 @@ s32 func_150380C0(f32 *output, s32 originJoint, s32 facingJoint, s32 ownerIndex,
             continue;
         }
         if ((arg8 != 0 || (actors[ownerIndex].flags & 7) == 4) &&
-            actors[index].pad20[0x107] == 0xFF) {
+            actors[index].pad86[0xA1] == 0xFF) {
             continue;
         }
-        if ((actors[ownerIndex].flags & 7) == 5 && actors[index].pad20[0x107] != 0xFF) {
+        if ((actors[ownerIndex].flags & 7) == 5 && actors[index].pad86[0xA1] != 0xFF) {
             continue;
         }
         dx = actors[ownerIndex].posX - actors[index].posX;
@@ -738,7 +734,7 @@ s32 func_150380C0(f32 *output, s32 originJoint, s32 facingJoint, s32 ownerIndex,
         }
     }
     if (found != -1) {
-        return actors[found].pad20[0x11B] + 1;
+        return actors[found].pad86[0xB5] + 1;
     }
     output[0] = -99999.0f;
     output[1] = -99999.0f;
@@ -792,37 +788,42 @@ void func_15038468(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5)
 Game64120Entry *func_15039A54(s32 arg0, s32 arg1) {
     return &D_80098068[arg1];
 }
-extern void * D_800CC5E8;
+void func_15039A78(f32 *angle, f32 *elevation, f32 *unclampedAngle, f32 *unclampedElevation,
+                   f32 resetAngle, f32 resetElevation, s32 actorIndex) {
+    Game64120Entry *limits;
+    void *entity;
 
-void func_15039A78(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 arg4, f32 arg5, s32 arg6) {
-    f32 *b;
-    void *obj;
-
-    obj = *(void **)((u8 *)&D_800CC5E8 + arg6 * 0x32C);
-    b = (f32 *)func_15039A54(arg6, 0);
-    if ((obj != NULL) && (*(s32 *)((u8 *)obj + 0x2C) != 0x100)) {
-        if (((b[0] + b[4]) < *arg0) || (*arg0 < (b[1] - b[4]))) {
-            *arg0 = arg4;
-            *arg1 = arg5;
-            if (arg2 != NULL) {
-                *arg2 = *arg0;
-                *arg3 = *arg1;
+    entity = actors[actorIndex].entity;
+    limits = func_15039A54(actorIndex, 0);
+    if ((entity != NULL) && (*(s32 *)((u8 *)entity + 0x2C) != 0x100)) {
+        if (((limits->angleMax + limits->angleMargin) < *angle) ||
+            (*angle < (limits->angleMin - limits->angleMargin))) {
+            *angle = resetAngle;
+            *elevation = resetElevation;
+            if (unclampedAngle != NULL) {
+                *unclampedAngle = *angle;
+                *unclampedElevation = *elevation;
             }
         } else {
-            if (arg2 != NULL) {
-                *arg2 = *arg0;
-                *arg3 = *arg1;
+            if (unclampedAngle != NULL) {
+                *unclampedAngle = *angle;
+                *unclampedElevation = *elevation;
             }
-            *arg0 = (*arg0 < b[1]) ? b[1] : ((b[0] < *arg0) ? b[0] : *arg0);
-            if (((b[2] + b[5]) < *arg1) || (*arg1 < (b[3] - b[5]))) {
-                *arg1 = arg5;
+            *angle = (*angle < limits->angleMin) ? limits->angleMin
+                     : ((limits->angleMax < *angle) ? limits->angleMax : *angle);
+            if (((limits->elevationMax + limits->elevationMargin) < *elevation) ||
+                (*elevation < (limits->elevationMin - limits->elevationMargin))) {
+                *elevation = resetElevation;
             } else {
-                *arg1 = (*arg1 < b[3]) ? b[3] : ((b[2] < *arg1) ? b[2] : *arg1);
+                *elevation = (*elevation < limits->elevationMin) ? limits->elevationMin
+                             : ((limits->elevationMax < *elevation) ? limits->elevationMax : *elevation);
             }
         }
     } else {
-        *arg0 = (*arg0 < b[1]) ? b[1] : ((b[0] < *arg0) ? b[0] : *arg0);
-        *arg1 = (*arg1 < b[3]) ? b[3] : ((b[2] < *arg1) ? b[2] : *arg1);
+        *angle = (*angle < limits->angleMin) ? limits->angleMin
+                 : ((limits->angleMax < *angle) ? limits->angleMax : *angle);
+        *elevation = (*elevation < limits->elevationMin) ? limits->elevationMin
+                     : ((limits->elevationMax < *elevation) ? limits->elevationMax : *elevation);
     }
 }
 typedef struct Game64120ControllerView {
@@ -1088,35 +1089,16 @@ void func_1503A08C(D3MActor *actor) {
 }
 
 void func_1503A60C(void) {
-    Game64120OutputBlock *temp_v0;
-    Game64120Record *temp_v1;
+    f32 *joint;
 
-    temp_v0 = &actors[currentActorIndex].output->block;
-    temp_v1 = &actors[currentActorIndex];
-    temp_v0->x = temp_v1->x;
-    temp_v0->y = actors[currentActorIndex].y;
-    temp_v0->z = actors[currentActorIndex].z;
+    joint = actors[currentActorIndex].matrices[1].values;
+    joint[12] = actors[currentActorIndex].x;
+    joint[13] = actors[currentActorIndex].y;
+    joint[14] = actors[currentActorIndex].z;
 }
-typedef struct Game64120Motion {
-    u8 pad0[0xC];
-    f32 zero0;
-    u8 pad10[0xC];
-    f32 zero1;
-    u8 pad20[0xC];
-    f32 zero2;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 one;
-} Game64120Motion;
-
-typedef union Game64120FloatBits {
-    f32 value;
-    u32 bits;
-} Game64120FloatBits;
 
 void func_150A7BC0(void *);
-void func_150A7CB0(void *, u32, u32, u32);
+void func_150A7CB0(void *, f32, f32, f32);
 void func_150A7A48(void *, void *, void *);
 void func_10023A10(void *, void *, s32);
 extern u8 D_80084404[];
@@ -1124,16 +1106,14 @@ extern u8 D_800C3FFA;
 
 void func_1503A678(void) {
     Game64120Record *record;
-    Game64120Motion *motion;
-    Game64120FloatBits scaleZ;
-    Game64120FloatBits scaleY;
-    Game64120FloatBits scaleX;
+    Game64120Matrix *joint;
+    f32 scale[3];
     f32 factor;
     f32 inv;
     u8 transform[0x40];
     u8 transformed[0x40];
     f32 original[3];
-    s32 pad; // FAKE
+    s32 pad;
 
     record = &actors[currentActorIndex];
     if (record->kind != 0x22) {
@@ -1144,32 +1124,32 @@ void func_1503A678(void) {
     factor += 1.0f;
     switch (D_800C3FFA) {
     case 0:
-        scaleX.value = factor;
-        scaleY.value = 1.0f;
-        scaleZ.value = factor;
+        scale[0] = factor;
+        scale[1] = 1.0f;
+        scale[2] = factor;
         break;
     default:
         inv = 1.0f / factor;
-        scaleX.value = inv;
-        scaleY.value = 1.0f;
-        scaleZ.value = inv;
+        scale[0] = inv;
+        scale[1] = 1.0f;
+        scale[2] = inv;
         break;
     }
-    motion = ((Game64120Motion *)record->output) + D_80084404[D_800C3FFA];
-    motion->one = 1.0f;
-    motion->zero0 = 0.0f;
-    motion->zero1 = 0.0f;
-    motion->zero2 = 0.0f;
-    original[0] = motion->x;
-    original[1] = motion->y;
-    original[2] = motion->z;
+    joint = record->matrices + D_80084404[D_800C3FFA];
+    joint->values[15] = 1.0f;
+    joint->values[3] = 0.0f;
+    joint->values[7] = 0.0f;
+    joint->values[11] = 0.0f;
+    original[0] = joint->values[12];
+    original[1] = joint->values[13];
+    original[2] = joint->values[14];
     func_150A7BC0(transform);
-    func_150A7CB0(transform, scaleX.bits, scaleY.bits, scaleZ.bits);
-    func_150A7A48(motion, transform, transformed);
-    func_10023A10(transformed, motion, 0x40);
-    motion->x = original[0];
-    motion->y = original[1];
-    motion->z = original[2];
+    func_150A7CB0(transform, scale[0], scale[1], scale[2]);
+    func_150A7A48(joint, transform, transformed);
+    func_10023A10(transformed, joint, 0x40);
+    joint->values[12] = original[0];
+    joint->values[13] = original[1];
+    joint->values[14] = original[2];
     D_800C3FFA++;
 }
 void func_15036F34(void);
@@ -1189,21 +1169,20 @@ s32 func_15037880(s32, f32 *);
 s32 func_150380C0(f32 *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
 extern f32 D_800C3FD0[];
 
-void func_1503B708(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
-                   s32 arg5, f32 *arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+void func_1503B708(f32 *output, s32 originJoint, s32 facingJoint, s32 ownerIndex, f32 maxAngle,
+                   s32 preferredType, f32 *bestDistance, s32 ignoreAngle, s32 arg8,
+                   s32 unlimitedRange, s32 forwardAxis) {
     f32 *scratch;
-    f32 value;
 
     scratch = D_800C3FD0;
-    value = -99999.0f;
-    *(f32 *)((u8 *)arg0 + 0) = value;
-    *(f32 *)((u8 *)arg0 + 4) = value;
-    *(f32 *)((u8 *)arg0 + 8) = value;
-    scratch[0] = value;
-    scratch[1] = value;
-    scratch[2] = value;
-    if (func_15037880(arg3, arg0) == 0) {
-        func_150380C0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7,
-                      arg8, arg9, arg10);
+    output[0] = -99999.0f;
+    output[1] = -99999.0f;
+    output[2] = -99999.0f;
+    scratch[0] = -99999.0f;
+    scratch[1] = -99999.0f;
+    scratch[2] = -99999.0f;
+    if (func_15037880(ownerIndex, output) == 0) {
+        func_150380C0(output, originJoint, facingJoint, ownerIndex, maxAngle, preferredType,
+                      bestDistance, ignoreAngle, arg8, unlimitedRange, forwardAxis);
     }
 }
