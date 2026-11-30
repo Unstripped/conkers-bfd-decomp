@@ -104,3 +104,5 @@
 {"type": "unit", "t": "2026-11-30T07:55:49Z", "unit": "2026-11-30: cleanup PolishgameBundle2", "commit": "d177326baa827895a66d5a86ee03548211742a87"}
 {"type": "unit", "t": "2026-11-30T08:28:43Z", "unit": "2026-11-30: cleanup TypesOwner", "commit": "9524e851523db23f4fed3bf656b97a8dbd88689e"}
 {"type": "unit", "t": "2026-11-30T09:14:48Z", "unit": "2026-11-29b continue unit", "commit": "a1d3bf1e0c7976465b8dc15091cae7b6015589b4"}
+{"type": "unit", "t": "2026-11-30T15:23:58Z", "unit": "2026-11-30: cleanup Cleanfunc_1515A238", "commit": "31627b6de85e4577b22c37dc643aa6ccdd7dd584"}
+{"type": "unit", "t": "2026-11-30T15:38:12Z", "unit": "2026-11-30: cleanup Polishgamegame_B4080", "commit": "cf2544d59fe79bf5ae17fc396a671983ab98b8b4"}
