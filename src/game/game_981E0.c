@@ -417,8 +417,8 @@ void func_1506B9AC(void) {
 }
 extern u16 D_800BE720[];
 extern u8 currentActorIndex;
-extern u8 D_800D1940;
-extern u8 D_800D2E60[];
+extern u8 dialogueMessageId;
+extern u8 dialogueSeenFlags[];
 
 void func_1506B9C0(void) {
     u16 *actorFlags;
@@ -431,8 +431,8 @@ void func_1506B9C0(void) {
     record = *(u8 **)((u8 *)currentActor + 0x31C);
     if (record != 0) {
         *(s8 *)((u8 *)record + 0x78) = 0;
-        flagByte = D_800D2E60;
-        bitIndex = D_800D1940;
+        flagByte = dialogueSeenFlags;
+        bitIndex = dialogueMessageId;
         flagByte += bitIndex >> 3;
         *flagByte |= 1 << (bitIndex & 7);
     }
@@ -1348,7 +1348,7 @@ void func_1506EA98(void) {
         actor->unk105 = 0;
         actor->unk106 = func_1505E7CC(0xC, actor);
         actor->animationIndex.uh = 0xFFFF;
-        actor->unk1CC = 1000000.0f;
+        actor->fallStartY = 1000000.0f;
         func_1505E874(index, actor);
         actor->unk25C |= 0x40;
     }
@@ -1369,7 +1369,7 @@ void func_1506EBC0(void) {
         ((struct127 *)&actors)[index].xz_velocity = 0.0f;
         ((struct127 *)&actors)[index].y_velocity = 0.0f;
         ((struct127 *)&actors)[index].gravity = 6.0f;
-        ((struct127 *)&actors)[index].unk1CC = 1000000.0f;
+        ((struct127 *)&actors)[index].fallStartY = 1000000.0f;
     }
     ((struct127 *)currentActor)->unk13C = 0;
 }
@@ -3718,7 +3718,7 @@ void actorCmdApplyDamage(void)
       if (playerData != 0)
       {
         camera = target->camera;
-        if ((camera != 0) && (playerData->unk197 != 0))
+        if ((camera != 0) && (playerData->aimMode != 0))
         {
           func_1517F488(0xFF, 0, 0, 0xB4, 0x14, (s32) camera->playerIndex);
         }

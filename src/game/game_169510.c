@@ -1222,7 +1222,7 @@ void func_1513F4B0(s32 effectAddr, s16 viewport) {
 }
 s16 func_15143044(u8, s32);
 extern u8 combineModeTable[];
-extern s16 D_800DD1BE;
+extern s16 effectCachedCombineKey;
 
 
 Gfx *func_1513F4E4(Gfx *gdl, u8 combineMode, u8 *syncFlag) {
@@ -1230,7 +1230,7 @@ Gfx *func_1513F4E4(Gfx *gdl, u8 combineMode, u8 *syncFlag) {
     u8 *combine;
 
     combineKey = func_15143044(combineMode, 0);
-    if (combineKey != D_800DD1BE) {
+    if (combineKey != effectCachedCombineKey) {
         if (*syncFlag == 1) {
             gDPPipeSync(gdl++);
             *syncFlag = 0;
@@ -1239,7 +1239,7 @@ Gfx *func_1513F4E4(Gfx *gdl, u8 combineMode, u8 *syncFlag) {
         gDPSetCombine(gdl++,
             GCCc0w0(combine[0], combine[2], combine[4], combine[6]) | GCCc1w0(combine[8], combine[10]),
             GCCc0w1(combine[1], combine[3], combine[5], combine[7]) | GCCc1w1(combine[9], combine[12], combine[14], combine[11], combine[13], combine[15]));
-        D_800DD1BE = combineKey;
+        effectCachedCombineKey = combineKey;
     }
     return gdl;
 }

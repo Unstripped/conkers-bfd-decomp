@@ -65,7 +65,7 @@ s32 func_1510D0EC(s32, s32 *, s32, s32);
 extern s32 D_80091770[];
 extern u8 drawBufferIndex;
 extern s32 D_800DD1B4;
-extern s16 D_800DD1C6;
+extern s16 effectCachedPrimAlpha;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1510E120 CURRENT (1814) */
 Game13AE20Command *func_1510E120(Game13AE20Command *arg0, Game13AE20RenderState *arg1, s32 arg2) {
@@ -103,8 +103,8 @@ Game13AE20Command *func_1510E120(Game13AE20Command *arg0, Game13AE20RenderState 
             break;
         }
         combined = (s32)((u32)alpha * (u32)opacity + 0xFFU) >> 8;
-        if (combined != D_800DD1C6) {
-            D_800DD1C6 = combined;
+        if (combined != effectCachedPrimAlpha) {
+            effectCachedPrimAlpha = combined;
             { Game13AE20Command *command = arg0++; command->first = 0xE7000000; command->second = 0; }
             { Game13AE20Command *command = arg0++; command->first = 0xFA000100; command->second = combined & 0xFF; }
         }

@@ -6,60 +6,60 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_animated_emission_controllers.md
  */
 
-extern u8 D_800DD432;
-extern u8 D_800DD433;
-extern u8 D_800DD434;
-extern s16 D_800DD436;
-extern void **D_800DD440;
+extern u8 ambientParticleGustTimer;
+extern u8 ambientParticleGustStrength;
+extern u8 ambientParticleRequest;
+extern s16 ambientParticleCount;
+extern void **ambientParticleNodes;
 extern s16 D_800DD444;
-extern s8 D_800DD446;
+extern s8 ambientParticleState;
 
 void func_15178EB0(void) {
-    D_800DD434 = 0;
-    D_800DD446 = 0;
+    ambientParticleRequest = 0;
+    ambientParticleState = 0;
     D_800DD444 = 0x258;
-    D_800DD432 = 0xF0;
-    D_800DD433 = 0x14;
-    D_800DD436 = 0;
-    D_800DD440 = NULL;
+    ambientParticleGustTimer = 0xF0;
+    ambientParticleGustStrength = 0x14;
+    ambientParticleCount = 0;
+    ambientParticleNodes = NULL;
 }
 void func_10004074(s32);
 void func_100111C8(u16);
-extern u16 D_800DD430;
+extern u16 ambientParticleSound;
 
 void func_15178EFC(s32 arg0) {
     s32 i;
     void *entry;
 
     if (arg0 == 2) {
-        D_800DD434 = 0;
-        D_800DD446 = 0;
-        if (D_800DD440 != NULL) {
+        ambientParticleRequest = 0;
+        ambientParticleState = 0;
+        if (ambientParticleNodes != NULL) {
             for (i = 0; i < 300; i++) {
-                entry = D_800DD440[i];
+                entry = ambientParticleNodes[i];
                 if (entry != NULL) {
                     effectNodeDestroy(entry);
-                    D_800DD440[i] = NULL;
+                    ambientParticleNodes[i] = NULL;
                 }
             }
-            func_10004074((s32)D_800DD440);
-            D_800DD440 = NULL;
+            func_10004074((s32)ambientParticleNodes);
+            ambientParticleNodes = NULL;
         }
-        func_100111C8(D_800DD430);
+        func_100111C8(ambientParticleSound);
         D_800DD444 = 0;
-        D_800DD436 = 0;
+        ambientParticleCount = 0;
         return;
     }
     if (arg0 == 3) {
-        if (D_800DD446 == 0) {
+        if (ambientParticleState == 0) {
             D_800DD444 = 0x258;
-        } else if (D_800DD446 == 3) {
-            D_800DD446 = 1;
+        } else if (ambientParticleState == 3) {
+            ambientParticleState = 1;
         }
-        D_800DD434 = arg0;
+        ambientParticleRequest = arg0;
         return;
     }
-    D_800DD434 = arg0;
+    ambientParticleRequest = arg0;
 }
 void *func_10003C40(s32, s32, s32, s32);
 void func_1000F85C(u16, s32, s32);
@@ -76,32 +76,32 @@ void func_15179008(s32 arg0) {
     s32 i;
     s32 count = 300;
 
-    timer = D_800DD432;
+    timer = ambientParticleGustTimer;
     timer -= frameTicks;
     if (timer <= 0) {
-        if (D_800DD433 < 40) {
+        if (ambientParticleGustStrength < 40) {
             timer = randomU32() % 31 + 20;
-            D_800DD433 = (randomU32() & 0xF) + 170;
+            ambientParticleGustStrength = (randomU32() & 0xF) + 170;
         } else {
             timer = randomU32() % 63 + 60;
-            D_800DD433 = (randomU32() & 0xF) + 20;
+            ambientParticleGustStrength = (randomU32() & 0xF) + 20;
         }
     }
-    D_800DD432 = timer;
-    switch (D_800DD446) {
+    ambientParticleGustTimer = timer;
+    switch (ambientParticleState) {
     case 0:
-        if (D_800DD434 != 0) {
-            if (D_800DD434 == 4 || D_800DD444 >= 600) {
-                D_800DD440 = func_10003C40(count * 4, 1, 0, 0);
+        if (ambientParticleRequest != 0) {
+            if (ambientParticleRequest == 4 || D_800DD444 >= 600) {
+                ambientParticleNodes = func_10003C40(count * 4, 1, 0, 0);
                 i = 0;
                 do {
-                    D_800DD440[i] = NULL;
+                    ambientParticleNodes[i] = NULL;
                     i++;
                 } while (i < count);
-                if (D_800DD440 != NULL) {
-                    D_800DD446 = 1;
+                if (ambientParticleNodes != NULL) {
+                    ambientParticleState = 1;
                     D_800DD444 = 0;
-                    D_800DD430 = func_10010F30(0x6F, 0xC8, 0x40, 0, 0x80);
+                    ambientParticleSound = func_10010F30(0x6F, 0xC8, 0x40, 0, 0x80);
                 }
             } else if (D_800C35EA[arg0] == 0) {
                 D_800DD444 += frameTicks;
@@ -109,66 +109,66 @@ void func_15179008(s32 arg0) {
         }
         break;
     case 1:
-        if (D_800DD436 == count) {
-            D_800DD446 = 2;
+        if (ambientParticleCount == count) {
+            ambientParticleState = 2;
             D_800DD444 = 0;
         } else {
             for (i = 0; i < 4; i++) {
-                if (D_800DD436 != count) {
+                if (ambientParticleCount != count) {
                     func_15179600(1, 1);
                 }
             }
-            if (D_800DD444 > 10 && D_800DD436 < count) {
-                func_1000F85C(D_800DD430, 8, (D_800DD436 << 14) / count);
-                func_1000F85C(D_800DD430, 0x2000, 0);
+            if (D_800DD444 > 10 && ambientParticleCount < count) {
+                func_1000F85C(ambientParticleSound, 8, (ambientParticleCount << 14) / count);
+                func_1000F85C(ambientParticleSound, 0x2000, 0);
             }
             D_800DD444 += frameTicks;
         }
         break;
     case 2:
-        if (D_800DD434 == 1) {
-            D_800DD446 = 4;
-            D_800DD444 = D_800DD436;
-        } else if (D_800DD434 == 0 || D_800DD444 >= 120) {
-            D_800DD446 = 3;
-            D_800DD444 = D_800DD436;
-        } else if (D_800DD434 == 3 && D_800C35EA[arg0] == 0) {
+        if (ambientParticleRequest == 1) {
+            ambientParticleState = 4;
+            D_800DD444 = ambientParticleCount;
+        } else if (ambientParticleRequest == 0 || D_800DD444 >= 120) {
+            ambientParticleState = 3;
+            D_800DD444 = ambientParticleCount;
+        } else if (ambientParticleRequest == 3 && D_800C35EA[arg0] == 0) {
             D_800DD444 += frameTicks;
         }
         break;
     case 3:
-        if (D_800DD436 == 0) {
-            D_800DD446 = 0;
+        if (ambientParticleCount == 0) {
+            ambientParticleState = 0;
             D_800DD444 = 0;
-            func_100111C8(D_800DD430);
-            func_10004074((s32)D_800DD440);
-            D_800DD440 = NULL;
+            func_100111C8(ambientParticleSound);
+            func_10004074((s32)ambientParticleNodes);
+            ambientParticleNodes = NULL;
         } else {
             for (i = 0; i < 4; i++) {
                 func_15179AB8();
             }
             if (D_800DD444 != 0) {
-                func_1000F85C(D_800DD430, 8, (D_800DD436 << 13) / D_800DD444);
+                func_1000F85C(ambientParticleSound, 8, (ambientParticleCount << 13) / D_800DD444);
             }
         }
         break;
     case 4:
-        for (i = 0; i < D_800DD436; i++) {
+        for (i = 0; i < ambientParticleCount; i++) {
             func_15179AB8();
         }
-        D_800DD446 = 3;
-        D_800DD434 = 0;
+        ambientParticleState = 3;
+        ambientParticleRequest = 0;
         break;
     }
-    if (D_800DD436 != 0) {
+    if (ambientParticleCount != 0) {
         func_151794C8();
-        func_15179B14(D_800DD436 / 30);
+        func_15179B14(ambientParticleCount / 30);
     }
 }
 f32 func_150AD780(f32);
 f32 func_150AD78C(f32);
 extern void *cameras;
-extern s16 D_800DD438[3];
+extern s16 ambientParticleCenter[3];
 
 void func_151794C8(void) {
     s32 x;
@@ -195,9 +195,9 @@ void func_151794C8(void) {
     x = (s32)((f32)x + (zero + (depth * trig)));
     z = (s32)((f32)z + ((depth * cosine) - zero));
     y = (s32)((f32)y + horizontal);
-    D_800DD438[0] = x;
-    D_800DD438[2] = z;
-    D_800DD438[1] = y;
+    ambientParticleCenter[0] = x;
+    ambientParticleCenter[2] = z;
+    ambientParticleCenter[1] = y;
 }
 void func_1516865C(u8 *, u8, u8, u8, u8);
 
@@ -241,11 +241,11 @@ void func_15179600(s32 arg0, s32 arg1) {
     *(u16 *)(packet + 0x98) = 0x8C00;
     packet[0xA1] = random + 0xA;
     *(s32 *)(packet + 0x80) = arg1;
-    *(s16 *)(packet + 0x84) = D_800DD436;
+    *(s16 *)(packet + 0x84) = ambientParticleCount;
     effect = func_15168800(packet, 0xFF, 0);
     if (effect != 0) {
-        *(void **)((u8 *)(s32)D_800DD440 + (D_800DD436 * 4)) = effect;
-        D_800DD436 += 1;
+        *(void **)((u8 *)(s32)ambientParticleNodes + (ambientParticleCount * 4)) = effect;
+        ambientParticleCount += 1;
     }
 }
 f32 sqrtf(f32);
@@ -272,7 +272,7 @@ void func_151797B0(u8 *arg0) {
     }
     temp = *(u16 *)(arg0 + 0xAE);
     arg0[0xB4] = value;
-    temp += ((u32)(D_800DD433 * 0x10 * ((randomU32() & 0xFF) + 0x80))) >> 9;
+    temp += ((u32)(ambientParticleGustStrength * 0x10 * ((randomU32() & 0xFF) + 0x80))) >> 9;
     temp = (f32)temp * D_800A7204;
     if (temp > 0x3200) {
         temp = 0x3200;
@@ -284,9 +284,9 @@ void func_151797B0(u8 *arg0) {
     trig = func_150489B0(*(u16 *)(arg0 + 0xAE) >> 8);
     temp = *(s16 *)(arg0 + 0x9C);
     *(s16 *)(arg0 + 0x9E) = *(s16 *)(arg0 + 0x9E) - step * trig;
-    centerX = D_800DD438[0];
-    centerY = D_800DD438[1];
-    centerZ = D_800DD438[2];
+    centerX = ambientParticleCenter[0];
+    centerY = ambientParticleCenter[1];
+    centerZ = ambientParticleCenter[2];
     wrapped = 0;
     if (temp < centerX - 500) {
         *(s16 *)(arg0 + 0x9C) = (centerX - 500) - ((centerX - 500) - temp) + 1000;
@@ -316,8 +316,8 @@ void func_151797B0(u8 *arg0) {
         }
     }
     if ((*(s32 *)(arg0 + 0x90) & 2) && wrapped) {
-        D_800DD436 -= 1;
-        *(s32 *)((u8 *)D_800DD440 + *(s16 *)(arg0 + 0x94) * 4) = 0;
+        ambientParticleCount -= 1;
+        *(s32 *)((u8 *)ambientParticleNodes + *(s16 *)(arg0 + 0x94) * 4) = 0;
         effectNodeDestroy(arg0);
     } else if (*(s32 *)(arg0 + 0x90) & 1) {
         if (wrapped) {
@@ -335,11 +335,11 @@ void func_15179AB8(void) {
     s32 temp_v0;
     s32 temp_a1;
 
-    tmp1 = D_800DD436 - 1;
+    tmp1 = ambientParticleCount - 1;
     temp_v0 = tmp1;
     if (temp_v0 >= 0) {
         var_v1 = temp_v0 * 4;
-        ptr = (void **)((u8 *)(s32)D_800DD440 + var_v1);
+        ptr = (void **)((u8 *)(s32)ambientParticleNodes + var_v1);
         do {
             temp_v0_2 = *ptr;
             var_v1 -= 4;
@@ -367,8 +367,8 @@ void func_15179B14(s32 arg0) {
     s32 count;
     f32 sentinel;
 
-    baseX = D_800DD438[0];
-    baseZ = D_800DD438[2];
+    baseX = ambientParticleCenter[0];
+    baseZ = ambientParticleCenter[2];
     count = 0;
     if (arg0 > 0) {
         sentinel = D_800A7208;

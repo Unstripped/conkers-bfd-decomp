@@ -30,7 +30,7 @@ typedef void (*Game35D20Callback)(void);
 
 extern Game35D20Callback D_80082BD0;
 extern Game35D20Callback D_80082BD4;
-extern s32 D_800DD1B0;
+extern s32 effectCachedTexture;
 
 void func_15008930(s32 arg0) {
     Game35D20Callback *sp2C;
@@ -56,5 +56,5 @@ void func_15008930(s32 arg0) {
             var_s1 += 1;
         } while (var_s0 != var_s2);
     }
-    D_800DD1B0 = -1;
+    effectCachedTexture = -1;
 }

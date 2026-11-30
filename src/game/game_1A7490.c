@@ -299,14 +299,14 @@ typedef struct {
 
 s32 func_15094F70();
 extern Game1A7490Input D_80090614;
-extern s32 D_800DD1B0;
+extern s32 effectCachedTexture;
 
 s32 func_1517A9A8(s32 arg0, s32 arg1) {
     Game1A7490Owner owner;
 
-    if (D_800DD1B0 != arg1) {
+    if (effectCachedTexture != arg1) {
         arg0 = func_15094F70(arg0, &D_80090614, (u32)arg1 << 8, &owner, 0, 0, 0, 2, 3);
-        D_800DD1B0 = arg1;
+        effectCachedTexture = arg1;
     }
     return arg0;
 }

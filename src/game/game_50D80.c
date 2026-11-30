@@ -36,7 +36,7 @@ typedef struct Game50D80FadeOwner {
     Game50D80Fade *fade;
 } Game50D80FadeOwner;
 void func_10004074(s32);
-extern s32 frameTicks, D_800C35B0[], D_800C3640[];
+extern s32 frameTicks, cutsceneTime[], cutsceneDuration[];
 extern u8 D_800C35E8[], D_800C3C88, D_800C3C89;
 extern Game50D80DispatchState *D_800C3958[];
 
@@ -49,7 +49,7 @@ s32 func_150238D8(Game50D80FadeOwner *arg0, s32 arg1, u32 *arg2,
     u32 level;
 
     fade = arg0->fade;
-    if ((fade->enabled != 0 && D_800C35B0[fade->owner] >= D_800C3640[fade->owner]) ||
+    if ((fade->enabled != 0 && cutsceneTime[fade->owner] >= cutsceneDuration[fade->owner]) ||
         (arg0->flags & 0x80)) {
         *arg2 = 0;
         *arg6 = 0;
@@ -114,9 +114,9 @@ typedef struct {
     u8 pad6[2];
 } Game50D80Record;
 
-extern u16 *D_800C35D8[];
-extern s32 D_800C3640[];
-extern u8 D_800C3688[];
+extern u16 *cutsceneTrackEventCounts[];
+extern s32 cutsceneDuration[];
+extern u8 cutsceneTrackEvents[];
 
 s32 func_15023BB0(u32 arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5,
                   s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
@@ -126,12 +126,12 @@ s32 func_15023BB0(u32 arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5,
     s32 time;
     u32 count;
 
-    slot = (Game50D80Record **)(D_800C3688 + arg10 * 0x78 + arg2 * 4);
+    slot = (Game50D80Record **)(cutsceneTrackEvents + arg10 * 0x78 + arg2 * 4);
     if (*slot != NULL) {
         time = (*slot)->value;
         record = *slot + 4;
         offset = (u8 *)record - (u8 *)*slot;
-        count = D_800C35D8[arg10][arg2];
+        count = cutsceneTrackEventCounts[arg10][arg2];
         while ((u32)(offset >> 3) < count) {
             if (record->step == 0 && record->kind == 0) {
                 time = record->value;
@@ -168,7 +168,7 @@ s32 func_15023BB0(u32 arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5,
         }
     }
     *arg3 = NULL;
-    return D_800C3640[arg10];
+    return cutsceneDuration[arg10];
 }
 
 void func_15023DE0(void **arg0, void **arg1, s32 *arg2, s32 *arg3,
@@ -187,14 +187,14 @@ void func_15023DE0(void **arg0, void **arg1, s32 *arg2, s32 *arg3,
     if (arg2 != NULL) {
         *arg2 = 0;
     }
-    *arg3 = D_800C3640[arg11];
-    slot = (Game50D80Record **)(D_800C3688 + arg11 * 0x78 + arg4 * 4);
+    *arg3 = cutsceneDuration[arg11];
+    slot = (Game50D80Record **)(cutsceneTrackEvents + arg11 * 0x78 + arg4 * 4);
     if (*slot == NULL) {
         return;
     }
     record = *slot + 4;
     offset = (u8 *)record - (u8 *)*slot;
-    count = D_800C35D8[arg11][arg4];
+    count = cutsceneTrackEventCounts[arg11][arg4];
     time = (*slot)->value;
     while ((u32)(offset >> 3) < count) {
         if (record->step == 0 && record->kind == 0) {
@@ -218,7 +218,7 @@ void func_15023DE0(void **arg0, void **arg1, s32 *arg2, s32 *arg3,
                 return;
             }
             offset = (u8 *)record - (u8 *)*slot;
-            count = D_800C35D8[arg11][arg4];
+            count = cutsceneTrackEventCounts[arg11][arg4];
             while (record->step == 0) {
                 if (record->kind == 0) {
                     time = record->value;
@@ -229,7 +229,7 @@ void func_15023DE0(void **arg0, void **arg1, s32 *arg2, s32 *arg3,
                 if ((u32)(offset >> 3) >= count) {
                     break;
                 }
-                if ((D_800C35B0[arg11] >= time) && (arg5 == record->kind) &&
+                if ((cutsceneTime[arg11] >= time) && (arg5 == record->kind) &&
                     ((arg6 == 0) || ((arg6 == 1) && (arg7 == record->value))) &&
                     ((arg8 == 0) || ((arg8 == 1) && (arg9 == record->field4)))) {
                     if (arg0 != NULL) {
@@ -239,8 +239,8 @@ void func_15023DE0(void **arg0, void **arg1, s32 *arg2, s32 *arg3,
                         *arg2 = time;
                     }
                     offset = (u8 *)record - (u8 *)*slot;
-                    count = D_800C35D8[arg11][arg4];
-                } else if ((D_800C35B0[arg11] < time) && (arg5 == record->kind) &&
+                    count = cutsceneTrackEventCounts[arg11][arg4];
+                } else if ((cutsceneTime[arg11] < time) && (arg5 == record->kind) &&
                     ((arg6 == 0) || ((arg6 == 1) && (arg7 == record->value))) &&
                     ((arg8 == 0) || ((arg8 == 1) && (arg9 == record->field4)))) {
                     *arg1 = record;
@@ -320,8 +320,8 @@ loop_4:
 #pragma GLOBAL_ASM("asm/nonmatchings/game_50D80/func_150241B4.s")
 void func_15024130(s32, s32);
 void func_150241B4(u8 *, s32 *, s32, s32, s32, s32, s32);
-extern s32 D_800C35B8[];
-extern u8 D_800C35C0[], D_800C35EA[], D_800C363A[], D_800C3C8C;
+extern s32 cutscenePreviousTime[];
+extern u8 D_800C35C0[], D_800C35EA[], cutsceneTrackCount[], D_800C3C8C;
 extern s8 D_800C3638;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150242F8 CURRENT (4995) */
@@ -334,34 +334,34 @@ void func_150242F8(s32 mode, s32 owner) {
     if (D_800C3C8C != 2 && D_800C35EA[owner] == 1 && D_800C3C9A != 0) {
         D_800C3638 = 0;
         queued = 0;
-        for (track = 0; track < D_800C363A[owner]; track++) {
-            if (*(u8 **)(D_800C3688 + owner * 0x78 + track * 4) != NULL &&
-                D_800C35B8[owner] != D_800C35B0[owner]) {
-                record = *(u8 **)(D_800C3688 + owner * 0x78 + track * 4) + 0x20;
-                time = ((Game50D80Record *)*(u8 **)(D_800C3688 + owner * 0x78 + track * 4))->value;
-                while ((u32)(((s32)(record - *(u8 **)(D_800C3688 + owner * 0x78 + track * 4)) >> 3)) < D_800C35D8[owner][track]) {
+        for (track = 0; track < cutsceneTrackCount[owner]; track++) {
+            if (*(u8 **)(cutsceneTrackEvents + owner * 0x78 + track * 4) != NULL &&
+                cutscenePreviousTime[owner] != cutsceneTime[owner]) {
+                record = *(u8 **)(cutsceneTrackEvents + owner * 0x78 + track * 4) + 0x20;
+                time = ((Game50D80Record *)*(u8 **)(cutsceneTrackEvents + owner * 0x78 + track * 4))->value;
+                while ((u32)(((s32)(record - *(u8 **)(cutsceneTrackEvents + owner * 0x78 + track * 4)) >> 3)) < cutsceneTrackEventCounts[owner][track]) {
                     if (((Game50D80Record *)record)->step == 0 && ((Game50D80Record *)record)->kind == 0) {
                         time = ((Game50D80Record *)record)->value;
                     } else {
-                        if (D_800C35B0[owner] >= time && D_800C35B8[owner] < time) {
+                        if (cutsceneTime[owner] >= time && cutscenePreviousTime[owner] < time) {
                             while (1) {
-                                if ((u32)(((s32)(record - *(u8 **)(D_800C3688 + owner * 0x78 + track * 4)) >> 3)) >= D_800C35D8[owner][track]) break;
+                                if ((u32)(((s32)(record - *(u8 **)(cutsceneTrackEvents + owner * 0x78 + track * 4)) >> 3)) >= cutsceneTrackEventCounts[owner][track]) break;
                                 if ((mode == 0 && ((Game50D80Record *)record)->kind != 0x11) || (mode == 1 && ((Game50D80Record *)record)->kind == 0x11)) {
                                     func_150241B4((u8 *)D_800C3D50, &queued, (s32)record, track,
-                                        ((s32)(record - *(u8 **)(D_800C3688 + owner * 0x78 + track * 4)) >> 3), time, owner);
+                                        ((s32)(record - *(u8 **)(cutsceneTrackEvents + owner * 0x78 + track * 4)) >> 3), time, owner);
                                 }
                                 if (((Game50D80Record *)record)->step != 0 || (((Game50D80Record *)record)->step == 0 && ((Game50D80Record *)record)->kind == 0)) break;
                                 record += 8;
                             }
                         }
-                        if (D_800C35B0[owner] < time) break;
+                        if (cutsceneTime[owner] < time) break;
                         while (((Game50D80Record *)record)->step == 0) {
                             if (((Game50D80Record *)record)->kind == 0) {
                                 time = ((Game50D80Record *)record)->value;
                                 break;
                             }
                             record += 8;
-                            if ((u32)(((s32)(record - *(u8 **)(D_800C3688 + owner * 0x78 + track * 4)) >> 3)) >= D_800C35D8[owner][track]) break;
+                            if ((u32)(((s32)(record - *(u8 **)(cutsceneTrackEvents + owner * 0x78 + track * 4)) >> 3)) >= cutsceneTrackEventCounts[owner][track]) break;
                         }
                         time += ((Game50D80Record *)record)->step;
                     }
@@ -387,7 +387,7 @@ typedef struct {
 
 
 extern u8 D_800C35E8[];
-extern Game50D80DispatchEntry *D_800C35F0[];
+extern Game50D80DispatchEntry *cutsceneTrackTargets[];
 extern Game50D80DispatchState *D_800C3958[];
 extern u8 D_800C3C88;
 void *findActorByUniqueId(u8);
@@ -405,7 +405,7 @@ void func_1502A8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     actor = 0;
     object = 0;
     flag = D_800C35E8[arg4];
-    entry = &D_800C35F0[arg4][arg1];
+    entry = &cutsceneTrackTargets[arg4][arg1];
     state = 0;
     if (entry->kind == 2) {
         actor = findActorByUniqueId(entry->index);

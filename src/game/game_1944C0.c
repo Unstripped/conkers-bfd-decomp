@@ -142,11 +142,11 @@ void func_15167310(void) {
         f32 angle;
 
         for (i = 0; i < maxPlayerIndex + 1; i++) {
-            angle = cameras[i].unk3A0;
+            angle = cameras[i].viewYawRadians;
             cameraAngleSine[i] = func_15047D60(angle);
             cameraAngleCosine[i] = func_15047C00(angle);
         }
-        angle = cameras->unk3A0;
+        angle = cameras->viewYawRadians;
         D_800DD1D0[0] = func_15047D60(angle);
         D_800DD1D0[1] = func_15047C00(angle);
     }
@@ -188,15 +188,15 @@ extern u8 drawBufferIndex;
 extern s32 gfxListBuffers[];
 extern s32 D_800BEBA4;
 extern s8 D_800D2DAB;
-extern u32 D_800DD1B0;
+extern u32 effectCachedTexture;
 extern s32 D_800DD1B4, D_800DD1B8;
-extern s16 D_800DD1BC, D_800DD1BE;
-extern s16 D_800DD1C0, D_800DD1C2, D_800DD1C4, D_800DD1C6;
-extern s16 D_800DD1C8, D_800DD1CA, D_800DD1CC, D_800DD1CE;
+extern s16 effectCachedTextureMode, effectCachedCombineKey;
+extern s16 effectCachedPrimRed, effectCachedPrimGreen, effectCachedPrimBlue, effectCachedPrimAlpha;
+extern s16 effectCachedEnvRed, effectCachedEnvGreen, effectCachedEnvBlue, effectCachedEnvAlpha;
 extern s16 D_800DD1F8;
-extern s32 D_800DD1FC, D_800DD200;
-extern s16 D_800DD204, D_800DD206;
-extern s32 D_800DD208, D_800DD20C, D_800DD210, D_800DD214, D_800DD218, D_800DD21C;
+extern s32 effectCachedGeometrySet, effectCachedGeometryClear;
+extern s16 effectCachedPrimMinLevel, effectCachedPrimLodFrac;
+extern s32 effectCachedTextureClamp, effectCachedTextureOriginS, effectCachedTextureOriginT, effectCachedTextureSprite, effectCachedOtherModeHi, effectCachedOtherModeLo;
 extern s32 D_800DD220, D_800DD224, D_800DD228;
 
 s32 func_151674F8(s32 displayList, s32 group, s16 arg2, s32 row) {
@@ -230,24 +230,24 @@ s32 func_151674F8(s32 displayList, s32 group, s16 arg2, s32 row) {
                 D_800DD228 = 0;
                 D_800DD220 = 0;
                 D_800DD224 = 2;
-                D_800DD1B0 = -1;
+                effectCachedTexture = -1;
                 D_800DD1B4 = -1;
                 D_800DD1B8 = -1;
-                D_800DD1BC = 0;
-                D_800DD1BE = 0;
-                D_800DD1C0 = D_800DD1C2 = D_800DD1C4 = D_800DD1C6 = -1;
-                D_800DD1C8 = D_800DD1CA = D_800DD1CC = D_800DD1CE = -1;
+                effectCachedTextureMode = 0;
+                effectCachedCombineKey = 0;
+                effectCachedPrimRed = effectCachedPrimGreen = effectCachedPrimBlue = effectCachedPrimAlpha = -1;
+                effectCachedEnvRed = effectCachedEnvGreen = effectCachedEnvBlue = effectCachedEnvAlpha = -1;
                 D_800DD1F8 = 0;
-                D_800DD1FC = 0;
-                D_800DD200 = 0;
-                D_800DD204 = -1;
-                D_800DD206 = -1;
-                D_800DD208 = -1;
-                D_800DD20C = -1;
-                D_800DD210 = -1;
-                D_800DD214 = 0;
-                D_800DD218 = 0;
-                D_800DD21C = 0;
+                effectCachedGeometrySet = 0;
+                effectCachedGeometryClear = 0;
+                effectCachedPrimMinLevel = -1;
+                effectCachedPrimLodFrac = -1;
+                effectCachedTextureClamp = -1;
+                effectCachedTextureOriginS = -1;
+                effectCachedTextureOriginT = -1;
+                effectCachedTextureSprite = 0;
+                effectCachedOtherModeHi = 0;
+                effectCachedOtherModeLo = 0;
                 if (((Game74F8Entry *)&effectKindTable)[column].startList != 0) {
                     { Game74F8Command *command = (Game74F8Command *)displayList; displayList += 8; command->w0 = 0xDE000000; command->w1 = ((Game74F8Entry *)&effectKindTable)[column].startList; }
                 }
@@ -1099,7 +1099,6 @@ typedef struct Game1944C0RenderState {
     u8 kind, mode;
 } Game1944C0RenderState;
 void func_15043D90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern s16 D_800DD1C0, D_800DD1C2, D_800DD1C4, D_800DD1C6;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 void *func_15168C4C(Game1944C0Command *displayList, Game1944C0RenderState *arg1, s32 unused) {
@@ -1112,8 +1111,8 @@ void *func_15168C4C(Game1944C0Command *displayList, Game1944C0RenderState *arg1,
                    arg1->values90[0], arg1->values90[1], arg1->values90[2]);
     { Game1944C0Command *command = displayList++; command->w0 = 0xE7000000; command->w1 = 0; }
     { Game1944C0Command *command = displayList++; command->w0 = 0xFA000000; command->w1 = _SHIFTL(0, 24, 8) | _SHIFTL(0, 16, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(arg1->alpha, 0, 8); }
-    D_800DD1C6 = arg1->alpha;
-    D_800DD1C0 = D_800DD1C2 = D_800DD1C4 = 0;
+    effectCachedPrimAlpha = arg1->alpha;
+    effectCachedPrimRed = effectCachedPrimGreen = effectCachedPrimBlue = 0;
     { Game1944C0Command *command = displayList++; command->w0 = 0xFB000000; command->w1 = 0; }
     { Game1944C0Command *command = displayList++; command->w0 = _SHIFTL(0xF2, 24, 8) | _SHIFTL(2, 12, 12) | _SHIFTL(arg1->tile, 0, 12); command->w1 = 0x7E0FE; }
     switch (arg1->kind) {

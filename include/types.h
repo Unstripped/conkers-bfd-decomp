@@ -145,7 +145,7 @@ typedef struct {
     u8  pad6C[0x9];
     u8  unk75;
     u8  pad76[0x2];
-    u8  unk78;
+    u8  playerMode;
     u8  pad79[0x4];
     /* 0x7D */  u8  matrix_physics; //unk7D;
     u8  pad7E[0x2];
@@ -176,7 +176,7 @@ typedef struct {
     u16 unk118;
     u8  unk11A;
     u8  pad11B[0x5];
-    u8  unk120;
+    u8  deathState;
     u8  unk121;
     u8  unk122;
     u8  unk123;
@@ -186,7 +186,7 @@ typedef struct {
     u8  pad129[0x6C];
     u8  unk195;
     u8  pad196;
-    u8  unk197;
+    u8  aimMode;
     u8  unk198;
     u8  pad199;
     /* 0x19a */ u8  grenade_count;
@@ -331,7 +331,7 @@ struct struct127 {
     s8  unk6E;
     s8  pad6F;
     u32 pad70;
-    u8  unk74;
+    u8  hiddenFromPlayerMask;
     s8  pad75;
     u16 movingAngle;  // moving_angle
     u16 unk78;
@@ -481,7 +481,7 @@ struct struct127 {
     u8  representationOverride;
     /* 0x1CA */ u8  health;
     u8  unk1CB;
-    f32 unk1CC;
+    f32 fallStartY;
     s8  unk1D0;
     s8  unk1D1;
     u16 pad1D2;
@@ -575,7 +575,7 @@ struct struct127 {
     u8  pad259[0x3];
     s32 unk25C;
     u8  pad260[0x14];
-    u8  unk274;
+    u8  supportActorSlot;
     u8  pad275;
     s8  unk276;
     u8  pad277;
@@ -657,7 +657,7 @@ struct struct108 {
     /* 0x270 */ s16 pad270;
     /* 0x272 */ s16 unk272;
     /* 0x274 */ u8  pad274[0x24];
-    /* 0x298 */ u16 unk298;
+    /* 0x298 */ u16 targetMoved;
     /* 0x29A */ u8  pad29A[0xA];
     /* 0x2A4 */ f32 unk2A4;
     /* 0x2A8 */ f32 unk2A8;
@@ -694,8 +694,8 @@ struct struct108 {
     /* 0x360 */ u32 pad360;
     /* 0x364 */ f32 unk364;
     /* 0x368 */ s16 unk368;
-    /* 0x36A */ u16 unk36A;
-    /* 0x36C */ u16 *unk36C;
+    /* 0x36A */ u16 pressedButtons;
+    /* 0x36C */ u16 *controllerInput;
     /* 0x370 */ u8  pad370[0x4];
     /* 0x374 */ f32 unk374;      // used
     /* 0x378 */ u32 pad378;
@@ -707,8 +707,8 @@ struct struct108 {
     /* 0x390 */ f32 targetYawDelta;
     /* 0x394 */ s32 pad394;
     /* 0x398 */ f32 unk398;
-    /* 0x39C */ f32 unk39C;
-    /* 0x3A0 */ f32 unk3A0;
+    /* 0x39C */ f32 headingRadians;
+    /* 0x3A0 */ f32 viewYawRadians;
     /* 0x3A4 */ f32 pad3A4;
     /* 0x3A8 */ f32 unk3A8;
     /* 0x3AC */ u8  pad3AC[0x20];
@@ -742,14 +742,14 @@ struct struct108 {
     /* 0x664 */ f32 unk664;
     /* 0x668 */ f32 unk668;
     /* 0x66C */ f32 unk66C;
-    /* 0x670 */ f32 unk670;
-    /* 0x674 */ f32 unk674;
+    /* 0x670 */ f32 followRate;
+    /* 0x674 */ f32 followRateTarget;
     /* 0x678 */ u8  pad678[0x4];
     /* 0x67C */ f32 unk67C;
     /* 0x680 */ u8  pad680[0x18];
     /* 0x698 */ s32 unk698;
     /* 0x69C */ u8  pad69C[0x14];
-    /* 0x6B0 */ s32 unk6B0;
+    /* 0x6B0 */ s32 orbitDirection;
     /* 0x6B4 */ u8  pad6B4[0x14];
     /* 0x6C8 */ s32 unk6C8;
     /* 0x6CC */ u8  pad6CC[0x30];
@@ -782,7 +782,7 @@ struct struct108 {
     /* 0x7E8 */ f32 unk7E8;
     /* 0x7EC */ u32 pad7EC;
     /* 0x7F0 */ u32 pad7F0;
-    /* 0x7F4 */ u16 unk7F4;
+    /* 0x7F4 */ u16 transitionPhase;
     /* 0x7F6 */ u16 unk7F6;
                 f32 unk7F8;
                 f32 unk7FC;

@@ -53,7 +53,7 @@ typedef struct Game64120Record {
     f32 y;
     f32 posZ;
     u8 pad20[0x64];
-    u16 unk84;
+    u16 animationIndex;
     u8 pad86[0xEE];
     f32 x;
     f32 z;
@@ -307,7 +307,7 @@ void func_15036F34(void) {
             yOffset = -165.0f;
             limitIndex = 0xA;
             c = 7;
-            switch (actors[currentActorIndex].unk84) {
+            switch (actors[currentActorIndex].animationIndex) {
             case 7:
             case 9:
                 h = 1;

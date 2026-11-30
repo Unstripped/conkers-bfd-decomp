@@ -174,10 +174,10 @@ extern u8 D_800D2DA8;
 extern u8 D_800D2DA9;
 extern u8 D_800D2DAA;
 extern s8 D_800D2DAB;
-extern s16 D_800DD1BC;
-extern s16 D_800DD1C8;
-extern s16 D_800DD1CA;
-extern s16 D_800DD1CC;
+extern s16 effectCachedTextureMode;
+extern s16 effectCachedEnvRed;
+extern s16 effectCachedEnvGreen;
+extern s16 effectCachedEnvBlue;
 s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 void *func_15142FBC(void *, s32, s32, u8 *);
 void *func_15095760(void *, Game19A8B0Sprite *, u8, u8);
@@ -205,12 +205,12 @@ Game19A8B0Command *func_1516D738(Game19A8B0Command *arg0, Game19A8B0Motion *arg1
     arg0 = (Game19A8B0Command *)func_15142E24((s32)arg0, (s32)local.resource, arg1->pad1A[1] << 8,
         2, 0x100, 0x100, 0, 6, (s32)&local.sprite, (u8 *)&local.sync, 3);
     mode = local.resource->type == 5 ? 2 : 1;
-    if (mode != D_800DD1BC) {
+    if (mode != effectCachedTextureMode) {
         if (local.sync == 0) {
             { Game19A8B0Command *command = arg0++; command->word0 = _SHIFTL(0xE7, 24, 8); command->word1 = 0; }
             local.sync = 1;
         }
-        D_800DD1BC = mode;
+        effectCachedTextureMode = mode;
         if (mode == 1) {
             local.renderFlags = 0;
             { Game19A8B0Command *command = arg0++; command->word0 = 0xFC30B261; command->word1 = 0x5566FF7F; }
@@ -233,10 +233,10 @@ Game19A8B0Command *func_1516D738(Game19A8B0Command *arg0, Game19A8B0Motion *arg1
     red = arg1->pad20[0];
     green = arg1->pad20[1];
     blue = arg1->pad20[2];
-    if (red != D_800DD1C8 || green != D_800DD1CA || blue != D_800DD1CC) {
-        D_800DD1C8 = red;
-        D_800DD1CA = green;
-        D_800DD1CC = blue;
+    if (red != effectCachedEnvRed || green != effectCachedEnvGreen || blue != effectCachedEnvBlue) {
+        effectCachedEnvRed = red;
+        effectCachedEnvGreen = green;
+        effectCachedEnvBlue = blue;
         if (local.sync == 0) {
             { Game19A8B0Command *command = arg0++; command->word0 = _SHIFTL(0xE7, 24, 8); command->word1 = 0; }
         }

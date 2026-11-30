@@ -202,7 +202,7 @@ void func_1502BEE4(void) {
     D_800C3E74 = 0;
     for (i = 0; i < 25; i++) {
         actor = &GAME58F80_ACTORS[i];
-        flag = actor->unk274;
+        flag = actor->supportActorSlot;
         if (flag != 0) {
             D_800C3E74 |= 1 << (flag + 31);
         }
@@ -1052,7 +1052,7 @@ void func_1502DF38(s32 index, s32 arg1) {
         }
     }
     if (draw != 0) {
-        if ((actor->unk74 & 0xF) == 0xF) {
+        if ((actor->hiddenFromPlayerMask & 0xF) == 0xF) {
             return;
         }
         best = 0;
@@ -1186,17 +1186,17 @@ void func_1502E4C4(s32 index) {
     actor = (struct127 *)((u32)&actors + index * 0x32C);
     id = actor->id;
     if (actor->unk5 == 7) {
-        actor->unk74 &= ~0xF;
+        actor->hiddenFromPlayerMask &= ~0xF;
         return;
     }
-    temp = actor->unk74;
-    actor->unk74 = temp | 0xF;
+    temp = actor->hiddenFromPlayerMask;
+    actor->hiddenFromPlayerMask = temp | 0xF;
     old = temp;
     if ((D_800C3638 == 0 || D_800C3656 != 0 || func_150229E4(actor) != 0) &&
         ((temp = *((u8 *)actor + 0x127)) == 0xFF || (D_800D2340 & (1 << temp))) &&
         (actor->unk101 & 1) != 1 && actor->unk7 != 0) {
         if (actor->linkedActorSlot != 0) {
-            actor->unk74 = GAME58F80_ACTORS[actor->linkedActorSlot - 1].unk74;
+            actor->hiddenFromPlayerMask = GAME58F80_ACTORS[actor->linkedActorSlot - 1].hiddenFromPlayerMask;
             return;
         }
         radius = (f32)(u32)*(u16 *)((u8 *)modelInfoTable[id] + 0xE);
@@ -1272,21 +1272,21 @@ void func_1502E4C4(s32 index) {
                     func_1506160C((u8 *)actor, action, 1, 0, i);
                 }
                 if (failed == 0) {
-                    actor->unk74 &= ~mask;
+                    actor->hiddenFromPlayerMask &= ~mask;
                 }
                 if (func_1506196C((u8 *)actor, i) == 0) {
-                    actor->unk74 |= mask;
+                    actor->hiddenFromPlayerMask |= mask;
                 }
                 mask *= 2;
             } while (maxPlayerIndex >= ++i);
         }
         func_1502E9FC((s32)actor, maxHit);
         if (*(u8 **)((u8 *)actor + 0x318) != 0 && (*(s32 *)(*(u8 **)((u8 *)actor + 0x318) + 0x2C) == 0x10000 || (*(u8 **)((u8 *)actor + 0x31C))[0x197] != 0)) {
-            actor->unk74 |= 1 << index;
+            actor->hiddenFromPlayerMask |= 1 << index;
         }
         if (D_800C35EA != 1) {
             if (*((u8 *)actor + 0x2FC) != 0) {
-                actor->unk74 |= *((u8 *)actor + 0x2FC);
+                actor->hiddenFromPlayerMask |= *((u8 *)actor + 0x2FC);
             }
         }
     }
@@ -1635,11 +1635,11 @@ void func_1502F3C8(void) {
         if (GAME58F80_ACTORS[i].interaction_state == 0) {
             continue;
         }
-        if (GAME58F80_ACTORS[i].unk274 == 0) {
+        if (GAME58F80_ACTORS[i].supportActorSlot == 0) {
             continue;
         }
         GAME58F80_ACTORS[i].y_position = GAME58F80_ACTORS[i].unk180;
-        func_1502F490(&GAME58F80_ACTORS[GAME58F80_ACTORS[i].unk274 - 1], &GAME58F80_ACTORS[i].x_position, &GAME58F80_ACTORS[i].y_position, &GAME58F80_ACTORS[i].z_position, *(u16 *)((u8 *)&GAME58F80_ACTORS[i] + 0x19E));
+        func_1502F490(&GAME58F80_ACTORS[GAME58F80_ACTORS[i].supportActorSlot - 1], &GAME58F80_ACTORS[i].x_position, &GAME58F80_ACTORS[i].y_position, &GAME58F80_ACTORS[i].z_position, *(u16 *)((u8 *)&GAME58F80_ACTORS[i] + 0x19E));
         if (GAME58F80_ACTORS[i].y_position < GAME58F80_ACTORS[i].unk180) {
             GAME58F80_ACTORS[i].y_position = GAME58F80_ACTORS[i].unk180;
         } else {

@@ -65,7 +65,7 @@ typedef struct Game33990Record {
     u8 padF;
 } Game33990Record;
 extern u8 *gameFlags;
-extern u8 D_800D2E60[];
+extern u8 dialogueSeenFlags[];
 extern u8 D_800BE35A;
 s32 func_1502B5C8(u32 *, s32, ...);
 s32 func_150859AC(s16, s16);
@@ -119,7 +119,7 @@ void func_15006BEC(s32 bank) {
         *out++ = gameFlags[i];
     }
     for (i = 0; i < 9; i++) {
-        *out++ = D_800D2E60[i];
+        *out++ = dialogueSeenFlags[i];
     }
     *out++ = D_800BE3DF;
     *out++ = D_800BE3E0;
@@ -385,7 +385,7 @@ void func_15007778(void) {
         gameFlags[i] = 0;
     }
     for (i = 0; i < 9; i++) {
-        D_800D2E60[i] = 0;
+        dialogueSeenFlags[i] = 0;
     }
     for (i = 0; i < 4; i++) ((s8 *)D_800BE3D8)[i] = -1; // LAYOUT: one-line for gives the unrolled li order t9,t0,t1,t2 (Q1842)
 }

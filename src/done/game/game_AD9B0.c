@@ -7,9 +7,9 @@
  */
 
 s32 func_15080738(s32);
-extern s8 D_800D1940;
-extern void *D_800D199C;
-extern u8 D_800D2E60[];
+extern s8 dialogueMessageId;
+extern void *dialogueScenePoint;
+extern u8 dialogueSeenFlags[];
 extern s32 scenePointTable;
 
 void func_15080500(struct127 *actor, void *scenePoint, s32 slot, s32 messageId) {
@@ -17,13 +17,13 @@ void func_15080500(struct127 *actor, void *scenePoint, s32 slot, s32 messageId) 
 
     if ((actor != 0) && (actor->interaction_state != 0) && (actor->playerIndex != 0xFF)) {
         if ((messageId == 0x2B) || (messageId == 0x2C)) {
-            D_800D1940 = messageId;
-            D_800D199C = scenePoint;
+            dialogueMessageId = messageId;
+            dialogueScenePoint = scenePoint;
             messageId = 0x2A;
         } else {
             if (func_15080738(messageId) != 0) {
-                D_800D1940 = messageId;
-                if (!(D_800D2E60[messageId >> 3] & (1 << (messageId & 7)))) {
+                dialogueMessageId = messageId;
+                if (!(dialogueSeenFlags[messageId >> 3] & (1 << (messageId & 7)))) {
                     messageId = 0x1A;
                 }
             }
@@ -91,33 +91,33 @@ void func_15080718(s32 bit, s32 *byteIndex, s32 *mask) {
     *mask = 1 << (bit & 7);
     *byteIndex = bit >> 3;
 }
-extern u8 D_800BE580[];
+extern u8 dialogueExistsFlags[];
 
 s32 func_15080738(s32 messageId) {
     s32 byteIndex;
     s32 mask;
 
     func_15080718(messageId, &byteIndex, &mask);
-    if (D_800BE580[byteIndex] & mask) {
+    if (dialogueExistsFlags[byteIndex] & mask) {
         return 1;
     }
     return 0;
 }
 void func_1001263C(s32, s32, s32);
-extern u8 D_800D1994;
-extern u8 D_800D1995;
-extern u16 *D_800D1998;
+extern u8 dialogueSoundCodeIndex;
+extern u8 dialogueSoundCodeCount;
+extern u16 *dialogueSoundCodes;
 
 void func_15080784(void) {
     s32 code;
 
-    if (D_800D1998 != 0) {
-        if (D_800D1994 != D_800D1995) {
-            code = D_800D1998[D_800D1994];
+    if (dialogueSoundCodes != 0) {
+        if (dialogueSoundCodeIndex != dialogueSoundCodeCount) {
+            code = dialogueSoundCodes[dialogueSoundCodeIndex];
             if (code != 0) {
                 func_1001263C(code, 0x7FFF, 0x40);
             }
-            D_800D1994++;
+            dialogueSoundCodeIndex++;
         }
     }
 }
@@ -149,14 +149,14 @@ void func_10023A10(void *, void *, s32);
 void *func_10003C40(s32, s32, s32, s32);
 void *func_1502B6BC(u32 *, s32, s32 *, s32, ...);
 void *func_1516A7B0(s32, s32, s32, void (*)(s32, s32, s32), void *, s32);
-extern u8 D_800D1941;
-extern GameAD9B0TextResource *D_800D1944;
-extern GameAD9B0TextResource *D_800D1948;
-extern u8 *D_800D194C;
-extern void *D_800D1950;
+extern u8 dialogueActive;
+extern GameAD9B0TextResource *dialogueResource;
+extern GameAD9B0TextResource *dialoguePrefixResource;
+extern u8 *dialogueJoinedText;
+extern void *dialogueTextEffect;
 extern u8 D_800BEAAB, D_800D2E40, D_800D2E68;
-extern GameAD9B0TextDescriptor D_800D1958;
-extern f32 D_800D1988, D_800D198C, D_800D1990;
+extern GameAD9B0TextDescriptor dialogueTextParams;
+extern f32 dialogueTextX, dialogueTextY, dialogueTextZ;
 
 void func_15080828(s32 arg0) {
     void *text;
@@ -173,72 +173,72 @@ void func_15080828(s32 arg0) {
     } else {
         prepend = 0;
     }
-    D_800D1944 = func_1502B6BC(0, 0, 0, 3, 0x1A, D_800BEAAB,
-                                   (u8)D_800D1940);
-    if (D_800D1944 != 0) {
-        D_800D1994 = 0;
-        D_800D1998 = D_800D1944->codes;
-        D_800D1995 = D_800D1944->codeBytes >> 1;
+    dialogueResource = func_1502B6BC(0, 0, 0, 3, 0x1A, D_800BEAAB,
+                                   (u8)dialogueMessageId);
+    if (dialogueResource != 0) {
+        dialogueSoundCodeIndex = 0;
+        dialogueSoundCodes = dialogueResource->codes;
+        dialogueSoundCodeCount = dialogueResource->codeBytes >> 1;
         if (prepend != 0) {
             s32 length;
             s32 total;
             u32 codeBytes;
 
-            D_800D1948 = func_1502B6BC(0, 0, 0, 3, 0x1A, D_800BEAAB, 0x43);
-            if (D_800D1944 == 0) {
+            dialoguePrefixResource = func_1502B6BC(0, 0, 0, 3, 0x1A, D_800BEAAB, 0x43);
+            if (dialogueResource == 0) {
                 return;
             }
-            firstLength = func_10022EEC(D_800D1948->text) + 1;
-            secondLength = func_10022EEC(D_800D1944->text) + 1;
+            firstLength = func_10022EEC(dialoguePrefixResource->text) + 1;
+            secondLength = func_10022EEC(dialogueResource->text) + 1;
             length = firstLength + secondLength + 1;
-            D_800D194C = func_10003C40(length, 1, 0, 0);
-            func_10023A10(D_800D1948->text,
-                         D_800D194C, firstLength);
-            D_800D194C[firstLength - 1] = 0xBD;
-            func_10023A10(D_800D1944->text,
-                         D_800D194C + firstLength, secondLength);
-            codeBytes = D_800D1948->codeBytes >> 1;
-            total = D_800D1995 + codeBytes;
-            D_800D1998 = func_10003C40(total * 2, 1, 0, 0);
-            func_10023A10(D_800D1948->codes,
-                         D_800D1998, codeBytes * 2);
-            func_10023A10(D_800D1944->codes,
-                         D_800D1998 + codeBytes, D_800D1995 * 2);
-            D_800D1995 = total;
+            dialogueJoinedText = func_10003C40(length, 1, 0, 0);
+            func_10023A10(dialoguePrefixResource->text,
+                         dialogueJoinedText, firstLength);
+            dialogueJoinedText[firstLength - 1] = 0xBD;
+            func_10023A10(dialogueResource->text,
+                         dialogueJoinedText + firstLength, secondLength);
+            codeBytes = dialoguePrefixResource->codeBytes >> 1;
+            total = dialogueSoundCodeCount + codeBytes;
+            dialogueSoundCodes = func_10003C40(total * 2, 1, 0, 0);
+            func_10023A10(dialoguePrefixResource->codes,
+                         dialogueSoundCodes, codeBytes * 2);
+            func_10023A10(dialogueResource->codes,
+                         dialogueSoundCodes + codeBytes, dialogueSoundCodeCount * 2);
+            dialogueSoundCodeCount = total;
         } else {
-            D_800D1948 = NULL;
+            dialoguePrefixResource = NULL;
         }
-        D_800D1941 = 1;
+        dialogueActive = 1;
         if (prepend != 0) {
-            text = D_800D194C;
+            text = dialogueJoinedText;
         } else {
-            text = D_800D1944->text;
+            text = dialogueResource->text;
         }
-        D_800D1958.flags = 0x38013;
+        dialogueTextParams.flags = 0x38013;
         if ((prepend != 0 || arg0 != 0 ||
-             !(D_800D2E60[(s32)(u8)D_800D1940 >> 3] & (1 << ((u8)D_800D1940 & 7)))) &&
+             !(dialogueSeenFlags[(s32)(u8)dialogueMessageId >> 3] & (1 << ((u8)dialogueMessageId & 7)))) &&
             D_800D2E40 == 0) {
-            D_800D1958.flags |= 0x60;
+            dialogueTextParams.flags |= 0x60;
         }
-        if (arg0 != 0 || (u8)D_800D1940 == 0x42) {
-            D_800D1958.flags |= 0x80;
+        if (arg0 != 0 || (u8)dialogueMessageId == 0x42) {
+            dialogueTextParams.flags |= 0x80;
         }
-        D_800D1958.text = text;
-        D_800D1958.field26 = 100;
-        D_800D1958.count = 1;
-        D_800D1958.field24 = 0;
-        D_800D1958.field2B = 0;
-        D_800D1958.x = &D_800D1988;
-        D_800D1958.y = &D_800D198C;
-        D_800D1958.z = &D_800D1990;
-        D_800D1958.red = 255;
-        D_800D1958.green = 255;
-        D_800D1958.blue = 255;
-        D_800D1988 = 78.0f;
-        D_800D198C = 48.0f;
-        D_800D1990 = 9.0f;
-        D_800D1950 = func_1516A7B0(0, 0, 0, func_150807F4, &D_800D1958, 0);
-        *((u8 *)D_800D1950 + 0x14) = 0;
+        dialogueTextParams.text = text;
+        dialogueTextParams.field26 = 100;
+        dialogueTextParams.count = 1;
+        dialogueTextParams.field24 = 0;
+        dialogueTextParams.field2B = 0;
+        dialogueTextParams.x = &dialogueTextX;
+        dialogueTextParams.y = &dialogueTextY;
+        dialogueTextParams.z = &dialogueTextZ;
+        dialogueTextParams.red = 255;
+        dialogueTextParams.green = 255;
+        dialogueTextParams.blue = 255;
+        dialogueTextX = 78.0f;
+        dialogueTextY = 48.0f;
+        dialogueTextZ = 9.0f;
+        dialogueTextEffect = func_1516A7B0(0, 0, 0, func_150807F4, &dialogueTextParams, 0);
+        *((u8 *)dialogueTextEffect + 0x14) = 0;
     }
 }
 
@@ -247,33 +247,33 @@ void func_151F2D6C(s32, s32);
 extern s32 currentLevel;
 
 void func_15080BE8(void) {
-    D_800D1941 = 0;
-    func_1516D2E0(D_800D1950);
-    func_10004074((s32)D_800D1944);
-    if (D_800D1948 != 0) {
-        func_10004074((s32)D_800D1948);
-        func_10004074((s32)D_800D194C);
-        func_10004074((s32)D_800D1998);
-        D_800D1948 = 0;
+    dialogueActive = 0;
+    func_1516D2E0(dialogueTextEffect);
+    func_10004074((s32)dialogueResource);
+    if (dialoguePrefixResource != 0) {
+        func_10004074((s32)dialoguePrefixResource);
+        func_10004074((s32)dialogueJoinedText);
+        func_10004074((s32)dialogueSoundCodes);
+        dialoguePrefixResource = 0;
     }
     func_151F2D6C(0, 0x5622);
 }
 
 void func_15080C64(void) {
-    if ((D_800D1941 != 0) && (*(u8 *)((u8 *)D_800D1950 + 0x15) == 0)) {
+    if ((dialogueActive != 0) && (*(u8 *)((u8 *)dialogueTextEffect + 0x15) == 0)) {
         func_15080BE8();
         if ((currentLevel != 0x29) && (currentLevel != 0x2E)) {
-            D_800D2E60[8] = (u8)(D_800D2E60[8] | 0x10);
+            dialogueSeenFlags[8] = (u8)(dialogueSeenFlags[8] | 0x10);
         }
-        if (D_800D199C != 0) {
-            *(u8 *)((u8 *)D_800D199C + 0x14) = 1;
-            D_800D199C = 0;
+        if (dialogueScenePoint != 0) {
+            *(u8 *)((u8 *)dialogueScenePoint + 0x14) = 1;
+            dialogueScenePoint = 0;
         }
     }
 }
 
 s32 func_15080CF4(void) {
-    if (D_800D1941 == 0) {
+    if (dialogueActive == 0) {
         return 1;
     }
     return 0;

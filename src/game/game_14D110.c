@@ -107,7 +107,7 @@ f32 sqrtf(f32);
 void func_151C9BA0(u8 *, s32);
 void func_151216F8(void *);
 void func_15048758(f32 *);
-extern u8 D_800D1940;
+extern u8 dialogueMessageId;
 
 void func_1511FC60(R4C14D110Actor *a) {
     R4C14D110State *s;
@@ -128,7 +128,7 @@ void func_1511FC60(R4C14D110Actor *a) {
     } else if (s->f4D != 0) {
         if (a->f23E == 9 || a->f23E == 0x38 || a->f23E == 0x39 || a->f23E == 0x37 || a->f23E == 0x3B || a->f23E == 0x15 || a->f23E == 0x26 || a->f23E == 0x3A) {
             s->f34 = (f32)((s32)a->f3D0->f7A - a->f3D4->f12 + 0xC000) * 0.0054931640625f;
-        } else if (D_800D1940 == 0x42 && kind == 0x1A) {
+        } else if (dialogueMessageId == 0x42 && kind == 0x1A) {
             s->f34 = a->f3D0->f40;
         } else {
             s->f34 = a->f3D0->f40 - 180.0f;

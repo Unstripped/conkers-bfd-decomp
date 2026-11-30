@@ -627,76 +627,76 @@ extern f32 D_800A5628;
 f32 func_15142B44(f32 t) {
     return (t + 1.0f) * (t - 1.0f) * t * D_800A5628;
 }
-extern s32 D_800DD1FC;
-extern s32 D_800DD200;
+extern s32 effectCachedGeometrySet;
+extern s32 effectCachedGeometryClear;
 
 Gfx *func_15142B7C(Gfx *gdl, s32 setBits, s32 clearBits) {
-    if ((~D_800DD200) & clearBits) {
+    if ((~effectCachedGeometryClear) & clearBits) {
         gSPClearGeometryMode(gdl++, clearBits);
-        D_800DD200 |= clearBits;
+        effectCachedGeometryClear |= clearBits;
     }
-    if ((~D_800DD1FC) & setBits) {
+    if ((~effectCachedGeometrySet) & setBits) {
         gSPSetGeometryMode(gdl++, setBits);
-        D_800DD1FC |= setBits;
+        effectCachedGeometrySet |= setBits;
     }
     return gdl;
 }
-extern s16 D_800DD1C8;
-extern s16 D_800DD1CA;
-extern s16 D_800DD1CC;
-extern s16 D_800DD1CE;
+extern s16 effectCachedEnvRed;
+extern s16 effectCachedEnvGreen;
+extern s16 effectCachedEnvBlue;
+extern s16 effectCachedEnvAlpha;
 
 Gfx *func_15142C10(Gfx *gdl, s32 red, s32 green, s32 blue, s32 alpha, u8 *syncFlag) {
-    if ((red != D_800DD1C8) || (green != D_800DD1CA) || (blue != D_800DD1CC) || (alpha != D_800DD1CE)) {
+    if ((red != effectCachedEnvRed) || (green != effectCachedEnvGreen) || (blue != effectCachedEnvBlue) || (alpha != effectCachedEnvAlpha)) {
         if (*syncFlag == 1) {
             gDPPipeSync(gdl++);
             *syncFlag = 0;
         }
         gDPSetEnvColor(gdl++, red, green, blue, alpha);
-        D_800DD1C8 = red;
-        D_800DD1CA = green;
-        D_800DD1CC = blue;
-        D_800DD1CE = alpha;
+        effectCachedEnvRed = red;
+        effectCachedEnvGreen = green;
+        effectCachedEnvBlue = blue;
+        effectCachedEnvAlpha = alpha;
     }
     return gdl;
 }
-extern s16 D_800DD1C0;
-extern s16 D_800DD1C2;
-extern s16 D_800DD1C4;
-extern s16 D_800DD1C6;
-extern s16 D_800DD204;
-extern s16 D_800DD206;
+extern s16 effectCachedPrimRed;
+extern s16 effectCachedPrimGreen;
+extern s16 effectCachedPrimBlue;
+extern s16 effectCachedPrimAlpha;
+extern s16 effectCachedPrimMinLevel;
+extern s16 effectCachedPrimLodFrac;
 
 Gfx *func_15142CF0(Gfx *gdl, s32 minLevel, s32 lodFrac, s32 red, s32 green, s32 blue, s32 alpha, u8 *syncFlag) {
-    if ((minLevel != D_800DD204) || (lodFrac != D_800DD206) || (red != D_800DD1C0) || (green != D_800DD1C2) || (blue != D_800DD1C4) || (alpha != D_800DD1C6)) {
+    if ((minLevel != effectCachedPrimMinLevel) || (lodFrac != effectCachedPrimLodFrac) || (red != effectCachedPrimRed) || (green != effectCachedPrimGreen) || (blue != effectCachedPrimBlue) || (alpha != effectCachedPrimAlpha)) {
         if (*syncFlag == 1) {
             gDPPipeSync(gdl++);
             *syncFlag = 0;
         }
         gDPSetPrimColor(gdl++, minLevel, lodFrac, red, green, blue, alpha);
-        D_800DD204 = minLevel;
-        D_800DD206 = lodFrac;
-        D_800DD1C0 = red;
-        D_800DD1C2 = green;
-        D_800DD1C4 = blue;
-        D_800DD1C6 = alpha;
+        effectCachedPrimMinLevel = minLevel;
+        effectCachedPrimLodFrac = lodFrac;
+        effectCachedPrimRed = red;
+        effectCachedPrimGreen = green;
+        effectCachedPrimBlue = blue;
+        effectCachedPrimAlpha = alpha;
     }
     return gdl;
 }
 s32 func_15094FE8();
 s32 func_1514306C(s32, s32, s32, u8);               /* extern */
-extern s32 D_800DD1B0;
-extern s32 D_800DD208;
-extern s32 D_800DD20C;
-extern s32 D_800DD210;
-extern s32 D_800DD214;
+extern s32 effectCachedTexture;
+extern s32 effectCachedTextureClamp;
+extern s32 effectCachedTextureOriginS;
+extern s32 effectCachedTextureOriginT;
+extern s32 effectCachedTextureSprite;
 
 s32 func_15142E24(s32 dlist, s32 source, s32 packedIndex, s32 paramA, s32 paramB, s32 paramC, s32 index, u8 mode, s32 paramD, u8 *syncFlag, s32 flags) {
     s32 resolved;
     s32 newDlist;
 
     resolved = func_1514306C(source, index, packedIndex >> 0x10, mode);
-    if ((resolved != D_800DD1B0) || (paramA != D_800DD208) || (paramB != D_800DD20C) || (paramC != D_800DD210) || (paramD != D_800DD214)) {
+    if ((resolved != effectCachedTexture) || (paramA != effectCachedTextureClamp) || (paramB != effectCachedTextureOriginS) || (paramC != effectCachedTextureOriginT) || (paramD != effectCachedTextureSprite)) {
         if (*syncFlag == 1) {
             *syncFlag = 0;
         }
@@ -704,27 +704,27 @@ s32 func_15142E24(s32 dlist, s32 source, s32 packedIndex, s32 paramA, s32 paramB
             flags = 3;
         }
         newDlist = func_15094FE8(dlist, source, packedIndex >> 8, paramD, 0, 0, 0, paramA, paramB, paramC, flags);
-        D_800DD1B0 = resolved;
-        D_800DD208 = paramA;
-        D_800DD20C = paramB;
-        D_800DD210 = paramC;
+        effectCachedTexture = resolved;
+        effectCachedTextureClamp = paramA;
+        effectCachedTextureOriginS = paramB;
+        effectCachedTextureOriginT = paramC;
         dlist = newDlist;
-        D_800DD214 = D_800DD214; // ORIG: target loads then stores D_800DD214 onto itself (lw at 0x162c, sw at 0x1634)
+        effectCachedTextureSprite = effectCachedTextureSprite; // ORIG: target loads then stores effectCachedTextureSprite onto itself (lw at 0x162c, sw at 0x1634)
     }
     return dlist;
 }
-extern s32 D_800DD218;
-extern s32 D_800DD21C;
+extern s32 effectCachedOtherModeHi;
+extern s32 effectCachedOtherModeLo;
 
 Gfx *func_15142FBC(Gfx *gdl, s32 modeHi, s32 modeLo, u8 *syncFlag) {
-    if ((modeHi != D_800DD218) || (modeLo != D_800DD21C)) {
+    if ((modeHi != effectCachedOtherModeHi) || (modeLo != effectCachedOtherModeLo)) {
         if (*syncFlag == 1) {
             gDPPipeSync(gdl++);
             *syncFlag = 0;
         }
         gDPSetOtherMode(gdl++, modeHi | 0xF, modeLo);
-        D_800DD218 = modeHi;
-        D_800DD21C = modeLo;
+        effectCachedOtherModeHi = modeHi;
+        effectCachedOtherModeLo = modeLo;
     }
     return gdl;
 }

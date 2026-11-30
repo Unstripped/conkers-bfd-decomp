@@ -105,7 +105,7 @@ void func_15122C5C(struct108 *camera) {
     eye = (Vec3f *)&camera->unk2BC;
     position = (Vec3f *)&camera->x_position;
     if (camera->playerData != NULL && camera->unk73C != 3 && (camera->unk2C != 0x100 || camera->unk73C != 0)) {
-        camera->mode = camera->playerData->unk78;
+        camera->mode = camera->playerData->playerMode;
     }
     if (D_800DBFF4[camera->playerIndex] != 4) {
         camera->unk5F0 &= ~4;
@@ -115,8 +115,8 @@ void func_15122C5C(struct108 *camera) {
         *position = *(Vec3f *)&camera->unk2EC;
     }
     index = camera->playerIndex;
-    camera->unk36C = D_800BE728[index];
-    camera->unk36A = D_800BE710[index];
+    camera->controllerInput = D_800BE728[index];
+    camera->pressedButtons = D_800BE710[index];
     *(Vec3f *)&camera->unk304 = *position;
     camera->unk358 = camera->unk35C;
     *(Vec3f *)&camera->unk2C8 = *eye;
@@ -141,7 +141,7 @@ void func_15122C5C(struct108 *camera) {
     func_15125A6C(camera);
     func_15128CB0(camera);
     func_15125DB4((u8 *)camera);
-    if (camera->playerData->unk120 != 0 && camera->playerData->unk197 != 0) {
+    if (camera->playerData->deathState != 0 && camera->playerData->aimMode != 0) {
         func_15127EB8(camera);
     }
     if (func_15128540((u8 *)camera) == 0) {
@@ -170,7 +170,7 @@ void func_15122C5C(struct108 *camera) {
             func_151283B8(camera);
         }
         func_15123508(camera);
-        if ((camera->unk84 & 2) && camera->playerData->unk120 == 0) {
+        if ((camera->unk84 & 2) && camera->playerData->deathState == 0) {
             func_1512D390(camera);
         }
         func_15125594(camera);
@@ -188,7 +188,7 @@ void func_15122C5C(struct108 *camera) {
         }
         func_15125594(camera);
         func_15123070(camera);
-        if (camera->unk7F4 == 0) {
+        if (camera->transitionPhase == 0) {
             func_151287E0(camera, 0, 0);
         }
         func_1512C150(camera);
@@ -247,8 +247,8 @@ void func_1512317C(struct108 *camera) {
         (target = *(u8 **)((u8 *)camera + 0x3D0))[0x1CA] == 0 ||
         (((other = *(u8 **)((u8 *)camera + 0x3D4))[0x4E] & 0xF) == 1 && *(f32 *)(target + 0x3C) > 15.0f) ||
         other[0x1AC] != 0;
-    if ((*camera->unk36C & 0x10) && blocked == 0) {
-        if ((camera->unk36A & 0x10) &&
+    if ((*camera->controllerInput & 0x10) && blocked == 0) {
+        if ((camera->pressedButtons & 0x10) &&
             func_15123934(camera, 0x100, 4, camera->unk134, 1) != 0) {
             func_1511FC60(camera);
         }
@@ -257,15 +257,15 @@ void func_1512317C(struct108 *camera) {
             func_151239CC(camera, 1);
             (*(u8 **)((u8 *)camera + 0x3D4))[0x198] = 0;
             (*(u8 **)((u8 *)camera + 0x3D4))[0x197] = 0;
-            status = camera->unk36C;
+            status = camera->controllerInput;
             *(s16 *)((u8 *)camera + 0x5F8) = 1;
             camera->unk5FC = 2;
-            camera->unk36A &= ~0x10;
+            camera->pressedButtons &= ~0x10;
             *status &= ~0x10;
         }
         if (camera->unk2C == 0x100 || camera->unk73C != 0) {
-            status = camera->unk36C;
-            camera->unk36A &= ~0x10;
+            status = camera->controllerInput;
+            camera->pressedButtons &= ~0x10;
             *status &= ~0x10;
         }
         (*(u8 **)((u8 *)camera + 0x3D4))[0x198] = camera->unk73C;
@@ -282,11 +282,11 @@ void func_1512317C(struct108 *camera) {
 }
 void func_15123508(struct108 *camera) {
     if (camera->unk84 & 2) {
-        if ((camera->unk36A & 2) && (camera->unk698 == 0)) {
-            camera->unk6B0 = -1;
+        if ((camera->pressedButtons & 2) && (camera->unk698 == 0)) {
+            camera->orbitDirection = -1;
         }
-        if ((camera->unk36A & 1) && (camera->unk698 == 0)) {
-            camera->unk6B0 = 1;
+        if ((camera->pressedButtons & 1) && (camera->unk698 == 0)) {
+            camera->orbitDirection = 1;
         }
     }
 }
@@ -778,7 +778,7 @@ void func_151247C0(void *arg0) {
     f32 offset_x;
     f32 offset_z;
 
-    if (camera->unk7F4 == 0) {
+    if (camera->transitionPhase == 0) {
         target = *(u8 **)((u8 *)camera + 0x3D4);
         if (target != 0) {
             state = (target[0x95] | *(s32 *)(target + 0x9C)) & 0xFF;
@@ -786,15 +786,15 @@ void func_151247C0(void *arg0) {
             state = 0;
         }
         if (state != 0) {
-            camera->unk674 = 0.25f;
+            camera->followRateTarget = 0.25f;
         } else {
-            camera->unk674 = 1.0f;
+            camera->followRateTarget = 1.0f;
         }
         if (camera->snapToTarget != 0) {
-            camera->unk670 = camera->unk674;
+            camera->followRate = camera->followRateTarget;
             *(f32 *)((u8 *)camera + 0x678) = 0.0f;
         } else {
-            func_150495B0(&camera->unk670, camera->unk674,
+            func_150495B0(&camera->followRate, camera->followRateTarget,
                 (f32 *)((u8 *)camera + 0x678), *(f32 *)((u8 *)camera + 0x3B4) * 0.25f,
                 *(f32 *)((u8 *)camera + 0x3B8) * 0.25f, camera->smoothingStep);
         }
@@ -806,9 +806,9 @@ void func_151247C0(void *arg0) {
                 *(f32 *)((u8 *)camera + 0x2AC) = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x1C) + *(f32 *)(target + 0x1C)) * 0.5f;
             } else {
                 target = *(u8 **)((u8 *)camera + 0x3D0);
-                camera->unk2A4 = ((*(f32 *)(target + 0x14) + *(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x14)) * 0.5f - *(f32 *)((u8 *)camera + 0x2A4)) * camera->unk670 + *(f32 *)((u8 *)camera + 0x2A4);
+                camera->unk2A4 = ((*(f32 *)(target + 0x14) + *(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x14)) * 0.5f - *(f32 *)((u8 *)camera + 0x2A4)) * camera->followRate + *(f32 *)((u8 *)camera + 0x2A4);
                 camera->unk2A8 = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x18) + *(f32 *)(target + 0x18)) * 0.5f;
-                *(f32 *)((u8 *)camera + 0x2AC) = ((*(f32 *)(target + 0x1C) + *(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x1C)) * 0.5f - *(f32 *)((u8 *)camera + 0x2AC)) * camera->unk670 + *(f32 *)((u8 *)camera + 0x2AC);
+                *(f32 *)((u8 *)camera + 0x2AC) = ((*(f32 *)(target + 0x1C) + *(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x1C)) * 0.5f - *(f32 *)((u8 *)camera + 0x2AC)) * camera->followRate + *(f32 *)((u8 *)camera + 0x2AC);
             }
         } else {
             if (camera->snapToTarget != 0) {
@@ -817,8 +817,8 @@ void func_151247C0(void *arg0) {
                 *(f32 *)((u8 *)camera + 0x2AC) = *(f32 *)(target + 0x1C);
             } else {
                 target = *(u8 **)((u8 *)camera + 0x3D0);
-                camera->unk2A4 = (*(f32 *)(target + 0x14) - *(f32 *)((u8 *)camera + 0x2A4)) * camera->unk670 + *(f32 *)((u8 *)camera + 0x2A4);
-                *(f32 *)((u8 *)camera + 0x2AC) = (*(f32 *)(target + 0x1C) - *(f32 *)((u8 *)camera + 0x2AC)) * camera->unk670 + *(f32 *)((u8 *)camera + 0x2AC);
+                camera->unk2A4 = (*(f32 *)(target + 0x14) - *(f32 *)((u8 *)camera + 0x2A4)) * camera->followRate + *(f32 *)((u8 *)camera + 0x2A4);
+                *(f32 *)((u8 *)camera + 0x2AC) = (*(f32 *)(target + 0x1C) - *(f32 *)((u8 *)camera + 0x2AC)) * camera->followRate + *(f32 *)((u8 *)camera + 0x2AC);
             }
             camera->unk2A8 = *(f32 *)(target + 0x18);
         }
@@ -830,8 +830,8 @@ void func_151247C0(void *arg0) {
                 func_150495B0((f32 *)((u8 *)camera + 0x994), *(f32 *)((u8 *)camera + 0x99C), (f32 *)((u8 *)camera + 0x998),
                     4.0f, 6.0f, camera->smoothingStep);
             }
-            offset_x = *(f32 *)((u8 *)camera + 0x994) * func_15047D60(camera->unk39C - D_800A34FC);
-            offset_z = *(f32 *)((u8 *)camera + 0x994) * func_15047C00(camera->unk39C - D_800A3500);
+            offset_x = *(f32 *)((u8 *)camera + 0x994) * func_15047D60(camera->headingRadians - D_800A34FC);
+            offset_z = *(f32 *)((u8 *)camera + 0x994) * func_15047C00(camera->headingRadians - D_800A3500);
             camera->unk2A4 += offset_x;
             *(f32 *)((u8 *)camera + 0x2AC) += offset_z;
         }
@@ -904,7 +904,7 @@ void func_15124C38(struct108 *camera, f32 *arg1) {
     f32 factor;
     f32 height;
 
-    if ((camera->unk7F4 == 0) || (arg1 != 0)) {
+    if ((camera->transitionPhase == 0) || (arg1 != 0)) {
         if ((*(u8 **)((u8 *)camera + 0x3D4)) != NULL) {
             if (((*(u8 **)((u8 *)camera + 0x3D4))[0x4E] & 0xF) == 1) {
                 if (camera->unk2C & 0x100) {
@@ -1420,7 +1420,7 @@ typedef struct CameraCameraTransition {
 } CameraCameraTransition;
 
 void func_1509BFB0(s32, s32, s32, s32, ...);
-extern u8 D_800D1940;
+extern u8 dialogueMessageId;
 
 void func_15125C40(CameraCameraTransition *arg0) {
     s32 isSpecial;
@@ -1428,7 +1428,7 @@ void func_15125C40(CameraCameraTransition *arg0) {
     s32 mode;
 
     mode = arg0->mode;
-    isSpecial = D_800D1940 == 0x42 && mode == 0x1A;
+    isSpecial = dialogueMessageId == 0x42 && mode == 0x1A;
     isActive = mode == 3 || mode == 0x1A || isSpecial;
     arg0->timer--;
     if (isActive != 0) {
@@ -1552,17 +1552,17 @@ void func_15126138(struct108 *camera) {
          (camera->unk2B4 != *(f32 *)(target + 0x18)) ||
          (camera->unk2B8 != *(f32 *)(target + 0x1C))) &&
         (camera->unk2C & ~0x100)) {
-        camera->unk298 = 1;
+        camera->targetMoved = 1;
         camera->unk7E6 = 0x3C;
         camera->unk8ED = 0;
     } else {
-        camera->unk298 = 0;
+        camera->targetMoved = 0;
     }
     if (camera->unk84 & 0x200000) {
         target = *(u8 **)((u8 *)camera + 0x3D0);
         if ((*(s32 *)target != 0x1E) &&
             (target[0x102] == 0) &&
-            (*camera->unk36C & 0xF) &&
+            (*camera->controllerInput & 0xF) &&
             !(camera->unk2C & 0x40)) {
             func_151220D0(camera);
         }
@@ -2271,7 +2271,7 @@ void func_15127EB8(struct108 *arg0)
   struct127 *v1;
   u8 index;
   func_151239CC(arg0, 1);
-  arg0->playerData->unk197 = 0;
+  arg0->playerData->aimMode = 0;
   func_151C9ED4(arg0);
   arg0->unk19C = 0.0f;
   arg0->unk1A0 = 0.0f;
@@ -2292,7 +2292,7 @@ void func_15127EB8(struct108 *arg0)
     v0 = v1;
   }
   v0->pad2FC[0] &= ~(1 << arg0->playerIndex);
-  v0->unk74 &= ~(1 << arg0->playerIndex);
+  v0->hiddenFromPlayerMask &= ~(1 << arg0->playerIndex);
   arg0->snapToTarget = 1;
 }
 extern void func_1512A390(void);

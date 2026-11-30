@@ -194,7 +194,7 @@ void func_1507EFD0(void) {
         func_1507EB80(candidates, &count, 3);
         D_800D18C0 = 0;
     } else if (currentActor->playerData->animation.delay != 0 && // FAKE: re-read through playerData instead of state steers the load
-               currentActor->playerData->unk78 == 0) {
+               currentActor->playerData->playerMode == 0) {
         if (state->timer >= 0x79) {
             currentActor->playerData->animation.delay = 0; // FAKE: re-read through playerData instead of state steers the load
             state->timer = 0;
@@ -214,11 +214,11 @@ void func_1507EFD0(void) {
         choice = -1;
         if (currentActor->unk2F8 & 0x200) {
             choice = 2;
-        } else if (currentActor->playerData->unk78 == 9) {
+        } else if (currentActor->playerData->playerMode == 9) {
             choice = 5;
-        } else if (currentActor->playerData->unk78 == 0x23) {
+        } else if (currentActor->playerData->playerMode == 0x23) {
             choice = 9;
-        } else if (currentActor->playerData->unk78 == 0x16) {
+        } else if (currentActor->playerData->playerMode == 0x16) {
             choice = 0xA;
         } else if (func_1503195C(currentActor, 0x17, 0) != NULL) {
             choice = 6;
@@ -383,7 +383,7 @@ void func_1507F640(void) {
     if (currentActor->unk2F8 & 0x20) {
         return;
     }
-    if (currentActor->playerData->unk120 != 0) {
+    if (currentActor->playerData->deathState != 0) {
         return;
     }
     if (state->holdUpdates > 0) {
@@ -418,7 +418,7 @@ void func_1507F640(void) {
         return;
     }
     anim = -1;
-    switch (currentActor->playerData->unk78) {
+    switch (currentActor->playerData->playerMode) {
     case 2:
     case 19:
         anim = 0x3E;
@@ -479,7 +479,7 @@ void func_1507F640(void) {
         anim = 0x153;
         break;
     }
-    if (((u8 *)currentActor->playerData)[0x1B2] != 0 && currentActor->playerData->unk78 == 0x16) {
+    if (((u8 *)currentActor->playerData)[0x1B2] != 0 && currentActor->playerData->playerMode == 0x16) {
         anim = 0x2C5;
     }
     if (currentActor->playerData->unk4E == 2) {
@@ -509,13 +509,13 @@ void func_1507F640(void) {
         func_1507F54C(currentActor);
         return;
     }
-    if (multiplayerActive != 0 && currentActor->playerData->unk78 != 0x23 && currentActor->playerData->unk78 != 0x16 && currentActor->playerData->unk78 != 9) {
+    if (multiplayerActive != 0 && currentActor->playerData->playerMode != 0x23 && currentActor->playerData->playerMode != 0x16 && currentActor->playerData->playerMode != 9) {
         actorStartAnimation(currentActor, 0xF, 1.0f, 3.0f, 0.0f, 0.0f, 0);
         return;
     }
     if (func_1507F454() != 0) {
         if (currentActor->playerData->unk198 != 0 && state->sequence == 0) {
-            switch (currentActor->playerData->unk78) {
+            switch (currentActor->playerData->playerMode) {
             case 3:
                 anim = 0x2C;
                 break;
@@ -546,7 +546,7 @@ void func_1507F640(void) {
         s32 fallback_entry;
 
         fallback_entry = -1;
-        switch (currentActor->playerData->unk78) {
+        switch (currentActor->playerData->playerMode) {
         case 9:
             fallback_entry = 0x3A;
             break;

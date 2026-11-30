@@ -20,7 +20,7 @@ extern s8 D_800D2E42;
 extern s8 D_800D2E44;
 extern void *gameFlags;
 extern u8 D_800D2E50[];
-extern u8 D_800D2E60[];
+extern u8 dialogueSeenFlags[];
 extern u8 D_800D2E70[];
 extern u8 flagNodeList[];
 extern s32 D_800D3858;
@@ -29,7 +29,7 @@ void func_15017790(void) {
     func_1509C120();
     func_100226F0(gameFlags, 0x1B);
     func_100226F0(D_800D2E50, 0x10);
-    func_100226F0(D_800D2E60, 9);
+    func_100226F0(dialogueSeenFlags, 9);
     func_100226F0(D_800D2E70, 0xCC);
     D_800D2E44 = 0;
 }
