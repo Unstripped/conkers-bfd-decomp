@@ -307,7 +307,7 @@ void func_151AA264(struct127 *object, Game71820Hit *hit) {
         func_1513418C(&packet, 0, 0xFFU, 0);
     }
 }
-void func_1515A238(f32 *, f32 *, f32, s32, s32, f32, s32, s32, s32, s32, s32);
+void *func_1515A238(f32 *, f32 *, f32, s32, s32, f32, s16, u8, u8, u8, s32);
 f32 randomUnitFloat();
 extern f32 D_800A8F98;
 extern f32 D_800A8F9C;

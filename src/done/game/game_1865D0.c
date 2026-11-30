@@ -180,7 +180,7 @@ u8 func_1515942C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
 u8 func_151596BC(u8 *, s32);
 u8 func_151D8E20(void);
 void func_151DBCBC(s32, f32, u8, s32, f32 *, s32, s32);
-s32 func_15046C00(f32 *, u16, f32, u8 *);
+s32 func_15046C00(f32 *, u16, f32, void *);
 s32 func_1514672C(f32 *);
 extern f32 D_800A63A4;
 
@@ -509,18 +509,16 @@ typedef struct {
     f32 amount2, amount3, speed, limit;
 } Game1865D0A238Motion;
 
-typedef struct { u32 words[9]; } Game1865D0A238Collision;
-
 extern f32 D_800A63E4, D_800A63E8, D_800A63EC, D_800A63F0;
 extern f32 D_800A63F4, D_800A63F8, D_800A63FC, D_800A6400, D_800A6404;
 
 void *func_1515A238(f32 *position, f32 *velocity, f32 rotation, f32 speed,
-                    Game1865D0A238Collision *arg4, f32 size,
-                    s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+                    Game71820Hit *hit, f32 size,
+                    s16 lifetime, u8 alpha, u8 arg8, u8 arg9, s32 row) {
     void *result;
     Game1865D0Particle particle;
     Game1865D0A238Motion motion;
-    Game1865D0A238Collision collision;
+    Game71820Hit collision;
     f32 amount;
     s32 randomFlag;
 
@@ -545,7 +543,7 @@ void *func_1515A238(f32 *position, f32 *velocity, f32 rotation, f32 speed,
     particle.mode = ((randomU32() & 1) ? 0x80 : 0) | 0x1007 | randomFlag | 0x8000 | 0x4000;
     particle.field60 = 6;
     particle.field61 = 8;
-    if (((u8 *)&arg8)[3] != 0) particle.field62 = 0x15;
+    if (arg8 != 0) particle.field62 = 0x15;
     else particle.field62 = 0x14;
     particle.field63 = -1;
     particle.field64 = -1;
@@ -573,24 +571,24 @@ void *func_1515A238(f32 *position, f32 *velocity, f32 rotation, f32 speed,
     motion.amount3 = (randomUnitFloat() * D_800A63F4 + D_800A63F8) * motion.size;
     particle.velocity = *(Vec3f *)velocity;
     particle.field65 = 0;
-    particle.lifetime = ((s16 *)&arg6)[1];
-    particle.alpha = ((u8 *)&arg7)[3];
+    particle.lifetime = lifetime;
+    particle.alpha = alpha;
     particle.rotation = rotation;
     motion.speed = speed;
     if (velocity[0] != 0 || velocity[2] != 0) {
         motion.limit = D_800A63FC;
     } else {
-        if (arg4 != 0) collision = *arg4;
-        else ((u8 *)&collision)[0x1C] = 0;
+        if (hit != 0) collision = *hit;
+        else collision.flags = 0;
         if (func_1514672C(position) != 0) {
-            if (func_15046C00(position, 0, 19500.0, (u8 *)&collision) != 0) {
-                arg4 = &collision;
-                motion.limit = *(f32 *)&collision;
+            if (func_15046C00(position, 0, 19500.0f, &collision) != 0) {
+                hit = &collision;
+                motion.limit = collision.height;
             } else motion.limit = D_800A6400;
         } else motion.limit = D_800A6404;
     }
-    result = func_15130280(&particle, 2, (struct Game15D730CopyBlock *)arg4,
-                           0x24, ((u8 *)&arg9)[3], arg10);
+    result = func_15130280(&particle, 2, (struct Game15D730CopyBlock *)hit,
+                           0x24, arg9, row);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0xA8, &motion, 0x24);
     }

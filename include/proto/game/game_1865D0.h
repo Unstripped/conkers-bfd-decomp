@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_1865D0_H
 #define PROTO_GAME_GAME_1865D0_H
 #include "types.h"
+#include "game_collision.h"
 struct Game1865D0State;
 #ifndef PROTO_SKIP_func_15159120
 s32 func_15159120(void *, u8);
@@ -38,6 +39,9 @@ void func_15159C08(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1515A11C
 s32 func_1515A11C(u8 *, s32);
+#endif
+#ifndef PROTO_SKIP_func_1515A238
+void *func_1515A238(f32 *, f32 *, f32, f32, Game71820Hit *, f32, s16, u8, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1515A60C
 s32 func_1515A60C(u8 *, s32);
