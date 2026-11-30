@@ -9,11 +9,17 @@ s32 func_151D3D50(u8 *);
 #ifndef PROTO_SKIP_func_151D3E04
 void func_151D3E04(void *, f32 *, f32 *, u8, f32);
 #endif
+#ifndef PROTO_SKIP_func_151D3E6C
+void func_151D3E6C(void *, f32 *, f32 *, s32);
+#endif
 #ifndef PROTO_SKIP_func_151D3F14
 void func_151D3F14(void *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D3FF4
 void func_151D3FF4(f32 *, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_151D40D4
+void func_151D40D4(f32 *, f32 *, s32, void *, f32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D42E8
 void func_151D42E8(void *, void *, s32, s32, s32);
@@ -44,6 +50,9 @@ void func_151D5148(void *);
 #endif
 #ifndef PROTO_SKIP_func_151D5174
 void func_151D5174(void *, void *, void *, void *, void *, void *, void *, void **, void **, void *);
+#endif
+#ifndef PROTO_SKIP_func_151D5334
+void func_151D5334(void *, f32, f32, f32, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D5404
 void func_151D5404(void *, f32, f32, f32, s16, s16, s32, s32);

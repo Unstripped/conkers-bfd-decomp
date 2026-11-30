@@ -122,6 +122,9 @@ void func_15137E60(void *, void *, void *, void *, f32, u8 *);
 #ifndef PROTO_SKIP_func_15137F30
 void func_15137F30(f32 *, f32 *, f32 *, f32 *, f32, struct BloodStruct259 *, f32 *, f32 *, f32 *, f32 *, s16 *, u8 *, f32 *);
 #endif
+#ifndef PROTO_SKIP_func_151382E0
+void func_151382E0(f32 *, s32, void *, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_151389A8
 s32 func_151389A8(struct Blood39578Particle *, s32, s32, s32, f32, s32);
 #endif

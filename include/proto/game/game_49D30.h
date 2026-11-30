@@ -57,6 +57,12 @@ void func_1501E540(s32);
 #ifndef PROTO_SKIP_func_1501E73C
 void func_1501E73C(s32);
 #endif
+#ifndef PROTO_SKIP_func_1501E81C
+void func_1501E81C(s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_1501EA18
+void func_1501EA18(s32);
+#endif
 #ifndef PROTO_SKIP_func_1501F72C
 s32 func_1501F72C(s32, f32, f32 *, s32, s32 *);
 #endif
