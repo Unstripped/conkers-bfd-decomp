@@ -70,7 +70,7 @@ void func_15006BEC(s32 bank) {
     u64 flag;
     Game33990Record *record;
     u8 *p;
-    volatile s32 result;
+    volatile s32 result; // FAKE: keeps the unused func_151DCEF0 result store at 0x4C(sp) (Q1643)
     s32 index;
     s32 slot;
     s32 i;
@@ -104,12 +104,12 @@ void func_15006BEC(s32 bank) {
     if (D_800BE3F0 == NULL) {
         D_800BE3F0 = (u8 *)func_1502B5C8(NULL, 1, 7) + 8;
     }
-    out = (u8 *)(u32)&D_800BE35A;
+    out = (u8 *)(u32)&D_800BE35A; // FAKE: integer cast keeps the pointer IV init at base+5 (addiu s4,v0,5; Q1644)
     *out++ = bank;
-    *out++ = index >> 24;
-    *out++ = index >> 16;
-    *out++ = index >> 8;
-    *out++ = index;
+    *out++ = (index >> 24) & 0xFF;
+    *out++ = (index >> 16) & 0xFF;
+    *out++ = (index >> 8) & 0xFF;
+    *out++ = index & 0xFF;
     for (i = 0; i < 0x1B; i++) {
         *out++ = gameFlags[i];
     }
@@ -119,12 +119,12 @@ void func_15006BEC(s32 bank) {
     *out++ = D_800BE3DF;
     *out++ = D_800BE3E0;
     D_800BE3E4 = func_150859AC(0, 6);
-    *out++ = D_800BE3E4 >> 8;
-    *out++ = D_800BE3E4;
-    *out++ = (u32)D_800BE3E8 >> 24;
-    *out++ = (u32)D_800BE3E8 >> 16;
-    *out++ = (u32)D_800BE3E8 >> 8;
-    *out++ = D_800BE3E8;
+    *out++ = (D_800BE3E4 >> 8) & 0xFF;
+    *out++ = D_800BE3E4 & 0xFF;
+    *out++ = ((u32)D_800BE3E8 >> 24) & 0xFF;
+    *out++ = ((u32)D_800BE3E8 >> 16) & 0xFF;
+    *out++ = ((u32)D_800BE3E8 >> 8) & 0xFF;
+    *out++ = D_800BE3E8 & 0xFF;
     p = out;
     for (i = 0; i < 0x45; i++) *p++ = 0;
     bits = 0;
@@ -285,10 +285,28 @@ void func_15007360(void) {
 extern s8 modeOptions[];
 extern s8 D_800E0BFC;
 extern s8 D_8008FE30;
-void func_151DD9E4(s8 *, s8, s8 *);
+void func_151DD9E4(void);
 void func_151E7EF8(void);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15007440.s")
+void func_15007440(void) {
+    s32 i;
+    u16 sum;
+    s8 saved;
+
+    func_151DD3A0(D_800BE900, 0, (s16 *)D_800BE358, 0x20);
+    sum = 0xCC;
+    for (i = 2; i < 0x1E; i++) sum += D_800BE358[i] << (i & 3);
+    saved = modeOptions[0x10];
+    if (sum != *(u16 *)D_800BE358) {
+        for (i = 0; i < 0x1C; i++) modeOptions[i] = -1;
+    } else {
+        for (i = 0; i < 0x1C; i++) modeOptions[i] = D_800BE358[i + 2];
+    }
+    modeOptions[0x10] = saved;
+    func_151DD9E4();
+    func_151E7EF8();
+    D_8008FE30 = 1;
+}
 
 void func_15007558(void) {
     s32 i;
