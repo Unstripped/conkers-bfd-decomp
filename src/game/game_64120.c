@@ -97,16 +97,14 @@ void func_150379DC(f32 *, s32, s32, s32, f32, s32, s32);
 void func_15038620(s32, s32, f32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_800C35EA[];
 extern f32 D_800C3FE8[3];
-extern void *currentActor;
+extern Game64120Record *currentActor;
 extern u8 currentActorIndex;
-extern u8 D_800C3FFA;
-
 extern u8 D_800C3FFA;
 
 void func_15036CE8(void) {
     Game64120Record *record;
     s32 first;
-    s32 pad[5]; // FAKE: unused words, target slot spacing
+    s32 pad[5];
     s32 last;
     u8 mode;
     Game64120InitBlock *block;
@@ -147,10 +145,10 @@ void func_15036CE8(void) {
             mode = 7;
             last = 0;
             first = 1;
-            if (*(u16 *)((u8 *)currentActor + 0x2F8) & 0x100) {
+            if (currentActor->flags & 0x100) {
                 block->field3A[0] = 0x2D;
                 block->field40[0] = 0x40;
-            } else if (-99999.0f == block->first[0]) {
+            } else if (block->first[0] == -99999.0f) {
                 D_800C3FFA = 1;
                 return;
             }
@@ -159,7 +157,7 @@ void func_15036CE8(void) {
             mode = 0xC;
             break;
         }
-        if (D_800C3FFA == 0 && !(*(u16 *)((u8 *)currentActor + 0x2F8) & 0x100)) {
+        if (D_800C3FFA == 0 && !(currentActor->flags & 0x100)) {
             D_800C3FE8[0] = -99999.0f;
             D_800C3FE8[1] = -99999.0f;
             D_800C3FE8[2] = -99999.0f;
