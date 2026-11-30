@@ -45,6 +45,9 @@ u8 func_15160B74(void *);
 #ifndef PROTO_SKIP_func_15160CDC
 s32 func_15160CDC(void *, u8, void *, void *, f32, u8, s16, s32, s32, s32, s32, u8, u8, u8, u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_15160E30
+s32 func_15160E30(void *);
+#endif
 #ifndef PROTO_SKIP_func_15161238
 s32 func_15161238(struct LightEntry *, struct LightEntry *);
 #endif
@@ -131,6 +134,9 @@ void *func_15162740(s32, u8, u8, u8, s16, s8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516284C
 s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_1516295C
+void *func_1516295C(s32, u8, u8, u8, s16, s8, s8, s8, s8, s8, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15162B28
 s32 func_15162B28(u8 *);
