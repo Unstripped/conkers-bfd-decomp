@@ -181,7 +181,7 @@ void func_1507BDB0(GameA9260Anim *arg0, f32 arg1, GameA9260Character *arg2, s32 
         arg2->animTime = arg0->time;
     }
 }
-s32 func_150229E4(void *);
+s32 cutsceneActorHasTrack(void *);
 extern u8 D_800C3638;
 extern u8 D_800C3654;
 extern u8 D_800D121C;
@@ -196,7 +196,7 @@ void func_1507C22C(s32 arg0) {
         if (*(s32 *)(entry + 0) == 0) continue;
         if (*(s32 *)(entry + 0x25C) & 0x200) continue;
         if ((arg0 != 0) && (entry[5] != 4)) continue;
-        if ((D_800C3638 != 0) && (D_800C3654 == 0) && (func_150229E4(entry) == 0)) continue;
+        if ((D_800C3638 != 0) && (D_800C3654 == 0) && (cutsceneActorHasTrack(entry) == 0)) continue;
         temp_a0 = *(s32 *)(entry + 0x2D0);
         if ((temp_a0 != 0) && (entry[0x2FA] != 0)) {
             func_1507BDB0((GameA9260Anim *)temp_a0, *(f32 *)(entry + 0x48), (GameA9260Character *)entry, arg0);

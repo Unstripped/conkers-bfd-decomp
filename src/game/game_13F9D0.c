@@ -486,7 +486,7 @@ s32 func_151137D4(s32 arg0, Game13F9D0Model *arg1, s32 arg2, s32 arg3, s32 arg4,
     }
     return arg0;
 }
-s32 func_15022B08(s32, s32);
+s32 cutsceneObjectHasTrack(s32, s32);
 s32 func_150859AC(s16, s16);
 void *func_1510D970(s32, s32, s32, s32, s32);
 extern u8 D_800C35EA;
@@ -527,7 +527,7 @@ void func_15113C88(void) {
         }
         if ((entry->state & 8) || (entry->enabled == 0) || ((entry->flags & 0x10) == 0x10) ||
             (blocked != 0) ||
-            ((D_800C3658 == 0) && (D_800C35EA == 1) && (func_15022B08(index, 0) == 0)) ||
+            ((D_800C3658 == 0) && (D_800C35EA == 1) && (cutsceneObjectHasTrack(index, 0) == 0)) ||
             !(entry->flags & 1)) {
             active = 0;
         } else {

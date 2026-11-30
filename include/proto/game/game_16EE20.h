@@ -93,8 +93,8 @@ Gfx *func_15142B7C(Gfx *, s32, s32);
 #ifndef PROTO_SKIP_func_15142C10
 Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
 #endif
-#ifndef PROTO_SKIP_func_15142CF0
-Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+#ifndef PROTO_SKIP_effectGfxSetPrimColor
+Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
 #endif
 #ifndef PROTO_SKIP_func_15142E24
 s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
@@ -102,11 +102,11 @@ s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 #ifndef PROTO_SKIP_func_15142FBC
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 #endif
-#ifndef PROTO_SKIP_func_15143044
-s16 func_15143044(u8, s32);
+#ifndef PROTO_SKIP_effectGfxCombineKey
+s16 effectGfxCombineKey(u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_1514306C
-s32 func_1514306C(s32, s32, s32, u8);
+#ifndef PROTO_SKIP_effectGfxResolveTexture
+s32 effectGfxResolveTexture(s32, s32, s32, u8);
 #endif
 #ifndef PROTO_SKIP_matrixTransformOffset
 void matrixTransformOffset(f32 *, f32 *, s32);

@@ -2,10 +2,10 @@
 #ifndef PROTO_GAME_GAME_439B0_H
 #define PROTO_GAME_GAME_439B0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15016500
-void func_15016500(void);
+#ifndef PROTO_SKIP_dialogueReset
+void dialogueReset(void);
 #endif
-#ifndef PROTO_SKIP_func_15016588
-void func_15016588(void);
+#ifndef PROTO_SKIP_dialogueLoadExistsFlags
+void dialogueLoadExistsFlags(void);
 #endif
 #endif

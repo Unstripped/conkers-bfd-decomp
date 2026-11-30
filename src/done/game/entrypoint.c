@@ -18,7 +18,7 @@ void func_15007A70(s16, s16, s16);
 void func_15007B3C(void);
 void func_15008A60(void);
 void func_15015920(s16);
-void func_15016588(void);
+void dialogueLoadExistsFlags(void);
 void func_15017498(void);
 void func_150186D0(void);
 void func_15042D50(void);
@@ -55,7 +55,7 @@ void func_15007830(void) {
     D_800BEAAB = 0;
     func_10008180();
     func_15000000();
-    func_15016588();
+    dialogueLoadExistsFlags();
     func_151EEFF0();
     D_800BEAA8 = 0;
     func_150061B0();

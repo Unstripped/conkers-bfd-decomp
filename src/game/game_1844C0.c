@@ -218,7 +218,7 @@ extern u8 D_80083A40[];
 extern u8 D_80083BC0[];
 Gfx *func_15142B7C(Gfx *, s32, s32);
 Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
-Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
 Gfx *func_1513F4E4(Gfx *, u8, u8 *);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
@@ -258,7 +258,7 @@ Gfx *func_15157420(Gfx *arg0, Game1844C0RenderActor *arg1, s16 arg2) {
         arg1->color0[0], arg1->color0[1], arg1->color0[2], arg1->color0[3],
         255, arg1->colorMode1);
     arg0 = func_15142C10(arg0, red1, green1, blue1, alpha1, &sync);
-    arg0 = func_15142CF0(arg0, 0, 0, red0, green0, blue0, alpha0, &sync);
+    arg0 = effectGfxSetPrimColor(arg0, 0, 0, red0, green0, blue0, alpha0, &sync);
     arg0 = func_1513F4E4(arg0, arg1->combine, &sync);
     arg0 = func_15142FBC(arg0, arg1->state | 0x80000 | 0x2000 | 0xC00 | arg1->flags34 | arg1->flags38,
                         renderModePresets[arg1->presetIndex].first | renderModePresets[arg1->presetIndex].second, &sync);

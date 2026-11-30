@@ -20,7 +20,7 @@ extern s8 dialogueSoundCodeIndex;
 extern s8 dialogueSoundCodeCount;
 extern s32 dialogueSoundCodes;
 
-void func_15016500(void) {
+void dialogueReset(void) {
     dialogueMessageId = 0;
     dialogueActive = 0;
     dialogueResource = 0;
@@ -42,7 +42,7 @@ s32 func_1502B020(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4);
 extern u8 dialogueExistsFlags[8];
 extern u8 D_800BEAAB;
 
-void func_15016588(void) {
+void dialogueLoadExistsFlags(void) {
     extern u8 dialogueExistsFlags[];
     s32 i;
     s32 byte;

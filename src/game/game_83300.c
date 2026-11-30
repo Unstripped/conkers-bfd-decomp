@@ -2300,7 +2300,7 @@ void func_1505E0C4(Game83300Actor *actor, u16 *arg1, u8 *arg2, s32 unused, s32 a
         func_150627D4(actor);
     }
 }
-s32 func_150229E4(void *);
+s32 cutsceneActorHasTrack(void *);
 extern u8 D_800C3638;
 extern u8 D_800C3654;
 extern u16 D_800C5A90[];
@@ -2316,7 +2316,7 @@ void actorStartAnimation(Game83300Actor *arg0, u16 arg1, f32 arg2, f32 arg3, f32
         if (D_800C3654 == 0) {
             return;
         }
-        if (func_150229E4(arg0) != 0) {
+        if (cutsceneActorHasTrack(arg0) != 0) {
             return;
         }
     }
@@ -2530,7 +2530,7 @@ void actorResetSlot(u32 actorAddr) {
 extern s32 frameTicks;
 extern u16 *D_800CC284;
 extern u8 D_800CBFA8[];
-s32 func_15080738(s32);
+s32 dialogueExists(s32);
 s32 func_15065A5C(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150642AC(void *, s32, s32, s32, s32);
 
@@ -2561,7 +2561,7 @@ void func_1506045C(void *actor, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         }
         if (currentLevel != 0x29 && currentLevel != 0x2E &&
             (*(u8 **)((u8 *)actor + 0x31C))[0x78] == 0 && (*D_800CC284 & 0x20)) {
-            if (func_15080738(desired)) {
+            if (dialogueExists(desired)) {
                 desired = 0x1A;
             }
         }
@@ -3511,7 +3511,7 @@ s32 func_150623F4(u8 *actor) {
     if (actor[0x127] != 0xFF) {
         return 1;
     }
-    if (D_800C3638 != 0 && func_150229E4(actor) != 0) {
+    if (D_800C3638 != 0 && cutsceneActorHasTrack(actor) != 0) {
         return 1;
     }
     sum = 0;

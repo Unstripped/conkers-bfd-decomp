@@ -283,7 +283,7 @@ void func_15173C60(s32, s32);
 void func_15173C90(s32, s32, s32);
 void func_1518804C(s32, f32);
 void func_1511F990(void *, s32);
-s32 func_15022B08(s32, s32);
+s32 cutsceneObjectHasTrack(s32, s32);
 void func_1000E75C(s32);
 void func_15114D24(void *, s32, s32, s16, s32, s32);
 extern Game189ACSoundRow D_80089260[];
@@ -401,7 +401,7 @@ void func_151189AC(void *arg0, s32 arg1) {
     }
     *(f32 *)(((u8 *)arg0) + 0x84) = speed;
     if (D_800BE9B4 != 0 || angle != *(f32 *)(((u8 *)arg0) + 4)) {
-        if (D_800C35EA == 1 && func_15022B08(((s32)arg0 - placedObjects) / 160, 0) != 0) {
+        if (D_800C35EA == 1 && cutsceneObjectHasTrack(((s32)arg0 - placedObjects) / 160, 0) != 0) {
             angle = *(f32 *)(((u8 *)arg0) + 4);
         } else {
             *(f32 *)(((u8 *)arg0) + 4) = angle;

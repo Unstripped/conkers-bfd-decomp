@@ -180,7 +180,7 @@ extern s16 effectCachedEnvGreen;
 extern s16 effectCachedEnvBlue;
 s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 void *func_15142FBC(void *, s32, s32, u8 *);
-void *func_15095760(void *, Game19A8B0Sprite *, u8, u8);
+void *spriteDrawWorld(void *, Game19A8B0Sprite *, u8, u8);
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1516D738 CURRENT (2078) */
@@ -242,7 +242,7 @@ Game19A8B0Command *func_1516D738(Game19A8B0Command *arg0, Game19A8B0Motion *arg1
         }
         { Game19A8B0Command *command = arg0++; command->word0 = 0xFB000000; command->word1 = _SHIFTL(red, 24, 8) | _SHIFTL(green, 16, 8) | _SHIFTL(blue, 8, 8) | _SHIFTL(0, 0, 8); }
     }
-    return func_15095760(arg0, &local.sprite, green, blue);
+    return spriteDrawWorld(arg0, &local.sprite, green, blue);
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1516D738 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_19A8B0/func_1516D738.s")

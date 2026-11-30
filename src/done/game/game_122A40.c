@@ -38,5 +38,5 @@ void func_150F55C8(void *arg0) {
     *(u8 *)((u8 *)arg0 + 0x45) = (*(s16 *)((u8 *)arg0 + 0x24) * 0xFF) / hi1C;
 }
 void func_150F568C(s32 arg0) {
-    func_15179008(0);
+    ambientParticlesUpdate(0);
 }

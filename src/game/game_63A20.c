@@ -84,7 +84,7 @@ void func_15036570(s32, void *, void *);
 s32 func_1515E544(s32, s32, u8, u8, void *);
 struct GameC2350Input;
 struct GameC2350Owner;
-s32 func_15094F70(s32, struct GameC2350Input *, s32, struct GameC2350Owner *, s32, s32, s32, s32, s32);
+s32 spriteLoadTexture(s32, struct GameC2350Input *, s32, struct GameC2350Owner *, s32, s32, s32, s32, s32);
 extern u8 D_80084350[], D_80089470[], D_800903BC[];
 extern u8 drawBufferIndex;
 extern s32 D_800DCD7C;
@@ -137,7 +137,7 @@ Game63A20Command *func_150368C4(Game63A20Command *arg0, s32 arg1, s32 arg2) {
     } else {
         { Game63A20Command *command = arg0++; command->w0 = 0xD9FDFFFF; command->w1 = 0; }
     }
-    arg0 = (Game63A20Command *)func_15094F70((s32)arg0, (struct GameC2350Input *)D_800903BC, 0, NULL, 0, 0, 0, 2, 3);
+    arg0 = (Game63A20Command *)spriteLoadTexture((s32)arg0, (struct GameC2350Input *)D_800903BC, 0, NULL, 0, 0, 0, 2, 3);
     { Game63A20Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)D_80089470; }
     { Game63A20Command *command = arg0++; command->w0 = 0x01001002; command->w1 = (u32)*(u8 **)(D_800C3FC0 + arg1 * 4); }
     { Game63A20Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)(transform + 0x100); }

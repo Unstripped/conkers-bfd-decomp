@@ -130,7 +130,7 @@ extern Game185560RenderPreset renderModePresets[];
 extern u8 drawBufferIndex;
 s32 *func_15142B7C(s32 *, s32, s32);
 void *func_15142C10(void *, s32, s32, s32, s32, u8 *);
-void *func_15142CF0(void *, s32, s32, s32, s32, s32, s32, u8 *);
+void *effectGfxSetPrimColor(void *, s32, s32, s32, s32, s32, s32, u8 *);
 void *func_1513F4E4(void *, u8, u8 *);
 void *func_15142FBC(void *, s32, s32, u8 *);
 void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
@@ -160,7 +160,7 @@ Game185560Command *func_151582C8(Game185560Command *list, Game185560Node *node, 
         node->color0[0], node->color0[1], node->color0[2], node->color0[3],
         255, (u8) node->colorMode1);
     list = func_15142C10(list, second.red, second.green, second.blue, second.alpha, &sync);
-    list = func_15142CF0(list, 0, 0, first.red, first.green, first.blue, first.alpha, &sync);
+    list = effectGfxSetPrimColor(list, 0, 0, first.red, first.green, first.blue, first.alpha, &sync);
     list = func_1513F4E4(list, node->combine, &sync);
     list = func_15142FBC(list, node->state | 0x80000 | 0x2000 | 0xC00 | node->flags2C | node->flags30,
                         renderModePresets[node->presetIndex].first | renderModePresets[node->presetIndex].second, &sync);

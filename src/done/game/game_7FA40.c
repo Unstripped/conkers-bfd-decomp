@@ -7,7 +7,7 @@
  */
 
 void func_1502178C(void *, s32, s32);
-s32 func_150229E4(void *);
+s32 cutsceneActorHasTrack(void *);
 void func_1504BB88(u8 *);
 s32 func_150535F4(u8 *);
 void func_15056B08(u8 *);
@@ -55,7 +55,7 @@ void func_15052590(Game7FA40Owner *arg0) {
         func_150AFC68(currentActorIndex, 3, 0x3FC, 6, 0xFF, 0);
         func_150AFC68(currentActorIndex, 2, 0x3FC, 6, 0xFF, 0);
     }
-    if ((D_800C35EA != 1) || ((D_800C3654 != 0) && (func_150229E4(arg0) == 0))) {
+    if ((D_800C35EA != 1) || ((D_800C3654 != 0) && (cutsceneActorHasTrack(arg0) == 0))) {
         func_15053750((u8 *)arg0);
         func_1504BB88((u8 *)arg0);
         arg0->state80 = 0xA;

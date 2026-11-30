@@ -84,7 +84,7 @@ typedef struct Game196DB0RenderEffect {
 
 Gfx *func_1513F4E4(Gfx *, u8, u8 *);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
-s32 func_15094F70();
+s32 spriteLoadTexture();
 Gfx *func_1509629C(Gfx *, void *, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
@@ -109,7 +109,7 @@ Gfx *func_15169A48(Gfx *arg0, Game196DB0RenderEffect *arg1, s32 arg2) {
         } else {
             offset = 0;
         }
-        gdl = (Gfx *)func_15094F70(gdl, arg1->palette, 0, 0, 0x100, 1, offset, 2, 3);
+        gdl = (Gfx *)spriteLoadTexture(gdl, arg1->palette, 0, 0, 0x100, 1, offset, 2, 3);
     }
     flags = (arg1->flags & 0x10) ? 1 : 0;
     if (arg1->flags & 4) {

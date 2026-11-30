@@ -22,7 +22,7 @@ void func_15008B90(void);
 void func_15008BE0(void);
 void func_1500ABA0(s32);
 void func_15012FE0(void);
-void func_15178EB0(void);
+void ambientParticlesInit(void);
 extern s8 D_80088B60;
 extern s8 D_8008CD00;
 extern void (*D_80082D90[])(void);
@@ -75,7 +75,7 @@ void func_1500E470(s32 arg0) {
     func_1500BEC0();
     func_1500AC14();
     func_151872B0(arg0);
-    func_15178EB0();
+    ambientParticlesInit();
     func_15012FE0();
     temp_v0 = (gameFlags[4] & 0x80) == 0;
     func_151645C4(temp_v0);

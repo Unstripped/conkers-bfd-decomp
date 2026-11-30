@@ -226,7 +226,7 @@ typedef struct {
 
 extern Func1501CE54Pair *D_800C3778[][30];
 
-void func_1501CE54(s32 set) {
+void cutsceneComputeDuration(s32 set) {
     u16 *codes;
     s32 i;
     s32 found;
@@ -266,7 +266,7 @@ void func_1501CE54(s32 set) {
     }
 }
 
-s32 func_1501CFF8(s32 set) {
+s32 cutsceneCountEvents(s32 set) {
     s32 i;
     s32 sum;
     u16 *entry;
@@ -320,7 +320,7 @@ extern s8 D_8008FD84;
 extern u8 D_800C3670;
 void func_150233BC(void);
 
-void func_1501D044(s32 set) {
+void cutsceneReset(s32 set) {
     f32 zero = 0.0f;
     f32 initial_value = 999.0f;
 
@@ -365,7 +365,7 @@ void func_1501D044(s32 set) {
 extern s32 D_800C3668[];
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32, s32);
 
-s32 func_1501D1D4(s32 arg0, s32 arg1, s32 set) {
+s32 cutsceneLoadResource(s32 arg0, s32 arg1, s32 set) {
     s32 sp34;
     u32 sp30;
     s32 result;
@@ -382,14 +382,14 @@ u64 func_100268A4(u64, u64); /* __ll_lshift */
 extern u8 D_800C3670;
 extern u64 D_800C3A60[];
 
-void func_1501D258(s32 level, s32 bit) {
+void cutsceneMarkViewed(s32 level, s32 bit) {
     if (D_800C3670 == 0) {
         D_800C3A60[level] |= func_100268A4(1, bit);
     }
 }
 extern u8 D_800C3A64;
 
-s32 func_1501D2C4(s32 level, s32 bit) {
+s32 cutsceneIsViewed(s32 level, s32 bit) {
     if (D_800C3670 != 0) {
         return 1;
     }
@@ -471,13 +471,13 @@ void func_150242F8(s32, s32);
 void func_1501EC38(s32);
 void func_15020EC4(s32);
 void func_1501E81C(s32, s32);
-s32 func_150229E4(void *);
+s32 cutsceneActorHasTrack(void *);
 void func_1502178C(void *, s32, s32);
 extern s32 D_800BEA08;
 extern s8 currentActorIndex;
 extern u8 actors[];
 
-void func_1501DE18(s32 set) {
+void cutsceneJumpToEnd(s32 set) {
     s32 i;
 
     cutsceneTime[set] = cutsceneDuration[set] + D_800BEA08;
@@ -490,13 +490,13 @@ void func_1501DE18(s32 set) {
             continue;
         }
         currentActorIndex = i;
-        if (func_150229E4(((u8 (*)[0x32C])actors)[i]) != 0) {
+        if (cutsceneActorHasTrack(((u8 (*)[0x32C])actors)[i]) != 0) {
             func_1502178C(((u8 (*)[0x32C])actors)[i], set, -1);
         }
     }
     func_1501E81C(1, set);
 }
-void func_1501DE18(s32);
+void cutsceneJumpToEnd(s32);
 s32 func_100127D0(void);
 void func_151F2BA8(void);
 void *findOwnedActor(void *, s32);
@@ -512,7 +512,7 @@ extern s8 D_800DBFF4;
 extern s8 D_800C3663;
 extern s8 D_800C3672;
 
-void func_1501DF04(s32 set) {
+void cutsceneSkip(s32 set) {
     u8 *found;
     u8 *cursor;
     u8 *end;
@@ -527,11 +527,11 @@ void func_1501DF04(s32 set) {
         actorDestroy(found, 0);
     }
     retry = D_800C3C99;
-    func_1501DE18(set);
+    cutsceneJumpToEnd(set);
     if ((retry != 0) && (D_800C35C4 == 0)) {
         do {
             retryAgain = D_800C3C99;
-            func_1501DE18(set);
+            cutsceneJumpToEnd(set);
         } while ((retryAgain != 0) && (D_800C35C4 == 0));
     }
     if ((D_800C35A9 == 0) && (D_800C3C8A != 1) && (D_800C3C8D == 0)) {
@@ -556,9 +556,9 @@ extern u8 D_800C35E8;
 extern u8 D_800C3C9C;
 extern u8 D_800D2E40;
 extern s8 D_8008FD84;
-s32 func_1501D2C4(s32, s32);
+s32 cutsceneIsViewed(s32, s32);
 
-s32 func_1501E05C(s32 set) {
+s32 cutsceneSkipRequested(s32 set) {
     if (currentLevel == 0x1D) {
         if (D_8008FD84 != 0) {
             D_8008FD84 = 0;
@@ -578,7 +578,7 @@ s32 func_1501E05C(s32 set) {
         if (D_800D2E40 != 0) {
             return 1;
         }
-        if ((func_1501D2C4(currentLevel, *(u8 *)((u32)&D_800C35E8 + (u32)set)) != 0) &&
+        if ((cutsceneIsViewed(currentLevel, *(u8 *)((u32)&D_800C35E8 + (u32)set)) != 0) &&
             ((D_800C3C99 != 0) || ((s32)(*(u32 *)((u32)cutsceneTime + ((u32)set << 2)) + 0x1EU) < *(s32 *)((u32)cutsceneDuration + ((u32)set << 2))))) {
             return 1;
         }
@@ -586,8 +586,8 @@ s32 func_1501E05C(s32 set) {
     return 0;
 }
 void func_1000E17C(void);
-void func_1501DF04(s32);
-s32 func_1501E05C(s32);
+void cutsceneSkip(s32);
+s32 cutsceneSkipRequested(s32);
 void func_151F2D6C(s32, s32);
 extern s8 D_8008FD84;
 extern u8 D_800C3C88;
@@ -596,12 +596,12 @@ extern u8 D_800C35EA[];
 
 s32 func_151F2CDC(void);
 
-void func_1501E1B4(s32 set) {
+void cutsceneUpdateSkip(s32 set) {
     if (D_800C3C88 == 0) {
         if (D_800C35EA[set] != 1) {
             return;
         }
-        if (func_1501E05C(set) == 0) {
+        if (cutsceneSkipRequested(set) == 0) {
             return;
         }
         D_8008FD84 = 0;
@@ -622,24 +622,24 @@ void func_1501E1B4(s32 set) {
         }
         D_800C3C89 = 0;
         D_800C3C88 = 2;
-        func_1501DF04(set);
+        cutsceneSkip(set);
         D_800C3C88 = 0;
     }
 }
-void func_1501E400(s32);
+void cutsceneAdvanceTime(s32);
 extern u8 D_800C3C8C;
 
-void func_1501E2F8(s32 set) {
+void cutsceneEndIfFinished(s32 set) {
     if ((D_800C35EA[set] == 1) && (cutsceneTime[set] >= cutsceneDuration[set])) {
         if (D_800C3C8C == 0) {
             func_1501E81C(0, set);
             if (D_800C35EA[set] == 1) {
-                func_1501E400(0);
+                cutsceneAdvanceTime(0);
                 func_150242F8(1, 0);
                 func_1501EC38(0);
                 func_150242F8(0, 0);
                 func_15020EC4(0);
-                func_1501E2F8(0);
+                cutsceneEndIfFinished(0);
             }
         } else {
             D_800C3C8C = 2;
@@ -647,20 +647,20 @@ void func_1501E2F8(s32 set) {
     }
 }
 void func_15080228(void);
-void func_1501E1B4(s32);
+void cutsceneUpdateSkip(s32);
 s32 func_151F2CDC(void);
 extern u8 gamePaused;
 extern u8 D_800C35C0[];
 extern u8 D_800C3A58;
 extern u16 D_800C3C8E;
 
-void func_1501E400(s32 set) {
+void cutsceneAdvanceTime(s32 set) {
     if (D_800C3A58 != 0) {
         D_800C3A58 -= 1;
     }
     cutscenePreviousTime[set] = cutsceneTime[set];
     if (D_800C35EA[set] == 1) {
-        func_1501E1B4(set);
+        cutsceneUpdateSkip(set);
         if ((set != 0) || (gamePaused == 0)) {
             cutsceneTime[set] += D_800BEA08;
         }
@@ -682,7 +682,7 @@ extern s32 D_800C35E0[];
 extern Game49D30Spline *trackSplines[];
 extern u8 *D_800C3958[];
 
-void func_1501E540(s32 set) {
+void cutsceneFreeTracks(s32 set) {
     s32 index;
     u16 *count;
 
@@ -790,7 +790,7 @@ void func_1501E81C(s32 arg0, s32 arg1) {
         }
         cutscenePreviousTime[arg1] = -0x64;
         cutsceneTime[arg1] = D_800C3C8E;
-        func_1501D258(currentLevel, (&D_800C35E8)[arg1]);
+        cutsceneMarkViewed(currentLevel, (&D_800C35E8)[arg1]);
         D_800C35EA[arg1] = 0;
         D_800C3638 = 0;
         func_1501E73C(arg1);
@@ -799,7 +799,7 @@ void func_1501E81C(s32 arg0, s32 arg1) {
         D_800C3683 = 0;
         func_150235DC(arg1);
         func_1501EA18(arg1);
-        func_1501E540(arg1);
+        cutsceneFreeTracks(arg1);
         D_800C3648 = 0.0f;
         D_800C364C = 0.0f;
         D_800C3650 = 0.0f;
@@ -896,7 +896,7 @@ void func_1501EA18(s32 arg0) {
     func_150227BC(arg0);
     for (i = 0; i < 25; i++) {
         cursor = ((u8 (*)[0x32C])actors)[i];
-        if ((*(s32 *)cursor != 0) && (func_150229E4(cursor) != 0)) {
+        if ((*(s32 *)cursor != 0) && (cutsceneActorHasTrack(cursor) != 0)) {
             *(s8 *)(cursor + 0xA4) = 0;
             *(f32 *)(cursor + 0xB8) = 0.0f;
             *(f32 *)(cursor + 0xC4) = 0.0f;
@@ -914,10 +914,10 @@ void func_1501EA18(s32 arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_1501EC38.s")
 void func_15020878(s32, s32, s32);
-void func_1501FFE8(void *, void *, s32, s32);
+void cutsceneTrackSegmentPoints(void *, void *, s32, s32);
 extern Game1FFE8Key *cutsceneTrackKeys[][30];
 
-s32 func_1501F72C(s32 track, f32 time, f32 *positions, s32 set, s32 *keyOut) {
+s32 cutsceneTrackSampleAtTime(s32 track, f32 time, f32 *positions, s32 set, s32 *keyOut) {
     s32 key;
     s32 lo;
     s32 hi;
@@ -950,7 +950,7 @@ s32 func_1501F72C(s32 track, f32 time, f32 *positions, s32 set, s32 *keyOut) {
         func_15020878(track, key, set);
     }
     interp = cutsceneTrackKeys[set][track][key].flags;
-    func_1501FFE8(points, cutsceneTrackKeys[set][track], key,
+    cutsceneTrackSegmentPoints(points, cutsceneTrackKeys[set][track], key,
                   cutsceneTrackKeyCounts[set][track]);
     if (interp == 0) {
         hi = 100;
@@ -993,10 +993,10 @@ s32 func_1501F72C(s32 track, f32 time, f32 *positions, s32 set, s32 *keyOut) {
     }
     return sample;
 }
-s32 func_1501F72C(s32, f32, f32 *, s32, s32 *);
+s32 cutsceneTrackSampleAtTime(s32, f32, f32 *, s32, s32 *);
 extern f32 D_800969D4;
 
-void func_1501FC8C(s32 track, f32 percent, f32 *outX, f32 *outY, f32 *outZ, s32 set) {
+void cutsceneTrackPosition(s32 track, f32 percent, f32 *outX, f32 *outY, f32 *outZ, s32 set) {
     f32 time;
     s32 key_index;
     s32 sample_index;
@@ -1013,7 +1013,7 @@ void func_1501FC8C(s32 track, f32 percent, f32 *outX, f32 *outY, f32 *outZ, s32 
             percent = 0.0f;
         }
         time = trackSplines[set][track].duration * percent * D_800969D4;
-        sample_index = func_1501F72C(track, time, positions, set, &key_index);
+        sample_index = cutsceneTrackSampleAtTime(track, time, positions, set, &key_index);
         if (cutsceneTrackKeys[set][track][key_index].flags == 0) {
             times = trackSplines[set][track].sampleTimes + sample_index;
             percent = times[1] - times[0];
@@ -1034,12 +1034,10 @@ void func_1501FC8C(s32 track, f32 percent, f32 *outX, f32 *outY, f32 *outZ, s32 
     }
 }
 f32 func_150484A0(f32, f32);
-s32 func_1501F72C(s32, f32, f32 *, s32, s32 *);
-void func_1501FFE8(void *, void *, s32, s32);
 extern f32 D_800969D8;
 extern f32 D_800969DC;
 
-void func_1501FE68(s32 track, f32 percent, f32 *heading, s32 set) {
+void cutsceneTrackHeading(s32 track, f32 percent, f32 *heading, s32 set) {
     f32 t;
     Vec3f pos[2];
     f32 dx;
@@ -1057,12 +1055,12 @@ void func_1501FE68(s32 track, f32 percent, f32 *heading, s32 set) {
         percent = 0.0f;
     }
     t = trackSplines[set][track].duration * percent * D_800969D8;
-    func_1501F72C(track, t, (f32 *)pos, set, &key);
+    cutsceneTrackSampleAtTime(track, t, (f32 *)pos, set, &key);
     if (cutsceneTrackKeys[set][track][key].flags == 0) {
         dx = pos[0].x - pos[1].x;
         dz = pos[0].z - pos[1].z;
     } else {
-        func_1501FFE8(points, cutsceneTrackKeys[set][track], key,
+        cutsceneTrackSegmentPoints(points, cutsceneTrackKeys[set][track], key,
                       cutsceneTrackKeyCounts[set][track]);
         dx = points[2].x - points[1].x;
         dz = points[2].z - points[1].z;
@@ -1070,7 +1068,7 @@ void func_1501FE68(s32 track, f32 percent, f32 *heading, s32 set) {
     *heading = func_150484A0(dx, dz) * D_800969DC;
 }
 
-void func_1501FFE8(void *points, void *keys, s32 key, s32 total) {
+void cutsceneTrackSegmentPoints(void *points, void *keys, s32 key, s32 total) {
     s32 flags;
     s32 index;
     s32 first;
@@ -1299,7 +1297,7 @@ void func_1502225C(s32, s32);
 extern u8 *actorDescriptors;
 extern u8 D_800D2100;
 
-void func_15022398(s32 index, s32 set) {
+void cutsceneSpawnTrackActor(s32 index, s32 set) {
     u8 *actor;
     s32 id;
     s32 kind;
@@ -1414,7 +1412,7 @@ void func_150227BC(s32 set) {
         *(s8 *)((u8 *)func_151149AC(D_800C3550[set][i]) + 0x6E) = 1;
     }
 }
-void func_15022398(s32, s32);
+void cutsceneSpawnTrackActor(s32, s32);
 extern u8 D_800C35EA[];
 extern s8 D_800C3638;
 
@@ -1428,7 +1426,7 @@ void func_15022848(s32 set) {
         index = 0;
         if ((s32)*count > 0) {
             do {
-                func_15022398(index, set);
+                cutsceneSpawnTrackActor(index, set);
                 func_150222E0(index, set);
                 index += 1;
             } while (index < (s32)*count);
@@ -1469,7 +1467,7 @@ void func_15022998(s32 *actor) {
 }
 extern u8 D_800CBFDF;
 
-s32 func_150229E4(void *actor) {
+s32 cutsceneActorHasTrack(void *actor) {
     s32 set;
     s32 i;
     s32 owner;
@@ -1508,7 +1506,7 @@ s32 func_150229E4(void *actor) {
 }
 extern s32 placedObjects;
 
-s32 func_15022B08(s32 surfaceIndex, s32 set) {
+s32 cutsceneObjectHasTrack(s32 surfaceIndex, s32 set) {
     s32 i;
 
     for (i = 0; i < cutsceneTrackCount[set]; i++) {
@@ -1771,7 +1769,6 @@ void func_15061B4C(void);
 void func_1507E73C(s32 *);
 void func_1507FEA0(s32 *);
 void func_150627D4(void *);
-s32 func_150229E4(void *);
 extern u8 D_800C3654;
 
 void func_1502378C(void) {
@@ -1789,7 +1786,7 @@ void func_1502378C(void) {
         currentActorIndex = i;
         func_15022998((s32 *)actor);
         func_1507E73C((s32 *)actor);
-        if (func_150229E4(actor) != 0) {
+        if (cutsceneActorHasTrack(actor) != 0) {
             func_1502178C(actor, 0, -1);
             func_150627D4(actor);
             func_1507FEA0((s32 *)actor);

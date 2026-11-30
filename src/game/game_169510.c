@@ -386,7 +386,7 @@ typedef struct Game169510DrawOwner {
 Gfx *func_1513F4E4(Gfx *, u8, u8 *);
 Gfx *func_15142B7C(Gfx *, s32, s32);
 Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
-Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
 s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
 void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
@@ -435,7 +435,7 @@ Gfx *effectDrawEmbeddedQuad(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) 
                                      &changed, (owner->flags & 0x20000) ? 0x3E : 3);
         }
         gdl = func_15142C10(gdl, red2, green2, blue2, alpha2, &changed);
-        gdl = func_15142CF0(gdl, 0, 0, red, green, blue, alpha, &changed);
+        gdl = effectGfxSetPrimColor(gdl, 0, 0, red, green, blue, alpha, &changed);
         gdl = func_1513F4E4(gdl, combineMode, &changed);
         blendMode = renderModePresets[renderMode];
         gdl = func_15142FBC(gdl, ((owner->texture == 255) ? 0 : textureLutMode) | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20,
@@ -783,7 +783,7 @@ Gfx *effectDrawGeneratedQuad(Gfx *gdl, R169510Quad *owner, s16 viewport) {
         textured:; // FAKE: no-code label block keeps gdl's post-call reload (lw a0,0x90(sp)) out of as1's store forwarding
         }
         gdl = func_15142C10(gdl, red2, green2, blue2, alpha2, &changed);
-        gdl = func_15142CF0(gdl, 0xF2, 0, red, green, blue, alpha, &changed);
+        gdl = effectGfxSetPrimColor(gdl, 0xF2, 0, red, green, blue, alpha, &changed);
         gdl = func_1513F4E4(gdl, combineMode, &changed);
         mode = (owner->flags & 0x20000000) ? 0x100000 : 0;
         renderFlags = mode | 0x80000;
@@ -1220,7 +1220,7 @@ s32 func_15140410(s32, s32, s32, s16);
 void func_1513F4B0(s32 effectAddr, s16 viewport) {
     func_15140410(effectAddr, effectAddr + 0x110, effectAddr + 0x11C, viewport);
 }
-s16 func_15143044(u8, s32);
+s16 effectGfxCombineKey(u8, s32);
 extern u8 combineModeTable[];
 extern s16 effectCachedCombineKey;
 
@@ -1229,7 +1229,7 @@ Gfx *func_1513F4E4(Gfx *gdl, u8 combineMode, u8 *syncFlag) {
     s32 combineKey;
     u8 *combine;
 
-    combineKey = func_15143044(combineMode, 0);
+    combineKey = effectGfxCombineKey(combineMode, 0);
     if (combineKey != effectCachedCombineKey) {
         if (*syncFlag == 1) {
             gDPPipeSync(gdl++);

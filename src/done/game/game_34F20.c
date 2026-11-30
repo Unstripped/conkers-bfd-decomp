@@ -80,7 +80,7 @@ void func_15015E80(void);
 void func_150162B0(void);
 void func_15016370(void);
 void func_150163D0(s32);
-void func_15016500(void);
+void dialogueReset(void);
 void func_15016670(void);
 void func_15016690(s32);
 void func_1501748C(s16);
@@ -247,7 +247,7 @@ void func_15007B3C(void) {
     func_15015E80();
     func_150162B0();
     func_15017930(currentLevel);
-    func_15016500();
+    dialogueReset();
     func_1501A220(D_800BE9E8, 1);
     func_15012F90();
     func_15008A60();
@@ -395,7 +395,7 @@ typedef struct Game34F20Slot {
 
 extern Game34F20Slot D_800C3CA0[];
 extern Game34F20Slot D_800C3D48[];
-void func_1501D044(s32);
+void cutsceneReset(s32);
 
 void func_15008248(s32 arg0) {
     s32 i;
@@ -403,8 +403,8 @@ void func_15008248(s32 arg0) {
     D_800C3638 = 0;
     D_800C3671 = 0;
     D_800C3670 = 0;
-    func_1501D044(0);
-    func_1501D044(1);
+    cutsceneReset(0);
+    cutsceneReset(1);
     D_800C3663 = 0;
     for (i = 0; i < 3; i++) {
         D_800C3CA0[i].field_0 = 0;

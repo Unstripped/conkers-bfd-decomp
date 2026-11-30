@@ -25,7 +25,7 @@ struct GameC2350Output {
 };
 void *func_1501A490(void *, s16, s32, s32, s32, s32);
 void *func_1501A680(void *);
-s32 func_150950D4(s32, struct GameC2350Output *, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 spriteEmitTextureLoad(s32, struct GameC2350Output *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150A7790(void *, s32);
 void func_150A7A48(void *, void *, void *);
 void func_151102CC(void *, f32, f32, f32);
@@ -65,7 +65,7 @@ GameFECC0Command *func_150D1810(GameFECC0Command *arg0, s32 arg1, s32 arg2, s32 
     { GameFECC0Command *command = arg0++; command->w0 = 0xFCFFFFFF; command->w1 = 0xFFFCF279; }
     arg0 = func_1501A490(arg0, renderPlayerIndex.halves.low, 0, 0, 0, 0);
     arg0 = func_1501A680(arg0);
-    arg0 = (GameFECC0Command *) func_150950D4((s32) arg0, &sp64, 0, 0, 0, 0, 2, 0x100, 0x100, 3);
+    arg0 = (GameFECC0Command *) spriteEmitTextureLoad((s32) arg0, &sp64, 0, 0, 0, 0, 2, 0x100, 0x100, 3);
     func_151102CC(spC0, 0.0f, 0.0f, arg6);
     func_150A7A48(spC0, renderViews[renderPlayerIndex.word].matrix, sp80);
     func_150A7790(sp80, (s32) (D_800DBEB0 + (((renderPlayerIndex.word * 2) + drawBufferIndex) << 6)));

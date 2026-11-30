@@ -223,7 +223,7 @@ GameBC510Command *func_150938BC(GameBC510Command *);
 GameBC510Command *func_15093B58(GameBC510Command *, s32, s16 *, s32, s32);
 GameBC510Command *func_15090630(GameBC510Command *);
 GameBC510Command *func_150911F4(GameBC510Command *);
-void *func_15094F40(void *);
+void *spriteBeginDraw(void *);
 void *func_15096934(void *);
 void func_1518CA04(s32);
 extern u8 D_8008CD00, multiplayerActive, D_800C35EA, D_800D2458;
@@ -269,7 +269,7 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
         D_800D2588 = 0;
     }
     arg0 = func_150911F4(arg0);
-    arg0 = func_15094F40(arg0);
+    arg0 = spriteBeginDraw(arg0);
     arg0 = func_15090630(arg0);
     arg0 = func_15096934(arg0);
     overflow = D_800BEBA4 < arg0 - *(gfxListBuffers + drawBufferIndex) ? 1 : 0;
@@ -386,9 +386,9 @@ typedef struct GameBC510Sprite {
     void *texture;
 } GameBC510Sprite;
 
-s32 func_15095A48(s32, void *, f32, f32);
+s32 spriteDrawScreen(s32, void *, f32, f32);
 s32 func_1510D0EC(s32, s32 *, s32, s32);
-s32 func_15094F70();
+s32 spriteLoadTexture();
 extern s32 D_800903D4;
 extern s32 D_80091840;
 extern f32 D_8009DD20;
@@ -438,7 +438,7 @@ GameBC510Command *func_15090630(GameBC510Command *dl) {
             if (first != 0) {
                 first = 0;
                 func_1510D0EC(D_80091840, &loaded, 3, 0);
-                dl = (GameBC510Command *)func_15094F70((s32)dl, &D_800903D4,
+                dl = (GameBC510Command *)spriteLoadTexture((s32)dl, &D_800903D4,
                                                        0, &sprite, 0, 0, 0, 2, 3);
             }
             wave = func_15048A40(entry->phase);
@@ -447,7 +447,7 @@ GameBC510Command *func_15090630(GameBC510Command *dl) {
             y = entry->y;
             sprite.width = (s32)(size * ((scaleX * wave) + 1.0f));
             sprite.height = (s32)(size * ((scaleY * wave) + 1.0f));
-            dl = (GameBC510Command *)func_15095A48((s32)dl, &sprite, (f32)x, (f32)y);
+            dl = (GameBC510Command *)spriteDrawScreen((s32)dl, &sprite, (f32)x, (f32)y);
         }
         entry++;
     } while ((u32)entry < (u32)&D_800D24C0);
@@ -469,10 +469,10 @@ GameBC510Command *func_15090630(GameBC510Command *dl) {
             sprite.flags = flags;
             if (first != 0) {
                 first = 0;
-                dl = (GameBC510Command *)func_15094F70((s32)dl, &D_80091840,
+                dl = (GameBC510Command *)spriteLoadTexture((s32)dl, &D_80091840,
                                                        0, &sprite, 0, 0, 0, 2, 3);
             }
-            dl = (GameBC510Command *)func_15095A48((s32)dl, &sprite, (f32)x, (f32)y);
+            dl = (GameBC510Command *)spriteDrawScreen((s32)dl, &sprite, (f32)x, (f32)y);
             remaining = entry->timer - frameTicks;
             if (remaining < 0) {
                 remaining = 0;

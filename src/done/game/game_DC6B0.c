@@ -392,13 +392,13 @@ void func_150AFE64(s32 arg0) {
                      0.0f, 0.0f, -150.0f, 3, 255, 4, 0);
     }
 }
-void func_15179008(s32);
+void ambientParticlesUpdate(s32);
 void func_150AF200(s32, s32);
 extern s32 currentLevel;
 
 void func_150B003C(s32 arg0) {
     if (currentLevel == 6) {
-        func_15179008(0);
+        ambientParticlesUpdate(0);
         func_150AF200(0xE2, 0xE1);
         return;
     }

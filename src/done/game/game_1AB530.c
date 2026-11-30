@@ -185,8 +185,8 @@ typedef struct Game1AB530Sprite {
 } Game1AB530Sprite;
 
 union Game1AB530DisplayCommand *func_1517EA4C(union Game1AB530DisplayCommand *);
-s32 func_150950D4(s32, void *, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_15095A48(s32, void *, f32, f32);
+s32 spriteEmitTextureLoad(s32, void *, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 spriteDrawScreen(s32, void *, f32, f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 extern f32 D_800380A0;
@@ -260,7 +260,7 @@ s32 func_1517E4A8(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         sprite.green = 0;
         sprite.blue = 0;
         if ((u8)D_800DDD60 == 0) {
-            arg0 = func_150950D4((s32)func_1517EA4C((union Game1AB530DisplayCommand *)arg0), D_800903AC, 0, 0, 0, 0, 2, 0x100, 0x100, 3);
+            arg0 = spriteEmitTextureLoad((s32)func_1517EA4C((union Game1AB530DisplayCommand *)arg0), D_800903AC, 0, 0, 0, 0, 2, 0x100, 0x100, 3);
             D_800DDD60 = 1;
         }
         val = glow->intensity;
@@ -274,7 +274,7 @@ s32 func_1517E4A8(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
             sprite.width = ((f32)(target << 12) * D_800380A0) / 255.0f;
             sprite.height = ((f32)(target << 12) * D_800380A4) / 255.0f;
             D_800D2DAB = 0;
-            arg0 = func_15095A48(arg0, &sprite, fx, fy);
+            arg0 = spriteDrawScreen(arg0, &sprite, fx, fy);
             {
                 u32 *cmd = (u32 *)arg0;
                 cmd[0] = 0xE7000000;
@@ -390,7 +390,7 @@ typedef struct Game1AB530DepthRange {
     s16 offset;
 } Game1AB530DepthRange;
 
-s32 func_1509563C(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32);
+s32 spriteProjectPoint(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32);
 f32 sqrtf(f32);
 __pragma(1, sqrtf);
 extern Game1AB530DepthEncoding D_80089630[];
@@ -405,7 +405,7 @@ s32 func_1517EC1C(void *arg0, s32 *arg1) {
     Game1AB530DepthRange *range;
     f32 projected;
     f32 distance;
-    if (func_1509563C(((Game1AB530ProjectionNode *)arg0)->position[0], ((Game1AB530ProjectionNode *)arg0)->position[1], ((Game1AB530ProjectionNode *)arg0)->position[2],
+    if (spriteProjectPoint(((Game1AB530ProjectionNode *)arg0)->position[0], ((Game1AB530ProjectionNode *)arg0)->position[1], ((Game1AB530ProjectionNode *)arg0)->position[2],
                       &((Game1AB530ProjectionNode *)arg0)->screen[0], &((Game1AB530ProjectionNode *)arg0)->screen[1], &projected, &distance, 4000.0f) == 1) {
         if (((Game1AB530ProjectionNode *)arg0)->flags & 4) {
             dx = ((Game1AB530ProjectionNode *)arg0)->position[0] - ((Game1AB530ViewPosition *)cameras)->position[0];

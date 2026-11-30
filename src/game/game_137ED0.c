@@ -11,7 +11,7 @@
  */
 
 void func_1510AA20(s32 arg0) {
-    func_15179008(0);
+    ambientParticlesUpdate(0);
 }
 /* Call context: func_15114D24: unique active declaration in the allowed source */
 void func_15114D24(s32, s32, s32, s16, s32, s32);

@@ -452,7 +452,7 @@ typedef struct {
 
 s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 void *func_15142FBC(void *, s32, s32, u8 *);
-void *func_15095760(void *, s16 *);
+void *spriteDrawWorld(void *, s16 *);
 extern Game1944C0Flags renderModePresets[];
 
 s32 func_15167C58(s32 gdl, Game1944C0RenderInput *obj, u16 view) {
@@ -479,7 +479,7 @@ s32 func_15167C58(s32 gdl, Game1944C0RenderInput *obj, u16 view) {
     gdl = (s32)func_15142FBC((void *)gdl, 0x2C00,
                              renderModePresets[locals.mode].word0 | renderModePresets[locals.mode].word1 | 4,
                              (u8 *)&locals.value);
-    return (s32)func_15095760((void *)gdl, locals.values);
+    return (s32)spriteDrawWorld((void *)gdl, locals.values);
 }
 /* Call context: func_10023A10: unique active project prototype */
 
@@ -653,7 +653,7 @@ f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 s32 *func_15142B7C(s32 *, s32, s32);
 s32 *func_1513F4E4(s32 *, u8, u8 *);
-void *func_15142CF0(void *, s32, s32, s32, s32, s32, s32, u8 *);
+void *effectGfxSetPrimColor(void *, s32, s32, s32, s32, s32, s32, u8 *);
 void *func_15142C10(void *, s32, s32, s32, s32, u8 *);
 extern s32 textureLutMode;
 extern f32 D_800A6CA0;
@@ -755,7 +755,7 @@ s32 func_15168118(s32 gdl, D3SRenderObj *obj, s16 view) {
     primBlue = obj->primBlue;
     primAlpha = obj->primAlpha;
     primRed = obj->primRed;
-    gdl = (s32)func_15142CF0((void *)gdl, 1, 0, primRed, primGreen, primBlue, primAlpha, &locals.changed);
+    gdl = (s32)effectGfxSetPrimColor((void *)gdl, 1, 0, primRed, primGreen, primBlue, primAlpha, &locals.changed);
     if (obj->flags & 1) {
         red = obj->envRed;
         green = obj->envGreen;
@@ -773,7 +773,7 @@ s32 func_15168118(s32 gdl, D3SRenderObj *obj, s16 view) {
         green = 0;
         blue = 0;
     }
-    return (s32)func_15095760(func_15142C10((void *)gdl, red, green, blue, 0, &locals.changed), locals.values);
+    return (s32)spriteDrawWorld(func_15142C10((void *)gdl, red, green, blue, 0, &locals.changed), locals.values);
 }
 #else
 

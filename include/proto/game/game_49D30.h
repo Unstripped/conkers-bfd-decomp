@@ -12,47 +12,47 @@ void func_1501CC3C(void);
 #ifndef PROTO_SKIP_func_1501CDC0
 void func_1501CDC0(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501CE54
-void func_1501CE54(s32);
+#ifndef PROTO_SKIP_cutsceneComputeDuration
+void cutsceneComputeDuration(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501CFF8
-s32 func_1501CFF8(s32);
+#ifndef PROTO_SKIP_cutsceneCountEvents
+s32 cutsceneCountEvents(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501D044
-void func_1501D044(s32);
+#ifndef PROTO_SKIP_cutsceneReset
+void cutsceneReset(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501D1D4
-s32 func_1501D1D4(s32, s32, s32);
+#ifndef PROTO_SKIP_cutsceneLoadResource
+s32 cutsceneLoadResource(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1501D258
-void func_1501D258(s32, s32);
+#ifndef PROTO_SKIP_cutsceneMarkViewed
+void cutsceneMarkViewed(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1501D2C4
-s32 func_1501D2C4(s32, s32);
+#ifndef PROTO_SKIP_cutsceneIsViewed
+s32 cutsceneIsViewed(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1501DAAC
 void func_1501DAAC(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501DE18
-void func_1501DE18(s32);
+#ifndef PROTO_SKIP_cutsceneJumpToEnd
+void cutsceneJumpToEnd(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501DF04
-void func_1501DF04(s32);
+#ifndef PROTO_SKIP_cutsceneSkip
+void cutsceneSkip(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501E05C
-s32 func_1501E05C(s32);
+#ifndef PROTO_SKIP_cutsceneSkipRequested
+s32 cutsceneSkipRequested(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501E1B4
-void func_1501E1B4(s32);
+#ifndef PROTO_SKIP_cutsceneUpdateSkip
+void cutsceneUpdateSkip(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501E2F8
-void func_1501E2F8(s32);
+#ifndef PROTO_SKIP_cutsceneEndIfFinished
+void cutsceneEndIfFinished(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501E400
-void func_1501E400(s32);
+#ifndef PROTO_SKIP_cutsceneAdvanceTime
+void cutsceneAdvanceTime(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501E540
-void func_1501E540(s32);
+#ifndef PROTO_SKIP_cutsceneFreeTracks
+void cutsceneFreeTracks(s32);
 #endif
 #ifndef PROTO_SKIP_func_1501E73C
 void func_1501E73C(s32);
@@ -63,17 +63,17 @@ void func_1501E81C(s32, s32);
 #ifndef PROTO_SKIP_func_1501EA18
 void func_1501EA18(s32);
 #endif
-#ifndef PROTO_SKIP_func_1501F72C
-s32 func_1501F72C(s32, f32, f32 *, s32, s32 *);
+#ifndef PROTO_SKIP_cutsceneTrackSampleAtTime
+s32 cutsceneTrackSampleAtTime(s32, f32, f32 *, s32, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_1501FC8C
-void func_1501FC8C(s32, f32, f32 *, f32 *, f32 *, s32);
+#ifndef PROTO_SKIP_cutsceneTrackPosition
+void cutsceneTrackPosition(s32, f32, f32 *, f32 *, f32 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1501FE68
-void func_1501FE68(s32, f32, f32 *, s32);
+#ifndef PROTO_SKIP_cutsceneTrackHeading
+void cutsceneTrackHeading(s32, f32, f32 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1501FFE8
-void func_1501FFE8(void *, void *, s32, s32);
+#ifndef PROTO_SKIP_cutsceneTrackSegmentPoints
+void cutsceneTrackSegmentPoints(void *, void *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15021DB8
 s32 func_15021DB8(f32 *, f32 *, f32 *, f32 *, s32, s32);
@@ -99,8 +99,8 @@ void func_1502225C(s32, s32);
 #ifndef PROTO_SKIP_func_150222E0
 void func_150222E0(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15022398
-void func_15022398(s32, s32);
+#ifndef PROTO_SKIP_cutsceneSpawnTrackActor
+void cutsceneSpawnTrackActor(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15022528
 void func_15022528(s32);
@@ -126,11 +126,11 @@ void func_150228E4(s32);
 #ifndef PROTO_SKIP_func_15022998
 void func_15022998(s32 *);
 #endif
-#ifndef PROTO_SKIP_func_150229E4
-s32 func_150229E4(void *);
+#ifndef PROTO_SKIP_cutsceneActorHasTrack
+s32 cutsceneActorHasTrack(void *);
 #endif
-#ifndef PROTO_SKIP_func_15022B08
-s32 func_15022B08(s32, s32);
+#ifndef PROTO_SKIP_cutsceneObjectHasTrack
+s32 cutsceneObjectHasTrack(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15023264
 s32 func_15023264(s32, s32);

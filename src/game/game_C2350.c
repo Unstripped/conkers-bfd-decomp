@@ -6,8 +6,8 @@
  * Reviewed source unit: src/game/game_C2350.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_render_effect_lifecycles.md
  *
- * Billboard sprite rendering: loads a texture into TMEM (func_150950D4), projects a sprite
- * position to the screen (func_1509563C) and emits the display list commands for it.
+ * Billboard sprite rendering: loads a texture into TMEM (spriteEmitTextureLoad), projects a sprite
+ * position to the screen (spriteProjectPoint) and emits the display list commands for it.
  */
 
 void func_150A7A48(void *, void *, void *);
@@ -16,7 +16,7 @@ extern u8 drawBufferIndex;
 extern u8 *D_800DC2A0[];
 extern u8 D_800D2CA8[];
 
-void func_15094EA0(s32 viewIndex) {
+void spriteBuildViewProjection(s32 viewIndex) {
     u8 bufferMatrix[0x40];
     u8 viewMatrix[0x40];
 
@@ -27,7 +27,7 @@ void func_15094EA0(s32 viewIndex) {
 extern Gfx D_800873D0[];
 extern u32 D_800D2CA0;
 
-Gfx *func_15094F40(Gfx *list) {
+Gfx *spriteBeginDraw(Gfx *list) {
     { Gfx *command = list++; command->words.w0 = 0xDE000000; command->words.w1 = (u32)D_800873D0; }
     D_800D2CA0 = 0;
     return list;
@@ -36,17 +36,17 @@ struct GameC2350Texture;
 struct GameC2350TextureState;
 struct GameC2350Sprite;
 
-void func_15095060(struct GameC2350Texture *, s32, struct GameC2350Sprite *);
-Gfx *func_150950D4(Gfx *, struct GameC2350TextureState *, s32, s32, s32, s32, s32, s32, s32, s32);
+void spriteSelectTexture(struct GameC2350Texture *, s32, struct GameC2350Sprite *);
+Gfx *spriteEmitTextureLoad(Gfx *, struct GameC2350TextureState *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern struct GameC2350TextureState D_800D2C90;
 
-Gfx *func_15094F70(Gfx *list, struct GameC2350Texture *texture, s32 packedFrame, struct GameC2350Sprite *sprite, s32 tmem, s32 tile, s32 offsetS, s32 clampMode, s32 arg8) {
-    func_15095060(texture, packedFrame, sprite);
-    return func_150950D4(list, &D_800D2C90, tmem, tile, 0, offsetS, clampMode, 0x100, 0x100, arg8);
+Gfx *spriteLoadTexture(Gfx *list, struct GameC2350Texture *texture, s32 packedFrame, struct GameC2350Sprite *sprite, s32 tmem, s32 tile, s32 offsetS, s32 clampMode, s32 arg8) {
+    spriteSelectTexture(texture, packedFrame, sprite);
+    return spriteEmitTextureLoad(list, &D_800D2C90, tmem, tile, 0, offsetS, clampMode, 0x100, 0x100, arg8);
 }
-Gfx *func_15094FE8(Gfx *list, struct GameC2350Texture *texture, s32 packedFrame, struct GameC2350Sprite *sprite, s32 tmem, s32 tile, s32 offsetS, s32 clampMode, s32 originS, s32 originT, s32 arg10) {
-    func_15095060(texture, packedFrame, sprite);
-    return func_150950D4(list, &D_800D2C90, tmem, tile, 0, offsetS, clampMode, originS, originT, arg10);
+Gfx *spriteLoadTextureRegion(Gfx *list, struct GameC2350Texture *texture, s32 packedFrame, struct GameC2350Sprite *sprite, s32 tmem, s32 tile, s32 offsetS, s32 clampMode, s32 originS, s32 originT, s32 arg10) {
+    spriteSelectTexture(texture, packedFrame, sprite);
+    return spriteEmitTextureLoad(list, &D_800D2C90, tmem, tile, 0, offsetS, clampMode, originS, originT, arg10);
 }
 
 /* Texture header as stored in the game data. */
@@ -60,7 +60,7 @@ typedef struct GameC2350Texture {
     u8 texelSize;
 } GameC2350Texture;
 
-/* The texture currently being drawn, copied out of the header by func_15095060. */
+/* The texture currently being drawn, copied out of the header by spriteSelectTexture. */
 typedef struct GameC2350TextureState {
     u32 data;
     u16 width;
@@ -81,7 +81,7 @@ typedef struct GameC2350Sprite {
 
 extern GameC2350TextureState D_800D2C90;
 
-void func_15095060(GameC2350Texture *texture, s32 packedFrame, GameC2350Sprite *sprite) {
+void spriteSelectTexture(GameC2350Texture *texture, s32 packedFrame, GameC2350Sprite *sprite) {
     u32 data;
 
     if (sprite != 0) {
@@ -109,7 +109,7 @@ extern u8 D_8009DEB8[];
 extern u8 D_8009DEBC[];
 extern s32 textureLutMode;
 
-Gfx *func_150950D4(Gfx *list, GameC2350TextureState *texture, s32 tmem, s32 tile, s32 frame, s32 offsetS, s32 clampMode, s32 originS, s32 originT, s32 arg9) {
+Gfx *spriteEmitTextureLoad(Gfx *list, GameC2350TextureState *texture, s32 tmem, s32 tile, s32 frame, s32 offsetS, s32 clampMode, s32 originS, s32 originT, s32 arg9) {
     s32 width;
     s32 size;
     s32 masks;
@@ -184,7 +184,7 @@ void func_150A7A00(void *, f32, f32, f32, f32 *, f32 *, f32 *, f32 *);
 extern s32 renderPlayerIndex;
 extern f32 D_800D9B20;
 
-s32 func_1509563C(f32 worldX, f32 worldY, f32 worldZ, f32 *outX, f32 *outY, f32 *outZ, f32 *outW, f32 farLimit) {
+s32 spriteProjectPoint(f32 worldX, f32 worldY, f32 worldZ, f32 *outX, f32 *outY, f32 *outZ, f32 *outW, f32 farLimit) {
     GameRenderView *view;
     f32 w;
     f32 invW;
@@ -210,51 +210,51 @@ s32 func_1509563C(f32 worldX, f32 worldY, f32 worldZ, f32 *outX, f32 *outY, f32 
     return 1;
 }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-s32 func_1509563C(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32);
-Gfx *func_15095A90(Gfx *, GameC2350Sprite *, f32, f32, f32, s32, s32, s32, s32);
+s32 spriteProjectPoint(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32);
+Gfx *spriteDrawIfVisible(Gfx *, GameC2350Sprite *, f32, f32, f32, s32, s32, s32, s32);
 
-Gfx *func_15095760(Gfx *list, GameC2350Sprite *sprite) {
+Gfx *spriteDrawWorld(Gfx *list, GameC2350Sprite *sprite) {
     f32 screenX;
     f32 screenY;
     f32 clipZ;
     f32 w;
 
-    if (func_1509563C((f32)sprite->position[0], (f32)sprite->position[1], (f32)sprite->position[2],
+    if (spriteProjectPoint((f32)sprite->position[0], (f32)sprite->position[1], (f32)sprite->position[2],
                       &screenX, &screenY, &clipZ, &w, 4000.0f) == 0) {
         return list;
     }
     gDPPipeSync(list++);
     gDPSetPrimDepth(list++, (s32)((clipZ / w * renderViews[renderPlayerIndex].viewports[drawBufferIndex].vp.vscale[2] + renderViews[renderPlayerIndex].viewports[drawBufferIndex].vp.vtrans[2]) * 32.0f), 0);
-    return func_15095A90(list, sprite, screenX, screenY, w, 1, 0, 0, 0);
+    return spriteDrawIfVisible(list, sprite, screenX, screenY, w, 1, 0, 0, 0);
 }
-void func_15095B08(GameC2350Sprite *, f32, f32, f32, s32, s32 *);
+void spriteComputeScreenRect(GameC2350Sprite *, f32, f32, f32, s32, s32 *);
 
-Gfx *func_150958B0(Gfx *list, GameC2350Sprite *sprite, s32 *visible) {
+Gfx *spritePrepareWorld(Gfx *list, GameC2350Sprite *sprite, s32 *visible) {
     f32 screenX;
     f32 screenY;
     f32 clipZ;
     f32 w;
 
-    if (func_1509563C((f32)sprite->position[0], (f32)sprite->position[1], (f32)sprite->position[2], &screenX, &screenY, &clipZ, &w, 4000.0f) == 0) {
+    if (spriteProjectPoint((f32)sprite->position[0], (f32)sprite->position[1], (f32)sprite->position[2], &screenX, &screenY, &clipZ, &w, 4000.0f) == 0) {
         *visible = 0;
         return list;
     }
-    func_15095B08(sprite, screenX, screenY, w, 1, visible);
+    spriteComputeScreenRect(sprite, screenX, screenY, w, 1, visible);
     if (*visible != 0) {
         gDPPipeSync(list++);
         gDPSetPrimDepth(list++, clipZ / w * 16352.0f + 16352.0f, 0);
     }
     return list;
 }
-Gfx *func_15095A48(Gfx *list, GameC2350Sprite *sprite, f32 screenX, f32 screenY) {
-    return func_15095A90(list, sprite, screenX, screenY, 4096.0f, 0, 0, 0, 0);
+Gfx *spriteDrawScreen(Gfx *list, GameC2350Sprite *sprite, f32 screenX, f32 screenY) {
+    return spriteDrawIfVisible(list, sprite, screenX, screenY, 4096.0f, 0, 0, 0, 0);
 }
 Gfx *func_15095D34(Gfx *, GameC2350Sprite *, s32, s32, s32);      /* extern */
 
-Gfx *func_15095A90(Gfx *list, GameC2350Sprite *sprite, f32 screenX, f32 screenY, f32 depth, s32 perspective, s32 arg6, s32 arg7, s32 arg8) {
+Gfx *spriteDrawIfVisible(Gfx *list, GameC2350Sprite *sprite, f32 screenX, f32 screenY, f32 depth, s32 perspective, s32 arg6, s32 arg7, s32 arg8) {
     s32 visible;
 
-    func_15095B08(sprite, screenX, screenY, depth, perspective, &visible);
+    spriteComputeScreenRect(sprite, screenX, screenY, depth, perspective, &visible);
     if (visible != 0) {
         list = func_15095D34(list, sprite, arg6, arg7, arg8);
     }
@@ -270,7 +270,7 @@ extern f32 D_800D2C80;
 extern f32 D_800D2C84;
 extern f32 D_800D2C88;
 
-void func_15095B08(GameC2350Sprite *sprite, f32 screenX, f32 screenY, f32 depth, s32 perspective, s32 *visible) {
+void spriteComputeScreenRect(GameC2350Sprite *sprite, f32 screenX, f32 screenY, f32 depth, s32 perspective, s32 *visible) {
     f32 scaleX;
     f32 scaleY;
     f32 inv;

@@ -6,41 +6,41 @@
 struct GameC2350Sprite;
 struct GameC2350Texture;
 struct GameC2350TextureState;
-#ifndef PROTO_SKIP_func_15094EA0
-void func_15094EA0(s32);
+#ifndef PROTO_SKIP_spriteBuildViewProjection
+void spriteBuildViewProjection(s32);
 #endif
-#ifndef PROTO_SKIP_func_15094F40
-Gfx *func_15094F40(Gfx *);
+#ifndef PROTO_SKIP_spriteBeginDraw
+Gfx *spriteBeginDraw(Gfx *);
 #endif
-#ifndef PROTO_SKIP_func_15094F70
-Gfx *func_15094F70(Gfx *, struct GameC2350Texture *, s32, struct GameC2350Sprite *, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_spriteLoadTexture
+Gfx *spriteLoadTexture(Gfx *, struct GameC2350Texture *, s32, struct GameC2350Sprite *, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15094FE8
-Gfx *func_15094FE8(Gfx *, struct GameC2350Texture *, s32, struct GameC2350Sprite *, s32, s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_spriteLoadTextureRegion
+Gfx *spriteLoadTextureRegion(Gfx *, struct GameC2350Texture *, s32, struct GameC2350Sprite *, s32, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15095060
-void func_15095060(struct GameC2350Texture *, s32, struct GameC2350Sprite *);
+#ifndef PROTO_SKIP_spriteSelectTexture
+void spriteSelectTexture(struct GameC2350Texture *, s32, struct GameC2350Sprite *);
 #endif
-#ifndef PROTO_SKIP_func_150950D4
-Gfx *func_150950D4(Gfx *, struct GameC2350TextureState *, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_spriteEmitTextureLoad
+Gfx *spriteEmitTextureLoad(Gfx *, struct GameC2350TextureState *, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1509563C
-s32 func_1509563C(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32);
+#ifndef PROTO_SKIP_spriteProjectPoint
+s32 spriteProjectPoint(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32);
 #endif
-#ifndef PROTO_SKIP_func_15095760
-Gfx *func_15095760(Gfx *, struct GameC2350Sprite *);
+#ifndef PROTO_SKIP_spriteDrawWorld
+Gfx *spriteDrawWorld(Gfx *, struct GameC2350Sprite *);
 #endif
-#ifndef PROTO_SKIP_func_150958B0
-Gfx *func_150958B0(Gfx *, struct GameC2350Sprite *, s32 *);
+#ifndef PROTO_SKIP_spritePrepareWorld
+Gfx *spritePrepareWorld(Gfx *, struct GameC2350Sprite *, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_15095A48
-Gfx *func_15095A48(Gfx *, struct GameC2350Sprite *, f32, f32);
+#ifndef PROTO_SKIP_spriteDrawScreen
+Gfx *spriteDrawScreen(Gfx *, struct GameC2350Sprite *, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_15095A90
-Gfx *func_15095A90(Gfx *, struct GameC2350Sprite *, f32, f32, f32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_spriteDrawIfVisible
+Gfx *spriteDrawIfVisible(Gfx *, struct GameC2350Sprite *, f32, f32, f32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15095B08
-void func_15095B08(struct GameC2350Sprite *, f32, f32, f32, s32, s32 *);
+#ifndef PROTO_SKIP_spriteComputeScreenRect
+void spriteComputeScreenRect(struct GameC2350Sprite *, f32, f32, f32, s32, s32 *);
 #endif
 #ifndef PROTO_SKIP_func_15095D0C
 void func_15095D0C(Gfx *, struct GameC2350Sprite *);

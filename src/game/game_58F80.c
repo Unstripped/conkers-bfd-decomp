@@ -260,7 +260,7 @@ extern u8 D_800D121C;
 extern u8 D_800C3638;
 extern u8 D_800C3656;
 extern s32 maxPlayerIndex;
-s32 func_150229E4(void *);
+s32 cutsceneActorHasTrack(void *);
 void *func_1510D970(s32, s32, s32, s32, s32);
 
 void func_1502C1A4(void) {
@@ -278,7 +278,7 @@ void func_1502C1A4(void) {
             if (actor->kind != 3 && flag != 0xFF &&
                 actor->field123 == 0 && (actor->flags66 & 0x10) != 0x10 &&
                 actor->field160 != 0 && actor->owner65 == 0 &&
-                (D_800C3638 == 0 || D_800C3656 != 0 || func_150229E4(actor) != 0) &&
+                (D_800C3638 == 0 || D_800C3656 != 0 || cutsceneActorHasTrack(actor) != 0) &&
                 (actor->field88 == 0 || actor->fieldCC >= -150)) {
                 index = 0;
                 if (maxPlayerIndex >= 0) {
@@ -349,8 +349,8 @@ typedef struct Game58F80Sprite {
     u8 alpha, green, blue, mode;
     void *output;
 } Game58F80Sprite;
-s32 func_15094F70();
-void *func_15095760(void *, s16 *);
+s32 spriteLoadTexture();
+void *spriteDrawWorld(void *, s16 *);
 extern u8 D_800873D0[];
 extern u8 D_80087408[];
 extern u8 *D_8008CA4C[];
@@ -395,7 +395,7 @@ void *func_1502C408(void *arg0, s32 arg1) {
         command[0] = 0xE7000000;
         command[1] = 0;
     }
-    arg0 = (void *)func_15094F70(arg0, D_8008CA4C[texture], angle, &sprite, 0, 0, 0, 2, 3);
+    arg0 = (void *)spriteLoadTexture(arg0, D_8008CA4C[texture], angle, &sprite, 0, 0, 0, 2, 3);
     sprite.mode = 0;
     sprite.alpha = alpha;
     sprite.width = width;
@@ -403,7 +403,7 @@ void *func_1502C408(void *arg0, s32 arg1) {
     sprite.x = (s32)*(f32 *)(actor + 0x14);
     sprite.z = (s32)*(f32 *)(actor + 0x1C);
     sprite.y = (s32)(*(f32 *)(actor + 0x18) + (f32)(scale / 2));
-    arg0 = func_15095760(arg0, &sprite.x);
+    arg0 = spriteDrawWorld(arg0, &sprite.x);
     *(u32 *)arg0 = 0xDE000000;
     *(u32 *)((u8 *)arg0 + 4) = (u32)D_80087408;
     return (u8 *)arg0 + 8;
@@ -579,7 +579,7 @@ s32 func_1502C974(s32 dl, s32 arg1, s32 view, s32 mode, s32 arg4) {
 
     original = dl;
     if (D_800C3638 != 0 && D_800C3656 == 0 &&
-        func_150229E4(RENDER_ACTOR(arg1)) == 0) {
+        cutsceneActorHasTrack(RENDER_ACTOR(arg1)) == 0) {
         return dl;
     }
     mask = 1 << view;
@@ -1192,7 +1192,7 @@ void func_1502E4C4(s32 index) {
     temp = actor->hiddenFromPlayerMask;
     actor->hiddenFromPlayerMask = temp | 0xF;
     old = temp;
-    if ((D_800C3638 == 0 || D_800C3656 != 0 || func_150229E4(actor) != 0) &&
+    if ((D_800C3638 == 0 || D_800C3656 != 0 || cutsceneActorHasTrack(actor) != 0) &&
         ((temp = *((u8 *)actor + 0x127)) == 0xFF || (D_800D2340 & (1 << temp))) &&
         (actor->unk101 & 1) != 1 && actor->unk7 != 0) {
         if (actor->linkedActorSlot != 0) {

@@ -299,7 +299,7 @@ void func_10004074(s32);
 s32 func_10022EEC(void *);
 void *func_150417AC(void *, f32, f32, void *, s32, s32, s32, s32, f32, f32, s32);
 void func_150428D4(void *, s32 *, s32 *, s32 *);
-s32 func_1509563C(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32);
+s32 spriteProjectPoint(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32);
 void *func_151ED430(void *, Game70200TextureInfo *, s32, s32, s32, s32, f32, s32);
 extern s32 renderPlayerIndex;
 extern u8 D_800859A0[];
@@ -366,7 +366,7 @@ s32 func_15043384(Game70200Command *dl) {
                     base = (s32)text->attachedObject;
                     if (base != 0) {
                         renderPlayerIndex = 0;
-                        visible = func_1509563C(
+                        visible = spriteProjectPoint(
                             ((Game70200Anchor *)base)->x,
                             ((Game70200Anchor *)base)->y + (f32)text->yOrVerticalOffset,
                             ((Game70200Anchor *)base)->z,

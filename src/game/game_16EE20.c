@@ -667,7 +667,7 @@ extern s16 effectCachedPrimAlpha;
 extern s16 effectCachedPrimMinLevel;
 extern s16 effectCachedPrimLodFrac;
 
-Gfx *func_15142CF0(Gfx *gdl, s32 minLevel, s32 lodFrac, s32 red, s32 green, s32 blue, s32 alpha, u8 *syncFlag) {
+Gfx *effectGfxSetPrimColor(Gfx *gdl, s32 minLevel, s32 lodFrac, s32 red, s32 green, s32 blue, s32 alpha, u8 *syncFlag) {
     if ((minLevel != effectCachedPrimMinLevel) || (lodFrac != effectCachedPrimLodFrac) || (red != effectCachedPrimRed) || (green != effectCachedPrimGreen) || (blue != effectCachedPrimBlue) || (alpha != effectCachedPrimAlpha)) {
         if (*syncFlag == 1) {
             gDPPipeSync(gdl++);
@@ -683,8 +683,8 @@ Gfx *func_15142CF0(Gfx *gdl, s32 minLevel, s32 lodFrac, s32 red, s32 green, s32 
     }
     return gdl;
 }
-s32 func_15094FE8();
-s32 func_1514306C(s32, s32, s32, u8);               /* extern */
+s32 spriteLoadTextureRegion();
+s32 effectGfxResolveTexture(s32, s32, s32, u8);               /* extern */
 extern s32 effectCachedTexture;
 extern s32 effectCachedTextureClamp;
 extern s32 effectCachedTextureOriginS;
@@ -695,7 +695,7 @@ s32 func_15142E24(s32 dlist, s32 source, s32 packedIndex, s32 paramA, s32 paramB
     s32 resolved;
     s32 newDlist;
 
-    resolved = func_1514306C(source, index, packedIndex >> 0x10, mode);
+    resolved = effectGfxResolveTexture(source, index, packedIndex >> 0x10, mode);
     if ((resolved != effectCachedTexture) || (paramA != effectCachedTextureClamp) || (paramB != effectCachedTextureOriginS) || (paramC != effectCachedTextureOriginT) || (paramD != effectCachedTextureSprite)) {
         if (*syncFlag == 1) {
             *syncFlag = 0;
@@ -703,7 +703,7 @@ s32 func_15142E24(s32 dlist, s32 source, s32 packedIndex, s32 paramA, s32 paramB
         if ((currentLevel == 0x18) || (currentLevel == 0x13) || (currentLevel == 6) || (currentLevel == 0x3B) || (currentLevel == 2) || (multiplayerActive != 0)) {
             flags = 3;
         }
-        newDlist = func_15094FE8(dlist, source, packedIndex >> 8, paramD, 0, 0, 0, paramA, paramB, paramC, flags);
+        newDlist = spriteLoadTextureRegion(dlist, source, packedIndex >> 8, paramD, 0, 0, 0, paramA, paramB, paramC, flags);
         effectCachedTexture = resolved;
         effectCachedTextureClamp = paramA;
         effectCachedTextureOriginS = paramB;
@@ -728,7 +728,7 @@ Gfx *func_15142FBC(Gfx *gdl, s32 modeHi, s32 modeLo, u8 *syncFlag) {
     }
     return gdl;
 }
-s16 func_15143044(u8 value, s32 unused) {
+s16 effectGfxCombineKey(u8 value, s32 unused) {
     return (s16) (0x7FFF - value);
 }
 extern s32 D_800915B0;
@@ -741,7 +741,7 @@ typedef struct {
 } Game16EE20PointerGroup;
 extern Game16EE20PointerGroup D_80090B60[];
 
-s32 func_1514306C(s32 source, s32 index, s32 subIndex, u8 mode) {
+s32 effectGfxResolveTexture(s32 source, s32 index, s32 subIndex, u8 mode) {
     s32 value;
     u32 address;
 

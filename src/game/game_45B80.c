@@ -390,14 +390,14 @@ void func_15036148(void);
 void func_1515D6C8(void);
 void func_1509BA04(s32);
 void func_1509BBA0(s32);
-void func_1501E400(s32);
+void cutsceneAdvanceTime(s32);
 void func_1510F800(s32);
 void func_15113E54(s32);
 void func_1501EC38(s32);
 void func_15020EC4(s32);
-void func_1501E2F8(s32);
+void cutsceneEndIfFinished(s32);
 void func_1510FC34(s32);
-void func_15094EA0(s32);
+void spriteBuildViewProjection(s32);
 void func_15112A80(s32);
 void func_1511FC20(s32);
 void func_15188B74(s32);
@@ -418,7 +418,7 @@ s32 func_15019130(void) {
     func_1509BBA0(2);
     D_800DCD27 = 0;
     func_10004250();
-    func_1501E400(0);
+    cutsceneAdvanceTime(0);
     func_15034F20();
     func_1510B690();
     func_1510F800(0);
@@ -435,7 +435,7 @@ s32 func_15019130(void) {
     func_1501EC38(0);
     func_150242F8(0, 0);
     func_15020EC4(0);
-    func_1501E2F8(0);
+    cutsceneEndIfFinished(0);
     if (D_800D23A9 != 0) {
         func_15087CC0();
     }
@@ -447,7 +447,7 @@ s32 func_15019130(void) {
     }
     func_1510B690();
     for (byteIndex = 0; maxPlayerIndex >= byteIndex; byteIndex++) {
-        func_15094EA0(byteIndex);
+        spriteBuildViewProjection(byteIndex);
     }
     func_15112A80(0);
     func_151749F8(currentLevel, 0);

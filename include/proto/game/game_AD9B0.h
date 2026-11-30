@@ -2,37 +2,37 @@
 #ifndef PROTO_GAME_GAME_AD9B0_H
 #define PROTO_GAME_GAME_AD9B0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15080500
-void func_15080500(struct127 *, void *, s32, s32);
+#ifndef PROTO_SKIP_dialogueRequest
+void dialogueRequest(struct127 *, void *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15080620
 void func_15080620(s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150806A8
-void func_150806A8(s32);
+#ifndef PROTO_SKIP_dialogueClearRequests
+void dialogueClearRequests(s32);
 #endif
-#ifndef PROTO_SKIP_func_15080718
-void func_15080718(s32, s32 *, s32 *);
+#ifndef PROTO_SKIP_bitsetLocate
+void bitsetLocate(s32, s32 *, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_15080738
-s32 func_15080738(s32);
+#ifndef PROTO_SKIP_dialogueExists
+s32 dialogueExists(s32);
 #endif
-#ifndef PROTO_SKIP_func_15080784
-void func_15080784(void);
+#ifndef PROTO_SKIP_dialoguePlayNextSoundCode
+void dialoguePlayNextSoundCode(void);
 #endif
-#ifndef PROTO_SKIP_func_150807F4
-void func_150807F4(s32, s32, s32);
+#ifndef PROTO_SKIP_dialogueTextCallback
+void dialogueTextCallback(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15080828
-void func_15080828(s32);
+#ifndef PROTO_SKIP_dialogueStart
+void dialogueStart(s32);
 #endif
-#ifndef PROTO_SKIP_func_15080BE8
-void func_15080BE8(void);
+#ifndef PROTO_SKIP_dialogueEnd
+void dialogueEnd(void);
 #endif
-#ifndef PROTO_SKIP_func_15080C64
-void func_15080C64(void);
+#ifndef PROTO_SKIP_dialogueEndIfFinished
+void dialogueEndIfFinished(void);
 #endif
-#ifndef PROTO_SKIP_func_15080CF4
-s32 func_15080CF4(void);
+#ifndef PROTO_SKIP_dialogueIsIdle
+s32 dialogueIsIdle(void);
 #endif
 #endif

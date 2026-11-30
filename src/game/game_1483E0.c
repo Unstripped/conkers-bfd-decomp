@@ -65,7 +65,7 @@ typedef struct Game1483E0Mover {
 extern u8 D_800C35EA;
 extern s32 placedObjects;
 extern f32 D_800A31B8;
-s32 func_15022B08(s32, s32);
+s32 cutsceneObjectHasTrack(s32, s32);
 void func_1511F990(void *, s32);
 void func_15114D24(s32, s32, s32, s16, s32, s32);
 void func_100111C8(u16);
@@ -87,7 +87,7 @@ void func_1511B07C(Game1483E0Mover *arg0) {
     moveY = 0;
     sound = 0;
     if (D_800C35EA == 1) {
-        if (func_15022B08(((s32)arg0 - placedObjects) / 0xA0, 0) != 0) {
+        if (cutsceneObjectHasTrack(((s32)arg0 - placedObjects) / 0xA0, 0) != 0) {
             return;
         }
     }

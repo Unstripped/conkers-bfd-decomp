@@ -377,7 +377,7 @@ typedef struct Game1D0840RibbonSettings {
 void func_151D5D60(void *, s16, s32, void **, u8 *);
 s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
-Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
 Gfx *func_1513F4E4(Gfx *, u8, u8 *);
 Gfx *func_15142B7C(Gfx *, s32, s32);
 Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
@@ -454,7 +454,7 @@ Gfx *func_151A3BE4(u8 *arg0, Gfx *arg1, s16 arg2) {
             arg1 = (Gfx *)func_15142E24((s32)arg1, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 3);
             arg1 = func_15142B7C(arg1, 1, 0x160600);
             arg1 = func_15142C10(arg1, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
-            arg1 = func_15142CF0(arg1, 0, 0, 0, 0, 0, 0, &flag);
+            arg1 = effectGfxSetPrimColor(arg1, 0, 0, 0, 0, 0, 0, &flag);
             arg1 = func_1513F4E4(arg1, 6, &flag);
             arg1 = func_15142FBC(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
             if (*(u16 *)(arg0 + 0x1E) & 2) {

@@ -2,29 +2,29 @@
 #ifndef PROTO_GAME_GAME_1A6360_H
 #define PROTO_GAME_GAME_1A6360_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15178EB0
-void func_15178EB0(void);
+#ifndef PROTO_SKIP_ambientParticlesInit
+void ambientParticlesInit(void);
 #endif
-#ifndef PROTO_SKIP_func_15178EFC
-void func_15178EFC(s32);
+#ifndef PROTO_SKIP_ambientParticlesSetRequest
+void ambientParticlesSetRequest(s32);
 #endif
-#ifndef PROTO_SKIP_func_15179008
-void func_15179008(s32);
+#ifndef PROTO_SKIP_ambientParticlesUpdate
+void ambientParticlesUpdate(s32);
 #endif
-#ifndef PROTO_SKIP_func_151794C8
-void func_151794C8(void);
+#ifndef PROTO_SKIP_ambientParticlesUpdateCenter
+void ambientParticlesUpdateCenter(void);
 #endif
-#ifndef PROTO_SKIP_func_15179600
-void func_15179600(s32, s32);
+#ifndef PROTO_SKIP_ambientParticleSpawn
+void ambientParticleSpawn(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_151797B0
-void func_151797B0(u8 *);
+#ifndef PROTO_SKIP_ambientParticleUpdateNode
+void ambientParticleUpdateNode(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_15179AB8
-void func_15179AB8(void);
+#ifndef PROTO_SKIP_ambientParticleRetireNewest
+void ambientParticleRetireNewest(void);
 #endif
-#ifndef PROTO_SKIP_func_15179B14
-void func_15179B14(s32);
+#ifndef PROTO_SKIP_ambientParticleSpawnGroundEffects
+void ambientParticleSpawnGroundEffects(s32);
 #endif
 #ifndef PROTO_SKIP_func_15179CB0
 void func_15179CB0(void *);

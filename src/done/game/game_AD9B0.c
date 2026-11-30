@@ -6,13 +6,13 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_periodic_actor_resource_groups.md
  */
 
-s32 func_15080738(s32);
+s32 dialogueExists(s32);
 extern s8 dialogueMessageId;
 extern void *dialogueScenePoint;
 extern u8 dialogueSeenFlags[];
 extern s32 scenePointTable;
 
-void func_15080500(struct127 *actor, void *scenePoint, s32 slot, s32 messageId) {
+void dialogueRequest(struct127 *actor, void *scenePoint, s32 slot, s32 messageId) {
     u8 *playerData;
 
     if ((actor != 0) && (actor->interaction_state != 0) && (actor->playerIndex != 0xFF)) {
@@ -21,7 +21,7 @@ void func_15080500(struct127 *actor, void *scenePoint, s32 slot, s32 messageId) 
             dialogueScenePoint = scenePoint;
             messageId = 0x2A;
         } else {
-            if (func_15080738(messageId) != 0) {
+            if (dialogueExists(messageId) != 0) {
                 dialogueMessageId = messageId;
                 if (!(dialogueSeenFlags[messageId >> 3] & (1 << (messageId & 7)))) {
                     messageId = 0x1A;
@@ -69,7 +69,7 @@ typedef struct GameAD9B0Actor {
 
 extern GameAD9B0Actor actors[];
 
-void func_150806A8(s32 actorIndex) {
+void dialogueClearRequests(s32 actorIndex) {
     GameAD9B0Actor *actor;
     GameAD9B0Nested *nested;
     u8 request;
@@ -87,17 +87,17 @@ void func_150806A8(s32 actorIndex) {
         nested->pointModeRequest = 0;
     }
 }
-void func_15080718(s32 bit, s32 *byteIndex, s32 *mask) {
+void bitsetLocate(s32 bit, s32 *byteIndex, s32 *mask) {
     *mask = 1 << (bit & 7);
     *byteIndex = bit >> 3;
 }
 extern u8 dialogueExistsFlags[];
 
-s32 func_15080738(s32 messageId) {
+s32 dialogueExists(s32 messageId) {
     s32 byteIndex;
     s32 mask;
 
-    func_15080718(messageId, &byteIndex, &mask);
+    bitsetLocate(messageId, &byteIndex, &mask);
     if (dialogueExistsFlags[byteIndex] & mask) {
         return 1;
     }
@@ -108,7 +108,7 @@ extern u8 dialogueSoundCodeIndex;
 extern u8 dialogueSoundCodeCount;
 extern u16 *dialogueSoundCodes;
 
-void func_15080784(void) {
+void dialoguePlayNextSoundCode(void) {
     s32 code;
 
     if (dialogueSoundCodes != 0) {
@@ -122,9 +122,9 @@ void func_15080784(void) {
     }
 }
 
-void func_150807F4(s32 arg0, s32 arg1, s32 event) {
+void dialogueTextCallback(s32 arg0, s32 arg1, s32 event) {
     if (event == 0x20) {
-        func_15080784();
+        dialoguePlayNextSoundCode();
     }
 }
 typedef struct GameAD9B0TextResource {
@@ -158,7 +158,7 @@ extern u8 D_800BEAAB, D_800D2E40, D_800D2E68;
 extern GameAD9B0TextDescriptor dialogueTextParams;
 extern f32 dialogueTextX, dialogueTextY, dialogueTextZ;
 
-void func_15080828(s32 arg0) {
+void dialogueStart(s32 arg0) {
     void *text;
     s32 prepend;
     s32 firstLength;
@@ -237,7 +237,7 @@ void func_15080828(s32 arg0) {
         dialogueTextX = 78.0f;
         dialogueTextY = 48.0f;
         dialogueTextZ = 9.0f;
-        dialogueTextEffect = func_1516A7B0(0, 0, 0, func_150807F4, &dialogueTextParams, 0);
+        dialogueTextEffect = func_1516A7B0(0, 0, 0, dialogueTextCallback, &dialogueTextParams, 0);
         *((u8 *)dialogueTextEffect + 0x14) = 0;
     }
 }
@@ -246,7 +246,7 @@ void func_10004074(s32);
 void func_151F2D6C(s32, s32);
 extern s32 currentLevel;
 
-void func_15080BE8(void) {
+void dialogueEnd(void) {
     dialogueActive = 0;
     func_1516D2E0(dialogueTextEffect);
     func_10004074((s32)dialogueResource);
@@ -259,9 +259,9 @@ void func_15080BE8(void) {
     func_151F2D6C(0, 0x5622);
 }
 
-void func_15080C64(void) {
+void dialogueEndIfFinished(void) {
     if ((dialogueActive != 0) && (*(u8 *)((u8 *)dialogueTextEffect + 0x15) == 0)) {
-        func_15080BE8();
+        dialogueEnd();
         if ((currentLevel != 0x29) && (currentLevel != 0x2E)) {
             dialogueSeenFlags[8] = (u8)(dialogueSeenFlags[8] | 0x10);
         }
@@ -272,7 +272,7 @@ void func_15080C64(void) {
     }
 }
 
-s32 func_15080CF4(void) {
+s32 dialogueIsIdle(void) {
     if (dialogueActive == 0) {
         return 1;
     }
