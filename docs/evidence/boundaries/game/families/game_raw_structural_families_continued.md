@@ -50,3 +50,11 @@ three-function `func_1511FC60`/`func_15120158` to late callees, two callbacks
 through local `func_150F9788`, and the two independent pairs in
 `0x344A0:0x34860`. Short beta-only segments require complete strong ordered
 coverage in at least one beta image.
+
+## 2026-11-29: one translation unit
+
+The `src/game/game_20AE20.c` row (`0x1DD970:0x1DDBA0`) is part of one original translation unit, `0x1DD970:0x1E84B0`, now
+`src/game/game_20AE20.c`: three of its functions store with one shared `lui` into the TU's own
+`.bss`, the four inner boundaries have no 16-byte padding, and the `.rodata` of the former
+files interleaves. The call-graph boundaries recorded here did not hold; see
+[the single-TU evidence](game_20ae20_single_tu.md).

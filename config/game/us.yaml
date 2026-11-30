@@ -759,11 +759,10 @@ segments:
       - [0x1DD3A0, lib, libultrare, conteeplongread, .text]
       - [0x1DD460, lib, libultrare, conteepprobe, .text]
       - [0x1DD4E0, c, done/game/game_20A990]
+      # One original TU to 0x1E84B0 (formerly also done/game_20B050, game_20B0D0, game_20BDA0 and
+      # game_20F9A0): shared-lui .bss stores, no inner padding, interleaved .rodata. Evidence:
+      # docs/evidence/boundaries/game/families/game_20ae20_single_tu.md
       - [0x1DD970, c, game/game_20AE20]
-      - [0x1DDBA0, c, done/game/game_20B050]
-      - [0x1DDC20, c, game/game_20B0D0]
-      - [0x1DE8F0, c, game/game_20BDA0]
-      - [0x1E24F0, c, game/game_20F9A0]
       - [0x1E84B0, c, game/game_215960]
       # Zero-filled tail after func_151EEFF0, before the 16-aligned piread.o; no C credit.
       # Evidence: docs/evidence/data-layout/game_text_zero_tail_1ef000.md

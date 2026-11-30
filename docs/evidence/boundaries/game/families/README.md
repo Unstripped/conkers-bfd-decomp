@@ -6,6 +6,7 @@ Range-specific evidence for callback, resource, rendering and lifecycle groups. 
 
 ## Records
 
+- [US game_20AE20 single translation unit](game_20ae20_single_tu.md)
 - [US actor-state and descriptor-emitter groups](game_raw_actor_classification_emitter.md)
 - [US animated render and emission-controller groups](game_raw_animated_emission_controllers.md)
 - [US audio-linked and owner emitter families](game_raw_audio_owner_emitters.md)

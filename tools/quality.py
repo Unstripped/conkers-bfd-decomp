@@ -21,7 +21,7 @@ method ladder that exhausts them, and the per-function `review` coverage.
                                          copies + list.tsv for `tools/permute.py batch`, plus
                                          DIR/headers/ (the tools/project.py include dirs the rows build against)
   uv run tools/quality.py report [--baseline REV] [--markdown]
-  uv run tools/quality.py carry --rev REV --unit U [--header-carve | --file-renames] [--dry-run] [--func NAME]... [src.c...]
+  uv run tools/quality.py carry --rev REV --unit U [--header-carve | --file-renames | --merged-from OLD.c...] [--dry-run] [--func NAME]... [src.c...]
                                          re-stamp results of functions that
                                          changed since REV only by renames of declared names (same type,
                                          field offset or symbol address; clang-checked) or only by
@@ -72,7 +72,17 @@ method ladder that exhausts them, and the per-function `review` coverage.
                                          include/ change since REV, or uncommitted under src/ or include/,
                                          exits (REV must sit right before the rename commits), functions
                                          whose identity or sites differ are
-                                         listed as skipped. --dry-run writes nothing.
+                                         listed as skipped.
+                                         --merged-from OLD.c (repeatable; exactly one src.c, the merged
+                                         TU): a TU merge; the functions of each OLD.c at REV (deleted
+                                         since) and of src.c at REV pair with src.c's by address and carry
+                                         as above, except that a reached function or variable declaration
+                                         may also have become the TU's own definition or taken another
+                                         part's type (one declaration per symbol; the gate proves the
+                                         code unchanged): "(<name> now defined here|retyped A -> B (TU
+                                         merge))", and such a function carries only its non-automatic
+                                         results. OLD.c's GLOBAL_ASM .s files must exist (the pre-merge
+                                         asm/nonmatchings/<old unit>/). --dry-run writes nothing.
                                          --func NAME (repeatable; REV's or HEAD's name): only those functions.
                                          A result already recorded or carried at HEAD's fingerprints (same
                                          method, time and outcome) is not carried again: reruns add nothing.
@@ -2273,6 +2283,32 @@ def respelled_decl(path, name, ov, nv, old_scope, new_scope, types=None):
     return f"{name} declaration respelled, same type"
 
 
+MERGED = "(TU merge)"
+
+
+def merged_decl(name, old_scope, new_scope):
+    """`carry --merged-from` only: 'NAME now defined here|retyped OLD -> NEW (TU merge)' when NAME's
+    top-level declarations on both sides are all function or variable declarations, as a TU merge
+    leaves them (one declaration per symbol: an `extern` becomes the merged TU's own tentative
+    definition, completing an incomplete array; parts that typed a global differently share one
+    type, the gate proving every matched function unchanged); else None (a typedef, record, enum or
+    macro changed, or NAME is declared on one side only)."""
+    old, new = old_scope.idx.get(name, []), new_scope.idx.get(name, [])
+    kinds = (CursorKind.VAR_DECL, CursorKind.FUNCTION_DECL)
+    if not old or not new or any(c.kind not in kinds for c in old + new):
+        return None
+
+    def types(cs):
+        return sorted({re.sub(r"\[\d*\]", "[]", c.type.get_canonical().spelling) for c in cs})
+
+    def defined(cs):
+        return any(c.kind == CursorKind.VAR_DECL and c.is_definition() for c in cs)
+
+    what = (["now defined here"] if defined(new) and not defined(old) else []) + (
+        [f"retyped {' / '.join(types(old))} -> {' / '.join(types(new))}"] if types(old) != types(new) else [])
+    return f"{name} {', '.join(what or ['declaration respelled'])} {MERGED}"
+
+
 def type_renames(path, old_body, new_body, old_closure, new_closure, old_scope, new_scope):
     """({old: new}, closure renamer) when OLD_BODY and NEW_BODY differ only in identifiers naming a
     file-local typedef, record or enum (typedef name and/or tag) of PATH that was renamed, mapped
@@ -2335,7 +2371,8 @@ def type_renames(path, old_body, new_body, old_closure, new_closure, old_scope, 
     return fwd, renamer
 
 
-def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_scope, new_scope, rev=None):
+def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_scope, new_scope, rev=None,
+                     merge=False):
     """({name: 'NAME moved to|from <header>, identical' or a `respelled_decl` description}, None)
     when a function is unchanged apart from file-scope text it does not use: same body tokens, and
     every top-level declaration, typedef, record, enum or macro it reaches (its `Scope.closure` in
@@ -2348,7 +2385,8 @@ def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_sco
     headers supplies the old side of a name whose declarations differ (the current headers may
     already hold a declaration moved into them, or no longer one moved out). A file-local typedef,
     record or enum renamed with an otherwise identical declaration (`type_renames`) maps old name to
-    new in the body and closures: 'type OLD renamed NEW, identical'."""
+    new in the body and closures: 'type OLD renamed NEW, identical'. MERGE (`carry --merged-from`):
+    a function or variable declaration changed otherwise is described by `merged_decl`."""
     tr = type_renames(path, old_body, new_body, old_closure, new_closure,
                       rev[0] if rev is not None else old_scope, new_scope)
     if tr is None:
@@ -2377,12 +2415,14 @@ def scope_equivalent(path, old_body, new_body, old_closure, new_closure, old_sco
             moved[name] = f"{how}, identical"
             continue
         resp = respelled_decl(path, name, ov, nv, oscope, new_scope)
+        if resp is None and merge:
+            resp = merged_decl(name, oscope, new_scope)
         if resp is None:
             return None, why or ""
         moved[name] = resp
     if oneside:
         # a name on one side only is unchanged when only respelled declarations reach it there
-        leaves = {n for n, m in moved.items() if m.endswith(", same type")}
+        leaves = {n for n, m in moved.items() if m.endswith((", same type", MERGED))}
         if not leaves:
             return None, ""
         roots = {t.spelling for t in old_body if t.kind == TokenKind.IDENTIFIER}
@@ -2432,9 +2472,11 @@ def params_renamed(old_closure, new_closure, old_name, new_name):
 
 def _carry_job(job):
     """carry_renames' work on one file, in its order: [("skip", line) | ("carry", fo, fn, pairs, how,
-    hdr_moved)], plain data (runs in a spawn pool). JOB = (path, seg, rev, hdrs, old_text, old_warns,
-    new_warns, funcs)."""
-    path, seg, rev, hdrs, old_text, old_warns, new_warns, funcs = job
+    hdr_moved, auto)], plain data (runs in a spawn pool). JOB = (path, seg, rev, hdrs, old_text,
+    old_warns, new_warns, funcs, merge): MERGE (`carry --merged-from`) pairs by address and lets
+    `scope_equivalent` accept the declaration changes of a TU merge (`merged_decl`), carrying only
+    the non-automatic results (AUTO False) of a function that reaches one."""
+    path, seg, rev, hdrs, old_text, old_warns, new_warns, funcs, merge = job
     new_text = open(os.path.join(ROOT, path), encoding="utf-8", errors="replace").read()
     # REV's sites (its warning sites compiled against REV's headers) and fingerprints, so events
     # recorded at REV are found; the equivalence checks below parse both texts against the current
@@ -2449,7 +2491,7 @@ def _carry_job(job):
     oscope, nscope = Scope(otu), new["scope"]
     onames, nnames = idents_by_line(t for _, t in otoks), new["by_line"]
     types, acts = None, []  # `renamed_types` of REV's parse and HEAD's, once a function needs them
-    if len(old["functions"]) == len(new["functions"]):
+    if len(old["functions"]) == len(new["functions"]) and not merge:
         paired = list(zip(old["functions"], new["functions"]))  # by position: REV names may not resolve
     else:
         # a match turns a GLOBAL_ASM pragma into a function (a park or carve can drop one): pair by
@@ -2483,7 +2525,7 @@ def _carry_job(job):
                                      if s not in ob and s["key"] in nkeys]
         lo = carry_lines(old["functions"], fo, old_text.count("\n") + 1)
         ln = carry_lines(new["functions"], fn, new_text.count("\n") + 1)
-        how, hdr_moved = "identifier renames only", False
+        how, hdr_moved, auto = "identifier renames only", False, True
         otop, ntop = [t for i, t in otoks if i in lo], [t for i, t in ntoks if i in ln]
         # type names respelled through an alias and macros renamed take the full check below, which
         # compares the declarations they reach with REV's (automatic results carry too)
@@ -2514,7 +2556,9 @@ def _carry_job(job):
                 ncl = params_renamed(ocl, ncl, fo["name"], fn["name"])
             moved, why = scope_equivalent(
                 path, obody, obody if body_renamed else nbody, ocl, ncl, oscope, nscope,
-                rev=(old["scope"], old["scope"].closure(rnames, pastes=True)))
+                rev=(old["scope"], old["scope"].closure(rnames, pastes=True)), merge=merge)
+            if moved and any(m and m.endswith(MERGED) for m in moved.values()):
+                auto = False  # a TU merge's retyped or now-defined declaration: automatic results stay stale
             if moved is None:
                 # renamed fields of a reached record only resolve in REV's text against REV's
                 # headers: compare that parse of the body with HEAD's (identical, or renaming
@@ -2553,7 +2597,7 @@ def _carry_job(job):
                     body_names(nnames, fn), fn["fp_hdr"], skip=moved)
             if body_renamed:
                 how = f"renames; {how}"
-        acts.append(("carry", fo, fn, pairs, how, hdr_moved))
+        acts.append(("carry", fo, fn, pairs, how, hdr_moved, auto))
     return acts
 
 
@@ -2570,23 +2614,35 @@ def carry_renames(a, by_site, by_func):
     (`scope_equivalent`), with HEAD's fingerprints and site keys.
     REV's text is analysed (parsed, fingerprinted and compiled for its warning sites) with REV's
     headers. A.func: only functions so named at REV or HEAD. Files run in a spawn pool
-    (`_carry_job`); REV's and HEAD's cfe warnings are compiled first, one `cwarn.collect` per side."""
+    (`_carry_job`); REV's and HEAD's cfe warnings are compiled first, one `cwarn.collect` per side.
+    A.merged_from (`carry --merged-from OLD.c...` with the one merged src file): a TU merge; the
+    functions of each OLD.c at REV (and of the merged file's own REV text, if any) pair with the
+    merged file's by address, `scope_equivalent` with MERGE."""
     files = [rel(p) for p in a.files or [
         p for p in ledger.git("diff", "--name-only", a.rev, "HEAD", "--", "src").split()
         if p.endswith(".c") and os.path.exists(os.path.join(ROOT, p))]]
     if not files:
         return [], [], []
+    merge = bool(a.merged_from)
+    srcs = files
+    if merge:
+        if len(a.files) != 1:
+            sys.exit("quality: carry --merged-from: name exactly one src file, the merged TU")
+        srcs = [q for q in dict.fromkeys([files[0], *(rel(p) for p in a.merged_from)])
+                if subprocess.run(["git", "cat-file", "-e", f"{a.rev}:{q}"], cwd=ROOT).returncode == 0]
+        files = [files[0]] * len(srcs)
     hdrs = rev_headers(a.rev)
     segs = [seg_of(p) for p in files]
-    olds = [subprocess.run(["git", "show", f"{a.rev}:{p}"], cwd=ROOT, capture_output=True, text=True).stdout
-            for p in files]
+    olds = [subprocess.run(["git", "show", f"{a.rev}:{q}"], cwd=ROOT, capture_output=True, text=True).stdout
+            for q in srcs]
     try:  # as `analyze`: REV's headers equal to the working tree's use the shared working-tree cache
         owarns = cwarn.collect([(p, t, None) for p, t in zip(files, olds)], rev=a.rev if hdrs else None)
     except cwarn.CompileError as ex:
         ex.rev = ex.rev or a.rev
         raise
     nwarns = cwarn.collect([(p, None, None) for p in files])
-    jobs = [(p, s, a.rev, hdrs, t, ow, nw, a.func) for p, s, t, ow, nw in zip(files, segs, olds, owarns, nwarns)]
+    jobs = [(p, s, a.rev, hdrs, t, ow, nw, a.func, merge)
+            for p, s, t, ow, nw in zip(files, segs, olds, owarns, nwarns)]
     if len(jobs) <= 2:
         results = [_carry_job(j) for j in jobs]
     else:
@@ -2598,10 +2654,10 @@ def carry_renames(a, by_site, by_func):
             if act[0] == "skip":
                 skipped.append(act[1])
                 continue
-            _, fo, fn, pairs, how, hdr_moved = act
+            _, fo, fn, pairs, how, hdr_moved, auto = act
             nfp = (fn["fp_local"], fn["fp_hdr"], fn.get("fp_hdr2"))
             restamp(a, seg, path, fo, fn, pairs, how,
-                    lambda e: hdr_fresh(e, nfp) or (hdr_moved and e.get("fp_hdr2") is not None),
+                    lambda e: auto and (hdr_fresh(e, nfp) or (hdr_moved and e.get("fp_hdr2") is not None)),
                     by_site, by_func, out, lines)
     return out, skipped, lines
 
@@ -2953,12 +3009,14 @@ def carry_carves(a, by_site, by_func):
 
 
 def cmd_carry(a):
-    """Re-stamp results across renames and file-scope edits (`carry_renames`), with --header-carve
-    across layout-keeping header carves (`carry_carves`), or with --file-renames across src file
-    renames (`carry_file_renames`). Events keep their time, so knowledge filed after them still
-    makes them stale."""
-    if a.file_renames and (a.header_carve or a.func or a.files):
-        sys.exit("quality: carry --file-renames: not with --header-carve, --func or files")
+    """Re-stamp results across renames and file-scope edits (`carry_renames`; with --merged-from
+    across a TU merge), with --header-carve across layout-keeping header carves (`carry_carves`), or
+    with --file-renames across src file renames (`carry_file_renames`). Events keep their time, so
+    knowledge filed after them still makes them stale."""
+    if a.file_renames and (a.header_carve or a.func or a.files or a.merged_from):
+        sys.exit("quality: carry --file-renames: not with --header-carve, --merged-from, --func or files")
+    if a.merged_from and a.header_carve:
+        sys.exit("quality: carry --merged-from: not with --header-carve")
     events = load_events()
     by_site, by_func = index_events(events)
     out, skipped, lines = (carry_file_renames if a.file_renames else carry_carves if a.header_carve
@@ -3097,6 +3155,8 @@ def main(argv=None):
     c.add_argument("--dry-run", action="store_true", help="list what would be carried; write nothing")
     c.add_argument("--func", action="append", default=[], metavar="NAME",
                    help="only this function (REV's or HEAD's name; repeatable)")
+    c.add_argument("--merged-from", action="append", default=[], metavar="OLD.c",
+                   help="TU merge: a src file at REV whose functions now live in the one named file (repeatable)")
     c.add_argument("files", nargs="*", type=cli_path)
     c.set_defaults(fn=cmd_carry)
     c = s.add_parser("backfill-models")

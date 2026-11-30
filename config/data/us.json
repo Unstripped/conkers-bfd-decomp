@@ -3340,8 +3340,8 @@
         "section": ".rodata",
         "owner": {
           "sources": [
-            "src/game/game_20BDA0.c",
-            "src/done/game/game_20BDA0.c"
+            "src/game/game_20AE20.c",
+            "src/done/game/game_20AE20.c"
           ]
         }
       },

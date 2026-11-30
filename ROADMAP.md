@@ -231,10 +231,7 @@ count as unmatched.
 |game|`src/game/game_204310.c`|1|func_151D7000|
 |game|`src/game/game_204660.c`|1|func_151D7CD0|
 |game|`src/game/game_2062D0.c`|4|func_151D9014, func_151D9B8C, func_151DB5D0, func_151DBAA8|
-|game|`src/game/game_20AE20.c`|1|func_151DD970|
-|game|`src/game/game_20B0D0.c`|1|func_151DDC20|
-|game|`src/game/game_20BDA0.c`|4|func_151DE8F0 (stage 5), func_151DF574 (stage 4; needs a .bss carve of its function-local statics D_8008FF24..D_8008FF30), func_151E0424 (stage 4), func_151E1744 (stage 3)|
-|game|`src/game/game_20F9A0.c`|9|func_151E2834, func_151E3344, func_151E43DC, func_151E50C8, func_151E565C, func_151E5FF4, func_151E6C1C, func_151E7F60, func_151E81EC|
+|game|`src/game/game_20AE20.c`|14|func_151DD970 (stage 6 draft, relocation-equivalent with the TU .bss), func_151DDC20, func_151DE8F0 (stage 5), func_151DF574 (stage 4; needs a .bss carve of its function-local statics D_8008FF24..D_8008FF30), func_151E0424 (stage 4), func_151E1744 (stage 3), func_151E2834, func_151E3344, func_151E43DC, func_151E50C8 (stage 6, relocation-equivalent with the TU .bss), func_151E565C, func_151E5FF4, func_151E6C1C, func_151E81EC (stage 6, relocation-equivalent with the TU .bss)|
 |game|`src/game/game_215960.c`|7|func_151E89A0, func_151E966C, func_151EA15C, func_151EB06C (stage 6), func_151EC3E8 (stage 3), func_151EC648 (stage 4), func_151EE184|
 |game|`src/game/game_2D540.c`|1|func_150000B0|
 |game|`src/game/game_2DF70.c`|4|func_15000AD0, func_15001A08, func_15002248, func_150028BC|

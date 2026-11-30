@@ -195,3 +195,4 @@ record when extending the same claim.
 - [US animation-control records](us_animation_control_reconstruction.md): 82 bank-0F entries with typed routes, events, action phases and behavior instructions.
 
 - [Light nested switch tables](effects_light_jump_tables.md): both ROM-backed dispatch tables for `func_151604A0`.
+- [US game_20AE20 TU .bss](game_20ae20_bss.md): the merged TU's 51 objects defined in C and placed at `0x800E0A80`.

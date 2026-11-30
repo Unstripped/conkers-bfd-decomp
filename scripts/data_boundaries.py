@@ -46,9 +46,9 @@ def external_mappings(text: str, evidence: str) -> list[dict]:
     Reject unsupported named placements rather than silently losing a boundary.
     """
     text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
-    headers = re.findall(r'^\s*(\.(?:main_rodata|game_rodata|debugger_rodata|sdk)_\w+)\b',
+    headers = re.findall(r'^\s*(\.(?:main_rodata|game_rodata|game_bss|debugger_rodata|sdk)_\w+)\b',
                          text, re.M)
-    pattern = (r'(\.(?:main_rodata|game_rodata|debugger_rodata|sdk)_\w+)\s+'
+    pattern = (r'(\.(?:main_rodata|game_rodata|game_bss|debugger_rodata|sdk)_\w+)\s+'
                r'(0x[\dA-Fa-f]+)\s+\((INFO|NOLOAD)\)\s*:\s*'
                r'(?:SUBALIGN\(\d+\)\s*)?\{\s*([^{}]+?)\s*\}')
     result = []

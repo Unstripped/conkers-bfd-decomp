@@ -23,3 +23,11 @@ crosses an endpoint, and the exact 15,360-byte range has SHA-1
 `da1359939a8b8bdf465130b8e5289a335344d031`. Six members correlate with the
 debug beta, five strongly; beta evidence supports identity but is not the
 boundary proof.
+
+## 2026-11-29: one translation unit
+
+The controller range (`0x1DE8F0:0x1E24F0`) is part of one original translation unit, `0x1DD970:0x1E84B0`, now
+`src/game/game_20AE20.c`: three of its functions store with one shared `lui` into the TU's own
+`.bss`, the four inner boundaries have no 16-byte padding, and the `.rodata` of the former
+files interleaves. The call-graph boundaries recorded here did not hold; see
+[the single-TU evidence](game_20ae20_single_tu.md).

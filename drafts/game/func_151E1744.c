@@ -1,4 +1,4 @@
-// func_151E1744 (src/game/game_20BDA0.c): stage 3: full=442 text=433 reloc=12 shape=202 (unchanged; D3Z only fixed D_800E0B94 -> menuState so it compiles; target also uses D_800AB691 and D_8008FE54 symbols). 704 vs 720 insns, frame 224 vs 200. func_15042E3C pointer-param lever tested: no text change here. Prior notes: p s6 (target memory), D_800E0C00 address web s4, ra var t5, main-loop bnel vs slt+bnezl, const-3 multu hoist.
+// func_151E1744 (src/game/game_20AE20.c): stage 3: full=442 text=433 reloc=12 shape=202 (unchanged; D3Z only fixed D_800E0B94 -> menuState so it compiles; target also uses D_800AB691 and D_8008FE54 symbols). 704 vs 720 insns, frame 224 vs 200. func_15042E3C pointer-param lever tested: no text change here. Prior notes: p s6 (target memory), D_800E0C00 address web s4, ra var t5, main-loop bnel vs slt+bnezl, const-3 multu hoist.
 extern s8 D_8008FDC4;
 extern s8 D_800AB710[][12];
 typedef struct G20_1744Rgb {

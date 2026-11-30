@@ -8,4 +8,139 @@ void func_151DD9E4(void);
 #ifndef PROTO_SKIP_func_151DDB94
 s32 func_151DDB94(s32);
 #endif
+#ifndef PROTO_SKIP_func_151DDBA0
+void func_151DDBA0(void);
+#endif
+#ifndef PROTO_SKIP_func_151DE6CC
+void func_151DE6CC(void);
+#endif
+#ifndef PROTO_SKIP_func_151DE6D4
+void func_151DE6D4(void);
+#endif
+#ifndef PROTO_SKIP_func_151DE7D4
+void func_151DE7D4(void);
+#endif
+#ifndef PROTO_SKIP_func_151DE81C
+void func_151DE81C(void);
+#endif
+#ifndef PROTO_SKIP_func_151DE85C
+void func_151DE85C(void);
+#endif
+#ifndef PROTO_SKIP_func_151DE8E8
+void func_151DE8E8(void);
+#endif
+#ifndef PROTO_SKIP_func_151DF1BC
+void func_151DF1BC(void);
+#endif
+#ifndef PROTO_SKIP_func_151DFF38
+void func_151DFF38(void);
+#endif
+#ifndef PROTO_SKIP_func_151E09DC
+void func_151E09DC(void);
+#endif
+#ifndef PROTO_SKIP_func_151E0B70
+void func_151E0B70(void);
+#endif
+#ifndef PROTO_SKIP_func_151E1214
+void func_151E1214(void);
+#endif
+#ifndef PROTO_SKIP_func_151E2284
+void func_151E2284(void);
+#endif
+#ifndef PROTO_SKIP_func_151E22BC
+void func_151E22BC(void);
+#endif
+#ifndef PROTO_SKIP_func_151E2404
+void func_151E2404(void);
+#endif
+#ifndef PROTO_SKIP_func_151E24F0
+s32 func_151E24F0(s32 *);
+#endif
+#ifndef PROTO_SKIP_func_151E30C4
+void func_151E30C4(void);
+#endif
+#ifndef PROTO_SKIP_func_151E327C
+void func_151E327C(void);
+#endif
+#ifndef PROTO_SKIP_func_151E4264
+void func_151E4264(void);
+#endif
+#ifndef PROTO_SKIP_func_151E4314
+void func_151E4314(void);
+#endif
+#ifndef PROTO_SKIP_func_151E4BD8
+void func_151E4BD8(void);
+#endif
+#ifndef PROTO_SKIP_func_151E4DC4
+void func_151E4DC4(void);
+#endif
+#ifndef PROTO_SKIP_func_151E4DD8
+void func_151E4DD8(void);
+#endif
+#ifndef PROTO_SKIP_func_151E4E00
+void func_151E4E00(void);
+#endif
+#ifndef PROTO_SKIP_func_151E4E64
+void func_151E4E64(void);
+#endif
+#ifndef PROTO_SKIP_func_151E4EE8
+void func_151E4EE8(void);
+#endif
+#ifndef PROTO_SKIP_func_151E5034
+void func_151E5034(void);
+#endif
+#ifndef PROTO_SKIP_func_151E51EC
+void func_151E51EC(void);
+#endif
+#ifndef PROTO_SKIP_func_151E530C
+void func_151E530C(void);
+#endif
+#ifndef PROTO_SKIP_func_151E53E8
+void func_151E53E8(s32);
+#endif
+#ifndef PROTO_SKIP_func_151E557C
+void func_151E557C(void);
+#endif
+#ifndef PROTO_SKIP_func_151E55A8
+void func_151E55A8(void);
+#endif
+#ifndef PROTO_SKIP_func_151E562C
+void func_151E562C(void);
+#endif
+#ifndef PROTO_SKIP_func_151E564C
+s8 func_151E564C(void);
+#endif
+#ifndef PROTO_SKIP_func_151E5F64
+s32 func_151E5F64(s32);
+#endif
+#ifndef PROTO_SKIP_func_151E5FAC
+s8 func_151E5FAC(void);
+#endif
+#ifndef PROTO_SKIP_func_151E6964
+void func_151E6964(s32);
+#endif
+#ifndef PROTO_SKIP_func_151E6BFC
+void func_151E6BFC(void);
+#endif
+#ifndef PROTO_SKIP_func_151E7DC0
+void func_151E7DC0(void);
+#endif
+#ifndef PROTO_SKIP_func_151E7E9C
+void func_151E7E9C(void);
+#endif
+#ifndef PROTO_SKIP_func_151E7EF8
+void func_151E7EF8(void);
+#endif
+#ifndef PROTO_SKIP_func_151E7F60
+void func_151E7F60(s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_151E8214
+void func_151E8214(void);
+#endif
+#ifndef PROTO_SKIP_func_151E82B8
+void func_151E82B8(void);
+#endif
+#ifndef PROTO_SKIP_func_151E83E8
+void func_151E83E8(void);
+#endif
 #endif

@@ -84,3 +84,13 @@ bytes, twenty word relocations against `.text`, no alignment bytes. The mapping
 moves to `0x800AB994` with an exact 0x50 size assertion and a 0x50 payload-size
 symbol; `config/data/us.json` records the new start. `jtbl_800AB960` and
 `jtbl_800AB978` (func_151DE8F0) still precede it as GLOBAL_ASM data.
+
+## TU merge (2026-11-29b)
+
+game_20BDA0 is part of one original TU, now `src/game/game_20AE20.c`
+([single-TU evidence](../boundaries/game/families/game_20ae20_single_tu.md)). The merged object
+emits the same two tables and nothing else: `.game_rodata_20ae20` places
+`*game_20AE20.o(.rodata)` at `0x800AB994` with the same 0x50 size assertion and payload-size
+symbol, and `config/data/us.json` names the merged source. The TU's `.rodata` holds the former
+20F9A0's literals and tables too (`0x800AB570..0x800ABA8F`), so a newly matched function of the
+file that emits `.rodata` changes this extent and needs a `scripts/split_game_rodata.py` layout.
