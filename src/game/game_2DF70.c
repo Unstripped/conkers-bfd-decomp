@@ -49,27 +49,27 @@ typedef struct {
     s16 *p[3];
 } R5BVtxTri;
 
-extern s32 D_800D2C28[];
-extern u8 D_800D2C68;
-extern s32 D_800DBE38;
-extern s16 **D_800DBE3C;
-extern R5BBoundsXZ *D_800DBE40;
-extern s16 *D_800DBE44;
-extern s8 D_800DBE63;
-
 typedef struct {
     s16 min;
     s16 max;
 } D2G1BoundsY;
 
-void func_15001460(R5BCmd *arg0) {
-    s32 i;
-    s32 n;
-    s32 m;
-    s32 op;
-    s32 j;
-    s32 count;
-    u32 w;
+extern s32 D_800D2C28[];
+extern u8 D_800D2C68;
+extern s32 D_800DBE38;
+extern R5BVtxTri *D_800DBE3C;
+extern R5BBoundsXZ *D_800DBE40;
+extern D2G1BoundsY *D_800DBE44;
+extern u8 D_800DBE63;
+
+void func_15001460(R5BCmd *commands) {
+    s32 commandIndex;
+    s32 triangleCount;
+    s32 axis;
+    s32 opcode;
+    s32 decodedIndex;
+    s32 decodedCount;
+    u32 vertexAddress;
     s16 vtxCount;
     s32 slot;
     s16 *vtx[32];
@@ -78,98 +78,97 @@ void func_15001460(R5BCmd *arg0) {
     s16 min[3];
     s16 max[3];
 
-    if (arg0 == 0) {
+    if (commands == 0) {
         return;
     }
-    i = 0;
-    n = D_800DBE38;
-    if (*(s8 *)(arg0 + i) != -0x21) {
+    commandIndex = 0;
+    triangleCount = D_800DBE38;
+    if (*(s8 *)(commands + commandIndex) != -0x21) {
         do {
-            count = 0;
-            op = *(s8 *)(arg0 + i);
-            if ((op >> 4) == 1) {
-                tri[0].v[0] = ((arg0 + i)->w1 >> 25) & 0x1F;
-                tri[0].v[1] = ((arg0 + i)->w1 >> 20) & 0x1F;
-                tri[0].v[2] = ((arg0 + i)->w1 >> 15) & 0x1F;
-                tri[1].v[0] = ((arg0 + i)->w1 >> 10) & 0x1F;
-                tri[1].v[1] = ((arg0 + i)->w1 >> 5) & 0x1F;
-                tri[1].v[2] = (arg0 + i)->w1 & 0x1F;
-                tri[2].v[0] = ((arg0 + i)->w0 >> 10) & 0x1F;
-                tri[2].v[1] = ((arg0 + i)->w0 >> 5) & 0x1F;
-                tri[2].v[2] = (arg0 + i)->w0 & 0x1F;
-                tri[3].v[0] = ((arg0 + i)->w0 >> 23) & 0x1F;
-                tri[3].v[1] = ((arg0 + i)->w0 >> 18) & 0x1F;
-                tri[3].v[2] = (((arg0 + i)->w1 >> 30) & 3) | (((arg0 + i)->w0 >> 13) & 0x1C);
-                count = 4;
-            } else if (op == 6) {
-                tri[0].v[0] = ((arg0 + i)->w0 >> 17) & 0x1F;
-                tri[0].v[1] = ((arg0 + i)->w0 >> 9) & 0x1F;
-                tri[0].v[2] = ((arg0 + i)->w0 >> 1) & 0x1F;
-                tri[1].v[0] = ((arg0 + i)->w1 >> 17) & 0x1F;
-                tri[1].v[1] = ((arg0 + i)->w1 >> 9) & 0x1F;
-                tri[1].v[2] = ((arg0 + i)->w1 >> 1) & 0x1F;
-                count = 2;
-            } else if (op == 1) {
-                w = (arg0 + i)->w1;
-                if (((w >> 24) & 0xF) != 0) {
-                    w = D_800D2C28[(w >> 24) & 0xF] + w - (D_800D2C68 << 24);
+            decodedCount = 0;
+            opcode = *(s8 *)(commands + commandIndex);
+            if ((opcode >> 4) == 1) {
+                tri[0].v[0] = ((commands + commandIndex)->w1 >> 25) & 0x1F;
+                tri[0].v[1] = ((commands + commandIndex)->w1 >> 20) & 0x1F;
+                tri[0].v[2] = ((commands + commandIndex)->w1 >> 15) & 0x1F;
+                tri[1].v[0] = ((commands + commandIndex)->w1 >> 10) & 0x1F;
+                tri[1].v[1] = ((commands + commandIndex)->w1 >> 5) & 0x1F;
+                tri[1].v[2] = (commands + commandIndex)->w1 & 0x1F;
+                tri[2].v[0] = ((commands + commandIndex)->w0 >> 10) & 0x1F;
+                tri[2].v[1] = ((commands + commandIndex)->w0 >> 5) & 0x1F;
+                tri[2].v[2] = (commands + commandIndex)->w0 & 0x1F;
+                tri[3].v[0] = ((commands + commandIndex)->w0 >> 23) & 0x1F;
+                tri[3].v[1] = ((commands + commandIndex)->w0 >> 18) & 0x1F;
+                tri[3].v[2] = (((commands + commandIndex)->w1 >> 30) & 3) | (((commands + commandIndex)->w0 >> 13) & 0x1C);
+                decodedCount = 4;
+            } else if (opcode == 6) {
+                tri[0].v[0] = ((commands + commandIndex)->w0 >> 17) & 0x1F;
+                tri[0].v[1] = ((commands + commandIndex)->w0 >> 9) & 0x1F;
+                tri[0].v[2] = ((commands + commandIndex)->w0 >> 1) & 0x1F;
+                tri[1].v[0] = ((commands + commandIndex)->w1 >> 17) & 0x1F;
+                tri[1].v[1] = ((commands + commandIndex)->w1 >> 9) & 0x1F;
+                tri[1].v[2] = ((commands + commandIndex)->w1 >> 1) & 0x1F;
+                decodedCount = 2;
+            } else if (opcode == 1) {
+                vertexAddress = (commands + commandIndex)->w1;
+                if (((vertexAddress >> 24) & 0xF) != 0) {
+                    vertexAddress = D_800D2C28[(vertexAddress >> 24) & 0xF] + vertexAddress - (D_800D2C68 << 24);
                 }
-                vtxCount = ((s32)(arg0 + i)->w0 >> 12) & 0xFF;
-                op = (s16)(((s32)(arg0 + i)->w0 >> 1) & 0x7F);
-                op = (s16)(op - vtxCount);
-                for (slot = op; slot < vtxCount; slot++) {
-                    vtx[slot] = (s16 *)w;
-                    w += 0x10;
+                vtxCount = ((s32)(commands + commandIndex)->w0 >> 12) & 0xFF;
+                opcode = (s16)(((s32)(commands + commandIndex)->w0 >> 1) & 0x7F); // FAKE: opcode is reused for the vertex start index; a separate local gives fdiff 1
+                opcode = (s16)(opcode - vtxCount);
+                for (slot = opcode; slot < vtxCount; slot++) {
+                    vtx[slot] = (s16 *)vertexAddress;
+                    vertexAddress += 0x10;
                 }
             } else {
-                if (op == 5) {
+                if (opcode == 5) {
                     for (k = 0; k < 3; k++) {
-                        tri[0].v[k] = ((u8 *)(arg0 + i))[1 + k] >> 1;
+                        tri[0].v[k] = ((u8 *)(commands + commandIndex))[1 + k] >> 1;
                     }
-                    count = 1;
+                    decodedCount = 1;
                 }
             }
-            for (j = 0; j < count; j++) {
+            for (decodedIndex = 0; decodedIndex < decodedCount; decodedIndex++) {
                 if ((u32)vtx[0] >= 0x100001) {
-                    for (m = 0; m < 3; m++) {
-                        if (*(u8 *)&D_800DBE63 == 0) {
-                            min[m] = max[m] = vtx[tri[j].v[0]][m];
+                    for (axis = 0; axis < 3; axis++) {
+                        if (D_800DBE63 == 0) {
+                            min[axis] = max[axis] = vtx[tri[decodedIndex].v[0]][axis];
                             for (k = 1; k < 3; k++) {
-                                if (vtx[tri[j].v[k]][m] < min[m]) {
-                                    min[m] = vtx[tri[j].v[k]][m];
-                                } else if (max[m] < vtx[tri[j].v[k]][m]) {
-                                    max[m] = vtx[tri[j].v[k]][m];
+                                if (vtx[tri[decodedIndex].v[k]][axis] < min[axis]) {
+                                    min[axis] = vtx[tri[decodedIndex].v[k]][axis];
+                                } else if (max[axis] < vtx[tri[decodedIndex].v[k]][axis]) {
+                                    max[axis] = vtx[tri[decodedIndex].v[k]][axis];
                                 }
-                                if (vtx[tri[j].v[k]][m] < min[m]) {
-                                    min[m] = vtx[tri[j].v[k]][m];
-                                } else if (max[m] < vtx[tri[j].v[k]][m]) {
-                                    max[m] = vtx[tri[j].v[k]][m];
+                                if (vtx[tri[decodedIndex].v[k]][axis] < min[axis]) { // FAKE: the min/max test is written twice per vertex; one copy gives fdiff 1
+                                    min[axis] = vtx[tri[decodedIndex].v[k]][axis];
+                                } else if (max[axis] < vtx[tri[decodedIndex].v[k]][axis]) {
+                                    max[axis] = vtx[tri[decodedIndex].v[k]][axis];
                                 }
                             }
                         } else {
-                            min[m] = -0x8000;
-                            max[m] = 0x7FFF;
+                            min[axis] = -0x8000;
+                            max[axis] = 0x7FFF;
                         }
                     }
                 }
-                for (m = 0; m < 3; m++) {
-                    ((R5BVtxTri *)D_800DBE3C)[n].p[m] = vtx[tri[j].v[m]];
+                for (axis = 0; axis < 3; axis++) {
+                    D_800DBE3C[triangleCount].p[axis] = vtx[tri[decodedIndex].v[axis]];
                 }
-                D_800DBE40[n].minX = min[0];
-                D_800DBE40[n].maxX = max[0];
-                D_800DBE40[n].minZ = min[2];
-                D_800DBE40[n].maxZ = max[2];
-                ((D2G1BoundsY *)D_800DBE44)[n].min = min[1];
-                ((D2G1BoundsY *)D_800DBE44)[n].max = max[1];
-                n++;
+                D_800DBE40[triangleCount].minX = min[0];
+                D_800DBE40[triangleCount].maxX = max[0];
+                D_800DBE40[triangleCount].minZ = min[2];
+                D_800DBE40[triangleCount].maxZ = max[2];
+                D_800DBE44[triangleCount].min = min[1];
+                D_800DBE44[triangleCount].max = max[1];
+                triangleCount++;
             }
-            i++;
-        } while (*(s8 *)(arg0 + i) != -0x21);
+            commandIndex++;
+        } while (*(s8 *)(commands + commandIndex) != -0x21);
     }
-    D_800DBE38 = n;
+    D_800DBE38 = triangleCount;
 }
 extern s32 D_800B0DE4;
-extern s8 D_800DBE63;
 extern s32 currentLevel;
 extern s32 D_800DBE18[];
 extern s32 D_800DBE1C[3];
@@ -182,8 +181,8 @@ extern s32 D_80091C04[];
 s32 func_10003C40(s32, s32, s32, s32);
 
 void func_15001970(void) {
-    s32 temp_v0;
-    s32 sp18;
+    s32 buffer;
+    s32 size;
     s32 base;
 
     D_800B0DE4 = 0;
@@ -191,13 +190,13 @@ void func_15001970(void) {
     D_800DBE18[0] = 0;
     D_800DBE1C[0] = 0;
     D_800DBE20 = 0;
-    sp18 = D_80091C04[currentLevel];
+    size = D_80091C04[currentLevel];
     D_800DBE24 = 0;
-    temp_v0 = func_10003C40(sp18, 1, 0, 0);
-    D_800B0DC0[0] = temp_v0;
-    base = D_800B0DC0[0];
-    D_800B0DC8 = sp18 + base;
-    D_800B0DC4 = temp_v0;
+    buffer = func_10003C40(size, 1, 0, 0);
+    D_800B0DC0[0] = buffer;
+    base = D_800B0DC0[0]; // FAKE: base re-reads the global just stored from buffer; using buffer gives fdiff 1
+    D_800B0DC8 = size + base;
+    D_800B0DC4 = buffer;
 }
 extern s32 D_80000308;
 extern s32 D_800B0DCC;
@@ -250,25 +249,25 @@ void func_15001A08(void) {
 extern s32 D_800B0DCC;
 
 s16 *func_15001B10(void) {
-    s16 *temp_v0;
+    s16 *node;
 
     D_800B0DE0 = (s8 *)(((s32)D_800B0DE0 + 3) & ~3);
-    temp_v0 = (s16 *)D_800B0DE0;
+    node = (s16 *)D_800B0DE0;
     D_800B0DCC += 1;
-    *(s16 *)((u8 *)temp_v0 + 0xC) = 0;
-    *(s16 *)((u8 *)temp_v0 + 4) = 0;
+    *(s16 *)((u8 *)node + 0xC) = 0;
+    *(s16 *)((u8 *)node + 4) = 0;
     D_800B0DE0 += 0xE;
-    return temp_v0;
+    return node;
 }
-void func_15001B5C(u8 arg0) {
-    *D_800B0DE0 = arg0;
+void func_15001B5C(u8 value) {
+    *D_800B0DE0 = value;
     D_800B0DE0 += 1;
 }
-void func_15001B8C(u16 arg0) {
+void func_15001B8C(u16 word) {
     s32 value;
     u16 low;
 
-    value = arg0 & 0xFFFF;
+    value = word & 0xFFFF;
     *D_800B0DE0 = value >> 8;
     low = value;
     *(D_800B0DE0 + 1) = low;
@@ -283,72 +282,71 @@ extern void *D_800DBE08[];
 extern s32 D_800B0DD4;
 extern s16 D_800B0DD8;
 
-void func_15001BC8(s32 arg0, s16 *arg1, s16 *arg2) {
+void func_15001BC8(s32 index, s16 *outNodeCount, s16 *outLeafCount) {
     s16 *sp20;
-    s16 *temp_v0;
-    s16 *var_a0;
-    s32 var_v1;
-    void *temp_v0_2;
+    s16 *list;
+    s16 *cursor;
+    s32 i;
+    void *root;
 
-    func_1510F800(arg0);
+    func_1510F800(index);
     D_800B0DD8 = 0xA;
     D_800B0DD4 = 0x200;
-    temp_v0 = (s16 *)func_10003C40((D_800DBE4C + 1) << 1, 1, 0, 0);
-    var_v1 = 0;
-    temp_v0[0] = (s16)D_800DBE4C;
+    list = (s16 *)func_10003C40((D_800DBE4C + 1) << 1, 1, 0, 0);
+    i = 0;
+    list[0] = (s16)D_800DBE4C;
     if (D_800DBE4C > 0) {
-        var_a0 = temp_v0;
+        cursor = list;
         do {
-            var_a0[1] = (s16)var_v1;
-            var_v1 += 1;
-            var_a0 += 1;
-        } while (var_v1 < D_800DBE4C);
+            cursor[1] = (s16)i;
+            i += 1;
+            cursor += 1;
+        } while (i < D_800DBE4C);
     }
-    sp20 = temp_v0;
-    temp_v0_2 = func_15001DE0(0, 0, 0x8000, 0x8000, 0, temp_v0);
-    D_800DBE08[arg0] = temp_v0_2;
-    func_15002560(temp_v0_2, 0);
+    sp20 = list; // FAKE: sp20 is a pointer copy of list freed after the build; freeing list directly gives fdiff 1
+    root = func_15001DE0(0, 0, 0x8000, 0x8000, 0, list);
+    D_800DBE08[index] = root;
+    func_15002560(root, 0);
     func_10004074((s32)sp20);
-    if (arg1 != 0) {
-        *arg1 = (s16)D_800B0DCC;
+    if (outNodeCount != 0) {
+        *outNodeCount = (s16)D_800B0DCC;
     }
-    if (arg2 != 0) {
-        *arg2 = (s16)D_800B0DD0;
+    if (outLeafCount != 0) {
+        *outLeafCount = (s16)D_800B0DD0;
     }
 }
 s16 *func_15001B10(void);
 void func_15002008(s32, s32, s32, s32, s16 *);
 
-void func_15001CEC(s32 arg0) {
-    s16 *sp20;
-    s16 *temp_v0;
-    s16 *var_a0;
-    s32 var_v1;
+void func_15001CEC(s32 index) {
+    s16 *root;
+    s16 *list;
+    s16 *cursor;
+    s32 i;
 
-    func_1510F800(arg0);
-    temp_v0 = func_15001B10();
-    D_800DBE08[arg0] = temp_v0;
-    temp_v0[0] = -0x8000;
-    temp_v0[1] = 0x7FFF;
-    temp_v0[2] = 0;
-    ((u16 *)temp_v0)[3] = 0x8000;
-    temp_v0[4] = 0;
-    temp_v0[5] = 0;
-    temp_v0[6] = 0;
-    temp_v0 = (s16 *)func_10003C40((D_800DBE4C + 1) << 1, 1, 0, 0);
-    var_v1 = 0;
-    temp_v0[0] = (s16)D_800DBE4C;
+    func_1510F800(index);
+    root = func_15001B10();
+    D_800DBE08[index] = root;
+    root[0] = -0x8000;
+    root[1] = 0x7FFF;
+    root[2] = 0;
+    ((u16 *)root)[3] = 0x8000;
+    root[4] = 0;
+    root[5] = 0;
+    root[6] = 0;
+    list = (s16 *)func_10003C40((D_800DBE4C + 1) << 1, 1, 0, 0);
+    i = 0;
+    list[0] = (s16)D_800DBE4C;
     if (D_800DBE4C > 0) {
-        var_a0 = temp_v0;
+        cursor = list;
         do {
-            var_a0[1] = (s16)var_v1;
-            var_v1 += 1;
-            var_a0 += 1;
-        } while (var_v1 < D_800DBE4C);
+            cursor[1] = (s16)i;
+            i += 1;
+            cursor += 1;
+        } while (i < D_800DBE4C);
     }
-    sp20 = temp_v0;
-    func_15002008(-0x8000, 0x8000, -0x8000, 0x8000, temp_v0);
-    func_10004074((s32)sp20);
+    func_15002008(-0x8000, 0x8000, -0x8000, 0x8000, list);
+    func_10004074((s32)list);
 }
 s32 func_15002248(s32, s32, s32, s32, s32 *, s32 *, s16 *, s16 **); /* extern */
 
@@ -412,9 +410,8 @@ typedef struct Game76710CallArgs {
 
 s32 func_15049260(Game76710CallArgs);
 void func_150492CC(f32, f32, f32);
-extern s16 **D_800DBE3C;
 
-void func_15002008(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 *arg4) {
+void func_15002008(s32 left, s32 right, s32 top, s32 bottom, s16 *list) {
     s32 i;
     s32 count;
     s32 index;
@@ -425,16 +422,16 @@ void func_15002008(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 *arg4) {
     Vec3f tri[3];
 
     previous = -1;
-    count = (u16)arg4[0];
-    func_150492CC((f32)(arg1 - arg0), 32000.0f, (f32)(arg3 - arg2));
+    count = (u16)list[0];
+    func_150492CC((f32)(right - left), 32000.0f, (f32)(bottom - top));
     for (i = 1; i <= count; i++) {
-        index = (u16)arg4[i];
-        src = (s16 **)((u8 *)D_800DBE3C + index * 12);
+        index = (u16)list[i];
+        src = D_800DBE3C[index].p;
         for (j = 0; j < 3; j++) {
             if ((u32)src[j] > 0x80000000U) {
-                tri[j].x = src[j][0] - (arg0 + arg1) / 2;
+                tri[j].x = src[j][0] - (left + right) / 2;
                 tri[j].y = src[j][1];
-                tri[j].z = src[j][2] - (arg2 + arg3) / 2;
+                tri[j].z = src[j][2] - (top + bottom) / 2;
             } else {
                 tri[j].x = 0.0f;
                 tri[j].y = 0.0f;
@@ -457,7 +454,6 @@ void func_15002008(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 *arg4) {
 }
 
 extern s32 maxPlayerIndex;
-extern s16 *D_800DBE44;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15002248 CURRENT (3769) */
 s32 func_15002248(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
@@ -542,33 +538,33 @@ s32 func_15002248(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15002248 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_15002248.s")
-void func_15002560(void *arg0, void *arg1) {
-    s32 var_v0;
-    u8 *temp_s0;
-    u8 *var_s1;
+void func_15002560(void *node, void *next) {
+    s32 offset;
+    u8 *nextChild;
+    u8 *child;
 
     for (;;) {
-        if (arg0 == 0) {
+        if (node == 0) {
             break;
         }
-        if (*(s16 *)((u8 *)arg0 + 4) == 0) {
-            var_v0 = arg1 != 0 ? (u8 *)arg1 - (u8 *)arg0 : 0;
-            *(s16 *)((u8 *)arg0 + 4) = var_v0;
+        if (*(s16 *)((u8 *)node + 4) == 0) {
+            offset = next != 0 ? (u8 *)next - (u8 *)node : 0;
+            *(s16 *)((u8 *)node + 4) = offset;
         }
-        var_v0 = *(s16 *)((u8 *)arg0 + 0xC);
-        if (var_v0 == 0) {
+        offset = *(s16 *)((u8 *)node + 0xC);
+        if (offset == 0) {
             break;
         }
-        var_s1 = (u8 *)arg0 + var_v0;
-        if (*(s16 *)((u8 *)var_s1 + 4) != 0) {
+        child = (u8 *)node + offset;
+        if (*(s16 *)((u8 *)child + 4) != 0) {
             do {
-                temp_s0 = var_s1;
-                temp_s0 += *(s16 *)((u8 *)var_s1 + 4);
-                func_15002560(var_s1, temp_s0);
-                var_s1 = temp_s0;
-            } while (*(s16 *)((u8 *)temp_s0 + 4) != 0);
+                nextChild = child;
+                nextChild += *(s16 *)((u8 *)child + 4);
+                func_15002560(child, nextChild);
+                child = nextChild;
+            } while (*(s16 *)((u8 *)nextChild + 4) != 0);
         }
-        arg0 = var_s1;
+        node = child;
     }
 }
 extern s32 D_800BE5D0;
@@ -602,17 +598,17 @@ extern s32 D_800DBE18[];
 extern s32 D_800DBE1C[3];
 extern s32 D_800DBE4C;
 
-void func_150026C4(s32 arg0) {
+void func_150026C4(s32 slot) {
     D_800DBE38 = 0;
-    func_1510F800(arg0);
+    func_1510F800(slot);
 }
-void func_150026E8(s32 arg0) {
-    D_800DBE18[arg0] = D_800DBE38;
+void func_150026E8(s32 slot) {
+    D_800DBE18[slot] = D_800DBE38;
     D_800DBE4C = D_800DBE38;
     D_800B0DE4 += D_800DBE38;
 }
-void func_15002724(s32 arg0) {
-    D_800DBE38 += func_150027F8(arg0);
+void func_15002724(s32 commands) {
+    D_800DBE38 += func_150027F8(commands);
 }
 extern s32 D_800DBDD8[];
 extern s32 D_800DBDE8[];
@@ -630,28 +626,28 @@ void func_15002754(void) {
     func_1510F800(D_800DBE50);
     D_800DBE38 = 0;
 }
-s32 func_150027F8(ConkerGfx *arg0) {
-    s32 var_v0;
-    s32 ret;
-    s32 i;
+s32 func_150027F8(ConkerGfx *commands) {
+    s32 index;
+    s32 count;
+    s32 opcode;
 
-    if (arg0 == 0) {
+    if (commands == 0) {
         return 0;
     }
 
-    var_v0 = 0;
-    ret = 0;
-    for (i = *(s8 *)arg0; i != -0x21; i = *(s8 *)&arg0[var_v0]) {
-        if ((i >> 4) == 1) {
-            ret += 4;
-        } else if (i == 6) {
-            ret += 2;
-        } else if (i == 5) {
-            ret += 1;
+    index = 0;
+    count = 0;
+    for (opcode = *(s8 *)commands; opcode != -0x21; opcode = *(s8 *)&commands[index]) {
+        if ((opcode >> 4) == 1) {
+            count += 4;
+        } else if (opcode == 6) {
+            count += 2;
+        } else if (opcode == 5) {
+            count += 1;
         }
-        var_v0 += 1;
+        index += 1;
     }
-    return ret;
+    return count;
 }
 
 s32 func_15002878(void) {
@@ -675,8 +671,8 @@ s32 func_15002878(void) {
 extern u8 multiplayerActive;
 extern f32 D_800DBE64;
 
-void func_15002F40(s32 arg0) {
-    if ((arg0 == 0x32) || (arg0 == 0x33)) {
+void func_15002F40(s32 level) {
+    if ((level == 0x32) || (level == 0x33)) {
         D_800DBE64 = 150.0f;
         return;
     }
@@ -687,8 +683,8 @@ void func_15002F40(s32 arg0) {
     D_800DBE64 = 50.0f;
 }
 
-s32 func_15002FA0(s32 arg0) {
-    return arg0 ^ 0xF0F0F0F0;
+s32 func_15002FA0(s32 value) {
+    return value ^ 0xF0F0F0F0;
 }
 
 extern s32 activityCode;
