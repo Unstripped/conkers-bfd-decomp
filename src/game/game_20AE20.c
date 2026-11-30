@@ -57,7 +57,7 @@ u8 D_800E0B95;
 u8 D_800E0B96;
 u8 D_800E0B97;
 u8 D_800E0B98;
-s8 D_800E0B99;
+u8 D_800E0B99;
 s16 D_800E0B9A;
 u8 *D_800E0BA0[4];
 s8 D_800E0BB0;
@@ -111,7 +111,7 @@ extern s8 playerActorCount;
 extern s8 humanPlayerCount;
 extern s8 D_8008FDA4;
 extern s8 pauseRequested;
-extern s8 D_800D2E40;
+extern u8 D_800D2E40;
 
 void func_151DDBA0(void) {
     D_800D2E40 = 0;
@@ -1145,7 +1145,7 @@ void func_151E30C4(void) {
     D_8008FDBC = 0;
     D_8008FDA8 = -1;
     menuState = 0;
-    *(u8 *)&D_800E0B99 = 1;
+    D_800E0B99 = 1;
     playerActorCount = 1;
     humanPlayerCount = 1;
     D_8008FD94 = 1;
@@ -1158,7 +1158,7 @@ void func_151E30C4(void) {
     D_800D18A8 = 0;
     D_800E0BB1 = 1;
     func_151E7EF8();
-    *(u8 *)&D_800D2E40 = 1;
+    D_800D2E40 = 1;
     func_1501C730(6, nextLevel, func_1509CA50(sp28), 0, 1);
 }
 /* Call context: func_1501C730: unique active declaration in the allowed source */
@@ -1180,7 +1180,7 @@ void func_151E327C(void) {
     menuState = 0;
     D_800D2E40 = 0;
     func_1501C730(6, (s32) D_800BE3DF, (s32) D_800BE3E0, 0, 1);
-    *(u8 *)&D_800E0B99 = 1;
+    D_800E0B99 = 1;
     D_800E0BB1 = 1;
     func_151E7EF8();
 }
@@ -1780,7 +1780,7 @@ void func_151E81EC(void) {
 }
 
 s32 func_1517EFDC();                                /* extern */
-extern s8 D_800D2E43;
+extern u8 D_800D2E43;
 
 void func_151E8214(void) {
     if (menuState != 8) {
@@ -1795,7 +1795,7 @@ void func_151E8214(void) {
             D_8008FDA4 = 0;
             D_800E0A80 = -2;
             menuStateTimer = 0;
-            *(u8 *)&D_800D2E43 = 1;
+            D_800D2E43 = 1;
         }
     }
 }
