@@ -881,11 +881,13 @@ typedef struct {
     u8  pad2C[0x30];
     f32 unk5C;
 } struct168;
+/* Scene point record (0x34 bytes): position and sphere radius first. */
 typedef struct {
-    s16 unk0;
-    s16 pad2;
-    s16 unk4;
-    u8  unk6[0x2E];
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 radius;
+    u8  pad8[0x2C];
 } struct178;
 typedef struct {
     u8  pad0[0x48];

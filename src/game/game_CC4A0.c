@@ -201,17 +201,17 @@ void func_1509F47C(s32 firstSound, s32 lastSound, s32 volume, s32 objectIndex, s
 }
 
 s32 func_1509F4E8(s32 firstSound, s32 lastSound, s32 volume, s32 scenePointIndex, u32 nearDistance) {
-    u8 *point;
+    struct178 *point;
     s32 farDistance;
 
-    point = scenePointIndex * 0x34 + (u8 *)scenePointTable;
-    farDistance = *(s16 *)(point + 6);
+    point = (struct178 *)(scenePointIndex * sizeof(struct178) + (u8 *)scenePointTable);
+    farDistance = point->radius;
     if (nearDistance >= farDistance) {
         nearDistance = farDistance - 1;
     }
     return func_10010F88(func_1000F568(firstSound, ((lastSound - firstSound) + 1) & 0xFF), volume,
                    0, 0, 0,
-                   *(s16 *)point, *(s16 *)(point + 2), *(s16 *)(point + 4),
+                   point->x, point->y, point->z,
                    nearDistance, farDistance);
 }
 

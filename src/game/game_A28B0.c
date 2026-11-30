@@ -1274,8 +1274,8 @@ void func_15079228(void) {
     s32 angle;
 
     point = (struct178 *)((u8 *)scenePointTable + (((struct127 *)currentActor)->unk251 * sizeof(struct178)));
-    pointX = point->unk0;
-    pointZ = point->unk4;
+    pointX = point->x;
+    pointZ = point->z;
     rawAngle = yawFromXZDelta(((struct127 *)currentActor)->x_position - pointX, pointZ - ((struct127 *)currentActor)->z_position, 0);
     angle = rawAngle & 0xFFFF;
     if (rawAngle == 0) {
