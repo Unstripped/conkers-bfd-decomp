@@ -43,7 +43,7 @@ The first `tools/dk` call starts a persistent per-checkout container `conker-<ha
 | `diff.sh`, `diff_settings.py` | asm-differ per-function diff: `tools/dk ./diff.sh [-s main\|debugger\|game] FUNC` (game default) |
 | `tools/m2c.py` | starter C: `tools/dk python3 tools/m2c.py [-s SEG] FUNC` |
 | `tools/similar.py` | matched C functions resembling FUNC: `tools/dk python3 tools/similar.py [-s SEG] [-n N] [--min SCORE] FUNC...` |
-| `tools/objdiff.sh` | per-object compare of a `src` file vs `expected/`: `tools/objdiff.sh src/...c [FUNC]`; exit 0 OK, 3 TEXT OK (own data differs), 1 mismatch |
+| `tools/objdiff.sh` | per-object compare of a `src` file vs `expected/`: `tools/objdiff.sh src/...c [FUNC]`; exit 0 OK, 3 TEXT OK (own data differs), 1 mismatch; with FUNC a mismatch prints only FUNC's diff (`tools/asmdiff_func.py` adds objdump `--disassemble=FUNC` to asm-differ) |
 | `tools/fdiff.sh` | same compare for a private copy: `tools/fdiff.sh [--non-matching] [--reloc-ok] [--shadow DIR]... <copy.c> <src/...c> [FUNC]`, built into `build/.scratch/` with exactly make's steps |
 | `tools/merge_drafts.py` | `snapshot src/...c` before agents copy a file; `merge [--base REV] src/...c <copies...>` 3-way merges copies back |
 | `tools/merge_gate.sh` | host: `tools/merge_gate.sh [--commit MSG [--stage PATH]...] <copy-dir> <base> src/...c...` merges, then builds HEAD + those files in the gate worktree (`CONKER_GATE_DIR`, default `.scratch/gate`); prints `GATE_OK` (and `COMMITTED`) only when both gate lines print |
@@ -94,7 +94,7 @@ Query the IDO knowledge base throughout (mandatory): `python3 tools/quirks.py` s
 - libultra comes from `lib/ultralib` (2.0G `libultra_rom` and `libultra_d` for `make libs`/`profile-libs`, `game-libs`) and `lib/libultrare`; they link as archives and count as `lib`.
 - `while (cond) {}` compiles to a rotated loop with `beqzl`; the original often uses `do {} while (cond);`.
 - IDO gives every declared local a stack slot in declaration order; unused locals are often needed to reproduce frame sizes.
-- `objdiff.sh` exit 3 with `TEXT OK` is normal once C replaces a `GLOBAL_ASM` baseline (relocation order and splat absolute symbols differ); the gate lines are the gate; re-run `make expected` after a matching build.
+- `objdiff.sh` exit 3 with `TEXT OK` is normal once C replaces a `GLOBAL_ASM` baseline (relocation order and splat absolute symbols differ); the gate lines are the gate; re-run `make expected` after a matching build. `objdiff.py` (so `fdiff.sh --reloc-ok`) takes each HI16's addend from its LO16 in relocation-table order (`objdump -r`: IDO and gas emit each pair adjacently), never instruction order.
 - IDO uopt assigns registers by priority-based coloring (Chow & Hennessy): candidates compete across the whole procedure, so a change in one block can shift registers in another.
 
 ## Conventions
