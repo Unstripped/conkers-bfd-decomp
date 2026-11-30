@@ -19,6 +19,9 @@ void func_151A2B84(void *, s32, s32, s32, f32, void *);
 #ifndef PROTO_SKIP_func_151A2BD0
 void func_151A2BD0(s32, s16, s16, f32, f32, void *);
 #endif
+#ifndef PROTO_SKIP_func_151A2C24
+void func_151A2C24(s32, s32, s16, s16, f32, f32, f32, s32, f32, f32, f32, f32, s16, s16, s16, s16, s16, s16, s8, u8, s32, u8);
+#endif
 #ifndef PROTO_SKIP_func_151A2F0C
 void func_151A2F0C(struct Game1CE2F0EmitterOwner *);
 #endif
