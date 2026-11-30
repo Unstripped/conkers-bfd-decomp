@@ -12,27 +12,6 @@ extern s32 currentLevel;
 extern struct127 *currentActor;
 extern u8 currentActorIndex;
 
-/* Idle animation state kept in the actor's player data at +0x58. */
-typedef struct GameAC030AnimationState {
-    u8 mode;
-    u8 holdUpdates;
-    u16 timer;
-    u8 sequence;
-    u8 frame;
-    u8 appliedFlags;
-    u8 history[5];
-    u8 idlePhase;
-    u8 idlePickCount;
-    s16 delay;
-} GameAC030AnimationState;
-
-typedef struct GameAC030NestedState {
-    u8 pad0[0x58];
-    GameAC030AnimationState animation;
-} GameAC030NestedState;
-
-#define GAME_AC030_ANIMATION(actor) (&((GameAC030NestedState *)(actor)->playerData)->animation)
-
 void func_1507EB80(u8 *candidates, s32 *count, u8 sequence) {
     s32 length;
     u8 *slot;
@@ -151,10 +130,10 @@ void func_1507EEB8(u8 sequence, u8 *history) {
 }
 
 void func_1507EEF4(void) {
-    GameAC030AnimationState *state;
+    ActorIdleAnimation *state;
     s32 phase;
 
-    state = GAME_AC030_ANIMATION(currentActor);
+    state = &currentActor->playerData->animation;
     phase = state->idlePhase;
     if (phase == 0) {
         state->idlePhase = 1;
@@ -194,7 +173,7 @@ extern u8 D_800D18C0;
 extern u8 actors[];
 
 void func_1507EFD0(void) {
-    GameAC030AnimationState *state;
+    ActorIdleAnimation *state;
     u8 candidates[40];
     u8 output[40];
     s32 count;
@@ -205,7 +184,7 @@ void func_1507EFD0(void) {
     s32 found;
     s32 sequence;
 
-    state = GAME_AC030_ANIMATION(currentActor);
+    state = &currentActor->playerData->animation;
     count = 0;
     if (*((u8 *)currentActor + 0x13A) != 0) {
         if (*((u8 *)currentActor + 0x139) < 0x21) {
@@ -214,10 +193,10 @@ void func_1507EFD0(void) {
     } else if (D_800D18C0 & 2) {
         func_1507EB80(candidates, &count, 3);
         D_800D18C0 = 0;
-    } else if (GAME_AC030_ANIMATION(currentActor)->delay != 0 && // FAKE: re-read through playerData instead of state steers the load
+    } else if (currentActor->playerData->animation.delay != 0 && // FAKE: re-read through playerData instead of state steers the load
                currentActor->playerData->unk78 == 0) {
         if (state->timer >= 0x79) {
-            GAME_AC030_ANIMATION(currentActor)->delay = 0; // FAKE: re-read through playerData instead of state steers the load
+            currentActor->playerData->animation.delay = 0; // FAKE: re-read through playerData instead of state steers the load
             state->timer = 0;
             state->idlePhase = 0;
             sequence = 0xC;
@@ -297,11 +276,11 @@ void func_1507EFD0(void) {
 extern u8 *D_80086BA0[];
 
 s32 func_1507F454(void) {
-    GameAC030AnimationState *animation;
+    ActorIdleAnimation *animation;
     u8 sequence;
     s32 next;
 
-    animation = GAME_AC030_ANIMATION(currentActor);
+    animation = &currentActor->playerData->animation;
     sequence = animation->sequence;
     if (sequence == 0) {
         return 1;
@@ -383,7 +362,7 @@ void func_1507F640(void) {
     u8 sequence;
     u8 frame;
     GameFC2CFrame *entry;
-    GameAC030AnimationState *state;
+    ActorIdleAnimation *state;
     s32 anim;
     f32 speed;
     f32 blend;
@@ -399,7 +378,7 @@ void func_1507F640(void) {
     if (currentActorIndex >= playerActorCount) {
         return;
     }
-    state = GAME_AC030_ANIMATION(currentActor);
+    state = &currentActor->playerData->animation;
     state->mode = 1;
     if (currentActor->unk2F8 & 0x20) {
         return;
@@ -607,13 +586,13 @@ void func_1507FC2C(struct127 *actor) {
     u8 sequence_id;
     s32 flags;
     s32 applied_flags;
-    GameAC030AnimationState *state;
+    ActorIdleAnimation *state;
     s32 frame_index;
     f32 fade;
     struct197 *light;
     s32 changed;
 
-    state = GAME_AC030_ANIMATION(actor);
+    state = &actor->playerData->animation;
     if (state->sequence != 0) {
         sequence_id = state->sequence;
         frame_index = state->frame;
@@ -662,7 +641,7 @@ void func_1507FC2C(struct127 *actor) {
 extern s32 frameTicks;
 
 void func_1507FEA0(struct127 *actor) {
-    GameAC030AnimationState *anim;
+    ActorIdleAnimation *anim;
     u8 forcedSequenceTimer;
     u16 timer;
     s16 delay;
@@ -672,7 +651,7 @@ void func_1507FEA0(struct127 *actor) {
         return;
     }
     forcedSequenceTimer = *((u8 *)actor + 0x13A);
-    anim = GAME_AC030_ANIMATION(actor);
+    anim = &actor->playerData->animation;
     if (forcedSequenceTimer != 0) {
         *((u8 *)actor + 0x13A) = forcedSequenceTimer - 1;
     }
@@ -689,13 +668,13 @@ void func_1507FEA0(struct127 *actor) {
         anim->idlePhase = 0;
         anim->idlePickCount = 0;
     }
-    delay = ((GameAC030NestedState *)actor->playerData)->animation.delay; // FAKE: re-read through playerData instead of anim steers the load
+    delay = actor->playerData->animation.delay; // FAKE: re-read through playerData instead of anim steers the load
     if (delay != 0) {
         if (frameTicks < delay) {
-            ((GameAC030NestedState *)actor->playerData)->animation.delay = delay - frameTicks; // FAKE: re-read through playerData instead of anim steers the load
+            actor->playerData->animation.delay = delay - frameTicks; // FAKE: re-read through playerData instead of anim steers the load
         } else {
             func_1507FF94(actor);
-            ((GameAC030NestedState *)actor->playerData)->animation.delay = 0; // FAKE: re-read through playerData instead of anim steers the load
+            actor->playerData->animation.delay = 0; // FAKE: re-read through playerData instead of anim steers the load
         }
     }
     func_1507FC2C(actor);

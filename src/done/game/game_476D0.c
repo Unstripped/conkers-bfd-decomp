@@ -229,8 +229,8 @@ void func_1501A8C0(s32 viewIndex, s32 layout, s32 depthRange, s16 arg3) {
     } else {
         ratio = (f32)D_800BE638[0] / (f32)D_800BE650[0];
         aspect = renderViews[viewIndex].width / *(f32 *)renderViews[viewIndex].unknown08;
-        *(f32 *)renderViews[viewIndex].unknown14 = (renderViews[viewIndex].width / (f32)D_800BE638[0]) * (ratio / aspect);
-        *(f32 *)(renderViews[viewIndex].unknown14 + 4) = *(f32 *)renderViews[viewIndex].unknown08 / (f32)D_800BE650[0];
+        renderViews[viewIndex].relativeWidth = (renderViews[viewIndex].width / (f32)D_800BE638[0]) * (ratio / aspect);
+        renderViews[viewIndex].relativeHeight = *(f32 *)renderViews[viewIndex].unknown08 / (f32)D_800BE650[0];
     }
     half = depthRange >> 1;
     angle = renderViews[viewIndex].scale_x * 0.5f * D_800968EC;

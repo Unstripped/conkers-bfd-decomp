@@ -290,12 +290,12 @@ void func_15095B08(GameC2350Sprite *sprite, f32 screenX, f32 screenY, f32 depth,
     scaleY *= D_800380A4;
     if (perspective != 0) {
         view = (GameRenderView *)((u8 *)renderViews + (renderPlayerIndex * 0x180)); // FAKE: respelling of the renderViews index (the plain &renderViews[renderPlayerIndex] changes the load order and registers)
-        scaleX *= *(f32 *)(view->unknown14 + 8);
-        scaleY *= *(f32 *)(view->unknown14 + 0xC);
+        scaleX *= view->unknown1C;
+        scaleY *= view->unknown20;
     } else {
         view = (GameRenderView *)((u8 *)renderViews + (renderPlayerIndex * 0x180)); // FAKE: respelling of the renderViews index (the plain &renderViews[renderPlayerIndex] changes the load order and registers)
-        scaleX *= *(f32 *)view->unknown14;
-        scaleY *= *(f32 *)(view->unknown14 + 4);
+        scaleX *= view->relativeWidth;
+        scaleY *= view->relativeHeight;
     }
     texture = sprite->texture;
     inv = 1.0f / depth;

@@ -87,6 +87,20 @@ struct struct124 {
     } data;
 };
 
+/* Idle animation record of a player actor, at +0x58 of struct126. */
+typedef struct ActorIdleAnimation {
+    /* 0x00 */ u8  mode;          /* set to 1 each pass by func_1507F640; func_1507FEA0 resets the record when it is not 1 (or a scene plays) */
+    /* 0x01 */ u8  holdUpdates;   /* counted down one per update by func_1507F640, which returns while it is above 0; reloaded from GameFC2CFrame.next at its end */
+    /* 0x02 */ u16 timer;         /* func_1507FEA0 adds frameTicks (clamped below 0xFFFF); func_1507EFD0 compares it with the delay from func_1507F4C0 */
+    /* 0x04 */ u8  sequence;      /* idle sequence id picked by func_1507EFD0; indexes D_80086BA0[] */
+    /* 0x05 */ u8  frame;         /* step in D_80086BA0[sequence]; func_1507F454 advances it, a 0 entry ends the sequence */
+    /* 0x06 */ u8  appliedFlags;  /* GameFC2CFrame.flags last applied by func_1507FC2C (bit edge detection) */
+    /* 0x07 */ u8  history[5];    /* the last five picked sequences, newest first (func_1507EEB8 shifts, func_1507EC38 avoids them) */
+    /* 0x0C */ u8  idlePhase;     /* 0/1/2 idle phase, read by func_1507EEF4 and func_1507F4C0 (delay base 0xB4 / 0x3C / 0x1E ticks) */
+    /* 0x0D */ u8  idlePickCount; /* picks made in the current phase (func_1507EFD0 increments, func_1507EEF4 compares with 3 or 8..11) */
+    /* 0x0E */ s16 delay;         /* func_1507FEA0 counts it down by frameTicks, then calls func_1507FF94; func_1507EFD0 tests it and clears it */
+} ActorIdleAnimation;
+
 typedef struct {
     u8  pad0[0x8];
     u16 unk8;
@@ -125,10 +139,7 @@ typedef struct {
     s8  unk55;
     u8  pad56;
     u8  unk57;
-    u8  unk58;   // used
-    u8  unk59;   // used
-    u8  pad5A[0xC];
-    u16 unk66;
+    ActorIdleAnimation animation; /* 0x58 */
     u8  pad68[0x3];
     u8  unk6B;
     u8  pad6C[0x9];
