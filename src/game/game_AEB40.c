@@ -277,7 +277,25 @@ extern u8 D_800D9C10[];
 extern u8 *actorDescriptors;
 extern s32 maxPlayerIndex;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150825C0 CURRENT (1876) */
+
+typedef struct D5AScanActor {
+    s32 active;
+    u8 pad4[0x10];
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 pad20[0x107];
+    u8 id;
+    u8 pad128[0x204];
+} D5AScanActor;
+
+typedef struct D5AMaskView {
+    u8 pad0[0x208];
+    u16 mask;
+} D5AMaskView;
+
+#define D5AActors ((D5AScanActor *)&actors)
+
 s32 func_150825C0(s32 arg0, s32 arg1) {
     s32 objectOffset;
     s32 index;
@@ -286,13 +304,12 @@ s32 func_150825C0(s32 arg0, s32 arg1) {
     u8 allowed;
     u8 *matrix;
     f32 dx, dz, radius;
-    GameAEB40State *actor;
-    u32 end;
-    s32 count, x, offset, id;
+    s32 x, offset;
     s32 rejected;
     u16 *timer;
-    u16 remaining;
+    s32 remaining;
     s32 decrement;
+    s32 i;
     u8 *record;
 
     if (D_800D210C[arg0] != 0) {
@@ -308,14 +325,14 @@ s32 func_150825C0(s32 arg0, s32 arg1) {
         return 0;
     }
     timer = (u16 *)D_800D2110 + arg0;
-    remaining = *timer;
-    if (remaining != 0) {
+    if (*timer != 0) {
         decrement = frameSteps;
+        remaining = *timer;
         if (decrement >= remaining) {
             *timer = 0;
-            return 0;
+        } else {
+            *timer = remaining - decrement;
         }
-        *timer = remaining - decrement;
         return 0;
     }
     flags = record[1];
@@ -329,35 +346,26 @@ s32 func_150825C0(s32 arg0, s32 arg1) {
             } else {
                 radius = D_8009CC38;
             }
-            count = playerActorCount;
             rejected = 1;
-            actor = (GameAEB40State *)&actors;
-            if (count > 0) {
-scan_actor:
-                if (*(s32 *)actor == 0) {
-                    end = count * 0x32C + (u32)&actors;
-                    goto advance_actor;
+            for (i = 0; i < playerActorCount; i++) {
+                if (D5AActors[i].active == 0) {
+                    continue;
                 }
-                id = *(u8 *)((u32)actor + 0x127);
-                if (id == 0xFF) {
-                    end = count * 0x32C + (u32)&actors;
-                    goto advance_actor;
+                if (D5AActors[i].id == 0xFF) {
+                    continue;
                 }
-                if (((1U << (id & 31)) & *(u16 *)(D_800D2138 + 0x208)) &&
-                    (dx = actor->x - (f32)x,
-                     dz = actor->z - (f32)*(s16 *)(record + 0xA),
-                     (dx *= dx, dz *= dz, dx + dz <= radius))) {
-                    rejected = 0;
-                } else {
-                    end = count * 0x32C + (u32)&actors;
-advance_actor:
-                    actor = (GameAEB40State *)((u32)actor + 0x32C);
-                    if ((u32)actor < end) {
-                        goto scan_actor;
+                if ((1 << D5AActors[i].id) & ((D5AMaskView *)D_800D2138)->mask) {
+                    dx = D5AActors[i].x - (f32)x;
+                    dz = D5AActors[i].z - (f32)*(s16 *)(record + 0xA);
+                    dx *= dx;
+                    dz *= dz;
+                    if (dx + dz <= radius) {
+                        rejected = 0;
+                        break;
                     }
                 }
             }
-            if (rejected != 0) {
+            if (rejected) {
                 return 0;
             }
         }
@@ -365,16 +373,14 @@ advance_actor:
     if (flags & 8) {
         allowed = 1;
         index = 0;
-        objectOffset = 0;
         if (maxPlayerIndex >= 0) {
+            objectOffset = 0;
             matrix = D_800D9C10;
             do {
-                record = actorDescriptors + offset;
                 if (func_150A6360((void *)(objectOffset + renderViews), matrix,
-                        (f32)*(s16 *)(record + 6),
+                        (f32)*(s16 *)((record = actorDescriptors + offset) + 6),
                         (f32)(*(s16 *)(record + 8) + 150),
-                        (f32)*(s16 *)(record + 0xA),
-                        150.0f, 150.0f, D_8009CC3C) != 0) {
+                        (f32)*(s16 *)(record + 0xA), 150.0f, 150.0f, D_8009CC3C) != 0) {
                     allowed = 0;
                 }
                 index++;
@@ -388,8 +394,6 @@ advance_actor:
     }
     return func_15082A44(offset + actorDescriptors, arg0, 0, 0, 0);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150825C0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_AEB40/func_150825C0.s")
 s32 func_150825C0(s32, s32);
 
 extern u8 D_800D2100;
@@ -556,7 +560,7 @@ typedef struct {
 } GameAEB40EntryList;
 
 extern GameAEB40EntryList actionLists[];
-s32 func_15083AC8(s32, u8, u8, s32, s32, s32, s32, s32, f32);
+s32 func_15083AC8(s32, s32, s32, s32, s32, s32, s32, s32, f32);
 s32 func_15030AF4(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8 *, s32, s32, s32);
 
 s32 actorStartActionList(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
@@ -662,11 +666,11 @@ void func_150837D4(s32 arg0, s32 arg1, s32 arg2) {
 }
 void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
-void actorStartAnimation(u8 *, s32, s32, f32, f32, f32, s32);
+void actorStartAnimation(u8 *, u16, f32, f32, f32, f32, s32);
 extern u16 D_800C5A90[];
 extern void *modelDataTable[];
 
-s32 func_150838EC(u8 *arg0, u16 arg1, s32 arg2, s32 arg3) {
+s32 func_150838EC(u8 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     u8 index;
 
     index = arg0[4];
@@ -737,37 +741,34 @@ u8 *actorAllocateSlot(void);
 void func_150615DC(void *);
 void func_150837D4(s32, s32, s32);
 extern u8 D_800C35EA;
-extern s8 D_800C3638;
+extern u8 D_800C3638;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15083AC8 CURRENT (3475) */
-s32 func_15083AC8(s32 arg0, u8 arg1, u8 arg2, s32 arg3,
+s32 func_15083AC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     s32 arg4, s32 arg5, s32 arg6, s32 arg7, f32 arg8) {
-    s32 mode;
-    s32 index;
-    s32 restore;
-    u8 *actor;
-    u8 *cursor;
     u8 *parent;
-    u32 radius;
+    u8 *actor;
+    s32 mode;
+    s32 i;
+    s32 restore;
 
     parent = (u8 *)arg0;
     func_1503D774(arg2, 0);
     func_1503D660(arg2, 0);
     actor = actorAllocateSlot();
-    actor[0x3B] = 0xFF - (s32)(actor - (u8 *)&actors) / 0x32C;
+    actor[0x3B] = 0xFF - (actor - (u8 *)&actors) / 0x32C;
     actor[0xAB] = arg3;
-    *(s32 *)(actor + 0) = arg4;
+    *(s32 *)actor = arg4;
     func_150615DC(actor);
     actor[0x232] = 1;
     actor[0x1CA] = 1;
     actor[0x125] = 0xFF;
-    actor[0x65] = (s32)(parent - (u8 *)&actors) / 0x32C + 1;
+    actor[0x65] = (parent - (u8 *)&actors) / 0x32C + 1;
     *(s32 *)(actor + 0x5C) = arg1;
     actor[0x123] = 1;
     actor[4] = arg2;
     actor[0x66] = parent[0x66];
     actor[0x66] &= ~0x10;
-    actor[0x66] = actor[0x66];
+    actor[0x66] = actor[0x66]; // FAKE: keeps the target's second `sb` of the cleared flag byte
     actor[0x1DD] = parent[0x1DD];
     actor[0x1DE] = parent[0x1DE];
     actor[0x1DF] = parent[0x1DE];
@@ -790,44 +791,35 @@ s32 func_15083AC8(s32 arg0, u8 arg1, u8 arg2, s32 arg3,
     func_1503D774(arg2, 0);
     if (arg5 & 1) {
         *(u32 *)(actor + 0xF8) |= 0x4000;
-        radius = *(u16 *)(modelInfoTable[arg2] + 0xE);
-        *(f32 *)(actor + 0x270) = (f32)radius * *(f32 *)(actor + 0x14C);
+        *(f32 *)(actor + 0x270) = *(f32 *)(actor + 0x14C) * (f32)(u32)*(u16 *)(modelInfoTable[arg2] + 0xE);
     }
     mode = 0;
     if (arg5 & 2) {
         mode = 1;
     }
-    index = 0;
-    cursor = actor;
-    if (maxPlayerIndex >= 0) {
-        do {
-            *(void **)(cursor + 0x304) = func_1515D480(1);
-            index++;
-            cursor += 4;
-        } while (maxPlayerIndex >= index);
+    for (i = 0; i <= maxPlayerIndex; i++) {
+        ((void **)(actor + 0x304))[i] = func_1515D480(1);
     }
-    if (*(s32 *)(actor + index * 4 + 0x300) != 0) {
+    if (((s32 *)(actor + 0x300))[i] != 0) {
         actor[0x301] = 1;
     }
-    *(s32 *)(actor + 0x314) = func_1515D440();
+    *(void **)(actor + 0x314) = func_1515D440();
     if (D_800C35EA == 1) {
         restore = 1;
     } else {
         restore = 0;
     }
-    if (restore != 0) {
+    if (restore) {
         D_800C3638 = 0;
     }
     func_150839B8(actor, arg2, 0);
-    func_150837D4((s32)(actor - (u8 *)&actors) / 0x32C, arg2, 1);
-    func_150838EC(actor, arg7, mode, *(s32 *)&arg8);
-    if (restore != 0) {
+    func_150837D4((actor - (u8 *)&actors) / 0x32C, arg2, 1);
+    func_150838EC(actor, arg7, mode, arg8);
+    if (restore) {
         D_800C3638 = 1;
     }
     return (s32)actor;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15083AC8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_AEB40/func_15083AC8.s")
 extern u8 D_800D2100;
 
 s32 func_15083DA0(void) {
@@ -913,132 +905,106 @@ s32 func_15084000(s32 arg0) {
 }
 void func_10004074(s32);
 void func_10023A10(void *, void *, s32);
-extern u8 D_800C57A0[];
-extern u8 D_800CC0E8[];
+extern u16 D_800C57A0[];
 extern void *modelStreamBase[];
 extern u8 D_800D1F80[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15084044 CURRENT (1934) */
-s32 func_15084044(void *arg0, s32 arg1) {
-    s32 failed;
-    u8 *count;
-    s32 size;
-    s32 offset;
-    s32 model;
-    register s32 mode;
-    register s32 parent;
-    u8 *pair;
-    u8 *current;
-    void **shared;
-    register void *resource;
-    void *allocated;
-    register u8 *config;
+typedef struct D5AModelActor {
+    u8 pad0[0x65];
+    u8 parent;
+    u8 pad66[0xDE];
+    u8 *config;
+    u8 pad148[0x144];
+    s32 buffers[7][2];
+    u8 *models;
+    u8 pad2C8[0x64];
+} D5AModelActor;
 
-    parent = ((u8 *)arg0)[0x65];
-    pair = (u8 *)arg0 + arg1 * 8;
-    if (parent != 0) {
-        config = *(u8 **)(D_800CC0E8 + parent * 0x32C);
+s32 func_15084044(D5AModelActor *actor, s32 arg1) {
+    u8 *config;
+    s32 mode;
+    s32 model;
+    void **shared;
+    s32 i;
+    s32 failed;
+    s32 size;
+
+    if (actor->parent != 0) {
+        config = ((D5AModelActor *)&actors)[actor->parent - 1].config;
     } else {
-        config = *(u8 **)((u8 *)arg0 + 0x144);
+        config = actor->config;
     }
-    mode = 0;
-    model = ((GameAEB40State *)arg0)->field_2C4[arg1];
-    if (config != 0) {
+    model = actor->models[arg1];
+    if (config != NULL) {
         mode = config[0x10] & 3;
+    } else {
+        mode = 0;
     }
     if (model == 0) {
         mode = 2;
     }
-    resource = *(void **)(pair + 0x28C);
     shared = &modelStreamBase[model];
-    if ((resource != 0) && (*(void **)(pair + 0x290) != 0)) {
+    if (actor->buffers[arg1][0] != 0 && actor->buffers[arg1][1] != 0) {
         return 0;
     }
-    allocated = *shared;
-    if (allocated == 0) {
+    if (*shared == NULL) {
         return 0;
     }
     failed = 0;
     if (mode == 0) {
-        *(void **)(pair + 0x290) = allocated;
-        *(void **)(pair + 0x28C) = allocated;
-        count = &D_800D1F80[model];
-        *count += 2;
+        actor->buffers[arg1][0] = actor->buffers[arg1][1] = (s32)*shared;
+        D_800D1F80[model] += 2;
     } else if (mode == 1) {
-        if ((resource == 0) || (resource == allocated)) {
-            count = &D_800D1F80[model];
-            if (*count != 0) {
-                size = *(u16 *)(D_800C57A0 + model * 2) * 0x10;
-                allocated = func_10003C40(size, 1, 2, 2);
-                *(void **)(pair + 0x28C) = allocated;
-                if (allocated == 0) {
+        if (actor->buffers[arg1][0] == 0 || actor->buffers[arg1][0] == (s32)*shared) {
+            if (D_800D1F80[model] != 0) {
+                size = D_800C57A0[model] << 4;
+                actor->buffers[arg1][0] = (s32)func_10003C40(size, 1, 2, 2);
+                if (actor->buffers[arg1][0] == 0) {
                     failed = 1;
+                } else if (actor->buffers[arg1][0] != 0) {
+                    func_10023A10(*shared, (void *)actor->buffers[arg1][0], size);
                 } else {
-                    resource = *(void **)(pair + 0x28C);
-                    if (resource != 0) {
-                        func_10023A10(*shared, resource, size);
-                    } else {
-                        *(void **)(pair + 0x28C) = *shared;
-                    }
+                    actor->buffers[arg1][0] = (s32)*shared;
                 }
             } else {
-                *(void **)(pair + 0x290) = allocated;
-                *(void **)(pair + 0x28C) = allocated;
-                *count += 2;
+                actor->buffers[arg1][0] = actor->buffers[arg1][1] = (s32)*shared;
+                D_800D1F80[model] += 2;
             }
-            resource = *(void **)(pair + 0x28C);
         }
-        *(void **)(pair + 0x290) = resource;
-    } else {
-        offset = 0;
-        if (mode == 2) {
-            current = (u8 *)arg0 + arg1 * 8;
-loop:
-            allocated = *(void **)(current + 0x28C);
-            count = &D_800D1F80[model];
-            if ((allocated == 0) || (allocated == *shared) ||
-                ((offset == 4) && (*(void **)(pair + 0x28C) ==
-                                  *(void **)(pair + 0x290)))) {
-                if (*count != 0) {
-                    size = *(u16 *)(D_800C57A0 + model * 2) * 0x10;
-                    allocated = func_10003C40(size, 1, 2, 2);
-                    *(void **)(current + 0x28C) = allocated;
-                    if (allocated == 0) {
+        actor->buffers[arg1][1] = actor->buffers[arg1][0];
+    } else if (mode == 2) {
+        for (i = 0; i < 2; i++) {
+            if (actor->buffers[arg1][i] == 0 || actor->buffers[arg1][i] == (s32)*shared ||
+                (i == 1 && actor->buffers[arg1][0] == actor->buffers[arg1][1])) {
+                if (D_800D1F80[model] != 0) {
+                    size = D_800C57A0[model] << 4;
+                    actor->buffers[arg1][i] = (s32)func_10003C40(size, 1, 2, 2);
+                    if (actor->buffers[arg1][i] == 0) {
                         failed = 1;
-                        if (offset == 4) {
-                            resource = *(void **)(pair + 0x28C);
-                            if (resource != *shared) {
-                                func_10004074((s32)resource);
+                        if (i == 1) {
+                            if (actor->buffers[arg1][0] != (s32)*shared) {
+                                func_10004074(actor->buffers[arg1][0]);
                             } else {
-                                *count -= 1;
+                                D_800D1F80[model] -= 1;
                             }
-                            *(void **)(pair + 0x28C) = 0;
+                            actor->buffers[arg1][0] = 0;
                         }
-                        goto done;
+                        break;
                     }
-                    allocated = *(void **)(current + 0x28C);
-                    if (allocated != 0) {
-                        func_10023A10(*shared, allocated, size);
+                    if (actor->buffers[arg1][i] != 0) {
+                        func_10023A10(*shared, (void *)actor->buffers[arg1][i], size);
                     } else {
-                        *(void **)(current + 0x28C) = *shared;
+                        actor->buffers[arg1][i] = (s32)*shared;
                     }
                 } else {
-                    *(void **)(current + 0x28C) = *shared;
-                    *count += 1;
+                    actor->buffers[arg1][i] = (s32)*shared;
+                    D_800D1F80[model] += 1;
                 }
-            }
-            offset += 4;
-            current += 4;
-            if (offset != 8) {
-                goto loop;
             }
         }
     }
-done:
     return failed;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15084044 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_AEB40/func_15084044.s")
 void func_150843AC(GameAEB40State *, s32);
 
 void func_1508434C(GameAEB40State *arg0) {
