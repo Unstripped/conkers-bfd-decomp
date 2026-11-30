@@ -1,8 +1,8 @@
-// func_15020388 (src/game/game_49D30.c): stage 3: full=301 text=292 reloc=6 shape=188 (329 lines expected, got 355; frame 0x160 ok). Catmull-Rom arc-length table: args (idx,set) s32; sample-loop t=0.01f literals (E0/E4/E8 are 3 separate 0.01 pool entries: loop init, inverted entry test, step) -> needs 3 new literal pools in game_49D30 at 0x800969E0/E4/E8; separate coef arrays d,c,b,a declared in that order give 4 separate pointer IVs like target. Remaining: target keeps -2.5/-1.5/1.5/-0.5/0.5 consts hoisted only to the coef-loop preheader (inside if(interp==0)), mine hoists them to the outer loop preheader; len is memory-resident (sp D8) in spline arm; locals at 0x158/0x15C/0x10C/0xBC..0xD4 unknown
+// func_15020388 (src/game/game_49D30.c): stage 3: full=301 text=292 reloc=6 shape=188 (355 vs 329 lines; frame 0x160 ok). D4N: typed rewrite (trackSplines/D_800C35C8/D_800C3868) of the stored draft, same score. Diagnosis (uopt -l5): the 5 coefficient-loop FP constants (-2.5/-1.5/1.5/-0.5/0.5) get a live range over the WHOLE outer i-loop (nodes 3..21 minus the t-loop, split there and reloaded after it), so they take f20-f28 and len falls to f30; target colours them only from the spline-arm start (fs0 shared by len and 0.5 -> len dead in the arm, acc memory at 0xD8). Target frame: 0x15C/0x158 two words, points[4][3] 0x128, pos[2][3] 0x110, 0x10C word, d/c/b/a 0x100/0xF4/0xE8/0xDC, acc 0xD8, 7 words 0xD4..0xBC (fits 3+4 block-scoped dx/dy/dz(/d2) of the two arms), spills 0xB8..0x9C. Coefficient loop target: per k loads p0..p3 once, stores d=p1, a=0.5p3+((-0.5p0+1.5p1)+-1.5p2), c=0.5p2+(-0.5p0) (CSE of -0.5p0), b=-0.5p3+((p0+-2.5p1)+(p2+p2)). Next: find what stops the constants' range extending around the outer back edge; then frame order. Literals 0.01f x3 at 0x800969E0/E4/E8 (t init, entry test, step).
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-void func_15020388(s32 arg0, s32 arg1) {
+void func_15020388(s32 track, s32 set) {
     f32 acc;
     f32 d[3];
     f32 c[3];
@@ -18,15 +18,14 @@ void func_15020388(s32 arg0, s32 arg1) {
     s32 interp;
     u8 j;
 
-    if (((u16 *)D_800C35C8[arg1])[arg0] >= 2) {
-        *((u8 *)D_800C3A50[arg1] + (arg0 << 6) + 0x3C) = 0xFF;
+    if (D_800C35C8[set][track] >= 2) {
+        trackSplines[set][track].cachedKey = 0xFF;
         len = 0.0f;
         j = 0;
-        for (i = 0; i < ((u16 *)D_800C35C8[arg1])[arg0] - 1; i++) {
-            interp = *(u16 *)(*(u8 **)(D_800C3868 + arg1 * 0x78 + arg0 * 4) + i * 8 + 6);
-            func_1501FFE8(points, *(void **)(D_800C3868 + arg1 * 0x78 + arg0 * 4), i,
-                          ((u16 *)D_800C35C8[arg1])[arg0]);
-            (*(f32 **)((u8 *)D_800C3A50[arg1] + (arg0 << 6) + 4))[i] = len;
+        for (i = 0; i < D_800C35C8[set][track] - 1; i++) {
+            interp = D_800C3868[set][track][i].flags;
+            func_1501FFE8(points, D_800C3868[set][track], i, D_800C35C8[set][track]);
+            trackSplines[set][track].keyTimes[i] = len;
             if (interp == 0) {
                 acc = len;
                 t = 0.01f;
@@ -63,8 +62,8 @@ void func_15020388(s32 arg0, s32 arg1) {
                 len += sqrtf(dz * dz + (dx * dx + dy * dy));
             }
         }
-        (*(f32 **)((u8 *)D_800C3A50[arg1] + (arg0 << 6) + 4))[i] = len;
-        *(f32 *)((u8 *)D_800C3A50[arg1] + (arg0 << 6)) = len;
-        *((u8 *)D_800C3A50[arg1] + (arg0 << 6) + 0x3C) = 0xFF;
+        trackSplines[set][track].keyTimes[i] = len;
+        trackSplines[set][track].duration = len;
+        trackSplines[set][track].cachedKey = 0xFF;
     }
 }

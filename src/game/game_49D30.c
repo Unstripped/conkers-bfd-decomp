@@ -775,19 +775,21 @@ extern u8 D_800C3C90;
 extern s32 D_800C3C94;
 extern void *cameras;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1501E81C CURRENT (1278) */
+void func_150235DC(s32);
+
 void func_1501E81C(s32 arg0, s32 arg1) {
     Game49D30TransitionView *view;
-    u8 event;
-    s32 code;
-    s32 previousMode;
-    u8 mode;
 
     view = cameras;
     if (D_800C35EA[arg1] != 0) {
-        event = (&D_800C35E8)[arg1];
-        code = arg0 != 0 ? 0xF : 0x10;
-        func_15169040((s32)&event, (u8)code);
+        {
+            u8 event[1];
+            s32 code;
+
+            event[0] = (&D_800C35E8)[arg1];
+            code = arg0 != 0 ? 0xF : 0x10;
+            func_15169040((s32)event, code);
+        }
         D_800C35B8[arg1] = -0x64;
         D_800C35B0[arg1] = D_800C3C8E;
         func_1501D258(currentLevel, (&D_800C35E8)[arg1]);
@@ -805,9 +807,12 @@ void func_1501E81C(s32 arg0, s32 arg1) {
         D_800C3650 = 0.0f;
         func_1510B32C(0, view->field19C, view->field1A0, 1.0f);
         if (D_800C35C2 != 0) {
+            s32 previousMode;
+            s32 mode;
+
             D_800C35EA[arg1] = 2;
             mode = D_800C35C3;
-            if (mode == 0x25) {
+            if (D_800C35C3 == 0x25) {
                 previousMode = currentLevel;
                 currentLevel = 0x25;
                 mode = 0x25;
@@ -818,18 +823,16 @@ void func_1501E81C(s32 arg0, s32 arg1) {
             if (D_800C35C3 == 0x25) {
                 currentLevel = previousMode;
             }
-        } else {
-            if (D_800C3C8B != 0) {
-                func_1517EE40(0, 0, 0, 0x1E, 0, 0);
-            }
-            D_8008FD84 = 0;
-            D_800C3670 = 0;
-            D_800C3671 = 0;
+            return;
         }
+        if (D_800C3C8B != 0) {
+            func_1517EE40(0, 0, 0, 0x1E, 0, 0);
+        }
+        D_8008FD84 = 0;
+        D_800C3670 = 0;
+        D_800C3671 = 0;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1501E81C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_1501E81C.s")
 typedef struct {
     s16 field_0;
     s16 field_2;
@@ -850,37 +853,36 @@ typedef struct Game49D30Event {
     f32 field20, field24, field28;
 } Game49D30Event;
 
-extern Game49D30Event D_800C3600[1];
+extern Game49D30Event D_800C3600;
 extern f32 D_800969C4, D_800969C8;
-void func_1512D560(void *, s32, s32);
+void func_1512D560();
 void func_150228E4(s32);
 void func_150227BC(s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1501EA18 CURRENT (1270) */
 void func_1501EA18(s32 arg0) {
     u8 *cursor;
     u8 *owner;
+    s32 i;
 
-    cursor = (u8 *)D_800C3600;
     owner = cameras;
-    ((Game49D30Event *)cursor)->field0 = 1;
-    ((Game49D30Event *)cursor)->field4 = arg0;
-    ((Game49D30Event *)cursor)->position[0] = *(f32 *)(owner + 0x2F8);
-    ((Game49D30Event *)cursor)->position[1] = *(f32 *)(owner + 0x2FC);
-    ((Game49D30Event *)cursor)->field20 = 0.0f;
-    ((Game49D30Event *)cursor)->position[2] = *(f32 *)(owner + 0x300);
-    ((Game49D30Event *)cursor)->field24 = *(f32 *)(owner + 0x388);
-    ((Game49D30Event *)cursor)->field28 = *(f32 *)(owner + 0x37C);
+    D_800C3600.field0 = 1;
+    D_800C3600.field4 = arg0;
+    D_800C3600.position[0] = *(f32 *)(owner + 0x2F8);
+    D_800C3600.position[1] = *(f32 *)(owner + 0x2FC);
+    D_800C3600.position[2] = *(f32 *)(owner + 0x300);
+    D_800C3600.field20 = 0.0f;
+    D_800C3600.field24 = *(f32 *)(owner + 0x388);
+    D_800C3600.field28 = *(f32 *)(owner + 0x37C);
     if ((u8)D_800C3671 == 0) {
-        func_1512D560(owner, 7, (s32)cursor);
-        if (D_800969C4 != D_800C3674) {
-            ((Game49D30Event *)cursor)->fieldC = D_800C3674;
-            func_1512D560(owner, 8, (s32)cursor);
+        func_1512D560(owner, 7, &D_800C3600);
+        if (D_800C3674 != D_800969C4) {
+            D_800C3600.fieldC = D_800C3674;
+            func_1512D560(owner, 8, &D_800C3600);
         }
-        if (D_800969C8 != D_800C3678) {
-            ((Game49D30Event *)cursor)->fieldC = D_800C3678;
-            ((Game49D30Event *)cursor)->field10 = D_800C367C;
-            func_1512D560(owner, 0xA, (s32)cursor);
+        if (D_800C3678 != D_800969C8) {
+            D_800C3600.fieldC = D_800C3678;
+            D_800C3600.field10 = D_800C367C;
+            func_1512D560(owner, 0xA, &D_800C3600);
         }
     }
     if ((D_800C35C2 == 0) && ((u8)D_800C3671 == 0)) {
@@ -894,15 +896,14 @@ void func_1501EA18(s32 arg0) {
         func_150228E4(arg0);
     }
     func_150227BC(arg0);
-    cursor = actors;
-    do {
+    for (i = 0; i < 25; i++) {
+        cursor = ((u8 (*)[0x32C])actors)[i];
         if ((*(s32 *)cursor != 0) && (func_150229E4(cursor) != 0)) {
             *(s8 *)(cursor + 0xA4) = 0;
             *(f32 *)(cursor + 0xB8) = 0.0f;
             *(f32 *)(cursor + 0xC4) = 0.0f;
         }
-        cursor += 0x32C;
-    } while (cursor != &D_800D121C);
+    }
     if (D_800C35C2 == 0) {
         D_800C3A58 = 2;
         D_800C3663 = 0;
@@ -912,8 +913,6 @@ void func_1501EA18(s32 arg0) {
         D_800C358C.field_4 = D_800C3598[2];
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1501EA18 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_1501EA18.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_1501EC38.s")
 void func_15020878(s32, s32, s32);
