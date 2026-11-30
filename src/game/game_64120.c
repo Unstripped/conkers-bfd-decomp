@@ -552,8 +552,9 @@ typedef struct D3SActorMatrices {
 
 #define D3S_ACTOR_MATRICES ((D3SActorMatrices *)&D_800CC4A4)
 
-s32 actorJointPointWithinAngle(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4,
-                   f32 arg5, f32 *arg6, f32 arg7, s32 arg8, s32 arg9) {
+s32 actorJointPointWithinAngle(s32 actorIndex, s32 originJoint, s32 facingJoint, f32 pointX,
+                               f32 pointY, f32 pointZ, f32 *output, f32 maxAngle, s32 ignoreAngle,
+                               s32 forwardAxis) {
     f32 *first;
     f32 *second;
     f32 delta[3];
@@ -563,22 +564,20 @@ s32 actorJointPointWithinAngle(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4,
     f32 z;
     f32 angle;
     f32 elevation;
-    s32 pad1; // FAKE: frame
-    s32 pad2; // FAKE: frame
-    s32 pad3; // FAKE: frame
+    s32 pad[3];
 
-    if (arg8 != 0) {
-        arg6[0] = arg3;
-        arg6[1] = arg4;
-        arg6[2] = arg5;
+    if (ignoreAngle != 0) {
+        output[0] = pointX;
+        output[1] = pointY;
+        output[2] = pointZ;
         return 1;
     }
-    first = D3S_ACTOR_MATRICES[arg0].matrices[arg1];
-    if (D3S_ACTOR_MATRICES[arg0].matrices == NULL) {
+    first = D3S_ACTOR_MATRICES[actorIndex].matrices[originJoint];
+    if (D3S_ACTOR_MATRICES[actorIndex].matrices == NULL) {
         return 0;
     }
-    do { // FAKE: block boundary keeps the record/index values out of the call block (a0-a2 stay colourable)
-        second = D3S_ACTOR_MATRICES[arg0].matrices[arg2];
+    do { // FAKE: ends the uopt block after the w-column stores so the 20-load cut (Q0556) does not split x from the call (x keeps f0, pointX f14)
+        second = D3S_ACTOR_MATRICES[actorIndex].matrices[facingJoint];
         second[11] = 0.0f;
         second[7] = 0.0f;
         second[3] = 0.0f;
@@ -591,17 +590,17 @@ s32 actorJointPointWithinAngle(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4,
     basis[0] = first[4];
     basis[1] = first[5];
     basis[2] = first[6];
-    delta[0] = arg3 - first[12];
-    delta[1] = arg4 - first[13];
-    delta[2] = arg5 - first[14];
+    delta[0] = pointX - first[12];
+    delta[1] = pointY - first[13];
+    delta[2] = pointZ - first[14];
     x = delta[0] * second[0] + delta[1] * second[1] + delta[2] * second[2];
     y = delta[0] * second[4] + delta[1] * second[5] + delta[2] * second[6];
     z = delta[0] * second[8] + delta[1] * second[9] + delta[2] * second[10];
-    func_15038468(&angle, &elevation, x, y, z, arg9);
-    if ((angle < arg7) && (-arg7 < angle)) {
-        arg6[0] = arg3;
-        arg6[1] = arg4;
-        arg6[2] = arg5;
+    func_15038468(&angle, &elevation, x, y, z, forwardAxis);
+    if ((angle < maxAngle) && (-maxAngle < angle)) {
+        output[0] = pointX;
+        output[1] = pointY;
+        output[2] = pointZ;
         return 1;
     }
     return 0;
