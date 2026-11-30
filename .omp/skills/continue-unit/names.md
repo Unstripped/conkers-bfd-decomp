@@ -59,7 +59,7 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
 5. Check carry's skip lines: `not a pure rename` on functions whose bodies only changed by renames
    means a carry gap (fix `tools/quality.py`, e.g. renamed callees), not a re-review; a union carve's
    moved sites are real re-reviews (one ledger-only worker). After the carries, `quality.py rank`: a window
-   that edits a FAKE line stales its automatic rungs; `sweep --record --unit U` the file of every
+   that edits a FAKE line stales its automatic rungs; `sweep <file> --record --unit U --func F` every
    `next=plain|remove` function.
 6. A renamed data global (`D_` → name) gets its linker definition from its symbol-file line: both links read both
    `config/symbols/<profile>.txt` and `game-<profile>.txt` and `PROVIDE` every referenced named data entry
