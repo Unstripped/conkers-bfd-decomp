@@ -62,17 +62,15 @@ typedef struct D2B2FxSub {
 } D2B2FxSub;
 
 typedef struct D2B2FxRing {
-    u8 a;
-    u8 b;
-    s16 c;
-    u8 d;
+    u8 flags;
+    u8 updateIndex;
+    s16 lifetime;
+    u8 typeIndex;
     u8 pad5[11];
 } D2B2FxRing;
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
-void *func_1513D594(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, s32, s32, u8, s32, u8, s32);
-s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
 s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
 void collisionHitFromState(Game71820Hit *, void *);
 s32 func_1505D024(void *, s32, u16, s32);
@@ -161,19 +159,21 @@ void func_150FCFD4(u8 *arg0, u8 arg1, s32 arg2) {
     if (spawned != NULL) {
         spawned = (D2B2FxSub *)((u8 *)spawned + 0x110);
         func_10022EC0(spawned, &sub, 0x5C);
-        ring.a = 2;
-        ring.b = 2;
-        ring.c = 0x12C;
-        ring.d = 6;
-        center[0] = pos.x;
-        center[1] = pos.y;
-        center[2] = pos.z;
-        spawned->unk24 = func_1516284C((u8 *)&ring, center, 0xFF, 0, 0, 0xFF, 0, 0, 0x17, arg1, arg2);
         {
-            typedef s32 D2B2FxBarrierA; // FAKE: as1 barrier before the onGround test
+            s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
+
+            ring.flags = 2;
+            ring.updateIndex = 2;
+            ring.lifetime = 0x12C;
+            ring.typeIndex = 6;
+            center[0] = pos.x;
+            center[1] = pos.y;
+            center[2] = pos.z;
+            spawned->unk24 = func_1516284C(&ring.flags, center, 0xFF, 0, 0, 0xFF, 0, 0, 0x17, arg1, arg2);
+        }
         if (onGround != 0) {
-            {
-                typedef s32 D2B2FxBarrierB; // FAKE: as1 barrier at the start of the onGround arm
+            void *func_1513D594(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, s32, s32, u8, s32, u8, s32);
+
             glow.field0 = 3;
             glow.field1 = 0;
             glow.field2 = 0x3103;
@@ -204,8 +204,6 @@ void func_150FCFD4(u8 *arg0, u8 arg1, s32 arg2) {
             glow.field54 = 1;
             glow.field56 = 0xFF;
             spawned->companion = func_1513D594((s32)&glow, (s32)&defaultVertexColors, 0, 0, 0, 0, 0, 50.0f, 50.0f, 0, (s32)&hit.points[0], 0, 0, 0, 0, arg1, arg2);
-            }
-        }
         }
     }
 }

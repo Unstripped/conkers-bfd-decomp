@@ -27,6 +27,9 @@ struct Game1B5CC0Command *func_15188D00(struct Game1B5CC0Command *, s32, s16);
 #ifndef PROTO_SKIP_func_15188E48
 void func_15188E48(u8 *);
 #endif
+#ifndef PROTO_SKIP_func_15188F84
+void func_15188F84(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_151895A4
 void func_151895A4(u8 *);
 #endif

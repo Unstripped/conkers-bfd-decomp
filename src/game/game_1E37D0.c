@@ -82,7 +82,7 @@ void func_151B6320(void *arg0, u8 arg1, s32 arg2) {
     }
 }
 typedef struct Game1B6420Record {
-    f32 position[3];
+    Vec3f position;
     f32 countdown;
     u8 intensity;
     u8 pad11[3];
@@ -102,15 +102,15 @@ typedef struct Game1B6420Actor {
     s8 head;
     s8 tail;
     u8 pad2F[0x25];
-    s32 output[3];
-    u8 pad60[0x34];
+    Vec3f output;
+    u8 pad60[0x24];
+    void *buffers[4];
     Game1B6420Record *records;
 } Game1B6420Actor;
 
 extern f32 frameDelta;
 
 s32 func_151B6420(Game1B6420Actor *actor) {
-    typedef struct { s32 words[3]; } Copy3;
     Game1B6420Record *records;
     Game1B6420Record *record;
     s32 index;
@@ -161,11 +161,11 @@ s32 func_151B6420(Game1B6420Actor *actor) {
         } while (index != actor->tail);
     }
     if (actor->count > 0) {
-        *(Copy3 *)actor->output = *(Copy3 *)records[actor->head].position;
+        actor->output = records[actor->head].position;
     } else {
-        *(f32 *)&actor->output[0] = 0.0f;
-        *(f32 *)&actor->output[1] = 0.0f;
-        *(f32 *)&actor->output[2] = 0.0f;
+        actor->output.x = 0.0f;
+        actor->output.y = 0.0f;
+        actor->output.z = 0.0f;
     }
     return 1;
 }
@@ -279,7 +279,7 @@ s32 func_151B65D4(u8 *arg0) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1E37D0/func_151B65D4.s")
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void func_151D5D60(void **, s16, s32, void **, u8 *);
 s32 func_15144B34(s32);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
@@ -310,7 +310,7 @@ Gfx *func_151B6928(Game1B6420Actor *arg0, Gfx *arg1, s16 arg2) {
     s32 nextAlpha;
 
     if (arg0->count >= 2) {
-        func_151D5D60((u8 *)arg0 + 0x84, arg2, (arg0->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+        func_151D5D60(arg0->buffers, arg2, (arg0->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
             records = arg0->records;
             camera = (Vec3f *)func_15144B34(arg2);
@@ -337,11 +337,11 @@ Gfx *func_151B6928(Game1B6420Actor *arg0, Gfx *arg1, s16 arg2) {
                 if (index < 0) {
                     index = arg0->capacity - 1;
                 }
-                cur = *(Vec3f *)records[previous].position;
+                cur = records[previous].position;
                 curAlpha = records[previous].intensity;
                 curTexture = records[previous].texture;
             }
-            next = *(Vec3f *)records[index].position;
+            next = records[index].position;
             nextAlpha = records[index].intensity;
             nextTexture = records[index].texture;
             delta.x = cur.x - next.x;
@@ -439,7 +439,7 @@ Gfx *func_151B6928(Game1B6420Actor *arg0, Gfx *arg1, s16 arg2) {
                 }
                 if (previous != arg0->head) {
                     cur = next;
-                    next = *(Vec3f *)records[index].position;
+                    next = records[index].position;
                     nextAlpha = records[index].intensity;
                     nextTexture = records[index].texture;
                 }
@@ -587,7 +587,8 @@ typedef struct Game1E37D0RingObject {
     s8 count;
     s8 tail;
     s8 head;
-    u8 pad2F[0x65];
+    u8 pad2F[0x55];
+    void *buffers[4];
     Game1E37D0RingEntry *entries;
     Game1E37D0RingState *state;
 } Game1E37D0RingObject;
@@ -915,7 +916,7 @@ Gfx *func_151B7C38(Game1E37D0RingObject *arg0, Gfx *arg1, s16 arg2) {
         return arg1;
     }
     entries = arg0->entries;
-    func_151D5D60((u8 *)arg0 + 0x84, arg2, (arg0->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+    func_151D5D60(arg0->buffers, arg2, (arg0->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
     if (vtx == NULL) {
         return arg1;
     }

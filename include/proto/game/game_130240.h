@@ -7,6 +7,6 @@
 s32 func_15102D90(void *);
 #endif
 #ifndef PROTO_SKIP_func_15103254
-void func_15103254(s32, s32, f32, Vec3f *, s32, s32, s32);
+void func_15103254(s16, u8, f32, Vec3f *, u8, u8, s32);
 #endif
 #endif

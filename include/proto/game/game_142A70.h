@@ -11,4 +11,7 @@ void func_15115E0C(void *, void *);
 #ifndef PROTO_SKIP_func_15115EDC
 void func_15115EDC(void *, void *);
 #endif
+#ifndef PROTO_SKIP_func_15115F68
+void func_15115F68(void *);
+#endif
 #endif

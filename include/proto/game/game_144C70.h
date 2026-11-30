@@ -4,6 +4,9 @@
 #include "types.h"
 struct Game144C70EventState;
 struct Game144C70MotionState;
+#ifndef PROTO_SKIP_func_151177C0
+void func_151177C0(void *);
+#endif
 #ifndef PROTO_SKIP_func_151179BC
 void func_151179BC(void *);
 #endif
@@ -27,6 +30,9 @@ void func_15118F24(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_151193AC
 void func_151193AC(void *, void *);
+#endif
+#ifndef PROTO_SKIP_func_151193F4
+void func_151193F4(void *);
 #endif
 #ifndef PROTO_SKIP_func_151194D4
 void func_151194D4(void *, void *, s32, s32);

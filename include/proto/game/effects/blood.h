@@ -51,6 +51,9 @@ s32 func_15134CEC(void *);
 #ifndef PROTO_SKIP_func_15134DAC
 void *func_15134DAC(void *, s32);
 #endif
+#ifndef PROTO_SKIP_func_15134E48
+void func_15134E48(void *);
+#endif
 #ifndef PROTO_SKIP_func_151352EC
 void func_151352EC(void *);
 #endif

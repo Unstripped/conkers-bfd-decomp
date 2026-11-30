@@ -3,6 +3,9 @@
 #define PROTO_GAME_GAME_1D4E00_H
 #include "types.h"
 struct Game1D4E00Beam;
+#ifndef PROTO_SKIP_func_151A7950
+void *func_151A7950(u8 *, s32, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_151A8560
 void func_151A8560(s32);
 #endif

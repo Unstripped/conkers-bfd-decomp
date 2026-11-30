@@ -191,11 +191,11 @@ typedef struct Game130240Descriptor {
     u8 pad67[9];
 } Game130240Descriptor;
 
-void *func_15130374(s32, u8, s32, u8, s32);
+void *func_15130374(void *, u8, s32, u8, s32);
 extern s32 D_80088BD0[];
 
-void func_15103254(s32 arg0, s32 arg1, f32 arg2, Vec3f *arg3,
-                   s32 arg4, s32 arg5, s32 arg6) {
+void func_15103254(s16 arg0, u8 arg1, f32 arg2, Vec3f *arg3,
+                   u8 arg4, u8 arg5, s32 arg6) {
     s32 index;
     Game130240Descriptor descriptor;
     s32 second;
@@ -206,7 +206,7 @@ void func_15103254(s32 arg0, s32 arg1, f32 arg2, Vec3f *arg3,
     descriptor.field8 = 0x2203;
     descriptor.flags = 0x200005;
     descriptor.field4 = 0x20000;
-    descriptor.fieldA = (s16)arg0 + 1;
+    descriptor.fieldA = arg0 + 1;
     descriptor.fieldC = 0;
     descriptor.field10 = 0;
     descriptor.color14[0] = 0xFF;
@@ -216,7 +216,7 @@ void func_15103254(s32 arg0, s32 arg1, f32 arg2, Vec3f *arg3,
     descriptor.color18[0] = 0xFF;
     descriptor.color18[1] = 0xFF;
     descriptor.color18[2] = 0xFF;
-    descriptor.color18[3] = ((u8 *)&arg1)[3];
+    descriptor.color18[3] = arg1;
     descriptor.alpha = 0xFF;
     descriptor.field2C = arg2;
     descriptor.field28 = arg2;
@@ -233,11 +233,7 @@ void func_15103254(s32 arg0, s32 arg1, f32 arg2, Vec3f *arg3,
     descriptor.field54 = 0.0f;
     descriptor.field24 = 1.0f;
     first = (randomU32() & 1) ? 0x40 : 0;
-    if (randomU32() & 1) {
-        second = 0x80;
-    } else {
-        second = 0;
-    }
+    second = (randomU32() & 1) ? 0x80 : 0;
     descriptor.field58 = second | 1 | first | 0x8000 | 0x4000 | 0x200 | 0x40000 | 0x800000;
     descriptor.field60 = 6;
     descriptor.field61 = 8;
@@ -245,6 +241,6 @@ void func_15103254(s32 arg0, s32 arg1, f32 arg2, Vec3f *arg3,
     descriptor.field63 = -1;
     descriptor.field64 = -1;
     descriptor.field65 = 0;
-    descriptor.field66 = ((u8 *)&arg4)[3];
-    func_15130374((s32)&descriptor, 1, 0, ((u8 *)&arg5)[3], arg6);
+    descriptor.field66 = arg4;
+    func_15130374(&descriptor, 1, 0, arg5, arg6);
 }
