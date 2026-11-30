@@ -1,5 +1,5 @@
-// func_15110CFC (src/game/game_13D350.c): stage 3: full=508 text=513 reloc=2 shape=221; frame now 0x170 (matches) but 663 vs 666 insns. Centre sums written per switch case + default (after-switch form gives frame 0x168 and colours 3 coords); for-increments 'row += tileH, rowIdx++' / 'col += tileW, colIdx++'; flush gSPVertex w1 = vtx + first * 16 (int form, not CSE'd with the Vtx pointer); tc = (s32)(((f32)tileH + 0.5f) * 32.0f) into u16 (trunc+andi), tileH first. Remaining = regalloc: mine colours vcur (sp15C, adjsave 81) into s6 and shift (arg20) never gets ra; target keeps vcur in memory, s3=lastKind s4=16 s5=unext s6=rows s7=quads fp=incr ra=shift (reloaded after each call); count t1 vs t4. Own rodata 20000.0f = D_800A2F20.
-typedef struct D3CEntry {
+// func_15110CFC (src/game/game_13D350.c): stage 4: full=572 text=566 reloc=2 shape=264 (D4J; was stage 3 full=508): frame 0x170, callee-saved set s0-s8/ra/f20-f30 and 650 insns now match. Fix: inner-loop latch 'u = unext;' (target 'bnez at; or a0,s5,zero') instead of 'u += tileW * 8', and 'unext = u + tileW * 8;' added to the default case after the centre sums (target default: addu s5,a0,tileW8); shift->ra and incr->fp now as target. Remaining regalloc: target s5=unext s6=rows s7=quads, vcur uncolored (a1 piece in dispatch+cases); mine (adjsave) lastKind 117.7, 16 107, vcur 81.4 (s5), quads 78.6 (s6), rows udiv 75 (s7), incr 71.4, shift 71.4; unext split/uncolored (needsplit after the 9 s-regs went). Spill temps: target 0x98 mode/0x9C tileH*8/0xA0 tileW*8, mine 0x9C/0x94/0x90. Tried no-change: for-init vcur, vcur = vcur - tileH*8; default unext before sums 573. Own rodata 20000.0f = D_800A2F20 (fdiff: nonzero object alignment bytes = own .rodata).
+typedef struct D4JEntry {
     u16 width;
     u16 height;
     s16 h4;
@@ -8,24 +8,24 @@ typedef struct D3CEntry {
     s16 hA;
     s16 hC;
     s16 hE;
-} D3CEntry;
-typedef struct D3CQuad {
+} D4JEntry;
+typedef struct D4JQuad {
     s32 tex;
     s32 kind;
-} D3CQuad;
-typedef struct D3CBytes2 {
+} D4JQuad;
+typedef struct D4JBytes2 {
     u8 v[2];
-} D3CBytes2;
-typedef struct D3CHalves2 {
+} D4JBytes2;
+typedef struct D4JHalves2 {
     s16 v[2];
-} D3CHalves2;
+} D4JHalves2;
 
-typedef struct D3CVtx {
+typedef struct D4JVtx {
     s16 ob[3];
     u16 flag;
     s16 tc[2];
     u8 cn[4];
-} D3CVtx;
+} D4JVtx;
 extern u8 D_800DBEAB;
 extern u8 D_800DBEAC;
 extern u8 D_1673;
@@ -35,9 +35,9 @@ s32 func_1510D0EC(s32, s32 *, s32, s32);
 
 Game13D350Command *func_15110CFC(Game13D350Command *arg0, s32 *vtxp, s32 texBase, s32 arg3, s32 arg4, u32 width,
                                  u32 height, u32 tileW, u32 tileH, f32 x, f32 y, f32 z, u8 mode, f32 *mtx,
-                                 s32 visible, s32 *countp, s32 *firstp, D3CQuad *quads, s32 *lastKindp,
-                                 D3CBytes2 *incr, D3CBytes2 *shift, D3CHalves2 *palOffset, D3CBytes2 *tlutCount,
-                                 D3CBytes2 *tile, s32 idx) {
+                                 s32 visible, s32 *countp, s32 *firstp, D4JQuad *quads, s32 *lastKindp,
+                                 D4JBytes2 *incr, D4JBytes2 *shift, D4JHalves2 *palOffset, D4JBytes2 *tlutCount,
+                                 D4JBytes2 *tile, s32 idx) {
     s32 vtx;
     u32 row;
     u32 col;
@@ -76,10 +76,10 @@ Game13D350Command *func_15110CFC(Game13D350Command *arg0, s32 *vtxp, s32 texBase
     s32 stepU;
     s32 count;
     s32 first;
-    D3CVtx *v;
+    D4JVtx *v;
     u16 tcU;
     u16 tcV;
-    D3CQuad *quad;
+    D4JQuad *quad;
 
     x *= 8.0f;
     y *= 8.0f;
@@ -180,6 +180,7 @@ Game13D350Command *func_15110CFC(Game13D350Command *arg0, s32 *vtxp, s32 texBase
                 cx = (x0 + x1) >> 1;
                 cy = (y0 + y1) >> 1;
                 cz = (z0 + z1) >> 1;
+                unext = u + tileW * 8;
                 break;
             }
             if (func_150A6210(mtx, cx, cy, cz, (s32)(tileW * 8), (s32)(tileH * 8), 20000.0f) != 0) {
@@ -194,7 +195,7 @@ Game13D350Command *func_15110CFC(Game13D350Command *arg0, s32 *vtxp, s32 texBase
                     if (D_800DBEAB == 0 || rowIdx < visible) {
                         tcV = (s32)(((f32)tileH + 0.5f) * 32.0f);
                         tcU = (s32)(((f32)tileW + 0.5f) * 32.0f);
-                        v = (D3CVtx *)vtx + first + count;
+                        v = (D4JVtx *)vtx + first + count;
                         if (mode == 0x79 && (col == 0 || col == width - tileW)) {
                             x0 -= 3;
                             x3 -= 3;
@@ -257,7 +258,7 @@ Game13D350Command *func_15110CFC(Game13D350Command *arg0, s32 *vtxp, s32 texBase
                     }
                 }
             }
-            u += tileW * 8;
+            u = unext;
         }
         vcur -= tileH * 8;
     }
