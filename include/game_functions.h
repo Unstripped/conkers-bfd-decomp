@@ -6,6 +6,7 @@
 #include "game_vec.h"
 #include "game_collision.h"
 #include "game_actor.h"
+#include "game_light.h"
 
 struct Game15D730CopyBlock;
 struct Game13AAE0ValueList;

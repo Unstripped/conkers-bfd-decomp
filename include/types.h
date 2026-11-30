@@ -318,8 +318,8 @@ struct struct127 {
     f32 unk48;
     /* 0x4C */  f32 animation_speed;
     u32 pad50;
-    u32 pad54;
-    u32 pad58;
+    f32 unk54;  // f32: func_150341BC scales it into a command value
+    s32 unk58;
     s32 unk5C;  // used
     s32 unk60;
     s8  unk64;
@@ -365,7 +365,7 @@ struct struct127 {
     u8  unkA9;
     u8  unkAA;
     u8  unkAB;
-    u8  padAC;
+    u8  unkAC;
     /* 0xAD */  u8  in_water;
     u8  unkAE;
     u8  padAF;
@@ -377,7 +377,7 @@ struct struct127 {
     u32 padBC;
     /* 0xC0 */  f32 target_speed;
     f32 unkC4;
-    u32 padC8;
+    f32 unkC8;
     s16 unkCC;
     s16 unkCE;
     u8  unkD0;

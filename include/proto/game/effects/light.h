@@ -2,15 +2,15 @@
 #ifndef PROTO_GAME_EFFECTS_LIGHT_H
 #define PROTO_GAME_EFFECTS_LIGHT_H
 #include "types.h"
-struct GameLightDescriptor;
+#include "game_light.h"
 struct Light237;
 struct LightEffectActor;
 struct LightEntry;
 #ifndef PROTO_SKIP_lightEffectCreate
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516037C
-void *func_1516037C(struct GameLightDescriptor *, s32, s32, u8, s32);
+void *func_1516037C(GameLightDescriptor *, s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151603FC
 void func_151603FC(void *);
@@ -133,7 +133,7 @@ s32 func_15162510(struct Light237 *);
 void *func_15162740(s32, u8, u8, u8, s16, s8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516284C
-s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
+s32 func_1516284C(GameLightDescriptor *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516295C
 void *func_1516295C(s32, u8, u8, u8, s16, s8, s8, s8, s8, s8, s32, u8, s32);
@@ -154,7 +154,7 @@ void *func_15162FAC(s32, u8, u8, u8, s16, s8, u8, s32);
 s32 func_151630F4(void *);
 #endif
 #ifndef PROTO_SKIP_func_15163414
-s32 func_15163414(u8 *, f32 *, f32 *, f32 *, s8, u8, u8, u8, u8, u8, u8, u8, s32, u8, s32);
+s32 func_15163414(GameLightDescriptor *, f32 *, f32 *, f32 *, s8, u8, u8, u8, u8, u8, u8, u8, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15163504
 s32 func_15163504(void *);

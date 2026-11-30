@@ -13,13 +13,6 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-typedef struct GameLightDescriptor {
-    s8 flags;
-    s8 updateIndex;
-    s16 lifetime;
-    u8 typeIndex;
-} GameLightDescriptor;
-
 void *func_1516037C(GameLightDescriptor *, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800A6AE4;
@@ -46,7 +39,7 @@ typedef struct LightCallData {
 
 void *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
-s32 lightEffectCreate(u8 *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg4,
+s32 lightEffectCreate(GameLightDescriptor *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg4,
                   s32 arg5, s32 arg6, s32 arg7, s32 payloadSize, s32 arg9, s32 arg10) {
     void *result;
     void *allocated;
@@ -55,7 +48,7 @@ s32 lightEffectCreate(u8 *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg
     allocated = func_1515D5F8(position[0], position[1], position[2], arg2, arg3, arg4,
                               arg5, (u8)arg6, (u8)arg7, 0);
     if (allocated != 0) {
-        result = func_1516037C((GameLightDescriptor *)descriptor, (s32)allocated,
+        result = func_1516037C(descriptor, (s32)allocated,
                                payloadSize, (u8)arg9, arg10);
         if (result != 0) {
             *(u8 *)((u8 *)result + 0xE) |= 2;
@@ -259,7 +252,6 @@ void func_15160954(f32 *value, f32 *maxValue, f32 *speed, f32 *delay,
     }
 }
 typedef struct LightHeader2 { s32 unk0; s32 unk4; s32 unk8; } Header2;
-typedef struct LightHeader { s8 unk0; s8 unk1; s16 unk2; s8 unk4; u8 pad5; } Header;
 
 struct225 *func_15160A58(struct127 *owner, u8 arg1, void *offset, u8 flags, s16 lifetime, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 unusedA, s32 unusedB, s8 argB, s32 extraSize, u8 argD, u8 argE, s32 argF) {
     typedef struct {
@@ -277,7 +269,7 @@ struct225 *func_15160A58(struct127 *owner, u8 arg1, void *offset, u8 flags, s16 
     typedef struct {
         Header2 h2;
         Copy tmp;
-        Header h;
+        GameLightDescriptor h;
     } Stk;
     struct225 *effect;
     Stk s;
@@ -286,10 +278,10 @@ struct225 *func_15160A58(struct127 *owner, u8 arg1, void *offset, u8 flags, s16 
         return 0;
     }
 
-    s.h.unk0 = flags;
-    s.h.unk1 = 5;
-    s.h.unk2 = lifetime;
-    s.h.unk4 = 0x10;
+    s.h.flags = flags;
+    s.h.updateIndex = 5;
+    s.h.lifetime = lifetime;
+    s.h.typeIndex = 0x10;
 
     s.tmp.unk0 = owner;
     s.tmp.unk4 = owner->unique_id;
@@ -300,7 +292,7 @@ struct225 *func_15160A58(struct127 *owner, u8 arg1, void *offset, u8 flags, s16 
     s.h2.unk8 = 0;
     s.tmp.unk14 = argB;
     s.tmp.unk15 = argD;
-    effect = (struct225 *)lightEffectCreate((u8 *)&s.h, (s32 *)&s.h2, arg5, arg6, arg7, arg8, 0xFF, 0, extraSize + sizeof(s.tmp), argE, argF);
+    effect = (struct225 *)lightEffectCreate(&s.h, (s32 *)&s.h2, arg5, arg6, arg7, arg8, 0xFF, 0, extraSize + sizeof(s.tmp), argE, argF);
     if (effect != 0) {
         func_10022EC0(&effect->unk18, &s.tmp, sizeof(s.tmp));
     }
@@ -363,7 +355,7 @@ typedef struct Light60CDCPayload {
     u8 pad26[2];
 } Light60CDCPayload;
 
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 func_15160CDC(void *owner, u8 arg1, void *vector, void *otherVector, f32 scale,
                   u8 flags, s16 lifetime, s32 arg7, s32 arg8, s32 arg9,
@@ -392,7 +384,7 @@ s32 func_15160CDC(void *owner, u8 arg1, void *vector, void *otherVector, f32 sca
     position[0] = 0;
     position[1] = 0;
     position[2] = 0;
-    result = lightEffectCreate((u8 *)&descriptor, position, arg7, arg8, arg9,
+    result = lightEffectCreate(&descriptor, position, arg7, arg8, arg9,
                            arg10, 0xFF, 0, 0x28, arg14, arg15);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 0x28);
@@ -719,7 +711,7 @@ s32 func_151619A0(s32 payloadWord, s16 lifetime, u8 arg2, s32 arg3) {
     position[0] = 0;
     position[1] = 0;
     position[2] = 0;
-    result = lightEffectCreate((u8 *)&descriptor, position, 0xFF, 0xFF, 0xFF, 0xFF,
+    result = lightEffectCreate(&descriptor, position, 0xFF, 0xFF, 0xFF, 0xFF,
                            0xFF, 0, 4, arg2, arg3);
     if (result != 0) {
         func_10022EC0((void *)(result + 0x18), &payload, 4);
@@ -796,7 +788,7 @@ s32 func_15161E24(LightEffectActor *actor, u8 payloadByte, u8 flags, s16 lifetim
     position[0] = (s32)actor->position[0];
     position[1] = (s32)actor->position[1];
     position[2] = (s32)actor->position[2];
-    result = lightEffectCreate((u8 *)&descriptor, position, arg4, arg5, arg6, arg7,
+    result = lightEffectCreate(&descriptor, position, arg4, arg5, arg6, arg7,
                           0xFF, 0, 8, (u8)arg8, arg9);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 8);
@@ -981,7 +973,7 @@ void *func_15162740(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s16 lifeti
 }
 extern f32 D_800A6AFC;
 
-s32 func_1516284C(u8 *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg4,
+s32 func_1516284C(GameLightDescriptor *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg4,
                    u8 arg5, u8 arg6, s32 extraSize, u8 tableIndex, u8 arg9,
                    s32 arg10) {
     s32 result;
@@ -1242,7 +1234,7 @@ s32 func_151630F4(void *effect) {
     }
     return 1;
 }
-s32 func_15163414(u8 *descriptor, f32 *sourceX, f32 *sourceY, f32 *sourceZ, s8 payloadByteA,
+s32 func_15163414(GameLightDescriptor *descriptor, f32 *sourceX, f32 *sourceY, f32 *sourceZ, s8 payloadByteA,
                   u8 payloadByteB, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
                   u8 arg11, s32 extraSize, u8 arg13, s32 arg14) {
     s32 result;
@@ -1403,7 +1395,7 @@ extern f32 D_800A697C, D_800A69B4, D_800A69EC, D_800A6B08;
 
 s32 func_15163A60(u8 actorId, u8 arg1, s32 arg2) {
     s32 effect;
-    struct { u8 kind; s8 flags; s16 time; s8 mode; } descriptor;
+    GameLightDescriptor descriptor;
     f32 values[4];
     s32 target;
     s32 position[3];
@@ -1419,11 +1411,11 @@ s32 func_15163A60(u8 actorId, u8 arg1, s32 arg2) {
     position[0] = *(s16 *)((u8 *)target + 0x10);
     position[1] = *(s16 *)((u8 *)target + 0x12);
     position[2] = *(s16 *)((u8 *)target + 0x14);
-    descriptor.kind = 2;
-    descriptor.flags = 0x11;
-    descriptor.time = 0x12C;
-    descriptor.mode = 5;
-    effect = lightEffectCreate((u8 *)&descriptor, position, (s32)D_800A697C, 0, 0xFF, 0, 0xFF, 0, 0x14, arg1, arg2);
+    descriptor.flags = 2;
+    descriptor.updateIndex = 0x11;
+    descriptor.lifetime = 0x12C;
+    descriptor.typeIndex = 5;
+    effect = lightEffectCreate(&descriptor, position, (s32)D_800A697C, 0, 0xFF, 0, 0xFF, 0, 0x14, arg1, arg2);
     if (effect != 0) {
         func_10022EC0((void *)(effect + 0x18), values, 0x10);
         func_10022EC0((void *)(effect + 0x28), &target, 4);

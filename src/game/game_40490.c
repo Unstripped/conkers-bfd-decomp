@@ -675,15 +675,9 @@ s32 func_1501474C(void *arg) {
     return 1;
 }
 u32 func_10024770(void);
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_800A0938[][3];
 
-typedef struct Game40490LightDescriptor {
-    s8 kind;
-    s8 mode;
-    s16 lifetime;
-    u8 field4;
-} Game40490LightDescriptor;
 
 typedef struct Game4049014B60Packet {
     f32 position[3];
@@ -718,13 +712,13 @@ s32 func_15014B60(u8 *scenePoint) {
     lightPosition[1] = *(s16 *)(scenePoint + 2);
     lightPosition[2] = *(s16 *)(scenePoint + 4);
     for (i = 0; i < 6; i++) {
-        Game40490LightDescriptor light;
+        GameLightDescriptor light;
 
-        light.kind = 2;
-        light.mode = -1;
+        light.flags = 2;
+        light.updateIndex = -1;
         light.lifetime = 0x12C;
-        light.field4 = 0;
-        packet.lights[i] = (void *)lightEffectCreate((u8 *)&light, lightPosition, 5,
+        light.typeIndex = 0;
+        packet.lights[i] = (void *)lightEffectCreate(&light, lightPosition, 5,
                                                  (currentLevel == 0x40) ? 0xFF : D_800A0938[i][0],
                                                  (currentLevel == 0x40) ? 0 : D_800A0938[i][1],
                                                  (currentLevel == 0x40) ? 0 : D_800A0938[i][2], 0xFF, 0, 0, 0xFF, 0);

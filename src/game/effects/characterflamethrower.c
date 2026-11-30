@@ -3465,21 +3465,14 @@ void func_1519C06C(CharacterFlamethrowerActor *actor) {
         func_100111C8(sound);
     }
 }
-typedef struct CharacterFlamethrowerLightDescriptor {
-    u8 field0;
-    s8 field1;
-    s16 field2;
-    s8 field4;
-} CharacterFlamethrowerLightDescriptor;
-
 void *func_10022EC0(void *, const void *, u32);
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_800A8AF8;
 
 s32 func_1519C09C(s32 ownerAddr, f32 *source, u8 lightA, u8 lightB, u8 lightC,
                  u8 lightD, u8 option, s32 extra) {
     s32 result;
-    CharacterFlamethrowerLightDescriptor descriptor;
+    GameLightDescriptor descriptor;
     s32 position[3];
     s32 owner;
     f32 values[8];
@@ -3487,10 +3480,10 @@ s32 func_1519C09C(s32 ownerAddr, f32 *source, u8 lightA, u8 lightB, u8 lightC,
     values[0] = 35.0f;
     values[1] = 5.0f;
     owner = ownerAddr;
-    descriptor.field0 = 2;
-    descriptor.field1 = 2;
-    descriptor.field2 = 0x12C;
-    descriptor.field4 = 0x22;
+    descriptor.flags = 2;
+    descriptor.updateIndex = 2;
+    descriptor.lifetime = 0x12C;
+    descriptor.typeIndex = 0x22;
     values[2] = 110.0f;
     values[3] = 1.0f;
     values[4] = 0.0f;
@@ -3500,7 +3493,7 @@ s32 func_1519C09C(s32 ownerAddr, f32 *source, u8 lightA, u8 lightB, u8 lightC,
     position[0] = (s32)source[0];
     position[1] = (s32)source[1];
     position[2] = (s32)source[2];
-    result = lightEffectCreate((u8 *)&descriptor, position, lightA, lightB, lightC,
+    result = lightEffectCreate(&descriptor, position, lightA, lightB, lightC,
                           lightD, 0xFF, 0, 0x24, option, extra);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x20);
