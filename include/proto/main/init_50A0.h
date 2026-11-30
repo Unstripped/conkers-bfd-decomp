@@ -4,6 +4,9 @@
 #include "types.h"
 #include "PR/os_message.h"
 struct D3ESchedulerClient;
+#ifndef PROTO_SKIP_func_800050A0
+void func_800050A0(OSMesgQueue *);
+#endif
 #ifndef PROTO_SKIP_func_800051C8
 void func_800051C8(struct D3ESchedulerClient *, OSMesgQueue *);
 #endif
@@ -15,5 +18,8 @@ void func_80005218(void);
 #endif
 #ifndef PROTO_SKIP_func_80005298
 void func_80005298(void);
+#endif
+#ifndef PROTO_SKIP_func_800052A0
+void func_800052A0(void *);
 #endif
 #endif

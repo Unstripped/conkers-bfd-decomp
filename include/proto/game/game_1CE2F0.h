@@ -3,7 +3,6 @@
 #define PROTO_GAME_GAME_1CE2F0_H
 #include "types.h"
 #include "game_vec.h"
-struct Game1CE2F0EmitterOwner;
 #ifndef PROTO_SKIP_func_151A0E40
 void func_151A0E40(f32, f32, f32, u8, s32);
 #endif
@@ -39,23 +38,5 @@ void func_151A25E0(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_151A26EC
 s32 func_151A26EC(Vec3f *, Vec3f *, Vec3f *, f32, f32, f32, s16, u8, s16, s16, s16, s8, u8, u8, u8, u8, s32);
-#endif
-#ifndef PROTO_SKIP_func_151A2960
-void func_151A2960(u8 *, s32);
-#endif
-#ifndef PROTO_SKIP_func_151A2A14
-void func_151A2A14(s32, s16, s16, f32, f32, f32, s32, f32, f32, f32, f32, s16, s16, s16, s16, s16, s16, s8, u8, s32);
-#endif
-#ifndef PROTO_SKIP_func_151A2AD4
-void func_151A2AD4(Vec3f *, Vec3f *, f32, f32, s32, f32, f32, f32, f32, s16, s16, s16, s16, s16, s16, s8, u8, s32);
-#endif
-#ifndef PROTO_SKIP_func_151A2B84
-void func_151A2B84(void *, s32, s32, s32, f32, void *);
-#endif
-#ifndef PROTO_SKIP_func_151A2BD0
-void func_151A2BD0(s32, s16, s16, f32, f32, void *);
-#endif
-#ifndef PROTO_SKIP_func_151A2F0C
-void func_151A2F0C(struct Game1CE2F0EmitterOwner *);
 #endif
 #endif

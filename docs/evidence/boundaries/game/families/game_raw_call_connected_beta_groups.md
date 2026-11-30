@@ -54,3 +54,13 @@ Twenty of the 21 members correlate with the debug beta, 17 strongly. Nineteen
 correlate with ECTS, 16 strongly. The complete pointer and call coverage,
 preserved order, exact membership, and existing aligned end establish the
 working boundary.
+
+2026-11-29 (matching evidence, supersedes the paragraph above for the end of the
+range): `0x1A2960:0x1A3150` is a second translation unit again, `src/game/game_1CFE10.c`;
+`src/game/game_1CE2F0.c` keeps `0x1A0E40:0x1A2960`. `func_151A2C24` passes
+`func_151A26EC`'s narrow (`s16`/`u8`) parameters 7 and 8 unnarrowed, which an IDO caller
+cannot do in the translation unit of `func_151A26EC`'s ANSI definition (its `f32`
+parameters rule out a K&R definition); it matches exactly only with a declaration seen
+from another unit (knowledge entry Q1837). A backward call is an ordinary cross-unit call.
+`0x1A2960` is the first 16-aligned function start after `func_151A26EC` and the start
+of the code-selected callback group in `game_raw_code_selected_callback_groups.md`.
