@@ -1,4 +1,4 @@
-// func_151D3480 (src/game/game_200930.c): stage 3: full=71 text=67 reloc=4 shape=59 (was 474/score=none); D5D rewrite of the old Conker candidate: u8 arg3/arg4 ANSI params, real switch (cases 4,2,3,0,1, case 5+default; owns jtbl_800AB170 0x18), common code after it (no goto), locals reordered to the target homes (temp_v0 between emitter and packet, scale f32 at 0x78, no var_v1: v1 is uopt's arg3 copy), block-scoped s32 hit in the arg2==0 arm (its .endb gives the else-arm b its target-copied delay slot), u8 emitter/packet fields for the 0xFF stores, arg1 read inline (f0/f2/f16 CSEs), field4C before field50/61, 0.65f literal for D_800AB18C (Q1825 inverted FPR order; the function's floats 0x800AB188..0x800AB1C8 are likely all its literals). Remaining: 638 vs 635 insns: 0.0f not one coloured constant for packet.field34/38/3C/4C in the aux arm (target mtc1 zero,f2 shared), emitter-block li/ring order (target t6=5,t2=4,t5=0xFF,t8=0xC,t4=0xA first) and 1.0f/0.0f in f0/f2. Frame 0x1C0 matches.
+// func_151D3480 (src/game/game_200930.c): stage 6: full=48 text=44 reloc=4 shape=41 (was 71; 635=635 lines); D5H: func_150AC9C0's last argument written as int 0 (not 0.0f) leaves the 0.0f constant web, so the aux-arm field34/38/3C/4C stores share one coloured mtc1 zero,f2 and the final func_15102920 block's FPRs match. Remaining: emitter block ugen ring phase (target 80->t9, 3->t2, 0xFF(s16)->t5, -61->t6; draft t5,t6,t9,t2: the free queue after the position copy is (t9,t2,t5,t6) in the target), packet block one-register ring rotation (lw t4,400(sp) vs t5), reloc=4 are jtbl/0.65f own rodata. Tried: field2E/3C/3E earlier, position copy first, field04 before field00 (all worse).
 void func_151D3480(void *arg0, f32 *arg1, void *arg2, u8 arg3, u8 arg4, s32 arg5) {
     typedef struct { f32 x, y, z; } Vec3;
     typedef struct { s16 words[9]; } Surface;
@@ -145,7 +145,7 @@ void func_151D3480(void *arg0, f32 *arg1, void *arg2, u8 arg3, u8 arg4, s32 arg5
     if (arg2 == 0) {
         s32 hit;
 
-        hit = func_150AC9C0(*(f32 *)((u8 *)arg0 + 0) - arg1[0], *(f32 *)((u8 *)arg0 + 4) - arg1[1], *(f32 *)((u8 *)arg0 + 8) - arg1[2], arg1[0], arg1[1], arg1[2], &sp188, &surface.words[0], &position.x, &position.y, &position.z, &sp184, &sp198, 0, 0.0f);
+        hit = func_150AC9C0(*(f32 *)((u8 *)arg0 + 0) - arg1[0], *(f32 *)((u8 *)arg0 + 4) - arg1[1], *(f32 *)((u8 *)arg0 + 8) - arg1[2], arg1[0], arg1[1], arg1[2], &sp188, &surface.words[0], &position.x, &position.y, &position.z, &sp184, &sp198, 0, 0);
         if (hit != 0) {
             sp19F = 1;
         } else {

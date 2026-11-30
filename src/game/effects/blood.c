@@ -558,7 +558,158 @@ void *func_15134DAC(void *config, s32 extraSize) {
     *(f32 *)(effect + 0x78) = 0.0f;
     return effect;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/blood/func_15134E48.s")
+void func_15135424(s32, s32, s32, s32, s32);
+extern s32 (*D_80089B1C[])(void *);
+extern f32 (*D_80089B5C[])(void *);
+extern void (*D_80089B38[])(void *, void *, void *, void *, f32, void *);
+extern s32 (*D_80089B6C[])(void *);
+extern f32 frameDeltaInverse;
+
+typedef struct D5HBloodEmitter {
+    u8 pad0[0x10];
+    s32 flags;
+    u8 pad14[4];
+    u8 type;
+    u8 pad19[3];
+    u8 *owner;
+    u8 bone;
+    u8 pad21[3];
+    Vec3f offsetA;
+    Vec3f offsetB;
+    u8 flags2;
+    u8 pad3D;
+    s16 reload;
+    s16 threshold;
+    s16 life;
+    u16 pad44;
+    s8 cb46;
+    s8 cb47;
+    s8 cb48;
+    u8 pad49[3];
+    f32 rate;
+    u8 pad50;
+    s8 cb51;
+    u8 pad52[2];
+    s16 timer;
+    u8 pad56[2];
+    Vec3f pos;
+    Vec3f vel;
+    f32 count;
+    f32 field74;
+    f32 frac;
+} D5HBloodEmitter;
+
+void func_15134E48(void *node) {
+    u8 *owner;
+    u8 done;
+    D5HBloodEmitter *emitter;
+    Vec3f A;
+    Vec3f B;
+    Vec3f vA;
+    Vec3f vB;
+    f32 inv;
+    f32 fs;
+    f32 dec;
+    Vec3f pos;
+    Vec3f vel;
+    f32 dz;
+    f32 dy;
+    f32 dx;
+    f32 ez;
+    f32 ey;
+    f32 ex;
+    u8 *matrix;
+
+    emitter = node;
+    done = 0;
+    owner = emitter->owner;
+    if ((*(s32 *)owner == 0) || (emitter->type != owner[0x3B])) {
+        done = 1;
+    }
+    if (emitter->flags & 1) {
+        if (done == 0) {
+            if ((*(u8 **)(owner + 0x1D4) != 0) && ((owner[0x74] & 0xF) != 0xF)) {
+                matrix = *(u8 **)(owner + 0x1D4) + (emitter->bone << 6);
+                emitter->timer -= frameTicks;
+                if (emitter->timer < -emitter->threshold) {
+                    emitter->timer = emitter->reload;
+                    func_15135424((s32)matrix, (s32)&emitter->offsetA, (s32)&emitter->offsetB, (s32)&emitter->pos, (s32)&emitter->vel);
+                    if ((emitter->cb46 != -1) && (D_80089B1C[emitter->cb46](emitter) == 0)) {
+                        done = 1;
+                        emitter->timer = -1;
+                    }
+                }
+                if (emitter->timer > 0) {
+                    if (emitter->cb48 != -1) {
+                        emitter->field74 = D_80089B5C[emitter->cb48](emitter);
+                    }
+                    emitter->count += emitter->rate * frameDelta;
+                    if (emitter->count > 1.0f) {
+                        Vec3f *curPos;
+                        Vec3f *curVel;
+                        Vec3f *newPos;
+                        Vec3f *newVel;
+
+                        curPos = &pos;
+                        curVel = &vel;
+                        newPos = &A;
+                        newVel = &B;
+                        inv = 1.0f / emitter->count;
+                        fs = emitter->frac + frameDelta;
+                        dec = fs * inv;
+                        *curPos = emitter->pos;
+                        *curVel = emitter->vel;
+                        func_15135424((s32)matrix, (s32)&emitter->offsetA, (s32)&emitter->offsetB, (s32)newPos, (s32)newVel);
+                        dx = newPos->x - emitter->pos.x;
+                        dy = newPos->y - emitter->pos.y;
+                        dz = newPos->z - emitter->pos.z;
+                        ex = newVel->x - emitter->vel.x;
+                        ey = newVel->y - emitter->vel.y;
+                        ez = newVel->z - emitter->vel.z;
+                        vA.x = dx * frameDeltaInverse;
+                        vA.y = dy * frameDeltaInverse;
+                        vA.z = dz * frameDeltaInverse;
+                        vB.x = ex * frameDeltaInverse;
+                        vB.y = ey * frameDeltaInverse;
+                        vB.z = ez * frameDeltaInverse;
+                        do {
+                            if (emitter->cb47 != -1) {
+                                D_80089B38[emitter->cb47](curPos, curVel, &vA, &vB, fs, emitter);
+                            }
+                            {
+                                f32 t = inv; // FAKE: a step copied in the loop body keeps the inv loads forwarded (no 20-load block cut), so the hoisted products win the callee-saved FPRs (target: inv f14, dec in memory)
+
+                                pos.x += dx * t;
+                                pos.y += dy * t;
+                                pos.z += dz * t;
+                                vel.x += ex * t;
+                                vel.y += ey * t;
+                                vel.z += ez * t;
+                                fs -= dec;
+                                emitter->count -= 1.0f;
+                            }
+                        } while (emitter->count > 1.0f);
+                        emitter->pos = *curPos;
+                        emitter->vel = *curVel;
+                        emitter->frac = fs;
+                    }
+                }
+            }
+        }
+        if ((emitter->cb51 != -1) && (D_80089B6C[emitter->cb51](emitter) == 0)) {
+            done = 1;
+        }
+        if (emitter->flags2 & 2) {
+            emitter->life -= frameTicks;
+            if (emitter->life < 0) {
+                done = 1;
+            }
+        }
+    }
+    if (done != 0) {
+        effectNodeDestroy(emitter);
+    }
+}
 void func_151352EC(void *effect) {
     func_15169804(effect);
 }
