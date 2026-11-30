@@ -77,9 +77,10 @@ slowest worker. Names yield falls once every file has had a reader: the leftover
 - hack: first every open `uv run tools/fakehunt.py hits` line (one apply item per function: the worker
   diffs the hit against src, merges through `merge_record`, records `diagnose fixed note="fakehunt
   <recipe|remove|plain> hit <path>"`; a ZERO-PERMUTE dir goes to a worker that rewrites the permuter
-  output into readable C), then `rank` top to bottom (`next=retry` included). Keep `uv run
-  tools/fakehunt.py run` running in the background whenever the hack stream has slots (`--parallel 3
-  -j 2`). A pure respelling lever still goes into `tools/variants.py` as a recipe, not into a
+  output into readable C), then `rank` top to bottom (`next=retry` included). Run `uv run tools/fakehunt.py
+  run` (`--parallel 3 -j 2`) only while no merge is expected: a `--stages recipes` pass at unit start, `--stages
+  as1,permute` between units; never during merges (its scans hold shared dk locks that stall each merge's
+  `make expected`). A pure respelling lever still goes into `tools/variants.py` as a recipe, not into a
   dispatch. Check a lever's precondition on the target asm before dispatch (Q1594/Q1595/Q1597/Q1598/
   Q1599/Q1602 list why transferred levers fail). `// LAYOUT:` lines are not sites.
 - knowledge filing reopens the named functions' OTHER sites (rungs from earlier units go stale). File
@@ -88,7 +89,10 @@ slowest worker. Names yield falls once every file has had a reader: the leftover
   ledger-only follow-up with `new="re-checked against Q...: ..."`. Do it mid-unit, not only at the
   close: findings filed at the close stale functions no slot can re-measure any more.
 - polish: uninit reads are almost all original control flow; no slots for them without a
-  function-specific reason.
+  function-specific reason. While hack is EXHAUSTED, `drafts/cleanup/pending.md`'s polish follow-ups (cast
+  drops, file-local macros, view/type retypes) are the cheap remaining work: one bundle each, its brief
+  re-checked against the tree first; before any retype the worker simulates reach and staleness
+  (`quality.py` `Scope.closure` plus carry's carve logic) and stops when the stale cost buys no debt.
 
 ## 4. Merge and record
 
@@ -99,14 +103,18 @@ the queue as reports land; `tools/names_window.py` applies the whole queue once,
 (§2). A types batch whose sites move
 to new members stales those functions' reviews (carry: `not a pure rename`): one ledger-only
 re-review worker records them before the next window. Every commit passes the gate; a merged file's
-net hacks and cfe warnings never rise. The close window needs no worker copy anywhere and no open types batch (a copy
+net hacks and cfe warnings never rise. One `merge_record` at a time (concurrent runs race on `git add
+drafts/quality`); workers' shared dk jobs (variants, permute, as1probe) stall its `make expected`:
+expected, never kill them; one permuter run per worker at a time. The close window needs no worker copy anywhere and no open types batch (a copy
 taken before a rename conflicts with it).
 `[type]`/`[local]` queue lines have no names_window mode: snapshot, edit, `protos.py gen`,
 `merge_gate.sh --commit ... --stage <headers> - - <srcs>`, then `carry` (typedef and record renames
 carry). A carry gap is a worker-sized tooling fix (patch handed over, applied by the lead in a quiet
 window), not a lead re-review. `carry` compares REV with the LIVE tree, not the rename commit: run it
 only while no merge lands in the carried files (or from a worktree at the rename commit; ok-fine
-`notes/quality-carry-gotchas`).
+`notes/quality-carry-gotchas`). Carry restamps to the working tree's fingerprints: over a run of window
+commits carry the earliest REV first (a later REV then finds nothing fresh), and never switch carry
+tools inside such a span (land a `tools/quality.py` change before its first carry or after its last sweep).
 The lead commits build inputs (`include/proto` regenerations, headers, configs) only while no gate
 runs: a build-input commit during a gate ends it `COMMIT_FAILED: HEAD moved during the gate`
 (re-run that merge_record whole: it failed before recording anything).

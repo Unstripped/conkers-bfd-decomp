@@ -92,7 +92,7 @@ As each worker reports:
    [--stage include/proto/<seg>/<unit path>.h] <src>`. It gates (`merge_gate.sh --commit`), records at the base, `make expected`,
    sweeps, re-records at the merge commit (`--skip-missing`), records copy-only lines, carries, files dossiers, commits `drafts/quality`.
    Read `MERGE_RECORD_OK`; on `MERGE_RECORD_FAIL: <step>` fix that step by hand and run the remaining steps (docstring); never pipe
-   it. Then grep its log for `restored deleted local declaration` and diff src against the copy: merge_drafts' restore check has
+   it, never run two at once (they race on `git add drafts/quality`). Then grep its log for `restored deleted local declaration` and diff src against the copy: merge_drafts' restore check has
    false positives. `--ledger` takes ONE file: concatenate the worker's `ledger_<f>.txt`; a `ledger_<f>.c.txt` name gives an empty bundle yet
    prints MERGE_RECORD_OK: `test -s` it and read `recorded N events`, N > 0. A ledger-only merge (copy == src) skips the sweep: `sweep <src>
    --record` stale automatic rungs. Never put a copy or generated header in the shared tree before merge_record (its `make expected` runs

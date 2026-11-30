@@ -58,7 +58,9 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
    `--in-macros` per global. A field used inside a macro's own body stays unnamed (rename the macro).
 5. Check carry's skip lines: `not a pure rename` on functions whose bodies only changed by renames
    means a carry gap (fix `tools/quality.py`, e.g. renamed callees), not a re-review; a union carve's
-   moved sites are real re-reviews (one ledger-only worker).
+   moved sites are real re-reviews (one ledger-only worker). After the carries, `quality.py rank`: a window
+   that edits a FAKE line stales its automatic rungs; `sweep --record --unit U` the file of every
+   `next=plain|remove` function.
 6. A renamed data global (`D_` → name) gets its linker definition from its symbol-file line: both links read both
    `config/symbols/<profile>.txt` and `game-<profile>.txt` and `PROVIDE` every referenced named data entry
    (`scripts/create_bootstrap_symbols.py --symbol-file`; a name bound to two addresses fails the build). A failed window leaves
