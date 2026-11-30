@@ -160,6 +160,9 @@ void func_151DB43C(void *);
 #ifndef PROTO_SKIP_func_151DB4CC
 void func_151DB4CC(void *);
 #endif
+#ifndef PROTO_SKIP_func_151DB5D0
+void *func_151DB5D0(u8, f32 *, f32 *, f32, f32, f32, f32, s16, u8, s16, s16, u8, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_151DBBD4
 void func_151DBBD4(f32 *, s32, u8 *, u8, s32);
 #endif

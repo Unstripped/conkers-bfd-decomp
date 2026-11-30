@@ -30,7 +30,7 @@ u8 *D_800BE3F0;
 u8 D_800BE3F8[0x30];
 
 extern void func_15017790(void);
-extern s32 D_800C3A60;
+extern u64 D_800C3A60[];
 extern s32 D_800C3A64;
 extern s32 D_800C3A68[];
 extern s32 D_800C3C88[];
@@ -38,13 +38,11 @@ extern s8 D_800D2E45;
 
 void func_150064E0(void) {
     s32 index;
-    u64 (*table)[69];
 
     func_15017790();
-    table = (u64 (*)[69])&D_800C3A60;
     index = 0;
     do {
-        (*table)[index++] = 0;
+        D_800C3A60[index++] = 0;
     } while (index < 69);
     D_800BE3DF = 0x18;
     D_800BE3E8 = 0;
@@ -137,7 +135,7 @@ void func_15006BEC(s32 bank) {
     for (i = 0; i < 0x45; i++) {
         flag = (u64)1 << (D_800BE3F0[i] - 1);
         for (j = 0; j < D_800BE3F0[i]; j++) {
-            if (((u64 *)&D_800C3A60)[i] & flag) {
+            if (D_800C3A60[i] & flag) {
                 bits |= bit;
             }
             if (bit == 1) {

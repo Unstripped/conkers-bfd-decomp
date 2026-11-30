@@ -1469,8 +1469,9 @@ void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1) {
     }
     if (*(f32 *)(state + 0x70) > 1.0f && nextIndex != arg0->point_end) {
         CharacterFlamethrowerFlamePoint *next;
-        s32 angleA;
-        s32 angleB;
+        u32 rnd;
+        u8 angleA;
+        u8 angleB;
         f32 cosA;
         f32 sinA;
         f32 cosB;
@@ -1520,10 +1521,10 @@ void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1) {
         motion.end = next->origin;
         motion.start = current->origin;
         do {
-            angleA = randomU32();
-            angleA = (u8)(angleA & 0xFF); // FAKE: double mask keeps ugen's andi+move copy (as1 deletes one andi)
-            angleB = randomU32();
-            angleB = (u8)(angleB & 0xFF); // FAKE: double mask keeps ugen's andi+move copy (as1 deletes one andi)
+            rnd = randomU32();
+            angleA = rnd & 0xFF;
+            rnd = randomU32();
+            angleB = rnd & 0xFF;
             cosA = byteAngleSin(angleA - 0x40);
             sinA = byteAngleSin(angleA);
             cosB = byteAngleSin(angleB - 0x40);
@@ -3213,7 +3214,7 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex)
         }
         last = &records[index];
         first = &records[tail];
-        { // FAKE: inner scope emits an extra .bgnb/.endb pair; without it ugen keeps vtx in a register across the second vertex's stores (591 vs 601 insns) once characterFlamethrowerUpdate precedes in the TU
+        {
             f32 dx;
             f32 dy;
             f32 dz;

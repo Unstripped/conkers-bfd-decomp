@@ -2,7 +2,11 @@
 #ifndef PROTO_GAME_GAME_200930_H
 #define PROTO_GAME_GAME_200930_H
 #include "types.h"
+#include "game_vec.h"
 struct Game200930ResourceSlots;
+#ifndef PROTO_SKIP_func_151D3480
+void func_151D3480(Vec3f *, f32 *, void *, u8, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_151D3D50
 s32 func_151D3D50(u8 *);
 #endif

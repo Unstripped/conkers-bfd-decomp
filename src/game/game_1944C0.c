@@ -1275,7 +1275,7 @@ void effectBroadcastMessage(s32 *arg0, s32 arg1, u8 *arg2, u8 arg3) {
     }
 }
 
-void func_1516944C(s32 arg0, s8 *arg1, u8 arg2) {
+void func_1516944C(s32 arg0, void *arg1, u8 arg2) {
     Game1944C0Node *node;
     s32 row;
 
@@ -1312,15 +1312,13 @@ void func_151695F0(void *arg0, u8 arg1) {
     descriptor.kind = *(u8 *)((u8 *)arg0 + 0x3B);
     func_15169040((s32) &descriptor, arg1);
 }
-/* Call context: func_1516944C: unique active project prototype */
-void func_1516944C(s32, s8 *, u8);
 
 void func_1516962C(s32 arg0, void *arg1, u8 arg2) {
     struct { void *object; u8 kind; } descriptor;
 
     descriptor.object = arg1;
     descriptor.kind = *(u8 *)((u8 *)arg1 + 0x3B);
-    func_1516944C(arg0, (s8 *) &descriptor, arg2);
+    func_1516944C(arg0, &descriptor, arg2);
 }
 extern s8 D_800D2DAB;
 
