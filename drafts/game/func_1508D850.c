@@ -1,4 +1,4 @@
-// func_1508D850 (src/game/game_B4080.c): stage 5: full=16 text=14 reloc=2 shape=9; frame 0x50 and insn count 131 match; remaining: pointer/int regalloc (actors base a3, temp_t0 t0, temp_t1 t1, timer t2), expired flag lands in v1 not at, hoisted lui v1 D_80087320, spill slots 0x18/0x1c vs target 0x18/0x24; 5000.0f stays extern D_8009DA8C; removed temp_v0/fa0/fv1 locals for frame, '&' operand order flipped (permuter), expired local from permuter
+// func_1508D850 (src/game/game_B4080.c): stage 6: full=4 text=4 reloc=0 shape=4; D4A: limit local loaded through a flat s16 index ((s16 *)D_80087320)[D_800E0BD0 * 3 + var_v0] (target computes idx*3 then <<1; 2-D [i][j] gives mul 6) and assigned before temp_a3 replaces the permuter 'expired' flag: lui v1 hoist, slt at, a3/t-ring all match. Only remaining: actor (t1) call spill at 0x1c vs target 0x24 (target = 11th local homed at -44 = non-propagated variable; ours = copy-propagated expression temploc after 2 unused templocs). An 11th local (other actor ptr) grows frame to 0x58 while temp_t1 stays propagated.
 extern f32 D_8009DA8C;
 
 s32 func_1508D850(s32 arg0) {
@@ -9,7 +9,7 @@ s32 func_1508D850(s32 arg0) {
     s32 *temp_t0;
     s32 temp_a1;
     s32 temp_a2;
-    s32 expired;
+    s32 limit;
     s32 var_v0;
     GameB4080TargetActor *temp_t1;
 
@@ -31,9 +31,9 @@ s32 func_1508D850(s32 arg0) {
     } else {
         var_v0 = 2;
     }
+    limit = ((s16 *)D_80087320)[D_800E0BD0 * 3 + var_v0];
     temp_a3 = (s32 *)((u8 *)timer_base + temp_a2);
-    expired = D_80087320[D_800E0BD0][var_v0] < *temp_a3;
-    if (expired) {
+    if (limit < *temp_a3) {
         *temp_a3 = 0;
         if (*(s32 *)((u8 *)D_800D23B0 + temp_a2 + 0x16C0) & (0x10000 << *temp_t0)) {
             func_1508EB90(arg0, 0x61, 0x2000);
@@ -41,7 +41,7 @@ s32 func_1508D850(s32 arg0) {
     }
     if (*temp_a3 == 0) {
         temp_t1->state31C->active12A = 0;
-        if (D_800872E8[D_800E0BD0] < (s32)(func_150ADA68() * 100.0f)) {
+        if (D_800872E8[D_800E0BD0] < (s32)(randomUnitFloat() * 100.0f)) {
             temp_t1->state31C->active12A = 1;
         }
     }
