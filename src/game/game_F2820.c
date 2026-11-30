@@ -6,207 +6,220 @@
  * Reviewed source unit: src/game/game_F2820.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_path_owner_lifecycles.md
  *
- * TODO: Implement these source-unit functions:
- * - func_150C56A4
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
+ * Effect node kind 0x46: a point that follows an owner actor (its position is refreshed from the
+ * owner or from one of the owner's joint matrices) and keeps its distance to it in `distance`.
  */
 
 void *func_10022EC0(void *, const void *, u32);
 
-typedef struct F2820Obj {
-    u8 pad00[0x10];
-    s32 field10;
-    s32 field14;
-    f32 pos[3];
-    f32 prev[3];
-    u8 pad30[0x90];
-    f32 fieldC0;
-} F2820Obj;
+/* The 0x14 bytes after the node header: whom the node follows. */
+typedef struct GameF2820Link {
+    struct127 *owner;
+    u8 ownerId;
+    u8 jointIndex;               /* matrix of the owner the offset is relative to */
+    u8 pad6[2];
+    f32 offset[3];
+} GameF2820Link;
 
-void *func_150C5370(void *arg0, s32 arg1) {
-    F2820Obj *object;
+typedef struct GameF2820Node {
+    /* 0x00 */ u8 pad00[0x10];
+    /* 0x10 */ s32 flags;           /* bit 0: live */
+    /* 0x14 */ s32 field14;
+    /* 0x18 */ f32 pos[3];
+    /* 0x24 */ f32 anchor[3];       /* the owner's position, refreshed every update */
+    /* 0x30 */ s8 followMode;       /* index into D_80088760, -1: none */
+    /* 0x31 */ u8 pad31[7];
+    /* 0x38 */ u8 kind;             /* selects the entries of D_800887B8, D_800887C0 and D_800887C8 */
+    /* 0x39 */ u8 pad39[0x87];
+    /* 0xC0 */ f32 distance;        /* |pos - anchor| */
+    /* 0xC4 */ u8 padC4[4];
+    /* 0xC8 */ GameF2820Link link;
+} GameF2820Node;
 
-    object = func_15167A68(0x46, 0, arg1 + 0xC8, 1, 0xFF, 1);
+void *func_150C5370(void *initialState, s32 ownerBlockSize) {
+    GameF2820Node *object;
+
+    object = func_15167A68(0x46, 0, ownerBlockSize + 0xC8, 1, 0xFF, 1);
     if (object == 0) {
         return 0;
     }
-    func_10022EC0(object->pos, arg0, 0x24);
+    func_10022EC0(object->pos, initialState, 0x24);
     {
         f32 delta[3];
 
-        delta[0] = object->pos[0] - object->prev[0];
-        delta[1] = object->pos[1] - object->prev[1];
-        delta[2] = object->pos[2] - object->prev[2];
-        object->fieldC0 = func_15143E64(delta);
+        delta[0] = object->pos[0] - object->anchor[0];
+        delta[1] = object->pos[1] - object->anchor[1];
+        delta[2] = object->pos[2] - object->anchor[2];
+        object->distance = func_15143E64(delta);
     }
-    object->field10 = 1;
+    object->flags = 1;
     object->field14 = 0;
     return object;
 }
 
-void func_150C5430(void *arg0) {
-    func_15169804(arg0);
+void func_150C5430(void *node) {
+    func_15169804(node);
 }
-void func_150C5450(void *arg0) {
-    func_15169824(arg0);
+void func_150C5450(void *node) {
+    func_15169824(node);
 }
-typedef struct {
-    u8 pad_0[0x38];
-    u8 field_38;
-} GameF2820State;
 
 extern void (*D_800887B8[])(void *);
 
-void func_150C5470(GameF2820State *arg0) {
-    s32 temp_v0;
+void func_150C5470(GameF2820Node *node) {
+    s32 kind;
 
-    temp_v0 = arg0->field_38;
-    if ((s32)temp_v0 < 0) {
-        temp_v0 = 0;
-    } else if ((s32)temp_v0 >= 2) {
-        temp_v0 = 0;
+    kind = node->kind;
+    if (kind < 0) {
+        kind = 0;
+    } else if (kind >= 2) {
+        kind = 0;
     }
-    D_800887B8[temp_v0](arg0);
+    D_800887B8[kind](node);
 }
 extern void (*D_800887C0[])(void *);
 
-void func_150C54C0(GameF2820State *arg0) {
-    s32 temp_v0;
+void func_150C54C0(GameF2820Node *node) {
+    s32 kind;
 
-    temp_v0 = arg0->field_38;
-    if ((s32)temp_v0 < 0) {
-        temp_v0 = 0;
-    } else if ((s32)temp_v0 >= 2) {
-        temp_v0 = 0;
+    kind = node->kind;
+    if (kind < 0) {
+        kind = 0;
+    } else if (kind >= 2) {
+        kind = 0;
     }
-    D_800887C0[temp_v0](arg0);
+    D_800887C0[kind](node);
 }
-/* Call context: func_150C5430: unique active project prototype */
-/* Call context: actorRemoveEffectsByObject: unique active project prototype */
 
-void func_150C5510(void *arg0) {
-    actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0xC8));
-    func_150C5430(arg0);
+void func_150C5510(GameF2820Node *node) {
+    actorRemoveEffectsByObject(node, node->link.owner);
+    func_150C5430(node);
 }
-/* Call context: func_150C5450: unique active project prototype */
-/* Call context: actorRemoveEffectsByObject: unique active project prototype */
 
-void func_150C553C(void *arg0) {
-    actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0xC8));
-    func_150C5450(arg0);
+void func_150C553C(GameF2820Node *node) {
+    actorRemoveEffectsByObject(node, node->link.owner);
+    func_150C5450(node);
 }
-extern s32 (*D_80088760[])(u8 *);
+extern s32 (*D_80088760[])(GameF2820Node *);
 
-void func_150C5568(u8 *arg0) {
+void func_150C5568(GameF2820Node *node) {
     s32 result;
     u8 removed;
-    f32 prevZ;
-    f32 prevY;
-    f32 prevX;
-    Vec3f delta;
+    f32 oldOffsetZ;
+    f32 oldOffsetY;
+    f32 oldOffsetX;
+    Vec3f offset;
     s8 handler;
 
-    if (*(s32 *)(arg0 + 0x10) & 1) {
+    if (node->flags & 1) {
         removed = 0;
-        handler = *(s8 *)(arg0 + 0x30);
-        prevX = *(f32 *)(arg0 + 0x18) - *(f32 *)(arg0 + 0x24);
-        prevY = *(f32 *)(arg0 + 0x1C) - *(f32 *)(arg0 + 0x28);
-        prevZ = *(f32 *)(arg0 + 0x20) - *(f32 *)(arg0 + 0x2C);
+        handler = node->followMode;
+        oldOffsetX = node->pos[0] - node->anchor[0];
+        oldOffsetY = node->pos[1] - node->anchor[1];
+        oldOffsetZ = node->pos[2] - node->anchor[2];
         if (handler != -1) {
-            result = D_80088760[handler](arg0);
+            result = D_80088760[handler](node);
             if (result == 0) {
                 removed = 1;
             }
         }
         if (removed == 0) {
-            delta.x = *(f32 *)(arg0 + 0x18) - *(f32 *)(arg0 + 0x24);
-            delta.y = *(f32 *)(arg0 + 0x1C) - *(f32 *)(arg0 + 0x28);
-            delta.z = *(f32 *)(arg0 + 0x20) - *(f32 *)(arg0 + 0x2C);
-            if (delta.x != prevX || delta.y != prevY || delta.z != prevZ) {
-                *(f32 *)(arg0 + 0xC0) = func_15143E64(&delta);
+            offset.x = node->pos[0] - node->anchor[0];
+            offset.y = node->pos[1] - node->anchor[1];
+            offset.z = node->pos[2] - node->anchor[2];
+            if (offset.x != oldOffsetX || offset.y != oldOffsetY || offset.z != oldOffsetZ) {
+                node->distance = func_15143E64(&offset);
             }
         }
         if (removed) {
-            effectNodeDestroy(arg0);
+            effectNodeDestroy(node);
         }
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_F2820/func_150C56A4.s")
-s32 func_150C5B88(void *arg0) {
-    void **temp_v1;
+s32 func_150C5B88(GameF2820Node *node) {
+    GameF2820Link *link;
 
-    temp_v1 = (void **)((u8 *)arg0 + 0xC8);
-    if (*(s32 *)*(void **)((u8 *)arg0 + 0xC8) == 0) {
+    link = &node->link;
+    if (link->owner->interaction_state == 0) {
         return 0;
     }
-    *(f32 *)((u8 *)arg0 + 0x24) = *(f32 *)((u8 *)*temp_v1 + 0x14);
-    *(f32 *)((u8 *)arg0 + 0x28) = *(f32 *)((u8 *)*temp_v1 + 0x18);
-    *(f32 *)((u8 *)arg0 + 0x2C) = *(f32 *)((u8 *)*temp_v1 + 0x1C);
+    node->anchor[0] = link->owner->x_position;
+    node->anchor[1] = link->owner->y_position;
+    node->anchor[2] = link->owner->z_position;
     return 1;
 }
 void matrixTransformOffset(f32 *, f32 *, s32);
 
-s32 func_150C5BD4(void *arg0) {
-    u8 *temp_t0;
-    void *temp_v0;
-    void *temp_v1;
+s32 func_150C5BD4(GameF2820Node *node) {
+    GameF2820Link *link;
+    u8 *matrices;
 
-    temp_v0 = (u8 *)arg0 + 0xC8;
-    if (*(s32 *)*(void **)temp_v0 == 0) {
+    link = &node->link;
+    if (link->owner->interaction_state == 0) {
         return 0;
     }
-    temp_v1 = *(void **)temp_v0;
-    if (*(u8 *)((u8 *)temp_v0 + 4) != *(u8 *)((u8 *)temp_v1 + 0x3B)) {
+    if (link->owner->unique_id != link->ownerId) {
         return 0;
     }
-    temp_t0 = *(u8 **)((u8 *)temp_v1 + 0x1D4);
-    if (temp_t0 == 0) {
-        *(f32 *)((u8 *)arg0 + 0x24) = *(f32 *)((u8 *)temp_v1 + 0x14);
-        *(f32 *)((u8 *)arg0 + 0x28) = *(f32 *)((u8 *)*(void **)temp_v0 + 0x18);
-        *(f32 *)((u8 *)arg0 + 0x2C) = *(f32 *)((u8 *)*(void **)temp_v0 + 0x1C);
+    matrices = (u8 *)link->owner->matrices;
+    if (matrices == 0) {
+        node->anchor[0] = link->owner->x_position;
+        node->anchor[1] = link->owner->y_position;
+        node->anchor[2] = link->owner->z_position;
     } else {
-        matrixTransformOffset((f32 *)((u8 *)temp_v0 + 8), (f32 *)((u8 *)arg0 + 0x24),
-                      (s32)((u8 (*)[0x40])temp_t0)[*(u8 *)((u8 *)temp_v0 + 5)]);
+        matrixTransformOffset(link->offset, node->anchor,
+                      (s32)((u8 (*)[0x40])matrices)[link->jointIndex]);
     }
     return 1;
 }
-s32 actorEffectsCommand(void *arg0, s16 arg1, s32 arg2, s32 arg3);
+s32 actorEffectsCommand(void *, s16, s32, s32);
 
-void func_150C5C74(void *arg0) {
-    actorEffectsCommand(arg0, 0x15, 1, 0);
+void func_150C5C74(void *actor) {
+    actorEffectsCommand(actor, 0x15, 1, 0);
 }
-void func_150C5C9C(void *arg0) {
-    actorEffectsCommand(arg0, 0x15, 2, 0);
+void func_150C5C9C(void *actor) {
+    actorEffectsCommand(actor, 0x15, 2, 0);
 }
 extern void (*D_800887C8[])(void *, void *, u8);
 
-void func_150C5CC4(void *arg0, void *arg1, u8 arg2) {
-    void (*temp_v0)(void *, void *, u8);
+void func_150C5CC4(GameF2820Node *node, void *message, u8 type) {
+    void (*handler)(void *, void *, u8);
 
-    temp_v0 = D_800887C8[((u8 *)arg0)[0x38]];
-    if (temp_v0 != 0) {
-        temp_v0(arg0, arg1, arg2);
+    handler = D_800887C8[node->kind];
+    if (handler != 0) {
+        handler(node, message, type);
     }
 }
 
-void func_150C5D0C(void *arg0, void *arg1, u8 arg2) {
-    s32 temp_v0;
-    u8 *temp_a3 = (u8 *)arg0 + 0xC8;
+/* Message 0: an object is gone; message 0x2D: two owners swap places. */
+typedef struct GameF2820RemoveMessage {
+    struct127 *owner;
+    u8 ownerId;
+} GameF2820RemoveMessage;
 
-    temp_v0 = arg2;
-    if (temp_v0 == 0) {
-        if (*(s32 *)temp_a3 == *(s32 *)arg1 ||
-            (*(u8 *)(temp_a3 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
-            effectNodeDestroy((u8 *)arg0);
+typedef struct GameF2820SwapMessage {
+    struct127 *first;
+    struct127 *second;
+    u8 firstId;
+    u8 secondId;
+} GameF2820SwapMessage;
+
+void func_150C5D0C(GameF2820Node *node, void *message, u8 type) {
+    GameF2820Link *link;
+    link = &node->link;
+    if (type == 0) {
+        if (((GameF2820RemoveMessage *)message)->owner == link->owner ||
+            (((GameF2820RemoveMessage *)message)->ownerId == link->ownerId)) {
+            effectNodeDestroy(node);
         }
-    } else if (temp_v0 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)temp_a3) {
-            *(s32 *)temp_a3 = *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)(temp_a3 + 4) = *(u8 *)((u8 *)arg1 + 9);
-        } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)temp_a3) {
-            *(s32 *)temp_a3 = *(s32 *)arg1;
-            *(u8 *)(temp_a3 + 4) = *(u8 *)((u8 *)arg1 + 8);
+    } else if (type == 0x2D) {
+        if (link->owner == ((GameF2820SwapMessage *)message)->first) {
+            link->owner = ((GameF2820SwapMessage *)message)->second;
+            link->ownerId = ((GameF2820SwapMessage *)message)->secondId;
+        } else if (link->owner == ((GameF2820SwapMessage *)message)->second) {
+            link->owner = ((GameF2820SwapMessage *)message)->first;
+            link->ownerId = ((GameF2820SwapMessage *)message)->firstId;
         }
     }
 }

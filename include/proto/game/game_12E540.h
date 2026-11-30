@@ -2,11 +2,12 @@
 #ifndef PROTO_GAME_GAME_12E540_H
 #define PROTO_GAME_GAME_12E540_H
 #include "types.h"
+struct Game12E540Owner;
 #ifndef PROTO_SKIP_func_15101090
-void func_15101090(void *);
+void func_15101090(struct Game12E540Owner *);
 #endif
 #ifndef PROTO_SKIP_func_15101148
-void func_15101148(void *);
+void func_15101148(struct Game12E540Owner *);
 #endif
 #ifndef PROTO_SKIP_func_151011E8
 void func_151011E8(u8 *);

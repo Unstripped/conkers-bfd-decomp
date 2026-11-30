@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_F2820_H
 #define PROTO_GAME_GAME_F2820_H
 #include "types.h"
+struct GameF2820Node;
 #ifndef PROTO_SKIP_func_150C5370
 void *func_150C5370(void *, s32);
 #endif
@@ -11,20 +12,26 @@ void func_150C5430(void *);
 #ifndef PROTO_SKIP_func_150C5450
 void func_150C5450(void *);
 #endif
+#ifndef PROTO_SKIP_func_150C5470
+void func_150C5470(struct GameF2820Node *);
+#endif
+#ifndef PROTO_SKIP_func_150C54C0
+void func_150C54C0(struct GameF2820Node *);
+#endif
 #ifndef PROTO_SKIP_func_150C5510
-void func_150C5510(void *);
+void func_150C5510(struct GameF2820Node *);
 #endif
 #ifndef PROTO_SKIP_func_150C553C
-void func_150C553C(void *);
+void func_150C553C(struct GameF2820Node *);
 #endif
 #ifndef PROTO_SKIP_func_150C5568
-void func_150C5568(u8 *);
+void func_150C5568(struct GameF2820Node *);
 #endif
 #ifndef PROTO_SKIP_func_150C5B88
-s32 func_150C5B88(void *);
+s32 func_150C5B88(struct GameF2820Node *);
 #endif
 #ifndef PROTO_SKIP_func_150C5BD4
-s32 func_150C5BD4(void *);
+s32 func_150C5BD4(struct GameF2820Node *);
 #endif
 #ifndef PROTO_SKIP_func_150C5C74
 void func_150C5C74(void *);
@@ -33,9 +40,9 @@ void func_150C5C74(void *);
 void func_150C5C9C(void *);
 #endif
 #ifndef PROTO_SKIP_func_150C5CC4
-void func_150C5CC4(void *, void *, u8);
+void func_150C5CC4(struct GameF2820Node *, void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_150C5D0C
-void func_150C5D0C(void *, void *, u8);
+void func_150C5D0C(struct GameF2820Node *, void *, u8);
 #endif
 #endif

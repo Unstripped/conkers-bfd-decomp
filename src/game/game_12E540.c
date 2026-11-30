@@ -5,138 +5,150 @@
  * Reviewed source unit: src/game/game_12E540.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_table_runs.md
  *
- * TODO: Implement these source-unit functions:
- * - func_15101378
- * - func_151019C4
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
+ * Teardown hooks of an object that owns up to five effect nodes and a sound: the object-level
+ * functions destroy or release every owned effect, and each effect-kind hook clears the owner
+ * slot that points at the dying node (the node keeps a back pointer to its owner).
  */
 
 void func_100111C8(u16);
 
-void func_15101090(void *arg0) {
-    u8 *p;
+/* The part of the owning object that starts 0x110 bytes in. */
+typedef struct Game12E540Owned {
+    u8 pad00[0x24];
+    void *effects[5];
+    u8 pad38[0x58];
+    u16 soundHandle;
+} Game12E540Owned;
 
-    p = (u8 *)arg0 + 0x110;
-    if (*(u16 *)(p + 0x90) != 0) {
-        func_100111C8(*(u16 *)(p + 0x90));
+typedef struct Game12E540Owner {
+    u8 pad00[0x110];
+    Game12E540Owned owned;
+} Game12E540Owner;
+
+void func_15101090(Game12E540Owner *owner) {
+    Game12E540Owned *owned;
+
+    owned = &owner->owned;
+    if (owned->soundHandle != 0) {
+        func_100111C8(owned->soundHandle);
     }
-    if (*(void **)(p + 0x28) != NULL) {
-        effectNodeDestroy(*(void **)(p + 0x28));
+    if (owned->effects[1] != NULL) {
+        effectNodeDestroy(owned->effects[1]);
     }
-    if (*(void **)(p + 0x2C) != NULL) {
-        effectNodeDestroy(*(void **)(p + 0x2C));
+    if (owned->effects[2] != NULL) {
+        effectNodeDestroy(owned->effects[2]);
     }
-    if (*(void **)(p + 0x24) != NULL) {
-        effectNodeDestroy(*(void **)(p + 0x24));
+    if (owned->effects[0] != NULL) {
+        effectNodeDestroy(owned->effects[0]);
     }
-    if (*(void **)(p + 0x30) != NULL) {
-        effectNodeDestroy(*(void **)(p + 0x30));
+    if (owned->effects[3] != NULL) {
+        effectNodeDestroy(owned->effects[3]);
     }
-    if (*(void **)(p + 0x34) != NULL) {
-        effectNodeDestroy(*(void **)(p + 0x34));
+    if (owned->effects[4] != NULL) {
+        effectNodeDestroy(owned->effects[4]);
     }
-    func_1513CA6C(arg0);
+    func_1513CA6C(owner);
 }
 
-void func_15101148(void *arg0) {
-    u8 *p;
+void func_15101148(Game12E540Owner *owner) {
+    Game12E540Owned *owned;
 
-    p = (u8 *)arg0 + 0x110;
-    if (*(void **)(p + 0x28) != NULL) {
-        func_1516979C(*(void **)(p + 0x28));
+    owned = &owner->owned;
+    if (owned->effects[1] != NULL) {
+        func_1516979C(owned->effects[1]);
     }
-    if (*(void **)(p + 0x2C) != NULL) {
-        func_1516979C(*(void **)(p + 0x2C));
+    if (owned->effects[2] != NULL) {
+        func_1516979C(owned->effects[2]);
     }
-    if (*(void **)(p + 0x24) != NULL) {
-        func_1516979C(*(void **)(p + 0x24));
+    if (owned->effects[0] != NULL) {
+        func_1516979C(owned->effects[0]);
     }
-    if (*(void **)(p + 0x30) != NULL) {
-        func_1516979C(*(void **)(p + 0x30));
+    if (owned->effects[3] != NULL) {
+        func_1516979C(owned->effects[3]);
     }
-    if (*(void **)(p + 0x34) != NULL) {
-        func_1516979C(*(void **)(p + 0x34));
+    if (owned->effects[4] != NULL) {
+        func_1516979C(owned->effects[4]);
     }
-    func_1513CAA0(arg0);
+    func_1513CAA0(owner);
 }
 
-void func_151011E8(u8 *arg0) {
-    u8 *temp_v0;
+void func_151011E8(u8 *node) {
+    Game12E540Owned *owned;
 
-    temp_v0 = *(u8 **)(arg0 + 0x124) + 0x110;
-    *(s32 *)(temp_v0 + 0x28) = 0;
-    func_1513CA6C(arg0);
+    owned = &(*(Game12E540Owner **)(node + 0x124))->owned;
+    owned->effects[1] = 0;
+    func_1513CA6C(node);
 }
 
-void func_15101210(u8 *arg0) {
-    u8 *temp_v0;
+void func_15101210(u8 *node) {
+    Game12E540Owned *owned;
 
-    temp_v0 = *(u8 **)(arg0 + 0x124) + 0x110;
-    *(s32 *)(temp_v0 + 0x28) = 0;
-    func_1513CAA0(arg0);
+    owned = &(*(Game12E540Owner **)(node + 0x124))->owned;
+    owned->effects[1] = 0;
+    func_1513CAA0(node);
 }
 
-void func_15101238(u8 *arg0) {
-    u8 *temp_v0;
+void func_15101238(u8 *node) {
+    Game12E540Owned *owned;
 
-    temp_v0 = *(u8 **)(arg0 + 0x18) + 0x110;
-    *(s32 *)(temp_v0 + 0x2C) = 0;
-    func_151617C4(arg0);
+    owned = &(*(Game12E540Owner **)(node + 0x18))->owned;
+    owned->effects[2] = 0;
+    func_151617C4(node);
 }
 
-void func_15101260(u8 *arg0) {
-    u8 *temp_v0;
+void func_15101260(u8 *node) {
+    Game12E540Owned *owned;
 
-    temp_v0 = *(u8 **)(arg0 + 0x18) + 0x110;
-    *(s32 *)(temp_v0 + 0x2C) = 0;
-    func_151617E4(arg0);
+    owned = &(*(Game12E540Owner **)(node + 0x18))->owned;
+    owned->effects[2] = 0;
+    func_151617E4(node);
 }
 
-void func_15101288(u8 *arg0) {
-    u8 *temp_v0;
+void func_15101288(u8 *node) {
+    Game12E540Owned *owned;
 
-    temp_v0 = *(u8 **)(arg0 + 0xD0) + 0x110;
-    *(s32 *)(temp_v0 + 0x24) = 0;
-    func_1513173C(arg0);
+    owned = &(*(Game12E540Owner **)(node + 0xD0))->owned;
+    owned->effects[0] = 0;
+    func_1513173C(node);
 }
 
-void func_151012B0(u8 *arg0) {
-    u8 *temp_v0;
+void func_151012B0(u8 *node) {
+    Game12E540Owned *owned;
 
-    temp_v0 = *(u8 **)(arg0 + 0xD0) + 0x110;
-    *(s32 *)(temp_v0 + 0x24) = 0;
-    func_1513175C(arg0);
+    owned = &(*(Game12E540Owner **)(node + 0xD0))->owned;
+    owned->effects[0] = 0;
+    func_1513175C(node);
 }
 
-void func_151012D8(u8 *arg0) {
-    u8 *temp_v0;
+void func_151012D8(u8 *node) {
+    Game12E540Owned *owned;
 
-    temp_v0 = *(u8 **)(arg0 + 0x170) + 0x110;
-    *(s32 *)(temp_v0 + 0x30) = 0;
-    func_151411A4(arg0);
+    owned = &(*(Game12E540Owner **)(node + 0x170))->owned;
+    owned->effects[3] = 0;
+    func_151411A4(node);
 }
 
-void func_15101300(u8 *arg0) {
-    u8 *temp_v0;
+void func_15101300(u8 *node) {
+    Game12E540Owned *owned;
 
-    temp_v0 = *(u8 **)(arg0 + 0x170) + 0x110;
-    *(s32 *)(temp_v0 + 0x30) = 0;
-    func_151411C4(arg0);
+    owned = &(*(Game12E540Owner **)(node + 0x170))->owned;
+    owned->effects[3] = 0;
+    func_151411C4(node);
 }
-void func_15101328(u8 *arg0) {
-    u8 *temp_v0;
+void func_15101328(u8 *node) {
+    Game12E540Owned *owned;
 
-    temp_v0 = *(u8 **)(arg0 + 0xA8) + 0x110;
-    *(s32 *)(temp_v0 + 0x34) = 0;
-    func_1513173C(arg0);
+    owned = &(*(Game12E540Owner **)(node + 0xA8))->owned;
+    owned->effects[4] = 0;
+    func_1513173C(node);
 }
-void func_15101350(u8 *arg0) {
-    u8 *temp_v0;
 
-    temp_v0 = *(u8 **)(arg0 + 0xA8) + 0x110;
-    *(s32 *)(temp_v0 + 0x34) = 0;
-    func_1513175C(arg0);
+void func_15101350(u8 *node) {
+    Game12E540Owned *owned;
+
+    owned = &(*(Game12E540Owner **)(node + 0xA8))->owned;
+    owned->effects[4] = 0;
+    func_1513175C(node);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_12E540/func_15101378.s")
 #pragma GLOBAL_ASM("asm/nonmatchings/game_12E540/func_151019C4.s")

@@ -3,50 +3,49 @@
 #define PROTO_GAME_GAME_C2350_H
 #include "types.h"
 #include "PR/gbi.h"
-struct GameC2350Command;
-struct GameC2350Input;
-struct GameC2350Output;
-struct GameC2350Owner;
+struct GameC2350Sprite;
+struct GameC2350Texture;
+struct GameC2350TextureState;
 #ifndef PROTO_SKIP_func_15094EA0
 void func_15094EA0(s32);
 #endif
 #ifndef PROTO_SKIP_func_15094F40
-struct GameC2350Command *func_15094F40(struct GameC2350Command *);
+Gfx *func_15094F40(Gfx *);
 #endif
 #ifndef PROTO_SKIP_func_15094F70
-s32 func_15094F70(s32, struct GameC2350Input *, s32, struct GameC2350Owner *, s32, s32, s32, s32, s32);
+Gfx *func_15094F70(Gfx *, struct GameC2350Texture *, s32, struct GameC2350Sprite *, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15094FE8
-s32 func_15094FE8(s32, struct GameC2350Input *, s32, struct GameC2350Owner *, s32, s32, s32, s32, s32, s32, s32);
+Gfx *func_15094FE8(Gfx *, struct GameC2350Texture *, s32, struct GameC2350Sprite *, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15095060
-void func_15095060(struct GameC2350Input *, s32, struct GameC2350Owner *);
+void func_15095060(struct GameC2350Texture *, s32, struct GameC2350Sprite *);
 #endif
 #ifndef PROTO_SKIP_func_150950D4
-s32 func_150950D4(Gfx *, struct GameC2350Output *, s32, s32, s32, s32, s32, s32, s32, s32);
+Gfx *func_150950D4(Gfx *, struct GameC2350TextureState *, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1509563C
 s32 func_1509563C(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32);
 #endif
 #ifndef PROTO_SKIP_func_15095760
-struct GameC2350Command *func_15095760(struct GameC2350Command *, s16 *);
+Gfx *func_15095760(Gfx *, struct GameC2350Sprite *);
 #endif
 #ifndef PROTO_SKIP_func_150958B0
-struct GameC2350Command *func_150958B0(struct GameC2350Command *, s16 *, s32 *);
+Gfx *func_150958B0(Gfx *, struct GameC2350Sprite *, s32 *);
 #endif
 #ifndef PROTO_SKIP_func_15095A48
-s32 func_15095A48(s32, void *, f32, f32);
+Gfx *func_15095A48(Gfx *, struct GameC2350Sprite *, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15095A90
-s32 func_15095A90(s32, void *, f32, f32, f32, s32, s32, s32, s32);
+Gfx *func_15095A90(Gfx *, struct GameC2350Sprite *, f32, f32, f32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15095B08
-void func_15095B08(void *, f32, f32, f32, s32, s32 *);
+void func_15095B08(struct GameC2350Sprite *, f32, f32, f32, s32, s32 *);
 #endif
 #ifndef PROTO_SKIP_func_15095D0C
-void func_15095D0C(s32, void *);
+void func_15095D0C(Gfx *, struct GameC2350Sprite *);
 #endif
 #ifndef PROTO_SKIP_func_15096934
-struct GameC2350Command *func_15096934(struct GameC2350Command *);
+Gfx *func_15096934(Gfx *);
 #endif
 #endif
