@@ -167,3 +167,5 @@
 {"ts":"2026-11-30T06:32:03Z","spawn_key":"lead-decomp.D4N","agent":"D4N","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-11-30T06:43:16Z","spawn_key":"lead-decomp.D4O","agent":"D4O","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-11-30T06:56:09Z","spawn_key":"lead-decomp.D4P","agent":"D4P","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-11-30T07:22:15Z","spawn_key":"lead-decomp.D4R","agent":"D4R","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-11-30T07:42:05Z","spawn_key":"lead-decomp.D4Q","agent":"D4Q","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
