@@ -17,83 +17,74 @@
 void func_15104A80(void *);
 extern s32 currentLevel;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151177C0 CURRENT (2220) */
 void func_151177C0(void *arg0) {
-    void (*var_t0)(void *);
-    s16 temp_v0_2;
-    s16 temp_v0_3;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_a3;
-    s32 var_t1;
-    s32 var_v0;
-    u16 temp_v1;
-    u8 temp_t9;
-    u8 temp_v0;
+    void (*callback)(void *);
+    s32 target;
+    s32 offset;
+    s32 locked;
+    s32 mode;
+    s32 step;
+    s32 held;
+    s16 pos;
 
-    temp_v0 = *(u8 *)((u8 *)arg0 + 0x73);
-    temp_v1 = *(u16 *)((u8 *)arg0 + 0x54);
-    var_a1 = 0x28;
-    var_t1 = 3;
-    var_a2 = 0;
-    var_t0 = 0;
-    var_a3 = temp_v0 & 3;
-    if ((temp_v1 == 0x800B) && (currentLevel == 0xC)) {
-        var_a1 = 0x22;
+    offset = 0x28;
+    step = 3;
+    locked = 0;
+    callback = NULL;
+    mode = *(u8 *)((u8 *)arg0 + 0x73) & 3;
+    held = *(u8 *)((u8 *)arg0 + 0x73) & 4;
+    if (*(u16 *)((u8 *)arg0 + 0x54) == 0x800B && currentLevel == 0xC) {
+        offset = 0x22;
     } else if (currentLevel == 0x31) {
-        var_a1 = 0x14;
-        var_a2 = 1;
+        offset = 0x14;
+        locked = 1;
     } else if (currentLevel == 0xA) {
-        var_a1 = 0x14;
-        var_a2 = 1;
+        offset = 0x14;
+        locked = 1;
     } else if (currentLevel == 0x34) {
-        var_a1 = 0xA;
-        var_a2 = 1;
-        var_t1 = 6;
-        var_t0 = func_15104A80;
-    } else if (temp_v1 == 4) {
-        var_a1 = 0xF;
+        offset = 0xA;
+        locked = 1;
+        step = 6;
+        callback = func_15104A80;
+    } else if (*(u16 *)((u8 *)arg0 + 0x54) == 4) {
+        offset = 0xF;
     }
-    var_v0 = *(s32 *)((u8 *)arg0 + 0x7C);
-    if (var_v0 == 0) {
-        var_v0 = *(s16 *)((u8 *)arg0 + 0x12) | 0x80000000;
-        *(s32 *)((u8 *)arg0 + 0x7C) = var_v0;
+    if (*(s32 *)((u8 *)arg0 + 0x7C) == 0) {
+        *(s32 *)((u8 *)arg0 + 0x7C) = *(s16 *)((u8 *)arg0 + 0x12) | 0x80000000;
     }
-    if (var_a3 == 3) {
-        temp_v0_2 = (s16) var_v0 - var_a1;
-        if (temp_v0_2 != *(s16 *)((u8 *)arg0 + 0x12)) {
-            *(s16 *)((u8 *)arg0 + 0x12) = temp_v0_2;
+    target = (s16)(*(s32 *)((u8 *)arg0 + 0x7C) & 0xFFFF);
+    if (mode == 3) {
+        pos = target - offset;
+        if (pos != *(s16 *)((u8 *)arg0 + 0x12)) {
+            *(s16 *)((u8 *)arg0 + 0x12) = pos;
         }
-        if ((var_a2 != 0) && !(*(u8 *)((u8 *)arg0 + 0x4F) & 4) && !(temp_v0 & 4)) {
-            var_a3 = 1;
+        if (locked && !(*(u8 *)((u8 *)arg0 + 0x4F) & 4) && !held) {
+            mode = 1;
         }
-    } else if (var_a3 == 0) {
-        if ((s16) ((s16) var_v0 - var_a1) != *(s16 *)((u8 *)arg0 + 0x12)) {
-            *(s16 *)((u8 *)arg0 + 0x12) = (s16) var_v0;
+    } else if (mode == 0) {
+        if ((s16)(target - offset) != *(s16 *)((u8 *)arg0 + 0x12)) {
+            *(s16 *)((u8 *)arg0 + 0x12) = target;
         }
-    } else if (var_a3 == 2) {
-        temp_v0_3 = (s16) var_v0 - var_a1;
-        *(s16 *)((u8 *)arg0 + 0x12) = (s16) (*(s16 *)((u8 *)arg0 + 0x12) - var_t1);
-        if (temp_v0_3 >= *(s16 *)((u8 *)arg0 + 0x12)) {
-            *(s16 *)((u8 *)arg0 + 0x12) = temp_v0_3;
-            var_a3 = 3;
-            if (var_t0 != 0) {
-                var_t0(arg0);
+    } else if (mode == 2) {
+        pos = target - offset;
+        *(s16 *)((u8 *)arg0 + 0x12) -= step;
+        if (pos >= *(s16 *)((u8 *)arg0 + 0x12)) {
+            *(s16 *)((u8 *)arg0 + 0x12) = pos;
+            mode = 3;
+            if (callback != NULL) {
+                callback(arg0);
             }
         }
-    } else if (var_a3 == 1) {
-        *(s16 *)((u8 *)arg0 + 0x12) = (s16) (*(s16 *)((u8 *)arg0 + 0x12) + 3);
-        if (*(s16 *)((u8 *)arg0 + 0x12) >= (s16) var_v0) {
-            *(s16 *)((u8 *)arg0 + 0x12) = (s16) var_v0;
-            var_a3 = 0;
+    } else if (mode == 1) {
+        *(s16 *)((u8 *)arg0 + 0x12) += 3;
+        if (*(s16 *)((u8 *)arg0 + 0x12) >= target) {
+            *(s16 *)((u8 *)arg0 + 0x12) = target;
+            mode = 0;
         }
     }
-    temp_t9 = *(u8 *)((u8 *)arg0 + 0x73) & 0xFFFC;
-    *(u8 *)((u8 *)arg0 + 0x73) = temp_t9;
-    *(u8 *)((u8 *)arg0 + 0x73) = (u8) (temp_t9 | var_a3);
+    *(u8 *)((u8 *)arg0 + 0x73) &= ~3;
+    *(u8 *)((u8 *)arg0 + 0x73) |= mode;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151177C0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_144C70/func_151177C0.s")
 f32 func_15047C00(f32);                             /* extern */
 f32 func_15047D60(f32);                             /* extern */
 s32 func_150AD9A0(s32, s32, s32);              /* extern */
@@ -544,43 +535,43 @@ void func_151193AC(void *arg0, void *arg1) {
         }
     }
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151193F4 CURRENT (1610) */
 void func_151193F4(void *arg0) {
-    s32 temp_t0;
-    s16 temp_v0;
-    s32 temp_v1;
+    s32 range;
+    s32 speed;
+    s32 scale;
+    s32 offset;
+    s32 target;
+    s32 diff;
 
     if (*(s32 *)((u8 *)arg0 + 0x84) == 0) {
-        *(s32 *)((u8 *)arg0 + 0x84) = (s32) (*(s16 *)((u8 *)arg0 + 0x12) | 0x80000000);
+        *(s32 *)((u8 *)arg0 + 0x84) = *(s16 *)((u8 *)arg0 + 0x12) | 0x80000000;
     }
-    temp_v1 = *(s32 *)((u8 *)arg0 + 0x7C);
-    if (temp_v1 != 0) {
-        temp_v0 = *(s16 *)((u8 *)arg0 + 0x12);
-        *(u8 *)((u8 *)arg0 + 0x73) = (u8) (*(u8 *)((u8 *)arg0 + 0x73) & 0xFFFC);
-        temp_t0 = ((s32) ((((s32) *(s32 *)((u8 *)arg0 + 0x3C) >> 0x10) & 0xFFFF) * *(s32 *)((u8 *)arg0 + 0x80)) / 256) + (s16) *(volatile s32 *)((u8 *)arg0 + 0x84);
-        {
-            s32 temp_a1 = temp_v0 - temp_t0;
-        if (temp_t0 != temp_v0) {
-            if (temp_a1 < 0) {
-                if (-temp_a1 < temp_v1) {
-                    *(s16 *)((u8 *)arg0 + 0x12) = temp_t0;
+    range = *(s32 *)((u8 *)arg0 + 0x7C);
+    if (range != 0) {
+        scale = *(s32 *)((u8 *)arg0 + 0x80);
+        offset = (s16)(*(s32 *)((u8 *)arg0 + 0x84) & 0xFFFF);
+        speed = (*(s32 *)((u8 *)arg0 + 0x3C) >> 16) & 0xFFFF;
+        *(u8 *)((u8 *)arg0 + 0x73) &= ~3;
+        target = speed * scale / 256 + offset;
+        if (*(s16 *)((u8 *)arg0 + 0x12) != target) {
+            diff = *(s16 *)((u8 *)arg0 + 0x12) - target;
+            if (diff < 0) {
+                if (-diff < range) {
+                    *(s16 *)((u8 *)arg0 + 0x12) = target;
                 } else {
-                    *(s16 *)((u8 *)arg0 + 0x12) = (s16) (temp_v0 + temp_v1);
+                    *(s16 *)((u8 *)arg0 + 0x12) = *(s16 *)((u8 *)arg0 + 0x12) + range;
                 }
-            } else if (temp_a1 < temp_v1) {
-                *(s16 *)((u8 *)arg0 + 0x12) = temp_t0;
+            } else if (diff < range) {
+                *(s16 *)((u8 *)arg0 + 0x12) = target;
             } else {
-                *(s16 *)((u8 *)arg0 + 0x12) = (s16) (temp_v0 - temp_v1);
+                *(s16 *)((u8 *)arg0 + 0x12) = *(s16 *)((u8 *)arg0 + 0x12) - range;
             }
-            *(u8 *)((u8 *)arg0 + 0x73) = (u8) *(u8 *)((u8 *)arg0 + 0x73);
+            *(u8 *)((u8 *)arg0 + 0x73) |= 0; // ORIG: re-stores flags 0x73 unchanged (lbu/sb at 0x151194B4)
             return;
         }
-        *(u8 *)((u8 *)arg0 + 0x73) = (u8) (*(u8 *)((u8 *)arg0 + 0x73) | 3);
+        *(u8 *)((u8 *)arg0 + 0x73) |= 3;
     }
-        }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151193F4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_144C70/func_151193F4.s")
 void func_151194D4(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s8 *cmd;
     u32 word;
@@ -656,102 +647,6 @@ void func_151194D4(void *, void *, s32, s32);
 f32 func_150484A0(f32, f32);
 extern f32 D_800A315C;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151196D4 CURRENT (970) */
-void func_151196D4(Game144C70VertexState *arg0) {
-    Game144C70Vertex *vertex;
-    Game144C70Vertex *base;
-    s32 threshold;
-    s32 group;
-    s32 index;
-    s32 count;
-    s32 more;
-    s32 sumX, sumZ;
-    s32 angle;
-    u8 inverse;
-    s32 z;
-    f32 scale, cosine, sine;
-    f32 originalX, originalZ;
-
-    sumX = arg0->kind;
-    vertex = arg0->vertices;
-    threshold = 100;
-    if (sumX == 0x21 || sumX == 0x22) {
-        threshold = 400;
-    }
-    count = arg0->count;
-    arg0->active = 1;
-    group = 0;
-    index = 0;
-    if (count > 0) {
-        do {
-            if (vertex->group == 0) {
-                z = vertex->z;
-                sumX = vertex->x;
-                sumX = (s32)((u32)(z * z) + (u32)(sumX * sumX));
-                if (threshold < sumX) {
-                    group++;
-                    vertex->group = group;
-                    func_151194D4(arg0, vertex, threshold, group);
-                    count = arg0->count;
-                }
-            }
-            index++;
-            vertex++;
-        } while (index < count);
-    }
-    if (group != 0) {
-        scale = D_800A315C;
-        do {
-            count = arg0->count;
-            base = arg0->vertices;
-            sumX = 0;
-            sumZ = 0;
-            index = 0;
-            vertex = base;
-            if (count > 0) {
-sum_vertices:
-                index++;
-                more = index < count;
-                if (group == vertex->group) {
-                    sumX += vertex->x;
-                    sumZ += vertex->z;
-                }
-                vertex++;
-                if (more) {
-                    goto sum_vertices;
-                }
-            }
-            if (sumX != 0 || sumZ != 0) {
-                vertex = base;
-                angle = (s32)(func_150484A0((f32)sumX, (f32)sumZ) * scale) & 0xFF;
-                index = 0;
-                if (group < angle) {
-                    inverse = -angle;
-                    cosine = func_15048A40(inverse & 0xFF);
-                    sine = func_150489B0(inverse & 0xFF);
-                    count = arg0->count;
-                    if (count > 0) {
-                        do {
-                            index++;
-                            if (group == vertex->group) {
-                                originalZ = (f32)vertex->z;
-                                sumX = vertex->x;
-                                originalX = (f32)sumX;
-                                vertex->group = (((group - 1) & 3) << 8) | angle;
-                                vertex->x = (s32)(originalZ * cosine + originalX * sine);
-                                vertex->z = (s32)(originalZ * sine - originalX * cosine);
-                                count = arg0->count;
-                            }
-                            vertex++;
-                        } while (index < count);
-                    }
-                }
-            }
-            group--;
-        } while (group != 0);
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_151196D4 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_144C70/func_151196D4.s")
 s32 func_151EF610(void);
 struct127 *func_1505EFD0(s32);
