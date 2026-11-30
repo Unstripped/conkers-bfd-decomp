@@ -22,9 +22,14 @@ typedef struct GameAEB40NestedState {
 } GameAEB40NestedState;
 
 typedef struct GameAEB40State {
-    u8 pad0[0x14];
+    s32 interaction_state;
+    u8 id;
+    u8 unk5;
+    u8 pad6[0xE];
     f32 x, y, z;
-    u8 pad20[0xB2];
+    u8 pad20[0x45];
+    u8 linkedActorSlot;
+    u8 pad66[0x6C];
     s16 radius;
     u8 padD4[2];
     s16 height;
@@ -32,15 +37,19 @@ typedef struct GameAEB40State {
     f32 scale, inverse;
     u8 padE4[0x14];
     u32 flags_F8;
-    u8 padFC[0xCD];
+    u8 padFC[0x28];
+    u8 unk124;
+    u8 pad125[0xA4];
     u8 field_1C9;
     u8 field_1CA;
-    u8 pad1CB[0xF9];
+    u8 pad1CB[0xC1];
+    void *buffers[7][2];
     u8 *field_2C4;
     u8 field_2C8;
     u8 field_2C9;
     u8 pad2CA[0x52];
     GameAEB40NestedState *nested_31C;
+    u8 pad320[0xC];
 } GameAEB40State;
 
 void func_100226F0(void *, s32);
@@ -85,14 +94,14 @@ void func_15081690(GameAEB40State *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
     f32 sp110;
     s32 sp10C;
     s32 sp108;
-    s32 sp104;
+    s32 pad;
     s32 sp100;
     GameAEB40State *actor;
     s32 i;
     s32 best;
     s32 self;
     s32 r;
-    u8 map[0x1C];
+    u8 map[0x19];
     Vec3fAEB40 hit;
     Vec3fAEB40 point;
     Vec3fAEB40 normal;
@@ -119,18 +128,18 @@ void func_15081690(GameAEB40State *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
         arg8 = D_8009CBE0;
     }
     if (arg0 != NULL) {
-        self = ((u8 *)arg0)[0x124] - 1;
+        self = arg0->unk124 - 1;
     } else {
         self = -1;
     }
     func_100226F0(map, 0x19);
     for (i = 0; i < 0x19; i++) {
-        actor = (GameAEB40State *)((u8 *)&actors + i * 0x32C);
-        if (*(s32 *)actor == 0) {
+        actor = &((GameAEB40State *)actors)[i];
+        if (actor->interaction_state == 0) {
             continue;
         }
-        if (((u8 *)actor)[0x65] != 0) {
-            map[((u8 *)actor)[0x65] - 1] = i + 1;
+        if (actor->linkedActorSlot != 0) {
+            map[actor->linkedActorSlot - 1] = i + 1;
         }
     }
     if (arg9 == 0 && func_150AC9C0(arg1, arg2, arg3, arg4, arg5, arg6, &sp124, arg7->surface, &sp120, &sp11C, &sp118, &dist, &sp8C, &arg7->field_60, 0.0f) != 0 && dist < arg8) {
@@ -156,11 +165,11 @@ void func_15081690(GameAEB40State *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
         if (self == i) {
             continue;
         }
-        actor = (GameAEB40State *)((u8 *)&actors + i * 0x32C);
-        if (*(s32 *)actor == 0) {
+        actor = &((GameAEB40State *)actors)[i];
+        if (actor->interaction_state == 0) {
             continue;
         }
-        if (((u8 *)actor)[5] == 3) {
+        if (actor->unk5 == 3) {
             continue;
         }
         if (actor == arg0) {
@@ -595,34 +604,28 @@ s32 actorStartActionList(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
 }
 
 void func_150302F0(void *, s32);
-u8 *findActorById(s32);
+struct127 *findActorById(s32);
 void actorDestroy(u8 *, s32);
 
 void actorStopActionList(void *arg0, s32 arg1) {
-    s32 var_s1;
-    u8 *temp_v0;
-    GameAEB40EntryList *temp_s2;
-    s32 first;
+    s32 i;
+    u8 *entry;
+    u8 *entries;
+    GameAEB40EntryList *list;
+    struct127 *actor;
 
     func_150302F0(arg0, arg1);
     arg1 -= 1;
-    temp_s2 = &actionLists[arg1];
-    first = (s32)temp_s2->entries;
-    var_s1 = 0;
-    if ((s32)temp_s2->count > 0) {
-        arg1 = first;
-        do {
-            if (((u8 *)arg1)[3] == 0) {
-                temp_v0 = findActorById(((u8 *)arg1)[0]);
-                if ((temp_v0 != 0) &&
-                    ((((s32)((u8 *)arg0 - (u8 *)&actors) / 812) + 1) ==
-                     temp_v0[0x65])) {
-                    actorDestroy(temp_v0, 0);
-                }
+    list = &actionLists[arg1];
+    entries = list->entries;
+    for (i = 0; i < list->count; i++) {
+        entry = entries + i * 0x10;
+        if (entry[3] == 0) {
+            actor = findActorById(entry[0]);
+            if (actor != NULL && actor->linkedActorSlot == ((struct127 *)arg0 - (struct127 *)actors) + 1) {
+                actorDestroy((u8 *)actor, 0);
             }
-            var_s1 += 1;
-            arg1 += 0x10;
-        } while (var_s1 < (s32)temp_s2->count);
+        }
     }
 }
 extern u8 *modelInfoTable[];
@@ -768,7 +771,7 @@ s32 func_15083AC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     actor[4] = arg2;
     actor[0x66] = parent[0x66];
     actor[0x66] &= ~0x10;
-    actor[0x66] = actor[0x66]; // FAKE: keeps the target's second `sb` of the cleared flag byte
+    actor[0x66] = actor[0x66]; // ORIG: target stores the cleared flag byte to +0x66 a second time (sb t0,0x66(s2) at 0x15083BA4 after the one at 0x15083BA0)
     actor[0x1DD] = parent[0x1DD];
     actor[0x1DE] = parent[0x1DE];
     actor[0x1DF] = parent[0x1DE];
@@ -800,7 +803,7 @@ s32 func_15083AC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     for (i = 0; i <= maxPlayerIndex; i++) {
         ((void **)(actor + 0x304))[i] = func_1515D480(1);
     }
-    if (((s32 *)(actor + 0x300))[i] != 0) {
+    if (((void **)(actor + 0x304))[i - 1] != NULL) {
         actor[0x301] = 1;
     }
     *(void **)(actor + 0x314) = func_1515D440();
@@ -866,40 +869,40 @@ extern u8 D_800CC30B;
 extern s32 D_800CC5FC;
 
 void *findActorByUniqueId(u8 arg0) {
-    u8 *actor;
+    struct127 *actor;
     s32 i;
 
     if (arg0 == 0) {
-        return 0;
+        return NULL;
     }
-    actor = (u8 *)&actors;
-    for (i = 0; i < 0x1A; i++, actor += 0x32C) {
-        if ((*(s32 *)actor != 0) && (arg0 == actor[0x3B])) {
+    actor = (struct127 *)actors;
+    for (i = 0; i < 0x1A; i++, actor++) {
+        if (actor->interaction_state != 0 && actor->unique_id == arg0) {
             return actor;
         }
     }
-    return 0;
+    return NULL;
 }
 /* Call context: findActorByUniqueId: unique active project prototype */
 void *findActorByUniqueId(u8 arg0);
 
 s32 findActorIndexByUniqueId(u8 arg0) {
-    void *temp_v0;
+    struct127 *actor;
 
-    temp_v0 = findActorByUniqueId(arg0);
-    if (temp_v0 != 0) {
-        return (s32) ((u8 *)temp_v0 - (u8 *)&actors) / 0x32C;
+    actor = findActorByUniqueId(arg0);
+    if (actor != NULL) {
+        return actor - (struct127 *)actors;
     }
     return -1;
 }
-extern s32 *findActorBySpawnIndex(s32 arg0);
+struct127 *findActorBySpawnIndex(s32);
 
 s32 func_15084000(s32 arg0) {
-    s32 *temp_v0;
+    struct127 *actor;
 
-    temp_v0 = findActorBySpawnIndex(arg0);
-    if (temp_v0 != 0) {
-        return (s32) ((u8 *) temp_v0 - (u8 *) &actors) / 0x32C;
+    actor = findActorBySpawnIndex(arg0);
+    if (actor != NULL) {
+        return actor - (struct127 *)actors;
     }
     return -1;
 }
@@ -1107,30 +1110,29 @@ void func_15084558(GameAEB40State *arg0) {
     s32 freeShared;
     s32 freeRoute;
     s32 freeDefaults;
-    u8 *other;
+    GameAEB40State *other;
     u8 *entries;
     u32 *slot;
 
-    model = arg0->pad0[4];
+    model = arg0->id;
     if (model != 0xFF && modelStreamBase[model] != NULL) {
         count = arg0->field_2C9;
         list = arg0->field_2C4;
         func_1508434C(arg0);
         for (i = 0; i < count; i++) {
-            self = ((u8 *)arg0 - actors) / 0x32C;
+            self = arg0 - (GameAEB40State *)actors;
             freeShared = 1;
             freeRoute = 1;
             freeDefaults = 1;
             for (j = 0; j < i; j++) { // ORIG: body-less j < i scan the target keeps as an empty unrolled IV loop (0x84610-0x84648)
-                if (list[j] == list[i]) {
-                }
+                if (list[j] == list[i]) {} // FAKE: dead compare keeps the list+j pointer IV (v0) and list+i address (s0) of the empty scan alive
             }
             for (j = 0; j < 25; j++) {
                 if (j != self) {
-                    other = actors + j * 0x32C;
-                    if (*(s32 *)other != 0 && other[4] != 0xFF && other[5] != 2) {
-                        n = other[0x2C9];
-                        entries = *(u8 **)(other + 0x2C4);
+                    other = &((GameAEB40State *)actors)[j];
+                    if (other->interaction_state != 0 && other->id != 0xFF && other->unk5 != 2) {
+                        n = other->field_2C9;
+                        entries = other->field_2C4;
                         for (k = 0; k < n; k++) {
                             if (entries[k] == list[i]) {
                                 freeShared = 0;
@@ -1237,12 +1239,12 @@ void func_15084A18(void) {
         }
         if (D_800D2040[i] == 1 && modelStreamBase[i] != NULL && D_800C5C08[i] == 0) {
             for (n = 0; n < 0x19; n++) {
-                actor = (GameAEB40State *)((u8 *)&actors + n * 0x32C);
-                if (*(s32 *)actor != 0) {
+                actor = &((GameAEB40State *)actors)[n];
+                if (actor->interaction_state != 0) {
                     for (j = 0; j < actor->field_2C9; j++) {
                         for (k = 0; k < 2; k++) {
-                            if (((void *(*)[2])((u8 *)actor + 0x28C))[j][k] == modelStreamBase[i]) {
-                                ((void *(*)[2])((u8 *)actor + 0x28C))[j][k] = NULL;
+                            if (actor->buffers[j][k] == modelStreamBase[i]) {
+                                actor->buffers[j][k] = NULL;
                             }
                         }
                         if (i == actor->field_2C4[j]) {

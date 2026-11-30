@@ -43,6 +43,9 @@ s32 func_151D8FD4(void);
 #ifndef PROTO_SKIP_func_151D8FE0
 s32 func_151D8FE0(void);
 #endif
+#ifndef PROTO_SKIP_func_151D9014
+void *func_151D9014(f32 *, f32 *, u8, f32, s16, u8, f32, u8, f32, f32, u8, s32, u8, u8, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_151D93F4
 s32 func_151D93F4(s32, s32);
 #endif
@@ -87,6 +90,9 @@ u8 func_151D9ADC(void);
 #endif
 #ifndef PROTO_SKIP_func_151D9B34
 u8 func_151D9B34(void);
+#endif
+#ifndef PROTO_SKIP_func_151D9B8C
+void func_151D9B8C(u8, f32, u8, s32, f32 *, s16, u8, u8, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D9EB0
 void func_151D9EB0(u8 *);
