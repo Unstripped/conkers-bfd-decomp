@@ -1,5 +1,5 @@
-// func_1511D394 (src/game/game_1483E0.c): stage 6: full=2 text=2 reloc=0 shape=0; only 'lhu v0,4(t0); sra t6,v0,8' vs ours 'lhu t5..; sra t6,t5'. Derived (as1probe): ugen emits 'lhu $2; and $13,$2,0xffff; move $2,$13' for the '& 0xFFFF' FAKE and as1 renames the load to $13; 'try --delete 147' (drop that move) gives full=0, i.e. the target has a dead 'and $13' after 'lhu $2' (ring advanced, load kept in v0). A label between lhu and the and also keeps v0 but breaks the spill schedule. Tried: masks 0x1FFFF/0xFFFFFF/0x7FFFFFFF, u16/u32 angle, (u16) casts on load/var/use, mask at use sites, direct target->angle, '| 0', separate 'angle = (u16)angle', liveness probes; permuter 900s (-j2) found nothing below base.
-typedef struct R1483E0Pulse {
+// func_1511D394 (src/game/game_1483E0.c): stage 6: full=2 text=2 reloc=0 shape=0; only 'lhu v0,4(t0); sra t6,v0,8' vs ours 'lhu t5; sra t6,t5'. D4B diagnosis (as1probe scan records 100-160: the ONLY single edit reaching 0 is deleting ugen's 'move $2,$13' after 'lhu $2; and $13,$2,0xffff'): the target needs exactly one code-free ugen ring allocation anywhere between the first loop's last ring temp (exit-test lhu) and the angle sra, with the lhu still targeting v0. Any mask in the angle statement itself is defeated by as1 renaming the load to the mask register (lhu $2; and $13,$2,0xffff -> lhu $13). No mask: ring short by one (full=71). D4B tried (all 2/70/71/72/90): angle type u16/s16/u32/s32 x assignment plain/&0xFFFF/(u16)/(s32) x use (angle>>8)/((u16)angle>>8)/((angle&0xFFFF)>>8) (47 combos); double masks (angle&=0xFFFF, angle=(u16)angle, nested masks); s16 field; bitfield 'u32 angle:16' views; dead tests if(first)/if(angle)/if(i) (deleted by uopt). Next: a construct in the then-branch tail (after the loop: i=0 / pulse->phase=0 / first=1) or the else-arm that burns one ring temp with no code (Q0853 index-scale, Q1653, Q1799, Q0374 masks).
+typedef struct D4BPulse {
     f32 scale;
     f32 step;
     u16 offset;
@@ -10,14 +10,14 @@ typedef struct R1483E0Pulse {
     u8 phase_base;
     u8 phase;
     u8 pad12[2];
-} R1483E0Pulse;
+} D4BPulse;
 
-typedef struct R1483E0PulseTarget {
+typedef struct D4BPulseTarget {
     u8 pad0[4];
     u16 angle;
-} R1483E0PulseTarget;
+} D4BPulseTarget;
 
-typedef struct R1483E0PulseMesh {
+typedef struct D4BPulseMesh {
     u8 pad00[0x16];
     u16 count;
     u8 pad18[8];
@@ -31,12 +31,12 @@ typedef struct R1483E0PulseMesh {
     f32 position;
     u8 pad88[2];
     u8 alpha;
-} R1483E0PulseMesh;
+} D4BPulseMesh;
 
-extern R1483E0Pulse D_80089444[];
+extern D4BPulse D_80089444[];
 
-void func_1511D394(R1483E0PulseMesh *arg0) {
-    R1483E0PulseTarget *target;
+void func_1511D394(D4BPulseMesh *arg0) {
+    D4BPulseTarget *target;
     void *object;
     s32 other;
     u8 phase_add;
@@ -49,7 +49,7 @@ void func_1511D394(R1483E0PulseMesh *arg0) {
     s32 t_delta;
     s32 i;
     s16 *coords;
-    R1483E0Pulse *pulse;
+    D4BPulse *pulse;
     f32 scale;
     s32 first;
     s32 pad34;
@@ -62,7 +62,7 @@ void func_1511D394(R1483E0PulseMesh *arg0) {
     if (object == NULL) {
         return;
     }
-    target = *(R1483E0PulseTarget **)((u8 *)object + 0x7C);
+    target = *(D4BPulseTarget **)((u8 *)object + 0x7C);
     if (target == NULL) {
         return;
     }
@@ -110,14 +110,14 @@ void func_1511D394(R1483E0PulseMesh *arg0) {
     s_offset = arg0->position * amplitude;
     s_offset += offset;
     t_delta = t_delta * t_scale;
-    if (arg0->buffers[D_800BE9C0][0].t > 0x800) {
+    if (arg0->buffers[drawBufferIndex][0].t > 0x800) {
         t_delta -= 0x800;
     }
     for (i = 0; i < arg0->count; i++) {
-        arg0->buffers[D_800BE9C0][i].s = coords[i] - s_offset;
-        other = D_800BE9C0 == 0;
-        arg0->buffers[D_800BE9C0][i].t = arg0->buffers[other][i].t + t_delta;
+        arg0->buffers[drawBufferIndex][i].s = coords[i] - s_offset;
+        other = drawBufferIndex == 0;
+        arg0->buffers[drawBufferIndex][i].t = arg0->buffers[other][i].t + t_delta;
     }
-    pulse->phase += D_800BE9E4 * 2;
+    pulse->phase += frameTicks * 2;
     arg0->alpha = (func_150489B0(pulse->phase + pulse->phase_base) + 1.0f) * 0.5f * 205.0f + 50.0f;
 }

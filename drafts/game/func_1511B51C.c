@@ -1,4 +1,4 @@
-// func_1511B51C (src/game/game_1483E0.c): stage 3: full=95 text=131 reloc=0 shape=47; frame 0x60 vs 0x50: angle gets callee-saved f20 (target f12 caller-saved, spilled around func_15048A70). Locals declared in target home order (velocity 0x4C, desired, angle, difference 0x40, restitution, acceleration, mode, sound, target 0x2C, fraction 0x28, flags, original 0x20, index 0x1C); 'arg0->mode &= 0xFFFC; arg0->mode |= mode;' fixes mode v0/target v1. Remaining: FP priorities (accel f2 vs target f18, restitution f18 vs f2, cfe call-result temp -56 coloured f12 forbidding angle).
+// func_1511B51C (src/game/game_1483E0.c): stage 3: full=41 text=41 reloc=0 shape=43 (186 vs 187 insns, frame 0x58 vs 0x50). D4B lever: acceleration's adjsave (2.0 = 6 refs / divisor 3, 8 live blocks) beat the fabsf(difference) cfe temp and velocity (1.78), took f2, pushed the cfe temp to f12 and angle to callee-saved f20 (old frame 0x60). Loading acceleration right after restitution (before restitution's default, this draft) adds 2 blocks (divisor 4): angle f12, desired f14, velocity f16, acceleration f18 now match, no f20. Remaining: the acceleration lwc1 sits before the restitution compare (target: at the join after restitution's default, copied into the bc1fl delay slot), 0.0f constant f2 / restitution f0 swapped vs target, one extra frame word. Alternative 'if (arg0->acceleration == 0.0f)' (savings 5) gives exact FP colours but a field-load CSE word (+8, Q1824) and loses f0 for 0.0f (full=69). Tried: literals for D_800A31BC/C0/C4/C8 (=0.45/0.05/0.01/0.01; text unchanged), ternaries (80), if/else defaults (76), int 0 compares (73/75), compare/operand swaps (95-100). Next: extend acceleration's range by >=2 CFG nodes without moving its load.
 void func_1511B51C(Game1483E0Rotation *arg0) {
     f32 velocity;
     f32 desired;
@@ -29,10 +29,10 @@ void func_1511B51C(Game1483E0Rotation *arg0) {
     }
     if ((angle != desired) || (velocity != 0.0f)) {
         restitution = arg0->restitution;
+        acceleration = arg0->acceleration;
         if (restitution == 0.0f) {
             restitution = D_800A31BC;
         }
-        acceleration = arg0->acceleration;
         if (acceleration == 0.0f) {
             acceleration = 0.5f;
         }
