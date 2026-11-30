@@ -33,15 +33,15 @@ typedef struct Game18A8F0ValueNode {
 
 typedef struct Game18A8F0Light {
     struct Game18A8F0Light *next;
-    s8 field4;
+    u8 field4;
     u8 red;
     u8 green;
     u8 blue;
-    s8 field8;
-    s8 field9;
-    s8 fieldA;
+    u8 field8;
+    u8 field9;
+    u8 fieldA;
     u8 id;
-    s8 fieldC;
+    u8 fieldC;
     u8 padD[1];
     s16 x;
     s16 y;
@@ -187,7 +187,195 @@ Game18A8F0Command *func_1515D6D0(Game18A8F0Command *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515D914.s")
+f32 sqrtf(f32);
+#pragma intrinsic (sqrtf)
+
+extern struct108 *cameras;
+extern u8 D_800DCD30[4][3];
+void func_1515E278(s32, s32, s32, s32, u8 *, u32, s32);
+void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
+void func_1515EC78(Game18A8F0Light *, s32, u8 *, s32, s32, s32, s32);
+extern u8 D_800DCD40[];
+
+u32 *func_1515D914(u32 *cursor, s32 view, s32 x, s32 y, s32 z, u32 colorFlags, s32 base, s32 count,
+                   u8 *ambient, u8 *countOut, s32 mask, u8 *prevColor, s32 flags, Game18A8F0Light **lightsOut) {
+    s32 i;
+    Game18A8F0Light *light;
+    s32 numFound;
+    s32 pad;
+    s32 viewBit;
+    s16 pos[3];
+    u8 color[3];
+    u8 tint[3];
+    Game18A8F0Light *lights[12];
+    s32 dist[11];
+    s32 distSq;
+    u8 colorA[3];
+    u8 colorB[3];
+    u8 amountA;
+    u8 amountB;
+
+    viewBit = 1 << view;
+    func_1515E278(x, y, z, mask, color, colorFlags, flags);
+    if (flags & 2) {
+        func_1515E43C(x, y, z, mask, colorA, colorB, &amountA, &amountB);
+        for (i = 0; i < 3; i++) {
+            u8 level;
+
+            level = (((0xFF - color[i]) * amountA) >> 8) + color[i];
+            tint[i] = (colorA[i] * level) >> 8;
+            level = (((0xFF - color[i]) * amountB) >> 8) + color[i];
+            color[i] = (colorB[i] * level) >> 8;
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        if (prevColor != NULL) {
+            if (!(flags & 8)) {
+                color[i] = (color[i] + prevColor[i] * 3) >> 2;
+            }
+            prevColor[i] = color[i];
+        }
+        ambient[i] = ambient[i + 4] = color[i];
+    }
+    for (i = 0; i < count; i++) {
+        dist[i] = 0x7FFFFFFF;
+    }
+    if (!(flags & 1)) {
+        pos[0] = x;
+        pos[1] = y;
+        pos[2] = z;
+    } else {
+        f32 len;
+        f32 d[3];
+
+        d[0] = cameras[view].unk2BC - cameras[view].x_position;
+        d[1] = cameras[view].unk2C0 - cameras[view].y_position;
+        d[2] = cameras[view].unk2C4 - cameras[view].z_position;
+        len = sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+        if (len != 0) {
+            len = 1000.0f / len;
+            pos[0] = d[0] * len + x;
+            pos[1] = d[1] * len + y;
+            pos[2] = d[2] * len + z;
+        } else {
+            pos[0] = x;
+            pos[1] = y;
+            pos[2] = z;
+        }
+    }
+    numFound = 0;
+    for (light = lightList; light != NULL; light = light->next) {
+        s32 lpos[3];
+        s32 j;
+
+        if (!(light->fieldC & viewBit) && !(flags & 0x20) && (light->field8 & 1)) {
+            continue;
+        }
+        if (!(light->field8 & mask)) {
+            continue;
+        }
+        if (light->field9 != 0) {
+            continue;
+        }
+        if (light->fieldA & viewBit) {
+            continue;
+        }
+        j = count - 1; // FAKE: dead store; creates the count - 1 expression ahead of flags & 4, so PRE emits andi flags,4 after the count - 1 addiu in the field4 test (bnez delay slot)
+        if (light->field4 == 0) {
+            lpos[0] = light->x;
+            if (lpos[0] != -0x8000) {
+                lpos[1] = light->y;
+                lpos[2] = light->z;
+            } else {
+                f32 *source = (f32 *)((light->z & 0xFFFF) | (light->y << 16));
+
+                lpos[0] = source[0];
+                lpos[1] = source[1];
+                lpos[2] = source[2];
+            }
+            distSq = (pos[0] - lpos[0]) * (pos[0] - lpos[0]) + (pos[1] - lpos[1]) * (pos[1] - lpos[1]) + (pos[2] - lpos[2]) * (pos[2] - lpos[2]);
+            if (!(flags & 4) && (light->intensity << 17) < distSq) {
+                distSq = 0x7FFFFFFF;
+            }
+        }
+        if (flags & 4) {} else {} // FAKE: flags & 4 anticipated at the sort join (PRE hoists it into the field4 test) and three more uopt blocks (count/flags/cursor in s1/s2/s3)
+        for (i = 0; i < count - 1; i++) {
+            if (distSq < dist[i]) {
+                for (j = count - 2; j > i; j--) {
+                    dist[j] = dist[j - 1];
+                    lights[j] = lights[j - 1];
+                }
+                dist[i] = distSq;
+                lights[i] = light;
+                if (numFound != count - 1) {
+                    numFound++;
+                }
+                break;
+            }
+        }
+    }
+    if (count != 0) {
+        if (numFound & 1) {
+            pad = 1;
+            if (lightsOut != NULL) {
+                lightsOut[numFound] = NULL;
+            }
+        } else {
+            pad = 0;
+        }
+        if (countOut != NULL) {
+            if (pad) {
+                *countOut = (numFound + pad + 1) | 0x80;
+            } else {
+                *countOut = numFound + pad + 1;
+            }
+        }
+        { u32 *command = cursor; cursor += 2; command[0] = 0xDB020000; command[1] = (numFound + pad + 1) * 0x30; }
+    } else {
+        if (countOut != NULL) {
+            *countOut = numFound;
+        }
+        { u32 *command = cursor; cursor += 2; command[0] = 0xDB020000; command[1] = numFound * 0x30; }
+    }
+    if (count != 0) {
+        u8 *record;
+
+        record = (u8 *)(((drawBufferIndex * count + numFound) * 0x30) + base);
+        record[8] = ((s8 *)D_800DCD30[view])[0];
+        record[9] = ((s8 *)D_800DCD30[view])[1];
+        record[10] = ((s8 *)D_800DCD30[view])[2];
+        if (flags & 2) {
+            record[0] = record[4] = tint[0];
+            record[1] = record[5] = tint[1];
+            record[2] = record[6] = tint[2];
+        } else {
+            record[0] = record[4] = 0;
+            record[1] = record[5] = 0;
+            record[2] = record[6] = 0;
+        }
+        record -= numFound * 0x30;
+        for (i = 0; i < numFound; i++) {
+            light = lights[i];
+            if (lightsOut != NULL) {
+                lightsOut[i] = light;
+            }
+            if (flags & 0x20) {
+                light->fieldC |= viewBit;
+            } else {} // FAKE: one more final-loop block drops flags & 0x20 below the 0xDC280000 constant (t4/t3)
+            if (light->field4 == 0) {
+                func_1515EC78(light, view, record, x, y, z, flags);
+            }
+            { u32 *command = cursor; cursor += 2; command[0] = ((((u32)(i * 0x30 + 0x60) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = (u32)record; }
+            record += 0x30;
+        }
+        if (pad != 0) {
+            u32 *command = cursor; cursor += 2; command[0] = ((((u32)(i * 0x30 + 0x60) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = (u32)D_800DCD40;
+        }
+        { u32 *command = cursor; cursor += 2; command[0] = ((((u32)((i + pad + 1) * 0x30U + 0x30) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = ((drawBufferIndex * count + i) * 0x30) + base; }
+        { u32 *command = cursor; cursor += 2; command[0] = ((((u32)((i + pad + 2) * 0x30U + 0x30) >> 3) & 0xFF) << 8) | 0xDC280000 | 0xA; command[1] = (u32)ambient; }
+    }
+    return cursor;
+}
 struct Game18A8F0SearchNode;
 typedef struct Game18A8F0SearchEntry {
     u8 pad0[0x14];
@@ -200,7 +388,6 @@ typedef struct Game18A8F0SearchEntry {
 
 Game18A8F0SearchEntry *func_1515EB84(s32, s32, s32, s32,
                                      struct Game18A8F0SearchNode *);
-void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 extern u8 D_800DCD23;
 extern struct Game18A8F0SearchNode *pointType15List;
 
@@ -277,7 +464,6 @@ void func_1515E43C(s32 x, s32 y, s32 z, s32 unused, u8 *colorA,
         *amountB = D_800DCD3D;
     }
 }
-extern u8 D_800DCD40[];
 
 u32 *func_1515E544(u32 *cursor, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
     s32 count;
@@ -302,7 +488,6 @@ u32 *func_1515E544(u32 *cursor, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
     return cursor;
 }
 
-void func_1515E278(s32, s32, s32, s32, u8 *, u32, s32);
 extern u8 D_800D9E21;
 extern u8 *D_800D9E28[];
 
@@ -419,8 +604,6 @@ Game18A8F0SearchEntry *func_1515EB84(s32 x, s32 y, s32 z, s32 mask,
     return 0;
 }
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-f32 sqrtf(f32);
-#pragma intrinsic (sqrtf)
 extern u8 D_800D9C10[];
 
 void func_1515EC78(Game18A8F0Light *light, s32 slot, u8 *output, s32 x, s32 y, s32 z, s32 flags) {
