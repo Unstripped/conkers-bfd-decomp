@@ -16,40 +16,35 @@ void func_150A7A48(void *, void *, void *);
 void func_150A7BC0(void *);
 void func_150A8050(void *, f32, f32, f32);
 
-void func_15048B10(u8 *arg0, void *arg1) {
-    struct {
-        u8 sp34[0x40];
-        u8 sp74[0x40];
-        u8 spB4[0x40];
-        u8 spF4[0x40];
-        u8 sp134[0x40];
-        u8 sp174[0x40];
-        f32 sp1B4;
-        f32 sp1B8;
-        f32 sp1BC;
-        f32 sp1C0;
-        f32 sp1C4;
-        f32 sp1C8;
-        f32 sp1CC;
-        f32 sp1D0;
-        f32 sp1D4;
-    } locals;
+void func_15048B10(u8 *matrix, void *inverse) {
+    f32 posX;
+    f32 posY;
+    f32 posZ;
+    f32 scaleX;
+    f32 scaleY;
+    f32 scaleZ;
+    f32 angleX;
+    f32 angleY;
+    f32 angleZ;
+    f32 rotX[4][4];
+    f32 rotY[4][4];
+    f32 rotZ[4][4];
+    f32 translate[4][4];
+    f32 translateRotZ[4][4];
+    f32 translateRotZY[4][4];
 
-    decomposeMatrix(arg0, (s32)&locals.sp1D4, (s32)&locals.sp1D0,
-                  (s32)&locals.sp1CC, (s32)&locals.sp1BC,
-                  (s32)&locals.sp1B8, (s32)&locals.sp1B4,
-                  (s32)&locals.sp1C8, (s32)&locals.sp1C4,
-                  (s32)&locals.sp1C0);
-    func_150A7BC0(locals.spB4);
-    *(f32 *)(locals.spB4 + 0x30) = -locals.sp1D4;
-    *(f32 *)(locals.spB4 + 0x34) = -locals.sp1D0;
-    *(f32 *)(locals.spB4 + 0x38) = -locals.sp1CC;
-    func_150A8050(locals.sp174, -locals.sp1BC, 0.0f, 0.0f);
-    func_150A8050(locals.sp134, 0.0f, -locals.sp1B8, 0.0f);
-    func_150A8050(locals.spF4, 0.0f, 0.0f, -locals.sp1B4);
-    func_150A7A48(locals.spB4, locals.spF4, locals.sp74);
-    func_150A7A48(locals.sp74, locals.sp134, locals.sp34);
-    func_150A7A48(locals.sp34, locals.sp174, arg1);
+    decomposeMatrix(matrix, (s32)&posX, (s32)&posY, (s32)&posZ, (s32)&angleX, (s32)&angleY, (s32)&angleZ,
+                    (s32)&scaleX, (s32)&scaleY, (s32)&scaleZ);
+    func_150A7BC0(translate);
+    translate[3][0] = -posX;
+    translate[3][1] = -posY;
+    translate[3][2] = -posZ;
+    func_150A8050(rotX, -angleX, 0.0f, 0.0f);
+    func_150A8050(rotY, 0.0f, -angleY, 0.0f);
+    func_150A8050(rotZ, 0.0f, 0.0f, -angleZ);
+    func_150A7A48(translate, rotZ, translateRotZ);
+    func_150A7A48(translateRotZ, rotY, translateRotZY);
+    func_150A7A48(translateRotZY, rotX, inverse);
 }
 typedef struct Game75FC0Numerator5 {
     u8 unknown00[4];
@@ -160,37 +155,50 @@ f32 func_15048C30(f32 arg0, f32 arg1) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_15048C30 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_75FC0/func_15048C30.s")
 void func_15048F20(void *arg0, void *arg1, void *arg2) {
-    *(f32 *)((u8 *)arg2 + 0) = (f32) (*(f32 *)((u8 *)arg1 + 0) + *(f32 *)((u8 *)arg0 + 0));
-    *(f32 *)((u8 *)arg2 + 4) = (f32) (*(f32 *)((u8 *)arg1 + 4) + *(f32 *)((u8 *)arg0 + 4));
-    *(f32 *)((u8 *)arg2 + 8) = (f32) (*(f32 *)((u8 *)arg1 + 8) + *(f32 *)((u8 *)arg0 + 8));
+    Vec3f *a = arg0;
+    Vec3f *b = arg1;
+    Vec3f *sum = arg2;
+
+    sum->x = a->x + b->x;
+    sum->y = a->y + b->y;
+    sum->z = a->z + b->z;
 }
 void func_15048F58(void *arg0, void *arg1, void *arg2) {
-    *(f32 *)((u8 *)arg2 + 0) = (f32) (*(f32 *)((u8 *)arg0 + 0) - *(f32 *)((u8 *)arg1 + 0));
-    *(f32 *)((u8 *)arg2 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 4) - *(f32 *)((u8 *)arg1 + 4));
-    *(f32 *)((u8 *)arg2 + 8) = (f32) (*(f32 *)((u8 *)arg0 + 8) - *(f32 *)((u8 *)arg1 + 8));
+    Vec3f *a = arg0;
+    Vec3f *b = arg1;
+    Vec3f *diff = arg2;
+
+    diff->x = a->x - b->x;
+    diff->y = a->y - b->y;
+    diff->z = a->z - b->z;
 }
 void func_15048F90(void *arg0, void *arg1, void *arg2) {
-    *(f32 *)((u8 *)arg2 + 0) = (f32) (*(f32 *)((u8 *)arg1 + 0) - *(f32 *)((u8 *)arg0 + 0));
-    *(f32 *)((u8 *)arg2 + 4) = (f32) (*(f32 *)((u8 *)arg1 + 4) - *(f32 *)((u8 *)arg0 + 4));
-    *(f32 *)((u8 *)arg2 + 8) = (f32) (*(f32 *)((u8 *)arg1 + 8) - *(f32 *)((u8 *)arg0 + 8));
+    Vec3f *from = arg0;
+    Vec3f *to = arg1;
+    Vec3f *delta = arg2;
+
+    delta->x = to->x - from->x;
+    delta->y = to->y - from->y;
+    delta->z = to->z - from->z;
 }
 f32 func_15048C30(f32, f32);                        /* extern */
 extern f32 D_80099070;
 extern f32 D_80099074;
 
 
-f32 func_15048FC8(f32 *arg0) {
+f32 func_15048FC8(f32 *v) {
     f32 z;
     f32 length;
     f32 angle;
-    z = arg0[2];
-    length = sqrtf((arg0[0] * arg0[0]) + (z * z));
+
+    z = v[2];
+    length = sqrtf((v[0] * v[0]) + (z * z));
     if (length == 0.0f) {
         return 0.0f;
     }
-    angle = (-arg0[0]) / length;
-    angle = func_15048C30(angle, arg0[0]);
-    if (arg0[2] > 0.0f) {
+    angle = -v[0] / length; // FAKE: the angle local first holds the cosine argument; a dedicated cosine local moves the angle from $f12 to $f2 after the call
+    angle = func_15048C30(angle, v[0]);
+    if (v[2] > 0.0f) {
         angle = 270.0f - (angle * D_80099070);
     } else {
         angle = (angle * D_80099074) + 90.0f;
@@ -205,53 +213,59 @@ f32 func_15048FC8(f32 *arg0) {
 f32 func_15048864(f32, f32);                        /* extern */
 
 s32 func_150490A8(void *arg0) {
-    f32 temp_fa0;
-    f32 temp_fa1;
-    f32 temp_fv1;
-    s32 temp_ft3;
-    s32 var_v1;
+    Vec3f *v = arg0;
+    f32 x;
+    f32 z;
+    f32 length;
+    s32 angle;
 
-    temp_fa1 = *(f32 *)((u8 *)arg0 + 0);
-    temp_fv1 = *(f32 *)((u8 *)arg0 + 8);
-    temp_fa0 = sqrtf((temp_fa1 * temp_fa1) + (temp_fv1 * temp_fv1));
-    if (temp_fa0 == 0.0f) {
+    x = v->x;
+    z = v->z;
+    length = sqrtf((x * x) + (z * z));
+    if (length == 0.0f) {
         return 0;
     }
-    temp_fa0 = temp_fa1 / temp_fa0;
-    temp_ft3 = (s32) func_15048864(temp_fa0, temp_fa1);
-    var_v1 = temp_ft3;
-    if (*(f32 *)((u8 *)arg0 + 8) > 0.0f) {
-        if (temp_ft3 < 0x40) {
-            var_v1 = 0x80 - temp_ft3;
+    length = x / length; // FAKE: the length local reused for the x/length cosine keeps the sqrt result and the call argument in $f12 (a dedicated cosine local puts the length in $f16)
+    angle = (s32)func_15048864(length, x);
+    if (v->z > 0.0f) {
+        if (angle < 0x40) {
+            angle = 0x80 - angle;
         } else {
-            var_v1 = 0x180 - temp_ft3;
+            angle = 0x180 - angle;
         }
     }
-    return var_v1;
+    return angle;
 }
-void func_15049148(void *arg0, f32 arg1, void *arg2) {
-    *(f32 *)((u8 *)arg2 + 0) = (f32) (*(f32 *)((u8 *)arg0 + 0) * arg1);
-    *(f32 *)((u8 *)arg2 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 4) * arg1);
-    *(f32 *)((u8 *)arg2 + 8) = (f32) (*(f32 *)((u8 *)arg0 + 8) * arg1);
+void func_15049148(void *arg0, f32 scale, void *arg2) {
+    Vec3f *v = arg0;
+    Vec3f *out = arg2;
+
+    out->x = v->x * scale;
+    out->y = v->y * scale;
+    out->z = v->z * scale;
 }
-f32 func_150AD930();                                /* extern */
+f32 func_150AD930(Vec3f *);
 
 void func_1504917C(void *arg0, void *arg1) {
-    f32 temp_fv0;
-    f32 var_fv1;
+    Vec3f *v = arg0;
+    Vec3f *out = arg1;
+    f32 scale;
 
-    temp_fv0 = func_150AD930();
-    var_fv1 = temp_fv0;
-    if (temp_fv0 != 0.0f) {
-        var_fv1 = 1.0f / temp_fv0;
+    scale = func_150AD930(v);
+    if (scale != 0.0f) {
+        scale = 1.0f / scale;
     }
-    *(f32 *)((u8 *)arg1 + 0) = (f32) (*(f32 *)((u8 *)arg0 + 0) * var_fv1);
-    *(f32 *)((u8 *)arg1 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 4) * var_fv1);
-    *(f32 *)((u8 *)arg1 + 8) = (f32) (*(f32 *)((u8 *)arg0 + 8) * var_fv1);
+    out->x = v->x * scale;
+    out->y = v->y * scale;
+    out->z = v->z * scale;
 }
 void func_150491EC(void *arg0, void *arg1, void *arg2) {
-    *(f32 *)((u8 *)arg2 + 0) = (f32) (*(f32 *)((u8 *)arg1 + 0) - *(f32 *)((u8 *)arg0 + 0));
-    *(f32 *)((u8 *)arg2 + 4) = (f32) (*(f32 *)((u8 *)arg1 + 4) - *(f32 *)((u8 *)arg0 + 4));
-    *(f32 *)((u8 *)arg2 + 8) = (f32) (*(f32 *)((u8 *)arg1 + 8) - *(f32 *)((u8 *)arg0 + 8));
-    func_1504917C(arg2, arg2);
+    Vec3f *to = arg1;
+    Vec3f *from = arg0;
+    Vec3f *dir = arg2;
+
+    dir->x = to->x - from->x;
+    dir->y = to->y - from->y;
+    dir->z = to->z - from->z;
+    func_1504917C(dir, dir);
 }
