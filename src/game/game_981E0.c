@@ -1539,9 +1539,9 @@ typedef struct Game981E0FlameDescriptor {
     s8 field_038; /* +0x038 */
     s8 field_039; /* +0x039 */
     s8 field_03A; /* +0x03A */
-    u8 field_03B; /* +0x03B */
-    u8 field_03C; /* +0x03C */
-    u8 field_03D; /* +0x03D */
+    s8 field_03B; /* +0x03B */
+    s8 field_03C; /* +0x03C */
+    s8 field_03D; /* +0x03D */
     u8 field_03E; /* +0x03E */
     u8 opaque_03F[0x1];
     f32 field_040; /* +0x040 */
@@ -2214,9 +2214,9 @@ void func_15070898(s32 unused) {
     descriptor.field_038 = -1;
     descriptor.field_039 = 1;
     descriptor.field_03A = -1;
-    *(s8 *)&descriptor.field_03B = -1;
-    *(s8 *)&descriptor.field_03C = -1;
-    *(s8 *)&descriptor.field_03D = -1;
+    descriptor.field_03B = -1;
+    descriptor.field_03C = -1;
+    descriptor.field_03D = -1;
     descriptor.field_044 = -232.0f;
     descriptor.field_048 = 9.06999969f;
     descriptor.field_04C = -1;
@@ -2868,13 +2868,15 @@ void *findOwnedActor(void *owner, s32 matchIndex) {
     s32 id;
     s32 count;
     s32 i;
+    struct127 *actor;
 
-    id = (((u8 *)owner - (u8 *)&actors) / 0x32C) + 1;
+    id = ((struct127 *)owner - (struct127 *)&actors) + 1;
     count = 0;
     for (i = 0; i < 25; i++) {
-        if (id == ((u8 (*)[0x32C])&actors)[i][0x65]) {
+        actor = &((struct127 *)&actors)[i];
+        if (id == actor->linkedActorSlot) {
             if (count == matchIndex) {
-                return ((u8 (*)[0x32C])&actors)[i];
+                return actor;
             }
             count++;
         }
@@ -3066,9 +3068,10 @@ void func_150727F0(void) {
     s32 i;
 
     for (i = 0; i < 25; i++) {
-        if ((*(s32 *)((u8 (*)[0x32C])&actors)[i] != 0) && ((currentActorIndex + 1) == ((u8 (*)[0x32C])&actors)[i][0x65])) {
-            ((s32 *)((u8 (*)[0x32C])&actors)[i])[0x218 / 4] = 0;
-            ((u8 (*)[0x32C])&actors)[i][0x232] = commandArg;
+        if (((struct127 *)&actors)[i].interaction_state != 0
+            && currentActorIndex + 1 == ((struct127 *)&actors)[i].linkedActorSlot) {
+            ((struct127 *)&actors)[i].unk218 = 0;
+            ((struct127 *)&actors)[i].unk232 = commandArg;
         }
     }
 }
