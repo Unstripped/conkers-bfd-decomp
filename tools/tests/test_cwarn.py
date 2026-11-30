@@ -89,7 +89,7 @@ def test_copy_compiles_with_its_shadow_headers(tmp_path, monkeypatch):
     (tmp_path / "include" / "race.h").write_text('#include "actor.h"\n')
     a = tmp_path / ".scratch" / "A"
     a.mkdir(parents=True)
-    (a / "x.c").write_text('#include "race.h"\n')
+    (a / "x.c").write_bytes(b'#include "race.h"\n')  # LF: a CRLF copy is refused (Path.write_text writes CRLF on Windows)
     item = [(".scratch/A/x.c", None, "src/game/x.c")]
     seen = []
 
@@ -105,3 +105,20 @@ def test_copy_compiles_with_its_shadow_headers(tmp_path, monkeypatch):
     ws = cwarn.collect(item)[0]
     assert len(seen) == 2 and seen[1]["shadow"][1:] == [".scratch/A"]
     assert ws[0]["path"] == "include/race.h"  # the unchanged includer, under its include/ path
+
+
+def test_crlf_copy_is_refused_before_compiling(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(cwarn, "ROOT", str(tmp_path))
+    monkeypatch.setattr(cwarn, "SCRATCH", str(tmp_path / ".scratch" / "cwarn"))
+    monkeypatch.setattr(cwarn, "_static", {"key": ("makefile", "include")})
+    (tmp_path / ".scratch" / "A").mkdir(parents=True)
+    (tmp_path / ".scratch" / "A" / "x.c").write_bytes(b"int x;\r\nint y;\r\n")
+    monkeypatch.setattr(cwarn, "run_jobs", lambda jobs: pytest.fail("a CRLF copy must not be compiled"))
+    with pytest.raises(cwarn.CompileError, match="copy has CRLF line endings: .scratch/A/x.c"):
+        cwarn.collect([(".scratch/A/x.c", None, "src/game/x.c")])
+    with pytest.raises(cwarn.CompileError, match="copy has CRLF line endings: src/game/x.c"):
+        cwarn.collect([("src/game/x.c", "int x;\r\n", None)])  # text given: the same refusal
+    with pytest.raises(SystemExit) as ex:
+        cwarn.main(["list", "--as", "src/game/x.c", ".scratch/A/x.c"])
+    assert str(ex.value) == "cwarn: copy has CRLF line endings: .scratch/A/x.c"

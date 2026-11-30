@@ -8,7 +8,8 @@
 # rodata/library post-steps included, `tools/project.py steps`) into build/.scratch/. Output and
 # exit codes are tools/objdiff.py's: 0 OK, 3 TEXT OK (code matches, own data differs), 1 mismatch
 # (asm-differ diff of FUNC). With FUNC, the printed diff is FUNC's only (tools/asmdiff_func.py);
-# without it, the first function and everything after it.
+# without it, the first function and everything after it. Exit 2: the copy has CRLF line endings
+# (refused before compiling: cfe would print W513 for every line).
 # --reloc-ok: a relocation-only difference resolving to the same addresses (e.g. `D_15012340 + 5`
 # for a split splat label `D_15012345`) prints `RELOC-EQUIV OK` and exits 0.
 # Shadow headers (tools/shadow.py): a header beside the copy at an include/ path (`actor.h`,
@@ -48,6 +49,11 @@ fi
 
 COPY="${1#./}"
 ORIG="${2#./}"
+# A CRLF copy makes cfe print W513 for every line (and cwarn count them): refuse it before compiling.
+if grep -q $'\r' "$COPY" 2>/dev/null; then
+    echo "Error: copy has CRLF line endings: $COPY (write private copies with LF: newline='\\n')" >&2
+    exit 2
+fi
 EXP="expected/$(python3 tools/project.py obj "$ORIG")"
 [ -f "$EXP" ] || { echo "Error: expected object '$EXP' not found (run make expected)." >&2; exit 1; }
 

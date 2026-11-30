@@ -44,7 +44,7 @@ The first `tools/dk` call starts a persistent per-checkout container `conker-<ha
 | `tools/m2c.py` | starter C: `tools/dk python3 tools/m2c.py [-s SEG] FUNC` |
 | `tools/similar.py` | matched C functions resembling FUNC: `tools/dk python3 tools/similar.py [-s SEG] [-n N] [--min SCORE] FUNC...` |
 | `tools/objdiff.sh` | per-object compare of a `src` file vs `expected/`: `tools/objdiff.sh src/...c [FUNC]`; exit 0 OK, 3 TEXT OK (own data differs), 1 mismatch; with FUNC a mismatch prints only FUNC's diff (`tools/asmdiff_func.py` adds objdump `--disassemble=FUNC` to asm-differ) |
-| `tools/fdiff.sh` | same compare for a private copy: `tools/fdiff.sh [--non-matching] [--reloc-ok] [--shadow DIR]... <copy.c> <src/...c> [FUNC]`, built into `build/.scratch/` with exactly make's steps |
+| `tools/fdiff.sh` | same compare for a private copy: `tools/fdiff.sh [--non-matching] [--reloc-ok] [--shadow DIR]... <copy.c> <src/...c> [FUNC]`, built into `build/.scratch/` with exactly make's steps; a CRLF copy is refused (exit 2; `tools/cwarn.py` raises `CrlfError`): write copies with LF |
 | `tools/merge_drafts.py` | `snapshot src/...c` before agents copy a file; `merge [--base REV] src/...c <copies...>` 3-way merges copies back |
 | `tools/merge_gate.sh` | host: `tools/merge_gate.sh [--commit MSG [--stage PATH]...] <copy-dir> <base> src/...c...` merges, then builds HEAD + those files in the gate worktree (`CONKER_GATE_DIR`, default `.scratch/gate`); prints `GATE_OK` (and `COMMITTED`) only when both gate lines print |
 | `tools/unit_check.py` | unit bookkeeping: `count`, `handasm`, `empty-funcs`, `boundaries`, `coverage`, `left`, `vanished`, `drafts`, `protos`, `skeleton --seg S --src PATH --start 0xVRAM --end 0xVRAM` |
