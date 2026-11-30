@@ -793,33 +793,26 @@ void func_1506D584(void) {
     }
 }
 extern f32 D_80099D4C;
-void func_1506D6B4(void)
-{
-  f32 groundY;
-  unsigned short kind;
-  struct127 *actor;
-  struct127 *actorAlias;
-  actorAlias = (struct127 *)currentActor;
-  actor = actorAlias;
-  groundY = actor->groundY;
-  if (actor->groundY == D_80099D4C)
-  {
-    return;
-  }
-  if (groundY < ((f32) actor->unk1A6))
-  {
-    return;
-  }
-  if (((s32) actor->health) >= 2)
-  {
-    kind = 0x2C;
-  }
-  else
-  {
-    kind = 0x29;
-  }
-  *(&commandArg) = ((kind << 10) << 14) | ((*(&commandArg)) & 0xFFFF);
-  func_1506D584();
+void func_1506D6B4(void) {
+    f32 groundY;
+    u16 kind;
+    struct127 *actor;
+
+    actor = (struct127 *)currentActor;
+    groundY = actor->groundY;
+    if (actor->groundY == D_80099D4C) {
+        return;
+    }
+    if (groundY < (f32)actor->unk1A6) {
+        return;
+    }
+    if (actor->health >= 2) {
+        kind = 0x2C;
+    } else {
+        kind = 0x29;
+    }
+    commandArg = ((kind << 10) << 14) | (commandArg & 0xFFFF); // FAKE: two-step shift keeps the separate sll pair (a single kind << 24 changes the schedule)
+    func_1506D584();
 }
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 
@@ -2297,15 +2290,15 @@ void func_15070C40(u8 arg0);
 void func_15103E40(struct127 *, struct127 *, struct17 *, u8, s32, u8, s32);
 
 void func_15070C40(u8 arg0) {
-    struct17 tmp;
-    struct127 *a1 = (struct127 *)currentActor;
+    struct17 position;
+    struct127 *actor = (struct127 *)currentActor;
 
-    tmp.unk0 = a1->x_position;
-    tmp.unk4 = a1->y_position;
-    tmp.unk8 = a1->z_position;
+    position.unk0 = actor->x_position;
+    position.unk4 = actor->y_position;
+    position.unk8 = actor->z_position;
     func_15103E40(
-        a1->unk124 ? &((struct127 *)&actors)[a1->unk124 - 1] : a1,
-        a1, &tmp, arg0, 0, 0xFF, 0);
+        actor->unk124 ? &((struct127 *)&actors)[actor->unk124 - 1] : actor,
+        actor, &position, arg0, 0, 0xFF, 0);
 }
 void func_15070CDC(s32 unused) {
     func_15070C40(1);
