@@ -65,7 +65,6 @@ s32 func_1502B5C8(u32 *, s32, ...);
 s32 func_150859AC(s16, s16);
 s32 func_151DCEF0(u8 *, u8, u8 *, s32);
 
-#ifdef NON_MATCHING
 void func_15006BEC(s32 bank) {
     u64 flag;
     Game33990Record *record;
@@ -153,10 +152,6 @@ void func_15006BEC(s32 bank) {
         result = func_151DCEF0(D_800BE900, (slot << 4) + 4, D_800BE358, 0x80);
     }
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15006BEC.s")
-#endif
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1500707C CURRENT (993) */
 void func_1500707C(s32 arg0) {
