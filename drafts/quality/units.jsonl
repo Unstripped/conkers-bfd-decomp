@@ -125,3 +125,4 @@
 {"type": "unit", "t": "2026-11-30T21:30:03Z", "unit": "2026-11-30: cleanup Polishgamegame_215960", "commit": "1c3e0703f14d3273d031c3eead36cc91b5fc2f77"}
 {"type": "unit", "t": "2026-11-30T21:41:35Z", "unit": "2026-11-30: cleanup Polishgamegame_11D830", "commit": "bb90e91d29b6f2da173037f5d5caba05b6feb9c8"}
 {"type": "unit", "t": "2026-11-30T21:56:29Z", "unit": "2026-11-30: cleanup Cleanfunc_150F97EC", "commit": "5649e35a041db6c6ed96870a631fb7e4085ff5dd"}
+{"type": "unit", "t": "2026-11-30T22:54:08Z", "unit": "2026-11-30: continue unit close carry", "commit": "bf3a6b8013e2a4e3e68fe3a846c68df06a54a0e7"}
