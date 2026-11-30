@@ -2361,7 +2361,7 @@ void func_15070F60(s32 arg0) {
     Game981E0CopiedVector input;
     Game981E0CopiedVector second;
     f32 ranges[2];
-    Vec3f transformed;
+    f32 transformed[3];
     Game981E0Descriptor descriptor;
     s32 position[3];
 
@@ -2371,27 +2371,27 @@ void func_15070F60(s32 arg0) {
         ((currentActor[0x74] & 0xF) != 0xF)) {
         ranges[0] = randomUnitFloat() * 180.0f + 150.0f;
         ranges[1] = 2.0f * randomUnitFloat() + 2.5f;
-        matrixTransformOffset(input.values, (f32 *)&transformed,
-                      *(s32 *)(currentActor + 0x1D4) + ((((u8 *)&arg0)[3] != 0 ? 1 : 2) << 6));
-        func_15102B38((s32)currentActor, ((u8 *)&arg0)[3] != 0 ? 1 : 2,
+        matrixTransformOffset(input.values, transformed,
+                      *(s32 *)(currentActor + 0x1D4) + ((((u8 *)&arg0)[3] != 0 ? 1 : 2) << 6)); // FAKE: low byte of the s32 param home (lbu 155(sp) per use), stands in for a u8 parameter
+        func_15102B38((s32)currentActor, ((u8 *)&arg0)[3] != 0 ? 1 : 2, // FAKE: low byte of the s32 param home (lbu 155(sp) per use), stands in for a u8 parameter
                       (s32)&input, (s32)&second, ranges,
                       randomU32() % 5U + 5,
                       randomU32() % 156U + 100,
                       randomUnitFloat() * 4000.0f + 4000.0f,
-                      (s32)&transformed, 0xFF, 0, -1, 0xFF, 0);
+                      (s32)transformed, 0xFF, 0, -1, 0xFF, 0);
         descriptor.type = 3;
         descriptor.neg_one = -1;
         descriptor.lifetime = randomU32() % 5U + 3;
         descriptor.zero = 0;
-        position[0] = (s32)transformed.x;
-        position[1] = (s32)transformed.y;
-        position[2] = (s32)transformed.z;
+        position[0] = (s32)transformed[0];
+        position[1] = (s32)transformed[1];
+        position[2] = (s32)transformed[2];
         lightEffectCreate((u8 *)&descriptor, position,
                       randomU32() % 201U + 55,
                       0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 0);
-        func_151D5404(&transformed, 506.0f, 1013.0f,
+        func_151D5404(transformed, 506.0f, 1013.0f,
                       0.0009871669f, 0xF, 0x14, 0xFF, 0);
-        func_151D5334((f32 *)&transformed, 506.0f, 1013.0f,
+        func_151D5334(transformed, 506.0f, 1013.0f,
                       0.0009871669f, 5, 0xFF, 0);
     }
 }
