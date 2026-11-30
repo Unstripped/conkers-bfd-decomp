@@ -6,19 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_internal_call_callback_clusters.md
  */
 
-typedef struct Game61490Actor {
-    s32 active;
-    u8 type;
-    u8 pad5[0x1CC];
-    s8 field_1D1;
-    u8 pad1D2[2];
-    void *resources;
-    u8 pad1D8[0x10C];
-    s32 field_2E4;
-    u8 pad2E8[0x44];
-} Game61490Actor;
-
-extern Game61490Actor actors[];
+extern u8 actors[];
 
 GameCommand *func_150341BC(GameCommand *, s32);
 GameCommand *func_15034340(GameCommand *, s32);
@@ -29,128 +17,129 @@ void *func_150BE438(void *, s32);
 GameCommand *func_150B58F0(GameCommand *, s32);
 GameCommand *func_150F1B48(GameCommand *, s32);
 s32 func_1503DA3C(s32, s32);
-s16 *func_15034860(GameCommand *, Game61490Actor *, s32, s32);
+s16 *func_15034860(GameCommand *, struct127 *, s32, s32);
 
-void func_15033FE0(GameCommand *arg0, s32 arg1) {
-    Game61490Actor *actor;
+void func_15033FE0(GameCommand *command, s32 actorIndex) {
+    struct127 *actor;
     s32 first;
     GameCommand *cursor;
 
-    actor = &actors[arg1];
-    cursor = arg0;
-    if (actor->resources == 0) {
-        arg0->opcode = 0x1000;
+    actor = &((struct127 *)actors)[actorIndex];
+    cursor = command;
+    if (actor->matrices == 0) {
+        command->opcode = 0x1000;
         return;
     }
-    if (actor->active == 1) {
-        cursor = func_150341BC(arg0, arg1);
+    if (actor->interaction_state == 1) {
+        cursor = func_150341BC(command, actorIndex);
     } else {
-        switch (actor->type) {
+        switch (actor->id) {
         case 0x2B:
-            cursor = func_150D8590(arg0, arg1);
+            cursor = func_150D8590(command, actorIndex);
             break;
         case 0x28:
         case 0x77:
-            cursor = (GameCommand *)func_150344A0(&arg0->opcode, arg1);
+            cursor = (GameCommand *)func_150344A0(&command->opcode, actorIndex);
             break;
         case 0x4B:
-            cursor = func_150B58F0(arg0, arg1);
+            cursor = func_150B58F0(command, actorIndex);
             break;
         case 0x7B:
-            cursor = func_150F1B48(arg0, arg1);
+            cursor = func_150F1B48(command, actorIndex);
             break;
         case 0x8A:
-            cursor = func_15034420(arg0, arg1);
+            cursor = func_15034420(command, actorIndex);
             break;
         case 0x21:
-            cursor = func_150BE438(arg0, arg1);
+            cursor = func_150BE438(command, actorIndex);
             break;
         case 0x98:
-            cursor = func_15034340(arg0, arg1);
+            cursor = func_15034340(command, actorIndex);
             break;
         case 0x5A:
         case 0x74:
         case 0x7A:
         case 0x8D:
-            cursor = func_150343B0(arg0, arg1);
+            cursor = func_150343B0(command, actorIndex);
             break;
         }
     }
-    first = func_1503DA3C(actor->type, 0);
-    *func_15034860(cursor, actor, first, func_1503DA3C(actor->type, 1)) = 0x1000;
+    first = func_1503DA3C(actor->id, 0);
+    *func_15034860(cursor, actor, first, func_1503DA3C(actor->id, 1)) = 0x1000;
 }
 extern f32 D_80097D14;
 extern u8 currentActorIndex;
 
-GameCommand *func_150341BC(GameCommand *arg0, s32 arg1) {
-    Game61490Actor *actor = &actors[arg1];
-    u8 *nested = *(u8 **)((u8 *)actor + 0x31C);
+GameCommand *func_150341BC(GameCommand *command, s32 actorIndex) {
+    struct127 *actor = &((struct127 *)actors)[actorIndex];
+    struct126 *playerData = actor->playerData;
 
-    if (nested != 0 && !(*(u16 *)((u8 *)actor + 0x2F8) & 0x80)) {
-        s16 scaled = (s32)(*(f32 *)((u8 *)actor + 0x54) * D_80097D14);
-        s32 kind = *(u16 *)((u8 *)actor + 0x84);
+    if (playerData != 0 && !(actor->unk2F8 & 0x80)) {
+        s16 scaled = *(f32 *)((u8 *)actor + 0x54) * D_80097D14;
+        s32 kind = actor->animationIndex.uh;
 
         if (kind != 0x42 && kind != 0x14 && kind != 0x76) {
-            s32 mode = (*(u8 *)(nested + 0x78) == 0xA) ? 0 : 4;
+            s32 mode = (playerData->playerMode == 0xA) ? 0 : 4;
 
-            arg0->opcode = mode + 6;
-            arg0->value = scaled;
+            command->opcode = mode + 6;
+            command->value = scaled;
         } else {
-            arg0->opcode = 0xA;
-            arg0->value = scaled;
-            arg0++;
-            arg0->opcode = 4;
-            arg0->value = -scaled;
+            command->opcode = 0xA;
+            command->value = scaled;
+            command++;
+            command->opcode = 4;
+            command->value = -scaled;
         }
-        arg0++;
+        command++;
     }
-    if (actor->field_1D1 != 0) {
-        arg0->opcode = 6;
-        arg0++;
-        arg0[-1].value = actor->field_1D1 * 0xC8;
+    if (actor->unk1D1 != 0) {
+        command->opcode = 6;
+        command++;
+        command[-1].value = actor->unk1D1 * 0xC8;
     }
-    if (*(u8 **)((u8 *)&actors[currentActorIndex] + 0x31C) != 0 && *(s16 *)(*(u8 **)((u8 *)&actors[currentActorIndex] + 0x31C) + 0x12) != 0) {
-        arg0->opcode = 8;
-        arg0++;
-        arg0[-1].value = -*(s16 *)(*(u8 **)((u8 *)&actors[currentActorIndex] + 0x31C) + 0x12);
+    if (((struct127 *)actors)[currentActorIndex].playerData != 0 &&
+        ((struct127 *)actors)[currentActorIndex].playerData->unk12 != 0) {
+        command->opcode = 8;
+        command++;
+        command[-1].value = -((struct127 *)actors)[currentActorIndex].playerData->unk12;
     }
-    return arg0;
+    return command;
 }
 
-GameCommand *func_15034340(GameCommand *arg0, s32 arg1) {
-    Game61490Actor *actor;
+GameCommand *func_15034340(GameCommand *command, s32 actorIndex) {
+    struct127 *actor;
 
-    actor = &actors[arg1];
-    if (actor->field_1D1 != 0) {
-        arg0->opcode = 6;
-        arg0++;
-        arg0[-1].value = actor->field_1D1 * 0xC8;
+    actor = &((struct127 *)actors)[actorIndex];
+    if (actor->unk1D1 != 0) {
+        command->opcode = 6;
+        command++;
+        command[-1].value = actor->unk1D1 * 0xC8;
     }
-    return arg0;
+    return command;
 }
-GameCommand *func_150343B0(GameCommand *arg0, s32 arg1) {
-    Game61490Actor *actor;
+GameCommand *func_150343B0(GameCommand *command, s32 actorIndex) {
+    struct127 *actor;
 
-    actor = &actors[arg1];
-    if (actor->field_1D1 != 0) {
-        arg0->opcode = 6;
-        arg0++;
-        arg0[-1].value = actor->field_1D1 * 0xC8;
+    actor = &((struct127 *)actors)[actorIndex];
+    if (actor->unk1D1 != 0) {
+        command->opcode = 6;
+        command++;
+        command[-1].value = actor->unk1D1 * 0xC8;
     }
-    return arg0;
+    return command;
 }
 extern f32 D_80097D18;
 
-GameCommand *func_15034420(GameCommand *arg0, s32 arg1) {
+GameCommand *func_15034420(GameCommand *command, s32 actorIndex) {
     s16 part;
     s16 value;
 
-    value = (f32)actors[arg1].field_2E4 * D_80097D18;
+    value = ((struct127 *)actors)[actorIndex].unk2E4 * D_80097D18;
     part = value >> 4;
     value -= part;
-    arg0[0].value = part;
-    arg0[1].value = value;
-    arg0[0].opcode = 0;
-    arg0[1].opcode = 0x18;
-    return arg0 + 2;
+    command[0].value = part;
+    command[1].value = value;
+    command[0].opcode = 0;
+    command[1].opcode = 0x18;
+    return command + 2;
 }

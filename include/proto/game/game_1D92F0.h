@@ -6,10 +6,10 @@
 struct Game1D92F0Payload;
 struct Game1D92F0Surface;
 #ifndef PROTO_SKIP_func_151ABE40
-void func_151ABE40(Vec3f *, struct Game1D92F0Surface *, s32, s32, s32);
+void func_151ABE40(Vec3f *, struct Game1D92F0Surface *, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151AC078
-s32 func_151AC078(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, struct Game1D92F0Payload *, s32);
+s32 func_151AC078(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, struct Game1D92F0Payload *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151AC3CC
 s32 func_151AC3CC(void *);

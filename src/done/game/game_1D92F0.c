@@ -43,47 +43,47 @@ u8 func_151D8E20(void);
 void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, void *, u8);
 void func_151DBE80(u8, f32, f32, s16, void *, void *, u8, u8, u8, s32);
 
-void func_151ABE40(Vec3f *arg0, Game1D92F0Surface *arg1,
-                   s32 arg2, s32 arg3, s32 arg4) {
+void func_151ABE40(Vec3f *position, Game1D92F0Surface *surface,
+                   s32 selectionIndex, u8 arg3, s32 allocatorArg) {
     Game1D92F0Selection *selection;
     u8 kind;
 
     kind = func_151D8E20();
-    if (arg1 != 0) {
-        selection = &D_800A9020[arg2];
+    if (surface != 0) {
+        selection = &D_800A9020[selectionIndex];
         if (selection->first != -1) {
             Game1D92F0Payload firstPayload;
 
-            firstPayload.surface = arg1;
-            firstPayload.allocatorArg = arg4;
+            firstPayload.surface = surface;
+            firstPayload.allocatorArg = allocatorArg;
             firstPayload.kind = kind;
             {
                 Game1D92F0Range *first = &D_800A9040[selection->first];
 
-                func_1514C678(arg0->x, arg0->y, arg0->z, first->radius, 0, 0xFF,
-                             (randomU32() % (u32)(first->range + 1)) + first->base,
-                             0xB, arg2, 0.0f, &firstPayload, ((u8 *)&arg3)[3]);
+                func_1514C678(position->x, position->y, position->z, first->radius, 0, 0xFF,
+                             (randomU32() % (first->range + 1)) + first->base,
+                             0xB, selectionIndex, 0.0f, &firstPayload, arg3);
             }
         }
         if (selection->second != -1) {
             Game1D92F0Payload secondPayload;
 
-            secondPayload.surface = arg1;
-            secondPayload.allocatorArg = arg4;
+            secondPayload.surface = surface;
+            secondPayload.allocatorArg = allocatorArg;
             secondPayload.kind = kind;
             {
                 Game1D92F0Range *second = &D_800A9158[selection->second];
 
-                func_1514C678(arg0->x, arg0->y, arg0->z, second->radius, 0, 0xFF,
-                             (randomU32() % (u32)(second->range + 1)) + second->base,
-                             0xC, arg2, 0.0f, &secondPayload, ((u8 *)&arg3)[3]);
+                func_1514C678(position->x, position->y, position->z, second->radius, 0, 0xFF,
+                             (randomU32() % (second->range + 1)) + second->base,
+                             0xC, selectionIndex, 0.0f, &secondPayload, arg3);
             }
         }
-        if ((selection->third != -1) && (arg1->flags & 1)) {
+        if ((selection->third != -1) && (surface->flags & 1)) {
             Game1D92F0Impact *impact = &D_800A925C[selection->third];
 
             func_151DBE80(kind, impact->scale, impact->magnitude, impact->duration,
-                         arg0, arg1->normal, 0x96, 0, ((u8 *)&arg3)[3], arg4);
+                         position, surface->normal, 0x96, 0, arg3, allocatorArg);
         }
     }
 }
@@ -119,15 +119,14 @@ typedef struct {
     u8 callback, endCallback, pad1E[2];
 } Game1D92F0Flags;
 
-extern s8 D_800A9021[];
 extern Game1D92F0ParticleStyle D_800A9068[];
 extern u8 D_800AB3F4[], D_800AB404[];
 f32 randomUnitFloat(void);
 
-s32 func_151AC078(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
-                   s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
-                   s32 arg10, s32 arg11, s32 arg12, Game1D92F0Payload *arg13,
-                   s32 arg14) {
+s32 func_151AC078(s32 arg0, s32 arg1, f32 x, f32 y, f32 z,
+                   s32 arg5, s32 arg6, s32 arg7, s32 yaw, s32 arg9,
+                   s32 arg10, s32 selectionIndex, s32 arg12, Game1D92F0Payload *payload,
+                   u8 arg14) {
     Game1D92F0ParticleStyle *style;
     Game1D92F0Spawn spawn;
     Game1D92F0Motion motion;
@@ -148,9 +147,9 @@ s32 func_151AC078(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     {
         s32 colorFlag;
 
-        style = &D_800A9068[D_800A9021[arg11 * 5]];
-        sineYaw = byteAngleSin(((u8 *)&arg8)[3]);
-        cosineYaw = byteAngleSin(arg8 - 0x40);
+        style = &D_800A9068[D_800A9020[selectionIndex].firstStyle];
+        sineYaw = byteAngleSin(yaw);
+        cosineYaw = byteAngleSin(yaw - 0x40);
         flags.words[0] = 0;
         flags.words[1] = 1;
         flags.words[2] = 0x160600;
@@ -162,13 +161,13 @@ s32 func_151AC078(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
         flags.endCallback = 9;
         spawn.active = 1;
         spawn.enabled = 1;
-        spawn.position.y = arg3;
-        motion.height = arg3;
-        spawn.position.x = arg2;
-        spawn.position.z = arg4;
-        motion.mode = D_800AB3F4[arg13->kind];
+        spawn.position.y = y;
+        motion.height = y;
+        spawn.position.x = x;
+        spawn.position.z = z;
+        motion.mode = D_800AB3F4[payload->kind];
         motion.blue = 0xFF;
-        colorFlag = D_800AB404[arg13->kind] != 0 ? 0x20 : 0;
+        colorFlag = D_800AB404[payload->kind] != 0 ? 0x20 : 0;
         motion.flags = colorFlag | 8;
     }
     roll = randomUnitFloat();
@@ -179,12 +178,12 @@ s32 func_151AC078(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     } else {
         firstFlag = 0;
         secondFlag = 0;
-        motion.flags &= 0xFFFC;
+        motion.flags &= ~3;
     }
     random = randomU32();
-    motion.alpha = random % (u32)(style->alphaRange + 1) + style->alphaBase;
+    motion.alpha = random % (style->alphaRange + 1) + style->alphaBase;
     random = randomU32();
-    pitch = random % (u32)(style->pitchRange + 1) + style->pitchBase;
+    pitch = random % (style->pitchRange + 1) + style->pitchBase;
     sinePitch = byteAngleSin(pitch);
     cosinePitch = byteAngleSin(pitch - 0x40);
     speed = randomUnitFloat() * style->speedRange + style->speedBase;
@@ -194,27 +193,27 @@ s32 func_151AC078(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     motion.velocity.y = vertical;
     motion.velocity.z = horizontal * sineYaw;
     random = randomU32();
-    spawn.fade = random % (u32)(style->fadeRange + 1) + style->fadeBase;
+    spawn.fade = random % (style->fadeRange + 1) + style->fadeBase;
     random = randomU32();
-    spawn.life = random % (u32)(style->lifeRange + 1) + style->lifeBase;
+    spawn.life = random % (style->lifeRange + 1) + style->lifeBase;
     motion.size = randomUnitFloat() * style->sizeRange + style->sizeBase;
     motion.growth = randomUnitFloat() * style->growthRange + style->growthBase;
     func_15147DA0(&spawn, &motion, 0, 1, 8, 0, firstFlag, secondFlag, 0, 0, 0,
-                  &flags, (s32)arg13->surface, ((u8 *)&arg14)[3], arg13->allocatorArg);
+                  &flags, (s32)payload->surface, arg14, payload->allocatorArg);
     return 1;
 }
-s32 func_151AC3CC(void *arg0) {
-    s32 var_v1;
-    void *temp_v0;
+s32 func_151AC3CC(void *effect) {
+    s32 fade;
+    u8 *state;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x98);
-    var_v1 = *(s16 *)((u8 *)arg0 + 0x1C);
-    var_v1 *= 8;
-    if (var_v1 >= 0x100) {
-        var_v1 = 0xFF;
+    state = *(u8 **)((u8 *)effect + 0x98);
+    fade = *(s16 *)((u8 *)effect + 0x1C);
+    fade *= 8;
+    if (fade >= 0x100) {
+        fade = 0xFF;
     }
-    if (var_v1 < (s32) *(u8 *)((u8 *)temp_v0 + 0x1B)) {
-        *(u8 *)((u8 *)temp_v0 + 0x1B) = (u8) var_v1;
+    if (fade < state[0x1B]) {
+        state[0x1B] = fade;
     }
     return 1;
 }
@@ -222,33 +221,33 @@ u8 func_151D8E20(void);
 void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 
 typedef struct Game1D92F0Entry {
-    f32 field_0;
+    f32 x;
     u8 pad_4[4];
-    f32 field_8;
+    f32 z;
     u8 pad_C[8];
 } Game1D92F0Entry;
 
-s32 func_151AC408(void *arg0, s32 arg1, s32 arg2, s32 arg3,
-                  f32 arg4, s32 arg5) {
+s32 func_151AC408(void *effect, s32 arg1, s32 arg2, s32 arg3,
+                  f32 y, s32 arg5) {
     Game1D92F0Entry *source;
     u8 *state;
     f32 position[3];
-    u8 effect;
+    u8 kind;
 
-    source = *(Game1D92F0Entry **)((u8 *)arg0 + 0x94);
-    state = *(u8 **)((u8 *)arg0 + 0x98);
-    position[0] = source[*(s8 *)((u8 *)arg0 + 0x2D)].field_0;
-    position[1] = arg4;
-    position[2] = source[*(s8 *)((u8 *)arg0 + 0x2D)].field_8;
-    effect = func_151D8E20();
+    source = *(Game1D92F0Entry **)((u8 *)effect + 0x94);
+    state = *(u8 **)((u8 *)effect + 0x98);
+    position[0] = source[*(s8 *)((u8 *)effect + 0x2D)].x;
+    position[1] = y;
+    position[2] = source[*(s8 *)((u8 *)effect + 0x2D)].z;
+    kind = func_151D8E20();
     if (randomU32() & 1) {
-        func_151D9B8C(effect, *(f32 *)state * 6.0f, state[0x1B], arg5,
+        func_151D9B8C(kind, *(f32 *)state * 6.0f, state[0x1B], arg5,
                        position, (randomU32() % 41U) + 0x50, 1, 1, 0,
-                       *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
+                       *(u8 *)((u8 *)effect + 0xC), *(u8 *)((u8 *)effect + 1));
     } else {
-        func_151DAB58(effect, *(f32 *)state * 1.5f, state[0x1B],
-                       position, 1, *(u8 *)((u8 *)arg0 + 0xC),
-                       *(u8 *)((u8 *)arg0 + 1));
+        func_151DAB58(kind, *(f32 *)state * 1.5f, state[0x1B],
+                       position, 1, *(u8 *)((u8 *)effect + 0xC),
+                       *(u8 *)((u8 *)effect + 1));
     }
     state[0x20] = 4;
     return 1;

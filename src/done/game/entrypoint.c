@@ -80,7 +80,7 @@ void func_15007830(void) {
             if (menuState == 2) {
                 func_150ADACC(0x81280783);
             }
-            func_15007A70(((s16 *)&D_800BEA04)[1], ((s16 *)&D_800BEA00)[1], ((s16 *)&nextLevel)[1]);
+            func_15007A70(D_800BEA04, D_800BEA00, nextLevel);
             /* fallthrough */
         case 3:
             func_15007B3C();
