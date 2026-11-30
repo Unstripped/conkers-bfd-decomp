@@ -42,6 +42,10 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
 - `(void **)&typed` passed to a really generic `void **` out-parameter (callers pass different pointee types, or an SDK-style
   `void **`/`OSMesg *` API); if every caller passes the same pointee type, retype the callee's parameter (proto path) instead.
   A width/view respelling attached to the result keeps its own ruling
+- a bare `{ }` block around real statements whose only declaration is a local or a block-scoped callee prototype (a plausible
+  source idiom; extends Q1836); an empty block, or one with no declaration kept only for its `.bgnb`/`.endb`, stays a steer
+- a type-correct pointer conversion that emits no code (`(u8 *)&word` passed to a `u8 *` parameter where the target stores the
+  word and passes its address); casts are never `// ORIG:`
 
 ## Steers (keep `// FAKE`)
 
@@ -80,6 +84,8 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
 - an empty `default:` whose own block the target keeps (bound-check + gap entries branch to a distinct address before the join,
   even a block of one op) is `// ORIG:` citing that block (removing it sends the bound check and gap entries to the join);
   a default at the join address stays a steer.
+- a repeated store the target performs twice (`p->f = p->f;` re-storing the same register, two `sb` to one address) is
+  `// ORIG:` citing both store offsets.
 
 The offset must show the tagged line's OWN executed operations (a wider call-site declaration's caller-side `andi`, an extra
 argument register), never register numbering alone, nor a computation a dead test keeps alive (stays FAKE, `diagnose nohit`);
