@@ -2,28 +2,26 @@
 #ifndef PROTO_GAME_GAME_77BE0_H
 #define PROTO_GAME_GAME_77BE0_H
 #include "types.h"
-struct Game77BE0AttachmentActor;
-struct Game77BE0State;
 #ifndef PROTO_SKIP_func_1504ADD0
 void func_1504ADD0(void);
 #endif
 #ifndef PROTO_SKIP_func_1504AEF4
-s32 func_1504AEF4(s32, s32);
+s32 func_1504AEF4(s32, s32 *);
 #endif
 #ifndef PROTO_SKIP_func_1504AF10
-void func_1504AF10(struct Game77BE0AttachmentActor *, s32, s32);
+void func_1504AF10(struct127 *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1504BA38
-void func_1504BA38(void *);
+void func_1504BA38(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1504BAF0
-void func_1504BAF0(void *);
+void func_1504BAF0(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1504BB88
-void func_1504BB88(u8 *);
+void func_1504BB88(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1504BC38
-void func_1504BC38(struct Game77BE0State *);
+void func_1504BC38(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1504C078
 s32 func_1504C078(void);
@@ -32,15 +30,15 @@ s32 func_1504C078(void);
 s32 func_1504C0B8(void);
 #endif
 #ifndef PROTO_SKIP_func_1504C0E8
-void func_1504C0E8(u8 *, s32, f32);
+void func_1504C0E8(struct127 *, s32, f32);
 #endif
 #ifndef PROTO_SKIP_func_1504C854
-void func_1504C854(struct Game77BE0State *);
+void func_1504C854(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1504C8BC
-s32 func_1504C8BC(void *);
+s32 func_1504C8BC(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1504C9E4
-void func_1504C9E4(void *, s8, u8);
+void func_1504C9E4(struct127 *, s8, u8);
 #endif
 #endif
