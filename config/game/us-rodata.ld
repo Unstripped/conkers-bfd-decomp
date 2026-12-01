@@ -608,6 +608,8 @@ SECTIONS
     /* ROM-verified constant: docs/evidence/data-layout/game_cde80_float_constant.md. */
     .game_rodata_cde80_0 0x8009F5A8 (INFO) : SUBALIGN(4) { *game_CDE80.o(.rodata.cde80_0) }
     .game_rodata_cde80_4 0x8009F648 (INFO) : SUBALIGN(4) { *game_CDE80.o(.rodata.cde80_4) }
+    /* The TU's own .bss (D_800D3010 record table), defined in C: docs/evidence/data-layout/game_cd5a0_bss.md. */
+    .game_bss_cd5a0 0x800D3010 (NOLOAD) : SUBALIGN(16) { *game_CD5A0.o(.bss) }
     /* The TU's own .bss (func_150A25D4's static), defined in C: docs/evidence/data-layout/game_cde80_float_constant.md. */
     .game_bss_cde80 0x800D3090 (NOLOAD) : SUBALIGN(16) { *game_CDE80.o(.bss) }
     /* ROM-verified constant: docs/evidence/data-layout/game_144c70_float_constant.md. */
@@ -939,6 +941,7 @@ ASSERT(SIZEOF(.game_rodata_49be0) == 0x20, "game_49BE0 table extent changed")
 ASSERT(SIZEOF(.game_rodata_cd860) == 0x50, "game_CD860 table extent changed")
 ASSERT(SIZEOF(.game_rodata_cde80_0) == 0x4, "game_CDE80 func_150A0D8C literal extent changed")
 ASSERT(SIZEOF(.game_rodata_cde80_4) == 0x2C, "game_CDE80 func_150A25D4 jump table extent changed")
+ASSERT(SIZEOF(.game_bss_cd5a0) == 0x80, "game_CD5A0 .bss extent changed")
 ASSERT(SIZEOF(.game_bss_cde80) == 0x10, "game_CDE80 .bss extent changed")
 ASSERT(SIZEOF(.game_rodata_144c70) == 0x10, "game_144C70 func_151196D4 literal extent changed")
 __game_rodata_144c70_payload_size = 0x4;

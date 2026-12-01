@@ -204,7 +204,13 @@ def restore_locals(lines, base_lines):
             r"(?:\w+\s*(?:\[[^\]]*\]\s*)*(?:=[^,;]*)?,[\s\*]*)*"
             rf"{re.escape(name)}\s*(?:\[[^\]]*\]\s*)*(?:=|;|,)"
             # or an inline struct/union type: `union { u16 h; u8 b; } name;` / `struct {...} *name;`
-            rf"|\}}[\s\*]*{re.escape(name)}\s*(?:\[[^\]]*\]\s*)*(?:=|;|,)")
+            rf"|\}}[\s\*]*{re.escape(name)}\s*(?:\[[^\]]*\]\s*)*(?:=|;|,)"
+            # or a parenthesised pointer declarator: `f32 (*name)[4];` / `s32 (*name)(void);`
+            # (whitespace after the type keeps a call `f(*name)(x);` out)
+            r"|(?:^|[{;])\s*(?!(?:return|goto|else|case|do|default|break|continue|sizeof)\b)"
+            r"(?:(?:const|volatile|static|register|unsigned|signed|struct|union|enum)\s+)*"
+            r"[A-Za-z_]\w*(?:[\s\*]+(?:const|volatile)\b)*[\s\*]+"
+            rf"\(\s*\*+\s*{re.escape(name)}\s*\)\s*(?:\[[^\]]*\]|\([^)]*\))\s*(?:=|;|,)")
         if re.search(use, header) or any(redecl.search(l) for l in body):
             continue  # a parameter, or declared again elsewhere in the body
         if not any(re.search(use, re.sub(r"""//.*|/\*.*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'""", "", l)) for l in body):

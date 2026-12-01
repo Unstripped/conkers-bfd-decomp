@@ -3,11 +3,7 @@
 /*
  * Reviewed source unit: src/game/game_CD5A0.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_record_transform_state_groups.md
- *
- * TODO: Implement these source-unit functions:
- * - func_150A00F0
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
+ * .bss evidence: docs/evidence/data-layout/game_cd5a0_bss.md
  */
 
 typedef struct GameCD5A0Record {
@@ -19,15 +15,21 @@ typedef struct GameCD5A0Record {
     u32 field_8;
 } GameCD5A0Record;
 
-extern GameCD5A0Record D_800D3010[];
-extern s32 D_800D3014[];
+GameCD5A0Record D_800D3010[10];
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_CD5A0/func_150A00F0.s")
+void func_150A00F0(void) {
+    s32 i;
+
+    for (i = 0; i < 10; i++) {
+        D_800D3010[i].active = 0;
+        D_800D3010[i].field_4 = 0;
+        D_800D3010[i].field_8 = 0;
+    }
+}
 
 extern u16 D_80088510[];
 extern u16 D_8008851C[];
 extern s32 frameTicks;
-extern GameCD5A0Record D_800D3088;
 
 void func_150A019C(void) {
     s32 i;
@@ -69,21 +71,16 @@ s32 func_150A02D0(s32 arg0, s32 arg1, s32 *arg2) {
         D_800D3010[arg0].enabled = 0;
         return 1;
     case 2:
-        *(s32 *)((u8 *)D_800D3014 + arg0 * 0xC) = arg2[2];
+        D_800D3010[arg0].field_4 = arg2[2];
         return 1;
     default:
         return 0;
     }
 }
-extern s32 D_800D3014[];
 
 s32 func_150A0374(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 == 3) {
-        return *(s32 *)((u8 *)D_800D3014 + (arg0 * 0xC));
+        return D_800D3010[arg0].field_4;
     }
     return 0;
 }
-
-#if 0 /* Candidate definition awaits verified BSS placement; retain the ROM address via extern above. */
-GameCD5A0Record D_800D3010[10];
-#endif
