@@ -3,6 +3,7 @@
 #define PROTO_GAME_GAME_1E37D0_H
 #include "types.h"
 #include "PR/gbi.h"
+struct D6ETrailActor;
 struct Game1B6420Actor;
 struct Game1E37D0RingObject;
 #ifndef PROTO_SKIP_func_151B6320
@@ -10,6 +11,9 @@ void func_151B6320(void *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151B6420
 s32 func_151B6420(struct Game1B6420Actor *);
+#endif
+#ifndef PROTO_SKIP_func_151B65D4
+s32 func_151B65D4(struct D6ETrailActor *);
 #endif
 #ifndef PROTO_SKIP_func_151B6928
 Gfx *func_151B6928(struct Game1B6420Actor *, Gfx *, s16);
