@@ -22,17 +22,6 @@ typedef struct GameCD5A0Record {
 extern GameCD5A0Record D_800D3010[];
 extern s32 D_800D3014[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150A00F0 CURRENT (1075) */
-void func_150A00F0(void) {
-    s32 i;
-
-    for (i = 0; i < 10; i++) {
-        D_800D3010[i].active = 0;
-        D_800D3010[i].field_4 = 0;
-        D_800D3010[i].field_8 = 0;
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_150A00F0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_CD5A0/func_150A00F0.s")
 
 extern u16 D_80088510[];

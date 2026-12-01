@@ -17,20 +17,6 @@ s32 func_150FB2E0(void *arg0) {
     return 1;
 }
 
-typedef struct Game128790Locals {
-    void *outputs[3];
-    void *inputs[3];
-    Vec3f vec44;
-    Vec3f vec50;
-    Vec3f vec5C;
-    Vec3f vec68;
-    s32 pad74;
-    s32 buffer;
-    Vec3f result7C;
-    Vec3f result88;
-    Vec3f result94;
-} Game128790Locals;
-
 void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
 void func_150FEC28(void *, s32, void *, void *, void *, s32, s32);
@@ -39,32 +25,41 @@ extern Vec3f D_800A1D3C;
 extern Vec3f D_800A1D48;
 extern Vec3f D_800A1D54;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150FB324 CURRENT (1147) */
-void func_150FB324(u8 *arg0, s32 arg1, s32 arg2) {
-    Game128790Locals locals;
+void func_150FB324(u8 *arg0, u8 arg1, s32 arg2) {
+    Vec3f position;
+    Vec3f origin;
+    Vec3f delta;
+    s32 matrix;
+    s32 pad;
+    Vec3f sourceA;
+    Vec3f sourceB;
+    Vec3f sourceC;
+    Vec3f sourceD;
+    s32 sources[3];
+    s32 destinations[3];
 
-    locals.vec68 = D_800A1D30;
-    locals.vec5C = D_800A1D3C;
-    locals.vec50 = D_800A1D48;
-    locals.vec44 = D_800A1D54;
-    if (*(s32 *)(arg0 + 0x1D4) != 0) {
-        locals.inputs[0] = &locals.vec68;
-        locals.inputs[1] = &locals.vec50;
-        locals.inputs[2] = &locals.vec44;
-        locals.outputs[0] = &locals.result94;
-        locals.outputs[1] = &locals.result88;
-        locals.outputs[2] = &locals.result7C;
-        locals.buffer = *(s32 *)(arg0 + 0x1D4) + 0x380;
-        matrixTransformOffsets((s32 *)locals.inputs, (s32 *)locals.outputs,
-                      locals.buffer, 3);
-        locals.result7C.x -= locals.result88.x;
-        locals.result7C.y -= locals.result88.y;
-        locals.result7C.z -= locals.result88.z;
-        func_150FEC28(arg0, 0xE, &locals.vec68, &locals.vec5C,
-                      &locals.result94, ((u8 *)&arg1)[3], arg2);
-        func_151D4408(&locals.result88, &locals.result7C, locals.buffer,
-                       arg0, 1.0f, ((u8 *)&arg1)[3], arg2);
+    sourceA = D_800A1D30;
+    sourceB = D_800A1D3C;
+    sourceC = D_800A1D48;
+    sourceD = D_800A1D54;
+    if (*(s32 *)(arg0 + 0x1D4) == 0) {
+        return;
     }
+    sources[0] = (s32)&sourceA;
+    sources[1] = (s32)&sourceC;
+    sources[2] = (s32)&sourceD;
+    destinations[0] = (s32)&position;
+    destinations[1] = (s32)&origin;
+    destinations[2] = (s32)&delta;
+    matrix = *(s32 *)(arg0 + 0x1D4) + 0x380;
+    matrixTransformOffsets(sources, destinations, matrix, 3);
+    delta.x -= origin.x;
+    delta.y -= origin.y;
+    delta.z -= origin.z;
+    {
+        u8 *self = arg0;
+
+        func_150FEC28(self, 0xE, &sourceA, &sourceB, &position, *(u8 *)&arg1, arg2); // FAKE: address-taken read keeps u8 arg1 in its home, every use reloads lbu 0xA7(sp)
+    }
+    func_151D4408(&origin, &delta, matrix, arg0, 1.0f, arg1, arg2);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150FB324 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_128790/func_150FB324.s")

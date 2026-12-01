@@ -106,42 +106,35 @@ void matrixTransformOffset(f32 *, f32 *, s32);
 extern f32 D_800A1620[][3];
 extern u8 D_800A1638[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150EFA4C CURRENT (1190) */
 s32 func_150EFA4C(u8 *arg0) {
     typedef struct { s32 words[3]; } Copy12;
     u8 *parent;
-    u8 temp_v0;
-    u8 *temp_t0;
-    u8 *temp_t1;
-    u8 *temp_v1;
+    u8 *owner;
+    u8 *attach;
 
     parent = *(u8 **)(arg0 + 0x60);
-    temp_v1 = *(u8 **)(parent + 8);
-    temp_t0 = temp_v1 + 0x110;
-    if (temp_v1[0x128] & 1) {
-        temp_t1 = *(u8 **)temp_t0;
-        if (*(s32 *)(temp_t1 + 0x1D4) != 0) {
-            temp_v0 = temp_t0[0xD];
-            *(Copy12 *)(arg0 + 0x30) = *(Copy12 *)(temp_v1 + 0x34);
-            *(Copy12 *)(arg0 + 0x3C) = *(Copy12 *)(temp_v1 + 0x40);
-            *(f32 *)(arg0 + 0x54) = *(f32 *)(temp_t0 + 0x3C);
-            *(f32 *)(arg0 + 0x58) = *(f32 *)(temp_t0 + 0x40);
-            matrixTransformOffset(D_800A1620[temp_v0], (f32 *)(arg0 + 0x48),
-                          (D_800A1638[temp_v0] << 6) +
-                              *(s32 *)(temp_t1 + 0x1D4));
+    owner = *(u8 **)(parent + 8);
+    attach = owner + 0x110;
+    if (owner[0x128] & 1) {
+        u8 *model = *(u8 **)attach;
+
+        if (*(s32 *)(model + 0x1D4)) {
+            u8 slot = attach[0xD];
+
+            *(Copy12 *)(arg0 + 0x30) = *(Copy12 *)(owner + 0x34);
+            *(Copy12 *)(arg0 + 0x3C) = *(Copy12 *)(owner + 0x40);
+            *(f32 *)(arg0 + 0x54) = *(f32 *)(attach + 0x3C);
+            *(f32 *)(arg0 + 0x58) = *(f32 *)(attach + 0x40);
+            matrixTransformOffset(D_800A1620[slot], (f32 *)(arg0 + 0x48), *(s32 *)(model + 0x1D4) + (D_800A1638[slot] << 6));
             *(f32 *)(arg0 + 0x48) -= *(f32 *)(arg0 + 0x30);
             *(f32 *)(arg0 + 0x4C) -= *(f32 *)(arg0 + 0x34);
             arg0[0x1C] |= 2;
             *(f32 *)(arg0 + 0x50) -= *(f32 *)(arg0 + 0x38);
-            return 1;
         } else {
             arg0[0x1C] &= ~2;
-            return 1;
         }
     } else {
         arg0[0x1C] &= ~2;
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150EFA4C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_11CC60/func_150EFA4C.s")

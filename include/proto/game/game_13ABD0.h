@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_13ABD0_H
 #define PROTO_GAME_GAME_13ABD0_H
 #include "types.h"
+#include "PR/gbi.h"
 #ifndef PROTO_SKIP_func_1510D720
 void func_1510D720(s32);
 #endif
@@ -13,5 +14,8 @@ void func_1510D864(void);
 #endif
 #ifndef PROTO_SKIP_func_1510D874
 void func_1510D874(s32, s32, s32, s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_1510D8C0
+Gfx *func_1510D8C0(Gfx *, s32);
 #endif
 #endif

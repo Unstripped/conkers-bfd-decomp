@@ -11,4 +11,7 @@ void func_150EF860(void *);
 #ifndef PROTO_SKIP_func_150EF910
 void func_150EF910(u8 *, u8 *, u8);
 #endif
+#ifndef PROTO_SKIP_func_150EFA4C
+s32 func_150EFA4C(u8 *);
+#endif
 #endif
