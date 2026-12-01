@@ -92,6 +92,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US game_97AA0 float constants](game_97aa0_float_constants.md)
 - [US game_CDE80 zone edge float constant](game_cde80_float_constant.md)
 - [US game_144C70 group-angle scale constant](game_144c70_float_constant.md)
+- [US game_1B4A90 degrees-to-radians constant](game_1b4a90_float_constant.md)
 - [US game_DE5A0 float constants](game_de5a0_float_constants.md)
 - [US game_DF2D0 particle float constants](game_df2d0_float_constants.md)
 - [US game_F9430 particle constants](game_f9430_float_constants.md)

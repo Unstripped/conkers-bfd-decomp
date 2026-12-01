@@ -2,11 +2,18 @@
 #ifndef PROTO_GAME_GAME_1B4A90_H
 #define PROTO_GAME_GAME_1B4A90_H
 #include "types.h"
+#include "PR/gbi.h"
 struct Game1B4A90Owner;
 #ifndef PROTO_SKIP_func_151875E0
 void func_151875E0(f32, f32, f32, s32, s32, s32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15187978
 void func_15187978(struct Game1B4A90Owner *);
+#endif
+#ifndef PROTO_SKIP_func_15187A98
+Gfx *func_15187A98(Gfx *, void *, s32);
+#endif
+#ifndef PROTO_SKIP_func_15187D6C
+void func_15187D6C(f32[4][4], f32, f32, f32);
 #endif
 #endif
