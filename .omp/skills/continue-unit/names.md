@@ -1,7 +1,8 @@
 # Names stream
 
-Names debt (`unkXX` field references, `D_` references, `func_` definitions) retires by reference count:
-one rename retires every reference at once, so the stream works by reference count, not by file.
+Names debt (`unkXX` field references, `D_` references, `func_` definitions, magic case labels: integer
+`case` values) retires by reference count: one rename or enum retires every reference at once, so the
+stream works by reference count, not by file.
 Research runs in parallel (names workers read code, propose, edit nothing); renames land only in the
 unit's one names window, at the close (no private copies checked out), because they touch many files.
 
@@ -18,6 +19,17 @@ subsystem (same file or neighbouring files), so one reading of the code names se
 A field used with different meanings by different object types or modes is not a names item: its worker
 writes the union/view split as a header request for `TypesOwner` (types-stream.md) instead.
 
+`debt.py names` then prints enum domains: magic case labels grouped by switch subject
+(`clint.subject_key`: `field:<Record>.<field>`, `global:`, `local:<FUNC>.<name>`, `call:`, else `expr:`),
+in total and per (domain, file) with the values seen.
+- A subject with one meaning everywhere (`global:currentLevel`, a record's `kind`/`type`): one worker for all its files.
+- A per-behaviour state field that each file's switch reads with its own states: one worker per file, one
+  enum per behaviour with a function-list scope (`src/...c:FUNC,...`).
+- `expr:` domains (casts of raw offsets) wait for the record's types item; quantity switches there are
+  `[numeric]` candidates for that file's worker.
+- Shared enums (one domain switched on in several files): one owner each, named in every brief; other
+  workers write reuse lines or send new constants to the owner.
+
 ## Check (lead, each report)
 
 Per proposal, before appending it to the queue:
@@ -27,11 +39,20 @@ Per proposal, before appending it to the queue:
   (`field` lists every user: the worker's evidence must cover every file it prints);
 - evidence is behaviour seen in the code (what is stored, compared, passed), never the address,
   the m2c type or a guess from one site; an unconfirmed item stays unnamed (`held: <why>`).
+- `[enum]` lines: the enum/constant name rules (AGENTS.md "Conventions", value domains: CamelCase enum,
+  UPPER_CASE constants with one `_`-terminated prefix, no segment spelling the value, no `UNK`); the
+  `rename.py enums <line> --dry-run` output lists exactly the positions the proposal cites, and its
+  `UNMAPPED` values are ones the evidence leaves unconfirmed; each constant's evidence is what that case
+  body or compare does, never the number. A number in a constant name needs the game's own index (a
+  table position, a debug name); a value the SDK spells keeps the SDK macro (rename.py refuses SDK subjects).
+- `[numeric]` lines name where the value is computed (loop counter, `func_151EF610() % n` roll, `frame & 3`).
 
 ## Queue file (`drafts/cleanup/names-queue.md`, tracked)
 
 One line per accepted proposal, appended by the lead, deleted by the close window that applies it:
 `- [field|global|func] <seg or include/h.h> <Record|-> <old> -> <new> | <evidence, file:line> | <worker>`
+`- [enum] <enums batch line> | <evidence per constant, file:line> | <worker>`
+`- [numeric] <file>:<line> <reason> | <evidence> | <worker>`
 `held:` lines keep an item out of the queue until new evidence arrives.
 
 ## Apply (names window)
@@ -44,9 +65,10 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
    rows and regenerates their `assets/inc` file). Two workers naming one symbol: the first applied wins
    (the second prints `not found`). A refusal stays in the queue with the reason.
 3. All of steps 2-4 in one command: `python3 tools/names_window.py --unit "<unit>" --message MSG
-   [--fields F]... [--globals SEG:F.tsv]... [--funcs SEG:F.tsv]... [--macro-arg FILE:LINE:COL]...
-   [--in-macros D_X]...` (dry-run first with `--dry-run`; keep func and global tsv names distinct so
-   one glob never swallows the other's files). It snapshots, renames, splits, builds, gates, then
+   [--fields F]... [--globals SEG:F.tsv]... [--funcs SEG:F.tsv]... [--enums F.txt]... [--numeric F.txt]...
+   [--macro-arg FILE:LINE:COL]... [--in-macros D_X]...` (enums/numeric F: the bare batch lines, the queue line
+   without `- [enum] `/`- [numeric] ` and the `| ...` tail; dry-run first with `--dry-run`; keep func and global
+   tsv names distinct so one glob never swallows the other's files). It snapshots, renames, splits, builds, gates, then
    runs one `carry --rev <gate>^` over every touched file (aliasing renamed `assets/inc` and function `asm/nonmatchings`
    files for REV's text; carry works in chunks of 25 files and appends each finished chunk to the ledger; a failure prints
    the command, exit code and stderr tail, the files of no finished chunk and a `retry:` command) and `carry --header-carve`
@@ -60,7 +82,9 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
    `--in-macros` per global. A field used inside a macro's own body stays unnamed (rename the macro).
 5. Check carry's skip lines: `not a pure rename` on functions whose bodies only changed by renames
    means a carry gap (fix `tools/quality.py`, e.g. renamed callees), not a re-review; a union carve's
-   moved sites are real re-reviews (one ledger-only worker). After the carries, `quality.py rank`: a window
+   moved sites are real re-reviews (one ledger-only worker). Carry pairs a literal with a same-value enum
+   constant or macro (bodies and reached declarations; a character literal `0x20` -> `' '` is not paired): an enum
+   window's `not a pure rename` is a gap too. After the carries, `quality.py rank`: a window
    that edits a FAKE line stales its automatic rungs; `sweep <file> --record --unit U --func F` every
    `next=plain|remove` function.
 6. A renamed data global (`D_` → name) gets its linker definition from its symbol-file line: both links read both
@@ -70,3 +94,22 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
    clean at the start), then `tools/dk make split`, touch src, `make expected` and a build (the window re-split and rebuilt with
    the new names), then re-run without the refused items. Hand-written functions (`handwritten_asm.json`, keyed by pragma path)
    rename since d7d3e30d: rename.py moves the key and names_window stages the file (before it, `vanished` failed the window).
+7. Extending a landed enum (more constants) is a hand edit through the `[type]` route of SKILL.md §4
+   (snapshot, edit, `merge_gate.sh --commit --stage <header>`, carry), gated BEFORE the window whose reuse
+   lines need the new constants; the window's reuse mode only reapplies an identical enum (byte-identical
+   constant set).
+
+## Value batches (`[enum]` / `[numeric]`)
+
+- `names_window` applies numeric, then enums, then fields and symbol renames (scopes keep the old function
+  names), and fails when an apply differs from its dry run.
+- Workers keep a generator script per batch under `.scratch/<worker>/` and the lead regenerates at the close
+  HEAD: every merge moves `@` columns and line numbers. A generator reads the landed constant set plus its
+  extension and tolerates positions a `[type]` gate already respelled.
+- One enum name per window: merge duplicate reuse lines from several batches into one (same target and constant
+  set; union of subjects, scope and `@` positions); the merged dry run's edit count must equal the sum of the
+  per-batch dry runs.
+- `rename.py enums` anchors a new enum above the record of the first listed `field:` subject; a scope
+  `FILE:FUNC` must name a defined function (a position-only line scopes a real function with no subject
+  literal). It refuses a target in `include/proto/`, a name the SDK headers already use and a subject the
+  SDK declares. An enum in a `.c` is visible only there: `@` positions in other files need a header target.

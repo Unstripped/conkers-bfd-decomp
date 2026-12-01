@@ -13,6 +13,7 @@ subcommand takes `--dry-run` (prints `file:line:col old→new`, writes nothing);
 |`func_XXXXXXXX` or other function name|`uv run tools/rename.py func <seg> <old> <new>`|orchestrator, session close|
 |`D_XXXXXXXX` or other global|`uv run tools/rename.py global <seg> <old> <new>`|orchestrator, session close|
 |C file (TU)|`uv run tools/rename.py file <seg> <unit path> <new>` / `files <batch>`|orchestrator, session close|
+|enum for a value domain / `// NUMERIC:` tag|`uv run tools/rename.py enums\|numeric <batch>`|orchestrator, session close (names window)|
 
 Agents propose cross-file names in their report (`old -> new` + one line of evidence: what
 the code does with it, from the code they read). The orchestrator applies them only once

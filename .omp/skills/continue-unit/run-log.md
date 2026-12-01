@@ -2,6 +2,8 @@
 
 One row per unit (keep the last ~10). Debt from `bash autoresearch.sh` at start and end; stream deltas
 from `uv run tools/debt.py --from .scratch/autoresearch/quality.json --progress .scratch/autoresearch/progress.json`.
+magic cases (weight 1, names stream) are scored from the `tools: magic cases metric` commit: start debt rises by the
+label count (1,650 at 2026-11-30: 101074 → 102724 with no src change); compare units before it without that row.
 
 |Date|Start → end debt|decomp|hack|polish|names|Slots (model)|Lesson|
 |---|---|---|---|---|---|---|---|
