@@ -649,7 +649,7 @@ extern f32 D_800A8FD4;
 extern f32 D_800A8FD8;
 extern f32 D_800A8FDC;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151AABC4 CURRENT (746) */
+#ifdef NON_MATCHING
 void func_151AABC4(u8 *arg0, s32 arg1) {
     Vec3f joint;
     Game1D6E80ImpactHit hit;
@@ -657,7 +657,6 @@ void func_151AABC4(u8 *arg0, s32 arg1) {
     Vec3f query;
     u8 color;
     Vec3f position;
-    Game1D6E80ImpactPacket packet;
 
     if (arg0 != 0 && *(s32 *)(arg0 + 0x1D4) != 0) {
         color = func_151D8E20();
@@ -672,36 +671,42 @@ void func_151AABC4(u8 *arg0, s32 arg1) {
             position.y = hit.height;
             position.z = joint.z;
             func_151DBCBC(color, 40.0f, 150, (s32)hit.geometry, &position.x, 255, 1);
-            packet.position = position;
-            packet.value2C = 3;
-            packet.value2E = 3;
-            packet.scale = 2.5f;
-            packet.alpha = 255;
-            packet.angle = -64;
-            packet.variant = 26;
-            packet.type = 0;
-            packet.value30 = 3;
-            packet.value32 = 1;
-            packet.value34 = 30;
-            packet.value36 = 20;
-            packet.value38 = 155;
-            packet.value3A = 100;
-            packet.value44 = 16;
-            packet.value46 = 15;
-            packet.value48 = 0;
-            packet.value18 = D_800A8FCC;
-            packet.value1C = D_800A8FD0;
-            packet.value20 = D_800A8FD4;
-            packet.value24 = D_800A8FD8;
-            packet.value28 = D_800A8FDC;
-            packet.color = color;
-            packet.value40 = 0.0f;
-            particleBurstEmit(&packet.type, &packet.position, (s32)&hit, 255, 1);
+            {
+                Game1D6E80ImpactPacket packet;
+
+                packet.position = position;
+                packet.value2C = 3;
+                packet.value2E = 3;
+                packet.scale = 2.5f;
+                packet.alpha = 255;
+                packet.angle = -64;
+                packet.variant = 26;
+                packet.type = 0;
+                packet.value30 = 3;
+                packet.value32 = 1;
+                packet.value34 = 30;
+                packet.value36 = 20;
+                packet.value38 = 155;
+                packet.value3A = 100;
+                packet.value18 = D_800A8FCC;
+                packet.value1C = D_800A8FD0;
+                packet.value20 = D_800A8FD4;
+                packet.value24 = D_800A8FD8;
+                packet.value28 = D_800A8FDC;
+                packet.color = color;
+                packet.value40 = 0.0f;
+                packet.value44 = 16;
+                packet.value46 = 15;
+                packet.value48 = 0;
+                particleBurstEmit(&packet.type, &packet.position, (s32)&hit, 255, 1);
+            }
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151AABC4 */
+#else
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1D6E80/func_151AABC4.s")
+#endif
 
 s32 func_151AADBC(void *effect) {
     s32 alpha;

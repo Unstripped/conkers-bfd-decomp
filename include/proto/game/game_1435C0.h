@@ -2,6 +2,10 @@
 #ifndef PROTO_GAME_GAME_1435C0_H
 #define PROTO_GAME_GAME_1435C0_H
 #include "types.h"
+struct Game1435C0State;
+#ifndef PROTO_SKIP_func_15116110
+void func_15116110(struct Game1435C0State *);
+#endif
 #ifndef PROTO_SKIP_func_1511617C
 void func_1511617C(void *);
 #endif
