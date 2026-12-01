@@ -6,6 +6,9 @@ struct Game204310Command;
 #ifndef PROTO_SKIP_func_151D6E60
 s32 func_151D6E60(u8 *);
 #endif
+#ifndef PROTO_SKIP_func_151D7000
+s32 func_151D7000(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_151D70CC
 void func_151D70CC(void *, s32, u8);
 #endif

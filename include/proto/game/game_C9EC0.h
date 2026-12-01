@@ -35,6 +35,9 @@ s32 func_1509CCF4(s32);
 #ifndef PROTO_SKIP_func_1509CDDC
 void func_1509CDDC(s32);
 #endif
+#ifndef PROTO_SKIP_func_1509CE64
+void func_1509CE64(u16 *, void (*)(s32));
+#endif
 #ifndef PROTO_SKIP_func_1509CF28
 s32 func_1509CF28(s32, s32 *);
 #endif

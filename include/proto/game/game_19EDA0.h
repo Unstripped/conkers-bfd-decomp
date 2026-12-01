@@ -2,6 +2,9 @@
 #ifndef PROTO_GAME_GAME_19EDA0_H
 #define PROTO_GAME_GAME_19EDA0_H
 #include "types.h"
+#ifndef PROTO_SKIP_func_151718F0
+void func_151718F0(f32, f32, f32, f32, s32, f32, s32, s32, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_15171BF4
 void func_15171BF4(u8 *, u8);
 #endif

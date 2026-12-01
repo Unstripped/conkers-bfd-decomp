@@ -17,55 +17,63 @@ typedef struct Game19EDA0Color {
     u8 red, green, blue;
 } Game19EDA0Color;
 
-extern Game19EDA0Color D_8008CC20;
+typedef struct Game19EDA0ColorTable {
+    Game19EDA0Color entries[1];
+} Game19EDA0ColorTable;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151718F0 CURRENT (528) */
-void func_151718F0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4,
-                   f32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
-    f32 sine, z, randomScale;
+extern Game19EDA0ColorTable D_8008CC20;
+
+void func_151718F0(f32 x, f32 y, f32 z, f32 radius, s32 baseSize, f32 sizeRange,
+                   s32 colorIndex, s32 count, u8 arg8, s32 arg9) {
+    f32 sine;
+    f32 posZ;
+    f32 speed;
     f32 cosine;
-    s32 packedX, packedZ, highZ, lowZ;
+    s32 velX;
+    s32 velZ;
+    s32 velZHigh;
+    s32 velZLow;
     s32 size;
-    s32 angle, index;
+    s32 angle;
+    s32 i;
     s32 step;
-    u8 *color;
-    s16 height;
-    Game19EDA0Color colors;
+    s32 active;
+    s32 angleByte;
+    f32 posX;
+    s32 velXHigh;
+    s32 velXLow;
+    s16 posY;
+    Game19EDA0ColorTable colors;
 
     colors = D_8008CC20;
-    if (arg7 != 0) {
+    if (count != 0) {
+        step = 0xFFFF / count;
         angle = 0;
-        index = 0;
-        if (arg7 > 0) {
-            step = 0xFFFF / arg7;
-            height = (s16)(s32)arg1;
-            color = (u8 *)&colors + arg6 * 3;
-            do {
-                highZ = angle >> 8;
-                highZ &= 0xFF;
-                sine = func_15048A40(highZ & 0xFF);
-                cosine = func_150489B0(highZ & 0xFF);
-                z = arg3 * cosine + arg2;
-                packedZ = (s32)(200.0f * cosine);
-                highZ = (packedZ >> 8) & 0xFF;
-                lowZ = packedZ & 0xFF;
-                randomScale = (f32)(randomU32() & 0xFFFF) * 0.000015258789f + 100.0f;
-                size = (s32)((f32)(randomU32() & 0xFFFF) * arg5 + (f32)arg4);
-                packedX = (s32)(200.0f * sine);
-                func_1516D4E8((s16)(s32)(arg3 * sine + arg0), (s16)height,
-                    (s16)(s32)z, 0xD, 0, color[0], color[1], color[2],
-                    0, 0, 0, 0, 2, (packedX >> 8) & 0xFF, packedX & 0xFF,
-                    highZ, lowZ, 0, 0, 5, 0, 0, 0, (s16)size, (s16)size,
-                    (randomU32() & 0xF) + 0xA, (s32)randomScale,
-                    0, 0, arg8, arg9);
-                index++;
-                angle += step;
-            } while (index != arg7);
+        for (i = 0; i < count; i++) {
+            angleByte = (angle >> 8) & 0xFF;
+            sine = func_15048A40(angleByte);
+            cosine = func_150489B0(angleByte);
+            posZ = radius * cosine + z;
+            velZ = (s32)(200.0f * cosine);
+            velZHigh = (velZ >> 8) & 0xFF;
+            velZLow = velZ & 0xFF;
+            speed = (f32)(randomU32() & 0xFFFF) * 0.000015258789f + 100.0f;
+            size = (s32)((f32)(randomU32() & 0xFFFF) * sizeRange + (f32)baseSize);
+            active = (randomU32() & 0xF) + 0xA;
+            posX = radius * sine + x;
+            posY = y;
+            velX = (s32)(200.0f * sine);
+            velXHigh = (velX >> 8) & 0xFF;
+            velXLow = velX & 0xFF;
+            func_1516D4E8((s16)posX, posY, (s16)posZ, 0xD, 0,
+                          colors.entries[colorIndex].red, colors.entries[colorIndex].green,
+                          colors.entries[colorIndex].blue, 0, 0, 0, 0, 2, velXHigh, velXLow,
+                          velZHigh, velZLow, 0, 0, 5, 0, 0, 0, (s16)size, (s16)size,
+                          active, (s32)speed, 0, 0, arg8, arg9);
+            angle += step;
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151718F0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_19EDA0/func_151718F0.s")
 extern void func_150AEEB0(u8 *arg0, u8 arg1);
 extern void func_10010154(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void func_150BD740(u8 *arg0, u8 arg1, s32 arg2);
