@@ -4,10 +4,7 @@
  * Reviewed source unit: src/game/game_D5070.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_directly_called_families.md
  *
- * TODO: Implement these source-unit functions:
- * - func_150A7BC0
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
+ * Hand-written (handwritten_asm.json): func_150A7BC0.
  */
 
 typedef struct {
@@ -29,27 +26,4 @@ typedef struct {
     f32 field_3C;
 } GameD5070Matrix;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150A7BC0 CURRENT (145) */
-void func_150A7BC0(GameD5070Matrix *arg0) {
-    f32 temp_ft0;
-
-    temp_ft0 = 1.0f;
-    arg0->field_4 = 0;
-    arg0->field_0 = temp_ft0;
-    arg0->field_8 = 0;
-    arg0->field_C = 0;
-    arg0->field_10 = 0;
-    arg0->field_14 = temp_ft0;
-    arg0->field_18 = 0;
-    arg0->field_1C = 0;
-    arg0->field_20 = 0;
-    arg0->field_24 = 0;
-    arg0->field_28 = temp_ft0;
-    arg0->field_2C = 0;
-    arg0->field_30 = 0;
-    arg0->field_34 = 0;
-    arg0->field_38 = 0;
-    arg0->field_3C = temp_ft0;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_150A7BC0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_D5070/func_150A7BC0.s")
