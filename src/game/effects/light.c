@@ -1005,6 +1005,13 @@ extern f32 D_800A68BC[];
 extern f32 D_800A68D0[];
 extern f32 D_800A68E4[];
 
+enum LightCyclePhase {
+    LIGHT_CYCLE_LOW = 0,
+    LIGHT_CYCLE_RISE = 1,
+    LIGHT_CYCLE_HIGH = 2,
+    LIGHT_CYCLE_FALL = 3
+};
+
 typedef struct Light6295CPayload {
     f32 values[9];
     s8 phase;
@@ -1040,13 +1047,13 @@ void *func_1516295C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
     payload.values[6] = D_800A68BC[arg1] + D_800A68D0[arg1] + D_800A68E4[arg1];
     payload.values[7] = D_800A68BC[arg1] + D_800A68D0[arg1] + D_800A68E4[arg1] + D_800A68D0[arg1];
     if (payload.values[3] < D_800A68BC[arg1]) {
-        payload.phase = 0;
+        payload.phase = LIGHT_CYCLE_LOW;
     } else if (payload.values[3] < payload.values[5]) {
-        payload.phase = 1;
+        payload.phase = LIGHT_CYCLE_RISE;
     } else if (payload.values[3] < payload.values[6]) {
-        payload.phase = 2;
+        payload.phase = LIGHT_CYCLE_HIGH;
     } else if (payload.values[3] < payload.values[7]) {
-        payload.phase = 3;
+        payload.phase = LIGHT_CYCLE_FALL;
     } else {
         payload.phase = 4;
     }
@@ -1072,26 +1079,26 @@ s32 func_15162B28(u8 *effect) {
     state = (Light6295CPayload *)(effect + 0x18);
     if (state->values[3] < state->values[4]) {
         (*(u8 **)(effect + 0x14))[0x2F] = (u32)state->values[1];
-        state->phase = 0;
+        state->phase = LIGHT_CYCLE_LOW;
     } else if (state->values[3] < state->values[5]) {
         f32 level = state->values[8] * (state->values[3] - state->values[4]);
         (*(u8 **)(effect + 0x14))[0x2F] = (u32)(state->values[2] * level + state->values[1]);
-        state->phase = 1;
+        state->phase = LIGHT_CYCLE_RISE;
     } else if (state->values[3] < state->values[6]) {
         (*(u8 **)(effect + 0x14))[0x2F] = (u32)state->values[0];
-        state->phase = 2;
+        state->phase = LIGHT_CYCLE_HIGH;
     } else {
         f32 level = 1.0f - state->values[8] * (state->values[3] - state->values[6]);
         (*(u8 **)(effect + 0x14))[0x2F] = (u32)(state->values[2] * level + state->values[1]);
-        state->phase = 3;
+        state->phase = LIGHT_CYCLE_FALL;
     }
     if (previous != (u8)state->phase) {
         switch ((u8)state->phase) {
         default: index = -1; break;
-        case 0: index = state->color[0]; break;
-        case 1: index = state->color[1]; break;
-        case 2: index = state->color[2]; break;
-        case 3: index = state->color[3]; break;
+        case LIGHT_CYCLE_LOW: index = state->color[0]; break;
+        case LIGHT_CYCLE_RISE: index = state->color[1]; break;
+        case LIGHT_CYCLE_HIGH: index = state->color[2]; break;
+        case LIGHT_CYCLE_FALL: index = state->color[3]; break;
         }
         if (index != -1) {
             D_8008B364[index](effect);
