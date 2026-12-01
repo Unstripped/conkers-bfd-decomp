@@ -3776,7 +3776,7 @@ TEXT_ROWS = ["FAKE", *(f"FAKE {k}" for k in KINDS if k in FAKE_KINDS), "LAYOUT",
              "goto", "proto-type"]
 ROWS = TEXT_ROWS + ["protos mismatch", "sites open", "sites exhausted", "functions", "reviewed",
                     "exhausted functions", "uninit warnings", "cfe warnings", "func_ defs", "m2c names", "unk fields",
-                    "D_ refs"]
+                    "D_ refs", "magic cases"]
 
 
 def baseline(rev):
@@ -3812,7 +3812,7 @@ def cmd_report(a):
             c.update({"functions": 1, "reviewed": st["review"] == "✓", "exhausted functions": st["done"],
                       "sites open": len(st["open"]), "sites exhausted": len(st["sites"]) - len(st["open"]),
                       "func_ defs": m["func_name"], "m2c names": m["m2c_names"], "unk fields": m["unk_fields"],
-                      "D_ refs": m["d_refs"]})
+                      "D_ refs": m["d_refs"], "magic cases": m["magic_cases"]})
     r = subprocess.run([sys.executable, "tools/unit_check.py", "protos", *files], cwd=ROOT, capture_output=True,
                        text=True)
     for line in r.stdout.splitlines():
