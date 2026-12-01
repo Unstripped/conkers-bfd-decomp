@@ -147,12 +147,12 @@ void scriptBeginMove(void) {
     currentActor->pad223[0] = 0;
     *(s16 *)((u8 *)currentActor + 0x21C) = (s16) (scriptOperand0 * 0x64);
     if (scriptOperand2 != 0xFF) {
-        *(f32 *)((u8 *)currentActor + 0x44) = (f32) (u32) scriptOperand2;
-        if (*(f32 *)((u8 *)currentActor + 0x44) == 1.0f) {
-            *(f32 *)((u8 *)currentActor + 0x44) = 0.5f;
+        currentActor->field_44 = (f32) (u32) scriptOperand2;
+        if (currentActor->field_44 == 1.0f) {
+            currentActor->field_44 = 0.5f;
         }
         if ((multiplayerActive != 0) && (currentActor->modelIndex == 0x28) && (*(u8 *)((u8 *)currentActor->nested_31C + 0x128) & 1)) {
-            *(f32 *)((u8 *)currentActor + 0x44) = (f32) (*(f32 *)((u8 *)currentActor + 0x44) * D_8009A13C);
+            currentActor->field_44 = currentActor->field_44 * D_8009A13C;
         }
     }
     func_15075498();
@@ -498,9 +498,9 @@ void func_1507652C(void) {
     *(u8 *)((u8 *)currentActor + 0x125) = scriptOperand0;
 }
 void scriptOpOffsetYPosition(void) {
-    *(f32 *)((u8 *)currentActor + 0x18) = (f32) (*(f32 *)((u8 *)currentActor + 0x18) + (f32) (scriptOperand0 * 0x64));
+    currentActor->position_y = currentActor->position_y + (f32) (scriptOperand0 * 0x64);
     if (scriptOperand3 != 0) {
-        *(f32 *)((u8 *)currentActor + 0x18) = 1800.0f;
+        currentActor->position_y = 1800.0f;
     }
 }
 void func_15076600(void) {
@@ -635,12 +635,12 @@ void func_15076B78(void) {
 void func_15076B94(void) {
     s32 i;
 
-    i = (GameA28B0ObjectSlot *)currentActor - ((GameA28B0ObjectSlot *)&actors);
+    i = currentActor - actors;
     if (scriptOperand1 != 0) {
         i = 25;
     }
     for (; i != 0; i--) {
-        if ((scriptOperand0 == ((GameA28B0ObjectSlot *)&actors)[i - 1].bytes[4]) && (((GameA28B0ObjectSlot *)&actors)[i - 1].bytes[0x1CA] != 0)) {
+        if ((scriptOperand0 == actors[i - 1].modelIndex) && (*((u8 *)&actors[i - 1] + 0x1CA) != 0)) {
                 scriptBeginMove();
                 currentActor->pad223[0] = 9;
                 currentActor->targetSlot = i - 1;
@@ -707,30 +707,30 @@ void func_15076F40(void) {
 void func_15076F78(void) {
     s32 value;
 
-    value = *(s8 *)&scriptOperand0;
+    value = (s8)scriptOperand0;
     *(s16 *)((u8 *)currentActor + 0xCC) = value;
-    value = *(s8 *)&scriptOperand1;
+    value = (s8)scriptOperand1;
     *(s16 *)((u8 *)currentActor + 0xCE) = value;
 }
 void func_15076FA8(void) {
-    f32 *actor;
+    GameA28B0State *actor;
 
     if (scriptOperand3 == 0) {
         s16 offset;
 
         offset = (randomU32() % scriptOperand0) - ((s32)scriptOperand0 / 2);
-        actor = (f32 *)currentActor;
-        actor[5] += (f32)offset * 3.0f;
+        actor = currentActor; // FAKE: pointer local re-read after each randomU32 call; direct currentActor-> accesses shift the divisor registers (a0/v1 swap)
+        actor->position_x += (f32)offset * 3.0f;
         offset = (randomU32() % scriptOperand1) - ((s32)scriptOperand1 / 2);
-        actor = (f32 *)currentActor;
-        actor[7] += (f32)offset * 3.0f;
+        actor = currentActor; // FAKE: same pointer local, re-read for the second axis
+        actor->position_z += (f32)offset * 3.0f;
     } else {
         f32 minimum;
 
-        actor = (f32 *)currentActor;
+        actor = currentActor; // FAKE: same pointer local, loads the actor before the u32 convert (target lw v1 ahead of the bgez)
         minimum = (f32)(u32)scriptOperand3;
-        if (actor[0xF] < minimum) {
-            actor[0xF] = minimum;
+        if (*(f32 *)((u8 *)actor + 0x3C) < minimum) {
+            *(f32 *)((u8 *)actor + 0x3C) = minimum;
         }
     }
 }
@@ -937,17 +937,17 @@ extern f32 D_8009A148;
 void scriptOpFindTargetActor(void) {
     f32 distance;
     f32 best;
-    s32 *entry;
+    GameA28B0State *entry;
     s32 i;
 
     best = D_8009A148;
     currentActor->targetSlot = 0;
-    for (i = 0, entry = &actors[0].field_0; i != 25; i++, entry = (s32 *)((u8 *)entry + 0x32C)) {
-        if (*entry != 0 && *(u8 *)((u8 *)entry + 0x1CA) != 0 &&
-            (*(u8 *)((u8 *)entry + 0x125) == 0 || *(u8 *)((u8 *)entry + 0x125) == 0xFF) &&
-            (*(u8 *)((u8 *)entry + 0x65) == 0 || scriptOperand2 != 0) &&
-            (scriptOperand0 == *(u8 *)((u8 *)entry + 4) ||
-             (scriptOperand1 == *entry && *(u8 *)((u8 *)entry + 0x104) == 0))) {
+    for (i = 0, entry = actors; i != 25; i++, entry++) {
+        if (entry->field_0 != 0 && *((u8 *)entry + 0x1CA) != 0 &&
+            (*((u8 *)entry + 0x125) == 0 || *((u8 *)entry + 0x125) == 0xFF) &&
+            (entry->linkedSlot == 0 || scriptOperand2 != 0) &&
+            (entry->modelIndex == scriptOperand0 ||
+             (entry->field_0 == scriptOperand1 && *((u8 *)entry + 0x104) == 0))) {
             if (scriptOperand3 == 0) {
                 currentActor->targetSlot = i;
                 return;
