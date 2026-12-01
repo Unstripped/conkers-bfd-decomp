@@ -1,17 +1,67 @@
 #include "types.h"
 #include "game_functions.h"
 
-s8 D_800D9890;
+/* The 0x3C-byte effect payload: the descriptor the callers build and the record the effect allocator copies to node +0x10.
+ * Field roles follow the effect updater and renderer in game_196DB0.c. */
+typedef struct GameE4070Payload {
+    /* 0x00 */ void *image;
+    /* 0x04 */ void *palette;
+    /* 0x08 */ union {
+        struct {
+            s32 targetPhase;
+            s32 targetY;
+            s32 cycles;
+        } march;
+        struct {
+            s32 progress;
+        } slide;
+        struct {
+            s16 startX;
+            s16 startY;
+            s32 duration;
+            s16 targetX;
+            s16 targetY;
+        } lerp;
+    } u;
+    /* 0x14 */ s16 lifetime;
+    /* 0x16 */ s16 frame;
+    /* 0x18 */ s16 frameStep;
+    /* 0x1A */ u8 pad1A[2];
+    /* 0x1C */ f32 x;
+    /* 0x20 */ f32 y;
+    /* 0x24 */ s16 scaleS;
+    /* 0x26 */ s16 scaleT;
+    /* 0x28 */ s16 width;
+    /* 0x2A */ s16 height;
+    /* 0x2C */ u16 startS;
+    /* 0x2E */ u16 startT;
+    /* 0x30 */ s8 callback;
+    /* 0x31 */ u8 frameCount;
+    /* 0x32 */ u8 red;
+    /* 0x33 */ u8 green;
+    /* 0x34 */ u8 blue;
+    /* 0x35 */ u8 alpha;
+    /* 0x36 */ u8 mode;
+    /* 0x37 */ u8 material;
+    /* 0x38 */ u8 blend;
+    /* 0x39 */ u8 flags;
+} GameE4070Payload;
+
+/* The effect allocator reserves 0x4C bytes and copies the 0x3C-byte payload at +0x10. */
+typedef struct GameE4070Effect {
+    u8 header[0x10];
+    GameE4070Payload payload;
+} GameE4070Effect;
+
+u8 D_800D9890;
 void *D_800D9894;
-void *D_800D9898[10];
+GameE4070Effect *D_800D9898[10];
 
 /*
  * Reviewed source unit: src/game/game_E4070.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_connected_controller_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_150B6C90
- * - func_150B6E3C
  * - func_150B7220
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -27,8 +77,8 @@ void func_150B768C(void);
 void func_150B77A8(void);
 void func_150B791C(void);
 
-void func_150B6BC0(s32 arg0) {
-    switch ((u8)D_800D9890) {
+void func_150B6BC0(s32 unused) {
+    switch (D_800D9890) {
     case 1:
         func_150B6C90();
         return;
@@ -75,74 +125,42 @@ void func_150B6C90(void) {
 }
 
 
-typedef struct GameE4070Slots {
-    u8 pad0[0x14];
-    void *entries[3];
-} GameE4070Slots;
-
 void func_150B6D34(void) {
     s32 i;
-    void *temp_v0;
+    GameE4070Effect *effect;
 
     for (i = 0; i < 3; i++) {
-        temp_v0 = ((GameE4070Slots *)D_800D9898)->entries[i];
-        if (temp_v0 != 0) {
-            *(s32 *)((u8 *)temp_v0 + 0x20) = 1;
+        effect = D_800D9898[5 + i];
+        if (effect != 0) {
+            effect->payload.u.march.cycles = 1;
         }
     }
     D_800D9890 = 3;
 }
 
 void func_150B6D78(void) {
-    void **var_s0;
-    void **var_s1;
-    void *temp_a0;
+    s32 i;
 
     if (D_800D9894 != 0) {
         effectNodeDestroy(D_800D9894);
         D_800D9894 = 0;
     }
-    var_s1 = (var_s0 = D_800D9898, &D_800D9898[10]);
-    do {
-        temp_a0 = *var_s0;
-        if (temp_a0 != 0) {
-            effectNodeDestroy(temp_a0);
-            *var_s0 = 0;
+    for (i = 0; i < 10; i++) {
+        if (D_800D9898[i] != 0) {
+            effectNodeDestroy(D_800D9898[i]);
+            D_800D9898[i] = 0;
         }
-        var_s0 += 1;
-    } while (var_s0 != var_s1);
+    }
     D_800D9890 = 3;
 }
 extern s32 frameTicks;
 
-void func_150B6DFC(void *arg0) {
-    *(s16 *)((u8 *)arg0 + 0x34) = (s16) (*(s16 *)((u8 *)arg0 + 0x34) + (frameTicks * 0x30));
-    if (*(s16 *)((u8 *)arg0 + 0x34) >= 0x801) {
-        *(s16 *)((u8 *)arg0 + 0x34) = -0xC00;
+void func_150B6DFC(GameE4070Effect *effect) {
+    effect->payload.scaleS = (s16) (effect->payload.scaleS + (frameTicks * 0x30));
+    if (effect->payload.scaleS >= 0x801) {
+        effect->payload.scaleS = -0xC00;
     }
 }
-/* The effect allocator reserves 0x4C bytes and copies its 0x3C-byte payload at +0x10. */
-typedef struct {
-    u8 unknown00[0x10];
-    void *resource;
-    u8 unknown14[4];
-    s32 target_phase;
-    s32 target_y;
-    s32 cycles;
-    s16 lifetime;
-    s16 phase;
-    u8 unknown28[4];
-    f32 x;
-    f32 y;
-    u8 unknown34[8];
-    s16 width;
-    s16 height;
-    s8 callback;
-    u8 frame_count;
-    u8 unknown42[3];
-    u8 opacity;
-    u8 unknown46[6];
-} GameE4070Effect;
 
 extern u8 D_80091918;
 
@@ -151,184 +169,156 @@ void func_150B6E3C(GameE4070Effect *effect) {
     s32 distance;
     s32 opacity;
 
-    diff = 0.0f; // FAKE: numbers diff before effect->y: unconstrained first-fit colouring gives diff f0, y f2, (f32)target_y f12
-    if (effect->cycles == 0 || effect->phase != effect->target_phase ||
-        ((effect->y < (f32)effect->target_y) ?
-            (diff = -(effect->y - (f32)effect->target_y)) :
-            (diff = effect->y - (f32)effect->target_y)) > (f32)(frameTicks * 3)) {
-        effect->y -= (f32)(frameTicks * 3);
-        if (effect->y <= 140.0f) {
-            effect->phase += 0x100;
-            if (effect->phase >= (effect->frame_count << 8)) {
-                effect->phase = 0;
+    diff = 0.0f; // FAKE: numbers diff before effect->payload.y: unconstrained first-fit colouring gives diff f0, y f2, (f32)target_y f12
+    if (effect->payload.u.march.cycles == 0 || effect->payload.frame != effect->payload.u.march.targetPhase ||
+        ((effect->payload.y < (f32)effect->payload.u.march.targetY) ?
+            (diff = -(effect->payload.y - (f32)effect->payload.u.march.targetY)) :
+            (diff = effect->payload.y - (f32)effect->payload.u.march.targetY)) > (f32)(frameTicks * 3)) {
+        effect->payload.y -= (f32)(frameTicks * 3);
+        if (effect->payload.y <= 140.0f) {
+            effect->payload.frame += 0x100;
+            if (effect->payload.frame >= (effect->payload.frameCount << 8)) {
+                effect->payload.frame = 0;
             }
-            effect->y = 200.0f - (140.0f - effect->y);
+            effect->payload.y = 200.0f - (140.0f - effect->payload.y);
         }
-        if (effect->y < 170.0f) {
-            distance = (s32)-(effect->y - 170.0f);
+        if (effect->payload.y < 170.0f) {
+            distance = (s32)-(effect->payload.y - 170.0f);
         } else {
-            distance = (s32)(effect->y - 170.0f);
+            distance = (s32)(effect->payload.y - 170.0f);
         }
         opacity = 0xFF - distance * 8;
         if (opacity < 0) {
             opacity = 0;
         }
-        effect->opacity = opacity;
+        effect->payload.alpha = opacity;
     } else {
-        effect->y = (f32)effect->target_y;
-        if (effect->target_y == 170) {
-            opacity = effect->opacity;
+        effect->payload.y = (f32)effect->payload.u.march.targetY;
+        if (effect->payload.u.march.targetY == 170) {
+            opacity = effect->payload.alpha;
             opacity += frameTicks * 8;
             if (opacity >= 0x100) {
-                effect->cycles++;
-                if (effect->cycles == 3) {
-                    effect->resource = &D_80091918;
-                    effect->callback = 8;
-                    effect->opacity = 0xFF;
-                    effect->width = 0x80;
-                    effect->height = 0x10;
-                    effect->phase = 0;
-                    effect->target_phase = 0;
+                effect->payload.u.march.cycles++;
+                if (effect->payload.u.march.cycles == 3) {
+                    effect->payload.image = &D_80091918;
+                    effect->payload.callback = 8;
+                    effect->payload.alpha = 0xFF;
+                    effect->payload.startS = 0x80;
+                    effect->payload.startT = 0x10;
+                    effect->payload.frame = 0;
+                    effect->payload.u.march.targetPhase = 0;
                     return;
                 }
                 opacity = 0;
             }
-            effect->opacity = opacity;
+            effect->payload.alpha = opacity;
         } else {
-            if (effect->y < 170.0f) {
-                distance = (s32)-(effect->y - 170.0f);
+            if (effect->payload.y < 170.0f) {
+                distance = (s32)-(effect->payload.y - 170.0f);
             } else {
-                distance = (s32)(effect->y - 170.0f);
+                distance = (s32)(effect->payload.y - 170.0f);
             }
             opacity = 0xFF - distance * 9;
             if (opacity < 0) {
                 opacity = 0;
             }
-            effect->opacity = opacity;
+            effect->payload.alpha = opacity;
         }
     }
 }
-void func_150B709C(void *arg0) {
-    s32 var_v0;
-    s32 var_v1;
+void func_150B709C(GameE4070Effect *effect) {
+    s32 progress;
+    s32 alpha;
 
-    var_v0 = *(s32 *)((u8 *)arg0 + 0x18);
-    if (var_v0 == 0x1E) {
-        var_v1 = *(u8 *)((u8 *)arg0 + 0x45);
-        var_v1 += frameTicks * 8;
-        if (var_v1 >= 0x100) {
-            var_v1 = 0;
+    progress = effect->payload.u.slide.progress;
+    if (progress == 0x1E) {
+        alpha = effect->payload.alpha;
+        alpha += frameTicks * 8;
+        if (alpha >= 0x100) {
+            alpha = 0;
         }
-        *(u8 *)((u8 *)arg0 + 0x45) = (u8) var_v1;
+        effect->payload.alpha = (u8) alpha;
     }
-    var_v0 += frameTicks * 2;
-    if (var_v0 >= 0x1F) {
-        var_v0 = 0x1E;
+    progress += frameTicks * 2;
+    if (progress >= 0x1F) {
+        progress = 0x1E;
     }
-    *(s32 *)((u8 *)arg0 + 0x18) = var_v0;
-    *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (((s32) (var_v0 * -0x54) / 30) + 0xE6);
-    *(f32 *)((u8 *)arg0 + 0x30) = (f32) (((s32) (var_v0 * -0x32) / 30) + 0xAA);
+    effect->payload.u.slide.progress = progress;
+    effect->payload.x = (f32) (((s32) (progress * -0x54) / 30) + 0xE6);
+    effect->payload.y = (f32) (((s32) (progress * -0x32) / 30) + 0xAA);
 }
-void func_150B71A8(void *arg0) {
-    s32 temp_v0_2;
+void func_150B71A8(GameE4070Effect *effect) {
+    s32 height;
     s32 limit;
 
     limit = 0x1000;
-    if (limit != *(s16 *)((u8 *)arg0 + 0x38)) {
-        *(s16 *)((u8 *)arg0 + 0x38) = (s16) (*(s16 *)((u8 *)arg0 + 0x38) + ((u32)frameTicks << 8));
-        if (*(s16 *)((u8 *)arg0 + 0x38) >= 0x1001) {
-            *(s16 *)((u8 *)arg0 + 0x38) = limit;
+    if (limit != effect->payload.width) {
+        effect->payload.width = (s16) (effect->payload.width + ((u32)frameTicks << 8));
+        if (effect->payload.width >= 0x1001) {
+            effect->payload.width = limit;
         }
     } else {
-        temp_v0_2 = *(s16 *)((u8 *)arg0 + 0x3A);
-        if (limit != temp_v0_2) {
-            *(s16 *)((u8 *)arg0 + 0x3A) = (s16) (temp_v0_2 + ((u32)frameTicks << 8));
-            if (*(s16 *)((u8 *)arg0 + 0x3A) >= 0x1001) {
-                *(s16 *)((u8 *)arg0 + 0x3A) = limit;
+        height = effect->payload.height;
+        if (limit != height) {
+            effect->payload.height = (s16) (height + ((u32)frameTicks << 8));
+            if (effect->payload.height >= 0x1001) {
+                effect->payload.height = limit;
             }
         }
     }
 }
-typedef struct {
-    void *resource;
-    void *resource2;
-    s32 field08;
-    s32 field0C;
-    s32 field10;
-    s16 position[3];
-    u8 pad1A[2];
-    f32 scale_x;
-    f32 scale_y;
-    s16 field24;
-    s16 field26;
-    s16 field28;
-    s16 field2A;
-    s16 field2C;
-    s16 field2E;
-    u8 field30;
-    u8 field31;
-    u8 field32;
-    u8 field33;
-    u8 field34;
-    u8 field35;
-    u8 field36;
-    u8 field37;
-    u8 field38;
-    u8 field39;
-} GameE4070Descriptor;
-
 extern u8 D_80091924;
 extern s32 D_800BE638;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_E4070/func_150B7220.s")
-void func_150B73F0(void *arg0) {
+void func_150B73F0(GameE4070Effect *effect) {
     s16 target_y;
     s16 target_x;
     s16 scale;
     s16 start_y;
     s32 divisor;
     s16 start_x;
-    s32 temp_lo;
+    s32 fraction;
 
-    start_x = *(s16 *)((u8 *)arg0 + 0x18);
-    start_y = *(s16 *)((u8 *)arg0 + 0x1A);
-    target_x = *(s16 *)((u8 *)arg0 + 0x20);
-    target_y = *(s16 *)((u8 *)arg0 + 0x22);
-    divisor = *(s32 *)((u8 *)arg0 + 0x1C);
-    scale = *(s16 *)((u8 *)arg0 + 0x24);
-    temp_lo = (scale * 0x10000) / divisor;
-    *(f32 *)((u8 *)arg0 + 0x2C) = (f32) (((s32) ((target_x - start_x) * temp_lo) >> 0x10) + start_x);
-    *(f32 *)((u8 *)arg0 + 0x30) = (f32) (((s32) ((target_y - start_y) * temp_lo) >> 0x10) + start_y);
+    start_x = effect->payload.u.lerp.startX;
+    start_y = effect->payload.u.lerp.startY;
+    target_x = effect->payload.u.lerp.targetX;
+    target_y = effect->payload.u.lerp.targetY;
+    divisor = effect->payload.u.lerp.duration;
+    scale = effect->payload.lifetime;
+    fraction = (scale * 0x10000) / divisor;
+    effect->payload.x = (f32) (((s32) ((target_x - start_x) * fraction) >> 0x10) + start_x);
+    effect->payload.y = (f32) (((s32) ((target_y - start_y) * fraction) >> 0x10) + start_y);
 }
 
 
 extern u8 D_800918DC;
 
 void func_150B7484(void) {
-    GameE4070Descriptor descriptor;
+    GameE4070Payload descriptor;
 
-    descriptor.field31 = 1;
-    descriptor.field2C = 0x58;
-    descriptor.scale_x = 60.0f;
-    descriptor.scale_y = 60.0f;
-    descriptor.position[0] = 0;
-    descriptor.position[1] = 0;
-    descriptor.position[2] = 0;
-    descriptor.field2E = 0x58;
-    descriptor.field30 = 6;
-    descriptor.resource = &D_800918DC;
-    descriptor.field32 = 0xFF;
-    descriptor.field33 = 0;
-    descriptor.field34 = 0;
-    descriptor.field35 = 0xFF;
-    descriptor.field24 = 0;
-    descriptor.field26 = 0;
-    descriptor.field39 = 0;
-    descriptor.field36 = 7;
-    descriptor.field37 = 0x15;
-    descriptor.field38 = 1;
-    descriptor.field28 = 0x51;
-    descriptor.field2A = 0x51;
+    descriptor.frameCount = 1;
+    descriptor.startS = 0x58;
+    descriptor.x = 60.0f;
+    descriptor.y = 60.0f;
+    descriptor.lifetime = 0;
+    descriptor.frame = 0;
+    descriptor.frameStep = 0;
+    descriptor.startT = 0x58;
+    descriptor.callback = 6;
+    descriptor.image = &D_800918DC;
+    descriptor.red = 0xFF;
+    descriptor.green = 0;
+    descriptor.blue = 0;
+    descriptor.alpha = 0xFF;
+    descriptor.scaleS = 0;
+    descriptor.scaleT = 0;
+    descriptor.flags = 0;
+    descriptor.mode = 7;
+    descriptor.material = 0x15;
+    descriptor.blend = 1;
+    descriptor.width = 0x51;
+    descriptor.height = 0x51;
     if (D_800D9898[0] != 0) {
         effectNodeDestroy(D_800D9898[0]);
     }
@@ -336,41 +326,41 @@ void func_150B7484(void) {
     D_800D9890 = 3;
 }
 void func_150B7560(void) {
-    GameE4070Descriptor descriptor;
+    GameE4070Payload descriptor;
 
     if (D_800D9898[0] != 0) {
         effectNodeDestroy(D_800D9898[0]);
         D_800D9898[0] = 0;
     }
-    descriptor.position[2] = 0x4D;
-    descriptor.field31 = 0xF;
-    descriptor.position[0] = 0;
-    descriptor.position[1] = 0;
-    descriptor.field2C = 0x58;
-    descriptor.field2E = 0x58;
-    descriptor.field30 = 0;
-    descriptor.resource = &D_800918DC;
-    descriptor.field24 = 0;
-    descriptor.field26 = 0;
-    descriptor.field32 = 0xFF;
-    descriptor.field33 = 0;
-    descriptor.field34 = 0;
-    descriptor.field35 = 0xFF;
-    descriptor.field36 = 7;
-    descriptor.field37 = 0x11;
-    descriptor.field38 = 1;
-    descriptor.field39 = 0;
-    descriptor.field28 = 0x1000;
-    descriptor.field2A = 0x1000;
-    descriptor.scale_x = 60.0f;
-    descriptor.scale_y = 60.0f;
+    descriptor.frameStep = 0x4D;
+    descriptor.frameCount = 0xF;
+    descriptor.lifetime = 0;
+    descriptor.frame = 0;
+    descriptor.startS = 0x58;
+    descriptor.startT = 0x58;
+    descriptor.callback = 0;
+    descriptor.image = &D_800918DC;
+    descriptor.scaleS = 0;
+    descriptor.scaleT = 0;
+    descriptor.red = 0xFF;
+    descriptor.green = 0;
+    descriptor.blue = 0;
+    descriptor.alpha = 0xFF;
+    descriptor.mode = 7;
+    descriptor.material = 0x11;
+    descriptor.blend = 1;
+    descriptor.flags = 0;
+    descriptor.width = 0x1000;
+    descriptor.height = 0x1000;
+    descriptor.x = 60.0f;
+    descriptor.y = 60.0f;
     if (D_800D9898[3] != 0) {
         effectNodeDestroy(D_800D9898[3]);
     }
     D_800D9898[3] = func_15169968(&descriptor);
     D_800D9890 = 3;
 }
-void func_150B76BC(s32 arg0, s32 arg1);
+void func_150B76BC(s32 x, s32 slot);
 
 void func_150B765C(void) {
     func_150B76BC(0x3C, 1);
@@ -382,82 +372,82 @@ void func_150B768C(void) {
 }
 extern u8 D_800918E8;
 
-void func_150B76BC(s32 arg0, s32 arg1) {
-    GameE4070Descriptor descriptor;
+void func_150B76BC(s32 x, s32 slot) {
+    GameE4070Payload descriptor;
 
-    descriptor.scale_x = arg0;
-    descriptor.scale_y = 170.0f;
-    descriptor.field31 = 1;
-    descriptor.field2C = 0x58;
-    descriptor.position[0] = 0;
-    descriptor.position[1] = 0;
-    descriptor.position[2] = 0;
-    descriptor.field2E = 0x40;
-    descriptor.field30 = 6;
-    descriptor.resource = &D_800918E8;
-    descriptor.field32 = 0xFF;
-    descriptor.field33 = 0;
-    descriptor.field34 = 0;
-    descriptor.field35 = 0xFF;
-    descriptor.field24 = 0;
-    descriptor.field26 = 0;
-    descriptor.field39 = 0;
-    descriptor.field36 = 7;
-    descriptor.field37 = 0x15;
-    descriptor.field38 = 1;
-    descriptor.field28 = 0x51;
-    descriptor.field2A = 0x51;
-    if (D_800D9898[arg1] != 0) {
-        effectNodeDestroy(D_800D9898[arg1]);
+    descriptor.x = x;
+    descriptor.y = 170.0f;
+    descriptor.frameCount = 1;
+    descriptor.startS = 0x58;
+    descriptor.lifetime = 0;
+    descriptor.frame = 0;
+    descriptor.frameStep = 0;
+    descriptor.startT = 0x40;
+    descriptor.callback = 6;
+    descriptor.image = &D_800918E8;
+    descriptor.red = 0xFF;
+    descriptor.green = 0;
+    descriptor.blue = 0;
+    descriptor.alpha = 0xFF;
+    descriptor.scaleS = 0;
+    descriptor.scaleT = 0;
+    descriptor.flags = 0;
+    descriptor.mode = 7;
+    descriptor.material = 0x15;
+    descriptor.blend = 1;
+    descriptor.width = 0x51;
+    descriptor.height = 0x51;
+    if (D_800D9898[slot] != 0) {
+        effectNodeDestroy(D_800D9898[slot]);
     }
-    D_800D9898[arg1] = func_15169968(&descriptor);
+    D_800D9898[slot] = func_15169968(&descriptor);
 }
 extern u8 D_800918F4;
 extern u8 D_80091900;
 
 void func_150B77A8(void) {
-    GameE4070Descriptor descriptor;
+    GameE4070Payload descriptor;
 
     if (D_800D9898[1] != 0) {
         effectNodeDestroy(D_800D9898[1]);
         D_800D9898[1] = 0;
     }
-    descriptor.scale_x = 60.0f;
-    descriptor.scale_y = 170.0f;
-    descriptor.field2C = 0x40;
-    descriptor.field2E = 0x40;
-    descriptor.field30 = 4;
-    descriptor.resource = &D_800918F4;
-    descriptor.resource2 = &D_80091900;
-    descriptor.position[0] = 0;
-    descriptor.position[1] = 0;
-    descriptor.position[2] = 0;
-    descriptor.field31 = 0;
-    descriptor.field24 = -0x800;
-    descriptor.field26 = 9;
-    descriptor.field32 = 0xFF;
-    descriptor.field33 = 0;
-    descriptor.field34 = 0;
-    descriptor.field35 = 0xFF;
-    descriptor.field36 = 0xD;
-    descriptor.field37 = 0x12;
-    descriptor.field38 = 2;
-    descriptor.field39 = 3;
-    descriptor.field28 = 0x1000;
-    descriptor.field2A = 0x1000;
+    descriptor.x = 60.0f;
+    descriptor.y = 170.0f;
+    descriptor.startS = 0x40;
+    descriptor.startT = 0x40;
+    descriptor.callback = 4;
+    descriptor.image = &D_800918F4;
+    descriptor.palette = &D_80091900;
+    descriptor.lifetime = 0;
+    descriptor.frame = 0;
+    descriptor.frameStep = 0;
+    descriptor.frameCount = 0;
+    descriptor.scaleS = -0x800;
+    descriptor.scaleT = 9;
+    descriptor.red = 0xFF;
+    descriptor.green = 0;
+    descriptor.blue = 0;
+    descriptor.alpha = 0xFF;
+    descriptor.mode = 0xD;
+    descriptor.material = 0x12;
+    descriptor.blend = 2;
+    descriptor.flags = 3;
+    descriptor.width = 0x1000;
+    descriptor.height = 0x1000;
     if (D_800D9898[4] != 0) {
         effectNodeDestroy(D_800D9898[4]);
     }
     D_800D9898[4] = func_15169968(&descriptor);
-    descriptor.field24 = 0;
-    descriptor.field26 = 0;
-    descriptor.field2C = 0x58;
-    descriptor.field2E = 0x40;
-    descriptor.field30 = 0;
-    descriptor.field36 = 7;
-    descriptor.field37 = 0x11;
-    descriptor.resource = &D_800918E8;
-    descriptor.field38 = 1;
+    descriptor.scaleS = 0;
+    descriptor.scaleT = 0;
+    descriptor.startS = 0x58;
+    descriptor.startT = 0x40;
+    descriptor.callback = 0;
+    descriptor.mode = 7;
+    descriptor.material = 0x11;
+    descriptor.image = &D_800918E8;
+    descriptor.blend = 1;
     if (D_800D9898[8] != 0) {
         effectNodeDestroy(D_800D9898[8]);
     }
@@ -467,71 +457,71 @@ void func_150B77A8(void) {
 extern u8 D_8009190C;
 
 void func_150B791C(void) {
-    GameE4070Descriptor descriptor;
+    GameE4070Payload descriptor;
 
     if (D_800D9898[2] != 0) {
         effectNodeDestroy(D_800D9898[2]);
         D_800D9898[2] = 0;
     }
-    descriptor.scale_x = 230.0f;
-    descriptor.field31 = 3;
-    descriptor.field2C = 0x40;
-    descriptor.field2E = 0x10;
-    descriptor.field30 = 5;
-    descriptor.field24 = 0;
-    descriptor.field26 = 0;
-    descriptor.position[0] = 0;
-    descriptor.position[1] = 0;
-    descriptor.position[2] = 0;
-    descriptor.resource = &D_8009190C;
-    descriptor.scale_y = 150.0f;
-    descriptor.field0C = (s32)descriptor.scale_y;
-    descriptor.resource2 = 0;
-    descriptor.field08 = 0;
-    descriptor.field10 = 0;
-    descriptor.field32 = 0xFF;
-    descriptor.field33 = 0;
-    descriptor.field34 = 0;
-    descriptor.field35 = 0x80;
-    descriptor.field36 = 7;
-    descriptor.field37 = 0x11;
-    descriptor.field38 = 1;
-    descriptor.field39 = 0;
-    descriptor.field28 = 0x1000;
-    descriptor.field2A = 0x1000;
+    descriptor.x = 230.0f;
+    descriptor.frameCount = 3;
+    descriptor.startS = 0x40;
+    descriptor.startT = 0x10;
+    descriptor.callback = 5;
+    descriptor.scaleS = 0;
+    descriptor.scaleT = 0;
+    descriptor.lifetime = 0;
+    descriptor.frame = 0;
+    descriptor.frameStep = 0;
+    descriptor.image = &D_8009190C;
+    descriptor.y = 150.0f;
+    descriptor.u.march.targetY = (s32)descriptor.y;
+    descriptor.palette = 0;
+    descriptor.u.march.targetPhase = 0;
+    descriptor.u.march.cycles = 0;
+    descriptor.red = 0xFF;
+    descriptor.green = 0;
+    descriptor.blue = 0;
+    descriptor.alpha = 0x80;
+    descriptor.mode = 7;
+    descriptor.material = 0x11;
+    descriptor.blend = 1;
+    descriptor.flags = 0;
+    descriptor.width = 0x1000;
+    descriptor.height = 0x1000;
     if (D_800D9898[5] != 0) {
         effectNodeDestroy(D_800D9898[5]);
     }
     D_800D9898[5] = func_15169968(&descriptor);
-    descriptor.position[1] = 0x100;
-    descriptor.field08 = 0x100;
-    descriptor.scale_y = 170.0f;
-    descriptor.field0C = (s32)descriptor.scale_y;
-    descriptor.field35 = 0xFF;
+    descriptor.frame = 0x100;
+    descriptor.u.march.targetPhase = 0x100;
+    descriptor.y = 170.0f;
+    descriptor.u.march.targetY = (s32)descriptor.y;
+    descriptor.alpha = 0xFF;
     if (D_800D9898[6] != 0) {
         effectNodeDestroy(D_800D9898[5]);
     }
     D_800D9898[6] = func_15169968(&descriptor);
-    descriptor.position[1] = 0x200;
-    descriptor.field08 = 0x200;
-    descriptor.scale_y = 190.0f;
-    descriptor.field0C = (s32)descriptor.scale_y;
-    descriptor.field35 = 0x80;
+    descriptor.frame = 0x200;
+    descriptor.u.march.targetPhase = 0x200;
+    descriptor.y = 190.0f;
+    descriptor.u.march.targetY = (s32)descriptor.y;
+    descriptor.alpha = 0x80;
     if (D_800D9898[7] != 0) {
         effectNodeDestroy(D_800D9898[5]);
     }
     D_800D9898[7] = func_15169968(&descriptor);
-    descriptor.position[0] = 0;
-    descriptor.position[1] = 0;
-    descriptor.position[2] = 0;
-    descriptor.field31 = 0;
-    descriptor.field2C = 0x58;
-    descriptor.field2E = 0x40;
-    descriptor.field35 = 0xFF;
-    descriptor.field30 = 0;
-    descriptor.resource = &D_800918E8;
-    descriptor.scale_x = 230.0f;
-    descriptor.scale_y = 170.0f;
+    descriptor.lifetime = 0;
+    descriptor.frame = 0;
+    descriptor.frameStep = 0;
+    descriptor.frameCount = 0;
+    descriptor.startS = 0x58;
+    descriptor.startT = 0x40;
+    descriptor.alpha = 0xFF;
+    descriptor.callback = 0;
+    descriptor.image = &D_800918E8;
+    descriptor.x = 230.0f;
+    descriptor.y = 170.0f;
     if (D_800D9898[9] != 0) {
         effectNodeDestroy(D_800D9898[9]);
     }
