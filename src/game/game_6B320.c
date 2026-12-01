@@ -510,18 +510,14 @@ void func_1503EFC4(s32 actorIndex) {
             (f32)((s32)(randomU32() % 20U) - 5);
     }
 }
-/* Call context: func_1503EB78: unique active project prototype */
-void func_1503EB78(Game6B320Particle *, f32, f32, s32);
 
 void func_1503F078(void *particle, s32 unused) {
     func_1503EB78(particle, 2.0f, 2.0f, 0);
 }
-void func_1503EB78(Game6B320Particle *arg0, f32 arg1, f32 arg2, s32 arg3);
 
 void func_1503F0AC(void *particle, u8 unused) {
     func_1503EB78(particle, 1.0f, 2.0f, 1);
 }
-/* Call context: func_1503EB78: unique active project prototype */
 
 void func_1503F0D8(void *particle, s32 unused) {
     func_1503EB78(particle, 2.06f, 3.0f, 1);
