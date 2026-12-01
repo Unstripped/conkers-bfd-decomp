@@ -128,3 +128,4 @@
 {"type": "unit", "t": "2026-11-30T22:54:08Z", "unit": "2026-11-30: continue unit close carry", "commit": "bf3a6b8013e2a4e3e68fe3a846c68df06a54a0e7"}
 {"type": "unit", "t": "2026-11-30T23:09:47Z", "unit": "2026-11-30: continue unit close re-review", "commit": "95d67e11ad5158aeefa6eef00596012b73c5bc59"}
 {"type": "unit", "t": "2026-11-30T23:27:52Z", "unit": "2026-11-30: continue unit close types", "commit": "9c6eebaeda4d9351920108299bb2aa74529849e9"}
+{"type": "unit", "t": "2026-12-01T00:37:41Z", "unit": "2026-11-30: continue unit names window", "commit": "ceca4e115cdcb545770d1794f5d3e2095cd3deb4"}
