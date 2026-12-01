@@ -23,63 +23,60 @@ void func_10010F30(s32, s32, s32, s32, s32);
 extern f32 D_800A04B0;
 extern s32 frameTicks;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150C73E0 CURRENT (1150) */
-s32 func_150C73E0(GameF4890LightState *arg0, void *arg1) {
-    f32 brightness;
-    f32 quarter;
-    register s32 remaining;
-    u32 random;
+typedef struct GameF4890Owner {
+    u8 pad0[0x2E4];
+    s32 lightSound;
+} GameF4890Owner;
 
-    remaining = arg0->remaining;
+s32 func_150C73E0(GameF4890LightState *arg0, GameF4890Owner *arg1) {
+    f32 brightness;
+    f32 t;
+
     brightness = (f32)arg0->brightness / 255.0f;
-    if (remaining == 0) {
+    if (arg0->remaining == 0) {
         arg0->state = 0xC;
-        if (*(s32 *)((u8 *)arg1 + 0x2E4) != 0) {
+        if (arg1->lightSound != 0) {
             func_151616D0(0x11, 0x41, 0);
-            *(s32 *)((u8 *)arg1 + 0x2E4) = 0;
+            arg1->lightSound = 0;
         }
         return 0;
+    }
+    if (arg0->remaining < 60) {
+        brightness = (f32)(randomU32() & 1) * (((f32)arg0->remaining / 60.0f) * 0.25f);
+    } else if (arg0->remaining < 300) {
+        t = (f32)(arg0->remaining - 60) / 240.0f;
+        brightness = t * 0.75f + 0.25f;
+    } else if ((f32)arg0->remaining < 330.0f) {
+        t = 0.25;
+        if (1.0f - t < brightness) {
+            brightness = 0.25f;
+        } else {
+            brightness += t;
+        }
     } else {
-        if (remaining < 60) {
-            random = randomU32();
-            remaining = arg0->remaining;
-            brightness = (f32)(random & 1U) * (((f32)remaining / 60.0f) * 0.25f);
-        } else if (remaining < 300) {
-            brightness = ((f32)(remaining - 60) / 240.0f) * 0.75f + 0.25f;
-        } else if ((f32)remaining < 330.0f) {
-            quarter = 0.25f;
-            if (1.0f - quarter < brightness) {
-                brightness = 0.25f;
-            } else {
-                brightness = brightness + quarter;
-            }
-        } else {
-            brightness = brightness + (1.0f - brightness) * D_800A04B0;
+        brightness += (1.0f - brightness) * D_800A04B0;
+    }
+    if (frameTicks >= arg0->remaining) {
+        arg0->remaining = 0;
+    } else {
+        arg0->remaining -= frameTicks;
+    }
+    arg0->brightness = brightness * 255.0f;
+    if (brightness != 0.0f) {
+        if (arg0->state != 2) {
+            func_10010F30((randomU32() & 7) + 0x44B, 0x7D00, 0x40, 0, 0);
         }
-        if (frameTicks >= remaining) {
-            arg0->remaining = 0;
-        } else {
-            arg0->remaining = (s32)((u32)remaining - (u32)frameTicks);
+        arg0->state = 2;
+        if (arg1->lightSound != 1) {
+            func_151616D0(0x11, 0x40, 0);
+            arg1->lightSound = 1;
         }
-        arg0->brightness = (s32)(brightness * 255.0f);
-        if (brightness != 0.0f) {
-            if (arg0->state != 2) {
-                func_10010F30((randomU32() & 7U) + 0x44B, 0x7D00, 0x40, 0, 0);
-            }
-            arg0->state = 2;
-            if (*(s32 *)((u8 *)arg1 + 0x2E4) != 1) {
-                func_151616D0(0x11, 0x40, 0);
-                *(s32 *)((u8 *)arg1 + 0x2E4) = 1;
-            }
-        } else {
-            arg0->state = 0xC;
-            if (*(s32 *)((u8 *)arg1 + 0x2E4) != 0) {
-                func_151616D0(0x11, 0x41, 0);
-                *(s32 *)((u8 *)arg1 + 0x2E4) = 0;
-            }
+    } else {
+        arg0->state = 0xC;
+        if (arg1->lightSound != 0) {
+            func_151616D0(0x11, 0x41, 0);
+            arg1->lightSound = 0;
         }
     }
     return 0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150C73E0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_F4890/func_150C73E0.s")

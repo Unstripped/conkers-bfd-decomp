@@ -9,4 +9,7 @@ void func_151A0A10(u8 *, s16, u8, s32);
 #ifndef PROTO_SKIP_func_151A0AF8
 void func_151A0AF8(struct Game1CDEC0Emitter *);
 #endif
+#ifndef PROTO_SKIP_func_151A0C0C
+s32 func_151A0C0C(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+#endif
 #endif

@@ -2,6 +2,8 @@
 #ifndef PROTO_GAME_GAME_111670_H
 #define PROTO_GAME_GAME_111670_H
 #include "types.h"
+struct Game111670Motion;
+struct Game111670PackedPoint;
 #ifndef PROTO_SKIP_func_150E41C0
 void func_150E41C0(void);
 #endif
@@ -16,5 +18,8 @@ void func_150E4E04(f32, f32, f32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150E5558
 void func_150E5558(f32, f32, f32, f32, f32, f32, s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_150E5810
+s32 func_150E5810(struct Game111670Motion *, s32, s32, s32, f32, struct Game111670PackedPoint *);
 #endif
 #endif

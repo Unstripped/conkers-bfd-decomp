@@ -120,7 +120,7 @@ extern u16 D_800A1110[][2];
 extern f32 D_800A111C[];
 extern u8 D_800D9963[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150E4550 CURRENT (1457) */
+#ifdef NON_MATCHING
 void func_150E4550(f32 arg0, f32 arg1, f32 arg2, s32 arg3,
                    s32 arg4, s32 arg5, s32 arg6) {
     s32 count;
@@ -130,10 +130,9 @@ void func_150E4550(f32 arg0, f32 arg1, f32 arg2, s32 arg3,
     GameE4550Packet packet;
     f32 position[3];
     GameE4550Material *entry;
-    s32 index;
 
-    special = 0;
     lifetime = 120;
+    special = 0;
     if (arg4 & 0x8000) {
         arg4 ^= 0x8000;
         special = 0x8000;
@@ -161,31 +160,32 @@ void func_150E4550(f32 arg0, f32 arg1, f32 arg2, s32 arg3,
     }
     if (arg3 != 0 && func_151EF610() % 100 < entry->chance) {
         position[0] = arg0;
-        position[2] = arg2;
         position[1] = arg1 + 20.0f;
+        position[2] = arg2;
         func_151C329C(position, 0xFF, 1);
         if (arg6 != 0xFF) D_800D9963[arg6 * 0x1C] = 100;
     } else if (arg6 != 0xFF) D_800D9963[arg6 * 0x1C] = 0;
     if (entry->object != 0) {
-        index = arg3 * 4;
         func_100226F0(&packet, 0xA8);
         packet.x = (s32)arg0;
-        packet.type = 0xD;
         packet.y = (s32)arg1;
-        packet.kind = entry->object;
         packet.z = (s32)arg2;
+        packet.type = 0xD;
+        packet.kind = entry->object;
+        packet.width = D_800A1110[arg3][0];
+        packet.height = D_800A1110[arg3][1];
         packet.flags = 0x2A00;
         packet.scaleX = 1;
         packet.scaleY = 1;
         packet.alpha = 0xFF;
-        packet.width = *(u16 *)((u8 *)D_800A1110 + index);
-        packet.height = *(u16 *)((u8 *)D_800A1110 + index + 2);
-        func_1516865C(&packet, 0xB4, 0xB4, 0xB4, 0xFF);
+        func_1516865C((u8 *)&packet, 0xB4, 0xB4, 0xB4, 0xFF);
         func_15168800(&packet, 0xFF, 0);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150E4550 */
+#else
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_111670/func_150E4550.s")
+#endif
 typedef struct GameE4928State {
     u8 pad00[0x10];
     s16 x;
@@ -218,103 +218,6 @@ extern u8 drawBufferIndex;
 extern u8 groundHits[];
 extern s32 placedObjectCount, placedObjects;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150E4928 CURRENT (3705) */
-void func_150E4928(GameE4928State *arg0) {
-    s16 selectedIndex;
-    s32 attempts;
-    volatile s32 queryState;
-    s32 bestHeight;
-    GameE4928Vertex *vertices[3];
-    u32 *selected;
-    s32 x;
-    s32 hits;
-    s32 z;
-    u32 scan;
-    volatile s32 material;
-    s32 recordHeight;
-    GameE4928Vertex transformed[3];
-    f32 outX, outY, outZ;
-    f32 matrix[16];
-    GameE4928Vertex *output;
-    GameE4928Vertex **vertex;
-    f32 height;
-
-    height = D_800A1128;
-    hits = (s32)((u32)arg0 - (u32)placedObjects) / 160;
-    attempts = 5;
-    if (hits < placedObjectCount && hits >= 0) {
-        selectedIndex = hits;
-        queryState = 0;
-        func_1510F800(2);
-        func_150A44F0(1, &selectedIndex, 0);
-        do {
-            x = arg0->x;
-            z = arg0->z;
-            if (arg0->radius != 0) {
-                hits = func_151EF610();
-                bestHeight = arg0->radius;
-                x = (hits % bestHeight) * 2 + x - bestHeight;
-                hits = func_151EF610();
-                bestHeight = arg0->radius;
-                z = (hits % bestHeight) * 2 + z - bestHeight;
-            }
-            hits = func_150A43E0(x, z, 1, &selectedIndex);
-            if (hits != 0) {
-                bestHeight = -0x800000;
-                hits--;
-                attempts = 0;
-                if (hits + 1 != 0) {
-                    scan = hits * 0x10 + (u32)groundHits;
-                    do {
-                        recordHeight = *(s32 *)scan;
-                        if (bestHeight < recordHeight) {
-                            bestHeight = recordHeight;
-                            selected = *(u32 **)(scan + 4);
-                            height = (f32)bestHeight * 0.00390625f;
-                        }
-                        scan -= 0x10;
-                        recordHeight = hits;
-                        hits--;
-                    } while (recordHeight != 0);
-                }
-                hits = 1;
-            } else {
-                attempts--;
-            }
-        } while (attempts != 0);
-        if (hits != 0) {
-            if (arg0->materials != NULL) {
-                material = *(s32 *)((u32)arg0->materials +
-                    ((s32)((u32)selected - (u32)D_800DBE3C) / 12) * 4 -
-                    arg0->firstSurface * 4);
-            } else {
-                material = arg0->material;
-            }
-            func_1511490C(matrix, arg0);
-            if (selected != NULL) {
-                vertex = vertices;
-                output = transformed;
-                scan = (u32)(transformed + 3);
-                vertices[0] = (GameE4928Vertex *)(selected[0] + (u32)arg0->buffers[drawBufferIndex]);
-                vertices[1] = (GameE4928Vertex *)(selected[1] + (u32)arg0->buffers[drawBufferIndex]);
-                vertices[2] = (GameE4928Vertex *)(selected[2] + (u32)arg0->buffers[drawBufferIndex]);
-                do {
-                    matrixTransformPoint(matrix, (f32)(*vertex)->x, (f32)(*vertex)->y,
-                                  (f32)(*vertex)->z, &outX, &outY, &outZ);
-                    vertex++;
-                    output->x = (s32)outX;
-                    output->y = (s32)outY;
-                    vertex[-1] = output;
-                    output++;
-                    output[-1].z = (s32)outZ;
-                } while ((u32)output != scan);
-                selected = (u32 *)vertices;
-            }
-            func_150E4550((f32)x, height, (f32)z, 1, func_1510F8CC(material), (s32)selected, 0);
-        }
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_150E4928 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_111670/func_150E4928.s")
 
 extern s32 frameTicks;
@@ -649,26 +552,25 @@ void func_15049350(Game111670Triangle);
 extern f32 D_800A1160, D_800A1164, D_800A1168;
 extern f32 D_800CC210, D_800CC214, D_800CC218;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150E5810 CURRENT (942) */
 s32 func_150E5810(Game111670Motion *motion, s32 unused1, s32 unused2, s32 unused3,
                   f32 height, Game111670PackedPoint *vertices) {
     Game111670Triangle triangle;
     f32 value;
-    f32 vertical;
+    f32 scalar;
     f32 factor;
-    register s32 i;
-    f32 velocity[3];
-    f32 normal[3];
-    f32 unit[3];
+    s32 i;
 
     motion->height = motion->heightFactor * D_800A1160 + height;
-    vertical = motion->velocity[1];
-    if (vertical > -2.0f) {
+    if (motion->velocity[1] > -2.0f) {
         motion->velocity[0] = 0.0f;
         motion->flags &= ~0x6FU;
         motion->velocity[1] = 0.0f;
         motion->velocity[2] = 0.0f;
     } else {
+        f32 velocity[3];
+        Vec3f normal;
+        f32 unit[3];
+
         if (vertices != 0) {
             for (i = 0; i != 3; i++) {
                 triangle.vertices[i].values[0] = vertices[i].values[0];
@@ -676,29 +578,28 @@ s32 func_150E5810(Game111670Motion *motion, s32 unused1, s32 unused2, s32 unused
                 triangle.vertices[i].values[2] = vertices[i].values[2];
             }
             func_15049350(triangle);
-            normal[0] = -D_800CC210;
-            normal[1] = -D_800CC214;
-            normal[2] = -D_800CC218;
-            value = func_150AD930(normal);
-            if (D_800A1164 < value) {
-                func_15049148(normal, 1.0f / value, unit);
+            normal.x = -D_800CC210;
+            normal.y = -D_800CC214;
+            normal.z = -D_800CC218;
+            scalar = func_150AD930(&normal);
+            if (D_800A1164 < scalar) {
+                func_15049148(&normal, 1.0f / scalar, unit);
                 velocity[0] = motion->velocity[0];
                 velocity[1] = motion->velocity[1];
                 velocity[2] = motion->velocity[2];
-                func_15049148(unit,
-                              2.0f * func_150AD900(unit, velocity),
-                              normal);
-                func_15048F58(velocity, normal, normal);
+                scalar = func_150AD900(unit, velocity);
+                func_15049148(unit, 2.0f * scalar, &normal);
+                func_15048F58(velocity, &normal, &normal);
                 value = motion->bounce;
                 factor = D_800A1168;
-                motion->velocity[0] = value * normal[0] * factor;
-                motion->velocity[1] = value * normal[1];
-                motion->velocity[2] = value * normal[2] * factor;
+                motion->velocity[0] = value * normal.x * factor;
+                motion->velocity[1] = value * normal.y;
+                motion->velocity[2] = value * normal.z * factor;
             }
         } else {
             value = motion->bounce;
             motion->velocity[0] *= value;
-            motion->velocity[1] = -vertical * value;
+            motion->velocity[1] = -motion->velocity[1] * value;
             motion->velocity[2] *= value;
         }
         value = motion->bounce;
@@ -708,5 +609,3 @@ s32 func_150E5810(Game111670Motion *motion, s32 unused1, s32 unused2, s32 unused
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150E5810 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_111670/func_150E5810.s")
