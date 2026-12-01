@@ -228,49 +228,54 @@ typedef struct {
 } GameDBA60Entry;
 
 void func_15001A08(void);
-extern u32 D_15001B08;
+void D_15001B08(void);
 extern s32 D_800886E0;
 extern GameDBA60Entry *D_800886E4;
 extern u8 effectListHeads[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150AEB9C CURRENT (2269) */
-void func_150AEB9C(void *arg0) {
-    u32 *cursor;
-    u32 checksum;
-    s32 index;
-    s32 offset;
-    u8 *effect;
+typedef struct GameDBA60EffectSet {
+    s32 count;
+    GameDBA60Entry *entries;
+} GameDBA60EffectSet;
 
-    if (arg0 != 0) {
-        cursor = (u32 *)(void *)func_15001A08;
-        checksum = 0;
-        while ((u32)cursor < (u32)&D_15001B08) {
-            checksum = (checksum ^ *cursor++) * 2;
-        }
-        if (checksum != 0xB4E42D60) {
-            *(s32 *)(effectListHeads + 0x8C) = 0;
-            *(s32 *)(effectListHeads + 0x22C) = 0;
-        }
-        index = 0;
-        offset = 0;
-        if (D_800886E0 > 0) {
-            do {
-                effect = effectTimedCreateNoDraw(*(s16 *)((u8 *)D_800886E4 + offset + 2),
-                                       0, -1, 1, 0x27, 8, 0xFF, 0);
-                if (effect == 0) {
-                    return;
-                }
-                *(void **)(effect + 0x28) = arg0;
-                effect[0x2C] = *(u8 *)((u8 *)arg0 + 0x3B);
-                effect[0x2D] = *(u8 *)((u8 *)D_800886E4 + offset);
-                index++;
-                offset += 4;
-            } while (index < D_800886E0);
+#define GameDBA60EffectSets ((GameDBA60EffectSet *)&D_800886E0)
+
+void func_150AEB9C(GameDBA60Owner *arg0) {
+    u32 checksum;
+    u32 *cursor;
+    u32 *end;
+    s32 set;
+    s32 i;
+
+    set = 0;
+    if (arg0 == NULL) {
+        return;
+    }
+    checksum = 0;
+    end = (u32 *)D_15001B08;
+    for (cursor = (u32 *)func_15001A08; cursor < end; cursor++) {
+        checksum ^= *cursor;
+        checksum <<= 1;
+    }
+    if (checksum != 0xB4E42D60) {
+        *(s32 *)(effectListHeads + 0x8C) = 0;
+        *(s32 *)(effectListHeads + 0x22C) = 0;
+    }
+    for (i = 0; i < GameDBA60EffectSets[set].count; i++) {
+        GameDBA60Emitter *effect = effectTimedCreateNoDraw(GameDBA60EffectSets[set].entries[i].field_2, 0, -1, 1, 0x27, 8, 0xFF, 0);
+
+        if (effect != NULL) {
+            struct GameDBA60Link *link = &effect->link;
+
+            link->owner = arg0;
+            link->ownerId = arg0->field3B;
+            link->attachPoint = GameDBA60EffectSets[set].entries[i].field_0;
+        } else {
+            return;
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150AEB9C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_DBA60/func_150AEB9C.s")
+
 extern s32 frameTicks;
 
 void func_150AECCC(void *arg0) {

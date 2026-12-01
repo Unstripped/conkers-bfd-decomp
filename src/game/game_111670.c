@@ -111,7 +111,6 @@ typedef struct {
 void func_100226F0(void *, s32);
 s32 func_151EF610(void);
 void func_1516865C(u8 *, u8, u8, u8, u8);
-void func_151C329C(f32 *, u8, s32);
 void func_150E4E04(f32, f32, f32, s32, s32, s32, s32);
 void func_15171D4C(f32, f32, f32, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32);
 void func_15171F04(f32, f32, f32, s32, s16, u16, u8, s32, s32, s32, s32, u8, s32);
@@ -120,7 +119,6 @@ extern u16 D_800A1110[][2];
 extern f32 D_800A111C[];
 extern u8 D_800D9963[];
 
-#ifdef NON_MATCHING
 void func_150E4550(f32 arg0, f32 arg1, f32 arg2, s32 arg3,
                    s32 arg4, s32 arg5, s32 arg6) {
     s32 count;
@@ -159,10 +157,14 @@ void func_150E4550(f32 arg0, f32 arg1, f32 arg2, s32 arg3,
         func_150E4E04(arg0, arg1, arg2, type | special, arg3, arg5, arg6);
     }
     if (arg3 != 0 && func_151EF610() % 100 < entry->chance) {
-        position[0] = arg0;
-        position[1] = arg1 + 20.0f;
-        position[2] = arg2;
-        func_151C329C(position, 0xFF, 1);
+        {
+            extern void func_151C329C(f32 *, u8, s32); // FAKE: scope ends at the call: its .endb splits the post-call reloads from the arg6 test (as1 block)
+
+            position[0] = arg0;
+            position[1] = arg1 + 20.0f;
+            position[2] = arg2;
+            func_151C329C(position, 0xFF, 1);
+        }
         if (arg6 != 0xFF) D_800D9963[arg6 * 0x1C] = 100;
     } else if (arg6 != 0xFF) D_800D9963[arg6 * 0x1C] = 0;
     if (entry->object != 0) {
@@ -182,10 +184,6 @@ void func_150E4550(f32 arg0, f32 arg1, f32 arg2, s32 arg3,
         func_15168800(&packet, 0xFF, 0);
     }
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_111670/func_150E4550.s")
-#endif
 typedef struct GameE4928State {
     u8 pad00[0x10];
     s16 x;
