@@ -3,50 +3,48 @@
 #define PROTO_GAME_GAME_1844C0_H
 #include "types.h"
 #include "PR/gbi.h"
-struct Game1844C0DisplayCommand;
-struct Game1844C0MotionOwnerPrefix;
-struct Game1844C0RenderActor;
+struct Game1844C0Effect;
 #ifndef PROTO_SKIP_func_15157010
-s32 func_15157010(s32, s32, f32, s32, s32, s32, s32, s32);
+s32 func_15157010(s32, s32, f32, s32, s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151571C4
-void func_151571C4(void *);
+void func_151571C4(struct Game1844C0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_15157248
-void func_15157248(void *);
+void func_15157248(struct Game1844C0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_1515728C
-void func_1515728C(void *);
+void func_1515728C(struct Game1844C0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_15157420
-Gfx *func_15157420(Gfx *, struct Game1844C0RenderActor *, s16);
+Gfx *func_15157420(Gfx *, struct Game1844C0Effect *, s16);
 #endif
 #ifndef PROTO_SKIP_func_15157860
-s32 func_15157860(s32);
+s32 func_15157860(struct Game1844C0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_15157898
 s32 func_15157898(s32, s32, s32, f32, s32, s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15157918
-s32 func_15157918(u8 *);
+s32 func_15157918(struct Game1844C0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_15157AA8
-s32 func_15157AA8(struct Game1844C0MotionOwnerPrefix *);
+s32 func_15157AA8(struct Game1844C0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_15157D88
-void func_15157D88(s32, s32, u8);
+void func_15157D88(struct Game1844C0Effect *, void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_15157DC8
-s32 func_15157DC8(s32);
+s32 func_15157DC8(struct Game1844C0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_15157DEC
 void func_15157DEC(u8 *, u8 *);
 #endif
 #ifndef PROTO_SKIP_func_15157F80
-struct Game1844C0DisplayCommand *func_15157F80(struct Game1844C0DisplayCommand *, s32, s32, s32, u8 *);
+Gfx *func_15157F80(Gfx *, s32, s32, s32, u8 *);
 #endif
 #ifndef PROTO_SKIP_func_15157FE8
-struct Game1844C0DisplayCommand *func_15157FE8(struct Game1844C0DisplayCommand *, s32, s32, s32);
+Gfx *func_15157FE8(Gfx *, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15158078
 void func_15158078(s32, u8);

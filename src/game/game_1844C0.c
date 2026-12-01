@@ -4,6 +4,7 @@
 #define F3DEX_GBI_2
 #endif
 #include <PR/mbi.h>
+#include "game_render_view.h"
 
 /*
  * Reviewed source unit: src/game/game_1844C0.c
@@ -21,93 +22,172 @@ void func_150A7BC0();
 
 void *func_10022EC0(void *, const void *, u32);
 /* Raw callee forwards full-width a0 and stores full-width a1. */
-s32 func_1503F62C(s32, s32, void *, void *, void **, void *, void *);
+s32 func_1503F62C(s32, s32, u32 **, u8 *, void **, u32 *, Game6C960Actor **);
 void *func_1515D480(s32);
 extern s32 maxPlayerIndex;
+extern s32 frameTicks;
+extern f32 frameDelta;
+extern f32 frameDeltaInverse;
+extern u8 drawBufferIndex;
 
-s32 func_15157010(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    s32 var_s0;
-    s32 var_s1;
-    s32 temp_v0_2;
-    u8 *temp_s0;
-    u8 *temp_s1;
-    u8 *temp_v0;
+typedef struct Game1844C0Mask {
+    s16 pad0;
+    s16 bits;
+} Game1844C0Mask;
 
-    temp_v0_2 = *(u8 *)arg0;
-    var_s0 = 0x36;
-    if (temp_v0_2 & 0x80) {
-        var_s0 = 0x5B;
-    } else if (temp_v0_2 & 0x10) {
-        var_s0 = 0x4C;
+/* The 0x58-byte effect payload the constructors copy to node +0x10. */
+typedef struct Game1844C0Payload {
+    /* 0x00 */ u8 flags;
+    /* 0x01 */ s8 updateCallbackA;
+    /* 0x02 */ s8 updateCallbackB;
+    /* 0x03 */ s8 preCallback;
+    /* 0x04 */ s8 postCallback;
+    /* 0x05 */ u8 pad5;
+    /* 0x06 */ s16 lifetime;
+    /* 0x08 */ s32 handle;
+    /* 0x0C */ s32 field_C;
+    /* 0x10 */ s32 state;
+    /* 0x14 */ s32 geometry0;
+    /* 0x18 */ s32 geometry1;
+    /* 0x1C */ s32 presetIndex;
+    /* 0x20 */ u8 pad20[3];
+    /* 0x23 */ u8 combine;
+    /* 0x24 */ s32 flags34;
+    /* 0x28 */ s32 flags38;
+    /* 0x2C */ s8 colorMode0;
+    /* 0x2D */ s8 colorMode1;
+    /* 0x2E */ u8 pad2E[2];
+    /* 0x30 */ u8 color1[4];
+    /* 0x34 */ u8 color0[4];
+    /* 0x38 */ u8 pad38[4];
+    /* 0x3C */ s32 owner;
+    /* 0x40 */ u8 generation;
+    /* 0x41 */ u8 attachmentMode;
+    /* 0x42 */ u8 pad42[2];
+    /* 0x44 */ Vec3f position;
+    /* 0x50 */ Game1844C0Mask *mask;
+    /* 0x54 */ s16 field_54;
+    /* 0x56 */ s16 field_56;
+} Game1844C0Payload;
+
+/* Per-view state the constructor builds when viewMode is nonzero. */
+typedef struct Game1844C0Attachment {
+    s32 viewMode;
+    s8 field_4;
+    u8 pad5[3];
+    void *views[4];
+    void *shared;
+} Game1844C0Attachment;
+
+/* Motion extension copied to node +0x120 by func_15157898. */
+typedef struct Game1844C0Motion {
+    f32 value00;
+    f32 value04;
+    f32 value08;
+    u8 unknown0C[4];
+    Vec3f velocity10;
+    f32 rate1C;
+    f32 rate20;
+    f32 rate24;
+    f32 acceleration28;
+    f32 damping2C;
+    u8 flags30;
+} Game1844C0Motion;
+
+/* Orientation extension: rotation angles and two matrix scales. */
+typedef struct Game1844C0Orient {
+    f32 rotation[3];
+    f32 scale;
+    f32 scaleB;
+} Game1844C0Orient;
+
+/* The effect node: 0x158 bytes reserved by func_15157010 (extraSize on top of 0x120). */
+typedef struct Game1844C0Effect {
+    /* 0x000 */ u8 header[0x10];
+    /* 0x010 */ Game1844C0Payload payload;
+    /* 0x068 */ Game6C960Actor *actor;
+    /* 0x06C */ u32 *lists;
+    /* 0x070 */ u8 listCount;
+    /* 0x071 */ u8 pad71[3];
+    /* 0x074 */ void *segment4;
+    /* 0x078 */ u32 field_78;
+    /* 0x07C */ f32 matrix[2][16];
+    /* 0x0FC */ Game1844C0Attachment attachment;
+    /* 0x118 */ s32 field_118;
+    /* 0x11C */ u8 pad11C[4];
+    /* 0x120 */ union {
+        Game1844C0Motion motion;
+        Game1844C0Orient orient;
+    } ext;
+} Game1844C0Effect;
+
+s32 func_15157010(s32 payload, s32 animation, f32 animationSpeed, s32 viewMode, s32 arg4, s32 extraSize, u8 arg6, s32 arg7) {
+    s32 type;
+    s32 i;
+    s32 flags;
+    Game1844C0Effect *effect;
+
+    flags = *(u8 *)payload;
+    type = 0x36;
+    if (flags & 0x80) {
+        type = 0x5B;
+    } else if (flags & 0x10) {
+        type = 0x4C;
     }
-    temp_v0 = func_15167A68(var_s0, arg7, arg5 + 0x120, 1, (u8) (s32) (u8) arg6, 1U);
-    if (temp_v0 == 0) {
+    effect = func_15167A68(type, arg7, extraSize + 0x120, 1, arg6, 1U);
+    if (effect == 0) {
         return 0;
     }
-    func_10022EC0(temp_v0 + 0x10, (u8 *) arg0, 0x58);
-    func_1503F62C(*(s32 *)((u8 *)(temp_v0) + 0x18), *(s32 *)((u8 *)(temp_v0) + 0x1C), temp_v0 + 0x6C, temp_v0 + 0x70, (void **)(temp_v0 + 0x74), temp_v0 + 0x78, temp_v0 + 0x68);
-    temp_s0 = temp_v0 + 0x7C;
-    func_150A7BC0(temp_s0);
-    temp_s1 = temp_v0 + 0xBC;
-    func_150A7BC0(temp_s1);
-    *(u8 **)(*(u8 **)(temp_v0 + 0x68) + 0x3E0) = temp_s0;
-    *(u8 **)(*(u8 **)(temp_v0 + 0x68) + 0x3E4) = temp_s1;
-    func_1503F5B8(*(void **)((u8 *)(temp_v0) + 0x68), 1, arg1, arg2, 0.0f, 0);
-    *(s32 *)((u8 *)(temp_v0) + 0xFC) = arg3;
-    *(s32 *)((u8 *)(temp_v0) + 0x118) = arg4;
-    *(s8 *)((u8 *)(temp_v0) + 0x100) = 0;
-    var_s1 = 0;
-    temp_s0 = temp_v0;
-    do {
-        var_s1 += 1;
-        temp_s0 += 4;
-        *(s32 *)((u8 *)(temp_s0) + 0x100) = 0;
-    } while (var_s1 < 4);
-    *(u8 **)((u8 *)(temp_v0) + 0x114) = 0;
-    if (arg3 != 0) {
-        var_s1 = 0;
-        temp_s0 = temp_v0;
-        if (maxPlayerIndex >= 0) {
-            do {
-                *(void **)((u8 *)(temp_s0) + 0x104) = func_1515D480(arg3);
-                var_s1 += 1;
-                temp_s0 += 4;
-            } while (maxPlayerIndex >= var_s1);
-        }
-        *(u8 **)((u8 *)(temp_v0) + 0x114) = func_1515D440();
+    func_10022EC0(&effect->payload, (u8 *)payload, 0x58);
+    func_1503F62C(effect->payload.handle, effect->payload.field_C, &effect->lists, &effect->listCount, &effect->segment4, &effect->field_78, &effect->actor);
+    func_150A7BC0(effect->matrix[0]);
+    func_150A7BC0(effect->matrix[1]);
+    effect->actor->matrix0 = effect->matrix[0];
+    effect->actor->matrix1 = effect->matrix[1];
+    func_1503F5B8(effect->actor, 1, animation, animationSpeed, 0.0f, 0);
+    effect->attachment.viewMode = viewMode;
+    effect->field_118 = arg4;
+    effect->attachment.field_4 = 0;
+    for (i = 0; i < 4; i++) {
+        effect->attachment.views[i] = 0;
     }
-    return (s32) temp_v0;
+    effect->attachment.shared = 0;
+    if (viewMode != 0) {
+        for (i = 0; i <= maxPlayerIndex; i++) {
+            effect->attachment.views[i] = func_1515D480(viewMode);
+        }
+        effect->attachment.shared = func_1515D440();
+    }
+    return (s32)effect;
 }
 void func_100043B4(void *, s32);
 
-void func_151571C4(void *arg0) {
+void func_151571C4(Game1844C0Effect *effect) {
     s32 i;
 
     for (i = 0; i <= maxPlayerIndex; i++) {
-        if (((s32 *)((u8 *)arg0 + 0x104))[i] != 0) {
-            func_100043B4((void *)((s32 *)((u8 *)arg0 + 0x104))[i], 4);
+        if (((s32 *)effect->attachment.views)[i] != 0) { // FAKE: s32 view of the pointer array: the integer test keeps the loaded word in one temp ($v0) shared by the test and the call argument; a pointer test loads straight into $a0
+            func_100043B4((void *)((s32 *)effect->attachment.views)[i], 4);
         }
     }
-    if (*(s32 *)((u8 *)arg0 + 0x114) != 0) {
-        func_100043B4((void *)*(s32 *)((u8 *)arg0 + 0x114), 4);
+    if ((s32)effect->attachment.shared != 0) { // FAKE: s32 view of the shared-buffer pointer, same temp ($v0) steer as the view loop above
+        func_100043B4((void *)(s32)effect->attachment.shared, 4);
     }
 }
-extern void func_151571C4(void *arg0);
 extern void func_1518CA04(s32 arg0);
 
-void func_15157248(void *arg0) {
-    func_151571C4(arg0);
-    func_1518CA04(*(s32 *)((u8 *)arg0 + 0x18));
-    func_1503F7B8(*(void **)((u8 *)arg0 + 0x68));
-    func_15169804(arg0);
+void func_15157248(Game1844C0Effect *effect) {
+    func_151571C4(effect);
+    func_1518CA04(effect->payload.handle);
+    func_1503F7B8(effect->actor);
+    func_15169804(effect);
 }
-void func_1515728C(void *arg0) {
-    func_151571C4(arg0);
-    func_1518CA04(*(s32 *)((u8 *)arg0 + 0x18));
-    func_1503F7B8(*(void **)((u8 *)arg0 + 0x68));
-    func_15169824(arg0);
+void func_1515728C(Game1844C0Effect *effect) {
+    func_151571C4(effect);
+    func_1518CA04(effect->payload.handle);
+    func_1503F7B8(effect->actor);
+    func_15169824(effect);
 }
-extern s32 frameTicks;
 extern s32 (*D_8008AD90[])(u8 *);
 extern s32 (*D_8008ADA0[])(u8 *);
 void func_1503F4B0(void *);
@@ -160,58 +240,15 @@ void func_151572D0(u8 *arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151572D0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1844C0/func_151572D0.s")
-typedef struct Game1844C0Mask {
-    s16 pad0;
-    s16 bits;
-} Game1844C0Mask;
 
+typedef Gfx *(*Game1844C0PreCallback)(Gfx *, Game1844C0Effect *, s16, u8 *, u8 *);
+typedef Gfx *(*Game1844C0PostCallback)(Gfx *, Game1844C0Effect *, s16, u8 *);
 typedef struct Game1844C0RenderPreset {
     s32 first, second;
 } Game1844C0RenderPreset;
-
-typedef struct Game1844C0RenderActor {
-    u8 pad0[0x10];
-    u8 flags;
-    u8 pad11[2];
-    s8 preCallback;
-    s8 postCallback;
-    u8 pad15[0xB];
-    s32 state;
-    s32 geometry0;
-    s32 geometry1;
-    s32 presetIndex;
-    u8 pad30[3];
-    u8 combine;
-    s32 flags34;
-    s32 flags38;
-    s8 colorMode0;
-    s8 colorMode1;
-    u8 pad3E[2];
-    u8 color1[4];
-    u8 color0[4];
-    u8 pad48[4];
-    s32 owner;
-    u8 generation;
-    u8 attachmentMode;
-    u8 pad52[2];
-    u8 position[0xC];
-    Game1844C0Mask *mask;
-    u8 pad64[4];
-    u8 *textures;
-    u32 *lists;
-    u8 listCount;
-    u8 pad71[3];
-    u32 segment4;
-    u8 pad78[0x84];
-    u8 attachments[4];
-} Game1844C0RenderActor;
-
-typedef Gfx *(*Game1844C0PreCallback)(Gfx *, Game1844C0RenderActor *, s16, u8 *, u8 *);
-typedef Gfx *(*Game1844C0PostCallback)(Gfx *, Game1844C0RenderActor *, s16, u8 *);
 extern Game1844C0PreCallback D_8008ADBC[];
 extern Game1844C0PostCallback D_8008ADCC[];
 extern Game1844C0RenderPreset renderModePresets[];
-extern u8 drawBufferIndex;
 extern u8 D_80083740[];
 extern u8 D_800838C0[];
 extern u8 D_80083A40[];
@@ -225,7 +262,7 @@ void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, 
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, void *, u8, s32, u8, s16, void *, u8, s32);
 
-Gfx *func_15157420(Gfx *arg0, Game1844C0RenderActor *arg1, s16 arg2) {
+Gfx *func_15157420(Gfx *gdl, Game1844C0Effect *effect, s16 view) {
     s32 attached;
     u8 sync;
     s16 red0;
@@ -238,147 +275,117 @@ Gfx *func_15157420(Gfx *arg0, Game1844C0RenderActor *arg1, s16 arg2) {
     s16 alpha1;
 
     sync = 1;
-    if (arg1->preCallback != -1) {
+    if (effect->payload.preCallback != -1) {
         u8 proceed;
-        arg0 = D_8008ADBC[arg1->preCallback](arg0, arg1, arg2, &sync, &proceed);
+        gdl = D_8008ADBC[effect->payload.preCallback](gdl, effect, view, &sync, &proceed);
         if (proceed == 0) {
-            return arg0;
+            return gdl;
         }
     }
-    if ((arg1->flags & 8) && arg1->mask != NULL && !(arg1->mask->bits & (1 << arg2))) {
-        return arg0;
+    if ((effect->payload.flags & 8) && effect->payload.mask != NULL && !(effect->payload.mask->bits & (1 << view))) {
+        return gdl;
     }
-    arg0 = effectGfxSetGeometryMode(arg0, arg1->geometry0, arg1->geometry1);
+    gdl = effectGfxSetGeometryMode(gdl, effect->payload.geometry0, effect->payload.geometry1);
     func_151441A4(&red0, &green0, &blue0, &alpha0,
-        arg1->color1[0], arg1->color1[1], arg1->color1[2], arg1->color1[3],
-        arg1->color0[0], arg1->color0[1], arg1->color0[2], arg1->color0[3],
-        255, arg1->colorMode0);
+        effect->payload.color1[0], effect->payload.color1[1], effect->payload.color1[2], effect->payload.color1[3],
+        effect->payload.color0[0], effect->payload.color0[1], effect->payload.color0[2], effect->payload.color0[3],
+        255, effect->payload.colorMode0);
     func_151442FC(&red1, &green1, &blue1, &alpha1,
-        arg1->color1[0], arg1->color1[1], arg1->color1[2], arg1->color1[3],
-        arg1->color0[0], arg1->color0[1], arg1->color0[2], arg1->color0[3],
-        255, arg1->colorMode1);
-    arg0 = effectGfxSetEnvColor(arg0, red1, green1, blue1, alpha1, &sync);
-    arg0 = effectGfxSetPrimColor(arg0, 0, 0, red0, green0, blue0, alpha0, &sync);
-    arg0 = effectGfxSetCombine(arg0, arg1->combine, &sync);
-    arg0 = effectGfxSetOtherMode(arg0, arg1->state | 0x80000 | 0x2000 | 0xC00 | arg1->flags34 | arg1->flags38,
-                        renderModePresets[arg1->presetIndex].first | renderModePresets[arg1->presetIndex].second, &sync);
-    if (arg1->flags & 2) {
-        if (arg1->flags & 4) {
+        effect->payload.color1[0], effect->payload.color1[1], effect->payload.color1[2], effect->payload.color1[3],
+        effect->payload.color0[0], effect->payload.color0[1], effect->payload.color0[2], effect->payload.color0[3],
+        255, effect->payload.colorMode1);
+    gdl = effectGfxSetEnvColor(gdl, red1, green1, blue1, alpha1, &sync);
+    gdl = effectGfxSetPrimColor(gdl, 0, 0, red0, green0, blue0, alpha0, &sync);
+    gdl = effectGfxSetCombine(gdl, effect->payload.combine, &sync);
+    gdl = effectGfxSetOtherMode(gdl, effect->payload.state | 0x80000 | 0x2000 | 0xC00 | effect->payload.flags34 | effect->payload.flags38,
+                        renderModePresets[effect->payload.presetIndex].first | renderModePresets[effect->payload.presetIndex].second, &sync);
+    if (effect->payload.flags & 2) {
+        if (effect->payload.flags & 4) {
             attached = 1;
         } else {
             attached = 0;
         }
-        arg0 = (Gfx *)func_151462C8((s32)arg0, arg1->attachments, arg1->attachmentMode,
-            arg1->owner, arg1->generation, arg2, arg1->position, attached, 0);
+        gdl = (Gfx *)func_151462C8((s32)gdl, &effect->attachment, effect->payload.attachmentMode,
+            effect->payload.owner, effect->payload.generation, view, &effect->payload.position, attached, 0);
     }
-    gDPPipeSync(arg0++);
-    gDPSetFogColor(arg0++, 0, 0, 0, 255);
-    gSPSegment(arg0++, 3, *(u32 *)(arg1->textures + drawBufferIndex * 4 + 0x3E8));
-    gSPSegment(arg0++, 1, arg1->segment4);
-    if (arg1->color1[3] < 0xFF || arg1->color0[3] < 0xFF) {
-        gSPSegment(arg0++, 8, (arg1->flags & 0x40) ? D_80083A40 : D_80083740);
+    gDPPipeSync(gdl++);
+    gDPSetFogColor(gdl++, 0, 0, 0, 255);
+    gSPSegment(gdl++, 3, *(u32 *)((u8 *)effect->actor + drawBufferIndex * 4 + 0x3E8));
+    gSPSegment(gdl++, 1, effect->segment4);
+    if (effect->payload.color1[3] < 0xFF || effect->payload.color0[3] < 0xFF) {
+        gSPSegment(gdl++, 8, (effect->payload.flags & 0x40) ? D_80083A40 : D_80083740);
     } else {
-        gSPSegment(arg0++, 8, (arg1->flags & 0x40) ? D_80083BC0 : D_800838C0);
+        gSPSegment(gdl++, 8, (effect->payload.flags & 0x40) ? D_80083BC0 : D_800838C0);
     }
     {
         s32 i;
-        for (i = 0; i < arg1->listCount; i++) {
-            gSPDisplayList(arg0++, arg1->lists[i]);
+        for (i = 0; i < effect->listCount; i++) {
+            gSPDisplayList(gdl++, effect->lists[i]);
         }
     }
-    if (arg1->postCallback != -1) {
-        arg0 = D_8008ADCC[arg1->postCallback](arg0, arg1, arg2, &sync);
+    if (effect->payload.postCallback != -1) {
+        gdl = D_8008ADCC[effect->payload.postCallback](gdl, effect, view, &sync);
     }
-    return arg0;
+    return gdl;
 }
 
-s32 func_15157860(s32 arg0) {
-    func_150A7BC0((s32)((u8 *)arg0 + (drawBufferIndex << 6) + 0x7C), arg0);
+s32 func_15157860(Game1844C0Effect *effect) {
+    func_150A7BC0(effect->matrix[drawBufferIndex], effect);
     return 1;
 }
 void effectBroadcastMessage(void *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern u8 D_800A6060;
-void *func_10022EC0(void *, const void *, u32);
-s32 func_15157010(s32, s32, f32, s32, s32, s32, s32, s32);
 
-s32 func_15157898(s32 arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4,
-                  s32 arg5, s32 arg6, u8 arg7, s32 arg8) {
-    s32 temp_v0;
+s32 func_15157898(s32 payload, s32 motion, s32 animation, f32 animationSpeed, s32 viewMode,
+                  s32 arg5, s32 extraSize, u8 arg7, s32 arg8) {
+    s32 effect;
 
-    temp_v0 = func_15157010(arg0, arg2, arg3, arg4, arg5, arg6 + 0x38,
-                            (s32)arg7, arg8);
-    if (temp_v0 == 0) {
+    effect = func_15157010(payload, animation, animationSpeed, viewMode, arg5, extraSize + 0x38,
+                           arg7, arg8);
+    if (effect == 0) {
         return 0;
     }
-    {
-        s32 sp2C = temp_v0;
-    func_10022EC0((void *)(temp_v0 + 0x120), (void *)arg1, 0x38);
-    return sp2C;
-    }
+    func_10022EC0((void *)(effect + 0x120), (void *)motion, 0x38);
+    return effect;
 }
 /* Call context: func_150A8050: unique active project prototype */
 void func_150A8050(void *, f32, f32, f32);
 
-s32 func_15157918(u8 *arg0) {
-    f32 *rotation;
+s32 func_15157918(Game1844C0Effect *effect) {
+    Game1844C0Orient *orient;
 
-    rotation = (f32 *)(arg0 + 0x120);
-    func_150A8050(((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex], rotation[0], rotation[1], rotation[2]);
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][12] = *(f32 *)(arg0 + 0x54);
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][13] = *(f32 *)(arg0 + 0x58);
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][14] = *(f32 *)(arg0 + 0x5C);
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][0] *= rotation[3];
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][1] *= rotation[3];
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][2] *= rotation[3];
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][4] *= rotation[3];
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][5] *= rotation[3];
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][6] *= rotation[3];
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][8] *= rotation[3];
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][9] *= rotation[3];
-    ((f32 (*)[16])(arg0 + 0x7C))[drawBufferIndex][10] *= rotation[3];
+    orient = &effect->ext.orient;
+    func_150A8050(effect->matrix[drawBufferIndex], orient->rotation[0], orient->rotation[1], orient->rotation[2]);
+    effect->matrix[drawBufferIndex][12] = effect->payload.position.x;
+    effect->matrix[drawBufferIndex][13] = effect->payload.position.y;
+    effect->matrix[drawBufferIndex][14] = effect->payload.position.z;
+    effect->matrix[drawBufferIndex][0] *= orient->scale;
+    effect->matrix[drawBufferIndex][1] *= orient->scale;
+    effect->matrix[drawBufferIndex][2] *= orient->scale;
+    effect->matrix[drawBufferIndex][4] *= orient->scale;
+    effect->matrix[drawBufferIndex][5] *= orient->scale;
+    effect->matrix[drawBufferIndex][6] *= orient->scale;
+    effect->matrix[drawBufferIndex][8] *= orient->scale;
+    effect->matrix[drawBufferIndex][9] *= orient->scale;
+    effect->matrix[drawBufferIndex][10] *= orient->scale;
     return 1;
 }
-/* Slot 0 of D_8008AD90 receives the live owner. The selected constructor
- * paths reserve 0x158 bytes and copy 0x38 bytes at +0x120. These partial
- * views name only observed fields; unknown bytes remain opaque. The local
+/* Slot 0 of D_8008AD90 receives the live effect node. The selected constructor
+ * paths reserve 0x158 bytes and copy 0x38 bytes at +0x120. The local
  * vector is the actual 12-byte velocity snapshot. Timing globals and the
- * live owner remain stable apart from these writes during normal execution,
+ * live node remain stable apart from these writes during normal execution,
  * with matching nontrapping binary32 operations.
  */
 
-typedef struct Game1844C0MotionOwnerPrefix {
-    u8 unknown00[0x54];
-    f32 positionX54;
-    f32 positionY58;
-    f32 positionZ5C;
-} Game1844C0MotionOwnerPrefix;
-
-typedef struct Game1844C0MotionExtension {
-    f32 value00;
-    f32 value04;
-    f32 value08;
-    u8 unknown0C[4];
-    Vec3f velocity10;
-    f32 rate1C;
-    f32 rate20;
-    f32 rate24;
-    f32 acceleration28;
-    f32 damping2C;
-    u8 flags30;
-} Game1844C0MotionExtension;
-
-extern f32 frameDelta;
-extern f32 frameDeltaInverse;
-
-s32 func_15157AA8(Game1844C0MotionOwnerPrefix *arg0) {
-    Game1844C0MotionExtension *motion;
+s32 func_15157AA8(Game1844C0Effect *effect) {
+    Game1844C0Motion *motion;
     Vec3f initialVelocity;
     u32 remaining;
     f32 accelerationX;
     f32 accelerationY;
     f32 accelerationZ;
 
-    motion = (Game1844C0MotionExtension *)((u8 *)arg0 + 0x120);
+    motion = &effect->ext.motion;
     if (motion->flags30 & 1U) {
         initialVelocity = motion->velocity10;
         if (motion->flags30 & 8U) {
@@ -399,9 +406,9 @@ s32 func_15157AA8(Game1844C0MotionOwnerPrefix *arg0) {
         }
         accelerationX = (motion->velocity10.x - initialVelocity.x) * frameDeltaInverse;
         accelerationZ = (motion->velocity10.z - initialVelocity.z) * frameDeltaInverse;
-        arg0->positionX54 = arg0->positionX54 + (initialVelocity.x + (0.5f * accelerationX) * frameDelta) * frameDelta;
-        arg0->positionY58 = arg0->positionY58 + (initialVelocity.y + (0.5f * accelerationY) * frameDelta) * frameDelta;
-        arg0->positionZ5C = arg0->positionZ5C + (initialVelocity.z + (0.5f * accelerationZ) * frameDelta) * frameDelta;
+        effect->payload.position.x = effect->payload.position.x + (initialVelocity.x + (0.5f * accelerationX) * frameDelta) * frameDelta;
+        effect->payload.position.y = effect->payload.position.y + (initialVelocity.y + (0.5f * accelerationY) * frameDelta) * frameDelta;
+        effect->payload.position.z = effect->payload.position.z + (initialVelocity.z + (0.5f * accelerationZ) * frameDelta) * frameDelta;
     }
     if (motion->flags30 & 2U) {
         motion->value00 = motion->value00 + motion->rate1C * frameDelta;
@@ -410,68 +417,51 @@ s32 func_15157AA8(Game1844C0MotionOwnerPrefix *arg0) {
     }
     return 1;
 }
-void func_15169850(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_15169850(void *, u8, s32 *, u8 *, void *);
 
-void func_15157D88(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, (s32) arg2, arg0 + 0x4C, arg0 + 0x50, arg0);
+void func_15157D88(Game1844C0Effect *effect, void *target, u8 arg2) {
+    func_15169850(target, arg2, &effect->payload.owner, &effect->payload.generation, effect);
 }
-s32 func_15157DC8(s32 arg0) {
-    func_15157DEC((u8 *)arg0, (u8 *)(arg0 + 0x120));
+s32 func_15157DC8(Game1844C0Effect *effect) {
+    func_15157DEC((u8 *)effect, (u8 *)effect->ext.orient.rotation);
     return 1;
 }
 void func_15157DEC(u8 *arg0, u8 *arg1) {
-    u8 *temp_v0;
+    Game1844C0Effect *effect;
+    Game1844C0Orient *orient;
 
-    func_150A8050((u8 *)((s32)arg0 + (drawBufferIndex << 6) + 0x7C),
-                   *(f32 *)(arg1 + 0), *(f32 *)(arg1 + 4), *(f32 *)(arg1 + 8));
-    *(f32 *)(arg0 + (drawBufferIndex << 6) + 0xAC) = *(f32 *)(arg0 + 0x54);
-    *(f32 *)(arg0 + (drawBufferIndex << 6) + 0xB0) = *(f32 *)(arg0 + 0x58);
-    *(f32 *)(arg0 + (drawBufferIndex << 6) + 0xB4) = *(f32 *)(arg0 + 0x5C);
-    temp_v0 = (u8 *)((u32)arg0 + (drawBufferIndex << 6));
-    *(f32 *)(temp_v0 + 0x7C) *= *(f32 *)(arg1 + 0xC);
-    temp_v0 = (u8 *)((u32)arg0 + (drawBufferIndex << 6));
-    *(f32 *)(temp_v0 + 0x80) *= *(f32 *)(arg1 + 0xC);
-    temp_v0 = (u8 *)((u32)arg0 + (drawBufferIndex << 6));
-    *(f32 *)(temp_v0 + 0x84) *= *(f32 *)(arg1 + 0xC);
-    temp_v0 = (u8 *)((u32)arg0 + (drawBufferIndex << 6));
-    *(f32 *)(temp_v0 + 0x8C) *= *(f32 *)(arg1 + 0x10);
-    temp_v0 = (u8 *)((u32)arg0 + (drawBufferIndex << 6));
-    *(f32 *)(temp_v0 + 0x90) *= *(f32 *)(arg1 + 0x10);
-    temp_v0 = (u8 *)((u32)arg0 + (drawBufferIndex << 6));
-    *(f32 *)(temp_v0 + 0x94) *= *(f32 *)(arg1 + 0x10);
-    temp_v0 = (u8 *)((u32)arg0 + (drawBufferIndex << 6));
-    *(f32 *)(temp_v0 + 0x9C) *= *(f32 *)(arg1 + 0xC);
-    temp_v0 = (u8 *)((u32)arg0 + (drawBufferIndex << 6));
-    *(f32 *)(temp_v0 + 0xA0) *= *(f32 *)(arg1 + 0xC);
-    temp_v0 = (u8 *)((u32)arg0 + (drawBufferIndex << 6));
-    *(f32 *)(temp_v0 + 0xA4) *= *(f32 *)(arg1 + 0xC);
+    effect = (Game1844C0Effect *)arg0;
+    orient = (Game1844C0Orient *)arg1;
+    func_150A8050(effect->matrix[drawBufferIndex], orient->rotation[0], orient->rotation[1], orient->rotation[2]);
+    effect->matrix[drawBufferIndex][12] = effect->payload.position.x;
+    effect->matrix[drawBufferIndex][13] = effect->payload.position.y;
+    effect->matrix[drawBufferIndex][14] = effect->payload.position.z;
+    effect->matrix[drawBufferIndex][0] *= orient->scale;
+    effect->matrix[drawBufferIndex][1] *= orient->scale;
+    effect->matrix[drawBufferIndex][2] *= orient->scale;
+    effect->matrix[drawBufferIndex][4] *= orient->scaleB;
+    effect->matrix[drawBufferIndex][5] *= orient->scaleB;
+    effect->matrix[drawBufferIndex][6] *= orient->scaleB;
+    effect->matrix[drawBufferIndex][8] *= orient->scale;
+    effect->matrix[drawBufferIndex][9] *= orient->scale;
+    effect->matrix[drawBufferIndex][10] *= orient->scale;
 }
-typedef struct Game1844C0DisplayCommand {
-    u32 word0;
-    void *word1;
-} Game1844C0DisplayCommand;
-
-typedef struct Game1844C0Matrix {
-    u8 bytes[0x40];
-} Game1844C0Matrix;
 
 extern u8 D_80089470;
-extern Game1844C0Matrix D_800DCC10[];
+extern u8 D_800DCC10[][0x40];
 
-Game1844C0DisplayCommand *func_15157F80(Game1844C0DisplayCommand *arg0, s32 arg1,
-                                       s32 arg2, s32 arg3, u8 *arg4) {
-    { Game1844C0DisplayCommand *command = arg0++; command->word0 = 0xDA380003; command->word1 = &D_80089470; }
-    { Game1844C0DisplayCommand *command = arg0++; command->word0 = 0xDA380007; command->word1 = &D_800DCC10[arg2]; }
-    *arg4 = 1;
-    return arg0;
+Gfx *func_15157F80(Gfx *gdl, s32 unused1, s32 view, s32 unused3, u8 *sync) {
+    gSPMatrix(gdl++, &D_80089470, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPMatrix(gdl++, D_800DCC10[view], G_MTX_LOAD | G_MTX_PROJECTION);
+    *sync = 1;
+    return gdl;
 }
-extern s32 renderViews;
 extern u8 *viewFixedMatrices[];
 
-Game1844C0DisplayCommand *func_15157FE8(Game1844C0DisplayCommand *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    { Game1844C0DisplayCommand *command = arg0++; command->word0 = 0xDA380007; command->word1 = (u8 *)renderViews + (arg2 * 0x180) + (drawBufferIndex << 6) + 0x100; }
-    { Game1844C0DisplayCommand *command = arg0++; command->word0 = 0xDA380005; command->word1 = viewFixedMatrices[drawBufferIndex] + (arg2 << 6); }
-    return arg0;
+Gfx *func_15157FE8(Gfx *gdl, s32 unused1, s32 view, s32 unused3) {
+    gSPMatrix(gdl++, &renderViews[view].matrices[drawBufferIndex], G_MTX_LOAD | G_MTX_PROJECTION);
+    gSPMatrix(gdl++, viewFixedMatrices[drawBufferIndex] + (view << 6), G_MTX_PROJECTION);
+    return gdl;
 }
 void func_15158078(s32 arg0, u8 arg1) {
     effectBroadcastMessage(&D_800A6060, 3, arg0, arg1);
