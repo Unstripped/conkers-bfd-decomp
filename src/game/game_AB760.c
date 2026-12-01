@@ -7,7 +7,6 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_1507E2B0
- * - func_1507E7E4
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -16,49 +15,6 @@ struct GameAB760State;
 extern u8 D_800C35EA;
 extern s32 frameTicks;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1507E2B0 CURRENT (230) */
-void func_1507E2B0(struct GameAB760State *arg0) {
-    u8 *state = (u8 *)arg0;
-    u8 temp_t6;
-    u8 temp_v0;
-    s32 one;
-    s32 timestep;
-
-    if ((state[4] != 0x2B) && (D_800C35EA != 1)) {
-        if ((state[0x127] != 0xFF) &&
-            (*(u8 *)((u8 *)*(void **)(state + 0x31C) + 0x120) != 0)) {
-            one = 1;
-            state[0x6A] = one;
-            state[0x6B] = one;
-            return;
-        }
-        if ((s32)state[0x6A] >= 3) {
-            state[0x6A] = 0;
-        }
-        if ((s32)state[0x6B] >= 3) {
-            state[0x6B] = 0;
-        }
-        temp_v0 = state[0x6E];
-        timestep = frameTicks;
-        one = 1;
-        if ((s32)temp_v0 >= timestep) {
-            state[0x6E] = temp_v0 - timestep;
-            return;
-        }
-        state[0x6E] = 0;
-        if (state[0x6C] != 1) {
-            temp_t6 = state[0x6A] ^ 1;
-            state[0x6A] = temp_t6;
-            state[0x6B] ^= 1;
-            if (!(temp_t6 & 0xFF)) {
-                state[0x6E] = (randomU32() % 140U) + 0xA;
-                return;
-            }
-            state[0x6E] = one;
-        }
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_1507E2B0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_AB760/func_1507E2B0.s")
 /* Descriptive role: actor_update_lady_cog_eye_parts.
  * Models 15/70/76 select paired eye parts from actor +0x6C/+0x6D; set bits
@@ -210,7 +166,8 @@ typedef struct GameAB760State {
     u8 blinkControl1;
     u8 blinkCode0;
     u8 blinkCode1;
-    u8 pad6E[2];
+    u8 pad6E;
+    u8 expressionIndex;
     u8 field_70;
     u8 expressionPriority;
     u16 expressionTimer;
@@ -238,35 +195,39 @@ void func_1507E73C(GameAB760State *arg0) {
         if (func_1507E6B8(arg0) != 0) {
             func_1507E2B0(arg0);
         }
-        if ((arg0->expressionTimer == 0) && (arg0->field_70 != arg0->pad6E[1])) {
+        if ((arg0->expressionTimer == 0) && (arg0->expressionIndex != arg0->field_70)) {
             func_1507EABC(arg0);
         }
     }
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1507E7E4 CURRENT (258) */
-void func_1507E7E4(GameAB760State *arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4) {
-    if (((arg1 != arg0->pad6E[1]) || (arg2 != arg0->expressionPriority) ||
-         (arg0->expressionTimer != (u16)arg3)) &&
-        ((arg2 == 3) || (arg0->pad6E[1] == arg0->field_70) ||
-         (arg0->pad6E[1] == arg1) || (arg0->expressionTimer == 0) ||
-         ((s32)arg0->expressionPriority < arg2))) {
-        if ((s32)arg1 < func_1507E968(arg0)) {
-            u8 *temp_v0 = func_1507E908(arg0, (s32)arg0->pad6E[1]);
-            if (temp_v0[4] != 0) {
-                u8 *temp_v0_2 = func_1507E9F8(arg0, 0);
-                if (temp_v0_2 != 0) {
-                    func_150302F0(arg0, (s32)temp_v0_2[temp_v0[4] - 1]);
+/* Descriptive role: actor_request_expression. A changed request applies unless the current
+ * expression is a non-default one with a running timer and the request does not outrank it
+ * (priority 3 always applies).
+ */
+void func_1507E7E4(GameAB760State *actor, u8 expressionIndex, u8 priority, u16 timer, s32 morphDurationOverride) {
+    u8 *previousExpression;
+    u8 *actionIds;
+
+    if (((expressionIndex != actor->expressionIndex) || (priority != actor->expressionPriority) ||
+         (timer != actor->expressionTimer)) &&
+        ((priority == 3) || (actor->expressionIndex == actor->field_70) ||
+         (actor->expressionIndex == expressionIndex) || (actor->expressionTimer == 0) ||
+         (actor->expressionPriority < priority))) {
+        if (expressionIndex < func_1507E968(actor)) {
+            previousExpression = func_1507E908(actor, actor->expressionIndex);
+            if (previousExpression[4] != 0) {
+                actionIds = func_1507E9F8(actor, 0);
+                if (actionIds != 0) {
+                    func_150302F0(actor, actionIds[previousExpression[4] - 1]);
                 }
             }
-            arg0->pad6E[1] = arg1;
-            arg0->expressionTimer = (u16)arg3;
-            arg0->expressionPriority = arg2;
-            func_1507E5C8(arg0->pad0, arg4);
+            actor->expressionIndex = expressionIndex;
+            actor->expressionTimer = timer;
+            actor->expressionPriority = priority;
+            func_1507E5C8(actor->pad0, morphDurationOverride);
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1507E7E4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_AB760/func_1507E7E4.s")
 
 /* Relocated eight-byte indexed-asset descriptor; field widths are unchanged. */
 typedef struct GameAB760ValueRecord {
@@ -349,7 +310,7 @@ void func_1507EA44(void *actor, s32 actionSelector, s32 actionParameterRaw) {
         }
     }
 }
-void func_1507E7E4(GameAB760State *, u8, u8, s32, s32);
+void func_1507E7E4(GameAB760State *, u8, u8, u16, s32);
 
 /* Descriptive role: actor_restore_default_expression.
  * Evidence: docs/evidence/assets/naming/character_expression_semantics.md.

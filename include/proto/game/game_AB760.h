@@ -18,6 +18,9 @@ s32 func_1507E6B8(void *);
 #ifndef PROTO_SKIP_func_1507E73C
 void func_1507E73C(struct GameAB760State *);
 #endif
+#ifndef PROTO_SKIP_func_1507E7E4
+void func_1507E7E4(struct GameAB760State *, u8, u8, u16, s32);
+#endif
 #ifndef PROTO_SKIP_func_1507E908
 u8 *func_1507E908(void *, s32);
 #endif

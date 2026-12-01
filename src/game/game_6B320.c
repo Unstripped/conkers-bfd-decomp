@@ -378,51 +378,40 @@ void func_1503EB70(void) {
 extern f32 D_80098920;
 extern f32 D_80098924;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1503EB78 CURRENT (227) */
-void func_1503EB78(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
-    f32 sp50[3];
-    f32 *var_s1;
-    s32 var_s2;
-    s32 var_s3;
-    s32 var_s4;
-    u8 *var_s0;
+#ifdef NON_MATCHING
+/* Stage 6: FP colouring only. Target: D_80098920 in f2, arg1 * k in f0 (arg1 stays f12),
+ * arg2 scaled in place in f14. Here k takes f0 and arg1 is scaled in place in f12.
+ */
+void func_1503EB78(Game6B320Particle *particle, f32 arg1, f32 arg2, s32 arg3) {
+    s32 i;
+    f32 spread[3];
+    s32 mask;
+    s32 base;
 
     if (arg3 != 0) {
-        var_s3 = 0x80;
-        var_s4 = 0x7F;
+        mask = 0x80;
+        base = 0x7F;
     } else {
-        var_s3 = 0xFF;
-        var_s4 = 0;
+        mask = 0xFF;
+        base = 0;
     }
     arg1 *= D_80098920;
-    var_s0 = arg0;
-    var_s1 = sp50;
-    sp50[0] = arg1;
-    sp50[2] = arg1;
-    sp50[1] = arg2 * D_80098920;
-    do {
-        arg3 = randomU32();
-        arg1 = *var_s1;
-        arg2 = *(f32 *)(var_s0 + 0x48);
-        var_s1++;
-        var_s0 += 4;
-        *(f32 *)(var_s0 + 0x44) =
-            arg2 * (((f32)((arg3 & var_s3) + var_s4) *
-                         arg1) + 2.0f);
-    } while ((u32)var_s1 < (u32)&sp50[3]);
-    var_s2 = 0;
-    var_s0 = arg0;
-    do {
-        arg3 = randomU32();
-        var_s2 += 1;
-        var_s0 += 4;
-        *(f32 *)(var_s0 + 0x50) =
-            (f32)((arg3 & 0xFF) - 0x80) * 0.03125f;
-    } while (var_s2 != 3);
-    *(f32 *)((u8 *)arg0 + 0x60) = D_80098924;
+    arg2 *= D_80098920;
+    spread[0] = arg1;
+    spread[2] = arg1;
+    spread[1] = arg2;
+    for (i = 0; i < 3; i++) {
+        (&particle->velocityX)[i] *= (f32)(s32)((randomU32() & mask) + base) * spread[i] + 2.0f;
+    }
+    for (i = 0; i < 3; i++) {
+        (&particle->spinX)[i] = (f32)((s32)(randomU32() & 0xFF) - 0x80) * 0.03125f;
+    }
+    particle->gravity = D_80098924;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1503EB78 */
+#else
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_6B320/func_1503EB78.s")
+#endif
 void func_1510F800(s32);
 s32 func_1510F8D8(s32, s32, s32, s32 *);
 extern f32 D_80098928;
@@ -520,12 +509,12 @@ void func_1503EFC4(s32 actorIndex) {
     }
 }
 /* Call context: func_1503EB78: unique active project prototype */
-void func_1503EB78(void *, f32, f32, s32);
+void func_1503EB78(Game6B320Particle *, f32, f32, s32);
 
 void func_1503F078(void *particle, s32 unused) {
     func_1503EB78(particle, 2.0f, 2.0f, 0);
 }
-void func_1503EB78(void *arg0, f32 arg1, f32 arg2, s32 arg3);
+void func_1503EB78(Game6B320Particle *arg0, f32 arg1, f32 arg2, s32 arg3);
 
 void func_1503F0AC(void *particle, u8 unused) {
     func_1503EB78(particle, 1.0f, 2.0f, 1);
