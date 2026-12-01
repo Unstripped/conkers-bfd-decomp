@@ -61,7 +61,7 @@ extern u16 D_800BE710[];
 extern u8 currentActorIndex;
 extern s32 contactSlotMask;
 extern s32 D_800CC280;
-extern GameFBBF0Input *D_800CC284;
+extern GameFBBF0Input *currentControllerPad;
 extern s32 D_800CC288;
 extern GameFBBF0Actor actors[];
 extern GameFBBF0Camera *cameras;
@@ -137,8 +137,8 @@ void func_150CE740(GameFBBF0Actor *arg0) {
             if (temp_v0_2 != 0) {
                 temp_t8 = &cameras[currentActorIndex];
                 D_800CC280 = (s32) (temp_t8->yaw * D_800A0820);
-                sp42 = yawFromXZDelta((f32) D_800CC284->x, (f32) D_800CC284->y, 0) + D_800CC280;
-                arg0->desiredSpeed = func_1505A5CC(D_800CC284);
+                sp42 = yawFromXZDelta((f32) currentControllerPad->x, (f32) currentControllerPad->y, 0) + D_800CC280;
+                arg0->desiredSpeed = func_1505A5CC(currentControllerPad);
             } else {
                 temp_v0_3 = &actors[arg0->index];
                 arg0->desiredSpeed = (f32) (temp_v0_3->desiredSpeed * 1.75f);

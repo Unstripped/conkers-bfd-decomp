@@ -8,9 +8,9 @@
 void func_100226F0(void *arg0, s32 arg1);
 extern u8 D_80044B20;
 extern u8 D_800B0DC0;
-extern u8 D_800E9D00;
+extern u8 unlockFlags;
 
 void func_15007A20(void) {
-    func_100226F0(&D_800B0DC0, &D_800E9D00 - &D_800B0DC0);
+    func_100226F0(&D_800B0DC0, &unlockFlags - &D_800B0DC0);
     func_100226F0(&D_80044B20, 0x3E000);
 }

@@ -37,7 +37,7 @@ typedef struct Game174BF0Actor {
 } Game174BF0Actor;
 u16 func_10010E78(s32, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_1510F8D8(s32, s32, s32, s32 *);
-extern s32 D_800DBE3C, D_800DBE5C;
+extern s32 collisionTriangles, triangleAttributes;
 extern u8 *cameras;
 extern u8 D_800A7170[];
 
@@ -95,8 +95,8 @@ void func_15174BF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
                 actor->flags |= 0x80;
                 actor->baseHeight = (f32)func_1510F8D8(x, arg3, z, &surface);
                 if (surface != 0) {
-                    range = (surface - D_800DBE3C) / 12;
-                    flags = ((u32 *)D_800DBE5C)[range];
+                    range = (surface - collisionTriangles) / 12;
+                    flags = ((u32 *)triangleAttributes)[range];
                 } else {
                     flags = 0;
                 }
@@ -300,8 +300,8 @@ void func_15175390(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
             if (arg17 & 1) {
                 actor->flags |= 0x80;
                 if (surface != 0) {
-                    range = (surface - D_800DBE3C) / 12;
-                    flags = ((u32 *)D_800DBE5C)[range];
+                    range = (surface - collisionTriangles) / 12;
+                    flags = ((u32 *)triangleAttributes)[range];
                 } else {
                     flags = 0;
                 }

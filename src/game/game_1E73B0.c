@@ -798,7 +798,7 @@ typedef struct Game1E73B0Glow {
 void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 s32 func_15163414(u8 *, f32 *, f32 *, f32 *, s8, u8, u8, u8, u8, u8, u8, u8, s32, u8, s32);
 extern f32 D_800AA830;
-extern f32 D_800DCA24;
+extern f32 effectDensityScale;
 
 void func_151BC104(Game1E73B0Owner *arg0, u8 arg1, s32 arg2) {
     if (maxPlayerIndex < 2 && playerActorCount < 5) {
@@ -811,7 +811,7 @@ void func_151BC104(Game1E73B0Owner *arg0, u8 arg1, s32 arg2) {
         spark.z = &arg0->z;
         spark.duration = 0x12C;
         spark.size = 15.0f;
-        spark.scale = D_800AA830 * D_800DCA24;
+        spark.scale = D_800AA830 * effectDensityScale;
         spark.field16 = 4;
         spark.field17 = 4;
         spark.field18 = 1;

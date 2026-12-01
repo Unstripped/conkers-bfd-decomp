@@ -273,7 +273,7 @@ typedef struct D3UActor {
 extern u8 actors[];
 extern u8 currentActorIndex;
 extern u8 frameSteps;
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 extern void *modelDataTable[];
 extern f32 D_80099448;
 extern f32 D_8009944C;
@@ -385,7 +385,7 @@ void func_150562FC(D3UActor *arg0) {
     tmp = arg0->timer;
     if (tmp < 0x14) {
         blend = (f32)(u32)tmp / 50.0f;
-        if (D_800BE9B4 != 0) {
+        if (levelJustLoaded != 0) {
             blend = 1.0f;
         }
     } else {
@@ -2528,7 +2528,7 @@ void actorResetSlot(u32 actorAddr) {
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505F298.s")
 extern s32 frameTicks;
-extern u16 *D_800CC284;
+extern u16 *currentControllerPad;
 extern u8 D_800CBFA8[];
 s32 dialogueExists(s32);
 s32 func_15065A5C(void *, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -2560,7 +2560,7 @@ void func_1506045C(void *actor, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             desired = (*(u8 **)((u8 *)actor + 0x31C))[0x7C];
         }
         if (currentLevel != 0x29 && currentLevel != 0x2E &&
-            (*(u8 **)((u8 *)actor + 0x31C))[0x78] == 0 && (*D_800CC284 & 0x20)) {
+            (*(u8 **)((u8 *)actor + 0x31C))[0x78] == 0 && (*currentControllerPad & 0x20)) {
             if (dialogueExists(desired)) {
                 desired = 0x1A;
             }

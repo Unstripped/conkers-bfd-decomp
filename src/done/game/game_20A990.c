@@ -13,7 +13,7 @@ s32 func_10023440(u8 *, s32, s32);
 s32 func_151DD710(u8 *, u16 *);
 void func_151DD65C(u8, const u8 *);
 extern u8 D_80042A50;
-extern u8 D_800E0A30[];
+extern u8 pifCommandBuffer[];
 
 s32 func_151DD4E0(u8 *arg0, u8 arg1, u8 *arg2) {
     typedef struct { u8 bytes[12]; } Packet12;
@@ -24,7 +24,7 @@ s32 func_151DD4E0(u8 *arg0, u8 arg1, u8 *arg2) {
     Packet12 packet;
     Status sdata;
 
-    ptr = D_800E0A30;
+    ptr = pifCommandBuffer;
     func_10025750();
     ret = func_151DD710(arg0, (u16 *)&sdata);
     if (ret == 0) {
@@ -52,9 +52,9 @@ s32 func_151DD4E0(u8 *arg0, u8 arg1, u8 *arg2) {
         func_151DD710(arg0, (u16 *)&sdata);
     }
     func_151DD65C(arg1, arg2);
-    func_100257C0(1, D_800E0A30);
+    func_100257C0(1, pifCommandBuffer);
     func_10023440(arg0, 0, 1);
-    func_100257C0(0, D_800E0A30);
+    func_100257C0(0, pifCommandBuffer);
     D_80042A50 = 5;
     func_10023440(arg0, 0, 1);
     ptr += 4;
@@ -63,7 +63,6 @@ s32 func_151DD4E0(u8 *arg0, u8 arg1, u8 *arg2) {
     func_10025794();
     return ret;
 }
-extern u8 D_800E0A30[];
 extern u8 D_800E0A31[];
 
 void func_151DD65C(u8 arg0, const u8 *arg1) {
@@ -74,11 +73,11 @@ void func_151DD65C(u8 arg0, const u8 *arg1) {
         u8 address;
         u8 data[8];
     } EepromPacket;
-    u8 *dst = D_800E0A30;
+    u8 *dst = pifCommandBuffer;
     EepromPacket packet;
     s32 i;
 
-    *(s32 *)(D_800E0A30 + 0x3C) = 1;
+    *(s32 *)(pifCommandBuffer + 0x3C) = 1;
     packet.txsize = 0xA;
     packet.rxsize = 1;
     packet.command = 5;
@@ -104,7 +103,7 @@ typedef struct Game20A990Request {
     u8 status;
     u8 dummy1;
 } Game20A990Request;
-extern u8 *D_800E0A70;
+extern u8 *inputReplayEntries;
 
 s32 func_151DD710(u8 *arg0, u16 *arg1) {
     s32 result;
@@ -113,10 +112,10 @@ s32 func_151DD710(u8 *arg0, u16 *arg1) {
     Game20A990Request request;
 
     for (i = 0; i < 16; i++) {
-        ((u32 *)D_800E0A30)[i] = 0;
+        ((u32 *)pifCommandBuffer)[i] = 0;
     }
-    *(u32 *)(D_800E0A30 + 0x3C) = 1;
-    ptr = D_800E0A30;
+    *(u32 *)(pifCommandBuffer + 0x3C) = 1;
+    ptr = pifCommandBuffer;
     for (i = 0; i < 4; i++) {
         *ptr++ = 0;
     }
@@ -131,18 +130,18 @@ s32 func_151DD710(u8 *arg0, u16 *arg1) {
     *(Game20A990Request *)ptr = request;
     ptr += sizeof(request);
     *ptr = 0xFE;
-    result = func_100257C0(1, D_800E0A30);
+    result = func_100257C0(1, pifCommandBuffer);
     func_10023440(arg0, 0, 1);
     D_80042A50 = 0xFE;
     if (result != 0) {
         return result;
     }
-    result = func_100257C0(0, D_800E0A30);
+    result = func_100257C0(0, pifCommandBuffer);
     func_10023440(arg0, 0, 1);
     if (result != 0) {
         return result;
     }
-    ptr = D_800E0A30;
+    ptr = pifCommandBuffer;
     for (i = 0; i < 4; i++) {
         *ptr++ = 0;
     }
@@ -154,8 +153,7 @@ s32 func_151DD710(u8 *arg0, u16 *arg1) {
 }
 extern u8 D_800BE748[];
 extern s32 frameTicks;
-extern u8 *D_800E0A70;
-extern s32 D_800E0A74;
+extern s32 inputReplayIndex;
 extern s8 D_800E0BD2;
 
 void func_151DD8C0(void) {
@@ -168,8 +166,8 @@ void func_151DD8C0(void) {
     s32 time;
     u16 held;
     held = input->buttons & 0x1000;
-    idx = D_800E0A74;
-    e = (Entry *)D_800E0A70 + idx;
+    idx = inputReplayIndex;
+    e = (Entry *)inputReplayEntries + idx;
     input->x = e->x;
     input->y = e->y;
     input->buttons = e->buttons | held;
@@ -182,8 +180,8 @@ void func_151DD8C0(void) {
     }
     time = e->time;
     frameTicks = time;
-    D_800E0A74 = idx + 1;
-    if (D_800E0A74 >= 0x1F3) {
-        D_800E0A74 = 0x1F3;
+    inputReplayIndex = idx + 1;
+    if (inputReplayIndex >= 0x1F3) {
+        inputReplayIndex = 0x1F3;
     }
 }

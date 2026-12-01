@@ -283,7 +283,7 @@ extern f32 D_800A3138;
 extern f32 D_800A313C;
 extern f32 D_800A3140;
 extern f32 D_800A3144;
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 extern u8 D_800C35EA;
 extern s32 placedObjects;
 f32 fabsf(f32);
@@ -391,7 +391,7 @@ void func_151189AC(void *arg0, s32 arg1) {
         }
     }
     *(f32 *)(((u8 *)arg0) + 0x84) = speed;
-    if (D_800BE9B4 != 0 || angle != *(f32 *)(((u8 *)arg0) + 4)) {
+    if (levelJustLoaded != 0 || angle != *(f32 *)(((u8 *)arg0) + 4)) {
         if (D_800C35EA == 1 && cutsceneObjectHasTrack(((s32)arg0 - placedObjects) / 160, 0) != 0) {
             angle = *(f32 *)(((u8 *)arg0) + 4);
         } else {
@@ -422,7 +422,6 @@ extern f32 D_800A314C;
 extern f32 D_800A3150;
 extern f32 D_800A3154;
 extern f32 D_800A3158;
-extern u8 D_800BE9B4;
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
@@ -512,7 +511,7 @@ void func_15118F24(u8 *arg0) {
         arg0[0x73] |= mode;
     }
     *(f32 *)(arg0 + 0x84) = speed;
-    if (D_800BE9B4 != 0 || angle != *(f32 *)(arg0 + 8)) {
+    if (levelJustLoaded != 0 || angle != *(f32 *)(arg0 + 8)) {
         *(f32 *)(arg0 + 8) = angle;
         index = (*(s32 *)(arg0 + 0x3C) >> 24) & 0xFF;
         if (index != 0 && openAngle != 0) {

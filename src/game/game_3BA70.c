@@ -21,7 +21,7 @@ extern u8 D_800D9921;
 extern u8 D_800D9920;
 extern u8 D_800D9928[];
 extern u8 D_800D9938[];
-extern u8 D_800D9890;
+extern u8 overlayRequest;
 extern void *D_800D9894;
 extern s32 D_800D98D0[];
 extern s32 D_80088870;
@@ -51,7 +51,7 @@ void func_1500E5C0(void) {
     {
         s32 *p = D_800D98D0;
 
-        D_800D9890 = 0;
+        overlayRequest = 0;
         D_800D9894 = 0;
         p[0] = 0;
         p[1] = 0;
@@ -76,27 +76,27 @@ void func_1500E70C(s32 arg0) {
 extern s32 maxPlayerIndex;
 extern s8 playerActorCount;
 extern u8 D_800DCA20;
-extern f32 D_800DCA24;
+extern f32 effectDensityScale;
 extern u8 D_800DCA28;
 extern f32 D_800DCA2C;
 
 void func_1500E738(void) {
-    switch (maxPlayerIndex) {
+    switch (maxPlayerIndex) { // NUMERIC: highest local view index (0..3), set from the player limit
     case 0:
         D_800DCA20 = 0;
-        D_800DCA24 = 1.0f;
+        effectDensityScale = 1.0f;
         break;
     case 1:
         D_800DCA20 = 1;
-        D_800DCA24 = 0.5f;
+        effectDensityScale = 0.5f;
         break;
     case 2:
     case 3:
         D_800DCA20 = 2;
-        D_800DCA24 = 0.25f;
+        effectDensityScale = 0.25f;
         break;
     }
-    switch (playerActorCount) {
+    switch (playerActorCount) { // NUMERIC: number of player actors (1..16), bucketed by powers of two
     case 2:
         D_800DCA28 = 1;
         D_800DCA2C = 0.5f;

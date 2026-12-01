@@ -111,7 +111,7 @@ s32 func_150AD9A0(s32, s32, s32);
 void func_15184150(s32, f32 *, f32 *, f32 *);
 extern Game184DF0Camera *cameras;
 extern f32 D_800A7378;
-extern f32 D_800D3688;
+extern f32 clipNearZ;
 extern f32 D_800D368C;
 
 s32 func_15184DF0(s32 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
@@ -126,8 +126,8 @@ s32 func_15184DF0(s32 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
     z = actors[arg0].z;
     distance = func_150AD9A0((s32)(x - cameras[arg1].x), (s32)(y - cameras[arg1].y), (s32)(z - cameras[arg1].z));
     if (distance >= 0x7D1) {
-        D_800D3688 = 0.0f;
-        D_800D368C = D_800D3688;
+        clipNearZ = 0.0f;
+        D_800D368C = clipNearZ;
         return 0;
     }
     func_15184150(arg0, arg2, arg3, arg4);
@@ -136,8 +136,8 @@ s32 func_15184DF0(s32 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
     *arg3 *= scale;
     *arg4 *= scale;
     if ((*arg2 == 0.0f) || (*arg3 == 0.0f) || (*arg4 == 0.0f)) {
-        D_800D3688 = 0.0f;
-        D_800D368C = D_800D3688;
+        clipNearZ = 0.0f;
+        D_800D368C = clipNearZ;
         return 0;
     }
     return distance;
@@ -278,24 +278,22 @@ void *func_151857DC(u8 *arg0, u8 *arg1, u8 *arg2) {
 s32 func_151858D4(void *arg0) {
     return *(f32 *)((u8 *)arg0 + 8) < *(f32 *)arg0;
 }
-extern f32 D_800D3688;
 
 void *func_151858FC(u8 *arg0, u8 *arg1, u8 *arg2) {
     f32 ratio;
 
-    ratio = (D_800D3688 - *(f32 *)(arg0 + 8)) / (*(f32 *)(arg1 + 8) - *(f32 *)(arg0 + 8));
+    ratio = (clipNearZ - *(f32 *)(arg0 + 8)) / (*(f32 *)(arg1 + 8) - *(f32 *)(arg0 + 8));
     *(f32 *)arg2 = (*(f32 *)arg1 - *(f32 *)arg0) * ratio + *(f32 *)arg0;
     *(f32 *)(arg2 + 4) = (*(f32 *)(arg1 + 4) - *(f32 *)(arg0 + 4)) * ratio + *(f32 *)(arg0 + 4);
-    *(f32 *)(arg2 + 8) = D_800D3688;
+    *(f32 *)(arg2 + 8) = clipNearZ;
     *(s16 *)(arg2 + 0xC) = (s32)((f32)(*(s16 *)(arg1 + 0xC) - *(s16 *)(arg0 + 0xC)) * ratio + (f32)*(s16 *)(arg0 + 0xC));
     *(s16 *)(arg2 + 0xE) = (s32)((f32)(*(s16 *)(arg1 + 0xE) - *(s16 *)(arg0 + 0xE)) * ratio + (f32)*(s16 *)(arg0 + 0xE));
     *(s16 *)(arg2 + 0x10) = (s32)((f32)(*(s16 *)(arg1 + 0x10) - *(s16 *)(arg0 + 0x10)) * ratio + (f32)*(s16 *)(arg0 + 0x10));
     return arg2 + 0x14;
 }
-extern f32 D_800D3688;
 
 s32 func_151859FC(void *arg0) {
-    return D_800D3688 < *(f32 *)((u8 *)arg0 + 8);
+    return clipNearZ < *(f32 *)((u8 *)arg0 + 8);
 }
 extern f32 D_800D368C;
 
@@ -400,7 +398,7 @@ s32 func_150A5B90(u32 *, s32, s32, s32);
 extern u8 *D_800D3668;
 extern u32 *D_800D3694;
 extern u8 D_800DE041;
-extern s32 D_800D3690, D_800DBE3C;
+extern s32 D_800D3690, collisionTriangles;
 extern s32 D_800DF0E8, D_800DF0EC, D_800DF0F0, D_800DF0F4;
 
 s32 func_1518652C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -460,7 +458,7 @@ s32 func_1518652C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
                 }
             }
         }
-        D_800D3690 = D_800DBE3C;
+        D_800D3690 = collisionTriangles;
         D_800D3694 = &bits[maximum >> 5] + 1;
         D_800DF0E8 = arg0 - arg2;
         D_800DF0EC = arg0 + arg2;
@@ -524,7 +522,7 @@ s32 func_150A5E44(void *, s32, s32, s32);
 void func_1510F800(s32);
 extern s32 D_800D3690;
 extern u8 D_800D37E0[];
-extern s32 D_800DBE3C;
+extern s32 collisionTriangles;
 extern s32 placedObjectCount;
 extern void *placedObjects;
 extern s32 D_800DF0E4;
@@ -589,7 +587,7 @@ s32 func_151873E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     }
     if (count != 0) {
         func_150A44F0(count, D_800D37E0, 0);
-        D_800D3690 = D_800DBE3C;
+        D_800D3690 = collisionTriangles;
         D_800DF0E4 = count;
         arg6 += (func_150A5E44(D_800D37E0, arg3, arg4, arg5) - arg3) / 20;
     }

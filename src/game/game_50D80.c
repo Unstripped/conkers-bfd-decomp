@@ -37,7 +37,7 @@ typedef struct Game50D80FadeOwner {
 } Game50D80FadeOwner;
 void func_10004074(s32);
 extern s32 frameTicks, cutsceneTime[], cutsceneDuration[];
-extern u8 D_800C35E8[], D_800C3C88, D_800C3C89;
+extern u8 D_800C35E8[], cutsceneSkipState, cutsceneSkipTimer;
 extern Game50D80DispatchState *D_800C3958[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150238D8 CURRENT (1150) */
@@ -91,9 +91,9 @@ s32 func_150238D8(Game50D80FadeOwner *arg0, s32 arg1, u32 *arg2,
             *arg2 = *arg2 * (fade->total - remaining) / (u32)ramp;
         }
     }
-    if (fade->remaining != 0xFFFF && D_800C3C88 != 0) {
-        *arg2 = *arg2 * D_800C3C89 / 30U;
-        if (frameTicks >= D_800C3C89) {
+    if (fade->remaining != 0xFFFF && cutsceneSkipState != 0) {
+        *arg2 = *arg2 * cutsceneSkipTimer / 30U;
+        if (frameTicks >= cutsceneSkipTimer) {
             *arg2 = 0;
             *arg6 = 0;
             func_10004074((s32)fade);
@@ -373,7 +373,7 @@ typedef struct {
 extern u8 D_800C35E8[];
 extern Game50D80DispatchEntry *cutsceneTrackTargets[];
 extern Game50D80DispatchState *D_800C3958[];
-extern u8 D_800C3C88;
+extern u8 cutsceneSkipState;
 void *findActorByUniqueId(u8);
 s32 func_1502460C(void *, s32, s32, s32, s32, void *, void *, void *, s32);
 s32 func_150265CC(void *, s32, s32, s32, s32, void *, void *, void *, s32);
@@ -406,7 +406,7 @@ void func_1502A8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (state == 0) {
         state = &D_800C3958[arg4][arg1];
     }
-    if (D_800C3C88 != 2) {
+    if (cutsceneSkipState != 2) {
         if (func_1502460C(arg0, arg1, arg2, arg3, arg4, actor, object, state, flag) != 0) {
             return;
         }

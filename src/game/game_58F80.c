@@ -668,7 +668,7 @@ extern u32 *D_800C48F0[];
 extern u8 D_800D9900;
 extern u8 D_800D9E28[];
 extern s32 defaultLightActive;
-extern u8 D_800DD2E4[];
+extern u8 fogColor[];
 
 void *func_1502CCFC(Game58F80Command *dl, s32 index, void *view, s32 matrix, s32 opacity, s32 *color, s32 pass, s32 wrap) {
     u8 *actor;
@@ -759,7 +759,7 @@ void *func_1502CCFC(Game58F80Command *dl, s32 index, void *view, s32 matrix, s32
                     if (fogMode == 0) {
                         { Game58F80Command *g = dl++; g->first = 0xF8000000; g->second = (SHL(fogR, 24, 8) | SHL(fogG, 16, 8) | SHL(fogB, 8, 8) | SHL(fogA, 0, 8)); }
                     } else {
-                        { Game58F80Command *g = dl++; g->first = 0xF8000000; g->second = (SHL(D_800DD2E4[0], 24, 8) | SHL(D_800DD2E4[1], 16, 8) | SHL(D_800DD2E4[2], 8, 8) | SHL(fogA, 0, 8)); }
+                        { Game58F80Command *g = dl++; g->first = 0xF8000000; g->second = (SHL(fogColor[0], 24, 8) | SHL(fogColor[1], 16, 8) | SHL(fogColor[2], 8, 8) | SHL(fogA, 0, 8)); }
                     }
                     { Game58F80Command *g = dl++; g->first = 0xFA00F200; g->second = (SHL(primR, 24, 8) | SHL(primG, 16, 8) | SHL(primB, 8, 8) | SHL(0, 0, 8)); }
                     { Game58F80Command *g = dl++; g->first = 0xFB000000; g->second = (SHL(envR, 24, 8) | SHL(envG, 16, 8) | SHL(envB, 8, 8) | SHL(opacity, 0, 8)); }
@@ -818,7 +818,7 @@ extern f32 D_80096DE8;
 extern f32 D_80096DEC;
 extern f32 D_80096DF0;
 extern f32 D_80096DF4;
-extern u8 D_800D2CA8[];
+extern u8 spriteViewProjections[];
 extern f32 farClipDistance;
 extern f32 nearClipDistance;
 extern u16 D_800DD2E8;
@@ -849,7 +849,7 @@ void func_1502D630(struct127 *actor, s32 *color, s32 view) {
     step = (first - last) * D_80096DF0;
     near = (f32)(u32)D_800DD2E8 * step + last;
     far = (f32)(u32)D_800DD2EC * step + last;
-    func_150A7A00(D_800D2CA8 + (view << 6), actor->x_position,
+    func_150A7A00(spriteViewProjections + (view << 6), actor->x_position,
                  actor->y_position, actor->z_position, &x, &y, &z, &w);
     w = (w != 0.0f) ? 1.0f / w : D_80096DF4;
     if (w < 0) {
@@ -1143,7 +1143,7 @@ void func_1502E474(void) {
     matricesAreFixedPoint = 1;
 }
 
-extern u16 D_800D2340;
+extern u16 activePlayerMask;
 extern u8 viewFloatMatrices[];
 extern s32 renderViews;
 extern u8 D_800C3660;
@@ -1186,7 +1186,7 @@ void func_1502E4C4(s32 index) {
     actor->hiddenFromPlayerMask = temp | 0xF;
     old = temp;
     if ((D_800C3638 == 0 || D_800C3656 != 0 || cutsceneActorHasTrack(actor) != 0) &&
-        ((temp = actor->playerIndex) == 0xFF || (D_800D2340 & (1 << temp))) &&
+        ((temp = actor->playerIndex) == 0xFF || (activePlayerMask & (1 << temp))) &&
         (actor->unk101 & 1) != 1 && actor->unk7 != 0) {
         if (actor->linkedActorSlot != 0) {
             actor->hiddenFromPlayerMask = GAME58F80_ACTORS[actor->linkedActorSlot - 1].hiddenFromPlayerMask;

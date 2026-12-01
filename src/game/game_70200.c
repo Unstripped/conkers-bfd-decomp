@@ -314,8 +314,8 @@ typedef struct Game70200Effect {
 extern Game70200Effect D_800859E0[];
 extern Game70200Effect D_80085AA8;
 extern s32 D_80085CD0;
-extern f32 D_8008FE1C;
-extern f32 D_8008FE20;
+extern f32 uiScaleX;
+extern f32 uiScaleY;
 extern f32 D_80098C64;
 extern s32 D_800BE9AC;
 extern Game70200TextureInfo D_80090060;
@@ -356,8 +356,8 @@ s32 func_15043384(Game70200Command *dl) {
                     if (text->flagsRaw & 0x40) {
                         text->flagsRaw &= ~0x40;
                     } else {
-                        text->x = (s32)((f32)text->x * D_8008FE1C);
-                        text->yOrVerticalOffset = (s32)((f32)text->yOrVerticalOffset * D_8008FE20);
+                        text->x = (s32)((f32)text->x * uiScaleX);
+                        text->yOrVerticalOffset = (s32)((f32)text->yOrVerticalOffset * uiScaleY);
                     }
                     if (text->flagsRaw & 0x80) {
                         extra_pass = 1;

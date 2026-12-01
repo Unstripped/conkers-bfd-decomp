@@ -52,9 +52,9 @@ s32 func_1510F8CC(s32);
 
 void func_150E4550(f32, f32, f32, s32, s32, s32, s32); /* extern */
 s32 func_1510F8D8(s32, s32, s32, s32 *);        /* extern */
-extern s32 D_800DBE3C;
-extern s32 D_800DBE4C;
-extern s32 *D_800DBE5C;
+extern s32 collisionTriangles;
+extern s32 lastSlotTriangleCount;
+extern s32 *triangleAttributes;
 
 void func_150E42F8(s32 arg0) {
     s32 x;
@@ -78,9 +78,9 @@ void func_150E42F8(s32 arg0) {
         z = ((s32)randomU32() % 500) + baseZ;
         y = func_1510F8D8(x, y, z, &surface);
         if ((limit != (f32) y) && (surface != 0)) {
-            index = (s32) (surface - D_800DBE3C) / 12;
-            if ((index >= 0) && (index < D_800DBE4C)) {
-                result = func_1510F8CC(D_800DBE5C[index]);
+            index = (s32) (surface - collisionTriangles) / 12;
+            if ((index >= 0) && (index < lastSlotTriangleCount)) {
+                result = func_1510F8CC(triangleAttributes[index]);
                 if (result != 0) {
                     func_150E4550((f32) x, (f32) y, (f32) z, 0, result, surface, 0xFF);
                 }

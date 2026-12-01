@@ -34,7 +34,7 @@ s32 func_15145C90(s32);
 extern u8 D_1000EC24[];
 extern s32 maxPlayerIndex;
 extern u8 D_800DCA20;
-extern f32 D_800DCA24;
+extern f32 effectDensityScale;
 
 typedef struct D5H2Surface {
     s16 words[9];
@@ -226,7 +226,7 @@ void func_151D3480(Vec3f *impactPoint, f32 *direction, void *knownSurface, u8 ki
         func_10010E78(0, sound, 0x6590U, (s32)(s16)((randomU32() % 500U) - 0xFA), 0, 0, (s32)impactPoint->x,
                       (s32)impactPoint->y, (s32)impactPoint->z, 0x1F4, 0x320);
     }
-    if (randomUnitFloat() < D_800DCA24) {
+    if (randomUnitFloat() < effectDensityScale) {
         void func_15152B38(void *, u8, s32);
 
         emitter.field00 = 5 >> D_800DCA20;

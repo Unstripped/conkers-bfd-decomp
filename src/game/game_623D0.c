@@ -14,10 +14,10 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern s8 D_800C3F00;
+extern s8 deferredModelDrawCount;
 
 void func_15034F20(void) {
-    D_800C3F00 = 0;
+    deferredModelDrawCount = 0;
 }
 void func_10023A10(void *, void *, s32);
 void func_150A7A48(void *, void *, void *);
@@ -131,15 +131,15 @@ void func_15034F30(u8 *arg0, u8 *arg1, s32 arg2, f32 (*arg3)[4][4], f32 (*arg4)[
         *(void **)(arg0 + 0x1D4) = saved;
     }
 }
-extern u8 D_800C3F08[];
+extern u8 deferredModelDraws[];
 
 void *func_150356C8(void) {
     u8 count;
 
-    count = D_800C3F00;
+    count = deferredModelDrawCount;
     if (count == 0xF) return 0;
-    D_800C3F00 = count + 1;
-    return ((u8)D_800C3F00 * 0xC) - 0xC + D_800C3F08;
+    deferredModelDrawCount = count + 1;
+    return ((u8)deferredModelDrawCount * 0xC) - 0xC + deferredModelDraws;
 }
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
 extern s32 renderViews;
@@ -190,12 +190,12 @@ Gfx *func_15035D6C(Gfx *gdl, u8 *arg1, s32 r, s32 g, s32 b) {
     s32 i;
     s32 j;
 
-    if ((u8)D_800C3F00 == 0) {
+    if ((u8)deferredModelDrawCount == 0) {
         return gdl;
     }
     gSPSetGeometryMode(gdl++, 0x200);
-    for (i = 0; i < (u8)D_800C3F00; i++) {
-        entry = &D_800C3F08[i * 12];
+    for (i = 0; i < (u8)deferredModelDrawCount; i++) {
+        entry = &deferredModelDraws[i * 12];
         if (entry[11] != 1) {
             continue;
         }
@@ -242,14 +242,14 @@ void *func_15035FE8(Game35D6CCommand *gfx, void *arg1) {
     s32 colors[4];
     s32 i;
 
-    if ((u8)D_800C3F00 == 0) {
+    if ((u8)deferredModelDrawCount == 0) {
         return gfx;
     }
     { Game35D6CCommand *g = gfx++; g->word0 = 0xD9FFFFFF; g->word1 = 0x200004; }
     { Game35D6CCommand *g = gfx++; g->word0 = 0xD9EEFFFF; g->word1 = 0; }
     { Game35D6CCommand *g = gfx++; g->word0 = 0xE2001E01; g->word1 = 0; }
-    for (i = 0; i < (u8)D_800C3F00; i++) {
-        entry = &((Game623D0Entry *)D_800C3F08)[i];
+    for (i = 0; i < (u8)deferredModelDrawCount; i++) {
+        entry = &((Game623D0Entry *)deferredModelDraws)[i];
         if (entry->fieldB != 0) {
             continue;
         }

@@ -53,7 +53,7 @@ extern OSMesgQueue schedulerEventQueue;
 extern SchedulerClient *schedulerClients;
 extern u8 D_8003B23A;
 extern u8 retraceMessage[];
-extern u8 D_800BE900[];
+extern u8 siMesgQueue[];
 
 void func_800049E0(void *arg0) {
     void *message;
@@ -150,7 +150,7 @@ void func_800049E0(void *arg0) {
             break;
         case 6:
             if (prenmiReceived == 0) {
-                func_80024BC0(D_800BE900);
+                func_80024BC0(siMesgQueue);
             }
             break;
         }

@@ -17,7 +17,7 @@
 /* The TU's .bss, 0x800BE2F0..0x800BE42F, in address order; config/game/us-rodata.ld places it:
  * docs/evidence/data-layout/game_33990_bss.md. */
 u8 D_800BE2F0[0x68];
-u8 D_800BE358[0x80];
+u8 saveBuffer[0x80];
 u8 D_800BE3D8[4];
 s16 D_800BE3DC;
 s8 D_800BE3DE;
@@ -25,15 +25,14 @@ s8 D_800BE3DF;
 u8 D_800BE3E0;
 u32 D_800BE3E4;
 s32 D_800BE3E8;
-s8 D_800BE3EC;
+s8 saveRequestArg;
 u8 *D_800BE3F0;
-u8 D_800BE3F8[0x30];
+u8 saveSlots[0x30];
 
 extern void func_15017790(void);
 extern u64 D_800C3A60[];
 extern s32 D_800C3A64;
 extern s32 D_800C3A68[];
-extern s32 D_800C3C88[];
 extern s8 D_800D2E45;
 
 void func_150064E0(void) {
@@ -52,7 +51,7 @@ void func_150064E0(void) {
 void func_10024F10(void);
 s32 func_151DD4E0(u8 *, u8, u8 *);
 extern u8 prenmiReceived;
-extern u8 D_800BE900[];
+extern u8 siMesgQueue[];
 typedef struct Game33990Record {
     u32 time;
     s32 score;
@@ -83,12 +82,12 @@ void func_15006BEC(s32 bank) {
     u8 bit;
     u16 sum;
 
-    record = &((Game33990Record *)D_800BE3F8)[bank];
+    record = &((Game33990Record *)saveSlots)[bank];
     index = (record->index + 1) & 0x7FFFFFFF;
     j = -1;
     for (i = 0; i < 3; i++) {
-        if (((Game33990Record *)D_800BE3F8)[i].index >= 0) {
-            j &= ~(1 << ((Game33990Record *)D_800BE3F8)[i].bank);
+        if (((Game33990Record *)saveSlots)[i].index >= 0) {
+            j &= ~(1 << ((Game33990Record *)saveSlots)[i].bank);
         }
     }
     slot = 0;
@@ -100,9 +99,9 @@ void func_15006BEC(s32 bank) {
     record->bank = slot;
     record->index = index;
     if (prenmiReceived == 0) {
-        for (i = 0; i < 8; i++) D_800BE358[i] = 0xFE;
+        for (i = 0; i < 8; i++) saveBuffer[i] = 0xFE;
         func_10024F10();
-        func_151DD4E0(D_800BE900, (slot << 4) + 0x13, D_800BE358);
+        func_151DD4E0(siMesgQueue, (slot << 4) + 0x13, saveBuffer);
     }
     if (D_800BE3F0 == NULL) {
         D_800BE3F0 = (u8 *)func_1502B5C8(NULL, 1, 7) + 8;
@@ -149,11 +148,11 @@ void func_15006BEC(s32 bank) {
         }
     }
     sum = 0xCC;
-    for (i = 2; i < 0x80; i++) sum += D_800BE358[i] << (i & 3);
-    *(u16 *)D_800BE358 = sum;
+    for (i = 2; i < 0x80; i++) sum += saveBuffer[i] << (i & 3);
+    *(u16 *)saveBuffer = sum;
     func_10024F10();
     if (prenmiReceived == 0) {
-        result = func_151DCEF0(D_800BE900, (slot << 4) + 4, D_800BE358, 0x80);
+        result = func_151DCEF0(siMesgQueue, (slot << 4) + 4, saveBuffer, 0x80);
     }
 }
 
@@ -167,7 +166,7 @@ void func_1500707C(s32 arg0) {
     u8 *entry;
     u32 buffer;
 
-    buffer = (u32)&D_800BE358;
+    buffer = (u32)&saveBuffer;
     index = 0;
 clear_loop:
     entry = (u8 *)(buffer + index);
@@ -184,8 +183,8 @@ clear_loop:
             i = (index * 0x10) + 4;
             if (arg0 == *(s8 *)flags) {
                 next_index = i + 1;
-                unused = func_151DD4E0(D_800BE900, i & 0xFF, (u8 *)buffer);
-                func_151DD4E0(D_800BE900, next_index & 0xFF, (u8 *)buffer);
+                unused = func_151DD4E0(siMesgQueue, i & 0xFF, (u8 *)buffer);
+                func_151DD4E0(siMesgQueue, next_index & 0xFF, (u8 *)buffer);
             }
             index++;
             flags++;
@@ -243,13 +242,12 @@ void func_15007168(void) {
 }
 void func_15007168(void);
 void func_151DD3A0(u8 *, s32, s16 *, s32);
-extern u8 D_800BE900[];
 
 void func_1500727C(void) {
     s32 i;
     u16 sum;
 
-    func_151DD3A0(D_800BE900, 0x44, (s16 *)D_800BE2F0, 0x70);
+    func_151DD3A0(siMesgQueue, 0x44, (s16 *)D_800BE2F0, 0x70);
     sum = 0xCC;
     i = 2;
     do {
@@ -260,7 +258,6 @@ void func_1500727C(void) {
         func_15007168();
     }
 }
-extern u8 D_800BE900[];
 
 void func_15007360(void) {
     s32 i;
@@ -275,7 +272,7 @@ void func_15007360(void) {
     } while (i < 0x68);
     *(u16 *)D_800BE2F0 = sum;
     if (prenmiReceived == 0) {
-        result = func_151DCEF0(D_800BE900, 0x44, D_800BE2F0, 0x70);
+        result = func_151DCEF0(siMesgQueue, 0x44, D_800BE2F0, 0x70);
     }
 }
 extern s8 modeOptions[];
@@ -289,14 +286,14 @@ void func_15007440(void) {
     u16 sum;
     s8 saved;
 
-    func_151DD3A0(D_800BE900, 0, (s16 *)D_800BE358, 0x20);
+    func_151DD3A0(siMesgQueue, 0, (s16 *)saveBuffer, 0x20);
     sum = 0xCC;
-    for (i = 2; i < 0x1E; i++) sum += D_800BE358[i] << (i & 3);
+    for (i = 2; i < 0x1E; i++) sum += saveBuffer[i] << (i & 3);
     saved = modeOptions[0x10];
-    if (sum != *(u16 *)D_800BE358) {
+    if (sum != *(u16 *)saveBuffer) {
         for (i = 0; i < 0x1C; i++) modeOptions[i] = -1;
     } else {
-        for (i = 0; i < 0x1C; i++) modeOptions[i] = D_800BE358[i + 2];
+        for (i = 0; i < 0x1C; i++) modeOptions[i] = saveBuffer[i + 2];
     }
     modeOptions[0x10] = saved;
     func_151DD9E4();
@@ -309,34 +306,34 @@ void func_15007558(void) {
     volatile s32 result; // FAKE: keeps the unused func_151DCEF0 result store at 0x18(sp)
     u16 sum;
 
-    for (i = 0; i < 0x1C; i++) D_800BE358[i + 2] = modeOptions[i];
+    for (i = 0; i < 0x1C; i++) saveBuffer[i + 2] = modeOptions[i];
     sum = 0xCC;
-    for (i = 2; i < 0x1E; i++) sum += D_800BE358[i] << (i & 3);
-    *(u16 *)D_800BE358 = sum;
+    for (i = 2; i < 0x1E; i++) sum += saveBuffer[i] << (i & 3);
+    *(u16 *)saveBuffer = sum;
     if (prenmiReceived == 0) {
-        result = func_151DCEF0(D_800BE900, 0, D_800BE358, 0x20);
+        result = func_151DCEF0(siMesgQueue, 0, saveBuffer, 0x20);
     }
 }
 void func_15007644(void) {
 
 }
-extern s8 D_80082BB4;
+extern s8 saveRequest;
 
 void func_1500764C(void) {
-    D_80082BB4 = 6;
-    D_800BE3EC = 0;
+    saveRequest = 6;
+    saveRequestArg = 0;
 }
 void func_15007668(void) {
-    D_80082BB4 = 7;
-    D_800BE3EC = 0;
+    saveRequest = 7;
+    saveRequestArg = 0;
 }
 void func_15007684(void) {
-    D_80082BB4 = 4;
-    D_800BE3EC = 0;
+    saveRequest = 4;
+    saveRequestArg = 0;
 }
 void func_150076A0(void) {
-    D_80082BB4 = 5;
-    D_800BE3EC = 0;
+    saveRequest = 5;
+    saveRequestArg = 0;
 }
 void func_150064E0(void);
 extern u8 multiplayerActive;
@@ -346,20 +343,20 @@ void func_150076BC(s32 arg0) {
         func_150064E0();
     }
     if ((arg0 >= 0) && (arg0 < 4) && (multiplayerActive == 0)) {
-        D_80082BB4 = 1;
-        D_800BE3EC = arg0;
+        saveRequest = 1;
+        saveRequestArg = arg0;
     }
 }
 void func_15007718(s32 arg0) {
     if ((arg0 >= 0) && (arg0 < 3) && (multiplayerActive == 0)) {
-        D_80082BB4 = 2;
-        D_800BE3EC = arg0;
+        saveRequest = 2;
+        saveRequestArg = arg0;
     }
 }
 void func_15007750(s32 arg0) {
     if ((arg0 >= 0) && (arg0 < 3)) {
-        D_80082BB4 = 3;
-        D_800BE3EC = arg0;
+        saveRequest = 3;
+        saveRequestArg = arg0;
     }
 }
 extern s8 D_80082BC0;
@@ -368,7 +365,7 @@ void func_15007778(void) {
     Game33990Record *records;
     s32 i;
 
-    records = (Game33990Record *)D_800BE3F8;
+    records = (Game33990Record *)saveSlots;
     records[0].index = -1;
     records[1].index = -1;
     records[2].index = -1;

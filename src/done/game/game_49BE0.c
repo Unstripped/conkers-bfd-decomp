@@ -12,7 +12,7 @@ extern s32 D_800BEA00;
 extern s32 D_800BEA04;
 extern s32 nextLevel;
 extern u16 D_800CC382;
-extern u8 D_800DD2C0;
+extern u8 warpDestinationEntries;
 extern u8 levelChangeState;
 extern u8 multiplayerActive;
 
@@ -26,7 +26,7 @@ void func_1501C730(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             D_800BEA00 = arg4;
             D_800BEA04 = arg3;
             nextLevel = arg1;
-            D_800DD2C0 = arg2;
+            warpDestinationEntries = arg2;
             levelChangeState = 2;
             break;
         case 1:
@@ -37,7 +37,7 @@ void func_1501C730(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         case 2:
             levelChangeState = 3;
             nextLevel = arg1;
-            D_800DD2C0 = arg2;
+            warpDestinationEntries = arg2;
             D_800D2132 = D_800CC382;
             break;
         case 3:

@@ -1,6 +1,29 @@
 #include "types.h"
 #include "game_functions.h"
 
+enum CameraQuery {
+    CAMERA_QUERY_MOVE_STATE = 29,
+    CAMERA_QUERY_POSE_DISTANCE = 32,
+    CAMERA_QUERY_ACTOR_SIDE = 33
+};
+
+enum CameraCommand {
+    CAMERA_CMD_SET_POSITION = 2,
+    CAMERA_CMD_SET_FOCUS = 3,
+    CAMERA_CMD_PUSH_STATE = 4,
+    CAMERA_CMD_POP_STATE = 5,
+    CAMERA_CMD_UPDATE_FLAGS = 6,
+    CAMERA_CMD_FIXED_VIEW_START = 10,
+    CAMERA_CMD_FIXED_VIEW_END = 11,
+    CAMERA_CMD_START_MOVE = 12,
+    CAMERA_CMD_NOP = 13,
+    CAMERA_CMD_SET_FOCUS_AND_POSITION = 14,
+    CAMERA_CMD_SET_FOCUS_ACTOR = 19,
+    CAMERA_CMD_SET_FOV_OFFSET = 20,
+    CAMERA_CMD_SET_POSE = 21,
+    CAMERA_CMD_SNAP_TO_TARGET = 22
+};
+
 /*
  * Reviewed source unit: src/game/game_C3E20.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_record_command_controller.md
@@ -12,12 +35,12 @@
  */
 
 void func_100226F0(void *arg0, s32 arg1);
-extern u8 D_800D2DC0;
-extern s32 D_800D2DB4;
+extern u8 cameraMoveCommands;
+extern s32 scriptedCameraActive;
 
 void func_15096970(void) {
-    func_100226F0(&D_800D2DC0, 0x6C);
-    D_800D2DB4 = 0;
+    func_100226F0(&cameraMoveCommands, 0x6C);
+    scriptedCameraActive = 0;
 }
 
 s32 func_150969A0(s32 arg0) {
@@ -28,7 +51,7 @@ s32 func_150969A0(s32 arg0) {
     s32 i;
 
     for (i = 0; i < arg0; i++) {
-        if (((struct Entry *)&D_800D2DC0)[i].flag != 0) {
+        if (((struct Entry *)&cameraMoveCommands)[i].flag != 0) {
             return 1;
         }
     }
@@ -78,7 +101,7 @@ typedef struct GameC3E20Packet {
 
 void cameraQueueCommand(void *, s32, s32);
 extern u8 *cameras;
-extern s32 D_800DC020;
+extern s32 cameraPoses;
 extern s32 D_800D2E30[];
 extern u8 frameSteps;
 extern u8 D_800DBFF4[];
@@ -92,7 +115,7 @@ s32 func_15096A68(s32 arg0) {
     s32 actorIndex;
     s32 flags;
 
-    entry = (GameC3E20Command *)(&D_800D2DC0 + arg0 * 0x24);
+    entry = (GameC3E20Command *)(&cameraMoveCommands + arg0 * 0x24);
     switch (entry->state) {
     case 1: {
         GameC3E20Actor *actor;
@@ -101,11 +124,11 @@ s32 func_15096A68(s32 arg0) {
         poseIndex = entry->pose;
         actor = (GameC3E20Actor *)(cameras + actorIndex * 0x9A0);
         D_800D2DB8 = actor->value;
-        D_800D2DB4 = 1;
+        scriptedCameraActive = 1;
         D_800DBFF4[actorIndex] = 3;
         D_800C3600.enabled = 1;
         D_800C3600.state = 0;
-        pose = (GameC3E20Pose *)(D_800DC020 + poseIndex * 0x18);
+        pose = (GameC3E20Pose *)(cameraPoses + poseIndex * 0x18);
         D_800C3600.x = (f32)pose->x;
         D_800C3600.y = (f32)pose->y;
         D_800C3600.z = (f32)pose->z;
@@ -137,7 +160,7 @@ s32 func_15096A68(s32 arg0) {
                 cameraQueueCommand(actor, 6, 0);
                 flags = entry->flags;
             }
-            D_800D2DB4 = 0;
+            scriptedCameraActive = 0;
             if (!(flags & 1)) {
                 actor->child->flags &= ~0x200;
                 actor->child->mode = 0xFF;
@@ -157,14 +180,13 @@ s32 func_15096A68(s32 arg0) {
 
 s32 func_15096A68(s32);                             /* extern */
 extern u8 D_800C35EA;
-extern u8 D_800D2DC0;
 
 void func_15096D08(void) {
     s32 i;
 
     if (D_800C35EA != 1) {
         for (i = 0; i < 3; i++) {
-            if ((&D_800D2DC0)[i * 0x24] != 0 && func_15096A68(i) != 0) {
+            if ((&cameraMoveCommands)[i * 0x24] != 0 && func_15096A68(i) != 0) {
                 return;
             }
         }
@@ -191,35 +213,35 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
         return 0;
     }
     switch (arg1) {
-    case 12:
-        ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].finalSpeed = *(f32 *)(actor + 0x37C);
-        ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].actor = arg0;
-        ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].pose = arg2[3];
-        ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].timer = arg2[4];
-        ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].state = 1;
+    case CAMERA_CMD_START_MOVE:
+        ((GameC3E20Command *)&cameraMoveCommands)[arg2[2]].finalSpeed = *(f32 *)(actor + 0x37C);
+        ((GameC3E20Command *)&cameraMoveCommands)[arg2[2]].actor = arg0;
+        ((GameC3E20Command *)&cameraMoveCommands)[arg2[2]].pose = arg2[3];
+        ((GameC3E20Command *)&cameraMoveCommands)[arg2[2]].timer = arg2[4];
+        ((GameC3E20Command *)&cameraMoveCommands)[arg2[2]].state = 1;
         if (commandWordCount >= 6) {
-            ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].flags = arg2[5];
+            ((GameC3E20Command *)&cameraMoveCommands)[arg2[2]].flags = arg2[5];
         } else {
-            ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].flags = 0;
+            ((GameC3E20Command *)&cameraMoveCommands)[arg2[2]].flags = 0;
         }
         if (commandWordCount >= 7) {
-            ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].duration = (f32)arg2[6] * (1.0f / 65536.0f);
+            ((GameC3E20Command *)&cameraMoveCommands)[arg2[2]].duration = (f32)arg2[6] * (1.0f / 65536.0f);
         } else {
-            ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].duration = 1.0f;
+            ((GameC3E20Command *)&cameraMoveCommands)[arg2[2]].duration = 1.0f;
         }
         if (func_150969A0(arg2[2]) == 0) {
             func_15096A68(arg2[2]);
         }
         break;
-    case 13:
+    case CAMERA_CMD_NOP:
         break;
-    case 4:
+    case CAMERA_CMD_PUSH_STATE:
         func_15123934(actor, arg2[2], arg2[3], arg2[4], 0x11);
         return 1;
-    case 5:
+    case CAMERA_CMD_POP_STATE:
         func_151239CC(actor, 0x11);
         return 1;
-    case 6:
+    case CAMERA_CMD_UPDATE_FLAGS:
         if (arg2[2] != 0) {
             *(s32 *)(actor + 0x84) |= arg2[3];
         } else {
@@ -240,11 +262,11 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
     case 9:
         *(s32 *)(actor + 0x134) = arg2[2];
         return 1;
-    case 10: {
+    case CAMERA_CMD_FIXED_VIEW_START: {
         GameC3E20Packet *packet = &D_800C3600;
-        GameC3E20Pose *pose = (GameC3E20Pose *)D_800DC020;
+        GameC3E20Pose *pose = (GameC3E20Pose *)cameraPoses;
         pose = &pose[arg2[2] & 0xFFF];
-        D_800D2DB4 = 1;
+        scriptedCameraActive = 1;
         D_800DBFF4[arg0] = 3;
         packet->enabled = 1;
         packet->state = 0;
@@ -261,12 +283,12 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
         *(s32 *)(actors + 0x25C) |= 0x200;
     }
         break;
-    case 11:
+    case CAMERA_CMD_FIXED_VIEW_END:
         cameraQueueCommand(actor, 6, 0);
-        D_800D2DB4 = 0;
+        scriptedCameraActive = 0;
         *(s32 *)(actors + 0x25C) &= ~0x200;
         break;
-    case 14:
+    case CAMERA_CMD_SET_FOCUS_AND_POSITION:
         *(f32 *)(actor + 0x2A4) = arg2[2];
         *(f32 *)(actor + 0x2A8) = arg2[3];
         *(f32 *)(actor + 0x2AC) = arg2[4];
@@ -279,14 +301,14 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
         *(f32 *)(actor + 0x358) = *(f32 *)(actor + 0x2FC);
         func_1512A390(actor);
         break;
-    case 2:
+    case CAMERA_CMD_SET_POSITION:
         *(f32 *)(actor + 0x2F8) = arg2[2];
         *(f32 *)(actor + 0x2FC) = arg2[3];
         *(f32 *)(actor + 0x300) = arg2[4];
         *(f32 *)(actor + 0x358) = *(f32 *)(actor + 0x2FC);
         func_1512A390(actor);
         break;
-    case 3:
+    case CAMERA_CMD_SET_FOCUS:
         *(f32 *)(actor + 0x2A4) = arg2[2];
         *(f32 *)(actor + 0x2A8) = arg2[3];
         *(f32 *)(actor + 0x2AC) = arg2[4];
@@ -316,10 +338,10 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
     case 18:
         func_151254F4(actor, func_15084000(arg2[2] & 0xFFF));
         break;
-    case 19:
+    case CAMERA_CMD_SET_FOCUS_ACTOR:
         cameraSetFocusActor(actor, func_15084000(arg2[2] & 0xFFF));
         break;
-    case 20:
+    case CAMERA_CMD_SET_FOV_OFFSET:
         *(f32 *)(actor + 0x1A4) = (f32)arg2[2] * (1.0f / 65536.0f);
         *(f32 *)(actor + 0x1A8) = (f32)arg2[3] * (1.0f / 65536.0f);
         if (commandWordCount == 5 && arg2[4] != 0) {
@@ -327,15 +349,15 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
             *(f32 *)(actor + 0x1A0) = *(f32 *)(actor + 0x1A8);
         }
         break;
-    case 21: {
-        GameC3E20Pose *pose = (GameC3E20Pose *)D_800DC020;
+    case CAMERA_CMD_SET_POSE: {
+        GameC3E20Pose *pose = (GameC3E20Pose *)cameraPoses;
         pose = &pose[arg2[2] & 0xFFF];
         pose->x = arg2[3];
         pose->y = arg2[4];
         pose->z = arg2[5];
     }
         break;
-    case 22:
+    case CAMERA_CMD_SNAP_TO_TARGET:
         actor[0x23C] = 1;
         break;
     case 23:
@@ -389,7 +411,6 @@ f32 func_150AD900(f32 *, f32 *);
 u8 *findActorBySpawnIndex(s32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern s32 D_800DC020;
 
 s32 func_1509759C(s32 arg0, s32 arg1, s32 *arg2) {
     GameC3E20View *view;
@@ -411,15 +432,15 @@ s32 func_1509759C(s32 arg0, s32 arg1, s32 *arg2) {
         return (s32)(view->value390 * 65536.0f);
     case 30:
         return (s32)(view->value37C * 65536.0f);
-    case 29:
-        return (&D_800D2DC0)[arg2[2] * 0x24];
-    case 32:
-        pose = (GameC3E20Pose *)D_800DC020;
+    case CAMERA_QUERY_MOVE_STATE:
+        return (&cameraMoveCommands)[arg2[2] * 0x24];
+    case CAMERA_QUERY_POSE_DISTANCE:
+        pose = (GameC3E20Pose *)cameraPoses;
         pose = &pose[arg2[2] & 0xFFF];
         dx = view->secondX - pose->x;
         dz = view->secondZ - pose->z;
         return (s32)sqrtf(dx * dx + dz * dz);
-    case 33:
+    case CAMERA_QUERY_ACTOR_SIDE:
         actor = findActorBySpawnIndex(arg2[2] & 0xFFF);
         if (actor == 0) return -1;
         angle = view->angle + 1.5707964f;
@@ -451,7 +472,7 @@ void func_15097798(s32 arg0) {
     f32 direction[5];
 
     view = (GameC3E20View *)(cameras + arg0 * 0x9A0);
-    if (D_800D2DB4 != 0) {
+    if (scriptedCameraActive != 0) {
         func_15048F90(&view->firstX, &view->secondX, direction + 2);
         func_1504917C(direction + 2, direction + 2);
         view->firstX += direction[2] * -2.5f * (f32)D_800D2E30[arg0];

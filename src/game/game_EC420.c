@@ -134,7 +134,7 @@ void func_150A7A48(void *, void *, void *);
 void func_150A7DA0(void *, f32, f32, f32);
 void func_15043F6C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern f32 frameDelta;
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 extern u8 drawBufferIndex;
 extern u8 D_800C35E8, D_800C35EA;
 f32 fabsf(f32);
@@ -166,7 +166,7 @@ void func_150BF21C(Game150BF21CObj *arg0) {
     } else {
         skip = 1;
     }
-    if (D_800BE9B4 != 0) {
+    if (levelJustLoaded != 0) {
         spE4 = arg0->target;
         arg0->pos = spE4;
     }

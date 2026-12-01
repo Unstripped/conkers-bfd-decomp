@@ -21,7 +21,7 @@ typedef struct {
 } ConkerGfx;
 
 extern signed char D_800D9E64;
-extern s8 *D_800B0DE0;
+extern s8 *nodeBufferCursor;
 s32 func_150027F8();
 
 void func_15000AC0(void) {
@@ -56,9 +56,9 @@ typedef struct {
 
 extern s32 D_800D2C28[];
 extern u8 D_800D2C68;
-extern s32 D_800DBE38;
-extern R5BVtxTri *D_800DBE3C;
-extern R5BBoundsXZ *D_800DBE40;
+extern s32 pendingTriangleCount;
+extern R5BVtxTri *collisionTriangles;
+extern R5BBoundsXZ *collisionTriangleBounds;
 extern D2G1BoundsY *D_800DBE44;
 extern u8 D_800DBE63;
 
@@ -82,7 +82,7 @@ void func_15001460(R5BCmd *commands) {
         return;
     }
     commandIndex = 0;
-    triangleCount = D_800DBE38;
+    triangleCount = pendingTriangleCount;
     if (*(s8 *)(commands + commandIndex) != -0x21) {
         do {
             decodedCount = 0;
@@ -153,12 +153,12 @@ void func_15001460(R5BCmd *commands) {
                     }
                 }
                 for (axis = 0; axis < 3; axis++) {
-                    D_800DBE3C[triangleCount].p[axis] = vtx[tri[decodedIndex].v[axis]];
+                    collisionTriangles[triangleCount].p[axis] = vtx[tri[decodedIndex].v[axis]];
                 }
-                D_800DBE40[triangleCount].minX = min[0];
-                D_800DBE40[triangleCount].maxX = max[0];
-                D_800DBE40[triangleCount].minZ = min[2];
-                D_800DBE40[triangleCount].maxZ = max[2];
+                collisionTriangleBounds[triangleCount].minX = min[0];
+                collisionTriangleBounds[triangleCount].maxX = max[0];
+                collisionTriangleBounds[triangleCount].minZ = min[2];
+                collisionTriangleBounds[triangleCount].maxZ = max[2];
                 D_800DBE44[triangleCount].min = min[1];
                 D_800DBE44[triangleCount].max = max[1];
                 triangleCount++;
@@ -166,11 +166,11 @@ void func_15001460(R5BCmd *commands) {
             commandIndex++;
         } while (*(s8 *)(commands + commandIndex) != -0x21);
     }
-    D_800DBE38 = triangleCount;
+    pendingTriangleCount = triangleCount;
 }
-extern s32 D_800B0DE4;
+extern s32 totalTriangleCount;
 extern s32 currentLevel;
-extern s32 D_800DBE18[];
+extern s32 slotTriangleCount[];
 extern s32 D_800DBE1C[3];
 extern s32 D_800DBE20;
 extern s32 D_800DBE24;
@@ -185,9 +185,9 @@ void func_15001970(void) {
     s32 size;
     s32 base;
 
-    D_800B0DE4 = 0;
+    totalTriangleCount = 0;
     D_800DBE63 = 0;
-    D_800DBE18[0] = 0;
+    slotTriangleCount[0] = 0;
     D_800DBE1C[0] = 0;
     D_800DBE20 = 0;
     size = D_80091C04[currentLevel];
@@ -199,9 +199,9 @@ void func_15001970(void) {
     D_800B0DC4 = buffer;
 }
 extern s32 D_80000308;
-extern s32 D_800B0DCC;
+extern s32 nodeCount;
 extern s32 D_800B0DD0;
-extern s32 D_800B0DDC;
+extern s32 nodeBuffer;
 extern s16 D_800DBE30;
 extern s16 D_800DBE32;
 extern s16 D_800DBE34;
@@ -230,9 +230,9 @@ void func_15001A08(void) {
     if (romWord != 0x98CCE31A) {
         size *= 2;
     }
-    D_800B0DDC = func_10003C40(size, 1, 0, 0);
-    D_800B0DE0 = (s8 *)D_800B0DDC;
-    D_800B0DCC = 0;
+    nodeBuffer = func_10003C40(size, 1, 0, 0);
+    nodeBufferCursor = (s8 *)nodeBuffer;
+    nodeCount = 0;
     D_800B0DD0 = 0;
     D_800DBE30 = 0;
     D_800DBE32 = 0;
@@ -242,38 +242,37 @@ void func_15001A08(void) {
 
 void D_15001B08(void) {
 }
-extern s32 D_800B0DCC;
 
 s16 *func_15001B10(void) {
     s16 *node;
 
-    D_800B0DE0 = (s8 *)(((s32)D_800B0DE0 + 3) & ~3);
-    node = (s16 *)D_800B0DE0;
-    D_800B0DCC += 1;
+    nodeBufferCursor = (s8 *)(((s32)nodeBufferCursor + 3) & ~3);
+    node = (s16 *)nodeBufferCursor;
+    nodeCount += 1;
     *(s16 *)((u8 *)node + 0xC) = 0;
     *(s16 *)((u8 *)node + 4) = 0;
-    D_800B0DE0 += 0xE;
+    nodeBufferCursor += 0xE;
     return node;
 }
 void func_15001B5C(u8 value) {
-    *D_800B0DE0 = value;
-    D_800B0DE0 += 1;
+    *nodeBufferCursor = value;
+    nodeBufferCursor += 1;
 }
 void func_15001B8C(u16 word) {
     s32 value;
     u16 low;
 
     value = word & 0xFFFF;
-    *D_800B0DE0 = value >> 8;
+    *nodeBufferCursor = value >> 8;
     low = value;
-    *(D_800B0DE0 + 1) = low;
-    D_800B0DE0 += 2;
+    *(nodeBufferCursor + 1) = low;
+    nodeBufferCursor += 2;
 }
 void func_1510F800();
 void *func_15001DE0(s32, s32, s32, s32, s32, s16 *);
 void func_15002560(void *, void *);
 void func_10004074(s32);
-extern s32 D_800DBE4C;
+extern s32 lastSlotTriangleCount;
 extern void *D_800DBE08[];
 extern s32 D_800B0DD4;
 extern s16 D_800B0DD8;
@@ -288,16 +287,16 @@ void func_15001BC8(s32 index, s16 *outNodeCount, s16 *outLeafCount) {
     func_1510F800(index);
     D_800B0DD8 = 0xA;
     D_800B0DD4 = 0x200;
-    list = (s16 *)func_10003C40((D_800DBE4C + 1) << 1, 1, 0, 0);
+    list = (s16 *)func_10003C40((lastSlotTriangleCount + 1) << 1, 1, 0, 0);
     i = 0;
-    list[0] = (s16)D_800DBE4C;
-    if (D_800DBE4C > 0) {
+    list[0] = (s16)lastSlotTriangleCount;
+    if (lastSlotTriangleCount > 0) {
         cursor = list;
         do {
             cursor[1] = (s16)i;
             i += 1;
             cursor += 1;
-        } while (i < D_800DBE4C);
+        } while (i < lastSlotTriangleCount);
     }
     sp20 = list; // FAKE: sp20 is a pointer copy of list freed after the build; freeing list directly gives fdiff 1
     root = func_15001DE0(0, 0, 0x8000, 0x8000, 0, list);
@@ -305,7 +304,7 @@ void func_15001BC8(s32 index, s16 *outNodeCount, s16 *outLeafCount) {
     func_15002560(root, 0);
     func_10004074((s32)sp20);
     if (outNodeCount != 0) {
-        *outNodeCount = (s16)D_800B0DCC;
+        *outNodeCount = (s16)nodeCount;
     }
     if (outLeafCount != 0) {
         *outLeafCount = (s16)D_800B0DD0;
@@ -330,16 +329,16 @@ void func_15001CEC(s32 index) {
     root[4] = 0;
     root[5] = 0;
     root[6] = 0;
-    list = (s16 *)func_10003C40((D_800DBE4C + 1) << 1, 1, 0, 0);
+    list = (s16 *)func_10003C40((lastSlotTriangleCount + 1) << 1, 1, 0, 0);
     i = 0;
-    list[0] = (s16)D_800DBE4C;
-    if (D_800DBE4C > 0) {
+    list[0] = (s16)lastSlotTriangleCount;
+    if (lastSlotTriangleCount > 0) {
         cursor = list;
         do {
             cursor[1] = (s16)i;
             i += 1;
             cursor += 1;
-        } while (i < D_800DBE4C);
+        } while (i < lastSlotTriangleCount);
     }
     func_15002008(-0x8000, 0x8000, -0x8000, 0x8000, list);
     func_10004074((s32)list);
@@ -422,7 +421,7 @@ void func_15002008(s32 left, s32 right, s32 top, s32 bottom, s16 *list) {
     func_150492CC((f32)(right - left), 32000.0f, (f32)(bottom - top));
     for (i = 1; i <= count; i++) {
         index = (u16)list[i];
-        src = D_800DBE3C[index].p;
+        src = collisionTriangles[index].p;
         for (j = 0; j < 3; j++) {
             if ((u32)src[j] > 0x80000000U) {
                 tri[j].x = src[j][0] - (left + right) / 2;
@@ -490,7 +489,7 @@ s32 func_15002248(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
         do {
             index = (u16)*cursor;
             position = (f32 *)triangle.words;
-            source = (s16 **)((u8 *)D_800DBE3C + index * 12);
+            source = (s16 **)((u8 *)collisionTriangles + index * 12);
             do {
                 point = *source;
                 if ((u32)point >= 0x80000001U) {
@@ -588,23 +587,19 @@ void func_150025FC(void) {
     func_150183D0(D_800DBE28, sp20, sp1C, temp_a3);
     func_10004074(temp_a3);
 }
-extern s32 D_800DBE38;
-extern s32 D_800B0DE4;
-extern s32 D_800DBE18[];
 extern s32 D_800DBE1C[3];
-extern s32 D_800DBE4C;
 
 void func_150026C4(s32 slot) {
-    D_800DBE38 = 0;
+    pendingTriangleCount = 0;
     func_1510F800(slot);
 }
 void func_150026E8(s32 slot) {
-    D_800DBE18[slot] = D_800DBE38;
-    D_800DBE4C = D_800DBE38;
-    D_800B0DE4 += D_800DBE38;
+    slotTriangleCount[slot] = pendingTriangleCount;
+    lastSlotTriangleCount = pendingTriangleCount;
+    totalTriangleCount += pendingTriangleCount;
 }
 void func_15002724(s32 commands) {
-    D_800DBE38 += func_150027F8(commands);
+    pendingTriangleCount += func_150027F8(commands);
 }
 extern s32 D_800DBDD8[];
 extern s32 D_800DBDE8[];
@@ -614,13 +609,13 @@ extern s32 D_800DBE50;
 void func_15002754(void) {
     D_800B0DC0[0] = (D_800B0DC0[0] + 3) & ~3;
     D_800DBDD8[D_800DBE50] = D_800B0DC0[0];
-    D_800B0DC0[0] += D_800DBE38 * 12;
+    D_800B0DC0[0] += pendingTriangleCount * 12;
     D_800DBDE8[D_800DBE50] = D_800B0DC0[0];
-    D_800B0DC0[0] += D_800DBE38 * 8;
+    D_800B0DC0[0] += pendingTriangleCount * 8;
     D_800DBDF8[D_800DBE50] = D_800B0DC0[0];
-    D_800B0DC0[0] += D_800DBE38 * 4;
+    D_800B0DC0[0] += pendingTriangleCount * 4;
     func_1510F800(D_800DBE50);
-    D_800DBE38 = 0;
+    pendingTriangleCount = 0;
 }
 s32 func_150027F8(ConkerGfx *commands) {
     s32 index;
@@ -651,7 +646,7 @@ s32 func_15002878(void) {
     s32 maximum;
     s32 i;
 
-    maximum = D_800DBE18[0];
+    maximum = slotTriangleCount[0];
     i = 0;
     do {
         value = D_800DBE1C[i];

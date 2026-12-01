@@ -846,7 +846,7 @@ typedef struct Game64120ControllerView {
 extern u16 *D_80084380[];
 extern u8 D_80097E7C[];
 extern u8 D_80098050[];
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 
 void func_15039CC8(Game64120ControllerView *object) {
     Game64120InitBlock *block;
@@ -860,7 +860,7 @@ void func_15039CC8(Game64120ControllerView *object) {
     if (block != 0) {
         type = object->type;
         if (((type == 0x53) && (object->animation == 0x15)) ||
-            (D_800BE9B4 != 0)) {
+            (levelJustLoaded != 0)) {
             for (index = 0; index < 3; index++) {
                 block->field30[index] = 0x28;
                 block->field33[index] = 0;

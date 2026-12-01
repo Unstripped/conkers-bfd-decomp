@@ -183,7 +183,7 @@ typedef struct Game13D350Command {
 
 Game13D350Command *func_15110544(Game13D350Command *, s32, s32, s32, s32, s32, s32, u8);
 extern s32 maxPlayerIndex;
-extern u8 D_800DBEA8[];
+extern u8 viewClearColor[];
 
 Game13D350Command *func_151103C8(Game13D350Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Game13D350Record *record = (Game13D350Record *)((u8 *)renderViews + renderPlayerIndex * 0x180);
@@ -193,7 +193,7 @@ Game13D350Command *func_151103C8(Game13D350Command *arg0, s32 arg1, s32 arg2, s3
                          (s32)*(f32 *)((u8 *)record + 0x24),
                          (s32)(*(f32 *)((u8 *)record + 0x30) - 1.0f),
                          (s32)*(f32 *)((u8 *)record + 0x28),
-                         D_800DBEA8[0], D_800DBEA8[1], D_800DBEA8[2]);
+                         viewClearColor[0], viewClearColor[1], viewClearColor[2]);
     if (maxPlayerIndex != 0 && renderPlayerIndex == 0) {
         { Game13D350Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
         arg0 = func_1501A490(arg0, 0xFF, 0, 0, 0, 0);
@@ -219,7 +219,6 @@ Game13D350Command *func_15110544(Game13D350Command *arg0, s32 arg1, s32 arg2, s3
     return func_1501A6CC(arg0, arg1, arg2, arg3, arg4);
 }
 extern s32 currentLevel;
-extern u8 D_800DBEA8[];
 
 s32 func_15110600(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *temp_v0;
@@ -227,7 +226,7 @@ s32 func_15110600(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if ((currentLevel == 0x1B) || (currentLevel == 0x1E) ||
         ((currentLevel == 0x31) &&
          (*(u8 *)((u8 *)*(void **)((u8 *)cameras + 0x3D4) + 0x78) == 3))) {
-        temp_v0 = D_800DBEA8;
+        temp_v0 = viewClearColor;
         arg0 = (s32)func_15110544((void *)arg0, 2, 0, framebufferWidth - 2,
                                    framebufferHeight, temp_v0[0], temp_v0[1], temp_v0[2]);
     }

@@ -53,9 +53,9 @@ s32 func_10023440(Game48FD0Queue *, void **, s32);
 void func_10024C84(Game48FD0Pad *);
 void func_1501C57C(void);
 void func_151DD8C0(void);
-extern Game48FD0Queue D_800BE900;
+extern Game48FD0Queue siMesgQueue;
 extern void *D_800BE990;
-extern u8 D_80084060[4];
+extern u8 playerControllerChannel[4];
 extern s8 humanPlayerCount;
 extern u16 D_800BE700[4];
 extern u16 D_800BE708[4];
@@ -94,7 +94,7 @@ s32 func_1501BBB8(void) {
         *history++ = input->button;
         input++;
     } while (input < D_800BE748 + 4);
-    func_10023440(&D_800BE900, &D_800BE990, 1);
+    func_10023440(&siMesgQueue, &D_800BE990, 1);
     func_10024C84(pads);
     func_1501C57C();
     D_80084064 = 1;
@@ -113,7 +113,7 @@ s32 func_1501BBB8(void) {
         playerCount = humanPlayerCount;
     }
     for (channel = 0; channel != 4; channel++) {
-        physical = D_80084060[channel];
+        physical = playerControllerChannel[channel];
         if (physical < 4 && channel < playerCount) {
             buttons = pads[physical].button;
             D_800BE748[channel].stickX = pads[physical].stickX;
@@ -216,31 +216,31 @@ void func_1501C010(u8 arg0, u8 arg1) {
     }
     func_1501C0F0(arg0, first, second);
 }
-extern u8 D_800BE93C[4];
-extern u8 D_800BE944[4];
-extern f32 D_800BE950[4];
-extern f32 D_800BE960[4];
-extern f32 D_800BE970[4];
-extern f32 D_800BE980[4];
+extern u8 rumbleRequested[4];
+extern u8 rumblePakReady[4];
+extern f32 rumbleClock[4];
+extern f32 rumbleOnTime[4];
+extern f32 rumbleOffTime[4];
+extern f32 rumblePeriod[4];
 
 void func_1501C0F0(u8 arg0, f32 arg1, f32 arg2) {
     u8 temp_v0;
 
-    temp_v0 = D_80084060[arg0];
-    if ((temp_v0 < 4) && (D_800BE944[temp_v0] != 0)) {
-        D_800BE93C[temp_v0] = 1;
-        D_800BE950[temp_v0] = 0.0f;
-        D_800BE960[temp_v0] = arg1;
-        D_800BE970[temp_v0] = arg2;
-        D_800BE980[temp_v0] = arg1 + arg2;
+    temp_v0 = playerControllerChannel[arg0];
+    if ((temp_v0 < 4) && (rumblePakReady[temp_v0] != 0)) {
+        rumbleRequested[temp_v0] = 1;
+        rumbleClock[temp_v0] = 0.0f;
+        rumbleOnTime[temp_v0] = arg1;
+        rumbleOffTime[temp_v0] = arg2;
+        rumblePeriod[temp_v0] = arg1 + arg2;
     }
 }
 
 void func_1501C17C(u8 arg0) {
-    u8 temp_v0 = D_80084060[arg0];
+    u8 temp_v0 = playerControllerChannel[arg0];
 
     if ((s32)temp_v0 < 4) {
-        D_800BE93C[temp_v0] = 0;
+        rumbleRequested[temp_v0] = 0;
     }
 }
 typedef struct Game48FD0Pak {
@@ -263,10 +263,10 @@ typedef struct Game48FD0Pak {
 s32 func_100057E0(Game48FD0Queue *, Game48FD0Pak *, s32);
 s32 func_10005570(Game48FD0Pak *);
 s32 func_100056A0(Game48FD0Pak *);
-extern Game48FD0Pak D_800BE760[4];
+extern Game48FD0Pak rumblePaks[4];
 extern u8 D_800BE938;
-extern u8 D_800BE940[4];
-extern u8 D_800BE948[4];
+extern u8 rumbleRequestedPrevious[4];
+extern u8 rumbleMotorRunning[4];
 extern f32 frameDelta;
 extern u8 gamePaused;
 extern u8 pauseRequested;
@@ -280,57 +280,57 @@ void func_1501C1B0(void) {
 
     for (channel = 0; channel < 4; channel++) {
         if (D_800BE938 != 0) {
-            if (func_100057E0(&D_800BE900, &D_800BE760[channel], channel) == 0) {
-                if (D_800BE944[channel] == 0) {
-                    D_800BE944[channel] = 1;
-                    D_800BE93C[channel] = 0;
-                    D_800BE940[channel] = 0;
-                    D_800BE948[channel] = 0;
-                    D_800BE950[channel] = 0.0f;
-                    D_800BE960[channel] = 1.0f;
-                    D_800BE970[channel] = 1.0f;
-                    D_800BE980[channel] = 2.0f;
-                    func_10005570(&D_800BE760[channel]);
+            if (func_100057E0(&siMesgQueue, &rumblePaks[channel], channel) == 0) {
+                if (rumblePakReady[channel] == 0) {
+                    rumblePakReady[channel] = 1;
+                    rumbleRequested[channel] = 0;
+                    rumbleRequestedPrevious[channel] = 0;
+                    rumbleMotorRunning[channel] = 0;
+                    rumbleClock[channel] = 0.0f;
+                    rumbleOnTime[channel] = 1.0f;
+                    rumbleOffTime[channel] = 1.0f;
+                    rumblePeriod[channel] = 2.0f;
+                    func_10005570(&rumblePaks[channel]);
                 }
             } else {
-                D_800BE944[channel] = 0;
+                rumblePakReady[channel] = 0;
             }
         }
-        if (D_800BE944[channel] != 0) {
+        if (rumblePakReady[channel] != 0) {
             if (D_800BEAC3 != 0 || D_800E0A00 != 0) {
-                func_100057E0(&D_800BE900, &D_800BE760[channel], channel);
-                func_10005570(&D_800BE760[channel]);
-                D_800BE948[channel] = 0;
-                D_800BE93C[channel] = 0;
+                func_100057E0(&siMesgQueue, &rumblePaks[channel], channel);
+                func_10005570(&rumblePaks[channel]);
+                rumbleMotorRunning[channel] = 0;
+                rumbleRequested[channel] = 0;
             }
             if (pauseRequested == 0 && gamePaused == 0 && D_800BEAC2 == 0 &&
                 D_800BEAC3 == 0 && D_800E0A00 == 0) {
-                switch (D_800BE93C[channel]) {
+                switch (rumbleRequested[channel]) {
                 case 0:
-                    if (D_800BE940[channel] == 1) {
-                        func_100057E0(&D_800BE900, &D_800BE760[channel], channel);
-                        func_10005570(&D_800BE760[channel]);
-                        D_800BE948[channel] = 0;
+                    if (rumbleRequestedPrevious[channel] == 1) {
+                        func_100057E0(&siMesgQueue, &rumblePaks[channel], channel);
+                        func_10005570(&rumblePaks[channel]);
+                        rumbleMotorRunning[channel] = 0;
                     }
                     break;
                 case 1:
-                    D_800BE950[channel] += frameDelta;
-                    while (D_800BE980[channel] < D_800BE950[channel]) {
-                        D_800BE950[channel] -= D_800BE980[channel];
+                    rumbleClock[channel] += frameDelta;
+                    while (rumblePeriod[channel] < rumbleClock[channel]) {
+                        rumbleClock[channel] -= rumblePeriod[channel];
                     }
-                    enabled = (D_800BE960[channel] <= D_800BE950[channel]) ? 0 : 1;
+                    enabled = (rumbleOnTime[channel] <= rumbleClock[channel]) ? 0 : 1;
                     if (enabled != 0) {
-                        if (D_800BE948[channel] == 0) {
-                            func_100056A0(&D_800BE760[channel]);
+                        if (rumbleMotorRunning[channel] == 0) {
+                            func_100056A0(&rumblePaks[channel]);
                         }
-                    } else if (D_800BE948[channel] == 1) {
-                        func_10005570(&D_800BE760[channel]);
+                    } else if (rumbleMotorRunning[channel] == 1) {
+                        func_10005570(&rumblePaks[channel]);
                     }
-                    D_800BE948[channel] = enabled;
+                    rumbleMotorRunning[channel] = enabled;
                     break;
                 }
             }
-            D_800BE940[channel] = D_800BE93C[channel];
+            rumbleRequestedPrevious[channel] = rumbleRequested[channel];
         }
     }
     D_800BE938 = 0;
@@ -359,9 +359,9 @@ void func_15007360(void);
 void func_15007440(void);
 void func_15007558(void);
 u8 func_151DD460(void *);
-extern s8 D_80082BB4;
+extern s8 saveRequest;
 extern u8 D_80084068;
-extern s8 D_800BE3EC;
+extern s8 saveRequestArg;
 extern s32 D_800BE3F0;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1501C57C CURRENT (2320) */
@@ -371,13 +371,13 @@ void func_1501C57C(void) {
     u8 status;
 
     func_151DCFD8(0);
-    action = D_80082BB4;
+    action = saveRequest;
     if (action != 0) {
         status = D_80084068;
         if (status != 2) {
-            D_80084068 = func_151DD460(&D_800BE900);
+            D_80084068 = func_151DD460(&siMesgQueue);
             status = *(volatile u8 *)&D_80084068;
-            action = D_80082BB4;
+            action = saveRequest;
         }
         if (status != 2) {
             switch (action) {
@@ -400,18 +400,18 @@ void func_1501C57C(void) {
             } else if (action == 4) {
                 func_15007168();
             }
-            D_80082BB4 = 0;
+            saveRequest = 0;
             return;
         }
         switch (action) {
         case 1:
-            func_15006590(D_800BE3EC);
+            func_15006590(saveRequestArg);
             break;
         case 2:
-            func_15006BEC(D_800BE3EC);
+            func_15006BEC(saveRequestArg);
             break;
         case 3:
-            func_1500707C(D_800BE3EC);
+            func_1500707C(saveRequestArg);
             break;
         case 4:
             func_1500727C();
@@ -426,7 +426,7 @@ void func_1501C57C(void) {
             func_15007558();
             break;
         }
-        D_80082BB4 = 0;
+        saveRequest = 0;
         if (D_800BE3F0 != 0) {
             func_10004074(D_800BE3F0 - 8);
             D_800BE3F0 = 0;

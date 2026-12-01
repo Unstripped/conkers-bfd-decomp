@@ -301,11 +301,11 @@ typedef struct Game1C1150ActorState {
 
 void func_15104170(s32, s32, s32);
 extern s8 humanPlayerCount;
-extern s32 D_800E9D00;
+extern s32 unlockFlags;
 
 void func_151949F4(s32 arg0, Game1C1150ActorState *arg1, s32 arg2) {
     if ((humanPlayerCount == 1) && (arg1->field_127 == 0) &&
-        (D_800E9D00 & 8) && (arg1->timer_state->timer == 0)) {
+        (unlockFlags & 8) && (arg1->timer_state->timer == 0)) {
         func_15104170(arg0, (s32)arg1, arg2);
         arg1->timer_state->timer = 0x4B0;
     }

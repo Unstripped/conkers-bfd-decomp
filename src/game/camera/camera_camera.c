@@ -28,7 +28,7 @@ extern f32 D_800A34D0;
 extern s32 D_800BEA08;
 extern u8 gamePaused;
 extern u8 D_800C35EA;
-extern s32 D_800D2DB4;
+extern s32 scriptedCameraActive;
 extern struct108 *cameras;
 
 void func_15122AE0(void) {
@@ -40,7 +40,7 @@ void func_15122AE0(void) {
         camera = cameras + i;
         if (func_150859AC((s16)i, 0) != 0 || i == 0) {
             camera->smoothingStep = scale;
-            if (gamePaused == 0 || D_800C35EA != 0 || D_800D2DB4 != 0) {
+            if (gamePaused == 0 || D_800C35EA != 0 || scriptedCameraActive != 0) {
                 func_151239CC(camera, 5);
                 func_15122C5C(camera);
             } else {
@@ -99,10 +99,10 @@ void func_15122C5C(struct108 *camera) {
     Vec3f *position;
 
     if (camera->snapToTarget) {
-        *(Vec3f *)&camera->unk2E0 = *(Vec3f *)&camera->unk2BC;
+        *(Vec3f *)&camera->unk2E0 = *(Vec3f *)&camera->lookAtX;
         *(Vec3f *)&camera->unk2EC = *(Vec3f *)&camera->x_position;
     }
-    eye = (Vec3f *)&camera->unk2BC;
+    eye = (Vec3f *)&camera->lookAtX;
     position = (Vec3f *)&camera->x_position;
     if (camera->playerData != NULL && camera->unk73C != 3 && (camera->unk2C != 0x100 || camera->unk73C != 0)) {
         camera->mode = camera->playerData->playerMode;
@@ -121,21 +121,21 @@ void func_15122C5C(struct108 *camera) {
     camera->unk358 = camera->unk35C;
     *(Vec3f *)&camera->unk2C8 = *eye;
     if (camera->snapToTarget) {
-        camera->unk19C = camera->unk1A4;
-        camera->unk1A0 = camera->unk1A8;
+        camera->fovOffsetX = camera->fovOffsetTargetX;
+        camera->fovOffsetY = camera->fovOffsetTargetY;
     } else {
-        x = camera->unk19C;
-        y = camera->unk1A0;
+        x = camera->fovOffsetX;
+        y = camera->fovOffsetY;
         blend = D_800A34D4;
-        camera->unk19C += (camera->unk1A4 - x) * blend;
-        camera->unk1A0 += (camera->unk1A8 - y) * blend;
+        camera->fovOffsetX += (camera->fovOffsetTargetX - x) * blend;
+        camera->fovOffsetY += (camera->fovOffsetTargetY - y) * blend;
     }
     if (camera->unk2C & 0x100) {
         heightOffset = 16.0f;
     } else {
         heightOffset = 0.0f;
     }
-    func_1510B128(camera->playerIndex, camera->unk19C, camera->unk1A0,
+    func_1510B128(camera->playerIndex, camera->fovOffsetX, camera->fovOffsetY,
                   renderViews[camera->playerIndex].field84, heightOffset);
     func_15097798(camera->playerIndex);
     func_15125A6C(camera);
@@ -835,8 +835,8 @@ void func_151247C0(void *arg0) {
             camera->unk2A4 += offset_x;
             *(f32 *)((u8 *)camera + 0x2AC) += offset_z;
         }
-        camera->unk2BC = camera->unk2A4;
-        camera->unk2C4 = *(f32 *)((u8 *)camera + 0x2AC);
+        camera->lookAtX = camera->unk2A4;
+        camera->lookAtZ = *(f32 *)((u8 *)camera + 0x2AC);
         func_15125594(camera);
     }
 }
@@ -998,7 +998,7 @@ void func_15124C38(struct108 *camera, f32 *arg1) {
                 return;
             }
             if (*((u8 *)camera + 0x23C) != 0) {
-                camera->unk2C0 = target;
+                camera->lookAtY = target;
                 *(f32 *)((u8 *)camera + 0x2A0) = 0.0f;
                 return;
             }
@@ -2273,10 +2273,10 @@ void func_15127EB8(struct108 *arg0)
   func_151239CC(arg0, 1);
   arg0->playerData->aimMode = 0;
   func_151C9ED4(arg0);
-  arg0->unk19C = 0.0f;
-  arg0->unk1A0 = 0.0f;
-  arg0->unk1A4 = 0.0f;
-  arg0->unk1A8 = 0.0f;
+  arg0->fovOffsetX = 0.0f;
+  arg0->fovOffsetY = 0.0f;
+  arg0->fovOffsetTargetX = 0.0f;
+  arg0->fovOffsetTargetY = 0.0f;
   func_1510B32C(arg0->playerIndex, 0.0f, 0.0f, 1.0f);
   renderViews[arg0->playerIndex].field84 = 1.0f;
   func_150627D4(arg0->targetActor);

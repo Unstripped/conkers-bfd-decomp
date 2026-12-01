@@ -39,10 +39,10 @@ typedef struct Game1AFC80Actor {
     u8 unknown86[0x2A6];
 } Game1AFC80Actor;
 
-extern s8 D_800DDE50;
-extern u8 D_800DDE54[];
+extern s8 waveBankCount;
+extern u8 waveBankPreset[];
 extern Game362B0Sample *waveSamples[];
-extern Game362B0Preset D_8008D050[];
+extern Game362B0Preset wavePresets[];
 extern Game1AFC80Actor actors[];
 extern s32 frameTicks;
 s32 func_15182FDC(void *, s32, s32);
@@ -64,11 +64,11 @@ void func_151827D0(void) {
     f32 force;
     f32 damping;
 
-    for (bank = 0; bank < (u8)D_800DDE50; bank++) {
+    for (bank = 0; bank < (u8)waveBankCount; bank++) {
         lastActor = 0;
         moving = 0;
-        force = D_8008D050[D_800DDE54[bank]].force00;
-        damping = D_8008D050[D_800DDE54[bank]].damping04;
+        force = wavePresets[waveBankPreset[bank]].force00;
+        damping = wavePresets[waveBankPreset[bank]].damping04;
         for (sample = 1; sample < 39; sample++) {
             contributions[sample] = 0;
             for (actorIndex = 0; actorIndex < 4; actorIndex++) {
@@ -105,11 +105,11 @@ void func_151827D0(void) {
                 }
             }
             if (lastActor == 0) {
-                D_8008D050[D_800DDE54[bank]].state17 = 0;
+                wavePresets[waveBankPreset[bank]].state17 = 0;
             }
-            if (moving != 0 && D_8008D050[D_800DDE54[bank]].state17 == 0) {
-                D_8008D050[D_800DDE54[bank]].state17 = (randomU32() & 0x3F) + 180;
-                if (D_800DDE54[bank] == 2 || D_800DDE54[bank] == 3) {
+            if (moving != 0 && wavePresets[waveBankPreset[bank]].state17 == 0) {
+                wavePresets[waveBankPreset[bank]].state17 = (randomU32() & 0x3F) + 180;
+                if (waveBankPreset[bank] == 2 || waveBankPreset[bank] == 3) {
                     func_10010F88((randomU32() & 8) + 0x507, 0x5DC0U, 0, 0, 0,
                                   actors[lastActor - 1].x14, actors[lastActor - 1].y18, actors[lastActor - 1].z1C, 300, 800);
                 } else {
@@ -117,9 +117,9 @@ void func_151827D0(void) {
                                   actors[lastActor - 1].x14, actors[lastActor - 1].y18, actors[lastActor - 1].z1C, 300, 800);
                 }
             } else if (moving == 0) {
-                if (D_8008D050[D_800DDE54[bank]].state17 != 0) {
-                    if (D_8008D050[D_800DDE54[bank]].state17 != 0) {
-                        D_8008D050[D_800DDE54[bank]].state17 -= frameTicks;
+                if (wavePresets[waveBankPreset[bank]].state17 != 0) {
+                    if (wavePresets[waveBankPreset[bank]].state17 != 0) {
+                        wavePresets[waveBankPreset[bank]].state17 -= frameTicks;
                     }
                 }
             }
@@ -149,7 +149,7 @@ void func_15182C5C(u8 *object) {
     Game362B0Sample *table;
 
     index = *(s32 *)(object + 0x3C);
-    bank = D_800DDE54 + index;
+    bank = waveBankPreset + index;
     destination = *(u8 **)(object + drawBufferIndex * 4 + 0x20);
     func_150A8050(matrix, 0.0f,
                  (f32)-*(s16 *)(D_8008D060 + *bank * 0x18), 0.0f);
@@ -188,7 +188,7 @@ void func_15182C5C(u8 *object) {
 f32 func_15182F58(s32 arg0, s32 arg1) {
     f32 var_fv1;
 
-    var_fv1 = D_8008D050[D_800DDE54[arg1]].scale08 * (f32)(arg0 * 0x28);
+    var_fv1 = wavePresets[waveBankPreset[arg1]].scale08 * (f32)(arg0 * 0x28);
     if (var_fv1 < 0.0f) {
         var_fv1 = 0.0f;
     } else if (var_fv1 > 39.0f) {
@@ -224,11 +224,11 @@ s32 func_15182FDC(void *arg0, s32 arg1, s32 arg2) {
     s32 sample;
     s32 contribution;
 
-    bank = &D_800DDE54[arg2];
+    bank = &waveBankPreset[arg2];
     if (*(f32 *)((u8 *)arg0 + 0x28) > 3.0f) {
         return 0;
     }
-    preset = &D_8008D050[*bank];
+    preset = &wavePresets[*bank];
     placement = (Game1AFC80Placement *)(placedObjects +
                  ((s16 *)preset->unknown0C)[3] * 0xA0);
     originX = (f32)placement->x;
@@ -244,7 +244,7 @@ s32 func_15182FDC(void *arg0, s32 arg1, s32 arg2) {
     matrixTransformPoint(matrix, deltaX, 0.0f, deltaZ, &localX, &localY, &localZ);
     mappedZ = localZ;
     if (mappedZ > 0.0f ||
-        (preset = &D_8008D050[*bank], mappedX = localX, mappedZ < (f32)((s16 *)preset->unknown0C)[0]) ||
+        (preset = &wavePresets[*bank], mappedX = localX, mappedZ < (f32)((s16 *)preset->unknown0C)[0]) ||
         mappedX < 0.0f || (f32)((s16 *)preset->unknown0C)[1] < mappedX) {
         return 0;
     }

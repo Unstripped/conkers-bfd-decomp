@@ -11,6 +11,23 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
+enum ParticleColorMode {
+    PARTICLE_COLOR_BLACK_SCALED_ALPHA = 1,
+    PARTICLE_COLOR_PRIMARY_SCALED_ALPHA = 2,
+    PARTICLE_COLOR_SECONDARY_SCALED_ALPHA = 3,
+    PARTICLE_COLOR_BLACK_SECONDARY_ALPHA = 5,
+    PARTICLE_COLOR_PRIMARY_SECONDARY_ALPHA = 7,
+    PARTICLE_COLOR_PRIMARY_NO_ALPHA = 8
+};
+
+enum ParticleAlternateColorMode {
+    PARTICLE_ALT_INTENSITY_NO_ALPHA = 2,
+    PARTICLE_ALT_PRIMARY_NO_ALPHA = 3,
+    PARTICLE_ALT_INTENSITY_SECONDARY_ALPHA = 7,
+    PARTICLE_ALT_BLACK_SECONDARY_ALPHA = 8,
+    PARTICLE_ALT_PRIMARY_SECONDARY_ALPHA = 9
+};
+
 typedef struct Game15D730Spawn {
     s32 flags;
     s32 resource;
@@ -217,17 +234,17 @@ void func_151303EC(Game15D730Particle *particle) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_15D730/func_15130A9C.s")
 void func_1513137C(s16 *red, s16 *green, s16 *blue, s16 *alpha, Game15D730Particle *particle) {
     switch (particle->spawn.colorMode) {
-    case 1:
+    case PARTICLE_COLOR_BLACK_SCALED_ALPHA:
         *red = *green = *blue = 0;
         *alpha = (particle->spawn.primaryA * particle->spawn.secondaryA) >> 8;
         return;
-    case 2:
+    case PARTICLE_COLOR_PRIMARY_SCALED_ALPHA:
         *red = particle->spawn.primaryR;
         *green = particle->spawn.primaryG;
         *blue = particle->spawn.primaryB;
         *alpha = (particle->spawn.primaryA * particle->spawn.secondaryA) >> 8;
         return;
-    case 3:
+    case PARTICLE_COLOR_SECONDARY_SCALED_ALPHA:
         *red = particle->spawn.secondaryR;
         *green = particle->spawn.secondaryG;
         *blue = particle->spawn.secondaryB;
@@ -237,17 +254,17 @@ void func_1513137C(s16 *red, s16 *green, s16 *blue, s16 *alpha, Game15D730Partic
     case 6:
         *red = *green = *blue = *alpha = 0;
         return;
-    case 5:
+    case PARTICLE_COLOR_BLACK_SECONDARY_ALPHA:
         *red = *green = *blue = 0;
         *alpha = particle->spawn.secondaryA;
         return;
-    case 7:
+    case PARTICLE_COLOR_PRIMARY_SECONDARY_ALPHA:
         *red = particle->spawn.primaryR;
         *green = particle->spawn.primaryG;
         *blue = particle->spawn.primaryB;
         *alpha = particle->spawn.secondaryA;
         return;
-    case 8:
+    case PARTICLE_COLOR_PRIMARY_NO_ALPHA:
         *red = particle->spawn.primaryR;
         *green = particle->spawn.primaryG;
         *blue = particle->spawn.primaryB;
@@ -268,15 +285,15 @@ void func_15131514(s16 *red, s16 *green, s16 *blue, s16 *alpha, Game15D730Partic
         *red = *green = *blue = 0;
         *alpha = 0;
         return;
-    case 2:
+    case PARTICLE_ALT_INTENSITY_NO_ALPHA:
         *red = *green = *blue = particle->spawn.intensity;
         *alpha = 0;
         return;
-    case 8:
+    case PARTICLE_ALT_BLACK_SECONDARY_ALPHA:
         *red = *green = *blue = 0;
         *alpha = particle->spawn.secondaryA;
         return;
-    case 3:
+    case PARTICLE_ALT_PRIMARY_NO_ALPHA:
         *red = particle->spawn.primaryR;
         *green = particle->spawn.primaryG;
         *blue = particle->spawn.primaryB;
@@ -289,11 +306,11 @@ void func_15131514(s16 *red, s16 *green, s16 *blue, s16 *alpha, Game15D730Partic
         *blue = particle->spawn.secondaryB;
         *alpha = particle->spawn.secondaryA;
         return;
-    case 7:
+    case PARTICLE_ALT_INTENSITY_SECONDARY_ALPHA:
         *red = *green = *blue = particle->spawn.intensity;
         *alpha = particle->spawn.secondaryA;
         return;
-    case 9:
+    case PARTICLE_ALT_PRIMARY_SECONDARY_ALPHA:
         *red = particle->spawn.primaryR;
         *green = particle->spawn.primaryG;
         *blue = particle->spawn.primaryB;

@@ -981,9 +981,9 @@ extern u8 D_80038080;
 extern s32 recordSortAxis;
 extern Game36680Creator recordCreators[];
 extern Game36680CreationChoice recordCreationChoices[][8];
-extern s16 **D_800DBE3C;
-extern s32 D_800DBE4C;
-extern u32 *D_800DBE5C;
+extern s16 **collisionTriangles;
+extern s32 lastSlotTriangleCount;
+extern u32 *triangleAttributes;
 extern u8 D_800DDC10[];
 extern s16 D_800DDC90[];
 
@@ -1006,15 +1006,15 @@ void func_1500BEC0(void) {
         }
         recordTable = func_10003C40(levelSettings->count * 14, 1, 2, 0);
         func_1510F800(0);
-        if (D_800DBE5C != 0) {
-            for (i = 0; i < D_800DBE4C; i++) {
-                packed = D_800DBE5C[i];
+        if (triangleAttributes != 0) {
+            for (i = 0; i < lastSlotTriangleCount; i++) {
+                packed = triangleAttributes[i];
                 if (packed & 0xF0000) {
                     resource = ((packed >> 16) & 15) - 1;
                     variant = (packed >> 20) & 7;
                     D_800DDD20 = recordCreators[recordCreationChoices[D_800DDC80[resource]][variant].creator].create(
                         recordCreationChoices[D_800DDC80[resource]][variant].count, (u8)variant, resource, ((packed >> 5) & 3) ^ 3,
-                        D_800DDD20, (s16 **)(i * 12 + (u8 *)D_800DBE3C));
+                        D_800DDD20, (s16 **)(i * 12 + (u8 *)collisionTriangles));
                     D_800BE478[resource]++;
                 }
             }

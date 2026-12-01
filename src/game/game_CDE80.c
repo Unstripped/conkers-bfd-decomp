@@ -445,7 +445,7 @@ void func_150A2940(s32 zone, s32 value, s32 mode) {
     }
 }
 u64 func_10026800(u64, u64);
-extern u16 D_800D2340;
+extern u16 activePlayerMask;
 extern u8 D_800D30F4[];
 
 s32 func_150A29C8(u32 actorIndex, u32 zone) {
@@ -453,7 +453,7 @@ s32 func_150A29C8(u32 actorIndex, u32 zone) {
     if (scenePointCount < zone) {
         return 1;
     }
-    if (actorIndex < 0x10U && (D_800D2340 & (1 << actorIndex))) {
+    if (actorIndex < 0x10U && (activePlayerMask & (1 << actorIndex))) {
         if (func_10026800(D_800D30F0[actorIndex][zone >> 6], zone & 0x3F) & 1) {
             return 0;
         }
@@ -471,7 +471,7 @@ u32 func_150A2AEC(u32 actorIndex, s32 count, s32 *zones) {
     u32 index;
     s32 i;
 
-    if (actorIndex < 0x10U && (D_800D2340 & (1 << actorIndex))) {
+    if (actorIndex < 0x10U && (activePlayerMask & (1 << actorIndex))) {
         for (i = 0; i < count; i++) {
             index = zones[i] & 0xFFF;
             if (index < scenePointCount) {

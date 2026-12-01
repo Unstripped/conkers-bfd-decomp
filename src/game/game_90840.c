@@ -272,7 +272,7 @@ s16 func_150639BC(struct127 *actor) {
 }
 
 extern s16 D_800CC264;
-extern OSContPad *D_800CC284;
+extern OSContPad *currentControllerPad;
 extern f32 D_800CC2B4;
 
 s32 func_15063A38(struct127 *actor, s32 arg1, s32 arg2) {
@@ -281,7 +281,7 @@ s32 func_15063A38(struct127 *actor, s32 arg1, s32 arg2) {
     u16 highAngle;
 
     if (arg1 & arg2) {
-        D_800CC2B2 = D_800CC284->stick_x * 0xC8;
+        D_800CC2B2 = currentControllerPad->stick_x * 0xC8;
         if (actor->playerData->unk84 != 0) {
             D_800CC2B2 = func_150639BC(actor);
         }
@@ -870,7 +870,7 @@ s32 func_15064B94(struct127 *actor, f32 velocity, f32 arg2, s32 forcedAnim, f32 
         }
     } else if (player->field_17 != 0) {
         blend = 5.0f;
-        if (D_800CC284->button & 0x2000) {
+        if (currentControllerPad->button & 0x2000) {
             if (actor->animationIndex.uh != 0x283) {
                 actor->xz_velocity *= 0.2f;
                 commandArg = 0xFF010604;

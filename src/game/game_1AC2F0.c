@@ -350,7 +350,7 @@ typedef struct Game1AC2F0Player {
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 extern f32 D_800A7260[];
 extern f32 D_800A7270[];
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 extern Game1AC2F0Player actors[];
 extern u8 D_800DDD70[];
 extern u8 D_800DDD74[];
@@ -450,7 +450,7 @@ void func_151814FC(void) {
             screenProjectPoint(0, x, y, z, i);
             x = ((f32 *)(projectedScreenOffset + i * 8))[0];
             y = ((f32 *)(projectedScreenOffset + i * 8))[1];
-            if (D_800BE9B4 != 0) {
+            if (levelJustLoaded != 0) {
                 rate = 1.0f;
             } else {
                 rate = 0.05f;

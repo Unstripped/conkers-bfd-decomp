@@ -247,11 +247,11 @@ typedef struct {
 } Game15F680Source;
 
 typedef struct {
-    f32 unk0;
+    f32 height;
     u8 pad4[0x14];
-    s32 unk18;
-    s8 unk1C;
-    s8 unk1D;
+    s32 object;
+    s8 flags;
+    s8 active;
     u8 pad1E[2];
     s32 unk20;
 } Game15F680Params;
@@ -264,20 +264,20 @@ typedef struct {
     Game15F680ListNode *node;
     u8 pad90[0x80];
     Game15F680Params params;
-    f32 unk134;
-    f32 unk138;
-    f32 unk13C;
+    f32 squashOriginX;
+    f32 squashOriginY;
+    f32 squashOriginZ;
     f32 speed;
-    f32 unk144;
-    s8 unk148;
-    s8 unk149;
+    f32 inverseSpeed;
+    s8 impactFlags;
+    s8 squashPhase;
     u8 pad14A[2];
-    s32 unk14C;
-    s8 unk150;
+    s32 lightCount;
+    s8 lightRecordCount;
     u8 pad151[3];
     void *resources[4];
-    void *unk164;
-    s32 unk168;
+    void *ambientBuffer;
+    s32 lightMask;
 } Game15F680Instance;
 
 f32 sqrtf(f32);
@@ -359,35 +359,35 @@ void *func_1513264C(Game15F680Source *src, s32 arg1, s32 arg2, Game15F680Params 
     D_800DC468[src->index]++;
     obj->node = node;
     func_10022EC0(obj->copy, src, 0x7C);
-    obj->unk149 = 0;
-    obj->unk134 = 0.0f;
-    obj->unk138 = 0.0f;
-    obj->unk13C = 0.0f;
+    obj->squashPhase = 0;
+    obj->squashOriginX = 0.0f;
+    obj->squashOriginY = 0.0f;
+    obj->squashOriginZ = 0.0f;
     obj->speed = sqrtf(src->velocity.x * src->velocity.x + src->velocity.y * src->velocity.y + src->velocity.z * src->velocity.z);
-    obj->unk148 = 0;
-    obj->unk144 = 1.0f;
+    obj->impactFlags = 0;
+    obj->inverseSpeed = 1.0f;
     if (params != NULL) {
         obj->params = *params;
     } else {
-        obj->params.unk0 = D_800A3868;
+        obj->params.height = D_800A3868;
         obj->params.unk20 = 0;
-        obj->params.unk1D = 0;
-        obj->params.unk1C = 0;
-        obj->params.unk18 = 0;
+        obj->params.active = 0;
+        obj->params.flags = 0;
+        obj->params.object = 0;
     }
     D_800DC63C++;
-    obj->unk150 = 0;
-    obj->unk14C = arg1;
-    obj->unk168 = arg2;
+    obj->lightRecordCount = 0;
+    obj->lightCount = arg1;
+    obj->lightMask = arg2;
     for (i = 0; i < 4; i++) {
         obj->resources[i] = NULL;
     }
-    obj->unk164 = NULL;
+    obj->ambientBuffer = NULL;
     if (arg1 != 0) {
         for (i = 0; i <= maxPlayerIndex; i++) {
             obj->resources[i] = func_1515D480(arg1);
         }
-        obj->unk164 = func_1515D440();
+        obj->ambientBuffer = func_1515D440();
     }
     obj->flags &= ~0x200000;
     return obj;

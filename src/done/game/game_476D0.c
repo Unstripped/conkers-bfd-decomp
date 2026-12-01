@@ -12,7 +12,7 @@ void func_150006E0(s32);
 void func_1501A8C0(s32, s32, s32, s16);
 void func_1510B070(s32);
 extern s32 maxPlayerIndex;
-extern s32 D_800BE62C;
+extern s32 viewportStaging;
 extern s32 D_800BE63C;
 extern s32 currentLevel;
 extern f32 D_800968E0;
@@ -37,7 +37,7 @@ void func_1501A220(s32 playerLimit, s32 arg1) {
         viewCount = temp_s1 + 2;
     }
     renderViews = (GameRenderView *)func_10003C40(viewCount * 0x180, 1, 1, 0);
-    D_800BE62C = func_10003C40(viewCount * 0x10, 1, 1, 0);
+    viewportStaging = func_10003C40(viewCount * 0x10, 1, 1, 0);
     if (maxPlayerIndex == 1) {
         temp_fv0 = (f32)D_800BE63C - 2.0f;
         scaled = temp_fv0 * D_800968E0;
@@ -239,15 +239,15 @@ void func_1501A8C0(s32 viewIndex, s32 layout, s32 depthRange, s16 arg3) {
     angle = renderViews[viewIndex].scale_y * 0.5f * D_800968F0;
     sine = func_15047D60(angle);
     *(f32 *)(renderViews[viewIndex].unknown7C + 4) = sine / (func_15047C00(angle) * renderViews[viewIndex].field10);
-    ((Vp *)D_800BE62C)[viewIndex].vp.vscale[0] = 2.0f * (renderViews[viewIndex].width + 10.0f);
-    ((Vp *)D_800BE62C)[viewIndex].vp.vscale[1] = 2.0f * (*(f32 *)renderViews[viewIndex].unknown08 + 10.0f);
-    ((Vp *)D_800BE62C)[viewIndex].vp.vscale[2] = half;
-    ((Vp *)D_800BE62C)[viewIndex].vp.vscale[3] = 0;
-    ((Vp *)D_800BE62C)[viewIndex].vp.vtrans[0] = renderViews[viewIndex].center_x * 4.0f;
-    ((Vp *)D_800BE62C)[viewIndex].vp.vtrans[1] = renderViews[viewIndex].center_y * 4.0f;
-    ((Vp *)D_800BE62C)[viewIndex].vp.vtrans[2] = half;
-    ((Vp *)D_800BE62C)[viewIndex].vp.vtrans[3] = 0;
-    renderViews[viewIndex].viewports[drawBufferIndex] = ((Vp *)D_800BE62C)[viewIndex];
+    ((Vp *)viewportStaging)[viewIndex].vp.vscale[0] = 2.0f * (renderViews[viewIndex].width + 10.0f);
+    ((Vp *)viewportStaging)[viewIndex].vp.vscale[1] = 2.0f * (*(f32 *)renderViews[viewIndex].unknown08 + 10.0f);
+    ((Vp *)viewportStaging)[viewIndex].vp.vscale[2] = half;
+    ((Vp *)viewportStaging)[viewIndex].vp.vscale[3] = 0;
+    ((Vp *)viewportStaging)[viewIndex].vp.vtrans[0] = renderViews[viewIndex].center_x * 4.0f;
+    ((Vp *)viewportStaging)[viewIndex].vp.vtrans[1] = renderViews[viewIndex].center_y * 4.0f;
+    ((Vp *)viewportStaging)[viewIndex].vp.vtrans[2] = half;
+    ((Vp *)viewportStaging)[viewIndex].vp.vtrans[3] = 0;
+    renderViews[viewIndex].viewports[drawBufferIndex] = ((Vp *)viewportStaging)[viewIndex];
     renderViews[viewIndex].viewports[!drawBufferIndex] = renderViews[viewIndex].viewports[drawBufferIndex];
     renderViews[viewIndex].field84 = 1.0f;
     renderViews[viewIndex].unknown00[1] = func_1501AE94(viewIndex);

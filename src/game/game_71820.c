@@ -403,8 +403,8 @@ extern f32 D_80098D44;
 extern f32 D_80098D48;
 extern f32 D_80098D4C;
 extern Game71820Candidate groundHits[];
-extern u8 *D_800DBE3C;
-extern s32 **D_800DBE5C;
+extern u8 *collisionTriangles;
+extern s32 **triangleAttributes;
 extern f32 D_800DBE68;
 extern f32 D_800DBE6C;
 extern f32 D_800DBE70;
@@ -460,8 +460,8 @@ s32 func_15044ED0(Vec3f *position, f32 limitY, Game71820Hit *hit) {
             *(s16 *)(output + 8) = point[2];
         }
         {
-            s32 diff = ((u8 *)candidate->sources - D_800DBE3C) / 12;
-            hit->object = (s32)D_800DBE5C[diff];
+            s32 diff = ((u8 *)candidate->sources - collisionTriangles) / 12;
+            hit->object = (s32)triangleAttributes[diff];
         }
         hit->flags |= 5;
         hit->active = 1;
@@ -528,9 +528,9 @@ s32 func_150450CC(Vec3f *position, f32 limitY, Game71820Hit *hit) {
             *(s16 *)(output + 6) = point[1];
             *(s16 *)(output + 8) = point[2];
         }
-        objects = D_800DBE5C;
+        objects = triangleAttributes;
         if (objects) {
-            s32 diff = (u8 *)candidate->sources - D_800DBE3C;
+            s32 diff = (u8 *)candidate->sources - collisionTriangles;
             hit->object = (s32)objects[diff / 12];
         } else {
             hit->object = 0;
@@ -788,7 +788,7 @@ u8 func_15045880(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
         hit->field20 = surface_index * 0xA0 + placedObjects;
         materials = ((Game71820Surface *)hit->field20)->materials;
         if (materials != 0) {
-            s32 triangle_index = ((u8 *)source - D_800DBE3C) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
+            s32 triangle_index = ((u8 *)source - collisionTriangles) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
             hit->object = materials[triangle_index];
         } else {
             hit->object = ((Game71820Surface *)hit->field20)->default_material;
@@ -862,7 +862,7 @@ u8 func_15045AE4(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
         hit->field20 = surface_index * 0xA0 + placedObjects;
         materials = ((Game71820Surface *)hit->field20)->materials;
         if (materials != 0) {
-            s32 triangle_index = ((u8 *)source - D_800DBE3C) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
+            s32 triangle_index = ((u8 *)source - collisionTriangles) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
             hit->object = materials[triangle_index];
         } else {
             hit->object = ((Game71820Surface *)hit->field20)->default_material;
@@ -935,7 +935,7 @@ s32 func_15045D48(Vec3f *position, f32 limitY, s32 *set, Game71820Hit *hit) {
         hit->field20 = surface_index * 0xA0 + placedObjects;
         materials = ((Game71820Surface *)hit->field20)->materials;
         if (materials != 0) {
-            s32 triangle_index = ((u8 *)source - D_800DBE3C) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
+            s32 triangle_index = ((u8 *)source - collisionTriangles) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
             *(s32 *)((u8 *)hit + 0x18) = materials[triangle_index];
         } else {
             *(s32 *)((u8 *)hit + 0x18) = ((Game71820Surface *)hit->field20)->default_material;
@@ -1005,7 +1005,7 @@ s32 func_15045F8C(Vec3f *position, f32 limitY, void *set, Game71820Hit *hit) {
         hit->field20 = surface_index * 0xA0 + placedObjects;
         materials = ((Game71820Surface *)hit->field20)->materials;
         if (materials != 0) {
-            s32 triangle_index = ((u8 *)source - D_800DBE3C) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
+            s32 triangle_index = ((u8 *)source - collisionTriangles) / 12 - ((Game71820Surface *)hit->field20)->first_triangle;
             *(s32 *)((u8 *)hit + 0x18) = materials[triangle_index];
         } else {
             *(s32 *)((u8 *)hit + 0x18) = ((Game71820Surface *)hit->field20)->default_material;

@@ -39,7 +39,7 @@ void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 extern f32 D_800894F0[][5];
-extern s32 D_800D2DB4;
+extern s32 scriptedCameraActive;
 
 void func_151287E0(Game155C90Camera *arg0, f32 *arg1, f32 *arg2) {
     f32 angle;
@@ -57,7 +57,7 @@ void func_151287E0(Game155C90Camera *arg0, f32 *arg1, f32 *arg2) {
     if (arg0->flags & 0x40) {
         arg0->setting = 0;
     }
-    if (D_800D2DB4 != 0 || (arg0->state73C != 0 && arg0->state73C != 3) || arg0->target->active != 0) {
+    if (scriptedCameraActive != 0 || (arg0->state73C != 0 && arg0->state73C != 3) || arg0->target->active != 0) {
         func_150495B0(&arg0->valueB, 0.0f, &arg0->velocityB, 6.0f, 9.0f, arg0->delta);
         func_150495B0(&arg0->valueA, 0.0f, &arg0->velocityA, 1.5f, 2.5f, arg0->delta);
         return;

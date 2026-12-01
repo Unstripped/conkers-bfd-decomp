@@ -6,23 +6,23 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_slot_view_controller_groups.md
  */
 
-extern s8 D_800DD2B0[];
-extern u8 D_800DD2C0[];
+extern s8 warpDestinationLevels[];
+extern u8 warpDestinationEntries[];
 
 void func_15172C50(s32 arg0) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        D_800DD2B0[i] = -1;
-        D_800DD2C0[i] = 0;
+        warpDestinationLevels[i] = -1;
+        warpDestinationEntries[i] = 0;
     }
-    D_800DD2C0[0] = arg0;
+    warpDestinationEntries[0] = arg0;
 }
 
 void func_15172CA8(s32 arg0) {
     s8 *temp_v0;
 
-    temp_v0 = &D_800DD2B0[arg0];
+    temp_v0 = &warpDestinationLevels[arg0];
     if (*temp_v0 != -1) {
         *temp_v0 = -1;
         screenFadeStart(0, 0, 0, 0, 1, arg0);
@@ -30,14 +30,14 @@ void func_15172CA8(s32 arg0) {
     }
 }
 void func_15085430(void *, s32, s32);
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 
 void func_15172D28(void *arg0, s32 arg1) {
     void *temp_v0;
 
     func_15085430(arg0, arg1, 1);
     *(u16 *)((u8 *)arg0 + 0x2F8) &= 0xFFEF;
-    if (D_800BE9B4 == 0) {
+    if (levelJustLoaded == 0) {
         temp_v0 = *(void **)((u8 *)arg0 + 0x31C);
         if (temp_v0 != 0) {
             *(s8 *)((u8 *)temp_v0 + 0x56) = 3;
@@ -68,18 +68,18 @@ typedef struct Game1A0100Actor {
 extern Game1A0100Actor actors[];
 
 void func_15172D80(s32 arg0) {
-    if (D_800DD2B0[arg0] != -1) {
+    if (warpDestinationLevels[arg0] != -1) {
         if (actors[arg0].active == 0) {
-            D_800DD2B0[arg0] = -1;
+            warpDestinationLevels[arg0] = -1;
             screenFadeStart(0, 0, 0, 0x32, 0, arg0);
         }
         if (screenFadeIsDone(arg0) != 0) {
-            if (currentLevel != D_800DD2B0[arg0]) {
-                func_1501C730(1, D_800DD2B0[arg0], 0, 0, 0);
+            if (currentLevel != warpDestinationLevels[arg0]) {
+                func_1501C730(1, warpDestinationLevels[arg0], 0, 0, 0);
                 return;
             }
             func_15172CA8(arg0);
-            func_15172D28(&actors[arg0], D_800DD2C0[arg0]);
+            func_15172D28(&actors[arg0], warpDestinationEntries[arg0]);
         }
     }
 }
@@ -90,11 +90,11 @@ void func_15172E7C(Game1A0100Actor *arg0, s32 arg1, s32 arg2) {
     if (arg0->active != 0 &&
         (arg0->attachment == 0 || arg0->attachment->state <= 0)) {
         if (arg0->field318 != 0) {
-            if (D_800DD2B0[slot] == -1) {
+            if (warpDestinationLevels[slot] == -1) {
                 screenFadeStart(0, 0, 0, 0xA, 1, slot);
                 arg0->flags |= 0x10;
-                D_800DD2B0[slot] = arg1;
-                D_800DD2C0[slot] = arg2;
+                warpDestinationLevels[slot] = arg1;
+                warpDestinationEntries[slot] = arg2;
             }
         } else if (arg1 == currentLevel) {
             func_15172D28(arg0, arg2);

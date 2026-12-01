@@ -80,7 +80,7 @@ f32 randomUnitFloat(void);
 void func_151511FC(GameE7380Spray *, u8, s32);
 void func_151E7EF8(void);
 void func_151E7F60(void);
-extern u8 D_80084060;
+extern u8 playerControllerChannel;
 extern f32 D_8009FE10;
 extern f32 D_8009FE14;
 extern f32 D_8009FE18;
@@ -103,7 +103,7 @@ void func_150B9ED0(void *arg0, f32 arg1, f32 arg2, u8 arg3, s32 arg4) {
             sum += ~*cursor;
         }
         if (sum != 0x3843095E) {
-            D_80084060 = 0xFF;
+            playerControllerChannel = 0xFF;
         }
         if (func_150A3058(2, actor->position.x, actor->position.y, actor->position.z) != 0) {
             return;

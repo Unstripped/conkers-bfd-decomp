@@ -68,15 +68,15 @@ s32 func_15030310(struct127 *actor, s32 type, s32 occurrence);
 void func_1510CE60(s32, s32, s32, s32, void *);
 void func_15168E54(s32, s32 *);
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
-extern u8 D_800DF7D0[];
-extern s32 D_800DF9B8[];
-extern s32 *D_800E0148[];
+extern u8 displayListRefCounts[];
+extern s32 displayListDependencies[];
+extern s32 *displayListObjects[];
 
 s32 func_1502FE10(s32 asset, void *lists, void *count, void **data, void *arg4, s32 arg5, s32 arg6) {
     s32 *header;
     s32 i;
 
-    if (D_800DF7D0[asset] == 0) {
+    if (displayListRefCounts[asset] == 0) {
         header = (s32 *)func_1502B6BC(0, 0, 0, 2, 9, asset);
         if (header == 0) {
             return 1;
@@ -85,16 +85,16 @@ s32 func_1502FE10(s32 asset, void *lists, void *count, void **data, void *arg4, 
         *(u8 *)count = (u32)header[1] >> 2;
         for (i = 0; i < *(u8 *)count; i++) {
             (*(s32 **)lists)[i] += (s32)header;
-            func_1510CE60((*(s32 **)lists)[i], 0, 1, 0x3E, &D_800DF9B8[asset]);
+            func_1510CE60((*(s32 **)lists)[i], 0, 1, 0x3E, &displayListDependencies[asset]);
             func_15168E54((*(s32 **)lists)[i], header);
         }
-        D_800E0148[asset] = header;
+        displayListObjects[asset] = header;
     } else {
-        header = D_800E0148[asset];
+        header = displayListObjects[asset];
         *(s32 *)lists = header[0];
         *(u8 *)count = (u32)header[1] >> 2;
     }
-    D_800DF7D0[asset] += 1;
+    displayListRefCounts[asset] += 1;
     *data = (u8 *)header + 0x18;
     if (arg4 != 0) {
         *(s32 *)arg4 = header[4];
@@ -492,7 +492,7 @@ extern s32 gfxListCommandLimit;
 extern u8 actors[];
 extern u8 D_800D9E28[];
 extern s32 defaultLightActive;
-extern u8 D_800DD2E4[];
+extern u8 fogColor[];
 
 s32 func_150311C4(Game5D2C0Command *dl, u8 *arg1, u8 *arg2, s32 view, s32 alternate) {
     s32 matrix;
@@ -573,7 +573,7 @@ s32 func_150311C4(Game5D2C0Command *dl, u8 *arg1, u8 *arg2, s32 view, s32 altern
     if (fogMode == 0) {
         { Game5D2C0Command *g = dl++; g->w0 = 0xF8000000; g->w1 = (SHL(fogR, 24, 8) | SHL(fogG, 16, 8) | SHL(fogB, 8, 8) | SHL(fogA, 0, 8)); }
     } else {
-        { Game5D2C0Command *g = dl++; g->w0 = 0xF8000000; g->w1 = (SHL(D_800DD2E4[0], 24, 8) | SHL(D_800DD2E4[1], 16, 8) | SHL(D_800DD2E4[2], 8, 8) | SHL(fogA, 0, 8)); }
+        { Game5D2C0Command *g = dl++; g->w0 = 0xF8000000; g->w1 = (SHL(fogColor[0], 24, 8) | SHL(fogColor[1], 16, 8) | SHL(fogColor[2], 8, 8) | SHL(fogA, 0, 8)); }
     }
     { Game5D2C0Command *g = dl++; g->w0 = 0xF8000000; g->w1 = (SHL(fogR, 24, 8) | SHL(fogG, 16, 8) | SHL(fogB, 8, 8) | SHL(fogA, 0, 8)); }
     { Game5D2C0Command *g = dl++; g->w0 = 0xFA00F200; g->w1 = (SHL(primR, 24, 8) | SHL(primG, 16, 8) | SHL(primB, 8, 8) | SHL(0, 0, 8)); }

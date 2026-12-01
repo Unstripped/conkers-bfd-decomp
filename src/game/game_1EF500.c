@@ -563,7 +563,7 @@ f32 randomUnitFloat();
 extern f32 D_800AAA3C;
 extern f32 D_800AAA40;
 extern u8 D_800DCA20;
-extern f32 D_800DCA24;
+extern f32 effectDensityScale;
 
 void func_151C2F48(Game1EF500EmitterOwner *arg0) {
     Game1EF500EmitterState *state;
@@ -574,7 +574,7 @@ void func_151C2F48(Game1EF500EmitterOwner *arg0) {
     func_15102920(randomUnitFloat() * 30.0f + 8.0f, 0xFF, &state->vector6C, &state->position30,
                  (randomU32() % 46U) + 0x19, 1, 1, state->field88,
                  arg0->fieldC, arg0->field1);
-    if (randomUnitFloat() < D_800AAA3C * D_800DCA24) {
+    if (randomUnitFloat() < D_800AAA3C * effectDensityScale) {
         light.field0 = 3;
         light.field1 = -1;
         light.field2 = (randomU32() % 7U) + 4;

@@ -53,9 +53,9 @@ typedef struct GameE4070Effect {
     GameE4070Payload payload;
 } GameE4070Effect;
 
-u8 D_800D9890;
+u8 overlayRequest;
 void *D_800D9894;
-GameE4070Effect *D_800D9898[10];
+GameE4070Effect *overlayNodes[10];
 
 /*
  * Reviewed source unit: src/game/game_E4070.c
@@ -78,7 +78,7 @@ void func_150B77A8(void);
 void func_150B791C(void);
 
 void func_150B6BC0(s32 unused) {
-    switch (D_800D9890) {
+    switch (overlayRequest) {
     case 1:
         func_150B6C90();
         return;
@@ -118,9 +118,9 @@ void func_150B6C90(void) {
         effectNodeDestroy(D_800D9894);
     }
     D_800D9894 = func_151A4FD0(0, 0, 0xFF, 0, 0, D_800BE9E8, 0, 0);
-    D_800D9890 = 3;
+    overlayRequest = 3;
     for (i = 0; i < 10; i++) {
-        D_800D9898[i] = 0;
+        overlayNodes[i] = 0;
     }
 }
 
@@ -130,12 +130,12 @@ void func_150B6D34(void) {
     GameE4070Effect *effect;
 
     for (i = 0; i < 3; i++) {
-        effect = D_800D9898[5 + i];
+        effect = overlayNodes[5 + i];
         if (effect != 0) {
             effect->payload.u.march.cycles = 1;
         }
     }
-    D_800D9890 = 3;
+    overlayRequest = 3;
 }
 
 void func_150B6D78(void) {
@@ -146,12 +146,12 @@ void func_150B6D78(void) {
         D_800D9894 = 0;
     }
     for (i = 0; i < 10; i++) {
-        if (D_800D9898[i] != 0) {
-            effectNodeDestroy(D_800D9898[i]);
-            D_800D9898[i] = 0;
+        if (overlayNodes[i] != 0) {
+            effectNodeDestroy(overlayNodes[i]);
+            overlayNodes[i] = 0;
         }
     }
-    D_800D9890 = 3;
+    overlayRequest = 3;
 }
 extern s32 frameTicks;
 
@@ -319,18 +319,18 @@ void func_150B7484(void) {
     descriptor.blend = 1;
     descriptor.width = 0x51;
     descriptor.height = 0x51;
-    if (D_800D9898[0] != 0) {
-        effectNodeDestroy(D_800D9898[0]);
+    if (overlayNodes[0] != 0) {
+        effectNodeDestroy(overlayNodes[0]);
     }
-    D_800D9898[0] = func_15169968(&descriptor);
-    D_800D9890 = 3;
+    overlayNodes[0] = func_15169968(&descriptor);
+    overlayRequest = 3;
 }
 void func_150B7560(void) {
     GameE4070Payload descriptor;
 
-    if (D_800D9898[0] != 0) {
-        effectNodeDestroy(D_800D9898[0]);
-        D_800D9898[0] = 0;
+    if (overlayNodes[0] != 0) {
+        effectNodeDestroy(overlayNodes[0]);
+        overlayNodes[0] = 0;
     }
     descriptor.frameStep = 0x4D;
     descriptor.frameCount = 0xF;
@@ -354,21 +354,21 @@ void func_150B7560(void) {
     descriptor.height = 0x1000;
     descriptor.x = 60.0f;
     descriptor.y = 60.0f;
-    if (D_800D9898[3] != 0) {
-        effectNodeDestroy(D_800D9898[3]);
+    if (overlayNodes[3] != 0) {
+        effectNodeDestroy(overlayNodes[3]);
     }
-    D_800D9898[3] = func_15169968(&descriptor);
-    D_800D9890 = 3;
+    overlayNodes[3] = func_15169968(&descriptor);
+    overlayRequest = 3;
 }
 void func_150B76BC(s32 x, s32 slot);
 
 void func_150B765C(void) {
     func_150B76BC(0x3C, 1);
-    D_800D9890 = 3;
+    overlayRequest = 3;
 }
 void func_150B768C(void) {
     func_150B76BC(0xE6, 2);
-    D_800D9890 = 3;
+    overlayRequest = 3;
 }
 extern u8 D_800918E8;
 
@@ -397,10 +397,10 @@ void func_150B76BC(s32 x, s32 slot) {
     descriptor.blend = 1;
     descriptor.width = 0x51;
     descriptor.height = 0x51;
-    if (D_800D9898[slot] != 0) {
-        effectNodeDestroy(D_800D9898[slot]);
+    if (overlayNodes[slot] != 0) {
+        effectNodeDestroy(overlayNodes[slot]);
     }
-    D_800D9898[slot] = func_15169968(&descriptor);
+    overlayNodes[slot] = func_15169968(&descriptor);
 }
 extern u8 D_800918F4;
 extern u8 D_80091900;
@@ -408,9 +408,9 @@ extern u8 D_80091900;
 void func_150B77A8(void) {
     GameE4070Payload descriptor;
 
-    if (D_800D9898[1] != 0) {
-        effectNodeDestroy(D_800D9898[1]);
-        D_800D9898[1] = 0;
+    if (overlayNodes[1] != 0) {
+        effectNodeDestroy(overlayNodes[1]);
+        overlayNodes[1] = 0;
     }
     descriptor.x = 60.0f;
     descriptor.y = 170.0f;
@@ -435,10 +435,10 @@ void func_150B77A8(void) {
     descriptor.flags = 3;
     descriptor.width = 0x1000;
     descriptor.height = 0x1000;
-    if (D_800D9898[4] != 0) {
-        effectNodeDestroy(D_800D9898[4]);
+    if (overlayNodes[4] != 0) {
+        effectNodeDestroy(overlayNodes[4]);
     }
-    D_800D9898[4] = func_15169968(&descriptor);
+    overlayNodes[4] = func_15169968(&descriptor);
     descriptor.scaleS = 0;
     descriptor.scaleT = 0;
     descriptor.startS = 0x58;
@@ -448,20 +448,20 @@ void func_150B77A8(void) {
     descriptor.material = 0x11;
     descriptor.image = &D_800918E8;
     descriptor.blend = 1;
-    if (D_800D9898[8] != 0) {
-        effectNodeDestroy(D_800D9898[8]);
+    if (overlayNodes[8] != 0) {
+        effectNodeDestroy(overlayNodes[8]);
     }
-    D_800D9898[8] = func_15169968(&descriptor);
-    D_800D9890 = 3;
+    overlayNodes[8] = func_15169968(&descriptor);
+    overlayRequest = 3;
 }
 extern u8 D_8009190C;
 
 void func_150B791C(void) {
     GameE4070Payload descriptor;
 
-    if (D_800D9898[2] != 0) {
-        effectNodeDestroy(D_800D9898[2]);
-        D_800D9898[2] = 0;
+    if (overlayNodes[2] != 0) {
+        effectNodeDestroy(overlayNodes[2]);
+        overlayNodes[2] = 0;
     }
     descriptor.x = 230.0f;
     descriptor.frameCount = 3;
@@ -489,28 +489,28 @@ void func_150B791C(void) {
     descriptor.flags = 0;
     descriptor.width = 0x1000;
     descriptor.height = 0x1000;
-    if (D_800D9898[5] != 0) {
-        effectNodeDestroy(D_800D9898[5]);
+    if (overlayNodes[5] != 0) {
+        effectNodeDestroy(overlayNodes[5]);
     }
-    D_800D9898[5] = func_15169968(&descriptor);
+    overlayNodes[5] = func_15169968(&descriptor);
     descriptor.frame = 0x100;
     descriptor.u.march.targetPhase = 0x100;
     descriptor.y = 170.0f;
     descriptor.u.march.targetY = (s32)descriptor.y;
     descriptor.alpha = 0xFF;
-    if (D_800D9898[6] != 0) {
-        effectNodeDestroy(D_800D9898[5]);
+    if (overlayNodes[6] != 0) {
+        effectNodeDestroy(overlayNodes[5]);
     }
-    D_800D9898[6] = func_15169968(&descriptor);
+    overlayNodes[6] = func_15169968(&descriptor);
     descriptor.frame = 0x200;
     descriptor.u.march.targetPhase = 0x200;
     descriptor.y = 190.0f;
     descriptor.u.march.targetY = (s32)descriptor.y;
     descriptor.alpha = 0x80;
-    if (D_800D9898[7] != 0) {
-        effectNodeDestroy(D_800D9898[5]);
+    if (overlayNodes[7] != 0) {
+        effectNodeDestroy(overlayNodes[5]);
     }
-    D_800D9898[7] = func_15169968(&descriptor);
+    overlayNodes[7] = func_15169968(&descriptor);
     descriptor.lifetime = 0;
     descriptor.frame = 0;
     descriptor.frameStep = 0;
@@ -522,9 +522,9 @@ void func_150B791C(void) {
     descriptor.image = &D_800918E8;
     descriptor.x = 230.0f;
     descriptor.y = 170.0f;
-    if (D_800D9898[9] != 0) {
-        effectNodeDestroy(D_800D9898[9]);
+    if (overlayNodes[9] != 0) {
+        effectNodeDestroy(overlayNodes[9]);
     }
-    D_800D9898[9] = func_15169968(&descriptor);
-    D_800D9890 = 3;
+    overlayNodes[9] = func_15169968(&descriptor);
+    overlayRequest = 3;
 }

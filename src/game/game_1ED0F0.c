@@ -455,15 +455,15 @@ s32 func_151C1180(Game1ED0F0UpdateActor *actor) {
 void func_1000FD38(s32 (*)(void *, s32, s32 *, s32, s32, s32, s16 *), s32, s32);
 
 typedef struct { u8 pad0[0x110]; s32 unk110; } Game1ED0F0Obj88;
-typedef struct { u8 pad0[0x80]; void *unk80; void *unk84; Game1ED0F0Obj88 *unk88; void *unk8C; } Game1ED0F0Sub170;
+typedef struct { u8 pad0[0x80]; void *positionNode; void *positionTarget; Game1ED0F0Obj88 *unk88; void *unk8C; } Game1ED0F0Sub170;
 void func_151C1570(void *effect) {
     Game1ED0F0Sub170 *sub = (Game1ED0F0Sub170 *)((u8 *)effect + 0x170);
 
-    if (sub->unk80 != NULL) {
-        effectNodeDestroy(sub->unk80);
+    if (sub->positionNode != NULL) {
+        effectNodeDestroy(sub->positionNode);
     }
-    if (sub->unk84 != NULL) {
-        effectNodeDestroy(sub->unk84);
+    if (sub->positionTarget != NULL) {
+        effectNodeDestroy(sub->positionTarget);
     }
     if (sub->unk88 != NULL) {
         s32 *p = &sub->unk88->unk110;

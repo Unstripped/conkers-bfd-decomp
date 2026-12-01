@@ -35,7 +35,7 @@ extern u16 D_8008FDBC;
 extern u16 D_800BE930[];
 extern u8 D_800BE918[];
 extern u8 menuState;
-extern s32 D_800E9D00;
+extern s32 unlockFlags;
 extern s32 commandWordCount;
 extern u8 D_800D2E40;
 
@@ -120,7 +120,7 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
     case 41:
         return menuState == 2;
     case 42:
-        return arg2[2] & D_800E9D00;
+        return arg2[2] & unlockFlags;
     case 43:
         node = func_1509B704((s16)arg0);
         if (node != 0) {

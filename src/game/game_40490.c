@@ -12,7 +12,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern s32 D_800BE570;
+extern s32 feedbackFrameBuffer;
 extern s8 D_800BE574;
 extern s8 D_800BE575;
 
@@ -23,7 +23,7 @@ extern Game40490SimpleCallback D_80082ECC[];
 extern Game40490SimpleCallback D_80082F40[];
 
 void func_15012FE0(void) {
-    D_800BE570 = 0;
+    feedbackFrameBuffer = 0;
     D_800BE574 = 0;
     D_800BE575 = 0;
 }

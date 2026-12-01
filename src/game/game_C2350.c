@@ -14,7 +14,7 @@ void func_150A7A48(void *, void *, void *);
 void func_151EFEB8(void *, s32);
 extern u8 drawBufferIndex;
 extern u8 *viewFixedMatrices[];
-extern u8 D_800D2CA8[];
+extern u8 spriteViewProjections[];
 
 void spriteBuildViewProjection(s32 viewIndex) {
     u8 bufferMatrix[0x40];
@@ -22,14 +22,14 @@ void spriteBuildViewProjection(s32 viewIndex) {
 
     func_151EFEB8(bufferMatrix, (s32)(viewFixedMatrices[drawBufferIndex] + (viewIndex << 6)));
     func_151EFEB8(viewMatrix, (s32)&renderViews[viewIndex].matrices[drawBufferIndex]);
-    func_150A7A48(bufferMatrix, viewMatrix, D_800D2CA8 + viewIndex * 0x40);
+    func_150A7A48(bufferMatrix, viewMatrix, spriteViewProjections + viewIndex * 0x40);
 }
 extern Gfx D_800873D0[];
-extern u32 D_800D2CA0;
+extern u32 spriteTextureAddress;
 
 Gfx *spriteBeginDraw(Gfx *list) {
     { Gfx *command = list++; command->words.w0 = 0xDE000000; command->words.w1 = (u32)D_800873D0; }
-    D_800D2CA0 = 0;
+    spriteTextureAddress = 0;
     return list;
 }
 struct GameC2350Texture;
@@ -38,15 +38,15 @@ struct GameC2350Sprite;
 
 void spriteSelectTexture(struct GameC2350Texture *, s32, struct GameC2350Sprite *);
 Gfx *spriteEmitTextureLoad(Gfx *, struct GameC2350TextureState *, s32, s32, s32, s32, s32, s32, s32, s32);
-extern struct GameC2350TextureState D_800D2C90;
+extern struct GameC2350TextureState spriteTextureState;
 
 Gfx *spriteLoadTexture(Gfx *list, struct GameC2350Texture *texture, s32 packedFrame, struct GameC2350Sprite *sprite, s32 tmem, s32 tile, s32 offsetS, s32 clampMode, s32 arg8) {
     spriteSelectTexture(texture, packedFrame, sprite);
-    return spriteEmitTextureLoad(list, &D_800D2C90, tmem, tile, 0, offsetS, clampMode, 0x100, 0x100, arg8);
+    return spriteEmitTextureLoad(list, &spriteTextureState, tmem, tile, 0, offsetS, clampMode, 0x100, 0x100, arg8);
 }
 Gfx *spriteLoadTextureRegion(Gfx *list, struct GameC2350Texture *texture, s32 packedFrame, struct GameC2350Sprite *sprite, s32 tmem, s32 tile, s32 offsetS, s32 clampMode, s32 originS, s32 originT, s32 arg10) {
     spriteSelectTexture(texture, packedFrame, sprite);
-    return spriteEmitTextureLoad(list, &D_800D2C90, tmem, tile, 0, offsetS, clampMode, originS, originT, arg10);
+    return spriteEmitTextureLoad(list, &spriteTextureState, tmem, tile, 0, offsetS, clampMode, originS, originT, arg10);
 }
 
 /* Texture header as stored in the game data. */
@@ -79,34 +79,34 @@ typedef struct GameC2350Sprite {
     GameC2350TextureState *texture;
 } GameC2350Sprite;
 
-extern GameC2350TextureState D_800D2C90;
+extern GameC2350TextureState spriteTextureState;
 
 void spriteSelectTexture(GameC2350Texture *texture, s32 packedFrame, GameC2350Sprite *sprite) {
     u32 data;
 
     if (sprite != 0) {
-        sprite->texture = &D_800D2C90;
+        sprite->texture = &spriteTextureState;
     }
     data = texture->data;
     if (data < 0x10000000U) {
-        D_800D2C90.data = data;
+        spriteTextureState.data = data;
     } else {
-        D_800D2C90.data = ((u32 *)data)[packedFrame >> 8];
+        spriteTextureState.data = ((u32 *)data)[packedFrame >> 8];
     }
-    D_800D2C90.width = texture->width;
-    D_800D2C90.height = texture->height;
-    D_800D2C90.format = texture->format;
-    D_800D2C90.texelSize = texture->texelSize;
-    D_800D2C90.animated = texture->animated;
+    spriteTextureState.width = texture->width;
+    spriteTextureState.height = texture->height;
+    spriteTextureState.format = texture->format;
+    spriteTextureState.texelSize = texture->texelSize;
+    spriteTextureState.animated = texture->animated;
 }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #undef MIN
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))
 s32 func_1510D0EC(s32, s32 *, s32, s32);
-extern u8 D_8009DEB0[];
-extern u8 D_8009DEB4[];
-extern u8 D_8009DEB8[];
-extern u8 D_8009DEBC[];
+extern u8 texelSizeBias[];
+extern u8 texelSizeShift[];
+extern u8 texelSizeBits[];
+extern u8 texelSizeLoadType[];
 extern s32 textureLutMode;
 
 Gfx *spriteEmitTextureLoad(Gfx *list, GameC2350TextureState *texture, s32 tmem, s32 tile, s32 frame, s32 offsetS, s32 clampMode, s32 originS, s32 originT, s32 arg9) {
@@ -120,17 +120,17 @@ Gfx *spriteEmitTextureLoad(Gfx *list, GameC2350TextureState *texture, s32 tmem, 
     if (texture->animated == 0) {
         frame = 0;
     }
-    size = D_8009DEB0[texture->texelSize] + texture->width * texture->height;
+    size = texelSizeBias[texture->texelSize] + texture->width * texture->height;
     if (texture->format == 5) {
         size += (texture->width * texture->height) / 4;
     }
-    size >>= D_8009DEB4[texture->texelSize];
-    D_800D2CA0 = texture->data;
-    if (D_800D2CA0 < 0x10000000U) {
-        D_800D2CA0 = func_1510D0EC(D_800D2CA0, NULL, arg9, 0);
+    size >>= texelSizeShift[texture->texelSize];
+    spriteTextureAddress = texture->data;
+    if (spriteTextureAddress < 0x10000000U) {
+        spriteTextureAddress = func_1510D0EC(spriteTextureAddress, NULL, arg9, 0);
     }
-    if (D_800D2CA0 != 0x80000000) {
-        D_800D2CA0 += (size + size) * frame;
+    if (spriteTextureAddress != 0x80000000) {
+        spriteTextureAddress += (size + size) * frame;
     }
     if (texture->texelSize == 0) {
         width = texture->width >> 1;
@@ -151,13 +151,13 @@ Gfx *spriteEmitTextureLoad(Gfx *list, GameC2350TextureState *texture, s32 tmem, 
         fmt = 0;
     }
     gDPPipeSync(list++);
-    gDPSetTextureImage(list++, fmt, D_8009DEBC[texture->texelSize], 1, D_800D2CA0);
-    gDPSetTile(list++, fmt, D_8009DEBC[texture->texelSize], 0, tmem, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
+    gDPSetTextureImage(list++, fmt, texelSizeLoadType[texture->texelSize], 1, spriteTextureAddress);
+    gDPSetTile(list++, fmt, texelSizeLoadType[texture->texelSize], 0, tmem, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
     gDPLoadBlock(list++, G_TX_LOADTILE, 0, 0, size - 1, 0);
-    gDPSetTile(list++, fmt, texture->texelSize, ((D_8009DEB8[texture->texelSize] * width) + 7) >> 3, tmem, tile, 0, clampMode, maskt, 0, clampMode, masks, 0);
+    gDPSetTile(list++, fmt, texture->texelSize, ((texelSizeBits[texture->texelSize] * width) + 7) >> 3, tmem, tile, 0, clampMode, maskt, 0, clampMode, masks, 0);
     gDPSetTileSize(list++, tile, (originS << 2) + offsetS, originT << 2, ((texture->width + originS - 1) << 2) + offsetS, (texture->height + originT - 1) << 2);
     if (texture->format == 5) {
-        gDPSetTile(list++, G_IM_FMT_I, G_IM_SIZ_4b, ((D_8009DEB8[G_IM_SIZ_4b] * (width >> 1)) + 7) >> 3, tmem + (width * texture->height) / 4, tile + 1, 0, clampMode, maskt, 0, clampMode, masks, 0);
+        gDPSetTile(list++, G_IM_FMT_I, G_IM_SIZ_4b, ((texelSizeBits[G_IM_SIZ_4b] * (width >> 1)) + 7) >> 3, tmem + (width * texture->height) / 4, tile + 1, 0, clampMode, maskt, 0, clampMode, masks, 0);
         gDPSetTileSize(list++, tile + 1, (originS << 2) + offsetS, originT, ((texture->width + originS - 1) << 2) + offsetS, (texture->height + originT - 1) << 2);
     }
     if (texture->format == 2) {
@@ -171,7 +171,7 @@ Gfx *spriteEmitTextureLoad(Gfx *list, GameC2350TextureState *texture, s32 tmem, 
             bits = 8;
             count = 0xFF;
         }
-        gDPSetTextureImage(list++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, D_800D2CA0 + (texture->width * texture->height * bits) / 8);
+        gDPSetTextureImage(list++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, spriteTextureAddress + (texture->width * texture->height * bits) / 8);
         gDPLoadSync(list++);
         gDPLoadTLUTCmd(list++, G_TX_LOADTILE - 1, count);
         textureLutMode = 0x8000;
@@ -191,7 +191,7 @@ s32 spriteProjectPoint(f32 worldX, f32 worldY, f32 worldZ, f32 *outX, f32 *outY,
     f32 screenX;
     f32 screenY;
 
-    func_150A7A00(D_800D2CA8 + (renderPlayerIndex << 6), worldX, worldY, worldZ,
+    func_150A7A00(spriteViewProjections + (renderPlayerIndex << 6), worldX, worldY, worldZ,
                   outX, outY, outZ, outW);
     w = *outW;
     if ((farLimit <= w) || (w <= nearClipDistance)) {

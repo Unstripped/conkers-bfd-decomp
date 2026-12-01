@@ -8,6 +8,25 @@
 #include "PR/mbi.h"
 #include "game_render_view.h"
 
+enum EffectPrimColorMode {
+    EFFECT_PRIM_CLEAR = 0,
+    EFFECT_PRIM_ALPHA_ONLY = 1,
+    EFFECT_PRIM_ALT_COLOR = 2,
+    EFFECT_PRIM_LIT_COLOR = 3
+};
+
+enum EffectEnvColorMode {
+    EFFECT_ENV_CLEAR = 0,
+    EFFECT_ENV_GREY = 1,
+    EFFECT_ENV_GREY_SCALED_ALPHA = 4,
+    EFFECT_ENV_COLOR_ALT_ALPHA = 6,
+    EFFECT_ENV_BLACK_COLOR_ALPHA = 8,
+    EFFECT_ENV_GREY_ALT_ALPHA = 9,
+    EFFECT_ENV_ALT_COLOR = 10,
+    EFFECT_ENV_ALT_RGB_COLOR_ALPHA = 11,
+    EFFECT_ENV_COLOR_CLEAR_ALPHA = 13
+};
+
 /*
  * Reviewed source unit: src/game/game_16EE20.c
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_state_callback_helper_groups.md
@@ -778,41 +797,41 @@ s32 effectGfxResolveTexture(s32 source, s32 index, s32 subIndex, u8 mode) {
 }
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151EFEB8(void *, s32);
-extern s32 D_800DCA00;
-extern s32 D_800DCA04;
-extern f32 D_800DCA08;
-extern f32 D_800DCA0C;
-extern f32 D_800DCA10;
+extern s32 matrixOffsetTraceStep;
+extern s32 matrixOffsetTraceMatrix;
+extern f32 matrixOffsetTraceX;
+extern f32 matrixOffsetTraceY;
+extern f32 matrixOffsetTraceZ;
 
 void matrixTransformOffset(f32 *offset, f32 *result, s32 matrix) {
-    D_800DCA00 = 1;
+    matrixOffsetTraceStep = 1;
     if (offset != 0 && (offset[0] != 0.0f || offset[1] != 0.0f || offset[2] != 0.0f)) {
-        D_800DCA00 = 2;
-        D_800DCA08 = offset[0];
-        D_800DCA0C = offset[1];
-        D_800DCA10 = offset[2];
+        matrixOffsetTraceStep = 2;
+        matrixOffsetTraceX = offset[0];
+        matrixOffsetTraceY = offset[1];
+        matrixOffsetTraceZ = offset[2];
         if (matricesAreFixedPoint != 0) {
             u8 transform[0x40];
 
-            D_800DCA00 = 3;
-            D_800DCA04 = matrix;
+            matrixOffsetTraceStep = 3;
+            matrixOffsetTraceMatrix = matrix;
             func_151EFEB8(transform, matrix);
             matrixTransformPoint(transform, offset[0], offset[1], offset[2],
                           &result[0], &result[1], &result[2]);
-            D_800DCA00 = 4;
+            matrixOffsetTraceStep = 4;
         } else {
-            D_800DCA00 = 5;
-            D_800DCA04 = matrix;
+            matrixOffsetTraceStep = 5;
+            matrixOffsetTraceMatrix = matrix;
             matrixTransformPoint((void *)matrix, offset[0], offset[1], offset[2],
                           &result[0], &result[1], &result[2]);
-            D_800DCA00 = 6;
+            matrixOffsetTraceStep = 6;
         }
     } else {
-        D_800DCA00 = 7;
+        matrixOffsetTraceStep = 7;
         matrixGetTranslation(matrix, 0, result);
-        D_800DCA00 = 8;
+        matrixOffsetTraceStep = 8;
     }
-    D_800DCA00 = 0;
+    matrixOffsetTraceStep = 0;
 }
 typedef struct Game16EE20Region {
     s16 x;
@@ -1275,20 +1294,20 @@ s32 func_1514401C(u8 animIndex, s32 *speed, s32 *position, u8 wrapMode) {
 }
 void func_151441A4(s16 *outRed, s16 *outGreen, s16 *outBlue, s16 *outAlpha, u8 colorR, u8 colorG, u8 colorB, s32 colorA, u8 altR, u8 altG, u8 altB, u8 altA, u8 intensity, u8 mode) {
     switch (mode) {
-    case 2:
+    case EFFECT_PRIM_ALT_COLOR:
         *outRed = altR;
         *outGreen = altG;
         *outBlue = altB;
         *outAlpha = altA;
         return;
-    case 0:
+    case EFFECT_PRIM_CLEAR:
         *outRed = *outGreen = *outBlue = *outAlpha = 0;
         return;
-    case 1:
+    case EFFECT_PRIM_ALPHA_ONLY:
         *outRed = *outGreen = *outBlue = 0;
         *outAlpha = altA;
         return;
-    case 3:
+    case EFFECT_PRIM_LIT_COLOR:
         *outRed = (colorR * intensity) >> 8;
         *outGreen = (colorG * intensity) >> 8;
         *outBlue = (colorB * intensity) >> 8;
@@ -1317,16 +1336,16 @@ void func_151442FC(s16 *outRed, s16 *outGreen, s16 *outBlue, s16 *outAlpha, u8 c
         *outBlue = colorB;
         *outAlpha = colorA;
         return;
-    case 13:
+    case EFFECT_ENV_COLOR_CLEAR_ALPHA:
         *outRed = colorR;
         *outGreen = colorG;
         *outBlue = colorB;
         *outAlpha = 0;
         return;
-    case 0:
+    case EFFECT_ENV_CLEAR:
         *outRed = *outGreen = *outBlue = *outAlpha = 0;
         return;
-    case 1:
+    case EFFECT_ENV_GREY:
         *outBlue = intensity;
         *outGreen = intensity;
         *outRed = intensity;
@@ -1337,11 +1356,11 @@ void func_151442FC(s16 *outRed, s16 *outGreen, s16 *outBlue, s16 *outAlpha, u8 c
         *outRed = *outGreen = *outBlue = 0;
         *outAlpha = altA;
         return;
-    case 8:
+    case EFFECT_ENV_BLACK_COLOR_ALPHA:
         *outRed = *outGreen = *outBlue = 0;
         *outAlpha = colorA;
         return;
-    case 4:
+    case EFFECT_ENV_GREY_SCALED_ALPHA:
         *outBlue = intensity;
         *outGreen = intensity;
         *outRed = intensity;
@@ -1353,25 +1372,25 @@ void func_151442FC(s16 *outRed, s16 *outGreen, s16 *outBlue, s16 *outAlpha, u8 c
         *outRed = intensity;
         *outAlpha = (colorA * altA) >> 8;
         return;
-    case 6:
+    case EFFECT_ENV_COLOR_ALT_ALPHA:
         *outRed = colorR;
         *outGreen = colorG;
         *outBlue = colorB;
         *outAlpha = altA;
         return;
-    case 10:
+    case EFFECT_ENV_ALT_COLOR:
         *outRed = altR;
         *outGreen = altG;
         *outBlue = altB;
         *outAlpha = altA;
         return;
-    case 11:
+    case EFFECT_ENV_ALT_RGB_COLOR_ALPHA:
         *outRed = altR;
         *outGreen = altG;
         *outBlue = altB;
         *outAlpha = colorA;
         return;
-    case 9:
+    case EFFECT_ENV_GREY_ALT_ALPHA:
         *outBlue = intensity;
         *outGreen = intensity;
         *outRed = intensity;

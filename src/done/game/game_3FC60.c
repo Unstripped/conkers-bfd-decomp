@@ -43,10 +43,10 @@ extern Game3FC60Group **D_800B0E30;
 extern u8 *D_800B0E34;
 extern u8 D_800B0E38;
 extern s32 D_800B0E40[4];
-extern u8 *D_800BE510[4];
-extern u8 ***D_800BE520;
-extern u16 *D_800BE524;
-extern u16 D_800BE528;
+extern u8 *vertexColorBuffers[4];
+extern u8 ***groupColorTable;
+extern u16 *vertexColorOffset;
+extern u16 vertexColorCount;
 extern u8 D_800BE564;
 extern s32 placedObjectCount;
 extern Game3FC60Record *placedObjects;
@@ -59,7 +59,7 @@ void func_150127B0(void) {
     u8 *colors;
     Game3FC60Group *groups;
 
-    D_800BE520 = NULL;
+    groupColorTable = NULL;
     if (levelSettings->flags != 0) {
         total = 0;
         if (levelSettings->flags & 1) {
@@ -72,54 +72,54 @@ void func_150127B0(void) {
                 total += placedObjects[i].count;
             }
         }
-        D_800BE510[0] = func_10003C40(total * 3, 1, 0, 0);
-        if (D_800BE510[0] == NULL) {
-            D_800BE510[1] = NULL;
+        vertexColorBuffers[0] = func_10003C40(total * 3, 1, 0, 0);
+        if (vertexColorBuffers[0] == NULL) {
+            vertexColorBuffers[1] = NULL;
             return;
         }
-        D_800BE528 = 0;
+        vertexColorCount = 0;
         D_800BE564 = 0;
         if (levelSettings->flags & 1) {
             for (i = 0; i < 4; i++) {
                 if (D_800B0E10[i] != NULL) {
-                    D_800BE510[i] = D_800BE510[0] + D_800BE528 * 3U;
+                    vertexColorBuffers[i] = vertexColorBuffers[0] + vertexColorCount * 3U;
                     func_15012C84(D_800B0E10[i], D_800B0E40[i]);
                 } else {
-                    D_800BE510[i] = NULL;
+                    vertexColorBuffers[i] = NULL;
                 }
             }
         }
         if (levelSettings->flags & 2) {
-            D_800BE524 = func_10003C40(placedObjectCount * 2, 1, 0, 0);
+            vertexColorOffset = func_10003C40(placedObjectCount * 2, 1, 0, 0);
             for (i = 0; i < placedObjectCount; i++) {
                 if (placedObjects[i].count != 0) {
-                    D_800BE524[i] = D_800BE528;
+                    vertexColorOffset[i] = vertexColorCount;
                     func_15012C84(placedObjects[i].colors, placedObjects[i].count);
                 } else {
-                    D_800BE524[i] = 0xFFFF;
+                    vertexColorOffset[i] = 0xFFFF;
                 }
             }
         }
         if (levelSettings->flags & 4) {
-            D_800BE520 = func_10003C40(D_800B0E38 * 4, 1, 0, 0);
-            func_100226F0(D_800BE520, D_800B0E38 * 4);
+            groupColorTable = func_10003C40(D_800B0E38 * 4, 1, 0, 0);
+            func_100226F0(groupColorTable, D_800B0E38 * 4);
             for (i = 0; i < D_800B0E38; i++) {
                 if (D_800B0E34[i] == 0) {
                     continue;
                 }
-                D_800BE520[i] = func_10003C40(D_800B0E34[i] * 4, 1, 0, 0);
+                groupColorTable[i] = func_10003C40(D_800B0E34[i] * 4, 1, 0, 0);
                 groups = D_800B0E30[i];
                 for (j = 0; j < D_800B0E34[i]; j++) {
-                    D_800BE520[i][j] = func_10003C40(groups[j].count * 3, 1, 0, 0);
+                    groupColorTable[i][j] = func_10003C40(groups[j].count * 3, 1, 0, 0);
                     if (i < 4) {
                         colors = D_800B0E10[i];
                     } else {
                         colors = placedObjects[i - 4].colors;
                     }
                     for (k = 0; k < groups[j].count; k++) {
-                        D_800BE520[i][j][k * 3] = ((Game3FC60Color *)colors)[groups[j].indices[k]].r;
-                        D_800BE520[i][j][k * 3 + 1] = ((Game3FC60Color *)colors)[groups[j].indices[k]].g;
-                        D_800BE520[i][j][k * 3 + 2] = ((Game3FC60Color *)colors)[groups[j].indices[k]].b;
+                        groupColorTable[i][j][k * 3] = ((Game3FC60Color *)colors)[groups[j].indices[k]].r;
+                        groupColorTable[i][j][k * 3 + 1] = ((Game3FC60Color *)colors)[groups[j].indices[k]].g;
+                        groupColorTable[i][j][k * 3 + 2] = ((Game3FC60Color *)colors)[groups[j].indices[k]].b;
                     }
                 }
             }
@@ -127,16 +127,15 @@ void func_150127B0(void) {
         func_15012ED8(levelAssetCommands);
     }
 }
-extern u16 D_800BE528;
 
 void func_15012C84(u8 *vertices, s32 count) {
     u32 i;
 
     for (i = 0; i < count; i++) {
-        D_800BE510[0][D_800BE528 * 3U] = ((Game3FC60Color *)vertices)[i].r;
-        D_800BE510[0][D_800BE528 * 3U + 1] = ((Game3FC60Color *)vertices)[i].g;
-        D_800BE510[0][D_800BE528 * 3U + 2] = ((Game3FC60Color *)vertices)[i].b;
-        D_800BE528++;
+        vertexColorBuffers[0][vertexColorCount * 3U] = ((Game3FC60Color *)vertices)[i].r;
+        vertexColorBuffers[0][vertexColorCount * 3U + 1] = ((Game3FC60Color *)vertices)[i].g;
+        vertexColorBuffers[0][vertexColorCount * 3U + 2] = ((Game3FC60Color *)vertices)[i].b;
+        vertexColorCount++;
     }
 }
 extern u8 D_800BE530[];

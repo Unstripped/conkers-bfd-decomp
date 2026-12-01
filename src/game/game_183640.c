@@ -312,7 +312,7 @@ typedef struct Game183640Point {
     f32 x, y, z;
     s32 value;
 } Game183640Point;
-extern Game183640Point D_800DCA30[3][10];
+extern Game183640Point flashPoints[3][10];
 
 typedef struct Game183640Light {
     u8 kind;
@@ -331,15 +331,15 @@ void func_15156B54(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x2C) < 0) {
         row = randomU32() % 3U;
         index = randomU32() % 10U;
-        if (D_800DCA30[row][index].x != 0.0f && D_800DCA30[row][index].y != 0.0f && D_800DCA30[row][index].z != 0.0f) {
-            func_15156D24(&D_800DCA30[row][index], arg0[0xC]);
+        if (flashPoints[row][index].x != 0.0f && flashPoints[row][index].y != 0.0f && flashPoints[row][index].z != 0.0f) {
+            func_15156D24(&flashPoints[row][index], arg0[0xC]);
             light.kind = 3;
             light.mode = -1;
             light.lifetime = randomU32() % 11U + 5;
             light.state = 0;
-            position[0] = D_800DCA30[row][index].x;
-            position[1] = D_800DCA30[row][index].y;
-            position[2] = D_800DCA30[row][index].z;
+            position[0] = flashPoints[row][index].x;
+            position[1] = flashPoints[row][index].y;
+            position[2] = flashPoints[row][index].z;
             lightEffectCreate((u8 *)&light, position, randomU32() % 156U + 0x64,
                          0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg0[0xC], arg0[1]);
         }

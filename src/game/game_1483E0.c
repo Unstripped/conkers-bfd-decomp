@@ -239,7 +239,7 @@ f32 func_15048A70(f32, f32);
 void func_15173C60(s32, s32);
 void func_1518804C(s32, f32);
 extern f32 D_800A31BC, D_800A31C0, D_800A31C4, D_800A31C8;
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1511B51C CURRENT (1528) */
 void func_1511B51C(Game1483E0Rotation *arg0) {
@@ -301,7 +301,7 @@ void func_1511B51C(Game1483E0Rotation *arg0) {
         arg0->mode = flags | mode;
     }
     arg0->velocity = velocity;
-    if ((D_800BE9B4 != 0) || (angle != arg0->angle)) {
+    if ((levelJustLoaded != 0) || (angle != arg0->angle)) {
         arg0->angle = angle;
         sound = (arg0->flags >> 24) & 0xFF;
         if ((sound != 0) && (target != 0)) {
@@ -594,7 +594,7 @@ void func_1511C638(void *arg0) {
             func_15173C60(0, *(s32 *)((u8 *)arg0 + 0x3C));
         }
     }
-    if (D_800BE9B4 != 0) {
+    if (levelJustLoaded != 0) {
         if (state == 3) {
             *((u8 *)arg0 + 0x8A) = 0xFF;
             child[0x6E] = 1;

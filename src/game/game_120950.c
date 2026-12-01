@@ -130,7 +130,7 @@ extern u8 currentActorIndex;
 extern s8 D_800CBDD3;
 extern u8 D_800CC26D;
 extern s32 D_800CC280;
-extern void *D_800CC284;
+extern void *currentControllerPad;
 extern s32 D_800CC288;
 extern u8 actors[];                             /* unknown layout; byte-addressed storage */
 extern u8 D_800CC5FC[];                             /* unknown layout; byte-addressed storage */
@@ -197,11 +197,11 @@ void func_150F34F4(u8 *arg0) {
     D_800CC288 = (s32) D_800BE710;
     temp_t2 = *D_800BE728;
     temp_v0 = currentActorIndex;
-    D_800CC284 = temp_t2;
+    currentControllerPad = temp_t2;
     if ((maxPlayerIndex >= (s32) temp_v0) && (*(((u8 *) D_800DDE3C) + temp_v0) != 0) && (D_800DDDC8[temp_v0] > 0.75f) && (menuState != 2)) {
         ((Game120950Input *) temp_t2)->stickX = 0;
-        ((Game120950Input *) D_800CC284)->stickY = 0;
-        ((Game120950Input *) D_800CC284)->buttons = 0U;
+        ((Game120950Input *) currentControllerPad)->stickY = 0;
+        ((Game120950Input *) currentControllerPad)->buttons = 0U;
         D_800CC288 = 0;
     }
     temp_v0_2 = ((Game120950Actor *) arg0)->field_103;
@@ -228,9 +228,9 @@ void func_150F34F4(u8 *arg0) {
         }
     } else if (((Game120950Actor *) arg0)->field_102 == 0) {
         ((Game120950Actor *) arg0)->field_AD = 0;
-        sp7E = yawFromXZDelta((f32) ((Game120950Input *) D_800CC284)->stickX, (f32) ((Game120950Input *) D_800CC284)->stickY, 0);
-        var_fv1 = func_1505A5CC(D_800CC284);
-        if (((Game120950Input *) D_800CC284)->buttons & 0x10) {
+        sp7E = yawFromXZDelta((f32) ((Game120950Input *) currentControllerPad)->stickX, (f32) ((Game120950Input *) currentControllerPad)->stickY, 0);
+        var_fv1 = func_1505A5CC(currentControllerPad);
+        if (((Game120950Input *) currentControllerPad)->buttons & 0x10) {
             var_fv1 = 0.0f;
         }
         ((Game120950Actor *) arg0)->field_78 = (u16) ((Game120950Actor *) arg0)->field_7A;
@@ -265,8 +265,8 @@ void func_150F34F4(u8 *arg0) {
         if (sp68 > 60.0f) {
             sp68 = 60.0f;
         }
-        sp6C = (f32) ((Game120950Input *) D_800CC284)->stickY * 1.25f;
-        temp_t6 = ((Game120950Input *) D_800CC284)->buttons & 0x10;
+        sp6C = (f32) ((Game120950Input *) currentControllerPad)->stickY * 1.25f;
+        temp_t6 = ((Game120950Input *) currentControllerPad)->buttons & 0x10;
         if (temp_t6 != 0) {
             sp6C = 0.0f;
         }
@@ -308,7 +308,7 @@ void func_150F34F4(u8 *arg0) {
             sp6C = 40.0f;
         }
         temp_fv0_2 = ((Game120950Actor *) arg0)->field_C4;
-        ((Game120950Actor *) arg0)->field_C4 = (f32) (temp_fv0_2 + (((f32) ((Game120950Input *) D_800CC284)->stickX - temp_fv0_2) * (D_800A1990 * actorFrameDelta)));
+        ((Game120950Actor *) arg0)->field_C4 = (f32) (temp_fv0_2 + (((f32) ((Game120950Input *) currentControllerPad)->stickX - temp_fv0_2) * (D_800A1990 * actorFrameDelta)));
         temp_ft0 = ((Game120950Actor *) arg0)->field_C4 * actorFrameDelta * D_800A1994;
         ((Game120950Actor *) arg0)->field_7E = 0x19;
         temp_t9 = ((Game120950Actor *) arg0)->field_76 - (s32) (temp_ft0 * ((100.0f - sp68) * D_800A1998) * 220.0f);
@@ -327,13 +327,13 @@ void func_150F34F4(u8 *arg0) {
             ((Game120950Actor *) arg0)->field_86 = 0U;
             ((Game120950Actor *) arg0)->field_20 = 9.0f;
         }
-        var_v0 = ((Game120950Input *) D_800CC284)->buttons;
+        var_v0 = ((Game120950Input *) currentControllerPad)->buttons;
         if (!(var_v0 & 0x10)) {
             if (var_v0 & 0x8000) {
                 ((Game120950Actor *) arg0)->field_C0 = -22.0f;
                 sp68 = 1.0f;
                 var_fv0 = D_800A19A0;
-                var_v0 = ((Game120950Input *) D_800CC284)->buttons;
+                var_v0 = ((Game120950Input *) currentControllerPad)->buttons;
             }
             if (var_v0 & 0x4000) {
                 temp_fv1_2 = ((Game120950Actor *) arg0)->field_20;
@@ -382,11 +382,11 @@ block_80:
             }
         }
         ((Game120950Actor *) arg0)->field_AD = 0xA;
-        if (((Game120950Input *) D_800CC284)->buttons & 0x10) {
+        if (((Game120950Input *) currentControllerPad)->buttons & 0x10) {
             temp_fv0_5 = ((Game120950Actor *) arg0)->field_B8;
             ((Game120950Actor *) arg0)->field_20 = 0.0f;
             ((Game120950Actor *) arg0)->field_24 = 0.0f;
-            ((Game120950Actor *) arg0)->field_B8 = (f32) (temp_fv0_5 + (((f32) ((Game120950Input *) D_800CC284)->stickY - temp_fv0_5) * D_800A19C4));
+            ((Game120950Actor *) arg0)->field_B8 = (f32) (temp_fv0_5 + (((f32) ((Game120950Input *) currentControllerPad)->stickY - temp_fv0_5) * D_800A19C4));
         } else {
             temp_fv0_6 = (((Game120950Actor *) arg0)->field_20 - 0.0f) * -2.0f;
             ((Game120950Actor *) arg0)->field_B8 = temp_fv0_6;
@@ -404,7 +404,7 @@ block_80:
         if ((temp_v1_2 != 0) && (((Game120950Actor *) arg0)->field_28 < 50.0f)) {
             sp58 = 50.0f;
         }
-        if (!(((Game120950Input *) D_800CC284)->buttons & 0x10)) {
+        if (!(((Game120950Input *) currentControllerPad)->buttons & 0x10)) {
             temp_v0_5 = D_800CC26D;
             if ((temp_v0_5 != 0) && (temp_v1_2 == 0)) {
                 temp_a2 = actors + ((temp_v0_5 - 100) * 0x32C);
@@ -454,7 +454,7 @@ block_80:
         }
         if (((Game120950Actor *) arg0)->field_28 <= sp58) {
             ((Game120950Actor *) arg0)->field_3C = (f32) (((Game120950Actor *) arg0)->field_3C * D_800A19C8);
-            if ((((Game120950Input *) D_800CC284)->buttons & 0x4000) || (((Game120950Actor *) arg0)->field_86 != 0) || (((Game120950Actor *) arg0)->field_13C != 0)) {
+            if ((((Game120950Input *) currentControllerPad)->buttons & 0x4000) || (((Game120950Actor *) arg0)->field_86 != 0) || (((Game120950Actor *) arg0)->field_13C != 0)) {
                 if (((Game120950Actor *) arg0)->field_13C != 0) {
                     if (((Game120950Actor *) arg0)->field_20 < -10.0f) {
                         commandArg = 0xFF0100A7;
@@ -479,7 +479,7 @@ block_80:
                 ((Game120950Actor *) arg0)->field_28 = (f32) D_800A19CC;
             }
         }
-        if (!(((Game120950Input *) D_800CC284)->buttons & 0x10)) {
+        if (!(((Game120950Input *) currentControllerPad)->buttons & 0x10)) {
             ((Game120950Actor *) arg0)->field_B8 = (f32) (((Game120950Actor *) arg0)->field_B8 + 20.0f);
         } else {
             ((Game120950Actor *) arg0)->field_20 = (f32) (((Game120950Actor *) arg0)->field_B8 * D_800A19D0);

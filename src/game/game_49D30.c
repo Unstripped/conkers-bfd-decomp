@@ -162,9 +162,9 @@ typedef struct Game1CC3CEntry {
 
 void func_10004514(s32, s32, s32, s32);
 extern u8 D_2D4B0[];
-extern s8 D_80084070;
-extern s8 D_80084074;
-extern Game1CC3CEntry D_80084078[];
+extern s8 loadedRomRangeIndex;
+extern s8 loadedRomRangeAdjustment;
+extern Game1CC3CEntry levelRomRanges[];
 extern u8 *levelSettings;
 extern s32 D_800BEB98;
 
@@ -182,18 +182,18 @@ void func_1501CC3C(void) {
     if (D_800BEB98 == 1) {
         index += 2;
     }
-    if (index == D_80084070 && adjustment == D_80084074) {
+    if (index == loadedRomRangeIndex && adjustment == loadedRomRangeAdjustment) {
         return;
     }
-    func_10004514(D_80084078[index].start0 + (s32)D_2D4B0, (s32)D_800C1060, D_80084078[index].end0 - D_80084078[index].start0, 1);
-    D_800BEB9C = (D_80084078[index].end0 - D_80084078[index].start0) + D_800C1060;
-    func_10004514(D_80084078[index].start1 + (s32)D_2D4B0, (s32)D_800BEB9C, D_80084078[index].end1 - D_80084078[index].start1, 1);
-    D_80084070 = index;
+    func_10004514(levelRomRanges[index].start0 + (s32)D_2D4B0, (s32)D_800C1060, levelRomRanges[index].end0 - levelRomRanges[index].start0, 1);
+    D_800BEB9C = (levelRomRanges[index].end0 - levelRomRanges[index].start0) + D_800C1060;
+    func_10004514(levelRomRanges[index].start1 + (s32)D_2D4B0, (s32)D_800BEB9C, levelRomRanges[index].end1 - levelRomRanges[index].start1, 1);
+    loadedRomRangeIndex = index;
     total = index + adjustment;
-    D_80084074 = adjustment;
-    func_10004514(D_80084078[total].start0 + (s32)D_2D4B0, (s32)D_800BEBB0, D_80084078[total].end0 - D_80084078[total].start0, 1);
-    D_800BEAD0 = (D_80084078[total].end0 - D_80084078[total].start0) + D_800BEBB0;
-    func_10004514(D_80084078[total].start1 + (s32)D_2D4B0, (s32)D_800BEAD0, D_80084078[total].end1 - D_80084078[total].start1, 1);
+    loadedRomRangeAdjustment = adjustment;
+    func_10004514(levelRomRanges[total].start0 + (s32)D_2D4B0, (s32)D_800BEBB0, levelRomRanges[total].end0 - levelRomRanges[total].start0, 1);
+    D_800BEAD0 = (levelRomRanges[total].end0 - levelRomRanges[total].start0) + D_800BEBB0;
+    func_10004514(levelRomRanges[total].start1 + (s32)D_2D4B0, (s32)D_800BEAD0, levelRomRanges[total].end1 - levelRomRanges[total].start1, 1);
 }
 void func_1501CDC0(s32 set) {
     s32 i;
@@ -290,9 +290,9 @@ extern u16 D_800C3C8E;
 extern u8 D_800C35EA[];
 extern s32 D_800C3D50;
 extern u8 D_800C35F8;
-extern f32 D_800C3648;
-extern f32 D_800C364C;
-extern f32 D_800C3650;
+extern f32 cutsceneFovOffset;
+extern f32 cutsceneNearClip;
+extern f32 cutsceneFarClip;
 extern u8 D_800C3654;
 extern u8 D_800C3656[];
 extern u8 D_800C3658[];
@@ -332,9 +332,9 @@ void cutsceneReset(s32 set) {
     D_800C35EA[set] = 0;
     D_800C3D50 = 0;
     D_800C35F8 = 0xFF;
-    D_800C3648 = zero;
-    D_800C364C = zero;
-    D_800C3650 = zero;
+    cutsceneFovOffset = zero;
+    cutsceneNearClip = zero;
+    cutsceneFarClip = zero;
     (&D_800C3654)[set] = 0;
     D_800C3656[set] = 0;
     D_800C3658[set] = 1;
@@ -590,14 +590,14 @@ void cutsceneSkip(s32);
 s32 cutsceneSkipRequested(s32);
 void func_151F2D6C(s32, s32);
 extern s8 D_8008FD84;
-extern u8 D_800C3C88;
-extern u8 D_800C3C89;
+extern u8 cutsceneSkipState;
+extern u8 cutsceneSkipTimer;
 extern u8 D_800C35EA[];
 
 s32 func_151F2CDC(void);
 
 void cutsceneUpdateSkip(s32 set) {
-    if (D_800C3C88 == 0) {
+    if (cutsceneSkipState == 0) {
         if (D_800C35EA[set] != 1) {
             return;
         }
@@ -608,22 +608,22 @@ void cutsceneUpdateSkip(s32 set) {
         if (cutsceneDuration[set] - cutsceneTime[set] < 0x5B) {
             return;
         }
-        D_800C3C88 = 1;
-        D_800C3C89 = 0x1E;
+        cutsceneSkipState = 1;
+        cutsceneSkipTimer = 0x1E;
         screenFadeStart(0, 0, 0, 0x1E, 1, 0);
         func_1000E17C();
         if ((func_151F2CDC() == 1) || (func_151F2CDC() == 2)) {
             func_151F2D6C(0, 0x2B02);
         }
-    } else if (D_800C3C88 == 1) {
-        if (D_800BEA08 < D_800C3C89) {
-            D_800C3C89 -= D_800BEA08;
+    } else if (cutsceneSkipState == 1) {
+        if (D_800BEA08 < cutsceneSkipTimer) {
+            cutsceneSkipTimer -= D_800BEA08;
             return;
         }
-        D_800C3C89 = 0;
-        D_800C3C88 = 2;
+        cutsceneSkipTimer = 0;
+        cutsceneSkipState = 2;
         cutsceneSkip(set);
-        D_800C3C88 = 0;
+        cutsceneSkipState = 0;
     }
 }
 void cutsceneAdvanceTime(s32);
@@ -800,9 +800,9 @@ void func_1501E81C(s32 arg0, s32 arg1) {
         func_150235DC(arg1);
         func_1501EA18(arg1);
         cutsceneFreeTracks(arg1);
-        D_800C3648 = 0.0f;
-        D_800C364C = 0.0f;
-        D_800C3650 = 0.0f;
+        cutsceneFovOffset = 0.0f;
+        cutsceneNearClip = 0.0f;
+        cutsceneFarClip = 0.0f;
         func_1510B32C(0, view->field19C, view->field1A0, 1.0f);
         if (D_800C35C2 != 0) {
             s32 previousMode;
@@ -1158,7 +1158,7 @@ void func_1502178C(void *arg0, s32 set, s32 index) {
             *(f32 *)(actor + 0x18) = *(f32 *)(D_800C3958[set] + i * 0x44 + 4) + *(f32 *)(D_800C3958[set] + i * 0x44 + 0x38);
             *(f32 *)(actor + 0x1C) = *(f32 *)(D_800C3958[set] + i * 0x44 + 8);
             *(f32 *)(actor + 0x1CC) = *(f32 *)(actor + 0x18);
-            if (D_800C3C88 == 0) {
+            if (cutsceneSkipState == 0) {
                 *(f32 *)(actor + 0x3C) = (*(f32 *)(actor + 0x14) - old[0]) * (*(f32 *)(actor + 0x14) - old[0]) +
                                          (*(f32 *)(actor + 0x1C) - old[2]) * (*(f32 *)(actor + 0x1C) - old[2]);
                 if (*(f32 *)(actor + 0x3C) != 0) {
@@ -1695,10 +1695,10 @@ s32 func_15023264(s32 set, s32 arg1) {
     return best;
 }
 void func_100226F0(void *arg0, s32 arg1);
-extern u8 D_800C3CA0;
+extern u8 cutsceneResourceSlots;
 
 void func_150233BC(void) {
-    func_100226F0(&D_800C3CA0, 0xA8);
+    func_100226F0(&cutsceneResourceSlots, 0xA8);
 }
 extern u8 D_800C3D48;
 
@@ -1706,7 +1706,7 @@ void func_150233E4(void) {
     u8 *record;
     u8 *end;
 
-    end = (record = &D_800C3CA0, &D_800C3D48);
+    end = (record = &cutsceneResourceSlots, &D_800C3D48);
     do {
         if (*(s16 *)record != 0) {
             func_1516D2E0(*(void **)(record + 0x34));
@@ -1736,17 +1736,17 @@ Game49D30Record *func_150234A4(s32 arg0, s32 arg1) {
     found = NULL;
     slot = NULL;
     for (i = 0; i < 3; i++) {
-        if ((((Game49D30Record *)&D_800C3CA0) + i)->active == arg0) {
-            if (arg1 != 0 && (((Game49D30Record *)&D_800C3CA0) + i)->flagC != 0) {
-                slot = (Game49D30Record *)&D_800C3CA0;
+        if ((((Game49D30Record *)&cutsceneResourceSlots) + i)->active == arg0) {
+            if (arg1 != 0 && (((Game49D30Record *)&cutsceneResourceSlots) + i)->flagC != 0) {
+                slot = (Game49D30Record *)&cutsceneResourceSlots;
                 func_15023440(slot, 1);
             } else {
-                found = ((Game49D30Record *)&D_800C3CA0) + i;
+                found = ((Game49D30Record *)&cutsceneResourceSlots) + i;
             }
             break;
         }
-        if ((((Game49D30Record *)&D_800C3CA0) + i)->active == 0) {
-            slot = ((Game49D30Record *)&D_800C3CA0) + i;
+        if ((((Game49D30Record *)&cutsceneResourceSlots) + i)->active == 0) {
+            slot = ((Game49D30Record *)&cutsceneResourceSlots) + i;
             if (arg1 != 0 && slot->flagC != 0) {
                 func_15023440(slot, 1);
             }
@@ -1754,7 +1754,7 @@ Game49D30Record *func_150234A4(s32 arg0, s32 arg1) {
         }
     }
     if (i == 3) {
-        slot = (Game49D30Record *)&D_800C3CA0;
+        slot = (Game49D30Record *)&cutsceneResourceSlots;
         func_15023440(slot, 1);
     }
     if (found != NULL) {

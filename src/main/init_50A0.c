@@ -93,10 +93,10 @@ extern u8 prenmiReceived;
 extern ThreadState D_80031AE0;
 extern ThreadState D_80035910;
 extern u8 D_80084064;
-extern D3EPakDevice D_800BE760[4];
-extern OSMesgQueue D_800BE900;
-extern u8 D_800BE944[4];
-extern u8 D_800BE948[4];
+extern D3EPakDevice rumblePaks[4];
+extern OSMesgQueue siMesgQueue;
+extern u8 rumblePakReady[4];
+extern u8 rumbleMotorRunning[4];
 extern OSMesg D_800BE990;
 void func_80022E00(ThreadState *);
 void func_80022BB0(ThreadState *, s32);
@@ -126,13 +126,13 @@ void func_800052A0(void *arg0) {
     func_80022BB0(NULL, 0xB);
     if (D_8002AAE4 != 0) {
         if (D_80084064 == 0) {
-            func_80023440(&D_800BE900, &D_800BE990, 1);
+            func_80023440(&siMesgQueue, &D_800BE990, 1);
         }
         for (i = 0; i < 4; i++) {
-            if (D_800BE944[i] != 0) {
-                func_800057E0(&D_800BE900, &D_800BE760[i], i);
-                func_80005570(&D_800BE760[i]);
-                D_800BE948[i] = 0;
+            if (rumblePakReady[i] != 0) {
+                func_800057E0(&siMesgQueue, &rumblePaks[i], i);
+                func_80005570(&rumblePaks[i]);
+                rumbleMotorRunning[i] = 0;
             }
         }
     }

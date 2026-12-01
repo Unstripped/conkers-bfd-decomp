@@ -27,9 +27,9 @@ extern Game1A0E60State *levelSettings;
 extern Game1A0E60Vertex *D_800B0E10;
 extern Game1A0E60Group **D_800B0E30;
 extern u8 *D_800B0E34;
-extern Game1A0E60Color *D_800BE510;
-extern Game1A0E60Color ***D_800BE520;
-extern u16 *D_800BE524;
+extern Game1A0E60Color *vertexColorBuffers;
+extern Game1A0E60Color ***groupColorTable;
+extern u16 *vertexColorOffset;
 extern u8 drawBufferIndex;
 extern u8 *placedObjects;
 
@@ -78,10 +78,10 @@ void func_151739B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
                     do {
                         count = *indices;
                         if (!(levelSettings->flags & 4)) {
-                            if (arg1 == 0) color = &D_800BE510[count];
-                            else color = (Game1A0E60Color *)((u8 *)D_800BE510 + D_800BE524[arg4] * 3 + count * 3);
+                            if (arg1 == 0) color = &vertexColorBuffers[count];
+                            else color = (Game1A0E60Color *)((u8 *)vertexColorBuffers + vertexColorOffset[arg4] * 3 + count * 3);
                         } else {
-                            color = (Game1A0E60Color *)((u8 *)D_800BE520[arg0][groupIndex] + colorOffset);
+                            color = (Game1A0E60Color *)((u8 *)groupColorTable[arg0][groupIndex] + colorOffset);
                         }
                         red = color->red;
                         vertex = &vertices[count];

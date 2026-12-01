@@ -27,7 +27,7 @@ f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 void func_1510B5F8(s32, void *, f32, f32, f32, f32, f32);
 extern f32 D_800A2C24, D_800A2C28;
-extern f32 D_800C3648, D_800C364C, D_800C3650;
+extern f32 cutsceneFovOffset, cutsceneNearClip, cutsceneFarClip;
 
 void func_1510B128(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     f32 field_of_view;
@@ -36,9 +36,9 @@ void func_1510B128(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
 
     offset = arg0 * 0x180;
     *(f32 *)(renderViews + offset + 0x74) =
-        *(f32 *)(renderViews + offset + 0x6C) + arg1 + D_800C3648;
+        *(f32 *)(renderViews + offset + 0x6C) + arg1 + cutsceneFovOffset;
     *(f32 *)(renderViews + offset + 0x78) =
-        *(f32 *)(renderViews + offset + 0x70) + arg2 + D_800C3648;
+        *(f32 *)(renderViews + offset + 0x70) + arg2 + cutsceneFovOffset;
     {
         f32 angle;
         f32 cosine;
@@ -55,15 +55,15 @@ void func_1510B128(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
         *(f32 *)(renderViews + offset + 0x20) = *(f32 *)(renderViews + offset + 0x18) * projection *
                                                 *(f32 *)(renderViews + offset + 0x80) * arg3;
     }
-    if (D_800C364C != 0.0f) {
-        field_of_view = D_800C364C;
+    if (cutsceneNearClip != 0.0f) {
+        field_of_view = cutsceneNearClip;
     } else if (arg4 != 0.0f) {
         field_of_view = arg4;
     } else {
         field_of_view = nearClipDistance;
     }
-    if (D_800C3650 != 0.0f) {
-        depth = D_800C3650;
+    if (cutsceneFarClip != 0.0f) {
+        depth = cutsceneFarClip;
     } else {
         depth = farClipDistance;
     }

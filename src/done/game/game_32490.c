@@ -8,8 +8,8 @@
 void func_10004074(s32);
 void *func_10003C40(s32, s32, s32, s32);
 s32 func_1502B7F0(s32 *, s32, ...);
-extern s32 D_800C6650;
-extern u32 D_800C6654;
+extern s32 proximitySpheres;
+extern u32 proximitySphereCount;
 
 typedef struct {
     f32 x;
@@ -40,18 +40,18 @@ s32 func_15004FE0(s32 arg0) {
     source = NULL;
     i = 0;
     count = func_1502B7F0((s32 *)&source, 3, 0xC, arg0, 3) / 24U;
-    D_800C6650 = (s32)func_10003C40(count * 20, 1, 1, 0);
-    D_800C6654 = count;
+    proximitySpheres = (s32)func_10003C40(count * 20, 1, 1, 0);
+    proximitySphereCount = count;
     while (count > 0) {
-        ((Game32490Out *)D_800C6650)[i].x = source[i].x;
-        ((Game32490Out *)D_800C6650)[i].y = source[i].y;
-        ((Game32490Out *)D_800C6650)[i].z = source[i].z;
-        ((Game32490Out *)D_800C6650)[i].unk6 = 0;
-        ((Game32490Out *)D_800C6650)[i].rsq = source[i].r * source[i].r;
-        ((Game32490Out *)D_800C6650)[i].unkC = source[i].unk10;
-        ((Game32490Out *)D_800C6650)[i].xmax = source[i].x + source[i].r;
-        ((Game32490Out *)D_800C6650)[i].xmin = source[i].x - source[i].r;
-        ((Game32490Out *)D_800C6650)[i].unk12 = source[i].unk14;
+        ((Game32490Out *)proximitySpheres)[i].x = source[i].x;
+        ((Game32490Out *)proximitySpheres)[i].y = source[i].y;
+        ((Game32490Out *)proximitySpheres)[i].z = source[i].z;
+        ((Game32490Out *)proximitySpheres)[i].unk6 = 0;
+        ((Game32490Out *)proximitySpheres)[i].rsq = source[i].r * source[i].r;
+        ((Game32490Out *)proximitySpheres)[i].unkC = source[i].unk10;
+        ((Game32490Out *)proximitySpheres)[i].xmax = source[i].x + source[i].r;
+        ((Game32490Out *)proximitySpheres)[i].xmin = source[i].x - source[i].r;
+        ((Game32490Out *)proximitySpheres)[i].unk12 = source[i].unk14;
         count--;
         i++;
     }

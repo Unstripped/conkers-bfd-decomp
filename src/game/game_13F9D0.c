@@ -918,7 +918,7 @@ typedef struct {
 } Game13F9D0PtrTriple;
 
 extern Game13F9D0PtrTriple *D_800DBDD8[];
-extern s32 D_800DBE18[];
+extern s32 slotTriangleCount[];
 extern s32 D_800DBF9C;
 extern s32 D_800DBFA0;
 extern s32 D_800DBFA4;
@@ -931,7 +931,7 @@ void func_15114F44(s32 arg0, s32 arg1, s32 arg2) {
     if ((currentLevel == 0x12) || (currentLevel == 0x36) || (currentLevel == 0x13)) {
         for (i = 0; i < 2; i++) {
             entries = D_800DBDD8[i];
-            for (j = 0; j < D_800DBE18[i]; j++) {
+            for (j = 0; j < slotTriangleCount[i]; j++) {
                 if (((entries[j].a & 0xF0000000) != 0x80000000) ||
                     ((entries[j].b & 0xF0000000) != 0x80000000) ||
                     ((entries[j].c & 0xF0000000) != 0x80000000) ||

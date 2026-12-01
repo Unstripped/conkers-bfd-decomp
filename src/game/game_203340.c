@@ -114,7 +114,7 @@ Game203340Command *func_151D6418(Game203340Command *arg0, s32 arg1, s32 arg2, s3
 }
 void func_100043B4(void *, s32);
 extern u8 D_80038080;
-extern s32 D_800BE570;
+extern s32 feedbackFrameBuffer;
 extern s8 D_800BE574;
 extern s8 D_800BE575;
 extern s32 currentLevel;
@@ -130,9 +130,9 @@ void func_151D66F0(s32 arg0, s32 arg1) {
         } else {
             D_800BE575 = 0;
         }
-        if ((arg0 == 0) && (D_800BE570 != 0)) {
-            func_100043B4((void *)D_800BE570, 3);
-            D_800BE570 = 0;
+        if ((arg0 == 0) && (feedbackFrameBuffer != 0)) {
+            func_100043B4((void *)feedbackFrameBuffer, 3);
+            feedbackFrameBuffer = 0;
         }
     }
 }
@@ -154,15 +154,15 @@ Game203340Command *func_151D6778(Game203340Command *arg0) {
     flags = (u8)D_800BE574;
     if (flags != 0) {
         { Game203340Command *command = arg0++; command->first = _SHIFTL(0xE7, 24, 8); command->second = 0; }
-        if (D_800BE570 != 0) {
-            arg0 = func_151D6418(arg0, D_800BE570, 0, flags);
+        if (feedbackFrameBuffer != 0) {
+            arg0 = func_151D6418(arg0, feedbackFrameBuffer, 0, flags);
         } else {
-            D_800BE570 = func_10003C40(framebufferWidth * framebufferHeight * 2, 1, 3, 1);
-            if (D_800BE570 == 0) {
+            feedbackFrameBuffer = func_10003C40(framebufferWidth * framebufferHeight * 2, 1, 3, 1);
+            if (feedbackFrameBuffer == 0) {
                 return arg0;
             }
         }
-        { Game203340Command *command = arg0++; command->first = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(framebufferWidth - 1, 0, 12); command->second = D_800BE570; }
+        { Game203340Command *command = arg0++; command->first = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(framebufferWidth - 1, 0, 12); command->second = feedbackFrameBuffer; }
         { Game203340Command *command = arg0++; command->first = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((f32)(0) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(0) * 4.0f), 0, 12); command->second = _SHIFTL(0, 24, 2) | _SHIFTL((s32)((f32)(framebufferWidth) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(framebufferHeight) * 4.0f), 0, 12); }
         arg0 = func_151D5E90(arg0, D_8002AAE8[drawBufferIndex], 0, 4);
         { Game203340Command *command = arg0++; command->first = 0xEF082C3F; command->second = 0x552230; }

@@ -906,7 +906,7 @@ extern u8 D_800A58AC[];
 extern u8 D_800A58B8[];
 extern u8 D_800A58C4[];
 extern f32 D_800A5E04;
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 
 void func_1514DE94(s32 actor) {
     void *effect;
@@ -914,7 +914,7 @@ void func_1514DE94(s32 actor) {
     func_15160CDC(actor, 0xC, D_800A58AC, D_800A58B8, D_800A5E04,
                   2, 0x12C, 0xFF, 0xFF, 0xFF, 0xFF, 0, 1, 1, 0xFF, 1);
     effect = (void *)actorStartActionList(actor, 0x3C, 1.0f, 0);
-    if (D_800BE9B4 == 0) {
+    if (levelJustLoaded == 0) {
         *(s32 *)((u8 *)effect + 0x38) = 0x960;
     }
     effect = func_15160A58((void *)actor, 0, D_800A58C4, 2, 0x12C,

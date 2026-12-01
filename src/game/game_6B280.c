@@ -10,8 +10,8 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern struct D6JGame6B280Entry *D_800C6650;
-extern u32 D_800C6654;
+extern struct D6JGame6B280Entry *proximitySpheres;
+extern u32 proximitySphereCount;
 
 typedef struct D6JGame6B280Entry {
     s16 x;
@@ -26,11 +26,11 @@ typedef struct D6JGame6B280Entry {
 } D6JGame6B280Entry;
 
 void func_1503DDD0(s32 arg0) {
-    if (arg0 >= 0 && (u32)arg0 < D_800C6654) {
-        D_800C6650[arg0].flags = 2;
-        arg0 = D_800C6654 - 1;
-        while (D_800C6654 != 0 && (D_800C6650[arg0].flags & 2)) {
-            D_800C6654--;
+    if (arg0 >= 0 && (u32)arg0 < proximitySphereCount) {
+        proximitySpheres[arg0].flags = 2;
+        arg0 = proximitySphereCount - 1;
+        while (proximitySphereCount != 0 && (proximitySpheres[arg0].flags & 2)) {
+            proximitySphereCount--;
             arg0--;
         }
     }

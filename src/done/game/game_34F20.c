@@ -18,19 +18,19 @@ void func_1503FB08(void);
 void func_15089BB0(void);
 extern u8 D_80087280[];
 extern s8 D_800BE938;
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 extern u8 D_800BE9ED;
 extern s32 currentLevel;
 extern s32 nextLevel;
 extern u8 D_800D18A8;
 extern s32 D_800D2138;
-extern u8 D_800DD2C0;
+extern u8 warpDestinationEntries;
 
 void func_15007A70(s16 arg0, s16 arg1, s16 arg2) {
-    D_800BE9B4 = 2;
+    levelJustLoaded = 2;
     func_1503FB08();
     currentLevel = nextLevel = arg2;
-    func_15172C50(D_800DD2C0);
+    func_15172C50(warpDestinationEntries);
     func_15008230();
     func_15005270();
     func_15017300(arg0, arg1);
@@ -151,9 +151,9 @@ typedef struct Game34F20Actor {
 
 extern Game34F20Actor actors[];
 extern u8 D_800D121C[];
-extern s16 D_800D2340;
-extern u8 D_800D2456;
-extern u8 D_800D2457;
+extern s16 activePlayerMask;
+extern u8 healthSliceCount;
+extern u8 displayedHealthSlices;
 extern s8 D_800D2E43;
 extern void *gameFlags;
 extern s32 D_800DC9F0;
@@ -173,8 +173,8 @@ void func_15007B3C(void) {
     s32 j;
     s32 count;
 
-    if (D_800BE9B4 == 0) {
-        D_800BE9B4 = 1;
+    if (levelJustLoaded == 0) {
+        levelJustLoaded = 1;
     }
     func_10004308();
     func_15002FB4(nextLevel);
@@ -219,7 +219,7 @@ void func_15007B3C(void) {
     D_800E0920 = 0;
     func_15008840();
     D_8003E384 = 1;
-    resource = D_800DD2C0;
+    resource = warpDestinationEntries;
     slot = func_1507E114((s32)&resource);
     if (menuState == 2) {
         resource = D_800E0BD1;
@@ -239,7 +239,7 @@ void func_15007B3C(void) {
         func_10003ACC(0, 0, 0);
     }
     if ((multiplayerActive == 0) && !(*((u8 *)gameFlags + 0x18) & 1)) {
-        D_800D2457 = D_800D2456 = 3;
+        displayedHealthSlices = healthSliceCount = 3;
         func_15085710(0, 5, 3);
     }
     func_15002F40(currentLevel);
@@ -304,7 +304,7 @@ void func_15007B3C(void) {
     frameTicks = 2;
     func_15015910();
     func_15004F10();
-    func_1501748C(D_800D2340);
+    func_1501748C(activePlayerMask);
     func_1500C1E0();
     func_15004E00();
     func_15004D50();
@@ -353,12 +353,11 @@ void func_15007B3C(void) {
     func_151D8DE8();
 }
 extern s32 D_800CBE00;
-extern s32 D_800D245C;
+extern s32 healthDebrisNodes;
 extern s32 D_800D2548;
 extern s32 D_800D3668;
 extern s32 D_800DDD64;
 extern s32 D_800DF7C8;
-extern s32 D_800DF7D0;
 
 void func_150081E4(void) {
     s32 i;
@@ -369,15 +368,15 @@ void func_150081E4(void) {
     for (i = 0; i < 2; i++) {
         (&D_800DF7C8)[i] = 0;
     }
-    D_800D245C = 0;
+    healthDebrisNodes = 0;
     D_800D2548 = 0;
 }
 extern u8 D_800C35C4;
-extern s8 D_800C3C88;
+extern s8 cutsceneSkipState;
 
 void func_15008230(void) {
     D_800C35C4 = 0;
-    D_800C3C88 = 0;
+    cutsceneSkipState = 0;
 }
 extern s8 D_800C3638;
 extern s8 D_800C3663;
@@ -393,7 +392,7 @@ typedef struct Game34F20Slot {
     u8 padD[0x2B];
 } Game34F20Slot;
 
-extern Game34F20Slot D_800C3CA0[];
+extern Game34F20Slot cutsceneResourceSlots[];
 extern Game34F20Slot D_800C3D48[];
 void cutsceneReset(s32);
 
@@ -407,8 +406,8 @@ void func_15008248(s32 arg0) {
     cutsceneReset(1);
     D_800C3663 = 0;
     for (i = 0; i < 3; i++) {
-        D_800C3CA0[i].field_0 = 0;
-        D_800C3CA0[i].field_C = 0;
+        cutsceneResourceSlots[i].field_0 = 0;
+        cutsceneResourceSlots[i].field_C = 0;
     }
     D_800C3681 = 0;
     D_800C3682 = 0;

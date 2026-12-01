@@ -24,22 +24,22 @@ typedef struct Game2AB04Entry {
 } Game2AB04Entry;
 
 void func_10023A10(void *, void *, s32);
-extern Game2AB04Entry D_800C3D68[];
+extern Game2AB04Entry romPairCache[];
 
 void func_1502AB04(s32 arg0, s32 *pairs, s32 kind, s32 address) {
     register s32 saved_arg0 = arg0; // FAKE: register copy of arg0 kept; using arg0 directly changes the frame to 0x20 and the saved registers (fdiff 1)
     s32 index;
 
     if (saved_arg0 != 0) {
-        func_10023A10(&D_800C3D68[saved_arg0], D_800C3D68,
+        func_10023A10(&romPairCache[saved_arg0], romPairCache,
                        ((-saved_arg0) << 4) + 0x100);
     }
     index = 0x10 - saved_arg0;
     if ((u32)index < 0x10U) {
         do {
-            D_800C3D68[index].values = *(Game2AB04Pair *)pairs;
-            D_800C3D68[index].kind = kind;
-            D_800C3D68[index].address = address;
+            romPairCache[index].values = *(Game2AB04Pair *)pairs;
+            romPairCache[index].kind = kind;
+            romPairCache[index].address = address;
             pairs += 2;
             address += 8;
             index++;
@@ -47,7 +47,7 @@ void func_1502AB04(s32 arg0, s32 *pairs, s32 kind, s32 address) {
     }
 }
 void func_10004514(s32, s32, s32, s32);
-extern s32 D_800C3D60;
+extern s32 romPairCacheStamp;
 extern Game2AB04Entry D_800C3E58;
 
 s32 func_1502AC88(u8 *arg0, s32 slot, s32 *outSecond) {
@@ -61,25 +61,25 @@ s32 func_1502AC88(u8 *arg0, s32 slot, s32 *outSecond) {
 
     arg0 = (u8 *)(((u32)arg0 + ((u32)slot << 3)) | 0x80000000U);
     for (index = 0; index != 16; index++) {
-        if ((s32)arg0 == D_800C3D68[index].address) {
-            saved = D_800C3D68[index];
+        if ((s32)arg0 == romPairCache[index].address) {
+            saved = romPairCache[index];
             for (shift = index; shift < 15U; shift++) {
-                D_800C3D68[shift] = D_800C3D68[shift + 1];
+                romPairCache[shift] = romPairCache[shift + 1];
             }
             D_800C3E58 = saved;
-            D_800C3D68[15].kind = D_800C3D60;
-            *outSecond = D_800C3D68[15].values.value1;
-            return D_800C3D68[15].values.value0;
+            romPairCache[15].kind = romPairCacheStamp;
+            *outSecond = romPairCache[15].values.value1;
+            return romPairCache[15].values.value0;
         }
     }
     aligned = (s32)&transfer.bytes[8] & ~15;
-    D_800C3D60++;
+    romPairCacheStamp++;
     func_10004514((s32)arg0 & 0x7FFFFFF0, aligned,
                    (((s32)arg0 & 14) + 31) & ~15, 1);
     values = (s32 *)(aligned + ((u32)arg0 & 15));
     result = values[0];
     *outSecond = values[1];
-    func_1502AB04(2, values, D_800C3D60, (s32)arg0);
+    func_1502AB04(2, values, romPairCacheStamp, (s32)arg0);
     return result;
 }
 

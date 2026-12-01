@@ -225,8 +225,8 @@ extern s32 D_800D2C2C;
 extern s8 D_800D2C68;
 extern s32 D_800D3668[1];
 extern s32 D_800D366C;
-extern s32 D_800DBE38;
-extern s32 D_800DBE3C;
+extern s32 pendingTriangleCount;
+extern s32 collisionTriangles;
 extern s8 D_800DBE62;
 extern s32 placedObjectCount;
 extern Game305D0Record *placedObjects;
@@ -266,10 +266,10 @@ void func_15003668(s32 arg0) {
     for (secondOffset = 0; index < placedObjectCount; index++, secondOffset += 0xA0) {
         record = (Game305D0Record *)((u32)placedObjects + secondOffset);
         if ((record->flags & 0x60) != 0x20) {
-            start = D_800DBE38;
-            record->start = D_800DBE38;
+            start = pendingTriangleCount;
+            record->start = pendingTriangleCount;
             func_15001460((void *)((Game305D0Record *)((u32)placedObjects + secondOffset))->resource);
-            ((Game305D0Record *)((u32)placedObjects + secondOffset))->length = D_800DBE38 - start;
+            ((Game305D0Record *)((u32)placedObjects + secondOffset))->length = pendingTriangleCount - start;
         } else {
             record->start = 0;
             ((Game305D0Record *)((u32)placedObjects + secondOffset))->length = 0;
@@ -278,7 +278,7 @@ void func_15003668(s32 arg0) {
     func_150026E8(2);
     D_800D2C68 = 0;
     groundHits[0] = 0;
-    groundHits[1] = D_800DBE3C << 8;
+    groundHits[1] = collisionTriangles << 8;
     func_1510F800(0);
     size = (func_15002878() + 7) & ~7;
     D_800D3668[0] = D_8003809C;
@@ -318,15 +318,15 @@ s32 func_1500390C(s32 cachedAddress) {
 void func_150039B0(s32 arg0) {
 
 }
-extern s32 D_800DBE5C;
+extern s32 triangleAttributes;
 
 void func_150039BC(s32 arg0) {
     s32 v;
 
     v = arg0;
-    D_800DBE5C = v;
+    triangleAttributes = v;
     if (v != 0) {
         v = (s32)(((u32)v + 8U) & 0xFFFFFFFFFFFFFFFFu);
-        D_800DBE5C = v;
+        triangleAttributes = v;
     }
 }

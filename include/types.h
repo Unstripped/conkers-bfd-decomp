@@ -629,10 +629,10 @@ struct struct108 {
     /* 0x190 */ f32 unk190;      // used
     /* 0x194 */ f32 unk194;
                 f32 unk198;
-    /* 0x19C */ f32 unk19C;
-    /* 0x1A0 */ f32 unk1A0;
-    /* 0x1A4 */ f32 unk1A4;
-    /* 0x1A8 */ f32 unk1A8;
+    /* 0x19C */ f32 fovOffsetX;
+    /* 0x1A0 */ f32 fovOffsetY;
+    /* 0x1A4 */ f32 fovOffsetTargetX;
+    /* 0x1A8 */ f32 fovOffsetTargetY;
     /* 0x1AC */ u8  pad1AC[0x8];
     /* 0x1B4 */ s16 unk1B4;      // used
     /* 0x1B6 */ u16 unk1B6[0x15]; // 0x15 * 2 => 0x1E0
@@ -665,9 +665,9 @@ struct struct108 {
     /* 0x2B0 */ f32 unk2B0;
     /* 0x2B4 */ f32 unk2B4;
     /* 0x2B8 */ f32 unk2B8;
-    /* 0x2BC */ f32 unk2BC;
-    /* 0x2C0 */ f32 unk2C0;
-    /* 0x2C4 */ f32 unk2C4;
+    /* 0x2BC */ f32 lookAtX;
+    /* 0x2C0 */ f32 lookAtY;
+    /* 0x2C4 */ f32 lookAtZ;
     /* 0x2C8 */ s32 unk2C8;
     /* 0x2CC */ s32 unk2CC;
     /* 0x2D0 */ s32 unk2D0;

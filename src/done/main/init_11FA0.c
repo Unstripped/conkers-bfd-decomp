@@ -39,7 +39,7 @@ extern MainSelectorPair D_8002BA10;
 extern MainSelectorPair D_8002BA18;
 extern u8 *cameras;
 extern u8 *levelSettings;
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 extern f32 frameDelta;
 extern f32 D_80042780[2];
 extern f32 D_80042788[2];
@@ -94,7 +94,7 @@ void func_80012020(void) {
         case 4:
             D_8004277C = 4;
             gains.values[1] = 127.0f;
-            if (D_800BE9B4 != 0) {
+            if (levelJustLoaded != 0) {
                 frequencies.values[1] = 400.0f;
             } else {
                 frequencies.values[1] = D_80042784 + (400.0f - D_80042784);

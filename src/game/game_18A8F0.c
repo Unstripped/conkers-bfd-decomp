@@ -248,9 +248,9 @@ u32 *lightsBuildViewCommands(u32 *cursor, s32 view, s32 x, s32 y, s32 z, u32 col
         f32 len;
         f32 d[3];
 
-        d[0] = cameras[view].unk2BC - cameras[view].x_position;
-        d[1] = cameras[view].unk2C0 - cameras[view].y_position;
-        d[2] = cameras[view].unk2C4 - cameras[view].z_position;
+        d[0] = cameras[view].lookAtX - cameras[view].x_position;
+        d[1] = cameras[view].lookAtY - cameras[view].y_position;
+        d[2] = cameras[view].lookAtZ - cameras[view].z_position;
         len = sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
         if (len != 0) {
             len = 1000.0f / len;

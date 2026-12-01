@@ -18,18 +18,18 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern u8 D_800D2460[][0x10];
+extern u8 screenParticles[][0x10];
 extern s8 D_800D246D;
 extern s8 D_800D247D;
-extern s32 D_800D24C0;
+extern s32 screenParticleCooldown;
 
 void func_1508F060(void) {
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        D_800D2460[i][13] = 0;
+        screenParticles[i][13] = 0;
     }
-    D_800D24C0 = 0;
+    screenParticleCooldown = 0;
 }
 void func_1508F9F4(void);
 void func_1508F0D4(void);
@@ -55,24 +55,24 @@ void func_151EFEB8(void *, s32);
 void decomposeMatrix(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern u8 D_800D2456;
-extern GameBC510Node *D_800D245C;
+extern u8 healthSliceCount;
+extern GameBC510Node *healthDebrisNodes;
 extern u8 drawBufferIndex;
-extern u8 D_800D2590[];
-extern f32 D_800D2890[];
+extern u8 healthSliceMatrices[];
+extern f32 healthHudWobbleVelocity[];
 
 void func_100043B4(void *, s32);
 void func_10010F30(s32, s32, s32, s32, s32);
 void func_1508F7BC(void);
 void func_1508F9C4(void);
-extern u8 D_800D2457;
+extern u8 displayedHealthSlices;
 extern u8 D_800CC49A;
-extern s32 D_800D2444;
-extern s16 D_8009DCB4;
+extern s32 healthHudTimer;
+extern s16 healthHudPositions;
 extern s16 D_8009DCBA;
-extern f32 D_800D2428;
-extern f32 D_800D2410[];
-extern f32 D_800D2438[];
+extern f32 healthHudPosition;
+extern f32 healthSliceScale[];
+extern f32 healthHudWobble[];
 extern s32 frameTicks;
 
 void func_1508F0D4(void) {
@@ -84,8 +84,8 @@ void func_1508F0D4(void) {
     GameBC510Node *node;
     GameBC510Node **link;
 
-    link = &D_800D245C;
-    node = D_800D245C;
+    link = &healthDebrisNodes;
+    node = healthDebrisNodes;
     while (node != NULL) {
         node->field90[1] -= 5.0f;
         node->field84[0] += node->field90[0];
@@ -105,73 +105,73 @@ void func_1508F0D4(void) {
         }
         node = node->next;
     }
-    if (D_800CC49A < D_800D2457) {
-        D_800D2444 = 240;
-        while (D_800CC49A != D_800D2457) {
-            D_800D2457--;
-            if (D_800D2428 == (f32)D_8009DCBA) {
+    if (D_800CC49A < displayedHealthSlices) {
+        healthHudTimer = 240;
+        while (D_800CC49A != displayedHealthSlices) {
+            displayedHealthSlices--;
+            if (healthHudPosition == (f32)D_8009DCBA) {
                 func_1508F7BC();
             }
         }
         func_10010F30(0x1A6, 0x7FFF, 0x40, 0, 0);
-    } else if (D_800D2457 < D_800CC49A) {
-        D_800D2444 = 240;
-        while (D_800CC49A != D_800D2457) {
-            D_800D2457++;
-            if (D_800D2428 == (f32)D_8009DCBA) {
+    } else if (displayedHealthSlices < D_800CC49A) {
+        healthHudTimer = 240;
+        while (D_800CC49A != displayedHealthSlices) {
+            displayedHealthSlices++;
+            if (healthHudPosition == (f32)D_8009DCBA) {
                 func_1508F9C4();
             }
         }
     }
-    if (D_800D2444 != 0) {
-        if (D_800D2428 == (f32)D_8009DCBA) {
-            D_800D2444 -= frameTicks;
-            if (D_800D2444 <= 0) {
-                D_800D2444 = 0;
+    if (healthHudTimer != 0) {
+        if (healthHudPosition == (f32)D_8009DCBA) {
+            healthHudTimer -= frameTicks;
+            if (healthHudTimer <= 0) {
+                healthHudTimer = 0;
             }
             for (i = 0; i < 3; i += 2) {
                 for (j = 0; j < frameTicks; j++) {
-                    D_800D2890[i] += D_800D2438[i] * -0.1f;
-                    D_800D2890[i] *= 0.85f;
-                    D_800D2438[i] += D_800D2890[i] * frameTicks;
+                    healthHudWobbleVelocity[i] += healthHudWobble[i] * -0.1f;
+                    healthHudWobbleVelocity[i] *= 0.85f;
+                    healthHudWobble[i] += healthHudWobbleVelocity[i] * frameTicks;
                 }
             }
-        } else if (D_800D2457 < D_800D2456) {
-            D_800D2428 += 50.0f * frameTicks;
-            if ((f32)D_8009DCBA <= D_800D2428) {
-                D_800D2428 = (f32)D_8009DCBA;
-                count = D_800D2456 - D_800D2457;
+        } else if (displayedHealthSlices < healthSliceCount) {
+            healthHudPosition += 50.0f * frameTicks;
+            if ((f32)D_8009DCBA <= healthHudPosition) {
+                healthHudPosition = (f32)D_8009DCBA;
+                count = healthSliceCount - displayedHealthSlices;
                 for (j = 0; j < count; j++) {
                     func_1508F7BC();
                 }
                 func_10010F30(0x1A6, 0x7FFF, 0x40, 0, 0);
             }
         } else {
-            D_800D2428 += 50.0f * frameTicks;
-            if ((f32)D_8009DCBA <= D_800D2428) {
-                D_800D2428 = (f32)D_8009DCBA;
-                count = D_800D2457 - D_800D2456;
+            healthHudPosition += 50.0f * frameTicks;
+            if ((f32)D_8009DCBA <= healthHudPosition) {
+                healthHudPosition = (f32)D_8009DCBA;
+                count = displayedHealthSlices - healthSliceCount;
                 for (j = 0; j < count; j++) {
                     func_1508F9C4();
                 }
             }
         }
-    } else if (D_800D2428 != (f32)D_8009DCB4) {
-        speed = ((f32)D_8009DCBA - D_800D2428) * 0.1f;
+    } else if (healthHudPosition != (f32)healthHudPositions) {
+        speed = ((f32)D_8009DCBA - healthHudPosition) * 0.1f;
         if (speed < 0.01f) {
             speed = 0.01f;
         }
-        D_800D2428 -= speed * frameTicks;
-        if (D_800D2428 < (f32)D_8009DCB4) {
-            D_800D2428 = (f32)D_8009DCB4;
+        healthHudPosition -= speed * frameTicks;
+        if (healthHudPosition < (f32)healthHudPositions) {
+            healthHudPosition = (f32)healthHudPositions;
         }
     }
     for (j = 0; j < 6; j++) {
-        if (D_800D2410[j] != 1.0f) {
+        if (healthSliceScale[j] != 1.0f) {
             speed = frameTicks * 0.03f;
-            D_800D2410[j] += speed;
-            if (D_800D2410[j] > 1.0f) {
-                D_800D2410[j] = 1.0f;
+            healthSliceScale[j] += speed;
+            if (healthSliceScale[j] > 1.0f) {
+                healthSliceScale[j] = 1.0f;
             }
         }
     }
@@ -183,14 +183,14 @@ void func_1508F7BC(void) {
     GameBC510Node *node;
     f32 value;
 
-    D_800D2456--;
-    D_800D2890[0] = (f32)(randomU32() % 5U);
-    value = D_800D2890[0];
-    D_800D2890[2] = sqrtf(25.0f - value * value);
+    healthSliceCount--;
+    healthHudWobbleVelocity[0] = (f32)(randomU32() % 5U);
+    value = healthHudWobbleVelocity[0];
+    healthHudWobbleVelocity[2] = sqrtf(25.0f - value * value);
     node = func_10003C40(sizeof(*node), 1, 1, 0);
-    node->next = D_800D245C;
-    D_800D245C = node;
-    func_151EFEB8(matrix, (s32)&D_800D2590[(D_800D2456 << 7) +
+    node->next = healthDebrisNodes;
+    healthDebrisNodes = node;
+    func_151EFEB8(matrix, (s32)&healthSliceMatrices[(healthSliceCount << 7) +
                                           ((drawBufferIndex ^ 1) << 6)]);
     decomposeMatrix((u8 *)matrix, (s32)&node->field84[0],
                   (s32)&node->field84[1], (s32)&node->field84[2],
@@ -205,11 +205,10 @@ void func_1508F7BC(void) {
     node->fieldA8[2] = (f32)(randomU32() & 0xFU);
     node->fieldB4 = 0x78;
 }
-extern u8 D_800D2456;
 
 void func_1508F9C4(void) {
-    D_800D2410[D_800D2456] = 0.0f;
-    D_800D2456 += 1;
+    healthSliceScale[healthSliceCount] = 0.0f;
+    healthSliceCount += 1;
 }
 typedef struct GameBC510Entry {
     s16 x;
@@ -226,7 +225,7 @@ typedef struct GameBC510Entry {
 
 extern u8 actors[];
 
-#define D5F2_ENTRY(i) (((GameBC510Entry *)D_800D2460)[i])
+#define D5F2_ENTRY(i) (((GameBC510Entry *)screenParticles)[i])
 
 void func_1508F9F4(void) {
     s32 i;
@@ -235,11 +234,11 @@ void func_1508F9F4(void) {
     s32 value;
     s32 duration;
 
-    value = D_800D24C0;
+    value = screenParticleCooldown;
     if (value != 0) {
         value -= frameTicks;
         if (value < 0) value = 0;
-        D_800D24C0 = value;
+        screenParticleCooldown = value;
     }
     if (actors[0xAD] != 0) {
         value = *(u16 *)(actors + 0xB2);
@@ -270,8 +269,8 @@ void func_1508F9F4(void) {
             s32 j; // LAYOUT: a switch-body scope start is the as1 barrier after the dispatch (keeps `li at,1` in the beqz slot)
 
         case 0:
-            if (enabled != 0 && D_800D24C0 == 0) {
-                D_800D24C0 = 10;
+            if (enabled != 0 && screenParticleCooldown == 0) {
+                screenParticleCooldown = 10;
                 D5F2_ENTRY(i).state = 1;
                 D5F2_ENTRY(i).x = 0xFC;
                 D5F2_ENTRY(i).y = 0x60;
@@ -347,11 +346,11 @@ void *spriteBeginDraw(void *);
 void *func_15096934(void *);
 void func_1518CA04(s32);
 extern u8 D_8008CD00, multiplayerActive, D_800C35EA, D_800D2458;
-extern f32 D_8008FE1C, D_800D2428;
-extern u16 D_800D2454;
-extern s32 currentLevel, gfxListCommandLimit, D_800D2588;
+extern f32 uiScaleX, healthHudPosition;
+extern u16 hudPerspNorm;
+extern s32 currentLevel, gfxListCommandLimit, healthSliceModel;
 extern GameBC510Command *gfxListBuffers[];
-extern u8 D_800D23D0[];
+extern u8 hudProjection[];
 
 GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
     GameBC510Command *original;
@@ -362,8 +361,8 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
 
     original = arg0;
     if (currentLevel == 0x1D) return arg0;
-    { GameBC510Command *packet0 = arg0++; packet0->w0 = 0xDB0E0000; packet0->w1 = D_800D2454; }
-    { GameBC510Command *packet1 = arg0++; packet1->w0 = 0xDA380007; packet1->w1 = (u32)D_800D23D0; }
+    { GameBC510Command *packet0 = arg0++; packet0->w0 = 0xDB0E0000; packet0->w1 = hudPerspNorm; }
+    { GameBC510Command *packet1 = arg0++; packet1->w0 = 0xDA380007; packet1->w1 = (u32)hudProjection; }
     if (multiplayerActive != 0) {
         arg0 = func_150918EC(arg0);
         overflow = gfxListCommandLimit < arg0 - *(gfxListBuffers + drawBufferIndex) ? 1 : 0;
@@ -374,18 +373,18 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
     if (D_800C35EA == 1) return arg0;
     if (D_8008CD00 != 0) {
         step = 0x400;
-        if (D_8008FE1C != 1.0f) {
-            step = (s32)((f32)step / D_8008FE1C);
-            for (index = 0; index < 33; index++) *(rows + index) = (s32)((f32)index * D_8008FE1C);
+        if (uiScaleX != 1.0f) {
+            step = (s32)((f32)step / uiScaleX);
+            for (index = 0; index < 33; index++) *(rows + index) = (s32)((f32)index * uiScaleX);
         } else {
             for (index = 0; index < 33; index++) *(rows + index) = index;
         }
         arg0 = func_15093B58(arg0, step, rows, 0x2C30, 1);
     }
-    if (D_800D2428 != (f32)D_8009DCB4) arg0 = func_150900F0(arg0, 0);
-    else if (D_800D2588 != 0) {
+    if (healthHudPosition != (f32)healthHudPositions) arg0 = func_150900F0(arg0, 0);
+    else if (healthSliceModel != 0) {
         func_1518CA04(0xB8);
-        D_800D2588 = 0;
+        healthSliceModel = 0;
     }
     arg0 = func_150911F4(arg0);
     arg0 = spriteBeginDraw(arg0);
@@ -419,7 +418,7 @@ GameBC510Command *func_150900F0(GameBC510Command *dl, s32 arg1) {
     s32 table;
     GameBC510Node *node;
 
-    if (D_800D2588 == 0) D_800D2588 = func_1518C900(0xB8);
+    if (healthSliceModel == 0) healthSliceModel = func_1518C900(0xB8);
     { GameBC510Command *packet0 = dl++; packet0->w0 = 0xD9F1FDFE; packet0->w1 = 0; }
     { GameBC510Command *packet1 = dl++; packet1->w0 = 0xD7000002; packet1->w1 = 0xFFFFFFFF; }
     { GameBC510Command *packet2 = dl++; packet2->w0 = 0xD9FFFFFF; packet2->w1 = 0x400; }
@@ -430,18 +429,18 @@ GameBC510Command *func_150900F0(GameBC510Command *dl, s32 arg1) {
         { GameBC510Command *packet6 = dl++; packet6->w0 = 0xFC127E24; packet6->w1 = 0xFFFFF9FC; }
         { GameBC510Command *packet7 = dl++; packet7->w0 = 0xFB000000; packet7->w1 = 0; }
     } else {
-        { GameBC510Command *packet8 = dl++; packet8->w0 = 0xDB0E0000; packet8->w1 = D_800D2454; }
-        { GameBC510Command *packet9 = dl++; packet9->w0 = 0xDA380007; packet9->w1 = (u32)D_800D23D0; }
+        { GameBC510Command *packet8 = dl++; packet8->w0 = 0xDB0E0000; packet8->w1 = hudPerspNorm; }
+        { GameBC510Command *packet9 = dl++; packet9->w0 = 0xDA380007; packet9->w1 = (u32)hudProjection; }
         { GameBC510Command *packet10 = dl++; packet10->w0 = 0xEF08AC0F; packet10->w1 = 0x5041CC; }
         { GameBC510Command *packet11 = dl++; packet11->w0 = 0xFC12D225; packet11->w1 = 0xFFA7FFFF; }
         { GameBC510Command *packet12 = dl++; packet12->w0 = 0xFB000000; packet12->w1 = (D_8008FDCC & 0xFF) | ~0xFF; }
     }
-    count = D_800D2456;
-    table = D_800D2588;
+    count = healthSliceCount;
+    table = healthSliceModel;
     if (arg1 != 0) {
-        x = (f32)(&D_8009DCB4)[3] - 54.0f;
-        y = (f32)(&D_8009DCB4)[4] - 52.0f;
-        z = (f32)(&D_8009DCB4)[5] - D_8009DD1C;
+        x = (f32)(&healthHudPositions)[3] - 54.0f;
+        y = (f32)(&healthHudPositions)[4] - 52.0f;
+        z = (f32)(&healthHudPositions)[5] - D_8009DD1C;
         count = D_800CC49A;
         func_150A8050(matB8, 50.0f, -20.0f, -20.0f);
         cmd = (GameBC510Command *)table;
@@ -461,25 +460,25 @@ GameBC510Command *func_150900F0(GameBC510Command *dl, s32 arg1) {
             } while (op != 0xDF);
         }
     } else {
-        x = (&D_800D2428)[0];
-        y = (&D_800D2428)[1];
-        z = (&D_800D2428)[2];
-        func_150A8050(matB8, D_800D2438[0] + 50.0f, -20.0f, D_800D2438[2] + -20.0f);
+        x = (&healthHudPosition)[0];
+        y = (&healthHudPosition)[1];
+        z = (&healthHudPosition)[2];
+        func_150A8050(matB8, healthHudWobble[0] + 50.0f, -20.0f, healthHudWobble[2] + -20.0f);
     }
     func_15043EC8(matB8, 1.0f, 1.0f, 1.0f, x, y, z);
     for (i = 0; i < count; i++) {
-        if (arg1 == 0) scale = D_800D2410[i];
+        if (arg1 == 0) scale = healthSliceScale[i];
         func_150A7CB0(matF8, scale, scale, scale);
         matF8[3][0] = (f32)D_8009DC90[i][0];
         matF8[3][1] = (f32)D_8009DC90[i][1];
         matF8[3][2] = (f32)D_8009DC90[i][2];
         func_150A7A48(matF8, matB8, matF8);
-        func_150A7790(matF8, (s32)&(D_800D2590 + i * 128)[drawBufferIndex << 6]);
-        { GameBC510Command *packet13 = dl++; packet13->w0 = 0xDA380003; packet13->w1 = (u32)&(D_800D2590 + i * 128)[drawBufferIndex << 6]; }
+        func_150A7790(matF8, (s32)&(healthSliceMatrices + i * 128)[drawBufferIndex << 6]);
+        { GameBC510Command *packet13 = dl++; packet13->w0 = 0xDA380003; packet13->w1 = (u32)&(healthSliceMatrices + i * 128)[drawBufferIndex << 6]; }
         { GameBC510Command *packet14 = dl++; packet14->w0 = 0xDE000000; packet14->w1 = table; }
     }
     if (arg1 == 0) {
-        node = D_800D245C;
+        node = healthDebrisNodes;
         if (node != NULL) {
             do {
                 func_15043E68((s32)node + (drawBufferIndex << 6), *(f32 *)&node->field9C[0], *(f32 *)&node->field9C[1], *(f32 *)&node->field9C[2], node->field84[0], node->field84[1], node->field84[2]);
@@ -509,7 +508,7 @@ s32 spriteLoadTexture();
 extern s32 D_800903D4;
 extern s32 D_80091840;
 
-#define D5F_ENTRIES ((GameBC510Entry *)D_800D2460)
+#define D5F_ENTRIES ((GameBC510Entry *)screenParticles)
 
 GameBC510Command *func_15090630(GameBC510Command *dl) {
     GameBC510Sprite sprite;

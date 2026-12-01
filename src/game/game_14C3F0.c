@@ -250,7 +250,7 @@ void func_1511F768(s32 *arg0, s32 arg1) {
     }
 }
 f32 func_15047C00(f32);
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 
 void func_1511F788(void *arg0) {
     s32 state;
@@ -262,7 +262,7 @@ void func_1511F788(void *arg0) {
     base = (s16)(s32)(*(f32 *)((u8 *)arg0 + 0x18) + (f32)*(s16 *)((u8 *)arg0 + 0x12));
     limit = *(s32 *)((u8 *)arg0 + 0x3C);
     limit = limit * 60 / 60;
-    if (D_800BE9B4 != 0) {
+    if (levelJustLoaded != 0) {
         *(s32 *)((u8 *)arg0 + 0x7C) = randomU32() & 0xFFFF;
     }
     angle = (f32)*(s32 *)((u8 *)arg0 + 0x7C) * 0.005493164f;

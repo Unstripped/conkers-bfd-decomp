@@ -75,20 +75,20 @@ typedef struct CharacterFlamethrowerState {
     f32 width;
     f32 size_rate;
     char pad34[2];
-    s8 unk36;
+    s8 finishCallback;
     char pad37;
     s8 callback38;
-    s8 unk39;
+    s8 finishHook;
     u8 alpha3A;
     char pad3B[0xD];
     s8 callback48;
     char pad49[0x1D];
     u16 jetSound;
     char pad68[0xC8];
-    u16 unk130;
+    u16 flameSound;
     char pad132[0x12];
     f32 texture144;
-    void *unk148;
+    void *lightNode;
     f32 spacing;
     u8 flags150;
     char pad151[7];
@@ -2166,19 +2166,19 @@ void *func_151994B8(s32 extraSize, CharacterFlamethrowerSetup *setup, u8 option,
             state = result->state;
             func_10022EC0(state, &initial, 0x154);
             if (initial.seed.sound != -1) {
-                state->unk130 = D_8008F8B8[initial.seed.sound]();
+                state->flameSound = D_8008F8B8[initial.seed.sound]();
             } else {
-                state->unk130 = 0;
+                state->flameSound = 0;
             }
             if (initial.seed.initialize != -1) {
                 D_8008F8A4[initial.seed.initialize](result);
             }
             if (setup->flags & 1) {
-                state->unk148 = (void *)func_1519C09C((s32)result, spawn.position.values,
+                state->lightNode = (void *)func_1519C09C((s32)result, spawn.position.values,
                                    setup->red, setup->green, setup->blue, setup->alpha,
                                    option, extra);
             } else {
-                state->unk148 = NULL;
+                state->lightNode = NULL;
             }
         }
     }
@@ -2231,15 +2231,15 @@ void func_15199980(void *actor) {
     void *attached;
 
     state = ((CharacterFlamethrowerActor *)actor)->state;
-    hookIndexA = state->unk39;
+    hookIndexA = state->finishHook;
     if (hookIndexA != -1) {
         D_8008F8C0[hookIndexA]();
     }
-    hookIndexB = state->unk36;
+    hookIndexB = state->finishCallback;
     if (hookIndexB != -1) {
         D_8008F8B4[hookIndexB](actor);
     }
-    attached = state->unk148;
+    attached = state->lightNode;
     if (attached != 0) {
         effectNodeDestroy(attached);
     }
@@ -2301,7 +2301,7 @@ s32 func_15199A10(CharacterFlamethrowerActor *actor) {
         } while (index != actor->point_index);
     }
     {
-        CharacterFlamethrowerAttachment *attachment = (CharacterFlamethrowerAttachment *)state->unk148;
+        CharacterFlamethrowerAttachment *attachment = (CharacterFlamethrowerAttachment *)state->lightNode;
         if ((attachment != 0) && (actor->pointCount >= 2)) {
             s32 idx = actor->point_index;
             position = attachment->position;
@@ -3449,7 +3449,7 @@ void func_1519BFBC(CharacterFlamethrowerActor *actor) {
     u16 sound;
 
     if (actor->pointCount != 0) {
-        sound = state->unk130;
+        sound = state->flameSound;
         if (sound != 0) {
             func_1000F91C(sound, 0x7FFF, 0, 0, 0,
                          (s32)points[actor->point_index][0], (s32)points[actor->point_index][1], (s32)points[actor->point_index][2],
@@ -3459,7 +3459,7 @@ void func_1519BFBC(CharacterFlamethrowerActor *actor) {
 }
 void func_1519C06C(CharacterFlamethrowerActor *actor) {
     CharacterFlamethrowerState *state = actor->state;
-    u16 sound = state->unk130;
+    u16 sound = state->flameSound;
 
     if (sound != 0) {
         func_100111C8(sound);
@@ -3512,7 +3512,7 @@ void func_1519C22C(CharacterFlamethrowerContext *context) {
 void func_1519C258(CharacterFlamethrowerContext *context) {
     void *state = context->actor->state;
 
-    ((CharacterFlamethrowerState *)state)->unk148 = 0;
+    ((CharacterFlamethrowerState *)state)->lightNode = 0;
 }
 typedef struct CharacterFlamethrowerVelocity {
     Vec3f first;

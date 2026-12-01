@@ -49,7 +49,7 @@ typedef struct Game3F820Spread {
 void *func_10022EC0(void *, const void *, u32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 extern Game3F820Spread D_8009F920[3];
-extern Game3F820Point D_800DCA30[3][10];
+extern Game3F820Point flashPoints[3][10];
 
 void func_150124A0(void) {
     s32 row;
@@ -82,13 +82,13 @@ void func_150124A0(void) {
             dirZ = radius * yawSin;
             if (func_150AC9C0(0.0f, 300.0f, 0.0f, dirX, dirY, dirZ, NULL, NULL,
                               &hit.x, &hit.y, &hit.z, NULL, NULL, NULL, 0.0f) == 0) {
-                D_800DCA30[row][i].x = 0.0f;
-                D_800DCA30[row][i].y = 0.0f;
-                D_800DCA30[row][i].z = 0.0f;
+                flashPoints[row][i].x = 0.0f;
+                flashPoints[row][i].y = 0.0f;
+                flashPoints[row][i].z = 0.0f;
             } else {
-                D_800DCA30[row][i].x = hit.x * 0.97f;
-                D_800DCA30[row][i].y = (hit.y - 300.0f) * 0.97f + 300.0f;
-                D_800DCA30[row][i].z = hit.z * 0.97f;
+                flashPoints[row][i].x = hit.x * 0.97f;
+                flashPoints[row][i].y = (hit.y - 300.0f) * 0.97f + 300.0f;
+                flashPoints[row][i].z = hit.z * 0.97f;
             }
         }
     }

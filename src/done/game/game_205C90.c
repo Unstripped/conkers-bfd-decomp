@@ -6,19 +6,19 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_slot_view_controller_groups.md
  */
 
-extern u8 D_80084060[4];
-extern u8 D_800BE944[4];
+extern u8 playerControllerChannel[4];
+extern u8 rumblePakReady[4];
 
 s32 func_151D87E0(u8 playerMask) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
         if (playerMask & (1 << i)) {
-            u8 mapped = D_80084060[i];
+            u8 mapped = playerControllerChannel[i];
             if (mapped >= 4) {
                 return 0;
             }
-            if (D_800BE944[mapped] != 0) {
+            if (rumblePakReady[mapped] != 0) {
                 return 1;
             }
         }

@@ -297,7 +297,7 @@ typedef struct GameB21B0PlayerRecord {
 } GameB21B0PlayerRecord;
 
 extern GameB21B0PlayerRecord D_800D213C[];
-extern u16 D_800D2340;
+extern u16 activePlayerMask;
 
 s32 func_150859AC(s16 arg0, s16 arg1) {
     if (arg0 >= 0xFF) {
@@ -305,7 +305,7 @@ s32 func_150859AC(s16 arg0, s16 arg1) {
     }
     switch (arg1) {
     case 0:
-        return D_800D2340 & (1 << arg0);
+        return activePlayerMask & (1 << arg0);
     case 1:
         return D_800D213C[arg0].field_0;
     case 2:

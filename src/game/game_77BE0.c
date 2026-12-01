@@ -21,7 +21,7 @@ extern void **D_800BE728;
 extern u8 D_800C35EA;
 extern s8 currentActorIndex;
 extern struct127 actors[];
-extern void *D_800CC284;
+extern void *currentControllerPad;
 extern struct127 *currentActor;
 
 void func_1504ADD0(void) {
@@ -39,10 +39,10 @@ void func_1504ADD0(void) {
             currentActor = p;
             if (i < playerActorCount) {
                 if (i < 4) {
-                    D_800CC284 = D_800BE728[i];
+                    currentControllerPad = D_800BE728[i];
                 } else {
                     func_100226F0(idlePad, 6);
-                    D_800CC284 = idlePad;
+                    currentControllerPad = idlePad;
                 }
             }
             switch (p->id) {
@@ -258,7 +258,7 @@ void func_1504BE2C(struct127 *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
     type = *(u16 *)((u8 *)arg0 + 0x84);
     *(f32 *)((u8 *)arg0 + 0x54) *= 0.5f;
     if ((type == 0x2C) || (type == 0xE0)) {
-        *arg3 = *((s8 *)D_800CC284 + 3) >> 1;
+        *arg3 = *((s8 *)currentControllerPad + 3) >> 1;
     } else {
         if (!(randomU32() & 0x3F)) {
             *(s16 *)((u8 *)arg0->playerData + 0x14) = randomU32() % 25000U - 0x30D4;
@@ -359,7 +359,7 @@ void func_1504C0E8(struct127 *actor, s32 forcedAnim, f32 arg2) {
                 }
                 playerData = actor->playerData;
             }
-            pressed = *(u16 *)D_800CC284 & 0x2000;
+            pressed = *(u16 *)currentControllerPad & 0x2000;
             if (pressed == 0 || D_800CC2B1 != 0 || playerData->playerMode != 0 || (playerData->unk4E & 0xF) == 1) {
                 if (actor->xz_velocity > 4.0f) {
                     *((u8 *)playerData + 0x37) = 0;
@@ -432,7 +432,7 @@ void func_1504C0E8(struct127 *actor, s32 forcedAnim, f32 arg2) {
             actorStartAnimation(actor, anim, speed, blend, start, 0.0f, 0);
         }
     } else if (actor->animationIndex.uh == 0x21 && D_800CC2B1 == 0 && actor->moveSpeed == 0.0f &&
-               (*(u16 *)D_800CC284 & 0x2000)) {
+               (*(u16 *)currentControllerPad & 0x2000)) {
         actorStartAnimation(actor, 0x16, 1.5f, 6.0f, 0.0f, 0.0f, 0);
     }
 }

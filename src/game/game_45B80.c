@@ -115,7 +115,7 @@ extern u8 D_800C1060[];
 extern u8 D_80089470;
 extern u8 drawBufferIndex;
 extern u8 D_800D9B90[][0x20];
-extern u8 D_800BE9B4;
+extern u8 levelJustLoaded;
 
 s32 func_1501878C(void) {
     s16 *message;
@@ -217,7 +217,7 @@ s32 func_1501878C(void) {
                     func_15114A1C();
                     func_1517CFC4();
                     func_1501C880(0, 1);
-                    D_800BE9B4 = 0;
+                    levelJustLoaded = 0;
                     if (gamePaused != 0) {
                         D_800BEAC2 = 2;
                     } else if (D_800BEAC2 > 0) {
@@ -262,7 +262,7 @@ void func_1507C370(void);
 void func_1507C8FC(void);
 extern s32 frameTicks;
 extern u8 D_800C35EA;
-extern s16 D_800D2340;
+extern s16 activePlayerMask;
 
 void func_15018DFC(void) {
     func_150A09D0(frameTicks);
@@ -274,7 +274,7 @@ void func_15018DFC(void) {
         } else {
             func_1504A730();
         }
-        func_15085ABC(D_800D2340);
+        func_15085ABC(activePlayerMask);
     }
     func_1507C370();
     func_1507C8FC();

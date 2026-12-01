@@ -19,9 +19,9 @@ extern s8 D_8008726C;
 extern s8 D_80087270[];
 extern u8 multiplayerActive;
 extern s16 D_800D2132;
-extern s16 D_800D2340;
-extern u8 D_800D2456;
-extern u8 D_800D2457;
+extern s16 activePlayerMask;
+extern u8 healthSliceCount;
+extern u8 displayedHealthSlices;
 
 void func_15017300(s16 arg0, s16 arg1) {
     s32 i;
@@ -32,7 +32,7 @@ void func_15017300(s16 arg0, s16 arg1) {
     for (i = 0; i < 16; i++) {
         if ((1 << i) & arg1) {
             func_15085710(i, 0, D_80087270[i]);
-            D_800D2457 = D_800D2456 = 6;
+            displayedHealthSlices = healthSliceCount = 6;
             func_15085710(i, 5, D_8008726C);
             func_15085710(i, 2, D_80087260);
             if (multiplayerActive != 0) {
@@ -41,7 +41,7 @@ void func_15017300(s16 arg0, s16 arg1) {
         }
         func_1501748C(arg1);
     }
-    D_800D2340 = arg1;
+    activePlayerMask = arg1;
     D_800D2132 = 0;
 }
 void func_1501748C(s16 arg0) {
