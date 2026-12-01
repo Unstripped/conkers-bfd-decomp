@@ -1,4 +1,5 @@
 #include "types.h"
+#include <PR/gbi.h>
 
 /*
  * Reviewed source unit: src/game/game_143DE0.c
@@ -189,7 +190,7 @@ void func_15116D7C(f32 *arg0) {
         }
     }
 }
-s32 func_10003C40(s32, s32, s32, s32);
+void *func_10003C40(s32, s32, s32, s32);
 void func_10004514(s32, s32, s32, s32);
 typedef struct Game143DE0RomRange {
     s32 start;
@@ -229,7 +230,7 @@ void func_15116EA4(u8 *arg0) {
     size = D_8002AAD0[romIndex].end - D_8002AAD0[romIndex].start;
     step = *(s32 *)(arg0 + 0x3C) >> 16;
     if (*(u8 **)(arg0 + 0x80) == NULL) {
-        *(u8 **)(arg0 + 0x80) = (u8 *)func_10003C40(size, 1, 2, 0);
+        *(u8 **)(arg0 + 0x80) = func_10003C40(size, 1, 2, 0);
         func_10004514(D_8002AAD0[romIndex].start, (s32)*(u8 **)(arg0 + 0x80), size, 1);
     }
     position = frames * (current * D_800A2FD4);
@@ -241,7 +242,7 @@ void func_15116EA4(u8 *arg0) {
     }
     frameSize = (size / frames) & ~1;
     count = frameSize / 6;
-    i = frame + 1;
+    i = frame + 1; // FAKE: loop counter i holds frame + 1 for the compare only, so uopt keeps frames != frame + 1 (shared addiu a1 at 0x6c0) instead of frame != frames - 1; a separate local grows the frame to 0x60
     from = (s16 *)(*(u8 **)(arg0 + 0x80) + frame * frameSize);
     if (frames != i) {
         to = (s16 *)(*(u8 **)(arg0 + 0x80) + (frame + 1) * frameSize);
@@ -249,9 +250,9 @@ void func_15116EA4(u8 *arg0) {
         to = from;
     }
     for (i = 0; i < count; i++) {
-        *(s16 *)(*(s32 *)(arg0 + 0x20 + drawBufferIndex * 4) + i * 0x10 + 0) = *(s16 *)(arg0 + 0x10) + ((f32)from[i * 3 + 0] + ((f32)to[i * 3 + 0] - (f32)from[i * 3 + 0]) * fraction);
-        *(s16 *)(*(s32 *)(arg0 + 0x20 + drawBufferIndex * 4) + i * 0x10 + 4) = *(s16 *)(arg0 + 0x12) + ((f32)from[i * 3 + 2] + ((f32)to[i * 3 + 2] - (f32)from[i * 3 + 2]) * fraction);
-        *(s16 *)(*(s32 *)(arg0 + 0x20 + drawBufferIndex * 4) + i * 0x10 + 2) = *(s16 *)(arg0 + 0x14) + ((f32)from[i * 3 + 1] + ((f32)to[i * 3 + 1] - (f32)from[i * 3 + 1]) * fraction);
+        ((Vtx **)(arg0 + 0x20))[drawBufferIndex][i].v.ob[0] = *(s16 *)(arg0 + 0x10) + ((f32)from[i * 3] + ((f32)to[i * 3] - (f32)from[i * 3]) * fraction);
+        ((Vtx **)(arg0 + 0x20))[drawBufferIndex][i].v.ob[2] = *(s16 *)(arg0 + 0x12) + ((f32)from[i * 3 + 2] + ((f32)to[i * 3 + 2] - (f32)from[i * 3 + 2]) * fraction);
+        ((Vtx **)(arg0 + 0x20))[drawBufferIndex][i].v.ob[1] = *(s16 *)(arg0 + 0x14) + ((f32)from[i * 3 + 1] + ((f32)to[i * 3 + 1] - (f32)from[i * 3 + 1]) * fraction);
     }
     if (*(s32 *)(arg0 + 0x7C) < current) {
         current -= step;

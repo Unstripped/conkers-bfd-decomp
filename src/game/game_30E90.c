@@ -1,4 +1,5 @@
 #include "types.h"
+#include <PR/gbi.h>
 
 /*
  * Reviewed source unit: src/game/game_30E90.c
@@ -145,14 +146,14 @@ void func_150049A4(s8 *displayList, s32 vertexOffset, s32 matrixOffset) {
     for (i = 0; displayList[i << 3] != -0x21; i++) {
         switch (displayList[i << 3]) {
         case 0xDE:
-            *(s32 *)&displayList[(i << 3) + 4] += vertexOffset;
+            ((Gfx *)&displayList[i << 3])->words.w1 += vertexOffset;
             break;
         case 1:
-            *(s32 *)&displayList[(i << 3) + 4] += vertexOffset;
+            ((Gfx *)&displayList[i << 3])->words.w1 += vertexOffset;
             break;
         case -0x24:
             if ((u8)displayList[(i << 3) + 3] == 0xE) {
-                *(s32 *)&displayList[(i << 3) + 4] += matrixOffset;
+                ((Gfx *)&displayList[i << 3])->words.w1 += matrixOffset;
             }
             break;
         }
@@ -186,68 +187,61 @@ extern u16 D_800BE2A4;
 
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-void func_15004AAC(void *arg0, s32 arg1) {
-    f32 sz;
-    f32 sx;
-    f32 sy;
+void func_15004AAC(void *object, s32 unused) {
+    f32 scaleZ;
+    f32 scaleX;
+    f32 scaleY;
     f32 x;
     f32 y;
     f32 z;
-    f32 root;
-    f32 new_var;
-    s32 maxv = 0;
-    s32 off;
-    s32 len;
-    s32 val;
-    s16 *p;
-    u16 new_var2;
-    u16 cur;
+    s32 maxDistSq = 0;
+    s32 offset;
+    s32 end;
+    s32 distSq;
+    s32 newRadius;
+    Vtx *vertex;
+    u16 vertexCount;
+    u16 oldRadius;
     u16 count;
 
-    count = *((u16 *)(((s8 *)arg0) + 0x16));
-    new_var2 = count;
-    if (0 < ((s32)new_var2)) {
-        if ((arg0 && arg0) && arg0) {
-        }
-        off = 0;
-        p = *((s16 **)(((s8 *)arg0) + 0x28));
-        sz = *((f32 *)(((s8 *)arg0) + 0x34));
-        z = ((f32)p[2]) * sz;
-        sx = *((f32 *)(((s8 *)arg0) + 0x2C));
-        x = ((f32)p[0]) * sx;
-        sy = *((f32 *)(((s8 *)arg0) + 0x30));
-        if (!arg0) {
-        }
-        len = ((s32)new_var2) * 0x10;
+    count = *(u16 *)((u8 *)object + 0x16);
+    vertexCount = count; // FAKE: redundant alias of count: without it offset/end/vertex/distSq take v1/a3/a2/a1 instead of a2/t0/a3/v1
+    if (vertexCount > 0) {
+        if (object && object && object) {} // FAKE: guard on object keeps count in a1 (lhu a1 at 0x10d0); removal or a one- or two-term guard gives v1
+        offset = 0;
+        vertex = *(Vtx **)((u8 *)object + 0x28);
+        scaleZ = *(f32 *)((u8 *)object + 0x34);
+        z = vertex->v.ob[2] * scaleZ; // FAKE: dead pre-loop product recomputed in the loop: without it scaleX/scaleY take f2/f14 (target f12/f16) and the z product f16 (f2)
+        scaleX = *(f32 *)((u8 *)object + 0x2C);
+        x = vertex->v.ob[0] * scaleX; // FAKE: dead pre-loop product recomputed in the loop: without it scaleY takes f14 (target f16) and the x product f16 (f14)
+        scaleY = *(f32 *)((u8 *)object + 0x30);
+        end = vertexCount * sizeof(Vtx);
         do {
-            off += 0x10;
-            z = ((f32)p[2]) * sz;
-            x = ((f32)p[0]) * sx;
-            new_var = sy;
-            y = ((f32)p[1]) * new_var;
-            val = (s32)((z * z) + ((x * x) + (y * y)));
-            if (maxv < val) {
-                maxv = val;
+            offset += sizeof(Vtx);
+            z = vertex->v.ob[2] * scaleZ;
+            x = vertex->v.ob[0] * scaleX;
+            y = vertex->v.ob[1] * scaleY;
+            distSq = z * z + (x * x + y * y);
+            if (maxDistSq < distSq) {
+                maxDistSq = distSq;
             }
-            p = p + 8;
-        } while (off < len);
+            vertex++;
+        } while (offset < end);
     }
-    if (maxv != 0) {
-        cur = *((u16 *)(((s8 *)arg0) + 0x50));
-        root = sqrtf((f32)maxv);
-        if ((*((u16 *)(((s8 *)arg0) + 0x50))) == 0) {
-            val = (s32)root;
-            *((u16 *)(((s8 *)arg0) + 0x50)) = (u16)val;
-            *((u16 *)(((s8 *)arg0) + 0x52)) = (u16)val;
-            D_800BE2A2 += 1;
+    if (maxDistSq != 0) {
+        oldRadius = *(u16 *)((u8 *)object + 0x50);
+        newRadius = sqrtf(maxDistSq);
+        if (!oldRadius) {
+            *(u16 *)((u8 *)object + 0x50) = newRadius;
+            *(u16 *)((u8 *)object + 0x52) = newRadius;
+            D_800BE2A2++;
             return;
         }
-        val = (s32)root;
-        if ((((s32)cur) < val) || (((s32)(*((u16 *)(((s8 *)arg0) + 0x52)))) < val)) {
-            D_800BE2A0 += 1;
+        if (oldRadius < newRadius || *(u16 *)((u8 *)object + 0x52) < newRadius) {
+            D_800BE2A0++;
             return;
         }
-        D_800BE2A4 += 1;
+        D_800BE2A4++;
     }
 }
 extern u8 D_800DBF00;
@@ -290,15 +284,15 @@ s32 func_15004BF0(s32 arg0) {
     }
     return candidateObjectId;
 }
-void func_15004CE0(s8 *arg0, s32 arg1) {
+void func_15004CE0(s8 *displayList, s32 matrixOffset) {
     s32 i;
-    s8 *entry;
+    s8 *command;
 
-    for (i = 0; arg0[i << 3] != -0x21; i++) {
-        entry = &arg0[i << 3];
-        if (entry[0] == -0x24 && (u8)entry[3] == 0xE) {
-            if (*(u32 *)&entry[4] < 0x80000000U) {
-                *(u32 *)&entry[4] += arg1;
+    for (i = 0; displayList[i << 3] != -0x21; i++) {
+        command = &displayList[i << 3];
+        if (command[0] == -0x24 && (u8)command[3] == 0xE) {
+            if (((Gfx *)command)->words.w1 < 0x80000000U) {
+                ((Gfx *)command)->words.w1 += matrixOffset;
             }
         }
     }
