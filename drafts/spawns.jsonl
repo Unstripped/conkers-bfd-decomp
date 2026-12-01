@@ -219,3 +219,14 @@
 {"ts":"2026-12-01T08:14:29Z","spawn_key":"decomp-lead.D6H","agent":"D6H","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-01T08:15:02Z","spawn_key":"decomp-lead.D6I","agent":"D6I","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-01T08:15:03Z","spawn_key":"decomp-lead.D6J","agent":"D6J","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-01T09:11:38Z","spawn_key":"decomp-lead.Cleanfunc_1515D914","agent":"Cleanfunc_1515D914","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-01T09:26:36Z","spawn_key":"decomp-lead.D6K","agent":"D6K","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-01T09:35:32Z","spawn_key":"decomp-lead.D6L","agent":"D6L","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-01T09:45:09Z","spawn_key":"decomp-lead.D6M","agent":"D6M","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-01T09:55:20Z","spawn_key":"decomp-lead.Cleanfunc_15113218","agent":"Cleanfunc_15113218","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-01T10:01:07Z","spawn_key":"decomp-lead.D6N","agent":"D6N","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-01T10:36:54Z","spawn_key":"decomp-lead.D6O","agent":"D6O","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-01T11:02:04Z","spawn_key":"decomp-lead.D6P","agent":"D6P","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-01T11:02:05Z","spawn_key":"decomp-lead.D6Q","agent":"D6Q","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-01T11:15:52Z","spawn_key":"decomp-lead.D6R","agent":"D6R","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-01T11:16:26Z","spawn_key":"decomp-lead.KD6","agent":"KD6","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
