@@ -8,11 +8,6 @@
 /*
  * Reviewed source unit: src/game/game_A9D90.c
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_remaining_upstream_c_groups.md
- *
- * TODO: Implement these source-unit functions:
- * - func_1507E1D0
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 typedef struct GameA9D90Inner {
@@ -44,9 +39,18 @@ typedef struct GameA9D90Status {
 } GameA9D90Status;
 
 typedef struct GameA9D90Player {
-    u8 pad0[7];
+    s32 interactionState;
+    u8 pad4[3];
     u8 controller;
-    u8 pad8[0x314];
+    u8 pad8[0xC];
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 pad20[0x130];
+    f32 yScale;
+    u8 pad154[0x80];
+    s32 matrices;
+    u8 pad1D8[0x144];
     GameA9D90Status *status;
     u8 pad320[0xC];
 } GameA9D90Player;
@@ -54,7 +58,7 @@ typedef struct GameA9D90Player {
 void func_1506160C(u8 *, u8, u8, u8, u8);
 void func_1507CD0C(void *);
 void func_1507D4F8(s32);
-void func_1507E1D0(void *, f32 *, f32 *, f32 *);
+void func_1507E1D0(GameA9D90Player *, f32 *, f32 *, f32 *);
 s32 func_150859AC(s32, s32);
 void screenProjectPoint(s32, f32, f32, f32, s32);
 extern s8 playerActorCount;
@@ -895,31 +899,28 @@ s32 func_1507E114(s32 arg0) {
 
 void matrixTransformOffset(f32 *, f32 *, s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1507E1D0 CURRENT (300) */
-void func_1507E1D0(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) {
-        s32 var_a2;
+void func_1507E1D0(GameA9D90Player *player, f32 *x, f32 *y, f32 *z) {
+    if (player->matrices != 0) {
+        s32 transform;
         Vec3f input;
         Vec3f output;
 
         input.x = 0.0f;
-        input.y = *(f32 *)((u8 *)arg0 + 0x150) * 30.0f;
+        input.y = player->yScale * 30.0f;
         input.z = 0.0f;
-        var_a2 = *(s32 *)((u8 *)arg0 + 0x1D4);
-        if (*(s32 *)arg0 == 1) {
-            var_a2 += 0x300;
-        } else if (*(s32 *)arg0 == 0x1E) {
-            var_a2 += 0xC0;
+        transform = player->matrices;
+        if (player->interactionState == 1) {
+            transform += 0x300;
+        } else if (player->interactionState == 0x1E) {
+            transform += 0xC0;
         }
-        matrixTransformOffset(&input.x, &output.x, var_a2);
-        *arg1 = output.x;
-        *arg2 = output.y;
-        *arg3 = output.z;
+        matrixTransformOffset(&input.x, &output.x, transform);
+        *x = output.x;
+        *y = output.y;
+        *z = output.z;
     } else {
-        *arg1 = *(f32 *)((u8 *)arg0 + 0x14);
-        *arg2 = *(f32 *)((u8 *)arg0 + 0x18);
-        *arg3 = *(f32 *)((u8 *)arg0 + 0x1C);
+        *x = player->x;
+        *y = player->y;
+        *z = player->z;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1507E1D0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_A9D90/func_1507E1D0.s")
