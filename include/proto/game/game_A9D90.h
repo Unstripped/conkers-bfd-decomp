@@ -2,32 +2,30 @@
 #ifndef PROTO_GAME_GAME_A9D90_H
 #define PROTO_GAME_GAME_A9D90_H
 #include "types.h"
-struct GameA9D90Actor;
-struct GameA9D90Object;
-struct GameA9D90Player;
+#include "PR/gbi.h"
 #ifndef PROTO_SKIP_func_1507C8E0
-void func_1507C8E0(struct GameA9D90Object *, s32);
+void func_1507C8E0(struct127 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1507C8FC
 void func_1507C8FC(void);
 #endif
 #ifndef PROTO_SKIP_func_1507CD0C
-void func_1507CD0C(void *);
+void func_1507CD0C(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1507CD64
-void func_1507CD64(struct GameA9D90Actor *, s32);
+void func_1507CD64(struct127 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1507D158
 void func_1507D158(s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1507D1D8
-void func_1507D1D8(struct GameA9D90Object *);
+void func_1507D1D8(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1507D4F8
 void func_1507D4F8(s32);
 #endif
 #ifndef PROTO_SKIP_func_1507D754
-s32 func_1507D754(struct GameA9D90Actor *);
+s32 func_1507D754(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1507DB34
 void func_1507DB34(void);
@@ -36,16 +34,19 @@ void func_1507DB34(void);
 void func_1507DB3C(void);
 #endif
 #ifndef PROTO_SKIP_func_1507DB44
-void func_1507DB44(void *, s32);
+void func_1507DB44(struct127 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1507DB64
 void func_1507DB64(void);
 #endif
+#ifndef PROTO_SKIP_func_1507DB6C
+Gfx *func_1507DB6C(Gfx *, s32);
+#endif
 #ifndef PROTO_SKIP_func_1507DE4C
-void func_1507DE4C(void *);
+void func_1507DE4C(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1507DF10
-void func_1507DF10(void *, s32);
+void func_1507DF10(struct127 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1507DFE4
 void func_1507DFE4(s32, s32);
@@ -54,6 +55,6 @@ void func_1507DFE4(s32, s32);
 s32 func_1507E114(s32);
 #endif
 #ifndef PROTO_SKIP_func_1507E1D0
-void func_1507E1D0(struct GameA9D90Player *, f32 *, f32 *, f32 *);
+void func_1507E1D0(struct127 *, f32 *, f32 *, f32 *);
 #endif
 #endif

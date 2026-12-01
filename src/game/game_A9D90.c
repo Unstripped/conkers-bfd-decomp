@@ -4,567 +4,31 @@
 #endif
 #include <PR/mbi.h>
 #include "game_functions.h"
+#include "game_render_view.h"
 
 /*
  * Reviewed source unit: src/game/game_A9D90.c
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_remaining_upstream_c_groups.md
  */
 
-typedef struct GameA9D90Inner {
-    u8 pad0[0x120];
-    u8 field_120;
-    u8 pad121[3];
-    s16 field_124;
-} GameA9D90Inner;
-
-typedef struct GameA9D90Object {
-    u8 pad0[0x31C];
-    GameA9D90Inner *field_31C;
-} GameA9D90Object;
-
-void func_1507C8E0(GameA9D90Object *arg0, s32 arg1) {
-    arg0->field_31C->field_120 = 2;
-    arg0->field_31C->field_124 = arg1;
-}
-typedef struct GameA9D90Status {
-    u8 pad0[0x84];
-    u8 team;
-    u8 pad85[0x9B];
-    u8 state;
-    u8 pad121;
-    u8 finished;
-    u8 pad123;
-    s16 timer;
-    s16 elapsed;
-} GameA9D90Status;
-
-typedef struct GameA9D90Player {
-    s32 interactionState;
-    u8 pad4[3];
-    u8 controller;
-    u8 pad8[0xC];
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 pad20[0x130];
-    f32 yScale;
-    u8 pad154[0x80];
-    s32 matrices;
-    u8 pad1D8[0x144];
-    GameA9D90Status *status;
-    u8 pad320[0xC];
-} GameA9D90Player;
-
-void func_1506160C(u8 *, u8, u8, u8, u8);
-void func_1507CD0C(void *);
-void func_1507D4F8(s32);
-void func_1507E1D0(GameA9D90Player *, f32 *, f32 *, f32 *);
-s32 func_150859AC(s32, s32);
-void screenProjectPoint(s32, f32, f32, f32, s32);
-extern s8 playerActorCount;
-extern u16 D_8008FDBC;
-extern s32 maxPlayerIndex;
-extern u16 D_800BE710[];
-extern u8 multiplayerActive;
-extern s32 frameTicks;
-extern u8 gamePaused;
-extern u8 actors;
-extern u16 D_800D18A2;
-
-void func_1507C8FC(void) {
-    s32 i;
-    f32 x;
-    f32 y;
-    f32 z;
-    GameA9D90Player *player;
-
-    if (gamePaused == 0) {
-        player = (GameA9D90Player *)&actors;
-        for (i = 0; i < playerActorCount; i++, player++) {
-            if (player->status == NULL) {
-                continue;
-            }
-            if (player->status->state == 0) {
-                player->status->elapsed = 0;
-                continue;
-            }
-            if (player->status->state == 1) {
-                continue;
-            }
-            if (i <= maxPlayerIndex) {
-                if (multiplayerActive != 0 && (D_800D18A2 & (1 << i))) {
-                    player->status->state = 2;
-                    player->status->timer = 60;
-                }
-                if (player->status->state == 11) {
-                    screenFadeStart(0, 0, 0, 15, 1, i);
-                    player->status->state = 12;
-                    continue;
-                }
-                if (player->status->state == 12) {
-                    if (screenFadeIsOpaque(i) != 0) {
-                        func_1507D4F8(i);
-                    }
-                    continue;
-                }
-                if (player->status->state == 2) {
-                    if (player->status->timer > 0) {
-                        player->status->timer -= frameTicks;
-                    } else {
-                        func_1507CD0C(player);
-                    }
-                } else if (player->status->state == 7) {
-                    if (player->status->timer > 0) {
-                        player->status->timer -= frameTicks;
-                    } else {
-                        player->status->state = 8;
-                        func_1506160C((u8 *)player, 2, 0, 60, 0);
-                    }
-                }
-                player->status->elapsed += frameTicks;
-                if ((D_800BE710[i] & 0x8000) || (multiplayerActive != 0 && player->status->team == 0) ||
-                    func_150859AC((s16)i, 3) < 2 || (player->status->team == 1 && player->status->elapsed >= 181)) {
-                    player->status->finished = 1;
-                }
-                if (D_8008FDBC & 0x80) {
-                    player->status->finished = 0;
-                }
-                func_1507E1D0(player, &x, &y, &z);
-                screenProjectPoint(0, x, y, z, i);
-                if (player->status->finished != 0 && player->status->state == 5) {
-                    player->status->state = 6;
-                }
-                if (player->status->state == 9) {
-                    func_1507D4F8(i);
-                }
-            } else if (player->status->state == 11) {
-                func_1507D4F8(i);
-                continue;
-            } else if (player->status->state == 2) {
-                if (player->status->timer > 0) {
-                    player->status->timer -= frameTicks;
-                } else {
-                    player->status->state = 7;
-                }
-            } else {
-                player->status->elapsed += frameTicks;
-                if (player->controller == 0xFF && player->status->elapsed >= 161) {
-                    func_1506160C((u8 *)player, 2, 0, 60, 0);
-                }
-                if (player->status->elapsed >= 181 && player->status->state != 10) {
-                    func_1507D4F8(i);
-                }
-            }
-        }
-        D_8008FDBC &= ~0x80;
-    }
-}
-void func_15181D70(s32);
-
-void func_1507CD0C(void *arg0) {
-    s32 temp_a1;
-    s32 temp_lo;
-
-    temp_a1 = (s32)((u32)arg0 - (u32)&actors);
-    temp_lo = temp_a1 / 812;
-    *(s8 *)(*(u8 **)((u8 *)arg0 + 0x31C) + 0x120) = 3;
-    if (temp_lo <= maxPlayerIndex) {
-        func_15181D70(temp_lo);
-    }
-}
-typedef struct GameA9D90ActorState {
+/* The part of the player data record (struct126, types.h) that struct126 does not declare or types differently. */
+typedef struct GameA9D90PlayerRecord {
     u8 pad0[0x46];
     s16 field_46;
-    u8 pad48[0xD8];
-    u8 field_120;
-    u8 field_121;
-    u8 pad122[0x8A];
+    u8 pad48[0xD3];
+    u8 field_11B;
+    u8 pad11C[0xA];
+    s16 elapsed;
+    u8 pad128[0x82];
+    s16 hits;
     u8 field_1AC;
-} GameA9D90ActorState;
+    u8 pad1AD[2];
+    s8 field_1AF;
+    s8 field_1B0;
+    u8 field_1B1;
+} GameA9D90PlayerRecord;
 
-typedef struct GameA9D90Actor {
-    s32 field_0;
-    u8 kind;
-    u8 field_5;
-    u8 pad6[0xE];
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 field_20;
-    u8 pad24[0x17];
-    u8 field_3B;
-    f32 field_3C;
-    f32 field_40;
-    u8 pad44[0x21];
-    u8 field_65;
-    u8 pad66[0x23];
-    u8 field_89;
-    u8 pad8A[0x2E];
-    f32 field_B8;
-    u8 padBC[8];
-    f32 field_C4;
-    u8 padC8[0x1C];
-    s16 field_E4;
-    s16 field_E6;
-    u8 padE8[0x10];
-    s32 field_F8;
-    u8 padFC[8];
-    u8 field_104;
-    u8 pad105[0x20];
-    u8 field_125;
-    u8 pad126;
-    u8 field_127;
-    u8 field_128;
-    u8 pad129[0x13];
-    u8 field_13C;
-    u8 pad13D[0x8D];
-    u8 field_1CA;
-    u8 pad1CB[0x121];
-    s32 field_2EC;
-    u8 pad2F0[0x2C];
-    GameA9D90ActorState *state;
-    u8 pad320[8];
-    u8 field_328;
-} GameA9D90Actor;
-
-void func_1504BAF0(void *);
-void actorStartAnimation(void *, s32, f32, f32, f32, f32, s32);
-void func_1507CD64(GameA9D90Actor *, s32);
-void func_15085710(s32, s32, s32);
-f32 randomUnitFloat(void);
-void *func_150E7994(s16, f32, u8, s32);
-void effectBroadcastAll(s32, u8);
-extern void *currentActor;
-extern u8 D_800D18A9;
-extern s16 D_800E0AD0[];
-extern s32 currentLevel;
-
-void func_1507CD64(GameA9D90Actor *arg0, s32 arg1) {
-    s32 slot;
-    s32 sound;
-    s32 flag;
-    s32 mode;
-    s32 restart;
-
-    if (arg0->state != NULL) {
-        slot = ((u8 *)arg0 - &actors) / 812;
-        if (slot < playerActorCount) {
-            if (arg0->state->field_120 != 0) {
-                if (arg1 != 9) {
-                    return;
-                }
-                if (arg1 == arg0->state->field_121) {
-                    return;
-                }
-                restart = 1;
-            } else {
-                restart = 0;
-            }
-            arg0->state->field_121 = arg1;
-            if (multiplayerActive != 0 && restart == 0) {
-                if (slot < 0x10) {
-                    D_800E0AD0[slot]++;
-                }
-                if ((D_8008FDBC & 0x20) && arg0->field_128 == 0) {
-                    func_15085710(1, 0xA, 1);
-                }
-            }
-            {
-                struct { void *object; u8 kind; } descriptor;
-
-                descriptor.object = arg0;
-                descriptor.kind = arg0->field_3B;
-                effectBroadcastAll((s32)&descriptor, 3);
-            }
-            D_800D18A9 = 0;
-            sound = -1;
-            flag = 0;
-            mode = 0;
-            if (arg0->state->field_1AC != 0) {
-                D_800D18A9 = 2;
-            }
-            switch (arg1) {
-            case 11:
-                sound = 0x2D4;
-                break;
-            case 12:
-                sound = 0x2D6;
-                break;
-            case 0:
-                sound = 0x58;
-                break;
-            case 1:
-                sound = 0x13;
-                flag = 1;
-                break;
-            case 2:
-                sound = 7;
-                flag = 1;
-                break;
-            case 3:
-                sound = 0x28;
-                D_800D18A9 = 1;
-                break;
-            case 4:
-                sound = 0x24;
-                mode = 1;
-                D_800D18A9 = 1;
-                break;
-            case 5:
-                sound = 0x24;
-                mode = 1;
-                D_800D18A9 = 3;
-                break;
-            case 6:
-                if (arg0->field_0 == 1 || arg0->field_0 == 0x15 || arg0->field_5 == 3 || arg0->field_65 != 0) {
-                    sound = 0x170;
-                }
-                mode = 1;
-                break;
-            case 7:
-                sound = 0x16F;
-                break;
-            case 8:
-                sound = 0x170;
-                mode = 1;
-                D_800D18A9 = 3;
-                break;
-            case 15:
-                sound = 0x170;
-                mode = 3;
-                D_800D18A9 = 3;
-                break;
-            case 9:
-                mode = 2;
-                break;
-            case 10:
-                sound = 0x2F;
-                D_800D18A9 = 3;
-                break;
-            case 14:
-                sound = 0x1E;
-                mode = 1;
-                break;
-            case 13:
-                sound = 0x2D8;
-                mode = 1;
-                break;
-            case 16:
-                sound = 0xF6;
-                mode = 1;
-                break;
-            }
-            if (sound != -1) {
-                actorStartAnimation(arg0, sound & 0xFFFF, 1.0f, 3.0f, 0.0f, 0.0f, flag);
-            }
-            arg0->field_1CA = 0;
-            arg0->field_125 = 0xFF;
-            arg0->field_104 = 0xFF;
-            arg0->field_89 = 0xFF;
-            arg0->field_F8 |= 0x200;
-            arg0->field_E4 = 0;
-            arg0->field_E6 = 0;
-            arg0->field_3C = 0.0f;
-            arg0->state->field_46 = 0;
-            if (arg0->field_13C != 0) {
-                void *saved = currentActor;
-
-                currentActor = arg0;
-                func_1504BAF0(arg0);
-                currentActor = saved;
-            }
-            if (mode == 0 || mode == 3) {
-                arg0->state->field_120 = 1;
-            } else {
-                func_1507C8E0((GameA9D90Object *)arg0, 0);
-            }
-            if (mode == 2) {
-                arg0->state->field_120 = 0xB;
-            } else if (mode == 3) {
-                func_1507D4F8(slot);
-            }
-            if (slot == 0 && currentLevel == 4) {
-                u32 random;
-                f32 scale;
-
-                random = randomU32();
-                scale = randomUnitFloat() * 0.1f + 0.3f;
-                func_150E7994((random % 3) + 4, scale, 0xFF, 0);
-            }
-        }
-    }
-}
-typedef struct GameA9D90EntityIdRecord {
-    u8 field_0;
-    u8 pad_1[0x32B];
-} GameA9D90EntityIdRecord;
-
-extern GameA9D90EntityIdRecord D_800CC40F[];
-void func_1509BFB0(s32, s32, s32, s32, s32, s32);
-
-void func_1507D158(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 temp_v0;
-
-    temp_v0 = D_800CC40F[arg0].field_0;
-    func_1509BFB0(3, temp_v0 | 0x2000, arg1, arg2, arg3, arg4);
-}
-void func_150054C4(u8 *, u32, s16, s32);
-void actorDestroy(u8 *, s32);
-void actorPlaceAtEntry(void *, s32, s32);
-void func_15085710(s32, s32, s32);
-s32 func_150859AC(s32, s32);
-void func_15181DC8(s32);
-void actorSpawnFromDescriptor(s32, s32, s32, s32, s32);
-void func_15088D58(GameA9D90Object *);
-extern s16 D_800BE9F2;
-extern s32 actorDescriptors;
-extern u8 *cameras;
-extern u8 D_800D18A8;
-extern s8 D_8008726C;
-
-void func_1507D1D8(GameA9D90Object *arg0) {
-    s32 value;
-    s32 saved;
-    s8 player;
-    s8 state;
-    s8 actorState;
-    s8 mode;
-    s32 choice;
-    GameA9D90Inner *inner;
-    s32 slot;
-    union { s32 word; s16 halves[2]; } index;
-
-    inner = arg0->field_31C;
-    saved = *(s16 *)((u8 *)inner + 0x1AA);
-    state = *(s8 *)((u8 *)inner + 0x1B0);
-    actorState = *(s8 *)((u8 *)arg0 + 0x328);
-    mode = *(s8 *)((u8 *)inner + 0x1AF);
-    if (multiplayerActive != 0) {
-        player = inner->pad0[0x11B];
-    } else {
-        player = -1;
-    }
-    if (currentLevel == 0x2B) {
-        slot = ((u8 *)arg0 - &actors) / 812;
-        index.word = (s16)slot;
-        value = func_150859AC(index.word, 1);
-        if (value >= 0x11 && value < 0x21) {
-            choice = (randomU32() & 0xF) + 0x11;
-            func_15085710(index.halves[1], 0, choice);
-            if (choice < 0x1D) {
-                *(u8 *)(actorDescriptors + slot * 0x30 + 4) = 0x9C;
-            } else {
-                *(u8 *)(actorDescriptors + slot * 0x30 + 4) = 0x9D;
-            }
-        }
-    }
-    slot = ((u8 *)arg0 - &actors) / 812;
-    index.word = slot * 0x30;
-    actorDestroy((u8 *)arg0, 0);
-    D_800D18A8 = 1;
-    actorSpawnFromDescriptor(index.word + actorDescriptors, slot, 0, 0, 0);
-    *(s8 *)((u8 *)arg0->field_31C + 0x1B0) = state;
-    *(s8 *)((u8 *)arg0->field_31C + 0x1AF) = mode;
-    *(s8 *)((u8 *)arg0 + 0x328) = actorState;
-    if (maxPlayerIndex >= slot) {
-        func_150054C4(slot * 0x9A0 + cameras, slot, D_800BE9F2, (s8)player);
-        func_15181DC8(slot);
-        screenFadeStart(0, 0, 0, 0, 1, slot);
-        screenFadeStart(0, 0, 0, 0x1E, 0, slot);
-    } else {
-        actorPlaceAtEntry(arg0, (s8)player, 0);
-    }
-    D_800D18A8 = 0;
-    arg0->field_31C->field_120 = 0;
-    arg0->field_31C->pad121[1] = 0;
-    arg0->field_31C->field_124 = 0;
-    *(s16 *)((u8 *)arg0->field_31C + 0x1AA) = saved;
-    arg0->pad0[0x1CA] = D_8008726C;
-    *(u16 *)((u8 *)arg0 + 0x22C) = *(u16 *)((u8 *)arg0 + 0x22C) | 0x100;
-    arg0->field_31C->pad0[0x75] = 0;
-    arg0->pad0[0x20F] = 0xFF;
-    arg0->pad0[0x210] = 0xFF;
-    arg0->pad0[0x211] = 0xFF;
-    arg0->pad0[0x232] = 1;
-    *(s32 *)((u8 *)arg0 + 0x218) = 0;
-    arg0->field_31C->pad0[0x11B] = (s8)player;
-    if (multiplayerActive != 0) {
-        arg0->pad0[0x125] = 0x96;
-        *(u8 *)((u8 *)arg0->field_31C + 0x1B1) = arg0->pad0[0x125];
-        if (currentLevel == 0x33) {
-            func_1507D158(slot, 0x78, 0, 0, 0);
-            func_15088D58(arg0);
-        }
-    }
-}
-void func_1501C730(s32, s32, s32, s32, s32);
-s32 func_150859AC(s32, s32);
-void saveGameOnLevelChange(void);
-void func_1507D1D8(GameA9D90Object *);
-void func_15085710(s32, s32, s32);
-extern s8 D_80087260;
-extern s8 D_8008726C;
-extern s8 D_8008FD94;
-extern s8 D_8008FDA8;
-extern u16 D_8008FDBC;
-extern s8 D_800BE618;
-extern u16 D_800D18A0;
-extern s8 D_800D2E43;
-extern u8 *gameFlags;
-extern s8 D_800E0C20;
-extern s8 D_800BE3DF;
-extern u8 D_800BE3E0;
-extern u8 D_800D18A8;
-
-void func_1507D4F8(s32 arg0) {
-    GameA9D90Object *actor;
-    GameA9D90Object *actor2;
-    union {
-        s32 word;
-        s16 halves[2];
-    } index;
-
-    if (!(D_8008FDBC & 1)) {
-        func_15085710((s16)arg0, 4, 1);
-    }
-    index.word = (s16)arg0;
-    if (func_150859AC(index.word, 3) != 0) {
-        func_15085710(index.halves[1], 5, D_8008726C);
-        actor = (GameA9D90Object *)((s32)&actors + arg0 * 0x32C);
-        *(s16 *)((u8 *)actor + 0xB2) = 0;
-        if (multiplayerActive != 0) {
-            if (D_800E0C20 == 0) {
-                func_1507D1D8(actor);
-                return;
-            }
-            actor->field_31C->field_120 = 0xA;
-            return;
-        }
-        D_800D18A8 = 1;
-        if (!(gameFlags[0x19] & 4) && D_8008FDA8 >= 0) {
-            func_1501C730(1, 0x22, 0, 0, 0);
-            return;
-        }
-        func_1501C730(2, D_800BE3DF, D_800BE3E0, 0, 0);
-        return;
-    }
-    if (multiplayerActive == 0) {
-        D_800D2E43 = 1;
-        saveGameOnLevelChange();
-        D_800D18A8 = 1;
-        func_15085710(index.halves[1], 5, D_8008726C);
-        func_15085710(index.halves[1], 2, D_80087260);
-        func_1501C730(1, 0x18, 0, 0, 0);
-    } else {
-        D_800D18A0 |= 1U << arg0;
-    }
-    actor2 = (GameA9D90Object *)((s32)&actors + arg0 * 0x32C);
-    if (actor2->field_31C->pad0[0x84] == 0) {
-        D_8008FD94 -= 1;
-    }
-    actor2->field_31C->field_120 = 0xA;
-    D_800BE618 -= 1;
-}
+#define PLAYER_RECORD(actor) ((GameA9D90PlayerRecord *)(actor)->playerData)
 
 typedef struct GameA9D90Spawn {
     f32 field_0;
@@ -584,8 +48,17 @@ typedef struct GameA9D90Spawn {
     u8 field_8A;
 } GameA9D90Spawn;
 
-void func_1507DB44(void *, s32);
-s32 *findFirstActiveOwnedActor(s32);
+void func_1501C730(s32, s32, s32, s32, s32);
+void func_1501D348(s32, s32, s32, u8, s32);
+void func_150054C4(u8 *, u32, s16, s32);
+void func_15022190(s16, s16, s16, f32);
+void func_1504BAF0(struct127 *);
+void func_1506160C(u8 *, u8, u8, u8, u8);
+void func_15084D70(s32, s32, s32, void *, void *, void *, void *, void *, void *, s32, s32 *);
+void func_15085710(s16, s16, s32);
+s32 func_150859AC(s32, s32);
+void func_15088D58(struct127 *);
+void func_1509BFB0(s32, ...);
 void func_150AEB9C(void *);
 void func_150B0348(void *, u8, s32);
 void func_150B7B40(void *, s32, s32);
@@ -595,92 +68,541 @@ void func_150BE494(void *, u8, s32);
 void func_150BFFE0(void *);
 void func_150D85AC(void *);
 void func_150E0870(void *, u8, s32);
+void *func_150E7994(s16, f32, u8, s32);
 void func_150F1D10(u8 *, u8, s32);
 void func_15136C3C(void *, u8, u8, u8, u8, u8, u8, s32);
 void func_15145A50(u8 *);
+void func_15181D70(s32);
+void func_15181DC8(s32);
 void func_151A6C90(void *, u8, s32);
 void func_151BA518(void *, s32, s32);
 void func_151C9740(u8 *, u8, s32);
 void func_151CFA4C(void *, s32, s32);
 void func_151D22B0(void *, s32, s32);
-extern u8 D_800C35EA;
+void actorDestroy(u8 *, s32);
+void actorPlaceAtEntry(void *, s32, s32);
+s32 actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
+void actorStartAnimation(void *, u16, f32, f32, f32, f32, s32);
+void actorStopActionList(struct127 *, s32);
+void effectBroadcastAll(s32, u8);
+s32 *findFirstActiveOwnedActor(s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
+f32 randomUnitFloat(void);
+void saveGameOnLevelChange(void);
+void screenProjectPoint(s32, f32, f32, f32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 
-s32 func_1507D754(GameA9D90Actor *arg0) {
+void func_1507CD0C(struct127 *);
+void func_1507D4F8(s32);
+void func_1507DB44(struct127 *, s32);
+void func_1507E1D0(struct127 *, f32 *, f32 *, f32 *);
+
+extern s8 D_80087260;
+extern s8 D_8008726C;
+extern s8 D_8008FD94;
+extern s8 D_8008FDA8;
+extern u16 D_8008FDBC;
+extern u8 D_80086B80[];
+extern s8 D_800BE3DF;
+extern u8 D_800BE3E0;
+extern s8 D_800BE618;
+extern u16 D_800BE710[];
+extern s16 D_800BE9F2;
+extern u8 D_800C35EA;
+extern s8 D_800C3670;
+extern s8 D_800C3671;
+extern u16 D_800D18A0;
+extern u16 D_800D18A2;
+extern u8 D_800D18A4[];
+extern u8 D_800D18A8;
+extern u8 D_800D18A9;
+extern s8 D_800D2E43;
+extern s16 D_800E0AD0[];
+extern s8 D_800E0C20;
+extern u8 D_D0F;
+extern struct127 actors[];
+extern u8 *actorDescriptors;
+extern u8 *cameras;
+extern struct127 *currentActor;
+extern s32 currentLevel;
+extern u8 *gameFlags;
+extern u8 gamePaused;
+extern s32 frameTicks;
+extern s32 maxPlayerIndex;
+extern u8 multiplayerActive;
+extern s32 nextLevel;
+extern s8 playerActorCount;
+
+void func_1507C8E0(struct127 *actor, s32 timer) {
+    actor->playerData->deathState = 2;
+    actor->playerData->unk124 = timer;
+}
+
+void func_1507C8FC(void) {
+    s32 i;
+    f32 x;
+    f32 y;
+    f32 z;
+    struct127 *player;
+
+    if (gamePaused == 0) {
+        player = actors;
+        for (i = 0; i < playerActorCount; i++, player++) {
+            if (player->playerData == NULL) {
+                continue;
+            }
+            if (player->playerData->deathState == 0) {
+                PLAYER_RECORD(player)->elapsed = 0;
+                continue;
+            }
+            if (player->playerData->deathState == 1) {
+                continue;
+            }
+            if (i <= maxPlayerIndex) {
+                if (multiplayerActive != 0 && (D_800D18A2 & (1 << i))) {
+                    player->playerData->deathState = 2;
+                    player->playerData->unk124 = 60;
+                }
+                if (player->playerData->deathState == 11) {
+                    screenFadeStart(0, 0, 0, 15, 1, i);
+                    player->playerData->deathState = 12;
+                    continue;
+                }
+                if (player->playerData->deathState == 12) {
+                    if (screenFadeIsOpaque(i) != 0) {
+                        func_1507D4F8(i);
+                    }
+                    continue;
+                }
+                if (player->playerData->deathState == 2) {
+                    if (player->playerData->unk124 > 0) {
+                        player->playerData->unk124 -= frameTicks;
+                    } else {
+                        func_1507CD0C(player);
+                    }
+                } else if (player->playerData->deathState == 7) {
+                    if (player->playerData->unk124 > 0) {
+                        player->playerData->unk124 -= frameTicks;
+                    } else {
+                        player->playerData->deathState = 8;
+                        func_1506160C((u8 *)player, 2, 0, 60, 0);
+                    }
+                }
+                PLAYER_RECORD(player)->elapsed += frameTicks;
+                if ((D_800BE710[i] & 0x8000) || (multiplayerActive != 0 && player->playerData->unk84 == 0) ||
+                    func_150859AC((s16)i, 3) < 2 || (player->playerData->unk84 == 1 && PLAYER_RECORD(player)->elapsed >= 181)) {
+                    player->playerData->unk122 = 1;
+                }
+                if (D_8008FDBC & 0x80) {
+                    player->playerData->unk122 = 0;
+                }
+                func_1507E1D0(player, &x, &y, &z);
+                screenProjectPoint(0, x, y, z, i);
+                if (player->playerData->unk122 != 0 && player->playerData->deathState == 5) {
+                    player->playerData->deathState = 6;
+                }
+                if (player->playerData->deathState == 9) {
+                    func_1507D4F8(i);
+                }
+            } else if (player->playerData->deathState == 11) {
+                func_1507D4F8(i);
+                continue;
+            } else if (player->playerData->deathState == 2) {
+                if (player->playerData->unk124 > 0) {
+                    player->playerData->unk124 -= frameTicks;
+                } else {
+                    player->playerData->deathState = 7;
+                }
+            } else {
+                PLAYER_RECORD(player)->elapsed += frameTicks;
+                if (player->unk7 == 0xFF && PLAYER_RECORD(player)->elapsed >= 161) {
+                    func_1506160C((u8 *)player, 2, 0, 60, 0);
+                }
+                if (PLAYER_RECORD(player)->elapsed >= 181 && player->playerData->deathState != 10) {
+                    func_1507D4F8(i);
+                }
+            }
+        }
+        D_8008FDBC &= ~0x80;
+    }
+}
+
+void func_1507CD0C(struct127 *actor) {
+    s32 playerIndex;
+
+    playerIndex = actor - actors;
+    actor->playerData->deathState = 3;
+    if (playerIndex <= maxPlayerIndex) {
+        func_15181D70(playerIndex);
+    }
+}
+
+void func_1507CD64(struct127 *actor, s32 cause) {
+    s32 slot;
+    s32 animation;
+    s32 flag;
+    s32 mode;
+    s32 restart;
+
+    if (actor->playerData != NULL) {
+        slot = actor - actors;
+        if (slot < playerActorCount) {
+            if (actor->playerData->deathState != 0) {
+                if (cause != 9) {
+                    return;
+                }
+                if (cause == actor->playerData->unk121) {
+                    return;
+                }
+                restart = 1;
+            } else {
+                restart = 0;
+            }
+            actor->playerData->unk121 = cause;
+            if (multiplayerActive != 0 && restart == 0) {
+                if (slot < 0x10) {
+                    D_800E0AD0[slot]++;
+                }
+                if ((D_8008FDBC & 0x20) && ((u8 *)actor)[0x128] == 0) {
+                    func_15085710(1, 0xA, 1);
+                }
+            }
+            {
+                struct { void *object; u8 kind; } descriptor;
+
+                descriptor.object = actor;
+                descriptor.kind = actor->unique_id;
+                effectBroadcastAll((s32)&descriptor, 3);
+            }
+            D_800D18A9 = 0;
+            animation = -1;
+            flag = 0;
+            mode = 0;
+            if (PLAYER_RECORD(actor)->field_1AC != 0) {
+                D_800D18A9 = 2;
+            }
+            switch (cause) {
+            case 11:
+                animation = 0x2D4;
+                break;
+            case 12:
+                animation = 0x2D6;
+                break;
+            case 0:
+                animation = 0x58;
+                break;
+            case 1:
+                animation = 0x13;
+                flag = 1;
+                break;
+            case 2:
+                animation = 7;
+                flag = 1;
+                break;
+            case 3:
+                animation = 0x28;
+                D_800D18A9 = 1;
+                break;
+            case 4:
+                animation = 0x24;
+                mode = 1;
+                D_800D18A9 = 1;
+                break;
+            case 5:
+                animation = 0x24;
+                mode = 1;
+                D_800D18A9 = 3;
+                break;
+            case 6:
+                if (actor->interaction_state == 1 || actor->interaction_state == 0x15 || actor->unk5 == 3 ||
+                    actor->linkedActorSlot != 0) {
+                    animation = 0x170;
+                }
+                mode = 1;
+                break;
+            case 7:
+                animation = 0x16F;
+                break;
+            case 8:
+                animation = 0x170;
+                mode = 1;
+                D_800D18A9 = 3;
+                break;
+            case 15:
+                animation = 0x170;
+                mode = 3;
+                D_800D18A9 = 3;
+                break;
+            case 9:
+                mode = 2;
+                break;
+            case 10:
+                animation = 0x2F;
+                D_800D18A9 = 3;
+                break;
+            case 14:
+                animation = 0x1E;
+                mode = 1;
+                break;
+            case 13:
+                animation = 0x2D8;
+                mode = 1;
+                break;
+            case 16:
+                animation = 0xF6;
+                mode = 1;
+                break;
+            }
+            if (animation != -1) {
+                actorStartAnimation(actor, animation, 1.0f, 3.0f, 0.0f, 0.0f, flag);
+            }
+            actor->health = 0;
+            actor->immune = 0xFF;
+            actor->stunned = 0xFF;
+            actor->disable_run = 0xFF;
+            actor->unkF8 |= 0x200;
+            actor->unkE4 = 0;
+            actor->unkE6 = 0;
+            actor->xz_velocity = 0.0f;
+            PLAYER_RECORD(actor)->field_46 = 0;
+            if (actor->unk13C != 0) {
+                struct127 *saved = currentActor;
+
+                currentActor = actor;
+                func_1504BAF0(actor);
+                currentActor = saved;
+            }
+            if (mode == 0 || mode == 3) {
+                actor->playerData->deathState = 1;
+            } else {
+                func_1507C8E0(actor, 0);
+            }
+            if (mode == 2) {
+                actor->playerData->deathState = 0xB;
+            } else if (mode == 3) {
+                func_1507D4F8(slot);
+            }
+            if (slot == 0 && currentLevel == 4) {
+                u32 random;
+                f32 scale;
+
+                random = randomU32();
+                scale = randomUnitFloat() * 0.1f + 0.3f;
+                func_150E7994((random % 3) + 4, scale, 0xFF, 0);
+            }
+        }
+    }
+}
+
+void func_1507D158(s32 actorIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    u8 spawnIndex;
+
+    spawnIndex = actors[actorIndex].spawnIndex;
+    func_1509BFB0(3, spawnIndex | 0x2000, arg1, arg2, arg3, arg4);
+}
+
+void func_1507D1D8(struct127 *actor) {
+    s32 value;
+    s32 hits;
+    s8 entry;
+    s8 state;
+    s8 actorState;
+    s8 mode;
+    s32 choice;
+    GameA9D90PlayerRecord *record;
+    s32 slot;
+    union { s32 word; s16 halves[2]; } index; // FAKE: union keeps the s16 slot word in memory (sw store, lh reload of the low half)
+
+    record = PLAYER_RECORD(actor);
+    hits = record->hits;
+    state = record->field_1B0;
+    actorState = ((s8 *)actor)[0x328];
+    mode = record->field_1AF;
+    if (multiplayerActive != 0) {
+        entry = record->field_11B;
+    } else {
+        entry = -1;
+    }
+    if (currentLevel == 0x2B) {
+        slot = actor - actors;
+        index.word = (s16)slot; // FAKE: index word stored through the union
+        value = func_150859AC(index.word, 1);
+        if (value >= 0x11 && value < 0x21) {
+            choice = (randomU32() & 0xF) + 0x11;
+            func_15085710(index.halves[1], 0, choice);
+            if (choice < 0x1D) {
+                actorDescriptors[slot * 0x30 + 4] = 0x9C;
+            } else {
+                actorDescriptors[slot * 0x30 + 4] = 0x9D;
+            }
+        }
+    }
+    slot = actor - actors;
+    index.word = slot * 0x30; // FAKE: unrelated value (descriptor offset) reuses the union word
+    actorDestroy((u8 *)actor, 0);
+    D_800D18A8 = 1;
+    actorSpawnFromDescriptor(index.word + actorDescriptors, slot, 0, 0, 0);
+    PLAYER_RECORD(actor)->field_1B0 = state;
+    PLAYER_RECORD(actor)->field_1AF = mode;
+    ((s8 *)actor)[0x328] = actorState;
+    if (maxPlayerIndex >= slot) {
+        func_150054C4(slot * 0x9A0 + cameras, slot, D_800BE9F2, (s8)entry);
+        func_15181DC8(slot);
+        screenFadeStart(0, 0, 0, 0, 1, slot);
+        screenFadeStart(0, 0, 0, 0x1E, 0, slot);
+    } else {
+        actorPlaceAtEntry(actor, (s8)entry, 0);
+    }
+    D_800D18A8 = 0;
+    actor->playerData->deathState = 0;
+    actor->playerData->unk122 = 0;
+    actor->playerData->unk124 = 0;
+    actor->playerData->unk1AA = hits;
+    actor->health = D_8008726C;
+    actor->unk22C |= 0x100;
+    actor->playerData->unk75 = 0;
+    actor->unk20F = 0xFF;
+    actor->pad210 = 0xFF;
+    actor->unk211 = 0xFF;
+    actor->unk232 = 1;
+    actor->unk218 = 0;
+    PLAYER_RECORD(actor)->field_11B = (s8)entry;
+    if (multiplayerActive != 0) {
+        actor->immune = 0x96;
+        PLAYER_RECORD(actor)->field_1B1 = actor->immune;
+        if (currentLevel == 0x33) {
+            func_1507D158(slot, 0x78, 0, 0, 0);
+            func_15088D58(actor);
+        }
+    }
+}
+
+void func_1507D4F8(s32 playerIndex) {
+    struct127 *actor;
+    struct127 *actor2;
+    union {
+        s32 word;
+        s16 halves[2];
+    } index; // FAKE: union keeps the s16 player index word in memory (sw store, lh reload of the low half)
+
+    if (!(D_8008FDBC & 1)) {
+        func_15085710(playerIndex, 4, 1);
+    }
+    index.word = (s16)playerIndex; // FAKE: index word stored through the union
+    if (func_150859AC(index.word, 3) != 0) {
+        func_15085710(index.halves[1], 5, D_8008726C);
+        actor = (struct127 *)((s32)actors + playerIndex * 0x32C); // FAKE: integer-address actor pointer; &actors[playerIndex] lets uopt drop the playerData reload after the D_8008FD94 store
+        actor->unkB2 = 0;
+        if (multiplayerActive != 0) {
+            if (D_800E0C20 == 0) {
+                func_1507D1D8(actor);
+                return;
+            }
+            actor->playerData->deathState = 0xA;
+            return;
+        }
+        D_800D18A8 = 1;
+        if (!(gameFlags[0x19] & 4) && D_8008FDA8 >= 0) {
+            func_1501C730(1, 0x22, 0, 0, 0);
+            return;
+        }
+        func_1501C730(2, D_800BE3DF, D_800BE3E0, 0, 0);
+        return;
+    }
+    if (multiplayerActive == 0) {
+        D_800D2E43 = 1;
+        saveGameOnLevelChange();
+        D_800D18A8 = 1;
+        func_15085710(index.halves[1], 5, D_8008726C);
+        func_15085710(index.halves[1], 2, D_80087260);
+        func_1501C730(1, 0x18, 0, 0, 0);
+    } else {
+        D_800D18A0 |= 1U << playerIndex;
+    }
+    actor2 = (struct127 *)((s32)actors + playerIndex * 0x32C); // FAKE: integer-address actor pointer (same as above)
+    if (actor2->playerData->unk84 == 0) {
+        D_8008FD94 -= 1;
+    }
+    actor2->playerData->deathState = 0xA;
+    D_800BE618 -= 1;
+}
+
+s32 func_1507D754(struct127 *actor) {
     GameA9D90Spawn *spawn;
     s32 *target;
 
-    switch (arg0->kind) {
+    switch (actor->id) {
     case 0x7F:
-        func_150B0348(arg0, 0xFF, 1);
+        func_150B0348(actor, 0xFF, 1);
         break;
     case 0x10:
     case 0x38:
     case 0x91:
-        func_150BFFE0(arg0);
+        func_150BFFE0(actor);
         break;
     case 0x3A:
     case 0x3D:
-        func_150D85AC(arg0);
+        func_150D85AC(actor);
         break;
     case 0x4A:
-        func_150F1D10((u8 *)arg0, 0xFF, 1);
+        func_150F1D10((u8 *)actor, 0xFF, 1);
         break;
     case 0x47:
-        func_151C9740((u8 *)arg0, 0xFF, 1);
+        func_151C9740((u8 *)actor, 0xFF, 1);
         break;
     case 0x25:
-        if (arg0->field_2EC != 0 || currentLevel == 6 || currentLevel == 0x3B) {
-            func_151CFA4C(arg0, 0xFF, 1);
+        if (actor->unk2EC != 0 || currentLevel == 6 || currentLevel == 0x3B) {
+            func_151CFA4C(actor, 0xFF, 1);
         }
         return 0;
     case 0x79:
-        func_150BE494(arg0, 0xFF, 1);
+        func_150BE494(actor, 0xFF, 1);
         break;
     case 0x5:
     case 0xAD:
     case 0xAE:
     case 0xAF:
-        arg0->field_328 = 0;
-        func_1507DB44(arg0, 0);
-        func_150AEB9C(arg0);
+        ((u8 *)actor)[0x328] = 0;
+        func_1507DB44(actor, 0);
+        func_150AEB9C(actor);
         return 1;
     case 0x53:
         if (multiplayerActive != 0) {
-            func_1507CD64(arg0, 0xA);
+            func_1507CD64(actor, 0xA);
             return 2;
         }
         break;
     case 0x90:
         if (multiplayerActive != 0 && currentLevel == 0x33) {
-            func_1507CD64(arg0, 8);
+            func_1507CD64(actor, 8);
             return 2;
         }
         break;
     case 0x28:
     case 0x77:
         spawn = NULL;
-        func_151BA518(arg0, 0xFF, 1);
-        func_15145A50((u8 *)arg0);
+        func_151BA518(actor, 0xFF, 1);
+        func_15145A50((u8 *)actor);
         if (multiplayerActive != 0) {
-            func_1507CD64(arg0, 6);
-            spawn = placedObjectFindById(arg0->field_127 + 0xB);
+            func_1507CD64(actor, 6);
+            spawn = placedObjectFindById(actor->playerIndex + 0xB);
         } else {
             if (currentLevel == 0x23) {
                 spawn = placedObjectFindById(1);
             }
-            target = findFirstActiveOwnedActor((s32)arg0);
+            target = findFirstActiveOwnedActor((s32)actor);
             if (target != NULL && D_800C35EA != 1) {
                 func_15136C3C(target, 1, 1, 1, 1, 0, 0xFF, 1);
             }
         }
         if (spawn != NULL) {
             spawn->field_6E = 0;
-            spawn->x = arg0->x;
-            spawn->y = arg0->y;
-            spawn->z = arg0->z;
-            spawn->field_0 = arg0->field_B8;
-            spawn->field_4 = arg0->field_40;
-            spawn->field_8 = arg0->field_C4;
+            spawn->x = actor->x_position;
+            spawn->y = actor->y_position;
+            spawn->z = actor->z_position;
+            spawn->field_0 = actor->unkB8;
+            spawn->field_4 = actor->yawDegrees;
+            spawn->field_8 = actor->unkC4;
             spawn->field_8A = 0xFF;
             spawn->field_7C = 0;
             spawn->field_80 = 0;
@@ -691,24 +613,24 @@ s32 func_1507D754(GameA9D90Actor *arg0) {
         }
         break;
     case 0xD:
-        func_150B7B40(arg0, 0xFF, 1);
+        func_150B7B40(actor, 0xFF, 1);
         break;
     case 0x20:
-        if (arg0->field_20 < -20.0f) {
-            func_150BC488(arg0);
+        if (actor->y_velocity < -20.0f) {
+            func_150BC488(actor);
         } else {
-            func_150BBB5C(arg0);
+            func_150BBB5C(actor);
         }
         break;
     case 0x4F:
     case 0x83:
-        func_151A6C90(arg0, 0xFF, 1);
+        func_151A6C90(actor, 0xFF, 1);
         break;
     case 0x34:
-        func_150E0870(arg0, 0xFF, 1);
+        func_150E0870(actor, 0xFF, 1);
         break;
     case 0x44:
-        func_151D22B0(arg0, 0xFF, 1);
+        func_151D22B0(actor, 0xFF, 1);
         break;
     }
     return 0;
@@ -720,58 +642,49 @@ void func_1507DB34(void) {
 void func_1507DB3C(void) {
 }
 
-void func_1507DB44(void *arg0, s32 arg1) {
-    func_1503DE70(arg0, arg1, -1);
+void func_1507DB44(struct127 *actor, s32 type) {
+    func_1503DE70(actor, type, -1);
 }
 
 void func_1507DB64(void) {
 }
-typedef struct { u32 first, second; } GameA9D90Command;
 
-s32 textureResourceLoad(s32, s32 *, s32, s32);
-void func_15181DC8(s32);
-extern u8 D_80086B80[];
-extern u8 D_D0F;
-extern s32 renderViews;
-extern u16 D_800D18A2;
-extern u8 D_800D18A4[];
-
-GameA9D90Command *func_1507DB6C(GameA9D90Command *arg0, s32 arg1) {
+Gfx *func_1507DB6C(Gfx *arg0, s32 playerIndex) {
     s32 texture;
     s32 size;
-    u8 *viewport;
+    GameRenderView *view;
     s32 right, left, bottom, top;
     s32 scale;
 
-    { GameA9D90Command *command = arg0++; command->first = 0xDE000000; command->second = (u32)D_80086B80; }
+    gSPDisplayList(arg0++, D_80086B80);
     texture = textureResourceLoad((s32)&D_D0F, 0, 3, 0);
-    { GameA9D90Command *command = arg0++; command->first = 0xFD180000; command->second = texture; }
-    { GameA9D90Command *command = arg0++; command->first = 0xF5180000; command->second = 0x07080200; }
-    { GameA9D90Command *command = arg0++; command->first = 0xE6000000; command->second = 0; }
-    { GameA9D90Command *command = arg0++; command->first = 0xF3000000; command->second = 0x073FF000; }
-    { GameA9D90Command *command = arg0++; command->first = 0xE7000000; command->second = 0; }
-    { GameA9D90Command *command = arg0++; command->first = 0xF5181000; command->second = 0x00080200; }
-    { GameA9D90Command *command = arg0++; command->first = 0xF2000000; command->second = 0x0007C07C; }
-    { GameA9D90Command *command = arg0++; command->first = 0xEF002C3F; command->second = 0x0F0A4004; }
-    if (D_800D18A2 & (1 << arg1)) {
-        if (D_800D18A4[arg1] >= 4) {
-            D_800D18A4[arg1] -= 4;
+    gDPSetTextureImage(arg0++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 1, texture);
+    gDPSetTile(arg0++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+    gDPLoadSync(arg0++);
+    gDPLoadBlock(arg0++, G_TX_LOADTILE, 0, 0, 0x3FF, 0);
+    gDPPipeSync(arg0++);
+    gDPSetTile(arg0++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+    gDPSetTileSize(arg0++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
+    gDPSetOtherMode(arg0++, 0x002C3F, 0x0F0A4004);
+    if (D_800D18A2 & (1 << playerIndex)) {
+        if (D_800D18A4[playerIndex] >= 4) {
+            D_800D18A4[playerIndex] -= 4;
         } else {
-            D_800D18A2 &= ~(1 << arg1);
-            func_15181DC8(arg1);
-            screenFadeStart(0, 0, 0, 120, 0, arg1);
+            D_800D18A2 &= ~(1 << playerIndex);
+            func_15181DC8(playerIndex);
+            screenFadeStart(0, 0, 0, 120, 0, playerIndex);
             return arg0;
         }
     } else {
-        D_800D18A4[arg1] += 4;
-        if (D_800D18A4[arg1] > 60) {
-            D_800D18A4[arg1] = 60;
+        D_800D18A4[playerIndex] += 4;
+        if (D_800D18A4[playerIndex] > 60) {
+            D_800D18A4[playerIndex] = 60;
         }
     }
-    size = D_800D18A4[arg1] + 4;
-    viewport = (u8 *)renderViews + arg1 * 0x180;
-    left = right = (s32)(*(f32 *)(viewport + 0x2C) + *(f32 *)(viewport + 0x30)) * 2;
-    top = bottom = (s32)(*(f32 *)(viewport + 0x24) + *(f32 *)(viewport + 0x28)) * 2;
+    size = D_800D18A4[playerIndex] + 4;
+    view = (GameRenderView *)((u8 *)renderViews + playerIndex * 0x180); // FAKE: byte-offset view pointer; &renderViews[arg1] swaps the t7/t8 registers
+    left = right = (s32)(view->right + view->left) * 2; // FAKE: operand order (right + left) sets the lwc1 load order
+    top = bottom = (s32)(view->bottom + view->top) * 2; // FAKE: operand order (bottom + top) sets the lwc1 load order
     left -= size;
     right += size;
     top -= size;
@@ -780,71 +693,62 @@ GameA9D90Command *func_1507DB6C(GameA9D90Command *arg0, s32 arg1) {
     gSPTextureRectangle(arg0++, left, top, right, bottom, 0, 0, 0, scale, scale);
     return arg0;
 }
-void actorStopActionList(void *, s32);
 
-void func_1507DE4C(void *arg0) {
-    s32 temp_v0;
+void func_1507DE4C(struct127 *actor) {
+    s32 id;
 
-    if (*(s32 *)arg0 == 1) {
-        actorStopActionList(arg0, 0x44);
-        actorStopActionList(arg0, 0x23);
-        *(s32 *)((u8 *)arg0 + 0x9C) |= 0xF000;
-        actorStopActionList(arg0, 0x44);
-        actorStopActionList(arg0, 0x23);
+    if (actor->interaction_state == 1) {
+        actorStopActionList(actor, 0x44);
+        actorStopActionList(actor, 0x23);
+        actor->unk9C |= 0xF000;
+        actorStopActionList(actor, 0x44);
+        actorStopActionList(actor, 0x23);
         return;
     }
-    temp_v0 = *(u8 *)((u8 *)arg0 + 4);
-    if ((temp_v0 != 0x5A) && (temp_v0 != 0x74) && (temp_v0 != 0x7A)) {
-        if ((temp_v0 == 0x9F) || (temp_v0 == 0xA0)) {
-            *(s32 *)((u8 *)arg0 + 0x9C) |= 0xF000;
+    id = actor->id;
+    if ((id != 0x5A) && (id != 0x74) && (id != 0x7A)) {
+        if ((id == 0x9F) || (id == 0xA0)) {
+            actor->unk9C |= 0xF000;
         }
     } else {
-        *(s32 *)((u8 *)arg0 + 0x9C) |= 0xFF8;
+        actor->unk9C |= 0xFF8;
     }
 }
-void func_1507DF10(void *arg0, s32 arg1) {
-    switch (arg1) {
+
+void func_1507DF10(struct127 *actor, s32 priority) {
+    switch (priority) {
     case 9:
-        *(s32 *)((u8 *)arg0 + 0x94) = (s32) (*(s32 *)((u8 *)arg0 + 0x94) | 0x20);
-        *(s32 *)((u8 *)arg0 + 0x9C) = (s32) (*(s32 *)((u8 *)arg0 + 0x9C) | 0x78);
-        *(s32 *)((u8 *)arg0 + 0x2E4) = 1;
-        return;
+        actor->hiddenPartMask |= 0x20;
+        actor->unk9C |= 0x78;
+        actor->unk2E4 = 1;
+        break;
     case 8:
-        *(s32 *)((u8 *)arg0 + 0x94) |= 0x40;
-        *(s32 *)((u8 *)arg0 + 0x94) &= ~0x200;
-        *(s32 *)((u8 *)arg0 + 0x9C) = (s32) (*(s32 *)((u8 *)arg0 + 0x9C) | 0xF00);
-        *(s32 *)((u8 *)arg0 + 0x2E4) = 2;
-        return;
+        actor->hiddenPartMask |= 0x40;
+        actor->hiddenPartMask &= ~0x200;
+        actor->unk9C |= 0xF00;
+        actor->unk2E4 = 2;
+        break;
     case 6:
     case 7:
-        *(s32 *)((u8 *)arg0 + 0x94) |= 0xE;
-        *(s32 *)((u8 *)arg0 + 0x94) &= ~0x410;
-        *(s32 *)((u8 *)arg0 + 0x9C) = (s32) (*(s32 *)((u8 *)arg0 + 0x9C) | 0xEE0000);
-        *(s32 *)((u8 *)arg0 + 0x2E4) = 4;
-        return;
+        actor->hiddenPartMask |= 0xE;
+        actor->hiddenPartMask &= ~0x410;
+        actor->unk9C |= 0xEE0000;
+        actor->unk2E4 = 4;
+        break;
     case 4:
     case 5:
-        *(s32 *)((u8 *)arg0 + 0x94) |= 0x80;
-        *(s32 *)((u8 *)arg0 + 0x94) &= ~0x500;
-        *(s32 *)((u8 *)arg0 + 0x2E4) = 8;
-        /* fallthrough */
-    default:
-        return;
+        actor->hiddenPartMask |= 0x80;
+        actor->hiddenPartMask &= ~0x500;
+        actor->unk2E4 = 8;
     }
 }
-void func_1501D348(s32, s32, s32, u8, s32);
-void func_15022190(s16, s16, s16, f32);
-void func_15084D70(s32, s32, s32, void *, void *, void *, void *, void *, void *, s32, s32 *);
-extern u8 D_800C35EA;
-extern s8 D_800C3670;
-extern s8 D_800C3671;
 
-void func_1507DFE4(s32 arg0, s32 arg1) {
-    s32 sp64;
-    s16 sp5C[3];
+void func_1507DFE4(s32 entry, s32 unused) {
+    s32 savedLevel;
+    s16 position[3];
     u8 sp50[12];
     u8 sp4F;
-    u8 sp4E;
+    u8 yaw;
     s32 sp48;
     s32 sp44;
     f32 angle;
@@ -852,9 +756,9 @@ void func_1507DFE4(s32 arg0, s32 arg1) {
     s32 sp38;
 
     if (D_800C35EA != 1) {
-        func_15084D70(0, arg0, 1, sp5C, sp50, &sp4F, &sp4E,
+        func_15084D70(0, entry, 1, position, sp50, &sp4F, &yaw,
                       &sp44, &sp48, 1, &sp38);
-        angle = ((f32)(sp4E - 0x40) * 1.40625f) + 180.0f;
+        angle = ((f32)(yaw - 0x40) * 1.40625f) + 180.0f;
         if (sp38 == 0) {
             sp3C = 1;
             goto play;
@@ -862,22 +766,18 @@ void func_1507DFE4(s32 arg0, s32 arg1) {
         if (sp38 == 1) {
             sp3C = 3;
 play:
-            func_15022190(sp5C[0], sp5C[1], sp5C[2], angle);
-            sp64 = currentLevel;
+            func_15022190(position[0], position[1], position[2], angle);
+            savedLevel = currentLevel;
             currentLevel = 0x25;
             D_800C3671 = 1;
             func_1501D348(0x25, sp3C, 0, 0, 0);
             D_800C3670 = 1;
-            currentLevel = sp64;
+            currentLevel = savedLevel;
         }
     }
 }
-extern s8 D_800BE3DF;
-extern u8 D_800BE3E0;
-extern s32 nextLevel;
-extern u8 D_800D18A8;
 
-s32 func_1507E114(s32 arg0) {
+s32 func_1507E114(s32 unused) {
     s32 sp5C;
     u8 sp54[8];
     u8 sp48[12];
@@ -897,21 +797,19 @@ s32 func_1507E114(s32 arg0) {
     return sp5C + 1;
 }
 
-void matrixTransformOffset(f32 *, f32 *, s32);
-
-void func_1507E1D0(GameA9D90Player *player, f32 *x, f32 *y, f32 *z) {
+void func_1507E1D0(struct127 *player, f32 *x, f32 *y, f32 *z) {
     if (player->matrices != 0) {
         s32 transform;
         Vec3f input;
         Vec3f output;
 
         input.x = 0.0f;
-        input.y = player->yScale * 30.0f;
+        input.y = player->y_scale * 30.0f;
         input.z = 0.0f;
-        transform = player->matrices;
-        if (player->interactionState == 1) {
+        transform = (s32)player->matrices;
+        if (player->interaction_state == 1) {
             transform += 0x300;
-        } else if (player->interactionState == 0x1E) {
+        } else if (player->interaction_state == 0x1E) {
             transform += 0xC0;
         }
         matrixTransformOffset(&input.x, &output.x, transform);
@@ -919,8 +817,8 @@ void func_1507E1D0(GameA9D90Player *player, f32 *x, f32 *y, f32 *z) {
         *y = output.y;
         *z = output.z;
     } else {
-        *x = player->x;
-        *y = player->y;
-        *z = player->z;
+        *x = player->x_position;
+        *y = player->y_position;
+        *z = player->z_position;
     }
 }
