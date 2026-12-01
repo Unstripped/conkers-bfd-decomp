@@ -84,54 +84,54 @@ extern Game15F680Cleanup D_8008997C[];
 extern s32 frameTicks;
 s32 func_1514672C(f32 *);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151321D0 CURRENT (260) */
-void func_151321D0(Game15F680TransformState *arg0) {
-    s32 alpha;
+void func_151321D0(Game15F680TransformState *effect) {
+    s32 value;
     u8 dead;
     s16 remaining;
 
-    dead = 0;
-    if (((arg0->flags60 &= 0xFFDFFFFF) & 0x10) && (arg0->flags148 & 0x18)) {
-        if (D_80089988[arg0->special77](arg0) == 0) {
-            dead = 1;
+    dead = FALSE;
+    if (((effect->flags60 &= ~0x200000) & 0x10) && (effect->flags148 & 0x18)) {
+        value = D_80089988[effect->special77](effect);
+        if (value == 0) {
+            dead = TRUE;
         }
-    } else if (arg0->update71 != 0) {
-        if (D_800898B0[arg0->update71](arg0) == 0) {
-            dead = 1;
-        }
-    }
-    if (arg0->secondary72 != 0 && dead == 0) {
-        if (D_80089914[arg0->secondary72](arg0) == 0) {
-            dead = 1;
+    } else if (effect->update71 != 0) {
+        value = D_800898B0[effect->update71](effect);
+        if (value == 0) {
+            dead = TRUE;
         }
     }
-    if ((arg0->flags60 & 0x80) && dead == 0) {
-        arg0->lifetime64 = (u32)arg0->lifetime64 - (u32)frameTicks;
-        if (arg0->lifetime64 < 0) {
-            dead = 1;
+    if (effect->secondary72 != 0 && !dead) {
+        value = D_80089914[effect->secondary72](effect);
+        if (value == 0) {
+            dead = TRUE;
         }
     }
-    if ((arg0->flags60 & 0x2000) && dead == 0) {
-        remaining = arg0->lifetime64;
-        if (remaining < arg0->threshold82) {
-            alpha = remaining * arg0->rate84;
-            if (alpha < arg0->alpha70) {
-                arg0->alpha70 = alpha;
+    if ((effect->flags60 & 0x80) && !dead) {
+        effect->lifetime64 -= frameTicks;
+        if (effect->lifetime64 < 0) {
+            dead = TRUE;
+        }
+    }
+    if ((effect->flags60 & 0x2000) && !dead) {
+        remaining = effect->lifetime64;
+        if (remaining < effect->threshold82) {
+            value = remaining * effect->rate84;
+            if (value < effect->alpha70) {
+                effect->alpha70 = value;
             }
         }
     }
-    if (dead == 0 && !(arg0->flags60 & 0x80000)) {
-        dead = func_1514672C(&arg0->field38) == 0;
+    if (!dead && !(effect->flags60 & 0x80000)) {
+        dead = func_1514672C(&effect->field38) == 0;
     }
-    if (dead != 0) {
-        if (arg0->cleanup76 != 0) {
-            D_8008997C[arg0->cleanup76](arg0);
+    if (dead) {
+        if (effect->cleanup76 != 0) {
+            D_8008997C[effect->cleanup76](effect);
         }
-        effectNodeDestroy(arg0);
+        effectNodeDestroy(effect);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151321D0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_15F680/func_151321D0.s")
 extern void (*D_800899B0[])(void);
 
 void func_151323AC(Game15F680TransformState *effect) {
@@ -434,82 +434,6 @@ extern Game15F680Draw D_800899A4[];
 extern u8 D_80083740;
 extern u8 D_800838C0;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15132B80 CURRENT (3377) */
-s32 *func_15132B80(s32 *arg0, Game15F680TransformState *arg1, s32 arg2) {
-    u8 enabled;
-    s32 *first;
-    s32 *second;
-    s32 *cursor;
-    s32 flags;
-    s32 blend;
-    s32 lighting;
-    s32 set1;
-    s32 set2;
-    s32 clear1;
-    s32 clear2;
-    s32 textured;
-    s8 callback;
-
-    flags = arg1->flags60;
-    if (!(flags & 0x200000)) {
-        return arg0;
-    }
-    if (flags & 0x20000) {
-        return arg0;
-    }
-    if (!(flags & 0x40000)) {
-        return arg0;
-    }
-    enabled = 1;
-    if ((s32)arg1->alpha70 < 0xFF) {
-        arg0[0] = 0xDB060020;
-        arg0[1] = (s32)&D_80083740;
-        cursor = arg0 + 2;
-    } else {
-        arg0[0] = 0xDB060020;
-        arg0[1] = (s32)&D_800838C0;
-        cursor = arg0 + 2;
-    }
-    if (arg1->flags60 & 0x10000) {
-        callback = *(s8 *)((u8 *)arg1 + 0x79);
-        if (callback != -1) {
-            cursor = D_800899A4[callback](cursor, arg1, (s16)arg2);
-        }
-    }
-    cursor = effectGfxSetEnvColor(cursor, 0, 0, 0, arg1->alpha70, &enabled);
-    flags = arg1->flags60;
-    blend = flags & 0x800;
-    lighting = flags & 0x1000;
-    if (blend != 0) set1 = 0x20000;
-    else set1 = 0;
-    set2 = 0;
-    if (lighting != 0) set2 = 0x400000;
-    if (blend != 0) clear1 = 0;
-    else clear1 = 0x20000;
-    if (lighting != 0) clear2 = 0;
-    else clear2 = 0x400000;
-    cursor = effectGfxSetGeometryMode(cursor, set2 | set1 | 5 | 0x200000,
-                         clear2 | clear1 | 0x600 | 0x10000 | 0x40000 | 0x80000);
-    flags = arg1->flags60;
-    if (flags & 0x800) {
-        if (flags & 0x1000) textured = 1;
-        else textured = 0;
-        cursor = (s32 *)func_151462C8((s32)cursor, (u8 *)arg1 + 0x14C,
-            *(u8 *)((u8 *)arg1 + 0x7A), *(s32 *)((u8 *)arg1 + 0x7C),
-            *(u8 *)((u8 *)arg1 + 0x80), (s16)arg2,
-            (u8 *)arg1 + 0x38, textured, *(s32 *)((u8 *)arg1 + 0x128));
-    }
-    first = cursor;
-    first[0] = 0xDA380003;
-    cursor += 2;
-    first[1] = (s32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x90);
-    second = cursor;
-    second[0] = 0xDE000000;
-    cursor += 2;
-    second[1] = ***(s32 ***)((u8 *)arg1 + 0x8C);
-    return cursor;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_15132B80 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_15F680/func_15132B80.s")
 void *func_10022EC0(void *, const void *, u32);
 s32 collisionFindGround(f32 *, u16, f32, void *);
@@ -781,43 +705,37 @@ s32 func_151337C0(void *);
 typedef s32 (*Game15F680MotionCallback)(void *, f32, f32, f32, f32, void *);
 extern Game15F680MotionCallback D_80089934[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15133894 CURRENT (15) */
-s8 func_15133894(void *arg0) {
+s8 func_15133894(Game15F680TransformState *effect) {
     s8 result;
     Vec3f prior;
     Vec3f test;
-    s32 var_v1;
-    u8 *temp_a0;
-    u8 *state;
+    s32 skip;
+    u8 *owner;
+    s32 hit;
 
-    state = arg0;
     result = 1;
-    prior = *(Vec3f *)(state + 0x38);
-    func_151337C0(arg0);
-    if ((*(s32 *)(state + 0x60) & 1) && state[0x73] &&
-        (*(f32 *)(state + 0x3C) < prior.y)) {
-        test.x = *(f32 *)(state + 0x38);
-        test.y = *(f32 *)(state + 0x10) + prior.y;
-        test.z = *(f32 *)(state + 0x40);
-        if (collisionFindGround(&test.x, 0,
-                          *(f32 *)(state + 0x3C) - *(f32 *)(state + 0x10),
-                          state + 0x110) != 0) {
-            temp_a0 = *(u8 **)(state + 0x130);
-            var_v1 = 0;
-            if ((temp_a0 != 0) && ((temp_a0[0x4F] & 0x60) == 0x40)) {
-                var_v1 = 1;
+    prior = *(Vec3f *)&effect->field38;
+    func_151337C0(effect);
+    if ((effect->flags60 & 1) && effect->field73 && (effect->field3C < prior.y)) {
+        test.x = effect->field38;
+        test.y = effect->field10 + prior.y;
+        test.z = effect->field40;
+        hit = collisionFindGround(&test.x, 0, effect->field3C - effect->field10, &effect->field110);
+        if (hit != 0) {
+            skip = FALSE;
+            owner = effect->field130;
+            if (owner != NULL && (owner[0x4F] & 0x60) == 0x40) {
+                skip = TRUE;
             }
-            if (var_v1 == 0) {
-                result = D_80089934[state[0x73]](
-                    arg0, prior.x, prior.y, prior.z,
-                    *(f32 *)(state + 0x110), state + 0x114);
+            if (!skip) {
+                if (hit) {} // FAKE: keeps the hit result (v0) live through the owner test so skip/owner take v1/a0
+                result = D_80089934[effect->field73](effect, prior.x, prior.y, prior.z, effect->field110,
+                                                     (u8 *)effect + 0x114);
             }
         }
     }
     return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15133894 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_15F680/func_15133894.s")
 s32 func_151339D4(Game15F680TransformState *effect, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     f32 temp_fv0;
 

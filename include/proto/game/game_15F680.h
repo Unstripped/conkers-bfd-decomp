@@ -4,6 +4,9 @@
 #include "types.h"
 struct Game15F680ListNode;
 struct Game15F680TransformState;
+#ifndef PROTO_SKIP_func_151321D0
+void func_151321D0(struct Game15F680TransformState *);
+#endif
 #ifndef PROTO_SKIP_func_151323AC
 void func_151323AC(struct Game15F680TransformState *);
 #endif
@@ -45,6 +48,9 @@ s32 func_15133760(s32, struct Game15F680TransformState *);
 #endif
 #ifndef PROTO_SKIP_func_151337C0
 s32 func_151337C0(void *);
+#endif
+#ifndef PROTO_SKIP_func_15133894
+s8 func_15133894(struct Game15F680TransformState *);
 #endif
 #ifndef PROTO_SKIP_func_151339D4
 s32 func_151339D4(struct Game15F680TransformState *, s32, s32, s32, f32);
