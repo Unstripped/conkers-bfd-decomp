@@ -27,7 +27,7 @@ typedef struct Game182C30Effect {
     f32 field98;
 } Game182C30Effect;
 
-s32 func_1518C900(s32); /* extern */
+s32 displayListAcquire(s32); /* extern */
 
 Game182C30Effect *func_15155780(s32 arg0, s32 arg1) {
     Game182C30Effect *effect;
@@ -40,7 +40,7 @@ Game182C30Effect *func_15155780(s32 arg0, s32 arg1) {
     effect->field11 = 0;
     effect->field14 = 0;
     effect->field98 = 0.0f;
-    func_1518C900(0xA6);
+    displayListAcquire(0xA6);
     return effect;
 }
 void *func_15155FD4(s32);
@@ -188,7 +188,7 @@ Gfx *func_15155CFC(Gfx *gdl, Game182C30Effect *arg1, s16 arg2) {
     return gdl;
 }
 
-extern void func_1518CA04(s32 arg0);
+extern void displayListRelease(s32 arg0);
 
 void func_15155EF8(void *arg0) {
     void *temp_a1;
@@ -198,7 +198,7 @@ void func_15155EF8(void *arg0) {
         func_1515F10C(*(void **)((u8 *)temp_a1 + 0x14));
     }
     func_15169804(temp_a1);
-    func_1518CA04(0xA6);
+    displayListRelease(0xA6);
 }
 /* Call context: func_15155FD4: unique active project prototype */
 void * func_15155FD4(s32);

@@ -6,10 +6,10 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_remaining_upstream_c_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1508F0D4
- * - func_1508F9F4
- * - func_150900F0
- * - func_15090630
+ * - healthHudUpdate
+ * - screenParticlesUpdate
+ * - healthSlicesDraw
+ * - screenParticlesDraw
  * - func_1509093C
  * - func_150911F4
  * - func_150918EC
@@ -23,7 +23,7 @@ extern s8 D_800D246D;
 extern s8 D_800D247D;
 extern s32 screenParticleCooldown;
 
-void func_1508F060(void) {
+void screenParticlesReset(void) {
     s32 i;
 
     for (i = 0; i < 6; i++) {
@@ -31,12 +31,12 @@ void func_1508F060(void) {
     }
     screenParticleCooldown = 0;
 }
-void func_1508F9F4(void);
-void func_1508F0D4(void);
+void screenParticlesUpdate(void);
+void healthHudUpdate(void);
 
-void func_1508F0A4(void) {
-    func_1508F0D4();
-    func_1508F9F4();
+void hudUpdate(void) {
+    healthHudUpdate();
+    screenParticlesUpdate();
     func_1509093C();
 }
 typedef struct GameBC510Node {
@@ -63,8 +63,8 @@ extern f32 healthHudWobbleVelocity[];
 
 void func_100043B4(void *, s32);
 void func_10010F30(s32, s32, s32, s32, s32);
-void func_1508F7BC(void);
-void func_1508F9C4(void);
+void healthDebrisSpawn(void);
+void healthSliceAdd(void);
 extern u8 displayedHealthSlices;
 extern u8 D_800CC49A;
 extern s32 healthHudTimer;
@@ -75,7 +75,7 @@ extern f32 healthSliceScale[];
 extern f32 healthHudWobble[];
 extern s32 frameTicks;
 
-void func_1508F0D4(void) {
+void healthHudUpdate(void) {
     s32 i;
     s32 j;
     s32 lifetime;
@@ -110,7 +110,7 @@ void func_1508F0D4(void) {
         while (D_800CC49A != displayedHealthSlices) {
             displayedHealthSlices--;
             if (healthHudPosition == (f32)D_8009DCBA) {
-                func_1508F7BC();
+                healthDebrisSpawn();
             }
         }
         func_10010F30(0x1A6, 0x7FFF, 0x40, 0, 0);
@@ -119,7 +119,7 @@ void func_1508F0D4(void) {
         while (D_800CC49A != displayedHealthSlices) {
             displayedHealthSlices++;
             if (healthHudPosition == (f32)D_8009DCBA) {
-                func_1508F9C4();
+                healthSliceAdd();
             }
         }
     }
@@ -142,7 +142,7 @@ void func_1508F0D4(void) {
                 healthHudPosition = (f32)D_8009DCBA;
                 count = healthSliceCount - displayedHealthSlices;
                 for (j = 0; j < count; j++) {
-                    func_1508F7BC();
+                    healthDebrisSpawn();
                 }
                 func_10010F30(0x1A6, 0x7FFF, 0x40, 0, 0);
             }
@@ -152,7 +152,7 @@ void func_1508F0D4(void) {
                 healthHudPosition = (f32)D_8009DCBA;
                 count = displayedHealthSlices - healthSliceCount;
                 for (j = 0; j < count; j++) {
-                    func_1508F9C4();
+                    healthSliceAdd();
                 }
             }
         }
@@ -177,7 +177,7 @@ void func_1508F0D4(void) {
     }
 }
 
-void func_1508F7BC(void) {
+void healthDebrisSpawn(void) {
     f32 matrix[4][4];
     f32 unused;
     GameBC510Node *node;
@@ -206,7 +206,7 @@ void func_1508F7BC(void) {
     node->fieldB4 = 0x78;
 }
 
-void func_1508F9C4(void) {
+void healthSliceAdd(void) {
     healthSliceScale[healthSliceCount] = 0.0f;
     healthSliceCount += 1;
 }
@@ -227,7 +227,7 @@ extern u8 actors[];
 
 #define D5F2_ENTRY(i) (((GameBC510Entry *)screenParticles)[i])
 
-void func_1508F9F4(void) {
+void screenParticlesUpdate(void) {
     s32 i;
     s32 timer;
     s32 enabled;
@@ -336,15 +336,15 @@ typedef struct GameBC510Command {
     u32 w0;
     u32 w1;
 } GameBC510Command;
-GameBC510Command *func_150900F0(GameBC510Command *, s32);
+GameBC510Command *healthSlicesDraw(GameBC510Command *, s32);
 GameBC510Command *func_150918EC(GameBC510Command *);
 GameBC510Command *func_150938BC(GameBC510Command *);
 GameBC510Command *func_15093B58(GameBC510Command *, s32, s16 *, s32, s32);
-GameBC510Command *func_15090630(GameBC510Command *);
+GameBC510Command *screenParticlesDraw(GameBC510Command *);
 GameBC510Command *func_150911F4(GameBC510Command *);
 void *spriteBeginDraw(void *);
 void *func_15096934(void *);
-void func_1518CA04(s32);
+void displayListRelease(s32);
 extern u8 D_8008CD00, multiplayerActive, D_800C35EA, D_800D2458;
 extern f32 uiScaleX, healthHudPosition;
 extern u16 hudPerspNorm;
@@ -352,7 +352,7 @@ extern s32 currentLevel, gfxListCommandLimit, healthSliceModel;
 extern GameBC510Command *gfxListBuffers[];
 extern u8 hudProjection[];
 
-GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
+GameBC510Command *hudDraw(register GameBC510Command *arg0) {
     GameBC510Command *original;
     s32 index;
     s32 step;
@@ -381,14 +381,14 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
         }
         arg0 = func_15093B58(arg0, step, rows, 0x2C30, 1);
     }
-    if (healthHudPosition != (f32)healthHudPositions) arg0 = func_150900F0(arg0, 0);
+    if (healthHudPosition != (f32)healthHudPositions) arg0 = healthSlicesDraw(arg0, 0);
     else if (healthSliceModel != 0) {
-        func_1518CA04(0xB8);
+        displayListRelease(0xB8);
         healthSliceModel = 0;
     }
     arg0 = func_150911F4(arg0);
     arg0 = spriteBeginDraw(arg0);
-    arg0 = func_15090630(arg0);
+    arg0 = screenParticlesDraw(arg0);
     arg0 = func_15096934(arg0);
     overflow = gfxListCommandLimit < arg0 - *(gfxListBuffers + drawBufferIndex) ? 1 : 0;
     if (overflow != 0) return original;
@@ -396,7 +396,7 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
 }
 extern s16 D_8009DC90[][3];
 extern s16 D_8008FDCC;
-extern s32 func_1518C900(s32 arg0);
+extern s32 displayListAcquire(s32 arg0);
 extern f32 D_8009DD1C;
 void func_150A8050(void *, f32, f32, f32);
 void func_150A7CB0(void *, f32, f32, f32);
@@ -405,7 +405,7 @@ void func_150A7790(void *, s32);
 void func_15043EC8(void *, f32, f32, f32, f32, f32, f32);
 void func_15043E68(s32, f32, f32, f32, f32, f32, f32);
 
-GameBC510Command *func_150900F0(GameBC510Command *dl, s32 arg1) {
+GameBC510Command *healthSlicesDraw(GameBC510Command *dl, s32 arg1) {
     s32 i;
     s32 count;
     f32 x;
@@ -418,7 +418,7 @@ GameBC510Command *func_150900F0(GameBC510Command *dl, s32 arg1) {
     s32 table;
     GameBC510Node *node;
 
-    if (healthSliceModel == 0) healthSliceModel = func_1518C900(0xB8);
+    if (healthSliceModel == 0) healthSliceModel = displayListAcquire(0xB8);
     { GameBC510Command *packet0 = dl++; packet0->w0 = 0xD9F1FDFE; packet0->w1 = 0; }
     { GameBC510Command *packet1 = dl++; packet1->w0 = 0xD7000002; packet1->w1 = 0xFFFFFFFF; }
     { GameBC510Command *packet2 = dl++; packet2->w0 = 0xD9FFFFFF; packet2->w1 = 0x400; }
@@ -510,7 +510,7 @@ extern s32 D_80091840;
 
 #define D5F_ENTRIES ((GameBC510Entry *)screenParticles)
 
-GameBC510Command *func_15090630(GameBC510Command *dl) {
+GameBC510Command *screenParticlesDraw(GameBC510Command *dl) {
     GameBC510Sprite sprite;
     s32 i;
     s32 first;
@@ -708,14 +708,14 @@ void func_150916B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         } else {
             shift = 0;
         }
-        func_15042D94(arg0 - shift - 8, arg1, arg3, (s32)D_8009DCC0, minutes);
+        hudLayoutQueueAt(arg0 - shift - 8, arg1, arg3, (s32)D_8009DCC0, minutes);
         rem = seconds % 60;
-        func_15042D94(arg0, arg1, arg3, (s32)D_8009DCC4, rem);
-        func_15042D94(arg0 + 0x10, arg1, arg3, (s32)D_8009DCCC, hundredths);
+        hudLayoutQueueAt(arg0, arg1, arg3, (s32)D_8009DCC4, rem);
+        hudLayoutQueueAt(arg0 + 0x10, arg1, arg3, (s32)D_8009DCCC, hundredths);
     } else {
-        func_15042D94(arg0 - 8, arg1, arg3, (s32)D_8009DCD4);
-        func_15042D94(arg0, arg1, arg3, (s32)D_8009DCD8);
-        func_15042D94(arg0 + 0x10, arg1, arg3, (s32)D_8009DCE0);
+        hudLayoutQueueAt(arg0 - 8, arg1, arg3, (s32)D_8009DCD4);
+        hudLayoutQueueAt(arg0, arg1, arg3, (s32)D_8009DCD8);
+        hudLayoutQueueAt(arg0 + 0x10, arg1, arg3, (s32)D_8009DCE0);
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_150918EC.s")
@@ -737,7 +737,7 @@ void func_15093818(s32 enabled) {
     }
 }
 extern void *func_10003C40(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_1518C900(s32 arg0);
+extern s32 displayListAcquire(s32 arg0);
 extern s32 D_800D2448;
 extern void *D_800D244C;
 
@@ -745,7 +745,7 @@ extern void *D_800D244C;
  * Evidence: docs/evidence/assets/naming/model_resource_role_names.md.
  */
 void func_15093878(void) {
-    D_800D2448 = func_1518C900(0xBA);
+    D_800D2448 = displayListAcquire(0xBA);
     D_800D244C = func_10003C40(0x80, 1, 1, 0);
 }
 void func_150A7D00(volatile s64 *, f32, f32, f32);

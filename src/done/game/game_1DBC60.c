@@ -36,7 +36,7 @@ void *func_151AE7B0(void *arg0, f32 arg1, s16 arg2, u8 arg3, s32 arg4) {
     if (arg0 == 0) {
         return 0;
     }
-    func_1516962C(0x28, arg0, 0x11);
+    effectBroadcastObjectColumn(0x28, arg0, 0x11);
     packet.field_00 = 0;
     packet.field_04 = 0;
     packet.field_08 = *(u8 *)((u8 *)arg0 + 0x3B);

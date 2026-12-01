@@ -17,7 +17,7 @@ typedef struct GameCD5A0Record {
 
 GameCD5A0Record frameAnimations[10];
 
-void func_150A00F0(void) {
+void frameAnimationsClear(void) {
     s32 i;
 
     for (i = 0; i < 10; i++) {
@@ -31,7 +31,7 @@ extern u16 frameAnimationTicks[];
 extern u16 frameAnimationCounts[];
 extern s32 frameTicks;
 
-void func_150A019C(void) {
+void frameAnimationsUpdate(void) {
     s32 i;
 
     for (i = 0; i < 10; i++) {
@@ -48,7 +48,7 @@ void func_150A019C(void) {
     }
 }
 
-s32 func_150A0264(s32 arg0, s32 *arg1) {
+s32 frameAnimationStart(s32 arg0, s32 *arg1) {
     GameCD5A0Record *record;
 
     record = &frameAnimations[arg0];
@@ -62,7 +62,7 @@ s32 func_150A0264(s32 arg0, s32 *arg1) {
     return 1;
 }
 
-s32 func_150A02D0(s32 arg0, s32 arg1, s32 *arg2) {
+s32 frameAnimationCommand(s32 arg0, s32 arg1, s32 *arg2) {
     switch (arg1) {
     case 0:
         frameAnimations[arg0].enabled = 1;
@@ -78,7 +78,7 @@ s32 func_150A02D0(s32 arg0, s32 arg1, s32 *arg2) {
     }
 }
 
-s32 func_150A0374(s32 arg0, s32 arg1, s32 arg2) {
+s32 frameAnimationQuery(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 == 3) {
         return frameAnimations[arg0].field_4;
     }

@@ -159,7 +159,7 @@ void func_151D2E14(void *effect) {
 
     func_151D2DAC(obj);
     if (obj->state != 0) {
-        func_1516979C((void *)obj->state);
+        effectNodeDestroyFree((void *)obj->state);
     }
     func_15169824(obj);
 }

@@ -29,8 +29,8 @@ void func_150A2864(u32, s32);
 #ifndef PROTO_SKIP_func_150A2940
 void func_150A2940(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150A29C8
-s32 func_150A29C8(u32, u32);
+#ifndef PROTO_SKIP_scenePointActorOutside
+s32 scenePointActorOutside(u32, u32);
 #endif
 #ifndef PROTO_SKIP_func_150A2AEC
 u32 func_150A2AEC(u32, s32, s32 *);

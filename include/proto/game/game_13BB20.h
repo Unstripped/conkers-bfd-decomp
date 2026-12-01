@@ -36,8 +36,8 @@ s32 func_1510F8D8(s32, s32, s32, s32 *);
 #ifndef PROTO_SKIP_func_1510FC34
 void func_1510FC34(s32);
 #endif
-#ifndef PROTO_SKIP_func_1510FD20
-struct Game13BB20Node *func_1510FD20(s32, s32);
+#ifndef PROTO_SKIP_collisionLeafAt
+struct Game13BB20Node *collisionLeafAt(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1510FE30
 s32 func_1510FE30(struct Game13BB20Node *);

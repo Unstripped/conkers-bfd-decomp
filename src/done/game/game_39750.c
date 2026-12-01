@@ -42,7 +42,7 @@ typedef struct {
 u32 func_10024770(void);
 void func_15008340(void *, f32 *, f32 *, f32 *, f32 *);
 void func_1510F800(s32);
-void *func_1510FD20(s32, s32);
+void *collisionLeafAt(s32, s32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
@@ -125,7 +125,7 @@ void func_1500C2F0(void *arg0, f32 arg1) {
                 particle.scale[3] = particle.scale[2] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.25f + 1.0f;
             }
             func_1510F800(0);
-            particle.surface = func_1510FD20((s32)particle.position.x, (s32)particle.position.z);
+            particle.surface = collisionLeafAt((s32)particle.position.x, (s32)particle.position.z);
             func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 1);
             count -= 1.0f;
         } while (count > 1.0f);
@@ -291,7 +291,7 @@ void func_1500C8D0(void *arg0, f32 arg1) {
             packet.angle = 2.0f * RANDF() * 3.1415927f;
             packet.speed = RANDF() * 0.013f + 0.0050000004f;
             func_1510F800(0);
-            packet.surface = func_1510FD20((s32)packet.position.x, (s32)packet.position.z);
+            packet.surface = collisionLeafAt((s32)packet.position.x, (s32)packet.position.z);
             result = func_15130280(&packet, 2, NULL, 0x1C, 0xFF, 1);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0xA8, &extra, 0x1C);
@@ -362,7 +362,7 @@ void func_1500CE4C(void *arg0, f32 arg1) {
             effect.rot[2] = RANDF() * 360.0f;
             effect.field44 = (func_10024770() * randomU32()) % 156 + 100;
             func_1510F800(0);
-            effect.field48 = func_1510FD20(effect.pos[0], effect.pos[2]);
+            effect.field48 = collisionLeafAt(effect.pos[0], effect.pos[2]);
             result = func_1513D2F0(&effect, defaultVertexColors, 0x23, 0, 0, 0x1E, 0, 3, 0xFF, 0x1C, 0xFF, 1);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x110, extra, 0x1C);
@@ -441,7 +441,7 @@ void func_1500D3AC(void *arg0, f32 arg1) {
             ticks = func_10024770();
             particle.scale[3] = particle.scale[2] = (f32)((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.25f + 1.0f;
             func_1510F800(0);
-            particle.surface = func_1510FD20((s32)particle.position.x, (s32)particle.position.z);
+            particle.surface = collisionLeafAt((s32)particle.position.x, (s32)particle.position.z);
             func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 1);
             count -= 1.0f;
         } while (count > 1.0f);
@@ -524,7 +524,7 @@ void func_1500D8C8(void *arg0, f32 arg1) {
                 particle.scale[3] *= 0.35f;
             }
             func_1510F800(0);
-            particle.surface = func_1510FD20((s32)particle.position.x, (s32)particle.position.z);
+            particle.surface = collisionLeafAt((s32)particle.position.x, (s32)particle.position.z);
             func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 1);
             count -= 1.0f;
         } while (count > 1.0f);
@@ -613,7 +613,7 @@ void func_1500DE88(void *arg0, f32 arg1) {
             packet.angle = 2.0f * RANDF_LIT() * 3.1415927f;
             packet.speed = RANDF_LIT() * 0.010000001f + 0.002f;
             func_1510F800(0);
-            packet.surface = func_1510FD20((s32)packet.position.x, (s32)packet.position.z);
+            packet.surface = collisionLeafAt((s32)packet.position.x, (s32)packet.position.z);
             result = func_15130280(&packet, 2, NULL, 0x1C, 0xFF, 1);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0xA8, &extra, 0x1C);

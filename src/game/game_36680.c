@@ -173,7 +173,7 @@ typedef struct {
     u8 bytes[4];
 } Game36680PackedLightIndices;
 
-void *func_1516037C();
+void *lightNodeCreate();
 extern Game36680PackedLightIndices D_80082BE0;
 
 void func_15009628(s32 light, s32 effectId) {
@@ -184,7 +184,7 @@ void func_15009628(s32 light, s32 effectId) {
     descriptor.updateIndex = -1;
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = packed.bytes[effectId - 3];
-    func_1516037C(&descriptor, light, 0, 0xFF, 1);
+    lightNodeCreate(&descriptor, light, 0, 0xFF, 1);
 }
 
 void func_1500969C(s32 light, u8 effectId) {
@@ -204,7 +204,7 @@ void func_150096C4(s32 light, s32 effectId) {
     descriptor.updateIndex = -1;
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = packed.bytes[effectId - 8];
-    func_1516037C(&descriptor, light, 0, 0xFF, 1);
+    lightNodeCreate(&descriptor, light, 0, 0xFF, 1);
 }
 
 
@@ -286,7 +286,7 @@ void func_15009A38(s32 light, s32 effectId) {
     descriptor.updateIndex = -1;
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = D_80095B27[effectId];
-    func_1516037C(&descriptor, light, 0, 0xFF, 1);
+    lightNodeCreate(&descriptor, light, 0, 0xFF, 1);
 }
 void *func_15162FAC(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4, s8 arg5, u8 arg6, s32 arg7);
 
@@ -309,7 +309,7 @@ typedef struct Game36680LightParameters {
 } Game36680LightParameters;
 
 s32 func_15187EC0(s32, f32, u8, u8, u8, u8, u8, u8);
-/* These callers consume the allocation pointer left by func_1516037C. */
+/* These callers consume the allocation pointer left by lightNodeCreate. */
 void *func_1516387C(s32, u8, s8, s16, u8, s32, u8, s32);
 
 void func_15009BD0(s32 light, s32 effectId) {
@@ -498,7 +498,7 @@ void func_1500A6D8(s32 light, s32 effectId) {
         descriptor.updateIndex = 0x17;
         descriptor.lifetime = 0x12C;
         descriptor.typeIndex = 0;
-        result = func_1516037C(&descriptor, light, 0x18, 255, 1);
+        result = lightNodeCreate(&descriptor, light, 0x18, 255, 1);
         if (result != 0) {
             func_10022EC0((u8 *)result + 0x18, &attachment, 0x18);
         }
@@ -534,7 +534,7 @@ void func_1500A7E8(s32 light, s32 effectId) {
         descriptor.updateIndex = 0x17;
         descriptor.lifetime = 0x12C;
         descriptor.typeIndex = 0;
-        result = func_1516037C(&descriptor, light, 0x18, 255, 1);
+        result = lightNodeCreate(&descriptor, light, 0x18, 255, 1);
         if (result != 0) {
             func_10022EC0((u8 *)result + 0x18, &attachment, 0x18);
         }

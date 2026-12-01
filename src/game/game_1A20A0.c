@@ -163,7 +163,7 @@ void func_15174FA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
             actor->modelIndex = 7;
             count = func_150A3A70(x, z);
             if (count == 0) {
-                func_1516979C(actor);
+                effectNodeDestroyFree(actor);
             } else {
                 minimum = groundHits[0].height;
                 for (i = 1; i < count; i++) {

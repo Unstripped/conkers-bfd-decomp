@@ -4,20 +4,20 @@
 #include "types.h"
 #include "PR/gbi.h"
 struct Game1844C0Effect;
-#ifndef PROTO_SKIP_func_15157010
-s32 func_15157010(s32, s32, f32, s32, s32, s32, u8, s32);
+#ifndef PROTO_SKIP_effectModelSpawn
+s32 effectModelSpawn(s32, s32, f32, s32, s32, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151571C4
-void func_151571C4(struct Game1844C0Effect *);
+#ifndef PROTO_SKIP_effectReleaseViewBuffers
+void effectReleaseViewBuffers(struct Game1844C0Effect *);
 #endif
-#ifndef PROTO_SKIP_func_15157248
-void func_15157248(struct Game1844C0Effect *);
+#ifndef PROTO_SKIP_effectModelDestroy
+void effectModelDestroy(struct Game1844C0Effect *);
 #endif
-#ifndef PROTO_SKIP_func_1515728C
-void func_1515728C(struct Game1844C0Effect *);
+#ifndef PROTO_SKIP_effectModelDestroyFree
+void effectModelDestroyFree(struct Game1844C0Effect *);
 #endif
-#ifndef PROTO_SKIP_func_15157420
-Gfx *func_15157420(Gfx *, struct Game1844C0Effect *, s16);
+#ifndef PROTO_SKIP_effectModelRender
+Gfx *effectModelRender(Gfx *, struct Game1844C0Effect *, s16);
 #endif
 #ifndef PROTO_SKIP_func_15157860
 s32 func_15157860(struct Game1844C0Effect *);

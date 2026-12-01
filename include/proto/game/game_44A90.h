@@ -5,7 +5,7 @@
 #ifndef PROTO_SKIP_func_150175E0
 void func_150175E0(void);
 #endif
-#ifndef PROTO_SKIP_func_15017640
-void func_15017640(void);
+#ifndef PROTO_SKIP_healthHudInit
+void healthHudInit(void);
 #endif
 #endif

@@ -433,7 +433,7 @@ typedef struct GameDC6B0Link {
     s32 zero;
 } GameDC6B0Link;
 
-void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
+void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
 void func_15145974(void *, f32 *, f32 *);
 void *func_151B7328(void *, s32, s32, s32, s32);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
@@ -484,7 +484,7 @@ void func_150B0094(Vec3f *from, Vec3f *to, u8 arg2, s32 arg3) {
         packet.field74 = 0xFF;
         packet.field78 = 0;
         packet.field4C = 0.0f;
-        created = func_1513264C(&packet, 3, 0xFF, 0, 4, arg2, arg3);
+        created = effectSpawnWithParams(&packet, 3, 0xFF, 0, 4, arg2, arg3);
         if (created != 0) {
             slot = (void **)(created + 0x170);
             func_10022EC0(slot, &link.zero, 4);

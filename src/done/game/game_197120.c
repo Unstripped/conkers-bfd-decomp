@@ -48,7 +48,7 @@ f32 func_150484A0(f32, f32);
 void func_151709B4(s32, s32, s32, s32, f32, u8, s32);
 void func_15171200(s32, s32, f32, f32, f32, f32, f32, f32, f32, s32, s32, f32, u8, s32);
 void func_151718F0(f32, f32, f32, f32, s32, f32, s32, s32, u8, s32);
-void func_1518CA04(s32);
+void displayListRelease(s32);
 extern s32 frameTicks;
 void func_1510F800(s32);
 s32 func_1510F8D8(s32, s32, s32, s32 *);
@@ -94,14 +94,14 @@ void func_15169C70(Game197120Debris *arg0) {
                           50.0f, 0x28, 0.0030517578f, 0, 0x14, arg0->field_C, arg0->field_1);
             func_151718F0(arg0->x, (arg0->y - (f32)(u32)arg0->floorOffset) + 15.0f, arg0->z,
                           30.0f, 0x28, 0.0030517578f, 0, 0xA, arg0->field_C, arg0->field_1);
-            func_1518CA04(arg0->sound);
+            displayListRelease(arg0->sound);
             effectNodeDestroy(arg0);
             return;
         }
         if (arg0->kind == 4) {
             func_15171200(3, 0xB, arg0->x, arg0->y, arg0->z, arg0->velY * arg0->bounce,
                           0.5f, 0.7f, 40.0f, 2, 0x3C, -0.5f, arg0->field_C, arg0->field_1);
-            func_1518CA04(arg0->sound);
+            displayListRelease(arg0->sound);
             effectNodeDestroy(arg0);
             return;
         }
@@ -110,7 +110,7 @@ void func_15169C70(Game197120Debris *arg0) {
                           0.5f, 1.0f, 60.0f, 5, 0x3C, -0.7f, arg0->field_C, arg0->field_1);
             func_151709B4(arg0->x, arg0->y + 10.0f, arg0->z, 4, arg0->velY * 200.0f,
                           arg0->field_C, arg0->field_1);
-            func_1518CA04(arg0->sound);
+            displayListRelease(arg0->sound);
             effectNodeDestroy(arg0);
             return;
         }
@@ -127,7 +127,7 @@ void func_15169C70(Game197120Debris *arg0) {
             return;
         }
         if (arg0->kind == 8) {
-            func_1518CA04(arg0->sound);
+            displayListRelease(arg0->sound);
             effectNodeDestroy(arg0);
             return;
         }
@@ -165,7 +165,7 @@ void func_15169C70(Game197120Debris *arg0) {
             alpha = arg0->alpha;
             alpha -= frameTicks * 4;
             if (alpha <= 0) {
-                func_1518CA04(arg0->sound);
+                displayListRelease(arg0->sound);
                 effectNodeDestroy(arg0);
                 return;
             }

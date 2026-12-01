@@ -23,7 +23,7 @@ struct GameC2350Output {
     s16 width, height;
     u8 format, size, flags;
 };
-void *func_1501A490(void *, s16, s32, s32, s32, s32);
+void *viewScissorEmit(void *, s16, s32, s32, s32, s32);
 void *func_1501A680(void *);
 s32 spriteEmitTextureLoad(s32, struct GameC2350Output *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_150A7790(void *, s32);
@@ -63,7 +63,7 @@ GameFECC0Command *func_150D1810(GameFECC0Command *arg0, s32 arg1, s32 arg2, s32 
     { GameFECC0Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
     { GameFECC0Command *command = arg0++; command->w0 = 0xEF082C0F; command->w1 = 0x0F0A4004; }
     { GameFECC0Command *command = arg0++; command->w0 = 0xFCFFFFFF; command->w1 = 0xFFFCF279; }
-    arg0 = func_1501A490(arg0, renderPlayerIndex.halves.low, 0, 0, 0, 0);
+    arg0 = viewScissorEmit(arg0, renderPlayerIndex.halves.low, 0, 0, 0, 0);
     arg0 = func_1501A680(arg0);
     arg0 = (GameFECC0Command *) spriteEmitTextureLoad((s32) arg0, &sp64, 0, 0, 0, 0, 2, 0x100, 0x100, 3);
     func_151102CC(spC0, 0.0f, 0.0f, arg6);

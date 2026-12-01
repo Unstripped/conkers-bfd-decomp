@@ -147,7 +147,7 @@ typedef struct Game1B1600Command {
     u32 w1;
 } Game1B1600Command;
 
-void *func_1501A490(void *, s16, s32, s32, s32, s32);
+void *viewScissorEmit(void *, s16, s32, s32, s32, s32);
 void *func_1501A680(void *);
 void *func_1502CCFC(void *, s32, s32, Game184150Matrix *, s32, s32 *, s32, s32);
 void *func_1510B7B4(void *, s32);
@@ -211,7 +211,7 @@ void func_15184FA4(Game1B1600Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     { Game1B1600Command *command = arg0++; command->w0 = 0xD9FFFFFF; command->w1 = 0x00200001; }
     arg0 = func_1501A680(arg0);
-    arg0 = func_1501A490(arg0, D_80082FA6, 0, 0, 0, 0);
+    arg0 = viewScissorEmit(arg0, D_80082FA6, 0, 0, 0, 0);
     func_1510B7B4(arg0, arg3);
     actors[arg1].field_123 = 1;
 }
@@ -279,7 +279,7 @@ s32 func_151858D4(void *arg0) {
     return *(f32 *)((u8 *)arg0 + 8) < *(f32 *)arg0;
 }
 
-void *func_151858FC(u8 *arg0, u8 *arg1, u8 *arg2) {
+void *clipEdgeNearPlane(u8 *arg0, u8 *arg1, u8 *arg2) {
     f32 ratio;
 
     ratio = (clipNearZ - *(f32 *)(arg0 + 8)) / (*(f32 *)(arg1 + 8) - *(f32 *)(arg0 + 8));
@@ -292,7 +292,7 @@ void *func_151858FC(u8 *arg0, u8 *arg1, u8 *arg2) {
     return arg2 + 0x14;
 }
 
-s32 func_151859FC(void *arg0) {
+s32 clipVertexInsideNear(void *arg0) {
     return clipNearZ < *(f32 *)((u8 *)arg0 + 8);
 }
 extern f32 D_800D368C;

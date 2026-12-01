@@ -18,7 +18,7 @@ typedef struct GameCCD00Node {
     u16 value;
 } GameCCD00Node;
 
-GameCCD00Node *func_1509B704(s16);
+GameCCD00Node *flagNodeFind(s16);
 s32 func_151E5F64(s32);
 f32 randomUnitFloat(void);
 extern u8 *gameFlags;
@@ -55,7 +55,7 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
     case 26:
         return gameFlags[arg0 >> 3] & (1 << (arg0 & 7));
     case 27:
-        return func_1509B704((s16)arg0)->value;
+        return flagNodeFind((s16)arg0)->value;
     case 28:
         return currentLevel;
     case 29:
@@ -122,7 +122,7 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
     case 42:
         return arg2[2] & unlockFlags;
     case 43:
-        node = func_1509B704((s16)arg0);
+        node = flagNodeFind((s16)arg0);
         if (node != 0) {
             return (node->flags & 0x2000) == 0;
         } else {

@@ -6,10 +6,10 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_early_callback_state_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15006590
- * - func_15006BEC
- * - func_1500707C
- * - func_15007440
+ * - saveGameLoad
+ * - saveGameWrite
+ * - saveGameErase
+ * - saveOptionsRead
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -35,7 +35,7 @@ extern s32 D_800C3A64;
 extern s32 D_800C3A68[];
 extern s8 D_800D2E45;
 
-void func_150064E0(void) {
+void gameDataClear(void) {
     s32 index;
 
     func_15017790();
@@ -47,9 +47,9 @@ void func_150064E0(void) {
     D_800BE3E8 = 0;
     D_800D2E45 = 1;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15006590.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/saveGameLoad.s")
 void func_10024F10(void);
-s32 func_151DD4E0(u8 *, u8, u8 *);
+s32 eepromWriteBlock(u8 *, u8, u8 *);
 extern u8 prenmiReceived;
 extern u8 siMesgQueue[];
 typedef struct Game33990Record {
@@ -66,13 +66,13 @@ extern u8 dialogueSeenFlags[];
 extern u8 D_800BE35A;
 s32 func_1502B5C8(u32 *, s32, ...);
 s32 func_150859AC(s16, s16);
-s32 func_151DCEF0(u8 *, u8, u8 *, s32);
+s32 eepromWriteStart(u8 *, u8, u8 *, s32);
 
-void func_15006BEC(s32 bank) {
+void saveGameWrite(s32 bank) {
     u64 flag;
     Game33990Record *record;
     u8 *p;
-    volatile s32 result; // FAKE: keeps the unused func_151DCEF0 result store at 0x4C(sp) (Q1643)
+    volatile s32 result; // FAKE: keeps the unused eepromWriteStart result store at 0x4C(sp) (Q1643)
     s32 index;
     s32 slot;
     s32 i;
@@ -101,7 +101,7 @@ void func_15006BEC(s32 bank) {
     if (prenmiReceived == 0) {
         for (i = 0; i < 8; i++) saveBuffer[i] = 0xFE;
         func_10024F10();
-        func_151DD4E0(siMesgQueue, (slot << 4) + 0x13, saveBuffer);
+        eepromWriteBlock(siMesgQueue, (slot << 4) + 0x13, saveBuffer);
     }
     if (D_800BE3F0 == NULL) {
         D_800BE3F0 = (u8 *)func_1502B5C8(NULL, 1, 7) + 8;
@@ -152,12 +152,12 @@ void func_15006BEC(s32 bank) {
     *(u16 *)saveBuffer = sum;
     func_10024F10();
     if (prenmiReceived == 0) {
-        result = func_151DCEF0(siMesgQueue, (slot << 4) + 4, saveBuffer, 0x80);
+        result = eepromWriteStart(siMesgQueue, (slot << 4) + 4, saveBuffer, 0x80);
     }
 }
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1500707C CURRENT (993) */
-void func_1500707C(s32 arg0) {
+#if 0 /* CONKER_DEFERRED_CANDIDATE saveGameErase CURRENT (993) */
+void saveGameErase(s32 arg0) {
     s32 i;
     s32 index;
     s32 next_index;
@@ -183,16 +183,16 @@ clear_loop:
             i = (index * 0x10) + 4;
             if (arg0 == *(s8 *)flags) {
                 next_index = i + 1;
-                unused = func_151DD4E0(siMesgQueue, i & 0xFF, (u8 *)buffer);
-                func_151DD4E0(siMesgQueue, next_index & 0xFF, (u8 *)buffer);
+                unused = eepromWriteBlock(siMesgQueue, i & 0xFF, (u8 *)buffer);
+                eepromWriteBlock(siMesgQueue, next_index & 0xFF, (u8 *)buffer);
             }
             index++;
             flags++;
         } while (index != 4);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1500707C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_1500707C.s")
+#endif /* CONKER_DEFERRED_CANDIDATE saveGameErase */
+#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/saveGameErase.s")
 typedef struct Game33990Slot {
     s8 f0;
     s8 f1;
@@ -206,7 +206,7 @@ typedef struct Game33990Slot {
     s8 f9;
 } Game33990Slot;
 extern Game33990Slot *D_80082BBC;
-void func_15007168(void) {
+void saveRecordsReset(void) {
     s32 i;
 
     for (i = 0; i < 0x68; i++) {
@@ -240,10 +240,10 @@ void func_15007168(void) {
         D_80082BBC[i].f9 = 0;
     }
 }
-void func_15007168(void);
+void saveRecordsReset(void);
 void func_151DD3A0(u8 *, s32, s16 *, s32);
 
-void func_1500727C(void) {
+void saveRecordsRead(void) {
     s32 i;
     u16 sum;
 
@@ -255,13 +255,13 @@ void func_1500727C(void) {
         i++;
     } while (i < 0x68);
     if (*(u16 *)D_800BE2F0 != sum) {
-        func_15007168();
+        saveRecordsReset();
     }
 }
 
-void func_15007360(void) {
+void saveRecordsWrite(void) {
     s32 i;
-    volatile s32 result; // FAKE: keeps the unused func_151DCEF0 result store at 0x18(sp)
+    volatile s32 result; // FAKE: keeps the unused eepromWriteStart result store at 0x18(sp)
     u16 sum;
 
     sum = 0xCC;
@@ -272,7 +272,7 @@ void func_15007360(void) {
     } while (i < 0x68);
     *(u16 *)D_800BE2F0 = sum;
     if (prenmiReceived == 0) {
-        result = func_151DCEF0(siMesgQueue, 0x44, D_800BE2F0, 0x70);
+        result = eepromWriteStart(siMesgQueue, 0x44, D_800BE2F0, 0x70);
     }
 }
 extern s8 modeOptions[];
@@ -281,7 +281,7 @@ extern s8 D_8008FE30;
 void func_151DD9E4(void);
 void func_151E7EF8(void);
 
-void func_15007440(void) {
+void saveOptionsRead(void) {
     s32 i;
     u16 sum;
     s8 saved;
@@ -301,9 +301,9 @@ void func_15007440(void) {
     D_8008FE30 = 1;
 }
 
-void func_15007558(void) {
+void saveOptionsWrite(void) {
     s32 i;
-    volatile s32 result; // FAKE: keeps the unused func_151DCEF0 result store at 0x18(sp)
+    volatile s32 result; // FAKE: keeps the unused eepromWriteStart result store at 0x18(sp)
     u16 sum;
 
     for (i = 0; i < 0x1C; i++) saveBuffer[i + 2] = modeOptions[i];
@@ -311,7 +311,7 @@ void func_15007558(void) {
     for (i = 2; i < 0x1E; i++) sum += saveBuffer[i] << (i & 3);
     *(u16 *)saveBuffer = sum;
     if (prenmiReceived == 0) {
-        result = func_151DCEF0(siMesgQueue, 0, saveBuffer, 0x20);
+        result = eepromWriteStart(siMesgQueue, 0, saveBuffer, 0x20);
     }
 }
 void func_15007644(void) {
@@ -319,41 +319,41 @@ void func_15007644(void) {
 }
 extern s8 saveRequest;
 
-void func_1500764C(void) {
+void saveRequestLoadOptions(void) {
     saveRequest = 6;
     saveRequestArg = 0;
 }
-void func_15007668(void) {
+void saveRequestSaveOptions(void) {
     saveRequest = 7;
     saveRequestArg = 0;
 }
-void func_15007684(void) {
+void saveRequestLoadRecords(void) {
     saveRequest = 4;
     saveRequestArg = 0;
 }
-void func_150076A0(void) {
+void saveRequestSaveRecords(void) {
     saveRequest = 5;
     saveRequestArg = 0;
 }
-void func_150064E0(void);
+void gameDataClear(void);
 extern u8 multiplayerActive;
 
-void func_150076BC(s32 arg0) {
+void saveRequestLoadGame(s32 arg0) {
     if (arg0 < 0) {
-        func_150064E0();
+        gameDataClear();
     }
     if ((arg0 >= 0) && (arg0 < 4) && (multiplayerActive == 0)) {
         saveRequest = 1;
         saveRequestArg = arg0;
     }
 }
-void func_15007718(s32 arg0) {
+void saveRequestSaveGame(s32 arg0) {
     if ((arg0 >= 0) && (arg0 < 3) && (multiplayerActive == 0)) {
         saveRequest = 2;
         saveRequestArg = arg0;
     }
 }
-void func_15007750(s32 arg0) {
+void saveRequestEraseGame(s32 arg0) {
     if ((arg0 >= 0) && (arg0 < 3)) {
         saveRequest = 3;
         saveRequestArg = arg0;

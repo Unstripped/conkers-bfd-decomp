@@ -2,22 +2,22 @@
 #ifndef PROTO_GAME_GAME_C3E20_H
 #define PROTO_GAME_GAME_C3E20_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15096970
-void func_15096970(void);
+#ifndef PROTO_SKIP_cameraMoveCommandsReset
+void cameraMoveCommandsReset(void);
 #endif
-#ifndef PROTO_SKIP_func_150969A0
-s32 func_150969A0(s32);
+#ifndef PROTO_SKIP_cameraMoveSlotsBusy
+s32 cameraMoveSlotsBusy(s32);
 #endif
-#ifndef PROTO_SKIP_func_15096D08
-void func_15096D08(void);
+#ifndef PROTO_SKIP_cameraMoveUpdateAll
+void cameraMoveUpdateAll(void);
 #endif
-#ifndef PROTO_SKIP_func_15096D78
-s32 func_15096D78(s32, s32, s32 *);
+#ifndef PROTO_SKIP_cameraCommandHandler
+s32 cameraCommandHandler(s32, s32, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_1509759C
-s32 func_1509759C(s32, s32, s32 *);
+#ifndef PROTO_SKIP_cameraQueryHandler
+s32 cameraQueryHandler(s32, s32, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_15097798
-void func_15097798(s32);
+#ifndef PROTO_SKIP_scriptedCameraPullBack
+void scriptedCameraPullBack(s32);
 #endif
 #endif

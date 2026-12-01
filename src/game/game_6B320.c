@@ -247,7 +247,7 @@ f32 func_150484A0(f32, f32);
 /* Used-input contract: raw callers set only f12; the matched callee
  * overwrites its other reconstructed parameter before every read. */
 f32 func_150487E0(f32);
-void func_15049148(void *, f32, void *);
+void vec3Scale(void *, f32, void *);
 f32 func_150AD780(f32);
 void func_150AD8B0(f32 *, f32 *, f32 *);
 f32 func_150AD900(f32 *, f32 *);
@@ -282,7 +282,7 @@ void decomposeMatrix(u8 *source, s32 outPosX, s32 outPosY, s32 outPosZ,
         } else {
             *(f32 *)outScaleZ = length;
         }
-        func_15049148(matrix[i], 1.0f / length, matrix[i]);
+        vec3Scale(matrix[i], 1.0f / length, matrix[i]);
     }
     func_150AD8B0(matrix[1], matrix[2], cross);
     if (func_150AD900(matrix[0], cross) < 0.0f) {

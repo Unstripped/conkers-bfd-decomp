@@ -43,8 +43,8 @@ s32 func_150311C4(struct Game5D2C0Command *, u8 *, u8 *, s32, s32);
 #ifndef PROTO_SKIP_func_1503192C
 void func_1503192C(struct127 *, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1503195C
-struct GameCoreNode *func_1503195C(struct127 *, s32, s32);
+#ifndef PROTO_SKIP_coreNodeFind
+struct GameCoreNode *coreNodeFind(struct127 *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150319CC
 struct GameCoreNode *func_150319CC(s32, struct127 *);

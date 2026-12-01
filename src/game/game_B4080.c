@@ -1268,7 +1268,7 @@ extern GameB4080Table *D_800D23B0;
 void func_15089BB0(void) {
     D_800D23B0 = 0;
 }
-void *func_1509B570(s32);
+void *flagNodeData(s32);
 void func_1508BC20(void);
 extern f32 D_800872B0[], D_800872F8[];
 extern s8 D_800872F0[], D_800E0BD0;
@@ -1281,7 +1281,7 @@ s32 func_15089BC0(void) {
     void *resource;
 
     id = D_800D2E48;
-    resource = func_1509B570(id);
+    resource = flagNodeData(id);
     if (resource == NULL) return 0;
     switch (id) {
     case 0xB9:
@@ -2230,7 +2230,7 @@ s32 func_1508ECC0(u16 type, u16 id, u16 wantedType) {
     return -1;
 }
 
-void func_1508EDBC(u32 index) {
+void descriptorGroupClear(u32 index) {
     s32 offset;
 
     if (index < (u32) descriptorGroupCount) {
@@ -2240,11 +2240,11 @@ void func_1508EDBC(u32 index) {
         *(s16 *)((u8 *)descriptorGroups + offset) = 0;
     }
 }
-void func_1503DDD0(s32);
+void proximitySphereRemove(s32);
 void func_15114B94(u32);
 
 
-void func_1508EE0C(u16 type, u16 id) {
+void descriptorGroupRemoveByKey(u16 type, u16 id) {
     u32 i;
     u32 j;
     s32 operand;
@@ -2261,11 +2261,11 @@ void func_1508EE0C(u16 type, u16 id) {
                         func_15114B94(operand);
                         break;
                     case 3:
-                        func_1503DDD0(operand);
+                        proximitySphereRemove(operand);
                         break;
                     }
                 }
-                func_1508EDBC(i);
+                descriptorGroupClear(i);
                 return;
             }
         }

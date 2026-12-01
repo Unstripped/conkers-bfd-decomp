@@ -10,12 +10,12 @@ void func_10025794(void);
 /* __osSiRawStartDma: verified SDK address in config/game/us-sdk.ld. */
 s32 func_100257C0(s32, void *);
 s32 func_10023440(u8 *, s32, s32);
-s32 func_151DD710(u8 *, u16 *);
-void func_151DD65C(u8, const u8 *);
+s32 eepromQueryType(u8 *, u16 *);
+void eepromPackWriteRequest(u8, const u8 *);
 extern u8 D_80042A50;
 extern u8 pifCommandBuffer[];
 
-s32 func_151DD4E0(u8 *arg0, u8 arg1, u8 *arg2) {
+s32 eepromWriteBlock(u8 *arg0, u8 arg1, u8 *arg2) {
     typedef struct { u8 bytes[12]; } Packet12;
     typedef struct { u16 type; u8 status; u8 err; } Status;
     s32 ret;
@@ -26,7 +26,7 @@ s32 func_151DD4E0(u8 *arg0, u8 arg1, u8 *arg2) {
 
     ptr = pifCommandBuffer;
     func_10025750();
-    ret = func_151DD710(arg0, (u16 *)&sdata);
+    ret = eepromQueryType(arg0, (u16 *)&sdata);
     if (ret == 0) {
         type = sdata.type & 0xC000;
         switch (type) {
@@ -49,9 +49,9 @@ s32 func_151DD4E0(u8 *arg0, u8 arg1, u8 *arg2) {
         return ret;
     }
     while (sdata.status & 0x80) {
-        func_151DD710(arg0, (u16 *)&sdata);
+        eepromQueryType(arg0, (u16 *)&sdata);
     }
-    func_151DD65C(arg1, arg2);
+    eepromPackWriteRequest(arg1, arg2);
     func_100257C0(1, pifCommandBuffer);
     func_10023440(arg0, 0, 1);
     func_100257C0(0, pifCommandBuffer);
@@ -65,7 +65,7 @@ s32 func_151DD4E0(u8 *arg0, u8 arg1, u8 *arg2) {
 }
 extern u8 D_800E0A31[];
 
-void func_151DD65C(u8 arg0, const u8 *arg1) {
+void eepromPackWriteRequest(u8 arg0, const u8 *arg1) {
     typedef struct {
         u8 txsize;
         u8 rxsize;
@@ -105,7 +105,7 @@ typedef struct Game20A990Request {
 } Game20A990Request;
 extern u8 *inputReplayEntries;
 
-s32 func_151DD710(u8 *arg0, u16 *arg1) {
+s32 eepromQueryType(u8 *arg0, u16 *arg1) {
     s32 result;
     s32 i;
     u8 *ptr;
@@ -156,7 +156,7 @@ extern s32 frameTicks;
 extern s32 inputReplayIndex;
 extern s8 D_800E0BD2;
 
-void func_151DD8C0(void) {
+void inputReplayStep(void) {
     typedef struct { s8 x; s8 y; u16 time; u16 buttons; } Entry;
     typedef struct { u16 buttons; s8 x; s8 y; } Input;
     Input *input = (Input *)D_800BE748;

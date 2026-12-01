@@ -90,7 +90,7 @@ extern u8 *D_800BEAD0;
 extern u8 D_800BEBB0[];
 extern u8 D_800C1060[];
 
-void func_1501CC3C(void);
+void levelRomRangesLoad(void);
 
 void func_1501C880(s32 arg0, s32 swapBuffers) {
     s32 capacity;
@@ -120,7 +120,7 @@ void func_1501C880(s32 arg0, s32 swapBuffers) {
     }
     gfxTask->task.t.data_ptr = (u64 *)base;
     gfxTask->task.t.data_size = (gfxListCursor - *(gfxListBuffers + drawBufferIndex)) * 8;
-    func_1501CC3C();
+    levelRomRangesLoad();
     gfxTask->task.t.type = 1;
     gfxTask->task.t.flags = 4;
     gfxTask->task.t.ucode_boot = (u64 *)D_100290D0;
@@ -168,7 +168,7 @@ extern Game1CC3CEntry levelRomRanges[];
 extern u8 *levelSettings;
 extern s32 D_800BEB98;
 
-void func_1501CC3C(void) {
+void levelRomRangesLoad(void) {
     s32 index = levelSettings[0x2B];
     s32 adjustment;
     s32 total;
@@ -318,7 +318,7 @@ extern u8 D_800C3C9D;
 extern s16 D_800C3C9E;
 extern s8 D_8008FD84;
 extern u8 D_800C3670;
-void func_150233BC(void);
+void cutsceneResourceSlotsClear(void);
 
 void cutsceneReset(s32 set) {
     f32 zero = 0.0f;
@@ -358,7 +358,7 @@ void cutsceneReset(s32 set) {
     D_800C3672 = 0;
     D_800C3C9D = 0x64;
     D_800C3C9E = -1;
-    func_150233BC();
+    cutsceneResourceSlotsClear();
     D_8008FD84 = 0;
     D_800C3670 = 0;
 }
@@ -763,9 +763,9 @@ typedef struct Game49D30TransitionView {
 
 void func_1501D348(s32, s32, s32, u8, s32);
 void func_1501EA18(s32);
-void func_150233E4(void);
+void cutsceneResourceSlotsFree(void);
 void func_1510B32C(s32, f32, f32, f32);
-void func_15169040(s32, u8);
+void effectBroadcastAll(s32, u8);
 extern u8 D_800C35C3;
 extern s8 D_800C3671;
 extern s8 D_800C3683;
@@ -786,7 +786,7 @@ void func_1501E81C(s32 arg0, s32 arg1) {
 
             event[0] = (&D_800C35E8)[arg1];
             code = arg0 != 0 ? 0xF : 0x10;
-            func_15169040((s32)event, code);
+            effectBroadcastAll((s32)event, code);
         }
         cutscenePreviousTime[arg1] = -0x64;
         cutsceneTime[arg1] = D_800C3C8E;
@@ -794,7 +794,7 @@ void func_1501E81C(s32 arg0, s32 arg1) {
         D_800C35EA[arg1] = 0;
         D_800C3638 = 0;
         func_1501E73C(arg1);
-        func_150233E4();
+        cutsceneResourceSlotsFree();
         D_800C3662 = 0;
         D_800C3683 = 0;
         func_150235DC(arg1);
@@ -1697,12 +1697,12 @@ s32 func_15023264(s32 set, s32 arg1) {
 void func_100226F0(void *arg0, s32 arg1);
 extern u8 cutsceneResourceSlots;
 
-void func_150233BC(void) {
+void cutsceneResourceSlotsClear(void) {
     func_100226F0(&cutsceneResourceSlots, 0xA8);
 }
 extern u8 D_800C3D48;
 
-void func_150233E4(void) {
+void cutsceneResourceSlotsFree(void) {
     u8 *record;
     u8 *end;
 
@@ -1716,7 +1716,7 @@ void func_150233E4(void) {
         record += 0x38;
     } while (record != end);
 }
-void func_15023440(Game49D30Record *record, s32 arg1) {
+void cutsceneResourceSlotRelease(Game49D30Record *record, s32 arg1) {
     if (arg1 != 0) {
         func_1516D2E0(record->resource34);
         record->resource34 = 0;
@@ -1727,7 +1727,7 @@ void func_15023440(Game49D30Record *record, s32 arg1) {
     }
     record->active = 0;
 }
-Game49D30Record *func_150234A4(s32 arg0, s32 arg1) {
+Game49D30Record *cutsceneResourceSlotAcquire(s32 arg0, s32 arg1) {
     s32 i;
     Game49D30Record *found;
     Game49D30Record *slot;
@@ -1739,7 +1739,7 @@ Game49D30Record *func_150234A4(s32 arg0, s32 arg1) {
         if ((((Game49D30Record *)&cutsceneResourceSlots) + i)->active == arg0) {
             if (arg1 != 0 && (((Game49D30Record *)&cutsceneResourceSlots) + i)->flagC != 0) {
                 slot = (Game49D30Record *)&cutsceneResourceSlots;
-                func_15023440(slot, 1);
+                cutsceneResourceSlotRelease(slot, 1);
             } else {
                 found = ((Game49D30Record *)&cutsceneResourceSlots) + i;
             }
@@ -1748,14 +1748,14 @@ Game49D30Record *func_150234A4(s32 arg0, s32 arg1) {
         if ((((Game49D30Record *)&cutsceneResourceSlots) + i)->active == 0) {
             slot = ((Game49D30Record *)&cutsceneResourceSlots) + i;
             if (arg1 != 0 && slot->flagC != 0) {
-                func_15023440(slot, 1);
+                cutsceneResourceSlotRelease(slot, 1);
             }
             break;
         }
     }
     if (i == 3) {
         slot = (Game49D30Record *)&cutsceneResourceSlots;
-        func_15023440(slot, 1);
+        cutsceneResourceSlotRelease(slot, 1);
     }
     if (found != NULL) {
         return found;
@@ -1824,7 +1824,7 @@ typedef struct Game49D30Actor235DC {
 } Game49D30Actor235DC;
 
 void func_1507F640(void);
-void *func_1508F060(void *, u8 *);
+void *screenParticlesReset(void *, u8 *);
 extern f32 D_80096A1C;
 extern u8 D_800C35AA;
 extern void *currentActor;
@@ -1854,7 +1854,7 @@ void func_150235DC(s32 arg0) {
                 actor->field24 = 0.0f;
                 if (((actor->field118 - 50.0f) < (f32)actor->field1A6) || (actor->field31C->field20 & 1)) {
                     actor->fieldB2 = 0;
-                    func_1508F060(playerData, actors);
+                    screenParticlesReset(playerData, actors);
                 }
             } else {
                 baseY = actor->field180;

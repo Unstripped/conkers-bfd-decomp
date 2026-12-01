@@ -147,10 +147,10 @@ void func_1508EC5C(s32, s32);
 #ifndef PROTO_SKIP_func_1508ECC0
 s32 func_1508ECC0(u16, u16, u16);
 #endif
-#ifndef PROTO_SKIP_func_1508EDBC
-void func_1508EDBC(u32);
+#ifndef PROTO_SKIP_descriptorGroupClear
+void descriptorGroupClear(u32);
 #endif
-#ifndef PROTO_SKIP_func_1508EE0C
-void func_1508EE0C(u16, u16);
+#ifndef PROTO_SKIP_descriptorGroupRemoveByKey
+void descriptorGroupRemoveByKey(u16, u16);
 #endif
 #endif

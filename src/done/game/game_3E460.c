@@ -8,7 +8,7 @@
 
 void *func_10003C40(s32, s32, s32, s32);
 void func_1510F800(s32);
-s32 func_1510FD20(s32, s32);
+s32 collisionLeafAt(s32, s32);
 s32 func_15195AA8(s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_80090310;
 extern s32 D_80090314;
@@ -24,5 +24,5 @@ void func_15010FB0(void) {
     D_800BE4F0[2] = (s32)func_15195FB0(func_151149AC(0xFA), D_80090310, 1, -1, 0, 0, 0);
     D_800BE4F0[3] = (s32)func_15195FB0(func_151149AC(0xF9), D_80090310, 1, -1, 0, 0, 0);
     func_1510F800(0);
-    D_800D9A40 = func_1510FD20(0x1500, 0x700);
+    D_800D9A40 = collisionLeafAt(0x1500, 0x700);
 }

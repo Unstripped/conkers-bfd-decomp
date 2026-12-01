@@ -589,16 +589,16 @@ void func_150025FC(void) {
 }
 extern s32 D_800DBE1C[3];
 
-void func_150026C4(s32 slot) {
+void collisionSetBegin(s32 slot) {
     pendingTriangleCount = 0;
     func_1510F800(slot);
 }
-void func_150026E8(s32 slot) {
+void collisionSetCommit(s32 slot) {
     slotTriangleCount[slot] = pendingTriangleCount;
     lastSlotTriangleCount = pendingTriangleCount;
     totalTriangleCount += pendingTriangleCount;
 }
-void func_15002724(s32 commands) {
+void collisionSetAddCommands(s32 commands) {
     pendingTriangleCount += func_150027F8(commands);
 }
 extern s32 D_800DBDD8[];

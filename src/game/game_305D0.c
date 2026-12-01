@@ -218,7 +218,7 @@ typedef struct {
     u8 pad5A[0x46];
 } Game305D0Record;
 
-void func_150026E8(s32);
+void collisionSetCommit(s32);
 s32 func_15002878(void);
 extern s32 D_8003809C;
 extern s32 D_800D2C2C;
@@ -242,21 +242,21 @@ void func_15003668(s32 arg0) {
     D_800DBE62 = 0;
     func_15001970();
     D_800D2C68 = 0;
-    func_150026C4(0);
-    func_15002724(levelAssetCommands[0]);
+    collisionSetBegin(0);
+    collisionSetAddCommands(levelAssetCommands[0]);
     func_15002754();
     func_15001460((void *)levelAssetCommands[0]);
-    func_150026E8(0);
-    func_150026C4(1);
-    func_15002724(levelAssetCommands[3]);
+    collisionSetCommit(0);
+    collisionSetBegin(1);
+    collisionSetAddCommands(levelAssetCommands[3]);
     func_15002754();
     func_15001460((void *)levelAssetCommands[3]);
-    func_150026E8(1);
-    func_150026C4(2);
+    collisionSetCommit(1);
+    collisionSetBegin(2);
     for (index = 0, offset = 0; index < placedObjectCount; index++, offset += 0xA0) {
         record = (Game305D0Record *)((u32)placedObjects + offset);
         if ((record->flags & 0x60) != 0x20) {
-            func_15002724(record->resource);
+            collisionSetAddCommands(record->resource);
         }
     }
     func_15002754();
@@ -275,7 +275,7 @@ void func_15003668(s32 arg0) {
             ((Game305D0Record *)((u32)placedObjects + secondOffset))->length = 0;
         }
     }
-    func_150026E8(2);
+    collisionSetCommit(2);
     D_800D2C68 = 0;
     groundHits[0] = 0;
     groundHits[1] = collisionTriangles << 8;

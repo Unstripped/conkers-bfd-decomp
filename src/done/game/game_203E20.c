@@ -169,8 +169,8 @@ typedef struct {
 
 void *func_10022EC0(void *, const void *, u32);
 s32 func_150859AC(s16, s16);
-s32 func_15157010(s32, s32, f32, s32, s32, s32, s32, s32);
-void *func_1509B570(s32);
+s32 effectModelSpawn(s32, s32, f32, s32, s32, s32, s32, s32);
+void *flagNodeData(s32);
 void *func_150CFF10(u8, u8 *, s16, s32, s8, u8, u8, s32);
 extern Game203E20Copy3 D_800A5480;
 extern s32 D_800AB250;
@@ -211,7 +211,7 @@ void func_151D6BFC(u8 *arg0, u8 arg1, s32 arg2) {
     packet.position = D_800A5480;
     packet.field54 = 8;
     packet.field56 = 0x1F;
-    func_15157010((s32)&packet, 0, 1.0f, 0, 0, 0, arg1, arg2);
+    effectModelSpawn((s32)&packet, 0, 1.0f, 0, 0, 0, arg1, arg2);
     {
         Game203E20SpawnWork work;
         void *object;
@@ -223,7 +223,7 @@ void func_151D6BFC(u8 *arg0, u8 arg1, s32 arg2) {
         work.payload.fieldC = 8;
         work.payload.fieldE = 0x1F;
         work.payload.weight = func_150859AC(0, 6);
-        state = func_1509B570(0x83);
+        state = flagNodeData(0x83);
         if (state != 0) {
             amount = *(s32 *)((u8 *)state + 0x64) + 1;
             if (amount == 0xFF) {

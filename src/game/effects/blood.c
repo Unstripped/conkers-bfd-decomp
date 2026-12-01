@@ -2096,8 +2096,8 @@ typedef struct {
     u8 pad76[6];
 } Blood38424Burst;
 void func_1503F404(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void *func_1503195C(void *, s32, s32);
-void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
+void *coreNodeFind(void *, s32, s32);
+void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 extern BloodProfile D_800A4018;
 extern BloodProfile D_800A4028;
@@ -2184,7 +2184,7 @@ void func_15138424(Blood1380B4State *actor, f32 *position, s32 profile, void *hi
     burst.parentKind = actor->pad_0[0x3B];
     burst.value72 = 0xC;
     burst.value74 = 0x15;
-    func_1513264C(&burst, 3, 0xFF, (s32)hit, 0, arg4, arg5);
+    effectSpawnWithParams(&burst, 3, 0xFF, (s32)hit, 0, arg4, arg5);
     if (&D_800A4018 == &fragmentEffectProfiles[profile]) {
         Blood38424Ids3 checks = D_800A4118;
         u8 i;
@@ -2193,7 +2193,7 @@ void func_15138424(Blood1380B4State *actor, f32 *position, s32 profile, void *hi
         i = 0;
         found = 0;
         while (i < 3 && found == 0) {
-            if (func_1503195C(actor, checks.value[i], 0) != NULL) {
+            if (coreNodeFind(actor, checks.value[i], 0) != NULL) {
                 found = 1;
             } else {
                 i++;
@@ -2416,7 +2416,6 @@ typedef struct BloodParticlePacket {
 
 void func_1503F404(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
-void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
 
 extern u8 D_800A4160[];
 extern s32 D_800A4168[];
@@ -2542,7 +2541,7 @@ void func_15138E98(Blood1380B4State *actor, f32 *position, u8 arg2, void *hit, u
                 packet.field40.z = randomUnitFloat() * 30.746002f + -15.373001f;
                 packet.field4C = randomUnitFloat() * 0.208f + -0.708f;
                 packet.field54 = randomU32() % 101U + 60;
-                func_1513264C(&packet, 3, 0xFF, (s32)hit, 0, arg4, arg5);
+                effectSpawnWithParams(&packet, 3, 0xFF, (s32)hit, 0, arg4, arg5);
             }
         }
         if (arg2 == 0) {
@@ -2583,7 +2582,7 @@ void func_15138E98(Blood1380B4State *actor, f32 *position, u8 arg2, void *hit, u
         spray.field40.z = randomUnitFloat() * 48.158f + -24.079f;
         spray.field4C = randomUnitFloat() * 0.323f + -1.4210001f;
         spray.field54 = randomU32() % 61U + 100;
-        func_1513264C(&spray, 3, 0xFF, (s32)hit, 0, arg4, arg5);
+        effectSpawnWithParams(&spray, 3, 0xFF, (s32)hit, 0, arg4, arg5);
     }
 }
 extern f32 D_800A48F8;
@@ -2767,7 +2766,7 @@ void func_15139768(Blood1380B4State *actor, f32 *position, f32 scale, void *hit,
                 packet.field40.z = randomUnitFloat() * 30.746002f + -15.373001f;
                 packet.field4C = randomUnitFloat() * 0.208f + -0.708f;
                 packet.field54 = randomU32() % 101U + 60;
-                func_1513264C(&packet, 3, 0xFF, (s32)hit, 0, arg4, arg5);
+                effectSpawnWithParams(&packet, 3, 0xFF, (s32)hit, 0, arg4, arg5);
             }
         }
     }
@@ -2895,7 +2894,7 @@ void func_15139D74(Blood1380B4State *actor, f32 *position, void *hit, u8 arg3, s
                 packet.field40.z = randomUnitFloat() * 30.746002f + -15.373001f;
                 packet.field4C = randomUnitFloat() * 0.208f + -0.708f;
                 packet.field54 = randomU32() % 101U + 60;
-                func_1513264C(&packet, 3, 0xFF, (s32)hit, 0, arg3, arg4);
+                effectSpawnWithParams(&packet, 3, 0xFF, (s32)hit, 0, arg3, arg4);
             }
         }
     }
@@ -3222,7 +3221,7 @@ void func_1513A6E0(Blood1380B4State *actor, f32 *position, void *hit, u8 arg3, s
                 packet.field40.z = randomUnitFloat() * 30.746002f + -15.373001f;
                 packet.field4C = randomUnitFloat() * 0.208f + -0.708f;
                 packet.field54 = randomU32() % 101U + 60;
-                func_1513264C(&packet, 3, 0xFF, (s32)hit, 0, arg3, arg4);
+                effectSpawnWithParams(&packet, 3, 0xFF, (s32)hit, 0, arg3, arg4);
             }
         }
     }
@@ -3350,7 +3349,7 @@ void func_1513ABB8(Blood1380B4State *actor, f32 *position, u8 variant, void *hit
                 packet.field40.z = randomUnitFloat() * 30.746002f + -15.373001f;
                 packet.field4C = randomUnitFloat() * 0.208f + -0.708f;
                 packet.field54 = randomU32() % 101U + 60;
-                func_1513264C(&packet, 3, 0xFF, (s32)hit, 0, arg4, arg5);
+                effectSpawnWithParams(&packet, 3, 0xFF, (s32)hit, 0, arg4, arg5);
             }
         }
     }
@@ -3487,7 +3486,7 @@ void func_1513B0F8(Blood1380B4State *actor, f32 *position, void *hit, u8 arg3, s
             drop.field4C = (randomUnitFloat() * 0.208f) + -0.708f;
             random = randomU32();
             drop.field54 = (random % 101U) + 0x3C;
-            func_1513264C(&drop, 3, 0xFF, (s32)hit, 0, arg3, arg4);
+            effectSpawnWithParams(&drop, 3, 0xFF, (s32)hit, 0, arg3, arg4);
         }
     }
 }

@@ -540,7 +540,7 @@ s32 func_15144B34(s32);
 f32 angleDifference(f32, f32);
 extern s32 renderPlayerIndex;
 void *func_10022EC0(void *, const void *, u32);
-void func_1514373C(f32, f32, f32 *, f32 *);
+void sinCosScaled(f32, f32, f32 *, f32 *);
 extern f32 D_800A02C0;
 extern f32 D_800A02C4;
 extern f32 D_800A02C8;
@@ -604,7 +604,7 @@ void func_150C2C00(GameEF410Emitter *arg0) {
             do {
                 angle = randomUnitFloat() * angleRange + angleBase;
                 if (angleDifference(func_150484A0(vector->x, vector->z), angle) < threshold) {
-                    func_1514373C(angle, randomUnitFloat() * D_800A02E4 + D_800A02E8,
+                    sinCosScaled(angle, randomUnitFloat() * D_800A02E4 + D_800A02E8,
                                   &packet.position[0], &packet.position[2]);
                     firstScale = (randomUnitFloat() * D_800A02EC + D_800A02F0) * factor;
                     secondScale = randomUnitFloat();

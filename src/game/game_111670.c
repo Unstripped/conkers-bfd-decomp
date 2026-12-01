@@ -544,8 +544,8 @@ typedef struct Game111670Motion {
     u32 flags;
 } Game111670Motion;
 
-void func_15048F58(void *, void *, void *);
-void func_15049148(void *, f32, void *);
+void vec3Subtract(void *, void *, void *);
+void vec3Scale(void *, f32, void *);
 f32 func_150AD900(f32 *, f32 *);
 f32 func_150AD930(void *);
 void func_15049350(Game111670Triangle);
@@ -583,13 +583,13 @@ s32 func_150E5810(Game111670Motion *motion, s32 unused1, s32 unused2, s32 unused
             normal.z = -D_800CC218;
             scalar = func_150AD930(&normal);
             if (D_800A1164 < scalar) {
-                func_15049148(&normal, 1.0f / scalar, unit);
+                vec3Scale(&normal, 1.0f / scalar, unit);
                 velocity[0] = motion->velocity[0];
                 velocity[1] = motion->velocity[1];
                 velocity[2] = motion->velocity[2];
                 scalar = func_150AD900(unit, velocity);
-                func_15049148(unit, 2.0f * scalar, &normal);
-                func_15048F58(velocity, &normal, &normal);
+                vec3Scale(unit, 2.0f * scalar, &normal);
+                vec3Subtract(velocity, &normal, &normal);
                 value = motion->bounce;
                 factor = D_800A1168;
                 motion->velocity[0] = value * normal.x * factor;

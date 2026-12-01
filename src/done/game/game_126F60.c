@@ -11,7 +11,7 @@ typedef struct Game126F60Command {
 } Game126F60Command;
 
 void func_15110360(s32, void *, f32, f32, f32);
-Game126F60Command *func_15110544(Game126F60Command *, s32, s32, s32, s32, s32, s32, u8);
+Game126F60Command *screenFillRect(Game126F60Command *, s32, s32, s32, s32, s32, s32, u8);
 void func_150FB4C0(void *, f32 *);
 extern s32 renderPlayerIndex;
 extern s32 renderViews;
@@ -28,7 +28,7 @@ void func_150F9AB0(Game126F60Command *arg0, s32 arg1, s32 arg2, s32 arg3,
 
     func_15110360(renderPlayerIndex, matrix, arg4, arg5, arg6);
     record = ((u8 (*)[0x180])renderViews)[renderPlayerIndex];
-    arg0 = func_15110544(
+    arg0 = screenFillRect(
         arg0,
         (s32)*(f32 *)(record + 0x2C),
         (s32)*(f32 *)(record + 0x24),

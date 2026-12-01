@@ -106,7 +106,7 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void func_151C9BA0(u8 *, s32);
 void func_151216F8(void *);
-void func_15048758(f32 *);
+void wrapDegreesInPlace(f32 *);
 extern u8 dialogueMessageId;
 
 void func_1511FC60(R4C14D110Actor *a) {
@@ -158,7 +158,7 @@ void func_1511FC60(R4C14D110Actor *a) {
         s->f3C = 0.0f;
     }
     func_151216F8(a);
-    func_15048758(&s->f34);
+    wrapDegreesInPlace(&s->f34);
     if (s->f4C != 0) {
         s->f38 = s->f50;
         s->f3C = s->f50;

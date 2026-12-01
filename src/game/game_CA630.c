@@ -106,7 +106,7 @@ struct CharacterFlamethrowerActor;
 void func_15197A7C(struct CharacterFlamethrowerActor *);
 void func_151403A8(void *, u8);
 void func_151645C4(s32);
-void func_1516944C(s32, s8 *, u8);
+void effectBroadcastColumn(s32, s8 *, u8);
 void func_150DEC28(u8, s32);
 extern u8 D_800A0960[][16];
 
@@ -172,7 +172,7 @@ s32 func_1509D8FC(s32 arg0, s32 arg1, GameCA630Input *arg2) {
             request.red = arg2->red;
             request.green = arg2->green;
             request.blue = arg2->blue;
-            func_1516944C(0x35, (s8 *)&request, 0x33);
+            effectBroadcastColumn(0x35, (s8 *)&request, 0x33);
             return;
         }
         return;

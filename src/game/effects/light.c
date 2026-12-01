@@ -13,7 +13,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void *func_1516037C(GameLightDescriptor *, s32, s32, u8, s32);
+void *lightNodeCreate(GameLightDescriptor *, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800A6AE4;
 extern f32 D_800A6AE8;
@@ -24,7 +24,7 @@ extern f32 D_800A6ADC;
 extern f32 D_800A6AE0;
 
 void func_15163CF8(s32 arg0, s32 arg1);
-void func_1516944C(s32 arg0, s8 *arg1, u8 arg2);
+void effectBroadcastColumn(s32 arg0, s8 *arg1, u8 arg2);
 
 typedef struct LightEntry {
     s32 unk0;
@@ -48,7 +48,7 @@ s32 lightEffectCreate(GameLightDescriptor *descriptor, s32 *position, s32 arg2, 
     allocated = func_1515D5F8(position[0], position[1], position[2], arg2, arg3, arg4,
                               arg5, (u8)arg6, (u8)arg7, 0);
     if (allocated != 0) {
-        result = func_1516037C(descriptor, (s32)allocated,
+        result = lightNodeCreate(descriptor, (s32)allocated,
                                payloadSize, (u8)arg9, arg10);
         if (result != 0) {
             *(u8 *)((u8 *)result + 0xE) |= 2;
@@ -58,7 +58,7 @@ s32 lightEffectCreate(GameLightDescriptor *descriptor, s32 *position, s32 arg2, 
     }
     return (s32)result;
 }
-void *func_1516037C(GameLightDescriptor *descriptor, s32 light, s32 payloadSize, u8 arg3, s32 arg4) {
+void *lightNodeCreate(GameLightDescriptor *descriptor, s32 light, s32 payloadSize, u8 arg3, s32 arg4) {
     void *created;
 
     created = func_15167A68(0x35, arg4, payloadSize + 0x18, 1, arg3, 1);
@@ -508,7 +508,7 @@ void *func_1516127C(s32 light, u8 arg1, s32 arg2) {
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = 5;
     values[3] = D_800A6ADC;
-    result = func_1516037C(&descriptor, light, 0x10, arg1, arg2);
+    result = lightNodeCreate(&descriptor, light, 0x10, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x10);
     }
@@ -531,7 +531,7 @@ void *func_15161334(s32 light, u8 arg1, s32 arg2) {
     values[5] = 10.0f;
     values[6] = D_800A6AE0;
     values[7] = 127.0f;
-    result = func_1516037C(&descriptor, light, 0x20, arg1, arg2);
+    result = lightNodeCreate(&descriptor, light, 0x20, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x20);
     }
@@ -547,7 +547,7 @@ void *func_15161408(s32 light, u8 arg1, s32 arg2) {
     descriptor.updateIndex = 3;
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = 8;
-    result = func_1516037C(&descriptor, light, 4, arg1, arg2);
+    result = lightNodeCreate(&descriptor, light, 4, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &target, 4);
     }
@@ -566,7 +566,7 @@ void *func_15161494(s32 light, u8 arg1, s32 arg2) {
     values[1] = 100.0f;
     values[2] = 0.0f;
     values[3] = D_800A6AE4;
-    result = func_1516037C(&descriptor, light, 0x10, arg1, arg2);
+    result = lightNodeCreate(&descriptor, light, 0x10, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x10);
     }
@@ -585,7 +585,7 @@ void *func_15161540(s32 light, u8 arg1, s32 arg2) {
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = 5;
     values[3] = D_800A6AEC;
-    result = func_1516037C(&descriptor, light, 0x10, arg1, arg2);
+    result = lightNodeCreate(&descriptor, light, 0x10, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x10);
     }
@@ -625,7 +625,7 @@ void *func_151615F8(s32 light, u8 arg1, u8 arg2, u8 typeIndex, u8 arg4,
     payload.value2 = 0.0f;
     payload.value3 = 0.0f;
     payload.value0 = value;
-    result = func_1516037C(&descriptor, light, 0x14, arg4, arg5);
+    result = lightNodeCreate(&descriptor, light, 0x14, arg4, arg5);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 0x14);
     }
@@ -637,7 +637,7 @@ void func_151616D0(u8 value, u8 target, s32 arg2) {
 
     data.value = value;
     data.arg2 = arg2;
-    func_1516944C(0x35, (s8 *)&data, target);
+    effectBroadcastColumn(0x35, (s8 *)&data, target);
 }
 
 void func_15161714(void *effect) {
@@ -851,7 +851,7 @@ void *func_15162034(s32 light, u8 arg1, s32 arg2) {
     values[5] = 10.0f;
     values[6] = D_800A6AF0;
     values[7] = 127.0f;
-    result = func_1516037C(&descriptor, light, 0x20, arg1, arg2);
+    result = lightNodeCreate(&descriptor, light, 0x20, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x20);
     }
@@ -916,7 +916,7 @@ void *func_151623F4(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s8 updateI
     descriptor.updateIndex = updateIndex;
     descriptor.lifetime = lifetime;
     descriptor.typeIndex = typeIndex;
-    result = func_1516037C(&descriptor, light, 0x20, arg6, arg7);
+    result = lightNodeCreate(&descriptor, light, 0x20, arg6, arg7);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &values, 0x20);
     }
@@ -964,7 +964,7 @@ void *func_15162740(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s16 lifeti
     descriptor.updateIndex = updateIndex;
     descriptor.lifetime = lifetime;
     descriptor.typeIndex = typeIndex;
-    result = func_1516037C(&descriptor, light, 0x20, arg6,
+    result = lightNodeCreate(&descriptor, light, 0x20, arg6,
                            arg7);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x20);
@@ -1062,7 +1062,7 @@ void *func_1516295C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
     descriptor.lifetime = arg4;
     descriptor.typeIndex = arg2;
     payload.values[8] = 1.0f / D_800A68D0[arg1];
-    result = func_1516037C(&descriptor, arg0, arg10 + 0x30, arg11, arg12);
+    result = lightNodeCreate(&descriptor, arg0, arg10 + 0x30, arg11, arg12);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 0x30);
     }
@@ -1186,7 +1186,7 @@ void *func_15162FAC(s32 light, u8 tableIndex, u8 typeIndex, u8 flags,
     descriptor.updateIndex = updateIndex;
     descriptor.lifetime = lifetime;
     descriptor.typeIndex = typeIndex;
-    result = func_1516037C(&descriptor, light, 0x34,
+    result = lightNodeCreate(&descriptor, light, 0x34,
                            arg6, arg7);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 0x34);
@@ -1323,7 +1323,7 @@ void *func_15163604(s32 light, u8 tableIndex, u8 typeIndex, s16 lifetime, u8 fla
     descriptor.updateIndex = 1;
     descriptor.lifetime = lifetime;
     descriptor.typeIndex = typeIndex;
-    result = func_1516037C(&descriptor, light, 0x10, arg6, arg7);
+    result = lightNodeCreate(&descriptor, light, 0x10, arg6, arg7);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, values, 0x10);
     }
@@ -1354,7 +1354,7 @@ void func_1516381C(s32 light, u8 typeIndex, u8 arg2, s32 arg3) {
     descriptor.updateIndex = -1;
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = typeIndex;
-    func_1516037C(&descriptor, light, 0, arg2, arg3);
+    lightNodeCreate(&descriptor, light, 0, arg2, arg3);
 }
 void *func_1516387C(s32 light, u8 flags, s8 updateIndex, s16 lifetime, u8 typeIndex,
                     s32 payloadSize, u8 arg6, s32 arg7) {
@@ -1364,7 +1364,7 @@ void *func_1516387C(s32 light, u8 flags, s8 updateIndex, s16 lifetime, u8 typeIn
     descriptor.updateIndex = updateIndex;
     descriptor.lifetime = lifetime;
     descriptor.typeIndex = typeIndex;
-    return func_1516037C(&descriptor, light, payloadSize, arg6, arg7);
+    return lightNodeCreate(&descriptor, light, payloadSize, arg6, arg7);
 }
 void func_15187FC0(s32, void *);
 void func_15188010(s32, f32 *);
@@ -1694,7 +1694,7 @@ void *func_15164208(s32 light, u8 arg1, u8 arg2, s32 arg3) {
     descriptor.updateIndex = 0x14;
     descriptor.lifetime = 0x12C;
     descriptor.typeIndex = 0x27;
-    result = func_1516037C(&descriptor, light, 8, arg2, arg3);
+    result = lightNodeCreate(&descriptor, light, 8, arg2, arg3);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 8);
     }

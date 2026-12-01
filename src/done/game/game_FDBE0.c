@@ -7,7 +7,7 @@
  */
 
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_150A29C8(s32, s32);
+s32 scenePointActorOutside(s32, s32);
 void func_151827D0(void);
 extern s32 frameTicks;
 extern s32 scenePointTable;
@@ -27,17 +27,17 @@ void func_150D0730(s32 arg0) {
         D_800D98F0 = 0;
         return;
     }
-    if (func_150A29C8(0, 0x15) == 0) {
+    if (scenePointActorOutside(0, 0x15) == 0) {
         selected = 0x15;
-    } else if (func_150A29C8(0, 0x1A) == 0) {
+    } else if (scenePointActorOutside(0, 0x1A) == 0) {
         selected = 0x1A;
-    } else if (func_150A29C8(0, 0x1B) == 0) {
+    } else if (scenePointActorOutside(0, 0x1B) == 0) {
         selected = 0x1B;
-    } else if (func_150A29C8(0, 0x1C) == 0) {
+    } else if (scenePointActorOutside(0, 0x1C) == 0) {
         selected = 0x1C;
-    } else if (func_150A29C8(0, 0x1D) == 0) {
+    } else if (scenePointActorOutside(0, 0x1D) == 0) {
         selected = 0x1D;
-    } else if (func_150A29C8(0, 0x20) == 0) {
+    } else if (scenePointActorOutside(0, 0x20) == 0) {
         selected = 0x20;
     }
     if (selected != 0) {

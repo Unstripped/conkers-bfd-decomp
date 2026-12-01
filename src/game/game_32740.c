@@ -140,7 +140,7 @@ typedef struct { s32 words[3]; } Game32740Words3;
 
 void func_100226F0(void *, s32);
 void func_15005A60(void *, s16);
-void func_15085430(void *, s32, s32);
+void actorPlaceAtEntry(void *, s32, s32);
 void cameraUpdateForwardVector(void *);
 void func_15124B18(u8 *);
 void cameraSelectModeIndex(void *);
@@ -217,7 +217,7 @@ void func_150054C4(u8 *view, u32 index, s16 resource, s32 mode) {
     func_1512D6F0(view);
     func_15125924(view);
     state->field674 = 1.0f;
-    func_15085430(state->field3D0, mode, 0);
+    actorPlaceAtEntry(state->field3D0, mode, 0);
     func_15005A60(view, resource);
     state->field364 = -10000.0f;
     *(Game32740Words3 *)state->field2E0 = *(Game32740Words3 *)state->field2BC;

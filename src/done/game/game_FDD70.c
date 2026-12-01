@@ -12,8 +12,8 @@ typedef struct {
     f32 delta;
 } GameFDD70Camera;
 
-/* Call context: func_150495B0: unique active project prototype */
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+/* Call context: springApproach: unique active project prototype */
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 
 s32 func_1509BE40(s32, s32, s32, ...);
 void func_1509BFB0(s32, s32, s32, ...);
@@ -55,9 +55,9 @@ void func_150D08C0(GameFDD70Camera *arg0) {
         arg0->flags &= 0x7FFDEFFF;
         arg0->flags |= 8;
     }
-    func_150495B0(&D_800888C0, D_800888CC, &D_800888D8, 4.0f, 6.0f, arg0->delta);
-    func_150495B0(&D_800888C4, D_800888D0, &D_800888DC, 4.0f, 6.0f, arg0->delta);
-    func_150495B0(&D_800888C8, D_800888D4, &D_800888E0, 4.0f, 6.0f, arg0->delta);
+    springApproach(&D_800888C0, D_800888CC, &D_800888D8, 4.0f, 6.0f, arg0->delta);
+    springApproach(&D_800888C4, D_800888D0, &D_800888DC, 4.0f, 6.0f, arg0->delta);
+    springApproach(&D_800888C8, D_800888D4, &D_800888E0, 4.0f, 6.0f, arg0->delta);
     func_1509BFB0(1, 0x30F5, 0x12, (u32) D_800888C0 & 0xFF);
     func_1509BFB0(1, 0x30F4, 0x12, (u32) D_800888C4 & 0xFF);
     func_1509BFB0(1, 0x30F3, 0x12, (u32) D_800888C8 & 0xFF);

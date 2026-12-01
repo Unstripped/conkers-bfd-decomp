@@ -1372,7 +1372,7 @@ s32 func_15083AC8(GameAEB40Actor *arg0, s32 arg1, s32 model, s32 arg3,
     return (s32)actor;
 }
 
-s32 func_15083DA0(void) {
+s32 findFreeDescriptorId(void) {
     s32 id;
     s32 i;
 

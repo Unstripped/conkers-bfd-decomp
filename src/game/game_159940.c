@@ -44,7 +44,7 @@ typedef struct Game159940Motion {
     f32 amplitude;
 } Game159940Motion;
 
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 void func_150A7BC0(void *);
 void func_150A7790(void *, s32);
 f32 func_150AD780(f32);
@@ -85,7 +85,7 @@ void func_1512D070(Game159940Motion *arg0) {
     if (arg0->direct != 0 || (arg0->flags & 4)) {
         arg0->amplitude = amplitude;
     } else {
-        func_150495B0(&arg0->amplitude, amplitude, &arg0->velocity,
+        springApproach(&arg0->amplitude, amplitude, &arg0->velocity,
                       0.2f, D_800A36D8, arg0->rate);
     }
     func_150A7BC0(matrix);

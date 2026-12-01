@@ -19,7 +19,7 @@ s32 func_151C4B0C(struct Game1F1F60Hit *, struct Game1F1F60Hit *, Vec3f *, Vec3f
 s32 func_15146078(void *, void *, void *);
 void func_15145974(void *, f32 *, f32 *);
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
-void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
+void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800A1BC0;
 extern u32 D_800A5480[3];
@@ -114,7 +114,7 @@ void func_150F7470(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s32
     } else {
         *(s32 *)(packet + 0x78) = 0;
     }
-    result = func_1513264C(packet, 0, 0, 0, 0xB4, arg18, arg19);
+    result = effectSpawnWithParams(packet, 0, 0, 0, 0xB4, arg18, arg19);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x170, packet + 0x7C, 0xB4);
     }
@@ -159,7 +159,6 @@ void func_150F7F8C(void *arg0, u8 arg1, s32 arg2) {
                   temp_fa0 + 70.0f, 0.0f, arg1, arg2);
     func_151D3F14(arg0, arg1, arg2);
 }
-void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 extern u32 D_800A5480[3];
 
@@ -211,7 +210,7 @@ void func_150F802C(f32 *arg0, s16 arg1, u8 arg2, s32 arg3) {
     *(s16 *)(packet + 0x72) = 1;
     *(s16 *)(packet + 0x74) = 0xFF;
     *(s32 *)(packet + 0x78) = 0;
-    result = func_1513264C(packet, 3, 0xFF, 0, 0xB4, arg2, arg3);
+    result = effectSpawnWithParams(packet, 3, 0xFF, 0, 0xB4, arg2, arg3);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x170, packet + 0x7C, 0x14);
     }

@@ -15,7 +15,7 @@
 
 void func_150D4C2C(void *arg0);
 
-void *func_1503195C(void *, s32, s32);
+void *coreNodeFind(void *, s32, s32);
 s32 func_150D4AE0(f32 *arg0, f32 *arg1, void *arg2, s32 arg3);
 s32 func_150D5124(u8 *, s32, u32 *, s32, s32 *, s32, u16 *);
 extern s8 playerActorCount;
@@ -99,7 +99,7 @@ void func_150D3360(void *arg0, u8 arg1, s32 arg2) {
     owner.effects[1] = 0;
     owner.id = arg0;
     owner.slot = *(u8 *)((u8 *)arg0 + 0x3B);
-    owner.handle = func_1503195C(arg0, (*(u8 *)((u8 *)arg0 + 4) == 0x48) ? 0x7A : 0x79, 0);
+    owner.handle = coreNodeFind(arg0, (*(u8 *)((u8 *)arg0 + 4) == 0x48) ? 0x7A : 0x79, 0);
     if (owner.handle == NULL) {
         return;
     }
@@ -596,11 +596,11 @@ void func_150D49C0(u8 *arg0, Game100810Msg *arg1, u8 arg2) {
         if (link->id == arg1->a) {
             link->id = arg1->b;
             link->slot = arg1->c9;
-            link->handle = func_1503195C(link->id, (link->id[4] == 0x48) ? 0x7A : 0x79, 0);
+            link->handle = coreNodeFind(link->id, (link->id[4] == 0x48) ? 0x7A : 0x79, 0);
         } else if (link->id == arg1->b) {
             link->id = arg1->a;
             link->slot = arg1->c8;
-            link->handle = func_1503195C(link->id, (link->id[4] == 0x48) ? 0x7A : 0x79, 0);
+            link->handle = coreNodeFind(link->id, (link->id[4] == 0x48) ? 0x7A : 0x79, 0);
         }
     }
 }

@@ -49,7 +49,7 @@ typedef struct GameCoreNode {
 } GameCoreNode;
 extern GameCoreNode *coreNodeHead;
 
-GameCoreNode *func_1503195C(struct127 *actor, s32 type, s32 occurrence);
+GameCoreNode *coreNodeFind(struct127 *actor, s32 type, s32 occurrence);
 void func_15031A50(GameCoreNode *node, struct127 *actor);
 void func_15031C14(GameCoreNode *node);
 s32 func_15030310(struct127 *actor, s32 type, s32 occurrence);
@@ -66,7 +66,7 @@ s32 func_15030310(struct127 *actor, s32 type, s32 occurrence);
  */
 
 void func_1510CE60(s32, s32, s32, s32, void *);
-void func_15168E54(s32, s32 *);
+void displayListRelocate(s32, s32 *);
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
 extern u8 displayListRefCounts[];
 extern s32 displayListDependencies[];
@@ -86,7 +86,7 @@ s32 func_1502FE10(s32 asset, void *lists, void *count, void **data, void *arg4, 
         for (i = 0; i < *(u8 *)count; i++) {
             (*(s32 **)lists)[i] += (s32)header;
             func_1510CE60((*(s32 **)lists)[i], 0, 1, 0x3E, &displayListDependencies[asset]);
-            func_15168E54((*(s32 **)lists)[i], header);
+            displayListRelocate((*(s32 **)lists)[i], header);
         }
         displayListObjects[asset] = header;
     } else {
@@ -155,7 +155,7 @@ s32 func_1502FFD8(GameCoreNode *node, struct127 *actor) {
     return 0;
 }
 void func_100043B4(s32, s32);
-void func_1518CA04(s32);
+void displayListRelease(s32);
 
 void func_15030158(GameCoreNode *node, s32 immediate) {
     if (immediate == 0) {
@@ -174,7 +174,7 @@ void func_15030158(GameCoreNode *node, s32 immediate) {
         if (node->field_48 != NULL) {
             func_1503F7B8(node->field_48);
         }
-        func_1518CA04(node->type);
+        displayListRelease(node->type);
     }
     if (*(s32 *)((u8 *)node + 0x34) != 0) {
         if (immediate != 0) {
@@ -459,7 +459,7 @@ s32 func_15031070(void *node, void *actor, s32 *matrix, s32 *parentMatrix) {
         *matrix = *(s32 *)((u8 *)node + 0x34) + (drawBufferIndex << 6);
         *parentMatrix = (((u8 *)node)[2] << 6) + *(s32 *)((u8 *)actor + 0x1D4);
     } else if (*(u16 *)((u8 *)node + 0x1E)) {
-        void *parent = func_1503195C(actor, *(u16 *)((u8 *)node + 0x1E), 0);
+        void *parent = coreNodeFind(actor, *(u16 *)((u8 *)node + 0x1E), 0);
 
         if (parent == 0) {
             return 0;
@@ -609,13 +609,13 @@ s32 func_150311C4(Game5D2C0Command *dl, u8 *arg1, u8 *arg2, s32 view, s32 altern
 void func_1503192C(struct127 *actor, s32 type, s32 visible, s32 index) {
     GameCoreNode *node;
 
-    node = func_1503195C(actor, type, index);
+    node = coreNodeFind(actor, type, index);
     if (node != 0) {
         node->visible = (u8) visible;
     }
 }
 
-GameCoreNode *func_1503195C(struct127 *actor, s32 type, s32 occurrence) {
+GameCoreNode *coreNodeFind(struct127 *actor, s32 type, s32 occurrence) {
     s32 key;
     GameCoreNode *node;
     GameCoreNode *next;
@@ -1035,7 +1035,7 @@ s32 func_150334B8(GameCoreNode *node, struct127 *actor) {
     return 0;
 }
 void decomposeMatrix(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_15048B10(u8 *, void *);
+void matrixInverseRigid(u8 *, void *);
 void func_150A7A48(void *, void *, void *);
 void func_150A9B0C(void *, f32, f32, s32, f32, f32, f32);
 void func_151EFEB8(void *, s32);
@@ -1073,7 +1073,7 @@ void *func_150335C8(void *source, void *actor, s32 type, s32 index, s32 arg4, s3
             temp_v0->field_16 = (u8) (temp_v0->field_16 | 4);
         }
         func_151EFEB8(sp124, *(s32 *)((u8 *)actor + 0x1D4) + (index << 6));
-        func_15048B10(sp124, spE4);
+        matrixInverseRigid(sp124, spE4);
         temp_fv0 = *(f32 *)((u8 *)source + 0x14C);
         func_150A9B0C(spA4, *(f32 *)((u8 *)source + 0xB8), *(f32 *)((u8 *)source + 0x40), *(s32 *)((u8 *)source + 0xC4), temp_fv0, *(f32 *)((u8 *)source + 0x150), temp_fv0);
         spA4[12] = *(f32 *)((u8 *)source + 0x14);

@@ -60,9 +60,9 @@ typedef struct Game14F130Camera {
     f32 speedVelocity, limitVelocity;
 } Game14F130Camera;
 
-void func_15048758(f32 *);
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
-void func_15049688(void *, f32, void *, f32, f32, f32);
+void wrapDegreesInPlace(f32 *);
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
+void springApproachAngle(void *, f32, void *, f32, f32, f32);
 void func_1512E140(void *);
 void func_15123A54(void *);
 void func_1512A390(void *);
@@ -86,11 +86,11 @@ void func_15121C80(Game14F130Camera *arg0, f32 arg1) {
         if (multiplayerActive != 0) {
             arg0->targetSpeed = 5.0f;
             arg0->targetLimit = 8.0f;
-            func_150495B0(&arg0->speed, 5.0f, &arg0->speedVelocity, 1.0f, 2.0f, arg0->delta);
-            func_150495B0(&arg0->limit, arg0->targetLimit, &arg0->limitVelocity, 1.0f, 2.0f, arg0->delta);
-            func_15049688(&arg0->yaw, arg0->actor->yaw - 180.0f, &arg0->yawVelocity, arg0->speed, arg0->limit, arg0->delta);
+            springApproach(&arg0->speed, 5.0f, &arg0->speedVelocity, 1.0f, 2.0f, arg0->delta);
+            springApproach(&arg0->limit, arg0->targetLimit, &arg0->limitVelocity, 1.0f, 2.0f, arg0->delta);
+            springApproachAngle(&arg0->yaw, arg0->actor->yaw - 180.0f, &arg0->yawVelocity, arg0->speed, arg0->limit, arg0->delta);
         } else {
-            func_15049688(&arg0->yaw, arg0->actor->yaw - 180.0f, &arg0->yawVelocity, 5.0f, 8.0f, arg0->delta);
+            springApproachAngle(&arg0->yaw, arg0->actor->yaw - 180.0f, &arg0->yawVelocity, 5.0f, 8.0f, arg0->delta);
         }
         arg0->yawRadians = arg0->yaw * D_800A3440;
     } else if (arg0->locked == 0) {
@@ -102,7 +102,7 @@ void func_15121C80(Game14F130Camera *arg0, f32 arg1) {
         if (mode == 9 || mode == 0x38 || mode == 0x39 || mode == 0x37 || mode == 0x3B || mode == 0x12) {
             angle -= (f32) arg0->target->angle * 0.0054931640625f;
         }
-        func_15048758(&angle);
+        wrapDegreesInPlace(&angle);
         if (arg0->instant != 0) {
             speed = arg0->target->yaw;
             limit = D_800A3448;
@@ -134,7 +134,7 @@ void func_15121C80(Game14F130Camera *arg0, f32 arg1) {
                 }
             }
             if (D_800BEA0C == 0) {
-                func_15049688(&arg0->yaw, angle, &arg0->yawVelocity, speed, limit, arg0->delta);
+                springApproachAngle(&arg0->yaw, angle, &arg0->yawVelocity, speed, limit, arg0->delta);
             }
         }
         arg0->yawRadians = arg0->yaw * D_800A3454;

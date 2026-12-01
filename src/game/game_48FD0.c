@@ -6,7 +6,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_1501BBB8
- * - func_1501C57C
+ * - saveRequestUpdate
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -19,7 +19,7 @@ extern u8 D_80084064;
 extern u8 schedulerEventQueue[];
 extern u8 D_800BE6E0[];
 extern f32 D_80096960;
-void func_1501C0F0(u8, f32, f32);
+void rumbleRequest(u8, f32, f32);
 
 void func_1501BB20(void) {
     u64 temp_ret;
@@ -51,8 +51,8 @@ typedef struct Game48FD0Pad {
 
 s32 func_10023440(Game48FD0Queue *, void **, s32);
 void func_10024C84(Game48FD0Pad *);
-void func_1501C57C(void);
-void func_151DD8C0(void);
+void saveRequestUpdate(void);
+void inputReplayStep(void);
 extern Game48FD0Queue siMesgQueue;
 extern void *D_800BE990;
 extern u8 playerControllerChannel[4];
@@ -96,7 +96,7 @@ s32 func_1501BBB8(void) {
     } while (input < D_800BE748 + 4);
     func_10023440(&siMesgQueue, &D_800BE990, 1);
     func_10024C84(pads);
-    func_1501C57C();
+    saveRequestUpdate();
     D_80084064 = 1;
     D_800BE740 = 0;
     for (channel = 0; channel != 4; channel++) {
@@ -158,7 +158,7 @@ s32 func_1501BBB8(void) {
     } while (output < D_800BE918 + 4);
     if (menuState == 2 || D_800E0B95 == 2) {
         mode = 1;
-        func_151DD8C0();
+        inputReplayStep();
     } else {
         mode = 0;
     }
@@ -195,7 +195,7 @@ s32 func_1501BBB8(void) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_1501BBB8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_48FD0/func_1501BBB8.s")
 
-void func_1501C010(u8 arg0, u8 arg1) {
+void rumbleRequestLevel(u8 arg0, u8 arg1) {
     f32 offset;
     f32 first;
     f32 second;
@@ -214,7 +214,7 @@ void func_1501C010(u8 arg0, u8 arg1) {
         first = offset + 2.0f;
         second = 7.0f - offset;
     }
-    func_1501C0F0(arg0, first, second);
+    rumbleRequest(arg0, first, second);
 }
 extern u8 rumbleRequested[4];
 extern u8 rumblePakReady[4];
@@ -223,7 +223,7 @@ extern f32 rumbleOnTime[4];
 extern f32 rumbleOffTime[4];
 extern f32 rumblePeriod[4];
 
-void func_1501C0F0(u8 arg0, f32 arg1, f32 arg2) {
+void rumbleRequest(u8 arg0, f32 arg1, f32 arg2) {
     u8 temp_v0;
 
     temp_v0 = playerControllerChannel[arg0];
@@ -236,7 +236,7 @@ void func_1501C0F0(u8 arg0, f32 arg1, f32 arg2) {
     }
 }
 
-void func_1501C17C(u8 arg0) {
+void rumbleStop(u8 arg0) {
     u8 temp_v0 = playerControllerChannel[arg0];
 
     if ((s32)temp_v0 < 4) {
@@ -274,7 +274,7 @@ extern u8 D_800BEAC2;
 extern u8 D_800BEAC3;
 extern u8 D_800E0A00;
 
-void func_1501C1B0(void) {
+void rumbleUpdate(void) {
     s32 channel;
     u8 enabled;
 
@@ -338,39 +338,39 @@ void func_1501C1B0(void) {
     D_800E0A00 = 0;
 }
 
-void func_1501C17C(u8);
+void rumbleStop(u8);
 
-void func_1501C53C(void) {
+void rumbleStopAll(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
-        func_1501C17C(i);
+        rumbleStop(i);
     }
 }
 void func_10004074(s32);
-void func_150064E0(void);
-void func_15007168(void);
-s32 func_151DCFD8(s32);
-void func_15006590(s8);
-void func_15006BEC(s8);
-void func_1500707C(s8);
-void func_1500727C(void);
-void func_15007360(void);
-void func_15007440(void);
-void func_15007558(void);
+void gameDataClear(void);
+void saveRecordsReset(void);
+s32 eepromWriteStep(s32);
+void saveGameLoad(s8);
+void saveGameWrite(s8);
+void saveGameErase(s8);
+void saveRecordsRead(void);
+void saveRecordsWrite(void);
+void saveOptionsRead(void);
+void saveOptionsWrite(void);
 u8 func_151DD460(void *);
 extern s8 saveRequest;
 extern u8 D_80084068;
 extern s8 saveRequestArg;
 extern s32 D_800BE3F0;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1501C57C CURRENT (2320) */
-void func_1501C57C(void) {
+#if 0 /* CONKER_DEFERRED_CANDIDATE saveRequestUpdate CURRENT (2320) */
+void saveRequestUpdate(void) {
     s32 count;
     s8 action;
     u8 status;
 
-    func_151DCFD8(0);
+    eepromWriteStep(0);
     action = saveRequest;
     if (action != 0) {
         status = D_80084068;
@@ -396,34 +396,34 @@ void func_1501C57C(void) {
                 }
             }
             if (action == 1) {
-                func_150064E0();
+                gameDataClear();
             } else if (action == 4) {
-                func_15007168();
+                saveRecordsReset();
             }
             saveRequest = 0;
             return;
         }
         switch (action) {
         case 1:
-            func_15006590(saveRequestArg);
+            saveGameLoad(saveRequestArg);
             break;
         case 2:
-            func_15006BEC(saveRequestArg);
+            saveGameWrite(saveRequestArg);
             break;
         case 3:
-            func_1500707C(saveRequestArg);
+            saveGameErase(saveRequestArg);
             break;
         case 4:
-            func_1500727C();
+            saveRecordsRead();
             break;
         case 5:
-            func_15007360();
+            saveRecordsWrite();
             break;
         case 6:
-            func_15007440();
+            saveOptionsRead();
             break;
         case 7:
-            func_15007558();
+            saveOptionsWrite();
             break;
         }
         saveRequest = 0;
@@ -433,5 +433,5 @@ void func_1501C57C(void) {
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1501C57C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_48FD0/func_1501C57C.s")
+#endif /* CONKER_DEFERRED_CANDIDATE saveRequestUpdate */
+#pragma GLOBAL_ASM("asm/nonmatchings/game_48FD0/saveRequestUpdate.s")

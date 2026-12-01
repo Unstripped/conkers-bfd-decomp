@@ -55,19 +55,19 @@ void func_15101148(Game12E540Owner *owner) {
 
     owned = &owner->owned;
     if (owned->effects[1] != NULL) {
-        func_1516979C(owned->effects[1]);
+        effectNodeDestroyFree(owned->effects[1]);
     }
     if (owned->effects[2] != NULL) {
-        func_1516979C(owned->effects[2]);
+        effectNodeDestroyFree(owned->effects[2]);
     }
     if (owned->effects[0] != NULL) {
-        func_1516979C(owned->effects[0]);
+        effectNodeDestroyFree(owned->effects[0]);
     }
     if (owned->effects[3] != NULL) {
-        func_1516979C(owned->effects[3]);
+        effectNodeDestroyFree(owned->effects[3]);
     }
     if (owned->effects[4] != NULL) {
-        func_1516979C(owned->effects[4]);
+        effectNodeDestroyFree(owned->effects[4]);
     }
     func_1513CAA0(owner);
 }

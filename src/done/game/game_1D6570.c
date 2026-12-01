@@ -299,7 +299,7 @@ void func_151A9634(Game1D6570Actor *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 typedef void (*Game1D6570ParticleCallback)(f32 *, f32 *, s32, u8, s32);
-void func_1514373C(f32, f32, f32 *, f32 *);
+void sinCosScaled(f32, f32, f32 *, f32 *);
 s32 collisionFindGround(f32 *, u16, f32, void *);
 extern Game1D6570ParticleCallback D_8008FA60[];
 extern f32 D_800A8F68;
@@ -326,7 +326,7 @@ void func_151A9834(f32 *arg0, f32 arg1, f32 arg2, f32 *arg3,
         angleScale = D_800A8F6C;
         do {
             random = randomUnitFloat();
-            func_1514373C((random + random) * angleScale,
+            sinCosScaled((random + random) * angleScale,
                            randomUnitFloat() * arg2,
                            &position[0], &position[2]);
             position[0] += arg0[0];

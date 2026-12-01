@@ -6,7 +6,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_15084D70
- * - func_15085430
+ * - actorPlaceAtEntry
  * - func_15085710
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -121,14 +121,14 @@ void actorRunEventTimeline(void *, s32, s32);
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
 void func_1505D6F0(void *, s32);
 void func_15005818(s32, void *, void *);
-void func_15169040(void *, s32);
+void effectBroadcastAll(void *, s32);
 extern u8 multiplayerActive;
 extern u8 currentActorIndex;
 extern u8 actors[];
 extern void *currentActor;
 extern u8 D_800D18A8;
 
-void func_15085430(GameB21B0Actor *arg0, s32 arg1, s32 arg2) {
+void actorPlaceAtEntry(GameB21B0Actor *arg0, s32 arg1, s32 arg2) {
     s16 sp78[3];
     u8 sp6C[12];
     u8 sp6B;
@@ -193,11 +193,11 @@ void func_15085430(GameB21B0Actor *arg0, s32 arg1, s32 arg2) {
     }
     desc.actor = arg0;
     desc.byte = arg0->f3B;
-    func_15169040(&desc, 4);
+    effectBroadcastAll(&desc, 4);
 }
 #else
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_B21B0/func_15085430.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/game_B21B0/actorPlaceAtEntry.s")
 #endif
 typedef struct GameB21B0Rec {
     s32 f0;

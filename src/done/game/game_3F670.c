@@ -56,7 +56,7 @@ void *func_10022EC0(void *, const void *, u32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 /* The raw caller forwards ignored integer arguments to this legacy entry. */
 void func_1510F800();
-void *func_1510FD20(s32, s32);
+void *collisionLeafAt(s32, s32);
 typedef struct Game3F670Matrix {
     f32 m[4][4];
 } Game3F670Matrix;
@@ -95,7 +95,7 @@ void func_150121C0(s32 arg0) {
     sp34 = arg0;
     packet.field58 = 0;
     func_1510F800(0, arg0);
-    packet.field5C = (s32)func_1510FD20((s32) D_80096550[0], (s32) D_80096550[2]);
+    packet.field5C = (s32)collisionLeafAt((s32) D_80096550[0], (s32) D_80096550[2]);
     packet.field60 = 0xFF;
     packet.field61 = 0;
     packet.field62 = 6;

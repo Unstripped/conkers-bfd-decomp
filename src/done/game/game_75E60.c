@@ -31,7 +31,7 @@ f32 func_150489B0(u8 arg0) {
 f32 func_15048A40(u8 arg0) {
     return func_150489B0(arg0 - 0x40);
 }
-f32 func_15048A70(f32 arg0, f32 arg1) {
+f32 angleDeltaDegrees(f32 arg0, f32 arg1) {
     f32 temp_fv0 = arg0 - arg1;
     if (temp_fv0 > 180.0f) {
         arg0 -= 360.0f;
@@ -41,7 +41,7 @@ f32 func_15048A70(f32 arg0, f32 arg1) {
     return arg1 - arg0;
 }
 
-s32 func_15048AD0(s32 arg0, s32 arg1) {
+s32 angleDeltaDegreesInt(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg0 - arg1;

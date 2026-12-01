@@ -6,8 +6,8 @@ struct Game49D30Record;
 #ifndef PROTO_SKIP_func_1501C880
 void func_1501C880(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1501CC3C
-void func_1501CC3C(void);
+#ifndef PROTO_SKIP_levelRomRangesLoad
+void levelRomRangesLoad(void);
 #endif
 #ifndef PROTO_SKIP_func_1501CDC0
 void func_1501CDC0(s32);
@@ -138,17 +138,17 @@ s32 cutsceneObjectHasTrack(s32, s32);
 #ifndef PROTO_SKIP_func_15023264
 s32 func_15023264(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150233BC
-void func_150233BC(void);
+#ifndef PROTO_SKIP_cutsceneResourceSlotsClear
+void cutsceneResourceSlotsClear(void);
 #endif
-#ifndef PROTO_SKIP_func_150233E4
-void func_150233E4(void);
+#ifndef PROTO_SKIP_cutsceneResourceSlotsFree
+void cutsceneResourceSlotsFree(void);
 #endif
-#ifndef PROTO_SKIP_func_15023440
-void func_15023440(struct Game49D30Record *, s32);
+#ifndef PROTO_SKIP_cutsceneResourceSlotRelease
+void cutsceneResourceSlotRelease(struct Game49D30Record *, s32);
 #endif
-#ifndef PROTO_SKIP_func_150234A4
-struct Game49D30Record *func_150234A4(s32, s32);
+#ifndef PROTO_SKIP_cutsceneResourceSlotAcquire
+struct Game49D30Record *cutsceneResourceSlotAcquire(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150235DC
 void func_150235DC(s32);

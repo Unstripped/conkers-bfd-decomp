@@ -155,7 +155,7 @@ extern s32 currentLevel;
 struct Sight8FCCVector;
 void *func_10022EC0(void *, const void *, u32);
 void func_1510F800(s32);
-s32 func_1510FD20(s32, s32);
+s32 collisionLeafAt(s32, s32);
 f32 randomUnitFloat(void);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 void func_151C9198(void **, f32 *, s16 *, f32 *, s32, u8, u8, u8, s32);
@@ -175,8 +175,8 @@ s32 sightBeamSpawn(f32 *startPosition, s16 *startTriangle, f32 *endPosition, s16
     Vec3f reverse;
 
     func_1510F800(0);
-    state.hit1 = func_1510FD20((s32)startPosition[0], (s32)startPosition[2]);
-    state.hit2 = func_1510FD20((s32)endPosition[0], (s32)endPosition[2]);
+    state.hit1 = collisionLeafAt((s32)startPosition[0], (s32)startPosition[2]);
+    state.hit2 = collisionLeafAt((s32)endPosition[0], (s32)endPosition[2]);
     if ((state.hit1 == 0) || (state.hit2 == 0)) {
         return 0;
     }
@@ -848,7 +848,7 @@ s32 func_15144E80(void *, void *, void *, void *);
 void func_15145974(void *, f32 *, f32 *);
 extern f32 D_800AAC7C;
 
-/* func_1513264C copies all 0x7C bytes into the spawned effect. */
+/* effectSpawnWithParams copies all 0x7C bytes into the spawned effect. */
 typedef struct SightSpawnDescriptor {
     f32 scale0, scale1, field08, field0C;
     f32 pitch, yaw, roll;
@@ -2219,7 +2219,7 @@ void func_151CBB6C(SightEffect20 *effect, SightMessage *message, u8 messageType)
         }
     }
 }
-void func_1514373C(f32, f32, f32 *, f32 *);
+void sinCosScaled(f32, f32, f32 *, f32 *);
 extern f32 D_800AAEB8;
 
 f32 func_151CC1D4(void *);
@@ -2233,7 +2233,7 @@ s32 func_151CBBE0(u8 *effect) {
     if (value != *(f32 *)(state + 0x28)) {
         *(f32 *)(state + 0x28) = value;
         offset = *(f32 *)(state + 0x20) * (value - *(f32 *)(state + 0x18)) * D_800AAEB8;
-        func_1514373C(*(f32 *)(state + 0x24) + offset,
+        sinCosScaled(*(f32 *)(state + 0x24) + offset,
                       55.0f, (f32 *)(effect + 0x10), (f32 *)(effect + 0x14));
     }
     return 1;

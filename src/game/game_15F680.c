@@ -292,7 +292,7 @@ s32 func_151336A8(s32, Game15F680ListNode *, void *);
 void *func_1515D480(s32);
 void effectListRemove(void *);
 
-void *func_1513264C(Game15F680Source *src, s32 arg1, s32 arg2, Game15F680Params *params, s32 extraSize, u8 arg5,
+void *effectSpawnWithParams(Game15F680Source *src, s32 arg1, s32 arg2, Game15F680Params *params, s32 extraSize, u8 arg5,
                     s32 row) {
     Game15F680Instance *obj;
     Game15F680ListNode *node;
@@ -392,10 +392,10 @@ void *func_1513264C(Game15F680Source *src, s32 arg1, s32 arg2, Game15F680Params 
     obj->flags &= ~0x200000;
     return obj;
 }
-void *func_1513264C(Game15F680Source *, s32, s32, Game15F680Params *, s32, u8, s32);
+void *effectSpawnWithParams(Game15F680Source *, s32, s32, Game15F680Params *, s32, u8, s32);
 
 void *func_15132A4C(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
-    return func_1513264C(arg0, arg1, arg2, 0, arg3, arg4, arg5);
+    return effectSpawnWithParams(arg0, arg1, arg2, 0, arg3, arg4, arg5);
 }
 typedef s32 (*Game15F680Callback)(void *, void *);
 extern Game15F680Callback D_8008998C[];
@@ -658,7 +658,7 @@ void func_15133588(Game15F680TransformState *effect, void *message, u8 messageTy
 }
 s32 *func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
 s32 func_1510CE60(s32, s32, s32, s32, void *);
-void func_15168E54(s8 *, s32);
+void displayListRelocate(s8 *, s32);
 extern s32 D_800A3880[];
 extern u8 D_800DC640[];
 
@@ -678,7 +678,7 @@ s32 func_151336A8(s32 arg0, Game15F680ListNode *arg1, void *arg2) {
         return 0;
     }
     func_1510CE60(*(s32 *)arg1->resource, 0, 1, 0x3E, D_800DC640 + arg0 * 4);
-    func_15168E54(*(s8 **)arg1->resource, (s32)arg1->resource);
+    displayListRelocate(*(s8 **)arg1->resource, (s32)arg1->resource);
     return 1;
 }
 

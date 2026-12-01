@@ -47,7 +47,7 @@ typedef struct {
 
 void *func_10022EC0(void *, const void *, u32);
 void func_1510F800(s32);
-s32 func_1510FD20(s32, s32);
+s32 collisionLeafAt(s32, s32);
 
 void func_15189900(void *arg0, u8 arg1) {
     f32 temp_fv0;
@@ -58,7 +58,7 @@ void func_15189900(void *arg0, u8 arg1) {
     if (effect != 0) {
         func_10022EC0((u8 *)effect + 0x10, arg0, 0x50);
         func_1510F800(0);
-        effect->field6C = (s16 *)func_1510FD20(
+        effect->field6C = (s16 *)collisionLeafAt(
             (s32)(effect->field18 + (effect->field24 * 0.5f)),
             (s32)(effect->field20 + (effect->field2C * 0.5f)));
         if (arg1 != 0) {

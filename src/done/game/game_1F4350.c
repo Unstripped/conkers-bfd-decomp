@@ -5,7 +5,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_model_anchor_owner_cores.md
  */
 
-void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
+void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 extern s32 D_800A5480[3];
 
@@ -76,7 +76,7 @@ void func_151C6EA0(u8 *arg0, u8 arg1, s32 arg2) {
     packet.field76 = 1;
     packet.field78 = 0xFF;
     packet.field7C = 0;
-    result = func_1513264C(&packet.field04, 3, 0xFF, 0, 1, arg1, arg2);
+    result = effectSpawnWithParams(&packet.field04, 3, 0xFF, 0, 1, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x170, &packet, 1);
     }

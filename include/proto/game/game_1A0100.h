@@ -3,19 +3,19 @@
 #define PROTO_GAME_GAME_1A0100_H
 #include "types.h"
 struct Game1A0100Actor;
-#ifndef PROTO_SKIP_func_15172C50
-void func_15172C50(s32);
+#ifndef PROTO_SKIP_warpsReset
+void warpsReset(s32);
 #endif
-#ifndef PROTO_SKIP_func_15172CA8
-void func_15172CA8(s32);
+#ifndef PROTO_SKIP_warpComplete
+void warpComplete(s32);
 #endif
-#ifndef PROTO_SKIP_func_15172D28
-void func_15172D28(void *, s32);
+#ifndef PROTO_SKIP_warpArriveActor
+void warpArriveActor(void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15172D80
-void func_15172D80(s32);
+#ifndef PROTO_SKIP_warpUpdate
+void warpUpdate(s32);
 #endif
-#ifndef PROTO_SKIP_func_15172E7C
-void func_15172E7C(struct Game1A0100Actor *, s32, s32);
+#ifndef PROTO_SKIP_warpStart
+void warpStart(struct Game1A0100Actor *, s32, s32);
 #endif
 #endif

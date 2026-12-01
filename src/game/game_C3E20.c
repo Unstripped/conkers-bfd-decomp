@@ -38,12 +38,12 @@ void func_100226F0(void *arg0, s32 arg1);
 extern u8 cameraMoveCommands;
 extern s32 scriptedCameraActive;
 
-void func_15096970(void) {
+void cameraMoveCommandsReset(void) {
     func_100226F0(&cameraMoveCommands, 0x6C);
     scriptedCameraActive = 0;
 }
 
-s32 func_150969A0(s32 arg0) {
+s32 cameraMoveSlotsBusy(s32 arg0) {
     struct Entry {
         u8 flag;
         u8 rest[0x23];
@@ -181,7 +181,7 @@ s32 func_15096A68(s32 arg0) {
 s32 func_15096A68(s32);                             /* extern */
 extern u8 D_800C35EA;
 
-void func_15096D08(void) {
+void cameraMoveUpdateAll(void) {
     s32 i;
 
     if (D_800C35EA != 1) {
@@ -205,7 +205,7 @@ void cameraSetFocusActor(void *, s32);
 void func_1512A390(void *);
 void func_1512D748(void *, s32, s32);
 
-s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
+s32 cameraCommandHandler(s32 arg0, s32 arg1, s32 *arg2) {
     u8 *actor;
 
     actor = cameras + arg0 * 0x9A0;
@@ -229,7 +229,7 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
         } else {
             ((GameC3E20Command *)&cameraMoveCommands)[arg2[2]].duration = 1.0f;
         }
-        if (func_150969A0(arg2[2]) == 0) {
+        if (cameraMoveSlotsBusy(arg2[2]) == 0) {
             func_15096A68(arg2[2]);
         }
         break;
@@ -412,7 +412,7 @@ u8 *findActorBySpawnIndex(s32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-s32 func_1509759C(s32 arg0, s32 arg1, s32 *arg2) {
+s32 cameraQueryHandler(s32 arg0, s32 arg1, s32 *arg2) {
     GameC3E20View *view;
     s32 result;
     f32 direction[3];
@@ -447,7 +447,7 @@ s32 func_1509759C(s32 arg0, s32 arg1, s32 *arg2) {
         direction[0] = func_15047D60(angle);
         direction[1] = 0.0f;
         direction[2] = func_15047C00(angle);
-        func_15048F90(&view->secondX, actor + 0x14, offset);
+        vec3Delta(&view->secondX, actor + 0x14, offset);
         offset[1] = 0.0f;
         if (func_150AD900(direction, offset) >= 0.0f) {
             result = -1;
@@ -464,17 +464,17 @@ fail:
 
 
 
-void func_1504917C(void *, void *);
+void vec3Unit(void *, void *);
 extern s32 D_800D2E30[];
 
-void func_15097798(s32 arg0) {
+void scriptedCameraPullBack(s32 arg0) {
     GameC3E20View *view;
     f32 direction[5];
 
     view = (GameC3E20View *)(cameras + arg0 * 0x9A0);
     if (scriptedCameraActive != 0) {
-        func_15048F90(&view->firstX, &view->secondX, direction + 2);
-        func_1504917C(direction + 2, direction + 2);
+        vec3Delta(&view->firstX, &view->secondX, direction + 2);
+        vec3Unit(direction + 2, direction + 2);
         view->firstX += direction[2] * -2.5f * (f32)D_800D2E30[arg0];
         view->firstY += direction[3] * -2.0f * (f32)D_800D2E30[arg0];
         view->firstZ += direction[4] * -2.5f * (f32)D_800D2E30[arg0];

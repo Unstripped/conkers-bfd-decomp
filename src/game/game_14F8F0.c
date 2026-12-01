@@ -58,10 +58,10 @@ f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 void func_1512A390(void *);
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-void func_150491EC(f32 *, f32 *, f32 *);
+void vec3UnitDirection(f32 *, f32 *, f32 *);
 extern Vec3f D_800894C8;
 extern f32 D_800894C0;
 extern f32 D_800A3480, D_800A3484, D_800A3488, D_800A348C, D_800A3490, D_800A3494, D_800A3498;
@@ -140,16 +140,16 @@ void func_15122440(D2B3Cam *cam) {
             speed = speed + speed;
             limit = limit + limit;
         }
-        func_150495B0(&cam->pos[0], goal.x, &cam->vel[0], speed, limit, cam->unk7B4);
-        func_150495B0(&cam->pos[1], goal.y, &cam->vel[1], speed, limit, cam->unk7B4);
-        func_150495B0(&cam->pos[2], goal.z, &cam->vel[2], speed, limit, cam->unk7B4);
+        springApproach(&cam->pos[0], goal.x, &cam->vel[0], speed, limit, cam->unk7B4);
+        springApproach(&cam->pos[1], goal.y, &cam->vel[1], speed, limit, cam->unk7B4);
+        springApproach(&cam->pos[2], goal.z, &cam->vel[2], speed, limit, cam->unk7B4);
     }
     if (cam->target->unk102 == 0 && !(cam->flags36A & 0x10)) {
         Vec3f dir;
         if (sqrtf((cam->pos[0] - cam->targetPos[0]) * (cam->pos[0] - cam->targetPos[0]) +
                   (cam->pos[1] - cam->targetPos[1]) * (cam->pos[1] - cam->targetPos[1]) +
                   (cam->pos[2] - cam->targetPos[2]) * (cam->pos[2] - cam->targetPos[2])) < 120.0f) {
-            func_150491EC(&cam->targetPos[0], &cam->pos[0], &dir.x);
+            vec3UnitDirection(&cam->targetPos[0], &cam->pos[0], &dir.x);
             cam->pos[0] = cam->targetPos[0] + 120.0f * dir.x;
             cam->pos[1] = cam->targetPos[1] + 120.0f * dir.y;
             cam->pos[2] = cam->targetPos[2] + 120.0f * dir.z;
@@ -194,10 +194,10 @@ typedef struct Game14F8F0Actor {
     f32 field8DC;
 } Game14F8F0Actor;
 
-f32 func_15048A70(f32, f32);
+f32 angleDeltaDegrees(f32, f32);
 void func_15123A54(void *);
 void func_1512A390(void *);
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 void func_1512E140(void *);
 extern f32 D_800A34A0;
 
@@ -208,8 +208,8 @@ void func_15122980(Game14F8F0Actor *arg0) {
     f32 sp30;
 
     if (arg0->state != 4) {
-        func_15048F90(arg0->origin, arg0->second, sp44);
-        func_15048F90(arg0->origin, arg0->first, sp38);
+        vec3Delta(arg0->origin, arg0->second, sp44);
+        vec3Delta(arg0->origin, arg0->first, sp38);
         sp34 = func_15048FC8(sp44);
         sp30 = func_15048FC8(sp38);
         if (arg0->enabled == 0) {
@@ -221,9 +221,9 @@ void func_15122980(Game14F8F0Actor *arg0) {
         } else {
             arg0->field8D4 = 0.5f;
         }
-        func_150495B0(&arg0->field8DC, arg0->field8D4,
+        springApproach(&arg0->field8DC, arg0->field8D4,
                         &arg0->field8D8, 1.0f, 2.0f, arg0->field7B4);
-        arg0->field37C += func_15048A70(sp34, sp30) * arg0->field8DC;
+        arg0->field37C += angleDeltaDegrees(sp34, sp30) * arg0->field8DC;
         arg0->field39C = arg0->field37C * D_800A34A0;
     }
     func_15123A54(arg0);

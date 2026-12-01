@@ -2,17 +2,17 @@
 #ifndef PROTO_GAME_GAME_75FC0_H
 #define PROTO_GAME_GAME_75FC0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15048B10
-void func_15048B10(u8 *, void *);
+#ifndef PROTO_SKIP_matrixInverseRigid
+void matrixInverseRigid(u8 *, void *);
 #endif
-#ifndef PROTO_SKIP_func_15048F20
-void func_15048F20(void *, void *, void *);
+#ifndef PROTO_SKIP_vec3Add
+void vec3Add(void *, void *, void *);
 #endif
-#ifndef PROTO_SKIP_func_15048F58
-void func_15048F58(void *, void *, void *);
+#ifndef PROTO_SKIP_vec3Subtract
+void vec3Subtract(void *, void *, void *);
 #endif
-#ifndef PROTO_SKIP_func_15048F90
-void func_15048F90(void *, void *, void *);
+#ifndef PROTO_SKIP_vec3Delta
+void vec3Delta(void *, void *, void *);
 #endif
 #ifndef PROTO_SKIP_func_15048FC8
 f32 func_15048FC8(f32 *);
@@ -20,13 +20,13 @@ f32 func_15048FC8(f32 *);
 #ifndef PROTO_SKIP_func_150490A8
 s32 func_150490A8(void *);
 #endif
-#ifndef PROTO_SKIP_func_15049148
-void func_15049148(void *, f32, void *);
+#ifndef PROTO_SKIP_vec3Scale
+void vec3Scale(void *, f32, void *);
 #endif
-#ifndef PROTO_SKIP_func_1504917C
-void func_1504917C(void *, void *);
+#ifndef PROTO_SKIP_vec3Unit
+void vec3Unit(void *, void *);
 #endif
-#ifndef PROTO_SKIP_func_150491EC
-void func_150491EC(void *, void *, void *);
+#ifndef PROTO_SKIP_vec3UnitDirection
+void vec3UnitDirection(void *, void *, void *);
 #endif
 #endif

@@ -128,12 +128,12 @@ void func_150C4120(u8 *arg0, s16 arg1, u8 arg2, s32 arg3) {
         }
     }
 }
-s32 func_150A29C8(u32, s32);
+s32 scenePointActorOutside(u32, s32);
 void matrixTransformOffset(f32 *, f32 *, s32);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 s32 func_1514654C(void *, void *, s32, void **, void **, s32);
 s32 func_10010154(s32, void *, s32, s32, s32);
-void *func_1503195C(void *, s32, s32);
+void *coreNodeFind(void *, s32, s32);
 void collisionHitFromState(void *, void *);
 void func_151C36D8(Vec3f *, u8, s32);
 void *func_151D9014(f32 *, f32 *, u8, f32, s16, u8, f32, u8, f32, f32, u8, void *, u8, u8, u8, s32);
@@ -178,7 +178,7 @@ void func_150C44A4(u8 *arg0) {
         state->field18 = func_10010154(0x96, owner, 0x36B0, 0x190, 0x4268);
     }
     if (state->flags & 1) {
-        bone = func_1503195C(owner, state->kind, 0);
+        bone = coreNodeFind(owner, state->kind, 0);
         if (bone == NULL) {
             return;
         }
@@ -223,7 +223,7 @@ void func_150C44A4(u8 *arg0) {
         *(Vec3f *)((u8 *)state->child + 0x40) = pos;
     }
     enabled = 1;
-    if (currentLevel == 2 && func_150A29C8((owner - actors) / 812, 0x4065) == 0) {
+    if (currentLevel == 2 && scenePointActorOutside((owner - actors) / 812, 0x4065) == 0) {
         enabled = 0;
     }
     if (enabled) {

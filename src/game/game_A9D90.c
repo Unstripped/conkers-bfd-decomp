@@ -233,7 +233,7 @@ void func_1507CD64(GameA9D90Actor *, s32);
 void func_15085710(s32, s32, s32);
 f32 randomUnitFloat(void);
 void *func_150E7994(s16, f32, u8, s32);
-void func_15169040(s32, u8);
+void effectBroadcastAll(s32, u8);
 extern void *currentActor;
 extern u8 D_800D18A9;
 extern s16 D_800E0AD0[];
@@ -274,7 +274,7 @@ void func_1507CD64(GameA9D90Actor *arg0, s32 arg1) {
 
                 descriptor.object = arg0;
                 descriptor.kind = arg0->field_3B;
-                func_15169040((s32)&descriptor, 3);
+                effectBroadcastAll((s32)&descriptor, 3);
             }
             D_800D18A9 = 0;
             sound = -1;
@@ -410,7 +410,7 @@ void func_1507D158(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 void func_150054C4(u8 *, u32, s16, s32);
 void actorDestroy(u8 *, s32);
-void func_15085430(void *, s32, s32);
+void actorPlaceAtEntry(void *, s32, s32);
 void func_15085710(s32, s32, s32);
 s32 func_150859AC(s32, s32);
 void func_15181DC8(s32);
@@ -472,7 +472,7 @@ void func_1507D1D8(GameA9D90Object *arg0) {
         screenFadeStart(0, 0, 0, 0, 1, slot);
         screenFadeStart(0, 0, 0, 0x1E, 0, slot);
     } else {
-        func_15085430(arg0, (s8)player, 0);
+        actorPlaceAtEntry(arg0, (s8)player, 0);
     }
     D_800D18A8 = 0;
     arg0->field_31C->field_120 = 0;
@@ -499,7 +499,7 @@ void func_1507D1D8(GameA9D90Object *arg0) {
 }
 void func_1501C730(s32, s32, s32, s32, s32);
 s32 func_150859AC(s32, s32);
-void func_1509C3A0(void);
+void saveGameOnLevelChange(void);
 void func_1507D1D8(GameA9D90Object *);
 void func_15085710(s32, s32, s32);
 extern s8 D_80087260;
@@ -550,7 +550,7 @@ void func_1507D4F8(s32 arg0) {
     }
     if (multiplayerActive == 0) {
         D_800D2E43 = 1;
-        func_1509C3A0();
+        saveGameOnLevelChange();
         D_800D18A8 = 1;
         func_15085710(index.halves[1], 5, D_8008726C);
         func_15085710(index.halves[1], 2, D_80087260);

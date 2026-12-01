@@ -3620,12 +3620,12 @@ void func_15073E2C(void) {
 void func_15073EA4(void) {
     func_1506C460(((Game981E0Field40Source *)currentActor)->field_40, 60.0f, 0.0f, 0.0f, 0x64, 0xC, 40.0f, 0.5f, 0, 0xE, 1);
 }
-void *func_1503195C(u8 *arg0, s32 arg1, s32 arg2);
+void *coreNodeFind(u8 *arg0, s32 arg1, s32 arg2);
 
 void func_15073F1C(void) {
     void *temp_v0;
 
-    temp_v0 = func_1503195C(currentActor, 0x3C, 0);
+    temp_v0 = coreNodeFind(currentActor, 0x3C, 0);
     if (temp_v0 != 0) {
         *(s32 *)((u8 *)temp_v0 + 0x38) = 0x960;
     }

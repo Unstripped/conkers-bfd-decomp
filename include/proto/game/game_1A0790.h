@@ -2,16 +2,16 @@
 #ifndef PROTO_GAME_GAME_1A0790_H
 #define PROTO_GAME_GAME_1A0790_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_151732E0
-void func_151732E0(s32);
+#ifndef PROTO_SKIP_fogPresetsInit
+void fogPresetsInit(s32);
 #endif
 #ifndef PROTO_SKIP_func_151733D8
 void *func_151733D8(void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_151738C4
-void func_151738C4(s32);
+#ifndef PROTO_SKIP_fogSelectPreset
+void fogSelectPreset(s32);
 #endif
-#ifndef PROTO_SKIP_func_15173994
-s8 func_15173994(s32);
+#ifndef PROTO_SKIP_levelFogPresetIndex
+s8 levelFogPresetIndex(s32);
 #endif
 #endif

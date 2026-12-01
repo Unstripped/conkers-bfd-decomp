@@ -35,7 +35,7 @@ typedef struct Game155C90Camera {
     f32 delta;
 } Game155C90Camera;
 
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 extern f32 D_800894F0[][5];
@@ -58,8 +58,8 @@ void func_151287E0(Game155C90Camera *arg0, f32 *arg1, f32 *arg2) {
         arg0->setting = 0;
     }
     if (scriptedCameraActive != 0 || (arg0->state73C != 0 && arg0->state73C != 3) || arg0->target->active != 0) {
-        func_150495B0(&arg0->valueB, 0.0f, &arg0->velocityB, 6.0f, 9.0f, arg0->delta);
-        func_150495B0(&arg0->valueA, 0.0f, &arg0->velocityA, 1.5f, 2.5f, arg0->delta);
+        springApproach(&arg0->valueB, 0.0f, &arg0->velocityB, 6.0f, 9.0f, arg0->delta);
+        springApproach(&arg0->valueA, 0.0f, &arg0->velocityA, 1.5f, 2.5f, arg0->delta);
         return;
     }
     scaleA = D_800894F0[arg0->setting][0];
@@ -96,7 +96,7 @@ void func_151287E0(Game155C90Camera *arg0, f32 *arg1, f32 *arg2) {
         arg0->valueA = value;
         arg0->velocityA = 0.0f;
     } else {
-        func_150495B0(&arg0->valueA, value, &arg0->velocityA, 1.5f, 2.5f, arg0->delta);
+        springApproach(&arg0->valueA, value, &arg0->velocityA, 1.5f, 2.5f, arg0->delta);
     }
     angle2 = arg0->angle;
     while (angle2 > 180.0f) {
@@ -113,9 +113,9 @@ void func_151287E0(Game155C90Camera *arg0, f32 *arg1, f32 *arg2) {
         arg0->valueB = -(angle2 * 0.011111111f * scaleB) - angle2 * speed * 0.00037037037f * speedScaleB;
         arg0->velocityB = 0.0f;
     } else if (arg0->flags & 0x100) {
-        func_150495B0(&arg0->valueB, -(angle2 * 0.011111111f * scaleB) - angle2 * speed * 0.00037037037f * speedScaleB, &arg0->velocityB, 6.0f, 9.0f, arg0->delta);
+        springApproach(&arg0->valueB, -(angle2 * 0.011111111f * scaleB) - angle2 * speed * 0.00037037037f * speedScaleB, &arg0->velocityB, 6.0f, 9.0f, arg0->delta);
     } else {
-        func_150495B0(&arg0->valueB, -(angle2 * 0.011111111f * scaleB) - angle2 * speed * 0.00037037037f * speedScaleB, &arg0->velocityB, 1.5f, 2.5f, arg0->delta);
+        springApproach(&arg0->valueB, -(angle2 * 0.011111111f * scaleB) - angle2 * speed * 0.00037037037f * speedScaleB, &arg0->velocityB, 1.5f, 2.5f, arg0->delta);
     }
     arg0->setting = savedSetting;
 }

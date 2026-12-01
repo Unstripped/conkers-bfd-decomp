@@ -39,7 +39,7 @@ s32 func_151D6E60(u8 *arg0) {
     *(f32 *)(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0xA4) *= scale;
     return 1;
 }
-void func_15042D78(u8);
+void hudLayoutSetFlags(u8);
 void func_150432CC(s32, s32);
 extern s32 D_800AB254;
 
@@ -64,8 +64,8 @@ s32 func_151D7000(u8 *arg0) {
     }
     func_150432CC((s32)object, 0x109);
     func_1504332C(0x32, 0x7D, 0x1C, value);
-    func_15042D78(0x81);
-    func_15042E3C((u8 *)&D_800AB254, *(s32 *)(entry + 8));
+    hudLayoutSetFlags(0x81);
+    hudLayoutQueue((u8 *)&D_800AB254, *(s32 *)(entry + 8));
 }
 void func_15169850(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 

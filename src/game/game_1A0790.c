@@ -29,7 +29,7 @@ extern s8 *levelSettings;
 extern Game1A0790Output fogPresets;
 extern s8 D_800DD2E0;
 
-void func_151732E0(s32 arg0) {
+void fogPresetsInit(s32 arg0) {
     s8 temp_a0;
 
     if ((*(s16 *)(levelSettings + 0x40) == *(s16 *)(levelSettings + 0x3C)) && (*(s16 *)(levelSettings + 0x3C) == 0)) {
@@ -56,11 +56,11 @@ void func_151732E0(s32 arg0) {
 }
 
 void *func_151733D8(void *arg0, s32 arg1) {
-    if (1) { // FAKE: the target fills the jr delay slot with the return move (jr ra; move v0,a0 at 0x151733DC); under -g3 a plain `return arg0;` leaves it empty, and the TU needs -g3 (func_151732E0 changes without it)
+    if (1) { // FAKE: the target fills the jr delay slot with the return move (jr ra; move v0,a0 at 0x151733DC); under -g3 a plain `return arg0;` leaves it empty, and the TU needs -g3 (fogPresetsInit changes without it)
         return arg0;
     }
 }
-s8 func_15173994(s32);
+s8 levelFogPresetIndex(s32);
 extern u8 fogColor[];
 extern s16 D_800DD2E8;
 extern s16 D_800DD2EA;
@@ -116,7 +116,7 @@ void func_151733E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             *index = 2;
             break;
         case 0x7E:
-            *index = func_15173994(arg2);
+            *index = levelFogPresetIndex(arg2);
             break;
         case 0x7F:
             *index = 2;
@@ -159,7 +159,7 @@ void func_151733E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 extern void *cameras;
 extern u8 viewClearColor[];
 
-void func_151738C4(s32 arg0) {
+void fogSelectPreset(s32 arg0) {
     if (levelSettings[0x46] == -1) {
         if (*(s32 *)((u8 *)cameras + 0x5F0) & 1) {
             func_151733E4(6, 6, arg0, 0, -1);
@@ -175,6 +175,6 @@ void func_151738C4(s32 arg0) {
     }
 }
 
-s8 func_15173994(s32 arg0) {
+s8 levelFogPresetIndex(s32 arg0) {
     return levelSettings[0x46];
 }

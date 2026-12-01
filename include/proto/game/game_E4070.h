@@ -15,20 +15,20 @@ void func_150B6D34(void);
 #ifndef PROTO_SKIP_func_150B6D78
 void func_150B6D78(void);
 #endif
-#ifndef PROTO_SKIP_func_150B6DFC
-void func_150B6DFC(struct GameE4070Effect *);
+#ifndef PROTO_SKIP_effectScaleSScroll
+void effectScaleSScroll(struct GameE4070Effect *);
 #endif
-#ifndef PROTO_SKIP_func_150B6E3C
-void func_150B6E3C(struct GameE4070Effect *);
+#ifndef PROTO_SKIP_effectMarchUpdate
+void effectMarchUpdate(struct GameE4070Effect *);
 #endif
-#ifndef PROTO_SKIP_func_150B709C
-void func_150B709C(struct GameE4070Effect *);
+#ifndef PROTO_SKIP_effectSlideIn
+void effectSlideIn(struct GameE4070Effect *);
 #endif
-#ifndef PROTO_SKIP_func_150B71A8
-void func_150B71A8(struct GameE4070Effect *);
+#ifndef PROTO_SKIP_effectGrowToFull
+void effectGrowToFull(struct GameE4070Effect *);
 #endif
-#ifndef PROTO_SKIP_func_150B73F0
-void func_150B73F0(struct GameE4070Effect *);
+#ifndef PROTO_SKIP_effectLerpPosition
+void effectLerpPosition(struct GameE4070Effect *);
 #endif
 #ifndef PROTO_SKIP_func_150B7484
 void func_150B7484(void);

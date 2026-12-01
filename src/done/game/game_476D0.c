@@ -95,7 +95,7 @@ extern s32 framebufferWidth;
 extern s32 framebufferHeight;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-Game476D0DisplayCommand *func_1501A490(Game476D0DisplayCommand *gdl, s16 viewIndex, s32 arg2, s32 arg3, s32 bottomLimit, s32 arg5) {
+Game476D0DisplayCommand *viewScissorEmit(Game476D0DisplayCommand *gdl, s16 viewIndex, s32 arg2, s32 arg3, s32 bottomLimit, s32 arg5) {
     { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xE7000000; command->words.word1 = 0; }
     if (viewIndex == 0xFF) {
         { Game476D0DisplayCommand *command = gdl++; command->words.word0 = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((f32)(2) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(0) * 4.0f), 0, 12); command->words.word1 = _SHIFTL(arg5, 24, 2) | _SHIFTL((s32)((f32)(framebufferWidth - 2) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(framebufferHeight) * 4.0f), 0, 12); }

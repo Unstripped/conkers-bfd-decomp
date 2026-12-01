@@ -62,7 +62,7 @@ s32 func_150A03B0(s32 arg0, u32 arg1, void *arg2) {
     return 0;
 }
 void *findActorBySpawnIndex(s32);
-s32 func_150A29C8(s32, s32);
+s32 scenePointActorOutside(s32, s32);
 s32 func_150A2D84(s32, s32);
 void func_150A3330(s32, s32 *, s32 *, s32 *, s32 *);
 s32 func_150A2EE4(s32, s32);
@@ -117,7 +117,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
                 return 0;
             }
             idx = (actor - actors) / 0x32C;
-            res = func_150A29C8(idx, arg0);
+            res = scenePointActorOutside(idx, arg0);
         }
         break;
         case 0x9000:
@@ -172,7 +172,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
 
         for (i = 0; i != 0x19; i++) {
             if (((R4CActor *)actors)[i].f0 == *(s32 *)((u8 *)arg2 + 8)) {
-                if (func_150A29C8(i, arg0) == 0) {
+                if (scenePointActorOutside(i, arg0) == 0) {
                     if (arg1 == 0xB) {
                         return ((R4CActor *)actors)[i].f13F | 0x2000;
                     }

@@ -326,7 +326,7 @@ typedef struct Game1512BB10Probe {
     u8 pad31C[0x10];
 } Game1512BB10Probe;
 
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 void func_1510E8BC(s32, s32, f32 *, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32, s32);
 void func_151236D0(u8 *);
 s32 func_15044380(f32, f32, f32, void *, s32, s32);
@@ -390,9 +390,9 @@ void func_1512BB10(u8 *arg0) {
             *(f32 *) (arg0 + 0x958) = 0.0f;
             *(f32 *) (arg0 + 0x960) = *(f32 *) (arg0 + 0x950);
         } else {
-            func_150495B0((f32 *) (arg0 + 0x95C), *(f32 *) (arg0 + 0x94C), (f32 *) (arg0 + 0x954), 4.0f, 6.0f,
+            springApproach((f32 *) (arg0 + 0x95C), *(f32 *) (arg0 + 0x94C), (f32 *) (arg0 + 0x954), 4.0f, 6.0f,
                           *(f32 *) (arg0 + 0x7B4));
-            func_150495B0((f32 *) (arg0 + 0x960), *(f32 *) (arg0 + 0x950), (f32 *) (arg0 + 0x958), 4.0f, 6.0f,
+            springApproach((f32 *) (arg0 + 0x960), *(f32 *) (arg0 + 0x950), (f32 *) (arg0 + 0x958), 4.0f, 6.0f,
                           *(f32 *) (arg0 + 0x7B4));
         }
         probe.type = 0x2D;
@@ -496,7 +496,7 @@ void func_1512C068(u8 *arg0) {
     }
     func_1512C150(arg0);
 }
-f32 func_15048A70(f32, f32);                        /* extern */
+f32 angleDeltaDegrees(f32, f32);                        /* extern */
 extern f32 D_800A3694;
 extern f32 D_800A3698;
 
@@ -515,7 +515,7 @@ void func_1512C150(void *arg0) {
         *(s32 *)((u8 *)arg0 + 0x240) = (s32) (*(s32 *)((u8 *)arg0 + 0x240) & ~2);
         return;
     }
-    temp_fv0 = func_15048A70(*(f32 *)((u8 *)arg0 + 0x384),
+    temp_fv0 = angleDeltaDegrees(*(f32 *)((u8 *)arg0 + 0x384),
                             *(f32 *)((u8 *)arg0 + 0x37C));
     *(f32 *)((u8 *)arg0 + 0x384) =
         (temp_fv0 * *(f32 *)((u8 *)arg0 + 0x5CC)) +
@@ -544,9 +544,9 @@ typedef struct GameC20CActor {
     u8 pending;
 } GameC20CActor;
 
-void func_15048758(f32 *);
-void func_15049148(void *, f32, void *);
-void func_150491EC(void *, void *, void *);
+void wrapDegreesInPlace(f32 *);
+void vec3Scale(void *, f32, void *);
+void vec3UnitDirection(void *, void *, void *);
 void func_1508EF80(f32 *, f32 *, f32, f32 *);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
@@ -580,11 +580,11 @@ void func_1512C20C(GameC20CActor *arg0) {
             arg0->anchor.value[1] = 0.0f;
             work.anchor = &arg0->anchor;
             work.destination = &arg0->current;
-            func_150491EC(work.anchor, &work.point, &work.direction);
+            vec3UnitDirection(work.anchor, &work.point, &work.direction);
             work.opposite = func_15048FC8(work.direction.value) - 180.0f;
-            func_15048758(&work.opposite);
-            func_150491EC(&work.previous, &work.point, &work.unused);
-            func_15049148(&work.direction, arg0->radius, &work.direction);
+            wrapDegreesInPlace(&work.opposite);
+            vec3UnitDirection(&work.previous, &work.point, &work.unused);
+            vec3Scale(&work.direction, arg0->radius, &work.direction);
             dx = arg0->anchor.value[0] + work.direction.value[0];
             work.point.value[1] = 0.0f;
             work.point.value[0] = dx;
@@ -592,11 +592,11 @@ void func_1512C20C(GameC20CActor *arg0) {
             dx = work.previous.value[0] - *(volatile f32 *)&work.point.value[0];
             dz = work.previous.value[2] - *(volatile f32 *)&work.point.value[2];
             work.distance = sqrtf(dx * dx + dz * dz);
-            func_15048F90(&work.point, &work.previous, &work.direction);
+            vec3Delta(&work.point, &work.previous, &work.direction);
             work.angle = func_15048FC8(work.direction.value);
-            func_15048758(&work.angle);
+            wrapDegreesInPlace(&work.angle);
             arg0->angle = work.angle;
-            dx = func_15048A70(work.opposite, work.angle);
+            dx = angleDeltaDegrees(work.opposite, work.angle);
             if (fabsf(dx) < 35.0f) {
                 if (dx <= 0.0f) dx = 5.0f;
                 else dx = -5.0f;

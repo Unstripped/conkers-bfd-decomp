@@ -68,7 +68,7 @@ void func_150B0CE0(s32 arg0, s32 arg1, u8 arg2) {
     func_15169850(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
 }
 void func_150B0A60(u8 *, u8 *, f32 *, f32 *, f32 *, s16 *);
-void func_1514373C(f32, f32, f32 *, f32 *);
+void sinCosScaled(f32, f32, f32 *, f32 *);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32,
                   f32, f32, s32, s32, s32, s32, s32, s32);
@@ -119,7 +119,7 @@ void func_150B0D20(u8 *arg0) {
             if (func_1515C0F8((struct Game1890A0State *)owner, &motion) == 0) {
                 motion = (u8 *)D_800A5480;
             }
-            func_1514373C(*(f32 *)(owner + 0x40) * 0.017453292f, 1.0f,
+            sinCosScaled(*(f32 *)(owner + 0x40) * 0.017453292f, 1.0f,
                           &forward[0], &forward[1]);
             side[0] = forward[1];
             side[1] = -forward[0];

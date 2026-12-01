@@ -47,19 +47,19 @@ void func_150EF860(void *arg0) {
     var_s1 = base;
     do {
         if (var_s1[7] != 0) {
-            func_1516979C(var_s1[7]);
+            effectNodeDestroyFree(var_s1[7]);
         }
         var_s0 += 4;
         var_s1 = (void **)((u8 *)var_s1 + 4);
     } while (var_s0 != 8);
     if (base[9] != 0) {
-        func_1516979C(base[9]);
+        effectNodeDestroyFree(base[9]);
     }
     if (base[10] != 0) {
-        func_1516979C(base[10]);
+        effectNodeDestroyFree(base[10]);
     }
     if (base[11] != 0) {
-        func_1516979C(base[11]);
+        effectNodeDestroyFree(base[11]);
     }
     func_1513CAA0(arg0);
 }

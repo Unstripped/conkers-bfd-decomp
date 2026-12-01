@@ -37,7 +37,7 @@ typedef struct GameE35C0Descriptor {
 } GameE35C0Descriptor;
 
 f32 randomUnitFloat(void);
-void func_1514373C(f32, f32, f32 *, f32 *);
+void sinCosScaled(f32, f32, f32 *, f32 *);
 void *func_15106F98(void *, void *, s32, void *, f32, u8, u8, s32);
 extern f32 frameDelta;
 
@@ -85,11 +85,11 @@ void func_150B6110(GameE35C0Object *arg0) {
             do {
                 random = randomU32();
                 angle = random;
-                func_1514373C((f32)(random & 0xFF), (f32)owner->radius, &first.x, &first.z);
+                sinCosScaled((f32)(random & 0xFF), (f32)owner->radius, &first.x, &first.z);
                 first.x += (f32)owner->x;
                 first.z += (f32)owner->z;
                 angle += randomU32() % 129U + 0x40;
-                func_1514373C((f32)(u32)angle, (f32)owner->radius, &second.x, &second.z);
+                sinCosScaled((f32)(u32)angle, (f32)owner->radius, &second.x, &second.z);
                 second.x += (f32)owner->x;
                 second.z += (f32)owner->z;
                 func_15106F98(&first, &second, 4, &descriptor, 0.43500003f, 1, arg0->flags0C, arg0->flags01);

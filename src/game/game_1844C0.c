@@ -101,7 +101,7 @@ typedef struct Game1844C0Orient {
     f32 scaleB;
 } Game1844C0Orient;
 
-/* The effect node: 0x158 bytes reserved by func_15157010 (extraSize on top of 0x120). */
+/* The effect node: 0x158 bytes reserved by effectModelSpawn (extraSize on top of 0x120). */
 typedef struct Game1844C0Effect {
     /* 0x000 */ u8 header[0x10];
     /* 0x010 */ Game1844C0Payload payload;
@@ -121,7 +121,7 @@ typedef struct Game1844C0Effect {
     } ext;
 } Game1844C0Effect;
 
-s32 func_15157010(s32 payload, s32 animation, f32 animationSpeed, s32 viewMode, s32 arg4, s32 extraSize, u8 arg6, s32 arg7) {
+s32 effectModelSpawn(s32 payload, s32 animation, f32 animationSpeed, s32 viewMode, s32 arg4, s32 extraSize, u8 arg6, s32 arg7) {
     s32 type;
     s32 i;
     s32 flags;
@@ -162,7 +162,7 @@ s32 func_15157010(s32 payload, s32 animation, f32 animationSpeed, s32 viewMode, 
 }
 void func_100043B4(void *, s32);
 
-void func_151571C4(Game1844C0Effect *effect) {
+void effectReleaseViewBuffers(Game1844C0Effect *effect) {
     s32 i;
 
     for (i = 0; i <= maxPlayerIndex; i++) {
@@ -174,17 +174,17 @@ void func_151571C4(Game1844C0Effect *effect) {
         func_100043B4((void *)(s32)effect->attachment.shared, 4);
     }
 }
-extern void func_1518CA04(s32 arg0);
+extern void displayListRelease(s32 arg0);
 
-void func_15157248(Game1844C0Effect *effect) {
-    func_151571C4(effect);
-    func_1518CA04(effect->payload.handle);
+void effectModelDestroy(Game1844C0Effect *effect) {
+    effectReleaseViewBuffers(effect);
+    displayListRelease(effect->payload.handle);
     func_1503F7B8(effect->actor);
     func_15169804(effect);
 }
-void func_1515728C(Game1844C0Effect *effect) {
-    func_151571C4(effect);
-    func_1518CA04(effect->payload.handle);
+void effectModelDestroyFree(Game1844C0Effect *effect) {
+    effectReleaseViewBuffers(effect);
+    displayListRelease(effect->payload.handle);
     func_1503F7B8(effect->actor);
     func_15169824(effect);
 }
@@ -262,7 +262,7 @@ void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, 
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, void *, u8, s32, u8, s16, void *, u8, s32);
 
-Gfx *func_15157420(Gfx *gdl, Game1844C0Effect *effect, s16 view) {
+Gfx *effectModelRender(Gfx *gdl, Game1844C0Effect *effect, s16 view) {
     s32 attached;
     u8 sync;
     s16 red0;
@@ -340,7 +340,7 @@ s32 func_15157898(s32 payload, s32 motion, s32 animation, f32 animationSpeed, s3
                   s32 arg5, s32 extraSize, u8 arg7, s32 arg8) {
     s32 effect;
 
-    effect = func_15157010(payload, animation, animationSpeed, viewMode, arg5, extraSize + 0x38,
+    effect = effectModelSpawn(payload, animation, animationSpeed, viewMode, arg5, extraSize + 0x38,
                            arg7, arg8);
     if (effect == 0) {
         return 0;

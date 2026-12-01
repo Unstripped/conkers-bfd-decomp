@@ -28,7 +28,7 @@ s32 func_151D87E0(u8 playerMask) {
 s32 func_15181CC8(s32);
 s32 screenFadeAlpha(s32);
 void *func_10022EC0(void *, const void *, u32);
-void func_1501C010(u8, u8);
+void rumbleRequestLevel(u8, u8);
 extern s32 maxPlayerIndex;
 extern u8 gamePaused;
 extern u8 pauseRequested;
@@ -95,13 +95,13 @@ void *func_151D8868(Game205C90Descriptor *descriptor, s32 extraSize, u8 arg2, s3
     func_10022EC0(&node->descriptor, descriptor, sizeof(Game205C90Descriptor));
     for (i = 0; i < 4; i++) {
         if (node->descriptor.playerMask & (1 << i)) {
-            func_1501C010(i, descriptor->level);
+            rumbleRequestLevel(i, descriptor->level);
         }
     }
     node->appliedLevel = descriptor->level;
     return node;
 }
-void func_1501C17C(u8);
+void rumbleStop(u8);
 extern void (*D_8008FCC0[])(void *);
 extern s32 frameTicks;
 
@@ -125,8 +125,8 @@ void func_151D8A24(void *node) {
     if (*(u8 *)((u8 *)node + 0x12) != *(u8 *)((u8 *)node + 0x16)) {
         for (i = 0; i < 4; i++) {
             if (*(u8 *)((u8 *)node + 0x13) & (1 << i)) {
-                func_1501C17C(i);
-                func_1501C010(i, *(u8 *)((u8 *)node + 0x12));
+                rumbleStop(i);
+                rumbleRequestLevel(i, *(u8 *)((u8 *)node + 0x12));
             }
         }
         *(u8 *)((u8 *)node + 0x16) = *(u8 *)((u8 *)node + 0x12);
@@ -141,7 +141,7 @@ void func_151D8B24(Game205C90Node *node) {
 
     for (i = 0; i < 4; i++) {
         if (node->descriptor.playerMask & (1 << i)) {
-            func_1501C17C(i);
+            rumbleStop(i);
         }
     }
 }

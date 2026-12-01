@@ -13,11 +13,11 @@ void func_151102CC(void *, f32, f32, f32);
 #ifndef PROTO_SKIP_func_15110360
 void func_15110360(s32, void *, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_151103C8
-struct Game13D350Command *func_151103C8(struct Game13D350Command *, s32, s32, s32);
+#ifndef PROTO_SKIP_viewClearAndDividers
+struct Game13D350Command *viewClearAndDividers(struct Game13D350Command *, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15110544
-struct Game13D350Command *func_15110544(struct Game13D350Command *, s32, s32, s32, s32, s32, s32, u8);
+#ifndef PROTO_SKIP_screenFillRect
+struct Game13D350Command *screenFillRect(struct Game13D350Command *, s32, s32, s32, s32, s32, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_15110600
 s32 func_15110600(s32, s32, s32, s32);

@@ -1134,7 +1134,7 @@ void func_151D57F8(void *actor, s32 arg1) {
                           length * 1.01f, 0, 0, 0, -1, 0, 0);
         }
     }
-    func_150636A4(actor);
+    recordAttackerOnHitActor(actor);
 }
 
 /* Call context: actorGetFacingBasis: unique active project prototype */

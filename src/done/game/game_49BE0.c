@@ -5,7 +5,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_directly_called_families.md
  */
 
-void func_1501C53C(void);
+void rumbleStopAll(void);
 void func_15016680(void);
 extern s16 D_800D2132;
 extern s32 D_800BEA00;
@@ -17,7 +17,7 @@ extern u8 levelChangeState;
 extern u8 multiplayerActive;
 
 void func_1501C730(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_1501C53C();
+    rumbleStopAll();
     D_800D2132 = 0;
 
     switch (arg0) {

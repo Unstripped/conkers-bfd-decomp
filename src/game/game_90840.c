@@ -132,10 +132,10 @@ void func_15063628(struct127 *actor, f32 maxDist) {
     func_15081690(actor, player->rayStart.x, player->rayStart.y, player->rayStart.z,
                   player->rayDirection.x, player->rayDirection.y, player->rayDirection.z,
                   &player->hit, maxDist, 0, 0, 0, -1, 0, 0);
-    func_150636A4(actor);
+    recordAttackerOnHitActor(actor);
 }
 
-void func_150636A4(struct127 *actor) {
+void recordAttackerOnHitActor(struct127 *actor) {
     struct127 *hitActor;
     Game90840Player *target;
 
@@ -307,7 +307,7 @@ s32 func_15063A38(struct127 *actor, s32 arg1, s32 arg2) {
     }
     return 0;
 }
-void *func_1503195C(void *, s32, s32);
+void *coreNodeFind(void *, s32, s32);
 void func_1506AC8C(void *, s32, void *);
 void matrixTransformOffset(f32 *, f32 *, s32);
 
@@ -327,7 +327,7 @@ void func_15063B64(struct127 *actor) {
     } else {
         animation = 0x2C;
     }
-    if (func_1503195C(actor, animation, 0) != 0) {
+    if (coreNodeFind(actor, animation, 0) != 0) {
         if (actor->matrices != 0) {
             matrixTransformOffset(0, packet.position, (s32)actor->matrices + 0x100);
         } else {
@@ -346,7 +346,7 @@ void func_15063B64(struct127 *actor) {
         actor->playerData->unk11A = 0;
     }
 }
-struct127 *func_15063C60(struct127 *parent, s32 id) {
+struct127 *findLinkedActorById(struct127 *parent, s32 id) {
     s32 index;
 
     for (index = 0; index < 25; index++) {

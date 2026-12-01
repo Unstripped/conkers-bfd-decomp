@@ -28,9 +28,9 @@ typedef struct Game13D350ViewAngles {
 typedef struct Game13D350Command *(*Game13D350ViewDraw)(struct Game13D350Command *, f32, f32, f32, f32, f32, f32, s32);
 
 struct Game13D350Command *func_151106A8(struct Game13D350Command *);
-struct Game13D350Command *func_15110544(struct Game13D350Command *, s32, s32, s32, s32, s32, s32, u8);
+struct Game13D350Command *screenFillRect(struct Game13D350Command *, s32, s32, s32, s32, s32, s32, u8);
 s32 func_151108C4(f32, f32, f32, f32, f32);
-void *func_1501A490(void *, s16, s32, s32, s32, s32);
+void *viewScissorEmit(void *, s16, s32, s32, s32, s32);
 extern u8 viewPrimColor;
 extern u8 D_800D9B69;
 extern u8 D_800D9B6A;
@@ -107,7 +107,7 @@ Game13D350ViewWord *func_1510FEA0(Game13D350ViewWord *arg0, s32 arg1) {
     arg0 = (Game13D350ViewWord *)func_151106A8((struct Game13D350Command *)arg0);
     { Game13D350ViewWord *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
     if (D_800BE635 != 0) {
-        arg0 = (Game13D350ViewWord *)func_15110544((struct Game13D350Command *)arg0, 0, 0, framebufferWidth, framebufferHeight, 0, 0, 0);
+        arg0 = (Game13D350ViewWord *)screenFillRect((struct Game13D350Command *)arg0, 0, 0, framebufferWidth, framebufferHeight, 0, 0, 0);
     }
     if (D_800C35EA == 1 && D_800C3681 != 0) {
         return arg0;
@@ -138,7 +138,7 @@ Game13D350ViewWord *func_1510FEA0(Game13D350ViewWord *arg0, s32 arg1) {
     z = *(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x300);
     if (D_800C3682 != 0) {
         record = (u8 *)renderViews + renderPlayerIndex * 0x180;
-        return (Game13D350ViewWord *)func_15110544((struct Game13D350Command *)arg0,
+        return (Game13D350ViewWord *)screenFillRect((struct Game13D350Command *)arg0,
                                                    (s32)*(f32 *)(record + 0x2C), (s32)*(f32 *)(record + 0x24),
                                                    (s32)(*(f32 *)(record + 0x30) - 1.0f),
                                                    (s32)*(f32 *)(record + 0x28), 0x16, 0x1C, 0x1B);
@@ -147,7 +147,7 @@ Game13D350ViewWord *func_1510FEA0(Game13D350ViewWord *arg0, s32 arg1) {
     if (visible != 0) {
         arg0 = (Game13D350ViewWord *)D_800891D8[((u8 *)levelSettings)[8]]((struct Game13D350Command *)arg0, x, y, z, pitch, yaw, roll, visible);
     }
-    arg0 = func_1501A490(arg0, D_80082FA6, 0, 0, 0, 0);
+    arg0 = viewScissorEmit(arg0, D_80082FA6, 0, 0, 0, 0);
     { Game13D350ViewWord *command = arg0++; command->w0 = 0xD9FFFFFF; command->w1 = 0x400; }
     return arg0;
 }
@@ -174,21 +174,20 @@ void func_15110360(s32 arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4) {
     func_151102CC(arg1, arg2, arg3, arg4);
     func_150A7A48(arg1, renderViews[arg0].payload, arg1);
 }
-void *func_1501A490(void *, s16, s32, s32, s32, s32);
 void *func_1501A6CC(void *, s32, s32, s32, s32);
 typedef struct Game13D350Command {
     u32 w0;
     u32 w1;
 } Game13D350Command;
 
-Game13D350Command *func_15110544(Game13D350Command *, s32, s32, s32, s32, s32, s32, u8);
+Game13D350Command *screenFillRect(Game13D350Command *, s32, s32, s32, s32, s32, s32, u8);
 extern s32 maxPlayerIndex;
 extern u8 viewClearColor[];
 
-Game13D350Command *func_151103C8(Game13D350Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
+Game13D350Command *viewClearAndDividers(Game13D350Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Game13D350Record *record = (Game13D350Record *)((u8 *)renderViews + renderPlayerIndex * 0x180);
 
-    arg0 = func_15110544(arg0,
+    arg0 = screenFillRect(arg0,
                          (s32)*(f32 *)((u8 *)record + 0x2C),
                          (s32)*(f32 *)((u8 *)record + 0x24),
                          (s32)(*(f32 *)((u8 *)record + 0x30) - 1.0f),
@@ -196,7 +195,7 @@ Game13D350Command *func_151103C8(Game13D350Command *arg0, s32 arg1, s32 arg2, s3
                          viewClearColor[0], viewClearColor[1], viewClearColor[2]);
     if (maxPlayerIndex != 0 && renderPlayerIndex == 0) {
         { Game13D350Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-        arg0 = func_1501A490(arg0, 0xFF, 0, 0, 0, 0);
+        arg0 = viewScissorEmit(arg0, 0xFF, 0, 0, 0, 0);
         { Game13D350Command *command = arg0++; command->w0 = 0xF7000000; command->w1 = 0x10001; }
         arg0 = func_1501A6CC(arg0, 0, (framebufferHeight >> 1) - 6, framebufferWidth, (framebufferHeight >> 1) + 6);
         if (maxPlayerIndex != 1) {
@@ -210,7 +209,7 @@ void *func_1501A680(void *);
 void *func_1501A6CC(void *, s32, s32, s32, s32);
 
 #define GPACK_RGBA5551(r, g, b, a) ((((r) << 8) & 0xF800) | (((g) << 3) & 0x7C0) | (((b) >> 2) & 0x3E) | ((a) & 0x1))
-Game13D350Command *func_15110544(Game13D350Command *arg0, s32 arg1, s32 arg2, s32 arg3,
+Game13D350Command *screenFillRect(Game13D350Command *arg0, s32 arg1, s32 arg2, s32 arg3,
                                  s32 arg4, s32 arg5, s32 arg6, u8 arg7) {
     { Game13D350Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
     { Game13D350Command *command = arg0++; command->w0 = 0xEF302C0F; command->w1 = 4; }
@@ -227,13 +226,13 @@ s32 func_15110600(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         ((currentLevel == 0x31) &&
          (*(u8 *)((u8 *)*(void **)((u8 *)cameras + 0x3D4) + 0x78) == 3))) {
         temp_v0 = viewClearColor;
-        arg0 = (s32)func_15110544((void *)arg0, 2, 0, framebufferWidth - 2,
+        arg0 = (s32)screenFillRect((void *)arg0, 2, 0, framebufferWidth - 2,
                                    framebufferHeight, temp_v0[0], temp_v0[1], temp_v0[2]);
     }
     return arg0;
 }
-/* Call context: func_1501A490: unique active project prototype */
-void * func_1501A490(void *, s16, s32, s32, s32, s32);
+/* Call context: viewScissorEmit: unique active project prototype */
+void * viewScissorEmit(void *, s16, s32, s32, s32, s32);
 void *func_1501A680(void *);                        /* extern */
 void *func_1501A6CC(void *, s32, s32, s32, s32);    /* extern */
 extern s32 D_800BE9C4;
@@ -247,13 +246,13 @@ Game13D350Command *func_151106A8(Game13D350Command *arg0) {
         { Game13D350Command *command = arg0++; command->w0 = 0xFCFFFFFF; command->w1 = 0xFFFE793C; }
         { Game13D350Command *command = arg0++; command->w0 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(framebufferWidth - 1, 0, 12); command->w1 = D_800BE9C4; }
         { Game13D350Command *command = arg0++; command->w0 = 0xF7000000; command->w1 = 0xFFFCFFFC; }
-        arg0 = func_1501A490(arg0, 0xFF, 0, 0, 0, 0);
+        arg0 = viewScissorEmit(arg0, 0xFF, 0, 0, 0, 0);
         { Game13D350Command *command = arg0++; command->w0 = _SHIFTL(0xF6, 24, 8) | _SHIFTL(framebufferWidth - 2, 14, 10) | _SHIFTL(framebufferHeight, 2, 10); command->w1 = _SHIFTL(2, 14, 10) | _SHIFTL(0, 2, 10); }
         { Game13D350Command *command = arg0++; command->w0 = _SHIFTL(0xE7, 24, 8); command->w1 = 0; }
         arg0 = func_1501A680(arg0);
         if (maxPlayerIndex != 0) {
             { Game13D350Command *command = arg0++; command->w0 = _SHIFTL(0xE7, 24, 8); command->w1 = 0; }
-            arg0 = func_1501A490(arg0, 0xFF, 0, 0, 0, 0);
+            arg0 = viewScissorEmit(arg0, 0xFF, 0, 0, 0, 0);
             { Game13D350Command *command = arg0++; command->w0 = 0xF7000000; command->w1 = 0x10001; }
             arg0 = func_1501A6CC(arg0, 0, (framebufferHeight >> 1) - 6, framebufferWidth, (framebufferHeight >> 1) + 6);
             if (maxPlayerIndex != 1) {
@@ -313,8 +312,8 @@ s32 func_151108C4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
         break;
     case 11:
         flag = 0;
-        if (func_150A29C8(0, 0x18) == 1) {
-            if (func_150A29C8(0, 0x2E) == 0) {
+        if (scenePointActorOutside(0, 0x18) == 1) {
+            if (scenePointActorOutside(0, 0x2E) == 0) {
                 if (0.0f < arg3) {
                     result = 0;
                 } else {

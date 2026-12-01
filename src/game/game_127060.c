@@ -784,7 +784,7 @@ typedef struct {
 
 typedef struct { s16 values[8]; } Game127060Kinds;
 extern Game127060Kinds D_800A1D20;
-s32 func_15157010(s32, s32, f32, s32, s32, s32, s32, s32);
+s32 effectModelSpawn(s32, s32, f32, s32, s32, s32, s32, s32);
 
 void func_150FAE18(s16 arg0, u8 arg1, s32 arg2) {
     s16 id[1];
@@ -826,7 +826,7 @@ void func_150FAE18(s16 arg0, u8 arg1, s32 arg2) {
         model.position = D_800A5480;
         model.field54 = 10;
         model.field56 = 25;
-        object = (u8 *)func_15157010((s32)&model, 0, 1, 0, 0, 2, arg1, arg2);
+        object = (u8 *)effectModelSpawn((s32)&model, 0, 1, 0, 0, 2, arg1, arg2);
         if (object != 0) {
             func_10022EC0(object + 0x120, id, 2);
         }

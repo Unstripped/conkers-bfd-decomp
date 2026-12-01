@@ -934,7 +934,7 @@ void func_151436B4(f32 yaw, f32 pitch, f32 radius, f32 *out) {
 f32 func_15047C00(f32);                             /* extern */
 f32 func_15047D60(f32);                             /* extern */
 
-void func_1514373C(f32 angle, f32 radius, f32 *outSine, f32 *outCosine) {
+void sinCosScaled(f32 angle, f32 radius, f32 *outSine, f32 *outCosine) {
     f32 cosine;
     f32 sine;
 
@@ -1203,7 +1203,7 @@ typedef struct Game143E94Packet {
     s8 negative;
 } Game143E94Packet;
 
-s32 func_150A29C8(s32, s32);
+s32 scenePointActorOutside(s32, s32);
 void func_1512D748(void *, s32, s32);
 void *func_151D8868(Game143E94Packet *, s32, u8, s32);
 
@@ -1230,7 +1230,7 @@ u8 func_15143E94(s32 cameraMode, s32 flagId) {
             index = 0;
             effect_found = 0;
             while (!effect_found && index < limit) {
-                if (func_150A29C8(index, flagId) == 0) {
+                if (scenePointActorOutside(index, flagId) == 0) {
                     effect_found = 1;
                 } else {
                     index++;
@@ -2340,7 +2340,7 @@ u8 func_151464B8(s16 *shape) {
     bits = shape[1] & mask;
     return (bits == 0) & 0xFF;
 }
-extern void func_15169040(s32 arg0, u8 arg1);
+extern void effectBroadcastAll(s32 arg0, u8 arg1);
 
 void func_15146508(void *actorA, void *actorB) {
     struct {
@@ -2354,7 +2354,7 @@ void func_15146508(void *actorA, void *actorB) {
     packet.field4 = actorB;
     packet.field8 = *(u8 *)((u8 *) actorA + 0x3B);
     packet.field9 = *(u8 *)((u8 *) actorB + 0x3B);
-    func_15169040((s32) &packet, 0x2D);
+    effectBroadcastAll((s32) &packet, 0x2D);
 }
 typedef struct Game16EE20TransformNode {
     u8 pad0[2];
@@ -2369,7 +2369,7 @@ typedef struct Game16EE20TransformNode {
 } Game16EE20TransformNode;
 
 s32 func_15031070(void *, void *, s32 *, s32 *);
-void *func_1503195C(void *, s32, s32);
+void *coreNodeFind(void *, s32, s32);
 void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 
 s32 func_1514654C(u8 *actor, Game16EE20TransformNode *node, s32 index,
@@ -2393,7 +2393,7 @@ s32 func_1514654C(u8 *actor, Game16EE20TransformNode *node, s32 index,
     } else if (node->child) {
         u8 *model;
 
-        model = func_1503195C(actor, node->child, 0);
+        model = coreNodeFind(actor, node->child, 0);
         if (model == 0) {
             return 0;
         }

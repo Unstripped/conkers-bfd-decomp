@@ -32,7 +32,7 @@ typedef struct {
     s16 unk12;
 } Game32490Out;
 
-s32 func_15004FE0(s32 arg0) {
+s32 proximitySpheresLoad(s32 arg0) {
     Game32490In *source;
     s32 count;
     s32 i;

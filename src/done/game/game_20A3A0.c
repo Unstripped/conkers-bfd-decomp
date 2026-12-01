@@ -8,7 +8,7 @@
 u64 func_10026968(u64, u64);
 u64 func_10026868(u64, u64);
 s32 func_10024A40(void *, u64, u64, void *, void *);
-s32 func_151DCFD8(s32);
+s32 eepromWriteStep(s32);
 extern u64 D_8002BD10;
 extern u8 D_80042A58;
 extern u8 D_80042A78;
@@ -18,12 +18,12 @@ extern u8 eepromWriteNextBlock;
 extern s32 eepromWriteSource;
 extern s32 eepromWriteRemaining;
 
-s32 func_151DCEF0(s32 arg0, u8 arg1, s32 arg2, s32 arg3) {
+s32 eepromWriteStart(s32 arg0, u8 arg1, s32 arg2, s32 arg3) {
     u64 value;
 
-    if (func_151DCFD8(1) != 0) {
+    if (eepromWriteStep(1) != 0) {
         do {
-        } while (func_151DCFD8(1) != 0);
+        } while (eepromWriteStep(1) != 0);
     }
     eepromWriteQueue = arg0;
     eepromWriteNextBlock = arg1;
@@ -34,9 +34,9 @@ s32 func_151DCEF0(s32 arg0, u8 arg1, s32 arg2, s32 arg3) {
     return func_10024A40(&D_80042A58, value, 0ULL, &D_80042A78, &D_80042A90);
 }
 s32 func_10023440(u8 *, s32, s32);
-s32 func_151DD4E0(u8 *, u8, u8 *);
+s32 eepromWriteBlock(u8 *, u8, u8 *);
 
-s32 func_151DCFD8(s32 arg0) {
+s32 eepromWriteStep(s32 arg0) {
     u64 value;
 
     if (eepromWriteQueue == 0) {
@@ -48,7 +48,7 @@ s32 func_151DCFD8(s32 arg0) {
             eepromWriteRemaining = 0;
             return 0;
         }
-        if (func_151DD4E0((u8 *)eepromWriteQueue, eepromWriteNextBlock, (u8 *)eepromWriteSource) != 0) {
+        if (eepromWriteBlock((u8 *)eepromWriteQueue, eepromWriteNextBlock, (u8 *)eepromWriteSource) != 0) {
             eepromWriteQueue = 0;
             eepromWriteRemaining = 0;
             return 0;

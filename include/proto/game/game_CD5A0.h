@@ -2,19 +2,19 @@
 #ifndef PROTO_GAME_GAME_CD5A0_H
 #define PROTO_GAME_GAME_CD5A0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_150A00F0
-void func_150A00F0(void);
+#ifndef PROTO_SKIP_frameAnimationsClear
+void frameAnimationsClear(void);
 #endif
-#ifndef PROTO_SKIP_func_150A019C
-void func_150A019C(void);
+#ifndef PROTO_SKIP_frameAnimationsUpdate
+void frameAnimationsUpdate(void);
 #endif
-#ifndef PROTO_SKIP_func_150A0264
-s32 func_150A0264(s32, s32 *);
+#ifndef PROTO_SKIP_frameAnimationStart
+s32 frameAnimationStart(s32, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_150A02D0
-s32 func_150A02D0(s32, s32, s32 *);
+#ifndef PROTO_SKIP_frameAnimationCommand
+s32 frameAnimationCommand(s32, s32, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_150A0374
-s32 func_150A0374(s32, s32, s32);
+#ifndef PROTO_SKIP_frameAnimationQuery
+s32 frameAnimationQuery(s32, s32, s32);
 #endif
 #endif

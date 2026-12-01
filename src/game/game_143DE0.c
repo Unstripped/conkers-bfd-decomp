@@ -279,7 +279,7 @@ typedef struct Game143DE0Motion {
 
 extern Game143DE0Sound D_80089260[];
 extern f32 D_800A2FD8;
-f32 func_15048A70(f32, f32);
+f32 angleDeltaDegrees(f32, f32);
 void func_15114D24(s32, s32, s32, s16, s32, s32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
@@ -303,7 +303,7 @@ f32 func_151172D8(Game143DE0Motion *arg0, f32 angle) {
             }
         }
         angle += velocity * (f32)frameTicks;
-        delta = func_15048A70(angle, target);
+        delta = angleDeltaDegrees(angle, target);
         magnitude = fabsf(delta);
         if (delta > 0.0f) {
             velocity += magnitude * acceleration;

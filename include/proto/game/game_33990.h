@@ -2,50 +2,50 @@
 #ifndef PROTO_GAME_GAME_33990_H
 #define PROTO_GAME_GAME_33990_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_150064E0
-void func_150064E0(void);
+#ifndef PROTO_SKIP_gameDataClear
+void gameDataClear(void);
 #endif
-#ifndef PROTO_SKIP_func_15006BEC
-void func_15006BEC(s32);
+#ifndef PROTO_SKIP_saveGameWrite
+void saveGameWrite(s32);
 #endif
-#ifndef PROTO_SKIP_func_15007168
-void func_15007168(void);
+#ifndef PROTO_SKIP_saveRecordsReset
+void saveRecordsReset(void);
 #endif
-#ifndef PROTO_SKIP_func_1500727C
-void func_1500727C(void);
+#ifndef PROTO_SKIP_saveRecordsRead
+void saveRecordsRead(void);
 #endif
-#ifndef PROTO_SKIP_func_15007360
-void func_15007360(void);
+#ifndef PROTO_SKIP_saveRecordsWrite
+void saveRecordsWrite(void);
 #endif
-#ifndef PROTO_SKIP_func_15007440
-void func_15007440(void);
+#ifndef PROTO_SKIP_saveOptionsRead
+void saveOptionsRead(void);
 #endif
-#ifndef PROTO_SKIP_func_15007558
-void func_15007558(void);
+#ifndef PROTO_SKIP_saveOptionsWrite
+void saveOptionsWrite(void);
 #endif
 #ifndef PROTO_SKIP_func_15007644
 void func_15007644(void);
 #endif
-#ifndef PROTO_SKIP_func_1500764C
-void func_1500764C(void);
+#ifndef PROTO_SKIP_saveRequestLoadOptions
+void saveRequestLoadOptions(void);
 #endif
-#ifndef PROTO_SKIP_func_15007668
-void func_15007668(void);
+#ifndef PROTO_SKIP_saveRequestSaveOptions
+void saveRequestSaveOptions(void);
 #endif
-#ifndef PROTO_SKIP_func_15007684
-void func_15007684(void);
+#ifndef PROTO_SKIP_saveRequestLoadRecords
+void saveRequestLoadRecords(void);
 #endif
-#ifndef PROTO_SKIP_func_150076A0
-void func_150076A0(void);
+#ifndef PROTO_SKIP_saveRequestSaveRecords
+void saveRequestSaveRecords(void);
 #endif
-#ifndef PROTO_SKIP_func_150076BC
-void func_150076BC(s32);
+#ifndef PROTO_SKIP_saveRequestLoadGame
+void saveRequestLoadGame(s32);
 #endif
-#ifndef PROTO_SKIP_func_15007718
-void func_15007718(s32);
+#ifndef PROTO_SKIP_saveRequestSaveGame
+void saveRequestSaveGame(s32);
 #endif
-#ifndef PROTO_SKIP_func_15007750
-void func_15007750(s32);
+#ifndef PROTO_SKIP_saveRequestEraseGame
+void saveRequestEraseGame(s32);
 #endif
 #ifndef PROTO_SKIP_func_15007778
 void func_15007778(void);

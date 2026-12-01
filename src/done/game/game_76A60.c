@@ -5,7 +5,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_structural_families_continued.md
  */
 
-void func_150495B0(f32 *arg0, f32 arg1, f32 *arg2, f32 arg3, f32 arg4, f32 arg5) {
+void springApproach(f32 *arg0, f32 arg1, f32 *arg2, f32 arg3, f32 arg4, f32 arg5) {
     f32 value;
     f32 direction;
     f32 change;
@@ -35,19 +35,19 @@ void func_150495B0(f32 *arg0, f32 arg1, f32 *arg2, f32 arg3, f32 arg4, f32 arg5)
         *arg2 = 0;
     }
 }
-f32 func_15048A70(f32, f32);
-void func_15048758(f32 *);
+f32 angleDeltaDegrees(f32, f32);
+void wrapDegreesInPlace(f32 *);
 f32 fabsf(f32);
 
 #pragma intrinsic(fabsf)
-void func_15049688(f32 *arg0, f32 arg1, f32 *arg2, f32 arg3, f32 arg4, f32 arg5) {
+void springApproachAngle(f32 *arg0, f32 arg1, f32 *arg2, f32 arg3, f32 arg4, f32 arg5) {
     f32 value;
     f32 dist;
     f32 direction;
     f32 change;
     s32 close;
 
-    value = func_15048A70(*arg0, arg1);
+    value = angleDeltaDegrees(*arg0, arg1);
     dist = fabsf(value);
     close = dist < 10.0f;
     if (value < 0.0f) {
@@ -59,11 +59,11 @@ void func_15049688(f32 *arg0, f32 arg1, f32 *arg2, f32 arg3, f32 arg4, f32 arg5)
     change = value - *arg2;
     change *= arg4;
     *arg2 += change * arg5;
-    if (!close || (((func_15048A70(*arg0 + (*arg2 * arg5), arg1) < 0.0f) ? -1.0f : 1.0f) == direction)) {
+    if (!close || (((angleDeltaDegrees(*arg0 + (*arg2 * arg5), arg1) < 0.0f) ? -1.0f : 1.0f) == direction)) {
         *arg0 += *arg2 * arg5;
     } else {
         *arg0 = arg1;
         *arg2 = 0;
     }
-    func_15048758(arg0);
+    wrapDegreesInPlace(arg0);
 }

@@ -46,7 +46,7 @@ f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 f32 func_150484A0(f32, f32);
-f32 func_15048A70(f32, f32);
+f32 angleDeltaDegrees(f32, f32);
 void func_10010F30(s32, s32, s32, s32, s32);
 extern u8 actors;
 extern f32 D_800A2F50, D_800A2F54, D_800DBEC0;
@@ -87,7 +87,7 @@ void func_15112520(D2B3Head *head) {
         } else if (yaw >= 360.0f) {
             yaw -= 360.0f;
         }
-        delta = func_15048A70(lim->restYaw, yaw);
+        delta = angleDeltaDegrees(lim->restYaw, yaw);
         if (pitch > 180.0f) {
             pitch -= 360.0f;
         }
@@ -114,7 +114,7 @@ void func_15112520(D2B3Head *head) {
             pitch += 360.0f;
         }
     }
-    delta = func_15048A70(head->yaw, yaw);
+    delta = angleDeltaDegrees(head->yaw, yaw);
     absDelta = fabsf(delta);
     if (lim->maxStep < absDelta) {
         delta = (delta < 0.0f ? -1.0f : 1.0f) * lim->maxStep;
@@ -128,7 +128,7 @@ void func_15112520(D2B3Head *head) {
     } else if (head->yaw >= 360.0f) {
         head->yaw -= 360.0f;
     }
-    delta = func_15048A70(head->pitch, 360.0f - pitch);
+    delta = angleDeltaDegrees(head->pitch, 360.0f - pitch);
     head->pitch = head->pitch + delta * rate;
     if (D_80089234 == 0 && fabsf(delta) > 4.0f) {
         D_80089234 = -1;

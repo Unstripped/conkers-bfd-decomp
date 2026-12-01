@@ -17,7 +17,7 @@ typedef struct {
 
 extern Game1449A0Sound D_80089260[];
 extern s32 frameTicks;
-f32 func_15048A70(f32, f32);
+f32 angleDeltaDegrees(f32, f32);
 void func_15114D24(s32, s32, s32, s16, s32, s32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
@@ -40,9 +40,9 @@ f32 func_15117518(void *arg0, f32 current) {
         if (velocity == 0.0f && sound_index != 0 && D_80089260[sound_index].sound != 0) {
             func_15114D24((s32)arg0, D_80089260[sound_index].sound, 24000, 200, 2500, 0);
         }
-        before = func_15048A70(current, target);
+        before = angleDeltaDegrees(current, target);
         current += velocity * (f32)frameTicks;
-        after = func_15048A70(current, target);
+        after = angleDeltaDegrees(current, target);
         if ((after <= 0.0f && before > 0.0f) || (after >= 0.0f && before < 0.0f)) {
             current = target;
             velocity = -rebound * velocity;

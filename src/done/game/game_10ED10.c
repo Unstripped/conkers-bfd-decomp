@@ -12,7 +12,7 @@ typedef struct {
     f32 delta;
 } Game10ED10Actor;
 
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 s32 func_1509BE40(s32, ...);
 void func_1509BFB0(s32, ...);
 extern f32 D_80088990[], D_800889A0[], D_800889B0[];
@@ -32,7 +32,7 @@ void func_150E1860(Game10ED10Actor *arg0) {
         } else {
             D_800889A0[index] = 255.0f;
         }
-        func_150495B0(&D_80088990[index], D_800889A0[index], &D_800889B0[index], 4.0f, 6.0f, arg0->delta);
+        springApproach(&D_80088990[index], D_800889A0[index], &D_800889B0[index], 4.0f, 6.0f, arg0->delta);
         func_1509BFB0(1, D_800889D0[index], 0x12, (u32)D_80088990[index] & 0xFF);
     }
     if (active == 0) {

@@ -1757,7 +1757,7 @@ s32 func_1519897C(CharacterFlamethrowerActor *arg0) {
                     dz = position.z - z;
                     if (dx * dx + dy * dy + dz * dz < radius * radius + 900.0f) {
                         func_15183ACC(5);
-                        func_15168B10(node, 0x18);
+                        effectListMove(node, 0x18);
                         *(s8 *)((u8 *)node + 0xED) = 5;
                         *(s32 *)((u8 *)node + 0x94) = *(s32 *)(D_800DDE80 + 0x6C);
                         *(s16 *)((u8 *)node + 0x92) = 9;

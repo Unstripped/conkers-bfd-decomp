@@ -5,19 +5,19 @@
 #ifndef PROTO_SKIP_func_1501BB20
 void func_1501BB20(void);
 #endif
-#ifndef PROTO_SKIP_func_1501C010
-void func_1501C010(u8, u8);
+#ifndef PROTO_SKIP_rumbleRequestLevel
+void rumbleRequestLevel(u8, u8);
 #endif
-#ifndef PROTO_SKIP_func_1501C0F0
-void func_1501C0F0(u8, f32, f32);
+#ifndef PROTO_SKIP_rumbleRequest
+void rumbleRequest(u8, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_1501C17C
-void func_1501C17C(u8);
+#ifndef PROTO_SKIP_rumbleStop
+void rumbleStop(u8);
 #endif
-#ifndef PROTO_SKIP_func_1501C1B0
-void func_1501C1B0(void);
+#ifndef PROTO_SKIP_rumbleUpdate
+void rumbleUpdate(void);
 #endif
-#ifndef PROTO_SKIP_func_1501C53C
-void func_1501C53C(void);
+#ifndef PROTO_SKIP_rumbleStopAll
+void rumbleStopAll(void);
 #endif
 #endif

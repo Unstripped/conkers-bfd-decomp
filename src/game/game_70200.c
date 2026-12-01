@@ -37,11 +37,11 @@ extern s16 D_800CBD72;
 void func_15042ECC();
 
 /* hud_set_layout_flags: set raw flags for subsequently queued layout nodes. */
-void func_15042D78(u8 flagsRaw) {
+void hudLayoutSetFlags(u8 flagsRaw) {
     D_800CBD74 = flagsRaw;
 }
 /* hud_queue_layout_at: set position/flags and pass sixteen argument words to the parser. */
-void func_15042D94(s32 x, s32 y, u8 flagsRaw, s32 format, ...) {
+void hudLayoutQueueAt(s32 x, s32 y, u8 flagsRaw, s32 format, ...) {
     Game70200VaList args;
     s32 argumentWords[16];
     s32 argumentIndex;
@@ -58,7 +58,7 @@ void func_15042D94(s32 x, s32 y, u8 flagsRaw, s32 format, ...) {
 }
 
 /* hud_queue_layout_at_current_position: pass sixteen argument words to the parser. */
-void func_15042E3C(u8 *format, ...) {
+void hudLayoutQueue(u8 *format, ...) {
     Game70200VaList args;
     s32 argumentWords[16];
     s32 argumentIndex;

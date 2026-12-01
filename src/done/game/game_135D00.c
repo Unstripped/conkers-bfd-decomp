@@ -43,7 +43,7 @@ typedef struct {
 
 void *func_1513B5E0(s8 *, u8, s32, u8, s32);
 struct GameLightDescriptor;
-void *func_1516037C(struct GameLightDescriptor *, s32, s32, u8, s32);
+void *lightNodeCreate(struct GameLightDescriptor *, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 
 typedef struct Game135D00Object {
@@ -93,7 +93,7 @@ void func_15108850(s32 arg0) {
             light.intensity = 8;
             light.lifetime = 300;
             light.kind = 0x13;
-            lamp = func_1516037C((struct GameLightDescriptor *)&light.mode, arg0, 4, 0xFF, 1);
+            lamp = lightNodeCreate((struct GameLightDescriptor *)&light.mode, arg0, 4, 0xFF, 1);
             if (lamp != 0) {
                 func_10022EC0((u8 *)lamp + 0x18, &light.owner, 4);
             }

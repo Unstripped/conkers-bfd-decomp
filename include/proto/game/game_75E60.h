@@ -8,10 +8,10 @@ f32 func_150489B0(u8);
 #ifndef PROTO_SKIP_func_15048A40
 f32 func_15048A40(u8);
 #endif
-#ifndef PROTO_SKIP_func_15048A70
-f32 func_15048A70(f32, f32);
+#ifndef PROTO_SKIP_angleDeltaDegrees
+f32 angleDeltaDegrees(f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_15048AD0
-s32 func_15048AD0(s32, s32);
+#ifndef PROTO_SKIP_angleDeltaDegreesInt
+s32 angleDeltaDegreesInt(s32, s32);
 #endif
 #endif

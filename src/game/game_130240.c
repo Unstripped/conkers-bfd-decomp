@@ -12,7 +12,7 @@
  */
 
 void matrixTransformOffsets(s32 *, s32 *, s32, s32);
-void *func_1503195C(void *, s32, s32);
+void *coreNodeFind(void *, s32, s32);
 s32 func_1514654C(void *, s32, s32, void **, void **, s32);
 
 s32 func_15102D90(void *arg0) {
@@ -37,7 +37,7 @@ s32 func_15102D90(void *arg0) {
     targets[1] = link + 0x24;
     index = *(s16 *)(link + 0xC);
     if (index != -1) {
-        void *node = func_1503195C(owner, index, 0);
+        void *node = coreNodeFind(owner, index, 0);
 
         if (node == 0) {
             return 0;

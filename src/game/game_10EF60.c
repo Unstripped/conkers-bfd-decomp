@@ -100,7 +100,7 @@ void func_150E1AB0(volatile s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f3
         effect->mode = (s8)arg13;
         if (effect->mode != 0) {
             if (arg16 == 0) {
-                func_1516979C((u8 *)effect);
+                effectNodeDestroyFree((u8 *)effect);
                 return;
             }
             effect->fieldD2 = (s16)arg14;

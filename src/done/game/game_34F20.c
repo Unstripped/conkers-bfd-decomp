@@ -30,7 +30,7 @@ void func_15007A70(s16 arg0, s16 arg1, s16 arg2) {
     levelJustLoaded = 2;
     func_1503FB08();
     currentLevel = nextLevel = arg2;
-    func_15172C50(warpDestinationEntries);
+    warpsReset(warpDestinationEntries);
     func_15008230();
     func_15005270();
     func_15017300(arg0, arg1);
@@ -85,13 +85,13 @@ void func_15016670(void);
 void func_15016690(s32);
 void func_1501748C(s16);
 void func_15017578(s32);
-void func_15017640(void);
+void healthHudInit(void);
 void func_15017868(void);
 void func_1501A220(s32, s32);
 void func_1501B640(s32);
 void func_1501BB20(void);
-void func_1501C53C(void);
-void func_1501CC3C(void);
+void rumbleStopAll(void);
+void levelRomRangesLoad(void);
 void func_1502AAF0(void);
 void func_1502AAF8(s32);
 void func_15044370(void);
@@ -101,17 +101,17 @@ void func_15080200(void);
 void func_15085B70(void *);
 void func_1509BBA0(s32);
 s32 func_1509C2A4(void);
-void func_1509C3A0(void);
+void saveGameOnLevelChange(void);
 void func_1510B070(s32);
 void func_1511F980(void);
 void func_15125690(void *, s32);
-void func_151732E0(s32);
+void fogPresetsInit(s32);
 void func_15181E18(s32);
 void func_15187F90(void);
 void func_151BF340(s32, s32);
 void func_151D8DE8(void);
 void func_151E562C(void);
-s8 func_151E5FAC(void);
+s8 effectivePlayerCount(void);
 void func_100014C4(s32);
 void func_10003ACC(s32, s32, s32);
 void func_10004308(void);
@@ -129,7 +129,7 @@ void func_150169A0(s32);
 void func_15017930(s32);
 void func_15085710(s32, s32, s32);
 void func_150A11C4(void *);
-void func_151E81EC(void);
+void menuClearPreviewActors(void);
 extern s32 D_8003E384;
 extern s32 maxPlayerIndex;
 extern void *levelSettings;
@@ -243,7 +243,7 @@ void func_15007B3C(void) {
         func_15085710(0, 5, 3);
     }
     func_15002F40(currentLevel);
-    func_1501C53C();
+    rumbleStopAll();
     func_15015E80();
     func_150162B0();
     func_15017930(currentLevel);
@@ -259,7 +259,7 @@ void func_15007B3C(void) {
     func_15004F00();
     func_15004E80();
     func_15017868();
-    func_151732E0(currentLevel);
+    fogPresetsInit(currentLevel);
     func_1502AAF0();
     func_1502AAF8(currentLevel);
     func_150031EC(currentLevel);
@@ -293,7 +293,7 @@ void func_15007B3C(void) {
     func_150092DC();
     func_15000AD0(currentLevel);
     if (currentLevel == 0x1D) {
-        func_151E81EC();
+        menuClearPreviewActors();
     }
     func_1500E470(currentLevel);
     func_15009150(currentLevel);
@@ -330,15 +330,15 @@ void func_15007B3C(void) {
             enabled = 0;
         }
         if (enabled) {
-            count = func_151E5FAC();
+            count = effectivePlayerCount();
             for (j = 0; j < count; j++) {
                 func_15181E18(j);
             }
         }
         D_800E0B99 = 0;
     }
-    func_15017640();
-    func_1501CC3C();
+    healthHudInit();
+    levelRomRangesLoad();
     for (i = 0; i < 25; i++) {
         if ((actors[i].field_0 != 0) && (actors[i].field_127 != 0xFF)) {
             func_150A11C4(&actors[i]);
@@ -348,7 +348,7 @@ void func_15007B3C(void) {
         D_800D18A8 = 0;
         func_151BF340(0xFF, 1);
     }
-    func_1509C3A0();
+    saveGameOnLevelChange();
     nextLevel = currentLevel;
     func_151D8DE8();
 }

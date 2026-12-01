@@ -79,7 +79,7 @@ typedef struct Game368C4State {
     u8 *model;
 } Game368C4State;
 
-void *func_1503195C(void *, s32, s32);
+void *coreNodeFind(void *, s32, s32);
 void func_15036570(s32, void *, void *);
 s32 func_1515E544(s32, s32, u8, u8, void *);
 struct GameC2350Input;
@@ -106,7 +106,7 @@ Game63A20Command *func_150368C4(Game63A20Command *arg0, s32 arg1, s32 arg2) {
         GAME63A20_STATE(arg1)->model[0x75] != 0x13) {
         return arg0;
     }
-    effect = func_1503195C(GAME63A20_STATE(arg1), 8, 0);
+    effect = coreNodeFind(GAME63A20_STATE(arg1), 8, 0);
     if (effect == NULL) {
         return arg0;
     }

@@ -97,7 +97,7 @@ typedef struct Game1D2480View {
     u8 pad30[0x150];
 } Game1D2480View;
 
-Game1D2480Command *func_1501A490(Game1D2480Command *, s16, s32, s32, s32, s32);
+Game1D2480Command *viewScissorEmit(Game1D2480Command *, s16, s32, s32, s32, s32);
 Game1D2480Command *effectGfxSetOtherMode(Game1D2480Command *, s32, s32, u8 *);
 extern s32 D_8002AAE8[];
 extern s32 framebufferWidth;
@@ -117,7 +117,7 @@ void func_151A5170(Game1D2480Command *arg0, Game1D2480Effect *arg1, s32 arg2) {
     { Game1D2480Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
     { Game1D2480Command *command = arg0++; command->w0 = 0xFC119623; command->w1 = 0xFF2FFFFF; }
     { Game1D2480Command *command = arg0++; command->w0 = _SHIFTL(0xFA, 24, 8) | _SHIFTL(1, 8, 8) | _SHIFTL(0, 0, 8); command->w1 = _SHIFTL((u8)arg1->field_15, 24, 8) | _SHIFTL((u8)arg1->field_16, 16, 8) | _SHIFTL((u8)arg1->field_17, 8, 8) | _SHIFTL(0xFF, 0, 8); }
-    func_1501A490(arg0, arg2, 0, 0, 0, 3);
+    viewScissorEmit(arg0, arg2, 0, 0, 0, 3);
     sync = 0;
     arg0 = effectGfxSetOtherMode(arg0, 0xC00, 0x0F0A4004, &sync);
     width = renderViews[(u8)arg1->field_1A].width;

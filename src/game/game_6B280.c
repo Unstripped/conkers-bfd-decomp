@@ -5,7 +5,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_direct_call_singletons.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1503DDD0
+ * - proximitySphereRemove
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -25,7 +25,7 @@ typedef struct D6JGame6B280Entry {
     s16 unk12;
 } D6JGame6B280Entry;
 
-void func_1503DDD0(s32 arg0) {
+void proximitySphereRemove(s32 arg0) {
     if (arg0 >= 0 && (u32)arg0 < proximitySphereCount) {
         proximitySpheres[arg0].flags = 2;
         arg0 = proximitySphereCount - 1;

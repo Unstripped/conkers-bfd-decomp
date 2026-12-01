@@ -10,9 +10,9 @@
  */
 
 void func_100226F0(void *, s32);
-void func_1509BA04(s32);
+void flagNodesUnload(s32);
 void func_1509C120(void);
-void func_150A00F0(void);
+void frameAnimationsClear(void);
 extern f32 D_800968C0;
 extern f32 D_800D2DB0;
 extern s8 D_800D2E41;
@@ -34,9 +34,9 @@ void func_15017790(void) {
     D_800D2E44 = 0;
 }
 void func_150177F8(void) {
-    func_1509BA04(1);
+    flagNodesUnload(1);
     func_100226F0(flagNodeList, 0xC);
-    func_150A00F0();
+    frameAnimationsClear();
     D_800D2DB0 = D_800968C0;
     D_800D2E41 = 0xA;
     D_800D2E42 = 6;
@@ -49,7 +49,7 @@ typedef struct Game44C40Node {
 } Game44C40Node;
 
 void func_1509B4A0(s16, s32);
-Game44C40Node *func_1509B704(s16);
+Game44C40Node *flagNodeFind(s16);
 extern s32 currentLevel;
 extern u8 D_800D2F3C;
 extern s16 *D_800D2F40;
@@ -63,7 +63,7 @@ void func_15017868(void) {
     offset = 0;
     if ((s32) D_800D2F3C > 0) {
         do {
-            node = func_1509B704(*(s16 *) ((u8 *) D_800D2F40 + offset));
+            node = flagNodeFind(*(s16 *) ((u8 *) D_800D2F40 + offset));
             if ((node != 0) && (node->flags & 0x1000)) {
                 node->value = (s16) currentLevel;
             }
@@ -71,7 +71,7 @@ void func_15017868(void) {
             offset += 2;
         } while (index < (s32) D_800D2F3C);
     }
-    func_1509BA04(0);
+    flagNodesUnload(0);
     func_1509B4A0(*(s16 *) ((u8 *) &currentLevel + 2), 1);
 }
 typedef struct Game44C40Entry {

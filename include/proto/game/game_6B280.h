@@ -2,7 +2,7 @@
 #ifndef PROTO_GAME_GAME_6B280_H
 #define PROTO_GAME_GAME_6B280_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_1503DDD0
-void func_1503DDD0(s32);
+#ifndef PROTO_SKIP_proximitySphereRemove
+void proximitySphereRemove(s32);
 #endif
 #endif

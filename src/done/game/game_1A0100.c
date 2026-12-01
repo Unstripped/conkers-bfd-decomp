@@ -9,7 +9,7 @@
 extern s8 warpDestinationLevels[];
 extern u8 warpDestinationEntries[];
 
-void func_15172C50(s32 arg0) {
+void warpsReset(s32 arg0) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
@@ -19,7 +19,7 @@ void func_15172C50(s32 arg0) {
     warpDestinationEntries[0] = arg0;
 }
 
-void func_15172CA8(s32 arg0) {
+void warpComplete(s32 arg0) {
     s8 *temp_v0;
 
     temp_v0 = &warpDestinationLevels[arg0];
@@ -29,13 +29,13 @@ void func_15172CA8(s32 arg0) {
         screenFadeStart(0, 0, 0, 0x32, 0, arg0);
     }
 }
-void func_15085430(void *, s32, s32);
+void actorPlaceAtEntry(void *, s32, s32);
 extern u8 levelJustLoaded;
 
-void func_15172D28(void *arg0, s32 arg1) {
+void warpArriveActor(void *arg0, s32 arg1) {
     void *temp_v0;
 
-    func_15085430(arg0, arg1, 1);
+    actorPlaceAtEntry(arg0, arg1, 1);
     *(u16 *)((u8 *)arg0 + 0x2F8) &= 0xFFEF;
     if (levelJustLoaded == 0) {
         temp_v0 = *(void **)((u8 *)arg0 + 0x31C);
@@ -67,7 +67,7 @@ typedef struct Game1A0100Actor {
 
 extern Game1A0100Actor actors[];
 
-void func_15172D80(s32 arg0) {
+void warpUpdate(s32 arg0) {
     if (warpDestinationLevels[arg0] != -1) {
         if (actors[arg0].active == 0) {
             warpDestinationLevels[arg0] = -1;
@@ -78,12 +78,12 @@ void func_15172D80(s32 arg0) {
                 func_1501C730(1, warpDestinationLevels[arg0], 0, 0, 0);
                 return;
             }
-            func_15172CA8(arg0);
-            func_15172D28(&actors[arg0], warpDestinationEntries[arg0]);
+            warpComplete(arg0);
+            warpArriveActor(&actors[arg0], warpDestinationEntries[arg0]);
         }
     }
 }
-void func_15172E7C(Game1A0100Actor *arg0, s32 arg1, s32 arg2) {
+void warpStart(Game1A0100Actor *arg0, s32 arg1, s32 arg2) {
     s32 slot;
 
     slot = arg0->slot;
@@ -97,7 +97,7 @@ void func_15172E7C(Game1A0100Actor *arg0, s32 arg1, s32 arg2) {
                 warpDestinationEntries[slot] = arg2;
             }
         } else if (arg1 == currentLevel) {
-            func_15172D28(arg0, arg2);
+            warpArriveActor(arg0, arg2);
         }
     }
 }

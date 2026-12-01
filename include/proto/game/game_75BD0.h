@@ -2,10 +2,10 @@
 #ifndef PROTO_GAME_GAME_75BD0_H
 #define PROTO_GAME_GAME_75BD0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15048720
-f32 func_15048720(f32, f32, f32);
+#ifndef PROTO_SKIP_lerpAngleDegrees
+f32 lerpAngleDegrees(f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_15048758
-void func_15048758(f32 *);
+#ifndef PROTO_SKIP_wrapDegreesInPlace
+void wrapDegreesInPlace(f32 *);
 #endif
 #endif

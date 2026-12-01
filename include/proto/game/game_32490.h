@@ -2,7 +2,7 @@
 #ifndef PROTO_GAME_GAME_32490_H
 #define PROTO_GAME_GAME_32490_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15004FE0
-s32 func_15004FE0(s32);
+#ifndef PROTO_SKIP_proximitySpheresLoad
+s32 proximitySpheresLoad(s32);
 #endif
 #endif

@@ -48,8 +48,8 @@ void func_150839B8(struct GameAEB40Actor *, s32, struct GameAEB40Descriptor *);
 #ifndef PROTO_SKIP_func_15083AC8
 s32 func_15083AC8(struct GameAEB40Actor *, s32, s32, s32, s32, s32, s32, s32, f32);
 #endif
-#ifndef PROTO_SKIP_func_15083DA0
-s32 func_15083DA0(void);
+#ifndef PROTO_SKIP_findFreeDescriptorId
+s32 findFreeDescriptorId(void);
 #endif
 #ifndef PROTO_SKIP_findDescriptorIndexById
 s32 findDescriptorIndexById(u8);

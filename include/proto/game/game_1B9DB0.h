@@ -2,10 +2,10 @@
 #ifndef PROTO_GAME_GAME_1B9DB0_H
 #define PROTO_GAME_GAME_1B9DB0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_1518C900
-s32 func_1518C900(s32);
+#ifndef PROTO_SKIP_displayListAcquire
+s32 displayListAcquire(s32);
 #endif
-#ifndef PROTO_SKIP_func_1518CA04
-void func_1518CA04(s32);
+#ifndef PROTO_SKIP_displayListRelease
+void displayListRelease(s32);
 #endif
 #endif

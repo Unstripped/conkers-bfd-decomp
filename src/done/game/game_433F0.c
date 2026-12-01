@@ -7,7 +7,7 @@
 
 extern u8 multiplayerActive;
 extern s32 D_800BE9E8;
-s8 func_151E5FAC(void);
+s8 effectivePlayerCount(void);
 
 void func_15015F40(s16 arg0, s32 arg1) {
     switch (arg1) {
@@ -20,7 +20,7 @@ void func_15015F40(s16 arg0, s32 arg1) {
         case 0x34:
         case 0x3F:
             multiplayerActive = 1;
-            D_800BE9E8 = func_151E5FAC() - 1;
+            D_800BE9E8 = effectivePlayerCount() - 1;
             break;
         default:
             multiplayerActive = 0;

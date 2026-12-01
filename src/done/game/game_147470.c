@@ -41,7 +41,7 @@ f32 func_15047D60(f32);
 s32 func_15060BA4(void *, s32);
 s32 func_10010344(s32, void *, u32, s16, s32);
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
-void func_1508EE0C(s32, s32);
+void descriptorGroupRemoveByKey(s32, s32);
 void func_151D69B4(void *, void *);
 extern s8 playerActorCount;
 extern f32 frameDelta;
@@ -88,7 +88,7 @@ void func_15119FC0(Game147470Object *arg0) {
                                 arg0->flags70 |= 4;
                             } else {
                                 arg0->removed = 1;
-                                func_1508EE0C(2, ((s32)((u8 *)arg0 - placedObjects) / 160) & 0xFFFF);
+                                descriptorGroupRemoveByKey(2, ((s32)((u8 *)arg0 - placedObjects) / 160) & 0xFFFF);
                             }
                             arg0->state = 0x20;
                             func_10010344(0x1CF, &actors[i], 0x7D00, 0xC8, 0x9C4);

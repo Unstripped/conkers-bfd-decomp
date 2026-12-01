@@ -74,7 +74,7 @@ typedef struct Game176A00MotionInit {
 
 void *func_10022EC0(void *, const void *, u32);
 void func_1510F800(s32);
-s32 func_1510FD20(s32, s32);
+s32 collisionLeafAt(s32, s32);
 void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
 extern f32 D_800A5780;
 extern f32 D_800A5784;
@@ -91,7 +91,7 @@ void *func_15149550(Game176A00Emitter *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
     if (arg2) {
         packet.mode |= 0x01000000;
         func_1510F800(0);
-        packet.region = func_1510FD20(packet.position.x, packet.position.z);
+        packet.region = collisionLeafAt(packet.position.x, packet.position.z);
     } else {
         packet.mode &= ~0x01000000;
         packet.region = 0;

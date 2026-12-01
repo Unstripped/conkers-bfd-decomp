@@ -30,8 +30,8 @@ typedef struct {
     f32 turnState;
 } Game123FB0Actor;
 
-void func_1504917C(void *, void *);
-void func_15049688(void *, f32, void *, f32, f32, f32);
+void vec3Unit(void *, void *);
+void springApproachAngle(void *, f32, void *, f32, f32, f32);
 f32 func_150AD900(f32 *, f32 *);
 f32 func_150AD930(void *);
 s32 func_1509BE40(s32, ...);
@@ -53,10 +53,10 @@ void func_150F6B00(Game123FB0Actor *actor) {
 
     if (func_1509BE40(1, 0x4003, 6, 0x2000) && actor->child->enabled) {
         actor->flags |= 0xC0001000;
-        func_15048F90(D_800A1B80, actor->position, offset);
-        func_15048F90(D_800A1B80, D_800A1B8C, direction);
+        vec3Delta(D_800A1B80, actor->position, offset);
+        vec3Delta(D_800A1B80, D_800A1B8C, direction);
         inverseLength = 1.0f / func_150AD930(direction);
-        func_1504917C(direction, normalized);
+        vec3Unit(direction, normalized);
         projection = func_150AD900(normalized, offset) * inverseLength * 0.75f;
         if (projection < 0.0f) {
             blend = 0.0f;
@@ -77,7 +77,7 @@ void func_150F6B00(Game123FB0Actor *actor) {
         vertical = -20.0f;
         func_1509BFB0(3, 0x4003, 3, (s32) lateral, (s32) vertical,
                       (s32) (D_800A1B98 * blend + D_800A1B9C));
-        func_15049688(&actor->angle, func_15048FC8(D_800D9A50) - 180.0f,
+        springApproachAngle(&actor->angle, func_15048FC8(D_800D9A50) - 180.0f,
                       &actor->turnState, 8.0f, 10.0f, actor->turnRate);
         actor->scaledAngle = actor->angle * D_800A1BA0;
         return;

@@ -59,8 +59,8 @@ void effectListInsert(void *, s32);
 #ifndef PROTO_SKIP_effectListRemove
 void effectListRemove(void *);
 #endif
-#ifndef PROTO_SKIP_func_15168B10
-void func_15168B10(void *, s32);
+#ifndef PROTO_SKIP_effectListMove
+void effectListMove(void *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15168B44
 void func_15168B44(void *);
@@ -74,35 +74,35 @@ void func_15168BE4(struct Game1944C0State *, u8, s32);
 #ifndef PROTO_SKIP_func_15168C4C
 void *func_15168C4C(struct Game1944C0Command *, struct Game1944C0RenderState *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15168E34
-void func_15168E34(s32 *, s32);
+#ifndef PROTO_SKIP_displayListRelocateWord
+void displayListRelocateWord(s32 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15168E54
-void func_15168E54(s8 *, s32);
+#ifndef PROTO_SKIP_displayListRelocate
+void displayListRelocate(s8 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15168F08
-void func_15168F08(s8 *, s32);
+#ifndef PROTO_SKIP_displayListRebase
+void displayListRebase(s8 *, s32);
 #endif
 #ifndef PROTO_SKIP_effectGroupColumnRange
 void effectGroupColumnRange(s32, s32 *, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_15169040
-void func_15169040(s32, u8);
+#ifndef PROTO_SKIP_effectBroadcastAll
+void effectBroadcastAll(s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_15169070
-void func_15169070(s32, s32, s32, u8);
+#ifndef PROTO_SKIP_effectBroadcastColumnRange
+void effectBroadcastColumnRange(s32, s32, s32, u8);
 #endif
 #ifndef PROTO_SKIP_effectBroadcastMessage
 void effectBroadcastMessage(s32 *, s32, u8 *, u8);
 #endif
-#ifndef PROTO_SKIP_func_1516944C
-void func_1516944C(s32, void *, u8);
+#ifndef PROTO_SKIP_effectBroadcastColumn
+void effectBroadcastColumn(s32, void *, u8);
 #endif
-#ifndef PROTO_SKIP_func_151695F0
-void func_151695F0(void *, u8);
+#ifndef PROTO_SKIP_effectBroadcastObject
+void effectBroadcastObject(void *, u8);
 #endif
-#ifndef PROTO_SKIP_func_1516962C
-void func_1516962C(s32, void *, u8);
+#ifndef PROTO_SKIP_effectBroadcastObjectColumn
+void effectBroadcastObjectColumn(s32, void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_15169668
 s32 func_15169668(s32, s32, s32, s32);
@@ -116,8 +116,8 @@ void effectIteratorSkip(struct102 *);
 #ifndef PROTO_SKIP_effectNodeDestroy
 void effectNodeDestroy(void *);
 #endif
-#ifndef PROTO_SKIP_func_1516979C
-void func_1516979C(void *);
+#ifndef PROTO_SKIP_effectNodeDestroyFree
+void effectNodeDestroyFree(void *);
 #endif
 #ifndef PROTO_SKIP_func_15169804
 void func_15169804(void *);

@@ -294,7 +294,7 @@ typedef struct T2CTable {
 void *func_10022EC0(void *, const void *, u32);
 void func_100226F0(void *, s32);
 s32 func_150859AC(s16, s16);
-s32 func_15157010(s32, s32, f32, s32, s32, s32, s32, s32);
+s32 effectModelSpawn(s32, s32, f32, s32, s32, s32, s32, s32);
 extern T2CTable D_800AA8B4;
 extern Game1EC390Position D_800A5480;
 extern f32 D_800AA910, D_800AA914;
@@ -373,7 +373,7 @@ void func_151BF340(u8 arg0, s32 arg1) {
         place.position = D_800A5480;
         place.x = gap;
         place.y = gap;
-        slot->primary = (void *)func_15157010((s32)&spawn, 0, 1.0f, 0, 0, 0x14, arg0, arg1);
+        slot->primary = (void *)effectModelSpawn((s32)&spawn, 0, 1.0f, 0, 0, 0x14, arg0, arg1);
         if (slot->primary != NULL) {
             func_10022EC0((u8 *)slot->primary + 0x120, &place, 0x14);
         }

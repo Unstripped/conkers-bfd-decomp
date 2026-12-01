@@ -9,8 +9,8 @@ struct LightEntry;
 #ifndef PROTO_SKIP_lightEffectCreate
 s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1516037C
-void *func_1516037C(GameLightDescriptor *, s32, s32, u8, s32);
+#ifndef PROTO_SKIP_lightNodeCreate
+void *lightNodeCreate(GameLightDescriptor *, s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151603FC
 void func_151603FC(void *);

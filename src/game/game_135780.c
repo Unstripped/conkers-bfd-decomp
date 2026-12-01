@@ -38,7 +38,7 @@ typedef struct Game135780SpawnPacket {
 } Game135780SpawnPacket;
 
 void *func_10022EC0(void *, const void *, u32);
-void func_1514373C(f32, f32, f32 *, f32 *);
+void sinCosScaled(f32, f32, f32 *, f32 *);
 f32 randomUnitFloat(void);
 extern f32 D_800A2450, D_800A2454, D_800A245C;
 extern const f32 D_800A2458;
@@ -102,7 +102,7 @@ void func_151082D0(u8 *arg0) {
                 packet.width = temp_fv1;
                 packet.height = temp_fv1 * 0.5f;
                 temp_fv1 = randomUnitFloat();
-                func_1514373C(2.0f * (temp_fv1 * D_800A245C), (f32) state->configuration[3], &packet.x, &packet.z);
+                sinCosScaled(2.0f * (temp_fv1 * D_800A245C), (f32) state->configuration[3], &packet.x, &packet.z);
                 packet.x += (f32) state->configuration[0];
                 packet.z += (f32) state->configuration[2];
                 temp_fv1 = randomUnitFloat();

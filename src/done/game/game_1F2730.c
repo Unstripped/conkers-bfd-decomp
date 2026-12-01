@@ -12,7 +12,7 @@ typedef struct Game1F2730PointPair {
 
 void actorGetFacingBasis(void *, void *, void *, void *, f32);
 s32 func_1514654C(void *, s32, s32, void **, void **, s32);
-void *func_1503195C(void *, s32, s32);
+void *coreNodeFind(void *, s32, s32);
 void func_151C56A4(void *, u8, s32);
 void func_151C5588(s32, s32, s16, u8, s32);
 s32 func_151C229C(f32 *, f32 *, s32, s32, u8, s32, f32, f32, f32, f32, f32, u8, void *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
@@ -45,7 +45,7 @@ void func_151C5280(void *arg0, u8 arg1, s32 arg2) {
             inputs.points[1] = D_800AAAA8;
             outputs.points[0] = &position;
             outputs.points[1] = &endpoint;
-            model = func_1503195C(arg0, 0x46, 0);
+            model = coreNodeFind(arg0, 0x46, 0);
             if (model == 0) {
                 return;
             }

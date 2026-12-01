@@ -271,7 +271,7 @@ typedef struct {
 } GameFA360Particle;
 typedef struct { f32 values[5]; } GameFA360Angles;
 
-void func_1514373C(f32, f32, f32 *, f32 *);
+void sinCosScaled(f32, f32, f32 *, f32 *);
 void func_15152874(GameFA360Particle *, u8, s32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
@@ -314,7 +314,7 @@ void func_150CD7F8(u8 *arg0) {
             if (fabsf(diff) < 0.39269912f) {
                 random = randomUnitFloat();
                 particle.position.y = 1613.5835f * random + 2411.0085f + 500.0f;
-                func_1514373C(angle, random * (10426.68 - 8400.0) + 8400.0,
+                sinCosScaled(angle, random * (10426.68 - 8400.0) + 8400.0,
                               &particle.position.x, &particle.position.z);
                 particle.countBase = 15;
                 particle.countRange = 20;

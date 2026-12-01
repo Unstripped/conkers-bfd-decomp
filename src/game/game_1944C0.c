@@ -931,7 +931,7 @@ void func_15168870(Game168870State *arg0) {
     }
 }
 void func_15168A2C(void *node) {
-    func_15168B10(node, 0);
+    effectListMove(node, 0);
 }
 void effectListRemove(void *arg0);
 
@@ -984,7 +984,7 @@ void effectListRemove(void *arg0) {
         next->field_8 = node->field_8;
     }
 }
-void func_15168B10(void *node, s32 column) {
+void effectListMove(void *node, s32 column) {
     effectListRemove(node);
     effectListInsert(node, column);
 }
@@ -1129,7 +1129,7 @@ void *func_15168C4C(Game1944C0Command *displayList, Game1944C0RenderState *arg1,
     { Game1944C0Command *command = displayList++; command->w0 = 0xDE000000; command->w1 = arg1->displayList; }
     return displayList;
 }
-void func_15168E34(s32 *word, s32 delta) {
+void displayListRelocateWord(s32 *word, s32 delta) {
     s32 temp_v0;
 
     temp_v0 = *word;
@@ -1137,18 +1137,18 @@ void func_15168E34(s32 *word, s32 delta) {
         *word = temp_v0 + delta;
     }
 }
-void func_15168E54(s8 *commands, s32 offset) {
+void displayListRelocate(s8 *commands, s32 offset) {
     s32 i;
     s8 *p;
 
     for (i = 0; commands[i << 3] != -0x21; i++) {
         p = commands + (i << 3);
         if ((*p == 1) || ((*p == -0x24) && (*(u8 *)(p + 3) == 0xE))) {
-            func_15168E34((s32 *)(p + 4), offset);
+            displayListRelocateWord((s32 *)(p + 4), offset);
         }
     }
 }
-void func_15168F08(s8 *commands, s32 offset) {
+void displayListRebase(s8 *commands, s32 offset) {
     s32 i;
     s8 *p;
 
@@ -1194,10 +1194,10 @@ void effectGroupColumnRange(s32 group, s32 *outStart, s32 *outEnd) {
     *outStart = 0x5D;
     *outEnd = 0x60;
 }
-void func_15169070(s32 arg0, s32 arg1, s32 arg2, u8 arg3);
+void effectBroadcastColumnRange(s32 arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_15169040(s32 arg0, u8 arg1) {
-    func_15169070(0, 0x68, arg0, arg1);
+void effectBroadcastAll(s32 arg0, u8 arg1) {
+    effectBroadcastColumnRange(0, 0x68, arg0, arg1);
 }
 typedef struct Game1944C0TraversalEntry {
     u8 pad0[0x1C];
@@ -1208,7 +1208,7 @@ typedef struct Game1944C0TraversalEntry {
 void func_1516968C(void *, u8 *, u8);
 void func_15143D18(s32 *, s32 *, s32, s32);
 
-void func_15169070(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
+void effectBroadcastColumnRange(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
     s32 row;
     s32 column;
 
@@ -1275,7 +1275,7 @@ void effectBroadcastMessage(s32 *arg0, s32 arg1, u8 *arg2, u8 arg3) {
     }
 }
 
-void func_1516944C(s32 arg0, void *arg1, u8 arg2) {
+void effectBroadcastColumn(s32 arg0, void *arg1, u8 arg2) {
     Game1944C0Node *node;
     s32 row;
 
@@ -1305,20 +1305,20 @@ void func_1516944C(s32 arg0, void *arg1, u8 arg2) {
         }
     }
 }
-void func_151695F0(void *arg0, u8 arg1) {
+void effectBroadcastObject(void *arg0, u8 arg1) {
     struct { void *object; u8 kind; } descriptor;
 
     descriptor.object = arg0;
     descriptor.kind = *(u8 *)((u8 *)arg0 + 0x3B);
-    func_15169040((s32) &descriptor, arg1);
+    effectBroadcastAll((s32) &descriptor, arg1);
 }
 
-void func_1516962C(s32 arg0, void *arg1, u8 arg2) {
+void effectBroadcastObjectColumn(s32 arg0, void *arg1, u8 arg2) {
     struct { void *object; u8 kind; } descriptor;
 
     descriptor.object = arg1;
     descriptor.kind = *(u8 *)((u8 *)arg1 + 0x3B);
-    func_1516944C(arg0, &descriptor, arg2);
+    effectBroadcastColumn(arg0, &descriptor, arg2);
 }
 extern s8 D_800D2DAB;
 
@@ -1369,7 +1369,7 @@ void effectNodeDestroy(void *node) {
     }
 }
 
-void func_1516979C(void *node) {
+void effectNodeDestroyFree(void *node) {
     Game1944C0DestroyCallback callback;
 
     effectIteratorSkip(node);
@@ -1381,7 +1381,7 @@ void func_1516979C(void *node) {
     func_15169824(node);
 }
 void func_15169804(void *node) {
-    func_15168B10(node, 1);
+    effectListMove(node, 1);
 }
 void func_10004074(void *arg0);
 

@@ -235,7 +235,7 @@ typedef struct Game1483E0Rotation {
     f32 restitution, acceleration, velocity;
 } Game1483E0Rotation;
 
-f32 func_15048A70(f32, f32);
+f32 angleDeltaDegrees(f32, f32);
 void func_15173C60(s32, s32);
 void func_1518804C(s32, f32);
 extern f32 D_800A31BC, D_800A31C0, D_800A31C4, D_800A31C8;
@@ -274,7 +274,7 @@ void func_1511B51C(Game1483E0Rotation *arg0) {
             acceleration = 0.5f;
         }
         angle += velocity;
-        difference = func_15048A70(angle, desired);
+        difference = angleDeltaDegrees(angle, desired);
         if (fabsf(difference) < fabsf(velocity)) {
             velocity = -velocity * restitution;
             if (fabsf(velocity) < acceleration * D_800A31C0) {

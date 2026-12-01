@@ -14,7 +14,7 @@ void func_151220D0(void *arg0) {
     f32 temp_fv0;
 
     if (!((*(u16 **)((u8 *)arg0 + 0x36C))[0] & 4)) {
-        func_15048F90((u8 *)arg0 + 0x2F8, (u8 *)arg0 + 0x2BC, vector);
+        vec3Delta((u8 *)arg0 + 0x2F8, (u8 *)arg0 + 0x2BC, vector);
         vector[0] += *(f32 *)((u8 *)arg0 + 0x2C8) - *(f32 *)((u8 *)arg0 + 0x2BC);
         vector[2] += *(f32 *)((u8 *)arg0 + 0x2D0) - *(f32 *)((u8 *)arg0 + 0x2C4);
         temp_fv0 = func_15048FC8(&vector[0]);
@@ -24,7 +24,7 @@ void func_151220D0(void *arg0) {
     func_15122980(arg0);
 }
 f32 func_15048C30(f32, f32);
-void func_15049688(void *, f32, void *, f32, f32, f32);
+void springApproachAngle(void *, f32, void *, f32, f32, f32);
 void cameraUpdateHeading(void *);
 void func_15123A54(void *);
 void func_1512A390(void *);
@@ -81,13 +81,13 @@ void func_15122170(void *arg0) {
         } else {
             flags = *(s32 *)((u8 *)arg0 + 0x84);
             if (flags & 0x40000000) {
-                func_15049688((u8 *)arg0 + 0x37C, heading, (u8 *)arg0 + 0x630,
+                springApproachAngle((u8 *)arg0 + 0x37C, heading, (u8 *)arg0 + 0x630,
                     3.0f, 6.0f, *(f32 *)((u8 *)arg0 + 0x7B4));
             } else if (flags & 0x04000000) {
-                func_15049688((u8 *)arg0 + 0x37C, heading, (u8 *)arg0 + 0x630,
+                springApproachAngle((u8 *)arg0 + 0x37C, heading, (u8 *)arg0 + 0x630,
                     3.0f, 6.0f, *(f32 *)((u8 *)arg0 + 0x7B4));
             } else {
-                func_15049688((u8 *)arg0 + 0x37C, heading, (u8 *)arg0 + 0x630,
+                springApproachAngle((u8 *)arg0 + 0x37C, heading, (u8 *)arg0 + 0x630,
                     1.5f, 2.0f, *(f32 *)((u8 *)arg0 + 0x7B4));
             }
         }

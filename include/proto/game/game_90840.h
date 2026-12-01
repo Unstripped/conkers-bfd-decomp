@@ -17,8 +17,8 @@ void func_15063570(struct127 *);
 #ifndef PROTO_SKIP_func_15063628
 void func_15063628(struct127 *, f32);
 #endif
-#ifndef PROTO_SKIP_func_150636A4
-void func_150636A4(struct127 *);
+#ifndef PROTO_SKIP_recordAttackerOnHitActor
+void recordAttackerOnHitActor(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150636F0
 void func_150636F0(void);
@@ -32,8 +32,8 @@ s32 func_15063A38(struct127 *, s32, s32);
 #ifndef PROTO_SKIP_func_15063B64
 void func_15063B64(struct127 *);
 #endif
-#ifndef PROTO_SKIP_func_15063C60
-struct127 *func_15063C60(struct127 *, s32);
+#ifndef PROTO_SKIP_findLinkedActorById
+struct127 *findLinkedActorById(struct127 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15063E84
 s32 func_15063E84(struct127 *, u16, u16, s32, s32);

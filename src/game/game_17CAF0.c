@@ -356,7 +356,7 @@ typedef struct R5BBurstConfig {
 } R5BBurstConfig;
 
 void *func_10003C40(s32, s32, s32, s32);
-void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
+void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 
 #ifdef NON_MATCHING
@@ -423,7 +423,7 @@ void func_15150400(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
                 packet.field08 = packet.field0C;
                 packet.field00 = arg0->field44 * packet.field0C;
             }
-            result = func_1513264C(&packet, (arg0->flags & 1) ? 3 : 0, 0xFF, arg0->field34, arg0->size, arg2, arg3);
+            result = effectSpawnWithParams(&packet, (arg0->flags & 1) ? 3 : 0, 0xFF, arg0->field34, arg0->size, arg2, arg3);
             if (arg0->size > 0 && result != NULL) {
                 func_10022EC0((u8 *)result + 0x170, arg0->data, arg0->size);
             }
@@ -567,7 +567,7 @@ void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
                     packet.field63 = 0;
                     packet.field61 = 8;
                 }
-                result = func_1513264C(&packet, 3, 0xFF, arg9, arg5, arg13, arg14);
+                result = effectSpawnWithParams(&packet, 3, 0xFF, arg9, arg5, arg13, arg14);
                 if (arg4 != NULL && result != NULL) {
                     func_10022EC0((u8 *)result + 0x170, arg4, arg5);
                 }

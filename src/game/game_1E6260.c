@@ -79,10 +79,10 @@ typedef struct T1DParams {
 void *func_10022EC0(void *, const void *, u32);
 f32 randomUnitFloat(void);
 void func_1510F800(s32);
-s32 func_1510FD20(s32, s32);
+s32 collisionLeafAt(s32, s32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 s32 func_151407D0();
-void *func_1516037C(void *, s32, s32, u8, s32);
+void *lightNodeCreate(void *, s32, s32, u8, s32);
 extern T1DVec3 D_800AA4E0[];
 extern f32 D_800AA528[];
 
@@ -126,7 +126,7 @@ void func_151B8DB0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     burst.acceleration.z = 0.0f;
     burst.scalar4C = 0.0f;
     func_1510F800(0);
-    burst.word5C = func_1510FD20((s32)burst.position.x, (s32)burst.position.z);
+    burst.word5C = collisionLeafAt((s32)burst.position.x, (s32)burst.position.z);
     burst.flags = (burst.word5C ? 0x400 : 0) | 0x800 | 0x100;
     burst.byte58 = 0;
     burst.colors[0] = 0xFF;
@@ -157,7 +157,7 @@ void func_151B8DB0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         light.intensity = 7;
         light.lifetime = 0x12C;
         light.kind = 0x12;
-        lamp = func_1516037C(&light, (s32)arg0, 0xC, arg2, arg3);
+        lamp = lightNodeCreate(&light, (s32)arg0, 0xC, arg2, arg3);
         if (lamp != 0) {
             dst = lamp + 0x18;
             func_10022EC0(dst, &payload, 0xC);

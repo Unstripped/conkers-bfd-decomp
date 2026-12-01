@@ -232,7 +232,7 @@ s32 func_1510F8D8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     return groundHits[best].height * 0.00390625f;
 }
 
-Game13BB20Node *func_1510FD20(s32, s32);
+Game13BB20Node *collisionLeafAt(s32, s32);
 s32 func_1510FE30(Game13BB20Node *);
 void func_150A6760(s32);
 void func_150F33F8(s32);
@@ -259,7 +259,7 @@ void func_1510FC34(s32 arg0) {
     z = (s32)*(f32 *)(state + 0x300);
     D_800DBDCC = (f32)x;
     D_800DBDD0 = (f32)z;
-    node = func_1510FD20(x, z);
+    node = collisionLeafAt(x, z);
     D_800DBDC8 = node;
     index = func_1510FE30(node);
     D_800DBDC4 = index;
@@ -271,7 +271,7 @@ void func_1510FC34(s32 arg0) {
         func_150F33F8(arg0);
     }
 }
-Game13BB20Node *func_1510FD20(s32 arg0, s32 arg1) {
+Game13BB20Node *collisionLeafAt(s32 arg0, s32 arg1) {
     Game13BB20Node *node;
     s32 off;
 

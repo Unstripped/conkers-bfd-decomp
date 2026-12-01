@@ -2,10 +2,10 @@
 #ifndef PROTO_GAME_GAME_20A3A0_H
 #define PROTO_GAME_GAME_20A3A0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_151DCEF0
-s32 func_151DCEF0(s32, u8, s32, s32);
+#ifndef PROTO_SKIP_eepromWriteStart
+s32 eepromWriteStart(s32, u8, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_151DCFD8
-s32 func_151DCFD8(s32);
+#ifndef PROTO_SKIP_eepromWriteStep
+s32 eepromWriteStep(s32);
 #endif
 #endif

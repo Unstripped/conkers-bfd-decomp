@@ -79,7 +79,7 @@ s32 func_15145C90(s32);
 f32 randomUnitFloat(void);
 void func_151511FC(GameE7380Spray *, u8, s32);
 void func_151E7EF8(void);
-void func_151E7F60(void);
+void menuSpawnPreviewActor(void);
 extern u8 playerControllerChannel;
 extern f32 D_8009FE10;
 extern f32 D_8009FE14;
@@ -98,7 +98,7 @@ void func_150B9ED0(void *arg0, f32 arg1, f32 arg2, u8 arg3, s32 arg4) {
     actor = arg0;
     if (actor != NULL) {
         sum = 0;
-        end = (s32 *)func_151E7F60;
+        end = (s32 *)menuSpawnPreviewActor;
         for (cursor = (s32 *)func_151E7EF8; cursor < end; cursor++) {
             sum += ~*cursor;
         }

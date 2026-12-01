@@ -33,11 +33,11 @@ void *func_151857DC(u8 *, u8 *, u8 *);
 #ifndef PROTO_SKIP_func_151858D4
 s32 func_151858D4(void *);
 #endif
-#ifndef PROTO_SKIP_func_151858FC
-void *func_151858FC(u8 *, u8 *, u8 *);
+#ifndef PROTO_SKIP_clipEdgeNearPlane
+void *clipEdgeNearPlane(u8 *, u8 *, u8 *);
 #endif
-#ifndef PROTO_SKIP_func_151859FC
-s32 func_151859FC(void *);
+#ifndef PROTO_SKIP_clipVertexInsideNear
+s32 clipVertexInsideNear(void *);
 #endif
 #ifndef PROTO_SKIP_func_15185A28
 void *func_15185A28(u8 *, u8 *, u8 *);

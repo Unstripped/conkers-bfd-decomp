@@ -81,7 +81,7 @@ typedef struct Game1188E0StateB614 {
     f32 damping, acceleration, velocity;
 } Game1188E0StateB614;
 
-f32 func_15048A70(f32, f32);
+f32 angleDeltaDegrees(f32, f32);
 void func_15117770(f32 *);
 f32 sqrtf(f32);
 f32 fabsf(f32);
@@ -134,7 +134,7 @@ void func_150EB614(f32 *arg0) {
             velocity = state->velocity;
             if (angle != target || velocity != 0.0f) {
                 angle += velocity * (f32)frameTicks;
-                delta = func_15048A70(angle, target);
+                delta = angleDeltaDegrees(angle, target);
                 magnitude = fabsf(delta);
                 if (delta > 0.0f) {
                     velocity += magnitude * acceleration;
@@ -188,7 +188,7 @@ void func_150E83AC(void *, s16, u8, s32);
 void *func_15164F0C(u8, u8, void *, u8, s32);
 void func_151D5514(void *, u8, s32);
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
-void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
+void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 extern Vec3f D_800A1490, D_800A149C;
 extern Vec3f D_800A14A8[], D_800A5480;
@@ -252,7 +252,7 @@ void func_150EB8C4(void) {
         packet.field4C = randomUnitFloat() * range4C + base4C;
         packet.field54 = randomU32() % 51U + 50;
         packet.field56 = D_800A14D8[index];
-        func_1513264C(&packet, 3, 255, 0, 0, 255, 1);
+        effectSpawnWithParams(&packet, 3, 255, 0, 0, 255, 1);
         index++;
     } while (index < 4);
 }

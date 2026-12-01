@@ -42,7 +42,7 @@ void *func_151AF270(Game1DC720Actor *arg0, u8 arg1, s32 arg2) {
     if (arg0 == 0) {
         return 0;
     }
-    func_1516962C(0x28, arg0, 0x16);
+    effectBroadcastObjectColumn(0x28, arg0, 0x16);
     packet.field0 = 0;
     packet.field4 = 0;
     packet.field8 = arg0->field3B;

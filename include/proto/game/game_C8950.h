@@ -6,29 +6,29 @@ struct GameC8950Node;
 #ifndef PROTO_SKIP_func_1509B4A0
 void func_1509B4A0(s16, s32);
 #endif
-#ifndef PROTO_SKIP_func_1509B570
-void *func_1509B570(s32);
+#ifndef PROTO_SKIP_flagNodeData
+void *flagNodeData(s32);
 #endif
-#ifndef PROTO_SKIP_func_1509B5AC
-struct GameC8950Node *func_1509B5AC(s32, s32);
+#ifndef PROTO_SKIP_flagNodeLoad
+struct GameC8950Node *flagNodeLoad(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1509B704
-struct GameC8950Node *func_1509B704(s16);
+#ifndef PROTO_SKIP_flagNodeFind
+struct GameC8950Node *flagNodeFind(s16);
 #endif
-#ifndef PROTO_SKIP_func_1509B764
-void func_1509B764(struct GameC8950Node *);
+#ifndef PROTO_SKIP_flagNodeRemove
+void flagNodeRemove(struct GameC8950Node *);
 #endif
-#ifndef PROTO_SKIP_func_1509B810
-void func_1509B810(struct GameC8950Node *);
+#ifndef PROTO_SKIP_flagNodeInsertSorted
+void flagNodeInsertSorted(struct GameC8950Node *);
 #endif
-#ifndef PROTO_SKIP_func_1509B8FC
-struct GameC8950Node *func_1509B8FC(s16);
+#ifndef PROTO_SKIP_flagNodeCreate
+struct GameC8950Node *flagNodeCreate(s16);
 #endif
-#ifndef PROTO_SKIP_func_1509B950
-struct GameC8950Node *func_1509B950(struct GameC8950Node *);
+#ifndef PROTO_SKIP_flagNodeResize
+struct GameC8950Node *flagNodeResize(struct GameC8950Node *);
 #endif
-#ifndef PROTO_SKIP_func_1509BA04
-void func_1509BA04(s32);
+#ifndef PROTO_SKIP_flagNodesUnload
+void flagNodesUnload(s32);
 #endif
 #ifndef PROTO_SKIP_func_1509BBA0
 void func_1509BBA0(s32);
@@ -42,8 +42,8 @@ void func_1509C228(void);
 #ifndef PROTO_SKIP_func_1509C2A4
 s32 func_1509C2A4(void);
 #endif
-#ifndef PROTO_SKIP_func_1509C3A0
-void func_1509C3A0(void);
+#ifndef PROTO_SKIP_saveGameOnLevelChange
+void saveGameOnLevelChange(void);
 #endif
 #ifndef PROTO_SKIP_func_1509C414
 s32 func_1509C414(s32);

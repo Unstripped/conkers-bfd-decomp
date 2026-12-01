@@ -6,14 +6,14 @@ struct Game70200Entry;
 #ifndef PROTO_SKIP_func_15042D50
 void func_15042D50(void);
 #endif
-#ifndef PROTO_SKIP_func_15042D78
-void func_15042D78(u8);
+#ifndef PROTO_SKIP_hudLayoutSetFlags
+void hudLayoutSetFlags(u8);
 #endif
-#ifndef PROTO_SKIP_func_15042D94
-void func_15042D94(s32, s32, u8, s32, ...);
+#ifndef PROTO_SKIP_hudLayoutQueueAt
+void hudLayoutQueueAt(s32, s32, u8, s32, ...);
 #endif
-#ifndef PROTO_SKIP_func_15042E3C
-void func_15042E3C(u8 *, ...);
+#ifndef PROTO_SKIP_hudLayoutQueue
+void hudLayoutQueue(u8 *, ...);
 #endif
 #ifndef PROTO_SKIP_func_15042ECC
 void func_15042ECC(u8 *, s32 *);

@@ -35,7 +35,7 @@ void func_150D5440(void *arg0, u8 arg1, s32 arg2) {
 f32 randomUnitFloat();
 extern f32 frameDelta;
 extern Vec3f D_800A5480;
-void func_1514373C(f32, f32, f32 *, f32 *);
+void sinCosScaled(f32, f32, f32 *, f32 *);
 
 typedef struct T2BState {
     u8 *target;
@@ -91,7 +91,7 @@ void func_150D54C8(void *arg0) {
             if (func_1515C0F8((void *)obj, &ground) == 0) {
                 ground = (void *)&D_800A5480;
             }
-            func_1514373C(*(f32 *)(obj + 0x40) * 0.017453292f, 1.0f, &sc[0], &sc[1]);
+            sinCosScaled(*(f32 *)(obj + 0x40) * 0.017453292f, 1.0f, &sc[0], &sc[1]);
             tx = sc[1];
             tz = -sc[0];
             packet.field1D = 0x28;

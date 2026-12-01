@@ -922,7 +922,7 @@ void func_150593C4(s32 actorAddr, u16 angle, f32 distance, f32 blend) {
     *(f32 *)((u8 *)actorAddr + 0x170) += (offsetZ - *(f32 *)((u8 *)actorAddr + 0x170)) * blend;
 }
 s32 findDescriptorIndexById(s32);
-s32 func_150A29C8(s32, s32);
+s32 scenePointActorOutside(s32, s32);
 void func_150611E8(u8 *, s32);
 extern s32 currentLevel;
 
@@ -940,11 +940,11 @@ void func_15059444(s32 actorAddr) {
     case 0x29: {
         s32 var_v0;
 
-        if (func_150A29C8(currentActorIndex, 0x4028) == 0) {
+        if (scenePointActorOutside(currentActorIndex, 0x4028) == 0) {
             var_v0 = 0xC;
-        } else if (func_150A29C8(currentActorIndex, 0x400E) == 0) {
+        } else if (scenePointActorOutside(currentActorIndex, 0x400E) == 0) {
             var_v0 = 0xA;
-        } else if (func_150A29C8(currentActorIndex, 0x400D) == 0) {
+        } else if (scenePointActorOutside(currentActorIndex, 0x400D) == 0) {
             var_v0 = 9;
         } else {
             var_v0 = 6;
@@ -958,7 +958,7 @@ void func_15059444(s32 actorAddr) {
     case 0x41: {
         s32 var_v0;
 
-        if (func_150A29C8(currentActorIndex, 0x401F) == 0) {
+        if (scenePointActorOutside(currentActorIndex, 0x401F) == 0) {
             var_v0 = 0x1B;
         } else {
             var_v0 = 0x1A;
@@ -2869,7 +2869,7 @@ typedef struct Game83300CleanupActor {
 } Game83300CleanupActor;
 
 s32 actorReleaseEffects(void *);
-void func_151695F0(void *, u8);
+void effectBroadcastObject(void *, u8);
 void func_15084558(void *);
 void func_150626EC(s32, s32);
 void func_1504AF10(void *, s32, s32);
@@ -2890,7 +2890,7 @@ void actorDestroy(u8 *arg0, s32 arg1) {
     u8 *effect;
 
     actorReleaseEffects(arg0);
-    func_151695F0(arg0, 0);
+    effectBroadcastObject(arg0, 0);
     if (GAME83300_CLEANUP_ACTOR->kind != 2 && GAME83300_CLEANUP_ACTOR->kind != 3) {
         func_15084558(arg0);
         func_150626EC((s32)arg0, arg1);

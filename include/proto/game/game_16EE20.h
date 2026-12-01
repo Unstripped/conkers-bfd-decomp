@@ -117,8 +117,8 @@ void func_151432BC(struct Game16EE20Region *, f32 *, f32 *, f32 *, f32 *);
 #ifndef PROTO_SKIP_func_151436B4
 void func_151436B4(f32, f32, f32, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_1514373C
-void func_1514373C(f32, f32, f32 *, f32 *);
+#ifndef PROTO_SKIP_sinCosScaled
+void sinCosScaled(f32, f32, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_yawPitchRadiusToVector
 void yawPitchRadiusToVector(s16, s16, f32, void *);

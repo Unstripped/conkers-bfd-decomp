@@ -87,7 +87,7 @@ typedef struct Game15B200Actor {
 
 f32 sqrtf(f32);
 __pragma(1, sqrtf);
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 extern f32 D_800A3710;
 extern f32 D_800A3714;
 
@@ -157,11 +157,11 @@ void func_1512DEA4(Game15B200Actor *actor) {
         camera->maximum = 40.0f;
         return;
     }
-    func_150495B0(&camera->acceleration, 10.0f, &camera->accelerationVelocity, 0.6f, D_800A3710, actor->timestep);
-    func_150495B0(&camera->maximum, 10.0f, &camera->maximumVelocity, 0.6f, D_800A3714, actor->timestep);
-    func_150495B0(&actor->position.x, camera->target.x, &actor->velocity.x, camera->acceleration, camera->maximum, actor->timestep);
-    func_150495B0(&actor->position.y, camera->target.y, &actor->velocity.y, camera->acceleration, camera->maximum, actor->timestep);
-    func_150495B0(&actor->position.z, camera->target.z, &actor->velocity.z, camera->acceleration, camera->maximum, actor->timestep);
+    springApproach(&camera->acceleration, 10.0f, &camera->accelerationVelocity, 0.6f, D_800A3710, actor->timestep);
+    springApproach(&camera->maximum, 10.0f, &camera->maximumVelocity, 0.6f, D_800A3714, actor->timestep);
+    springApproach(&actor->position.x, camera->target.x, &actor->velocity.x, camera->acceleration, camera->maximum, actor->timestep);
+    springApproach(&actor->position.y, camera->target.y, &actor->velocity.y, camera->acceleration, camera->maximum, actor->timestep);
+    springApproach(&actor->position.z, camera->target.z, &actor->velocity.z, camera->acceleration, camera->maximum, actor->timestep);
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1512DEA4 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_15B200/func_1512DEA4.s")

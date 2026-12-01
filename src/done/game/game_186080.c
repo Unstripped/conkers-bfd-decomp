@@ -55,7 +55,7 @@ u8 *func_15158BD0(void *arg0, u8 arg1, s32 arg2) {
     *(s32 *)(effect + 0x10) = 1;
     *(s32 *)(effect + 0x14) = 0;
     if (func_15159370(arg0, (s8 *)(effect + 0x1D)) == 0) {
-        func_1516979C(effect);
+        effectNodeDestroyFree(effect);
         return 0;
     }
     *(s8 *)(effect + 0x50) = 0;

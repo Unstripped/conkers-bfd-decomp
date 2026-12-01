@@ -35,8 +35,8 @@ void func_151DE8E8(void);
 #ifndef PROTO_SKIP_func_151DF1BC
 void func_151DF1BC(void);
 #endif
-#ifndef PROTO_SKIP_func_151DFF38
-void func_151DFF38(void);
+#ifndef PROTO_SKIP_menuSaveSlotScreen
+void menuSaveSlotScreen(void);
 #endif
 #ifndef PROTO_SKIP_func_151E0424
 void func_151E0424(void);
@@ -65,8 +65,8 @@ s32 func_151E24F0(s32 *);
 #ifndef PROTO_SKIP_func_151E30C4
 void func_151E30C4(void);
 #endif
-#ifndef PROTO_SKIP_func_151E327C
-void func_151E327C(void);
+#ifndef PROTO_SKIP_menuLoadSavedGame
+void menuLoadSavedGame(void);
 #endif
 #ifndef PROTO_SKIP_func_151E4264
 void func_151E4264(void);
@@ -89,8 +89,8 @@ void func_151E4E00(void);
 #ifndef PROTO_SKIP_func_151E4E64
 void func_151E4E64(void);
 #endif
-#ifndef PROTO_SKIP_func_151E4EE8
-void func_151E4EE8(void);
+#ifndef PROTO_SKIP_menuFadeOutUpdate
+void menuFadeOutUpdate(void);
 #endif
 #ifndef PROTO_SKIP_func_151E5034
 void func_151E5034(void);
@@ -101,8 +101,8 @@ void func_151E50C8(void);
 #ifndef PROTO_SKIP_func_151E51EC
 void func_151E51EC(void);
 #endif
-#ifndef PROTO_SKIP_func_151E530C
-void func_151E530C(void);
+#ifndef PROTO_SKIP_menuFadeInUpdate
+void menuFadeInUpdate(void);
 #endif
 #ifndef PROTO_SKIP_func_151E53E8
 void func_151E53E8(s32);
@@ -122,14 +122,14 @@ s8 func_151E564C(void);
 #ifndef PROTO_SKIP_func_151E5F64
 s32 func_151E5F64(s32);
 #endif
-#ifndef PROTO_SKIP_func_151E5FAC
-s8 func_151E5FAC(void);
+#ifndef PROTO_SKIP_effectivePlayerCount
+s8 effectivePlayerCount(void);
 #endif
-#ifndef PROTO_SKIP_func_151E6964
-void func_151E6964(s32);
+#ifndef PROTO_SKIP_textBankLoad
+void textBankLoad(s32);
 #endif
-#ifndef PROTO_SKIP_func_151E6BFC
-void func_151E6BFC(void);
+#ifndef PROTO_SKIP_textBankReset
+void textBankReset(void);
 #endif
 #ifndef PROTO_SKIP_func_151E7DC0
 void func_151E7DC0(void);
@@ -140,11 +140,11 @@ void func_151E7E9C(void);
 #ifndef PROTO_SKIP_func_151E7EF8
 void func_151E7EF8(void);
 #endif
-#ifndef PROTO_SKIP_func_151E7F60
-void func_151E7F60(s32, s32);
+#ifndef PROTO_SKIP_menuSpawnPreviewActor
+void menuSpawnPreviewActor(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_151E81EC
-void func_151E81EC(void);
+#ifndef PROTO_SKIP_menuClearPreviewActors
+void menuClearPreviewActors(void);
 #endif
 #ifndef PROTO_SKIP_func_151E8214
 void func_151E8214(void);

@@ -94,7 +94,7 @@ void func_150FED30(f32 *arg0, u8 arg1, s32 arg2) {
         }
     }
 }
-extern s32 func_1503195C(void *arg0, s32 arg1, s32 arg2);
+extern s32 coreNodeFind(void *arg0, s32 arg1, s32 arg2);
 s32 func_1514654C(void *, s32, s32, void **, void **, s32);
 extern u8 D_800A2050;
 
@@ -109,7 +109,7 @@ void func_150FEFD0(void *arg0, s16 arg1, f32 *arg2) {
         arg2[2] = *(f32 *)((u8 *)arg0 + 0x1C);
         return;
     }
-    result = func_1503195C(arg0, arg1, 0);
+    result = coreNodeFind(arg0, arg1, 0);
     if (result == 0) {
         arg2[0] = *(f32 *)((u8 *)arg0 + 0x14);
         arg2[1] = *(f32 *)((u8 *)arg0 + 0x18);
@@ -173,7 +173,7 @@ void func_150FF084(u8 *arg0, u8 arg1, s32 arg2) {
 }
 
 s32 func_150FF288(void *arg0) {
-    return func_1503195C(arg0, 0x82, 0);
+    return coreNodeFind(arg0, 0x82, 0);
 }
 void actorGetFacingBasis(void *arg0, void *arg1, void *arg2, void *arg3, f32 arg4);
 extern f32 D_800A211C;

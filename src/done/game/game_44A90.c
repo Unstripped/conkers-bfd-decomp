@@ -40,7 +40,7 @@ extern s32 screenParticleCooldown;
 extern u8 D_800D24C8;
 extern s32 healthSliceModel;
 
-void func_15017640(void) {
+void healthHudInit(void) {
     f32 *value;
     u8 *entry;
     s32 entryIndex;

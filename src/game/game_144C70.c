@@ -269,7 +269,7 @@ typedef struct Game189ACSoundRow {
     s16 closed;
     u8 pad8[4];
 } Game189ACSoundRow;
-f32 func_15048A70(f32, f32);
+f32 angleDeltaDegrees(f32, f32);
 void func_15173C60(s32, s32);
 void func_15173C90(s32, s32, s32);
 void func_1518804C(s32, f32);
@@ -348,7 +348,7 @@ void func_151189AC(void *arg0, s32 arg1) {
             }
         }
         angle += speed;
-        remaining = func_15048A70(angle, target);
+        remaining = angleDeltaDegrees(angle, target);
         if (fabsf(remaining) < fabsf(speed)) {
             speed = -speed * damping;
             if (fabsf(speed) < 1.0f) {
@@ -413,7 +413,6 @@ void func_151189AC(void *arg0, s32 arg1) {
     }
 }
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
-f32 func_15048A70(f32, f32);
 void func_15173C60(s32, s32);
 void func_1518804C(s32, f32);
 void func_1511F990(void *, s32);
@@ -473,7 +472,7 @@ void func_15118F24(u8 *arg0) {
             }
         }
         angle += speed;
-        remaining = func_15048A70(angle, target);
+        remaining = angleDeltaDegrees(angle, target);
         if (fabsf(remaining) < fabsf(speed)) {
             speed = -speed * damping;
             if (fabsf(speed) < *(f32 *)(arg0 + 0x80) * D_800A3158) {

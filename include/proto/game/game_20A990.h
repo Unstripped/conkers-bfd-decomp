@@ -2,16 +2,16 @@
 #ifndef PROTO_GAME_GAME_20A990_H
 #define PROTO_GAME_GAME_20A990_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_151DD4E0
-s32 func_151DD4E0(u8 *, u8, u8 *);
+#ifndef PROTO_SKIP_eepromWriteBlock
+s32 eepromWriteBlock(u8 *, u8, u8 *);
 #endif
-#ifndef PROTO_SKIP_func_151DD65C
-void func_151DD65C(u8, const u8 *);
+#ifndef PROTO_SKIP_eepromPackWriteRequest
+void eepromPackWriteRequest(u8, const u8 *);
 #endif
-#ifndef PROTO_SKIP_func_151DD710
-s32 func_151DD710(u8 *, u16 *);
+#ifndef PROTO_SKIP_eepromQueryType
+s32 eepromQueryType(u8 *, u16 *);
 #endif
-#ifndef PROTO_SKIP_func_151DD8C0
-void func_151DD8C0(void);
+#ifndef PROTO_SKIP_inputReplayStep
+void inputReplayStep(void);
 #endif
 #endif

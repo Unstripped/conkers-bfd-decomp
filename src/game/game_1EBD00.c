@@ -48,9 +48,9 @@ typedef struct Game1EBD00Settings {
 
 void *func_10022EC0(void *, const void *, u32);
 void func_1510F800(s32);
-s32 func_15157010(s32, s32, f32, s32, s32, s32, s32, s32);
+s32 effectModelSpawn(s32, s32, f32, s32, s32, s32, s32, s32);
 s32 func_151BEEE0(f32, f32 *, s32, u8, s32, s32, s32, s32, s32);
-s32 func_1510FD20(s32, s32);
+s32 collisionLeafAt(s32, s32);
 extern Game1EBD00Shades D_800AA8B0;
 extern f32 D_800AA8DC;
 extern s32 currentLevel;
@@ -69,7 +69,7 @@ s32 func_151BE850(Vec3f *arg0, f32 arg1, u8 arg2, u8 arg3, u8 arg4) {
     u8 shade;
 
     func_1510F800(0);
-    surface = func_1510FD20(arg0->x, arg0->z);
+    surface = collisionLeafAt(arg0->x, arg0->z);
     if (arg4 >= 3) {
         return 0;
     }
@@ -122,7 +122,7 @@ s32 func_151BE850(Vec3f *arg0, f32 arg1, u8 arg2, u8 arg3, u8 arg4) {
         packet.color[6] = 0xFF;
         packet.color[7] = 0xFF;
         packet.surface = surface;
-        result = func_15157010((s32)&packet, 0, 1.0f, 3, 0xFF, 0x18, 0xFF, 1);
+        result = effectModelSpawn((s32)&packet, 0, 1.0f, 3, 0xFF, 0x18, 0xFF, 1);
         if (result != 0) {
             func_10022EC0((u8 *)result + 0x120, &trail, 0x18);
         }

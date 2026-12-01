@@ -175,7 +175,7 @@ extern Game40490EmitterTemplate D_80095FA0[];
 extern f32 D_80096648;
 extern f32 D_8009664C;
 void func_1510F800(s32);
-s32 func_1510FD20();
+s32 collisionLeafAt();
 
 s32 func_150139AC(u8 *scenePoint) {
     Game40490EmitterPacket packet;
@@ -225,7 +225,7 @@ s32 func_150139AC(u8 *scenePoint) {
     packet.constant48 = D_8009664C;
     if (template->hasRegion != 0) {
         func_1510F800(0);
-        packet.region = func_1510FD20(*(s16 *)scenePoint, *(s16 *)(scenePoint + 4));
+        packet.region = collisionLeafAt(*(s16 *)scenePoint, *(s16 *)(scenePoint + 4));
     } else {
         packet.region = 0;
     }
@@ -447,7 +447,7 @@ s32 func_15014094(void *scenePoint) {
     packet.squaredRadius = func_15144598(scenePoint);
     packet.unk8 = 0.0f;
     func_1510F800(0);
-    packet.region = func_1510FD20(*(s16 *)(u8 *)scenePoint, *(s16 *)((u8 *)scenePoint + 4), scenePoint);
+    packet.region = collisionLeafAt(*(s16 *)(u8 *)scenePoint, *(s16 *)((u8 *)scenePoint + 4), scenePoint);
     packet.flag = 0;
     effect = effectTimedCreate(0x12C, -1, 0x21, -1, 0, 0, 0x34, 0xFF, 1);
     if (effect != 0) {
@@ -832,7 +832,7 @@ s32 func_15015104(u8 *scenePoint) {
     packet.object = scenePoint;
     packet.value4 = *(s32 *)(scenePoint + 0x1C);
     func_1510F800(0);
-    packet.value8 = func_1510FD20(*(s16 *)scenePoint, *(s16 *)(scenePoint + 4), scenePoint);
+    packet.value8 = collisionLeafAt(*(s16 *)scenePoint, *(s16 *)(scenePoint + 4), scenePoint);
     present = *(s32 *)(scenePoint + 0x20);
     if (present != 0) {
         flag1 = 1;
@@ -891,7 +891,7 @@ s32 func_150151D4(u8 *scenePoint) {
     packet.zero38 = 0;
     packet.constant20 = D_800966B4;
     func_1510F800(0);
-    packet.value44 = func_1510FD20(*(s16 *)scenePoint, *(s16 *)(scenePoint + 4), scenePoint);
+    packet.value44 = collisionLeafAt(*(s16 *)scenePoint, *(s16 *)(scenePoint + 4), scenePoint);
     result = effectTimedCreate(0x12C, -1, 0x3C, -1, 0, 0x2D, 0x48, 0xFF, 0);
     if (result != 0) {
         func_10022EC0((void *)(result + 0x28), &packet, sizeof(packet));
@@ -979,7 +979,7 @@ void func_15015354(void *scenePoint) {
     packet.edges[3].y = packet.corners[0].y - packet.corners[3].y;
     packet.edges[3].z = packet.corners[0].z - packet.corners[3].z;
     func_1510F800(0);
-    packet.region = func_1510FD20(*(s16 *)scenePoint, *(s16 *)((u8 *)scenePoint + 4));
+    packet.region = collisionLeafAt(*(s16 *)scenePoint, *(s16 *)((u8 *)scenePoint + 4));
     packet.zero = 0;
     result = effectTimedCreate(300, -1, 0x3D, -1, 0, 0x2E, sizeof(packet), 0xFF, 0);
     if (result != 0) {
@@ -997,7 +997,7 @@ s32 func_15015644(void *scenePoint, void *arg1) {
     packet.owner = scenePoint;
     packet.value = func_15144598(scenePoint, arg1);
     func_1510F800(0);
-    packet.index = func_1510FD20(*(s16 *)(u8 *)scenePoint, *(s16 *)((u8 *)scenePoint + 4), scenePoint);
+    packet.index = collisionLeafAt(*(s16 *)(u8 *)scenePoint, *(s16 *)((u8 *)scenePoint + 4), scenePoint);
     packet.flag = 0;
     temp_v0 = effectTimedCreate(0x12C, -1, 0x44, -1, 0, 0x2F, 0x10, 0xFF, 0);
     if (temp_v0 != 0) {

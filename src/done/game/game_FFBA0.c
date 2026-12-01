@@ -60,7 +60,7 @@ void func_150D278C(s32 arg0, void *arg1, u8 arg2, s32 arg3) {
         func_10022EC0(object + 0x28, packet, 0x60);
     }
 }
-void func_1514373C(f32, f32, f32 *, f32 *);
+void sinCosScaled(f32, f32, f32 *, f32 *);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern u8 defaultVertexColors;
@@ -163,7 +163,7 @@ void func_150D2924(u8 *arg0) {
             if (spark.field28 > 0.0f) {
                 u8 *result;
 
-                func_1514373C(emitter->angle, record[3], &point[0], &point[2]);
+                sinCosScaled(emitter->angle, record[3], &point[0], &point[2]);
                 point[1] = record[4];
                 matrixTransformPoint(emitter->matrix, point[0], point[1], point[2],
                               &spawn.field28.x, &spawn.field28.y, &spawn.field28.z);

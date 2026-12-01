@@ -56,7 +56,7 @@ f32 randomUnitFloat(void);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
-void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
+void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
 
 void func_150F4570(Vec3f *arg0, Vec3f *arg1, u8 arg2,
                    f32 arg3, f32 arg4, f32 arg5, u8 arg6, s32 arg7, u8 arg8, s32 arg9) {
@@ -125,14 +125,14 @@ void func_150F4570(Vec3f *arg0, Vec3f *arg1, u8 arg2,
         descriptor.field74 = 0xFF;
         descriptor.field4C = 0.0f;
         descriptor.field78 = arg7;
-        result = func_1513264C(&descriptor, 3, 0xFF, 0, 0x28, arg8, arg9);
+        result = effectSpawnWithParams(&descriptor, 3, 0xFF, 0, 0x28, arg8, arg9);
         if (result != NULL) {
             func_10022EC0(result + 0x170, &motion, 0x28U);
         }
     }
 }
-/* Call context: func_1514373C: unique active project prototype */
-void func_1514373C(f32, f32, f32 *, f32 *);
+/* Call context: sinCosScaled: unique active project prototype */
+void sinCosScaled(f32, f32, f32 *, f32 *);
 extern f32 frameDelta;
 
 typedef struct D6JGame121A20Particle {
@@ -158,7 +158,7 @@ s32 func_150F48D0(D6JGame121A20Particle *particle) {
         f32 offsetY;
         f32 offsetX;
 
-        func_1514373C(motion->angle, motion->radius, &offsetX, &offsetY);
+        sinCosScaled(motion->angle, motion->radius, &offsetX, &offsetY);
         motion->angle += motion->rate * frameDelta;
         motion->position.x += particle->velocity.x * frameDelta;
         motion->position.y += particle->velocity.y * frameDelta;

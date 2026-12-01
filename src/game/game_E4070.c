@@ -155,7 +155,7 @@ void func_150B6D78(void) {
 }
 extern s32 frameTicks;
 
-void func_150B6DFC(GameE4070Effect *effect) {
+void effectScaleSScroll(GameE4070Effect *effect) {
     effect->payload.scaleS = (s16) (effect->payload.scaleS + (frameTicks * 0x30));
     if (effect->payload.scaleS >= 0x801) {
         effect->payload.scaleS = -0xC00;
@@ -164,7 +164,7 @@ void func_150B6DFC(GameE4070Effect *effect) {
 
 extern u8 D_80091918;
 
-void func_150B6E3C(GameE4070Effect *effect) {
+void effectMarchUpdate(GameE4070Effect *effect) {
     f32 diff;
     s32 distance;
     s32 opacity;
@@ -226,7 +226,7 @@ void func_150B6E3C(GameE4070Effect *effect) {
         }
     }
 }
-void func_150B709C(GameE4070Effect *effect) {
+void effectSlideIn(GameE4070Effect *effect) {
     s32 progress;
     s32 alpha;
 
@@ -247,7 +247,7 @@ void func_150B709C(GameE4070Effect *effect) {
     effect->payload.x = (f32) (((s32) (progress * -0x54) / 30) + 0xE6);
     effect->payload.y = (f32) (((s32) (progress * -0x32) / 30) + 0xAA);
 }
-void func_150B71A8(GameE4070Effect *effect) {
+void effectGrowToFull(GameE4070Effect *effect) {
     s32 height;
     s32 limit;
 
@@ -271,7 +271,7 @@ extern u8 D_80091924;
 extern s32 D_800BE638;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_E4070/func_150B7220.s")
-void func_150B73F0(GameE4070Effect *effect) {
+void effectLerpPosition(GameE4070Effect *effect) {
     s16 target_y;
     s16 target_x;
     s16 scale;

@@ -2,10 +2,10 @@
 #ifndef PROTO_GAME_GAME_76A60_H
 #define PROTO_GAME_GAME_76A60_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_150495B0
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+#ifndef PROTO_SKIP_springApproach
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_15049688
-void func_15049688(f32 *, f32, f32 *, f32, f32, f32);
+#ifndef PROTO_SKIP_springApproachAngle
+void springApproachAngle(f32 *, f32, f32 *, f32, f32, f32);
 #endif
 #endif

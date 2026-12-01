@@ -9,8 +9,8 @@ void func_1501A220(s32, s32);
 #ifndef PROTO_SKIP_func_1501A39C
 void func_1501A39C(void);
 #endif
-#ifndef PROTO_SKIP_func_1501A490
-union Game476D0DisplayCommand *func_1501A490(union Game476D0DisplayCommand *, s16, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_viewScissorEmit
+union Game476D0DisplayCommand *viewScissorEmit(union Game476D0DisplayCommand *, s16, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1501A680
 union Game476D0DisplayCommand *func_1501A680(union Game476D0DisplayCommand *);

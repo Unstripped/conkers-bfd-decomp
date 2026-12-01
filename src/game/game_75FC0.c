@@ -16,7 +16,7 @@ void func_150A7A48(void *, void *, void *);
 void func_150A7BC0(void *);
 void func_150A8050(void *, f32, f32, f32);
 
-void func_15048B10(u8 *matrix, void *inverse) {
+void matrixInverseRigid(u8 *matrix, void *inverse) {
     f32 posX;
     f32 posY;
     f32 posZ;
@@ -154,7 +154,7 @@ f32 func_15048C30(f32 arg0, f32 arg1) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15048C30 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_75FC0/func_15048C30.s")
-void func_15048F20(void *arg0, void *arg1, void *arg2) {
+void vec3Add(void *arg0, void *arg1, void *arg2) {
     Vec3f *a = arg0;
     Vec3f *b = arg1;
     Vec3f *sum = arg2;
@@ -163,7 +163,7 @@ void func_15048F20(void *arg0, void *arg1, void *arg2) {
     sum->y = a->y + b->y;
     sum->z = a->z + b->z;
 }
-void func_15048F58(void *arg0, void *arg1, void *arg2) {
+void vec3Subtract(void *arg0, void *arg1, void *arg2) {
     Vec3f *a = arg0;
     Vec3f *b = arg1;
     Vec3f *diff = arg2;
@@ -172,7 +172,7 @@ void func_15048F58(void *arg0, void *arg1, void *arg2) {
     diff->y = a->y - b->y;
     diff->z = a->z - b->z;
 }
-void func_15048F90(void *arg0, void *arg1, void *arg2) {
+void vec3Delta(void *arg0, void *arg1, void *arg2) {
     Vec3f *from = arg0;
     Vec3f *to = arg1;
     Vec3f *delta = arg2;
@@ -236,7 +236,7 @@ s32 func_150490A8(void *arg0) {
     }
     return angle;
 }
-void func_15049148(void *arg0, f32 scale, void *arg2) {
+void vec3Scale(void *arg0, f32 scale, void *arg2) {
     Vec3f *v = arg0;
     Vec3f *out = arg2;
 
@@ -246,7 +246,7 @@ void func_15049148(void *arg0, f32 scale, void *arg2) {
 }
 f32 func_150AD930(Vec3f *);
 
-void func_1504917C(void *arg0, void *arg1) {
+void vec3Unit(void *arg0, void *arg1) {
     Vec3f *v = arg0;
     Vec3f *out = arg1;
     f32 scale;
@@ -259,7 +259,7 @@ void func_1504917C(void *arg0, void *arg1) {
     out->y = v->y * scale;
     out->z = v->z * scale;
 }
-void func_150491EC(void *arg0, void *arg1, void *arg2) {
+void vec3UnitDirection(void *arg0, void *arg1, void *arg2) {
     Vec3f *to = arg1;
     Vec3f *from = arg0;
     Vec3f *dir = arg2;
@@ -267,5 +267,5 @@ void func_150491EC(void *arg0, void *arg1, void *arg2) {
     dir->x = to->x - from->x;
     dir->y = to->y - from->y;
     dir->z = to->z - from->z;
-    func_1504917C(dir, dir);
+    vec3Unit(dir, dir);
 }

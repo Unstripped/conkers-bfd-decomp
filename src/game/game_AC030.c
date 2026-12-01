@@ -164,7 +164,7 @@ void func_1507EFA0(s32 sequence, u8 *history) {
         }
     }
 }
-void *func_1503195C(void *, s32, s32);
+void *coreNodeFind(void *, s32, s32);
 u8 func_1515942C(void *, s16, s16, s16, s16, s16);
 s32 func_1507FFD8(struct127 *);
 s32 func_1507F4C0(s32);
@@ -220,7 +220,7 @@ void func_1507EFD0(void) {
             choice = 9;
         } else if (currentActor->playerData->playerMode == 0x16) {
             choice = 0xA;
-        } else if (func_1503195C(currentActor, 0x17, 0) != NULL) {
+        } else if (coreNodeFind(currentActor, 0x17, 0) != NULL) {
             choice = 6;
         } else if (currentLevel == 0x31) {
             if (D_800D18C0 & 4) {

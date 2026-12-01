@@ -38,7 +38,7 @@ void *func_10022EC0(void *, const void *, u32);
 u32 func_10024770(void);
 void func_150E8854(void);
 void func_1510F800();
-void *func_1510FD20(s32, s32);
+void *collisionLeafAt(s32, s32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 void *func_1513B5E0(s8 *, u8, s32, u8, s32);
 s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -121,7 +121,7 @@ void func_15010A60(void) {
         particle.position = point;
         motion.position = point;
         func_1510F800();
-        particle.surface = func_1510FD20((s32) particle.position.x, (s32) particle.position.z);
+        particle.surface = collisionLeafAt((s32) particle.position.x, (s32) particle.position.z);
         ticks = func_10024770();
         value = 2.0f * ((f32) ((randomU32() * ticks) & 0xFFFF) * randomScale) * speed;
         motion.values[0] = value;

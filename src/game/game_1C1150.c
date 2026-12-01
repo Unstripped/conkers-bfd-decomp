@@ -583,7 +583,7 @@ void func_15194FF4(s32 arg0, s32 arg1, u8 arg2) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1C1150/func_151951E0.s")
 void func_15137610(void *, void *, void *, s32, u8, s32);
-void func_1514373C(f32, f32, f32 *, f32 *);
+void sinCosScaled(f32, f32, f32 *, f32 *);
 f32 randomUnitFloat(void);
 extern f32 D_800A8708;
 
@@ -604,7 +604,7 @@ void func_15195528(void *arg0, Game1C1150Position *arg1, s32 unused) {
     } else {
         angle = randomUnitFloat() * 360.0f;
     }
-    func_1514373C(angle * D_800A8708, 1.0f, &locals.direction.x, &locals.direction.z);
+    sinCosScaled(angle * D_800A8708, 1.0f, &locals.direction.x, &locals.direction.z);
     locals.direction.y = 0.0f;
     locals.maximum.x = arg1->x + (locals.direction.x * 20.0f);
     locals.maximum.y = arg1->y + 50.0f;

@@ -7,14 +7,14 @@
  */
 
 void func_100226F0(void *, s32);
-s32 func_15004FE0(s32);
+s32 proximitySpheresLoad(s32);
 void func_1500AC14(void);
 void func_1500BEC0(void);
 void func_1500E5C0(void);
 void func_15012370(void);
 void func_150127B0(void);
 void func_151645C4(s32);
-void func_151732E0(s32);
+void fogPresetsInit(s32);
 void func_151872B0(s32);
 void func_1519582C(void);
 void func_151EF640(s32);
@@ -60,8 +60,8 @@ void func_1500E470(s32 arg0) {
     }
     func_15012370();
     func_151EF640(0x40);
-    func_151732E0(arg0);
-    func_15004FE0(arg0);
+    fogPresetsInit(arg0);
+    proximitySpheresLoad(arg0);
     func_150127B0();
     func_1519582C();
     func_15008BE0();

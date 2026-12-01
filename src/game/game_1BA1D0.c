@@ -30,7 +30,7 @@ typedef struct Game1BA1D0Spawn {
 void *func_10003C6C(s32, s32, s32, s32, s32);
 void *func_10022EC0(void *, const void *, u32);
 f32 randomUnitFloat(void);
-void func_1514373C(f32, f32, f32 *, f32 *);
+void sinCosScaled(f32, f32, f32 *, f32 *);
 void func_15145DB4(void *, Vec3f *, Vec3f *, s32);
 extern f32 D_800A7450, D_800A7454, D_800A7458, D_800A745C;
 
@@ -63,7 +63,7 @@ void func_1518CD20(void *arg0, u8 arg1, s32 arg2) {
             if (count > 0) {
                 factor = D_800A7450;
                 do {
-                    func_1514373C(randomUnitFloat() * factor + factor, 114.0f, &points[i].x, &points[i].z);
+                    sinCosScaled(randomUnitFloat() * factor + factor, 114.0f, &points[i].x, &points[i].z);
                     points[i].y = -90.0f;
                     points[i].x += 111.0f;
                     i++;

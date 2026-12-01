@@ -34,10 +34,10 @@ typedef struct GameC8950List {
 
 extern GameC8950List flagNodeList;
 
-void func_15096970(void);
+void cameraMoveCommandsReset(void);
 void func_1509C120(void);
-void func_1509C3A0(void);
-GameC8950Node *func_1509B5AC(s32, s32);
+void saveGameOnLevelChange(void);
+GameC8950Node *flagNodeLoad(s32, s32);
 s32 func_1509CBD4(s32);
 extern s32 activityCode;
 extern u8 D_800D2F3C;
@@ -48,43 +48,43 @@ void func_1509B4A0(s16 unused, s32 refresh) {
 
     activityCode = 0x05000000;
     func_1509C120();
-    func_15096970();
+    cameraMoveCommandsReset();
     for (index = 0; index < D_800D2F3C; index++) {
         if (func_1509CBD4(D_800D2F40[index]) == 0) {
             continue;
         }
-        func_1509B5AC(D_800D2F40[index], refresh);
+        flagNodeLoad(D_800D2F40[index], refresh);
     }
-    func_1509C3A0();
+    saveGameOnLevelChange();
     activityCode = 0;
 }
-GameC8950Node *func_1509B704(s16);
+GameC8950Node *flagNodeFind(s16);
 
-void *func_1509B570(s32 flagId) {
+void *flagNodeData(s32 flagId) {
     GameC8950Node *node;
 
-    node = func_1509B704((s16)flagId);
+    node = flagNodeFind((s16)flagId);
     if (node != NULL) {
         return (u8 *)node + node->data_offset;
     }
     return NULL;
 }
-GameC8950Node *func_1509B8FC(s16);
-void func_1509B810(GameC8950Node *);
+GameC8950Node *flagNodeCreate(s16);
+void flagNodeInsertSorted(GameC8950Node *);
 void func_150ADAF0(u16 *, s32);
 void func_100226F0(void *, u16);
 extern u8 *gameFlags;
 
-GameC8950Node *func_1509B5AC(s32 flagId, s32 refresh) {
+GameC8950Node *flagNodeLoad(s32 flagId, s32 refresh) {
     GameC8950Node *node;
 
-    node = func_1509B704((s16)flagId);
+    node = flagNodeFind((s16)flagId);
     if ((refresh == 0) && (gameFlags[flagId >> 3] & (1 << (flagId & 7)))) {
         return NULL;
     }
     if (node == NULL) {
-        node = func_1509B8FC((s16)flagId);
-        func_1509B810(node);
+        node = flagNodeCreate((s16)flagId);
+        flagNodeInsertSorted(node);
         if (!(gameFlags[(s32)(node->key & 0xFFFF03FF) >> 3] & (1 << ((node->key & 0xFFFF03FF) & 7)))) {
             activityCode = 0x06000000;
             func_150ADAF0(&node->key, 0);
@@ -100,7 +100,7 @@ GameC8950Node *func_1509B5AC(s32 flagId, s32 refresh) {
     }
     return node;
 }
-GameC8950Node *func_1509B704(s16 flagId) {
+GameC8950Node *flagNodeFind(s16 flagId) {
     s32 index;
     s32 mask;
     GameC8950Node *node;
@@ -117,7 +117,7 @@ GameC8950Node *func_1509B704(s16 flagId) {
 }
 void func_10004074(s32);
 
-void func_1509B764(GameC8950Node *node) {
+void flagNodeRemove(GameC8950Node *node) {
     if (flagNodeList.count == 1) {
         flagNodeList.head = 0;
         flagNodeList.tail = 0;
@@ -138,7 +138,7 @@ void func_1509B764(GameC8950Node *node) {
     func_10004074((s32)node);
     flagNodeList.count -= 1;
 }
-void func_1509B810(GameC8950Node *node) {
+void flagNodeInsertSorted(GameC8950Node *node) {
     GameC8950Node *oldHead;
     GameC8950Node *cursor;
     s32 visited;
@@ -187,23 +187,23 @@ void func_1509B810(GameC8950Node *node) {
     flagNodeList.count += 1;
 }
 GameC8950Node *func_1502B5C8(void *, s32, s32, s16);
-GameC8950Node *func_1509B950(GameC8950Node *);
+GameC8950Node *flagNodeResize(GameC8950Node *);
 extern s32 currentLevel;
 
-GameC8950Node *func_1509B8FC(s16 flagId) {
+GameC8950Node *flagNodeCreate(s16 flagId) {
     GameC8950Node *node;
     s32 size;
 
     node = func_1502B5C8(&size, 2, 0x14, flagId);
     node->key |= flagId;
     node->level = currentLevel;
-    return func_1509B950(node);
+    return flagNodeResize(node);
 }
 void *func_10003C40(s32, s32, s32, s32);
 void func_10023A10(void *, void *, s32);
 void func_100226F0(void *, u16);
 
-GameC8950Node *func_1509B950(GameC8950Node *node) {
+GameC8950Node *flagNodeResize(GameC8950Node *node) {
     GameC8950Node *copy;
     s32 align;
 
@@ -225,7 +225,7 @@ void func_1509C228(void);
 extern u8 D_800D2E69;
 extern u8 D_800D2E70[];
 
-void func_1509BA04(s32 unloadAll) {
+void flagNodesUnload(s32 unloadAll) {
     GameC8950Node *node;
     GameC8950Node *next;
     s32 count;
@@ -250,14 +250,14 @@ void func_1509BA04(s32 unloadAll) {
             mask = 1 << (key & 7);
             next = node->next;
             if ((*(index + gameFlags) & mask) && unloadAll == 0) {
-                func_1509B764(node);
+                flagNodeRemove(node);
                 D_800D2E70[key] = 3;
             } else if (unloadAll != 0 || (original & 0x8000) ||
                        ((original & 0x1000) && currentLevel != node->level)) {
                 activityCode = 0x06000001;
                 func_150ADAF0(&node->key, 3);
                 activityCode = 0;
-                func_1509B764(node);
+                flagNodeRemove(node);
                 if (!(*(index + gameFlags) & mask)) {
                     D_800D2E70[key] = 0;
                 } else {
@@ -269,7 +269,7 @@ void func_1509BA04(s32 unloadAll) {
         } while (i != count);
     }
 }
-void func_15096D08(void);
+void cameraMoveUpdateAll(void);
 void func_1509B4A0(s16, s32);
 s32 func_1509BE40(s32, ...);
 extern u8 multiplayerActive;
@@ -286,7 +286,7 @@ void func_1509BBA0(s32 mode) {
     s32 flags;
 
     node = flagNodeList.head;
-    func_15096D08();
+    cameraMoveUpdateAll();
     if ((multiplayerActive == 0) && (currentLevel != 0x32) &&
         (func_1509BE40(0, 0x2000, 0x93) == 0) && (mode == 2)) {
         return;
@@ -460,12 +460,12 @@ extern s32 nextLevel;
 extern u8 D_800C35C4;
 extern u8 D_800D2E43;
 
-void func_1509C3A0(void) {
+void saveGameOnLevelChange(void) {
     if ((D_800D2E43 != 0) && (D_800D2E44 == 0) &&
         (func_1509C2A4() != 0)) {
         D_800BE3DF = nextLevel;
         if (D_800C35C4 == 0) {
-            func_15007718(D_8008FDA8);
+            saveRequestSaveGame(D_8008FDA8);
         }
         D_800D2E43 = 0;
     }

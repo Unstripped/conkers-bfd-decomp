@@ -401,7 +401,7 @@ void func_150A278C(void *arg0) {
                 if (((((GameCDE80Zone *)((u8 *)scenePointTable + offset))->flags >> 2) == 8) &&
                     (func_150A1DA0(arg0, offset + scenePointTable, 0) == 0)) {
                     zone = (GameCDE80Zone *)((u8 *)scenePointTable + offset);
-                    func_15172E7C(arg0, zone->mode, zone->value.word);
+                    warpStart(arg0, zone->mode, zone->value.word);
                 }
                 index++;
                 offset += 0x34;
@@ -448,7 +448,7 @@ u64 func_10026800(u64, u64);
 extern u16 activePlayerMask;
 extern u8 D_800D30F4[];
 
-s32 func_150A29C8(u32 actorIndex, u32 zone) {
+s32 scenePointActorOutside(u32 actorIndex, u32 zone) {
     zone &= 0xFFF;
     if (scenePointCount < zone) {
         return 1;

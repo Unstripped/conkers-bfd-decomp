@@ -41,14 +41,14 @@ void func_15002560(void *, void *);
 #ifndef PROTO_SKIP_func_150025FC
 void func_150025FC(void);
 #endif
-#ifndef PROTO_SKIP_func_150026C4
-void func_150026C4(s32);
+#ifndef PROTO_SKIP_collisionSetBegin
+void collisionSetBegin(s32);
 #endif
-#ifndef PROTO_SKIP_func_150026E8
-void func_150026E8(s32);
+#ifndef PROTO_SKIP_collisionSetCommit
+void collisionSetCommit(s32);
 #endif
-#ifndef PROTO_SKIP_func_15002724
-void func_15002724(s32);
+#ifndef PROTO_SKIP_collisionSetAddCommands
+void collisionSetAddCommands(s32);
 #endif
 #ifndef PROTO_SKIP_func_15002754
 void func_15002754(void);

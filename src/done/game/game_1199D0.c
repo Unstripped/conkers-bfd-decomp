@@ -219,8 +219,8 @@ typedef struct Game1199D0Camera {
     f32 delta;
 } Game1199D0Camera;
 
-/* Call context: func_150495B0: unique active project prototype */
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+/* Call context: springApproach: unique active project prototype */
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 s32 func_1509BE40(s32, s32, s32, ...);
 void func_1509BFB0(s32, s32, s32, ...);
 extern f32 D_80088AD0;
@@ -298,9 +298,9 @@ void func_150ECC70(Game1199D0Camera *arg0) {
         arg0->flags &= 0x7FFDEDFF;
         arg0->flags |= 8;
     }
-    func_150495B0(&D_80088AD0, D_80088ADC, &D_80088AE8, 4.0f, 6.0f, arg0->delta);
-    func_150495B0(&D_80088AD4, D_80088AE0, &D_80088AEC, 4.0f, 6.0f, arg0->delta);
-    func_150495B0(&D_80088AD8, D_80088AE4, &D_80088AF0, 4.0f, 6.0f, arg0->delta);
+    springApproach(&D_80088AD0, D_80088ADC, &D_80088AE8, 4.0f, 6.0f, arg0->delta);
+    springApproach(&D_80088AD4, D_80088AE0, &D_80088AEC, 4.0f, 6.0f, arg0->delta);
+    springApproach(&D_80088AD8, D_80088AE4, &D_80088AF0, 4.0f, 6.0f, arg0->delta);
     func_1509BFB0(1, 0x30F3, 0x12, (u32) D_80088AD0 & 0xFF);
     func_1509BFB0(1, 0x30F4, 0x12, (u32) D_80088AD4 & 0xFF);
     func_1509BFB0(1, 0x30F5, 0x12, (u32) D_80088AD8 & 0xFF);

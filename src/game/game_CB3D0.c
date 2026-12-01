@@ -40,7 +40,7 @@ extern u16 D_8008FDBC;
 extern struct108 *cameras;
 void func_15181E18(s32);
 void func_1504332C(u8, u8, u8, u8);
-void func_15042D94(s32, s32, u8, s32, ...);
+void hudLayoutQueueAt(s32, s32, u8, s32, ...);
 void func_15093818(s32);
 s32 func_15089BC0(void);
 s32 func_1508A1BC(void);
@@ -64,8 +64,8 @@ void func_15087FEC(s32, s32);
 void func_15087FC4(s32, s32);
 s32 func_150880F8(s32, s32);
 void func_1508B1D4(s32);
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
-void func_15049688(void *, f32, void *, f32, f32, f32);
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
+void springApproachAngle(void *, f32, void *, f32, f32, f32);
 void *findActorByUniqueId(u8);
 void actorDestroy(u8 *, s32);
 
@@ -78,7 +78,7 @@ s32 func_1509DFC4(s32 arg0, u32 arg1, T1ACB3D0Args *arg2) {
         break;
     case 1:
         func_1504332C(255, 255, 255, 255);
-        func_15042D94(150, 86, 1, (s32)D_8009F300, (arg2->first + 59) / 60);
+        hudLayoutQueueAt(150, 86, 1, (s32)D_8009F300, (arg2->first + 59) / 60);
         D_8008FDBC |= 0x80;
         break;
     case 2:
@@ -146,14 +146,14 @@ s32 func_1509DFC4(s32 arg0, u32 arg1, T1ACB3D0Args *arg2) {
     case 25: {
         struct108 *cam = cameras;
 
-        func_150495B0(&D_800D2FD8[arg2->first], (f32)arg2->second * 0.000015258789f, &D_800D2FC0[arg2->first],
+        springApproach(&D_800D2FD8[arg2->first], (f32)arg2->second * 0.000015258789f, &D_800D2FC0[arg2->first],
                       (f32)arg2->third * 0.000015258789f, (f32)arg2->fourth * 0.000015258789f, cam->smoothingStep);
         return (s32)(D_800D2FD8[arg2->first] * 65536.0f);
     }
     case 26: {
         struct108 *cam = cameras;
 
-        func_15049688(&D_800D2FD8[arg2->first], (f32)arg2->second * 0.000015258789f, &D_800D2FC0[arg2->first],
+        springApproachAngle(&D_800D2FD8[arg2->first], (f32)arg2->second * 0.000015258789f, &D_800D2FC0[arg2->first],
                       (f32)arg2->third * 0.000015258789f, (f32)arg2->fourth * 0.000015258789f, cam->smoothingStep);
         return (s32)(D_800D2FD8[arg2->first] * 65536.0f);
     }

@@ -22,8 +22,8 @@ void func_151904BC(void *arg0) {
     func_1000FD38(&func_1518E298, arg0, *(s32 *)((u8 *)arg0 + 0x10));
     func_151D2B4C(*(s32 *)((u8 *)sp18 + 0x48));
 }
-/* Call context: func_1516944C: unique active project prototype */
-void func_1516944C(s32, s8 *, u8);
+/* Call context: effectBroadcastColumn: unique active project prototype */
+void effectBroadcastColumn(s32, s8 *, u8);
 
 void func_15190518(void *arg0) {
     struct {
@@ -33,5 +33,5 @@ void func_15190518(void *arg0) {
 
     descriptor.object = arg0;
     descriptor.kind = *(u8 *)((u8 *)arg0 + 0x3B);
-    func_1516944C(0x3E, (s8 *)&descriptor, 0x2A);
+    effectBroadcastColumn(0x3E, (s8 *)&descriptor, 0x2A);
 }
