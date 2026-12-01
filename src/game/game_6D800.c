@@ -1,4 +1,9 @@
 #include "types.h"
+#ifndef F3DEX_GBI_2
+#define F3DEX_GBI_2
+#endif
+#include "PR/gbi.h"
+#include "PR/R4300.h"
 #include "game_functions.h"
 
 /*
@@ -49,10 +54,10 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
 
     error = 0;
     cmd = displayList;
-    while ((end == 0 && *(s8 *)cmd != (s8)0xDF) || (end > 0 && (u32)cmd < end)) {
+    while ((end == 0 && *(s8 *)cmd != (s8)G_ENDDL) || (end > 0 && (u32)cmd < end)) {
         needsPipeSync = 0;
         switch (*(s8 *)cmd) {
-        case (s8)0xDE: /* G_DL */
+        case (s8)G_DL:
             { // FAKE: scope closes mid-case: an .endb after the case's final `b` is an as1 fall-through predecessor of the next case label and flips the loop-bottom bnezl; scoping `seg` keeps it out of the frame
                 u32 seg;
 
@@ -61,14 +66,14 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
                 seg = (addr >> 24) & 0xF;
                 addr &= 0xFFFFFF;
                 addr += D_800C6860[seg];
-                addr |= 0x80000000;
+                addr |= K0BASE;
                 if (++D_800C68A1 == 20) {
                     func_15040CC8((s32)cmd);
                     activityCode = 0xC00005B;
                     func_150AD770();
                 }
             }
-            if (addr > 0x80000000 && addr < 0xA0000000 && !(addr & 7)) {
+            if (addr > K0BASE && addr < K1BASE && !(addr & 7)) {
                 gfxValidateDisplayList((u32 *)addr, 0, cmd);
             } else {
                 func_15040CC8((s32)cmd);
@@ -88,14 +93,14 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
                 drawBufferIndex = 1 - drawBufferIndex;
             }
             break;
-        case (s8)0xE7: /* G_RDPPIPESYNC */
+        case (s8)G_RDPPIPESYNC:
             D_800C68A0 = 0;
             break;
-        case (s8)0xE4: /* G_TEXRECT */
-        case (s8)0xE5: /* G_TEXRECTFLIP */
-        case (s8)0xF6: /* G_FILLRECT */
-        case 0x06:     /* G_TRI2 */
-        case 0x07:     /* G_QUAD */
+        case (s8)G_TEXRECT:
+        case (s8)G_TEXRECTFLIP:
+        case (s8)G_FILLRECT:
+        case G_TRI2:
+        case G_QUAD:
         case 0x10:
         case 0x11:
         case 0x12:
@@ -114,76 +119,76 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
         case 0x1F:
             D_800C68A0 = 1;
             break;
-        case 0x05: /* G_TRI1 */
+        case G_TRI1:
             error = func_1504082C(cmd);
             D_800C68A0 = 1;
             break;
-        case 0x01: /* G_VTX */
+        case G_VTX:
             error = func_15040754(cmd);
             break;
-        case (s8)0xFD: /* G_SETTIMG */
+        case (s8)G_SETTIMG:
             D_800848B0[0] = cmd[1];
             break;
-        case (s8)0xFF: /* G_SETCIMG */
+        case (s8)G_SETCIMG:
             needsPipeSync = 1;
             break;
-        case (s8)0xE2: /* G_SETOTHERMODE_L */
-        case (s8)0xE3: /* G_SETOTHERMODE_H */
-        case (s8)0xEC: /* G_SETCONVERT */
-        case (s8)0xED: /* G_SETSCISSOR */
-        case (s8)0xEE: /* G_SETPRIMDEPTH */
-        case (s8)0xF7: /* G_SETFILLCOLOR */
-        case (s8)0xF8: /* G_SETFOGCOLOR */
-        case (s8)0xF9: /* G_SETBLENDCOLOR */
-        case (s8)0xFB: /* G_SETENVCOLOR */
-        case (s8)0xFC: /* G_SETCOMBINE */
-        case (s8)0xFE: /* G_SETZIMG */
+        case (s8)G_SETOTHERMODE_L:
+        case (s8)G_SETOTHERMODE_H:
+        case (s8)G_SETCONVERT:
+        case (s8)G_SETSCISSOR:
+        case (s8)G_SETPRIMDEPTH:
+        case (s8)G_SETFILLCOLOR:
+        case (s8)G_SETFOGCOLOR:
+        case (s8)G_SETBLENDCOLOR:
+        case (s8)G_SETENVCOLOR:
+        case (s8)G_SETCOMBINE:
+        case (s8)G_SETZIMG:
             needsPipeSync = 1;
             break;
-        case (s8)0xEA: /* G_SETKEYGB */
-        case (s8)0xEB: /* G_SETKEYR */
+        case (s8)G_SETKEYGB:
+        case (s8)G_SETKEYR:
             needsPipeSync = 1;
             break;
-        case (s8)0xDB: /* G_MOVEWORD */
+        case (s8)G_MOVEWORD:
             {
                 u8 index = cmd[0] >> 16;
                 s32 offset = cmd[0] & 0xFFFF;
                 u32 data = cmd[1];
 
-                if (index == 6) { /* G_MW_SEGMENT */
+                if (index == G_MW_SEGMENT) {
                     D_800C6860[offset / 4] = data;
                 }
             }
             break;
-        case (s8)0xD3:
-        case (s8)0xD4:
-        case (s8)0xD5:
-        case (s8)0xD6:
-        case (s8)0xD7:
-        case (s8)0xD8:
-        case (s8)0xD9:
-        case (s8)0xDA:
-        case (s8)0xDC:
-        case (s8)0xDD:
-        case (s8)0xDF:
-        case (s8)0xE0:
-        case (s8)0xE1:
-        case (s8)0xE6:
-        case (s8)0xE8:
-        case (s8)0xE9:
-        case (s8)0xEF:
-        case (s8)0xF0:
-        case (s8)0xF1:
-        case (s8)0xF2:
-        case (s8)0xF3:
-        case (s8)0xF4:
-        case (s8)0xF5:
-        case (s8)0xFA:
-        case 0x00:
-        case 0x02:
-        case 0x03:
-        case 0x04:
-        case 0x08:
+        case (s8)G_SPECIAL_3:
+        case (s8)G_SPECIAL_2:
+        case (s8)G_SPECIAL_1:
+        case (s8)G_DMA_IO:
+        case (s8)G_TEXTURE:
+        case (s8)G_POPMTX:
+        case (s8)G_GEOMETRYMODE:
+        case (s8)G_MTX:
+        case (s8)G_MOVEMEM:
+        case (s8)G_LOAD_UCODE:
+        case (s8)G_ENDDL:
+        case (s8)G_SPNOOP:
+        case (s8)G_RDPHALF_1:
+        case (s8)G_RDPLOADSYNC:
+        case (s8)G_RDPTILESYNC:
+        case (s8)G_RDPFULLSYNC:
+        case (s8)G_RDPSETOTHERMODE:
+        case (s8)G_LOADTLUT:
+        case (s8)G_RDPHALF_2:
+        case (s8)G_SETTILESIZE:
+        case (s8)G_LOADBLOCK:
+        case (s8)G_LOADTILE:
+        case (s8)G_SETTILE:
+        case (s8)G_SETPRIMCOLOR:
+        case G_NOOP:
+        case G_MODIFYVTX:
+        case G_CULLDL:
+        case G_BRANCH_Z:
+        case G_LINE3D:
             break;
         default:
             activityCode = 0xC00005B;
