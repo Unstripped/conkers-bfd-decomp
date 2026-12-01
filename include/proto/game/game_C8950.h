@@ -25,7 +25,7 @@ void func_1509B810(struct GameC8950Node *);
 struct GameC8950Node *func_1509B8FC(s16);
 #endif
 #ifndef PROTO_SKIP_func_1509B950
-void *func_1509B950(void *);
+struct GameC8950Node *func_1509B950(struct GameC8950Node *);
 #endif
 #ifndef PROTO_SKIP_func_1509BA04
 void func_1509BA04(s32);
