@@ -191,7 +191,7 @@ f32 sqrtf(f32);
 #pragma intrinsic (sqrtf)
 
 extern struct108 *cameras;
-extern u8 D_800DCD30[4][3];
+extern s8 D_800DCD30[4][3];
 void func_1515E278(s32, s32, s32, s32, u8 *, u32, s32);
 void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 void func_1515EC78(Game18A8F0Light *, s32, u8 *, s32, s32, s32, s32);
@@ -341,9 +341,9 @@ u32 *lightsBuildViewCommands(u32 *cursor, s32 view, s32 x, s32 y, s32 z, u32 col
         u8 *record;
 
         record = (u8 *)(((drawBufferIndex * count + numFound) * 0x30) + base);
-        record[8] = ((s8 *)D_800DCD30[view])[0];
-        record[9] = ((s8 *)D_800DCD30[view])[1];
-        record[10] = ((s8 *)D_800DCD30[view])[2];
+        record[8] = D_800DCD30[view][0];
+        record[9] = D_800DCD30[view][1];
+        record[10] = D_800DCD30[view][2];
         if (flags & 2) {
             record[0] = record[4] = tint[0];
             record[1] = record[5] = tint[1];
@@ -489,41 +489,46 @@ u32 *func_1515E544(u32 *cursor, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
 }
 
 extern u8 D_800D9E21;
-extern u8 *D_800D9E28[];
+extern Game18A8F0Light *D_800D9E28[];
 
 void func_1515E888(s32 arg0, s32 x, s32 y, s32 z, s32 mode, u8 *color, u32 flags, s32 options) {
-    f32 position[5]; // FAKE: two spare words give the target's 0x70 frame (8 unreferenced bytes above position)
+    s32 pad[2];
+    f32 position[3];
     f32 channels[3];
     f32 numerator;
     f32 distance;
     f32 amount;
+    f32 fx;
+    f32 fy;
+    f32 fz;
     s32 numLights;
     s32 count;
     s32 index;
     s32 value;
-    u8 **slot;
-    f32 *pos;
+    Game18A8F0Light **slot;
     Game18A8F0Light *light;
 
     func_1515E278(x, y, z, mode, color, flags, options);
     channels[0] = color[0];
     channels[1] = color[1];
     channels[2] = color[2];
-    pos = position; // FAKE: reading the deltas through a pointer colours them $f2/$f12/$f14 behind the hidden $f0 web
+    fx = x;
+    fy = y;
+    fz = z;
     index = 0;
     numLights = D_800D9E21 & 0x7F;
     count = numLights - 1;
     if (count > 0) {
         slot = D_800D9E28;
         for (;;) {
-            light = (Game18A8F0Light *)*slot;
+            light = *slot;
             index++;
             if (light != NULL) {
                 position[0] = light->x;
                 position[1] = light->y;
                 position[2] = light->z;
                 numerator = light->intensity * 2048.0f;
-                distance = ((pos[0] - x) * (pos[0] - x) + (pos[1] - y) * (pos[1] - y)) + (pos[2] - z) * (pos[2] - z);
+                distance = ((position[0] - fx) * (position[0] - fx) + (position[1] - fy) * (position[1] - fy)) + (position[2] - fz) * (position[2] - fz);
                 amount = numerator / distance;
                 if (amount > 1.0f) {
                     amount = 1.0f;
