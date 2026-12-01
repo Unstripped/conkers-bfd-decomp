@@ -800,50 +800,47 @@ void func_1513DF9C(void *effect, s32 message, u8 event) {
 
     if (!(*(s32 *)((u8 *)effect + 0x58) & 0x400000)) {
         index = 0;
-        goto dispatch;
+    } else {
+        switch (*(u8 *)((u8 *)effect + 0x19)) {
+        case 12:
+            index = 10;
+            break;
+        case 11:
+            index = 9;
+            break;
+        case 0:
+        case 2:
+            index = 0;
+            break;
+        case 1:
+            index = 1;
+            break;
+        case 5:
+            index = 2;
+            break;
+        case 6:
+            index = 3;
+            break;
+        case 3:
+            index = 4;
+            break;
+        case 7:
+            index = 5;
+            break;
+        case 8:
+            index = 6;
+            break;
+        case 9:
+            index = 7;
+            break;
+        case 4:
+            index = 8;
+            break;
+        default:
+            index = 0;
+            break;
+        }
     }
-    switch (*(u8 *)((u8 *)effect + 0x19)) {
-    case 12:
-        index = 10;
-        break;
-    case 11:
-        index = 9;
-        break;
-    case 0:
-    case 2:
-        index = 0;
-        break;
-    case 1:
-        index = 1;
-        break;
-    case 5:
-        index = 2;
-        break;
-    case 6:
-        index = 3;
-        break;
-    case 3:
-        index = 4;
-        break;
-    case 7:
-        index = 5;
-        break;
-    case 8:
-        index = 6;
-        break;
-    case 9:
-        index = 7;
-        break;
-    case 4:
-        index = 8;
-        break;
-    default:
-        goto unknown_type;
-    }
-    goto dispatch;
-unknown_type:
-    index = 0;
-dispatch:
     D_80089F64[index](effect, message, event);
 }
 void func_1513E070(s32 effect, s32 message, s32 event) {
@@ -1008,38 +1005,38 @@ void *func_1513E83C(Game169510ScaledOwner *owner, s16 viewport) {
 
 extern f32 cameraAngleSine[], cameraAngleCosine[];
 
-void *func_1513EAD8(void *owner, s32 flip, s16 viewport) {
+void *func_1513EAD8(Game169510ScaledOwner *owner, u8 flip, s16 viewport) {
     Game169510ScaledVertex *vertices;
     Game169510ScaledVertex *result;
     s16 coords[4][3];
     f32 heightDelta, heightScale, directionZ, directionX;
     u8 fresh;
 
-    func_151D5D60((u8 *)owner + 0x100, viewport, 0x40, (void **)&vertices, &fresh);
+    func_151D5D60(owner->buffers, viewport, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != 0) {
         if (fresh != 0) {
-            func_10022EC0(*(u8 **)((u8 *)owner + viewport * 4 + 0x100), (u8 *)owner + 0xC0, 0x40);
-            func_10022EC0(*(u8 **)((u8 *)owner + viewport * 4 + 0x100) + 0x40, (u8 *)owner + 0xC0, 0x40);
+            func_10022EC0(owner->buffers[viewport], owner->templateData, 0x40);
+            func_10022EC0(owner->buffers[viewport] + 0x40, owner->templateData, 0x40);
         }
     } else {
         return 0;
     }
-    directionZ = cameraAngleSine[viewport] * ((Game169510ScaledOwner *)owner)->width;
-    directionX = cameraAngleCosine[viewport] * ((Game169510ScaledOwner *)owner)->width;
-    heightScale = ((Game169510ScaledOwner *)owner)->sy * ((Game169510ScaledOwner *)owner)->height;
-    heightDelta = ((Game169510ScaledOwner *)owner)->height - heightScale;
+    directionZ = cameraAngleSine[viewport] * owner->width;
+    directionX = cameraAngleCosine[viewport] * owner->width;
+    heightScale = owner->sy * owner->height;
+    heightDelta = owner->height - heightScale;
     vertices[0].flag = 0;
     vertices[1].flag = 0;
     vertices[2].flag = 0;
     vertices[3].flag = 0;
-    coords[3][0] = coords[0][0] = (s16)(s32)(((Game169510ScaledOwner *)owner)->x + directionX);
-    coords[1][1] = coords[0][1] = (s16)(s32)(((Game169510ScaledOwner *)owner)->y - heightScale);
-    coords[3][2] = coords[0][2] = (s16)(s32)(((Game169510ScaledOwner *)owner)->z - directionZ);
-    coords[2][0] = coords[1][0] = (s16)(s32)(((Game169510ScaledOwner *)owner)->x - directionX);
-    coords[3][1] = coords[2][1] = (s16)(s32)(((Game169510ScaledOwner *)owner)->y + heightDelta);
-    coords[2][2] = coords[1][2] = (s16)(s32)(((Game169510ScaledOwner *)owner)->z + directionZ);
-    if (*(u8 *)((u8 *)&flip + 3) != 0) {
+    coords[3][0] = coords[0][0] = owner->x + directionX;
+    coords[1][1] = coords[0][1] = owner->y - heightScale;
+    coords[3][2] = coords[0][2] = owner->z - directionZ;
+    coords[2][0] = coords[1][0] = owner->x - directionX;
+    coords[3][1] = coords[2][1] = owner->y + heightDelta;
+    coords[2][2] = coords[1][2] = owner->z + directionZ;
+    if (flip) {
         vertices[0].x = coords[1][0];
         vertices[0].y = coords[1][1];
         vertices[0].z = coords[1][2];
@@ -1068,7 +1065,6 @@ void *func_1513EAD8(void *owner, s32 flip, s16 viewport) {
     }
     return result;
 }
-void *func_1513EAD8(void *arg0, s32 arg1, s16 arg2);
 
 void func_1513EDB4(void *owner, s16 viewport) {
     func_1513EAD8(owner, 0, viewport);

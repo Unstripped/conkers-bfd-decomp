@@ -2,6 +2,10 @@
 #ifndef PROTO_GAME_GAME_DAFA0_H
 #define PROTO_GAME_GAME_DAFA0_H
 #include "types.h"
+struct GameDAFA0Spin;
+#ifndef PROTO_SKIP_func_150AE2A0
+s32 func_150AE2A0(struct GameDAFA0Spin *);
+#endif
 #ifndef PROTO_SKIP_func_150AE35C
 s32 func_150AE35C(s32);
 #endif

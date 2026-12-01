@@ -4,6 +4,7 @@
 #include "types.h"
 struct GameA9D90Actor;
 struct GameA9D90Object;
+struct GameA9D90Player;
 #ifndef PROTO_SKIP_func_1507C8E0
 void func_1507C8E0(struct GameA9D90Object *, s32);
 #endif
@@ -51,5 +52,8 @@ void func_1507DFE4(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1507E114
 s32 func_1507E114(s32);
+#endif
+#ifndef PROTO_SKIP_func_1507E1D0
+void func_1507E1D0(struct GameA9D90Player *, f32 *, f32 *, f32 *);
 #endif
 #endif

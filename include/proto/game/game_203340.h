@@ -3,6 +3,12 @@
 #define PROTO_GAME_GAME_203340_H
 #include "types.h"
 struct Game203340Command;
+#ifndef PROTO_SKIP_func_151D5E90
+struct Game203340Command *func_151D5E90(struct Game203340Command *, s32, s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_151D61B0
+void func_151D61B0(void *);
+#endif
 #ifndef PROTO_SKIP_func_151D6418
 struct Game203340Command *func_151D6418(struct Game203340Command *, s32, s32, s32);
 #endif

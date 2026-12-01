@@ -116,7 +116,7 @@ s32 effectIntegrateMotion(struct R169510Quad *);
 void *func_1513E83C(struct Game169510ScaledOwner *, s16);
 #endif
 #ifndef PROTO_SKIP_func_1513EAD8
-void *func_1513EAD8(void *, s32, s16);
+void *func_1513EAD8(struct Game169510ScaledOwner *, u8, s16);
 #endif
 #ifndef PROTO_SKIP_func_1513EDB4
 void func_1513EDB4(void *, s16);
