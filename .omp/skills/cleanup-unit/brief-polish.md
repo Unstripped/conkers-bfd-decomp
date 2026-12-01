@@ -44,7 +44,8 @@ Start state (`uv run tools/quality.py status --file <src>` at the base):
   `.scratch/<You>/header-request.md` and message the orchestrator (it forwards it to `TypesOwner`; director mode: workers cannot reach the lead, so name it at the TOP of the report);
   continue with other work. A function DEFINED in your file whose prototype needs another type is
   not a header request: retype the definition and fdiff a stand-in copy (`#define PROTO_SKIP_<f>` +
-  the new declaration after the includes); the orchestrator regenerates the header at merge.
+  the new declaration after the includes); the orchestrator regenerates its `include/proto/` header
+  (`protos.py gen`) and `--stage`s it at every merge of the file.
   Retyping a definition other files call: deliver a bundle (owner copy + stand-in copies of the
   callers that fdiff). For a header change you need now, put the edited header at its include/ path
   in a shadow dir and check with `tools/fdiff.sh --shadow <dir> ...` / `cwarn.py list --as <src> --shadow
@@ -55,12 +56,14 @@ Start state (`uv run tools/quality.py status --file <src>` at the base):
 - `lsp` (clangd, `compile_commands.json` at the repo root) resolves definitions and references.
 - Keys: a removed site keeps its base key; a changed key goes in `.scratch/<You>/keymap.txt`
   (`<base key> -> <final key>` lines); a site only in your copy goes to `ledger-copy-only.txt` with
-  its FINAL key (the orchestrator records at the base, re-records at the merge, then carries).
+  its FINAL key, one LEDGER-form line per site (`<key> <method> <outcome> [note="..."]`, no prose:
+  the orchestrator records at the base, re-records at the merge, then carries).
 - A retyped definition: a stand-in copy (`#define PROTO_SKIP_<f>` + declaration) that fdiffs, plus
   `standin_<file>.c` for every caller file the new prototype changes; list the callers.
 - File-scope edits (types, views, renamed fields, shared helpers) stale the review of every
   function that reaches them: record a fresh `review` for EVERY such function, or leave the edit
-  out (header-request.md).
+  out (header-request.md). In a 100+ function file make body-only fixes: a file-local layout or
+  other top-level edit restales the whole file, so make it only when the brief budgets that re-review.
 - A turn ends only when all three phases are done for EVERY function in scope. The budget stop
   applies only to 100+ function files and only once the request budget is really spent (then
   report a valid LEDGER for the functions done and name the phases left).
@@ -71,8 +74,10 @@ Start state (`uv run tools/quality.py status --file <src>` at the base):
 
 # Phases (in order, one pass over the file each)
 1. types: a file-local struct view of a shared global becomes the shared type (its `include/`
-   header); a cast becomes a real field; a missing field → header request. Fix every `warning`
-   site (`retype`): change the declared type (local, parameter, return, struct field via header
+   header); a cast becomes a real field; a missing field → header request. A cast that becomes an
+   existing `unkXX` field adds a names reference: propose that field's name in report item 4 when the
+   code shows its role. A new member of a file-local view gets a role name or stays in a `pad` array.
+   Fix every `warning` site (`retype`): change the declared type (local, parameter, return, struct field via header
    request, callee prototype via a retyped definition/bundle) so the warning disappears and fdiff
    exits 0; a cast that only silences the mismatch is not a fix (a cast is fine only where the
    value really changes type, e.g. integer address arithmetic to a pointer, or a polymorphic

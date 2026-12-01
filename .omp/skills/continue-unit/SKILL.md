@@ -56,8 +56,8 @@ own report is enough between full runs):
   §3 rounds, stop rule included). Alternate first passes and near-miss lever passes: after a file's
   first pass, run a near-miss pass (`uopt_trace`/`as1probe` diagnosis first; the lead applies every
   identified declaration/placement lever: prototypes, literal/jtbl placements, carves; then one
-  agent per file group). Near-miss passes matched 11/18 then 14/27, first passes 5/20, but 8/16 on
-  files only the retired Conker tool had tried (2026-11-30); re-tries without that diagnosis yield ~0:
+  agent per file group). Near-miss passes matched 11/18 then 14/27, first passes 5/20, but 8/16 then ~29/35 on
+  files only the retired Conker tool had tried (2026-11-30, 30b); re-tries without that diagnosis yield ~0:
   stop a file at its stop rule.
 - types: 1 slot while `pending.md` has an unheld item or a names worker wrote a header request
   (mixed-meaning fields: union carve keeping the dominant old name, the dominant rename then goes
@@ -68,7 +68,8 @@ own report is enough between full runs):
   files' `D_`, or per file of `func_`).
 - one src file in one slot at a time (types batches list theirs in `files.txt`); concurrent leads announce their
   src files and wait for the director's ack before taking a new one; names workers check out nothing. The decomp
-  lead may run one hack-stream agent in its own pool (brief-hack.md, merge_record), sharing the holds.
+  lead may run one hack-stream agent in its own pool (brief-hack.md, merge_record), sharing the holds. A lead
+  without the task tool writes briefs; the director spawns them as sibling sessions and relays the reports.
 Refill a slot the moment its worker reports and its merge lands; nothing waits for the slowest worker.
 Names yield ends once every file has had a reader (leftovers: held items, macro uses, rulings).
 - hack: first every open `uv run tools/fakehunt.py hits` line (one apply item per function: the worker
@@ -97,9 +98,8 @@ Per stream, exactly as its skill says: decomp `skill://decomp-unit/merge.md` + `
 hack/polish/types `skill://cleanup-unit` §5 (`tools/merge_record.py`, `MERGE_RECORD_OK`); names
 proposals are not merged: check each against [names.md](names.md) "Check" and append accepted ones to
 the queue as reports land; `tools/names_window.py` applies the whole queue once, in the close window
-(§2). A types batch whose sites move
-to new members stales those functions' reviews (carry: `not a pure rename`): one ledger-only
-re-review worker records them before the next window. Every commit passes the gate; a merged file's
+(§2). A types batch whose sites move to new members stales those functions' reviews (carry: `not a pure rename`):
+one ledger-only re-review worker records them before the next window. Every commit passes the gate; a merged file's
 net hacks and cfe warnings never rise. One `merge_record` at a time (concurrent runs race on `git add
 drafts/quality`): with two leads the director passes the token (`MR FREE` / `MR DONE`), each holder runs its
 queued merge_records back to back, then releases. Workers' shared dk jobs (variants, permute, as1probe) stall
@@ -108,17 +108,17 @@ copy anywhere and no open types batch (a copy taken before a rename conflicts wi
 `[type]`/`[local]` queue lines have no names_window mode: snapshot, edit, `protos.py gen`,
 `merge_gate.sh --commit ... --stage <headers> - - <srcs>`, then `carry` (typedef and record renames
 carry). A carry gap is a worker-sized tooling fix (patch handed over, applied by the lead in a quiet
-window), not a lead re-review. `carry` compares REV with the LIVE tree, not the rename commit: run it
-only while no merge lands in the carried files (or from a worktree at the rename commit; ok-fine
-`notes/quality-carry-gotchas`). Carry restamps to the working tree's fingerprints: over a run of window
-commits carry the earliest REV first (a later REV then finds nothing fresh), and never switch carry
-tools inside such a span (land a `tools/quality.py` change before its first carry or after its last sweep).
+window), not a lead re-review. `carry` compares REV with the LIVE tree and restamps to it: run it only
+while no merge lands in the carried files, over a run of window commits earliest REV first, and never
+switch carry tools inside such a span (ok-fine `notes/quality-carry-gotchas`).
 The lead commits build inputs (`include/proto` regenerations, headers, configs) only while no gate
 runs: a build-input commit during a gate ends it `COMMIT_FAILED: HEAD moved during the gate`
 (re-run that merge_record whole). Uncommitted placement/carve edits (`config/game/us-rodata.ld`,
 `config/data/us.json`, `scripts/split_game_rodata.py`, `Makefile`) break every concurrent merge_record's
 `make expected`: script each lever, batch a round's levers into one config window the director grants
 between merge_records (one `merge_gate.sh` staging config + docs for all the matches, then `WINDOW DONE`).
+The window script runs only on that explicit grant, its steps in sequence in one script: never let it detect
+merge_records itself (`pgrep` waits fail on Windows/dk; the 2026-11-30b MR4 incident).
 
 ## 5. Close (user asks to stop, or every stream's queue is empty/exhausted/held)
 

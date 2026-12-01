@@ -24,14 +24,12 @@ tools/merge_gate.sh --commit "<Seg>: match N/T <file> functions" [--stage <path>
 - The copy argument is a DIRECTORY holding `<f>.c`. An agent's HEAD-based file (`<f>_head.c`, built
   against current `src`) goes to `.scratch/<A>H/<f>.c` with its base, or, when `src` is unchanged
   since, `cp` it over `src` and gate `- - <src>`.
-- Track full and shape scores: retain structural gains despite a worse full score, but reject
-  backend-scan gains from deleting required definitions. Count instructions separately from relocations
-  (`deadsweep`'s combined `n` is no code-length check; its score 0 still needs whole-file `fdiff.sh`, Q1651).
-- After a reduced-TU zero OR explained symbol/addend-only differences, confirm the C is UNPARKED and
-  run whole-file `fdiff.sh`, then the gate; a nonzero normalized score can still be reloc-only, and
-  reduced TUs omit later data definitions.
-- `vanished` counts both park branches: after unparking, compare old/new object text symbols before
-  treating a count drop as deletion.
+- Track full and shape scores: keep structural gains despite a worse full score, reject backend-scan
+  gains from deleting required definitions; count instructions apart from relocations (`deadsweep`'s `n`
+  is no code-length check; its score 0 still needs whole-file `fdiff.sh`, Q1651). After a reduced-TU zero
+  or explained symbol/addend-only differences, confirm the C is UNPARKED, whole-file `fdiff.sh`, then gate
+  (reduced TUs omit later data definitions). `vanished` counts both park branches: compare old/new object
+  text symbols before treating a drop as deletion.
 - Never pipe a merge or gate into `tail`/`grep` and chain `&& git commit`: the pipe hides the exit
   status, so a conflict (src untouched) or a red build gets committed. Without `--commit`, commit
   only after reading `GATE_OK`; `--stage` is parsed only after `--commit MSG`. A bare
@@ -51,6 +49,8 @@ tools/merge_gate.sh --commit "<Seg>: match N/T <file> functions" [--stage <path>
 - A zero-yield copy is merged only for its parks: when one moved up a stage, replaced a
   non-equivalent park, or its declarations live only in the copy (drafts hold the function alone).
   Merge prunes unused declarations; a DIRECT-mode file needs a manual `git diff` look.
+- Merge a match only when it lowers debt: each kept FAKE/goto costs 20 (LAYOUT, proto-type 10) against 100
+  per function matched; a match whose steers cost that much or more (func_1507E2B0: six FAKEs) stays a stage-6 draft.
 - An agent that made `void f(void);` unprototyped (`void f();`, allowed by the brief) must leave
   every C caller in the file matching: the gate checks it.
 - `drafts/` is the only place in-progress C survives a session; collect before every gate. `git diff
