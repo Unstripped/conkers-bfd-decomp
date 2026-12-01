@@ -2,10 +2,14 @@
 #ifndef PROTO_GAME_GAME_32740_H
 #define PROTO_GAME_GAME_32740_H
 #include "types.h"
+#include "game_vec.h"
 #ifndef PROTO_SKIP_func_15005290
 void func_15005290(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150054C4
 void func_150054C4(u8 *, u32, s16, s32);
+#endif
+#ifndef PROTO_SKIP_func_15005818
+void func_15005818(u8 *, u8 *, Vec3f *);
 #endif
 #endif

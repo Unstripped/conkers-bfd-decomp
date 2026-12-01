@@ -4,11 +4,6 @@
 /*
  * Reviewed source unit: src/game/game_1BC650.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_dense_pointer_families.md
- *
- * TODO: Implement these source-unit functions:
- * - func_1518FC84
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 f32 randomUnitFloat();                                /* extern */
@@ -354,34 +349,29 @@ s32 func_1518FC44(void *arg0, void *arg1) {
     func_1514BF50(temp_a0);
     return 1;
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1518FC84 CURRENT (153) */
 void func_1518FC84(u8 *arg0, f32 *arg1) {
     u8 *object;
     u8 *fields;
-    u8 *transform;
+    u32 r;
     u8 *settings;
 
-    settings = *(u8 **)(arg0 + 0x30);
     object = *(u8 **)(arg0 + 0x2C);
-    if (settings == 0) {
-        effectNodeDestroy((s32)object);
+    if (*(u8 **)(arg0 + 0x30) == NULL) {
+        effectNodeDestroy(object);
         return;
     }
-    *(f32 *)(object + 0x148) = *(f32 *)(settings + 0x60) *
-                              (arg1[0] - *(f32 *)(arg0 + 0x34));
-    *(f32 *)(object + 0x14C) = *(f32 *)(settings + 0x60) *
-                              (arg1[1] - *(f32 *)(arg0 + 0x38));
-    *(f32 *)(object + 0x150) = *(f32 *)(settings + 0x60) *
-                              (arg1[2] - *(f32 *)(arg0 + 0x3C));
-    transform = object + 0x110;
+    settings = *(u8 **)(arg0 + 0x30);
+    *(f32 *)(object + 0x148) = *(f32 *)(settings + 0x60) * (arg1[0] - *(f32 *)(arg0 + 0x34));
+    *(f32 *)(object + 0x14C) = *(f32 *)(settings + 0x60) * (arg1[1] - *(f32 *)(arg0 + 0x38));
+    *(f32 *)(object + 0x150) = *(f32 *)(settings + 0x60) * (arg1[2] - *(f32 *)(arg0 + 0x3C));
+    arg1 = (f32 *)(object + 0x110);
     fields = settings + 0x30;
-    *(f32 *)(transform + 0x44) = *(f32 *)(fields + 0x34) +
-                                  *(f32 *)(fields + 0x38) * randomUnitFloat();
-    *(f32 *)(transform + 0x48) = *(f32 *)(fields + 0x3C);
+    arg1[0x11] = *(f32 *)(fields + 0x34) + *(f32 *)(fields + 0x38) * randomUnitFloat();
+    arg1[0x12] = *(f32 *)(fields + 0x3C);
     *(s16 *)(object + 0x6C) = *(s16 *)(fields + 0x40);
     *(s16 *)(object + 0x6E) = *(s16 *)(fields + 0x42);
-    *(s16 *)(object + 0x1C) = *(s16 *)(fields + 0x44) +
-                              randomU32() % (u32)(*(s16 *)(fields + 0x46) + 1);
+    r = randomU32();
+    *(s16 *)(object + 0x1C) = *(s16 *)(fields + 0x44) + r % (u32)(*(s16 *)(fields + 0x46) + 1);
     if (fields[0x4C] & 1) {
         object[0x70] = 0x21;
     } else {
@@ -390,8 +380,7 @@ void func_1518FC84(u8 *arg0, f32 *arg1) {
     object[0x71] = 0x24;
     *(s32 *)(object + 0x58) |= 0x8000001;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1518FC84 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1BC650/func_1518FC84.s")
+
 s32 func_1518FDC4(void *arg0, s8 *arg1, u8 arg2) {
 
     switch ((s32)*((u8 *)arg0 + 4)) {

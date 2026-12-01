@@ -39,6 +39,9 @@ s32 func_1518FC04(void *, void *);
 #ifndef PROTO_SKIP_func_1518FC44
 s32 func_1518FC44(void *, void *);
 #endif
+#ifndef PROTO_SKIP_func_1518FC84
+void func_1518FC84(u8 *, f32 *);
+#endif
 #ifndef PROTO_SKIP_func_1518FDC4
 s32 func_1518FDC4(void *, s8 *, u8);
 #endif

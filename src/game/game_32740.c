@@ -5,11 +5,6 @@
 /*
  * Reviewed source unit: src/game/game_32740.c
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_early_callback_state_groups.md
- *
- * TODO: Implement these source-unit functions:
- * - func_15005818
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 s32 func_10003C40(s32 size, s32 pool, s32 flags, s32 alignment);
@@ -244,7 +239,7 @@ f32 sqrtf(f32);
 void func_1510E7A4(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
 void cameraUpdatePitch(void *);
 void cameraUpdateHeading(void *);
-void cameraQueueCommand(void *, s32, s32);
+void cameraQueueCommand();
 void func_15124B18(u8 *);
 extern f32 D_800959F0;
 extern s32 currentLevel;
@@ -256,51 +251,45 @@ typedef struct {
 } Game5818FixedView;
 extern Game5818FixedView D_800C3600;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15005818 CURRENT (185) */
-void func_15005818(u8 *arg0, u8 *arg1, Vec3f *volatile arg2) {
+void func_15005818(u8 *view, u8 *actor, Vec3f *position) {
     f32 value;
 
-    arg0[0x23C] = 1;
-    *(f32 *)(arg0 + 0x2F8) = arg2->x;
-    *(f32 *)(arg0 + 0x2FC) = arg2->y;
-    *(f32 *)(arg0 + 0x300) = arg2->z;
-    *(Vec3f *)(arg0 + 0x27C) = *(Vec3f *)(arg0 + 0x2F8);
-    *(Vec3f *)(arg0 + 0x304) = *(Vec3f *)(arg0 + 0x2F8);
-    func_1510E7A4((s32)(arg0 + 0x644), (s32)(arg0 + 0x648),
-                   (s32)(arg0 + 0x354), (s32)(arg0 + 0x360),
-                   (s32)(arg0 + 0x640), 0,
-                   *(f32 *)(arg0 + 0x2F8), *(f32 *)(arg0 + 0x2FC),
-                   *(f32 *)(arg0 + 0x300), *(f32 *)(arg0 + 0x2FC),
-                   0, 0, D_800959F0, *(f32 *)(arg0 + 0x2FC));
-    value = *(f32 *)(arg0 + 0x354);
-    *(f32 *)(arg0 + 0x358) = value;
-    *(f32 *)(arg0 + 0x35C) = value;
-    *(f32 *)(arg0 + 0x2A4) = *(f32 *)(arg1 + 0x14);
-    *(f32 *)(arg0 + 0x2A8) = *(f32 *)(arg1 + 0x18);
-    *(f32 *)(arg0 + 0x2AC) = *(f32 *)(arg1 + 0x1C);
-    *(Vec3f *)(arg0 + 0x2BC) = *(Vec3f *)(arg0 + 0x2A4);
+    view[0x23C] = 1;
+    *(f32 *)(view + 0x2F8) = position->x;
+    *(f32 *)(view + 0x2FC) = position->y;
+    *(f32 *)(view + 0x300) = position->z;
+    *(Vec3f *)(view + 0x27C) = *(Vec3f *)(view + 0x2F8);
+    *(Vec3f *)(view + 0x304) = *(Vec3f *)(view + 0x2F8);
+    func_1510E7A4((s32)(view + 0x644), (s32)(view + 0x648), (s32)(view + 0x354), (s32)(view + 0x360),
+                  (s32)(view + 0x640), 0, *(f32 *)(view + 0x2F8), *(f32 *)(view + 0x2FC),
+                  *(f32 *)(view + 0x300), *(f32 *)(view + 0x2FC), 0, 0, D_800959F0, *(f32 *)(view + 0x2FC));
+    value = *(f32 *)(view + 0x354);
+    *(f32 *)(view + 0x358) = value;
+    *(f32 *)(view + 0x35C) = value;
+    *(f32 *)(view + 0x2A4) = *(f32 *)(actor + 0x14);
+    *(f32 *)(view + 0x2A8) = *(f32 *)(actor + 0x18);
+    *(f32 *)(view + 0x2AC) = *(f32 *)(actor + 0x1C);
+    *(Vec3f *)(view + 0x2BC) = *(Vec3f *)(view + 0x2A4);
+    *(Vec3f *)(view + 0x2B0) = *(Vec3f *)(view + 0x2A4);
     value = sqrtf(
-        (*(f32 *)(arg0 + 0x2AC) - *(f32 *)(arg0 + 0x300)) *
-        (*(f32 *)(arg0 + 0x2AC) - *(f32 *)(arg0 + 0x300)) +
-        (*(f32 *)(arg0 + 0x2A4) - *(f32 *)(arg0 + 0x2F8)) *
-        (*(f32 *)(arg0 + 0x2A4) - *(f32 *)(arg0 + 0x2F8)));
-    *(Vec3f *)(arg0 + 0x2B0) = *(Vec3f *)(arg0 + 0x2A4);
-    *(f32 *)(arg0 + 0x34C) = *(f32 *)(arg0 + 0x2FC) - *(f32 *)(arg0 + 0x354);
-    *(f32 *)(arg0 + 0x348) = *(f32 *)(arg0 + 0x2FC) - *(f32 *)(arg0 + 0x354);
-    *(f32 *)(arg0 + 0x374) = value;
-    *(Vec3f *)(arg0 + 0x2E0) = *(Vec3f *)(arg0 + 0x2BC);
-    *(Vec3f *)(arg0 + 0x2EC) = *(Vec3f *)(arg0 + 0x2F8);
-    func_15124B18(arg0);
-    cameraUpdateHeading(arg0);
-    cameraUpdatePitch(arg0);
-    func_15123070(arg0);
-    *(s32 *)(arg0 + 0x5F0) |= 4;
+        (*(f32 *)(view + 0x2AC) - *(f32 *)(view + 0x300)) *
+        (*(f32 *)(view + 0x2AC) - *(f32 *)(view + 0x300)) +
+        (*(f32 *)(view + 0x2A4) - *(f32 *)(view + 0x2F8)) *
+        (*(f32 *)(view + 0x2A4) - *(f32 *)(view + 0x2F8)));
+    *(f32 *)(view + 0x34C) = *(f32 *)(view + 0x2FC) - *(f32 *)(view + 0x354);
+    *(f32 *)(view + 0x348) = *(f32 *)(view + 0x2FC) - *(f32 *)(view + 0x354);
+    *(f32 *)(view + 0x374) = value;
+    *(Vec3f *)(view + 0x2E0) = *(Vec3f *)(view + 0x2BC);
+    *(Vec3f *)(view + 0x2EC) = *(Vec3f *)(view + 0x2F8);
+    func_15124B18(view);
+    cameraUpdateHeading(view);
+    cameraUpdatePitch(view);
+    func_15123070((struct108 *)view);
+    *(s32 *)(view + 0x5F0) |= 4;
     if (currentLevel != 0x21 && D_800C35EA != 1) {
-        cameraQueueCommand(arg0, 5, 0);
-        D_800C3600.fieldC = *(f32 *)(arg0 + 0x37C);
-        cameraQueueCommand(arg0, 8, (s32)&D_800C3600);
-        cameraQueueCommand(arg0, 6, 0);
+        cameraQueueCommand(view, 5, 0);
+        D_800C3600.fieldC = *(f32 *)(view + 0x37C);
+        cameraQueueCommand(view, 8, &D_800C3600);
+        cameraQueueCommand(view, 6, 0);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15005818 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_32740/func_15005818.s")
