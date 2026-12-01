@@ -50,7 +50,7 @@ s32 func_151D4D04(s32, s32);
 void func_151D4D58(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_151D4DAC
-void func_151D4DAC(void *, s32, void *, void *, void *, s32, s32, s32, s32);
+void func_151D4DAC(void *, s32, void *, void *, void *, s32, void *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D5148
 void func_151D5148(void *);
