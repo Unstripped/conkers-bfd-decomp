@@ -225,51 +225,37 @@ void func_150D0134(u8 arg0, u8 *arg1, s16 arg2, u8 arg3, s32 arg4) {
 }
 extern s32 frameTicks;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150D01A0 CURRENT (2569) */
-s32 func_150D01A0(u8 *volatile arg0) {
-    u8 *sp20;
-    s32 temp_t0;
-    register s32 var_s0;
-    s8 *temp_v0;
-    s8 temp_v1;
-    u8 var_a3;
-    u8 *temp_v0_2;
+s32 func_150D01A0(GameFD1D0State *arg0) {
+    GameFD1D0TextCursor *view;
+    s8 *timer;
+    s16 fade;
+    u8 alpha;
 
-    var_a3 = 0xFF;
-    var_s0 = 0;
-    temp_v0_2 = arg0;
-    temp_v0 = *(s8 **)(temp_v0_2 + 0x48);
-    if (temp_v0_2[0x30] & 1) {
-        *temp_v0 = 8;
+    view = &arg0->text;
+    timer = view->state;
+    if (view->flags & 1) {
+        *timer = 8;
     }
-    temp_v1 = *temp_v0;
-    if (temp_v1 > 0) {
-        temp_t0 = (temp_v1 * 0x1F) & 0xFF;
-        var_s0 = temp_t0;
-        var_a3 = (0xFF - temp_t0) & 0xFF;
-        *temp_v0 = (s8)((u32)(s32)temp_v1 - (u32)frameTicks);
+    if (*timer > 0) {
+        fade = (u8)(*timer * 31);
+        alpha = 0xFF - fade;
+        *timer -= frameTicks;
+    } else {
+        alpha = 0xFF;
+        fade = 0;
     }
-    if (var_a3 != 0) {
-        func_1504332C(0xCE, 0xC4, 0x61, var_a3);
-        temp_v0_2 = arg0;
-        temp_t0 = temp_v0_2[0x3D];
-        temp_v0_2 += 0x28;
-        func_15042D94(0x92, 0xBE, 0x81,
-                      *(s32 *)(temp_v0_2 + (temp_t0 * 4) + 0x18));
+    if (alpha != 0) {
+        func_1504332C(0xCE, 0xC4, 0x61, alpha);
+        func_15042D94(0x92, 0xBE, 0x81, (s32)view->buffers[view->page]);
     }
-    if (var_s0 != 0) {
-        temp_v0_2 = arg0 + 0x28;
-        sp20 = temp_v0_2;
-        func_1504332C(0xCE, 0xC4, 0x61, var_s0 & 0xFF);
-        temp_v0_2 = sp20;
-        func_15042D94(0x92, 0xBE, 0x81,
-                      *(s32 *)(temp_v0_2 +
-                               ((temp_v0_2[0x15] ^ 1) * 4) + 0x18));
+    if (fade != 0) {
+        func_1504332C(0xCE, 0xC4, 0x61, fade);
+        func_15042D94(0x92, 0xBE, 0x81, (s32)view->buffers[view->page ^ 1]);
+    }
+    if (fade) { // FAKE: keeps fade live past the last print so it takes s0, not a spilled caller-saved register
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150D01A0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_FD1D0/func_150D01A0.s")
 typedef struct {
     f32 value;
     s16 field_4;
@@ -330,44 +316,34 @@ void func_150D04C4(u8 arg0, u8 *arg1, s16 arg2, u8 arg3, s32 arg4) {
         func_10022EC0(object->field_48, &slot.value, 1);
     }
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150D0534 CURRENT (3529) */
-s32 func_150D0534(u8 * volatile arg0) {
-    u8 *sp20;
-    s32 temp_t0;
-    register s32 var_s0;
-    s8 *temp_v0;
-    s8 temp_v1;
-    u8 var_a3;
-    u8 *temp_v0_2;
+s32 func_150D0534(GameFD1D0State *arg0) {
+    GameFD1D0TextCursor *view;
+    s8 *timer;
+    s16 fade;
+    u8 alpha;
 
-    var_a3 = 0xFF;
-    var_s0 = 0;
-    temp_v0 = *(s8 **)(arg0 + 0x48);
-    if (arg0[0x30] & 1) {
-        *temp_v0 = 0x14;
+    view = &arg0->text;
+    timer = view->state;
+    if (view->flags & 1) {
+        *timer = 0x14;
     }
-    temp_v1 = *temp_v0;
-    if (temp_v1 > 0) {
-        temp_t0 = (temp_v1 * 0xC) & 0xFF;
-        var_s0 = temp_t0;
-        var_a3 = (0xFF - temp_t0) & 0xFF;
-        *temp_v0 = temp_v1 - frameTicks;
+    if (*timer > 0) {
+        fade = (u8)(*timer * 12);
+        alpha = 0xFF - fade;
+        *timer -= frameTicks;
+    } else {
+        alpha = 0xFF;
+        fade = 0;
     }
-    if (var_a3 != 0) {
-        func_1504332C(0xFF, 0xFF, 0xFF, var_a3);
-        func_15042D94(0x14, 0x14, 0x80,
-                      *(s32 *)(arg0 + 0x28 + (arg0[0x3D] * 4) + 0x18));
+    if (alpha != 0) {
+        func_1504332C(0xFF, 0xFF, 0xFF, alpha);
+        func_15042D94(0x14, 0x14, 0x80, (s32)view->buffers[view->page]);
     }
-    if (var_s0 != 0) {
-        temp_v0_2 = arg0 + 0x28;
-        sp20 = temp_v0_2;
-        func_1504332C(0xFF, 0xFF, 0xFF, var_s0 & 0xFF);
-        temp_v0_2 = sp20;
-        func_15042D94(0x14, 0x14, 0x80,
-                      *(s32 *)(temp_v0_2 +
-                               ((temp_v0_2[0x15] ^ 1) * 4) + 0x18));
+    if (fade != 0) {
+        func_1504332C(0xFF, 0xFF, 0xFF, fade);
+        func_15042D94(0x14, 0x14, 0x80, (s32)view->buffers[view->page ^ 1]);
+    }
+    if (fade) { // FAKE: keeps fade live past the last print so it takes s0, not a spilled caller-saved register
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150D0534 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_FD1D0/func_150D0534.s")

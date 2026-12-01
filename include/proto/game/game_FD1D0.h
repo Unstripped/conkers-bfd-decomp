@@ -34,6 +34,9 @@ void func_150D00C0(struct GameFD1D0State *, u8 *, u8);
 #ifndef PROTO_SKIP_func_150D0134
 void func_150D0134(u8, u8 *, s16, u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_150D01A0
+s32 func_150D01A0(struct GameFD1D0State *);
+#endif
 #ifndef PROTO_SKIP_func_150D02B4
 void func_150D02B4(u8, u8 *, s16, u8, s32);
 #endif
@@ -42,5 +45,8 @@ s32 func_150D032C(struct GameFD1D0State *);
 #endif
 #ifndef PROTO_SKIP_func_150D04C4
 void func_150D04C4(u8, u8 *, s16, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_150D0534
+s32 func_150D0534(struct GameFD1D0State *);
 #endif
 #endif

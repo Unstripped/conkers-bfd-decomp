@@ -11,35 +11,8 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1511A410 CURRENT (1696) */
-s32 func_1511A410(volatile s8 *arg0, s32 *arg1) {
-    s32 slots[2];
-    s32 var_v0;
-    s32 var_v1;
-    s32 var_a1;
-
-    slots[0] = 0;
-    slots[1] = 0;
-    var_v0 = 0;
-    var_v1 = 0;
-    if (*arg0 != -0x21) {
-        var_a1 = *((0 * 8) + arg0);
-loop_2:
-        if (var_a1 == -3) {
-            slots[var_v0] = var_v1;
-            var_v0 += 1;
-        }
-        var_v1 += 1;
-        var_a1 = *((var_v1 * 8) + arg0);
-        if ((var_a1 != -0x21) && (var_v0 < 2)) {
-            goto loop_2;
-        }
-    }
-    *arg1 = slots[1];
-    return slots[0];
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_1511A410 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1478C0/func_1511A410.s")
+
 typedef struct {
     s32 *entries;
     u8 count, kind;
@@ -54,93 +27,85 @@ s32 func_1511A410(s8 *, s32 *);
 s32 func_1510D0EC(s32, s32 *, s32, s32);
 void func_1510D874(s32, s32, s32, s32, s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1511A494 CURRENT (4215) */
+typedef struct Game1478C0SeqObject {
+    u8 pad0[0x1C];
+    s8 *markers;
+    u8 pad20[0x34];
+    u16 kind;
+} Game1478C0SeqObject;
+
 void func_1511A494(void *arg0, void *arg1, void *arg2) {
-    s32 loadedOffset;
-    Game1478C0Sequence *selected;
-    s32 position;
-    s32 directionSaved;
-    s32 upper;
-    volatile s32 zero;
     Game1478C0Sequence *cursor;
+    s32 loadedOffset;
     s32 kind;
-    s8 world;
-    s32 direction;
-    s32 packed;
+    Game1478C0Sequence *selected;
     s32 result;
-    s32 frames;
-    s32 currentWorld;
+    s32 position;
+    s32 direction;
+    s32 upper;
+    s32 source;
+    s32 pad;
+    s32 secondary;
     s32 flags;
     s32 address;
-    s32 secondary;
-    s32 source;
 
-    selected = 0;
-    cursor = D_80089324;
-    do {
-        world = cursor->world;
+    selected = NULL;
+    cursor = D_80089324; do { // LAYOUT: cursor's la shares the loop-head line with the hoisted end/currentLevel addresses
         kind = cursor->kind;
-        if (world != -1) {
-            if (currentLevel != world) {
-                cursor++;
+        if (cursor->world != -1) {
+            if (currentLevel != cursor->world) {
                 continue;
             }
             if (kind != 0xFF) {
                 kind |= 0x8000;
             }
         }
-        if (kind == 0xFF || kind == *(u16 *)((u8 *)arg0 + 0x54)) {
+        if (kind == 0xFF || kind == ((Game1478C0SeqObject *)arg0)->kind) {
             selected = cursor;
             break;
         }
-        cursor++;
-    } while (cursor != D_80089444);
-    if (selected != 0) {
-        packed = *(s32 *)arg1;
-        if (packed == 0) {
-            result = func_1511A410(*(s8 **)((u8 *)arg0 + 0x1C), &upper);
-            *(u32 *)arg1 = ((u32)upper << 16) | (u32)result;
-        } else {
-            upper = (packed >> 16) & 0xFFFF;
-        }
-        currentWorld = currentLevel;
-        packed = *(s32 *)arg2;
-        direction = (s16)((packed >> 16) & 0xFFFF);
-        if (direction == 0) {
-            direction = 1;
-        }
-        position = (packed & 0xFFFF) + direction;
-        frames = selected->stride;
-        if (selected->bounce != 0) {
-            if (position < 0) {
-                direction = 1;
-                position = frames;
-            } else if (position >= selected->count * frames) {
-                direction = -1;
-                position = (selected->count - 1) * frames;
-            }
-        } else if (position >= selected->count * frames) {
-            position -= selected->count * frames;
-            direction = 1;
-        }
-        source = selected->entries[position / frames];
-        zero = 0;
-        flags = 0x3E;
-        if (currentWorld == 6 || currentWorld == 0x3B) {
-            flags = 3;
-        }
-        directionSaved = direction;
-        address = func_1510D0EC(source, &loadedOffset, flags, 0);
-        secondary = zero;
-        if (upper != 0) {
-            secondary = (s32)((u32)loadedOffset + (u32)address - 0x20U);
-        }
-        func_1510D874((s32)arg0, address, secondary, 4, 5);
-        *(u32 *)arg2 = ((u32)directionSaved << 16) | (u32)position;
+    } while (++cursor != D_80089444);
+    if (selected == NULL) {
+        return;
     }
+    if (*(s32 *)arg1 == 0) {
+        result = func_1511A410(((Game1478C0SeqObject *)arg0)->markers, &upper);
+        *(s32 *)arg1 = (upper << 16) | result;
+    } else {
+        upper = (*(s32 *)arg1 >> 16) & 0xFFFF;
+    }
+    direction = (s16)((*(s32 *)arg2 >> 16) & 0xFFFF);
+    position = *(s32 *)arg2 & 0xFFFF;
+    if (direction == 0) {
+        direction = 1;
+    }
+    position += direction;
+    if (selected->bounce) {
+        if (position < 0) {
+            direction = 1;
+            position = selected->stride;
+        } else if (position >= selected->count * selected->stride) {
+            direction = -1;
+            position = (selected->count - 1) * selected->stride;
+        }
+    } else if (position >= selected->count * selected->stride) {
+        position -= selected->count * selected->stride;
+        direction = 1;
+    }
+    source = selected->entries[position / selected->stride];
+    secondary = 0;
+    if (currentLevel == 6 || currentLevel == 0x3B) {
+        flags = 3;
+    } else {
+        flags = 0x3E;
+    }
+    address = func_1510D0EC(source, &loadedOffset, flags, 0);
+    if (upper != 0) {
+        secondary = loadedOffset + address - 0x20;
+    }
+    func_1510D874((s32)arg0, address, secondary, 4, 5);
+    *(s32 *)arg2 = (direction << 16) | position;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1511A494 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1478C0/func_1511A494.s")
 void func_15116110(void);
 void func_1511A494(void *, void *, void *);
 
