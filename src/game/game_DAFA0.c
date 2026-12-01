@@ -14,7 +14,35 @@
 #pragma GLOBAL_ASM("asm/nonmatchings/game_DAFA0/func_150ADAF0.s")
 #pragma GLOBAL_ASM("asm/nonmatchings/game_DAFA0/func_150AE280.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_DAFA0/func_150AE2A0.s")
+extern f32 frameDelta;
+extern f32 D_8009F750;
+extern f32 D_8009F754;
+extern f32 D_8009F758;
+extern f32 D_8009F75C;
+f32 wrapAngle(f32);
+f32 func_15047D60(f32);
+
+typedef struct GameDAFA0Spin {
+    u8 pad0[0x20];
+    f32 field_20;
+    u8 pad24[4];
+    f32 field_28;
+    u8 pad2C[0x144];
+    f32 angles[4];
+} GameDAFA0Spin;
+
+s32 func_150AE2A0(GameDAFA0Spin *arg0) {
+    f32 *angles;
+
+    arg0->angles[2] += D_8009F750 * frameDelta;
+    arg0->angles[3] += D_8009F754 * frameDelta;
+    angles = arg0->angles;
+    angles[2] = wrapAngle(angles[2]);
+    angles[3] = wrapAngle(angles[3]);
+    arg0->field_20 = func_15047D60(angles[2]) * D_8009F758;
+    arg0->field_28 = func_15047D60(angles[3]) * D_8009F75C;
+    return 1;
+}
 
 s32 func_150AE35C(s32 arg0) {
     return 1;
