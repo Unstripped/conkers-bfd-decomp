@@ -62,7 +62,9 @@ TU starts are 16-byte aligned in game and main, 8-byte aligned in debugger.
   3. rodata/data users or padding between the candidates.
   If nothing separates them, the choice is layout-neutral: take the first aligned start after
   the last first-TU data/rodata user and say so in the yaml comment.
-- Shared globals only rank candidates; they are not proof.
+- Shared globals only rank candidates; they are not proof. Neither are callers passing a narrow
+  parameter unnarrowed when it travels on the stack: callers never narrow stack arguments (Q2011;
+  the 2026-11-29b game_1CFE10 split cited that, Q1837 corrected 2026-11-30).
 - A data pad after one nonzero float and two zero words may be a 3-float struct or a scalar
   plus 8-byte TU padding: record the choice as tentative in ROADMAP and re-check when a
   function in that range matches.

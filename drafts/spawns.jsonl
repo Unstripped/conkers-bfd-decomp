@@ -202,3 +202,6 @@
 {"ts":"2026-11-30T21:03:43Z","spawn_key":"lead-decomp.D5E3","agent":"D5E3","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-11-30T22:57:14Z","spawn_key":"lead-decomp.ReReviewA","agent":"ReReviewA","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-11-30T22:57:15Z","spawn_key":"lead-decomp.ReReviewB","agent":"ReReviewB","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-11-30T23:21:13Z","spawn_key":"lead-decomp.KQ1","agent":"KQ1","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-11-30T23:21:16Z","spawn_key":"lead-decomp.KQ2","agent":"KQ2","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-11-30T23:21:19Z","spawn_key":"lead-decomp.KQ3","agent":"KQ3","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}

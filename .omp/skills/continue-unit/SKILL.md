@@ -44,11 +44,9 @@ Fallback checks and `--model` selectors: `skill://cleanup-unit` §0.
 
 ## 2. Names window (once per unit, at the close)
 
-Renames touch many files and their carry is slow (issue #1: 3.5-5.6 h per window under host
-contention), so a unit applies names in ONE window, at the close (§5 step 1), when no worker copy
-exists and no types batch is open. During the unit, names proposals are only checked and queued
-(§4). Accepted lines a previous unit left in `drafts/cleanup/names-queue.md` wait for this unit's
-close window too; nothing renames at the start.
+Renames touch many files and their carry is slow (3.5-5.6 h per window under contention), so a unit applies
+names in ONE window at the close (§5 step 1), with no worker copy and no open types batch; until then
+proposals are only checked and queued (§4), and lines a previous unit left in the queue wait too.
 
 ## 3. Slots (rolling, harness cap 6)
 
@@ -58,8 +56,9 @@ own report is enough between full runs):
   §3 rounds, stop rule included). Alternate first passes and near-miss lever passes: after a file's
   first pass, run a near-miss pass (`uopt_trace`/`as1probe` diagnosis first; the lead applies every
   identified declaration/placement lever: prototypes, literal/jtbl placements, carves; then one
-  agent per file group). Near-miss passes matched 11/18, first passes 5/20; re-tries of the same
-  near-misses without that diagnosis yield ~0, so stop a file at its stop rule.
+  agent per file group). Near-miss passes matched 11/18 then 14/27, first passes 5/20, but 8/16 on
+  files only the retired Conker tool had tried (2026-11-30); re-tries without that diagnosis yield ~0:
+  stop a file at its stop rule.
 - types: 1 slot while `pending.md` has an unheld item or a names worker wrote a header request
   (mixed-meaning fields: union carve keeping the dominant old name, the dominant rename then goes
   through the close names window so the ledger carries).
@@ -67,13 +66,11 @@ own report is enough between full runs):
   stream with debt > 0 and an unexhausted queue item; a stream whose queue is all EXHAUSTED, held or
   blocked gets none, whatever its debt (names slots: one worker per record, per 3-7 neighbouring
   files' `D_`, or per file of `func_`).
-- one src file in one slot at a time (types batches list theirs in `files.txt`); two concurrent workers (e.g. decomp + cleanup) announce
-  their src file list to the lead and wait for its ack before taking any new file (the lead keeps the holds and sends held lists); names
-  workers check out nothing and never block another slot.
-- the decomp lead may run one hack-stream agent in its own pool (brief-hack.md, merge_record), sharing the file holds.
-Refill a slot the moment its worker reports and its merge lands. No rounds: nothing waits for the
-slowest worker. Names yield falls once every file has had a reader: the leftovers are held items
-(no evidence), macro uses (hand edits, inspected) and rulings; stop names slots there.
+- one src file in one slot at a time (types batches list theirs in `files.txt`); concurrent leads announce their
+  src files and wait for the director's ack before taking a new one; names workers check out nothing. The decomp
+  lead may run one hack-stream agent in its own pool (brief-hack.md, merge_record), sharing the holds.
+Refill a slot the moment its worker reports and its merge lands; nothing waits for the slowest worker.
+Names yield ends once every file has had a reader (leftovers: held items, macro uses, rulings).
 - hack: first every open `uv run tools/fakehunt.py hits` line (one apply item per function: the worker
   diffs the hit against src, merges through `merge_record`, records `diagnose fixed note="fakehunt
   <recipe|remove|plain> hit <path>"`; a ZERO-PERMUTE dir goes to a worker that rewrites the permuter
@@ -104,9 +101,10 @@ the queue as reports land; `tools/names_window.py` applies the whole queue once,
 to new members stales those functions' reviews (carry: `not a pure rename`): one ledger-only
 re-review worker records them before the next window. Every commit passes the gate; a merged file's
 net hacks and cfe warnings never rise. One `merge_record` at a time (concurrent runs race on `git add
-drafts/quality`); workers' shared dk jobs (variants, permute, as1probe) stall its `make expected`:
-expected, never kill them; one permuter run per worker at a time. The close window needs no worker copy anywhere and no open types batch (a copy
-taken before a rename conflicts with it).
+drafts/quality`): with two leads the director passes the token (`MR FREE` / `MR DONE`), each holder runs its
+queued merge_records back to back, then releases. Workers' shared dk jobs (variants, permute, as1probe) stall
+`make expected`: expected, never kill them; one permuter run per worker. The close window needs no worker
+copy anywhere and no open types batch (a copy taken before a rename conflicts with it).
 `[type]`/`[local]` queue lines have no names_window mode: snapshot, edit, `protos.py gen`,
 `merge_gate.sh --commit ... --stage <headers> - - <srcs>`, then `carry` (typedef and record renames
 carry). A carry gap is a worker-sized tooling fix (patch handed over, applied by the lead in a quiet
@@ -117,7 +115,10 @@ commits carry the earliest REV first (a later REV then finds nothing fresh), and
 tools inside such a span (land a `tools/quality.py` change before its first carry or after its last sweep).
 The lead commits build inputs (`include/proto` regenerations, headers, configs) only while no gate
 runs: a build-input commit during a gate ends it `COMMIT_FAILED: HEAD moved during the gate`
-(re-run that merge_record whole: it failed before recording anything).
+(re-run that merge_record whole). Uncommitted placement/carve edits (`config/game/us-rodata.ld`,
+`config/data/us.json`, `scripts/split_game_rodata.py`, `Makefile`) break every concurrent merge_record's
+`make expected`: script each lever, batch a round's levers into one config window the director grants
+between merge_records (one `merge_gate.sh` staging config + docs for all the matches, then `WINDOW DONE`).
 
 ## 5. Close (user asks to stop, or every stream's queue is empty/exhausted/held)
 
@@ -129,9 +130,13 @@ runs: a build-input commit during a gate ends it `COMMIT_FAILED: HEAD moved duri
    new file reports `not at HEAD under its address`, harmless when `quality.py status` shows no prior review),
    plus `--rev <merge>` for cleanup reviews a later match in the same file staled, then the unit's single names window
    (§2: the whole queue, split into 2–3 detached `names_window.py` runs if large), then cleanup-unit §6 steps 2–5 (carry, knowledge
-   queue, ROADMAP `## Code quality` row from `quality.py report`, `sessions.md` row).
+   queue, ROADMAP `## Code quality` row from `quality.py report`, `sessions.md` row). Stale reviews the carry skips:
+   ledger-only re-review workers (no copies) record `review nohit` only; a function whose fix needs an edit stays
+   stale for polish (`blocked` is for another stream's deliverable). Knowledge: one drafting worker per finding range
+   writes a manifest + bodies validated in a scratch store (`quirks.py --root`); the lead files them in order.
 2. `bash autoresearch.sh` again: record start → end debt and each stream's delta in one row of
-   [run-log.md](run-log.md) (keep the last ~10).
+   [run-log.md](run-log.md) (keep the last ~10). FAKE rises when matches keep honest tags and cleanup tags
+   pre-existing steers: read hack progress from sites open.
 3. Fold procedure lessons into the file that owns them (this skill for allocation; the stream skills
    for their own procedure), within the size caps (SKILL.md and references ≤ 150 lines, briefs ≤ 180);
    commit `continue-unit skill: <what changed>`.
