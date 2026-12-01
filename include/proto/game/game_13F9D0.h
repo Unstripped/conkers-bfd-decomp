@@ -35,6 +35,9 @@ s32 func_15114050(struct Game13F9D0Entry *, s32);
 #ifndef PROTO_SKIP_func_151140C4
 s32 func_151140C4(u8 *);
 #endif
+#ifndef PROTO_SKIP_func_15114188
+void func_15114188(void);
+#endif
 #ifndef PROTO_SKIP_func_15114348
 void func_15114348(s32, f32 *, f32 *, f32 *);
 #endif
