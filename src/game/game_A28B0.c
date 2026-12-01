@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include "game_path.h"
 
 /*
  * Reviewed source unit: src/game/game_A28B0.c
@@ -82,7 +83,9 @@ typedef struct GameA28B0State {
     u8 field_251;
     u8 pad252[2];
     u8 field_254;
-    u8 pad255[0xC7];
+    u8 pad255[0x75];
+    s8 field_2CA;
+    u8 pad2CB[0x51];
     GameA28B0NestedState *nested_31C;
     u8 pad320[0xC];
 } GameA28B0State;
@@ -178,12 +181,12 @@ void func_15075650(void) {
             if (currentActor->pad21F[1] >= currentActor->pathIndex) {
                 previous = index - 1;
             }
-            index = currentActor->pad21F[1] + randomU32() % count;
+            index = currentActor->pad21F[1] + randomU32() % count; // FAKE: index (the limit) is reused for the random pick; a separate local moves previous out of a2
             if (index != previous) {
                 currentActor->pathIndex = index;
             }
         }
-    } else if (scriptOperand1 == 0xFF) {
+    } else if (scriptOperand1 == 0xFF) { // ORIG: target re-tests 0xFF (bne $v0,$at at 0x150757A4)
         currentActor->pathIndex = index - 1;
     } else {
         currentActor->pathIndex = scriptOperand1;
@@ -201,27 +204,20 @@ void func_15075650(void) {
     }
     func_15075498();
 }
-typedef struct {
-    u8 pad_0[8];
-    s16 values[1][4];
-} GameA28B0ValueGrid;
-
-extern GameA28B0ValueGrid **pathPointTables;
-
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void scriptOpMoveToPathPointInTime(void) {
     f32 x;
     f32 z;
     f32 distance;
-    u8 *point;
+    GameSpatialPoint *point;
 
     scriptBeginMove();
-    point = (u8 *) pathPointTables[currentActor->pad10F[0x30]] + currentActor->pathIndex * 8;
-    x = (f32) *(s16 *) (point + 8) - currentActor->position_x;
-    z = (f32) *(s16 *) (point + 12) - currentActor->position_z;
+    point = pathPointTables[currentActor->pad10F[0x30]] + currentActor->pathIndex;
+    x = (f32) point[1].x - currentActor->position_x;
+    z = (f32) point[1].z - currentActor->position_z;
     distance = sqrtf(x * x + z * z);
-    x = (f32) (u32) scriptOperand1;
+    x = (f32) (u32) scriptOperand1; // FAKE: x (the point delta) is reused for the divisor; a separate local takes a fresh float register
     *(f32 *) ((u8 *) currentActor + 0x44) = 2.0f * (distance / x);
 }
 void scriptOpJumpIfPathPosition(void) {
@@ -272,12 +268,12 @@ void func_15075AAC(void) {
     f32 absolute_x;
     f32 x;
     f32 z;
-    u8 *point;
+    GameSpatialPoint *point;
 
     scriptBeginMove();
-    point = (u8 *) pathPointTables[currentActor->pad10F[0x30]] + scriptOperand1 * 8;
-    x = (f32) *(s16 *) point - currentActor->position_x;
-    z = (f32) *(s16 *) (point + 4) - currentActor->position_z;
+    point = pathPointTables[currentActor->pad10F[0x30]] + scriptOperand1;
+    x = (f32) point->x - currentActor->position_x;
+    z = (f32) point->z - currentActor->position_z;
     absolute_x = fabsf(x);
     if (fabsf(z) + absolute_x < 40.0f) {
         *(s16 *) ((u8 *) currentActor + 0x21C) = 0;
@@ -399,13 +395,13 @@ void scriptOpJumpToPathPoint(void) {
     f32 dz;
     f32 dx;
     f32 travelTime;
-    void *point;
+    GameSpatialPoint *point;
 
     scriptBeginMove();
     currentActor->pathIndex = scriptOperand1;
-    point = (u8 *)pathPointTables[currentActor->pad10F[0x30]] + (scriptOperand1 * 8);
-    dx = (f32) *(s16 *)((u8 *)point + 8) - currentActor->position_x;
-    dz = (f32) *(s16 *)((u8 *)point + 0xC) - currentActor->position_z;
+    point = pathPointTables[currentActor->pad10F[0x30]] + scriptOperand1;
+    dx = (f32) point[1].x - currentActor->position_x;
+    dz = (f32) point[1].z - currentActor->position_z;
     travelTime = 2.0f * (sqrtf((dx * dx) + (dz * dz)) / *(f32 *)((u8 *)currentActor + 0x44));
     if (travelTime < 12.0f) {
         *(f32 *)((u8 *)currentActor + 0x44) *= travelTime * D_8009A140;
@@ -552,7 +548,7 @@ void func_15076768(void) {
         pos[0] = a1->x_position;
         pos[1] = -390.0f;
         pos[2] = a1->z_position;
-        dummy_label_222019: ;
+        dummy_label_222019: ; // FAKE: unused label ends the statement run so as1 keeps the pos[2] store ahead of the collisionHitFromState delay slot
         collisionHitFromState(sp20, (GameA28B0State *)a1);
         func_1514B364(pos, sp20, 0xFF, 0);
         break;
@@ -582,11 +578,6 @@ typedef struct GameA28B0ObjectSlot {
 
 extern void *modelInfoTable[];
 
-typedef struct D4IActorView {
-    u8 pad0[0x2CA];
-    s8 field_2CA;
-} D4IActorView;
-
 void func_150768DC(void) {
     f32 distance;
     f32 nearest;
@@ -596,13 +587,13 @@ void func_150768DC(void) {
     s32 selfIndex;
     s32 width;
     u8 direction;
+    u8 selected;
     u8 *record;
 
     nearest = scriptOperand0 * 8;
     currentActor->field_A8 = 0;
-    selfIndex = (GameA28B0ObjectSlot *)currentActor - (GameA28B0ObjectSlot *)&actors;
-    other = (GameA28B0State *)&actors;
-    for (index = 0; index != 25; index++, other = (GameA28B0State *)((u8 *)other + 0x32C)) {
+    selfIndex = currentActor - actors;
+    for (index = 0, other = actors; index != 25; index++, other++) {
         if (other->field_0 != 0 && *((u8 *)other + 0x1CA) != 0 && (*(s32 *)((u8 *)other + 0xF8) & 0x20) &&
             index != selfIndex && (scriptOperand1 != 0 || other->modelIndex != currentActor->modelIndex)) {
             if (fabsf(currentActor->position_y - other->position_y) > 50.0f) {
@@ -614,7 +605,7 @@ void func_150768DC(void) {
                 width = record[0x17];
                 direction = yawFromXZDelta(other->position_x - currentActor->position_x,
                                            currentActor->position_z - other->position_z, 0) >> 8;
-                if ((((currentActor->field_76 >> 8) + ((D4IActorView *)currentActor)->field_2CA - direction +
+                if ((((currentActor->field_76 >> 8) + currentActor->field_2CA - direction +
                       width / 2) & 0xFF) < width) {
                     currentActor->field_A8 = index + 0x80;
                     nearest = distance;
@@ -626,8 +617,8 @@ void func_150768DC(void) {
         *(s32 *)((u8 *)currentActor + 0x218) = actorFindScript(0, scriptOperand3);
         *(s32 *)((u8 *)currentActor + 0x218) -= 5;
         if (scriptOperand2 != 0) {
-            direction = currentActor->field_A8;
-            target = (GameA28B0State *)((u8 *)&actors + (direction & 0x7F) * 0x32C);
+            selected = currentActor->field_A8;
+            target = &actors[selected & 0x7F];
             *(s32 *)((u8 *)target + 0x218) = 0;
             target->field_232 = scriptOperand2;
             target->targetSlot = selfIndex;
@@ -658,7 +649,7 @@ void func_15076B94(void) {
         }
     }
 }
-void func_1506160C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+void func_1506160C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4); // PROTO: the definition takes (u8 *, u8, u8, u8, u8); the callers pass s32 operands and the target emits no u8 masking, so the u8 prototype adds andi (+16 bytes in func_150771F0)
 
 void func_15076C7C(void) {
     func_1506160C((u8 *)currentActor, 1, scriptOperand0, 0, 0);
@@ -678,12 +669,11 @@ void scriptOpSetXZVelocity(void) {
 }
 
 void scriptOpSetScale(void) {
-    f32 scale = 0.01f;
     s16 x = scriptOperand0 | (scriptOperand1 << 8);
     s16 y = scriptOperand2 | (scriptOperand3 << 8);
 
-    *(f32 *) ((u8 *) currentActor + 0x14C) = (f32) x * scale;
-    *(f32 *) ((u8 *) currentActor + 0x150) = (f32) y * scale;
+    *(f32 *) ((u8 *) currentActor + 0x14C) = (f32) x * 0.01f;
+    *(f32 *) ((u8 *) currentActor + 0x150) = (f32) y * 0.01f;
     *(f32 *) ((u8 *) currentActor + 0x154) = *(f32 *) ((u8 *) currentActor + 0x14C);
     *(f32 *) ((u8 *) currentActor + 0x158) = *(f32 *) ((u8 *) currentActor + 0x150);
     actorSetScale((u8 *)currentActor, *(f32 *) ((u8 *) currentActor + 0x14C), *(f32 *) ((u8 *) currentActor + 0x150));
@@ -703,8 +693,8 @@ void func_15076E50(void) {
     scriptBeginMove();
     *(f32 *)((u8 *)currentActor + 0x20) = (f32) ((f32) (randomU32() % 20U) + 55.0f);
     *(f32 *)((u8 *)currentActor + 0x24) = 2.0f;
-    currentActor->field_78 = (u16) (randomU32(&currentActor) % 65535U);
-    *(f32 *)((u8 *)currentActor + 0x3C) = (f32) ((randomU32(&currentActor) % 20U) + 0xF);
+    currentActor->field_78 = (u16) (randomU32() % 65535U);
+    *(f32 *)((u8 *)currentActor + 0x3C) = (f32) ((randomU32() % 20U) + 0xF);
     *(f32 *)((u8 *)currentActor + 0x44) = (f32) *(f32 *)((u8 *)currentActor + 0x3C);
     currentActor->pad223[0] = 7;
 }
@@ -886,16 +876,17 @@ void func_150779A8(void) {
 extern u8 currentActorIndex;
 
 void func_150779D4(void) {
-    s32 *other;
+    GameA28B0State *other;
     u8 slot;
-    f32 distance;
     f32 threshold;
 
     slot = 0;
     if (scriptOperand2 != 0) {
         slot = currentActor->targetSlot;
     }
-    if ((slot != *(u8 *) &currentActorIndex) && ((other = (s32 *) ((u8 *) &actors + slot * 0x32C), (*(s32 *)((u8 *)other + 0) != 1)) || (*(u8 *)((u8 *)other + 0x65) == 0)) && ((distance = actorDistanceXZ(currentActor, other)) < (threshold = (f32) (scriptOperand3 * 8)))) {
+    if ((currentActorIndex != slot) &&
+        (((other = &actors[slot])->field_0 != 1) || (other->linkedSlot == 0)) &&
+        (actorDistanceXZ(currentActor, other) < (threshold = (f32) (scriptOperand3 * 8)))) { // FAKE: threshold local pins the compare operand to $f2
         scriptJump((s32) scriptOperand0);
     }
 }
@@ -911,7 +902,7 @@ void func_15077B14(void) {
     currentActor->pad24B[1] = scriptOperand0;
     currentActor->pad24B[2] = scriptOperand1;
 }
-void actorPlaySound();
+void actorPlaySound(s32, void *); // PROTO: the definition takes (s32, Game83300DispatchState *), a game_83300.c actor view; this file's actor is GameA28B0State *
 
 void scriptOpPlaySound(void) {
     actorPlaySound((scriptOperand0 << 8) + scriptOperand1, currentActor);
@@ -976,9 +967,9 @@ void scriptOpMoveToPathPoint(void) {
     if (scriptOperand0 != 0xFA) {
         currentActor->pathIndex = scriptOperand0;
     }
-    currentActor->position_x = pathPointTables[currentActor->pad10F[0x30]]->values[currentActor->pathIndex][0];
-    currentActor->position_y = pathPointTables[currentActor->pad10F[0x30]]->values[currentActor->pathIndex][1];
-    currentActor->position_z = pathPointTables[currentActor->pad10F[0x30]]->values[currentActor->pathIndex][2];
+    currentActor->position_x = pathPointTables[currentActor->pad10F[0x30]][currentActor->pathIndex + 1].x;
+    currentActor->position_y = pathPointTables[currentActor->pad10F[0x30]][currentActor->pathIndex + 1].y;
+    currentActor->position_z = pathPointTables[currentActor->pad10F[0x30]][currentActor->pathIndex + 1].z;
 }
 /* Call context: func_10012718: unique active project prototype */
 void func_10012718(u16, u8 *, s32, s16, s32);
@@ -1005,14 +996,14 @@ void func_15077F64(void) {
     s32 pad[2];
     u8 angle;
     u8 mode;
-    s16 *point;
+    GameSpatialPoint *point;
     f32 x;
     f32 z;
 
     mode = scriptOperand0 - 1;
-    point = (s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + currentActor->pathIndex * 8);
-    x = (f32)point[4] - currentActor->position_x;
-    z = currentActor->position_z - (f32)point[6];
+    point = pathPointTables[currentActor->pad10F[0x30]] + currentActor->pathIndex;
+    x = (f32)point[1].x - currentActor->position_x;
+    z = currentActor->position_z - (f32)point[1].z;
     currentActor->field_78 = yawFromXZDelta(x, z, 0);
     angle = (currentActor->field_78 - currentActor->field_76) >> 8;
     if (angle & 0x80) {
@@ -1054,15 +1045,15 @@ void scriptOpJumpIfPathPointDistance(void) {
     f32 x;
     f32 z;
     f32 distance;
-    s16 *point;
+    GameSpatialPoint *point;
     s32 index;
 
     index = scriptOperand1 + 1;
-    point = (s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + index * 8);
-    x = (f32)point[0] - currentActor->position_x;
-    z = (f32)point[2] - currentActor->position_z;
+    point = &pathPointTables[currentActor->pad10F[0x30]][index];
+    x = (f32)point->x - currentActor->position_x;
+    z = (f32)point->z - currentActor->position_z;
     distance = sqrtf(x * x + z * z);
-    x = (f32)(scriptOperand3 * 8);
+    x = (f32)(scriptOperand3 * 8); // FAKE: x (the point delta) is reused for the threshold; a separate local takes a fresh float register
     if (((scriptOperand2 == 0) && (distance < x)) ||
         ((scriptOperand2 != 0) && (x < distance))) {
         scriptJump(scriptOperand0);
@@ -1086,8 +1077,6 @@ void scriptOpSetTargetById(void) {
         currentActor->targetSlot = 0;
     }
 }
-extern f32 D_800CC2E8;
-
 void scriptOpJumpIfTargetDistance(void) {
     f32 measured;
     f32 threshold;
@@ -1150,9 +1139,9 @@ void func_15078544(void) {
     }
     x += offset_x * sine + offset_z * cosine;
     z += offset_z * sine - offset_x * cosine;
-    pathPointTables[currentActor->pad10F[0x30]]->values[scriptOperand0][0] = (s32)x;
-    pathPointTables[currentActor->pad10F[0x30]]->values[scriptOperand0][1] = (s32)y;
-    pathPointTables[currentActor->pad10F[0x30]]->values[scriptOperand0][2] = (s32)z;
+    pathPointTables[currentActor->pad10F[0x30]][scriptOperand0 + 1].x = (s32)x;
+    pathPointTables[currentActor->pad10F[0x30]][scriptOperand0 + 1].y = (s32)y;
+    pathPointTables[currentActor->pad10F[0x30]][scriptOperand0 + 1].z = (s32)z;
 }
 extern u8 D_800CC5A0[];
 
@@ -1173,18 +1162,16 @@ void func_15078874(void) {
 void func_15078890(void) {
     u32 mode = scriptOperand2;
 
-    if (((mode == 0) && (scriptOperand1 == *(u8 *)((u8 *)currentActor + 0x251))) || ((mode == 1) && (scriptOperand1 != *(u8 *)((u8 *)currentActor + 0x251)))) {
+    if (((mode == 0) && (currentActor->field_251 == scriptOperand1)) || ((mode == 1) && (currentActor->field_251 != scriptOperand1))) {
         scriptJump((s32) scriptOperand0);
     }
 }
-extern u8 D_800CC521;
-
 void func_15078900(void) {
     if (scriptOperand3 != 0) {
         if (currentActor->targetSlot == 0) {
             scriptJump((s32) scriptOperand0);
         }
-    } else if (((scriptOperand2 == 0) && (scriptOperand1 == *(&D_800CC521 + (currentActor->targetSlot * 0x32C)))) || ((scriptOperand2 == 1) && (scriptOperand1 != *(&D_800CC521 + (currentActor->targetSlot * 0x32C))))) {
+    } else if (((scriptOperand2 == 0) && (scriptOperand1 == actors[currentActor->targetSlot].field_251)) || ((scriptOperand2 == 1) && (scriptOperand1 != actors[currentActor->targetSlot].field_251))) {
         scriptJump((s32) scriptOperand0);
     }
 }
@@ -1212,7 +1199,6 @@ extern s32 D_800CC5B4;
 extern s32 D_800CC5B8;
 extern s32 D_800CC5BC;
 extern void *D_800CC5EC;
-extern u8 D_800CC2D4;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A28B0/scriptEvalActorCondition.s")
 s32 scriptEvalActorCondition(s32);
@@ -1273,7 +1259,7 @@ void func_150791F0(void) {
     currentActor->pad10F[0xBA] = scriptOperand0;
 }
 /* Call context: func_1505D024: unique active project prototype */
-s32 func_1505D024();
+s32 func_1505D024(void *, s32, u16, s32);
 extern s32 scenePointTable;
 
 void func_15079228(void) {
@@ -1281,13 +1267,13 @@ void func_15079228(void) {
     f32 pointZ;
     struct178 *point;
     s32 rawAngle;
-    s32 angle;
+    u16 angle;
 
-    point = (struct178 *)((u8 *)scenePointTable + (((struct127 *)currentActor)->unk251 * sizeof(struct178)));
+    point = (struct178 *)((u8 *)scenePointTable + (currentActor->field_251 * sizeof(struct178)));
     pointX = point->x;
     pointZ = point->z;
-    rawAngle = yawFromXZDelta(((struct127 *)currentActor)->x_position - pointX, pointZ - ((struct127 *)currentActor)->z_position, 0);
-    angle = rawAngle & 0xFFFF;
+    rawAngle = yawFromXZDelta(currentActor->position_x - pointX, pointZ - currentActor->position_z, 0);
+    angle = rawAngle;
     if (rawAngle == 0) {
         angle = 1;
     }
@@ -1332,19 +1318,18 @@ void func_150793D8(void) {
     f32 offset_x;
     f32 offset_z;
     f32 offset_y;
-    u32 random;
+    s32 pad;
     u16 angle;
     s16 x;
     s16 z;
 
-    x = (s32)((GameA28B0State *)&actors)->position_x;
-    z = (s32)((GameA28B0State *)&actors)->position_z;
+    x = (s32)actors[0].position_x;
+    z = (s32)actors[0].position_z;
     if ((x < -1180) || (x > 1180) || (z < -1180) || (z > 1180)) {
         x = 0;
         z = 0;
     }
-    random = randomU32();
-    angle = random;
+    angle = randomU32();
     func_1505A184(angle, 550.0f, 0.0f, &offset_x, &offset_z, &offset_y);
     x = (s32)(x + offset_x);
     z = (s32)(z + offset_z);
@@ -1360,19 +1345,19 @@ void func_150793D8(void) {
     if (z > 1200) {
         z = 1200;
     }
-    *(s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + scriptOperand0 * 8 + 8) = x;
-    *(s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + scriptOperand0 * 8 + 0xC) = z;
+    pathPointTables[currentActor->pad10F[0x30]][scriptOperand0 + 1].x = x;
+    pathPointTables[currentActor->pad10F[0x30]][scriptOperand0 + 1].z = z;
 }
 
 void scriptOpSetJumpVelocityToTarget(void) {
     f32 distance;
     f32 travelTime;
 
-    distance = actorDistanceXZ(currentActor, (s32 *) ((u8 *) &actors + currentActor->targetSlot * 0x32C));
-    *(f32 *)((u8 *)currentActor + 0x44) = (f32) *(f32 *)((u8 *)currentActor + 0x3C);
-    travelTime = 2.0f * (distance / *(f32 *)((u8 *)currentActor + 0x44));
+    distance = actorDistanceXZ(currentActor, &actors[currentActor->targetSlot]);
+    currentActor->field_44 = *(f32 *)((u8 *)currentActor + 0x3C);
+    travelTime = 2.0f * (distance / currentActor->field_44);
     *(f32 *)((u8 *)currentActor + 0x20) = (f32) (*(f32 *)((u8 *)currentActor + 0x24) * travelTime * 0.5f);
-    *(f32 *)((u8 *)currentActor + 0x20) += 2.0f * ((*(f32 *) ((u8 *) &D_800CC2E8 + currentActor->targetSlot * 0x32C) - currentActor->position_y) / travelTime);
+    *(f32 *)((u8 *)currentActor + 0x20) += 2.0f * ((actors[currentActor->targetSlot].position_y - currentActor->position_y) / travelTime);
 }
 typedef struct GameA28B0ResetState {
     u8 pad0[0x218];
@@ -1419,8 +1404,8 @@ void func_15079790(void) {
     currentActor->modelIndex = 0x3A;
     x = (randomU32() % 500U) - 250;
     z = (randomU32() % 500U) - 250;
-    currentActor->position_x = (f32) (*(s16 *) pathPointTables[currentActor->pad10F[0x30]] + x);
-    currentActor->position_z = (f32) (*(s16 *) ((u8 *) pathPointTables[currentActor->pad10F[0x30]] + 4) + z);
+    currentActor->position_x = (f32) (pathPointTables[currentActor->pad10F[0x30]][0].x + x);
+    currentActor->position_z = (f32) (pathPointTables[currentActor->pad10F[0x30]][0].z + z);
 }
 
 void scriptOpBeginMoveAtPlayerSpeed(void) {
@@ -1452,19 +1437,19 @@ void func_15079928(void) {
     func_1507E7E4(currentActor, scriptOperand0, scriptOperand3, value, 0);
 }
 /* Call context: func_1507EB4C: unique active project prototype */
-void func_1507EB4C();
+void func_1507EB4C(void *, s32); // PROTO: the definition takes (struct GameAB760State *, s32), a game_AB760.c actor view; this file's actor is GameA28B0State *
 
 void func_15079988(void) {
     func_1507EB4C(currentActor, (s32) scriptOperand0);
 }
 void scriptOpPlaySoundRandomVariant(void) {
-    s32 var_a0;
+    s32 sound;
 
-    var_a0 = (scriptOperand0 << 8) + scriptOperand1;
+    sound = (scriptOperand0 << 8) + scriptOperand1;
     if (scriptOperand2 != 0) {
-        var_a0 += randomU32(var_a0) % (u8) scriptOperand2;
+        sound += randomU32() % (u8) scriptOperand2;
     }
-    actorPlaySound(var_a0, currentActor);
+    actorPlaySound(sound, currentActor);
 }
 void func_15079A28(void) {
     currentActor->pad252[0] = scriptOperand0;
@@ -1478,13 +1463,13 @@ void func_15079A58(void) {
 
 
 s32 func_15079A98(s32 slot) {
-    u8 *point;
-    u8 *actor;
+    GameSpatialPoint *point;
+    GameA28B0State *actor;
 
-    point = (u8 *)pathPointTables[currentActor->pad10F[0x30]];
-    actor = (u8 *)&actors + (slot * 0x32C);
-    return yawFromXZDelta((f32)*(s16 *)((u8 *)point + 0) - *(f32 *)(actor + 0x14),
-                  *(f32 *)(actor + 0x1C) - (f32)*(s16 *)((u8 *)point + 4),
+    point = pathPointTables[currentActor->pad10F[0x30]];
+    actor = &actors[slot];
+    return yawFromXZDelta((f32)point->x - actor->position_x,
+                  actor->position_z - (f32)point->z,
                   0);
 }
 extern s16 D_800CC264;
@@ -1500,7 +1485,7 @@ void func_15079F50(void) {
     currentActor->field_23B = scriptOperand0;
 }
 void func_15079F6C(void) {
-    unsigned tmp0 = scriptOperand0;
+    unsigned tmp0 = scriptOperand0; // FAKE: tmp0/tmp1 locals and the no-op & 0xFFu below steer the operand loads and the $t ring
     unsigned tmp1 = scriptOperand1 & 0xFFu;
 
     ((struct127 *)currentActor)->unk224 = (tmp0 << 8) | tmp1;
@@ -1536,27 +1521,27 @@ void func_1507A100(void) {
     s32 value;
 
     value = ((s8)scriptOperand2 << 8) | scriptOperand3;
-    pathPointTables[currentActor->pad10F[0x30]]->values[scriptOperand0][scriptOperand1] =
+    ((s16 (*)[4]) &pathPointTables[currentActor->pad10F[0x30]][1])[scriptOperand0][scriptOperand1] =
         value;
 }
 
 void scriptOpMatchPlayerSpeed(void) {
     s32 speed;
-    s32 var_v1;
+    s32 bound;
 
     speed = (s32) (*(f32 *) &D_800CC30C + (f32) (s8) scriptOperand2);
-    var_v1 = scriptOperand1;
-    if (speed < var_v1) {
-        speed = var_v1;
+    bound = scriptOperand1;
+    if (speed < bound) {
+        speed = bound;
     } else {
-        var_v1 = scriptOperand0;
-        if (var_v1 < speed) {
-            speed = var_v1;
+        bound = scriptOperand0;
+        if (bound < speed) {
+            speed = bound;
         }
     }
-    *(f32 *)((u8 *)currentActor + 0x44) = (f32) speed;
-    if (*(f32 *)((u8 *)currentActor + 0x44) == 1.0f) {
-        *(f32 *)((u8 *)currentActor + 0x44) = 0.5f;
+    currentActor->field_44 = (f32) speed;
+    if (currentActor->field_44 == 1.0f) {
+        currentActor->field_44 = 0.5f;
     }
 }
 void scriptOpWait(void) {
@@ -1600,21 +1585,18 @@ void func_1507A3CC(void) {
 }
 
 s32 scriptReadOperandWord(void) {
-    return (((((scriptOperand0 << 12) << 12) | ((scriptOperand1 << 8) << 8)) | ((scriptOperand2 << 4) << 4)) | (scriptOperand3 & 0xFF));
+    return (((((scriptOperand0 << 12) << 12) | ((scriptOperand1 << 8) << 8)) | ((scriptOperand2 << 4) << 4)) | (scriptOperand3 & 0xFF)); // FAKE: split shifts and the no-op & 0xFF steer the operand load order and sll scheduling (plain << 24/16/8 loads operand1 first)
 }
 void scriptOpShowOnlyParts(void) {
-    s32 tmp = ((((scriptOperand0 << 12) << 12) | ((scriptOperand1 << 8) << 8)) | ((scriptOperand2 << 4) << 4)) | (scriptOperand3 & 0xFF);
+    s32 tmp = ((((scriptOperand0 << 12) << 12) | ((scriptOperand1 << 8) << 8)) | ((scriptOperand2 << 4) << 4)) | (scriptOperand3 & 0xFF); // FAKE: split shifts and the no-op & 0xFF steer the operand load order and sll scheduling
     ((struct127 *)currentActor)->hiddenPartMask = ~(tmp | 1);
 }
-void scriptOpShowParts(void)
-{
-  struct127 *new_var;
-  s32 tmp = ((((scriptOperand0 << 16) << 8) | (((((((((((scriptOperand1 & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) << 0x10)) | ((scriptOperand2 << 3) << 5)) | (scriptOperand3 & 0xFFu);
-  new_var = (0, (struct127 *)currentActor);
-  new_var->hiddenPartMask &= ~tmp;
+void scriptOpShowParts(void) {
+    s32 tmp = ((((scriptOperand0 << 16) << 8) | (((((((((((scriptOperand1 & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) << 0x10)) | ((scriptOperand2 << 3) << 5)) | (scriptOperand3 & 0xFFu); // FAKE: split shifts and the ten no-op & 0xFFFF advance the $t ring so the operand temps land in the target registers
+    ((struct127 *)currentActor)->hiddenPartMask &= ~tmp;
 }
 void scriptOpHideParts(void) {
-    s32 tmp = ((((scriptOperand0 << 12) << 12) | ((scriptOperand1 << 8) << 8)) | ((scriptOperand2 << 4) << 4)) | (scriptOperand3 & 0xFF);
+    s32 tmp = ((((scriptOperand0 << 12) << 12) | ((scriptOperand1 << 8) << 8)) | ((scriptOperand2 << 4) << 4)) | (scriptOperand3 & 0xFF); // FAKE: split shifts and the no-op & 0xFF steer the operand load order and sll scheduling
     ((struct127 *)currentActor)->hiddenPartMask |= tmp;
 }
 void scriptOpSetPathStep(void) {
@@ -1652,14 +1634,15 @@ void scriptOpSetPathStep(void) {
 void func_1507A620(void) {
     GameA28B0State *other;
     GameA28B0State *state;
+    u8 slot;
     u16 angle;
 
     state = currentActor;
-    angle = state->targetSlot;
+    slot = state->targetSlot;
     if (scriptOperand1 != 0) {
         angle = state->field_78 >> 8;
     } else {
-        other = (GameA28B0State *) ((u8 *)&actors + angle * 0x32C);
+        other = &actors[slot];
         angle = (currentActor->field_7A - yawFromXZDelta(other->position_x - state->position_x,
                            state->position_z - other->position_z, 0)) >> 8;
     }
@@ -1725,7 +1708,7 @@ void func_1507A8A8(void) {
 }
 
 void func_1507A8EC(void) {
-    if (scriptOperand1 == *(&D_800CC2D4 + (currentActor->targetSlot * 0x32C))) {
+    if (scriptOperand1 == actors[currentActor->targetSlot].modelIndex) {
         scriptOperand2 ^= 1;
     }
     if (scriptOperand2 != 0) {
@@ -1838,7 +1821,7 @@ void func_1507B058(void) {
     savedActor = currentActor;
     savedIndex = (s32) currentActorIndex;
     currentActor = findOwnedActor(currentActor, 0);
-    currentActorIndex = (u8) ((s32) ((u8 *) currentActor - (u8 *) &actors) / 812);
+    currentActorIndex = (u8) (currentActor - actors);
     if (currentActor != 0) {
         switch (scriptOperand0) {
         case 0:
@@ -1992,7 +1975,7 @@ void func_1507B578(void) {
     *(f32 *)((u8 *)currentActor + 0x114) = (f32)(u32)scriptOperand1;
 }
 void func_1507B5C4(void) {
-    if (scriptOperand1 == *(u8 *)((u8 *)currentActor->nested_31C + 0x75)) {
+    if (currentActor->nested_31C->field_75 == scriptOperand1) {
         scriptOperand2 ^= 1;
     }
     if (scriptOperand2 != 0) {
@@ -2070,9 +2053,9 @@ void scriptOpRunEffectHandler(void) {
     }
 }
 void func_1507B8F4(void) {
-    void *nested;
+    GameA28B0NestedState *nested;
 
-    if ((multiplayerActive != 0) && ((scriptOperand1 != 0) || ((nested = *(void **)((u8 *)currentActor + 0x31C), (nested != 0)) && (*(u8 *)((u8 *)nested + 0x84) != 0)))) {
+    if ((multiplayerActive != 0) && ((scriptOperand1 != 0) || (((nested = currentActor->nested_31C) != 0) && (*(u8 *)((u8 *)nested + 0x84) != 0)))) {
         scriptJump((s32) scriptOperand0);
     }
 }
@@ -2086,16 +2069,16 @@ void func_1507B974(void) {
     linkedSlot = currentActor->linkedSlot;
     pathActor = currentActor;
     if (linkedSlot != 0) {
-        pathActor = (GameA28B0State *) ((linkedSlot * 0x32C - 0x32C) + (u8 *)&actors);
+        pathActor = &actors[linkedSlot - 1];
     }
-    if (scriptOperand1 == *(u16 *) (((u8 *)pathPointTables[pathActor->pad10F[0x30]] + (pathActor->pathIndex * 8) + (scriptOperand3 * 8)) + 6)) {
+    if (scriptOperand1 == *(u16 *)pathPointTables[pathActor->pad10F[0x30]][pathActor->pathIndex + scriptOperand3].unknown6) {
         scriptOperand2 ^= 1;
     }
     if (scriptOperand2 != 0) {
         scriptJump((s32) scriptOperand0);
     }
 }
-void func_15060A9C();
+void func_15060A9C(s32, void *); // PROTO: the definition takes (s32, Game83300DispatchState *), a game_83300.c actor view; this file's actor is GameA28B0State *
 
 void func_1507BA48(void) {
     u16 value;
