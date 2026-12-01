@@ -135,32 +135,43 @@ void func_150F4570(Vec3f *arg0, Vec3f *arg1, u8 arg2,
 void func_1514373C(f32, f32, f32 *, f32 *);
 extern f32 frameDelta;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150F48D0 CURRENT (590) */
-void *func_150F48D0(u8 *arg0) {
-    u8 *temp_v0;
-    f32 sp20;
-    f32 sp1C;
+typedef struct D6JGame121A20Particle {
+    u8 pad0[0x20];
+    Vec3f rotation;
+    u8 pad2C[0xC];
+    Vec3f position;
+    Vec3f velocity;
+    Vec3f spin;
+    u8 pad5C[0x114];
+    Game121A20Motion motion;
+} D6JGame121A20Particle;
 
-    temp_v0 = (void *)(arg0 + 0x170);
-    *(f32 *)((u8 *)arg0 + 0x170) = (f32) (*(f32 *)((u8 *)arg0 + 0x170) - frameDelta);
-    if (*(f32 *)((u8 *)arg0 + 0x170) <= 0.0f) {
+s32 func_150F48D0(D6JGame121A20Particle *particle) {
+    Game121A20Motion *motion;
+
+    motion = &particle->motion;
+    motion->duration -= frameDelta;
+    if (motion->duration <= 0.0f) {
         return 0;
     }
-    func_1514373C(*(f32 *)((u8 *)temp_v0 + 0x10), *(f32 *)((u8 *)temp_v0 + 0x20), &sp1C, &sp20);
-    *(f32 *)((u8 *)temp_v0 + 0x10) += *(f32 *)((u8 *)temp_v0 + 0x14) * frameDelta;
-    *(f32 *)((u8 *)temp_v0 + 4) += *(f32 *)((u8 *)arg0 + 0x44) * frameDelta;
-    *(f32 *)((u8 *)temp_v0 + 8) += *(f32 *)((u8 *)arg0 + 0x48) * frameDelta;
-    *(f32 *)((u8 *)temp_v0 + 0xC) += *(f32 *)((u8 *)arg0 + 0x4C) * frameDelta;
-    *(f32 *)((u8 *)arg0 + 0x38) = (f32) ((*(f32 *)((u8 *)temp_v0 + 0x18) * sp1C) + *(f32 *)((u8 *)temp_v0 + 4));
-    *(f32 *)((u8 *)arg0 + 0x3C) = (f32) (*(f32 *)((u8 *)temp_v0 + 8) + sp20);
-    *(f32 *)((u8 *)arg0 + 0x40) = (f32) (*(f32 *)((u8 *)temp_v0 + 0xC) - (*(f32 *)((u8 *)temp_v0 + 0x1C) * sp1C));
-    *(f32 *)((u8 *)arg0 + 0x20) += *(f32 *)((u8 *)arg0 + 0x50) * frameDelta;
-    *(f32 *)((u8 *)arg0 + 0x24) += *(f32 *)((u8 *)arg0 + 0x54) * frameDelta;
-    *(f32 *)((u8 *)arg0 + 0x28) += *(f32 *)((u8 *)arg0 + 0x58) * frameDelta;
-    return temp_v0;
+    {
+        f32 offsetY;
+        f32 offsetX;
+
+        func_1514373C(motion->angle, motion->radius, &offsetX, &offsetY);
+        motion->angle += motion->rate * frameDelta;
+        motion->position.x += particle->velocity.x * frameDelta;
+        motion->position.y += particle->velocity.y * frameDelta;
+        motion->position.z += particle->velocity.z * frameDelta;
+        particle->position.x = motion->position.x + offsetX * motion->cosine;
+        particle->position.y = motion->position.y + offsetY;
+        particle->position.z = motion->position.z - offsetX * motion->sine;
+    }
+    particle->rotation.x += particle->spin.x * frameDelta;
+    particle->rotation.y += particle->spin.y * frameDelta;
+    particle->rotation.z += particle->spin.z * frameDelta;
+    // ORIG: no return on this path; v0 still holds motion (non-zero) at 0x150F4A28
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150F48D0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_121A20/func_150F48D0.s")
 
 typedef struct GameF4A38Actor {
     u8 pad0[0x38];

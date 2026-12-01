@@ -3,10 +3,14 @@
 #define PROTO_GAME_GAME_121A20_H
 #include "types.h"
 #include "game_vec.h"
+struct D6JGame121A20Particle;
 struct Game121A20State;
 struct GameF4A38Actor;
 #ifndef PROTO_SKIP_func_150F4570
 void func_150F4570(Vec3f *, Vec3f *, u8, f32, f32, f32, u8, s32, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_150F48D0
+s32 func_150F48D0(struct D6JGame121A20Particle *);
 #endif
 #ifndef PROTO_SKIP_func_150F4A38
 s32 func_150F4A38(struct GameF4A38Actor *);
