@@ -3,8 +3,12 @@
 #define PROTO_GAME_GAME_1D0840_H
 #include "types.h"
 #include "PR/gbi.h"
+struct Game1D0840FadeParticle;
+struct Game1D0840LinkNode;
+struct Game1D0840Node;
 struct Game1D0840TimedObject;
-struct Game1D0840TransformRequest;
+struct Game1D0840TimedState;
+union Game1D0840Message;
 #ifndef PROTO_SKIP_func_151A3390
 void func_151A3390(u8 *, u8);
 #endif
@@ -15,36 +19,42 @@ void *func_151A3504(void *, u8);
 s32 func_151A361C(struct Game1D0840TimedObject *);
 #endif
 #ifndef PROTO_SKIP_func_151A3BE4
-Gfx *func_151A3BE4(u8 *, Gfx *, s16);
+Gfx *func_151A3BE4(struct Game1D0840TimedObject *, Gfx *, s16);
 #endif
 #ifndef PROTO_SKIP_func_151A4590
 void func_151A4590(void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151A4638
-void func_151A4638(f32, f32, f32, f32, f32, f32, u8 *);
+void func_151A4638(f32, f32, f32, f32, f32, f32, struct Game1D0840Node *);
 #endif
 #ifndef PROTO_SKIP_func_151A483C
-s32 func_151A483C(u8 *, s32);
+s32 func_151A483C(struct Game1D0840FadeParticle *, s32);
 #endif
 #ifndef PROTO_SKIP_func_151A4900
-s32 func_151A4900(u8 *, s32);
+s32 func_151A4900(struct Game1D0840FadeParticle *, s32);
 #endif
 #ifndef PROTO_SKIP_func_151A499C
 void func_151A499C(void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151A4A38
-void func_151A4A38(u8 *);
+void func_151A4A38(struct Game1D0840LinkNode *);
 #endif
 #ifndef PROTO_SKIP_func_151A4CE0
-void func_151A4CE0(void *, void *, u8);
+void func_151A4CE0(struct Game1D0840TimedObject *, union Game1D0840Message *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151A4D88
-void func_151A4D88(void *, u8 *, u8);
+void func_151A4D88(struct Game1D0840LinkNode *, union Game1D0840Message *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151A4E34
-s32 func_151A4E34(struct Game1D0840TransformRequest *, f32 *);
+s32 func_151A4E34(struct Game1D0840TimedState *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_151A4E9C
-void func_151A4E9C(void *);
+void func_151A4E9C(struct Game1D0840TimedObject *);
+#endif
+#ifndef PROTO_SKIP_func_151A4ECC
+void func_151A4ECC(struct Game1D0840LinkNode *);
+#endif
+#ifndef PROTO_SKIP_func_151A4F7C
+void func_151A4F7C(struct Game1D0840LinkNode *, union Game1D0840Message *, u8);
 #endif
 #endif
