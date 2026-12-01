@@ -238,18 +238,13 @@ typedef struct Game12C1E0Particle {
     u8 tail[0xB];
 } Game12C1E0Particle;
 
-void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
-extern f32 D_800A2124, D_800A2128, D_800A212C;
+void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern u8 defaultVertexColors;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150FF474 CURRENT (1272) */
 void func_150FF474(void *arg0, void *arg1, u8 arg2, s32 arg3) {
     u8 index;
     Game12C1E0Particle packet;
-    register f32 sizeRange;
-    register f32 magnitudeRange;
-    register f32 magnitudeBase;
-    register s32 variant;
+    s32 variant;
 
     packet.kind = 0x5F;
     packet.mode = 5;
@@ -271,27 +266,19 @@ void func_150FF474(void *arg0, void *arg1, u8 arg2, s32 arg3) {
     packet.field4C = 0xFF;
     packet.field48 = 0;
     packet.duration = (randomU32() & 3) + 3;
-    magnitudeBase = D_800A2124;
-    magnitudeRange = D_800A2128;
-    sizeRange = D_800A212C;
-    index = 0;
-    do {
-        packet.size = randomUnitFloat() * sizeRange + 5.0f;
-        packet.magnitude = randomUnitFloat() * magnitudeRange + magnitudeBase;
+    for (index = 0; index < 6; index++) {
+        packet.size = randomUnitFloat() * 11.1f + 5.0f;
+        packet.magnitude = randomUnitFloat() * (3.482f - 2.483f) + 2.483f;
         packet.direction = ((Vec3i *)arg1)[index];
-        packet.brightness = ((u32)randomU32() % 156U) + 0x64;
+        packet.brightness = randomU32() % 156 + 100;
         if (randomU32() & 1) {
             variant = 2;
         } else {
             variant = 0;
         }
-        func_1513D2F0((s32)&packet, (s32)&defaultVertexColors,
-                     0, 0, 0, 0x1B, variant + 1, 0, 0, 0, arg2, arg3);
-        index++;
-    } while (index < 6);
+        func_1513D2F0(&packet, &defaultVertexColors, 0, 0, 0, 0x1B, variant + 1, 0, 0, 0, arg2, arg3);
+    }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150FF474 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_12C1E0/func_150FF474.s")
 s32 func_150FF6B4(void *arg0, s32 arg1, s32 arg2) {
     if (*(u8 *)((u8 *)arg0 + 4) == 0x98) {
         return 0;
@@ -303,47 +290,31 @@ extern u8 D_800A2068;
 extern u8 D_800A2074;
 extern u8 D_800A2080;
 
-typedef struct Game12C1E0Pointers {
-    void *head[4];
-    void *elements[6];
-} Game12C1E0Pointers;
+s32 func_150FF6E0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, s32 arg6) {
+    u8 i;
+    void *input[10];
+    void *output[10];
+    u8 variant;
 
-typedef struct Game12C1E0InputPointers {
-    void *head[4];
-    void *elements[6];
-    u32 pad;
-} Game12C1E0InputPointers;
-
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150FF6E0 CURRENT (1880) */
-s32 func_150FF6E0(s32 arg0, void *arg1, void *arg2, f32 *arg3,
-                  s32 arg4, void *arg5, s32 arg6) {
-    Game12C1E0InputPointers input;
-    Game12C1E0Pointers output;
-    s32 index;
-    s32 variant;
-
-    variant = (randomU32() & 1) * 0x48;
-    input.head[0] = &D_800A2050;
-    input.head[1] = &D_800A2068;
-    input.head[2] = &D_800A2074;
-    input.head[3] = &D_800A205C;
-    index = 0;
-    do {
-        input.elements[index] = (u8 *)&D_800A2080 + variant + index * 0xC;
-        output.elements[index] = (void *)(arg0 + index * 0xC);
-        index = (u8)(index + 1);
-    } while (index < 6);
-    output.head[0] = arg1;
-    output.head[1] = arg2;
-    output.head[2] = arg3;
-    output.head[3] = (void *)arg4;
-    if (func_1514654C(arg5, arg6, 0, input.head, output.head, 0xA) != 0) {
-        arg3[0] -= ((f32 *)arg2)[0];
-        arg3[1] -= ((f32 *)arg2)[1];
-        arg3[2] -= ((f32 *)arg2)[2];
-        return 1;
+    variant = randomU32() & 1;
+    input[0] = &D_800A2050;
+    input[1] = &D_800A2068;
+    input[2] = &D_800A2074;
+    input[3] = &D_800A205C;
+    for (i = 0; i < 6; i++) {
+        input[i + 4] = ((f32 (*)[6][3])&D_800A2080)[variant][i];
+        output[i + 4] = (void *)((u32)i * 12 + (u32)arg0);
     }
-    return 0;
+    output[0] = arg1;
+    output[1] = arg2;
+    output[2] = arg3;
+    output[3] = arg4;
+    if (func_1514654C(arg5, arg6, 0, input, output, 10) != 0) {
+        ((f32 *)arg3)[0] -= ((f32 *)arg2)[0];
+        ((f32 *)arg3)[1] -= ((f32 *)arg2)[1];
+        ((f32 *)arg3)[2] -= ((f32 *)arg2)[2];
+    } else {
+        return 0;
+    }
+    return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150FF6E0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_12C1E0/func_150FF6E0.s")

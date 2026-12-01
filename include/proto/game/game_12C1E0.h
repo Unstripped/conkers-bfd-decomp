@@ -20,7 +20,13 @@ void func_150FF2AC(void *, void *, void *, void *);
 #ifndef PROTO_SKIP_func_150FF2D4
 void func_150FF2D4(u8 *, void *, f32 *, void *, void *, f32 *, s32, s32, s32, s32, s32, s32, f32 *, f32 *, s32);
 #endif
+#ifndef PROTO_SKIP_func_150FF474
+void func_150FF474(void *, void *, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_150FF6B4
 s32 func_150FF6B4(void *, s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_150FF6E0
+s32 func_150FF6E0(void *, void *, void *, void *, void *, void *, s32);
 #endif
 #endif
