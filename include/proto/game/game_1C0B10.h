@@ -4,6 +4,9 @@
 #include "types.h"
 #include "game_vec.h"
 struct Game1938FCEmitter;
+#ifndef PROTO_SKIP_func_15193660
+void func_15193660(u8 *, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_151937F4
 void func_151937F4(void *, s32, s32);
 #endif
