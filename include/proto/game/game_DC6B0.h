@@ -53,7 +53,7 @@ void func_150B02F0(void *);
 void func_150B031C(void *);
 #endif
 #ifndef PROTO_SKIP_func_150B0348
-void func_150B0348(void *, s32, s32);
+void func_150B0348(void *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150B060C
 s32 func_150B060C(u8, void *);

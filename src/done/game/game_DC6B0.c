@@ -333,7 +333,7 @@ void func_150AFC68(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
 extern u8 currentActorIndex;
 extern void *D_800DCE94;
 extern s8 effectTraversalDepth;
-extern s32 effectTraversalNext;
+extern u8 *effectTraversalNext[];
 
 void func_150AFDB0(void) {
     u8 *node;
@@ -341,11 +341,11 @@ void func_150AFDB0(void) {
     node = D_800DCE94;
     effectTraversalDepth++;
     while (node != 0) {
-        ((u8 **)&effectTraversalNext)[effectTraversalDepth] = *(u8 **)(node + 8);
+        effectTraversalNext[effectTraversalDepth] = *(u8 **)(node + 8);
         if (currentActorIndex == node[0x3F]) {
             effectNodeDestroy(node);
         }
-        node = ((u8 **)&effectTraversalNext)[effectTraversalDepth];
+        node = effectTraversalNext[effectTraversalDepth];
     }
     effectTraversalDepth--;
 }
@@ -549,13 +549,13 @@ extern f32 D_8009F7DC, D_8009F7E0, D_8009F7E4, D_8009F7E8;
 extern f32 D_8009F7EC, D_8009F7F0, D_8009F7F4, D_8009F7F8;
 extern f32 D_8009F7FC, D_8009F800;
 
-void func_150B0348(void *arg0, s32 arg1, s32 arg2) {
+void func_150B0348(void *actor, u8 arg1, s32 arg2) {
     Vec3f position;
     GameDC6B0Burst burst;
     GameDC6B0Emission emission;
 
     {
-        Vec3f *src = (Vec3f *) ((u8 *) arg0 + 0x14);
+        Vec3f *src = (Vec3f *) ((u8 *) actor + 0x14);
 
         position.x = src->x;
         position.y = src->y + 30.0f;
@@ -603,7 +603,7 @@ void func_150B0348(void *arg0, s32 arg1, s32 arg2) {
     burst.field54 = D_8009F7E4;
     burst.field58 = D_8009F7E8;
     burst.field68 = D_8009F7EC;
-    func_15153634(&burst, 255, *((u8 *) &arg1 + 3), arg2);
+    func_15153634(&burst, 255, arg1, arg2);
     emission.count = 36;
     emission.countRange = 10;
     emission.position = position;
@@ -620,7 +620,7 @@ void func_150B0348(void *arg0, s32 arg1, s32 arg2) {
     emission.scale = D_8009F7F8;
     emission.scaleRange = D_8009F7FC;
     emission.radius = D_8009F800;
-    func_15152190(&emission, D_8009F790, D_8009F7A4, 5, 65.0f, 0, *((u8 *) &arg1 + 3), arg2);
+    func_15152190(&emission, D_8009F790, D_8009F7A4, 5, 65.0f, 0, arg1, arg2);
 }
 
 /* Call context: func_151149AC: unique active project prototype */

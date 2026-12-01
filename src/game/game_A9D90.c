@@ -587,7 +587,7 @@ typedef struct GameA9D90Spawn {
 void func_1507DB44(void *, s32);
 s32 *findFirstActiveOwnedActor(s32);
 void func_150AEB9C(void *);
-void func_150B0348(void *, s32, s32);
+void func_150B0348(void *, u8, s32);
 void func_150B7B40(void *, s32, s32);
 void func_150BBB5C(void *);
 s32 func_150BC488(void *);
