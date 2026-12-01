@@ -25,10 +25,14 @@ in total and per (domain, file) with the values seen.
 - A subject with one meaning everywhere (`global:currentLevel`, a record's `kind`/`type`): one worker for all its files.
 - A per-behaviour state field that each file's switch reads with its own states: one worker per file, one
   enum per behaviour with a function-list scope (`src/...c:FUNC,...`).
-- `expr:` domains (casts of raw offsets) wait for the record's types item; quantity switches there are
-  `[numeric]` candidates for that file's worker.
+- `expr:` domains (casts of raw offsets) keep counting (weight 1) but wait for the record's types item; quantity
+  switches there are `[numeric]` candidates for that file's worker.
 - Shared enums (one domain switched on in several files): one owner each, named in every brief; other
   workers write reuse lines or send new constants to the owner.
+- A shared domain whose global is declared per `.c` (`currentLevel`, `nextLevel`): its first batch first moves the
+  extern into one `include/` header through the `[type]` gate (shared-globals rule), then the enum goes above it there.
+- Record fields whose values look like one id space (Game64120Record.kind, Game1C1150Event.type, struct127.id, ...):
+  one shared enum only after a worker confirms each value names the same object in every record; until then per record.
 
 ## Check (lead, each report)
 
