@@ -77,16 +77,16 @@ void *func_1515D480(s32 count) {
     return allocation;
 }
 extern u8 defaultLightColor[];
-extern u8 D_800DCD27;
-extern s32 D_800DCD7C;
+extern u8 defaultLightPriority;
+extern s32 defaultLightActive;
 
 void func_1515D4D4(s32 red, s32 green, s32 blue, u8 priority) {
-    if (priority >= D_800DCD27) {
+    if (priority >= defaultLightPriority) {
         defaultLightColor[0] = red;
         defaultLightColor[1] = green;
         defaultLightColor[2] = blue;
-        D_800DCD7C = 1;
-        D_800DCD27 = priority;
+        defaultLightActive = 1;
+        defaultLightPriority = priority;
     }
 }
 void *func_1515D520(void) {
@@ -433,10 +433,10 @@ void func_1515E278(s32 x, s32 y, s32 z, s32 mask, u8 *color, u32 flags, s32 opti
         }
     }
 }
-extern u8 D_800DCD24[];
-extern u8 D_800DCD28[];
-extern u8 D_800DCD3C;
-extern u8 D_800DCD3D;
+extern u8 fallbackColorA[];
+extern u8 fallbackColorB[];
+extern u8 fallbackAmountA;
+extern u8 fallbackAmountB;
 extern struct Game18A8F0SearchNode *pointType24List;
 
 void func_1515E43C(s32 x, s32 y, s32 z, s32 unused, u8 *colorA,
@@ -454,14 +454,14 @@ void func_1515E43C(s32 x, s32 y, s32 z, s32 unused, u8 *colorA,
         *amountA = (result->field_1C >> 24) & 0xFF;
         *amountB = (result->field_18 >> 24) & 0xFF;
     } else {
-        colorA[0] = D_800DCD24[0];
-        colorA[1] = D_800DCD24[1];
-        colorA[2] = D_800DCD24[2];
-        colorB[0] = D_800DCD28[0];
-        colorB[1] = D_800DCD28[1];
-        colorB[2] = D_800DCD28[2];
-        *amountA = D_800DCD3C;
-        *amountB = D_800DCD3D;
+        colorA[0] = fallbackColorA[0];
+        colorA[1] = fallbackColorA[1];
+        colorA[2] = fallbackColorA[2];
+        colorB[0] = fallbackColorB[0];
+        colorB[1] = fallbackColorB[1];
+        colorB[2] = fallbackColorB[2];
+        *amountA = fallbackAmountA;
+        *amountB = fallbackAmountB;
     }
 }
 
@@ -604,7 +604,7 @@ Game18A8F0SearchEntry *func_1515EB84(s32 x, s32 y, s32 z, s32 mask,
     return 0;
 }
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-extern u8 D_800D9C10[];
+extern u8 viewFloatMatrices[];
 
 void func_1515EC78(Game18A8F0Light *light, s32 slot, u8 *output, s32 x, s32 y, s32 z, s32 flags) {
     s32 i;
@@ -655,7 +655,7 @@ void func_1515EC78(Game18A8F0Light *light, s32 slot, u8 *output, s32 x, s32 y, s
         position[1] = light->cachedPos[slot][1];
         position[2] = light->cachedPos[slot][2];
     } else {
-        matrixTransformPoint(D_800D9C10 + (slot << 6), position[0], position[1], position[2],
+        matrixTransformPoint(viewFloatMatrices + (slot << 6), position[0], position[1], position[2],
                              &transformed[0], &transformed[1], &transformed[2]);
         position[0] = transformed[0];
         position[1] = transformed[1];
@@ -818,9 +818,9 @@ void func_1515F2E8(Game18A8F0State *arg0, Game18A8F0Selection *arg1) {
         }
     }
 }
-extern f32 D_800DCD94;
-extern f32 D_800DCD98;
-extern f32 D_800DCD9C;
+extern f32 defaultLightBlendRed;
+extern f32 defaultLightBlendGreen;
+extern f32 defaultLightBlendBlue;
 
 void func_1515F338(s32 arg0, s32 arg1) {
     u8 r;
@@ -830,17 +830,17 @@ void func_1515F338(s32 arg0, s32 arg1) {
     r = defaultLightColor[0];
     g = defaultLightColor[1];
     b = defaultLightColor[2];
-    if (D_800DCD94 != 97.0f) {
-        D_800DCD94 += (97.0f - D_800DCD94) * 0.5f;
-        r = (u8)(u32)D_800DCD94;
+    if (defaultLightBlendRed != 97.0f) {
+        defaultLightBlendRed += (97.0f - defaultLightBlendRed) * 0.5f;
+        r = (u8)(u32)defaultLightBlendRed;
     }
-    if (D_800DCD98 != 96.0f) {
-        D_800DCD98 += (96.0f - D_800DCD98) * 0.5f;
-        g = (u8)(u32)D_800DCD98;
+    if (defaultLightBlendGreen != 96.0f) {
+        defaultLightBlendGreen += (96.0f - defaultLightBlendGreen) * 0.5f;
+        g = (u8)(u32)defaultLightBlendGreen;
     }
-    if (D_800DCD9C != 98.0f) {
-        D_800DCD9C += (98.0f - D_800DCD9C) * 0.5f;
-        b = (u8)(u32)D_800DCD9C;
+    if (defaultLightBlendBlue != 98.0f) {
+        defaultLightBlendBlue += (98.0f - defaultLightBlendBlue) * 0.5f;
+        b = (u8)(u32)defaultLightBlendBlue;
     }
     func_1515D4D4(r, g, b, 0);
 }
@@ -852,17 +852,17 @@ void func_1515F5C4(s32 arg0, s32 arg1) {
     r = defaultLightColor[0];
     g = defaultLightColor[1];
     b = defaultLightColor[2];
-    if (D_800DCD94 != 229.0f) {
-        D_800DCD94 += (229.0f - D_800DCD94) * 0.5f;
-        r = (u8)(u32)D_800DCD94;
+    if (defaultLightBlendRed != 229.0f) {
+        defaultLightBlendRed += (229.0f - defaultLightBlendRed) * 0.5f;
+        r = (u8)(u32)defaultLightBlendRed;
     }
-    if (D_800DCD98 != 253.0f) {
-        D_800DCD98 += (253.0f - D_800DCD98) * 0.5f;
-        g = (u8)(u32)D_800DCD98;
+    if (defaultLightBlendGreen != 253.0f) {
+        defaultLightBlendGreen += (253.0f - defaultLightBlendGreen) * 0.5f;
+        g = (u8)(u32)defaultLightBlendGreen;
     }
-    if (D_800DCD9C != 160.0f) {
-        D_800DCD9C += (160.0f - D_800DCD9C) * 0.5f;
-        b = (u8)(u32)D_800DCD9C;
+    if (defaultLightBlendBlue != 160.0f) {
+        defaultLightBlendBlue += (160.0f - defaultLightBlendBlue) * 0.5f;
+        b = (u8)(u32)defaultLightBlendBlue;
     }
     func_1515D4D4(r, g, b, 0);
 }
@@ -871,7 +871,7 @@ f32 func_15047D60(f32);
 f32 wrapAngle(f32);                        /* extern */
 extern f32 D_800A6530;
 extern f32 frameDelta;
-extern f32 D_800DCDA0;
+extern f32 defaultLightPulsePhase;
 
 void func_1515F850(s32 arg0, s32 arg1) {
     f32 wave;
@@ -883,23 +883,23 @@ void func_1515F850(s32 arg0, s32 arg1) {
     color[0] = defaultLightColor[0];
     color[1] = defaultLightColor[1];
     color[2] = defaultLightColor[2];
-    wave = func_15047D60(D_800DCDA0);
+    wave = func_15047D60(defaultLightPulsePhase);
     targetRed = (wave * 29.5f) + 127.5f;
     targetGreen = (wave * 71.0f) + 109.0f;
     targetBlue = (wave * 26.0f) + 26.0f;
-    D_800DCDA0 += D_800A6530 * frameDelta;
-    D_800DCDA0 = wrapAngle(D_800DCDA0);
-    if (targetRed != D_800DCD94) {
-        D_800DCD94 += (targetRed - D_800DCD94) * 0.5f;
-        color[0] = (u8) (u32) D_800DCD94;
+    defaultLightPulsePhase += D_800A6530 * frameDelta;
+    defaultLightPulsePhase = wrapAngle(defaultLightPulsePhase);
+    if (targetRed != defaultLightBlendRed) {
+        defaultLightBlendRed += (targetRed - defaultLightBlendRed) * 0.5f;
+        color[0] = (u8) (u32) defaultLightBlendRed;
     }
-    if (targetGreen != D_800DCD98) {
-        D_800DCD98 += (targetGreen - D_800DCD98) * 0.5f;
-        color[1] = (u8) (u32) D_800DCD98;
+    if (targetGreen != defaultLightBlendGreen) {
+        defaultLightBlendGreen += (targetGreen - defaultLightBlendGreen) * 0.5f;
+        color[1] = (u8) (u32) defaultLightBlendGreen;
     }
-    if (targetBlue != D_800DCD9C) {
-        D_800DCD9C += (targetBlue - D_800DCD9C) * 0.5f;
-        color[2] = (u8) (u32) D_800DCD9C;
+    if (targetBlue != defaultLightBlendBlue) {
+        defaultLightBlendBlue += (targetBlue - defaultLightBlendBlue) * 0.5f;
+        color[2] = (u8) (u32) defaultLightBlendBlue;
     }
     func_1515D4D4((s32) color[0], (s32) color[1], (s32) color[2], 0);
 }

@@ -27,14 +27,14 @@ extern s32 D_800DDA90;
 extern s32 billboardQuadsDrawn;
 
 typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    u8 unk6;
+    s16 x;
+    s16 y;
+    s16 z;
+    u8 frame;
     u8 pad7;
-    s16 unk8;
-    s16 unkA;
-    f32 unkC;
+    s16 halfWidth;
+    s16 halfHeight;
+    f32 yawDegrees;
 } Game1A89B0Record;
 
 
@@ -239,13 +239,13 @@ void billboardQueuePush(s16 arg0, s16 arg1, s16 arg2, f32 arg3, s32 arg4, s32 ar
 
     temp_v0 = billboardQueueCount;
     if (temp_v0 < 3) {
-        (&billboardQueue[temp_v0])->unk0 = arg0;
-        (&billboardQueue[temp_v0])->unk2 = arg1;
-        (&billboardQueue[temp_v0])->unk4 = arg2;
-        (&billboardQueue[temp_v0])->unkC = arg3;
-        (&billboardQueue[temp_v0])->unk8 = arg4;
-        (&billboardQueue[temp_v0])->unkA = arg5;
-        (&billboardQueue[temp_v0])->unk6 = arg6;
+        (&billboardQueue[temp_v0])->x = arg0;
+        (&billboardQueue[temp_v0])->y = arg1;
+        (&billboardQueue[temp_v0])->z = arg2;
+        (&billboardQueue[temp_v0])->yawDegrees = arg3;
+        (&billboardQueue[temp_v0])->halfWidth = arg4;
+        (&billboardQueue[temp_v0])->halfHeight = arg5;
+        (&billboardQueue[temp_v0])->frame = arg6;
         billboardQueueCount = temp_v0 + 1;
     }
 }
@@ -272,10 +272,10 @@ s32 billboardQueueFlush(s32 arg0, s32 arg1) {
     while (billboardQueueCount != 0) {
         billboardQueueCount--;
         if (arg1 != 0) {
-            arg0 = billboardQuadDraw((Gfx *)arg0, billboardQueue[billboardQueueCount].unk0, billboardQueue[billboardQueueCount].unk2,
-                                 billboardQueue[billboardQueueCount].unk4, billboardQueue[billboardQueueCount].unkC,
-                                 (u16)billboardQueue[billboardQueueCount].unk8, (u16)billboardQueue[billboardQueueCount].unkA, 0x10,
-                                 0x20, ((billboardQueue[billboardQueueCount].unk6 * 0x280) << 1) + arg1);
+            arg0 = billboardQuadDraw((Gfx *)arg0, billboardQueue[billboardQueueCount].x, billboardQueue[billboardQueueCount].y,
+                                 billboardQueue[billboardQueueCount].z, billboardQueue[billboardQueueCount].yawDegrees,
+                                 (u16)billboardQueue[billboardQueueCount].halfWidth, (u16)billboardQueue[billboardQueueCount].halfHeight, 0x10,
+                                 0x20, ((billboardQueue[billboardQueueCount].frame * 0x280) << 1) + arg1);
         }
     }
     billboardQuadsDrawn = saved;

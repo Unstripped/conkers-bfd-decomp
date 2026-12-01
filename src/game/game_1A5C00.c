@@ -36,7 +36,7 @@ extern s32 maxPlayerIndex;
 extern f32 D_800A71E4;
 extern u8 *renderViews;
 extern s32 frameTicks;
-extern u8 D_800D9C10[];
+extern u8 viewFloatMatrices[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151787AC CURRENT (4852) */
 void func_151787AC(void *arg0) {
@@ -91,7 +91,7 @@ void func_151787AC(void *arg0) {
         var_ft5 = (f32) *(s16 *)((u8 *)arg0 + 0x10);
         var_fs0 = (f32) *(s16 *)((u8 *)arg0 + 0x12);
     }
-    var_s1 = D_800D9C10;
+    var_s1 = viewFloatMatrices;
     sp68 = (f32) temp_a1;
     var_s0 = 0;
     temp_fa0 = var_ft5 - sp68;

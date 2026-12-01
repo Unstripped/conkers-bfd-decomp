@@ -51,7 +51,7 @@ void func_150064E0(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_33990/func_15006590.s")
 void func_10024F10(void);
 s32 func_151DD4E0(u8 *, u8, u8 *);
-extern u8 D_8002AC5C;
+extern u8 prenmiReceived;
 extern u8 D_800BE900[];
 typedef struct Game33990Record {
     u32 time;
@@ -99,7 +99,7 @@ void func_15006BEC(s32 bank) {
     }
     record->bank = slot;
     record->index = index;
-    if (D_8002AC5C == 0) {
+    if (prenmiReceived == 0) {
         for (i = 0; i < 8; i++) D_800BE358[i] = 0xFE;
         func_10024F10();
         func_151DD4E0(D_800BE900, (slot << 4) + 0x13, D_800BE358);
@@ -152,7 +152,7 @@ void func_15006BEC(s32 bank) {
     for (i = 2; i < 0x80; i++) sum += D_800BE358[i] << (i & 3);
     *(u16 *)D_800BE358 = sum;
     func_10024F10();
-    if (D_8002AC5C == 0) {
+    if (prenmiReceived == 0) {
         result = func_151DCEF0(D_800BE900, (slot << 4) + 4, D_800BE358, 0x80);
     }
 }
@@ -179,7 +179,7 @@ clear_loop:
     func_10024F10();
     flags = D_800BE3D8;
     index = 0;
-    if (D_8002AC5C == 0) {
+    if (prenmiReceived == 0) {
         do {
             i = (index * 0x10) + 4;
             if (arg0 == *(s8 *)flags) {
@@ -260,7 +260,6 @@ void func_1500727C(void) {
         func_15007168();
     }
 }
-extern u8 D_8002AC5C;
 extern u8 D_800BE900[];
 
 void func_15007360(void) {
@@ -275,7 +274,7 @@ void func_15007360(void) {
         i++;
     } while (i < 0x68);
     *(u16 *)D_800BE2F0 = sum;
-    if (D_8002AC5C == 0) {
+    if (prenmiReceived == 0) {
         result = func_151DCEF0(D_800BE900, 0x44, D_800BE2F0, 0x70);
     }
 }
@@ -314,7 +313,7 @@ void func_15007558(void) {
     sum = 0xCC;
     for (i = 2; i < 0x1E; i++) sum += D_800BE358[i] << (i & 3);
     *(u16 *)D_800BE358 = sum;
-    if (D_8002AC5C == 0) {
+    if (prenmiReceived == 0) {
         result = func_151DCEF0(D_800BE900, 0, D_800BE358, 0x20);
     }
 }

@@ -28,7 +28,7 @@ void func_151DD970(void);
 void func_151E50C8(void);
 void func_151EEFF0(void);
 
-extern u8 D_800BE615;
+extern u8 levelChangeState;
 extern s8 D_800BE617;
 extern s32 D_800BE9E8;
 extern s32 nextLevel;
@@ -64,13 +64,13 @@ void func_15007830(void) {
     func_15015920(0);
     func_15008A60();
     func_15042D50();
-    D_800BE615 = 5;
+    levelChangeState = 5;
     D_800BEA04 = 0;
     D_800BEA00 = 1;
     D_800BEAAA = 1;
     func_1509C120();
     while (1) {
-        switch (D_800BE615) {
+        switch (levelChangeState) {
         case 1:
         case 5:
             func_151E50C8();
@@ -84,7 +84,7 @@ void func_15007830(void) {
             /* fallthrough */
         case 3:
             func_15007B3C();
-            D_800BE615 = 0;
+            levelChangeState = 0;
             break;
         case 4:
             break;

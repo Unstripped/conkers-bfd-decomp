@@ -74,16 +74,16 @@ void func_1506A6FC(void *arg0, u8 arg1) {
     func_150E0348(arg0, 0xFF, 1);
 }
 void func_151BB61C(void *, void *, void *, u8, s32);
-extern f32 D_800D1560[];
-extern f32 D_800D1570[];
+extern f32 moveStartPosition[];
+extern f32 moveEndPosition[];
 
 void func_1506A724(void *arg0, s32 arg1) {
-    func_151BB61C(arg0, &D_800D1560, &D_800D1570, 0xFF, 1);
+    func_151BB61C(arg0, &moveStartPosition, &moveEndPosition, 0xFF, 1);
 }
 void func_151BBA9C(void *, void *, void *, u8, s32);
 
 void func_1506A760(void *arg0, s32 arg1) {
-    func_151BBA9C(arg0, &D_800D1560, &D_800D1570, 0xFF, 1);
+    func_151BBA9C(arg0, &moveStartPosition, &moveEndPosition, 0xFF, 1);
 }
 void func_151D3480(f32 *, f32 *, s32, s32, s32, s32);
 
@@ -94,9 +94,9 @@ void func_1506A79C(void *arg0, s32 arg1) {
     sp2C[0] = *(f32 *)((u8 *)arg0 + 0x14);
     sp2C[1] = *(f32 *)((u8 *)arg0 + 0x18);
     sp2C[2] = *(f32 *)((u8 *)arg0 + 0x1C);
-    sp20[0] = D_800D1570[0] - D_800D1560[0];
-    sp20[1] = D_800D1570[1] - D_800D1560[1];
-    sp20[2] = D_800D1570[2] - D_800D1560[2];
+    sp20[0] = moveEndPosition[0] - moveStartPosition[0];
+    sp20[1] = moveEndPosition[1] - moveStartPosition[1];
+    sp20[2] = moveEndPosition[2] - moveStartPosition[2];
     func_151D3480(sp2C, sp20, 0, 0, 0xFF, 1);
 }
 void func_151BC104(s32 arg0, s32 arg1, s32 arg2);
@@ -152,9 +152,9 @@ void func_1506A968(void *arg0, s32 arg1) {
     sp2C[0] = *(f32 *)((u8 *)arg0 + 0x14);
     sp2C[1] = *(f32 *)((u8 *)arg0 + 0x18);
     sp2C[2] = *(f32 *)((u8 *)arg0 + 0x1C);
-    sp20[0] = D_800D1570[0] - D_800D1560[0];
-    sp20[1] = D_800D1570[1] - D_800D1560[1];
-    sp20[2] = D_800D1570[2] - D_800D1560[2];
+    sp20[0] = moveEndPosition[0] - moveStartPosition[0];
+    sp20[1] = moveEndPosition[1] - moveStartPosition[1];
+    sp20[2] = moveEndPosition[2] - moveStartPosition[2];
     func_151D3480(sp2C, sp20, 0, 1, 0xFF, 1);
 }
 extern void func_151B7144(void *arg0, u8 arg1, s32 arg2);

@@ -36,7 +36,7 @@ extern u16 D_800BE930[];
 extern u8 D_800BE918[];
 extern u8 menuState;
 extern s32 D_800E9D00;
-extern s32 D_800D3840;
+extern s32 commandWordCount;
 extern u8 D_800D2E40;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1509FE0C CURRENT (1193) */
@@ -130,7 +130,7 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
         }
     case 44:
         total = 0;
-        if (D_800D3840 == 3) {
+        if (commandWordCount == 3) {
             total = arg2[2];
         }
         return screenFadeIsOpaque(total);

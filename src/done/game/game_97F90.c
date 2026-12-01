@@ -8,8 +8,8 @@
 void func_15137610(void *, void *, void *, s32, u8, s32);
 extern s32 D_800CC260;
 extern u8 actors;
-extern u8 D_800D1560;
-extern u8 D_800D1570;
+extern u8 moveStartPosition;
+extern u8 moveEndPosition;
 
 void func_1506AAE0(s32 arg0, s32 arg1) {
     u8 *temp_s1;
@@ -21,7 +21,7 @@ void func_1506AAE0(s32 arg0, s32 arg1) {
     if (var_s0 != 0) {
         do {
             if (var_s0 & 1) {
-                func_15137610(temp_s1, &D_800D1560, &D_800D1570, 0, 0xFF, 1);
+                func_15137610(temp_s1, &moveStartPosition, &moveEndPosition, 0, 0xFF, 1);
             }
             temp_t9 = var_s0 >> 1;
             var_s0 = temp_t9;
@@ -60,20 +60,20 @@ void func_1506AC58(s32 arg0, s32 arg1) {
     func_151CEAAC(arg0, 0, 1, 0xFF, 1);
 }
 extern void (*D_80086110[])(void *, s32);
-extern f32 D_800CC254;
-extern f32 D_800CC258;
-extern f32 D_800CC25C;
+extern f32 currentActorX;
+extern f32 currentActorY;
+extern f32 currentActorZ;
 
 void func_1506AC8C(void *arg0, s32 arg1, s32 arg2) {
     void (*callback)(void *, s32);
 
     if ((arg1 >= 0) && (arg1 < 0xF)) {
-        *(f32 *)(void *)&D_800D1560 = *(f32 *)((u8 *)arg0 + 0x2C);
-        *(f32 *)((u8 *)&D_800D1560 + 4) = *(f32 *)((u8 *)arg0 + 0x30);
-        *(f32 *)((u8 *)&D_800D1560 + 8) = *(f32 *)((u8 *)arg0 + 0x34);
-        *(f32 *)(void *)&D_800D1570 = D_800CC254;
-        *(f32 *)((u8 *)&D_800D1570 + 4) = D_800CC258;
-        *(f32 *)((u8 *)&D_800D1570 + 8) = D_800CC25C;
+        *(f32 *)(void *)&moveStartPosition = *(f32 *)((u8 *)arg0 + 0x2C);
+        *(f32 *)((u8 *)&moveStartPosition + 4) = *(f32 *)((u8 *)arg0 + 0x30);
+        *(f32 *)((u8 *)&moveStartPosition + 8) = *(f32 *)((u8 *)arg0 + 0x34);
+        *(f32 *)(void *)&moveEndPosition = currentActorX;
+        *(f32 *)((u8 *)&moveEndPosition + 4) = currentActorY;
+        *(f32 *)((u8 *)&moveEndPosition + 8) = currentActorZ;
         callback = D_80086110[arg1];
         if (callback != 0) {
             callback(arg0, arg2);

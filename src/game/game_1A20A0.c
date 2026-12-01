@@ -572,17 +572,17 @@ s32 func_1510AEE0(f32 *, f32, f32, f32, f32, f32, f32, f32, f32 *, f32 *);
 void *func_15176DF0(u32 *, u8 *, s16);
 extern u8 drawBufferIndex;
 extern f32 D_800D35E0, D_800D35E4;
-extern f32 D_800D9B20;
-extern u8 D_800D9C10[];
+extern f32 nearClipDistance;
+extern u8 viewFloatMatrices[];
 extern u8 D_800DDE80[];
 
 void *func_151770C8(u32 *gdl, u8 *arg1, s16 arg2) {
     Game1770C8Packet packet;
     s32 culled;
 
-    culled = func_1510AEE0((f32 *)(D_800D9C10 + (arg2 << 6)),
+    culled = func_1510AEE0((f32 *)(viewFloatMatrices + (arg2 << 6)),
                       *(f32 *)(arg1 + 0x98), *(f32 *)(arg1 + 0x9C), *(f32 *)(arg1 + 0xA0),
-                      D_800D9B20, 4000.0f, D_800D35E0, D_800D35E4, 0, 0);
+                      nearClipDistance, 4000.0f, D_800D35E0, D_800D35E4, 0, 0);
     if (culled == 0) {
         switch (arg1[0x91]) {
         case 0:

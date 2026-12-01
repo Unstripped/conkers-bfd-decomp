@@ -95,7 +95,7 @@ void func_151F2C4C(void);
 extern u8 D_800BEA10[];
 extern s32 D_800DC9F0;
 extern s16 D_800BEAA8;
-extern u8 D_800BE615;
+extern u8 levelChangeState;
 extern u8 D_800BE614;
 extern s32 gfxListBuffers[];
 extern s32 D_800BE9CC;
@@ -110,7 +110,7 @@ extern s32 renderPlayerIndex;
 extern u8 D_800BE630[];
 extern u8 D_800BEBA0;
 extern s32 D_800BEB9C;
-extern s32 D_800BEBA4;
+extern s32 gfxListCommandLimit;
 extern u8 D_800C1060[];
 extern u8 D_80089470;
 extern u8 drawBufferIndex;
@@ -132,7 +132,7 @@ s32 func_1501878C(void) {
             func_151412BC();
         }
         D_800BEAA8--;
-        if (D_800BE615 != 0 && D_800BEAA8 == 0) {
+        if (levelChangeState != 0 && D_800BEAA8 == 0) {
             func_10004074(gfxListBuffers[0]);
             func_10004074(D_800BE9CC);
             gfxListBuffers[0] = 0;
@@ -140,9 +140,9 @@ s32 func_1501878C(void) {
         }
         break;
     case 1:
-        if (D_800BE615 == 0) {
+        if (levelChangeState == 0) {
             func_151E51EC();
-            if (D_800BE615 == 0) {
+            if (levelChangeState == 0) {
                 if (D_800BE614 != 0) {
                     func_1501A39C();
                     D_800BE614 = 0;
@@ -180,7 +180,7 @@ s32 func_1501878C(void) {
                             renderPlayerIndex = D_800BE630[i];
                             gfxListCursor = func_1515D6D0(gfxListCursor, renderPlayerIndex);
                             gfxListCursor = func_150195A0((Game45B80Command *)gfxListCursor, renderPlayerIndex);
-                            if ((D_800BEBA4 < (gfxListCursor - gfxListBuffers[drawBufferIndex]) >> 3) ? 1 : 0) {
+                            if ((gfxListCommandLimit < (gfxListCursor - gfxListBuffers[drawBufferIndex]) >> 3) ? 1 : 0) {
                                 gfxListCursor = saved;
                             }
                         }
@@ -404,7 +404,7 @@ void func_15188B74(s32);
 void func_151738C4(s32);
 void func_150242F8(s32, s32);
 void func_151749F8(s32, s32);
-extern s8 D_800DCD27;
+extern s8 defaultLightPriority;
 extern u8 D_800CC2B0;
 typedef struct { s32 value, counter; } Game45B80Counter;
 extern Game45B80Counter D_80043B40[];
@@ -416,7 +416,7 @@ s32 func_15019130(void) {
     func_1510D864();
     func_1509BA04(0);
     func_1509BBA0(2);
-    D_800DCD27 = 0;
+    defaultLightPriority = 0;
     func_10004250();
     cutsceneAdvanceTime(0);
     func_15034F20();
@@ -637,7 +637,7 @@ s32 func_15019BB8(Game45B80Command *arg0, s32 arg1) {
     arg0 = (Game45B80Command *)func_151674F8((s32)arg0, 4, arg1, 0);
     return func_151674F8((s32)arg0, 4, arg1, 1);
 }
-extern u8 *D_800DC2A0[];
+extern u8 *viewFixedMatrices[];
 
 typedef struct Game45B80Record {
     u8 pad0[0x40];
@@ -656,7 +656,7 @@ Game45B80Command *func_15019CC8(Game45B80Command *arg0, s32 arg1) {
     arg0 = (Game45B80Command *)func_151674F8((s32)arg0, 5, 0, 0);
     arg0 = (Game45B80Command *)func_151674F8((s32)arg0, 5, 0, 1);
     { Game45B80Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32)((Game45B80Record *)renderViews)[arg1].matrices[drawBufferIndex]; }
-    { Game45B80Command *command = arg0++; command->w0 = 0xDA380005; command->w1 = (u32)(D_800DC2A0[drawBufferIndex] + (arg1 << 6)); }
+    { Game45B80Command *command = arg0++; command->w0 = 0xDA380005; command->w1 = (u32)(viewFixedMatrices[drawBufferIndex] + (arg1 << 6)); }
     return arg0;
 }
 s32 func_151E8620(s32);

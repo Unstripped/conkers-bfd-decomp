@@ -146,10 +146,10 @@ s32 func_1510AEE0(f32 *, f32, f32, f32, f32, f32, f32, f32, f32 *, f32 *);
 s32 func_1517A9A8(s32, s32);
 void func_15043D90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void *effectGfxSetOtherMode(void *, s32, s32, u8 *);
-extern u8 D_800D9C10[];
+extern u8 viewFloatMatrices[];
 extern f32 D_800D35E0, D_800D35E4;
-extern f32 D_800D9B20;
-extern f32 D_800D9B1C;
+extern f32 nearClipDistance;
+extern f32 farClipDistance;
 extern u8 drawBufferIndex;
 extern s16 D_800DD450;
 extern s32 textureLutMode;
@@ -161,9 +161,9 @@ Gfx *func_1517A3A0(Gfx *gdl, void *arg1, s16 view) {
 
     effect = arg1;
     if (effect->kind != 0xC && effect->kind != 0x59 &&
-        func_1510AEE0((f32 *)(D_800D9C10 + (view << 6)),
+        func_1510AEE0((f32 *)(viewFloatMatrices + (view << 6)),
                       effect->pos90, effect->pos92, effect->pos94,
-                      D_800D9B20, D_800D9B1C, D_800D35E0, D_800D35E4, 0, 0) != 0) {
+                      nearClipDistance, farClipDistance, D_800D35E0, D_800D35E4, 0, 0) != 0) {
         if (effect->kind == 8 && (effect->phaseB2 & (1 << view))) {
             effect->phaseB2 |= 0x10 << view;
         }

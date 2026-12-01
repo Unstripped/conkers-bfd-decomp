@@ -83,25 +83,25 @@ extern f32 D_800A2F8C;
 
 typedef struct Game142560Actor {
     u8 pad00[0x12];
-    s16 unk12;
+    s16 y;
     u8 pad14[0x28];
-    s32 unk3C;
+    s32 sinkParams;
     u8 pad40[0xF];
-    u8 unk4F;
+    u8 flags;
     u8 pad50[0x2C];
-    s32 unk7C;
+    s32 homeY;
 } Game142560Actor;
 
 void func_151152A8(Game142560Actor *arg0) {
-    if (arg0->unk7C == 0) {
-        arg0->unk7C = arg0->unk12;
+    if (arg0->homeY == 0) {
+        arg0->homeY = arg0->y;
     }
-    if (arg0->unk4F & 4) {
-        if (arg0->unk7C - arg0->unk12 < (s16)arg0->unk3C) {
-            arg0->unk12 -= (s16)(arg0->unk3C >> 16) * frameTicks;
+    if (arg0->flags & 4) {
+        if (arg0->homeY - arg0->y < (s16)arg0->sinkParams) {
+            arg0->y -= (s16)(arg0->sinkParams >> 16) * frameTicks;
         }
     } else {
-        arg0->unk12 += (arg0->unk7C - arg0->unk12) * D_800A2F8C * frameTicks;
+        arg0->y += (arg0->homeY - arg0->y) * D_800A2F8C * frameTicks;
     }
 }
 f32 func_15047D60(f32);

@@ -85,7 +85,7 @@ extern Game215960Callback D_8008FFC0[];
 extern s32 D_80090058;
 extern u8 drawBufferIndex;
 extern s32 gfxListBuffers[];
-extern s32 D_800BEBA4;
+extern s32 gfxListCommandLimit;
 extern s16 D_800E0C78;
 
 s32 func_151E8620(s32 dl) {
@@ -106,7 +106,7 @@ s32 func_151E8620(s32 dl) {
         D_800E0C78 = 0;
     }
     activityCode = 0;
-    if (D_800BEBA4 < ((dl - gfxListBuffers[drawBufferIndex]) >> 3)) {
+    if (gfxListCommandLimit < ((dl - gfxListBuffers[drawBufferIndex]) >> 3)) {
         result = 1;
     } else {
         result = 0;

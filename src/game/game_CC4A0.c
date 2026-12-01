@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_dispatch_position_groups.md
  *
  * Handlers of the sound category (descriptor type 7) of the command dispatchers func_1509BE40 and
- * func_1509BFB0 (game_C8950.c). They read the words the dispatcher stores in D_800D2F60; D_800D3840
+ * func_1509BFB0 (game_C8950.c). They read the words the dispatcher stores in commandWords; commandWordCount
  * holds how many words the current command has.
  */
 
@@ -38,7 +38,7 @@ typedef struct GameCC4A0Command {
     } args;
 } GameCC4A0Command;
 
-extern s32 D_800D3840;
+extern s32 commandWordCount;
 extern s32 scenePointTable;
 void func_100111C8(u16);
 void func_15103C14(s32, s32, u32, s32, s32);
@@ -67,16 +67,16 @@ s32 func_1509EFF0(s32 sound, GameCC4A0Command *command) {
     s32 pan;
     s32 forcePlay;
 
-    if (D_800D3840 == 1) {
+    if (commandWordCount == 1) {
         result = func_1509F6B0(sound, 0x7FFF, 0, 0x40);
     } else {
         type = command->type;
         switch (type) {
         case 1:
             pan = 0x40;
-            if (D_800D3840 >= 4) {
+            if (commandWordCount >= 4) {
                 pitch = command->args.single.pitch;
-                if (D_800D3840 == 5) {
+                if (commandWordCount == 5) {
                     pan = command->args.single.pan;
                 }
             } else {
@@ -108,7 +108,7 @@ s32 func_1509EFF0(s32 sound, GameCC4A0Command *command) {
             break;
         case 2:
             forcePlay = 0;
-            if (D_800D3840 >= 7 && command->args.actorSound.forcePlay != 0) {
+            if (commandWordCount >= 7 && command->args.actorSound.forcePlay != 0) {
                 forcePlay = 1;
             }
             func_1509F5F4(sound & 0xFFF, command->args.actorSound.volume,

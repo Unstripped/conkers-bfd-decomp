@@ -1198,7 +1198,7 @@ extern s32 D_800D1548;
 extern f32 D_800CC210;
 extern f32 D_800CC214;
 extern f32 D_800CC218;
-extern f32 D_800D1550;
+extern f32 actorFrameDelta;
 
 void func_15059C84(void *actor) {
     f32 x;
@@ -1254,8 +1254,8 @@ void func_15059C84(void *actor) {
     }
     if (*((u8 *)actor + 0x1FC) & 1) {
         *((u8 *)actor + 0x1FC) &= ~1;
-        if (D_800D1550) {
-            speed = 2.0f * (*(f32 *)((u8 *)actor + 0x14C) * *(f32 *)((u8 *)actor + 0x1F4) / D_800D1550);
+        if (actorFrameDelta) {
+            speed = 2.0f * (*(f32 *)((u8 *)actor + 0x14C) * *(f32 *)((u8 *)actor + 0x1F4) / actorFrameDelta);
         }
         *(f32 *)((u8 *)actor + 0x1F4) = *(f32 *)((u8 *)actor + 0x3C);
         angle = *(u16 *)((u8 *)actor + 0x7A);
@@ -1290,9 +1290,9 @@ void func_15059C84(void *actor) {
             }
         }
     }
-    x *= D_800D1550;
-    z *= D_800D1550;
-    y *= D_800D1550;
+    x *= actorFrameDelta;
+    z *= actorFrameDelta;
+    y *= actorFrameDelta;
     *(f32 *)((u8 *)actor + 0x14) += x;
     *(f32 *)((u8 *)actor + 0x1C) += z;
     *(f32 *)((u8 *)actor + 0x18) += y;
@@ -1332,7 +1332,7 @@ void func_1505A250(f32 targetX, f32 targetY, f32 speed, f32 *x, f32 *y) {
     dy = targetY - *y;
     if ((dx != 0.0f) || (dy != 0.0f)) {
         length = sqrtf((dx * dx) + (dy * dy));
-        speed *= D_800D1550;
+        speed *= actorFrameDelta;
         stepX = fabsf((dx / length) * speed);
         stepY = fabsf((dy / length) * speed);
         if (dx >= 0.0f) {
@@ -1371,8 +1371,8 @@ void func_1505A3A8(f32 targetSpeed, void *arg1, f32 accel, f32 decel, u8 arg4) {
     u8 flags;
     f32 dummy = decel; // FAKE: dead copy numbers decel before accel so accel gets $f20
 
-    accel *= D_800D1550;
-    decel *= D_800D1550;
+    accel *= actorFrameDelta;
+    decel *= actorFrameDelta;
     if ((D_800CC27C != 0) && (actor->heightAboveGround < 5.0f) && (actor->interaction_state != 0x1E)) {
         accel = 0.0f;
     }
@@ -1490,7 +1490,7 @@ void func_1505A770(void *actor) {
     if ((*(f32 *)((u8 *)actor + 0x28) != 0.0f) ||
         (velocity = *(f32 *)((u8 *)actor + 0x20), velocity > 0.0f)) {
         decrement = *(f32 *)((u8 *)actor + 0x24) * 0.1f;
-        count = (s32)(D_800D1550 / 0.1f);
+        count = (s32)(actorFrameDelta / 0.1f);
         for (i = 0; i < count; i++) {
             *(f32 *)((u8 *)actor + 0x20) -= decrement;
             *(f32 *)((u8 *)actor + 0x18) +=
@@ -1501,8 +1501,8 @@ void func_1505A770(void *actor) {
         }
     } else {
         *(f32 *)((u8 *)actor + 0x20) = velocity -
-            (*(f32 *)((u8 *)actor + 0x24) * D_800D1550);
-        velocity = *(f32 *)((u8 *)actor + 0x20); *(f32 *)((u8 *)actor + 0x18) += velocity * D_800D1550 * 0.5f;
+            (*(f32 *)((u8 *)actor + 0x24) * actorFrameDelta);
+        velocity = *(f32 *)((u8 *)actor + 0x20); *(f32 *)((u8 *)actor + 0x18) += velocity * actorFrameDelta * 0.5f;
         if (velocity < -500.0f) {
             *(f32 *)((u8 *)actor + 0x20) = -500.0f;
         }
@@ -1569,7 +1569,7 @@ void func_1505B5F8(u8 *actor, f32 groundHeight) {
                     *(f32 *)(actor + 0x1CC) = groundHeight;
                     if (actor[0x104] == 0 && (speed = *(f32 *)(actor + 0x24)) > 0.5f) {
                         if ((*(s32 *)(actor + 0xF8) & 0x800) && previousSpeed != 0.0f &&
-                            *(f32 *)(actor + 0x20) < -4.0f * speed * D_800D1550) {
+                            *(f32 *)(actor + 0x20) < -4.0f * speed * actorFrameDelta) {
                             sound = *(s32 *)(actor + 0x2CC);
                             factor = (f32)(s8)actor[0x2CB] * D_8009950C;
                             *(f32 *)(actor + 0x20) = (0.0f - *(f32 *)(actor + 0x20)) * factor;
@@ -1578,13 +1578,13 @@ void func_1505B5F8(u8 *actor, f32 groundHeight) {
                                 func_1506E5FC();
                             }
                         } else if (*(s32 *)actor != 7) {
-                            *(f32 *)(actor + 0x20) = -4.0f * D_800D1550;
+                            *(f32 *)(actor + 0x20) = -4.0f * actorFrameDelta;
                         }
                     } else {
                         if (*(s32 *)(actor + 0xF4) & 0x80) {
                             *(f32 *)(actor + 0x20) = -4.0f;
                         } else if (previousSpeed == 0.0f ||
-                                   -1.5f * *(f32 *)(actor + 0x24) * D_800D1550 < *(f32 *)(actor + 0x20)) {
+                                   -1.5f * *(f32 *)(actor + 0x24) * actorFrameDelta < *(f32 *)(actor + 0x20)) {
                             *(f32 *)(actor + 0x20) = 0.0f;
                         } else {
                             factor = (f32)(s8)actor[0x2CB] * D_80099510;
@@ -2768,7 +2768,7 @@ typedef struct Game83300MotionOwner {
     Game83300Motion *motions;
 } Game83300MotionOwner;
 
-extern u8 D_800C3E90;
+extern u8 matricesAreFixedPoint;
 extern u8 *modelInfoTable[];
 
 void func_15060BE0(struct127 *arg0) {
@@ -2791,7 +2791,7 @@ void func_15060BE0(struct127 *arg0) {
 
     hasMatrix = 0;
     if (arg0->id != 0xFF) {
-        if ((arg0->matrices != 0) && (D_800C3E90 == 0)) {
+        if ((arg0->matrices != 0) && (matricesAreFixedPoint == 0)) {
             modelInfo = (struct124 *)modelInfoTable[arg0->id];
             matrix = (u8 *)arg0->matrices;
             matrix += *(u8 *)((u8 *)modelInfo + 0x27) << 6;
@@ -3489,7 +3489,7 @@ void func_15061B4C(void) {
 }
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
 extern s32 renderViews;
-extern u8 D_800D9C10[];
+extern u8 viewFloatMatrices[];
 
 s32 func_150623F4(u8 *actor) {
     f32 radius;
@@ -3547,7 +3547,7 @@ s32 func_150623F4(u8 *actor) {
     height = *(f32 *)(actor + 0x150) * (f32)*(s16 *)(modelInfoTable[type] + 0x10);
     for (i = 0; i <= maxPlayerIndex; i++) {
         clear = 1;
-        if (func_150A6360(i * 0x180 + (u8 *)renderViews, D_800D9C10 + i * 0x40, *(f32 *)(actor + 0x14), *(f32 *)(actor + 0x18) + height, *(f32 *)(actor + 0x1C), radius, radius, 20000.0f) != 0) {
+        if (func_150A6360(i * 0x180 + (u8 *)renderViews, viewFloatMatrices + i * 0x40, *(f32 *)(actor + 0x14), *(f32 *)(actor + 0x18) + height, *(f32 *)(actor + 0x1C), radius, radius, 20000.0f) != 0) {
             clear = 0;
             break;
         }

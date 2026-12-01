@@ -75,7 +75,7 @@ extern u8 D_100290D0[], D_100291A0[];
 extern void *D_8002AAE8[];
 extern u64 *D_80038090, *D_80038094;
 extern u8 D_8003A5E8[];
-extern OSMesgQueue D_8003B1E8;
+extern OSMesgQueue gfxTaskQueue;
 extern s32 maxPlayerIndex;
 extern u8 D_800BE617, drawBufferIndex, D_800BEBA0;
 extern Gfx *gfxListBuffers[], *D_800BE9D8[];
@@ -149,7 +149,7 @@ void func_1501C880(s32 arg0, s32 swapBuffers) {
     gfxTask->message = *(D_800BEA68 + drawBufferIndex);
     gfxTask->framebuffer = *(D_8002AAE8 + drawBufferIndex);
     func_10024F10();
-    func_10023580(&D_8003B1E8, gfxTask, 1);
+    func_10023580(&gfxTaskQueue, gfxTask, 1);
     if (swapBuffers != 0) drawBufferIndex ^= 1;
     D_800BEAA8++;
 }

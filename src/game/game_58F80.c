@@ -169,7 +169,7 @@ typedef struct Game58F80Actor {
 
 extern u8 D_800D121C;
 extern u8 gamePaused;
-extern s8 D_800C3E90;
+extern s8 matricesAreFixedPoint;
 extern s8 D_800C3E70;
 extern s32 D_800C3E74;
 void func_100226F0(void *, s32);
@@ -197,7 +197,7 @@ void func_1502BEE4(void) {
     s32 maximum;
 
     func_1503F964();
-    D_800C3E90 = 0;
+    matricesAreFixedPoint = 0;
     maximum = 0;
     D_800C3E74 = 0;
     for (i = 0; i < 25; i++) {
@@ -558,7 +558,7 @@ void func_1502D630(struct127 *, s32 *, s32);
 void *func_1502CCFC(Game58F80Command *, s32, void *, s32, s32, s32 *, s32, s32);
 u8 func_150849CC(void *, s32 *);
 extern void *levelSettings;
-extern s32 gfxListBuffers[], D_800BEBA4, D_800DF7C0;
+extern s32 gfxListBuffers[], gfxListCommandLimit, D_800DF7C0;
 extern u8 D_800DF7C4;
 
 #define RENDER_ACTOR(index) ((Game58F80RenderActor *)(&actors + (index) * 0x32C))
@@ -610,7 +610,7 @@ s32 func_1502C974(s32 dl, s32 index, s32 view, s32 mode, s32 wrap) {
         model = RENDER_ACTOR(index)->model;
     }
     dl = (s32)func_1502CCFC((void *)dl, index, (void *)view, model, opacity, color, mode, wrap);
-    exceeded = (D_800BEBA4 < ((dl - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
+    exceeded = (gfxListCommandLimit < ((dl - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
     if (exceeded) {
         return original;
     }
@@ -618,8 +618,8 @@ s32 func_1502C974(s32 dl, s32 index, s32 view, s32 mode, s32 wrap) {
 }
 
 void func_1502EC34(u8 *, s32 *, s32 *, s32 *, s32 *);
-extern u8 D_800D9B68[];
-extern u8 D_800D9B78[];
+extern u8 viewPrimColor[];
+extern u8 viewEnvColor[];
 
 void func_1502CC34(u8 *actor, s32 view, s32 opacity, s32 *color, s32 *primR, s32 *primG, s32 *primB, s32 *envR, s32 *envG, s32 *envB, s32 *fogR, s32 *fogG, s32 *fogB, s32 *fogA) {
     s32 offset;
@@ -627,9 +627,9 @@ void func_1502CC34(u8 *actor, s32 view, s32 opacity, s32 *color, s32 *primR, s32
     u8 *second;
 
     offset = view * 3;
-    first = D_800D9B68 + offset;
+    first = viewPrimColor + offset;
     *primR = first[0];
-    second = D_800D9B78 + offset;
+    second = viewEnvColor + offset;
     *primG = first[1];
     *primB = first[2];
     *envR = second[0];
@@ -667,7 +667,7 @@ extern u16 D_800C4778[];
 extern u32 *D_800C48F0[];
 extern u8 D_800D9900;
 extern u8 D_800D9E28[];
-extern s32 D_800DCD7C;
+extern s32 defaultLightActive;
 extern u8 D_800DD2E4[];
 
 void *func_1502CCFC(Game58F80Command *dl, s32 index, void *view, s32 matrix, s32 opacity, s32 *color, s32 pass, s32 wrap) {
@@ -732,7 +732,7 @@ void *func_1502CCFC(Game58F80Command *dl, s32 index, void *view, s32 matrix, s32
     } else if (kind != 8) {
         { Game58F80Command *g = dl++; g->first = 0xD9BDFFFF; g->second = 0; }
         enabled = 0;
-    } else if (D_800DCD7C != 0) {
+    } else if (defaultLightActive != 0) {
         { Game58F80Command *g = dl++; g->first = 0xD9FFFFFF; g->second = 0x420000; }
     } else {
         { Game58F80Command *g = dl++; g->first = 0xD9BDFFFF; g->second = 0; }
@@ -819,8 +819,8 @@ extern f32 D_80096DEC;
 extern f32 D_80096DF0;
 extern f32 D_80096DF4;
 extern u8 D_800D2CA8[];
-extern f32 D_800D9B1C;
-extern f32 D_800D9B20;
+extern f32 farClipDistance;
+extern f32 nearClipDistance;
 extern u16 D_800DD2E8;
 extern u16 D_800DD2EC;
 
@@ -836,13 +836,13 @@ void func_1502D630(struct127 *actor, s32 *color, s32 view) {
     f32 w;
     f32 amount;
 
-    if (D_800D9B1C != 0.0f) {
-        first = 1.0f / D_800D9B1C;
+    if (farClipDistance != 0.0f) {
+        first = 1.0f / farClipDistance;
     } else {
         first = D_80096DE8;
     }
-    if (D_800D9B20 != 0.0f) {
-        last = 1.0f / D_800D9B20;
+    if (nearClipDistance != 0.0f) {
+        last = 1.0f / nearClipDistance;
     } else {
         last = D_80096DEC;
     }
@@ -1135,17 +1135,16 @@ void func_1502DF38(s32 index, s32 storeInList) {
         func_1502DB84(&matrix[0][0], index);
     }
 }
-extern s8 D_800C3E90;
 
 void func_1502E474(void) {
     if ((u16)D_800C3E7A != 0) {
         func_150A9984(D_800C3E80[drawBufferIndex], (u16)D_800C3E7A);
     }
-    D_800C3E90 = 1;
+    matricesAreFixedPoint = 1;
 }
 
 extern u16 D_800D2340;
-extern u8 D_800D9C10[];
+extern u8 viewFloatMatrices[];
 extern s32 renderViews;
 extern u8 D_800C3660;
 extern f32 D_80096F00;
@@ -1221,7 +1220,7 @@ void func_1502E4C4(s32 index) {
         if (maxPlayerIndex >= 0) {
             do {
                 s32 view = renderViews + i * 0x180;
-                u8 *clip = D_800D9C10 + i * 0x40;
+                u8 *clip = viewFloatMatrices + i * 0x40;
 
                 failed = 0;
                 if ((*(u8 **)((u8 *)cameras + i * 0x9A0 + 0x3D4))[0x197] != 0) {

@@ -21,7 +21,7 @@ extern s8 D_800C35C2;
 extern s8 D_800C35C3;
 extern s8 D_800C3C99;
 extern s8 D_800C3C9C;
-extern s32 D_800D3840;
+extern s32 commandWordCount;
 extern u8 D_800C35EA;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1509C440 CURRENT (3026) */
@@ -39,9 +39,9 @@ s32 func_1509C440(s32 arg0, s32 arg1, void *arg2) {
     case 1:
         if (D_800C35EA == 0) {
             sp3C = currentLevel;
-            if (D_800D3840 == 6) {
+            if (commandWordCount == 6) {
                 func_15022190(*(s16 *)((u8 *)arg2 + 0xA), *(s16 *)((u8 *)arg2 + 0xE), *(s16 *)((u8 *)arg2 + 0x12), (f32) *(s32 *)((u8 *)arg2 + 0x14) * 0.000015258789f);
-            } else if (D_800D3840 == 3) {
+            } else if (commandWordCount == 3) {
                 temp_a0 = *(s32 *)((u8 *)arg2 + 8);
                 if ((temp_a0 & 0xF000) == 0x2000) {
                     func_1509C8FC(temp_a0, 0);
@@ -55,7 +55,7 @@ s32 func_1509C440(s32 arg0, s32 arg1, void *arg2) {
         return 0;
     case 4:
         if (D_800C35EA == 0) {
-            if (D_800D3840 == 6) {
+            if (commandWordCount == 6) {
                 func_15022190(*(s16 *)((u8 *)arg2 + 0xA), *(s16 *)((u8 *)arg2 + 0xE), *(s16 *)((u8 *)arg2 + 0x12), (f32) *(s32 *)((u8 *)arg2 + 0x14) * 0.000015258789f);
             }
             temp_s0 = currentLevel;
@@ -70,10 +70,10 @@ s32 func_1509C440(s32 arg0, s32 arg1, void *arg2) {
             sp30 = *(s32 *)((u8 *)arg2 + 8);
             temp_v1 = *(s32 *)((u8 *)arg2 + 0xC);
             sp34 = currentLevel;
-            if (D_800D3840 == 8) {
+            if (commandWordCount == 8) {
                 sp2C = temp_v1;
                 func_15022190(*(s16 *)((u8 *)arg2 + 0x12), *(s16 *)((u8 *)arg2 + 0x16), *(s16 *)((u8 *)arg2 + 0x1A), (f32) *(s32 *)((u8 *)arg2 + 0x1C) * 0.000015258789f);
-            } else if (D_800D3840 == 5) {
+            } else if (commandWordCount == 5) {
                 sp34 = *(s32 *)((u8 *)arg2 + 0x10);
             }
             func_1501D348(sp34, arg0, 0, (u8) sp30, temp_v1);
@@ -84,11 +84,11 @@ s32 func_1509C440(s32 arg0, s32 arg1, void *arg2) {
         D_800C35C2 = arg0 + 1;
         D_800C35C3 = (s8) currentLevel;
         D_800C3C99 = 1;
-        if (D_800D3840 == 6) {
+        if (commandWordCount == 6) {
             func_150221E8(*(s16 *)((u8 *)arg2 + 0xA), *(s16 *)((u8 *)arg2 + 0xE), *(s16 *)((u8 *)arg2 + 0x12), (f32) *(s32 *)((u8 *)arg2 + 0x14) * 0.000015258789f);
             return;
         }
-        if (D_800D3840 == 3) {
+        if (commandWordCount == 3) {
             temp_a0_2 = *(s32 *)((u8 *)arg2 + 8);
             if ((temp_a0_2 & 0xF000) == 0x2000) {
                 func_1509C8FC(temp_a0_2, 1);
@@ -102,7 +102,7 @@ s32 func_1509C440(s32 arg0, s32 arg1, void *arg2) {
     case 5:
         D_800C35C2 = arg0 + 1;
         D_800C35C3 = 0x25;
-        if (D_800D3840 == 6) {
+        if (commandWordCount == 6) {
             func_150221E8(*(s16 *)((u8 *)arg2 + 0xA), *(s16 *)((u8 *)arg2 + 0xE), *(s16 *)((u8 *)arg2 + 0x12), (f32) *(s32 *)((u8 *)arg2 + 0x14) * 0.000015258789f);
             return;
         }

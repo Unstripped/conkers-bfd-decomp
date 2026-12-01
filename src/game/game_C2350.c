@@ -13,14 +13,14 @@
 void func_150A7A48(void *, void *, void *);
 void func_151EFEB8(void *, s32);
 extern u8 drawBufferIndex;
-extern u8 *D_800DC2A0[];
+extern u8 *viewFixedMatrices[];
 extern u8 D_800D2CA8[];
 
 void spriteBuildViewProjection(s32 viewIndex) {
     u8 bufferMatrix[0x40];
     u8 viewMatrix[0x40];
 
-    func_151EFEB8(bufferMatrix, (s32)(D_800DC2A0[drawBufferIndex] + (viewIndex << 6)));
+    func_151EFEB8(bufferMatrix, (s32)(viewFixedMatrices[drawBufferIndex] + (viewIndex << 6)));
     func_151EFEB8(viewMatrix, (s32)&renderViews[viewIndex].matrices[drawBufferIndex]);
     func_150A7A48(bufferMatrix, viewMatrix, D_800D2CA8 + viewIndex * 0x40);
 }
@@ -182,7 +182,7 @@ Gfx *spriteEmitTextureLoad(Gfx *list, GameC2350TextureState *texture, s32 tmem, 
 }
 void func_150A7A00(void *, f32, f32, f32, f32 *, f32 *, f32 *, f32 *);
 extern s32 renderPlayerIndex;
-extern f32 D_800D9B20;
+extern f32 nearClipDistance;
 
 s32 spriteProjectPoint(f32 worldX, f32 worldY, f32 worldZ, f32 *outX, f32 *outY, f32 *outZ, f32 *outW, f32 farLimit) {
     GameRenderView *view;
@@ -194,7 +194,7 @@ s32 spriteProjectPoint(f32 worldX, f32 worldY, f32 worldZ, f32 *outX, f32 *outY,
     func_150A7A00(D_800D2CA8 + (renderPlayerIndex << 6), worldX, worldY, worldZ,
                   outX, outY, outZ, outW);
     w = *outW;
-    if ((farLimit <= w) || (w <= D_800D9B20)) {
+    if ((farLimit <= w) || (w <= nearClipDistance)) {
         return 0;
     }
     invW = 1.0f / w;

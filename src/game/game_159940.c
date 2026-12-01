@@ -58,7 +58,7 @@ extern f32 D_800A36D0;
 extern f32 D_800A36D4;
 extern f32 D_800A36D8;
 extern u8 drawBufferIndex;
-extern u8 *D_800DC2A0[];
+extern u8 *viewFixedMatrices[];
 
 void func_1512D070(Game159940Motion *arg0) {
     u32 fixedMatrix[16];
@@ -94,7 +94,7 @@ void func_1512D070(Game159940Motion *arg0) {
     matrix[5] = func_150AD780(arg0->angle) * arg0->amplitude +
                 arg0->amplitude + 1.0f;
     func_150A7790(matrix, (s32)fixedMatrix);
-    destination = D_800DC2A0[drawBufferIndex] + (arg0->matrixIndex << 6);
+    destination = viewFixedMatrices[drawBufferIndex] + (arg0->matrixIndex << 6);
     func_151F00E0(destination, fixedMatrix, destination);
 }
 Game159940Resource *func_1502B5C8(u32 *arg0, s32 arg1, s32 arg2, s32 arg3);

@@ -22,9 +22,9 @@ void func_1501B22C(s32);
 
 extern s32 maxPlayerIndex;
 extern u8 drawBufferIndex;
-extern u8 D_800D9C10[];
-extern u8 D_800D9D10[];
-extern u8 *D_800DC2A0[];
+extern u8 viewFloatMatrices[];
+extern u8 viewProjectionMatrix[];
+extern u8 *viewFixedMatrices[];
 
 void func_1510B690(void) {
     s16 i;
@@ -32,8 +32,8 @@ void func_1510B690(void) {
 
     for (i = 0; i <= maxPlayerIndex; i++) {
         func_151EFEB8(&sp4C, (s32)&renderViews[i].matrices[drawBufferIndex]);
-        func_151EFEB8(D_800D9C10 + (i << 6), (s32)(D_800DC2A0[drawBufferIndex] + i * 64));
-        func_150A7A48(D_800D9C10 + (i << 6), &sp4C, D_800D9D10 + (i << 6));
+        func_151EFEB8(viewFloatMatrices + (i << 6), (s32)(viewFixedMatrices[drawBufferIndex] + i * 64));
+        func_150A7A48(viewFloatMatrices + (i << 6), &sp4C, viewProjectionMatrix + (i << 6));
         func_1501B22C(i);
     }
 }
@@ -55,7 +55,7 @@ Game138B40Command *func_1510B7B4(Game138B40Command *arg0, s32 arg1) {
     { Game138B40Command *command = arg0++; command->word0 = 0xDB04001C; command->word1 = 0xFFFD; }
     { Game138B40Command *command = arg0++; command->word0 = 0xD9EFFFFF; command->word1 = 0; }
     { Game138B40Command *command = arg0++; command->word0 = 0xDA380007; command->word1 = (s32)&renderViews[arg1].matrices[drawBufferIndex]; }
-    { Game138B40Command *command = arg0++; command->word0 = 0xDA380005; command->word1 = (s32)(D_800DC2A0[drawBufferIndex] + (arg1 << 6)); }
+    { Game138B40Command *command = arg0++; command->word0 = 0xDA380005; command->word1 = (s32)(viewFixedMatrices[drawBufferIndex] + (arg1 << 6)); }
     { Game138B40Command *command = arg0++; command->word0 = 0xEF082C3F; command->word1 = 0x552230; }
     return arg0;
 }
@@ -75,7 +75,7 @@ extern u8 D_800C3662;
 extern u16 D_800D18A0;
 extern LookAt D_800D9B90[];
 extern s32 currentLevel;
-extern s32 D_800DCD7C;
+extern s32 defaultLightActive;
 extern u8 D_800D9BD0[][2][8];
 extern s32 D_800D9E10[];
 extern u8 D_800D9E20;
@@ -143,7 +143,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
         }
     }
     func_1510F800(0);
-    if (D_800DCD7C == 0) {
+    if (defaultLightActive == 0) {
         gDma2p(gdl++, G_MOVEMEM, D_800D9BD0[arg1][drawBufferIndex], 48, G_MV_LIGHT, G_MVO_L2);
     }
     gdl = (Gfx *)func_1515D914((s32)gdl, arg1, (s32)*(f32 *)(cameras + 0x2F8 + arg1 * 0x9A0),
@@ -156,7 +156,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
                 gDPPipeSync(gdl++);
                 if (D_800DBE62 != 0) {
                     if (currentLevel != 0x14 && currentLevel != 0x33 && currentLevel != 0x32) {
-                        gdl = func_150A5378(levelAssetCommands, gdl, D_800D9C10 + arg1 * 64, 0, 0, 1 << arg1);
+                        gdl = func_150A5378(levelAssetCommands, gdl, viewFloatMatrices + arg1 * 64, 0, 0, 1 << arg1);
                     } else {
                         gSPDisplayList(gdl++, levelAssetCommands);
                     }
@@ -178,7 +178,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
                     gSPDisplayList(gdl++, levelAssetCommands);
                 }
             } else if (D_800BEAAA != 0) {
-                gdl = func_150A50C0(levelAssetCommands, gdl, D_800D9C10 + arg1 * 64, 0, 0, 0);
+                gdl = func_150A50C0(levelAssetCommands, gdl, viewFloatMatrices + arg1 * 64, 0, 0, 0);
             } else {
                 gSPDisplayList(gdl++, levelAssetCommands);
             }

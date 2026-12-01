@@ -2198,8 +2198,8 @@ void func_1508EC5C(s32 actorIndex, s32 arg1) {
     spawnIndex = D_800CC40F[actorIndex].field_0;
     func_1509BFB0(1, spawnIndex | 0x2000, 0x61, arg1);
 }
-extern u32 D_80087380;
-extern void *D_800D23C0;
+extern u32 descriptorGroupCount;
+extern void *descriptorGroups;
 
 typedef struct GameB4080Group {
     u16 unk0;
@@ -2215,12 +2215,12 @@ s32 func_1508ECC0(u16 type, u16 id, u16 wantedType) {
     u16 key;
 
     key = (type << 12) + id;
-    for (i = 0; i < D_80087380; i++) {
-        for (j = 0; j < ((GameB4080Group *)D_800D23C0)[i].count; j++) {
-            if (key == ((GameB4080Group *)D_800D23C0)[i].entries[j]) {
-                for (k = 0; k < ((GameB4080Group *)D_800D23C0)[i].count; k++) {
-                    if (wantedType == (((GameB4080Group *)D_800D23C0)[i].entries[k] >> 12) && k != j) {
-                        return ((GameB4080Group *)D_800D23C0)[i].entries[k] & 0xFFF;
+    for (i = 0; i < descriptorGroupCount; i++) {
+        for (j = 0; j < ((GameB4080Group *)descriptorGroups)[i].count; j++) {
+            if (key == ((GameB4080Group *)descriptorGroups)[i].entries[j]) {
+                for (k = 0; k < ((GameB4080Group *)descriptorGroups)[i].count; k++) {
+                    if (wantedType == (((GameB4080Group *)descriptorGroups)[i].entries[k] >> 12) && k != j) {
+                        return ((GameB4080Group *)descriptorGroups)[i].entries[k] & 0xFFF;
                     }
                 }
                 return -1;
@@ -2233,11 +2233,11 @@ s32 func_1508ECC0(u16 type, u16 id, u16 wantedType) {
 void func_1508EDBC(u32 index) {
     s32 offset;
 
-    if (index < (u32) D_80087380) {
+    if (index < (u32) descriptorGroupCount) {
         offset = index * 0x18;
-        *(s16 *)((u8 *)D_800D23C0 + offset + 2) = 0;
-        *(s32 *)((u8 *)D_800D23C0 + offset + 4) = 0;
-        *(s16 *)((u8 *)D_800D23C0 + offset) = 0;
+        *(s16 *)((u8 *)descriptorGroups + offset + 2) = 0;
+        *(s32 *)((u8 *)descriptorGroups + offset + 4) = 0;
+        *(s16 *)((u8 *)descriptorGroups + offset) = 0;
     }
 }
 void func_1503DDD0(s32);
@@ -2251,12 +2251,12 @@ void func_1508EE0C(u16 type, u16 id) {
     u16 key;
 
     key = (type << 12) + id;
-    for (i = 0; i < D_80087380; i++) {
-        for (j = 0; j < ((GameB4080Group *)D_800D23C0)[i].count; j++) {
-            if (((GameB4080Group *)D_800D23C0)[i].entries[j] == key) {
-                for (j = 0; j < ((GameB4080Group *)D_800D23C0)[i].count; j++) {
-                    operand = ((GameB4080Group *)D_800D23C0)[i].entries[j] & 0xFFF;
-                    switch (((GameB4080Group *)D_800D23C0)[i].entries[j] >> 12) {
+    for (i = 0; i < descriptorGroupCount; i++) {
+        for (j = 0; j < ((GameB4080Group *)descriptorGroups)[i].count; j++) {
+            if (((GameB4080Group *)descriptorGroups)[i].entries[j] == key) {
+                for (j = 0; j < ((GameB4080Group *)descriptorGroups)[i].count; j++) {
+                    operand = ((GameB4080Group *)descriptorGroups)[i].entries[j] & 0xFFF;
+                    switch (((GameB4080Group *)descriptorGroups)[i].entries[j] >> 12) {
                     case 2:
                         func_15114B94(operand);
                         break;

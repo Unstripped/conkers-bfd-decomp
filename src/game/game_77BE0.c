@@ -359,7 +359,7 @@ extern f32 D_80099200;
 extern u8 D_800CC27C;
 extern u8 D_800CC2B1;
 extern s32 D_800CC2BC;
-extern f32 D_800D1550;
+extern f32 actorFrameDelta;
 
 void func_1504C0E8(u8 *arg0, s32 arg1, f32 arg2) {
     f32 blend;
@@ -377,7 +377,7 @@ void func_1504C0E8(u8 *arg0, s32 arg1, f32 arg2) {
     } else {
         st = *(u8 **)(arg0 + 0x31C);
         diff = (s16)D_800CC2B2 - *(s16 *)(st + 0x12);
-        diff = (D_800D1550 / D_800CC2B4) * diff;
+        diff = (actorFrameDelta / D_800CC2B4) * diff;
         *(s16 *)(st + 0x12) += (s16)(s32)diff;
     }
     st = *(u8 **)(arg0 + 0x31C);

@@ -466,11 +466,11 @@ Game1844C0DisplayCommand *func_15157F80(Game1844C0DisplayCommand *arg0, s32 arg1
     return arg0;
 }
 extern s32 renderViews;
-extern u8 *D_800DC2A0[];
+extern u8 *viewFixedMatrices[];
 
 Game1844C0DisplayCommand *func_15157FE8(Game1844C0DisplayCommand *arg0, s32 arg1, s32 arg2, s32 arg3) {
     { Game1844C0DisplayCommand *command = arg0++; command->word0 = 0xDA380007; command->word1 = (u8 *)renderViews + (arg2 * 0x180) + (drawBufferIndex << 6) + 0x100; }
-    { Game1844C0DisplayCommand *command = arg0++; command->word0 = 0xDA380005; command->word1 = D_800DC2A0[drawBufferIndex] + (arg2 << 6); }
+    { Game1844C0DisplayCommand *command = arg0++; command->word0 = 0xDA380005; command->word1 = viewFixedMatrices[drawBufferIndex] + (arg2 << 6); }
     return arg0;
 }
 void func_15158078(s32 arg0, u8 arg1) {

@@ -186,7 +186,7 @@ extern s32 activityCode;
 extern u8 D_80089470[];
 extern u8 drawBufferIndex;
 extern s32 gfxListBuffers[];
-extern s32 D_800BEBA4;
+extern s32 gfxListCommandLimit;
 extern s8 D_800D2DAB;
 extern u32 effectCachedTexture;
 extern s32 D_800DD1B4, D_800DD1B8;
@@ -262,7 +262,7 @@ s32 func_151674F8(s32 displayList, s32 group, s16 arg2, s32 row) {
                         effectTraversalNext[effectTraversalDepth] = ((Game1944C0ProcessNode *)node)->next;
                         prev = displayList;
                         displayList = ((Game74F8Entry *)&effectKindTable)[column].draw(displayList, node, arg2);
-                        overflow = (D_800BEBA4 < ((displayList - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
+                        overflow = (gfxListCommandLimit < ((displayList - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
                         if (overflow != 0) {
                             overflowed = 1;
                             displayList = prev;
@@ -286,14 +286,14 @@ s32 func_151674F8(s32 displayList, s32 group, s16 arg2, s32 row) {
                     displayList = ((Game74F8Entry *)&effectKindTable)[column].post(displayList, column, arg2);
                 }
                 if (overflowed != 0) {
-                    overflow = (D_800BEBA4 < ((displayList - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
+                    overflow = (gfxListCommandLimit < ((displayList - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
                     if (overflow != 0) {
                         command = (Game74F8Command *)displayList; displayList += 8; command->w0 = 0xD9FFFFFF; command->w1 = 1;
                         return mark1;
                     }
                 }
                 if (((Game74F8Entry *)&effectKindTable)[column].mode == 0) {
-                    overflow = (D_800BEBA4 < ((displayList - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
+                    overflow = (gfxListCommandLimit < ((displayList - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
                     if (overflow != 0) {
                         command = (Game74F8Command *)displayList; displayList += 8; command->w0 = 0xD9FFFFFF; command->w1 = 1;
                         return mark0;

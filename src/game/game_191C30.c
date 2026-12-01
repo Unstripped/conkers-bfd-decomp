@@ -58,7 +58,7 @@ extern s32 (*D_8008B390[])(u8 *);
 extern f32 (*D_8008B394[])(u8 *);
 extern f32 frameDelta;
 extern s32 frameTicks;
-extern u8 D_800DCDE0;
+extern u8 cameraOscillationOffsets;
 
 void func_1516489C(u8 *arg0) {
     s32 pad;
@@ -97,7 +97,7 @@ void func_1516489C(u8 *arg0) {
             *(f32 *)(arg0 + 0x30) = 0.0f;
             *(f32 *)(arg0 + 0x48) = 0.0f;
         }
-        ((f32 *)(&D_800DCDE0 + arg0[0x16] * 0x18))[0] += func_15047D60(*(f32 *)(arg0 + 0x48)) * *(f32 *)(arg0 + 0x18) * scale;
+        ((f32 *)(&cameraOscillationOffsets + arg0[0x16] * 0x18))[0] += func_15047D60(*(f32 *)(arg0 + 0x48)) * *(f32 *)(arg0 + 0x18) * scale;
     }
     if (*(f32 *)(arg0 + 0x34) != 0.0f) {
         *(f32 *)(arg0 + 0x4c) = wrapAngle(*(f32 *)(arg0 + 0x34) * frameDelta + *(f32 *)(arg0 + 0x4c));
@@ -106,7 +106,7 @@ void func_1516489C(u8 *arg0) {
             *(f32 *)(arg0 + 0x34) = 0.0f;
             *(f32 *)(arg0 + 0x4c) = 0.0f;
         }
-        ((f32 *)(&D_800DCDE0 + arg0[0x16] * 0x18))[1] += func_15047D60(*(f32 *)(arg0 + 0x4c)) * *(f32 *)(arg0 + 0x1c) * scale;
+        ((f32 *)(&cameraOscillationOffsets + arg0[0x16] * 0x18))[1] += func_15047D60(*(f32 *)(arg0 + 0x4c)) * *(f32 *)(arg0 + 0x1c) * scale;
     }
     if (*(f32 *)(arg0 + 0x38) != 0.0f) {
         *(f32 *)(arg0 + 0x50) = wrapAngle(*(f32 *)(arg0 + 0x38) * frameDelta + *(f32 *)(arg0 + 0x50));
@@ -115,7 +115,7 @@ void func_1516489C(u8 *arg0) {
             *(f32 *)(arg0 + 0x38) = 0.0f;
             *(f32 *)(arg0 + 0x50) = 0.0f;
         }
-        ((f32 *)(&D_800DCDE0 + arg0[0x16] * 0x18))[2] += func_15047D60(*(f32 *)(arg0 + 0x50)) * *(f32 *)(arg0 + 0x20) * scale;
+        ((f32 *)(&cameraOscillationOffsets + arg0[0x16] * 0x18))[2] += func_15047D60(*(f32 *)(arg0 + 0x50)) * *(f32 *)(arg0 + 0x20) * scale;
     }
     if (*(f32 *)(arg0 + 0x3c) != 0.0f) {
         *(f32 *)(arg0 + 0x54) = wrapAngle(*(f32 *)(arg0 + 0x3c) * frameDelta + *(f32 *)(arg0 + 0x54));
@@ -124,7 +124,7 @@ void func_1516489C(u8 *arg0) {
             *(f32 *)(arg0 + 0x3c) = 0.0f;
             *(f32 *)(arg0 + 0x54) = 0.0f;
         }
-        ((f32 *)(&D_800DCDE0 + arg0[0x16] * 0x18))[3] += func_15047D60(*(f32 *)(arg0 + 0x54)) * *(f32 *)(arg0 + 0x24) * scale;
+        ((f32 *)(&cameraOscillationOffsets + arg0[0x16] * 0x18))[3] += func_15047D60(*(f32 *)(arg0 + 0x54)) * *(f32 *)(arg0 + 0x24) * scale;
     }
     if (*(f32 *)(arg0 + 0x40) != 0.0f) {
         *(f32 *)(arg0 + 0x58) = wrapAngle(*(f32 *)(arg0 + 0x40) * frameDelta + *(f32 *)(arg0 + 0x58));
@@ -133,7 +133,7 @@ void func_1516489C(u8 *arg0) {
             *(f32 *)(arg0 + 0x40) = 0.0f;
             *(f32 *)(arg0 + 0x58) = 0.0f;
         }
-        ((f32 *)(&D_800DCDE0 + arg0[0x16] * 0x18))[4] += func_15047D60(*(f32 *)(arg0 + 0x58)) * *(f32 *)(arg0 + 0x28) * scale;
+        ((f32 *)(&cameraOscillationOffsets + arg0[0x16] * 0x18))[4] += func_15047D60(*(f32 *)(arg0 + 0x58)) * *(f32 *)(arg0 + 0x28) * scale;
     }
     if (*(f32 *)(arg0 + 0x44) != 0.0f) {
         *(f32 *)(arg0 + 0x5c) = wrapAngle(*(f32 *)(arg0 + 0x44) * frameDelta + *(f32 *)(arg0 + 0x5c));
@@ -142,7 +142,7 @@ void func_1516489C(u8 *arg0) {
             *(f32 *)(arg0 + 0x44) = 0.0f;
             *(f32 *)(arg0 + 0x5c) = 0.0f;
         }
-        ((f32 *)(&D_800DCDE0 + arg0[0x16] * 0x18))[5] += func_15047D60(*(f32 *)(arg0 + 0x5c)) * *(f32 *)(arg0 + 0x2c) * scale;
+        ((f32 *)(&cameraOscillationOffsets + arg0[0x16] * 0x18))[5] += func_15047D60(*(f32 *)(arg0 + 0x5c)) * *(f32 *)(arg0 + 0x2c) * scale;
     }
     if (*(f32 *)(arg0 + 0x30) == 0.0f && *(f32 *)(arg0 + 0x34) == 0.0f && *(f32 *)(arg0 + 0x38) == 0.0f &&
         *(f32 *)(arg0 + 0x3C) == 0.0f && *(f32 *)(arg0 + 0x40) == 0.0f && *(f32 *)(arg0 + 0x44) == 0.0f) {
@@ -153,10 +153,9 @@ void func_1516489C(u8 *arg0) {
     }
 }
 void func_100226F0(void *arg0, s32 arg1);
-extern u8 D_800DCDE0;
 
 void func_15164EE4(void) {
-    func_100226F0(&D_800DCDE0, 0x60);
+    func_100226F0(&cameraOscillationOffsets, 0x60);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_191C30/func_15164F0C.s")
 

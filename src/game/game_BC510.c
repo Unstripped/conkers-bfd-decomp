@@ -349,7 +349,7 @@ void func_1518CA04(s32);
 extern u8 D_8008CD00, multiplayerActive, D_800C35EA, D_800D2458;
 extern f32 D_8008FE1C, D_800D2428;
 extern u16 D_800D2454;
-extern s32 currentLevel, D_800BEBA4, D_800D2588;
+extern s32 currentLevel, gfxListCommandLimit, D_800D2588;
 extern GameBC510Command *gfxListBuffers[];
 extern u8 D_800D23D0[];
 
@@ -366,7 +366,7 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
     { GameBC510Command *packet1 = arg0++; packet1->w0 = 0xDA380007; packet1->w1 = (u32)D_800D23D0; }
     if (multiplayerActive != 0) {
         arg0 = func_150918EC(arg0);
-        overflow = D_800BEBA4 < arg0 - *(gfxListBuffers + drawBufferIndex) ? 1 : 0;
+        overflow = gfxListCommandLimit < arg0 - *(gfxListBuffers + drawBufferIndex) ? 1 : 0;
         if (overflow != 0) return original;
         return arg0;
     }
@@ -391,7 +391,7 @@ GameBC510Command *func_1508FD38(register GameBC510Command *arg0) {
     arg0 = spriteBeginDraw(arg0);
     arg0 = func_15090630(arg0);
     arg0 = func_15096934(arg0);
-    overflow = D_800BEBA4 < arg0 - *(gfxListBuffers + drawBufferIndex) ? 1 : 0;
+    overflow = gfxListCommandLimit < arg0 - *(gfxListBuffers + drawBufferIndex) ? 1 : 0;
     if (overflow != 0) return original;
     return arg0;
 }

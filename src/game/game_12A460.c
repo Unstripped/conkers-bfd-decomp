@@ -58,7 +58,7 @@ typedef struct D2B2FxSub {
     /* 0x54 */ s16 soundHandle;
     /* 0x56 */ u8 pad56[2];
     /* 0x58 */ u8 endTriggered;
-    /* 0x59 */ u8 unk59;
+    /* 0x59 */ u8 onGround;
 } D2B2FxSub;
 
 typedef struct D2B2FxRing {
@@ -127,7 +127,7 @@ void func_150FCFD4(u8 *arg0, u8 arg1, s32 arg2) {
     sub.hit = hit;
     sub.soundHandle = func_1000FA64(0x69E, pos.x, pos.y, pos.z, 0x7D00, 0xBB8, 0x1F4, 0, 0, 0, 0, 0);
     grounded = onGround ? 1 : 0;
-    sub.unk59 = grounded;
+    sub.onGround = grounded;
     packet.field0 = 0x59;
     packet.field1 = 0xB;
     packet.field2 = 0x5B1A;
@@ -220,10 +220,10 @@ typedef struct {
     /* 0x24 */ s32 unk24;
     /* 0x28 */ u8 *companion;
     /* 0x2C */ f32 pendingSpawns;
-    /* 0x30 */ f32 unk30;
-    /* 0x34 */ u8 unk34[0x24];
+    /* 0x30 */ f32 groundHeight;
+    /* 0x34 */ u8 groundHitPoints[0x24];
     /* 0x58 */ u8 endTriggered;
-    /* 0x59 */ u8 unk59;
+    /* 0x59 */ u8 onGround;
 } Sub150FD514;
 
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -290,11 +290,11 @@ s32 func_150FD514(u8 *arg0) {
             sub->endTriggered = 1;
             func_151D5404(arg0 + 0x34, 506.0f, 1013.0f, 0.0009871669f, 0xF, 0x14, arg0[0xC], arg0[1]);
             func_151D5334(arg0 + 0x34, 506.0f, 1013.0f, 0.0009871669f, 5, arg0[0xC], arg0[1]);
-            if (sub->unk59 & 1) {
+            if (sub->onGround & 1) {
                 pos[0] = *(f32 *)(arg0 + 0x34);
-                pos[1] = sub->unk30;
+                pos[1] = sub->groundHeight;
                 pos[2] = *(f32 *)(arg0 + 0x3C);
-                func_150E7FEC(randomUnitFloat() * 78.0f + 125.0f, (randomU32() % 76 + 0xB4) & 0xFF, sub->unk34, pos, randomU32() % 207 + 0x12E, 0, 1, 0, 0, 0, arg0[0xC], 0);
+                func_150E7FEC(randomUnitFloat() * 78.0f + 125.0f, (randomU32() % 76 + 0xB4) & 0xFF, sub->groundHitPoints, pos, randomU32() % 207 + 0x12E, 0, 1, 0, 0, 0, arg0[0xC], 0);
                 func_150E83AC(pos, randomU32() % 80 + 0xF3, arg0[0xC], arg0[1]);
             }
         }

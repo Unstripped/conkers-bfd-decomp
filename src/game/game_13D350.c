@@ -31,7 +31,7 @@ struct Game13D350Command *func_151106A8(struct Game13D350Command *);
 struct Game13D350Command *func_15110544(struct Game13D350Command *, s32, s32, s32, s32, s32, s32, u8);
 s32 func_151108C4(f32, f32, f32, f32, f32);
 void *func_1501A490(void *, s16, s32, s32, s32, s32);
-extern u8 D_800D9B68;
+extern u8 viewPrimColor;
 extern u8 D_800D9B69;
 extern u8 D_800D9B6A;
 extern u8 D_800D9B6B;
@@ -43,7 +43,7 @@ extern u8 D_800D9B70;
 extern u8 D_800D9B71;
 extern u8 D_800D9B72;
 extern u8 D_800D9B73;
-extern u8 D_800D9B78;
+extern u8 viewEnvColor;
 extern u8 D_800D9B79;
 extern u8 D_800D9B7A;
 extern u8 D_800D9B7B;
@@ -65,7 +65,7 @@ extern s32 framebufferWidth;
 extern s32 framebufferHeight;
 extern void *cameras;
 extern struct Game13D350Record *renderViews;
-extern Game13D350ViewAngles D_800DCDE0[];
+extern Game13D350ViewAngles cameraOscillationOffsets[];
 extern struct Game13D350State *levelSettings;
 extern Game13D350ViewDraw D_800891D8[];
 
@@ -79,10 +79,10 @@ Game13D350ViewWord *func_1510FEA0(Game13D350ViewWord *arg0, s32 arg1) {
     f32 y;
     f32 z;
 
-    D_800D9B68 = 0;
+    viewPrimColor = 0;
     D_800D9B69 = 0;
     D_800D9B6A = 0;
-    D_800D9B78 = 0;
+    viewEnvColor = 0;
     D_800D9B79 = 0;
     D_800D9B7A = 0;
     D_800D9B6B = 0;
@@ -112,21 +112,21 @@ Game13D350ViewWord *func_1510FEA0(Game13D350ViewWord *arg0, s32 arg1) {
     if (D_800C35EA == 1 && D_800C3681 != 0) {
         return arg0;
     }
-    pitch = 360.0f - (*(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x388) + D_800DCDE0[renderPlayerIndex].pitch);
+    pitch = 360.0f - (*(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x388) + cameraOscillationOffsets[renderPlayerIndex].pitch);
     while (pitch < -180.0f) {
         pitch += 360.0f;
     }
     while (pitch >= 180.0f) {
         pitch -= 360.0f;
     }
-    yaw = 360.0f - (*(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x380) + D_800DCDE0[renderPlayerIndex].yaw);
+    yaw = 360.0f - (*(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x380) + cameraOscillationOffsets[renderPlayerIndex].yaw);
     while (yaw < 0.0f) {
         yaw += 360.0f;
     }
     while (yaw >= 360.0f) {
         yaw -= 360.0f;
     }
-    roll = *(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x5EC) + D_800DCDE0[renderPlayerIndex].roll;
+    roll = *(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x5EC) + cameraOscillationOffsets[renderPlayerIndex].roll;
     while (roll < -180.0f) {
         roll += 360.0f;
     }

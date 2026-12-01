@@ -87,7 +87,7 @@ struct GameC2350Owner;
 s32 spriteLoadTexture(s32, struct GameC2350Input *, s32, struct GameC2350Owner *, s32, s32, s32, s32, s32);
 extern u8 D_80084350[], D_80089470[], D_800903BC[];
 extern u8 drawBufferIndex;
-extern s32 D_800DCD7C;
+extern s32 defaultLightActive;
 
 typedef struct Game63A20Command {
     u32 w0;
@@ -132,7 +132,7 @@ Game63A20Command *func_150368C4(Game63A20Command *arg0, s32 arg1, s32 arg2) {
         { Game63A20Command *command = arg0++; command->w0 = 0xD9FDFFFF; command->w1 = 0; }
     } else if ((GAME63A20_STATE(arg1)->mode & 0xC) != 8 && !(effect[4] & 1)) {
         { Game63A20Command *command = arg0++; command->w0 = 0xD9FDFFFF; command->w1 = 0; }
-    } else if (D_800DCD7C != 0) {
+    } else if (defaultLightActive != 0) {
         { Game63A20Command *command = arg0++; command->w0 = 0xD9FFFFFF; command->w1 = 0x20000; }
     } else {
         { Game63A20Command *command = arg0++; command->w0 = 0xD9FDFFFF; command->w1 = 0; }

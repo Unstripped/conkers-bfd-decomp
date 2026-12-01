@@ -31,12 +31,12 @@ typedef void (*Game40490DispatchCallback)(u8 *, void *);
 extern Game40490DispatchCallback D_80082E30[];
 extern u32 scenePointCount;
 extern u8 *scenePointTable;
-extern f32 D_800DCD90;
-extern void *D_800DCDC4;
+extern f32 weightedRegionTotal;
+extern void *weightedRegionList;
 
 void func_15013000(void) {
-    D_800DCDC4 = 0;
-    D_800DCD90 = 0.0f;
+    weightedRegionList = 0;
+    weightedRegionTotal = 0.0f;
     {
         u32 i;
         s32 offset;
@@ -753,14 +753,14 @@ void func_150A8050(f32 *, f32, f32, f32);
 typedef struct struct260 { u8 bytes[0x24]; } struct260;
 
 typedef struct Game40490Struct134 {
-    s16 unk0; s16 unk2; s16 unk4; s16 unk6; u16 unk8; u16 unkA; f32 unkC; f32 unk10; u16 unk14; u8 unk16; u8 unk17; s32 unk18; s32 unk1C; s32 unk20; s32 unk24;
+    s16 x; s16 y; s16 z; s16 unk6; u16 unk8; u16 unkA; f32 unkC; f32 unk10; u16 unk14; u8 unk16; u8 unk17; s32 unk18; s32 unk1C; s32 unk20; s32 unk24;
 } struct134;
 
 s32 func_15014F6C(struct134 *scenePoint) {
     typedef struct {
-        struct134 *unk0;
-        s32 unk4;
-        s32 unk8;
+        struct134 *emitter;
+        s32 rangeStart;
+        s32 rangeSize;
         s32 unkC;
         f32 mtx[4][4];
         u8 unk50;
@@ -779,14 +779,14 @@ s32 func_15014F6C(struct134 *scenePoint) {
         flag = 0;
     }
     p.unk50 = flag;
-    p.unk0 = scenePoint;
-    p.unk4 = scenePoint->unk18 & 0xFFFF;
-    p.unk8 = ((u32) scenePoint->unk18 >> 16) & 0xFFFF;
-    p.unkC = (randomU32() % (u32) (p.unk8 + 1)) + p.unk4;
+    p.emitter = scenePoint;
+    p.rangeStart = scenePoint->unk18 & 0xFFFF;
+    p.rangeSize = ((u32) scenePoint->unk18 >> 16) & 0xFFFF;
+    p.unkC = (randomU32() % (u32) (p.rangeSize + 1)) + p.rangeStart;
     func_150A8050((f32 *)p.mtx, scenePoint->unkC, scenePoint->unk10, 0.0f);
-    p.mtx[3][0] = (f32) scenePoint->unk0;
-    p.mtx[3][1] = (f32) scenePoint->unk2;
-    p.mtx[3][2] = (f32) scenePoint->unk4;
+    p.mtx[3][0] = (f32) scenePoint->x;
+    p.mtx[3][1] = (f32) scenePoint->y;
+    p.mtx[3][2] = (f32) scenePoint->z;
     effect = effectTimedCreate(0x12C, -1, 0x31, -1, 0, 0x2A, 0x54, 0xFF, 0);
     if (effect != 0) {
         func_10022EC0(effect + 0x28, &p, 0x54);
@@ -802,8 +802,8 @@ s32 func_150150A4(s32 arg0) {
     if (temp_v0 == 0) {
         return 1;
     }
-    func_1515F25C(&D_800DCDC4, temp_v0);
-    *&D_800DCD90 += *(f32 *)((u8 *)temp_v0 + 8);
+    func_1515F25C(&weightedRegionList, temp_v0);
+    *&weightedRegionTotal += *(f32 *)((u8 *)temp_v0 + 8);
     return 1;
 }
 void *func_10022EC0(void *, const void *, u32);

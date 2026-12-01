@@ -123,13 +123,13 @@ void func_15052464(u8 *arg0) {
         actorDestroy(arg0, 1);
     }
 }
-extern f32 D_800D1550;
+extern f32 actorFrameDelta;
 
 void func_15052490(void *arg0, u16 arg1, f32 arg2, f32 arg3) {
     u16 temp_v0;
 
     temp_v0 = *(u16 *)((u8 *)arg0 + 0x7A);
-    arg3 *= D_800D1550;
+    arg3 *= actorFrameDelta;
     *(f32 *)((u8 *)arg0 + 0x40) = (f32) ((f32) (temp_v0 + 0x4000) * 0.005493164f);
     if (((arg1 - temp_v0) + 0x4000) & 0x8000) {
         *(f32 *)((u8 *)arg0 + 0xB8) = (f32) (*(f32 *)((u8 *)arg0 + 0xB8) - (arg2 * arg3));

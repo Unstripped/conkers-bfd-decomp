@@ -245,7 +245,7 @@ void screenPulseUpdate(void) {
     }
 }
 void func_150A7A00(void *, f32, f32, f32, f32 *, f32 *, f32 *, f32 *);
-extern u8 D_800D9D10[];
+extern u8 viewProjectionMatrix[];
 extern u8 projectedScreenOffset[];
 
 void screenProjectPoint(s32 screenSpace, f32 inX, f32 inY, f32 inZ, s32 viewportIndex) {
@@ -257,7 +257,7 @@ void screenProjectPoint(s32 screenSpace, f32 inX, f32 inY, f32 inZ, s32 viewport
     f32 *output;
 
     if (screenSpace == 0) {
-        func_150A7A00((void *)((u32)D_800D9D10 + ((u32)viewportIndex << 6)), inX, inY, inZ, &x, &y, &z, &w);
+        func_150A7A00((void *)((u32)viewProjectionMatrix + ((u32)viewportIndex << 6)), inX, inY, inZ, &x, &y, &z, &w);
         if (w == 0.0f) {
             w = 1.0f;
         }

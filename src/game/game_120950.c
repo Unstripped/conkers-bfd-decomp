@@ -136,7 +136,7 @@ extern u8 actors[];                             /* unknown layout; byte-addresse
 extern u8 D_800CC5FC[];                             /* unknown layout; byte-addressed storage */
 extern u8 D_800D121C[];                             /* unknown layout; byte-addressed storage */
 extern void *currentActor;
-extern f32 D_800D1550;
+extern f32 actorFrameDelta;
 extern s32 commandArg;
 extern f32 D_800DDDC8[];                             /* unknown layout; byte-addressed storage */
 extern u8 D_800DDE3C[];                             /* unknown layout; byte-addressed storage */
@@ -272,7 +272,7 @@ void func_150F34F4(u8 *arg0) {
         }
         if (((Game120950Actor *) arg0)->field_13C != 0) {
             if (temp_t6 == 0) {
-                ((Game120950Actor *) arg0)->field_18 = (f32) (((Game120950Actor *) arg0)->field_18 - (16.0f * D_800D1550));
+                ((Game120950Actor *) arg0)->field_18 = (f32) (((Game120950Actor *) arg0)->field_18 - (16.0f * actorFrameDelta));
             }
         } else {
             var_fv1_2 = 1000.0f;
@@ -308,8 +308,8 @@ void func_150F34F4(u8 *arg0) {
             sp6C = 40.0f;
         }
         temp_fv0_2 = ((Game120950Actor *) arg0)->field_C4;
-        ((Game120950Actor *) arg0)->field_C4 = (f32) (temp_fv0_2 + (((f32) ((Game120950Input *) D_800CC284)->stickX - temp_fv0_2) * (D_800A1990 * D_800D1550)));
-        temp_ft0 = ((Game120950Actor *) arg0)->field_C4 * D_800D1550 * D_800A1994;
+        ((Game120950Actor *) arg0)->field_C4 = (f32) (temp_fv0_2 + (((f32) ((Game120950Input *) D_800CC284)->stickX - temp_fv0_2) * (D_800A1990 * actorFrameDelta)));
+        temp_ft0 = ((Game120950Actor *) arg0)->field_C4 * actorFrameDelta * D_800A1994;
         ((Game120950Actor *) arg0)->field_7E = 0x19;
         temp_t9 = ((Game120950Actor *) arg0)->field_76 - (s32) (temp_ft0 * ((100.0f - sp68) * D_800A1998) * 220.0f);
         ((Game120950Actor *) arg0)->field_76 = temp_t9;

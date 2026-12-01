@@ -38,7 +38,7 @@ typedef struct Game184DF0Actor {
 } Game184DF0Actor;
 
 extern Game184DF0Actor actors[];
-extern u8 D_800C3E90;
+extern u8 matricesAreFixedPoint;
 extern u8 *modelInfoTable[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15184150 CURRENT (1794) */
@@ -59,7 +59,7 @@ void func_15184150(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     *arg3 = 0.0f;
     *arg2 = 0.0f;
     *arg1 = 0.0f;
-    if (actor->matrices == 0 || D_800C3E90 != 0) {
+    if (actor->matrices == 0 || matricesAreFixedPoint != 0) {
         return;
     }
     count = func_1502DB20(kind);

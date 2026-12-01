@@ -50,8 +50,8 @@ void func_1501748C(s16 arg0) {
 void func_15017498(void) {
     func_100226F0(D_800D2138, 0x20C);
 }
-extern u32 D_80087380;
-extern void *D_800D23C0;
+extern u32 descriptorGroupCount;
+extern void *descriptorGroups;
 
 typedef struct Game447B0Record {
     u16 unk0;
@@ -64,25 +64,23 @@ void func_150174C0(s32 arg0) {
     s32 i;
     s32 j;
 
-    for (i = 0; i < (s32)D_80087380; i++) {
-        for (j = 0; j < ((Game447B0Record *)D_800D23C0)[i].count; j++) {
-            if ((((Game447B0Record *)D_800D23C0)[i].entries[j] >> 12) == 2) {
-                ((Game447B0Record *)D_800D23C0)[i].entries[j] += arg0;
+    for (i = 0; i < (s32)descriptorGroupCount; i++) {
+        for (j = 0; j < ((Game447B0Record *)descriptorGroups)[i].count; j++) {
+            if ((((Game447B0Record *)descriptorGroups)[i].entries[j] >> 12) == 2) {
+                ((Game447B0Record *)descriptorGroups)[i].entries[j] += arg0;
             }
         }
     }
 }
 void *func_1502B5C8(u32 *, s32, ...);
 void func_150174C0(s32);
-extern u32 D_80087380;
-extern void *D_800D23C0;
 extern u8 D_800DBF00;
 
 void func_15017578(s32 arg0) {
     u32 sp24;
 
     sp24 = 0;
-    D_800D23C0 = func_1502B5C8(&sp24, 3, 0xC, arg0, 4);
-    D_80087380 = sp24 / 24U;
+    descriptorGroups = func_1502B5C8(&sp24, 3, 0xC, arg0, 4);
+    descriptorGroupCount = sp24 / 24U;
     func_150174C0(D_800DBF00);
 }

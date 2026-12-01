@@ -257,7 +257,7 @@ typedef struct AudioSchedulerClient {
 void func_800051C8(AudioSchedulerClient *, OSMesgQueue *);
 s32 func_800095A0(AudioTaskRecord *, AudioTaskRecord *);
 void func_80018E0C(void *);
-extern u8 D_8002AC5C;
+extern u8 prenmiReceived;
 extern u32 D_8002AE44;
 
 void func_80009400(s32 unused) {
@@ -278,7 +278,7 @@ void func_80009400(s32 unused) {
     func_800051C8(&client, &D_8003E5D0);
     while (done == 0) {
         func_80023440(&D_8003E5D0, &message, 1);
-        if (D_8002AC5C != 0) {
+        if (prenmiReceived != 0) {
             *(s16 *)message = 4;
         }
         type = *(s16 *)message;
@@ -320,7 +320,7 @@ extern u8 D_100290D0[];
 extern u8 D_100291A0[];
 extern u8 D_8002C960[];
 extern s32 D_8002AE4C;
-extern OSMesgQueue D_8003B200;
+extern OSMesgQueue audioTaskQueue;
 
 s32 func_800095A0(AudioTaskRecord *info, AudioTaskRecord *lastInfo) {
     s16 *audioPtr;
@@ -376,7 +376,7 @@ s32 func_800095A0(AudioTaskRecord *info, AudioTaskRecord *lastInfo) {
     t->task.yieldData = NULL;
     t->task.yieldSize = 0x400;
     func_80024F10();
-    func_80023580(&D_8003B200, t, 1);
+    func_80023580(&audioTaskQueue, t, 1);
     D_8002AE4C ^= 1;
     return 1;
 }

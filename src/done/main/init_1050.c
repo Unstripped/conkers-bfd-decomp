@@ -68,7 +68,7 @@ extern u8 D_19EA88;
 extern u8 D_42450;
 extern s32 D_80000310;
 extern s32 D_8000030C;
-extern u8 D_8002AC5C;
+extern u8 prenmiReceived;
 extern s32 D_8002AAE8[2];
 extern u8 D_80032B30;
 extern u8 D_80033330;
@@ -97,7 +97,7 @@ void func_80001050(void) {
 void func_800010F8(s32 arg0) {
     func_80004470();
     queue_message(&D_80031AE0, 3, &D_10001194, arg0, &task_queue, 10);
-    if ((D_8002AC5C == 0) && (D_80000310 == 0x17D9)) {
+    if ((prenmiReceived == 0) && (D_80000310 == 0x17D9)) {
         start_task(&D_80031AE0);
     }
     func_80022BB0(&task_queue, 0);

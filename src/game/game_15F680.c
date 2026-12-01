@@ -842,7 +842,7 @@ s32 func_15133A50(Game15F680TransformState *effect, s32 arg1, s32 arg2, s32 arg3
     return 1;
 }
 void func_150A7790(void *, s32);
-extern u8 D_800C3E90;
+extern u8 matricesAreFixedPoint;
 
 s32 func_15133A94(void *arg0, void *arg1) {
     f32 matrix[18];
@@ -862,7 +862,7 @@ s32 func_15133A94(void *arg0, void *arg1) {
     if ((*(u8 *)(temp_v0 + 0x74) & 0xF) == 0xF) {
         return 0;
     }
-    if (D_800C3E90 != 0) {
+    if (matricesAreFixedPoint != 0) {
         func_10022EC0(arg0,
                       ((u8 (*)[0x40])temp_v1)[*(u8 *)((u8 *)arg1 + 0x170)],
                       0x40);

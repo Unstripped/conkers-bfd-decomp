@@ -26,8 +26,8 @@ extern s32 framebufferWidth;
 extern u8 D_800DBFF4[];
 extern u8 *D_800DC010;
 extern u8 *D_800DC020;
-extern u8 *D_800DC2A0[2];
-extern u8 *D_800DC2B0;
+extern u8 *viewFixedMatrices[2];
+extern u8 *cameraCommandQueues;
 
 void func_15005290(s32 resource, s32 mode) {
     u32 index;
@@ -40,9 +40,9 @@ void func_15005290(s32 resource, s32 mode) {
     count = maxPlayerIndex + 1;
     cameras = (struct108 *)func_10003C40(count * 0x9A0, 1, 1, 0);
     matrix_bytes = count << 6;
-    D_800DC2B0 = (u8 *)func_10003C40(count * 0xB0, 1, 0, 0);
-    D_800DC2A0[0] = (u8 *)func_10003C40(matrix_bytes, 1, 1, 0);
-    D_800DC2A0[1] = (u8 *)func_10003C40(matrix_bytes, 1, 1, 0);
+    cameraCommandQueues = (u8 *)func_10003C40(count * 0xB0, 1, 0, 0);
+    viewFixedMatrices[0] = (u8 *)func_10003C40(matrix_bytes, 1, 1, 0);
+    viewFixedMatrices[1] = (u8 *)func_10003C40(matrix_bytes, 1, 1, 0);
     for (index = 0; index <= (u32)maxPlayerIndex; index++) {
         u8 *view = (u8 *)&cameras[index];
 

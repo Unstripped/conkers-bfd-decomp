@@ -144,7 +144,7 @@ void *func_150356C8(void) {
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
 extern s32 renderViews;
 extern void *modelInfoTable[];
-extern u8 D_800D9C10;
+extern u8 viewFloatMatrices;
 
 s32 func_15035714(s32 arg0, u8 *arg1, u8 *arg2, f32 arg3) {
     f32 temp_fa0;
@@ -172,7 +172,7 @@ s32 func_15035714(s32 arg0, u8 *arg1, u8 *arg2, f32 arg3) {
     } else {
         var_fv1 = *(f32 *)(arg1 + 0x18) + temp_fa0;
     }
-    if (func_150A6360((void *)sp28, &D_800D9C10,
+    if (func_150A6360((void *)sp28, &viewFloatMatrices,
                       *(f32 *)(arg2 + 0x30), var_fv1,
                       *(f32 *)(arg2 + 0x38), temp_ft4, temp_ft5,
                       20000.0f) == 0) {

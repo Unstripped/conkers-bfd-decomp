@@ -3169,7 +3169,7 @@ f32 fabsf(f32);
 s32 func_15144B34(s32);
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
 extern u8 multiplayerActive;
-extern u8 D_800D9C10[];
+extern u8 viewFloatMatrices[];
 extern u8 D_80091064[];
 extern s32 renderModePresets[][2];
 
@@ -3222,7 +3222,7 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex)
             dx = first->position.x - last->position.x;
             dy = first->position.y - last->position.y;
             dz = first->position.z - last->position.z;
-            if (func_150A6360(&renderViews[cameraIndex], D_800D9C10 + cameraIndex * 0x40,
+            if (func_150A6360(&renderViews[cameraIndex], viewFloatMatrices + cameraIndex * 0x40,
                               (last->position.x + first->position.x) * 0.5f,
                               (last->position.y + first->position.y) * 0.5f,
                               (last->position.z + first->position.z) * 0.5f,

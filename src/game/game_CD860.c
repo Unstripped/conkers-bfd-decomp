@@ -71,7 +71,7 @@ s32 func_150A2CA4(s32);
 extern u8 actors[];
 extern u8 D_800C35EA;
 extern s8 humanPlayerCount;
-extern s32 D_800D3840;
+extern s32 commandWordCount;
 extern void *D_800CC5EC;
 
 typedef struct R4CZone {
@@ -218,7 +218,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
 
             for (i = 0; i < humanPlayerCount; i++) {
                 if (func_150A2D84(i, arg0) == 0) {
-                    if (D_800D3840 == 2) {
+                    if (commandWordCount == 2) {
                         return 1;
                     }
                     if (*(s32 *)((u8 *)arg2 + 0xC) != 0) {

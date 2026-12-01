@@ -602,13 +602,13 @@ void func_1503F2B0(s32 actorIndex) {
 }
 void *func_10022EC0(void *, const void *, u32);
 void func_151EFEB8(void *, s32);
-extern u8 D_800C3E90;
+extern u8 matricesAreFixedPoint;
 
 void func_1503F404(s32 matrix, s32 outPosX, s32 outPosY, s32 outPosZ, s32 outAngleX,
                    s32 outAngleY, s32 outAngleZ, s32 outScaleX, s32 outScaleY, s32 outScaleZ) {
     u8 matrixCopy[0x40];
 
-    if (D_800C3E90 != 0) {
+    if (matricesAreFixedPoint != 0) {
         func_151EFEB8(matrixCopy, matrix);
     } else {
         func_10022EC0(matrixCopy, (void *)matrix, 0x40U);

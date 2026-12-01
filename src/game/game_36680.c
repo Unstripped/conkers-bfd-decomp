@@ -14,37 +14,37 @@
 void func_100226F0(void *, s32);
 void func_1515D4D4(s32, s32, s32, u8);
 
-extern u8 D_800DCD24[3];
-extern u8 D_800DCD28[3];
+extern u8 fallbackColorA[3];
+extern u8 fallbackColorB[3];
 extern u8 D_800DCD30[4][3];
-extern u8 D_800DCD3C;
-extern u8 D_800DCD3D;
+extern u8 fallbackAmountA;
+extern u8 fallbackAmountB;
 extern u8 D_800DCD40[0x38];
 extern void *lightList;
-extern s32 D_800DCD7C;
+extern s32 defaultLightActive;
 extern s32 pointType15List;
 extern s32 pointType24List;
 
 void func_150091D0(void) {
     s32 i;
     lightList = 0;
-    D_800DCD7C = 1;
+    defaultLightActive = 1;
     pointType15List = 0;
     pointType24List = 0;
     func_1515D4D4(0xFF, 0xFF, 0xFF, 0);
-    D_800DCD24[0] = 0;
-    D_800DCD24[1] = 0;
-    D_800DCD24[2] = 0;
-    D_800DCD28[0] = 0xFF;
-    D_800DCD28[1] = 0xFF;
-    D_800DCD28[2] = 0xFF;
+    fallbackColorA[0] = 0;
+    fallbackColorA[1] = 0;
+    fallbackColorA[2] = 0;
+    fallbackColorB[0] = 0xFF;
+    fallbackColorB[1] = 0xFF;
+    fallbackColorB[2] = 0xFF;
     for (i = 0; i < 4; i++) {
         D_800DCD30[i][0] = 0x7F;
         D_800DCD30[i][1] = 0;
         D_800DCD30[i][2] = 0;
     }
-    D_800DCD3C = 0;
-    D_800DCD3D = 0;
+    fallbackAmountA = 0;
+    fallbackAmountB = 0;
     func_100226F0(D_800DCD40, sizeof(D_800DCD40));
 }
 void func_15009334(u32);
@@ -129,14 +129,14 @@ void func_15009334(u32 index) {
             }
             break;
         case 16:
-            D_800DCD24[0] = bgr[2];
-            D_800DCD24[1] = bgr[1];
-            D_800DCD24[2] = bgr[0];
-            D_800DCD28[0] = scenePointTable[index].settings & 0xFF;
-            D_800DCD28[1] = (scenePointTable[index].settings >> 8) & 0xFF;
-            D_800DCD28[2] = (scenePointTable[index].settings >> 16) & 0xFF;
-            D_800DCD3C = (scenePointTable[index].settings >> 24) & 0xFF;
-            D_800DCD3D = (scenePointTable[index].color >> 24) & 0xFF;
+            fallbackColorA[0] = bgr[2];
+            fallbackColorA[1] = bgr[1];
+            fallbackColorA[2] = bgr[0];
+            fallbackColorB[0] = scenePointTable[index].settings & 0xFF;
+            fallbackColorB[1] = (scenePointTable[index].settings >> 8) & 0xFF;
+            fallbackColorB[2] = (scenePointTable[index].settings >> 16) & 0xFF;
+            fallbackAmountA = (scenePointTable[index].settings >> 24) & 0xFF;
+            fallbackAmountB = (scenePointTable[index].color >> 24) & 0xFF;
             break;
         }
         break;

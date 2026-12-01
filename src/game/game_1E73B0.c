@@ -125,9 +125,9 @@ void func_150A7790(void *, s32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151EFEB8(void *, s32);
 extern f32 D_800AA7B8;
-extern u8 multiplayerActive, drawBufferIndex, D_800C3E90;
+extern u8 multiplayerActive, drawBufferIndex, matricesAreFixedPoint;
 extern void *D_800CC5E8, *D_800CC5EC;
-extern u8 D_800D9D10[];
+extern u8 viewProjectionMatrix[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151BA084 CURRENT (5050) */
 s32 func_151BA084(void *arg0, s16 arg1) {
@@ -183,7 +183,7 @@ s32 func_151BA084(void *arg0, s16 arg1) {
         return 0;
     }
 block_18:
-    if (D_800C3E90 != 0) {
+    if (matricesAreFixedPoint != 0) {
         func_151EFEB8(&matrix, temp_a3 + 0x40);
     } else {
         func_10022EC0(&matrix, (void *)(temp_a3 + 0x40), 0x40U);
@@ -193,7 +193,7 @@ block_18:
     matrix[11] = 0.0f;
     matrix[15] = 1.0f;
     func_150A7790(&matrix, (s32) ((u8 *) ((u8 *) arg0 + (drawBufferIndex << 6)) + 0x78));
-    func_10022EC0(&camera, (arg1 << 6) + ((u8 *) D_800D9D10), 0x40U);
+    func_10022EC0(&camera, (arg1 << 6) + ((u8 *) viewProjectionMatrix), 0x40U);
     camera[3] = 0.0f;
     camera[7] = 0.0f;
     camera[11] = 0.0f;

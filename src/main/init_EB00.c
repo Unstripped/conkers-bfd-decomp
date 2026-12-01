@@ -1253,7 +1253,7 @@ s32 soundComputePanGainOnPath(s32, s32, s32, s32, f32, s32, s32, s32, s32, s32,
                   s32 *, s32 *, s32 *);
 extern f32 D_8002C400;
 extern f32 D_8002C404;
-extern u8 D_800BE615;
+extern u8 levelChangeState;
 
 typedef s32 (*SoundRecordCallback)(void *, s32 *, s32 *, s32 *, s32 *,
                                     s32 *, u16 *);
@@ -1326,7 +1326,7 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
                          record->positionZ, record->valueC, record->field8,
                          record->fieldA, panOut, &volume, &distance);
             }
-            if (D_800BE615 != 0) {
+            if (levelChangeState != 0) {
                 volume = 0;
             }
             cents = record->cents;

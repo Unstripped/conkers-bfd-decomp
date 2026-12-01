@@ -488,10 +488,10 @@ extern u8 D_80082FC0[];
 extern u8 D_80083140[];
 extern u8 *levelSettings;
 extern s32 gfxListBuffers[];
-extern s32 D_800BEBA4;
+extern s32 gfxListCommandLimit;
 extern u8 actors[];
 extern u8 D_800D9E28[];
-extern s32 D_800DCD7C;
+extern s32 defaultLightActive;
 extern u8 D_800DD2E4[];
 
 s32 func_150311C4(Game5D2C0Command *dl, u8 *arg1, u8 *arg2, s32 view, s32 alternate) {
@@ -548,7 +548,7 @@ s32 func_150311C4(Game5D2C0Command *dl, u8 *arg1, u8 *arg2, s32 view, s32 altern
     } else if (kind != 8 && !(arg1[4] & 1)) {
         { Game5D2C0Command *g = dl++; g->w0 = 0xD9BDFFFF; g->w1 = 0; }
         enabled = 0;
-    } else if (D_800DCD7C != 0) {
+    } else if (defaultLightActive != 0) {
         { Game5D2C0Command *g = dl++; g->w0 = 0xD9FFFFFF; g->w1 = 0x420000; }
     } else {
         { Game5D2C0Command *g = dl++; g->w0 = 0xD9BDFFFF; g->w1 = 0; }
@@ -599,7 +599,7 @@ s32 func_150311C4(Game5D2C0Command *dl, u8 *arg1, u8 *arg2, s32 view, s32 altern
         { Game5D2C0Command *g = dl++; g->w0 = 0xD9FFFFFF; g->w1 = 0x200; }
         dl = func_15035D6C(dl, arg1, envR, envG, envB);
     }
-    exceeded = (D_800BEBA4 < (((s32)dl - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
+    exceeded = (gfxListCommandLimit < (((s32)dl - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
     if (exceeded) {
         return original;
     }

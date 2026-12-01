@@ -514,7 +514,7 @@ extern u8 frameSteps;
 extern u8 *D_800D210C;
 extern s16 *D_800D2110;
 extern u8 D_800D2138[];
-extern u8 D_800D9C10[];
+extern u8 viewFloatMatrices[];
 extern u8 *actorDescriptors;
 extern s32 maxPlayerIndex;
 
@@ -616,7 +616,7 @@ s32 func_150825C0(s32 arg0, s32 arg1) {
         index = 0;
         if (maxPlayerIndex >= 0) {
             objectOffset = 0;
-            matrix = D_800D9C10;
+            matrix = viewFloatMatrices;
             do {
                 if (func_150A6360((void *)(objectOffset + renderViews), matrix,
                         (f32)*(s16 *)((record = actorDescriptors + offset) + 6),

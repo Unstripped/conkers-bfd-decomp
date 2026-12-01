@@ -18,9 +18,9 @@ void func_15000940(s32);
 void *func_1515D480(s32);
 extern s32 maxPlayerIndex;
 extern void *levelSettings;
-extern f32 D_800D3670, D_800D9B1C, D_800D9B20;
+extern f32 D_800D3670, farClipDistance, nearClipDistance;
 extern f32 D_800D9AC0[], D_800D9AF8[];
-extern u8 D_800D9B68[4][3], D_800D9B78[4][3];
+extern u8 viewPrimColor[4][3], viewEnvColor[4][3];
 extern u8 D_800D9B84[], D_800D9B88[];
 extern u8 D_800D9BD0[];
 extern s32 D_800D9E10[];
@@ -33,14 +33,14 @@ void func_150006E0(s32 arg0) {
     u8 *first;
     u8 *second;
 
-    D_800D9B20 = (f32)(u32)*(u16 *)((u8 *)levelSettings + 2);
-    D_800D9B1C = (f32)(u32)*(u16 *)levelSettings;
-    D_800D3670 = 100.0f - D_800D9B1C;
+    nearClipDistance = (f32)(u32)*(u16 *)((u8 *)levelSettings + 2);
+    farClipDistance = (f32)(u32)*(u16 *)levelSettings;
+    D_800D3670 = 100.0f - farClipDistance;
     func_15000940(arg0);
     for (j = 0; j < 4; j++) {
         for (i = 0; i < 3; i++) {
-            D_800D9B68[j][i] = 0;
-            D_800D9B78[j][i] = 0;
+            viewPrimColor[j][i] = 0;
+            viewEnvColor[j][i] = 0;
         }
     }
     for (i = 0; i < 3; i++) {

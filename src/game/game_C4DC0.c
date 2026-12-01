@@ -46,7 +46,7 @@ void actorDestroy(u8 *, s32);
 s32 func_15053430(u8 *);
 u8 *findActorBySpawnIndex(s32);
 extern u8 D_800D2100;
-extern s32 D_800D3840;
+extern s32 commandWordCount;
 
 s32 func_150979CC(s32 arg0, void *arg1) {
     u8 *object;
@@ -58,7 +58,7 @@ s32 func_150979CC(s32 arg0, void *arg1) {
     if (arg0 < D_800D2100) {
         *(u8 *)((u8 *)actorDescriptors + arg0 * 0x30 + 2) = 1;
     }
-    if (D_800D3840 == 2) {
+    if (commandWordCount == 2) {
         if (*(s32 *)((u8 *)arg1 + 4) == 0) {
             actorDestroy(object, 0);
         } else {

@@ -16,7 +16,7 @@
 
 extern f32 D_8009F6A0;
 extern f32 D_800D35E0[2];
-extern f32 D_800D9B20;
+extern f32 nearClipDistance;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150A6210 CURRENT (10295) */
 s32 func_150A6210(u8 *arg0, f32 arg1, f32 arg2, f32 arg3,
@@ -30,7 +30,7 @@ s32 func_150A6210(u8 *arg0, f32 arg1, f32 arg2, f32 arg3,
 
     z = (*(f32 *)(arg0 + 8) * arg1) + (*(f32 *)(arg0 + 0x18) * arg2) +
         ((*(f32 *)(arg0 + 0x28) * arg3) + *(f32 *)(arg0 + 0x38));
-    if ((z - arg4) > -D_800D9B20 || (z + arg4) < -arg6) {
+    if ((z - arg4) > -nearClipDistance || (z + arg4) < -arg6) {
         return 0;
     }
     x = (*(f32 *)(arg0 + 0) * arg1) + (*(f32 *)(arg0 + 0x10) * arg2) +
@@ -60,7 +60,6 @@ void func_150A6354(void) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150A6354 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_D36C0/func_150A6354.s")
-extern f32 D_800D9B20;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150A6360 CURRENT (10115) */
 s32 func_150A6360(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
@@ -72,7 +71,7 @@ s32 func_150A6360(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
     s32 var_v0;
 
     temp_ft5 = (*(f32 *)((u8 *)arg1 + 8) * arg2) + (*(f32 *)((u8 *)arg1 + 0x18) * arg3) + ((*(f32 *)((u8 *)arg1 + 0x28) * arg4) + *(f32 *)((u8 *)arg1 + 0x38));
-    if (!((temp_ft5 - arg5) > -D_800D9B20) && !((temp_ft5 + arg5) < -arg7)) {
+    if (!((temp_ft5 - arg5) > -nearClipDistance) && !((temp_ft5 + arg5) < -arg7)) {
         temp_ft2f = (*(f32 *)((u8 *)arg1 + 0) * arg2) + (*(f32 *)((u8 *)arg1 + 0x10) * arg3) + ((*(f32 *)((u8 *)arg1 + 0x20) * arg4) + *(f32 *)((u8 *)arg1 + 0x30));
         temp_fa1f = -arg5;
         if ((((temp_ft2f * *(f32 *)((u8 *)arg0 + 0x88)) + (temp_ft5 * *(f32 *)((u8 *)arg0 + 0x90))) >= temp_fa1f) && (((temp_ft2f * *(f32 *)((u8 *)arg0 + 0x94)) + (temp_ft5 * *(f32 *)((u8 *)arg0 + 0x9C))) >= temp_fa1f)) {

@@ -22,14 +22,14 @@ OSMesg D_8003B9E8[2];
 ThreadState D_8003B9F0;
 u8 D_8003BBA0[0x80];
 
-extern D3ESchedulerClient *D_8003B234;
+extern D3ESchedulerClient *schedulerClients;
 extern OSMesgQueue *D_8003B230;
-extern u8 D_8003B238;
+extern u8 retracesSinceFrameStart;
 extern u8 D_8003B239;
 extern u8 D_8003B23A;
-extern OSMesgQueue D_8003B1E8;
-extern OSMesgQueue D_8003B200;
-extern OSMesgQueue D_8003B218;
+extern OSMesgQueue gfxTaskQueue;
+extern OSMesgQueue audioTaskQueue;
+extern OSMesgQueue schedulerEventQueue;
 void D_100049E0(void *);
 void func_800037F0(ThreadState *, s32, void (*)(void *), void *, void *, s32);
 void func_80022A60(ThreadState *);
@@ -38,32 +38,32 @@ void func_80024EA0(OSMesgQueue *, OSMesg, s32);
 
 void func_800050A0(OSMesgQueue *arg0) {
     D_8003B260[0] = 0xFEFEFEFE;
-    D_8003B234 = NULL;
+    schedulerClients = NULL;
     D_8003B230 = arg0;
-    D_8003B238 = 0xFF;
+    retracesSinceFrameStart = 0xFF;
     D_8003B239 = 0;
     D_8003B23A = 0;
-    func_80023790(&D_8003B1E8, D_8003B660, 3);
-    func_80023790(&D_8003B200, D_8003B670, 1);
-    func_80023790(&D_8003B218, D_8003B680, 8);
+    func_80023790(&gfxTaskQueue, D_8003B660, 3);
+    func_80023790(&audioTaskQueue, D_8003B670, 1);
+    func_80023790(&schedulerEventQueue, D_8003B680, 8);
     func_800039C0();
-    func_80024EA0(&D_8003B218, NULL, 1);
-    func_800237C0(9, &D_8003B218, (OSMesg)1);
-    func_800237C0(4, &D_8003B218, (OSMesg)2);
+    func_80024EA0(&schedulerEventQueue, NULL, 1);
+    func_800237C0(9, &schedulerEventQueue, (OSMesg)1);
+    func_800237C0(4, &schedulerEventQueue, (OSMesg)2);
     func_800037F0(&D_8003B6A0, 0x14, D_100049E0, NULL, &D_8003B660, 0xD);
     func_80022A60(&D_8003B6A0);
 }
 
 void func_800051C8(D3ESchedulerClient *client, OSMesgQueue *queue) {
     client->queue = queue;
-    client->next = D_8003B234;
-    D_8003B234 = client;
+    client->next = schedulerClients;
+    schedulerClients = client;
 }
 
-extern u8 D_8003B240[];
+extern u8 retraceMessage[];
 
 void func_800051E8(void) {
-    func_80023580(D_8003B230, D_8003B240, 0);
+    func_80023580(D_8003B230, retraceMessage, 0);
 }
 
 void D_100052A0(void *);
@@ -89,7 +89,7 @@ typedef struct D3EPakDevice {
 extern s32 __osShutdown;
 extern u8 D_8002AAE0;
 extern u8 D_8002AAE4;
-extern u8 D_8002AC5C;
+extern u8 prenmiReceived;
 extern ThreadState D_80031AE0;
 extern ThreadState D_80035910;
 extern u8 D_80084064;
@@ -116,7 +116,7 @@ void func_800052A0(void *arg0) {
     if (__osShutdown == 0) {
         func_80023440(&D_8003B9D0, &msg, 1);
     }
-    D_8002AC5C = 1;
+    prenmiReceived = 1;
     func_80022E00(&D_80035910);
     func_80022E00(&D_80031AE0);
     func_800093CC();

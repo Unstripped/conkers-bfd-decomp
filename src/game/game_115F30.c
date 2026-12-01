@@ -47,8 +47,8 @@ s32 func_15144B34(s32);
 void func_1514470C(void *, f32 *);
 extern f32 frameDelta;
 extern s32 D_800BE9E8;
-extern f32 D_800DCD90;
-extern Game115F30WeightedNode *D_800DCDC4;
+extern f32 weightedRegionTotal;
+extern Game115F30WeightedNode *weightedRegionList;
 
 void func_150E8B1C(u8 *arg0) {
     f32 *state;
@@ -65,10 +65,10 @@ void func_150E8B1C(u8 *arg0) {
 
     reference = (f32 *)func_15144B34(D_800BE9E8);
     state = (f32 *)(arg0 + 0x28);
-    state[2] += (state[0] + randomUnitFloat() * state[1]) * frameDelta * D_800DCD90;
+    state[2] += (state[0] + randomUnitFloat() * state[1]) * frameDelta * weightedRegionTotal;
     for (; state[2] > 1.0f; state[2] -= 1.0f) {
-        selection = randomUnitFloat() * D_800DCD90;
-        node = D_800DCDC4;
+        selection = randomUnitFloat() * weightedRegionTotal;
+        node = weightedRegionList;
         weight = node->weight;
         while (weight < selection) {
             node = node->next;
@@ -209,10 +209,10 @@ void func_150E9178(u8 *arg0) {
 
     reference = (f32 *)func_15144B34(D_800BE9E8);
     state = (f32 *)(arg0 + 0x28);
-    state[2] += (state[0] + randomUnitFloat() * state[1]) * frameDelta * D_800DCD90;
+    state[2] += (state[0] + randomUnitFloat() * state[1]) * frameDelta * weightedRegionTotal;
     for (; state[2] > 1.0f; state[2] -= 1.0f) {
-        selection = randomUnitFloat() * D_800DCD90;
-        node = D_800DCDC4;
+        selection = randomUnitFloat() * weightedRegionTotal;
+        node = weightedRegionList;
         weight = node->weight;
         while (weight < selection) {
             node = node->next;

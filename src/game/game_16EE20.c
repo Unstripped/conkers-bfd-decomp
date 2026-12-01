@@ -419,13 +419,13 @@ s32 func_151422DC(s32 unused0, void *unused1, s32 unused2, s32 unused3, s32 resu
 s32 func_151422F8(s32 unused0, s32 unused1, s32 unused2, s32 unused3, s32 result) {
     return result;
 }
-extern u8 D_800C3E90;
+extern u8 matricesAreFixedPoint;
 
 void matrixGetTranslation(void *matrices, s32 index, f32 *out) {
     u8 *matrix;
 
     matrix = ((u8 *)matrices) + (index << 6);
-    if (D_800C3E90 != 0) {
+    if (matricesAreFixedPoint != 0) {
         {
             f32 scale = 0.000015258789f;
             out[0] = (((f32)((*((s16 *)(matrix + 0x18))) << 0x10)) + ((f32)(*((s16 *)(matrix + 0x38))))) * scale;
@@ -791,7 +791,7 @@ void matrixTransformOffset(f32 *offset, f32 *result, s32 matrix) {
         D_800DCA08 = offset[0];
         D_800DCA0C = offset[1];
         D_800DCA10 = offset[2];
-        if (D_800C3E90 != 0) {
+        if (matricesAreFixedPoint != 0) {
             u8 transform[0x40];
 
             D_800DCA00 = 3;
@@ -1639,8 +1639,8 @@ f32 angleDifference(f32 angleA, f32 angleB) {
 }
 void func_150A7A00(void *, f32, f32, f32, f32 *, f32 *, f32 *, f32 *);
 extern f32 D_800A56B0;
-extern f32 D_800D9B20;
-extern u8 D_800D9D10[];
+extern f32 nearClipDistance;
+extern u8 viewProjectionMatrix[];
 
 s32 func_15144CEC(f32 *worldPos, f32 *screenPos, f32 *outExtra, f32 *outDepth,
                   f32 *outInvDepth, u8 viewIndex) {
@@ -1659,9 +1659,9 @@ s32 func_15144CEC(f32 *worldPos, f32 *screenPos, f32 *outExtra, f32 *outDepth,
     if (outInvDepth == NULL) {
         outInvDepth = &defaultInvDepth;
     }
-    func_150A7A00(&D_800D9D10[viewIndex << 6], worldPos[0], worldPos[1], worldPos[2],
+    func_150A7A00(&viewProjectionMatrix[viewIndex << 6], worldPos[0], worldPos[1], worldPos[2],
                    screenPos, screenPos + 1, outExtra, outDepth);
-    if ((D_800A56B0 <= *outDepth) || (*outDepth <= D_800D9B20)) {
+    if ((D_800A56B0 <= *outDepth) || (*outDepth <= nearClipDistance)) {
         return 0;
     }
     if (*outDepth != 0.0f) {
@@ -2139,7 +2139,7 @@ void matrixTransformOffsets(f32 **sources, f32 **destinations, s32 matrixAddr, s
     f32 *output;
     f32 **outputs;
 
-    if (D_800C3E90 != 0) {
+    if (matricesAreFixedPoint != 0) {
         func_151EFEB8(transform, matrixAddr);
         if (count > 0) {
             f32 **inputs = sources; // FAKE: cursor copy of the parameter keeps the pointer in its own saved register

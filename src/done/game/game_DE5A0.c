@@ -15,7 +15,7 @@ s32 yawFromXZDelta(f32, f32, s32);
 void actorStartAnimation(u8 *, s32, f32, f32, f32, f32, s32);
 extern u8 actors;
 extern f32 D_800CC2E8;
-extern f32 D_800D1550;
+extern f32 actorFrameDelta;
 
 void func_150B10F0(u8 *arg0) {
     f32 temp_fv0;
@@ -44,7 +44,7 @@ void func_150B10F0(u8 *arg0) {
             temp_fv0_2 = 1100.0f - temp_ft4;
             temp_v1 = yawFromXZDelta(*(f32 *)((u8 *)arg0 + 0x174) - *(f32 *)((u8 *)&actors + 0x14), *(f32 *)((u8 *)&actors + 0x1C) - *(f32 *)((u8 *)arg0 + 0x178), 0) & 0xFFFF;
             if (850.0f < temp_fv0_2) {
-                D_800CC2E8 = *(f32 *)((u8 *)&actors + 0x18) - ((temp_fv0_2 - 820.0f) * 0.09f * D_800D1550);
+                D_800CC2E8 = *(f32 *)((u8 *)&actors + 0x18) - ((temp_fv0_2 - 820.0f) * 0.09f * actorFrameDelta);
             }
             func_1505A184(temp_v1 - 0x3000, (temp_fv0_2 * 0.045f) + 5.0f, 0.0f, &sp50, &sp4C, &sp48);
             *(f32 *)((u8 *)&actors + 0x164) = sp50;

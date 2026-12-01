@@ -392,8 +392,8 @@ s32 func_150A50C0(s32, s32, u8 *, s32, s32, s32);
 extern u8 D_80083D40[];
 extern u8 D_80083EC0[];
 extern s32 gfxListBuffers[];
-extern s32 D_800BEBA4;
-extern u8 D_800D9C10[];
+extern s32 gfxListCommandLimit;
+extern u8 viewFloatMatrices[];
 
 s32 func_151137D4(s32 arg0, Game13F9D0Model *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 alpha;
@@ -450,13 +450,13 @@ s32 func_151137D4(s32 arg0, Game13F9D0Model *arg1, s32 arg2, s32 arg3, s32 arg4,
         arg0 = func_150CF5E8(arg0);
     }
     if ((arg1->displayFlags & 2) == 2) {
-        arg0 = func_150A50C0(arg1->displayList, arg0, D_800D9C10 + (arg3 << 6), 0, 0, arg1->matrices[drawBufferIndex] + 0xFF000000);
+        arg0 = func_150A50C0(arg1->displayList, arg0, viewFloatMatrices + (arg3 << 6), 0, 0, arg1->matrices[drawBufferIndex] + 0xFF000000);
     } else {
         { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xDE000000; command->word1 = arg1->displayList; }
     }
     { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xD9EEFFFF; command->word1 = 0;
       command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xE7000000; command->word1 = 0; }
-    overflow = (D_800BEBA4 < ((arg0 - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
+    overflow = (gfxListCommandLimit < ((arg0 - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
     if (overflow != 0) {
         return start;
     }
@@ -522,9 +522,9 @@ void func_15113C88(void) {
         }
     }
 }
-extern s32 D_80087380;
+extern s32 descriptorGroupCount;
 extern s32 D_800DBF98;
-extern void *D_800D23C0;
+extern void *descriptorGroups;
 
 typedef struct Game13F9D0Group {
     u16 unk0;
@@ -555,10 +555,10 @@ void func_15113E54(s32 arg0) {
             (*(void (**)(u8 *))(actor + 0x38))(actor);
         }
     }
-    for (i = 0; i < D_80087380; i++) {
-        if ((((Game13F9D0Group *)D_800D23C0)[i].entries[0] >> 12) == 2) {
-            for (j = 0; j < ((Game13F9D0Group *)D_800D23C0)[i].count; j++) {
-                value = ((Game13F9D0Group *)D_800D23C0)[i].entries[j];
+    for (i = 0; i < descriptorGroupCount; i++) {
+        if ((((Game13F9D0Group *)descriptorGroups)[i].entries[0] >> 12) == 2) {
+            for (j = 0; j < ((Game13F9D0Group *)descriptorGroups)[i].count; j++) {
+                value = ((Game13F9D0Group *)descriptorGroups)[i].entries[j];
                 if ((value >> 12) == 2) {
                     actor = placedObjects + (value & 0xFFF) * 0xA0;
                     if (((actor[0x6F] & 0x40) == 0x40) && (actor[0x6E] == 0)) {

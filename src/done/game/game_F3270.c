@@ -10,23 +10,23 @@ s32 func_150C6460(void *);
 
 typedef struct {
     u8 pad0[4];
-    u8 unk4;
+    u8 refreshed;
     u8 pad5[3];
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
+    f32 base;
+    f32 range;
+    f32 current;
+    s16 timer;
+    s16 basePeriod;
+    s16 periodRange;
     u8 pad1A[2];
-    f32 unk1C;
+    f32 easing;
 } GameF3270Timer;
 
 void func_150C5DC0(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0x58) != 0) {
         GameF3270Timer *timer = (GameF3270Timer *)(*(u8 **)((u8 *)arg0 + 0x58) + 0xB0);
 
-        timer->unk4 = 1;
+        timer->refreshed = 1;
     } else {
         *(s32 *)((u8 *)arg0 + 0x58) = func_150C6460(arg0);
     }
@@ -40,16 +40,16 @@ s8 func_150C5E0C(u8 *arg0) {
 
     var_a2 = 1;
     timer = (GameF3270Timer *)(arg0 + 0xB0);
-    if (timer->unk4 == 0) {
+    if (timer->refreshed == 0) {
         var_a2 = 0;
     }
-    timer->unk4 = 0;
-    timer->unk14 = timer->unk14 - frameTicks;
-    if (timer->unk14 < 0) {
-        timer->unk14 = timer->unk16 + (randomU32() % (u32) (timer->unk18 + 1));
-        timer->unk10 = timer->unk8 + (timer->unkC * randomUnitFloat());
+    timer->refreshed = 0;
+    timer->timer = timer->timer - frameTicks;
+    if (timer->timer < 0) {
+        timer->timer = timer->basePeriod + (randomU32() % (u32) (timer->periodRange + 1));
+        timer->current = timer->base + (timer->range * randomUnitFloat());
     }
-    *(s32 *)(arg0 + 0x24) += (s32) ((timer->unk10 - (f32) *(s32 *)(arg0 + 0x24)) * timer->unk1C);
+    *(s32 *)(arg0 + 0x24) += (s32) ((timer->current - (f32) *(s32 *)(arg0 + 0x24)) * timer->easing);
     return var_a2;
 }
 
@@ -85,7 +85,7 @@ void func_150C5F40(GameF3270State *arg0) {
     if (*(GameF3270Data *volatile *)&arg0->field_5C != 0) {
         GameF3270Timer *timer = (GameF3270Timer *)((u8 *)arg0->field_5C + 0x58);
 
-        timer->unk4 = 1;
+        timer->refreshed = 1;
     } else {
         arg0->field_5C = (GameF3270Data *)func_150C5F94((void *)temp_a2, arg0);
     }

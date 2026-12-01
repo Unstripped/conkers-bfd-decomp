@@ -154,7 +154,7 @@ Game476D0DisplayCommand *func_1501A6CC(Game476D0DisplayCommand *gdl, s32 ulx, s3
     return gdl;
 }
 void func_150A7A00(void *, f32, f32, f32, f32 *, f32 *, f32 *, f32 *);
-extern u8 D_800D9D10[];
+extern u8 viewProjectionMatrix[];
 
 void func_1501A764(s16 viewIndex, f32 arg1, f32 arg2, f32 arg3, f32 *outX,
                    f32 *outY, f32 *outZ) {
@@ -162,7 +162,7 @@ void func_1501A764(s16 viewIndex, f32 arg1, f32 arg2, f32 arg3, f32 *outX,
     f32 clipY;
     f32 clipZ;
     f32 clipW;
-    func_150A7A00(&D_800D9D10[viewIndex << 6], arg1, arg2, arg3,
+    func_150A7A00(&viewProjectionMatrix[viewIndex << 6], arg1, arg2, arg3,
                    &clipX, &clipY, &clipZ, &clipW);
     clipW = 1.0f / clipW;
     *outX = renderViews[viewIndex].center_x +

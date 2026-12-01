@@ -383,7 +383,7 @@ typedef struct {
     void *framep;
 } DebuggerViContext;
 extern DebuggerViContext *D_8002BDE0;
-extern u8 D_8002AC5C;
+extern u8 prenmiReceived;
 extern struct OSThread_s D_80031AE0;
 typedef struct {
     u8 reserved00[8];
@@ -428,7 +428,7 @@ s32 func_16000B14(struct OSThread_s *thread) {
 
     state = 0;
     first = 1;
-    if (D_8002AC5C != 0) {
+    if (prenmiReceived != 0) {
         return 0;
     }
     D_16003888 = 0;

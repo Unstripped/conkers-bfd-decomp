@@ -8,7 +8,7 @@
 void *func_10003C40(s32, s32, s32, s32);
 extern void *levelSettings;
 extern u8 *gfxListBuffers[2];
-extern s32 D_800BEBA4;
+extern s32 gfxListCommandLimit;
 
 void func_15015E80(void) {
     if (*(u16 *)((u8 *)levelSettings + 0x1C) == 0) {
@@ -17,5 +17,5 @@ void func_15015E80(void) {
     *(u16 *)((u8 *)levelSettings + 0x1C) += 0x190;
     gfxListBuffers[0] = func_10003C40(*(u16 *)((u8 *)levelSettings + 0x1C) * 8, 0xFF, 2, 0);
     gfxListBuffers[1] = func_10003C40(*(u16 *)((u8 *)levelSettings + 0x1C) * 8, 0xFF, 2, 0);
-    D_800BEBA4 = ((gfxListBuffers[1] - gfxListBuffers[0]) >> 3) - 0x190;
+    gfxListCommandLimit = ((gfxListBuffers[1] - gfxListBuffers[0]) >> 3) - 0x190;
 }

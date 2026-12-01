@@ -9,17 +9,17 @@ void func_151EF954(void *, f32, f32, f32, f32, f32, f32, f32);
 
 extern f32 D_800A2C20;
 extern f32 D_800D3670;
-extern f32 D_800D9B1C;
-extern f32 D_800D9B20;
+extern f32 farClipDistance;
+extern f32 nearClipDistance;
 extern u8 D_800D9B28[];
 extern s32 renderViews;
 extern s16 D_800DD2F2;
 extern s16 D_800DD2F4;
 
 void func_1510B070(s32 arg0) {
-    D_800D9B20 = (f32)D_800DD2F2;
-    D_800D9B1C = (f32)D_800DD2F4;
-    D_800D3670 = 100.0f - D_800D9B1C;
+    nearClipDistance = (f32)D_800DD2F2;
+    farClipDistance = (f32)D_800DD2F4;
+    D_800D3670 = 100.0f - farClipDistance;
     func_151EF954(&D_800D9B28, -*(f32 *)((u8 *)renderViews + 0xC), *(f32 *)((u8 *)renderViews + 0xC),
                   -*(f32 *)((u8 *)renderViews + 0x10), *(f32 *)((u8 *)renderViews + 0x10), 1.0f, D_800A2C20, 1.0f);
 }
@@ -60,12 +60,12 @@ void func_1510B128(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     } else if (arg4 != 0.0f) {
         field_of_view = arg4;
     } else {
-        field_of_view = D_800D9B20;
+        field_of_view = nearClipDistance;
     }
     if (D_800C3650 != 0.0f) {
         depth = D_800C3650;
     } else {
-        depth = D_800D9B1C;
+        depth = farClipDistance;
     }
     func_1510B5F8(arg0, (void *)(arg0 * 0x180 + renderViews + 0xB8),
                   *(f32 *)(renderViews + offset + 0x78),
@@ -107,10 +107,10 @@ void func_1510B458(s32 arg0, f32 arg1, f32 arg2) {
     u8 *temp_v0;
 
     if (arg1 == 0.0f) {
-        arg1 = D_800D9B20;
+        arg1 = nearClipDistance;
     }
     if (arg2 == 0.0f) {
-        arg2 = D_800D9B1C;
+        arg2 = farClipDistance;
     }
     temp_v1 = arg0 * 0x180;
     func_1510B5F8(arg0, (void *)((u32)temp_v1 + (u32)renderViews + 0xB8), *(f32 *)((u8 *)renderViews + temp_v1 + 0x78),

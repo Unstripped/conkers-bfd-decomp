@@ -171,7 +171,7 @@ void func_15096D08(void) {
     }
 }
 extern s32 maxPlayerIndex;
-extern s32 D_800D3840;
+extern s32 commandWordCount;
 extern s8 D_800C365C;
 extern s32 D_80089520;
 extern f32 D_800D2DB0;
@@ -197,12 +197,12 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
         ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].pose = arg2[3];
         ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].timer = arg2[4];
         ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].state = 1;
-        if (D_800D3840 >= 6) {
+        if (commandWordCount >= 6) {
             ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].flags = arg2[5];
         } else {
             ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].flags = 0;
         }
-        if (D_800D3840 >= 7) {
+        if (commandWordCount >= 7) {
             ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].duration = (f32)arg2[6] * (1.0f / 65536.0f);
         } else {
             ((GameC3E20Command *)&D_800D2DC0)[arg2[2]].duration = 1.0f;
@@ -293,18 +293,18 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
         break;
     case 15:
         *(f32 *)(actor + 0x198) = arg2[2];
-        if (D_800D3840 == 4) {
+        if (commandWordCount == 4) {
             *(f32 *)(actor + 0x194) = arg2[3];
         }
         break;
     case 16:
         *(f32 *)(actor + 0x190) = arg2[2];
-        if (D_800D3840 == 4) {
+        if (commandWordCount == 4) {
             *(f32 *)(actor + 0x18C) = arg2[3];
         }
         break;
     case 17:
-        if (D_800D3840 == 5 && arg2[4] != 0) {
+        if (commandWordCount == 5 && arg2[4] != 0) {
             func_1512D748(actor, arg2[2], arg2[3]);
             return 1;
         }
@@ -322,7 +322,7 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
     case 20:
         *(f32 *)(actor + 0x1A4) = (f32)arg2[2] * (1.0f / 65536.0f);
         *(f32 *)(actor + 0x1A8) = (f32)arg2[3] * (1.0f / 65536.0f);
-        if (D_800D3840 == 5 && arg2[4] != 0) {
+        if (commandWordCount == 5 && arg2[4] != 0) {
             *(f32 *)(actor + 0x19C) = *(f32 *)(actor + 0x1A4);
             *(f32 *)(actor + 0x1A0) = *(f32 *)(actor + 0x1A8);
         }
@@ -342,7 +342,7 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
         *(f32 *)(actor + 0x7C0) = (f32)arg2[2] * (1.0f / 65536.0f);
         break;
     case 24:
-        if (D_800D3840 == 5) {
+        if (commandWordCount == 5) {
             actor[0x78C] = 1;
             *(f32 *)(actor + 0x794) = arg2[2];
             *(f32 *)(actor + 0x790) = arg2[3];

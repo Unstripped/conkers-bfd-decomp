@@ -3326,7 +3326,7 @@ void func_151EFEB8(void *, s32);
 void *func_1515D480(s32);
 u8 *func_15158BD0(void *, u8, s32);
 extern f32 D_8009A098;
-extern u8 D_800C3E90;
+extern u8 matricesAreFixedPoint;
 
 u8 *func_15073118(u8 *owner, s32 jointIndex, s32 arg2, f32 localX, f32 localY,
                   f32 localZ, f32 angleOffset, f32 arg7, f32 arg8, f32 arg9, s32 arg10) {
@@ -3344,7 +3344,7 @@ u8 *func_15073118(u8 *owner, s32 jointIndex, s32 arg2, f32 localX, f32 localY,
     actor[0x83] = arg10;
     if (*(u8 **)(owner + 0x1D4) != NULL && jointIndex != -1) {
         transform = *(u8 **)(owner + 0x1D4) + (jointIndex << 6);
-        if (D_800C3E90 != 0) {
+        if (matricesAreFixedPoint != 0) {
             func_151EFEB8(matrix, (s32)transform);
             transform = (u8 *)matrix;
         }

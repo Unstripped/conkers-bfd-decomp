@@ -825,16 +825,16 @@ f32 randomUnitFloat();                                /* extern */
 
 typedef struct {
     u8 pad0[4];
-    u8 unk4;
+    u8 refreshed;
     u8 pad5[3];
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
+    f32 base;
+    f32 range;
+    f32 current;
+    s16 timer;
+    s16 basePeriod;
+    s16 periodRange;
     u8 pad1A[2];
-    f32 unk1C;
+    f32 easing;
 } Game1D6E80Timer;
 
 s8 func_151AB090(u8 *effect) {
@@ -843,16 +843,16 @@ s8 func_151AB090(u8 *effect) {
 
     result = 1;
     timer = (Game1D6E80Timer *)(effect + 0xB0);
-    if (timer->unk4 == 0) {
+    if (timer->refreshed == 0) {
         result = 0;
     }
-    timer->unk4 = 0;
-    timer->unk14 = timer->unk14 - frameTicks;
-    if (timer->unk14 < 0) {
-        timer->unk14 = timer->unk16 + (randomU32() % (u32) (timer->unk18 + 1));
-        timer->unk10 = timer->unk8 + (timer->unkC * randomUnitFloat());
+    timer->refreshed = 0;
+    timer->timer = timer->timer - frameTicks;
+    if (timer->timer < 0) {
+        timer->timer = timer->basePeriod + (randomU32() % (u32) (timer->periodRange + 1));
+        timer->current = timer->base + (timer->range * randomUnitFloat());
     }
-    *(s32 *)(effect + 0x24) += (s32) ((timer->unk10 - (f32) *(s32 *)(effect + 0x24)) * timer->unk1C);
+    *(s32 *)(effect + 0x24) += (s32) ((timer->current - (f32) *(s32 *)(effect + 0x24)) * timer->easing);
     return result;
 }
 

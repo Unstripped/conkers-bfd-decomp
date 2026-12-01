@@ -20,9 +20,9 @@ typedef struct Game139FC0LevelEntry {
 } Game139FC0LevelEntry;
 extern Game139FC0LevelEntry *cameras;
 extern s32 frameTicks;
-extern u16 D_800D9E70[][3];
-extern u8 D_800D9E88[][3], D_800D9E98[][3], D_800D9EA8[][3], D_800D9EB4[], D_800D9EB8[][3];
-extern u8 D_800D9B68[][3], D_800D9B78[][3];
+extern u16 viewColorPhase[][3];
+extern u8 viewColorPhaseStep[][3], viewColorWaveAmplitude[][3], viewColorLevel[][3], viewColorDefaultTarget[], D_800D9EB8[][3];
+extern u8 viewPrimColor[][3], viewEnvColor[][3];
 
 void func_1510CB10(s32 arg0) {
     s32 index;
@@ -38,11 +38,11 @@ void func_1510CB10(s32 arg0) {
         enabled = D_800D9EB8[arg0][0];
         step = frameTicks * 2;
         for (index = 0; index < 3; index++) {
-            value = D_800D9EA8[arg0][index];
+            value = viewColorLevel[arg0][index];
             if (enabled != 0) {
                 target = D_800D9EB8[arg0][index];
             } else {
-                target = D_800D9EB4[index];
+                target = viewColorDefaultTarget[index];
             }
             if (target - value != 0) {
                 if (target - value < 0) {
@@ -57,23 +57,23 @@ void func_1510CB10(s32 arg0) {
                 } else {
                     value += step;
                 }
-                D_800D9EA8[arg0][index] = value;
+                viewColorLevel[arg0][index] = value;
             }
-            wave = D_800D9E98[arg0][index] * func_150489B0(D_800D9E70[arg0][index] >> 4);
+            wave = viewColorWaveAmplitude[arg0][index] * func_150489B0(viewColorPhase[arg0][index] >> 4);
             adjustment = (s32)wave + value - 127;
             if (adjustment >= 0) {
-                D_800D9B68[arg0][index] += adjustment;
+                viewPrimColor[arg0][index] += adjustment;
             } else {
-                D_800D9B78[arg0][index] -= adjustment;
+                viewEnvColor[arg0][index] -= adjustment;
             }
-            if (D_800D9B68[arg0][index] >= 128) {
-                D_800D9B68[arg0][index] = 127;
+            if (viewPrimColor[arg0][index] >= 128) {
+                viewPrimColor[arg0][index] = 127;
             }
-            if (D_800D9B78[arg0][index] >= 128) {
-                D_800D9B78[arg0][index] = 127;
+            if (viewEnvColor[arg0][index] >= 128) {
+                viewEnvColor[arg0][index] = 127;
             }
-            D_800D9E70[arg0][index] += D_800D9E88[arg0][index];
-            D_800D9E70[arg0][index] &= 0xFFF;
+            viewColorPhase[arg0][index] += viewColorPhaseStep[arg0][index];
+            viewColorPhase[arg0][index] &= 0xFFF;
         }
         D_800D9EB8[arg0][0] = 0;
     }
@@ -88,8 +88,8 @@ typedef struct Game139FC0Command {
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 Game139FC0Command *func_1510CDB8(Game139FC0Command *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    { Game139FC0Command *command = arg0++; command->w0 = _SHIFTL(0xFA, 24, 8) | _SHIFTL(0xF2, 8, 8) | _SHIFTL(0, 0, 8); command->w1 = _SHIFTL(D_800D9B68[arg3][0], 24, 8) | _SHIFTL(D_800D9B68[arg3][1], 16, 8) | _SHIFTL(D_800D9B68[arg3][2], 8, 8) | _SHIFTL(arg1, 0, 8); }
-    { Game139FC0Command *command = arg0++; command->w0 = _SHIFTL(0xFB, 24, 8); command->w1 = _SHIFTL(D_800D9B78[arg3][0], 24, 8) | _SHIFTL(D_800D9B78[arg3][1], 16, 8) | _SHIFTL(D_800D9B78[arg3][2], 8, 8) | _SHIFTL(arg2, 0, 8); }
+    { Game139FC0Command *command = arg0++; command->w0 = _SHIFTL(0xFA, 24, 8) | _SHIFTL(0xF2, 8, 8) | _SHIFTL(0, 0, 8); command->w1 = _SHIFTL(viewPrimColor[arg3][0], 24, 8) | _SHIFTL(viewPrimColor[arg3][1], 16, 8) | _SHIFTL(viewPrimColor[arg3][2], 8, 8) | _SHIFTL(arg1, 0, 8); }
+    { Game139FC0Command *command = arg0++; command->w0 = _SHIFTL(0xFB, 24, 8); command->w1 = _SHIFTL(viewEnvColor[arg3][0], 24, 8) | _SHIFTL(viewEnvColor[arg3][1], 16, 8) | _SHIFTL(viewEnvColor[arg3][2], 8, 8) | _SHIFTL(arg2, 0, 8); }
     return arg0;
 }
 void *func_10003C40(s32, s32, s32, s32);

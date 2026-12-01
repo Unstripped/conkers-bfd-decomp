@@ -16,7 +16,7 @@ u64 func_10026868(u64, u64);
 s32 func_10024A40(void *, u64, u64, void *, void *);
 extern u64 D_8002BD10;
 extern u8 D_80084064;
-extern u8 D_8003B218[];
+extern u8 schedulerEventQueue[];
 extern u8 D_800BE6E0[];
 extern f32 D_80096960;
 void func_1501C0F0(u8, f32, f32);
@@ -27,7 +27,7 @@ void func_1501BB20(void) {
     if (D_80084064 != 0) {
         temp_ret = func_10026968(25ULL, D_8002BD10);
         temp_ret = func_10026868(temp_ret, 1000000ULL);
-        func_10024A40(D_800BE6E0, temp_ret, 0ULL, D_8003B218, (void *)6);
+        func_10024A40(D_800BE6E0, temp_ret, 0ULL, schedulerEventQueue, (void *)6);
         D_80084064 = 0;
     }
 }

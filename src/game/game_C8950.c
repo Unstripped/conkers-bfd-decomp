@@ -358,8 +358,8 @@ void func_1509BBA0(s32 mode) {
     }
     D_800D3858 = 0;
 }
-extern s32 D_800D2F60[];
-extern s32 D_800D3840;
+extern s32 commandWords[];
+extern s32 commandWordCount;
 extern s32 (*D_80088498[])(s32, s32, s32 *);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1509BE40 CURRENT (929) */
@@ -375,18 +375,18 @@ s32 func_1509BE40(s32 count, ...) {
     va_start(args, count);
     descriptor = va_arg(args, s32);
     first = va_arg(args, s32);
-    old_count = D_800D3840;
+    old_count = commandWordCount;
     type = ((descriptor & 0xF000) >> 12) - 1;
     descriptor &= 0xFFF;
-    D_800D2F60[0] = descriptor;
-    D_800D2F60[1] = first;
+    commandWords[0] = descriptor;
+    commandWords[1] = first;
     for (index = 0; index < count; index++) {
-        D_800D2F60[index + 2] = va_arg(args, s32);
+        commandWords[index + 2] = va_arg(args, s32);
     }
     va_end(args);
-    D_800D3840 = count + 2;
-    result = D_80088498[type](descriptor, first, D_800D2F60);
-    D_800D3840 = old_count;
+    commandWordCount = count + 2;
+    result = D_80088498[type](descriptor, first, commandWords);
+    commandWordCount = old_count;
     return result;
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1509BE40 */
@@ -406,18 +406,18 @@ void func_1509BFB0(s32 count, ...) {
     va_start(args, count);
     descriptor = va_arg(args, s32);
     first = va_arg(args, s32);
-    old_count = D_800D3840;
+    old_count = commandWordCount;
     type = ((descriptor & 0xF000) >> 12) - 1;
     descriptor &= 0xFFF;
-    D_800D2F60[0] = descriptor;
-    D_800D2F60[1] = first;
+    commandWords[0] = descriptor;
+    commandWords[1] = first;
     for (index = 0; index < count; index++) {
-        D_800D2F60[index + 2] = va_arg(args, s32);
+        commandWords[index + 2] = va_arg(args, s32);
     }
     va_end(args);
-    D_800D3840 = count + 2;
-    D_800884D4[type](descriptor, first, D_800D2F60);
-    D_800D3840 = old_count;
+    commandWordCount = count + 2;
+    D_800884D4[type](descriptor, first, commandWords);
+    commandWordCount = old_count;
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1509BFB0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_C8950/func_1509BFB0.s")

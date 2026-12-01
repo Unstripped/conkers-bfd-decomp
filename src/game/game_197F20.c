@@ -61,7 +61,7 @@ void func_150428D4(void *, s32 *, s32 *, s32 *);
 extern u8 D_800859A0[];
 extern u8 drawBufferIndex;
 extern u8 *gfxListBuffers[];
-extern s32 D_800BEBA4;
+extern s32 gfxListCommandLimit;
 
 typedef struct {
     u8 pad0[0x10];
@@ -115,7 +115,7 @@ void *func_1516C934(u8 *arg0, Game197F20Text *arg1, u8 arg2, u8 arg3, u8 arg4, u
         } while (next == 10);
     }
     do {
-        full = (D_800BEBA4 < ((s32)(arg0 - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
+        full = (gfxListCommandLimit < ((s32)(arg0 - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
         if (full != 0) {
             return original;
         }

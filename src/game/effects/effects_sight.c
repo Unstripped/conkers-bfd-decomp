@@ -2010,17 +2010,17 @@ void func_151CB510(void *effect) {
 }
 typedef struct SightCrosshairPayload {
     u8 *owner;
-    f32 unk4;
-    f32 unk8;
+    f32 alpha;
+    f32 targetAlpha;
     u8 mode;
     u8 arg1;
     u8 side;
     u8 padF;
     f32 unk10;
     f32 unk14;
-    f32 unk18;
+    f32 start;
     f32 unk1C;
-    f32 unk20;
+    f32 scale;
     u8 pad24[0x30];
     s8 unk54;
     u8 pad55[3];
@@ -2072,8 +2072,8 @@ void func_151CB5FC(s32 arg0, u8 arg1, u8 arg2, s8 arg3, u8 arg4) {
     f32 alpha;
 
     alpha = 255.0f;
-    payload.unk4 = alpha;
-    payload.unk8 = alpha;
+    payload.alpha = alpha;
+    payload.targetAlpha = alpha;
     payload.arg1 = arg1;
     payload.owner = (u8 *)arg0;
     if (arg3 == -1) {
@@ -2121,8 +2121,8 @@ void func_151CB5FC(s32 arg0, u8 arg1, u8 arg2, s8 arg3, u8 arg4) {
     payload.unk1C = 0.0f;
     spawn.x = 88.0f;
     spawn.y = 91.0f;
-    payload.unk18 = D_800AAD84[maxPlayerIndex == 1];
-    payload.unk20 = D_800AADAC[maxPlayerIndex == 1];
+    payload.start = D_800AAD84[maxPlayerIndex == 1];
+    payload.scale = D_800AADAC[maxPlayerIndex == 1];
     object = func_1515548C(&spawn, 5, 0, 0, 0x58, arg4, 0);
     if (object != NULL) {
         func_10022EC0((u8 *)object + 0x70, &payload, 0x58);
@@ -2585,14 +2585,14 @@ typedef struct SightPanelColors {
 
 typedef struct SightPanelPayload {
     u8 *owner;
-    f32 unk4;
-    f32 unk8;
+    f32 alpha;
+    f32 targetAlpha;
     u8 mode;
     u8 side;
     u8 padE[0xA];
-    f32 unk18;
+    f32 start;
     f32 unk1C;
-    f32 unk20;
+    f32 scale;
     u8 pad24[0x30];
     s8 unk54;
     u8 pad55[3];
@@ -2653,10 +2653,10 @@ void func_151CCF08(s32 arg0, u8 arg1, s8 arg2, u8 arg3) {
 
     payload.unk1C = 0.0f;
     payload.owner = (u8 *)arg0;
-    payload.unk4 = 0.0f;
-    payload.unk18 = D_800AAD8C[maxPlayerIndex == 1];
-    payload.unk20 = D_800AADB4[maxPlayerIndex == 1];
-    payload.unk8 = 130.0f;
+    payload.alpha = 0.0f;
+    payload.start = D_800AAD8C[maxPlayerIndex == 1];
+    payload.scale = D_800AADB4[maxPlayerIndex == 1];
+    payload.targetAlpha = 130.0f;
     if (arg2 == -1) {
         mode = 0;
     } else {
