@@ -102,7 +102,7 @@ void spriteSelectTexture(GameC2350Texture *texture, s32 packedFrame, GameC2350Sp
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #undef MIN
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 extern u8 texelSizeBias[];
 extern u8 texelSizeShift[];
 extern u8 texelSizeBits[];
@@ -127,7 +127,7 @@ Gfx *spriteEmitTextureLoad(Gfx *list, GameC2350TextureState *texture, s32 tmem, 
     size >>= texelSizeShift[texture->texelSize];
     spriteTextureAddress = texture->data;
     if (spriteTextureAddress < 0x10000000U) {
-        spriteTextureAddress = func_1510D0EC(spriteTextureAddress, NULL, arg9, 0);
+        spriteTextureAddress = textureResourceLoad(spriteTextureAddress, NULL, arg9, 0);
     }
     if (spriteTextureAddress != 0x80000000) {
         spriteTextureAddress += (size + size) * frame;

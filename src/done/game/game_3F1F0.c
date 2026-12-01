@@ -74,7 +74,7 @@ s32 func_15011D60(void *arg0) {
     state.flag = flag;
 
     for (i = 0; i < 8; i++) {
-        state.values[i] = (s32)func_151149AC(D_800A1C00[i][state.index]);
+        state.values[i] = (s32)placedObjectFindById(D_800A1C00[i][state.index]);
     }
 
     state.unk3C = 0;

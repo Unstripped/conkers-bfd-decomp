@@ -26,7 +26,7 @@ void *func_10022EC0(void *, const void *, u32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 f32 randomUnitFloat(void);
 void *func_15102920(f32, u8, void *, f32 *, s16, u8, u8, s32, u8, s32);
-void * func_15132A4C(void *, s32, s32, s32, u8, s32);
+void * effectSpawn(void *, s32, s32, s32, u8, s32);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 void func_15145974(void *, f32 *, f32 *);
 s32 func_15145C90(s32);
@@ -98,7 +98,7 @@ typedef struct D5H2Emitter {
     s8 field73;
 } D5H2Emitter;
 
-/* Packet for func_15132A4C: Game200930TransformPacket's layout, with Vec3f members. */
+/* Packet for effectSpawn: Game200930TransformPacket's layout, with Vec3f members. */
 typedef struct D5H2ImpactPacket {
     f32 field00;
     f32 field04;
@@ -323,7 +323,7 @@ void func_151D3480(Vec3f *impactPoint, f32 *direction, void *knownSurface, u8 ki
                 packet.field4C = ((randomUnitFloat() * 449.0f) + -744.0f) * 0.001f;
                 packet.field50 = 0x39E8;
                 packet.field61 = 8;
-                func_15132A4C(&packet, 3, 0xFF, 0, arg4, arg5);
+                effectSpawn(&packet, 3, 0xFF, 0, arg4, arg5);
             }
         } else {
             motion.timer = (randomU32() & 0xF) + 0x14;
@@ -338,7 +338,7 @@ void func_151D3480(Vec3f *impactPoint, f32 *direction, void *knownSurface, u8 ki
             packet.field50 = 0x3980;
             packet.field61 = 0xC;
             packet.field4C = 0.0f;
-            effect = func_15132A4C(&packet, 3, 0xFF, 0x10, arg4, arg5);
+            effect = effectSpawn(&packet, 3, 0xFF, 0x10, arg4, arg5);
             if (effect != 0) {
                 func_10022EC0((u8 *)effect + 0x170, &motion, sizeof(motion));
             }
@@ -493,7 +493,7 @@ void func_151D42E8(void *position, void *direction, s32 actor, s32 arg3, s32 arg
                   (actor - (s32)actors) / 0x32C, angle, 0, 0);
 }
 void func_1503F404(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 
 void func_151D4408(void *position, void *direction, s32 matrix, void *owner,
                    f32 scale, s32 arg5, s32 arg6) {
@@ -546,7 +546,7 @@ void func_151D4408(void *position, void *direction, s32 matrix, void *owner,
     packet.owner_type = *(u8 *)((u8 *)owner + 0x3B);
     packet.field72 = 6;
     packet.field74 = 0x2A;
-    func_15132A4C(&packet, 3, 0xFF, 0, ((u8 *)&arg5)[3], arg6);
+    effectSpawn(&packet, 3, 0xFF, 0, ((u8 *)&arg5)[3], arg6);
 }
 
 void func_151D4668(void *actor) {
@@ -1238,7 +1238,7 @@ s32 func_151D5B6C(void *arg0, void *arg1, void *excluded, s8 filter, s32 filterA
 s32 func_10003C40(s32, s32, s32, s32);
 extern u8 drawBufferIndex;
 
-void func_151D5D60(void **buffers, s16 slot, s32 halfSize, void **out, u8 *created) {
+void doubleBufferAcquire(void **buffers, s16 slot, s32 halfSize, void **out, u8 *created) {
     u8 fallback;
 
     if (created == NULL) {

@@ -21,8 +21,8 @@ f32 func_1510F648(f32, f32, f32);
 #ifndef PROTO_SKIP_func_1510F720
 s32 func_1510F720(s32, s32, s32, void **);
 #endif
-#ifndef PROTO_SKIP_func_1510F800
-void func_1510F800(s32);
+#ifndef PROTO_SKIP_collisionSelectSet
+void collisionSelectSet(s32);
 #endif
 #ifndef PROTO_SKIP_func_1510F820
 void func_1510F820(void *, void *, f32 *, f32 *, s32, f32 *, f32 *);

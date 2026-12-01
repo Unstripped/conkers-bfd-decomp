@@ -105,11 +105,11 @@ void func_15149318(u8 *node) {
 
 void func_1514933C(void *node) {
     func_15149318(node);
-    func_15169804(node);
+    effectNodeDestroyDefault(node);
 }
 void func_15149368(void *node) {
     func_15149318(node);
-    func_15169824(node);
+    effectNodeFree(node);
 }
 typedef struct {
     u8 pad_0[0x13];
@@ -177,8 +177,8 @@ extern u8 D_800A5770;
 void func_151494E0(void *arg0, u8 arg1) {
     effectBroadcastMessage(&D_800A5770, 2, arg0, arg1);
 }
-void func_15169850(s32, u8, s32, s32, s32);
+void effectOwnerLinkMessage(s32, u8, s32, s32, s32);
 
 void func_15149514(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_15169850(arg0, arg1, arg2, arg3, arg4);
+    effectOwnerLinkMessage(arg0, arg1, arg2, arg3, arg4);
 }

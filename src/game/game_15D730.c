@@ -362,10 +362,10 @@ s32 func_1513170C(u8 *particle, s32 unused) {
     return 1;
 }
 void func_1513173C(void *particle) {
-    func_15169804(particle);
+    effectNodeDestroyDefault(particle);
 }
 void func_1513175C(void *particle) {
-    func_15169824(particle);
+    effectNodeFree(particle);
 }
 extern void (*D_80089814[])(void);
 

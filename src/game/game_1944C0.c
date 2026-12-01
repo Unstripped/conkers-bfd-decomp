@@ -1365,7 +1365,7 @@ void effectNodeDestroy(void *node) {
             callback(node);
             return;
         }
-        func_15169804(node);
+        effectNodeDestroyDefault(node);
     }
 }
 
@@ -1378,20 +1378,20 @@ void effectNodeDestroyFree(void *node) {
         callback(node);
         return;
     }
-    func_15169824(node);
+    effectNodeFree(node);
 }
-void func_15169804(void *node) {
+void effectNodeDestroyDefault(void *node) {
     effectListMove(node, 1);
 }
 void func_10004074(void *arg0);
 
-void func_15169824(void *node) {
+void effectNodeFree(void *node) {
     effectListRemove(node);
     func_10004074(node);
 }
 /* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
-void func_15169850(void *arg0, u8 messageType, s32 *arg2, u8 *arg3, u8 *arg4) {
+void effectOwnerLinkMessage(void *arg0, u8 messageType, s32 *arg2, u8 *arg3, u8 *arg4) {
     if (messageType == 0) {
         if ((*(s32 *)((u8 *)arg0) == *arg2) || (*(u8 *)((u8 *)arg0 + 4) == *arg3)) {
             effectNodeDestroy(arg4);

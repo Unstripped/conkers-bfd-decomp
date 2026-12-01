@@ -183,7 +183,7 @@ s32 func_150DB114(Game108320Geometry *arg0) {
 }
 
 void *func_10022EC0(void *, const void *, u32);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 
 void *func_150DB2D8(Game108320Geometry *arg0, s16 arg1) {
     void *vertices;
@@ -192,7 +192,7 @@ void *func_150DB2D8(Game108320Geometry *arg0, s16 arg1) {
     f32 offsetZ;
     u8 created;
 
-    func_151D5D60(arg0->buffers, arg1, 0x40,
+    doubleBufferAcquire(arg0->buffers, arg1, 0x40,
                  &vertices, &created);
     result = vertices;
     if (vertices != 0) {

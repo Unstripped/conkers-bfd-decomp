@@ -15,10 +15,10 @@ void func_150CF0A0(u8 *arg0) {
 
     if ((arg0[0x73] & 3) != 2) {
         if ((arg0[0x4F] & 4) && (*(u8 *)((u8 *)D_800CC5EC + 0x57) != 0)) {
-            temp_v0 = func_151149AC(0xFE);
+            temp_v0 = placedObjectFindById(0xFE);
             *(u8 *)((u8 *)temp_v0 + 0x73) &= 0xFFFC;
             *(u8 *)((u8 *)temp_v0 + 0x73) |= 2;
-            temp_v0_2 = func_151149AC(0xFD);
+            temp_v0_2 = placedObjectFindById(0xFD);
             *(u8 *)((u8 *)temp_v0_2 + 0x73) &= 0xFFFC;
             *(u8 *)((u8 *)temp_v0_2 + 0x73) |= 2;
         }

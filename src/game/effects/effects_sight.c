@@ -154,7 +154,7 @@ extern u8 defaultVertexColors;
 extern s32 currentLevel;
 struct Sight8FCCVector;
 void *func_10022EC0(void *, const void *, u32);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 s32 collisionLeafAt(s32, s32);
 f32 randomUnitFloat(void);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
@@ -174,7 +174,7 @@ s32 sightBeamSpawn(f32 *startPosition, s16 *startTriangle, f32 *endPosition, s16
     s32 ipos[3];
     Vec3f reverse;
 
-    func_1510F800(0);
+    collisionSelectSet(0);
     state.hit1 = collisionLeafAt((s32)startPosition[0], (s32)startPosition[2]);
     state.hit2 = collisionLeafAt((s32)endPosition[0], (s32)endPosition[2]);
     if ((state.hit1 == 0) || (state.hit2 == 0)) {
@@ -330,7 +330,7 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 s32 func_15144B34(s32);
 void func_15145548(void *, void *, void *, void *, f32 *);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 
 typedef struct SightBeamVertex {
     s16 x, y, z, flag;
@@ -374,7 +374,7 @@ void *func_151C7E98(void *effect, s16 playerIndex) {
             return NULL;
         }
     }
-    func_151D5D60((u8 *)effect + 0x100, playerIndex, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire((u8 *)effect + 0x100, playerIndex, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {
@@ -843,7 +843,7 @@ s32 func_151C8FCC(s32 arg0, Sight8FCCVector *arg1, Sight8FCCVector *arg2,
     }
     return result;
 }
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 s32 func_15144E80(void *, void *, void *, void *);
 void func_15145974(void *, f32 *, f32 *);
 extern f32 D_800AAC7C;
@@ -937,7 +937,7 @@ void func_151C9198(void **arg0, f32 *arg1, s16 *arg2, f32 *arg3, s32 arg4, u8 ar
         descriptor.field72 = 1;
         descriptor.field74 = 0xFF;
         descriptor.field69 = -1;
-        result = func_15132A4C(&descriptor, 3, 0xFF, 0, arg7, arg8);
+        result = effectSpawn(&descriptor, 3, 0xFF, 0, arg7, arg8);
         arg0[0] = result;
         if (result != 0) {
             for (offset = 0; offset < 2; offset++) {
@@ -960,7 +960,7 @@ void func_151C9198(void **arg0, f32 *arg1, s16 *arg2, f32 *arg3, s32 arg4, u8 ar
         }
         descriptor.kind = 0x37;
         descriptor.field68 = 0;
-        result = func_15132A4C(&descriptor, 3, 0xFF, 0x14, arg7, arg8);
+        result = effectSpawn(&descriptor, 3, 0xFF, 0x14, arg7, arg8);
         arg0[1] = result;
         if (result != 0) {
             for (offset = 0; offset < 2; offset++) {
@@ -977,7 +977,7 @@ void func_151C9198(void **arg0, f32 *arg1, s16 *arg2, f32 *arg3, s32 arg4, u8 ar
             commands.entries[0].id = 0x8D;
             commands.entries[1].id = 0x8E;
         }
-        result = func_15132A4C(&descriptor, 3, 0xFF, 0x14, arg7, arg8);
+        result = effectSpawn(&descriptor, 3, 0xFF, 0x14, arg7, arg8);
         arg0[2] = result;
         if (result != 0) {
             for (offset = 0; offset < 2; offset++) {

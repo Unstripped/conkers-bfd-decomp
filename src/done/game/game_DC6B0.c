@@ -24,13 +24,13 @@ void func_150AF200(s32 firstId, s32 secondId) {
     s32 delta;
 
     if (D_800CC3D4 == 0) {
-        delta = (s32)((u32)func_151149AC((u8)firstId) - (u32)placedObjects);
+        delta = (s32)((u32)placedObjectFindById((u8)firstId) - (u32)placedObjects);
         delta /= 160;
         if (*(s32 *)((u32)D_800DBF94 + (u32)delta * 4U) & 1) {
             func_1505D024(&actors, 0x3F, 0x6E00, -1);
             return;
         }
-        delta = (s32)((u32)func_151149AC((u8)secondId) - (u32)placedObjects);
+        delta = (s32)((u32)placedObjectFindById((u8)secondId) - (u32)placedObjects);
         delta /= 160;
         if (*(s32 *)((u32)D_800DBF94 + (u32)delta * 4U) & 1) {
             func_1505D024(&actors, 0x3F, 0xEE00, -1);
@@ -623,13 +623,13 @@ void func_150B0348(void *actor, u8 arg1, s32 arg2) {
     func_15152190(&emission, D_8009F790, D_8009F7A4, 5, 65.0f, 0, arg1, arg2);
 }
 
-/* Call context: func_151149AC: unique active project prototype */
+/* Call context: placedObjectFindById: unique active project prototype */
 
 s32 func_150B060C(u8 objectId, void *arg1) {
     void *object;
     void *temp_v1;
 
-    object = func_151149AC(objectId);
+    object = placedObjectFindById(objectId);
     *(void **)((u8 *)arg1 + 8) = object;
     if (object == 0) {
         return 0;

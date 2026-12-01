@@ -503,7 +503,7 @@ typedef struct GameBC510Sprite {
 } GameBC510Sprite;
 
 s32 spriteDrawScreen(s32, void *, f32, f32);
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 s32 spriteLoadTexture();
 extern s32 D_800903D4;
 extern s32 D_80091840;
@@ -531,7 +531,7 @@ GameBC510Command *screenParticlesDraw(GameBC510Command *dl) {
     for (i = 0; i < 6; i++) {
         if (D5F_ENTRIES[i].state == 1 || D5F_ENTRIES[i].state == 2) {
             if (first != 0) {
-                func_1510D0EC(D_80091840, &loaded, 3, 0);
+                textureResourceLoad(D_80091840, &loaded, 3, 0);
                 first = 0;
                 dl = (GameBC510Command *)spriteLoadTexture((s32)dl, &D_800903D4, 0, &sprite, 0, 0, 0, 2, 3);
             }
@@ -632,36 +632,35 @@ GameBC510Command *func_150911F4(GameBC510Command *dl) {
     { GameBC510Command *packet = dl++; packet->w0 = 0xDB060004; packet->w1 = D5F_STATE->buffers[drawBufferIndex]; }
     resource0 = D5F_STATE->resources[0];
     if (resource0) {
-        address = func_1510D0EC(resource0, &loaded, 3, 0);
+        address = textureResourceLoad(resource0, &loaded, 3, 0);
         { GameBC510Command *packet = dl++; packet->w0 = 0xdb060018; packet->w1 = address; }
     }
     resource1 = D5F_STATE->resources[1];
     if (resource1) {
-        address = func_1510D0EC(resource1, &loaded, 3, 0);
+        address = textureResourceLoad(resource1, &loaded, 3, 0);
         { GameBC510Command *packet = dl++; packet->w0 = 0xdb06001c; packet->w1 = address; }
     }
     resource2 = D5F_STATE->resources[2];
     if (resource2) {
-        address = func_1510D0EC(resource2, &loaded, 3, 0);
+        address = textureResourceLoad(resource2, &loaded, 3, 0);
         { GameBC510Command *packet = dl++; packet->w0 = 0xdb060028; packet->w1 = address; }
     }
     resource3 = D5F_STATE->resources[3];
     if (resource3) {
-        address = func_1510D0EC(resource3, &loaded, 3, 0);
+        address = textureResourceLoad(resource3, &loaded, 3, 0);
         { GameBC510Command *packet = dl++; packet->w0 = 0xdb06002c; packet->w1 = address; }
     }
     { GameBC510Command *packet = dl++; packet->w0 = 0xDE000000; packet->w1 = D5F_STATE->displayList; }
     { GameBC510Command *packet = dl++; packet->w0 = 0xDE000000; packet->w1 = (u32)D_80084190; }
     return dl;
 }
-s32 func_1510D0EC(s32, s32 *, s32, s32);
 extern u8 D_D16;
 
 GameBC510Command *func_15091534(GameBC510Command *arg0, s32 arg1, s8 *arg2) {
     s32 address;
 
     *arg2 = 0;
-    address = func_1510D0EC((s32)&D_D16 + arg1, 0, 3, 0);
+    address = textureResourceLoad((s32)&D_D16 + arg1, 0, 3, 0);
     if (address != 0x80000000) {
         { GameBC510Command *command = arg0++; command->w0 = 0xFD500000; command->w1 = address; }
         { GameBC510Command *command = arg0++; command->w0 = 0xF5500000; command->w1 = 0x07098260; }
@@ -764,7 +763,7 @@ GameBC510Command *func_150938BC(GameBC510Command *dl) {
     digit = 4;
     value = (D_800D2450 / 30) % 60;
     do {
-        address = func_1510D0EC((s32)&D_11AD + value % 10, 0, 3, 0);
+        address = textureResourceLoad((s32)&D_11AD + value % 10, 0, 3, 0);
         if (address == 0x80000000) {
             return dl;
         }

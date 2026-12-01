@@ -109,14 +109,14 @@ void func_151739B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_15173C60(s32 arg0, s32 arg1) {
     func_151739B0(0, 0, arg0, arg1, 0);
 }
-/* Call context: func_151149AC: unique active project prototype */
+/* Call context: placedObjectFindById: unique active project prototype */
 /* Call context: func_151739B0: unique active project prototype */
 
 void func_15173C90(s32 arg0, s32 arg1, s32 arg2) {
     u8 *temp_v0;
     s32 temp_a0;
 
-    temp_v0 = func_151149AC(arg2);
+    temp_v0 = placedObjectFindById(arg2);
     if (temp_v0 != 0) {
         temp_a0 = *(u16 *)((u8 *)temp_v0 + 0x54) & 0xFFFF7FFF;
         func_151739B0(temp_a0, 1, arg0, arg1, (s32) (temp_v0 - placedObjects) / 160);

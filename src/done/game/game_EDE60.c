@@ -8,18 +8,18 @@
 
 void func_150C0A48(u8 *arg0);
 
-void func_15169850(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
+void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_150C09B0(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, (s32) arg2, arg0 + 0x20, arg0 + 0x24, arg0);
+    effectOwnerLinkMessage(arg1, (s32) arg2, arg0 + 0x20, arg0 + 0x24, arg0);
 }
 void func_150C09F0(void *arg0) {
     func_150C0A48(arg0);
-    func_15169804(arg0);
+    effectNodeDestroyDefault(arg0);
 }
 void func_150C0A1C(void *arg0) {
     func_150C0A48(arg0);
-    func_15169824(arg0);
+    effectNodeFree(arg0);
 }
 typedef struct {
     void *resource;

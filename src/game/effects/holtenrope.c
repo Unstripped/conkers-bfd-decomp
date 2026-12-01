@@ -660,9 +660,9 @@ void func_151B4C1C(HoltenRopeEffect *effect) {
 
 void func_151B4C6C(HoltenRopeEffect *effect) {
     func_151B4C1C(effect);
-    func_15169824(effect);
+    effectNodeFree(effect);
 }
 void func_151B4C98(HoltenRopeEffect *effect) {
     func_151B4C1C(effect);
-    func_15169824(effect);
+    effectNodeFree(effect);
 }

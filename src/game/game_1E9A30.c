@@ -207,7 +207,7 @@ s32 func_151BC794(u8 *arg0) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1E9A30/func_151BC794.s")
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 s32 func_15144B34(s32);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
@@ -238,7 +238,7 @@ Gfx *func_151BCA90(u8 *arg0, Gfx *arg1, s16 arg2) {
     s32 nextAlpha;
 
     if (*(s8 *)(arg0 + 0x2C) >= 2) {
-        func_151D5D60(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+        doubleBufferAcquire(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
             records = *(Game1E9A30Trail **)(arg0 + 0x94);
             camera = (Vec3f *)func_15144B34(arg2);
@@ -988,7 +988,7 @@ void func_151BDD8C(void *arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151BDD8C */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1E9A30/func_151BDD8C.s")
-void func_15169850(s32, u8, s32, s32, s32);
+void effectOwnerLinkMessage(s32, u8, s32, s32, s32);
 
 void func_151BE0AC(void *arg0, void *arg1, u8 arg2) {
     u8 *temp_a2;
@@ -1003,7 +1003,7 @@ void func_151BE0AC(void *arg0, void *arg1, u8 arg2) {
             effectNodeDestroy(arg0);
         }
     } else {
-        func_15169850((s32) arg1, arg2, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) arg0);
+        effectOwnerLinkMessage((s32) arg1, arg2, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) arg0);
     }
 }
 

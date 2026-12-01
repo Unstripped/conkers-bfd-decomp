@@ -150,7 +150,7 @@ typedef struct GameF9430TransformParticle {
     u8 pad76[6];
 } GameF9430TransformParticle;
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 extern f32 D_800A06DC, D_800A06E0, D_800A06E4, D_800A06E8;
 extern f32 D_800A06EC, D_800A06F0, D_800A06F4, D_800A06F8;
 
@@ -204,7 +204,7 @@ s32 func_150CCA7C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field70 = 0;
     packet.threshold = 0x20;
     packet.rate = 7;
-    func_15132A4C(&packet, 3, 0xFF, 0, ((u8 *)&arg14)[3], 0);
+    effectSpawn(&packet, 3, 0xFF, 0, ((u8 *)&arg14)[3], 0);
     return 1;
 }
 

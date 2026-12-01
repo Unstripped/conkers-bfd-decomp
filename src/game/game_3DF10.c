@@ -37,9 +37,9 @@ typedef struct { u8 kind, mode; s16 life; u8 flags, pad05; } Game3DF10Light;
 void *func_10022EC0(void *, const void *, u32);
 u32 func_10024770(void);
 void func_150E8854(void);
-void func_1510F800();
+void collisionSelectSet();
 void *collisionLeafAt(s32, s32);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 void *func_1513B5E0(s8 *, u8, s32, u8, s32);
 s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern Vec3f D_80096450[];
@@ -120,7 +120,7 @@ void func_15010A60(void) {
         point = *entry;
         particle.position = point;
         motion.position = point;
-        func_1510F800();
+        collisionSelectSet();
         particle.surface = collisionLeafAt((s32) particle.position.x, (s32) particle.position.z);
         ticks = func_10024770();
         value = 2.0f * ((f32) ((randomU32() * ticks) & 0xFFFF) * randomScale) * speed;
@@ -146,7 +146,7 @@ void func_15010A60(void) {
         value = (f32) ((randomU32() * ticks) & 0xFFFF) * randomScale * range + base;
         motion.values[3] = value;
         values[3] = value;
-        owner = func_15132A4C(&particle, 3, 255, 0x18, 255, 1);
+        owner = effectSpawn(&particle, 3, 255, 0x18, 255, 1);
         if (owner != 0) {
             func_10022EC0((u8 *) owner + 0x170, values, 0x18);
         }

@@ -9,7 +9,7 @@
 
 void *func_10022EC0(void *, const void *, u32);
 s32 func_15144E80(void *, void *, void *, void *);
-void func_151D5D60(void **, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 
 /* A ground quad rebuilt into its double-buffered vertices from a source triangle. */
@@ -34,7 +34,7 @@ void *func_15101F50(Game12F400Quad *arg0, s16 arg1) {
     f32 second[3];
     u8 fresh;
 
-    func_151D5D60(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {

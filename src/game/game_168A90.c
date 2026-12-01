@@ -156,11 +156,11 @@ void func_100043B4(void *arg0, s32 arg1);
 
 void func_1513B9A8(void *arg0) {
     func_100043B4(((Game168A90Allocated *)arg0)->source, 4);
-    func_15169804(arg0);
+    effectNodeDestroyDefault(arg0);
 }
 void func_1513B9DC(void *arg0) {
     func_100043B4(((Game168A90Allocated *)arg0)->source, 4);
-    func_15169824(arg0);
+    effectNodeFree(arg0);
 }
 typedef void (*Func_1513BA10)(void *);
 extern Func_1513BA10 D_80089C44[];

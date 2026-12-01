@@ -119,13 +119,13 @@ void effectNodeDestroy(void *);
 #ifndef PROTO_SKIP_effectNodeDestroyFree
 void effectNodeDestroyFree(void *);
 #endif
-#ifndef PROTO_SKIP_func_15169804
-void func_15169804(void *);
+#ifndef PROTO_SKIP_effectNodeDestroyDefault
+void effectNodeDestroyDefault(void *);
 #endif
-#ifndef PROTO_SKIP_func_15169824
-void func_15169824(void *);
+#ifndef PROTO_SKIP_effectNodeFree
+void effectNodeFree(void *);
 #endif
-#ifndef PROTO_SKIP_func_15169850
-void func_15169850(void *, u8, s32 *, u8 *, u8 *);
+#ifndef PROTO_SKIP_effectOwnerLinkMessage
+void effectOwnerLinkMessage(void *, u8, s32 *, u8 *, u8 *);
 #endif
 #endif

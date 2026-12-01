@@ -28,7 +28,7 @@ typedef struct Game131A90Surface {
 } Game131A90Surface;
 
 s32 func_150A3A70(s32, s32);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 extern f32 D_800A2370;
 extern Game131A90Surface groundHits[];
 
@@ -50,7 +50,7 @@ s32 func_15104634(f32 arg0, f32 arg1, f32 arg2, f32 *arg3) {
     s32 i;
     s32 j;
 
-    func_1510F800(0);
+    collisionSelectSet(0);
     count = func_150A3A70((s32) arg0, (s32) arg1);
     if (count == 0) {
         return 0;

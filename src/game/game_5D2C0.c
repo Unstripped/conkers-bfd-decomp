@@ -480,7 +480,7 @@ void func_1502CC34(u8 *, s32, s32, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32
 void func_1502D54C(s32, void *);
 void func_1502D630(void *, s32 *, s32);
 void func_150832AC(u8 *);
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 s32 lightsBuildViewCommands(s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32);
 u32 *func_1515E544(u32 *, s32, u8, u8, s32);
 Game5D2C0Command *func_15035D6C(Game5D2C0Command *, u8 *, s32, s32, s32);
@@ -581,11 +581,11 @@ s32 func_150311C4(Game5D2C0Command *dl, u8 *arg1, u8 *arg2, s32 view, s32 altern
     { Game5D2C0Command *g = dl++; g->w0 = 0xDB06000C; g->w1 = matrix; }
     { Game5D2C0Command *g = dl++; g->w0 = 0xDB060004; g->w1 = ((s32 *)(arg1 + 0x28))[drawBufferIndex]; }
     if (*(u16 *)(arg1 + 0x18)) {
-        segment = func_1510D0EC(*(u16 *)(arg1 + 0x18), &status, 0x3E, 0);
+        segment = textureResourceLoad(*(u16 *)(arg1 + 0x18), &status, 0x3E, 0);
         { Game5D2C0Command *g = dl++; g->w0 = 0xDB060018; g->w1 = segment; }
     }
     if (*(u16 *)(arg1 + 0x1A)) {
-        segment = func_1510D0EC(*(u16 *)(arg1 + 0x1A), &status, 0x3E, 0);
+        segment = textureResourceLoad(*(u16 *)(arg1 + 0x1A), &status, 0x3E, 0);
         { Game5D2C0Command *g = dl++; g->w0 = 0xDB06001C; g->w1 = segment; }
     }
     if (alternate == 0) {

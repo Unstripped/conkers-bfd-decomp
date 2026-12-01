@@ -333,7 +333,7 @@ typedef struct GameF5D80Burst {
 } GameF5D80Burst;
 
 void func_150CCD90(f32, f32 *, f32 *, f32 *);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 extern f32 D_800A0580, D_800A0584, D_800A0588, D_800A058C;
 extern f32 D_800A0590, D_800A0594, D_800A0598, D_800A059C;
 
@@ -383,7 +383,7 @@ void func_150C9DC4(GameF5D80Emitter *arg0, GameF5D80Vector *arg1,
     packet.field70 = 0;
     packet.threshold = 0x20;
     packet.rate = 7;
-    func_15132A4C(&packet, 3, 0xFF, 0, arg0->mode, arg0->group);
+    effectSpawn(&packet, 3, 0xFF, 0, arg0->mode, arg0->group);
 }
 
 
@@ -550,7 +550,6 @@ typedef struct GameF5D80EffectPacket {
     u8 unknown76[0xA];
 } GameF5D80EffectPacket;
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 extern f32 D_800A05BC, D_800A05C0, D_800A05C4, D_800A05C8;
 extern f32 D_800A05CC, D_800A05D0, D_800A05D4, D_800A05D8;
 
@@ -598,7 +597,7 @@ s32 func_150CADD0(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field70 = 0;
     packet.field72 = 0x20;
     packet.field74 = 7;
-    func_15132A4C(&packet, 3, 0xFF, 0, ((u8 *)&arg14)[3], 0);
+    effectSpawn(&packet, 3, 0xFF, 0, ((u8 *)&arg14)[3], 0);
     return 1;
 }
 s32 func_150CB008(void *arg0) {

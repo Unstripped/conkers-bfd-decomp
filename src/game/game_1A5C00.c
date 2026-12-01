@@ -264,7 +264,7 @@ void func_15178DA4(Game1A5C00Owner *arg0) {
         }
         node = next;
     }
-    func_15169824(arg0);
+    effectNodeFree(arg0);
 }
 void *func_15178B98(u8);
 void func_15178DA4(Game1A5C00Owner *);

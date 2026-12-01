@@ -630,7 +630,7 @@ typedef struct Game1AC2F0RectView {
     f32 right;
 } Game1AC2F0RectView;
 
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 extern s32 D_800902C8;
 extern s32 D_800902CC;
 extern f32 D_800A72B8;
@@ -675,14 +675,14 @@ Gfx *func_15181EE0(Gfx *gdl) {
     gSPTexture(gdl++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     gDPSetOtherMode(gdl++, 0x2CFF, 0x5011C4);
     gDPSetCombine(gdl++, 0xFFFFFF, 0xFFFFF3F9);
-    gDPSetTextureImage(gdl++, G_IM_FMT_I, G_IM_SIZ_16b, 1, func_1510D0EC(D_800902C8, NULL, 3, 0));
+    gDPSetTextureImage(gdl++, G_IM_FMT_I, G_IM_SIZ_16b, 1, textureResourceLoad(D_800902C8, NULL, 3, 0));
     gDPSetTile(gdl++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
     gDPLoadBlock(gdl++, G_TX_LOADTILE, 0, 0, 0x7FF, 0);
     gDPSetTile(gdl++, G_IM_FMT_I, G_IM_SIZ_4b, 8, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 7, G_TX_NOLOD, G_TX_CLAMP, 7, G_TX_NOLOD);
     gDPSetTileSize(gdl++, G_TX_RENDERTILE, 2, 2, 0x1FE, 0xFE);
     dsdx = (128.0f / ((Game1AC2F0RectView *)renderViews)->width) * 1024.0f;
     gSPScisTextureRectangle(gdl++, left << 2, (s16)y1 << 2, right << 2, (s16)(y1 + 30) << 2, G_TX_RENDERTILE, 0, 0, dsdx, 0x222);
-    gDPSetTextureImage(gdl++, G_IM_FMT_I, G_IM_SIZ_16b, 1, func_1510D0EC(D_800902CC, NULL, 3, 0));
+    gDPSetTextureImage(gdl++, G_IM_FMT_I, G_IM_SIZ_16b, 1, textureResourceLoad(D_800902CC, NULL, 3, 0));
     gDPSetTile(gdl++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
     gDPLoadBlock(gdl++, G_TX_LOADTILE, 0, 0, 0x7FF, 0);
     gDPSetTile(gdl++, G_IM_FMT_I, G_IM_SIZ_4b, 8, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 7, G_TX_NOLOD, G_TX_CLAMP, 7, G_TX_NOLOD);

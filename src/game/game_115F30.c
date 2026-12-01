@@ -243,7 +243,7 @@ void func_150E9178(u8 *arg0) {
     }
 }
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 extern u8 D_800A12F0[];
 extern f32 D_800A12F4[];
 extern f32 D_800A13C8, D_800A13CC, D_800A13D0, D_800A13D4;
@@ -329,7 +329,7 @@ void func_150E93DC(u8 *arg0) {
             particle.position[1] += state[1];
             particle.channels[1] = 8;
             particle.position[2] += state[2];
-            result = func_15132A4C(&particle, 3, 0xFF, 0x1C, arg0[0xC], arg0[1]);
+            result = effectSpawn(&particle, 3, 0xFF, 0x1C, arg0[0xC], arg0[1]);
             if (result != 0) {
                 func_10022EC0(result + 0x170, extra, 0x1C);
             }

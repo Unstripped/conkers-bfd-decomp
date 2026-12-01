@@ -48,7 +48,7 @@ typedef struct Game1DFE00Beam {
     Game1DFE00Link link;
 } Game1DFE00Beam;
 
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 void matrixTransformOffset(f32 *, f32 *, s32);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
@@ -81,7 +81,7 @@ Gfx *func_151B2974(Gfx *arg0, Game1DFE00Beam *arg1, s16 arg2) {
         done = 1;
     }
     if (!done && link->target->matrices != 0) {
-        func_151D5D60(arg1->buffers, arg2, 4 * sizeof(Vtx_t), (void **)&vtx, NULL);
+        doubleBufferAcquire(arg1->buffers, arg2, 4 * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx == NULL) {
             return arg0;
         }
@@ -150,7 +150,7 @@ Gfx *func_151B2974(Gfx *arg0, Game1DFE00Beam *arg1, s16 arg2) {
     return arg0;
 }
 void func_151B2EC4(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
+    effectOwnerLinkMessage(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
 }
 void func_151B2F04(u8 *arg0, u8 *arg1, u8 arg2) {
     s32 current;

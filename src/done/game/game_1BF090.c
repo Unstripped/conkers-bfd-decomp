@@ -404,5 +404,5 @@ s32 func_151925C4(u8 *arg0, s16 arg1, u8 arg2, s32 arg3) {
     return result;
 }
 void func_1519277C(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
+    effectOwnerLinkMessage(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
 }

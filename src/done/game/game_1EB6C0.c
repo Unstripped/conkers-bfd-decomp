@@ -114,10 +114,10 @@ void func_151BE558(void *node, void *arg1, u8 event) {
     }
 }
 
-void func_15169850(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
+void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_151BE604(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, (s32) arg2, arg0 + 0x110, arg0 + 0x114, arg0);
+    effectOwnerLinkMessage(arg1, (s32) arg2, arg0 + 0x110, arg0 + 0x114, arg0);
 }
 void func_151BE644(void *node) {
     void *state;
@@ -165,10 +165,9 @@ s32 func_151BE6CC(void *node) {
     state->value += (*(f32 *)((u8 *)node + 0x174) - current) * D_800AA8AC;
     return 1;
 }
-void func_15169850(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_151BE788(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, (s32) arg2, arg0 + 0x180, arg0 + 0x184, arg0);
+    effectOwnerLinkMessage(arg1, (s32) arg2, arg0 + 0x180, arg0 + 0x184, arg0);
 }
 void func_151BE7C8(void *node) {
     void *state;

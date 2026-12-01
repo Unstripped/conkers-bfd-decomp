@@ -424,10 +424,10 @@ void func_15156F94(u8 *arg0) {
 
 void func_15156FB8(void *arg0) {
     func_15156F94(arg0);
-    func_15169804(arg0);
+    effectNodeDestroyDefault(arg0);
 }
 
 void func_15156FE4(void *arg0) {
     func_15156F94(arg0);
-    func_15169824(arg0);
+    effectNodeFree(arg0);
 }

@@ -1500,7 +1500,7 @@ void func_150226BC(s32 index, s32 set) {
     if (cutsceneTrackKeyCounts[set][index] != 0) {
         selection = &cutsceneTrackTargets[set][index];
         if (selection->kind == 3) {
-            object = func_151149AC(selection->actor);
+            object = placedObjectFindById(selection->actor);
             if ((object != 0) && (*(u8 *)((u8 *)object + 0x6E) == 1)) {
                 sp1C = object;
                 func_15022640(*(u8 *)((u8 *)object + 0x72), set);
@@ -1530,7 +1530,7 @@ void func_150227BC(s32 set) {
 
     count = &D_800C354A[set];
     for (i = 0; i < *count; i++) {
-        *(s8 *)((u8 *)func_151149AC(D_800C3550[set][i]) + 0x6E) = 1;
+        *(s8 *)((u8 *)placedObjectFindById(D_800C3550[set][i]) + 0x6E) = 1;
     }
 }
 void cutsceneSpawnTrackActor(s32, s32);

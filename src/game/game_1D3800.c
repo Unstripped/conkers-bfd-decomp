@@ -30,7 +30,7 @@ typedef struct {
     u8 alpha;
 } Game1D3800Owner;
 void *func_10022EC0(void *, const void *, u32);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 extern f32 cameraAngleSine[], cameraAngleCosine[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151A6350 CURRENT (3944) */
@@ -43,7 +43,7 @@ Game1D3800Vertex *func_151A6350(Game1D3800Owner *owner, s32 arg1) {
     register Game1D3800Vertex *current, *next;
     u8 *slot;
 
-    func_151D5D60(owner->buffers, ((s16 *)&arg1)[1], 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(owner->buffers, ((s16 *)&arg1)[1], 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != 0) {
         if (fresh) {

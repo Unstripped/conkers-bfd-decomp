@@ -317,11 +317,11 @@ void func_15158A20(Game185560Node *node) {
 }
 void func_15158AA4(Game185560Node *node) {
     func_15158A20(node);
-    func_15169804(node);
+    effectNodeDestroyDefault(node);
 }
 void func_15158AD0(Game185560Node *node) {
     func_15158A20(node);
-    func_15169824(node);
+    effectNodeFree(node);
 }
 s32 func_15158AFC(Game185560Node *node) {
     s16 timer;

@@ -268,7 +268,7 @@ void func_15001B8C(u16 word) {
     *(nodeBufferCursor + 1) = low;
     nodeBufferCursor += 2;
 }
-void func_1510F800();
+void collisionSelectSet();
 void *func_15001DE0(s32, s32, s32, s32, s32, s16 *);
 void func_15002560(void *, void *);
 void func_10004074(s32);
@@ -284,7 +284,7 @@ void func_15001BC8(s32 index, s16 *outNodeCount, s16 *outLeafCount) {
     s32 i;
     void *root;
 
-    func_1510F800(index);
+    collisionSelectSet(index);
     D_800B0DD8 = 0xA;
     D_800B0DD4 = 0x200;
     list = (s16 *)func_10003C40((lastSlotTriangleCount + 1) << 1, 1, 0, 0);
@@ -319,7 +319,7 @@ void func_15001CEC(s32 index) {
     s16 *cursor;
     s32 i;
 
-    func_1510F800(index);
+    collisionSelectSet(index);
     root = func_15001B10();
     D_800DBE08[index] = root;
     root[0] = -0x8000;
@@ -591,7 +591,7 @@ extern s32 D_800DBE1C[3];
 
 void collisionSetBegin(s32 slot) {
     pendingTriangleCount = 0;
-    func_1510F800(slot);
+    collisionSelectSet(slot);
 }
 void collisionSetCommit(s32 slot) {
     slotTriangleCount[slot] = pendingTriangleCount;
@@ -614,7 +614,7 @@ void func_15002754(void) {
     D_800B0DC0[0] += pendingTriangleCount * 8;
     D_800DBDF8[D_800DBE50] = D_800B0DC0[0];
     D_800B0DC0[0] += pendingTriangleCount * 4;
-    func_1510F800(D_800DBE50);
+    collisionSelectSet(D_800DBE50);
     pendingTriangleCount = 0;
 }
 s32 func_150027F8(ConkerGfx *commands) {

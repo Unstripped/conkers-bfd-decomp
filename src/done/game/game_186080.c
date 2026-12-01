@@ -62,9 +62,9 @@ u8 *func_15158BD0(void *arg0, u8 arg1, s32 arg2) {
     return effect;
 }
 /* Call context: actorRemoveEffectsByObject: unique active project prototype */
-/* Call context: func_15169804: unique active project prototype */
+/* Call context: effectNodeDestroyDefault: unique active project prototype */
 
 void func_15158CD4(void *arg0) {
     actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0x18));
-    func_15169804(arg0);
+    effectNodeDestroyDefault(arg0);
 }

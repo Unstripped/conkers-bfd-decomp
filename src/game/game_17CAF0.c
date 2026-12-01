@@ -1011,7 +1011,7 @@ typedef struct Game151D6CConfig {
     f32 sizeBase, sizeRange, jitter;
 } Game151D6CConfig;
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 
 void func_15151D6C(Game151D6CConfig *config, s32 *indices, f32 *scales, u32 indexCount, u8 arg4, s32 arg5) {
     s32 count;
@@ -1089,7 +1089,7 @@ void func_15151D6C(Game151D6CConfig *config, s32 *indices, f32 *scales, u32 inde
             packet.field48 = randomUnitFloat() * (2.0f * config->jitter) - config->jitter;
             packet.field4C = randomUnitFloat() * config->durationRange + config->durationBase;
             packet.field54 = randomU32() % (u32)(config->lifeRange + 1) + config->lifeBase;
-            func_15132A4C(&packet, 3, 0xFF, 0, arg4, arg5);
+            effectSpawn(&packet, 3, 0xFF, 0, arg4, arg5);
             count--;
         } while (count != 0);
     }
@@ -1104,7 +1104,6 @@ typedef struct Game152190Config {
     f32 sizeBase, sizeRange, jitter;
 } Game152190Config;
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 
 void func_15152190(Game152190Config *config, s32 *indices, f32 *scales, u32 indexCount,
                    f32 radius, u8 arg5, u8 arg6, s32 arg7) {
@@ -1168,7 +1167,7 @@ void func_15152190(Game152190Config *config, s32 *indices, f32 *scales, u32 inde
                 packet.field0C = (config->sizeBase + randomUnitFloat() * config->sizeRange) * scales[index];
                 packet.field08 = packet.field0C;
             }
-            func_15132A4C(&packet, 3, 0xFF, 0, arg6, arg7);
+            effectSpawn(&packet, 3, 0xFF, 0, arg6, arg7);
             count--;
         } while (count != 0);
     }
@@ -1892,7 +1891,6 @@ typedef struct {
 } Game1541B8Extra;
 
 void *func_10022EC0(void *, const void *, u32);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 extern f32 D_800A6004, D_800A6008, D_800A600C;
 extern f32 D_800A6010, D_800A6014, D_800A6018;
 
@@ -1974,7 +1972,7 @@ void *func_151541B8(void *position, f32 duration, f32 size, f32 alpha,
     descriptor.field72 = 1;
     descriptor.field74 = 0xFF;
     descriptor.field54 = 0x12C;
-    result = func_15132A4C(&descriptor, 0, 0, 0x18, arg5, arg6);
+    result = effectSpawn(&descriptor, 0, 0, 0x18, arg5, arg6);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x170, &extra, 0x18U);
     }
@@ -2056,7 +2054,6 @@ void func_15154684(s16 *arg0, u8 arg1, s32 arg2) {
     }
 }
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 extern f32 D_800A601C, D_800A6020, D_800A6024, D_800A6028, D_800A602C;
 
 void *func_15154884(Vec3f *position, f32 duration, f32 size,
@@ -2113,7 +2110,7 @@ void *func_15154884(Vec3f *position, f32 duration, f32 size,
     descriptor.field72 = 1;
     descriptor.field74 = 0xFF;
     descriptor.field54 = 0x12C;
-    result = func_15132A4C(&descriptor, 0, 0, 0x14, arg4, arg5);
+    result = effectSpawn(&descriptor, 0, 0, 0x14, arg4, arg5);
     if (result != 0) {
         func_10022EC0((u8 *) result + 0x170, payload, 0x14);
     }

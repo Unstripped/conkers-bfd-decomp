@@ -46,7 +46,7 @@ typedef struct Game12D7F0Command {
     u32 w1;
 } Game12D7F0Command;
 
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 extern s32 D_80090324[];
 
 Game12D7F0Command *func_15100464(Game12D7F0Command *arg0) {
@@ -57,14 +57,14 @@ Game12D7F0Command *func_15100464(Game12D7F0Command *arg0) {
     s32 command;
 
     phase = D_800DD405 >> 2;
-    value = func_1510D0EC(D_80090324[phase % 3], workspace, 3, 0);
+    value = textureResourceLoad(D_80090324[phase % 3], workspace, 3, 0);
     { Game12D7F0Command *slot = arg0++; slot->w0 = 0xDB060008; slot->w1 = value; }
-    value = func_1510D0EC(D_80090324[(phase + 1) % 3], workspace, 3, 0);
+    value = textureResourceLoad(D_80090324[(phase + 1) % 3], workspace, 3, 0);
     { Game12D7F0Command *slot = arg0++; slot->w0 = 0xDB06000C; slot->w1 = value; }
     selector = D_800BE500;
     command = 0x10;
     do {
-        value = func_1510D0EC(D_80090324[selector[0] + 3], workspace, 3, 0);
+        value = textureResourceLoad(D_80090324[selector[0] + 3], workspace, 3, 0);
         { Game12D7F0Command *slot = arg0++; slot->w0 = 0xDB060000 | (command & 0xFFFF); slot->w1 = value; }
         command += 4;
         selector++;

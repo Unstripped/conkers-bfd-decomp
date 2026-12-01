@@ -778,7 +778,7 @@ void func_1511490C(f32 transform[4][4],
  * Return the first matching object address; zero ID or no match returns zero.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-void *func_151149AC(u8 objectId) {
+void *placedObjectFindById(u8 objectId) {
     s32 requestedObjectId;
     s32 objectOffset;
     u8 *objectAddress;

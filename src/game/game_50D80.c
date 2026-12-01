@@ -398,7 +398,7 @@ void func_1502A8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         }
         state = (u8 *)actor + 0x14;
     } else if (entry->kind == 3) {
-        object = func_151149AC(entry->index);
+        object = placedObjectFindById(entry->index);
         if (object == 0) {
             return;
         }

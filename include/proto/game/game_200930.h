@@ -82,8 +82,8 @@ void func_151D5A18(void *, s32, void *, void *, void *, s32, u8);
 #ifndef PROTO_SKIP_func_151D5B6C
 s32 func_151D5B6C(void *, void *, void *, s8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151D5D60
-void func_151D5D60(void **, s16, s32, void **, u8 *);
+#ifndef PROTO_SKIP_doubleBufferAcquire
+void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
 #endif
 #ifndef PROTO_SKIP_func_151D5E30
 void func_151D5E30(struct Game200930ResourceSlots *);

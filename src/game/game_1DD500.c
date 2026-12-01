@@ -521,7 +521,7 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 extern f32 cameraAngleSine[];
 extern f32 cameraAngleCosine[];
 
@@ -539,7 +539,7 @@ void *func_151B14AC(u8 *arg0, s16 arg1) {
     f32 angle;
     u8 fresh;
 
-    func_151D5D60(arg0 + 0x100, arg1, 0x40, &vertices, &fresh);
+    doubleBufferAcquire(arg0 + 0x100, arg1, 0x40, &vertices, &fresh);
     base = vertices;
     if (vertices != 0) {
         if (fresh != 0) {

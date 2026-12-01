@@ -43,12 +43,12 @@ void *func_15190770(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
 void func_15191400(u8 *);
 void func_15190840(void *arg0) {
     func_15191400(arg0);
-    func_15169804(arg0);
+    effectNodeDestroyDefault(arg0);
 }
 
 void func_1519086C(void *arg0) {
     func_15191400(arg0);
-    func_15169824(arg0);
+    effectNodeFree(arg0);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1BDC20/func_15190898.s")
 /* Call context: byteAngleSin: unique active project prototype */
@@ -69,7 +69,7 @@ s32 func_15190F9C(u8 *arg0) {
     *(f32 *)(arg0 + 0x30) += ((*(f32 *)(state + 0x2C) + *(f32 *)(state + 0x34) * second) - *(f32 *)(arg0 + 0x30)) * 0.5f;
     return 1;
 }
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 f32 sqrtf(f32);
@@ -92,7 +92,7 @@ void *func_1519108C(u8 *arg0, s16 arg1) {
     f32 angle;
     u8 fresh;
 
-    func_151D5D60(arg0 + 0x100, arg1, 0x40, &vertices, &fresh);
+    doubleBufferAcquire(arg0 + 0x100, arg1, 0x40, &vertices, &fresh);
     base = vertices;
     if (vertices != 0) {
         if (fresh != 0) {
@@ -278,7 +278,7 @@ void func_151918BC(void *arg0) {
         effectNodeDestroy(arg0);
     }
 }
-void func_15169850(void *, u8, s32 *, u8 *, void *);
+void effectOwnerLinkMessage(void *, u8, s32 *, u8 *, void *);
 
 void func_15191980(void *arg0, void *arg1, u8 arg2) {
     if (arg2 == 0xD) {
@@ -303,7 +303,7 @@ void func_15191980(void *arg0, void *arg1, u8 arg2) {
     } else if (arg2 == 0x4E) {
         effectNodeDestroy(arg0);
     } else {
-        func_15169850(arg1, arg2, (s32 *)((u8 *)arg0 + 0x10), (u8 *)arg0 + 0x14, arg0);
+        effectOwnerLinkMessage(arg1, arg2, (s32 *)((u8 *)arg0 + 0x10), (u8 *)arg0 + 0x14, arg0);
     }
 }
 void func_15191A84(void *arg0, void *arg1, u8 arg2) {
@@ -332,7 +332,7 @@ void func_15191A84(void *arg0, void *arg1, u8 arg2) {
         *(s16 *)((u8 *)arg0 + 0xE) = 0x64;
     skip:;
     } else {
-        func_15169850(arg1, arg2, (s32 *)temp_a2, temp_a2 + 4, arg0);
+        effectOwnerLinkMessage(arg1, arg2, (s32 *)temp_a2, temp_a2 + 4, arg0);
     }
 }
 void effectBroadcastMessage(s32 *, s32, void *, u8);

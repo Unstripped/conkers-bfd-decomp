@@ -30,7 +30,7 @@ void func_150DE32C(s32 arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 8; i++) {
         if (func_150A32B4((ids.bytes[i] * 0x34) + scenePointTable, arg0, arg1, arg2) != 0) {
             if (actions.bytes[i] != 0) {
-                object = func_151149AC(actions.bytes[i]);
+                object = placedObjectFindById(actions.bytes[i]);
                 *((u8 *) object + 0x73) = (*((u8 *) object + 0x73) & ~3) | 3;
             } else {
                 func_150A2864(ids.bytes[i], 1);
@@ -59,7 +59,7 @@ typedef struct GameDE458State {
     u8 timer;
 } GameDE458State;
 
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 void func_1510D874(s32, s32, s32, s32, s32);
 extern s32 frameTicks, D_80090204[];
 
@@ -111,7 +111,7 @@ void func_150DE458(void *arg0) {
     if ((state->flags & 0xFFFF7FFF) == 12) {
         cursor = (s32 (*)[2])D_80090204 + state->kind;
         for (i = 0; i < 2; i++) {
-            result = func_1510D0EC((*cursor)[i], &size, 3, 0);
+            result = textureResourceLoad((*cursor)[i], &size, 3, 0);
             func_1510D874((s32)state, result, size + result - 0x200, i * 2 + 4, i * 2 + 5);
         }
     }

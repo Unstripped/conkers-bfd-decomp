@@ -98,7 +98,7 @@ typedef struct GameE8710Packet {
 } GameE8710Packet;
 
 f32 randomUnitFloat(void);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 
 extern const f32 D_8009FE7C;
 extern const f32 D_8009FE80;
@@ -161,6 +161,6 @@ s32 func_150BB498(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field72 = 1;
     packet.field74 = 0xFF;
     packet.fieldC = temp_fv1;
-    func_15132A4C(&packet, 3, 0xFF, 0, (u8) (s32) arg14, 0);
+    effectSpawn(&packet, 3, 0xFF, 0, (u8) (s32) arg14, 0);
     return 1;
 }

@@ -979,7 +979,7 @@ typedef struct CharacterFlamethrowerTexture {
     u8 field9;
 } CharacterFlamethrowerTexture;
 
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
@@ -1011,7 +1011,7 @@ Gfx *func_15197148(u8 *actor, Gfx *gdl, s16 cameraIndex) {
     s32 previous;
 
     if (*(s8 *)(actor + 0x2C) >= 2) {
-        func_151D5D60(actor + 0x84, cameraIndex, (actor[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+        doubleBufferAcquire(actor + 0x84, cameraIndex, (actor[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
             camera = &cameras[cameraIndex].position;
             settings = *(CharacterFlamethrowerRibbonStyle **)(actor + 0x98);
@@ -1268,7 +1268,7 @@ void *func_15197C10(CharacterFlamethrowerBeam *beam, s16 cameraIndex) {
     Vec3f *eye;
     f32 scale;
 
-    func_151D5D60(beam->buffers, cameraIndex, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(beam->buffers, cameraIndex, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {
@@ -3231,7 +3231,7 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex)
             }
         }
     }
-    func_151D5D60((u8 *)actor + 0x84, cameraIndex, (actor->point_capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+    doubleBufferAcquire((u8 *)actor + 0x84, cameraIndex, (actor->point_capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
     if (vtx == NULL) {
         return gdl;
     }
@@ -3606,7 +3606,6 @@ typedef struct CharacterFlamethrowerVertex {
 } CharacterFlamethrowerVertex;
 
 void func_15145548(void *, void *, void *, void *, f32 *);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
 
 void *func_1519C56C(CharacterFlamethrowerRibbon *ribbon, s16 cameraIndex) {
     CharacterFlamethrowerVertex *output;
@@ -3621,7 +3620,7 @@ void *func_1519C56C(CharacterFlamethrowerRibbon *ribbon, s16 cameraIndex) {
     f32 lengthSquared;
     u8 fresh;
 
-    func_151D5D60((u8 *)ribbon + 0x100, cameraIndex, 0x40, (void **)&output, &fresh);
+    doubleBufferAcquire((u8 *)ribbon + 0x100, cameraIndex, 0x40, (void **)&output, &fresh);
     result = output;
     if (output != NULL) {
         if (fresh != 0) {

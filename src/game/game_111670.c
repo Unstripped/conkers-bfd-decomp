@@ -210,7 +210,6 @@ typedef struct GameE4928Vertex {
 s32 func_150A43E0(s32, s32, s32, void *);
 void func_150A44F0(s32, void *, s32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-void func_1510F800(s32);
 s32 func_151EF610(void);
 void func_1511490C(void *, void *);
 extern f32 D_800A1128;
@@ -447,7 +446,7 @@ typedef struct Game111670Effect {
 void func_100226F0(void *, s32);
 f32 func_150484A0(f32, f32);
 s32 func_151EF610(void);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 
 void func_150E5558(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
                    f32 arg4, f32 arg5, s32 arg6, s32 arg7) {
@@ -518,7 +517,7 @@ void func_150E5558(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     packet.field70 = 0;
     packet.field72 = 0x20;
     packet.field74 = 7;
-    func_15132A4C(&packet, 3, 0xFF, 0, 0xFF, 0);
+    effectSpawn(&packet, 3, 0xFF, 0, 0xFF, 0);
 }
 
 typedef struct Game111670Point {

@@ -595,7 +595,7 @@ typedef struct Game204660TrailVertex {
     u8 r, g, b, a;
 } Game204660TrailVertex;
 
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
@@ -628,7 +628,7 @@ Gfx *func_151D80C4(Game204660Trail *trail, Gfx *gdl, s16 arg2) {
     }
     points = trail->points;
     state = trail->state;
-    func_151D5D60((u8 *)trail + 0x84, arg2, (trail->capacity * 2 + 10) * sizeof(Game204660TrailVertex), (void **)&vtx, NULL);
+    doubleBufferAcquire((u8 *)trail + 0x84, arg2, (trail->capacity * 2 + 10) * sizeof(Game204660TrailVertex), (void **)&vtx, NULL);
     if (vtx == NULL) {
         return gdl;
     }

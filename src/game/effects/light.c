@@ -542,7 +542,7 @@ void *func_15161408(s32 light, u8 arg1, s32 arg2) {
     GameLightDescriptor descriptor;
     void *target;
 
-    target = func_151149AC(0xF9U);
+    target = placedObjectFindById(0xF9U);
     descriptor.flags = 0;
     descriptor.updateIndex = 3;
     descriptor.lifetime = 0x12C;
@@ -657,10 +657,10 @@ void func_15161798(void *effect) {
     func_151617E4(effect);
 }
 void func_151617C4(void *effect) {
-    func_15169804(effect);
+    effectNodeDestroyDefault(effect);
 }
 void func_151617E4(void *effect) {
-    func_15169824(effect);
+    effectNodeFree(effect);
 }
 extern void (*D_8008B208[])(void *);
 
@@ -1116,7 +1116,7 @@ void func_15162EF8(void *effect) {
     s8 message[12];
     u8 *target;
 
-    target = func_151149AC(*(u8 *)((u8 *)effect + 0x48));
+    target = placedObjectFindById(*(u8 *)((u8 *)effect + 0x48));
     if (target != 0) {
         *(s32 *)((u8 *)target + 0x7C) |= 1;
     }
@@ -1127,7 +1127,7 @@ void func_15162F50(void *effect) {
     s8 message[12];
     u8 *target;
 
-    target = func_151149AC(*(u8 *)((u8 *)effect + 0x48));
+    target = placedObjectFindById(*(u8 *)((u8 *)effect + 0x48));
     if (target != 0) {
         *(s32 *)((u8 *)target + 0x7C) &= ~1;
     }
@@ -1407,7 +1407,7 @@ s32 func_15163A60(u8 actorId, u8 arg1, s32 arg2) {
     s32 target;
     s32 position[3];
 
-    target = (s32)func_151149AC(actorId);
+    target = (s32)placedObjectFindById(actorId);
     if (target == 0) {
         return 0;
     }

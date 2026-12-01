@@ -180,13 +180,13 @@ void effectModelDestroy(Game1844C0Effect *effect) {
     effectReleaseViewBuffers(effect);
     displayListRelease(effect->payload.handle);
     func_1503F7B8(effect->actor);
-    func_15169804(effect);
+    effectNodeDestroyDefault(effect);
 }
 void effectModelDestroyFree(Game1844C0Effect *effect) {
     effectReleaseViewBuffers(effect);
     displayListRelease(effect->payload.handle);
     func_1503F7B8(effect->actor);
-    func_15169824(effect);
+    effectNodeFree(effect);
 }
 extern s32 (*D_8008AD90[])(u8 *);
 extern s32 (*D_8008ADA0[])(u8 *);
@@ -417,10 +417,10 @@ s32 func_15157AA8(Game1844C0Effect *effect) {
     }
     return 1;
 }
-void func_15169850(void *, u8, s32 *, u8 *, void *);
+void effectOwnerLinkMessage(void *, u8, s32 *, u8 *, void *);
 
 void func_15157D88(Game1844C0Effect *effect, void *target, u8 arg2) {
-    func_15169850(target, arg2, &effect->payload.owner, &effect->payload.generation, effect);
+    effectOwnerLinkMessage(target, arg2, &effect->payload.owner, &effect->payload.generation, effect);
 }
 s32 func_15157DC8(Game1844C0Effect *effect) {
     func_15157DEC((u8 *)effect, (u8 *)effect->ext.orient.rotation);

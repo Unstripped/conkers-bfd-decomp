@@ -90,7 +90,7 @@ typedef struct Game1136E0Camera {
 } Game1136E0Camera;
 
 void *func_10022EC0(void *, const void *, u32);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern Game1136E0Camera *cameras;
@@ -110,7 +110,7 @@ void *func_150E63A0(Game1136E0Strip *arg0, s16 arg1) {
     void *result;
     u8 fresh;
 
-    func_151D5D60(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {

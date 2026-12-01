@@ -38,7 +38,7 @@ typedef struct Game1FC830RibbonTarget {
     s32 active;
 } Game1FC830RibbonTarget;
 
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
@@ -73,7 +73,7 @@ Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
     if (*state != NULL && (*state)->active == 0) {
         return arg1;
     }
-    func_151D5D60(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+    doubleBufferAcquire(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
     flag = 1;
     arg1 = effectGfxSetEnvColor(arg1, 0xED, 0xD2, 0x85, 0xC8, &flag);
     arg1 = effectGfxSetGeometryMode(arg1, 0x200005, 0x1F0600);
@@ -139,14 +139,14 @@ Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151CF380 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1FC830/func_151CF380.s")
-void func_15169850(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
+void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_151CF844(void *effect, s32 arg1, u8 arg2) {
     void *actorRef;
 
     actorRef = *(void **)((u8 *)effect + 0x98);
     if (*(s32 *)actorRef != 0) {
-        func_15169850(arg1, (s32) arg2, (s32) actorRef, (s32) actorRef + 4, (s32) effect);
+        effectOwnerLinkMessage(arg1, (s32) arg2, (s32) actorRef, (s32) actorRef + 4, (s32) effect);
     }
 }
 
@@ -400,7 +400,7 @@ void func_151D1138(void *effect) {
 }
 
 void func_151D1328(s32 effect, s32 arg1, u8 arg2) {
-    func_15169850(arg1, (s32) arg2, effect + 0x28, effect + 0x2C, effect);
+    effectOwnerLinkMessage(arg1, (s32) arg2, effect + 0x28, effect + 0x2C, effect);
 }
 void func_151D13E0();
 

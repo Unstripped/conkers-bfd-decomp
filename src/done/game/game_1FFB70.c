@@ -67,7 +67,7 @@ typedef struct GameD2830State {
     s16 phase;
     s16 opacity;
 } GameD2830State;
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 extern u8 D_A48[];
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -79,7 +79,7 @@ void *func_151D2830(GameD2830Command *arg0, GameD2830State *arg1, s16 arg2) {
     { GameD2830Command *command = arg0++; command->word0 = 0xE7000000; command->word1 = 0; }
     { GameD2830Command *command = arg0++; command->word0 = 0xFC12D225; command->word1 = 0xFFA7FFFF; }
     { GameD2830Command *command = arg0++; command->word0 = 0xEF002C3F; command->word1 = 0x00504244; }
-    resource = func_1510D0EC((s32)D_A48, 0, 3, 0);
+    resource = textureResourceLoad((s32)D_A48, 0, 3, 0);
     { GameD2830Command *command = arg0++; command->word0 = 0xFD700000; command->word1 = resource; }
     { GameD2830Command *command = arg0++; command->word0 = 0xF5700000; command->word1 = 0x07018060; }
     { GameD2830Command *command = arg0++; command->word0 = 0xE6000000; command->word1 = 0; }

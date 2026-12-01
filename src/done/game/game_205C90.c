@@ -148,11 +148,11 @@ void func_151D8B24(Game205C90Node *node) {
 
 void func_151D8B88(Game205C90Node *node) {
     func_151D8B24(node);
-    func_15169804(node);
+    effectNodeDestroyDefault(node);
 }
 void func_151D8BB4(Game205C90Node *node) {
     func_151D8B24(node);
-    func_15169824(node);
+    effectNodeFree(node);
 }
 void func_151D8C00(void *, u8 *);
 void func_151D8BE0(s32 node) {

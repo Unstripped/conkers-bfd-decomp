@@ -57,7 +57,7 @@ typedef struct Game116D40Flash {
 f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_15130374(s32, u8, s32, u8, s32);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 s32 lightEffectCreate(void *, Vec3i *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_150E9890(void *arg0, void *arg1, f32 arg2, u8 arg3, s32 arg4) {
@@ -141,7 +141,7 @@ void func_150E9890(void *arg0, void *arg1, f32 arg2, u8 arg3, s32 arg4) {
         burst.scalar4C = (randomUnitFloat() * 99.0f + -206.0f) * 0.01f;
         burst.acceleration.x = randomUnitFloat() * 101.0f + -49.0f;
         burst.acceleration.z = randomUnitFloat() * 101.0f + -49.0f;
-        func_15132A4C(&burst, 3, 0xFF, 0, arg3, arg4);
+        effectSpawn(&burst, 3, 0xFF, 0, arg3, arg4);
     }
     flash.field0 = 3;
     flash.field1 = -1;

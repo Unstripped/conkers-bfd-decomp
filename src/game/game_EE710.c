@@ -69,7 +69,7 @@ typedef struct {
     s32 transform;
 } FootActor;
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 void func_1514C2F0(f32, f32, f32, f32, u8, s8, s16, u8, s32, f32, s32, u8);
 f32 randomUnitFloat(void);
 extern f32 D_800A01D0, D_800A01D4, D_800A01D8, D_800A01DC, D_800A01E0;
@@ -164,7 +164,7 @@ void func_150C1260(FootActor *arg0, u8 arg1) {
                     particle.field18 = randomUnitFloat() * 360.0f;
                     particle.field40 = 25.0f - (randomUnitFloat() * 50.0f);
                     particle.field44 = 25.0f - (randomUnitFloat() * 50.0f);
-                    temp_v0 = func_15132A4C(&particle, 3, 0xFF, 4, 0xFFU, 0);
+                    temp_v0 = effectSpawn(&particle, 3, 0xFF, 4, 0xFFU, 0);
                     if (temp_v0 != 0) {
                         *(f32 *)((u8 *)temp_v0 + 0x170) = (f32) arg0->height;
                     }

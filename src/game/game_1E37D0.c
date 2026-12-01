@@ -293,7 +293,7 @@ s32 func_151B65D4(D6ETrailActor *actor) {
 
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-void func_151D5D60(void **, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
 s32 func_15144B34(s32);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
@@ -324,7 +324,7 @@ Gfx *func_151B6928(Game1B6420Actor *arg0, Gfx *arg1, s16 arg2) {
     s32 nextAlpha;
 
     if (arg0->count >= 2) {
-        func_151D5D60(arg0->buffers, arg2, (arg0->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+        doubleBufferAcquire(arg0->buffers, arg2, (arg0->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
             records = arg0->records;
             camera = (Vec3f *)func_15144B34(arg2);
@@ -926,7 +926,7 @@ Gfx *func_151B7C38(Game1E37D0RingObject *arg0, Gfx *arg1, s16 arg2) {
         return arg1;
     }
     entries = arg0->entries;
-    func_151D5D60(arg0->buffers, arg2, (arg0->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+    doubleBufferAcquire(arg0->buffers, arg2, (arg0->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
     if (vtx == NULL) {
         return arg1;
     }

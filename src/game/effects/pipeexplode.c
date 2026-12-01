@@ -39,7 +39,7 @@ typedef struct {
     u8 pad76[6];
 } PipeExplodePacket;
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 f32 randomUnitFloat(void);
 extern f32 D_8009FB8C, D_8009FB90, D_8009FB94, D_8009FB98;
 
@@ -103,7 +103,7 @@ s32 func_150B2EB4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field72 = 1;
     packet.field74 = 0xFF;
     packet.fieldC = size;
-    func_15132A4C(&packet, 3, 0xFF, 0, arg14, 0);
+    effectSpawn(&packet, 3, 0xFF, 0, arg14, 0);
     return 1;
 }
 extern u8 D_8009F968[], D_8009F970[], D_8009F998[], D_8009F9A4[], D_8009F9CC[], D_8009F9D8[];
@@ -193,7 +193,7 @@ s32 func_150B3188(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field72 = 0x20;
     packet.field74 = 7;
     packet.fieldC = size;
-    result = func_15132A4C(&packet, 3, 0xFF, 4, arg14, 0);
+    result = effectSpawn(&packet, 3, 0xFF, 4, arg14, 0);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x170, &offset, 4);
     }

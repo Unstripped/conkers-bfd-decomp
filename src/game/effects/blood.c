@@ -320,10 +320,10 @@ s32 func_151346D0(s32 arg0, void *drip, s32 arg2) {
     return arg0;
 }
 void func_151346EC(void *effect) {
-    func_15169804(effect);
+    effectNodeDestroyDefault(effect);
 }
 void func_1513470C(void *effect) {
-    func_15169824(effect);
+    effectNodeFree(effect);
 }
 extern void (*D_80089AAC[])(void);
 
@@ -711,10 +711,10 @@ void func_15134E48(void *node) {
     }
 }
 void func_151352EC(void *effect) {
-    func_15169804(effect);
+    effectNodeDestroyDefault(effect);
 }
 void func_1513530C(void *effect) {
-    func_15169824(effect);
+    effectNodeFree(effect);
 }
 /* extern */
 extern void (*D_80089B70[])(struct102 *);
@@ -2098,7 +2098,7 @@ typedef struct {
 void func_1503F404(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void *coreNodeFind(void *, s32, s32);
 void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 extern BloodProfile D_800A4018;
 extern BloodProfile D_800A4028;
 extern BloodProfile D_800A4038;
@@ -2203,7 +2203,7 @@ void func_15138424(Blood1380B4State *actor, f32 *position, s32 profile, void *hi
             Blood38424Ids3 sounds = D_800A4124;
 
             burst.kind = sounds.value[i];
-            func_15132A4C(&burst, 3, 0xFF, 0, arg4, arg5);
+            effectSpawn(&burst, 3, 0xFF, 0, arg4, arg5);
         }
     } else if (&D_800A4028 == &fragmentEffectProfiles[profile]) {
         Blood38424Ids4 masks = D_800A4130;
@@ -2213,7 +2213,7 @@ void func_15138424(Blood1380B4State *actor, f32 *position, s32 profile, void *hi
         for (i = 0; i < 4; i++) {
             if (!(*(s32 *)((u8 *)actor + 0x94) & masks.value[i])) {
                 burst.kind = kinds.value[i];
-                func_15132A4C(&burst, 3, 0xFF, 0, arg4, arg5);
+                effectSpawn(&burst, 3, 0xFF, 0, arg4, arg5);
             }
         }
     } else if (&D_800A4038 == &fragmentEffectProfiles[profile]) {
@@ -2224,7 +2224,7 @@ void func_15138424(Blood1380B4State *actor, f32 *position, s32 profile, void *hi
         for (i = 0; i < 2; i++) {
             if (!(*(s32 *)((u8 *)actor + 0x94) & masks.value[i])) {
                 burst.kind = kinds.value[i];
-                func_15132A4C(&burst, 3, 0xFF, 0, arg4, arg5);
+                effectSpawn(&burst, 3, 0xFF, 0, arg4, arg5);
             }
         }
     }
@@ -2415,7 +2415,6 @@ typedef struct BloodParticlePacket {
 } BloodParticlePacket;
 
 void func_1503F404(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 
 extern u8 D_800A4160[];
 extern s32 D_800A4168[];
@@ -2478,7 +2477,7 @@ void func_15138E98(Blood1380B4State *actor, f32 *position, u8 arg2, void *hit, u
                 continue;
             }
             burst.field56 = D_800A4168[i];
-            result = func_15132A4C(&burst, 3, 0xFF, 1, arg4, arg5);
+            result = effectSpawn(&burst, 3, 0xFF, 1, arg4, arg5);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x170, tag, 1);
             }
@@ -2693,7 +2692,7 @@ void func_15139768(Blood1380B4State *actor, f32 *position, f32 scale, void *hit,
         for (i = 0, mask = 1; i < 4; i++, mask <<= 1) {
             if (D_800A41C4[index] & mask) {
                 burst.field56 = D_800A41C8[i];
-                result = func_15132A4C(&burst, 3, 0xFF, 1, arg4, arg5);
+                result = effectSpawn(&burst, 3, 0xFF, 1, arg4, arg5);
                 if (result != NULL) {
                     func_10022EC0((u8 *)result + 0x170, tag, 1);
                 }
@@ -2832,7 +2831,7 @@ void func_15139D74(Blood1380B4State *actor, f32 *position, void *hit, u8 arg3, s
                 continue;
             }
             burst.field56 = D_800A421C[i];
-            result = func_15132A4C(&burst, 3, 0xFF, 1, arg3, arg4);
+            result = effectSpawn(&burst, 3, 0xFF, 1, arg3, arg4);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x170, tag, 1);
             }
@@ -3159,7 +3158,7 @@ void func_1513A6E0(Blood1380B4State *actor, f32 *position, void *hit, u8 arg3, s
                 continue;
             }
             burst.field56 = D_800A4280[i];
-            result = func_15132A4C(&burst, 3, 0xFF, 1, arg3, arg4);
+            result = effectSpawn(&burst, 3, 0xFF, 1, arg3, arg4);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x170, tag, 1);
             }
@@ -3287,7 +3286,7 @@ void func_1513ABB8(Blood1380B4State *actor, f32 *position, u8 variant, void *hit
                 continue;
             }
             burst.field56 = D_800A42D4[variant][i];
-            result = func_15132A4C(&burst, 3, 0xFF, 1, arg4, arg5);
+            result = effectSpawn(&burst, 3, 0xFF, 1, arg4, arg5);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x170, tag, 1);
             }
@@ -3432,7 +3431,7 @@ void func_1513B0F8(Blood1380B4State *actor, f32 *position, void *hit, u8 arg3, s
             void *particle;
 
             spawn.field56 = D_800A4328[i];
-            particle = func_15132A4C(&spawn, 3, 0xFF, 1, arg3, arg4);
+            particle = effectSpawn(&spawn, 3, 0xFF, 1, arg3, arg4);
             if (particle != NULL) {
                 func_10022EC0((u8 *)particle + 0x170, &tag, 1);
             }

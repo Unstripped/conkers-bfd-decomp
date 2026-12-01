@@ -65,7 +65,7 @@ void func_150B0C58(void *arg0, u8 arg1, s32 arg2) {
     }
 }
 void func_150B0CE0(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
+    effectOwnerLinkMessage(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
 }
 void func_150B0A60(u8 *, u8 *, f32 *, f32 *, f32 *, s16 *);
 void sinCosScaled(f32, f32, f32 *, f32 *);

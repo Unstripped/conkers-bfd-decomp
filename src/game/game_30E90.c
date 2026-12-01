@@ -38,7 +38,7 @@ void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A7BC0(void *);
 void func_1511490C(void *, void *);
 void func_1510E7A4(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 void func_151150B0(s32);
 void func_15116058(void *);
 void func_15116110(void *);
@@ -106,7 +106,7 @@ void func_150045C4(s32 arg0) {
                 func_10023A10(*(void **)(object + 0x20), *(void **)(object + 0x24),
                              *(u16 *)(object + 0x16) * 0x10);
             }
-            func_1510F800(2);
+            collisionSelectSet(2);
             if ((object[0x6F] & 0x80) == 0x80 && (object[0x4F] & 0x60) != 0x20) {
                 D_800D37E0 = index;
                 func_150A44F0(1, &D_800D37E0, 1);

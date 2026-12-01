@@ -431,7 +431,7 @@ s32 func_1503DA9C(u8 *actor, s32 modelIndex, s32 arg2, s32 loadTextures) {
     }
     return result;
 }
-extern s32 func_1510D0EC(s32, s32 *, s32, s32);
+extern s32 textureResourceLoad(s32, s32 *, s32, s32);
 extern void func_1510D7AC(s32 arg0);
 
 /* Semantic role: model_load_descriptor_flat_textures.
@@ -458,7 +458,7 @@ s32 func_1503DC3C(s32 modelIndex) {
         table = &D_800C5338[modelIndex];
         entry = (Game6A3D0Entry *)*table;
         do {
-            ((Game6A3D0Entry *)*table)[i].value = func_1510D0EC(entry->key, 0, 0x3E, 1);
+            ((Game6A3D0Entry *)*table)[i].value = textureResourceLoad(entry->key, 0, 0x3E, 1);
             entry = &((Game6A3D0Entry *)*table)[i];
             if (entry->value == (s32)0x80000000) {
                 flags |= 0x10;

@@ -112,7 +112,7 @@ void func_1511F31C(u8 *arg0) {
 
     type = *(u16 *)(arg0 + 0x3E);
     if ((*(u16 *)(arg0 + 0x54) == 0x8005) && (currentLevel == 0x35)) {
-        object = func_151149AC(type);
+        object = placedObjectFindById(type);
         if (object != 0) {
             func_1511490C(transform, object);
             matrixTransformPoint(transform, -3.0f, 223.0f, 549.0f, &x, &y, &z);
@@ -283,12 +283,12 @@ void func_1511F788(void *arg0) {
     }
     *(s16 *)((u8 *)arg0 + 0x5C) = (s32)((*(f32 *)((u8 *)arg0 + 0x18) + (f32)*(s16 *)((u8 *)arg0 + 0x12)) - (f32)base);
 }
-/* Call context: func_151149AC: unique active project prototype */
+/* Call context: placedObjectFindById: unique active project prototype */
 
 void func_1511F92C(void *arg0) {
     u8 *temp_v0;
 
-    temp_v0 = func_151149AC(*(u8 *)((u8 *)arg0 + 0x3F));
+    temp_v0 = placedObjectFindById(*(u8 *)((u8 *)arg0 + 0x3F));
     if (temp_v0 != 0) {
         *(s16 *)((u8 *)arg0 + 0x10) = (s16) *(s16 *)((u8 *)temp_v0 + 0x10);
         *(s16 *)((u8 *)arg0 + 0x12) = (s16) *(s16 *)((u8 *)temp_v0 + 0x12);

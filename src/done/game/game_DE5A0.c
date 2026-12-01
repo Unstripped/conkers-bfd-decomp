@@ -224,7 +224,7 @@ void func_150B17DC(u8 *arg0) {
 }
 void func_150562FC(u8 *);
 void func_150597FC(u8 *);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 s32 func_1510F8D8(s32, s32, s32, s32 *);
 extern s32 D_8008CAE0;
 extern f32 D_8009F8CC;
@@ -305,7 +305,7 @@ void func_150B19E0(u8 *arg0) {
         particle.x = *(f32 *)(arg0 + 0x14) + sine * radius;
         particle.y = *(f32 *)(arg0 + 0x18);
         particle.z = *(f32 *)(arg0 + 0x1C) + cosine * radius;
-        func_1510F800(0);
+        collisionSelectSet(0);
         particle.surface = func_1510F8D8(particle.x, particle.y, particle.z, 0);
         angle = *(u16 *)((u8 *)&actors + 0x76) >> 8;
         speed = *(f32 *)((u8 *)&actors + 0x3C) * 64.0f;

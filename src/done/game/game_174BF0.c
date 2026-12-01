@@ -70,12 +70,12 @@ void func_1514795C(u8 *arg0);
 void func_151478F4(void *node) {
     func_151478D0(node);
     func_1514795C(node);
-    func_15169804(node);
+    effectNodeDestroyDefault(node);
 }
 void func_15147928(void *node) {
     func_151478D0(node);
     func_1514795C(node);
-    func_15169824(node);
+    effectNodeFree(node);
 }
 void func_100043B4(void *, s32);
 extern s32 maxPlayerIndex;

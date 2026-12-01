@@ -22,7 +22,7 @@ typedef struct Game10E510Payload1060 {
 } Game10E510Payload1060;
 
 void *func_10022EC0(void *, const void *, u32);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 s32 collisionLeafAt(s32, s32);
 extern u8 D_800A0FE0[];
 
@@ -37,11 +37,11 @@ s32 func_150E1060(u8 arg0, u8 arg1, s32 arg2) {
         return 0;
     }
     payload.index = arg0;
-    payload.object = func_151149AC(D_800A0FE0[arg0]);
+    payload.object = placedObjectFindById(D_800A0FE0[arg0]);
     if (payload.object == 0) {
         return 0;
     }
-    func_1510F800(0);
+    collisionSelectSet(0);
     payload.value = collisionLeafAt(payload.object->field_10, payload.object->field_14);
     payload.zero = 0.0f;
     result = (s32)effectTimedCreate(0x12C, -1, 0x1F, -1, 0, 0x1F, 0x10, arg1, arg2);

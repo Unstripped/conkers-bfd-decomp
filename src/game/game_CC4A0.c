@@ -195,7 +195,7 @@ void func_1509F47C(s32 firstSound, s32 lastSound, s32 volume, s32 objectIndex, s
                    s32 farDistance) {
     void *object;
 
-    object = func_151149AC(objectIndex);
+    object = placedObjectFindById(objectIndex);
     func_15114D24(object, func_1000F568(firstSound, ((lastSound - firstSound) + 1) & 0xFF),
                   volume, nearDistance, farDistance, 0);
 }

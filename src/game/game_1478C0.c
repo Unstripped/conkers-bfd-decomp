@@ -24,7 +24,7 @@ typedef struct {
 extern Game1478C0Sequence D_80089324[], D_80089444[];
 extern s32 currentLevel;
 s32 func_1511A410(s8 *, s32 *);
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 void func_1510D874(s32, s32, s32, s32, s32);
 
 typedef struct Game1478C0SeqObject {
@@ -99,7 +99,7 @@ void func_1511A494(void *arg0, void *arg1, void *arg2) {
     } else {
         flags = 0x3E;
     }
-    address = func_1510D0EC(source, &loadedOffset, flags, 0);
+    address = textureResourceLoad(source, &loadedOffset, flags, 0);
     if (upper != 0) {
         secondary = loadedOffset + address - 0x20;
     }

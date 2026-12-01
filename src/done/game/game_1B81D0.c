@@ -83,7 +83,7 @@ typedef struct Game1B81D0Splash {
 } Game1B81D0Splash;
 
 f32 randomUnitFloat(void);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 void func_151429E0(u8, u8 *, u8 *, u8 *);
 void func_1518CA80();
 extern f32 D_800A73D0;
@@ -165,7 +165,7 @@ s32 func_1518AD20(Game1B81D0Splash *arg0) {
             } else {
                 particle.field62 = 4;
             }
-            spawned = func_15132A4C(&particle, 3, 0xFF, 4, arg0->fieldC, arg0->field1);
+            spawned = effectSpawn(&particle, 3, 0xFF, 4, arg0->fieldC, arg0->field1);
             if (spawned != NULL) {
                 *(f32 *)((u8 *)spawned + 0x170) = *ground;
             }
@@ -298,7 +298,6 @@ typedef struct Game1B81D0Ground {
 } Game1B81D0Ground;
 
 s32 collisionFindGround(f32 *, u16, f32, void *);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 
 void func_1518B2A8(f32 *arg0, f32 arg1, f32 arg2, s32 arg3, u16 arg4, s32 arg5, u8 arg6) {
     Game1B81D0Particle particle;
@@ -361,7 +360,7 @@ void func_1518B2A8(f32 *arg0, f32 arg1, f32 arg2, s32 arg3, u16 arg4, s32 arg5, 
             particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
             if (collisionFindGround(&particle.field28, 0, -10000.0f, &ground) != 0) {
                 particle.field62 = 2;
-                spawned = func_15132A4C(&particle, 3, 0xFF, 4, arg6, 0);
+                spawned = effectSpawn(&particle, 3, 0xFF, 4, arg6, 0);
                 if (spawned != NULL) {
                     *(f32 *)((u8 *)spawned + 0x170) = ground.height;
                 }
@@ -383,7 +382,7 @@ void func_1518B2A8(f32 *arg0, f32 arg1, f32 arg2, s32 arg3, u16 arg4, s32 arg5, 
                     particle.field40 = 25.0f - randomUnitFloat() * 50.0f;
                     particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
                     particle.field62 = 3;
-                    spawned = func_15132A4C(&particle, 3, 0xFF, 4, arg6, 0);
+                    spawned = effectSpawn(&particle, 3, 0xFF, 4, arg6, 0);
                     if (spawned != NULL) {
                         *(f32 *)((u8 *)spawned + 0x170) = ground.height;
                     }

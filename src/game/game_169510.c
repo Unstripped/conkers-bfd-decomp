@@ -251,11 +251,11 @@ void *func_1513C804(s32 descriptor, s32 unused, u8 updateCallback, u8 expireCall
 }
 void func_1513C8D4(void *effect) {
     func_1513C92C(effect);
-    func_15169804(effect);
+    effectNodeDestroyDefault(effect);
 }
 void func_1513C900(void *effect) {
     func_1513C92C(effect);
-    func_15169824(effect);
+    effectNodeFree(effect);
 }
 void func_100043B4(void *, s32);
 
@@ -301,12 +301,12 @@ void func_1513CA48(u8 *effect) {
 void func_1513CA6C(void *effect) {
     func_1513CA48(effect);
     func_1513CAD4(effect);
-    func_15169804(effect);
+    effectNodeDestroyDefault(effect);
 }
 void func_1513CAA0(void *effect) {
     func_1513CA48(effect);
     func_1513CAD4(effect);
-    func_15169824(effect);
+    effectNodeFree(effect);
 }
 void func_1513CAD4(void *effect) {
     s32 i;
@@ -945,7 +945,7 @@ typedef struct Game169510ScaledVertex {
     u8 other[8];
 } Game169510ScaledVertex;
 
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 void func_150A8050(void *, f32, f32, f32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 
@@ -959,7 +959,7 @@ void *func_1513E83C(Game169510ScaledOwner *owner, s16 viewport) {
     {
         u8 fresh;
 
-        func_151D5D60(owner->buffers, viewport, 0x40, (void **)&vertices, &fresh);
+        doubleBufferAcquire(owner->buffers, viewport, 0x40, (void **)&vertices, &fresh);
         result = vertices;
         if (vertices != 0) {
             if (fresh != 0) {
@@ -1012,7 +1012,7 @@ void *func_1513EAD8(Game169510ScaledOwner *owner, u8 flip, s16 viewport) {
     f32 heightDelta, heightScale, directionZ, directionX;
     u8 fresh;
 
-    func_151D5D60(owner->buffers, viewport, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(owner->buffers, viewport, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != 0) {
         if (fresh != 0) {
@@ -1080,7 +1080,7 @@ void *func_1513EE14(Game169510ScaledOwner *owner, s16 viewport) {
     f32 points[4][3];
     u8 fresh;
 
-    func_151D5D60(owner->buffers, viewport, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(owner->buffers, viewport, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != 0) {
         if (fresh != 0) {
@@ -1148,7 +1148,7 @@ void *func_1513F114(Game169510ScaledOwner *owner, s16 arg1) {
     u8 *slot;
     void *template;
 
-    func_151D5D60((u8 *)owner + 0x100, arg1, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire((u8 *)owner + 0x100, arg1, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {
@@ -1387,7 +1387,6 @@ typedef struct Game169510Vertex {
     s16 x, y, z, flag;
     u8 other[8];
 } Game169510Vertex;
-void func_151D5D60(void *, s16, s32, void **, u8 *);
 void func_150A8050(void *, f32, f32, f32);
 
 void *func_15140190(Game169510RenderOwner *owner, s16 viewport) {
@@ -1400,7 +1399,7 @@ void *func_15140190(Game169510RenderOwner *owner, s16 viewport) {
     {
         u8 fresh;
 
-        func_151D5D60(owner->buffers, viewport, 0x40, (void **)&vertices, &fresh);
+        doubleBufferAcquire(owner->buffers, viewport, 0x40, (void **)&vertices, &fresh);
         result = vertices;
         if (vertices != 0) {
             if (fresh != 0) {
@@ -1457,7 +1456,7 @@ s32 func_15140410(s32 owner, s32 axisA, s32 axisB, s16 viewport) {
     {
         u8 fresh;
 
-        func_151D5D60((u8 *)owner + 0x100, viewport, 0x40, (void **)&vertices, &fresh);
+        doubleBufferAcquire((u8 *)owner + 0x100, viewport, 0x40, (void **)&vertices, &fresh);
         result = vertices;
         if (vertices != 0) {
             if (fresh != 0) {

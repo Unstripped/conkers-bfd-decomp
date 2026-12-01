@@ -124,7 +124,7 @@ void func_150C7C90(GameF4D20State7C90 *arg0) {
         current = index;
     }
     entry = (s32 *)&arg0->entries[current];
-    angle = -0x29D - ((GameF4D20Object7C90 *)func_151149AC(arg0->flags & 0xFF))->angle;
+    angle = -0x29D - ((GameF4D20Object7C90 *)placedObjectFindById(arg0->flags & 0xFF))->angle;
     if (arg0->flags & 0x8000) {
         angle = 0x344 - angle;
     }

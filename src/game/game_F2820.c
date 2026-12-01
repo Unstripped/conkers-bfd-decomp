@@ -58,10 +58,10 @@ void *func_150C5370(void *initialState, s32 ownerBlockSize) {
 }
 
 void func_150C5430(void *node) {
-    func_15169804(node);
+    effectNodeDestroyDefault(node);
 }
 void func_150C5450(void *node) {
-    func_15169824(node);
+    effectNodeFree(node);
 }
 
 extern void (*D_800887B8[])(void *);

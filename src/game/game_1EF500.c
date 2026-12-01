@@ -365,7 +365,7 @@ s8 func_151C2734(Game1C2734Owner *arg0) {
 }
 void *func_10022EC0(void *, const void *, u32);
 s32 func_15144B34(s32);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 
 typedef struct {
     u8 pad0[0x10];
@@ -406,7 +406,7 @@ void *func_151C2AD0(Game1C2AD0Strip *arg0, s16 arg1) {
     u8 fresh;
     Vec3f *camera;
 
-    func_151D5D60(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
     base = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {

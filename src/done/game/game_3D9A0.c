@@ -16,7 +16,7 @@ void func_150104F0(void) {
     Col *c = (Col *)&D_800D9950;
 
     c->unk[0] = c->unk[1] = c->unk[2] = 0;
-    *(f32 *)((u8 *)func_151149AC(0xF6) + 0x7C) = 2.0f;
+    *(f32 *)((u8 *)placedObjectFindById(0xF6) + 0x7C) = 2.0f;
     D_80088980 = 0;
 }
 

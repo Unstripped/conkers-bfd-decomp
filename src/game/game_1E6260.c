@@ -78,9 +78,9 @@ typedef struct T1DParams {
 
 void *func_10022EC0(void *, const void *, u32);
 f32 randomUnitFloat(void);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 s32 collisionLeafAt(s32, s32);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 s32 func_151407D0();
 void *lightNodeCreate(void *, s32, s32, u8, s32);
 extern T1DVec3 D_800AA4E0[];
@@ -125,7 +125,7 @@ void func_151B8DB0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     burst.acceleration.y = 0.0f;
     burst.acceleration.z = 0.0f;
     burst.scalar4C = 0.0f;
-    func_1510F800(0);
+    collisionSelectSet(0);
     burst.word5C = collisionLeafAt((s32)burst.position.x, (s32)burst.position.z);
     burst.flags = (burst.word5C ? 0x400 : 0) | 0x800 | 0x100;
     burst.byte58 = 0;
@@ -143,7 +143,7 @@ void func_151B8DB0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     burst.parentKind = 0;
     burst.value72 = 1;
     burst.value74 = 0xFF;
-    spawned = func_15132A4C(&burst, 3, 0xFF, 0x24, arg2, arg3);
+    spawned = effectSpawn(&burst, 3, 0xFF, 0x24, arg2, arg3);
     if (spawned != 0) {
         {
             T1DOsc *state = (T1DOsc *)(spawned + 0x170);

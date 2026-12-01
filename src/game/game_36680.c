@@ -523,7 +523,7 @@ void func_1500A7E8(s32 light, s32 effectId) {
     Game36680SixIndices indices = D_80082BF4;
     void *result;
 
-    attachment.object = (s32)func_151149AC(indices.bytes[effectId - 0x50]);
+    attachment.object = (s32)placedObjectFindById(indices.bytes[effectId - 0x50]);
     if (attachment.object != 0) {
         attachment.offset = -400.0f;
         attachment.scale = 4.0f;
@@ -975,7 +975,7 @@ typedef struct {
 } Game36680CreationChoice;
 
 void func_1500AD84(s32, s32, s32);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 void recordTableSort(s32, s32);
 extern u8 D_80038080;
 extern s32 recordSortAxis;
@@ -1005,7 +1005,7 @@ void func_1500BEC0(void) {
             choice++;
         }
         recordTable = func_10003C40(levelSettings->count * 14, 1, 2, 0);
-        func_1510F800(0);
+        collisionSelectSet(0);
         if (triangleAttributes != 0) {
             for (i = 0; i < lastSlotTriangleCount; i++) {
                 packed = triangleAttributes[i];

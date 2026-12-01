@@ -73,7 +73,7 @@ typedef struct Game176A00MotionInit {
 } Game176A00MotionInit;
 
 void *func_10022EC0(void *, const void *, u32);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 s32 collisionLeafAt(s32, s32);
 void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
 extern f32 D_800A5780;
@@ -90,7 +90,7 @@ void *func_15149550(Game176A00Emitter *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
     packet.position = arg0->position;
     if (arg2) {
         packet.mode |= 0x01000000;
-        func_1510F800(0);
+        collisionSelectSet(0);
         packet.region = collisionLeafAt(packet.position.x, packet.position.z);
     } else {
         packet.mode &= ~0x01000000;
@@ -289,7 +289,7 @@ s32 func_15149C58(void *arg0) {
     return 1;
 }
 void *func_10022EC0(void *, const void *, u32);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 extern f32 cameraAngleSine[];
 extern f32 cameraAngleCosine[];
 
@@ -315,7 +315,7 @@ void *func_15149D18(Game176A00QuadOwner *arg0, s16 arg1) {
     f32 offsetX;
     u8 fresh;
 
-    func_151D5D60(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != 0) {
         if (fresh != 0) {

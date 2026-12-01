@@ -139,7 +139,7 @@ Game215960Command *func_151E86E4(Game215960Command *dl, s32 xl, s32 yl, s32 xh, 
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151E89A0.s")
 s32 func_150859AC(s16, s16);
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 Game215960Command *func_151E86E4(Game215960Command *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s8 D_80087268;
 extern s8 playerActorCount;
@@ -163,7 +163,7 @@ Game215960Command *func_151E966C(Game215960Command *arg0, s32 arg1, s32 arg2, s8
 
     hidden = 0;
     if (arg3 != 0) {
-        texture = func_1510D0EC((s32)D_D14, NULL, 3, 0);
+        texture = textureResourceLoad((s32)D_D14, NULL, 3, 0);
         if (texture == (s32)0x80000000) {
             return arg0;
         }
@@ -211,7 +211,7 @@ Game215960Command *func_151E966C(Game215960Command *arg0, s32 arg1, s32 arg2, s8
         x += spacing;
     }
     if (hidden != 0) {
-        texture = func_1510D0EC((s32)(D_D16 + 1), NULL, 3, 0);
+        texture = textureResourceLoad((s32)(D_D16 + 1), NULL, 3, 0);
         if (texture == (s32)0x80000000) {
             return arg0;
         }
@@ -257,7 +257,6 @@ extern s8 D_800E0C00[];
 extern u8 actors[];
 extern char D_800ABAA0[], D_800ABAA4[];
 s32 func_150859AC(s16, s16);
-s32 func_1510D0EC(s32, s32 *, s32, s32);
 Game215960Command *func_151E86E4(Game215960Command *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 Game215960Command *func_151E9D18(Game215960Command *dl, s32 baseY, s32 update) {
@@ -290,7 +289,7 @@ Game215960Command *func_151E9D18(Game215960Command *dl, s32 baseY, s32 update) {
         leftS = 0x200;
         rightS = 0;
     }
-    texture = func_1510D0EC(resource, NULL, 3, 0);
+    texture = textureResourceLoad(resource, NULL, 3, 0);
     if (texture == (s32)0x80000000) {
         return dl;
     }
@@ -353,7 +352,6 @@ Game215960Command *func_151E9D18(Game215960Command *dl, s32 baseY, s32 update) {
 typedef struct GameEADFCPowers { s32 value[7]; } GameEADFCPowers;
 extern GameEADFCPowers D_8009009C;
 extern s32 D_80090074[];
-s32 func_1510D0EC(s32, s32 *, s32, s32);
 Game215960Command *func_151E86E4(Game215960Command *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 Game215960Command *func_151EADFC(Game215960Command *dl, s32 x, s32 y, s32 number) {
@@ -376,7 +374,7 @@ Game215960Command *func_151EADFC(Game215960Command *dl, s32 x, s32 y, s32 number
         digit = number / powers.value[i];
         number %= powers.value[i];
         if (digit > 0 || started != 0 || i == 0) {
-            texture = func_1510D0EC(D_80090074[digit], NULL, 3, 0);
+            texture = textureResourceLoad(D_80090074[digit], NULL, 3, 0);
             started = 1;
             if (texture != (s32)0x80000000) {
                 gDPLoadTextureBlockS(dl++, texture, G_IM_FMT_RGBA, G_IM_SIZ_32b, 32, 32, 0, G_TX_CLAMP, G_TX_CLAMP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
@@ -843,7 +841,7 @@ Game215960Command *func_151ED430(Game215960Command *dl, void *sprite, s32 x, s32
         y = top;
         for (row = 0; row < rows; row++) {
             if (!continued) {
-                address = func_1510D0EC(resource, &remaining, 3, 0);
+                address = textureResourceLoad(resource, &remaining, 3, 0);
             }
             if (address != (s32)0x80000000) {
                 gDPPipeSync(dl++);
@@ -1016,7 +1014,7 @@ Gfx *func_151EDBDC(Gfx *dl, Game1ED90CObject *object,
         }
         if (object->flags < 7) resource = (s32)D_507;
         else resource = (s32)D_508;
-        texture = func_1510D0EC(resource, 0, 3, 0);
+        texture = textureResourceLoad(resource, 0, 3, 0);
         if (texture == (s32)0x80000000) return original;
         { Gfx *command = dl++; command->words.w0 = 0xDB060018; command->words.w1 = texture; }
         { Gfx *command = dl++; command->words.w0 = 0xDB06001C; command->words.w1 = texture; }
@@ -1142,7 +1140,7 @@ Game215960Command *func_151EEBE8(Game215960Command *dl, s32 entry) {
 
     gDPPipeSync(dl++);
     gDPSetEnvColor(dl++, 0xFF, 0xFF, 0xFF, D_800E0A94);
-    texture = func_1510D0EC((s32)D_7FB, NULL, 3, 0);
+    texture = textureResourceLoad((s32)D_7FB, NULL, 3, 0);
     if (texture != (s32)0x80000000) {
         gDPLoadTextureBlockS(dl++, texture, G_IM_FMT_RGBA, G_IM_SIZ_16b, 48, 32, 0, G_TX_CLAMP, G_TX_MIRROR, 6, 5, G_TX_NOLOD, G_TX_NOLOD);
         gDPSetOtherMode(dl++, 0x2C3F, 0x504244);
@@ -1150,7 +1148,7 @@ Game215960Command *func_151EEBE8(Game215960Command *dl, s32 entry) {
         dl = func_151E86E4(dl, 0x250, 0x100, 0x310, 0x200, 0, 0x5E0, 0, -0x400, 0x400);
     }
     gDPPipeSync(dl++);
-    texture = func_1510D0EC((s32)D_887, NULL, 3, 0);
+    texture = textureResourceLoad((s32)D_887, NULL, 3, 0);
     if (texture != (s32)0x80000000) {
         gDPLoadTextureBlockS(dl++, texture, G_IM_FMT_RGBA, G_IM_SIZ_32b, 32, 32, 0, G_TX_CLAMP, G_TX_CLAMP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
         dl = func_151E86E4(dl, 0x250, 0xBC, 0x290, 0xFC, 0, 0, 0, 0x400, 0x400);

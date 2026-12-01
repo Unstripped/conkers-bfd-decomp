@@ -47,7 +47,7 @@ typedef struct Game1EBD00Settings {
 } Game1EBD00Settings;
 
 void *func_10022EC0(void *, const void *, u32);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 s32 effectModelSpawn(s32, s32, f32, s32, s32, s32, s32, s32);
 s32 func_151BEEE0(f32, f32 *, s32, u8, s32, s32, s32, s32, s32);
 s32 collisionLeafAt(s32, s32);
@@ -68,7 +68,7 @@ s32 func_151BE850(Vec3f *arg0, f32 arg1, u8 arg2, u8 arg3, u8 arg4) {
     f32 scale;
     u8 shade;
 
-    func_1510F800(0);
+    collisionSelectSet(0);
     surface = collisionLeafAt(arg0->x, arg0->z);
     if (arg4 >= 3) {
         return 0;

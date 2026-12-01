@@ -8,7 +8,7 @@
 
 void *func_10022EC0(void *, const void *, u32);
 f32 func_15144598(void *);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 void *collisionLeafAt(s32, s32);
 extern f32 D_800A8F50;
 extern f32 D_800A8F54;
@@ -68,7 +68,7 @@ void *func_151A8B20(void *arg0, s16 arg1, s32 arg2, u8 arg3, s32 arg4) {
                 x = payload->x;
                 z = payload->z;
             }
-            func_1510F800(0);
+            collisionSelectSet(0);
             payload->node = collisionLeafAt((s32)x, (s32)z);
         } else {
             payload->node = 0;

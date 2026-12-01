@@ -116,15 +116,15 @@ void *func_1515BE50(void **arg0, s32 arg1, u8 arg2, s32 arg3) {
     return result;
 }
 /* Call context: actorRemoveEffectsByObject: unique active project prototype */
-/* Call context: func_15169804: unique active project prototype */
+/* Call context: effectNodeDestroyDefault: unique active project prototype */
 
 void func_1515BF50(void *arg0) {
     actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0x18));
-    func_15169804(arg0);
+    effectNodeDestroyDefault(arg0);
 }
 void func_1515BF7C(void *arg0) {
     actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0x18));
-    func_15169824(arg0);
+    effectNodeFree(arg0);
 }
 extern f32 frameDeltaInverse;
 extern s32 frameTicks;
@@ -160,10 +160,10 @@ void func_1515BFA8(u8 *arg0) {
         effectNodeDestroy(arg0);
     }
 }
-void func_15169850(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
+void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_1515C0B8(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, (s32) arg2, arg0 + 0x18, arg0 + 0x1C, arg0);
+    effectOwnerLinkMessage(arg1, (s32) arg2, arg0 + 0x18, arg0 + 0x1C, arg0);
 }
 s32 func_1515C0F8(Game1890A0State *arg0, u8 **arg1) {
     Game1890A0Node *sp1C;

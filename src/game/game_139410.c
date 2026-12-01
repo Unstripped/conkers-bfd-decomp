@@ -39,7 +39,7 @@ extern s32 D_800B0E04;
 extern s32 D_800917B8;
 
 extern u32 D_800B0E58[];
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 
 #define D2E2Op(p) (*(s8 *)(s32)(p))
 #define D2E2W1(p) (*(u32 *)((s32)(p) + 4))
@@ -56,7 +56,7 @@ s32 func_1510BF60(s32 arg0, s32 texture, Game139410Vertex **out, s32 skip) {
     s32 n;
     s32 count;
 
-    func_1510D0EC(texture, &size, 3, 0);
+    textureResourceLoad(texture, &size, 3, 0);
     *out = NULL;
     state = 0;
     maxIndex = 0;

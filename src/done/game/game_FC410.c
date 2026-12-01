@@ -24,7 +24,7 @@ void func_150CEF60(s32 arg0) {
     s16 screen_x;
     f32 trig;
 
-    source = func_151149AC(4);
+    source = placedObjectFindById(4);
     temp_fa0 = *(f32 *)((u8 *)source + 8) * D_800A0830;
     trig = func_150AD78C(temp_fa0);
     temp_fv0 = func_150AD780(temp_fa0);

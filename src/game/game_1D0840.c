@@ -351,7 +351,7 @@ s32 func_151A37C0(Game1D0840TimedObject *object) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_151A37C0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1D0840/func_151A37C0.s")
 #pragma intrinsic(sqrtf)
-void func_151D5D60(void **, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
@@ -381,7 +381,7 @@ Gfx *func_151A3BE4(Game1D0840TimedObject *object, Gfx *arg1, s16 viewIndex) {
     u8 flag;
 
     if (object->count >= 2) {
-        func_151D5D60(object->slots84, viewIndex, (object->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+        doubleBufferAcquire(object->slots84, viewIndex, (object->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
             camera = (Vec3f *)&cameras[viewIndex].x_position;
             state = object->state;

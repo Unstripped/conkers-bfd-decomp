@@ -231,7 +231,7 @@ void func_15117DA4(u8 *arg0, f32 arg1, f32 arg2, f32 arg3,
     f32 x;
 
     if (*(u16 *)(arg0 + 0x54) == 0x8006 && currentLevel == 0x35) {
-        arg0 = func_151149AC(0xFD);
+        arg0 = placedObjectFindById(0xFD);
         func_1511F31C(arg0);
         arg2 = D_800A2FF4;
         arg1 = 0.0f;

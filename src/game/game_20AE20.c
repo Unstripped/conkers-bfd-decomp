@@ -1660,7 +1660,7 @@ void func_151E7DC0(void) {
         } else {
             id = D_8008FFB0[index * 6];
         }
-        resource = func_151149AC(id);
+        resource = placedObjectFindById(id);
         if (resource != 0) {
             *(s32 *)((u8 *)resource + 0x80) = 2;
         }

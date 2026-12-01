@@ -202,7 +202,7 @@ typedef struct GameFFBA0BeamVertex {
 
 void func_150AD8B0(f32 *, f32 *, f32 *);
 s32 func_15144B34(s32);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 
 typedef struct GameFFBA0Beam {
     u8 pad0[0x2C];
@@ -229,7 +229,7 @@ void *func_150D2D6C(GameFFBA0Beam *arg0, s16 arg1) {
     f32 *texture;
     u8 fresh;
 
-    func_151D5D60(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {

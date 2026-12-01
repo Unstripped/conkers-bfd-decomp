@@ -115,7 +115,7 @@ typedef struct Game174FA4Surface {
 } Game174FA4Surface;
 
 s32 func_150A3A70(s32, s32);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 extern Game174FA4Surface groundHits[];
 extern s32 D_800DDF14;
 
@@ -136,7 +136,7 @@ void func_15174FA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
 
     initialX = arg2;
     initialHeight = arg3;
-    if (arg7 == 0) func_1510F800(0);
+    if (arg7 == 0) collisionSelectSet(0);
     index = 0;
     if (arg0 > 0) {
         do {

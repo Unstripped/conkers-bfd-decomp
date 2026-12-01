@@ -89,7 +89,7 @@ void func_151ACB60(Game1D9F10Owner *record) {
     }
 }
 void func_151ACB94(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, arg2, arg0 + 0x1C, arg0 + 0x20, arg0);
+    effectOwnerLinkMessage(arg1, arg2, arg0 + 0x1C, arg0 + 0x20, arg0);
 }
 typedef struct Game1D9F10LinePoint {
     f32 x, y, z;

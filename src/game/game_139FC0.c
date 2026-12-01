@@ -7,7 +7,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_1510CE60
- * - func_1510D0EC
+ * - textureResourceLoad
  * - func_1510D404
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -93,7 +93,7 @@ Game139FC0Command *func_1510CDB8(Game139FC0Command *arg0, s32 arg1, s32 arg2, s3
     return arg0;
 }
 void *func_10003C40(s32, s32, s32, s32);
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_139FC0/func_1510CE60.s")
 void func_10004074(s32);
@@ -109,7 +109,7 @@ extern s8 D_800BC448[];
 extern s32 D_800D9F58, D_800D9F5C, D_8003809C;
 extern u8 D_800DBDBA;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_139FC0/func_1510D0EC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/game_139FC0/textureResourceLoad.s")
 extern u8 D_1A37E0;
 extern u8 D_80091D20;
 

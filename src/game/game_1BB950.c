@@ -18,11 +18,11 @@ void func_1518E4A0(void *arg0) {
 }
 void func_1518E4CC(void *arg0) {
     func_1518E4A0(arg0);
-    func_15169804(arg0);
+    effectNodeDestroyDefault(arg0);
 }
 void func_1518E4F8(void *arg0) {
     func_1518E4A0(arg0);
-    func_15169824(arg0);
+    effectNodeFree(arg0);
 }
 
 void func_1518E524(s8 *arg0, u8 *arg1, s8 *arg2, s8 *arg3, s8 *arg4, u8 *arg5, s16 *arg6) {
@@ -98,9 +98,9 @@ s32 func_1518E6D4(Game1BB950State *arg0) {
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 /* Call context: func_10022EC0: verified SDK alias memcpy=0x10022EC0 in config/game/us-sdk.ld; prototype and unsigned size_t in lib/ultralib/include/compiler/ido/memory.h */
-/* Call context: func_151D5D60: unique active project prototype */
+/* Call context: doubleBufferAcquire: unique active project prototype */
 void *func_10022EC0(void *, const void *, u32);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 
 extern f32 D_800A7B60;
 extern f32 D_800A7B64;
@@ -136,7 +136,7 @@ void *func_1518E73C(void *arg0, s16 arg1) {
     void *temp_a1;
     void *temp_v0;
 
-    func_151D5D60((u8 *)arg0 + 0x100, arg1, 0x40, &sp74, &sp3F);
+    doubleBufferAcquire((u8 *)arg0 + 0x100, arg1, 0x40, &sp74, &sp3F);
     sp70 = sp74;
     if (sp74 != 0) {
         if (sp3F != 0) {

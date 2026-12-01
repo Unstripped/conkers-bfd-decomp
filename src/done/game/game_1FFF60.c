@@ -151,7 +151,7 @@ void func_151D2DCC(void *effect) {
     if (obj->state != 0) {
         effectNodeDestroy((void *)obj->state);
     }
-    func_15169804(obj);
+    effectNodeDestroyDefault(obj);
 }
 
 void func_151D2E14(void *effect) {
@@ -161,7 +161,7 @@ void func_151D2E14(void *effect) {
     if (obj->state != 0) {
         effectNodeDestroyFree((void *)obj->state);
     }
-    func_15169824(obj);
+    effectNodeFree(obj);
 }
 void func_151D2E5C(void *effect, void *payload, u8 code) {
     s32 temp_v0;
@@ -281,11 +281,11 @@ void func_151D3130(Game1FFF60Attachment *arg0);
 
 void func_151D31F4(Game1FFF60Attachment *attachment) {
     func_151D3130(attachment);
-    func_15169804(attachment);
+    effectNodeDestroyDefault(attachment);
 }
 void func_151D3220(Game1FFF60Attachment *attachment) {
     func_151D3130(attachment);
-    func_15169824(attachment);
+    effectNodeFree(attachment);
 }
 extern void (*D_8008FC64[])(void *, void *, u8);
 void func_151D33FC(void *, void *);

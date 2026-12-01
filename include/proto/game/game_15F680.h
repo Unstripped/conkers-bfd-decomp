@@ -22,8 +22,8 @@ void func_1513259C(void *);
 #ifndef PROTO_SKIP_func_151325C8
 void func_151325C8(void *);
 #endif
-#ifndef PROTO_SKIP_func_15132A4C
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+#ifndef PROTO_SKIP_effectSpawn
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15132A88
 void func_15132A88(struct Game15F680TransformState *);

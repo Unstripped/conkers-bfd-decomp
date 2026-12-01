@@ -46,7 +46,7 @@ typedef struct {
 } Game1B6DB0Effect;
 
 void *func_10022EC0(void *, const void *, u32);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 s32 collisionLeafAt(s32, s32);
 
 void func_15189900(void *arg0, u8 arg1) {
@@ -57,7 +57,7 @@ void func_15189900(void *arg0, u8 arg1) {
     effect = func_15167A68(0x1A, 1, 0x78, 1, 0xFF, 1);
     if (effect != 0) {
         func_10022EC0((u8 *)effect + 0x10, arg0, 0x50);
-        func_1510F800(0);
+        collisionSelectSet(0);
         effect->field6C = (s16 *)collisionLeafAt(
             (s32)(effect->field18 + (effect->field24 * 0.5f)),
             (s32)(effect->field20 + (effect->field2C * 0.5f)));

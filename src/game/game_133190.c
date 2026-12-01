@@ -423,7 +423,7 @@ void func_15106610(Game133190Object *object) {
 }
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 s32 func_15144B34(s32);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
@@ -447,7 +447,7 @@ Gfx *func_151067B8(Gfx *gdl, Game133190Object *object, s16 view) {
     s32 i;
     Vec3f previous;
 
-    func_151D5D60(object->cleared, view, object->vertexBytes, (void **)&vtx, NULL);
+    doubleBufferAcquire(object->cleared, view, object->vertexBytes, (void **)&vtx, NULL);
     if (vtx == NULL) {
         return gdl;
     }
@@ -578,11 +578,11 @@ void func_15106E78(Game133190Object *object) {
 }
 void func_15106EF8(Game133190Object *object) {
     func_15106E78(object);
-    func_15169804(object);
+    effectNodeDestroyDefault(object);
 }
 void func_15106F24(Game133190Object *object) {
     func_15106E78(object);
-    func_15169824(object);
+    effectNodeFree(object);
 }
 extern void (*D_80088C28[])(void *, s32, u8, s32);
 
@@ -820,13 +820,13 @@ Game133190Object *func_15107700(struct127 *actor, s16 first, s16 second, s16 lif
     return result;
 }
 
-void func_15169850(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
+void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_151078E4(Game133190Object *object, s32 arg1, u8 arg2) {
     s32 temp_a2;
 
     temp_a2 = (s32)object->holder;
-    func_15169850(arg1, (s32) arg2, temp_a2, temp_a2 + 4, (s32) object);
+    effectOwnerLinkMessage(arg1, (s32) arg2, temp_a2, temp_a2 + 4, (s32) object);
 }
 
 s32 func_15107924(Game133190Object *object, s8 *changed) {
@@ -1003,5 +1003,5 @@ void func_15107F98(Game133190Object *object, s32 arg1, u8 arg2) {
     s32 temp_a2;
 
     temp_a2 = (s32)object->holder;
-    func_15169850(arg1, (s32) arg2, temp_a2, temp_a2 + 4, (s32) object);
+    effectOwnerLinkMessage(arg1, (s32) arg2, temp_a2, temp_a2 + 4, (s32) object);
 }

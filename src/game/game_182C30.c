@@ -197,7 +197,7 @@ void func_15155EF8(void *arg0) {
     if (*(void **)((u8 *)temp_a1 + 0x14) != 0) {
         func_1515F10C(*(void **)((u8 *)temp_a1 + 0x14));
     }
-    func_15169804(temp_a1);
+    effectNodeDestroyDefault(temp_a1);
     displayListRelease(0xA6);
 }
 /* Call context: func_15155FD4: unique active project prototype */

@@ -90,7 +90,7 @@ void func_150C851C(s32 arg0) {
         }
     }
 }
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 extern s32 *D_80088810[2];
 
 typedef struct GameF5800Command {
@@ -118,7 +118,7 @@ GameF5800Command *func_150C8600(GameF5800Command *arg0) {
         if (*((u8 *)D_800BE4E0 + record_offset) >= 2) {
             *((u8 *)D_800BE4E0 + record_offset) = 0;
         }
-        result = func_1510D0EC(tables.entries[*((u8 *)D_800BE4E0 + record_offset)][variant], workspace, 3, 0);
+        result = textureResourceLoad(tables.entries[*((u8 *)D_800BE4E0 + record_offset)][variant], workspace, 3, 0);
         { GameF5800Command *command = arg0++; command->w0 = (command_offset & 0xFFFF) | 0xDB060000; command->w1 = result; }
     }
     return arg0;

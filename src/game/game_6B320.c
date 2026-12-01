@@ -414,7 +414,7 @@ void func_1503EB78(Game6B320Particle *particle, f32 arg1, f32 arg2, s32 arg3) {
     }
     particle->gravity = D_80098924;
 }
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 s32 func_1510F8D8(s32, s32, s32, s32 *);
 extern f32 D_80098928;
 extern f32 D_8009892C;
@@ -427,7 +427,7 @@ void func_1503ECA0(s32 actorIndex) {
     s32 index;
     s32 count;
 
-    func_1510F800(0);
+    collisionSelectSet(0);
     slot = &actorDebrisSlots[actorIndex];
     count = D_80098914[slot->type];
     for (index = 0; index < count; index++) {

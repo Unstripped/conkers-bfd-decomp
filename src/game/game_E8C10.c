@@ -60,7 +60,7 @@ typedef struct GameE8C10Particle {
 } GameE8C10Particle;
 
 f32 randomUnitFloat(void);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 extern f32 D_8009FE94;
 extern f32 D_8009FE98;
 extern f32 D_8009FE9C;
@@ -154,7 +154,7 @@ s32 func_150BB760(u8 *arg0) {
             particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
             particle.field54 = (randomU32() & 0x1F) + 0x3C;
             particle.field4 = randomUnitFloat() * D_8009FEA4 + 0.25f;
-            func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 0);
+            effectSpawn(&particle, 3, 0xFF, 0, 0xFF, 0);
         }
     }
 }
@@ -247,7 +247,7 @@ s32 func_150BC488(u8 *arg0) {
             particle.field40 = 25.0f - randomUnitFloat() * 50.0f;
             particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
             particle.field54 = (randomU32() & 0x3F) + 0x64;
-            if (func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 0) == NULL) {
+            if (effectSpawn(&particle, 3, 0xFF, 0, 0xFF, 0) == NULL) {
                 ok = 0;
             }
             count--;
@@ -339,7 +339,7 @@ s32 func_150BC488(u8 *arg0) {
                 particle.field3C = horizontal * headingSine;
                 particle.field40 = 30.0f - randomUnitFloat() * 60.0f;
                 particle.field44 = 30.0f - randomUnitFloat() * 60.0f;
-                func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 0);
+                effectSpawn(&particle, 3, 0xFF, 0, 0xFF, 0);
             }
         }
     }
@@ -431,7 +431,7 @@ s32 func_150BCBBC(u8 *arg0) {
             particle.field3C = velocityZ;
             particle.field40 = 25.0f - randomUnitFloat() * 50.0f;
             particle.field44 = 25.0f - randomUnitFloat() * 50.0f;
-            if (func_15132A4C(&particle, 3, 0xFF, 0, 0xFF, 0) == NULL) {
+            if (effectSpawn(&particle, 3, 0xFF, 0, 0xFF, 0) == NULL) {
                 ok = 0;
             }
             count--;

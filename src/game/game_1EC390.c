@@ -58,7 +58,7 @@ typedef struct Game1EC390Spawn {
     s16 maximum;
 } Game1EC390Spawn;
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 extern Game1EC390Selector D_8008FBC0;
 extern f32 D_800AA8E4;
 extern s32 currentLevel;
@@ -125,7 +125,7 @@ void *func_151BEEE0(f32 arg0, Game1EC390Position *arg1, s32 arg2,
     spawn.zero70 = 0;
     spawn.one72 = 1;
     spawn.maximum = 0xFF;
-    object = func_15132A4C(&spawn, arg2, arg3, 0, (u8)arg7, arg8);
+    object = effectSpawn(&spawn, arg2, arg3, 0, (u8)arg7, arg8);
     if (object != 0) {
         offset = 0;
         transform = object + 0x90;

@@ -81,7 +81,7 @@ extern u8 D_800CBDD3;
 extern f32 D_800CBDF4;
 extern f32 D_800CBDF8;
 extern u8 D_800DBE62;
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 void func_15044660(Game71820Global *, f32, f32, f32);
 s32 func_150AB1F0(f32, f32, f32, Game71820Global *, s32);
 void func_150AC3E4(f32, f32, f32, Game71820Global *, s32);
@@ -100,7 +100,7 @@ s32 func_15044380(f32 x, f32 y, f32 z, Game71820Global *actor, s32 arg4, s32 arg
     saved_mode = D_800CBDD3;
     for (active = &D_80089123, index = 3; index >= 0; index--, active--) {
         if (*active == 1 && (index != 3 || !(actor->flagsF8 & 0x200))) {
-            func_1510F800(index);
+            collisionSelectSet(index);
             if (D_800DBE62 == 0) continue;
             total += func_150AB1F0(x, y, z, actor, arg4);
         }
@@ -110,7 +110,7 @@ s32 func_15044380(f32 x, f32 y, f32 z, Game71820Global *actor, s32 arg4, s32 arg
     if (arg5 != 0) {
         do {
             if (*active == 1) {
-                func_1510F800(index);
+                collisionSelectSet(index);
                 if (D_800DBE62 != 0) {
                     func_150AC3E4(x, y, z, actor, 0);
                 }
@@ -119,7 +119,7 @@ s32 func_15044380(f32 x, f32 y, f32 z, Game71820Global *actor, s32 arg4, s32 arg
             active++;
         } while (index != 3);
     }
-    func_1510F800(0);
+    collisionSelectSet(0);
     D_800CBDD3 = saved_mode;
     return total;
 }
@@ -397,7 +397,6 @@ typedef struct Game71820Candidate {
 } Game71820Candidate;
 
 s32 func_150A3A70(s32, s32);
-void func_1510F800(s32);
 extern f32 D_80098D40;
 extern f32 D_80098D44;
 extern f32 D_80098D48;
@@ -423,7 +422,7 @@ s32 func_15044ED0(Vec3f *position, f32 limitY, Game71820Hit *hit) {
     }
     hit->height = D_80098D40;
     best = -1;
-    func_1510F800(0);
+    collisionSelectSet(0);
     count = func_150A3A70((s32)position->x, (s32)position->z);
     scan_index = 0;
     if (count > 0) {
@@ -487,7 +486,7 @@ s32 func_150450CC(Vec3f *position, f32 limitY, Game71820Hit *hit) {
     }
     hit->height = D_80098D44;
     best = -1;
-    func_1510F800(0);
+    collisionSelectSet(0);
     D_800DBE68 = position->x;
     D_800DBE6C = position->y;
     D_800DBE70 = position->z;
@@ -573,7 +572,7 @@ s32 func_15045384(Vec3f *position, f32 limitY, Game71820Hit *hit) {
     }
     hit->height = D_80098D48;
     best = -1;
-    func_1510F800(3);
+    collisionSelectSet(3);
     count = func_150A4FA0((s32)position->x, (s32)position->z);
     scan_index = 0;
     if (count > 0) {
@@ -635,7 +634,7 @@ s32 func_1504554C(Vec3f *position, f32 limitY, Game71820Hit *hit) {
     }
     hit->height = D_80098D4C;
     best = -1;
-    func_1510F800(3);
+    collisionSelectSet(3);
     count = func_150A4FA0((s32)position->x, (s32)position->z);
     scan_index = 0;
     if (count > 0) {
@@ -686,10 +685,9 @@ s32 func_1504554C(Vec3f *position, f32 limitY, Game71820Hit *hit) {
     return 0;
 }
 s32 func_150A6500(s16, s16, s32, u16);
-void func_1510F800(s32);
 
 void func_15045714(Vec3f *position, u16 arg1, s32 *arg2, s32 arg3) {
-    func_1510F800(2);
+    collisionSelectSet(2);
     *arg2 = func_150A6500((s16)(s32)position->x, (s16)(s32)position->z, arg3, arg1);
 }
 s32 func_15045F8C(Vec3f *, f32, void *, Game71820Hit *); /* extern */

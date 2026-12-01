@@ -44,8 +44,8 @@ void func_15114348(s32, f32 *, f32 *, f32 *);
 #ifndef PROTO_SKIP_func_1511473C
 void func_1511473C(struct Game13F9D0MovingActor *, s32);
 #endif
-#ifndef PROTO_SKIP_func_151149AC
-void *func_151149AC(u8);
+#ifndef PROTO_SKIP_placedObjectFindById
+void *placedObjectFindById(u8);
 #endif
 #ifndef PROTO_SKIP_func_15114B94
 void func_15114B94(u32);

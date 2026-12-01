@@ -25,7 +25,7 @@ typedef struct {
 } Game1B6010Spawn;
 
 void *func_10022EC0(void *, const void *, u32);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 
 void *func_151B6010(Vec3f *arg0, Vec3f *arg1,
                    f32 arg2, Vec3f *arg3, Vec3f *arg4,
@@ -93,7 +93,7 @@ void *func_151B6010(Vec3f *arg0, Vec3f *arg1,
     spawn.field70 = 0;
     spawn.step = step;
     spawn.rate = 0xFF / step;
-    result = func_15132A4C(&spawn, 3, 0xFF, 8, arg12, arg13);
+    result = effectSpawn(&spawn, 3, 0xFF, 8, arg12, arg13);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x170, extra, sizeof(extra));
     }

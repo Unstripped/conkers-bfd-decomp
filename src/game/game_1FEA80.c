@@ -272,7 +272,7 @@ typedef struct Game1FEA80RibbonState {
 } Game1FEA80RibbonState;
 
 void *func_10022EC0(void *, const void *, u32);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
@@ -304,7 +304,7 @@ Gfx *func_151D1C98(u8 *arg0, Gfx *arg1, s16 arg2) {
     }
     state = *(Game1FEA80RibbonState **)(arg0 + 0x98);
     points = *(Game1FEA80RibbonPoint **)(arg0 + 0x94);
-    func_151D5D60(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Game1FEA80RibbonVertex), (void **)&vtx, NULL);
+    doubleBufferAcquire(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Game1FEA80RibbonVertex), (void **)&vtx, NULL);
     if (vtx == NULL) {
         return arg1;
     }

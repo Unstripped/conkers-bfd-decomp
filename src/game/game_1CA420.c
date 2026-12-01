@@ -480,7 +480,7 @@ Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
 Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
 Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 extern u8 D_80090CD4[];
 extern s32 textureLutMode;
 extern f32 cameraAngleSine[];
@@ -506,7 +506,7 @@ Gfx *func_1519D9F4(Game1CA420Trail *arg0, Gfx *arg1, s16 arg2) {
     s32 cursor;
 
     if (arg0->count >= 2) {
-        func_151D5D60((u8 *)arg0 + 0x84, arg2, (arg0->capacity * 2 + 10) * sizeof(Game1CA420Vertex), (void **)&vtx, NULL);
+        doubleBufferAcquire((u8 *)arg0 + 0x84, arg2, (arg0->capacity * 2 + 10) * sizeof(Game1CA420Vertex), (void **)&vtx, NULL);
         if (vtx != NULL) {
             data = arg0->data;
             particles = arg0->particles;

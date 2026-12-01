@@ -391,7 +391,7 @@ Game1B1600Record *func_15185DD4(Game1B1600Record *arg0, s32 arg1, s32 arg2,
     return arg3;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1B1600/func_15185F24.s")
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 void func_100226F0(void *, s32);
 s32 func_1510F720(s32, s32, s32, void **);
 s32 func_150A5B90(u32 *, s32, s32, s32);
@@ -411,7 +411,7 @@ s32 func_1518652C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     u8 code;
 
     maximum = 0;
-    func_1510F800(0);
+    collisionSelectSet(0);
     count = func_1510F720(arg0, arg1, arg2, items);
     if (count != 0) {
         func_100226F0(bits, 0x2EC);
@@ -519,7 +519,6 @@ void func_151872B0(s32 arg0) {
 void func_150A44F0(s32, void *, s32);
 
 s32 func_150A5E44(void *, s32, s32, s32);
-void func_1510F800(s32);
 extern s32 D_800D3690;
 extern u8 D_800D37E0[];
 extern s32 collisionTriangles;
@@ -554,7 +553,7 @@ s32 func_151873E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     if (placedObjectCount == 0) {
         return arg6;
     }
-    func_1510F800(2);
+    collisionSelectSet(2);
     arg3 += arg6 * 0x14;
     D_800DF0E8 = arg0 - arg2;
     D_800DF0EC = arg0 + arg2;

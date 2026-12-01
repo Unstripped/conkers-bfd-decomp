@@ -65,7 +65,7 @@ typedef struct {
     u8 callback_flags;
 } RingSpawn;
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 void func_151429E0(u8, u8 *, u8 *, u8 *);
 void func_1518CA80();
 f32 randomUnitFloat(void);
@@ -135,7 +135,7 @@ void func_1518B6B0(f32 arg0, f32 arg1, f32 arg2, u8 arg3, s32 arg4) {
             particle.field18 = randomUnitFloat() * 360.0f;
             particle.field40 = 25.0f - (randomUnitFloat() * 50.0f);
             particle.field44 = 25.0f - (randomUnitFloat() * 50.0f);
-            func_15132A4C(&particle, 3, 0xFF, 0, arg3, arg4);
+            effectSpawn(&particle, 3, 0xFF, 0, arg3, arg4);
             count -= 1;
         } while (count != 0);
     }

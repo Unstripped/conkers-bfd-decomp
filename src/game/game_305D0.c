@@ -19,7 +19,7 @@ extern s32 groundHits[];
 void func_15001460(void *);
 void func_15001970(void);
 void func_15002754(void);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 
 typedef struct {
     s32 start;
@@ -77,7 +77,7 @@ void func_150039BC(s32);
 void func_150049A4(void *, s32, s32);
 void *func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
 s32 func_1510CE60(s32, s32, s32, s32, void *);
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 
 void func_150031EC(s32 level) {
     Game305D0AssetEntry *entries;
@@ -143,7 +143,7 @@ void func_150031EC(s32 level) {
         value = D_80082B20[levelSettings->assetList][0];
         i = 1;
         while (value != 0) {
-            func_1510D0EC(value, &ignored, 0x3E, 0);
+            textureResourceLoad(value, &ignored, 0x3E, 0);
             value = D_80082B20[levelSettings->assetList][i];
             i++;
         }
@@ -279,11 +279,11 @@ void func_15003668(s32 arg0) {
     D_800D2C68 = 0;
     groundHits[0] = 0;
     groundHits[1] = collisionTriangles << 8;
-    func_1510F800(0);
+    collisionSelectSet(0);
     size = (func_15002878() + 7) & ~7;
     D_800D3668[0] = D_8003809C;
     D_800D366C = D_800D3668[0] + size;
-    func_1510F800(2);
+    collisionSelectSet(2);
 }
 void func_15001A08(void);
 void func_15001BC8(s32, s16 *, s16 *);
@@ -298,7 +298,7 @@ void func_150038A0(void) {
     func_15001BC8(0, &D_800DBE2A, &D_800DBE2C);
     func_15001BC8(1, 0, 0);
     func_15001CEC(2);
-    func_1510F800(0);
+    collisionSelectSet(0);
     func_150025FC();
     D_800DBE62 = 1;
 }

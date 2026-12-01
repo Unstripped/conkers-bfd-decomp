@@ -10,7 +10,7 @@ void func_1519F400(void *arg0);
 
 void func_15158D00(void *arg0) {
     actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0x18));
-    func_15169824(arg0);
+    effectNodeFree(arg0);
 }
 typedef struct Game58D2CState {
     u8 pad0[0x18];

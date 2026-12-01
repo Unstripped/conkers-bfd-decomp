@@ -143,7 +143,7 @@ f32 sqrtf(f32);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 s32 func_15144B34(s32);
 void func_15145548(void *, void *, void *, void *, f32 *);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
 Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
@@ -200,7 +200,7 @@ Gfx *func_151A7D6C(Gfx *gdl, Game1D4E00Bolt *arg1, s16 arg2) {
     Vec3f *b;
 
     if (arg1->flags & 2) {
-        func_151D5D60(arg1->buffers, arg2, arg1->size, (void **)&vtx, NULL);
+        doubleBufferAcquire(arg1->buffers, arg2, arg1->size, (void **)&vtx, NULL);
         if (vtx != NULL) {
             camera = (f32 *)func_15144B34(arg2);
             changed = 1;
@@ -342,7 +342,7 @@ void func_151A8584(s32 arg0) {
         D_8008F94C[state->field_5C](arg0);
     }
     func_151A8560(arg0);
-    func_15169804((void *)arg0);
+    effectNodeDestroyDefault((void *)arg0);
 }
 extern void (*D_8008F958[])(s32);
 
@@ -353,7 +353,7 @@ void func_151A85D4(s32 arg0) {
         D_8008F958[state->field_5C](arg0);
     }
     func_151A8560(arg0);
-    func_15169824((void *)arg0);
+    effectNodeFree((void *)arg0);
 }
 typedef struct { u8 bytes[4]; } Game1D4E00Colour;
 typedef struct {

@@ -61,7 +61,7 @@ typedef struct {
 } Game13AE20RenderState;
 
 void func_150A7D00(volatile s64 *, f32, f32, f32);
-s32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
 extern s32 D_80091770[];
 extern u8 drawBufferIndex;
 extern s32 D_800DD1B4;
@@ -84,7 +84,7 @@ Game13AE20Command *func_1510E120(Game13AE20Command *arg0, Game13AE20RenderState 
         texture = arg1->texture;
         if (D_800DD1B4 != texture) {
             D_800DD1B4 = texture;
-            address = func_1510D0EC(D_80091770[arg1->texture], 0, 0x3E, 0);
+            address = textureResourceLoad(D_80091770[arg1->texture], 0, 0x3E, 0);
             { Game13AE20Command *command = arg0++; command->first = 0xE7000000; command->second = 0; }
             { Game13AE20Command *command = arg0++; command->first = 0xFD900000; command->second = address; }
             { Game13AE20Command *command = arg0++; command->first = 0xF3000000; command->second = 0x077FF000; }

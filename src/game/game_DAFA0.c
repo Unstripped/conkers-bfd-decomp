@@ -57,7 +57,7 @@ typedef struct {
 void *func_10022EC0(void *, const void *, u32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_15142914(void *, f32, f32, f32, f32, f32, f32, f32, f32);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 extern f32 cameraAngleSine[], cameraAngleCosine[];
 
 void *func_150AE36C(u8 *arg0, s16 arg1) {
@@ -73,7 +73,7 @@ void *func_150AE36C(u8 *arg0, s16 arg1) {
     f32 transform[4][4];
     u8 created;
 
-    func_151D5D60(arg0 + 0x100, arg1, 0x40, (void **)&vertices, &created);
+    doubleBufferAcquire(arg0 + 0x100, arg1, 0x40, (void **)&vertices, &created);
     result = vertices;
     if (vertices != 0) {
         if (created != 0) {

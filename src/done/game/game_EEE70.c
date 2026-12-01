@@ -53,7 +53,7 @@ typedef struct GameEEE70SpawnPacket {
     u8 pad76[2];
 } GameEEE70SpawnPacket;
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 void func_1514C2F0(f32, f32, f32, f32, u8, s8, s16, u8, s32, f32, s32, u8);
 f32 randomUnitFloat(void);
 
@@ -130,7 +130,7 @@ void func_150C1A40(GameEEE70State *arg0, s32 arg1, s32 arg2) {
                 packet.rotation.z = randomUnitFloat() * 360.0f;
                 packet.angularVelocity.x = 25.0f - randomUnitFloat() * 50.0f;
                 packet.angularVelocity.y = 25.0f - randomUnitFloat() * 50.0f;
-                result = func_15132A4C(&packet, 3, 0xFF, 4, 0xFF, 0);
+                result = effectSpawn(&packet, 3, 0xFF, 4, 0xFF, 0);
                 if (result != NULL) {
                     *(f32 *)((u8 *)result + 0x170) = *(f32 *)((u8 *)arg0 + 0x180);
                 }

@@ -77,7 +77,7 @@ s32 func_1509E900(s32 arg0, s32 arg1, T1ACBDB0Args *arg2) {
     f32 z;
     s32 pad;
 
-    object = func_151149AC(arg0);
+    object = placedObjectFindById(arg0);
     if (object == NULL) {
         return 0;
     }
@@ -247,7 +247,7 @@ s32 func_1509ED74(s32 arg0, s32 arg1, GameCBDB0Query *arg2) {
     s32 i;
     s32 result;
 
-    object = func_151149AC(arg0);
+    object = placedObjectFindById(arg0);
     if (object == NULL) {
         return 0;
     }

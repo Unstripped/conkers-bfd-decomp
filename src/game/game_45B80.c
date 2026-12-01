@@ -391,7 +391,7 @@ void func_1515D6C8(void);
 void flagNodesUnload(s32);
 void func_1509BBA0(s32);
 void cutsceneAdvanceTime(s32);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 void func_15113E54(s32);
 void func_1501EC38(s32);
 void func_15020EC4(s32);
@@ -421,7 +421,7 @@ s32 func_15019130(void) {
     cutsceneAdvanceTime(0);
     func_15034F20();
     func_1510B690();
-    func_1510F800(0);
+    collisionSelectSet(0);
     func_15113180();
     if (gamePaused == 0) {
         func_15113E54(1);
@@ -441,7 +441,7 @@ s32 func_15019130(void) {
     }
     func_15122AE0();
     func_1504ADD0();
-    func_1510F800(0);
+    collisionSelectSet(0);
     for (index = 0; maxPlayerIndex >= index; index++) {
         func_1510FC34(index);
     }

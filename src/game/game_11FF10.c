@@ -47,7 +47,7 @@ void func_150F2A60(s32 arg0) {
         if (((Game11FF10Actor *)D_800CC5EC)->disabled == 0) {
 loop:
             {
-                resource = func_151149AC((u8)(0xFA - i));
+                resource = placedObjectFindById((u8)(0xFA - i));
                 i++;
                 index = (resource - placedObjects) / 160;
                 if (*(s32 *)(D_800DBF94 + index * 4) & 1) {
@@ -275,13 +275,13 @@ void func_150F2D14(Game11FF10Owner *arg0) {
         }
     }
 }
-void func_15169850(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
+void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_150F3194(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
+    effectOwnerLinkMessage(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
 }
 void func_150F31D4(s32 arg0, s32 arg1, u8 arg2) {
-    func_15169850(arg1, (s32) arg2, arg0 + 0x110, arg0 + 0x114, arg0);
+    effectOwnerLinkMessage(arg1, (s32) arg2, arg0 + 0x110, arg0 + 0x114, arg0);
 }
 void matrixTransformOffset(f32 *, f32 *, s32);
 f32 sqrtf(f32);

@@ -1097,7 +1097,7 @@ typedef struct Game2062D0QuadMesh {
     u8 *buffers[1];
 } Game2062D0QuadMesh;
 
-void func_151D5D60(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 extern f32 cameraAngleSine[];
 extern f32 cameraAngleCosine[];
 void *func_151DAE28(Game2062D0QuadMesh *quad, s16 index) {
@@ -1109,7 +1109,7 @@ void *func_151DAE28(Game2062D0QuadMesh *quad, s16 index) {
     f32 offsetX;
     u8 fresh;
 
-    func_151D5D60(quad->buffers, index, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(quad->buffers, index, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != 0) {
         if (fresh != 0) {

@@ -254,7 +254,7 @@ typedef struct GameF8590EffectPacket {
     u8 unknown76[0xA];
 } GameF8590EffectPacket;
 
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 extern f32 D_800A0604, D_800A0608, D_800A060C, D_800A0610;
 extern f32 D_800A0618, D_800A061C, D_800A0614, D_800A0620;
 
@@ -302,7 +302,7 @@ s32 func_150CB800(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field70 = 0;
     packet.field72 = 0x20;
     packet.field74 = 7;
-    func_15132A4C(&packet, 3, 0xFF, 0, ((u8 *)&arg14)[3], 0);
+    effectSpawn(&packet, 3, 0xFF, 0, ((u8 *)&arg14)[3], 0);
     return 1;
 }
 extern f32 frameDelta;

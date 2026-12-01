@@ -345,7 +345,7 @@ typedef struct {
     s16 value72, value74;
     u8 pad76[6];
 } Game1368C0Burst;
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 extern f32 D_800A2650, D_800A2654, D_800A2658, D_800A265C, D_800A2660, D_800A2664;
 extern f32 D_800A2668, D_800A266C, D_800A2670, D_800A2674, D_800A2678, D_800A267C, D_800A2680;
 
@@ -398,7 +398,7 @@ void func_15109C20(Game1368C0BurstOwner *arg0, Vec3f *arg1,
     burst.parentKind = parent->kind;
     burst.value72 = 10;
     burst.value74 = 25;
-    func_15132A4C(&burst, 3, 0xFF, 0, arg0->flags, arg0->color);
+    effectSpawn(&burst, 3, 0xFF, 0, arg0->flags, arg0->color);
 }
 void *func_10022EC0(void *, const void *, u32);
 

@@ -53,9 +53,9 @@ typedef struct Game3F670Packet {
 } Game3F670Packet;
 
 void *func_10022EC0(void *, const void *, u32);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
 /* The raw caller forwards ignored integer arguments to this legacy entry. */
-void func_1510F800();
+void collisionSelectSet();
 void *collisionLeafAt(s32, s32);
 typedef struct Game3F670Matrix {
     f32 m[4][4];
@@ -94,7 +94,7 @@ void func_150121C0(s32 arg0) {
     packet.field56 = 0x21;
     sp34 = arg0;
     packet.field58 = 0;
-    func_1510F800(0, arg0);
+    collisionSelectSet(0, arg0);
     packet.field5C = (s32)collisionLeafAt((s32) D_80096550[0], (s32) D_80096550[2]);
     packet.field60 = 0xFF;
     packet.field61 = 0;
@@ -110,7 +110,7 @@ void func_150121C0(s32 arg0) {
     packet.field70 = 0;
     packet.field72 = 1;
     packet.field74 = 0xFF;
-    temp_v0 = func_15132A4C(&packet, 0, 0, 4, 0xFFU, 1);
+    temp_v0 = effectSpawn(&packet, 0, 0, 4, 0xFFU, 1);
     if (temp_v0 != 0) {
         func_10022EC0((u8 *)temp_v0 + 0x170, &sp34, 4U);
         for (var_s0 = 0; var_s0 < 2; var_s0++, var_s0 = (u8)var_s0) {

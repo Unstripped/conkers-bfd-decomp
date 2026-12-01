@@ -95,7 +95,7 @@ Gfx *func_15100464(Gfx *);
 Gfx *func_150DFBD0(Gfx *);
 Gfx *func_150CF5E8(Gfx *);
 Gfx *func_150D765C(Gfx *);
-void func_1510F800(s32);
+void collisionSelectSet(s32);
 s32 lightsBuildViewCommands(s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32);
 Gfx *func_150A5378(Gfx *, Gfx *, u8 *, s32, s32, s32);
 Gfx *func_150A50C0(Gfx *, Gfx *, u8 *, s32, s32, s32);
@@ -142,7 +142,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
             break;
         }
     }
-    func_1510F800(0);
+    collisionSelectSet(0);
     if (defaultLightActive == 0) {
         gDma2p(gdl++, G_MOVEMEM, D_800D9BD0[arg1][drawBufferIndex], 48, G_MV_LIGHT, G_MVO_L2);
     }

@@ -50,7 +50,7 @@ typedef struct R4C1A48C0Object {
     u8 f6F;
 } R4C1A48C0Object;
 
-void *func_151149AC(u8);
+void *placedObjectFindById(u8);
 void func_150A6FA0(void *, u16, u8 *, s32, s32, void *);
 void func_150A70C0(void *, u16, u8 *, s32, void *);
 void func_150A71C8(void *, u16, u8 *, u8 *, s32, void *);
@@ -74,7 +74,7 @@ void func_15177A94(void) {
 
     for (i = 0; i < D_800DD418; i++) {
         item = D_800DD410[i];
-        obj = func_151149AC(item->id);
+        obj = placedObjectFindById(item->id);
         if (obj->f6F & 0xF) {
             void *src;
 
@@ -102,9 +102,9 @@ void func_15177A94(void) {
     }
     for (i = 0; i < D_800DD418; i++) {
         item = D_800DD410[i];
-        if (((R4C1A48C0Object *)func_151149AC(item->id))->f6F & 0xF) {
+        if (((R4C1A48C0Object *)placedObjectFindById(item->id))->f6F & 0xF) {
             if (item->mode == 0) {
-                obj = func_151149AC(item->id);
+                obj = placedObjectFindById(item->id);
                 if (obj->f0 == 0.0f && obj->f4 == 0.0f && obj->f8 == 0.0f && obj->f2C == 1.0f && obj->f30 == 1.0f && obj->f34 == 1.0f) {
                     for (j = 0; j < obj->f16; j++) {
                         obj->f20[drawBufferIndex][j].x = obj->f28[j].x + obj->f10;
