@@ -2257,7 +2257,7 @@ s32 func_15146078(f32 *direction, Vec3f *first,
     }
     return 1;
 }
-s32 func_1515D914(s32, s32, s32, s32, s32, s32, s32, s32,
+s32 lightsBuildViewCommands(s32, s32, s32, s32, s32, s32, s32, s32,
                    s32, void *, s32, s32, s32, s32);
 s32 func_1515E544(s32, s32, u8, u8, void *);
 extern u8 drawBufferIndex;
@@ -2299,7 +2299,7 @@ s32 func_151462C8(s32 dlist, u8 *object, u8 mode, u8 *actor,
                     break;
                 default:
                 case 0:
-                    dlist = func_1515D914(dlist, slot, (s32)position[0],
+                    dlist = lightsBuildViewCommands(dlist, slot, (s32)position[0],
                         (s32)position[1], (s32)position[2], extra, model,
                         *(s32 *)object, data, object + 4, *(s32 *)(object + 0x1C),
                         0, 8 | ((flags & 1) ? 2 : 0) | ((flags & 2) ? 0x10 : 0), 0);

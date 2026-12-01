@@ -1351,7 +1351,7 @@ typedef struct CameraFixedViewState {
     f32 field_28;
 } CameraFixedViewState;
 
-void func_1512D560(void *, s32, s32);
+void cameraQueueCommand(void *, s32, s32);
 extern f32 D_800A3550;
 extern f32 D_800A3554;
 extern CameraFixedViewState D_800C3600;
@@ -1377,7 +1377,7 @@ void func_15125A6C(struct108 *camera) {
     if (mode == 0x2A) {
         yaw = camera->targetActor->yawDegrees;
         if (camera->unk2C != 0x40000) {
-            func_1512D560(camera, 5, 0);
+            cameraQueueCommand(camera, 5, 0);
             camera->unk7E4 = 1U;
         }
         *D_800DBFF4 = 3;
@@ -1397,11 +1397,11 @@ void func_15125A6C(struct108 *camera) {
         D_800C3600.field_08 = 0.0f;
         D_800C3600.field_28 = yaw - 180.0f;
         D_800C365C = 0;
-        func_1512D560(camera, 7, (s32)&D_800C3600);
+        cameraQueueCommand(camera, 7, (s32)&D_800C3600);
         return;
     }
     if (camera->unk7E4 != 0) {
-        func_1512D560(camera, 6, 0);
+        cameraQueueCommand(camera, 6, 0);
         camera->unk7E4 = 0U;
     }
 }

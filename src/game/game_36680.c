@@ -12,7 +12,7 @@
  */
 
 void func_100226F0(void *, s32);
-void func_1515D4D4(s32, s32, s32, u8);
+void lightSetDefaultColor(s32, s32, s32, u8);
 
 extern u8 fallbackColorA[3];
 extern u8 fallbackColorB[3];
@@ -31,7 +31,7 @@ void func_150091D0(void) {
     defaultLightActive = 1;
     pointType15List = 0;
     pointType24List = 0;
-    func_1515D4D4(0xFF, 0xFF, 0xFF, 0);
+    lightSetDefaultColor(0xFF, 0xFF, 0xFF, 0);
     fallbackColorA[0] = 0;
     fallbackColorA[1] = 0;
     fallbackColorA[2] = 0;
@@ -109,7 +109,7 @@ void func_15009334(u32 index) {
         scenePointTable[index].flags |= 4;
         switch (type) {
         case 10:
-            func_1515D4D4(bgr[2], bgr[1], bgr[0], 0);
+            lightSetDefaultColor(bgr[2], bgr[1], bgr[0], 0);
             if (scenePointTable[index].action != 0) {
                 func_1500AB5C(scenePointTable[index].action);
             }

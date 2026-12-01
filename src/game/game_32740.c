@@ -150,7 +150,7 @@ void cameraUpdateForwardVector(void *);
 void func_15124B18(u8 *);
 void cameraSelectModeIndex(void *);
 void func_15125924(u8 *);
-void func_1512D66C(void *);
+void cameraClearCommands(void *);
 void func_1512D6F0(void *);
 void func_151298C0(u8 *, s16, void *);
 extern s32 D_80089520, D_80089524[], D_80089534[];
@@ -204,7 +204,7 @@ void func_150054C4(u8 *view, u32 index, s16 resource, s32 mode) {
     cameraSelectModeIndex(view);
     state->field5FC = 0xA;
     state->field26C = 1.0;
-    func_1512D66C(view);
+    cameraClearCommands(view);
     actorIndex = state->field23D;
     state->field238 = -1;
     state->field3CC = actorIndex;
@@ -244,7 +244,7 @@ f32 sqrtf(f32);
 void func_1510E7A4(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
 void cameraUpdatePitch(void *);
 void cameraUpdateHeading(void *);
-void func_1512D560(void *, s32, s32);
+void cameraQueueCommand(void *, s32, s32);
 void func_15124B18(u8 *);
 extern f32 D_800959F0;
 extern s32 currentLevel;
@@ -296,10 +296,10 @@ void func_15005818(u8 *arg0, u8 *arg1, Vec3f *volatile arg2) {
     func_15123070(arg0);
     *(s32 *)(arg0 + 0x5F0) |= 4;
     if (currentLevel != 0x21 && D_800C35EA != 1) {
-        func_1512D560(arg0, 5, 0);
+        cameraQueueCommand(arg0, 5, 0);
         D_800C3600.fieldC = *(f32 *)(arg0 + 0x37C);
-        func_1512D560(arg0, 8, (s32)&D_800C3600);
-        func_1512D560(arg0, 6, 0);
+        cameraQueueCommand(arg0, 8, (s32)&D_800C3600);
+        cameraQueueCommand(arg0, 6, 0);
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15005818 */

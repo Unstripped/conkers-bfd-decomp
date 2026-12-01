@@ -3934,7 +3934,7 @@ void func_15063168(Game83300Actor63168 *actor) {
         }
     }
 }
-void func_15082A44(void *, s32, s32, s32, s32);
+void actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
 
 void func_15063254(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     struct129 *ptr;
@@ -3966,7 +3966,7 @@ void func_15063254(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     rot = arg0->movingAngle;
     index = ((s32)arg0 - (s32)&actors) / 812;
     actorDestroy((u8 *)arg0, 0);
-    func_15082A44(ptr, spawnIndex, 0, 0, index + 1);
+    actorSpawnFromDescriptor(ptr, spawnIndex, 0, 0, index + 1);
     arg0->camera = saved;
     arg0->x_position = x;
     arg0->y_position = y;

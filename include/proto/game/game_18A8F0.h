@@ -16,8 +16,8 @@ void *func_1515D440(void);
 #ifndef PROTO_SKIP_func_1515D480
 void *func_1515D480(s32);
 #endif
-#ifndef PROTO_SKIP_func_1515D4D4
-void func_1515D4D4(s32, s32, s32, u8);
+#ifndef PROTO_SKIP_lightSetDefaultColor
+void lightSetDefaultColor(s32, s32, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_1515D520
 void *func_1515D520(void);
@@ -37,8 +37,8 @@ void func_1515D6C8(void);
 #ifndef PROTO_SKIP_func_1515D6D0
 struct Game18A8F0Command *func_1515D6D0(struct Game18A8F0Command *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1515D914
-u32 *func_1515D914(u32 *, s32, s32, s32, s32, u32, s32, s32, u8 *, u8 *, s32, u8 *, s32, struct Game18A8F0Light **);
+#ifndef PROTO_SKIP_lightsBuildViewCommands
+u32 *lightsBuildViewCommands(u32 *, s32, s32, s32, s32, u32, s32, s32, u8 *, u8 *, s32, u8 *, s32, struct Game18A8F0Light **);
 #endif
 #ifndef PROTO_SKIP_func_1515E278
 void func_1515E278(s32, s32, s32, s32, u8 *, u32, s32);

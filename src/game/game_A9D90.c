@@ -410,7 +410,7 @@ void func_15085430(void *, s32, s32);
 void func_15085710(s32, s32, s32);
 s32 func_150859AC(s32, s32);
 void func_15181DC8(s32);
-void func_15082A44(s32, s32, s32, s32, s32);
+void actorSpawnFromDescriptor(s32, s32, s32, s32, s32);
 void func_15088D58(GameA9D90Object *);
 extern s16 D_800BE9F2;
 extern s32 actorDescriptors;
@@ -458,7 +458,7 @@ void func_1507D1D8(GameA9D90Object *arg0) {
     index.word = slot * 0x30;
     actorDestroy((u8 *)arg0, 0);
     D_800D18A8 = 1;
-    func_15082A44(index.word + actorDescriptors, slot, 0, 0, 0);
+    actorSpawnFromDescriptor(index.word + actorDescriptors, slot, 0, 0, 0);
     *(s8 *)((u8 *)arg0->field_31C + 0x1B0) = state;
     *(s8 *)((u8 *)arg0->field_31C + 0x1AF) = mode;
     *(s8 *)((u8 *)arg0 + 0x328) = actorState;

@@ -2952,7 +2952,7 @@ typedef struct {
 } Game72420Actor;
 
 void actorResetSlot(u32);
-s32 func_15082A44(Game72420Entry *, s32, s32, s32, s32);
+s32 actorSpawnFromDescriptor(Game72420Entry *, s32, s32, s32, s32);
 extern Game72420Entry *actorDescriptors;
 extern u8 *D_800D210C;
 
@@ -2981,7 +2981,7 @@ void actorCmdSpawnFromDescriptor(void) {
             }
         }
         actorDescriptors[index].field2 = 0;
-        result = func_15082A44(&actorDescriptors[index], index, 0, 0, 0);
+        result = actorSpawnFromDescriptor(&actorDescriptors[index], index, 0, 0, 0);
         if (result != 0) {
             actor = (Game72420Actor *)&actors + result - 1;
             if (actor != 0) {

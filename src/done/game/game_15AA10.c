@@ -7,7 +7,7 @@
 
 extern s32 cameraCommandQueues;
 
-void func_1512D560(void *arg0, s32 arg1, s32 arg2) {
+void cameraQueueCommand(void *arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
     temp_v0 = ((u8 (*)[0xB0])cameraCommandQueues)[*(u8 *)((u8 *)arg0 + 0x23D)];
@@ -22,7 +22,7 @@ void func_1512D560(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void *func_1512D604(u8 *arg0) {
+void *cameraDequeueCommand(u8 *arg0) {
     u8 *temp_v0;
     u8 *result;
 
@@ -34,7 +34,7 @@ void *func_1512D604(u8 *arg0) {
     }
     return result;
 }
-void func_1512D66C(void *arg0) {
+void cameraClearCommands(void *arg0) {
     s32 *temp_t6;
 
     temp_t6 = &cameraCommandQueues;
@@ -42,7 +42,7 @@ void func_1512D66C(void *arg0) {
     *(s32 *)(((u8 (*)[0xB0])*temp_t6)[*(u8 *)((u8 *)arg0 + 0x23D)] + 0xAC) = 0;
 }
 
-s32 func_1512D6B0(void *arg0) {
+s32 cameraCommandQueueIsEmpty(void *arg0) {
     u8 *temp_v1;
 
     temp_v1 = ((u8 (*)[0xB0])cameraCommandQueues)[*(u8 *)((u8 *)arg0 + 0x23D)];

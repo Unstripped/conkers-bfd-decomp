@@ -41,8 +41,8 @@ s32 func_150A2CA4(u32);
 #ifndef PROTO_SKIP_func_150A2D84
 s32 func_150A2D84(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150A2E4C
-s32 func_150A2E4C(s32, f32, f32, f32);
+#ifndef PROTO_SKIP_scenePointIsBehindPlane
+s32 scenePointIsBehindPlane(s32, f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_150A2EE4
 s32 func_150A2EE4(s32, s32);

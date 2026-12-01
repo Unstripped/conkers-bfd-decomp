@@ -20,8 +20,8 @@ void func_1508295C(s32, s32, s32);
 #ifndef PROTO_SKIP_func_150829D8
 void func_150829D8(struct GameAEB40State *);
 #endif
-#ifndef PROTO_SKIP_func_15082A44
-s32 func_15082A44(void *, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_actorSpawnFromDescriptor
+s32 actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150832AC
 void func_150832AC(u8 *);

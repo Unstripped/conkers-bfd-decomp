@@ -8,7 +8,7 @@
  * TODO: Implement these source-unit functions:
  * - func_15081E78
  * - func_150825C0
- * - func_15082A44
+ * - actorSpawnFromDescriptor
  * - func_15083AC8
  * - func_15084044
  * - func_15084558
@@ -506,7 +506,7 @@ s32 func_15081E78(D5A3Actor *arg0, HitAEB40 *arg1, u32 arg2) {
     return 2;
 }
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
-s32 func_15082A44(void *, s32, s32, s32, s32);
+s32 actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
 extern s8 playerActorCount;
 extern f32 D_8009CC30, D_8009CC34, D_8009CC38, D_8009CC3C;
 extern s32 renderViews;
@@ -633,7 +633,7 @@ s32 func_150825C0(s32 arg0, s32 arg1) {
             return 0;
         }
     }
-    return func_15082A44(offset + actorDescriptors, arg0, 0, 0, 0);
+    return actorSpawnFromDescriptor(offset + actorDescriptors, arg0, 0, 0, 0);
 }
 s32 func_150825C0(s32, s32);
 
@@ -863,7 +863,7 @@ extern u8 D_80038080;
 extern u8 D_800A7230[];
 extern u8 D_800D2040[];
 
-s32 func_15082A44(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 actorSpawnFromDescriptor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 model;
     D5A3SpawnActor *actor;
     s32 index;

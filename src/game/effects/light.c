@@ -880,7 +880,7 @@ void func_15162110(s32 unused) {
 }
 f32 func_15047D60(f32);
 f32 wrapAngle(f32);
-void func_1515D4D4(s32, s32, s32, u8);
+void lightSetDefaultColor(s32, s32, s32, u8);
 
 typedef struct Light235 { f32 baseRed, baseGreen, baseBlue, amplitudeRed, amplitudeGreen, amplitudeBlue, phase, phaseSpeed; } struct235;
 
@@ -889,7 +889,7 @@ void func_151621B8(void *effect) {
     f32 sine;
 
     sine = func_15047D60(state->phase);
-    func_1515D4D4((u8)(state->baseRed + (sine * state->amplitudeRed)), (u8)(state->baseGreen + (sine * state->amplitudeGreen)),
+    lightSetDefaultColor((u8)(state->baseRed + (sine * state->amplitudeRed)), (u8)(state->baseGreen + (sine * state->amplitudeGreen)),
                   (u8)(state->baseBlue + (sine * state->amplitudeBlue)), 0);
     state->phase += state->phaseSpeed * frameDelta;
     state->phase = wrapAngle(state->phase);

@@ -1714,7 +1714,7 @@ typedef struct Game20F9A0SpawnPosition {
 
 s32 findDescriptorIndexById(u8);
 void func_100226F0(void *, u32);
-s32 func_15082A44(void *, s32, s32, s32, s32);
+s32 actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
 void func_15083384(void *, s32);
 void actorStartAnimation(void *, s32, f32, f32, f32, f32, s32);
 extern Game20F9A0SpawnConfig D_800AB57C[];
@@ -1750,7 +1750,7 @@ void func_151E7F60(s32 slot, s32 choice) {
     } else {
         descriptor[0xD] = 0xE;
     }
-    objectId = func_15082A44(descriptor, descriptorId, 0, 0, 0);
+    objectId = actorSpawnFromDescriptor(descriptor, descriptorId, 0, 0, 0);
     if (objectId != 0) {
         actor = actors + (objectId - 1) * 0x32C;
         D_800E0BA0[slot] = actor;

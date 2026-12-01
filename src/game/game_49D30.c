@@ -853,7 +853,7 @@ typedef struct Game49D30Event {
 
 extern Game49D30Event D_800C3600;
 extern f32 D_800969C4, D_800969C8;
-void func_1512D560();
+void cameraQueueCommand();
 void func_150228E4(s32);
 void func_150227BC(s32);
 
@@ -872,20 +872,20 @@ void func_1501EA18(s32 arg0) {
     D_800C3600.field24 = *(f32 *)(owner + 0x388);
     D_800C3600.field28 = *(f32 *)(owner + 0x37C);
     if ((u8)D_800C3671 == 0) {
-        func_1512D560(owner, 7, &D_800C3600);
+        cameraQueueCommand(owner, 7, &D_800C3600);
         if (D_800C3674 != D_800969C4) {
             D_800C3600.fieldC = D_800C3674;
-            func_1512D560(owner, 8, &D_800C3600);
+            cameraQueueCommand(owner, 8, &D_800C3600);
         }
         if (D_800C3678 != D_800969C8) {
             D_800C3600.fieldC = D_800C3678;
             D_800C3600.field10 = D_800C367C;
-            func_1512D560(owner, 0xA, &D_800C3600);
+            cameraQueueCommand(owner, 0xA, &D_800C3600);
         }
     }
     if ((D_800C35C2 == 0) && ((u8)D_800C3671 == 0)) {
         if (D_800C3680 == 0) {
-            func_1512D560(owner, 6, arg0);
+            cameraQueueCommand(owner, 6, arg0);
         } else {
             D_800C3680 = 0;
         }
@@ -1412,7 +1412,7 @@ void func_150222E0(s32 index, s32 set) {
 }
 void actorStartAnimation(u8 *, s32, f32, f32, f32, f32, s32);
 u8 *findActorBySpawnIndex(s32);
-void func_15082A44(void *, s32, s32, s32, s32);
+void actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
 s32 findDescriptorIndexById(u8);
 void func_1502225C(s32, s32);
 extern u8 *actorDescriptors;
@@ -1441,7 +1441,7 @@ void cutsceneSpawnTrackActor(s32 index, s32 set) {
                         *(s32 *)(actor + 0xF4) &= ~0x2A;
                     }
                 } else if (id < D_800D2100) {
-                    func_15082A44(actorDescriptors + id * 0x30, id, 0, set, 0);
+                    actorSpawnFromDescriptor(actorDescriptors + id * 0x30, id, 0, set, 0);
                     actor = findActorBySpawnIndex(id);
                     if (actor != NULL) {
                         actorStartAnimation(actor, 0, 0.0f, 0.0f, 0.0f, 0.0f, 1);

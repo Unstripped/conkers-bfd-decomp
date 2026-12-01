@@ -7,7 +7,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_1515D6D0
- * - func_1515D914
+ * - lightsBuildViewCommands
  * - func_1515E888
  * - func_1515EC78
  * - func_1515FB70
@@ -80,7 +80,7 @@ extern u8 defaultLightColor[];
 extern u8 defaultLightPriority;
 extern s32 defaultLightActive;
 
-void func_1515D4D4(s32 red, s32 green, s32 blue, u8 priority) {
+void lightSetDefaultColor(s32 red, s32 green, s32 blue, u8 priority) {
     if (priority >= defaultLightPriority) {
         defaultLightColor[0] = red;
         defaultLightColor[1] = green;
@@ -197,7 +197,7 @@ void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 void func_1515EC78(Game18A8F0Light *, s32, u8 *, s32, s32, s32, s32);
 extern u8 D_800DCD40[];
 
-u32 *func_1515D914(u32 *cursor, s32 view, s32 x, s32 y, s32 z, u32 colorFlags, s32 base, s32 count,
+u32 *lightsBuildViewCommands(u32 *cursor, s32 view, s32 x, s32 y, s32 z, u32 colorFlags, s32 base, s32 count,
                    u8 *ambient, u8 *countOut, s32 mask, u8 *prevColor, s32 flags, Game18A8F0Light **lightsOut) {
     s32 i;
     Game18A8F0Light *light;
@@ -842,7 +842,7 @@ void func_1515F338(s32 arg0, s32 arg1) {
         defaultLightBlendBlue += (98.0f - defaultLightBlendBlue) * 0.5f;
         b = (u8)(u32)defaultLightBlendBlue;
     }
-    func_1515D4D4(r, g, b, 0);
+    lightSetDefaultColor(r, g, b, 0);
 }
 void func_1515F5C4(s32 arg0, s32 arg1) {
     u8 r;
@@ -864,7 +864,7 @@ void func_1515F5C4(s32 arg0, s32 arg1) {
         defaultLightBlendBlue += (160.0f - defaultLightBlendBlue) * 0.5f;
         b = (u8)(u32)defaultLightBlendBlue;
     }
-    func_1515D4D4(r, g, b, 0);
+    lightSetDefaultColor(r, g, b, 0);
 }
 /* Call context: func_15047D60: unique active project prototype */
 f32 func_15047D60(f32);
@@ -901,7 +901,7 @@ void func_1515F850(s32 arg0, s32 arg1) {
         defaultLightBlendBlue += (targetBlue - defaultLightBlendBlue) * 0.5f;
         color[2] = (u8) (u32) defaultLightBlendBlue;
     }
-    func_1515D4D4((s32) color[0], (s32) color[1], (s32) color[2], 0);
+    lightSetDefaultColor((s32) color[0], (s32) color[1], (s32) color[2], 0);
 }
 void func_1515FB70(Game18A8F0State *arg0, Game18A8F0Selection *arg1) {
     s32 selector;

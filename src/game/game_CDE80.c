@@ -10,8 +10,8 @@
  * - func_150A11C4
  * - func_150A1DA0
  * - func_150A24C0
- * - func_150A25D4
- * - func_150A2E4C
+ * - scenePointApplyMode
+ * - scenePointIsBehindPlane
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -331,7 +331,7 @@ void func_151CE51C(void *, void *);
 extern GameA25D4Color D_800D9EB8[];
 extern s32 frameTicks;
 
-void func_150A25D4(GameCDE80Zone *zone, void *actor, s32 cameraIndex, u64 previous) {
+void scenePointApplyMode(GameCDE80Zone *zone, void *actor, s32 cameraIndex, u64 previous) {
     GameA25D4Color *color;
 
     switch (zone->mode) {
@@ -546,7 +546,7 @@ s32 func_150A2D84(s32 cameraIndex, s32 zone) {
     return func_150A1DA0(&actor, ((u32)zone * 0x34) + scenePointTable, 0);
 }
 
-s32 func_150A2E4C(s32 arg0, f32 x, f32 y, f32 z) {
+s32 scenePointIsBehindPlane(s32 arg0, f32 x, f32 y, f32 z) {
     GameCDE80Zone *zone = (GameCDE80Zone *)arg0;
     f32 sn, cs;
     f32 nx, nz, ny, nz2;
@@ -569,7 +569,7 @@ s32 func_150A2E4C(s32 arg0, f32 x, f32 y, f32 z) {
     }
     return 0;
 }
-s32 func_150A2E4C(s32, f32, f32, f32);
+s32 scenePointIsBehindPlane(s32, f32, f32, f32);
 
 s32 func_150A2EE4(s32 actorIndex, s32 zone) {
     GameCDE80Actor *actor;
@@ -580,7 +580,7 @@ s32 func_150A2EE4(s32 actorIndex, s32 zone) {
     }
     if ((((GameCDE80Zone *)scenePointTable)[zone].flags & 3) == 3) {
         actor = &actors[actorIndex];
-        return func_150A2E4C(zone * 0x34 + scenePointTable, actor->x, actor->y, actor->z);
+        return scenePointIsBehindPlane(zone * 0x34 + scenePointTable, actor->x, actor->y, actor->z);
     }
     return 0;
 }
@@ -594,7 +594,7 @@ s32 func_150A2FA4(s32 cameraIndex, s32 zone) {
         return 1;
     }
     if ((((GameCDE80Zone *)scenePointTable)[zone].flags & 3) == 3) {
-        return func_150A2E4C(zone * 0x34 + scenePointTable, *(f32 *)(camera + 0x2F8), *(f32 *)(camera + 0x2FC), *(f32 *)(camera + 0x300));
+        return scenePointIsBehindPlane(zone * 0x34 + scenePointTable, *(f32 *)(camera + 0x2F8), *(f32 *)(camera + 0x2FC), *(f32 *)(camera + 0x300));
     }
     return 0;
 }

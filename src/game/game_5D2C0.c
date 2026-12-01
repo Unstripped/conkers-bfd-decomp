@@ -481,7 +481,7 @@ void func_1502D54C(s32, void *);
 void func_1502D630(void *, s32 *, s32);
 void func_150832AC(u8 *);
 s32 func_1510D0EC(s32, s32 *, s32, s32);
-s32 func_1515D914(s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32);
+s32 lightsBuildViewCommands(s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32);
 u32 *func_1515E544(u32 *, s32, u8, u8, s32);
 Game5D2C0Command *func_15035D6C(Game5D2C0Command *, u8 *, s32, s32, s32);
 extern u8 D_80082FC0[];
@@ -566,7 +566,7 @@ s32 func_150311C4(Game5D2C0Command *dl, u8 *arg1, u8 *arg2, s32 view, s32 altern
             if (arg2[5] != 5 && arg2[0x302] != 0 && (arg2[0x66] & 0xC) && !created) {
                 dl = (Game5D2C0Command *)func_1515E544((u32 *)dl, ((s32 *)(arg2 + 0x304))[view], arg2[0x301], arg2[0x302], *(s32 *)(arg2 + 0x314) + drawBufferIndex * 8);
             } else {
-                dl = (Game5D2C0Command *)func_1515D914((s32)dl, view, (s32)*(f32 *)(arg2 + 0x14), (s32)*(f32 *)(arg2 + 0x18), (s32)*(f32 *)(arg2 + 0x1C), *(s32 *)(arg2 + 0x184), ((s32 *)(arg2 + 0x304))[view], arg2[0x301], *(s32 *)(arg2 + 0x314) + drawBufferIndex * 8, arg2 + 0x302, 2, (s32)(arg2 + 0x1DD), flags, (s32)D_800D9E28);
+                dl = (Game5D2C0Command *)lightsBuildViewCommands((s32)dl, view, (s32)*(f32 *)(arg2 + 0x14), (s32)*(f32 *)(arg2 + 0x18), (s32)*(f32 *)(arg2 + 0x1C), *(s32 *)(arg2 + 0x184), ((s32 *)(arg2 + 0x304))[view], arg2[0x301], *(s32 *)(arg2 + 0x314) + drawBufferIndex * 8, arg2 + 0x302, 2, (s32)(arg2 + 0x1DD), flags, (s32)D_800D9E28);
             }
         }
     }

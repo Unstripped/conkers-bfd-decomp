@@ -11,7 +11,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-s32 func_15082A44(void *, s32, s32, s32, s32);
+s32 actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
 s32 findDescriptorIndexById(s32);
 void *findActorByUniqueId(u8, s32);
 extern s32 actorDescriptors;
@@ -28,7 +28,7 @@ s32 func_15097910(s32 arg0, u8 arg1) {
         entry = findActorByUniqueId(((u8 *)&selector)[3], result);
         if (entry == 0) {
             *(u8 *)((u8 *)actorDescriptors + result * 0x30 + 2) = 0;
-            if (func_15082A44((void *)(result * 0x30 + actorDescriptors), result, 0, 0, 0) == 0) {
+            if (actorSpawnFromDescriptor((void *)(result * 0x30 + actorDescriptors), result, 0, 0, 0) == 0) {
                 return -1;
             }
             index = findDescriptorIndexById(((u8 *)&selector)[3]);

@@ -96,7 +96,7 @@ Gfx *func_150DFBD0(Gfx *);
 Gfx *func_150CF5E8(Gfx *);
 Gfx *func_150D765C(Gfx *);
 void func_1510F800(s32);
-s32 func_1515D914(s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32);
+s32 lightsBuildViewCommands(s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32);
 Gfx *func_150A5378(Gfx *, Gfx *, u8 *, s32, s32, s32);
 Gfx *func_150A50C0(Gfx *, Gfx *, u8 *, s32, s32, s32);
 Gfx *func_1512E5F0(Gfx *, u8 *);
@@ -146,7 +146,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
     if (defaultLightActive == 0) {
         gDma2p(gdl++, G_MOVEMEM, D_800D9BD0[arg1][drawBufferIndex], 48, G_MV_LIGHT, G_MVO_L2);
     }
-    gdl = (Gfx *)func_1515D914((s32)gdl, arg1, (s32)*(f32 *)(cameras + 0x2F8 + arg1 * 0x9A0),
+    gdl = (Gfx *)lightsBuildViewCommands((s32)gdl, arg1, (s32)*(f32 *)(cameras + 0x2F8 + arg1 * 0x9A0),
                                (s32)*(f32 *)(cameras + 0x2FC + arg1 * 0x9A0),
                                (s32)*(f32 *)(cameras + 0x300 + arg1 * 0x9A0), 0, D_800D9E10[arg1], D_800D9E20,
                                (s32)D_800D9BD0[arg1][drawBufferIndex], &D_800D9E21, 1, 0, 0x25, (s32)D_800D9E28);

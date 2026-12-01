@@ -76,7 +76,7 @@ typedef struct GameC3E20Packet {
     f32 value20, value24, value28;
 } GameC3E20Packet;
 
-void func_1512D560(void *, s32, s32);
+void cameraQueueCommand(void *, s32, s32);
 extern u8 *cameras;
 extern s32 D_800DC020;
 extern s32 D_800D2E30[];
@@ -113,8 +113,8 @@ s32 func_15096A68(s32 arg0) {
         D_800C3600.value24 = pose->valueC;
         D_800C3600.time = 0.0f;
         D_800C3600.value28 = pose->value10;
-        func_1512D560(actor, 5, 0);
-        func_1512D560(actor, 7, (s32)&D_800C3600);
+        cameraQueueCommand(actor, 5, 0);
+        cameraQueueCommand(actor, 7, (s32)&D_800C3600);
         if (!(entry->flags & 1)) {
             actor->child->mode = 0;
             actor->child->flags |= 0x200;
@@ -134,7 +134,7 @@ s32 func_15096A68(s32 arg0) {
             actor->speed = entry->finalSpeed;
             flags = entry->flags;
             if (!(flags & 2)) {
-                func_1512D560(actor, 6, 0);
+                cameraQueueCommand(actor, 6, 0);
                 flags = entry->flags;
             }
             D_800D2DB4 = 0;
@@ -256,13 +256,13 @@ s32 func_15096D78(s32 arg0, s32 arg1, s32 *arg2) {
         packet->value28 = pose->value10;
         packet->time = 0.0f;
         D_800C365C = 0;
-        func_1512D560(actor, 5, 0);
-        func_1512D560(actor, 7, (s32)packet);
+        cameraQueueCommand(actor, 5, 0);
+        cameraQueueCommand(actor, 7, (s32)packet);
         *(s32 *)(actors + 0x25C) |= 0x200;
     }
         break;
     case 11:
-        func_1512D560(actor, 6, 0);
+        cameraQueueCommand(actor, 6, 0);
         D_800D2DB4 = 0;
         *(s32 *)(actors + 0x25C) &= ~0x200;
         break;

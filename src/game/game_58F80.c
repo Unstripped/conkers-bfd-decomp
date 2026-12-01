@@ -655,7 +655,7 @@ void *func_1502F01C(Game58F80Command *, s32);
 void *func_1502F9FC(Game58F80Command *, s32);
 void func_1502FD70(void *);
 s32 func_15030F94(s32, void *, s32, s32);
-s32 func_1515D914(s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32);
+s32 lightsBuildViewCommands(s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32);
 void func_151EFE88(void *);
 extern u8 D_80082FC0[];
 extern u8 D_80083140[];
@@ -747,7 +747,7 @@ void *func_1502CCFC(Game58F80Command *dl, s32 index, void *view, s32 matrix, s32
         if (D_800D9900 != 0) {
             flags |= 8;
         }
-        dl = (Game58F80Command *)func_1515D914((s32)dl, (s32)view, (s32)*(f32 *)(actor + 0x14), (s32)*(f32 *)(actor + 0x18), (s32)*(f32 *)(actor + 0x1C), *(s32 *)(actor + 0x184), ((s32 *)(actor + 0x304))[(s32)view], actor[0x301], *(s32 *)(actor + 0x314) + drawBufferIndex * 8, actor + 0x302, 2, (s32)(actor + 0x1DD), flags, (s32)D_800D9E28);
+        dl = (Game58F80Command *)lightsBuildViewCommands((s32)dl, (s32)view, (s32)*(f32 *)(actor + 0x14), (s32)*(f32 *)(actor + 0x18), (s32)*(f32 *)(actor + 0x1C), *(s32 *)(actor + 0x184), ((s32 *)(actor + 0x304))[(s32)view], actor[0x301], *(s32 *)(actor + 0x314) + drawBufferIndex * 8, actor + 0x302, 2, (s32)(actor + 0x1DD), flags, (s32)D_800D9E28);
     }
     colorSetup = -1;
     for (i = 0; i < D_800C4778[model]; i++) {

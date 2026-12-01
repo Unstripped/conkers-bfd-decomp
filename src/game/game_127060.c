@@ -452,12 +452,12 @@ void func_150FA1B8(Game127060Effect *effect) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150FA1B8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_127060/func_150FA1B8.s")
-void func_1515D4D4(s32, s32, s32, u8);
+void lightSetDefaultColor(s32, s32, s32, u8);
 
 void func_150FA468(void *arg0, s32 arg1, u8 arg2) {
     if (arg2 == 0x4C) {
         *(s8 *)((u8 *)arg0 + 0x11) = -1;
-        func_1515D4D4(0, 0, 0, 0xFF);
+        lightSetDefaultColor(0, 0, 0, 0xFF);
         return;
     }
     if (arg2 == 0x4D) {
@@ -470,7 +470,7 @@ void func_150FA468(void *arg0, s32 arg1, u8 arg2) {
     }
     if (arg2 == 0x4F) {
         *(s8 *)((u8 *)arg0 + 0x11) = -1;
-        func_1515D4D4(0xFF, 0xFF, 0xFF, 0xFF);
+        lightSetDefaultColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
 }
 typedef struct Game127060Primary {

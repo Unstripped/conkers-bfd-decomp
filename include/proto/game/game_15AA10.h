@@ -2,16 +2,16 @@
 #ifndef PROTO_GAME_GAME_15AA10_H
 #define PROTO_GAME_GAME_15AA10_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_1512D560
-void func_1512D560(void *, s32, s32);
+#ifndef PROTO_SKIP_cameraQueueCommand
+void cameraQueueCommand(void *, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1512D604
-void *func_1512D604(u8 *);
+#ifndef PROTO_SKIP_cameraDequeueCommand
+void *cameraDequeueCommand(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_1512D66C
-void func_1512D66C(void *);
+#ifndef PROTO_SKIP_cameraClearCommands
+void cameraClearCommands(void *);
 #endif
-#ifndef PROTO_SKIP_func_1512D6B0
-s32 func_1512D6B0(void *);
+#ifndef PROTO_SKIP_cameraCommandQueueIsEmpty
+s32 cameraCommandQueueIsEmpty(void *);
 #endif
 #endif
