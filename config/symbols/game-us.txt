@@ -37,6 +37,11 @@ func_1507DB64 = 0x1507DB64; // type:func size:0x8
 // Return-only stubs split from deferred parents whose C reproduced the rest of the span.
 // Evidence: docs/evidence/boundaries/game/mapping/game_unreferenced_return_stub_splits.md#deferred-parent-splits
 func_150045BC = 0x150045BC; // type:func size:0x8
+// False split in game_DAFA0: func_150AE280 is a hand-written 6-instruction exit (restores $sp saved by
+// func_150ADAF0 at 0x150ADAF8, branches into its epilogue at 0x150AE0AC) plus two pad nops; an unsymbolised
+// IDO function with its own prologue starts at 0x150AE2A0.
+func_150AE280 = 0x150AE280; // type:func size:0x20
+func_150AE2A0 = 0x150AE2A0; // type:func
 dialogueReset = 0x15016500; // type:func
 dialogueLoadExistsFlags = 0x15016588; // type:func
 boundsBuildOverlapMasks = 0x15017B20; // type:func

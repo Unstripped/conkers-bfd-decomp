@@ -4,19 +4,18 @@
  * Reviewed source unit: src/game/game_DAFA0.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_exception_entry_family.md
  *
+ * func_150ADAF0 and func_150AE280 are hand-written (handwritten_asm.json).
  * TODO: Implement these source-unit functions:
- * - func_150ADAF0
- * - func_150AE280
+ * - func_150AE2A0
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_DAFA0/func_150ADAF0.s")
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150AE280 CURRENT (5435) */
-void func_150AE280(void) {
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_150AE280 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_DAFA0/func_150AE280.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/game_DAFA0/func_150AE2A0.s")
+
 s32 func_150AE35C(s32 arg0) {
     return 1;
 }
