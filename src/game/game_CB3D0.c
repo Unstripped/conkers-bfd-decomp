@@ -191,7 +191,7 @@ s32 func_1508C9CC(void);
 s32 func_1508C5B8(s32, s32);
 s32 func_15089F9C(s32);
 s32 func_1508E6D0(s32);
-s32 func_150881CC(u8 *);
+s32 func_150881CC(s32);
 s32 func_15088218(s32);
 s32 func_15088270(s32);
 s8 func_150882B0(s32);
@@ -226,7 +226,7 @@ s32 func_1509E3DC(s32 arg0, u32 arg1, GameCB3D0Query *arg2) {
     case 8:
         return 0;
     case 9:
-        return func_150881CC((u8 *)arg2->first);
+        return func_150881CC(arg2->first);
     case 10:
         return func_15088218(arg2->first);
     case 11:

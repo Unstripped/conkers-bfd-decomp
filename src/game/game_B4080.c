@@ -465,13 +465,13 @@ s32 func_150880F8(s32 index, s32 scriptId) {
     return result;
 }
 
-s32 func_150881CC(u8 *index) {
+s32 func_150881CC(s32 index) {
     f32 *entry;
 
     if (pathProgressEntries == 0) {
         return 0;
     }
-    entry = (f32 *)(((s32) index * 0x84) + pathProgressEntries);
+    entry = (f32 *)((index * 0x84) + pathProgressEntries);
     return (s32) (*entry * 256.0f);
 }
 

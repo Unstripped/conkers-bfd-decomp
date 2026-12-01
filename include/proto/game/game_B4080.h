@@ -46,7 +46,7 @@ s32 func_1508802C(u8 *, u8 *, s32);
 s32 func_150880F8(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150881CC
-s32 func_150881CC(u8 *);
+s32 func_150881CC(s32);
 #endif
 #ifndef PROTO_SKIP_func_15088218
 s32 func_15088218(s32);
