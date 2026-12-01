@@ -174,7 +174,7 @@ s32 func_150490A8(void *);
 void func_1504C854(struct Game77BE0State *);
 void func_1505DFDC(struct Game83300Actor *);
 struct127 *func_1505EEB0(s32, s32 *);
-void func_150636A4(struct Game90840Actor *);
+void func_150636A4(struct127 *);
 void func_1507EB2C(struct GameAB760State *);
 void func_150F0A24(void *);
 void func_150F6400(struct Game1238B0Object *);

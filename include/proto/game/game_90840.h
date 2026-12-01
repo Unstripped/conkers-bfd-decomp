@@ -2,45 +2,44 @@
 #ifndef PROTO_GAME_GAME_90840_H
 #define PROTO_GAME_GAME_90840_H
 #include "types.h"
-struct Game90840Actor;
 #ifndef PROTO_SKIP_func_15063390
-s16 func_15063390(struct Game90840Actor *);
+s16 func_15063390(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15063404
-void func_15063404(struct Game90840Actor *);
+void func_15063404(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150634E4
-void func_150634E4(struct Game90840Actor *);
+void func_150634E4(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15063570
-void func_15063570(struct Game90840Actor *);
+void func_15063570(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15063628
-void func_15063628(struct Game90840Actor *, f32);
+void func_15063628(struct127 *, f32);
 #endif
 #ifndef PROTO_SKIP_func_150636A4
-void func_150636A4(struct Game90840Actor *);
+void func_150636A4(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150636F0
 void func_150636F0(void);
 #endif
 #ifndef PROTO_SKIP_func_150639BC
-s16 func_150639BC(struct Game90840Actor *);
+s16 func_150639BC(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15063A38
-s32 func_15063A38(struct Game90840Actor *, s32, s32);
+s32 func_15063A38(struct127 *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15063B64
-void func_15063B64(struct Game90840Actor *);
+void func_15063B64(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15063C60
-struct Game90840Actor *func_15063C60(struct Game90840Actor *, s32);
+struct127 *func_15063C60(struct127 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15063E84
-s32 func_15063E84(void *, u16, u16, s32, s32);
+s32 func_15063E84(struct127 *, u16, u16, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15063FA0
-void func_15063FA0(struct Game90840Actor *, s32);
+void func_15063FA0(struct127 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_150641D8
 u16 func_150641D8(void *, u16, u16, u16);
@@ -49,9 +48,9 @@ u16 func_150641D8(void *, u16, u16, u16);
 void func_150649A0(u32, u32);
 #endif
 #ifndef PROTO_SKIP_func_15064A14
-void func_15064A14(struct Game90840Actor *);
+void func_15064A14(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_15064B94
-s32 func_15064B94(u8 *, f32, f32, s32, f32);
+s32 func_15064B94(struct127 *, f32, f32, s32, f32);
 #endif
 #endif

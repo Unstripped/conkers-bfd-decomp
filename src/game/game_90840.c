@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include "PR/os_cont.h"
 
 /*
  * Reviewed source unit: src/game/game_90840.c
@@ -12,183 +13,196 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-typedef struct Game90840Inner {
-    u8 pad0[0x12];
-    s16 field_12;
-    u8 pad14[0x11C];
-    f32 field_130;
-    f32 field_134;
-    f32 field_138;
-    f32 field_13C;
-    f32 field_140;
-    f32 field_144;
-} Game90840Inner;
+typedef struct Game90840Hit {
+    struct127 *actor;
+    f32 dist;
+    Vec3f hit;
+    u8 pad14[0x45];
+    u8 type;
+    u8 pad5A[0xA];
+} Game90840Hit;
 
-typedef struct Game90840Actor {
-    u8 pad0[0x14];
-    f32 x;
-    u8 pad18[4];
-    f32 z;
-    u8 pad20[0x5A];
-    u16 field_7A;
-    u8 pad7C[0x1A6];
-    u8 field_222;
-    u8 pad223[0xAD];
-    struct Game90840Value *field_2D0;
-    u8 pad2D4[0x48];
-    Game90840Inner *field_31C;
-    u8 pad320[0xC];
-} Game90840Actor;
-
-typedef struct Game90840Value {
-    u8 pad0[8];
-    f32 field_8;
-    u8 padC[0xC];
-    f32 field_18;
-} Game90840Value;
+/* The part of the player data record (struct126) these functions touch that types.h does not declare. */
+typedef struct Game90840Player {
+    /* 0x000 */ u8 pad0[8];
+    /* 0x008 */ s16 field_8;
+    /* 0x00A */ u8 padA[4];
+    /* 0x00E */ u16 field_E;
+    /* 0x010 */ u8 pad10[7];
+    /* 0x017 */ u8 field_17;
+    /* 0x018 */ u8 pad18[2];
+    /* 0x01A */ u8 field_1A;
+    /* 0x01B */ u8 pad1B[8];
+    /* 0x023 */ s8 field_23;
+    /* 0x024 */ u8 pad24[0xE];
+    /* 0x032 */ u16 field_32;
+    /* 0x034 */ u8 pad34[8];
+    /* 0x03C */ u8 field_3C;
+    /* 0x03D */ u8 pad3D[9];
+    /* 0x046 */ s16 field_46;
+    /* 0x048 */ u8 pad48[6];
+    /* 0x04E */ u8 field_4E;
+    /* 0x04F */ u8 pad4F;
+    /* 0x050 */ s8 field_50;
+    /* 0x051 */ u8 pad51[0x27];
+    /* 0x078 */ u8 playerMode;
+    /* 0x079 */ u8 pad79[0x1C];
+    /* 0x095 */ u8 field_95;
+    /* 0x096 */ u8 pad96[0x19];
+    /* 0x0AF */ u8 soundPending;
+    /* 0x0B0 */ Game90840Hit hit;
+    /* 0x114 */ u8 pad114[6];
+    /* 0x11A */ u8 field_11A;
+    /* 0x11B */ u8 pad11B[0x15];
+    /* 0x130 */ Vec3f rayDirection;
+    /* 0x13C */ Vec3f rayStart;
+    /* 0x148 */ u8 pad148[0x24];
+    /* 0x16C */ f32 heading;
+    /* 0x170 */ f32 pitch;
+    /* 0x174 */ u8 pad174[0x21];
+    /* 0x195 */ u8 field_195;
+    /* 0x196 */ u8 field_196;
+    /* 0x197 */ u8 pad197[0x13];
+    /* 0x1AA */ s16 count;
+    /* 0x1AC */ u8 pad1AC[6];
+    /* 0x1B2 */ u8 field_1B2;
+    /* 0x1B3 */ u8 pad1B3;
+    /* 0x1B4 */ u8 pending;
+    /* 0x1B5 */ u8 pad1B5[0xB];
+} Game90840Player;
 
 s32 yawFromXZDelta(f32, f32, s32);
-extern Game90840Actor actors[];
+extern struct127 actors[];
 
-s16 func_15063390(Game90840Actor *arg0) {
-    Game90840Actor *other = &actors[arg0->field_222];
+s16 func_15063390(struct127 *actor) {
+    struct127 *target = &actors[actor->unk222];
 
-    return yawFromXZDelta(other->x - arg0->x, arg0->z - other->z, 0);
+    return yawFromXZDelta(target->x_position - actor->x_position, actor->z_position - target->z_position, 0);
 }
 s32 actorStartActionList(void *, s32, f32, s32);
 void actorStartAnimation(void *, s32, f32, f32, f32, f32, s32);
 
-void func_15063404(Game90840Actor *arg0) {
-    Game90840Actor *temp_v0;
+void func_15063404(struct127 *actor) {
+    struct127 *self;
 
-    temp_v0 = &actors[arg0 - actors];
-    temp_v0->field_31C->pad14[0x64] = 9;
-    actorStartActionList(arg0, 0x1D, 1.0f, 0);
-    actorStartActionList(arg0, 0x1E, 1.0f, 0);
-    *((u8 *)arg0 + 0x8A) = 0x14;
-    *((u8 *)arg0 + 0x89) = 0;
-    *((u8 *)arg0 + 0x83) = 0;
-    *(s16 *)((u8 *)temp_v0->field_31C + 0x24) = 0x3C;
-    temp_v0->field_31C->pad14[0x106] = 2;
-    actorStartAnimation(arg0, 0x7F, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+    self = &actors[actor - actors];
+    self->playerData->playerMode = 9;
+    actorStartActionList(actor, 0x1D, 1.0f, 0);
+    actorStartActionList(actor, 0x1E, 1.0f, 0);
+    actor->disable_jump = 0x14;
+    actor->disable_run = 0;
+    actor->unk83 = 0;
+    self->playerData->unk24 = 0x3C;
+    self->playerData->unk11A = 2;
+    actorStartAnimation(actor, 0x7F, 1.0f, 0.0f, 0.0f, 0.0f, 0);
 }
 
 void actorStopActionList(void *, s32);
 
-void func_150634E4(Game90840Actor *arg0) {
-    Game90840Actor *temp_v0;
+void func_150634E4(struct127 *actor) {
+    struct127 *self;
 
-    temp_v0 = &actors[arg0 - actors];
-    temp_v0->field_31C->pad14[0x64] = 0;
-    temp_v0->field_31C->pad14[0x106] = 0;
-    actorStopActionList(arg0, 0x1D);
-    actorStopActionList(arg0, 0x1E);
-    *(u8 *)((u8 *)arg0 + 0x8A) = 0;
-    *(u8 *)((u8 *)arg0 + 0x89) = 0;
-    *(u8 *)((u8 *)arg0 + 0x83) = 0;
+    self = &actors[actor - actors];
+    self->playerData->playerMode = 0;
+    self->playerData->unk11A = 0;
+    actorStopActionList(actor, 0x1D);
+    actorStopActionList(actor, 0x1E);
+    actor->disable_jump = 0;
+    actor->disable_run = 0;
+    actor->unk83 = 0;
 }
-void func_15063570(Game90840Actor *arg0) {
-    Game90840Actor *actor;
+void func_15063570(struct127 *actor) {
+    struct127 *self;
 
-    actor = &actors[arg0 - actors];
-    actor->field_31C->pad14[0x64] = 0x3B;
-    actor->field_31C->pad14[0x106] = 2;
-    actorStartActionList(arg0, 0x89, 1.0f, 0);
-    *((u8 *)arg0 + 0x8A) = 0x14;
-    *((u8 *)arg0 + 0x89) = 0;
-    *((u8 *)arg0 + 0x83) = 0;
-    actorStartAnimation(arg0, 0x221, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+    self = &actors[actor - actors];
+    self->playerData->playerMode = 0x3B;
+    self->playerData->unk11A = 2;
+    actorStartActionList(actor, 0x89, 1.0f, 0);
+    actor->disable_jump = 0x14;
+    actor->disable_run = 0;
+    actor->unk83 = 0;
+    actorStartAnimation(actor, 0x221, 1.0f, 0.0f, 0.0f, 0.0f, 0);
 }
 
 void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
 
-void func_15063628(Game90840Actor *arg0, f32 arg1) {
-    Game90840Inner *inner = arg0->field_31C;
+void func_15063628(struct127 *actor, f32 maxDist) {
+    Game90840Player *player = (Game90840Player *)actor->playerData;
 
-    func_15081690(arg0, inner->field_13C, inner->field_140, inner->field_144,
-                  inner->field_130, inner->field_134, inner->field_138,
-                  (u8 *)inner + 0xB0, arg1, 0, 0, 0, -1, 0, 0);
-    func_150636A4(arg0);
+    func_15081690(actor, player->rayStart.x, player->rayStart.y, player->rayStart.z,
+                  player->rayDirection.x, player->rayDirection.y, player->rayDirection.z,
+                  &player->hit, maxDist, 0, 0, 0, -1, 0, 0);
+    func_150636A4(actor);
 }
 
-void func_150636A4(Game90840Actor *arg0) {
-    void *temp_a1;
-    void *temp_v0;
+void func_150636A4(struct127 *actor) {
+    struct127 *hitActor;
+    Game90840Player *target;
 
-    temp_v0 = *(void **)((u8 *)arg0->field_31C + 0xB0);
-    if (temp_v0 != 0) {
-        temp_a1 = *(void **)((u8 *)temp_v0 + 0x31C);
-        if (*(void **)((u8 *)temp_v0 + 0x31C) != 0) {
-            *(s8 *)((u8 *)temp_a1 + 0x195) = 0x1E;
-            *(s8 *)((u8 *)*(void **)((u8 *)temp_v0 + 0x31C) + 0x196) =
-                (s8)(arg0 - actors);
+    hitActor = ((Game90840Player *)actor->playerData)->hit.actor;
+    if (hitActor != 0) {
+        target = (Game90840Player *)hitActor->playerData;
+        if (hitActor->playerData != 0) {
+            target->field_195 = 0x1E;
+            ((Game90840Player *)hitActor->playerData)->field_196 =
+                (s8)(actor - actors);
         }
     }
 }
-typedef struct Game90840Requests {
-    u8 pad0[0x78];
-    u8 action;
-    u8 pad79[0x36];
-    u8 soundPending;
-    u8 padB0[0xFA];
-    s16 count;
-    u8 pad1AC[8];
-    u8 pending;
-} Game90840Requests;
 
 extern s8 D_800CC2B0;
 extern u8 currentActorIndex;
-extern Game90840Actor *currentActor;
-void func_15063628(Game90840Actor *, f32);
-void func_15063FA0(Game90840Actor *, s32);
-void func_151D57F8(Game90840Actor *, s32);
-s32 func_15081E78(Game90840Actor *, void *, s32);
+extern struct127 *currentActor;
+void func_15063628(struct127 *, f32);
+void func_15063FA0(struct127 *, s32);
+void func_151D57F8(struct127 *, s32);
+s32 func_15081E78(struct127 *, void *, s32);
 s32 func_10010894(void *);
 void func_10010558(u16, void *, s32, s32, s32, s32);
 void func_150FFCC8(void *, void *, void *, void *, void *);
 void func_150FFD84(f32 *, f32 *, u8, s32);
 
 void func_150636F0(void) {
-    Game90840Actor *actor;
+    struct127 *actor;
     s32 index;
     s32 action;
     f32 position[3];
     f32 direction[3];
     f32 side[3];
     f32 up[3];
-    Game90840Requests *requests;
+    Game90840Player *requests;
     void *resource;
 
     D_800CC2B0 = 0;
     actor = actors;
     index = 0;
     do {
-        if ((*(s32 *)actor != 0) && (actor->field_31C != 0) &&
-            (((Game90840Requests *)actor->field_31C)->pending != 0)) {
+        if ((actor->interaction_state != 0) && (actor->playerData != 0) &&
+            (((Game90840Player *)actor->playerData)->pending != 0)) {
             currentActorIndex = index;
             currentActor = actor;
-            requests = (Game90840Requests *)actor->field_31C;
+            requests = (Game90840Player *)actor->playerData;
             if (requests->pending & 1) {
                 func_15063628(actor, 0.0f);
-                requests = (Game90840Requests *)actor->field_31C;
+                requests = (Game90840Player *)actor->playerData;
             }
             if (requests->pending & 4) {
                 func_151D57F8(actor, 0);
-                requests = (Game90840Requests *)actor->field_31C;
+                requests = (Game90840Player *)actor->playerData;
             }
             if (requests->pending & 8) {
                 func_151D57F8(actor, 1);
-                requests = (Game90840Requests *)actor->field_31C;
+                requests = (Game90840Player *)actor->playerData;
             }
             if (requests->pending & 2) {
-                action = requests->action & ~0x80;
+                action = requests->playerMode & ~0x80;
                 switch (action) {
                 case 0x18:
                 case 0x41:
                     func_15063FA0(actor, 6);
-                    requests = (Game90840Requests *)actor->field_31C;
+                    requests = (Game90840Player *)actor->playerData;
                     requests->count++;
-                    resource = *(void **)((u8 *)actor + 0x318);
+                    resource = actor->camera;
                     if (resource != 0) {
                         func_1512D2E4(resource, 1);
                     }
@@ -200,16 +214,16 @@ void func_150636F0(void) {
                     } else {
                         func_15063FA0(actor, 0x12);
                     }
-                    requests = (Game90840Requests *)actor->field_31C;
+                    requests = (Game90840Player *)actor->playerData;
                     requests->count++;
-                    resource = *(void **)((u8 *)actor + 0x318);
+                    resource = actor->camera;
                     if (resource != 0) {
                         func_1512D2E4(resource, 1);
                     }
                     break;
                 case 0x24:
-                    if (func_15081E78(actor, (u8 *)requests + 0xB0, 7) != 2) {
-                        requests = (Game90840Requests *)actor->field_31C;
+                    if (func_15081E78(actor, &requests->hit, 7) != 2) {
+                        requests = (Game90840Player *)actor->playerData;
                         if (requests->soundPending != 0) {
                             requests->soundPending = 0;
                             if (func_10010894(actor) == 0) {
@@ -218,25 +232,25 @@ void func_150636F0(void) {
                             }
                         }
                     }
-                    resource = *(void **)((u8 *)actor + 0x318);
+                    resource = actor->camera;
                     if (resource != 0) {
                         func_1512D2E4(resource, 1);
                     }
                     break;
                 case 0x3B:
-                    func_15081E78(actor, (u8 *)requests + 0xB0, 0x10);
+                    func_15081E78(actor, &requests->hit, 0x10);
                     func_150FFCC8(actor, position, direction, side, up);
                     func_150FFD84(position, direction, 0xFF, 1);
                     break;
                 case 0x23:
-                    func_15081E78(actor, (u8 *)requests + 0xB0, 8);
-                    resource = *(void **)((u8 *)actor + 0x318);
+                    func_15081E78(actor, &requests->hit, 8);
+                    resource = actor->camera;
                     if (resource != 0) {
                         func_1512D2E4(resource, 0);
                     }
                     break;
                 }
-                requests = (Game90840Requests *)actor->field_31C;
+                requests = (Game90840Player *)actor->playerData;
             }
             requests->pending = 0;
         }
@@ -246,8 +260,8 @@ void func_150636F0(void) {
 }
 extern s16 D_800CC2B2;
 
-s16 func_150639BC(Game90840Actor *arg0) {
-    D_800CC2B2 = (arg0->field_7A - arg0->field_31C->field_12) - func_15063390(arg0);
+s16 func_150639BC(struct127 *actor) {
+    D_800CC2B2 = (actor->unk7A - actor->playerData->unk12) - func_15063390(actor);
     if (D_800CC2B2 >= 0x3E81) {
         D_800CC2B2 = 0x3E80;
     }
@@ -258,37 +272,37 @@ s16 func_150639BC(Game90840Actor *arg0) {
 }
 
 extern s16 D_800CC264;
-extern void *D_800CC284;
+extern OSContPad *D_800CC284;
 extern f32 D_800CC2B4;
 
-s32 func_15063A38(Game90840Actor *arg0, s32 arg1, s32 arg2) {
-    s16 temp_v1;
-    u16 temp_t0;
-    u16 temp_t3;
+s32 func_15063A38(struct127 *actor, s32 arg1, s32 arg2) {
+    s16 turn;
+    u16 lowAngle;
+    u16 highAngle;
 
     if (arg1 & arg2) {
-        D_800CC2B2 = *(s8 *)((u8 *)D_800CC284 + 2) * 0xC8;
-        if (arg0->field_31C->pad14[0x70] != 0) {
-            D_800CC2B2 = func_150639BC(arg0);
+        D_800CC2B2 = D_800CC284->stick_x * 0xC8;
+        if (actor->playerData->unk84 != 0) {
+            D_800CC2B2 = func_150639BC(actor);
         }
         D_800CC2B4 = 12.0f;
-        D_800CC2B2 = arg0->field_31C->field_12 + ((s32) (D_800CC2B2 * D_800CC264) / 2000);
-        temp_v1 = D_800CC2B2;
-        if (temp_v1 < -0x2328) {
-            temp_t0 = (arg0->field_7A - temp_v1) - 0x2328;
-            arg0->field_7A = temp_t0;
-            *(u16 *)((u8 *)arg0 + 0x76) = temp_t0;
+        D_800CC2B2 = actor->playerData->unk12 + ((s32) (D_800CC2B2 * D_800CC264) / 2000);
+        turn = D_800CC2B2;
+        if (turn < -0x2328) {
+            lowAngle = (actor->unk7A - turn) - 0x2328;
+            actor->unk7A = lowAngle;
+            actor->movingAngle = lowAngle;
             D_800CC2B2 = -0x2328;
-            temp_v1 = D_800CC2B2;
+            turn = D_800CC2B2;
         }
-        if (temp_v1 >= 0x2329) {
-            temp_t3 = (arg0->field_7A - temp_v1) + 0x2328;
-            arg0->field_7A = temp_t3;
-            *(u16 *)((u8 *)arg0 + 0x76) = temp_t3;
+        if (turn >= 0x2329) {
+            highAngle = (actor->unk7A - turn) + 0x2328;
+            actor->unk7A = highAngle;
+            actor->movingAngle = highAngle;
             D_800CC2B2 = 0x2328;
-            temp_v1 = D_800CC2B2;
+            turn = D_800CC2B2;
         }
-        arg0->field_31C->field_12 = temp_v1;
+        actor->playerData->unk12 = turn;
         return 1;
     }
     return 0;
@@ -298,95 +312,83 @@ void func_1506AC8C(void *, s32, void *);
 void matrixTransformOffset(f32 *, f32 *, s32);
 
 typedef struct Game90840ActionPacket {
-    Game90840Actor *actor;
+    struct127 *actor;
     f32 position[3];
     s32 actorIndex;
 } Game90840ActionPacket;
 
-void func_15063B64(Game90840Actor *arg0) {
+void func_15063B64(struct127 *actor) {
     s32 animation;
     Game90840ActionPacket packet;
     s32 count;
 
-    if ((*((u8 *)arg0 + 4) == 0x75) || (*((u8 *)arg0 + 4) == 0xB1)) {
+    if ((actor->id == 0x75) || (actor->id == 0xB1)) {
         animation = 0x64;
     } else {
         animation = 0x2C;
     }
-    if (func_1503195C(arg0, animation, 0) != 0) {
-        if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) {
-            matrixTransformOffset(0, packet.position, *(s32 *)((u8 *)arg0 + 0x1D4) + 0x100);
+    if (func_1503195C(actor, animation, 0) != 0) {
+        if (actor->matrices != 0) {
+            matrixTransformOffset(0, packet.position, (s32)actor->matrices + 0x100);
         } else {
-            packet.position[0] = arg0->x;
-            packet.position[1] = *(f32 *)((u8 *)arg0 + 0x18);
-            packet.position[2] = arg0->z;
+            packet.position[0] = actor->x_position;
+            packet.position[1] = actor->y_position;
+            packet.position[2] = actor->z_position;
         }
-        packet.actorIndex = (arg0 - actors) + 1;
-        packet.actor = arg0;
-        func_1506AC8C(arg0, 0xB, &packet);
-        actorStopActionList(arg0, animation);
-        count = *(u8 *)((u8 *)arg0->field_31C + 0x19A);
+        packet.actorIndex = (actor - actors) + 1;
+        packet.actor = actor;
+        func_1506AC8C(actor, 0xB, &packet);
+        actorStopActionList(actor, animation);
+        count = actor->playerData->grenade_count;
         if (count != 0) {
-            *(u8 *)((u8 *)arg0->field_31C + 0x19A) = count - 1;
+            actor->playerData->grenade_count = count - 1;
         }
-        ((u8 *)arg0->field_31C)[0x11A] = 0;
+        actor->playerData->unk11A = 0;
     }
 }
-Game90840Actor *func_15063C60(Game90840Actor *arg0, s32 arg1) {
+struct127 *func_15063C60(struct127 *parent, s32 id) {
     s32 index;
 
     for (index = 0; index < 25; index++) {
-        if ((*(s32 *)&actors[index] != 0) &&
-            (arg1 == actors[index].pad0[4]) &&
-            (((arg0 - actors) + 1) == actors[index].pad20[0x45])) {
+        if ((actors[index].interaction_state != 0) &&
+            (id == actors[index].id) &&
+            (((parent - actors) + 1) == actors[index].linkedActorSlot)) {
             return &actors[index];
         }
     }
     return 0;
 }
-s32 func_15063E84(void *arg0, u16 arg1, u16 arg2, s32 arg3, s32 arg4) {
+s32 func_15063E84(struct127 *actor, u16 animation, u16 arg2, s32 arg3, s32 arg4) {
     if ((arg4 & 0x4000) &&
-        (*(f32 *)((u8 *)arg0 + 0x28) == 0.0f) &&
-        (*(f32 *)((u8 *)arg0 + 0x20) <= 0.0f)) {
-        if (((*(u8 **)((u8 *)arg0 + 0x31C))[0x95] == 0) &&
-            (arg1 != *(u16 *)((u8 *)arg0 + 0x84)) &&
-            (((*(u8 **)((u8 *)arg0 + 0x31C))[0x11A] == 0) ||
-             ((*(u8 **)((u8 *)arg0 + 0x31C))[0x11A] == 2)) &&
-            ((*(u8 **)((u8 *)arg0 + 0x31C))[0x27] == 0)) {
-            if ((arg3 != 0) && (*(u8 *)((u8 *)arg0 + 0x8A) != 0)) {
+        (actor->heightAboveGround == 0.0f) &&
+        (actor->y_velocity <= 0.0f)) {
+        if ((((Game90840Player *)actor->playerData)->field_95 == 0) &&
+            (actor->animationIndex.uh != animation) &&
+            ((actor->playerData->unk11A == 0) ||
+             (actor->playerData->unk11A == 2)) &&
+            (actor->playerData->unk27 == 0)) {
+            if ((arg3 != 0) && (actor->disable_jump != 0)) {
                 return 0x3E7;
             }
             if (arg2 & 1) {
-                *(u8 *)((u8 *)arg0 + 0x8A) = 0x14;
+                actor->disable_jump = 0x14;
             }
             if (arg3 != 0) {
-                if ((*(u8 **)((u8 *)arg0 + 0x31C))[0x11A] == 2) {
+                if (actor->playerData->unk11A == 2) {
                     return 0x3E7;
                 }
-                (*(u8 **)((u8 *)arg0 + 0x31C))[0x11A] = 1;
+                actor->playerData->unk11A = 1;
             } else {
-                (*(u8 **)((u8 *)arg0 + 0x31C))[0x11A] = 3;
+                actor->playerData->unk11A = 3;
             }
-            (*(u8 **)((u8 *)arg0 + 0x31C))[0x78] = arg3;
-            *(u8 *)((u8 *)arg0 + 0x89) = 0xFF;
-            *(u8 *)((u8 *)arg0 + 0x83) = 0xFF;
-            return arg1;
+            actor->playerData->playerMode = arg3;
+            actor->disable_run = 0xFF;
+            actor->unk83 = 0xFF;
+            return animation;
         }
     }
     return 0x3E7;
 }
-
-typedef struct {
-    u8 pad0[0xB8];
-    Vec3f target;
-    u8 padC4[0x45];
-    u8 aiming;
-    u8 pad10A[0x32];
-    Vec3f position;
-    u8 pad148[0x24];
-    f32 heading;
-    f32 pitch;
-} Game90840AimState;
 
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
@@ -401,7 +403,7 @@ extern f32 D_80099794;
 extern f32 D_80099798;
 extern f32 D_8009979C;
 
-void func_15063FA0(Game90840Actor *arg0, s32 arg1) {
+void func_15063FA0(struct127 *actor, s32 arg1) {
     f32 horizontal;
     f32 verticalVelocity;
     f32 unusedDirection;
@@ -430,19 +432,19 @@ void func_15063FA0(Game90840Actor *arg0, s32 arg1) {
         magnitude = 500.0f;
         break;
     }
-    radians = ((Game90840AimState *)arg0->field_31C)->heading * D_80099790;
+    radians = ((Game90840Player *)actor->playerData)->heading * D_80099790;
     horizontalOffset[0] = func_15047D60(radians) * radius;
     horizontalOffset[1] = func_15047C00(radians) * radius;
-    position.x = horizontalOffset[0] + ((Game90840AimState *)arg0->field_31C)->position.x;
-    position.y = ((Game90840AimState *)arg0->field_31C)->position.y + height;
-    position.z = horizontalOffset[1] + ((Game90840AimState *)arg0->field_31C)->position.z;
-    if (((Game90840AimState *)arg0->field_31C)->aiming == 0) {
-        pitch = -((Game90840AimState *)arg0->field_31C)->pitch;
-        heading = ((Game90840AimState *)arg0->field_31C)->heading + 90.0f;
+    position.x = horizontalOffset[0] + ((Game90840Player *)actor->playerData)->rayStart.x;
+    position.y = ((Game90840Player *)actor->playerData)->rayStart.y + height;
+    position.z = horizontalOffset[1] + ((Game90840Player *)actor->playerData)->rayStart.z;
+    if (((Game90840Player *)actor->playerData)->hit.type == 0) {
+        pitch = -((Game90840Player *)actor->playerData)->pitch;
+        heading = ((Game90840Player *)actor->playerData)->heading + 90.0f;
     } else {
-        deltaX = ((Game90840AimState *)arg0->field_31C)->target.x - position.x;
-        deltaY = ((Game90840AimState *)arg0->field_31C)->target.y - position.y;
-        deltaZ = ((Game90840AimState *)arg0->field_31C)->target.z - position.z;
+        deltaX = ((Game90840Player *)actor->playerData)->hit.hit.x - position.x;
+        deltaY = ((Game90840Player *)actor->playerData)->hit.hit.y - position.y;
+        deltaZ = ((Game90840Player *)actor->playerData)->hit.hit.z - position.z;
         pitch = func_150484A0(deltaY, sqrtf(deltaX * deltaX + deltaZ * deltaZ)) * D_80099794;
         heading = func_150484A0(deltaX, deltaZ) * D_80099798;
     }
@@ -457,7 +459,7 @@ s32 func_1505DADC(void *, u16 *, s32, s32, s32);
 
 u16 func_150641D8(void *arg0, u16 arg1, u16 arg2, u16 arg3) {
     u16 selected;
-    u8 *actor = arg0;
+    struct127 *actor = arg0;
     u16 output;
 
     output = 0;
@@ -465,72 +467,71 @@ u16 func_150641D8(void *arg0, u16 arg1, u16 arg2, u16 arg3) {
     if (randomU32() & 1) {
         selected = arg2;
     }
-    if ((arg1 == *(u16 *)(actor + 0x84)) || (arg2 == *(u16 *)(actor + 0x84))) {
-        if (actor[0x107] < 0x28) {
+    if ((actor->animationIndex.uh == arg1) || (actor->animationIndex.uh == arg2)) {
+        if (actor->unk107 < 0x28) {
             return 0x3E7;
         }
         selected = arg3;
     }
-    if (arg3 == *(u16 *)(actor + 0x84)) {
+    if (actor->animationIndex.uh == arg3) {
         selected = 0x3E7;
     }
     if (func_1505DADC(actor, &output, 0, 0xFE, 0x40) != 0xFF) {
-        *(u16 *)(actor + 0x76) = output;
+        actor->movingAngle = output;
     }
-    *(u8 *)(actor + 0x83) = 0xFF;
+    actor->unk83 = 0xFF;
     return selected;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_90840/func_150642AC.s")
 
-void func_150649A0(u32 arg0, u32 arg1) {
-    Game90840Value *first = actors[arg1].field_2D0;
-    Game90840Value *second = actors[arg0].field_2D0;
+void func_150649A0(u32 srcIndex, u32 destIndex) {
+    struct197 *dest = actors[destIndex].unk2D0;
+    struct197 *source = actors[srcIndex].unk2D0;
 
-    if ((first != 0) && (second != 0)) {
-        f32 limit = first->field_18;
+    if ((dest != 0) && (source != 0)) {
+        f32 limit = dest->unk18;
 
-        first->field_8 = second->field_8;
-        if (limit <= first->field_8) {
-            first->field_8 = limit - 1.0f;
+        dest->unk8 = source->unk8;
+        if (limit <= dest->unk8) {
+            dest->unk8 = limit - 1.0f;
         }
     }
 }
-void func_150649A0(u32, u32);
 
-void func_15064A14(Game90840Actor *arg0) {
-    u8 *actor;
+void func_15064A14(struct127 *actor) {
+    struct127 *parent;
     s32 animation;
-    void *other;
+    Game90840Player *player;
 
-    actor = (u8 *)(&actors[*((u8 *)arg0 + 0x65)] - 1);
+    parent = &actors[actor->linkedActorSlot - 1];
     animation = 0xF;
 
-    if (actor[4] == 0xC) {
+    if (parent->id == 0xC) {
         animation = 0x5A;
-        if ((*(u16 *)(actor + 0x84)) == 0xC) {
+        if (parent->animationIndex.uh == 0xC) {
             animation = 0x5B;
-        } else if ((*(u16 *)(actor + 0x84)) == 0xD) {
+        } else if (parent->animationIndex.uh == 0xD) {
             animation = 0x5C;
         }
-    } else if (actor[4] == 0x53) {
+    } else if (parent->id == 0x53) {
         animation = 0x8C;
-        if ((*(u16 *)(actor + 0x84)) == 0xB) {
+        if (parent->animationIndex.uh == 0xB) {
             animation = 0xA2;
-        } else if ((*(u16 *)(actor + 0x84)) == 0xD) {
+        } else if (parent->animationIndex.uh == 0xD) {
             animation = 0xA3;
         }
-    } else if (actor[4] == 0x21) {
+    } else if (parent->id == 0x21) {
         animation = 0x169;
-    } else if (actor[4] == 0x8A) {
+    } else if (parent->id == 0x8A) {
         s32 active;
 
-        other = arg0->field_31C;
-        if (other != 0 && *(u8 *)((u8 *)other + 0x1B2) != 0) {
+        player = (Game90840Player *)actor->playerData;
+        if (player != 0 && player->field_1B2 != 0) {
             active = 1;
         } else {
             active = 0;
         }
-        if (actor[0x232] == 4) {
+        if (parent->unk232 == 4) {
             if (active != 0) {
                 animation = 0x350;
             } else {
@@ -544,9 +545,9 @@ void func_15064A14(Game90840Actor *arg0) {
             }
         }
     }
-    actorStartAnimation(arg0, animation & 0xFFFF, 1.0f, 6.0f,
+    actorStartAnimation(actor, animation & 0xFFFF, 1.0f, 6.0f,
                    0.0f, 0.0f, 0);
-    func_150649A0(*((u8 *)arg0 + 0x65) - 1, currentActorIndex);
+    func_150649A0(actor->linkedActorSlot - 1, currentActorIndex);
 }
 s32 func_1504C078(void);
 s32 func_1504C0B8(void);
@@ -555,129 +556,129 @@ extern u8 D_800B85A4[];
 extern u8 multiplayerActive;
 extern s32 commandArg;
 
-s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
+s32 func_15064B94(struct127 *actor, f32 velocity, f32 arg2, s32 forcedAnim, f32 arg4) {
     s32 anim;
     f32 blend;
     f32 speed;
-    u8 *inner;
+    Game90840Player *player;
 
     anim = 0;
     blend = 4.0f;
-    inner = *(u8 **)(arg0 + 0x31C);
+    player = (Game90840Player *)actor->playerData;
     speed = 1.0f;
-    if (*(s16 *)(inner + 0x46) > 0) {
+    if (player->field_46 > 0) {
         anim = 0x4C;
-        speed = arg1 / 24.0f;
-    } else if (inner[0x4E] == 2) {
+        speed = velocity / 24.0f;
+    } else if (player->field_4E == 2) {
         anim = 5;
-        if ((s8)inner[0x50] > 0) {
+        if (player->field_50 > 0) {
             anim = 0x54;
         }
         blend = 2.0f;
-    } else if (arg0[0x13C] >= 100) {
-        if (*(f32 *)(arg0 + 0x3C) < 1.0f) {
+    } else if (actor->unk13C >= 100) {
+        if (actor->xz_velocity < 1.0f) {
             speed = 1.0f;
             anim = func_1504C078();
         } else {
-            switch (D_800B85A4[currentActor->pad7C[0xC0] * 0x32C]) {
+            switch (D_800B85A4[currentActor->unk13C * 0x32C]) {
             case 0x8C:
-                arg0[0xAA] = 0x5A;
+                actor->unkAA = 0x5A;
                 anim = 0x1A6;
-                speed = arg1 / 6.0f + 0.4f;
-                if (*(f32 *)(arg0 + 0x3C) > 14.0f) {
+                speed = velocity / 6.0f + 0.4f;
+                if (actor->xz_velocity > 14.0f) {
                     anim = 0x1A7;
-                    speed = arg1 / 26.0f + 0.5f;
+                    speed = velocity / 26.0f + 0.5f;
                 }
                 break;
             case 0x57:
-                arg0[0xAA] = 0x5A;
+                actor->unkAA = 0x5A;
                 anim = 0x116;
-                speed = arg1 / 6.0f + 0.4f;
-                if (*(f32 *)(arg0 + 0x3C) > 14.0f) {
+                speed = velocity / 6.0f + 0.4f;
+                if (actor->xz_velocity > 14.0f) {
                     anim = 0x117;
-                    speed = arg1 / 26.0f + 0.5f;
+                    speed = velocity / 26.0f + 0.5f;
                 }
                 break;
             case 0xA8:
             case 0xA9:
-                if (*(f32 *)(arg0 + 0x3C) > 14.0f) {
+                if (actor->xz_velocity > 14.0f) {
                     anim = 0x1B1;
-                    speed = arg1 / 22.0f + 0.4f;
+                    speed = velocity / 22.0f + 0.4f;
                 } else {
                     anim = 0x1B0;
-                    speed = arg1 * 0.0625f + 0.6f;
+                    speed = velocity * 0.0625f + 0.6f;
                 }
                 break;
             case 0x13:
                 anim = 0x14C;
-                speed = arg1 / 6.0f;
+                speed = velocity / 6.0f;
                 break;
             case 0x89:
                 anim = 0x1FB;
-                speed = arg1 / 6.0f;
+                speed = velocity / 6.0f;
                 break;
             default:
-                if (*(f32 *)(arg0 + 0x3C) > 14.0f) {
+                if (actor->xz_velocity > 14.0f) {
                     anim = 0x2E4;
-                    speed = arg1 * 0.0625f + 0.5f;
+                    speed = velocity * 0.0625f + 0.5f;
                 } else {
                     anim = 0xD7;
-                    speed = arg1 / 6.0f + 0.4f;
+                    speed = velocity / 6.0f + 0.4f;
                 }
                 break;
             }
         }
-    } else if (arg3 != 0 && inner[0x78] == 0) {
-        anim = arg3;
-        speed = arg1 / 15.0f + 0.6f;
-    } else if (2.6f < *(f32 *)(arg0 + 0x44) && (*(u16 *)(inner + 0x32) & 1)) {
-        arg0[0xAA] = 0x28;
+    } else if (forcedAnim != 0 && player->playerMode == 0) {
+        anim = forcedAnim;
+        speed = velocity / 15.0f + 0.6f;
+    } else if (2.6f < actor->moveSpeed && (player->field_32 & 1)) {
+        actor->unkAA = 0x28;
         blend = 5.0f;
-        speed = *(f32 *)(arg0 + 0x44) / 15.0f + 0.5f;
+        speed = actor->moveSpeed / 15.0f + 0.5f;
         anim = func_1504C0B8();
-    } else if (inner[0x78] == 0x16) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
-            anim = inner[0x1B2] != 0 ? 0x2C6 : 0xE8;
-            arg0[0xAA] = 0x1E;
-            speed = arg1 * 0.0625f + 0.6f;
+    } else if (player->playerMode == 0x16) {
+        if (actor->moveSpeed >= 1.0f) {
+            anim = player->field_1B2 != 0 ? 0x2C6 : 0xE8;
+            actor->unkAA = 0x1E;
+            speed = velocity * 0.0625f + 0.6f;
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 9) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
+    } else if (player->playerMode == 9) {
+        if (actor->moveSpeed >= 1.0f) {
             if (multiplayerActive == 0) {
-                arg0[0xAA] = 0x37;
+                actor->unkAA = 0x37;
             }
             anim = 0x7E;
             if (multiplayerActive == 0) {
-                speed = arg1 * 0.0625f + 0.6f;
-            } else if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
+                speed = velocity * 0.0625f + 0.6f;
+            } else if (actor->moveSpeed >= 20.0f) {
                 anim = 0x22C;
-                speed = arg1 / 22.0f + 0.4f;
+                speed = velocity / 22.0f + 0.4f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x38) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
+    } else if (player->playerMode == 0x38) {
+        if (actor->moveSpeed >= 1.0f) {
             anim = 0x1E1;
-            if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
+            if (actor->moveSpeed >= 20.0f) {
                 anim = 0x1E2;
-                speed = arg1 / 22.0f + 0.4f;
+                speed = velocity / 22.0f + 0.4f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x39) {
-        if (*(u16 *)(arg0 + 0x84) != 0x1EB) {
-            if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
+    } else if (player->playerMode == 0x39) {
+        if (actor->animationIndex.uh != 0x1EB) {
+            if (actor->moveSpeed >= 1.0f) {
                 anim = 0x1EC;
-                if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
+                if (actor->moveSpeed >= 20.0f) {
                     anim = 0x1ED;
-                    speed = arg1 / 22.0f + 0.4f;
+                    speed = velocity / 22.0f + 0.4f;
                 }
             } else {
                 speed = 1.0f;
@@ -686,13 +687,13 @@ s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
         } else {
             anim = 999;
         }
-    } else if (inner[0x78] == 0x37) {
-        if (*(u16 *)(arg0 + 0x84) != 0x1F4) {
-            if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
+    } else if (player->playerMode == 0x37) {
+        if (actor->animationIndex.uh != 0x1F4) {
+            if (actor->moveSpeed >= 1.0f) {
                 anim = 0x1F5;
-                if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
+                if (actor->moveSpeed >= 20.0f) {
                     anim = 0x1F6;
-                    speed = arg1 / 22.0f + 0.4f;
+                    speed = velocity / 22.0f + 0.4f;
                 }
             } else {
                 speed = 1.0f;
@@ -701,14 +702,14 @@ s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
         } else {
             anim = 999;
         }
-    } else if (inner[0x78] == 0x3B) {
-        if (*(u16 *)(arg0 + 0x84) != 0x222 && *(u16 *)(arg0 + 0x84) != 0x236) {
-            if (*(f32 *)(arg0 + 0x44) >= 1.0f || (s8)inner[0x23] > 0) {
+    } else if (player->playerMode == 0x3B) {
+        if (actor->animationIndex.uh != 0x222 && actor->animationIndex.uh != 0x236) {
+            if (actor->moveSpeed >= 1.0f || player->field_23 > 0) {
                 anim = 0x223;
-                arg0[0xAA] = 0x37;
-                if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
+                actor->unkAA = 0x37;
+                if (actor->moveSpeed >= 20.0f) {
                     anim = 0x224;
-                    speed = arg1 / 22.0f + 0.4f;
+                    speed = velocity / 22.0f + 0.4f;
                 }
             } else {
                 speed = 1.0f;
@@ -717,197 +718,197 @@ s32 func_15064B94(u8 *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
         } else {
             anim = 999;
         }
-    } else if (inner[0x78] == 0x12 || inner[0x78] == 0x18 || inner[0x78] == 0x41) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
-            arg0[0xAA] = 0x50;
+    } else if (player->playerMode == 0x12 || player->playerMode == 0x18 || player->playerMode == 0x41) {
+        if (actor->moveSpeed >= 1.0f) {
+            actor->unkAA = 0x50;
             anim = 0xEC;
-            speed = arg1 * 0.0625f + 0.6f;
-            if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
+            speed = velocity * 0.0625f + 0.6f;
+            if (actor->moveSpeed >= 20.0f) {
                 anim = 0xF8;
-                speed = arg1 / 22.0f + 0.4f;
+                speed = velocity / 22.0f + 0.4f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x24) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
-            arg0[0xAA] = 0x50;
+    } else if (player->playerMode == 0x24) {
+        if (actor->moveSpeed >= 1.0f) {
+            actor->unkAA = 0x50;
             anim = 0x158;
-            speed = arg1 * 0.0625f + 0.6f;
-            if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
+            speed = velocity * 0.0625f + 0.6f;
+            if (actor->moveSpeed >= 20.0f) {
                 anim = 0x159;
-                speed = arg1 / 22.0f + 0.4f;
+                speed = velocity / 22.0f + 0.4f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x22) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
-            arg0[0xAA] = 0x50;
+    } else if (player->playerMode == 0x22) {
+        if (actor->moveSpeed >= 1.0f) {
+            actor->unkAA = 0x50;
             anim = 0x15B;
-            speed = arg1 * 0.0625f + 0.6f;
-            if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
+            speed = velocity * 0.0625f + 0.6f;
+            if (actor->moveSpeed >= 20.0f) {
                 anim = 0x15C;
-                speed = arg1 / 22.0f + 0.4f;
+                speed = velocity / 22.0f + 0.4f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x21) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
-            arg0[0xAA] = 0x6E;
+    } else if (player->playerMode == 0x21) {
+        if (actor->moveSpeed >= 1.0f) {
+            actor->unkAA = 0x6E;
             anim = 0x123;
-            speed = arg1 * 0.0625f + 0.6f;
-            if (*(f32 *)(arg0 + 0x44) >= 15.0f) {
+            speed = velocity * 0.0625f + 0.6f;
+            if (actor->moveSpeed >= 15.0f) {
                 anim = 0x124;
-                speed = arg1 / 27.0f;
+                speed = velocity / 27.0f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x26) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
-            arg0[0xAA] = 0x50;
+    } else if (player->playerMode == 0x26) {
+        if (actor->moveSpeed >= 1.0f) {
+            actor->unkAA = 0x50;
             anim = 0x178;
-            speed = arg1 * 0.0625f + 0.6f;
-            if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
+            speed = velocity * 0.0625f + 0.6f;
+            if (actor->moveSpeed >= 20.0f) {
                 anim = 0x179;
-                speed = arg1 / 22.0f + 0.4f;
+                speed = velocity / 22.0f + 0.4f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x3A) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
-            arg0[0xAA] = 0x50;
+    } else if (player->playerMode == 0x3A) {
+        if (actor->moveSpeed >= 1.0f) {
+            actor->unkAA = 0x50;
             anim = 0x1FB;
-            speed = arg1 * 0.0625f + 0.6f;
+            speed = velocity * 0.0625f + 0.6f;
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x25) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
-            arg0[0xAA] = 0x50;
+    } else if (player->playerMode == 0x25) {
+        if (actor->moveSpeed >= 1.0f) {
+            actor->unkAA = 0x50;
             anim = 0xD7;
-            speed = arg1 * 0.0625f + 0.6f;
-            if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
-                speed = arg1 / 22.0f + 0.4f;
+            speed = velocity * 0.0625f + 0.6f;
+            if (actor->moveSpeed >= 20.0f) {
+                speed = velocity / 22.0f + 0.4f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x2D || inner[0x78] == 0x2E) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
+    } else if (player->playerMode == 0x2D || player->playerMode == 0x2E) {
+        if (actor->moveSpeed >= 1.0f) {
             anim = 0x1B0;
-            speed = arg1 * 0.0625f + 0.6f;
-            if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
+            speed = velocity * 0.0625f + 0.6f;
+            if (actor->moveSpeed >= 20.0f) {
                 anim = 0x1B1;
-                speed = arg1 / 22.0f + 0.4f;
+                speed = velocity / 22.0f + 0.4f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x23) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
-            arg0[0xAA] = 0x50;
+    } else if (player->playerMode == 0x23) {
+        if (actor->moveSpeed >= 1.0f) {
+            actor->unkAA = 0x50;
             anim = 0x161;
-            speed = arg1 * 0.0625f + 0.6f;
-            if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
+            speed = velocity * 0.0625f + 0.6f;
+            if (actor->moveSpeed >= 20.0f) {
                 anim = 0x162;
-                speed = arg1 / 22.0f + 0.4f;
+                speed = velocity / 22.0f + 0.4f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x15) {
-        if (*(f32 *)(arg0 + 0x44) >= 1.0f) {
-            arg0[0xAA] = 0x50;
+    } else if (player->playerMode == 0x15) {
+        if (actor->moveSpeed >= 1.0f) {
+            actor->unkAA = 0x50;
             anim = 0xED;
-            speed = arg1 * 0.0625f + 0.6f;
-            if (*(f32 *)(arg0 + 0x44) >= 20.0f) {
-                speed = arg1 / 22.0f + 0.4f;
+            speed = velocity * 0.0625f + 0.6f;
+            if (actor->moveSpeed >= 20.0f) {
+                speed = velocity / 22.0f + 0.4f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x78] == 0x19 || inner[0x78] == 0x40) {
-        if (*(f32 *)(arg0 + 0x3C) >= 1.0f) {
+    } else if (player->playerMode == 0x19 || player->playerMode == 0x40) {
+        if (actor->xz_velocity >= 1.0f) {
             anim = 0x112;
             blend = 8.0f;
-            speed = arg1 * 0.125f + 0.3f;
-            if (*(f32 *)(arg0 + 0x3C) >= 18.0f) {
+            speed = velocity * 0.125f + 0.3f;
+            if (actor->xz_velocity >= 18.0f) {
                 anim = 0x111;
-                speed = arg1 / 20.0f + 0.3f;
+                speed = velocity / 20.0f + 0.3f;
             }
         } else {
             speed = 1.0f;
             anim = func_1504C078();
         }
-    } else if (inner[0x1A] != 0 && arg2 > 1.0f) {
+    } else if (player->field_1A != 0 && arg2 > 1.0f) {
         anim = 0x6D;
-        speed = arg1 / 6.5f + 0.3f;
-        arg0[0xAA] = 0x28;
+        speed = velocity / 6.5f + 0.3f;
+        actor->unkAA = 0x28;
         blend = 8.0f;
-    } else if (*(s16 *)(inner + 8) > 0) {
+    } else if (player->field_8 > 0) {
         if (arg2 < 1.0f) {
             speed = 1.0f;
             anim = func_1504C078();
         } else {
-            anim = *(u16 *)(inner + 0xE);
-            speed = arg1 / 6.0f + 0.3f;
+            anim = player->field_E;
+            speed = velocity / 6.0f + 0.3f;
             blend = 16.0f;
         }
-    } else if (inner[0x17] != 0) {
+    } else if (player->field_17 != 0) {
         blend = 5.0f;
-        if (*(u16 *)D_800CC284 & 0x2000) {
-            if (*(u16 *)(arg0 + 0x84) != 0x283) {
-                *(f32 *)(arg0 + 0x3C) *= 0.2f;
+        if (D_800CC284->button & 0x2000) {
+            if (actor->animationIndex.uh != 0x283) {
+                actor->xz_velocity *= 0.2f;
                 commandArg = 0xFF010604;
                 func_1506E5FC();
                 speed = 1.0f;
             }
             anim = 0x283;
-            arg0[0x89] = 3;
-            arg0[0x8A] = 3;
+            actor->disable_run = 3;
+            actor->disable_jump = 3;
         } else {
-            if (*(u16 *)(arg0 + 0x84) == 0x283) {
+            if (actor->animationIndex.uh == 0x283) {
                 commandArg = 0xFF010604;
                 func_1506E5FC();
             }
-            if (*(f32 *)(arg0 + 0x44) >= 1.0f && arg0[0x89] == 0) {
-                arg0[0xAA] = 0x2D;
-                speed = *(f32 *)(arg0 + 0x3C) / 9.0f;
+            if (actor->moveSpeed >= 1.0f && actor->disable_run == 0) {
+                actor->unkAA = 0x2D;
+                speed = actor->xz_velocity / 9.0f;
                 anim = 0x4E;
             } else {
                 speed = 1.0f;
                 anim = func_1504C078();
             }
         }
-    } else if ((*(u16 *)(inner + 0x32) & 2) && *(f32 *)(arg0 + 0x44) >= 1.0f) {
-        inner[0x3C] = 0x1C;
-        arg0[0xAA] = 0xF;
+    } else if ((player->field_32 & 2) && actor->moveSpeed >= 1.0f) {
+        player->field_3C = 0x1C;
+        actor->unkAA = 0xF;
         speed = arg4 / 5.0f + 0.3f;
         blend = 8.0f;
         anim = 0x64;
         if (randomU32() % 1000 >= 988) {
             anim = (randomU32() & 1) + 0x65;
             speed = 0.65f;
-            arg0[0x89] = 0xFF;
-            arg0[0x83] = 0xFF;
+            actor->disable_run = 0xFF;
+            actor->unk83 = 0xFF;
         }
     }
     if (anim != 0 && anim != 999) {
-        actorStartAnimation(arg0, anim & 0xFFFF, speed, blend, 0.0f, 0.0f, 0);
+        actorStartAnimation(actor, anim & 0xFFFF, speed, blend, 0.0f, 0.0f, 0);
     }
     return anim;
 }
