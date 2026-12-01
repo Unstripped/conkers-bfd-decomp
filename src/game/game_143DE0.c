@@ -191,12 +191,81 @@ void func_15116D7C(f32 *arg0) {
 }
 s32 func_10003C40(s32, s32, s32, s32);
 void func_10004514(s32, s32, s32, s32);
-extern u8 D_8002AAD0[];
-extern u8 D_80089320[];
+typedef struct Game143DE0RomRange {
+    s32 start;
+    s32 end;
+} Game143DE0RomRange;
+
+typedef struct Game143DE0AnimEntry {
+    u8 romIndex;
+    u8 frameCount;
+} Game143DE0AnimEntry;
+
+extern Game143DE0RomRange D_8002AAD0[];
+extern Game143DE0AnimEntry D_80089320[];
 extern f32 D_800A2FD4;
 extern u8 drawBufferIndex;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_143DE0/func_15116EA4.s")
+void func_15116EA4(u8 *arg0) {
+    s32 size;
+    f32 position;
+    s32 frame;
+    f32 fraction;
+    u32 frameSize;
+    s32 count;
+    s16 *from;
+    s16 *to;
+    s32 current;
+    s32 i;
+    s32 frames;
+    s32 step;
+    u16 index;
+    u8 romIndex;
+
+    index = *(s32 *)(arg0 + 0x3C);
+    romIndex = D_80089320[index].romIndex;
+    current = *(s32 *)(arg0 + 0x84);
+    frames = D_80089320[index].frameCount;
+    size = D_8002AAD0[romIndex].end - D_8002AAD0[romIndex].start;
+    step = *(s32 *)(arg0 + 0x3C) >> 16;
+    if (*(u8 **)(arg0 + 0x80) == NULL) {
+        *(u8 **)(arg0 + 0x80) = (u8 *)func_10003C40(size, 1, 2, 0);
+        func_10004514(D_8002AAD0[romIndex].start, (s32)*(u8 **)(arg0 + 0x80), size, 1);
+    }
+    position = frames * (current * D_800A2FD4);
+    frame = position;
+    fraction = position - frame;
+    if (frames == frame) {
+        fraction = 1.0f;
+        frame--;
+    }
+    frameSize = (size / frames) & ~1;
+    count = frameSize / 6;
+    i = frame + 1;
+    from = (s16 *)(*(u8 **)(arg0 + 0x80) + frame * frameSize);
+    if (frames != i) {
+        to = (s16 *)(*(u8 **)(arg0 + 0x80) + (frame + 1) * frameSize);
+    } else {
+        to = from;
+    }
+    for (i = 0; i < count; i++) {
+        *(s16 *)(*(s32 *)(arg0 + 0x20 + drawBufferIndex * 4) + i * 0x10 + 0) = *(s16 *)(arg0 + 0x10) + ((f32)from[i * 3 + 0] + ((f32)to[i * 3 + 0] - (f32)from[i * 3 + 0]) * fraction);
+        *(s16 *)(*(s32 *)(arg0 + 0x20 + drawBufferIndex * 4) + i * 0x10 + 4) = *(s16 *)(arg0 + 0x12) + ((f32)from[i * 3 + 2] + ((f32)to[i * 3 + 2] - (f32)from[i * 3 + 2]) * fraction);
+        *(s16 *)(*(s32 *)(arg0 + 0x20 + drawBufferIndex * 4) + i * 0x10 + 2) = *(s16 *)(arg0 + 0x14) + ((f32)from[i * 3 + 1] + ((f32)to[i * 3 + 1] - (f32)from[i * 3 + 1]) * fraction);
+    }
+    if (*(s32 *)(arg0 + 0x7C) < current) {
+        current -= step;
+        if (current < *(s32 *)(arg0 + 0x7C)) {
+            current = *(s32 *)(arg0 + 0x7C);
+        }
+    } else if (current < *(s32 *)(arg0 + 0x7C)) {
+        current += step;
+        if (*(s32 *)(arg0 + 0x7C) < current) {
+            current = *(s32 *)(arg0 + 0x7C);
+        }
+    }
+    *(s32 *)(arg0 + 0x84) = current;
+}
 typedef struct Game143DE0Motion {
     u8 pad0[0x3C];
     s32 packedTarget;

@@ -79,7 +79,76 @@ void *func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
 s32 func_1510CE60(s32, s32, s32, s32, void *);
 s32 func_1510D0EC(s32, s32 *, s32, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_305D0/func_150031EC.s")
+void func_150031EC(s32 level) {
+    Game305D0AssetEntry *entries;
+    Game305D0AssetEntry *entry;
+    s32 count;
+    s32 success;
+    Game305D0Asset *asset;
+    u32 index;
+    s32 value;
+    s32 ignored;
+    s32 i;
+    u32 commands;
+
+    if (level >= 0x45) {
+        level = 0;
+    }
+    entries = func_1502B6BC((u32 *)&success, 0, &count, 2, 4, level);
+    D_800B0E50 = entries;
+    for (i = 1; i != 4; i++) {
+        levelAssetCommands[i] = 0;
+        D_800B0E10[i] = 0;
+        D_800B0E40[i] = 0;
+    }
+    func_150034B4();
+    if (success != 0) {
+        D_800B0E30 = (s32)func_10003C40(count * 4, 1, 0, 0);
+        D_800B0E34 = (s32)func_10003C40(count, 1, 0, 0);
+        func_100226F0((void *)D_800B0E34, count);
+        func_100226F0((void *)D_800B0E30, count);
+        D_800B0E38 = count;
+        for (index = 0; index < count; index++) {
+            asset = entries[index].asset;
+            if (asset != NULL && entries[index].present != 0) {
+                if (asset->commands != 0) {
+                    asset->commands += (u32)asset;
+                }
+                if (asset->field8 != 0) {
+                    asset->field8 += (u32)asset;
+                }
+                if (asset->resource != 0) {
+                    asset->resource += (u32)asset;
+                }
+                func_15003120(index, (s32)asset, asset->field20);
+                if (index < 4) {
+                    levelAssetCommands[index] = asset->commands;
+                    commands = levelAssetCommands[index];
+                    D_800B0E10[index] = (s32)(asset + 1);
+                    D_800B0E40[index] = (commands - (u32)(asset + 1)) >> 4;
+                    D_800B0E20[index] = asset->field8;
+                    if (index == 0) {
+                        func_150039BC(asset->resource);
+                        commands = levelAssetCommands[index];
+                    }
+                    func_150049A4((void *)commands, D_800B0E10[index] + 0xFF000000, (s32)asset);
+                    func_1510CE60(levelAssetCommands[index], 0, 1, 0x3F, 0);
+                } else {
+                    func_150049A4((void *)asset->commands, 0, (s32)asset);
+                }
+            }
+        }
+    }
+    if (levelSettings->assetList != 0) {
+        value = D_80082B20[levelSettings->assetList][0];
+        i = 1;
+        while (value != 0) {
+            func_1510D0EC(value, &ignored, 0x3E, 0);
+            value = D_80082B20[levelSettings->assetList][i];
+            i++;
+        }
+    }
+}
 extern s32 D_800B0E58[];
 extern s8 D_800BC448[];
 extern s32 currentLevel;
@@ -110,7 +179,34 @@ extern u16 D_80091D20;
 extern s16 D_800B87A0;
 extern s16 D_800BC444;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_305D0/func_15003570.s")
+void func_15003570(void) {
+    u8 *buf;
+    u32 rom;
+    s32 i;
+    s32 odd;
+    u8 *p;
+    s32 val;
+    s16 *dst;
+
+    buf = func_10003C40(0x10, 1, 2, 0);
+    rom = (u32)&D_1A37E0;
+    dst = &D_800B87A0;
+    for (i = 0; i < 0x1E52; i++) {
+        if ((&D_80091D20)[i]) {} // FAKE: extra size-IV reference ties its priority with the store IV (lower bit wins: size IV s2, store IV s3)
+        if (rom & 1) {
+            rom--;
+            odd = 1;
+        } else {
+            odd = 0;
+        }
+        func_10004514(rom, (s32)buf, 0x10, 1);
+        p = odd + buf;
+        val = (p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3];
+        dst[i] = val;
+        rom += (&D_80091D20)[i] + odd;
+    }
+    func_10004074((s32)buf);
+}
 typedef struct {
     u8 pad0[0x1C];
     s32 resource;
