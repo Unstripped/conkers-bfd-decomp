@@ -176,37 +176,10 @@ void func_15113180(void) {
     }
 }
 typedef struct {
-    u8 transform[0x30];
-    f32 position_x;
-    f32 position_y;
-    f32 position_z;
-    u8 pad_3C[4];
-} Game13F9D0Transform;
-
-typedef struct {
     f32 rotationXDegrees;
     f32 rotationYDegrees;
     f32 rotationZDegrees;
 } Game13F9D0TransformArgs;
-
-typedef struct {
-    s32 field_0;
-    s32 field_4;
-    s32 field_8;
-    s32 field_C;
-    s32 field_10;
-    s32 field_14;
-    s32 field_18;
-    s32 field_1C;
-    s32 field_20;
-    s32 field_24;
-    s32 field_28;
-    s32 field_2C;
-    s32 field_30;
-    s32 field_34;
-    u32 field_38;
-    f32 field_3C;
-} Game13F9D0Matrix;
 
 typedef struct {
     u8 pad_0[0x10];
@@ -250,16 +223,16 @@ typedef struct Game13F9D0AttachedActor {
     u8 pad20[0x70];
     s16 field90;
     u8 pad92[0x142];
-    Game13F9D0Transform *transform1D4;
+    f32 (*transform1D4)[4];
     u8 pad1D8[0x154];
 } Game13F9D0AttachedActor;
 
 s32 func_150859AC(s16, s16);
 void func_150A7790(void *, s32);
 void func_150A7B80(void *);
-void func_150A7CB0(Game13F9D0Matrix *, f32, f32, f32);
+void func_150A7CB0(f32 [4][4], f32, f32, f32);
 void func_150442C0(f32 [4][4], f32, f32, f32);
-void func_1511490C(Game13F9D0Transform *, Game13F9D0MotionArgs *);
+void func_1511490C(f32 [4][4], Game13F9D0MotionArgs *);
 extern s32 maxPlayerIndex;
 extern u8 actors;
 extern u8 D_800DBF08[];
@@ -268,13 +241,13 @@ void func_15113218(void) {
     s32 index;
     Game13F9D0MotionArgs *motion;
     s32 kind;
-    Game13F9D0Transform matrix;
+    f32 matrix[4][4];
     Game13F9D0AttachedActor *actor;
     s32 view;
-    Game13F9D0Transform *parent;
-    s32 pad; // FAKE: frame layout (translation at sp+0x70)
+    f32 (*parent)[4];
+    s32 pad;
     f32 translation[3];
-    s32 pad2[4]; // FAKE: frame layout (frame 0xD8)
+    s32 pad2[4];
 
     for (view = 0; view <= maxPlayerIndex; view++) {
         if (func_150859AC(view, 0) == 0) {
@@ -291,33 +264,32 @@ void func_15113218(void) {
                 continue;
             }
             if (kind < 3) {
-                func_1511490C(&matrix, motion);
-                func_150A7790(&matrix, (s32)(*D_80089250[drawBufferIndex] +
-                                             (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
+                func_1511490C(matrix, motion);
+                func_150A7790(matrix, (s32)(*D_80089250[drawBufferIndex] +
+                                            (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
             } else if (kind > 100 && kind < 125) {
                 actor = (Game13F9D0AttachedActor *)((kind - 100) * 0x32C + (s32)&actors);
                 if (actor->transform1D4 == NULL) {
-                    func_150A7CB0((Game13F9D0Matrix *)&matrix, motion->scaleX, motion->scaleY, motion->scaleZ);
-                    matrix.position_x = actor->xyz[0];
-                    matrix.position_y = actor->xyz[1];
-                    matrix.position_z = actor->xyz[2];
-                    func_150A7790(&matrix, (s32)(*D_80089250[drawBufferIndex] +
-                                                 (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
+                    func_150A7CB0(matrix, motion->scaleX, motion->scaleY, motion->scaleZ);
+                    matrix[3][0] = actor->xyz[0];
+                    matrix[3][1] = actor->xyz[1];
+                    matrix[3][2] = actor->xyz[2];
+                    func_150A7790(matrix, (s32)(*D_80089250[drawBufferIndex] +
+                                                (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
                 } else {
-                    translation[2] = 0.0f;
-                    translation[0] = translation[2];
+                    translation[0] = translation[2] = 0.0f;
                     translation[1] = actor->field90;
                     parent = actor->transform1D4;
-                    func_150A7CB0((Game13F9D0Matrix *)&matrix, motion->scaleX, motion->scaleY, motion->scaleZ);
-                    matrix.position_x = parent->position_x;
-                    matrix.position_y = parent->position_y;
-                    matrix.position_z = parent->position_z;
-                    func_150442C0((f32 (*)[4])&matrix, translation[0], translation[1], translation[2]);
-                    motion->positionX = matrix.position_x;
-                    motion->positionY = matrix.position_y;
-                    motion->positionZ = matrix.position_z;
-                    func_150A7790(&matrix, (s32)(*D_80089250[drawBufferIndex] +
-                                                 (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
+                    func_150A7CB0(matrix, motion->scaleX, motion->scaleY, motion->scaleZ);
+                    matrix[3][0] = parent[3][0];
+                    matrix[3][1] = parent[3][1];
+                    matrix[3][2] = parent[3][2];
+                    func_150442C0(matrix, translation[0], translation[1], translation[2]);
+                    motion->positionX = matrix[3][0];
+                    motion->positionY = matrix[3][1];
+                    motion->positionZ = matrix[3][2];
+                    func_150A7790(matrix, (s32)(*D_80089250[drawBufferIndex] +
+                                                (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
                 }
             } else {
                 func_150A7790(D_800DBF08 + (drawBufferIndex << 6),
@@ -334,30 +306,32 @@ typedef struct Game13F9D0Command {
     u32 word1;
 } Game13F9D0Command;
 
-Game13F9D0Command *func_151135C4(Game13F9D0Command *arg0, s32 arg1, s16 arg2) {
-    s32 viewOffset;
+Game13F9D0Command *func_151135C4(Game13F9D0Command *gdl, s32 arg1, s16 view) {
+    s32 pad;
     s32 flags;
     s32 index;
-    u8 ***table;
 
     if (arg1 == 0) {
         flags = 0;
     } else {
         flags = 0x10;
     }
-    arg0 = func_151733D8(arg0, 0);
-    { Game13F9D0Command *command = arg0++; command->word0 = 0xD9A3FFFF; command->word1 = 0; }
-    { Game13F9D0Command *command = arg0++; command->word0 = 0xD9FFFFFF; command->word1 = 0x20000; }
-    viewOffset = arg2 * 4;
-    table = (u8 ***)((u8 *)&D_80089240 + viewOffset);
-    arg0 = (Game13F9D0Command *)func_1515E544((s32)arg0, *(s32 *)((u8 *)D_800D9E10 + viewOffset), D_800D9E20, D_800D9E21, D_800D9BD0 + arg2 * 0x10 + drawBufferIndex * 8);
-    for (index = 0; index < D_800DBEE8[arg2]; index++) {
-        arg0 = (Game13F9D0Command *)func_151137D4((s32)arg0, ((Game13F9D0DrawEntry *)(**table + index * 4))->index * 0xA0 + placedObjects, (s32)(*D_80089250[drawBufferIndex] + (((Game13F9D0DrawEntry *)(**table + index * 4))->index << 6)), arg2, ((Game13F9D0DrawEntry *)(**table + index * 4))->value, flags);
+    gdl = func_151733D8(gdl, 0);
+    { Game13F9D0Command *command = gdl++; command->word0 = 0xD9A3FFFF; command->word1 = 0; }
+    { Game13F9D0Command *command = gdl++; command->word0 = 0xD9FFFFFF; command->word1 = 0x20000; }
+    gdl = (Game13F9D0Command *)func_1515E544((s32)gdl, D_800D9E10[view], D_800D9E20, D_800D9E21,
+                                             D_800D9BD0 + view * 0x10 + drawBufferIndex * 8);
+    for (index = 0; index < D_800DBEE8[view]; index++) {
+        gdl = (Game13F9D0Command *)func_151137D4(
+            (s32)gdl,
+            (struct Game13F9D0Model *)(((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index * 0xA0 + placedObjects),
+            (s32)(*D_80089250[drawBufferIndex] + (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)),
+            view, ((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->value, flags);
     }
-    { Game13F9D0Command *command = arg0++; command->word0 = 0xDA380003; command->word1 = (u32)&D_80089470; }
-    { Game13F9D0Command *command = arg0++; command->word0 = 0xD9AFFDFF; command->word1 = 0; }
-    { Game13F9D0Command *command = arg0++; command->word0 = 0xD9FFFFFF; command->word1 = 0x20000; }
-    return arg0;
+    { Game13F9D0Command *command = gdl++; command->word0 = 0xDA380003; command->word1 = (u32)&D_80089470; }
+    { Game13F9D0Command *command = gdl++; command->word0 = 0xD9AFFDFF; command->word1 = 0; }
+    { Game13F9D0Command *command = gdl++; command->word0 = 0xD9FFFFFF; command->word1 = 0x20000; }
+    return gdl;
 }
 typedef struct Game13F9D0Model {
     u8 pad0[4];
@@ -777,29 +751,28 @@ void func_150A8050(void *, f32, f32, f32);
  * Compose placement-derived X/Y/Z rotations, expressed in degrees.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-void func_151148A8(Game13F9D0Transform *orientation, Game13F9D0TransformArgs *rotation) {
-    Game13F9D0Transform xzRotation;
+void func_151148A8(f32 orientation[4][4], Game13F9D0TransformArgs *rotation) {
+    f32 xzRotation[4][4];
 
     func_150A8050(orientation, 0.0f, rotation->rotationYDegrees, 0.0f);
-    func_150A8050(&xzRotation, rotation->rotationXDegrees, 0.0f, rotation->rotationZDegrees);
-    func_150A7A48(&xzRotation, orientation, orientation);
+    func_150A8050(xzRotation, rotation->rotationXDegrees, 0.0f, rotation->rotationZDegrees);
+    func_150A7A48(xzRotation, orientation, orientation);
 }
-void func_150A7CB0(Game13F9D0Matrix *, f32, f32, f32);
 
 /* Semantic role: placed_object_build_transform.
  * Add the vertical offset to Y; pass the placement scale floats to the scale matrix.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-void func_1511490C(Game13F9D0Transform *transform,
+void func_1511490C(f32 transform[4][4],
                    Game13F9D0MotionArgs *placedObject) {
-    Game13F9D0Matrix scaleMatrix;
+    f32 scaleMatrix[4][4];
 
     func_151148A8(transform, (Game13F9D0TransformArgs *)placedObject);
-    transform->position_x = (f32)placedObject->positionX;
-    transform->position_y = (f32)placedObject->positionY + placedObject->verticalOffset;
-    transform->position_z = (f32)placedObject->positionZ;
-    func_150A7CB0(&scaleMatrix, placedObject->scaleX, placedObject->scaleY, placedObject->scaleZ);
-    func_150A7A48(&scaleMatrix, transform, transform);
+    transform[3][0] = (f32)placedObject->positionX;
+    transform[3][1] = (f32)placedObject->positionY + placedObject->verticalOffset;
+    transform[3][2] = (f32)placedObject->positionZ;
+    func_150A7CB0(scaleMatrix, placedObject->scaleX, placedObject->scaleY, placedObject->scaleZ);
+    func_150A7A48(scaleMatrix, transform, transform);
 }
 /* Semantic role: placed_object_find_by_id.
  * Return the first matching object address; zero ID or no match returns zero.
