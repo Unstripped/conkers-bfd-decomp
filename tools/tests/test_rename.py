@@ -344,3 +344,166 @@ def test_files_refusals_write_nothing(tmp_path):
         before[tmp_path / "batch.txt"] = (tmp_path / "batch.txt").read_bytes()
         assert _run(tmp_path, "files", str(tmp_path / "batch.txt"), "--no-gen") == 1, row
         assert _snapshot(tmp_path) == before, row
+
+
+ENUM_HDR = "// comment\ntypedef struct N {\n    u8 kind;\n} N;\n"
+
+
+def _enum_batch(tmp_path, text):
+    b = tmp_path / "enums.txt"
+    b.write_text(text)
+    return str(b)
+
+
+def test_enums_converts_subject_uses_and_inserts_before_record_comment(tmp_path, capsys):
+    _tree(tmp_path, {
+        "include/node.h": ENUM_HDR,
+        "src/game/one.c": '#include "types.h"\n#include "node.h"\n'
+                            "s32 f(N *n) {\n"
+                            "    s32 k;\n"
+                            "    switch (n->kind) {\n"
+                            "    case 2:\n        return 1;\n"
+                            "    case 1:\n        return 2;\n"
+                            "    case 7:\n        return 3;\n"
+                            "    }\n"
+                            "    if (n->kind != 0) {\n        n->kind = 1;\n    }\n"
+                            "    k = n->kind;\n"
+                            "    if (k == 2) {\n        return 4;\n    }\n"
+                            "    return 0;\n}\n",
+    })
+    batch = _enum_batch(tmp_path, "include/node.h NodeKind field:N.kind,local:f.k * "
+                                  "NODE_SPLIT=0,NODE_LEAF=1,NODE_CHUNKS=2\n")
+    assert _run(tmp_path, "enums", batch, "-j", "1") == 0
+    assert (tmp_path / "include/node.h").read_text() == (
+        "enum NodeKind {\n    NODE_SPLIT = 0,\n    NODE_LEAF = 1,\n    NODE_CHUNKS = 2\n};\n\n" + ENUM_HDR)
+    src = (tmp_path / "src/game/one.c").read_text()
+    for s in ("case NODE_CHUNKS:", "case NODE_LEAF:", "case 7:", "n->kind != NODE_SPLIT", "n->kind = NODE_LEAF;",
+              "k == NODE_CHUNKS"):
+        assert s in src
+    out = capsys.readouterr().out
+    assert "UNMAPPED src/game/one.c:10:10 7" in out and "enums: 1 applied, 0 refused" in out
+
+
+def test_enums_inserts_above_the_first_listed_field_subjects_record(tmp_path):
+    # subjects are a set elsewhere: the anchor must follow the batch order, not the hash seed's
+    hdr = "// first\ntypedef struct M {\n    u8 kind;\n} M;\n\n" + ENUM_HDR
+    src = '#include "types.h"\n#include "node.h"\ns32 f(M *m, N *n) {\n    return m->kind == 1 || n->kind == 1;\n}\n'
+    for subj, before in (("field:N.kind,field:M.kind", "// comment\n"), ("field:M.kind,field:N.kind", "// first\n")):
+        _tree(tmp_path, {"include/node.h": hdr, "src/game/one.c": src})
+        batch = _enum_batch(tmp_path, f"include/node.h Kind {subj} * KIND_ONE=1\n")
+        assert _run(tmp_path, "enums", batch, "-j", "1") == 0
+        assert "enum Kind {\n    KIND_ONE = 1\n};\n\n" + before in (tmp_path / "include/node.h").read_text(), subj
+
+
+def test_enums_refusals(tmp_path, capsys):
+    _tree(tmp_path, {
+        "include/node.h": ENUM_HDR,
+        "src/game/one.c": '#include "types.h"\n#include "node.h"\n'
+                            "s32 f(N *n) {\n    if (n->kind == 2U) {\n        return 1;\n    }\n"
+                            "    return n->kind == 0;\n}\n",
+        "src/game/two.c": '#include "types.h"\ns32 NODE_TAKEN;\n',
+    })
+    batch = _enum_batch(tmp_path, "include/node.h BadKind field:N.kind * NODE_SPLIT=0,NODE_2=2\n"
+                                  "include/node.h TakenKind field:N.kind * NODE_TAKEN=0,NODE_FREE=1\n"
+                                  "include/node.h NodeKind field:N.kind * NODE_ZERO=0,NODE_TWO=2\n")
+    before = _snapshot(tmp_path)
+    assert _run(tmp_path, "enums", batch, "--dry-run", "-j", "1") == 2
+    assert _snapshot(tmp_path) == before
+    out = capsys.readouterr().out.splitlines()
+    assert any(l.startswith("REFUSE include/node.h BadKind") and l.endswith("constant spells its value: NODE_2 = 2")
+               for l in out)
+    assert any(l.startswith("REFUSE include/node.h TakenKind") and "in use: NODE_TAKEN" in l for l in out)
+    assert any(l.startswith("SUFFIX src/game/one.c:4:") and l.endswith(" 2U") for l in out)
+    assert "enums: 1 applied (dry run), 2 refused" in out
+    assert _run(tmp_path, "enums", batch, "-j", "1") == 2
+    src = (tmp_path / "src/game/one.c").read_text()
+    assert "n->kind == 2U" in src and "n->kind == NODE_ZERO" in src
+
+
+def _undeclared_enum_tree(tmp_path):
+    """one.c includes the enum's header, two.c does not: an @position into two.c makes the edited file fail
+    validation (use of undeclared identifier)."""
+    _tree(tmp_path, {
+        "include/node.h": ENUM_HDR,
+        "src/game/one.c": '#include "types.h"\n#include "node.h"\n'
+                            "s32 f(N *n) {\n    switch (n->kind) {\n    case 1:\n        return 1;\n    }\n    return 0;\n}\n",
+        "src/game/two.c": '#include "types.h"\ns32 g(void) {\n    return 5;\n}\n',
+    })
+    return _enum_batch(tmp_path, "include/node.h BadScope field:N.kind src/game/two.c NODE_A=0,NODE_B=5 "
+                                 "@src/game/two.c:3:12\n"
+                                 "include/node.h NodeKind field:N.kind src/game/one.c NODE_X=0,NODE_Y=1\n")
+
+
+def test_enums_validation_error_refuses_the_line_and_the_batch_continues(tmp_path, capsys):
+    batch = _undeclared_enum_tree(tmp_path)
+    assert _run(tmp_path, "enums", batch, "--dry-run", "-j", "1") == 2
+    out = capsys.readouterr().out.splitlines()
+    assert any(l.startswith("REFUSE include/node.h BadScope") and "src/game/two.c: " in l and "NODE_" in l
+               for l in out)
+    assert "enums: 1 applied (dry run), 1 refused" in out  # the summary line is printed, the second line applies
+
+
+def test_enums_refuses_a_scope_function_the_file_does_not_define(tmp_path, capsys):
+    """`file:FUNC` with a FUNC the file lacks used to scan nothing and pass (a typo or placeholder name scoped
+    the line to no uses at all): refuse it, name the function and the file, and keep the other lines."""
+    _tree(tmp_path, {
+        "include/node.h": ENUM_HDR,
+        "src/game/one.c": '#include "types.h"\n#include "node.h"\n'
+                            "s32 f(N *n) {\n    switch (n->kind) {\n    case 1:\n        return 1;\n    }\n    return 0;\n}\n",
+    })
+    batch = _enum_batch(tmp_path, "include/node.h Typo field:N.kind src/game/one.c:nope NODE_A=0,NODE_B=1\n"
+                                  "include/node.h NodeKind field:N.kind src/game/one.c:f NODE_X=0,NODE_Y=1\n")
+    before = _snapshot(tmp_path)
+    assert _run(tmp_path, "enums", batch, "--dry-run", "-j", "1") == 2
+    assert _snapshot(tmp_path) == before
+    out = capsys.readouterr().out.splitlines()
+    assert any(l.startswith("REFUSE include/node.h Typo") and l.endswith("scope function nope not defined in src/game/one.c")
+               for l in out)
+    assert "enums: 1 applied (dry run), 1 refused" in out
+
+
+def test_numeric_tags_switch_line_and_refuses_commented_line(tmp_path, capsys):
+    _tree(tmp_path, {"src/game/one.c": '#include "types.h"\n'
+                                         "s32 f(s32 i) {\n"
+                                         "    switch (i) {  \n    case 1:\n        return 2;\n    }\n"
+                                         "    switch (i) { // seen\n    case 3:\n        return 4;\n    }\n"
+                                         "    return 0;\n}\n"})
+    batch = _enum_batch(tmp_path, "src/game/one.c:3 loop  index\nsrc/game/one.c:7 roll\n"
+                                  "src/game/one.c:4 not a switch\n")
+    assert _run(tmp_path, "numeric", batch) == 2
+    lines = (tmp_path / "src/game/one.c").read_text().split("\n")
+    assert lines[2] == "    switch (i) { // NUMERIC: loop index"
+    assert lines[6] == "    switch (i) { // seen"
+    out = capsys.readouterr().out
+    assert "REFUSE src/game/one.c:7 roll: the line already has a comment" in out
+    assert "REFUSE src/game/one.c:4 not a switch: no `switch (` on the line" in out
+    assert "numeric: 1 applied, 2 refused" in out
+
+
+def test_enums_refuses_sdk_names_subjects_and_proto_targets(tmp_path, capsys):
+    """Conker includes the SDK from lib/ultralib/include: a name the SDK already spells is in use, a subject the
+    SDK declares keeps the SDK's macros, and a generated include/proto/ header is never a target."""
+    _tree(tmp_path, {
+        "lib/ultralib/include/PR/os.h": "#define NODE_SDK 3\ntypedef struct OSThing {\n    u8 type;\n} OSThing;\n",
+        "include/node.h": ENUM_HDR,
+        "include/proto/game/one.h": "s32 f(N *n, OSThing *t);\n",
+        "src/game/one.c": '#include "types.h"\n#include "node.h"\n#include "PR/os.h"\n'
+                          "s32 f(N *n, OSThing *t) {\n    if (t->type == 1) {\n        return 1;\n    }\n"
+                          "    return n->kind == 1;\n}\n",
+    })
+    batch = _enum_batch(tmp_path, "include/node.h SdkKind field:N.kind * NODE_SDK=0,NODE_FIRST=1\n"
+                                  "include/node.h ThingType field:OSThing.type * THING_ZERO=0,THING_ONE=1\n"
+                                  "include/proto/game/one.h ProtoKind field:N.kind * PROTO_ZERO=0,PROTO_ONE=1\n"
+                                  "include/node.h NodeKind field:N.kind * NODE_ZERO=0,NODE_ONE=1\n")
+    before = _snapshot(tmp_path)
+    assert _run(tmp_path, "enums", batch, "--dry-run", "-j", "1") == 2
+    assert _snapshot(tmp_path) == before
+    out = capsys.readouterr().out.splitlines()
+    assert any(l.startswith("REFUSE include/node.h SdkKind") and l.endswith("in use: NODE_SDK (lib/ultralib/include/PR/os.h:1)")
+               for l in out), out
+    assert any(l.startswith("REFUSE include/node.h ThingType") and l.endswith(
+        "subject field:OSThing.type is declared in the SDK (lib/ultralib/include/PR/os.h): keep the SDK's own spelling")
+        for l in out), out
+    assert any(l.startswith("REFUSE include/proto/game/one.h ProtoKind") and "generated prototype header" in l
+               for l in out), out
+    assert "enums: 1 applied (dry run), 3 refused" in out
