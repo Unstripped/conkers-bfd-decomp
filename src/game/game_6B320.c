@@ -378,16 +378,20 @@ void func_1503EB70(void) {
 extern f32 D_80098920;
 extern f32 D_80098924;
 
-#ifdef NON_MATCHING
-/* Stage 6: FP colouring only. Target: D_80098920 in f2, arg1 * k in f0 (arg1 stays f12),
- * arg2 scaled in place in f14. Here k takes f0 and arg1 is scaled in place in f12.
- */
 void func_1503EB78(Game6B320Particle *particle, f32 arg1, f32 arg2, s32 arg3) {
     s32 i;
     f32 spread[3];
     s32 mask;
     s32 base;
+    f32 scale;
 
+    /* arg1 and arg2 both prefer f12 (float parameters passed in a1/a2); the first one
+     * coloured takes it, and the in-place arg2 (3 refs) outranks arg1 (1 ref) unless arg1
+     * gets two more references (Q1417; ties go to the lower bit, arg1). */
+    if (arg1 != 0.0f) { // FAKE: dead use raises arg1's priority so it colours f12 before arg2
+    }
+    if (arg1 != 0.0f) { // FAKE: as above
+    }
     if (arg3 != 0) {
         mask = 0x80;
         base = 0x7F;
@@ -395,11 +399,13 @@ void func_1503EB78(Game6B320Particle *particle, f32 arg1, f32 arg2, s32 arg3) {
         mask = 0xFF;
         base = 0;
     }
-    arg1 *= D_80098920;
+    scale = arg1 * D_80098920;
     arg2 *= D_80098920;
-    spread[0] = arg1;
-    spread[2] = arg1;
+    spread[0] = scale;
+    spread[2] = scale;
     spread[1] = arg2;
+    if (arg3 != 0) { // FAKE: no-code block boundary before the loop; without it the frame grows by an 8-byte uopt temp (0x68)
+    }
     for (i = 0; i < 3; i++) {
         (&particle->velocityX)[i] *= (f32)(s32)((randomU32() & mask) + base) * spread[i] + 2.0f;
     }
@@ -408,10 +414,6 @@ void func_1503EB78(Game6B320Particle *particle, f32 arg1, f32 arg2, s32 arg3) {
     }
     particle->gravity = D_80098924;
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_6B320/func_1503EB78.s")
-#endif
 void func_1510F800(s32);
 s32 func_1510F8D8(s32, s32, s32, s32 *);
 extern f32 D_80098928;

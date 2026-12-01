@@ -33,6 +33,9 @@ void func_1503EA54(s32);
 #ifndef PROTO_SKIP_func_1503EB70
 void func_1503EB70(void);
 #endif
+#ifndef PROTO_SKIP_func_1503EB78
+void func_1503EB78(struct Game6B320Particle *, f32, f32, s32);
+#endif
 #ifndef PROTO_SKIP_func_1503ECA0
 void func_1503ECA0(s32);
 #endif
