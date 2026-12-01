@@ -3,6 +3,7 @@
 #define PROTO_GAME_EFFECTS_HOLTENROPE_H
 #include "types.h"
 struct HoltenRopeEffect;
+struct HoltenRopePair;
 #ifndef PROTO_SKIP_func_151B30B0
 struct HoltenRopeEffect *func_151B30B0(void *, f32, s32, u8, s32);
 #endif
@@ -10,25 +11,28 @@ struct HoltenRopeEffect *func_151B30B0(void *, f32, s32, u8, s32);
 void func_151B3184(struct HoltenRopeEffect *);
 #endif
 #ifndef PROTO_SKIP_func_151B3A34
-void func_151B3A34(void *, s32, u8);
+void func_151B3A34(struct HoltenRopeEffect *, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_151B3A7C
-s32 func_151B3A7C(u8 *);
+s32 func_151B3A7C(struct HoltenRopeEffect *);
 #endif
 #ifndef PROTO_SKIP_func_151B3CF0
 s32 func_151B3CF0(struct HoltenRopeEffect *);
 #endif
 #ifndef PROTO_SKIP_func_151B3F28
-s32 func_151B3F28(void *, f32 *, u8);
+s32 func_151B3F28(struct HoltenRopeEffect *, f32 *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151B42A4
 s32 func_151B42A4(struct HoltenRopeEffect *);
+#endif
+#ifndef PROTO_SKIP_func_151B47D8
+s32 func_151B47D8(struct HoltenRopeEffect *, struct HoltenRopePair *, f32 *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151B48DC
 s32 func_151B48DC(struct HoltenRopeEffect *);
 #endif
 #ifndef PROTO_SKIP_func_151B498C
-s32 func_151B498C(s32, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, s8 *, s8 *);
+s32 func_151B498C(struct HoltenRopeEffect *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, s8 *, s8 *);
 #endif
 #ifndef PROTO_SKIP_func_151B4A14
 u8 func_151B4A14(void *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, s8 *, s8 *);
@@ -37,12 +41,12 @@ u8 func_151B4A14(void *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *, u32 *,
 s32 func_151B4B78(struct HoltenRopeEffect *);
 #endif
 #ifndef PROTO_SKIP_func_151B4C1C
-void func_151B4C1C(u8 *);
+void func_151B4C1C(struct HoltenRopeEffect *);
 #endif
 #ifndef PROTO_SKIP_func_151B4C6C
-void func_151B4C6C(void *);
+void func_151B4C6C(struct HoltenRopeEffect *);
 #endif
 #ifndef PROTO_SKIP_func_151B4C98
-void func_151B4C98(void *);
+void func_151B4C98(struct HoltenRopeEffect *);
 #endif
 #endif

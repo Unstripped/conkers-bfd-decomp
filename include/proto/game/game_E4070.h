@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_E4070_H
 #define PROTO_GAME_GAME_E4070_H
 #include "types.h"
+struct GameE4070Effect;
 #ifndef PROTO_SKIP_func_150B6BC0
 void func_150B6BC0(s32);
 #endif
@@ -15,16 +16,19 @@ void func_150B6D34(void);
 void func_150B6D78(void);
 #endif
 #ifndef PROTO_SKIP_func_150B6DFC
-void func_150B6DFC(void *);
+void func_150B6DFC(struct GameE4070Effect *);
+#endif
+#ifndef PROTO_SKIP_func_150B6E3C
+void func_150B6E3C(struct GameE4070Effect *);
 #endif
 #ifndef PROTO_SKIP_func_150B709C
-void func_150B709C(void *);
+void func_150B709C(struct GameE4070Effect *);
 #endif
 #ifndef PROTO_SKIP_func_150B71A8
-void func_150B71A8(void *);
+void func_150B71A8(struct GameE4070Effect *);
 #endif
 #ifndef PROTO_SKIP_func_150B73F0
-void func_150B73F0(void *);
+void func_150B73F0(struct GameE4070Effect *);
 #endif
 #ifndef PROTO_SKIP_func_150B7484
 void func_150B7484(void);

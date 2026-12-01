@@ -2,14 +2,15 @@
 #ifndef PROTO_GAME_GAME_AEB40_H
 #define PROTO_GAME_GAME_AEB40_H
 #include "types.h"
-struct D5AModelActor;
-struct GameAEB40CommandState;
-struct GameAEB40State;
+#include "game_vec.h"
+struct GameAEB40Actor;
+struct GameAEB40Descriptor;
+struct GameAEB40ModelActor;
 #ifndef PROTO_SKIP_func_15081C20
-s32 func_15081C20(void *, void *, struct GameAEB40State *, s32, s32, f32 *, f32 *);
+s32 func_15081C20(Vec3f *, Vec3f *, struct127 *, Vec3f *, Vec3f *, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_15081E0C
-void func_15081E0C(struct GameAEB40State *, u16, u8);
+void func_15081E0C(struct127 *, u16, u8);
 #endif
 #ifndef PROTO_SKIP_func_150825C0
 s32 func_150825C0(s32, s32);
@@ -18,34 +19,34 @@ s32 func_150825C0(s32, s32);
 void func_1508295C(s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150829D8
-void func_150829D8(struct GameAEB40State *);
+void func_150829D8(struct GameAEB40Actor *);
 #endif
 #ifndef PROTO_SKIP_actorSpawnFromDescriptor
-s32 actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
+s32 actorSpawnFromDescriptor(struct GameAEB40Descriptor *, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150832AC
-void func_150832AC(u8 *);
+void func_150832AC(struct GameAEB40Actor *);
 #endif
 #ifndef PROTO_SKIP_func_15083384
-void func_15083384(struct GameAEB40CommandState *, s32);
+void func_15083384(struct GameAEB40Actor *, s32);
 #endif
 #ifndef PROTO_SKIP_actorStartActionList
-s32 actorStartActionList(s32, s32, f32, s32);
+s32 actorStartActionList(struct GameAEB40Actor *, s32, f32, s32);
 #endif
 #ifndef PROTO_SKIP_actorStopActionList
-void actorStopActionList(void *, s32);
+void actorStopActionList(struct127 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_150837D4
 void func_150837D4(s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150838EC
-s32 func_150838EC(u8 *, s32, s32, f32);
+s32 func_150838EC(struct GameAEB40Actor *, s32, s32, f32);
 #endif
 #ifndef PROTO_SKIP_func_150839B8
-void func_150839B8(void *, s32, void *);
+void func_150839B8(struct GameAEB40Actor *, s32, struct GameAEB40Descriptor *);
 #endif
 #ifndef PROTO_SKIP_func_15083AC8
-s32 func_15083AC8(s32, s32, s32, s32, s32, s32, s32, s32, f32);
+s32 func_15083AC8(struct GameAEB40Actor *, s32, s32, s32, s32, s32, s32, s32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15083DA0
 s32 func_15083DA0(void);
@@ -54,7 +55,7 @@ s32 func_15083DA0(void);
 s32 findDescriptorIndexById(u8);
 #endif
 #ifndef PROTO_SKIP_findActorByUniqueId
-void *findActorByUniqueId(u8);
+struct127 *findActorByUniqueId(u8);
 #endif
 #ifndef PROTO_SKIP_findActorIndexByUniqueId
 s32 findActorIndexByUniqueId(u8);
@@ -63,31 +64,31 @@ s32 findActorIndexByUniqueId(u8);
 s32 func_15084000(s32);
 #endif
 #ifndef PROTO_SKIP_func_15084044
-s32 func_15084044(struct D5AModelActor *, s32);
+s32 func_15084044(struct GameAEB40ModelActor *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1508434C
-void func_1508434C(struct GameAEB40State *);
+void func_1508434C(struct GameAEB40Actor *);
 #endif
 #ifndef PROTO_SKIP_func_150843AC
-void func_150843AC(struct GameAEB40State *, s32);
+void func_150843AC(struct GameAEB40Actor *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15084488
-void func_15084488(u8 *, s32, s32);
+void func_15084488(struct GameAEB40Descriptor *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15084558
-void func_15084558(struct GameAEB40State *);
+void func_15084558(struct GameAEB40Actor *);
 #endif
 #ifndef PROTO_SKIP_func_150849A0
 s32 func_150849A0(void *);
 #endif
 #ifndef PROTO_SKIP_func_150849CC
-u8 func_150849CC(u8 *, s32 *);
+u8 func_150849CC(struct GameAEB40Actor *, s32 *);
 #endif
 #ifndef PROTO_SKIP_func_15084A18
 void func_15084A18(void);
 #endif
 #ifndef PROTO_SKIP_func_15084C30
-void func_15084C30(void *);
+void func_15084C30(struct GameAEB40Actor *);
 #endif
 #ifndef PROTO_SKIP_func_15084CB0
 s32 func_15084CB0(s32);
