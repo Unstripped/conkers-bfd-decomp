@@ -430,29 +430,31 @@ f32 func_15144598();
 extern void func_1510F800(s32 arg0);
 void *func_10022EC0(void *, const void *, u32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15014094 CURRENT (1394) */
-void func_15014094(void *arg0) {
-    s8 sp60;
-    s32 sp40;
-    f32 sp3C;
-    f32 sp38;
-    void *sp34;
-    s32 temp_v0;
+s32 func_15014094(void *scenePoint) {
+    struct {
+        void *owner;
+        f32 squaredRadius;
+        f32 unk8;
+        s32 region;
+        u8 pad10[0x1C];
+        s8 flag;
+        u8 pad2D[7];
+    } packet;
+    u8 *effect;
 
-    *(u8 *)((u8 *)arg0 + 0x16) |= 4;
-    sp34 = arg0;
-    sp38 = func_15144598(arg0);
-    sp3C = 0.0f;
+    *(u8 *)((u8 *)scenePoint + 0x16) |= 4;
+    packet.owner = scenePoint;
+    packet.squaredRadius = func_15144598(scenePoint);
+    packet.unk8 = 0.0f;
     func_1510F800(0);
-    sp40 = func_1510FD20(*(s16 *)((u8 *)arg0 + 0), *(s16 *)((u8 *)arg0 + 4), arg0);
-    sp60 = 0;
-    temp_v0 = effectTimedCreate(0x12C, -1, 0x21, -1, 0, 0, 0x34, 0xFF, 1);
-    if (temp_v0 != 0) {
-        func_10022EC0((void *)(temp_v0 + 0x28), &sp34, 0x34);
+    packet.region = func_1510FD20(*(s16 *)(u8 *)scenePoint, *(s16 *)((u8 *)scenePoint + 4), scenePoint);
+    packet.flag = 0;
+    effect = effectTimedCreate(0x12C, -1, 0x21, -1, 0, 0, 0x34, 0xFF, 1);
+    if (effect != 0) {
+        func_10022EC0((void *)(effect + 0x28), &packet, 0x34);
     }
+    /* No return value: an s32 handler that falls off the end keeps the effect pointer in v1 (Q1702). */
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15014094 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_40490/func_15014094.s")
 s32 func_151A9390(s32, u8, void *, s32, f32, f32, s32, s32, s32);
 extern f32 D_8009667C;
 

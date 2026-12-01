@@ -14,6 +14,9 @@ void func_15023DE0(void **, void **, s32 *, s32 *, s32, s32, s32, s32, s32, s32,
 #ifndef PROTO_SKIP_func_15024130
 void func_15024130(s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_150241B4
+void func_150241B4(u8 *, s32 *, s32, s32, s32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_1502A8A0
 void func_1502A8A0(void *, s32, s32, s32, s32);
 #endif

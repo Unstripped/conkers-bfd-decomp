@@ -50,6 +50,9 @@ s32 func_15014040(void *);
 #ifndef PROTO_SKIP_func_1501407C
 s32 func_1501407C(s32);
 #endif
+#ifndef PROTO_SKIP_func_15014094
+s32 func_15014094(void *);
+#endif
 #ifndef PROTO_SKIP_func_15014144
 s32 func_15014144(void *);
 #endif

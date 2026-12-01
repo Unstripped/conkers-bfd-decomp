@@ -139,40 +139,25 @@ void func_150045C4(s32 arg0) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_150045C4 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_30E90/func_150045C4.s")
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150049A4 CURRENT (1375) */
-void func_150049A4(s8 *arg0, s32 arg1, s32 arg2) {
-    s32 offset1;
-    s32 offset2;
-    s32 index;
+void func_150049A4(s8 *displayList, s32 vertexOffset, s32 matrixOffset) {
+    s32 i;
 
-    index = 0;
-    offset1 = arg1;
-    offset2 = arg2;
-    arg1 = (s32)arg0;
-    if (*(volatile s8 *)arg0 != -0x21) {
-        arg2 = *arg0;
-        do {
-            index++;
-            switch (arg2) {
-            case 0xDE:
-                *(s32 *)(arg1 + 4) += offset1;
-                break;
-            case 1:
-                *(s32 *)(arg1 + 4) += offset1;
-                break;
-            case -0x24:
-                if (*(u8 *)(arg1 + 3) == 0xE) {
-                    *(s32 *)(arg1 + 4) += offset2;
-                }
-                break;
+    for (i = 0; displayList[i << 3] != -0x21; i++) {
+        switch (displayList[i << 3]) {
+        case 0xDE:
+            *(s32 *)&displayList[(i << 3) + 4] += vertexOffset;
+            break;
+        case 1:
+            *(s32 *)&displayList[(i << 3) + 4] += vertexOffset;
+            break;
+        case -0x24:
+            if ((u8)displayList[(i << 3) + 3] == 0xE) {
+                *(s32 *)&displayList[(i << 3) + 4] += matrixOffset;
             }
-            arg1 = (s32)arg0 + (index << 3);
-            arg2 = *(s8 *)arg1;
-        } while (arg2 != -0x21);
+            break;
+        }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150049A4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_30E90/func_150049A4.s")
 extern s32 D_800DBEF8;
 extern s32 D_800DBEFC;
 

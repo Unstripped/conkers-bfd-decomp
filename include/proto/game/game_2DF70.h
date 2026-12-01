@@ -8,6 +8,12 @@ void func_15000AC0(void);
 #ifndef PROTO_SKIP_func_15001970
 void func_15001970(void);
 #endif
+#ifndef PROTO_SKIP_func_15001A08
+void func_15001A08(void);
+#endif
+#ifndef PROTO_SKIP_D_15001B08
+void D_15001B08(void);
+#endif
 #ifndef PROTO_SKIP_func_15001B10
 s16 *func_15001B10(void);
 #endif
