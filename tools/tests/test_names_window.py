@@ -62,3 +62,74 @@ def test_header_carve_failure_has_nothing_left(capsys):
     out, e = capsys.readouterr()
     assert out == "NAMES_WINDOW_FAIL: carry --header-carve\n"
     assert "not yet carried" not in e and "not yet run" not in e and "exit code: 1\n" in e
+
+
+def _inproc_rename(root):
+    """A `run` stand-in executing `uv run tools/rename.py ...` in-process against ROOT."""
+    import contextlib
+    import io
+    from tools import rename
+
+    def runner(cmd):
+        assert cmd[:3] == ["uv", "run", "tools/rename.py"]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = rename.main(["--root", str(root), *cmd[3:]])
+        return result(rc, buf.getvalue())
+    return runner
+
+
+def test_value_batches_same_file_enum_and_numeric(tmp_path):
+    """An enum inserted into a .c moves the lines below it: the numeric tag still lands on the line its dry
+    run named, and the enum applies as dry-run (both batches against the text their dry runs saw)."""
+    from tools import rename
+    root = rename.ROOT
+    (tmp_path / "include").mkdir()
+    (tmp_path / "include/types.h").write_text("typedef int s32;\ntypedef unsigned char u8;\n")
+    src = tmp_path / "src/game/one.c"
+    src.parent.mkdir(parents=True)
+    src.write_text('#include "types.h"\ntypedef struct N {\n    u8 kind;\n} N;\n'
+                   "s32 f(N *n, s32 i) {\n    switch (n->kind) {\n    case 1:\n        return 1;\n    }\n"
+                   "    switch (i) {\n    case 3:\n        return 2;\n    }\n    return 0;\n}\n")
+    (tmp_path / "e.txt").write_text("src/game/one.c NodeKind field:N.kind src/game/one.c NODE_ZERO=0,NODE_ONE=1\n")
+    (tmp_path / "n.txt").write_text("src/game/one.c:10 loop index\n")
+    values = {"enums": str(tmp_path / "e.txt"), "numeric": str(tmp_path / "n.txt")}
+    runner = _inproc_rename(tmp_path)
+    try:
+        dry = names_window.run_value_batches(values, None, runner)
+        assert dry["numeric"][1] == [] and dry["enums"][1] == []
+        names_window.run_value_batches(values, dry, runner)
+    finally:
+        rename.set_root(root)
+    text = src.read_text()
+    assert text.startswith('#include "types.h"\nenum NodeKind {\n    NODE_ZERO = 0,\n    NODE_ONE = 1\n};\n\ntypedef')
+    assert "    switch (i) { // NUMERIC: loop index\n" in text and "    case NODE_ONE:\n" in text
+
+
+def test_value_batch_apply_differing_from_dry_run_fails(capsys):
+    outs = iter([result(0, "src/a.c:3:16 → // NUMERIC: x\nnumeric: 1 applied (dry run), 0 refused\n"),
+                 result(2, "REFUSE src/a.c:3 x: no `switch (` on the line\nnumeric: 0 applied, 1 refused\n")])
+    values = {"numeric": "n.txt", "enums": None}
+    dry = names_window.run_value_batches(values, None, lambda cmd: next(outs))
+    with pytest.raises(SystemExit):
+        names_window.run_value_batches(values, dry, lambda cmd: next(outs))
+    assert "NAMES_WINDOW_FAIL: numeric: apply differs from its dry run" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("dry", [True, False])
+def test_value_batch_without_its_summary_line_fails_loudly(capsys, dry):
+    """A run that died mid-batch (a crash exits non-zero, but a truncated run can also exit 0 or 2) prints no
+    `enums:`/`numeric:` summary: the window must stop, not treat the partial output as its effects."""
+    values = {"numeric": None, "enums": "e.txt"}
+    partial = result(2, "REFUSE src/a.c x: no literal uses\nUNMAPPED src/a.c:3:4 7\n")
+    good = {"enums": ([], [])}
+    with pytest.raises(SystemExit):
+        names_window.run_value_batches(values, good if dry else None, lambda cmd: partial)
+    out = capsys.readouterr().out
+    assert "NAMES_WINDOW_FAIL: enums" in out and "no `enums:` summary line" in out
+
+
+def test_value_batch_with_its_summary_line_is_accepted():
+    ok = result(0, "src/a.c:3:16 \u2192 // NUMERIC: x\nnumeric: 1 applied (dry run), 0 refused\n")
+    effects = names_window.run_value_batches({"numeric": "n.txt", "enums": None}, None, lambda cmd: ok)
+    assert effects["numeric"][1] == []
