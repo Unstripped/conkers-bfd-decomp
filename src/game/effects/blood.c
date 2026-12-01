@@ -2333,7 +2333,7 @@ void func_15139768(Blood1380B4State *, f32 *, f32, void *, u8, s32);
 void func_15139D74(Blood1380B4State *, f32 *, void *, u8, s32);
 void func_1513A6E0(Blood1380B4State *, f32 *, void *, u8, s32);
 void func_1513ABB8(Blood1380B4State *, f32 *, u8, void *, u8, s32);
-void func_1513B0F8(Blood1380B4State *, f32 *, void *, u8, s32);
+void func_1513B0F8(Blood1380B4State *, Vec3f *, void *, u8, s32);
 void func_1513A594(Blood1380B4State *, s32, s32, u8, s32);
 
 void func_15138C80(Blood1380B4State *actor, u8 arg1, s32 arg2) {
@@ -2351,10 +2351,10 @@ void func_15138C80(Blood1380B4State *actor, u8 arg1, s32 arg2) {
             func_151382E0(&position.x, kind, &hit, arg1, arg2);
             switch (kind) {
             case 16:
-                func_1513B0F8(actor, &position.x, &hit, arg1, arg2);
+                func_1513B0F8(actor, &position, &hit, arg1, arg2);
                 return;
             case 17:
-                func_151036B4(&position.x, arg1, arg2);
+                func_151036B4(&position, arg1, arg2);
                 return;
             case 0:
             case 7:
@@ -3368,7 +3368,7 @@ extern u8 D_800A4324[];
 extern s32 D_800A4328[];
 extern s32 D_800A4330[];
 extern f32 D_800A4338[][3];
-void func_1513B0F8(Blood1380B4State *actor, f32 *position, void *hit, u8 arg3, s32 arg4) {
+void func_1513B0F8(Blood1380B4State *actor, Vec3f *position, void *hit, u8 arg3, s32 arg4) {
     u8 index;
     Vec3f rotation;
     BloodParticlePacket spawn;
@@ -3382,7 +3382,7 @@ void func_1513B0F8(Blood1380B4State *actor, f32 *position, void *hit, u8 arg3, s
     f32 second[3];
     BloodParticlePacket drop;
 
-    func_151036B4((Vec3i *)position, arg3, arg4);
+    func_151036B4(position, arg3, arg4);
     {
         u32 random = randomU32();
 

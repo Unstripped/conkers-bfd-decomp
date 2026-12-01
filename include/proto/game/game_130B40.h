@@ -7,7 +7,7 @@
 void func_15103690(s32);
 #endif
 #ifndef PROTO_SKIP_func_151036B4
-void func_151036B4(Vec3i *, u8, s32);
+void func_151036B4(Vec3f *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151037DC
 s32 func_151037DC(s32, s32, s32, s32);

@@ -183,7 +183,7 @@ s32 func_1509D08C(s32, s32, s32 *, s32 *);
 void func_150E2EA4(s32, u8, s16, s32, f32, f32, f32, f32, f32, f32, s16, s16, u16, f32, f32, u8, f32);
 struct Game11D830Inner *func_150F0380(struct Game11D830Object *);
 void func_150FE49C(void *, u8, s32, Vec3f *, Vec3f *);
-void func_151036B4(Vec3i *, u8, s32);
+void func_151036B4(Vec3f *, u8, s32);
 struct Game133190Object *func_15107C1C(void *, u8, f32 *, s16, s16, s16, s32, f32, f32, s16, s16, struct Game133190Color *, u8, s32);
 void func_1511F31C(u8 *);
 void func_15121C80(struct Game14F130Camera *, f32);
