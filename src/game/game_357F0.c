@@ -24,25 +24,7 @@ u32 func_10024770(void);
 extern f32 D_80095B10, D_80095B14, D_80095B18, D_80095B1C, D_80095B20;
 extern f32 D_80095B24, D_80095B28, D_80095B2C, D_80095B30;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15008340 CURRENT (870) */
 void func_15008340(Game357F0Region *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
-    f32 angle2;
-    f32 sine2;
-    f32 cosine2;
-    f32 offsetX;
-    f32 offsetZ;
-    f32 angle0;
-    f32 sine0;
-    f32 cosine0;
-    f32 distance0;
-    f32 angle1;
-    f32 sine1;
-    f32 cosine1;
-    f32 distance1;
-    f32 randomValue;
-    u32 ticks;
-    s32 radius;
-
     switch (arg0->flags & 3) {
     default:
         *arg1 = (f32) arg0->x;
@@ -50,50 +32,57 @@ void func_15008340(Game357F0Region *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *
         *arg3 = (f32) arg0->y + (f32) arg0->radiusY;
         *arg4 = (f32) arg0->y - (f32) arg0->radiusY;
         return;
-    case 2:
-        angle2 = arg0->angle * D_80095B10;
-        sine2 = func_15047D60(angle2);
-        cosine2 = func_15047C00(angle2);
-        ticks = func_10024770();
-        randomValue = (f32) ((randomU32() * ticks) & 0xFFFF);
-        radius = arg0->radiusX;
-        offsetX = randomValue * D_80095B14 * (2.0f * (f32) radius) + (f32) -radius;
-        ticks = func_10024770();
-        randomValue = (f32) ((randomU32() * ticks) & 0xFFFF);
-        radius = arg0->radiusZ;
-        offsetZ = randomValue * D_80095B18 * (2.0f * (f32) radius) + (f32) -radius;
-        *arg1 = (f32) arg0->x + (offsetX * cosine2 + offsetZ * sine2);
-        *arg2 = (f32) arg0->z + (offsetZ * cosine2 - offsetX * sine2);
+    case 2: {
+        f32 angle;
+        f32 sine;
+        f32 cosine;
+        f32 offsetX;
+        f32 offsetZ;
+
+        angle = arg0->angle * D_80095B10;
+        sine = func_15047D60(angle);
+        cosine = func_15047C00(angle);
+        offsetX = (f32) ((func_10024770() * randomU32()) & 0xFFFF) * D_80095B14 * (2.0f * arg0->radiusX) +
+                  (f32) -arg0->radiusX;
+        offsetZ = (f32) ((func_10024770() * randomU32()) & 0xFFFF) * D_80095B18 * (2.0f * arg0->radiusZ) +
+                  (f32) -arg0->radiusZ;
+        *arg1 = (f32) arg0->x + (offsetX * cosine + offsetZ * sine);
+        *arg2 = (f32) arg0->z + (offsetZ * cosine - offsetX * sine);
         *arg3 = (f32) arg0->y + (f32) arg0->radiusY;
         *arg4 = (f32) arg0->y;
+    }
         break;
-    case 0:
-        ticks = func_10024770();
-        randomValue = (f32) ((randomU32() * ticks) & 0xFFFF) * D_80095B1C;
-        angle0 = (randomValue + randomValue) * D_80095B20;
-        sine0 = func_15047D60(angle0);
-        cosine0 = func_15047C00(angle0);
-        ticks = func_10024770();
-        distance0 = (f32) ((randomU32() * ticks) & 0xFFFF) * D_80095B24 * (f32) arg0->radiusX;
-        *arg1 = (f32) arg0->x + distance0 * cosine0;
-        *arg2 = (f32) arg0->z - distance0 * sine0;
+    case 0: {
+        f32 angle;
+        f32 sine;
+        f32 cosine;
+        f32 distance;
+
+        angle = sine = (f32) ((func_10024770() * randomU32()) & 0xFFFF) * D_80095B1C * 2.0f * D_80095B20; // FAKE: dead store to sine keeps angle out of a register after the first call (sine stored before the angle reload)
+        sine = func_15047D60(angle);
+        cosine = func_15047C00(angle);
+        distance = (f32) ((func_10024770() * randomU32()) & 0xFFFF) * D_80095B24 * arg0->radiusX;
+        *arg1 = (f32) arg0->x + distance * cosine;
+        *arg2 = (f32) arg0->z - distance * sine;
         *arg3 = (f32) arg0->y + (f32) arg0->radiusY;
         *arg4 = (f32) arg0->y;
+    }
         break;
-    case 1:
-        ticks = func_10024770();
-        randomValue = (f32) ((randomU32() * ticks) & 0xFFFF) * D_80095B28;
-        angle1 = (randomValue + randomValue) * D_80095B2C;
-        sine1 = func_15047D60(angle1);
-        cosine1 = func_15047C00(angle1);
-        ticks = func_10024770();
-        distance1 = (f32) ((randomU32() * ticks) & 0xFFFF) * D_80095B30 * (f32) arg0->radiusX;
-        *arg1 = (f32) arg0->x + distance1 * cosine1;
-        *arg2 = (f32) arg0->z - distance1 * sine1;
+    case 1: {
+        f32 angle;
+        f32 sine;
+        f32 cosine;
+        f32 distance;
+
+        angle = sine = (f32) ((func_10024770() * randomU32()) & 0xFFFF) * D_80095B28 * 2.0f * D_80095B2C; // FAKE: dead store to sine keeps angle out of a register after the first call (sine stored before the angle reload)
+        sine = func_15047D60(angle);
+        cosine = func_15047C00(angle);
+        distance = (f32) ((func_10024770() * randomU32()) & 0xFFFF) * D_80095B30 * arg0->radiusX;
+        *arg1 = (f32) arg0->x + distance * cosine;
+        *arg2 = (f32) arg0->z - distance * sine;
         *arg3 = (f32) arg0->y + (f32) arg0->radiusX;
         *arg4 = (f32) arg0->y - (f32) arg0->radiusX;
         return;
     }
+    }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15008340 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_357F0/func_15008340.s")

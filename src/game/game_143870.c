@@ -50,15 +50,11 @@ extern u8 actors[];
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1511650C CURRENT (1005) */
 void func_1511650C(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
-    register s32 value;
-    register s32 timer;
-    register s32 push;
+    s32 value;
+    s32 timer;
+    s32 push;
     s32 adjustment;
-    register f32 velocity;
-    register f32 amount;
-    register u16 sound;
 
     if (!(*(u8 *)((u8 *)arg0 + 0x4F) & 4)) {
         push = 0;
@@ -70,7 +66,8 @@ void func_1511650C(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
     if ((arg1 & 1) && (push < 0)) {
         push = 0;
     }
-    value = *(s16 *)((u8 *)arg0 + 0x3C) + push;
+    value = *(s16 *)((u8 *)arg0 + 0x3C);
+    value += push;
     if (push != 0) {
         *(s32 *)((u8 *)arg0 + 0x80) = 0;
     }
@@ -110,22 +107,30 @@ void func_1511650C(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
     } else if (timer > 0) {
         if (value > 0) {
             value += 1;
-            if ((*(s32 *)((u8 *)arg0 + 0x80) = timer - frameTicks) <= 0) {
+            *(s32 *)((u8 *)arg0 + 0x80) = timer - frameTicks;
+            if (*(s32 *)((u8 *)arg0 + 0x80) <= 0) {
                 *(s32 *)((u8 *)arg0 + 0x80) = -1;
             }
         } else {
             value -= 1;
-            if ((*(s32 *)((u8 *)arg0 + 0x80) = timer - frameTicks) <= 0) {
+            *(s32 *)((u8 *)arg0 + 0x80) = timer - frameTicks;
+            if (*(s32 *)((u8 *)arg0 + 0x80) <= 0) {
                 *(s32 *)((u8 *)arg0 + 0x80) = -1;
             }
         }
     }
-    *(s32 *)((u8 *)arg0 + 0x3C) =
-        (*(s32 *)((u8 *)arg0 + 0x3C) & 0xFFFF) | ((u32)value << 0x10);
+    value <<= 16;
+    *(s32 *)((u8 *)arg0 + 0x3C) = (*(s32 *)((u8 *)arg0 + 0x3C) & 0xFFFF) | value;
     func_1511515C(arg0);
     if (arg2 != 0) {
+        f32 velocity;
+        f32 amount;
+        f32 scaled;
+        u16 sound;
+
         velocity = *(f32 *)((u8 *)arg0 + 0x64);
-        amount = fabsf(velocity) * D_800A2FC0;
+        scaled = fabsf(velocity) * D_800A2FC0;
+        amount = scaled; // FAKE: copy steers FP colouring (amount f12, velocity f14, 1.0f f16)
         if (amount > 1.0f) {
             amount = 1.0f;
         }
@@ -135,26 +140,23 @@ void func_1511650C(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
         if (sound == 0) {
             if (D_800A2FCC < velocity) {
                 *(u16 *)((u8 *)arg0 + 0x74) = func_10010F88(
-                    arg2, (u16)value, (s32)(s16)(s32)amount, 0, -1,
+                    arg2, (u16)value, (s16)amount, 0, -1,
                     *(s16 *)((u8 *)arg0 + 0x10), *(s16 *)((u8 *)arg0 + 0x12),
                     *(s16 *)((u8 *)arg0 + 0x14), 0x3E8, 0x1770);
             }
         } else {
-            adjustment = value & 0xFFFF;
             if (D_800A2FD0 < velocity) {
-                func_1000F91C(sound, adjustment, (s16)(s32)amount, 0, -1,
+                func_1000F91C(sound, (u16)value, (s16)amount, 0, -1,
                               *(s16 *)((u8 *)arg0 + 0x10),
                               *(s16 *)((u8 *)arg0 + 0x12),
                               *(s16 *)((u8 *)arg0 + 0x14), 0xC8, 0x7D0);
                 return;
             }
             func_100111C8(sound);
-            *(u16 *)((u8 *)arg0 + 0x74) = 0U;
+            *(u16 *)((u8 *)arg0 + 0x74) = 0;
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1511650C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_143870/func_1511650C.s")
 
 s32 func_15116888(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 x;
