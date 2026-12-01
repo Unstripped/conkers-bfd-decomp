@@ -11,9 +11,11 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-typedef struct {
+typedef struct Game1104D0Slot {
     u8 type;
-    u8 pad1[0xF];
+    u8 pad1[7];
+    struct Game1104D0Slot *next;
+    u8 padC[4];
     f32 x;
     f32 y;
     f32 z;
@@ -26,7 +28,7 @@ typedef struct {
     s32 zero44;
     u8 index;
     u8 pad49;
-    s16 sound;
+    u16 sound;
     f32 motion[3];
     u8 pad58[0x14];
     s32 zero6C;
@@ -42,11 +44,10 @@ extern Game1104D0Slot *D_800D99D0[8];
 
 extern f32 D_800A1030;
 
-void *func_150E3020(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
-                   s32 arg4, s32 arg5, s32 arg6, f32 arg7, s32 arg8,
-                   f32 arg9, f32 arg10, f32 arg11, s32 arg12, s16 arg13) {
+Game1104D0Slot *func_150E3020(s32 x, s32 y, s32 z, s32 targetX, s32 targetY, s32 targetZ,
+                              s32 owner, f32 speed, s32 flags, f32 dirX, f32 dirY, f32 dirZ,
+                              s32 reference, s16 kind) {
     Game1104D0Slot *object;
-    f32 y;
     s32 i;
 
     object = func_15167A68(0x27, 0, 0x80, 1, 0xFF, 1);
@@ -60,21 +61,21 @@ void *func_150E3020(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     object->zero70 = 0;
     object->zero71 = 0;
     object->zero74 = 0;
-    object->kind = arg13;
-    object->reference = arg12;
-    object->x = arg0;
-    object->y = y = arg1;
-    object->z = arg2;
-    object->target[0] = arg3;
-    object->target[1] = arg4;
-    object->target[2] = arg5;
-    object->direction[0] = arg9;
-    object->direction[1] = arg10;
-    object->direction[2] = arg11;
-    object->speed = arg7;
+    object->kind = kind;
+    object->reference = reference;
+    object->x = x;
+    object->y = y;
+    object->z = z;
+    object->target[0] = targetX;
+    object->target[1] = targetY;
+    object->target[2] = targetZ;
+    object->direction[0] = dirX;
+    object->direction[1] = dirY;
+    object->direction[2] = dirZ;
+    object->speed = speed;
     object->initialY = y;
-    object->flags = arg8;
-    object->owner = arg6;
+    object->flags = flags;
+    object->owner = owner;
     object->zero44 = 0;
     object->sound = 0;
     for (i = 0; i < 8; i++) {
@@ -89,40 +90,38 @@ void *func_150E3020(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
 }
 /* Call context: func_150AD9A0: unique active project prototype */
 s32 func_150AD9A0(s32, s32, s32);
-void *func_150E3020(s32, s32, s32, s32, s32, s32, s32, f32, s32, f32, f32, f32, s32, s16); /* extern */
 
-s32 func_150E3208(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    void *temp_v0;
+s32 func_150E3208(s32 x, s32 y, s32 z, s32 targetX, s32 targetY, s32 targetZ, s32 owner, s32 duration) {
+    Game1104D0Slot *object;
 
-    temp_v0 = func_150E3020(arg0, arg1, arg2, arg3, arg4, arg5, arg6, (f32) func_150AD9A0(arg0 - arg3, arg1 - arg4, arg2 - arg5) / (f32) arg7, 0, 0.0f, 0.0f, 0.0f, 0, -0x63);
-    if (temp_v0 != 0) {
-        return *(u8 *)((u8 *)temp_v0 + 0x48) + 1;
+    object = func_150E3020(x, y, z, targetX, targetY, targetZ, owner,
+                           (f32) func_150AD9A0(x - targetX, y - targetY, z - targetZ) / (f32) duration,
+                           0, 0.0f, 0.0f, 0.0f, 0, -0x63);
+    if (object != NULL) {
+        return object->index + 1;
     }
     return 0;
 }
-/* Call context: func_150E3020: unique active project prototype */
-void * func_150E3020(s32, s32, s32, s32, s32, s32, s32, f32, s32, f32, f32, f32, s32, s16);
 
-s32 func_150E32D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5) {
-    void *temp_v0;
+s32 func_150E32D0(s32 x, s32 y, s32 z, s32 flags, s32 owner, f32 speed) {
+    Game1104D0Slot *object;
 
-    temp_v0 = func_150E3020(arg0, arg1, arg2, 0, 0, 0, arg4, arg5, arg3, 0.0f, 0.0f, 0.0f, 0, -0x63);
-    if (temp_v0 != 0) {
-        return *(u8 *)((u8 *)temp_v0 + 0x48) + 1;
+    object = func_150E3020(x, y, z, 0, 0, 0, owner, speed, flags, 0.0f, 0.0f, 0.0f, 0, -0x63);
+    if (object != NULL) {
+        return object->index + 1;
     }
     return 0;
 }
-/* Call context: func_150E3020: unique active project prototype */
 
-void func_150E3340(void *arg0, void *arg1, s32 arg2, s16 arg3) {
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 temp_a2;
+void func_150E3340(f32 *direction, s32 *position, s32 reference, s16 kind) {
+    s32 x;
+    s32 y;
+    s32 z;
 
-    temp_a0 = *(s32 *)((u8 *)arg1 + 0);
-    temp_a1 = *(s32 *)((u8 *)arg1 + 4);
-    temp_a2 = *(s32 *)((u8 *)arg1 + 8);
-    func_150E3020(temp_a0, temp_a1, temp_a2, temp_a0, temp_a1, temp_a2, 0x1A, 10.0f, 0, *(f32 *)((u8 *)arg0 + 0), *(f32 *)((u8 *)arg0 + 4), *(f32 *)((u8 *)arg0 + 8), arg2, (s32) arg3);
+    x = position[0];
+    y = position[1];
+    z = position[2];
+    func_150E3020(x, y, z, x, y, z, 0x1A, 10.0f, 0, direction[0], direction[1], direction[2], reference, kind);
 }
 void func_1000E7A0(s32, s32);
 
@@ -133,18 +132,17 @@ s32 func_150E33CC(s32 arg0, s32 arg1, void **arg2, s32 arg3) {
     func_1000E7A0(2, (s32)*arg2);
     return 0;
 }
-s32 func_150E33CC(s32, s32, void **, s32);
 
-s32 func_150E3414(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, f32 arg8) {
-    void *temp_v0;
+s32 func_150E3414(s32 soundX, s32 soundY, s32 soundZ, s32 x, s32 y, s32 z, s32 flags, s32 owner, f32 speed) {
+    Game1104D0Slot *object;
 
-    temp_v0 = func_150E3020(arg3, arg4, arg5, 0, 0, 0, arg7, arg8, arg6,
-                            (f32) arg0, (f32) arg1, (f32) arg2, 0, -0x63);
-    if (temp_v0 != 0) {
-        *(s16 *)((u8 *)temp_v0 + 0x4A) = func_1000FA64(
-            0x2D0, (s16) arg0, (s16) arg1, (s16) arg2,
+    object = func_150E3020(x, y, z, 0, 0, 0, owner, speed, flags,
+                           (f32) soundX, (f32) soundY, (f32) soundZ, 0, -0x63);
+    if (object != NULL) {
+        object->sound = func_1000FA64(
+            0x2D0, (s16) soundX, (s16) soundY, (s16) soundZ,
             0x5DC0, 0x1770, 0x3E8, (void *)func_150E33CC, 0, 0, 0, 0);
-        return *(u8 *)((u8 *)temp_v0 + 0x48) + 1;
+        return object->index + 1;
     }
     return 0;
 }
@@ -152,64 +150,64 @@ s32 func_150E3414(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_100111C8(u16);
 
-void func_150E3514(u8 *arg0) {
+void func_150E3514(Game1104D0Slot *object) {
     Game1104D0Slot **slot;
     u16 handle;
     u8 index;
 
-    index = arg0[0x48];
-    if ((s32) index >= 0) {
+    index = object->index;
+    if (index >= 0) {
         slot = &D_800D99D0[index];
-        if (arg0 == (u8 *) *slot) {
-            *slot = 0;
+        if (object == *slot) {
+            *slot = NULL;
         }
     }
-    handle = *(u16 *) (arg0 + 0x4A);
+    handle = object->sound;
     if (handle != 0) {
         func_100111C8(handle);
-        *(u16 *) (arg0 + 0x4A) = 0;
+        object->sound = 0;
         func_10010F88(0x2D7, 0x5DC0, 0, 0, 0,
-                      (s32) *(f32 *) (arg0 + 0x28),
-                      (s32) *(f32 *) (arg0 + 0x2C),
-                      (s32) *(f32 *) (arg0 + 0x30),
+                      (s32) object->direction[0],
+                      (s32) object->direction[1],
+                      (s32) object->direction[2],
                       0x3E8, 0x1770);
     }
-    effectNodeDestroy(arg0);
+    effectNodeDestroy(object);
 }
 extern u8 effectListHeads[];
 extern s8 effectTraversalDepth;
-extern s32 effectTraversalNext;
+extern void *effectTraversalNext[];
 
-void func_150E35DC(s32 arg0) {
+void func_150E35DC(s32 id) {
     u8 *block;
     u8 *end;
 
-    arg0 -= 1;
+    id -= 1;
     for (block = effectListHeads, end = effectListHeads + 0x340; block != end; block += 0x1A0) {
-        u8 *node = *(u8 **)(block + 0x9C);
+        Game1104D0Slot *node = *(Game1104D0Slot **)(block + 0x9C);
 
         effectTraversalDepth += 1;
-        while (node != 0) {
-            ((u8 **)&effectTraversalNext)[effectTraversalDepth] = *(u8 **)(node + 8);
-            if ((arg0 == -1) || (arg0 == node[0x48])) {
+        while (node != NULL) {
+            effectTraversalNext[effectTraversalDepth] = node->next;
+            if ((id == -1) || (id == node->index)) {
                 func_150E3514(node);
             }
-            node = ((u8 **)&effectTraversalNext)[effectTraversalDepth];
+            node = effectTraversalNext[effectTraversalDepth];
         }
         effectTraversalDepth -= 1;
     }
 }
 
-void func_150E36BC(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+void func_150E36BC(s32 id, s32 *outX, s32 *outY, s32 *outZ) {
     Game1104D0Slot *slot;
 
-    arg0--;
-    if ((arg0 >= 0) && (arg0 < 8)) {
-        slot = D_800D99D0[arg0];
-        if ((slot != 0) && (slot->type == 0x27)) {
-            *arg1 = (s32) slot->x;
-            *arg2 = (s32) slot->y;
-            *arg3 = (s32) slot->z;
+    id--;
+    if ((id >= 0) && (id < 8)) {
+        slot = D_800D99D0[id];
+        if ((slot != NULL) && (slot->type == 0x27)) {
+            *outX = (s32) slot->x;
+            *outY = (s32) slot->y;
+            *outZ = (s32) slot->z;
         }
     }
 }

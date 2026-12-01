@@ -2,8 +2,9 @@
 #ifndef PROTO_GAME_GAME_1104D0_H
 #define PROTO_GAME_GAME_1104D0_H
 #include "types.h"
+struct Game1104D0Slot;
 #ifndef PROTO_SKIP_func_150E3020
-void *func_150E3020(s32, s32, s32, s32, s32, s32, s32, f32, s32, f32, f32, f32, s32, s16);
+struct Game1104D0Slot *func_150E3020(s32, s32, s32, s32, s32, s32, s32, f32, s32, f32, f32, f32, s32, s16);
 #endif
 #ifndef PROTO_SKIP_func_150E3208
 s32 func_150E3208(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -12,7 +13,7 @@ s32 func_150E3208(s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_150E32D0(s32, s32, s32, s32, s32, f32);
 #endif
 #ifndef PROTO_SKIP_func_150E3340
-void func_150E3340(void *, void *, s32, s16);
+void func_150E3340(f32 *, s32 *, s32, s16);
 #endif
 #ifndef PROTO_SKIP_func_150E33CC
 s32 func_150E33CC(s32, s32, void **, s32);
@@ -21,7 +22,7 @@ s32 func_150E33CC(s32, s32, void **, s32);
 s32 func_150E3414(s32, s32, s32, s32, s32, s32, s32, s32, f32);
 #endif
 #ifndef PROTO_SKIP_func_150E3514
-void func_150E3514(u8 *);
+void func_150E3514(struct Game1104D0Slot *);
 #endif
 #ifndef PROTO_SKIP_func_150E35DC
 void func_150E35DC(s32);
