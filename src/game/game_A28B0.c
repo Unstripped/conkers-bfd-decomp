@@ -17,7 +17,11 @@
  */
 
 typedef struct GameA28B0NestedState {
-    u8 pad0[0x75];
+    u8 pad0[0x4A];
+    s8 field_4A;
+    u8 pad4B;
+    u16 field_4C;
+    u8 pad4E[0x27];
     u8 field_75;
 } GameA28B0NestedState;
 
@@ -29,7 +33,11 @@ typedef struct GameA28B0State {
     f32 position_x;
     f32 position_y;
     f32 position_z;
-    u8 pad20[0x4F];
+    u8 pad20[0x24];
+    f32 field_44;
+    u8 pad48[0x1D];
+    u8 linkedSlot;
+    u8 pad66[9];
     u8 field_6F;
     u8 field_70;
     u8 field_71;
@@ -76,6 +84,7 @@ typedef struct GameA28B0State {
     u8 field_254;
     u8 pad255[0xC7];
     GameA28B0NestedState *nested_31C;
+    u8 pad320[0xC];
 } GameA28B0State;
 
 extern GameA28B0State *currentActor;
@@ -551,7 +560,7 @@ void func_15076768(void) {
     }
 }
 s32 yawFromXZDelta(f32, f32, s32);
-extern s32 actors;
+extern GameA28B0State actors[];
 extern u16 D_800CC34A;
 
 void func_150767F4(void) {
@@ -942,7 +951,7 @@ void scriptOpFindTargetActor(void) {
 
     best = D_8009A148;
     currentActor->targetSlot = 0;
-    for (i = 0, entry = &actors; i != 25; i++, entry = (s32 *)((u8 *)entry + 0x32C)) {
+    for (i = 0, entry = &actors[0].field_0; i != 25; i++, entry = (s32 *)((u8 *)entry + 0x32C)) {
         if (*entry != 0 && *(u8 *)((u8 *)entry + 0x1CA) != 0 &&
             (*(u8 *)((u8 *)entry + 0x125) == 0 || *(u8 *)((u8 *)entry + 0x125) == 0xFF) &&
             (*(u8 *)((u8 *)entry + 0x65) == 0 || scriptOperand2 != 0) &&
@@ -1021,7 +1030,7 @@ void scriptOpJumpIfAnyActorNear(void) {
     s32 *entry;
 
     range = (f32) (scriptOperand3 * 8);
-    for (i = 0, entry = &actors; i < 0x19; i++, entry = (s32 *) ((u8 *) entry + 0x32C)) {
+    for (i = 0, entry = &actors[0].field_0; i < 0x19; i++, entry = (s32 *) ((u8 *) entry + 0x32C)) {
         if ((*entry != 0) && (i != currentActorIndex) && (actorDistanceXZ(currentActor, entry) < range)) {
             scriptJump((s32) scriptOperand0);
             return;
@@ -1084,18 +1093,18 @@ void scriptOpJumpIfTargetDistance(void) {
     f32 threshold;
 
     if (scriptOperand2 == 0) {
-        measured = actorDistanceXZ(currentActor, (s32 *)((u8 *)&actors + currentActor->targetSlot * 0x32C));
+        measured = actorDistanceXZ(currentActor, &actors[currentActor->targetSlot]);
     } else if (scriptOperand2 == 1) {
-        measured = actorDistance3D(currentActor, (s32 *)((u8 *)&actors + currentActor->targetSlot * 0x32C));
+        measured = actorDistance3D(currentActor, &actors[currentActor->targetSlot]);
     } else {
-        measured = fabsf(currentActor->position_y - *(f32 *)((u8 *)&D_800CC2E8 + currentActor->targetSlot * 0x32C));
+        measured = fabsf(currentActor->position_y - actors[currentActor->targetSlot].position_y);
     }
     threshold = (f32) (scriptOperand3 * 8);
     if (scriptOperand3 == 0xFF) {
         threshold = (f32) (currentActor->field_23D * 8);
     }
     if (((scriptOperand1 == 0) && (measured < threshold)) || ((scriptOperand1 == 1) && (threshold < measured))) {
-        scriptJump((s32) scriptOperand0);
+        scriptJump(scriptOperand0);
     }
 }
 void scriptOpJump(void) {
@@ -1121,13 +1130,14 @@ void func_15078544(void) {
     command = scriptOperand0;
     mode = command >> 6;
     scriptOperand0 = command & 0x3F;
-    y = ((GameA28B0State *)((u8 *)&actors + currentActor->targetSlot * 0x32C))->position_y;
-    x = ((GameA28B0State *)((u8 *)&actors + currentActor->targetSlot * 0x32C))->position_x;
-    z = ((GameA28B0State *)((u8 *)&actors + currentActor->targetSlot * 0x32C))->position_z;
+    y = actors[currentActor->targetSlot].position_y;
+    x = actors[currentActor->targetSlot].position_x;
+    z = actors[currentActor->targetSlot].position_z;
     offset_x = (((s8)scriptOperand1 * 16) | (scriptOperand3 >> 4)) * 8;
     offset_z = (((s8)scriptOperand2 * 16) | (scriptOperand3 & 15)) * 8;
     if (mode == 0) {
-        angle = (u8)(((GameA28B0State *)((u8 *)&actors + currentActor->targetSlot * 0x32C))->field_7A >> 8) - 0x40;
+        angle = actors[currentActor->targetSlot].field_7A >> 8;
+        angle -= 0x40;
         cosine = func_15048A40(angle);
         sine = func_150489B0(angle);
     } else if (mode == 1) {
@@ -1140,9 +1150,9 @@ void func_15078544(void) {
     }
     x += offset_x * sine + offset_z * cosine;
     z += offset_z * sine - offset_x * cosine;
-    *(s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + scriptOperand0 * 8 + 8) = (s32)x;
-    *(s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + scriptOperand0 * 8 + 10) = (s32)y;
-    *(s16 *)((u8 *)pathPointTables[currentActor->pad10F[0x30]] + scriptOperand0 * 8 + 12) = (s32)z;
+    pathPointTables[currentActor->pad10F[0x30]]->values[scriptOperand0][0] = (s32)x;
+    pathPointTables[currentActor->pad10F[0x30]]->values[scriptOperand0][1] = (s32)y;
+    pathPointTables[currentActor->pad10F[0x30]]->values[scriptOperand0][2] = (s32)z;
 }
 extern u8 D_800CC5A0[];
 
@@ -1502,18 +1512,17 @@ extern f32 D_8009A1E4;
 void func_15079FBC(void) {
     s16 speed;
 
-    if ((*(u8 *)((u8 *)&actors + 0x65) == 0) ||
-        (*(f32 *)((u8 *)&actors + 0x44) < 5.0f)) {
+    if ((actors[0].linkedSlot == 0) || (actors[0].field_44 < 5.0f)) {
         currentActor->field_232 = scriptOperand1;
         *(s32 *)((u8 *)currentActor + 0x218) = actorFindScript(0, currentActor->field_232);
         *(s32 *)((u8 *)currentActor + 0x218) -= 5;
         return;
     }
-    currentActor->field_78 = *(u16 *)((u8 *)((GameA28B0State *)&actors)->nested_31C + 0x4C);
-    if (*(s8 *)((u8 *)((GameA28B0State *)&actors)->nested_31C + 0x4A) != 0) {
-        speed = (s32)*(f32 *)((u8 *)&actors + 0x44);
+    currentActor->field_78 = actors[0].nested_31C->field_4C;
+    if (actors[0].nested_31C->field_4A != 0) {
+        speed = (s32)actors[0].field_44;
     } else {
-        speed = (s32)(*(f32 *)((u8 *)&actors + 0x44) * D_8009A1E4);
+        speed = (s32)(actors[0].field_44 * D_8009A1E4);
     }
     if (speed < 17) {
         scriptOperand3++;
@@ -1737,11 +1746,11 @@ void func_1507A984(void) {
             if (scriptOperand3 != 0) {
                 currentActor->padB1[0x50] |= 0x40;
             }
-            currentActor->pad20[0x45] = ((s32) ((u8 *)target - (u8 *)&actors) / 812) + 1;
+            currentActor->linkedSlot = ((s32) ((u8 *)target - (u8 *)&actors) / 812) + 1;
             *(s32 *)((u8 *)currentActor + 0x5C) = (s32) scriptOperand1;
         }
     } else {
-        currentActor->pad20[0x45] = 0;
+        currentActor->linkedSlot = 0;
     }
 }
 extern f32 D_8009A20C;
@@ -2074,7 +2083,7 @@ void func_1507B974(void) {
     GameA28B0State *pathActor;
     s32 linkedSlot;
 
-    linkedSlot = currentActor->pad20[0x45];
+    linkedSlot = currentActor->linkedSlot;
     pathActor = currentActor;
     if (linkedSlot != 0) {
         pathActor = (GameA28B0State *) ((linkedSlot * 0x32C - 0x32C) + (u8 *)&actors);
