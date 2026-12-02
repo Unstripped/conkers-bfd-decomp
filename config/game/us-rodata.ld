@@ -138,6 +138,8 @@ SECTIONS
     {
         *game_EEE70.o(.rodata)
     }
+    /* func_150C2C00 literal pool: docs/evidence/data-layout/game_ef410_float_constants.md. */
+    .game_rodata_ef410 0x800A02C0 (INFO) : SUBALIGN(4) { *game_EF410.o(.rodata) }
     /* Burst velocity literals: docs/evidence/data-layout/game_burst_velocity_literals.md. */
     /* Split pools: docs/evidence/data-layout/game_burst_velocity_literals.md. */
     .game_rodata_f3270_0 0x800A041C (INFO) : SUBALIGN(4) { *game_F3270.o(.rodata.f3270_0) }
@@ -1296,6 +1298,8 @@ ASSERT(SIZEOF(.game_rodata_19e040) == 0x40,
 __game_rodata_19e040_payload_size = 0x40;
 ASSERT(SIZEOF(.game_rodata_eee70) == 0x20, "game_EEE70 constant pool extent changed")
 __game_rodata_eee70_payload_size = 0x14;
+ASSERT(SIZEOF(.game_rodata_ef410) == 0x50, "game_EF410 func_150C2C00 literal extent changed")
+__game_rodata_ef410_payload_size = 0x50;
 ASSERT(SIZEOF(.game_rodata_1ac2f0_0) == 0xC, "game_1AC2F0 func_1517F814 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_1ac2f0_c) == 0x18, "game_1AC2F0 func_151814FC literal extent changed")
 ASSERT(SIZEOF(.game_rodata_48fd0_0) == 0x1C, "game_48FD0 saveRequestUpdate debug jump table extent changed")

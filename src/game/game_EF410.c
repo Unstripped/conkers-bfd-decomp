@@ -575,51 +575,26 @@ f32 angleDifference(f32, f32);
 extern s32 renderPlayerIndex;
 void *func_10022EC0(void *, const void *, u32);
 void sinCosScaled(f32, f32, f32 *, f32 *);
-extern f32 D_800A02C0;
-extern f32 D_800A02C4;
-extern f32 D_800A02C8;
-extern f32 D_800A02CC;
-extern f32 D_800A02D0;
-extern f32 D_800A02D4;
-extern f32 D_800A02D8;
-extern f32 D_800A02DC;
-extern f32 D_800A02E0;
-extern f32 D_800A02E4;
-extern f32 D_800A02E8;
-extern f32 D_800A02EC;
-extern f32 D_800A02F0;
-extern f32 D_800A02F4;
-extern f32 D_800A02F8;
-extern f32 D_800A02FC;
-extern f32 D_800A0300;
-extern f32 D_800A0304;
-extern f32 D_800A0308;
-extern f32 D_800A030C;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150C2C00 CURRENT (5739) */
 void func_150C2C00(GameEF410Emitter *arg0) {
     f32 *timer;
-    Vec3f *vector;
+    Vec3f *vector = NULL; // FAKE: dead initializer numbers vector's uopt candidate before arg0 (adjsave tie 3.5: vector s2, arg0 s3)
     u8 *created;
     GameEF410Particle packet;
     f32 firstScale;
     f32 angle;
     f32 secondScale;
-    f32 threshold;
-    f32 angleBase;
-    f32 angleRange;
-    f32 factor;
+    f32 distance;
 
     timer = &arg0->field28[0];
-    *timer += randomUnitFloat() * 20.0f * D_800A02C0 * frameDelta * D_800A02C4;
+    *timer += randomUnitFloat() * 20.0f * 1e-9f * frameDelta * 36447764.0f;
     if (*timer > 1.0f) {
         vector = (Vec3f *)cameraGetPosition(renderPlayerIndex);
-        if (D_800A02C8 < vector->x * vector->x + vector->z * vector->z) {
-            threshold = D_800A02D4;
-            angleBase = D_800A02D8;
-            angleRange = D_800A02DC;
+        distance = vector->x * vector->x + vector->z * vector->z;
+        if (2500000.0f < distance) {
             packet.maxC = 0x6231;
             packet.minC = 0x1A4D;
+            packet.position[1] = -390.0f;
             packet.color[0] = 0;
             packet.color[1] = 0;
             packet.color[2] = 0;
@@ -630,26 +605,24 @@ void func_150C2C00(GameEF410Emitter *arg0) {
             packet.size = 4;
             packet.mode = 1;
             packet.effect = 25;
-            factor = D_800A02E0;
-            packet.position[1] = -390.0f;
-            packet.field40 = D_800A02CC;
-            packet.field44 = D_800A02D0;
             packet.field3C = 0.0f;
+            packet.field40 = 0.045f;
+            packet.field44 = 0.7f;
             do {
-                angle = randomUnitFloat() * angleRange + angleBase;
-                if (angleDifference(func_150484A0(vector->x, vector->z), angle) < threshold) {
-                    sinCosScaled(angle, randomUnitFloat() * D_800A02E4 + D_800A02E8,
-                                  &packet.position[0], &packet.position[2]);
-                    firstScale = (randomUnitFloat() * D_800A02EC + D_800A02F0) * factor;
+                angle = randomUnitFloat() * 5.8659425f + 0.957204f;
+                if (angleDifference(func_150484A0(vector->x, vector->z), angle) < 0.4f) {
+                    sinCosScaled(angle, randomUnitFloat() * 1278.0f + 3900.0f,
+                                 &packet.position[0], &packet.position[2]);
+                    firstScale = (randomUnitFloat() * 1991.0f + 1985.0f) * 0.001f;
                     secondScale = randomUnitFloat();
-                    packet.maxA = D_800A02F4 * firstScale;
-                    packet.minA = D_800A02F8 * firstScale;
-                    secondScale = (secondScale * D_800A02FC + D_800A0300) * factor;
-                    packet.maxB = D_800A0304 * secondScale;
-                    packet.minB = D_800A0308 * secondScale;
-                    packet.alternateB = D_800A030C * secondScale;
+                    packet.maxA = 22.6f * firstScale;
+                    packet.minA = 13.786f * firstScale;
+                    secondScale = (secondScale * 1493.0f + 3000.0f) * 0.001f;
+                    packet.maxB = 57.969f * secondScale;
+                    packet.minB = 42.714f * secondScale;
+                    packet.alternateB = 118.763f * secondScale;
                     packet.life = randomU32() % 151U + 50;
-                    packet.scale = randomUnitFloat() * 500.0f * factor;
+                    packet.scale = randomUnitFloat() * 500.0f * 0.001f;
                     packet.field2C = randomU32() % 156U + 100;
                     created = func_15149550(packet.position, 10, 1, 0, arg0->fieldC, arg0->field1);
                     if (created != 0) {
@@ -665,8 +638,6 @@ void func_150C2C00(GameEF410Emitter *arg0) {
         } while (*timer > 1.0f);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150C2C00 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_EF410/func_150C2C00.s")
 
 
 s32 func_150C2FCC(GameEF410Effect *effect) {
@@ -747,95 +718,89 @@ typedef struct GameEF410Release {
     s32 index;
 } GameEF410Release;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150C3230 CURRENT (1830) */
-void func_150C3230(u8 *arg0) {
-    s32 index;
-    s32 kind;
-    s32 timer;
-    u8 *linked;
-    GameEF410Release release;
+void func_150C3230(struct127 *arg0) {
+    u32 slot;
+    u8 index;
+    struct127 *linked;
     s32 reason;
+    GameEF410Release release;
 
-    *(s32 *)(arg0 + 0xF8) |= 0x04000000;
-    if (arg0[0x222] != 0 && arg0[0x65] == 0) {
-        linked = (u8 *)actors + arg0[0x124] * 0x32C;
-        *(f32 *)(arg0 + 0x2C) = *(f32 *)(linked - 0x318);
-        *(f32 *)(arg0 + 0x30) = *(f32 *)(linked - 0x314);
-        *(f32 *)(arg0 + 0x34) = *(f32 *)(linked - 0x310);
-        arg0[0x222] = 0;
+    arg0->unkF8 |= 0x04000000;
+    if (arg0->unk222 != 0 && arg0->linkedActorSlot == 0) {
+        arg0->old_x_position = actors[arg0->unk124 - 1].x_position;
+        arg0->old_y_position = actors[arg0->unk124 - 1].y_position;
+        arg0->old_z_position = actors[arg0->unk124 - 1].z_position;
+        arg0->unk222 = 0;
     }
     func_15059C84(arg0);
     func_1505A770(arg0);
-    func_15058898(arg0, *(s32 *)(arg0 + 0x30));
-    actorResolveGroundContact(arg0, *(f32 *)(arg0 + 0x180));
-    if (*(f32 *)(arg0 + 0x28) == 0.0f) {
-        *(f32 *)(arg0 + 0x3C) *= 0.5f;
+    func_15058898((u8 *)arg0, *(s32 *)&arg0->old_y_position);
+    actorResolveGroundContact((u8 *)arg0, arg0->unk180);
+    if (arg0->heightAboveGround == 0.0f) {
+        arg0->xz_velocity *= 0.5f;
     }
-    index = arg0[0x65];
-    if (index != 0) {
-        arg0[0x222] = index;
-        kind = *(u16 *)(D_800CC028 + index * 0x32C);
+    slot = arg0->linkedActorSlot;
+    if (slot != 0) {
+        s32 kind;
+
+        arg0->unk222 = slot;
+        kind = actors[slot - 1].animationIndex.uh;
         if (kind == 0x1F9) {
-            index = 2;
+            slot = 2;
+        } else if (kind == 0x1FB) {
+            slot = 3;
         } else {
-            index = 1;
-            if (kind == 0x1FB) {
-                index = 3;
-            }
+            slot = 1;
         }
     } else {
-        index = 0;
+        slot = 0;
     }
-    actorStartAnimation(arg0, index & 0xFFFF, 0.0f, 0.0f, 0.0f, 0.0f, 0);
-    index = arg0[0x65];
-    if (index != 0) {
-        func_1507C324(arg0, index * 0x32C - 0x32C + (u8 *)actors);
+    actorStartAnimation(arg0, slot, 0.0f, 0.0f, 0.0f, 0.0f, 0);
+    slot = arg0->linkedActorSlot;
+    if (slot != 0) {
+        func_1507C324(arg0, &actors[slot - 1]);
     }
-    if (*(s32 *)(arg0 + 0x2E4) != 0) {
-        index = arg0[0x65];
-        linked = NULL;
+    if (arg0->unk2E4 != 0) {
+        index = arg0->linkedActorSlot;
         if (index != 0) {
-            linked = index * 0x32C - 0x32C + (u8 *)actors;
-            if (*(s32 *)linked == 5) {
-                arg0[0x65] = 0;
-                *(s32 *)(arg0 + 0x2E4) = 0;
-            }
-        }
-        if (multiplayerActive == 0 && D_800C35EA == 0 && arg0[0x65] == 0) {
-            *(s32 *)(arg0 + 0x2E4) = 0;
-        }
-        kind = frameTicks;
-        timer = *(s32 *)(arg0 + 0x2E4);
-        if (kind < timer) {
-            *(s32 *)(arg0 + 0x2E4) = timer - kind;
-            if (multiplayerActive != 0) {
-                func_1508B20C(*(f32 *)(arg0 + 0x14), *(f32 *)(arg0 + 0x18),
-                               *(f32 *)(arg0 + 0x1C), 900.0f);
+            linked = &actors[index - 1U];
+            if (linked->interaction_state == 5) {
+                arg0->linkedActorSlot = 0;
+                arg0->unk2E4 = 0;
             }
         } else {
-            release.position.x = *(f32 *)(arg0 + 0x14);
-            release.position.y = *(f32 *)(arg0 + 0x18);
-            release.position.z = *(f32 *)(arg0 + 0x1C);
-            release.owner = arg0[0x124] * 0x32C - 0x32C + (u8 *)actors;
-            release.index = arg0[0x65];
+            linked = NULL;
+        }
+        if (multiplayerActive == 0 && D_800C35EA == 0 && arg0->linkedActorSlot == 0) {
+            arg0->unk2E4 = 0;
+        }
+        if (frameTicks < arg0->unk2E4) {
+            arg0->unk2E4 -= frameTicks;
+            if (multiplayerActive != 0) {
+                func_1508B20C(arg0->x_position, arg0->y_position, arg0->z_position, 900.0f);
+            }
+        } else {
+            release.position.x = arg0->x_position;
+            release.position.y = arg0->y_position;
+            release.position.z = arg0->z_position;
+            release.owner = &actors[arg0->unk124 - 1];
+            release.index = arg0->linkedActorSlot;
             if (linked != NULL) {
-                linked[0x104] = 0;
-                linked[0x125] = 0;
-                if (linked[0x1CA] != 0) {
-                    linked[0x1CA] = 1;
+                linked->immune = linked->stunned = 0;
+                if (linked->health != 0) {
+                    linked->health = 1;
                 }
             }
-            reason = 0xE;
             if (multiplayerActive != 0) {
                 reason = 0xB;
+            } else {
+                reason = 0xE;
             }
             func_1506AC8C(arg0, reason, &release);
             actorDestroy(arg0, 1);
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150C3230 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_EF410/func_150C3230.s")
 
 void func_1505A250(f32, f32, f32, f32 *, f32 *);
 void actorApproachXZVelocity(f32, void *, f32, f32, u8);

@@ -32,6 +32,9 @@ void func_150C2898(f32, f32, f32, f32, f32, f32, struct GameEF410Emitter *);
 #ifndef PROTO_SKIP_func_150C29F0
 void func_150C29F0(struct GameEF410Emitter *);
 #endif
+#ifndef PROTO_SKIP_func_150C2C00
+void func_150C2C00(struct GameEF410Emitter *);
+#endif
 #ifndef PROTO_SKIP_func_150C2FCC
 s32 func_150C2FCC(struct GameEF410Effect *);
 #endif
@@ -40,6 +43,9 @@ s32 func_150C308C(struct GameEF410Effect *);
 #endif
 #ifndef PROTO_SKIP_func_150C3160
 Gfx *func_150C3160(Gfx *, struct127 *);
+#endif
+#ifndef PROTO_SKIP_func_150C3230
+void func_150C3230(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150C3574
 void func_150C3574(struct127 *);
