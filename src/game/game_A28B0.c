@@ -192,11 +192,11 @@ void func_15075650(void) {
         currentActor->pathIndex = scriptOperand1;
     }
     currentActor->pad223[0] = 0;
-    *(s16 *)((u8 *)currentActor + 0x21C) = (s16) (scriptOperand0 * 0x64);
+    *(s16 *)((u8 *)currentActor + 0x21C) = scriptOperand0 * 0x64;
     if (scriptOperand2 != 0xFF) {
-        *(f32 *)((u8 *)currentActor + 0x44) = (f32) (u32) scriptOperand2;
-        if (*(f32 *)((u8 *)currentActor + 0x44) == 1.0f) {
-            *(f32 *)((u8 *)currentActor + 0x44) = 0.5f;
+        currentActor->field_44 = (f32) (u32) scriptOperand2;
+        if (currentActor->field_44 == 1.0f) {
+            currentActor->field_44 = 0.5f;
         }
     }
     if (currentActor->pathIndex < currentActor->pad21F[1]) {
@@ -563,12 +563,10 @@ void func_150767F4(void) {
     GameA28B0State *other;
     u16 angle;
 
-    other = (GameA28B0State *) ((u8 *)&actors + currentActor->targetSlot * 0x32C);
+    other = &actors[currentActor->targetSlot];
     angle = yawFromXZDelta(other->position_x - currentActor->position_x,
                         currentActor->position_z - other->position_z, 0);
-    if ((((angle >> 8) -
-           (*(u16 *)((u8 *)&D_800CC34A + currentActor->targetSlot * 0x32C) >> 8) +
-          scriptOperand1) & 0xFF) < scriptOperand1 * 2) {
+    if ((((angle >> 8) - (actors[currentActor->targetSlot].field_7A >> 8) + scriptOperand1) & 0xFF) < scriptOperand1 * 2) {
         scriptJump(scriptOperand0);
     }
 }
@@ -713,25 +711,15 @@ void func_15076F78(void) {
     *(s16 *)((u8 *)currentActor + 0xCE) = value;
 }
 void func_15076FA8(void) {
-    GameA28B0State *actor;
-
     if (scriptOperand3 == 0) {
         s16 offset;
 
-        offset = (randomU32() % scriptOperand0) - ((s32)scriptOperand0 / 2);
-        actor = currentActor; // FAKE: pointer local re-read after each randomU32 call; direct currentActor-> accesses shift the divisor registers (a0/v1 swap)
-        actor->position_x += (f32)offset * 3.0f;
-        offset = (randomU32() % scriptOperand1) - ((s32)scriptOperand1 / 2);
-        actor = currentActor; // FAKE: same pointer local, re-read for the second axis
-        actor->position_z += (f32)offset * 3.0f;
-    } else {
-        f32 minimum;
-
-        actor = currentActor; // FAKE: same pointer local, loads the actor before the u32 convert (target lw v1 ahead of the bgez)
-        minimum = (f32)(u32)scriptOperand3;
-        if (*(f32 *)((u8 *)actor + 0x3C) < minimum) {
-            *(f32 *)((u8 *)actor + 0x3C) = minimum;
-        }
+        offset = (randomU32() % scriptOperand0) - (scriptOperand0 / 2);
+        currentActor->position_x += (f32)offset * 3.0f;
+        offset = (randomU32() % scriptOperand1) - (scriptOperand1 / 2);
+        currentActor->position_z += (f32)offset * 3.0f;
+    } else if (*(f32 *)((u8 *)currentActor + 0x3C) < (f32)(u32)scriptOperand3) {
+        *(f32 *)((u8 *)currentActor + 0x3C) = (f32)(u32)scriptOperand3;
     }
 }
 extern f32 D_800CC30C;
@@ -1238,9 +1226,9 @@ void scriptOpJumpIfPositionBelow(void) {
     if (index) {
         index = currentActorIndex;
     }
-    coordinate = (s32)((GameA28B0State *)((u8 *)&actors + index * 0x32C))->position_y;
+    coordinate = actors[index].position_y;
     if (scriptOperand3 & 2) {
-        coordinate = (s32)((GameA28B0State *)((u8 *)&actors + index * 0x32C))->position_x;
+        coordinate = actors[index].position_x;
     }
     if (coordinate < threshold) {
         scriptJump(scriptOperand0);
