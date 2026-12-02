@@ -8,6 +8,9 @@ void fogPresetsInit(s32);
 #ifndef PROTO_SKIP_func_151733D8
 void *func_151733D8(void *, s32);
 #endif
+#ifndef PROTO_SKIP_func_151733E4
+void func_151733E4(s32, s32, s32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_fogSelectPreset
 void fogSelectPreset(s32);
 #endif

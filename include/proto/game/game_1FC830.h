@@ -2,8 +2,12 @@
 #ifndef PROTO_GAME_GAME_1FC830_H
 #define PROTO_GAME_GAME_1FC830_H
 #include "types.h"
+#include "PR/gbi.h"
 #include "game_vec.h"
 struct Game1FC830ActorContext;
+#ifndef PROTO_SKIP_func_151CF380
+Gfx *func_151CF380(u8 *, Gfx *, s16);
+#endif
 #ifndef PROTO_SKIP_func_151CF844
 void func_151CF844(void *, s32, u8);
 #endif

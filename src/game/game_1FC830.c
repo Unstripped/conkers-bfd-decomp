@@ -46,7 +46,6 @@ Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151CF380 */
 Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
     Game1FC830RibbonTarget **state;
     Vec3f next;
@@ -127,6 +126,9 @@ Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
         }
         if (previous != *(s8 *)(arg0 + 0x2D)) {
             first = points[previous].position;
+            firstWidth = points[previous].width;
+            firstX = firstWidth * points[previous].directionX;
+            firstZ = firstWidth * points[previous].directionZ;
             next = points[index].position;
             nextWidth = points[index].width;
             nextX = nextWidth * points[index].directionX;
@@ -137,8 +139,6 @@ Gfx *func_151CF380(u8 *arg0, Gfx *arg1, s16 arg2) {
     } while (previous != *(s8 *)(arg0 + 0x2D));
     return arg1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151CF380 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1FC830/func_151CF380.s")
 void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_151CF844(void *effect, s32 arg1, u8 arg2) {
