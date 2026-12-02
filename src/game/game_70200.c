@@ -225,7 +225,7 @@ void func_15042ECC(u8 *format, s32 *argumentWords) {
         if (node->attachedObject != 0) {
             node->yOrVerticalOffset = D_800CBD7C;
             flags = node->flagsRaw | 1;
-            node->flagsRaw = (node->flagsRaw = flags);
+            node->flagsRaw = (node->flagsRaw = flags); // FAKE: self-assignment of the stored flags, the target stores them twice
             if (humanPlayerCount >= 2) {
                 node->scale = D_800CBD80 + D_800CBD80;
             } else {
@@ -266,7 +266,7 @@ extern s16 D_800CBD7C;
 
 /* hud_attach_layout_to_object: set the object and pre-projection vertical offset. */
 void func_150432CC(s32 attachedObject, s32 verticalOffset) {
-    D_800CBD74 = (D_800CBD74 |= 1);
+    D_800CBD74 = (D_800CBD74 |= 1); // FAKE: self-assignment of the compound result, the target stores the or-ed flags twice
     D_800CBD7C = verticalOffset;
     D_800CBD78 = attachedObject;
 }
@@ -476,127 +476,127 @@ s32 func_15043384(Game70200Command *dl) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_15043384 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_70200/func_15043384.s")
 typedef struct Game70200Entry {
-    s32 field_0;
-    s32 field_4;
-    s32 field_8;
-    s32 field_C;
+    s32 buffer;
+    s32 size;
+    s32 readPosition;
+    s32 writePosition;
 } Game70200Entry;
 
-void func_15043A00(Game70200Entry *arg0, s32 arg1, s32 arg2) {
-    if (arg0) {
-        arg0->field_0 = arg1;
-        arg0->field_4 = arg2;
-        arg0->field_C = 0;
-        arg0->field_8 = 0;
+void func_15043A00(Game70200Entry *ring, s32 buffer, s32 size) {
+    if (ring) {
+        ring->buffer = buffer;
+        ring->size = size;
+        ring->writePosition = 0;
+        ring->readPosition = 0;
     }
 }
-s32 func_15043A20(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
-    s32 count;
+s32 func_15043A20(s32 buffer, s32 size, s32 position, s32 *data, s32 length) {
+    s32 chunk;
 
-    if (arg4 != 0) {
+    if (length != 0) {
         do {
-            if (arg1 < arg2 + arg4) {
-                count = arg1 - arg2;
+            if (size < position + length) {
+                chunk = size - position;
             } else {
-                count = arg4;
+                chunk = length;
             }
-            func_10022EC0((u8 *)arg0 + arg2, arg3, count);
-            arg2 += count;
-            arg3 = (s32 *)((u8 *)arg3 + count);
-            arg4 -= count;
-            if (arg2 >= arg1) {
-                arg2 = 0;
+            func_10022EC0((u8 *)buffer + position, data, chunk);
+            position += chunk;
+            data = (s32 *)((u8 *)data + chunk);
+            length -= chunk;
+            if (position >= size) {
+                position = 0;
             }
-        } while (arg4 != 0);
+        } while (length != 0);
     }
-    return arg2;
+    return position;
 }
-s32 func_15043AC8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
-    s32 count;
+s32 func_15043AC8(s32 buffer, s32 size, s32 position, s32 *data, s32 length) {
+    s32 chunk;
 
-    if (arg4 != 0) {
+    if (length != 0) {
         do {
-            if (arg1 < arg2 + arg4) {
-                count = arg1 - arg2;
+            if (size < position + length) {
+                chunk = size - position;
             } else {
-                count = arg4;
+                chunk = length;
             }
-            func_10022EC0(arg3, (u8 *)arg0 + arg2, count);
-            arg2 += count;
-            arg3 = (s32 *)((u8 *)arg3 + count);
-            arg4 -= count;
-            if (arg2 >= arg1) {
-                arg2 = 0;
+            func_10022EC0(data, (u8 *)buffer + position, chunk);
+            position += chunk;
+            data = (s32 *)((u8 *)data + chunk);
+            length -= chunk;
+            if (position >= size) {
+                position = 0;
             }
-        } while (arg4 != 0);
+        } while (length != 0);
     }
-    return arg2;
+    return position;
 }
-s32 func_15043B70(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_v0;
+s32 func_15043B70(s32 buffer, s32 size, s32 position, s32 length) {
+    s32 chunk;
 
-    if (arg3 != 0) {
+    if (length != 0) {
         do {
-            if (arg1 < (arg2 + arg3)) {
-                var_v0 = arg1 - arg2;
+            if (size < (position + length)) {
+                chunk = size - position;
             } else {
-                var_v0 = arg3;
+                chunk = length;
             }
-            arg2 += var_v0;
-            arg3 -= var_v0;
-            if (arg2 >= arg1) {
-                arg2 = 0;
+            position += chunk;
+            length -= chunk;
+            if (position >= size) {
+                position = 0;
             }
-        } while (arg3 != 0);
+        } while (length != 0);
     }
-    return arg2;
+    return position;
 }
 s32 func_15043A20(s32, s32, s32, s32 *, s32);       /* extern */
 
-s32 func_15043BB8(Game70200Entry *arg0, s32 *arg1, s32 arg2) {
+s32 func_15043BB8(Game70200Entry *ring, s32 *message, s32 length) {
     s32 position;
     s32 limit;
 
-    if (arg2 != 0 && arg1 != 0) {
-        arg2 += 4;
-        arg2 = (arg2 + 3) & ~3;
-        position = arg0->field_C;
-        limit = arg0->field_8;
+    if (length != 0 && message != 0) {
+        length += 4;
+        length = (length + 3) & ~3;
+        position = ring->writePosition;
+        limit = ring->readPosition;
         if (position < limit) {
-            if (position + arg2 >= limit) {
+            if (position + length >= limit) {
                 return 1;
             }
-        } else if (position + arg2 - arg0->field_4 >= limit) {
+        } else if (position + length - ring->size >= limit) {
             return 1;
         }
-        arg2 -= 4;
-        arg0->field_C = func_15043A20(arg0->field_0, arg0->field_4,
-            func_15043A20(arg0->field_0, arg0->field_4, position, &arg2, 4),
-            arg1, arg2);
+        length -= 4;
+        ring->writePosition = func_15043A20(ring->buffer, ring->size,
+            func_15043A20(ring->buffer, ring->size, position, &length, 4),
+            message, length);
     }
     return 0;
 }
 s32 func_15043AC8(s32, s32, s32, s32 *, s32);       /* extern */
 
-s32 func_15043CA4(Game70200Entry *arg0, u8 *arg1, s32 arg2) {
-    s32 count[2];
+s32 func_15043CA4(Game70200Entry *ring, u8 *message, s32 capacity) {
+    s32 header[2];
     s32 position;
     s32 result;
 
-    count[0] = 0;
-    position = arg0->field_8;
-    if (position == arg0->field_C) {
+    header[0] = 0;
+    position = ring->readPosition;
+    if (position == ring->writePosition) {
         return 0;
     }
-    result = func_15043AC8(arg0->field_0, arg0->field_4, position, count, 4);
-    if (arg2 < count[0]) {
-        arg2 -= 1;
-        result = func_15043AC8(arg0->field_0, arg0->field_4, result, (s32 *)arg1, arg2);
-        arg1[arg2] = 0;
-        result = func_15043B70(arg0->field_0, arg0->field_4, result, count[0] - arg2);
-    } else if (count[0] != 0) {
-        result = func_15043AC8(arg0->field_0, arg0->field_4, result, (s32 *)arg1, count[0]);
+    result = func_15043AC8(ring->buffer, ring->size, position, header, 4);
+    if (capacity < header[0]) {
+        capacity -= 1;
+        result = func_15043AC8(ring->buffer, ring->size, result, (s32 *)message, capacity);
+        message[capacity] = 0;
+        result = func_15043B70(ring->buffer, ring->size, result, header[0] - capacity);
+    } else if (header[0] != 0) {
+        result = func_15043AC8(ring->buffer, ring->size, result, (s32 *)message, header[0]);
     }
-    arg0->field_8 = result;
-    return count[0];
+    ring->readPosition = result;
+    return header[0];
 }
