@@ -44,31 +44,6 @@ enum EffectEnvColorMode {
 struct ConkerRequiresRetailGbi { int geometry_command_must_be_0xd9 : -1; };
 #endif
 
-/* Reviewed bank-01 model records; descriptive labels, not original symbols.
- * See config/model-semantic-names.json.
- */
-enum {
-    MODEL_CONKER = 0,
-    MODEL_CONKER_VARIANT_1 = 1,
-    MODEL_CONKER_VARIANT_2 = 2,
-    MODEL_CONKER_VARIANT_3 = 3,
-    MODEL_CONKER_VARIANT_4 = 4,
-    MODEL_ROCKMAN = 16,
-    MODEL_BUGGER_LUGS = 33,
-    MODEL_BIG_BIG_GUY = 43,
-    MODEL_DINO_BABY = 54,
-    MODEL_HAYBOT_HAY_COVERED = 69,
-    MODEL_HAYBOT = 75,
-    MODEL_FANGY = 83,
-    MODEL_BUGA_THE_KNUT = 84,
-    MODEL_SHC_SOLDIER = 88,
-    MODEL_COW = 121,
-    MODEL_THE_EXPERIMENT = 123,
-    MODEL_ROCKWOMAN = 145,
-    MODEL_CONKER_BLACK_OUTFIT = 150,
-    MODEL_RED_DINOSAUR = 165
-};
-
 void effectDetachFromOwner(void **object) {
     actorRemoveEffectsByObject(object, object[0xB]);
 }
