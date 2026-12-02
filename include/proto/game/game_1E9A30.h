@@ -4,56 +4,63 @@
 #include "types.h"
 #include "PR/gbi.h"
 #include "game_vec.h"
+struct Game1E9A30Actor;
+struct Game1E9A30AgedNode;
+struct Game1E9A30BurstNode;
 struct Game1E9A30Emitter;
+struct Game1E9A30LinkedNode;
+struct Game1E9A30Owner;
+struct Game1E9A30ParticleNode;
+struct Game1E9A30TrailNode;
 #ifndef PROTO_SKIP_func_151BC580
-s32 func_151BC580(void *);
+s32 func_151BC580(struct Game1E9A30LinkedNode *);
 #endif
 #ifndef PROTO_SKIP_func_151BC5A4
-void func_151BC5A4(void *, void *, u8);
+void func_151BC5A4(struct Game1E9A30LinkedNode *, void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151BC64C
-s32 func_151BC64C(u8 *);
+s32 func_151BC64C(struct Game1E9A30TrailNode *);
 #endif
 #ifndef PROTO_SKIP_func_151BCA90
-Gfx *func_151BCA90(u8 *, Gfx *, s16);
+Gfx *func_151BCA90(struct Game1E9A30TrailNode *, Gfx *, s16);
 #endif
 #ifndef PROTO_SKIP_func_151BD21C
-void func_151BD21C(void *, void *, u8);
+void func_151BD21C(struct Game1E9A30TrailNode *, void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151BD2BC
-s32 func_151BD2BC(void *);
+s32 func_151BD2BC(struct Game1E9A30BurstNode *);
 #endif
 #ifndef PROTO_SKIP_func_151BD2F8
-void func_151BD2F8(void *, s32, s32);
+void func_151BD2F8(struct Game1E9A30Actor *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_151BD42C
-s32 func_151BD42C(u8 *);
+s32 func_151BD42C(struct Game1E9A30AgedNode *);
 #endif
 #ifndef PROTO_SKIP_func_151BD43C
 void func_151BD43C(Vec3f *, Vec3f *, s32, s32, f32, struct Game1E9A30Emitter *);
 #endif
 #ifndef PROTO_SKIP_func_151BD750
-f32 func_151BD750(void *);
+f32 func_151BD750(struct Game1E9A30AgedNode *);
 #endif
 #ifndef PROTO_SKIP_func_151BD79C
-void func_151BD79C(u8 *, s32);
+void func_151BD79C(struct Game1E9A30ParticleNode *, s32);
 #endif
 #ifndef PROTO_SKIP_func_151BD7F4
-void func_151BD7F4(void *);
+void func_151BD7F4(struct Game1E9A30Actor *);
 #endif
 #ifndef PROTO_SKIP_func_151BD828
-void func_151BD828(u8 *, u8, s32);
+void func_151BD828(struct Game1E9A30Actor *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151BE0AC
-void func_151BE0AC(void *, void *, u8);
+void func_151BE0AC(struct Game1E9A30BurstNode *, struct Game1E9A30Owner *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151BE138
-void func_151BE138(u8 *);
+void func_151BE138(struct Game1E9A30BurstNode *);
 #endif
 #ifndef PROTO_SKIP_func_151BE1B8
-void func_151BE1B8(void *);
+void func_151BE1B8(struct Game1E9A30BurstNode *);
 #endif
 #ifndef PROTO_SKIP_func_151BE1E4
-void func_151BE1E4(void *);
+void func_151BE1E4(struct Game1E9A30BurstNode *);
 #endif
 #endif
