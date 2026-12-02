@@ -86,6 +86,9 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
   a default at the join address stays a steer.
 - a repeated store the target performs twice (`p->f = p->f;` re-storing the same register, two `sb` to one address) is
   `// ORIG:` citing both store offsets.
+- a re-read through a parent pointer (`p->parent->sub.f` while a local caches `&p->parent->sub`) is `// ORIG:` when the target
+  reloads the parent field after a killing store and addresses `f` at `offsetof(sub) + offsetof(f)` off that reload; a store that
+  shares the cited reload is `// ORIG:` too when its displacement proves the base pointer (game_AC030 func_1507FEA0, 2026-12-01).
 
 The offset must show the tagged line's OWN executed operations (a wider call-site declaration's caller-side `andi`, an extra
 argument register), never register numbering alone, nor a computation a dead test keeps alive (stays FAKE, `diagnose nohit`);
