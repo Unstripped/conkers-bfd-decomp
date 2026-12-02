@@ -324,53 +324,54 @@ void func_151BF340(u8 arg0, s32 arg1) {
         slot = (T2CAnim *)((u8 *)slot + 0x28);
         func_10022EC0(slot, &anim, 0x18);
         {
-            f32 gap; // FAKE: block-scope local = as1 barrier (.bgnb) after the hoisted constants; the block ends after the if below (.endb before the table copy fixes the addiu s4 order)
-        spawn.field38 = 0;
-        spawn.type = 0xC0;
-        spawn.field1 = -1;
-        spawn.field2 = 5;
-        spawn.field3 = 3;
-        spawn.field4 = 0;
-        spawn.lifetime = 0x12C;
-        spawn.field8 = 0xA3;
-        spawn.fieldC = 8;
-        spawn.field14 = 0x200004;
-        spawn.field10 = 0x100000;
-        spawn.field18 = 0x60601;
-        spawn.field2D = 8;
-        spawn.field1C = 1;
-        spawn.field20 = 0x38;
-        spawn.field24 = 0x80;
-        spawn.field2C = 0;
-        spawn.field28 = 0x20;
-        spawn.colors[0] = 0xFF;
-        spawn.colors[1] = 0xFF;
-        spawn.colors[2] = 0xFF;
-        spawn.colors[3] = 0xFF;
-        spawn.colors[4] = 0xFF;
-        spawn.colors[5] = 0xFF;
-        spawn.colors[6] = 0xFF;
-        spawn.colors[7] = 0xFF;
-        spawn.owner = NULL;
-        spawn.mode = 0;
-        spawn.enabled = 1;
-        spawn.field54 = 1;
-        spawn.field56 = 0xFF;
-        spawn.position[0] = 300.0f;
-        if (D_800D2458 != 0) {
-            spawn.position[1] = 32.0f;
-        } else {
-            spawn.position[1] = 79.0f;
-        }
-        spawn.position[2] = 0.0f;
-        gap = D_800AA914;
-        place.position = D_800A5480;
-        place.x = gap;
-        place.y = gap;
-        slot->primary = (void *)effectModelSpawn((s32)&spawn, 0, 1.0f, 0, 0, 0x14, arg0, arg1);
-        if (slot->primary != NULL) {
-            func_10022EC0((u8 *)slot->primary + 0x120, &place, 0x14);
-        }
+            f32 gap;
+
+            spawn.field38 = 0;
+            spawn.type = 0xC0;
+            spawn.field1 = -1;
+            spawn.field2 = 5;
+            spawn.field3 = 3;
+            spawn.field4 = 0;
+            spawn.lifetime = 0x12C;
+            spawn.field8 = 0xA3;
+            spawn.fieldC = 8;
+            spawn.field14 = 0x200004;
+            spawn.field10 = 0x100000;
+            spawn.field18 = 0x60601;
+            spawn.field2D = 8;
+            spawn.field1C = 1;
+            spawn.field20 = 0x38;
+            spawn.field24 = 0x80;
+            spawn.field2C = 0;
+            spawn.field28 = 0x20;
+            spawn.colors[0] = 0xFF;
+            spawn.colors[1] = 0xFF;
+            spawn.colors[2] = 0xFF;
+            spawn.colors[3] = 0xFF;
+            spawn.colors[4] = 0xFF;
+            spawn.colors[5] = 0xFF;
+            spawn.colors[6] = 0xFF;
+            spawn.colors[7] = 0xFF;
+            spawn.owner = NULL;
+            spawn.mode = 0;
+            spawn.enabled = 1;
+            spawn.field54 = 1;
+            spawn.field56 = 0xFF;
+            spawn.position[0] = 300.0f;
+            if (D_800D2458 != 0) {
+                spawn.position[1] = 32.0f;
+            } else {
+                spawn.position[1] = 79.0f;
+            }
+            spawn.position[2] = 0.0f;
+            gap = D_800AA914;
+            place.position = D_800A5480;
+            place.x = gap;
+            place.y = gap;
+            slot->primary = (void *)effectModelSpawn((s32)&spawn, 0, 1.0, 0, 0, 0x14, arg0, arg1);
+            if (slot->primary != NULL) {
+                func_10022EC0((u8 *)slot->primary + 0x120, &place, 0x14);
+            }
         }
         table = D_800AA8B4;
         particle.x = -500.0f;
@@ -417,7 +418,6 @@ void func_151BF340(u8 arg0, s32 arg1) {
                 particle.selector = table.values[digits[i]];
                 slot->secondary[i] = func_1515548C(&particle, 0, 0, 0, 0, arg0, arg1);
             }
-            if (D_800AA910 == 1.0f) {}  // FAKE: deadsweep dead statement (steers uopt: 1.0f gets the higher-priority FP colour f2)
         }
     }
 }

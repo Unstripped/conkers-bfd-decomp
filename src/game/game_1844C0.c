@@ -75,8 +75,8 @@ typedef struct Game1844C0Attachment {
     s32 viewMode;
     s8 field_4;
     u8 pad5[3];
-    void *views[4];
-    void *shared;
+    s32 views[4];
+    s32 shared;
 } Game1844C0Attachment;
 
 /* Motion extension copied to node +0x120 by func_15157898. */
@@ -154,9 +154,9 @@ s32 effectModelSpawn(s32 payload, s32 animation, f32 animationSpeed, s32 viewMod
     effect->attachment.shared = 0;
     if (viewMode != 0) {
         for (i = 0; i <= maxPlayerIndex; i++) {
-            effect->attachment.views[i] = func_1515D480(viewMode);
+            effect->attachment.views[i] = (s32)func_1515D480(viewMode);
         }
-        effect->attachment.shared = func_1515D440();
+        effect->attachment.shared = (s32)func_1515D440();
     }
     return (s32)effect;
 }
@@ -166,12 +166,12 @@ void effectReleaseViewBuffers(Game1844C0Effect *effect) {
     s32 i;
 
     for (i = 0; i <= maxPlayerIndex; i++) {
-        if (((s32 *)effect->attachment.views)[i] != 0) { // FAKE: s32 view of the pointer array: the integer test keeps the loaded word in one temp ($v0) shared by the test and the call argument; a pointer test loads straight into $a0
-            func_100043B4((void *)((s32 *)effect->attachment.views)[i], 4);
+        if (effect->attachment.views[i] != 0) {
+            func_100043B4((void *)effect->attachment.views[i], 4);
         }
     }
-    if ((s32)effect->attachment.shared != 0) { // FAKE: s32 view of the shared-buffer pointer, same temp ($v0) steer as the view loop above
-        func_100043B4((void *)(s32)effect->attachment.shared, 4);
+    if (effect->attachment.shared != 0) {
+        func_100043B4((void *)effect->attachment.shared, 4);
     }
 }
 extern void displayListRelease(s32 arg0);

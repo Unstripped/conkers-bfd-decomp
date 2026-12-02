@@ -50,13 +50,13 @@ void func_151A2AD4(Vec3f *arg0, Vec3f *arg1, f32 arg2, f32 arg3, s32 arg4,
         arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13,
         arg14, arg15, arg16, arg17, 0);
 }
-void func_151A2B84(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, void *arg5) {
-    f32 temp_fv0;
+void func_151A2B84(Vec3f *origin, s32 arg1, s32 arg2, s32 arg3, f32 t, Vec3f *out) {
+    f32 scale;
 
-    temp_fv0 = 1.0f - arg4;
-    *(f32 *)((u8 *)arg5 + 0) = (f32) (*(f32 *)((u8 *)arg0 + 0) * temp_fv0);
-    *(f32 *)((u8 *)arg5 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 4) * temp_fv0);
-    *(f32 *)((u8 *)arg5 + 8) = (f32) (*(f32 *)((u8 *)arg0 + 8) * temp_fv0);
+    scale = 1.0f - t;
+    out->x = origin->x * scale;
+    out->y = origin->y * scale;
+    out->z = origin->z * scale;
 }
 /* Call context: yawPitchRadiusToVector: unique active project prototype */
 void yawPitchRadiusToVector(s16, s16, f32, void *);
@@ -238,5 +238,5 @@ void func_151A2F0C(Game1CE2F0EmitterOwner *arg0) {
     descriptor.fields70[1] = 0;
     descriptor.fields70[2] = -1;
     descriptor.fields70[3] = -1;
-    func_15152B38(&descriptor, (s32) arg0->fieldC, (s32) arg0->field1, arg0);
+    func_15152B38(&descriptor, arg0->fieldC, arg0->field1, arg0);
 }
