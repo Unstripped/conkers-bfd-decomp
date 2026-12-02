@@ -172,15 +172,14 @@ extern s8 screenPulseOscillates;
 extern s16 screenPulseTimer;
 extern u8 screenPulseColors[][6];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1517F564 CURRENT (3177) */
 s32 func_1517F564(s32 arg0) {
-    f32 fraction;
     f32 scale;
-    f32 red;
-    f32 green;
-    f32 blue;
     s32 intensity;
     u8 *colors;
+    f32 fraction;
+    s32 red;
+    s32 green;
+    s32 blue;
     u8 red0;
     u8 green0;
     u8 blue0;
@@ -191,23 +190,22 @@ s32 func_1517F564(s32 arg0) {
     if ((u8)screenPulseIntensity == 0) {
         return arg0;
     }
-    intensity = (u8)screenPulseIntensity;
     if ((u8)screenPulseOscillates != 0) {
-        scale = (func_15048A40((u8)screenPulsePhase, intensity) + 1.0f) * 0.5f;
-        intensity = (s32)((f32)(u8)screenPulseIntensity * scale);
+        scale = (func_15048A40(screenPulsePhase) + 1.0f) * 0.5f;
+        intensity = (s32)((u8)screenPulseIntensity * scale);
         fraction = 0.0f;
+    } else {
+        intensity = (u8)screenPulseIntensity; // ORIG: fraction stays uninitialised here (target lwc1 $f2,0x20(sp) at 0x1517F5B4)
     }
     colors = screenPulseColors[(u8)screenPulseColorIndex];
     red0 = colors[0];
-    red = (f32)red0 + (f32)(colors[3] - red0) * fraction;
+    red = red0 + (colors[3] - red0) * fraction;
     green0 = colors[1];
-    green = (f32)green0 + (f32)(colors[4] - green0) * fraction;
+    green = green0 + (colors[4] - green0) * fraction;
     blue0 = colors[2];
-    blue = (f32)blue0 + (f32)(colors[5] - blue0) * fraction;
-    return screenOverlayFill(arg0, intensity, (s32)red, (s32)green, (s32)blue, 0);
+    blue = blue0 + (colors[5] - blue0) * fraction;
+    return screenOverlayFill(arg0, intensity, red, green, blue, 0);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1517F564 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1AC2F0/func_1517F564.s")
 
 void screenPulseStart(s32 colorIndex, s32 duration, s32 rate, s32 intensity, s32 pulse) {
     screenPulseTimer = duration;

@@ -2,10 +2,14 @@
 #ifndef PROTO_GAME_GAME_1897A0_H
 #define PROTO_GAME_GAME_1897A0_H
 #include "types.h"
+struct D8CEffect;
 struct Game1897A0EmitterOwner;
 struct Game1897A0Trail;
 #ifndef PROTO_SKIP_func_1515C2F0
 void *func_1515C2F0(void *, void *, s32, s32, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_1515C388
+s32 func_1515C388(struct D8CEffect *);
 #endif
 #ifndef PROTO_SKIP_func_1515C534
 s32 func_1515C534(void *);

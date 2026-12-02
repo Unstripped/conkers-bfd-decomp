@@ -34,6 +34,9 @@ void screenTintStart(s32, s32, s32, s32, s32, s32);
 #ifndef PROTO_SKIP_screenTintDraw
 s32 screenTintDraw(s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_1517F564
+s32 func_1517F564(s32);
+#endif
 #ifndef PROTO_SKIP_screenPulseStart
 void screenPulseStart(s32, s32, s32, s32, s32);
 #endif

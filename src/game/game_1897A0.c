@@ -37,62 +37,84 @@ typedef struct Game1897A0Position {
     s32 values[3];
 } Game1897A0Position;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1515C388 CURRENT (2434) */
-s32 func_1515C388(void *arg0) {
-    u8 *actor = arg0;
-    u8 *settings = *(u8 **)(actor + 0x98);
-    u8 *points = *(u8 **)(actor + 0x94);
-    Game1897A0Position initial;
-    Game1897A0Position *position;
-    f32 *point;
-    f32 old_velocity;
-    s32 callback_failed = 0;
-    s32 index;
-    s32 callback_index;
-    s32 result = 1;
+typedef struct D8CEffectVec {
+    f32 x;
+    f32 y;
+    f32 z;
+} D8CEffectVec;
 
-    if (*(s8 *)(actor + 0x2C) != 0) {
-        position = (Game1897A0Position *)(points + (*(s8 *)(actor + 0x2D) * 0x10));
-        initial.values[0] = position->values[0];
-        initial.values[1] = position->values[1];
-        initial.values[2] = position->values[2];
-        index = *(s8 *)(actor + 0x2D);
-        if (index != *(s8 *)(actor + 0x2E)) {
+typedef struct D8CEffectPoint {
+    D8CEffectVec pos;
+    f32 vy;
+} D8CEffectPoint;
+
+typedef struct D8CEffectSettings {
+    u8 pad00[4];
+    f32 vx;
+    u8 pad08[4];
+    f32 vz;
+    f32 gravity;
+    u8 pad14[0x24];
+    s8 callbackIndex;
+} D8CEffectSettings;
+
+typedef struct D8CEffect {
+    u8 pad00[0x25];
+    u8 count;
+    u8 pad26[6];
+    s8 active;
+    s8 head;
+    s8 tail;
+    u8 pad2F[0x25];
+    D8CEffectVec position;
+    u8 pad60[0x34];
+    D8CEffectPoint *points;
+    D8CEffectSettings *settings;
+} D8CEffect;
+
+s32 func_1515C388(D8CEffect *arg0) {
+    D8CEffectSettings *settings;
+    u8 failed;
+    D8CEffectPoint *points;
+    D8CEffectVec initial;
+    f32 velocity;
+    s32 index;
+
+    settings = arg0->settings;
+    failed = 0;
+    points = arg0->points;
+    if (arg0->active) {
+        initial = points[arg0->head].pos;
+        index = arg0->head;
+        if (index != arg0->tail) {
             do {
-                point = (f32 *)(points + (index * 0x10));
-                old_velocity = point[3];
-                index += 1;
-                point[0] += *(f32 *)(settings + 4) * frameDelta;
-                point[1] += old_velocity * frameDelta +
-                            (*(f32 *)(settings + 0x10) * frameDelta * frameDelta * 0.5f);
-                point[2] += *(f32 *)(settings + 0xC) * frameDelta;
-                point[3] = *(f32 *)(settings + 0x10) * frameDelta + old_velocity;
-                if (index == *(u8 *)(actor + 0x25)) {
+                velocity = points[index].vy;
+                points[index].pos.x += settings->vx * frameDelta;
+                points[index].pos.y += velocity * frameDelta + settings->gravity * frameDelta * frameDelta * 0.5f;
+                points[index].pos.z += settings->vz * frameDelta;
+                points[index].vy = (f32)velocity + settings->gravity * frameDelta; // FAKE: add.s operand order (velocity first, Q2090)
+                index++;
+                if (index == arg0->count) {
                     index = 0;
                 }
-            } while (index != *(s8 *)(actor + 0x2E));
+            } while (index != arg0->tail);
         }
     }
-
-    callback_index = *(s8 *)(settings + 0x38);
-    if (callback_index != -1) {
-        callback_failed = (D_8008B080[callback_index](actor) == 0);
+    if (settings->callbackIndex != -1) {
+        failed = D_8008B080[settings->callbackIndex](arg0) == 0;
     }
-    if (*(s8 *)(actor + 0x2C) > 0) {
-        position = (Game1897A0Position *)(points + (*(s8 *)(actor + 0x2D) * 0x10));
-        *(Game1897A0Position *)(actor + 0x54) = *position;
+    if (arg0->active > 0) {
+        arg0->position = points[arg0->head].pos;
     } else {
-        *(f32 *)(actor + 0x54) = 0.0f;
-        *(f32 *)(actor + 0x58) = 0.0f;
-        *(f32 *)(actor + 0x5C) = 0.0f;
+        arg0->position.x = 0.0f;
+        arg0->position.y = 0.0f;
+        arg0->position.z = 0.0f;
     }
-    if (callback_failed != 0) {
-        result = 0;
+    if (failed != 0) {
+        return 0;
     }
-    return result;
+    return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1515C388 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1897A0/func_1515C388.s")
 extern s32 frameTicks;
 typedef s32 (*Game1897A0ActionCallback)(void *, void *);
 extern Game1897A0ActionCallback D_8008B084[];
