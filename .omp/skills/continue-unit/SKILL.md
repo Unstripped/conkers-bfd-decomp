@@ -56,9 +56,9 @@ own report is enough between full runs):
   §3 rounds, stop rule included). Alternate first passes and near-miss lever passes: after a file's
   first pass, run a near-miss pass (`uopt_trace`/`as1probe` diagnosis first; the lead applies every
   identified declaration/placement lever: prototypes, literal/jtbl placements, carves; then one
-  agent per file group). Near-miss passes matched 11/18 then 14/27, first passes 5/20, but 8/16 then ~29/35 on
-  files only the retired Conker tool had tried (2026-11-30, 30b); re-tries without that diagnosis yield ~0:
-  stop a file at its stop rule.
+  agent per file group). Near-miss passes matched 11/18, 14/27, then 9/18 (2026-12-01, on the same unit's first-pass
+  drafts); first passes on Conker-only files ~29/35, then 28/69 as the queue reached 100-160-insn functions; re-tries
+  without that diagnosis yield ~0: stop a file at its stop rule.
 - types: 1 slot while `pending.md` has an unheld item or a names worker wrote a header request
   (mixed-meaning fields: union carve keeping the dominant old name, the dominant rename then goes
   through the close names window so the ledger carries).

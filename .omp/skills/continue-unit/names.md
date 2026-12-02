@@ -61,7 +61,7 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
 
 ## Apply (names window)
 
-1. Once per unit, in the close window (SKILL.md §2): no worker copy, no open types batch (`.scratch/TypesOwner/batch_*/files.txt`). Names workers check out nothing, so their research may run during the unit; their accepted proposals wait in the queue for the close window. Prepare the window inputs (fields file, `SEG:F.tsv` per run, dry-run logs) during the unit in a clean temp worktree at HEAD; at the close re-run every `--dry-run` at the new HEAD (2026-11-29b: 178 lines, 0 refused).
+1. Once per unit, in the close window (SKILL.md §2): no worker copy, no open types batch (`.scratch/TypesOwner/batch_*/files.txt`). Names workers check out nothing, so their research may run during the unit; their accepted proposals wait in the queue for the close window. Prepare the window inputs (fields file, `SEG:F.tsv` per run, dry-run logs) during the unit in a clean temp worktree at HEAD; at the close re-run every `--dry-run` at the new HEAD: polish merges add locals that clash with queued names (2026-12-01: `savedLevel` in game_A9D90 vs a queued global).
 2. `base=$(git rev-parse HEAD)`. Fields: all lines in one batch file, `rename.py fields <batch> --dry-run`
    (seconds; refused lines print `REFUSE`), snapshot, then without `--dry-run`. Globals/functions: per line
    `rename.py global|func --dry-run <seg> <old> <new>`, `python3 tools/merge_drafts.py snapshot <every src
@@ -79,7 +79,8 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
    when a header changed: without it every function reaching a
    renamed field loses its automatic rungs. Read `NAMES_WINDOW_OK`; commit `drafts/quality` (and any draft rename the gate
    left staged), then delete the applied queue lines. A window prints nothing between its dry-run line and the carry results and
-   runs 1-3 h on a busy host: run it detached (`nohup ... > log &`) and watch the log for `NAMES_WINDOW_OK|FAIL`; split a large
+   runs 1-3 h on a busy host (~1.3-1.5 h per 250-400 renames): detach it with the tool's async bash (`timeout: 0`), never `nohup`
+   (its shell loses `uv` from PATH), and watch the log for `NAMES_WINDOW_OK|FAIL`; split a large
    queue (fields + globals, functions, then very wide functions such as the RNG pair alone) and weigh a 200-file window against its debt.
 4. Macro uses: a field spelled as a macro argument at the call site (`MIN(p->unkD, x)`) or a global in
    a `#define` body is renamed only after reading that line: `--macro-arg` with the exact column,
@@ -98,6 +99,9 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
    clean at the start), then `tools/dk make split`, touch src, `make expected` and a build (the window re-split and rebuilt with
    the new names), then re-run without the refused items. Hand-written functions (`handwritten_asm.json`, keyed by pragma path)
    rename since d7d3e30d: rename.py moves the key and names_window stages the file (before it, `vanished` failed the window).
+   A game symbol that a main/debugger file references by its address name (`D_150AD770` for `func_150AD770`, auto-defined by the
+   `us` profile) is renamed there too, but only `game-us.txt` gets the new name, so the `us` link fails (no dry-run sees it): grep
+   the address in `src/main` and `src/done/debugger` first and hold the line or add the `us.txt` definition in the same window.
 7. Extending a landed enum (more constants) is a hand edit through the `[type]` route of SKILL.md §4
    (snapshot, edit, `merge_gate.sh --commit --stage <header>`, carry), gated BEFORE the window whose reuse
    lines need the new constants; the window's reuse mode only reapplies an identical enum (byte-identical
