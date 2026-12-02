@@ -246,8 +246,6 @@ void func_150E9178(u8 *arg0) {
 void *effectSpawn(void *, s32, s32, s32, u8, s32);
 extern u8 D_800A12F0[];
 extern f32 D_800A12F4[];
-extern f32 D_800A13C8, D_800A13CC, D_800A13D0, D_800A13D4;
-extern f32 D_800A13D8, D_800A13DC, D_800A13E0, D_800A13E4;
 
 /* The spawn helper copies the full 0x7C-byte descriptor. */
 typedef struct Game115F30Particle {
@@ -266,22 +264,19 @@ typedef struct Game115F30Particle {
     u8 pad76[6];
 } Game115F30Particle;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150E93DC CURRENT (6200) */
 void func_150E93DC(u8 *arg0) {
     f32 *state;
-    Game115F30Particle particle;
-    u8 *result;
-    f32 extra[7];
-    f32 random0, random1;
-    f32 size;
-    f32 scale;
-    f32 range;
-    s32 index;
 
     state = (f32 *)(arg0 + 0x28);
-    *(volatile f32 *)&state[5] += (state[3] + randomUnitFloat() * state[4]) * frameDelta;
-    if (*(volatile f32 *)&state[5] > 1.0f) {
-        range = D_800A13C8;
+    state[5] += (state[3] + randomUnitFloat() * state[4]) * frameDelta;
+    if (state[5] > 1.0f) {
+        Game115F30Particle particle;
+        u8 *result;
+        f32 extra[7];
+        f32 random0, random1;
+        f32 size;
+        s32 index;
+
         particle.field00 = 0.0f;
         particle.field04 = 1.0f;
         particle.scale[0] = 1.0f;
@@ -307,38 +302,35 @@ void func_150E93DC(u8 *arg0) {
         particle.field70 = 0;
         particle.field72 = 1;
         particle.field74 = 0xFF;
-        scale = D_800A13CC;
         do {
             index = randomU32() % 1U;
-            particle.kind = *(D_800A12F0 + index);
-            size = ((randomUnitFloat() * D_800A13D0) + 400.0f) * *(D_800A12F4 + index) * scale;
+            particle.kind = D_800A12F0[index];
+            size = D_800A12F4[index] * (randomUnitFloat() * 351.0f + 400.0f) * 0.001f;
             particle.field08 = size;
             particle.field0C = size;
             particle.rotation[0] = randomUnitFloat() * 360.0f;
             particle.rotation[1] = randomUnitFloat() * 360.0f;
             particle.rotation[2] = randomUnitFloat() * 360.0f;
-            particle.field4C = ((randomUnitFloat() * D_800A13D4) + D_800A13D8) * scale;
+            particle.field4C = (randomUnitFloat() * 423.0f + -1401.0f) * 0.001f;
             particle.lifetime = (randomU32() % 1U) + 100;
-            particle.field40 = ((randomUnitFloat() * range) + D_800A13DC) * scale;
-            particle.field48 = ((randomUnitFloat() * range) + D_800A13E0) * scale;
+            particle.field40 = (randomUnitFloat() * 27374.0f + -13687.0f) * 0.001f;
+            particle.field48 = (randomUnitFloat() * 27374.0f + -13687.0f) * 0.001f;
             random0 = randomUnitFloat();
             random1 = randomUnitFloat();
-            yawPitchRadiusToVectorRadians(random0 * D_800A13E4, random1 * D_800A13E4,
+            yawPitchRadiusToVectorRadians(random0 * 6.2831855f, random1 * 6.2831855f,
                           randomUnitFloat() * 50.0f, particle.position);
             particle.position[0] += state[0];
             particle.position[1] += state[1];
-            particle.channels[1] = 8;
             particle.position[2] += state[2];
+            particle.channels[1] = 8;
             result = effectSpawn(&particle, 3, 0xFF, 0x1C, arg0[0xC], arg0[1]);
             if (result != 0) {
                 func_10022EC0(result + 0x170, extra, 0x1C);
             }
-            *(volatile f32 *)&state[5] -= 1.0f;
-        } while (*(volatile f32 *)&state[5] > 1.0f);
+            state[5] -= 1.0f;
+        } while (state[5] > 1.0f);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150E93DC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_115F30/func_150E93DC.s")
 typedef struct Game115F30Owner {
     u8 pad0;
     u8 field1;

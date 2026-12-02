@@ -86,6 +86,7 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_EC420 | 0x14 | 0x24 | 0x800A014C | pool (func_150C01DC) | nine words, 0.26200002 once ([record](game_ec420_float_constants.md); round-24) |
 | game_115F30 | 0x0 | 0x2C | 0x800A1384 | pool (func_150E8B1C, func_150E8D5C) | 3 + 8 words ([record](game_115f30_float_constants.md); grown in round-25) |
 | game_115F30 | 0x2C | 0x10 | 0x800A13B8 | pool (func_150E9178) | `47C34FF3 3EA0C5EB 3E45E0B5 49EF4200` (99999.9, 0.31401, 0.19324, 1960000.0; round-25) |
+| game_115F30 | 0x3C | 0x20 | 0x800A13C8 | pool (func_150E93DC) | eight words, 27374.0 ... 6.2831855 ([record](game_115f30_float_constants.md); continue unit 2026-12-02) |
 | game_17CAF0 | 0x0 | 0x8 | 0x800A5FF0 | pool (func_1514FF44, func_15150178) | `3FB33333` ×2 (1.4; round-25, [record](game_17caf0_float_constants.md)) |
 | game_17CAF0 | 0x8 | 0x8 | 0x800A5FFC | pool (func_15153CCC, func_15153F18) | `3FD9999A` ×2 (1.7) |
 | game_121A20 | 0x0 | 0x20 | 0x800A1A64 | pool (func_150F4570) | eight words, 6.2831855 twice ([record](game_121a20_float_constants.md); round-25) |

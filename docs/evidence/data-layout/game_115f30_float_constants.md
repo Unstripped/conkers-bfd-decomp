@@ -32,3 +32,11 @@ them as INFO sections at `0x800A1384` and `0x800A13B8` with exact extent asserti
 `config/data/us.json` records both owners. The earlier matched member reads `0x800A137C` and `0x800A1380`, and
 `func_150E93DC` reads `0x800A13C8` onward, through extern symbols outside these mappings. The mappings sit after the
 `game_114B80` sections. No reference assembly, compiler flag or verifier change is involved.
+
+`func_150E93DC` (continue unit 2026-12-02, D8L) owns the next eight words, `0x800A13C8..0x800A13E7`: the
+checksum-validated ROM holds `46D5DC00 3A83126F 43AF8000 43D38000 C4AF2000 C655DC00 C655DC00 40C90FDB`
+(`27374.0f`, `0.001f`, `351.0f`, `423.0f`, `-1401.0f`, `-13687.0f` twice, `6.2831855f`). 27374 and 0.001 are hoisted
+into callee-saved FP registers (Q1648/Q1656), and with all eight written as literals the function is text-identical.
+The object rodata grows to 0x60 bytes (the three pools plus four zero alignment bytes), so the split gains a third
+range, `.rodata.115f30_3c` (0x20 bytes at object offset 0x3C), mapped at `0x800A13C8` with an exact extent
+assertion; `config/data/us.json` records its owner.

@@ -18,6 +18,9 @@ void func_150E90DC(void);
 #ifndef PROTO_SKIP_func_150E9178
 void func_150E9178(u8 *);
 #endif
+#ifndef PROTO_SKIP_func_150E93DC
+void func_150E93DC(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_150E971C
 s32 func_150E971C(struct Game115F30Owner *);
 #endif
