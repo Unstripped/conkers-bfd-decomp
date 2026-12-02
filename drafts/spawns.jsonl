@@ -241,3 +241,12 @@
 {"ts":"2026-12-01T23:37:11Z","spawn_key":"decomp-lead-2.Cleanfunc_1515C1A0","agent":"Cleanfunc_1515C1A0","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-01T23:48:45Z","spawn_key":"decomp-lead-2.D7G","agent":"D7G","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-01T23:51:41Z","spawn_key":"decomp-lead-2.D7J","agent":"D7J","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T00:31:47Z","spawn_key":"decomp-lead-2.Cleanfunc_150CDCF4","agent":"Cleanfunc_150CDCF4","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T00:51:34Z","spawn_key":"decomp-lead-2.D7H","agent":"D7H","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T00:56:24Z","spawn_key":"decomp-lead-2.D7I","agent":"D7I","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T01:04:02Z","spawn_key":"decomp-lead-2.Cleanfunc_15187FC0","agent":"Cleanfunc_15187FC0","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T01:12:49Z","spawn_key":"decomp-lead-2.D7M","agent":"D7M","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T01:26:25Z","spawn_key":"decomp-lead-2.D7K","agent":"D7K","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T01:32:22Z","spawn_key":"decomp-lead-2.Cleanfunc_15148AF4","agent":"Cleanfunc_15148AF4","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T02:17:34Z","spawn_key":"decomp-lead-2.D7L","agent":"D7L","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T02:21:59Z","spawn_key":"decomp-lead-2.D7N","agent":"D7N","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}

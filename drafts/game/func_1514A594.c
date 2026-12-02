@@ -1,5 +1,13 @@
-// func_1514A594 (src/game/game_177480.c): stage 6: full=0 text=0 reloc=0 shape=0 with 4 FAKEs (D7A, whole-file OK): volatile f32 t; (f32)x on the 3 lerp adds for add.s x,prod operand order = 80 + 4 open sites, not below the 100 a match saves: kept as draft. Next: a natural form giving add.s d,x,prod (cfe evaluates a non-leaf left operand first, Q0737) and the smoothing factor reloaded from 0x4(sp) per use without volatile; temp1/temp2 reuse (damping->pos.y, frameDelta->pos.z) needed. Copy .scratch/D7A/game_177480.c
-typedef struct D7A_Body_1514A594 {
+// func_1514A594 (src/game/game_177480.c): stage 6: full=0 text=0 reloc=0 shape=0 (whole-file fdiff OK) with 3 FAKEs (the (f32) casts) = over the 2-FAKE limit, kept as draft; cast-free (no FAKE) the same C gives full=3 (only the three lerp add.s operand orders). DERIVED RULES: (1) the smoothing factor t needs NO volatile: it stays in its stack home because it is the 7th simultaneously-live FP candidate with the lowest priority (uopt_trace: t interferes with temp1 f0, temp2 f2, dx/dy/dz f12-f16, x f18, every caller-saved FPR forbidden); temp1/temp2 reuse (damping->pos.y, frameDelta->pos.z) makes one candidate span all three uopt nodes, which supplies the f0/f2 interference. (2) add.s x,prod: cfe emits the right operand first when the left is a leaf (lod of a variable), for x + prod and prod + x alike (tested); x first needs a non-leaf left operand. Field reads (body->pos.x on the left) give the order but either reload after the prevPos stores or move the pos.x load below them (as1 does not lift an a0 load over a0 stores), and inline (x = ...) + ... / x += ... / a delta variable change colouring. Permuter 600s from the cast-free form: no hit (baseline 30). Files .scratch/D7J/t_a594_3.c (match) and t_a594_5.c (cast-free).
+#include "types.h"
+
+extern f32 frameDelta;
+
+typedef struct {
+    f32 x, y, z;
+} Vec3_1514A4EC;
+
+typedef struct Game177480Body {
     u8 pad0[0x34];
     Vec3_1514A4EC pos;
     Vec3_1514A4EC prevPos;
@@ -9,14 +17,14 @@ typedef struct D7A_Body_1514A594 {
     f32 vel[3];
     f32 accel;
     f32 damping;
-} D7A_Body_1514A594;
+} Game177480Body;
 
-s32 func_1514A594(D7A_Body_1514A594 *body) {
+s32 func_1514A594(Game177480Body *body) {
     f32 dx;
     f32 dy;
     f32 temp2;
     f32 dz;
-    volatile f32 t; // FAKE: keeps the smoothing factor in its stack slot, reloaded per use
+    f32 t;
     f32 temp1;
     f32 x;
 
