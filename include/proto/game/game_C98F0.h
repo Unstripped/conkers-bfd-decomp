@@ -2,6 +2,9 @@
 #ifndef PROTO_GAME_GAME_C98F0_H
 #define PROTO_GAME_GAME_C98F0_H
 #include "types.h"
+#ifndef PROTO_SKIP_func_1509C440
+s32 func_1509C440(s32, s32, s32 *);
+#endif
 #ifndef PROTO_SKIP_func_1509C7C8
 s32 func_1509C7C8(s32, s32, s32);
 #endif

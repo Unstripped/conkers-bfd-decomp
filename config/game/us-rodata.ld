@@ -746,8 +746,8 @@ SECTIONS
     .game_rodata_blood_4fc 0x800A48C4 (INFO) : SUBALIGN(4) { *blood.o(.rodata.blood_4fc) }
     .game_rodata_blood_530 0x800A4900 (INFO) : SUBALIGN(4) { *blood.o(.rodata.blood_530) }
     .game_rodata_blood_568 0x800A4950 (INFO) : SUBALIGN(4) { *blood.o(.rodata.blood_568) }
-    /* Six ROM-proven targets: docs/evidence/data-layout/game_c98f0_jump_table.md. */
-    .game_rodata_c98f0 0x8009E458 (INFO) : SUBALIGN(4) { *game_C98F0.o(.rodata) }
+    /* Two ROM-proven six-target tables: docs/evidence/data-layout/game_c98f0_jump_table.md. */
+    .game_rodata_c98f0 0x8009E440 (INFO) : SUBALIGN(4) { *game_C98F0.o(.rodata) }
     /* ROM-verified constants: docs/evidence/data-layout/game_39750_float_constants.md. */
     .game_rodata_39750 0x800960F0 (INFO) : SUBALIGN(4) { *game_39750.o(.rodata) }
     /* Sixteen ROM-proven entries: docs/evidence/data-layout/game_3ba70_jump_table.md. */
@@ -1131,8 +1131,8 @@ ASSERT(SIZEOF(.game_bss_33990) == 0x140, "game_33990 .bss extent changed")
 ASSERT(SIZEOF(.game_rodata_34f20) == 0xC0, "game_34F20 table extent changed")
 __game_rodata_34f20_payload_size = 0xB4;
 
-ASSERT(SIZEOF(.game_rodata_c98f0) == 0x20, "game_C98F0 table extent changed")
-__game_rodata_c98f0_payload_size = 0x18;
+ASSERT(SIZEOF(.game_rodata_c98f0) == 0x30, "game_C98F0 table extent changed")
+__game_rodata_c98f0_payload_size = 0x30;
 
 ASSERT(SIZEOF(.game_rodata_3ba70) == 0x40, "game_3BA70 table extent changed")
 __game_rodata_3ba70_payload_size = 0x40;
