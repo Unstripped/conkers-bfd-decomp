@@ -2,8 +2,9 @@
 #ifndef PROTO_GAME_GAME_EF410_H
 #define PROTO_GAME_GAME_EF410_H
 #include "types.h"
+#include "PR/gbi.h"
+struct GameEF410Effect;
 struct GameEF410Emitter;
-struct T150C;
 #ifndef PROTO_SKIP_func_150C1F60
 void func_150C1F60(u8);
 #endif
@@ -14,7 +15,7 @@ void func_150C2290(u8);
 void func_150C2424(u8);
 #endif
 #ifndef PROTO_SKIP_func_150C251C
-s32 func_150C251C(void *);
+s32 func_150C251C(struct GameEF410Effect *);
 #endif
 #ifndef PROTO_SKIP_func_150C2558
 s32 func_150C2558(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -23,30 +24,33 @@ s32 func_150C2558(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s3
 s32 func_150C2700(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_150C2804
-void func_150C2804(s32, s32, s32, s16, u8, s32);
+void func_150C2804(f32 *, f32 *, f32 *, s16, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150C2898
-void func_150C2898(f32, f32, f32, f32, f32, f32, void *);
+void func_150C2898(f32, f32, f32, f32, f32, f32, struct GameEF410Emitter *);
 #endif
 #ifndef PROTO_SKIP_func_150C29F0
 void func_150C29F0(struct GameEF410Emitter *);
 #endif
 #ifndef PROTO_SKIP_func_150C2FCC
-s32 func_150C2FCC(struct T150C *);
+s32 func_150C2FCC(struct GameEF410Effect *);
 #endif
 #ifndef PROTO_SKIP_func_150C308C
-s32 func_150C308C(void *);
+s32 func_150C308C(struct GameEF410Effect *);
+#endif
+#ifndef PROTO_SKIP_func_150C3160
+Gfx *func_150C3160(Gfx *, struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150C3574
-void func_150C3574(u8 *);
+void func_150C3574(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150C3994
-void func_150C3994(u8 *);
+void func_150C3994(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150C3D48
 s32 func_150C3D48(s32);
 #endif
 #ifndef PROTO_SKIP_func_150C3D5C
-void func_150C3D5C(u8 *);
+void func_150C3D5C(struct127 *);
 #endif
 #endif
