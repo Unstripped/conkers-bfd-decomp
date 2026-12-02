@@ -2,7 +2,11 @@
 #ifndef PROTO_GAME_GAME_108320_H
 #define PROTO_GAME_GAME_108320_H
 #include "types.h"
+struct Game108320BeamOwner;
 struct Game108320Geometry;
+#ifndef PROTO_SKIP_func_150DAE70
+void func_150DAE70(struct Game108320BeamOwner *, s32, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_150DB114
 s32 func_150DB114(struct Game108320Geometry *);
 #endif

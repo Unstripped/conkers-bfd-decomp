@@ -71,77 +71,61 @@ extern u8 D_80088940[];
 extern f32 D_80088944[], D_80088948[];
 extern f32 D_800A0BE0;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150DAE70 CURRENT (4146) */
-void func_150DAE70(Game108320BeamOwner *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    struct {
-        Game108320BeamPacket packet;
-        Vec3f delta;
-        Vec3f second;
-        Vec3f first;
-        s32 transform;
-    } work;
+void func_150DAE70(Game108320BeamOwner *arg0, s32 arg1, u8 arg2, s32 arg3) {
+    s32 transform;
+    Vec3f first;
+    Vec3f second;
+    Vec3f delta;
+    Game108320BeamPacket packet;
     Game108320Geometry *result;
-    s32 wordOffset;
-    s32 vectorOffset;
-    f32 speed;
-    f32 x;
-    f32 z;
-    f32 squared;
+    f32 length;
+    f32 inv;
 
     if (arg0 != 0) {
         if (arg0->transform != 0) {
-            work.transform = arg0->transform + (D_80088928[arg1] << 6);
-            wordOffset = arg1 * 4;
-            vectorOffset = arg1 * 12;
-            matrixTransformOffset((f32 *)((u8 *)D_80088910 + vectorOffset), &work.first.x, work.transform);
-            matrixTransformOffset((f32 *)((u8 *)D_8008891C + vectorOffset), &work.second.x, work.transform);
-            speed = *(f32 *)((u8 *)D_8008892C + wordOffset);
-            x = speed * (work.second.x - work.first.x);
-            work.delta.y = speed * (work.second.y - work.first.y);
-            z = speed * (work.second.z - work.first.z);
-            squared = x * x + z * z;
-            if (!(fabsf(squared) < D_800A0BE0)) {
-                squared = sqrtf(squared);
-                work.packet.kind = 0x17;
-                work.packet.fieldC = 0x243A;
-                work.packet.field8 = 0;
-                work.packet.mode = 0x401;
-                work.packet.field44 = 0xFF;
-                work.packet.field45 = 0xFF;
-                work.packet.color[1] = 0xC8;
-                work.packet.color[2] = 0xC8;
-                work.packet.color[0] = 0xC8;
-                work.packet.color[3] = 0xC8;
-                work.packet.flags = 0x401;
-                work.packet.life = D_80088930[arg1];
-                work.packet.position = work.first;
-                work.delta.z = z;
-                work.delta.x = x;
-                work.packet.scale.x = 1.0f;
-                work.packet.scale.y = 1.0f;
-                speed = 1.0f / squared;
-                work.packet.scale.z = 1.0f;
-                work.packet.direction.y = 0.0f;
-                work.packet.direction.x = z * speed;
-                work.packet.direction.z = x * speed;
-                result = func_1513D524(&work.packet, 9, 0, 0, 7, 0, 0x2C, ((u8 *)&arg2)[3], arg3);
+            transform = arg0->transform + (D_80088928[arg1] << 6);
+            matrixTransformOffset(D_80088910[arg1], &first.x, transform);
+            matrixTransformOffset(D_8008891C[arg1], &second.x, transform);
+            delta.x = D_8008892C[arg1] * (second.x - first.x);
+            delta.y = D_8008892C[arg1] * (second.y - first.y);
+            delta.z = D_8008892C[arg1] * (second.z - first.z);
+            length = delta.x * delta.x + delta.z * delta.z;
+            if (!(fabsf(length) < D_800A0BE0)) {
+                length = sqrtf(length);
+                packet.kind = 0x17;
+                packet.fieldC = 0x243A;
+                packet.field8 = 0;
+                packet.mode = 0x401;
+                packet.life = D_80088930[arg1];
+                packet.field44 = 0xFF;
+                packet.field45 = 0xFF;
+                packet.color[2] = 0xC8; packet.color[1] = 0xC8; packet.color[0] = 0xC8; // LAYOUT: one line lets as1 order the colour stores
+                packet.color[3] = 0xC8;
+                packet.flags = packet.mode;
+                packet.position = first;
+                packet.scale.x = 1.0f;
+                packet.scale.y = 1.0f;
+                inv = 1.0f / length;
+                packet.scale.z = 1.0f;
+                packet.direction.x = delta.z * inv;
+                packet.direction.y = 0.0f;
+                packet.direction.z = delta.x * inv;
+                result = func_1513D524(&packet, 9, 0, 0, 7, 0, 0x2C, arg2, arg3);
                 if (result != 0) {
-                    result->motion.delta = work.delta;
-                    result->motion.field11C = *(f32 *)((u8 *)D_80088934 + wordOffset);
-                    result->motion.field120 = *(f32 *)((u8 *)D_80088938 + wordOffset);
-                    result->motion.field12C = *(f32 *)((u8 *)D_80088944 + wordOffset);
+                    result->motion.delta = delta;
+                    result->motion.field11C = D_80088934[arg1];
+                    result->motion.field120 = D_80088938[arg1];
+                    result->motion.field12C = D_80088944[arg1];
+                    result->motion.field130 = D_80088948[arg1];
                     result->motion.field124 = 1.0f;
                     result->motion.field128 = 1.0f;
-                    result->motion.field130 = *(f32 *)((u8 *)D_80088948 + wordOffset);
-                    result->motion.field134 = *(f32 *)((u8 *)D_8008893C + wordOffset);
+                    result->motion.field134 = D_8008893C[arg1];
                     result->motion.field138 = D_80088940[arg1];
                 }
             }
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150DAE70 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_108320/func_150DAE70.s")
 extern f32 frameDelta;
 
 s32 func_150DB114(Game108320Geometry *arg0) {
