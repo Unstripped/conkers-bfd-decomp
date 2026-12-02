@@ -338,25 +338,25 @@ void saveRequestSaveRecords(void) {
 void gameDataClear(void);
 extern u8 multiplayerActive;
 
-void saveRequestLoadGame(s32 arg0) {
-    if (arg0 < 0) {
+void saveRequestLoadGame(s32 slot) {
+    if (slot < 0) {
         gameDataClear();
     }
-    if ((arg0 >= 0) && (arg0 < 4) && (multiplayerActive == 0)) {
+    if ((slot >= 0) && (slot < 4) && (multiplayerActive == 0)) {
         saveRequest = 1;
-        saveRequestArg = arg0;
+        saveRequestArg = slot;
     }
 }
-void saveRequestSaveGame(s32 arg0) {
-    if ((arg0 >= 0) && (arg0 < 3) && (multiplayerActive == 0)) {
+void saveRequestSaveGame(s32 slot) {
+    if ((slot >= 0) && (slot < 3) && (multiplayerActive == 0)) {
         saveRequest = 2;
-        saveRequestArg = arg0;
+        saveRequestArg = slot;
     }
 }
-void saveRequestEraseGame(s32 arg0) {
-    if ((arg0 >= 0) && (arg0 < 3)) {
+void saveRequestEraseGame(s32 slot) {
+    if ((slot >= 0) && (slot < 3)) {
         saveRequest = 3;
-        saveRequestArg = arg0;
+        saveRequestArg = slot;
     }
 }
 extern s8 D_80082BC0;
