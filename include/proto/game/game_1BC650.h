@@ -2,53 +2,61 @@
 #ifndef PROTO_GAME_GAME_1BC650_H
 #define PROTO_GAME_GAME_1BC650_H
 #include "types.h"
+#include "game_actor.h"
+#include "game_vec.h"
+struct Game1BC650Emitter;
 struct Game1BC650InterpolationOwner;
+struct Game1BC650LinkMessage;
+struct Game1BC650LinkNode;
+struct Game1BC650MotionNode;
+struct Game1BC650Record;
+struct Game1BC650Source;
 #ifndef PROTO_SKIP_func_1518F1A0
 s32 func_1518F1A0(struct Game1BC650InterpolationOwner *);
 #endif
 #ifndef PROTO_SKIP_func_1518F384
-s32 func_1518F384(u8 *);
+s32 func_1518F384(struct Game1BC650InterpolationOwner *);
 #endif
 #ifndef PROTO_SKIP_func_1518F45C
 void func_1518F45C(s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_1518F49C
-void func_1518F49C(u8 *, s32, u8);
+void func_1518F49C(struct Game1BC650LinkNode *, struct Game1BC650LinkMessage *, u8);
 #endif
 #ifndef PROTO_SKIP_func_1518F51C
 s32 func_1518F51C(void *, u8, s16, s8, s8, s8, u8, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1518F5D0
-s32 func_1518F5D0(void *, s32, s16, s8, s8, s8, u8, s32, u8, s32);
+s32 func_1518F5D0(Game1E2180Actor *, struct Game1BC650Record *, s16, s8, s8, s8, u8, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1518F7C4
-s32 func_1518F7C4(void *);
+s32 func_1518F7C4(struct Game1BC650Emitter *);
 #endif
 #ifndef PROTO_SKIP_func_1518F858
-void func_1518F858(void *);
+void func_1518F858(struct Game1BC650Emitter *);
 #endif
 #ifndef PROTO_SKIP_func_1518F89C
-void func_1518F89C(void *);
+void func_1518F89C(struct Game1BC650Emitter *);
 #endif
 #ifndef PROTO_SKIP_func_1518F8E0
-void func_1518F8E0(void *);
+void func_1518F8E0(struct Game1BC650Emitter *);
 #endif
 #ifndef PROTO_SKIP_func_1518FC04
-s32 func_1518FC04(void *, void *);
+s32 func_1518FC04(struct Game1BC650MotionNode *, Vec3f *);
 #endif
 #ifndef PROTO_SKIP_func_1518FC44
-s32 func_1518FC44(void *, void *);
+s32 func_1518FC44(struct Game1BC650MotionNode *, Vec3f *);
 #endif
 #ifndef PROTO_SKIP_func_1518FC84
-void func_1518FC84(u8 *, f32 *);
+void func_1518FC84(struct Game1BC650MotionNode *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_1518FDC4
-s32 func_1518FDC4(void *, s8 *, u8);
+s32 func_1518FDC4(struct Game1BC650Source *, u8 *, u8);
 #endif
 #ifndef PROTO_SKIP_func_1519003C
-u8 *func_1519003C(u8 *, s32 *);
+u8 *func_1519003C(struct Game1BC650Source *, s32 *);
 #endif
 #ifndef PROTO_SKIP_func_1519021C
-s32 func_1519021C(s32, u8 *, u8, s16, u8, s32);
+s32 func_1519021C(void *, Game1E2180Actor *, u8, s16, u8, s32);
 #endif
 #endif
