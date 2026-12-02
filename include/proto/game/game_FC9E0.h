@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_FC9E0_H
 #define PROTO_GAME_GAME_FC9E0_H
 #include "types.h"
+struct D8WFC9E0Actor;
 struct GameFC9E0Command;
 #ifndef PROTO_SKIP_func_150CF530
 void func_150CF530(s32);
@@ -14,6 +15,9 @@ struct GameFC9E0Command *func_150CF5E8(struct GameFC9E0Command *);
 #endif
 #ifndef PROTO_SKIP_func_150CF680
 void func_150CF680(s16, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_150CF800
+s32 func_150CF800(struct D8WFC9E0Actor *);
 #endif
 #ifndef PROTO_SKIP_func_150CFBEC
 void func_150CFBEC(u8 *, f32 *, u8);

@@ -118,8 +118,7 @@ void func_150CF680(s16 arg0, u8 arg1, s32 arg2) {
 f32 func_15047D60(f32);
 f32 randomUnitFloat(void);
 extern s32 (*D_8008FCD0[])(void);
-extern f32 D_800A0860, D_800A0864, D_800A0868, D_800A086C;
-extern f32 D_800A0870, D_800A0874;
+extern f32 D_800A0860, D_800A0874;
 extern f32 frameDelta;
 
 typedef struct GameFC9E0Position2 {
@@ -152,42 +151,51 @@ typedef struct GameFC9E0State {
     f32 phase, originX, deltaX;
 } GameFC9E0State;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150CF800 CURRENT (1466) */
-s32 func_150CF800(void *arg0) {
+typedef struct D8WFC9E0Actor {
+    u8 pad00;
+    u8 field01;
+    u8 pad02[0xA];
+    u8 field0C;
+    u8 pad0D[3];
+    GameFC9E0Position2 position;
+    u8 pad18[0x58];
+    GameFC9E0State state;
+} D8WFC9E0Actor;
+
+s32 func_150CF800(D8WFC9E0Actor *arg0) {
     f32 phase;
     GameFC9E0SpawnPacket packet;
     GameFC9E0Motion motion;
     GameFC9E0State *state;
-    s32 flags1;
+    u8 flags1;
     s8 count;
     s8 selectedCount;
     s8 copiedCount;
     u32 random;
-    void *result;
 
-    if (*(u8 *)((u8 *)arg0 + 0x70) & 1) {
-        state = (GameFC9E0State *)((u8 *)arg0 + 0x70);
-        state->phase = state->phase + D_800A0860 * frameDelta;
+    state = &arg0->state;
+    if (state->flags & 1) {
+        state->phase += D_800A0860 * frameDelta;
         phase = state->phase;
         if (phase >= 1.0f) {
             state->phase = 1.0f;
             state->flags &= 0xFFFE;
             selectedCount = (randomU32() & 3) + 2;
             copiedCount = selectedCount;
-            motion.height = *(f32 *)((u8 *)arg0 + 0x14) + 15.0f;
+            motion.height = arg0->position.y + 15.0f;
             count = copiedCount;
-            packet.position = *(GameFC9E0Position2 *)((u8 *)arg0 + 0x10);
-            packet.color7 = 0xFF;
+            packet.position = arg0->position;
             packet.field16 = 0xC;
             packet.field18 = 0x15;
-            packet.color8 = 0xFF;
+            packet.color0 = 0;
             packet.color1 = 0xFF;
             packet.color2 = 0xFF;
             packet.color3 = 0xFF;
             packet.color5 = 0xFF;
             packet.color6 = 0xFF;
+            packet.color7 = 0xFF;
+            packet.color8 = 0xFF;
             packet.color9 = 0xFF;
-            packet.color0 = 0;
             packet.field24 = 0;
             packet.field28 = 0x200004;
             packet.field2C = 0x9F0601;
@@ -197,47 +205,46 @@ s32 func_150CF800(void *arg0) {
             packet.field34 = 0x44;
             packet.field38 = 0x80;
             packet.field3C = 0x20;
-            packet.field48 = 1.0f;
-            packet.field4C = 1.0f;
-            packet.field54 = 0.0f;
-            packet.field50 = 0.0f;
             packet.field44 = maxPlayerIndex;
+            packet.field48 = packet.field4C = 1.0f;
+            packet.field50 = packet.field54 = 0.0f;
             if (selectedCount > 0) {
                 phase = 2.0f;
                 do {
-                    packet.color4 = randomU32() % 101U + 0x9B;
+                    void *result;
+
+                    packet.color4 = randomU32() % 101 + 0x9B;
                     packet.selector = D_8008FCD0[2]();
                     random = randomU32();
-                    yawRadiusToXZOffset((s16)((random % 65U) - 0xA0),
-                                   randomUnitFloat() * phase + 2.5f,
-                                   &motion.x, &motion.y);
+                    yawRadiusToXZOffset((random % 65) - 0xA0, randomUnitFloat() * phase + 2.5f, &motion.x, &motion.y);
                     motion.z = randomUnitFloat() * 0.3330000042915344f + 0.40400001406669617f;
-                    packet.scaleY = packet.scaleX = randomUnitFloat() * 1.7899999618530273f + 1.6999999284744263f;
-                    packet.lifetime = randomU32() % 26U + 0x1E;
-                    if (randomU32() & 1) flags1 = 2;
-                    else flags1 = 0;
-                    if (randomU32() & 1) random = 4;
-                    else random = 0;
-                    packet.flags = random | 1 | flags1 | 0x38;
-                    result = func_1515548C(&packet, 0xD, 0, 0, 0x10,
-                                           *(u8 *)((u8 *)arg0 + 0xC),
-                                           *(u8 *)((u8 *)arg0 + 1));
-                    if (result != NULL) {
-                        func_10022EC0((u8 *)result + 0x70, &motion, 0x10);
+                    packet.scaleX = packet.scaleY = randomUnitFloat() * 1.7899999618530273f + 1.6999999284744263f;
+                    packet.lifetime = randomU32() % 26 + 0x1E;
+                    if (randomU32() & 1) {
+                        flags1 = 2;
+                    } else {
+                        flags1 = 0;
                     }
-                    count -= 1;
+                    if (randomU32() & 1) {
+                        random = 4;
+                    } else {
+                        random = 0;
+                    }
+                    packet.flags = random | 1 | (s16)flags1 | 0x38; // FAKE: (s16) on the u8 flag burns two ugen ring temps between the ORs (as1 deletes the sll/sra) -> t4/t9/t7
+                    result = func_1515548C(&packet, 0xD, 0, 0, 0x10, arg0->field0C, arg0->field01);
+                    if (result != NULL) {
+                        func_10022EC0((u8 *)result + 0x70, &motion, sizeof(motion));
+                    }
+                    count--;
                 } while (count > 0);
             }
             phase = state->phase;
         }
-        *(f32 *)((u8 *)arg0 + 0x10) = state->originX + phase * state->deltaX;
-        *(f32 *)((u8 *)arg0 + 0x14) =
-            func_15047D60(state->phase * D_800A0874) * -17.5f + 72.0f;
+        arg0->position.x = state->originX + phase * state->deltaX;
+        arg0->position.y = func_15047D60(state->phase * D_800A0874) * -17.5f + 72.0f;
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150CF800 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_FC9E0/func_150CF800.s")
 void func_150CFBEC(u8 *arg0, f32 *arg1, u8 arg2) {
     u8 *temp_v0;
 

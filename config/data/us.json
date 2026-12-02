@@ -1606,6 +1606,16 @@
         }
       },
       {
+        "address": "0x800A0864",
+        "section": ".rodata",
+        "owner": {
+          "sources": [
+            "src/game/game_FC9E0.c",
+            "src/done/game/game_FC9E0.c"
+          ]
+        }
+      },
+      {
         "address": "0x800A0880",
         "section": ".rodata",
         "owner": {
