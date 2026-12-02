@@ -409,27 +409,23 @@ void func_1507D1D8(struct127 *actor) {
     s8 actorState;
     s8 mode;
     s32 choice;
-    GameA9D90PlayerRecord *record;
     s32 slot;
-    union { s32 word; s16 halves[2]; } index; // FAKE: union keeps the s16 slot word in memory (sw store, lh reload of the low half)
 
-    record = PLAYER_RECORD(actor);
-    hits = record->hits;
-    state = record->field_1B0;
+    hits = actor->playerData->unk1AA;
+    state = PLAYER_RECORD(actor)->field_1B0;
     actorState = ((s8 *)actor)[0x328];
-    mode = record->field_1AF;
+    mode = PLAYER_RECORD(actor)->field_1AF;
     if (multiplayerActive != 0) {
-        entry = record->field_11B;
+        entry = PLAYER_RECORD(actor)->field_11B;
     } else {
         entry = -1;
     }
     if (currentLevel == 0x2B) {
         slot = actor - actors;
-        index.word = (s16)slot; // FAKE: index word stored through the union
-        value = func_150859AC(index.word, 1);
+        value = func_150859AC((s16)slot, 1);
         if (value >= 0x11 && value < 0x21) {
             choice = (randomU32() & 0xF) + 0x11;
-            func_15085710(index.halves[1], 0, choice);
+            func_15085710(slot, 0, choice);
             if (choice < 0x1D) {
                 actorDescriptors[slot * 0x30 + 4] = 0x9C;
             } else {
@@ -438,20 +434,19 @@ void func_1507D1D8(struct127 *actor) {
         }
     }
     slot = actor - actors;
-    index.word = slot * 0x30; // FAKE: unrelated value (descriptor offset) reuses the union word
     actorDestroy((u8 *)actor, 0);
     D_800D18A8 = 1;
-    actorSpawnFromDescriptor(index.word + actorDescriptors, slot, 0, 0, 0);
+    actorSpawnFromDescriptor(actorDescriptors + slot * 0x30, slot, 0, 0, 0);
     PLAYER_RECORD(actor)->field_1B0 = state;
     PLAYER_RECORD(actor)->field_1AF = mode;
     ((s8 *)actor)[0x328] = actorState;
     if (maxPlayerIndex >= slot) {
-        func_150054C4(slot * 0x9A0 + cameras, slot, D_800BE9F2, (s8)entry);
+        func_150054C4(cameras + slot * 0x9A0, slot, D_800BE9F2, entry);
         func_15181DC8(slot);
         screenFadeStart(0, 0, 0, 0, 1, slot);
         screenFadeStart(0, 0, 0, 0x1E, 0, slot);
     } else {
-        actorPlaceAtEntry(actor, (s8)entry, 0);
+        actorPlaceAtEntry(actor, entry, 0);
     }
     D_800D18A8 = 0;
     actor->playerData->deathState = 0;
@@ -466,7 +461,7 @@ void func_1507D1D8(struct127 *actor) {
     actor->unk211 = 0xFF;
     actor->unk232 = 1;
     actor->unk218 = 0;
-    PLAYER_RECORD(actor)->field_11B = (s8)entry;
+    PLAYER_RECORD(actor)->field_11B = entry;
     if (multiplayerActive != 0) {
         actor->immune = 0x96;
         PLAYER_RECORD(actor)->field_1B1 = actor->immune;
@@ -479,19 +474,15 @@ void func_1507D1D8(struct127 *actor) {
 
 void func_1507D4F8(s32 playerIndex) {
     struct127 *actor;
-    struct127 *actor2;
-    union {
-        s32 word;
-        s16 halves[2];
-    } index; // FAKE: union keeps the s16 player index word in memory (sw store, lh reload of the low half)
+    s16 index;
 
+    actor = &actors[playerIndex];
     if (!(D_8008FDBC & 1)) {
         func_15085710(playerIndex, 4, 1);
     }
-    index.word = (s16)playerIndex; // FAKE: index word stored through the union
-    if (func_150859AC(index.word, 3) != 0) {
-        func_15085710(index.halves[1], 5, D_8008726C);
-        actor = (struct127 *)((s32)actors + playerIndex * 0x32C); // FAKE: integer-address actor pointer; &actors[playerIndex] lets uopt drop the playerData reload after the D_8008FD94 store
+    index = playerIndex;
+    if (func_150859AC(index, 3) != 0) {
+        func_15085710(index, 5, D_8008726C);
         actor->unkB2 = 0;
         if (multiplayerActive != 0) {
             if (matchOver == 0) {
@@ -513,17 +504,16 @@ void func_1507D4F8(s32 playerIndex) {
         autosavePending = 1;
         saveGameOnLevelChange();
         D_800D18A8 = 1;
-        func_15085710(index.halves[1], 5, D_8008726C);
-        func_15085710(index.halves[1], 2, D_80087260);
+        func_15085710(index, 5, D_8008726C);
+        func_15085710(index, 2, D_80087260);
         func_1501C730(1, 0x18, 0, 0, 0);
     } else {
         D_800D18A0 |= 1U << playerIndex;
     }
-    actor2 = (struct127 *)((s32)actors + playerIndex * 0x32C); // FAKE: integer-address actor pointer (same as above)
-    if (actor2->playerData->unk84 == 0) {
+    if (actor->playerData->unk84 == 0) {
         D_8008FD94 -= 1;
     }
-    actor2->playerData->deathState = 0xA;
+    actor->playerData->deathState = 0xA;
     D_800BE618 -= 1;
 }
 
@@ -649,23 +639,22 @@ void func_1507DB44(struct127 *actor, s32 type) {
 void func_1507DB64(void) {
 }
 
-Gfx *func_1507DB6C(Gfx *arg0, s32 playerIndex) {
+Gfx *func_1507DB6C(Gfx *gdl, s32 playerIndex) {
     s32 texture;
     s32 size;
-    GameRenderView *view;
     s32 right, left, bottom, top;
     s32 scale;
 
-    gSPDisplayList(arg0++, D_80086B80);
+    gSPDisplayList(gdl++, D_80086B80);
     texture = textureResourceLoad((s32)&D_D0F, 0, 3, 0);
-    gDPSetTextureImage(arg0++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 1, texture);
-    gDPSetTile(arg0++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
-    gDPLoadSync(arg0++);
-    gDPLoadBlock(arg0++, G_TX_LOADTILE, 0, 0, 0x3FF, 0);
-    gDPPipeSync(arg0++);
-    gDPSetTile(arg0++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
-    gDPSetTileSize(arg0++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
-    gDPSetOtherMode(arg0++, 0x002C3F, 0x0F0A4004);
+    gDPSetTextureImage(gdl++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 1, texture);
+    gDPSetTile(gdl++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+    gDPLoadSync(gdl++);
+    gDPLoadBlock(gdl++, G_TX_LOADTILE, 0, 0, 0x3FF, 0);
+    gDPPipeSync(gdl++);
+    gDPSetTile(gdl++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+    gDPSetTileSize(gdl++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
+    gDPSetOtherMode(gdl++, 0x002C3F, 0x0F0A4004);
     if (viewWipeClosingMask & (1 << playerIndex)) {
         if (viewWipeSize[playerIndex] >= 4) {
             viewWipeSize[playerIndex] -= 4;
@@ -673,7 +662,7 @@ Gfx *func_1507DB6C(Gfx *arg0, s32 playerIndex) {
             viewWipeClosingMask &= ~(1 << playerIndex);
             func_15181DC8(playerIndex);
             screenFadeStart(0, 0, 0, 120, 0, playerIndex);
-            return arg0;
+            return gdl;
         }
     } else {
         viewWipeSize[playerIndex] += 4;
@@ -682,16 +671,15 @@ Gfx *func_1507DB6C(Gfx *arg0, s32 playerIndex) {
         }
     }
     size = viewWipeSize[playerIndex] + 4;
-    view = (GameRenderView *)((u8 *)renderViews + playerIndex * 0x180); // FAKE: byte-offset view pointer; &renderViews[arg1] swaps the t7/t8 registers
-    left = right = (s32)(view->right + view->left) * 2; // FAKE: operand order (right + left) sets the lwc1 load order
-    top = bottom = (s32)(view->bottom + view->top) * 2; // FAKE: operand order (bottom + top) sets the lwc1 load order
+    left = right = (s32)(renderViews[playerIndex].left + renderViews[playerIndex].right) * 2;
+    top = bottom = (s32)(renderViews[playerIndex].top + renderViews[playerIndex].bottom) * 2;
     left -= size;
     right += size;
     top -= size;
     bottom += size;
     scale = 0x20000 / (right - left);
-    gSPTextureRectangle(arg0++, left, top, right, bottom, 0, 0, 0, scale, scale);
-    return arg0;
+    gSPTextureRectangle(gdl++, left, top, right, bottom, 0, 0, 0, scale, scale);
+    return gdl;
 }
 
 void func_1507DE4C(struct127 *actor) {
