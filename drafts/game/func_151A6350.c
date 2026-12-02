@@ -1,4 +1,4 @@
-// func_151A6350 (src/game/game_1D3800.c): stage 6: full=13 text=13 reloc=0 shape=2 (D8A re-check, base fe06c7c9; D7N draft unchanged). DERIVED (uoptreg2 split/updatelivran + uoptcopy find_replacements): the 0x7C0 reglod lands at the start of the first block whose live unit holds an appearance; a split piece can only gain a reglod in an appearance-free block via updatelivran's reaching-bb units, i.e. when the constant ALSO appears in an earlier block (range split at the fresh-arm calls leaves the post-call piece starting at the then-tail join). A constant assignment (edge = 0x7C0, s16/s32/u16 tried) is always propagated and leaves no appearance. Next: look for a second natural 0x7C0 (or same-type constant) use before the fresh-if (e.g. template t values written in the fresh arm), which would split the range at the memcpy calls and put li a1,0x7C0 in the then-tail as in the target; (b) registers follow from (a); (c) one vertex[2] t-ring rotation.
+// func_151A6350 (src/game/game_1D3800.c): stage 6: full=9 text=9 reloc=0 shape=2 with 1 FAKE (deadsweep 'if (firstS && firstS) {}' after vertex[1].x; without it full=13; D8I lever pass, base 23821116). The FAKE fixes the registers (lastS a0, 0x7C0 a1, firstS renamed t3 by as1, as in the target). Remaining: (a) the 0x7C0 reglod must end its own node: as1probe try --insert 70:label (a block boundary right after 'li $5,1984' at the join $34) gives full=7 shape=0, so as1 then hoists it into the then-tail lh stall like the target; confirms D8A's rule (constant appearance in the then-tail join or earlier); do { main } while (0) is deleted by uopt (no change). (b) vertex[2] tail ring: backward FIFO reconstruction from the target names needs the queue before vertex[2].x = [9,11,8,12,13,14,15,24,25,10] (ours [9,11,12,10,13,14,15,24,25,8]): t2 (current) freed last in vertex[1] and t0 freed before vertex[1]'s x mfc1; no vertex[2] statement order (with <=1 hidden event) reproduces it (.scratch/D8I/v2perm.py exhaustive); early 'vertices = current + 1', a next pointer, 'current = vertices + 1' all worse (49-80 difflines). Next: a vertex[1] form where the stores use the addu temp (not a uopt current) and t0 dies early, plus a natural then-tail appearance of 0x7C0.
 Game1D3800Vertex *func_151A6350(Game1D3800Owner *owner, s16 arg1) {
     Game1D3800Vertex *vertices;
     Game1D3800Vertex *result;
@@ -32,6 +32,7 @@ Game1D3800Vertex *func_151A6350(Game1D3800Owner *owner, s16 arg1) {
     vertices->flag = 0;
     current = ++vertices;
     current->x = owner->x - offsetX;
+    if (firstS && firstS) {}  // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
     current->y = owner->y;
     current->z = owner->z + offsetZ;
     current->t = 0;

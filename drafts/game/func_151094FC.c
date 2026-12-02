@@ -1,18 +1,18 @@
-// func_151094FC (src/game/game_1368C0.c): stage 4: full=40 text=36 reloc=2 shape=29; frame 0xC8 and callee-saved set exact, same insn count. Separate f32 *weight walker (no reuse of source) puts the walker/index like the target; remaining: uopt colours the D_800A2504 address constant (adjsave 4.0, cand 191) into s6 ahead of &second (sp+0x9C, also 4.0, cand 197; ties go to the lower number), so second loses its fp register and the table is not rebuilt per iteration (target: lui v1/addiu v1 for total+weights[0], lui t2/addiu v0 for the walker); saved source lands at 0xC4 instead of 0xC0. Tried: f32* casts / &weights[0] / (u32) casts of the table (no change or frame grows). Next: Q1962 (extra CFG nodes to price a new s-register out), declaring D_800A2504 as one object with D_800A24B0 (it follows it at +0x54), deadsweep.
+// func_151094FC (src/game/game_1368C0.c): stage 4: full=38 text=34 reloc=2 shape=16 (D8J, base 23821116; was 40). Frame 0xC8, callee-saved set and insn count exact; 'f32 *weight; void *source;' declaration order puts the saved source at 0xC0 (register keywords irrelevant, dropped). DERIVED: uopt numbers const candidates by first appearance, so the D_800A2504 address (cand 191, adjsave 4.0, live through the whole do-while) beats &position/&first/&second (195-197, also 4.0) for s6 and &second loses fp. LEVER single object D_800A24B0..D_800A2520 FAILS (base D_800A24B0 then coloured s5, 61-67). LEVER that fixes the tie: read the prologue total as D_800A2504.total instead of D_800A251C (same address; reloc symbol name only): the table range then spans the prologue, loses the tie, s6/s7/fp/s5 = position/first/second/direction exact (shape 7) but the weight walker then takes s0 (its def shares the randomUnitFloat call block) and the table base v0: +4 insns (27, stage 3). Index form 'while (D_800A2504.weights[index] < remaining)' also removes the table candidate (s-regs exact, SR walker v0 like the target) but folds total/weights[0] into direct %lo loads and inits the walker base+index*4 (27-29, +4 insns). Target = walker in its own block (v0) + table piece v1 for total and the pre-test + fresh lui/addiu for the walker init. Permuter 600 s: 857 vs 1540 (entry pointer to the table + extra float local, not natural). Scripts/notes: .scratch/D8J/x/, .scratch/D8J/notes.md
 void func_151094FC(void *arg0) {
-    void *source;
     f32 *weight;
+    void *source;
     Vec3f position;
     Vec3f first;
     Vec3f second;
     Vec3f third;
     Vec3f direction;
     Vec3f local;
-    register Vec3f *segment;
+    Vec3f *segment;
     f32 remaining;
     s32 transform;
     s32 offset;
-    register s32 index;
+    s32 index;
     Game1368C0Spawn9410 *state;
 
     source = *(void **)((u8 *)arg0 + 0x28);

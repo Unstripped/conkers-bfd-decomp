@@ -1,4 +1,4 @@
-// func_150BDB70 (src/game/game_EB020.c): stage 6: full=19 text=19 reloc=0 shape=0 (with 1 FAKE; without it full=35 shape=11, one insn long); D8B lever pass (base fe06c7c9). DERIVED (1) instruction count / la placement: a coloured constant's load is emitted at the start of the uopt node where its live range begins (Q1827); the target loads &actors (a2) and 0x32C (a3) in the node after the waitState if/else (before the multiplayer test), ours only in the unk13C!=0 node, which also makes the $37 join reload them and as1 emit beqzl+copied lbu (+1 insn). A reference to actors in that node fixes both: deadsweep 'if (actors) {}' after the waitState if/else gives full=19 shape=0 (kept here, FAKE); natural C still unknown (something in the original reads actors/0x32C before the multiplayer test). (2) remaining = owner-block registers only (target unk13C v1, owner v0, unk31C v1; ours v0/v1/a0) + ring names after: uopt -l 5 adjsave: cfe temp of the chained 'unk76 = unk7A = f' (M -34vreg, 1 def + 2 uses in one block) 3.0 > owner 2.0 (savings 4 / bucket(5 blocks)=2, Q1417), so the temp takes v0 first and owner is forbidden v0. Need owner savings >= 6 (tie -> lower bit 41 wins) or the temp gone/uncoloured. Tried: u16/s32/s16 casts and u16 lvalues (u16 gives cfc1/ctc1 conversion), two statements (reload +8 insns), s32/s16/f32 block temps (coloured v0, 41-131), f32 yaw reuse (f0), owner as macro expression (20), deadsweep --extra owner 'if (owner && owner) {}' (18, no register change), D_800D18A0 dead read (18). Next: a C form where the chained value is a ring temp (no cfe temp) or owner gains 2 references in its 5-block range.
+// func_150BDB70 (src/game/game_EB020.c): stage 6: full=0 text=0 reloc=0 shape=0 - MATCHED by D8I (base 23821116) with 2 FAKEs: fdiff TEXT OK in .scratch/D8I/game_EB020.c, objdump -dr identical except relocation-table order (multiplayerActive HI16/LO16 listed later; --reloc-ok: RELOC-EQUIV OK). Rule: the s16 value stored to unk7A/unk76 must colour after owner (bit 41, adjsave 2.0) and unk31C (bit 54, 2.0); a named s16 local with a dead read after the yaw if (past owner's last use) drops its adjsave 3.0 -> 2.0 (compute_save bucket); the ring after the stores needs 'yaw *= 10; arg0->unk2E4 = yaw;' emitted before 'unk2E8 = 1; unk66 |= 0x20' (as1 moves the s0 stores back). Keep only if the merge is lost.
 void func_150BDB70(GameEB020Actor *arg0) {
     s32 waitState;
     s32 attackState;
@@ -8,6 +8,7 @@ void func_150BDB70(GameEB020Actor *arg0) {
     s32 freeSlots;
     s32 i;
     GameEB020Actor *owner;
+    s16 angle;
 
     waitState = 1;
     if (arg0->unk4 == 0x23) {
@@ -33,15 +34,18 @@ void func_150BDB70(GameEB020Actor *arg0) {
             arg0->unk2FC = 1 << owner->unk318->unk23D;
         }
         if (owner->unk31C != NULL && owner->unk31C->unk197 != 0) {
-            arg0->unk76 = arg0->unk7A = owner->unk31C->unk16C * D_8009FFF0;
+            angle = owner->unk31C->unk16C * D_8009FFF0;
+            arg0->unk7A = angle;
+            arg0->unk76 = angle;
             yaw = owner->unk31C->unk170;
             if (yaw > 180.0f) {
                 yaw -= 360.0f;
             }
-            arg0->unk2E8 = 1;
-            arg0->unk66 |= 0x20;
             yaw *= 10.0f;
             arg0->unk2E4 = yaw;
+            arg0->unk2E8 = 1;
+            arg0->unk66 |= 0x20;
+            if (angle) {}  // FAKE: dead read extends angle's live range past owner's last use (colours it after owner/unk31C)
         }
     }
     func_15052590((struct Game7FA40Owner *)arg0);

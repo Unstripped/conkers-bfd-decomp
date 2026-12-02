@@ -1,4 +1,4 @@
-// func_150D3FD4 (src/game/game_100810.c): stage 3: full=57 text=57 reloc=0 shape=16 (212 vs 211 lines); frame 0x90 and fs0-fs3 match (implicit if (segment)/if (total) zero tests keep 0.0 uncoloured; x1/y1/z1 + dx/dy/dz with direct from-> loads give dy/dz callee-saved); remaining: ratio colours f0 before x1..z1 (target f14), previous/from v1/a1 swapped, total stored in both inverse arms (+1 insn) instead of at the join, loop-2 as1 delay-slot choice (bnel rotation)
+// func_150D3FD4 (src/game/game_100810.c): stage 6 (D8M, base 3e32e17f): full=6 text=6 reloc=0 shape=6 (210 vs 211), frame 0x90, every register matches; only the loop-2 latch schedule differs (target: lwc1 length before swc1 weight, lb head + bnel/addiu likely slot; ours: sub.s in a bne delay slot). 2 FAKEs. Derived rules: (1) the total/inverse home stores sit in a join block after the inverse if/else (empty {} or any block there; else uopt sinks them into both arms, +1 insn); (2) segment is the from->length ilod item, not a local (a local makes to/head interfere in the segment block: to v1 instead of v0, ratio f0); (3) loop 2 uses its own index local i (v0) and pointer (v1), loop 1 index/previous a0/a1; remaining reuses x1 (only f0 var of loop 1) to keep 19 named words + 3 spilltemp slots = Mmt 88; (4) from (v1) outranks index (a0) only with an extra block in the index range (deadsweep dead read after index = tail - 1); (5) loop-2 latch: as1probe scan finds a label before the head reload (full 0): a real block boundary before the do-while test (no-code label test:; or a block-scoped loop-2 pointer local fix it) but a label adds a uopt block that drops x1 (reused) below ratio, and a block-scoped pointer costs a frame word (0x98). Next: find the 20th-word saving (a named word the original did not have) so remaining can be its own local and the loop-2 body a scope with its own sample pointer.
 #include "types.h"
 #include "game_functions.h"
 
@@ -38,14 +38,13 @@ s32 func_150D3FD4(D8HTrail *arg0) {
     f32 distance;
     f32 limit;
     f32 ratio;
-    f32 segment;
     s32 index;
     s32 previous;
+    s32 i;
     D8HTrailSample *from;
     D8HTrailSample *to;
     f32 x1, y1, z1;
     f32 dx, dy, dz;
-    f32 remaining;
 
     track = arg0->track;
     samples = arg0->samples;
@@ -70,6 +69,7 @@ s32 func_150D3FD4(D8HTrail *arg0) {
     if (arg0->count >= 2) {
         total = 0.0f;
         index = arg0->tail - 1;
+        if (D_800C35EA && D_800C35EA) {}  // FAKE: dead read adds blocks to the live range of index so the from address (v1) outranks index (a0)
         if (index < 0) {
             index = arg0->capacity - 1;
         }
@@ -80,11 +80,10 @@ s32 func_150D3FD4(D8HTrail *arg0) {
                 index = arg0->capacity - 1;
             }
             from = &samples[previous];
-            segment = from->length;
-            total += segment;
+            total += from->length;
             if (limit < total) {
-                if (segment) {
-                    ratio = (total - limit) / segment;
+                if (from->length) {
+                    ratio = (total - limit) / from->length;
                     to = &samples[index];
                     x1 = to->position.x;
                     y1 = to->position.y;
@@ -112,20 +111,22 @@ s32 func_150D3FD4(D8HTrail *arg0) {
         } else {
             inverse = 0.0f;
         }
+        {
+        } // FAKE: empty block gives the then-arm a join block for the total/inverse home stores
     }
     if (arg0->count >= 2) {
-        remaining = total;
+        i = arg0->tail;
+        x1 = total;
         distance = track->field14 * inverse;
-        index = arg0->tail;
         do {
-            index--;
-            if (index < 0) {
-                index = arg0->capacity - 1;
+            i--;
+            if (i < 0) {
+                i = arg0->capacity - 1;
             }
-            from = &samples[index];
-            from->weight = remaining * distance;
-            remaining -= from->length;
-        } while (index != arg0->head);
+            from = &samples[i];
+            from->weight = x1 * distance;
+            x1 -= from->length;
+        } while (i != arg0->head);
     }
     return 1;
 }

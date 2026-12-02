@@ -1,4 +1,4 @@
-// func_80003C6C (src/main/init_3C40.c): stage 4 (parked NON_MATCHING in .scratch/D8G/init_3C40.c): full=121 text=119 reloc=2 shape=3, same 299 insns, frame 0x70, s0/ra; D8G 2026-12-02 base 5780b1b0. Lever (permuter 600s, 1370->750): in the last arm reuse the dead `offset` local for `allocated - previous - 0xC` before `previous->next = allocated`; that alone fixes the instruction count/shape and makes &D_800380BC a uopt address candidate in $ra like the target. Remaining: register permutation only. Target: v0 aligned, v1 size/nextFree, a0 end, a1 block, a2 prevFree, a3 allocated, t1 following, t2 arg3, t3 offset, t4 previous, t5 remainder, ra &D_800380BC. Ours: v0 = CSE'd end expression (block+size+0xC, priority 30), v1 aligned, a0 block, a1 size, a2 end var (priority 4). Splitting the union into `u32 size` + `AllocatorFreeBlock *nextFree` (declared last) gives block a1 / end a0 computed in place like the target (full 100, .scratch/D8G/v3c/h1.c) but grows the frame to 0x78: the original has only 8 locals between allocated(0x6C) and offset(0x48), so one of end/aligned/remainder/previous/following/oldNext/prevFree must be a reused variable (target v0 = aligned then oldNext in arms 1-2; v1 = size, nextFree, then arm-3 oldNext). Tried: u32 end, pointer compares, end/aligned order, assignment in condition, explicit (u32)&D_800380BC / (&allocatorFreeListHead)[1] for the $ra address (no effect without the offset reuse). activityCode is a D_8003C8E0 alias (reloc name only).
+// func_80003C6C (src/main/init_3C40.c): stage 4 (D8M, base 3e32e17f): full=78 text=76 reloc=2 shape=3, 299 insns, frame 0x70, s0/ra; register permutation only. Frame rule: uopt def Mmt len must be 80 = named words + spilltemp slots (coloured expression items whose regions overlap get separate slots, Q0553/Q2043); D8G h1 (size/nextFree split) has 20 named + 2 slots (aligned and end items both live in the loop) = 88 -> 0x78. Fix kept here: aligned reused as the oldNext pointer (19 named) + end defined with the ilod (block + block->header.taggedSize + 0xC; has_ilod blocks copy propagation, so end stays a variable, not a slot item) -> Mmt 80. Remaining: the ilod CSE item (block->taggedSize, adj 30) colours v0 first, so the loop aligned item gets v1 and size a2 (target aligned v0, size v1, end a0, block a1). Tie rule found: equal adjsave colours the lower candidate bit first, and bits follow statement order, so 'aligned = ...' before 'size = ...' wins a tie (v9: aligned 11.0 = size 11.0 -> aligned v0, size v1, end a0, block a1) but h1-shaped arms give aligned 10.5 < size 11.0. Arm 3 target keeps the aligned-12 temp in v0 across the whole arm (F1 form without the D8G offset reuse does that, but then &D_800380BC is not a ra candidate). Tried: union/aligned reuse combos (U1-U3), size after loop, no size var (ilod item adj 11 > aligned), block-scoped oldNext per arm (+3 words), permuter 600s on E1 (best output changes semantics). Variants in .scratch/D8M/v3c/. | stage 4 (D8M, base 3e32e17f, WIP): full=78 text=76 reloc=2 shape=3, frame 0x70 matches. Frame rule: target uopt def Mmt len 80 = 19 named words + 1 spilltemp slot; separate size/nextFree (D8G h1) needs either aligned reused as the oldNext pointer (no oldNext local) AND end defined with the ilod (block + block->header.taggedSize + 0xC: ilod blocks copy propagation, so end stays a variable instead of a slot-taking expression item). Remaining: register permutation (size a2 vs v1, aligned expr v1 vs v0; t1-t4 roles).
 typedef struct {
     s16 values[5];
 } AllocatorAlignmentTable;
@@ -20,14 +20,10 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *end;
     s32 aligned;
     u32 remainder;
-    /* The size is consumed before the free-list link is loaded. */
-    union {
-        u32 size;
-        AllocatorFreeBlock *next;
-    } blockPhase;
+    u32 size;
+    AllocatorFreeBlock *nextFree;
     AllocatorBlock *previous;
     AllocatorBlock *following;
-    AllocatorBlock *oldNext;
     AllocatorFreeBlock *prevFree;
     s32 offset;
     s32 mask;
@@ -70,9 +66,9 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             }
             return 0;
         }
-        blockPhase.size = block->header.taggedSize;
+        size = block->header.taggedSize;
         aligned = (s32)((u8 *)block + offset + 0xC) & mask;
-        end = (u8 *)block + blockPhase.size + 0xC;
+        end = (u8 *)block + block->header.taggedSize + 0xC;
         if ((u32)end >= aligned + (u32)arg0) {
             break;
         }
@@ -85,30 +81,30 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg3 == 0) {
         allocated = (AllocatorBlock *)((u32)aligned - 0xC);
         following = (AllocatorBlock *)((u32)allocated + (u32)arg0 + 0xC);
-        remainder = (u32)block + blockPhase.size -
+        remainder = (u32)block + size -
                     ((u32)allocated + (u32)arg0);
     } else {
-        allocated = (AllocatorBlock *)((((u32)block + blockPhase.size -
+        allocated = (AllocatorBlock *)((((u32)block + size -
                                         (u32)arg0 + 0xC) & mask) - 0xC);
         following = block->header.next;
         remainder = (u32)allocated - (u32)block;
     }
     previous = block->header.prev;
-    blockPhase.next = block->nextFree;
+    nextFree = block->nextFree;
     prevFree = block->prevFree;
     if (arg3 == 0) {
-        oldNext = block->header.next;
+        aligned = (s32)block->header.next;
         if (remainder >= 0x14) {
-            following->next = oldNext;
+            following->next = (AllocatorBlock *)aligned;
             following->taggedSize = remainder - 0xC;
-            if (oldNext != 0) {
-                oldNext->prev = following;
+            if (aligned != 0) {
+                ((AllocatorBlock *)aligned)->prev = following;
             }
             remainder = 0;
-            ((AllocatorFreeBlock *)following)->nextFree = blockPhase.next;
+            ((AllocatorFreeBlock *)following)->nextFree = nextFree;
             ((AllocatorFreeBlock *)following)->prevFree = prevFree;
-            if (blockPhase.next != 0) {
-                blockPhase.next->prevFree = (AllocatorFreeBlock *)following;
+            if (nextFree != 0) {
+                nextFree->prevFree = (AllocatorFreeBlock *)following;
             } else {
                 D_800380BC = (AllocatorFreeBlock *)following;
             }
@@ -118,16 +114,16 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
                 allocatorFreeListHead = (AllocatorFreeBlock *)following;
             }
         } else {
-            following = oldNext;
-            if (blockPhase.next != 0) {
-                blockPhase.next->prevFree = prevFree;
+            following = (AllocatorBlock *)aligned;
+            if (nextFree != 0) {
+                nextFree->prevFree = prevFree;
             } else {
                 D_800380BC = prevFree;
             }
             if (prevFree != 0) {
-                prevFree->nextFree = blockPhase.next;
+                prevFree->nextFree = nextFree;
             } else {
-                allocatorFreeListHead = blockPhase.next;
+                allocatorFreeListHead = nextFree;
             }
         }
         if (previous == 0) {
@@ -148,9 +144,9 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         allocated->prev = &block->header;
         allocated->taggedSize = ((u32)arg1 << 24) |
                                ((u32)end - (u32)allocated - 0xC);
-        oldNext = allocated->next;
-        if (oldNext != 0) {
-            oldNext->prev = allocated;
+        aligned = (s32)allocated->next;
+        if (aligned != 0) {
+            ((AllocatorBlock *)aligned)->prev = allocated;
         }
         block->header.next = allocated;
         block->header.taggedSize = remainder - 0xC;
@@ -161,15 +157,15 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         allocated->prev = previous;
         allocated->taggedSize = ((u32)arg1 << 24) |
                                ((u32)end - (u32)allocated - 0xC);
-        if (blockPhase.next != 0) {
-            blockPhase.next->prevFree = prevFree;
+        if (nextFree != 0) {
+            nextFree->prevFree = prevFree;
         } else {
             D_800380BC = prevFree;
         }
         if (prevFree != 0) {
-            prevFree->nextFree = blockPhase.next;
+            prevFree->nextFree = nextFree;
         } else {
-            allocatorFreeListHead = blockPhase.next;
+            allocatorFreeListHead = nextFree;
         }
         if (previous == 0) {
             allocatorFirstBlock = allocated;
@@ -178,13 +174,13 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             previous->next = allocated;
             previous->taggedSize = (previous->taggedSize & 0xFF000000) | offset;
         }
-        oldNext = allocated->next;
-        if (oldNext != 0) {
-            oldNext->prev = allocated;
+        aligned = (s32)allocated->next;
+        if (aligned != 0) {
+            ((AllocatorBlock *)aligned)->prev = allocated;
         }
-        oldNext = allocated->prev;
-        if (oldNext != 0) {
-            oldNext->next = allocated;
+        aligned = (s32)allocated->prev;
+        if (aligned != 0) {
+            ((AllocatorBlock *)aligned)->next = allocated;
         }
     }
     if (block == D_800380B0) {

@@ -1,5 +1,5 @@
-// func_15176DF0 (src/game/game_1A20A0.c): stage 3 (one insn short): full=67 text=66 reloc=0 shape=16; frame 0xD8 exact. color as s32 color[3] array (memory-resident, Q1659) gives the target's three sw / post-call lw; opacity read through a struct view (D8F176DF0Actor) gives the target's ((b|r)|g)|a or-chain (Q1815: raw byte reads are rotated inward). Remaining: target copies brightness 'move t0,v0' at the L_7028 join and stores color[2] from t0 in the jal delay slot (t0 uopt-allocated, so every ugen ring temp after it shifts by one); ours stores v0. Tried: chained color assignments, store orders, color[2] = state[0xEC] (gives lbu reload instead of the copy), _SHIFTL-expanded expression.
-typedef struct D8F176DF0Actor {
+// func_15176DF0 (src/game/game_1A20A0.c): stage 3 (one insn short): full=67 text=66 reloc=0 shape=16 (D8J re-pass, base 23821116; D8F draft unchanged, type renamed D8J176DF0Actor). DIAGNOSIS (uopt -l5): color[0..2] are scalarised M candidates (136/139/145) live only in the join block with 1 def, 0 uses, needregsave -> adjsave 0, not coloured; the target's t0 is a uopt-coloured register (ugen ring skips t0 from the function start) holding a copy of brightness from the join to the jal delay-slot store of color[2] (0x50), i.e. color[2]'s pre-call piece got a register, which needs a positive-savings use before the call. Tried without the copy: color[2] = color[1]/color[0] copies, re-store, chained forms, three scalars r/g/b (copy-propagated: 198 insns), color[2] as a scalar (brightness spilled directly), brightness used for blue after the call (color[2] dropped: 127/87), for-loop fill (204 insns). Untested: a C construct that gives color[2] a real use in the join block that copy propagation cannot remove.
+typedef struct D8J176DF0Actor {
     u8 pad0[0x10];
     u8 mtx[2][0x40];
     u8 pad90[4];
@@ -15,7 +15,7 @@ typedef struct D8F176DF0Actor {
     u8 slot;
     u8 padEE[2];
     u8 opacity;
-} D8F176DF0Actor;
+} D8J176DF0Actor;
 
 void *func_15176DF0(u32 *gdl, u8 *state, s16 arg2) {
     s32 model;
@@ -75,7 +75,7 @@ void *func_15176DF0(u32 *gdl, u8 *state, s16 arg2) {
         color[2] = brightness;
         gdl = effectGfxSetOtherMode(gdl, 0x82CA0, 0x504A50, &loaded);
     }
-    { u32 *g = gdl; gdl += 2; g[0] = 0xFB000000; g[1] = ((color[0] & 0xFF) << 24) | ((color[1] & 0xFF) << 16) | ((color[2] & 0xFF) << 8) | ((D8F176DF0Actor *)state)->opacity; }
+    { u32 *g = gdl; gdl += 2; g[0] = 0xFB000000; g[1] = ((color[0] & 0xFF) << 24) | ((color[1] & 0xFF) << 16) | ((color[2] & 0xFF) << 8) | ((D8J176DF0Actor *)state)->opacity; }
     { u32 *g = gdl; gdl += 2; g[0] = 0xDE000000; g[1] = D_800DDE8C[state[0xED] * 5]; }
     return gdl;
 }
