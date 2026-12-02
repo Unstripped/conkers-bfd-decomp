@@ -112,6 +112,8 @@ SECTIONS
     {
         *game_1E9820.o(.rodata)
     }
+    /* Fade scale literal: docs/evidence/data-layout/game_1ec390_float_constant.md. */
+    .game_rodata_1ec390 0x800AA8E4 (INFO) : SUBALIGN(4) { *game_1EC390.o(.rodata) }
     /* ROM-verified constants: docs/evidence/data-layout/game_11d830_float_constant.md
        and docs/evidence/data-layout/game_rodata_literal_sub_pools.md. */
     .game_rodata_11d830_0 0x800A1854 (INFO) : SUBALIGN(4) { *game_11D830.o(.rodata.11d830_0) }
@@ -1485,6 +1487,8 @@ __game_rodata_1e6260_payload_size = 0x28;
 
 ASSERT(SIZEOF(.game_rodata_1e9820) == 0x20, "game_1E9820 constant pool extent changed")
 __game_rodata_1e9820_payload_size = 0x14;
+ASSERT(SIZEOF(.game_rodata_1ec390) == 0x10, "game_1EC390 func_151BEEE0 literal extent changed")
+__game_rodata_1ec390_payload_size = 0x4;
 
 ASSERT(SIZEOF(.game_rodata_light) == 0xC0, "light switch table extent changed")
 __game_rodata_light_payload_size = 0xBC;

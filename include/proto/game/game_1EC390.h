@@ -2,6 +2,10 @@
 #ifndef PROTO_GAME_GAME_1EC390_H
 #define PROTO_GAME_GAME_1EC390_H
 #include "types.h"
+struct Game1EC390Position;
+#ifndef PROTO_SKIP_func_151BEEE0
+void *func_151BEEE0(f32, struct Game1EC390Position *, s32, u8, u8, s32, s32, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_151BF0C8
 void func_151BF0C8(f32 *);
 #endif
