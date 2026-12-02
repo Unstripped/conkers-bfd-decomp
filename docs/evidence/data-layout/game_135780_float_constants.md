@@ -31,3 +31,10 @@ an 8-byte payload-size symbol. The existing verifier compares every payload
 byte with the ROM and checks that the alignment bytes are zero. Focused
 matching, source-unit integration and clean batch verification remain separate
 required checks.
+
+`func_151082D0` (continue unit 2026-12-02, D8P) owns the four preceding literals: the checksum-validated ROM
+holds `3CF5C290 3C23D70B 3E19999A 40490FDB` at `0x800A2450` (`0.030000001f`, `0.010000001f`, `0.15f`,
+`3.1415927f`). Two of them are hoisted into callee-saved FP registers (Q1648/Q1656); pi and the loop scale lose
+that competition and reload every iteration. With them as literals the object `.rodata` is 0x20 bytes, equal to
+the ROM words at `0x800A2450..0x800A246F` (the four literals, `func_15108658`'s two constants and zero alignment
+bytes), so the mapping moves to `0x800A2450` with a 0x20 extent assertion and a 0x18 payload.
