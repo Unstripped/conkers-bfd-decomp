@@ -338,62 +338,63 @@ typedef struct {
     f32 x, y, z;
 } Game17685CPosition;
 extern Game17685CPosition actors;
-extern u8 D_800DDF5C[], resourceSlotKeepAlive[];
+extern u8 D_800DDF5C[];
+extern s8 resourceSlotKeepAlive[];
 s32 func_150AD960(s32, s32, s32, s32);
 void func_15175958(void *);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1517685C CURRENT (700) */
 void func_1517685C(Game17685CActor *arg0) {
-    f32 temp_ft3;
-    f32 temp_fv0;
-    s32 temp_v1;
-
     if (D_800DDF5C[arg0->group] != 0) {
-        temp_v1 = 1;
-        resourceSlotKeepAlive[arg0->model] = temp_v1;
-        switch (arg0->phase) {                          /* irregular */
-        case 0:
-            if (func_150AD960((s32) actors.x, (s32) actors.z, (s32) arg0->x, (s32) arg0->z) < 0x190) {
-                arg0->phase = 1U;
-                temp_ft3 = (f32) (-1 - (s32)(randomU32() & 3));
-                arg0->velocity = temp_ft3;
+        resourceSlotKeepAlive[arg0->model] = 1;
+        switch (arg0->phase) {
+        case 0: {
+            s32 dist = func_150AD960(actors.x, actors.z, arg0->x, arg0->z);
+
+            if (dist < 400) {
+                arg0->phase = 1;
+                arg0->velocity = -1 - (s32)(randomU32() & 3);
                 arg0->angle = -8.0f;
                 return;
-            }
-            temp_fv0 = arg0->angleStep;
-            if (0.0f != temp_fv0) {
-                arg0->angle = (f32) (arg0->angle + temp_fv0);
-                if (temp_fv0 < 0.0f) {
-                    arg0->yaw = (f32) (arg0->yaw + arg0->yawStep);
-                }
-                temp_fv0 = arg0->angle;
-                if (temp_fv0 > 45.0f) {
-                    arg0->angleStep = -5.0f;
-                } else if ((arg0->angleStep < 0) && (temp_fv0 > 25.0f) && ((s32)(randomU32() & 0xFF) < 0x33)) {
-                    arg0->angleStep = 5.0f;
-                }
-                if (arg0->angle <= 10.0f) {
-                    arg0->angleStep = 0.0f;
-                    return;
-                }
             } else {
-                temp_v1 = randomU32() & 0xFF;
-                if (temp_v1 < 0x19) {
-                    arg0->angleStep = 5.0f;
-                    if (temp_v1 < 0xD) {
-                        arg0->yawStep = (f32) ((s32)(randomU32() % 6U) - 3);
+                s32 roll;
+
+                if (arg0->angleStep != 0.0f) {
+                    arg0->angle += arg0->angleStep;
+                    if (arg0->angleStep < 0.0f) {
+                        arg0->yaw += arg0->yawStep;
+                    }
+                    if (arg0->angle > 45.0f) {
+                        arg0->angleStep = -5.0f;
+                    } else if (arg0->angleStep < 0 && arg0->angle > 25.0f) {
+                        roll = randomU32() & 0xFF;
+                        if (roll < 51) {
+                            arg0->angleStep = 5.0f;
+                        }
+                    }
+                    if (arg0->angle <= 10.0f) {
+                        arg0->angleStep = 0.0f;
                         return;
                     }
-                    arg0->yawStep = 0.0f;
+                } else {
+                    roll = randomU32() & 0xFF;
+                    if (roll < 25) {
+                        arg0->angleStep = 5.0f;
+                        if (roll < 13) {
+                            arg0->yawStep = (s32)(randomU32() % 6) - 3;
+                            return;
+                        }
+                        arg0->yawStep = 0.0f;
+                    }
                 }
             }
             break;
+        }
         case 1:
-            if ((300.0f + arg0->baseHeight) <= arg0->y) {
-                arg0->phase = 2U;
-                arg0->flags = (s16) (arg0->flags & 0xFFFE);
-                arg0->flags = (s16) (arg0->flags | 4);
-                arg0->targetHeight = (f32) ((f32) (s32)(randomU32() & 0x7F) + (300.0f + arg0->baseHeight));
+            if (arg0->y >= 300.0f + arg0->baseHeight) {
+                arg0->phase = 2;
+                arg0->flags &= 0xFFFE;
+                arg0->flags |= 4;
+                arg0->targetHeight = (s32)(randomU32() & 0x7F) + (300.0f + arg0->baseHeight);
             }
             func_15175958(arg0);
             return;
@@ -412,8 +413,6 @@ void func_1517685C(Game17685CActor *arg0) {
         effectNodeDestroy(arg0);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1517685C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1A20A0/func_1517685C.s")
 typedef struct Game176B84Actor {
     u8 pad0[0x90];
     u8 group, phase;
@@ -497,70 +496,6 @@ void *effectGfxSetOtherMode(void *, s32, s32, u8 *);
 extern u8 drawBufferIndex, D_800DDE80[], D_800A7170[];
 extern u32 D_800DDE8C[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15176DF0 CURRENT (2296) */
-void *func_15176DF0(u32 *gdl, u8 *state, s16 arg2) {
-    s32 model;
-    f32 second[4][4];
-    f32 first[4][4];
-    struct { s32 red, green, blue; } color;
-    f32 zero;
-    s32 brightness;
-
-    model = state[0xED];
-    if (*(s32 *)(D_800DDE80 + model * 0x14) == 0 || effectDisplayLists[model] == 0) {
-        return gdl;
-    }
-    zero = 0.0f;
-    func_150A8050(first, zero, *(f32 *)(state + 0xAC), zero);
-    func_150A8050(second, *(f32 *)(state + 0xA8), 0, *(f32 *)(state + 0xB0));
-    func_150A7A48(second, first, first);
-    first[3][0] = *(f32 *)(state + 0x98);
-    first[3][1] = *(f32 *)(state + 0x9C);
-    first[3][2] = *(f32 *)(state + 0xA0);
-    first[0][0] *= *(f32 *)(state + 0xC0);
-    first[0][1] *= *(f32 *)(state + 0xC0);
-    first[0][2] *= *(f32 *)(state + 0xC0);
-    first[1][0] *= *(f32 *)(state + 0xC0);
-    first[1][1] *= *(f32 *)(state + 0xC0);
-    first[1][2] *= *(f32 *)(state + 0xC0);
-    first[2][0] *= *(f32 *)(state + 0xC0);
-    first[2][1] *= *(f32 *)(state + 0xC0);
-    first[2][2] *= *(f32 *)(state + 0xC0);
-    func_150A7790(first, (s32)((state + 0x10) + (drawBufferIndex << 6)));
-    { u32 *g = gdl; gdl += 2; g[0] = 0xDA380003; g[1] = (u32)((state + 0x10) + (drawBufferIndex << 6)); }
-    { u32 *g = gdl; gdl += 2; g[0] = 0xDB060004; g[1] = *(u32 *)(state + 0x94); }
-    { u32 *g = gdl; gdl += 2; g[0] = 0xE7000000; g[1] = 0; }
-    {
-        u8 loaded;
-        s32 target;
-
-        brightness = state[0xEC];
-        target = D_800A7170[(*(u32 *)(state + 0xE8) >> 5) & 3];
-        if (brightness != target) {
-            if (brightness < target) {
-                brightness += frameTicks * 4;
-                if (target < brightness) {
-                    brightness = target;
-                }
-            } else {
-                brightness -= frameTicks * 4;
-                if (brightness < 0) {
-                    brightness = 0;
-                }
-            }
-            state[0xEC] = brightness;
-        }
-        color.green = brightness;
-        color.red = brightness;
-        loaded = 0;
-        color.blue = brightness;
-        gdl = effectGfxSetOtherMode(gdl, 0x82CA0, 0x504A50, &loaded);
-    }
-    { u32 *g = gdl; gdl += 2; g[0] = 0xFB000000; g[1] = ((color.red & 0xFF) << 24) | ((color.green & 0xFF) << 16) | ((color.blue & 0xFF) << 8) | state[0xF0]; }
-    { u32 *g = gdl; gdl += 2; g[0] = 0xDE000000; g[1] = D_800DDE8C[state[0xED] * 5]; }
-    return gdl;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_15176DF0 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1A20A0/func_15176DF0.s")
 typedef struct Game1770C8Packet {
     f32 m[4][4];
