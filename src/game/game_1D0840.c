@@ -245,35 +245,25 @@ s32 func_151A361C(Game1D0840TimedObject *object) {
 void func_151A4E9C(Game1D0840TimedObject *);
 f32 sqrtf(f32);
 f32 fabsf(f32);
-extern f32 D_800A8D58;
+#pragma intrinsic(sqrtf)
+#pragma intrinsic(fabsf)
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151A37C0 CURRENT (12270) */
 s32 func_151A37C0(Game1D0840TimedObject *object) {
-    u8 snapshot[0x30];
-    Vec3f point;
-    f32 dx;
-    f32 dy;
-    f32 dz;
-    f32 distance;
-    f32 inverse;
-    f32 age;
-    f32 ageStep;
-    f32 value;
-    f32 valueStep;
-    f32 zStep;
     Game1D0840TimedState *state;
     Game1D0840TimedEntry *entries;
     Game1D0840TimedEntry *entry;
+    f32 dz;
+    f32 dy;
+    f32 dx;
     s32 initialized;
-    s32 spawned;
-    Vec3f *previous;
+    Game1D0840LaunchPacket snapshot;
 
     state = object->state;
     entries = object->entries;
     if (state->owner->interaction_state == 0) {
         return 0;
     }
-    if (state->identity != state->owner->unique_id) {
+    if (state->owner->unique_id != state->identity) {
         return 0;
     }
     initialized = 0;
@@ -286,71 +276,81 @@ s32 func_151A37C0(Game1D0840TimedObject *object) {
             return 1;
         }
     }
-    if ((initialized == 0) &&
-        (func_151A4E34(state, &object->position.x) == 0)) {
+    if (initialized == 0 && func_151A4E34(state, &object->position.x) == 0) {
+        void *spawned;
+
         func_151A4E9C(object);
         func_10022EC0(&snapshot, state, 0x30);
-        spawned = effectTimedCreateNoDraw(0x12C, -1, 0xA, 0, 5, 0x30,
-                               object->tag, 0);
-        if (spawned != 0) {
-            func_10022EC0((void *) (spawned + 0x28), &snapshot, 0x30);
+        spawned = effectTimedCreateNoDraw(0x12C, -1, 0xA, 0, 5, 0x30, object->tag, 0);
+        if (spawned != NULL) {
+            func_10022EC0((u8 *)spawned + 0x28, &snapshot, 0x30);
         }
-    } else {
-        dx = object->position.x - state->previous.x;
-        dy = object->position.y - state->previous.y;
-        dz = object->position.z - state->previous.z;
-        if ((D_800A8D58 < fabsf(dx)) || (D_800A8D58 < fabsf(dy)) ||
-            (D_800A8D58 < fabsf(dz))) {
-            state->carry += sqrtf(dx * dx + dy * dy + dz * dz) * state->distanceScale;
-        }
-        distance = state->carry;
-        if (distance > 1.0f) {
-            inverse = 1.0f / distance;
-            previous = &state->previous;
-            point = *previous;
-            age = state->age + frameDelta;
-            ageStep = age * inverse;
-            value = state->width + state->widthRate * age;
-            zStep = dz * inverse;
-            valueStep = (state->width - value) * inverse;
-            do {
-                entry = &entries[object->head];
-                entry->position = point;
-                entry->width = value;
-                entry->intensity = state->life;
-                entry->delay = state->delay;
-                entry->texture = state->textureCursor;
-                state->textureCursor += state->textureStep +
-                    randomU32() % (u32) (state->textureStepRange + 1);
-                entry->alpha = 0xFF;
-                object->head++;
-                if (object->capacity == object->head) {
-                    object->head = 0;
+        return 1;
+    }
+    dx = object->position.x - state->previous.x;
+    dy = object->position.y - state->previous.y;
+    dz = object->position.z - state->previous.z;
+    if (fabsf(dx) > 0.0001f || fabsf(dy) > 0.0001f || fabsf(dz) > 0.0001f) {
+        state->carry += sqrtf(dx * dx + dy * dy + dz * dz) * state->distanceScale;
+    }
+    if (state->carry > 1.0f) {
+        f32 inverse;
+        f32 age;
+        f32 ageStep;
+        f32 value;
+        Vec3f point;
+        f32 range;
+        f32 xStep;
+        f32 yStep;
+        f32 zStep;
+        f32 valueStep;
+
+        inverse = 1.0f / state->carry;
+        age = state->age + frameDelta;
+        point = state->previous;
+        ageStep = age * inverse;
+        value = state->width + state->widthRate * age;
+        range = state->width - value;
+        xStep = dx * inverse;
+        yStep = dy * inverse;
+        zStep = dz * inverse;
+        valueStep = range * inverse;
+        do {
+            extern u32 randomU32(); // FAKE: loop-head scope stops as1 copying the head into a bc1tl slot
+
+            entry = &entries[object->head];
+            entry->position = point;
+            entry->width = value;
+            entry->intensity = state->life;
+            entry->delay = state->delay;
+            entry->texture = state->textureCursor;
+            state->textureCursor += state->textureStep + randomU32() % (state->textureStepRange + 1);
+            entry->alpha = 0xFF;
+            object->head++;
+            if (object->head == object->capacity) {
+                object->head = 0;
+            }
+            object->count++;
+            if (object->head == object->tail) {
+                object->tail++;
+                if (object->tail == object->capacity) {
+                    object->tail = 0;
                 }
-                object->count++;
-                if (object->tail == object->head) {
-                    object->tail++;
-                    if (object->capacity == object->tail) {
-                        object->tail = 0;
-                    }
-                    object->count--;
-                }
-                value += valueStep;
-                point.x += dx * inverse;
-                point.y += dy * inverse;
-                age -= ageStep;
-                point.z += zStep;
-                state->carry -= 1.0f;
-            } while (state->carry > 1.0f);
-            *previous = point;
-            state->age = age;
-        }
+                object->count--;
+            }
+            value += valueStep;
+            point.x += xStep;
+            point.y += yStep;
+            point.z += zStep;
+            age -= ageStep;
+            state->carry -= 1.0f;
+        } while (state->carry > 1.0f);
+        state->previous = point;
+        state->age = age;
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151A37C0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1D0840/func_151A37C0.s")
-#pragma intrinsic(sqrtf)
+
 void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);

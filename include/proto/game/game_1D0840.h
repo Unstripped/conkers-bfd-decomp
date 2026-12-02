@@ -18,6 +18,9 @@ void *func_151A3504(void *, u8);
 #ifndef PROTO_SKIP_func_151A361C
 s32 func_151A361C(struct Game1D0840TimedObject *);
 #endif
+#ifndef PROTO_SKIP_func_151A37C0
+s32 func_151A37C0(struct Game1D0840TimedObject *);
+#endif
 #ifndef PROTO_SKIP_func_151A3BE4
 Gfx *func_151A3BE4(struct Game1D0840TimedObject *, Gfx *, s16);
 #endif
