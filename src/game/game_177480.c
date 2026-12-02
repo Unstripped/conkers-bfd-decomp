@@ -190,38 +190,47 @@ s32 func_1514A4EC(void *arg0) {
     body->pos.z += body->vel[2] * frameDelta;
     return 1;
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1514A594 CURRENT (30) */
-s32 func_1514A594(void *arg0) {
-    f32 temp_fa0;
-    f32 temp_fa1;
-    f32 temp_fv1;
-    f32 temp_ft4;
-    volatile f32 sp4;
-    f32 temp_fv0;
-    f32 currentX;
+typedef struct Game177480Body {
+    u8 pad0[0x34];
+    Vec3_1514A4EC pos;
+    Vec3_1514A4EC prevPos;
+    u8 pad4C[0x54 - 0x4C];
+    f32 smoothing;
+    u8 pad58[0x130 - 0x58];
+    f32 vel[3];
+    f32 accel;
+    f32 damping;
+} Game177480Body;
 
-    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x140);
-    *(f32 *)((u8 *)arg0 + 0x130) = (f32) (*(f32 *)((u8 *)arg0 + 0x130) * temp_fv0);
-    *(f32 *)((u8 *)arg0 + 0x134) = (f32) ((*(f32 *)((u8 *)arg0 + 0x13C) * frameDelta) + *(f32 *)((u8 *)arg0 + 0x134));
-    *(f32 *)((u8 *)arg0 + 0x138) = (f32) (*(f32 *)((u8 *)arg0 + 0x138) * temp_fv0);
-    temp_fv1 = frameDelta;
-    temp_fa0 = *(f32 *)((u8 *)arg0 + 0x130) * temp_fv1;
-    temp_fa1 = *(f32 *)((u8 *)arg0 + 0x134) * temp_fv1;
-    temp_ft4 = *(f32 *)((u8 *)arg0 + 0x138) * temp_fv1;
-    *(f32 *)((u8 *)arg0 + 0x34) = (f32) (*(f32 *)((u8 *)arg0 + 0x34) + temp_fa0);
-    *(f32 *)((u8 *)arg0 + 0x38) = (f32) (*(f32 *)((u8 *)arg0 + 0x38) + temp_fa1);
-    *(f32 *)((u8 *)arg0 + 0x3C) = (f32) (*(f32 *)((u8 *)arg0 + 0x3C) + temp_ft4);
-    *(f32 *)((u8 *)arg0 + 0x40) = (f32) (*(f32 *)((u8 *)arg0 + 0x40) + temp_fa0);
-    currentX = *(f32 *)((u8 *)arg0 + 0x34);
-    *(f32 *)((u8 *)arg0 + 0x44) = (f32) (*(f32 *)((u8 *)arg0 + 0x44) + temp_fa1);
-    *(f32 *)((u8 *)arg0 + 0x48) = (f32) (*(f32 *)((u8 *)arg0 + 0x48) + temp_ft4);
-    sp4 = *(f32 *)((u8 *)arg0 + 0x54);
-    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x38);
-    temp_fv1 = *(f32 *)((u8 *)arg0 + 0x3C);
-    *(f32 *)((u8 *)arg0 + 0x40) = (f32) (currentX + ((*(f32 *)((u8 *)arg0 + 0x40) - currentX) * sp4));
-    *(f32 *)((u8 *)arg0 + 0x44) = (f32) (temp_fv0 + ((*(f32 *)((u8 *)arg0 + 0x44) - temp_fv0) * sp4));
-    *(f32 *)((u8 *)arg0 + 0x48) = (f32) (temp_fv1 + ((*(f32 *)((u8 *)arg0 + 0x48) - temp_fv1) * sp4));
+s32 func_1514A594(Game177480Body *body) {
+    f32 dx;
+    f32 dy;
+    f32 temp2;
+    f32 dz;
+    f32 t;
+    f32 temp1;
+    f32 x;
+
+    temp1 = body->damping;
+    body->vel[0] *= temp1;
+    body->vel[1] += body->accel * frameDelta;
+    body->vel[2] *= temp1;
+    temp2 = frameDelta;
+    dx = body->vel[0] * temp2;
+    dy = body->vel[1] * temp2;
+    dz = body->vel[2] * temp2;
+    body->pos.x += dx;
+    body->pos.y += dy;
+    body->pos.z += dz;
+    body->prevPos.x += dx;
+    x = body->pos.x;
+    body->prevPos.y += dy;
+    body->prevPos.z += dz;
+    t = body->smoothing;
+    temp1 = body->pos.y;
+    temp2 = body->pos.z;
+    body->prevPos.x = (f32)x + (body->prevPos.x - x) * t; // FAKE: (f32) makes cfe emit x first (add.s x, prod)
+    body->prevPos.y = (f32)temp1 + (body->prevPos.y - temp1) * t; // FAKE: same add.s operand order
+    body->prevPos.z = (f32)temp2 + (body->prevPos.z - temp2) * t; // FAKE: same add.s operand order
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1514A594 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_177480/func_1514A594.s")
