@@ -14,6 +14,9 @@ void func_1500E738(void);
 #ifndef PROTO_SKIP_func_1500E890
 void func_1500E890(void);
 #endif
+#ifndef PROTO_SKIP_func_1500E8C0
+void func_1500E8C0(void);
+#endif
 #ifndef PROTO_SKIP_func_1500EAA0
 void func_1500EAA0(void);
 #endif

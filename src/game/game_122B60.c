@@ -94,78 +94,79 @@ s32 func_150F56B0(Game122B60TextureAttachment *attachment,
     attachment->texture18 = D_80090274[frame];
     return 0;
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150F5A54 CURRENT (3690) */
-s32 func_150F5A54(u8 *arg0, u8 *arg1) {
-    u8 *actor;
-    s32 entries;
-    s32 mode;
+typedef struct Game122B60Command {
+    u32 w0;
+    u32 w1;
+} Game122B60Command;
+
+typedef struct Game122B60Attachment {
+    u8 unknown00[0x24];
+    Game122B60Command **display24;
+    u8 unknown28[0x10];
+    s32 mode38;
+} Game122B60Attachment;
+
+s32 func_150F5A54(Game122B60Attachment *attachment, Game122B60ActorPrefix *actor) {
+    Game122B60AnimationPrefix *animation;
+    Game122B60Command *commands;
     s32 index;
-    s32 remaining;
+    s32 count;
+    f32 weight; // ORIG: no default case; other modes read the uninitialised home 0x4(sp) (0x150F5A94)
     s32 flag;
     s32 value;
-    f32 weight;
-    f32 savedWeight;
-    f32 distance;
 
-    actor = *(u8 **)(arg1 + 0x2D0);
-    remaining = 1;
-    if (actor == 0) {
+    animation = actor->animation2D0;
+    if (animation == 0) {
         return 0;
     }
-    mode = *(s32 *)(arg0 + 0x38);
+    commands = *attachment->display24;
+    count = 1;
     flag = 0;
-    entries = *(s32 *)(*(u8 **)(arg0 + 0x24));
-    if (mode != 0) {
-        if (mode != 1) {
-            weight = savedWeight;
-            if (mode == 2) {
-                weight = 0.0f;
-            }
-        } else {
+    switch (attachment->mode38) {
+    case 0:
+        if (actor->state84 == 5) {
+            attachment->mode38 = 1;
             weight = 1.0f;
-        }
-    } else {
-        if (*(u16 *)(arg1 + 0x84) == 5) {
-            *(s32 *)(arg0 + 0x38) = 1;
-            savedWeight = 1.0f;
         } else {
             flag = 1;
         }
-        weight = savedWeight;
+        break;
+    case 1:
+        weight = 1.0f;
+        break;
+    case 2:
+        weight = 0.0f;
+        break;
     }
-    if (*(u16 *)(arg1 + 0x84) == 5) {
-        distance = *(f32 *)(actor + 8);
-        if (distance < 69.0f) {
+    if (actor->state84 == 5) {
+        if (animation->phase08 < 69.0f) {
             weight = 1.0f;
-        } else if (distance > 84.0f) {
+        } else if (animation->phase08 > 84.0f) {
             weight = 0.0f;
-            *(s32 *)(arg0 + 0x38) = 2;
+            attachment->mode38 = 2;
         } else {
-            weight = 1.0f - ((distance - 69.0f) / 15.0f);
+            weight = (animation->phase08 - 69.0f) / 15.0f;
+            weight = 1.0f - weight;
         }
     }
     index = 0;
     do {
-        remaining -= 1;
-        if (*(s8 *)(entries + index * 8) != -14) {
-            do {
-                index += 1;
-            } while (*(s8 *)(entries + index * 8) != -14);
+        count--;
+        while (*(s8 *)&commands[index].w0 != -14) {
+            index++;
         }
-        if (remaining != 0) {
-            index += 1;
+        if (count != 0) {
+            index++;
         }
-    } while (remaining != 0);
-    if (flag != 0) {
+    } while (count != 0);
+    if (flag) {
         value = 2;
     } else {
-        value = (s32)((58.0f * weight) + 44.0f);
+        value = (s32)(58.0f * weight + 44.0f);
     }
-    *(s32 *)(entries + index * 8) = (value & 0xFFF) | 0xF2002000;
+    commands[index].w0 = (value & 0xFFF) | 0xF2002000;
     return 0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150F5A54 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_122B60/func_150F5A54.s")
 void func_150F5C08(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
     struct {
         void *field_0;

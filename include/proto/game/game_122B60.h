@@ -3,9 +3,13 @@
 #define PROTO_GAME_GAME_122B60_H
 #include "types.h"
 struct Game122B60ActorPrefix;
+struct Game122B60Attachment;
 struct Game122B60TextureAttachment;
 #ifndef PROTO_SKIP_func_150F56B0
 s32 func_150F56B0(struct Game122B60TextureAttachment *, struct Game122B60ActorPrefix *);
+#endif
+#ifndef PROTO_SKIP_func_150F5A54
+s32 func_150F5A54(struct Game122B60Attachment *, struct Game122B60ActorPrefix *);
 #endif
 #ifndef PROTO_SKIP_func_150F5C08
 void func_150F5C08(void *, s16, u8, s32);
