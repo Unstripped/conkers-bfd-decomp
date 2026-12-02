@@ -23,6 +23,9 @@ void func_1504BB88(struct127 *);
 #ifndef PROTO_SKIP_func_1504BC38
 void func_1504BC38(struct127 *);
 #endif
+#ifndef PROTO_SKIP_func_1504BE2C
+void func_1504BE2C(struct127 *, u16 *, f32 *, s8 *);
+#endif
 #ifndef PROTO_SKIP_func_1504C078
 s32 func_1504C078(void);
 #endif

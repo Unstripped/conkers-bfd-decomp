@@ -4,11 +4,6 @@
 /*
  * Reviewed source unit: src/game/game_142560.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_table_runs.md
- *
- * TODO: Implement these source-unit functions:
- * - func_15115368
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 void func_151150B0(s32 arg0) {
@@ -125,80 +120,76 @@ typedef struct Game142560Motion {
     s32 returning;
 } Game142560Motion;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15115368 CURRENT (5503) */
 void func_15115368(Game142560Motion *actor) {
-    f32 elapsed;
-    f32 phase;
-    f32 twice = 2.0f;
-    s32 packed;
     s32 start;
     s32 delay;
+    f32 elapsed;
+    f32 dx;
+    struct127 *player;
+    s32 pad[2];
     s32 end;
-    s32 timer;
-    s32 flags;
-    s32 saved_y;
-    u8 changed_flags;
+    f32 phase;
 
-    packed = actor->packed;
-    delay = (s8)(packed >> 8);
-    flags = actor->flags & 4;
-    start = packed >> 24;
-    if (flags != 0) {
-        flags = actor->flags & 4;
+    delay = (s8)(actor->packed >> 8);
+    start = actor->packed >> 24;
+    if (actor->flags & 4) {
         actor->timer += frameTicks;
     }
-    timer = actor->timer;
     end = start + delay;
-    if (start >= timer) {
-        if (flags == 0 && timer != 0) {
+    if (actor->timer <= start) {
+        if (!(actor->flags & 4) && actor->timer != 0) {
             actor->timer = start;
         }
-    } else if (end >= timer) {
-        if (flags == 0) {
+    } else if (actor->timer <= end) {
+        if (!(actor->flags & 4)) {
             actor->timer = end;
         }
     } else {
-        if (flags == 0) {
-            timer += frameTicks;
-            actor->timer = timer;
+        if (!(actor->flags & 4)) {
+            actor->timer += frameTicks;
         }
-        elapsed = (f32)(timer - start - delay);
+        elapsed = actor->timer - start - delay;
         if (actor->returning == 0) {
             phase = elapsed * D_800A2F90;
-            actor->angle_x = -3.0f * func_15047D60(phase * twice);
-            actor->angle_z = twice * func_15047D60(phase * 3.0f);
+            dx = func_15047D60(phase * 2);
+            actor->angle_x = -3.0f * dx;
+            dx = func_15047D60(phase * 3.0f);
+            actor->angle_z = 2 * dx;
             if (elapsed > 10.0f) {
-                saved_y = actor->saved_y;
-                if (saved_y == 0) {
-                    saved_y = actor->y;
-                    actor->saved_y = saved_y;
+                s32 packed;
+
+                if (actor->saved_y == 0) {
+                    actor->saved_y = actor->y;
                 }
                 packed = actor->packed;
                 actor->y -= (s8)(packed >> 16) * frameTicks;
-                if ((packed & 0xFF) * 16 < saved_y - actor->y) {
+                if ((packed & 0xFF) * 16 < actor->saved_y - actor->y) {
+                    actor->flags &= 0xFF9E;
+                    actor->flags |= 0x20;
                     actor->returning = 1;
-                    changed_flags = actor->flags & 0xFF9E;
-                    actor->flags = changed_flags;
-                    actor->flags = changed_flags | 0x20;
                 }
             }
         } else {
-            elapsed = *(f32 *)(actors + 0x14) - (f32)actor->x;
-            phase = *(f32 *)(actors + 0x1C) - (f32)actor->z;
-            elapsed *= elapsed;
-            phase *= phase;
-            if (D_800A2F94 < elapsed + phase) {
-                saved_y = actor->saved_y;
-                actor->saved_y = 0;
-                changed_flags = actor->flags & 0xFF9E;
-                actor->flags = changed_flags;
-                actor->flags = changed_flags | 1;
-                actor->returning = 0;
-                actor->timer = 0;
-                actor->y = saved_y;
+            f32 dz;
+
+            player = (struct127 *)actors;
+            dx = player->x_position - actor->x;
+            dz = player->z_position - actor->z;
+            dx *= dx;
+            dz *= dz;
+            {
+                f32 dist;
+
+                dist = dx + dz;
+                if (D_800A2F94 < dist) {
+                    actor->flags &= 0xFF9E;
+                    actor->flags |= 1;
+                    actor->y = actor->saved_y;
+                    actor->saved_y = 0;
+                    actor->returning = 0;
+                    actor->timer = 0;
+                }
             }
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15115368 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_142560/func_15115368.s")

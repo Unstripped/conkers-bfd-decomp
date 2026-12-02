@@ -8,7 +8,6 @@
  * TODO: Implement these source-unit functions:
  * - func_1504A730
  * - func_1504B0FC
- * - func_1504BE2C
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -223,17 +222,16 @@ extern f32 D_800991D8;
 extern s16 D_800CC2B2;
 extern f32 D_800CC2B4;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1504BE2C CURRENT (1853) */
 void func_1504BE2C(struct127 *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
-    f32 phase;
     u8 *state;
     u16 type;
+    f32 phase;
 
     phase = (f32)(u32)*((u8 *)arg0->playerData + 0xB) * D_800991D8;
     D_800CC2B4 = 16.0f;
     if (*((u8 *)arg0->playerData + 0x16) != 0) {
         if (*((u8 *)arg0->playerData + 0x16) == 0) {
-            func_1507EB2C(arg0);
+            func_1507EB2C((struct GameAB760State *)arg0);
             *(s16 *)((u8 *)arg0->playerData + 8) = 0;
         }
     }
@@ -245,7 +243,9 @@ void func_1504BE2C(struct127 *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
         *((u8 *)arg0->playerData + 0x3C) = 1;
         *(u16 *)((u8 *)arg0->playerData + 0x10) = *arg1;
     }
+    if (arg1) {} // FAKE: a use in the call block lets arg1 colour in a1 (save around func_1507EB2C)
     func_150AD78C(phase);
+    if (arg1) {} // FAKE: arg1 live across func_150AD78C: ugen stores a1 to its home before the jal
     state = (u8 *)arg0->playerData;
     state[0xB] += 2;
     if (*((u8 *)arg0->playerData + 0x16) != 0) {
@@ -265,7 +265,7 @@ void func_1504BE2C(struct127 *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
         }
         D_800CC2B2 = *(u16 *)((u8 *)arg0->playerData + 0x14);
         if (*((u8 *)arg0->playerData + 0x16) != 0) {
-            D_800CC2B2 = (s16)D_800CC2B2 / 3;
+            D_800CC2B2 = D_800CC2B2 / 3;
         }
     }
     if ((D_800C35EA == 0) && (*((u8 *)arg0->playerData + 0x16) == 0)) {
@@ -273,8 +273,6 @@ void func_1504BE2C(struct127 *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
         *((u8 *)arg0 + 0x276) = 0;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1504BE2C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_77BE0/func_1504BE2C.s")
 
 void func_1507F640(void);
 

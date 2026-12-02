@@ -3,6 +3,7 @@
 #define PROTO_GAME_GAME_142560_H
 #include "types.h"
 struct Game142560Actor;
+struct Game142560Motion;
 struct Game142560Rotation;
 #ifndef PROTO_SKIP_func_151150B0
 void func_151150B0(s32);
@@ -21,5 +22,8 @@ void func_1511529C(s32);
 #endif
 #ifndef PROTO_SKIP_func_151152A8
 void func_151152A8(struct Game142560Actor *);
+#endif
+#ifndef PROTO_SKIP_func_15115368
+void func_15115368(struct Game142560Motion *);
 #endif
 #endif

@@ -2,6 +2,9 @@
 #ifndef PROTO_GAME_GAME_10EF60_H
 #define PROTO_GAME_GAME_10EF60_H
 #include "types.h"
+#ifndef PROTO_SKIP_func_150E1AB0
+void func_150E1AB0(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s16, u16, s8, s16, s16, s32, u8, u8, s32, u8, u8, f32, f32, f32, f32, f32, f32);
+#endif
 #ifndef PROTO_SKIP_func_150E2DA4
 s32 func_150E2DA4(s32, s32);
 #endif
