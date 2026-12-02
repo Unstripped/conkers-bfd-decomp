@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_177480_H
 #define PROTO_GAME_GAME_177480_H
 #include "types.h"
+struct Game177480Body;
 struct Game177480InterpolationOwner;
 struct Game177480Owner;
 #ifndef PROTO_SKIP_func_15149FD0
@@ -18,5 +19,8 @@ s32 func_1514A498(void *);
 #endif
 #ifndef PROTO_SKIP_func_1514A4EC
 s32 func_1514A4EC(void *);
+#endif
+#ifndef PROTO_SKIP_func_1514A594
+s32 func_1514A594(struct Game177480Body *);
 #endif
 #endif

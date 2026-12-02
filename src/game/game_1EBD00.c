@@ -48,25 +48,17 @@ typedef struct Game1EBD00Settings {
 
 void *func_10022EC0(void *, const void *, u32);
 void collisionSelectSet(s32);
-s32 effectModelSpawn(s32, s32, f32, s32, s32, s32, s32, s32);
-s32 func_151BEEE0(f32, f32 *, s32, u8, s32, s32, s32, s32, s32);
+s32 effectModelSpawn(s32, s32, f32, s32, s32, s32, u8, s32);
+s32 func_151BEEE0(f32, f32 *, s32, u8, u8, s32, s32, u8, s32);
 s32 collisionLeafAt(s32, s32);
 extern Game1EBD00Shades D_800AA8B0;
 extern f32 D_800AA8DC;
 extern s32 currentLevel;
 extern Game1EBD00Settings *gameFlags;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151BE850 CURRENT (4070) */
 s32 func_151BE850(Vec3f *arg0, f32 arg1, u8 arg2, u8 arg3, u8 arg4) {
     s32 result;
     s32 surface;
-    s32 bits;
-    Game1EBD00Packet packet;
-    Game1EBD00Trail trail;
-    Game1EBD00Shades shades;
-    Vec3f offset;
-    f32 scale;
-    u8 shade;
 
     collisionSelectSet(0);
     surface = collisionLeafAt(arg0->x, arg0->z);
@@ -74,6 +66,11 @@ s32 func_151BE850(Vec3f *arg0, f32 arg1, u8 arg2, u8 arg3, u8 arg4) {
         return 0;
     }
     if ((gameFlags->flags & 4) || arg4 == 2) {
+        s32 bits;
+        Game1EBD00Packet packet;
+        Game1EBD00Trail trail;
+        Game1EBD00Shades shades;
+
         shades = D_800AA8B0;
         trail.rate = arg1;
         packet.field3C = 0;
@@ -81,41 +78,47 @@ s32 func_151BE850(Vec3f *arg0, f32 arg1, u8 arg2, u8 arg3, u8 arg4) {
         packet.field41 = 0;
         packet.position = *arg0;
         trail.mode = arg2;
-        scale = arg1 * D_800AA8DC;
-        yawPitchRadiusToVectorRadians(scale, 0.0f, 39.0f, &offset);
-        trail.position.x = arg0->x + offset.x;
-        trail.position.y = arg0->y + offset.y - 40.0f;
-        trail.position.z = arg0->z + offset.z;
-        shade = shades.value[arg4];
-        packet.shade = shade;
-        bits = 0;
+        {
+            Vec3f offset;
+            f32 scale;
+
+            scale = arg1 * D_800AA8DC;
+            yawPitchRadiusToVectorRadians(scale, 0.0f, 39.0f, &offset.x);
+            trail.position.x = arg0->x + offset.x;
+            trail.position.y = arg0->y + offset.y - 40.0f;
+            trail.position.z = arg0->z + offset.z;
+        }
+        packet.shade = shades.value[arg4];
         if (arg3 != 0) {
             bits = 0x10;
+        } else {
+            bits = 0;
         }
-        packet.flags = bits | 0xE;
+        packet.flags = bits;
+        packet.flags |= 0xE;
         packet.field01 = 1;
         if (currentLevel == 7) {
             packet.field02 = 6;
         } else {
             packet.field02 = 2;
         }
+        packet.field03 = 0;
         packet.field04 = -1;
         packet.duration = 0x12C;
         packet.field08 = 0xA2;
-        packet.field14 = 0x620405;
         packet.field0C = 8;
+        packet.field10 = 0;
+        packet.field14 = 0x620405;
         packet.field18 = 0x40200;
         packet.field1C = 0x14;
         packet.field20 = 0x37;
         packet.field24 = 0x80;
         packet.field28 = 0x20;
+        packet.field2C = 0;
         packet.field2D = 8;
         packet.color[0] = 0xFF;
-        packet.color[2] = 0xFF;
-        packet.field03 = 0;
-        packet.field10 = 0;
-        packet.field2C = 0;
         packet.color[1] = 0xFF;
+        packet.color[2] = 0xFF;
         packet.color[3] = 0xFF;
         packet.color[4] = 0xFF;
         packet.color[5] = 0xFF;
@@ -126,9 +129,8 @@ s32 func_151BE850(Vec3f *arg0, f32 arg1, u8 arg2, u8 arg3, u8 arg4) {
         if (result != 0) {
             func_10022EC0((u8 *)result + 0x120, &trail, 0x18);
         }
-        return result;
+    } else {
+        result = func_151BEEE0(arg1, &arg0->x, 3, 0xFF, arg4, arg3, surface, 0xFF, 1);
     }
-    return func_151BEEE0(arg1, &arg0->x, 3, 0xFF, arg4, arg3, surface, 0xFF, 1);
+    return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151BE850 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1EBD00/func_151BE850.s")
