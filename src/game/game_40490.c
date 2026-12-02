@@ -390,7 +390,7 @@ s32 func_15013FC4(u8 *scenePoint) {
     }
     return 1;
 }
-extern void *D_800E0900[];
+extern void *flameOwnerScenePoints[];
 
 s32 func_15014004(void *scenePoint) {
     s32 index;
@@ -402,7 +402,7 @@ s32 func_15014004(void *scenePoint) {
     if (index >= 6) {
         return 1;
     }
-    D_800E0900[index] = scenePoint;
+    flameOwnerScenePoints[index] = scenePoint;
     return 1;
 }
 extern void *D_800D9A20;
@@ -498,7 +498,7 @@ s32 func_15014220(void *scenePoint) {
     }
     return 1;
 }
-extern void *D_800D9AA0[];
+extern void *scenePointSlots[];
 
 s32 func_150142AC(void *scenePoint) {
     s32 slot;
@@ -508,7 +508,7 @@ s32 func_150142AC(void *scenePoint) {
     if ((slot < 0) || (slot >= 3)) {
         return 1;
     }
-    D_800D9AA0[slot] = scenePoint;
+    scenePointSlots[slot] = scenePoint;
     return 1;
 }
 typedef struct Game40490ScaledPacket {

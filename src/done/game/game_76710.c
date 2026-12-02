@@ -44,10 +44,10 @@ void func_150492CC(f32 arg0, f32 arg1, f32 arg2) {
     D_800CC238 = arg1 / arg0;
     D_800CC23C = arg2 / arg0;
 }
-extern f32 D_800CC210;
-extern f32 D_800CC214;
-extern f32 D_800CC218;
-extern f32 D_800CC21C;
+extern f32 trianglePlaneNormalX;
+extern f32 trianglePlaneNormalY;
+extern f32 trianglePlaneNormalZ;
+extern f32 trianglePlaneOffset;
 
 void func_15049350(Game76710CallArgs triangle) {
     f32 dx1;
@@ -69,8 +69,8 @@ void func_15049350(Game76710CallArgs triangle) {
     nx = (dy1 * dz2) - (dz1 * dy2);
     ny = (-dx1 * dz2) + (dz1 * dx2);
     nz = (dx1 * dy2) - (dy1 * dx2);
-    D_800CC210 = nx;
-    D_800CC214 = ny;
-    D_800CC218 = nz;
-    D_800CC21C = (nx * triangle.vertices[0].x) + (ny * triangle.vertices[0].y) + (nz * triangle.vertices[0].z);
+    trianglePlaneNormalX = nx;
+    trianglePlaneNormalY = ny;
+    trianglePlaneNormalZ = nz;
+    trianglePlaneOffset = (nx * triangle.vertices[0].x) + (ny * triangle.vertices[0].y) + (nz * triangle.vertices[0].z);
 }

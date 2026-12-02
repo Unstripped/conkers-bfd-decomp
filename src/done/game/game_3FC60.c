@@ -38,11 +38,11 @@ void func_15012C84(u8 *, s32);
 void func_15012ED8(u32 *);
 extern Game3FC60Scene *levelSettings;
 extern u32 *levelAssetCommands;
-extern u8 *D_800B0E10[4];
-extern Game3FC60Group **D_800B0E30;
-extern u8 *D_800B0E34;
-extern u8 D_800B0E38;
-extern s32 D_800B0E40[4];
+extern u8 *levelAssetVertices[4];
+extern Game3FC60Group **vertexBlendGroups;
+extern u8 *vertexBlendGroupCounts;
+extern u8 levelAssetEntryCount;
+extern s32 levelAssetVertexCounts[4];
 extern u8 *vertexColorBuffers[4];
 extern u8 ***groupColorTable;
 extern u16 *vertexColorOffset;
@@ -64,7 +64,7 @@ void func_150127B0(void) {
         total = 0;
         if (levelSettings->flags & 1) {
             for (i = 0; i < 4; i++) {
-                total += D_800B0E40[i];
+                total += levelAssetVertexCounts[i];
             }
         }
         if (levelSettings->flags & 2) {
@@ -81,9 +81,9 @@ void func_150127B0(void) {
         D_800BE564 = 0;
         if (levelSettings->flags & 1) {
             for (i = 0; i < 4; i++) {
-                if (D_800B0E10[i] != NULL) {
+                if (levelAssetVertices[i] != NULL) {
                     vertexColorBuffers[i] = vertexColorBuffers[0] + vertexColorCount * 3U;
-                    func_15012C84(D_800B0E10[i], D_800B0E40[i]);
+                    func_15012C84(levelAssetVertices[i], levelAssetVertexCounts[i]);
                 } else {
                     vertexColorBuffers[i] = NULL;
                 }
@@ -101,18 +101,18 @@ void func_150127B0(void) {
             }
         }
         if (levelSettings->flags & 4) {
-            groupColorTable = func_10003C40(D_800B0E38 * 4, 1, 0, 0);
-            func_100226F0(groupColorTable, D_800B0E38 * 4);
-            for (i = 0; i < D_800B0E38; i++) {
-                if (D_800B0E34[i] == 0) {
+            groupColorTable = func_10003C40(levelAssetEntryCount * 4, 1, 0, 0);
+            func_100226F0(groupColorTable, levelAssetEntryCount * 4);
+            for (i = 0; i < levelAssetEntryCount; i++) {
+                if (vertexBlendGroupCounts[i] == 0) {
                     continue;
                 }
-                groupColorTable[i] = func_10003C40(D_800B0E34[i] * 4, 1, 0, 0);
-                groups = D_800B0E30[i];
-                for (j = 0; j < D_800B0E34[i]; j++) {
+                groupColorTable[i] = func_10003C40(vertexBlendGroupCounts[i] * 4, 1, 0, 0);
+                groups = vertexBlendGroups[i];
+                for (j = 0; j < vertexBlendGroupCounts[i]; j++) {
                     groupColorTable[i][j] = func_10003C40(groups[j].count * 3, 1, 0, 0);
                     if (i < 4) {
-                        colors = D_800B0E10[i];
+                        colors = levelAssetVertices[i];
                     } else {
                         colors = placedObjects[i - 4].colors;
                     }

@@ -239,7 +239,7 @@ void func_15188B74(s32 arg0) {
         } while (next != 0);
     }
 }
-extern u8 D_80089470[];
+extern u8 identityMtx[];
 extern void *(*D_8008D590[])(void *, void *, s16);
 
 typedef struct Game1B5CC0Command {
@@ -254,7 +254,7 @@ Game1B5CC0Command *func_15188D00(Game1B5CC0Command *arg0, s32 arg1, s16 arg2) {
     if (node == 0) {
         return arg0;
     }
-    { Game1B5CC0Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)D_80089470; }
+    { Game1B5CC0Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)identityMtx; }
     { Game1B5CC0Command *command = arg0++; command->w0 = 0xD9FFFFFF; command->w1 = 0x200004; }
     { Game1B5CC0Command *command = arg0++; command->w0 = 0xD9EEFFFF; command->w1 = 0; }
     { Game1B5CC0Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
@@ -301,8 +301,8 @@ void func_15188E48(u8 *arg0) {
         arg0[2]++;
     }
 }
-extern u8 **D_80089240;
-extern u8 **D_80089250[];
+extern u8 **viewDrawLists;
+extern u8 **placedObjectMatrixBuffers[];
 extern u16 D_800DBEE8[];
 extern s32 placedObjects;
 
@@ -333,7 +333,7 @@ void func_15188F84(u8 *arg0) {
     cur = drawBufferIndex * count;
     other = (drawBufferIndex ^ 1) * count;
     for (i = 0; i < D_800DBEE8[view]; i++) {
-        if (copy->owner == *(u16 *)(*(&D_80089240)[view] + i * 4) * 0xA0 + placedObjects) {
+        if (copy->owner == *(u16 *)(*(&viewDrawLists)[view] + i * 4) * 0xA0 + placedObjects) {
             break;
         }
     }
@@ -341,7 +341,7 @@ void func_15188F84(u8 *arg0) {
         copy->progress = 0;
         return;
     }
-    target = *D_80089250[drawBufferIndex] + (*(u16 *)(*(&D_80089240)[view] + i * 4) << 6);
+    target = *placedObjectMatrixBuffers[drawBufferIndex] + (*(u16 *)(*(&viewDrawLists)[view] + i * 4) << 6);
     for (i = 0; i < count; i++) {
         j = i + 1;
         if (count == j) {

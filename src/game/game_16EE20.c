@@ -750,7 +750,7 @@ Gfx *effectGfxSetOtherMode(Gfx *gdl, s32 modeHi, s32 modeLo, u8 *syncFlag) {
 s16 effectGfxCombineKey(u8 value, s32 unused) {
     return (s16) (0x7FFF - value);
 }
-extern s32 D_800915B0;
+extern s32 jetRibbonTexture;
 extern s32 D_80091514;
 extern s32 D_80091564[];
 typedef struct {
@@ -758,7 +758,7 @@ typedef struct {
     s32 *field4;
     s32 *field8;
 } Game16EE20PointerGroup;
-extern Game16EE20PointerGroup D_80090B60[];
+extern Game16EE20PointerGroup effectTextureDescriptors[];
 
 s32 effectGfxResolveTexture(s32 source, s32 index, s32 subIndex, u8 mode) {
     s32 value;
@@ -766,7 +766,7 @@ s32 effectGfxResolveTexture(s32 source, s32 index, s32 subIndex, u8 mode) {
 
     switch (mode) {
     case 4:
-        value = D_800915B0;
+        value = jetRibbonTexture;
         break;
     case 3:
         value = D_80091514;
@@ -790,7 +790,7 @@ s32 effectGfxResolveTexture(s32 source, s32 index, s32 subIndex, u8 mode) {
         }
         break;
     default:
-        value = D_80090B60[index].field0[subIndex];
+        value = effectTextureDescriptors[index].field0[subIndex];
         break;
     }
     return value;

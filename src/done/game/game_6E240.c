@@ -8,10 +8,10 @@
 void func_15040D90(s32 arg0) {
 
 }
-extern s32 D_8002AAE8[];
+extern s32 framebuffers[];
 extern s32 framebufferWidth;
 extern u8 drawBufferIndex;
-extern s32 D_800BE9C4;
+extern s32 depthBuffer;
 
 void func_15040D9C(s32 arg0) {
     s32 current;
@@ -20,13 +20,13 @@ void func_15040D9C(s32 arg0) {
     u16 *buffer;
 
     current = drawBufferIndex;
-    buffer = (u16 *)D_8002AAE8[current == 0];
+    buffer = (u16 *)framebuffers[current == 0];
     for (y = 0; y != 8; y++) {
         for (x = 0; x != 8; x++) {
             buffer[arg0 + x + framebufferWidth * (y + 0xE1) + 0xC8] = 0xF800;
-            buffer = (u16 *)D_8002AAE8[drawBufferIndex];
+            buffer = (u16 *)framebuffers[drawBufferIndex];
             buffer[arg0 + x + framebufferWidth * (y + 0xE1) + 0xC8] = 0xF800;
-            buffer = (u16 *)D_800BE9C4;
+            buffer = (u16 *)depthBuffer;
             buffer[arg0 + x + framebufferWidth * (y + 0xE1) + 0xC8] = 0;
         }
     }
@@ -39,9 +39,9 @@ void func_15040FCC(s32 arg0) {
     u16 *second;
     u16 *third;
 
-    first = (u16 *)D_8002AAE8[!drawBufferIndex];
-    second = (u16 *)D_8002AAE8[drawBufferIndex];
-    third = (u16 *)D_800BE9C4;
+    first = (u16 *)framebuffers[!drawBufferIndex];
+    second = (u16 *)framebuffers[drawBufferIndex];
+    third = (u16 *)depthBuffer;
     y = 0;
     for (x = 0; x < 8; x++) {
         s32 index = arg0 + x + framebufferWidth * (y + 0xE1) + 0xC8;

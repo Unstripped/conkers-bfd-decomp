@@ -28,7 +28,7 @@ typedef struct Game1E6B40Packet {
 } Game1E6B40Packet;
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
-extern void *D_8008CA4C[];
+extern void *effectTextureResources[];
 extern f32 D_800AA580;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151B9690 CURRENT (6044) */
@@ -92,7 +92,7 @@ void func_151B9690(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s32 arg5,
         }
     }
     packet.packed = ((u32)*(s16 *)((u8 *)&arg13 + 2) << 16) | (initialHeight & 0xFFFF);
-    packet.resource = D_8008CA4C[arg0];
+    packet.resource = effectTextureResources[arg0];
     packet.scale = 0x100;
     packet.x = arg2;
     packet.mode = arg1;

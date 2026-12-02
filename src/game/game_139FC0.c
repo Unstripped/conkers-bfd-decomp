@@ -101,17 +101,15 @@ void func_10004514(s32, s32, s32, s32);
 void func_10006240(s32, void *, s32);
 u8 *func_1510D374(s32);
 u8 *func_10003C6C(s32, s32, s32, s32, s32);
-extern u8 D_80091D20;
-extern u16 D_800B87A0[];
+extern u8 textureResourceStoredSizes;
 extern u8 D_800D9F68[];
-extern s32 D_800B0E58[];
-extern s8 D_800BC448[];
-extern s32 D_800D9F58, D_800D9F5C, D_8003809C;
+extern s32 textureResourceAddresses[];
+extern s8 textureResourceStates[];
+extern s32 textureResourceFirstUsed, textureResourceLastUsed, scratchBuffer;
 extern u8 D_800DBDBA;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_139FC0/textureResourceLoad.s")
 extern u8 D_1A37E0;
-extern u8 D_80091D20;
 
 /* Descriptive role: flat_asset_rom_address.
  * Evidence: docs/evidence/assets/naming/model_resource_role_names.md.
@@ -123,7 +121,7 @@ u8 *func_1510D374(s32 resourceIndex) {
     romAddress = &D_1A37E0;
     sizeIndex = 0;
     while (sizeIndex < resourceIndex) {
-        romAddress += ((u16 *)&D_80091D20)[sizeIndex];
+        romAddress += ((u16 *)&textureResourceStoredSizes)[sizeIndex];
         sizeIndex++;
     }
     return romAddress;
@@ -131,14 +129,9 @@ u8 *func_1510D374(s32 resourceIndex) {
 void func_10004074(s32);
 void func_10006240(s32, void *, s32);
 void func_150AD770(void);
-extern s32 D_8003809C, activityCode;
-extern s32 D_800B0E58[];
-extern s8 D_800BC448[];
-extern s32 D_800D9F58, D_800D9F5C, D_800DBDBC;
-extern u8 D_800D9F60, D_800DBDBA;
+extern u8 textureResourceAgeOnlyAfterLoad, D_800DBDBA;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_139FC0/func_1510D404.s")
-extern s8 D_800BC448[];
 
 /* Descriptive role: flat_asset_update_nonzero_state.
  * Evidence: docs/evidence/assets/naming/model_resource_role_names.md.
@@ -147,7 +140,7 @@ void func_1510D608(s32 resourceIndex, s32 stateBits) {
     s8 *resourceState;
     s8 previousState;
 
-    resourceState = &D_800BC448[resourceIndex];
+    resourceState = &textureResourceStates[resourceIndex];
     previousState = *resourceState;
     if (previousState != 0) {
         *resourceState = (previousState & 0x40) | stateBits;

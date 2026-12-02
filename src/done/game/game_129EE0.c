@@ -54,7 +54,7 @@ void func_150FCA30(void) {
 f32 randomUnitFloat(void);
 void func_1514FCE8(s16 *, u8, s32);
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
-extern void *D_800D9AA0[];
+extern void *scenePointSlots[];
 extern s16 D_800A1EE0[][2];
 extern f32 D_800A1F14, D_800A1F18, D_800A1F1C, D_800A1F20;
 extern f32 D_800A1F24, D_800A1F28;
@@ -84,7 +84,7 @@ void func_150FCBC0(u8 arg0) {
     s16 *region;
 
     if (arg0 < 3) {
-        region = D_800D9AA0[arg0];
+        region = scenePointSlots[arg0];
         if (region != 0) {
             position.value0 = (f32)region[0];
             position.value1 = (f32)region[4] * 0.5f + (f32)region[1];
@@ -137,7 +137,7 @@ f32 func_150FCF1C(void *arg0) {
     s16 *source;
     Game129EE0Values position;
 
-    source = D_800D9AA0[0];
+    source = scenePointSlots[0];
 
     if (source == 0) {
         return 1.0f;

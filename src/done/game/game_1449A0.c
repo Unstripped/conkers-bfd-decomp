@@ -15,7 +15,7 @@ typedef struct {
     u8 pad2[10];
 } Game1449A0Sound;
 
-extern Game1449A0Sound D_80089260[];
+extern Game1449A0Sound moverSounds[];
 extern s32 frameTicks;
 f32 angleDeltaDegrees(f32, f32);
 void func_15114D24(s32, s32, s32, s16, s32, s32);
@@ -37,8 +37,8 @@ f32 func_15117518(void *arg0, f32 current) {
     target = (f32)((*(s32 *)((u8 *)arg0 + 0x3C) << 22) >> 22);
     if (current != target || velocity != 0.0f) {
         sound_index = *(s32 *)((u8 *)arg0 + 0x3C) >> 10;
-        if (velocity == 0.0f && sound_index != 0 && D_80089260[sound_index].sound != 0) {
-            func_15114D24((s32)arg0, D_80089260[sound_index].sound, 24000, 200, 2500, 0);
+        if (velocity == 0.0f && sound_index != 0 && moverSounds[sound_index].sound != 0) {
+            func_15114D24((s32)arg0, moverSounds[sound_index].sound, 24000, 200, 2500, 0);
         }
         before = angleDeltaDegrees(current, target);
         current += velocity * (f32)frameTicks;

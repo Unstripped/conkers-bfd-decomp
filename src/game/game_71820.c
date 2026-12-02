@@ -80,7 +80,7 @@ extern u8 D_80089123;
 extern u8 D_800CBDD3;
 extern f32 D_800CBDF4;
 extern f32 D_800CBDF8;
-extern u8 D_800DBE62;
+extern u8 levelGeometryReady;
 void collisionSelectSet(s32);
 void func_15044660(Game71820Global *, f32, f32, f32);
 s32 func_150AB1F0(f32, f32, f32, Game71820Global *, s32);
@@ -101,7 +101,7 @@ s32 func_15044380(f32 x, f32 y, f32 z, Game71820Global *actor, s32 arg4, s32 arg
     for (active = &D_80089123, index = 3; index >= 0; index--, active--) {
         if (*active == 1 && (index != 3 || !(actor->flagsF8 & 0x200))) {
             collisionSelectSet(index);
-            if (D_800DBE62 == 0) continue;
+            if (levelGeometryReady == 0) continue;
             total += func_150AB1F0(x, y, z, actor, arg4);
         }
     }
@@ -111,7 +111,7 @@ s32 func_15044380(f32 x, f32 y, f32 z, Game71820Global *actor, s32 arg4, s32 arg
         do {
             if (*active == 1) {
                 collisionSelectSet(index);
-                if (D_800DBE62 != 0) {
+                if (levelGeometryReady != 0) {
                     func_150AC3E4(x, y, z, actor, 0);
                 }
             }

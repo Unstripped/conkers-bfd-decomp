@@ -107,7 +107,7 @@ typedef struct D3QBurst {
     s16 spanMin, spanRange;
 } D3QBurst;
 
-extern u8 D_80090B60[];
+extern u8 effectTextureDescriptors[];
 extern u8 D_80090D34[];
 extern f32 frameDelta;
 f32 randomUnitFloat(void);
@@ -171,7 +171,7 @@ void effectSpawnExpandingBurstParticles(u8 *arg0) {
             }
             particle.field0E = randomU32() % (u32)(burst->lifeRange + 1) + burst->lifeMin;
             span = randomU32() % (u32)(burst->spanRange + 1) + burst->spanMin;
-            particle.lifetime = D_80090B60[0x1D8] * (0x100 / particle.field0E);
+            particle.lifetime = effectTextureDescriptors[0x1D8] * (0x100 / particle.field0E);
             ramp.life0 = particle.lifetime;
             ramp.life1 = particle.lifetime;
             ramp.fadeStep = 0xFF / (particle.lifetime - (ramp.fadeEnd = particle.lifetime - (particle.lifetime >> 2)));
@@ -350,7 +350,7 @@ void effectSpawnSphereBurstParticles(u8 *arg0) {
             }
             particle.field0E = randomU32() % (u32)(burst->lifeRange + 1) + burst->lifeMin;
             span = randomU32() % (u32)(burst->spanRange + 1) + burst->spanMin;
-            particle.lifetime = D_80090B60[0x1D8] * (0x100 / particle.field0E);
+            particle.lifetime = effectTextureDescriptors[0x1D8] * (0x100 / particle.field0E);
             ramp.life0 = particle.lifetime;
             ramp.life1 = particle.lifetime;
             ramp.fadeStep = 0xFF / (ramp.life0 - (ramp.fadeEnd = ramp.life0 - (ramp.life0 >> 2)));

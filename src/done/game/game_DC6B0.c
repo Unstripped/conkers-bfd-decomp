@@ -18,7 +18,7 @@ typedef struct GameCollisionHeightActor {
 extern GameCollisionHeightActor actors[];
 extern u8 D_800CC3D4;
 extern s32 placedObjects;
-extern s32 D_800DBF94;
+extern s32 placedObjectActorMasks;
 
 void func_150AF200(s32 firstId, s32 secondId) {
     s32 delta;
@@ -26,13 +26,13 @@ void func_150AF200(s32 firstId, s32 secondId) {
     if (D_800CC3D4 == 0) {
         delta = (s32)((u32)placedObjectFindById((u8)firstId) - (u32)placedObjects);
         delta /= 160;
-        if (*(s32 *)((u32)D_800DBF94 + (u32)delta * 4U) & 1) {
+        if (*(s32 *)((u32)placedObjectActorMasks + (u32)delta * 4U) & 1) {
             func_1505D024(&actors, 0x3F, 0x6E00, -1);
             return;
         }
         delta = (s32)((u32)placedObjectFindById((u8)secondId) - (u32)placedObjects);
         delta /= 160;
-        if (*(s32 *)((u32)D_800DBF94 + (u32)delta * 4U) & 1) {
+        if (*(s32 *)((u32)placedObjectActorMasks + (u32)delta * 4U) & 1) {
             func_1505D024(&actors, 0x3F, 0xEE00, -1);
         }
     }

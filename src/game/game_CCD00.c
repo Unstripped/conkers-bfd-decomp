@@ -27,8 +27,8 @@ extern s32 previousLevel;
 extern s8 playerActorCount;
 extern s8 D_80087270[];
 extern u16 D_800D18A0;
-extern s8 D_800BE3DF;
-extern u8 D_800BE3E0;
+extern s8 savedGameLevel;
+extern u8 savedWarpEntry;
 extern s8 humanPlayerCount;
 extern s8 D_800E0BB1;
 extern u16 D_8008FDBC;
@@ -69,9 +69,9 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
     case 31:
         return previousLevel;
     case 32:
-        return D_800BE3DF;
+        return savedGameLevel;
     case 33:
-        return D_800BE3E0;
+        return savedWarpEntry;
     case 34:
         total = 0;
         for (i = 0; i < arg2[2]; i++) {

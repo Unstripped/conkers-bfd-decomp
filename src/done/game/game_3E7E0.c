@@ -6,9 +6,9 @@
  */
 
 void func_150E8854(void);
-extern s8 D_80041FD8;
+extern s8 soundFxMixOffset;
 
 void func_15011330(void) {
     func_150E8854();
-    D_80041FD8 = 0x10;
+    soundFxMixOffset = 0x10;
 }

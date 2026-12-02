@@ -258,20 +258,20 @@ void func_150636F0(void) {
         actor++;
     } while (index != 0x19);
 }
-extern s16 D_800CC2B2;
+extern s16 playerSteerTarget;
 
 s16 func_150639BC(struct127 *actor) {
-    D_800CC2B2 = (actor->unk7A - actor->playerData->unk12) - func_15063390(actor);
-    if (D_800CC2B2 >= 0x3E81) {
-        D_800CC2B2 = 0x3E80;
+    playerSteerTarget = (actor->unk7A - actor->playerData->unk12) - func_15063390(actor);
+    if (playerSteerTarget >= 0x3E81) {
+        playerSteerTarget = 0x3E80;
     }
-    if (D_800CC2B2 < -0x3E80) {
-        D_800CC2B2 = -0x3E80;
+    if (playerSteerTarget < -0x3E80) {
+        playerSteerTarget = -0x3E80;
     }
-    return D_800CC2B2;
+    return playerSteerTarget;
 }
 
-extern s16 D_800CC264;
+extern s16 actorFrameDeltaPercent;
 extern OSContPad *currentControllerPad;
 extern f32 D_800CC2B4;
 
@@ -281,26 +281,26 @@ s32 func_15063A38(struct127 *actor, s32 arg1, s32 arg2) {
     u16 highAngle;
 
     if (arg1 & arg2) {
-        D_800CC2B2 = currentControllerPad->stick_x * 0xC8;
+        playerSteerTarget = currentControllerPad->stick_x * 0xC8;
         if (actor->playerData->unk84 != 0) {
-            D_800CC2B2 = func_150639BC(actor);
+            playerSteerTarget = func_150639BC(actor);
         }
         D_800CC2B4 = 12.0f;
-        D_800CC2B2 = actor->playerData->unk12 + ((s32) (D_800CC2B2 * D_800CC264) / 2000);
-        turn = D_800CC2B2;
+        playerSteerTarget = actor->playerData->unk12 + ((s32) (playerSteerTarget * actorFrameDeltaPercent) / 2000);
+        turn = playerSteerTarget;
         if (turn < -0x2328) {
             lowAngle = (actor->unk7A - turn) - 0x2328;
             actor->unk7A = lowAngle;
             actor->movingAngle = lowAngle;
-            D_800CC2B2 = -0x2328;
-            turn = D_800CC2B2;
+            playerSteerTarget = -0x2328;
+            turn = playerSteerTarget;
         }
         if (turn >= 0x2329) {
             highAngle = (actor->unk7A - turn) + 0x2328;
             actor->unk7A = highAngle;
             actor->movingAngle = highAngle;
-            D_800CC2B2 = 0x2328;
-            turn = D_800CC2B2;
+            playerSteerTarget = 0x2328;
+            turn = playerSteerTarget;
         }
         actor->playerData->unk12 = turn;
         return 1;

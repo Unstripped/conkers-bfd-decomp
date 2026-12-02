@@ -59,17 +59,17 @@ extern u8 playerControllerChannel[4];
 extern s8 humanPlayerCount;
 extern u16 D_800BE700[4];
 extern u16 D_800BE708[4];
-extern u16 D_800BE710[4];
+extern u16 playerButtonsPressed[4];
 extern u16 D_800BE718[4];
 extern u16 D_800BE720[4];
 extern Game48FD0Pad *D_800BE730[4];
-extern u8 D_800BE740;
+extern u8 connectedControllerMask;
 extern Game48FD0Pad D_800BE748[4];
 extern Game48FD0Pad D_800BE918[4];
 extern u16 D_800BE930[4];
 extern s32 currentLevel;
 extern u8 menuState;
-extern u8 D_800E0B95;
+extern u8 previousMenuState;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1501BBB8 CURRENT (13530) */
 s32 func_1501BBB8(void) {
@@ -98,14 +98,14 @@ s32 func_1501BBB8(void) {
     func_10024C84(pads);
     saveRequestUpdate();
     D_80084064 = 1;
-    D_800BE740 = 0;
+    connectedControllerMask = 0;
     for (channel = 0; channel != 4; channel++) {
         if (pads[channel].error != 0) {
             pads[channel].button = 0;
             pads[channel].stickX = 0;
             pads[channel].stickY = 0;
         } else {
-            D_800BE740 |= 1 << channel;
+            connectedControllerMask |= 1 << channel;
         }
     }
     playerCount = 4;
@@ -156,7 +156,7 @@ s32 func_1501BBB8(void) {
         output++;
         history++;
     } while (output < D_800BE918 + 4);
-    if (menuState == 2 || D_800E0B95 == 2) {
+    if (menuState == 2 || previousMenuState == 2) {
         mode = 1;
         inputReplayStep();
     } else {
@@ -164,7 +164,7 @@ s32 func_1501BBB8(void) {
     }
     input = D_800BE748;
     history = D_800BE700;
-    edges = D_800BE710;
+    edges = playerButtonsPressed;
     do {
         buttons = input->button;
         *edges++ = ~*history & buttons;

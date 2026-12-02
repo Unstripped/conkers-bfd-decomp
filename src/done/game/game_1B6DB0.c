@@ -104,7 +104,7 @@ f32 randomUnitFloat(void);
 extern s32 maxPlayerIndex;
 extern f32 D_800A73A0;
 extern f32 D_800A73A4;
-extern u8 D_800BE630[];
+extern u8 viewPlayerIndex[];
 extern f32 frameDelta;
 extern s32 frameTicks;
 
@@ -129,7 +129,7 @@ void func_15189A00(Game1B6DB0Effect *arg0) {
             effect->field60 += 50;
             found = 0;
             for (i = 0; i <= maxPlayerIndex && found == 0; i++) {
-                player = D_800BE630[i];
+                player = viewPlayerIndex[i];
                 values = &cameras[player].x_position;
                 dx = values[0] - arg0->field18;
                 dy = values[1] - arg0->field1C;

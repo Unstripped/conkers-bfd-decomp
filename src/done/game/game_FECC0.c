@@ -30,7 +30,7 @@ void func_150A7790(void *, s32);
 void func_150A7A48(void *, void *, void *);
 void func_151102CC(void *, f32, f32, f32);
 extern GameFECC0Index renderPlayerIndex;
-extern u8 D_80089470[];
+extern u8 identityMtx[];
 extern u8 drawBufferIndex;
 extern s32 currentLevel;
 extern void *D_800DBE80;
@@ -71,7 +71,7 @@ GameFECC0Command *func_150D1810(GameFECC0Command *arg0, s32 arg1, s32 arg2, s32 
     func_150A7790(sp80, (s32) (D_800DBEB0 + (((renderPlayerIndex.word * 2) + drawBufferIndex) << 6)));
     scroll = (s32) (arg4 * 81.0f);
     { GameFECC0Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32) (D_800DBEB0 + (((renderPlayerIndex.word * 2) + drawBufferIndex) << 6)); }
-    { GameFECC0Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32) D_80089470; }
+    { GameFECC0Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32) identityMtx; }
     { GameFECC0Command *command = arg0++; command->w0 = 0xDB0E0000; command->w1 = renderViews[renderPlayerIndex.word].normalization; }
     vertices = D_800DBE88[renderPlayerIndex.word][drawBufferIndex];
     vertices[1].texcoord[1] = ((sp7C + 0x100) << 5) + scroll;

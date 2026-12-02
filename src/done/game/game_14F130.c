@@ -68,7 +68,7 @@ void func_15123A54(void *);
 void func_1512A390(void *);
 extern f32 D_800A3440, D_800A3444, D_800A3448;
 extern f32 D_800A344C, D_800A3450, D_800A3454;
-extern u8 multiplayerActive, D_800BEA0C;
+extern u8 multiplayerActive, slowMotionDivisor;
 
 void func_15121C80(Game14F130Camera *arg0, f32 arg1) {
     f32 angle;
@@ -133,7 +133,7 @@ void func_15121C80(Game14F130Camera *arg0, f32 arg1) {
                     limit = D_800A3450;
                 }
             }
-            if (D_800BEA0C == 0) {
+            if (slowMotionDivisor == 0) {
                 springApproachAngle(&arg0->yaw, angle, &arg0->yawVelocity, speed, limit, arg0->delta);
             }
         }

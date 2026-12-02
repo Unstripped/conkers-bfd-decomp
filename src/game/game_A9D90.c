@@ -100,25 +100,25 @@ void func_1507E1D0(struct127 *, f32 *, f32 *, f32 *);
 extern s8 D_80087260;
 extern s8 D_8008726C;
 extern s8 D_8008FD94;
-extern s8 D_8008FDA8;
+extern s8 activeSaveSlot;
 extern u16 D_8008FDBC;
 extern u8 D_80086B80[];
-extern s8 D_800BE3DF;
-extern u8 D_800BE3E0;
+extern s8 savedGameLevel;
+extern u8 savedWarpEntry;
 extern s8 D_800BE618;
-extern u16 D_800BE710[];
+extern u16 playerButtonsPressed[];
 extern s16 D_800BE9F2;
 extern u8 D_800C35EA;
-extern s8 D_800C3670;
+extern s8 cutsceneViewedOverride;
 extern s8 D_800C3671;
 extern u16 D_800D18A0;
-extern u16 D_800D18A2;
-extern u8 D_800D18A4[];
+extern u16 viewWipeClosingMask;
+extern u8 viewWipeSize[];
 extern u8 D_800D18A8;
 extern u8 D_800D18A9;
-extern s8 D_800D2E43;
+extern s8 autosavePending;
 extern s16 D_800E0AD0[];
-extern s8 D_800E0C20;
+extern s8 matchOver;
 extern u8 D_D0F;
 extern struct127 actors[];
 extern u8 *actorDescriptors;
@@ -159,7 +159,7 @@ void func_1507C8FC(void) {
                 continue;
             }
             if (i <= maxPlayerIndex) {
-                if (multiplayerActive != 0 && (D_800D18A2 & (1 << i))) {
+                if (multiplayerActive != 0 && (viewWipeClosingMask & (1 << i))) {
                     player->playerData->deathState = 2;
                     player->playerData->unk124 = 60;
                 }
@@ -189,7 +189,7 @@ void func_1507C8FC(void) {
                     }
                 }
                 PLAYER_RECORD(player)->elapsed += frameTicks;
-                if ((D_800BE710[i] & 0x8000) || (multiplayerActive != 0 && player->playerData->unk84 == 0) ||
+                if ((playerButtonsPressed[i] & 0x8000) || (multiplayerActive != 0 && player->playerData->unk84 == 0) ||
                     func_150859AC((s16)i, 3) < 2 || (player->playerData->unk84 == 1 && PLAYER_RECORD(player)->elapsed >= 181)) {
                     player->playerData->unk122 = 1;
                 }
@@ -494,7 +494,7 @@ void func_1507D4F8(s32 playerIndex) {
         actor = (struct127 *)((s32)actors + playerIndex * 0x32C); // FAKE: integer-address actor pointer; &actors[playerIndex] lets uopt drop the playerData reload after the D_8008FD94 store
         actor->unkB2 = 0;
         if (multiplayerActive != 0) {
-            if (D_800E0C20 == 0) {
+            if (matchOver == 0) {
                 func_1507D1D8(actor);
                 return;
             }
@@ -502,15 +502,15 @@ void func_1507D4F8(s32 playerIndex) {
             return;
         }
         D_800D18A8 = 1;
-        if (!(gameFlags[0x19] & 4) && D_8008FDA8 >= 0) {
+        if (!(gameFlags[0x19] & 4) && activeSaveSlot >= 0) {
             func_1501C730(1, 0x22, 0, 0, 0);
             return;
         }
-        func_1501C730(2, D_800BE3DF, D_800BE3E0, 0, 0);
+        func_1501C730(2, savedGameLevel, savedWarpEntry, 0, 0);
         return;
     }
     if (multiplayerActive == 0) {
-        D_800D2E43 = 1;
+        autosavePending = 1;
         saveGameOnLevelChange();
         D_800D18A8 = 1;
         func_15085710(index.halves[1], 5, D_8008726C);
@@ -666,22 +666,22 @@ Gfx *func_1507DB6C(Gfx *arg0, s32 playerIndex) {
     gDPSetTile(arg0++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
     gDPSetTileSize(arg0++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
     gDPSetOtherMode(arg0++, 0x002C3F, 0x0F0A4004);
-    if (D_800D18A2 & (1 << playerIndex)) {
-        if (D_800D18A4[playerIndex] >= 4) {
-            D_800D18A4[playerIndex] -= 4;
+    if (viewWipeClosingMask & (1 << playerIndex)) {
+        if (viewWipeSize[playerIndex] >= 4) {
+            viewWipeSize[playerIndex] -= 4;
         } else {
-            D_800D18A2 &= ~(1 << playerIndex);
+            viewWipeClosingMask &= ~(1 << playerIndex);
             func_15181DC8(playerIndex);
             screenFadeStart(0, 0, 0, 120, 0, playerIndex);
             return arg0;
         }
     } else {
-        D_800D18A4[playerIndex] += 4;
-        if (D_800D18A4[playerIndex] > 60) {
-            D_800D18A4[playerIndex] = 60;
+        viewWipeSize[playerIndex] += 4;
+        if (viewWipeSize[playerIndex] > 60) {
+            viewWipeSize[playerIndex] = 60;
         }
     }
-    size = D_800D18A4[playerIndex] + 4;
+    size = viewWipeSize[playerIndex] + 4;
     view = (GameRenderView *)((u8 *)renderViews + playerIndex * 0x180); // FAKE: byte-offset view pointer; &renderViews[arg1] swaps the t7/t8 registers
     left = right = (s32)(view->right + view->left) * 2; // FAKE: operand order (right + left) sets the lwc1 load order
     top = bottom = (s32)(view->bottom + view->top) * 2; // FAKE: operand order (bottom + top) sets the lwc1 load order
@@ -771,7 +771,7 @@ play:
             currentLevel = 0x25;
             D_800C3671 = 1;
             func_1501D348(0x25, sp3C, 0, 0, 0);
-            D_800C3670 = 1;
+            cutsceneViewedOverride = 1;
             currentLevel = savedLevel;
         }
     }
@@ -792,8 +792,8 @@ s32 func_1507E114(s32 unused) {
     if ((nextLevel == 0x22) || (nextLevel == 0x18)) {
         return 0;
     }
-    nextLevel = D_800BE3DF;
-    func_15084D70(0, D_800BE3E0, 1, &sp54, &sp48, &sp43, &sp42, &sp44, &sp3C, 1, &sp5C);
+    nextLevel = savedGameLevel;
+    func_15084D70(0, savedWarpEntry, 1, &sp54, &sp48, &sp43, &sp42, &sp44, &sp3C, 1, &sp5C);
     return sp5C + 1;
 }
 

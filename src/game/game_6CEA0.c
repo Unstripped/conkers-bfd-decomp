@@ -11,7 +11,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern s8 **D_800BE728;
+extern s8 **playerPadTable;
 
 void func_1503F9F0(s16 arg0, s16 *arg1, s16 *arg2) {
     static s16 D_80084484 = 5;
@@ -21,7 +21,7 @@ void func_1503F9F0(s16 arg0, s16 *arg1, s16 *arg2) {
     s8 first;
     s8 second;
 
-    entry = D_800BE728[arg0];
+    entry = playerPadTable[arg0];
     if (--D_80084484 != 0) {
         *arg1 = 0;
         *arg2 = 0;

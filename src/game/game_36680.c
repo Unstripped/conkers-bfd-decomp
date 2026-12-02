@@ -16,7 +16,7 @@ void lightSetDefaultColor(s32, s32, s32, u8);
 
 extern u8 fallbackColorA[3];
 extern u8 fallbackColorB[3];
-extern u8 D_800DCD30[4][3];
+extern u8 viewTintLightDirection[4][3];
 extern u8 fallbackAmountA;
 extern u8 fallbackAmountB;
 extern u8 D_800DCD40[0x38];
@@ -39,9 +39,9 @@ void func_150091D0(void) {
     fallbackColorB[1] = 0xFF;
     fallbackColorB[2] = 0xFF;
     for (i = 0; i < 4; i++) {
-        D_800DCD30[i][0] = 0x7F;
-        D_800DCD30[i][1] = 0;
-        D_800DCD30[i][2] = 0;
+        viewTintLightDirection[i][0] = 0x7F;
+        viewTintLightDirection[i][1] = 0;
+        viewTintLightDirection[i][2] = 0;
     }
     fallbackAmountA = 0;
     fallbackAmountB = 0;
@@ -421,12 +421,12 @@ void *func_15164208(s32, u8, u8, s32);
 typedef struct Game36680TwoBytes {
     u16 half;
 } Game36680TwoBytes;
-extern Game36680TwoBytes D_80095B74;
+extern Game36680TwoBytes lightFlashSelectors;
 
 void func_1500A2F4(s32 light, s32 effectId) {
     Game36680TwoBytes indices;
 
-    indices = D_80095B74;
+    indices = lightFlashSelectors;
     func_15164208(light, *((u8 *)&indices + effectId - 0x38), 0xFF, 1);
 }
 void func_1500A33C(s32 light, u8 effectId) {
@@ -482,14 +482,14 @@ typedef struct Game36680LightAttachment {
 } Game36680LightAttachment;
 
 s32 func_150B060C(u8, void *);
-extern Game36680SixIndices D_80082BEC;
+extern Game36680SixIndices lightTiltedObjectIdsByLevel;
 extern s32 currentLevel;
 
 void func_1500A6D8(s32 light, s32 effectId) {
     Game36680LightDescriptor descriptor;
     Game36680LightAttachment attachment;
     s32 row;
-    Game36680SixIndices indices = D_80082BEC;
+    Game36680SixIndices indices = lightTiltedObjectIdsByLevel;
     void *result;
 
     row = (currentLevel == 6) ? 1 : 0;
@@ -514,13 +514,13 @@ typedef struct Game36680AttachmentObject {
     s16 z;
 } Game36680AttachmentObject;
 
-extern Game36680SixIndices D_80082BF4;
+extern Game36680SixIndices lightTiltedObjectIds;
 
 void func_1500A7E8(s32 light, s32 effectId) {
     Game36680LightDescriptor descriptor;
     Game36680LightAttachment attachment;
     s32 unused;
-    Game36680SixIndices indices = D_80082BF4;
+    Game36680SixIndices indices = lightTiltedObjectIds;
     void *result;
 
     attachment.object = (s32)placedObjectFindById(indices.bytes[effectId - 0x50]);
@@ -615,13 +615,13 @@ void func_1500AB5C(s32 kind) {
 
 void func_100226F0(void *, s32);
 void func_1502B8E0(void *, s32, s32, s32, s32, s32);
-extern u8 D_800BE4A0[0x3C];
+extern u8 recordSlotResources[0x3C];
 extern u8 D_800DD478[0x618];
 extern u8 D_800DDA90[0xF0];
 
 void func_1500ABA0(s32 arg0) {
-    func_100226F0(D_800BE4A0, sizeof(D_800BE4A0));
-    func_1502B8E0(D_800BE4A0, sizeof(D_800BE4A0), 3, 0xC, arg0, 0xA);
+    func_100226F0(recordSlotResources, sizeof(recordSlotResources));
+    func_1502B8E0(recordSlotResources, sizeof(recordSlotResources), 3, 0xC, arg0, 0xA);
     func_100226F0(D_800DDA90, sizeof(D_800DDA90));
     func_100226F0(D_800DD478, sizeof(D_800DD478));
 }
@@ -651,8 +651,8 @@ typedef struct Game36680ResourceInfo {
 /* The second argument counts variadic resource-path components. */
 void *func_1502B020(s32 *, s32, ...);
 extern Game36680ResourceInfo recordResourceInfo[];
-extern u16 D_800BE478[];
-extern s16 D_800DDB80[][2];
+extern u16 slotRecordCount[];
+extern s16 slotTexCoordMax[][2];
 
 void func_1500AC14(void) {
     s32 i;
@@ -665,8 +665,8 @@ void func_1500AC14(void) {
         ((Game36680ResourceState *)D_800DDA90)[i].cursor = 0;
         ((Game36680ResourceState *)D_800DDA90)[i].size = 0;
         ((Game36680ResourceState *)D_800DDA90)[i].active = 0;
-        id = ((Game36680ResourceChoice *)D_800BE4A0)[i].id;
-        if (id != 0xFF && (D_800BE478[i] != 0 || ((Game36680ResourceChoice *)D_800BE4A0)[i].id == 0x3B)) {
+        id = ((Game36680ResourceChoice *)recordSlotResources)[i].id;
+        if (id != 0xFF && (slotRecordCount[i] != 0 || ((Game36680ResourceChoice *)recordSlotResources)[i].id == 0x3B)) {
             ((Game36680ResourceState *)D_800DDA90)[i].data = func_1502B020(&size, 2, 0, id);
             ((Game36680ResourceState *)D_800DDA90)[i].size = (size + 15) & ~15;
             length = recordResourceInfo[id].length;
@@ -674,22 +674,22 @@ void func_1500AC14(void) {
                 length = 0;
                 ((Game36680ResourceState *)D_800DDA90)[i].data = NULL;
             }
-            D_800DDB80[i][0] = (recordResourceInfo[id].width << 5) - 1;
-            D_800DDB80[i][1] = ((length / recordResourceInfo[id].width) << 6) / 5 - 1;
+            slotTexCoordMax[i][0] = (recordResourceInfo[id].width << 5) - 1;
+            slotTexCoordMax[i][1] = ((length / recordResourceInfo[id].width) << 6) / 5 - 1;
         }
     }
 }
 extern u8 D_80095CC4[];
-extern s16 D_800BE438[][2];
-extern u8 D_800DDBC0[];
+extern s16 slotSpriteSize[][2];
+extern u8 slotResourceId[];
 extern u8 slotFrameCount[];
 extern u8 D_800DDBE0[];
 extern u8 D_800DDBF0[];
 extern u8 D_800DDC20[][2];
-extern u8 D_800DDC80[];
-extern s32 D_800DDC00;
-extern s32 D_800DDC04;
-extern s32 D_800DDC08;
+extern u8 slotCreationChoiceSet[];
+extern s32 slotAlternateFrameMask;
+extern s32 slotPingPongMask;
+extern s32 slotRandomReverseMask;
 
 void func_1500AD84(s32 slot, s32 resourceId, s32 flagsIn) {
     Game36680ResourceInfo *info;
@@ -712,25 +712,25 @@ void func_1500AD84(s32 slot, s32 resourceId, s32 flagsIn) {
         } else {
             D_800DDBF0[slot] = 1;
         }
-        cursor = (u8 *)D_800BE438[slot];
+        cursor = (u8 *)slotSpriteSize[slot];
         ((s16 *)cursor)[0] = info->x;
         ((s16 *)cursor)[1] = info->y;
-        D_800DDBC0[slot] = resourceId;
-        D_800DDC80[slot] = flagsIn & 0xFF7F;
+        slotResourceId[slot] = resourceId;
+        slotCreationChoiceSet[slot] = flagsIn & 0xFF7F;
         if (flagsIn & 0x80) {
-            D_800DDC00 |= 1 << slot;
+            slotAlternateFrameMask |= 1 << slot;
         }
         if (flags & 1) {
-            D_800DDC04 |= 1 << slot;
+            slotPingPongMask |= 1 << slot;
         }
         if (flags & 8) {
-            D_800DDC08 |= 1 << slot;
+            slotRandomReverseMask |= 1 << slot;
         }
     } else {
         slotFrameCount[slot] = 0;
     }
     resourceId = D_80095CC4[slot]; // FAKE: parameter reused for the default frame so it stays in a1 (lui a1 at the table load)
-    D_800BE478[slot] = 0;
+    slotRecordCount[slot] = 0;
     cursor = D_800DDC20[slot];
     cursor[0] = resourceId;
     cursor[1] = resourceId;
@@ -755,7 +755,7 @@ u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
     recordTable[recordIndex].y = posY;
     recordTable[recordIndex].z = posZ;
     if (slotFrameCount[slot] >= 2) {
-        if ((1 << slot) & D_800DDC00) {
+        if ((1 << slot) & slotAlternateFrameMask) {
             recordTable[recordIndex].frame = (slot << 2) + (arg8 & 1);
         } else {
             recordTable[recordIndex].frame = (recordIndex & 3) + (slot << 2);
@@ -765,17 +765,17 @@ u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
     }
     recordTable[recordIndex].type = (typeBits << 5) | slot;
     recordTable[recordIndex].alpha = alpha;
-    recordTable[recordIndex].resource = D_800DDBC0[slot];
+    recordTable[recordIndex].resource = slotResourceId[slot];
     if (jitter != 0) {
         scale = func_151EF610() % jitter + jitter - jitter + 0x100; // FAKE: no-op + arg6 - arg6 renumbers the sum so uopt keeps the target's operand order and registers (natural form 143, no variants.py recipe below 149)
-        recordTable[recordIndex].scaleX = (D_800BE438[slot][0] * scale) >> 10;
-        if (recordResourceInfo[D_800DDBC0[slot]].flags & 4) {
+        recordTable[recordIndex].scaleX = (slotSpriteSize[slot][0] * scale) >> 10;
+        if (recordResourceInfo[slotResourceId[slot]].flags & 4) {
             scale = scale + (func_151EF610() % jitter) * 4;
         }
-        recordTable[recordIndex].scaleY = (D_800BE438[slot][1] * scale) >> 10;
+        recordTable[recordIndex].scaleY = (slotSpriteSize[slot][1] * scale) >> 10;
     } else {
-        recordTable[recordIndex].scaleX = D_800BE438[slot][0] >> 2;
-        recordTable[recordIndex].scaleY = D_800BE438[slot][1] >> 2;
+        recordTable[recordIndex].scaleX = slotSpriteSize[slot][0] >> 2;
+        recordTable[recordIndex].scaleY = slotSpriteSize[slot][1] >> 2;
     }
     return recordIndex + 1;
 }
@@ -813,9 +813,9 @@ typedef struct {
 } Game36680Triangle;
 
 void func_15049350(Game36680Triangle);
-extern u8 D_80082D80[];
-extern u16 D_800BE430;
-extern f32 D_800CC210, D_800CC214, D_800CC218, D_800CC21C;
+extern u8 recordPlacementPatterns[];
+extern u16 slotAlternateFrameParity;
+extern f32 trianglePlaneNormalX, trianglePlaneNormalY, trianglePlaneNormalZ, trianglePlaneOffset;
 
 u32 func_1500B3B0(s16 patternIndex, s32 alphaWord, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     f32 centerX;
@@ -839,18 +839,18 @@ u32 func_1500B3B0(s16 patternIndex, s32 alphaWord, s32 slot, s32 typeBits, u32 r
         centerZ += triangle.points[index].z / 3.0f;
     }
     func_15049350(triangle);
-    for (index = 1; index <= ((f32 **)D_80082D80)[patternIndex][0] * 2;) {
-        x = ((f32 **)D_80082D80)[patternIndex][index++] + centerX;
-        z = ((f32 **)D_80082D80)[patternIndex][index++] + centerZ;
-        if (D_800CC214 != 0.0f) {
-            y = (D_800CC21C - D_800CC210 * x - D_800CC218 * z) / D_800CC214;
+    for (index = 1; index <= ((f32 **)recordPlacementPatterns)[patternIndex][0] * 2;) {
+        x = ((f32 **)recordPlacementPatterns)[patternIndex][index++] + centerX;
+        z = ((f32 **)recordPlacementPatterns)[patternIndex][index++] + centerZ;
+        if (trianglePlaneNormalY != 0.0f) {
+            y = (trianglePlaneOffset - trianglePlaneNormalX * x - trianglePlaneNormalZ * z) / trianglePlaneNormalY;
         } else {
             y = centerY;
         }
         recordIndex = func_1500AF08(recordIndex, slot, typeBits, (s16)(s32)x, (s32)y, (s32)z,
-                            0x80, ((u8 *)&alphaWord)[3], (s32)D_800BE430 >> slot);
+                            0x80, ((u8 *)&alphaWord)[3], (s32)slotAlternateFrameParity >> slot);
     }
-    D_800BE430 ^= 1 << slot;
+    slotAlternateFrameParity ^= 1 << slot;
     return recordIndex;
 }
 
@@ -951,17 +951,14 @@ void func_1500BE40(s32 unused) {
 }
 /* Call context: func_1500BE40: unique active project prototype */
 extern s8 billboardQueueCount;
-extern s32 D_800DDC00;
-extern s32 D_800DDC04;
-extern s32 D_800DDC08;
 extern s8 billboardAnimationTimer;
-extern s32 D_800DDD20;
+extern s32 recordCount;
 
 void func_1500BE68(void) {
     billboardAnimationTimer = 0;
     billboardQueueCount = 0;
-    D_800DDC04 = D_800DDC00 = D_800DDC08 = 0;
-    D_800DDD20 = 0;
+    slotPingPongMask = slotAlternateFrameMask = slotRandomReverseMask = 0;
+    recordCount = 0;
     func_1500BE40(0);
 }
 typedef struct {
@@ -977,15 +974,15 @@ typedef struct {
 void func_1500AD84(s32, s32, s32);
 void collisionSelectSet(s32);
 void recordTableSort(s32, s32);
-extern u8 D_80038080;
+extern u8 extendedMemoryActive;
 extern s32 recordSortAxis;
 extern Game36680Creator recordCreators[];
 extern Game36680CreationChoice recordCreationChoices[][8];
 extern s16 **collisionTriangles;
 extern s32 lastSlotTriangleCount;
 extern u32 *triangleAttributes;
-extern u8 D_800DDC10[];
-extern s16 D_800DDC90[];
+extern u8 slotPhaseReverseBits[];
+extern s16 recordFramePhases[];
 
 void func_1500BEC0(void) {
     s32 i;
@@ -997,9 +994,9 @@ void func_1500BEC0(void) {
     u8 *frames;
 
     func_1500BE68();
-    if (levelSettings->count != 0 && (currentLevel != 6 || D_80038080 != 0) && currentLevel != 0x1D) {
+    if (levelSettings->count != 0 && (currentLevel != 6 || extendedMemoryActive != 0) && currentLevel != 0x1D) {
         i = 0;
-        choice = (Game36680ResourceChoice *)D_800BE4A0;
+        choice = (Game36680ResourceChoice *)recordSlotResources;
         for (; i < 15; i++) {
             func_1500AD84(i, choice->id, choice->flags);
             choice++;
@@ -1012,19 +1009,19 @@ void func_1500BEC0(void) {
                 if (packed & 0xF0000) {
                     resource = ((packed >> 16) & 15) - 1;
                     variant = (packed >> 20) & 7;
-                    D_800DDD20 = recordCreators[recordCreationChoices[D_800DDC80[resource]][variant].creator].create(
-                        recordCreationChoices[D_800DDC80[resource]][variant].count, (u8)variant, resource, ((packed >> 5) & 3) ^ 3,
-                        D_800DDD20, (s16 **)(i * 12 + (u8 *)collisionTriangles));
-                    D_800BE478[resource]++;
+                    recordCount = recordCreators[recordCreationChoices[slotCreationChoiceSet[resource]][variant].creator].create(
+                        recordCreationChoices[slotCreationChoiceSet[resource]][variant].count, (u8)variant, resource, ((packed >> 5) & 3) ^ 3,
+                        recordCount, (s16 **)(i * 12 + (u8 *)collisionTriangles));
+                    slotRecordCount[resource]++;
                 }
             }
         }
-        for (i = 0; i < D_800DDD20; i++) {
+        for (i = 0; i < recordCount; i++) {
             recordTable[i].padB = 0;
         }
         recordSortAxis = 0;
-        recordTableSort(0, D_800DDD20 - 1);
-        for (i = 0, phase = D_800DDC90; i != 60; i++, phase++) {
+        recordTableSort(0, recordCount - 1);
+        for (i = 0, phase = recordFramePhases; i != 60; i++, phase++) {
             resource = i >> 2;
             frames = &slotFrameCount[resource];
             if (*frames != 0) {
@@ -1032,7 +1029,7 @@ void func_1500BEC0(void) {
             } else {
                 *phase = 0;
             }
-            D_800DDC10[resource] = func_151EF610();
+            slotPhaseReverseBits[resource] = func_151EF610();
         }
     }
 }

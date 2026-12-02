@@ -61,7 +61,7 @@ extern u8 D_8002AAE4;
 extern Game33660ControllerStatus controllerStatus[4];
 extern s16 D_800BE720[4];
 extern s32 D_800BE72C;
-extern u8 D_800BE740;
+extern u8 connectedControllerMask;
 extern Game33660Pak rumblePaks[4];
 extern u8 rumbleRequested[4];
 extern u8 rumbleRequestedPrevious[4];
@@ -92,7 +92,7 @@ void func_15006234(void) {
         D_800BE720[channel] = 0;
         if (present & (1 << channel)) {
             if (!(controllerStatus[channel].error & 8)) {
-                D_800BE740 |= 1 << channel;
+                connectedControllerMask |= 1 << channel;
                 D_800BE72C++;
                 if ((controllerStatus[channel].type & 4) && (controllerStatus[channel].status & 1)) {
                     result = func_10027660(siMesgQueue, &rumblePaks[channel], channel);

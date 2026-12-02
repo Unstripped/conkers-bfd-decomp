@@ -60,9 +60,9 @@ typedef struct GameA9260Character {
 f32 actorRunEventTimeline(void *, f32, u8);
 extern f32 frameDelta;
 extern s32 frameTicks;
-extern u8 D_800BEA0C;
+extern u8 slowMotionDivisor;
 extern u8 D_800C35EA[];
-extern u8 D_800C365E[];
+extern u8 cutsceneActorEventsRun[];
 extern s8 currentActorIndex;
 extern GameA9260Character *currentActor;
 extern GameA9260Character actors[];
@@ -91,7 +91,7 @@ void func_1507BDB0(GameA9260Anim *anim, f32 delta, GameA9260Character *actor, s3
             delta = frameDelta;
         }
     }
-    if (D_800BEA0C != 0) {
+    if (slowMotionDivisor != 0) {
         delta = 0.0f;
     }
     limit = anim->end;
@@ -111,7 +111,7 @@ void func_1507BDB0(GameA9260Anim *anim, f32 delta, GameA9260Character *actor, s3
         currentActor = actor;
     }
     changed = 0;
-    if (actor != NULL && (D_800C35EA[arg3] != 1 || D_800C365E[arg3] != 0)) {
+    if (actor != NULL && (D_800C35EA[arg3] != 1 || cutsceneActorEventsRun[arg3] != 0)) {
         result = actorRunEventTimeline(currentActor, time, 0);
         if (result != 0.0f) {
             time = result;
@@ -193,8 +193,8 @@ void func_1507BDB0(GameA9260Anim *anim, f32 delta, GameA9260Character *actor, s3
     }
 }
 s32 cutsceneActorHasTrack(void *);
-extern u8 D_800C3638;
-extern u8 D_800C3654;
+extern u8 cutsceneTrackedActorsOnly;
+extern u8 cutsceneRunsNormalActorUpdate;
 
 void func_1507C22C(s32 arg0) {
     s32 i;
@@ -206,7 +206,7 @@ void func_1507C22C(s32 arg0) {
         if (actor->interactionState == 0) continue;
         if (actor->unk25C & 0x200) continue;
         if ((arg0 != 0) && (actor->unk5 != 4)) continue;
-        if ((D_800C3638 != 0) && (D_800C3654 == 0) && (cutsceneActorHasTrack(actor) == 0)) continue;
+        if ((cutsceneTrackedActorsOnly != 0) && (cutsceneRunsNormalActorUpdate == 0) && (cutsceneActorHasTrack(actor) == 0)) continue;
         anim = actor->anim;
         if ((anim != NULL) && (actor->unk2FA != 0)) {
             func_1507BDB0(anim, actor->unk48, actor, arg0);

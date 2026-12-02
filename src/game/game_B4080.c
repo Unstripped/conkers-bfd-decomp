@@ -197,7 +197,7 @@ s32 func_150888A8(u8, u8, s8);
 void func_15088824(void *);
 s32 func_10003C40(s32, s32, s32, s32);
 extern s32 pathProgressEntries, progressSlotMask;
-extern s8 D_800D23A8, progressBoundCount, progressExtraCount, D_800D239A, humanPlayerCount;
+extern s8 D_800D23A8, progressBoundCount, progressExtraCount, nextFinishPlace, humanPlayerCount;
 
 /* One 0x84-byte entry of pathProgressEntries: a racer's position along the path nodes. */
 typedef struct GameB4080ProgressEntry {
@@ -298,13 +298,13 @@ void func_150870D0(s32 startNodeId, s32 arg1, s32 extraCount) {
             index++;
         } while (index != arg1);
     }
-    D_800D239A = 1;
+    nextFinishPlace = 1;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_15087350.s")
 void func_150891E8(void *, void *);
 void func_150896EC(void *, void *, s32);
-extern s8 D_800D23A9;
+extern s8 pathProgressUpdated;
 extern u8 actors;
 
 void func_15087CC0(void) {
@@ -313,7 +313,7 @@ void func_15087CC0(void) {
     GameB4080ProgressEntry *entry;
     u8 *actor;
 
-    D_800D23A9 = 0;
+    pathProgressUpdated = 0;
     if (pathProgressEntries != 0) {
         for (i = 0, offset = 0; i < progressBoundCount; i++, offset += 0x84) {
             entry = (GameB4080ProgressEntry *)(offset + pathProgressEntries);
@@ -460,8 +460,8 @@ s32 func_150880F8(s32 index, s32 scriptId) {
         *(s8 *)(entry + 0x30) = 2;
         *(u8 *)(actor + 0x125) = 0xFF;
     }
-    *(s8 *)(entry + 0x2A) = D_800D239A;
-    D_800D239A++;
+    *(s8 *)(entry + 0x2A) = nextFinishPlace;
+    nextFinishPlace++;
     return result;
 }
 
@@ -817,9 +817,9 @@ s32 func_150888A8(volatile s32 arg0, volatile u8 arg1, s8 arg2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_150888A8.s")
 
 extern u8 multiplayerActive;
-extern s8 D_800D2390, D_800E0BE7;
-extern s16 D_800E0C10[];
-extern s32 D_800E0C18[];
+extern s8 pathNodeLaunchKind, D_800E0BE7;
+extern s16 bestLapTimes[];
+extern s32 raceTotalTimes[];
 
 s32 advanceProgressEntry(void *rawEntry, f32 advance) {
     GameB4080ProgressEntry *entry = rawEntry;
@@ -856,24 +856,24 @@ s32 advanceProgressEntry(void *rawEntry, f32 advance) {
         if (D_800D23A8 == 0) {
             kind = ((u8 (*)[0x10])pathNodes)[entry->node][0xF];
             if (kind == 5) {
-                D_800D2390 = 1;
+                pathNodeLaunchKind = 1;
                 kind = ((u8 (*)[0x10])pathNodes)[entry->node][0xF];
             }
             if (kind == 6) {
-                D_800D2390 = 2;
+                pathNodeLaunchKind = 2;
             }
         } else {
             alternateKind = ((u8 (*)[0x10])pathNodes)[entry->node][0xF];
             if (alternateKind == 7) {
-                D_800D2390 = 1;
+                pathNodeLaunchKind = 1;
                 alternateKind = ((u8 (*)[0x10])pathNodes)[entry->node][0xF];
             }
             if (alternateKind == 8) {
-                D_800D2390 = 2;
+                pathNodeLaunchKind = 2;
                 alternateKind = ((u8 (*)[0x10])pathNodes)[entry->node][0xF];
             }
             if (alternateKind == 9) {
-                D_800D2390 = 3;
+                pathNodeLaunchKind = 3;
             }
         }
     }
@@ -893,7 +893,7 @@ s32 advanceProgressEntry(void *rawEntry, f32 advance) {
                 if (elapsed > 0) {
                     currentLap = entry->bestLap;
                     if (laps >= currentLap) {
-                        best = &D_800E0C10[actor];
+                        best = &bestLapTimes[actor];
                         duration = elapsed - entry->previousTime;
                         if (duration >= 0x7D01) {
                             duration = 0x7D00;
@@ -910,7 +910,7 @@ s32 advanceProgressEntry(void *rawEntry, f32 advance) {
                         if (total >= 0x57E41) {
                             total = 0x57E40;
                         }
-                        D_800E0C18[actor] = total;
+                        raceTotalTimes[actor] = total;
                     }
                 }
             }

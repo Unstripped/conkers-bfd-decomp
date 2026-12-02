@@ -317,7 +317,7 @@ extern s32 D_80085CD0;
 extern f32 uiScaleX;
 extern f32 uiScaleY;
 extern f32 D_80098C64;
-extern s32 D_800BE9AC;
+extern s32 elapsedFrameTicks;
 extern Game70200TextureInfo D_80090060;
 
 #define GAME70200_COMMAND(p, first, second) do { \
@@ -417,7 +417,7 @@ s32 func_15043384(Game70200Command *dl) {
                         D_80090060.flatAssetIndex = effect[-1].flatAssetIndex;
                         dl = func_151ED430(dl, &D_80090060, text->x, text->yOrVerticalOffset,
                                           effect[-1].tileColumns, effect[-1].tileRows, scale, 0);
-                        pulse = (D_800BE9AC * 2) & 0x7F;
+                        pulse = (elapsedFrameTicks * 2) & 0x7F;
                         if (pulse >= 0x40) {
                             pulse = 0x7F - pulse;
                         }

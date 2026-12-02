@@ -60,7 +60,7 @@ void *collisionLeafAt(s32, s32);
 typedef struct Game3F670Matrix {
     f32 m[4][4];
 } Game3F670Matrix;
-extern Game3F670Matrix D_80089470;
+extern Game3F670Matrix identityMtx;
 extern f32 D_80096550[];
 
 void func_150121C0(s32 arg0) {
@@ -114,7 +114,7 @@ void func_150121C0(s32 arg0) {
     if (temp_v0 != 0) {
         func_10022EC0((u8 *)temp_v0 + 0x170, &sp34, 4U);
         for (var_s0 = 0; var_s0 < 2; var_s0++, var_s0 = (u8)var_s0) {
-            func_10022EC0((u8 *)temp_v0 + (var_s0 << 6) + 0x90, &D_80089470, 0x40U);
+            func_10022EC0((u8 *)temp_v0 + (var_s0 << 6) + 0x90, &identityMtx, 0x40U);
         }
     }
 }

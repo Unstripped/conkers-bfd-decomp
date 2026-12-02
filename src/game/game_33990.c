@@ -21,8 +21,8 @@ u8 saveBuffer[0x80];
 u8 D_800BE3D8[4];
 s16 D_800BE3DC;
 s8 D_800BE3DE;
-s8 D_800BE3DF;
-u8 D_800BE3E0;
+s8 savedGameLevel;
+u8 savedWarpEntry;
 u32 D_800BE3E4;
 s32 D_800BE3E8;
 s8 saveRequestArg;
@@ -30,7 +30,7 @@ u8 *D_800BE3F0;
 u8 saveSlots[0x30];
 
 extern void func_15017790(void);
-extern u64 D_800C3A60[];
+extern u64 cutsceneViewedBits[];
 extern s32 D_800C3A64;
 extern s32 D_800C3A68[];
 extern s8 D_800D2E45;
@@ -41,9 +41,9 @@ void gameDataClear(void) {
     func_15017790();
     index = 0;
     do {
-        D_800C3A60[index++] = 0;
+        cutsceneViewedBits[index++] = 0;
     } while (index < 69);
-    D_800BE3DF = 0x18;
+    savedGameLevel = 0x18;
     D_800BE3E8 = 0;
     D_800D2E45 = 1;
 }
@@ -118,8 +118,8 @@ void saveGameWrite(s32 bank) {
     for (i = 0; i < 9; i++) {
         *out++ = dialogueSeenFlags[i];
     }
-    *out++ = D_800BE3DF;
-    *out++ = D_800BE3E0;
+    *out++ = savedGameLevel;
+    *out++ = savedWarpEntry;
     D_800BE3E4 = func_150859AC(0, 6);
     *out++ = (D_800BE3E4 >> 8) & 0xFF;
     *out++ = D_800BE3E4 & 0xFF;
@@ -134,7 +134,7 @@ void saveGameWrite(s32 bank) {
     for (i = 0; i < 0x45; i++) {
         flag = (u64)1 << (D_800BE3F0[i] - 1);
         for (j = 0; j < D_800BE3F0[i]; j++) {
-            if (D_800C3A60[i] & flag) {
+            if (cutsceneViewedBits[i] & flag) {
                 bits |= bit;
             }
             if (bit == 1) {
@@ -277,7 +277,7 @@ void saveRecordsWrite(void) {
 }
 extern s8 modeOptions[];
 extern s8 D_800E0BFC;
-extern s8 D_8008FE30;
+extern s8 optionsLoaded;
 void func_151DD9E4(void);
 void func_151E7EF8(void);
 
@@ -298,7 +298,7 @@ void saveOptionsRead(void) {
     modeOptions[0x10] = saved;
     func_151DD9E4();
     func_151E7EF8();
-    D_8008FE30 = 1;
+    optionsLoaded = 1;
 }
 
 void saveOptionsWrite(void) {

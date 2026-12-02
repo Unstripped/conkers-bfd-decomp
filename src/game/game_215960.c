@@ -40,7 +40,7 @@ extern s32 D_80000300;
 extern s8 humanPlayerCount;
 extern Game215960Dispatch D_8008FFF4[];
 extern u8 multiplayerActive;
-extern u8 D_800BE740;
+extern u8 connectedControllerMask;
 extern s8 loadedTextKind;
 extern u8 **textStringTable;
 extern u8 menuState;
@@ -57,14 +57,14 @@ void *func_151E84B0(void *dl) {
     }
     if (D_80000300 != 0) {
         if ((multiplayerActive != 0) && (humanPlayerCount >= 2)) {
-            if ((D_800BE740 & 0xF) == 0) {
+            if ((connectedControllerMask & 0xF) == 0) {
                 if (loadedTextKind == 1) {
                     effect = 0x33;
                 } else if (loadedTextKind == 2) {
                     effect = 0x16;
                 }
             }
-        } else if ((D_800BE740 & 1) == 0) {
+        } else if ((connectedControllerMask & 1) == 0) {
             if (loadedTextKind == 1) {
                 effect = 0x32;
             } else if (loadedTextKind == 2) {
@@ -618,7 +618,7 @@ extern u8 D_80091804[];
 extern u8 D_80091810[];
 extern s32 currentLevel;
 extern s32 inputReplayIndex;
-extern u8 D_800E0B97;
+extern u8 menuPulseAlpha;
 extern u8 fadeOverlayAlpha;
 
 Game215960Command *func_151EC1F0(Game215960Command *dl) {
@@ -642,7 +642,7 @@ Game215960Command *func_151EC1F0(Game215960Command *dl) {
     { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(255, 0, 8); }
     dl = func_151ED430(dl, D_80091804, 146, 203, 5, 2, 1.0f, 0);
     { Game215960Command *command = dl++; command->w0 = 0xFCFFD3FF; command->w1 = 0xFFA6FF7F; }
-    { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0x20, 24, 8) | _SHIFTL(0xFF, 16, 8) | _SHIFTL(0x20, 8, 8) | _SHIFTL(D_800E0B97, 0, 8); }
+    { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0x20, 24, 8) | _SHIFTL(0xFF, 16, 8) | _SHIFTL(0x20, 8, 8) | _SHIFTL(menuPulseAlpha, 0, 8); }
     dl = func_15096934(func_151ED430(dl, D_80091810, 146, 203, 5, 2, 1.0f, 0));
     alpha = 490 - inputReplayIndex;
     if (alpha < 0) alpha = 0;
@@ -738,7 +738,6 @@ Game215960Command *func_151ED430(Game215960Command *, void *, s32, s32, s32, s32
 extern u8 D_80090028[];
 extern u8 D_8009181C[];
 extern u8 D_80091828[];
-extern u8 D_800E0B97;
 
 Game215960Command *func_151ED09C(Game215960Command *dl) {
     s32 alpha;
@@ -750,7 +749,7 @@ Game215960Command *func_151ED09C(Game215960Command *dl) {
     dl = func_151ED430(dl, D_8009181C, 146, 108, 8, 3, 1.0f, 0);
     { Game215960Command *command = dl++; command->w0 = 0xE7000000; command->w1 = 0; }
     { Game215960Command *command = dl++; command->w0 = 0xFCFFD3FF; command->w1 = 0xFFA6FF7F; }
-    { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0x80, 16, 8) | _SHIFTL(0x20, 8, 8) | _SHIFTL((D_800E0B97 * (alpha + 1)) >> 8, 0, 8); }
+    { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0x80, 16, 8) | _SHIFTL(0x20, 8, 8) | _SHIFTL((menuPulseAlpha * (alpha + 1)) >> 8, 0, 8); }
     return func_15096934(func_151ED430(dl, D_80091828, 146, 108, 8, 3, 1.0f, 0));
 }
 void *func_1501A6CC(void *, s32, s32, s32, s32);
@@ -973,7 +972,7 @@ void func_151EDB58(void *uiModel) {
     }
 }
 void func_1503F4B0(void *);
-extern u8 D_507[], D_508[], D_80089470[], D_80090110[], D_80090128[], D_800E0C38[];
+extern u8 D_507[], D_508[], identityMtx[], D_80090110[], D_80090128[], D_800E0C38[];
 extern s16 D_800E0C30;
 
 Gfx *func_151EDBDC(Gfx *dl, Game1ED90CObject *object,
@@ -997,7 +996,7 @@ Gfx *func_151EDBDC(Gfx *dl, Game1ED90CObject *object,
     object->matrices[drawBufferIndex][5] = scale;
     object->matrices[drawBufferIndex][10] = scale;
     func_1503F4B0(object->actor);
-    { Gfx *command = dl++; command->words.w0 = 0xDA380003; command->words.w1 = (u32)D_80089470; }
+    { Gfx *command = dl++; command->words.w0 = 0xDA380003; command->words.w1 = (u32)identityMtx; }
     { Gfx *command = dl++; command->words.w0 = 0xDA380007; command->words.w1 = (u32)D_800E0C38; }
     { Gfx *command = dl++; command->words.w0 = 0xDE000000; command->words.w1 = (u32)D_80090110; }
     { Gfx *command = dl++; command->words.w0 = 0xFC12FE25; command->words.w1 = 0xFFFFFBFD; }
@@ -1131,7 +1130,7 @@ void func_151EDF4C(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151EE184.s")
 u32 func_1502B7F0(s32 *, s32, s32);
 extern u8 D_7FB[], D_887[];
-extern u8 D_800E0A94;
+extern u8 menuOpacity;
 extern u8 D_800E0C85;
 extern s32 D_8009013C;
 
@@ -1139,7 +1138,7 @@ Game215960Command *func_151EEBE8(Game215960Command *dl, s32 entry) {
     s32 texture;
 
     gDPPipeSync(dl++);
-    gDPSetEnvColor(dl++, 0xFF, 0xFF, 0xFF, D_800E0A94);
+    gDPSetEnvColor(dl++, 0xFF, 0xFF, 0xFF, menuOpacity);
     texture = textureResourceLoad((s32)D_7FB, NULL, 3, 0);
     if (texture != (s32)0x80000000) {
         gDPLoadTextureBlockS(dl++, texture, G_IM_FMT_RGBA, G_IM_SIZ_16b, 48, 32, 0, G_TX_CLAMP, G_TX_MIRROR, 6, 5, G_TX_NOLOD, G_TX_NOLOD);

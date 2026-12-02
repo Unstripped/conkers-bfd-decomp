@@ -53,7 +53,7 @@ typedef struct {
     u16 height;
 } Game10EF60Texture;
 
-extern Game10EF60Texture *D_8008CA4C[];
+extern Game10EF60Texture *effectTextureResources[];
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 f32 func_150484A0(f32, f32);
@@ -114,8 +114,8 @@ void func_150E1AB0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
             effect->timeout = -1;
         }
         for (i = 0; i < 2; i++) {
-            uSpan = (D_8008CA4C[effect->material]->width - 1) << 5;
-            vSpan = (D_8008CA4C[effect->material]->height - 1) << 5;
+            uSpan = (effectTextureResources[effect->material]->width - 1) << 5;
+            vSpan = (effectTextureResources[effect->material]->height - 1) << 5;
             effect->quads[i][2].u = 0x2000;
             effect->quads[i][2].v = 0x2000;
             effect->quads[i][2].zero = 0;
@@ -216,7 +216,7 @@ Gfx *func_150E28DC(Gfx *arg0, Game10EF60Effect *arg1, s16 arg2) {
                 arg1->quads[drawBufferIndex][i].pos[j] = corners[i][j];
             }
         }
-        arg0 = (Gfx *)spriteLoadTexture((s32)arg0, D_8008CA4C[arg1->material], 0, &owner, 0, 0, 0, 2, 3);
+        arg0 = (Gfx *)spriteLoadTexture((s32)arg0, effectTextureResources[arg1->material], 0, &owner, 0, 0, 0, 2, 3);
         flag = 0;
         arg0 = effectGfxSetOtherMode(arg0, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x504A50, &flag);
         gSPVertex(arg0++, arg1->quads[drawBufferIndex], 4, 0);

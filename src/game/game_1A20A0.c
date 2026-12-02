@@ -338,7 +338,7 @@ typedef struct {
     f32 x, y, z;
 } Game17685CPosition;
 extern Game17685CPosition actors;
-extern u8 D_800DDF5C[], D_800DDF68[];
+extern u8 D_800DDF5C[], resourceSlotKeepAlive[];
 s32 func_150AD960(s32, s32, s32, s32);
 void func_15175958(void *);
 
@@ -350,7 +350,7 @@ void func_1517685C(Game17685CActor *arg0) {
 
     if (D_800DDF5C[arg0->group] != 0) {
         temp_v1 = 1;
-        D_800DDF68[arg0->model] = temp_v1;
+        resourceSlotKeepAlive[arg0->model] = temp_v1;
         switch (arg0->phase) {                          /* irregular */
         case 0:
             if (func_150AD960((s32) actors.x, (s32) actors.z, (s32) arg0->x, (s32) arg0->z) < 0x190) {
@@ -436,12 +436,12 @@ typedef struct Game176B84Actor {
 } Game176B84Actor;
 
 extern u8 D_800DDE80[], D_800DDE84[];
-extern s32 frameTicks, D_800DDF78[];
+extern s32 frameTicks, effectDisplayLists[];
 
 void func_15176B84(Game176B84Actor *arg0) {
     s32 alpha;
 
-    if (*(s32 *)(D_800DDE80 + arg0->slot * 0x14) == 0 || D_800DDF78[arg0->slot] == 0) {
+    if (*(s32 *)(D_800DDE80 + arg0->slot * 0x14) == 0 || effectDisplayLists[arg0->slot] == 0) {
         effectNodeDestroy(arg0);
         return;
     }
@@ -467,7 +467,7 @@ void func_15176B84(Game176B84Actor *arg0) {
         }
         arg0->alpha = alpha;
     }
-    D_800DDF68[arg0->slot] = 1;
+    resourceSlotKeepAlive[arg0->slot] = 1;
     switch (arg0->phase) {
     case 0:
         if (func_150AD960(actors.x, actors.z, arg0->x, arg0->z) < 0xC8) {
@@ -507,7 +507,7 @@ void *func_15176DF0(u32 *gdl, u8 *state, s16 arg2) {
     s32 brightness;
 
     model = state[0xED];
-    if (*(s32 *)(D_800DDE80 + model * 0x14) == 0 || D_800DDF78[model] == 0) {
+    if (*(s32 *)(D_800DDE80 + model * 0x14) == 0 || effectDisplayLists[model] == 0) {
         return gdl;
     }
     zero = 0.0f;

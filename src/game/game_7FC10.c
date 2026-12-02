@@ -12,7 +12,7 @@
 
 extern f32 D_80099348;
 extern f32 D_8009934C;
-extern s16 D_800CC264;
+extern s16 actorFrameDeltaPercent;
 
 void func_15052760(void *arg0, s16 arg1) {
     f32 temp_fv1;
@@ -24,7 +24,7 @@ void func_15052760(void *arg0, s16 arg1) {
     s32 temp_v1_2;
 
     arg1 = (arg1 & 0xFFFF) - *(u16 *)((u8 *)arg0 + 0x76);
-    var_v0 = (arg1 * 0x64) / (s16) D_800CC264;
+    var_v0 = (arg1 * 0x64) / (s16) actorFrameDeltaPercent;
     temp_v1 = *(u8 *)((u8 *)arg0 + 4);
     if (((temp_v1 == 0x29) || (temp_v1 != 8)) && !(*(u16 *)((u8 *)arg0 + 0x22C) & 8)) {
         var_fv0 = D_80099348;

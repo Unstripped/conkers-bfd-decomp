@@ -12,7 +12,7 @@
 
 extern s32 frameTicks;
 
-extern s16 D_80089260[][6];
+extern s16 moverSounds[][6];
 u32 randomU32();
 f32 func_15047D60(f32);
 void func_15114D24(s32, s32, s32, s16, s32, s32);
@@ -46,7 +46,7 @@ void func_1511E780(void *arg0) {
     }
     if (v != -1) {
         snd = *(s32 *)((u8 *)arg0 + 0x3C);
-        snd = D_80089260[(u16)snd][v];
+        snd = moverSounds[(u16)snd][v];
         if (snd > 0) {
             func_15114D24((s32)arg0, snd, 0x5DC0, 0xC8, 0x9C4, 0);
         }

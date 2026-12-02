@@ -37,7 +37,7 @@ void func_1510B690(void) {
         func_1501B22C(i);
     }
 }
-extern u8 D_80089470[];
+extern u8 identityMtx[];
 
 typedef struct Game138B40Command {
     u32 word0;
@@ -47,7 +47,7 @@ typedef struct Game138B40Command {
 Game138B40Command *func_1510B7B4(Game138B40Command *arg0, s32 arg1) {
     { Game138B40Command *command = arg0++; command->word0 = 0xE7000000; command->word1 = 0; }
     { Game138B40Command *command = arg0++; command->word0 = 0xF9000000; command->word1 = 1; }
-    { Game138B40Command *command = arg0++; command->word0 = 0xDA380003; command->word1 = (s32)D_80089470; }
+    { Game138B40Command *command = arg0++; command->word0 = 0xDA380003; command->word1 = (s32)identityMtx; }
     { Game138B40Command *command = arg0++; command->word0 = 0xDB0E0000; command->word1 = renderViews[arg1].normalization; }
     { Game138B40Command *command = arg0++; command->word0 = 0xDB040004; command->word1 = 3; }
     { Game138B40Command *command = arg0++; command->word0 = 0xDB04000C; command->word1 = 3; }
@@ -71,7 +71,7 @@ void func_1510B958(s32 arg0) {
 extern u8 *cameras;
 extern u8 D_800BEBA0;
 extern u8 D_800C35EA;
-extern u8 D_800C3662;
+extern u8 cutsceneHidesLevel;
 extern u16 D_800D18A0;
 extern LookAt D_800D9B90[];
 extern s32 currentLevel;
@@ -82,7 +82,7 @@ extern u8 D_800D9E20;
 extern u8 D_800D9E21;
 extern u8 D_800D9E28[];
 extern u8 D_800BEAAA;
-extern u8 D_800DBE62;
+extern u8 levelGeometryReady;
 extern Gfx *levelAssetCommands;
 extern Gfx *D_800B0E04;
 extern Gfx *D_800B0E08;
@@ -110,7 +110,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
     player = cameras + arg1 * 0x9A0;
     D_800BEBA0 = 1;
     skip = 0;
-    if (D_800C35EA == 1 && D_800C3662 != 0) {
+    if (D_800C35EA == 1 && cutsceneHidesLevel != 0) {
         skip = 1;
     }
     if (D_800D18A0 & (1 << arg1)) {
@@ -122,7 +122,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
     func_1510CB10(arg1);
     gdl = func_1510CDB8(gdl, 0xFF, 0xFF, arg1);
     gdl = func_151733D8(gdl, 1);
-    gSPMatrix(gdl++, D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPMatrix(gdl++, identityMtx, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     if (skip == 0) {
         switch (currentLevel) {
         case 0x14:
@@ -154,7 +154,7 @@ Gfx *func_1510B9D0(Gfx *gdl, s16 arg1) {
         if (currentLevel != 5) {
             if (D_800BEAAA != 0) {
                 gDPPipeSync(gdl++);
-                if (D_800DBE62 != 0) {
+                if (levelGeometryReady != 0) {
                     if (currentLevel != 0x14 && currentLevel != 0x33 && currentLevel != 0x32) {
                         gdl = func_150A5378(levelAssetCommands, gdl, viewFloatMatrices + arg1 * 64, 0, 0, 1 << arg1);
                     } else {

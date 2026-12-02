@@ -57,12 +57,12 @@ extern f32 D_800A0824;
 extern f32 D_800A0828;
 extern u8 multiplayerActive;
 extern u16 D_800BE648[];
-extern u16 D_800BE710[];
+extern u16 playerButtonsPressed[];
 extern u8 currentActorIndex;
 extern s32 contactSlotMask;
 extern s32 D_800CC280;
 extern GameFBBF0Input *currentControllerPad;
-extern s32 D_800CC288;
+extern s32 currentButtons;
 extern GameFBBF0Actor actors[];
 extern GameFBBF0Camera *cameras;
 
@@ -105,15 +105,15 @@ void func_150CE740(GameFBBF0Actor *arg0) {
             if (temp_t9->active84 != 0) {
                 func_1504C854(arg0);
             } else {
-                D_800CC288 = (s32) D_800BE710[currentActorIndex];
+                currentButtons = (s32) playerButtonsPressed[currentActorIndex];
             }
         } else {
-            D_800CC288 = (s32) D_800BE648[temp_v1];
+            currentButtons = (s32) D_800BE648[temp_v1];
         }
-        if ((D_800CC288 & 0x8000) && (arg0->active8A == 0) && (arg0->vertical == 0.0f)) {
+        if ((currentButtons & 0x8000) && (arg0->active8A == 0) && (arg0->vertical == 0.0f)) {
             var_a1 = 1;
         }
-        if ((D_800CC288 & 0x6000) && (arg0->vertical == 0.0f) && (((var_t0 != 0) && (arg0->timer != 0xFF)) || (arg0->timer == 0))) {
+        if ((currentButtons & 0x6000) && (arg0->vertical == 0.0f) && (((var_t0 != 0) && (arg0->timer != 0xFF)) || (arg0->timer == 0))) {
             var_a1 = 2;
         }
         if (var_a1 != 0) {

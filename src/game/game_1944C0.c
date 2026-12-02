@@ -183,7 +183,7 @@ typedef struct Game74F8Entry {
 } Game74F8Entry;
 void effectGroupColumnRange(s32, s32 *, s32 *);
 extern s32 activityCode;
-extern u8 D_80089470[];
+extern u8 identityMtx[];
 extern u8 drawBufferIndex;
 extern s32 gfxListBuffers[];
 extern s32 gfxListCommandLimit;
@@ -212,7 +212,7 @@ s32 func_151674F8(s32 displayList, s32 group, s16 arg2, s32 row) {
     s32 overflowed;
     s32 overflow;
 
-    { Game74F8Command *command = (Game74F8Command *)displayList; displayList += 8; command->w0 = 0xDA380003; command->w1 = (u32)D_80089470; }
+    { Game74F8Command *command = (Game74F8Command *)displayList; displayList += 8; command->w0 = 0xDA380003; command->w1 = (u32)identityMtx; }
     effectGroupColumnRange(group, &start, &end);
     for (column = start; column < end; column++) {
         if (((Game74F8Entry *)&effectKindTable)[column].draw != NULL) {
@@ -779,7 +779,7 @@ s32 func_15168118(s32 gdl, D3SRenderObj *obj, s16 view) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1944C0/func_15168118.s")
 #endif
-extern u8 *D_8008CA4C[];
+extern u8 *effectTextureResources[];
 
 void func_1516865C(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     u8 *cursor;
@@ -791,7 +791,7 @@ void func_1516865C(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     s16 value3;
     s16 temp;
 
-    table = D_8008CA4C;
+    table = effectTextureResources;
     value0 = 0x2000;
     value2 = (s16)((*(u16 *)(table[arg0[0xA0]] + 8) + 0x100) << 5);
     value1 = 0x2000;
@@ -883,7 +883,6 @@ typedef struct Game168870State {
 
 typedef void (*Game168870Callback)(void);
 extern Game168870Callback D_8008C9C8[];
-extern u8 *D_8008CA4C[];
 
 void func_15168870(Game168870State *arg0) {
     s32 speed;
@@ -893,7 +892,7 @@ void func_15168870(Game168870State *arg0) {
 
     speed = arg0->speed;
     if (speed != 0) {
-        flags = D_8008CA4C[arg0->descriptor][4];
+        flags = effectTextureResources[arg0->descriptor][4];
         maximum = (flags << 8) - 1;
         arg0->progress = arg0->progress + speed * frameTicks;
         if (maximum < arg0->progress) {

@@ -36,7 +36,7 @@ extern u8 D_800AA76C;
 extern f32 D_800AA82C;
 
 extern s8 humanPlayerCount;
-extern s8 D_800E0BCE[];
+extern s8 partnerActorIndex[];
 extern u8 actors[];
 void *func_1513B5E0(s8 *, u8, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
@@ -92,7 +92,7 @@ void *func_151B9F00(void *arg0, u8 arg1, s32 arg2) {
     {
         s32 actor_index = ((u8 *)arg0 - actors) / 0x32C;
 
-        if (actor_index < 2 && D_800E0BCE[actor_index] != 0) {
+        if (actor_index < 2 && partnerActorIndex[actor_index] != 0) {
             if (humanPlayerCount == 2) {
                 request.variant = 0xFD;
             } else if (humanPlayerCount == 4) {

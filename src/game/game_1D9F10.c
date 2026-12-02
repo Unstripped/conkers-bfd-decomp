@@ -135,7 +135,7 @@ typedef struct Game1D9F10Line {
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_10003C40(s32, s32, s32, s32);
-extern Game1D9F10LineTexture D_80090B60[];
+extern Game1D9F10LineTexture effectTextureDescriptors[];
 extern s32 currentLevel;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151ACBD4 CURRENT (15046) */
@@ -194,7 +194,7 @@ Game1D9F10Line *func_151ACBD4(void *arg0, s32 arg1) {
     } else {
         b = 0xFF;
     }
-    texture = &D_80090B60[line->texture];
+    texture = &effectTextureDescriptors[line->texture];
     quarter = texture->width >> 2;
     for (buffer = 0; buffer < 2; buffer++) {
         t = 0x100;

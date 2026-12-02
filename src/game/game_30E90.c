@@ -43,7 +43,7 @@ void collisionSelectSet(s32);
 void func_151150B0(s32);
 void func_15116058(void *);
 void func_15116110(void *);
-extern s32 *D_80089250[];
+extern s32 *placedObjectMatrixBuffers[];
 extern f32 D_800959D0, D_800959D4;
 extern u8 drawBufferIndex;
 extern s16 D_800D37E0;
@@ -81,11 +81,11 @@ void func_150045C4(s32 arg0) {
             if (!(object[0x70] & 1)) {
                 func_1511490C(matrix, object);
                 vertexOffset = index << 6;
-                func_150A7790(matrix, *D_80089250[drawBufferIndex] + vertexOffset);
+                func_150A7790(matrix, *placedObjectMatrixBuffers[drawBufferIndex] + vertexOffset);
                 vertexIndex = drawBufferIndex;
                 count = vertexIndex == 0;
-                func_10023A10((void *)(*D_80089250[vertexIndex] + vertexOffset),
-                             (void *)(*D_80089250[count] + vertexOffset), 0x40);
+                func_10023A10((void *)(*placedObjectMatrixBuffers[vertexIndex] + vertexOffset),
+                             (void *)(*placedObjectMatrixBuffers[count] + vertexOffset), 0x40);
             }
             if ((s32)func_151150B0 == *(s32 *)(object + 0x38)) {
                 *(s32 *)(object + 0x38) = 0;

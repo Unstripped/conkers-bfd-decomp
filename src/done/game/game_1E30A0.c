@@ -30,7 +30,7 @@ void *func_10022EC0(void *, const void *, u32);
 void *effectSpawn(void *, s32, s32, s32, u8, s32);
 void func_15002FB4(s32);
 void D_1500310C(void);
-extern s8 D_8008FDA8;
+extern s8 activeSaveSlot;
 extern f32 D_800AA430;
 
 void *func_151B5BF0(Vec3f *arg0, Vec3f *arg1,
@@ -84,7 +84,7 @@ void *func_151B5BF0(Vec3f *arg0, Vec3f *arg1,
             } while (cursor < end);
         }
         if (checksum != 0x80D2D760U) {
-            D_8008FDA8 = -1;
+            activeSaveSlot = -1;
         }
     }
     if (arg4 != 0) {

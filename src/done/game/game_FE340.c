@@ -18,7 +18,7 @@ extern s32 D_8008889C;
 extern s32 frameTicks;
 extern u8 actors[];
 extern u8 *placedObjects;
-extern u32 *D_800DBF94;
+extern u32 *placedObjectActorMasks;
 
 void func_150D0E90(s32 arg0) {
     s32 i;
@@ -32,14 +32,14 @@ void func_150D0E90(s32 arg0) {
     if ((*(u8 **)(actors + 0x31C))[0x120] == 0) {
         do {
             index = ((u8 *)placedObjectFindById(0xFA - i) - placedObjects) / 160;
-            if (D_800DBF94[index] & 1) {
+            if (placedObjectActorMasks[index] & 1) {
                 func_151951E0(actors);
                 func_10010154(0x627, actors, 0x7FFF, 0xC8, 0x2BC);
             }
             i++;
         } while (i != 3);
         index = ((u8 *)placedObjectFindById(0xFB) - placedObjects) / 160;
-        if (D_800DBF94[index] & 1) {
+        if (placedObjectActorMasks[index] & 1) {
             func_10010154(0x627, actors, 0x7FFF, 0xC8, 0x2BC);
             func_15136C3C(actors, 1, 1, 1, 1, 0, 0xFF, 1);
             func_15145A50(actors);

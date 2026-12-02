@@ -24,9 +24,9 @@ typedef struct {
 } Game1A0E60Group;
 typedef struct { u8 pad0[0x21]; u8 flags; } Game1A0E60State;
 extern Game1A0E60State *levelSettings;
-extern Game1A0E60Vertex *D_800B0E10;
-extern Game1A0E60Group **D_800B0E30;
-extern u8 *D_800B0E34;
+extern Game1A0E60Vertex *levelAssetVertices;
+extern Game1A0E60Group **vertexBlendGroups;
+extern u8 *vertexBlendGroupCounts;
 extern Game1A0E60Color *vertexColorBuffers;
 extern Game1A0E60Color ***groupColorTable;
 extern u16 *vertexColorOffset;
@@ -44,7 +44,7 @@ void func_151739B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u16 *indices;
     Game1A0E60Group *groups;
 
-    count = D_800B0E34[arg0];
+    count = vertexBlendGroupCounts[arg0];
     if (count != 0) {
         flags = levelSettings->flags;
         if (!(flags & 4)) {
@@ -60,11 +60,11 @@ void func_151739B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             limit = arg3 + 1;
         }
         if (arg1 == 0) {
-            vertices = D_800B0E10;
+            vertices = levelAssetVertices;
         } else {
             vertices = *(Game1A0E60Vertex **)((u8 *)placedObjects + arg4 * 0xA0 + drawBufferIndex * 4 + 0x20);
         }
-        groups = D_800B0E30[arg0];
+        groups = vertexBlendGroups[arg0];
         groupIndex = start;
         if (start < limit) {
             group = &groups[start];

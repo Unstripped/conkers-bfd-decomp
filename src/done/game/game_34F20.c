@@ -130,18 +130,18 @@ void func_15017930(s32);
 void func_15085710(s32, s32, s32);
 void func_150A11C4(void *);
 void menuClearPreviewActors(void);
-extern s32 D_8003E384;
+extern s32 audioBufferReleasePending;
 extern s32 maxPlayerIndex;
 extern void *levelSettings;
-extern s8 D_800BE3E0;
+extern s8 savedWarpEntry;
 extern s32 D_800BE3E4;
 extern u8 multiplayerActive;
-extern s8 D_800BE619;
-extern s8 D_800BE61A;
+extern s8 frameDeltaHistoryIndex;
+extern s8 frameDeltaHistoryCount;
 extern s32 frameTicks;
 extern s32 D_800BE9E8;
 extern s32 previousLevel;
-extern s8 D_800BEA0C;
+extern s8 slowMotionDivisor;
 typedef struct Game34F20Actor {
     s32 field_0;
     u8 pad4[0x123];
@@ -154,7 +154,7 @@ extern u8 D_800D121C[];
 extern s16 activePlayerMask;
 extern u8 healthSliceCount;
 extern u8 displayedHealthSlices;
-extern s8 D_800D2E43;
+extern s8 autosavePending;
 extern void *gameFlags;
 extern s32 D_800DC9F0;
 extern u8 D_800DDE38;
@@ -218,7 +218,7 @@ void func_15007B3C(void) {
     D_800DC9F0 = 0;
     D_800E0920 = 0;
     func_15008840();
-    D_8003E384 = 1;
+    audioBufferReleasePending = 1;
     resource = warpDestinationEntries;
     slot = func_1507E114((s32)&resource);
     if (menuState == 2) {
@@ -228,9 +228,9 @@ void func_15007B3C(void) {
     currentLevel = nextLevel;
     func_150091D0();
     func_15187F90();
-    D_800BE619 = 0;
-    D_800BE61A = 0;
-    D_800BEA0C = 0;
+    frameDeltaHistoryIndex = 0;
+    frameDeltaHistoryCount = 0;
+    slowMotionDivisor = 0;
     func_150081E4();
     if (D_800BE9ED != 0) {
         func_10003ACC(0xFF, 0xFF, 0xFF);
@@ -313,9 +313,9 @@ void func_15007B3C(void) {
         func_15085710(0, 9, D_800BE3E4);
     }
     if (func_1509C2A4() != 0) {
-        D_800BE3E0 = resource & 0xFF;
+        savedWarpEntry = resource & 0xFF;
     }
-    D_800D2E43 = 1;
+    autosavePending = 1;
     func_1509BBA0(4);
     func_1509BBA0(1);
     func_15013000();
@@ -356,7 +356,7 @@ extern s32 D_800CBE00;
 extern s32 healthDebrisNodes;
 extern s32 D_800D2548;
 extern s32 D_800D3668;
-extern s32 D_800DDD64;
+extern s32 glowNodes;
 extern s32 D_800DF7C8;
 
 void func_150081E4(void) {
@@ -364,27 +364,27 @@ void func_150081E4(void) {
 
     D_800D3668 = 0;
     D_800CBE00 = 0;
-    D_800DDD64 = 0;
+    glowNodes = 0;
     for (i = 0; i < 2; i++) {
         (&D_800DF7C8)[i] = 0;
     }
     healthDebrisNodes = 0;
     D_800D2548 = 0;
 }
-extern u8 D_800C35C4;
+extern u8 pendingCutscene;
 extern s8 cutsceneSkipState;
 
 void func_15008230(void) {
-    D_800C35C4 = 0;
+    pendingCutscene = 0;
     cutsceneSkipState = 0;
 }
-extern s8 D_800C3638;
-extern s8 D_800C3663;
-extern s8 D_800C3670;
+extern s8 cutsceneTrackedActorsOnly;
+extern s8 cutsceneStartOverrideSet;
+extern s8 cutsceneViewedOverride;
 extern s8 D_800C3671;
-extern s8 D_800C3681;
-extern s8 D_800C3682;
-extern s8 D_800C3683;
+extern s8 cutsceneHidesSky;
+extern s8 cutsceneSkyFill;
+extern s8 cutscenePauseDisabled;
 typedef struct Game34F20Slot {
     s16 field_0;
     u8 pad2[0xA];
@@ -399,34 +399,34 @@ void cutsceneReset(s32);
 void func_15008248(s32 arg0) {
     s32 i;
 
-    D_800C3638 = 0;
+    cutsceneTrackedActorsOnly = 0;
     D_800C3671 = 0;
-    D_800C3670 = 0;
+    cutsceneViewedOverride = 0;
     cutsceneReset(0);
     cutsceneReset(1);
-    D_800C3663 = 0;
+    cutsceneStartOverrideSet = 0;
     for (i = 0; i < 3; i++) {
         cutsceneResourceSlots[i].field_0 = 0;
         cutsceneResourceSlots[i].field_C = 0;
     }
-    D_800C3681 = 0;
-    D_800C3682 = 0;
-    D_800C3683 = 0;
+    cutsceneHidesSky = 0;
+    cutsceneSkyFill = 0;
+    cutscenePauseDisabled = 0;
 }
 
 void func_1501D348(s32, s32, s32, u8, s32);
-extern u8 D_800C35C5;
-extern u8 D_800C3C90;
+extern u8 pendingCutsceneFromIdle;
+extern u8 cutsceneStartMode;
 extern s32 D_800C3C94;
 
 void func_150082CC(void) {
-    s32 index = D_800C35C4 - 1;
+    s32 index = pendingCutscene - 1;
 
-    if (D_800C35C4 != 0) {
-        if (D_800C35C5 == 0) {
+    if (pendingCutscene != 0) {
+        if (pendingCutsceneFromIdle == 0) {
             D_800C35EA = 2;
         }
-        D_800C35C4 = 0;
-        func_1501D348(currentLevel, index, 0, D_800C3C90, D_800C3C94);
+        pendingCutscene = 0;
+        func_1501D348(currentLevel, index, 0, cutsceneStartMode, D_800C3C94);
     }
 }

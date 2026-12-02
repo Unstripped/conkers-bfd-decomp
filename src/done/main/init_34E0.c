@@ -107,9 +107,9 @@ void func_80023F3C(void);
 ViContext *func_80024400(void);
 void func_80024410(void);
 u32 func_80024770(void);
-extern u64 D_800429B0;
-extern u32 D_800429B8;
-extern u32 D_800429BC;
+extern u64 elapsedCounterTicks;
+extern u32 lastCounterReading;
+extern u32 retraceInterruptCount;
 
 void func_80003658(void *argument) {
     ViContext *context;
@@ -140,16 +140,16 @@ void func_80003658(void *argument) {
                 }
                 D_80037E30 = context->retraceCount;
             }
-            D_800429BC++;
+            retraceInterruptCount++;
             if (first) {
                 count = func_80024770();
-                D_800429B0 = count;
+                elapsedCounterTicks = count;
                 first = 0;
             }
-            count = D_800429B8;
-            D_800429B8 = func_80024770();
-            count = D_800429B8 - count;
-            D_800429B0 = D_800429B0 + count;
+            count = lastCounterReading;
+            lastCounterReading = func_80024770();
+            count = lastCounterReading - count;
+            elapsedCounterTicks = elapsedCounterTicks + count;
             break;
         case 0xE:
             func_80023F3C();

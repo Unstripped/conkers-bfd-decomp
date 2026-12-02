@@ -163,7 +163,7 @@ void func_10004074(s32);
 s32 func_10006240(s32, s32, s32);
 void func_150AD770(void);
 s32 func_10003C40(s32, s32, s32, s32);
-extern s32 D_8003809C;
+extern s32 scratchBuffer;
 extern s32 activityCode;
 
 s32 func_1502B224(u8 *source, s32 destination, s32 header, s32 limit) {
@@ -186,7 +186,7 @@ s32 func_1502B224(u8 *source, s32 destination, s32 header, s32 limit) {
         }
         func_10004514((s32)source, buffer, aligned, 1);
         original = *(s32 *)buffer & 0x7FFFFFFF;
-        if ((size = func_10006240(buffer, destination, D_8003809C)) != original) {
+        if ((size = func_10006240(buffer, destination, scratchBuffer)) != original) {
             activityCode = 0x0C000036;
             func_150AD770();
         }
@@ -215,7 +215,7 @@ s32 func_1502B350(u8 *source, s32 header, u32 *outSize) {
             if (*outSize < 1000000) {
                 result = func_10003C40(*outSize, 1, 2, 2);
                 if (result != 0) {
-                    size = func_10006240(input, result, D_8003809C);
+                    size = func_10006240(input, result, scratchBuffer);
                 } else {
                     size = 0;
                 }

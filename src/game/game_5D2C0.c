@@ -1159,12 +1159,12 @@ s32 func_15033838(GameCoreNode *node, struct127 *actor) {
     }
     return 0;
 }
-extern u8 D_800BEA0C;
+extern u8 slowMotionDivisor;
 
 s32 func_150339C8(GameCoreNode *node, struct127 *actor) {
     func_150334B8(node, actor);
     if (D_800C35EA != 1) {
-        if (D_800BEA0C != 0) {
+        if (slowMotionDivisor != 0) {
             if (node->field_3C != 0) {
                 func_1000FD38((void *)&func_15033BDC, node, (s32)actor);
             }

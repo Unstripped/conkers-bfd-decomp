@@ -34,20 +34,20 @@ s32 func_1503D660(s32, s32);
 void func_1503DD1C(s32);
 void func_10004074(void *);
 extern s32 modelStreamBase[];
-extern void *D_800C4020[];
-extern u32 **D_800C4488[];
+extern void *modelVertexGroupStarts[];
+extern u32 **modelDisplayLists[];
 extern u32 *D_800C48F0[];
 extern s32 D_800C4BE0[];
-extern u8 *D_800C5338[];
+extern u8 *modelTextureEntries[];
 extern s32 D_800C5048[];
 extern u16 D_800C4310[];
 extern u16 D_800C57A0[];
 extern u16 D_800C4778[];
 extern u16 D_800C5628[];
-extern u16 D_800C4ED0[];
-extern void *D_800C6360[];
-extern s32 D_800C5C08[];
-extern s32 D_800C6070[];
+extern u16 modelMatrixCounts[];
+extern void *modelSavedTexCoords[];
+extern s32 modelVertexSegments[];
+extern s32 modelSupportTriangles[];
 
 /* Semantic role: model_load_bank01_resources.
  * Install model-indexed geometry/draw/texture tables; this is a shared loader.
@@ -75,19 +75,19 @@ s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadText
         return 1;
     }
     modelStreamBase[modelIndex] = (s32)hdr + 0x38;
-    D_800C4020[modelIndex] = hdr->unk0;
-    D_800C4488[modelIndex] = hdr->unk8;
+    modelVertexGroupStarts[modelIndex] = hdr->unk0;
+    modelDisplayLists[modelIndex] = hdr->unk8;
     D_800C48F0[modelIndex] = hdr->unk28;
     D_800C4BE0[modelIndex] = hdr->unk10;
-    D_800C5338[modelIndex] = hdr->unk18;
+    modelTextureEntries[modelIndex] = hdr->unk18;
     D_800C5048[modelIndex] = hdr->unk20;
     D_800C4310[modelIndex] = hdr->unk4 >> 2;
-    tmp = (D_800C4020[modelIndex] != NULL) ? (u32)D_800C4020[modelIndex] : (u32)D_800C4488[modelIndex];
+    tmp = (modelVertexGroupStarts[modelIndex] != NULL) ? (u32)modelVertexGroupStarts[modelIndex] : (u32)modelDisplayLists[modelIndex];
     D_800C57A0[modelIndex] = (tmp - (u32)hdr - 0x38) >> 4;
     D_800C4778[modelIndex] = hdr->unkC >> 2;
     for (i = 0; i < D_800C4778[modelIndex]; i++) {
-        func_1503D438((s32 *)&D_800C4488[modelIndex][i], (s32)hdr);
-        func_1503D368((s8 *)D_800C4488[modelIndex][i], (s32)hdr);
+        func_1503D438((s32 *)&modelDisplayLists[modelIndex][i], (s32)hdr);
+        func_1503D368((s8 *)modelDisplayLists[modelIndex][i], (s32)hdr);
     }
     tmp = hdr->unk2C >> 2;
     for (i = 0; i < tmp; i++) {
@@ -95,12 +95,12 @@ s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadText
         func_1503D368((s8 *)D_800C48F0[modelIndex][i], (s32)hdr);
     }
     D_800C5628[modelIndex] = hdr->unk1C / 12;
-    D_800C4ED0[modelIndex] = hdr->unk14 >> 4;
+    modelMatrixCounts[modelIndex] = hdr->unk14 >> 4;
     if (loadTextures != 0) {
         result |= func_1503DC3C(modelIndex);
         if (result == 0) {
             for (i = 0; i < D_800C4778[modelIndex]; i++) {
-                func_1510CE60((s32)D_800C4488[modelIndex][i], 0, 0, 0x3E, 0);
+                func_1510CE60((s32)modelDisplayLists[modelIndex][i], 0, 0, 0x3E, 0);
             }
         }
     }
@@ -120,17 +120,17 @@ s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadText
         }
     }
     if (result != 0) {
-        if (D_800C6360[modelIndex] != NULL) {
-            func_10004074(D_800C6360[modelIndex]);
+        if (modelSavedTexCoords[modelIndex] != NULL) {
+            func_10004074(modelSavedTexCoords[modelIndex]);
         }
         func_1503DD1C(modelIndex);
-        if (D_800C5C08[modelIndex] != 0) {
-            func_10004074((void *)D_800C5C08[modelIndex]);
-            D_800C5C08[modelIndex] = 0;
+        if (modelVertexSegments[modelIndex] != 0) {
+            func_10004074((void *)modelVertexSegments[modelIndex]);
+            modelVertexSegments[modelIndex] = 0;
         }
-        if (D_800C6070[modelIndex] != 0) {
-            func_10004074((void *)D_800C6070[modelIndex]);
-            D_800C6070[modelIndex] = 0;
+        if (modelSupportTriangles[modelIndex] != 0) {
+            func_10004074((void *)modelSupportTriangles[modelIndex]);
+            modelSupportTriangles[modelIndex] = 0;
         }
         if (modelStreamBase[modelIndex] != 0) {
             func_10004074((void *)(modelStreamBase[modelIndex] - 0x38));
@@ -184,7 +184,7 @@ void func_1503D45C(s32 *entries, s32 baseAddress) {
         } while (value != 0);
     }
 }
-extern u16 D_800C5A90[];
+extern u16 modelAnimationCounts[];
 
 /* Semantic role: animation_routes_relocate_event_offsets.
  * Eight-byte routes end at descriptor 999; optional event offsets at +4 are
@@ -203,7 +203,7 @@ void func_1503D484(u8 *routeRecord, s32 modelIndex) {
             routeRecord += 8;
         } while (*(u16 *)routeRecord != 0x3E7);
     }
-    D_800C5A90[modelIndex] = (s16)(((s32)((u8 *)routeRecord - (u8 *)routeBase)) >> 3);
+    modelAnimationCounts[modelIndex] = (s16)(((s32)((u8 *)routeRecord - (u8 *)routeBase)) >> 3);
 }
 extern u8 *D_80084410[];
 extern u8 D_80098888[];
@@ -219,7 +219,7 @@ void func_1503D510(s32 modelIndex) {
             if (modelIndex == D_80084410[i][j]) {
                 for (k = 0; k < D_80098888[i]; k++) {
                     modelDataTable[D_80084410[i][k]] = modelDataTable[modelIndex];
-                    D_800C5A90[D_80084410[i][k]] = D_800C5A90[modelIndex];
+                    modelAnimationCounts[D_80084410[i][k]] = modelAnimationCounts[modelIndex];
                 }
                 return;
             }
@@ -265,7 +265,7 @@ s32 func_1503D660(s32 modelIndex, s32 arg1) {
     data = (void **)func_1502B5C8(&size, 2, 0xF, data);
     if (data == 0) {
         *slot = 0;
-        D_800C5A90[modelIndex] = 0;
+        modelAnimationCounts[modelIndex] = 0;
         func_1503D510(modelIndex);
         return 4;
     }
@@ -325,17 +325,17 @@ s32 func_1503D804(s32 arg0) {
     if (count == 0) {
         return 0;
     }
-    if (D_800C6360[arg0] != 0) {
+    if (modelSavedTexCoords[arg0] != 0) {
         return 0;
     }
     source = (u8 *)modelStreamBase[arg0];
     if (selected != -1) {
-        source += *(s32 *)((u8 *)D_800C4020[arg0] + selected * 4) * 0x10;
+        source += *(s32 *)((u8 *)modelVertexGroupStarts[arg0] + selected * 4) * 0x10;
     }
-    if ((D_800C6360[arg0] = func_10003C40(count * 4, 1, 0, 2)) == 0) {
+    if ((modelSavedTexCoords[arg0] = func_10003C40(count * 4, 1, 0, 2)) == 0) {
         return 1;
     }
-    destination = D_800C6360[arg0];
+    destination = modelSavedTexCoords[arg0];
     for (arg0 = 0; arg0 < count; arg0++) { // FAKE: the model index parameter is reused as the copy loop counter; a separate counter local grows the frame by 8 bytes (fdiff 1)
         *(s16 *)(destination + arg0 * 4) = *(s16 *)(((u8 (*)[0x10])source)[arg0] + 8);
         *(s16 *)(destination + arg0 * 4 + 2) = *(s16 *)(((u8 (*)[0x10])source)[arg0] + 0xA);
@@ -356,7 +356,7 @@ void func_1503D984(s32 model) {
 
     count = 0;
     for (i = 0; i < GAME6A3D0_DL_LAYERS; i++) {
-        dl = D_800C4488[model][i];
+        dl = modelDisplayLists[model][i];
         for (j = 0; (cmd = dl[j * 2] >> 24) != -0x21; j++) {
             if (cmd == 5) {
                 count += 1;
@@ -401,7 +401,6 @@ s32 func_1503DA3C(s32 modelIndex, s32 index) {
 }
 s32 modelLoadBank01Resources(s32, s32, void *, s32, s32);
 s32 func_15084044(void *, s32);
-extern u8 *D_800C5338[];
 extern u16 D_800C5628[];
 
 s32 func_1503DA9C(u8 *actor, s32 modelIndex, s32 arg2, s32 loadTextures) {
@@ -415,13 +414,13 @@ s32 func_1503DA9C(u8 *actor, s32 modelIndex, s32 arg2, s32 loadTextures) {
         result = modelLoadBank01Resources(modelIndex, 0, node, loadTextures, actor[0xAC]);
     } else {
         result = 0;
-        if (((node != 0 && (*(s32 *)(node + 0x18) & 0x4000)) || (actor[0xAC] & 1)) && D_800C5C08[modelIndex] == 0) {
+        if (((node != 0 && (*(s32 *)(node + 0x18) & 0x4000)) || (actor[0xAC] & 1)) && modelVertexSegments[modelIndex] == 0) {
             func_150028BC(modelIndex);
         }
-        if (loadTextures != 0 && D_800C5628[modelIndex] != 0 && *(u32 *)D_800C5338[modelIndex] < 0x10000000U) {
+        if (loadTextures != 0 && D_800C5628[modelIndex] != 0 && *(u32 *)modelTextureEntries[modelIndex] < 0x10000000U) {
             result = func_1503DC3C(modelIndex);
             for (i = 0; i < D_800C4778[modelIndex]; i++) {
-                dl = D_800C4488[modelIndex][i];
+                dl = modelDisplayLists[modelIndex][i];
                 func_1510CE60((s32)dl, 0, 0, 0x3E, 0);
             }
         }
@@ -455,7 +454,7 @@ s32 func_1503DC3C(s32 modelIndex) {
     flags = 0;
     i = 0;
     if (*count > 0) {
-        table = &D_800C5338[modelIndex];
+        table = &modelTextureEntries[modelIndex];
         entry = (Game6A3D0Entry *)*table;
         do {
             ((Game6A3D0Entry *)*table)[i].value = textureResourceLoad(entry->key, 0, 0x3E, 1);
@@ -476,7 +475,7 @@ void func_1503DD1C(s32 modelIndex) {
     s32 i;
 
     for (i = 0; i < D_800C5628[modelIndex]; i++) {
-        entry = &((Game6A3D0Entry *)D_800C5338[modelIndex])[i];
+        entry = &((Game6A3D0Entry *)modelTextureEntries[modelIndex])[i];
         if (entry->value != (s32)0x80000000) {
             if (entry->key != entry->value) {
                 key = entry->key;

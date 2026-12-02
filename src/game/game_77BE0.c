@@ -16,7 +16,7 @@
 void func_100226F0(void *, s32);
 void func_150ED578(void *);
 extern s8 playerActorCount;
-extern void **D_800BE728;
+extern void **playerPadTable;
 extern u8 D_800C35EA;
 extern s8 currentActorIndex;
 extern struct127 actors[];
@@ -38,7 +38,7 @@ void func_1504ADD0(void) {
             currentActor = p;
             if (i < playerActorCount) {
                 if (i < 4) {
-                    currentControllerPad = D_800BE728[i];
+                    currentControllerPad = playerPadTable[i];
                 } else {
                     func_100226F0(idlePad, 6);
                     currentControllerPad = idlePad;
@@ -219,7 +219,7 @@ void func_1504BC38(struct127 *actor) {
 
 f32 func_150AD78C(f32);
 extern f32 D_800991D8;
-extern s16 D_800CC2B2;
+extern s16 playerSteerTarget;
 extern f32 D_800CC2B4;
 
 void func_1504BE2C(struct127 *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
@@ -263,9 +263,9 @@ void func_1504BE2C(struct127 *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
         if (!(randomU32() & 0x3F)) {
             *(s16 *)((u8 *)arg0->playerData + 0x14) = randomU32() % 25000U - 0x30D4;
         }
-        D_800CC2B2 = *(u16 *)((u8 *)arg0->playerData + 0x14);
+        playerSteerTarget = *(u16 *)((u8 *)arg0->playerData + 0x14);
         if (*((u8 *)arg0->playerData + 0x16) != 0) {
-            D_800CC2B2 = D_800CC2B2 / 3;
+            playerSteerTarget = playerSteerTarget / 3;
         }
     }
     if ((D_800C35EA == 0) && (*((u8 *)arg0->playerData + 0x16) == 0)) {
@@ -322,11 +322,11 @@ void func_1504C0E8(struct127 *actor, s32 forcedAnim, f32 arg2) {
 
     f32 diff;
 
-    if (D_800CC2B2 == 0 && (playerData = actor->playerData, playerData->unk12 >= -29) && playerData->unk12 < 30) {
+    if (playerSteerTarget == 0 && (playerData = actor->playerData, playerData->unk12 >= -29) && playerData->unk12 < 30) {
         playerData->unk12 = 0;
     } else {
         playerData = actor->playerData;
-        diff = D_800CC2B2 - playerData->unk12;
+        diff = playerSteerTarget - playerData->unk12;
         diff = (actorFrameDelta / D_800CC2B4) * diff;
         playerData->unk12 += (s16)(s32)diff;
     }
@@ -435,7 +435,7 @@ void func_1504C0E8(struct127 *actor, s32 forcedAnim, f32 arg2) {
     }
 }
 
-extern s32 D_800CC288;
+extern s32 currentButtons;
 
 void func_1504C854(struct127 *actor) {
     s8 temp_v1;
@@ -443,7 +443,7 @@ void func_1504C854(struct127 *actor) {
     struct126 *temp_v0;
     struct126 *temp_v0_2;
 
-    D_800CC288 = actor->playerData->unk8C;
+    currentButtons = actor->playerData->unk8C;
     temp_v0 = actor->playerData;
     temp_v1 = temp_v0->unk8E;
     if (temp_v1 > 0) {

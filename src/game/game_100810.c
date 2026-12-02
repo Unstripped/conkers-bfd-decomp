@@ -297,7 +297,7 @@ typedef struct Game100810Follower {
 
 extern s32 frameTicks;
 extern u8 actors;
-extern void **D_800BE728;
+extern void **playerPadTable;
 extern f32 D_800A0A04;
 extern f32 D_800A0A08;
 extern f32 D_800A0A0C;
@@ -409,7 +409,7 @@ s32 func_150D3A68(Game100810Follower *arg0) {
                 if (index >= 4) {
                     track->state = 1;
                 } else {
-                    lean = *(s8 *)((u8 *)D_800BE728[index] + 3);
+                    lean = *(s8 *)((u8 *)playerPadTable[index] + 3);
                     if (lean >= 0x15) {
                         track->state = 0;
                     } else if (lean < -0x14) {

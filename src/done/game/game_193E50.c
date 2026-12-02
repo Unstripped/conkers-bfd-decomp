@@ -76,7 +76,7 @@ typedef struct EffectDescriptor193E50 {
 
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151EFEB8(void *, s32);
-extern u8 *D_8008CA4C[];
+extern u8 *effectTextureResources[];
 
 void func_15166B50(void *arg0) {
     f32 transform[4][4];
@@ -90,7 +90,7 @@ void func_15166B50(void *arg0) {
         f32 scale = 4000.0f;
         EffectDescriptor193E50 effect;
 
-        effect.resource = D_8008CA4C[0];
+        effect.resource = effectTextureResources[0];
         effect.field04 = 0;
         effect.field08 = 4;
         effect.field0C = 0;
@@ -166,9 +166,9 @@ void func_15166F6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     spriteLoadTexture(arg0, D_800DD228 = &D_8009054C, D_800DD220, &D_800DD230, 0, 0, 0,
                    D_800DD224, 3);
 }
-extern u8 D_80089470;
+extern u8 identityMtx;
 
 DisplayCommand193E50 *func_15166FD8(DisplayCommand193E50 *arg0, s32 arg1, s32 arg2) {
-    { DisplayCommand193E50 *command = arg0++; command->word0 = 0xDA380003; command->word1 = (u32)&D_80089470; }
+    { DisplayCommand193E50 *command = arg0++; command->word0 = 0xDA380003; command->word1 = (u32)&identityMtx; }
     return arg0;
 }

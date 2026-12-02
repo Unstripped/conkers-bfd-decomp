@@ -218,7 +218,7 @@ typedef struct GameB21B0Entry {
 extern GameB21B0Entry D_800D2138[];
 extern u16 D_8008FDBC;
 extern u8 multiplayerActive;
-extern s8 D_800E0C20;
+extern s8 matchOver;
 
 void func_15085710(s16 arg0, s16 arg1, s32 arg2) {
     GameB21B0Rec *p;
@@ -270,7 +270,7 @@ void func_15085710(s16 arg0, s16 arg1, s32 arg2) {
         D_800D2138[arg0].sub.fC = arg2;
         break;
     case 10:
-        if (multiplayerActive != 0 && D_800E0C20 != 0) {
+        if (multiplayerActive != 0 && matchOver != 0) {
             goto done10;
         }
         p = (GameB21B0Rec *)((s32)D_800D2138 + arg0 * 0x1C + 4);

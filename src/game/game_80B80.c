@@ -112,7 +112,7 @@ void actorStopActionList(u8 *, s32);
 void func_1507C324(void *, void *);
 s32 func_151026BC(void *, s16, u8, u8, u8, s32);
 void func_15188810(u8 *, s32, s32);
-extern u16 **D_800BE728;
+extern u16 **playerPadTable;
 
 void func_15054A94(u8 *actor) {
     u8 *anim;
@@ -222,7 +222,7 @@ void func_15054A94(u8 *actor) {
         ready = state[0x197];
         if (state[0x84] == 0) {
             index = (other - &actors) / 0x32C;
-            if (index < 4 && !(*D_800BE728[index] & 0x10)) {
+            if (index < 4 && !(*playerPadTable[index] & 0x10)) {
                 ready = 0;
             }
         }

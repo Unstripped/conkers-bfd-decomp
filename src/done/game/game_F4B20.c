@@ -15,9 +15,9 @@ s32 func_150C7670(void *arg0) {
     return 1;
 }
 void *func_10022EC0(void *, const void *, u32);
-extern u8 D_80089470;
+extern u8 identityMtx;
 
 s32 func_150C773C(void *arg0, s32 arg1) {
-    func_10022EC0(arg0, &D_80089470, 0x40);
+    func_10022EC0(arg0, &identityMtx, 0x40);
     return 1;
 }

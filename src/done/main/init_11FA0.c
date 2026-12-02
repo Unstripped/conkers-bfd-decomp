@@ -5,47 +5,47 @@
  * Boundary evidence: docs/evidence/boundaries/main/main_allocator_transfer_controller_boundaries.md
  */
 
-extern s32 D_80042770;
+extern s32 soundFilterRequested;
 
 void func_80011FA0(s32 arg0) {
-    D_80042770 = arg0;
+    soundFilterRequested = arg0;
 }
-extern s8 D_80041FD9;
-extern s32 D_80042774;
+extern s8 defaultSoundBus;
+extern s32 soundFilterOverride;
 
 void func_80011FB0(s32 arg0) {
-    s32 previous = D_80042774;
+    s32 previous = soundFilterOverride;
 
     if (previous == 3) {
-        D_80041FD9 = 1;
+        defaultSoundBus = 1;
     }
-    D_80042774 = arg0;
+    soundFilterOverride = arg0;
 }
-extern s32 D_80042778;
+extern s32 soundFilterMode;
 
 void func_80011FDC(s32 arg0) {
-    D_80042778 = arg0;
+    soundFilterMode = arg0;
 }
-extern s32 D_8004277C;
+extern s32 soundFilterReleasing;
 
 void func_80011FEC(void) {
-    D_80042770 = D_80042774 = D_80042778 = D_8004277C = 0;
+    soundFilterRequested = soundFilterOverride = soundFilterMode = soundFilterReleasing = 0;
 }
 typedef struct {
     f32 values[2];
 } MainSelectorPair;
 
-extern MainSelectorPair D_8002BA10;
-extern MainSelectorPair D_8002BA18;
+extern MainSelectorPair soundFilterDefaultGains;
+extern MainSelectorPair soundFilterDefaultFrequencies;
 extern u8 *cameras;
 extern u8 *levelSettings;
 extern u8 levelJustLoaded;
 extern f32 frameDelta;
-extern f32 D_80042780[2];
-extern f32 D_80042788[2];
-extern f32 D_80042790;
+extern f32 soundFilterFrequencies[2];
+extern f32 soundFilterGains[2];
+extern f32 soundFilterVolume;
 extern f32 D_80042794;
-extern f32 D_80042798;
+extern f32 soundFilterPhase;
 f32 func_85047D60(f32);
 void func_80008BC0(u8, f32, f32);
 void func_80008B60(u8, u8, u8, u8, s32);
@@ -55,87 +55,87 @@ void func_80012020(void) {
     s32 i;
     f32 volume = 0.0f;
     s32 selector;
-    MainSelectorPair gains = D_8002BA10;
-    MainSelectorPair frequencies = D_8002BA18;
+    MainSelectorPair gains = soundFilterDefaultGains;
+    MainSelectorPair frequencies = soundFilterDefaultFrequencies;
     f32 scale;
 
-    selector = D_80042770;
+    selector = soundFilterRequested;
     if ((*(u32 *)(cameras + 0x5F0) & 1) && !(levelSettings[0x2A] & 1)) {
         selector = 1;
     }
-    if (D_80042774 != 0) {
-        selector = D_80042774;
-    } else if (D_80042778 != 0) {
-        selector = D_80042778;
+    if (soundFilterOverride != 0) {
+        selector = soundFilterOverride;
+    } else if (soundFilterMode != 0) {
+        selector = soundFilterMode;
     }
     if (selector == 6) {
         selector = 0;
     }
     switch (selector) {
         case 1:
-            volume = (13.0f - D_80042790) + D_80042790;
-            D_8004277C = 0;
+            volume = (13.0f - soundFilterVolume) + soundFilterVolume;
+            soundFilterReleasing = 0;
             gains.values[0] = 127.0f;
-            frequencies.values[0] = D_80042780[0] + ((519.0f + func_85047D60(D_80042798 * 0.052359879f) * 200.0f) - D_80042780[0]);
+            frequencies.values[0] = soundFilterFrequencies[0] + ((519.0f + func_85047D60(soundFilterPhase * 0.052359879f) * 200.0f) - soundFilterFrequencies[0]);
             break;
         case 2:
-            D_8004277C = 0;
+            soundFilterReleasing = 0;
             volume = 70.0f;
             gains.values[0] = 127.0f;
-            frequencies.values[0] = func_85047D60(D_80042798 * 0.34906584f) * 200.0f + 450.0f;
+            frequencies.values[0] = func_85047D60(soundFilterPhase * 0.34906584f) * 200.0f + 450.0f;
             break;
         case 3:
-            volume = (52.0f - D_80042790) * 0.08f + D_80042790;
-            D_8004277C = 0;
-            gains.values[0] = D_80042788[0] + (127.0f - D_80042788[0]) * 0.08f;
-            frequencies.values[0] = D_80042780[0] + ((436.0f + func_85047D60(D_80042798 * 0.122173049f) * 282.0f) - D_80042780[0]) * 0.08f;
-            D_80041FD9 = 0;
+            volume = (52.0f - soundFilterVolume) * 0.08f + soundFilterVolume;
+            soundFilterReleasing = 0;
+            gains.values[0] = soundFilterGains[0] + (127.0f - soundFilterGains[0]) * 0.08f;
+            frequencies.values[0] = soundFilterFrequencies[0] + ((436.0f + func_85047D60(soundFilterPhase * 0.122173049f) * 282.0f) - soundFilterFrequencies[0]) * 0.08f;
+            defaultSoundBus = 0;
             break;
         case 4:
-            D_8004277C = 4;
+            soundFilterReleasing = 4;
             gains.values[1] = 127.0f;
             if (levelJustLoaded != 0) {
                 frequencies.values[1] = 400.0f;
             } else {
                 frequencies.values[1] = D_80042784 + (400.0f - D_80042784);
             }
-            D_80041FD9 = 0;
+            defaultSoundBus = 0;
             break;
         case 5:
             gains.values[1] = 127.0f;
             frequencies.values[1] = 520.0f;
-            D_80041FD9 = 0;
+            defaultSoundBus = 0;
             break;
         default:
-            if (D_8004277C == 4) {
+            if (soundFilterReleasing == 4) {
                 frequencies.values[1] = D_80042784 + (11000.0f - D_80042784) * 0.05f;
                 if (frequencies.values[1] < 9000.0f) {
-                    D_8004277C = 4;
+                    soundFilterReleasing = 4;
                 } else {
-                    D_8004277C = 0;
-                    D_80041FD9 = 1;
+                    soundFilterReleasing = 0;
+                    defaultSoundBus = 1;
                 }
             }
             break;
     }
-    D_80042798 += frameDelta;
-    if (volume != D_80042790 || D_80042794 != 1.0f) {
+    soundFilterPhase += frameDelta;
+    if (volume != soundFilterVolume || D_80042794 != 1.0f) {
         scale = volume / 127.0f;
         for (i = 0; i < 3; i++) {
             func_80008BC0((u8)i, scale, 1.0f);
         }
-        D_80042790 = volume;
+        soundFilterVolume = volume;
         D_80042794 = 1.0f;
     }
     for (i = 0; i < 2; i++) {
-        if (frequencies.values[i] != D_80042780[i]) {
+        if (frequencies.values[i] != soundFilterFrequencies[i]) {
             func_80008B60((u8)i, (u8)i, 9, 0, (s32)frequencies.values[i]);
-            D_80042780[i] = frequencies.values[i];
+            soundFilterFrequencies[i] = frequencies.values[i];
         }
-        if (gains.values[i] != D_80042788[i]) {
+        if (gains.values[i] != soundFilterGains[i]) {
             func_80008B60((u8)i, (u8)i, 8, 0, (s32)gains.values[i]);
-            D_80042788[i] = gains.values[i];
+            soundFilterGains[i] = gains.values[i];
         }
     }
-    D_80042770 = 0;
+    soundFilterRequested = 0;
 }

@@ -652,7 +652,7 @@ void func_1505E874(u8, void *);
 void func_1506B078(void);
 extern f32 D_80099478, D_8009947C, D_80099480, D_80099484;
 extern u8 multiplayerActive, currentActorIndex;
-extern s16 D_800CC264;
+extern s16 actorFrameDeltaPercent;
 
 void func_150585F0(u8 *arg0, f32 arg1) {
     Game83300State585F0 *actor;
@@ -694,7 +694,7 @@ void func_150585F0(u8 *arg0, f32 arg1) {
         if (count != 254 && (actor->field1CA != 0 || actor->kind != 1)) {
             actor->count104 = count - 1;
         }
-        actor->timer10C -= D_800CC264;
+        actor->timer10C -= actorFrameDeltaPercent;
         if (actor->field28 < D_80099484 && (actor->flagsF4 & 0x100)) {
             actor->timer10C = 0;
         }
@@ -977,9 +977,9 @@ typedef struct Game83300AnimationRecord {
     u8 pad16[2];
 } Game83300AnimationRecord;
 
-extern u16 D_800860C0[];
-extern f32 D_800860CC[];
-extern u16 D_800860E4[];
+extern u16 pickUpCarrierAnimations[];
+extern f32 pickUpCarrierAnimationSpeeds[];
+extern u16 pickUpCarriedAnimations[];
 extern void *modelDataTable[];
 s32 yawFromXZDelta(f32, f32, s32);
 u32 func_1505E7CC(s32, void *);
@@ -1011,11 +1011,11 @@ void func_1505959C(void *actor, s32 slot, void *arg2) {
     }
     arg2 = (void *)(u32)*((u8 *)actor + 4);
     if ((u32)arg2 == 0x89) selection = 5;
-    actorStartAnimation(other, D_800860C0[selection], D_800860CC[selection],
+    actorStartAnimation(other, pickUpCarrierAnimations[selection], pickUpCarrierAnimationSpeeds[selection],
         0.0f, 0.0f, 0.0f, 0);
     *((u8 *)actor + 0x104) = 0xFE;
     *((u8 *)actor + 0x105) = 0;
-    *((u8 *)actor + 0x106) = func_1505E7CC(D_800860E4[selection], actor);
+    *((u8 *)actor + 0x106) = func_1505E7CC(pickUpCarriedAnimations[selection], actor);
     *(u16 *)((u8 *)actor + 0x84) = 0xFFFF;
     func_1505E874(currentActorIndex, actor);
     if (modelDataTable[*((u8 *)actor + 4)] != 0) {
@@ -1112,10 +1112,10 @@ u8 func_150599C8(Game83300State585F0 *actor, u8 arg1, u16 targetAngle) {
     s16 lo;
     s32 range;
 
-    limit = ((arg1 << 8) + actor->field1E8) * D_800CC264 / 100;
+    limit = ((arg1 << 8) + actor->field1E8) * actorFrameDeltaPercent / 100;
     diff = targetAngle - actor->angle7A;
     if (actor->field1EA != 0) {
-        range = actor->field1EA * D_800CC264 / 100;
+        range = actor->field1EA * actorFrameDeltaPercent / 100;
         hi = actor->field1EC + range;
         lo = actor->field1EC - range;
         if (hi < diff) {
@@ -1157,7 +1157,7 @@ s32 func_15059B54(void *actor, u16 maxTurn) {
         mag = diff ^ 0xFFFF;
     }
     if (*(u16 *)((u8 *)actor + 0x1EA) != 0) {
-        range = *(u16 *)((u8 *)actor + 0x1EA) * D_800CC264 / 100;
+        range = *(u16 *)((u8 *)actor + 0x1EA) * actorFrameDeltaPercent / 100;
         hi = *(u16 *)((u8 *)actor + 0x1EC) + range;
         lo = *(u16 *)((u8 *)actor + 0x1EC) - range;
         if (hi < diff) {
@@ -1195,9 +1195,9 @@ typedef struct Game83300Triangle {
 
 void func_15049350(Game83300Triangle);
 extern s32 D_800D1548;
-extern f32 D_800CC210;
-extern f32 D_800CC214;
-extern f32 D_800CC218;
+extern f32 trianglePlaneNormalX;
+extern f32 trianglePlaneNormalY;
+extern f32 trianglePlaneNormalZ;
 extern f32 actorFrameDelta;
 
 void func_15059C84(void *actor) {
@@ -1276,8 +1276,8 @@ void func_15059C84(void *actor) {
             triangle.vertices[i].values[2] = *(s16 *)((u8 *)actor + 0x190 + i * 6);
         }
         func_15049350(triangle);
-        if (D_800CC214 != 0.0f) {
-            vertical = (-D_800CC210 * x - D_800CC218 * z) / D_800CC214;
+        if (trianglePlaneNormalY != 0.0f) {
+            vertical = (-trianglePlaneNormalX * x - trianglePlaneNormalZ * z) / trianglePlaneNormalY;
             if (vertical > 4.0f || *(s32 *)actor != 1 ||
                 *(*(u8 **)((u8 *)actor + 0x31C) + 0x4E) != 2) {
                 length = sqrtf(x * x + z * z + vertical * vertical);
@@ -1726,12 +1726,12 @@ void func_1505D1C4(f32 x, f32 y, f32 z, s32 arg3, s32 sourceSlot, u16 angle, s32
     func_1505C7D8(obj, 0x19);
     currentActorIndex = saved_state;
 }
-extern u8 D_8009A6D8[];
+extern u8 actorLaunchProfiles[];
 
 void func_1505D2B8(void *actor, u8 index) {
     void *entry;
 
-    entry = (u8 *)D_8009A6D8 + (index * 0x28);
+    entry = (u8 *)actorLaunchProfiles + (index * 0x28);
     *(f32 *)((u8 *)actor + 0x20) = *(f32 *)((u8 *)entry + 0x18);
     *(f32 *)((u8 *)actor + 0x3C) = *(f32 *)((u8 *)entry + 0x14);
     *(f32 *)((u8 *)actor + 0x24) = *(f32 *)((u8 *)entry + 0x1C);
@@ -1766,7 +1766,7 @@ extern f32 D_80099524;
 extern f32 D_80099528;
 extern f32 D_8009952C;
 extern s8 D_800CC26C;
-extern s8 D_800CC26D;
+extern s8 pickUpCandidateTag;
 
 void func_1505D408(void *actor, void *other, f32 dx, f32 dy, f32 dz, f32 distSq, f32 range, s32 slot) {
     f32 scale;
@@ -1808,7 +1808,7 @@ void func_1505D408(void *actor, void *other, f32 dx, f32 dy, f32 dz, f32 distSq,
         return;
     }
     if ((*(s32 *)((u8 *)other + 0xF8) & 0x400) && (*(f32 *)((u8 *)other + 0x28) == 0.0f)) {
-        D_800CC26D = slot + 0x64;
+        pickUpCandidateTag = slot + 0x64;
     }
     dist = sqrtf(distSq);
     inv = 1.0f / dist;
@@ -1898,7 +1898,7 @@ void func_1505D6F0(u8 *arg0, s32 slot) {
     self = (Game83300ContactActor *)arg0;
     contactSlotMask = 0;
     D_800CC26C = 0;
-    D_800CC26D = 0;
+    pickUpCandidateTag = 0;
     count = 25;
     if (self->state == 1) {
         initialDetail = *(u8 **)(D_800CC5EC + slot * 0x32C);
@@ -2099,7 +2099,7 @@ f32 func_1505DF10(void *actor, u8 slot, s16 *angleOut, f32 *horizontalSqOut, f32
 }
 
 void func_100226F0(void *, s32);
-extern u16 D_800C4ED0[];
+extern u16 modelMatrixCounts[];
 
 void func_1505DFDC(Game83300Actor *actor) {
     s32 modelIndex;
@@ -2112,7 +2112,7 @@ void func_1505DFDC(Game83300Actor *actor) {
         modelIndex = actor->modelIndex;
         inner->field_28 = 0;
         func_100226F0((u8 *)inner + 0x40, 0x3A0);
-        temp_v1 = &D_800C4ED0[modelIndex];
+        temp_v1 = &modelMatrixCounts[modelIndex];
         inner->field_41 = *temp_v1 + 1;
         inner->field_211 = (u8)(*temp_v1 + 1);
         inner->field_30 = 0;
@@ -2301,9 +2301,9 @@ void func_1505E0C4(Game83300Actor *actor, u16 *arg1, u8 *arg2, s32 unused, s32 a
     }
 }
 s32 cutsceneActorHasTrack(void *);
-extern u8 D_800C3638;
-extern u8 D_800C3654;
-extern u16 D_800C5A90[];
+extern u8 cutsceneTrackedActorsOnly;
+extern u8 cutsceneRunsNormalActorUpdate;
+extern u16 modelAnimationCounts[];
 
 void actorStartAnimation(Game83300Actor *arg0, u16 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     u16 *entry;
@@ -2312,8 +2312,8 @@ void actorStartAnimation(Game83300Actor *arg0, u16 arg1, f32 arg2, f32 arg3, f32
     Game83300Inner *inner;
 
     model = arg0->modelIndex;
-    if (D_800C3638 != 0) {
-        if (D_800C3654 == 0) {
+    if (cutsceneTrackedActorsOnly != 0) {
+        if (cutsceneRunsNormalActorUpdate == 0) {
             return;
         }
         if (cutsceneActorHasTrack(arg0) != 0) {
@@ -2323,7 +2323,7 @@ void actorStartAnimation(Game83300Actor *arg0, u16 arg1, f32 arg2, f32 arg3, f32
     if (arg0->modelIndex == 0xFF) {
         return;
     }
-    count = D_800C5A90[arg0->modelIndex];
+    count = modelAnimationCounts[arg0->modelIndex];
     if (count == 0) {
         return;
     }
@@ -2335,7 +2335,7 @@ void actorStartAnimation(Game83300Actor *arg0, u16 arg1, f32 arg2, f32 arg3, f32
         func_1505DFDC(arg0);
         return;
     }
-    if (arg1 >= D_800C5A90[model]) {
+    if (arg1 >= modelAnimationCounts[model]) {
         return;
     }
     entry = modelDataTable[model];
@@ -2879,7 +2879,7 @@ void func_100043B4(s32, s32);
 void func_10010AA8(u8 *);
 s32 func_150303E4(void *);
 void func_15188AD0(s32);
-extern u8 *D_800D210C;
+extern u8 *descriptorActorSlots;
 
 #define GAME83300_CLEANUP_ACTOR ((Game83300CleanupActor *)arg0)
 
@@ -2906,22 +2906,22 @@ void actorDestroy(u8 *arg0, s32 arg1) {
                 header = GAME83300_CLEANUP_ACTOR->header;
                 if (header->flags & 0x20) {
                     header->released = 1;
-                    D_800D210C[GAME83300_CLEANUP_ACTOR->slot] = 0;
+                    descriptorActorSlots[GAME83300_CLEANUP_ACTOR->slot] = 0;
                 } else if (header->flags & 1) {
-                    D_800D210C[slot] = 0;
+                    descriptorActorSlots[slot] = 0;
                 } else {
                     header->released = 1;
                     {
-                        u8 *slotEntry = GAME83300_CLEANUP_ACTOR->slot + D_800D210C;
+                        u8 *slotEntry = GAME83300_CLEANUP_ACTOR->slot + descriptorActorSlots;
                         *slotEntry &= 0x80;
                     }
                 }
             } else {
-                entry = slot + D_800D210C;
+                entry = slot + descriptorActorSlots;
                 *entry &= 0x80;
             }
         } else {
-            D_800D210C[slot] = 0;
+            descriptorActorSlots[slot] = 0;
         }
     }
     if (GAME83300_CLEANUP_ACTOR->allocations[0] != 0) func_10004074(GAME83300_CLEANUP_ACTOR->allocations[0]);
@@ -3299,7 +3299,7 @@ extern s32 D_800860F0;
 extern s32 D_8009942C[];
 extern f32 D_80099690;
 extern u8 D_800CC298[];
-extern s32 *D_800C4020[];
+extern s32 *modelVertexGroupStarts[];
 void func_1501B660(void *, f32 *, s32);
 void func_150F1CB0(void *);
 void func_15062D10(s32, s32, s32, s32, s32, s32);
@@ -3346,9 +3346,9 @@ void func_15061B4C(void) {
                     G83_1B4C_STATE->jitter = randomU32() % 5U - 2;
                 }
                 func_15062D10(model, 4, -4, G83_1B4C_STATE->jitter, 0, 0);
-                if (D_800C4020[model] != NULL) {
-                    func_15062E24(model, D_800C4020[model][0], 0x37, 0, (s32)G83_1B4C_STATE->spinB, 2, 1);
-                    func_15062E24(model, D_800C4020[model][1], 0x27, 0x37, (s32)G83_1B4C_STATE->spinA, 1, 0);
+                if (modelVertexGroupStarts[model] != NULL) {
+                    func_15062E24(model, modelVertexGroupStarts[model][0], 0x37, 0, (s32)G83_1B4C_STATE->spinB, 2, 1);
+                    func_15062E24(model, modelVertexGroupStarts[model][1], 0x27, 0x37, (s32)G83_1B4C_STATE->spinA, 1, 0);
                 }
                 G83_1B4C_STATE->spinA += -4.0f * (f32)frameTicks;
                 if (G83_1B4C_STATE->spinA <= 0.0f) {
@@ -3511,7 +3511,7 @@ s32 func_150623F4(u8 *actor) {
     if (actor[0x127] != 0xFF) {
         return 1;
     }
-    if (D_800C3638 != 0 && cutsceneActorHasTrack(actor) != 0) {
+    if (cutsceneTrackedActorsOnly != 0 && cutsceneActorHasTrack(actor) != 0) {
         return 1;
     }
     sum = 0;
@@ -3753,7 +3753,7 @@ void actorSetScale(u8 *actor, f32 xzScale, f32 yScale) {
         func_15062B84(actor);
     }
 }
-extern u8 D_800C4488[];
+extern u8 modelDisplayLists[];
 extern u8 modelStreamBase[];
 
 void func_15062D10(s32 modelIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
@@ -3771,7 +3771,7 @@ void func_15062D10(s32 modelIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     temp_v0 = modelIndex * 4;
     temp_v1 = arg4 * 4;
     if (*(s32 *)(modelStreamBase + temp_v0) != 0) {
-        row = *(u8 **)(*(u8 **)(D_800C4488 + modelIndex * 4) + temp_v1);
+        row = *(u8 **)(*(u8 **)(modelDisplayLists + modelIndex * 4) + temp_v1);
         temp_a2 = *(s32 *)(row + 4 + (arg1 * 8));
         temp_a3 = row + (arg1 * 8);
         temp_v1 = ((temp_a2 >> 0xC) & 0xFFF) + 2;
@@ -3805,8 +3805,8 @@ void func_15062D10(s32 modelIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 }
 void func_15094AB8(s32, s32, s32, f32, s32, s32);
 extern u8 drawBufferIndex;
-extern u8 *D_800C5338[];
-extern void *D_800C6360[];
+extern u8 *modelTextureEntries[];
+extern void *modelSavedTexCoords[];
 
 typedef struct Game83300Slot62E24 {
     s32 active;
@@ -3825,7 +3825,7 @@ void func_15062E24(s32 modelIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     s32 width;
     s32 height;
 
-    if (D_800C6360[modelIndex] != 0) {
+    if (modelSavedTexCoords[modelIndex] != 0) {
         for (i = 0; i != 0x19; i++) {
             if (((Game83300Slot62E24 *)actors)[i].active == 0) {
                 continue;
@@ -3836,8 +3836,8 @@ void func_15062E24(s32 modelIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
             if (((Game83300Slot62E24 *)actors)[i].visible == 0) {
                 continue;
             }
-            width = *(u16 *)(D_800C5338[modelIndex] + (arg5 * 0xC) + 8);
-            height = *(u16 *)(D_800C5338[modelIndex] + (arg5 * 0xC) + 0xA);
+            width = *(u16 *)(modelTextureEntries[modelIndex] + (arg5 * 0xC) + 8);
+            height = *(u16 *)(modelTextureEntries[modelIndex] + (arg5 * 0xC) + 0xA);
             if (arg6 != 0) {
                 width *= 2;
                 height *= 2;
@@ -3845,7 +3845,7 @@ void func_15062E24(s32 modelIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
             target = ((Game83300Slot62E24 *)actors)[i].buffers[drawBufferIndex];
             if (target != 0) {
                 target += arg1 * 0x10;
-                func_15094AB8((s32)target, (s32)((s32 *)D_800C6360[modelIndex] + arg3), arg2,
+                func_15094AB8((s32)target, (s32)((s32 *)modelSavedTexCoords[modelIndex] + arg3), arg2,
                               (f32)arg4, height, width);
             }
         }
@@ -3883,7 +3883,7 @@ void func_15062FC0(Game83300MorphObject *actor, s32 arg1, u8 unused,
         return;
     }
     if (arg1 != -1) {
-        offset = D_800C4020[actor->modelIndex][arg1] * 0x10;
+        offset = modelVertexGroupStarts[actor->modelIndex][arg1] * 0x10;
         target = (Game83300MorphVertex *)((u8 *)target + offset);
         source = (Game83300MorphVertex *)((u8 *)source + offset);
     }

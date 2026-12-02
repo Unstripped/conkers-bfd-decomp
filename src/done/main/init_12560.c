@@ -52,7 +52,7 @@ void *func_8502B020(s32 *, s32, ...);
 void func_851F2960(s32, s32);
 void func_851F2DFC(s32, s32);
 void func_851F2E4C(s32, s32);
-extern s16 D_800427F4;
+extern s16 mp3ClipId;
 
 void func_8001263C(s32 arg0, s32 volume, s32 pan) {
     void *resource;
@@ -60,7 +60,7 @@ void func_8001263C(s32 arg0, s32 volume, s32 pan) {
 
     size = 0;
     resource = func_8502B020(&size, 2, 0x16, arg0);
-    D_800427F4 = arg0;
+    mp3ClipId = arg0;
     if ((resource != 0) && (size != 0)) {
         func_851F2D6C(volume, 0);
         func_851F2DFC(pan, 1);

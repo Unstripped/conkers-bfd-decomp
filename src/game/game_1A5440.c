@@ -185,7 +185,7 @@ typedef struct D2E1Follower {
 } D2E1Follower;
 
 s32 func_150490A8(void *);
-extern s32 D_8008CA4C[];
+extern s32 effectTextureResources[];
 extern f32 D_800A71E0;
 
 void func_15178268(D2E1Follower *arg0) {
@@ -317,6 +317,6 @@ void func_15178268(D2E1Follower *arg0) {
             sector = 9;
         }
     }
-    arg0->field10 = D_8008CA4C[sector];
+    arg0->field10 = effectTextureResources[sector];
     arg0->flipFlags ^= 0x100;
 }

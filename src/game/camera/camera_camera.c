@@ -25,14 +25,14 @@ void func_1512C490(void *);
 extern s32 maxPlayerIndex;
 extern s32 D_800894B0;
 extern f32 D_800A34D0;
-extern s32 D_800BEA08;
+extern s32 unscaledFrameTicks;
 extern u8 gamePaused;
 extern u8 D_800C35EA;
 extern s32 scriptedCameraActive;
 extern struct108 *cameras;
 
 void func_15122AE0(void) {
-    f32 scale = (f32)D_800BEA08 * D_800A34D0;
+    f32 scale = (f32)unscaledFrameTicks * D_800A34D0;
     s32 i;
     struct108 *camera;
 
@@ -83,10 +83,10 @@ void func_1512317C(struct108 *);
 void func_15123568(u8 *);
 void func_15125924(u8 *);
 extern f32 D_800A34D4;
-extern void **D_800BE728;
+extern void **playerPadTable;
 extern s32 currentLevel;
 extern u8 D_800DBFF4[];
-extern u16 D_800BE710[];
+extern u16 playerButtonsPressed[];
 
 void func_15122C5C(struct108 *camera) {
     f32 x;
@@ -115,8 +115,8 @@ void func_15122C5C(struct108 *camera) {
         *position = *(Vec3f *)&camera->unk2EC;
     }
     index = camera->playerIndex;
-    camera->controllerInput = D_800BE728[index];
-    camera->pressedButtons = D_800BE710[index];
+    camera->controllerInput = playerPadTable[index];
+    camera->pressedButtons = playerButtonsPressed[index];
     *(Vec3f *)&camera->unk304 = *position;
     camera->unk358 = camera->unk35C;
     *(Vec3f *)&camera->unk2C8 = *eye;
@@ -467,7 +467,7 @@ extern f32 D_800A34F0;
 extern f32 D_800A34F4;
 extern f32 D_800A34F8;
 extern u8 multiplayerActive;
-extern u8 D_800BEA0C;
+extern u8 slowMotionDivisor;
 extern f32 D_800DC000;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15123A54 CURRENT (5742) */
@@ -535,7 +535,7 @@ void func_15123A54(u8 *arg0) {
                     if ((temp_v1 != 0) || ((*(u8 *)((u8 *)(arg0) + 0x8E4)) != 0)) {
                         temp_v0 = (*(u8 *)((u8 *)(arg0) + 0x8E4));
                         if ((temp_v0 != 0) && (temp_v1 != 0)) {
-                            temp_t6 = temp_v0 + D_800BEA08;
+                            temp_t6 = temp_v0 + unscaledFrameTicks;
                             temp_v1 = temp_t6 & 0xFF;
                             (*(u8 *)((u8 *)(arg0) + 0x8E4)) = temp_t6;
                             if (temp_v1 >= 0x10) {
@@ -561,7 +561,7 @@ void func_15123A54(u8 *arg0) {
                         (*(f32 *)((u8 *)(arg0) + 0x39C)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x37C)) * D_800A34DC);
                         if (((s32) (*(u8 *)((u8 *)(arg0) + 0x8E4)) < 0xF) && !(*(*(u16 **)((u8 *)(arg0) + 0x36C)) & 4)) {
                             if ((*(s16 *)((u8 *)(arg0) + 0x298)) == 0) {
-                                (*(s32 *)((u8 *)(arg0) + 0x8E8)) -= D_800BEA08;
+                                (*(s32 *)((u8 *)(arg0) + 0x8E8)) -= unscaledFrameTicks;
                                 if ((*(s32 *)((u8 *)(arg0) + 0x8E8)) <= 0) {
                                     (*(u8 *)((u8 *)(arg0) + 0x8E4)) = 0U;
                                 } else if (fabsf((*(f32 *)((u8 *)(arg0) + 0x37C)) - ((*(f32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x3D0))) + 0x40)) - 180.0f)) <= 2.0f) {
@@ -582,8 +582,8 @@ void func_15123A54(u8 *arg0) {
             (*(f32 *)((u8 *)(arg0) + 0x39C)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x37C)) * D_800A34E0);
         }
         sp114 = (*(f32 *)((u8 *)(arg0) + 0x39C));
-        if (D_800BEA0C != 0) {
-            (*(f32 *)((u8 *)(arg0) + 0x37C)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x37C)) + (1.0f * (*(f32 *)((u8 *)(arg0) + 0x7E0)) * (f32) D_800BEA08));
+        if (slowMotionDivisor != 0) {
+            (*(f32 *)((u8 *)(arg0) + 0x37C)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x37C)) + (1.0f * (*(f32 *)((u8 *)(arg0) + 0x7E0)) * (f32) unscaledFrameTicks));
             temp_fv0 = (*(f32 *)((u8 *)(arg0) + 0x37C)) * D_800A34E4;
             (*(f32 *)((u8 *)(arg0) + 0x39C)) = temp_fv0;
             sp114 = temp_fv0;
@@ -707,7 +707,7 @@ void func_15123A54(u8 *arg0) {
                     (*(f32 *)((u8 *)(arg0) + 0x3B4)) = 2.0f;
                     (*(f32 *)((u8 *)(arg0) + 0x3B8)) = 3.0f;
                 }
-                if (D_800BEA0C == 0) {
+                if (slowMotionDivisor == 0) {
                     if ((*(u8 *)((u8 *)(arg0) + 0x600)) != 0) {
                         if (((*(s16 *)((u8 *)(arg0) + 0x73C)) != 0) || (multiplayerActive != 0)) {
                             springApproach((f32 *) (arg0 + 0x370), (*(f32 *)((u8 *)(arg0) + 0x374)), (f32 *) (arg0 + 0x258), 8.0f, 10.0f, (*(f32 *)((u8 *)(arg0) + 0x7B4)));
@@ -1453,7 +1453,6 @@ void func_15125C40(CameraCameraTransition *arg0) {
     }
 }
 extern s16 D_80084480;
-extern u16 D_800BE710[];
 extern u8 D_800C3671;
 
 void func_15125DB4(u8 *camera) {
@@ -1479,7 +1478,7 @@ void func_15125DB4(u8 *camera) {
             *(u16 *)(camera + 0x36A) |= 0x10;
             *status &= ~0xF;
         } else {
-            *(u16 *)(camera + 0x36A) = D_800BE710[*(s16 *)(camera + 0x368)];
+            *(u16 *)(camera + 0x36A) = playerButtonsPressed[*(s16 *)(camera + 0x368)];
         }
         if (mode == 3 || mode == 0xD || mode == 0x1A || mode == 0x2A) {
             status = *(u16 **)(camera + 0x36C);

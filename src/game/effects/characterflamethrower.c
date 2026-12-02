@@ -37,8 +37,8 @@ void func_1519CDB0(struct CharacterFlamethrowerActor *arg0, f32 arg1, s32 arg2);
 void func_10010F30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void (*jetDestroyHooks[])(void *);
 extern void (*jetDestroyHooks2[])(void *);
-extern void (*D_8008F8B4[])(void *);
-extern void (*D_8008F8C0[])(void);
+extern void (*flameFinishCallbacks[])(void *);
+extern void (*flameFinishHooks[])(void);
 void func_15199980(void *arg0);
 void func_100111C8(u16 arg0);
 struct CharacterFlamethrowerPanel;
@@ -178,7 +178,7 @@ void func_1519582C(void) {
     panelListFirst = panelListLast = 0;
     nextAutoPanelKey = -2;
 }
-extern u32 D_800B0E58[];
+extern u32 textureResourceAddresses[];
 
 #define CfCmdOp(i) (*(s8 *)((i) + (Gfx *)commands))
 s32 func_15195868(s32 commands, s32 texture, s32 occurrence, s32 *count) {
@@ -197,7 +197,7 @@ s32 func_15195868(s32 commands, s32 texture, s32 occurrence, s32 *count) {
         if (CfCmdOp(index) == -0x21) {
             return -1;
         }
-        if ((*(index + (Gfx *)commands)).words.w1 == D_800B0E58[texture] || texture == 0) {
+        if ((*(index + (Gfx *)commands)).words.w1 == textureResourceAddresses[texture] || texture == 0) {
             if (occurrence-- < 1) {
                 tile = CfCmdOp(index);
                 if (tile != -0xE) {
@@ -825,9 +825,9 @@ typedef struct D3YMidJet {
     u8 newestFadeStep;
 } D3YMidJet;
 
-extern void (*D_8008F894[])(void *);
-extern void (*D_8008F89C[])(void *);
-extern s32 (*D_8008F880[])(void *);
+extern void (*jetUpdateHooks[])(void *);
+extern void (*jetUpdateHooks2[])(void *);
+extern s32 (*jetKeepAliveHooks[])(void *);
 void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1);
 
 s32 func_15196748(CharacterFlamethrowerActor *arg0) {
@@ -912,13 +912,13 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
         } while (--count != 0 && index != arg0->point_end);
     }
     if (jet->update64 != -1) {
-        D_8008F894[jet->update64](arg0);
+        jetUpdateHooks[jet->update64](arg0);
     }
     if (jet->update68 != -1) {
-        D_8008F89C[jet->update68](arg0);
+        jetUpdateHooks2[jet->update68](arg0);
     }
     if (jet->keepAliveHookIndex != -1) {
-        if (D_8008F880[jet->keepAliveHookIndex](arg0) == 0) {
+        if (jetKeepAliveHooks[jet->keepAliveHookIndex](arg0) == 0) {
             return 0;
         }
     }
@@ -987,7 +987,7 @@ Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
 Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-extern CharacterFlamethrowerTexel D_800915B0;
+extern CharacterFlamethrowerTexel jetRibbonTexture;
 extern s32 textureLutMode;
 
 Gfx *func_15197148(u8 *actor, Gfx *gdl, s16 cameraIndex) {
@@ -1021,13 +1021,13 @@ Gfx *func_15197148(u8 *actor, Gfx *gdl, s16 cameraIndex) {
                 CharacterFlamethrowerTexture texture;
                 s32 texel;
 
-                texel = D_800915B0.texel;
+                texel = jetRibbonTexture.texel;
                 texture.image = &texel;
-                texture.format = D_800915B0.format;
-                texture.width = D_800915B0.width;
-                texture.height = D_800915B0.height;
-                texture.field8 = D_800915B0.field8;
-                texture.field9 = D_800915B0.field9;
+                texture.format = jetRibbonTexture.format;
+                texture.width = jetRibbonTexture.width;
+                texture.height = jetRibbonTexture.height;
+                texture.field8 = jetRibbonTexture.field8;
+                texture.field9 = jetRibbonTexture.field9;
                 gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)&texture, 0, 0, 0x100, 0x100, 0, 4, 0, &flag, 3);
             }
             gdl = effectGfxSetEnvColor(gdl, settings->shade, settings->shade, settings->shade, 0xFF, &flag);
@@ -1176,12 +1176,12 @@ Gfx *func_15197148(u8 *actor, Gfx *gdl, s16 cameraIndex) {
 f32 func_151979F8(s32 unused) {
     return D_800A8AA4;
 }
-extern s32 D_800A8A40;
-extern s32 D_800A8A48;
+extern s32 jetPowerTunableName;
+extern s32 characterFlamethrowerSourcePath;
 extern f32 D_800A8AA8;
 
 f32 func_15197A0C(s32 unused) {
-    return (f32)func_151422C0(0xA, &D_800A8A40, 1, 0x1F4, &D_800A8A48, 0x8CC) * D_800A8AA8;
+    return (f32)func_151422C0(0xA, &jetPowerTunableName, 1, 0x1F4, &characterFlamethrowerSourcePath, 0x8CC) * D_800A8AA8;
 }
 
 extern f32 D_800A8AAC;
@@ -1574,7 +1574,7 @@ extern CharacterFlamethrowerCollisionActor actors[];
 
 s32 func_1505D024(void *, s32, u16, s32);
 s32 func_1518D1C0(void *, s16, s16, u8, u8, s32, void *);
-extern u8 D_800A8A84;
+extern u8 characterFlamethrowerHitLabel;
 extern f32 D_800CC2E4;
 extern f32 D_800CC2E8;
 extern f32 D_800CC2EC;
@@ -1619,7 +1619,7 @@ s32 func_15198570(CharacterFlamethrowerActor *flame) {
         distance = dx * dx + dy * dy + dz * dz;
         if (distance < radius * radius) {
             func_1505D024(actors, 0x60006, actor->unk7A, ((s32)state->identity - (s32)actors) / 0x32C);
-            func_1518D1C0(actors, 0xB, 0, 1, ((u8 *)flame)[0xC], ((u8 *)flame)[1], &D_800A8A84);
+            func_1518D1C0(actors, 0xB, 0, 1, ((u8 *)flame)[0xC], ((u8 *)flame)[1], &characterFlamethrowerHitLabel);
             while (index != flame->point_index) {
                 flame->point_index++;
                 if (flame->point_index == flame->point_capacity) {
@@ -1689,7 +1689,7 @@ typedef struct CharacterFlamethrowerGroups {
     u8 ids[3];
 } CharacterFlamethrowerGroups;
 
-extern CharacterFlamethrowerGroups D_8008F8A0;
+extern CharacterFlamethrowerGroups jetTouchedEffectKinds;
 extern u8 effectListHeads[];
 extern s8 effectTraversalDepth;
 extern void *effectTraversalNext[];
@@ -1725,7 +1725,7 @@ s32 func_1519897C(CharacterFlamethrowerActor *arg0) {
 
     state = arg0->state;
     points[0] = arg0->points;
-    groups = D_8008F8A0;
+    groups = jetTouchedEffectKinds;
     owner = state->identity;
     if (*(void **)((u8 *)owner + 0x31C) == 0) {
         return 0;
@@ -2004,8 +2004,8 @@ void func_151993B4(CharacterFlamethrowerActor *actor) {
     state->flags6 |= 1;
     state->flags6 |= 4;
 }
-extern u8 D_800A8A9C;
-extern CharacterFlamethrowerSlot *D_800E0900[];
+extern u8 flameOwnerUniqueIds;
+extern CharacterFlamethrowerSlot *flameOwnerScenePoints[];
 
 void func_151993E4(CharacterFlamethrowerActor *actor) {
     CharacterFlamethrowerState *state;
@@ -2020,7 +2020,7 @@ void func_151993E4(CharacterFlamethrowerActor *actor) {
     index = 0;
     found = 0;
     uniqueId = identity->uniqueId;
-    ids = &D_800A8A9C;
+    ids = &flameOwnerUniqueIds;
     do {
         if (uniqueId == *ids) {
             found = 1;
@@ -2030,7 +2030,7 @@ void func_151993E4(CharacterFlamethrowerActor *actor) {
         }
     } while ((found == 0) && (index < 6));
     if (found != 0) {
-        D_800E0900[index]->active = 0;
+        flameOwnerScenePoints[index]->active = 0;
     }
 }
 void func_1519944C(CharacterFlamethrowerActor *actor) {
@@ -2046,7 +2046,7 @@ void func_1519944C(CharacterFlamethrowerActor *actor) {
     index = 0;
     found = 0;
     uniqueId = identity->uniqueId;
-    ids = &D_800A8A9C;
+    ids = &flameOwnerUniqueIds;
     do {
         if (uniqueId == *ids) {
             found = 1;
@@ -2056,7 +2056,7 @@ void func_1519944C(CharacterFlamethrowerActor *actor) {
         }
     } while ((found == 0) && (index < 6));
     if (found != 0) {
-        D_800E0900[index]->active = 1;
+        flameOwnerScenePoints[index]->active = 1;
     }
 }
 typedef struct {
@@ -2105,8 +2105,8 @@ typedef struct {
 
 void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 s32 func_1519C09C(s32, f32 *, u8, u8, u8, u8, u8, s32);
-extern void (*D_8008F8A4[])(void *);
-extern s16 (*D_8008F8B8[])(void);
+extern void (*flameInitHooks[])(void *);
+extern s16 (*flameSoundFns[])(void);
 
 void *func_151994B8(s32 extraSize, CharacterFlamethrowerSetup *setup, u8 option, s32 extra) {
     CharacterFlamethrowerActor *result;
@@ -2166,12 +2166,12 @@ void *func_151994B8(s32 extraSize, CharacterFlamethrowerSetup *setup, u8 option,
             state = result->state;
             func_10022EC0(state, &initial, 0x154);
             if (initial.seed.sound != -1) {
-                state->flameSound = D_8008F8B8[initial.seed.sound]();
+                state->flameSound = flameSoundFns[initial.seed.sound]();
             } else {
                 state->flameSound = 0;
             }
             if (initial.seed.initialize != -1) {
-                D_8008F8A4[initial.seed.initialize](result);
+                flameInitHooks[initial.seed.initialize](result);
             }
             if (setup->flags & 1) {
                 state->lightNode = (void *)func_1519C09C((s32)result, spawn.position.values,
@@ -2233,11 +2233,11 @@ void func_15199980(void *actor) {
     state = ((CharacterFlamethrowerActor *)actor)->state;
     hookIndexA = state->finishHook;
     if (hookIndexA != -1) {
-        D_8008F8C0[hookIndexA]();
+        flameFinishHooks[hookIndexA]();
     }
     hookIndexB = state->finishCallback;
     if (hookIndexB != -1) {
-        D_8008F8B4[hookIndexB](actor);
+        flameFinishCallbacks[hookIndexB](actor);
     }
     attached = state->lightNode;
     if (attached != 0) {
@@ -2267,8 +2267,8 @@ typedef struct CharacterFlamethrowerAttachment {
     CharacterFlamethrowerShortPosition *position;
 } CharacterFlamethrowerAttachment;
 
-extern s32 (*D_8008F8C4[])(CharacterFlamethrowerActor *);
-extern void (*D_8008F8BC[])(CharacterFlamethrowerActor *);
+extern s32 (*flameKeepAliveHooks[])(CharacterFlamethrowerActor *);
+extern void (*flameUpdateHooks[])(CharacterFlamethrowerActor *);
 void func_1519BE1C(Vec3f *, Vec3f *, f32, f32);
 
 s32 func_15199A10(CharacterFlamethrowerActor *actor) {
@@ -2285,7 +2285,7 @@ s32 func_15199A10(CharacterFlamethrowerActor *actor) {
     if ((actor->pointCount < 2) && (actor->flags1E & 8)) {
         return 0;
     }
-    if ((state->callback48 != -1) && (D_8008F8C4[state->callback48](actor) == 0)) {
+    if ((state->callback48 != -1) && (flameKeepAliveHooks[state->callback48](actor) == 0)) {
         return 0;
     }
     index = actor->point_end;
@@ -2312,7 +2312,7 @@ s32 func_15199A10(CharacterFlamethrowerActor *actor) {
         }
     }
     if (state->callback38 != -1) {
-        D_8008F8BC[state->callback38](actor);
+        flameUpdateHooks[state->callback38](actor);
     }
     state->flags150 &= ~1;
     if (actor->pointCount > 0) {
@@ -2874,7 +2874,7 @@ void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_1508B20C(f32, f32, f32, f32);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, s32, void *, void *, void *, f32 *, s32, s32, f32);
-extern void (*D_8008F8A8[])(void *);
+extern void (*flameTrailHooks[])(void *);
 extern u8 defaultVertexColors[];
 
 s32 func_1519A9A4(FxCfA9A4Actor *actor) {
@@ -3145,7 +3145,7 @@ s32 func_1519A9A4(FxCfA9A4Actor *actor) {
     }
     callback = state->callback35;
     if (callback != -1) {
-        D_8008F8A8[callback](actor);
+        flameTrailHooks[callback](actor);
     }
     if ((state->flags150 & 2) && (actor->count >= 2)) {
         if (actor->flags1E & 2) {
@@ -3401,7 +3401,7 @@ void func_1519BEB8(CharacterFlamethrowerActor *actor) {
     index = 0;
     found = 0;
     uniqueId = identity->uniqueId;
-    ids = &D_800A8A9C;
+    ids = &flameOwnerUniqueIds;
     do {
         if (uniqueId == *ids) {
             found = 1;
@@ -3411,7 +3411,7 @@ void func_1519BEB8(CharacterFlamethrowerActor *actor) {
         }
     } while ((found == 0) && (index < 6));
     if (found != 0) {
-        D_800E0900[index]->active = 0;
+        flameOwnerScenePoints[index]->active = 0;
     }
 }
 void func_1519BF20(CharacterFlamethrowerActor *actor) {
@@ -3427,7 +3427,7 @@ void func_1519BF20(CharacterFlamethrowerActor *actor) {
     index = 0;
     found = 0;
     uniqueId = identity->uniqueId;
-    ids = &D_800A8A9C;
+    ids = &flameOwnerUniqueIds;
     do {
         if (uniqueId == *ids) {
             found = 1;
@@ -3437,7 +3437,7 @@ void func_1519BF20(CharacterFlamethrowerActor *actor) {
         }
     } while ((found == 0) && (index < 6));
     if (found != 0) {
-        D_800E0900[index]->active = 1;
+        flameOwnerScenePoints[index]->active = 1;
     }
 }
 void func_1519BF8C(void) {

@@ -1472,7 +1472,7 @@ s32 func_15079A98(s32 slot) {
                   actor->position_z - (f32)point->z,
                   0);
 }
-extern s16 D_800CC264;
+extern s16 actorFrameDeltaPercent;
 extern f32 D_800CC388;
 extern f32 D_800CC398;
 
@@ -2154,7 +2154,7 @@ extern GameA28B0ScriptCommand scriptOpcodeHandlers[];
 void actorRunScript(GameA28B0ScriptState *state) {
     if ((state->timer != 0) && (state->command != 0)) {
         if (state->timer != 25500) {
-            state->timer -= D_800CC264;
+            state->timer -= actorFrameDeltaPercent;
         }
         if ((state->timer >= 50000) || (state->timer == 0)) {
             state->timer = 0;

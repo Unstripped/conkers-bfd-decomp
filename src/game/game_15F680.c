@@ -893,7 +893,7 @@ typedef struct Game15F680TextureLocals {
 } Game15F680TextureLocals;
 
 s32 textureResourceLoad(s32, s32 *, s32, s32);
-extern Game15F680TextureCommand D_80090B60[];
+extern Game15F680TextureCommand effectTextureDescriptors[];
 
 typedef struct Game15F680Command {
     u32 w0;
@@ -908,9 +908,9 @@ s32 func_15133EEC(s32 displayList, u16 entry, u8 arg2, s32 arg3) {
     s32 result;
     s32 offset;
 
-    source = *D_80090B60[entry].source;
-    mode = D_80090B60[entry].mode;
-    count = D_80090B60[entry].count;
+    source = *effectTextureDescriptors[entry].source;
+    mode = effectTextureDescriptors[entry].mode;
+    count = effectTextureDescriptors[entry].count;
     result = textureResourceLoad(source, &offset, arg3, 0);
     { Game15F680Command *command = (Game15F680Command *)displayList; displayList += sizeof(Game15F680Command); command->w0 = _SHIFTL(0xDB, 24, 8) | _SHIFTL(6, 16, 8) | _SHIFTL(arg2 * 4, 0, 16); command->w1 = result; }
     if (mode == 2) {

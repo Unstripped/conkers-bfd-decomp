@@ -30,7 +30,7 @@ Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
 Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
 void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
-extern s32 D_80090B60[][3];
+extern s32 effectTextureDescriptors[][3];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
 
@@ -49,7 +49,7 @@ Gfx *func_1515BBF0(Gfx *gfx, u8 *effect, s32 unused) {
     gdl = effectGfxSetEnvColor(effectGfxSetGeometryMode(gfx, *(s32 *)(effect + 0x30), *(s32 *)(effect + 0x34)),
         envR, envG, envB, envA, &state);
     gdl = effectGfxSetPrimColor(gdl, 0, 0, primR, primG, primB, primA, &state);
-    gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)D_80090B60[effect[0x10]],
+    gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)effectTextureDescriptors[effect[0x10]],
         *(s32 *)(effect + 0x18), 0, 0, 0, effect[0x10], 0, 0, &state, 3);
     gdl = effectGfxSetCombine(gdl, effect[0x2C], &state);
     if (effect[0x11] & 2) {

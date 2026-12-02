@@ -55,7 +55,7 @@ typedef struct {
 } D2G1BoundsY;
 
 extern s32 D_800D2C28[];
-extern u8 D_800D2C68;
+extern u8 objectCollisionPass;
 extern s32 pendingTriangleCount;
 extern R5BVtxTri *collisionTriangles;
 extern R5BBoundsXZ *collisionTriangleBounds;
@@ -112,7 +112,7 @@ void func_15001460(R5BCmd *commands) {
             } else if (opcode == 1) {
                 vertexAddress = (commands + commandIndex)->w1;
                 if (((vertexAddress >> 24) & 0xF) != 0) {
-                    vertexAddress = D_800D2C28[(vertexAddress >> 24) & 0xF] + vertexAddress - (D_800D2C68 << 24);
+                    vertexAddress = D_800D2C28[(vertexAddress >> 24) & 0xF] + vertexAddress - (objectCollisionPass << 24);
                 }
                 vtxCount = ((s32)(commands + commandIndex)->w0 >> 12) & 0xFF;
                 opcode = (s16)(((s32)(commands + commandIndex)->w0 >> 1) & 0x7F); // FAKE: opcode is reused for the vertex start index; a separate local gives fdiff 1
@@ -563,8 +563,8 @@ void func_15002560(void *node, void *next) {
     }
 }
 extern s32 D_800BE5D0;
-extern s16 D_800DBE2A;
-extern s16 D_800DBE2C;
+extern s16 levelCollisionNodeCount;
+extern s16 levelCollisionLeafCount;
 extern s16 D_800DBE28;
 s32 func_1502B5C8(u32 *, s32, s32, s32);
 void func_150183D0(s16, s32, s32, s32);
@@ -575,8 +575,8 @@ void func_150025FC(void) {
     s32 sp1C;
     s32 temp_a3;
 
-    sp20 = (s32)D_800DBE2C;
-    temp_v0 = D_800DBE2A;
+    sp20 = (s32)levelCollisionLeafCount;
+    temp_v0 = levelCollisionNodeCount;
     D_800DBE28 = (s16)((((temp_v0 + 7) / 8) + 0xF) & 0xFFF0);
     sp1C = func_1502B5C8(0, 2, 5, currentLevel * 2);
     temp_a3 = func_1502B5C8(0, 2, 5, (currentLevel * 2) + 1);

@@ -18,7 +18,7 @@ extern u8 D_800BE590;
 extern u16 D_800BE598[];
 extern s32 D_800BE5A8[];
 extern u8 *actorDescriptors;
-extern u8 D_800D2100;
+extern u8 actorDescriptorCount;
 
 void func_15016850(void) {
     s32 i;
@@ -29,7 +29,7 @@ void func_15016850(void) {
 
     D_800BE590 = 0;
     size = 0;
-    for (i = 0; i < D_800D2100; i++) {
+    for (i = 0; i < actorDescriptorCount; i++) {
         id = *(u8 *)((s32)actorDescriptors + i * 0x30 + 4);
         found = 0;
         for (j = 0; j < D_800BE590; j++) {
@@ -68,7 +68,7 @@ void func_15017114(s32 arg0) {
     s32 count;
 
     data = 0;
-    count = D_800D2100;
+    count = actorDescriptorCount;
     pathPointTables = func_10003C40(count * sizeof(*pathPointTables), 1, 0, 0);
     pathPointCounts = func_10003C40(count * sizeof(*pathPointCounts), 1, 0, 0);
     func_100226F0(pathPointTables, count * sizeof(*pathPointTables));
@@ -79,7 +79,7 @@ void func_15017114(s32 arg0) {
         pathPointCounts[index] = 2;
     }
     if (func_1502B7F0(&data, 2, 0x10, arg0) != 0) {
-        for (index = D_800D2101; index < D_800D2100; index++) {
+        for (index = D_800D2101; index < actorDescriptorCount; index++) {
             if (((Game43D00Entry *)data)[index - D_800D2101].offset != 0) {
                 pathPointCounts[index] = ((Game43D00Entry *)data)[index - D_800D2101].kind;
                 pathPointTables[index] = (void *)(((Game43D00Entry *)data)[index - D_800D2101].offset + data);

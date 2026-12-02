@@ -123,15 +123,15 @@ extern f32 D_800A19C8;
 extern f32 D_800A19CC;
 extern f32 D_800A19D0;
 extern f32 D_800A19D4;
-extern u16 D_800BE710;
-extern void **D_800BE728;
+extern u16 playerButtonsPressed;
+extern void **playerPadTable;
 extern s32 currentLevel;
 extern u8 currentActorIndex;
 extern s8 D_800CBDD3;
-extern u8 D_800CC26D;
+extern u8 pickUpCandidateTag;
 extern s32 D_800CC280;
 extern void *currentControllerPad;
-extern s32 D_800CC288;
+extern s32 currentButtons;
 extern u8 actors[];                             /* unknown layout; byte-addressed storage */
 extern u8 D_800CC5FC[];                             /* unknown layout; byte-addressed storage */
 extern u8 D_800D121C[];                             /* unknown layout; byte-addressed storage */
@@ -194,15 +194,15 @@ void func_150F34F4(u8 *arg0) {
     ((Game120950Actor *) arg0)->field_AB = 1;
     ((Game120950Actor *) arg0)->field_80 = 1;
     ((Game120950Actor *) arg0)->field_222 = 0;
-    D_800CC288 = (s32) D_800BE710;
-    temp_t2 = *D_800BE728;
+    currentButtons = (s32) playerButtonsPressed;
+    temp_t2 = *playerPadTable;
     temp_v0 = currentActorIndex;
     currentControllerPad = temp_t2;
     if ((maxPlayerIndex >= (s32) temp_v0) && (*(((u8 *) D_800DDE3C) + temp_v0) != 0) && (D_800DDDC8[temp_v0] > 0.75f) && (menuState != 2)) {
         ((Game120950Input *) temp_t2)->stickX = 0;
         ((Game120950Input *) currentControllerPad)->stickY = 0;
         ((Game120950Input *) currentControllerPad)->buttons = 0U;
-        D_800CC288 = 0;
+        currentButtons = 0;
     }
     temp_v0_2 = ((Game120950Actor *) arg0)->field_103;
     ((Game120950Actor *) arg0)->field_F8 = (s32) (((Game120950Actor *) arg0)->field_F8 | 0x40);
@@ -240,18 +240,18 @@ void func_150F34F4(u8 *arg0) {
         ((Game120950Actor *) arg0)->field_232 = 7;
         ((Game120950Actor *) arg0)->field_218 = 0;
         ((Game120950Actor *) arg0)->field_44 = (f32) (var_fv1 * D_800A1988);
-        if ((D_800CC288 & 0xC000) || (((Game120950Actor *) arg0)->field_28 > 100.0f)) {
+        if ((currentButtons & 0xC000) || (((Game120950Actor *) arg0)->field_28 > 100.0f)) {
             ((Game120950Actor *) arg0)->field_232 = 8;
             ((Game120950Actor *) arg0)->field_102 = 1U;
         }
         func_15052590(arg0);
-        if (D_800CC26D != 0) {
+        if (pickUpCandidateTag != 0) {
             if (((Game120950Actor *) arg0)->field_28 > 30.0f) {
                 commandArg = 0xFF010074;
                 func_1506E8D8();
-                func_1505959C(actors + ((D_800CC26D - 100) * 0x32C), (s32) currentActorIndex);
+                func_1505959C(actors + ((pickUpCandidateTag - 100) * 0x32C), (s32) currentActorIndex);
                 ((Game120950Actor *) arg0)->field_102 = 1U;
-                ((Game120950Actor *) arg0)->field_13C = (u8) D_800CC26D;
+                ((Game120950Actor *) arg0)->field_13C = (u8) pickUpCandidateTag;
             }
             ((Game120950Actor *) arg0)->field_20 = 23.0f;
         }
@@ -405,14 +405,14 @@ block_80:
             sp58 = 50.0f;
         }
         if (!(((Game120950Input *) currentControllerPad)->buttons & 0x10)) {
-            temp_v0_5 = D_800CC26D;
+            temp_v0_5 = pickUpCandidateTag;
             if ((temp_v0_5 != 0) && (temp_v1_2 == 0)) {
                 temp_a2 = actors + ((temp_v0_5 - 100) * 0x32C);
                 if (((Game120950Actor *) temp_a2)->field_28 == 0.0f) {
                     ((Game120950Actor *) arg0)->field_20 = 20.0f;
                     ((Game120950Actor *) arg0)->field_18 = (f32) (((Game120950Actor *) temp_a2)->field_18 + 70.0f);
-                    func_1505959C(actors + ((D_800CC26D - 100) * 0x32C), (s32) currentActorIndex);
-                    ((Game120950Actor *) arg0)->field_13C = (u8) D_800CC26D;
+                    func_1505959C(actors + ((pickUpCandidateTag - 100) * 0x32C), (s32) currentActorIndex);
+                    ((Game120950Actor *) arg0)->field_13C = (u8) pickUpCandidateTag;
                     commandArg = 0xFF010074;
                     func_1506E8D8();
                 }
@@ -434,7 +434,7 @@ block_80:
                     commandArg = 0x76;
                     func_1506E8D8();
                 }
-            } else if ((D_800CC288 & 0x2000) && (((Game120950Actor *) arg0)->field_103 == 0)) {
+            } else if ((currentButtons & 0x2000) && (((Game120950Actor *) arg0)->field_103 == 0)) {
                 var_v1_2 = 0;
                 if (currentLevel == 0x3C) {
                     var_v0_2 = (u8 *) D_800CC5FC;

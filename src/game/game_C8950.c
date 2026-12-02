@@ -445,20 +445,20 @@ s32 func_1509C2A4(void) {
     }
     return 1;
 }
-extern s8 D_8008FDA8;
-extern s8 D_800BE3DF;
+extern s8 activeSaveSlot;
+extern s8 savedGameLevel;
 extern s32 nextLevel;
-extern u8 D_800C35C4;
-extern u8 D_800D2E43;
+extern u8 pendingCutscene;
+extern u8 autosavePending;
 
 void saveGameOnLevelChange(void) {
-    if ((D_800D2E43 != 0) && (D_800D2E44 == 0) &&
+    if ((autosavePending != 0) && (D_800D2E44 == 0) &&
         (func_1509C2A4() != 0)) {
-        D_800BE3DF = nextLevel;
-        if (D_800C35C4 == 0) {
-            saveRequestSaveGame(D_8008FDA8);
+        savedGameLevel = nextLevel;
+        if (pendingCutscene == 0) {
+            saveRequestSaveGame(activeSaveSlot);
         }
-        D_800D2E43 = 0;
+        autosavePending = 0;
     }
 }
 s32 func_1509C414(s32 arg0) {

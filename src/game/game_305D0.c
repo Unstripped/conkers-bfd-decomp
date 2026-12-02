@@ -12,8 +12,8 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern s32 D_800B0E30;
-extern s32 D_800B0E34;
+extern s32 vertexBlendGroups;
+extern s32 vertexBlendGroupCounts;
 extern s32 levelAssetCommands[];
 extern s32 groundHits[];
 void func_15001460(void *);
@@ -30,15 +30,15 @@ typedef struct {
 void func_15003120(s32 arg0, s32 arg1, s32 arg2) {
     s32 i;
 
-    ((s32 *)D_800B0E30)[arg0] = arg2;
-    ((u8 *)D_800B0E34)[arg0] = 0;
+    ((s32 *)vertexBlendGroups)[arg0] = arg2;
+    ((u8 *)vertexBlendGroupCounts)[arg0] = 0;
     if (arg2 != 0) {
-        ((Game305D0Reloc **)D_800B0E30)[arg0] = (Game305D0Reloc *)((u8 *)((Game305D0Reloc **)D_800B0E30)[arg0] + arg1);
-        for (i = 0; ((Game305D0Reloc **)D_800B0E30)[arg0][i].start != 0; i++) {
-            ((Game305D0Reloc **)D_800B0E30)[arg0][i].start += arg1;
-            ((Game305D0Reloc **)D_800B0E30)[arg0][i].end += arg1;
+        ((Game305D0Reloc **)vertexBlendGroups)[arg0] = (Game305D0Reloc *)((u8 *)((Game305D0Reloc **)vertexBlendGroups)[arg0] + arg1);
+        for (i = 0; ((Game305D0Reloc **)vertexBlendGroups)[arg0][i].start != 0; i++) {
+            ((Game305D0Reloc **)vertexBlendGroups)[arg0][i].start += arg1;
+            ((Game305D0Reloc **)vertexBlendGroups)[arg0][i].end += arg1;
         }
-        ((u8 *)D_800B0E34)[arg0] = i;
+        ((u8 *)vertexBlendGroupCounts)[arg0] = i;
     }
 }
 typedef struct {
@@ -62,11 +62,11 @@ typedef struct {
     u8 assetList;
 } Game305D0Scene;
 
-extern s32 D_800B0E10[4];
+extern s32 levelAssetVertices[4];
 extern s32 D_800B0E20[4];
-extern u32 D_800B0E40[4];
-extern s8 D_800B0E38;
-extern Game305D0AssetEntry *D_800B0E50;
+extern u32 levelAssetVertexCounts[4];
+extern s8 levelAssetEntryCount;
+extern Game305D0AssetEntry *levelAssetEntries;
 extern Game305D0Scene *levelSettings;
 extern s32 *D_80082B20[];
 void *func_10003C40(s32, s32, s32, s32);
@@ -95,19 +95,19 @@ void func_150031EC(s32 level) {
         level = 0;
     }
     entries = func_1502B6BC((u32 *)&success, 0, &count, 2, 4, level);
-    D_800B0E50 = entries;
+    levelAssetEntries = entries;
     for (i = 1; i != 4; i++) {
         levelAssetCommands[i] = 0;
-        D_800B0E10[i] = 0;
-        D_800B0E40[i] = 0;
+        levelAssetVertices[i] = 0;
+        levelAssetVertexCounts[i] = 0;
     }
     func_150034B4();
     if (success != 0) {
-        D_800B0E30 = (s32)func_10003C40(count * 4, 1, 0, 0);
-        D_800B0E34 = (s32)func_10003C40(count, 1, 0, 0);
-        func_100226F0((void *)D_800B0E34, count);
-        func_100226F0((void *)D_800B0E30, count);
-        D_800B0E38 = count;
+        vertexBlendGroups = (s32)func_10003C40(count * 4, 1, 0, 0);
+        vertexBlendGroupCounts = (s32)func_10003C40(count, 1, 0, 0);
+        func_100226F0((void *)vertexBlendGroupCounts, count);
+        func_100226F0((void *)vertexBlendGroups, count);
+        levelAssetEntryCount = count;
         for (index = 0; index < count; index++) {
             asset = entries[index].asset;
             if (asset != NULL && entries[index].present != 0) {
@@ -124,14 +124,14 @@ void func_150031EC(s32 level) {
                 if (index < 4) {
                     levelAssetCommands[index] = asset->commands;
                     commands = levelAssetCommands[index];
-                    D_800B0E10[index] = (s32)(asset + 1);
-                    D_800B0E40[index] = (commands - (u32)(asset + 1)) >> 4;
+                    levelAssetVertices[index] = (s32)(asset + 1);
+                    levelAssetVertexCounts[index] = (commands - (u32)(asset + 1)) >> 4;
                     D_800B0E20[index] = asset->field8;
                     if (index == 0) {
                         func_150039BC(asset->resource);
                         commands = levelAssetCommands[index];
                     }
-                    func_150049A4((void *)commands, D_800B0E10[index] + 0xFF000000, (s32)asset);
+                    func_150049A4((void *)commands, levelAssetVertices[index] + 0xFF000000, (s32)asset);
                     func_1510CE60(levelAssetCommands[index], 0, 1, 0x3F, 0);
                 } else {
                     func_150049A4((void *)asset->commands, 0, (s32)asset);
@@ -149,34 +149,34 @@ void func_150031EC(s32 level) {
         }
     }
 }
-extern s32 D_800B0E58[];
-extern s8 D_800BC448[];
+extern s32 textureResourceAddresses[];
+extern s8 textureResourceStates[];
 extern s32 currentLevel;
-extern s32 D_800D9F58;
-extern s32 D_800D9F5C;
-extern u8 D_800D9F60;
+extern s32 textureResourceFirstUsed;
+extern s32 textureResourceLastUsed;
+extern u8 textureResourceAgeOnlyAfterLoad;
 
 void func_150034B4(void) {
     s32 i;
 
     for (i = 0; i < 0x1E52; i++) {
-        D_800B0E58[i] = -1;
-        D_800BC448[i] = 0;
+        textureResourceAddresses[i] = -1;
+        textureResourceStates[i] = 0;
     }
-    D_800D9F58 = 0xFFFF;
-    D_800D9F5C = -1;
+    textureResourceFirstUsed = 0xFFFF;
+    textureResourceLastUsed = -1;
     if ((currentLevel != 1) && (currentLevel != 0x32)) {
-        D_800D9F60 = 0;
+        textureResourceAgeOnlyAfterLoad = 0;
         return;
     }
-    D_800D9F60 = 1;
+    textureResourceAgeOnlyAfterLoad = 1;
 }
 void func_10004074(s32);
 void *func_10003C40(s32, s32, s32, s32);
 void func_10004514(s32, s32, s32, s32);
 extern u8 D_1A37E0;
-extern u16 D_80091D20;
-extern s16 D_800B87A0;
+extern u16 textureResourceStoredSizes;
+extern s16 textureResourceDecompressedSizes;
 extern s16 D_800BC444;
 
 void func_15003570(void) {
@@ -190,9 +190,9 @@ void func_15003570(void) {
 
     buf = func_10003C40(0x10, 1, 2, 0);
     rom = (u32)&D_1A37E0;
-    dst = &D_800B87A0;
+    dst = &textureResourceDecompressedSizes;
     for (i = 0; i < 0x1E52; i++) {
-        if ((&D_80091D20)[i]) {} // FAKE: extra size-IV reference ties its priority with the store IV (lower bit wins: size IV s2, store IV s3)
+        if ((&textureResourceStoredSizes)[i]) {} // FAKE: extra size-IV reference ties its priority with the store IV (lower bit wins: size IV s2, store IV s3)
         if (rom & 1) {
             rom--;
             odd = 1;
@@ -203,7 +203,7 @@ void func_15003570(void) {
         p = odd + buf;
         val = (p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3];
         dst[i] = val;
-        rom += (&D_80091D20)[i] + odd;
+        rom += (&textureResourceStoredSizes)[i] + odd;
     }
     func_10004074((s32)buf);
 }
@@ -220,14 +220,14 @@ typedef struct {
 
 void collisionSetCommit(s32);
 s32 func_15002878(void);
-extern s32 D_8003809C;
+extern s32 scratchBuffer;
 extern s32 D_800D2C2C;
-extern s8 D_800D2C68;
+extern s8 objectCollisionPass;
 extern s32 D_800D3668[1];
 extern s32 D_800D366C;
 extern s32 pendingTriangleCount;
 extern s32 collisionTriangles;
-extern s8 D_800DBE62;
+extern s8 levelGeometryReady;
 extern s32 placedObjectCount;
 extern Game305D0Record *placedObjects;
 
@@ -239,9 +239,9 @@ void func_15003668(s32 arg0) {
     s32 start;
     Game305D0Record *record;
 
-    D_800DBE62 = 0;
+    levelGeometryReady = 0;
     func_15001970();
-    D_800D2C68 = 0;
+    objectCollisionPass = 0;
     collisionSetBegin(0);
     collisionSetAddCommands(levelAssetCommands[0]);
     func_15002754();
@@ -260,7 +260,7 @@ void func_15003668(s32 arg0) {
         }
     }
     func_15002754();
-    D_800D2C68 = 1;
+    objectCollisionPass = 1;
     D_800D2C2C = 0;
     index = 0;
     for (secondOffset = 0; index < placedObjectCount; index++, secondOffset += 0xA0) {
@@ -276,12 +276,12 @@ void func_15003668(s32 arg0) {
         }
     }
     collisionSetCommit(2);
-    D_800D2C68 = 0;
+    objectCollisionPass = 0;
     groundHits[0] = 0;
     groundHits[1] = collisionTriangles << 8;
     collisionSelectSet(0);
     size = (func_15002878() + 7) & ~7;
-    D_800D3668[0] = D_8003809C;
+    D_800D3668[0] = scratchBuffer;
     D_800D366C = D_800D3668[0] + size;
     collisionSelectSet(2);
 }
@@ -289,18 +289,17 @@ void func_15001A08(void);
 void func_15001BC8(s32, s16 *, s16 *);
 void func_15001CEC(s32);
 void func_150025FC(void);
-extern s16 D_800DBE2A;
-extern s16 D_800DBE2C;
-extern s8 D_800DBE62;
+extern s16 levelCollisionNodeCount;
+extern s16 levelCollisionLeafCount;
 
 void func_150038A0(void) {
     func_15001A08();
-    func_15001BC8(0, &D_800DBE2A, &D_800DBE2C);
+    func_15001BC8(0, &levelCollisionNodeCount, &levelCollisionLeafCount);
     func_15001BC8(1, 0, 0);
     func_15001CEC(2);
     collisionSelectSet(0);
     func_150025FC();
-    D_800DBE62 = 1;
+    levelGeometryReady = 1;
 }
 /* Descriptive role: flat_asset_find_cached_index.
  * Evidence: docs/evidence/assets/naming/model_resource_role_names.md.
@@ -309,7 +308,7 @@ s32 func_1500390C(s32 cachedAddress) {
     s32 resourceIndex;
 
     for (resourceIndex = 0; resourceIndex < 0x1E52; resourceIndex++) {
-        if (cachedAddress == D_800B0E58[resourceIndex]) {
+        if (cachedAddress == textureResourceAddresses[resourceIndex]) {
             return resourceIndex;
         }
     }

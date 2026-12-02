@@ -5,7 +5,7 @@
  * Boundary evidence: docs/evidence/boundaries/main/main_system_wrapper_boundaries.md
  */
 
-extern u16 *D_8002AAE8[2];
+extern u16 *framebuffers[2];
 extern s32 framebufferWidth;
 extern s32 framebufferHeight;
 
@@ -21,18 +21,18 @@ extern VideoMode D_8002ABE0;
 extern f32 D_800380A0;
 extern f32 D_800380A4;
 extern u8 drawBufferIndex;
-extern u16 *D_800BE9C4;
+extern u16 *depthBuffer;
 
 void func_800039C0(void) {
     framebufferWidth = 0x124;
     framebufferHeight = 0xD8;
     D_800380A0 = (f32)framebufferWidth / 292.0f;
     D_800380A4 = (f32)framebufferHeight / 216.0f;
-    D_800BE9C4 = (u16 *)func_80003C40(framebufferWidth * framebufferHeight * 2, 0xFF, 3, 0);
+    depthBuffer = (u16 *)func_80003C40(framebufferWidth * framebufferHeight * 2, 0xFF, 3, 0);
     func_80003ACC(0, 0, 0);
     func_85015FBC(framebufferWidth, framebufferHeight);
     func_800247C0(D_80000300 == 2 ? &D_8002ABE0 : &D_8002AB90);
-    func_80024830(D_8002AAE8[drawBufferIndex ^ 1]);
+    func_80024830(framebuffers[drawBufferIndex ^ 1]);
 }
 
 void func_80003ACC(s32 red, s32 green, s32 blue) {
@@ -44,7 +44,7 @@ void func_80003ACC(s32 red, s32 green, s32 blue) {
     u32 color;
 
     byteCount = (u32)framebufferWidth * (u32)framebufferHeight * 2;
-    pixels = D_8002AAE8[0];
+    pixels = framebuffers[0];
     if (pixels != 0) {
         color = (((u32)red << 8) & 0xF800) | (((u32)green << 3) & 0x7C0) | ((blue >> 2) & 0x3E) | 1;
         count = (s32)byteCount >> 1;
@@ -53,7 +53,7 @@ void func_80003ACC(s32 red, s32 green, s32 blue) {
             pixels = &(*(u16 (*)[])second)[i + 1];
             pixels[-1] = color;
         }
-        second = D_8002AAE8[1];
+        second = framebuffers[1];
         for (i = 0; i < count; i++) {
             second[i] = color;
         }

@@ -52,8 +52,8 @@ s32 func_10010F30(s32, s32, s32, s32, s32);
 void func_1000E2F4(s32);
 void func_151D66F0(s32, s32);
 void func_151254F4(void *, s32);
-extern s32 frameTicks, D_800BEA08;
-extern u8 D_800BEA0C;
+extern s32 frameTicks, unscaledFrameTicks;
+extern u8 slowMotionDivisor;
 
 void func_151041E4(Game131620Effect *arg0) {
     Game131620Frame *animation;
@@ -82,7 +82,7 @@ void func_151041E4(Game131620Effect *arg0) {
             Game131620Actor *source = (Game131620Actor *)arg0->field_14;
             Game131620Actor *owner = (Game131620Actor *)arg0->field_10;
             arg0->field_1A = 1;
-            D_800BEA0C = 1;
+            slowMotionDivisor = 1;
             func_100176C4();
             func_10010F30(0x5B2, 0x7FFF, 0, 0, 0);
             func_10010F30(0x5B2, 0x7FFF, 127, -100, 0);
@@ -95,7 +95,7 @@ void func_151041E4(Game131620Effect *arg0) {
         break;
     case 1: {
         s32 level = arg0->field_1B;
-        level += D_800BEA08 * 10;
+        level += unscaledFrameTicks * 10;
         if (level >= 255) {
             arg0->field_1B = 255;
             arg0->field_1A = 2;
@@ -105,11 +105,11 @@ void func_151041E4(Game131620Effect *arg0) {
         }
     } break;
     case 2:
-        if (D_800BEA08 < arg0->field_18) {
-            arg0->field_18 -= D_800BEA08;
+        if (unscaledFrameTicks < arg0->field_18) {
+            arg0->field_18 -= unscaledFrameTicks;
         } else {
             Game131620Actor *laterOwner = (Game131620Actor *)arg0->field_10;
-            D_800BEA0C = 0;
+            slowMotionDivisor = 0;
             func_1000E2F4(0);
             func_151254F4(laterOwner->camera318, laterOwner->index13F);
             laterOwner->camera318->field674 = 0.0f;
@@ -118,7 +118,7 @@ void func_151041E4(Game131620Effect *arg0) {
         break;
     case 3: {
         s32 amount = arg0->field_1B;
-        amount -= D_800BEA08 * 10;
+        amount -= unscaledFrameTicks * 10;
         if (amount <= 0) {
             effectNodeDestroy(arg0);
             func_151D66F0(0, 0);

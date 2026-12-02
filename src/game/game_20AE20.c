@@ -35,7 +35,7 @@ s8 D_800E0A86;
 void (*fadeCompleteCallback)(void);
 u8 D_800E0A8C;
 s32 menuStateTimer;
-u8 D_800E0A94;
+u8 menuOpacity;
 u8 menuFadeAlpha;
 s8 menuPendingScreen;
 u8 D_800E0A97;
@@ -50,13 +50,13 @@ s8 D_800E0AC0[16];
 u8 D_800E0AD0[0x20];
 u8 D_800E0AF0[0x98];
 u8 **D_800E0B88;
-u8 D_800E0B8C;
+u8 choicePickEnabled;
 s8 D_800E0B90[4];
 u8 menuState;
-u8 D_800E0B95;
+u8 previousMenuState;
 u8 fadeOverlayAlpha;
-u8 D_800E0B97;
-u8 D_800E0B98;
+u8 menuPulseAlpha;
+u8 menuPulseFalling;
 u8 D_800E0B99;
 s16 menuButtons;
 u8 *previewActors[4];
@@ -65,7 +65,7 @@ s8 D_800E0BB1;
 u8 D_800E0BB8[16];
 s8 D_800E0BC8[4];
 s16 D_800E0BCC;
-s8 D_800E0BCE[2];
+s8 partnerActorIndex[2];
 s8 D_800E0BD0;
 u8 D_800E0BD1;
 s8 D_800E0BD2;
@@ -75,19 +75,19 @@ u8 **textStringTable;
 u8 D_800E0BDC;
 s8 modeOptions[0x1C];
 s8 D_800E0C00[16];
-s16 D_800E0C10[2];
-s32 D_800E0C18[2];
-s8 D_800E0C20;
+s16 bestLapTimes[2];
+s32 raceTotalTimes[2];
+s8 matchOver;
 
-extern s8 D_8008FE54[23];
-extern s8 D_8008FE6C[23];
-extern s8 D_8008FE84[23];
+extern s8 modeOptionDefaults[23];
+extern s8 modeOptionMinimums[23];
+extern s8 modeOptionMaximums[23];
 
 void func_151DD970(void) {
     s32 i;
 
     for (i = 0; i < 23; i++) {
-        modeOptions[i] = D_8008FE54[i];
+        modeOptions[i] = modeOptionDefaults[i];
     }
 }
 
@@ -95,8 +95,8 @@ void func_151DD9E4(void) {
     s32 i;
 
     for (i = 0; i < 23; i++) {
-        if (modeOptions[i] < D_8008FE6C[i] || D_8008FE84[i] < modeOptions[i]) {
-            modeOptions[i] = D_8008FE54[i];
+        if (modeOptions[i] < modeOptionMinimums[i] || modeOptionMaximums[i] < modeOptions[i]) {
+            modeOptions[i] = modeOptionDefaults[i];
         }
     }
 }
@@ -109,7 +109,7 @@ void func_1000E934(void);
 void func_1000F1A8(void);
 extern s8 playerActorCount;
 extern s8 humanPlayerCount;
-extern s8 D_8008FDA4;
+extern s8 saveLoadStep;
 extern s8 pauseRequested;
 extern u8 D_800D2E40;
 
@@ -117,7 +117,7 @@ void func_151DDBA0(void) {
     D_800D2E40 = 0;
     func_1501C730(6, 0x1D, 0, 0, 1);
     menuState = 3;
-    D_8008FDA4 = 0;
+    saveLoadStep = 0;
     pauseRequested = 0;
     func_151E557C();
     func_1000F1A8();
@@ -166,20 +166,20 @@ void func_151DE85C(void);
 
 void func_151DE7D4(void) {
     menuStateTimer = 0;
-    D_800E0B97 = 0;
-    D_800E0B98 = 0;
+    menuPulseAlpha = 0;
+    menuPulseFalling = 0;
     D_800E0A8C = 0;
     inputLockoutFrames = 2;
     func_151DE85C();
 }
 void saveRequestLoadOptions(void);
 extern u8 fadeSpeed;
-extern s8 D_8008FE30;
+extern s8 optionsLoaded;
 
 void func_151DE81C(void) {
     fadeSpeed = 4;
     fadeOverlayAlpha = 0;
-    if (D_8008FE30 == 0) {
+    if (optionsLoaded == 0) {
         saveRequestLoadOptions();
     }
 }
@@ -193,7 +193,7 @@ void func_151DE85C(void) {
     menuState = 3;
     D_8008FD80 = 1;
     inputLockoutFrames = 2;
-    D_8008FDA4 = 0;
+    saveLoadStep = 0;
     *(s8 *)((u8 *)D_8008FDD4 + 0x3E) = 0;
     *(s8 *)((u8 *)D_8008FDD4 + 0x2B) = 5;
     *(s8 *)((u8 *)D_8008FDD4 + 0x2C) = (s8) *(s8 *)((u8 *)D_8008FDD4 + 0x2B);
@@ -222,11 +222,17 @@ void *findActorByUniqueId(u8);
 s32 func_151F2CDC(void);
 void func_151E7E9C(void);
 extern f32 menuSlideOffset;
-extern u8 D_8008FE34;
+extern u8 optionsCursor;
 extern s8 D_8008FEF8;
 extern u8 D_800AB800[];
 extern s8 D_800BE9EC, currentActorIndex;
 extern void *currentActor;
+enum SoundOutputMode {
+    SOUND_OUTPUT_STEREO = 0,
+    SOUND_OUTPUT_SURROUND = 1,
+    SOUND_OUTPUT_MONO = 2
+};
+
 extern s8 D_800E0BE9;
 extern s32 unlockFlags;
 void func_151E3344(s32, s32, s32, s32, s32);
@@ -267,17 +273,17 @@ void func_151DF1BC(void) {
         if (alpha >= 0x100) alpha = 0xFF;
     }
     menuFadeAlpha = alpha;
-    alpha = (D_800E0A94 * alpha) >> 8;
+    alpha = (menuOpacity * alpha) >> 8;
     if (alpha >= 0xFE) alpha = 0xFF;
     if (D_8008FEF8 == 0) {
         func_151E3344(0x200200, 0, 1, (u8)alpha, 1);
-        if (D_8008FE34 == 9 && (*(u16 *)(D_8008FDD4 + 0x20) & 0xC)) {
+        if (optionsCursor == 9 && (*(u16 *)(D_8008FDD4 + 0x20) & 0xC)) {
             func_151E7E9C();
             func_1000DE1C(D_800E0A97, 0);
             D_800E0A97 = func_1000EA94(D_800E0BE9);
         }
         buttons = *(u16 *)(D_8008FDD4 + 0x20);
-        if ((buttons & 0x10) && D_8008FE34 == 0x15 && menuSlideOffset == 0.0f) {
+        if ((buttons & 0x10) && optionsCursor == 0x15 && menuSlideOffset == 0.0f) {
             menuPendingScreen = 1;
             *(u16 *)(D_8008FDD4 + 0x20) &= 0xFFCF;
         }
@@ -319,10 +325,10 @@ void func_150432BC(f32);
 void func_150432FC(s16, s16);
 void menuLoadSavedGame(void);
 extern s8 D_80082BC0;
-extern s8 D_8008FDA8;
+extern s8 activeSaveSlot;
 extern s8 menuChoice;
-extern u8 D_800AB814[];
-extern u8 D_800AB818[];
+extern u8 saveSlotScoreFormat[];
+extern u8 saveSlotTimeFormat[];
 extern u8 D_800AB828[];
 extern u8 D_800AB82C[];
 extern u8 D_800AB830[];
@@ -331,8 +337,8 @@ extern u8 D_800AB838[];
 extern u8 D_800AB83C[];
 extern u8 D_800AB840[];
 extern s16 D_800BE3DC;
-extern s8 D_800BE3DF;
-extern u8 D_800BE3E0;
+extern s8 savedGameLevel;
+extern u8 savedWarpEntry;
 extern s32 D_800BE3E4;
 extern Game20BDA0Record saveSlots[];
 
@@ -342,7 +348,7 @@ void menuSaveSlotScreen(void) {
     s32 sound;
     s32 score;
 
-    alpha = D_800E0A94;
+    alpha = menuOpacity;
     sound = 0;
     slot = *(s8 *)(D_8008FDD4 + 0x2C) - 3;
     if (menuChoice < 2) {
@@ -375,7 +381,7 @@ void menuSaveSlotScreen(void) {
             func_150432BC(0.75f);
             y = 2;
         }
-        hudLayoutQueueAt(0x70, y + 0x33, 0, (s32)D_800AB814, score);
+        hudLayoutQueueAt(0x70, y + 0x33, 0, (s32)saveSlotScoreFormat, score);
         func_150432BC(1.0f);
         {
             u32 seconds;
@@ -386,7 +392,7 @@ void menuSaveSlotScreen(void) {
             seconds = time % 60;
             time /= 60;
             minutes = time % 60;
-            hudLayoutQueueAt(0xA4, 0x33, 0, (s32)D_800AB818, time / 60, minutes, seconds);
+            hudLayoutQueueAt(0xA4, 0x33, 0, (s32)saveSlotTimeFormat, time / 60, minutes, seconds);
         }
     }
     func_1504332C(0xFF, 0xFF, 0xFF, alpha);
@@ -413,7 +419,7 @@ void menuSaveSlotScreen(void) {
                 menuState = 7;
                 fadeCompleteCallback = menuLoadSavedGame;
                 fadeSpeed = 3;
-                D_8008FDA8 = slot;
+                activeSaveSlot = slot;
                 D_800BE3DC = -1;
                 D_80082BC0 = 0;
                 character = saveSlots[slot].character;
@@ -431,14 +437,14 @@ void menuSaveSlotScreen(void) {
             if (menuChoice == 3) {
                 menuChoice = 0;
                 saveRequestEraseGame(slot);
-                D_800BE3DF = 0x29;
-                D_800BE3E0 = 0;
+                savedGameLevel = 0x29;
+                savedWarpEntry = 0;
                 D_800BE3E4 = 0;
                 func_15017790();
                 saveSlots[slot].status = 0x18;
                 saveSlots[slot].score = 0;
                 saveSlots[slot].index = -1;
-                D_8008FDA4 = 0;
+                saveLoadStep = 0;
             } else {
                 menuChoice = 1;
             }
@@ -456,12 +462,12 @@ void func_151E22BC(void);
 extern s8 D_8008FDA0;
 extern s8 D_8008FDC4;
 extern s8 D_8008FDDC;
-extern s8 D_8008FDE0;
+extern s8 modeOptionsChanged;
 extern s8 D_8008FE40;
-extern s8 D_8008FE9B[];
+extern s8 menuPageEntryCounts[];
 extern s8 D_8008FE9C[];
-extern s8 D_8008FEC4[];
-extern s8 D_800AB68C[];
+extern s8 defaultSlotChoices[];
+extern s8 modeMenuEntries[];
 extern s8 D_800AB691[];
 extern u8 D_800AB844[];
 extern u8 D_800AB848[];
@@ -480,7 +486,7 @@ void func_151E0424(void) {
     s32 x;
     s32 v;
 
-    alpha = D_800E0A94;
+    alpha = menuOpacity;
     if (*(s8 *)(D_8008FDD4 + 0x2C) != 0) {
         shade = alpha;
         if (menuPendingScreen != -1) {
@@ -490,9 +496,9 @@ void func_151E0424(void) {
                 menuFadeAlpha = 0;
                 D_8008FDD4[0x3F] = menuPendingScreen;
                 if (menuPendingScreen == 2) {
-                    D_8008FDE0 = 0;
+                    modeOptionsChanged = 0;
                     D_8008FDDC = 1;
-                    D_8008FE34 = 0;
+                    optionsCursor = 0;
                 }
                 func_151E22BC();
                 menuPendingScreen = -1;
@@ -514,10 +520,10 @@ void func_151E0424(void) {
                 alpha = 0xFF;
             }
         }
-        count = D_8008FE9B[*(s8 *)(D_8008FDD4 + 0x2C)];
+        count = menuPageEntryCounts[*(s8 *)(D_8008FDD4 + 0x2C)];
         D_8008FDA0 = 0;
         D_8008FDC4 = 0;
-        D_800E0B8C = 0;
+        choicePickEnabled = 0;
         if (*(u16 *)(D_8008FDD4 + 0x20) & 0xC) {
             menuChoice = 1 - menuChoice;
             func_10010F30(0x62D, 0x4650, 0x40, 0, 0);
@@ -558,7 +564,7 @@ void func_151E0424(void) {
             x = 0x8C - ((count * 0x1C) >> 1);
             for (fade = 0; fade < count; fade++) {
                 func_150432FC(0x53, x);
-                item = *(s16 *)((u8 *)D_800AB68C + (sum + fade) * 10);
+                item = *(s16 *)((u8 *)modeMenuEntries + (sum + fade) * 10);
                 if (fade == sel && menuChoice == 0) {
                     item += 1;
                 }
@@ -589,7 +595,7 @@ void func_151E0424(void) {
                 modeOptions[0] = *(s8 *)(D_8008FDD4 + 0x41);
                 v = D_800AB691[*(s8 *)(D_8008FDD4 + 0x42) * 10];
                 if (v < 0) {
-                    D_800E0B90[0] = D_8008FEC4[(-v - 1) << 2];
+                    D_800E0B90[0] = defaultSlotChoices[(-v - 1) << 2];
                 } else {
                     D_800E0B90[0] = 0;
                 }
@@ -605,7 +611,7 @@ void func_151E0424(void) {
 void hudLayoutSetFlags(u8);
 void func_151E2404(void);
 extern s8 D_800AB690[];
-extern s32 D_800AB754[];
+extern s32 modeOptionRowMasks[];
 extern u8 D_800AB850[];
 
 void func_151E09DC(void) {
@@ -615,16 +621,16 @@ void func_151E09DC(void) {
     func_1504332C(0xFF, 0xFF, 0xFF, 0xFF);
     hudLayoutQueueAt(0x94, 0x7E, 1, (s32)D_800AB850, 0x1A);
     hudLayoutSetFlags(0x81);
-    sp24 = D_800AB754[D_800AB690[*(s8 *)(D_8008FDD4 + 0x42) * 10]];
+    sp24 = modeOptionRowMasks[D_800AB690[*(s8 *)(D_8008FDD4 + 0x42) * 10]];
     if (menuPendingScreen == 0) {
         *(u16 *)(D_8008FDD4 + 0x20) &= 0xFFDF;
         alpha = menuFadeAlpha - (frameTicks << 5);
         if (alpha <= 0) {
             D_8008FDD4[0x3F] = 0;
-            if (D_8008FDE0 != 0) {
+            if (modeOptionsChanged != 0) {
                 func_151E2404();
             }
-            D_8008FDE0 = 0;
+            modeOptionsChanged = 0;
             menuPendingScreen = -1;
             return;
         }
@@ -653,7 +659,7 @@ typedef struct Game20BDA0G20BRec {
     s8 pad9;
 } Game20BDA0G20BRec;
 extern s8 D_8008FE44[];
-extern s32 D_8008FEA4[];
+extern s32 baseChoiceMasks[];
 extern u8 D_800AB854[];
 extern u16 D_800BE930[];
 void menuSpawnPreviewActor(s32, s32);
@@ -699,11 +705,11 @@ void func_151E0B70(void) {
         menuFadeAlpha = alpha;
     }
     func_1504332C(0xFF, 0xFF, 0xFF, alpha);
-    if (((Game20BDA0G20BRec *)D_800AB68C)[*(s8 *)(D_8008FDD4 + 0x42)].field5 < 0) {
+    if (((Game20BDA0G20BRec *)modeMenuEntries)[*(s8 *)(D_8008FDD4 + 0x42)].field5 < 0) {
         mode = 5;
-        i = -((Game20BDA0G20BRec *)D_800AB68C)[*(s8 *)(D_8008FDD4 + 0x42)].field5 - 1;
-        map = (s8 *)((u8 *)D_8008FEC4 + (i << 2));
-        mask = D_8008FEA4[i];
+        i = -((Game20BDA0G20BRec *)modeMenuEntries)[*(s8 *)(D_8008FDD4 + 0x42)].field5 - 1;
+        map = (s8 *)((u8 *)defaultSlotChoices + (i << 2));
+        mask = baseChoiceMasks[i];
         if (unlockFlags & 0x20) {
             mask |= 0x8000;
         }
@@ -733,13 +739,13 @@ void func_151E0B70(void) {
     } else {
         limit = 4;
     }
-    D_800E0B8C = 0;
-    if (mode == 5 && ((Game20BDA0G20BRec *)D_800AB68C)[*(s8 *)(D_8008FDD4 + 0x42)].field8 != 8) {
+    choicePickEnabled = 0;
+    if (mode == 5 && ((Game20BDA0G20BRec *)modeMenuEntries)[*(s8 *)(D_8008FDD4 + 0x42)].field8 != 8) {
         if (previewActors[0] == 0) {
             menuSpawnPreviewActor(0, D_800E0B90[0]);
         }
         hudLayoutQueueAt(0x94, 0x9B, 1, (s32)D_800AB854, 0x1A);
-        D_800E0B8C = 1;
+        choicePickEnabled = 1;
     }
     for (i = 1; i < 4; i++) {
         if (i < limit && alpha == 0xFF && (D_800BE930[i] & 0x1000)) {
@@ -776,7 +782,7 @@ void func_151E0B70(void) {
     }
     for (i = 0; i < D_8008FE40; i++) {
         D_800E0C00[i] = i;
-        if (D_800E0B8C != 0) {
+        if (choicePickEnabled != 0) {
             step = 1;
             idx = D_8008FE44[i];
             j = D_800E0B90[i];
@@ -1021,7 +1027,7 @@ void func_151E2404(void) {
 }
 extern u8 D_8008FE48[];
 extern s8 D_800AB694[];
-extern u8 D_800BE740;
+extern u8 connectedControllerMask;
 extern s8 D_800E0BEE;
 extern s8 D_80087270;
 
@@ -1036,8 +1042,8 @@ s32 func_151E24F0(s32 *outSlots) {
     s16 available;
 
     if (outSlots == NULL) {
-        D_800E0BCE[0] = 0;
-        D_800E0BCE[1] = 0;
+        partnerActorIndex[0] = 0;
+        partnerActorIndex[1] = 0;
     }
     if (D_800AB694[*(s8 *)((u8 *)D_8008FDD4 + 0x42) * 10] == 8) {
         mask = 0;
@@ -1053,7 +1059,7 @@ s32 func_151E24F0(s32 *outSlots) {
                     mask |= 1 << D_8008FE44[i];
                 }
             }
-            available = D_800BE740;
+            available = connectedControllerMask;
             mask = available & ~mask;
             if (count < 3 && mask != 0) {
                 for (i = 0; i < 4; i++) {
@@ -1074,7 +1080,7 @@ s32 func_151E24F0(s32 *outSlots) {
                             old = slot - count;
                             D_8008FE44[slot] = i;
                             D_800E0C00[slot] = D_800E0C00[old];
-                            D_800E0BCE[old] = slot;
+                            partnerActorIndex[old] = slot;
                             (&D_80087270)[slot] = 10;
                             slot++;
                         }
@@ -1143,7 +1149,7 @@ void func_151E30C4(void) {
     D_8008FD70 = 0;
     D_800D23A8 = 0;
     D_8008FDBC = 0;
-    D_8008FDA8 = -1;
+    activeSaveSlot = -1;
     menuState = 0;
     D_800E0B99 = 1;
     playerActorCount = 1;
@@ -1179,7 +1185,7 @@ void menuLoadSavedGame(void) {
     D_800D23A8 = 0;
     menuState = 0;
     D_800D2E40 = 0;
-    func_1501C730(6, (s32) D_800BE3DF, (s32) D_800BE3E0, 0, 1);
+    func_1501C730(6, (s32) savedGameLevel, (s32) savedWarpEntry, 0, 1);
     D_800E0B99 = 1;
     D_800E0BB1 = 1;
     func_151E7EF8();
@@ -1244,12 +1250,12 @@ void func_151E4BD8(void) {
 
     menuChoice = 0;
     pauseRequested = 0;
-    D_8008FDA4 = 0;
+    saveLoadStep = 0;
     menuStateTimer = 0;
     count = 0;
-    alternate = D_800AB68C[*(s8 *)((u8 *)D_8008FDD4 + 0x42) * 10 + 7];
+    alternate = modeMenuEntries[*(s8 *)((u8 *)D_8008FDD4 + 0x42) * 10 + 7];
     D_8008FDC0 &= 0xF369;
-    if (D_800AB68C[*(s8 *)((u8 *)D_8008FDD4 + 0x42) * 10 + 5] >= 0) {
+    if (modeMenuEntries[*(s8 *)((u8 *)D_8008FDD4 + 0x42) * 10 + 5] >= 0) {
         for (i = 0; i < 4; i++) {
             if (D_800E0AC0[i] == 1) count++;
         }
@@ -1296,7 +1302,7 @@ void func_151E4E00(void) {
     D_8008FDCC = 0;
     func_151E557C();
     menuState = 3;
-    D_8008FDA4 = 0;
+    saveLoadStep = 0;
     D_8008FD80 = 0;
     D_800D2E40 = 0;
     func_1501C730(6, 0x1D, 0, 0, 1);
@@ -1382,7 +1388,7 @@ void func_151E50C8(void) {
 
     i = 0;
     do {
-        modeOptions[i] = D_8008FE54[i];
+        modeOptions[i] = modeOptionDefaults[i];
         i++;
     } while (i < 23);
     menuStateTimer = 0;
@@ -1398,12 +1404,12 @@ void func_151E50C8(void) {
     menuState = 0xB;
     D_800D2E40 = 0;
     func_1501C730(6, 0x25, 0, 0, 1);
-    D_800E0B95 = menuState;
+    previousMenuState = menuState;
 }
 
 void textBankLoad(s32);
 extern s32 activityCode;
-extern void (*D_8008FDEC[])(void);
+extern void (*menuStateHandlers[])(void);
 
 void func_151E51EC(void) {
     u8 previousState;
@@ -1424,11 +1430,11 @@ void func_151E51EC(void) {
     } else {
         textBankLoad(1);
     }
-    D_8008FDEC[menuState]();
+    menuStateHandlers[menuState]();
     if (menuState != 7) {
         menuStateTimer += frameTicks;
         if (menuState != previousState) {
-            D_800E0B95 = previousState;
+            previousMenuState = previousState;
             menuStateTimer = 0;
         }
     }
@@ -1471,7 +1477,7 @@ void func_151E53E8(s32 arg0) {
     if (multiplayerActive != 0) {
         menuState = 7;
         fadeSpeed = 8;
-        if (D_800AB68C[(*(s8 *)((u8 *)D_8008FDD4 + 0x42) * 10) + 7] != -1) {
+        if (modeMenuEntries[(*(s8 *)((u8 *)D_8008FDD4 + 0x42) * 10) + 7] != -1) {
             *(s8 *)((u8 *)D_8008FDD4 + 0x3F) = 4;
             fadeCompleteCallback = func_151E4BD8;
         } else {
@@ -1483,7 +1489,7 @@ void func_151E53E8(s32 arg0) {
         }
         D_8008FDC0 &= 0xE35F;
         D_800E0A86 = arg0;
-        if (D_800AB68C[(*(s8 *)((u8 *)D_8008FDD4 + 0x42) * 10) + 7] == -2) {
+        if (modeMenuEntries[(*(s8 *)((u8 *)D_8008FDD4 + 0x42) * 10) + 7] == -2) {
             if (arg0 == 0) {
                 func_151E4BD8();
                 return;
@@ -1508,21 +1514,21 @@ void func_151E55A8(void) {
     s32 value;
     s32 step;
 
-    if (D_800E0B98 == 0) {
+    if (menuPulseFalling == 0) {
         step = frameTicks * 8;
     } else {
         step = -frameTicks * 8;
     }
-    value = D_800E0B97;
+    value = menuPulseAlpha;
     value += step;
     if (value >= 0x100) {
         value = 0x1FE - value;
-        D_800E0B98 ^= 1;
+        menuPulseFalling ^= 1;
     } else if (value < 0) {
         value = -value;
-        D_800E0B98 ^= 1;
+        menuPulseFalling ^= 1;
     }
-    D_800E0B97 = (u8)value;
+    menuPulseAlpha = (u8)value;
 }
 
 void func_151E562C(void) {
@@ -1564,7 +1570,7 @@ s8 effectivePlayerCount(void) {
 void *func_10003C40(s32, s32, s32, s32);
 void func_10004074(s32);
 s32 func_1502B5C8(u32 *, s32, ...);
-extern u8 D_800BEAAB;
+extern u8 textResourceIndex;
 extern s8 D_800E0BEA;
 extern u8 *D_8008FDD8;
 
@@ -1574,8 +1580,8 @@ void textBankLoad(s32 kind) {
     s32 i;
     u32 length;
 
-    if (D_800E0BEA != D_800BEAAB) {
-        D_800BEAAB = D_800E0BEA;
+    if (D_800E0BEA != textResourceIndex) {
+        textResourceIndex = D_800E0BEA;
         loadedTextKind = 0;
     }
     if (kind == loadedTextKind) {
@@ -1593,7 +1599,7 @@ void textBankLoad(s32 kind) {
     }
     loadedTextKind = kind;
     if (loadedTextKind != 0) {
-        textResource = (u8 *)func_1502B5C8(&length, 3, 0x1C, D_800BEAAB, kind - 1);
+        textResource = (u8 *)func_1502B5C8(&length, 3, 0x1C, textResourceIndex, kind - 1);
         cursor = textResource;
         end = cursor + length;
         i = 0;
@@ -1621,7 +1627,7 @@ void textBankLoad(s32 kind) {
             }
         } while (cursor < end);
         if (kind == 1) {
-            D_8008FDD8 = (u8 *)func_1502B5C8(&length, 3, 0x1C, D_800BEAAB, 2);
+            D_8008FDD8 = (u8 *)func_1502B5C8(&length, 3, 0x1C, textResourceIndex, 2);
             D_800E0B88 = func_10003C40(0x140, 1, 0, 0);
             cursor = D_8008FDD8;
             for (i = 0; i < 0x50; i++) {
@@ -1669,11 +1675,11 @@ void func_151E7DC0(void) {
 void func_10017870(s32);
 
 void func_151E7E9C(void) {
-    if (D_800E0BE9 == 2) {
+    if (D_800E0BE9 == SOUND_OUTPUT_MONO) {
         func_10017870(1);
         return;
     }
-    if (D_800E0BE9 == 0) {
+    if (D_800E0BE9 == SOUND_OUTPUT_STEREO) {
         func_10017870(2);
         return;
     }
@@ -1717,8 +1723,8 @@ void func_100226F0(void *, u32);
 s32 actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
 void func_15083384(void *, s32);
 void actorStartAnimation(void *, s32, f32, f32, f32, f32, s32);
-extern Game20F9A0SpawnConfig D_800AB57C[];
-extern Game20F9A0SpawnPosition D_800AB940[];
+extern Game20F9A0SpawnConfig previewActorConfigs[];
+extern Game20F9A0SpawnPosition previewActorPositions[];
 extern u8 *actorDescriptors;
 
 void menuSpawnPreviewActor(s32 slot, s32 choice) {
@@ -1734,17 +1740,17 @@ void menuSpawnPreviewActor(s32 slot, s32 choice) {
     }
     descriptorId = findDescriptorIndexById(slot + 0x10);
     descriptor = actorDescriptors + descriptorId * 0x30;
-    model = D_800AB57C[choice].model;
+    model = previewActorConfigs[choice].model;
     positionId = slot;
     if (*(s8 *)((u8 *)D_8008FDD4 + 0x2C) == 7) {
         positionId = slot + 1;
     }
     descriptor[4] = model;
-    *(s16 *)(descriptor + 6) = D_800AB940[positionId].x;
-    *(s16 *)(descriptor + 8) = D_800AB940[positionId].y;
-    *(s16 *)(descriptor + 8) += D_800AB57C[choice].yOffset;
-    *(s16 *)(descriptor + 0xA) = D_800AB940[positionId].z;
-    descriptor[0xC] = D_800AB940[positionId].angle;
+    *(s16 *)(descriptor + 6) = previewActorPositions[positionId].x;
+    *(s16 *)(descriptor + 8) = previewActorPositions[positionId].y;
+    *(s16 *)(descriptor + 8) += previewActorConfigs[choice].yOffset;
+    *(s16 *)(descriptor + 0xA) = previewActorPositions[positionId].z;
+    descriptor[0xC] = previewActorPositions[positionId].angle;
     if (model == 0x53) {
         descriptor[0xD] = 0x24;
     } else {
@@ -1756,7 +1762,7 @@ void menuSpawnPreviewActor(s32 slot, s32 choice) {
         previewActors[slot] = actor;
         actor[5] = 7;
         *(u16 *)(actor + 0x2F8) |= 3;
-        *(f32 *)(actor + 0x14C) = *(f32 *)(actor + 0x150) = D_800AB57C[choice].scale;
+        *(f32 *)(actor + 0x14C) = *(f32 *)(actor + 0x150) = previewActorConfigs[choice].scale;
         if (actor[4] == 0 || actor[4] == 0x80) {
             *(void **)(actor + 0x31C) = func_10003C40(0x1C0, 1, 0, 0);
             func_100226F0(*(void **)(actor + 0x31C), 0x1C0);
@@ -1764,11 +1770,11 @@ void menuSpawnPreviewActor(s32 slot, s32 choice) {
         if (model == 0x3B) {
             actor[0x68] = slot + 1;
         }
-        func_15083384(actor, D_800AB57C[choice].appearance);
+        func_15083384(actor, previewActorConfigs[choice].appearance);
         actorStartAnimation(actor, 0xF, 1.0f, 0.0f, 0.0f, 0.0f, 0);
     }
 }
-extern s8 D_8008FD84;
+extern s8 menuCutsceneSkipRequest;
 
 void menuClearPreviewActors(void) {
     s32 i;
@@ -1776,11 +1782,11 @@ void menuClearPreviewActors(void) {
     for (i = 0; i < 4; i++) {
         previewActors[i] = 0;
     }
-    D_8008FD84 = 0;
+    menuCutsceneSkipRequest = 0;
 }
 
 s32 func_1517EFDC();                                /* extern */
-extern u8 D_800D2E43;
+extern u8 autosavePending;
 
 void func_151E8214(void) {
     if (menuState != 8) {
@@ -1792,10 +1798,10 @@ void func_151E8214(void) {
             menuState = 8;
             playerActorCount = 1;
             humanPlayerCount = 1;
-            D_8008FDA4 = 0;
+            saveLoadStep = 0;
             textBlockIndex = -2;
             menuStateTimer = 0;
-            D_800D2E43 = 1;
+            autosavePending = 1;
         }
     }
 }
@@ -1842,7 +1848,7 @@ void func_151E83E8(void) {
     }
     if (menuStateTimer >= 0x65) {
         func_151E5034();
-        D_8008FDA4 = 0;
+        saveLoadStep = 0;
         menuState = 1;
         menuStateTimer = 0;
         D_800D2E40 = 0;

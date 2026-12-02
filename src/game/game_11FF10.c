@@ -26,13 +26,13 @@ void *findActorByUniqueId(u8);
 struct Blood36C3CActor;
 void func_15136C3C(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
 void func_15145A50(u8 *);
-extern void **D_800BE4F0;
+extern void **textureScrollControls;
 extern u8 actors;
 extern u8 D_800CC40C;
 extern s8 D_800CC49A;
 extern void *D_800CC5EC;
 extern s32 placedObjects;
-extern s32 D_800DBF94;
+extern s32 placedObjectActorMasks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150F2A60 CURRENT (3125) */
 void func_150F2A60(s32 arg0) {
@@ -50,7 +50,7 @@ loop:
                 resource = placedObjectFindById((u8)(0xFA - i));
                 i++;
                 index = (resource - placedObjects) / 160;
-                if (*(s32 *)(D_800DBF94 + index * 4) & 1) {
+                if (*(s32 *)(placedObjectActorMasks + index * 4) & 1) {
                     if (D_800CC40C != 0) {
                         actorDestroy((u8 *)(D_800CC40C * 0x32C - 81200 + (u32)&actors), 0);
                     }
@@ -69,11 +69,11 @@ loop:
             } else {
                 i = 0;
             }
-            func_15196318(D_800BE4F0[0], i, 0);
+            func_15196318(textureScrollControls[0], i, 0);
             negative = -i;
-            func_15196318(D_800BE4F0[1], 0, negative);
-            func_15196318(D_800BE4F0[2], i, 0);
-            func_15196318(D_800BE4F0[3], negative, 0);
+            func_15196318(textureScrollControls[1], 0, negative);
+            func_15196318(textureScrollControls[2], i, 0);
+            func_15196318(textureScrollControls[3], negative, 0);
         }
     }
 }

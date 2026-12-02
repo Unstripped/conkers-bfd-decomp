@@ -28,8 +28,8 @@ extern s32 D_80088870;
 extern u8 D_800BE500[];
 extern u8 D_800D9950[];
 extern u8 D_80088980;
-extern s32 D_800D9AA0[];
-extern s32 D_800BE4F0;
+extern s32 scenePointSlots[];
+extern s32 textureScrollControls;
 extern u8 D_80088B40;
 
 void func_1500E5C0(void) {
@@ -62,10 +62,10 @@ void func_1500E5C0(void) {
     func_100226F0(D_800BE500, 5);
     D_800D9950[0] = D_800D9950[1] = D_800D9950[2] = 0;
     D_80088980 = 0;
-    D_800D9AA0[0] = 0;
-    D_800D9AA0[1] = 0;
-    D_800D9AA0[2] = 0;
-    D_800BE4F0 = 0;
+    scenePointSlots[0] = 0;
+    scenePointSlots[1] = 0;
+    scenePointSlots[2] = 0;
+    textureScrollControls = 0;
     D_80088B40 = 0;
 }
 void func_1500E70C(s32 arg0) {

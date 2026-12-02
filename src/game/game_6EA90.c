@@ -84,7 +84,7 @@ void func_150415E0(s32 arg0, s32 *arg1, s32 *arg2, f32 *arg3, s32 *arg4, f32 *ar
 s32 func_15042C40(u8);
 extern f32 D_800380A0;
 extern f32 D_800380A4;
-extern s32 D_80085994;
+extern s32 glyphMetricTables;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150428D4 CURRENT (4150) */
 void func_150428D4(u8 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
@@ -169,9 +169,9 @@ void func_150428D4(u8 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
                     var_s2 += 1;
                     if (var_t0 != 0) {
                         temp_v1_2 = temp_s3 * 4;
-                        temp_v0_4 = (u8 *) (D_80085994 + temp_v1_2);
+                        temp_v0_4 = (u8 *) (glyphMetricTables + temp_v1_2);
                         *arg1 = (*arg1 + temp_v0_4[0] + temp_v0_4[2]) - 1;
-                        temp_v0_5 = (u8 *) (D_80085994 + temp_v1_2);
+                        temp_v0_5 = (u8 *) (glyphMetricTables + temp_v1_2);
                         temp_a0 = temp_v0_5[3] + temp_v0_5[1];
                         if (temp_a0 >= var_s0) {
                             var_s0 = temp_a0;

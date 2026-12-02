@@ -10,7 +10,7 @@ void *viewScissorEmit(void *, s16, s32, s32, s32, s32);
 void *func_1501A680(void *);
 extern s16 D_80082FA6;
 extern s32 framebufferWidth;
-extern s32 D_800BE9C4;
+extern s32 depthBuffer;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))
@@ -20,7 +20,7 @@ extern s32 D_800BE9C4;
 Game12E5F0Command *func_1512E5F0(Game12E5F0Command *arg0, u8 *arg1) {
     { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xE7, 24, 8); command->second = 0; }
     { Game12E5F0Command *command = arg0++; command->first = 0xEF202CFF; command->second = 0; }
-    { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xFD, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(1 - 1, 0, 12); command->second = *(u16 *)(arg1 + 0x8BA) * framebufferWidth * 2 + D_800BE9C4; } { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xF5, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(0, 9, 9) | _SHIFTL(0, 0, 9); command->second = _SHIFTL(7, 24, 3) | _SHIFTL(0, 20, 4) | _SHIFTL(0, 18, 2) | _SHIFTL(0, 14, 4) | _SHIFTL(0, 10, 4) | _SHIFTL(0, 8, 2) | _SHIFTL(0, 4, 4) | _SHIFTL(0, 0, 4); } { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xE6, 24, 8); command->second = 0; } { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xF3, 24, 8) | _SHIFTL(0, 12, 12) | _SHIFTL(0, 0, 12); command->second = _SHIFTL(7, 24, 3) | _SHIFTL(MIN(framebufferWidth - 1, 0x7FF), 12, 12) | _SHIFTL(CALC_DXT(framebufferWidth, 2), 0, 12); }
+    { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xFD, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(1 - 1, 0, 12); command->second = *(u16 *)(arg1 + 0x8BA) * framebufferWidth * 2 + depthBuffer; } { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xF5, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(0, 9, 9) | _SHIFTL(0, 0, 9); command->second = _SHIFTL(7, 24, 3) | _SHIFTL(0, 20, 4) | _SHIFTL(0, 18, 2) | _SHIFTL(0, 14, 4) | _SHIFTL(0, 10, 4) | _SHIFTL(0, 8, 2) | _SHIFTL(0, 4, 4) | _SHIFTL(0, 0, 4); } { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xE6, 24, 8); command->second = 0; } { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xF3, 24, 8) | _SHIFTL(0, 12, 12) | _SHIFTL(0, 0, 12); command->second = _SHIFTL(7, 24, 3) | _SHIFTL(MIN(framebufferWidth - 1, 0x7FF), 12, 12) | _SHIFTL(CALC_DXT(framebufferWidth, 2), 0, 12); }
     { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xE7, 24, 8); command->second = 0; }
     { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xF5, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(((framebufferWidth * 2) + 7) >> 3, 9, 9) | _SHIFTL(0, 0, 9); command->second = _SHIFTL(0, 24, 3) | _SHIFTL(0, 20, 4) | _SHIFTL(0, 18, 2) | _SHIFTL(0, 14, 4) | _SHIFTL(0, 10, 4) | _SHIFTL(0, 8, 2) | _SHIFTL(0, 4, 4) | _SHIFTL(0, 0, 4); }
     { Game12E5F0Command *command = arg0++; command->first = _SHIFTL(0xF2, 24, 8) | _SHIFTL(0, 12, 12) | _SHIFTL(0, 0, 12); command->second = _SHIFTL(0, 24, 3) | _SHIFTL((framebufferWidth - 1) << 2, 12, 12) | _SHIFTL((1 - 1) << 2, 0, 12); }

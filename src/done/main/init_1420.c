@@ -24,7 +24,7 @@ s32 func_80022DC0(void);
 void func_80022DE0(s32);
 void func_80022E00(void *);
 extern u8 D_1002AAD0;
-extern u8 D_80031AE0;
+extern u8 gameThread;
 extern s32 D_8003BE70;
 extern s32 D_8003BE74;
 
@@ -56,7 +56,7 @@ void func_80001444(void) {
 }
 
 void func_800014A0(void) {
-    func_80022E00(&D_80031AE0);
+    func_80022E00(&gameThread);
 }
 
 void func_800014C4(s32 arg0) {

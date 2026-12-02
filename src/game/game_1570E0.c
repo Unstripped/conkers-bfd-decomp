@@ -48,7 +48,7 @@ extern f32 D_800A3640;
 extern f32 D_800A3644;
 extern f32 D_800A3648;
 extern f32 D_800A364C;
-extern s32 D_800BEA08;
+extern s32 unscaledFrameTicks;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15129C30 CURRENT (9177) */
 void func_15129C30(Game1570E0Camera *arg0) {
@@ -127,17 +127,17 @@ void func_15129C30(Game1570E0Camera *arg0) {
         }
         temp_fv0 = var_fv1 / 80.0f;
         if (temp_fv0 > 0.0f) {
-            arg0->yaw = (f32) (arg0->yaw - (temp_fv0 * temp_fv0 * (f32) D_800BEA08));
+            arg0->yaw = (f32) (arg0->yaw - (temp_fv0 * temp_fv0 * (f32) unscaledFrameTicks));
         } else {
-            arg0->yaw = (f32) (arg0->yaw + (temp_fv0 * temp_fv0 * (f32) D_800BEA08));
+            arg0->yaw = (f32) (arg0->yaw + (temp_fv0 * temp_fv0 * (f32) unscaledFrameTicks));
         }
         arg0->yawRadians = (f32) (arg0->yaw * D_800A3620);
         temp_fv0_2 = (var_fa0 / 80.0f) * 7.0f;
         if (temp_fv0_2 > 0.0f) {
-            var_fv1_2 = (f32) D_800BEA08;
+            var_fv1_2 = (f32) unscaledFrameTicks;
             var_ft2 = temp_fv0_2 * temp_fv0_2 * var_fv1_2;
         } else {
-            var_fv1_2 = (f32) D_800BEA08;
+            var_fv1_2 = (f32) unscaledFrameTicks;
             var_ft2 = -temp_fv0_2 * temp_fv0_2 * var_fv1_2;
         }
         sp80 = var_ft2;
@@ -161,11 +161,11 @@ void func_15129C30(Game1570E0Camera *arg0) {
         if (temp_a2 & 0x8000) {
             var_a0 = (f32 *) ((u8 *) D_80089580 + var_v1);
             *var_a0 += D_800A3630;
-            arg0->pitch = (f32) (arg0->pitch - (*var_a0 * (f32) D_800BEA08));
+            arg0->pitch = (f32) (arg0->pitch - (*var_a0 * (f32) unscaledFrameTicks));
         } else if (temp_a2 & 0x4000) {
             var_a0 = (f32 *) ((u8 *) D_80089580 + var_v1);
             *var_a0 += D_800A3634;
-            arg0->pitch = (f32) (arg0->pitch + (*var_a0 * (f32) D_800BEA08));
+            arg0->pitch = (f32) (arg0->pitch + (*var_a0 * (f32) unscaledFrameTicks));
         } else {
             var_a0 = (f32 *) ((u8 *) D_80089580 + var_v1);
             *var_a0 = 0.0f;

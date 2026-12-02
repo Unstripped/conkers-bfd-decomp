@@ -21,10 +21,10 @@ extern Game36600State *levelSettings;
 extern u8 D_800DCDD0;
 extern s8 D_800DD2D0;
 extern s8 D_800DDD61;
-extern s32 D_800DDD64;
+extern s32 glowNodes;
 
 void func_15009150(s32 arg0) {
-    D_800DDD64 = 0;
+    glowNodes = 0;
     D_800DDD61 = 0;
     D_800DD2D0 = 0;
     if ((D_800DCDD0 != 0) && (D_8008CFFC[levelSettings->index] != 0)) {

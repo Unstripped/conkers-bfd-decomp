@@ -24,7 +24,7 @@ typedef struct AllocatorFreeBlock {
 
 extern s32 D_8002AC30;
 extern AllocatorFreeBlock *D_800380B0;
-extern AllocatorFreeBlock *D_800380B8;
+extern AllocatorFreeBlock *allocatorFreeListHead;
 
 extern AllocatorFreeBlock *D_800380BC;
 s32 func_80024880(s32);
@@ -40,7 +40,7 @@ typedef struct {
 
 extern AllocatorAlignmentTable D_8002AC34;
 extern AllocatorAlignmentTable D_8002AC40;
-extern AllocatorBlock *D_800380B4;
+extern AllocatorBlock *allocatorFirstBlock;
 extern s32 D_800380C0;
 extern s32 D_800380C4;
 extern s32 D_800380C8;
@@ -93,7 +93,7 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     interruptMask = func_80024880(1);
     if (arg3 == 0) {
-        block = D_800380B8;
+        block = allocatorFreeListHead;
     } else {
         block = D_800380BC;
     }
@@ -151,7 +151,7 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             if (prevFree != 0) {
                 prevFree->nextFree = (AllocatorFreeBlock *)following;
             } else {
-                D_800380B8 = (AllocatorFreeBlock *)following;
+                allocatorFreeListHead = (AllocatorFreeBlock *)following;
             }
         } else {
             following = oldNext;
@@ -163,11 +163,11 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             if (prevFree != 0) {
                 prevFree->nextFree = blockPhase.next;
             } else {
-                D_800380B8 = blockPhase.next;
+                allocatorFreeListHead = blockPhase.next;
             }
         }
         if (previous == 0) {
-            D_800380B4 = allocated;
+            allocatorFirstBlock = allocated;
         } else {
             previous->next = allocated;
             previous->taggedSize = (previous->taggedSize & 0xFF000000) |
@@ -205,10 +205,10 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (prevFree != 0) {
             prevFree->nextFree = blockPhase.next;
         } else {
-            D_800380B8 = blockPhase.next;
+            allocatorFreeListHead = blockPhase.next;
         }
         if (previous == 0) {
-            D_800380B4 = allocated;
+            allocatorFirstBlock = allocated;
         } else {
             previous->next = allocated;
             previous->taggedSize = (previous->taggedSize & 0xFF000000) |
@@ -267,7 +267,7 @@ void func_80004074(void *arg0) {
             }
             cursor = neighbor->prevFree;
             if (cursor == 0) {
-                D_800380B8 = block;
+                allocatorFreeListHead = block;
                 block->prevFree = 0;
             } else if (cursor != block) {
                 block->prevFree = cursor;
@@ -278,16 +278,16 @@ void func_80004074(void *arg0) {
             merged = 1;
         }
         if (merged == 0) {
-            cursor = D_800380B8;
+            cursor = allocatorFreeListHead;
             if (cursor == 0) {
                 block->nextFree = 0;
                 block->prevFree = 0;
-                D_800380B8 = block;
+                allocatorFreeListHead = block;
             } else if ((u32)block < (u32)cursor) {
                 block->nextFree = cursor;
                 block->prevFree = 0;
                 cursor->prevFree = block;
-                D_800380B8 = block;
+                allocatorFreeListHead = block;
             } else {
                 for (;;) {
                     if (cursor->nextFree == 0) {
@@ -327,7 +327,7 @@ void func_80004250(void) {
     s32 mask;
 
     mask = func_80024880(1);
-    block = D_800380B4;
+    block = allocatorFirstBlock;
     if (block != 0) {
         do {
             tag = block->taggedSize >> 24;
@@ -348,7 +348,7 @@ void func_80004308(void) {
     s32 mask;
 
     mask = func_80024880(1);
-    block = D_800380B4;
+    block = allocatorFirstBlock;
     func_85042D50();
     if (block != 0) {
         do {
@@ -378,7 +378,7 @@ void func_8000440C(void) {
     s32 size;
     AllocatorFreeBlock *block;
 
-    block = D_800380B8;
+    block = allocatorFreeListHead;
     maximum = 0;
     if (block != 0) {
         do {

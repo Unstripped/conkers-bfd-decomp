@@ -31,24 +31,24 @@ void func_1510D630(Game13AAE0ValueList *arg0) {
     func_10004074((s32)arg0);
 }
 void func_1510D608(s32, s32);
-extern s8 D_800BC448[];
-extern s32 D_800D9F58;
-extern s32 D_800D9F5C;
+extern s8 textureResourceStates[];
+extern s32 textureResourceFirstUsed;
+extern s32 textureResourceLastUsed;
 extern u8 D_800D9F68[];
 
 void func_1510D694(s32 arg0) {
     u8 *temp_v0;
 
     temp_v0 = &D_800D9F68[arg0];
-    if (D_800BC448[arg0] != 0) {
+    if (textureResourceStates[arg0] != 0) {
         if (*temp_v0 != 0) {
             *temp_v0 -= 1;
             if (*temp_v0 == 0) {
-                if (arg0 < D_800D9F58) {
-                    D_800D9F58 = (s32) arg0;
+                if (arg0 < textureResourceFirstUsed) {
+                    textureResourceFirstUsed = (s32) arg0;
                 }
-                if (D_800D9F5C < arg0) {
-                    D_800D9F5C = (s32) arg0;
+                if (textureResourceLastUsed < arg0) {
+                    textureResourceLastUsed = (s32) arg0;
                 }
                 func_1510D608((s32) arg0, 3);
             }

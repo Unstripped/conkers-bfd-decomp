@@ -436,11 +436,11 @@ void func_15157DEC(u8 *arg0, u8 *arg1) {
     effect->matrix[drawBufferIndex][10] *= orient->scale;
 }
 
-extern u8 D_80089470;
+extern u8 identityMtx;
 extern u8 D_800DCC10[][0x40];
 
 Gfx *func_15157F80(Gfx *gdl, s32 unused1, s32 view, s32 unused3, u8 *sync) {
-    gSPMatrix(gdl++, &D_80089470, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPMatrix(gdl++, &identityMtx, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     gSPMatrix(gdl++, D_800DCC10[view], G_MTX_LOAD | G_MTX_PROJECTION);
     *sync = 1;
     return gdl;

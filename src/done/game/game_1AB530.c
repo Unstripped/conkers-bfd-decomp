@@ -6,21 +6,21 @@
  */
 
 void *func_10003C40(s32, s32, s32, s32);
-extern void *D_800DDD64;
+extern void *glowNodes;
 
 void *func_1517E080(s32 arg0, s32 arg1) {
     void *node;
     void **link;
     void *result;
 
-    node = D_800DDD64;
+    node = glowNodes;
     if (node != 0) {
         while (*(void **)((u8 *)node + 0x24) != 0) {
             node = *(void **)((u8 *)node + 0x24);
         }
         link = (void **)((u8 *)node + 0x24);
     } else {
-        link = &D_800DDD64;
+        link = &glowNodes;
     }
     result = func_10003C40(0x34, 1, 0, 1);
     if (result == 0) {
@@ -42,10 +42,10 @@ void func_10004074(s32);
 void func_1517E134(void *arg0) {
     void *prev;
 
-    if (arg0 == D_800DDD64) {
-        D_800DDD64 = *(void **)((u8 *)arg0 + 0x24);
+    if (arg0 == glowNodes) {
+        glowNodes = *(void **)((u8 *)arg0 + 0x24);
     } else {
-        prev = D_800DDD64;
+        prev = glowNodes;
         while (prev != 0 && *(void **)((u8 *)prev + 0x24) != arg0) {
             prev = *(void **)((u8 *)prev + 0x24);
         }
@@ -68,21 +68,21 @@ typedef struct Game1AB530Node {
 
 extern s32 framebufferWidth;
 extern s32 framebufferHeight;
-extern s32 D_800BE9C4;
+extern s32 depthBuffer;
 
 void func_1517E1AC(void) {
     f32 temp_fv0;
     f32 temp_fv1;
     Game1AB530Node *var_v0;
 
-    var_v0 = D_800DDD64;
+    var_v0 = glowNodes;
     if (var_v0 != 0) {
         do {
             temp_fv0 = var_v0->field_C;
             if ((temp_fv0 >= 0.0f) && (temp_fv0 < (f32)framebufferWidth)) {
                 temp_fv1 = var_v0->field_10;
                 if ((temp_fv1 >= 0.0f) && (temp_fv1 < (f32)framebufferHeight)) {
-                    var_v0->field_2A = ((u16 *)D_800BE9C4)[
+                    var_v0->field_2A = ((u16 *)depthBuffer)[
                         (s32)temp_fv0 + ((s32)temp_fv1 * framebufferWidth)];
                 }
             }
@@ -119,7 +119,7 @@ s32 func_1517E28C(s32 arg0, s32 arg1) {
     second = D_8008D008;
     third = D_8008D00C;
     D_800DDD60 = 0;
-    for (node = D_800DDD64; node != 0; node = node->next) {
+    for (node = glowNodes; node != 0; node = node->next) {
         if (*((u8 *)node + 0x30) != 0) {
             skip = 0;
             if (*((u8 *)node + 0x2E) & 1) {

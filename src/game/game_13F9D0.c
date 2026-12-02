@@ -221,9 +221,9 @@ void func_15113180(void) {
 Gfx *func_151733D8(Gfx *, s32);
 Gfx *func_1515E544(Gfx *, s32, u8, u8, void *);
 Gfx *func_151137D4(Gfx *, PlacedObject *, Mtx *, s32, s32, s32);
-extern PlacedObjectDrawEntry **D_80089240[];
-extern Mtx **D_80089250[];
-extern u8 D_80089470;
+extern PlacedObjectDrawEntry **viewDrawLists[];
+extern Mtx **placedObjectMatrixBuffers[];
+extern u8 identityMtx;
 extern u8 D_800D9BD0[];
 extern s32 D_800D9E10[];
 extern u8 D_800D9E20;
@@ -257,9 +257,9 @@ void func_15113218(void) {
             continue;
         }
         for (index = 0; index < D_800DBEE8[view]; index++) {
-            object = &placedObjects[(*D_80089240[view])[index].objectIndex];
+            object = &placedObjects[(*viewDrawLists[view])[index].objectIndex];
             if ((object->stateFlags & 1) == 1) {
-                func_150A7B80(*D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex);
+                func_150A7B80(*placedObjectMatrixBuffers[drawBufferIndex] + (*viewDrawLists[view])[index].objectIndex);
                 continue;
             }
             attachKind = object->attachKind;
@@ -268,7 +268,7 @@ void func_15113218(void) {
             }
             if (attachKind < 3) {
                 func_1511490C(matrix, object);
-                func_150A7790(matrix, *D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex);
+                func_150A7790(matrix, *placedObjectMatrixBuffers[drawBufferIndex] + (*viewDrawLists[view])[index].objectIndex);
             } else if (attachKind > 100 && attachKind < 125) {
                 actor = (struct127 *)((attachKind - 100) * sizeof(struct127) + (s32)actors); // FAKE: integer-address actor pointer; &actors[attachKind - 100] and actors + (attachKind - 100) fold -100 * 0x32C into the load displacements
                 if (actor->matrices == NULL) {
@@ -276,7 +276,7 @@ void func_15113218(void) {
                     matrix[3][0] = actor->x_position;
                     matrix[3][1] = actor->y_position;
                     matrix[3][2] = actor->z_position;
-                    func_150A7790(matrix, *D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex);
+                    func_150A7790(matrix, *placedObjectMatrixBuffers[drawBufferIndex] + (*viewDrawLists[view])[index].objectIndex);
                 } else {
                     translation[0] = translation[2] = 0.0f;
                     translation[1] = (s16)actor->unk90;
@@ -289,10 +289,10 @@ void func_15113218(void) {
                     object->position[0] = matrix[3][0];
                     object->position[1] = matrix[3][1];
                     object->position[2] = matrix[3][2];
-                    func_150A7790(matrix, *D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex);
+                    func_150A7790(matrix, *placedObjectMatrixBuffers[drawBufferIndex] + (*viewDrawLists[view])[index].objectIndex);
                 }
             } else {
-                func_150A7790(D_800DBF08[drawBufferIndex], *D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex);
+                func_150A7790(D_800DBF08[drawBufferIndex], *placedObjectMatrixBuffers[drawBufferIndex] + (*viewDrawLists[view])[index].objectIndex);
             }
         }
     }
@@ -317,11 +317,11 @@ Gfx *func_151135C4(Gfx *gdl, s32 pass, s16 view) {
     for (index = 0; index < D_800DBEE8[view]; index++) {
         gdl = func_151137D4(
             gdl,
-            &placedObjects[(*D_80089240[view])[index].objectIndex],
-            *D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex,
-            view, (*D_80089240[view])[index].value, passFlags);
+            &placedObjects[(*viewDrawLists[view])[index].objectIndex],
+            *placedObjectMatrixBuffers[drawBufferIndex] + (*viewDrawLists[view])[index].objectIndex,
+            view, (*viewDrawLists[view])[index].value, passFlags);
     }
-    { Gfx *command = gdl++; command->words.w0 = 0xDA380003; command->words.w1 = (u32)&D_80089470; }
+    { Gfx *command = gdl++; command->words.w0 = 0xDA380003; command->words.w1 = (u32)&identityMtx; }
     { Gfx *command = gdl++; command->words.w0 = 0xD9AFFDFF; command->words.w1 = 0; }
     { Gfx *command = gdl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x20000; }
     return gdl;
@@ -409,7 +409,7 @@ Gfx *func_151137D4(Gfx *gdl, PlacedObject *object, Mtx *mtx, s32 view, s32 unuse
 s32 cutsceneObjectHasTrack(s32, s32);
 void *func_1510D970(s32, PlacedObject *, s32, s32, s32);
 extern u8 D_800C35EA;
-extern u8 D_800C3658;
+extern u8 cutsceneUntrackedObjectsActive;
 
 void func_15113C88(void) {
     s32 player;
@@ -431,7 +431,7 @@ void func_15113C88(void) {
         }
         if ((object->stateFlags & 8) || (object->enabled == 0) || ((object->flags & 0x10) == 0x10) ||
             (blocked != 0) ||
-            ((D_800C3658 == 0) && (D_800C35EA == 1) && (cutsceneObjectHasTrack(index, 0) == 0)) ||
+            ((cutsceneUntrackedObjectsActive == 0) && (D_800C35EA == 1) && (cutsceneObjectHasTrack(index, 0) == 0)) ||
             !(object->flags & 1)) {
             active = 0;
         } else {
@@ -511,7 +511,7 @@ void func_15113E54(s32 unused) {
     }
 }
 
-extern u32 *D_800DBF94;
+extern u32 *placedObjectActorMasks;
 
 /* Semantic role: placed_object_test_actor_mask.
  * Require flag 0x80; -1 accepts that flag without consulting the actor mask.
@@ -522,7 +522,7 @@ s32 func_15114050(PlacedObject *placedObject, s32 actorIndexOrAny) {
         if (actorIndexOrAny == -1) {
             return 1;
         }
-        if (D_800DBF94[placedObject - placedObjects] &
+        if (placedObjectActorMasks[placedObject - placedObjects] &
             (1 << actorIndexOrAny)) {
             return 1;
         }
@@ -539,7 +539,7 @@ s32 func_151140C4(PlacedObject *placedObject) {
     actorIndex = 0;
     if (placedObject->flags & 0x80) {
         for (; actorIndex < 32; actorIndex++) {
-            if (D_800DBF94[placedObject - placedObjects] & (1U << actorIndex)) {
+            if (placedObjectActorMasks[placedObject - placedObjects] & (1U << actorIndex)) {
                 return actorIndex;
             }
         }
@@ -554,10 +554,10 @@ void func_15114188(void) {
     struct127 *actor;
 
     for (index = 0; index < placedObjectCount; index++) {
-        if (D_800DBF94[index] != 0) {
-            for (bit = 0; bit < 25 && D_800DBF94[index] != 0; bit++) {
-                if (D_800DBF94[index] & (1 << bit)) {
-                    D_800DBF94[index] ^= 1 << bit;
+        if (placedObjectActorMasks[index] != 0) {
+            for (bit = 0; bit < 25 && placedObjectActorMasks[index] != 0; bit++) {
+                if (placedObjectActorMasks[index] & (1 << bit)) {
+                    placedObjectActorMasks[index] ^= 1 << bit;
                     actor = &actors[bit];
                     if (placedObjects[index].actorCallback != NULL &&
                         (placedObjects[index].acceptsNonPlayers != 0 || actor->playerIndex != 0xFF)) {

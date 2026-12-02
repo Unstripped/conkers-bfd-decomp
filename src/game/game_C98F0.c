@@ -17,10 +17,10 @@ void func_1501D348(s32, s32, s32, u8, s32);
 void func_15022190(s16, s16, s16, f32);
 void func_150221E8(s16, s16, s16, f32);
 extern s32 currentLevel;
-extern s8 D_800C35C2;
-extern s8 D_800C35C3;
-extern s8 D_800C3C99;
-extern s8 D_800C3C9C;
+extern s8 followUpCutscene;
+extern s8 followUpCutsceneLevel;
+extern s8 cutsceneHasFollowUp;
+extern s8 cutsceneSkipBlocked;
 extern s32 commandWordCount;
 extern u8 D_800C35EA;
 
@@ -81,9 +81,9 @@ s32 func_1509C440(s32 arg0, s32 arg1, void *arg2) {
         }
         return 0;
     case 2:
-        D_800C35C2 = arg0 + 1;
-        D_800C35C3 = (s8) currentLevel;
-        D_800C3C99 = 1;
+        followUpCutscene = arg0 + 1;
+        followUpCutsceneLevel = (s8) currentLevel;
+        cutsceneHasFollowUp = 1;
         if (commandWordCount == 6) {
             func_150221E8(*(s16 *)((u8 *)arg2 + 0xA), *(s16 *)((u8 *)arg2 + 0xE), *(s16 *)((u8 *)arg2 + 0x12), (f32) *(s32 *)((u8 *)arg2 + 0x14) * 0.000015258789f);
             return;
@@ -94,37 +94,37 @@ s32 func_1509C440(s32 arg0, s32 arg1, void *arg2) {
                 func_1509C8FC(temp_a0_2, 1);
                 return;
             }
-            D_800C35C3 = (s8) temp_a0_2;
+            followUpCutsceneLevel = (s8) temp_a0_2;
             return;
         }
     default:
         return;
     case 5:
-        D_800C35C2 = arg0 + 1;
-        D_800C35C3 = 0x25;
+        followUpCutscene = arg0 + 1;
+        followUpCutsceneLevel = 0x25;
         if (commandWordCount == 6) {
             func_150221E8(*(s16 *)((u8 *)arg2 + 0xA), *(s16 *)((u8 *)arg2 + 0xE), *(s16 *)((u8 *)arg2 + 0x12), (f32) *(s32 *)((u8 *)arg2 + 0x14) * 0.000015258789f);
             return;
         }
         break;
     case 6:
-        D_800C3C9C = 1;
+        cutsceneSkipBlocked = 1;
         break;
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_1509C440 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_C98F0/func_1509C440.s")
-extern u8 D_800C35C4;
+extern u8 pendingCutscene;
 extern u8 D_800C35E8;
 extern u8 D_800C35EA;
 extern u8 D_800C3C98;
 
-extern u8 D_800C3672;
+extern u8 cutsceneWasSkipped;
 
 s32 func_1509C7C8(s32 arg0, s32 arg1, s32 arg2) {
     switch (arg1) {
     case 1:
-        if (D_800C35C4 != 0) {
+        if (pendingCutscene != 0) {
             return 0;
         }
         if (D_800C35EA == 0) {
@@ -147,7 +147,7 @@ s32 func_1509C7C8(s32 arg0, s32 arg1, s32 arg2) {
     case 4:
         return D_800C35EA != 1;
     case 5:
-        return D_800C3672;
+        return cutsceneWasSkipped;
     case 6:
         if ((D_800C35EA == 1) && (arg0 == D_800C35E8)) {
             return 1;

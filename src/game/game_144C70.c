@@ -277,7 +277,7 @@ void func_1511F990(void *, s32);
 s32 cutsceneObjectHasTrack(s32, s32);
 void func_1000E75C(s32);
 void func_15114D24(void *, s32, s32, s16, s32, s32);
-extern Game189ACSoundRow D_80089260[];
+extern Game189ACSoundRow moverSounds[];
 extern Game189ACSoundRow D_80089262[];
 extern f32 D_800A3138;
 extern f32 D_800A313C;
@@ -344,7 +344,7 @@ void func_151189AC(void *arg0, s32 arg1) {
             if (target == 0.0f) {
                 sound = D_80089262[row].open;
             } else {
-                sound = D_80089260[row].open;
+                sound = moverSounds[row].open;
             }
         }
         angle += speed;
@@ -356,10 +356,10 @@ void func_151189AC(void *arg0, s32 arg1) {
                 angle = target;
                 if (target == 0.0f) {
                     mode = 0;
-                    sound = D_80089260[row].closed;
+                    sound = moverSounds[row].closed;
                 } else {
                     mode = 3;
-                    sound = D_80089260[row].opened;
+                    sound = moverSounds[row].opened;
                 }
             } else {
                 accel *= 0.5f;

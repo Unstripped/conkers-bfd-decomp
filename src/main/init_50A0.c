@@ -90,7 +90,7 @@ extern s32 __osShutdown;
 extern u8 D_8002AAE0;
 extern u8 D_8002AAE4;
 extern u8 prenmiReceived;
-extern ThreadState D_80031AE0;
+extern ThreadState gameThread;
 extern ThreadState D_80035910;
 extern u8 D_80084064;
 extern D3EPakDevice rumblePaks[4];
@@ -118,7 +118,7 @@ void func_800052A0(void *arg0) {
     }
     prenmiReceived = 1;
     func_80022E00(&D_80035910);
-    func_80022E00(&D_80031AE0);
+    func_80022E00(&gameThread);
     func_800093CC();
     D_8003BC20 = func_80024F40();
     func_800242B0();

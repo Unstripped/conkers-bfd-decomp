@@ -153,7 +153,7 @@ extern GameAD9B0TextResource *dialogueResource;
 extern GameAD9B0TextResource *dialoguePrefixResource;
 extern u8 *dialogueJoinedText;
 extern void *dialogueTextEffect;
-extern u8 D_800BEAAB, D_800D2E40, D_800D2E68;
+extern u8 textResourceIndex, D_800D2E40, D_800D2E68;
 extern GameAD9B0TextDescriptor dialogueTextParams;
 extern f32 dialogueTextX, dialogueTextY, dialogueTextZ;
 
@@ -172,7 +172,7 @@ void dialogueStart(s32 arg0) {
     } else {
         prepend = 0;
     }
-    dialogueResource = func_1502B6BC(0, 0, 0, 3, 0x1A, D_800BEAAB,
+    dialogueResource = func_1502B6BC(0, 0, 0, 3, 0x1A, textResourceIndex,
                                    (u8)dialogueMessageId);
     if (dialogueResource != 0) {
         dialogueSoundCodeIndex = 0;
@@ -183,7 +183,7 @@ void dialogueStart(s32 arg0) {
             s32 total;
             u32 codeBytes;
 
-            dialoguePrefixResource = func_1502B6BC(0, 0, 0, 3, 0x1A, D_800BEAAB, 0x43);
+            dialoguePrefixResource = func_1502B6BC(0, 0, 0, 3, 0x1A, textResourceIndex, 0x43);
             if (dialogueResource == 0) {
                 return;
             }

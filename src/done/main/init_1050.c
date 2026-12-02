@@ -14,8 +14,8 @@
 #define enable_interrupts func_80022A50
 #define queue_message func_800037F0
 #define start_task func_80022A60
-#define bss_start D_8002D4B0
-#define task_stack D_8002D8B0
+#define bss_start idleThreadStack
+#define task_stack gameThreadStack
 #define task_queue D_800318B0
 #define queue_end D_80043B40
 #else
@@ -69,19 +69,19 @@ extern u8 D_42450;
 extern s32 D_80000310;
 extern s32 D_8000030C;
 extern u8 prenmiReceived;
-extern s32 D_8002AAE8[2];
+extern s32 framebuffers[2];
 extern u8 D_80032B30;
 extern u8 D_80033330;
 extern s32 D_800354F8;
 extern s32 D_800354FC;
-extern s32 D_8003809C;
+extern s32 scratchBuffer;
 extern s32 D_8003BE74;
 extern s32 D_80082B20;
 extern u8 D_800E9D10;
 extern u8 bss_start;
 extern u8 task_stack;
 extern u8 task_queue;
-extern u8 D_80031AE0;
+extern u8 gameThread;
 extern u8 queue_end;
 
 void func_80001050(void) {
@@ -96,9 +96,9 @@ void func_80001050(void) {
 
 void func_800010F8(s32 arg0) {
     func_80004470();
-    queue_message(&D_80031AE0, 3, &D_10001194, arg0, &task_queue, 10);
+    queue_message(&gameThread, 3, &D_10001194, arg0, &task_queue, 10);
     if ((prenmiReceived == 0) && (D_80000310 == 0x17D9)) {
-        start_task(&D_80031AE0);
+        start_task(&gameThread);
     }
     func_80022BB0(&task_queue, 0);
     for (;;) {
@@ -129,8 +129,8 @@ void func_80001194(s32 arg0) {
     func_80003BD0();
     func_8000709C();
     framebufferSize = 0x1ECC0;
-    D_8002AAE8[0] = func_80003C6C(framebufferSize, 0xFF, 3, 1, 0);
-    D_8002AAE8[1] = func_80003C6C(framebufferSize, 0xFF, 3, 1, 0);
+    framebuffers[0] = func_80003C6C(framebufferSize, 0xFF, 3, 1, 0);
+    framebuffers[1] = func_80003C6C(framebufferSize, 0xFF, 3, 1, 0);
     func_800034E0(0xFE);
     offset = (s32)&D_42450;
     func_80004514(offset, &D_80082B20, 0x10U, 1);
@@ -138,7 +138,7 @@ void func_80001194(s32 arg0) {
     sp28 = (u32)&D_19EA88 - sp44;
     sp40 = func_80003C40(sp28, 1, 2, 0);
     func_80004514(sp44, (void *)sp40, sp28, 1);
-    func_80006240(sp40, &D_80082B20, D_8003809C);
+    func_80006240(sp40, &D_80082B20, scratchBuffer);
     func_80004074(sp40);
     D_800354F8 = ((s32)&D_80033330 + 0xF) & ~0xF;
     block_count = ((u32)&D_151FA130 - (u32)&D_15000000 + 0xFFF) >> 12;

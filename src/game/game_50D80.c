@@ -256,14 +256,14 @@ void func_15023DE0(void **arg0, void **arg1, s32 *arg2, s32 *arg3,
 }
 
 void func_1502A8A0(void *, s32, s32, s32, s32);
-extern s32 D_800C3D50;
+extern s32 cutsceneEventQueue;
 
 void func_15024130(s32 arg0, s32 arg1) {
     s32 i;
     u8 *entry;
 
     for (i = 0; i < arg0; i++) {
-        entry = (u8 *)D_800C3D50 + i * 0xC;
+        entry = (u8 *)cutsceneEventQueue + i * 0xC;
         func_1502A8A0(*(void **)entry, entry[8], *(u16 *)(entry + 0xA), *(s32 *)(entry + 4), arg1);
     }
 }
@@ -305,8 +305,8 @@ void func_150241B4(u8 *queue, s32 *count, s32 data, s32 kind, s32 extra, s32 tim
 void func_15024130(s32, s32);
 void func_150241B4(u8 *, s32 *, s32, s32, s32, s32, s32);
 extern s32 cutscenePreviousTime[];
-extern u8 D_800C35C0[], D_800C35EA[], cutsceneTrackCount[], D_800C3C8C;
-extern s8 D_800C3638;
+extern u8 cutsceneEventsDispatched[], D_800C35EA[], cutsceneTrackCount[], cutsceneEndHoldState;
+extern s8 cutsceneTrackedActorsOnly;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150242F8 CURRENT (4995) */
 void func_150242F8(s32 mode, s32 owner) {
@@ -315,8 +315,8 @@ void func_150242F8(s32 mode, s32 owner) {
     s32 track;
     s32 queued;
 
-    if (D_800C3C8C != 2 && D_800C35EA[owner] == 1 && D_800C3C9A != 0) {
-        D_800C3638 = 0;
+    if (cutsceneEndHoldState != 2 && D_800C35EA[owner] == 1 && D_800C3C9A != 0) {
+        cutsceneTrackedActorsOnly = 0;
         queued = 0;
         for (track = 0; track < cutsceneTrackCount[owner]; track++) {
             if (*(u8 **)(cutsceneTrackEvents + owner * 0x78 + track * 4) != NULL &&
@@ -331,7 +331,7 @@ void func_150242F8(s32 mode, s32 owner) {
                             while (1) {
                                 if ((u32)(((s32)(record - *(u8 **)(cutsceneTrackEvents + owner * 0x78 + track * 4)) >> 3)) >= cutsceneTrackEventCounts[owner][track]) break;
                                 if ((mode == 0 && ((Game50D80Record *)record)->kind != 0x11) || (mode == 1 && ((Game50D80Record *)record)->kind == 0x11)) {
-                                    func_150241B4((u8 *)D_800C3D50, &queued, (s32)record, track,
+                                    func_150241B4((u8 *)cutsceneEventQueue, &queued, (s32)record, track,
                                         ((s32)(record - *(u8 **)(cutsceneTrackEvents + owner * 0x78 + track * 4)) >> 3), time, owner);
                                 }
                                 if (((Game50D80Record *)record)->step != 0 || (((Game50D80Record *)record)->step == 0 && ((Game50D80Record *)record)->kind == 0)) break;
@@ -354,8 +354,8 @@ void func_150242F8(s32 mode, s32 owner) {
             }
         }
         func_15024130(queued, owner);
-        D_800C3638 = 1;
-        if (mode == 0) D_800C35C0[owner] = 1;
+        cutsceneTrackedActorsOnly = 1;
+        if (mode == 0) cutsceneEventsDispatched[owner] = 1;
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150242F8 */

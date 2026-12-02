@@ -257,8 +257,8 @@ void func_1502BEE4(void) {
 
 
 extern u8 D_800D121C;
-extern u8 D_800C3638;
-extern u8 D_800C3656;
+extern u8 cutsceneTrackedActorsOnly;
+extern u8 cutsceneUntrackedActorsVisible;
 extern s32 maxPlayerIndex;
 s32 cutsceneActorHasTrack(void *);
 void *func_1510D970(s32, s32, s32, s32, s32);
@@ -278,7 +278,7 @@ void func_1502C1A4(void) {
             if (actor->kind != 3 && flag != 0xFF &&
                 actor->field123 == 0 && (actor->flags66 & 0x10) != 0x10 &&
                 actor->field160 != 0 && actor->owner65 == 0 &&
-                (D_800C3638 == 0 || D_800C3656 != 0 || cutsceneActorHasTrack(actor) != 0) &&
+                (cutsceneTrackedActorsOnly == 0 || cutsceneUntrackedActorsVisible != 0 || cutsceneActorHasTrack(actor) != 0) &&
                 (actor->field88 == 0 || actor->fieldCC >= -150)) {
                 index = 0;
                 if (maxPlayerIndex >= 0) {
@@ -347,7 +347,7 @@ s32 spriteLoadTexture();
 void *spriteDrawWorld(void *, s16 *);
 extern u8 D_800873D0[];
 extern u8 D_80087408[];
-extern u8 *D_8008CA4C[];
+extern u8 *effectTextureResources[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1502C408 CURRENT (5531) */
 void *func_1502C408(void *arg0, s32 arg1) {
@@ -389,7 +389,7 @@ void *func_1502C408(void *arg0, s32 arg1) {
         command[0] = 0xE7000000;
         command[1] = 0;
     }
-    arg0 = (void *)spriteLoadTexture(arg0, D_8008CA4C[texture], angle, &sprite, 0, 0, 0, 2, 3);
+    arg0 = (void *)spriteLoadTexture(arg0, effectTextureResources[texture], angle, &sprite, 0, 0, 0, 2, 3);
     sprite.mode = 0;
     sprite.alpha = alpha;
     sprite.width = width;
@@ -412,7 +412,6 @@ typedef struct Game58F80ActorC608 {
     s16 field_62;
 } Game58F80ActorC608;
 
-extern u8 *D_8008CA4C[];
 
 void func_1502C608(s32 index) {
     s32 limit;
@@ -423,7 +422,7 @@ void func_1502C608(s32 index) {
         pos = ((Game58F80ActorC608 *)((u8 *)&actors + index * 0x32C))->field_60;
         delta = ((Game58F80ActorC608 *)((u8 *)&actors + index * 0x32C))->field_62;
         if (((Game58F80ActorC608 *)((u8 *)&actors + index * 0x32C))->field_7 != 0) {
-            limit = D_8008CA4C[func_1502C3BC(index)][4] << 8;
+            limit = effectTextureResources[func_1502C3BC(index)][4] << 8;
             pos += delta;
             if (pos >= limit) {
                 pos -= limit;
@@ -572,7 +571,7 @@ s32 func_1502C974(s32 dl, s32 index, s32 view, s32 mode, s32 wrap) {
     s32 exceeded;
 
     original = dl;
-    if (D_800C3638 != 0 && D_800C3656 == 0 &&
+    if (cutsceneTrackedActorsOnly != 0 && cutsceneUntrackedActorsVisible == 0 &&
         cutsceneActorHasTrack(RENDER_ACTOR(index)) == 0) {
         return dl;
     }
@@ -662,7 +661,7 @@ extern u8 D_80083140[];
 extern u8 D_800832C0[];
 extern u8 D_800C3E98[];
 extern u8 D_C3E98[];
-extern u32 *D_800C4488[];
+extern u32 *modelDisplayLists[];
 extern u16 D_800C4778[];
 extern u32 *D_800C48F0[];
 extern u8 D_800D9900;
@@ -779,7 +778,7 @@ void *func_1502CCFC(Game58F80Command *dl, s32 index, void *view, s32 matrix, s32
             } else {
                 func_151EFE88(D_800C3E98);
                 { Game58F80Command *g = dl++; g->first = 0xDA380003; g->second = (u32)D_C3E98; }
-                { Game58F80Command *g = dl++; g->first = 0xDE000000; g->second = D_800C4488[model][i]; }
+                { Game58F80Command *g = dl++; g->first = 0xDE000000; g->second = modelDisplayLists[model][i]; }
             }
         }
     }
@@ -958,7 +957,7 @@ void func_1502D824(void *model, s32 actorAddress, s32 output) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_1502D824 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_58F80/func_1502D824.s")
 
-extern u16 D_800C4ED0[];
+extern u16 modelMatrixCounts[];
 
 s32 func_1502DB20(s32 model) {
     switch (model) {
@@ -976,9 +975,9 @@ s32 func_1502DB20(s32 model) {
         case 0xB1:
         case 0xB2:
         case 0xB4:
-            return D_800C4ED0[model] - 4;
+            return modelMatrixCounts[model] - 4;
         default:
-            return D_800C4ED0[model];
+            return modelMatrixCounts[model];
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_58F80/func_1502DB84.s")
@@ -1185,7 +1184,7 @@ void func_1502E4C4(s32 index) {
     temp = actor->hiddenFromPlayerMask; // FAKE: temp holds the old mask and is reused for the player index below; a separate local changes the allocation (fdiff 1)
     actor->hiddenFromPlayerMask = temp | 0xF;
     old = temp;
-    if ((D_800C3638 == 0 || D_800C3656 != 0 || cutsceneActorHasTrack(actor) != 0) &&
+    if ((cutsceneTrackedActorsOnly == 0 || cutsceneUntrackedActorsVisible != 0 || cutsceneActorHasTrack(actor) != 0) &&
         ((temp = actor->playerIndex) == 0xFF || (activePlayerMask & (1 << temp))) &&
         (actor->unk101 & 1) != 1 && actor->unk7 != 0) {
         if (actor->linkedActorSlot != 0) {
@@ -1482,7 +1481,7 @@ typedef struct Game58F80TileCommand {
     u32 word1;
 } Game58F80TileCommand;
 
-extern Game58F80TileExtent *D_800C5338[];
+extern Game58F80TileExtent *modelTextureEntries[];
 
 u8 *func_1507E908(void *, s32);
 extern void *modelInfoTable[];
@@ -1527,7 +1526,7 @@ void *func_1502F01C(Game58F80Command *gdl, s32 index) {
             }
         }
     }
-    tiles = D_800C5338[actor[4]];
+    tiles = modelTextureEntries[actor[4]];
     if (tiles != 0) {
         { Game58F80Command *g = gdl++; g->first = 0xDB060018; g->second = tiles[selected[0]].words[0]; }
         { Game58F80Command *g = gdl++; g->first = 0xDB06001C; g->second = tiles[selected[1]].words[0]; }
@@ -1650,10 +1649,10 @@ typedef struct {
     s32 offset[3];
 } Game58F80Tri;
 
-extern Game58F80Tri *D_800C6070[];
+extern Game58F80Tri *modelSupportTriangles[];
 extern s32 modelStreamBase[];
 extern u16 D_800C5EF8[];
-extern Game58F80Seg *D_800C5C08[];
+extern Game58F80Seg *modelVertexSegments[];
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 
 void func_1502F490(struct127 *actor, f32 *x, f32 *y, f32 *z, s32 triangle) {
@@ -1674,11 +1673,11 @@ void func_1502F490(struct127 *actor, f32 *x, f32 *y, f32 *z, s32 triangle) {
     f32 v;
 
     model = actor->id;
-    if (D_800C6070[model] == NULL) {
+    if (modelSupportTriangles[model] == NULL) {
         return;
     }
     for (i = 0; i < 3; i++) {
-        verts[i] = (s16 *)(D_800C6070[model][triangle].offset[i] + modelStreamBase[model]);
+        verts[i] = (s16 *)(modelSupportTriangles[model][triangle].offset[i] + modelStreamBase[model]);
     }
     j = 0;
     found = 0;
@@ -1688,10 +1687,10 @@ void func_1502F490(struct127 *actor, f32 *x, f32 *y, f32 *z, s32 triangle) {
         }
         for (i = 0; i < 3; i++) {
             if (!((1 << i) & found)) {
-                if ((u32)verts[i] >= D_800C5C08[model][j].start &&
-                    (u32)verts[i] < D_800C5C08[model][j].start + D_800C5C08[model][j].count * 16) {
+                if ((u32)verts[i] >= modelVertexSegments[model][j].start &&
+                    (u32)verts[i] < modelVertexSegments[model][j].start + modelVertexSegments[model][j].count * 16) {
                     found = (1 << i) | found;
-                    idx[i] = D_800C5C08[model][j].index;
+                    idx[i] = modelVertexSegments[model][j].index;
                 }
             }
         }
@@ -1758,13 +1757,13 @@ void func_1502F948(struct127 *actor) {
     }
     id = actor->id;
     if (*(void **)((u8 *)actor + 0x1D8) == 0) {
-        buffer = func_10003C40(D_800C4ED0[id] << 6, 1, 1, 2);
+        buffer = func_10003C40(modelMatrixCounts[id] << 6, 1, 1, 2);
         *(void **)((u8 *)actor + 0x1D8) = buffer;
         if (buffer == 0) {
             return;
         }
     }
-    func_10023A10(actor->matrices, *(void **)((u8 *)actor + 0x1D8), D_800C4ED0[id] << 6);
+    func_10023A10(actor->matrices, *(void **)((u8 *)actor + 0x1D8), modelMatrixCounts[id] << 6);
 }
 void *func_150C3160(void *, void *);
 
@@ -1801,9 +1800,9 @@ void *func_1502F9FC(Game58F80Command *gdl, s32 index) {
     } else {
         tile = 0;
     }
-    if (D_800C5338[kind] != 0) {
+    if (modelTextureEntries[kind] != 0) {
         for (i = 0; i != 2; i++) {
-            extent = &D_800C5338[kind][tile];
+            extent = &modelTextureEntries[kind][tile];
             uls = (u16)(((D4KTileActor *)&actors)[index].tileS[i] + 2); // FAKE: re-reads the tile words through the global table instead of actor; going through actor changes codegen (fdiff 1)
             ult = (u16)(((D4KTileActor *)&actors)[index].tileT[i] + 2); // FAKE: same re-read of the tile words through the global table
             lrs = (u16)(extent->width * 4 - 2);
@@ -1814,8 +1813,7 @@ void *func_1502F9FC(Game58F80Command *gdl, s32 index) {
     return gdl;
 }
 extern u8 D_800C35EA;
-extern u8 D_800C3638;
-extern u16 D_800C5A90[];
+extern u16 modelAnimationCounts[];
 extern void *modelDataTable[];
 void func_150837D4(s32, s32, s32);
 void actorStartAnimation(void *, u16, f32, f32, f32, f32, s32);
@@ -1848,10 +1846,10 @@ void func_1502FBE8(struct127 *actor) {
     func_150837D4(((u8 *)actor - &actors) / 0x32C, selection, 0);
     ((u8 *)actor)[0x1C8] = next;
     if (D_800C35EA == 1) {
-        D_800C3638 = 0;
+        cutsceneTrackedActorsOnly = 0;
     }
     if (old != modelDataTable[selection]) {
-        if (actor->animationIndex.uh >= D_800C5A90[selection]) {
+        if (actor->animationIndex.uh >= modelAnimationCounts[selection]) {
             actor->animationIndex.uh = 0xFFFF;
             actorStartAnimation(actor, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
         } else {
@@ -1862,10 +1860,10 @@ void func_1502FBE8(struct127 *actor) {
         }
     }
     if (D_800C35EA == 1) {
-        D_800C3638 = 1;
+        cutsceneTrackedActorsOnly = 1;
     }
     func_1507EABC(actor);
-}extern u8 D_80038080;
+}extern u8 extendedMemoryActive;
 extern s32 currentLevel;
 extern u8 D_800D2040;
 
@@ -1886,7 +1884,7 @@ void func_1502FD70(void *rawActor) {
     u8 id = actor->id;
     u8 *slot;
 
-    if ((D_80038080 == 0) && (currentLevel == 0x1D)) {
+    if ((extendedMemoryActive == 0) && (currentLevel == 0x1D)) {
         (&D_800D2040)[id] = 2;
         return;
     }

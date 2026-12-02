@@ -191,7 +191,7 @@ f32 sqrtf(f32);
 #pragma intrinsic (sqrtf)
 
 extern struct108 *cameras;
-extern s8 D_800DCD30[4][3];
+extern s8 viewTintLightDirection[4][3];
 void func_1515E278(s32, s32, s32, s32, u8 *, u32, s32);
 void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 void func_1515EC78(Game18A8F0Light *, s32, u8 *, s32, s32, s32, s32);
@@ -341,9 +341,9 @@ u32 *lightsBuildViewCommands(u32 *cursor, s32 view, s32 x, s32 y, s32 z, u32 col
         u8 *record;
 
         record = (u8 *)(((drawBufferIndex * count + numFound) * 0x30) + base);
-        record[8] = D_800DCD30[view][0];
-        record[9] = D_800DCD30[view][1];
-        record[10] = D_800DCD30[view][2];
+        record[8] = viewTintLightDirection[view][0];
+        record[9] = viewTintLightDirection[view][1];
+        record[10] = viewTintLightDirection[view][2];
         if (flags & 2) {
             record[0] = record[4] = tint[0];
             record[1] = record[5] = tint[1];

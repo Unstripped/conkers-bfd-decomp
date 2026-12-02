@@ -57,7 +57,7 @@ typedef struct Game171D4CGeometry {
 
 Game19F150Object *func_15171CA0(s16, u16, u8, s32, s32, s32, u8, s32);
 s32 func_15172B20(s32, f32, f32, f32, f32, s32, s32, u8);
-extern u8 *D_8008CA4C[];
+extern u8 *effectTextureResources[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15171D4C CURRENT (3005) */
 void func_15171D4C(f32 arg0, f32 arg1, f32 arg2, s16 arg3,
@@ -83,7 +83,7 @@ void func_15171D4C(f32 arg0, f32 arg1, f32 arg2, s16 arg3,
             saved = object;
             if (func_15172B20((s32)((u8 *)object + 0x10), arg0, arg1,
                               arg2, arg6, arg7, arg8,
-                              *(u16 *)(D_8008CA4C[object->field_58] + 6)) == 0) {
+                              *(u16 *)(effectTextureResources[object->field_58] + 6)) == 0) {
                 effectNodeDestroy(saved);
             }
         } else {
@@ -109,14 +109,14 @@ void func_15171D4C(f32 arg0, f32 arg1, f32 arg2, s16 arg3,
             geometry->values[(0x14 - 0x10) / 2] = bottom;
             geometry->values[(0x44 - 0x10) / 2] = top;
             geometry->values[(0x34 - 0x10) / 2] = top;
-            descriptor = D_8008CA4C[arg5];
+            descriptor = effectTextureResources[arg5];
             geometry->values[(0x2A - 0x10) / 2] = 0x2000;
             uv = (*(u16 *)(descriptor + 6) + 0x100) << 5;
             geometry->values[(0x38 - 0x10) / 2] = uv;
             geometry->values[(0x28 - 0x10) / 2] = uv;
             geometry->values[(0x1A - 0x10) / 2] =
                 geometry->values[(0x2A - 0x10) / 2];
-            descriptor = D_8008CA4C[arg5];
+            descriptor = effectTextureResources[arg5];
             uv = (*(u16 *)(descriptor + 8) + 0x100) << 5;
             geometry->values[(0x4A - 0x10) / 2] = uv;
             geometry->values[(0x3A - 0x10) / 2] = uv;
@@ -130,7 +130,6 @@ s32 func_151725FC(s32, s32, f32, f32, f32, f32, s32, s32);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 void func_1510E82C(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32);
-extern u8 *D_8008CA4C[];
 extern f32 D_800A7154;
 extern f32 D_800A7158;
 
@@ -144,7 +143,7 @@ void func_15171F04(f32 arg0, f32 arg1, f32 arg2, s32 arg3,
     if (object != 0) {
         if (func_151725FC((s32)((u8 *)object + 0x10), arg3, arg0, arg1,
                           arg2, 0.0f, arg7,
-                          *(u16 *)((u8 *)D_8008CA4C[object->field_58] + 6)) == 0) {
+                          *(u16 *)((u8 *)effectTextureResources[object->field_58] + 6)) == 0) {
             effectNodeDestroy(object);
         }
     }
@@ -175,7 +174,7 @@ void func_15171FC0(Game19F150Object *arg0) {
                 }
             }
             arg0->field_52 += arg0->field_54;
-            temp_v0_2 = D_8008CA4C[arg0->field_58][4];
+            temp_v0_2 = effectTextureResources[arg0->field_58][4];
             if (((s16) arg0->field_52 / 256) >= (s32) temp_v0_2) {
                 if ((u8) arg0->field_59 & 4) {
                     arg0->field_50 = -3;

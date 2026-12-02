@@ -49,7 +49,7 @@ typedef struct {
 typedef void Game6AD30Callback(void);
 extern Game6AD30Callback *D_800863FC[];
 extern u8 D_80099A30[];
-extern u8 D_800C35EA, D_800C365E;
+extern u8 D_800C35EA, cutsceneActorEventsRun;
 extern s32 commandArg, D_800D1880;
 extern f32 D_800D1874, D_800D1878;
 
@@ -70,7 +70,7 @@ f32 actorRunEventTimeline(Game6AD30Actor *actor, f32 time, u8 filterIds) {
             commandArg = actor->events[actor->index].parameter;
             D_800D1874 = *(f32 *)&commandArg;
             token = actor->state->token;
-            if (D_800C35EA == 0 || D_800C365E != 0) {
+            if (D_800C35EA == 0 || cutsceneActorEventsRun != 0) {
                 id = actor->events[actor->index].id;
                 if (filterIds) {
                     s32 i;
@@ -2045,7 +2045,7 @@ void func_151C1860(void *, u8, s32);
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
 extern Game981E0CopiedVector D_80099B70, D_80099B7C;
 extern f32 D_80099EA4, D_80099EA8;
-extern s8 D_800E0BCE[];
+extern s8 partnerActorIndex[];
 extern u8 multiplayerActive;
 
 void func_15070300(s32 arg0) {
@@ -2071,7 +2071,7 @@ void func_15070300(s32 arg0) {
         mode = 1;
         index = ((Game981E0ActorRecord *)currentActor - (Game981E0ActorRecord *)&actors) & 0xFF;
         owner = currentActor;
-        if (index < 2 && (slot = D_800E0BCE[index], active = 1, slot != 0)) {
+        if (index < 2 && (slot = partnerActorIndex[index], active = 1, slot != 0)) {
             partner = (u8 *)((Game981E0ActorRecord *)&actors + slot);
         } else {
             active = (*(u8 **)(owner + 0x31C))[0x197] != 0 ? 1 : 0;
@@ -2954,7 +2954,7 @@ typedef struct {
 void actorResetSlot(u32);
 s32 actorSpawnFromDescriptor(Game72420Entry *, s32, s32, s32, s32);
 extern Game72420Entry *actorDescriptors;
-extern u8 *D_800D210C;
+extern u8 *descriptorActorSlots;
 
 void actorCmdSpawnFromDescriptor(void) {
     u8 *object;
@@ -2970,7 +2970,7 @@ void actorCmdSpawnFromDescriptor(void) {
     value = (commandArg >> 16) & 0xFF;
     result = findDescriptorIndexById(commandArg);
     if (result != -1) {
-        D_800D210C[result] = 0;
+        descriptorActorSlots[result] = 0;
         index = result;
         if (!(value & 0x80)) {
             index = result;

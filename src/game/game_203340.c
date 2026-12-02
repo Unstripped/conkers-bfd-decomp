@@ -113,14 +113,14 @@ Game203340Command *func_151D6418(Game203340Command *arg0, s32 arg1, s32 arg2, s3
     return arg0;
 }
 void func_100043B4(void *, s32);
-extern u8 D_80038080;
+extern u8 extendedMemoryActive;
 extern s32 feedbackFrameBuffer;
 extern s8 D_800BE574;
 extern s8 D_800BE575;
 extern s32 currentLevel;
 
 void func_151D66F0(s32 arg0, s32 arg1) {
-    if ((currentLevel != 6) || (D_80038080 != 0)) {
+    if ((currentLevel != 6) || (extendedMemoryActive != 0)) {
         if (arg1 == 0) {
             arg0 = 0;
         }
@@ -140,7 +140,7 @@ void *func_1501A680(void *);
 s32 func_10003C40(s32, s32, s32, s32);
 Game203340Command *func_151D6418(Game203340Command *, s32, s32, s32);
 Game203340Command *func_151D5E90(Game203340Command *, s32, s32, s32);
-extern s32 D_8002AAE8[];
+extern s32 framebuffers[];
 extern u8 drawBufferIndex;
 extern u8 gamePaused;
 
@@ -164,7 +164,7 @@ Game203340Command *func_151D6778(Game203340Command *arg0) {
         }
         { Game203340Command *command = arg0++; command->first = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(framebufferWidth - 1, 0, 12); command->second = feedbackFrameBuffer; }
         { Game203340Command *command = arg0++; command->first = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((f32)(0) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(0) * 4.0f), 0, 12); command->second = _SHIFTL(0, 24, 2) | _SHIFTL((s32)((f32)(framebufferWidth) * 4.0f), 12, 12) | _SHIFTL((s32)((f32)(framebufferHeight) * 4.0f), 0, 12); }
-        arg0 = func_151D5E90(arg0, D_8002AAE8[drawBufferIndex], 0, 4);
+        arg0 = func_151D5E90(arg0, framebuffers[drawBufferIndex], 0, 4);
         { Game203340Command *command = arg0++; command->first = 0xEF082C3F; command->second = 0x552230; }
         { Game203340Command *command = arg0++; command->first = 0xD9FFFFFF; command->second = 0x220405; }
         arg0 = func_1501A680(arg0);

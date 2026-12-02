@@ -168,7 +168,7 @@ typedef struct Game19A8B0Sprite {
     u8 flags;
 } Game19A8B0Sprite;
 
-extern Game19A8B0Resource *D_8008CA4C[];
+extern Game19A8B0Resource *effectTextureResources[];
 extern s32 textureLutMode;
 extern u8 D_800D2DA8;
 extern u8 D_800D2DA9;
@@ -201,7 +201,7 @@ Game19A8B0Command *func_1516D738(Game19A8B0Command *arg0, Game19A8B0Motion *arg1
 
     local.sync = 0;
     D_800D2DAB = 0;
-    local.resource = D_8008CA4C[arg1->pad1A[0]];
+    local.resource = effectTextureResources[arg1->pad1A[0]];
     arg0 = (Game19A8B0Command *)effectGfxSetTexture((s32)arg0, (s32)local.resource, arg1->pad1A[1] << 8,
         2, 0x100, 0x100, 0, 6, (s32)&local.sprite, (u8 *)&local.sync, 3);
     mode = local.resource->type == 5 ? 2 : 1;

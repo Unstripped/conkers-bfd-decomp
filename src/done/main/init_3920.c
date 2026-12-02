@@ -11,8 +11,8 @@
  */
 /* CONKER_COMPILE_WITHOUT: -g3 */
 
-extern u8 D_80038080;
+extern u8 extendedMemoryActive;
 
 void func_80003920(void) {
-    D_80038080 = 0;
+    extendedMemoryActive = 0;
 }

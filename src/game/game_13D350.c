@@ -57,8 +57,8 @@ extern u8 D_800D9B82;
 extern u8 D_800D9B83;
 extern u8 D_800BE635;
 extern u8 D_800C35EA;
-extern u8 D_800C3681;
-extern u8 D_800C3682;
+extern u8 cutsceneHidesSky;
+extern u8 cutsceneSkyFill;
 extern s32 renderPlayerIndex;
 extern s16 D_80082FA6;
 extern s32 framebufferWidth;
@@ -109,7 +109,7 @@ Game13D350ViewWord *func_1510FEA0(Game13D350ViewWord *arg0, s32 arg1) {
     if (D_800BE635 != 0) {
         arg0 = (Game13D350ViewWord *)screenFillRect((struct Game13D350Command *)arg0, 0, 0, framebufferWidth, framebufferHeight, 0, 0, 0);
     }
-    if (D_800C35EA == 1 && D_800C3681 != 0) {
+    if (D_800C35EA == 1 && cutsceneHidesSky != 0) {
         return arg0;
     }
     pitch = 360.0f - (*(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x388) + cameraOscillationOffsets[renderPlayerIndex].pitch);
@@ -136,7 +136,7 @@ Game13D350ViewWord *func_1510FEA0(Game13D350ViewWord *arg0, s32 arg1) {
     x = *(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x2F8);
     y = *(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x2FC);
     z = *(f32 *)((u8 *)cameras + renderPlayerIndex * 0x9A0 + 0x300);
-    if (D_800C3682 != 0) {
+    if (cutsceneSkyFill != 0) {
         record = (u8 *)renderViews + renderPlayerIndex * 0x180;
         return (Game13D350ViewWord *)screenFillRect((struct Game13D350Command *)arg0,
                                                    (s32)*(f32 *)(record + 0x2C), (s32)*(f32 *)(record + 0x24),
@@ -235,7 +235,7 @@ s32 func_15110600(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * viewScissorEmit(void *, s16, s32, s32, s32, s32);
 void *func_1501A680(void *);                        /* extern */
 void *func_1501A6CC(void *, s32, s32, s32, s32);    /* extern */
-extern s32 D_800BE9C4;
+extern s32 depthBuffer;
 extern u8 D_800BEAC2;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -244,7 +244,7 @@ Game13D350Command *func_151106A8(Game13D350Command *arg0) {
         { Game13D350Command *command = arg0++; command->w0 = _SHIFTL(0xE7, 24, 8); command->w1 = 0; }
         { Game13D350Command *command = arg0++; command->w0 = 0xEF302C0F; command->w1 = 4; }
         { Game13D350Command *command = arg0++; command->w0 = 0xFCFFFFFF; command->w1 = 0xFFFE793C; }
-        { Game13D350Command *command = arg0++; command->w0 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(framebufferWidth - 1, 0, 12); command->w1 = D_800BE9C4; }
+        { Game13D350Command *command = arg0++; command->w0 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(framebufferWidth - 1, 0, 12); command->w1 = depthBuffer; }
         { Game13D350Command *command = arg0++; command->w0 = 0xF7000000; command->w1 = 0xFFFCFFFC; }
         arg0 = viewScissorEmit(arg0, 0xFF, 0, 0, 0, 0);
         { Game13D350Command *command = arg0++; command->w0 = _SHIFTL(0xF6, 24, 8) | _SHIFTL(framebufferWidth - 2, 14, 10) | _SHIFTL(framebufferHeight, 2, 10); command->w1 = _SHIFTL(2, 14, 10) | _SHIFTL(0, 2, 10); }
@@ -381,7 +381,7 @@ void func_10004074(s32);
 void func_1510D694(s32);
 void func_15111858(void);
 void func_1502B7F0(void **, s32, s32, u8);
-extern u8 D_80038080;
+extern u8 extendedMemoryActive;
 extern s32 *D_800891BC[];
 extern Game13D350State *levelSettings;
 extern void *D_800DBE80;
@@ -399,7 +399,7 @@ void func_1511172C(s32 arg0) {
     }
     if ((arg0 != levelSettings->selection) && (levelSettings->mode == 4)) {
         i = 0;
-        if (D_80038080 != 0) {
+        if (extendedMemoryActive != 0) {
             do {
                 func_1510D694(*D_800891BC[levelSettings->selection] + i);
                 i++;

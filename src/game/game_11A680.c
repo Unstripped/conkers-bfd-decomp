@@ -124,7 +124,7 @@ f32 func_150ED298(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) 
 #endif /* CONKER_DEFERRED_CANDIDATE func_150ED298 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150ED298.s")
 extern u8 multiplayerActive;
-extern u32 *D_800BE728;
+extern u32 *playerPadTable;
 extern u8 actors[];
 
 void func_150ED578(void *arg0) {
@@ -140,7 +140,7 @@ void func_150ED578(void *arg0) {
         } else {
             var_v0 = *(u8 *)((u8 *)arg0 + 0x124);
         }
-        if ((*(u16 *)D_800BE728[var_v0] & 0x10) != 0) {
+        if ((*(u16 *)playerPadTable[var_v0] & 0x10) != 0) {
             temp_v1 = actors + (var_v0 * 0x32C);
             if (*(u8 *)(*(u8 **)(temp_v1 + 0x31C) + 0x197) != 0) {
                 temp_v0_2 = *(u8 **)(temp_v1 + 0x318);

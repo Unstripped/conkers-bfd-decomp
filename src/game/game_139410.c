@@ -29,7 +29,7 @@ typedef struct {
 
 extern Game139410Record *D_800D9E60[];
 extern u8 D_800D9E64;
-extern Game139410Buffers D_800B0E10;
+extern Game139410Buffers levelAssetVertices;
 extern s32 frameTicks;
 extern f32 D_800A2CC0;
 void *func_10003C40(s32, s32, s32, s32);
@@ -38,7 +38,7 @@ extern s32 levelAssetCommands;
 extern s32 D_800B0E04;
 extern s32 D_800917B8;
 
-extern u32 D_800B0E58[];
+extern u32 textureResourceAddresses[];
 s32 textureResourceLoad(s32, s32 *, s32, s32);
 
 #define D2E2Op(p) (*(s8 *)(s32)(p))
@@ -68,7 +68,7 @@ s32 func_1510BF60(s32 arg0, s32 texture, Game139410Vertex **out, s32 skip) {
             if (op == -0x21) {
                 return 0;
             }
-            if (op == -3 && D2E2W1(arg0) == D_800B0E58[texture] && skip-- < 1) {
+            if (op == -3 && D2E2W1(arg0) == textureResourceAddresses[texture] && skip-- < 1) {
                 state++;
             }
         } else if (state == 1) {
@@ -207,7 +207,7 @@ Game139410Record *func_1510C4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     count = func_1510BF60(levelAssetCommands, arg0, &vertices, 0);
     if (count != 0) {
         record->primaryCount = count;
-        record->primaryIndex = vertices - D_800B0E10.primary;
+        record->primaryIndex = vertices - levelAssetVertices.primary;
         record->primary = func_10003C40(count * 4, 1, 0, 0);
         for (i = 0; i < count; i++) {
             record->primary[i].x = vertices[i].x;
@@ -217,7 +217,7 @@ Game139410Record *func_1510C4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     count = func_1510BF60(D_800B0E04, D_800917B8, &vertices, 0);
     if (count != 0) {
         record->secondaryCount = count;
-        record->secondaryIndex = vertices - D_800B0E10.secondary;
+        record->secondaryIndex = vertices - levelAssetVertices.secondary;
         record->secondary = func_10003C40(count * 4, 1, 0, 0);
         for (i = 0; i < count; i++) {
             record->secondary[i].x = vertices[i].x;
@@ -245,7 +245,7 @@ void func_1510C8A8(void) {
         if (record->disabled == 0) {
             if (record->primary != NULL) {
                 record->phase += record->rate * frameTicks;
-                vertex = D_800B0E10.primary;
+                vertex = levelAssetVertices.primary;
                 vertex += record->primaryIndex;
                 angle = record->phase * 9.58738019107841e-05f; /* 2 * pi / 65536 */
                 cosine = func_15047D60(angle);
@@ -258,7 +258,7 @@ void func_1510C8A8(void) {
                 }
             }
             if (record->secondary != NULL) {
-                vertex = D_800B0E10.secondary;
+                vertex = levelAssetVertices.secondary;
                 vertex += record->secondaryIndex;
                 for (j = 0; j < record->secondaryCount; j++) {
                     vertex[j].x = record->secondary[j].x + offsetX;

@@ -24,7 +24,6 @@ typedef struct Game1A1B40Effect {
 
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
-extern s32 D_8008CA4C;
 extern f32 D_800A7160, D_800A7164;
 extern u8 actors[];
 

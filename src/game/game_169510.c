@@ -271,7 +271,7 @@ void func_1513C92C(u8 *effect) {
         func_100043B4((void *)*(s32 *)(effect + 0x9C), 4);
     }
 }
-extern void (*D_80089EE8[])(void);
+extern void (*effectEmbeddedQuadDestroyHooks[])(void);
 
 void func_1513C9B0(void *effect) {
     u8 index;
@@ -281,9 +281,9 @@ void func_1513C9B0(void *effect) {
     } else {
         index = 0;
     }
-    D_80089EE8[index]();
+    effectEmbeddedQuadDestroyHooks[index]();
 }
-extern void (*D_80089EF0[])(void);
+extern void (*effectEmbeddedQuadDestroyFreeHooks[])(void);
 
 void func_1513C9FC(void *effect) {
     u8 index;
@@ -293,7 +293,7 @@ void func_1513C9FC(void *effect) {
     } else {
         index = 0;
     }
-    D_80089EF0[index]();
+    effectEmbeddedQuadDestroyFreeHooks[index]();
 }
 void func_1513CA48(u8 *effect) {
     func_151D5E30(effect + 0x100, effect);
@@ -320,7 +320,7 @@ void func_1513CAD4(void *effect) {
         func_100043B4((void *)*(s32 *)((u8 *)effect + 0xB4), 4);
     }
 }
-extern void (*D_80089EF8[])(void);
+extern void (*effectGeneratedQuadDestroyHooks[])(void);
 
 void func_1513CB58(void *effect) {
     u8 index;
@@ -330,9 +330,9 @@ void func_1513CB58(void *effect) {
     } else {
         index = 0;
     }
-    D_80089EF8[index]();
+    effectGeneratedQuadDestroyHooks[index]();
 }
-extern void (*D_80089F2C[])(void);
+extern void (*effectGeneratedQuadDestroyFreeHooks[])(void);
 
 void func_1513CBA4(void *effect) {
     u8 index;
@@ -342,7 +342,7 @@ void func_1513CBA4(void *effect) {
     } else {
         index = 0;
     }
-    D_80089F2C[index]();
+    effectGeneratedQuadDestroyFreeHooks[index]();
 }
 
 
@@ -353,7 +353,7 @@ typedef struct {
     u8 padA[2];
 } Game169510TextureInfo;
 
-extern Game169510TextureInfo D_80090B60[];
+extern Game169510TextureInfo effectTextureDescriptors[];
 
 typedef struct Game169510DrawOwner {
     u8 pad0[0x10];
@@ -430,7 +430,7 @@ Gfx *effectDrawEmbeddedQuad(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) 
         }
         gdl = effectGfxSetGeometryMode(gdl, ((owner->flags & 0x400) ? 0x20000 : 0) | geometry | 1, 0x600);
         if (owner->texture != 255) {
-            gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)&D_80090B60[owner->texture],
+            gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)&effectTextureDescriptors[owner->texture],
                                      owner->frame, 2, 0, 0, owner->texture, 0, 0,
                                      &changed, (owner->flags & 0x20000) ? 0x3E : 3);
         }
@@ -447,10 +447,10 @@ Gfx *effectDrawEmbeddedQuad(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) 
     return gdl;
 }
 
-extern void (*D_80089F60)(s32, s32, u8);
+extern void (*effectEmbeddedQuadMessageHook)(s32, s32, u8);
 
 void func_1513CF9C(s32 effect, s32 message, u8 event) {
-    D_80089F60(effect, message, event);
+    effectEmbeddedQuadMessageHook(effect, message, event);
 }
 void func_1513CFD0(s32 effect, s32 message, s32 event) {
 }
@@ -777,7 +777,7 @@ Gfx *effectDrawGeneratedQuad(Gfx *gdl, R169510Quad *owner, s16 viewport) {
         }
         gdl = effectGfxSetGeometryMode(gdl, geometry | 1, 0x600);
         if (owner->texture != 255) {
-            gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)&D_80090B60[owner->texture],
+            gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)&effectTextureDescriptors[owner->texture],
                                      owner->frame, (owner->flags & 0x200000) ? 0 : 2, 0, 0, owner->texture, 0, 0,
                                      &changed, (owner->flags & 0x40000000) ? 0x3E : 3);
         textured:; // FAKE: no-code label block keeps gdl's post-call reload (lw a0,0x90(sp)) out of as1's store forwarding
@@ -793,7 +793,7 @@ Gfx *effectDrawGeneratedQuad(Gfx *gdl, R169510Quad *owner, s16 viewport) {
     }
     return gdl;
 }
-extern void (*D_80089F64[])(void *, s32, u8);
+extern void (*effectGeneratedQuadMessageHooks[])(void *, s32, u8);
 
 void func_1513DF9C(void *effect, s32 message, u8 event) {
     s32 index;
@@ -841,7 +841,7 @@ void func_1513DF9C(void *effect, s32 message, u8 event) {
             break;
         }
     }
-    D_80089F64[index](effect, message, event);
+    effectGeneratedQuadMessageHooks[index](effect, message, event);
 }
 void func_1513E070(s32 effect, s32 message, s32 event) {
 }
@@ -1332,7 +1332,7 @@ void func_1513FFF4(void *vertices, u8 texture, u8 flipFlags) {
     if (texture == 0xFF) {
         return;
     }
-    info = &D_80090B60[texture];
+    info = &effectTextureDescriptors[texture];
     w = info->width - 1;
     h = info->height - 1;
     coord = (flipFlags & 1) ? (w << 6) : 0;
@@ -1438,10 +1438,10 @@ void *func_15140190(Game169510RenderOwner *owner, s16 viewport) {
     return result;
 }
 void effectBroadcastMessage(void *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern u8 D_800A5168;
+extern u8 effectGeneratedQuadKinds;
 
 void func_151403A8(void *arg0, u8 arg1) {
-    effectBroadcastMessage(&D_800A5168, 4, (s32) arg0, arg1);
+    effectBroadcastMessage(&effectGeneratedQuadKinds, 4, (s32) arg0, arg1);
 }
 extern u8 D_800A5178;
 

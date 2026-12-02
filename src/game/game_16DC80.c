@@ -98,10 +98,10 @@ void func_15141250(Game1411E4State *arg0) {
     (*(void (**)(Game1411E4State *))(D_80089FE4 + (arg0->field_168 * 4)))(arg0);
 }
 extern s32 maxPlayerIndex;
-extern s32 D_800A5168[];
+extern s32 effectGeneratedQuadKinds[];
 extern s32 framebufferWidth;
 extern s32 framebufferHeight;
-extern u16 *D_800BE9C4;
+extern u16 *depthBuffer;
 extern u8 effectListHeads[];
 extern u8 effectTraversalDepth[];
 
@@ -136,7 +136,7 @@ void func_151412BC(void) {
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            for (node = ((Game16DC80EffectNode **)(effectListHeads + i * 0x1A0))[D_800A5168[j]]; node != NULL;
+            for (node = ((Game16DC80EffectNode **)(effectListHeads + i * 0x1A0))[effectGeneratedQuadKinds[j]]; node != NULL;
                  node = node->next) {
                 effect = (Game16DC80Effect *)node;
                 if (effect->flags & 0x2000) {
@@ -147,7 +147,7 @@ void func_151412BC(void) {
                         for (k = 0; k <= maxPlayerIndex; k++) {
                             if (inner->x[k] >= 0 && inner->x[k] < framebufferWidth && inner->y[k] >= 0 &&
                                 inner->y[k] < framebufferHeight) {
-                                inner->depth[k] = D_800BE9C4[inner->x[k] + inner->y[k] * framebufferWidth];
+                                inner->depth[k] = depthBuffer[inner->x[k] + inner->y[k] * framebufferWidth];
                             } else {
                                 inner->depth[k] = 0x7FFF;
                             }

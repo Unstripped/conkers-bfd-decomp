@@ -40,7 +40,7 @@ void func_100226F0(void *arg0, s32 arg1);
 s32 func_1502B020(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4);
 
 extern u8 dialogueExistsFlags[8];
-extern u8 D_800BEAAB;
+extern u8 textResourceIndex;
 
 void dialogueLoadExistsFlags(void) {
     extern u8 dialogueExistsFlags[];
@@ -58,7 +58,7 @@ void dialogueLoadExistsFlags(void) {
         } else {
             bit <<= 1;
         }
-        func_1502B020(&out, 3, 0x1A, D_800BEAAB, i);
+        func_1502B020(&out, 3, 0x1A, textResourceIndex, i);
         if (out != 0) {
             dialogueExistsFlags[byte] |= bit;
         }

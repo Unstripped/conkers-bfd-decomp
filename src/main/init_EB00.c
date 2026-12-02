@@ -316,70 +316,70 @@ extern SoundHandleEntry soundHandles[];
 void func_800226F0(void *, s32);
 void func_800176EC(void);
 extern s32 soundRecordCount;
-extern u8 D_80041FD9;
-extern s8 D_80041FD8;
+extern u8 defaultSoundBus;
+extern s8 soundFxMixOffset;
 extern s32 soundReleaseQueueCount;
-extern u8 D_80041F60;
-extern u8 D_80041F61;
+extern u8 soundPausedApplied;
+extern u8 soundPaused;
 
 void func_8000F1A8(void) {
     s32 index;
 
     soundRecordCount = 0;
-    D_80041FD9 = 1;
-    D_80041FD8 = 0;
+    defaultSoundBus = 1;
+    soundFxMixOffset = 0;
     func_800226F0(soundHandles, 0x180);
     for (index = 0; index < 0x10; index++) {
         soundHandles[index].field2 = index + 0x10;
     }
     soundReleaseQueueCount = 0;
     func_800176EC();
-    D_80041F60 = D_80041F61 = 0;
+    soundPausedApplied = soundPaused = 0;
 }
 s32 func_80003C40(s32, s32, s32, s32);
 void func_80011E88(s32);
 void func_80017780(u8, u16);
-extern u8 *D_80041F5C;
-extern s32 D_80041F54;
-extern f32 D_80041F58;
-extern s32 D_80041FDC;
-extern f32 D_8002C3F8;
-extern f32 D_8002C3FC;
+extern u8 *soundVariantState;
+extern s32 soundBusVolume;
+extern f32 soundBusVolumeEase;
+extern s32 soundBusVolumeTarget;
+extern f32 soundBusEaseSlow;
+extern f32 soundBusEaseNormal;
 
 void func_8000F248(s32 mode) {
     func_8000F1A8();
     if (mode == 4) {
-        D_80041F54 = 0;
-        D_80041F58 = D_8002C3F8;
+        soundBusVolume = 0;
+        soundBusVolumeEase = soundBusEaseSlow;
     } else {
-        D_80041F54 = 0x59D8;
-        D_80041F58 = D_8002C3FC;
+        soundBusVolume = 0x59D8;
+        soundBusVolumeEase = soundBusEaseNormal;
     }
     if (mode == 0x35) {
-        D_80041FD9 = 0;
+        defaultSoundBus = 0;
     } else if (mode == 0x36) {
-        D_80041FD9 = 0;
+        defaultSoundBus = 0;
     } else if (mode == 0x3C) {
-        D_80041FD9 = 0;
-        D_80041FD8 = 0x3C;
+        defaultSoundBus = 0;
+        soundFxMixOffset = 0x3C;
     } else if (mode == 0x27) {
-        D_80041FD9 = 0;
-        D_80041FD8 = 0x28;
+        defaultSoundBus = 0;
+        soundFxMixOffset = 0x28;
     } else if ((mode == 0x3A) || (mode == 0x40)) {
-        D_80041FD9 = 0;
-        D_80041FD8 = 0x3C;
+        defaultSoundBus = 0;
+        soundFxMixOffset = 0x3C;
     }
-    D_80041F5C = (u8 *)func_80003C40(0x6E2, 1, 0, 0);
-    func_800226F0(D_80041F5C, 0x6E2);
+    soundVariantState = (u8 *)func_80003C40(0x6E2, 1, 0, 0);
+    func_800226F0(soundVariantState, 0x6E2);
     if (mode == 0x31) {
-        D_80041FDC = 0x36B0;
+        soundBusVolumeTarget = 0x36B0;
     } else {
-        D_80041FDC = 0x59D8;
+        soundBusVolumeTarget = 0x59D8;
     }
     func_80011E88(mode);
-    D_80041F60 = D_80041F61 = 0;
-    func_80017780(0, D_80041F54);
-    func_80017780(1, D_80041F54);
+    soundPausedApplied = soundPaused = 0;
+    func_80017780(0, soundBusVolume);
+    func_80017780(1, soundBusVolume);
     func_80017780(2, 0x59D8);
 }
 void func_80017594(struct sndstate *);
@@ -457,8 +457,8 @@ s32 soundPickVariant(s32 base, s32 count) {
     if (count < 2) {
         return base;
     }
-    if (D_80041F5C != 0) {
-        entry = D_80041F5C + base;
+    if (soundVariantState != 0) {
+        entry = soundVariantState + base;
         current = *entry;
         if (count < 8) {
             if (!(current & 0x80) ||
@@ -475,7 +475,7 @@ s32 soundPickVariant(s32 base, s32 count) {
             updated = current ^ (1 << choice);
             *entry = updated;
             if (!(updated & mask)) {
-                D_80041F5C[base] = available ^ mask;
+                soundVariantState[base] = available ^ mask;
             }
         } else {
             *entry = initial + 1;
@@ -764,7 +764,7 @@ s32 func_80010154(u16 sound, SoundOwnerState *owner, s32 volume,
 
         result = soundStart(owner->handle8E, sound, (u16)volume,
                               0x40, 0, ((mixFlags >> 3) & 0x30) * 2,
-                              D_80041FD9);
+                              defaultSoundBus);
     } else {
         if (owner->field4 == 0x16) {
             nearDistance *= 2;
@@ -808,7 +808,7 @@ s32 func_80010344(u16 sound, void *arg1, u32 volume,
         u8 enabled;
         s32 mix;
 
-        enabled = D_80041FD9;
+        enabled = defaultSoundBus;
         mix = ((owner->field184 >> 3) & 0x30) * 2;
         if ((owner->field31C != 0) && (owner->field31C[0x94] == 1)) {
             enabled = 1;
@@ -990,7 +990,7 @@ void func_80010AA8(SoundOwnerState *owner) {
     owner->handle8C = 0;
     owner->handle8E = 0;
 }
-extern void *D_8003E368;
+extern void *instrumentBank;
 struct sndstate *func_80017438(void *, s16, u16, u8, f32, u8, u8,
                                struct sndstate **);
 
@@ -1041,12 +1041,12 @@ u16 soundStart(u16 handle, s32 sound, u16 volume, u8 pan,
         if (soundHandles[index].state != 0) {
             ((u8 *)soundHandles[index].state)[0x54] = 5;
         }
-        if ((mix & 0x7F) + (u8)D_80041FD8 < 0x80) {
-            mix = (u8)(mix + (u8)D_80041FD8);
+        if ((mix & 0x7F) + (u8)soundFxMixOffset < 0x80) {
+            mix = (u8)(mix + (u8)soundFxMixOffset);
         } else {
             mix = (u8)(mix | 0x7F);
         }
-        func_80017438(D_8003E368, (sound & 0x7FFF), volume, pan,
+        func_80017438(instrumentBank, (sound & 0x7FFF), volume, pan,
                      func_80019AB0(cents), mix, bus, &soundHandles[index].state);
     }
     return result;
@@ -1063,7 +1063,7 @@ u16 func_80010E78(u16 handle, s32 sound, u16 baseVolume, s32 arg3, s32 mix,
     if (volume != 0) {
         return soundStart(handle, sound, (u16)volume,
                              value & 0x7F, ((s16 *)&arg3)[1],
-                             (value & 0x80) | (u8)mix, D_80041FD9);
+                             (value & 0x80) | (u8)mix, defaultSoundBus);
     }
     return 0;
 }
@@ -1075,7 +1075,7 @@ s16 cents;
 u8 mix;
 {
     return soundStart(0, sound, volume, pan,
-                        cents, mix, D_80041FD9);
+                        cents, mix, defaultSoundBus);
 }
 
 s32 func_80010F88(s32 sound, u16 volume, s16 cents, u8 mix, s32 arg4,
@@ -1099,7 +1099,7 @@ s32 func_80010FFC(u16 handle, s32 sound, u16 volume, s16 cents,
     }
     if (owner->field318 != 0) {
         handle = soundStart(handle, sound, volume, 0x40,
-                              cents, mix, D_80041FD9);
+                              cents, mix, defaultSoundBus);
     } else {
         volume = (u16)((volume + volume + volume) >> 2);
         if (owner->field4 != 0xFF) {
@@ -1251,8 +1251,8 @@ s32 soundListenerPanVolume(s32 x, s32 y, s32 z, s32 volume,
 }
 s32 soundComputePanGainOnPath(s32, s32, s32, s32, f32, s32, s32, s32, s32, s32,
                   s32 *, s32 *, s32 *);
-extern f32 D_8002C400;
-extern f32 D_8002C404;
+extern f32 dopplerSoundSpeed;
+extern f32 dopplerPitchSmoothing;
 extern u8 levelChangeState;
 
 typedef s32 (*SoundRecordCallback)(void *, s32 *, s32 *, s32 *, s32 *,
@@ -1364,7 +1364,7 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
                                 temporary = 1;
                             }
                         } else {
-                            temporary = D_80041FD9;
+                            temporary = defaultSoundBus;
                         }
                         handle = soundStart(0, sound, (u16)volume,
                                              (u8)pan, cents, fxmix, temporary);
@@ -1387,7 +1387,7 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
                             if (temporary >= 0x16F) {
                                 ratio = 2.0f;
                             } else {
-                                unclampedRatio = D_8002C400 / (f32)(0x16F - temporary);
+                                unclampedRatio = dopplerSoundSpeed / (f32)(0x16F - temporary);
                                 ratio = unclampedRatio;
                                 if (unclampedRatio > 2.0f) {
                                     ratio = 2.0f;
@@ -1397,7 +1397,7 @@ void soundUpdateRecords(SoundArrayRecord *records, s32 *count, s32 start, s32 en
                             }
                             pitch.value *= ratio;
                             pitchDelta = pitch.value - record->pitch;
-                            pitch.value = record->pitch + pitchDelta * D_8002C404;
+                            pitch.value = record->pitch + pitchDelta * dopplerPitchSmoothing;
                         }
                         pitchBits = pitch.bits;
                         if (pitch.value != record->pitch) {
@@ -1449,7 +1449,7 @@ void soundFrameUpdate(void) {
     s32 kept;
     s32 delta;
 
-    if ((D_80041F60 == 0) && (D_80041F61 == 0)) {
+    if ((soundPausedApplied == 0) && (soundPaused == 0)) {
         for (index = 0; index <= maxPlayerIndex; index++) {
             SoundListenerState *current = &cameras[index];
 
@@ -1477,21 +1477,21 @@ void soundFrameUpdate(void) {
         }
         soundRecordCount = kept;
     }
-    if ((D_80041F54 != D_80041FDC) || (D_80041F60 != D_80041F61)) {
-        if (D_80041F61 == 1) {
+    if ((soundBusVolume != soundBusVolumeTarget) || (soundPausedApplied != soundPaused)) {
+        if (soundPaused == 1) {
             func_80017780(0, 0);
             func_80017780(1, 0);
         } else {
-            func_80017780(0, D_80041F54);
-            func_80017780(1, D_80041F54);
-            delta = (s32)((f32)(D_80041FDC - D_80041F54) * D_80041F58);
+            func_80017780(0, soundBusVolume);
+            func_80017780(1, soundBusVolume);
+            delta = (s32)((f32)(soundBusVolumeTarget - soundBusVolume) * soundBusVolumeEase);
             if (delta != 0) {
-                D_80041F54 += delta;
+                soundBusVolume += delta;
             } else {
-                D_80041F54 = D_80041FDC;
+                soundBusVolume = soundBusVolumeTarget;
             }
         }
-        D_80041F60 = D_80041F61;
+        soundPausedApplied = soundPaused;
     }
 }
 void func_80011E88(s32 unused) {
@@ -1500,17 +1500,17 @@ void func_80011E88(s32 unused) {
 
 void func_80011E94(s32 arg0) {
     if (arg0 != 0) {
-        D_80041F61 = 1;
+        soundPaused = 1;
         return;
     }
-    D_80041F61 = 0;
+    soundPaused = 0;
 }
 typedef struct {
     u16 base;
     u16 count;
 } SoundVariant;
 
-extern SoundVariant D_8002C240[][5];
+extern SoundVariant soundSurfaceVariants[][5];
 s32 func_8510F8CC(s32);
 
 s32 func_80011EB8(s32 arg0, s16 *volume, s32 variant) {
@@ -1524,9 +1524,9 @@ s32 func_80011EB8(s32 arg0, s16 *volume, s32 variant) {
             *volume = 0x7FFF;
         }
     }
-    sound = D_8002C240[arg0][variant].base;
-    if (D_8002C240[arg0][variant].count >= 2) {
-        sound = soundPickVariant(sound, D_8002C240[arg0][variant].count);
+    sound = soundSurfaceVariants[arg0][variant].base;
+    if (soundSurfaceVariants[arg0][variant].count >= 2) {
+        sound = soundPickVariant(sound, soundSurfaceVariants[arg0][variant].count);
     }
     return sound & 0xFFFF;
 }

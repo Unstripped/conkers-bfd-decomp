@@ -963,7 +963,7 @@ void func_151BD828(Game1E9A30Actor *actor, u8 arg1, s32 arg2) {
 }
 void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 extern Vec3i D_800AA778, D_800AA784, D_800AA790, D_800AA79C;
-extern u16 **D_800BE728;
+extern u16 **playerPadTable;
 extern u8 actors[];
 
 typedef struct { u8 pad0[0x48]; f32 width, height; u8 pad50[8]; u8 flags; } Game1E9A30TrailEffect;
@@ -1046,7 +1046,7 @@ void func_151BDD8C(void *arg0) {
             object = *(u8 **)(scaleEntry + 8);
             if (object != NULL) {
                 trailEffect = (Game1E9A30TrailEffect *)(object + 0x110);
-                if (*D_800BE728[(u8)player] & 0x8000) {
+                if (*playerPadTable[(u8)player] & 0x8000) {
                     trailEffect->width = 6.0f;
                     trailEffect->height = 21.0f;
                 } else {
@@ -1057,7 +1057,7 @@ void func_151BDD8C(void *arg0) {
             secondObject = *(u8 **)(scaleEntry + 0x10);
             if (secondObject != NULL) {
                 sparkEffect = (Game1E9A30SparkEffect *)(secondObject + 0x170);
-                if (*D_800BE728[(u8)player] & 0x8000) {
+                if (*playerPadTable[(u8)player] & 0x8000) {
                     sparkEffect->scale = 1.5f;
                 } else {
                     sparkEffect->scale = 1.0f;

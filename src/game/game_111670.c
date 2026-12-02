@@ -277,7 +277,7 @@ void func_150440A0(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 f32 randomUnitFloat(void);
 void func_15049350();
 void func_150E5558(f32, f32, f32, f32, f32, f32, s32, s32);
-extern f32 D_800CC210, D_800CC214, D_800CC218;
+extern f32 trianglePlaneNormalX, trianglePlaneNormalY, trianglePlaneNormalZ;
 extern u8 D_8009187C[], D_800918A0[], D_800918AC[], D_80090520[];
 extern u8 D_800D9960[];
 f32 sqrtf(f32);
@@ -327,9 +327,9 @@ void func_150E4E04(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s
             triangle.values[i][2] = ((s16 **)arg5)[i][2];
         }
         func_15049350(triangle);
-        nx = -D_800CC210;
-        ny = -D_800CC214;
-        nz = -D_800CC218;
+        nx = -trianglePlaneNormalX;
+        ny = -trianglePlaneNormalY;
+        nz = -trianglePlaneNormalZ;
         length = sqrtf(nx * nx + ny * ny + nz * nz);
         if (length < 0.0001f) {
             return;
@@ -547,7 +547,6 @@ f32 func_150AD900(f32 *, f32 *);
 f32 func_150AD930(void *);
 void func_15049350(Game111670Triangle);
 extern f32 D_800A1160, D_800A1164, D_800A1168;
-extern f32 D_800CC210, D_800CC214, D_800CC218;
 
 s32 func_150E5810(Game111670Motion *motion, s32 unused1, s32 unused2, s32 unused3,
                   f32 height, Game111670PackedPoint *vertices) {
@@ -575,9 +574,9 @@ s32 func_150E5810(Game111670Motion *motion, s32 unused1, s32 unused2, s32 unused
                 triangle.vertices[i].values[2] = vertices[i].values[2];
             }
             func_15049350(triangle);
-            normal.x = -D_800CC210;
-            normal.y = -D_800CC214;
-            normal.z = -D_800CC218;
+            normal.x = -trianglePlaneNormalX;
+            normal.y = -trianglePlaneNormalY;
+            normal.z = -trianglePlaneNormalZ;
             scalar = func_150AD930(&normal);
             if (D_800A1164 < scalar) {
                 vec3Scale(&normal, 1.0f / scalar, unit);

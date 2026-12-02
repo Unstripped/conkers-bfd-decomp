@@ -17,8 +17,8 @@ extern s32 D_800BE63C;
 extern s32 currentLevel;
 extern f32 D_800968E0;
 extern f32 D_800BE6B8;
-extern s8 D_800BE614;
-extern s8 D_800BE617;
+extern s8 gfxListReinitPending;
+extern s8 gfxTaskViewCountPending;
 extern s8 D_800BE635;
 
 void func_1501A220(s32 playerLimit, s32 arg1) {
@@ -57,13 +57,13 @@ void func_1501A220(s32 playerLimit, s32 arg1) {
     if (temp_s1 != 0) {
         func_1501A8C0(viewIndex, 0, 0x3FF, 0);
     }
-    D_800BE617 = 1;
-    D_800BE614 = 1;
+    gfxTaskViewCountPending = 1;
+    gfxListReinitPending = 1;
     D_800BE635 = 0;
     func_1510B070(arg1);
 }
 extern u8 D_8002C930;
-extern s32 D_800BE9C4;
+extern s32 depthBuffer;
 typedef union Game476D0DisplayCommand {
     struct {
         u32 word0;
@@ -73,7 +73,7 @@ typedef union Game476D0DisplayCommand {
 } Game476D0DisplayCommand;
 
 extern Game476D0DisplayCommand *gfxListBuffers[];
-extern Game476D0DisplayCommand *D_800BE9D8[];
+extern Game476D0DisplayCommand *gfxListBodyStart[];
 
 void func_1501A39C(void) {
     s32 i;
@@ -84,9 +84,9 @@ void func_1501A39C(void) {
         { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xDB060000; command->words.word1 = 0; }
         { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xDB060000; command->words.word1 = 0; }
         { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xDE000000; command->words.word1 = (u32)&D_8002C930; }
-        { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xFE000000; command->words.word1 = D_800BE9C4; }
+        { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xFE000000; command->words.word1 = depthBuffer; }
         { Game476D0DisplayCommand *command = gdl++; command->words.word0 = 0xDC080008; command->words.word1 = (u32)&renderViews[0].viewports[i]; }
-        D_800BE9D8[i] = gdl;
+        gfxListBodyStart[i] = gdl;
     }
 }
 /* Call context: func_1501AF44: unique active project prototype */
@@ -124,7 +124,7 @@ Game476D0DisplayCommand *viewScissorEmit(Game476D0DisplayCommand *gdl, s16 viewI
     }
     return gdl;
 }
-extern s32 D_8002AAE8[];
+extern s32 framebuffers[];
 extern u8 drawBufferIndex;
 
 Game476D0DisplayCommand *func_1501A680(Game476D0DisplayCommand *gdl) {
@@ -132,7 +132,7 @@ Game476D0DisplayCommand *func_1501A680(Game476D0DisplayCommand *gdl) {
         Game476D0DisplayCommand *command = gdl++;
 
         command->words.word0 = ((framebufferWidth - 1) & 0xFFF) | 0xFF100000;
-        command->words.word1 = D_8002AAE8[drawBufferIndex];
+        command->words.word1 = framebuffers[drawBufferIndex];
     }
     return gdl;
 }
@@ -187,7 +187,7 @@ extern f32 D_800968E4;
 extern f32 D_800968E8;
 extern f32 D_800968EC;
 extern f32 D_800968F0;
-extern s8 D_800BE630[];
+extern s8 viewPlayerIndex[];
 extern s16 viewportCenters[][5][2];
 
 void func_1501A8C0(s32 viewIndex, s32 layout, s32 depthRange, s16 arg3) {
@@ -253,7 +253,7 @@ void func_1501A8C0(s32 viewIndex, s32 layout, s32 depthRange, s16 arg3) {
     renderViews[viewIndex].unknown00[1] = func_1501AE94(viewIndex);
     func_1501AF44(&renderViews[viewIndex].left, &renderViews[viewIndex].top, &renderViews[viewIndex].right, &renderViews[viewIndex].bottom);
     func_1510B32C(viewIndex, 0.0f, 0.0f, renderViews[viewIndex].field84);
-    D_800BE630[viewIndex] = viewIndex;
+    viewPlayerIndex[viewIndex] = viewIndex;
 }
 
 s32 func_1501AE94(s32 viewIndex) {

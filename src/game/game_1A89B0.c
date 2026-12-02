@@ -21,7 +21,7 @@ extern void *cameras;
 extern u8 billboardQueueCount;
 extern u8 D_80095CE1[];
 extern u8 billboardAnimationTimer;
-extern s32 D_8003809C;
+extern s32 scratchBuffer;
 extern s32 D_800DD478[];
 extern s32 D_800DDA90;
 extern s32 billboardQuadsDrawn;
@@ -183,7 +183,7 @@ void func_1517CFC4(void) {
     for (i = 0; i < 15; i++) {
         if ((&D_800DDA90)[i * 4 + 2] != 0) {
             if (D_800DD478[i * 0x1A] != 0) {
-                func_10006240((&D_800DDA90)[i * 4 + 2], D_800DD478[i * 0x1A], D_8003809C);
+                func_10006240((&D_800DDA90)[i * 4 + 2], D_800DD478[i * 0x1A], scratchBuffer);
                 func_10004074((&D_800DDA90)[i * 4 + 2]);
             }
             (&D_800DDA90)[i * 4 + 2] = 0;
@@ -293,13 +293,12 @@ typedef struct Game1A89B0StateSlot {
 } Game1A89B0StateSlot;
 void func_1517BBAC(s32, s32, s32, s32, f32, s32, s32, s32);
 extern u8 actors[];
-extern u8 D_800DDB80[];
-extern s32 D_800DDD20;
+extern s32 recordCount;
 
 void func_1517DE5C(void) {
     s32 i;
 
-    if (D_800DDD20 != 0) {
+    if (recordCount != 0) {
         for (i = 0; i < 15; i++) {
             ((Game1A89B0ActiveRecord *)&D_800DDA90)[i].active = 0;
         }

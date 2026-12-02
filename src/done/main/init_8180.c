@@ -86,8 +86,8 @@ void func_80017944(s32, s32);
 void *func_8502B020(s32 *, s32, ...);
 s32 func_8502B8E0(void *, s32, s32, ...);
 s32 func_8502B9B4(s32, ...);
-extern AudioBank *D_8003E368;
-extern AudioHeap D_8003E370;
+extern AudioBank *instrumentBank;
+extern AudioHeap audioHeap;
 extern u8 D_80044B20[];
 s32 func_80003C40(s32, s32, s32, s32);
 void func_80004074(void *);
@@ -111,7 +111,7 @@ void func_80008180(void) {
     u8 *waveBase;
     s32 i;
 
-    func_80012820(&D_8003E370, D_80044B20, 0x3E000);
+    func_80012820(&audioHeap, D_80044B20, 0x3E000);
     driverConfig.maxVoices = 0x2C;
     driverConfig.maxPhysicalVoices = 0x28;
     driverConfig.maxUpdates = 0x40;
@@ -120,7 +120,7 @@ void func_80008180(void) {
     driverConfig.fxTypes[0] = 6;
     driverConfig.fxTypes[1] = 6;
     driverConfig.outputRate = 0;
-    driverConfig.heap = &D_8003E370;
+    driverConfig.heap = &audioHeap;
     deviceConfig.frequency = 0x5604;
     deviceConfig.frames = 1;
     deviceConfig.maxCommands = 0xC00;
@@ -132,7 +132,7 @@ void func_80008180(void) {
     bankAddress = (u32)func_8502B020(0, 2, 0x17, 1);
     waveBase = func_8502B020(0, 2, 0x17, 2);
     func_80012934(bankFile, waveBase, bankAddress);
-    D_8003E368 = bankFile->banks[0];
+    instrumentBank = bankFile->banks[0];
     sequenceAddress = (u32)func_8502B020(0, 2, 0x17, 3);
     header = (SequenceFile *)func_80003C40(0x10, 1, 2, 0);
     func_800046E4(sequenceAddress, header, 0x10);
@@ -151,13 +151,13 @@ void func_80008180(void) {
     playerConfig.maxEvents = 0x68;
     playerConfig.debugFlags = 0;
     playerConfig.maxChannels = 0x10;
-    playerConfig.heap = &D_8003E370;
+    playerConfig.heap = &audioHeap;
     func_800131FC(&playerConfig, 0x58);
     i = 0;
     do {
         D_8003CA3C[i] = 0xFFFF;
         D_8003CA48[i] = 0;
-        sequencePlayers[i] = func_80012844(0, 0, &D_8003E370, 1, 0x90);
+        sequencePlayers[i] = func_80012844(0, 0, &audioHeap, 1, 0x90);
         func_80013320(sequencePlayers[i], &playerConfig);
         func_80015550(sequencePlayers[i], bankFile->banks[0]);
         i++;
@@ -166,7 +166,7 @@ void func_80008180(void) {
     soundConfig.maxStates = 0x40;
     soundConfig.maxSounds = 0x14;
     soundConfig.maxVolumes = 8;
-    soundConfig.heap = &D_8003E370;
+    soundConfig.heap = &audioHeap;
     soundConfig.waveBase = waveBase;
     func_800155A0(&soundConfig);
     func_80017870(4);

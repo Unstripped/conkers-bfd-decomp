@@ -63,7 +63,7 @@ typedef union Game1A1E50DisplayCommand {
 
 typedef Game1A1E50DisplayCommand *(*Game1A1E50Callback)(Game1A1E50DisplayCommand *, s32);
 
-extern s32 D_80089470;
+extern s32 identityMtx;
 extern Game1A1E50Callback D_8008CD74[];
 extern Game1A1E50Callback D_8008CD7C[];
 
@@ -78,7 +78,7 @@ extern Game1A1E50Callback D_8008CD7C[];
 {                                                              \
     Game1A1E50DisplayCommand *command = (pkt);                   \
     command->words.word0 = 0xDA380003;                          \
-    command->words.word1 = (u32)&D_80089470;                     \
+    command->words.word1 = (u32)&identityMtx;                     \
 }
 
 Game1A1E50DisplayCommand *func_15174AA4(Game1A1E50DisplayCommand *arg0, s32 arg1, s32 arg2) {

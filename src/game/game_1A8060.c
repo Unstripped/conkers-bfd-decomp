@@ -47,7 +47,7 @@ typedef struct {
 extern Game1A8060Entry **morphFrameCache[];
 extern Game1A8060Actor actors[];
 extern s32 modelStreamBase[];
-extern s32 *D_800C4020[];
+extern s32 *modelVertexGroupStarts[];
 extern u8 drawBufferIndex;
 extern s32 frameTicks;
 extern u8 gamePaused;
@@ -212,7 +212,7 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
         morphFrameCache[group][j][blend->prev].timer = 3;
         a = (s16 (*)[3])morphFrameCache[group][j][blend->prev].resource;
         b = (s16 (*)[3])morphFrameCache[group][j][blend->cur].resource;
-        vtx = &vtxBase[D_800C4020[type][j]];
+        vtx = &vtxBase[modelVertexGroupStarts[type][j]];
         for (i = 0; i < config->vertexCounts[j]; i++) {
             vtx[i].v.ob[0] = a[i][0] + ((f32)b[i][0] - a[i][0]) * blend->blend;
             vtx[i].v.ob[1] = a[i][1] + ((f32)b[i][1] - a[i][1]) * blend->blend;

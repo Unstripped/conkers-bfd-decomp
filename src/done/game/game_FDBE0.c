@@ -11,7 +11,7 @@ s32 scenePointActorOutside(s32, s32);
 void func_151827D0(void);
 extern s32 frameTicks;
 extern s32 scenePointTable;
-extern u8 D_800D98F0;
+extern u8 ambientSoundCooldown;
 
 void func_150D0730(s32 arg0) {
     s32 selected = 0;
@@ -19,12 +19,12 @@ void func_150D0730(s32 arg0) {
     u8 *entry;
 
     func_151827D0();
-    if (D_800D98F0 != 0) {
-        if (frameTicks < (s32)D_800D98F0) {
-            D_800D98F0 -= frameTicks;
+    if (ambientSoundCooldown != 0) {
+        if (frameTicks < (s32)ambientSoundCooldown) {
+            ambientSoundCooldown -= frameTicks;
             return;
         }
-        D_800D98F0 = 0;
+        ambientSoundCooldown = 0;
         return;
     }
     if (scenePointActorOutside(0, 0x15) == 0) {
@@ -41,7 +41,7 @@ void func_150D0730(s32 arg0) {
         selected = 0x20;
     }
     if (selected != 0) {
-        D_800D98F0 = (randomU32() & 0x7F) + 0x80;
+        ambientSoundCooldown = (randomU32() & 0x7F) + 0x80;
         random = randomU32();
         entry = ((u8 (*)[0x34])scenePointTable)[selected];
         func_10010F88((random % 3U) + 0x6C, 0x5DC0U, 0, 0, 0,
