@@ -44,35 +44,34 @@ void *func_1513B5E0(s8 *, u8, s32, u8, s32);
 s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern Vec3f D_80096450[];
 extern u8 D_80096498[], D_8009649E[];
-extern f32 D_800964A0, D_800964A4, D_800964A8, D_800964AC, D_800964B0;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15010A60 CURRENT (5702) */
+typedef struct D8XEffectNode {
+    u8 pad0[0x50];
+    s32 dataOffset;
+    u8 pad54[0xA4];
+    u8 data[1];
+} D8XEffectNode;
+
 void func_15010A60(void) {
     Game3DF10Particle particle;
+    s32 i;
     Game3DF10Model model;
     Game3DF10Motion motion;
     f32 values[6];
+    void *owner;
+    u32 ticks;
     Game3DF10Light light;
     s32 position[3];
-    void *owner;
+    void *ownerRef;
+    D8XEffectNode *effect;
     Vec3f point;
-    Vec3f *entry;
-    u8 *enabled;
-    void *effect;
-    s32 lightEffect;
-    u32 ticks;
-    f32 base, range, size, speed, randomScale;
     f32 value;
 
     func_150E8854();
-    base = D_800964A0;
-    range = D_800964A4;
-    size = D_800964A8;
     model.kind = 3;
     model.count = 6;
     model.life = 300;
     model.resource = 9;
-    speed = D_800964AC;
     model.mode = 0;
     model.model = 0x1AF;
     model.byte38 = 0;
@@ -94,9 +93,6 @@ void func_15010A60(void) {
     particle.byte70 = 0;
     particle.half72 = 1;
     particle.half74 = 255;
-    enabled = D_80096498;
-    entry = D_80096450;
-    randomScale = D_800964B0;
     particle.scale[4] = 0.0f;
     particle.scale[5] = 0.0f;
     particle.scale[6] = 0.0f;
@@ -116,60 +112,57 @@ void func_15010A60(void) {
     particle.scale[7] = 1.0f;
     particle.scale[8] = 1.0f;
     particle.scale[9] = 1.0f;
-    do {
-        point = *entry;
+    for (i = 0; i < 6; i++) {
+        point = D_80096450[i];
         particle.position = point;
         motion.position = point;
-        collisionSelectSet();
+        collisionSelectSet(0);
         particle.surface = collisionLeafAt((s32) particle.position.x, (s32) particle.position.z);
         ticks = func_10024770();
-        value = 2.0f * ((f32) ((randomU32() * ticks) & 0xFFFF) * randomScale) * speed;
+        value = 2.0f * ((f32) ((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f) * 3.1415927f;
         motion.values[0] = value;
         values[0] = value;
         ticks = func_10024770();
-        value = 2.0f * ((f32) ((randomU32() * ticks) & 0xFFFF) * randomScale) * speed;
+        value = 2.0f * ((f32) ((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f) * 3.1415927f;
         motion.values[1] = value;
         values[1] = value;
         ticks = func_10024770();
-        value = (f32) ((randomU32() * ticks) & 0xFFFF) * randomScale * size + 2.0f;
+        value = (f32) ((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 3.8000002f + 2.0f;
         motion.values[4] = value;
         values[4] = value;
         ticks = func_10024770();
-        value = (f32) ((randomU32() * ticks) & 0xFFFF) * randomScale * size + 2.0f;
+        value = (f32) ((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 3.8000002f + 2.0f;
         motion.values[5] = value;
         values[5] = value;
         ticks = func_10024770();
-        value = (f32) ((randomU32() * ticks) & 0xFFFF) * randomScale * range + base;
+        value = (f32) ((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.11000001f + 0.05f;
         motion.values[2] = value;
         values[2] = value;
         ticks = func_10024770();
-        value = (f32) ((randomU32() * ticks) & 0xFFFF) * randomScale * range + base;
+        value = (f32) ((randomU32() * ticks) & 0xFFFF) * 1.5259022e-05f * 0.11000001f + 0.05f;
         motion.values[3] = value;
         values[3] = value;
         owner = effectSpawn(&particle, 3, 255, 0x18, 255, 1);
-        if (owner != 0) {
+        if (owner != NULL) {
             func_10022EC0((u8 *) owner + 0x170, values, 0x18);
         }
-        if (*enabled != 0) {
+        if (D_80096498[i] != 0) {
             effect = func_1513B5E0((s8 *) &model, 0, 0x2C, 255, 1);
-            if (effect != 0) {
-                func_10022EC0((u8 *) effect + *(s32 *) ((u8 *) effect + 0x50) + 0xF8, &motion, 0x2C);
+            if (effect != NULL) {
+                func_10022EC0(&effect->data[effect->dataOffset], &motion, 0x2C);
             }
-            position[0] = (s32) entry->x;
-            position[1] = (s32) entry->y;
+            position[0] = (s32) D_80096450[i].x;
+            position[1] = (s32) D_80096450[i].y;
+            position[2] = (s32) D_80096450[i].z;
+            ownerRef = owner;
             light.kind = 2;
             light.mode = 0x16;
             light.life = 300;
             light.flags = 0;
-            position[2] = (s32) entry->z;
-            lightEffect = lightEffectCreate((u8 *) &light, position, 12, 255, 255, 255, 255, 0, 4, 255, 1);
-            if (lightEffect != 0) {
-                func_10022EC0((u8 *) lightEffect + 0x18, &owner, 4);
+            effect = (D8XEffectNode *) lightEffectCreate((u8 *) &light, position, 12, 255, 255, 255, 255, 0, 4, 255, 1);
+            if (effect != NULL) {
+                func_10022EC0((u8 *) effect + 0x18, &ownerRef, 4);
             }
         }
-        enabled++;
-        entry++;
-    } while (enabled != D_8009649E);
+    }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15010A60 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_3DF10/func_15010A60.s")
