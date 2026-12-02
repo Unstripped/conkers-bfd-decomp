@@ -6,9 +6,9 @@
 void func_150CDBB0(void *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150CDCF4
-s32 func_150CDCF4(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_150CDCF4(s32, s32, f32, f32, f32, s32, s32, s32, s16, s32, s32, s32, s32, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_150CDF10
-s32 func_150CDF10(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_150CDF10(s32, s32, f32, f32, f32, s32, s32, s32, s16, s32, s32, s32, s32, s32, u8);
 #endif
 #endif

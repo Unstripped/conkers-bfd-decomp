@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_20A990_H
 #define PROTO_GAME_GAME_20A990_H
 #include "types.h"
+#include "PR/os_cont.h"
 #ifndef PROTO_SKIP_eepromWriteBlock
 s32 eepromWriteBlock(u8 *, u8, u8 *);
 #endif
@@ -9,7 +10,7 @@ s32 eepromWriteBlock(u8 *, u8, u8 *);
 void eepromPackWriteRequest(u8, const u8 *);
 #endif
 #ifndef PROTO_SKIP_eepromQueryType
-s32 eepromQueryType(u8 *, u16 *);
+s32 eepromQueryType(u8 *, OSContStatus *);
 #endif
 #ifndef PROTO_SKIP_inputReplayStep
 void inputReplayStep(void);

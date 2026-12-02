@@ -2,8 +2,9 @@
 #ifndef PROTO_GAME_GAME_1DCA70_H
 #define PROTO_GAME_GAME_1DCA70_H
 #include "types.h"
+#include "game_collision.h"
 #ifndef PROTO_SKIP_func_151AF5C0
-s32 func_151AF5C0(f32 *, void *, s32, u8);
+s32 func_151AF5C0(f32 *, void *, Game71820Hit *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151AF6C0
 s32 func_151AF6C0(s32, s32);
@@ -18,7 +19,7 @@ s32 func_151AFBD4(void *);
 s32 func_151AFC08(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_151AFC88
-s32 func_151AFC88(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_151AFC88(s32, s32, f32, f32, f32, s32, s32, s32, s16, s32, s32, s32, s32, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_151AFEA4
 s32 func_151AFEA4(void *, s32);

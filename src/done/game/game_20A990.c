@@ -1,4 +1,6 @@
 #include "types.h"
+#include "PR/os_cont.h"
+#include "PR/os_eeprom.h"
 
 /*
  * Reviewed source unit: src/game/game_20A990.c
@@ -10,86 +12,85 @@ void func_10025794(void);
 /* __osSiRawStartDma: verified SDK address in config/game/us-sdk.ld. */
 s32 func_100257C0(s32, void *);
 s32 func_10023440(u8 *, s32, s32);
-s32 eepromQueryType(u8 *, u16 *);
+s32 eepromQueryType(u8 *, OSContStatus *);
 void eepromPackWriteRequest(u8, const u8 *);
 extern u8 D_80042A50;
 extern u8 pifCommandBuffer[];
 
-s32 eepromWriteBlock(u8 *arg0, u8 arg1, u8 *arg2) {
-    typedef struct { u8 bytes[12]; } Packet12;
-    typedef struct { u16 type; u8 status; u8 err; } Status;
+/* Byte layout of the SDK __OSContEepromFormat. */
+typedef struct Game20A990EepromPacket {
+    u8 txsize;
+    u8 rxsize;
+    u8 command;
+    u8 address;
+    u8 data[EEPROM_BLOCK_SIZE];
+} Game20A990EepromPacket;
+
+s32 eepromWriteBlock(u8 *queue, u8 address, u8 *buffer) {
     s32 ret;
     u8 *ptr;
     u16 type;
-    Packet12 packet;
-    Status sdata;
+    Game20A990EepromPacket packet;
+    OSContStatus sdata;
 
     ptr = pifCommandBuffer;
     func_10025750();
-    ret = eepromQueryType(arg0, (u16 *)&sdata);
+    ret = eepromQueryType(queue, &sdata);
     if (ret == 0) {
-        type = sdata.type & 0xC000;
+        type = sdata.type & (CONT_EEPROM | CONT_EEP16K);
         switch (type) {
-        case 0x8000:
-            if (arg1 >= 0x40) {
+        case CONT_EEPROM:
+            if (address >= EEPROM_MAXBLOCKS) {
                 ret = -1;
             }
             break;
-        case 0xC000:
-            if (arg1 >= 0x100) {
+        case CONT_EEPROM | CONT_EEP16K:
+            if (address >= EEP16K_MAXBLOCKS) {
                 ret = -1;
             }
             break;
         default:
-            ret = 8;
+            ret = CONT_NO_RESPONSE_ERROR;
         }
     }
     if (ret != 0) {
         func_10025794();
         return ret;
     }
-    while (sdata.status & 0x80) {
-        eepromQueryType(arg0, (u16 *)&sdata);
+    while (sdata.status & CONT_EEPROM_BUSY) {
+        eepromQueryType(queue, &sdata);
     }
-    eepromPackWriteRequest(arg1, arg2);
+    eepromPackWriteRequest(address, buffer);
     func_100257C0(1, pifCommandBuffer);
-    func_10023440(arg0, 0, 1);
+    func_10023440(queue, 0, 1);
     func_100257C0(0, pifCommandBuffer);
     D_80042A50 = 5;
-    func_10023440(arg0, 0, 1);
+    func_10023440(queue, 0, 1);
     ptr += 4;
-    packet = *(Packet12 *)ptr;
-    ret = (packet.bytes[1] & 0xC0) >> 4;
+    packet = *(Game20A990EepromPacket *)ptr;
+    ret = (packet.rxsize & 0xC0) >> 4;
     func_10025794();
     return ret;
 }
-extern u8 D_800E0A31[];
 
-void eepromPackWriteRequest(u8 arg0, const u8 *arg1) {
-    typedef struct {
-        u8 txsize;
-        u8 rxsize;
-        u8 command;
-        u8 address;
-        u8 data[8];
-    } EepromPacket;
+void eepromPackWriteRequest(u8 address, const u8 *buffer) {
     u8 *dst = pifCommandBuffer;
-    EepromPacket packet;
+    Game20A990EepromPacket packet;
     s32 i;
 
-    *(s32 *)(pifCommandBuffer + 0x3C) = 1;
+    *(u32 *)(pifCommandBuffer + 0x3C) = 1;
     packet.txsize = 0xA;
     packet.rxsize = 1;
     packet.command = 5;
-    packet.address = (u8)arg0;
-    for (i = 0; i < 8; i++) {
-        packet.data[i] = *arg1++;
+    packet.address = address;
+    for (i = 0; i < EEPROM_BLOCK_SIZE; i++) {
+        packet.data[i] = *buffer++;
     }
     for (i = 0; i < 4; i++) {
         *dst++ = 0;
     }
-    *(EepromPacket *)dst = packet;
-    dst += sizeof(EepromPacket);
+    *(Game20A990EepromPacket *)dst = packet;
+    dst += sizeof(Game20A990EepromPacket);
     *dst = 0xFE;
 }
 /* Byte layout of the SDK __OSContRequesFormat. */
@@ -103,9 +104,8 @@ typedef struct Game20A990Request {
     u8 status;
     u8 dummy1;
 } Game20A990Request;
-extern u8 *inputReplayEntries;
 
-s32 eepromQueryType(u8 *arg0, u16 *arg1) {
+s32 eepromQueryType(u8 *queue, OSContStatus *status) {
     s32 result;
     s32 i;
     u8 *ptr;
@@ -131,13 +131,13 @@ s32 eepromQueryType(u8 *arg0, u16 *arg1) {
     ptr += sizeof(request);
     *ptr = 0xFE;
     result = func_100257C0(1, pifCommandBuffer);
-    func_10023440(arg0, 0, 1);
+    func_10023440(queue, 0, 1);
     D_80042A50 = 0xFE;
     if (result != 0) {
         return result;
     }
     result = func_100257C0(0, pifCommandBuffer);
-    func_10023440(arg0, 0, 1);
+    func_10023440(queue, 0, 1);
     if (result != 0) {
         return result;
     }
@@ -146,31 +146,32 @@ s32 eepromQueryType(u8 *arg0, u16 *arg1) {
         *ptr++ = 0;
     }
     request = *(Game20A990Request *)ptr;
-    ((u8 *)arg1)[3] = (request.rxsize & 0xC0) >> 4;
-    *arg1 = (request.typel << 8) | request.typeh;
-    ((u8 *)arg1)[2] = request.status;
-    return ((u8 *)arg1)[3];
+    status->errno = (request.rxsize & 0xC0) >> 4;
+    status->type = (request.typel << 8) | request.typeh;
+    status->status = request.status;
+    return status->errno;
 }
-extern u8 D_800BE748[];
+extern OSContPad D_800BE748[];
+extern u8 *inputReplayEntries;
 extern s32 frameTicks;
 extern s32 inputReplayIndex;
 extern s8 D_800E0BD2;
 
 void inputReplayStep(void) {
     typedef struct { s8 x; s8 y; u16 time; u16 buttons; } Entry;
-    typedef struct { u16 buttons; s8 x; s8 y; } Input;
-    Input *input = (Input *)D_800BE748;
+    OSContPad *input = D_800BE748;
     Entry *e;
     s32 idx;
     s32 next;
     s32 time;
     u16 held;
-    held = input->buttons & 0x1000;
+
+    held = input->button & START_BUTTON;
     idx = inputReplayIndex;
     e = (Entry *)inputReplayEntries + idx;
-    input->x = e->x;
-    input->y = e->y;
-    input->buttons = e->buttons | held;
+    input->stick_x = e->x;
+    input->stick_y = e->y;
+    input->button = e->buttons | held;
     D_800E0BD2 = 0;
     if (idx < 0x1F3) {
         next = e[1].time;

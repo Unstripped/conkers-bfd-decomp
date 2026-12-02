@@ -7,8 +7,8 @@
  */
 
 void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, s32, u8);
-s32 collisionFindGround(f32 *, u16, f32, f32 *);
-void collisionHitFromState(f32 *, void *);
+s32 collisionFindGround(f32 *, u16, f32, Game71820Hit *);
+void collisionHitFromState(Game71820Hit *, void *);
 extern f32 D_800A07B0;
 
 void func_150CDBB0(void *arg0, u8 arg1, s32 arg2) {
@@ -20,11 +20,11 @@ void func_150CDBB0(void *arg0, u8 arg1, s32 arg2) {
     {
         Game71820Hit hit;
 
-        collisionHitFromState(&hit.height, arg0);
+        collisionHitFromState(&hit, arg0);
         position[0] = *(f32 *)((u8 *)arg0 + 0x14);
         position[1] = *(f32 *)((u8 *)arg0 + 0x18) + 1000.0f;
         position[2] = *(f32 *)((u8 *)arg0 + 0x1C);
-        if (collisionFindGround(position, 0, *(f32 *)((u8 *)arg0 + 0x18) - D_800A07B0, &hit.height) == 0) {
+        if (collisionFindGround(position, 0, *(f32 *)((u8 *)arg0 + 0x18) - D_800A07B0, &hit) == 0) {
             return;
         }
         position[1] = hit.height;
@@ -54,20 +54,20 @@ typedef struct GameFB060Particle {
 } GameFB060Particle;
 
 void *func_10022EC0(void *, const void *, u32);
-void *func_15130374(s32, u8, s32, u8, s32);
+void *func_15130374(void *, u8, s32, u8, s32);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 f32 randomUnitFloat(void);
 extern f32 D_800A07B4, D_800A07B8, D_800A07BC, D_800A07C0;
 
 s32 func_150CDCF4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
-                   s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
-                   s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14) {
-    void *temp_v0;
+                   s32 arg5, s32 arg6, s32 arg7, s16 arg8, s32 arg9,
+                   s32 arg10, s32 arg11, s32 arg12, s32 arg13, u8 arg14) {
+    void *particle;
     GameFB060Particle packet;
     f32 size;
-    f32 sp2C;
+    f32 damping;
     f32 fraction;
-    u32 sp24;
+    u32 random;
 
     packet.field1D = 0x29;
     packet.kind = 0xE03;
@@ -93,9 +93,9 @@ s32 func_150CDCF4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.position[2] = arg4;
     packet.size0 = size;
     packet.size1 = size;
-    sp24 = randomU32();
+    random = randomU32();
     fraction = randomUnitFloat();
-    yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16) ((sp24 % 20U) - 0x13), ((fraction * 150.0f) + 150.0f) * D_800A07B8, &packet.direction);
+    yawPitchRadiusToVector(arg8, (random % 20U) - 0x13, ((fraction * 150.0f) + 150.0f) * D_800A07B8, &packet.direction);
     packet.flags58 = 0xE05;
     packet.field54 = 0.0f;
     if (randomU32() & 1) {
@@ -110,10 +110,10 @@ s32 func_150CDCF4(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field20 = 8;
     packet.field22 = 0x46;
     packet.field24 = D_800A07BC;
-    sp2C = D_800A07C0;
-    temp_v0 = func_15130374((s32) &packet, 1U, 4, ((u8 *)&arg14)[3], 1);
-    if (temp_v0 != 0) {
-        func_10022EC0((u8 *)temp_v0 + 0xA8, &sp2C, 4U);
+    damping = D_800A07C0;
+    particle = func_15130374(&packet, 1, 4, arg14, 1);
+    if (particle != NULL) {
+        func_10022EC0((u8 *)particle + 0xA8, &damping, 4);
     }
     return 1;
 }
@@ -139,8 +139,8 @@ extern f32 D_800A07C4, D_800A07C8, D_800A07CC, D_800A07D0;
 extern f32 D_800A07D4, D_800A07D8, D_800A07DC, D_800A07E0;
 
 s32 func_150CDF10(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
-                  s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
-                  s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14) {
+                  s32 arg5, s32 arg6, s32 arg7, s16 arg8, s32 arg9,
+                  s32 arg10, s32 arg11, s32 arg12, s32 arg13, u8 arg14) {
     f32 size;
     GameFB060TransformParticle packet;
     f32 magnitude;
@@ -162,7 +162,7 @@ s32 func_150CDF10(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field4 = D_800A07C4;
     random = randomU32();
     magnitude = randomUnitFloat();
-    yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16)((random % 41U) - 0x3D),
+    yawPitchRadiusToVector(arg8, (random % 41U) - 0x3D,
                  ((magnitude * 101.0f) + 150.0f) * D_800A07C8,
                  packet.velocity);
     packet.rotationRate[0] = ((randomUnitFloat() * 260.0f) + -130.0f) * D_800A07CC;
@@ -188,6 +188,6 @@ s32 func_150CDF10(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field70 = 0;
     packet.threshold = 0x20;
     packet.rate = 7;
-    effectSpawn(&packet, 3, 0xFF, 0, ((u8 *)&arg14)[3], 0);
+    effectSpawn(&packet, 3, 0xFF, 0, arg14, 0);
     return 1;
 }
