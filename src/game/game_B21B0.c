@@ -219,6 +219,7 @@ extern GameB21B0Entry D_800D2138[];
 extern u16 D_8008FDBC;
 extern u8 multiplayerActive;
 extern s8 matchOver;
+#define GAMEB21B0_REC(index) ((GameB21B0Rec *)((s32)D_800D2138 + (index) * 0x1C + 4)) // FAKE: integer address sum keeps addiu +4 ahead of the base addu (0xACC) and lb 8(v0); &D_800D2138[i].sub or a u8 * sum folds the 4 into lb 12(v0)
 
 void func_15085710(s16 arg0, s16 arg1, s32 arg2) {
     GameB21B0Rec *p;
@@ -240,13 +241,13 @@ void func_15085710(s16 arg0, s16 arg1, s32 arg2) {
         D_800D2138[arg0].sub.f8 = arg2;
         break;
     case 3:
-        p = (GameB21B0Rec *)((s32)D_800D2138 + arg0 * 0x1C + 4);
+        p = GAMEB21B0_REC(arg0);
         p->f8 += arg2;
         p->f8 = (p->f8 >= 0x65) ? 0x64 : p->f8;
         break;
     case 4:
         if (!(D_8008FDBC & 1)) {
-            p = (GameB21B0Rec *)((s32)D_800D2138 + arg0 * 0x1C + 4);
+            p = GAMEB21B0_REC(arg0);
             p->f8 -= arg2;
         }
         break;
@@ -254,12 +255,12 @@ void func_15085710(s16 arg0, s16 arg1, s32 arg2) {
         D_800D2138[arg0].sub.f9 = arg2;
         break;
     case 6:
-        p = (GameB21B0Rec *)((s32)D_800D2138 + arg0 * 0x1C + 4);
+        p = GAMEB21B0_REC(arg0);
         p->f9 += arg2;
         p->f9 = (p->f9 >= 0x64) ? 0x63 : p->f9;
         break;
     case 7:
-        p = (GameB21B0Rec *)((s32)D_800D2138 + arg0 * 0x1C + 4);
+        p = GAMEB21B0_REC(arg0);
         p->f9 -= arg2;
         p->f9 = (p->f9 < 0) ? 0 : p->f9;
         break;
@@ -270,15 +271,14 @@ void func_15085710(s16 arg0, s16 arg1, s32 arg2) {
         D_800D2138[arg0].sub.fC = arg2;
         break;
     case 10:
-        if (multiplayerActive != 0 && matchOver != 0) {
-            goto done10;
+        if (!multiplayerActive || !matchOver) {
+            GameB21B0Rec *rec = GAMEB21B0_REC(arg0);
+
+            rec->fC += arg2;
         }
-        p = (GameB21B0Rec *)((s32)D_800D2138 + arg0 * 0x1C + 4);
-        p->fC += arg2;
-done10: // FAKE: block boundary before the return keeps its delay slot unfilled (nop)
-        return;
+        break;
     case 11:
-        p = (GameB21B0Rec *)((s32)D_800D2138 + arg0 * 0x1C + 4);
+        p = GAMEB21B0_REC(arg0);
         p->fC -= arg2;
         p->fC = (p->fC < 0) ? 0 : p->fC;
         break;
@@ -332,7 +332,7 @@ void func_15085ABC(s16 arg0) {
     }
     for (i = 0; i < 4; i++) {
         if ((1 << i) & arg0) {
-            func_15085710(i, 5, ((u8 (*)[0x32C])&actors)[i][0x1CA]);
+            func_15085710(i, 5, ((struct127 *)actors)[i].health);
         }
     }
 }
