@@ -378,33 +378,29 @@ void func_1503EB70(void) {
 extern f32 D_80098920;
 extern f32 D_80098924;
 
-void func_1503EB78(Game6B320Particle *particle, f32 arg1, f32 arg2, s32 arg3) {
+void func_1503EB78(Game6B320Particle *particle, f32 horizontalSpread, f32 verticalSpread, s32 coarse) {
     s32 i;
     f32 spread[3];
     s32 mask;
     s32 base;
     f32 scale;
 
-    /* arg1 and arg2 both prefer f12 (float parameters passed in a1/a2); the first one
-     * coloured takes it, and the in-place arg2 (3 refs) outranks arg1 (1 ref) unless arg1
-     * gets two more references (Q1417; ties go to the lower bit, arg1). */
-    if (arg1 != 0.0f) { // FAKE: dead use raises arg1's priority so it colours f12 before arg2
-    }
-    if (arg1 != 0.0f) { // FAKE: as above
-    }
-    if (arg3 != 0) {
+    if (coarse != 0) {
         mask = 0x80;
         base = 0x7F;
     } else {
         mask = 0xFF;
         base = 0;
     }
-    scale = arg1 * D_80098920;
-    arg2 *= D_80098920;
+    scale = horizontalSpread * D_80098920;
+    verticalSpread *= D_80098920;
     spread[0] = scale;
     spread[2] = scale;
-    spread[1] = arg2;
-    if (arg3 != 0) { // FAKE: no-code block boundary before the loop; without it the frame grows by an 8-byte uopt temp (0x68)
+    spread[1] = verticalSpread;
+    /* horizontalSpread and verticalSpread both prefer f12 (float parameters passed in a1/a2);
+     * the first one coloured takes it, and the in-place verticalSpread (3 refs) outranks
+     * horizontalSpread (1 ref) unless it gets two more references (Q2059; ties go to the lower bit). */
+    if (horizontalSpread != horizontalSpread) { // FAKE: two dead reads raise horizontalSpread to verticalSpread priority (f12 first); the block split before the loop keeps the frame at 0x60
     }
     for (i = 0; i < 3; i++) {
         (&particle->velocityX)[i] *= (f32)(s32)((randomU32() & mask) + base) * spread[i] + 2.0f;
@@ -480,17 +476,11 @@ void func_1503EEC0(s32 actorIndex) {
     }
 }
 s32 func_1503EF4C(s32 type, s32 group, s32 actorIndex) {
-    Game6B320MaskPair *base;
-    u32 tmp1;
-    u32 *tmp2;
-    Game6B320MaskPair *pair;
-    u32 first;
+    Game6B320MaskPair *pairs;
 
-    base = D_8008446C[type];
-    pair = (Game6B320MaskPair *)((u8 *)base + (group * sizeof(*pair)));
-    first = pair->first;
-    tmp2 = &D_800C6668[actorIndex].bits;
-    if ((first == 0 || D_800C6664[actorIndex].bits & (tmp1 = first)) && (((*pair).second == 0) || *tmp2 & (*pair).second)) { // FAKE: tmp1 copy and (*pair).second spelling steer the mask test scheduling
+    pairs = D_8008446C[type];
+    if ((pairs[group].first == 0 || (D_800C6664[actorIndex].bits & pairs[group].first)) &&
+        (pairs[group].second == 0 || (D_800C6668[actorIndex].bits & pairs[group].second))) {
         return 1;
     }
     return 0;
