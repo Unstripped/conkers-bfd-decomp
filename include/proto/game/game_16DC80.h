@@ -23,7 +23,7 @@ void func_15141250(struct Game1411E4State *);
 void func_151412BC(void);
 #endif
 #ifndef PROTO_SKIP_func_1514143C
-void func_1514143C(void *);
+s32 func_1514143C(void *);
 #endif
 #ifndef PROTO_SKIP_func_15141478
 s32 func_15141478(u8 *);

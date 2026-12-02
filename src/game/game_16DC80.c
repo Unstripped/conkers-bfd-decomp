@@ -37,27 +37,24 @@ extern s32 D_800DC9F0;
 
 s32 func_151407D0(void *payload, u32 payloadSize, Game16DC80Descriptor *descriptor,
     u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 flipFlags, s8 arg7, u8 arg8, s32 arg9) {
-    s32 result;
-    s32 unused;
-    Game16DC80Inner *inner;
+    Game16DC80Object *result;
 
     descriptor->field1 = 3;
     descriptor->flags40 |= 0x40400000;
-    result = (s32) func_1513D524(descriptor, updateCallback, updateCallback2, expireCallback, 1, flipFlags, payloadSize, arg8, arg9);
-    inner = (Game16DC80Inner *)(result + 0x110);
-    if (result != 0) {
+    result = func_1513D524(descriptor, updateCallback, updateCallback2, expireCallback, 1, flipFlags, payloadSize, arg8, arg9);
+    if (result != NULL) {
+        Game16DC80Inner *inner = &result->inner;
+
         func_10022EC0(inner, payload, payloadSize);
         inner->field59 = arg7;
         inner->field_44 = 0;
-copy_done: // FAKE: unused label; its block boundary keeps the delay-slot schedule of the stores
-        ;
     } else {
         return 0;
     }
     if (result) {
-        D_800DC9F0 = D_800DC9F0 + 1;
+        D_800DC9F0++;
     }
-    return result;
+    return (s32) result;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_16DC80/func_151408A4.s")
 void func_151411A4(void *effect) {
@@ -159,7 +156,9 @@ void func_151412BC(void) {
     }
 }
 
-void func_1514143C(void *effect) {
+/* An s32 effect update callback like func_15141478, without a return value: $v0 is live at the jr at
+ * 0x141470, so as1 keeps `addiu $v0` (0x141448) after the beqz instead of hoisting it into the lw stall. */
+s32 func_1514143C(void *effect) {
     typedef struct {
         f32 x;
         f32 y;
@@ -178,12 +177,9 @@ void func_1514143C(void *effect) {
         EffectPositionLink link;
     } Local;
     Local *node = effect;
-    EffectPositionLink *link;
+    EffectPositionLink *link = &node->link;
 
-    if (node->link.positionOut != 0) {
-    def_: // FAKE: unused label; its block boundary keeps the pointer load before the stores
-        link = &node->link;
-    use: // FAKE: unused label; second block boundary, both are needed
+    if (link->positionOut != NULL) {
         link->positionOut->x = node->x;
         link->positionOut->y = node->y;
         link->positionOut->z = node->z;
