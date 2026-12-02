@@ -4,6 +4,9 @@
 #include "types.h"
 struct Game131F30Emitter;
 struct struct207;
+#ifndef PROTO_SKIP_func_15104C44
+void func_15104C44(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_15104FF8
 void func_15104FF8(struct struct207 *, s32, u8);
 #endif

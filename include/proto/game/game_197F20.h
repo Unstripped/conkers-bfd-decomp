@@ -9,6 +9,9 @@ u8 *func_1516C878(void *, s32, s16);
 #ifndef PROTO_SKIP_func_1516CC58
 void func_1516CC58(struct Game197F20Camera *);
 #endif
+#ifndef PROTO_SKIP_func_1516D0CC
+void func_1516D0CC(struct Game197F20Camera *, f32 *, f32 *, f32 *);
+#endif
 #ifndef PROTO_SKIP_func_1516D2D8
 void func_1516D2D8(void);
 #endif

@@ -29,58 +29,6 @@ extern u8 actors[];
 extern u8 *placedObjects;
 extern s32 *placedObjectActorMasks;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15104A80 CURRENT (4055) */
-void func_15104A80(void *arg0) {
-    u8 *selected;
-    u8 *cursor;
-    s32 mask;
-    s32 index;
-    Game131F30Request request;
-    Game131F30Choices choicesF9;
-    Game131F30Choices choicesF8;
-    Game131F30Choices choicesF7;
-    void *single;
-    u8 kind;
-
-    selected = 0;
-    mask = placedObjectActorMasks[((s32)arg0 - (s32)placedObjects) / 160];
-    index = 0;
-    if (mask != 0) {
-        cursor = actors + index * 0x2EC;
-        do {
-            if ((*(s32 *)cursor != 0) && (mask & (1 << index))) {
-                selected = cursor;
-            }
-            index++;
-            cursor += 0x32C;
-        } while ((index < 0x19) && (selected == 0));
-    }
-    kind = *((u8 *)arg0 + 0x72);
-    if ((kind == 0xF9) || (kind == 0xF8) || (kind == 0xF7)) {
-        request.selected = selected;
-        kind = *((u8 *)arg0 + 0x72);
-        if (kind == 0xF9) {
-            choicesF9 = D_800A2380;
-            request.count = 9;
-            request.choices = &choicesF9;
-        } else if (kind == 0xF8) {
-            choicesF8 = D_800A238C;
-            request.count = 9;
-            request.choices = &choicesF8;
-        } else if (kind == 0xF7) {
-            choicesF7 = D_800A2398;
-            request.count = 9;
-            request.choices = &choicesF7;
-        }
-        func_151494E0((s32)&request, 0x35);
-        return;
-    }
-    if (kind == 0xF6) {
-        single = selected;
-        func_151494E0((s32)&single, 0x38);
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_15104A80 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_131F30/func_15104A80.s")
 typedef struct Game104C44Beam {
     s16 life;
@@ -116,25 +64,27 @@ f32 randomUnitFloat(void);
 extern f32 D_800A23AC, D_800A23B0, frameDelta;
 extern s32 frameTicks;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15104C44 CURRENT (2390) */
 void func_15104C44(u8 *arg0) {
-    u32 random;
-    Game104C44Beam beam;
-    Vec3f point;
-    Game104C44Pair first;
-    Game104C44Pair second;
     Game104C44State *state;
 
     state = (Game104C44State *)(arg0 + 0x28);
-    if (*(volatile s16 *)(arg0 + 0x30) >= 0) {
+    if (state->timer >= 0) {
         state->timer -= frameTicks;
-        if (state->timer < 0) func_1000FD38(D_1000EF40, state->owner, 0);
+        if (state->timer < 0) {
+            func_1000FD38(D_1000EF40, state->owner, 0);
+        }
         if (func_151464B8(state->shape) == 0) {
             state->pending += (D_800A23AC + randomUnitFloat() * D_800A23B0) * frameDelta;
             if (state->pending > 1.0f) {
+                Game104C44Beam beam;
+                Vec3f point;
+                Game104C44Pair first;
+                Game104C44Pair second;
+                u32 random;
+
+                point.y = state->position.y + state->height;
                 beam.enabled = 1;
                 beam.flag = -1;
-                point.y = state->position.y + state->height;
                 beam.lower = 3;
                 beam.upper = 4;
                 beam.mode = 0;
@@ -143,10 +93,10 @@ void func_15104C44(u8 *arg0) {
                 beam.position.x = state->position.x;
                 beam.position.y = state->position.y + state->height;
                 beam.position.z = state->position.z;
+                beam.axis0.y = state->position.y + state->height - 180.0f;
                 beam.color[0] = 0x61;
                 beam.color[1] = 0xF2;
                 beam.color[2] = 0xFF;
-                beam.axis0.y = state->position.y + state->height - 180.0f;
                 do {
                     random = randomU32();
                     yawRadiusToXZOffset((s16)(random & 0xFF), (randomUnitFloat() * 0.5f + 0.5f) * state->radius, &point.x, &point.z);
@@ -158,13 +108,13 @@ void func_15104C44(u8 *arg0) {
                         random = randomU32();
                         yawRadiusToXZOffset((s16)(random & 0xFF), randomUnitFloat() * 220.0f, &second.x, &second.z);
                         beam.axis0.x = state->position.x + first.x;
-                        beam.contact.x = point.x;
                         beam.axis0.z = state->position.z + first.z;
+                        beam.contact.x = point.x;
                         beam.contact.y = state->contactHeight;
-                        beam.axis1.x = point.x + second.x;
                         beam.contact.z = point.z;
-                        beam.axis1.z = point.z + second.z;
+                        beam.axis1.x = point.x + second.x;
                         beam.axis1.y = beam.contact.y + 180.0f;
+                        beam.axis1.z = point.z + second.z;
                         beam.life = randomU32() % 13U + 8;
                         beam.color[3] = randomU32() % 156U + 0x64;
                         beam.count = randomU32() % 3U + 5;
@@ -176,8 +126,6 @@ void func_15104C44(u8 *arg0) {
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15104C44 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_131F30/func_15104C44.s")
 
 typedef struct struct205 { u8 pad0[0x14]; u8 unk14; } struct205;
 typedef struct struct206 { struct205 *unk0; u16 unk4; u8 pad6[0x6]; u8 unkC; u8 padD[0x63]; s32 *unk70; } struct206;

@@ -180,7 +180,9 @@ typedef struct Game197F20Camera {
     Game197F20CameraConfig *config;
     u8 pad14[0xB];
     u8 initialised;
-    u8 pad20[0x18];
+    u8 pad20[8];
+    f32 scale;
+    u8 pad2C[0xC];
     f32 width;
     f32 height;
     f32 outX;
@@ -207,7 +209,7 @@ extern Game197F20Heading D_800CC310[];
 extern u16 D_8009055C[];
 extern u16 D_8009057C[];
 void func_1501A764(s16, f32, f32, f32, f32 *, f32 *, f32 *);
-void func_1516D0CC(void *, f32 *, f32 *, f32 *);
+void func_1516D0CC(Game197F20Camera *, f32 *, f32 *, f32 *);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 
@@ -276,72 +278,43 @@ extern u16 D_80090582;
 extern f32 D_800A6DE4;
 extern f32 D_800A6DE8;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1516D0CC CURRENT (3528) */
-void func_1516D0CC(void *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
-    volatile f32 sp2C;
-    volatile f32 sp28;
-    volatile f32 sp24;
-    volatile f32 sp20;
-    f32 sp1C;
-    f32 temp_fa0;
-    f32 temp_fa1;
-    f32 temp_ft2;
-    f32 temp_ft5;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv1;
-    f32 temp_fv0_4;
-    f32 var_ft0;
-    f32 var_ft2;
+typedef struct D8DRenderView {
+    u8 pad0[0x24];
     f32 top;
     f32 bottom;
     f32 left;
     f32 right;
+} D8DRenderView;
 
-    var_ft2 = (f32)(u32) D_80090562;
-    var_ft2 = *(f32 *)((u8 *)arg0 + 0x38) / var_ft2;
-    var_ft0 = (f32)(u32) D_80090582;
-    sp1C = var_ft2 * var_ft0 * 0.25f * *(f32 *)((u8 *)arg0 + 0x28);
-    temp_ft2 = func_15047C00(*(f32 *)((u8 *)arg0 + 0x58) + D_800A6DE4);
-    temp_fv1 = *(f32 *)((u8 *)arg0 + 0x38) * 0.5f;
-    temp_ft5 = *(f32 *)((u8 *)arg0 + 0x3C);
-    temp_fa1 = *arg2;
-    temp_ft2 *= temp_fv1;
-    sp28 = temp_fa1;
-    sp2C = temp_fa1 - temp_ft5;
-    temp_fa0 = ((temp_ft2 * D_800A6DE8 * *(f32 *)((u8 *)arg0 + 0x28)) + *arg1) - sp1C;
-    sp24 = temp_fa0 - temp_fv1;
-    sp20 = temp_fv1 + temp_fa0;
-    if (arg0 != 0) {
-        top = sp2C;
-        bottom = sp28;
-        temp_fv0 = *(f32 *)((u8 *)renderViews + 0x24);
-        if (top < temp_fv0) {
-            *arg2 = temp_fv0 + temp_ft5;
-        } else {
-            temp_fv0_2 = *(f32 *)((u8 *)renderViews + 0x28);
-            if (temp_fv0_2 < bottom) {
-                *arg2 = temp_fv0_2;
-            }
+void func_1516D0CC(Game197F20Camera *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+    f32 top;
+    f32 bottom;
+    f32 left;
+    f32 right;
+    f32 offset;
+    f32 center;
+
+    offset = arg0->width / (u32)D_80090562 * (u32)D_80090582 * 0.25f * arg0->scale;
+    center = *arg1 + func_15047C00(arg0->angle + D_800A6DE4) * (arg0->width * 0.5f) * D_800A6DE8 * arg0->scale - offset;
+    top = *arg2 - arg0->height;
+    bottom = *arg2;
+    left = center - arg0->width * 0.5f;
+    right = arg0->width * 0.5f + center;
+    if (arg0 != NULL) {
+        if (top < ((D8DRenderView *)renderViews)->top) {
+            *arg2 = ((D8DRenderView *)renderViews)->top + arg0->height;
+        } else if (((D8DRenderView *)renderViews)->bottom < bottom) {
+            *arg2 = ((D8DRenderView *)renderViews)->bottom;
         }
-        left = sp24;
-        right = sp20;
-        temp_fv0_3 = *(f32 *)((u8 *)renderViews + 0x2C);
-        if (left < temp_fv0_3) {
-            *arg1 -= left - temp_fv0_3;
-        } else {
-            temp_fv0_4 = *(f32 *)((u8 *)renderViews + 0x30);
-            if (temp_fv0_4 < right) {
-                *arg1 += temp_fv0_4 - right;
-            }
+        if (left < ((D8DRenderView *)renderViews)->left) {
+            *arg1 -= left - ((D8DRenderView *)renderViews)->left;
+        } else if (((D8DRenderView *)renderViews)->right < right) {
+            *arg1 += ((D8DRenderView *)renderViews)->right - right;
         }
-        *arg1 = (f32) (s32) *arg1;
-        *arg2 = (f32) (s32) *arg2;
+        *arg1 = (s32)*arg1;
+        *arg2 = (s32)*arg2;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1516D0CC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_197F20/func_1516D0CC.s")
 void func_1516D2D8(void) {
 
 }

@@ -25,6 +25,9 @@ void func_151AE264(void *);
 #ifndef PROTO_SKIP_func_151AE2BC
 void func_151AE2BC(void *, void *, f32, f32, f32);
 #endif
+#ifndef PROTO_SKIP_func_151AE3A8
+void func_151AE3A8(s32);
+#endif
 #ifndef PROTO_SKIP_func_151AE590
 void *func_151AE590(u8);
 #endif
