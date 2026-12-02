@@ -24,6 +24,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US game_476D0 view angle constants](game_476d0_float_constants.md)
 - [US game_F21D0 wave constants](game_f21d0_float_constants.md)
 - [US game_EF410 func_150C2C00 constants](game_ef410_float_constants.md)
+- [US game_157840 func_1512B1B8 constant](game_157840_float_constant.md)
 - [US game_FC9E0 func_150CF800 constants](game_fc9e0_float_constants.md)
 - [US game_1B9210 func_1518BD60 constant](game_1b9210_float_constant.md)
 - [US game_1BB950 func_1518E73C constants](game_1bb950_float_constants.md)

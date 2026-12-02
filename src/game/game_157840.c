@@ -79,9 +79,67 @@ void func_1512B100(void *arg0) {
 }
 s32 func_1512B630(void *, u8 *, s32, s32, s32, s32);
 extern u8 D_80089630[];
-extern const f32 D_800A3678;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_157840/func_1512B1B8.s")
+/* Packed height sample decoding table: value = base + (mantissa << shift). */
+typedef struct D8WHeightScale {
+    s32 shift;
+    s32 base;
+} D8WHeightScale;
+
+/* D_800DC0C0 holds one 0x4C-byte probe set per player view. */
+typedef struct D8WProbeSet {
+    u8 left[0xC];
+    u8 right[0x40];
+} D8WProbeSet;
+
+void func_1512B1B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s16 radius;
+    s32 depths[640];
+    s32 index;
+    Game157840Record *record;
+    s32 targetY;
+    u16 packed;
+    s32 start;
+    s32 found;
+
+    record = &D_800DC200[arg0[0x23D]][*(s16 *)(arg0 + 0x1B4)];
+    radius = record->halves[0];
+    targetY = record->halves[1];
+    *(f32 *)(arg0 + 0x60C) += ((f32)radius - *(f32 *)(arg0 + 0x60C)) * 0.05f;
+    radius = (s16)((f32)(s16)*(f32 *)(arg0 + 0x60C) + 0.5f);
+    *(f32 *)(arg0 + 0x610) += ((f32)targetY - *(f32 *)(arg0 + 0x610)) * 0.05f;
+    start = radius / 4;
+    for (index = start; index < radius; index++) {
+        if (renderViews[arg0[0x23D]].left < (f32)(arg1 - index)) {
+            packed = (*(u16 **)(arg0 + 0x8BC))[arg1 - index];
+            {
+                D8WHeightScale *scale;
+
+                scale = (D8WHeightScale *)(D_80089630 + (packed >> 13) * 8);
+                depths[radius - index] = arg3 - ((u32)(scale->base + (((packed >> 2) & 0x7FF) << scale->shift)) >> 3);
+                found = func_1512B630(arg0, ((D8WProbeSet *)&D_800DC0C0)[arg0[0x23D]].left, depths[radius - index], index, radius * 3 / 4, 0);
+            }
+            if (found != 0) {
+                index = radius;
+            }
+        }
+    }
+    for (index = start; index < radius; index++) {
+        if ((f32)(arg1 + index) < renderViews[arg0[0x23D]].right) {
+            packed = (*(u16 **)(arg0 + 0x8BC))[arg1 + index];
+            {
+                D8WHeightScale *scale;
+
+                scale = (D8WHeightScale *)(D_80089630 + (packed >> 13) * 8);
+                depths[index + radius] = arg3 - ((u32)(scale->base + (((packed >> 2) & 0x7FF) << scale->shift)) >> 3);
+                found = func_1512B630(arg0, ((D8WProbeSet *)&D_800DC0C0)[arg0[0x23D]].right, depths[index + radius], index, radius * 3 / 4, 0);
+            }
+            if (found != 0) {
+                index = radius;
+            }
+        }
+    }
+}
 
 s32 func_1512B53C(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x5FC) != 0) {
