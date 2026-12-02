@@ -6,6 +6,9 @@ struct Game137ED0Oscillator;
 #ifndef PROTO_SKIP_func_1510AA20
 void func_1510AA20(s32);
 #endif
+#ifndef PROTO_SKIP_func_1510AA44
+void func_1510AA44(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_1510ADD8
 void func_1510ADD8(struct Game137ED0Oscillator *);
 #endif

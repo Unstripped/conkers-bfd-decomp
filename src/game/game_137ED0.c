@@ -20,88 +20,57 @@ void func_15114D24(void *, s32, s32, s16, s32, s32);
 extern s32 D_800BE3E4;
 extern s32 frameTicks;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1510AA44 CURRENT (3310) */
-void func_1510AA44(void *arg0) {
-    volatile s32 *counter;
-    s32 sp38;
-    f32 sp24;
-    f32 temp_fv1;
-    s32 temp_ft0;
-    s32 temp_lo;
-    s32 temp_lo_2;
-    s32 temp_lo_3;
-    s32 temp_t2;
-    s32 temp_t9;
-    s32 temp_v0;
-    s32 var_t0;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v1;
-    u32 temp_hi;
+void func_1510AA44(u8 *arg0) {
+    s32 prevHour;
+    s32 hour;
+    s32 minutes;
+    f32 angle;
 
-    counter = (volatile s32 *)((u8 *)arg0 + 0x3C);
-    var_v0 = *counter;
-    var_v1 = (s32) (var_v0 / 3600) % 60;
-    if ((*(s32 *)((u8 *)arg0 + 0x84) == 0) && (D_800BE3E4 != 0)) {
-        *(s32 *)((u8 *)arg0 + 0x84) = 1;
-        temp_hi = (u32) (D_800BE3E4 * 0xB4) % 43200U;
-        *counter = (s32) temp_hi;
-        temp_lo = temp_hi * 0x3C;
-        var_v0 = temp_lo;
-        *counter = temp_lo;
-        var_v1 = (s32) (temp_lo / 3600) % 60;
+    prevHour = *(s32 *)(arg0 + 0x3C) / 3600 % 60;
+    if (*(s32 *)(arg0 + 0x84) == 0 && D_800BE3E4 != 0) {
+        *(s32 *)(arg0 + 0x84) = 1;
+        *(s32 *)(arg0 + 0x3C) = (u32)(D_800BE3E4 * 180) % 43200;
+        *(s32 *)(arg0 + 0x3C) *= 60;
+        prevHour = *(s32 *)(arg0 + 0x3C) / 3600 % 60;
     }
-    if (var_v1 < 0) {
-        var_v1 += 0x3C;
+    if (prevHour < 0) {
+        prevHour += 60;
     }
-    temp_t9 = var_v0 + frameTicks;
-    *counter = temp_t9;
-    var_v0_2 = temp_t9;
-    if (temp_t9 >= 0x278D00) {
-        temp_t2 = var_v0_2 + 0xFFD87300;
-        *counter = temp_t2;
-        var_v0_2 = temp_t2;
+    *(s32 *)(arg0 + 0x3C) += frameTicks;
+    if (*(s32 *)(arg0 + 0x3C) >= 2592000) {
+        *(s32 *)(arg0 + 0x3C) -= 2592000;
     }
-    temp_lo_2 = var_v0_2 / 60;
-    var_t0 = temp_lo_2 / 60;
-    temp_fv1 = (f32) (temp_lo_2 / 300) * 2.5f;
-    if (temp_fv1 > 360.0f) {
-        *counter = (s32) (var_v0_2 + 0xFFD87300);
+    minutes = *(s32 *)(arg0 + 0x3C) / 60;
+    hour = minutes / 60;
+    angle = (f32)(minutes / 300) * 2.5f;
+    if (angle > 360.0f) {
+        *(s32 *)(arg0 + 0x3C) -= 2592000;
     }
-    var_t0 %= 60;
-    if (var_t0 < 0) {
-        var_t0 += 0x3C;
+    hour %= 60;
+    if (hour < 0) {
+        hour += 60;
     }
-    if (var_v1 != var_t0) {
-        temp_lo_3 = var_t0 / 15;
-        if (temp_lo_3 != (var_v1 / 15)) {
-            if (!(temp_lo_3 & 3)) {
-                temp_ft0 = (s32) (temp_fv1 / 30.0f);
-                *(s32 *)((u8 *)arg0 + 0x7C) = temp_ft0;
-                if (temp_ft0 == 0) {
-                    *(s32 *)((u8 *)arg0 + 0x7C) = 0xC;
-                }
-            } else {
-                *(s32 *)((u8 *)arg0 + 0x7C) = 1;
+    if (prevHour != hour && prevHour / 15 != hour / 15) {
+        if (!((hour / 15) & 3)) {
+            *(s32 *)(arg0 + 0x7C) = angle / 30.0f;
+            if (*(s32 *)(arg0 + 0x7C) == 0) {
+                *(s32 *)(arg0 + 0x7C) = 12;
             }
-            *(s32 *)((u8 *)arg0 + 0x80) = -1;
+        } else {
+            *(s32 *)(arg0 + 0x7C) = 1;
         }
+        *(s32 *)(arg0 + 0x80) = -1;
     }
-    temp_v0 = *(s32 *)((u8 *)arg0 + 0x7C);
-    if ((temp_v0 != 0) && (temp_lo_2 != *(s32 *)((u8 *)arg0 + 0x80))) {
-        *(s32 *)((u8 *)arg0 + 0x80) = temp_lo_2;
-        *(s32 *)((u8 *)arg0 + 0x7C) = (s32) (temp_v0 - 1);
-        sp24 = temp_fv1;
-        sp38 = var_t0;
-        func_15114D24((s32) arg0, 0x4CC, 0x7FFF, 0xC8, 0x3E8, 0xC);
+    if (*(s32 *)(arg0 + 0x7C) != 0 && minutes != *(s32 *)(arg0 + 0x80)) {
+        *(s32 *)(arg0 + 0x80) = minutes;
+        *(s32 *)(arg0 + 0x7C) -= 1;
+        func_15114D24(arg0, 0x4CC, 0x7FFF, 0xC8, 0x3E8, 0xC);
     }
-    *(f32 *)((u8 *)arg0 + 0x68) = 5.0f;
-    *(f32 *)((u8 *)arg0 + 0x108) = 5.0f;
-    *(f32 *)((u8 *)arg0 + 0xA8) = (f32) -temp_fv1;
-    *(f32 *)((u8 *)arg0 + 8) = (f32) -((f32) var_t0 * 6.0f);
+    *(f32 *)(arg0 + 0x68) = 5.0f;
+    *(f32 *)(arg0 + 0x108) = 5.0f;
+    *(f32 *)(arg0 + 0x8) = -(hour * 6.0f);
+    *(f32 *)(arg0 + 0xA8) = -angle;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1510AA44 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_137ED0/func_1510AA44.s")
 
 f32 func_15047C00(f32);
 extern f32 D_800A26B0;
