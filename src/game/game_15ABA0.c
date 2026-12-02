@@ -100,87 +100,59 @@ extern f32 D_800A370C;
 extern u8 frameSteps;
 extern f32 frameDelta;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1512D980 CURRENT (2045) */
-void func_1512D980(void *arg0) {
-    f32 result;
-    volatile f32 sp20;
-    f32 temp_fa0;
-    f32 temp_fa1;
-    f32 temp_fv1_2;
-    f32 temp_fv1;
-    f32 var_fa1;
-    f32 var_ft3;
-    void *temp_s0;
+/* The four per-channel wave rates at the head of Game15ABA0Envelope::preset: this function reads
+ * them as named members (an array element load would make cfe evaluate it before the phase product). */
+typedef struct D8RGame15ABA0Waves {
+    f32 rate0, rate1, rate2, rate3;
+} D8RGame15ABA0Waves;
 
-    temp_s0 = (*(u8 *)((u8 *)arg0 + 0x23D) * 0x68) + D_800DC2C0;
+void func_1512D980(void *view) {
+    Game15ABA0Envelope *envelope;
+    f32 sign;
+
+    envelope = (Game15ABA0Envelope *)(D_800DC2C0 + (*(u8 *)((u8 *)view + 0x23D) * 0x68));
     if (randomU32() & 1) {
-        var_fa1 = 1.0f;
+        sign = 1.0f;
     } else {
-        var_fa1 = -1.0f;
+        sign = -1.0f;
     }
-    temp_fv1 = *(f32 *)((u8 *)temp_s0 + 0x28);
-    if ((-1.0f != temp_fv1) && (*(s32 *)((u8 *)temp_s0 + 0x50) != 5) && !(*(s32 *)((u8 *)arg0 + 0x84) & 0x80000)) {
-        sp20 = var_fa1;
-        temp_fa0 = temp_fv1 * D_800A36F0;
-        temp_fa0 *= *(f32 *)((u8 *)temp_s0 + 0x0);
-        temp_fa0 *= 360.0f;
-        temp_fa0 *= D_800A36F4;
-        result = func_15047D60(temp_fa0);
-        var_fa1 = sp20;
-        temp_fa0 = var_fa1 * *(f32 *)((u8 *)temp_s0 + 0x2C);
-        *(f32 *)((u8 *)temp_s0 + 0x54) = result * temp_fa0;
-        temp_fa0 = *(f32 *)((u8 *)temp_s0 + 0x28) * D_800A36F8;
-        temp_fa0 *= *(f32 *)((u8 *)temp_s0 + 0x4);
-        temp_fa0 *= 360.0f;
-        temp_fa0 *= D_800A36FC;
-        result = func_15047D60(temp_fa0);
-        temp_fa0 = 1.0f * *(f32 *)((u8 *)temp_s0 + 0x2C);
-        *(f32 *)((u8 *)temp_s0 + 0x58) = result * temp_fa0;
-        temp_fa0 = *(f32 *)((u8 *)temp_s0 + 0x28) * D_800A3700;
-        temp_fa0 *= *(f32 *)((u8 *)temp_s0 + 0x8);
-        temp_fa0 *= 360.0f;
-        temp_fa0 *= D_800A3704;
-        result = func_15047D60(temp_fa0);
-        temp_fa0 = -1.0f * *(f32 *)((u8 *)temp_s0 + 0x2C);
-        *(f32 *)((u8 *)temp_s0 + 0x5C) = result * temp_fa0;
-        temp_fa0 = *(f32 *)((u8 *)temp_s0 + 0x28) * D_800A3708;
-        temp_fa0 *= *(f32 *)((u8 *)temp_s0 + 0xc);
-        temp_fa0 *= 360.0f;
-        temp_fa0 *= D_800A370C;
-        result = func_15047D60(temp_fa0);
-        temp_fa0 = *(f32 *)((u8 *)temp_s0 + 0x2C);
-        temp_fa1 = *(f32 *)((u8 *)temp_s0 + 0x3C);
-        temp_fv1_2 = *(f32 *)((u8 *)temp_s0 + 0x28);
-        *(f32 *)((u8 *)temp_s0 + 0x60) = result * (-1.0f * temp_fa0);
-        if ((temp_fv1_2 <= temp_fa1) && (temp_fa0 >= 0.0f)) {
-            if (temp_fv1_2 <= *(f32 *)((u8 *)temp_s0 + 0x30)) {
-                if ((*(s32 *)((u8 *)temp_s0 + 0x50) == 0) && (*(s32 *)((u8 *)temp_s0 + 0x64) != 0)) {
-                    *(s32 *)((u8 *)temp_s0 + 0x50) = 1;
+    if (-1.0f != envelope->elapsed && envelope->state != 5 && !(*(s32 *)((u8 *)view + 0x84) & 0x80000)) {
+        envelope->output[0] = func_15047D60(envelope->elapsed * D_800A36F0 * ((D8RGame15ABA0Waves *)envelope)->rate0 * 360.0f * D_800A36F4) *
+                              (sign * envelope->amplitude);
+        sign = 1.0f;
+        envelope->output[1] = func_15047D60(envelope->elapsed * D_800A36F8 * ((D8RGame15ABA0Waves *)envelope)->rate1 * 360.0f * D_800A36FC) *
+                              (sign * envelope->amplitude);
+        sign = -1.0f;
+        envelope->output[2] = func_15047D60(envelope->elapsed * D_800A3700 * ((D8RGame15ABA0Waves *)envelope)->rate2 * 360.0f * D_800A3704) *
+                              (sign * envelope->amplitude);
+        envelope->output[3] = func_15047D60(envelope->elapsed * D_800A3708 * ((D8RGame15ABA0Waves *)envelope)->rate3 * 360.0f * D_800A370C) *
+                              (sign * envelope->amplitude);
+        if (envelope->elapsed <= envelope->threshold[3] && envelope->amplitude >= 0.0f) {
+            if (envelope->elapsed <= envelope->threshold[0]) {
+                if (envelope->state == 0 && envelope->mode != 0) {
+                    envelope->state = 1;
                 }
-                *(f32 *)((u8 *)temp_s0 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x2C) + (*(f32 *)((u8 *)temp_s0 + 0x40) * frameDelta));
-            } else if (temp_fv1_2 <= *(f32 *)((u8 *)temp_s0 + 0x34)) {
-                if ((*(s32 *)((u8 *)temp_s0 + 0x50) == 1) && (*(s32 *)((u8 *)temp_s0 + 0x64) != 0)) {
-                    *(s32 *)((u8 *)temp_s0 + 0x50) = 2;
+                envelope->amplitude += envelope->rate[0] * frameDelta;
+            } else if (envelope->elapsed <= envelope->threshold[1]) {
+                if (envelope->state == 1 && envelope->mode != 0) {
+                    envelope->state = 2;
                 }
-                *(f32 *)((u8 *)temp_s0 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x2C) - (*(f32 *)((u8 *)temp_s0 + 0x44) * frameDelta));
-            } else if (temp_fv1_2 <= *(f32 *)((u8 *)temp_s0 + 0x38)) {
-                if ((*(s32 *)((u8 *)temp_s0 + 0x50) == 2) && (*(s32 *)((u8 *)temp_s0 + 0x64) != 0)) {
-                    *(s32 *)((u8 *)temp_s0 + 0x50) = 3;
+                envelope->amplitude -= envelope->rate[1] * frameDelta;
+            } else if (envelope->elapsed <= envelope->threshold[2]) {
+                if (envelope->state == 2 && envelope->mode != 0) {
+                    envelope->state = 3;
                 }
-            } else if (temp_fv1_2 < temp_fa1) {
-                if ((*(s32 *)((u8 *)temp_s0 + 0x50) == 3) && (*(s32 *)((u8 *)temp_s0 + 0x64) != 0)) {
-                    *(s32 *)((u8 *)temp_s0 + 0x50) = 4;
+            } else if (envelope->elapsed < envelope->threshold[3]) {
+                if (envelope->state == 3 && envelope->mode != 0) {
+                    envelope->state = 4;
                 }
-                *(f32 *)((u8 *)temp_s0 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x2C) - (*(f32 *)((u8 *)temp_s0 + 0x4C) * frameDelta));
+                envelope->amplitude -= envelope->rate[3] * frameDelta;
             } else {
-                func_1512D6F0(arg0);
+                func_1512D6F0(view);
             }
-            var_ft3 = (f32)(u32)frameSteps;
-            *(f32 *)((u8 *)temp_s0 + 0x28) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x28) + var_ft3);
-            return;
+            envelope->elapsed += (f32)frameSteps;
+        } else {
+            envelope->state = 5;
         }
-        *(s32 *)((u8 *)temp_s0 + 0x50) = 5;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1512D980 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_15ABA0/func_1512D980.s")

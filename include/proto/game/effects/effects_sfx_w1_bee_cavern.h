@@ -25,4 +25,7 @@ void func_150BE2E8(void *);
 #ifndef PROTO_SKIP_func_150BE438
 void *func_150BE438(void *, s32);
 #endif
+#ifndef PROTO_SKIP_func_150BE494
+void func_150BE494(void *, u8, s32);
+#endif
 #endif

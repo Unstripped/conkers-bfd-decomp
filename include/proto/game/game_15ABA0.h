@@ -8,4 +8,7 @@ void func_1512D6F0(void *);
 #ifndef PROTO_SKIP_func_1512D748
 void func_1512D748(void *, s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_1512D980
+void func_1512D980(void *);
+#endif
 #endif
