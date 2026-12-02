@@ -43,36 +43,69 @@ typedef struct {
     u8 unknown1E[2];
 } Game1B9210Setup;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1518BD60 CURRENT (5261) */
-void func_1518BD60(u8 *arg0) {
+typedef struct D8UBD60Actor {
+    s32 first;
+    u8 pad4[0x37];
+    u8 field3B;
+    u8 pad3C[0x148];
+    u32 flags184;
+    u8 pad188[0x24];
+    s16 offsets[2][3];
+    u8 pad1B8[0x1C];
+    s32 field1D4;
+} D8UBD60Actor;
+
+typedef struct D8UBD60Owner {
+    u8 field0;
+    u8 field1;
+    u8 pad2[0xA];
+    u8 fieldC;
+    u8 padD[3];
+    f32 speedBase;
+    f32 speedRange;
+    f32 verticalBase;
+    f32 verticalRange;
+    s16 countRange;
+    s16 angleRange;
+    D8UBD60Actor *actor;
+    u8 field28;
+    u8 color;
+    u8 flags;
+    u8 pad2B;
+    s32 timers[2];
+    f32 x[2];
+    f32 z[2];
+} D8UBD60Owner;
+
+typedef struct D8UBD60Link {
+    D8UBD60Owner *owner;
+    s8 index;
+} D8UBD60Link;
+
+void func_1518BD60(D8UBD60Owner *arg0) {
+    u8 index;
+    s32 pad;
     Game1B9210Spawn spawn;
     Game1B9210Motion motion;
+    D8UBD60Link *link;
     Game1B9210Setup setup;
     f32 speed;
     f32 sine;
     f32 cosine;
-    f32 scale;
-    f32 randomFloat;
     u32 angle;
-    s32 positionOffset;
-    u8 index;
-    u8 *slot;
-    u8 *actor;
+    D8UBD60Actor *actor;
 
-    scale = D_800A7440;
-    index = 0;
-    do {
-        slot = arg0 + index * 4;
-        positionOffset = *(s32 *)(slot + 0x2C) - frameTicks;
-        *(s32 *)(slot + 0x2C) = positionOffset;
-        actor = *(u8 **)(arg0 + 0x24);
-        if (actor != 0 && *(s32 *)actor != 0 && *(s32 *)(actor + 0x1D4) != 0 && arg0[0x28] == actor[0x3B]) {
-            if (positionOffset < 0) {
-                angle = randomU32() % (u32)(*(s16 *)(arg0 + 0x22) + 1);
-                sine = byteAngleSin((u8)angle);
-                cosine = byteAngleSin((u8)(angle - 0x40));
-                speed = randomUnitFloat() * *(f32 *)(arg0 + 0x14) + *(f32 *)(arg0 + 0x10);
-                *(s32 *)(slot + 0x2C) = randomU32() % 23U + 5;
+    for (index = 0; index < 2; index++) {
+        arg0->timers[index] -= frameTicks;
+        actor = arg0->actor;
+        if (actor != NULL && actor->first != 0 && actor->field1D4 != 0 && actor->field3B == arg0->field28) {
+            if (arg0->timers[index] < 0) {
+                if (index == 0) {}  // FAKE: deadsweep dead statement: computes the (s8)index copy (s4) the link->index store reuses
+                angle = randomU32() % (u32)(arg0->angleRange + 1);
+                sine = byteAngleSin(angle);
+                cosine = byteAngleSin(angle - 0x40);
+                speed = randomUnitFloat() * arg0->speedRange + arg0->speedBase;
+                arg0->timers[index] = randomU32() % 23 + 5;
                 setup.field00 = 0;
                 setup.field04 = 1;
                 setup.field08 = 0x160600;
@@ -82,37 +115,34 @@ void func_1518BD60(u8 *arg0) {
                 setup.field18 = 0x20;
                 setup.field1C = 0;
                 setup.field1D = 9;
-                spawn.count = randomU32() % (u32)(*(s16 *)(arg0 + 0x20) + 1) + 3;
+                spawn.count = randomU32() % (u32)(arg0->countRange + 1) + 3;
                 spawn.kind = 1;
                 spawn.flags = 1;
-                spawn.lifetime = randomU32() % 21U + 0x50;
-                motion.color = arg0[0x29];
-                randomFloat = randomUnitFloat();
-                motion.zero = 0.0f;
-                motion.scale = scale;
+                spawn.lifetime = randomU32() % 21 + 0x50;
+                motion.color = arg0->color;
+                motion.vertical = randomUnitFloat() * arg0->verticalRange + arg0->verticalBase;
                 motion.x = speed * cosine;
-                motion.vertical = randomFloat * *(f32 *)(arg0 + 0x1C) + *(f32 *)(arg0 + 0x18);
+                motion.zero = 0.0f;
                 motion.z = speed * sine;
-                motion.flags = arg0[0x2A] | 8;
+                motion.scale = 0.654f; // D_800A7440
+                motion.flags = arg0->flags | 8;
+                motion.alpha = 0xFF - (((arg0->actor->flags184 >> 5) & 3) << 6);
                 motion.opacity = 0xFF;
-                motion.alpha = 0xFF - ((*(u32 *)(*(u8 **)(arg0 + 0x24) + 0x184) >> 5) << 6);
-                actor = func_15147DA0(&spawn, &motion, spawn.count * 12 + 8, 5, 1, 0, 2, 1, 0, 0, 0, &setup, 0, arg0[0xC], arg0[1]);
-                if (actor != 0) {
-                    actor = *(u8 **)(actor + 0x98) + 0x48;
-                    *(u8 **)actor = arg0;
-                    actor[4] = index;
+                link = func_15147DA0(&spawn, &motion, spawn.count * 12 + 8, 5, 1, 0, 2, 1, 0, 0, 0, &setup, 0,
+                                     arg0->fieldC, arg0->field1);
+                if (link != NULL) {
+                    link = (D8UBD60Link *)(*(u8 **)((u8 *)link + 0x98) + 0x48);
+                    link->owner = arg0;
+                    link->index = index;
                 }
-                actor = *(u8 **)(arg0 + 0x24);
+                actor = arg0->actor;
             }
-            positionOffset = index * 6;
-            *(f32 *)(slot + 0x34) = (f32)*(s16 *)(actor + positionOffset + 0x1AC);
-            *(f32 *)(slot + 0x3C) = (f32)*(s16 *)(*(u8 **)(arg0 + 0x24) + positionOffset + 0x1B0);
+            arg0->x[index] = actor->offsets[index][0];
+            arg0->z[index] = arg0->actor->offsets[index][2];
         }
-        index++;
-    } while (index < 2);
+    }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1518BD60 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1B9210/func_1518BD60.s")
+
 typedef struct R4AVec3 {
     f32 x;
     f32 y;
