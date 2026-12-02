@@ -23,7 +23,6 @@ extern f32 D_8002C210;
 extern f32 D_8002C214;
 extern f64 D_8002C218;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE soundComputePanGain CURRENT (230) */
 s32 soundComputePanGain(s32 x, s32 unusedY, s32 z, f32 rotation,
                   s32 distanceX, s32 distanceY, s32 distanceZ,
                   s32 flaggedLimit, s32 otherLimit, s32 *panOut,
@@ -42,8 +41,8 @@ s32 soundComputePanGain(s32 x, s32 unusedY, s32 z, f32 rotation,
     } else {
         distance = func_850AD9A0(distanceX, distanceY, distanceZ);
     }
-    gain = 0x7FFF - ((s32)(((u32)otherLimit - (u32)distance) << 15) / (otherLimit - flaggedLimit));
-    if (gain >= 0x191) {
+    gain = 0x7FFF - (((otherLimit - distance) << 15) / (otherLimit - flaggedLimit));
+    if (gain > 0x190) {
         if (panOut != 0) {
             if (func_850AD960(x, z, 0, 0) >= 0x1F) {
                 ratio = sqrtf((f32)(x * x + z * z));
@@ -76,7 +75,7 @@ s32 soundComputePanGain(s32 x, s32 unusedY, s32 z, f32 rotation,
                 *panOut = 0x40;
             }
         }
-        if (0x7FFF - ((s32)(((u32)otherLimit - (u32)distance) << 15) / (otherLimit - flaggedLimit)) < 0) {
+        if (0x7FFF - (((otherLimit - distance) << 15) / (otherLimit - flaggedLimit)) < 0) {
             gain = 0;
         }
         if (gain >= 0x8000) {
@@ -84,6 +83,7 @@ s32 soundComputePanGain(s32 x, s32 unusedY, s32 z, f32 rotation,
         }
         *attenuationOut = gain;
     } else {
+        if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { }}}}}}}} // FAKE: empty CFG nodes on the distance-only path lower distance's coloring priority below the divisor's (t2 vs t1)
         *attenuationOut = 0;
     }
     if (distanceOut != 0) {
@@ -91,8 +91,6 @@ s32 soundComputePanGain(s32 x, s32 unusedY, s32 z, f32 rotation,
     }
     return distance;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE soundComputePanGain */
-#pragma GLOBAL_ASM("asm/nonmatchings/main/init_A420/soundComputePanGain.s")
 typedef struct SpatialPoint {
     s16 x;
     s16 y;

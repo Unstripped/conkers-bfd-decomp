@@ -852,27 +852,23 @@ void func_80010558(u16 sound, SoundOwnerState *owner, s32 volume,
                   delay, (s32)owner, 0, 0);
 }
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_80010630 CURRENT (1732) */
 void func_80010630(u16 sound, SoundOwnerState *owner, s32 volume,
-                  s16 arg3, u16 arg4) {
-    u32 mixFlags;
-
+                  s16 nearDistance, u16 farDistance) {
+    if (volume && volume && volume) {} // FAKE: three dead reads lift volume's savings past the new s-register first-use cost (s1)
     if (owner->field0 != 0) {
         if (owner->field318 != 0) {
-            volume = (u16)volume;
-            mixFlags = owner->field184;
-            soundStartNew(sound, volume, 0x40, 0,
+            u32 mixFlags = owner->field184;
+
+            soundStartNew(sound, volume & 0xFFFF, 0x40, 0,
                           ((mixFlags >> 3) & 0x30) * 2);
-            return;
+        } else {
+            soundRecordCreate(sound, (s16)(s32)owner->field14,
+                          (s16)(s32)owner->field18, (s16)(s32)owner->field1C,
+                          volume, farDistance, nearDistance, D_1000EE70,
+                          (s32)owner, owner->field3B, 0, 0);
         }
-        soundRecordCreate(sound, (s16)(s32)owner->field14,
-                      (s16)(s32)owner->field18, (s16)(s32)owner->field1C,
-                      volume, arg4, arg3, D_1000EE70,
-                      (s32)owner, owner->field3B, 0, 0);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_80010630 */
-#pragma GLOBAL_ASM("asm/nonmatchings/main/init_EB00/func_80010630.s")
 extern u8 D_1000EDA0[];
 
 void func_80010720(u16 sound, SoundOwnerState *owner, s32 volume,
