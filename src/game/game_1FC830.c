@@ -339,25 +339,19 @@ void func_151D10C4(s32 actor, s32 position) {
 }
 typedef struct {
     u8 pad_0[0x1D4];
-    s32 field_1D4;
+    void *matrix;
 } Game1FC830State;
 
 void matrixTransformOffset(f32 *, f32 *, s32);
-extern f32 D_800AAF9C[];
+extern Vec3f D_800AAF9C[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151D10E4 CURRENT (845) */
-s32 func_151D10E4(s32 arg0, s32 arg1, u8 arg2) {
-    s32 temp_v0;
-
-    temp_v0 = *(s32 *)((u8 *)arg0 + 0x1D4);
-    if (temp_v0 == 0) {
+s32 func_151D10E4(s32 actor, s32 position, u8 index) {
+    if (((Game1FC830State *)actor)->matrix == NULL) {
         return 0;
     }
-    matrixTransformOffset((f32 *)((u8 *)D_800AAF9C + (arg2 * 0xC)), (f32 *)arg1, temp_v0);
+    matrixTransformOffset(&D_800AAF9C[index].x, (f32 *)position, (s32)((Game1FC830State *)actor)->matrix);
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151D10E4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1FC830/func_151D10E4.s")
 s32 func_1510F8CC(s32);
 void func_151D13E0();
 void func_151D1448(u8 *);

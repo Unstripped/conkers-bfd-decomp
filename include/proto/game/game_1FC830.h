@@ -43,6 +43,9 @@ void func_151D10A4(s32, s32);
 #ifndef PROTO_SKIP_func_151D10C4
 void func_151D10C4(s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_151D10E4
+s32 func_151D10E4(s32, s32, u8);
+#endif
 #ifndef PROTO_SKIP_func_151D1138
 void func_151D1138(void *);
 #endif

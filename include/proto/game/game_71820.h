@@ -28,6 +28,9 @@ void *func_15044964(s32, s32, s32, void *, s32, s32, s32, s32);
 #ifndef PROTO_SKIP_func_15044A28
 void func_15044A28(void);
 #endif
+#ifndef PROTO_SKIP_func_15044B78
+s32 func_15044B78(struct Game71820Volume *);
+#endif
 #ifndef PROTO_SKIP_func_15044CE4
 void func_15044CE4(struct Game71820Volume *);
 #endif

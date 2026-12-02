@@ -149,64 +149,6 @@ extern s8 playerActorCount;
 extern f32 D_800CBDD8;
 extern f32 D_800CBDDC;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15044660 CURRENT (1370) */
-void func_15044660(Game71820Global *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    struct {
-        volatile s32 prior_index;
-        u8 pad4[6];
-        s16 depth;
-        s16 width;
-        s16 height;
-    } work;
-    s32 index;
-    s32 kind;
-
-    func_1507C3E0(arg0, &work.height, &work.width, &work.depth);
-    kind = *(s32 *)arg0;
-    if (kind == 0x2D || kind == 0x2E || kind == 0x2C) {
-        index = work.prior_index;
-        D_800CBDDC = 0.0f;
-        D_800CBDD8 = (f32)work.height;
-    } else {
-        index = ((u8 *)arg0 - actors) / 0x32C;
-        work.height = (s16)(s32)((f32)work.height + fabsf(arg2 - arg0->y));
-    }
-    if (arg0->pad0[5] == 5) {
-        D_800CBDDC = 0.0f;
-        D_800CBDD8 = (f32)work.height;
-        return;
-    }
-    if (arg0->pad20[0x8D] != 0) {
-        D_800CBDD8 = (f32)work.height;
-        D_800CBDDC = (f32)(work.height >> 1);
-        return;
-    }
-    kind = arg0->pad0[4];
-    if (kind == 0x53) {
-        D_800CBDD8 = (f32)work.height;
-        D_800CBDDC = (f32)(work.height >> 1);
-        return;
-    }
-    if (kind == 0x28) {
-        D_800CBDD8 = (f32)(work.height - 20);
-        D_800CBDDC = 20.0f + D_800CBDD8 * 0.5f;
-        return;
-    }
-    if (index >= 0 && index < playerActorCount && *(f32 *)((u8 *)arg0 + 0x28) != 0.0f) {
-        D_800CBDD8 = (f32)work.height;
-        D_800CBDDC = (f32)(work.height >> 1);
-        return;
-    }
-    if (kind == 0x25) {
-        kind = work.height / 2;
-        D_800CBDD8 = (f32)(work.height - kind);
-        D_800CBDDC = (f32)kind + D_800CBDD8 * 0.5f;
-        return;
-    }
-    D_800CBDD8 = (f32)work.height;
-    D_800CBDDC = (f32)(work.height >> 1);
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_15044660 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_71820/func_15044660.s")
 
 void *func_15044964(s32, s32, s32, void *, s32, s32, s32, s32);
@@ -303,42 +245,39 @@ void func_15044A28(void) {
         current = next;
     }
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15044B78 CURRENT (4435) */
-s32 func_15044B78(Game71820Volume *arg0) {
-    Game71820Global *global;
-    f32 delta_x;
-    f32 adjusted_y;
-    f32 delta_z;
-    f32 angle_sin;
-    f32 angle_cos;
-    f32 rotated_x;
-    f32 rotated_z;
-    s32 vertical_offset;
-    s32 horizontal_extent;
-    s32 depth_extent;
-    s32 result;
+s32 func_15044B78(Game71820Volume *volume) {
+    Game71820Global *actor;
+    f32 sine;
+    f32 cosine;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 rotatedZ;
+    s32 pad[2];
+    s32 halfHeight;
+    s32 halfWidth;
+    s32 halfDepth;
 
-    global = (Game71820Global *)actors;
-    horizontal_extent = global->bounds->horizontal_extent;
-    vertical_offset = global->bounds->vertical_offset >> 1;
-    depth_extent = global->bounds->depth_extent;
-    delta_x = global->x - arg0->x;
-    adjusted_y = (global->y - arg0->y) + vertical_offset;
-    delta_z = global->z - arg0->z;
-    angle_sin = func_15048A40(arg0->type);
-    angle_cos = func_150489B0(arg0->type, arg0);
-    rotated_z = (delta_z * angle_cos) + (delta_x * angle_sin);
-    rotated_x = (delta_x * angle_cos) - (delta_z * angle_sin);
-    result = 0;
-    if ((fabsf(adjusted_y) < (f32)(arg0->height + vertical_offset)) &&
-        (fabsf(rotated_x) < (f32)(arg0->width + horizontal_extent)) &&
-        (fabsf(rotated_z) < (f32)(arg0->depth + depth_extent))) {
-        result = 1;
+    actor = (Game71820Global *)actors;
+    halfHeight = actor->bounds->vertical_offset >> 1;
+    halfWidth = actor->bounds->horizontal_extent;
+    halfDepth = actor->bounds->depth_extent;
+    dx = actor->x - volume->x;
+    dy = (actor->y - volume->y) + halfHeight;
+    dz = actor->z - volume->z;
+    sine = func_15048A40(volume->type);
+    cosine = func_150489B0(volume->type);
+    rotatedZ = (dz * cosine) + (dx * sine);
+    dx = (dx * cosine) - (dz * sine);
+    if (fabsf(dy) < (f32)(volume->height + halfHeight)) {
+        if (fabsf(dx) < (f32)(volume->width + halfWidth)) {
+            if (fabsf(rotatedZ) < (f32)(volume->depth + halfDepth)) {
+                return 1;
+            }
+        }
     }
-    return result;
+    return 0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15044B78 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_71820/func_15044B78.s")
 
 void func_15044CE4(Game71820Volume *volume) {
     s32 extent;
