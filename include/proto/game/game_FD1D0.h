@@ -2,7 +2,6 @@
 #ifndef PROTO_GAME_GAME_FD1D0_H
 #define PROTO_GAME_GAME_FD1D0_H
 #include "types.h"
-struct GameFD1D0Object;
 struct GameFD1D0State;
 #ifndef PROTO_SKIP_func_150CFD20
 u8 *func_150CFD20(u8 *);
@@ -11,7 +10,7 @@ u8 *func_150CFD20(u8 *);
 u8 *func_150CFD5C(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_150CFD84
-s32 func_150CFD84(s32, s32 *);
+s32 func_150CFD84(u8 *, u8 **);
 #endif
 #ifndef PROTO_SKIP_func_150CFDB8
 s32 func_150CFDB8(u8 *);
@@ -23,7 +22,7 @@ void func_150CFE3C(struct GameFD1D0State *);
 void func_150CFE98(struct GameFD1D0State *);
 #endif
 #ifndef PROTO_SKIP_func_150CFF10
-struct GameFD1D0Object *func_150CFF10(u8, u8 *, s16, s32, s8, u8, u8, s32);
+struct GameFD1D0State *func_150CFF10(u8, u8 *, s16, s32, s8, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150D0034
 s32 func_150D0034(s32, struct GameFD1D0State *, s32);
