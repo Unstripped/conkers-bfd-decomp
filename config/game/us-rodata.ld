@@ -472,6 +472,8 @@ SECTIONS
     {
         *game_123D40.o(.rodata)
     }
+    /* Sprite scale literal: docs/evidence/data-layout/game_124260_float_constant.md. */
+    .game_rodata_124260 0x800A1BB0 (INFO) : SUBALIGN(4) { *game_124260.o(.rodata) }
     /* ROM-verified constants: docs/evidence/data-layout/game_1dbd40_float_constants.md. */
     .game_rodata_1dbd40 0x800A9D8C (INFO) : SUBALIGN(4)
     {
@@ -736,6 +738,8 @@ SECTIONS
     .game_bss_20ae20 0x800E0A80 (NOLOAD) : SUBALIGN(16) { *game_20AE20.o(.bss) }
     /* Thirty-five ROM-proven entries: docs/evidence/data-layout/game_138b40_jump_table.md. */
     .game_rodata_138b40 0x800A2C2C (INFO) : SUBALIGN(4) { *game_138B40.o(.rodata) }
+    /* Phase step literal: docs/evidence/data-layout/game_139410_float_constant.md. */
+    .game_rodata_139410 0x800A2CC0 (INFO) : SUBALIGN(4) { *game_139410.o(.rodata) }
     /* ROM-verified constants: docs/evidence/data-layout/game_10e510_float_constants.md. */
     .game_rodata_10e510 0x800A1014 (INFO) : SUBALIGN(4) { *game_10E510.o(.rodata) }
     /* Beam scale bounds: docs/evidence/data-layout/game_108320_float_constants.md. */
@@ -1111,6 +1115,8 @@ ASSERT(SIZEOF(.game_bss_20ae20) == 0x1B0, "game_20AE20 .bss extent changed")
 
 ASSERT(SIZEOF(.game_rodata_138b40) == 0x90, "game_138B40 table extent changed")
 __game_rodata_138b40_payload_size = 0x8C;
+ASSERT(SIZEOF(.game_rodata_139410) == 0x10, "game_139410 func_1510C8A8 literal extent changed")
+__game_rodata_139410_payload_size = 0x4;
 
 ASSERT(SIZEOF(.game_rodata_10e510) == 0x20, "game_10E510 emitter literal extent changed")
 __game_rodata_10e510_payload_size = 0x14;
@@ -1290,6 +1296,8 @@ __game_rodata_fb600_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_123d40) == 0x10,
        "game_123D40 spawn literal extent changed")
 __game_rodata_123d40_payload_size = 0xC;
+ASSERT(SIZEOF(.game_rodata_124260) == 0x10, "game_124260 func_150F6DE4 literal extent changed")
+__game_rodata_124260_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_1dbd40) == 0x10,
        "game_1DBD40 emission literal extent changed")
 __game_rodata_1dbd40_payload_size = 0xC;

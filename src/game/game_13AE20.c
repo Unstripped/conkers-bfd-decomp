@@ -56,7 +56,7 @@ typedef struct {
     u8 *source;
     f32 x, y, z;
     u8 mode;
-    volatile u8 texture;
+    u8 texture;
     u8 alpha, visible;
 } Game13AE20RenderState;
 
@@ -67,23 +67,16 @@ extern u8 drawBufferIndex;
 extern s32 D_800DD1B4;
 extern s16 effectCachedPrimAlpha;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1510E120 CURRENT (1814) */
-Game13AE20Command *func_1510E120(Game13AE20Command *arg0, Game13AE20RenderState *arg1, s32 arg2) {
-    volatile s32 opacity;
+Game13AE20Command *func_1510E120(Game13AE20Command *arg0, Game13AE20RenderState *arg1, s16 arg2) {
     s32 alpha;
+    s32 opacity;
     s32 address;
-    s32 combined;
-    u8 mode;
-    u8 texture;
-    u8 *source;
 
     if (arg1->visible != 0) {
-        func_150A7D00((volatile s64 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x10),
-                      arg1->x, arg1->z, arg1->y);
+        func_150A7D00((volatile s64 *)((u8 *)arg1 + (drawBufferIndex << 6) + 0x10), arg1->x, arg1->z, arg1->y);
         { Game13AE20Command *command = arg0++; command->first = 0xDA380003; command->second = (u32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x10); }
-        texture = arg1->texture;
-        if (D_800DD1B4 != texture) {
-            D_800DD1B4 = texture;
+        if (D_800DD1B4 != arg1->texture) {
+            D_800DD1B4 = arg1->texture;
             address = textureResourceLoad(D_80091770[arg1->texture], 0, 0x3E, 0);
             { Game13AE20Command *command = arg0++; command->first = 0xE7000000; command->second = 0; }
             { Game13AE20Command *command = arg0++; command->first = 0xFD900000; command->second = address; }
@@ -91,22 +84,21 @@ Game13AE20Command *func_1510E120(Game13AE20Command *arg0, Game13AE20RenderState 
         }
         { Game13AE20Command *command = arg0++; command->first = 0xE7000000; command->second = 0; }
         { Game13AE20Command *command = arg0++; command->first = 0xD9FFF9FF; command->second = 0; }
-        mode = arg1->mode;
         alpha = arg1->alpha;
-        switch (mode) {
+        switch (arg1->mode) {
         case 0:
-            opacity = func_1506196C(arg1->source, (s16)arg2);
+            opacity = func_1506196C(arg1->source, arg2);
             break;
         case 1:
-            source = arg1->source;
-            opacity = (source[(s16)arg2 + 0x8B] * source[0x8A] + 0xFF) >> 8;
+            opacity = (arg1->source[0x8A] * arg1->source[arg2 + 0x8B] + 0xFF) >> 8;
             break;
         }
-        combined = (s32)((u32)alpha * (u32)opacity + 0xFFU) >> 8;
-        if (combined != effectCachedPrimAlpha) {
-            effectCachedPrimAlpha = combined;
+        if (D_800DD1B4 && D_800DD1B4) {} // FAKE: deadsweep dead statement (steers uopt; replace with natural C): extends D_800DD1B4's address range past the switch so its lda stays uncoloured (separate lui per access)
+        alpha = (alpha * opacity + 0xFF) >> 8;
+        if (alpha != effectCachedPrimAlpha) {
+            effectCachedPrimAlpha = alpha;
             { Game13AE20Command *command = arg0++; command->first = 0xE7000000; command->second = 0; }
-            { Game13AE20Command *command = arg0++; command->first = 0xFA000100; command->second = combined & 0xFF; }
+            { Game13AE20Command *command = arg0++; command->first = 0xFA000100; command->second = alpha & 0xFF; }
         }
         { Game13AE20Command *command = arg0++; command->first = 0x01004008; command->second = (u32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x90); }
         { Game13AE20Command *command = arg0++; command->first = 0x05000204; command->second = 0; }
@@ -115,8 +107,6 @@ Game13AE20Command *func_1510E120(Game13AE20Command *arg0, Game13AE20RenderState 
     }
     return arg0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1510E120 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_13AE20/func_1510E120.s")
 typedef struct { s16 x, y, z; } Game13AE20Point;
 
 s32 func_1510E388(s16 **arg0, s16 (*arg1)[3], f32 *arg2, f32 *arg3) {

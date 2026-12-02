@@ -6,6 +6,9 @@ struct Game124260Root;
 #ifndef PROTO_SKIP_func_150F6DB0
 void func_150F6DB0(void *);
 #endif
+#ifndef PROTO_SKIP_func_150F6DE4
+void *func_150F6DE4(void *);
+#endif
 #ifndef PROTO_SKIP_func_150F706C
 void func_150F706C(struct Game124260Root *);
 #endif

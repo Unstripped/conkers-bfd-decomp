@@ -229,74 +229,43 @@ Game139410Record *func_1510C4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1510C8A8 CURRENT (2898) */
 void func_1510C8A8(void) {
-    volatile s16 carryX;
-    volatile s16 carryY;
-    s32 offsetX, offsetY;
-    Game139410Record **cursor;
+    s32 i;
+    s32 j;
     Game139410Record *record;
-    Game139410Vertex *buffer, *vertex;
-    s32 entry, index;
-    s32 sourceOffset;
-    u16 phase;
-    f32 angle, cosine, sine, scale;
-    f32 amplitude;
+    Game139410Vertex *vertex;
+    f32 angle;
+    s16 offsetX;
+    s16 offsetY;
+    f32 cosine;
+    f32 sine;
 
-    cursor = D_800D9E60;
-    entry = 0;
-    if ((s32)D_800D9E64 > 0) {
-        scale = D_800A2CC0;
-        offsetY = carryY;
-        offsetX = carryX;
-        do {
-            record = *cursor;
-            if (record->disabled == 0) {
-                if (record->primary != 0) {
-                    phase = record->phase + record->rate * (u32)frameTicks;
-                    record->phase = phase;
-                    buffer = D_800B0E10.primary + record->primaryIndex;
-                    angle = (f32)(u32)phase * scale;
-                    index = 0;
-                    cosine = func_15047D60(angle);
-                    sine = func_15047C00(angle);
-                    vertex = buffer;
-                    sourceOffset = 0;
-                    amplitude = (f32)(u32)record->amplitude;
-                    offsetX = (s16)(s32)(amplitude * cosine);
-                    offsetY = (s16)(s32)(amplitude * sine);
-                    if ((s32)record->primaryCount > 0) {
-                        do {
-                            index++;
-                            vertex++;
-                            vertex[-1].x = ((Game139410Point *)((u8 *)record->primary + sourceOffset))->x + offsetX;
-                            vertex[-1].y = ((Game139410Point *)((u8 *)record->primary + sourceOffset))->y + offsetY;
-                            sourceOffset += 4;
-                        } while (index < (s32)record->primaryCount);
-                    }
-                }
-                index = 0;
-                if (record->secondary != 0) {
-                    buffer = D_800B0E10.secondary + record->secondaryIndex;
-                    if ((s32)record->secondaryCount > 0) {
-                        vertex = buffer;
-                        sourceOffset = 0;
-                        do {
-                            index++;
-                            vertex++;
-                            vertex[-1].x = ((Game139410Point *)((u8 *)record->secondary + sourceOffset))->x + offsetX;
-                            vertex[-1].y = ((Game139410Point *)((u8 *)record->secondary + sourceOffset))->y + offsetY;
-                            sourceOffset += 4;
-                        } while (index < (s32)record->secondaryCount);
-                    }
+    for (i = 0; i < D_800D9E64; i++) {
+        record = D_800D9E60[i];
+        if (record->disabled == 0) {
+            if (record->primary != NULL) {
+                record->phase += record->rate * frameTicks;
+                vertex = D_800B0E10.primary;
+                vertex += record->primaryIndex;
+                angle = record->phase * 9.58738019107841e-05f; /* 2 * pi / 65536 */
+                cosine = func_15047D60(angle);
+                sine = func_15047C00(angle);
+                offsetX = record->amplitude * cosine;
+                offsetY = record->amplitude * sine;
+                for (j = 0; j < record->primaryCount; j++) {
+                    vertex[j].x = record->primary[j].x + offsetX;
+                    vertex[j].y = record->primary[j].y + offsetY;
                 }
             }
-            entry++;
-            cursor++;
-        } while (entry < (s32)D_800D9E64);
-        carryY = offsetY;
-        carryX = offsetX;
+            if (record->secondary != NULL) {
+                vertex = D_800B0E10.secondary;
+                vertex += record->secondaryIndex;
+                for (j = 0; j < record->secondaryCount; j++) {
+                    vertex[j].x = record->secondary[j].x + offsetX;
+                    vertex[j].y = record->secondary[j].y + offsetY;
+                }
+            }
+        }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1510C8A8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_139410/func_1510C8A8.s")
+

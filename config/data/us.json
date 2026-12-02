@@ -1866,6 +1866,16 @@
         }
       },
       {
+        "address": "0x800A1BB0",
+        "section": ".rodata",
+        "owner": {
+          "sources": [
+            "src/game/game_124260.c",
+            "src/done/game/game_124260.c"
+          ]
+        }
+      },
+      {
         "address": "0x800A1BDC",
         "section": ".rodata",
         "owner": {
@@ -2022,6 +2032,16 @@
           "sources": [
             "src/game/game_138B40.c",
             "src/done/game/game_138B40.c"
+          ]
+        }
+      },
+      {
+        "address": "0x800A2CC0",
+        "section": ".rodata",
+        "owner": {
+          "sources": [
+            "src/game/game_139410.c",
+            "src/done/game/game_139410.c"
           ]
         }
       },
