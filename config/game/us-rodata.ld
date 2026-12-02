@@ -40,6 +40,9 @@ SECTIONS
     /* func_15072B44's callback-table entry (game data 0x80086388, 87 words): same-TU .data,
        docs/evidence/data-layout/game_981e0_constructor_literal_pool.md. */
     .game_rodata_981e0_data 0x80086388 (INFO) : SUBALIGN(4) { *game_981E0.o(.data) }
+    /* func_15104A80's three local `u8 [9]` initializers (same-TU .data):
+       docs/evidence/data-layout/game_131f30_local_initializers.md. */
+    .game_rodata_131f30_data 0x800A2380 (INFO) : SUBALIGN(4) { *game_131F30.o(.data) }
     /* func_15112520's function-local `static s16 D_80089234 = 0` (same-TU .data; ROM word at
        0x80089234 is 0x00000000, so the object's 2-byte static plus its zero halfword pad match). */
     .game_rodata_13f9d0_data 0x80089234 (INFO) : SUBALIGN(4) { *game_13F9D0.o(.data) }
@@ -1099,6 +1102,8 @@ ASSERT(SIZEOF(.game_rodata_6cea0_data) == 0x10, "game_6CEA0 func_1503F9F0 static
 __game_rodata_6cea0_data_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_981e0_data) == 0x160, "game_981E0 callback table extent changed")
 __game_rodata_981e0_data_payload_size = 0x15C;
+ASSERT(SIZEOF(.game_rodata_131f30_data) == 0x30, "game_131F30 func_15104A80 initializer extent changed")
+__game_rodata_131f30_data_payload_size = 0x24;
 ASSERT(SIZEOF(.game_rodata_13f9d0_data) == 0x10, "game_13F9D0 func_15112520 static extent changed")
 __game_rodata_13f9d0_data_payload_size = 0x4;
 

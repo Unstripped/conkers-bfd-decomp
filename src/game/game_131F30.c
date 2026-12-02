@@ -12,24 +12,66 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-typedef struct Game131F30Choices {
-    u8 bytes[9];
-} Game131F30Choices;
-
 typedef struct Game131F30Request {
     s32 count;
-    Game131F30Choices *choices;
+    u8 *choices;
     void *selected;
 } Game131F30Request;
 
-extern Game131F30Choices D_800A2380;
-extern Game131F30Choices D_800A238C;
-extern Game131F30Choices D_800A2398;
 extern u8 actors[];
 extern u8 *placedObjects;
 extern s32 *placedObjectActorMasks;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_131F30/func_15104A80.s")
+typedef struct D8DPlacedObject {
+    u8 pad0[0x72];
+    u8 kind;
+    u8 pad73[0x2D];
+} D8DPlacedObject;
+
+void func_15104A80(D8DPlacedObject *arg0) {
+    u8 *selected;
+
+    selected = NULL;
+    {
+        u8 *cursor;
+        s32 slot;
+        s32 index;
+
+        slot = arg0 - (D8DPlacedObject *)placedObjects;
+        if (placedObjectActorMasks[slot] != 0) {
+            for (index = 0; index < 25 && selected == NULL; index++) {
+                cursor = actors + index * 0x32C;
+                if (*(s32 *)cursor != 0 && (placedObjectActorMasks[slot] & (1 << index))) {
+                    selected = cursor;
+                }
+            }
+        }
+    }
+    if (arg0->kind == 0xF9 || arg0->kind == 0xF8 || arg0->kind == 0xF7) {
+        Game131F30Request request;
+
+        request.selected = selected;
+        if (arg0->kind == 0xF9) {
+            u8 choicesF9[9] = { 0, 1, 2, 3, 4, 5, 15, 16, 17 };
+            request.count = 9;
+            request.choices = choicesF9;
+        } else if (arg0->kind == 0xF8) {
+            u8 choicesF8[9] = { 6, 7, 8, 24, 25, 26, 18, 19, 20 };
+            request.count = 9;
+            request.choices = choicesF8;
+        } else if (arg0->kind == 0xF7) {
+            u8 choicesF7[9] = { 9, 10, 11, 12, 13, 14, 21, 22, 23 };
+            request.count = 9;
+            request.choices = choicesF7;
+        }
+        func_151494E0(&request, 0x35);
+    } else if (arg0->kind == 0xF6) {
+        void *single = selected;
+
+        func_151494E0(&single, 0x38);
+    }
+}
+
 typedef struct Game104C44Beam {
     s16 life;
     s8 enabled;
