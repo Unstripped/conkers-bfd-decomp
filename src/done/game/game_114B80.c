@@ -27,7 +27,7 @@ typedef struct Game114B80Rectangle {
 f32 randomUnitFloat(void);
 extern Game114B80Choices D_80088A68, D_80088A74;
 
-void func_150E76D0(f32 arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4,
+void func_150E76D0(f32 size, s16 lifetime, u8 flags, u8 arg3, u8 arg4,
                    s16 arg5, s16 arg6, s32 arg7, s32 arg8, u8 arg9, s32 arg10) {
     s32 random;
     Game114B80Rectangle rectangle;
@@ -35,10 +35,10 @@ void func_150E76D0(f32 arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4,
 
     random = randomU32();
     selector = random & 3;
-    rectangle.height = arg0;
-    rectangle.width = arg0;
-    rectangle.lifetime = arg1;
-    rectangle.flags = arg2 & 0xFFF9;
+    rectangle.height = size;
+    rectangle.width = size;
+    rectangle.lifetime = lifetime;
+    rectangle.flags = flags & 0xFFF9;
     rectangle.field16 = arg5;
     rectangle.field18 = arg6;
     rectangle.field1A = 5;
@@ -70,10 +70,10 @@ void func_150E76D0(f32 arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4,
         switch (selector) {
         case 0:
             rectangle.flags |= 2;
-            rectangle.x = 145.0f - arg0;
+            rectangle.x = 145.0f - size;
             break;
         case 1:
-            rectangle.x = arg0 - 145.0f;
+            rectangle.x = size - 145.0f;
             break;
         }
     } break;
@@ -86,10 +86,10 @@ void func_150E76D0(f32 arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4,
         switch (selector) {
         case 2:
             rectangle.flags |= 4;
-            rectangle.y = 110.0f - arg0;
+            rectangle.y = 110.0f - size;
             break;
         case 3:
-            rectangle.y = arg0 - 110.0f;
+            rectangle.y = size - 110.0f;
             break;
         }
     } break;
@@ -120,7 +120,7 @@ void *func_151D8868(s8 *, s32, u8, s32);
 extern s32 D_800BE9E8;
 extern s32 cameras;
 
-void *func_150E7994(s16 arg0, f32 arg1, u8 arg2, s32 arg3) {
+void *func_150E7994(s16 count, f32 rate, u8 arg2, s32 arg3) {
     void *result;
     Game114B80CurveHeader header;
     Game114B80Cue cue;
@@ -131,7 +131,7 @@ void *func_150E7994(s16 arg0, f32 arg1, u8 arg2, s32 arg3) {
     f32 t;
     f32 step;
 
-    if (arg0 < 2) {
+    if (count < 2) {
         return NULL;
     }
     func_1512D748((void *)(D_800BE9E8 * 0x9A0 + cameras), 0, 1);
@@ -141,11 +141,11 @@ void *func_150E7994(s16 arg0, f32 arg1, u8 arg2, s32 arg3) {
     cue.field6 = -1;
     cue.field5 = 1;
     func_151D8868(&cue.kind, 0, 0xFF, 0);
-    header.rate = arg1;
-    header.count = arg0;
+    header.rate = rate;
+    header.count = count;
     header.index = 0;
     header.pending = 0.0f;
-    result = effectTimedCreateNoDraw(0x12C, -1, 0x10, 1, 0xC, arg0 * 8 + 0x10, arg2, arg3);
+    result = effectTimedCreateNoDraw(0x12C, -1, 0x10, 1, 0xC, count * 8 + 0x10, arg2, arg3);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x28, &header, 0xC);
         points[0][0] = -146.0f;
@@ -158,7 +158,7 @@ void *func_150E7994(s16 arg0, f32 arg1, u8 arg2, s32 arg3) {
         points[3][1] = randomUnitFloat() * 160.0f - 80.0f;
         t = -1.0f;
         dst = (f32 *)((u8 *)result + 0x38);
-        for (i = 0; i < arg0; i++) {
+        for (i = 0; i < count; i++) {
             w2 = cubicWeightThirdPoint(t);
             w1 = cubicWeightSecondPoint(t);
             w0 = cubicWeightFirstPoint(t);
@@ -169,7 +169,7 @@ void *func_150E7994(s16 arg0, f32 arg1, u8 arg2, s32 arg3) {
             w0 = cubicWeightFirstPoint(t);
             w3 = cubicWeightFourthPoint(t);
             dst[i * 2 + 1] = w0 * points[0][1] + w1 * points[1][1] + w2 * points[2][1] + w3 * points[3][1];
-            step = 3.0f / (f32)(arg0 - 1);
+            step = 3.0f / (f32)(count - 1);
             t += step;
         }
     }
@@ -196,7 +196,7 @@ void func_150E75A0(void *, f32, s16, u8, u8, u8, s16, s16, s32, s32, u8, s32);
 void func_10010F30(s32, s32, s32, s32, s32);
 extern f32 frameDelta;
 
-void func_150E7C9C(Game114B80PointEffect *arg0) {
+void func_150E7C9C(Game114B80PointEffect *effect) {
     u8 flags;
     f32 fraction;
     f32 point[2];
@@ -204,8 +204,8 @@ void func_150E7C9C(Game114B80PointEffect *arg0) {
     s32 flip2;
     Game114B80PointQueue *queue;
 
-    queue = &arg0->queue;
-    arg0->queue.pending += arg0->queue.rate * frameDelta;
+    queue = &effect->queue;
+    effect->queue.pending += effect->queue.rate * frameDelta;
     while ((queue->pending > 1.0f) && (queue->index != queue->count)) {
         point[0] = queue->points[queue->index * 2];
         point[1] = queue->points[queue->index * 2 + 1];
@@ -216,13 +216,13 @@ void func_150E7C9C(Game114B80PointEffect *arg0) {
         func_150E75A0(point, fraction * 12.0f + 30.0f, 0x12C,
                       flags,
                       (u8)(u32)(randomUnitFloat() * 25.0f + 100.0f),
-                      0xFF, 1, 0xFF, 0, 0, arg0->mode, arg0->group);
+                      0xFF, 1, 0xFF, 0, 0, effect->mode, effect->group);
         func_10010F30(0x360, 0x7FFF, (u32)(point[0] * 0.43150684f + 64.0f) & 0xFF, 0, 0);
         queue->pending -= 1.0f;
         queue->index++;
     }
     if (queue->index >= queue->count) {
-        arg0->lifetime = -1;
+        effect->lifetime = -1;
     }
 }
 typedef struct GameE7FECLocals {
@@ -244,7 +244,7 @@ typedef struct GameE7FECLocals {
 void *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32,
                      f32, u8, u8, s32, s32, s32, u8, s32);
 
-void *func_150E7FEC(f32 arg0, u8 arg1, s32 arg2, f32 *arg3, s16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8,
+void *func_150E7FEC(f32 scale, u8 arg1, s32 arg2, f32 *position, s16 lifetime, u8 arg5, u8 arg6, u8 arg7, u8 arg8,
                     u8 arg9, u8 arg10, s32 arg11) {
     void *result;
     GameE7FECLocals local;
@@ -255,8 +255,8 @@ void *func_150E7FEC(f32 arg0, u8 arg1, s32 arg2, f32 *arg3, s16 arg4, u8 arg5, u
     local.count = 0xC;
     local.type = 0x4F;
     local.zero = 0;
-    local.command = (arg4 == -1 ? 0 : 1) | 0x100 | 0x200 | (arg5 ? 0x400 : 0) | 0x1000 | 0x8000 | 0x40000;
-    local.lifetime = (arg4 == -1) ? 0x12C : arg4 + 0x14;
+    local.command = (lifetime == -1 ? 0 : 1) | 0x100 | 0x200 | (arg5 ? 0x400 : 0) | 0x1000 | 0x8000 | 0x40000;
+    local.lifetime = (lifetime == -1) ? 0x12C : lifetime + 0x14;
     local.clear0 = 0;
     local.clear1 = 0;
     local.color[0] = arg1;
@@ -275,7 +275,7 @@ void *func_150E7FEC(f32 arg0, u8 arg1, s32 arg2, f32 *arg3, s16 arg4, u8 arg5, u
         alphaMode = 0;
         alpha = 0;
     }
-    result = func_1513C650((s32)&local, 0, 0, arg2, arg3[0], arg3[1], arg3[2], arg0, arg0, randomU32() & 0xFF,
+    result = func_1513C650((s32)&local, 0, 0, arg2, position[0], position[1], position[2], scale, scale, randomU32() & 0xFF,
                            (randomU32() & 1) + ((randomU32() & 1) * 2), alphaMode, alpha, 0, arg10, arg11);
     return result;
 }
@@ -348,22 +348,22 @@ void func_150E81A8(u8 arg0, u8 arg1, s32 arg2) {
 }
 void *func_10022EC0(void *, const void *, u32);
 
-void func_150E83AC(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
+void func_150E83AC(void *position, s16 lifetime, u8 arg2, s32 arg3) {
     typedef struct { s32 words[3]; } Copy3;
     struct {
         Copy3 header;
         f32 value;
     } packet;
-    u8 *temp_v0;
+    u8 *effect;
 
-    packet.header = *(Copy3 *)arg0;
+    packet.header = *(Copy3 *)position;
     packet.value = 0.0f;
-    temp_v0 = effectTimedCreate(arg1 == -1 ? 0x12C : arg1, -1, 0x28, -1, arg1 == -1 ? 0 : 1, 0, 0x10,
+    effect = effectTimedCreate(lifetime == -1 ? 0x12C : lifetime, -1, 0x28, -1, lifetime == -1 ? 0 : 1, 0, 0x10,
         (s32)arg2, arg3);
-    if (temp_v0 == 0) {
+    if (effect == 0) {
         return;
     }
-    func_10022EC0(temp_v0 + 0x28, &packet, 0x10);
+    func_10022EC0(effect + 0x28, &packet, 0x10);
 }
 typedef struct GameE8470Descriptor {
     s32 field00, field04;
@@ -374,7 +374,7 @@ typedef struct GameE8470Descriptor {
     s16 field1E, field20, field22;
     f32 field24, scaleY, scaleX;
     Vec3f position;
-    f32 x3C, y40, z44, x48, y4C, z50, field54;
+    f32 velocityX, velocityY, velocityZ, accelerationX, accelerationY, accelerationZ, field54;
     s32 flags, field5C;
     s8 field60, field61, field62, field63, field64, field65;
     u8 pad66[10];
@@ -392,14 +392,14 @@ typedef struct GameE8470State {
 
 extern f32 D_800A1368, D_800A136C, D_800A1370;
 
-void func_150E8470(void *arg0) {
+void func_150E8470(void *effect) {
     void *result;
     GameE8470Descriptor packet;
     GameE8470Extension extension;
     s32 firstFlip, secondFlip;
     GameE8470State *state;
 
-    state = (GameE8470State *)((u8 *)arg0 + 0x28);
+    state = (GameE8470State *)((u8 *)effect + 0x28);
     state->pending += (D_800A1368 + randomUnitFloat() * D_800A136C) * frameDelta;
     if (state->pending > 1.0f) {
         f32 speedScale;
@@ -432,12 +432,12 @@ void func_150E8470(void *arg0) {
         packet.field24 = D_800A1370;
         packet.position = *(Vec3f *)state;
         speedScale = 0.001f;
-        packet.x3C = 0.0f;
-        packet.y40 = 0.0f;
-        packet.z44 = 0.0f;
-        packet.x48 = 0.0f;
-        packet.y4C = 0.0f;
-        packet.z50 = 0.0f;
+        packet.velocityX = 0.0f;
+        packet.velocityY = 0.0f;
+        packet.velocityZ = 0.0f;
+        packet.accelerationX = 0.0f;
+        packet.accelerationY = 0.0f;
+        packet.accelerationZ = 0.0f;
         do {
             extension.field2 = (u32)randomU32() % 5U + 4;
             extension.field3 = (u32)randomU32() % 5U + 4;
@@ -452,7 +452,7 @@ void func_150E8470(void *arg0) {
             packet.field1B = (u32)randomU32() % 156U + 0x64;
             packet.field0A = (u32)randomU32() % 34U + 0x8D;
             packet.scaleY = packet.scaleX = randomUnitFloat() * 71.0f + 80.0f;
-            result = func_15130280(&packet, 1, NULL, 0xC, *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));
+            result = func_15130280(&packet, 1, NULL, 0xC, *((u8 *)effect + 0xC), *((u8 *)effect + 1));
             if (result != NULL) func_10022EC0((u8 *)result + 0xA8, &extension, 0xC);
             state->pending -= 1.0f;
         } while (state->pending > 1.0f);
@@ -461,20 +461,20 @@ void func_150E8470(void *arg0) {
 
 void func_15131828(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 func_150E8824(s32 arg0, s32 arg1) {
-    func_15131828(arg0, arg0 + 0xAC, arg0 + 0xA8, arg0 + 0xAA);
+s32 func_150E8824(s32 effect, s32 unused) {
+    func_15131828(effect, effect + 0xAC, effect + 0xA8, effect + 0xAA);
     return 1;
 }
 
 void *func_10022EC0(void *, const void *, u32);
 
 void func_150E8854(void) {
-    u8 *object;
+    u8 *effect;
     f32 value;
 
     value = 10.0f;
-    object = effectTimedCreate(0x12C, -1, 0x35, -1, 0, 0, 4, 0xFF, 1);
-    if (object != 0) {
-        func_10022EC0(object + 0x28, &value, 4);
+    effect = effectTimedCreate(0x12C, -1, 0x35, -1, 0, 0, 4, 0xFF, 1);
+    if (effect != 0) {
+        func_10022EC0(effect + 0x28, &value, 4);
     }
 }
