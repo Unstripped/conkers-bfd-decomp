@@ -7,11 +7,11 @@
  * Evidence: docs/evidence/debugger/us_debugger_source_units.md
  */
 
-void func_160012B0(s32 position, const u8 *text);
+void debuggerDrawText(s32 position, const u8 *text);
 extern const u8 debuggerLabelPressButton[];
 
-void func_16000000(void) {
-    func_160012B0(0x116, debuggerLabelPressButton);
+void debuggerDrawSplash(void) {
+    debuggerDrawText(0x116, debuggerLabelPressButton);
 }
 extern s32 debuggerButtonsPressed;
 enum DebuggerScreen {
@@ -23,7 +23,7 @@ enum DebuggerScreen {
 
 extern u8 debuggerScreen;
 
-s32 func_16000028(void) {
+s32 debuggerSplashInput(void) {
     if (debuggerButtonsPressed & 0xC000) {
         debuggerScreen = DEBUGGER_SCREEN_MENU;
         return 3;
@@ -50,48 +50,48 @@ extern const u8 debuggerLabelVersion[];
 extern const u8 debuggerLabelBuilt[];
 extern const u8 debuggerBuildDateText[];
 extern const u8 debuggerBuildTimeText[];
-void func_16001338(u8 red, u8 green, u8 blue);
-void func_16001044(s32 position, s32 mode, u32 value);
+void debuggerSetColor(u8 red, u8 green, u8 blue);
+void debuggerDrawNumber(s32 position, s32 mode, u32 value);
 
-void func_16000058(void) {
+void debuggerDrawMenu(void) {
     s32 i;
     s32 position;
 
-    func_16001338(0xFF, 0xFF, 0xFF);
-    func_160012B0(0x2C, debuggerLabelMainMenu);
+    debuggerSetColor(0xFF, 0xFF, 0xFF);
+    debuggerDrawText(0x2C, debuggerLabelMainMenu);
     position = 0x6C;
     for (i = 0; i < 2; i++) {
         if (i == debuggerMenuSelection) {
-            func_16001338(0xFF, 0, 0);
+            debuggerSetColor(0xFF, 0, 0);
         } else {
-            func_16001338(0xFF, 0xFF, 0xFF);
+            debuggerSetColor(0xFF, 0xFF, 0xFF);
         }
-        func_160012B0(position, debuggerMenuEntryLabels[i]);
+        debuggerDrawText(position, debuggerMenuEntryLabels[i]);
         position += 0x20;
     }
     if (debuggerMenuSelection == DEBUGGER_MENU_LEAVE) {
-        func_16001338(0xFF, 0, 0);
+        debuggerSetColor(0xFF, 0, 0);
     } else {
-        func_16001338(0xFF, 0xFF, 0xFF);
+        debuggerSetColor(0xFF, 0xFF, 0xFF);
     }
     if (debuggerPcPageMapped != 0) {
         if ((debuggerThread->context.cause == 0x20) && (debuggerStoppedAtFatalError == 0)) {
-            func_160012B0(position, debuggerLabelContinue);
+            debuggerDrawText(position, debuggerLabelContinue);
         } else if (debuggerPcPageMapped != 0) {
-            func_160012B0(position, debuggerLabelHostDebug);
+            debuggerDrawText(position, debuggerLabelHostDebug);
         }
     } else {
-        func_160012B0(position, debuggerLabelRetryCode);
+        debuggerDrawText(position, debuggerLabelRetryCode);
     }
-    func_16001338(0xFF, 0xFF, 0xFF);
-    func_160012B0(0x263, debuggerLabelVersion);
-    func_16001044(0x26B, 1, 0xA3);
-    func_160012B0(0x283, debuggerLabelBuilt);
-    func_160012B0(0x28B, debuggerBuildDateText);
-    func_160012B0(0x297, debuggerBuildTimeText);
+    debuggerSetColor(0xFF, 0xFF, 0xFF);
+    debuggerDrawText(0x263, debuggerLabelVersion);
+    debuggerDrawNumber(0x26B, 1, 0xA3);
+    debuggerDrawText(0x283, debuggerLabelBuilt);
+    debuggerDrawText(0x28B, debuggerBuildDateText);
+    debuggerDrawText(0x297, debuggerBuildTimeText);
 }
 
-s32 func_16000224(void) {
+s32 debuggerMenuInput(void) {
     s32 result = 0;
 
     if (debuggerButtonsPressed & 0x40000) {
@@ -133,9 +133,9 @@ void func_16000304(void) {
 void func_1600030C(void) {
 }
 struct OSThread_s;
-void func_16000424(struct OSThread_s *thread);
-void func_16000590(struct OSThread_s *thread);
-void func_160006CC(struct OSThread_s *thread);
+void debuggerDrawCpuStatus(struct OSThread_s *thread);
+void debuggerDrawFpuRegisters(struct OSThread_s *thread);
+void debuggerDrawCpuRegisters(struct OSThread_s *thread);
 enum DebuggerRegisterPage {
     DEBUGGER_REGISTER_PAGE_CPU = 0,
     DEBUGGER_REGISTER_PAGE_FPU_LOW = 1,
@@ -144,19 +144,19 @@ enum DebuggerRegisterPage {
 
 extern s8 debuggerRegisterPage;
 
-void func_16000314(void) {
+void debuggerDrawRegisters(void) {
     switch (debuggerRegisterPage) {
     case DEBUGGER_REGISTER_PAGE_CPU:
-        func_16000424(debuggerThread);
-        func_160006CC(debuggerThread);
+        debuggerDrawCpuStatus(debuggerThread);
+        debuggerDrawCpuRegisters(debuggerThread);
         return;
     case DEBUGGER_REGISTER_PAGE_FPU_LOW:
     case DEBUGGER_REGISTER_PAGE_FPU_HIGH:
-        func_16000590(debuggerThread);
+        debuggerDrawFpuRegisters(debuggerThread);
         return;
     }
 }
-s32 func_16000384(void) {
+s32 debuggerRegistersInput(void) {
     s32 result = 0;
 
     if (debuggerButtonsPressed & 5) {
@@ -186,44 +186,41 @@ extern const u8 debuggerLabelSr[];
 extern const u8 debuggerLabelBadvaddr[];
 extern const u8 debuggerLabelThread[];
 extern const u8 debuggerLabelLockupNow[];
-void func_16001338(u8 red, u8 green, u8 blue);
-void func_16001044(s32 position, s32 mode, u32 value);
 
-void func_16000424(struct OSThread_s *thread) {
+void debuggerDrawCpuStatus(struct OSThread_s *thread) {
     u32 cause;
     s32 coprocessor;
     s32 exception;
 
-    func_16001338(0xFF, 0xFF, 0xFF);
-    func_160012B0(0x23, debuggerLabelPc);
-    func_16001044(0x2B, 0, thread->context.pc);
-    func_160012B0(0x43, debuggerLabelCause);
-    func_16001044(0x4B, 0, thread->context.cause);
-    func_16001338(0x80, 0x80, 0xFF);
+    debuggerSetColor(0xFF, 0xFF, 0xFF);
+    debuggerDrawText(0x23, debuggerLabelPc);
+    debuggerDrawNumber(0x2B, 0, thread->context.pc);
+    debuggerDrawText(0x43, debuggerLabelCause);
+    debuggerDrawNumber(0x4B, 0, thread->context.cause);
+    debuggerSetColor(0x80, 0x80, 0xFF);
     cause = thread->context.cause;
     exception = (cause >> 2) & 0xF;
-    func_160012B0(0x6B, debuggerExceptionNames[exception]);
+    debuggerDrawText(0x6B, debuggerExceptionNames[exception]);
     if (exception == 0xB) {
         coprocessor = (cause >> 28) & 3;
-        func_16001044(0x6F, 1, coprocessor);
+        debuggerDrawNumber(0x6F, 1, coprocessor);
     }
-    func_16001338(0xFF, 0xFF, 0xFF);
-    func_160012B0(0x83, debuggerLabelSr);
-    func_16001044(0x8B, 0, thread->context.sr);
-    func_160012B0(0xA3, debuggerLabelBadvaddr);
-    func_16001044(0xAB, 0, thread->context.badvaddr);
-    func_160012B0(0xC3, debuggerLabelThread);
-    func_16001044(0xCB, 1, thread->id);
+    debuggerSetColor(0xFF, 0xFF, 0xFF);
+    debuggerDrawText(0x83, debuggerLabelSr);
+    debuggerDrawNumber(0x8B, 0, thread->context.sr);
+    debuggerDrawText(0xA3, debuggerLabelBadvaddr);
+    debuggerDrawNumber(0xAB, 0, thread->context.badvaddr);
+    debuggerDrawText(0xC3, debuggerLabelThread);
+    debuggerDrawNumber(0xCB, 1, thread->id);
     if (debuggerStoppedAtFatalError != 0) {
-        func_160012B0(0x34, debuggerLabelLockupNow);
+        debuggerDrawText(0x34, debuggerLabelLockupNow);
     }
 }
 extern const u8 *debuggerFpuExceptionNames[6];
 extern const u8 debuggerLabelFpcsr[];
 extern const u8 debuggerLabelFp[];
-void func_16001044(s32 position, s32 mode, u32 value);
 
-void func_16000590(struct OSThread_s *thread) {
+void debuggerDrawFpuRegisters(struct OSThread_s *thread) {
     s32 position;
     s32 i;
     s32 base;
@@ -232,13 +229,13 @@ void func_16000590(struct OSThread_s *thread) {
     u32 *words = (u32 *)thread;
 
     bits = thread->context.fpcsr;
-    func_160012B0(3, debuggerLabelFpcsr);
-    func_16001044(0xA, 0, bits);
+    debuggerDrawText(3, debuggerLabelFpcsr);
+    debuggerDrawNumber(0xA, 0, bits);
     bits >>= 12;
     position = 0x2C;
     for (i = 0; i < 6; i++, bits >>= 1) {
         if (bits & 1) {
-            func_160012B0(position, debuggerFpuExceptionNames[i]);
+            debuggerDrawText(position, debuggerFpuExceptionNames[i]);
             position += 0x20;
         }
     }
@@ -251,9 +248,9 @@ void func_16000590(struct OSThread_s *thread) {
         page = 0x10;
     }
     do {
-        func_160012B0(position, debuggerLabelFp);
-        func_16001044(position + 2, 1, i + page);
-        func_16001044(position + 5, 2, words[base + 1]);
+        debuggerDrawText(position, debuggerLabelFp);
+        debuggerDrawNumber(position + 2, 1, i + page);
+        debuggerDrawNumber(position + 5, 2, words[base + 1]);
         base += 2;
         position += 0x20;
         i++;
@@ -265,23 +262,21 @@ typedef struct {
 
 extern u8 debuggerRegisterLabels[];
 extern DebuggerLabel debuggerRegisterLabelTemplate;
-void func_16001338(u8 red, u8 green, u8 blue);
-void func_16001044(s32 position, s32 mode, u32 value);
 
-void func_160006CC(struct OSThread_s *thread) {
+void debuggerDrawCpuRegisters(struct OSThread_s *thread) {
     DebuggerLabel label = debuggerRegisterLabelTemplate;
     s32 position = 0x123;
     u8 *descriptor = debuggerRegisterLabels;
     s32 index;
 
-    func_16001338(0xC0, 0xC0, 0xFF);
+    debuggerSetColor(0xC0, 0xC0, 0xFF);
     do {
         label.bytes[0] = descriptor[0];
         label.bytes[1] = descriptor[1];
-        func_160012B0(position, label.bytes);
+        debuggerDrawText(position, label.bytes);
         position += 3;
         index = descriptor[2];
-        func_16001044(position, 0, ((u32 *)thread)[index + 1]);
+        debuggerDrawNumber(position, 0, ((u32 *)thread)[index + 1]);
         position += 13;
         descriptor += 3;
     } while (descriptor[0] != 0);
@@ -293,7 +288,7 @@ extern const u8 debuggerBlankDecimalField[];
 extern u8 idleThreadStack[];
 extern u8 gameThreadStack[];
 
-void func_1600078C(void) {
+void debuggerDrawStack(void) {
     u32 *stack;
     s32 decimal_position;
     u32 tag;
@@ -303,53 +298,53 @@ void func_1600078C(void) {
     u32 *address;
 
     stack = (u32 *)(u32)debuggerThread->context.sp;
-    func_16001338(0, 0xFF, 0);
-    func_160012B0(0xB, debuggerLabelStackView);
+    debuggerSetColor(0, 0xFF, 0);
+    debuggerDrawText(0xB, debuggerLabelStackView);
     address = stack + debuggerStackViewScroll;
     if (!((u32)address & 3) && ((u32)address >= 0x80000000U) &&
         ((u32)address < 0x80800001U)) {
         if (debuggerStackViewScroll == 0) {
-            func_16001338(0xFF, 0, 0);
+            debuggerSetColor(0xFF, 0, 0);
         } else if (((u32)address >= (u32)idleThreadStack) &&
                    ((u32)address < ((u32)idleThreadStack + 0x400))) {
-            func_16001338(0x80, 0x80, 0xFF);
+            debuggerSetColor(0x80, 0x80, 0xFF);
         } else if (((u32)address >= (u32)gameThreadStack) &&
                    ((u32)address < ((u32)gameThreadStack + 0x4000))) {
-            func_16001338(0xFF, 0x80, 0x80);
+            debuggerSetColor(0xFF, 0x80, 0x80);
         } else {
-            func_16001338(0xFF, 0xFF, 0xFF);
+            debuggerSetColor(0xFF, 0xFF, 0xFF);
         }
         position = 0x61;
         row = 0;
         do {
-            func_16001044(position, 0, (u32)address);
-            func_160012B0(position + 8, debuggerLabelColon);
+            debuggerDrawNumber(position, 0, (u32)address);
+            debuggerDrawText(position + 8, debuggerLabelColon);
             value = *address;
             tag = (value >> 24) & 0xFF;
             if (tag == 0x80) {
-                func_16001338(0x80, 0x80, 0xFF);
+                debuggerSetColor(0x80, 0x80, 0xFF);
             } else if (tag == 0x15) {
-                func_16001338(0xFF, 0, 0);
+                debuggerSetColor(0xFF, 0, 0);
             } else if (tag == 0x16) {
-                func_16001338(0x80, 0xFF, 0x80);
+                debuggerSetColor(0x80, 0xFF, 0x80);
             } else if (tag == 0x10) {
-                func_16001338(0xFF, 0, 0);
+                debuggerSetColor(0xFF, 0, 0);
             } else {
-                func_16001338(0xFF, 0xFF, 0xFF);
+                debuggerSetColor(0xFF, 0xFF, 0xFF);
             }
-            func_16001044(position + 0xC, 0, value);
+            debuggerDrawNumber(position + 0xC, 0, value);
             decimal_position = position + 0x16;
-            func_160012B0(decimal_position, debuggerBlankDecimalField);
-            func_16001338(0xFF, 0xFF, 0xFF);
-            func_16001044(decimal_position, 1, value);
+            debuggerDrawText(decimal_position, debuggerBlankDecimalField);
+            debuggerSetColor(0xFF, 0xFF, 0xFF);
+            debuggerDrawNumber(decimal_position, 1, value);
             if (((u32)address >= (u32)idleThreadStack) &&
                 ((u32)address < ((u32)idleThreadStack + 0x400))) {
-                func_16001338(0x80, 0x80, 0xFF);
+                debuggerSetColor(0x80, 0x80, 0xFF);
             } else if (((u32)address >= (u32)gameThreadStack) &&
                        ((u32)address < ((u32)gameThreadStack + 0x4000))) {
-                func_16001338(0xFF, 0x80, 0x80);
+                debuggerSetColor(0xFF, 0x80, 0x80);
             } else {
-                func_16001338(0xFF, 0xFF, 0xFF);
+                debuggerSetColor(0xFF, 0xFF, 0xFF);
             }
             row++;
             position += 0x20;
@@ -359,7 +354,7 @@ void func_1600078C(void) {
 }
 extern s8 D_160036F3;
 
-s32 func_16000A5C(void) {
+s32 debuggerStackInput(void) {
     s32 result = 0;
 
     if ((D_160036F3 >= 0x29) || (debuggerButtonsPressed & 8)) {
@@ -407,7 +402,7 @@ typedef struct {
 
 extern s32 activityCode;
 /* DebuggerCapture.tlb at +8 in the 0x18-byte activityCode region.
- * func_16000B14 loads four words through this subobject address. */
+ * debuggerHandleFault loads four words through this subobject address. */
 extern u32 D_8003C8E8[4];
 extern u8 D_150AD770[];
 /* COP0 EntryLo0, EntryLo1, EntryHi and PageMask captured by func_16003650. */
@@ -423,12 +418,12 @@ extern void (*debuggerScreenDrawHandlers[4])(void);
 extern s32 (*debuggerScreenInputHandlers[4])(void);
 extern DebuggerControllerPad debuggerControllerPads[4];
 void func_16003650(void);
-void func_16001678(void);
+void debuggerClearFramebuffer(void);
 void func_10024F10(void);
-s32 func_16001700(void);
-void func_16001830(DebuggerControllerPad *data);
+s32 debuggerPollControllers(void);
+void debuggerReadControllers(DebuggerControllerPad *data);
 
-s32 func_16000B14(struct OSThread_s *thread) {
+s32 debuggerHandleFault(struct OSThread_s *thread) {
     s32 pad;
     u32 *frame;
     u32 entryLo;
@@ -488,7 +483,7 @@ s32 func_16000B14(struct OSThread_s *thread) {
     }
     do {
         if ((first == 0) && (state & 2)) {
-            func_16001678();
+            debuggerClearFramebuffer();
         }
         draw = debuggerScreenDrawHandlers[debuggerScreen];
         if (draw != 0) {
@@ -498,8 +493,8 @@ s32 func_16000B14(struct OSThread_s *thread) {
         do {
             state = 0;
             debuggerButtonsPrevious = debuggerButtonsHeld;
-            func_16001700();
-            func_16001830(debuggerControllerPads);
+            debuggerPollControllers();
+            debuggerReadControllers(debuggerControllerPads);
             if (first != 0) {
                 debuggerButtonsPrevious = debuggerButtonsHeld;
             }
@@ -544,7 +539,7 @@ extern const u8 D_160047DC[];
 extern const u8 D_160047E0[];
 s32 func_16001B34(u8 *buffer, const u8 *format, ...);
 
-void func_16000F8C(s32 position, f32 value) {
+void debuggerDrawFloat(s32 position, f32 value) {
     f32 copy;
     u8 buffer[44];
     u32 exponent;
@@ -554,16 +549,16 @@ void func_16000F8C(s32 position, f32 value) {
         exponent = (u32)(*(s32 *)&copy & 0x7F800000) >> 23;
         if (((exponent == 0) || (exponent >= 0xFF)) &&
             ((exponent = *(s32 *)&copy * 2) != 0)) { // FAKE: the doubled bits are also assigned to exponent, which is not read again; picks $v0 for the test
-            func_160012B0(position, debuggerFloatNanText);
+            debuggerDrawText(position, debuggerFloatNanText);
             return;
         }
         func_16001B34(buffer, debuggerFloatFormat, D_160047DC, D_160047E0,
                       (f64)value);
-        func_160012B0(position, buffer);
+        debuggerDrawText(position, buffer);
     }
 }
-u8 *func_1600160C(s32 position);
-u8 *func_160014F0(u8 *destination, u8 character);
+u8 *debuggerPixelAddress(s32 position);
+u8 *debuggerDrawGlyph(u8 *destination, u8 character);
 
 typedef struct DebuggerDecimalPowers {
     s32 power[10];
@@ -574,7 +569,7 @@ extern const u8 debuggerBitsFloatFormat[];
 extern const u8 D_160047F0[];
 extern const u8 D_160047F4[];
 
-void func_16001044(s32 position, s32 mode, u32 value) {
+void debuggerDrawNumber(s32 position, s32 mode, u32 value) {
     s32 index;
     s32 started;
     s32 decimal_index;
@@ -590,7 +585,7 @@ void func_16001044(s32 position, s32 mode, u32 value) {
 
     powers = debuggerPowersOfTen;
     if ((position >= (debuggerFirstVisibleRow << 5)) && (position < 0x341)) {
-        destination = func_1600160C(position);
+        destination = debuggerPixelAddress(position);
         switch (mode) {
         case 0:
             destination += 0x70;
@@ -601,7 +596,7 @@ void func_16001044(s32 position, s32 mode, u32 value) {
                     character += 7;
                 }
                 character += '0';
-                func_160014F0(destination, character);
+                debuggerDrawGlyph(destination, character);
                 value = (s32)value >> 4;
                 index++;
                 destination -= 0x10;
@@ -609,7 +604,7 @@ void func_16001044(s32 position, s32 mode, u32 value) {
             break;
         case 1:
             if ((s32)value < 0) {
-                destination = func_160014F0(destination, '-');
+                destination = debuggerDrawGlyph(destination, '-');
                 value = -value;
             }
             started = 0;
@@ -618,7 +613,7 @@ void func_16001044(s32 position, s32 mode, u32 value) {
                 digit = (s32)value / power;
                 value = (s32)value % power;
                 if ((digit > 0) || started || (decimal_index == 0)) {
-                    destination = func_160014F0(destination, digit + '0');
+                    destination = debuggerDrawGlyph(destination, digit + '0');
                     started = 1;
                 }
             }
@@ -628,42 +623,40 @@ void func_16001044(s32 position, s32 mode, u32 value) {
             mantissa = value << 9;
             if (((exponent <= 0) || (exponent >= 0xFF)) &&
                 ((exponent != 0) || mantissa)) {
-                func_160012B0(position, debuggerBitsNanText);
+                debuggerDrawText(position, debuggerBitsNanText);
                 return;
             }
             *(s32 *)&copy = value;
             func_16001B34(buffer, debuggerBitsFloatFormat, D_160047F0, D_160047F4,
                           (f64)copy);
-            func_160012B0(position, buffer);
+            debuggerDrawText(position, buffer);
             break;
         }
     }
 }
-u8 *func_1600160C(s32 position);
-u8 *func_160014F0(u8 *destination, u8 character);
 
-void func_160012B0(s32 position, const u8 *text) {
+void debuggerDrawText(s32 position, const u8 *text) {
     u8 *destination;
     u8 character;
 
     if ((text != 0) && (position >= (debuggerFirstVisibleRow << 5)) &&
         (position < 0x341)) {
-        destination = func_1600160C(position);
+        destination = debuggerPixelAddress(position);
         while ((character = *text) != 0) {
-            destination = func_160014F0(destination, character);
+            destination = debuggerDrawGlyph(destination, character);
             text++;
         }
     }
 }
 extern u16 debuggerDrawColor;
 
-void func_16001338(u8 red, u8 green, u8 blue) {
+void debuggerSetColor(u8 red, u8 green, u8 blue) {
     debuggerDrawColor = ((red & 0xF8) << 8) | ((green & 0xF8) << 3) |
                 ((blue & 0xF8) >> 2) | 1;
 }
 extern s32 debuggerFramebufferWidth;
 
-void func_16001390(s16 left, s16 top, s16 right, s16 bottom) {
+void debuggerFillRect(s16 left, s16 top, s16 right, s16 bottom) {
     u16 *pixel;
     s32 count;
 
@@ -675,7 +668,7 @@ void func_16001390(s16 left, s16 top, s16 right, s16 bottom) {
     }
     right++;
     bottom++;
-    pixel = (u16 *)func_1600160C(0);
+    pixel = (u16 *)debuggerPixelAddress(0);
     pixel += left + top * debuggerFramebufferWidth;
     right -= left;
     bottom -= top;
@@ -689,7 +682,7 @@ void func_16001390(s16 left, s16 top, s16 right, s16 bottom) {
 }
 extern const u8 debuggerFontGlyphs[];
 
-u8 *func_160014F0(u8 *destination, u8 character) {
+u8 *debuggerDrawGlyph(u8 *destination, u8 character) {
     u16 *pixel;
     u16 color;
     u32 column;
@@ -719,7 +712,7 @@ u8 *func_160014F0(u8 *destination, u8 character) {
     return destination + 0x10;
 }
 
-u8 *func_1600160C(s32 position) {
+u8 *debuggerPixelAddress(s32 position) {
     s32 row = position & 0xFFE0;
     s32 offset = row;
 
@@ -732,7 +725,7 @@ u8 *func_1600160C(s32 position) {
     offset += 0x10;
     return framebuffers[debuggerFramebufferIndex] + offset;
 }
-void func_16001678(void) {
+void debuggerClearFramebuffer(void) {
     u32 *cursor = (u32 *)framebuffers[debuggerFramebufferIndex];
     s32 height;
     u32 *end;
@@ -757,11 +750,11 @@ s32 func_160016F4(s32 arg0) {
 extern u8 D_80042A10[];
 extern u8 D_80042A50;
 extern s32 D_80042A4C;
-void func_160018BC(void);
-s32 func_160019A8(s32 direction, void *buffer);
+void debuggerPackReadRequest(void);
+s32 debuggerSiStartDma(s32 direction, void *buffer);
 u32 func_10024770(void);
 
-s32 func_16001700(void) {
+s32 debuggerPollControllers(void) {
     s32 result;
     s32 dummy;
     s32 read_dummy;
@@ -771,8 +764,8 @@ s32 func_16001700(void) {
     u32 *end;
 
     if (D_80042A50 != 1) {
-        func_160018BC();
-        func_160019A8(1, D_80042A10);
+        debuggerPackReadRequest();
+        debuggerSiStartDma(1, D_80042A10);
         dummy = 0;
         deadline = func_10024770() + 0x30D40;
         while ((u32)func_10024770() < deadline) {
@@ -785,7 +778,7 @@ s32 func_16001700(void) {
         *cursor++ = 0xFF;
     } while (cursor < end);
     D_80042A4C = 0;
-    result = func_160019A8(0, D_80042A10);
+    result = debuggerSiStartDma(0, D_80042A10);
     D_80042A50 = 1;
     read_dummy = 0;
     read_deadline = func_10024770() + 0xC3500;
@@ -811,7 +804,7 @@ typedef struct {
 extern u8 D_80042A10[];
 extern u8 D_80042A51;
 
-void func_16001830(DebuggerControllerPad *data) {
+void debuggerReadControllers(DebuggerControllerPad *data) {
     u8 *ptr = D_80042A10;
     DebuggerControllerRead packet;
     s32 i;
@@ -829,7 +822,7 @@ void func_16001830(DebuggerControllerPad *data) {
 }
 extern u8 D_80042A50;
 
-void func_160018BC(void) {
+void debuggerPackReadRequest(void) {
     u8 *ptr = D_80042A10;
     DebuggerControllerRead packet;
     s32 i;
@@ -850,7 +843,7 @@ void func_160018BC(void) {
     }
     *ptr = 0xFE;
 }
-s32 func_16001984(void) {
+s32 debuggerSiBusy(void) {
     u32 status = *(volatile u32 *)0xA4800018;
 
     if (status & 3) {
@@ -859,7 +852,7 @@ s32 func_16001984(void) {
         return 0;
     }
 }
-s32 func_16001984(void);
+s32 debuggerSiBusy(void);
 void func_10022D10(void *address, s32 size);
 u32 func_100233C0(void *address);
 void func_10023D20(void *address, s32 size);
@@ -867,11 +860,11 @@ extern u32 D_A4800000;
 extern u32 D_A4800004;
 extern u32 D_A4800010;
 
-s32 func_160019A8(s32 direction, void *buffer) {
+s32 debuggerSiStartDma(s32 direction, void *buffer) {
     if ((u32)buffer & 3) {
         return -1;
     }
-    if (func_16001984()) {
+    if (debuggerSiBusy()) {
         return -1;
     }
     if (direction == 1) {
@@ -892,7 +885,7 @@ s32 func_160019A8(s32 direction, void *buffer) {
 void func_16001A64(void) {
 }
 
-s32 func_16001A6C(f32 value) {
+s32 debuggerFloatUnprintable(f32 value) {
     s32 bits = *(s32 *)&value;
     s32 exponent;
 
@@ -1021,8 +1014,8 @@ u32 D_16003A2C[32] = {0};
 u32 debuggerReserved3AAC[17] = {0};
 s32 debuggerPcPageMapped = 1;
 u8 debuggerScreen = 0;
-void (*debuggerScreenDrawHandlers[4])(void) = {func_16000000, func_16000058, func_16000314, func_1600078C};
-s32 (*debuggerScreenInputHandlers[4])(void) = {func_16000028, func_16000224, func_16000384, func_16000A5C};
+void (*debuggerScreenDrawHandlers[4])(void) = {debuggerDrawSplash, debuggerDrawMenu, debuggerDrawRegisters, debuggerDrawStack};
+s32 (*debuggerScreenInputHandlers[4])(void) = {debuggerSplashInput, debuggerMenuInput, debuggerRegistersInput, debuggerStackInput};
 u32 debuggerReserved3B18 = 0x80500000;
 s8 debuggerMenuSelection = 0;
 const u8 * debuggerMenuEntryLabels[2] = {debuggerLabelRegisters, debuggerLabelStack};

@@ -64,7 +64,7 @@ void func_150BED4C(void *arg0, s32 arg1, s32 arg2) {
                       (u32)(*(f32 *)((u8 *)arg0 + 0x40) * D_800A00D4) & 0xFF,
                       position, (u8)arg1);
         if (arg2 >= 0x4C) {
-            func_15142180(2, position, work[6], 3.232f, D_800A00D8);
+            impactBurstEmit(2, position, work[6], 3.232f, D_800A00D8);
         }
     }
 }

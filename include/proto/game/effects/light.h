@@ -12,41 +12,41 @@ s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32
 #ifndef PROTO_SKIP_lightNodeCreate
 void *lightNodeCreate(GameLightDescriptor *, s32, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151603FC
-void func_151603FC(void *);
+#ifndef PROTO_SKIP_lightEffectUpdate
+void lightEffectUpdate(void *);
 #endif
 #ifndef PROTO_SKIP_func_151604A0
 void func_151604A0(void *, u8 *, u8);
 #endif
-#ifndef PROTO_SKIP_func_15160600
-s32 func_15160600(void *);
+#ifndef PROTO_SKIP_lightUpdateFullIntensity
+s32 lightUpdateFullIntensity(void *);
 #endif
-#ifndef PROTO_SKIP_func_1516065C
-s32 func_1516065C(s32);
+#ifndef PROTO_SKIP_lightUpdatePulse
+s32 lightUpdatePulse(s32);
 #endif
-#ifndef PROTO_SKIP_func_15160684
-s32 func_15160684(s32);
+#ifndef PROTO_SKIP_lightUpdateFlicker
+s32 lightUpdateFlicker(s32);
 #endif
-#ifndef PROTO_SKIP_func_151606A8
-s32 func_151606A8(void *);
+#ifndef PROTO_SKIP_lightUpdateFollowPlacedObject
+s32 lightUpdateFollowPlacedObject(void *);
 #endif
-#ifndef PROTO_SKIP_func_151607A4
-s32 func_151607A4(void *);
+#ifndef PROTO_SKIP_lightUpdateDropoutFlicker
+s32 lightUpdateDropoutFlicker(void *);
 #endif
-#ifndef PROTO_SKIP_func_15160954
-void func_15160954(f32 *, f32 *, f32 *, f32 *, void *);
+#ifndef PROTO_SKIP_lightDropoutBegin
+void lightDropoutBegin(f32 *, f32 *, f32 *, f32 *, void *);
 #endif
-#ifndef PROTO_SKIP_func_15160A58
-struct225 *func_15160A58(struct127 *, u8, void *, u8, s16, s32, s32, s32, s32, s32, s32, s8, s32, u8, u8, s32);
+#ifndef PROTO_SKIP_lightEffectCreateFollowActorJoint
+struct225 *lightEffectCreateFollowActorJoint(struct127 *, u8, void *, u8, s16, s32, s32, s32, s32, s32, s32, s8, s32, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15160B74
-u8 func_15160B74(void *);
+#ifndef PROTO_SKIP_lightUpdateFollowActorJoint
+u8 lightUpdateFollowActorJoint(void *);
 #endif
-#ifndef PROTO_SKIP_func_15160CDC
-s32 func_15160CDC(void *, u8, void *, void *, f32, u8, s16, s32, s32, s32, s32, u8, u8, u8, u8, s32);
+#ifndef PROTO_SKIP_lightEffectCreateActorRay
+s32 lightEffectCreateActorRay(void *, u8, void *, void *, f32, u8, s16, s32, s32, s32, s32, u8, u8, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15160E30
-s32 func_15160E30(void *);
+#ifndef PROTO_SKIP_lightUpdateActorRay
+s32 lightUpdateActorRay(void *);
 #endif
 #ifndef PROTO_SKIP_func_15161238
 s32 func_15161238(struct LightEntry *, struct LightEntry *);
@@ -57,8 +57,8 @@ void *func_1516127C(s32, u8, s32);
 #ifndef PROTO_SKIP_func_15161334
 void *func_15161334(s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15161408
-void *func_15161408(s32, u8, s32);
+#ifndef PROTO_SKIP_lightNodeCreateFollowPlacedObject
+void *lightNodeCreateFollowPlacedObject(s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15161494
 void *func_15161494(s32, u8, s32);
@@ -66,176 +66,176 @@ void *func_15161494(s32, u8, s32);
 #ifndef PROTO_SKIP_func_15161540
 void *func_15161540(s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151615F8
-void *func_151615F8(s32, u8, u8, u8, u8, s32);
+#ifndef PROTO_SKIP_lightNodeCreateDropoutFlickerPreset
+void *lightNodeCreateDropoutFlickerPreset(s32, u8, u8, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151616D0
-void func_151616D0(u8, u8, s32);
+#ifndef PROTO_SKIP_lightBroadcastMessage
+void lightBroadcastMessage(u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15161714
-void func_15161714(void *);
+#ifndef PROTO_SKIP_lightFollowActorJointDestroy
+void lightFollowActorJointDestroy(void *);
 #endif
-#ifndef PROTO_SKIP_func_15161740
-void func_15161740(void *);
+#ifndef PROTO_SKIP_lightFollowActorJointDestroyFree
+void lightFollowActorJointDestroyFree(void *);
 #endif
-#ifndef PROTO_SKIP_func_1516176C
-void func_1516176C(void *);
+#ifndef PROTO_SKIP_lightActorRayDestroy
+void lightActorRayDestroy(void *);
 #endif
-#ifndef PROTO_SKIP_func_15161798
-void func_15161798(void *);
+#ifndef PROTO_SKIP_lightActorRayDestroyFree
+void lightActorRayDestroyFree(void *);
 #endif
-#ifndef PROTO_SKIP_func_151617C4
-void func_151617C4(void *);
+#ifndef PROTO_SKIP_lightTypeDestroyDefault
+void lightTypeDestroyDefault(void *);
 #endif
-#ifndef PROTO_SKIP_func_151617E4
-void func_151617E4(void *);
+#ifndef PROTO_SKIP_lightTypeDestroyFreeDefault
+void lightTypeDestroyFreeDefault(void *);
 #endif
-#ifndef PROTO_SKIP_func_15161804
-void func_15161804(void *);
+#ifndef PROTO_SKIP_lightEffectDestroy
+void lightEffectDestroy(void *);
 #endif
-#ifndef PROTO_SKIP_func_15161860
-void func_15161860(void *);
+#ifndef PROTO_SKIP_lightEffectDestroyFree
+void lightEffectDestroyFree(void *);
 #endif
-#ifndef PROTO_SKIP_func_151618BC
-void func_151618BC(u16, s16, u8, s32, void *, s16, s16);
+#ifndef PROTO_SKIP_lightPlayRandomSound
+void lightPlayRandomSound(u16, s16, u8, s32, void *, s16, s16);
 #endif
-#ifndef PROTO_SKIP_func_151619A0
-s32 func_151619A0(s32, s16, u8, s32);
+#ifndef PROTO_SKIP_lightEffectCreateCutsceneTrack
+s32 lightEffectCreateCutsceneTrack(s32, s16, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15161A68
-s32 func_15161A68(void *);
+#ifndef PROTO_SKIP_lightUpdateCutsceneTrack
+s32 lightUpdateCutsceneTrack(void *);
 #endif
 #ifndef PROTO_SKIP_func_15161E24
 s32 func_15161E24(struct LightEffectActor *, u8, u8, s16, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15161F2C
-void func_15161F2C(s32);
+#ifndef PROTO_SKIP_lightUpdateFollowActor
+void lightUpdateFollowActor(s32);
 #endif
-#ifndef PROTO_SKIP_func_15161F4C
-void func_15161F4C(void *, void *, u8);
+#ifndef PROTO_SKIP_lightFollowActorHandleMessage
+void lightFollowActorHandleMessage(void *, void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_15162034
 void *func_15162034(s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15162110
-void func_15162110(s32);
+#ifndef PROTO_SKIP_lightDefaultColorWaveStart
+void lightDefaultColorWaveStart(s32);
 #endif
-#ifndef PROTO_SKIP_func_151621B8
-void func_151621B8(void *);
+#ifndef PROTO_SKIP_lightDefaultColorWaveUpdate
+void lightDefaultColorWaveUpdate(void *);
 #endif
-#ifndef PROTO_SKIP_func_151623F4
-void *func_151623F4(s32, u8, u8, u8, s8, s16, u8, s32);
+#ifndef PROTO_SKIP_lightNodeCreateColorWavePreset
+void *lightNodeCreateColorWavePreset(s32, u8, u8, u8, s8, s16, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15162510
-s32 func_15162510(struct Light237 *);
+#ifndef PROTO_SKIP_lightUpdateColorWave
+s32 lightUpdateColorWave(struct Light237 *);
 #endif
-#ifndef PROTO_SKIP_func_15162740
-void *func_15162740(s32, u8, u8, u8, s16, s8, u8, s32);
+#ifndef PROTO_SKIP_lightNodeCreateFlickerPreset
+void *lightNodeCreateFlickerPreset(s32, u8, u8, u8, s16, s8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1516284C
 s32 func_1516284C(GameLightDescriptor *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_1516295C
-void *func_1516295C(s32, u8, u8, u8, s16, s8, s8, s8, s8, s8, s32, u8, s32);
+#ifndef PROTO_SKIP_lightNodeCreateRampCycle
+void *lightNodeCreateRampCycle(s32, u8, u8, u8, s16, s8, s8, s8, s8, s8, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15162B28
-s32 func_15162B28(u8 *);
+#ifndef PROTO_SKIP_lightUpdateRampCycle
+s32 lightUpdateRampCycle(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_15162EF8
-void func_15162EF8(void *);
+#ifndef PROTO_SKIP_lightRampCycleOnRise
+void lightRampCycleOnRise(void *);
 #endif
-#ifndef PROTO_SKIP_func_15162F50
-void func_15162F50(void *);
+#ifndef PROTO_SKIP_lightRampCycleOnFall
+void lightRampCycleOnFall(void *);
 #endif
-#ifndef PROTO_SKIP_func_15162FAC
-void *func_15162FAC(s32, u8, u8, u8, s16, s8, u8, s32);
+#ifndef PROTO_SKIP_lightNodeCreateFlashBurstsPreset
+void *lightNodeCreateFlashBurstsPreset(s32, u8, u8, u8, s16, s8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151630F4
-s32 func_151630F4(void *);
+#ifndef PROTO_SKIP_lightUpdateFlashBursts
+s32 lightUpdateFlashBursts(void *);
 #endif
-#ifndef PROTO_SKIP_func_15163414
-s32 func_15163414(GameLightDescriptor *, f32 *, f32 *, f32 *, s8, u8, u8, u8, u8, u8, u8, u8, s32, u8, s32);
+#ifndef PROTO_SKIP_lightEffectCreateFollowPosition
+s32 lightEffectCreateFollowPosition(GameLightDescriptor *, f32 *, f32 *, f32 *, s8, u8, u8, u8, u8, u8, u8, u8, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15163504
-s32 func_15163504(void *);
+#ifndef PROTO_SKIP_lightUpdateFollowPosition
+s32 lightUpdateFollowPosition(void *);
 #endif
-#ifndef PROTO_SKIP_func_151635A8
-void func_151635A8(void *, void *, u8);
+#ifndef PROTO_SKIP_lightFollowPositionHandleMessage
+void lightFollowPositionHandleMessage(void *, void *, u8);
 #endif
-#ifndef PROTO_SKIP_func_15163604
-void *func_15163604(s32, u8, u8, s16, u8, s32, u8, s32);
+#ifndef PROTO_SKIP_lightNodeCreatePulsePreset
+void *lightNodeCreatePulsePreset(s32, u8, u8, s16, u8, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15163704
-s32 func_15163704(void *);
+#ifndef PROTO_SKIP_lightUpdatePulseOnce
+s32 lightUpdatePulseOnce(void *);
 #endif
-#ifndef PROTO_SKIP_func_1516381C
-void func_1516381C(s32, u8, u8, s32);
+#ifndef PROTO_SKIP_lightNodeCreateTypeOnly
+void lightNodeCreateTypeOnly(s32, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_1516387C
-void *func_1516387C(s32, u8, s8, s16, u8, s32, u8, s32);
+#ifndef PROTO_SKIP_lightNodeCreateFromFields
+void *lightNodeCreateFromFields(s32, u8, s8, s16, u8, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151638E0
-s32 func_151638E0(struct225 *);
+#ifndef PROTO_SKIP_lightUpdateWaveIntensity
+s32 lightUpdateWaveIntensity(struct225 *);
 #endif
-#ifndef PROTO_SKIP_func_151639D0
-void func_151639D0(void *, s32, u8);
+#ifndef PROTO_SKIP_lightHandleSwitchMessage
+void lightHandleSwitchMessage(void *, s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_15163A18
-void func_15163A18(void *, s32, u8);
+#ifndef PROTO_SKIP_lightHandleSwitchMessageInverted
+void lightHandleSwitchMessageInverted(void *, s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_15163A60
-s32 func_15163A60(u8, u8, s32);
+#ifndef PROTO_SKIP_lightEffectCreatePlacedObjectPulse
+s32 lightEffectCreatePlacedObjectPulse(u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15163B98
-s32 func_15163B98(s32);
+#ifndef PROTO_SKIP_lightUpdatePlacedObjectPulse
+s32 lightUpdatePlacedObjectPulse(s32);
 #endif
-#ifndef PROTO_SKIP_func_15163BE8
-s32 func_15163BE8(void *, u8, s32);
+#ifndef PROTO_SKIP_lightEffectCreateActorPulse
+s32 lightEffectCreateActorPulse(void *, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15163CD0
-s32 func_15163CD0(s32);
+#ifndef PROTO_SKIP_lightFollowIntensityPulse
+s32 lightFollowIntensityPulse(s32);
 #endif
-#ifndef PROTO_SKIP_func_15163CF8
-void func_15163CF8(s32, s32);
+#ifndef PROTO_SKIP_lightPulseStep
+void lightPulseStep(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15163DEC
-void func_15163DEC(s32, s32);
+#ifndef PROTO_SKIP_lightFlickerStep
+void lightFlickerStep(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15163F50
-s32 func_15163F50(void *, void *);
+#ifndef PROTO_SKIP_lightFollowActorPosition
+s32 lightFollowActorPosition(void *, void *);
 #endif
-#ifndef PROTO_SKIP_func_15163FEC
-void func_15163FEC(void *, void *, u8);
+#ifndef PROTO_SKIP_lightFollowActorJointHandleMessage
+void lightFollowActorJointHandleMessage(void *, void *, u8);
 #endif
-#ifndef PROTO_SKIP_func_151640C0
-void func_151640C0(void *, void *, u8);
+#ifndef PROTO_SKIP_lightHandleOwnerDetached
+void lightHandleOwnerDetached(void *, void *, u8);
 #endif
-#ifndef PROTO_SKIP_func_15164134
-void func_15164134(void *, void *, u8);
+#ifndef PROTO_SKIP_lightActorRayHandleMessage
+void lightActorRayHandleMessage(void *, void *, u8);
 #endif
-#ifndef PROTO_SKIP_func_15164208
-void *func_15164208(s32, u8, u8, s32);
+#ifndef PROTO_SKIP_lightNodeCreateFlash
+void *lightNodeCreateFlash(s32, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_1516429C
-s32 func_1516429C(void *);
+#ifndef PROTO_SKIP_lightUpdateFlashDecay
+s32 lightUpdateFlashDecay(void *);
 #endif
-#ifndef PROTO_SKIP_func_1516434C
-void func_1516434C(void *, void *, u8);
+#ifndef PROTO_SKIP_lightHandleFlashMessage
+void lightHandleFlashMessage(void *, void *, u8);
 #endif
-#ifndef PROTO_SKIP_func_151643A8
-void func_151643A8(void *, u8, u8);
+#ifndef PROTO_SKIP_lightActorRayHandleToggle
+void lightActorRayHandleToggle(void *, u8, u8);
 #endif
-#ifndef PROTO_SKIP_func_151643F8
-s32 func_151643F8(s32);
+#ifndef PROTO_SKIP_lightUpdateFollowMatrix
+s32 lightUpdateFollowMatrix(s32);
 #endif
-#ifndef PROTO_SKIP_func_1516441C
-void func_1516441C(void *, void *);
+#ifndef PROTO_SKIP_lightFollowMatrixOffset
+void lightFollowMatrixOffset(void *, void *);
 #endif
-#ifndef PROTO_SKIP_func_151644A8
-s32 func_151644A8(void *);
+#ifndef PROTO_SKIP_lightUpdateTiltedOffset
+s32 lightUpdateTiltedOffset(void *);
 #endif
-#ifndef PROTO_SKIP_func_151644F4
-void func_151644F4(void *, void *, s32, f32, f32);
+#ifndef PROTO_SKIP_lightPositionTiltedOffset
+void lightPositionTiltedOffset(void *, void *, s32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_151645C4
 void func_151645C4(u8);

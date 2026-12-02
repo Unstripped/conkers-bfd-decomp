@@ -154,8 +154,8 @@ f32 randomUnitFloat(void);
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
 s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
-f32 func_15144AA8(s32);
-s32 func_15144B34(s32);
+f32 cameraViewYawDegrees(s32);
+s32 cameraGetPosition(s32);
 void *func_10022EC0(void *, const void *, u32);
 extern f32 D_800AB020;
 extern f32 D_800AB024;
@@ -176,8 +176,8 @@ void func_151CF898(void *actor, f32 arg1, f32 arg2) {
 
     entity = *(void **)((u8 *)actor + 0x318);
     if (entity != 0 && randomUnitFloat() < D_800AB020) {
-        camera = (f32 *)func_15144B34(*(u8 *)((u8 *)entity + 0x23D));
-        yaw = func_15144AA8(*(u8 *)((u8 *)entity + 0x23D));
+        camera = (f32 *)cameraGetPosition(*(u8 *)((u8 *)entity + 0x23D));
+        yaw = cameraViewYawDegrees(*(u8 *)((u8 *)entity + 0x23D));
         angle = ((randomUnitFloat() * 80.0f) + (yaw - 40.0f)) * D_800AB024;
         distance = randomUnitFloat() * 2000.0f;
         position.x = camera[0] - (func_15047D60(angle) * distance);
@@ -377,7 +377,7 @@ void func_151D1138(void *effect) {
     packet->delta.x = packet->currentPosition.x - packet->previousPosition.x;
     packet->delta.y = packet->currentPosition.y - packet->previousPosition.y;
     packet->delta.z = packet->currentPosition.z - packet->previousPosition.z;
-    packet->speed = func_15143E64(&packet->delta);
+    packet->speed = vec3Length(&packet->delta);
     mode = func_1510F8CC(*(s32 *)((u8 *)actor + 0x184));
     if (packet->speed > 300.0f || packet->speed <= 0.0f ||
         *(f32 *)((u8 *)actor + 0x28) != 0.0f || *((u8 *)actor + 0xAD) != 0 ||

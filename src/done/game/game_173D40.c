@@ -149,7 +149,7 @@ void func_15146BF8(s32 actor, s32 boneChoice, s32 strength, s32 variant) {
                           (u32)(*(f32 *)(actor + 0x40) * D_800A5724),
                           position, boneChoice);
             if (strength >= 0x73) {
-                func_15142180(2, position, hit.object, 1.0f, 1.0f);
+                impactBurstEmit(2, position, hit.object, 1.0f, 1.0f);
             }
         }
     }
@@ -170,7 +170,7 @@ void func_15146D60(void *actor, s32 boneChoice, s32 strength) {
 }
 f32 randomUnitFloat(void);
 u8 func_151D8E20(void);
-void func_151D9B8C(u8, f32, u8, s32, f32 *, s16, u8, u8, u8, u8, s32);
+void particleSplatSpawn(u8, f32, u8, s32, f32 *, s16, u8, u8, u8, u8, s32);
 
 void func_15146E84(void *actor, s32 boneChoice, s32 strength) {
     f32 position[3];
@@ -186,13 +186,13 @@ void func_15146E84(void *actor, s32 boneChoice, s32 strength) {
     }
     kind = func_151D8E20();
     if (strength >= 0x47) {
-        func_15142180(kind, position, hit.object, 1.0f, 1.0f);
+        impactBurstEmit(kind, position, hit.object, 1.0f, 1.0f);
     }
     ground[0] = position[0];
     ground[1] = hit.height;
     ground[2] = position[2];
     if (randomU32() & 1) {
-        func_151D9B8C(kind,
+        particleSplatSpawn(kind,
                        randomUnitFloat() * 10.0f + 10.0f,
                        randomU32() % 101U + 0x64,
                        (s32)hit.points, ground,
@@ -309,7 +309,7 @@ void func_15147318(void *actor, s32 boneChoice, s32 strength) {
     }
     if (func_15146890(position, actor, &hit, boneChoice) != 0) {
         if (strength >= 0x73) {
-            func_15142180(0, position, hit.object, 1.0f, 1.0f);
+            impactBurstEmit(0, position, hit.object, 1.0f, 1.0f);
         }
         func_15141F78(D_8008FD04(), &hit,
                       (f32)strength * 0.0076923077f,
@@ -332,7 +332,7 @@ void func_15147478(void *actor, s32 boneChoice, s32 strength) {
                       (u32)(*(f32 *)((u8 *)actor + 0x40) * 0.7111111f),
                       position, boneChoice);
         if (strength >= 0x73) {
-            func_15142180(6, position, hit.object, 1.0f, 1.0f);
+            impactBurstEmit(6, position, hit.object, 1.0f, 1.0f);
         }
     }
 }
@@ -351,7 +351,7 @@ void func_151475D8(void *actor, s32 boneChoice, s32 strength) {
                       (u32)(*(f32 *)((u8 *)actor + 0x40) * 0.7111111f),
                       position, boneChoice);
         if (strength >= 0x73) {
-            func_15142180(0xB, position, hit.object, 1.0f, 1.0f);
+            impactBurstEmit(0xB, position, hit.object, 1.0f, 1.0f);
         }
     }
 }

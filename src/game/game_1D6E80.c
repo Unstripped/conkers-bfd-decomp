@@ -1099,10 +1099,10 @@ void func_151AB7D8(void *effect) {
     *(s32 *)((u8 *)data + 0x1C) = 0;
     func_1513470C(effect);
 }
-void func_15141DA4();
+void actorRequestTimedEffectHandler();
 
 void func_151AB828(void *effect) {
-    func_15141DA4(*(s32 *)((u8 *)effect + 0x18), 0, 4, effect);
+    actorRequestTimedEffectHandler(*(s32 *)((u8 *)effect + 0x18), 0, 4, effect);
 }
 typedef struct Game1D6E80Event {
     void *object;

@@ -170,7 +170,7 @@ void func_15191400(u8 *arg0) {
 s32 func_1514672C(f32 *);
 s32 collisionFindGround(f32 *, u16, f32, void *);
 void func_151DBCBC(u8, f32, s16, s32, f32 *, u8, s32);
-void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
+void particleSplatSpawn(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 extern f32 frameDelta, D_800A801C, D_800A8020;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15191520 CURRENT (5362) */
@@ -223,7 +223,7 @@ s32 func_15191520(u8 *arg0) {
             func_151DBCBC(((u8 *)motion)[0x5C], *(f32 *)(arg0 + 0x2C) * *(f32 *)(arg0 + 0x30) * 0.25f,
                          arg0[0x5C], (s32)((u8 *)motion + 0x3C), position, arg0[0xC], arg0[1]);
         } else if (randomU32() & 1) {
-            func_151D9B8C(((u8 *)motion)[0x5C], *(f32 *)(arg0 + 0x2C) * *(f32 *)(arg0 + 0x30) * D_800A801C,
+            particleSplatSpawn(((u8 *)motion)[0x5C], *(f32 *)(arg0 + 0x2C) * *(f32 *)(arg0 + 0x30) * D_800A801C,
                          arg0[0x5C], (s32)((u8 *)motion + 0x3C), position, randomU32() % 41U + 0x50,
                          1, 1, 0, arg0[0xC], arg0[1]);
         } else {

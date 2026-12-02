@@ -31,7 +31,7 @@ void *func_10003C6C(s32, s32, s32, s32, s32);
 void *func_10022EC0(void *, const void *, u32);
 f32 randomUnitFloat(void);
 void sinCosScaled(f32, f32, f32 *, f32 *);
-void func_15145DB4(void *, Vec3f *, Vec3f *, s32);
+void pointsTransformByRotationPosition(void *, Vec3f *, Vec3f *, s32);
 extern f32 D_800A7450, D_800A7454, D_800A7458, D_800A745C;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1518CD20 CURRENT (4353) */
@@ -73,7 +73,7 @@ void func_1518CD20(void *arg0, u8 arg1, s32 arg2) {
             points[count].x = 111.0f;
             points[count].y = -90.0f;
             points[count].z = 0.0f;
-            func_15145DB4(arg0, points, transformed, count + 1);
+            pointsTransformByRotationPosition(arg0, points, transformed, count + 1);
             spawn.color2[2] = 0x62;
             spawn.byte1D = 0x6C;
             spawn.type = 0x5103;

@@ -50,7 +50,7 @@ void *func_150C5370(void *initialState, s32 ownerBlockSize) {
         delta[0] = object->pos[0] - object->anchor[0];
         delta[1] = object->pos[1] - object->anchor[1];
         delta[2] = object->pos[2] - object->anchor[2];
-        object->distance = func_15143E64(delta);
+        object->distance = vec3Length(delta);
     }
     object->flags = 1;
     object->field14 = 0;
@@ -128,7 +128,7 @@ void func_150C5568(GameF2820Node *node) {
             offset.y = node->pos[1] - node->anchor[1];
             offset.z = node->pos[2] - node->anchor[2];
             if (offset.x != oldOffsetX || offset.y != oldOffsetY || offset.z != oldOffsetZ) {
-                node->distance = func_15143E64(&offset);
+                node->distance = vec3Length(&offset);
             }
         }
         if (removed) {

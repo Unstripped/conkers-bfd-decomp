@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_reconciled_pointer_singleton_15bae0.md
  */
 
-s32 func_1514401C(u8, void *, void *, u8);
+s32 effectAnimationAdvance(u8, void *, void *, u8);
 extern s32 (*D_8008B078[])(u8 *);
 extern s32 (*D_8008B07C[])(u8 *);
 extern s32 frameTicks;
@@ -32,7 +32,7 @@ void func_1515BAE0(u8 *arg0) {
             }
         }
         if (*(s32 *)(arg0 + 0x1C) != 0) {
-            var_v1 = func_1514401C(arg0[0x10], arg0 + 0x1C,
+            var_v1 = effectAnimationAdvance(arg0[0x10], arg0 + 0x1C,
                                    arg0 + 0x18, arg0[0x12]);
         }
     }

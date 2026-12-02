@@ -141,8 +141,8 @@ void func_151A7A90(Game1D4E00Curve *arg0) {
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-s32 func_15144B34(s32);
-void func_15145548(void *, void *, void *, void *, f32 *);
+s32 cameraGetPosition(s32);
+void segmentClosestPoint(void *, void *, void *, void *, f32 *);
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
 Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
@@ -202,7 +202,7 @@ Gfx *func_151A7D6C(Gfx *gdl, Game1D4E00Bolt *arg1, s16 arg2) {
     if (arg1->flags & 2) {
         doubleBufferAcquire(arg1->buffers, arg2, arg1->size, (void **)&vtx, NULL);
         if (vtx != NULL) {
-            camera = (f32 *)func_15144B34(arg2);
+            camera = (f32 *)cameraGetPosition(arg2);
             changed = 1;
             last = arg1->count - 1;
             j = 0;
@@ -215,7 +215,7 @@ Gfx *func_151A7D6C(Gfx *gdl, Game1D4E00Bolt *arg1, s16 arg2) {
             dir.x = arg1->points[0].pos.x - arg1->points[last].pos.x;
             dir.y = arg1->points[0].pos.y - arg1->points[last].pos.y;
             dir.z = arg1->points[0].pos.z - arg1->points[last].pos.z;
-            func_15145548(&arg1->points[last].pos, &dir, camera, &closest, &parameter);
+            segmentClosestPoint(&arg1->points[last].pos, &dir, camera, &closest, &parameter);
             dx = camera[0] - closest.x;
             dy = camera[1] - closest.y;
             dz = camera[2] - closest.z;
@@ -525,7 +525,7 @@ s32 func_151A87F8(Game1D4E00Beam *arg0) {
         delta.x = arg0->endpoint.x - arg0->position.x;
         delta.y = arg0->endpoint.y - arg0->position.y;
         delta.z = arg0->endpoint.z - arg0->position.z;
-        arg0->length = func_15143E64(&delta);
+        arg0->length = vec3Length(&delta);
         if (arg0->length != 0.0f) {
             Vec3f scratch;
 

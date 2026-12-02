@@ -104,7 +104,7 @@ typedef struct R4C14D110Actor {
 
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-void func_151C9BA0(u8 *, s32);
+void sightCreateForCameraMode(u8 *, s32);
 void func_151216F8(void *);
 void wrapDegreesInPlace(f32 *);
 extern u8 dialogueMessageId;
@@ -140,7 +140,7 @@ void func_1511FC60(R4C14D110Actor *a) {
     if (kind == 9 || kind == 0x38 || kind == 0x39 || kind == 0x37 || kind == 0x3B || kind == 0x15 || kind == 0x26 || kind == 0x3A) {
         s->f38 = 0.0f;
         s->f3C = 0.0f;
-        func_151C9BA0((u8 *)a, kind);
+        sightCreateForCameraMode((u8 *)a, kind);
         a->f84C = 1;
     } else if (kind == 2 || kind == 0x13) {
         s->f38 = 0.0f;
@@ -335,7 +335,7 @@ void func_151216F8(void *arg0) {
     *(f32 *)((u8 *)arg0 + 0x99C) = 0.0f;
 }
 void func_1506160C(u8 *, u8, u8, u8, u8);
-void func_151C9ED4(void *);
+void sightDestroyForCamera(void *);
 
 typedef struct {
     u8 pad0[0x2C];
@@ -372,7 +372,7 @@ void func_151218C4(void *arg0) {
     func_1506160C(*(u8 **)((u8 *)arg0 + 0x3D0), 2, 0xFF, 0x20,
                   *(u8 *)((u8 *)arg0 + 0x23D));
     if (*(u8 *)((u8 *)arg0 + 0x84C) != 0) {
-        func_151C9ED4(arg0);
+        sightDestroyForCamera(arg0);
         *(u8 *)((u8 *)arg0 + 0x84C) = 0;
     }
 }

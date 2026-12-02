@@ -3,44 +3,44 @@
 #define PROTO_MAIN_INIT_8F90_H
 #include "types.h"
 struct AudioTaskRecord;
-#ifndef PROTO_SKIP_func_800093CC
-void func_800093CC(void);
+#ifndef PROTO_SKIP_audioDriverStop
+void audioDriverStop(void);
 #endif
-#ifndef PROTO_SKIP_func_80009400
-void func_80009400(s32);
+#ifndef PROTO_SKIP_audioThreadMain
+void audioThreadMain(s32);
 #endif
-#ifndef PROTO_SKIP_func_800095A0
-s32 func_800095A0(struct AudioTaskRecord *, struct AudioTaskRecord *);
+#ifndef PROTO_SKIP_audioTaskBuild
+s32 audioTaskBuild(struct AudioTaskRecord *, struct AudioTaskRecord *);
 #endif
-#ifndef PROTO_SKIP_func_800097CC
-s32 func_800097CC(s32, s32, void *);
+#ifndef PROTO_SKIP_audioDmaRequest
+s32 audioDmaRequest(s32, s32, void *);
 #endif
-#ifndef PROTO_SKIP_func_80009980
-s32 (*)(s32, s32, void *) func_80009980(void *);
+#ifndef PROTO_SKIP_audioDmaCallbackInit
+s32 (*)(s32, s32, void *) audioDmaCallbackInit(void *);
 #endif
-#ifndef PROTO_SKIP_func_800099BC
-void func_800099BC(void);
+#ifndef PROTO_SKIP_audioDmaFrameUpdate
+void audioDmaFrameUpdate(void);
 #endif
-#ifndef PROTO_SKIP_func_80009B2C
-void func_80009B2C(void *);
+#ifndef PROTO_SKIP_audioBufferRelease
+void audioBufferRelease(void *);
 #endif
-#ifndef PROTO_SKIP_func_80009B4C
-void func_80009B4C(void *);
+#ifndef PROTO_SKIP_audioBufferReleaseNow
+void audioBufferReleaseNow(void *);
 #endif
-#ifndef PROTO_SKIP_func_80009B90
-void func_80009B90(void *);
+#ifndef PROTO_SKIP_audioBufferRetain
+void audioBufferRetain(void *);
 #endif
-#ifndef PROTO_SKIP_func_80009BE4
-void func_80009BE4(void *);
+#ifndef PROTO_SKIP_audioBufferEvict
+void audioBufferEvict(void *);
 #endif
-#ifndef PROTO_SKIP_func_80009CBC
-void *func_80009CBC(void *, s32);
+#ifndef PROTO_SKIP_audioBufferFetch
+void *audioBufferFetch(void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_80009FFC
-void *(*)(void *, s32) func_80009FFC(void);
+#ifndef PROTO_SKIP_audioBufferFetchInit
+void *(*)(void *, s32) audioBufferFetchInit(void);
 #endif
-#ifndef PROTO_SKIP_func_8000A03C
-void func_8000A03C(void);
+#ifndef PROTO_SKIP_audioBufferUpdate
+void audioBufferUpdate(void);
 #endif
 #ifndef PROTO_SKIP_func_8000A348
 void func_8000A348(void);

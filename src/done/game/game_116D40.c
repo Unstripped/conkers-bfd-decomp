@@ -161,7 +161,7 @@ typedef struct Game116D40EmitterState {
     f32 accumulator;
 } Game116D40EmitterState;
 
-void func_1514470C(s32, void *);
+void scenePointVolumeRandomPoint(s32, void *);
 void func_150E9890(void *, void *, f32, u8, s32);
 extern f32 frameDelta;
 
@@ -178,7 +178,7 @@ void func_150E9E34(u8 *arg0) {
     if (state->accumulator > 1.0f) {
         do {
             value = randomUnitFloat() * state->spread + state->offset;
-            func_1514470C(state->target, &sp80);
+            scenePointVolumeRandomPoint(state->target, &sp80);
             first = randomU32();
             second = randomU32();
             yawPitchRadiusToVector((s16)(first & 0xFF),

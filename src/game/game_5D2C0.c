@@ -673,7 +673,7 @@ s32 func_150859AC(s16, s16);
 void func_150D5440(void *, u8, s32);
 void func_150D3360(void *, u8, s32);
 void func_151001B4();
-s32 func_15163BE8(void *, u8, s32);
+s32 lightEffectCreateActorPulse(void *, u8, s32);
 void func_151BD828(void *, u8, s32);
 extern s32 D_80090228;
 extern s32 D_8009022C;
@@ -699,7 +699,7 @@ void func_15031A50(GameCoreNode *node, struct127 *actor) {
         actor->unk9C |= 0xE00;
         break;
     case 0x49:
-        func_15163BE8(actor, 0xFF, 1);
+        lightEffectCreateActorPulse(actor, 0xFF, 1);
         break;
     case 0x5D:
         func_150D3360(actor, 0xFF, 1);
@@ -771,7 +771,7 @@ void func_15031C14(GameCoreNode *node) {
         case 0x49:
             first.object = actor;
             first.id = actor->unique_id;
-            func_151616D0(0x10, 0x29, (s32)&first);
+            lightBroadcastMessage(0x10, 0x29, (s32)&first);
             break;
         case 0x5D:
             second.object = actor;

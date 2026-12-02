@@ -17,7 +17,7 @@ struct Game1F1F60Hit;
 s32 func_151C4B0C(struct Game1F1F60Hit *, struct Game1F1F60Hit *, Vec3f *, Vec3f *, f32 *, f32, u8, Vec3f *,
                   Vec3f *, u8 *, u8, f32, void *, s8, u8, u8, s32, u8);
 s32 func_15146078(void *, void *, void *);
-void func_15145974(void *, f32 *, f32 *);
+void directionToYawPitch(void *, f32 *, f32 *);
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
@@ -77,7 +77,7 @@ void func_150F7470(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s32
     *(f32 *)(packet + 0x00) = 1.0f;
     *(f32 *)(packet + 0x04) = 1.0f;
     *(f32 *)(packet + 0x0C) = *(f32 *)(packet + 0x08) = D_800A1BC0;
-    func_15145974(packet + 0x7C + 0x38, (f32 *)(packet + 0x14), (f32 *)(packet + 0x10));
+    directionToYawPitch(packet + 0x7C + 0x38, (f32 *)(packet + 0x14), (f32 *)(packet + 0x10));
     *(f32 *)(packet + 0x1C) = 1.0f;
     *(f32 *)(packet + 0x20) = 1.0f;
     *(f32 *)(packet + 0x24) = 1.0f;

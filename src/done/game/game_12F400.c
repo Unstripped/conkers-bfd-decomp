@@ -8,7 +8,7 @@
  */
 
 void *func_10022EC0(void *, const void *, u32);
-s32 func_15144E80(void *, void *, void *, void *);
+s32 triangleGetBasis(void *, void *, void *, void *);
 void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 
@@ -47,7 +47,7 @@ void *func_15101F50(Game12F400Quad *arg0, s16 arg1) {
     if (!(arg0->flags & 1)) {
         return NULL;
     }
-    if (func_15144E80(arg0->triangle, first, second, NULL) == 0) {
+    if (triangleGetBasis(arg0->triangle, first, second, NULL) == 0) {
         return NULL;
     }
     vec3Normalize(first, first, NULL, NULL);

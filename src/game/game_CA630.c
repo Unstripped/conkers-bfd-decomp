@@ -47,7 +47,7 @@ s32 func_1509D780(s32 arg0, u8 *arg1) {
         func_150F9720(arg1[7]);
         return;
     case 38:
-        func_151616D0(0x29, 0x18, 0);
+        lightBroadcastMessage(0x29, 0x18, 0);
         return;
     case 36:
         temp_v0 = findActorBySpawnIndex(*(s32 *)(arg1 + 4) & 0xFFF);
@@ -56,7 +56,7 @@ s32 func_1509D780(s32 arg0, u8 *arg1) {
         }
         return;
     case 26:
-        func_151616D0(0x26, 0x18, 0);
+        lightBroadcastMessage(0x26, 0x18, 0);
         return;
     case 18:
         func_151CD394(*(s32 *)(arg1 + 4));
@@ -86,11 +86,11 @@ s32 func_1509D780(s32 arg0, u8 *arg1) {
         func_151D2718(*(s16 *)(arg1 + 6));
         return;
     case 21:
-        func_151616D0(0x20, 0x18, 0);
+        lightBroadcastMessage(0x20, 0x18, 0);
         return;
     case 22:
-        func_151616D0(0x23, 0x28, 0);
-        func_151616D0(0x24, 0x28, 0);
+        lightBroadcastMessage(0x23, 0x28, 0);
+        lightBroadcastMessage(0x24, 0x28, 0);
         break;
     }
 }
@@ -207,7 +207,7 @@ s32 func_1509D8FC(s32 arg0, s32 arg1, GameCA630Input *arg2) {
         } else {
             action = 0x17;
         }
-        func_151616D0(selected, action, 0);
+        lightBroadcastMessage(selected, action, 0);
         return;
     case 0x11:
         func_150DEC28(*((u8 *)&arg2->value + 3), (arg1 == 3) & 0xFF);

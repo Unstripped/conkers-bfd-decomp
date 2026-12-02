@@ -40,7 +40,7 @@ typedef struct Game1FEA80Vec2 {
 
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-f32 func_15144528(f32, f32, f32);
+f32 wrapFloatRange(f32, f32, f32);
 extern f32 D_800AB0A8, D_800AB0AC;
 extern s32 frameTicks;
 
@@ -84,7 +84,7 @@ s32 func_151D15D0(u8 *arg0) {
         current->alpha = 255;
         *(f32 *)((u8 *)current + 0x18) = *(f32 *)state->pad04;
         *(f32 *)state->pad04 += current->length * D_800AB0A8;
-        *(f32 *)state->pad04 = func_15144528(*(f32 *)state->pad04, 8192.0f, 0.0f);
+        *(f32 *)state->pad04 = wrapFloatRange(*(f32 *)state->pad04, 8192.0f, 0.0f);
         if (length != 0.0f) {
             inverse = *(f32 *)current->pad10;
             *(f32 *)current->pad20 = -*(f32 *)(owner + 0x2C) * inverse;

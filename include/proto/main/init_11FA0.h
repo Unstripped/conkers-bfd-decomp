@@ -2,19 +2,19 @@
 #ifndef PROTO_MAIN_INIT_11FA0_H
 #define PROTO_MAIN_INIT_11FA0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_80011FA0
-void func_80011FA0(s32);
+#ifndef PROTO_SKIP_soundFilterRequest
+void soundFilterRequest(s32);
 #endif
-#ifndef PROTO_SKIP_func_80011FB0
-void func_80011FB0(s32);
+#ifndef PROTO_SKIP_soundFilterSetOverride
+void soundFilterSetOverride(s32);
 #endif
-#ifndef PROTO_SKIP_func_80011FDC
-void func_80011FDC(s32);
+#ifndef PROTO_SKIP_soundFilterSetMode
+void soundFilterSetMode(s32);
 #endif
-#ifndef PROTO_SKIP_func_80011FEC
-void func_80011FEC(void);
+#ifndef PROTO_SKIP_soundFilterReset
+void soundFilterReset(void);
 #endif
-#ifndef PROTO_SKIP_func_80012020
-void func_80012020(void);
+#ifndef PROTO_SKIP_soundFilterUpdate
+void soundFilterUpdate(void);
 #endif
 #endif

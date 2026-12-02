@@ -201,7 +201,7 @@ typedef struct GameFFBA0BeamVertex {
 } GameFFBA0BeamVertex;
 
 void func_150AD8B0(f32 *, f32 *, f32 *);
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 
 typedef struct GameFFBA0Beam {
@@ -240,7 +240,7 @@ void *func_150D2D6C(GameFFBA0Beam *arg0, s16 arg1) {
         return NULL;
     }
     texture = arg0->texture;
-    camera = (Vec3f *)func_15144B34(arg1);
+    camera = (Vec3f *)cameraGetPosition(arg1);
     delta.x = arg0->end.x - arg0->start.x;
     delta.y = arg0->end.y - arg0->start.y;
     delta.z = arg0->end.z - arg0->start.z;

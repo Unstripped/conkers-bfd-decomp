@@ -241,7 +241,7 @@ s32 func_151BC794(u8 *arg0) {
     delta.y = *(f32 *)((u8 *)arg0 + 0x14) - *(f32 *)((u8 *)temp_a2 + 0xC);
     sp9C = temp_a2;
     delta.z = *(f32 *)((u8 *)arg0 + 0x18) - *(f32 *)((u8 *)temp_a2 + 0x10);
-    temp_fv0 = func_15143E64(&delta);
+    temp_fv0 = vec3Length(&delta);
     *(f32 *)((u8 *)sp9C + 0x14) = (f32) (*(f32 *)((u8 *)sp9C + 0x14) + (temp_fv0 * D_800AA848 * frameDelta));
     temp_fv1 = *(f32 *)((u8 *)sp9C + 0x14);
     *(f32 *)((u8 *)sp9C + 0x1C) = (f32) (*(f32 *)((u8 *)sp9C + 0x1C) + (temp_fv0 * D_800AA84C));
@@ -300,7 +300,7 @@ s32 func_151BC794(u8 *arg0) {
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
@@ -333,7 +333,7 @@ Gfx *func_151BCA90(Game1E9A30TrailNode *node, Gfx *arg1, s16 cameraIndex) {
         doubleBufferAcquire(node->doubleBuffer, cameraIndex, (node->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
             records = node->records;
-            camera = (Vec3f *)func_15144B34(cameraIndex);
+            camera = (Vec3f *)cameraGetPosition(cameraIndex);
             flag = 1;
             arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 3);
             arg1 = effectGfxSetEnvColor(arg1, 0xFF, 0xFF, 0xFF, 0xFF, &flag);

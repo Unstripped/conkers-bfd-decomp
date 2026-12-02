@@ -82,7 +82,7 @@ s32 func_151BE850(Vec3f *arg0, f32 arg1, u8 arg2, u8 arg3, u8 arg4) {
         packet.position = *arg0;
         trail.mode = arg2;
         scale = arg1 * D_800AA8DC;
-        func_151436B4(scale, 0.0f, 39.0f, &offset);
+        yawPitchRadiusToVectorRadians(scale, 0.0f, 39.0f, &offset);
         trail.position.x = arg0->x + offset.x;
         trail.position.y = arg0->y + offset.y - 40.0f;
         trail.position.z = arg0->z + offset.z;

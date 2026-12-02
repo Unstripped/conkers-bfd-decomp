@@ -384,7 +384,7 @@ s32 func_150D8FAC(D2F1TrailState *arg0) {
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
 Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
@@ -420,7 +420,7 @@ Gfx *func_150D9C7C(u8 *arg0, Gfx *arg1, s16 arg2) {
     if (vtx == NULL) {
         return arg1;
     }
-    camera = (Vec3f *)func_15144B34(arg2);
+    camera = (Vec3f *)cameraGetPosition(arg2);
     flag = 1;
     arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80091238, 0, 0, 0, 0, 0x92, 0, 0, &flag, 3);
     arg1 = effectGfxSetGeometryMode(arg1, 0x220005, 0x1D0600);

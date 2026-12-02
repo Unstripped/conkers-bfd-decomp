@@ -1181,7 +1181,7 @@ extern s32 characterFlamethrowerSourcePath;
 extern f32 D_800A8AA8;
 
 f32 func_15197A0C(s32 unused) {
-    return (f32)func_151422C0(0xA, &jetPowerTunableName, 1, 0x1F4, &characterFlamethrowerSourcePath, 0x8CC) * D_800A8AA8;
+    return (f32)tunableParamMidpoint(0xA, &jetPowerTunableName, 1, 0x1F4, &characterFlamethrowerSourcePath, 0x8CC) * D_800A8AA8;
 }
 
 extern f32 D_800A8AAC;
@@ -2869,7 +2869,7 @@ typedef struct FxCfA9A4Motion {
     s16 h;
 } FxCfA9A4Motion;
 
-f32 func_15144528(f32, f32, f32);
+f32 wrapFloatRange(f32, f32, f32);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_1508B20C(f32, f32, f32, f32);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
@@ -2976,7 +2976,7 @@ s32 func_1519A9A4(FxCfA9A4Actor *actor) {
             edge.x = edgePt->position.x - prevPt->position.x;
             edge.y = edgePt->position.y - prevPt->position.y;
             edge.z = edgePt->position.z - prevPt->position.z;
-            edgePt->length = func_15143E64(&edge);
+            edgePt->length = vec3Length(&edge);
             state->spacing += edgePt->length;
             if (reach < state->spacing) {
                 if (edgePt->length != 0) {
@@ -3026,7 +3026,7 @@ s32 func_1519A9A4(FxCfA9A4Actor *actor) {
         FxCfA9A4Point *scrollPt;
 
         state->texture += state->scrollRate * frameDelta;
-        state->texture = func_15144528(state->texture, 16383.0f, -16384.0f);
+        state->texture = wrapFloatRange(state->texture, 16383.0f, -16384.0f);
         scrollIdx = actor->tail;
         scrollAccum = 0.0f;
         do {
@@ -3036,7 +3036,7 @@ s32 func_1519A9A4(FxCfA9A4Actor *actor) {
             }
             scrollPt = &points[scrollIdx];
             scrollAccum += scrollPt->length;
-            scrollPt->texture = func_15144528(state->texture + scrollAccum * state->scrollStep, 16383.0f, -16384.0f);
+            scrollPt->texture = wrapFloatRange(state->texture + scrollAccum * state->scrollStep, 16383.0f, -16384.0f);
         } while (scrollIdx != actor->head);
     }
     if ((actor->count >= 3) && (!(state->flags150 & 0x20) || !(state->flags150 & 0x10)) && (reach <= state->spacing)) {
@@ -3166,7 +3166,7 @@ s32 func_1519A9A4(FxCfA9A4Actor *actor) {
 
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
 extern u8 multiplayerActive;
 extern u8 viewFloatMatrices[];
@@ -3235,7 +3235,7 @@ Gfx *func_1519B4B8(CharacterFlamethrowerActor *actor, Gfx *gdl, s16 cameraIndex)
     if (vtx == NULL) {
         return gdl;
     }
-    camera = (Vec3f *)func_15144B34(cameraIndex);
+    camera = (Vec3f *)cameraGetPosition(cameraIndex);
     flag = 1;
     gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)D_80091064, 0, 0, 0, 0, 0x6B, 0, 0, &flag, 3);
     gdl = effectGfxSetGeometryMode(gdl, 0x200005, 0x1F0600);
@@ -3503,11 +3503,11 @@ s32 func_1519C09C(s32 ownerAddr, f32 *source, u8 lightA, u8 lightB, u8 lightC,
 }
 void func_1519C200(CharacterFlamethrowerContext *context) {
     func_1519C258(context);
-    func_151617C4(context);
+    lightTypeDestroyDefault(context);
 }
 void func_1519C22C(CharacterFlamethrowerContext *context) {
     func_1519C258(context);
-    func_151617E4(context);
+    lightTypeDestroyFreeDefault(context);
 }
 void func_1519C258(CharacterFlamethrowerContext *context) {
     void *state = context->actor->state;
@@ -3605,7 +3605,7 @@ typedef struct CharacterFlamethrowerVertex {
     u8 attributes[8];
 } CharacterFlamethrowerVertex;
 
-void func_15145548(void *, void *, void *, void *, f32 *);
+void segmentClosestPoint(void *, void *, void *, void *, f32 *);
 
 void *func_1519C56C(CharacterFlamethrowerRibbon *ribbon, s16 cameraIndex) {
     CharacterFlamethrowerVertex *output;
@@ -3630,7 +3630,7 @@ void *func_1519C56C(CharacterFlamethrowerRibbon *ribbon, s16 cameraIndex) {
     } else {
         return NULL;
     }
-    camera = func_15144B34(cameraIndex);
+    camera = cameraGetPosition(cameraIndex);
     direction.x = ribbon->end.x - ribbon->start.x;
     direction.y = ribbon->end.y - ribbon->start.y;
     direction.z = ribbon->end.z - ribbon->start.z;
@@ -3640,7 +3640,7 @@ void *func_1519C56C(CharacterFlamethrowerRibbon *ribbon, s16 cameraIndex) {
     direction.x = endpoint.x - ribbon->start.x;
     direction.y = endpoint.y - ribbon->start.y;
     direction.z = endpoint.z - ribbon->start.z;
-    func_15145548(&ribbon->start, &direction, (void *)camera, &closest, &parameter);
+    segmentClosestPoint(&ribbon->start, &direction, (void *)camera, &closest, &parameter);
     x = closest.x - ((f32 *)camera)[0];
     y = closest.y - ((f32 *)camera)[1];
     z = closest.z - ((f32 *)camera)[2];

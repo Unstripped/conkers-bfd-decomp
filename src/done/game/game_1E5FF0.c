@@ -34,7 +34,7 @@ void func_151B8BE0(Game1E5FF0MotionState *arg0, void *arg1) {
                      arg0->field_5C;
     arg0->field_58 += arg0->field_60 * frameDelta;
     arg0->field_58 = wrapAngle(arg0->field_58);
-    func_151D9450(arg0, arg1);
+    particleUpdateWobble(arg0, arg1);
 }
 /* Call context: func_15047D60: unique active declaration in the allowed source */
 /* Call context: wrapAngle: unique active declaration in the allowed source */

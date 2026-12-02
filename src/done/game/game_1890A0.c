@@ -28,8 +28,8 @@ Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
 Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
-void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
-void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+void effectResolvePrimColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
+void effectResolveEnvColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 extern s32 effectTextureDescriptors[][3];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
@@ -42,9 +42,9 @@ Gfx *func_1515BBF0(Gfx *gfx, u8 *effect, s32 unused) {
     s32 flags;
 
     state = 1;
-    func_151441A4(&primR, &primG, &primB, &primA, effect[0x20], effect[0x21], effect[0x22], effect[0x23],
+    effectResolvePrimColor(&primR, &primG, &primB, &primA, effect[0x20], effect[0x21], effect[0x22], effect[0x23],
         effect[0x24], effect[0x25], effect[0x26], effect[0x27], effect[0x28], effect[0x29]);
-    func_151442FC(&envR, &envG, &envB, &envA, effect[0x20], effect[0x21], effect[0x22], effect[0x23],
+    effectResolveEnvColor(&envR, &envG, &envB, &envA, effect[0x20], effect[0x21], effect[0x22], effect[0x23],
         effect[0x24], effect[0x25], effect[0x26], effect[0x27], effect[0x28], effect[0x2A]);
     gdl = effectGfxSetEnvColor(effectGfxSetGeometryMode(gfx, *(s32 *)(effect + 0x30), *(s32 *)(effect + 0x34)),
         envR, envG, envB, envA, &state);

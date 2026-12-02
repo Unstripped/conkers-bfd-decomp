@@ -218,7 +218,7 @@ s32 func_151AC3CC(void *effect) {
     return 1;
 }
 u8 func_151D8E20(void);
-void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
+void particleSplatSpawn(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 
 typedef struct Game1D92F0Entry {
     f32 x;
@@ -241,7 +241,7 @@ s32 func_151AC408(void *effect, s32 arg1, s32 arg2, s32 arg3,
     position[2] = source[*(s8 *)((u8 *)effect + 0x2D)].z;
     kind = func_151D8E20();
     if (randomU32() & 1) {
-        func_151D9B8C(kind, *(f32 *)state * 6.0f, state[0x1B], arg5,
+        particleSplatSpawn(kind, *(f32 *)state * 6.0f, state[0x1B], arg5,
                        position, (randomU32() % 41U) + 0x50, 1, 1, 0,
                        *(u8 *)((u8 *)effect + 0xC), *(u8 *)((u8 *)effect + 1));
     } else {

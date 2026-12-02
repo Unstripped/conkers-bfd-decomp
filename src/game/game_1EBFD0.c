@@ -103,7 +103,7 @@ s32 func_151BECB8(Game1EBFD0Owner *arg0) {
                 delta[0] = position[0] - event->position[0];
                 delta[1] = position[1] - event->position[1];
                 delta[2] = position[2] - event->position[2];
-                if (func_15143E64(delta) - radius < 43.0f) {
+                if (vec3Length(delta) - radius < 43.0f) {
                     func_15085710(actor->player, 3, event->value);
                     func_10010F30(0x511, 0x7D00, 0x40, 0, 0);
                     ready = 0;

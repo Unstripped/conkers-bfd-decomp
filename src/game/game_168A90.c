@@ -265,7 +265,7 @@ extern Vec3f D_800A49C0[9];
 extern Game168A90Range D_800A4A2C[9];
 extern f32 D_800A4A74, D_800A4A78, D_800A4A7C, D_800A4A80;
 f32 func_15047D60(f32);
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 f32 sqrtf(f32);
 __pragma(1, sqrtf);
 
@@ -279,7 +279,7 @@ s32 func_1513BBFC(Game168A90Allocated *owner, s16 arg1) {
     state = (Game168A90Vector5 *)((u8 *)owner + owner->size + 0xF8);
     width = func_15047D60(state->field_0C) * D_800A4A74 + D_800A4A78;
     height = func_15047D60(state->field_10) * D_800A4A7C + D_800A4A80;
-    position = (Vec3f *)func_15144B34(arg1);
+    position = (Vec3f *)cameraGetPosition(arg1);
     wrapX = state->field_00 - (f32)(s32)(state->field_00 * 0.0009765625f) * 1024.0f;
     wrapY = state->field_04 - (f32)(s32)(state->field_04 * 0.0009765625f) * 1024.0f;
     for (i = 0; i < 9; i++) {

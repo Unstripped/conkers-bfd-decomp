@@ -47,8 +47,8 @@ void func_1518E524(s8 *arg0, u8 *arg1, s8 *arg2, s8 *arg3, s8 *arg4, u8 *arg5, s
     *arg5 = 0xFF;
     *arg6 = 0x301;
 }
-/* Call context: func_151429E0: unique active project prototype */
-void func_151429E0(u8, u8 *, u8 *, u8 *);
+/* Call context: effectPaletteRandomColor: unique active project prototype */
+void effectPaletteRandomColor(u8, u8 *, u8 *, u8 *);
 
 void func_1518E5D8(s8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg5, s16 *arg6) {
     s32 var_v0;
@@ -62,7 +62,7 @@ void func_1518E5D8(s8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg5, s
     } else {
         var_v0 = 4;
     }
-    func_151429E0(var_v0, arg2, arg3, arg4);
+    effectPaletteRandomColor(var_v0, arg2, arg3, arg4);
     *arg5 = 0xC8;
     *arg6 = 0x401;
 }

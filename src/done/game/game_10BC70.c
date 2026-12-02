@@ -63,7 +63,7 @@ typedef struct Game10BC70Emitter {
 void *func_10022EC0(void *, const void *, u32);
 f32 randomUnitFloat(void);
 void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
-void func_1514470C(s32, void *);
+void scenePointVolumeRandomPoint(s32, void *);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 extern Game10BC70Pair D_800A0D00;
 extern f32 D_800A0D58;
@@ -89,8 +89,8 @@ void func_150DE7C0(Game10BC70Emitter *arg0) {
     if (link->timer < 0) {
         kinds = D_800A0D00;
         packet.field0 = *(kinds.value + (randomU32() & 1));
-        func_1514470C(link->source, &packet.position);
-        func_1514470C(link->target, &target);
+        scenePointVolumeRandomPoint(link->source, &packet.position);
+        scenePointVolumeRandomPoint(link->target, &target);
         delta.x = target.x - packet.position.x;
         delta.y = target.y - packet.position.y;
         delta.z = target.z - packet.position.z;

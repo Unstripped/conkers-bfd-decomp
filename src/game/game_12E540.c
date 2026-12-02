@@ -93,7 +93,7 @@ void func_15101238(u8 *node) {
 
     owned = &(*(Game12E540Owner **)(node + 0x18))->owned;
     owned->effects[2] = 0;
-    func_151617C4(node);
+    lightTypeDestroyDefault(node);
 }
 
 void func_15101260(u8 *node) {
@@ -101,7 +101,7 @@ void func_15101260(u8 *node) {
 
     owned = &(*(Game12E540Owner **)(node + 0x18))->owned;
     owned->effects[2] = 0;
-    func_151617E4(node);
+    lightTypeDestroyFreeDefault(node);
 }
 
 void func_15101288(u8 *node) {

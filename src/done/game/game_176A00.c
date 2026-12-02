@@ -363,7 +363,7 @@ typedef struct {
     s8 field31;
 } Game176A00Effect;
 
-void func_151429E0(u8, u8 *, u8 *, u8 *);
+void effectPaletteRandomColor(u8, u8 *, u8 *, u8 *);
 void func_1518CA80();
 
 s32 func_15149EC4(void *arg0) {
@@ -380,8 +380,8 @@ s32 func_15149EC4(void *arg0) {
     effect->field22 = (randomU32() % 201U) + 0x64;
     effect->field24 = (randomU32() % 5U) + 3;
     effect->field26 = 0x258;
-    func_151429E0(3, &effect->field28, &effect->field29, &effect->field2A);
-    func_151429E0(4, &effect->field2B, &effect->field2C, &effect->field2D);
+    effectPaletteRandomColor(3, &effect->field28, &effect->field29, &effect->field2A);
+    effectPaletteRandomColor(4, &effect->field2B, &effect->field2C, &effect->field2D);
     effect->field2E = 0xFF;
     effect->field2F = (randomU32() % 65U) + 0x5C;
     effect->field30 = (randomU32() % 3U) + 1;

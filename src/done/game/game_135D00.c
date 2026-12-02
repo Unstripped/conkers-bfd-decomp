@@ -374,7 +374,7 @@ typedef struct Game109120Vertex {
     u8 color[4];
 } Game109120Vertex;
 
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(sqrtf)
@@ -408,7 +408,7 @@ s32 func_15109120(u8 *arg0, s16 arg1) {
     matrix[9] *= 0.157f;
     matrix[10] *= 0.157f;
     func_150A7790(matrix, (u32)arg0 + (drawBufferIndex << 6) + 0x78);
-    camera = (f32 *)func_15144B34(arg1);
+    camera = (f32 *)cameraGetPosition(arg1);
     cameraX = camera[0];
     if (0.0001f < fabsf(cameraX) || 0.0001f < fabsf(camera[1])) {
         f32 cameraZ = camera[2];

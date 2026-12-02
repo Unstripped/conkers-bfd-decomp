@@ -158,7 +158,7 @@ void func_151D8C00(void *, u8 *);
 void func_151D8BE0(s32 node) {
     func_151D8C00((void *)node, (u8 *)(node + 0x18));
 }
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 
 void func_151D8C00(void *node, u8 *fade) {
     f32 delta;
@@ -167,11 +167,11 @@ void func_151D8C00(void *node, u8 *fade) {
     f32 alpha;
     f32 *origin;
 
-    origin = (f32 *)func_15144B34(fade[0x18]);
+    origin = (f32 *)cameraGetPosition(fade[0x18]);
     difference.x = *(f32 *)(fade) - origin[0];
     difference.y = *(f32 *)(fade + 4) - origin[1];
     difference.z = *(f32 *)(fade + 8) - origin[2];
-    distance = func_15143E64(&difference.x);
+    distance = vec3Length(&difference.x);
     if (distance < *(f32 *)(fade + 0xC)) {
         alpha = 1.0f;
     } else if ((*(f32 *)(fade + 0x10) + *(f32 *)(fade + 0xC)) < distance) {

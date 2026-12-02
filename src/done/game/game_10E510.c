@@ -83,7 +83,7 @@ typedef struct Game10E510Descriptor {
 } Game10E510Descriptor;
 
 f32 randomUnitFloat(void);
-void func_15145CD0(Game10E510Object1060 *, f32 **, f32 **, s32);
+void pointsTransformByRotationPositionPtrs(Game10E510Object1060 *, f32 **, f32 **, s32);
 void *func_15130374(void *, u8, s32, u8, s32);
 extern s32 maxPlayerIndex;
 extern f32 D_800A0FE4[][3];
@@ -147,7 +147,7 @@ void func_150E114C(u8 *arg0) {
             sources[1] = D_800A0FFC[payload->index];
             targets[0] = descriptor.position;
             targets[1] = offset;
-            func_15145CD0(payload->object, sources, targets, 2);
+            pointsTransformByRotationPositionPtrs(payload->object, sources, targets, 2);
             offset[0] -= descriptor.position[0];
             offset[1] -= descriptor.position[1];
             offset[2] -= descriptor.position[2];

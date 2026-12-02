@@ -754,7 +754,7 @@ void func_1515F170(s32 id, u8 arg1) {
         } while (light != 0);
     }
 }
-f32 func_15144598(void *);
+f32 scenePointVolumeFootprintArea(void *);
 extern Game18A8F0ValueNode *func_10003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 Game18A8F0ValueNode *func_1515F1B0(s32 arg0) {
@@ -766,12 +766,12 @@ Game18A8F0ValueNode *func_1515F1B0(s32 arg0) {
     }
     node->value = arg0;
     if (arg0 != 0) {
-        node->field_4 = func_1514462C((void *) arg0);
+        node->field_4 = scenePointVolumeSize((void *) arg0);
     } else {
         node->field_4 = 0.0f;
     }
     if (arg0 != 0) {
-        node->field_8 = func_15144598((void *) arg0);
+        node->field_8 = scenePointVolumeFootprintArea((void *) arg0);
     } else {
         node->field_8 = 0.0f;
     }

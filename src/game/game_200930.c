@@ -28,7 +28,7 @@ f32 randomUnitFloat(void);
 void *func_15102920(f32, u8, void *, f32 *, s16, u8, u8, s32, u8, s32);
 void * effectSpawn(void *, s32, s32, s32, u8, s32);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
-void func_15145974(void *, f32 *, f32 *);
+void directionToYawPitch(void *, f32 *, f32 *);
 s32 func_15145C90(s32);
 
 extern u8 D_1000EC24[];
@@ -285,7 +285,7 @@ void func_151D3480(Vec3f *impactPoint, f32 *direction, void *knownSurface, u8 ki
     }
     if ((effectId != 0) && (maxPlayerIndex < 2)) {
         packet.position = *impactPoint;
-        func_15145974(direction, &packet.rotation.y, &packet.rotation.x);
+        directionToYawPitch(direction, &packet.rotation.y, &packet.rotation.x);
         packet.field00 = 1.0f;
         packet.field04 = 1.0f;
         packet.field0C = 0.65f;
@@ -672,7 +672,7 @@ void func_151D4794(void *node) {
         delta.x = ((Vec3f *)packet->callback_data)->x - previous.x;
         delta.y = ((Vec3f *)packet->callback_data)->y - previous.y;
         delta.z = ((Vec3f *)packet->callback_data)->z - previous.z;
-        if (!(func_15143E64(&delta) > 5.0f)) {
+        if (!(vec3Length(&delta) > 5.0f)) {
             Game200930TrailDescriptor descriptor;
             Game200930TrailAux aux;
             f32 t;

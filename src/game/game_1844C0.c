@@ -247,8 +247,8 @@ Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
 Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
-void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
-void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+void effectResolvePrimColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
+void effectResolveEnvColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, void *, u8, s32, u8, s16, void *, u8, s32);
 
 Gfx *effectModelRender(Gfx *gdl, Game1844C0Effect *effect, s16 view) {
@@ -275,11 +275,11 @@ Gfx *effectModelRender(Gfx *gdl, Game1844C0Effect *effect, s16 view) {
         return gdl;
     }
     gdl = effectGfxSetGeometryMode(gdl, effect->payload.geometry0, effect->payload.geometry1);
-    func_151441A4(&red0, &green0, &blue0, &alpha0,
+    effectResolvePrimColor(&red0, &green0, &blue0, &alpha0,
         effect->payload.color1[0], effect->payload.color1[1], effect->payload.color1[2], effect->payload.color1[3],
         effect->payload.color0[0], effect->payload.color0[1], effect->payload.color0[2], effect->payload.color0[3],
         255, effect->payload.colorMode0);
-    func_151442FC(&red1, &green1, &blue1, &alpha1,
+    effectResolveEnvColor(&red1, &green1, &blue1, &alpha1,
         effect->payload.color1[0], effect->payload.color1[1], effect->payload.color1[2], effect->payload.color1[3],
         effect->payload.color0[0], effect->payload.color0[1], effect->payload.color0[2], effect->payload.color0[3],
         255, effect->payload.colorMode1);

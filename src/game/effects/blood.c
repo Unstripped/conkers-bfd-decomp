@@ -838,7 +838,7 @@ extern u8 D_800A3FBC;
 extern f32 D_800A45B4;
 
 f32 func_15135670(s32 arg0) {
-    return (f32)func_151422DC(0, &D_800A3FB4, 0, 0x7D0, 0x3E8,
+    return (f32)tunableParamInt(0, &D_800A3FB4, 0, 0x7D0, 0x3E8,
                              &D_800A3FBC, 0xB7A) * D_800A45B4;
 }
 typedef struct {
@@ -1137,7 +1137,7 @@ typedef struct Blood364Hit {
 } Blood364Hit;
 
 void collisionHitFromState(void *, void *);
-void func_151D9B8C(u8, f32, s32, void *, f32 *, s32, s32, s32, s32, u8, s32);
+void particleSplatSpawn(u8, f32, s32, void *, f32 *, s32, s32, s32, s32, u8, s32);
 s32 collisionFindGround(f32 *, u16, f32, void *);
 
 void func_15136404(Blood364Actor *actor, f32 radius, u8 kind, s32 mode) {
@@ -1165,7 +1165,7 @@ void func_15136404(Blood364Actor *actor, f32 radius, u8 kind, s32 mode) {
                     output.z = probe.z;
                     area = randomUnitFloat();
                     random = randomU32();
-                    func_151D9B8C(0, area * 20.0f + 10.0f, ((random % 101) + 100) & 0xFF, hit.vertices,
+                    particleSplatSpawn(0, area * 20.0f + 10.0f, ((random % 101) + 100) & 0xFF, hit.vertices,
                                   &output.x, (randomU32() % 201) + 400, 1, 1, 0, kind, mode);
                 }
                 count -= 1.0f;
@@ -1605,7 +1605,7 @@ void func_15136F50(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2, u8 arg3, u8 arg4, s32 
             if (func_150AC9C0(end.x, end.y, end.z, x, y, z, NULL, vertices, &point.x, &point.y, &point.z, &dist,
                               &object, NULL, 0.0f) != 0 &&
                 func_15145C90(object) != 0 && dist < 1999.0f) {
-                func_151D9B8C(arg3, randomUnitFloat() * 16.0f + 25.0f, (randomU32() % 156U + 0x64) & 0xFF, vertices,
+                particleSplatSpawn(arg3, randomUnitFloat() * 16.0f + 25.0f, (randomU32() % 156U + 0x64) & 0xFF, vertices,
                               &point.x, randomU32() % 101U + 0x64, 1, 1, 1, arg4, arg5);
             }
             k--;
@@ -2289,7 +2289,7 @@ s32 func_151389A8(Blood39578Particle *particle, s32 arg1, s32 arg2,
         }
         randomScale = randomUnitFloat();
         random = randomU32();
-        func_151D9B8C((u8)mode,
+        particleSplatSpawn((u8)mode,
             ((randomScale * D_800A486C) + D_800A4870) *
                 ((particle->size0 + particle->size1) * 0.5f),
             ((random % 101U) + 0x64) & 0xFF, (void *)arg5, &position.x,
@@ -2624,7 +2624,7 @@ s32 func_15139578(Blood39578Particle *particle, s32 arg1, s32 arg2,
         }
         randomScale = randomUnitFloat();
         random = randomU32();
-        func_151D9B8C((u8)mode,
+        particleSplatSpawn((u8)mode,
             ((randomScale * D_800A48F8) + D_800A48FC) *
                 ((particle->size0 + particle->size1) * 0.5f),
             ((random % 101U) + 100) & 0xFF, (void *)arg5, &position.x,

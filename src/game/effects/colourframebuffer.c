@@ -153,15 +153,15 @@ s32 func_151600D8(u8 *arg0) {
 
     selector = 0;
     values = (f32 *)((u8 *)arg0 + 0x18);
-    index = func_151422DC(selector++, &D_800A6540, -0x7D0, 0x7D0, 0, &D_800A6548, 0x1C4);
+    index = tunableParamInt(selector++, &D_800A6540, -0x7D0, 0x7D0, 0, &D_800A6548, 0x1C4);
     values[0] = (f32)index * D_800A6674;
-    index = func_151422DC(selector++, &D_800A657C, -0x7D0, 0x7D0, 0, &D_800A6584, 0x1C9);
+    index = tunableParamInt(selector++, &D_800A657C, -0x7D0, 0x7D0, 0, &D_800A6584, 0x1C9);
     values[1] = (f32)index * D_800A6678;
-    index = func_151422DC(selector++, &D_800A65B8, 0, 0x7D0, 0x1F4, &D_800A65C0, 0x1CE);
+    index = tunableParamInt(selector++, &D_800A65B8, 0, 0x7D0, 0x1F4, &D_800A65C0, 0x1CE);
     values[2] = (f32)index * D_800A667C;
-    index = func_151422DC(selector++, &D_800A65F4, 0, 0x7D0, 0x1F4, &D_800A65FC, 0x1D3);
+    index = tunableParamInt(selector++, &D_800A65F4, 0, 0x7D0, 0x1F4, &D_800A65FC, 0x1D3);
     values[3] = (f32)index * D_800A6680;
-    *(s32 *)(values + 4) = func_151422DC(selector, &D_800A6630, 0, 0x10000, 0x10000, &D_800A663C, 0x1D9);
+    *(s32 *)(values + 4) = tunableParamInt(selector, &D_800A6630, 0, 0x10000, 0x10000, &D_800A663C, 0x1D9);
     return 1;
 }
 typedef struct {

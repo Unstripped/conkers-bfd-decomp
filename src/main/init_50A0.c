@@ -100,7 +100,7 @@ extern u8 rumbleMotorRunning[4];
 extern OSMesg D_800BE990;
 void func_80022E00(ThreadState *);
 void func_80022BB0(ThreadState *, s32);
-void func_800093CC(void);
+void audioDriverStop(void);
 u64 func_80024F40(void);
 void func_800242B0(void);
 void func_80024F10(void);
@@ -119,7 +119,7 @@ void func_800052A0(void *arg0) {
     prenmiReceived = 1;
     func_80022E00(&D_80035910);
     func_80022E00(&gameThread);
-    func_800093CC();
+    audioDriverStop();
     D_8003BC20 = func_80024F40();
     func_800242B0();
     D_8002AAE0 = 1;

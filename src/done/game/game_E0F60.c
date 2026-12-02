@@ -75,7 +75,7 @@ typedef struct GameE0F60Particle {
     s16 field38;
 } GameE0F60Particle;
 
-void func_151429E0(u8, u8 *, u8 *, u8 *);
+void effectPaletteRandomColor(u8, u8 *, u8 *, u8 *);
 void streakSpawn(void *, u8, s32, u8, s32);
 void func_15156388();
 f32 randomUnitFloat(void);
@@ -108,8 +108,8 @@ s32 func_150B3C0C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     particle.velocity[2] = temp_fv1 * sp68;
     particle.field18 = (randomUnitFloat() * D_8009FBCC) + D_8009FBD0;
     particle.field1C = (randomUnitFloat() * D_8009FBD4) + D_8009FBD8;
-    func_151429E0(8, &particle.color20[0], &particle.color20[1], &particle.color20[2]);
-    func_151429E0(8, &particle.color24[0], &particle.color24[1], &particle.color24[2]);
+    effectPaletteRandomColor(8, &particle.color20[0], &particle.color20[1], &particle.color20[2]);
+    effectPaletteRandomColor(8, &particle.color24[0], &particle.color24[1], &particle.color24[2]);
     particle.color20[3] = 0xFF;
     particle.color24[3] = 0xFF;
     particle.flags = 9;

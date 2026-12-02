@@ -178,7 +178,7 @@ s32 func_150CD17C(GameFA360Drifter *arg0) {
     if (drift->vy < 0.0f) {
         wave = func_15047D60(drift->phase);
         angle = drift->phaseScale * wave + 1.5707964f;
-        func_151436B4(drift->swayRadius, angle, drift->swayAngle, arg0->sway);
+        yawPitchRadiusToVectorRadians(drift->swayRadius, angle, drift->swayAngle, arg0->sway);
         period = 6.2831855f;
         drift->swayAngle += drift->swaySpeed * frameDelta;
         drift->phase += drift->phaseSpeed * frameDelta;

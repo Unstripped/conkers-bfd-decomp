@@ -13,15 +13,15 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-f32 func_15144A74(void *, void *);                  /* extern */
-s32 func_15144E80(void *, void *, void *, void *);  /* extern */
+f32 vec3Dot(void *, void *);                  /* extern */
+s32 triangleGetBasis(void *, void *, void *, void *);  /* extern */
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);      /* extern */
 
 void func_1514F640(s32 arg0, u8 *arg1) {
 
     *(s8 *)arg1 = 2;
     *(f32 *)((u8 *)arg1 + 0x28) = (f32) *(f32 *)(arg0 + 0x20);
-    if ((func_15144E80((void *)(arg0 + 0xC), arg1 + 0x10, arg1 + 0x1C, (arg1 + 4)) != 0) && (func_15144A74((arg1 + 4), (void *)arg0) < 0.0f)) {
+    if ((triangleGetBasis((void *)(arg0 + 0xC), arg1 + 0x10, arg1 + 0x1C, (arg1 + 4)) != 0) && (vec3Dot((arg1 + 4), (void *)arg0) < 0.0f)) {
         *(f32 *)((u8 *)arg1 + 4) = (f32) -*(f32 *)((u8 *)arg1 + 4);
         *(f32 *)((u8 *)arg1 + 8) = (f32) -*(f32 *)((u8 *)arg1 + 8);
         *(f32 *)((u8 *)arg1 + 0xC) = (f32) -*(f32 *)((u8 *)arg1 + 0xC);
@@ -155,11 +155,11 @@ void func_1514FBFC(void *emitter, u8 arg1, s32 arg2) {
         Vec3f first;
     } locals;
 
-    if (func_15144E80((u8 *) emitter + 0xC, &locals.first, &locals.second, &locals.third)) {
+    if (triangleGetBasis((u8 *) emitter + 0xC, &locals.first, &locals.second, &locals.third)) {
         vec3Normalize(&locals.first.x, &locals.first.x, &locals.out_58, &locals.out_54);
         vec3Normalize(&locals.second.x, &locals.second.x, &locals.out_44, &locals.out_40);
         vec3Normalize(&locals.third.x, &locals.third.x, &locals.out_30, &locals.out_2C);
-        if (func_15144A74(&locals.third, emitter) < 0.0f) {
+        if (vec3Dot(&locals.third, emitter) < 0.0f) {
             locals.third.x = -locals.third.x;
             locals.third.y = -locals.third.y;
             locals.third.z = -locals.third.z;
@@ -592,7 +592,7 @@ typedef struct Game150D1CConfig {
 } Game150D1CConfig;
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 s32 func_15145C90(s32);
-void func_151D9B8C(u8, f32, u8, void *, f32 *, s16, u8, u8, u8, u8, s32);
+void particleSplatSpawn(u8, f32, u8, void *, f32 *, s16, u8, u8, u8, u8, s32);
 
 void func_15150D1C(Game150D1CConfig *config, u8 arg1, s32 arg2) {
     s32 count;
@@ -612,7 +612,7 @@ void func_15150D1C(Game150D1CConfig *config, u8 arg1, s32 arg2) {
                     direction.x, direction.y, direction.z, 0, triangle,
                     &point.x, &point.y, &point.z, &distance, &surface, 0, 0.0f) != 0 &&
                 func_15145C90(surface) != 0 && distance < config->maxDistance) {
-                func_151D9B8C(config->kind, randomUnitFloat() * config->sizeRange + config->sizeBase,
+                particleSplatSpawn(config->kind, randomUnitFloat() * config->sizeRange + config->sizeBase,
                     (randomU32() % 156U) + 100, triangle, &point.x,
                     (randomU32() % (u32)(config->lifeRange + 1)) + config->lifeBase,
                     1, 1, 1, arg1, arg2);
@@ -776,11 +776,11 @@ void func_151511FC(Game1511FCConfig *config, u8 arg1, s32 arg2) {
     packet.field46 = config->field5C;
     packet.field47 = config->field5D;
     motion.field10 = config->field6C;
-    if (func_15144E80(config->triangle, &basis1, &basis2, &basis3) != 0) {
+    if (triangleGetBasis(config->triangle, &basis1, &basis2, &basis3) != 0) {
         vec3Normalize(&basis1.x, &basis1.x, &magnitude1, &inverse1);
         vec3Normalize(&basis2.x, &basis2.x, &magnitude2, &inverse2);
         vec3Normalize(&basis3.x, &basis3.x, &magnitude3, &inverse3);
-        if (func_15144A74(&basis3, &config->normal) < 0.0f) {
+        if (vec3Dot(&basis3, &config->normal) < 0.0f) {
             basis3.x = -basis3.x;
             basis3.y = -basis3.y;
             basis3.z = -basis3.z;
@@ -870,11 +870,11 @@ void func_15151670(Game151670Config *config, u8 arg1, s32 arg2) {
     u32 random;
 
     kind = arg1; // FAKE: kind copies the parameter; using arg1 directly changes codegen (fdiff 1)
-    if (func_15144E80(config->triangle, &basis1, &basis2, &basis3) != 0) {
+    if (triangleGetBasis(config->triangle, &basis1, &basis2, &basis3) != 0) {
         vec3Normalize(&basis1.x, &basis1.x, &magnitude1, &inverse1);
         vec3Normalize(&basis2.x, &basis2.x, &magnitude2, &inverse2);
         vec3Normalize(&basis3.x, &basis3.x, &magnitude3, &inverse3);
-        if (func_15144A74(&basis3, &config->normal) < 0.0f) {
+        if (vec3Dot(&basis3, &config->normal) < 0.0f) {
             basis3.x = -basis3.x;
             basis3.y = -basis3.y;
             basis3.z = -basis3.z;
@@ -1027,13 +1027,13 @@ void func_15151D6C(Game151D6CConfig *config, s32 *indices, f32 *scales, u32 inde
     f32 speed;
     u32 random;
 
-    if (func_15144E80(config->triangle, &basis1, &basis2, &basis3) == 0) {
+    if (triangleGetBasis(config->triangle, &basis1, &basis2, &basis3) == 0) {
         return;
     }
     vec3Normalize(&basis1.x, &basis1.x, &magnitude1, &inverse1);
     vec3Normalize(&basis2.x, &basis2.x, &magnitude2, &inverse2);
     vec3Normalize(&basis3.x, &basis3.x, &magnitude3, &inverse3);
-    if (func_15144A74(&basis3, &config->normal) < 0.0f) {
+    if (vec3Dot(&basis3, &config->normal) < 0.0f) {
         basis3.x = -basis3.x;
         basis3.y = -basis3.y;
         basis3.z = -basis3.z;

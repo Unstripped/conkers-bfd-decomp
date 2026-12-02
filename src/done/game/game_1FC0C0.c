@@ -123,7 +123,7 @@ s32 func_151CEC54(TrailObj *arg0) {
         delta.x = arg0->pos.x - prev.x;
         delta.y = arg0->pos.y - prev.y;
         delta.z = arg0->pos.z - prev.z;
-        dist = func_15143E64(&delta);
+        dist = vec3Length(&delta);
         if (dist > D_800AB00C) {
             TrailEntry *e;
 

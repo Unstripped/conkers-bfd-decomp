@@ -24,7 +24,7 @@ void func_150B2494(void *arg0, s32 arg1, s32 arg2) {
                   0xC, 0xF, 0xFF, 0);
     func_151D3FF4(position, 0xFF, 0);
 }
-void func_151429E0(u8, u8 *, u8 *, u8 *);
+void effectPaletteRandomColor(u8, u8 *, u8 *, u8 *);
 void streakSpawn(s32, u8, s32, u8, s32);
 f32 randomUnitFloat(void);
 extern f32 D_8009F900;
@@ -74,8 +74,8 @@ s32 func_150B2570(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     particle.velocity[2] = scale * directionSin;
     particle.start = randomUnitFloat() * D_8009F900 + D_8009F904;
     particle.end = randomUnitFloat() * D_8009F908 + D_8009F90C;
-    func_151429E0(8, &particle.color0[0], &particle.color0[1], &particle.color0[2]);
-    func_151429E0(8, &particle.color1[0], &particle.color1[1], &particle.color1[2]);
+    effectPaletteRandomColor(8, &particle.color0[0], &particle.color0[1], &particle.color0[2]);
+    effectPaletteRandomColor(8, &particle.color1[0], &particle.color1[1], &particle.color1[2]);
     particle.color0[3] = 0xFF;
     particle.color1[3] = 0xFF;
     particle.mode = 9;

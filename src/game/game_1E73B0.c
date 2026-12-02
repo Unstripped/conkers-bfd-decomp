@@ -13,7 +13,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void func_15160CDC(
+void lightEffectCreateActorRay(
     s32 arg0,
     s32 arg1,
     void *arg2,
@@ -461,7 +461,7 @@ s32 func_15145C90(s32);
 void func_1514FBFC(void *, u8, s32);
 void func_15151D6C(void *, void *, void *, u32, u8, s32);
 void func_15055A2C(s32, f32, f32, f32, s32);
-s32 func_15144E80(void *, void *, void *, void *);
+s32 triangleGetBasis(void *, void *, void *, void *);
 void func_151BBEE4(void *, u8, s32);
 void func_151BBFBC(s32, s32, u8, s32);
 void func_151C0644(void *, u8, s32);
@@ -490,7 +490,7 @@ void func_151BB61C(s32 arg0, f32 *arg1, f32 *arg2, u8 arg3, s32 arg4) {
             if (func_15145C90(id) != 0) {
                 func_151BBFBC((s32)&surface, (s32)&hit, arg3, arg4);
             }
-            if (func_15144E80(&surface, &normal, &tangent, &facing) != 0 && facing.y < 0.0f) {
+            if (triangleGetBasis(&surface, &normal, &tangent, &facing) != 0 && facing.y < 0.0f) {
                 func_151C0644(&hit, arg3, arg4);
             }
             burst.direction.x = -delta.x;
@@ -588,7 +588,6 @@ typedef struct Game1E73B0Config {
 } Game1E73B0Config;
 
 void func_15055A2C(s32, f32, f32, f32, s32);
-s32 func_15144E80(void *, void *, void *, void *);
 void func_1514FCE8(s16 *, u8, s32);
 void func_15152190(void *, void *, void *, u32, f32, u8, u8, s32);
 void func_151BBEE4(void *, u8, s32);
@@ -669,7 +668,7 @@ void func_151BBA9C(s32 arg0, f32 *arg1, f32 *arg2, u8 arg3, s32 arg4) {
             hit.y = ground;
             hit.z = probe.z;
             func_151BBFBC((s32)contact, (s32)&hit, arg3, arg4);
-            if (func_15144E80(contact, &normal, &tangent, &facing) != 0 && facing.y < 0.0f) {
+            if (triangleGetBasis(contact, &normal, &tangent, &facing) != 0 && facing.y < 0.0f) {
                 func_151C0644(&hit, arg3, arg4);
             }
         }
@@ -744,7 +743,7 @@ void func_151BBFBC(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
 }
 void func_151BC074(s32 arg0) {
     if (arg0 != 0) {
-        func_15160CDC(arg0, 1, &D_800AA760, &D_800AA76C, D_800AA82C, 2, 0x12C, 0xFF, 0xFF, 0xFF, 0xFF, 1, 0, 0, 0xFF, 1);
+        lightEffectCreateActorRay(arg0, 1, &D_800AA760, &D_800AA76C, D_800AA82C, 2, 0x12C, 0xFF, 0xFF, 0xFF, 0xFF, 1, 0, 0, 0xFF, 1);
     }
 }
 typedef struct Game1E73B0Owner {
@@ -796,7 +795,7 @@ typedef struct Game1E73B0Glow {
 } Game1E73B0Glow;
 
 void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
-s32 func_15163414(u8 *, f32 *, f32 *, f32 *, s8, u8, u8, u8, u8, u8, u8, u8, s32, u8, s32);
+s32 lightEffectCreateFollowPosition(u8 *, f32 *, f32 *, f32 *, s8, u8, u8, u8, u8, u8, u8, u8, s32, u8, s32);
 extern f32 D_800AA830;
 extern f32 effectDensityScale;
 
@@ -855,7 +854,7 @@ void func_151BC104(Game1E73B0Owner *arg0, u8 arg1, s32 arg2) {
         glow.mode = 0xE;
         glow.duration = 0x12C;
         glow.field4 = 0x1F;
-        glow_result = func_15163414(&glow.kind, &arg0->x, &arg0->y, &arg0->z, 0, 0, 0x28, 0xFF, 0xFF, 0xFF, 0xFF, 0, 8, arg1, arg2);
+        glow_result = lightEffectCreateFollowPosition(&glow.kind, &arg0->x, &arg0->y, &arg0->z, 0, 0, 0x28, 0xFF, 0xFF, 0xFF, 0xFF, 0, 8, arg1, arg2);
         if (glow_result != 0) {
             func_10022EC0((u8 *)glow_result + 0x28, &glowLink, 8);
         }

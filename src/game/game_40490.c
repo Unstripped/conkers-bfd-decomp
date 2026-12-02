@@ -426,7 +426,7 @@ s32 func_1501407C(s32 unused) {
     D_800D987C = 0;
     return 1;
 }
-f32 func_15144598();
+f32 scenePointVolumeFootprintArea();
 extern void collisionSelectSet(s32 arg0);
 void *func_10022EC0(void *, const void *, u32);
 
@@ -444,7 +444,7 @@ s32 func_15014094(void *scenePoint) {
 
     *(u8 *)((u8 *)scenePoint + 0x16) |= 4;
     packet.owner = scenePoint;
-    packet.squaredRadius = func_15144598(scenePoint);
+    packet.squaredRadius = scenePointVolumeFootprintArea(scenePoint);
     packet.unk8 = 0.0f;
     collisionSelectSet(0);
     packet.region = collisionLeafAt(*(s16 *)(u8 *)scenePoint, *(s16 *)((u8 *)scenePoint + 4), scenePoint);
@@ -545,7 +545,7 @@ s32 func_150142EC(Game40490CallbackState *scenePoint) {
     first = *(u32 *)((u8 *)scenePoint + 0x20);
     low1 = (f32)(first & 0xFFFF) * D_80096680;
     high1 = (f32)((first >> 16) & 0xFFFF) * D_80096680;
-    factor = func_1514462C(scenePoint);
+    factor = scenePointVolumeSize(scenePoint);
     packet.owner = scenePoint;
     packet.scaledX = low0 * factor * D_80096684;
     packet.scaledY = high0 * factor * D_80096684;
@@ -571,7 +571,7 @@ typedef struct Game40490144B8Packet {
 } Game40490144B8Packet;
 
 f32 func_150484A0(f32, f32);
-void func_15145974(void *, f32 *, f32 *);
+void directionToYawPitch(void *, f32 *, f32 *);
 
 s32 func_150144B8(u8 *scenePoint) {
     Game40490144B8Packet packet;
@@ -584,7 +584,7 @@ s32 func_150144B8(u8 *scenePoint) {
     }
     func_150A8050(scratch.matrix, *(f32 *)(scenePoint + 0xC), *(f32 *)(scenePoint + 0x10), 0.0f);
     matrixTransformPoint(scratch.matrix, 0.0f, 100.0f, 0.0f, &scratch.direction[0], &scratch.direction[1], &scratch.direction[2]);
-    func_15145974(scratch.direction, &packet.angleX, &packet.angleY);
+    directionToYawPitch(scratch.direction, &packet.angleX, &packet.angleY);
     packet.angleX *= 0.017453292f;
     packet.angleY *= 0.017453292f;
     packet.low = *(u32 *)(scenePoint + 0x18) & 0xFFU;
@@ -994,7 +994,7 @@ s32 func_15015644(void *scenePoint, void *arg1) {
     *(u8 *)((u8 *)scenePoint + 0x16) |= 4;
     *(u8 *)((u8 *)scenePoint + 0x14) = 1;
     packet.owner = scenePoint;
-    packet.value = func_15144598(scenePoint, arg1);
+    packet.value = scenePointVolumeFootprintArea(scenePoint, arg1);
     collisionSelectSet(0);
     packet.index = collisionLeafAt(*(s16 *)(u8 *)scenePoint, *(s16 *)((u8 *)scenePoint + 4), scenePoint);
     packet.flag = 0;

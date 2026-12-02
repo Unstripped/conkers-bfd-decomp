@@ -3614,7 +3614,7 @@ typedef struct Game83300SwapActor {
     u8 pad320[0xC];
 } Game83300SwapActor;
 
-void func_15146508(void *, void *);
+void effectBroadcastActorSwap(void *, void *);
 void func_15033EC4(s32, s32);
 extern Game83300SwapView *cameras;
 
@@ -3627,7 +3627,7 @@ void func_15062800(Game83300SwapActor *arg0, Game83300SwapActor *arg1) {
     Game83300SwapActor *actor;
     u8 link;
 
-    func_15146508(arg0, arg1);
+    effectBroadcastActorSwap(arg0, arg1);
     func_10023A10(arg1, &copy, 0x32C);
     func_10023A10(arg0, arg1, 0x32C);
     func_10023A10(&copy, arg0, 0x32C);

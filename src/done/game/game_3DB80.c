@@ -23,7 +23,7 @@ typedef struct Game3DB80Payload {
 void *func_10022EC0(void *, const void *, u32);
 void collisionSelectSet(s32);
 s32 collisionLeafAt(s32, s32);
-f32 func_15144598(void *);
+f32 scenePointVolumeFootprintArea(void *);
 
 s32 func_150106D0(Game3DB80Object *arg0) {
     Game3DB80Payload payload;
@@ -31,7 +31,7 @@ s32 func_150106D0(Game3DB80Object *arg0) {
     void *temp_v0_2;
 
     payload.object = arg0;
-    payload.field4 = func_15144598(arg0);
+    payload.field4 = scenePointVolumeFootprintArea(arg0);
     payload.fieldC = 0.0f;
     collisionSelectSet(0);
     temp_v0 = collisionLeafAt(arg0->field_0, arg0->field_4);

@@ -226,7 +226,7 @@ s32 func_151B65D4(D6ETrailActor *actor) {
     delta.x = actor->position.x - link->position.x;
     delta.y = actor->position.y - link->position.y;
     delta.z = actor->position.z - link->position.z;
-    dist = func_15143E64(&delta);
+    dist = vec3Length(&delta);
     link->field14 += dist * D_800AA474 * frameDelta;
     link->field1C += dist * D_800AA478;
     if (link->field14 > 1.0f) {
@@ -294,7 +294,7 @@ s32 func_151B65D4(D6ETrailActor *actor) {
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
@@ -327,7 +327,7 @@ Gfx *func_151B6928(Game1B6420Actor *arg0, Gfx *arg1, s16 arg2) {
         doubleBufferAcquire(arg0->buffers, arg2, (arg0->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
             records = arg0->records;
-            camera = (Vec3f *)func_15144B34(arg2);
+            camera = (Vec3f *)cameraGetPosition(arg2);
             flag = 1;
             arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 3);
             arg1 = effectGfxSetEnvColor(arg1, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
@@ -799,7 +799,7 @@ s32 func_151B77F4(Game1E37D0RingObject *arg0) {
         delta.x = arg0->position.x - previous.x;
         delta.y = arg0->position.y - previous.y;
         delta.z = arg0->position.z - previous.z;
-        distance = func_15143E64(&delta);
+        distance = vec3Length(&delta);
         {
             Game1E37D0RingEntry *entry = &entries[arg0->head];
 
@@ -930,7 +930,7 @@ Gfx *func_151B7C38(Game1E37D0RingObject *arg0, Gfx *arg1, s16 arg2) {
     if (vtx == NULL) {
         return arg1;
     }
-    camera = (Vec3f *)func_15144B34(arg2);
+    camera = (Vec3f *)cameraGetPosition(arg2);
     flag = 1;
     arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80091100, 0, 0, 0, 0, 0x78, 0, 0, &flag, 3);
     arg1 = effectGfxSetGeometryMode(arg1, 0x200005, 0x1F0600);

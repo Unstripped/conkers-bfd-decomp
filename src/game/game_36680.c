@@ -25,7 +25,7 @@ extern s32 defaultLightActive;
 extern s32 pointType15List;
 extern s32 pointType24List;
 
-void func_150091D0(void) {
+void lightStateReset(void) {
     s32 i;
     lightList = 0;
     defaultLightActive = 1;
@@ -47,16 +47,16 @@ void func_150091D0(void) {
     fallbackAmountB = 0;
     func_100226F0(D_800DCD40, sizeof(D_800DCD40));
 }
-void func_15009334(u32);
+void scenePointInit(u32);
 extern u32 scenePointCount;
 
-void func_150092DC(void) {
+void scenePointsInit(void) {
     u32 index;
 
     index = 0;
     if (scenePointCount != 0) {
         do {
-            func_15009334(index);
+            scenePointInit(index);
             index += 1;
         } while (index < scenePointCount);
     }
@@ -80,10 +80,10 @@ typedef struct Game36680PointLink {
 
 extern Game36680Point *scenePointTable;
 void *func_10003C40(s32, s32, s32, s32);
-void func_1500AB5C(s32);
-void func_1500A94C(s32, s32);
+void scenePointRunAction(s32);
+void lightEffectSpawn(s32, s32);
 
-void func_15009334(u32 index) {
+void scenePointInit(u32 index) {
     s32 type;
     s32 bgr[3];
     u32 color;
@@ -111,7 +111,7 @@ void func_15009334(u32 index) {
         case 10:
             lightSetDefaultColor(bgr[2], bgr[1], bgr[0], 0);
             if (scenePointTable[index].action != 0) {
-                func_1500AB5C(scenePointTable[index].action);
+                scenePointRunAction(scenePointTable[index].action);
             }
             break;
         case 9:
@@ -125,7 +125,7 @@ void func_15009334(u32 index) {
             duration = (scenePointTable[index].action >> 16) & 0xFFFF;
             light = func_1515D5AC(x, y, z, settings, bgr[2], bgr[1], bgr[0], strength, enabled, duration);
             if (light != 0 && callback != 0) {
-                func_1500A94C((s32)light, callback);
+                lightEffectSpawn((s32)light, callback);
             }
             break;
         case 16:
@@ -188,7 +188,7 @@ void func_15009628(s32 light, s32 effectId) {
 }
 
 void func_1500969C(s32 light, u8 effectId) {
-    func_15161408(light, 0xFF, 1);
+    lightNodeCreateFollowPlacedObject(light, 0xFF, 1);
 }
 typedef struct {
     u8 bytes[5];
@@ -211,10 +211,10 @@ void func_150096C4(s32 light, s32 effectId) {
 void func_15009740(s32 light, u8 effectId) {
     func_15161494(light, 0xFF, 1);
 }
-void *func_151615F8();
+void *lightNodeCreateDropoutFlickerPreset();
 
 void func_15009768(s32 light, u8 effectId) {
-    func_151615F8(light, 0, 0, 0xE, 0xFF, 1);
+    lightNodeCreateDropoutFlickerPreset(light, 0, 0, 0xE, 0xFF, 1);
 }
 
 void func_150097A4(s32 light, u8 effectId) {
@@ -225,7 +225,7 @@ void func_150121C0(s32 arg0);
 void func_150097CC(s32 light, s32 effectId) {
     s32 effect;
 
-    effect = (s32) func_151615F8(light, 0, 2, 0xE, 0xFF, 1);
+    effect = (s32) lightNodeCreateDropoutFlickerPreset(light, 0, 2, 0xE, 0xFF, 1);
     if (effect != 0) {
         func_150121C0(effect);
     }
@@ -244,25 +244,25 @@ void func_15009870(s32 light, s32 effectId) {
     func_15108850(light);
 }
 void func_15009894(s32 light, u8 effectId) {
-    func_151615F8(light, 1, 0, 0xE, 0xFF, 1);
+    lightNodeCreateDropoutFlickerPreset(light, 1, 0, 0xE, 0xFF, 1);
 }
 void *func_15162034(s32 arg0, u8 arg1, s32 arg2);
 
 void func_150098D0(s32 light, u8 effectId) {
     func_15162034(light, 0xFF, 1);
 }
-void *func_151623F4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s8 arg4, s16 arg5, u8 arg6, s32 arg7);
+void *lightNodeCreateColorWavePreset(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s8 arg4, s16 arg5, u8 arg6, s32 arg7);
 
 void func_150098F8(s32 light, u8 effectId) {
-    func_151623F4(light, 1, 0x16, 0, -1, 0x12C, 0xFF, 1);
+    lightNodeCreateColorWavePreset(light, 1, 0x16, 0, -1, 0x12C, 0xFF, 1);
 }
-void *func_15162740(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4, s8 arg5, u8 arg6, s32 arg7);
+void *lightNodeCreateFlickerPreset(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4, s8 arg5, u8 arg6, s32 arg7);
 
 void func_15009944(s32 light, u8 effectId) {
-    func_15162740(light, 1, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 1, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void *func_10022EC0(void *, const void *, u32);
-s32 func_1516295C(s32, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightNodeCreateRampCycle(s32, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_80095B48[];
 extern u8 D_80095B4C[];
 extern u8 D_80095B50[];
@@ -272,7 +272,7 @@ void func_15009990(void *light, s32 effectId) {
     u8 payload[1];
 
     payload[0] = D_80095B50[effectId];
-    effect = func_1516295C((s32)light, D_80095B48[effectId], D_80095B4C[effectId], 2, 0x12C, 0xC, -1, 0, -1, 1, 1, 0xFF, 1);
+    effect = lightNodeCreateRampCycle((s32)light, D_80095B48[effectId], D_80095B4C[effectId], 2, 0x12C, 0xC, -1, 0, -1, 1, 1, 0xFF, 1);
     if (effect != 0) {
         func_10022EC0((u8 *)effect + 0x48, payload, 1);
     }
@@ -288,19 +288,19 @@ void func_15009A38(s32 light, s32 effectId) {
     descriptor.typeIndex = D_80095B27[effectId];
     lightNodeCreate(&descriptor, light, 0, 0xFF, 1);
 }
-void *func_15162FAC(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4, s8 arg5, u8 arg6, s32 arg7);
+void *lightNodeCreateFlashBurstsPreset(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4, s8 arg5, u8 arg6, s32 arg7);
 
 void func_15009AA0(s32 light, u8 effectId) {
-    func_15162FAC(light, 1, 0, 2, 0x12C, 0xD, 0xFF, 1);
+    lightNodeCreateFlashBurstsPreset(light, 1, 0, 2, 0x12C, 0xD, 0xFF, 1);
 }
 void func_15009AEC(s32 light, u8 effectId) {
-    func_15162740(light, 2, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 2, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_15009B38(s32 light, u8 effectId) {
-    func_15162740(light, 0x14, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 0x14, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_15009B84(s32 light, u8 effectId) {
-    func_15162740(light, 3, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 3, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 typedef struct Game36680LightParameters {
     s32 index;
@@ -310,7 +310,7 @@ typedef struct Game36680LightParameters {
 
 s32 func_15187EC0(s32, f32, u8, u8, u8, u8, u8, u8);
 /* These callers consume the allocation pointer left by lightNodeCreate. */
-void *func_1516387C(s32, u8, s8, s16, u8, s32, u8, s32);
+void *lightNodeCreateFromFields(s32, u8, s8, s16, u8, s32, u8, s32);
 
 void func_15009BD0(s32 light, s32 effectId) {
     void *result;
@@ -319,7 +319,7 @@ void func_15009BD0(s32 light, s32 effectId) {
     parameters.offset = 0.0f;
     parameters.radius = 90.0f;
     parameters.index = func_15187EC0(0, 0.0f, 0, 0, 0, 220, 220, 255);
-    result = func_1516387C(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
+    result = lightNodeCreateFromFields(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &parameters, 12);
     }
@@ -331,41 +331,41 @@ void func_15009C7C(s32 light, s32 effectId) {
     parameters.offset = 0.0f;
     parameters.radius = 50.0f;
     parameters.index = func_15187EC0(0, 0.0f, 0, 0, 0, 220, 220, 255);
-    result = func_1516387C(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
+    result = lightNodeCreateFromFields(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &parameters, 12);
     }
 }
-void *func_15163604(s32 arg0, u8 arg1, u8 arg2, s16 arg3, u8 arg4, s32 arg5, u8 arg6, s32 arg7);
+void *lightNodeCreatePulsePreset(s32 arg0, u8 arg1, u8 arg2, s16 arg3, u8 arg4, s32 arg5, u8 arg6, s32 arg7);
 
 void func_15009D28(s32 light, u8 effectId) {
-    func_15163604(light, 1, 5, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 1, 5, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_15009D6C(s32 light, u8 effectId) {
-    func_15163604(light, 2, 5, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 2, 5, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_15009DB0(s32 light, u8 effectId) {
-    func_15162740(light, 4, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 4, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_15009DFC(s32 light, u8 effectId) {
-    func_15162740(light, 5, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 5, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_15009E48(s32 light, u8 effectId) {
-    func_151615F8(light, 1, 1, 0xE, 0xFF, 1);
+    lightNodeCreateDropoutFlickerPreset(light, 1, 1, 0xE, 0xFF, 1);
 }
 void func_15009E84(s32 light, u8 effectId) {
-    func_15163604(light, 3, 5, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 3, 5, 0x12C, 0, 0, 0xFF, 1);
 }
-void func_1516381C(s32, u8, u8, s32);
+void lightNodeCreateTypeOnly(s32, u8, u8, s32);
 
 void func_15009EC8(void *light, u8 effectId) {
-    func_1516381C((s32) light, 0x20, 0xFF, 1);
+    lightNodeCreateTypeOnly((s32) light, 0x20, 0xFF, 1);
 }
 void func_15009EF4(s32 light, u8 effectId) {
-    func_151615F8(light, 1, 3, 0x23, 0xFF, 1);
+    lightNodeCreateDropoutFlickerPreset(light, 1, 3, 0x23, 0xFF, 1);
 }
 void func_15009F30(s32 light, u8 effectId) {
-    func_15163604(light, 4, 0x24, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 4, 0x24, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_15009F74(s32 light, s32 effectId) {
     void *result;
@@ -374,37 +374,37 @@ void func_15009F74(s32 light, s32 effectId) {
     parameters.offset = 0.0f;
     parameters.radius = 60.0f;
     parameters.index = func_15187EC0(1, 0.1f, 100, 100, 100, 255, 100, 100);
-    result = func_1516387C(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
+    result = lightNodeCreateFromFields(light, 2, 0x10, 0x12C, 0, 12, 255, 1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &parameters, 12);
     }
 }
 void func_1500A028(s32 light, u8 effectId) {
-    func_15163604(light, 5, 5, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 5, 5, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_1500A06C(s32 light, u8 effectId) {
-    func_15163604(light, 6, 5, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 6, 5, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_1500A0B0(s32 light, u8 effectId) {
-    func_15162740(light, 7, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 7, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_1500A0FC(s32 light, u8 effectId) {
-    func_15162740(light, 9, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 9, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_1500A148(s32 light, u8 effectId) {
-    func_15162740(light, 0xA, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 0xA, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_1500A194(s32 light, u8 effectId) {
-    func_15162740(light, 0xB, 0x26, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 0xB, 0x26, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_1500A1E0(s32 light, u8 effectId) {
-    func_151615F8(light, 1, 4, 0xE, 0xFF, 1);
+    lightNodeCreateDropoutFlickerPreset(light, 1, 4, 0xE, 0xFF, 1);
 }
 void func_1500A21C(s32 light, u8 effectId) {
-    func_15163604(light, 7, 5, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 7, 5, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_1500A260(s32 light, u8 effectId) {
-    func_15162FAC(light, 2, 0, 2, 0x12C, 0xD, 0xFF, 1);
+    lightNodeCreateFlashBurstsPreset(light, 2, 0, 2, 0x12C, 0xD, 0xFF, 1);
 }
 typedef struct Game36680FourBytes {
     u32 word;
@@ -417,56 +417,56 @@ void func_1500A2AC(void *light, s32 effectId) {
     indices = D_80095B70;
     func_151B8DB0(light, *((u8 *)&indices + effectId - 0x33), 0xFF, 1);
 }
-void *func_15164208(s32, u8, u8, s32);
+void *lightNodeCreateFlash(s32, u8, u8, s32);
 typedef struct Game36680TwoBytes {
     u16 half;
 } Game36680TwoBytes;
 extern Game36680TwoBytes lightFlashSelectors;
 
-void func_1500A2F4(s32 light, s32 effectId) {
+void lightSpawnFlash(s32 light, s32 effectId) {
     Game36680TwoBytes indices;
 
     indices = lightFlashSelectors;
-    func_15164208(light, *((u8 *)&indices + effectId - 0x38), 0xFF, 1);
+    lightNodeCreateFlash(light, *((u8 *)&indices + effectId - 0x38), 0xFF, 1);
 }
 void func_1500A33C(s32 light, u8 effectId) {
-    func_15163604(light, 8, 5, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 8, 5, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_1500A380(s32 light, u8 effectId) {
-    func_15163604(light, 9, 0x28, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 9, 0x28, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_1500A3C4(s32 light, u8 effectId) {
-    func_15162740(light, 0xF, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 0xF, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_1500A410(s32 light, u8 effectId) {
-    func_15163604(light, 0xA, 5, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 0xA, 5, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_1500A454(s32 light, u8 effectId) {
-    func_151615F8(light, 0, 5, 0xE, 0xFF, 1);
+    lightNodeCreateDropoutFlickerPreset(light, 0, 5, 0xE, 0xFF, 1);
 }
 void func_1500A490(s32 light, u8 effectId) {
-    func_15163604(light, 0xB, 5, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 0xB, 5, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_1500A4D4(s32 light, u8 effectId) {
-    func_15163604(light, 0xC, 0x29, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 0xC, 0x29, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_1500A518(s32 light, u8 effectId) {
-    func_15163604(light, 0xD, 0x29, 0x12C, 0, 0, 0xFF, 1);
+    lightNodeCreatePulsePreset(light, 0xD, 0x29, 0x12C, 0, 0, 0xFF, 1);
 }
 void func_1500A55C(s32 light, u8 effectId) {
-    func_151623F4(light, 1, 0x16, 0, -1, 0x12C, 0xFF, 1);
+    lightNodeCreateColorWavePreset(light, 1, 0x16, 0, -1, 0x12C, 0xFF, 1);
 }
 void func_1500A5A8(s32 light, u8 effectId) {
-    func_15162740(light, 0x11, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 0x11, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_1500A5F4(s32 light, u8 effectId) {
-    func_15162740(light, 0x12, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 0x12, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_1500A640(s32 light, u8 effectId) {
-    func_15162740(light, 0x13, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 0x13, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 void func_1500A68C(s32 light, u8 effectId) {
-    func_15162740(light, 0x15, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 0x15, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 typedef struct Game36680SixIndices {
     u8 bytes[6];
@@ -505,7 +505,7 @@ void func_1500A6D8(s32 light, s32 effectId) {
     }
 }
 void func_1500A79C(s32 light, u8 effectId) {
-    func_15162740(light, 0x16, 6, 0, 0x12C, 2, 0xFF, 1);
+    lightNodeCreateFlickerPreset(light, 0x16, 6, 0, 0x12C, 2, 0xFF, 1);
 }
 typedef struct Game36680AttachmentObject {
     u8 pad0[0x10];
@@ -541,15 +541,15 @@ void func_1500A7E8(s32 light, s32 effectId) {
     }
 }
 void func_1500A8C8(s32 light, u8 effectId) {
-    func_151615F8(light, 0, 6, 0xE, 0xFF, 1);
+    lightNodeCreateDropoutFlickerPreset(light, 0, 6, 0xE, 0xFF, 1);
 }
 void func_1500A904(s32 light, s32 effectId) {
-    func_151615F8(light, 1, (effectId - 0x50) & 0xFF, 0xE, 0xFF, 1);
+    lightNodeCreateDropoutFlickerPreset(light, 1, (effectId - 0x50) & 0xFF, 0xE, 0xFF, 1);
 }
 typedef void (*Func1500A94CCallback)(s32 arg0, s32 arg1);
 extern Func1500A94CCallback lightEffectSpawners[];
 
-void func_1500A94C(s32 light, s32 effectId) {
+void lightEffectSpawn(s32 light, s32 effectId) {
     Func1500A94CCallback callback;
 
     if ((effectId > 0) && (effectId < 0x59)) {
@@ -570,7 +570,7 @@ extern f32 D_80095BD0;
 extern f32 D_80095BD4;
 extern f32 D_80095BD8;
 
-void func_1500A990(s32 unused) {
+void lightDefaultColorWaveStartRandomPhase(s32 unused) {
     f32 parameters[12];
     f32 fraction;
     s32 seed;
@@ -602,7 +602,7 @@ void func_1500A990(s32 unused) {
 typedef void (*Func1500AB5CCallback)(s32 arg0);
 extern Func1500AB5CCallback pointActionCallbacks[];
 
-void func_1500AB5C(s32 kind) {
+void scenePointRunAction(s32 kind) {
     Func1500AB5CCallback callback;
 
     if ((kind > 0) && (kind < 6)) {

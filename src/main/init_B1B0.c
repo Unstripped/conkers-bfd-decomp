@@ -155,7 +155,7 @@ SequenceRecordState *sequenceRecordAlloc(s32 id) {
 SequenceRecordState *sequenceRecordAlloc(s32);
 void sequenceClearOwnerRefs(SequenceRecordState *);
 
-void func_8000B3D4(SequenceRecordState *incoming, SequenceRecordState *outgoing) {
+void sequenceRecordEnqueue(SequenceRecordState *incoming, SequenceRecordState *outgoing) {
     SequenceRecordState *found;
     SequenceRecordState **slot;
     SequenceRecordState *record;
@@ -202,7 +202,7 @@ void func_8000B3D4(SequenceRecordState *incoming, SequenceRecordState *outgoing)
         i++;
     } while (i != 3);
 }
-s32 func_8000B548(s32 *outIds) {
+s32 sequenceGetPlayingIds(s32 *outIds) {
     s32 count;
     s32 index;
 
@@ -221,7 +221,7 @@ extern s32 currentLevel;
 void func_800085B8(u8, s32, u8);
 void func_800088F0(u8, s32, s32);
 void func_80008790(u8, s32, u8, s32);
-void func_80011FA0(s32);
+void soundFilterRequest(s32);
 s32 func_8000E704(s32, s32, s32);
 
 s32 func_8000B638(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
@@ -256,7 +256,7 @@ s32 func_8000B638(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
         callbackState = 0;
     }
     if (currentLevel == 0x27) {
-        func_80011FA0(4);
+        soundFilterRequest(4);
         if (bit2 == 0) {
             bit2 = 2;
             func_8000E704(1, 1, 0xFFFF);
@@ -285,42 +285,40 @@ s32 func_8000B830(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
 }
 extern s32 D_80041F08;
 extern s32 D_80041F0C;
-s32 func_8000C530(s32, u8, f32, f32, f32);
-s32 func_8000E46C(s32, s32, s32, s32);
-s32 func_8000E588(s32, s32, s32);
-void func_8000DF68(s32, s32, s32);
+s32 sequenceCallbackEventTracks(s32, u8, f32, f32, f32);
+s32 sequenceSetTrackVolumePercent(s32, s32, s32, s32);
+s32 sequenceSetTrackVolumeNow(s32, s32, s32);
+void sequenceSetVolumeScale(s32, s32, s32);
 
 s32 func_8000B8B8(s32 callbackState, u8 channel, f32 x, f32 y, f32 z) {
     s32 volume;
 
     if (currentLevel == 4) {
         if ((callbackState & 1) && D_80041F0C == 0) {
-            func_8000E46C(0x13, 0, 0x1000, 0);
+            sequenceSetTrackVolumePercent(0x13, 0, 0x1000, 0);
             callbackState &= ~1;
         } else if (D_80041F0C != 0) {
             volume = D_80041F08 / D_80041F0C / 80;
             if (volume >= 0x65) {
                 volume = 0x64;
             }
-            func_8000E588(0x13, volume, 0x1000);
+            sequenceSetTrackVolumeNow(0x13, volume, 0x1000);
             callbackState |= 1;
         }
         D_80041F08 = 0;
         D_80041F0C = 0;
         if (!(callbackState & 2)) {
-            func_8000DF68(0x13, 0, 1);
-            func_8000DF68(0x13, 0x8000, 0);
+            sequenceSetVolumeScale(0x13, 0, 1);
+            sequenceSetVolumeScale(0x13, 0x8000, 0);
             callbackState |= 2;
         }
         return callbackState;
     }
-    return func_8000C530(callbackState, channel, x, y, z);
+    return sequenceCallbackEventTracks(callbackState, channel, x, y, z);
 }
-s32 func_8000E588(s32, s32, s32);
-s32 func_8000C530(s32, u8, f32, f32, f32);
 s32 soundListenerPanVolume(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 
-s32 func_8000BA18(s32 callbackState, s32 channel, f32 x, f32 y, f32 z) {
+s32 sequenceCallbackTracksFadeInNearPoint(s32 callbackState, s32 channel, f32 x, f32 y, f32 z) {
     s32 volume;
     s32 pan;
     s32 state;
@@ -333,14 +331,14 @@ s32 func_8000BA18(s32 callbackState, s32 channel, f32 x, f32 y, f32 z) {
     volume = (volume << 16) & 0xFF000000;
     if (callbackState != volume) {
         callbackState = volume;
-        func_8000E588(0x4D, (u32)volume >> 24, 0x6000);
+        sequenceSetTrackVolumeNow(0x4D, (u32)volume >> 24, 0x6000);
     }
-    state = func_8000C530(state, (u8)channel, x, y, z);
+    state = sequenceCallbackEventTracks(state, (u8)channel, x, y, z);
     state &= 0xFFFFFF;
     callbackState |= state;
     return callbackState;
 }
-s32 func_8000BAFC(s32 callbackState, s32 channel, f32 x, f32 y, f32 z) {
+s32 sequenceCallbackTracksFadeOutNearPoint(s32 callbackState, s32 channel, f32 x, f32 y, f32 z) {
     s32 volume;
     s32 pan;
     s32 state;
@@ -352,9 +350,9 @@ s32 func_8000BAFC(s32 callbackState, s32 channel, f32 x, f32 y, f32 z) {
     volume = ((0x7FFF - volume) << 16) & 0xFF000000;
     if (callbackState != volume) {
         callbackState = volume;
-        func_8000E588(0x93, (u32)volume >> 24, 0x6000);
+        sequenceSetTrackVolumeNow(0x93, (u32)volume >> 24, 0x6000);
     }
-    state = func_8000C530(state, (u8)channel, x, y, z);
+    state = sequenceCallbackEventTracks(state, (u8)channel, x, y, z);
     state &= 0xFFFFFF;
     callbackState |= state;
     return callbackState;
@@ -447,7 +445,6 @@ void func_800086FC(u8, u8, u8);
 void func_80008744(u8, u8, u8);
 void func_8000886C(u8, s32, u8);
 void func_80008F24(u8);
-void func_80011FA0(s32);
 
 s32 func_8000BF60(u32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     s32 mode;
@@ -466,7 +463,7 @@ s32 func_8000BF60(u32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     if (!(callbackState & 0x80)) {
         sequenceSetTargetVolume(0x22, 0x5DC0);
         if (D_800C35EA == 1) {
-            func_8000DF68(0x22, 0x14, 1);
+            sequenceSetVolumeScale(0x22, 0x14, 1);
         }
         callbackState = 0x80;
         initialized = 1;
@@ -533,13 +530,13 @@ s32 func_8000BF60(u32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
                     callbackState = countdown | 0x80;
                 }
             }
-            func_8000E46C(0x22, 0x64, 0xFE0, 0);
+            sequenceSetTrackVolumePercent(0x22, 0x64, 0xFE0, 0);
             break;
         case 2:
             callbackState = 0xF8;
-            func_80011FA0(4);
+            soundFilterRequest(4);
             func_8000E704(0x22, 1, 0xFFFF);
-            func_8000E46C(0x22, 0, 0xFE0, initialized);
+            sequenceSetTrackVolumePercent(0x22, 0, 0xFE0, initialized);
             break;
         }
     }
@@ -597,7 +594,7 @@ void func_800086FC(u8, u8, u8);
 void func_80008744(u8, u8, u8);
 void func_80008824(u8, u8, u8);
 
-s32 func_8000C530(s32 callbackState, u8 channel, f32 x, f32 y, f32 z) {
+s32 sequenceCallbackEventTracks(s32 callbackState, u8 channel, f32 x, f32 y, f32 z) {
     s32 oldMode;
     s32 mode;
     s32 countdown;
@@ -671,7 +668,7 @@ s32 func_8000C530(s32 callbackState, u8 channel, f32 x, f32 y, f32 z) {
 extern s32 D_8002B070;
 extern f32 D_8002C238;
 f32 sqrtf(f32);
-void func_8000D96C(s32, s32, s32);
+void sequenceTransition(s32, s32, s32);
 
 s32 func_8000C7E8(s32 callbackState, s32 channel, f32 x, s32 unusedY, f32 z) {
     f32 distance;
@@ -682,7 +679,7 @@ s32 func_8000C7E8(s32 callbackState, s32 channel, f32 x, s32 unusedY, f32 z) {
             if (sequenceChannelRecordById(9) == 0) {
                 func_8000E704(0x3E, 0, 0xFFFF);
                 sequenceSetTargetVolume(0x3E, 0x7FFF);
-                func_8000D96C(0x3D, 0x3E, 4);
+                sequenceTransition(0x3D, 0x3E, 4);
             }
             return 2;
         }
@@ -706,7 +703,7 @@ s32 func_8000C7E8(s32 callbackState, s32 channel, f32 x, s32 unusedY, f32 z) {
     return callbackState;
 }
 
-s32 func_8000C934(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
+s32 sequenceCallbackFadeOutNearPoint(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     union {
         s32 output[1];
         s32 value;
@@ -735,7 +732,7 @@ s32 func_8000C934(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     return result.value | 0x80000000;
 }
 
-s32 func_8000CA18(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
+s32 sequenceCallbackFadeInNearPoint(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     s32 value;
 
     if (currentLevel == 0x37) {
@@ -755,7 +752,6 @@ s32 func_8000CA18(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     }
     return value | 0x80000000;
 }
-void func_80011FA0(s32);
 void func_80008790(u8, s32, u8, s32);
 
 s32 func_8000CAE4(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
@@ -764,7 +760,7 @@ s32 func_8000CAE4(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     bit2 = callbackState & 2;
     callbackState &= 1;
     if (currentLevel == 0x42) {
-        func_80011FA0(4);
+        soundFilterRequest(4);
         if (callbackState == 0) {
             callbackState = 1;
             func_8000E704(0x58, 1, 0xFFFF);
@@ -790,7 +786,7 @@ void func_8000CBA8(s32 arg0) {
         channelSequenceRecords[1]->duration = 0x500;
     }
 }
-void func_8000CBF0(s32 target, s32 duration, s32 channelMask) {
+void sequenceSetDuckScale(s32 target, s32 duration, s32 channelMask) {
     SequenceRecordState **slot;
     SequenceRecordState *record;
     s32 i;
@@ -860,7 +856,7 @@ extern SequenceModeEntry D_8002B078[];
 extern u8 D_800418AC[];
 s32 func_8000853C(u8);
 
-s32 func_8000CDA0(u8 mask, SequenceRecordState *record) {
+s32 sequenceCueBitsReached(u8 mask, SequenceRecordState *record) {
     if (mask == 0) {
         return 1;
     }
@@ -995,14 +991,14 @@ void func_8000CEAC(s32 arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_8000CEAC */
 #pragma GLOBAL_ASM("asm/nonmatchings/main/init_B1B0/func_8000CEAC.s")
-s32 func_8000CDA0(u8, SequenceRecordState *);
-void func_8000B3D4(SequenceRecordState *, SequenceRecordState *);
+s32 sequenceCueBitsReached(u8, SequenceRecordState *);
+void sequenceRecordEnqueue(SequenceRecordState *, SequenceRecordState *);
 void func_80008C6C(u8, u8);
 void func_80008660(u8, u8, u8, s32);
 void func_80008C04(u8, u8, s32);
 s32 func_80008CE8(u8, s32);
 
-void func_8000D2F8(s32 channelId, f32 x, f32 y, f32 z) {
+void sequenceChannelUpdate(s32 channelId, f32 x, f32 y, f32 z) {
     s32 status;
     SequenceRecordState **slot;
     SequenceRecordState *record;
@@ -1030,7 +1026,7 @@ void func_8000D2F8(s32 channelId, f32 x, f32 y, f32 z) {
     record = *slot;
     if (record != 0) {
         if (record->field24 != 0 &&
-            func_8000CDA0(((u8 *)record)[0x23], record->owner)) {
+            sequenceCueBitsReached(((u8 *)record)[0x23], record->owner)) {
             func_80008C6C(channel, (u8)((*slot)->field24 - 1));
             record = *slot;
             if (((u32)record->volumeOverride) != 0) {
@@ -1052,7 +1048,7 @@ void func_8000D2F8(s32 channelId, f32 x, f32 y, f32 z) {
         child = record->queued;
         if (child != 0) {
             if (record->id == 0) {
-                if (func_8000CDA0(((u8 *)child)[0x1B], child->owner)) {
+                if (sequenceCueBitsReached(((u8 *)child)[0x1B], child->owner)) {
                     (*slot)->id = -1;
                     sequenceClearOwnerRefs(*slot);
                     child = (*slot)->queued;
@@ -1060,7 +1056,7 @@ void func_8000D2F8(s32 channelId, f32 x, f32 y, f32 z) {
                         if (func_80008CE8(channel, child->id) == -1) {
                             (*slot)->queued->owner = 0;
                             (*slot)->queued->startMask = 0;
-                            func_8000B3D4((*slot)->queued, 0);
+                            sequenceRecordEnqueue((*slot)->queued, 0);
                             (*slot)->queued = 0;
                             *slot = 0;
                         } else {
@@ -1103,7 +1099,7 @@ void func_8000D2F8(s32 channelId, f32 x, f32 y, f32 z) {
                         *slot = 0;
                     }
                 }
-            } else if (func_8000CDA0(((u8 *)child)[0x1B], child->owner)) {
+            } else if (sequenceCueBitsReached(((u8 *)child)[0x1B], child->owner)) {
                 (*slot)->pauseMode = 0;
                 func_80008F24(channel);
             }
@@ -1123,7 +1119,7 @@ void func_8000D2F8(s32 channelId, f32 x, f32 y, f32 z) {
                     record = *slot;
                 }
             }
-            if (func_8000CDA0(((u8 *)record)[0x1F], record->owner)) {
+            if (sequenceCueBitsReached(((u8 *)record)[0x1F], record->owner)) {
                 record = *slot;
                 (*slot)->current4C = approachValue(record->current4C, record->value, (u16)record->duration);
                 record = *slot;
@@ -1148,9 +1144,9 @@ extern s8 sequenceAllPaused;
 extern u16 mp3ClipId;
 s32 func_851F2CDC(void);
 void func_8000CEAC(s32);
-void func_8000D2F8(s32, f32, f32, f32);
+void sequenceChannelUpdate(s32, f32, f32, f32);
 
-void func_8000D758(f32 x, f32 y, f32 z) {
+void sequenceFrameUpdate(f32 x, f32 y, f32 z) {
     SequenceVolumeEntry *entries;
     s32 mask5;
     s32 mask40;
@@ -1189,18 +1185,18 @@ void func_8000D758(f32 x, f32 y, f32 z) {
             }
         }
         if (mask5 != 0) {
-            func_8000CBF0(0x1770, 0x400, mask5 ^ 0xFF ^ mask40);
-            func_8000CBF0(0x8000, 0x6400, mask5);
+            sequenceSetDuckScale(0x1770, 0x400, mask5 ^ 0xFF ^ mask40);
+            sequenceSetDuckScale(0x8000, 0x6400, mask5);
         } else if (mask34 != 0) {
-            func_8000CBF0(0x1F4, 0x400, mask34 ^ 0xFF);
-            func_8000CBF0(0x8000, 0x800, mask34);
+            sequenceSetDuckScale(0x1F4, 0x400, mask34 ^ 0xFF);
+            sequenceSetDuckScale(0x8000, 0x800, mask34);
         } else if (func_851F2CDC() == 1 &&
                    (mp3ClipId < 0x7D || mp3ClipId >= 0x81) &&
                    mp3ClipId < 0x1C9 && mp3ClipId != 0x170 &&
                    mp3ClipId != 0x171) {
-            func_8000CBF0(0x36B0, 0x200, mask12 ^ 0xFF);
+            sequenceSetDuckScale(0x36B0, 0x200, mask12 ^ 0xFF);
         } else {
-            func_8000CBF0(0x8000, 0x800, 0xFF);
+            sequenceSetDuckScale(0x8000, 0x800, 0xFF);
         }
         i = 0;
         do {
@@ -1209,13 +1205,13 @@ void func_8000D758(f32 x, f32 y, f32 z) {
         } while (i < 3);
         i = 0;
         do {
-            func_8000D2F8(i, x, y, z);
+            sequenceChannelUpdate(i, x, y, z);
             i++;
         } while (i != 3);
     }
 }
 
-void func_8000D96C(s32 incomingId, s32 outgoingId, s32 transition) {
+void sequenceTransition(s32 incomingId, s32 outgoingId, s32 transition) {
     SequenceRecordState *outgoing;
     SequenceRecordState *incoming;
     s32 sync;
@@ -1293,7 +1289,7 @@ lookup_outgoing:
                     }
                     incoming->owner = outgoing;
                     incoming->startMask = 2;
-                    func_8000B3D4(incoming, 0);
+                    sequenceRecordEnqueue(incoming, 0);
                 }
                 if (transition == 6) {
                     if (incomingId != 0) {
@@ -1324,7 +1320,7 @@ lookup_outgoing:
                     }
                     incoming->startMask = 0x80;
                     incoming->owner = outgoing;
-                    func_8000B3D4(incoming, outgoing);
+                    sequenceRecordEnqueue(incoming, outgoing);
                 }
             }
         } else {
@@ -1380,13 +1376,12 @@ simple_transition:
                 outgoing->duration56 = 0x200;
             }
         }
-        func_8000B3D4(incoming, outgoing);
+        sequenceRecordEnqueue(incoming, outgoing);
     }
 }
-void func_8000DEC4(void);
-void func_8000D96C(s32, s32, s32);
+void sequenceClearQueued(void);
 
-void func_8000DE1C(s32 id, s32 transition) {
+void sequenceStop(s32 id, s32 transition) {
     s32 count;
     s32 i;
     s32 ids[3];
@@ -1394,21 +1389,21 @@ void func_8000DE1C(s32 id, s32 transition) {
 
     id &= 0xFFF;
     if (id == 0) {
-        func_8000DEC4();
-        count = func_8000B548(ids);
+        sequenceClearQueued();
+        count = sequenceGetPlayingIds(ids);
         for (i = 0; i < count; i++) {
             value = ids[i];
             if (value > 0) {
-                func_8000D96C(0, value, transition);
+                sequenceTransition(0, value, transition);
             }
         }
     } else {
-        func_8000D96C(0, id, transition);
+        sequenceTransition(0, id, transition);
     }
 }
 s32 func_8000853C(u8);
 
-void func_8000DEC4(void) {
+void sequenceClearQueued(void) {
     s32 index;
 
     for (index = 0; index < 12; index++) {
@@ -1425,7 +1420,7 @@ void func_8000DEC4(void) {
     }
 }
 
-void func_8000DF68(s32 id, s32 volume, s32 fadeTicks) {
+void sequenceSetVolumeScale(s32 id, s32 volume, s32 fadeTicks) {
     SequenceRecordState *record;
 
     record = sequenceRecordById(id);
@@ -1460,7 +1455,7 @@ void func_800084D8(u8);
 void func_80008F58(u8);
 void sequenceChannelApplyVolume(s32);
 
-void func_8000E054(s32 id, s32 pause) {
+void sequenceSetPausedById(s32 id, s32 pause) {
     SequenceRecordState *record;
 
     record = sequenceChannelRecordById(id);
@@ -1537,14 +1532,14 @@ void func_8000E17C(void) {
         id = sequenceRecordPool[index].id;
         if (id > 0) {
             if (((sequenceVolumeEntries[id].flags & ~0xF0) == 1 || (sequenceVolumeEntries[id].flags & ~0xF0) == 3) && sequenceRecordPool[index].index != -1) {
-                func_8000DE1C(id, 4);
+                sequenceStop(id, 4);
             }
         }
         index++;
     } while ((SequenceRecordState *)sequenceEventQueues != &sequenceRecordPool[index]);
 }
 
-void func_8000E2F4(s32 pause) {
+void sequenceSetAllPaused(s32 pause) {
     s32 i;
     u8 channel;
 
@@ -1585,7 +1580,7 @@ void sequenceSetTargetVolume(s32 id, s32 volume) {
 }
 void func_8000886C(u8, s32, u8);
 
-s32 func_8000E46C(s32 id, s32 percent, s32 trackMask, s32 fade) {
+s32 sequenceSetTrackVolumePercent(s32 id, s32 percent, s32 trackMask, s32 fade) {
     SequenceRecordState *record;
     s32 i;
 
@@ -1624,7 +1619,7 @@ s32 func_8000E46C(s32 id, s32 percent, s32 trackMask, s32 fade) {
 }
 void func_8000886C(u8, s32, u8);
 
-s32 func_8000E588(s32 id, s32 percent, s32 trackMask) {
+s32 sequenceSetTrackVolumeNow(s32 id, s32 percent, s32 trackMask) {
     SequenceRecordState *record;
 
     record = sequenceRecordById(id);
@@ -1651,7 +1646,7 @@ s32 func_8000E588(s32 id, s32 percent, s32 trackMask) {
 }
 void func_80008C6C(u8, u8);
 
-s32 func_8000E654(s32 id, s32 arg1, s32 arg2, s32 ownerId) {
+s32 sequenceJumpToMarker(s32 id, s32 arg1, s32 arg2, s32 ownerId) {
     SequenceRecordState *record;
     SequenceRecordState *owner;
 
@@ -1694,7 +1689,7 @@ void func_8000E75C(s32 arg0) {
 extern s32 D_80041F08;
 extern s32 D_80041F0C;
 
-s32 func_8000E770(s32 *arg0, s32 *arg1) {
+s32 sequenceEventGet(s32 *arg0, s32 *arg1) {
     if (arg0 != 0) {
         *arg0 = D_80041F08;
     }
@@ -1703,7 +1698,7 @@ s32 func_8000E770(s32 *arg0, s32 *arg1) {
     }
     return sequenceEventFlags;
 }
-void func_8000E7A0(s32 event, s32 eventData) {
+void sequenceEventPost(s32 event, s32 eventData) {
     if (((u32)event & 1U) == 1U) {
         sequenceEventFlags |= 1;
     } else if (event & 2) {
@@ -1726,14 +1721,14 @@ void func_8000E7A0(s32 event, s32 eventData) {
         sequenceEventFlags |= 0x10;
     }
 }
-void func_8000E8C4(s32 event) {
+void sequenceEventClear(s32 event) {
     if ((event & 1) == 1) {
         sequenceEventFlags &= ~1;
     }
 }
 extern u8 D_800418AC[];
 
-s32 func_8000E8F0(s32 id) {
+s32 sequenceGetCueBits(s32 id) {
     SequenceRecordState *record;
 
     record = sequenceChannelRecordById(id);
@@ -1750,7 +1745,7 @@ extern s32 D_800418A0[];
 extern u8 D_800419A0;
 void func_80008F24(u8);
 
-void func_8000E934(void) {
+void sequenceReset(void) {
     u32 i;
     s32 j;
     s32 index;
@@ -1773,7 +1768,7 @@ void func_8000E934(void) {
     }
 }
 
-u16 func_8000EA94(s32 arg0) {
+u16 sequenceStartForSoundMode(s32 arg0) {
     u16 selection;
 
     if (arg0 == 0) {
@@ -1783,6 +1778,6 @@ u16 func_8000EA94(s32 arg0) {
     } else if (arg0 == 1) {
         selection = 0x53;
     }
-    func_8000D96C(selection, 0, 0);
+    sequenceTransition(selection, 0, 0);
     return selection;
 }

@@ -371,7 +371,7 @@ f32 func_15047D60(f32);
 f32 func_15047C00(f32);
 void func_150A8050(void *, f32, f32, f32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-s32 func_151454BC(u8, f32, void *);
+s32 cameraPointWithinRadius(u8, f32, void *);
 extern u8 D_800BE9EB;
 extern f32 frameDelta;
 
@@ -381,7 +381,7 @@ void func_15159C08(u8 *arg0) {
     Game159C08Motion motion;
 
     emitter = (f32 *)(arg0 + 0x28);
-    if (!func_151454BC(D_800BE9EB, 3000.0f, emitter)) {
+    if (!cameraPointWithinRadius(D_800BE9EB, 3000.0f, emitter)) {
         return;
     }
     emitter[10] += (emitter[11] + randomUnitFloat() * emitter[12]) * frameDelta;

@@ -72,7 +72,7 @@ typedef struct {
 } AudioSoundConfig;
 
 void func_800046E4(u32, void *, u32);
-void func_80008F90(AudioDriverConfig *, s32, AudioDeviceConfig *);
+void audioDriverInit(AudioDriverConfig *, s32, AudioDeviceConfig *);
 void func_80012820(AudioHeap *, u8 *, s32);
 void *func_80012844(u8 *, s32, AudioHeap *, s32, s32);
 void func_800128D0(SequenceFile *, u8 *);
@@ -125,7 +125,7 @@ void func_80008180(void) {
     deviceConfig.frames = 1;
     deviceConfig.maxCommands = 0xC00;
     driverConfig.waveBase = func_8502B020(0, 2, 0x17, 2);
-    func_80008F90(&driverConfig, 0xC, &deviceConfig);
+    audioDriverInit(&driverConfig, 0xC, &deviceConfig);
     bankSize = func_8502B9B4(2, 0x17, 0);
     bankFile = (AudioBankFile *)func_80003C40(bankSize, 0xFF, 2, 0);
     func_8502B8E0(bankFile, bankSize, 2, 0x17, 0);

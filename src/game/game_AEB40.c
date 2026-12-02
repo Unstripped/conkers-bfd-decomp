@@ -433,11 +433,11 @@ s32 func_15081C20(Vec3f *rayStart, Vec3f *rayDir, struct127 *actor, Vec3f *entry
             delta.x = entry->x - rayStart->x;
             delta.y = entry->y - rayStart->y;
             delta.z = entry->z - rayStart->z;
-            *entryDist = func_15143E64(&delta);
+            *entryDist = vec3Length(&delta);
             delta.x = normal->x - rayStart->x;
             delta.y = normal->y - rayStart->y;
             delta.z = normal->z - rayStart->z;
-            *normalDist = func_15143E64(&delta);
+            *normalDist = vec3Length(&delta);
         }
     }
     return 1;
@@ -462,7 +462,7 @@ s32 func_150EB484(void *, void *, void *);
 void func_15104608(f32, f32, f32, s32);
 void func_1506AC8C(void *, s32, s32);
 void func_151D3480(void *, void *, void *, u8, u8, s32);
-void func_15145974(void *, f32 *, f32 *);
+void directionToYawPitch(void *, f32 *, f32 *);
 void func_150B5C38(void *, s32, s32);
 void func_150B6754(u8, s32);
 void func_1507DE4C(void *);
@@ -565,7 +565,7 @@ s32 func_15081E78(struct127 *attacker, HitAEB40 *hit, u32 weapon) {
     if (weapon == 7 && currentLevel == 0x2B) {
         sound = 0x27;
     }
-    func_15145974(&hit->direction, &yaw, &pitch);
+    directionToYawPitch(&hit->direction, &yaw, &pitch);
     if (hit->type == 2) {
         if (target->id == 0x94) {
             doEffect = 0;
@@ -811,7 +811,7 @@ s32 func_150859AC(s16, s16);
 void func_15083384(GameAEB40Actor *actor, s32 appearance);
 void func_150832AC(GameAEB40Actor *actor);
 s32 func_15084CB0(s32 model);
-s32 func_1514D15C(struct127 *);
+s32 actorEffectsSetup(struct127 *);
 void func_15084C30(GameAEB40Actor *actor);
 extern s8 D_8008FE44[];
 extern s8 D_800D2130;
@@ -994,7 +994,7 @@ s32 actorSpawnFromDescriptor(GameAEB40Descriptor *descriptor, s32 descriptorInde
         if (currentLevel == 0x1D) {
             actor->field_66 &= ~0x20;
         }
-        func_1514D15C((struct127 *)actor);
+        actorEffectsSetup((struct127 *)actor);
         kind = func_150849A0(actor);
         found = 0;
         for (i = 0; i < 2; i++) {

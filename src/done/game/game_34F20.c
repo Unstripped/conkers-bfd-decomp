@@ -65,8 +65,8 @@ void func_15008930(s32);
 void func_15008A60(void);
 void func_15008DD0(void);
 void func_15009150(s32);
-void func_150091D0(void);
-void func_150092DC(void);
+void lightStateReset(void);
+void scenePointsInit(void);
 void func_1500BE68(void);
 void func_1500C2A0(void);
 void func_1500E470(s32);
@@ -226,7 +226,7 @@ void func_15007B3C(void) {
     }
     previousLevel = currentLevel;
     currentLevel = nextLevel;
-    func_150091D0();
+    lightStateReset();
     func_15187F90();
     frameDeltaHistoryIndex = 0;
     frameDeltaHistoryCount = 0;
@@ -290,7 +290,7 @@ void func_15007B3C(void) {
     }
     func_1500E70C(currentLevel);
     func_150163D0(currentLevel);
-    func_150092DC();
+    scenePointsInit();
     func_15000AD0(currentLevel);
     if (currentLevel == 0x1D) {
         menuClearPreviewActors();

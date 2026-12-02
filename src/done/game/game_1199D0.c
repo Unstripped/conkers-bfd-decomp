@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_complete_callback_clusters.md
  */
 
-void func_151432BC(void *, f32 *, f32 *, f32 *, f32 *);
+void scenePointVolumeRandomColumn(void *, f32 *, f32 *, f32 *, f32 *);
 void *func_10022EC0(void *, const void *, u32);
 f32 randomUnitFloat(void);
 extern f32 frameDelta;
@@ -36,7 +36,7 @@ void func_150EC520(u8 *arg0) {
             point.w = 0.0f;
             do {
                 void *spawned;
-                func_151432BC(state->shape, &point.x, &point.z, &upper, &point.y);
+                scenePointVolumeRandomColumn(state->shape, &point.x, &point.z, &upper, &point.y);
                 spawned = effectTimedCreate(randomU32() % 131U + 0x50, -1, 0x5A, -1, 1, 0, 0x10, arg0[0xC], arg0[1]);
                 if (spawned != NULL) {
                     func_10022EC0((u8 *)spawned + 0x28, &point, 0x10);

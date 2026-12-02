@@ -423,7 +423,7 @@ void func_151B0B88(u8 *arg0) {
     }
 }
 s32 collisionFindGround(f32 *, u16, f32, void *);
-void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
+void particleSplatSpawn(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 extern f32 D_800AA2F0;
 extern f32 D_800AA2F4;
 extern f32 D_800AA2F8;
@@ -488,7 +488,7 @@ s32 func_151B118C(void *arg0) {
             effectSize = (*(f32 *)(motion + 0x14) + *(f32 *)(motion + 0x1C) * 0.5f +
                           (*(f32 *)(motion + 0x18) + *(f32 *)(motion + 0x20) * 0.5f)) * 0.5f;
             if (randomU32() & 1) {
-                func_151D9B8C(motion[0x25], effectSize * D_800AA2F4,
+                particleSplatSpawn(motion[0x25], effectSize * D_800AA2F4,
                              *((u8 *)arg0 + 0x5C), (s32)((u8 *)arg0 + 0x7C),
                              effectPosition, 0x64, 0, 1, 0,
                              *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));

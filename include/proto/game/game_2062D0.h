@@ -46,14 +46,14 @@ s32 func_151D8FE0(void);
 #ifndef PROTO_SKIP_func_151D9014
 void *func_151D9014(f32 *, f32 *, u8, f32, s16, u8, f32, u8, f32, f32, u8, s32, u8, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151D93F4
-s32 func_151D93F4(s32, s32);
+#ifndef PROTO_SKIP_particleUpdateWobbleAndGroundHit
+s32 particleUpdateWobbleAndGroundHit(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_151D9450
-s32 func_151D9450(void *, void *);
+#ifndef PROTO_SKIP_particleUpdateWobble
+s32 particleUpdateWobble(void *, void *);
 #endif
-#ifndef PROTO_SKIP_func_151D9534
-s32 func_151D9534(u8 *, s32);
+#ifndef PROTO_SKIP_particleResolveGroundHit
+s32 particleResolveGroundHit(u8 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D97A8
 u8 func_151D97A8(void);
@@ -91,11 +91,11 @@ u8 func_151D9ADC(void);
 #ifndef PROTO_SKIP_func_151D9B34
 u8 func_151D9B34(void);
 #endif
-#ifndef PROTO_SKIP_func_151D9B8C
-void func_151D9B8C(u8, f32, u8, s32, f32 *, s16, u8, u8, u8, u8, s32);
+#ifndef PROTO_SKIP_particleSplatSpawn
+void particleSplatSpawn(u8, f32, u8, s32, f32 *, s16, u8, u8, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151D9EB0
-void func_151D9EB0(u8 *);
+#ifndef PROTO_SKIP_particleUpdateDripEmitter
+void particleUpdateDripEmitter(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_151D9FC0
 void func_151D9FC0(u8, f32, u8, s32, f32 *, u8, s32);
@@ -106,8 +106,8 @@ void *func_151DA08C(u8, f32, f32, u8, s16, s32, f32 *, s32, s32);
 #ifndef PROTO_SKIP_func_151DA368
 s32 func_151DA368(struct Game1DA368Owner *);
 #endif
-#ifndef PROTO_SKIP_func_151DA6A8
-s32 func_151DA6A8(u8 *);
+#ifndef PROTO_SKIP_particleUpdateSizeDecay
+s32 particleUpdateSizeDecay(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_151DA938
 s32 func_151DA938(u8 *, s32, s32, s32, f32, s32);
@@ -118,11 +118,11 @@ s32 func_151DAA88(void *, s32, s32, s32, f32, s32);
 #ifndef PROTO_SKIP_func_151DAB58
 void func_151DAB58(u8, f32, u8, f32 *, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151DADA0
-s32 func_151DADA0(void *);
+#ifndef PROTO_SKIP_particleUpdateSquashStretch
+s32 particleUpdateSquashStretch(void *);
 #endif
-#ifndef PROTO_SKIP_func_151DAE28
-void *func_151DAE28(struct Game2062D0QuadMesh *, s16);
+#ifndef PROTO_SKIP_quadVertexGenerateUprightBillboard
+void *quadVertexGenerateUprightBillboard(struct Game2062D0QuadMesh *, s16);
 #endif
 #ifndef PROTO_SKIP_func_151DB004
 void func_151DB004(void *);

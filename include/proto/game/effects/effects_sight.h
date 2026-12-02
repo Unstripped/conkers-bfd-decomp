@@ -9,32 +9,32 @@ struct SightEffect20;
 struct SightEffect;
 struct SightMessage;
 struct SightSpawnOwner;
-#ifndef PROTO_SKIP_func_151C71A0
-s32 func_151C71A0(struct Sight71Parameters *);
+#ifndef PROTO_SKIP_sightBeamSpawnFromScenePoint
+s32 sightBeamSpawnFromScenePoint(struct Sight71Parameters *);
 #endif
 #ifndef PROTO_SKIP_sightBeamSpawn
 s32 sightBeamSpawn(f32 *, s16 *, f32 *, s16 *, void *, void *, u8, u8, u8, u8, s16, s16, s16, u8, u8, u8, u8, u8, u8, f32, f32, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151C7E98
-void *func_151C7E98(void *, s16);
+#ifndef PROTO_SKIP_sightBeamBuildVertices
+void *sightBeamBuildVertices(void *, s16);
 #endif
-#ifndef PROTO_SKIP_func_151C82D0
-s32 func_151C82D0(void *);
+#ifndef PROTO_SKIP_sightBeamUpdate
+s32 sightBeamUpdate(void *);
 #endif
-#ifndef PROTO_SKIP_func_151C8674
-void func_151C8674(void *, s32);
+#ifndef PROTO_SKIP_sightBeamNotifyActor
+void sightBeamNotifyActor(void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_151C86AC
-void func_151C86AC(void *, void *, u8);
+#ifndef PROTO_SKIP_sightBeamMessage
+void sightBeamMessage(void *, void *, u8);
 #endif
-#ifndef PROTO_SKIP_func_151C87AC
-s32 func_151C87AC(void *, s32, s32, s32, s32, s32, s16 *);
+#ifndef PROTO_SKIP_sightBeamSoundUpdate
+s32 sightBeamSoundUpdate(void *, s32, s32, s32, s32, s32, s16 *);
 #endif
-#ifndef PROTO_SKIP_func_151C87E0
-s32 func_151C87E0(u8 *, void *);
+#ifndef PROTO_SKIP_sightBeamHitsActor
+s32 sightBeamHitsActor(u8 *, void *);
 #endif
-#ifndef PROTO_SKIP_func_151C899C
-void func_151C899C(void *, void *);
+#ifndef PROTO_SKIP_sightBeamBurstDestroy
+void sightBeamBurstDestroy(void *, void *);
 #endif
 #ifndef PROTO_SKIP_func_151C8FCC
 s32 func_151C8FCC(s32, struct Sight8FCCVector *, struct Sight8FCCVector *, u8, u8, u8, s32, u8, u8, s32);
@@ -42,17 +42,17 @@ s32 func_151C8FCC(s32, struct Sight8FCCVector *, struct Sight8FCCVector *, u8, u
 #ifndef PROTO_SKIP_func_151C9198
 void func_151C9198(void **, f32 *, s16 *, f32 *, s32, u8, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151C94D4
-void func_151C94D4(void *);
+#ifndef PROTO_SKIP_sightBeamDestroy
+void sightBeamDestroy(void *);
 #endif
-#ifndef PROTO_SKIP_func_151C95D8
-void func_151C95D8(void *);
+#ifndef PROTO_SKIP_sightBeamDestroyFree
+void sightBeamDestroyFree(void *);
 #endif
 #ifndef PROTO_SKIP_func_151C96DC
 s32 func_151C96DC(void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_151C970C
-void func_151C970C(s32, void *);
+#ifndef PROTO_SKIP_sightBeamSendCommand
+void sightBeamSendCommand(s32, void *);
 #endif
 #ifndef PROTO_SKIP_func_151C9740
 void func_151C9740(struct EffectsSightActor *, u8, s32);
@@ -66,44 +66,44 @@ s32 func_151C9B30(void *);
 #ifndef PROTO_SKIP_func_151C9B64
 s32 func_151C9B64(void *, s8 *);
 #endif
-#ifndef PROTO_SKIP_func_151C9BA0
-void func_151C9BA0(u8 *, s32);
+#ifndef PROTO_SKIP_sightCreateForCameraMode
+void sightCreateForCameraMode(u8 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C9DE8
 void func_151C9DE8(s32, u8, s8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_151C9ED4
-void func_151C9ED4(void *);
+#ifndef PROTO_SKIP_sightDestroyForCamera
+void sightDestroyForCamera(void *);
 #endif
-#ifndef PROTO_SKIP_func_151C9F38
-void func_151C9F38(s32, u8, u8, s8, u8);
+#ifndef PROTO_SKIP_sightFrameSpawn
+void sightFrameSpawn(s32, u8, u8, s8, u8);
 #endif
-#ifndef PROTO_SKIP_func_151CA6A0
-void func_151CA6A0(u8 *, u8);
+#ifndef PROTO_SKIP_sightRingReticleSpawn
+void sightRingReticleSpawn(u8 *, u8);
 #endif
-#ifndef PROTO_SKIP_func_151CAACC
-void func_151CAACC(void *, void **, u8);
+#ifndef PROTO_SKIP_sightSpriteMessage
+void sightSpriteMessage(void *, void **, u8);
 #endif
-#ifndef PROTO_SKIP_func_151CAB78
-void func_151CAB78(u8 *, u8);
+#ifndef PROTO_SKIP_sightDotReticleSpawn
+void sightDotReticleSpawn(u8 *, u8);
 #endif
-#ifndef PROTO_SKIP_func_151CAD28
-void func_151CAD28(u8 *, u8);
+#ifndef PROTO_SKIP_sightLensReticleSpawn
+void sightLensReticleSpawn(u8 *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151CB49C
 void func_151CB49C(struct SightEffect *, struct SightMessage *, u8);
 #endif
-#ifndef PROTO_SKIP_func_151CB510
-void func_151CB510(void *);
+#ifndef PROTO_SKIP_sightAlphaUpdate
+void sightAlphaUpdate(void *);
 #endif
-#ifndef PROTO_SKIP_func_151CB5FC
-void func_151CB5FC(s32, u8, u8, s8, u8);
+#ifndef PROTO_SKIP_sightCrosshairSpawn
+void sightCrosshairSpawn(s32, u8, u8, s8, u8);
 #endif
-#ifndef PROTO_SKIP_func_151CB918
-void func_151CB918(u8 *, u8 *, u8);
+#ifndef PROTO_SKIP_sightCrosshairPulseMessage
+void sightCrosshairPulseMessage(u8 *, u8 *, u8);
 #endif
-#ifndef PROTO_SKIP_func_151CB970
-s32 func_151CB970(u8 *);
+#ifndef PROTO_SKIP_sightCrosshairUpdate
+s32 sightCrosshairUpdate(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_151CBB6C
 void func_151CBB6C(struct SightEffect20 *, struct SightMessage *, u8);
@@ -114,14 +114,14 @@ s32 func_151CBBE0(u8 *);
 #ifndef PROTO_SKIP_func_151CBC60
 s32 func_151CBC60(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_151CC1D4
-f32 func_151CC1D4(void *);
+#ifndef PROTO_SKIP_sightZoomLevel
+f32 sightZoomLevel(void *);
 #endif
-#ifndef PROTO_SKIP_func_151CC290
-void func_151CC290(s32);
+#ifndef PROTO_SKIP_sightFlashBroadcast
+void sightFlashBroadcast(s32);
 #endif
-#ifndef PROTO_SKIP_func_151CC2BC
-void func_151CC2BC(void *, void **, u8);
+#ifndef PROTO_SKIP_sightFlashMessage
+void sightFlashMessage(void *, void **, u8);
 #endif
 #ifndef PROTO_SKIP_func_151CC524
 void func_151CC524(s32, u8, u8, u8, u8, u8);
@@ -135,10 +135,10 @@ void func_151CCD1C(void *, u8, u8, u8);
 #ifndef PROTO_SKIP_func_151CCE94
 void func_151CCE94(struct SightSpawnOwner *);
 #endif
-#ifndef PROTO_SKIP_func_151CCF08
-void func_151CCF08(s32, u8, s8, u8);
+#ifndef PROTO_SKIP_sightPanelSpawn
+void sightPanelSpawn(s32, u8, s8, u8);
 #endif
-#ifndef PROTO_SKIP_func_151CD224
-void func_151CD224(u8 *);
+#ifndef PROTO_SKIP_sightPanelUpdate
+void sightPanelUpdate(u8 *);
 #endif
 #endif

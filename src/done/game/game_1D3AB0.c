@@ -35,7 +35,7 @@ typedef struct {
 } Game1D3AB0State;
 
 void func_1508B20C(f32, f32, f32, f32);
-f32 func_15144528(f32, f32, f32);
+f32 wrapFloatRange(f32, f32, f32);
 f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 extern f32 frameDelta;
@@ -53,7 +53,7 @@ s32 func_151A6600(u8 *arg0) {
         func_1508B20C(*(f32 *)(arg0 + 0x34), *(f32 *)(arg0 + 0x38), *(f32 *)(arg0 + 0x3C), 500.0f);
     }
     state->angle += state->speed * frameDelta;
-    state->angle = func_15144528(state->angle, 2048.0f, 0.0f);
+    state->angle = wrapFloatRange(state->angle, 2048.0f, 0.0f);
     state->phase += state->phaseRate * frameTicks;
     state->alpha = byteAngleSin(state->phase - 0x40) * 63.0f + 192.0f;
     if (!func_151464B8(*(s16 **)(arg0 + 0x60))) {

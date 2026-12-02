@@ -16,7 +16,7 @@ enum {
 
 extern s32 currentLevel;
 
-s32 func_1514CA80(struct127 *actor, s32 *outColumnIndex, s32 *outRowIndex, s32 *outIdIndex) {
+s32 actorEffectsSetupLookup(struct127 *actor, s32 *outColumnIndex, s32 *outRowIndex, s32 *outIdIndex) {
     u8 flags = 0;
 
     switch (actor->id) {
@@ -376,7 +376,7 @@ extern u8 D_800A5ED8[];
 extern u8 actors[];
 extern u8 multiplayerActive;
 
-s32 func_1514D15C(struct127 *actor) {
+s32 actorEffectsSetup(struct127 *actor) {
     s32 column;
     s32 row;
     s32 idIndex;
@@ -402,7 +402,7 @@ s32 func_1514D15C(struct127 *actor) {
         func_15155780(actorIndex, 0xFF);
     }
     D_8008AACC(actor);
-    result = func_1514CA80(actor, &column, &row, &idIndex);
+    result = actorEffectsSetupLookup(actor, &column, &row, &idIndex);
     mask = result;
     if (result == 0) {
         return 0;
@@ -562,7 +562,7 @@ extern u8 D_800A58E4[];
 extern u8 D_800A58F8[];
 extern u8 D_800A590C[];
 
-struct225 *func_15160A58();
+struct225 *lightEffectCreateFollowActorJoint();
 
 typedef struct {
         f32 sp54;
@@ -707,7 +707,7 @@ void func_1514D64C(struct127 *actor) {
     setup.sp114 = 1.0f;
     allocated = func_15189FF0(&setup.sp74, &setup.spCC, &setup.sp54, 2, 0U, 0U, 0U);
     actorAddEffect(allocated, (s32)actor, 0xA);
-    func_15160A58(actor, 5, &setup.sp54, 2, 0x12C, 0x28, 0xFF, 0, 0, 0xFF, 0, 1, 0, 0, 0xFF, 1);
+    lightEffectCreateFollowActorJoint(actor, 5, &setup.sp54, 2, 0x12C, 0x28, 0xFF, 0, 0, 0xFF, 0, 1, 0, 0, 0xFF, 1);
 }
 
 void func_1514D96C(s32 unused) {
@@ -822,7 +822,7 @@ void func_1514DB98(void *actor) {
 extern u8 D_800A58A0[];
 
 void func_1514DBB8(void *actor) {
-    func_15160A58(actor, 2, D_800A58A0, 2, 0x12C, 0x28, 0xFF, 0xFF, 0xFF, 0xFF, 0, -1, 0, 0, 0xFF, 1);
+    lightEffectCreateFollowActorJoint(actor, 2, D_800A58A0, 2, 0x12C, 0x28, 0xFF, 0xFF, 0xFF, 0xFF, 0, -1, 0, 0, 0xFF, 1);
 }
 
 void func_1514DC38(void *actor) {
@@ -844,7 +844,7 @@ s32 actorStartActionList(s32, s32, f32, s32);
 /* Descriptive role: actor_request_attachment_actions_35_and_68.
  * Evidence: docs/evidence/assets/naming/model_resource_role_names.md.
  */
-void func_1514DCAC(struct127 *parentActor) {
+void actorRequestAttachmentActions(struct127 *parentActor) {
     parentActor->unk9C = 0x6000;
     actorStartActionList((s32)parentActor, ACTION_SELECTOR_35, 1.0f, 0);
     actorStartActionList((s32)parentActor, ACTION_SELECTOR_68, 1.0f, 0);
@@ -859,28 +859,28 @@ void func_1514DCF4(struct127 *actor) {
     actorStartActionList((s32)actor, 0x17, 1.0f, 0);
 }
 void func_1514DD2C(void *actor) {
-    func_1514DCAC(actor);
+    actorRequestAttachmentActions(actor);
 }
 void func_1514DD4C(void *actor) {
-    func_1514DCAC(actor);
+    actorRequestAttachmentActions(actor);
 }
 void func_1514DD6C(void *actor) {
-    func_1514DCAC(actor);
+    actorRequestAttachmentActions(actor);
 }
 void func_1514DD8C(void *actor) {
-    func_1514DCAC(actor);
+    actorRequestAttachmentActions(actor);
 }
 void func_1514DDAC(void *actor) {
-    func_1514DCAC(actor);
+    actorRequestAttachmentActions(actor);
 }
 void func_1514DDCC(void *actor) {
-    func_1514DCAC(actor);
+    actorRequestAttachmentActions(actor);
 }
 void func_1514DDEC(void *actor) {
-    func_1514DCAC(actor);
+    actorRequestAttachmentActions(actor);
 }
 void func_1514DE0C(void *actor) {
-    func_1514DCAC(actor);
+    actorRequestAttachmentActions(actor);
 }
 void func_1514DE2C(s32 unused) {
 
@@ -895,13 +895,13 @@ extern void *gameFlags;
 
 void func_1514DE50(void *actor) {
     if (*(u8 *)((u8 *)gameFlags + 0x11) & 8) {
-        func_1514DCAC(actor);
+        actorRequestAttachmentActions(actor);
     }
 }
 void func_1514DE88(s32 unused) {
 
 }
-s32 func_15160CDC(s32, u8, void *, void *, f32, u8, s16, s32, s32, s32, s32, u8, u8, u8, u8, s32);
+s32 lightEffectCreateActorRay(s32, u8, void *, void *, f32, u8, s16, s32, s32, s32, s32, u8, u8, u8, u8, s32);
 extern u8 D_800A58AC[];
 extern u8 D_800A58B8[];
 extern u8 D_800A58C4[];
@@ -911,13 +911,13 @@ extern u8 levelJustLoaded;
 void func_1514DE94(s32 actor) {
     void *effect;
 
-    func_15160CDC(actor, 0xC, D_800A58AC, D_800A58B8, D_800A5E04,
+    lightEffectCreateActorRay(actor, 0xC, D_800A58AC, D_800A58B8, D_800A5E04,
                   2, 0x12C, 0xFF, 0xFF, 0xFF, 0xFF, 0, 1, 1, 0xFF, 1);
     effect = (void *)actorStartActionList(actor, 0x3C, 1.0f, 0);
     if (levelJustLoaded == 0) {
         *(s32 *)((u8 *)effect + 0x38) = 0x960;
     }
-    effect = func_15160A58((void *)actor, 0, D_800A58C4, 2, 0x12C,
+    effect = lightEffectCreateFollowActorJoint((void *)actor, 0, D_800A58C4, 2, 0x12C,
                            0xB, 0xFF, 0xFF, 0xFF, 2, 0, -1, 0, 0,
                            0xFF, 1);
     actorAddEffect((s32)effect, actor, 0x19);
@@ -1190,7 +1190,7 @@ void func_1514E31C(struct127 *actor) {
         effect_position[0] = 0.0f;
         effect_position[1] = 0.0f;
         effect_position[2] = 150.0f;
-        func_15160A58(actor, 0xC, effect_position, 2, 0x12C, 0x28, 0xFF, 0xB5, 0, 0xFF, 0, 2, 0, 0, 0xFF, 1);
+        lightEffectCreateFollowActorJoint(actor, 0xC, effect_position, 2, 0x12C, 0x28, 0xFF, 0xB5, 0, 0xFF, 0, 2, 0, 0, 0xFF, 1);
     }
 }
 
@@ -1259,7 +1259,7 @@ void func_1514E850(void *object) {
 void func_1514E87C(void *object) {
     func_1515F10C(object);
 }
-s32 func_1514E89C(void *object, s32 command, s32 commandArg) {
+s32 effectCommandSetActive(void *object, s32 command, s32 commandArg) {
     s32 flags;
 
     switch (command) {
@@ -1313,7 +1313,7 @@ s32 func_1514E920(s32 object, s32 command, s32 commandArg) {
             *(s32 *)(object + 0x10) |= 1;
             break;
         default:
-            return func_1514E89C((void *)object, command, commandArg);
+            return effectCommandSetActive((void *)object, command, commandArg);
     }
     return 1;
 }
@@ -1321,7 +1321,7 @@ void func_1514E9DC(s32 object, s32 command, s32 commandArg) {
     func_1514E920(object, command, commandArg);
 }
 void func_1514E9FC(void *object, s32 command, s32 commandArg) {
-    func_1514E89C(object, command, commandArg);
+    effectCommandSetActive(object, command, commandArg);
 }
 void func_1518E37C(void *, u8);
 
@@ -1370,12 +1370,12 @@ s32 func_1514EA1C(void *object, s32 command, s32 commandArg) {
             func_1518E37C(object, 2);
             break;
         default:
-            return func_1514E89C(object, command, commandArg);
+            return effectCommandSetActive(object, command, commandArg);
     }
     return 1;
 }
 void func_1514EB6C(void *object, s32 command, s32 commandArg) {
-    func_1514E89C(object, command, commandArg);
+    effectCommandSetActive(object, command, commandArg);
 }
 s32 func_1514EB8C(s32 object, s32 command, s32 commandArg) {
     return 1;
@@ -1588,7 +1588,7 @@ typedef struct {
 void func_1514EECC(struct127 *actor) {
     struct225 *effect;
 
-    effect = func_15160A58(actor, 1, &D_800A5934, 2, 0x12C, 2, 0xFF, 0, 0, 0xFF, 0, 3, 0, 0, 0xFF, 1);
+    effect = lightEffectCreateFollowActorJoint(actor, 1, &D_800A5934, 2, 0x12C, 2, 0xFF, 0, 0, 0xFF, 0, 3, 0, 0, 0xFF, 1);
     actorAddEffect((s32)effect, (s32)actor, 0x19);
     {
         Game179F30EECCEmitter emitter;
@@ -1672,7 +1672,7 @@ s32 func_1514F130(Game179F30ModeState *object, s32 command, s32 commandArg) {
             object->field_14->field_9 = 1;
             break;
         default:
-            return func_1514E89C(object, command, commandArg);
+            return effectCommandSetActive(object, command, commandArg);
     }
     return 1;
 }
@@ -1694,9 +1694,9 @@ void func_1514F194(void *actor) {
     }
     func_151BD2F8(actor, 0xFF, 1);
     func_151B9F00(actor, 0xFF, 1);
-    func_15160A58(actor, 1, &D_800A5958, 2,
+    lightEffectCreateFollowActorJoint(actor, 1, &D_800A5958, 2,
                    0x12C, 0xC, 0xFF, 0xFF, 0xFF, 2, 0, -1, 0, 0, 0xFF, 1);
-    effect = func_15160A58(actor, 1, &D_800A5964, 2,
+    effect = lightEffectCreateFollowActorJoint(actor, 1, &D_800A5964, 2,
                             0x12C, 0xF, 0xFF, 0, 0, 0xFF, 1, -1, 0, 0, 0xFF, 1);
     if (effect != 0) {
         actorAddEffect((s32)effect, (s32)actor, 0x19);
@@ -1718,7 +1718,7 @@ void func_1514F308(s32 actor) {
 
     firstPoint = *(Game179F30Vec3 *)D_800A5970;
     secondPoint = *(Game179F30Vec3 *)D_800A597C;
-    func_15160CDC(actor, 5, &firstPoint, &secondPoint, D_800A5E58, 2, 0x12C, 0xFF,
+    lightEffectCreateActorRay(actor, 5, &firstPoint, &secondPoint, D_800A5E58, 2, 0x12C, 0xFF,
         0xFF, 0xFF, 0xFF, 1, 0, 0, 0xFF, 1);
 }
 typedef struct Game179F30F3CCPacket {

@@ -434,7 +434,7 @@ typedef struct GameDC6B0Link {
 } GameDC6B0Link;
 
 void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
-void func_15145974(void *, f32 *, f32 *);
+void directionToYawPitch(void *, f32 *, f32 *);
 void *func_151B7328(void *, s32, s32, s32, s32);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 extern Vec3f D_800A5480;
@@ -459,7 +459,7 @@ void func_150B0094(Vec3f *from, Vec3f *to, u8 arg2, s32 arg3) {
         packet.velocity.x = delta.x * 80.0f;
         packet.velocity.y = delta.y * 80.0f;
         packet.velocity.z = delta.z * 80.0f;
-        func_15145974(&packet.velocity, &packet.angle1, &packet.angle0);
+        directionToYawPitch(&packet.velocity, &packet.angle1, &packet.angle0);
         packet.scale.z = packet.scale.y = packet.scale.x = 1.0f;
         packet.angle2 = 0.0f;
         packet.field40 = D_800A5480;

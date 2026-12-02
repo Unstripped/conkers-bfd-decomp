@@ -112,10 +112,10 @@ typedef struct Game114B80CurveHeader {
 
 void *func_10022EC0(void *, const void *, u32);
 void func_1512D748(void *, s32, s32);
-f32 func_15142A80(f32);
-f32 func_15142AC0(f32);
-f32 func_15142B04(f32);
-f32 func_15142B44(f32);
+f32 cubicWeightFirstPoint(f32);
+f32 cubicWeightSecondPoint(f32);
+f32 cubicWeightThirdPoint(f32);
+f32 cubicWeightFourthPoint(f32);
 void *func_151D8868(s8 *, s32, u8, s32);
 extern s32 D_800BE9E8;
 extern s32 cameras;
@@ -159,15 +159,15 @@ void *func_150E7994(s16 arg0, f32 arg1, u8 arg2, s32 arg3) {
         t = -1.0f;
         dst = (f32 *)((u8 *)result + 0x38);
         for (i = 0; i < arg0; i++) {
-            w2 = func_15142B04(t);
-            w1 = func_15142AC0(t);
-            w0 = func_15142A80(t);
-            w3 = func_15142B44(t);
+            w2 = cubicWeightThirdPoint(t);
+            w1 = cubicWeightSecondPoint(t);
+            w0 = cubicWeightFirstPoint(t);
+            w3 = cubicWeightFourthPoint(t);
             dst[i * 2] = w0 * points[0][0] + w1 * points[1][0] + w2 * points[2][0] + w3 * points[3][0];
-            w2 = func_15142B04(t);
-            w1 = func_15142AC0(t);
-            w0 = func_15142A80(t);
-            w3 = func_15142B44(t);
+            w2 = cubicWeightThirdPoint(t);
+            w1 = cubicWeightSecondPoint(t);
+            w0 = cubicWeightFirstPoint(t);
+            w3 = cubicWeightFourthPoint(t);
             dst[i * 2 + 1] = w0 * points[0][1] + w1 * points[1][1] + w2 * points[2][1] + w3 * points[3][1];
             step = 3.0f / (f32)(arg0 - 1);
             t += step;

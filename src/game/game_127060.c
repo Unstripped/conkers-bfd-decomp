@@ -39,7 +39,7 @@ typedef struct Game127060Event {
     u8 pad7;
 } Game127060Event;
 void *func_151D8868(void *, s32, u8, s32);
-struct225 *func_15160A58(struct127 *arg0, u8 arg1, void *arg2, u8 arg3, s16 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 argA, s8 argB, s32 argC, u8 argD, u8 argE, s32 argF);
+struct225 *lightEffectCreateFollowActorJoint(struct127 *arg0, u8 arg1, void *arg2, u8 arg3, s16 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 argA, s8 argB, s32 argC, u8 argD, u8 argE, s32 argF);
 extern u8 D_800A1CC0[];
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 s32 func_151407D0(void *, u32, void *, u8, u8, u8, u8, s8, u8, s32);
@@ -308,7 +308,7 @@ void func_150F9BB0(u8 *arg0, u8 arg1, s32 arg2) {
         event.field6 = -1;
         func_151D8868(&event, 0, arg1, arg2);
     }
-    func_15160A58((struct127 *)arg0, 1, D_800A1CC0, 3, 0x46, 0x28, 0xFF, 0xFF, 0xFF, 0xFF, 0, -1, 0, 0, arg1, arg2);
+    lightEffectCreateFollowActorJoint((struct127 *)arg0, 1, D_800A1CC0, 3, 0x46, 0x28, 0xFF, 0xFF, 0xFF, 0xFF, 0, -1, 0, 0, arg1, arg2);
 }
 typedef struct {
     u8 pad0[0x48];
@@ -689,7 +689,7 @@ typedef struct Game127060Emission {
     f32 count;
 } Game127060Emission;
 
-void func_1514470C(s32, void *);
+void scenePointVolumeRandomPoint(s32, void *);
 void func_150F4570(Vec3f *, Vec3f *, u8, f32, f32, f32, u8, s32, u8, s32);
 extern u8 D_80088B2C;
 extern u8 *D_80088B30;
@@ -713,8 +713,8 @@ void func_150FAAEC(u8 *arg0) {
     if (emission->count > 1.0f) {
         range = 1.0f;
         do {
-            func_1514470C(emission->first, first);
-            func_1514470C(emission->second, second);
+            scenePointVolumeRandomPoint(emission->first, first);
+            scenePointVolumeRandomPoint(emission->second, second);
             index = (randomU32() % D_80088B2C) & 0xFF;
             duration = randomUnitFloat() * 25.0f + 30.0f;
             random = randomUnitFloat();

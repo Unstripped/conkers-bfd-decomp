@@ -15,11 +15,11 @@ void sequenceClearOwnerRefs(struct SequenceRecordState *);
 #ifndef PROTO_SKIP_sequenceRecordAlloc
 struct SequenceRecordState *sequenceRecordAlloc(s32);
 #endif
-#ifndef PROTO_SKIP_func_8000B3D4
-void func_8000B3D4(struct SequenceRecordState *, struct SequenceRecordState *);
+#ifndef PROTO_SKIP_sequenceRecordEnqueue
+void sequenceRecordEnqueue(struct SequenceRecordState *, struct SequenceRecordState *);
 #endif
-#ifndef PROTO_SKIP_func_8000B548
-s32 func_8000B548(s32 *);
+#ifndef PROTO_SKIP_sequenceGetPlayingIds
+s32 sequenceGetPlayingIds(s32 *);
 #endif
 #ifndef PROTO_SKIP_func_8000B638
 s32 func_8000B638(s32, s32, s32, s32);
@@ -30,11 +30,11 @@ s32 func_8000B830(s32, s32, s32, s32);
 #ifndef PROTO_SKIP_func_8000B8B8
 s32 func_8000B8B8(s32, u8, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_8000BA18
-s32 func_8000BA18(s32, s32, f32, f32, f32);
+#ifndef PROTO_SKIP_sequenceCallbackTracksFadeInNearPoint
+s32 sequenceCallbackTracksFadeInNearPoint(s32, s32, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_8000BAFC
-s32 func_8000BAFC(s32, s32, f32, f32, f32);
+#ifndef PROTO_SKIP_sequenceCallbackTracksFadeOutNearPoint
+s32 sequenceCallbackTracksFadeOutNearPoint(s32, s32, f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_8000BBE8
 s32 func_8000BBE8(s32, s32, s32, s32);
@@ -51,17 +51,17 @@ s32 func_8000BF60(u32, s32, s32, s32);
 #ifndef PROTO_SKIP_func_8000C350
 s32 func_8000C350(s32, u8, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000C530
-s32 func_8000C530(s32, u8, f32, f32, f32);
+#ifndef PROTO_SKIP_sequenceCallbackEventTracks
+s32 sequenceCallbackEventTracks(s32, u8, f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_8000C7E8
 s32 func_8000C7E8(s32, s32, f32, s32, f32);
 #endif
-#ifndef PROTO_SKIP_func_8000C934
-s32 func_8000C934(s32, s32, s32, s32);
+#ifndef PROTO_SKIP_sequenceCallbackFadeOutNearPoint
+s32 sequenceCallbackFadeOutNearPoint(s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000CA18
-s32 func_8000CA18(s32, s32, s32, s32);
+#ifndef PROTO_SKIP_sequenceCallbackFadeInNearPoint
+s32 sequenceCallbackFadeInNearPoint(s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_8000CAE4
 s32 func_8000CAE4(s32, s32, s32, s32);
@@ -69,8 +69,8 @@ s32 func_8000CAE4(s32, s32, s32, s32);
 #ifndef PROTO_SKIP_func_8000CBA8
 void func_8000CBA8(s32);
 #endif
-#ifndef PROTO_SKIP_func_8000CBF0
-void func_8000CBF0(s32, s32, s32);
+#ifndef PROTO_SKIP_sequenceSetDuckScale
+void sequenceSetDuckScale(s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_sequenceChannelApplyVolume
 void sequenceChannelApplyVolume(s32);
@@ -78,29 +78,29 @@ void sequenceChannelApplyVolume(s32);
 #ifndef PROTO_SKIP_approachValue
 s32 approachValue(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000CDA0
-s32 func_8000CDA0(u8, struct SequenceRecordState *);
+#ifndef PROTO_SKIP_sequenceCueBitsReached
+s32 sequenceCueBitsReached(u8, struct SequenceRecordState *);
 #endif
-#ifndef PROTO_SKIP_func_8000D2F8
-void func_8000D2F8(s32, f32, f32, f32);
+#ifndef PROTO_SKIP_sequenceChannelUpdate
+void sequenceChannelUpdate(s32, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_8000D758
-void func_8000D758(f32, f32, f32);
+#ifndef PROTO_SKIP_sequenceFrameUpdate
+void sequenceFrameUpdate(f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_8000D96C
-void func_8000D96C(s32, s32, s32);
+#ifndef PROTO_SKIP_sequenceTransition
+void sequenceTransition(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000DE1C
-void func_8000DE1C(s32, s32);
+#ifndef PROTO_SKIP_sequenceStop
+void sequenceStop(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000DEC4
-void func_8000DEC4(void);
+#ifndef PROTO_SKIP_sequenceClearQueued
+void sequenceClearQueued(void);
 #endif
-#ifndef PROTO_SKIP_func_8000DF68
-void func_8000DF68(s32, s32, s32);
+#ifndef PROTO_SKIP_sequenceSetVolumeScale
+void sequenceSetVolumeScale(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000E054
-void func_8000E054(s32, s32);
+#ifndef PROTO_SKIP_sequenceSetPausedById
+void sequenceSetPausedById(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_8000E0F8
 s32 func_8000E0F8(s32);
@@ -111,20 +111,20 @@ s32 func_8000E134(s32);
 #ifndef PROTO_SKIP_func_8000E17C
 void func_8000E17C(void);
 #endif
-#ifndef PROTO_SKIP_func_8000E2F4
-void func_8000E2F4(s32);
+#ifndef PROTO_SKIP_sequenceSetAllPaused
+void sequenceSetAllPaused(s32);
 #endif
 #ifndef PROTO_SKIP_sequenceSetTargetVolume
 void sequenceSetTargetVolume(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000E46C
-s32 func_8000E46C(s32, s32, s32, s32);
+#ifndef PROTO_SKIP_sequenceSetTrackVolumePercent
+s32 sequenceSetTrackVolumePercent(s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000E588
-s32 func_8000E588(s32, s32, s32);
+#ifndef PROTO_SKIP_sequenceSetTrackVolumeNow
+s32 sequenceSetTrackVolumeNow(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000E654
-s32 func_8000E654(s32, s32, s32, s32);
+#ifndef PROTO_SKIP_sequenceJumpToMarker
+s32 sequenceJumpToMarker(s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_8000E704
 s32 func_8000E704(s32, s32, s32);
@@ -132,22 +132,22 @@ s32 func_8000E704(s32, s32, s32);
 #ifndef PROTO_SKIP_func_8000E75C
 void func_8000E75C(s32);
 #endif
-#ifndef PROTO_SKIP_func_8000E770
-s32 func_8000E770(s32 *, s32 *);
+#ifndef PROTO_SKIP_sequenceEventGet
+s32 sequenceEventGet(s32 *, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_8000E7A0
-void func_8000E7A0(s32, s32);
+#ifndef PROTO_SKIP_sequenceEventPost
+void sequenceEventPost(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000E8C4
-void func_8000E8C4(s32);
+#ifndef PROTO_SKIP_sequenceEventClear
+void sequenceEventClear(s32);
 #endif
-#ifndef PROTO_SKIP_func_8000E8F0
-s32 func_8000E8F0(s32);
+#ifndef PROTO_SKIP_sequenceGetCueBits
+s32 sequenceGetCueBits(s32);
 #endif
-#ifndef PROTO_SKIP_func_8000E934
-void func_8000E934(void);
+#ifndef PROTO_SKIP_sequenceReset
+void sequenceReset(void);
 #endif
-#ifndef PROTO_SKIP_func_8000EA94
-u16 func_8000EA94(s32);
+#ifndef PROTO_SKIP_sequenceStartForSoundMode
+u16 sequenceStartForSoundMode(s32);
 #endif
 #endif

@@ -7,7 +7,7 @@
  */
 
 void *func_10022EC0(void *, const void *, u32);
-f32 func_15144598(void *);
+f32 scenePointVolumeFootprintArea(void *);
 void collisionSelectSet(s32);
 void *collisionLeafAt(s32, s32);
 extern f32 D_800A8F50;
@@ -74,7 +74,7 @@ void *func_151A8B20(void *arg0, s16 arg1, s32 arg2, u8 arg3, s32 arg4) {
             payload->node = 0;
         }
         if ((payload->flags & 2) && (payload->owner != 0)) {
-            payload->squaredRadius = func_15144598(payload->owner);
+            payload->squaredRadius = scenePointVolumeFootprintArea(payload->owner);
         } else {
             payload->squaredRadius = payload->radius * payload->radius * D_800A8F54;
         }
@@ -135,10 +135,10 @@ void func_151A8CEC(Game1D5FD0State *arg0) {
         } while (payload->time > 1.0f);
     }
 }
-void func_151432BC(s32, f32 *, f32 *, f32 *, f32 *);
+void scenePointVolumeRandomColumn(s32, f32 *, f32 *, f32 *, f32 *);
 
 void func_151A8F1C(Game1D5FD0State *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    func_151432BC(arg0->field_2C, arg1, arg1 + 2, arg2, arg3);
+    scenePointVolumeRandomColumn(arg0->field_2C, arg1, arg1 + 2, arg2, arg3);
     arg1[1] = *arg2;
 }
 

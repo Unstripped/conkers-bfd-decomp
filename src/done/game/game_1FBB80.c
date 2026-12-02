@@ -45,7 +45,7 @@ typedef struct Game1FBB80Packet {
 s32 func_1504530C(void *, f32, void *);
 f32 randomUnitFloat(void);
 void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
-void func_151432BC(void *, f32 *, f32 *, f32 *, f32 *);
+void scenePointVolumeRandomColumn(void *, f32 *, f32 *, f32 *, f32 *);
 extern s32 maxPlayerIndex;
 extern u8 defaultVertexColors[];
 extern f32 frameDelta;
@@ -97,7 +97,7 @@ void func_151CE6D0(Game1FBB80Object *arg0) {
                 packet.field34 = (randomUnitFloat() * 121.0f + 23.0f) * 0.001f;
                 packet.field14 = randomUnitFloat() * 25.0f + 10.0f;
                 packet.field18 = randomUnitFloat() * 60.0f + 60.0f;
-                func_151432BC(effect->shape, &packet.x, &packet.z, &upperHeight, &packet.y);
+                scenePointVolumeRandomColumn(effect->shape, &packet.x, &packet.z, &upperHeight, &packet.y);
                 if (func_1504530C(&packet.x, upperHeight, (u8 *)effect + 0x10) != 0) {
                     packet.y = effect->height;
                     packet.field44 = randomU32() % 101U + 0x9B;

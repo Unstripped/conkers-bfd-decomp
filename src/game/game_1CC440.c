@@ -48,8 +48,8 @@ typedef struct Game1CC440AttachmentOwner {
 
 
 /* Call context: byteAngleSin: unique active project prototype */
-/* Call context: func_15143E08: unique active project prototype */
-s32 func_15143E08(u16 *);
+/* Call context: actorFacingByteAngle: unique active project prototype */
+s32 actorFacingByteAngle(u16 *);
 extern f32 D_800A8CE0;
 extern f32 D_800A8CE4;
 f32 sqrtf(f32);
@@ -83,7 +83,7 @@ s32 func_1519EF90(u8 *arg0, u8 arg1, u8 *arg2) {
     } else {
         u8 angle;
 
-        angle = func_15143E08((u16 *)state);
+        angle = actorFacingByteAngle((u16 *)state);
         dirX = byteAngleSin(angle);
         dirZ = byteAngleSin(angle - 0x40);
     }

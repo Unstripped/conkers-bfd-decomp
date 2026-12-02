@@ -7,7 +7,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_151D9014
- * - func_151D9B8C
+ * - particleSplatSpawn
  * - func_151DB5D0
  * - func_151DBAA8
  *
@@ -239,13 +239,13 @@ void *func_151D9014(f32 *arg0, f32 *arg1, u8 arg2, f32 arg3, s16 arg4, u8 arg5,
 
 
 
-s32 func_151D9534(u8 *, s32);
+s32 particleResolveGroundHit(u8 *, s32);
 
-s32 func_151D93F4(s32 actor, s32 arg1) {
+s32 particleUpdateWobbleAndGroundHit(s32 actor, s32 arg1) {
     s32 result;
 
-    if (func_151D9450((void *)actor, (void *)arg1) != 0) {
-        if (func_151D9534((u8 *)actor, arg1) != 0) {
+    if (particleUpdateWobble((void *)actor, (void *)arg1) != 0) {
+        if (particleResolveGroundHit((u8 *)actor, arg1) != 0) {
             result = 1;
         } else {
             result = 0;
@@ -255,7 +255,7 @@ s32 func_151D93F4(s32 actor, s32 arg1) {
     }
     return result;
 }
-s32 func_151D9450(void *actor, void *arg1) {
+s32 particleUpdateWobble(void *actor, void *arg1) {
     typedef struct {
         u8 pad[0x38];
         f32 sizeX;
@@ -277,13 +277,13 @@ s32 func_151D9450(void *actor, void *arg1) {
 }
 s32 func_1514672C(f32 *);
 s32 collisionFindGround(f32 *, u16, f32, void *);
-void func_151D9B8C(u8, f32, u8, s32, f32 *, s16, u8, u8, u8, u8, s32);
+void particleSplatSpawn(u8, f32, u8, s32, f32 *, s16, u8, u8, u8, u8, s32);
 void func_151D9FC0(u8, f32, u8, s32, f32 *, u8, s32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 extern f32 D_800AB44C, D_800AB450, D_800AB454, D_800AB458, D_800AB45C, D_800AB460;
 
-s32 func_151D9534(u8 *actor, s32 arg1) {
+s32 particleResolveGroundHit(u8 *actor, s32 arg1) {
     u8 active;
     f32 point[3];
     f32 damping;
@@ -319,7 +319,7 @@ s32 func_151D9534(u8 *actor, s32 arg1) {
                     func_151D9FC0(sub->kind, sub->scaleY * average,
                         actor[0x2B], (s32)(actor + 0x84), point, actor[0xC], actor[1]);
                 } else if (randomU32() & 1) {
-                    func_151D9B8C(sub->kind, average * D_800AB45C * sub->scaleX,
+                    particleSplatSpawn(sub->kind, average * D_800AB45C * sub->scaleX,
                         actor[0x2B], (s32)(actor + 0x84), point, 0x64, 0, 1, 0, actor[0xC], actor[1]);
                 } else {
                     func_151DAB58(sub->kind, average * D_800AB460 * sub->scaleX,
@@ -478,11 +478,11 @@ extern u8 D_800AB330[];
 extern Vec3f D_800AB3E8;
 void *func_10022EC0(void *, const void *, u32);
 void *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32, u8, u8, s32, s32, s32, u8, s32);
-f32 func_15144A74(void *, void *);
-s32 func_15144E80(void *, void *, void *, void *);
+f32 vec3Dot(void *, void *);
+s32 triangleGetBasis(void *, void *, void *, void *);
 s32 vec3Normalize(Vec3f *, Vec3f *, f32 *, f32 *);
 
-void func_151D9B8C(u8 arg0, f32 arg1, u8 arg2, s32 arg3, f32 *arg4, s16 arg5,
+void particleSplatSpawn(u8 arg0, f32 arg1, u8 arg2, s32 arg3, f32 *arg4, s16 arg5,
                    u8 arg6, u8 arg7, u8 arg8, u8 arg9, s32 arg10) {
     Game2062D0Particle particle;
     s32 timed;
@@ -530,10 +530,10 @@ void func_151D9B8C(u8 arg0, f32 arg1, u8 arg2, s32 arg3, f32 *arg4, s16 arg5,
     if (func_1513C650((s32)&particle, 0, 0, arg3, arg4[0], arg4[1], arg4[2],
                       arg1, arg1, random1 & 255, ((random3 & 1) * 2) + (random2 & 1),
                       timed, mode, 0, arg9, arg10) != NULL && arg8 &&
-        func_15144E80((void *)arg3, &first, &second, &normal) != 0) {
+        triangleGetBasis((void *)arg3, &first, &second, &normal) != 0) {
         up = D_800AB3E8;
         vec3Normalize(&normal, &normal, NULL, NULL);
-        if (func_15144A74(&normal, &up) < -0.5f) {
+        if (vec3Dot(&normal, &up) < -0.5f) {
             void *object;
 
             secondary.timer = 0;
@@ -557,7 +557,7 @@ extern f32 D_800A5480;
 extern f32 D_800AB464;
 extern f32 D_800AB468;
 
-void func_151D9EB0(u8 *effect) {
+void particleUpdateDripEmitter(u8 *effect) {
     u8 *emitter;
 
     *(s16 *)(effect + 0x28) =
@@ -760,7 +760,7 @@ s32 func_151DA368(Game1DA368Owner *arg0) {
     return 1;
 }
 
-s32 func_151DA6A8(u8 *effect) {
+s32 particleUpdateSizeDecay(u8 *effect) {
     s32 ticks;
     Game1DA368Motion *motion;
 
@@ -920,7 +920,7 @@ s32 func_151DA938(u8 *owner, s32 arg1, s32 arg2, s32 arg3, f32 height,
     extension = &effect->extension;
     random = randomU32();
     if (random & 1) {
-        func_151D9B8C(extension->kind, effect->magnitude * 3.0f * extension->scaleX,
+        particleSplatSpawn(extension->kind, effect->magnitude * 3.0f * extension->scaleX,
                        effect->field1B, geometry, position, 0x64, 0, 1, 0,
                        owner[0xC], owner[1]);
     } else {
@@ -1062,7 +1062,7 @@ void func_151DAB58(u8 kind, f32 size, u8 selector, f32 *position, s32 arg4, u8 a
 }
 /* Call context: byteAngleSin: unique active project prototype */
 
-s32 func_151DADA0(void *effect) {
+s32 particleUpdateSquashStretch(void *effect) {
     typedef struct {
         u8 pad[0x4C];
         f32 sizeX;
@@ -1100,7 +1100,7 @@ typedef struct Game2062D0QuadMesh {
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 extern f32 cameraAngleSine[];
 extern f32 cameraAngleCosine[];
-void *func_151DAE28(Game2062D0QuadMesh *quad, s16 index) {
+void *quadVertexGenerateUprightBillboard(Game2062D0QuadMesh *quad, s16 index) {
     Game2062D0MeshVertex *vertices;
     void *result;
     f32 scale;
@@ -1357,7 +1357,7 @@ typedef struct {
     Game2062D0Motion motion;
 } Game2062D0Owner;
 
-s32 func_151DB97C(Game2062D0Owner *effect, s32 arg1) {
+s32 particleUpdateWobbleOffset(Game2062D0Owner *effect, s32 arg1) {
     Game2062D0Motion *m = &effect->motion;
     f32 sineZ;
     f32 sineY;
@@ -1461,7 +1461,7 @@ void func_151DBBD4(f32 *position, s32 arg1, u8 *arg2, u8 arg3, s32 arg4) {
     spawn.type = *arg2;
     spawn.random_f = randomUnitFloat();
     spawn.random_i = randomU32();
-    func_151D9B8C(
+    particleSplatSpawn(
         spawn.type,
         (spawn.random_f * 25.0f) + 10.0f,
         (spawn.random_i % 56U) + 0xC8,

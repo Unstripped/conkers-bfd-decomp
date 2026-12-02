@@ -49,7 +49,7 @@ typedef struct Game3F1F0Position {
 
 void func_100226F0(void *arg0, s32 arg1);
 void *func_10022EC0(void *, const void *, u32);
-Game3F1F0Position *func_151438D8(s32 arg0, s32 arg1, u16 arg2, Game3F1F0Descriptor *arg3);
+Game3F1F0Position *scenePointFindMatching(s32 arg0, s32 arg1, u16 arg2, Game3F1F0Descriptor *arg3);
 
 extern u8 D_800A1C00[][8];
 extern s32 scenePointCount;
@@ -88,7 +88,7 @@ s32 func_15011D60(void *arg0) {
         descriptor.unk15 = 3;
         descriptor.unk17 = 0x15;
         descriptor.index = state.index;
-        position = func_151438D8(0, scenePointCount, 0x11A0, &descriptor);
+        position = scenePointFindMatching(0, scenePointCount, 0x11A0, &descriptor);
         if (position != 0) {
             state.positionX = position->x;
             state.positionY = position->y;

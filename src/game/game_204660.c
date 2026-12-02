@@ -73,7 +73,7 @@ void func_151D7264(void *arg0) {
             delta.x = link->position.x - previous.x;
             delta.y = link->position.y - previous.y;
             delta.z = link->position.z - previous.z;
-            if (func_15143E64(&delta) < link->threshold) {
+            if (vec3Length(&delta) < link->threshold) {
                 if (link->active == 0) {
                     func_151D7830(arg0);
                 }
@@ -478,7 +478,7 @@ s32 func_151D7A38(Game204660Trail *trail) {
     }
     return 1;
 }
-f32 func_15144528(f32, f32, f32);
+f32 wrapFloatRange(f32, f32, f32);
 extern f32 D_800AB2DC, D_800AB2E0, D_800AB2E4, D_800AB2E8;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151D7CD0 CURRENT (1565) */
@@ -526,7 +526,7 @@ s32 func_151D7CD0(Game204660Trail *trail) {
             delta.x = point->position.x - previous->x;
             delta.y = point->position.y - previous->y;
             delta.z = point->position.z - previous->z;
-            measuredLength = func_15143E64(&delta);
+            measuredLength = vec3Length(&delta);
             total += measuredLength;
             point->value10 = measuredLength;
             if (total > walkDistance) {
@@ -550,7 +550,7 @@ s32 func_151D7CD0(Game204660Trail *trail) {
     }
     if (trail->count >= 2) {
         *(f32 *)((u8 *)state + 0x18) += -41.0f * frameDelta;
-        *(f32 *)((u8 *)state + 0x18) = func_15144528(*(f32 *)((u8 *)state + 0x18), D_800AB2DC, -16384.0f);
+        *(f32 *)((u8 *)state + 0x18) = wrapFloatRange(*(f32 *)((u8 *)state + 0x18), D_800AB2DC, -16384.0f);
         walkDistance = 0.0f;
         walkIndex = trail->end;
         do {
@@ -558,7 +558,7 @@ s32 func_151D7CD0(Game204660Trail *trail) {
             if (walkIndex < 0) walkIndex = trail->capacity - 1;
             walkPoint = &points[walkIndex];
             walkDistance += walkPoint->value10;
-            walkPoint->value18 = func_15144528(*(f32 *)((u8 *)state + 0x18) + walkDistance * D_800AB2E0,
+            walkPoint->value18 = wrapFloatRange(*(f32 *)((u8 *)state + 0x18) + walkDistance * D_800AB2E0,
                                                D_800AB2E4, -16384.0f);
         } while (walkIndex != trail->start);
     }

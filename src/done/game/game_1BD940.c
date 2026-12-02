@@ -11,7 +11,7 @@ void func_151D2B4C(s32);
 
 void func_15190490(void *arg0) {
     func_15190454(arg0);
-    func_151617E4(arg0);
+    lightTypeDestroyFreeDefault(arg0);
 }
 void func_151904BC(void *arg0) {
     void *sp18 = (u8 *)arg0 + 0x30;

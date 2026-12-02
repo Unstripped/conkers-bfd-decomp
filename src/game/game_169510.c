@@ -389,8 +389,8 @@ Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
-void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
-void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+void effectResolvePrimColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
+void effectResolveEnvColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, u8 *, u8, u8 *, u8, s16, f32 *, u8, s32);
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
@@ -415,10 +415,10 @@ Gfx *effectDrawEmbeddedQuad(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) 
         savedFlags = owner->flags & 0x30;
         gdl = (Gfx *)func_151462C8((s32)gdl, owner->transform, 0, 0, 0,
                                   viewport, (f32 *)owner->auxiliary, 2, (owner->flags & 0x4000) ? owner->transformMode : 0);
-        func_151441A4(&red, &green, &blue, &alpha, owner->red, owner->green,
+        effectResolvePrimColor(&red, &green, &blue, &alpha, owner->red, owner->green,
                      owner->blue, owner->intensity, 255, 255, 255,
                      owner->alpha, owner->blend, (owner->flags & 0x100) ? owner->colorMode : 3);
-        func_151442FC(&red2, &green2, &blue2, &alpha2, owner->red, owner->green,
+        effectResolveEnvColor(&red2, &green2, &blue2, &alpha2, owner->red, owner->green,
                      owner->blue, owner->intensity, 255, 255, 255,
                      owner->alpha, owner->blend, (owner->flags & 0x200) ? owner->alphaMode : 4);
         geometry = 0;
@@ -759,10 +759,10 @@ Gfx *effectDrawGeneratedQuad(Gfx *gdl, R169510Quad *owner, s16 viewport) {
         }
         gdl = (Gfx *)func_151462C8((s32)gdl, owner->transform, 0, 0, 0,
                                   viewport, owner->position, 2, (owner->flags & 0x04000000) ? owner->transformMode : 0);
-        func_151441A4(&red, &green, &blue, &alpha, owner->red, owner->green,
+        effectResolvePrimColor(&red, &green, &blue, &alpha, owner->red, owner->green,
                      owner->blue, owner->intensity, 255, 255, 255,
                      owner->alpha, owner->blend, (owner->flags & 0x40000) ? owner->colorMode : 4);
-        func_151442FC(&red2, &green2, &blue2, &alpha2, owner->red, owner->green,
+        effectResolveEnvColor(&red2, &green2, &blue2, &alpha2, owner->red, owner->green,
                      owner->blue, owner->intensity, 255, 255, 255,
                      owner->alpha, owner->blend, (owner->flags & 0x80000) ? owner->alphaMode : 5);
         geometry = 0;

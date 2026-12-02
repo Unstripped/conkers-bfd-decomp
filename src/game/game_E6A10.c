@@ -76,10 +76,10 @@ typedef struct {
     f32 field_40;
 } GameE6A10TransformCommand;
 
-void func_15142600(void *, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+void matrixBuildFixedLookAt(void *, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 s32 func_150B9D14(void *arg0, GameE6A10TransformCommand *arg1) {
-    func_15142600(arg0, arg1->field_18, arg1->field_1C, arg1->field_2C,
+    matrixBuildFixedLookAt(arg0, arg1->field_18, arg1->field_1C, arg1->field_2C,
         arg1->field_30, arg1->field_34, arg1->field_38, arg1->field_3C,
         arg1->field_40, arg1->field_20, arg1->field_24, arg1->field_28);
     return 1;

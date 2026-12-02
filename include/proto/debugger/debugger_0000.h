@@ -3,17 +3,17 @@
 #define PROTO_DEBUGGER_DEBUGGER_0000_H
 #include "types.h"
 #include "PR/os_thread.h"
-#ifndef PROTO_SKIP_func_16000000
-void func_16000000(void);
+#ifndef PROTO_SKIP_debuggerDrawSplash
+void debuggerDrawSplash(void);
 #endif
-#ifndef PROTO_SKIP_func_16000028
-s32 func_16000028(void);
+#ifndef PROTO_SKIP_debuggerSplashInput
+s32 debuggerSplashInput(void);
 #endif
-#ifndef PROTO_SKIP_func_16000058
-void func_16000058(void);
+#ifndef PROTO_SKIP_debuggerDrawMenu
+void debuggerDrawMenu(void);
 #endif
-#ifndef PROTO_SKIP_func_16000224
-s32 func_16000224(void);
+#ifndef PROTO_SKIP_debuggerMenuInput
+s32 debuggerMenuInput(void);
 #endif
 #ifndef PROTO_SKIP_func_16000304
 void func_16000304(void);
@@ -21,74 +21,74 @@ void func_16000304(void);
 #ifndef PROTO_SKIP_func_1600030C
 void func_1600030C(void);
 #endif
-#ifndef PROTO_SKIP_func_16000314
-void func_16000314(void);
+#ifndef PROTO_SKIP_debuggerDrawRegisters
+void debuggerDrawRegisters(void);
 #endif
-#ifndef PROTO_SKIP_func_16000384
-s32 func_16000384(void);
+#ifndef PROTO_SKIP_debuggerRegistersInput
+s32 debuggerRegistersInput(void);
 #endif
-#ifndef PROTO_SKIP_func_16000424
-void func_16000424(struct OSThread_s *);
+#ifndef PROTO_SKIP_debuggerDrawCpuStatus
+void debuggerDrawCpuStatus(struct OSThread_s *);
 #endif
-#ifndef PROTO_SKIP_func_16000590
-void func_16000590(struct OSThread_s *);
+#ifndef PROTO_SKIP_debuggerDrawFpuRegisters
+void debuggerDrawFpuRegisters(struct OSThread_s *);
 #endif
-#ifndef PROTO_SKIP_func_160006CC
-void func_160006CC(struct OSThread_s *);
+#ifndef PROTO_SKIP_debuggerDrawCpuRegisters
+void debuggerDrawCpuRegisters(struct OSThread_s *);
 #endif
-#ifndef PROTO_SKIP_func_1600078C
-void func_1600078C(void);
+#ifndef PROTO_SKIP_debuggerDrawStack
+void debuggerDrawStack(void);
 #endif
-#ifndef PROTO_SKIP_func_16000A5C
-s32 func_16000A5C(void);
+#ifndef PROTO_SKIP_debuggerStackInput
+s32 debuggerStackInput(void);
 #endif
-#ifndef PROTO_SKIP_func_16000B14
-s32 func_16000B14(struct OSThread_s *);
+#ifndef PROTO_SKIP_debuggerHandleFault
+s32 debuggerHandleFault(struct OSThread_s *);
 #endif
-#ifndef PROTO_SKIP_func_16000F8C
-void func_16000F8C(s32, f32);
+#ifndef PROTO_SKIP_debuggerDrawFloat
+void debuggerDrawFloat(s32, f32);
 #endif
-#ifndef PROTO_SKIP_func_16001044
-void func_16001044(s32, s32, u32);
+#ifndef PROTO_SKIP_debuggerDrawNumber
+void debuggerDrawNumber(s32, s32, u32);
 #endif
-#ifndef PROTO_SKIP_func_160012B0
-void func_160012B0(s32, const u8 *);
+#ifndef PROTO_SKIP_debuggerDrawText
+void debuggerDrawText(s32, const u8 *);
 #endif
-#ifndef PROTO_SKIP_func_16001338
-void func_16001338(u8, u8, u8);
+#ifndef PROTO_SKIP_debuggerSetColor
+void debuggerSetColor(u8, u8, u8);
 #endif
-#ifndef PROTO_SKIP_func_16001390
-void func_16001390(s16, s16, s16, s16);
+#ifndef PROTO_SKIP_debuggerFillRect
+void debuggerFillRect(s16, s16, s16, s16);
 #endif
-#ifndef PROTO_SKIP_func_160014F0
-u8 *func_160014F0(u8 *, u8);
+#ifndef PROTO_SKIP_debuggerDrawGlyph
+u8 *debuggerDrawGlyph(u8 *, u8);
 #endif
-#ifndef PROTO_SKIP_func_1600160C
-u8 *func_1600160C(s32);
+#ifndef PROTO_SKIP_debuggerPixelAddress
+u8 *debuggerPixelAddress(s32);
 #endif
-#ifndef PROTO_SKIP_func_16001678
-void func_16001678(void);
+#ifndef PROTO_SKIP_debuggerClearFramebuffer
+void debuggerClearFramebuffer(void);
 #endif
 #ifndef PROTO_SKIP_func_160016F4
 s32 func_160016F4(s32);
 #endif
-#ifndef PROTO_SKIP_func_16001700
-s32 func_16001700(void);
+#ifndef PROTO_SKIP_debuggerPollControllers
+s32 debuggerPollControllers(void);
 #endif
-#ifndef PROTO_SKIP_func_160018BC
-void func_160018BC(void);
+#ifndef PROTO_SKIP_debuggerPackReadRequest
+void debuggerPackReadRequest(void);
 #endif
-#ifndef PROTO_SKIP_func_16001984
-s32 func_16001984(void);
+#ifndef PROTO_SKIP_debuggerSiBusy
+s32 debuggerSiBusy(void);
 #endif
-#ifndef PROTO_SKIP_func_160019A8
-s32 func_160019A8(s32, void *);
+#ifndef PROTO_SKIP_debuggerSiStartDma
+s32 debuggerSiStartDma(s32, void *);
 #endif
 #ifndef PROTO_SKIP_func_16001A64
 void func_16001A64(void);
 #endif
-#ifndef PROTO_SKIP_func_16001A6C
-s32 func_16001A6C(f32);
+#ifndef PROTO_SKIP_debuggerFloatUnprintable
+s32 debuggerFloatUnprintable(f32);
 #endif
 #ifndef PROTO_SKIP_func_16001AB0
 void func_16001AB0(s32, s32, s32, s32);

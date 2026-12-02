@@ -69,21 +69,21 @@ enum {
     MODEL_RED_DINOSAUR = 165
 };
 
-void func_15141970(void **object) {
+void effectDetachFromOwner(void **object) {
     actorRemoveEffectsByObject(object, object[0xB]);
 }
 void func_15141990(void **object) {
-    func_15141970(object);
+    effectDetachFromOwner(object);
 }
 void func_151419B0(void **object) {
-    func_15141970(object);
+    effectDetachFromOwner(object);
 }
 
 extern f32 D_800A56A4;
 extern s32  maxPlayerIndex;
 extern f32 D_800A56C4;
 extern f32 D_800A56C8;
-void func_151419D0(void *entity, u8 *pair, u8 event) {
+void effectActorLinkMessage(void *entity, u8 *pair, u8 event) {
     u8 *link;
     s32 first;
 
@@ -104,9 +104,9 @@ void func_151419D0(void *entity, u8 *pair, u8 event) {
     }
 }
 s32 func_1510F8CC(s32);
-s32 func_15141C0C(void *);
+s32 actorEffectSelectorIndex(void *);
 s32 func_15141CC0(u32);
-void func_15141E38(void *, s32);
+void actorStartTimedEffect(void *, s32);
 s32 effectListFindByKind(void *, s16, void **);
 extern u8 multiplayerActive;
 extern s32 D_8008A084[];
@@ -125,7 +125,7 @@ void func_15141A7C(void *arg0, s32 arg1) {
     if (multiplayerActive != 0) {
         return;
     }
-    index = func_15141C0C(arg0);
+    index = actorEffectSelectorIndex(arg0);
     if (D_8008A084[index] != 0) {
         result = ((s32 (*)(s32, void *))D_8008A084[index])(
             func_15141CC0(func_1510F8CC(*(s32 *)(actor + 0x184))), arg0);
@@ -133,7 +133,7 @@ void func_15141A7C(void *arg0, s32 arg1) {
             entry = &D_8008A0B4[result * 2];
             if (entry[0] != 0) {
                 if (entry[1] > 0) {
-                    func_15141E38(arg0, result);
+                    actorStartTimedEffect(arg0, result);
                 } else {
                     ((void (*)(void *, s32, s32, s32))entry[0])(
                         arg0, arg1, 0, result);
@@ -163,7 +163,7 @@ void func_15141A7C(void *arg0, s32 arg1) {
  * default 11 is the null slot. A selected callback returns a separate
  * D_8008A0B4 effect-handler index, or -1 when no handler is selected.
  */
-s32 func_15141C0C(void *actor) {
+s32 actorEffectSelectorIndex(void *actor) {
     switch (*(u8 *)((u8 *)actor + 4)) {
     case MODEL_COW:
         return 0xA;
@@ -241,7 +241,6 @@ s32 func_15141CC0(u32 kind) {
         return 9;
     }
 }
-void func_15141E38(void *, s32);
 extern s32 D_8008A084[];
 extern s32 D_8008A0B4[];
 
@@ -251,20 +250,20 @@ extern s32 D_8008A0B4[];
  * slots and the global gate; requests a handler only for a positive duration.
  * actorAddress retains the existing integer ABI.
  */
-void func_15141DA4(s32 actorAddress, s32 selectorCallbackIndex, s32 effectHandlerIndex) {
+void actorRequestTimedEffectHandler(s32 actorAddress, s32 selectorCallbackIndex, s32 effectHandlerIndex) {
     s32 *handlerRecord;
 
     if ((selectorCallbackIndex < 0xC) && (selectorCallbackIndex >= 0) && (effectHandlerIndex < 0x14) && (effectHandlerIndex >= 0) &&
         (multiplayerActive == 0) && (D_8008A084[selectorCallbackIndex] != 0) && (effectHandlerIndex != -1)) {
         handlerRecord = (s32 *)((u8 *)D_8008A0B4 + effectHandlerIndex * 8);
         if ((handlerRecord[0] != 0) && (handlerRecord[1] > 0)) {
-            func_15141E38((void *)actorAddress, effectHandlerIndex);
+            actorStartTimedEffect((void *)actorAddress, effectHandlerIndex);
         }
     }
 }
 void *func_10022EC0(void *, const void *, u32);
 
-void func_15141E38(void *actor, s32 handlerIndex) {
+void actorStartTimedEffect(void *actor, s32 handlerIndex) {
     void *found;
     void *current;
 
@@ -400,7 +399,7 @@ typedef struct Game16EE20EffectPacket {
     s32 field48;
 } Game16EE20EffectPacket;
 
-void func_15142180(u8 effectKind, void *position, s32 hitParam, f32 scaleA, f32 scaleB) {
+void impactBurstEmit(u8 effectKind, void *position, s32 hitParam, f32 scaleA, f32 scaleB) {
     Game16EE20EffectPacket packet;
 
     packet.position = *(Vec3i *)position;
@@ -429,10 +428,10 @@ void func_15142180(u8 effectKind, void *position, s32 hitParam, f32 scaleA, f32 
     packet.field3C = effectKind;
     particleBurstEmit(&packet.field00, &packet.position, 0, 0xFF, 1);
 }
-s32 func_151422C0(s32 unused0, void *unused1, s32 low, s32 high, void *unused4, s32 unused5) {
+s32 tunableParamMidpoint(s32 unused0, void *unused1, s32 low, s32 high, void *unused4, s32 unused5) {
     return (high + low) >> 1;
 }
-s32 func_151422DC(s32 unused0, void *unused1, s32 unused2, s32 unused3, s32 result, void *unused5, s32 unused6) {
+s32 tunableParamInt(s32 unused0, void *unused1, s32 unused2, s32 unused3, s32 result, void *unused5, s32 unused6) {
     return result;
 }
 s32 func_151422F8(s32 unused0, s32 unused1, s32 unused2, s32 unused3, s32 result) {
@@ -502,7 +501,7 @@ void *func_15142444(u8 playerId, void *actor) {
 void func_150A7790(void *, s32);
 void func_150A8050(void *, f32, f32, f32);
 
-void func_151424F4(void *dest, f32 horizScale, f32 vertScale, f32 rotX, f32 rotY, f32 rotZ, f32 axisScaleX, f32 axisScaleY, f32 axisScaleZ, f32 posX, f32 posY, f32 posZ) {
+void matrixBuildFixedScaledRotationAxes(void *dest, f32 horizScale, f32 vertScale, f32 rotX, f32 rotY, f32 rotZ, f32 axisScaleX, f32 axisScaleY, f32 axisScaleZ, f32 posX, f32 posY, f32 posZ) {
     f32 mtx[4][4];
 
     func_150A8050(mtx, rotX, rotY, rotZ);
@@ -524,7 +523,7 @@ void func_151424F4(void *dest, f32 horizScale, f32 vertScale, f32 rotX, f32 rotY
 f32 sqrtf(f32);
 
 #pragma intrinsic(sqrtf)
-void func_15142600(s32 dest, f32 horizScale, f32 vertScale, f32 scaleX, f32 scaleY, f32 scaleZ, f32 eyeX, f32 eyeY, f32 eyeZ, f32 targetX, f32 targetY, f32 targetZ) {
+void matrixBuildFixedLookAt(s32 dest, f32 horizScale, f32 vertScale, f32 scaleX, f32 scaleY, f32 scaleZ, f32 eyeX, f32 eyeY, f32 eyeZ, f32 targetX, f32 targetY, f32 targetZ) {
     f32 mtx[4][4];
     f32 inv;
     f32 fx;
@@ -574,7 +573,7 @@ void func_15142600(s32 dest, f32 horizScale, f32 vertScale, f32 scaleX, f32 scal
 void func_150A7790(void *, s32);
 void func_150A8050(void *, f32, f32, f32);
 
-void func_15142838(s32 dest, f32 horizScale, f32 vertScale, f32 rotX, f32 rotY, f32 rotZ, f32 posX, f32 posY, f32 posZ) {
+void matrixBuildFixedScaledRotation(s32 dest, f32 horizScale, f32 vertScale, f32 rotX, f32 rotY, f32 rotZ, f32 posX, f32 posY, f32 posZ) {
     f32 transform[4][4];
 
     func_150A8050(transform, rotX, rotY, rotZ);
@@ -595,7 +594,7 @@ void func_15142838(s32 dest, f32 horizScale, f32 vertScale, f32 rotX, f32 rotY, 
 /* Call context: func_150A8050: unique active project prototype */
 void func_150A8050(void *, f32, f32, f32);
 
-void func_15142914(void *matrix, f32 horizScale, f32 vertScale, f32 rotX, f32 rotY, f32 rotZ, f32 posX, f32 posY, f32 posZ) {
+void matrixBuildScaledRotation(void *matrix, f32 horizScale, f32 vertScale, f32 rotX, f32 rotY, f32 rotZ, f32 posX, f32 posY, f32 posZ) {
     f32 *elements = matrix;
 
     func_150A8050(matrix, rotX, rotY, rotZ);
@@ -614,7 +613,7 @@ void func_15142914(void *matrix, f32 horizScale, f32 vertScale, f32 rotX, f32 ro
 }
 extern u8 D_8008A160[];
 
-void func_151429E0(u8 palette, u8 *outRed, u8 *outGreen, u8 *outBlue) {
+void effectPaletteRandomColor(u8 palette, u8 *outRed, u8 *outGreen, u8 *outBlue) {
     u8 *entry;
 
     entry = ((randomU32() & 3) * 3) + (palette * 0xC) + D_8008A160;
@@ -632,18 +631,18 @@ s32 func_15142A5C(void *actor) {
 }
 extern f32 D_800A5624;
 
-f32 func_15142A80(f32 t) {
+f32 cubicWeightFirstPoint(f32 t) {
     return (1.0f - t) * (t - 2.0f) * t * D_800A5624;
 }
-f32 func_15142AC0(f32 t) {
+f32 cubicWeightSecondPoint(f32 t) {
     return (t + 1.0f) * (t - 1.0f) * (t - 2.0f) * 0.5f;
 }
-f32 func_15142B04(f32 t) {
+f32 cubicWeightThirdPoint(f32 t) {
     return (2.0f - t) * (t + 1.0f) * t * 0.5f;
 }
 extern f32 D_800A5628;
 
-f32 func_15142B44(f32 t) {
+f32 cubicWeightFourthPoint(f32 t) {
     return (t + 1.0f) * (t - 1.0f) * t * D_800A5628;
 }
 extern s32 effectCachedGeometrySet;
@@ -853,7 +852,7 @@ typedef struct Game16EE20Region {
 
 extern f32 D_800A5644;
 
-void func_151432BC(Game16EE20Region *emitter, f32 *outX, f32 *outZ, f32 *outTop, f32 *outBottom) {
+void scenePointVolumeRandomColumn(Game16EE20Region *emitter, f32 *outX, f32 *outZ, f32 *outTop, f32 *outBottom) {
     switch (emitter->flags & 3) {
     default:
         *outX = emitter->x;
@@ -920,7 +919,7 @@ void func_151432BC(Game16EE20Region *emitter, f32 *outX, f32 *outZ, f32 *outTop,
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);                             /* extern */
 
-void func_151436B4(f32 yaw, f32 pitch, f32 radius, f32 *out) {
+void yawPitchRadiusToVectorRadians(f32 yaw, f32 pitch, f32 radius, f32 *out) {
     f32 cosYaw = func_15047C00(yaw);
     f32 sinYaw = func_15047D60(yaw);
     f32 cosPitch = func_15047C00(pitch);
@@ -990,7 +989,7 @@ void yawRadiusToXZOffset(s16 yaw, f32 radius, f32 *outCosine, f32 *outSine) {
 extern s32 scenePointCount;
 extern s32 scenePointTable;
 
-void func_15143D18(s32 *, s32 *, s32, s32);
+void intRangeClamp(s32 *, s32 *, s32, s32);
 typedef struct {
     /* 0x00 */ s16 pos[3];
     /* 0x06 */ s16 rot[3];
@@ -1006,7 +1005,7 @@ typedef struct {
     /* 0x24 */ u8 pad24[0x10];
 } Game16EE20Entry;
 
-s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
+s32 scenePointFindMatching(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
     s32 i;
     s32 result;
     u16 flags;
@@ -1016,7 +1015,7 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
     if (target == NULL) {
         return 0;
     }
-    func_15143D18(&start, &end, 0, scenePointCount);
+    intRangeClamp(&start, &end, 0, scenePointCount);
     for (i = start; i < end; i++) {
         flags = 0;
         matched = 0;
@@ -1123,7 +1122,7 @@ s32 func_151438D8(s32 start, s32 end, u16 fieldMask, Game16EE20Entry *target) {
     return result;
 }
 
-void func_15143D18(s32 *rangeLo, s32 *rangeHi, s32 limitLo, s32 limitHi) {
+void intRangeClamp(s32 *rangeLo, s32 *rangeHi, s32 limitLo, s32 limitHi) {
     s32 diff;
     s32 swapped;
     s32 hi;
@@ -1172,10 +1171,10 @@ s32 func_15143DA8(s32 *value, s32 lowBound, s32 highBound) {
     }
     return 0;
 }
-s32 func_15143E08(u16 *actor) {
+s32 actorFacingByteAngle(u16 *actor) {
     return (((s32)actor[0x3D] >> 8) + 0x40) & 0xFF;
 }
-s16 func_15143E24(void *actor) {
+s16 actorFacingByteAngleRelative(void *actor) {
     void *parent;
 
     parent = *(void **)((u8 *)actor + 0x31C);
@@ -1184,7 +1183,7 @@ s16 func_15143E24(void *actor) {
     }
     return (s16) ((s32) *(u16 *)((u8 *)actor + 0x7A) >> 8);
 }
-f32 func_15143E64(void *vec) {
+f32 vec3Length(void *vec) {
     f32 y;
     f32 z;
     f32 x;
@@ -1255,7 +1254,7 @@ u8 func_15143E94(s32 cameraMode, s32 flagId) {
 extern u8 D_80090B64[];
 extern s32 frameTicks;
 
-s32 func_1514401C(u8 animIndex, s32 *speed, s32 *position, u8 wrapMode) {
+s32 effectAnimationAdvance(u8 animIndex, s32 *speed, s32 *position, u8 wrapMode) {
     s32 boundary;
     s32 result = 0;
     u8 frameCount;
@@ -1292,7 +1291,7 @@ s32 func_1514401C(u8 animIndex, s32 *speed, s32 *position, u8 wrapMode) {
     }
     return result;
 }
-void func_151441A4(s16 *outRed, s16 *outGreen, s16 *outBlue, s16 *outAlpha, u8 colorR, u8 colorG, u8 colorB, s32 colorA, u8 altR, u8 altG, u8 altB, u8 altA, u8 intensity, u8 mode) {
+void effectResolvePrimColor(s16 *outRed, s16 *outGreen, s16 *outBlue, s16 *outAlpha, u8 colorR, u8 colorG, u8 colorB, s32 colorA, u8 altR, u8 altG, u8 altB, u8 altA, u8 intensity, u8 mode) {
     switch (mode) {
     case EFFECT_PRIM_ALT_COLOR:
         *outRed = altR;
@@ -1327,7 +1326,7 @@ void func_151441A4(s16 *outRed, s16 *outGreen, s16 *outBlue, s16 *outAlpha, u8 c
         return;
     }
 }
-void func_151442FC(s16 *outRed, s16 *outGreen, s16 *outBlue, s16 *outAlpha, u8 colorR, u8 colorG, u8 colorB, u8 colorA, u8 altR, u8 altG, u8 altB, u8 altA, u8 intensity, u8 mode) {
+void effectResolveEnvColor(s16 *outRed, s16 *outGreen, s16 *outBlue, s16 *outAlpha, u8 colorR, u8 colorG, u8 colorB, u8 colorA, u8 altR, u8 altG, u8 altB, u8 altA, u8 intensity, u8 mode) {
     switch (mode) {
     case 2:
     case 3:
@@ -1419,7 +1418,7 @@ s32 func_151444DC(s32 value, s32 hi, s32 lo) {
     }
     return value;
 }
-f32 func_15144528(f32 value, f32 hi, f32 lo) {
+f32 wrapFloatRange(f32 value, f32 hi, f32 lo) {
     if (hi < value) {
         do {
             value -= hi - lo;
@@ -1434,7 +1433,7 @@ f32 func_15144528(f32 value, f32 hi, f32 lo) {
 }
 extern f32 D_800A5694;
 
-f32 func_15144598(void *object) {
+f32 scenePointVolumeFootprintArea(void *object) {
     Game16EE20Region *region = object;
     f32 area;
     s16 radius;
@@ -1459,7 +1458,7 @@ f32 func_15144598(void *object) {
 extern f32 D_800A5698;
 extern f32 D_800A569C;
 
-f32 func_1514462C(void *object) {
+f32 scenePointVolumeSize(void *object) {
     Game16EE20Region *region = object;
     s16 radiusInt;
     f32 radius;
@@ -1483,7 +1482,7 @@ f32 func_1514462C(void *object) {
     }
     return volume;
 }
-void func_1514470C(Game16EE20Region *region, f32 *out) {
+void scenePointVolumeRandomPoint(Game16EE20Region *region, f32 *out) {
     f32 radiusZ;
     f32 height;
     f32 radiusX;
@@ -1557,7 +1556,7 @@ void func_1514470C(Game16EE20Region *region, f32 *out) {
         {
             Vec3f offset;
 
-            func_151436B4(randomUnitFloat() * 6.2831855f, randomUnitFloat() * 6.2831855f,
+            yawPitchRadiusToVectorRadians(randomUnitFloat() * 6.2831855f, randomUnitFloat() * 6.2831855f,
                           randomUnitFloat() * radiusX, &offset.x);
             out[0] = region->x + offset.x;
             out[1] = region->y + offset.y;
@@ -1566,11 +1565,11 @@ void func_1514470C(Game16EE20Region *region, f32 *out) {
         return;
     }
 }
-f32 func_15144A74(void *lhs, void *rhs) {
+f32 vec3Dot(void *lhs, void *rhs) {
     return *(f32 *)((u8 *)lhs + 8) * *(f32 *)((u8 *)rhs + 8) + (*(f32 *)((u8 *)lhs + 4) * *(f32 *)((u8 *)rhs + 4) + *(f32 *)((u8 *)rhs) * *(f32 *)((u8 *)lhs));
 }
 
-f32 func_15144AA8(s32 cameraIndex) {
+f32 cameraViewYawDegrees(s32 cameraIndex) {
     f32 yaw;
 
     yaw = *(f32 *)((u8 *)cameras + (cameraIndex * 0x9A0) + 0x380);
@@ -1587,7 +1586,7 @@ f32 func_15144AA8(s32 cameraIndex) {
     return yaw;
 }
 
-s32 func_15144B34(s32 cameraIndex) {
+s32 cameraGetPosition(s32 cameraIndex) {
     return (cameraIndex * 0x9A0) + cameras + 0x2F8;
 }
 
@@ -1697,7 +1696,7 @@ s32 func_15144CEC(f32 *worldPos, f32 *screenPos, f32 *outExtra, f32 *outDepth,
 
 void vec3Cross(void *, void *, void *);
 
-s32 func_15144E80(void *triangle, void *outPerpendicular, void *outEdge, void *outNormal) {
+s32 triangleGetBasis(void *triangle, void *outPerpendicular, void *outEdge, void *outNormal) {
     typedef struct {
         f32 x;
         f32 y;
@@ -1797,7 +1796,7 @@ s32 func_151451F0(void *rayOrigin, void *rayDirection, Vec3f *center, f32 radius
     }
     return 0;
 }
-f32 func_15144A74(void *, void *);
+f32 vec3Dot(void *, void *);
 
 s32 func_151452C4(void *rayOrigin, void *rayDirection, Vec3f *center, f32 radius,
                   Vec3f *outNear, Vec3f *outFar, f32 *outNearT, f32 *outFarT) {
@@ -1843,7 +1842,7 @@ s32 func_151452C4(void *rayOrigin, void *rayDirection, Vec3f *center, f32 radius
         delta.x = outNear->x - ((Vec3f *)rayOrigin)->x;
         delta.y = outNear->y - ((Vec3f *)rayOrigin)->y;
         delta.z = outNear->z - ((Vec3f *)rayOrigin)->z;
-        dot = func_15144A74(&delta, rayDirection);
+        dot = vec3Dot(&delta, rayDirection);
     }
     if (dot < 0.0f) {
         return 0;
@@ -1851,13 +1850,13 @@ s32 func_151452C4(void *rayOrigin, void *rayDirection, Vec3f *center, f32 radius
     return 1;
 }
 
-s32 func_151454BC(u8 cameraIndex, f32 radius, void *point) {
+s32 cameraPointWithinRadius(u8 cameraIndex, f32 radius, void *point) {
     f32 dz;
     f32 dx;
     f32 dy;
     void *cameraPos;
 
-    cameraPos = (void *)func_15144B34((s32) cameraIndex);
+    cameraPos = (void *)cameraGetPosition((s32) cameraIndex);
     dx = *(f32 *)((u8 *)point) - *(f32 *)((u8 *)cameraPos);
     dy = *(f32 *)((u8 *)point + 4) - *(f32 *)((u8 *)cameraPos + 4);
     dz = *(f32 *)((u8 *)point + 8) - *(f32 *)((u8 *)cameraPos + 8);
@@ -1866,9 +1865,9 @@ s32 func_151454BC(u8 cameraIndex, f32 radius, void *point) {
     }
     return 1;
 }
-s32 func_1514563C(Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32 *);
+s32 lineClosestPoint(Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32 *);
 
-void func_15145548(void *start, void *direction, void *point, void *closest, f32 *outT) {
+void segmentClosestPoint(void *start, void *direction, void *point, void *closest, f32 *outT) {
     typedef struct { f32 values[3]; } Copy3;
     f32 defaultT;
     f32 t;
@@ -1876,7 +1875,7 @@ void func_15145548(void *start, void *direction, void *point, void *closest, f32
     if (outT == 0) {
         outT = &defaultT;
     }
-    if (func_1514563C(start, direction, point, closest, outT) != 0) {
+    if (lineClosestPoint(start, direction, point, closest, outT) != 0) {
         t = *outT;
         if (t < 0.0f) {
             *(Copy3 *)closest = *(Copy3 *)start;
@@ -1889,7 +1888,7 @@ void func_15145548(void *start, void *direction, void *point, void *closest, f32
         *(Copy3 *)closest = *(Copy3 *)start;
     }
 }
-s32 func_1514563C(Vec3f *start, Vec3f *direction, Vec3f *point, Vec3f *closest, f32 *outT) {
+s32 lineClosestPoint(Vec3f *start, Vec3f *direction, Vec3f *point, Vec3f *closest, f32 *outT) {
     f32 len;
     f32 d0;
     f32 d2;
@@ -1990,7 +1989,7 @@ f32 func_150484A0(f32, f32);
 extern f32 D_800A56BC;
 extern f32 D_800A56C0;
 
-void func_15145974(void *vec, f32 *outYaw, f32 *outPitch) {
+void directionToYawPitch(void *vec, f32 *outYaw, f32 *outPitch) {
     f32 z;
     f32 x;
 
@@ -2114,7 +2113,7 @@ typedef struct Game16EE20Transform {
     f32 values[12];
 } Game16EE20Transform;
 
-void func_15145CD0(u8 *params, f32 **inputs, f32 **outputs, s32 count) {
+void pointsTransformByRotationPositionPtrs(u8 *params, f32 **inputs, f32 **outputs, s32 count) {
     f32 matrix[4][4];
     f32 **src;
     f32 **dst;
@@ -2139,7 +2138,7 @@ void func_15145CD0(u8 *params, f32 **inputs, f32 **outputs, s32 count) {
         dst++;
     } while (count > 0);
 }
-void func_15145DB4(u8 *params, Vec3f *inputs, Vec3f *outputs, s32 count) {
+void pointsTransformByRotationPosition(u8 *params, Vec3f *inputs, Vec3f *outputs, s32 count) {
     f32 matrix[4][4];
     s32 i;
 
@@ -2342,7 +2341,7 @@ u8 func_151464B8(s16 *shape) {
 }
 extern void effectBroadcastAll(s32 arg0, u8 arg1);
 
-void func_15146508(void *actorA, void *actorB) {
+void effectBroadcastActorSwap(void *actorA, void *actorB) {
     struct {
         void *field0;
         void *field4;
@@ -2438,7 +2437,7 @@ s32 func_1514672C(struct17 *vec) {
 f32 randomUnitFloat();                                /* extern */
 extern f32 frameDelta;
 
-void func_151467A4(f32 *timer, f32 maxDelay, f32 *target, f32 rangeMin, f32 rangeMid, f32 rangeMax, f32 rate, f32 *current) {
+void randomTargetEaseUpdate(f32 *timer, f32 maxDelay, f32 *target, f32 rangeMin, f32 rangeMid, f32 rangeMax, f32 rate, f32 *current) {
 
     *timer -= frameDelta;
     if (*timer < 0.0f) {

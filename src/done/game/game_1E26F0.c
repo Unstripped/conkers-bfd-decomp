@@ -124,7 +124,7 @@ Gfx *func_151B5328(Gfx *gdl, u8 *arg1, s16 arg2) {
         dir.x = end.x - start.x;
         dir.y = end.y - start.y;
         dir.z = end.z - start.z;
-        length = func_15143E64(&dir);
+        length = vec3Length(&dir);
         dx = dir.x * 0.5f + start.x - pos->x;
         dy = dir.y * 0.5f + start.y - pos->y;
         dz = dir.z * 0.5f + start.z - pos->z;

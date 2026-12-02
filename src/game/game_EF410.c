@@ -570,7 +570,7 @@ void func_150C29F0(GameEF410Emitter *emitter) {
 }
 extern f32 frameDelta;
 f32 func_150484A0(f32, f32);
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 f32 angleDifference(f32, f32);
 extern s32 renderPlayerIndex;
 void *func_10022EC0(void *, const void *, u32);
@@ -613,7 +613,7 @@ void func_150C2C00(GameEF410Emitter *arg0) {
     timer = &arg0->field28[0];
     *timer += randomUnitFloat() * 20.0f * D_800A02C0 * frameDelta * D_800A02C4;
     if (*timer > 1.0f) {
-        vector = (Vec3f *)func_15144B34(renderPlayerIndex);
+        vector = (Vec3f *)cameraGetPosition(renderPlayerIndex);
         if (D_800A02C8 < vector->x * vector->x + vector->z * vector->z) {
             threshold = D_800A02D4;
             angleBase = D_800A02D8;
@@ -691,7 +691,7 @@ s32 func_150C308C(GameEF410Effect *effect) {
 
     expire = 0;
     if (effect->life >= 6) {
-        player = (Vec3f *)func_15144B34(renderPlayerIndex);
+        player = (Vec3f *)cameraGetPosition(renderPlayerIndex);
         distanceSq = player->x * player->x + player->z * player->z;
         if (distanceSq < D_800A0310) {
             expire = 1;

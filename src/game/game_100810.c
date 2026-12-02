@@ -375,7 +375,7 @@ s32 func_150D3A68(Game100810Follower *arg0) {
         delta.y = arg0->position.y - previous.y;
         delta.z = arg0->position.z - previous.z;
         {
-            length = func_15143E64(&delta);
+            length = vec3Length(&delta);
             index = arg0->tail * 0x14 + (s32)samples;
             ((Game100810Sample *)index)->position = arg0->position;
             ((Game100810Sample *)index)->length = length;
@@ -493,7 +493,7 @@ s32 func_150D3FD4(void *arg0) {
         sp88 = var_t0;
         var_t0 = sp88;
         if (func_1515C0F8(*temp_t6, &sp7C) != 0) {
-            var_fv1 = func_15143E64(sp7C);
+            var_fv1 = vec3Length(sp7C);
         } else {
             var_fv1 = 0.0f;
         }

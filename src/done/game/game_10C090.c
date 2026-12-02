@@ -28,6 +28,6 @@ void func_150DEC28(u8 arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg0 * sizeof(Game10C090LookupRecord);
-    func_151616D0(((u8 *)D_800A0D0B)[temp_v0], 0x22, 0);
+    lightBroadcastMessage(((u8 *)D_800A0D0B)[temp_v0], 0x22, 0);
     func_151417C4(((u8 *)D_800A0D2B)[temp_v0], 0x22);
 }

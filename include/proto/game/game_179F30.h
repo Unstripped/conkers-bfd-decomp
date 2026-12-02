@@ -3,11 +3,11 @@
 #define PROTO_GAME_GAME_179F30_H
 #include "types.h"
 struct Game179F30Effect;
-#ifndef PROTO_SKIP_func_1514CA80
-s32 func_1514CA80(struct127 *, s32 *, s32 *, s32 *);
+#ifndef PROTO_SKIP_actorEffectsSetupLookup
+s32 actorEffectsSetupLookup(struct127 *, s32 *, s32 *, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_1514D15C
-s32 func_1514D15C(struct127 *);
+#ifndef PROTO_SKIP_actorEffectsSetup
+s32 actorEffectsSetup(struct127 *);
 #endif
 #ifndef PROTO_SKIP_actorReleaseEffects
 s32 actorReleaseEffects(void *);
@@ -66,8 +66,8 @@ void func_1514DC84(struct127 *);
 #ifndef PROTO_SKIP_func_1514DC98
 void func_1514DC98(struct127 *);
 #endif
-#ifndef PROTO_SKIP_func_1514DCAC
-void func_1514DCAC(struct127 *);
+#ifndef PROTO_SKIP_actorRequestAttachmentActions
+void actorRequestAttachmentActions(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1514DCF4
 void func_1514DCF4(struct127 *);
@@ -153,8 +153,8 @@ void func_1514E850(void *);
 #ifndef PROTO_SKIP_func_1514E87C
 void func_1514E87C(void *);
 #endif
-#ifndef PROTO_SKIP_func_1514E89C
-s32 func_1514E89C(void *, s32, s32);
+#ifndef PROTO_SKIP_effectCommandSetActive
+s32 effectCommandSetActive(void *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1514E920
 s32 func_1514E920(s32, s32, s32);

@@ -138,15 +138,15 @@ s32 func_150B3188(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
 
     cosYaw = byteAngleSin(arg8 - 0x40);
     sinYaw = byteAngleSin(arg8);
-    life = func_151422DC(6, D_8009F968, 1, 0x1F4, 0x12C, D_8009F970, 0x742);
-    rateBase = func_151422DC(7, D_8009F998, -0x1388, 0, 0, D_8009F9A4, 0x750) * D_8009FB9C;
-    rateRange = func_151422DC(8, D_8009F9CC, -0x1388, 0, 0, D_8009F9D8, 0x752) * D_8009FBA0;
-    speedBase = func_151422DC(9, D_8009FA00, 0, 0x1F4, 0, D_8009FA0C, 0x75A);
-    speedRange = func_151422DC(0xA, D_8009FA34, 0, 0x1F4, 0, D_8009FA44, 0x75C);
-    sizeBase = func_151422DC(0xB, D_8009FA6C, 0, 0x1388, 0x3E8, D_8009FA78, 0x761) * D_8009FBA4;
-    sizeRange = func_151422DC(0xC, D_8009FAA0, 0, 0x1388, 0, D_8009FAB0, 0x763) * D_8009FBA8;
-    spread = func_151422DC(0xD, D_8009FAD8, -0xFF, 0xFF, 0, D_8009FAE4, 0x769);
-    tilt = func_151422DC(0xE, D_8009FB0C, -0xFF, 0xFF, 0, D_8009FB18, 0x76F);
+    life = tunableParamInt(6, D_8009F968, 1, 0x1F4, 0x12C, D_8009F970, 0x742);
+    rateBase = tunableParamInt(7, D_8009F998, -0x1388, 0, 0, D_8009F9A4, 0x750) * D_8009FB9C;
+    rateRange = tunableParamInt(8, D_8009F9CC, -0x1388, 0, 0, D_8009F9D8, 0x752) * D_8009FBA0;
+    speedBase = tunableParamInt(9, D_8009FA00, 0, 0x1F4, 0, D_8009FA0C, 0x75A);
+    speedRange = tunableParamInt(0xA, D_8009FA34, 0, 0x1F4, 0, D_8009FA44, 0x75C);
+    sizeBase = tunableParamInt(0xB, D_8009FA6C, 0, 0x1388, 0x3E8, D_8009FA78, 0x761) * D_8009FBA4;
+    sizeRange = tunableParamInt(0xC, D_8009FAA0, 0, 0x1388, 0, D_8009FAB0, 0x763) * D_8009FBA8;
+    spread = tunableParamInt(0xD, D_8009FAD8, -0xFF, 0xFF, 0, D_8009FAE4, 0x769);
+    tilt = tunableParamInt(0xE, D_8009FB0C, -0xFF, 0xFF, 0, D_8009FB18, 0x76F);
     packet.flags = 0x29E9;
     packet.scale[0] = 1.0f;
     packet.scale[1] = 1.0f;

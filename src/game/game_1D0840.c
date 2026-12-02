@@ -45,7 +45,7 @@ void *func_151A3504(void *, u8);
 void func_151A4590(void *, u8);
 void func_151A499C(void *, u8);
 void func_10010154(s32, void *, s32, s32, s32);
-struct225 *func_15160A58(void *, u8, void *, u8, s16, s32, s32, s32, s32, s32, s32, s8, s32, u8, u8, s32);
+struct225 *lightEffectCreateFollowActorJoint(void *, u8, void *, u8, s16, s32, s32, s32, s32, s32, s32, s8, s32, u8, u8, s32);
 extern f32 D_800A8D50;
 extern f32 D_800A8D54;
 
@@ -79,7 +79,7 @@ void func_151A3390(u8 *owner, u8 tag) {
     origin[0] = 0.0f;
     origin[1] = 0.0f;
     origin[2] = 0.0f;
-    func_15160A58(owner, 1, origin, 2, 0x12C, 0x50, 0xFF, 0xFF,
+    lightEffectCreateFollowActorJoint(owner, 1, origin, 2, 0x12C, 0x50, 0xFF, 0xFF,
                    0x75, 0xFF, 0, -1, 0, 0, tag, 1);
 }
 

@@ -43,8 +43,8 @@ typedef struct Game115F30WeightedNode {
 } Game115F30WeightedNode;
 
 f32 randomUnitFloat(void);
-s32 func_15144B34(s32);
-void func_1514470C(void *, f32 *);
+s32 cameraGetPosition(s32);
+void scenePointVolumeRandomPoint(void *, f32 *);
 extern f32 frameDelta;
 extern s32 D_800BE9E8;
 extern f32 weightedRegionTotal;
@@ -63,7 +63,7 @@ void func_150E8B1C(u8 *arg0) {
     f32 weight;
     f32 distance;
 
-    reference = (f32 *)func_15144B34(D_800BE9E8);
+    reference = (f32 *)cameraGetPosition(D_800BE9E8);
     state = (f32 *)(arg0 + 0x28);
     state[2] += (state[0] + randomUnitFloat() * state[1]) * frameDelta * weightedRegionTotal;
     for (; state[2] > 1.0f; state[2] -= 1.0f) {
@@ -75,7 +75,7 @@ void func_150E8B1C(u8 *arg0) {
             selection -= weight;
             weight = node->weight;
         }
-        func_1514470C(node->region, packet);
+        scenePointVolumeRandomPoint(node->region, packet);
         dx = packet[0] - reference[0];
         dy = packet[1] - reference[1];
         dz = packet[2] - reference[2];
@@ -163,7 +163,7 @@ void func_150E8D5C(u8 *arg0) {
             descriptor.color[2] = 5;
             yaw = randomUnitFloat();
             pitch = randomUnitFloat();
-            func_151436B4(yaw * 6.2831855f, pitch * 6.2831855f, randomUnitFloat() * 20.0f, descriptor.position);
+            yawPitchRadiusToVectorRadians(yaw * 6.2831855f, pitch * 6.2831855f, randomUnitFloat() * 20.0f, descriptor.position);
             descriptor.position[0] += state[0];
             descriptor.position[1] += state[1];
             descriptor.position[2] += state[2];
@@ -207,7 +207,7 @@ void func_150E9178(u8 *arg0) {
     f32 selection;
     f32 weight;
 
-    reference = (f32 *)func_15144B34(D_800BE9E8);
+    reference = (f32 *)cameraGetPosition(D_800BE9E8);
     state = (f32 *)(arg0 + 0x28);
     state[2] += (state[0] + randomUnitFloat() * state[1]) * frameDelta * weightedRegionTotal;
     for (; state[2] > 1.0f; state[2] -= 1.0f) {
@@ -219,7 +219,7 @@ void func_150E9178(u8 *arg0) {
             selection -= weight;
             weight = node->weight;
         }
-        func_1514470C(node->region, packet.words);
+        scenePointVolumeRandomPoint(node->region, packet.words);
         dx = packet.words[0] - reference[0];
         dy = packet.words[1] - reference[1];
         dz = packet.words[2] - reference[2];
@@ -323,7 +323,7 @@ void func_150E93DC(u8 *arg0) {
             particle.field48 = ((randomUnitFloat() * range) + D_800A13E0) * scale;
             random0 = randomUnitFloat();
             random1 = randomUnitFloat();
-            func_151436B4(random0 * D_800A13E4, random1 * D_800A13E4,
+            yawPitchRadiusToVectorRadians(random0 * D_800A13E4, random1 * D_800A13E4,
                           randomUnitFloat() * 50.0f, particle.position);
             particle.position[0] += state[0];
             particle.position[1] += state[1];

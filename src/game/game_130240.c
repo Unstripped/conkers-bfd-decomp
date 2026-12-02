@@ -65,8 +65,8 @@ typedef struct Game130240Ribbon {
 } Game130240Ribbon;
 
 void *func_10022EC0(void *, const void *, u32);
-s32 func_15144B34(s32);
-void func_15145548(void *, void *, void *, void *, f32 *);
+s32 cameraGetPosition(s32);
+void segmentClosestPoint(void *, void *, void *, void *, f32 *);
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
@@ -89,7 +89,7 @@ void *func_15102EB8(u8 *arg0, s16 arg1) {
     void *template;
     f32 crossX, crossY, crossZ;
 
-    camera = func_15144B34(arg1);
+    camera = cameraGetPosition(arg1);
     if (!(arg0[0x124] & 1)) {
         return NULL;
     }
@@ -113,7 +113,7 @@ void *func_15102EB8(u8 *arg0, s16 arg1) {
         direction.x = endpoint.x - startX;
         direction.y = endpoint.y - ((Game130240Ribbon *)state)->start.y;
         direction.z = endpoint.z - ((Game130240Ribbon *)state)->start.z;
-        func_15145548(&((Game130240Ribbon *)state)->start, &direction, (void *)camera, &closest, &parameter);
+        segmentClosestPoint(&((Game130240Ribbon *)state)->start, &direction, (void *)camera, &closest, &parameter);
         x = closest.x - ((f32 *)camera)[0];
         y = closest.y - ((f32 *)camera)[1];
         z = closest.z - ((f32 *)camera)[2];

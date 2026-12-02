@@ -44,7 +44,7 @@ typedef struct GameDDB60Particles {
     s16 field3C, field3E;
     s32 field40;
 } GameDDB60Particles;
-s16 func_15143E24(void *);
+s16 actorFacingByteAngleRelative(void *);
 void func_15152190(void *, void *, void *, u32, f32, u8, u8, s32);
 void collisionHitFromState(void *, void *);
 void particleBurstEmit(s16 *, void *, void *, s32, s32);
@@ -70,7 +70,7 @@ void func_150B06B0(GameDDB60Actor *arg0, void *arg1, s32 arg2, s32 arg3) {
     position.x = arg0->position.x;
     position.y = arg0->position.y;
     position.z = arg0->position.z;
-    angle = func_15143E24(arg1) + 0x40;
+    angle = actorFacingByteAngleRelative(arg1) + 0x40;
     collisionHitFromState(&hit, arg0);
     if (arg0->kind == 0xA6) {
         raised.y = position.y + 50.0f;

@@ -73,7 +73,7 @@ typedef struct Game15F680TransformState {
     s8 angle14A;
 } Game15F680TransformState;
 
-void func_15142838(s32, f32, f32, f32, f32, f32, f32, f32, f32);
+void matrixBuildFixedScaledRotation(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 typedef s32 (*Game15F680Update)(Game15F680TransformState *);
 typedef void (*Game15F680Cleanup)(Game15F680TransformState *);
@@ -614,7 +614,7 @@ return_active: // FAKE: unreferenced label splits the block so the return value 
 }
 
 s32 func_15133510(void *arg0, Game15F680TransformState *effect) {
-    func_151424F4(arg0, effect->field18, effect->field1C, effect->field20,
+    matrixBuildFixedScaledRotationAxes(arg0, effect->field18, effect->field1C, effect->field20,
         effect->field24, effect->field28, effect->field2C, effect->field30,
         effect->field34, effect->field38, effect->field3C, effect->field40);
     return 1;
@@ -683,7 +683,7 @@ s32 func_151336A8(s32 arg0, Game15F680ListNode *arg1, void *arg2) {
 }
 
 s32 func_15133760(s32 arg0, Game15F680TransformState *arg1) {
-    func_15142838(arg0, arg1->field18, arg1->field1C, arg1->field20,
+    matrixBuildFixedScaledRotation(arg0, arg1->field18, arg1->field1C, arg1->field20,
                   arg1->field24, arg1->field28, arg1->field38,
                   arg1->field3C, arg1->field40);
     return 1;

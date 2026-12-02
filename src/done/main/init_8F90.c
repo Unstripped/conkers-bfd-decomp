@@ -172,7 +172,7 @@ typedef struct {
     AudioTaskRecord *tasks[3];
 } AudioWorkSlots;
 
-void func_80008F90(AudioDriverConfig *c, s32 pri, AudioDeviceConfig *amc) {
+void audioDriverInit(AudioDriverConfig *c, s32 pri, AudioDeviceConfig *amc) {
     u32 i;
     f32 fsize;
 
@@ -246,7 +246,7 @@ void func_80008F90(AudioDriverConfig *c, s32 pri, AudioDeviceConfig *amc) {
 }
 void func_80022E00(void *);
 
-void func_800093CC(void) {
+void audioDriverStop(void) {
     if (audioThreadStarted != 0) {
         func_80022E00(audioThread);
     }
@@ -260,12 +260,12 @@ typedef struct AudioSchedulerClient {
 
 
 void func_800051C8(AudioSchedulerClient *, OSMesgQueue *);
-s32 func_800095A0(AudioTaskRecord *, AudioTaskRecord *);
+s32 audioTaskBuild(AudioTaskRecord *, AudioTaskRecord *);
 void func_80018E0C(void *);
 extern u8 prenmiReceived;
 extern u32 D_8002AE44;
 
-void func_80009400(s32 unused) {
+void audioThreadMain(s32 unused) {
     u32 done;
     AudioTaskRecord *previous;
     void *message;
@@ -293,7 +293,7 @@ void func_80009400(s32 unused) {
                 cadence = 0;
             }
             if (cadence == 0 &&
-                func_800095A0(audioTaskRecords[D_8002AE44 % 3U], previous) != 0) {
+                audioTaskBuild(audioTaskRecords[D_8002AE44 % 3U], previous) != 0) {
                 if (first == 0) {
                     func_80023440(&audioTaskDoneQueue, &message, 1);
                     previous = ((AudioCompletionMessage *)message)->record;
@@ -317,8 +317,8 @@ void func_80009400(s32 unused) {
 }
 u32 func_800233C0(void *);
 s32 func_80002DB0(void *, u32);
-void func_800099BC(void);
-void func_8000A03C(void);
+void audioDmaFrameUpdate(void);
+void audioBufferUpdate(void);
 Acmd *func_80019498(Acmd *, s32 *, s16 *, s32);
 void func_80024F10(void);
 extern u8 D_100290D0[];
@@ -327,7 +327,7 @@ extern u8 audioMicrocodeData[];
 extern s32 audioCommandListIndex;
 extern OSMesgQueue audioTaskQueue;
 
-s32 func_800095A0(AudioTaskRecord *info, AudioTaskRecord *lastInfo) {
+s32 audioTaskBuild(AudioTaskRecord *info, AudioTaskRecord *lastInfo) {
     s16 *audioPtr;
     Acmd *cmdp;
     s32 cmdLen;
@@ -336,8 +336,8 @@ s32 func_800095A0(AudioTaskRecord *info, AudioTaskRecord *lastInfo) {
     u32 end;
 
     audioPtr = (s16 *)func_800233C0(info->buffer);
-    func_800099BC();
-    func_8000A03C();
+    audioDmaFrameUpdate();
+    audioBufferUpdate();
     samplesLeft = *(volatile u32 *)0xA4500004 >> 2;
     if (lastInfo != NULL) {
         func_80002DB0(lastInfo->adjustedBuffer, lastInfo->samples << 2);
@@ -415,7 +415,7 @@ s32 func_80024920(TransferIoMessage *, s32, s32, u32, void *, u32,
                  OSMesgQueue *);
 extern TransferIoMessage audioDmaMessages[];
 
-s32 func_800097CC(s32 addr, s32 len, void *state) {
+s32 audioDmaRequest(s32 addr, s32 len, void *state) {
     u8 *foundBuffer;
     s32 delta;
     s32 addrEnd;
@@ -480,7 +480,7 @@ s32 func_800097CC(s32 addr, s32 len, void *state) {
     return (s32)(func_800233C0(foundBuffer) + delta);
 }
 
-ALDMAproc func_80009980(void *state) {
+ALDMAproc audioDmaCallbackInit(void *state) {
     if (audioDmaState.initialized == 0) {
         audioDmaState.usedBuffers = 0;
         audioDmaState.freeBuffers = D_800406B8;
@@ -489,7 +489,7 @@ ALDMAproc func_80009980(void *state) {
     *(void **)state = 0;
     return D_100097CC;
 }
-void func_800099BC(void) {
+void audioDmaFrameUpdate(void) {
     u32 i;
     void *message;
     AudioDmaNode *record;
@@ -545,22 +545,22 @@ void func_800099BC(void) {
     audioDmaPendingCount = 0;
     D_8002AE44++;
 }
-void func_80009B2C(void *record) {
+void audioBufferRelease(void *record) {
     if (((u32)record & 1) == 0) {
         ((AudioBufferState *)record)->count--;
     }
 }
-void func_80009BE4(void *);
+void audioBufferEvict(void *);
 
-void func_80009B4C(void *record) {
+void audioBufferReleaseNow(void *record) {
     if (((u32)record & 1) == 0) {
         ((AudioBufferState *)record)->count--;
         if (((AudioBufferState *)record)->count == 0) {
-            func_80009BE4(record);
+            audioBufferEvict(record);
         }
     }
 }
-void func_80009B90(void *record) {
+void audioBufferRetain(void *record) {
     if (((u32)record & 1) == 0) {
         if (((AudioBufferState *)record)->state == 1) {
             if (((AudioBufferState *)record)->field16 == 1) {
@@ -575,7 +575,7 @@ void func_80009B90(void *record) {
 void func_850AD770(void);
 extern s32 activityCode;
 
-void func_80009BE4(void *arg0) {
+void audioBufferEvict(void *arg0) {
     AudioBufferState *record = arg0;
     extern AudioBufferState *D_800406A4;
     extern AudioBufferState *D_800406B0;
@@ -622,7 +622,7 @@ void func_80023D20(void *, s32);
 extern u32 audioLoadPendingCount;
 extern TransferIoMessage audioLoadMessages[];
 
-void *func_80009CBC(void *slot, s32 mode) {
+void *audioBufferFetch(void *slot, s32 mode) {
     AudioBufferState *record;
     AudioBufferState *reuse;
     s32 size;
@@ -741,7 +741,7 @@ void *func_80009CBC(void *slot, s32 mode) {
 
 void *D_10009CBC(void *, s32);
 
-ConkerBankFetch func_80009FFC(void) {
+ConkerBankFetch audioBufferFetchInit(void) {
     if (audioBankManager.initialized == 0) {
         audioBankManager.active = 0;
         audioBankManager.base = audioBufferRecords;
@@ -771,7 +771,7 @@ void func_80004074(s32);
 void func_8000A348(void);
 extern s32 audioBufferReleasePending;
 
-void func_8000A03C(void) {
+void audioBufferUpdate(void) {
     u32 i;
     u32 sound;
     s32 found;

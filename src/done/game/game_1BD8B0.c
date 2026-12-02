@@ -48,5 +48,5 @@ Game1BD8B0Inner *func_15190454(Game1BD8B0Object *arg0) {
 
 void func_15190464(Game1BD8B0Object *arg0) {
     func_15190454(arg0);
-    func_151617C4(arg0);
+    lightTypeDestroyDefault(arg0);
 }

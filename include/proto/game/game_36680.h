@@ -2,14 +2,14 @@
 #ifndef PROTO_GAME_GAME_36680_H
 #define PROTO_GAME_GAME_36680_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_150091D0
-void func_150091D0(void);
+#ifndef PROTO_SKIP_lightStateReset
+void lightStateReset(void);
 #endif
-#ifndef PROTO_SKIP_func_150092DC
-void func_150092DC(void);
+#ifndef PROTO_SKIP_scenePointsInit
+void scenePointsInit(void);
 #endif
-#ifndef PROTO_SKIP_func_15009334
-void func_15009334(u32);
+#ifndef PROTO_SKIP_scenePointInit
+void scenePointInit(u32);
 #endif
 #ifndef PROTO_SKIP_func_150095D8
 void func_150095D8(s32, u8);
@@ -143,8 +143,8 @@ void func_1500A260(s32, u8);
 #ifndef PROTO_SKIP_func_1500A2AC
 void func_1500A2AC(void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1500A2F4
-void func_1500A2F4(s32, s32);
+#ifndef PROTO_SKIP_lightSpawnFlash
+void lightSpawnFlash(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1500A33C
 void func_1500A33C(s32, u8);
@@ -200,14 +200,14 @@ void func_1500A8C8(s32, u8);
 #ifndef PROTO_SKIP_func_1500A904
 void func_1500A904(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1500A94C
-void func_1500A94C(s32, s32);
+#ifndef PROTO_SKIP_lightEffectSpawn
+void lightEffectSpawn(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1500A990
-void func_1500A990(s32);
+#ifndef PROTO_SKIP_lightDefaultColorWaveStartRandomPhase
+void lightDefaultColorWaveStartRandomPhase(s32);
 #endif
-#ifndef PROTO_SKIP_func_1500AB5C
-void func_1500AB5C(s32);
+#ifndef PROTO_SKIP_scenePointRunAction
+void scenePointRunAction(s32);
 #endif
 #ifndef PROTO_SKIP_func_1500ABA0
 void func_1500ABA0(s32);

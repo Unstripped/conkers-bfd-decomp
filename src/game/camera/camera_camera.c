@@ -1613,7 +1613,7 @@ void func_1512623C(u8 *arg0, u8 *arg1, s32 arg2, f32 *arg3, f32 *arg4,
 void wrapDegreesInPlace(f32 *);
 void func_150627D4(void *);
 void func_1510B32C(s32, f32, f32, f32);
-void func_151C9BA0(u8 *, s32);
+void sightCreateForCameraMode(u8 *, s32);
 s32 func_15127520(u8 *, s32, s32, s32, s32, s32, u16 *);
 s32 func_151277B0(u8 *, s32, s32, s32, s32, s32, u16 *);
 extern f32 D_800A3558;
@@ -1710,7 +1710,7 @@ s32 func_15126378(u8 *arg0) {
         spA4 = spAC * D_800A355C;
         func_151239CC(arg0, 1);
         (*(s8 *)((u8 *)(var_t0) + 0x197)) = 2;
-        func_151C9BA0(arg0, spB4);
+        sightCreateForCameraMode(arg0, spB4);
         sp54 = arg0 + 0x2F8;
         func_1512623C(spC8, (*(u8 **)((u8 *)(arg0) + 0x3D4)), spB4, (f32 *) sp54, (f32 *) (arg0 + 0x2FC), (f32 *) (arg0 + 0x300), (*(s32 *)((u8 *)(arg0) + 0x5F0)) & 0x10);
         (*(f32 *)((u8 *)(arg0) + 0x2BC)) = (f32) ((func_15047D60(spA4) * 100.0f) + (*(f32 *)((u8 *)(arg0) + 0x2F8)));
@@ -2033,7 +2033,7 @@ camera_zoom_done:
 #pragma GLOBAL_ASM("asm/nonmatchings/camera/camera_camera/func_15126378.s")
 void func_100111C8(u16);
 void func_10010F30(s32, s32, s32, s32, s32);
-void func_151CC290(s32);
+void sightFlashBroadcast(s32);
 extern u16 D_800894E0[][3];
 extern f32 D_800A3580;
 
@@ -2083,7 +2083,7 @@ s32 func_15127520(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u1
         } else {
             flags = *(s32 *)(arg0 + 0x10);
             if (flags & 0x80) {
-                func_151CC290((s32)state);
+                sightFlashBroadcast((s32)state);
                 func_10010F30(D_800894E0[index][2], 0x4E20, 0x40, 0, 0);
                 flags = *(s32 *)(arg0 + 0x10);
             }
@@ -2259,7 +2259,7 @@ s32 func_151279A0(u8 *arg0, u16 *arg1) {
 
 void func_150627D4(void *);
 void func_1510B32C(s32, f32, f32, f32);
-void func_151C9ED4(void *);
+void sightDestroyForCamera(void *);
 
 void func_15127EB8(struct108 *arg0)
 {
@@ -2268,7 +2268,7 @@ void func_15127EB8(struct108 *arg0)
   u8 index;
   func_151239CC(arg0, 1);
   arg0->playerData->aimMode = 0;
-  func_151C9ED4(arg0);
+  sightDestroyForCamera(arg0);
   arg0->fovOffsetX = 0.0f;
   arg0->fovOffsetY = 0.0f;
   arg0->fovOffsetTargetX = 0.0f;

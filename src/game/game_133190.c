@@ -424,7 +424,7 @@ void func_15106610(Game133190Object *object) {
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
 Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
 Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
@@ -451,7 +451,7 @@ Gfx *func_151067B8(Gfx *gdl, Game133190Object *object, s16 view) {
     if (vtx == NULL) {
         return gdl;
     }
-    camera = (Vec3f *)func_15144B34(view);
+    camera = (Vec3f *)cameraGetPosition(view);
     flag = 1;
     points = func_151061EC(object);
     gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)D_80090D70, 0, 0, 0, 0, 0x2C, 0, 0, &flag, 3);

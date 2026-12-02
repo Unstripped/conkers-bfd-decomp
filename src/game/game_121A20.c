@@ -184,7 +184,7 @@ typedef struct GameF4A38Actor {
     Game121A20NestedState nested;
 } GameF4A38Actor;
 
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 void func_1000F9D4(s32, s32, s32, s32);
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f64 D_800A1A88, D_800A1A90;
@@ -198,11 +198,11 @@ s32 func_150F4A38(GameF4A38Actor *arg0) {
         Vec3f delta;
         Vec3f *camera;
 
-        camera = (Vec3f *) func_15144B34(0);
+        camera = (Vec3f *) cameraGetPosition(0);
         delta.x = arg0->position.x - camera->x;
         delta.y = arg0->position.y - camera->y;
         delta.z = arg0->position.z - camera->z;
-        distance = func_15143E64(&delta);
+        distance = vec3Length(&delta);
     }
     if (nested->flags & 1) {
         if (distance < 500.0f) {
@@ -294,7 +294,7 @@ void func_150F4DEC(u8 *arg0) {
     if (state->callback != -1 && D_80088B38[state->callback]() == 0) return;
     state->pending += (0.051000003f + randomUnitFloat() * 0.15300001f) * frameDelta;
     if (state->pending > 1.0f) {
-        camera = (Vec3f *)func_15144B34(state->owner[0x23D]);
+        camera = (Vec3f *)cameraGetPosition(state->owner[0x23D]);
         base = (*(f32 *)(state->owner + 0x380) + 180.0f) * 0.7111111f;
         do {
             yawRadiusToXZOffset(base + 0x15, randomUnitFloat() * 381 + 254.0f, &first.x, &first.z);

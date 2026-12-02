@@ -108,7 +108,7 @@ void func_150E68B0(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
 }
 
 f32 func_15047D60(f32);
-f32 func_15144528(f32, f32, f32);
+f32 wrapFloatRange(f32, f32, f32);
 void *func_150E5FD0(Vec3f *, Vec3f *, f32, f32, f32, u8, s32, u8, u8, s16, s8);
 extern f32 frameDelta;
 
@@ -147,7 +147,7 @@ void func_150E6B84(Game113D60Effect *arg0) {
         do {
             sineX = func_15047D60(phaseX);
             sineY = func_15047D60(phaseY);
-            func_151436B4(emission->x + sineX * emission->amplitudeX,
+            yawPitchRadiusToVectorRadians(emission->x + sineX * emission->amplitudeX,
                 emission->y + sineY * emission->amplitudeY, 5.0f, &direction.x);
             randomX = randomUnitFloat();
             randomY = randomUnitFloat();
@@ -164,8 +164,8 @@ void func_150E6B84(Game113D60Effect *arg0) {
             time -= timeStep;
             emission->remaining -= 1.0f;
         } while (emission->remaining > 1.0f);
-        emission->phaseX = func_15144528(phaseX, 6.2831855f, 0.0f);
-        emission->phaseY = func_15144528(phaseY, 6.2831855f, 0.0f);
+        emission->phaseX = wrapFloatRange(phaseX, 6.2831855f, 0.0f);
+        emission->phaseY = wrapFloatRange(phaseY, 6.2831855f, 0.0f);
         emission->time = time;
     }
 }
@@ -194,10 +194,10 @@ void func_150E6E34(Vec3f *arg0) {
     arg0->z = (segment->end.z - segment->start.z) * r + segment->start.z;
 }
 extern s32 D_800D9A20[];
-extern void func_1514470C(s32 arg0, s32 arg1);
+extern void scenePointVolumeRandomPoint(s32 arg0, s32 arg1);
 
 void func_150E6ED8(s32 arg0) {
-    func_1514470C(D_800D9A20[randomU32() & 1], arg0);
+    scenePointVolumeRandomPoint(D_800D9A20[randomU32() & 1], arg0);
 }
 void func_150E6F18(Vec3f *arg0) {
     Game113D60Segment *segment = D_80088A44[randomU32() % 6U];

@@ -36,7 +36,7 @@ s32 func_150C73E0(GameF4890LightState *arg0, GameF4890Owner *arg1) {
     if (arg0->remaining == 0) {
         arg0->state = 0xC;
         if (arg1->lightSound != 0) {
-            func_151616D0(0x11, 0x41, 0);
+            lightBroadcastMessage(0x11, 0x41, 0);
             arg1->lightSound = 0;
         }
         return 0;
@@ -68,13 +68,13 @@ s32 func_150C73E0(GameF4890LightState *arg0, GameF4890Owner *arg1) {
         }
         arg0->state = 2;
         if (arg1->lightSound != 1) {
-            func_151616D0(0x11, 0x40, 0);
+            lightBroadcastMessage(0x11, 0x40, 0);
             arg1->lightSound = 1;
         }
     } else {
         arg0->state = 0xC;
         if (arg1->lightSound != 0) {
-            func_151616D0(0x11, 0x41, 0);
+            lightBroadcastMessage(0x11, 0x41, 0);
             arg1->lightSound = 0;
         }
     }

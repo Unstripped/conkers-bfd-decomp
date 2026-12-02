@@ -55,7 +55,7 @@ void func_1500C2F0(void *arg0, f32 arg1) {
     f32 low;
     f32 y;
 
-    count = func_1514462C(arg0) * arg1 * 2e-06f;
+    count = scenePointVolumeSize(arg0) * arg1 * 2e-06f;
     if (count > 1.0f) {
         particle.scale[0] = 1.0f;
         particle.scale[1] = 1.0f;
@@ -205,7 +205,7 @@ void func_1500C8D0(void *arg0, f32 arg1) {
     f32 count;
     f32 inv;
 
-    count = func_1514462C(arg0) * arg1 * 2e-06f;
+    count = scenePointVolumeSize(arg0) * arg1 * 2e-06f;
     if (count > 1.0f) {
         Game39750Spark packet;
         Game39750SparkExtra extra;
@@ -305,7 +305,7 @@ void func_1500CE4C(void *arg0, f32 arg1) {
     f32 count;
     f32 inv;
 
-    count = func_1514462C(arg0) * arg1 * 0.0000002f;
+    count = scenePointVolumeSize(arg0) * arg1 * 0.0000002f;
     if (count > 1.0f) {
         Game39750Effect effect;
         f32 extra[7];
@@ -381,7 +381,7 @@ void func_1500D3AC(void *arg0, f32 arg1) {
     f32 y;
     u32 ticks;
 
-    count = func_1514462C(arg0) * arg1 * 2e-07f;
+    count = scenePointVolumeSize(arg0) * arg1 * 2e-07f;
     if (count > 1.0f) {
         particle.scale[0] = 1.0f;
         particle.scale[1] = 1.0f;
@@ -455,7 +455,7 @@ void func_1500D8C8(void *arg0, f32 arg1) {
     f32 low;
     f32 y;
 
-    count = func_1514462C(arg0) * arg1 * 2e-06f;
+    count = scenePointVolumeSize(arg0) * arg1 * 2e-06f;
     if (count > 1.0f) {
         particle.scale[0] = 1.0f;
         particle.scale[1] = 1.0f;
@@ -536,7 +536,7 @@ void func_1500DE88(void *arg0, f32 arg1) {
     f32 count;
     f32 y;
 
-    count = func_1514462C(arg0) * arg1 * 2e-06f;
+    count = scenePointVolumeSize(arg0) * arg1 * 2e-06f;
     if (count > 1.0f) {
         Game39750Spark packet;
         Game39750SparkExtra extra;

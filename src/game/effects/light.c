@@ -6,9 +6,9 @@
  * Boundary evidence: docs/evidence/boundaries/effects/effects_light.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15160E30
- * - func_1516295C
- * - func_151630F4
+ * - lightUpdateActorRay
+ * - lightNodeCreateRampCycle
+ * - lightUpdateFlashBursts
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -23,7 +23,7 @@ extern f32 D_800A6AD8;
 extern f32 D_800A6ADC;
 extern f32 D_800A6AE0;
 
-void func_15163CF8(s32 arg0, s32 arg1);
+void lightPulseStep(s32 arg0, s32 arg1);
 void effectBroadcastColumn(s32 arg0, s8 *arg1, u8 arg2);
 
 typedef struct LightEntry {
@@ -74,7 +74,7 @@ typedef s32 (*LightCallback)(void *);
 extern LightCallback D_8008B0F0[];
 extern s32 frameTicks;
 
-void func_151603FC(void *effect) {
+void lightEffectUpdate(void *effect) {
     u8 *ptr = effect;
     u8 ret = 0;
 
@@ -92,7 +92,7 @@ void func_151603FC(void *effect) {
     }
 }
 extern void (*D_8008B150[])(void *);
-void func_151618BC(u16, s16, u8, s32, void *, s16, s16);
+void lightPlayRandomSound(u16, s16, u8, s32, void *, s16, s16);
 
 void func_151604A0(void *effect, u8 *message, u8 event) {
     u8 *object = effect;
@@ -121,7 +121,7 @@ void func_151604A0(void *effect, u8 *message, u8 event) {
             position.x = (f32)*(s16 *)((u8 *)*(void **)(object + 0x14) + 0xE);
             position.y = (f32)*(s16 *)((u8 *)*(void **)(object + 0x14) + 0x10);
             position.z = (f32)*(s16 *)((u8 *)*(void **)(object + 0x14) + 0x12);
-            func_151618BC(0x3E80, 0, 0, 0, &position, 0x1F4, 0x3E8);
+            lightPlayRandomSound(0x3E80, 0, 0, 0, &position, 0x1F4, 0x3E8);
             return;
         case 0x1F:
             object[0xF] = 0xB;
@@ -143,25 +143,25 @@ void func_151604A0(void *effect, u8 *message, u8 event) {
 extern u8 D_800A6690;
 extern u8 D_800A6698;
 
-s32 func_15160600(void *effect) {
+s32 lightUpdateFullIntensity(void *effect) {
     *(s8 *)((u8 *)*(void **)((u8 *)effect + 0x14) + 0x2F) =
-        func_151422DC(0, &D_800A6690, 0, 0xFF, 0xFF, &D_800A6698, 0x23F);
+        tunableParamInt(0, &D_800A6690, 0, 0xFF, 0xFF, &D_800A6698, 0x23F);
     return 1;
 }
-s32 func_1516065C(s32 effect) {
-    func_15163CF8(effect + 0x18, effect);
+s32 lightUpdatePulse(s32 effect) {
+    lightPulseStep(effect + 0x18, effect);
     return 1;
 }
-void func_15163DEC(s32, s32);
-s32 func_15160684(s32 effect) {
-    func_15163DEC(effect, effect + 0x18);
+void lightFlickerStep(s32, s32);
+s32 lightUpdateFlicker(s32 effect) {
+    lightFlickerStep(effect, effect + 0x18);
     return 1;
 }
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A8050(void *, f32, f32, f32);
 extern f32 D_800A66B4[];
 
-s32 func_151606A8(void *effect) {
+s32 lightUpdateFollowPlacedObject(void *effect) {
     void **source;
     void *anchor;
     struct {
@@ -188,11 +188,11 @@ s32 func_151606A8(void *effect) {
         (s16)(s32)locals.output[2];
     return 1;
 }
-void func_15160954(f32 *, f32 *, f32 *, f32 *, void *);
+void lightDropoutBegin(f32 *, f32 *, f32 *, f32 *, void *);
 extern f32 frameDelta;
 extern f32 D_800A6AD4;
 
-s32 func_151607A4(void *effect) {
+s32 lightUpdateDropoutFlicker(void *effect) {
     u8 *actor = effect;
     f32 *motion = (f32 *)(actor + 0x18);
     f32 limit;
@@ -205,7 +205,7 @@ s32 func_151607A4(void *effect) {
                 motion[1] = motion[0];
                 *(s16 *)((u8 *)motion + 0x10) -= 1;
                 if (*(s16 *)((u8 *)motion + 0x10) != 0) {
-                    func_15160954(&motion[1], motion, &motion[2], &motion[3], effect);
+                    lightDropoutBegin(&motion[1], motion, &motion[2], &motion[3], effect);
                 }
             }
         } else {
@@ -213,7 +213,7 @@ s32 func_151607A4(void *effect) {
         }
     } else if (randomUnitFloat() < D_800A6AD4) {
         *(s16 *)((u8 *)motion + 0x10) = (randomU32() % 5U) + 1;
-        func_15160954(&motion[1], motion, &motion[2], &motion[3], effect);
+        lightDropoutBegin(&motion[1], motion, &motion[2], &motion[3], effect);
     }
     *(s8 *)(*(u8 **)(actor + 0x14) + 0x2F) = (s8)(u32)motion[1];
     return 1;
@@ -232,7 +232,7 @@ typedef struct {
     u8 active;
 } Light60954State;
 
-void func_15160954(f32 *value, f32 *maxValue, f32 *speed, f32 *delay,
+void lightDropoutBegin(f32 *value, f32 *maxValue, f32 *speed, f32 *delay,
                    void *effect) {
     Light60954State *state;
     f32 position[3];
@@ -248,12 +248,12 @@ void func_15160954(f32 *value, f32 *maxValue, f32 *speed, f32 *delay,
     position[1] = (f32) state->position->y;
     position[2] = (f32) state->position->z;
     if (state->active != 0) {
-        func_151618BC(0x61A8U, 0, 0U, 0, position, 0x1F4, 0x5DC);
+        lightPlayRandomSound(0x61A8U, 0, 0U, 0, position, 0x1F4, 0x5DC);
     }
 }
 typedef struct LightHeader2 { s32 unk0; s32 unk4; s32 unk8; } Header2;
 
-struct225 *func_15160A58(struct127 *owner, u8 arg1, void *offset, u8 flags, s16 lifetime, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 unusedA, s32 unusedB, s8 argB, s32 extraSize, u8 argD, u8 argE, s32 argF) {
+struct225 *lightEffectCreateFollowActorJoint(struct127 *owner, u8 arg1, void *offset, u8 flags, s16 lifetime, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 unusedA, s32 unusedB, s8 argB, s32 extraSize, u8 argD, u8 argE, s32 argF) {
     typedef struct {
         f32 unk0, unk4, unk8;
     } Vec;
@@ -301,7 +301,7 @@ struct225 *func_15160A58(struct127 *owner, u8 arg1, void *offset, u8 flags, s16 
 void matrixTransformOffset(f32 *, f32 *, s32);
 extern u8 (*D_8008B1F8[])(void *);
 
-u8 func_15160B74(void *effect) {
+u8 lightUpdateFollowActorJoint(void *effect) {
     u8 result;
     s8 selector;
     u8 *slot;
@@ -357,7 +357,7 @@ typedef struct Light60CDCPayload {
 
 s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-s32 func_15160CDC(void *owner, u8 arg1, void *vector, void *otherVector, f32 scale,
+s32 lightEffectCreateActorRay(void *owner, u8 arg1, void *vector, void *otherVector, f32 scale,
                   u8 flags, s16 lifetime, s32 arg7, s32 arg8, s32 arg9,
                   s32 arg10, u8 flagFirst, u8 payloadByte, u8 flagSecond, u8 arg14,
                   s32 arg15) {
@@ -395,7 +395,7 @@ void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
 
-s32 func_15160E30(void *arg0) {
+s32 lightUpdateActorRay(void *arg0) {
     u8 *state;
     u8 *actor;
     f32 *direction;
@@ -537,7 +537,7 @@ void *func_15161334(s32 light, u8 arg1, s32 arg2) {
     }
     return result;
 }
-void *func_15161408(s32 light, u8 arg1, s32 arg2) {
+void *lightNodeCreateFollowPlacedObject(s32 light, u8 arg1, s32 arg2) {
     void *result;
     GameLightDescriptor descriptor;
     void *target;
@@ -593,7 +593,7 @@ void *func_15161540(s32 light, u8 arg1, s32 arg2) {
 }
 extern f32 D_800A66C0[];
 
-void *func_151615F8(s32 light, u8 arg1, u8 arg2, u8 typeIndex, u8 arg4,
+void *lightNodeCreateDropoutFlickerPreset(s32 light, u8 arg1, u8 arg2, u8 typeIndex, u8 arg4,
                     s32 arg5) {
     void *result;
     GameLightDescriptor descriptor;
@@ -632,7 +632,7 @@ void *func_151615F8(s32 light, u8 arg1, u8 arg2, u8 typeIndex, u8 arg4,
     return result;
 }
 
-void func_151616D0(u8 value, u8 target, s32 arg2) {
+void lightBroadcastMessage(u8 value, u8 target, s32 arg2) {
     LightCallData data;
 
     data.value = value;
@@ -640,31 +640,31 @@ void func_151616D0(u8 value, u8 target, s32 arg2) {
     effectBroadcastColumn(0x35, (s8 *)&data, target);
 }
 
-void func_15161714(void *effect) {
+void lightFollowActorJointDestroy(void *effect) {
     actorRemoveEffectsByObject(effect, *(void **)((u8 *)effect + 0x18));
-    func_151617C4(effect);
+    lightTypeDestroyDefault(effect);
 }
-void func_15161740(void *effect) {
+void lightFollowActorJointDestroyFree(void *effect) {
     actorRemoveEffectsByObject(effect, *(void **)((u8 *)effect + 0x18));
-    func_151617E4(effect);
+    lightTypeDestroyFreeDefault(effect);
 }
-void func_1516176C(void *effect) {
+void lightActorRayDestroy(void *effect) {
     actorRemoveEffectsByObject(effect, *(void **)((u8 *)effect + 0x18));
-    func_151617C4(effect);
+    lightTypeDestroyDefault(effect);
 }
-void func_15161798(void *effect) {
+void lightActorRayDestroyFree(void *effect) {
     actorRemoveEffectsByObject(effect, *(void **)((u8 *)effect + 0x18));
-    func_151617E4(effect);
+    lightTypeDestroyFreeDefault(effect);
 }
-void func_151617C4(void *effect) {
+void lightTypeDestroyDefault(void *effect) {
     effectNodeDestroyDefault(effect);
 }
-void func_151617E4(void *effect) {
+void lightTypeDestroyFreeDefault(void *effect) {
     effectNodeFree(effect);
 }
 extern void (*D_8008B208[])(void *);
 
-void func_15161804(void *effect) {
+void lightEffectDestroy(void *effect) {
     if (*(u8 *)((u8 *)effect + 0xE) & 2) {
         func_1515F10C(*(void **)((u8 *)effect + 0x14));
     }
@@ -672,7 +672,7 @@ void func_15161804(void *effect) {
 }
 extern void (*D_8008B2B0[])(void *);
 
-void func_15161860(void *effect) {
+void lightEffectDestroyFree(void *effect) {
     if (*(u8 *)((u8 *)effect + 0xE) & 2) {
         func_1515F10C(*(void **)((u8 *)effect + 0x14));
     }
@@ -686,7 +686,7 @@ typedef struct GameLightSoundIds {
 
 extern GameLightSoundIds D_800A66E4;
 
-void func_151618BC(u16 arg0, s16 arg1, u8 arg2, s32 arg3,
+void lightPlayRandomSound(u16 arg0, s16 arg1, u8 arg2, s32 arg3,
                    void *position, s16 arg5, s16 arg6) {
     GameLightSoundIds soundIds;
 
@@ -697,7 +697,7 @@ void func_151618BC(u16 arg0, s16 arg1, u8 arg2, s32 arg3,
                    (s32)*(f32 *)((u8 *)position + 8), arg5, arg6);
 }
 
-s32 func_151619A0(s32 payloadWord, s16 lifetime, u8 arg2, s32 arg3) {
+s32 lightEffectCreateCutsceneTrack(s32 payloadWord, s16 lifetime, u8 arg2, s32 arg3) {
     s32 result;
     GameLightDescriptor descriptor;
     s32 payload;
@@ -721,7 +721,7 @@ s32 func_151619A0(s32 payloadWord, s16 lifetime, u8 arg2, s32 arg3) {
 extern u8 D_800C35EA;
 extern u8 *D_800C3958[];
 
-s32 func_15161A68(void *effect) {
+s32 lightUpdateCutsceneTrack(void *effect) {
     u8 *object = effect;
 
     if (D_800C35EA == 1) {
@@ -795,13 +795,13 @@ s32 func_15161E24(LightEffectActor *actor, u8 payloadByte, u8 flags, s16 lifetim
     }
     return result;
 }
-s32 func_15163F50();
-void func_15161F2C(s32 effect) {
-    func_15163F50(effect, effect + 0x18);
+s32 lightFollowActorPosition();
+void lightUpdateFollowActor(s32 effect) {
+    lightFollowActorPosition(effect, effect + 0x18);
 }
 extern void (*D_8008B358[])(void *, void *, u8);
 
-void func_15161F4C(void *effect, void *message, u8 event) {
+void lightFollowActorHandleMessage(void *effect, void *message, u8 event) {
     void (*callback)(void *, void *, u8);
     s32 eventCode;
     u8 *link;
@@ -859,7 +859,7 @@ void *func_15162034(s32 light, u8 arg1, s32 arg2) {
 }
 extern f32 D_800A6AF4;
 
-void func_15162110(s32 unused) {
+void lightDefaultColorWaveStart(s32 unused) {
     u8 *created;
     struct {
         f32 values[8];
@@ -884,7 +884,7 @@ void lightSetDefaultColor(s32, s32, s32, u8);
 
 typedef struct Light235 { f32 baseRed, baseGreen, baseBlue, amplitudeRed, amplitudeGreen, amplitudeBlue, phase, phaseSpeed; } struct235;
 
-void func_151621B8(void *effect) {
+void lightDefaultColorWaveUpdate(void *effect) {
     struct235 *state = (struct235 *)((u8 *)effect + 0x28);
     f32 sine;
 
@@ -898,7 +898,7 @@ extern s32 D_800A670C[];
 extern s32 D_800A6730[];
 extern f32 D_800A6754[];
 
-void *func_151623F4(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s8 updateIndex,
+void *lightNodeCreateColorWavePreset(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s8 updateIndex,
                     s16 lifetime, u8 arg6, s32 arg7) {
     typedef struct { s32 x; s32 y; s32 z; } Triple;
     struct { Triple first; Triple second; f32 zero; f32 scale; } values;
@@ -927,7 +927,7 @@ f32 func_15047D60(f32);
 typedef struct Light225Output { u8 pad0[5]; u8 red; u8 green; u8 blue; } Light225Output;
 typedef struct Light237 { f32 unk0[5]; Light225Output *output; struct235 colorWave; } struct237;
 
-s32 func_15162510(struct237 *effect) {
+s32 lightUpdateColorWave(struct237 *effect) {
     struct235 *motion = (struct235 *)((u8 *)effect + 0x18);
     f32 sine;
     sine = func_15047D60(effect->colorWave.phase);
@@ -943,7 +943,7 @@ extern f32 D_800A67C0[];
 extern f32 D_800A6820[];
 extern f32 D_800A6AF8;
 
-void *func_15162740(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s16 lifetime,
+void *lightNodeCreateFlickerPreset(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s16 lifetime,
                     s8 updateIndex, u8 arg6, s32 arg7) {
     void *result;
     GameLightDescriptor descriptor;
@@ -1024,7 +1024,7 @@ typedef struct Light6295CLocals {
     void *saved;
 } Light6295CLocals;
 
-void *func_1516295C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
+void *lightNodeCreateRampCycle(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
                    s8 arg5, s8 arg6, s8 arg7, s8 arg8, s8 arg9,
                    s32 arg10, u8 arg11, s32 arg12) {
     void *result;
@@ -1070,7 +1070,7 @@ void *func_1516295C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
 }
 extern void (*D_8008B364[])(void *);
 
-s32 func_15162B28(u8 *effect) {
+s32 lightUpdateRampCycle(u8 *effect) {
     u8 previous;
     s32 index;
     Light6295CPayload *state;
@@ -1112,7 +1112,7 @@ s32 func_15162B28(u8 *effect) {
 }
 void func_151403A8(void *, u8);
 
-void func_15162EF8(void *effect) {
+void lightRampCycleOnRise(void *effect) {
     s8 message[12];
     u8 *target;
 
@@ -1123,7 +1123,7 @@ void func_15162EF8(void *effect) {
     message[0] = *(u8 *)((u8 *)effect + 0x12) - 0x15;
     func_151403A8(message, 0x24);
 }
-void func_15162F50(void *effect) {
+void lightRampCycleOnFall(void *effect) {
     s8 message[12];
     u8 *target;
 
@@ -1160,7 +1160,7 @@ typedef struct Light62FACPayload {
     f32 field_30;
 } Light62FACPayload;
 
-void *func_15162FAC(s32 light, u8 tableIndex, u8 typeIndex, u8 flags,
+void *lightNodeCreateFlashBurstsPreset(s32 light, u8 tableIndex, u8 typeIndex, u8 flags,
                     s16 lifetime, s8 updateIndex, u8 arg6, s32 arg7) {
     void *result;
     GameLightDescriptor descriptor;
@@ -1196,7 +1196,7 @@ void *func_15162FAC(s32 light, u8 tableIndex, u8 typeIndex, u8 flags,
 s32 func_1000E770(s32 *, s32 *, ...);
 s32 func_151EF610(void);
 
-s32 func_151630F4(void *effect) {
+s32 lightUpdateFlashBursts(void *effect) {
     s32 sound[4]; // ORIG: 4-word record at sp+0x20..0x2F that fills the 0x30 frame (addiu sp,sp,-0x30 at 0x151630F4); only the two stores below write it
     Light62FACPayload *state;
     u8 *light;
@@ -1241,7 +1241,7 @@ s32 func_151630F4(void *effect) {
     }
     return 1;
 }
-s32 func_15163414(GameLightDescriptor *descriptor, f32 *sourceX, f32 *sourceY, f32 *sourceZ, s8 payloadByteA,
+s32 lightEffectCreateFollowPosition(GameLightDescriptor *descriptor, f32 *sourceX, f32 *sourceY, f32 *sourceZ, s8 payloadByteA,
                   u8 payloadByteB, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
                   u8 arg11, s32 extraSize, u8 arg13, s32 arg14) {
     s32 result;
@@ -1274,7 +1274,7 @@ typedef s32 (*LightUpdateCallback)(void *);
 
 extern LightUpdateCallback D_8008B36C[];
 
-s32 func_15163504(void *effect) {
+s32 lightUpdateFollowPosition(void *effect) {
     s32 result;
     s8 *handler;
 
@@ -1290,7 +1290,7 @@ s32 func_15163504(void *effect) {
 }
 extern void (*D_8008B370[])(void *, void *, u8);
 
-void func_151635A8(void *effect, void *message, u8 event) {
+void lightFollowPositionHandleMessage(void *effect, void *message, u8 event) {
     u8 *handler;
 
     handler = (u8 *)effect + 0x25;
@@ -1303,7 +1303,7 @@ extern f32 D_800A699C[];
 extern f32 D_800A69D4[];
 extern f32 D_800A6B00;
 
-void *func_15163604(s32 light, u8 tableIndex, u8 typeIndex, s16 lifetime, u8 flags,
+void *lightNodeCreatePulsePreset(s32 light, u8 tableIndex, u8 typeIndex, s16 lifetime, u8 flags,
                     s32 unused, u8 arg6, s32 arg7) {
     void *result;
     GameLightDescriptor descriptor;
@@ -1332,7 +1332,7 @@ void *func_15163604(s32 light, u8 tableIndex, u8 typeIndex, s16 lifetime, u8 fla
 f32 func_15047D60(f32);
 extern f32 D_800A6B04;
 
-s32 func_15163704(void *effect) {
+s32 lightUpdatePulseOnce(void *effect) {
     f32 *state = (f32 *)((u8 *)effect + 0x18);
     f32 value;
     f32 angle;
@@ -1347,7 +1347,7 @@ s32 func_15163704(void *effect) {
     }
     return 1;
 }
-void func_1516381C(s32 light, u8 typeIndex, u8 arg2, s32 arg3) {
+void lightNodeCreateTypeOnly(s32 light, u8 typeIndex, u8 arg2, s32 arg3) {
     GameLightDescriptor descriptor;
 
     descriptor.flags = 0;
@@ -1356,7 +1356,7 @@ void func_1516381C(s32 light, u8 typeIndex, u8 arg2, s32 arg3) {
     descriptor.typeIndex = typeIndex;
     lightNodeCreate(&descriptor, light, 0, arg2, arg3);
 }
-void *func_1516387C(s32 light, u8 flags, s8 updateIndex, s16 lifetime, u8 typeIndex,
+void *lightNodeCreateFromFields(s32 light, u8 flags, s8 updateIndex, s16 lifetime, u8 typeIndex,
                     s32 payloadSize, u8 arg6, s32 arg7) {
     GameLightDescriptor descriptor;
 
@@ -1369,7 +1369,7 @@ void *func_1516387C(s32 light, u8 flags, s8 updateIndex, s16 lifetime, u8 typeIn
 void func_15187FC0(s32, void *);
 void func_15188010(s32, f32 *);
 
-s32 func_151638E0(struct225 *effect) {
+s32 lightUpdateWaveIntensity(struct225 *effect) {
     struct227 *state;
     f32 vector[3];
     f32 wave;
@@ -1380,7 +1380,7 @@ s32 func_151638E0(struct225 *effect) {
     effect->unk14->unk2F = state->unk4 + (state->unk8 * wave);
     return 1;
 }
-void func_151639D0(void *effect, s32 unused, u8 event) {
+void lightHandleSwitchMessage(void *effect, s32 unused, u8 event) {
     if (event == 0x27) {
         *(s8 *)(*(u8 **)((u8 *)effect + 0x14) + 9) = 1;
         return;
@@ -1389,7 +1389,7 @@ void func_151639D0(void *effect, s32 unused, u8 event) {
         *(s8 *)(*(u8 **)((u8 *)effect + 0x14) + 9) = 0;
     }
 }
-void func_15163A18(void *effect, s32 unused, u8 event) {
+void lightHandleSwitchMessageInverted(void *effect, s32 unused, u8 event) {
     if (event == 0x27) {
         *(s8 *)(*(u8 **)((u8 *)effect + 0x14) + 9) = 0;
         return;
@@ -1400,7 +1400,7 @@ void func_15163A18(void *effect, s32 unused, u8 event) {
 }
 extern f32 D_800A697C, D_800A69B4, D_800A69EC, D_800A6B08;
 
-s32 func_15163A60(u8 actorId, u8 arg1, s32 arg2) {
+s32 lightEffectCreatePlacedObjectPulse(u8 actorId, u8 arg1, s32 arg2) {
     s32 effect;
     GameLightDescriptor descriptor;
     f32 values[4];
@@ -1439,12 +1439,12 @@ typedef struct {
     LightStateData *field_28;
 } LightState;
 
-s32 func_1516065C(s32);
+s32 lightUpdatePulse(s32);
 
-s32 func_15163B98(s32 effect) {
+s32 lightUpdatePlacedObjectPulse(s32 effect) {
     LightStateData *data;
 
-    if (func_1516065C(effect) == 0) {
+    if (lightUpdatePulse(effect) == 0) {
         return 0;
     }
     data = ((LightState *)effect)->field_28;
@@ -1456,7 +1456,7 @@ s32 func_15163B98(s32 effect) {
 extern u8 D_800A6A0C;
 extern f32 D_800A6B0C;
 
-s32 func_15163BE8(void *owner, u8 arg1, s32 arg2) {
+s32 lightEffectCreateActorPulse(void *owner, u8 arg1, s32 arg2) {
     s32 effect;
     f32 values[4];
 
@@ -1464,14 +1464,14 @@ s32 func_15163BE8(void *owner, u8 arg1, s32 arg2) {
     values[1] = D_800A69B4;
     values[2] = randomUnitFloat() * D_800A6B0C;
     values[3] = D_800A69EC;
-    effect = (s32)func_15160A58(owner, 1, &D_800A6A0C, 2, 0x12C, 0x64, 0, 0xFF, 0, 0xFF, 0, 0, 0x10, 1, arg1, arg2);
+    effect = (s32)lightEffectCreateFollowActorJoint(owner, 1, &D_800A6A0C, 2, 0x12C, 0x64, 0, 0xFF, 0, 0xFF, 0, 0, 0x10, 1, arg1, arg2);
     if (effect != 0) {
         func_10022EC0((void *)(effect + 0x30), values, 0x10);
     }
     return effect;
 }
-s32 func_15163CD0(s32 effect) {
-    func_15163CF8(effect + 0x30, effect);
+s32 lightFollowIntensityPulse(s32 effect) {
+    lightPulseStep(effect + 0x30, effect);
     return 1;
 }
 typedef struct LightMotionState {
@@ -1488,7 +1488,7 @@ typedef struct LightMotionOwner {
 
 f32 func_15047D60(f32);
 
-void func_15163CF8(s32 stateAddr, s32 ownerAddr) {
+void lightPulseStep(s32 stateAddr, s32 ownerAddr) {
     LightMotionState *state;
     LightMotionOwner *owner;
     f32 factor;
@@ -1512,7 +1512,7 @@ typedef struct Light63DECState {
     f32 value;
 } Light63DECState;
 
-void func_15163DEC(s32 effectAddr, s32 stateAddr) {
+void lightFlickerStep(s32 effectAddr, s32 stateAddr) {
     Light63DECState *state = (Light63DECState *)stateAddr;
     f32 current;
 
@@ -1531,7 +1531,7 @@ void func_15163DEC(s32 effectAddr, s32 stateAddr) {
     *(s8 *)((u8 *)*(void **)((u8 *)effectAddr + 0x14) + 0x2F) =
         (s8)(u32)state->value;
 }
-s32 func_15163F50(void *effect, void *link) {
+s32 lightFollowActorPosition(void *effect, void *link) {
     void *entity;
 
     entity = *(void **)link;
@@ -1561,7 +1561,7 @@ typedef struct {
     LightOwnerLink link;
 } LightOwnerState;
 
-void func_15163FEC(void *effect, void *message, u8 event) {
+void lightFollowActorJointHandleMessage(void *effect, void *message, u8 event) {
     void (*callback)(void *, void *, u8);
     u8 *link;
 
@@ -1627,9 +1627,9 @@ typedef struct LightInput {
     s32 field_C;
 } LightInput;
 
-void func_15145CD0(s32, void **, f32 **, s32);
+void pointsTransformByRotationPositionPtrs(s32, void **, f32 **, s32);
 
-void func_151640C0(void *effect, void *message, u8 event) {
+void lightHandleOwnerDetached(void *effect, void *message, u8 event) {
     LightOwnerRecord *record;
     LightOwnerRecord *own = &((LightEffectState *)effect)->owner_record;
     LightActor *recordOwner;
@@ -1650,7 +1650,7 @@ void func_151640C0(void *effect, void *message, u8 event) {
 }
 extern void (*D_8008B37C[])(void *, void *, u8);
 
-void func_15164134(void *effect, void *message, u8 event) {
+void lightActorRayHandleMessage(void *effect, void *message, u8 event) {
     void (*callback)(void *, void *, u8);
     u8 *link;
 
@@ -1679,7 +1679,7 @@ void func_15164134(void *effect, void *message, u8 event) {
         }
     }
 }
-void *func_15164208(s32 light, u8 arg1, u8 arg2, s32 arg3) {
+void *lightNodeCreateFlash(s32 light, u8 arg1, u8 arg2, s32 arg3) {
     void *result;
     GameLightDescriptor descriptor;
     struct {
@@ -1702,7 +1702,7 @@ void *func_15164208(s32 light, u8 arg1, u8 arg2, s32 arg3) {
 }
 extern f32 D_800A6B10;
 
-s32 func_1516429C(void *effect) {
+s32 lightUpdateFlashDecay(void *effect) {
     f32 value;
 
     *(s8 *)((u8 *)*(void **)((u8 *)effect + 0x14) + 0x2F) = (s8)(u32)*(f32 *)((u8 *)effect + 0x18);
@@ -1710,7 +1710,7 @@ s32 func_1516429C(void *effect) {
     *(f32 *)((u8 *)effect + 0x18) = value - (value * D_800A6B10);
     return 1;
 }
-void func_1516434C(void *effect, void *message, u8 event) {
+void lightHandleFlashMessage(void *effect, void *message, u8 event) {
     void *state;
 
     state = (u8 *)effect + 0x18;
@@ -1722,7 +1722,7 @@ void func_1516434C(void *effect, void *message, u8 event) {
         *(u8 *)((u8 *)*(void **)((u8 *)effect + 0x14) + 7) = *(u8 *)((u8 *)message + 7);
     }
 }
-void func_151643A8(void *effect, u8 unused, u8 event) {
+void lightActorRayHandleToggle(void *effect, u8 unused, u8 event) {
     u8 *state = (u8 *)effect + 0x18;
 
     if (event == 0x40) {
@@ -1731,37 +1731,37 @@ void func_151643A8(void *effect, u8 unused, u8 event) {
         state[0x24] &= ~1;
     }
 }
-void func_1516441C(void *, void *);
-s32 func_151643F8(s32 effect) {
-    func_1516441C((void *) effect, (void *) (effect + 0x18));
+void lightFollowMatrixOffset(void *, void *);
+s32 lightUpdateFollowMatrix(s32 effect) {
+    lightFollowMatrixOffset((void *) effect, (void *) (effect + 0x18));
     return 1;
 }
-void func_1516441C(void *effect, void *state) {
+void lightFollowMatrixOffset(void *effect, void *state) {
     void *statePtr;
     f32 *outPtr;
     f32 output[3];
 
     statePtr = state;
     outPtr = output;
-    func_15145CD0(((LightInput *)state)->field_C, &statePtr, &outPtr, 1);
+    pointsTransformByRotationPositionPtrs(((LightInput *)state)->field_C, &statePtr, &outPtr, 1);
     ((LightObject *)effect)->output->field_E = (s16)output[0];
     ((LightObject *)effect)->output->field_10 = (s16)output[1];
     ((LightObject *)effect)->output->field_12 = (s16)output[2];
 }
-void func_151644F4(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4);
+void lightPositionTiltedOffset(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4);
 
-s32 func_151644A8(void *effect) {
+s32 lightUpdateTiltedOffset(void *effect) {
     f32 scale;
     void *vector;
 
     vector = *(void **)((u8 *)effect + 0x20);
     scale = *(f32 *)((u8 *)effect + 0x1C);
-    func_151644F4(effect, (u8 *)effect + 0x24, *(s32 *)((u8 *)effect + 0x18), *(f32 *)vector * scale, *(f32 *)((u8 *)vector + 8) * scale);
+    lightPositionTiltedOffset(effect, (u8 *)effect + 0x24, *(s32 *)((u8 *)effect + 0x18), *(f32 *)vector * scale, *(f32 *)((u8 *)vector + 8) * scale);
     return 1;
 }
 void func_150A8050(void *, f32, f32, f32);
 
-void func_151644F4(void *effect, void *anchor, s32 heightBits, f32 angleX, f32 angleZ) {
+void lightPositionTiltedOffset(void *effect, void *anchor, s32 heightBits, f32 angleX, f32 angleZ) {
     struct {
         s32 pad_28;
         f32 matrix[12];

@@ -411,7 +411,7 @@ void func_151AE2BC(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
         *(f32 *)arg0 = (f32)(i - 1) / (f32)(count - 3) + span / (f32)last;
     }
 }
-s32 func_15143E08(u16 *);
+s32 actorFacingByteAngle(u16 *);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_151AE3A8 CURRENT (5407) */
 void func_151AE3A8(s32 arg0) {
@@ -435,7 +435,7 @@ void func_151AE3A8(s32 arg0) {
 
     actor = ((Game1D9F10Record *)arg0)->field1C;
     model = actor->nested->model;
-    angle = func_15143E08((u16 *)actor) - 0x80;
+    angle = actorFacingByteAngle((u16 *)actor) - 0x80;
     cosine = byteAngleSin((angle - 0x40) & 0xFF);
     sine = byteAngleSin(angle);
     state = actor->nested;

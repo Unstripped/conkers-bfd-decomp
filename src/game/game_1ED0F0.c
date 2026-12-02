@@ -82,7 +82,7 @@ void func_151BFDA0(void *position, f32 *normal, s32 spawnBurst, u8 screen, s32 l
         func_1514FB98(&effect, screen, layer);
     }
 }
-s32 func_15144E80(void *, void *, void *, void *);
+s32 triangleGetBasis(void *, void *, void *, void *);
 void func_151C0644(s32, u8, s32);
 void func_151C0360(s32, s32, u8, s32);
 void func_1514FBFC(void *, u8, s32);
@@ -111,7 +111,7 @@ void func_151BFE84(void *triangle, void *position, void *velocity,
         Vec3f second;
         Vec3f third;
 
-        if (func_15144E80(triangle, &first, &second, &third) != 0 && third.y < 0.0f) {
+        if (triangleGetBasis(triangle, &first, &second, &third) != 0 && third.y < 0.0f) {
             func_151C0644((s32)position, screen, layer);
         }
     }

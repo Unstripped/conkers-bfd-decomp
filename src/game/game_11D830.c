@@ -42,11 +42,11 @@ Game11D830AltInner *func_150F03E8(Game11D830AltObject *arg0);
 
 void func_150F0390(Game11D830AltObject *object) {
     func_150F03E8(object);
-    func_151617C4(object);
+    lightTypeDestroyDefault(object);
 }
 void func_150F03BC(Game11D830AltObject *object) {
     func_150F03E8(object);
-    func_151617E4(object);
+    lightTypeDestroyFreeDefault(object);
 }
 Game11D830AltInner *func_150F03E8(Game11D830AltObject *object) {
     Game11D830AltInner *inner = object->inner;
@@ -189,14 +189,14 @@ void func_150F088C(void *effect, u8 *message, u8 messageId) {
         }
     }
 }
-struct225 *func_15160A58();
+struct225 *lightEffectCreateFollowActorJoint();
 extern u8 D_800A1674;
 extern u8 D_800A1680;
 
 void func_150F0938(s32 owner) {
-    func_15160A58(owner, 0x25, &D_800A1674, 2, 0x12C, 4, 0, 0xFF,
+    lightEffectCreateFollowActorJoint(owner, 0x25, &D_800A1674, 2, 0x12C, 4, 0, 0xFF,
                   0, 0xFF, 0, -1, 0, 0, 0xFF, 1);
-    func_15160A58(owner, 2, &D_800A1680, 2, 0x12C, 0xD, 0xFF, 0xFF,
+    lightEffectCreateFollowActorJoint(owner, 2, &D_800A1680, 2, 0x12C, 0xD, 0xFF, 0xFF,
                   0xFF, 0xFF, 0, -1, 0, 0, 0xFF, 1);
 }
 

@@ -171,7 +171,7 @@ typedef struct Game12CCF0Colors {
 } Game12CCF0Colors;
 
 void yawPitchRadiusToVector(s16, s16, f32, void *);
-void func_15145974(void *, f32 *, f32 *);
+void directionToYawPitch(void *, f32 *, f32 *);
 extern Game12CCF0Colors D_800A2160;
 extern Vec3f D_800A5480;
 
@@ -214,7 +214,7 @@ void func_150FFD84(f32 *arg0, f32 *arg1, u8 arg2, s32 arg3) {
     packet.field5C = 0;
     packet.field66 = 0xFF;
     packet.field24 = 1.0f;
-    func_15145974(arg1, &angles.y, &angles.x);
+    directionToYawPitch(arg1, &angles.y, &angles.x);
     angles.x = 0.0f;
     x = angles.y * 182.04445f;
     y = angles.x * 182.04445f;

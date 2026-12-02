@@ -7,13 +7,13 @@
 
 extern s32 soundFilterRequested;
 
-void func_80011FA0(s32 arg0) {
+void soundFilterRequest(s32 arg0) {
     soundFilterRequested = arg0;
 }
 extern s8 defaultSoundBus;
 extern s32 soundFilterOverride;
 
-void func_80011FB0(s32 arg0) {
+void soundFilterSetOverride(s32 arg0) {
     s32 previous = soundFilterOverride;
 
     if (previous == 3) {
@@ -23,12 +23,12 @@ void func_80011FB0(s32 arg0) {
 }
 extern s32 soundFilterMode;
 
-void func_80011FDC(s32 arg0) {
+void soundFilterSetMode(s32 arg0) {
     soundFilterMode = arg0;
 }
 extern s32 soundFilterReleasing;
 
-void func_80011FEC(void) {
+void soundFilterReset(void) {
     soundFilterRequested = soundFilterOverride = soundFilterMode = soundFilterReleasing = 0;
 }
 typedef struct {
@@ -50,7 +50,7 @@ f32 func_85047D60(f32);
 void func_80008BC0(u8, f32, f32);
 void func_80008B60(u8, u8, u8, u8, s32);
 
-void func_80012020(void) {
+void soundFilterUpdate(void) {
     extern f32 D_80042784;
     s32 i;
     f32 volume = 0.0f;

@@ -424,7 +424,7 @@ typedef struct Game131F30Motion {
     s8 field38, field39;
 } Game131F30Motion;
 
-void func_151432BC(void *, f32 *, f32 *, f32 *, f32 *);
+void scenePointVolumeRandomColumn(void *, f32 *, f32 *, f32 *, f32 *);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_1515C2F0(void *, void *, s32, s32, u8, s32);
 
@@ -471,7 +471,7 @@ void func_151058B4(void *arg0) {
             do {
                 motion.field1A = randomU32() % 101U + 0x9B;
                 spawn.count = (randomU32() & 3) + 3;
-                func_151432BC(handle->shape, &spawn.position.x, &spawn.position.z, &upper, &lower);
+                scenePointVolumeRandomColumn(handle->shape, &spawn.position.x, &spawn.position.z, &upper, &lower);
                 spawn.lifetime = randomU32() % 31U + 0x1E;
                 motion.size = randomUnitFloat() * 10.13f + 7.3999996f;
                 yawPitchRadiusToVector(randomU32() & 0xFF, randomU32() % 22U - 0x36,

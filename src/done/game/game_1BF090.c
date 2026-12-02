@@ -287,7 +287,7 @@ typedef struct Game1BF090Effect {
     Game1BF090Emitter emitter;
 } Game1BF090Effect;
 
-void func_151D9B8C(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
+void particleSplatSpawn(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 void *particleSpawn(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
 
 s32 func_15192358(s32 arg0, s32 arg1) {
@@ -310,14 +310,14 @@ s32 func_15192358(s32 arg0, s32 arg1) {
         position.values[0] = effect->position[0];
         position.values[1] = emitter->height + 2.0f;
         position.values[2] = effect->position[2];
-        func_151D9B8C(emitter->kind, emitter->scale * 0.08308f,
+        particleSplatSpawn(emitter->kind, emitter->scale * 0.08308f,
                       effect->index, (s32)emitter->data, position.values,
                       100, 0, 1, 0, effect->mode,
                       effect->group);
         angle_random = randomUnitFloat();
         speed_random = randomUnitFloat();
         size_random = randomUnitFloat();
-        func_151436B4(angle_random * 6.2831855f,
+        yawPitchRadiusToVectorRadians(angle_random * 6.2831855f,
                       (speed_random * 1000.0f + -1207.0f) * 0.001f,
                       (size_random * 3557.0f + 5336.0f) * 0.001f,
                       direction.values);

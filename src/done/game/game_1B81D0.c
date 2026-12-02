@@ -84,7 +84,7 @@ typedef struct Game1B81D0Splash {
 
 f32 randomUnitFloat(void);
 void *effectSpawn(void *, s32, s32, s32, u8, s32);
-void func_151429E0(u8, u8 *, u8 *, u8 *);
+void effectPaletteRandomColor(u8, u8 *, u8 *, u8 *);
 void func_1518CA80();
 extern f32 D_800A73D0;
 extern f32 D_800A73D4;
@@ -192,8 +192,8 @@ s32 func_1518AD20(Game1B81D0Splash *arg0) {
         ring.field22 = (randomU32() % 201) + 300;
         ring.field24 = 0;
         ring.field26 = 600;
-        func_151429E0(colour, &ring.color0[0], &ring.color0[1], &ring.color0[2]);
-        func_151429E0(colour, &ring.color1[0], &ring.color1[1], &ring.color1[2]);
+        effectPaletteRandomColor(colour, &ring.color0[0], &ring.color0[1], &ring.color0[2]);
+        effectPaletteRandomColor(colour, &ring.color1[0], &ring.color1[1], &ring.color1[2]);
         ring.brightness = 0xFF;
         ring.alpha = (255.0f < (s32)(arg0->scale * D_800A73DC)) ? 0xFF : (s32)(arg0->scale * D_800A73DC);
         ring.callback = 0xA;

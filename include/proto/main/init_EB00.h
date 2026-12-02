@@ -2,20 +2,20 @@
 #ifndef PROTO_MAIN_INIT_EB00_H
 #define PROTO_MAIN_INIT_EB00_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_8000F1A8
-void func_8000F1A8(void);
+#ifndef PROTO_SKIP_soundReset
+void soundReset(void);
 #endif
-#ifndef PROTO_SKIP_func_8000F248
-void func_8000F248(s32);
+#ifndef PROTO_SKIP_soundLevelSetup
+void soundLevelSetup(s32);
 #endif
 #ifndef PROTO_SKIP_soundHandleIsActive
 s32 soundHandleIsActive(u16);
 #endif
-#ifndef PROTO_SKIP_func_8000F44C
-s32 func_8000F44C(u16);
+#ifndef PROTO_SKIP_soundHandleIsSustained
+s32 soundHandleIsSustained(u16);
 #endif
-#ifndef PROTO_SKIP_func_8000F4D8
-s32 func_8000F4D8(u16);
+#ifndef PROTO_SKIP_soundIsPlaying
+s32 soundIsPlaying(u16);
 #endif
 #ifndef PROTO_SKIP_soundPickVariant
 s32 soundPickVariant(s32, s32);
@@ -50,14 +50,14 @@ s32 soundRecordFindByHandle();
 #ifndef PROTO_SKIP_soundRecordFindByCallback
 s32 soundRecordFindByCallback(void *, void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_8001001C
-void func_8001001C(void *, void *, s32, s32, s32);
+#ifndef PROTO_SKIP_soundRecordSetVolumeAndPitch
+void soundRecordSetVolumeAndPitch(void *, void *, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_800100E0
 void func_800100E0(void *, void *, s32, void *, void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_80010344
-s32 func_80010344(u16, void *, u32, s16, u16);
+#ifndef PROTO_SKIP_soundOwnerPlaySecondary
+s32 soundOwnerPlaySecondary(u16, void *, u32, s16, u16);
 #endif
 #ifndef PROTO_SKIP_soundStart
 u16 soundStart(u16, s32, u16, u8, s16, u8, u8);
@@ -74,8 +74,8 @@ s32 func_80010F88(s32, u16, s16, u8, s32, s32, s32, s32, s32, s32);
 #ifndef PROTO_SKIP_soundHandleRelease
 void soundHandleRelease(u16);
 #endif
-#ifndef PROTO_SKIP_func_8001123C
-void func_8001123C(u16);
+#ifndef PROTO_SKIP_soundHandleReleaseDelayed
+void soundHandleReleaseDelayed(u16);
 #endif
 #ifndef PROTO_SKIP_soundQueueRelease
 s32 soundQueueRelease(s32, s32);
@@ -95,10 +95,10 @@ void soundFrameUpdate(void);
 #ifndef PROTO_SKIP_func_80011E88
 void func_80011E88(s32);
 #endif
-#ifndef PROTO_SKIP_func_80011E94
-void func_80011E94(s32);
+#ifndef PROTO_SKIP_soundSetPaused
+void soundSetPaused(s32);
 #endif
-#ifndef PROTO_SKIP_func_80011EB8
-s32 func_80011EB8(s32, s16 *, s32);
+#ifndef PROTO_SKIP_soundPickBySurface
+s32 soundPickBySurface(s32, s16 *, s32);
 #endif
 #endif

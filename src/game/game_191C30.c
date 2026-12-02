@@ -314,7 +314,7 @@ f32 func_15165BB0(Game191C30Object *, Vec3f *, f32, f32, f32);
 f32 func_15165B80(Game191C30Object *object) {
     return func_15165BB0(object, &object->falloff.position, object->falloff.radius, object->falloff.range, object->falloff.scale);
 }
-s32 func_15144B34(s32);
+s32 cameraGetPosition(s32);
 
 f32 func_15165BB0(Game191C30Object *object, Vec3f *position, f32 radius, f32 range, f32 scale) {
     f32 length;
@@ -322,11 +322,11 @@ f32 func_15165BB0(Game191C30Object *object, Vec3f *position, f32 radius, f32 ran
     f32 result;
     Vec3f *camera;
 
-    camera = (Vec3f *)func_15144B34(object->header.owner);
+    camera = (Vec3f *)cameraGetPosition(object->header.owner);
     delta.x = position->x - camera->x;
     delta.y = position->y - camera->y;
     delta.z = position->z - camera->z;
-    length = func_15143E64(&delta);
+    length = vec3Length(&delta);
     if (length < radius) {
         result = 1.0f;
     } else if ((radius + range) < length) {

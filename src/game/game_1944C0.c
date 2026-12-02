@@ -1205,13 +1205,13 @@ typedef struct Game1944C0TraversalEntry {
 } Game1944C0TraversalEntry;
 
 void func_1516968C(void *, u8 *, u8);
-void func_15143D18(s32 *, s32 *, s32, s32);
+void intRangeClamp(s32 *, s32 *, s32, s32);
 
 void effectBroadcastColumnRange(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
     s32 row;
     s32 column;
 
-    func_15143D18(&arg0, &arg1, 2, 104);
+    intRangeClamp(&arg0, &arg1, 2, 104);
     for (column = arg0; column < arg1; column++) {
         Game1944C0Node *node;
 

@@ -6,8 +6,8 @@
 #include "game_vec.h"
 struct Game16EE20Region;
 struct Game16EE20TransformNode;
-#ifndef PROTO_SKIP_func_15141970
-void func_15141970(void **);
+#ifndef PROTO_SKIP_effectDetachFromOwner
+void effectDetachFromOwner(void **);
 #endif
 #ifndef PROTO_SKIP_func_15141990
 void func_15141990(void **);
@@ -15,20 +15,20 @@ void func_15141990(void **);
 #ifndef PROTO_SKIP_func_151419B0
 void func_151419B0(void **);
 #endif
-#ifndef PROTO_SKIP_func_151419D0
-void func_151419D0(void *, u8 *, u8);
+#ifndef PROTO_SKIP_effectActorLinkMessage
+void effectActorLinkMessage(void *, u8 *, u8);
 #endif
-#ifndef PROTO_SKIP_func_15141C0C
-s32 func_15141C0C(void *);
+#ifndef PROTO_SKIP_actorEffectSelectorIndex
+s32 actorEffectSelectorIndex(void *);
 #endif
 #ifndef PROTO_SKIP_func_15141CC0
 s32 func_15141CC0(u32);
 #endif
-#ifndef PROTO_SKIP_func_15141DA4
-void func_15141DA4(s32, s32, s32);
+#ifndef PROTO_SKIP_actorRequestTimedEffectHandler
+void actorRequestTimedEffectHandler(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15141E38
-void func_15141E38(void *, s32);
+#ifndef PROTO_SKIP_actorStartTimedEffect
+void actorStartTimedEffect(void *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15141F78
 void func_15141F78(u8, void *, f32, u8, void *, u8);
@@ -36,14 +36,14 @@ void func_15141F78(u8, void *, f32, u8, void *, u8);
 #ifndef PROTO_SKIP_func_151420F8
 s32 func_151420F8(s32);
 #endif
-#ifndef PROTO_SKIP_func_15142180
-void func_15142180(u8, void *, s32, f32, f32);
+#ifndef PROTO_SKIP_impactBurstEmit
+void impactBurstEmit(u8, void *, s32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_151422C0
-s32 func_151422C0(s32, void *, s32, s32, void *, s32);
+#ifndef PROTO_SKIP_tunableParamMidpoint
+s32 tunableParamMidpoint(s32, void *, s32, s32, void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_151422DC
-s32 func_151422DC(s32, void *, s32, s32, s32, void *, s32);
+#ifndef PROTO_SKIP_tunableParamInt
+s32 tunableParamInt(s32, void *, s32, s32, s32, void *, s32);
 #endif
 #ifndef PROTO_SKIP_func_151422F8
 s32 func_151422F8(s32, s32, s32, s32, s32);
@@ -57,35 +57,35 @@ f32 byteAngleSin(u8);
 #ifndef PROTO_SKIP_func_15142444
 void *func_15142444(u8, void *);
 #endif
-#ifndef PROTO_SKIP_func_151424F4
-void func_151424F4(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+#ifndef PROTO_SKIP_matrixBuildFixedScaledRotationAxes
+void matrixBuildFixedScaledRotationAxes(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_15142600
-void func_15142600(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+#ifndef PROTO_SKIP_matrixBuildFixedLookAt
+void matrixBuildFixedLookAt(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_15142838
-void func_15142838(s32, f32, f32, f32, f32, f32, f32, f32, f32);
+#ifndef PROTO_SKIP_matrixBuildFixedScaledRotation
+void matrixBuildFixedScaledRotation(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_15142914
-void func_15142914(void *, f32, f32, f32, f32, f32, f32, f32, f32);
+#ifndef PROTO_SKIP_matrixBuildScaledRotation
+void matrixBuildScaledRotation(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_151429E0
-void func_151429E0(u8, u8 *, u8 *, u8 *);
+#ifndef PROTO_SKIP_effectPaletteRandomColor
+void effectPaletteRandomColor(u8, u8 *, u8 *, u8 *);
 #endif
 #ifndef PROTO_SKIP_func_15142A5C
 s32 func_15142A5C(void *);
 #endif
-#ifndef PROTO_SKIP_func_15142A80
-f32 func_15142A80(f32);
+#ifndef PROTO_SKIP_cubicWeightFirstPoint
+f32 cubicWeightFirstPoint(f32);
 #endif
-#ifndef PROTO_SKIP_func_15142AC0
-f32 func_15142AC0(f32);
+#ifndef PROTO_SKIP_cubicWeightSecondPoint
+f32 cubicWeightSecondPoint(f32);
 #endif
-#ifndef PROTO_SKIP_func_15142B04
-f32 func_15142B04(f32);
+#ifndef PROTO_SKIP_cubicWeightThirdPoint
+f32 cubicWeightThirdPoint(f32);
 #endif
-#ifndef PROTO_SKIP_func_15142B44
-f32 func_15142B44(f32);
+#ifndef PROTO_SKIP_cubicWeightFourthPoint
+f32 cubicWeightFourthPoint(f32);
 #endif
 #ifndef PROTO_SKIP_effectGfxSetGeometryMode
 Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
@@ -111,11 +111,11 @@ s32 effectGfxResolveTexture(s32, s32, s32, u8);
 #ifndef PROTO_SKIP_matrixTransformOffset
 void matrixTransformOffset(f32 *, f32 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_151432BC
-void func_151432BC(struct Game16EE20Region *, f32 *, f32 *, f32 *, f32 *);
+#ifndef PROTO_SKIP_scenePointVolumeRandomColumn
+void scenePointVolumeRandomColumn(struct Game16EE20Region *, f32 *, f32 *, f32 *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_151436B4
-void func_151436B4(f32, f32, f32, f32 *);
+#ifndef PROTO_SKIP_yawPitchRadiusToVectorRadians
+void yawPitchRadiusToVectorRadians(f32, f32, f32, f32 *);
 #endif
 #ifndef PROTO_SKIP_sinCosScaled
 void sinCosScaled(f32, f32, f32 *, f32 *);
@@ -129,56 +129,56 @@ void func_15143834(s16, s16, f32, void *);
 #ifndef PROTO_SKIP_yawRadiusToXZOffset
 void yawRadiusToXZOffset(s16, f32, f32 *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_15143D18
-void func_15143D18(s32 *, s32 *, s32, s32);
+#ifndef PROTO_SKIP_intRangeClamp
+void intRangeClamp(s32 *, s32 *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15143DA8
 s32 func_15143DA8(s32 *, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15143E08
-s32 func_15143E08(u16 *);
+#ifndef PROTO_SKIP_actorFacingByteAngle
+s32 actorFacingByteAngle(u16 *);
 #endif
-#ifndef PROTO_SKIP_func_15143E24
-s16 func_15143E24(void *);
+#ifndef PROTO_SKIP_actorFacingByteAngleRelative
+s16 actorFacingByteAngleRelative(void *);
 #endif
-#ifndef PROTO_SKIP_func_15143E64
-f32 func_15143E64(void *);
+#ifndef PROTO_SKIP_vec3Length
+f32 vec3Length(void *);
 #endif
 #ifndef PROTO_SKIP_func_15143E94
 u8 func_15143E94(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1514401C
-s32 func_1514401C(u8, s32 *, s32 *, u8);
+#ifndef PROTO_SKIP_effectAnimationAdvance
+s32 effectAnimationAdvance(u8, s32 *, s32 *, u8);
 #endif
-#ifndef PROTO_SKIP_func_151441A4
-void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
+#ifndef PROTO_SKIP_effectResolvePrimColor
+void effectResolvePrimColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
 #endif
-#ifndef PROTO_SKIP_func_151442FC
-void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+#ifndef PROTO_SKIP_effectResolveEnvColor
+void effectResolveEnvColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 #endif
 #ifndef PROTO_SKIP_func_151444DC
 s32 func_151444DC(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15144528
-f32 func_15144528(f32, f32, f32);
+#ifndef PROTO_SKIP_wrapFloatRange
+f32 wrapFloatRange(f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_15144598
-f32 func_15144598(void *);
+#ifndef PROTO_SKIP_scenePointVolumeFootprintArea
+f32 scenePointVolumeFootprintArea(void *);
 #endif
-#ifndef PROTO_SKIP_func_1514462C
-f32 func_1514462C(void *);
+#ifndef PROTO_SKIP_scenePointVolumeSize
+f32 scenePointVolumeSize(void *);
 #endif
-#ifndef PROTO_SKIP_func_1514470C
-void func_1514470C(struct Game16EE20Region *, f32 *);
+#ifndef PROTO_SKIP_scenePointVolumeRandomPoint
+void scenePointVolumeRandomPoint(struct Game16EE20Region *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_15144A74
-f32 func_15144A74(void *, void *);
+#ifndef PROTO_SKIP_vec3Dot
+f32 vec3Dot(void *, void *);
 #endif
-#ifndef PROTO_SKIP_func_15144AA8
-f32 func_15144AA8(s32);
+#ifndef PROTO_SKIP_cameraViewYawDegrees
+f32 cameraViewYawDegrees(s32);
 #endif
-#ifndef PROTO_SKIP_func_15144B34
-s32 func_15144B34(s32);
+#ifndef PROTO_SKIP_cameraGetPosition
+s32 cameraGetPosition(s32);
 #endif
 #ifndef PROTO_SKIP_wrapAngle
 f32 wrapAngle(f32);
@@ -195,8 +195,8 @@ f32 angleDifference(f32, f32);
 #ifndef PROTO_SKIP_func_15144CEC
 s32 func_15144CEC(f32 *, f32 *, f32 *, f32 *, f32 *, u8);
 #endif
-#ifndef PROTO_SKIP_func_15144E80
-s32 func_15144E80(void *, void *, void *, void *);
+#ifndef PROTO_SKIP_triangleGetBasis
+s32 triangleGetBasis(void *, void *, void *, void *);
 #endif
 #ifndef PROTO_SKIP_vec3Cross
 void vec3Cross(void *, void *, void *);
@@ -210,17 +210,17 @@ s32 func_151451F0(void *, void *, Vec3f *, f32, f32, Vec3f *, Vec3f *, f32 *, f3
 #ifndef PROTO_SKIP_func_151452C4
 s32 func_151452C4(void *, void *, Vec3f *, f32, Vec3f *, Vec3f *, f32 *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_151454BC
-s32 func_151454BC(u8, f32, void *);
+#ifndef PROTO_SKIP_cameraPointWithinRadius
+s32 cameraPointWithinRadius(u8, f32, void *);
 #endif
-#ifndef PROTO_SKIP_func_15145548
-void func_15145548(void *, void *, void *, void *, f32 *);
+#ifndef PROTO_SKIP_segmentClosestPoint
+void segmentClosestPoint(void *, void *, void *, void *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_1514563C
-s32 func_1514563C(Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32 *);
+#ifndef PROTO_SKIP_lineClosestPoint
+s32 lineClosestPoint(Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_15145974
-void func_15145974(void *, f32 *, f32 *);
+#ifndef PROTO_SKIP_directionToYawPitch
+void directionToYawPitch(void *, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_15145A0C
 f32 func_15145A0C(f32, f32, f32);
@@ -231,11 +231,11 @@ void func_15145A50(u8 *);
 #ifndef PROTO_SKIP_func_15145C90
 s32 func_15145C90(s32);
 #endif
-#ifndef PROTO_SKIP_func_15145CD0
-void func_15145CD0(u8 *, f32 **, f32 **, s32);
+#ifndef PROTO_SKIP_pointsTransformByRotationPositionPtrs
+void pointsTransformByRotationPositionPtrs(u8 *, f32 **, f32 **, s32);
 #endif
-#ifndef PROTO_SKIP_func_15145DB4
-void func_15145DB4(u8 *, Vec3f *, Vec3f *, s32);
+#ifndef PROTO_SKIP_pointsTransformByRotationPosition
+void pointsTransformByRotationPosition(u8 *, Vec3f *, Vec3f *, s32);
 #endif
 #ifndef PROTO_SKIP_matrixTransformOffsets
 void matrixTransformOffsets(f32 **, f32 **, s32, s32);
@@ -249,8 +249,8 @@ s32 func_151462C8(s32, u8 *, u8, u8 *, u8, s16, f32 *, u8, s32);
 #ifndef PROTO_SKIP_func_151464B8
 u8 func_151464B8(s16 *);
 #endif
-#ifndef PROTO_SKIP_func_15146508
-void func_15146508(void *, void *);
+#ifndef PROTO_SKIP_effectBroadcastActorSwap
+void effectBroadcastActorSwap(void *, void *);
 #endif
 #ifndef PROTO_SKIP_func_1514654C
 s32 func_1514654C(u8 *, struct Game16EE20TransformNode *, s32, f32 **, f32 **, s32);
@@ -258,7 +258,7 @@ s32 func_1514654C(u8 *, struct Game16EE20TransformNode *, s32, f32 **, f32 **, s
 #ifndef PROTO_SKIP_func_1514672C
 s32 func_1514672C(struct17 *);
 #endif
-#ifndef PROTO_SKIP_func_151467A4
-void func_151467A4(f32 *, f32, f32 *, f32, f32, f32, f32, f32 *);
+#ifndef PROTO_SKIP_randomTargetEaseUpdate
+void randomTargetEaseUpdate(f32 *, f32, f32 *, f32, f32, f32, f32, f32 *);
 #endif
 #endif

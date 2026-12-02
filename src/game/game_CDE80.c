@@ -325,7 +325,7 @@ typedef struct GameA25D4Color {
 void func_150E7290();
 void func_150E68B0(void *, s32, void *, u8);
 void func_10010344(s32, void *, s32, s32, s32);
-void func_151C8674(void *, s32);
+void sightBeamNotifyActor(void *, s32);
 void func_1515F270(void *, void *);
 void func_151CE51C(void *, void *);
 extern GameA25D4Color D_800D9EB8[];
@@ -376,7 +376,7 @@ void scenePointApplyMode(GameCDE80Zone *zone, void *actor, s32 cameraIndex, u64 
     }
         break;
     case 8:
-        func_151C8674(actor, (s32)zone);
+        sightBeamNotifyActor(actor, (s32)zone);
         break;
     case 9:
         func_1515F270(actor, zone);

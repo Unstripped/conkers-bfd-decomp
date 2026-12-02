@@ -133,8 +133,8 @@ void *effectGfxSetEnvColor(void *, s32, s32, s32, s32, u8 *);
 void *effectGfxSetPrimColor(void *, s32, s32, s32, s32, s32, s32, u8 *);
 void *effectGfxSetCombine(void *, u8, u8 *);
 void *effectGfxSetOtherMode(void *, s32, s32, u8 *);
-void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
-void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+void effectResolvePrimColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8, u8, u8, u8, u8);
+void effectResolveEnvColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, void *, u8, s32, u8, s16, void *, u8, s32);
 
 Game185560Command *func_151582C8(Game185560Command *list, Game185560Node *node, s32 viewIndex) {
@@ -151,11 +151,11 @@ Game185560Command *func_151582C8(Game185560Command *list, Game185560Node *node, 
         return list;
     }
     list = (Game185560Command *) effectGfxSetGeometryMode((s32 *) list, node->geometry0, node->geometry1);
-    func_151441A4(&first.red, &first.green, &first.blue, &first.alpha,
+    effectResolvePrimColor(&first.red, &first.green, &first.blue, &first.alpha,
         node->color1[0], node->color1[1], node->color1[2], node->color1[3],
         node->color0[0], node->color0[1], node->color0[2], node->color0[3],
         255, (u8) node->colorMode0);
-    func_151442FC(&second.red, &second.green, &second.blue, &second.alpha,
+    effectResolveEnvColor(&second.red, &second.green, &second.blue, &second.alpha,
         node->color1[0], node->color1[1], node->color1[2], node->color1[3],
         node->color0[0], node->color0[1], node->color0[2], node->color0[3],
         255, (u8) node->colorMode1);
