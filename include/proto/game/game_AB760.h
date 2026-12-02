@@ -10,10 +10,10 @@ void func_1507E3C0(void *);
 void func_1507E500(u8 *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1507E5C8
-void func_1507E5C8(u8 *, s32);
+void func_1507E5C8(struct GameAB760State *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1507E6B8
-s32 func_1507E6B8(void *);
+s32 func_1507E6B8(struct GameAB760State *);
 #endif
 #ifndef PROTO_SKIP_func_1507E73C
 void func_1507E73C(struct GameAB760State *);
