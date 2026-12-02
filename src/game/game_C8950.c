@@ -271,7 +271,7 @@ void flagNodesUnload(s32 unloadAll) {
 }
 void cameraMoveUpdateAll(void);
 void func_1509B4A0(s16, s32);
-s32 func_1509BE40(s32, ...);
+s32 func_1509BE40(s32, s32, s32, ...);
 extern u8 multiplayerActive;
 extern s16 D_800BE9F2;
 extern s32 D_800D2E48;
@@ -345,26 +345,23 @@ void func_1509BBA0(s32 mode) {
     }
     D_800D3858 = 0;
 }
-extern s32 commandWords[];
+s32 commandWords[20];
 extern s32 commandWordCount;
 extern s32 (*D_80088498[])(s32, s32, s32 *);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1509BE40 CURRENT (929) */
-s32 func_1509BE40(s32 count, ...) {
+s32 func_1509BE40(s32 count, s32 descriptor, s32 first, ...) {
     va_list args;
-    s32 old_count;
-    s32 descriptor;
-    s32 first;
     s32 type;
     s32 index;
     s32 result;
+    s32 oldCount;
 
     va_start(args, count);
     descriptor = va_arg(args, s32);
-    first = va_arg(args, s32);
-    old_count = commandWordCount;
+    oldCount = commandWordCount;
     type = ((descriptor & 0xF000) >> 12) - 1;
     descriptor &= 0xFFF;
+    first = va_arg(args, s32);
     commandWords[0] = descriptor;
     commandWords[1] = first;
     for (index = 0; index < count; index++) {
@@ -373,29 +370,25 @@ s32 func_1509BE40(s32 count, ...) {
     va_end(args);
     commandWordCount = count + 2;
     result = D_80088498[type](descriptor, first, commandWords);
-    commandWordCount = old_count;
+    commandWordCount = oldCount;
     return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1509BE40 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_C8950/func_1509BE40.s")
 
 extern s32 (*D_800884D4[])(s32, s32, s32 *);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1509BFB0 CURRENT (929) */
-void func_1509BFB0(s32 count, ...) {
+void func_1509BFB0(s32 count, s32 descriptor, s32 first, ...) {
     va_list args;
-    s32 old_count;
-    s32 descriptor;
-    s32 first;
     s32 type;
     s32 index;
+    s32 pad;
+    s32 oldCount;
 
     va_start(args, count);
     descriptor = va_arg(args, s32);
-    first = va_arg(args, s32);
-    old_count = commandWordCount;
+    oldCount = commandWordCount;
     type = ((descriptor & 0xF000) >> 12) - 1;
     descriptor &= 0xFFF;
+    first = va_arg(args, s32);
     commandWords[0] = descriptor;
     commandWords[1] = first;
     for (index = 0; index < count; index++) {
@@ -404,10 +397,8 @@ void func_1509BFB0(s32 count, ...) {
     va_end(args);
     commandWordCount = count + 2;
     D_800884D4[type](descriptor, first, commandWords);
-    commandWordCount = old_count;
+    commandWordCount = oldCount;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1509BFB0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_C8950/func_1509BFB0.s")
 
 
 void func_1509C120(void) {
@@ -434,7 +425,7 @@ void func_1509C120(void) {
         }
     }
 }
-void func_1509BFB0(s32, ...);
+void func_1509BFB0(s32, s32, s32, ...);
 extern u8 D_800D2E68;
 
 void func_1509C228(void) {

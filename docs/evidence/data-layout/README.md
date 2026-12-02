@@ -202,6 +202,7 @@ record when extending the same claim.
 - [Light nested switch tables](effects_light_jump_tables.md): both ROM-backed dispatch tables for `func_151604A0`.
 - [US game_20AE20 TU .bss](game_20ae20_bss.md): the merged TU's 51 objects defined in C and placed at `0x800E0A80`.
 - [US game_33990 TU .bss](game_33990_bss.md): its 12 objects defined in C and placed at `0x800BE2F0`; one TU's extent.
+- [US game_C8950 `.bss` (commandWords)](game_c8950_bss.md)
 - [US game_CD5A0 TU .bss](game_cd5a0_bss.md): its 10-record table `D_800D3010` defined in C and placed at `0x800D3010`.
 - [US game_E4070 TU .bss](game_e4070_bss.md): its 3 objects (state byte, handle, 10-slot handle table) defined in C and placed at `0x800D9890`.
 - [US game_BC510 float constants](game_bc510_float_constants.md): two literal pools of `func_15090630` / `func_150911F4` split around `func_1509093C`'s words.
