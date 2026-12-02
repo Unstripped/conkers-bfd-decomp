@@ -39,13 +39,13 @@ typedef struct {
     s16 field58;
 } Game97AA0Effect;
 
-void func_1506A5F0(void *arg0, s32 arg1) {
+void func_1506A5F0(void *actor, s32 unused) {
     Game97AA0Effect effect;
 
     effect.type = 3;
-    effect.x = *(f32 *)((u8 *)arg0 + 0x14);
-    effect.y = *(f32 *)((u8 *)arg0 + 0x18);
-    effect.z = *(f32 *)((u8 *)arg0 + 0x1C);
+    effect.x = *(f32 *)((u8 *)actor + 0x14);
+    effect.y = *(f32 *)((u8 *)actor + 0x18);
+    effect.z = *(f32 *)((u8 *)actor + 0x1C);
     effect.angle = 0x5A;
     effect.field18 = 0;
     effect.field1A = 0xFF;
@@ -70,39 +70,39 @@ void func_1506A5F0(void *arg0, s32 arg1) {
     func_151A6F00(&effect.type, 1, 0xFF, 1);
 }
 
-void func_1506A6FC(void *arg0, u8 arg1) {
-    func_150E0348(arg0, 0xFF, 1);
+void func_1506A6FC(void *actor, u8 unused) {
+    func_150E0348(actor, 0xFF, 1);
 }
 void func_151BB61C(void *, void *, void *, u8, s32);
 extern f32 moveStartPosition[];
 extern f32 moveEndPosition[];
 
-void func_1506A724(void *arg0, s32 arg1) {
-    func_151BB61C(arg0, &moveStartPosition, &moveEndPosition, 0xFF, 1);
+void func_1506A724(void *actor, s32 unused) {
+    func_151BB61C(actor, &moveStartPosition, &moveEndPosition, 0xFF, 1);
 }
 void func_151BBA9C(void *, void *, void *, u8, s32);
 
-void func_1506A760(void *arg0, s32 arg1) {
-    func_151BBA9C(arg0, &moveStartPosition, &moveEndPosition, 0xFF, 1);
+void func_1506A760(void *actor, s32 unused) {
+    func_151BBA9C(actor, &moveStartPosition, &moveEndPosition, 0xFF, 1);
 }
 void func_151D3480(f32 *, f32 *, s32, s32, s32, s32);
 
-void func_1506A79C(void *arg0, s32 arg1) {
-    f32 sp2C[3];
-    f32 sp20[3];
+void func_1506A79C(void *actor, s32 unused) {
+    f32 position[3];
+    f32 delta[3];
 
-    sp2C[0] = *(f32 *)((u8 *)arg0 + 0x14);
-    sp2C[1] = *(f32 *)((u8 *)arg0 + 0x18);
-    sp2C[2] = *(f32 *)((u8 *)arg0 + 0x1C);
-    sp20[0] = moveEndPosition[0] - moveStartPosition[0];
-    sp20[1] = moveEndPosition[1] - moveStartPosition[1];
-    sp20[2] = moveEndPosition[2] - moveStartPosition[2];
-    func_151D3480(sp2C, sp20, 0, 0, 0xFF, 1);
+    position[0] = *(f32 *)((u8 *)actor + 0x14);
+    position[1] = *(f32 *)((u8 *)actor + 0x18);
+    position[2] = *(f32 *)((u8 *)actor + 0x1C);
+    delta[0] = moveEndPosition[0] - moveStartPosition[0];
+    delta[1] = moveEndPosition[1] - moveStartPosition[1];
+    delta[2] = moveEndPosition[2] - moveStartPosition[2];
+    func_151D3480(position, delta, 0, 0, 0xFF, 1);
 }
 void func_151BC104(s32 arg0, s32 arg1, s32 arg2);
 
-void func_1506A83C(s32 arg0, u8 arg1) {
-    func_151BC104(arg0, 0xFF, 1);
+void func_1506A83C(s32 actor, u8 unused) {
+    func_151BC104(actor, 0xFF, 1);
 }
 typedef struct {
     u8 type;
@@ -123,13 +123,13 @@ s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32,
                    s32, s32);
 extern f32 D_80099A28;
 
-void func_1506A864(void *arg0, s32 arg1) {
+void func_1506A864(void *actor, s32 unused) {
     void *result;
     Game97AA0Spawn spawn;
 
-    spawn.position[0] = (s32)*(f32 *)((u8 *)arg0 + 0x14);
-    spawn.position[1] = (s32)(*(f32 *)((u8 *)arg0 + 0x18) + 50.0f);
-    spawn.position[2] = (s32)*(f32 *)((u8 *)arg0 + 0x1C);
+    spawn.position[0] = (s32)*(f32 *)((u8 *)actor + 0x14);
+    spawn.position[1] = (s32)(*(f32 *)((u8 *)actor + 0x18) + 50.0f);
+    spawn.position[2] = (s32)*(f32 *)((u8 *)actor + 0x1C);
     spawn.values[0] = 0.0f;
     spawn.values[2] = 0.0f;
     spawn.descriptor.type = 2;
@@ -145,42 +145,42 @@ void func_1506A864(void *arg0, s32 arg1) {
         func_10022EC0((u8 *)result + 0x18, spawn.values, 0x10);
     }
 }
-void func_1506A968(void *arg0, s32 arg1) {
-    f32 sp2C[3];
-    f32 sp20[3];
+void func_1506A968(void *actor, s32 unused) {
+    f32 position[3];
+    f32 delta[3];
 
-    sp2C[0] = *(f32 *)((u8 *)arg0 + 0x14);
-    sp2C[1] = *(f32 *)((u8 *)arg0 + 0x18);
-    sp2C[2] = *(f32 *)((u8 *)arg0 + 0x1C);
-    sp20[0] = moveEndPosition[0] - moveStartPosition[0];
-    sp20[1] = moveEndPosition[1] - moveStartPosition[1];
-    sp20[2] = moveEndPosition[2] - moveStartPosition[2];
-    func_151D3480(sp2C, sp20, 0, 1, 0xFF, 1);
+    position[0] = *(f32 *)((u8 *)actor + 0x14);
+    position[1] = *(f32 *)((u8 *)actor + 0x18);
+    position[2] = *(f32 *)((u8 *)actor + 0x1C);
+    delta[0] = moveEndPosition[0] - moveStartPosition[0];
+    delta[1] = moveEndPosition[1] - moveStartPosition[1];
+    delta[2] = moveEndPosition[2] - moveStartPosition[2];
+    func_151D3480(position, delta, 0, 1, 0xFF, 1);
 }
 extern void func_151B7144(void *arg0, u8 arg1, s32 arg2);
 
-void func_1506AA08(void *arg0, s32 arg1) {
-    func_151B7144(arg0, 0xFF, 1);
-    func_151B6320(arg0, 0xFF, 1);
+void func_1506AA08(void *actor, s32 unused) {
+    func_151B7144(actor, 0xFF, 1);
+    func_151B6320(actor, 0xFF, 1);
 }
 void *func_10022EC0(void *, const void *, u32);
 typedef struct Game97AA0Packet {
-    void *arg0;
+    void *actor;
     u8 byte;
     u8 pad[3];
     s32 values[2];
 } Game97AA0Packet;
 
-void func_1506AA48(void *arg0, void *arg1) {
+void func_1506AA48(void *actor, void *source) {
     typedef struct { s32 words[2]; } Copy2;
-    void *temp_v0;
+    void *effect;
     Game97AA0Packet packet;
 
-    packet.arg0 = arg0;
-    packet.byte = *(u8 *)((u8 *)arg0 + 0x3B);
-    *(Copy2 *)packet.values = *(Copy2 *)arg1;
-    temp_v0 = effectTimedCreate(0xA, 7, 0x23, -1, 1, 0x21, 0x10, 0xFF, 1);
-    if (temp_v0 != 0) {
-        func_10022EC0((u8 *)temp_v0 + 0x28, &packet, 0x10);
+    packet.actor = actor;
+    packet.byte = *(u8 *)((u8 *)actor + 0x3B);
+    *(Copy2 *)packet.values = *(Copy2 *)source;
+    effect = effectTimedCreate(0xA, 7, 0x23, -1, 1, 0x21, 0x10, 0xFF, 1);
+    if (effect != 0) {
+        func_10022EC0((u8 *)effect + 0x28, &packet, 0x10);
     }
 }
