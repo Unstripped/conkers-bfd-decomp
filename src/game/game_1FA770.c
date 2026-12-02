@@ -124,31 +124,29 @@ extern f32 D_800AAFB4;
 extern f32 D_800AAFB8;
 extern f32 D_800AAFBC;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151CD4C0 CURRENT (7714) */
 s32 func_151CD4C0(void *arg0, u8 arg1, s32 arg2, u8 arg3,
                    s32 arg4) {
     Game1CD4C0Source *source;
     Game1CD4C0Locals locals;
     f32 vertical;
-    void *result;
 
     source = arg0;
-    locals.kind = 0x23;
     vertical = (f32)source->vertical;
+    locals.kind = 0x23;
     locals.position[0] = (f32)source->x;
     locals.position[1] = (f32)(source->y + source->delta);
+    locals.position[2] = (f32)source->z;
     locals.duration = 0x12C;
     locals.count = 0x34;
     locals.mode = 0xB;
-    locals.position[2] = (f32)source->z;
-    locals.values[9] = vertical * 0.875f;
-    locals.values[4] = D_800AAFB4;
-    locals.values[0] = vertical * 0.125f;
-    locals.values[1] = locals.values[0];
-    locals.values[5] = D_800AAFB8;
-    locals.values[2] = 0.0f;
     locals.values[17] = (f32)source->y;
+    locals.values[0] = vertical * 0.125f;
+    locals.values[1] = vertical * 0.125f;
+    locals.values[2] = 0.0f;
+    locals.values[4] = D_800AAFB4;
     locals.values[3] = 0.0f;
+    locals.values[5] = D_800AAFB8;
+    locals.values[9] = vertical * 0.875f;
     locals.values[6] = locals.position[0];
     locals.values[7] = locals.position[2];
     locals.values[13] = locals.values[9];
@@ -163,15 +161,13 @@ s32 func_151CD4C0(void *arg0, u8 arg1, s32 arg2, u8 arg3,
     locals.shade = arg1;
     locals.zero = 0;
     locals.layer = 7;
-    result = func_15147A80(locals.position, (void *)0x50, 0x1C,
+    arg0 = func_15147A80(locals.position, (void *)0x50, 0x1C,
                            9, 9, 9, 0, 0, 0, arg3, arg4);
-    if (result != 0) {
-        func_10022EC0(*(void **)((u8 *)result + 0x98), locals.values, 0x50);
+    if (arg0 != 0) {
+        func_10022EC0(*(void **)((u8 *)arg0 + 0x98), locals.values, 0x50);
     }
-    return (s32)result;
+    return (s32)arg0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151CD4C0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1FA770/func_151CD4C0.s")
 typedef struct Game1FA770Particle {
     f32 x;
     f32 y;

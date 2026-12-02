@@ -5,6 +5,9 @@
 struct GameF5D80Emitter;
 struct GameF5D80Vector;
 struct GameF5D80Wave;
+#ifndef PROTO_SKIP_func_150C88D0
+void *func_150C88D0(u8 *, s32, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_150C99B4
 void func_150C99B4(struct GameF5D80Emitter *, struct GameF5D80Vector *, u8, s32);
 #endif

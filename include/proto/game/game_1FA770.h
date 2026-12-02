@@ -16,6 +16,9 @@ void func_151CD394(s32);
 #ifndef PROTO_SKIP_func_151CD3CC
 void func_151CD3CC(struct Game1FA770DispatchOwner *, s32 *, u8);
 #endif
+#ifndef PROTO_SKIP_func_151CD4C0
+s32 func_151CD4C0(void *, u8, s32, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_151CD674
 s32 func_151CD674(u8 *);
 #endif
