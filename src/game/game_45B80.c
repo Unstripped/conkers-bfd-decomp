@@ -37,16 +37,12 @@ void func_150186D0(void) {
     viewWipeClosingMask = 0;
     viewWipeSize = 0;
     pathProgressUpdated = 0;
-    if (func_1501878C() != 0) {
-        do {
-        } while (func_1501878C() != 0);
+    while (func_1501878C() != 0) {
     }
     D_8002AC60 = 1;
     D_8002AC64 = 0xDAC;
     playerPadTable = func_1501BBB8();
-    if (eepromWriteStep(1) != 0) {
-        do {
-        } while (eepromWriteStep(1) != 0);
+    while (eepromWriteStep(1) != 0) {
     }
 }
 typedef struct Game45B80Command {
@@ -287,25 +283,25 @@ void func_1517D7B0(s32 *, s32);
 extern u8 multiplayerActive;
 extern s32 currentLevel;
 
-s32 func_15018E88(s32 arg0, s16 arg1) {
+s32 func_15018E88(s32 commandCursor, s16 viewIndex) {
     if (multiplayerActive == 0) {
-        func_1517D7B0(&arg0, 1);
+        func_1517D7B0(&commandCursor, 1);
     }
-    arg0 = func_151674F8(arg0, 0, arg1, 0);
-    arg0 = func_151674F8(arg0, 0, arg1, 1);
-    return (s32)func_15174AA4(arg0, currentLevel, arg1);
+    commandCursor = func_151674F8(commandCursor, 0, viewIndex, 0);
+    commandCursor = func_151674F8(commandCursor, 0, viewIndex, 1);
+    return (s32)func_15174AA4(commandCursor, currentLevel, viewIndex);
 }
 
-s32 func_15018F08(s32 arg0, s16 arg1) {
-    s32 value;
+s32 func_15018F08(s32 commandCursor, s16 viewIndex) {
+    s32 result;
 
-    value = (s32) func_15174B48(arg0, currentLevel, arg1);
-    arg0 = value;
-    value = func_151674F8(value, 1, arg1, 0);
-    arg0 = value;
-    arg0 = func_151674F8(value, 1, arg1, 1);
-    func_1517D7B0(&arg0, 2);
-    return arg0;
+    result = (s32) func_15174B48(commandCursor, currentLevel, viewIndex);
+    commandCursor = result; // FAKE: dead copy of result into the parameter, kept so result keeps its register across the calls
+    result = func_151674F8(result, 1, viewIndex, 0);
+    commandCursor = result; // FAKE: dead copy of result into the parameter, kept so result keeps its register across the calls
+    commandCursor = func_151674F8(result, 1, viewIndex, 1);
+    func_1517D7B0(&commandCursor, 2);
+    return commandCursor;
 }
 s32 screenFadeIsDone(s32);
 void screenFadeUpdate(s32);
@@ -315,17 +311,17 @@ void func_1501B640(s32);
 extern s32 activityCode;
 extern s16 D_800D3674;
 extern u8 *cameras;
-void func_15018F80(s16 arg0) {
-    u8 *sp24;
+void func_15018F80(s16 viewIndex) {
+    u8 *camera;
 
-    sp24 = cameras + (arg0 * 0x9A0);
+    camera = cameras + (viewIndex * 0x9A0);
     activityCode = 0x0A000000;
-    if ((screenFadeIsDone(arg0) == 0) && (gamePaused == 0)) {
-        screenFadeUpdate(arg0);
+    if ((screenFadeIsDone(viewIndex) == 0) && (gamePaused == 0)) {
+        screenFadeUpdate(viewIndex);
     }
-    func_1501B640(arg0);
-    D_800D3674 = (*(f32 *)(sp24 + 0x388) < 0.0f) ? -0x3E8 : 0x1388;
-    warpUpdate(arg0);
+    func_1501B640(viewIndex);
+    D_800D3674 = (*(f32 *)(camera + 0x388) < 0.0f) ? -0x3E8 : 0x1388;
+    warpUpdate(viewIndex);
     activityCode = 0;
 }
 void func_15019F20(void);
@@ -507,21 +503,21 @@ void *viewScissorEmit(void *, s16, s32, s32, s32, s32);
 extern u8 *renderViews;
 extern s16 D_80084480;
 
-s32 func_15019464(Game45B80Command *arg0, s16 arg1) {
-    func_1510B958(arg1);
-    { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)renderViews + (arg1 * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
-    arg0 = viewScissorEmit(arg0, arg1, 0, 0, 0, 0);
+s32 func_15019464(Game45B80Command *commands, s16 viewIndex) {
+    func_1510B958(viewIndex);
+    { Game45B80Command *command = commands++; command->w0 = 0xDC080008; command->w1 = (u32)renderViews + (viewIndex * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
+    commands = viewScissorEmit(commands, viewIndex, 0, 0, 0, 0);
     if (gamePaused != 0) {
-        return (s32)arg0;
+        return (s32)commands;
     }
     if (D_80084480 != 0) {
-        return (s32)arg0;
+        return (s32)commands;
     }
-    arg0 = (Game45B80Command *)func_1510FEA0((s32)arg0, currentLevel);
-    if ((screenFadeIsOpaque(arg1) != 0) || (D_800D18A0 & (1 << arg1))) {
-        return (s32)arg0;
+    commands = (Game45B80Command *)func_1510FEA0((s32)commands, currentLevel);
+    if ((screenFadeIsOpaque(viewIndex) != 0) || (D_800D18A0 & (1 << viewIndex))) {
+        return (s32)commands;
     }
-    return func_1510B9D0(func_1515D6D0((s32)arg0, arg1), arg1);
+    return func_1510B9D0(func_1515D6D0((s32)commands, viewIndex), viewIndex);
 }
 s32 func_1510B7B4(Game45B80Command *, s32);
 Game45B80Command *func_151135C4(Game45B80Command *, s32, s16);
@@ -532,36 +528,36 @@ Game45B80Command *func_15035FE8(s32, s32);
 Game45B80Command *func_15188D00(Game45B80Command *, s32, s16);
 extern u8 D_800BE575;
 
-s32 func_150195A0(Game45B80Command *arg0, s16 arg1) {
-    u8 *sp2C = cameras + (arg1 * 0x9A0);
+s32 func_150195A0(Game45B80Command *commands, s16 viewIndex) {
+    u8 *camera = cameras + (viewIndex * 0x9A0);
 
     if (gamePaused != 0) {
-        return (s32)arg0;
+        return (s32)commands;
     }
     if (D_80084480 != 0) {
-        return (s32)arg0;
+        return (s32)commands;
     }
-    if ((screenFadeIsOpaque(arg1) != 0) || (D_800D18A0 & (1 << arg1))) {
-        return (s32)arg0;
+    if ((screenFadeIsOpaque(viewIndex) != 0) || (D_800D18A0 & (1 << viewIndex))) {
+        return (s32)commands;
     }
     if (maxPlayerIndex > 0) {
-        arg0 = (Game45B80Command *)func_1515D6D0(func_1510B7B4(arg0, arg1), arg1);
-        func_1510B958(arg1);
-        { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)renderViews + (arg1 * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
-        arg0 = viewScissorEmit(arg0, arg1, 0, 0, 0, 0);
+        commands = (Game45B80Command *)func_1515D6D0(func_1510B7B4(commands, viewIndex), viewIndex);
+        func_1510B958(viewIndex);
+        { Game45B80Command *command = commands++; command->w0 = 0xDC080008; command->w1 = (u32)renderViews + (viewIndex * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
+        commands = viewScissorEmit(commands, viewIndex, 0, 0, 0, 0);
     }
-    arg0 = func_151135C4(arg0, 1, arg1);
+    commands = func_151135C4(commands, 1, viewIndex);
     if (D_800BE575 == 2) {
-        arg0 = func_151D6778(arg0);
+        commands = func_151D6778(commands);
     }
-    arg0 = func_15035FE8(func_1502BAD0(viewScissorEmit(func_15186794(func_151674F8(func_151674F8((s32)arg0, 6, arg1, 0), 6, arg1, 1), arg1), arg1, 0, 0, 0, 0), 1, arg1), arg1);
-    { Game45B80Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)&identityMtx; }
-    if (*(s32 *)(sp2C + 0x5F0) & 1) {
-        arg0 = (Game45B80Command *)func_15018F08((s32)func_151135C4((Game45B80Command *)func_15018E88((s32)arg0, arg1), 0, arg1), arg1);
+    commands = func_15035FE8(func_1502BAD0(viewScissorEmit(func_15186794(func_151674F8(func_151674F8((s32)commands, 6, viewIndex, 0), 6, viewIndex, 1), viewIndex), viewIndex, 0, 0, 0, 0), 1, viewIndex), viewIndex);
+    { Game45B80Command *command = commands++; command->w0 = 0xDA380003; command->w1 = (u32)&identityMtx; }
+    if (*(s32 *)(camera + 0x5F0) & 1) {
+        commands = (Game45B80Command *)func_15018F08((s32)func_151135C4((Game45B80Command *)func_15018E88((s32)commands, viewIndex), 0, viewIndex), viewIndex);
     } else {
-        arg0 = (Game45B80Command *)func_15018E88((s32)func_151135C4((Game45B80Command *)func_15018F08((s32)arg0, arg1), 0, arg1), arg1);
+        commands = (Game45B80Command *)func_15018E88((s32)func_151135C4((Game45B80Command *)func_15018F08((s32)commands, viewIndex), 0, viewIndex), viewIndex);
     }
-    return func_151674F8(func_151674F8(func_1502BAD0(func_15188D00(func_15188D00(arg0, 0, arg1), 1, arg1), 2, arg1), 2, arg1, 0), 2, arg1, 1);
+    return func_151674F8(func_151674F8(func_1502BAD0(func_15188D00(func_15188D00(commands, 0, viewIndex), 1, viewIndex), 2, viewIndex), 2, viewIndex, 0), 2, viewIndex, 1);
 }
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -623,17 +619,17 @@ s32 screenFadeDraw(s32, s32);
 s32 func_15180580(s32, s32);
 s32 func_1507DB6C(s32, s32);
 
-s32 func_15019BB8(Game45B80Command *arg0, s32 arg1) {
-    { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)renderViews + (arg1 * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
-    arg0 = viewScissorEmit(arg0, arg1, 0, 0, 0, 0);
-    arg0 = (Game45B80Command *)screenTintDraw((s32)arg0, arg1);
-    arg0 = (Game45B80Command *)screenFadeDraw((s32)arg0, arg1);
-    arg0 = (Game45B80Command *)func_15180580((s32)arg0, arg1);
-    if ((D_800D18A0 & (1 << arg1)) || (viewWipeClosingMask & (1 << arg1))) {
-        arg0 = (Game45B80Command *)func_1507DB6C((s32)arg0, arg1);
+s32 func_15019BB8(Game45B80Command *commands, s32 viewIndex) {
+    { Game45B80Command *command = commands++; command->w0 = 0xDC080008; command->w1 = (u32)renderViews + (viewIndex * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
+    commands = viewScissorEmit(commands, viewIndex, 0, 0, 0, 0);
+    commands = (Game45B80Command *)screenTintDraw((s32)commands, viewIndex);
+    commands = (Game45B80Command *)screenFadeDraw((s32)commands, viewIndex);
+    commands = (Game45B80Command *)func_15180580((s32)commands, viewIndex);
+    if ((D_800D18A0 & (1 << viewIndex)) || (viewWipeClosingMask & (1 << viewIndex))) {
+        commands = (Game45B80Command *)func_1507DB6C((s32)commands, viewIndex);
     }
-    arg0 = (Game45B80Command *)func_151674F8((s32)arg0, 4, arg1, 0);
-    return func_151674F8((s32)arg0, 4, arg1, 1);
+    commands = (Game45B80Command *)func_151674F8((s32)commands, 4, viewIndex, 0);
+    return func_151674F8((s32)commands, 4, viewIndex, 1);
 }
 extern u8 *viewFixedMatrices[];
 
@@ -643,31 +639,31 @@ typedef struct Game45B80Record {
     u8 matrices[2][0x40];
 } Game45B80Record;
 
-Game45B80Command *func_15019CC8(Game45B80Command *arg0, s32 arg1) {
-    { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)((Game45B80Record *)renderViews)[arg1].viewports[drawBufferIndex]; }
-    arg0 = viewScissorEmit(arg0, arg1, 0, 0, 0, 0);
-    { Game45B80Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)&identityMtx; }
-    { Game45B80Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32)((Game45B80Record *)renderViews)[arg1].matrices[drawBufferIndex]; }
+Game45B80Command *func_15019CC8(Game45B80Command *commands, s32 viewIndex) {
+    { Game45B80Command *command = commands++; command->w0 = 0xDC080008; command->w1 = (u32)((Game45B80Record *)renderViews)[viewIndex].viewports[drawBufferIndex]; }
+    commands = viewScissorEmit(commands, viewIndex, 0, 0, 0, 0);
+    { Game45B80Command *command = commands++; command->w0 = 0xDA380003; command->w1 = (u32)&identityMtx; }
+    { Game45B80Command *command = commands++; command->w0 = 0xDA380007; command->w1 = (u32)((Game45B80Record *)renderViews)[viewIndex].matrices[drawBufferIndex]; }
     if (currentLevel == 0x1D) {
-        arg0 = (Game45B80Command *)func_1502BAD0(arg0, 6, arg1);
+        commands = (Game45B80Command *)func_1502BAD0(commands, 6, viewIndex);
     }
-    arg0 = (Game45B80Command *)func_151674F8((s32)arg0, 5, 0, 0);
-    arg0 = (Game45B80Command *)func_151674F8((s32)arg0, 5, 0, 1);
-    { Game45B80Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32)((Game45B80Record *)renderViews)[arg1].matrices[drawBufferIndex]; }
-    { Game45B80Command *command = arg0++; command->w0 = 0xDA380005; command->w1 = (u32)(viewFixedMatrices[drawBufferIndex] + (arg1 << 6)); }
-    return arg0;
+    commands = (Game45B80Command *)func_151674F8((s32)commands, 5, 0, 0);
+    commands = (Game45B80Command *)func_151674F8((s32)commands, 5, 0, 1);
+    { Game45B80Command *command = commands++; command->w0 = 0xDA380007; command->w1 = (u32)((Game45B80Record *)renderViews)[viewIndex].matrices[drawBufferIndex]; }
+    { Game45B80Command *command = commands++; command->w0 = 0xDA380005; command->w1 = (u32)(viewFixedMatrices[drawBufferIndex] + (viewIndex << 6)); }
+    return commands;
 }
 s32 func_151E8620(s32);
 s32 func_15043384(s32);
 
-s32 func_15019E60(Game45B80Command *arg0) {
+s32 func_15019E60(Game45B80Command *commands) {
     if (maxPlayerIndex != 0) {
         renderPlayerIndex = maxPlayerIndex + 1;
-        { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)(renderViews + (renderPlayerIndex * 0x180) + 0x40); }
+        { Game45B80Command *command = commands++; command->w0 = 0xDC080008; command->w1 = (u32)(renderViews + (renderPlayerIndex * 0x180) + 0x40); }
     } else {
-        { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)(renderViews + 0x40); }
+        { Game45B80Command *command = commands++; command->w0 = 0xDC080008; command->w1 = (u32)(renderViews + 0x40); }
     }
-    return func_15043384(func_151E8620((s32)viewScissorEmit(arg0, 0xFF, 0, 0, 0, 0)));
+    return func_15043384(func_151E8620((s32)viewScissorEmit(commands, 0xFF, 0, 0, 0, 0)));
 }
 void frameAnimationsUpdate(void);
 extern f32 frameDeltaHistory[10];
