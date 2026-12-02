@@ -193,10 +193,10 @@ void func_1507EFD0(void) {
     } else if (D_800D18C0 & 2) {
         func_1507EB80(candidates, &count, 3);
         D_800D18C0 = 0;
-    } else if (currentActor->playerData->animation.delay != 0 && // FAKE: re-read through playerData instead of state steers the load
+    } else if (currentActor->playerData->animation.delay != 0 && // ORIG: reloads playerData (lw v0,0x31C(a0)) at 0x1507F03C and reads delay as lh 0x66(v0) at 0x1507F058, not via state (sp+0x94)
                currentActor->playerData->playerMode == 0) {
         if (state->timer >= 0x79) {
-            currentActor->playerData->animation.delay = 0; // FAKE: re-read through playerData instead of state steers the load
+            currentActor->playerData->animation.delay = 0; // ORIG: stores delay as sh zero,0x66(v0) through playerData at 0x1507F088, before state is reloaded from sp+0x94 at 0x1507F08C
             state->timer = 0;
             state->idlePhase = 0;
             sequence = 0xC;
@@ -532,7 +532,7 @@ void func_1507F640(void) {
                 func_1507F54C(currentActor);
                 return;
             }
-            if (anim != -1) { // FAKE: always true here (every case above sets anim or returns); removing the test changes the branch layout
+            if (anim != -1) { // ORIG: compares anim with -1 after the switch (li at,-1; beq v0,at) at 0x1507FA7C/0x1507FA80
                 actorStartAnimation(currentActor, anim, 1.0f, 4.0f, 0.0f, 0.0f, 0);
                 return;
             }
@@ -668,13 +668,13 @@ void func_1507FEA0(struct127 *actor) {
         anim->idlePhase = 0;
         anim->idlePickCount = 0;
     }
-    delay = actor->playerData->animation.delay; // FAKE: re-read through playerData instead of anim steers the load
+    delay = actor->playerData->animation.delay; // ORIG: reloads playerData after the anim stores (lw a1,0x31C(a2) at 0x1507FF20/0x1507FF38) and reads lh 0x66(a1) at 0x1507FF3C
     if (delay != 0) {
         if (frameTicks < delay) {
-            actor->playerData->animation.delay = delay - frameTicks; // FAKE: re-read through playerData instead of anim steers the load
+            actor->playerData->animation.delay = delay - frameTicks; // ORIG: stores sh t2,0x66(a1) through the reloaded playerData at 0x1507FF64, not via anim
         } else {
             func_1507FF94(actor);
-            actor->playerData->animation.delay = 0; // FAKE: re-read through playerData instead of anim steers the load
+            actor->playerData->animation.delay = 0; // ORIG: reloads playerData after the call (lw t3,0x31C(a2)) at 0x1507FF74 and stores sh zero,0x66(t3) at 0x1507FF78
         }
     }
     func_1507FC2C(actor);
