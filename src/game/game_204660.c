@@ -384,6 +384,7 @@ typedef struct Game204660TrailState {
     Vec3f previous;
     f32 time;
     f32 phase;
+    f32 scroll;
 } Game204660TrailState;
 
 typedef struct Game204660TrailPoint {
@@ -481,47 +482,50 @@ s32 func_151D7A38(Game204660Trail *trail) {
 f32 wrapFloatRange(f32, f32, f32);
 extern f32 D_800AB2DC, D_800AB2E0, D_800AB2E4, D_800AB2E8;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151D7CD0 CURRENT (1565) */
 s32 func_151D7CD0(Game204660Trail *trail) {
     f32 fraction;
-    f32 length;
+    f32 reciprocal;
+    f32 total;
+    f32 measuredLength;
+    f32 limit;
+    Vec3f delta;
+    f32 distance;
+    f32 alpha;
+    f32 unit;
     f32 fadeStart;
     f32 fadeSpan;
-    Vec3f delta;
-    f32 total;
-    f32 walkDistance;
     f32 fadeDistance;
-    f32 remainder;
-    Game204660TrailPoint *point;
+    f32 fadeScale;
     Vec3f *previous;
     Game204660TrailPoint *points;
     Game204660TrailState *state;
-    Game204660TrailPoint *walkPoint;
-    Game204660TrailPoint *fadePoint;
     s32 index;
     s32 walkIndex;
     s32 fadeIndex;
-    f32 unit;
-    f32 reciprocal;
-    f32 measuredLength;
 
     unit = 1.0f;
     state = trail->state;
     points = trail->points;
     if (trail->count >= 2) {
         total = 0.0f;
-        walkDistance = 80.0f;
+        limit = 80.0f;
         index = trail->end;
         if (*(u16 *)((u8 *)trail + 0x1E) & 2) {
             previous = &trail->position;
         } else {
             index--;
-            if (index < 0) index = trail->capacity - 1;
+            if (index < 0) {
+                index = trail->capacity - 1;
+            }
             previous = &points[index].position;
         }
         do {
+            Game204660TrailPoint *point;
+
             index--;
-            if (index < 0) index = trail->capacity - 1;
+            if (index < 0) {
+                index = trail->capacity - 1;
+            }
             point = &points[index];
             delta.x = point->position.x - previous->x;
             delta.y = point->position.y - previous->y;
@@ -529,19 +533,21 @@ s32 func_151D7CD0(Game204660Trail *trail) {
             measuredLength = vec3Length(&delta);
             total += measuredLength;
             point->value10 = measuredLength;
-            if (total > walkDistance) {
-                length = point->value10;
-                if (length != 0) {
-                    fraction = (total - walkDistance) * (unit / length);
+            if (total > limit) {
+                if (point->value10 != 0) {
+                    reciprocal = unit / point->value10;
+                    fraction = (total - limit) * reciprocal;
                     point->position.x -= delta.x * fraction;
                     point->position.y -= delta.y * fraction;
                     point->position.z -= delta.z * fraction;
-                    point->value10 = length * (unit - fraction);
+                    point->value10 = point->value10 * (unit - fraction);
                 }
-                total = walkDistance;
+                total = limit;
                 while (index != trail->start) {
                     trail->start++;
-                    if (trail->capacity == trail->start) trail->start = 0;
+                    if (trail->start == trail->capacity) {
+                        trail->start = 0;
+                    }
                     trail->count--;
                 }
             }
@@ -549,44 +555,52 @@ s32 func_151D7CD0(Game204660Trail *trail) {
         } while (index != trail->start);
     }
     if (trail->count >= 2) {
-        *(f32 *)((u8 *)state + 0x18) += -41.0f * frameDelta;
-        *(f32 *)((u8 *)state + 0x18) = wrapFloatRange(*(f32 *)((u8 *)state + 0x18), D_800AB2DC, -16384.0f);
-        walkDistance = 0.0f;
+        state->scroll += -41.0f * frameDelta;
+        state->scroll = wrapFloatRange(state->scroll, D_800AB2DC, -16384.0f);
+        distance = 0.0f;
         walkIndex = trail->end;
         do {
+            Game204660TrailPoint *point;
+
             walkIndex--;
-            if (walkIndex < 0) walkIndex = trail->capacity - 1;
-            walkPoint = &points[walkIndex];
-            walkDistance += walkPoint->value10;
-            walkPoint->value18 = wrapFloatRange(*(f32 *)((u8 *)state + 0x18) + walkDistance * D_800AB2E0,
-                                               D_800AB2E4, -16384.0f);
+            if (walkIndex < 0) {
+                walkIndex = trail->capacity - 1;
+            }
+            point = &points[walkIndex];
+            distance += point->value10;
+            point->value18 = wrapFloatRange(state->scroll + distance * D_800AB2E0, D_800AB2E4, -16384.0f);
         } while (walkIndex != trail->start);
     }
     if (trail->count >= 2) {
-        walkDistance = 60.0f;
+        alpha = 60.0f;
         fadeDistance = 0.0f;
         fadeStart = total * D_800AB2E8;
         fadeIndex = trail->end;
         fadeSpan = total - fadeStart;
-        reciprocal = unit / fadeSpan;
+        fadeScale = unit / fadeSpan;
         do {
+            Game204660TrailPoint *point;
+
             fadeIndex--;
-            if (fadeIndex < 0) fadeIndex = trail->capacity - 1;
-            fadePoint = &points[fadeIndex];
-            if (fadeStart < fadeDistance) {
-                remainder = fadeDistance - fadeStart;
-                if (fadeSpan < remainder) remainder = fadeSpan;
-                fadePoint->active = (u32)((fadeSpan - remainder) * reciprocal * walkDistance);
-            } else {
-                fadePoint->active = 60;
+            if (fadeIndex < 0) {
+                fadeIndex = trail->capacity - 1;
             }
-            fadeDistance += fadePoint->value10;
+            point = &points[fadeIndex];
+            if (fadeStart < fadeDistance) {
+                f32 remainder = fadeDistance - fadeStart;
+
+                if (fadeSpan < remainder) {
+                    remainder = fadeSpan;
+                }
+                point->active = (fadeSpan - remainder) * fadeScale * alpha;
+            } else {
+                point->active = 60;
+            }
+            fadeDistance += point->value10;
         } while (fadeIndex != trail->start);
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151D7CD0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_204660/func_151D7CD0.s")
 
 typedef struct Game204660TrailVertex {
     s16 x, y, z;

@@ -56,6 +56,9 @@ s32 func_151D792C(void *);
 #ifndef PROTO_SKIP_func_151D7A38
 s32 func_151D7A38(struct Game204660Trail *);
 #endif
+#ifndef PROTO_SKIP_func_151D7CD0
+s32 func_151D7CD0(struct Game204660Trail *);
+#endif
 #ifndef PROTO_SKIP_func_151D80C4
 Gfx *func_151D80C4(struct Game204660Trail *, Gfx *, s16);
 #endif
