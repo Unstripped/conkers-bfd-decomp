@@ -175,3 +175,4 @@
 {"type": "unit", "t": "2026-12-02T04:32:35Z", "unit": "2026-12-01: continue unit close carry", "commit": "a8cee369c0055880a67f35f410ddfa07e880a672"}
 {"type": "unit", "t": "2026-12-02T06:09:22Z", "unit": "2026-12-01 continue unit", "commit": "d93a1c8ffa75fd4278fadf1ea06ae3a55cffc210"}
 {"type": "unit", "t": "2026-12-02T08:52:04Z", "unit": "2026-12-01: continue unit close re-review", "commit": "4124541f06766a9b0f15a4471092c070baa105f0"}
+{"type": "unit", "t": "2026-12-02T14:00:36Z", "unit": "2026-12-02: cleanup Polishgame16DC80", "commit": "a8110bddc7300b3177680a2287bb9ffc4da5d004"}
