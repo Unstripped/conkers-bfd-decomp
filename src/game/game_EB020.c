@@ -65,92 +65,78 @@ extern s32 contactSlotMask;
 extern u8 actors[];
 extern u16 D_800D18A0;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150BDB70 CURRENT (1520) */
 void func_150BDB70(GameEB020Actor *arg0) {
-    s32 sp58;
-    s32 sp50;
-    f32 var_fv0;
-    s32 temp_ft3;
-    s32 temp_v1_3;
-    s32 var_a1;
-    s32 var_t0;
-    s32 var_v0;
-    GameEB020Actor *actor;
-    GameEB020State *state;
+    s32 waitState;
+    s32 attackState;
+    s32 attackAnim;
+    s32 attackMode;
+    f32 yaw;
+    s32 freeSlots;
+    s32 i;
+    GameEB020Actor *owner;
+    s16 angle;
 
-    var_a1 = 1;
+    waitState = 1;
     if (arg0->unk4 == 0x23) {
-        var_a1 = 0xA;
-        sp58 = 0xB;
-        var_t0 = 0xC;
-        sp50 = 1;
+        waitState = 0xA;
+        attackState = 0xB;
+        attackAnim = 0xC;
+        attackMode = 1;
     } else {
-        sp58 = 2;
-        var_t0 = 3;
-        sp50 = 3;
+        attackState = 2;
+        attackAnim = 3;
+        attackMode = 3;
     }
+    if (actors) {}  // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
     arg0->unk2E8 = 0;
     arg0->unk2FC = 0;
-    arg0->unk2E4 = arg0->unk2E4 - (arg0->unk2E4 >> 3);
+    arg0->unk2E4 -= arg0->unk2E4 >> 3;
     if (multiplayerActive != 0) {
         arg0->unk66 &= 0xFFDF;
     }
     if (arg0->unk13C != 0) {
-        /* Raw owner IDs use a 100-entry bias (100 * 0x32C = 0x13D30). */
-        actor = (GameEB020Actor *) ((u32) actors + arg0->unk13C * 0x32C - 0x13D30);
-        if (actor->unk318 != 0) {
-            arg0->unk2FC = (s8) (1U << (actor->unk318->unk23D & 31));
+        owner = &((GameEB020Actor *)actors)[arg0->unk13C - 100];
+        if (owner->unk318 != NULL) {
+            arg0->unk2FC = 1 << owner->unk318->unk23D;
         }
-        state = actor->unk31C;
-        if ((state != 0) && (state->unk197 != 0)) {
-            temp_ft3 = (s32) (state->unk16C * D_8009FFF0);
-            arg0->unk7A = temp_ft3;
-            arg0->unk76 = temp_ft3;
-            var_fv0 = actor->unk31C->unk170;
-            if (var_fv0 > 180.0f) {
-                var_fv0 -= 360.0f;
+        if (owner->unk31C != NULL && owner->unk31C->unk197 != 0) {
+            angle = owner->unk31C->unk16C * D_8009FFF0;
+            arg0->unk7A = angle;
+            arg0->unk76 = angle;
+            yaw = owner->unk31C->unk170;
+            if (yaw > 180.0f) {
+                yaw -= 360.0f;
             }
+            yaw *= 10.0f;
+            arg0->unk2E4 = yaw;
             arg0->unk2E8 = 1;
             arg0->unk66 |= 0x20;
-            arg0->unk2E4 = (s32) (var_fv0 * 10.0f);
+            if (angle) {}  // FAKE: dead read extends angle's live range past owner's last use (colours it after owner/unk31C)
         }
     }
-    func_15052590(arg0);
-    if (sp58 == arg0->unk232) {
-        func_15052F9C((u8 *) arg0, 100.0f, sp50, 4, 0, var_t0, 0, 0, 0, 0);
+    func_15052590((struct Game7FA40Owner *)arg0);
+    if (attackState == arg0->unk232) {
+        func_15052F9C((u8 *)arg0, 100.0f, attackMode, 4, 0, attackAnim, 0, 0, 0, 0);
         return;
     }
-    if ((var_a1 == arg0->unk232) && (~D_800D18A0 & contactSlotMask) && (findOwnedActor(arg0, 0) == 0)) {
-        var_v0 = 0;
-        temp_v1_3 = ~D_800D18A0 & contactSlotMask;
-loop_19:
-        if (!((1 << var_v0) & temp_v1_3) && (var_v0 < 0x19)) {
-loop_21:
-            var_v0 += 1;
-            if (!((1 << var_v0) & temp_v1_3)) {
-                if (var_v0 < 0x19) {
-                    goto loop_21;
-                }
+    if (waitState == arg0->unk232 && (~D_800D18A0 & contactSlotMask) && findOwnedActor(arg0, 0) == NULL) {
+        freeSlots = ~D_800D18A0 & contactSlotMask;
+        for (i = 0; i < 25; i++) {
+            while (!((1 << i) & freeSlots) && i < 25) {
+                i++;
             }
-        }
-        if (var_v0 < 0x19) {
-            actor = (GameEB020Actor *) (actors + var_v0 * 0x32C);
-            if ((actor->unk127 != 0xFF) && (actor->unk65 == 0)) {
-                state = actor->unk31C;
-                if ((state->unk19B == 0) && (state->unk197 == 0) && (actor->unk13C == 0)) {
-                    arg0->unk124 = var_v0;
-                    func_1505327C((u8 *) arg0, 44.0f, 3.2f, sp58, sp50);
-                    actor->unk31C->unk24 = 0x258;
-                    actor->unk31C->unk19E = 0;
-                    return;
-                }
+            if (i >= 25) {
+                break;
             }
-            var_v0 += 1;
-            if (var_v0 < 0x19) {
-                goto loop_19;
+            if (((GameEB020Actor *)actors)[i].unk127 != 0xFF && ((GameEB020Actor *)actors)[i].unk65 == 0 &&
+                ((GameEB020Actor *)actors)[i].unk31C->unk19B == 0 && ((GameEB020Actor *)actors)[i].unk31C->unk197 == 0 &&
+                ((GameEB020Actor *)actors)[i].unk13C == 0) {
+                arg0->unk124 = i;
+                func_1505327C((u8 *)arg0, 44.0f, 3.2f, attackState, attackMode);
+                ((GameEB020Actor *)actors)[i].unk31C->unk24 = 0x258;
+                ((GameEB020Actor *)actors)[i].unk31C->unk19E = 0;
+                return;
             }
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150BDB70 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_EB020/func_150BDB70.s")
