@@ -1,0 +1,12 @@
+# func_1504BE2C (game, src/game/game_77BE0.c)
+## Sites
+game:1504BE2C:dead-if:24c2af dead-if: `if (arg1) {}` before `func_150AD78C(phase)`: a use of arg1 in the call block, so uopt colours arg1 (cand 34) unsplit in a1; ugen then saves/restores a1 at 0x2C(sp) around func_1507EB2C (0x1768/0x1778) and reads `lhu t6,0(a1)` at 0x17ec without a home reload.
+game:1504BE2C:dead-if:24c2af#2 dead-if: `if (arg1) {}` after `func_150AD78C(phase)`: keeps arg1 live past the jal, so ugen stores a1 to its home 0x2C(sp) in the jal delay slot (0x17fc); the target never reloads it (Q2105).
+## Attempts
+2026-12-01 D7M (opus-5-5): matched with both guards; guard after only = full 58 (range splits at both calls, nothing coloured); 2-arg file-local prototype `func_150AD78C(f32, u16 *)` = no 0x17fc store (dead-out in the call block).
+2026-12-02 Cleanfunc_1504BE2C (opus-5-5): sweep remove/cond/classify/recipe nohit (class 2). By hand (variants try): both removed 58; first only 6 (0x17fc store missing); second only 58; both on `1` 58; both on arg0 58; arg0 first + arg1 second 58; arg1 first + arg0/arg3 second 6; `arg1 = arg1;` at both positions 58; dead store `type = *arg1;` in place of the second guard 6, of the first 58 (uopt drops the dead store and its load before colouring). variants scan --max 0 of the guard-free body: best 58.
+2026-12-02 Cleanfunc_1504BE2C: review: 17 of the 25 raw views have existing fields with the same width (struct126 unk16 x5, unk8, unkE x2; struct127 animationIndex.uh x3, unkAA x3, unk54, unk282, unk276): that body scores 0 (variants try, .scratch/Cleanfunc_1504BE2C/v/be_views.c) but was left for the types stream (views phase, not this hack pass); the other 8 (+0xB x2 incl. state[0xB], +0x3C x2, +0x10, +0x14 x2 as s16/u16 over u8 unk14, currentControllerPad + 3) need the held struct126 split or a typed currentControllerPad.
+## Untried ideas
+none with a natural use: every arg1 use that emits no code is an empty test; any real use after the call reloads a1 (target has none).
+## Evidence
+Frame 0x28; a2/a3 homed at entry (0x1704/0x1708), a0/a1 stored only around calls: a1 at 0x1768 (reload 0x1778) around func_1507EB2C and at 0x17fc (delay slot of jal func_150AD78C, no reload). func_150AD78C is the f32 sine (one f32 parameter in every caller); its result is discarded here. The nested `unk16 != 0` / `unk16 == 0` tests are both executed (0x1754 beqzl, 0x175c bnezl).
