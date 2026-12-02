@@ -24,28 +24,30 @@ extern f32 D_800A318C;
 extern f32 D_800A3190;
 extern f32 D_800A3194;
 
-void func_1511AF30(void *arg0) {
-    f32 scale = (f32) *(s32 *)((u8 *)arg0 + 0x3C);
-    u32 roll;
+void func_1511AF30(void *state) {
+    f32 scale = *(s32 *)((u8 *)state + 0x3C);
+    f32 target;
+    s32 roll;
     f32 diff;
 
-    if (75.0f * scale * D_800A3188 != *(f32 *)((u8 *)arg0 + 0x7C)) {
-        diff = 75.0f * scale * D_800A3188 - *(f32 *)((u8 *)arg0 + 0x7C);
+    target = 75.0f * scale * D_800A3188;
+    if (target != *(f32 *)((u8 *)state + 0x7C)) {
+        diff = target - *(f32 *)((u8 *)state + 0x7C);
         if (fabsf(diff) < 1.0f) {
-            *(f32 *)((u8 *)arg0 + 0x7C) = 75.0f * scale * D_800A3188;
+            *(f32 *)((u8 *)state + 0x7C) = target;
         } else {
-            *(f32 *)((u8 *)arg0 + 0x7C) += (diff < 0.0f) ? -1 : 1;
+            *(f32 *)((u8 *)state + 0x7C) += (diff < 0.0f) ? -1 : 1;
         }
-        *(f32 *)((u8 *)arg0 + 0x80) = 0.0f;
+        *(f32 *)((u8 *)state + 0x80) = 0.0f;
     } else {
         roll = randomU32() % 1000U;
-        if ((s32)roll < 0x1F4) {
-            *(f32 *)((u8 *)arg0 + 0x84) = (s32)roll * 5.0f * scale * D_800A318C * D_800A3190;
+        if (roll < 500) {
+            *(f32 *)((u8 *)state + 0x84) = roll * 5.0f * scale * D_800A318C * D_800A3190;
         }
-        diff = *(f32 *)((u8 *)arg0 + 0x84) - *(f32 *)((u8 *)arg0 + 0x80);
-        *(f32 *)((u8 *)arg0 + 0x80) += diff * D_800A3194;
+        diff = *(f32 *)((u8 *)state + 0x84) - *(f32 *)((u8 *)state + 0x80);
+        *(f32 *)((u8 *)state + 0x80) += diff * D_800A3194;
     }
-    *(f32 *)((u8 *)arg0 + 0) = *(f32 *)((u8 *)arg0 + 0x80) + *(f32 *)((u8 *)arg0 + 0x7C);
+    *(f32 *)state = *(f32 *)((u8 *)state + 0x80) + *(f32 *)((u8 *)state + 0x7C);
 }
 typedef struct Game1483E0Mover {
     u8 pad0[0x10];
@@ -537,23 +539,23 @@ extern f32 D_800A31EC;
 extern f32 D_800A31F0;
 extern f32 frameDelta;
 
-void func_1511C548(void *arg0) {
+void func_1511C548(void *wave) {
     {
-        f32 cosY;
-        f32 sinX;
+        f32 sineZ;
+        f32 sineX;
 
-        sinX = func_15047D60(*(f32 *)((u8 *)arg0 + 0x80));
-        cosY = func_15047D60(*(f32 *)((u8 *)arg0 + 0x84)) * 16.0f;
-        *(f32 *)((u8 *)arg0 + 0) = sinX * 16.0f;
-        *(f32 *)((u8 *)arg0 + 8) = cosY;
-        *(f32 *)((u8 *)arg0 + 0x80) = *(f32 *)((u8 *)arg0 + 0x80) + D_800A31EC * frameDelta;
-        *(f32 *)((u8 *)arg0 + 0x84) = *(f32 *)((u8 *)arg0 + 0x84) + D_800A31F0 * frameDelta;
-        *(f32 *)((u8 *)arg0 + 0x80) = wrapAngle(*(f32 *)((u8 *)arg0 + 0x80));
-        *(f32 *)((u8 *)arg0 + 0x84) = wrapAngle(*(f32 *)((u8 *)arg0 + 0x84));
+        sineX = func_15047D60(*(f32 *)((u8 *)wave + 0x80));
+        sineZ = func_15047D60(*(f32 *)((u8 *)wave + 0x84));
+        *(f32 *)wave = sineX * 16.0f;
+        *(f32 *)((u8 *)wave + 8) = sineZ * 16.0f;
+        *(f32 *)((u8 *)wave + 0x80) += D_800A31EC * frameDelta;
+        *(f32 *)((u8 *)wave + 0x84) += D_800A31F0 * frameDelta;
+        *(f32 *)((u8 *)wave + 0x80) = wrapAngle(*(f32 *)((u8 *)wave + 0x80));
+        *(f32 *)((u8 *)wave + 0x84) = wrapAngle(*(f32 *)((u8 *)wave + 0x84));
     }
-    if ((*(f32 *)((u8 *)arg0 + 8) == 0.0f) && (*(f32 *)((u8 *)arg0 + 0x84) == 0.0f)) {
-        *(f32 *)((u8 *)arg0 + 0) = 7.5f;
-        *(f32 *)((u8 *)arg0 + 8) = 8.0f;
+    if ((*(f32 *)((u8 *)wave + 8) == 0.0f) && (*(f32 *)((u8 *)wave + 0x84) == 0.0f)) {
+        *(f32 *)wave = 7.5f;
+        *(f32 *)((u8 *)wave + 8) = 8.0f;
     }
 }
 typedef struct Game1483E0SoundSet {
