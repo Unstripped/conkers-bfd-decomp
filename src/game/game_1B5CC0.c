@@ -23,57 +23,57 @@ void func_10023A10(void *, void *, s32);
 extern void *D_800DF7CC;
 extern u8 drawBufferIndex;
 
-void func_15188810(void *arg0, s32 arg1, s32 arg2) {
-    u8 *var_s0;
+void func_15188810(void *owner, s32 timer, s32 arg2) {
+    u8 *node;
     s32 count;
     s32 size;
     void *buffer;
-    s32 sp24;
+    s32 pad;
 
-    for (var_s0 = D_800DF7C8; var_s0 != 0; var_s0 = *(u8 **)(var_s0 + 0xC)) {
-        if (arg0 == *(void **)(var_s0 + 0x10)) {
-            if (*(s16 *)(var_s0 + 6) < arg1) {
-                *(s16 *)(var_s0 + 6) = arg1;
+    for (node = D_800DF7C8; node != 0; node = *(u8 **)(node + 0xC)) {
+        if (owner == *(void **)(node + 0x10)) {
+            if (*(s16 *)(node + 6) < timer) {
+                *(s16 *)(node + 6) = timer;
             }
-            *(s8 *)(var_s0 + 4) = arg2;
+            *(s8 *)(node + 4) = arg2;
             return;
         }
     }
 
-    var_s0 = func_10003C40(0x18, 1, 0, 0);
-    if (var_s0 != 0) {
-        count = func_1502DB20(*(u8 *)((u8 *)arg0 + 4));
+    node = func_10003C40(0x18, 1, 0, 0);
+    if (node != 0) {
+        count = func_1502DB20(*(u8 *)((u8 *)owner + 4));
         if (count == 0) {
-            func_10004074((s32)var_s0);
+            func_10004074((s32)node);
             return;
         }
         size = (count * 3) << 7;
         buffer = func_10003C40(size, 1, 1, 1);
         if (buffer == 0) {
-            func_10004074((s32)var_s0);
+            func_10004074((s32)node);
             return;
         }
-        var_s0[0] = 0;
-        var_s0[1] = 3;
-        var_s0[2] = 0;
-        var_s0[3] = 0x14;
-        *(s8 *)(var_s0 + 4) = arg2;
-        *(s16 *)(var_s0 + 6) = arg1;
-        *(void **)(var_s0 + 8) = buffer;
-        *(void **)(var_s0 + 0x10) = arg0;
-        *(s32 *)(var_s0 + 0x14) = 0;
+        node[0] = 0;
+        node[1] = 3;
+        node[2] = 0;
+        node[3] = 0x14;
+        *(s8 *)(node + 4) = arg2;
+        *(s16 *)(node + 6) = timer;
+        *(void **)(node + 8) = buffer;
+        *(void **)(node + 0x10) = owner;
+        *(s32 *)(node + 0x14) = 0;
         func_100226F0(buffer, size);
-        func_15188A58(var_s0, &D_800DF7C8);
+        func_15188A58(node, &D_800DF7C8);
     }
 }
-void func_1518894C(s32 arg0, s32 arg1, s32 arg2) {
+void func_1518894C(s32 owner, s32 timer, s32 arg2) {
     u8 *node;
     void *buffer;
 
     for (node = D_800DF7CC; node != 0; node = *(u8 **)(node + 0xC)) {
-        if (arg0 == *(s32 *)(node + 0x10)) {
-            if (*(s16 *)(node + 6) < arg1) {
-                *(s16 *)(node + 6) = arg1;
+        if (owner == *(s32 *)(node + 0x10)) {
+            if (*(s16 *)(node + 6) < timer) {
+                *(s16 *)(node + 6) = timer;
             }
             *(s8 *)(node + 4) = arg2;
             return;
@@ -91,47 +91,47 @@ void func_1518894C(s32 arg0, s32 arg1, s32 arg2) {
         *(s8 *)(node + 2) = 0;
         *(s8 *)(node + 3) = 0x14;
         *(s8 *)(node + 4) = arg2;
-        *(s16 *)(node + 6) = arg1;
+        *(s16 *)(node + 6) = timer;
         *(void **)(node + 8) = buffer;
-        *(s32 *)(node + 0x10) = arg0;
+        *(s32 *)(node + 0x10) = owner;
         func_100226F0(buffer, 0x180);
         func_15188A58(node, &D_800DF7CC);
     }
 }
-void func_15188A58(void *arg0, void **arg1) {
-    void *temp_v0;
-    void *var_v1;
-    void *var_a1;
+void func_15188A58(void *node, void **head) {
+    void *first;
+    void *last;
+    void *next;
 
-    *(s32 *)((u8 *)arg0 + 0xC) = 0;
-    temp_v0 = *arg1;
-    if (temp_v0 != 0) {
-        var_v1 = temp_v0;
-        var_a1 = *(void **)((u8 *)temp_v0 + 0xC);
-        if (var_a1 != 0) {
+    *(s32 *)((u8 *)node + 0xC) = 0;
+    first = *head;
+    if (first != 0) {
+        last = first;
+        next = *(void **)((u8 *)first + 0xC);
+        if (next != 0) {
             do {
-                var_v1 = var_a1;
-                var_a1 = *(void **)((u8 *)var_a1 + 0xC);
-            } while (var_a1 != 0);
+                last = next;
+                next = *(void **)((u8 *)next + 0xC);
+            } while (next != 0);
         }
-        *(void **)((u8 *)var_v1 + 0xC) = arg0;
+        *(void **)((u8 *)last + 0xC) = node;
         return;
     }
-    *arg1 = arg0;
+    *head = node;
 }
 extern void *D_800DF7C8;
 
-void func_15188A9C(s32 arg0) {
-    void *var_v0;
+void func_15188A9C(s32 owner) {
+    void *node;
 
-    var_v0 = D_800DF7C8;
-    if (var_v0 != 0) {
+    node = D_800DF7C8;
+    if (node != 0) {
         do {
-            if (arg0 == *(s32 *)((u8 *)var_v0 + 0x10)) {
-                *(s16 *)((u8 *)var_v0 + 6) = 0;
+            if (owner == *(s32 *)((u8 *)node + 0x10)) {
+                *(s16 *)((u8 *)node + 6) = 0;
             }
-            var_v0 = *(void **)((u8 *)var_v0 + 0xC);
-        } while (var_v0 != 0);
+            node = *(void **)((u8 *)node + 0xC);
+        } while (node != 0);
     }
 }
 typedef struct Game1B5CC0Node {
@@ -144,33 +144,33 @@ typedef struct Game1B5CC0Node {
 void func_10004074(s32);
 void func_100043B4();
 
-void func_15188AD0(s32 arg0) {
-    Game1B5CC0Node *temp_s0;
-    Game1B5CC0Node *var_s1;
-    Game1B5CC0Node *var_s2;
-    s32 var_s3;
-    Game1B5CC0Node *var_s4;
+void func_15188AD0(s32 key) {
+    Game1B5CC0Node *next;
+    Game1B5CC0Node *node;
+    Game1B5CC0Node *previous;
+    s32 target;
+    Game1B5CC0Node *head;
 
-    var_s3 = arg0;
-    var_s4 = (Game1B5CC0Node *)D_800DF7C8;
-    var_s2 = 0;
-    var_s1 = var_s4;
-    if (var_s1 != 0) {
+    target = key;
+    head = (Game1B5CC0Node *)D_800DF7C8;
+    previous = 0;
+    node = head;
+    if (node != 0) {
         do {
-            temp_s0 = var_s1->next;
-            if (var_s3 == var_s1->key) {
-                if (var_s2 == 0) {
-                    D_800DF7C8 = temp_s0;
+            next = node->next;
+            if (target == node->key) {
+                if (previous == 0) {
+                    D_800DF7C8 = next;
                 } else {
-                    var_s2->next = temp_s0;
+                    previous->next = next;
                 }
-                func_100043B4(var_s1->resource, 2);
-                func_10004074((s32)var_s1);
+                func_100043B4(node->resource, 2);
+                func_10004074((s32)node);
             } else {
-                var_s2 = var_s1;
+                previous = node;
             }
-            var_s1 = temp_s0;
-        } while (temp_s0 != 0);
+            node = next;
+        } while (next != 0);
     }
 }
 typedef struct Game1B5CC0Item {
@@ -187,14 +187,14 @@ extern void (*D_8008D580[])(Game1B5CC0Item *);
 extern void (*D_8008D588[])(Game1B5CC0Item *);
 extern s32 frameTicks;
 
-void func_15188B74(s32 arg0) {
+void func_15188B74(s32 list) {
     Game1B5CC0Item **head;
     Game1B5CC0Item *node;
     Game1B5CC0Item *next;
     Game1B5CC0Item *previous;
     s32 fade;
 
-    head = (Game1B5CC0Item **)&D_800DF7C8 + arg0;
+    head = (Game1B5CC0Item **)&D_800DF7C8 + list;
     node = *head;
     previous = 0;
     if (node != 0) {
@@ -247,26 +247,26 @@ typedef struct Game1B5CC0Command {
     u32 w1;
 } Game1B5CC0Command;
 
-Game1B5CC0Command *func_15188D00(Game1B5CC0Command *arg0, s32 arg1, s16 arg2) {
+Game1B5CC0Command *func_15188D00(Game1B5CC0Command *commands, s32 list, s16 view) {
     u8 *node;
 
-    node = ((u8 **)&D_800DF7C8)[arg1];
+    node = ((u8 **)&D_800DF7C8)[list];
     if (node == 0) {
-        return arg0;
+        return commands;
     }
-    { Game1B5CC0Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)identityMtx; }
-    { Game1B5CC0Command *command = arg0++; command->w0 = 0xD9FFFFFF; command->w1 = 0x200004; }
-    { Game1B5CC0Command *command = arg0++; command->w0 = 0xD9EEFFFF; command->w1 = 0; }
-    { Game1B5CC0Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-    { Game1B5CC0Command *command = arg0++; command->w0 = 0xE2001E01; command->w1 = 0; }
-    { Game1B5CC0Command *command = arg0++; command->w0 = 0xEC000000; command->w1 = 0xFF; }
+    { Game1B5CC0Command *command = commands++; command->w0 = 0xDA380003; command->w1 = (u32)identityMtx; }
+    { Game1B5CC0Command *command = commands++; command->w0 = 0xD9FFFFFF; command->w1 = 0x200004; }
+    { Game1B5CC0Command *command = commands++; command->w0 = 0xD9EEFFFF; command->w1 = 0; }
+    { Game1B5CC0Command *command = commands++; command->w0 = 0xE7000000; command->w1 = 0; }
+    { Game1B5CC0Command *command = commands++; command->w0 = 0xE2001E01; command->w1 = 0; }
+    { Game1B5CC0Command *command = commands++; command->w0 = 0xEC000000; command->w1 = 0xFF; }
     while (node != 0) {
-        arg0 = D_8008D590[*node](arg0, node, arg2);
+        commands = D_8008D590[*node](commands, node, view);
         node = *(u8 **)(node + 0xC);
     }
-    return arg0;
+    return commands;
 }
-void func_15188E48(u8 *arg0) {
+void func_15188E48(u8 *node) {
     s32 n;
     s32 cur;
     s32 other;
@@ -277,28 +277,28 @@ void func_15188E48(u8 *arg0) {
     u8 *src;
     u8 *dst;
 
-    count = arg0[1];
-    n = func_1502DB20((*(u8 **)(arg0 + 0x10))[4]);
+    count = node[1];
+    n = func_1502DB20((*(u8 **)(node + 0x10))[4]);
     cur = drawBufferIndex * (n * count);
     other = (drawBufferIndex ^ 1) * (n * count);
     for (i = 0; i < count; i++) {
         size = n << 6;
         j = i + 1;
         if (count == j) {
-            src = *(u8 **)(*(u8 **)(arg0 + 0x10) + 0x1D4);
+            src = *(u8 **)(*(u8 **)(node + 0x10) + 0x1D4);
             if (src == NULL) {
-                arg0[2] = 0;
+                node[2] = 0;
                 return;
             }
             dst = src;
         } else {
-            dst = *(u8 **)(arg0 + 8) + ((j * n + other) << 6);
+            dst = *(u8 **)(node + 8) + ((j * n + other) << 6);
         }
-        src = *(u8 **)(arg0 + 8) + ((i * n + cur) << 6);
+        src = *(u8 **)(node + 8) + ((i * n + cur) << 6);
         func_10023A10(dst, src, size);
     }
-    if (arg0[1] != arg0[2]) {
-        arg0[2]++;
+    if (node[1] != node[2]) {
+        node[2]++;
     }
 }
 extern u8 **viewDrawLists;
@@ -316,7 +316,7 @@ typedef struct D5B2FrameCopy {
     s32 owner;   /* 0x10: placed object */
 } D5B2FrameCopy;
 
-void func_15188F84(u8 *arg0) {
+void func_15188F84(u8 *node) {
     s32 count;
     s32 cur;
     s32 other;
@@ -327,7 +327,7 @@ void func_15188F84(u8 *arg0) {
     D5B2FrameCopy *copy;
     s32 view;
 
-    copy = (D5B2FrameCopy *)arg0;
+    copy = (D5B2FrameCopy *)node;
     view = 0;
     count = copy->count;
     cur = drawBufferIndex * count;
@@ -358,11 +358,11 @@ void func_15188F84(u8 *arg0) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1B5CC0/func_15189118.s")
 void func_100043B4(s32 arg0, s32 arg1, void *arg2);
 
-void func_151895A4(u8 *arg0) {
-    func_100043B4(*(s32 *)(arg0 + 8), 2, arg0);
+void func_151895A4(u8 *node) {
+    func_100043B4(*(s32 *)(node + 8), 2, node);
 }
-void func_151895CC(u8 *arg0) {
-    func_100043B4(*(s32 *)(arg0 + 8), 2, arg0);
+void func_151895CC(u8 *node) {
+    func_100043B4(*(s32 *)(node + 8), 2, node);
 }
 s32 func_1502C974(s32, s32, s32, s32, s32);
 s32 func_1503DA9C(void *, s32, s32, s32);
@@ -375,12 +375,12 @@ extern s8 D_800DF7C4;
 s32 func_151137D4(s32, void *, s32, s32, s32, s32);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1B5CC0/func_151897A4.s")
-void func_151898C0(s32 arg0, s32 arg1) {
+void func_151898C0(s32 owner, s32 value) {
     void *node;
 
     for (node = D_800DF7C8; node != 0; node = *(void **)((u8 *)node + 0xC)) {
-        if (arg0 == *(s32 *)((u8 *)node + 0x10)) {
-            *(s32 *)((u8 *)node + 0x14) = arg1;
+        if (owner == *(s32 *)((u8 *)node + 0x10)) {
+            *(s32 *)((u8 *)node + 0x14) = value;
             return;
         }
     }
