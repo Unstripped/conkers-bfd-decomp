@@ -5,16 +5,16 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_remaining_upstream_c_groups.md
  */
 
-s32 func_1509DD10(s32 arg0) {
+s32 func_1509DD10(s32 unused) {
     return 1;
 }
-s32 func_1509DD20(s32 arg0) {
+s32 func_1509DD20(s32 unused) {
     return 1;
 }
-s32 func_1509DD30(s32 arg0) {
+s32 func_1509DD30(s32 unused) {
     return 1;
 }
-s32 func_1509DD40(s32 arg0) {
+s32 func_1509DD40(s32 unused) {
     return 1;
 }
 
@@ -33,10 +33,10 @@ typedef struct GameCB1C0Record {
 void func_15177F90(u8, s32, u8, s32, s32, s32, s32, s32, s32, s32,
                    s32);
 
-s32 func_1509DD50(s32 arg0, GameCB1C0Record *arg1) {
-    func_15177F90(arg1->field_7, 0, arg1->field_B, arg1->field_C,
-                  arg1->field_10, arg1->field_14, arg1->field_18, 0x7FFF,
-                  0xFF, arg1->field_1C, 0);
+s32 func_1509DD50(s32 unused, GameCB1C0Record *record) {
+    func_15177F90(record->field_7, 0, record->field_B, record->field_C,
+                  record->field_10, record->field_14, record->field_18, 0x7FFF,
+                  0xFF, record->field_1C, 0);
     return 1;
 }
 void func_15178E14(u8 arg0);
@@ -54,25 +54,25 @@ extern u8 actors;
 typedef struct GameCB1C0WordPair { s16 unk0; s16 unk2; } GameCB1C0WordPair;
 typedef struct struct215 { u8 pad0[8]; s32 unk8; union { GameCB1C0WordPair s; struct { s32 unk0; } i; } unkC; s32 unk10; s32 unk14; } struct215;
 
-s32 func_1509DDFC(s32 arg0, s32 arg1, struct215 *arg2) {
-    switch (arg1) {
+s32 func_1509DDFC(s32 id, s32 mode, struct215 *record) {
+    switch (mode) {
     case 0: {
         s32 mask = ~0x2000;
-        func_15178BE4(arg0 & 0xFF, &((struct127 *)((u8 *)&actors + func_15084000(arg2->unk8 & mask) * 0x32C))->x_position, arg2->unkC.s.unk2);
+        func_15178BE4(id & 0xFF, &((struct127 *)((u8 *)&actors + func_15084000(record->unk8 & mask) * 0x32C))->x_position, record->unkC.s.unk2);
         return 1;
     }
     case 1:
-        func_15178C34(arg0 & 0xFF, arg2->unk8, arg2->unkC.i.unk0, arg2->unk10, arg2->unk14);
+        func_15178C34(id & 0xFF, record->unk8, record->unkC.i.unk0, record->unk10, record->unk14);
         return 1;
     }
     return 0;
 }
 s32 func_15178C9C(u8, s32);                         /* extern */
 
-s32 func_1509DEC4(s32 arg0, s32 arg1, struct215 *arg2) {
-    if (arg1 == 0) {
+s32 func_1509DEC4(s32 id, s32 mode, struct215 *record) {
+    if (mode == 0) {
         s32 mask = ~0x2000;
-        return func_15178C9C(arg0 & 0xFF, func_15084000(arg2->unk8 & mask));
+        return func_15178C9C(id & 0xFF, func_15084000(record->unk8 & mask));
     }
     return 0;
 }
