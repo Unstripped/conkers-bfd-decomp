@@ -2,12 +2,11 @@
 #ifndef PROTO_GAME_GAME_13F9D0_H
 #define PROTO_GAME_GAME_13F9D0_H
 #include "types.h"
+#include "PR/gbi.h"
 struct D2B3Head;
-struct Game13F9D0Command;
-struct Game13F9D0Entry;
-struct Game13F9D0Model;
-struct Game13F9D0MovingActor;
 struct Game13F9D0SoundEntry;
+struct Game13F9D0SoundVoice;
+struct PlacedObject;
 #ifndef PROTO_SKIP_func_15112520
 void func_15112520(struct D2B3Head *);
 #endif
@@ -18,10 +17,10 @@ void func_15113180(void);
 void func_15113218(void);
 #endif
 #ifndef PROTO_SKIP_func_151135C4
-struct Game13F9D0Command *func_151135C4(struct Game13F9D0Command *, s32, s16);
+Gfx *func_151135C4(Gfx *, s32, s16);
 #endif
 #ifndef PROTO_SKIP_func_151137D4
-s32 func_151137D4(s32, struct Game13F9D0Model *, s32, s32, s32, s32);
+Gfx *func_151137D4(Gfx *, struct PlacedObject *, Mtx *, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15113C88
 void func_15113C88(void);
@@ -30,10 +29,10 @@ void func_15113C88(void);
 void func_15113E54(s32);
 #endif
 #ifndef PROTO_SKIP_func_15114050
-s32 func_15114050(struct Game13F9D0Entry *, s32);
+s32 func_15114050(struct PlacedObject *, s32);
 #endif
 #ifndef PROTO_SKIP_func_151140C4
-s32 func_151140C4(u8 *);
+s32 func_151140C4(struct PlacedObject *);
 #endif
 #ifndef PROTO_SKIP_func_15114188
 void func_15114188(void);
@@ -42,7 +41,13 @@ void func_15114188(void);
 void func_15114348(s32, f32 *, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_1511473C
-void func_1511473C(struct Game13F9D0MovingActor *, s32);
+void func_1511473C(struct127 *, s32);
+#endif
+#ifndef PROTO_SKIP_func_151148A8
+void func_151148A8(f32[4][4], struct PlacedObject *);
+#endif
+#ifndef PROTO_SKIP_func_1511490C
+void func_1511490C(f32[4][4], struct PlacedObject *);
 #endif
 #ifndef PROTO_SKIP_placedObjectFindById
 void *placedObjectFindById(u8);
@@ -51,7 +56,7 @@ void *placedObjectFindById(u8);
 void func_15114B94(u32);
 #endif
 #ifndef PROTO_SKIP_func_15114CC4
-s32 func_15114CC4(void *, s32, s32 *, s32);
+s32 func_15114CC4(struct Game13F9D0SoundVoice *, s32, s32 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15114D24
 void func_15114D24(struct Game13F9D0SoundEntry *, s32, s32, s16, s32, s32);

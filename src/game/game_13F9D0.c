@@ -1,4 +1,5 @@
 #include "types.h"
+#include <PR/gbi.h>
 #include "game_functions.h"
 
 /*
@@ -6,10 +7,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_complete_code_selected_segments.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15112520
  * - func_15112A80
- * - func_15113218
- * - func_15114188
  * - func_15114A1C
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
@@ -41,6 +39,59 @@ typedef struct D2B3Head {
     D2B3Limits *limits;
 } D2B3Head;
 
+/* One entry of the placed-object pool (stride 0xA0). */
+typedef struct PlacedObject {
+    /* 0x00 */ f32 rotationXDegrees;
+    /* 0x04 */ f32 rotationYDegrees;
+    /* 0x08 */ f32 rotationZDegrees;
+    /* 0x0C */ u8 pad0C[4];
+    /* 0x10 */ s16 position[3];
+    /* 0x16 */ u8 pad16[2];
+    /* 0x18 */ f32 verticalOffset;
+    /* 0x1C */ s32 displayList;
+    /* 0x20 */ s32 matrices[2];
+    /* 0x28 */ u8 pad28[4];
+    /* 0x2C */ f32 scaleX;
+    /* 0x30 */ f32 scaleY;
+    /* 0x34 */ f32 scaleZ;
+    /* 0x38 */ void (*update)(struct PlacedObject *);
+    /* 0x3C */ u8 pad3C[0x10];
+    /* 0x4C */ u8 enabled;
+    /* 0x4D */ u8 pad4D;
+    /* 0x4E */ u8 attachKind;
+    /* 0x4F */ u8 flags;
+    /* 0x50 */ u8 pad50[0xA];
+    /* 0x5A */ s16 origin[3];
+    /* 0x60 */ f32 spinX;
+    /* 0x64 */ f32 spinY;
+    /* 0x68 */ f32 spinZ;
+    /* 0x6C */ u16 effectFlags;
+    /* 0x6E */ u8 disabled;
+    /* 0x6F */ u8 updateFlags;
+    /* 0x70 */ u8 stateFlags;
+    /* 0x71 */ u8 pad71;
+    /* 0x72 */ u8 id;
+    /* 0x73 */ u8 pad73[5];
+    /* 0x78 */ void (*actorCallback)(struct PlacedObject *, struct127 *);
+    /* 0x7C */ s32 effectScale;
+    /* 0x80 */ s32 groupState;
+    /* 0x84 */ u8 pad84[6];
+    /* 0x8A */ u8 alpha;
+    /* 0x8B */ u8 playerAlpha[4];
+    /* 0x8F */ u8 pad8F[3];
+    /* 0x92 */ u8 acceptsNonPlayers;
+    /* 0x93 */ u8 pad93;
+    /* 0x94 */ void *effectNode;
+    /* 0x98 */ u8 pad98[8];
+} PlacedObject;
+
+typedef f32 Matrix4[4][4];
+
+typedef struct PlacedObjectDrawEntry {
+    u16 objectIndex;
+    u16 value;
+} PlacedObjectDrawEntry;
+
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 f32 fabsf(f32);
@@ -48,8 +99,12 @@ f32 fabsf(f32);
 f32 func_150484A0(f32, f32);
 f32 angleDeltaDegrees(f32, f32);
 void func_10010F30(s32, s32, s32, s32, s32);
-extern u8 actors;
+extern struct127 actors[];
 extern f32 D_800A2F50, D_800A2F54, D_800DBEC0;
+extern s32 placedObjectCount;
+extern PlacedObject *placedObjects;
+extern s32 maxPlayerIndex;
+extern u8 drawBufferIndex;
 
 void func_15112520(D2B3Head *head) {
     f32 dx, dy, dz, absDelta;
@@ -60,9 +115,9 @@ void func_15112520(D2B3Head *head) {
     static s16 D_80089234 = 0;
 
     lim = head->limits;
-    dx = ((struct127 *)&actors)->x_position - (f32)head->pos[0];
-    dy = (((struct127 *)&actors)->y_position + 65.0f) - (f32)head->pos[1];
-    dz = ((struct127 *)&actors)->z_position - (f32)head->pos[2];
+    dx = actors[0].x_position - head->pos[0];
+    dy = (actors[0].y_position + 65.0f) - head->pos[1];
+    dz = actors[0].z_position - head->pos[2];
     D_800DBEC0 = dx * dx + dy * dy + dz * dz;
     if (lim->range * lim->range < D_800DBEC0) {
         pitch = lim->restPitch;
@@ -74,7 +129,7 @@ void func_15112520(D2B3Head *head) {
     } else {
         yaw = func_150484A0(dx, dz);
         pitch = func_150484A0(dy, sqrtf(dx * dx + dz * dz));
-        dx = D_800A2F50;
+        dx = D_800A2F50; // FAKE: dx reused as the radians-to-degrees scale so it keeps its FPU register
         yaw = yaw * dx;
         pitch = pitch * dx;
         if (pitch < 0.0f) {
@@ -97,8 +152,8 @@ void func_15112520(D2B3Head *head) {
             rate = lim->rateIdle;
         } else {
             rate = lim->rateTrack;
-            dx = delta < lim->yawMin ? lim->yawMin : (lim->yawMax < delta ? lim->yawMax : delta);
-            yaw = lim->restYaw + dx;
+            delta = delta < lim->yawMin ? lim->yawMin : (lim->yawMax < delta ? lim->yawMax : delta);
+            yaw = lim->restYaw + delta;
             if (yaw < 0.0f) {
                 yaw += 360.0f;
             } else if (yaw >= 360.0f) {
@@ -140,7 +195,7 @@ void func_15112520(D2B3Head *head) {
     }
     if (D_80089234 == -1 && lim->soundDelay != 0) {
         D_80089234 = lim->soundDelay;
-        volume = (s32)(32000.0f - D_800DBEC0 * D_800A2F54);
+        volume = 32000.0f - D_800DBEC0 * D_800A2F54;
         if (volume > 0) {
             func_10010F30(lim->soundId, 0x7D00, 0x40, 0, 0);
         }
@@ -150,99 +205,47 @@ void func_15112520(D2B3Head *head) {
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_13F9D0/func_15112A80.s")
-extern s32 placedObjectCount;
-extern u8 *placedObjects;
 
 void func_15113180(void) {
     s32 index;
-    s32 offset;
-    s32 flags;
-    u8 *entry;
 
-    index = 0;
-    offset = 0;
-    if (placedObjectCount > 0) {
-        do {
-            entry = (u8 *)placedObjects + offset;
-            entry[0x6F] = (u8) (entry[0x6F] & ~0x40);
-            entry = (u8 *)placedObjects + offset;
-            flags = entry[0x6F];
-            if (((flags & 0xF) || ((entry[0x70] & 4) == 4)) && (*(s32 *)(entry + 0x38) != 0)) {
-                entry[0x6F] = (u8) (flags | 0x40);
-            }
-            index += 1;
-            offset += 0xA0;
-        } while (index < placedObjectCount);
+    for (index = 0; index < placedObjectCount; index++) {
+        placedObjects[index].updateFlags &= ~0x40;
+        if (((placedObjects[index].updateFlags & 0xF) || ((placedObjects[index].stateFlags & 4) == 4)) &&
+            placedObjects[index].update != NULL) {
+            placedObjects[index].updateFlags |= 0x40;
+        }
     }
 }
-typedef struct {
-    f32 rotationXDegrees;
-    f32 rotationYDegrees;
-    f32 rotationZDegrees;
-} Game13F9D0TransformArgs;
 
-typedef struct {
-    u8 pad_0[0x10];
-    s16 positionX;
-    s16 positionY;
-    s16 positionZ;
-    u8 pad_16[2];
-    f32 verticalOffset;
-    u8 pad_1C[0x10];
-    f32 scaleX;
-    f32 scaleY;
-    f32 scaleZ;
-    u8 pad_38[0x16];
-    u8 kind4E;
-    u8 pad_4F[0x21];
-    u8 flags70;
-} Game13F9D0MotionArgs;
-
-typedef struct Game13F9D0DrawEntry {
-    u16 index;
-    u16 value;
-} Game13F9D0DrawEntry;
-
-void *func_151733D8(void *, s32);
-struct Game13F9D0Model;
-s32 func_151137D4(s32, struct Game13F9D0Model *, s32, s32, s32, s32);
-s32 func_1515E544(s32, s32, u8, u8, void *);
-extern u8 **D_80089240;
-extern u8 **D_80089250[];
+Gfx *func_151733D8(Gfx *, s32);
+Gfx *func_1515E544(Gfx *, s32, u8, u8, void *);
+Gfx *func_151137D4(Gfx *, PlacedObject *, Mtx *, s32, s32, s32);
+extern PlacedObjectDrawEntry **D_80089240[];
+extern Mtx **D_80089250[];
 extern u8 D_80089470;
-extern u8 drawBufferIndex;
 extern u8 D_800D9BD0[];
 extern s32 D_800D9E10[];
 extern u8 D_800D9E20;
 extern u8 D_800D9E21;
 extern u16 D_800DBEE8[];
 
-typedef struct Game13F9D0AttachedActor {
-    u8 pad0[0x14];
-    f32 xyz[3];
-    u8 pad20[0x70];
-    s16 field90;
-    u8 pad92[0x142];
-    f32 (*transform1D4)[4];
-    u8 pad1D8[0x154];
-} Game13F9D0AttachedActor;
-
 s32 func_150859AC(s16, s16);
-void func_150A7790(void *, s32);
-void func_150A7B80(void *);
-void func_150A7CB0(f32 [4][4], f32, f32, f32);
-void func_150442C0(f32 [4][4], f32, f32, f32);
-void func_1511490C(f32 [4][4], Game13F9D0MotionArgs *);
-extern s32 maxPlayerIndex;
-extern u8 actors;
-extern u8 D_800DBF08[];
+void func_150A7790(Matrix4, Mtx *);
+void func_150A7B80(Mtx *);
+void func_150A7CB0(Matrix4, f32, f32, f32);
+void func_150A7A48(Matrix4, Matrix4, Matrix4);
+void func_150A8050(Matrix4, f32, f32, f32);
+void func_150442C0(Matrix4, f32, f32, f32);
+void func_1511490C(Matrix4, PlacedObject *);
+extern Matrix4 D_800DBF08[];
 
 void func_15113218(void) {
     s32 index;
-    Game13F9D0MotionArgs *motion;
-    s32 kind;
-    f32 matrix[4][4];
-    Game13F9D0AttachedActor *actor;
+    PlacedObject *object;
+    s32 attachKind;
+    Matrix4 matrix;
+    struct127 *actor;
     s32 view;
     f32 (*parent)[4];
     s32 pad;
@@ -254,251 +257,201 @@ void func_15113218(void) {
             continue;
         }
         for (index = 0; index < D_800DBEE8[view]; index++) {
-            motion = (Game13F9D0MotionArgs *)(((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index * 0xA0 + placedObjects);
-            if ((motion->flags70 & 1) == 1) {
-                func_150A7B80(*D_80089250[drawBufferIndex] + (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6));
+            object = &placedObjects[(*D_80089240[view])[index].objectIndex];
+            if ((object->stateFlags & 1) == 1) {
+                func_150A7B80(*D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex);
                 continue;
             }
-            kind = motion->kind4E;
-            if (kind == 3) {
+            attachKind = object->attachKind;
+            if (attachKind == 3) {
                 continue;
             }
-            if (kind < 3) {
-                func_1511490C(matrix, motion);
-                func_150A7790(matrix, (s32)(*D_80089250[drawBufferIndex] +
-                                            (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
-            } else if (kind > 100 && kind < 125) {
-                actor = (Game13F9D0AttachedActor *)((kind - 100) * 0x32C + (s32)&actors);
-                if (actor->transform1D4 == NULL) {
-                    func_150A7CB0(matrix, motion->scaleX, motion->scaleY, motion->scaleZ);
-                    matrix[3][0] = actor->xyz[0];
-                    matrix[3][1] = actor->xyz[1];
-                    matrix[3][2] = actor->xyz[2];
-                    func_150A7790(matrix, (s32)(*D_80089250[drawBufferIndex] +
-                                                (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
+            if (attachKind < 3) {
+                func_1511490C(matrix, object);
+                func_150A7790(matrix, *D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex);
+            } else if (attachKind > 100 && attachKind < 125) {
+                actor = (struct127 *)((attachKind - 100) * sizeof(struct127) + (s32)actors); // FAKE: integer-address actor pointer; &actors[attachKind - 100] and actors + (attachKind - 100) fold -100 * 0x32C into the load displacements
+                if (actor->matrices == NULL) {
+                    func_150A7CB0(matrix, object->scaleX, object->scaleY, object->scaleZ);
+                    matrix[3][0] = actor->x_position;
+                    matrix[3][1] = actor->y_position;
+                    matrix[3][2] = actor->z_position;
+                    func_150A7790(matrix, *D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex);
                 } else {
                     translation[0] = translation[2] = 0.0f;
-                    translation[1] = actor->field90;
-                    parent = actor->transform1D4;
-                    func_150A7CB0(matrix, motion->scaleX, motion->scaleY, motion->scaleZ);
+                    translation[1] = (s16)actor->unk90;
+                    parent = (f32 (*)[4])actor->matrices;
+                    func_150A7CB0(matrix, object->scaleX, object->scaleY, object->scaleZ);
                     matrix[3][0] = parent[3][0];
                     matrix[3][1] = parent[3][1];
                     matrix[3][2] = parent[3][2];
                     func_150442C0(matrix, translation[0], translation[1], translation[2]);
-                    motion->positionX = matrix[3][0];
-                    motion->positionY = matrix[3][1];
-                    motion->positionZ = matrix[3][2];
-                    func_150A7790(matrix, (s32)(*D_80089250[drawBufferIndex] +
-                                                (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
+                    object->position[0] = matrix[3][0];
+                    object->position[1] = matrix[3][1];
+                    object->position[2] = matrix[3][2];
+                    func_150A7790(matrix, *D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex);
                 }
             } else {
-                func_150A7790(D_800DBF08 + (drawBufferIndex << 6),
-                              (s32)(*D_80089250[drawBufferIndex] +
-                                    (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)));
+                func_150A7790(D_800DBF08[drawBufferIndex], *D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex);
             }
         }
     }
 }
 
 
-typedef struct Game13F9D0Command {
-    u32 word0;
-    u32 word1;
-} Game13F9D0Command;
-
-Game13F9D0Command *func_151135C4(Game13F9D0Command *gdl, s32 arg1, s16 view) {
+Gfx *func_151135C4(Gfx *gdl, s32 pass, s16 view) {
     s32 pad;
-    s32 flags;
+    s32 passFlags;
     s32 index;
 
-    if (arg1 == 0) {
-        flags = 0;
+    if (pass == 0) {
+        passFlags = 0;
     } else {
-        flags = 0x10;
+        passFlags = 0x10;
     }
     gdl = func_151733D8(gdl, 0);
-    { Game13F9D0Command *command = gdl++; command->word0 = 0xD9A3FFFF; command->word1 = 0; }
-    { Game13F9D0Command *command = gdl++; command->word0 = 0xD9FFFFFF; command->word1 = 0x20000; }
-    gdl = (Game13F9D0Command *)func_1515E544((s32)gdl, D_800D9E10[view], D_800D9E20, D_800D9E21,
-                                             D_800D9BD0 + view * 0x10 + drawBufferIndex * 8);
+    { Gfx *command = gdl++; command->words.w0 = 0xD9A3FFFF; command->words.w1 = 0; }
+    { Gfx *command = gdl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x20000; }
+    gdl = func_1515E544(gdl, D_800D9E10[view], D_800D9E20, D_800D9E21,
+                        D_800D9BD0 + view * 0x10 + drawBufferIndex * 8);
     for (index = 0; index < D_800DBEE8[view]; index++) {
-        gdl = (Game13F9D0Command *)func_151137D4(
-            (s32)gdl,
-            (struct Game13F9D0Model *)(((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index * 0xA0 + placedObjects),
-            (s32)(*D_80089250[drawBufferIndex] + (((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->index << 6)),
-            view, ((Game13F9D0DrawEntry *)(*(&D_80089240)[view] + index * 4))->value, flags);
+        gdl = func_151137D4(
+            gdl,
+            &placedObjects[(*D_80089240[view])[index].objectIndex],
+            *D_80089250[drawBufferIndex] + (*D_80089240[view])[index].objectIndex,
+            view, (*D_80089240[view])[index].value, passFlags);
     }
-    { Game13F9D0Command *command = gdl++; command->word0 = 0xDA380003; command->word1 = (u32)&D_80089470; }
-    { Game13F9D0Command *command = gdl++; command->word0 = 0xD9AFFDFF; command->word1 = 0; }
-    { Game13F9D0Command *command = gdl++; command->word0 = 0xD9FFFFFF; command->word1 = 0x20000; }
+    { Gfx *command = gdl++; command->words.w0 = 0xDA380003; command->words.w1 = (u32)&D_80089470; }
+    { Gfx *command = gdl++; command->words.w0 = 0xD9AFFDFF; command->words.w1 = 0; }
+    { Gfx *command = gdl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x20000; }
     return gdl;
 }
-typedef struct Game13F9D0Model {
-    u8 pad0[4];
-    f32 scale;
-    u8 pad8[8];
-    s16 x;
-    s16 y;
-    s16 z;
-    u8 pad16[2];
-    f32 yOffset;
-    s32 displayList;
-    s32 matrices[2];
-    u8 pad28[0x27];
-    u8 renderFlags;
-    u8 pad50[0x1C];
-    u16 effectFlags;
-    u8 pad6E[2];
-    u8 displayFlags;
-    u8 pad71[0xB];
-    s32 effectScale;
-    u8 pad80[0xA];
-    u8 alpha;
-    u8 alphas[1];
-} Game13F9D0Model;
 
-s32 func_1511FC2C(s32, f32, f32, f32, f32, s32);
-s32 func_1511FC44(s32, f32, f32, f32, s32);
-s32 func_1510CDB8(s32, s32, s32, s32);
-s32 func_1510D8C0(s32, Game13F9D0Model *);
-s32 func_150CF5E8(s32);
-s32 func_150A50C0(s32, s32, u8 *, s32, s32, s32);
+Gfx *func_1511FC2C(Gfx *, f32, f32, f32, f32, s32);
+Gfx *func_1511FC44(Gfx *, f32, f32, f32, s32);
+Gfx *func_1510CDB8(Gfx *, s32, s32, s32);
+Gfx *func_1510D8C0(Gfx *, PlacedObject *);
+Gfx *func_150CF5E8(Gfx *);
+Gfx *func_150A50C0(s32, Gfx *, Matrix4, s32, s32, s32);
 extern u8 D_80083D40[];
 extern u8 D_80083EC0[];
-extern s32 gfxListBuffers[];
+extern Gfx *gfxListBuffers[];
 extern s32 gfxListCommandLimit;
-extern u8 viewFloatMatrices[];
+extern Matrix4 viewFloatMatrices[];
 
-s32 func_151137D4(s32 arg0, Game13F9D0Model *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+Gfx *func_151137D4(Gfx *gdl, PlacedObject *object, Mtx *mtx, s32 view, s32 unused, s32 passFlags) {
     s32 alpha;
-    s32 start;
+    Gfx *start;
     s32 overflow;
     u16 flags;
 
-    start = arg0;
-    if (arg1->alphas[arg3] == 0xFF && arg1->alpha == 0xFF) {
+    start = gdl;
+    if (object->playerAlpha[view] == 0xFF && object->alpha == 0xFF) {
         alpha = 0xFF;
     } else {
-        alpha = (arg1->alphas[arg3] * arg1->alpha) / 255;
+        alpha = (object->playerAlpha[view] * object->alpha) / 255;
         if (alpha == 0) {
-            return arg0;
+            return gdl;
         }
     }
     if (alpha == 0xFF) {
-        if (arg5 == (arg1->renderFlags & 0x10)) {
-            return arg0;
+        if (passFlags == (object->flags & 0x10)) {
+            return gdl;
         }
-    } else if (arg5 != 0) {
-        return arg0;
+    } else if (passFlags != 0) {
+        return gdl;
     }
-    flags = arg1->effectFlags;
-    if (arg1->effectFlags != 0) {
+    flags = object->effectFlags;
+    if (object->effectFlags != 0) { // FAKE: re-read of effectFlags beside the local copy
         if (flags & 1) {
-            arg0 = func_1511FC2C(arg0, arg1->x, arg1->y + arg1->yOffset, arg1->z, arg1->scale, arg3);
+            gdl = func_1511FC2C(gdl, object->position[0], object->position[1] + object->verticalOffset, object->position[2], object->rotationYDegrees, view);
         } else if (flags & 0x10) {
-            arg0 = func_1511FC2C(arg0, arg1->x, arg1->y + arg1->yOffset, arg1->z, arg1->effectScale, arg3);
+            gdl = func_1511FC2C(gdl, object->position[0], object->position[1] + object->verticalOffset, object->position[2], object->effectScale, view);
         } else if (flags & 0x20) {
-            arg0 = func_1511FC44(arg0, arg1->x, arg1->y + arg1->yOffset, arg1->z, arg3);
+            gdl = func_1511FC44(gdl, object->position[0], object->position[1] + object->verticalOffset, object->position[2], view);
         }
     }
-    { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xE7000000; command->word1 = 0; }
+    { Gfx *command = gdl++; command->words.w0 = 0xE7000000; command->words.w1 = 0; }
     if (alpha < 0xFF) {
-        { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xDB060020; command->word1 = (u32)D_80083D40; }
+        { Gfx *command = gdl++; command->words.w0 = 0xDB060020; command->words.w1 = (u32)D_80083D40; }
     } else {
-        { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xDB060020; command->word1 = (u32)D_80083EC0; }
+        { Gfx *command = gdl++; command->words.w0 = 0xDB060020; command->words.w1 = (u32)D_80083EC0; }
     }
-    if ((arg1->renderFlags & 2) == 2) {
-        { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xD9FFFFFF; command->word1 = 0x400000; }
+    if ((object->flags & 2) == 2) {
+        { Gfx *command = gdl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x400000; }
     } else {
-        { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xD9BFFFFF; command->word1 = 0; }
+        { Gfx *command = gdl++; command->words.w0 = 0xD9BFFFFF; command->words.w1 = 0; }
     }
-    { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xD9FFFFFF; command->word1 = 0x20000; }
-    arg0 = func_1510D8C0(func_1510CDB8(arg0, 0xFF, alpha, arg3), arg1);
-    if (arg5 == 0) {
-        { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xD9FFFFFF; command->word1 = 0x110000; }
+    { Gfx *command = gdl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x20000; }
+    gdl = func_1510D8C0(func_1510CDB8(gdl, 0xFF, alpha, view), object);
+    if (passFlags == 0) {
+        { Gfx *command = gdl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x110000; }
     }
-    { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xDB060004; command->word1 = arg1->matrices[drawBufferIndex]; }
-    { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xDA380003; command->word1 = arg2; }
-    { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xD9F7FFFF; command->word1 = 0; }
-    if (arg1->effectFlags & 0x200) {
-        arg0 = func_150CF5E8(arg0);
+    { Gfx *command = gdl++; command->words.w0 = 0xDB060004; command->words.w1 = object->matrices[drawBufferIndex]; }
+    { Gfx *command = gdl++; command->words.w0 = 0xDA380003; command->words.w1 = (u32)mtx; }
+    { Gfx *command = gdl++; command->words.w0 = 0xD9F7FFFF; command->words.w1 = 0; }
+    if (object->effectFlags & 0x200) {
+        gdl = func_150CF5E8(gdl);
     }
-    if ((arg1->displayFlags & 2) == 2) {
-        arg0 = func_150A50C0(arg1->displayList, arg0, viewFloatMatrices + (arg3 << 6), 0, 0, arg1->matrices[drawBufferIndex] + 0xFF000000);
+    if ((object->stateFlags & 2) == 2) {
+        gdl = func_150A50C0(object->displayList, gdl, viewFloatMatrices[view], 0, 0, object->matrices[drawBufferIndex] + 0xFF000000);
     } else {
-        { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xDE000000; command->word1 = arg1->displayList; }
+        { Gfx *command = gdl++; command->words.w0 = 0xDE000000; command->words.w1 = object->displayList; }
     }
-    { Game13F9D0Command *command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xD9EEFFFF; command->word1 = 0;
-      command = (Game13F9D0Command *)arg0; arg0 += 8; command->word0 = 0xE7000000; command->word1 = 0; }
-    overflow = (gfxListCommandLimit < ((arg0 - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
+    { Gfx *command = gdl++; command->words.w0 = 0xD9EEFFFF; command->words.w1 = 0;
+      command = gdl++; command->words.w0 = 0xE7000000; command->words.w1 = 0; }
+    overflow = (gfxListCommandLimit < (gdl - gfxListBuffers[drawBufferIndex])) ? 1 : 0;
     if (overflow != 0) {
         return start;
     }
-    return arg0;
+    return gdl;
 }
 s32 cutsceneObjectHasTrack(s32, s32);
-s32 func_150859AC(s16, s16);
-void *func_1510D970(s32, s32, s32, s32, s32);
+void *func_1510D970(s32, PlacedObject *, s32, s32, s32);
 extern u8 D_800C35EA;
 extern u8 D_800C3658;
-
-typedef struct Game13F9D0ActiveEntry {
-    u8 pad0[0x4C];
-    u8 enabled;
-    u8 pad4D[2];
-    u8 flags;
-    u8 pad50[0x1E];
-    u8 unk6E;
-    u8 pad6F;
-    u8 state;
-    u8 pad71[0x1A];
-    u8 players[9];
-    u8 *callback;
-    u8 pad98[8];
-} Game13F9D0ActiveEntry;
 
 void func_15113C88(void) {
     s32 player;
     s32 blocked;
     s32 index;
     s32 active;
-    u8 *callback;
-    Game13F9D0ActiveEntry *entry;
+    void *effectNode;
+    PlacedObject *object;
 
     for (index = 0; index < placedObjectCount; index++) {
         blocked = 0;
-        entry = (Game13F9D0ActiveEntry *)(index * 0xA0 + placedObjects);
+        object = &placedObjects[index];
         for (player = 0; player < maxPlayerIndex; player++) {
-            if ((func_150859AC((s16)player, 0) == 0) || (entry->players[player] != 0)) {
+            if ((func_150859AC(player, 0) == 0) || (object->playerAlpha[player] != 0)) {
                 continue;
             }
             blocked = 1;
             break;
         }
-        if ((entry->state & 8) || (entry->enabled == 0) || ((entry->flags & 0x10) == 0x10) ||
+        if ((object->stateFlags & 8) || (object->enabled == 0) || ((object->flags & 0x10) == 0x10) ||
             (blocked != 0) ||
             ((D_800C3658 == 0) && (D_800C35EA == 1) && (cutsceneObjectHasTrack(index, 0) == 0)) ||
-            !(entry->flags & 1)) {
+            !(object->flags & 1)) {
             active = 0;
         } else {
             active = 1;
         }
         if (active != 0) {
-            if (entry->callback == 0) {
-                entry->callback = func_1510D970(1, (s32)entry, 0, 1, 0);
+            if (object->effectNode == NULL) {
+                object->effectNode = func_1510D970(1, object, 0, 1, 0);
             }
         } else {
-            callback = entry->callback;
-            if (callback != 0) {
-                effectNodeDestroy(callback);
-                entry->callback = 0;
+            effectNode = object->effectNode;
+            if (effectNode != NULL) {
+                effectNodeDestroy(effectNode);
+                object->effectNode = NULL;
             }
         }
     }
 }
 extern s32 descriptorGroupCount;
 extern s32 D_800DBF98;
-extern void *descriptorGroups;
 
 typedef struct Game13F9D0Group {
     u16 unk0;
@@ -507,48 +460,50 @@ typedef struct Game13F9D0Group {
     u16 entries[8];
 } Game13F9D0Group;
 
-void func_15113E54(s32 arg0) {
-    s16 x;
-    s16 y;
-    s16 z;
+extern Game13F9D0Group *descriptorGroups;
+
+void func_15113E54(s32 unused) {
+    s16 originX;
+    s16 originY;
+    s16 originZ;
     s32 count;
-    s32 w;
+    s32 groupState;
     s32 i;
     s32 j;
-    s32 value;
-    u8 *actor;
+    s32 entry;
+    PlacedObject *object;
 
-    x = 0;
-    y = 0;
     count = placedObjectCount - D_800DBF98;
-    z = 0;
-    w = 0;
+    originX = 0;
+    originY = 0;
+    originZ = 0;
+    groupState = 0;
     for (i = 0; i < count; i++) {
-        actor = placedObjects + i * 0xA0;
-        if (((actor[0x6F] & 0x40) == 0x40) && (actor[0x6E] == 0)) {
-            (*(void (**)(u8 *))(actor + 0x38))(actor);
+        object = &placedObjects[i];
+        if (((object->updateFlags & 0x40) == 0x40) && (object->disabled == 0)) {
+            object->update(object);
         }
     }
     for (i = 0; i < descriptorGroupCount; i++) {
-        if ((((Game13F9D0Group *)descriptorGroups)[i].entries[0] >> 12) == 2) {
-            for (j = 0; j < ((Game13F9D0Group *)descriptorGroups)[i].count; j++) {
-                value = ((Game13F9D0Group *)descriptorGroups)[i].entries[j];
-                if ((value >> 12) == 2) {
-                    actor = placedObjects + (value & 0xFFF) * 0xA0;
-                    if (((actor[0x6F] & 0x40) == 0x40) && (actor[0x6E] == 0)) {
+        if ((descriptorGroups[i].entries[0] >> 12) == 2) {
+            for (j = 0; j < descriptorGroups[i].count; j++) {
+                entry = descriptorGroups[i].entries[j];
+                if ((entry >> 12) == 2) {
+                    object = &placedObjects[entry & 0xFFF];
+                    if (((object->updateFlags & 0x40) == 0x40) && (object->disabled == 0)) {
                         if (j != 0) {
-                            *(s16 *)(actor + 0x5A) = x;
-                            *(s16 *)(actor + 0x5C) = y;
-                            *(s16 *)(actor + 0x5E) = z;
-                            *(s32 *)(actor + 0x80) = w;
+                            object->origin[0] = originX;
+                            object->origin[1] = originY;
+                            object->origin[2] = originZ;
+                            object->groupState = groupState;
                         }
-                        (*(void (**)(u8 *))(actor + 0x38))(actor);
+                        object->update(object);
                     }
                     if (j == 0) {
-                        x = *(s16 *)(actor + 0x5A);
-                        y = *(s16 *)(actor + 0x5C);
-                        z = *(s16 *)(actor + 0x5E);
-                        w = *(s32 *)(actor + 0x80);
+                        originX = object->origin[0];
+                        originY = object->origin[1];
+                        originZ = object->origin[2];
+                        groupState = object->groupState;
                     }
                 }
             }
@@ -556,24 +511,18 @@ void func_15113E54(s32 arg0) {
     }
 }
 
-typedef struct Game13F9D0Entry {
-    u8 pad0[0x4F];
-    u8 flags;
-    u8 pad50[0x50];
-} Game13F9D0Entry;
-
 extern u32 *D_800DBF94;
 
 /* Semantic role: placed_object_test_actor_mask.
  * Require flag 0x80; -1 accepts that flag without consulting the actor mask.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-s32 func_15114050(Game13F9D0Entry *placedObject, s32 actorIndexOrAny) {
+s32 func_15114050(PlacedObject *placedObject, s32 actorIndexOrAny) {
     if (placedObject->flags & 0x80) {
         if (actorIndexOrAny == -1) {
             return 1;
         }
-        if (D_800DBF94[placedObject - (Game13F9D0Entry *)placedObjects] &
+        if (D_800DBF94[placedObject - placedObjects] &
             (1 << actorIndexOrAny)) {
             return 1;
         }
@@ -584,96 +533,59 @@ s32 func_15114050(Game13F9D0Entry *placedObject, s32 actorIndexOrAny) {
  * Require flag 0x80 and scan bits 0..31; zero also represents no set bit.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-s32 func_151140C4(u8 *placedObject) {
+s32 func_151140C4(PlacedObject *placedObject) {
     s32 actorIndex;
-    u32 actorMask;
-    u32 actorBit;
 
     actorIndex = 0;
-    if (*(u8 *)((u8 *)placedObject + 0x4F) & 0x80) {
-        actorMask = D_800DBF94[(s32) (placedObject - placedObjects) / 160];
+    if (placedObject->flags & 0x80) {
         for (; actorIndex < 32; actorIndex++) {
-            actorBit = actorMask;
-            actorBit &= 1U << actorIndex;
-            if (actorBit) {
+            if (D_800DBF94[placedObject - placedObjects] & (1U << actorIndex)) {
                 return actorIndex;
             }
         }
     }
     return 0;
 }
-struct Game13F9D0MovingActor;
-void func_1511473C(struct Game13F9D0MovingActor *, s32);
-
-typedef struct D6DActorSlot {
-    u8 pad0[0x127];
-    u8 flag127;
-    u8 pad128[0x204];
-} D6DActorSlot;
-
-typedef struct D6DPlacedObject {
-    u8 pad0[0x4F];
-    u8 flags4F;
-    u8 pad50[0x28];
-    void (*callback)(struct D6DPlacedObject *, D6DActorSlot *);
-    u8 pad7C[0x16];
-    u8 field92;
-    u8 pad93[0xD];
-} D6DPlacedObject;
+void func_1511473C(struct127 *, s32);
 
 void func_15114188(void) {
     s32 index;
     s32 bit;
-    D6DActorSlot *actor;
+    struct127 *actor;
 
     for (index = 0; index < placedObjectCount; index++) {
         if (D_800DBF94[index] != 0) {
             for (bit = 0; bit < 25 && D_800DBF94[index] != 0; bit++) {
                 if (D_800DBF94[index] & (1 << bit)) {
                     D_800DBF94[index] ^= 1 << bit;
-                    actor = &((D6DActorSlot *)&actors)[bit];
-                    if (((D6DPlacedObject *)placedObjects)[index].callback != NULL &&
-                        (((D6DPlacedObject *)placedObjects)[index].field92 != 0 || actor->flag127 != 0xFF)) {
-                        ((D6DPlacedObject *)placedObjects)[index].callback(
-                            (D6DPlacedObject *)(index * 0xA0 + placedObjects), actor);
+                    actor = &actors[bit];
+                    if (placedObjects[index].actorCallback != NULL &&
+                        (placedObjects[index].acceptsNonPlayers != 0 || actor->playerIndex != 0xFF)) {
+                        placedObjects[index].actorCallback(&placedObjects[index], actor);
                     }
-                    if ((((D6DPlacedObject *)placedObjects)[index].flags4F & 4) == 4 &&
-                        !(((D6DPlacedObject *)placedObjects)[index].flags4F & 8)) {
-                        func_1511473C((struct Game13F9D0MovingActor *)actor, index);
+                    if ((placedObjects[index].flags & 4) == 4 &&
+                        !(placedObjects[index].flags & 8)) {
+                        func_1511473C(actor, index);
                     }
                 }
             }
-            ((D6DPlacedObject *)placedObjects)[index].flags4F &= ~0x8C;
+            placedObjects[index].flags &= ~0x8C;
         }
     }
 }
-typedef struct Game13F9D0Pivot {
-    f32 angleX;
-    f32 angleY;
-    f32 angleZ;
-    u8 padC[4];
-    s16 pivot[3];
-    u8 pad16[0x44];
-    s16 origin[3];
-    f32 spinX;
-    f32 spinY;
-    f32 spinZ;
-    u8 pad6C[0x34];
-} Game13F9D0Pivot;
 
-void func_15048190(f32 (*)[4], f32, f32, f32, f32);
-void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-void func_150A7A48(void *, void *, void *);
+void func_15048190(Matrix4, f32, f32, f32, f32);
+void matrixTransformPoint(Matrix4, f32, f32, f32, f32 *, f32 *, f32 *);
 
-void func_15114348(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+void func_15114348(s32 objectIndex, f32 *x, f32 *y, f32 *z) {
     f32 dx;
     f32 dy;
     f32 dz;
     f32 rx;
     f32 ry;
     f32 rz;
-    f32 matrix[4][4];
-    f32 rotation[4][4];
+    Matrix4 matrix;
+    Matrix4 rotation;
     f32 axes[3][3];
 
     axes[0][0] = 1.0f;
@@ -685,77 +597,62 @@ void func_15114348(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     axes[2][0] = 0.0f;
     axes[2][1] = 0.0f;
     axes[2][2] = 1.0f;
-    dx = *arg1 - ((Game13F9D0Pivot *)placedObjects)[arg0].pivot[0];
-    dy = *arg2 - ((Game13F9D0Pivot *)placedObjects)[arg0].pivot[1];
-    dz = *arg3 - ((Game13F9D0Pivot *)placedObjects)[arg0].pivot[2];
-    if (((Game13F9D0Pivot *)placedObjects)[arg0].angleX != 0.0f) {
-        /* Double literals needed: 1.0f/0.0f reuse the axes constants (CURRENT 345). */
-        func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].angleX, 1.0, 0.0, 0.0);
+    dx = *x - placedObjects[objectIndex].position[0];
+    dy = *y - placedObjects[objectIndex].position[1];
+    dz = *z - placedObjects[objectIndex].position[2];
+    if (placedObjects[objectIndex].rotationXDegrees != 0.0f) {
+        func_15048190(matrix, placedObjects[objectIndex].rotationXDegrees, 1.0, 0.0, 0.0); // FAKE: double literals so the 1.0 and 0.0 constants are not shared with the axes initialisers
         matrixTransformPoint(matrix, axes[1][0], axes[1][1], axes[1][2], &axes[1][0], &axes[1][1], &axes[1][2]);
         matrixTransformPoint(matrix, axes[2][0], axes[2][1], axes[2][2], &axes[2][0], &axes[2][1], &axes[2][2]);
     }
-    if (((Game13F9D0Pivot *)placedObjects)[arg0].angleZ != 0.0f) {
-        func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].angleZ, axes[2][0], axes[2][1], axes[2][2]);
+    if (placedObjects[objectIndex].rotationZDegrees != 0.0f) {
+        func_15048190(matrix, placedObjects[objectIndex].rotationZDegrees, axes[2][0], axes[2][1], axes[2][2]);
         matrixTransformPoint(matrix, axes[1][0], axes[1][1], axes[1][2], &axes[1][0], &axes[1][1], &axes[1][2]);
         matrixTransformPoint(matrix, axes[0][0], axes[0][1], axes[0][2], &axes[0][0], &axes[0][1], &axes[0][2]);
     }
-    if (((Game13F9D0Pivot *)placedObjects)[arg0].angleY != 0.0f) {
-        func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].angleY, axes[1][0], axes[1][1], axes[1][2]);
+    if (placedObjects[objectIndex].rotationYDegrees != 0.0f) {
+        func_15048190(matrix, placedObjects[objectIndex].rotationYDegrees, axes[1][0], axes[1][1], axes[1][2]);
         matrixTransformPoint(matrix, axes[0][0], axes[0][1], axes[0][2], &axes[0][0], &axes[0][1], &axes[0][2]);
         matrixTransformPoint(matrix, axes[2][0], axes[2][1], axes[2][2], &axes[2][0], &axes[2][1], &axes[2][2]);
     }
-    func_15048190(matrix, ((Game13F9D0Pivot *)placedObjects)[arg0].spinX, axes[0][0], axes[0][1], axes[0][2]);
-    func_15048190(rotation, ((Game13F9D0Pivot *)placedObjects)[arg0].spinZ, axes[2][0], axes[2][1], axes[2][2]);
+    func_15048190(matrix, placedObjects[objectIndex].spinX, axes[0][0], axes[0][1], axes[0][2]);
+    func_15048190(rotation, placedObjects[objectIndex].spinZ, axes[2][0], axes[2][1], axes[2][2]);
     func_150A7A48(matrix, rotation, matrix);
-    func_15048190(rotation, ((Game13F9D0Pivot *)placedObjects)[arg0].spinY, axes[1][0], axes[1][1], axes[1][2]);
+    func_15048190(rotation, placedObjects[objectIndex].spinY, axes[1][0], axes[1][1], axes[1][2]);
     func_150A7A48(matrix, rotation, matrix);
     matrixTransformPoint(matrix, dx, dy, dz, &rx, &ry, &rz);
-    rx = ((Game13F9D0Pivot *)placedObjects)[arg0].origin[0] + (rx - dx);
-    ry = ((Game13F9D0Pivot *)placedObjects)[arg0].origin[1] + (ry - dy);
-    rz = ((Game13F9D0Pivot *)placedObjects)[arg0].origin[2] + (rz - dz);
-    *arg1 += rx;
-    *arg2 += ry;
-    *arg3 += rz;
+    rx = placedObjects[objectIndex].origin[0] + (rx - dx);
+    ry = placedObjects[objectIndex].origin[1] + (ry - dy);
+    rz = placedObjects[objectIndex].origin[2] + (rz - dz);
+    *x += rx;
+    *y += ry;
+    *z += rz;
 }
-typedef struct Game13F9D0MovingActor {
-    u8 pad0[0x14];
-    f32 xyz[3];
-    u8 pad20[0x56];
-    u16 angle;
-    u8 pad78[2];
-    s16 angleCopy;
-    u8 pad7C[0xBB];
-    u8 active;
-} Game13F9D0MovingActor;
 
-void func_15114348(s32, f32 *, f32 *, f32 *);
 extern f32 D_800A2F60;
 extern u16 D_800CBDA0[];
 
-void func_1511473C(Game13F9D0MovingActor *arg0, s32 arg1) {
-    if (arg0 == 0 || arg1 >= placedObjectCount) {
+void func_1511473C(struct127 *actor, s32 objectIndex) {
+    if (actor == NULL || objectIndex >= placedObjectCount) {
         return;
     }
-    func_15114348(arg1, &arg0->xyz[0], &arg0->xyz[1], &arg0->xyz[2]);
-    arg0->angle += *(f32 *)((u8 *)placedObjects + (arg1 * 0xA0) + 0x64) * D_800A2F60;
-    if ((arg0->active != 0) && ((arg1 + 1) == D_800CBDA0[((s32)((u8 *)arg0 - &actors) / 0x32C)])) {
-        arg0->angleCopy = arg0->angle;
+    func_15114348(objectIndex, &actor->x_position, &actor->y_position, &actor->z_position);
+    actor->movingAngle += placedObjects[objectIndex].spinY * D_800A2F60;
+    if ((actor->unk137 != 0) && ((objectIndex + 1) == D_800CBDA0[actor - actors])) {
+        actor->unk7A = actor->movingAngle;
     }
 }
 
-
-void func_150A7A48(void *, void *, void *);
-void func_150A8050(void *, f32, f32, f32);
 
 /* Semantic role: placed_object_build_orientation.
  * Compose placement-derived X/Y/Z rotations, expressed in degrees.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-void func_151148A8(f32 orientation[4][4], Game13F9D0TransformArgs *rotation) {
-    f32 xzRotation[4][4];
+void func_151148A8(Matrix4 orientation, PlacedObject *object) {
+    Matrix4 xzRotation;
 
-    func_150A8050(orientation, 0.0f, rotation->rotationYDegrees, 0.0f);
-    func_150A8050(xzRotation, rotation->rotationXDegrees, 0.0f, rotation->rotationZDegrees);
+    func_150A8050(orientation, 0.0f, object->rotationYDegrees, 0.0f);
+    func_150A8050(xzRotation, object->rotationXDegrees, 0.0f, object->rotationZDegrees);
     func_150A7A48(xzRotation, orientation, orientation);
 }
 
@@ -763,14 +660,13 @@ void func_151148A8(f32 orientation[4][4], Game13F9D0TransformArgs *rotation) {
  * Add the vertical offset to Y; pass the placement scale floats to the scale matrix.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-void func_1511490C(f32 transform[4][4],
-                   Game13F9D0MotionArgs *placedObject) {
-    f32 scaleMatrix[4][4];
+void func_1511490C(Matrix4 transform, PlacedObject *placedObject) {
+    Matrix4 scaleMatrix;
 
-    func_151148A8(transform, (Game13F9D0TransformArgs *)placedObject);
-    transform[3][0] = (f32)placedObject->positionX;
-    transform[3][1] = (f32)placedObject->positionY + placedObject->verticalOffset;
-    transform[3][2] = (f32)placedObject->positionZ;
+    func_151148A8(transform, placedObject);
+    transform[3][0] = placedObject->position[0];
+    transform[3][1] = placedObject->position[1] + placedObject->verticalOffset;
+    transform[3][2] = placedObject->position[2];
     func_150A7CB0(scaleMatrix, placedObject->scaleX, placedObject->scaleY, placedObject->scaleZ);
     func_150A7A48(scaleMatrix, transform, transform);
 }
@@ -779,31 +675,17 @@ void func_1511490C(f32 transform[4][4],
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
 void *placedObjectFindById(u8 objectId) {
-    s32 requestedObjectId;
-    s32 objectOffset;
-    u8 *objectAddress;
-    s32 objectIndex;
-    u8 *objectPoolBase;
+    s32 index;
 
-    requestedObjectId = objectId;
-    if (requestedObjectId == 0) {
-        return 0;
+    if (objectId == 0) {
+        return NULL;
     }
-    objectIndex = 0;
-    if (placedObjectCount > 0) {
-        objectPoolBase = placedObjects;
-        objectOffset = 0;
-        objectAddress = objectPoolBase;
-        do {
-            objectIndex += 1;
-            if (requestedObjectId == objectAddress[0x72]) {
-                return objectOffset + objectPoolBase;
-            }
-            objectOffset += 0xA0;
-            objectAddress += 0xA0;
-        } while (objectIndex < placedObjectCount);
+    for (index = 0; index < placedObjectCount; index++) {
+        if (objectId == placedObjects[index].id) {
+            return &placedObjects[index];
+        }
     }
-    return 0;
+    return NULL;
 }
 /* Call context: func_10004074: unique active project prototype */
 void func_10004074(s32);
@@ -811,44 +693,31 @@ extern s32 D_800DBEF8;
 extern s32 D_800DBEFC;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_13F9D0/func_15114A1C.s")
-extern s32 D_800DBF98;
 
-void func_15114B94(u32 arg0) {
-    u32 threshold;
+void func_15114B94(u32 index) {
+    u32 groupedStart;
 
-    if (arg0 < placedObjectCount) {
-        if (((Game13F9D0ActiveEntry *)placedObjects)[arg0].callback != NULL) {
-            effectNodeDestroy(((Game13F9D0ActiveEntry *)placedObjects)[arg0].callback);
-            ((Game13F9D0ActiveEntry *)placedObjects)[arg0].callback = NULL;
+    if (index < placedObjectCount) {
+        if (placedObjects[index].effectNode != NULL) {
+            effectNodeDestroy(placedObjects[index].effectNode);
+            placedObjects[index].effectNode = NULL;
         }
-        ((Game13F9D0ActiveEntry *)placedObjects)[arg0].state |= 8;
-        ((Game13F9D0ActiveEntry *)placedObjects)[arg0].unk6E = 1;
+        placedObjects[index].stateFlags |= 8;
+        placedObjects[index].disabled = 1;
     }
-    arg0 = placedObjectCount - 1;
-    threshold = placedObjectCount - D_800DBF98;
-    while (placedObjectCount != 0 && (((Game13F9D0ActiveEntry *)placedObjects)[arg0].state & 8)) {
-        if (arg0 >= threshold && D_800DBF98 != 0) {
+    index = placedObjectCount - 1; // FAKE: the parameter is reused as the trailing-object cursor; a separate local changes the register allocation
+    groupedStart = placedObjectCount - D_800DBF98;
+    while (placedObjectCount != 0 && (placedObjects[index].stateFlags & 8)) {
+        if (index >= groupedStart && D_800DBF98 != 0) {
             D_800DBF98--;
         } else {
-            threshold--;
+            groupedStart--;
         }
         placedObjectCount--;
-        arg0--;
+        index--;
     }
 }
-s32 func_15114CC4(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
-    void *temp_v1;
 
-    temp_v1 = *(void **)((u8 *)arg0 + 0x18);
-    if ((temp_v1 != 0) && ((*arg2 != 0) || (*(s32 *)((u8 *)arg0 + 0x1C) == 0))) {
-        *(s32 *)((u8 *)arg0 + 0x1C) = 1;
-        *(s16 *)((u8 *)arg0 + 2) = (s16) *(s16 *)((u8 *)temp_v1 + 0x10);
-        *(s16 *)((u8 *)arg0 + 4) = (s16) *(s16 *)((u8 *)temp_v1 + 0x12);
-        *(s16 *)((u8 *)arg0 + 6) = (s16) *(s16 *)((u8 *)temp_v1 + 0x14);
-        return 0;
-    }
-    return 1;
-}
 typedef struct Game13F9D0SoundEntry {
     u8 pad0[0x10];
     s16 x;
@@ -858,54 +727,78 @@ typedef struct Game13F9D0SoundEntry {
     u16 sound;
 } Game13F9D0SoundEntry;
 
+typedef struct Game13F9D0SoundVoice {
+    u8 pad0[2];
+    s16 x;
+    s16 y;
+    s16 z;
+    u8 pad8[0x10];
+    Game13F9D0SoundEntry *owner;
+    s32 positioned;
+} Game13F9D0SoundVoice;
+
+s32 func_15114CC4(Game13F9D0SoundVoice *voice, s32 unused1, s32 *forceUpdate, s32 unused3) {
+    Game13F9D0SoundEntry *owner;
+
+    owner = voice->owner;
+    if ((owner != 0) && ((*forceUpdate != 0) || (voice->positioned == 0))) {
+        voice->positioned = 1;
+        voice->x = owner->x;
+        voice->y = owner->y;
+        voice->z = owner->z;
+        return 0;
+    }
+    return 1;
+}
+
 u16 func_10010E78(u16, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_100111C8(u16);
 void func_1001123C(u16);
 s32 func_1001147C(u16);
 
-void func_15114D24(Game13F9D0SoundEntry *arg0, s32 arg1, s32 arg2,
-                   s16 arg3, s32 arg4, s32 arg5) {
+void func_15114D24(Game13F9D0SoundEntry *emitter, s32 soundId, s32 volume,
+                   s16 nearDistance, s32 farDistance, s32 flags) {
     u16 sound;
 
-    if ((arg5 & 1) && (arg0->sound != 0) && (func_1001147C(arg0->sound) == arg1)) {
+    if ((flags & 1) && (emitter->sound != 0) && (func_1001147C(emitter->sound) == soundId)) {
         return;
     }
-    if (arg1 == -1) {
-        if (arg0->sound != 0) {
-            func_100111C8(arg0->sound);
-            arg0->sound = 0;
+    if (soundId == -1) {
+        if (emitter->sound != 0) {
+            func_100111C8(emitter->sound);
+            emitter->sound = 0;
         }
         return;
     }
-    if (arg5 & 8) {
+    if (flags & 8) {
         sound = 0;
     } else {
-        sound = arg0->sound;
+        sound = emitter->sound;
     }
-    if (arg5 & 4) {
-        func_10010E78(sound, arg1, arg2, 0, 0, -1, arg0->x, arg0->y, arg0->z, arg3, (s16)arg4);
-        if (!(arg5 & 8)) {
-            arg0->sound = 0;
+    if (flags & 4) {
+        func_10010E78(sound, soundId, volume, 0, 0, -1, emitter->x, emitter->y, emitter->z, nearDistance, (s16)farDistance);
+        if (!(flags & 8)) {
+            emitter->sound = 0;
         }
-    } else if (arg5 & 2) {
+    } else if (flags & 2) {
         if (sound != 0) {
             func_1001123C(sound);
             sound = 0;
         }
-        arg0->sound = func_10010E78(sound, arg1, arg2, 0, 0, -1, arg0->x, arg0->y, arg0->z, arg3, (s16)arg4);
+        emitter->sound = func_10010E78(sound, soundId, volume, 0, 0, -1, emitter->x, emitter->y, emitter->z, nearDistance, (s16)farDistance);
     } else {
         if (sound != 0) {
             func_1001123C(sound);
         }
-        arg0->sound = func_1000FA64(arg1, arg0->x, arg0->y, arg0->z, arg2, (s16)arg4, arg3,
-                                    func_15114CC4, (s32)arg0, 0, 0, 0);
+        emitter->sound = func_1000FA64(soundId, emitter->x, emitter->y, emitter->z, volume, (s16)farDistance, nearDistance,
+                                       func_15114CC4, (s32)emitter, 0, 0, 0);
     }
 }
 
-extern s32 func_1001001C(s32 (*arg0)(void *, s32, s32 *, s32), s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 func_1001001C(s32 (*callback)(Game13F9D0SoundVoice *, s32, s32 *, s32), s32 emitter, s32 arg2, s32 arg3, s32 arg4);
 
-void func_15114F04(s32 arg0, s32 arg1, s32 arg2) {
-    func_1001001C(func_15114CC4, arg0, 0, arg1, arg2);
+void func_15114F04(s32 emitter, s32 arg1, s32 arg2) {
+    func_1001001C(func_15114CC4, emitter, 0, arg1, arg2);
 }
 /* Call context: func_150AD770: unique active project prototype */
 void func_150AD770(void);
@@ -926,16 +819,16 @@ extern s32 D_800DBFA4;
 void func_15114F44(s32 arg0, s32 arg1, s32 arg2) {
     s32 i;
     s32 j;
-    Game13F9D0PtrTriple *entries;
+    Game13F9D0PtrTriple *triangles;
 
     if ((currentLevel == 0x12) || (currentLevel == 0x36) || (currentLevel == 0x13)) {
         for (i = 0; i < 2; i++) {
-            entries = D_800DBDD8[i];
+            triangles = D_800DBDD8[i];
             for (j = 0; j < slotTriangleCount[i]; j++) {
-                if (((entries[j].a & 0xF0000000) != 0x80000000) ||
-                    ((entries[j].b & 0xF0000000) != 0x80000000) ||
-                    ((entries[j].c & 0xF0000000) != 0x80000000) ||
-                    (entries[j].a & 3) || (entries[j].b & 3) || (entries[j].c & 3)) {
+                if (((triangles[j].a & 0xF0000000) != 0x80000000) ||
+                    ((triangles[j].b & 0xF0000000) != 0x80000000) ||
+                    ((triangles[j].c & 0xF0000000) != 0x80000000) ||
+                    (triangles[j].a & 3) || (triangles[j].b & 3) || (triangles[j].c & 3)) {
                     activityCode = 0x0C00005A;
                     func_150AD770();
                 }
