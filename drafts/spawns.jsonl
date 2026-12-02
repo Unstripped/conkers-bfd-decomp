@@ -282,3 +282,11 @@
 {"ts":"2026-12-02T19:12:06Z","spawn_key":"decomp-lead-3.Cleanfunc_150E4550","agent":"Cleanfunc_150E4550","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-02T19:33:19Z","spawn_key":"decomp-lead-3.Cleanfunc_15036570","agent":"Cleanfunc_15036570","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-02T19:36:32Z","spawn_key":"decomp-lead-3.D8Q","agent":"D8Q","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T19:48:38Z","spawn_key":"decomp-lead-3.Cleanfunc_1514A594","agent":"Cleanfunc_1514A594","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T19:55:14Z","spawn_key":"decomp-lead-3.D8R","agent":"D8R","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T19:59:08Z","spawn_key":"decomp-lead-3.D8S","agent":"D8S","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T19:59:36Z","spawn_key":"decomp-lead-3.D8T","agent":"D8T","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T20:30:10Z","spawn_key":"decomp-lead-3.KD9","agent":"KD9","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T20:42:41Z","spawn_key":"decomp-lead-3.D8U","agent":"D8U","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T20:52:57Z","spawn_key":"decomp-lead-3.Cleanfunc_150CE150","agent":"Cleanfunc_150CE150","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-02T21:09:45Z","spawn_key":"decomp-lead-3.Cleanfunc_1511C548","agent":"Cleanfunc_1511C548","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
