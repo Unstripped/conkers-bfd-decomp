@@ -13,7 +13,7 @@
 
 void *func_10022EC0(void *, const void *, u32);
 struct ColourFramebufferEffect;
-struct ColourFramebufferEffect *func_1515FF74(void *, s32, u8); // FAKE: callee prototype steer (call passes 3 args, u8 arg2 kept in a2)
+struct ColourFramebufferEffect *func_1515FF74(void *, s32, u8, s32);
 extern f32 D_800A07FC;
 
 typedef struct GameFB600Descriptor {
@@ -35,13 +35,11 @@ typedef struct GameFB600Payload {
     u8 pad15[0x8F0 - 0x15];
 } GameFB600Payload;
 
-void *func_150CE150(void *arg0, s16 arg1, u8 arg2) {
+void *func_150CE150(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
     GameFB600Descriptor descriptor;
     GameFB600Payload payload;
     void *effect;
 
-    effect = &arg0; // FAKE: keeps arg0 in its home
-    effect = &arg1; // FAKE: keeps arg1 in its home
     if (arg0 == NULL) {
         return NULL;
     }
@@ -55,10 +53,10 @@ void *func_150CE150(void *arg0, s16 arg1, u8 arg2) {
     payload.timer = 10000;
     payload.state = 0;
     payload.owner = arg0;
-    payload.type = *(u8 *)((u8 *)arg0 + 0x3B);
-    effect = func_1515FF74(&descriptor, 0x8F0, arg2);
+    payload.type = ((u8 *)arg0)[0x3B];
+    effect = func_1515FF74(&descriptor, sizeof(payload), arg2, arg3);
     if (effect != NULL) {
-        return func_10022EC0((u8 *)effect + 0x18, &payload, 0x8F0);
+        return func_10022EC0((u8 *)effect + 0x18, &payload, sizeof(payload));
     }
 }
 typedef struct {

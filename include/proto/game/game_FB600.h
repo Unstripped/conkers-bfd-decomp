@@ -4,7 +4,7 @@
 #include "types.h"
 struct GameFB600Actor;
 #ifndef PROTO_SKIP_func_150CE150
-void *func_150CE150(void *, s16, u8);
+void *func_150CE150(void *, s16, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150CE200
 s32 func_150CE200(struct GameFB600Actor *);
