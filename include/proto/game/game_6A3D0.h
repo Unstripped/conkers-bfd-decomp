@@ -9,7 +9,7 @@ s32 modelLoadBank01Resources(s32, s32, void *, s32, s32);
 void func_1503D368(s8 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1503D438
-void func_1503D438(s32 *, s32);
+void func_1503D438(u32 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1503D45C
 void func_1503D45C(s32 *, s32);

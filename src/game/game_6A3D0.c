@@ -1,4 +1,5 @@
 #include "types.h"
+#include <PR/gbi.h>
 
 /*
  * Reviewed source unit: src/game/game_6A3D0.c
@@ -8,7 +9,7 @@
 typedef struct M6A3D0ModelHeader {
     void *unk0;
     u32 unk4;
-    u32 **unk8;
+    u32 *unk8;
     u32 unkC;
     s32 unk10;
     u32 unk14;
@@ -21,8 +22,16 @@ typedef struct M6A3D0ModelHeader {
     u8 pad30[8];
 } M6A3D0ModelHeader;
 
+/* One 8-byte F3DEX2 display-list command: opcode byte, parameter bytes, address word. */
+typedef struct Game6A3D0DlCommand {
+    s8 opcode;
+    u8 unk1[2];
+    u8 index;
+    u32 address;
+} Game6A3D0DlCommand;
+
 s32 *func_1502B6BC(u32 *, s32, s32, s32, s32, s32);
-void func_1503D438(s32 *, s32);
+void func_1503D438(u32 *, s32);
 void func_1503D368(s8 *, s32);
 s32 func_1503DC3C(s32);
 void func_1510CE60(s32, s32, s32, s32, void *);
@@ -34,8 +43,8 @@ s32 func_1503D660(s32, s32);
 void func_1503DD1C(s32);
 void func_10004074(void *);
 extern s32 modelStreamBase[];
-extern void *modelVertexGroupStarts[];
-extern u32 **modelDisplayLists[];
+extern s32 *modelVertexGroupStarts[];
+extern u32 *modelDisplayLists[];
 extern u32 *D_800C48F0[];
 extern s32 D_800C4BE0[];
 extern u8 *modelTextureEntries[];
@@ -86,12 +95,12 @@ s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadText
     D_800C57A0[modelIndex] = (tmp - (u32)hdr - 0x38) >> 4;
     D_800C4778[modelIndex] = hdr->unkC >> 2;
     for (i = 0; i < D_800C4778[modelIndex]; i++) {
-        func_1503D438((s32 *)&modelDisplayLists[modelIndex][i], (s32)hdr);
+        func_1503D438(&modelDisplayLists[modelIndex][i], (s32)hdr);
         func_1503D368((s8 *)modelDisplayLists[modelIndex][i], (s32)hdr);
     }
-    tmp = hdr->unk2C >> 2;
+    tmp = hdr->unk2C >> 2; // ORIG: tmp holds the vertex block end, then this loop bound: the target stores both to its home sp+0x68 (0x174/0x17C, 0x220)
     for (i = 0; i < tmp; i++) {
-        func_1503D438((s32 *)&D_800C48F0[modelIndex][i], (s32)hdr);
+        func_1503D438(&D_800C48F0[modelIndex][i], (s32)hdr);
         func_1503D368((s8 *)D_800C48F0[modelIndex][i], (s32)hdr);
     }
     D_800C5628[modelIndex] = hdr->unk1C / 12;
@@ -142,18 +151,18 @@ s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadText
 
 void func_1503D368(s8 *displayList, s32 baseAddress) {
     s32 i;
-    s8 *entry;
+    Game6A3D0DlCommand *entry;
 
     if (displayList != NULL) {
         for (i = 0; displayList[i << 3] != -0x21; i++) {
-            entry = &displayList[i << 3];
-            switch (entry[0]) {
+            entry = (Game6A3D0DlCommand *)&displayList[i << 3];
+            switch (entry->opcode) {
             case 1:
-                func_1503D438((s32 *)&entry[4], baseAddress);
+                func_1503D438(&entry->address, baseAddress);
                 break;
             case -0x24:
-                if ((u8)entry[3] == 0xE) {
-                    func_1503D438((s32 *)&entry[4], baseAddress);
+                if (entry->index == 0xE) {
+                    func_1503D438(&entry->address, baseAddress);
                 }
                 break;
             }
@@ -164,7 +173,7 @@ void func_1503D368(s8 *displayList, s32 baseAddress) {
  * Only nonzero values with (value & 0x0F000000) == 0 receive the base address.
  * See docs/evidence/assets/naming/actor_representation_asset_semantics.md.
  */
-void func_1503D438(s32 *offsetSlot, s32 baseAddress) {
+void func_1503D438(u32 *offsetSlot, s32 baseAddress) {
     s32 offset;
 
     offset = *offsetSlot;
@@ -198,7 +207,7 @@ void func_1503D484(u8 *routeRecord, s32 modelIndex) {
     if (*(u16 *)routeRecord != 0x3E7) {
         do {
             if (*(s32 *)((u8 *)routeRecord + 4) != 0) {
-                func_1503D438((s32 *)((u8 *)routeRecord + 4), (s32)routeBase);
+                func_1503D438((u32 *)((u8 *)routeRecord + 4), (s32)routeBase);
             }
             routeRecord += 8;
         } while (*(u16 *)routeRecord != 0x3E7);
@@ -207,7 +216,7 @@ void func_1503D484(u8 *routeRecord, s32 modelIndex) {
 }
 extern u8 *D_80084410[];
 extern u8 D_80098888[];
-extern s32 modelDataTable[];
+extern void *modelDataTable[];
 
 void func_1503D510(s32 modelIndex) {
     s32 i;
@@ -240,8 +249,10 @@ s32 func_1503D5F0(s32 modelIndex) {
     }
     return modelIndex;
 }
+/* Animation resource header; its offsets relocate against the header, and the
+ * table keeps the address just past it (route records, func_1503D484). */
 typedef struct Game6A3D0Resource {
-    u8 *field0;
+    s32 *entries;
     u8 *field4;
     u8 *field8;
     u8 padC[4];
@@ -252,36 +263,36 @@ void func_1503D45C(s32 *, s32);
 void func_1503D484(u8 *, s32);
 void func_1503D510(s32);
 
+/* The resource header held in modelDataTable[model] while it is relocated. */
+#define GAME6A3D0_RESOURCE(model) ((Game6A3D0Resource *)modelDataTable[model])
+
 s32 func_1503D660(s32 modelIndex, s32 arg1) {
     u32 size;
-    void ***slot;
-    void **data;
+    Game6A3D0Resource *resource;
 
-    slot = (void ***)&modelDataTable[modelIndex];
-    if (*slot != 0) {
+    if (modelDataTable[modelIndex] != NULL) {
         return 0;
     }
-    data = (void **)func_1503D5F0(modelIndex);
-    data = (void **)func_1502B5C8(&size, 2, 0xF, data);
-    if (data == 0) {
-        *slot = 0;
+    resource = func_1502B5C8(&size, 2, 0xF, func_1503D5F0(modelIndex));
+    if (resource == NULL) {
+        modelDataTable[modelIndex] = NULL;
         modelAnimationCounts[modelIndex] = 0;
         func_1503D510(modelIndex);
         return 4;
     }
-    *slot = data;
-    if ((*slot)[0] != 0) {
-        (*slot)[0] = (u8 *)*slot + (s32)(*slot)[0];
-        func_1503D45C((*slot)[0], (s32)((u8 *)*slot + 0x10));
+    modelDataTable[modelIndex] = resource;
+    if (GAME6A3D0_RESOURCE(modelIndex)->entries != NULL) {
+        GAME6A3D0_RESOURCE(modelIndex)->entries = (s32 *)((u8 *)modelDataTable[modelIndex] + (s32)GAME6A3D0_RESOURCE(modelIndex)->entries);
+        func_1503D45C(GAME6A3D0_RESOURCE(modelIndex)->entries, (s32)(GAME6A3D0_RESOURCE(modelIndex) + 1));
     }
-    if ((*slot)[1] != 0) {
-        (*slot)[1] = (u8 *)*slot + (s32)(*slot)[1];
+    if (GAME6A3D0_RESOURCE(modelIndex)->field4 != NULL) {
+        GAME6A3D0_RESOURCE(modelIndex)->field4 = (u8 *)modelDataTable[modelIndex] + (s32)GAME6A3D0_RESOURCE(modelIndex)->field4;
     }
-    if ((*slot)[2] != 0) {
-        (*slot)[2] = (u8 *)*slot + (s32)(*slot)[2];
+    if (GAME6A3D0_RESOURCE(modelIndex)->field8 != NULL) {
+        GAME6A3D0_RESOURCE(modelIndex)->field8 = (u8 *)modelDataTable[modelIndex] + (s32)GAME6A3D0_RESOURCE(modelIndex)->field8;
     }
-    *slot = (void **)((u8 *)*slot + 0x10);
-    func_1503D484((u8 *)*slot, modelIndex);
+    modelDataTable[modelIndex] = GAME6A3D0_RESOURCE(modelIndex) + 1;
+    func_1503D484(modelDataTable[modelIndex], modelIndex);
     func_1503D510(modelIndex);
     return 0;
 }
@@ -310,35 +321,43 @@ s32 func_1503D774(s32 modelIndex, void *arg1) {
 }
 void *func_10003C40(s32, s32, s32, s32);
 
-s32 func_1503D804(s32 arg0) {
-    s32 count;
-    s32 selected = -1;
-    u8 *source;
-    u8 *destination;
+/* One saved vertex texture coordinate pair. */
+typedef struct Game6A3D0TexCoord {
+    s16 s;
+    s16 t;
+} Game6A3D0TexCoord;
 
-    if (arg0 == 0x24) {
+/* Copy a model's vertex texture coordinates into modelSavedTexCoords: only
+ * model 0x24 has a saved set (0x5E vertices from vertex group 0). */
+s32 func_1503D804(s32 modelIndex) {
+    s32 count;
+    s32 group = -1;
+    Vtx *source;
+    Game6A3D0TexCoord *destination;
+
+    if (modelIndex == 0x24) {
         count = 0x5E;
-        selected = 0;
+        group = 0;
     } else {
         count = 0;
     }
     if (count == 0) {
         return 0;
     }
-    if (modelSavedTexCoords[arg0] != 0) {
+    if (modelSavedTexCoords[modelIndex] != NULL) {
         return 0;
     }
-    source = (u8 *)modelStreamBase[arg0];
-    if (selected != -1) {
-        source += *(s32 *)((u8 *)modelVertexGroupStarts[arg0] + selected * 4) * 0x10;
+    source = (Vtx *)modelStreamBase[modelIndex];
+    if (group != -1) {
+        source += modelVertexGroupStarts[modelIndex][group];
     }
-    if ((modelSavedTexCoords[arg0] = func_10003C40(count * 4, 1, 0, 2)) == 0) {
+    if ((modelSavedTexCoords[modelIndex] = func_10003C40(count * sizeof(Game6A3D0TexCoord), 1, 0, 2)) == NULL) {
         return 1;
     }
-    destination = modelSavedTexCoords[arg0];
-    for (arg0 = 0; arg0 < count; arg0++) { // FAKE: the model index parameter is reused as the copy loop counter; a separate counter local grows the frame by 8 bytes (fdiff 1)
-        *(s16 *)(destination + arg0 * 4) = *(s16 *)(((u8 (*)[0x10])source)[arg0] + 8);
-        *(s16 *)(destination + arg0 * 4 + 2) = *(s16 *)(((u8 (*)[0x10])source)[arg0] + 0xA);
+    destination = modelSavedTexCoords[modelIndex];
+    for (modelIndex = 0; modelIndex < count; modelIndex++) { // FAKE: the model index parameter is reused as the copy loop counter; a separate counter local grows the frame by 8 bytes (fdiff 1)
+        destination[modelIndex].s = source[modelIndex].v.tc[0];
+        destination[modelIndex].t = source[modelIndex].v.tc[1];
     }
     return 0;
 }
@@ -356,7 +375,7 @@ void func_1503D984(s32 model) {
 
     count = 0;
     for (i = 0; i < GAME6A3D0_DL_LAYERS; i++) {
-        dl = modelDisplayLists[model][i];
+        dl = (u32 *)modelDisplayLists[model][i];
         for (j = 0; (cmd = dl[j * 2] >> 24) != -0x21; j++) {
             if (cmd == 5) {
                 count += 1;
@@ -420,7 +439,7 @@ s32 func_1503DA9C(u8 *actor, s32 modelIndex, s32 arg2, s32 loadTextures) {
         if (loadTextures != 0 && D_800C5628[modelIndex] != 0 && *(u32 *)modelTextureEntries[modelIndex] < 0x10000000U) {
             result = func_1503DC3C(modelIndex);
             for (i = 0; i < D_800C4778[modelIndex]; i++) {
-                dl = modelDisplayLists[modelIndex][i];
+                dl = (u32 *)modelDisplayLists[modelIndex][i];
                 func_1510CE60((s32)dl, 0, 0, 0x3E, 0);
             }
         }
