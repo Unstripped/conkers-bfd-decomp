@@ -400,13 +400,11 @@ extern s16 textBlockIndex;
 extern s32 menuStateTimer;
 
 s32 func_151EB96C(s32 dl) {
-    s32 pad1; // FAKE: frame
-    s32 pad2; // FAKE: frame
+    s32 x;
+    s32 firstX;
     s32 count;
     s16 index;
     s16 alpha;
-    s32 x;
-    s32 firstX;
     u8 opacity;
     s32 spacing;
     u8 *text;
@@ -1070,8 +1068,7 @@ void func_151EDF4C(void) {
     Game215960ResourceHeader *resource;
     Game215960Command *command;
     s32 opcode;
-    s32 pad1; // FAKE: frame
-    s32 pad2; // FAKE: frame
+    s32 pad[2];
 
     D_80090138 = 0;
     D_800E0C7C = (Game215960ResourceState *)func_10003C40(0x1A8, 1, 0, 0);
