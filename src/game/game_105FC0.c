@@ -24,16 +24,18 @@ extern f32 D_800A0B40;
 extern f32 D_800A0B44;
 extern u8 multiplayerActive;
 
-void func_150D8B10(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)arg1 + 0) = (f32) *(f32 *)((u8 *)arg0 + 0x14);
-    *(f32 *)((u8 *)arg1 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 0x18) + 20.0f);
-    *(f32 *)((u8 *)arg1 + 8) = (f32) *(f32 *)((u8 *)arg0 + 0x1C);
+void func_150D8B10(void *actor, void *position) {
+    Vec3f *out = position;
+
+    out->x = *(f32 *)((u8 *)actor + 0x14);
+    out->y = *(f32 *)((u8 *)actor + 0x18) + 20.0f;
+    out->z = *(f32 *)((u8 *)actor + 0x1C);
 }
 
-void func_150D8B3C(void *arg0, void *arg1) {
+void func_150D8B3C(void *actor, void *direction) {
     Vec3f first;
     Vec3f second;
-    actorGetFacingBasis(arg0, &first, &second, arg1,
+    actorGetFacingBasis(actor, &first, &second, direction,
                   (multiplayerActive != 0) ? D_800A0B40 : D_800A0B44);
 }
 typedef struct Game105FC0Spawn {
@@ -69,26 +71,26 @@ s32 func_151EF610(void);
 extern f32 D_800A0B48;
 extern s32 currentLevel;
 
-void func_150D8B88(void *arg0) {
+void func_150D8B88(void *actor) {
     Game105FC0Spawn spawn;
-    void *object;
+    void *effect;
     Game105FC0Payload payload;
     Vec3f position;
-    void *entity;
+    void *playerRecord;
 
-    if (*(void **)((u8 *)arg0 + 0x31C) != 0) {
+    if (*(void **)((u8 *)actor + 0x31C) != 0) {
         if (currentLevel == 0xA) {
             func_1000D96C(0xA, 0x37, 0);
         }
-        func_150D8B10(arg0, &spawn.position);
+        func_150D8B10(actor, &spawn.position);
         payload.timer = 0;
         payload.flags = 1;
-        payload.owner = arg0;
-        payload.kind = *(u8 *)((u8 *)arg0 + 0x3B);
+        payload.owner = actor;
+        payload.kind = *(u8 *)((u8 *)actor + 0x3B);
         position = spawn.position;
         payload.first = position;
         payload.second = position;
-        func_150D8B3C(arg0, &payload.velocity);
+        func_150D8B3C(actor, &payload.velocity);
         payload.value3C = D_800A0B48;
         payload.sound = func_10010F88((func_151EF610() % 2) + 0x1B6, 0x7FFFU, 0, 0, 0, 0, 0, 0, 500, 5000);
         payload.value34 = 0.0f;
@@ -97,8 +99,8 @@ void func_150D8B88(void *arg0) {
         payload.offset.y = 0.0f;
         payload.offset.z = 0.0f;
         payload.value38 = -16384.0f;
-        entity = *(void **)((u8 *)arg0 + 0x31C);
-        if (entity != 0 && *(u8 *)((u8 *)entity + 0x84) != 0) {
+        playerRecord = *(void **)((u8 *)actor + 0x31C);
+        if (playerRecord != 0 && *(u8 *)((u8 *)playerRecord + 0x84) != 0) {
             payload.flags &= 0xFFFE;
         }
         spawn.rate = 0x32;
@@ -107,9 +109,9 @@ void func_150D8B88(void *arg0) {
         spawn.mode = 2;
         spawn.kind = 5;
         spawn.flags = 0;
-        object = func_15147A80(&spawn, (void *)0x50, 0x24, 0xE, 1, 0x11, 3, 0xFF, 0, 0xFF, 1);
-        if (object != 0) {
-            func_10022EC0(*(void **)((u8 *)object + 0x98), &payload, 0x50U);
+        effect = func_15147A80(&spawn, (void *)0x50, 0x24, 0xE, 1, 0x11, 3, 0xFF, 0, 0xFF, 1);
+        if (effect != 0) {
+            func_10022EC0(*(void **)((u8 *)effect + 0x98), &payload, 0x50U);
         }
     }
 }
@@ -117,21 +119,21 @@ extern f32 D_800A0B4C;
 extern f32 D_800A0B50;
 
 
-void func_150D8D84(Vec3f *arg0, Vec3f *arg1, f32 arg2) {
-    Vec3f sp4;
+void func_150D8D84(Vec3f *position, Vec3f *velocity, f32 time) {
+    Vec3f oldVelocity;
 
-    sp4 = *arg1;
-    arg1->y += D_800A0B4C * arg2;
-    arg0->x += sp4.x * arg2;
-    arg0->y += (sp4.y * arg2) + (D_800A0B50 * arg2 * arg2);
-    arg0->z += sp4.z * arg2;
+    oldVelocity = *velocity;
+    velocity->y += D_800A0B4C * time;
+    position->x += oldVelocity.x * time;
+    position->y += (oldVelocity.y * time) + (D_800A0B50 * time * time);
+    position->z += oldVelocity.z * time;
 }
-void func_150D8E1C(void *arg0) {
-    *(s8 *)((u8 *)arg0 + 0x30) = 0;
-    *(u16 *)((u8 *)arg0 + 0x1E) &= 0xFFFD;
-    *(u16 *)((u8 *)arg0 + 0x1E) |= 8;
-    *(u16 *)((u8 *)arg0 + 0x1E) |= 1;
-    *(s16 *)((u8 *)arg0 + 0x1C) = 0x28;
+void func_150D8E1C(void *trail) {
+    *(s8 *)((u8 *)trail + 0x30) = 0;
+    *(u16 *)((u8 *)trail + 0x1E) &= 0xFFFD;
+    *(u16 *)((u8 *)trail + 0x1E) |= 8;
+    *(u16 *)((u8 *)trail + 0x1E) |= 1;
+    *(s16 *)((u8 *)trail + 0x1C) = 0x28;
 }
 typedef struct Game105FC0Sub {
     u8 pad0[0x1AA];
@@ -177,31 +179,31 @@ typedef struct Game105FC0TrailRecord {
     f32 texture;
 } Game105FC0TrailRecord;
 
-s32 func_150D8E4C(Game105FC0State *arg0) {
+s32 func_150D8E4C(Game105FC0State *trail) {
     Game105FC0Timer *timer;
     Game105FC0TrailRecord *samples;
 
-    timer = arg0->timer;
-    samples = (Game105FC0TrailRecord *)arg0->samples;
-    if ((arg0->mode < 2) && (arg0->flags & 8)) {
+    timer = trail->timer;
+    samples = (Game105FC0TrailRecord *)trail->samples;
+    if ((trail->mode < 2) && (trail->flags & 8)) {
         return 0;
     } else {
-        s32 index = arg0->current;
+        s32 index = trail->current;
 
-        while (index != arg0->stop) {
+        while (index != trail->stop) {
             index--;
             if (index < 0) {
-                index = arg0->capacity - 1;
+                index = trail->capacity - 1;
             }
             func_150D8D84(&samples[index].position, &samples[index].velocity, frameDelta);
         }
     }
-    if (arg0->mode > 0) {
-        arg0->position = samples[arg0->stop].position;
+    if (trail->mode > 0) {
+        trail->position = samples[trail->stop].position;
     } else {
-        arg0->position.x = 0.0f;
-        arg0->position.y = 0.0f;
-        arg0->position.z = 0.0f;
+        trail->position.x = 0.0f;
+        trail->position.y = 0.0f;
+        trail->position.z = 0.0f;
     }
     timer->count += frameTicks;
     if (timer->count >= 0x3D) {
@@ -268,7 +270,7 @@ extern f32 D_800A0B5C;
 extern f32 D_800A0B60;
 extern f32 D_800A0B64;
 
-s32 func_150D8FAC(D2F1TrailState *arg0) {
+s32 func_150D8FAC(D2F1TrailState *trail) {
     D2F1TrailTimer *timer;
     D2F1TrailRecord *samples;
     D2F1TrailOwner *owner;
@@ -286,18 +288,18 @@ s32 func_150D8FAC(D2F1TrailState *arg0) {
     Vec3f curVel;
     f32 temp;
 
-    timer = arg0->timer;
-    samples = arg0->samples;
+    timer = trail->timer;
+    samples = trail->samples;
     owner = timer->owner;
     if (owner->sub->mode != 3 || owner->count <= 0) {
-        func_150D8E1C(arg0);
+        func_150D8E1C(trail);
     }
     if (owner->active == 0 || owner->kind != timer->kind) {
         return 0;
     }
     func_150D8B10(owner, &pos);
     func_150D8B3C(owner, &vel);
-    arg0->origin = pos;
+    trail->origin = pos;
     if (timer->flags & 1) {
         u16 flags;
 
@@ -343,7 +345,7 @@ s32 func_150D8FAC(D2F1TrailState *arg0) {
         do {
             D2F1TrailRecord *rec;
 
-            rec = &samples[arg0->current];
+            rec = &samples[trail->current];
             rec->pos = curPos;
             rec->vel.x = timer->scale * curVel.x;
             rec->vel.y = timer->scale * curVel.y;
@@ -352,18 +354,18 @@ s32 func_150D8FAC(D2F1TrailState *arg0) {
             rec->alpha = 0xFF;
             rec->unk20 = 0.0f;
             func_150D8D84(&rec->pos, &rec->vel, time);
-            arg0->current++;
+            trail->current++;
             time -= step;
-            if (arg0->current == arg0->capacity) {
-                arg0->current = 0;
+            if (trail->current == trail->capacity) {
+                trail->current = 0;
             }
-            arg0->mode++;
-            if (arg0->current == arg0->stop) {
-                arg0->stop++;
-                if (arg0->stop == arg0->capacity) {
-                    arg0->stop = 0;
+            trail->mode++;
+            if (trail->current == trail->stop) {
+                trail->stop++;
+                if (trail->stop == trail->capacity) {
+                    trail->stop = 0;
                 }
-                arg0->mode--;
+                trail->mode--;
             }
             curPos.x += mx;
             curPos.y += my;
@@ -393,7 +395,7 @@ extern u8 D_80091238[];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
 
-Gfx *func_150D9C7C(u8 *arg0, Gfx *arg1, s16 arg2) {
+Gfx *func_150D9C7C(u8 *effect, Gfx *arg1, s16 viewIndex) {
     Game105FC0TrailRecord *records;
     Vec3f next;
     Vec3f cur;
@@ -411,36 +413,36 @@ Gfx *func_150D9C7C(u8 *arg0, Gfx *arg1, s16 arg2) {
     f32 curTexture;
     Vtx_t *vtx;
 
-    if (*(s8 *)(arg0 + 0x2C) < 2) {
+    if (*(s8 *)(effect + 0x2C) < 2) {
         return arg1;
     }
-    state = *(u8 **)(arg0 + 0x98);
-    records = *(Game105FC0TrailRecord **)(arg0 + 0x94);
-    doubleBufferAcquire(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+    state = *(u8 **)(effect + 0x98);
+    records = *(Game105FC0TrailRecord **)(effect + 0x94);
+    doubleBufferAcquire(effect + 0x84, viewIndex, (effect[0x25] * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
     if (vtx == NULL) {
         return arg1;
     }
-    camera = (Vec3f *)cameraGetPosition(arg2);
+    camera = (Vec3f *)cameraGetPosition(viewIndex);
     flag = 1;
     arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80091238, 0, 0, 0, 0, 0x92, 0, 0, &flag, 3);
     arg1 = effectGfxSetGeometryMode(arg1, 0x220005, 0x1D0600);
     arg1 = effectGfxSetCombine(arg1, 0x4E, &flag);
     arg1 = effectGfxSetOtherMode(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
-    if (*(u16 *)(arg0 + 0x1E) & 2) {
-        index = *(s8 *)(arg0 + 0x2E) - 1;
+    if (*(u16 *)(effect + 0x1E) & 2) {
+        index = *(s8 *)(effect + 0x2E) - 1;
         if (index < 0) {
-            index = arg0[0x25] - 1;
+            index = effect[0x25] - 1;
         }
-        cur = *(Vec3f *)(arg0 + 0x10);
+        cur = *(Vec3f *)(effect + 0x10);
         curTexture = *(f32 *)(state + 0x38);
     } else {
-        previous = *(s8 *)(arg0 + 0x2E) - 1;
+        previous = *(s8 *)(effect + 0x2E) - 1;
         if (previous < 0) {
-            previous = arg0[0x25] - 1;
+            previous = effect[0x25] - 1;
         }
         index = previous - 1;
         if (index < 0) {
-            index = arg0[0x25] - 1;
+            index = effect[0x25] - 1;
         }
         cur = records[previous].position;
         curTexture = records[previous].texture;
@@ -548,82 +550,82 @@ Gfx *func_150D9C7C(u8 *arg0, Gfx *arg1, s16 arg2) {
         previous = index;
         index--;
         if (index < 0) {
-            index = arg0[0x25] - 1;
+            index = effect[0x25] - 1;
         }
         cur = records[previous].position;
         next = records[index].position;
         alpha = records[index].alpha;
         curTexture = records[previous].texture;
         nextTexture = records[index].texture;
-    } while (previous != *(s8 *)(arg0 + 0x2D));
+    } while (previous != *(s8 *)(effect + 0x2D));
     return arg1;
 }
-void func_150DA484(void *arg0) {
-    u8 *temp_v0;
-    u16 temp_a1;
+void func_150DA484(void *effect) {
+    u8 *state;
+    u16 sound;
 
-    temp_v0 = *(u8 **)((u8 *)arg0 + 0x98);
-    temp_a1 = *(u16 *)(temp_v0 + 0x30);
-    if (temp_a1 != 0) {
-        func_100111C8(temp_a1 & 0xFFFF, temp_a1);
+    state = *(u8 **)((u8 *)effect + 0x98);
+    sound = *(u16 *)(state + 0x30);
+    if (sound != 0) {
+        func_100111C8(sound & 0xFFFF, sound);
     }
 }
-void func_150DA4B4(void *arg0) {
-    func_150DA484(arg0);
-    func_151478F4(arg0);
+void func_150DA4B4(void *effect) {
+    func_150DA484(effect);
+    func_151478F4(effect);
 }
-void func_150DA4E0(void *arg0) {
-    func_150DA484(arg0);
-    func_15147928(arg0);
+void func_150DA4E0(void *effect) {
+    func_150DA484(effect);
+    func_15147928(effect);
 }
 
-void func_150DA50C(u8 *arg0, u8 *arg1, u8 arg2) {
-    s32 temp_v1;
-    u8 *temp_v0;
+void func_150DA50C(u8 *effect, u8 *payload, u8 message) {
+    s32 messageType;
+    u8 *state;
 
-    temp_v0 = *(u8 **)(arg0 + 0x98);
-    temp_v1 = arg2;
-    if (temp_v1 == 0x44) {
-        if ((*(s32 *)temp_v0 == *(s32 *)arg1) || (temp_v0[4] == arg1[4])) {
-            u8 *dst = temp_v0;
+    state = *(u8 **)(effect + 0x98);
+    messageType = message;
+    if (messageType == 0x44) {
+        if ((*(s32 *)state == *(s32 *)payload) || (state[4] == payload[4])) {
+            u8 *dst = state;
 
-            *(f32 *)(dst + 0x3C) = *(f32 *)(arg1 + 8);
+            *(f32 *)(dst + 0x3C) = *(f32 *)(payload + 8);
         }
-    } else if (temp_v1 == 0) {
-        temp_v1 = *(s32 *)arg1;
-        if ((temp_v1 == *(s32 *)temp_v0) || (arg1[4] == temp_v0[4])) {
-            effectNodeDestroy(arg0);
+    } else if (messageType == 0) {
+        messageType = *(s32 *)payload;
+        if ((messageType == *(s32 *)state) || (payload[4] == state[4])) {
+            effectNodeDestroy(effect);
         }
-    } else if (temp_v1 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)temp_v0) {
-            *(s32 *)temp_v0 = *(s32 *)(arg1 + 4);
-            temp_v0[4] = arg1[9];
-        } else if (*(s32 *)(arg1 + 4) == *(s32 *)temp_v0) {
-            u8 *dst = temp_v0;
+    } else if (messageType == 0x2D) {
+        if (*(s32 *)payload == *(s32 *)state) {
+            *(s32 *)state = *(s32 *)(payload + 4);
+            state[4] = payload[9];
+        } else if (*(s32 *)(payload + 4) == *(s32 *)state) {
+            u8 *dst = state;
 
-            *(s32 *)dst = *(s32 *)arg1;
-            dst[4] = arg1[8];
+            *(s32 *)dst = *(s32 *)payload;
+            dst[4] = payload[8];
         }
     }
 }
 void func_15147D64(void *, u8);
 
-void func_150DA5EC(void *arg0, f32 arg1) {
+void func_150DA5EC(void *actor, f32 value) {
     struct {
         void *object;
         u8 type;
         f32 value;
     } packet;
 
-    packet.object = arg0;
-    packet.type = *(u8 *)((u8 *)arg0 + 0x3B);
-    packet.value = arg1;
+    packet.object = actor;
+    packet.type = *(u8 *)((u8 *)actor + 0x3B);
+    packet.value = value;
     func_15147D64(&packet, 0x44);
 }
 void func_15131828(s32, s32, s32, s32);
 void func_15131958(void *, f32, s32);
 
-s32 func_150DA628(s32 arg0, s32 arg1) {
+s32 func_150DA628(s32 arg0, s32 unused) {
     struct {
         s32 state;
         s32 pad;
