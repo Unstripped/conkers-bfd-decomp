@@ -2,10 +2,11 @@
 #ifndef PROTO_GAME_GAME_137ED0_H
 #define PROTO_GAME_GAME_137ED0_H
 #include "types.h"
+struct Game137ED0Oscillator;
 #ifndef PROTO_SKIP_func_1510AA20
 void func_1510AA20(s32);
 #endif
 #ifndef PROTO_SKIP_func_1510ADD8
-void func_1510ADD8(void *);
+void func_1510ADD8(struct Game137ED0Oscillator *);
 #endif
 #endif

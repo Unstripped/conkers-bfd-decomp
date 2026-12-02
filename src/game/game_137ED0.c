@@ -10,11 +10,13 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void func_1510AA20(s32 arg0) {
+void ambientParticlesUpdate(s32);
+
+void func_1510AA20(s32 unused) {
     ambientParticlesUpdate(0);
 }
 /* Call context: func_15114D24: unique active declaration in the allowed source */
-void func_15114D24(s32, s32, s32, s16, s32, s32);
+void func_15114D24(void *, s32, s32, s16, s32, s32);
 extern s32 D_800BE3E4;
 extern s32 frameTicks;
 
@@ -101,34 +103,39 @@ void func_1510AA44(void *arg0) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_1510AA44 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_137ED0/func_1510AA44.s")
 
-/* Call context: func_15114D24: unique active project prototype */
-void func_15114D24(s32, s32, s32, s16, s32, s32);
-f32 func_15047C00(f32);                             /* extern */
+f32 func_15047C00(f32);
 extern f32 D_800A26B0;
 extern f32 D_800A26B4;
 extern f32 D_800A26B8;
 
-void func_1510ADD8(void *arg0) {
-    f32 temp_fv0;
-    f32 temp_fv1;
+typedef struct Game137ED0Oscillator {
+    f32 offset;
+    u8 pad4[0x60 - 0x4];
+    f32 offsetDelta;
+    u8 pad64[0x7C - 0x64];
+    s32 halfCycle;
+    f32 phase;
+} Game137ED0Oscillator;
 
-    *(f32 *)((u8 *)arg0 + 0x80) = (f32) (*(f32 *)((u8 *)arg0 + 0x80) + ((D_800A26B0 * (f32) frameTicks) / 60.0f));
-    temp_fv0 = func_15047C00(*(f32 *)((u8 *)arg0 + 0x80));
-    temp_fv1 = temp_fv0 * 10.0f;
-    *(f32 *)((u8 *)arg0 + 0x60) = *(f32 *)((u8 *)arg0 + 0) - temp_fv1;
-    *(f32 *)((u8 *)arg0 + 0) = temp_fv1;
-    if (*(s32 *)((u8 *)arg0 + 0x7C) == 0) {
-        if (*(f32 *)((u8 *)arg0 + 0x80) >= D_800A26B4) {
-            *(s32 *)((u8 *)arg0 + 0x7C) = 1;
-            func_15114D24((s32) arg0, 0x4CA, 0x2EE0, 0xC8, 0x3E8, 4);
+void func_1510ADD8(Game137ED0Oscillator *osc) {
+    f32 offset;
+    f32 period;
+
+    osc->phase += (D_800A26B0 * (f32) frameTicks) / 60.0f;
+    offset = func_15047C00(osc->phase) * 10.0f;
+    osc->offsetDelta = osc->offset - offset;
+    osc->offset = offset;
+    if (osc->halfCycle == 0) {
+        if (osc->phase >= D_800A26B4) {
+            osc->halfCycle = 1;
+            func_15114D24(osc, 0x4CA, 0x2EE0, 0xC8, 0x3E8, 4);
         }
     } else {
-        temp_fv1 = D_800A26B8;
-        temp_fv0 = *(f32 *)((u8 *)arg0 + 0x80);
-        if (temp_fv1 <= temp_fv0) {
-            *(s32 *)((u8 *)arg0 + 0x7C) = 0;
-            *(f32 *)((u8 *)arg0 + 0x80) = (f32) (temp_fv0 - temp_fv1);
-            func_15114D24((s32) arg0, 0x4CB, 0x2EE0, 0xC8, 0x3E8, 4);
+        period = D_800A26B8;
+        if (osc->phase >= period) {
+            osc->halfCycle = 0;
+            osc->phase -= period;
+            func_15114D24(osc, 0x4CB, 0x2EE0, 0xC8, 0x3E8, 4);
         }
     }
 }

@@ -2,20 +2,30 @@
 #ifndef PROTO_GAME_GAME_175250_H
 #define PROTO_GAME_GAME_175250_H
 #include "types.h"
+struct Game175250Trail;
 #ifndef PROTO_SKIP_func_15147DA0
 void *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_151488C4
+s32 func_151488C4(struct Game175250Trail *);
+#endif
 #ifndef PROTO_SKIP_func_15148AF4
-s32 func_15148AF4(void *);
+s32 func_15148AF4(struct Game175250Trail *);
+#endif
+#ifndef PROTO_SKIP_func_15148BA4
+s32 func_15148BA4(struct Game175250Trail *);
+#endif
+#ifndef PROTO_SKIP_func_15148DE0
+s32 func_15148DE0(struct Game175250Trail *);
 #endif
 #ifndef PROTO_SKIP_func_15148EF8
-s32 func_15148EF8(void *, s32, s32, s32);
+s32 func_15148EF8(struct Game175250Trail *, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15148F1C
 void func_15148F1C(u8, f32, f32, f32, s32, s32, s32, f32, s16, f32, f32, u8);
 #endif
 #ifndef PROTO_SKIP_func_151490C8
-s32 func_151490C8(void *);
+s32 func_151490C8(struct Game175250Trail *);
 #endif
 #ifndef PROTO_SKIP_func_15149104
 void func_15149104(void *);

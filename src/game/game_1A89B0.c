@@ -92,47 +92,47 @@ s32 func_1517B6E8(Game36680Record *arg0, Game36680Record *arg1, s32 *arg2, u8 *a
     arg1->z = arg0->z;
     return 0;
 }
-s32 func_1517B7A8(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
-    s32 temp_v0;
+s32 func_1517B7A8(Game36680Record *record, Game36680Record *out, s32 *timer, s32 unused) {
+    s32 time;
 
-    temp_v0 = *arg2;
-    if (temp_v0 >= 0x300) {
-        if (temp_v0 >= 0x501) {
-            *arg2 = temp_v0 - 0x200;
+    time = *timer;
+    if (time >= 0x300) {
+        if (time >= 0x501) {
+            *timer = time - 0x200;
         } else {
-            *arg2 = 0x300;
+            *timer = 0x300;
         }
     }
-    *(s16 *)((u8 *)arg1 + 0) = (s16) *(s16 *)((u8 *)arg0 + 0);
-    *(s16 *)((u8 *)arg1 + 2) = (s16) *(s16 *)((u8 *)arg0 + 2);
-    *(s16 *)((u8 *)arg1 + 4) = (s16) *(s16 *)((u8 *)arg0 + 4);
+    out->x = record->x;
+    out->y = record->y;
+    out->z = record->z;
     return 0;
 }
-s32 func_1517B7F8(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
-    s32 temp_v1;
-    s32 temp_v0;
+s32 func_1517B7F8(Game36680Record *record, Game36680Record *out, s32 *timer, s32 unused) {
+    s32 offset;
+    s32 time;
 
-    temp_v0 = *arg2;
-    if (temp_v0 >= 0xD00) {
+    time = *timer;
+    if (time >= 0xD00) {
         return 1;
     }
-    temp_v1 = temp_v0 - 0x600;
-    if (temp_v0 >= 0x100) {
-        temp_v1 = 0x190000 - (temp_v1 * temp_v1);
-        *(s16 *)((u8 *)arg1 + 2) = (s16) (*(s16 *)((u8 *)arg0 + 2) + (temp_v1 / 7680));
-        temp_v0 = *arg2;
-        if (temp_v0 >= 0x200) {
-            if (temp_v0 >= 0xA01) {
-                *arg2 = temp_v0 - 0x800;
+    offset = time - 0x600;
+    if (time >= 0x100) {
+        offset = 0x190000 - (offset * offset);
+        out->y = record->y + (offset / 7680);
+        time = *timer;
+        if (time >= 0x200) {
+            if (time >= 0xA01) {
+                *timer = time - 0x800;
             } else {
-                *arg2 = 0x200;
+                *timer = 0x200;
             }
         }
     } else {
-        *(s16 *)((u8 *)arg1 + 2) = (s16) *(s16 *)((u8 *)arg0 + 2);
+        out->y = record->y;
     }
-    *(s16 *)((u8 *)arg1 + 0) = (s16) *(s16 *)((u8 *)arg0 + 0);
-    *(s16 *)((u8 *)arg1 + 4) = (s16) *(s16 *)((u8 *)arg0 + 4);
+    out->x = record->x;
+    out->z = record->z;
     return 0;
 }
 extern s32 recordSortAxis;
@@ -197,7 +197,7 @@ extern Gfx billboardSetupList[];
 extern f32 D_800A7248;
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-s32 billboardQuadDraw(Gfx *gdl, s16 arg1, s16 arg2, s16 arg3, f32 angle, s32 radius, s32 height, u8 width, u8 texHeight, s32 texture) {
+s32 billboardQuadDraw(Gfx *gdl, s16 x, s16 y, s16 z, f32 angle, s32 radius, s32 height, u8 width, u8 texHeight, s32 texture) {
     s32 count = billboardQuadsDrawn;
     s16 dx;
     s16 dz;
@@ -213,13 +213,13 @@ s32 billboardQuadDraw(Gfx *gdl, s16 arg1, s16 arg2, s16 arg3, f32 angle, s32 rad
     angle *= D_800A7248;
     dx = func_15047C00(angle) * radius;
     dz = func_15047D60(angle) * radius;
-    v[0].v.ob[0] = v[3].v.ob[0] = arg1 + dx;
-    v[1].v.ob[1] = arg2;
+    v[0].v.ob[0] = v[3].v.ob[0] = x + dx;
+    v[1].v.ob[1] = y;
     v[0].v.ob[1] = v[1].v.ob[1];
-    v[0].v.ob[2] = v[3].v.ob[2] = arg3 - dz;
-    v[1].v.ob[0] = v[2].v.ob[0] = arg1 - dx;
-    v[2].v.ob[1] = v[3].v.ob[1] = arg2 + height + height;
-    v[1].v.ob[2] = v[2].v.ob[2] = arg3 + dz;
+    v[0].v.ob[2] = v[3].v.ob[2] = z - dz;
+    v[1].v.ob[0] = v[2].v.ob[0] = x - dx;
+    v[2].v.ob[1] = v[3].v.ob[1] = y + height + height;
+    v[1].v.ob[2] = v[2].v.ob[2] = z + dz;
     v[1].v.tc[0] = v[2].v.tc[0] = (width << 5) - 1;
     v[2].v.tc[1] = v[3].v.tc[1] = (texHeight << 5) - 1;
     gSPVertex(gdl++, &billboardVertexBuffers[drawBufferIndex][count * 4], 4, 0);
@@ -227,59 +227,59 @@ s32 billboardQuadDraw(Gfx *gdl, s16 arg1, s16 arg2, s16 arg3, f32 angle, s32 rad
     gDPSetTile(gdl++, G_IM_FMT_I, G_IM_SIZ_4b, ((width >> 1) + 7) >> 3, (width * texHeight) >> 2, 1, 0, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
     gDPSetTileSize(gdl++, 1, 0, 0, (width - 1) << G_TEXTURE_IMAGE_FRAC, (texHeight - 1) << G_TEXTURE_IMAGE_FRAC);
     billboardVertexBuffers[drawBufferIndex][count * 4 + 3].v.flag = 0;
-    billboardVertexBuffers[drawBufferIndex][count * 4 + 0].v.flag = billboardVertexBuffers[drawBufferIndex][count * 4 + 1].v.flag = billboardVertexBuffers[drawBufferIndex][count * 4 + 2].v.flag = billboardVertexBuffers[drawBufferIndex][count * 4 + 3].v.flag;
+    billboardVertexBuffers[drawBufferIndex][count * 4].v.flag = billboardVertexBuffers[drawBufferIndex][count * 4 + 1].v.flag = billboardVertexBuffers[drawBufferIndex][count * 4 + 2].v.flag = billboardVertexBuffers[drawBufferIndex][count * 4 + 3].v.flag;
     gSP1Triangle(gdl++, 0, 2, 1, 0);
     gSP1Triangle(gdl++, 0, 3, 2, 0);
     gSPSetGeometryMode(gdl++, G_SHADING_SMOOTH);
     billboardQuadsDrawn++;
     return (s32)gdl;
 }
-void billboardQueuePush(s16 arg0, s16 arg1, s16 arg2, f32 arg3, s32 arg4, s32 arg5, u8 arg6) {
-    s32 temp_v0;
+void billboardQueuePush(s16 x, s16 y, s16 z, f32 yawDegrees, s32 halfWidth, s32 halfHeight, u8 frame) {
+    s32 index;
 
-    temp_v0 = billboardQueueCount;
-    if (temp_v0 < 3) {
-        (&billboardQueue[temp_v0])->x = arg0;
-        (&billboardQueue[temp_v0])->y = arg1;
-        (&billboardQueue[temp_v0])->z = arg2;
-        (&billboardQueue[temp_v0])->yawDegrees = arg3;
-        (&billboardQueue[temp_v0])->halfWidth = arg4;
-        (&billboardQueue[temp_v0])->halfHeight = arg5;
-        (&billboardQueue[temp_v0])->frame = arg6;
-        billboardQueueCount = temp_v0 + 1;
+    index = billboardQueueCount;
+    if (index < 3) {
+        billboardQueue[index].x = x;
+        billboardQueue[index].y = y;
+        billboardQueue[index].z = z;
+        billboardQueue[index].yawDegrees = yawDegrees;
+        billboardQueue[index].halfWidth = halfWidth;
+        billboardQueue[index].halfHeight = halfHeight;
+        billboardQueue[index].frame = frame;
+        billboardQueueCount = index + 1;
     }
 }
-void billboardQueuePushForCamera(s16 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void billboardQueuePushForCamera(s16 x, s16 y, s16 z, s32 camera, s32 halfWidth, s32 halfHeight) {
     billboardQueuePush(
-        arg0,
-        arg1,
-        arg2,
-        *(f32 *)((u8 *)cameras + (arg3 * 0x9A0) + 0x380),
-        arg4,
-        arg5,
+        x,
+        y,
+        z,
+        *(f32 *)((u8 *)cameras + (camera * 0x9A0) + 0x380),
+        halfWidth,
+        halfHeight,
         billboardAnimationTimer >> 3);
 }
-s32 billboardQueueFlush(s32 arg0, s32 arg1) {
+s32 billboardQueueFlush(s32 gdl, s32 textures) {
     s32 saved;
-    s32 v;
+    s32 timer;
 
     saved = billboardQuadsDrawn;
     billboardAnimationTimer += 5;
-    v = billboardAnimationTimer;
-    if (v >= 200) {
-        billboardAnimationTimer = v - 200;
+    timer = billboardAnimationTimer;
+    if (timer >= 200) {
+        billboardAnimationTimer = timer - 200;
     }
     while (billboardQueueCount != 0) {
         billboardQueueCount--;
-        if (arg1 != 0) {
-            arg0 = billboardQuadDraw((Gfx *)arg0, billboardQueue[billboardQueueCount].x, billboardQueue[billboardQueueCount].y,
-                                 billboardQueue[billboardQueueCount].z, billboardQueue[billboardQueueCount].yawDegrees,
-                                 (u16)billboardQueue[billboardQueueCount].halfWidth, (u16)billboardQueue[billboardQueueCount].halfHeight, 0x10,
-                                 0x20, ((billboardQueue[billboardQueueCount].frame * 0x280) << 1) + arg1);
+        if (textures != 0) {
+            gdl = billboardQuadDraw((Gfx *)gdl, billboardQueue[billboardQueueCount].x, billboardQueue[billboardQueueCount].y,
+                                    billboardQueue[billboardQueueCount].z, billboardQueue[billboardQueueCount].yawDegrees,
+                                    (u16)billboardQueue[billboardQueueCount].halfWidth, (u16)billboardQueue[billboardQueueCount].halfHeight, 0x10,
+                                    0x20, ((billboardQueue[billboardQueueCount].frame * 0x280) << 1) + textures);
         }
     }
     billboardQuadsDrawn = saved;
-    return arg0;
+    return gdl;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1A89B0/func_1517D7B0.s")
 typedef struct Game1A89B0ActiveRecord {
@@ -318,8 +318,8 @@ void func_1517DE5C(void) {
         }
     }
 }
-void func_1517E05C(s32 arg0, s32 arg1, s32 arg2) {
-    D_800DD470[0] = arg0;
-    D_800DD470[1] = arg1;
-    D_800DD470[2] = arg2;
+void func_1517E05C(s32 x, s32 y, s32 z) {
+    D_800DD470[0] = x;
+    D_800DD470[1] = y;
+    D_800DD470[2] = z;
 }
