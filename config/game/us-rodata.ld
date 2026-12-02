@@ -270,6 +270,8 @@ SECTIONS
     {
         *game_1199D0.o(.rodata)
     }
+    /* func_150ED298 literal pool: docs/evidence/data-layout/game_11a680_float_constants.md. */
+    .game_rodata_11a680 0x800A1590 (INFO) : SUBALIGN(4) { *game_11A680.o(.rodata) }
     /* ROM-verified constants: docs/evidence/data-layout/game_155c90_float_constants.md. */
     .game_rodata_155c90 0x800A35B0 (INFO) : SUBALIGN(4) { *game_155C90.o(.rodata) }
     /* func_151108C4 switch and literals: docs/evidence/data-layout/game_13d350_jump_table.md;
@@ -1213,6 +1215,8 @@ ASSERT(SIZEOF(.game_rodata_1a20a0_0) == 0x4, "game_1A20A0 func_15174BF0 literal 
 ASSERT(SIZEOF(.game_rodata_1a20a0_4) == 0x10, "game_1A20A0 radian literal extent changed")
 ASSERT(SIZEOF(.game_rodata_1199d0) == 0x20, "game_1199D0 smoke literal extent changed")
 __game_rodata_1199d0_payload_size = 0x20;
+ASSERT(SIZEOF(.game_rodata_11a680) == 0x20, "game_11A680 func_150ED298 literal extent changed")
+__game_rodata_11a680_payload_size = 0x1C;
 ASSERT(SIZEOF(.game_rodata_156160) == 0x10, "game_156160 camera literal extent changed")
 __game_rodata_156160_payload_size = 0xC;
 ASSERT(SIZEOF(.game_rodata_155c90) == 0x20, "game_155C90 camera blend literal extent changed")
