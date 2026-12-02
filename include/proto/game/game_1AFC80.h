@@ -2,10 +2,17 @@
 #ifndef PROTO_GAME_GAME_1AFC80_H
 #define PROTO_GAME_GAME_1AFC80_H
 #include "types.h"
+struct D8HWaveObject;
 #ifndef PROTO_SKIP_func_151827D0
 void func_151827D0(void);
 #endif
+#ifndef PROTO_SKIP_func_15182C5C
+void func_15182C5C(struct D8HWaveObject *);
+#endif
 #ifndef PROTO_SKIP_func_15182F58
 f32 func_15182F58(s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_15182FDC
+s32 func_15182FDC(void *, s32, s32);
 #endif
 #endif

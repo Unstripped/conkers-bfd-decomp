@@ -79,69 +79,65 @@ void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
 void *func_151C229C(Vec3f *, Vec3f *, s32, Vec3f *, u8, s32, f32, f32, f32, f32, f32, u8, u8 *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
-extern u8 D_800A1640[], D_800A1658[], D_800A1670[];
+extern Vec3f D_800A1640[], D_800A1658[];
+extern u8 D_800A1670[];
 extern f32 D_800A1838, D_800A183C, D_800A1840, D_800A1844;
 extern f32 D_800A1848, D_800A184C, D_800A1850;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150F03F8 CURRENT (5437) */
-s32 func_150F03F8(Game11D830BurstActor *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 result;
+void *func_150F03F8(Game11D830BurstActor *arg0, u8 arg1, u8 arg2, s32 arg3) {
+    void *result;
     Vec3f position;
     Vec3f direction;
-    f32 *inputs[2];
-    f32 *outputs[2];
-    Game11D830Light light;
-    s32 lightPosition[3];
-    Game11D830Motion motion;
-    f32 random2;
-    f32 random1;
-    u32 lifetime;
-    u8 *bone;
 
-    if (arg0 == NULL) return 0;
-    if (((u8 *)&arg1)[3] >= 2) return 0;
-    if (arg0->matrices == NULL) return 0;
-    if (arg0->age < 90) return 0;
-    inputs[0] = (f32 *)(D_800A1640 + ((u8 *)&arg1)[3] * 12);
-    inputs[1] = (f32 *)(D_800A1658 + ((u8 *)&arg1)[3] * 12);
-    outputs[0] = &position.x;
-    outputs[1] = &direction.x;
-    bone = &D_800A1670[((u8 *)&arg1)[3]];
-    matrixTransformOffsets(inputs, outputs,
-                  (s32)(arg0->matrices + (*bone << 6)), 2);
-    direction.x -= position.x;
-    direction.y -= position.y;
-    direction.z -= position.z;
-    random1 = randomUnitFloat();
-    random2 = randomUnitFloat();
-    randomU32();
-    result = func_151C229C(&position.x, &direction.x, 0, 0, 0, 0,
-                          150.0f, D_800A1838, random1 * 19.0f + 38.0f,
-                          random2 * D_800A183C + 149.0f, 50.0f, 255,
-                          arg0, 1, 1, 0, 8, 0, 1, 0, 0xA0038, 0.0f,
-                          255, -1, 0, ((u8 *)&arg2)[3], arg3);
-    light.kind = 3;
-    light.mode = -1;
-    light.lifetime = randomU32() % 5U + 4;
-    light.field4 = 0;
-    lightPosition[0] = (s32)position.x;
-    lightPosition[1] = (s32)position.y;
-    lightPosition[2] = (s32)position.z;
-    lightEffectCreate((u8 *)&light, lightPosition, randomU32() % 51U + 80,
-                  255, 255, 255, 255, 0, 0, ((u8 *)&arg2)[3], arg3);
-    motion.values[1] = (randomUnitFloat() * D_800A1840 + D_800A1844) * D_800A1848;
-    motion.values[0] = (randomUnitFloat() * D_800A184C + 628.0f) * D_800A1850;
-    lifetime = randomU32();
-    motion.seed = randomU32();
-    func_15102B38((s32)arg0, *bone,
-                  (s32)(D_800A1640 + ((u8 *)&arg1)[3] * 12),
-                  (s32)(D_800A1658 + ((u8 *)&arg1)[3] * 12), motion.values,
-                  lifetime % 3U + 8, 255, randomUnitFloat() * 2000.0f + 2000.0f,
-                  (s32)&position, 255, 0, -1, ((u8 *)&arg2)[3], arg3);
+    if (arg0 == NULL) {
+        return NULL;
+    }
+    if (arg1 >= 2) {
+        return NULL;
+    }
+    if (arg0->matrices == NULL) {
+        return NULL;
+    }
+    if (arg0->age < 90) {
+        return NULL;
+    }
+    {
+        f32 *sources[2];
+        f32 *targets[2];
+
+        sources[0] = &D_800A1640[arg1].x;
+        sources[1] = &D_800A1658[arg1].x;
+        targets[0] = &position.x;
+        targets[1] = &direction.x;
+        matrixTransformOffsets(sources, targets, (s32)(arg0->matrices + (D_800A1670[arg1] << 6)), 2);
+        direction.x -= position.x;
+        direction.y -= position.y;
+        direction.z -= position.z;
+    }
+    result = func_151C229C(&position, &direction, 0, 0, 0, 0, 150.0f, D_800A1838, randomUnitFloat() * 19.0f + 38.0f,
+                                randomUnitFloat() * D_800A183C + 149.0f, 50.0f, randomU32() % 1 + 255, (u8 *)arg0, 1, 1, 0,
+                                8, 0, 1, 0, 0xA0038, 0.0f, 255, -1, 0, arg2, arg3);
+    {
+        Game11D830Light light;
+        s32 lightPosition[3];
+        f32 size[2];
+
+        light.kind = 3;
+        light.mode = -1;
+        light.lifetime = randomU32() % 5 + 4;
+        lightPosition[0] = position.x;
+        lightPosition[1] = position.y;
+        lightPosition[2] = position.z;
+        light.field4 = 0;
+        lightEffectCreate(&light.kind, lightPosition, randomU32() % 51 + 80, 255, 255, 255, 255, 0, 0, arg2, arg3);
+        size[1] = (randomUnitFloat() * D_800A1840 + D_800A1844) * D_800A1848;
+        size[0] = (randomUnitFloat() * D_800A184C + 628.0f) * D_800A1850;
+        func_15102B38((s32)arg0, D_800A1670[arg1], (s32)(D_800A1640 + arg1), (s32)(D_800A1658 + arg1), size,
+                      randomU32() % 3 + 8, randomU32() % 1 + 255, randomUnitFloat() * 2000.0f + 2000.0f, (s32)&position, 255,
+                      0, -1, arg2, arg3);
+    }
     return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150F03F8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_11D830/func_150F03F8.s")
 
 /* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
@@ -634,59 +630,6 @@ extern Game11D830Flags D_800A1810;
 extern f32 D_800A1898, D_800A189C, D_800A18A0, D_800A18A4;
 extern f32 D_800A18A8, D_800A18AC, D_800A18B0, D_800A18B4;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150F16DC CURRENT (9645) */
-void func_150F16DC(void *volatile arg0, u8 volatile arg1, u8 volatile arg2, u8 volatile arg3, s32 arg4) {
-    f32 position[3];
-    volatile u8 variant;
-    Game11D830Flags flags;
-    f32 *input;
-    f32 *output;
-    struct { u8 kind; s8 mode; s16 lifetime; u8 field4; } light;
-    s32 lightPosition[3];
-    struct { u32 seed; f32 values[2]; } motion;
-    u32 lifetime;
-    u8 *row;
-    u8 *bone;
-
-    if ((arg0 != NULL) && (arg2 < 4) && (arg1 < 2)) {
-        if (*(u8 *)((u8 *)arg0 + 4) == 0x23) {
-            variant = 1;
-        } else {
-            flags = D_800A1810;
-            if (flags.bytes[arg1] & *(s32 *)((u8 *)arg0 + 0x94)) {
-                return;
-            }
-            variant = 0;
-        }
-        if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) {
-            row = variant * 0x60 + arg2 * 0x18 + D_800A168C;
-            bone = variant * 2 + arg1 + D_800A180C;
-            input = (f32 *)(row + arg1 * 12);
-            output = position;
-            matrixTransformOffsets(&input, &output,
-                          (*bone << 6) + *(s32 *)((u8 *)arg0 + 0x1D4), 1);
-            light.kind = 3;
-            light.mode = -1;
-            light.lifetime = randomU32() % 5U + 4;
-            light.field4 = 0;
-            lightPosition[0] = position[0];
-            lightPosition[1] = position[1];
-            lightPosition[2] = position[2];
-            lightEffectCreate((u8 *)&light, lightPosition, randomU32() % 51U + 0x50,
-                          255, 255, 255, 255, 0, 0, arg3, arg4);
-            motion.values[1] = (randomUnitFloat() * D_800A1898 + D_800A189C) * D_800A18A0;
-            motion.values[0] = (randomUnitFloat() * D_800A18A4 + D_800A18A8) * D_800A18AC;
-            lifetime = randomU32();
-            motion.seed = randomU32();
-            func_15102B38((s32)arg0, *bone, (s32)(row + arg1 * 12),
-                          (s32)(variant * 0x60 + arg2 * 0x18 + arg1 * 12 + D_800A174C),
-                          motion.values, lifetime % 6U + 8, 255,
-                          randomUnitFloat() * D_800A18B0 + D_800A18B4,
-                          (s32)position, 255, 0, -1, arg3, arg4);
-        }
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_150F16DC */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_11D830/func_150F16DC.s")
 typedef struct Game11D830Weights {
     u16 value[3];

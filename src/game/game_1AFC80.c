@@ -22,7 +22,10 @@ typedef struct Game362B0Preset {
     f32 force00;
     f32 damping04;
     f32 scale08;
-    u8 unknown0C[0x8];
+    s16 minZ0C;
+    s16 maxX0E;
+    s16 yaw10;
+    s16 placement12;
     s16 initial14;
     u8 unknown16;
     u8 state17;
@@ -126,64 +129,79 @@ void func_151827D0(void) {
         }
     }
 }
+typedef struct D8HWaveVertex {
+    s16 x;
+    s16 y;
+    s16 z;
+    u8 pad06[0xA];
+} D8HWaveVertex;
+
+typedef struct D8HWaveObject {
+    u8 pad00[0x10];
+    s16 x10;
+    s16 y12;
+    s16 z14;
+    u8 pad16[0xA];
+    D8HWaveVertex *vertices20[2];
+    D8HWaveVertex *template28;
+    u8 pad2C[0x10];
+    s32 bank3C;
+} D8HWaveObject;
+
+typedef struct D8HPlacedObject {
+    u8 pad00[0x16];
+    u16 vertexCount16;
+    u8 pad18[0x88];
+} D8HPlacedObject;
+
+typedef struct D8HPresetHalf {
+    s16 value;
+    u8 pad02[0x16];
+} D8HPresetHalf;
+
 void func_150A8050(void *, f32, f32, f32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 f32 func_15182F58(s32, s32);
-extern u8 D_8008D060[];
-extern u8 D_8008D062[];
+extern D8HPresetHalf D_8008D060[];
+extern D8HPresetHalf D_8008D062[];
 extern u8 drawBufferIndex;
 extern s32 placedObjects;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15182C5C CURRENT (7594) */
-void func_15182C5C(u8 *object) {
-    f32 matrix[16];
-    struct { f32 z, y, x; } output;
-    struct { f32 left, right; } weighted;
-    f32 position, fraction;
-    s32 index, offset, count, sample, next;
-    u8 *bank;
-    u8 *destination;
-    u8 *cursor;
-    u8 *vertex;
-    Game362B0Sample **samples;
-    Game362B0Sample *table;
+void func_15182C5C(D8HWaveObject *object) {
+    s32 i;
+    D8HWaveVertex *dest;
+    s32 index;
+    f32 position;
+    f32 weighted[2];
+    f32 fraction;
+    s32 sample;
+    f32 matrix[4][4];
+    f32 outX, outY, outZ;
+    s32 next;
+    s32 height;
 
-    index = *(s32 *)(object + 0x3C);
-    bank = waveBankPreset + index;
-    destination = *(u8 **)(object + drawBufferIndex * 4 + 0x20);
-    func_150A8050(matrix, 0.0f,
-                 (f32)-*(s16 *)(D_8008D060 + *bank * 0x18), 0.0f);
-    count = 0;
-    offset = 0;
-    if (*(u16 *)((u32)placedObjects +
-        *(s16 *)(D_8008D062 + *bank * 0x18) * 0xA0 + 0x16) > 0) {
-        cursor = destination;
-        samples = waveSamples + index;
-        do {
-            position = func_15182F58(*(s16 *)(*(u8 **)(object + 0x28) + offset + 4), index);
-            sample = (s32)position;
-            next = sample + 1;
-            if (next >= 40) next = 39;
-            table = *samples;
-            fraction = position - (f32)sample;
-            weighted.left = table[sample].component2 * (1.0f - fraction);
-            weighted.right = table[next].component2 * fraction;
-            vertex = *(u8 **)(object + 0x28) + offset;
-            matrixTransformPoint(matrix, (f32)*(s16 *)vertex,
-                         (f32)(*(s16 *)(vertex + 2) + ((s32)(weighted.right + weighted.left) >> 4)),
-                         (f32)*(s16 *)(vertex + 4), &output.x, &output.y, &output.z);
-            count++;
-            offset += 0x10;
-            cursor += 0x10;
-            *(s16 *)(cursor - 0x10) = (s32)((f32)*(s16 *)(object + 0x10) + output.x);
-            *(s16 *)(cursor - 0xE) = (s32)((f32)*(s16 *)(object + 0x12) + output.y);
-            *(s16 *)(cursor - 0xC) = (s32)((f32)*(s16 *)(object + 0x14) + output.z);
-        } while (count < *(u16 *)((u32)placedObjects +
-                 *(s16 *)(D_8008D062 + *bank * 0x18) * 0xA0 + 0x16));
+    index = object->bank3C;
+    dest = object->vertices20[drawBufferIndex];
+    func_150A8050(matrix, 0.0f, -D_8008D060[waveBankPreset[index]].value, 0.0f);
+    for (i = 0; i < ((D8HPlacedObject *)placedObjects)[D_8008D062[waveBankPreset[index]].value].vertexCount16; i++) {
+        position = func_15182F58(object->template28[i].z, index);
+        sample = position;
+        next = sample + 1;
+        if (next >= 40) {
+            next = 39;
+        }
+        fraction = position - sample;
+        weighted[0] = waveSamples[index][sample].component2 * (1.0f - fraction);
+        weighted[1] = waveSamples[index][next].component2 * fraction;
+        height = weighted[0] + weighted[1];
+        height >>= 4;
+        matrixTransformPoint(matrix, object->template28[i].x, object->template28[i].y + height,
+                             object->template28[i].z, &outX, &outY, &outZ);
+        dest[i].x = object->x10 + outX;
+        dest[i].y = object->y12 + outY;
+        dest[i].z = object->z14 + outZ;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15182C5C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1AFC80/func_15182C5C.s")
 
 f32 func_15182F58(s32 arg0, s32 arg1) {
     f32 var_fv1;
@@ -210,53 +228,44 @@ typedef struct {
 extern Game1AFC80Contribution D_8008D066[];
 void func_150A8050(void *, f32, f32, f32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15182FDC CURRENT (4870) */
 s32 func_15182FDC(void *arg0, s32 arg1, s32 arg2) {
-    f32 deltaX, deltaZ;
+    f32 deltaX;
+    f32 deltaY;
+    f32 deltaZ;
     f32 localX, localY, localZ;
-    f32 matrix[4][4];
-    f32 mappedZ, mappedX;
-    u8 *bank;
-    Game362B0Preset *preset;
-    Game1AFC80Placement *placement;
     f32 originX, originY, originZ;
-    f32 actorY;
+    f32 matrix[4][4];
+    s32 index;
     s32 sample;
     s32 contribution;
 
-    bank = &waveBankPreset[arg2];
     if (*(f32 *)((u8 *)arg0 + 0x28) > 3.0f) {
         return 0;
     }
-    preset = &wavePresets[*bank];
-    placement = (Game1AFC80Placement *)(placedObjects +
-                 ((s16 *)preset->unknown0C)[3] * 0xA0);
-    originX = (f32)placement->x;
-    originY = waveSamples[arg2][arg1].component2 * 0.0625f + (f32)placement->y;
-    originZ = (f32)placement->z;
-    actorY = ((Game1AFC80Actor *)arg0)->y18;
-    if (actorY < originY - 300.0f || originY + 300.0f < actorY) {
+    index = wavePresets[waveBankPreset[arg2]].placement12;
+    originX = ((Game1AFC80Placement *)placedObjects)[index].x;
+    originY = ((Game1AFC80Placement *)placedObjects)[index].y;
+    originZ = ((Game1AFC80Placement *)placedObjects)[index].z;
+    if (((Game1AFC80Actor *)arg0)->y18 < waveSamples[arg2][arg1].component2 * 0.0625f + originY - 300.0f ||
+        waveSamples[arg2][arg1].component2 * 0.0625f + originY + 300.0f < ((Game1AFC80Actor *)arg0)->y18) {
         return 0;
     }
     deltaX = ((Game1AFC80Actor *)arg0)->x14 - originX;
+    deltaY = 0.0f;
     deltaZ = ((Game1AFC80Actor *)arg0)->z1C - originZ;
-    func_150A8050(matrix, 0.0f, (f32)((s16 *)preset->unknown0C)[2], 0.0f);
-    matrixTransformPoint(matrix, deltaX, 0.0f, deltaZ, &localX, &localY, &localZ);
-    mappedZ = localZ;
-    if (mappedZ > 0.0f ||
-        (preset = &wavePresets[*bank], mappedX = localX, mappedZ < (f32)((s16 *)preset->unknown0C)[0]) ||
-        mappedX < 0.0f || (f32)((s16 *)preset->unknown0C)[1] < mappedX) {
+    func_150A8050(matrix, 0.0f, wavePresets[waveBankPreset[arg2]].yaw10, 0.0f);
+    matrixTransformPoint(matrix, deltaX, deltaY, deltaZ, &localX, &localY, &localZ);
+    if (localZ > 0.0f || localZ < wavePresets[waveBankPreset[arg2]].minZ0C || localX < 0.0f ||
+        wavePresets[waveBankPreset[arg2]].maxX0E < localX) {
         return 0;
     }
-    sample = (s32)func_15182F58((s32)mappedZ, arg2);
-    contribution = D_8008D066[*bank].value;
+    sample = func_15182F58(localZ, arg2);
+    contribution = D_8008D066[waveBankPreset[arg2]].value;
     if (arg1 == sample) {
         return contribution;
     }
-    if (arg1 == sample + 1 || arg1 + 1 == sample) {
+    if (arg1 == sample + 1U || arg1 + 1 == sample) { // FAKE: unsigned compare puts arg1 first in the beq
         return contribution * 4 / 7;
     }
     return 0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15182FDC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1AFC80/func_15182FDC.s")

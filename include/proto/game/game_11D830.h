@@ -5,6 +5,7 @@
 #include "game_command.h"
 struct Game11D830AltInner;
 struct Game11D830AltObject;
+struct Game11D830BurstActor;
 struct Game11D830Inner;
 struct Game11D830Object;
 #ifndef PROTO_SKIP_func_150F0380
@@ -18,6 +19,9 @@ void func_150F03BC(struct Game11D830AltObject *);
 #endif
 #ifndef PROTO_SKIP_func_150F03E8
 struct Game11D830AltInner *func_150F03E8(struct Game11D830AltObject *);
+#endif
+#ifndef PROTO_SKIP_func_150F03F8
+void *func_150F03F8(struct Game11D830BurstActor *, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150F07E4
 void func_150F07E4(void *, u8 *, u8);
