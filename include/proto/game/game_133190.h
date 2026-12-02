@@ -4,11 +4,15 @@
 #include "types.h"
 #include "PR/gbi.h"
 #include "game_vec.h"
+struct Game133190Beam;
 struct Game133190Color;
 struct Game133190FourTriples;
 struct Game133190Object;
 struct Game133190Spawner;
 union Game133190Holder;
+#ifndef PROTO_SKIP_func_15105CE0
+struct Game133190Object *func_15105CE0(struct Game133190Beam *, s32, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_1510608C
 void func_1510608C(struct Game133190Object *);
 #endif
