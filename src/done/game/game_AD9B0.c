@@ -43,18 +43,6 @@ void dialogueRequest(struct127 *actor, void *scenePoint, s32 slot, s32 messageId
         }
     }
 }
-extern void * D_800CC5EC;
-
-void func_15080620(s32 actorIndex, s32 slot, s32 messageId, s32 arg3) {
-    if (messageId != 0) {
-        messageId |= 0x80;
-    }
-    if (slot == 0) {
-        *(s8 *)((u8 *)*(u8 **)((u8 *)&D_800CC5EC + (actorIndex * 0x32C)) + 0x74) = messageId;
-        return;
-    }
-    *(s8 *)((u8 *)*(u8 **)((u8 *)&D_800CC5EC + (actorIndex * 0x32C)) + 0x75) = messageId;
-}
 typedef struct GameAD9B0Nested {
     u8 pad0[0x74];
     u8 modeRequest;
@@ -68,6 +56,17 @@ typedef struct GameAD9B0Actor {
 } GameAD9B0Actor;
 
 extern GameAD9B0Actor actors[];
+
+void func_15080620(s32 actorIndex, s32 slot, s32 messageId, s32 unused) {
+    if (messageId != 0) {
+        messageId |= 0x80;
+    }
+    if (slot == 0) {
+        actors[actorIndex].nested->modeRequest = messageId;
+        return;
+    }
+    actors[actorIndex].nested->pointModeRequest = messageId;
+}
 
 void dialogueClearRequests(s32 actorIndex) {
     GameAD9B0Actor *actor;

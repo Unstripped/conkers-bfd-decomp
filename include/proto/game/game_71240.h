@@ -11,12 +11,15 @@ void func_15043D90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_15043E68(s32, f32, f32, f32, f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15043EC8
-void func_15043EC8(void *, f32, f32, f32, f32, f32, f32);
+void func_15043EC8(f32[4][4], f32, f32, f32, f32, f32, f32);
+#endif
+#ifndef PROTO_SKIP_func_15043F6C
+void func_15043F6C(f32[4][4], f32, f32, f32, f32, f32, f32, f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15043FF0
 void func_15043FF0(Vec3f *, struct Game71240TransformSource *);
 #endif
 #ifndef PROTO_SKIP_func_150440A0
-void func_150440A0(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_150440A0(f32[4][4], f32, f32, f32, f32, f32, f32, f32, f32, f32);
 #endif
 #endif

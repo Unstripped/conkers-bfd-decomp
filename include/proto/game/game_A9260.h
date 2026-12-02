@@ -11,6 +11,6 @@ void func_1507BDB0(struct GameA9260Anim *, f32, struct GameA9260Character *, s32
 void func_1507C22C(s32);
 #endif
 #ifndef PROTO_SKIP_func_1507C324
-void func_1507C324(void *, void *);
+void func_1507C324(struct GameA9260Character *, struct GameA9260Character *);
 #endif
 #endif

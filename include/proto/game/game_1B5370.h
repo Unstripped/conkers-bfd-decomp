@@ -9,7 +9,7 @@ s32 func_15187EC0(s32, f32, u8, u8, u8, u8, u8, u8);
 void func_15187F90(void);
 #endif
 #ifndef PROTO_SKIP_func_15187FC0
-void func_15187FC0(s32, void *);
+void func_15187FC0(s32, s32 *);
 #endif
 #ifndef PROTO_SKIP_func_15188010
 void func_15188010(s32, f32 *);

@@ -24,7 +24,12 @@ typedef struct GameA9260Anim {
 } GameA9260Anim;
 
 typedef struct GameA9260Character {
-    u8 pad0[0x76];
+    s32 interactionState;
+    u8 pad4;
+    u8 unk5;
+    u8 pad6[0x42];
+    f32 unk48;
+    u8 pad4C[0x2A];
     u16 frame0;
     u16 frame2;
     u16 frame1;
@@ -43,7 +48,13 @@ typedef struct GameA9260Character {
     u8 frameStep;
     u8 pad1FE[0x1E];
     s16 unk21C;
-    u8 pad21E[0x10E];
+    u8 pad21E[0x3E];
+    s32 unk25C;
+    u8 pad260[0x70];
+    GameA9260Anim *anim;
+    u8 pad2D4[0x26];
+    u8 unk2FA;
+    u8 pad2FB[0x31];
 } GameA9260Character;
 
 f32 actorRunEventTimeline(void *, f32, u8);
@@ -56,7 +67,7 @@ extern s8 currentActorIndex;
 extern GameA9260Character *currentActor;
 extern GameA9260Character actors[];
 
-void func_1507BDB0(GameA9260Anim *arg0, f32 arg1, GameA9260Character *arg2, s32 arg3) {
+void func_1507BDB0(GameA9260Anim *anim, f32 delta, GameA9260Character *actor, s32 arg3) {
     f32 time;
     s32 flags;
     u8 changed;
@@ -66,155 +77,154 @@ void func_1507BDB0(GameA9260Anim *arg0, f32 arg1, GameA9260Character *arg2, s32 
     f32 limit;
     s32 step;
 
-    if (arg0->id == 0) {
+    if (anim->id == 0) {
         return;
     }
-    if (arg2 != NULL) {
+    if (actor != NULL) {
         if (D_800C35EA[0] == 0) {
             if (frameDelta < 2.0f) {
-                arg1 = frameDelta * arg1;
+                delta = frameDelta * delta;
             } else {
-                arg1 = arg1 + arg1;
+                delta = delta + delta;
             }
         } else {
-            arg1 = frameDelta;
+            delta = frameDelta;
         }
     }
     if (D_800BEA0C != 0) {
-        arg1 = 0.0f;
+        delta = 0.0f;
     }
-    limit = arg0->end;
-    scaled = arg0->speed * arg1;
+    limit = anim->end;
+    scaled = anim->speed * delta;
     if (limit < scaled) {
         time = limit;
-        time += arg0->time;
+        time += anim->time;
     } else {
         time = scaled;
-        time += arg0->time;
+        time += anim->time;
     }
-    flags = arg0->flags & 0x8000;
-    if (arg2 != NULL) {
-        flags |= arg2->state & 0xE;
-        arg2->animFlags &= 0xFFFB;
-        currentActorIndex = arg2 - actors;
-        currentActor = arg2;
+    flags = anim->flags & 0x8000;
+    if (actor != NULL) {
+        flags |= actor->state & 0xE;
+        actor->animFlags &= ~4;
+        currentActorIndex = actor - actors;
+        currentActor = actor;
     }
     changed = 0;
-    if (arg2 != NULL && (D_800C35EA[arg3] != 1 || D_800C365E[arg3] != 0)) {
+    if (actor != NULL && (D_800C35EA[arg3] != 1 || D_800C365E[arg3] != 0)) {
         result = actorRunEventTimeline(currentActor, time, 0);
         if (result != 0.0f) {
             time = result;
         }
     }
-    if (arg0->speed >= 0.0f) {
-        limit = arg0->end - 1.0f;
-        if (limit <= time && arg0->time < limit && arg0->callback != NULL) {
-            id = arg0->id;
-            if (arg2 != NULL && (arg2->state & 8)) {
-                arg2->unk10C = 0;
-                arg2->unk1C4 = 0;
-                arg0->speed = 0.0f;
+    if (anim->speed >= 0.0f) {
+        limit = anim->end - 1.0f;
+        if (limit <= time && anim->time < limit && anim->callback != NULL) {
+            id = anim->id;
+            if (actor != NULL && (actor->state & 8)) {
+                actor->unk10C = 0;
+                actor->unk1C4 = 0;
+                anim->speed = 0.0f;
             }
             if (D_800C35EA[0] == 0) {
-                arg0->callback(time);
+                anim->callback(time);
             }
-            if (id != arg0->id) {
-                time = arg0->time;
+            if (id != anim->id) {
+                time = anim->time;
                 changed = 1;
             }
         }
-        if (arg2 != NULL && (step = arg2->frameStep) != 0 && arg0->end - 1.0f <= time) {
-            arg2->frame0 += step << 8;
-            arg2->frame1 = arg2->frame0;
-            arg2->frame2 = arg2->frame0;
-            arg0->time = arg0->start;
-            if (arg2->state & 4) {
-                arg2->unk21C = 0;
+        if (actor != NULL && (step = actor->frameStep) != 0 && anim->end - 1.0f <= time) {
+            actor->frame0 += step << 8;
+            actor->frame1 = actor->frame0;
+            actor->frame2 = actor->frame0;
+            anim->time = anim->start;
+            if (actor->state & 4) {
+                actor->unk21C = 0;
             }
-        } else if (flags == 0 && (limit = arg0->end) <= time) {
+        } else if (flags == 0 && (limit = anim->end) <= time) {
             changed = 1;
-            arg0->time = (time - limit) + arg0->start;
-            if (arg2 != NULL) {
-                arg2->animFlags |= 4;
+            anim->time = (time - limit) + anim->start;
+            if (actor != NULL) {
+                actor->animFlags |= 4;
             }
-        } else if (flags != 0 && (limit = arg0->end - 1.0f) <= time) {
-            if ((arg2 != NULL && (arg2->state & 0xA)) || (arg0->flags & 0x8000)) {
-                arg0->time = limit;
-            } else if (arg0->time < limit) {
-                arg0->time = limit;
-                if (arg2 != NULL && (arg2->state & 4)) {
-                    arg2->unk21C = 0;
+        } else if (flags != 0 && (limit = anim->end - 1.0f) <= time) {
+            if ((actor != NULL && (actor->state & 0xA)) || (anim->flags & 0x8000)) {
+                anim->time = limit;
+            } else if (anim->time < limit) {
+                anim->time = limit;
+                if (actor != NULL && (actor->state & 4)) {
+                    actor->unk21C = 0;
                 }
             } else {
-                arg0->time = arg0->start;
-                if (arg2 != NULL) {
-                    arg2->unk138 = 0;
-                    arg2->animFlags |= 2;
+                anim->time = anim->start;
+                if (actor != NULL) {
+                    actor->unk138 = 0;
+                    actor->animFlags |= 2;
                 }
             }
-            if (arg2 != NULL && (arg2->state & 8)) {
-                arg2->unk10C = 0;
-                arg2->unk1C4 = 0;
-                arg0->speed = 0.0f;
+            if (actor != NULL && (actor->state & 8)) {
+                actor->unk10C = 0;
+                actor->unk1C4 = 0;
+                anim->speed = 0.0f;
             }
-            if (arg0->time < 0.0f) {
-                arg0->time = 0.0f;
+            if (anim->time < 0.0f) {
+                anim->time = 0.0f;
             }
         } else {
-            arg0->time = time;
+            anim->time = time;
         }
     } else {
-        limit = arg0->start;
+        limit = anim->start;
         if (time < limit) {
-            arg0->time = (time - limit) + arg0->end;
+            anim->time = (time - limit) + anim->end;
         } else {
-            arg0->time = time;
+            anim->time = time;
         }
     }
-    if (arg0->countdown > 0) {
-        arg0->countdown -= arg0->step * frameTicks;
+    if (anim->countdown > 0) {
+        anim->countdown -= anim->step * frameTicks;
     }
-    if (arg2 != NULL) {
+    if (actor != NULL) {
         if (changed) {
-            actorRunEventTimeline(currentActor, arg0->time, 0);
+            actorRunEventTimeline(currentActor, anim->time, 0);
         }
-        arg2->animTime = arg0->time;
+        actor->animTime = anim->time;
     }
 }
 s32 cutsceneActorHasTrack(void *);
 extern u8 D_800C3638;
 extern u8 D_800C3654;
-extern u8 D_800D121C;
 
 void func_1507C22C(s32 arg0) {
     s32 i;
-    u8 *entry;
-    s32 temp_a0;
+    GameA9260Character *actor;
+    GameA9260Anim *anim;
 
     for (i = 0; i < 25; i++) {
-        entry = (u8 *)&actors[i];
-        if (*(s32 *)(entry + 0) == 0) continue;
-        if (*(s32 *)(entry + 0x25C) & 0x200) continue;
-        if ((arg0 != 0) && (entry[5] != 4)) continue;
-        if ((D_800C3638 != 0) && (D_800C3654 == 0) && (cutsceneActorHasTrack(entry) == 0)) continue;
-        temp_a0 = *(s32 *)(entry + 0x2D0);
-        if ((temp_a0 != 0) && (entry[0x2FA] != 0)) {
-            func_1507BDB0((GameA9260Anim *)temp_a0, *(f32 *)(entry + 0x48), (GameA9260Character *)entry, arg0);
+        actor = &actors[i];
+        if (actor->interactionState == 0) continue;
+        if (actor->unk25C & 0x200) continue;
+        if ((arg0 != 0) && (actor->unk5 != 4)) continue;
+        if ((D_800C3638 != 0) && (D_800C3654 == 0) && (cutsceneActorHasTrack(actor) == 0)) continue;
+        anim = actor->anim;
+        if ((anim != NULL) && (actor->unk2FA != 0)) {
+            func_1507BDB0(anim, actor->unk48, actor, arg0);
         }
     }
 }
-void func_1507C324(void *arg0, void *arg1) {
-    f32 temp_fv0;
-    void *temp_v0;
-    void *temp_v1;
+void func_1507C324(GameA9260Character *dst, GameA9260Character *src) {
+    f32 limit;
+    GameA9260Anim *dstAnim;
+    GameA9260Anim *srcAnim;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x2D0);
-    temp_v1 = *(void **)((u8 *)arg1 + 0x2D0);
-    if ((temp_v0 != 0) && (temp_v1 != 0)) {
-        *(f32 *)((u8 *)temp_v0 + 8) = (f32) *(f32 *)((u8 *)temp_v1 + 8);
-        temp_fv0 = *(f32 *)((u8 *)temp_v0 + 0x18) - 1.0f;
-        if (temp_fv0 <= *(f32 *)((u8 *)temp_v0 + 8)) {
-            *(f32 *)((u8 *)temp_v0 + 8) = temp_fv0;
+    dstAnim = dst->anim;
+    srcAnim = src->anim;
+    if ((dstAnim != NULL) && (srcAnim != NULL)) {
+        dstAnim->time = srcAnim->time;
+        limit = dstAnim->end - 1.0f;
+        if (limit <= dstAnim->time) {
+            dstAnim->time = limit;
         }
     }
 }
