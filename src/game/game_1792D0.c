@@ -12,39 +12,46 @@
 
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1514BE20 CURRENT (2151) */
-void func_1514BE20(u8 *arg0) {
-    typedef struct { f32 x, y, z; } Vector;
-    struct { Vector delta; volatile Vector interpolated; f32 targetY, targetZ; } vectors;
-    f32 sp34;
-    f32 sp30;
+typedef struct Game1792D0Vec3 {
     f32 x;
-    f32 current_x;
-    f32 current_y;
-    f32 current_z;
+    f32 y;
+    f32 z;
+} Game1792D0Vec3;
+
+typedef struct Game1792D0Object {
+    u8 pad0[0x34];
+    Game1792D0Vec3 pos;
+    Game1792D0Vec3 cur;
+    u8 pad4C[0x15C - 0x4C];
     f32 factor;
+} Game1792D0Object;
 
-    x = *(f32 *)(arg0 + 0x34);
-    vectors.targetY = *(f32 *)(arg0 + 0x38) + 100.0f;
-    vectors.targetZ = *(f32 *)(arg0 + 0x3C);
-    current_x = *(f32 *)(arg0 + 0x40);
-    factor = *(f32 *)(arg0 + 0x15C);
-    vectors.interpolated.x = current_x + ((x - current_x) * factor);
-    current_y = *(f32 *)(arg0 + 0x44);
-    vectors.interpolated.y = current_y + ((vectors.targetY - current_y) * factor);
-    current_z = *(f32 *)(arg0 + 0x48);
-    vectors.interpolated.z = current_z + ((vectors.targetZ - current_z) * factor);
-    vectors.delta.x = vectors.interpolated.x - x;
-    vectors.delta.y = vectors.interpolated.y - *(f32 *)(arg0 + 0x38);
-    vectors.delta.z = vectors.interpolated.z - *(f32 *)(arg0 + 0x3C);
+void func_1514BE20(void *arg0) {
+    Game1792D0Vec3 target;
+    Game1792D0Vec3 interp;
+    Game1792D0Object *obj = arg0;
+    Game1792D0Vec3 delta;
 
-    if (vec3Normalize(&vectors.delta.x, &vectors.delta.x, &sp34, &sp30) != 0) {
-        *(f32 *)(arg0 + 0x40) = *(f32 *)(arg0 + 0x34) + (vectors.delta.x * 100.0f);
-        *(f32 *)(arg0 + 0x44) = *(f32 *)(arg0 + 0x38) + (vectors.delta.y * 100.0f);
-        *(f32 *)(arg0 + 0x48) = *(f32 *)(arg0 + 0x3C) + (vectors.delta.z * 100.0f);
-    } else {
-        *(Vector *)(arg0 + 0x40) = *(Vector *)(arg0 + 0x34);
+    target.x = obj->pos.x;
+    target.y = obj->pos.y + 100.0f;
+    target.z = obj->pos.z;
+    interp.x = obj->cur.x + (target.x - obj->cur.x) * obj->factor;
+    interp.y = obj->cur.y + (target.y - obj->cur.y) * obj->factor;
+    interp.z = obj->cur.z + (target.z - obj->cur.z) * obj->factor;
+    {
+        f32 length;
+        f32 unused;
+
+        delta.x = interp.x - obj->pos.x;
+        delta.y = interp.y - obj->pos.y;
+        delta.z = interp.z - obj->pos.z;
+        if (vec3Normalize(&delta.x, &delta.x, &length, &unused) != 0) {
+            obj->cur.x = obj->pos.x + delta.x * 100.0f;
+            obj->cur.y = obj->pos.y + delta.y * 100.0f;
+            obj->cur.z = obj->pos.z + delta.z * 100.0f;
+        } else {
+            obj->cur = obj->pos;
+        }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1514BE20 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1792D0/func_1514BE20.s")
+
