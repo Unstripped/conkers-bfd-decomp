@@ -205,32 +205,29 @@ typedef struct Game177480Body {
 s32 func_1514A594(Game177480Body *body) {
     f32 dx;
     f32 dy;
-    f32 temp2;
     f32 dz;
-    f32 t;
-    f32 temp1;
     f32 x;
+    f32 t;
+    f32 damping = body->damping;
+    f32 dt;
 
-    temp1 = body->damping;
-    body->vel[0] *= temp1;
+    body->vel[0] *= damping;
     body->vel[1] += body->accel * frameDelta;
-    body->vel[2] *= temp1;
-    temp2 = frameDelta;
-    dx = body->vel[0] * temp2;
-    dy = body->vel[1] * temp2;
-    dz = body->vel[2] * temp2;
+    body->vel[2] *= damping;
+    dt = frameDelta;
+    dx = body->vel[0] * dt;
+    dy = body->vel[1] * dt;
+    dz = body->vel[2] * dt;
     body->pos.x += dx;
+    x = body->pos.x;
     body->pos.y += dy;
     body->pos.z += dz;
     body->prevPos.x += dx;
-    x = body->pos.x;
     body->prevPos.y += dy;
     body->prevPos.z += dz;
     t = body->smoothing;
-    temp1 = body->pos.y;
-    temp2 = body->pos.z;
     body->prevPos.x = (f32)x + (body->prevPos.x - x) * t; // FAKE: (f32) makes cfe emit x first (add.s x, prod)
-    body->prevPos.y = (f32)temp1 + (body->prevPos.y - temp1) * t; // FAKE: same add.s operand order
-    body->prevPos.z = (f32)temp2 + (body->prevPos.z - temp2) * t; // FAKE: same add.s operand order
+    body->prevPos.y = body->pos.y + (body->prevPos.y - body->pos.y) * t;
+    body->prevPos.z = body->pos.z + (body->prevPos.z - body->pos.z) * t;
     return 1;
 }
