@@ -24,7 +24,7 @@ s32 func_1509CB68(void);
 s32 func_1509CBD4(s32);
 #endif
 #ifndef PROTO_SKIP_func_1509CC94
-void func_1509CC94(void);
+void func_1509CC94(s32);
 #endif
 #ifndef PROTO_SKIP_func_1509CCB4
 void func_1509CCB4(s32);
