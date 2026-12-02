@@ -456,129 +456,133 @@ extern f32 D_800A0A10;
 extern u8 D_800C35EA;
 extern void *cameras;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150D3FD4 CURRENT (6598) */
-s32 func_150D3FD4(void *arg0) {
-    void **volatile sp8C;
-    u8 *sp88;
-    volatile f32 sp84;
-    volatile f32 sp80;
-    u8 *sp7C;
-    f32 sourceX;
-    f32 sourceY;
-    f32 sourceZ;
-    f32 scale;
-    f32 temp_fa0;
-    f32 temp_fa1;
-    f32 temp_ft4;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    f32 var_fa0;
-    f32 var_fs2;
-    f32 var_fs3;
-    f32 var_fv0;
-    f32 var_fv1;
-    void **temp_t6;
-    s32 temp_a1;
-    s32 var_a0;
-    u8 *var_t0;
-    s32 var_v0;
-    void *temp_v0;
-    void *temp_v1;
-    void *temp_v1_2;
+typedef struct D8HTrailSample {
+    Vec3f position;
+    f32 length;
+    f32 weight;
+} D8HTrailSample;
 
-    temp_t6 = *(void ***)((u8 *)arg0 + 0x98);
-    sp8C = temp_t6;
-    var_t0 = *(u8 **)((u8 *)arg0 + 0x94);
+typedef struct D8HTrailTrack {
+    u8 *id;
+    u8 pad04[0x10];
+    f32 field14;
+} D8HTrailTrack;
+
+typedef struct D8HTrail {
+    u8 pad00[0x25];
+    u8 capacity;
+    u8 pad26[6];
+    s8 count;
+    s8 head;
+    s8 tail;
+    u8 pad2F[0x65];
+    D8HTrailSample *samples;
+    D8HTrailTrack *track;
+} D8HTrail;
+
+s32 func_150D3FD4(D8HTrail *arg0) {
+    D8HTrailTrack *track;
+    D8HTrailSample *samples;
+    f32 total;
+    f32 inverse;
+    u8 *velocity;
+    f32 distance;
+    f32 limit;
+    s32 i;
+    D8HTrailSample *from;
+    f32 x1, y1, z1;
+    f32 dx, dy, dz;
+
+    track = arg0->track;
+    samples = arg0->samples;
     if (D_800C35EA != 1) {
-        sp88 = var_t0;
-        var_t0 = sp88;
-        if (func_1515C0F8(*temp_t6, &sp7C) != 0) {
-            var_fv1 = vec3Length(sp7C);
+        if (func_1515C0F8((struct Game1890A0State *)track->id, &velocity) != 0) {
+            distance = vec3Length(velocity);
         } else {
-            var_fv1 = 0.0f;
+            distance = 0.0f;
         }
     } else if (*(s32 *)((u8 *)cameras + 0x5F0) & 4) {
-        var_fv1 = 0.0f;
+        distance = 0.0f;
     } else {
-        var_fv1 = 128.0f;
+        distance = 128.0f;
     }
-    if (var_fv1 < 10.0f) {
-        var_fs3 = 0.0f;
-    } else if (var_fv1 > 70.0f) {
-        var_fs3 = 600.0f;
+    if (distance < 10.0f) {
+        limit = 0.0f;
+    } else if (distance > 70.0f) {
+        limit = 600.0f;
     } else {
-        var_fs3 = (var_fv1 - 10.0f) * D_800A0A10 * 600.0f;
+        limit = (distance - 10.0f) * D_800A0A10 * 600.0f;
     }
-    if (*(s8 *)((u8 *)arg0 + 0x2C) >= 2) {
-        var_fs2 = 0.0f;
-        var_a0 = *(s8 *)((u8 *)arg0 + 0x2E) - 1;
-        if (var_a0 < 0) {
-            var_a0 = *(u8 *)((u8 *)arg0 + 0x25) - 1;
+    if (arg0->count >= 2) {
+        s32 index;
+        s32 previous;
+
+        total = 0.0f;
+        index = arg0->tail - 1;
+        if (index < 0) {
+            index = arg0->capacity - 1;
         }
-        if (var_a0 != *(s8 *)((u8 *)arg0 + 0x2D)) {
-            do {
-                temp_a1 = var_a0;
-                var_a0 -= 1;
-                if (var_a0 < 0) {
-                    var_a0 = *(u8 *)((u8 *)arg0 + 0x25) - 1;
-                }
-                temp_v1 = (temp_a1 * 0x14) + var_t0;
-                temp_ft4 = *(f32 *)((u8 *)temp_v1 + 0xC);
-                var_fs2 += temp_ft4;
-                if (var_fs3 < var_fs2) {
-                    if (temp_ft4 != 0.0f) {
-                        temp_fa1 = (var_fs2 - var_fs3) / temp_ft4;
-                        sourceX = *(f32 *)((u8 *)temp_v1 + 0);
-                        sourceY = *(f32 *)((u8 *)temp_v1 + 4);
-                        sourceZ = *(f32 *)((u8 *)temp_v1 + 8);
-                        temp_v0 = (var_a0 * 0x14) + var_t0;
-                        temp_fv0 = *(f32 *)((u8 *)temp_v0 + 0);
-                        temp_fv1 = *(f32 *)((u8 *)temp_v0 + 4);
-                        temp_fa0 = *(f32 *)((u8 *)temp_v0 + 8);
-                        *(f32 *)((u8 *)temp_v0 + 0) = (f32) (temp_fv0 - ((temp_fv0 - sourceX) * temp_fa1));
-                        *(f32 *)((u8 *)temp_v0 + 4) = (f32) (temp_fv1 - ((temp_fv1 - sourceY) * temp_fa1));
-                        *(f32 *)((u8 *)temp_v0 + 8) = (f32) (temp_fa0 - ((temp_fa0 - sourceZ) * temp_fa1));
-                        *(f32 *)((u8 *)temp_v1 + 0xC) = (f32) (*(f32 *)((u8 *)temp_v1 + 0xC) * (1.0f - temp_fa1));
-                    }
-                    var_fs2 = var_fs3;
-                    if (var_a0 != *(s8 *)((u8 *)arg0 + 0x2D)) {
-                        do {
-                            *(s8 *)((u8 *)arg0 + 0x2D) = (s8) (*(s8 *)((u8 *)arg0 + 0x2D) + 1);
-                            if (*(u8 *)((u8 *)arg0 + 0x25) == *(s8 *)((u8 *)arg0 + 0x2D)) {
-                                *(s8 *)((u8 *)arg0 + 0x2D) = 0;
-                            }
-                            *(s8 *)((u8 *)arg0 + 0x2C) = (s8) (*(s8 *)((u8 *)arg0 + 0x2C) - 1);
-                        } while (var_a0 != *(s8 *)((u8 *)arg0 + 0x2D));
-                    }
-                }
-            } while (var_a0 != *(s8 *)((u8 *)arg0 + 0x2D));
-        }
-        if (var_fs2 != 0.0f) {
-            var_fa0 = 1.0f / var_fs2;
-        } else {
-            var_fa0 = 0.0f;
-        }
-        sp80 = var_fa0;
-        sp84 = var_fs2;
-    }
-    if (*(s8 *)((u8 *)arg0 + 0x2C) >= 2) {
-        var_v0 = *(s8 *)((u8 *)arg0 + 0x2E);
-        var_fv0 = sp84;
-        scale = *(f32 *)((u8 *)sp8C + 0x14) * sp80;
-        do {
-            var_v0 -= 1;
-            if (var_v0 < 0) {
-                var_v0 = *(u8 *)((u8 *)arg0 + 0x25) - 1;
+        while (index != arg0->head) {
+            previous = index;
+            index--;
+            if (index < 0) {
+                index = arg0->capacity - 1;
             }
-            temp_v1_2 = (var_v0 * 0x14) + var_t0;
-            *(f32 *)((u8 *)temp_v1_2 + 0x10) = (f32) (var_fv0 * scale);
-            var_fv0 -= *(f32 *)((u8 *)temp_v1_2 + 0xC);
-        } while (var_v0 != *(s8 *)((u8 *)arg0 + 0x2D));
+            from = &samples[previous];
+            total += from->length;
+            if (limit < total) {
+                f32 ratio;
+                D8HTrailSample *to;
+
+                if (from->length) {
+                    ratio = (total - limit) / from->length;
+                    to = &samples[index];
+                    x1 = to->position.x;
+                    y1 = to->position.y;
+                    z1 = to->position.z;
+                    dx = x1 - from->position.x;
+                    dy = y1 - from->position.y;
+                    dz = z1 - from->position.z;
+                    to->position.x = x1 - dx * ratio;
+                    to->position.y = y1 - dy * ratio;
+                    to->position.z = z1 - dz * ratio;
+                    from->length *= 1.0f - ratio;
+                }
+                total = limit;
+                while (index != arg0->head) {
+                    arg0->head++;
+                    if (arg0->head == arg0->capacity) {
+                        arg0->head = 0;
+                    }
+                    arg0->count--;
+                }
+            }
+        }
+        if (total) {
+            inverse = 1.0f / total;
+        } else {
+            inverse = 0.0f;
+        }
+    }
+    if (arg0->count >= 2) {
+        i = arg0->tail;
+        x1 = total;
+        distance = track->field14 * inverse;
+        do {
+            typedef s32 D8SLatchScope; // FAKE: storage-free block declaration; its .endb is the as1 block boundary before the do-while test (bnel latch)
+
+            i--;
+            if (i < 0) {
+                i = arg0->capacity - 1;
+            }
+            from = &samples[i];
+            from->weight = x1 * distance;
+            x1 -= from->length;
+        } while (i != arg0->head);
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150D3FD4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_100810/func_150D3FD4.s")
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_100810/func_150D4300.s")
 
 typedef struct { u8 *a; u8 *b; u8 c8; u8 c9; } Game100810Msg;

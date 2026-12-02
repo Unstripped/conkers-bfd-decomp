@@ -3,8 +3,12 @@
 #define PROTO_GAME_GAME_100810_H
 #include "types.h"
 #include "game_vec.h"
+struct D8HTrail;
 #ifndef PROTO_SKIP_func_150D3360
 void func_150D3360(void *, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_150D3FD4
+s32 func_150D3FD4(struct D8HTrail *);
 #endif
 #ifndef PROTO_SKIP_func_150D4AE0
 s32 func_150D4AE0(f32 *, f32 *, void *, s32);
