@@ -20,4 +20,7 @@ void rumbleUpdate(void);
 #ifndef PROTO_SKIP_rumbleStopAll
 void rumbleStopAll(void);
 #endif
+#ifndef PROTO_SKIP_saveRequestUpdate
+void saveRequestUpdate(void);
+#endif
 #endif

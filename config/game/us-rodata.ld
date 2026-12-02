@@ -609,6 +609,9 @@ SECTIONS
     .game_rodata_1c1150_200 0x800A8464 (INFO) : SUBALIGN(4) { *game_1C1150.o(.rodata.1c1150_200) }
     .game_rodata_1c1150_25c 0x800A84C0 (INFO) : SUBALIGN(4) { *game_1C1150.o(.rodata.1c1150_25c) }
     .game_rodata_1c1150_444 0x800A86A8 (INFO) : SUBALIGN(4) { *game_1C1150.o(.rodata.1c1150_444) }
+    /* saveRequestUpdate's two switch tables: docs/evidence/data-layout/automation_jump_tables.md. */
+    .game_rodata_48fd0_0 0x80096964 (INFO) : SUBALIGN(4) { *game_48FD0.o(.rodata.48fd0_0) }
+    .game_rodata_48fd0_1c 0x80096980 (INFO) : SUBALIGN(4) { *game_48FD0.o(.rodata.48fd0_1c) }
     /* Reviewed manual switch tables: docs/evidence/data-layout/manual_batch_jump_tables.md. */
     .game_rodata_49be0 0x800969A0 (INFO) : SUBALIGN(4) { *game_49BE0.o(.rodata) }
     .game_rodata_cd860 0x8009F550 (INFO) : SUBALIGN(4) { *game_CD860.o(.rodata) }
@@ -916,6 +919,8 @@ __game_rodata_1e37d0_0_base = ADDR(.game_rodata_1e37d0_0);
 __game_rodata_1e37d0_4_base = ADDR(.game_rodata_1e37d0_4) - 0x4;
 __game_rodata_1ac2f0_0_base = ADDR(.game_rodata_1ac2f0_0);
 __game_rodata_1ac2f0_c_base = ADDR(.game_rodata_1ac2f0_c) - 0xC;
+__game_rodata_48fd0_0_base = ADDR(.game_rodata_48fd0_0);
+__game_rodata_48fd0_1c_base = ADDR(.game_rodata_48fd0_1c) - 0x1C;
 ASSERT(SIZEOF(.game_rodata_433f0) == 0xA0, "game_433F0 rodata extent changed")
 ASSERT(SIZEOF(.game_rodata_58f80_0) == 0x100, "game_58F80 table at 80096DF8 extent changed")
 ASSERT(SIZEOF(.game_rodata_58f80_100) == 0x18, "game_58F80 table at 80096F04 extent changed")
@@ -1282,6 +1287,8 @@ ASSERT(SIZEOF(.game_rodata_eee70) == 0x20, "game_EEE70 constant pool extent chan
 __game_rodata_eee70_payload_size = 0x14;
 ASSERT(SIZEOF(.game_rodata_1ac2f0_0) == 0xC, "game_1AC2F0 func_1517F814 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_1ac2f0_c) == 0x18, "game_1AC2F0 func_151814FC literal extent changed")
+ASSERT(SIZEOF(.game_rodata_48fd0_0) == 0x1C, "game_48FD0 saveRequestUpdate debug jump table extent changed")
+ASSERT(SIZEOF(.game_rodata_48fd0_1c) == 0x1C, "game_48FD0 saveRequestUpdate request jump table extent changed")
 ASSERT(SIZEOF(.game_rodata_ac030) == 0x110, "game_AC030 constant pool extent changed")
 __game_rodata_ac030_payload_size = 0x10C;
 ASSERT(SIZEOF(.game_rodata_14ee80) == 0x10, "game_14EE80 constant pool extent changed")

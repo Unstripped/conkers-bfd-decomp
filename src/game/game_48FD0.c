@@ -71,128 +71,6 @@ extern s32 currentLevel;
 extern u8 menuState;
 extern u8 previousMenuState;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1501BBB8 CURRENT (13530) */
-s32 func_1501BBB8(void) {
-    Game48FD0Pad pads[4];
-    Game48FD0Pad *input;
-    Game48FD0Pad *output;
-    u16 *history;
-    u16 *edges;
-    s32 channel;
-    s32 playerCount;
-    s32 mode;
-    s32 magnitude;
-    s32 sign;
-    s8 x;
-    s8 y;
-    u8 physical;
-    u16 buttons;
-
-    input = D_800BE748;
-    history = D_800BE718;
-    do {
-        *history++ = input->button;
-        input++;
-    } while (input < D_800BE748 + 4);
-    func_10023440(&siMesgQueue, &D_800BE990, 1);
-    func_10024C84(pads);
-    saveRequestUpdate();
-    D_80084064 = 1;
-    connectedControllerMask = 0;
-    for (channel = 0; channel != 4; channel++) {
-        if (pads[channel].error != 0) {
-            pads[channel].button = 0;
-            pads[channel].stickX = 0;
-            pads[channel].stickY = 0;
-        } else {
-            connectedControllerMask |= 1 << channel;
-        }
-    }
-    playerCount = 4;
-    if (currentLevel != 0x1D) {
-        playerCount = humanPlayerCount;
-    }
-    for (channel = 0; channel != 4; channel++) {
-        physical = playerControllerChannel[channel];
-        if (physical < 4 && channel < playerCount) {
-            buttons = pads[physical].button;
-            D_800BE748[channel].stickX = pads[physical].stickX;
-            D_800BE748[channel].stickY = pads[physical].stickY;
-            D_800BE748[channel].button = buttons;
-            D_800BE748[channel].button |= D_800BE720[physical];
-            D_800BE720[physical] = 0;
-        } else {
-            D_800BE748[channel].button = 0;
-            D_800BE748[channel].stickX = 0;
-            D_800BE748[channel].stickY = 0;
-        }
-    }
-    input = D_800BE748;
-    output = D_800BE918;
-    history = D_800BE708;
-    edges = D_800BE930;
-    do {
-        buttons = input->button;
-        x = input->stickX;
-        *edges++ = ~*history & buttons;
-        output->button = buttons;
-        *history = buttons;
-        magnitude = x < 0 ? -x : x;
-        if (magnitude >= 8) {
-            sign = x < 0 ? -1 : 1;
-            output->stickX = x - sign * 7;
-        } else {
-            output->stickX = 0;
-        }
-        y = input->stickY;
-        input++;
-        magnitude = y < 0 ? -y : y;
-        if (magnitude >= 8) {
-            sign = y < 0 ? -1 : 1;
-            output->stickY = y - sign * 7;
-        } else {
-            output->stickY = 0;
-        }
-        output++;
-        history++;
-    } while (output < D_800BE918 + 4);
-    if (menuState == 2 || previousMenuState == 2) {
-        mode = 1;
-        inputReplayStep();
-    } else {
-        mode = 0;
-    }
-    input = D_800BE748;
-    history = D_800BE700;
-    edges = playerButtonsPressed;
-    do {
-        buttons = input->button;
-        *edges++ = ~*history & buttons;
-        *history = buttons;
-        if (mode == 0) {
-            x = input->stickX;
-            magnitude = x < 0 ? -x : x;
-            if (magnitude >= 8) {
-                sign = x < 0 ? -1 : 1;
-                input->stickX = x - sign * 7;
-            } else {
-                input->stickX = 0;
-            }
-            y = input->stickY;
-            magnitude = y < 0 ? -y : y;
-            if (magnitude >= 8) {
-                sign = y < 0 ? -1 : 1;
-                input->stickY = y - sign * 7;
-            } else {
-                input->stickY = 0;
-            }
-        }
-        history++;
-        input++;
-    } while (history != D_800BE700 + 4);
-    return (s32) D_800BE730;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_1501BBB8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_48FD0/func_1501BBB8.s")
 
 void rumbleRequestLevel(u8 arg0, u8 arg1) {
@@ -364,74 +242,67 @@ extern u8 D_80084068;
 extern s8 saveRequestArg;
 extern s32 D_800BE3F0;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE saveRequestUpdate CURRENT (2320) */
 void saveRequestUpdate(void) {
-    s32 count;
-    s8 action;
-    u8 status;
-
     eepromWriteStep(0);
-    action = saveRequest;
-    if (action != 0) {
-        status = D_80084068;
-        if (status != 2) {
+    if (saveRequest != 0) {
+        if (D_80084068 != 2) {
             D_80084068 = func_151DD460(&siMesgQueue);
-            status = *(volatile u8 *)&D_80084068;
-            action = saveRequest;
         }
-        if (status != 2) {
-            switch (action) {
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-                break;
+        if (D_80084068 != 2) {
+            s32 delay;
+
+            switch (saveRequest) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                    break;
             }
-            count = 19;
-            if (count > 0) {
-                for (; count > 0; count--) {
+            delay = 19;
+            for (;;) {
+                if (delay <= 0) {
+                    break;
                 }
+                delay--;
             }
-            if (action == 1) {
+            if (saveRequest == 1) {
                 gameDataClear();
-            } else if (action == 4) {
+            } else if (saveRequest == 4) {
                 saveRecordsReset();
             }
             saveRequest = 0;
-            return;
-        }
-        switch (action) {
-        case 1:
-            saveGameLoad(saveRequestArg);
-            break;
-        case 2:
-            saveGameWrite(saveRequestArg);
-            break;
-        case 3:
-            saveGameErase(saveRequestArg);
-            break;
-        case 4:
-            saveRecordsRead();
-            break;
-        case 5:
-            saveRecordsWrite();
-            break;
-        case 6:
-            saveOptionsRead();
-            break;
-        case 7:
-            saveOptionsWrite();
-            break;
-        }
-        saveRequest = 0;
-        if (D_800BE3F0 != 0) {
-            func_10004074(D_800BE3F0 - 8);
-            D_800BE3F0 = 0;
+        } else {
+            switch (saveRequest) {
+                case 1:
+                    saveGameLoad(saveRequestArg);
+                    break;
+                case 2:
+                    saveGameWrite(saveRequestArg);
+                    break;
+                case 3:
+                    saveGameErase(saveRequestArg);
+                    break;
+                case 4:
+                    saveRecordsRead();
+                    break;
+                case 5:
+                    saveRecordsWrite();
+                    break;
+                case 6:
+                    saveOptionsRead();
+                    break;
+                case 7:
+                    saveOptionsWrite();
+                    break;
+            }
+            saveRequest = 0;
+            if (D_800BE3F0 != 0) {
+                func_10004074(D_800BE3F0 - 8);
+                D_800BE3F0 = 0;
+            }
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE saveRequestUpdate */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_48FD0/saveRequestUpdate.s")

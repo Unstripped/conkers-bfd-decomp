@@ -225,3 +225,20 @@ it and them, so game_AEB40 is now a split unit: `scripts/split_game_rodata.py` s
 `.rodata.aeb40_0` (0x44 at 0x8009CBE4), `.rodata.aeb40_44` (the `func_150829D8` table, 0x114, still at 0x8009CC40) and
 `.rodata.aeb40_158` (the `func_15083384` table, 0x78 at 0x8009CD54), each a reviewed dispatch range with an exact linker
 size assertion; the former payload-size comparison is replaced by those assertions.
+
+## saveRequestUpdate tables and the game_48FD0 split (continue unit 2026-12-02)
+
+`saveRequestUpdate` (game_48FD0, text base `0x1501BB20`, `[0x1BB20, c, game/game_48FD0]`) dispatches twice through
+seven-entry tables: an empty debug `switch` whose every case reaches `0x1501C604` (`jtbl_80096964_game`, HI16 at object
+`.text` 0xAD0, LO16 at 0xAD8) and the request-state `switch` (`jtbl_80096980_game`, HI16 0xB44, LO16 0xB4C). The
+checksum-validated ROM (game-data base `0x80082B20`) holds at `0x80096960`:
+
+`3e2aaaab | 1501c604 x7 | 1501c678 1501c68c 1501c6a0 1501c6b4 1501c6c4 1501c6d4 1501c6e4 | 00000000 | 1501c848 ...`
+
+`D_80096960` (1/6 as f32) is the literal the still-unmatched `func_1501BBB8` loads (`lwc1` at `0x1501C0A0`), the two
+tables follow, then one zero alignment word; game_49BE0's tables start at `0x800969A0`. With the two `switch`
+statements in C (continue unit 2026-12-02, D8C) the object `.rodata` is the two tables (0x38) plus 8 zero alignment
+bytes, every relocated word equal to its ROM word, while the original object starts four bytes earlier with the
+literal. `scripts/split_game_rodata.py` therefore splits it into `.rodata.48fd0_0` (0x1C at `0x80096964`) and
+`.rodata.48fd0_1c` (0x1C at `0x80096980`), each a reviewed dispatch range with an exact size assertion; when
+`func_1501BBB8` matches with its literal the object extent stays 0x40 and the split gains a leading 4-byte pool.
