@@ -25,3 +25,13 @@ completed-path alias. The original data archive supplies the runtime bytes.
 The function passed independent full-span `CURRENT (0)`, layout, progress and
 whitespace checks. Clean batch verification remains the linked integration gate.
 No reference assembly, compiler options or verifier rules changed.
+
+## func_150EB8C4 literals (continue unit 2026-12-02)
+
+`func_150EB8C4` (continue unit 2026-12-02, D8Q/D8Y) owns the five words before the spread scale: the checksum-validated
+ROM holds `3EDEB853 BFCF7CEE 3F1DF3B7 C0F1BA5F 4171BA5F` at `0x800A14E8..0x800A14FB` (`0.43500003f`, `-1.621f`,
+`0.61700004f`, `-7.5540004f`, `15.108001f`). They are hoisted into callee-saved FP registers, the sign of C literals
+(Q1648/Q1656); as literals the function is text-identical and its frame drops to the target's 0x110. The object
+`.rodata` is then 0x20 bytes: the five literals, the 1.6409999f scale and 8 zero alignment bytes, every payload word
+equal to its ROM word. The mapping moves to `0x800A14E8` with a 0x20 extent assertion and a 0x18 payload, so
+verification still stops before `0x800A1500`, which another unit's code reads.

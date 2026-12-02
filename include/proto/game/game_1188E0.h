@@ -12,6 +12,9 @@ s32 func_150EB484(Vec3f *, f32 *, void *);
 #ifndef PROTO_SKIP_func_150EB614
 void func_150EB614(f32 *);
 #endif
+#ifndef PROTO_SKIP_func_150EB8C4
+void func_150EB8C4(void);
+#endif
 #ifndef PROTO_SKIP_func_150EBC80
 void func_150EBC80(void *, u8, s32);
 #endif

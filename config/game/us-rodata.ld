@@ -74,7 +74,7 @@ SECTIONS
     {
         *game_10D7B0.o(.rodata)
     }
-    .game_rodata_1188e0 0x800A14FC (INFO) : SUBALIGN(4)
+    .game_rodata_1188e0 0x800A14E8 (INFO) : SUBALIGN(4)
     {
         *game_1188E0.o(.rodata)
     }
@@ -1525,8 +1525,8 @@ __game_rodata_116d40_payload_size = 0x20;
 ASSERT(SIZEOF(.game_rodata_10d7b0) == 0x20, "game_10D7B0 constant pool extent changed")
 __game_rodata_10d7b0_payload_size = 0x18;
 
-ASSERT(SIZEOF(.game_rodata_1188e0) == 0x10, "game_1188E0 constant pool extent changed")
-__game_rodata_1188e0_payload_size = 0x4;
+ASSERT(SIZEOF(.game_rodata_1188e0) == 0x20, "game_1188E0 constant pool extent changed")
+__game_rodata_1188e0_payload_size = 0x18;
 
 ASSERT(SIZEOF(.game_rodata_97aa0) == 0x20, "game_97AA0 constant pool extent changed")
 __game_rodata_97aa0_payload_size = 0x18;
