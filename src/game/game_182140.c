@@ -102,57 +102,59 @@ extern Game1555Pair D_800A6030;
 extern u8 effectListHeads[];
 extern u8 effectTraversalDepth[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151555AC CURRENT (5659) */
-s32 func_151555AC(f32 *arg0, f32 *arg1, s32 *arg2, s32 arg3) {
-    Game1555Pair pair = D_800A6030;
-    u8 *table = effectListHeads;
-    s32 index;
+typedef struct Game182140Region {
+    u8 pad0[0x8];
+    struct Game182140Region *next;
+    u8 padC[0x10 - 0xC];
+    f32 x;
+    f32 y;
+    f32 halfWidth;
+    f32 halfHeight;
+    u8 pad20[0x2A - 0x20];
+    u8 id;
+} Game182140Region;
 
-    do {
-        index = 0;
-        do {
-            u8 *object = *(u8 **)(table + pair.entries[index] * 4);
-            while (object != 0) {
-                u8 *next = *(u8 **)(object + 8);
-                s32 found = 0;
-                if (arg3 > 0) {
-                    s32 remaining = arg3 * 4;
-                    s32 *scan = arg2 + arg3;
-                    do {
-                        if (object[0x2A] == scan[-1]) {
-                            found = 1;
-                        } else {
-                            remaining -= 4;
-                            scan--;
-                        }
-                        if (remaining < 4 || found != 0) {
-                            break;
-                        }
-                    } while (1);
-                }
-                if (found != 0) {
-                    f32 x_extent = *(f32 *)(object + 0x18) + arg1[0];
-                    f32 y_extent = *(f32 *)(object + 0x1C) + arg1[1];
-                    f32 x = arg0[0];
-                    f32 x_center = *(f32 *)(object + 0x10);
-                    if (x - x_extent <= x_center && x_center <= x + x_extent) {
-                        f32 y = arg0[1];
-                        f32 y_center = *(f32 *)(object + 0x14);
-                        if (y - y_extent <= y_center && y_center <= y + y_extent) {
-                            return 1;
-                        }
+s32 func_151555AC(f32 *pos, f32 *size, s32 *ids, s32 count) {
+    s32 i;
+    Game1555Pair pair;
+    u8 j;
+    Game182140Region *region;
+    Game182140Region *next;
+    s32 found;
+    s32 n;
+
+    for (i = 0; i < 2; i++) {
+        pair = D_800A6030;
+        for (j = 0; j < 2; j++) {
+            region = ((Game182140Region **)(effectListHeads + i * 0x1A0))[pair.entries[j]];
+            while (region != NULL) {
+                next = region->next;
+                n = count;
+                found = FALSE;
+                while (n > 0 && !found) {
+                    if (region->id == ids[n - 1]) {
+                        found = TRUE;
+                    } else {
+                        n--;
                     }
                 }
-                object = next;
+                if (found) {
+                    f32 xr;
+                    f32 yr;
+
+                    xr = region->halfWidth + ((Vec3f *)size)->x;
+                    yr = region->halfHeight + ((Vec3f *)size)->y;
+                    if (pos[0] - xr <= region->x && region->x <= pos[0] + xr && pos[1] - yr <= region->y &&
+                        region->y <= pos[1] + yr) {
+                        return TRUE;
+                    }
+                }
+                region = next;
             }
-            index = (index + 1) & 0xFF;
-        } while (index < 2);
-        table += 0x1A0;
-    } while (table != effectTraversalDepth);
-    return 0;
+        }
+    }
+    return FALSE;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151555AC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_182140/func_151555AC.s")
 typedef struct {
     s32 field_0;
     s32 field_4;
