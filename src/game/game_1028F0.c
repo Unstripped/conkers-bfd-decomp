@@ -20,16 +20,16 @@ typedef struct Game1028F0D5440Packet {
     f32 value;
 } Game1028F0D5440Packet;
 
-void func_150D5440(void *arg0, u8 arg1, s32 arg2) {
+void func_150D5440(void *actor, u8 arg1, s32 arg2) {
     Game1028F0D5440Packet packet;
-    u8 *temp_v0;
+    u8 *effect;
 
-    packet.owner = arg0;
-    packet.type = *(u8 *)((u8 *)arg0 + 0x3B);
+    packet.owner = actor;
+    packet.type = *(u8 *)((u8 *)actor + 0x3B);
     packet.value = 0.0f;
-    temp_v0 = effectTimedCreate(0x12C, -1, 0x38, -1, 0, 0x28, 0xC, (s32)arg1, arg2);
-    if (temp_v0 != 0) {
-        func_10022EC0((void *)(temp_v0 + 0x28), &packet, 0xC);
+    effect = effectTimedCreate(0x12C, -1, 0x38, -1, 0, 0x28, 0xC, (s32)arg1, arg2);
+    if (effect != 0) {
+        func_10022EC0((void *)(effect + 0x28), &packet, 0xC);
     }
 }
 f32 randomUnitFloat();
@@ -154,36 +154,36 @@ void func_150D54C8(void *arg0) {
         }
     }
 }
-void func_150D596C(void *arg0, void *arg1, u8 arg2) {
+void func_150D596C(void *effect, void *payload, u8 message) {
     u8 *state;
-    s32 other;
+    s32 source;
 
-    state = (u8 *)arg0 + 0x28;
-    if ((arg2 == 0) || (arg2 == 0x2F) || (arg2 == 3)) {
-        other = *(s32 *)arg1;
-        if ((other == *(s32 *)state) || (*(u8 *)(state + 4) == *(u8 *)((u8 *)arg1 + 4))) {
-            effectNodeDestroy(arg0);
+    state = (u8 *)effect + 0x28;
+    if ((message == 0) || (message == 0x2F) || (message == 3)) {
+        source = *(s32 *)payload;
+        if ((source == *(s32 *)state) || (*(u8 *)(state + 4) == *(u8 *)((u8 *)payload + 4))) {
+            effectNodeDestroy(effect);
         }
-    } else if (arg2 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)state) {
-            *(s32 *)state = *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)(state + 4) = *(u8 *)((u8 *)arg1 + 9);
-        } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)state) {
-            *(s32 *)state = *(s32 *)arg1;
-            *(u8 *)(state + 4) = *(u8 *)((u8 *)arg1 + 8);
+    } else if (message == 0x2D) {
+        if (*(s32 *)payload == *(s32 *)state) {
+            *(s32 *)state = *(s32 *)((u8 *)payload + 4);
+            *(u8 *)(state + 4) = *(u8 *)((u8 *)payload + 9);
+        } else if (*(s32 *)((u8 *)payload + 4) == *(s32 *)state) {
+            *(s32 *)state = *(s32 *)payload;
+            *(u8 *)(state + 4) = *(u8 *)((u8 *)payload + 8);
         }
     }
 }
-void func_150D5A2C(void *arg0) {
-    func_1514933C(arg0);
+void func_150D5A2C(void *effect) {
+    func_1514933C(effect);
 }
-void func_150D5A4C(void *arg0) {
-    func_15149368(arg0);
+void func_150D5A4C(void *effect) {
+    func_15149368(effect);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1028F0/func_150D5A6C.s")
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
 
-void func_150D6388(f32 *arg0, u8 arg1, s32 arg2) {
+void func_150D6388(f32 *position, u8 arg1, s32 arg2) {
     struct {
         f32 value;
         u32 random;
@@ -191,14 +191,14 @@ void func_150D6388(f32 *arg0, u8 arg1, s32 arg2) {
 
     locals.value = randomUnitFloat();
     locals.random = randomU32();
-    func_151541B8(arg0, (locals.value * 4.0f) + 15.0f, 1.37457f,
+    func_151541B8(position, (locals.value * 4.0f) + 15.0f, 1.37457f,
                  (f32)((locals.random % 56U) + 0xC8), 0.0f, arg1, arg2);
 }
 void *func_15154884(void *, f32, f32, f32, u8, s32);
 extern f32 D_800A0AB0;
 extern f32 D_800A0AB4;
 
-void func_150D6434(s32 arg0, u8 arg1, s32 arg2) {
+void func_150D6434(s32 position, u8 arg1, s32 arg2) {
     f32 rand3;
     f32 rand2;
     f32 rand1;
@@ -206,7 +206,7 @@ void func_150D6434(s32 arg0, u8 arg1, s32 arg2) {
     rand1 = randomUnitFloat();
     rand2 = randomUnitFloat();
     rand3 = randomUnitFloat();
-    func_15154884((void *)arg0, (rand1 * 3.0f) + 8.0f,
+    func_15154884((void *)position, (rand1 * 3.0f) + 8.0f,
                   (rand2 * D_800A0AB0) + D_800A0AB4,
                   (rand3 * 50.0f) + 100.0f, arg1, arg2);
 }
@@ -248,7 +248,7 @@ void func_150D64E8(void *arg0, f32 *arg1) {
 }
 void *func_151A5D58(f32, u8, s32, f32 *, s16, u8, u8, u8, s32);
 
-void func_150D65F0(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
+void func_150D65F0(s32 arg0, s32 position, u8 arg2, s32 arg3) {
     struct {
         f32 value;
         u32 random_value;
@@ -260,7 +260,7 @@ void func_150D65F0(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
     locals.final_random = randomU32();
     func_151A5D58((locals.value * 100.0f) + 150.0f,
                   (locals.random_value % 71U) + 0x82,
-                  arg0, (f32 *)arg1, (locals.final_random % 31U) + 0x32,
+                  arg0, (f32 *)position, (locals.final_random % 31U) + 0x32,
                   0, 1, (u32)arg2, arg3);
 }
 void screenFlashSpawn(s32, s32, s32, s32, s32, s32, s32, s32);
