@@ -322,13 +322,13 @@ void func_1504C0E8(struct127 *actor, s32 forcedAnim, f32 arg2) {
 
     f32 diff;
 
-    if (playerSteerTarget == 0 && (playerData = actor->playerData, playerData->unk12 >= -29) && playerData->unk12 < 30) {
+    if (playerSteerTarget == 0 && (playerData = actor->playerData)->unk12 >= -29 && playerData->unk12 < 30) {
         playerData->unk12 = 0;
     } else {
         playerData = actor->playerData;
         diff = playerSteerTarget - playerData->unk12;
         diff = (actorFrameDelta / D_800CC2B4) * diff;
-        playerData->unk12 += (s16)(s32)diff;
+        playerData->unk12 += (s16)diff;
     }
     playerData = actor->playerData;
     if (playerData->unk6B != 0) {
@@ -345,7 +345,7 @@ void func_1504C0E8(struct127 *actor, s32 forcedAnim, f32 arg2) {
             actor->unk100 &= 0xF3;
             D_800CC2BC |= 0x80;
             speed = 1.0f;
-            start = 0.0f; // FAKE: constant-valued local start pins the 0.0f animation argument to its own float register
+            start = 0.0f; // ORIG: start keeps its own home 0x38(sp): swc1 ft4,0x38(sp) at 0x1504C228, lwc1 ft1,0x38(sp) at 0x1504C7B0 for the 5th argument (the literal 6th goes straight from ft4 at 0x1504C7C0)
             blend = 4.0f;
             vel = actor->xz_velocity * D_800991DC + arg2 * D_800991E0;
             playerData = actor->playerData;
@@ -363,7 +363,7 @@ void func_1504C0E8(struct127 *actor, s32 forcedAnim, f32 arg2) {
                     *((u8 *)playerData + 0x37) = 0;
                     playerData = actor->playerData;
                 }
-                pressed = playerData->unk4E; // FAKE: pressed (the button state) is reused for the unk4E value; a separate local grows the frame
+                pressed = playerData->unk4E; // FAKE: pressed (the button state) holds the unk4E copy so the copy takes v0 and the load a1 (a separate local takes a1, the load v0)
                 if ((playerData->unk4E == 1 || pressed == 0x81) && vel > 1.0f) {
                     arg2 = 10.0f;
                     anim = 0x302;
