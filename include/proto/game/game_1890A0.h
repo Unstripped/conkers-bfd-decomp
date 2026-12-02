@@ -2,24 +2,27 @@
 #ifndef PROTO_GAME_GAME_1890A0_H
 #define PROTO_GAME_GAME_1890A0_H
 #include "types.h"
+#include "PR/gbi.h"
+struct Game1890A0Effect;
+struct Game1890A0Link;
 struct Game1890A0State;
 #ifndef PROTO_SKIP_func_1515BBF0
-void *func_1515BBF0(s32 *, u8 *, s32);
+Gfx *func_1515BBF0(Gfx *, u8 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1515BE48
 void func_1515BE48(void);
 #endif
 #ifndef PROTO_SKIP_func_1515BE50
-void *func_1515BE50(void **, s32, u8, s32);
+struct Game1890A0Effect *func_1515BE50(struct Game1890A0Link *, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1515BF50
-void func_1515BF50(void *);
+void func_1515BF50(struct Game1890A0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_1515BF7C
-void func_1515BF7C(void *);
+void func_1515BF7C(struct Game1890A0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_1515BFA8
-void func_1515BFA8(u8 *);
+void func_1515BFA8(struct Game1890A0Effect *);
 #endif
 #ifndef PROTO_SKIP_func_1515C0B8
 void func_1515C0B8(s32, s32, u8);

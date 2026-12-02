@@ -2,8 +2,9 @@
 #ifndef PROTO_GAME_GAME_173D40_H
 #define PROTO_GAME_GAME_173D40_H
 #include "types.h"
+#include "game_collision.h"
 #ifndef PROTO_SKIP_func_15146890
-s32 func_15146890(f32 *, void *, s32, u8);
+s32 func_15146890(f32 *, void *, Game71820Hit *, u8);
 #endif
 #ifndef PROTO_SKIP_func_15146970
 s32 func_15146970(u32, void *);
