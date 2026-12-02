@@ -1,4 +1,4 @@
-// func_15174690 (src/game/game_1A1B40.c): stage 3: full=7 text=7 reloc=0 shape=4 (deadsweep); fdiff size 768 vs 784: target keeps randomU32 results as move v1,v0 + move a0,v0 and stores a0 to sp7C (volatile random) after the div check; ours stores v0 directly (sw v0,0x7c) and uses v0 in the overflow test. Only the Conker candidate was evaluated (no time).
+// func_15174690 (src/game/game_1A1B40.c): stage 3: full=7 text=7 reloc=0 shape=4 (175 vs 178 lines); D8E lever pass (volatile random form kept). RULE derived: the sp+0x7C store is NOT a volatile/address-taken local: target colours the random value in a0 (caller-saved) and the home store is ugen's caller-save of a coloured variable live across the next jal (Q2105 pattern), while the B-line rem operand is a second coloured copy (v1 = cfe assignment-expression temp -88vreg). Every tested C form either copy-propagates random into v0 (plain s32/u32 local, struct field, address-taken, dead guards at arm end/join/arg3 block: deadsweep --extra random 2 rounds, no gain) or leaves it uncoloured (randomU32(random) K&R args give move a0,v0 before jal2 but adjsave 0 and lw a0 home reloads); volatile/addr-taken stores v0 directly. uopt trace: random's range needs positive savings with no needreglod on the arg1==0 skip path. Permuter 600s: only nonsense (randomU32 retyped unsigned short). Next: find a real later use of the random value that leaves no code (debug macro?) or a block-scoped temp holding the call result across the second jal.
 typedef struct Game1A1B40Effect {
     s32 resource, value, parameter;
     s16 fieldC, fieldE, x, y, z, field16, field18, field1A;
@@ -12,9 +12,9 @@ typedef struct Game1A1B40Effect {
 
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
-extern s32 D_8008CA4C;
 extern f32 D_800A7160, D_800A7164;
 extern u8 actors[];
+extern u8 *effectTextureResources[];
 
 void func_15174690(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, s32 arg6, u8 arg7, s32 arg8) {
     f32 angle;
@@ -40,7 +40,7 @@ void func_15174690(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5, s
         if (arg3 != 0) {
             arg2 += (u32)randomU32() % arg3;
         }
-        effect.resource = D_8008CA4C;
+        effect.resource = (s32)effectTextureResources[0];
         effect.value = arg2;
         effect.parameter = arg5;
         effect.fieldC = 0;

@@ -1,4 +1,4 @@
-// func_151739B0 (src/game/game_1A0E60.c): stage 5: full=80 text=79 reloc=0 shape=14 (D7I, base 0144d7ad; draft holds one FAKE). Frame 0x40/limit home 0x30 = 3 named words (count, flags, start) declared above limit; index*3 must be struct indexing &((Game1A0E60Color *)vertexColorBuffers[0])[index] (u32 web, multu with coloured 3 in t5) with u8 *vertexColorBuffers[4]/u8 ***groupColorTable (game_3FC60 types); group path = groupColorTable[arg0][groupIndex] + i * 3 (SR gives t3 IV, keeps target init order); combined early return if (!(flags & 4) && ((arg1 == 0 && !(flags & 1)) || (arg1 == 1 && !(flags & 2)))) return; lowers arg1's bucket so arg1 beats &levelSettings (fp/ra fixed). RULE: every multiply by 3 in the inner loop (explicit s32, 3U, (s32) cast, struct-index u32) becomes a constant candidate (25/use, whole-loop range) that is coloured before arg1 and steals an s-register; target expands vertexColorOffset[arg4]*3 as sll/subu so that multiply has no LDC 3 in uopt. Only (x << 2) - x (FAKE) reproduces it, but its CSE'd u16 load then takes v0 (target t7 ring temp) and shifts the t-ring in the loop. Natural form without FAKE: stage 3 (+4 insns, full=89). Next: find a C spelling of the offset scale uopt does not see as mpy-by-constant (array-of-3 typed buffer, offset table pre-scaled), then the bnez delay slot (lw s7) at 0xB0.
+// func_151739B0 (src/game/game_1A0E60.c): stage 5: full=80 text=79 reloc=0 shape=14 with one FAKE ((x<<2)-x offset scale); natural '* 3' form stage 3 (full=89, +2 insns). D8E lever pass (names updated to vertexBlendGroupCounts/levelAssetVertices/vertexBlendGroups; deferred #if 0 block stripped from the file). RULE refined (uopt_trace -l 5/6 of the natural form): the target's coloured 3 (t5) has exactly 2 uses (index*3 in the arg1==0 and arg1!=0 arms: 2x100/len4 = 50, ties &vertexColorBuffers const 50 and loses on bit order -> t4=&buffers, t5=3, as in the target). In the natural form uopt hashes cvt(vertexColorOffset[arg4])*3 onto the SAME {3|0} constant node (3 uses, adjsave 75, coloured t4) so the offset multiply becomes multu; the target's off*3 must reference a different, uncoloured constant (ugen then expands sll/subu). Tested spellings that all worsen to +5 insns (full 121-132): (u8 (*)[3]) pointer-to-array scale, (*(u8 (*)[][3]))[off] array-object ixa, nested struct-index &((Color*)&((Color*)buf)[off])[index]. Next: a constant of a different ucode type/size for the offset multiply whose priority falls below arg1 (e.g. a 3 also used outside the loop to lengthen its range), then the bnez delay slot (lw s7) at 0xB0.
 /* File-level declaration changes this draft needs (game_1A0E60.c top block):
  *   extern u8 *vertexColorBuffers[4];   (was Game1A0E60Color *vertexColorBuffers;) -- game_3FC60 type
  *   extern u8 ***groupColorTable;       (was Game1A0E60Color ***groupColorTable;)  -- game_3FC60 type
@@ -19,7 +19,7 @@ void func_151739B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Game1A0E60Vertex *vertices;
     Game1A0E60Vertex *vertex;
 
-    count = D_800B0E34[arg0];
+    count = vertexBlendGroupCounts[arg0];
     if (count != 0) {
         flags = levelSettings->flags;
         if (!(flags & 4) && ((arg1 == 0 && !(flags & 1)) || (arg1 == 1 && !(flags & 2)))) return;
@@ -32,11 +32,11 @@ void func_151739B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             limit = arg3 + 1;
         }
         if (arg1 == 0) {
-            vertices = D_800B0E10;
+            vertices = levelAssetVertices;
         } else {
             vertices = *(Game1A0E60Vertex **)(placedObjects + arg4 * 0xA0 + drawBufferIndex * 4 + 0x20);
         }
-        group = &D_800B0E30[arg0][start];
+        group = &vertexBlendGroups[arg0][start];
         for (groupIndex = start; groupIndex < limit; groupIndex++, group++) {
             indices = group->indices;
             colors = group->colors;
