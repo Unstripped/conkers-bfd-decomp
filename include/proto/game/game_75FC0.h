@@ -5,6 +5,9 @@
 #ifndef PROTO_SKIP_matrixInverseRigid
 void matrixInverseRigid(u8 *, void *);
 #endif
+#ifndef PROTO_SKIP_func_15048C30
+f32 func_15048C30(f32);
+#endif
 #ifndef PROTO_SKIP_vec3Add
 void vec3Add(void *, void *, void *);
 #endif
