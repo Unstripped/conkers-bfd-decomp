@@ -60,7 +60,9 @@ typedef struct Game130240Vertex {
 } Game130240Vertex;
 
 typedef struct Game130240Ribbon {
-    u8 pad0[0x18];
+    u8 pad0[0x14];
+    u8 flags;
+    u8 pad15[3];
     Vec3f start, end;
 } Game130240Ribbon;
 
@@ -71,91 +73,92 @@ void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15102EB8 CURRENT (1810) */
-void *func_15102EB8(u8 *arg0, s16 arg1) {
+/* A camera-facing ribbon segment rebuilt into its double-buffered quad vertices. */
+typedef struct D8URibbonQuad {
+    u8 pad0[0x2C];
+    f32 halfWidth;
+    f32 fraction;
+    u8 pad34[0x8C];
+    u8 vertexTemplate[0x40];
+    void *buffers[4];
+    Game130240Ribbon ribbon;
+} D8URibbonQuad;
+
+void *func_15102EB8(D8URibbonQuad *arg0, s16 arg1) {
     s32 camera;
     Vec3f endpoint;
     Vec3f direction;
-    f32 fraction;
+    f32 scale;
     Vec3f closest;
-    f32 startX, startY, startZ;
+    f32 sideX, sideY, sideZ;
     f32 x, y, z;
     Game130240Vertex *output;
     void *result;
     f32 parameter;
     f32 lengthSquared;
     u8 fresh;
-    u8 *state;
-    void *template;
-    f32 crossX, crossY, crossZ;
+    Game130240Ribbon *ribbon;
 
     camera = cameraGetPosition(arg1);
-    if (!(arg0[0x124] & 1)) {
+    ribbon = &arg0->ribbon;
+    if (!(arg0->ribbon.flags & 1)) {
         return NULL;
     }
-    doubleBufferAcquire(arg0 + 0x100, arg1, 0x40, (void **)&output, &fresh);
+    doubleBufferAcquire(arg0->buffers, arg1, 0x40, (void **)&output, &fresh);
     result = output;
     if (output != NULL) {
         if (fresh != 0) {
-            state = arg1 * 4 + arg0;
-            template = arg0 + 0xC0;
-            func_10022EC0(*(void **)(state + 0x100), template, 0x40);
-            func_10022EC0(*(u8 **)(state + 0x100) + 0x40, template, 0x40);
+            func_10022EC0(arg0->buffers[arg1], arg0->vertexTemplate, 0x40);
+            func_10022EC0((u8 *)arg0->buffers[arg1] + 0x40, arg0->vertexTemplate, 0x40);
         }
-        state = arg0 + 0x110;
-        startX = ((Game130240Ribbon *)state)->start.x;
-        fraction = *(f32 *)(arg0 + 0x30);
-        startY = ((Game130240Ribbon *)state)->start.y;
-        startZ = ((Game130240Ribbon *)state)->start.z;
-        endpoint.x = startX + (((Game130240Ribbon *)state)->end.x - startX) * fraction;
-        endpoint.y = startY + (((Game130240Ribbon *)state)->end.y - startY) * fraction;
-        endpoint.z = startZ + (((Game130240Ribbon *)state)->end.z - startZ) * fraction;
-        direction.x = endpoint.x - startX;
-        direction.y = endpoint.y - ((Game130240Ribbon *)state)->start.y;
-        direction.z = endpoint.z - ((Game130240Ribbon *)state)->start.z;
-        segmentClosestPoint(&((Game130240Ribbon *)state)->start, &direction, (void *)camera, &closest, &parameter);
-        x = closest.x - ((f32 *)camera)[0];
-        y = closest.y - ((f32 *)camera)[1];
-        z = closest.z - ((f32 *)camera)[2];
-        crossX = direction.y * z - y * direction.z;
-        crossY = direction.z * x - z * direction.x;
-        crossZ = direction.x * y - x * direction.y;
-        lengthSquared = crossX * crossX + crossY * crossY + crossZ * crossZ;
-        if (lengthSquared == 0.0f) {
-            startZ = 0.0f;
-            startX = 0.0f;
-            startY = 0.0f;
-        } else {
-            fraction = *(f32 *)(arg0 + 0x2C) / sqrtf(lengthSquared);
-            startX = crossX * fraction;
-            startY = crossY * fraction;
-            startZ = crossZ * fraction;
-        }
-        output->x = (s16)(s32)(((Game130240Ribbon *)state)->start.x + startX);
-        output->y = (s16)(s32)(((Game130240Ribbon *)state)->start.y + startY);
-        output->z = (s16)(s32)(((Game130240Ribbon *)state)->start.z + startZ);
-        output->flags = 0;
-        output++;
-        output->x = (s16)(s32)(endpoint.x + startX);
-        output->y = (s16)(s32)(endpoint.y + startY);
-        output->z = (s16)(s32)(endpoint.z + startZ);
-        output->flags = 0;
-        output++;
-        output->x = (s16)(s32)(endpoint.x - startX);
-        output->y = (s16)(s32)(endpoint.y - startY);
-        output->z = (s16)(s32)(endpoint.z - startZ);
-        output->flags = 0;
-        output++;
-        output->x = (s16)(s32)(((Game130240Ribbon *)state)->start.x - startX);
-        output->y = (s16)(s32)(((Game130240Ribbon *)state)->start.y - startY);
-        output->z = (s16)(s32)(((Game130240Ribbon *)state)->start.z - startZ);
-        output->flags = 0;
-        return result;
+    } else {
+        return NULL;
     }
-    return NULL;
+    endpoint.x = ribbon->start.x + (ribbon->end.x - ribbon->start.x) * arg0->fraction;
+    endpoint.y = ribbon->start.y + (ribbon->end.y - ribbon->start.y) * arg0->fraction;
+    endpoint.z = ribbon->start.z + (ribbon->end.z - ribbon->start.z) * arg0->fraction;
+    direction.x = endpoint.x - ribbon->start.x;
+    direction.y = endpoint.y - ribbon->start.y;
+    direction.z = endpoint.z - ribbon->start.z;
+    segmentClosestPoint(&ribbon->start, &direction, (void *)camera, &closest, &parameter);
+    x = closest.x - ((f32 *)camera)[0];
+    y = closest.y - ((f32 *)camera)[1];
+    z = closest.z - ((f32 *)camera)[2];
+    sideX = direction.y * z - y * direction.z;
+    sideY = direction.z * x - z * direction.x;
+    sideZ = direction.x * y - x * direction.y;
+    lengthSquared = sideX * sideX + sideY * sideY + sideZ * sideZ;
+    if (lengthSquared == 0.0f) {
+        sideX = 0.0f;
+        sideY = 0.0f;
+        sideZ = 0.0f;
+    } else {
+        scale = arg0->halfWidth / sqrtf(lengthSquared);
+        sideX *= scale;
+        sideY *= scale;
+        sideZ *= scale;
+    }
+    output->x = (s16)(s32)(ribbon->start.x + sideX);
+    output->y = (s16)(s32)(ribbon->start.y + sideY);
+    output->z = (s16)(s32)(ribbon->start.z + sideZ);
+    output->flags = 0;
+    output++;
+    output->x = (s16)(s32)(endpoint.x + sideX);
+    output->y = (s16)(s32)(endpoint.y + sideY);
+    output->z = (s16)(s32)(endpoint.z + sideZ);
+    output->flags = 0;
+    output++;
+    output->x = (s16)(s32)(endpoint.x - sideX);
+    output->y = (s16)(s32)(endpoint.y - sideY);
+    output->z = (s16)(s32)(endpoint.z - sideZ);
+    output->flags = 0;
+    output++;
+    output->x = (s16)(s32)(ribbon->start.x - sideX);
+    output->y = (s16)(s32)(ribbon->start.y - sideY);
+    output->z = (s16)(s32)(ribbon->start.z - sideZ);
+    output->flags = 0;
+    return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15102EB8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_130240/func_15102EB8.s")
 
 
 typedef struct Game130240Descriptor {
