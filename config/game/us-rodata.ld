@@ -690,6 +690,8 @@ SECTIONS
     .game_rodata_cbdb0 0x8009F3F0 (INFO) : SUBALIGN(4) { *game_CBDB0.o(.rodata) }
     /* Five command-type targets: docs/evidence/data-layout/game_cc4a0_jump_table.md. */
     .game_rodata_cc4a0 0x8009F480 (INFO) : SUBALIGN(4) { *game_CC4A0.o(.rodata) }
+    /* Twenty ROM-proven switch entries: docs/evidence/data-layout/game_ccd00_jump_table.md. */
+    .game_rodata_ccd00 0x8009F500 (INFO) : SUBALIGN(4) { *game_CCD00.o(.rodata) }
     /* Two switch tables and one constant: docs/evidence/data-layout/game_c3e20_jump_table.md. */
     .game_rodata_c3e20 0x8009DED0 (INFO) : SUBALIGN(4) { *game_C3E20.o(.rodata) }
     /* Pending actor actions: docs/evidence/data-layout/game_90840_jump_table.md. */
@@ -1074,6 +1076,8 @@ ASSERT(SIZEOF(.game_rodata_cbdb0) == 0x90, "game_CBDB0 table extent changed")
 __game_rodata_cbdb0_payload_size = 0x90;
 ASSERT(SIZEOF(.game_rodata_cc4a0) == 0x20, "game_CC4A0 table extent changed")
 __game_rodata_cc4a0_payload_size = 0x14;
+ASSERT(SIZEOF(.game_rodata_ccd00) == 0x50, "game_CCD00 func_1509FE0C switch table extent changed")
+__game_rodata_ccd00_payload_size = 0x50;
 ASSERT(SIZEOF(.game_rodata_6d800) == 0x140, "game_6D800 table extent changed")
 __game_rodata_6d800_payload_size = 0x134;
 ASSERT(SIZEOF(.game_rodata_c3e20) == 0x80, "game_C3E20 table extent changed")

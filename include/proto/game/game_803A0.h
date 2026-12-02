@@ -8,6 +8,9 @@ void func_15052EF0(u8 *);
 #ifndef PROTO_SKIP_func_15052F58
 void func_15052F58(s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_15052F9C
+void func_15052F9C(u8 *, f32, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_1505327C
 void func_1505327C(u8 *, f32, f32, s32, s32);
 #endif

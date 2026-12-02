@@ -38,38 +38,36 @@ extern s32 currentLevel;
 extern u8 currentActorIndex;
 extern s32 commandArg;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15052F9C CURRENT (2443) */
 void func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
                    s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
-    register u8 *actor;
+    u8 *actor;
     s32 subtype;
     s32 removeOwner;
-    register s32 mode;
-    s32 actorIndex;
-    u8 *child;
     void *info;
+    s32 pad;
+    s32 mode;
 
     removeOwner = 0;
     subtype = -1;
     if (arg0[4] == 0x48) {
         info = func_15033E84(arg0);
-        if (info != 0) {
-            subtype = *(u8 *)((u8 *)info + 6);
+        if (info != NULL) {
+            subtype = ((u8 *)info)[6];
         }
     }
-    actorIndex = arg0[0x124];
-    actor = actors + actorIndex * 0x32C;
-    if (arg8 != 0 || (*(f32 *)(actor + 0x18) < *(f32 *)(arg0 + 0x18) + arg1 * *(f32 *)(arg0 + 0x150) && *(f32 *)(actor + 0x20) < 0.0f)) {
-        arg0[0x13C] = actorIndex + 100;
+    actor = actors + arg0[0x124] * 0x32C;
+    if (arg8 != 0 || (*(f32 *)(actor + 0x18) < arg1 * *(f32 *)(arg0 + 0x150) + *(f32 *)(arg0 + 0x18) && *(f32 *)(actor + 0x20) < 0.0f)) {
+        arg0[0x13C] = arg0[0x124] + 100;
         if (arg9 != 0) {
             commandArg = arg9;
             func_1506E5FC();
         }
-        child = *(u8 **)(actor + 0x31C);
         *(f32 *)(actor + 0x1CC) = *(f32 *)(actor + 0x18);
         *(u16 *)(actor + 0x76) = *(u16 *)(arg0 + 0x7A);
-        child[0x30] = 0;
+        (*(u8 **)(actor + 0x31C))[0x30] = 0;
         if (*(s32 *)arg0 == 0x20) {
+            u16 angle;
+
             *(f32 *)(actor + 0x20) = 0.0f;
             mode = 2;
             *(f32 *)(arg0 + 0x20) = 0.0f;
@@ -90,27 +88,25 @@ void func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
                     mode = 0x81;
                 }
             }
-            actorIndex = *(u16 *)(arg0 + 0x7A);
-            child = *(u8 **)(actor + 0x31C);
-            *(u16 *)(actor + 0x76) = actorIndex;
-            *(u16 *)(actor + 0x78) = actorIndex;
-            *(u16 *)(actor + 0x7A) = actorIndex;
-            *(f32 *)(actor + 0x40) = (f32)(s16)(actorIndex + 0x4000) * 0.0054931640625f;
-            child[0x4E] = mode;
+            angle = *(u16 *)(arg0 + 0x7A);
+            *(u16 *)(actor + 0x76) = angle;
+            *(u16 *)(actor + 0x78) = angle;
+            *(u16 *)(actor + 0x7A) = angle;
+            *(f32 *)(actor + 0x40) = (f32)(s16)((angle + 0x4000) & 0xFFFF) * 0.0054931640625f; // FAKE: code-free mask burns one ugen ring temp (later $t names)
+            (*(u8 **)(actor + 0x31C))[0x4E] = mode;
             actor[0x83] = 0;
             actor[0x89] = 0;
         } else {
             actor[0x65] = currentActorIndex + 1;
             *(s32 *)(actor + 0x5C) = arg2;
-            actor[0x89] = 0;
             actor[0x101] |= arg3;
+            actor[0x89] = 0;
         }
-        child = *(u8 **)(actor + 0x31C);
         actor[0x125] = arg6;
         actor[0x239] = arg7;
-        child[0x27] = 0;
-        *(s32 *)(arg0 + 0x218) = 0;
+        (*(u8 **)(actor + 0x31C))[0x27] = 0;
         arg0[0x232] = arg5;
+        *(s32 *)(arg0 + 0x218) = 0;
         if (arg4 != 0) {
             func_1506160C(actor, 1, 0, 0, 0);
             actor[0x101] |= 0x40;
@@ -120,8 +116,6 @@ void func_15052F9C(u8 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4,
         actorDestroy(arg0, 0);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15052F9C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_803A0/func_15052F9C.s")
 
 #define ACTOR_OBJECT(index) (*(u8 **)(actors + (index) * 0x32C + 0x31C))
 

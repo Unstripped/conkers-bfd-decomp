@@ -39,39 +39,31 @@ extern s32 unlockFlags;
 extern s32 commandWordCount;
 extern u8 D_800D2E40;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1509FE0C CURRENT (1193) */
 s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 index;
-    s32 total;
+    s32 playerMask;
     s32 playerIndex;
+    GameCCD00Node *node;
+    s32 i;
+    s32 total;
     s32 threshold;
     s32 weight;
-    s8 *player;
-    s32 *entry;
-    s32 *sumEntry;
-    GameCCD00Node *node;
 
     switch (arg1) {
     case 26:
         return gameFlags[arg0 >> 3] & (1 << (arg0 & 7));
     case 27:
-        return flagNodeFind((s16)arg0)->value;
+        return flagNodeFind(arg0)->value;
     case 28:
         return currentLevel;
     case 29:
-        total = 0;
-        playerIndex = 0;
-        if (playerActorCount > 0) {
-            player = D_80087270;
-            do {
-                if (*player != 10) {
-                    total |= 1U << (playerIndex & 31);
-                }
-                playerIndex++;
-                player++;
-            } while (playerIndex < playerActorCount);
+        playerMask = 0;
+        for (playerIndex = 0; playerIndex < playerActorCount; playerIndex++) {
+            if (D_80087270[playerIndex] != 10) {
+                playerMask |= 1 << playerIndex;
+            }
         }
-        return total & ~D_800D18A0;
+        playerMask &= ~D_800D18A0;
+        return playerMask;
     case 30:
         return func_151E5F64(arg2[2]);
     case 31:
@@ -82,27 +74,17 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
         return D_800BE3E0;
     case 34:
         total = 0;
-        index = 0;
-        if (arg2[2] > 0) {
-            sumEntry = arg2;
-            do {
-                total = (s32)((u32)total + (u32)sumEntry[3]);
-                sumEntry++;
-            } while (sumEntry < arg2 + arg2[2]);
+        for (i = 0; i < arg2[2]; i++) {
+            total += arg2[i + 3];
         }
-        threshold = (s32)(randomUnitFloat() * (f32)total);
+        threshold = randomUnitFloat() * total;
         total = 0;
-        entry = arg2;
-        if (arg2[2] > 0) {
-            do {
-                weight = entry[3];
-                total = (s32)((u32)total + (u32)weight);
-                if (total >= threshold && weight != 0) {
-                    return index;
-                }
-                index++;
-                entry++;
-            } while (index < arg2[2]);
+        for (i = 0; i < arg2[2]; i++) {
+            weight = arg2[i + 3];
+            total += weight;
+            if (total >= threshold && weight != 0) {
+                return i;
+            }
         }
         return arg2[2] - 1;
     case 35:
@@ -122,22 +104,15 @@ s32 func_1509FE0C(s32 arg0, s32 arg1, s32 *arg2) {
     case 42:
         return arg2[2] & unlockFlags;
     case 43:
-        node = flagNodeFind((s16)arg0);
-        if (node != 0) {
+        node = flagNodeFind(arg0);
+        if (node != NULL) {
             return (node->flags & 0x2000) == 0;
-        } else {
-            return 0;
         }
+        return 0;
     case 44:
-        total = 0;
-        if (commandWordCount == 3) {
-            total = arg2[2];
-        }
-        return screenFadeIsOpaque(total);
+        return screenFadeIsOpaque((commandWordCount == 3) ? arg2[2] : 0);
     case 45:
         return D_800D2E40;
     }
     return 0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1509FE0C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_CCD00/func_1509FE0C.s")
