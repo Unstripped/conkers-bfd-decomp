@@ -2,6 +2,9 @@
 #ifndef PROTO_GAME_GAME_1A8060_H
 #define PROTO_GAME_GAME_1A8060_H
 #include "types.h"
+#ifndef PROTO_SKIP_func_1517ABB0
+void func_1517ABB0(void);
+#endif
 #ifndef PROTO_SKIP_func_1517AD00
 s32 func_1517AD00(s32, s32, s32);
 #endif

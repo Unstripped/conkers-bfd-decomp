@@ -105,51 +105,60 @@ extern u16 *D_800BE9C4;
 extern u8 effectListHeads[];
 extern u8 effectTraversalDepth[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151412BC CURRENT (1460) */
-void func_151412BC(void) {
-    u8 *table = effectListHeads;
-    s32 object_index;
+typedef struct Game16DC80EffectInner {
+    u8 pad0[0x24];
+    s32 x[4];
+    s32 y[4];
+    u8 pad44[0x8];
+    u16 depth[4];
+} Game16DC80EffectInner;
 
-    do {
-        object_index = 0;
-        do {
-            u8 *object = *(u8 **)(table + D_800A5168[object_index] * 4);
-            object_index++;
-            while (object != 0) {
-                s32 flags = *(s32 *)(object + 0x58);
-                if (flags & 0x2000) {
-                    *(s16 *)(object + 0x162) = 0;
-                    *(s16 *)(object + 0x160) = 0;
-                    *(s16 *)(object + 0x15E) = 0;
-                    *(s16 *)(object + 0x15C) = 0;
-                    if (flags & 0x10) {
-                        s32 index = 0;
-                        u8 *data = object + 0x110;
-                        if (maxPlayerIndex >= 0) {
-                            do {
-                                s32 x = *(s32 *)(data + 0x24 + index * 4);
-                                s32 y;
-                                if (x >= 0 && x < framebufferWidth &&
-                                    (y = *(s32 *)(data + 0x34 + index * 4), y >= 0) &&
-                                    y < framebufferHeight) {
-                                    *(u16 *)(data + 0x4C + index * 2) = D_800BE9C4[y * framebufferWidth + x];
-                                } else {
-                                    *(s16 *)(data + 0x4C + index * 2) = 0x7FFF;
-                                }
-                                index = (index + 1) & 0xFF;
-                            } while (index <= maxPlayerIndex);
+typedef struct Game16DC80EffectNode {
+    u8 pad0[0x8];
+    struct Game16DC80EffectNode *next;
+} Game16DC80EffectNode;
+
+typedef struct Game16DC80Effect {
+    Game16DC80EffectNode node;
+    u8 padC[0x58 - 0xC];
+    s32 flags;
+    u8 pad5C[0x110 - 0x5C];
+    Game16DC80EffectInner inner;
+} Game16DC80Effect;
+
+void func_151412BC(void) {
+    s32 i;
+    u8 j;
+    u8 k;
+    Game16DC80EffectNode *node;
+    Game16DC80Effect *effect;
+    Game16DC80EffectInner *inner;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 4; j++) {
+            for (node = ((Game16DC80EffectNode **)(effectListHeads + i * 0x1A0))[D_800A5168[j]]; node != NULL;
+                 node = node->next) {
+                effect = (Game16DC80Effect *)node;
+                if (effect->flags & 0x2000) {
+                    effect->inner.depth[0] = effect->inner.depth[1] = effect->inner.depth[2] =
+                        effect->inner.depth[3] = 0;
+                    if (effect->flags & 0x10) {
+                        inner = &effect->inner;
+                        for (k = 0; k <= maxPlayerIndex; k++) {
+                            if (inner->x[k] >= 0 && inner->x[k] < framebufferWidth && inner->y[k] >= 0 &&
+                                inner->y[k] < framebufferHeight) {
+                                inner->depth[k] = D_800BE9C4[inner->x[k] + inner->y[k] * framebufferWidth];
+                            } else {
+                                inner->depth[k] = 0x7FFF;
+                            }
                         }
                     }
                 }
-                object = *(u8 **)(object + 8);
             }
-            object_index &= 0xFF;
-        } while (object_index < 4);
-        table += 0x1A0;
-    } while (table != effectTraversalDepth);
+        }
+    }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151412BC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_16DC80/func_151412BC.s")
+
 void func_1514143C(void *arg0) {
     typedef struct {
         f32 unk0;

@@ -2,8 +2,12 @@
 #ifndef PROTO_GAME_GAME_1B74A0_H
 #define PROTO_GAME_GAME_1B74A0_H
 #include "types.h"
+struct Game1B74A0AttachOwner;
 #ifndef PROTO_SKIP_func_15189FF0
 s32 func_15189FF0(void *, void *, void *, u8, u8, u8, u8);
+#endif
+#ifndef PROTO_SKIP_func_1518A094
+s32 func_1518A094(struct Game1B74A0AttachOwner *);
 #endif
 #ifndef PROTO_SKIP_func_1518A214
 s32 func_1518A214(void *, s8 *);

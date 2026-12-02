@@ -19,6 +19,9 @@ void func_151411E4(struct Game1411E4State *);
 #ifndef PROTO_SKIP_func_15141250
 void func_15141250(struct Game1411E4State *);
 #endif
+#ifndef PROTO_SKIP_func_151412BC
+void func_151412BC(void);
+#endif
 #ifndef PROTO_SKIP_func_1514143C
 void func_1514143C(void *);
 #endif

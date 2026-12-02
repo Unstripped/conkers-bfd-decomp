@@ -32,59 +32,74 @@ extern Game18A094Callback D_8008D5A0[];
 void *findActorByUniqueId(u8);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1518A094 CURRENT (2483) */
-s32 func_1518A094(void *arg0) {
-    u8 *inner = (u8 *)arg0 + 0x170;
-    u8 *target;
-    struct {
-        u8 padding[4];
-        u8 value;
-    } callback_result;
-    s8 callback_index;
-    void *frame;
-    s32 flags;
+typedef struct Game1B74A0AttachTarget {
+    s32 active;
+    u8 pad4[0x3B - 0x4];
+    u8 uniqueId;
+    u8 pad3C[0x1D4 - 0x3C];
+    u8 *matrices;
+} Game1B74A0AttachTarget;
 
-    if (*(void **)((u8 *)arg0 + 0x188) == 0) {
-        target = (u8 *)findActorByUniqueId(inner[0x1D]);
-        *(u8 **)(inner + 0x18) = target;
-        if (target == 0) {
+typedef struct Game1B74A0AttachLink {
+    f32 start[3];
+    f32 end[3];
+    Game1B74A0AttachTarget *target;
+    u8 matrixIndex;
+    u8 uniqueId;
+    s8 callback;
+} Game1B74A0AttachLink;
+
+typedef struct Game1B74A0AttachOwner {
+    u8 pad0[0x34];
+    f32 start[3];
+    f32 end[3];
+    u8 pad4C[0x58 - 0x4C];
+    s32 flags;
+    u8 pad5C[0x170 - 0x5C];
+    Game1B74A0AttachLink link;
+} Game1B74A0AttachOwner;
+
+s32 func_1518A094(Game1B74A0AttachOwner *arg0) {
+    Game1B74A0AttachLink *link;
+
+    link = &arg0->link;
+    if (arg0->link.target == NULL) {
+        link->target = findActorByUniqueId(link->uniqueId);
+        if (link->target == NULL) {
             return 0;
         }
     }
-    inner = (u8 *)arg0 + 0x170;
-    target = *(u8 **)(inner + 0x18);
-    if (*(s32 *)target == 0 || inner[0x1D] != target[0x3B]) {
-        return 0;
-    }
-    callback_index = *(s8 *)(inner + 0x1E);
-    if (callback_index != -1) {
-        if (D_8008D5A0[callback_index](arg0, &callback_result.value) == 0) {
-            return 0;
+    if (link->target->active != 0 && link->target->uniqueId == link->uniqueId) {
+        if (link->callback != -1) {
+            u8 keep;
+
+            if (D_8008D5A0[link->callback](arg0, &keep) != 0) {
+                if (keep == 0) {
+                    return 1;
+                }
+            } else {
+                return 0;
+            }
         }
-        if (callback_result.value == 0) {
-            return 1;
+        if (link->target->matrices != NULL) {
+            u8 *mtx = link->target->matrices + (link->matrixIndex << 6);
+            s32 pad;
+
+            matrixTransformPoint(mtx, link->start[0], link->start[1], link->start[2], &arg0->start[0],
+                                 &arg0->start[1], &arg0->start[2]);
+            matrixTransformPoint(mtx, link->end[0], link->end[1], link->end[2], &arg0->end[0], &arg0->end[1],
+                                 &arg0->end[2]);
+            arg0->flags |= 2;
+            arg0->flags &= ~4;
+        } else {
+            arg0->flags &= ~2;
         }
-        target = *(u8 **)(inner + 0x18);
-    }
-    frame = *(void **)(target + 0x1D4);
-    if (frame != 0) {
-        frame = (u8 *)frame + (inner[0x1C] << 6);
-        matrixTransformPoint(frame, *(f32 *)(inner + 0), *(f32 *)(inner + 4),
-                       *(f32 *)(inner + 8), (f32 *)((u8 *)arg0 + 0x34),
-                       (f32 *)((u8 *)arg0 + 0x38), (f32 *)((u8 *)arg0 + 0x3C));
-        matrixTransformPoint(frame, *(f32 *)(inner + 0xC), *(f32 *)(inner + 0x10),
-                       *(f32 *)(inner + 0x14), (f32 *)((u8 *)arg0 + 0x40),
-                       (f32 *)((u8 *)arg0 + 0x44), (f32 *)((u8 *)arg0 + 0x48));
-        flags = *(s32 *)((u8 *)arg0 + 0x58) | 2;
-        *(s32 *)((u8 *)arg0 + 0x58) = flags;
-        *(s32 *)((u8 *)arg0 + 0x58) = flags & ~4;
     } else {
-        *(s32 *)((u8 *)arg0 + 0x58) &= ~2;
+        return 0;
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1518A094 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1B74A0/func_1518A094.s")
+
 extern f32 D_800A73C0;
 extern f32 D_800A73C4;
 extern f32 D_800A73C8;

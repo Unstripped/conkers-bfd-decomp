@@ -7,6 +7,9 @@ struct Game1A7490Motion;
 #ifndef PROTO_SKIP_func_15179FE0
 void func_15179FE0(u8, s16, s16, s16, s8, u16, u16, u8, u8, u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_1517A1EC
+void func_1517A1EC(struct Game1A7490Motion *);
+#endif
 #ifndef PROTO_SKIP_func_1517A394
 s32 func_1517A394(s32);
 #endif
