@@ -57,12 +57,12 @@ s32 func_1508E89C(s32, s32);
 s32 findPathNodeById(s32);
 s32 getPathNodePosition(s32, f32 *, f32 *, f32 *);
 void func_1508B20C(f32, f32, f32, f32);
-void func_150870D0(s32, s32, s32);
+void pathProgressCreate(s32, s32, s32);
 void func_15087350(s32, s32, f32);
-void func_15087DCC(s32, s32);
-void func_15087FEC(s32, s32);
-void func_15087FC4(s32, s32);
-s32 func_150880F8(s32, s32);
+void pathProgressSetBranch(s32, s32);
+void pathProgressSetTargetLateral(s32, s32);
+void pathProgressSetActor(s32, s32);
+s32 pathProgressFinish(s32, s32);
 void func_1508B1D4(s32);
 void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 void springApproachAngle(void *, f32, void *, f32, f32, f32);
@@ -124,22 +124,22 @@ s32 func_1509DFC4(s32 arg0, u32 arg1, T1ACB3D0Args *arg2) {
         break;
     }
     case 17:
-        func_150870D0(arg2->first, arg2->second, arg2->third);
+        pathProgressCreate(arg2->first, arg2->second, arg2->third);
         break;
     case 18:
         func_15087350(arg2->first, arg2->second, 0.1f);
         break;
     case 19:
-        func_15087DCC(arg2->first, arg2->second);
+        pathProgressSetBranch(arg2->first, arg2->second);
         break;
     case 20:
-        func_15087FEC(arg2->first, arg2->second);
+        pathProgressSetTargetLateral(arg2->first, arg2->second);
         break;
     case 21:
-        func_15087FC4(arg2->first, arg2->second);
+        pathProgressSetActor(arg2->first, arg2->second);
         break;
     case 22:
-        return func_150880F8(arg2->first, arg2->second);
+        return pathProgressFinish(arg2->first, arg2->second);
     case 23:
         func_1508B1D4(arg2->first);
         break;
@@ -191,11 +191,11 @@ s32 func_1508C9CC(void);
 s32 func_1508C5B8(s32, s32);
 s32 func_15089F9C(s32);
 s32 func_1508E6D0(s32);
-s32 func_150881CC(s32);
-s32 func_15088218(s32);
+s32 pathProgressGetLateral(s32);
+s32 pathProgressGetDistance(s32);
 s32 func_15088270(s32);
-s8 func_150882B0(s32);
-s32 func_150882E4(s32, s32);
+s8 pathProgressGetLap(s32);
+s32 pathProgressRankNeighbor(s32, s32);
 s32 func_150887F8(void);
 s16 func_1508B194(s32);
 extern s8 D_800E0BD0;
@@ -226,15 +226,15 @@ s32 func_1509E3DC(s32 arg0, u32 arg1, GameCB3D0Query *arg2) {
     case 8:
         return 0;
     case 9:
-        return func_150881CC(arg2->first);
+        return pathProgressGetLateral(arg2->first);
     case 10:
-        return func_15088218(arg2->first);
+        return pathProgressGetDistance(arg2->first);
     case 11:
         return func_15088270(arg2->first);
     case 12:
-        return func_150882B0(arg2->first);
+        return pathProgressGetLap(arg2->first);
     case 13:
-        return func_150882E4(arg2->first, arg2->second);
+        return pathProgressRankNeighbor(arg2->first, arg2->second);
     case 14:
         return func_150887F8();
     case 15:

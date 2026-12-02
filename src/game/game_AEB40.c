@@ -1290,7 +1290,7 @@ void func_150839B8(GameAEB40Actor *actor, s32 modelIndex, GameAEB40Descriptor *s
 }
 s32 func_1503D660(s32, s32);
 s32 func_1503D774(s32, s32);
-void func_150615DC(void *);
+void actorResetOpacity(void *);
 extern u8 D_800C35EA;
 extern u8 cutsceneTrackedActorsOnly;
 
@@ -1309,7 +1309,7 @@ s32 func_15083AC8(GameAEB40Actor *arg0, s32 arg1, s32 model, s32 arg3,
     actor->uniqueId = 0xFF - ((struct127 *)actor - actors);
     actor->field_AB = arg3;
     actor->interaction_state = arg4;
-    func_150615DC(actor);
+    actorResetOpacity(actor);
     actor->field_232 = 1;
     actor->field_1CA = 1;
     actor->field_125 = 0xFF;

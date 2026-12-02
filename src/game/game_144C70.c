@@ -714,7 +714,7 @@ void func_151196D4(Game144C70VertexState *arg0) {
     }
 }
 s32 func_151EF610(void);
-struct127 *func_1505EFD0(s32);
+struct127 *findActorByPlayerIndex(s32);
 extern f32 D_800A3160;
 extern f32 D_800A3164;
 extern f32 D_800A3168;
@@ -791,7 +791,7 @@ void func_15119938(Game144C70VertexState *arg0) {
         }
     }
     if (arg0->timer != 0x420) {
-        player = func_1505EFD0(0);
+        player = findActorByPlayerIndex(0);
         if (player != NULL) {
             x = player->x_position - arg0->x;
             y = player->y_position - arg0->y;

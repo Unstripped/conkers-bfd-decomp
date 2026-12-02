@@ -367,7 +367,7 @@ void func_1510B690(void);
 void func_15113180(void);
 void func_15114188(void);
 void func_15044A28(void);
-void func_15087CC0(void);
+void pathCameraRailsUpdate(void);
 void func_15122AE0(void);
 void func_1504ADD0(void);
 void func_1501C860(void);
@@ -436,7 +436,7 @@ s32 func_15019130(void) {
     func_15020EC4(0);
     cutsceneEndIfFinished(0);
     if (pathProgressUpdated != 0) {
-        func_15087CC0();
+        pathCameraRailsUpdate();
     }
     func_15122AE0();
     func_1504ADD0();

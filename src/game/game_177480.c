@@ -142,7 +142,7 @@ s32 func_1514A380(void *arg0) {
         }
     }
     if (ok) {
-        func_1513F680(arg0, *(u8 *)((u8 *)arg0 + 0x70), 4, *(u8 *)((u8 *)arg0 + 0x72), *(u8 *)((u8 *)arg0 + 0x73));
+        effectGeneratedQuadSetCallbacks(arg0, *(u8 *)((u8 *)arg0 + 0x70), 4, *(u8 *)((u8 *)arg0 + 0x72), *(u8 *)((u8 *)arg0 + 0x73));
     }
     return 1;
 }

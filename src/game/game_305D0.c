@@ -6,8 +6,8 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_early_callback_state_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_150031EC
- * - func_15003570
+ * - levelAssetsLoad
+ * - textureResourceSizesLoad
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -27,7 +27,7 @@ typedef struct {
     s32 unk8;
 } Game305D0Reloc;
 
-void func_15003120(s32 arg0, s32 arg1, s32 arg2) {
+void vertexBlendGroupsRelocate(s32 arg0, s32 arg1, s32 arg2) {
     s32 i;
 
     ((s32 *)vertexBlendGroups)[arg0] = arg2;
@@ -71,15 +71,15 @@ extern Game305D0Scene *levelSettings;
 extern s32 *D_80082B20[];
 void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
-void func_15003120(s32, s32, s32);
-void func_150034B4(void);
-void func_150039BC(s32);
+void vertexBlendGroupsRelocate(s32, s32, s32);
+void textureResourceCacheReset(void);
+void triangleAttributesSet(s32);
 void func_150049A4(void *, s32, s32);
 void *func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
 s32 func_1510CE60(s32, s32, s32, s32, void *);
 s32 textureResourceLoad(s32, s32 *, s32, s32);
 
-void func_150031EC(s32 level) {
+void levelAssetsLoad(s32 level) {
     Game305D0AssetEntry *entries;
     Game305D0AssetEntry *entry;
     s32 count;
@@ -101,7 +101,7 @@ void func_150031EC(s32 level) {
         levelAssetVertices[i] = 0;
         levelAssetVertexCounts[i] = 0;
     }
-    func_150034B4();
+    textureResourceCacheReset();
     if (success != 0) {
         vertexBlendGroups = (s32)func_10003C40(count * 4, 1, 0, 0);
         vertexBlendGroupCounts = (s32)func_10003C40(count, 1, 0, 0);
@@ -120,7 +120,7 @@ void func_150031EC(s32 level) {
                 if (asset->resource != 0) {
                     asset->resource += (u32)asset;
                 }
-                func_15003120(index, (s32)asset, asset->field20);
+                vertexBlendGroupsRelocate(index, (s32)asset, asset->field20);
                 if (index < 4) {
                     levelAssetCommands[index] = asset->commands;
                     commands = levelAssetCommands[index];
@@ -128,7 +128,7 @@ void func_150031EC(s32 level) {
                     levelAssetVertexCounts[index] = (commands - (u32)(asset + 1)) >> 4;
                     D_800B0E20[index] = asset->field8;
                     if (index == 0) {
-                        func_150039BC(asset->resource);
+                        triangleAttributesSet(asset->resource);
                         commands = levelAssetCommands[index];
                     }
                     func_150049A4((void *)commands, levelAssetVertices[index] + 0xFF000000, (s32)asset);
@@ -156,7 +156,7 @@ extern s32 textureResourceFirstUsed;
 extern s32 textureResourceLastUsed;
 extern u8 textureResourceAgeOnlyAfterLoad;
 
-void func_150034B4(void) {
+void textureResourceCacheReset(void) {
     s32 i;
 
     for (i = 0; i < 0x1E52; i++) {
@@ -179,7 +179,7 @@ extern u16 textureResourceStoredSizes;
 extern s16 textureResourceDecompressedSizes;
 extern s16 D_800BC444;
 
-void func_15003570(void) {
+void textureResourceSizesLoad(void) {
     u8 *buf;
     u32 rom;
     s32 i;
@@ -231,7 +231,7 @@ extern s8 levelGeometryReady;
 extern s32 placedObjectCount;
 extern Game305D0Record *placedObjects;
 
-void func_15003668(s32 arg0) {
+void collisionSetsBuild(s32 arg0) {
     s32 size;
     s32 offset;
     s32 secondOffset;
@@ -292,7 +292,7 @@ void func_150025FC(void);
 extern s16 levelCollisionNodeCount;
 extern s16 levelCollisionLeafCount;
 
-void func_150038A0(void) {
+void collisionTreesBuild(void) {
     func_15001A08();
     func_15001BC8(0, &levelCollisionNodeCount, &levelCollisionLeafCount);
     func_15001BC8(1, 0, 0);
@@ -304,7 +304,7 @@ void func_150038A0(void) {
 /* Descriptive role: flat_asset_find_cached_index.
  * Evidence: docs/evidence/assets/naming/model_resource_role_names.md.
  */
-s32 func_1500390C(s32 cachedAddress) {
+s32 textureResourceFindByAddress(s32 cachedAddress) {
     s32 resourceIndex;
 
     for (resourceIndex = 0; resourceIndex < 0x1E52; resourceIndex++) {
@@ -319,7 +319,7 @@ void func_150039B0(s32 arg0) {
 }
 extern s32 triangleAttributes;
 
-void func_150039BC(s32 arg0) {
+void triangleAttributesSet(s32 arg0) {
     s32 v;
 
     v = arg0;

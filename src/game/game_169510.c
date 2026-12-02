@@ -18,15 +18,15 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void func_1513C92C(u8 *arg0);
-void func_1513CAD4(void *arg0);
+void effectEmbeddedQuadReleaseResources(u8 *arg0);
+void effectGeneratedQuadReleaseResources(void *arg0);
 
 extern s32 (*effectUpdateCallbacks[])(u8 *);
 extern s32 (*effectExpireCallbacks[])(u8 *);
 extern u8 D_80090B64[];
 extern s32 frameTicks;
 
-void func_1513C060(u8 *effect) {
+void effectEmbeddedQuadUpdate(u8 *effect) {
     s32 boundary;
     s8 expired;
     s32 lifetime, speed;
@@ -101,8 +101,8 @@ void func_1513C060(u8 *effect) {
 }
 
 void *func_10022EC0(void *, const void *, u32);
-void func_1513FFF4(void *, u8, u8);
-void func_151400D0(void *, void *);
+void effectQuadSetTexCoords(void *, u8, u8);
+void effectQuadSetVertexColors(void *, void *);
 s32 func_1515D480(s32);
 extern u8 defaultVertexColors;
 extern s32 maxPlayerIndex;
@@ -126,8 +126,8 @@ void *func_1513C350(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expi
     }
     func_10022EC0(effect + 0x18, (void *)descriptor, 0x28);
     cursor = effect + 0x40;
-    func_1513FFF4(cursor, effect[0x1E], (u8)flipFlags);
-    func_151400D0(cursor, (void *)vertexColors);
+    effectQuadSetTexCoords(cursor, effect[0x1E], (u8)flipFlags);
+    effectQuadSetVertexColors(cursor, (void *)vertexColors);
     effect[0x80] = updateCallback;
     effect[0x81] = expireCallback;
     *(s32 *)(effect + 0x10) = 1;
@@ -249,17 +249,17 @@ void *func_1513C804(s32 descriptor, s32 unused, u8 updateCallback, u8 expireCall
     }
     return result;
 }
-void func_1513C8D4(void *effect) {
-    func_1513C92C(effect);
+void effectEmbeddedQuadDestroyDefault(void *effect) {
+    effectEmbeddedQuadReleaseResources(effect);
     effectNodeDestroyDefault(effect);
 }
-void func_1513C900(void *effect) {
-    func_1513C92C(effect);
+void effectEmbeddedQuadDestroyFreeDefault(void *effect) {
+    effectEmbeddedQuadReleaseResources(effect);
     effectNodeFree(effect);
 }
 void func_100043B4(void *, s32);
 
-void func_1513C92C(u8 *effect) {
+void effectEmbeddedQuadReleaseResources(u8 *effect) {
     s32 i;
 
     for (i = 0; i <= maxPlayerIndex; i++) {
@@ -273,7 +273,7 @@ void func_1513C92C(u8 *effect) {
 }
 extern void (*effectEmbeddedQuadDestroyHooks[])(void);
 
-void func_1513C9B0(void *effect) {
+void effectEmbeddedQuadDestroy(void *effect) {
     u8 index;
 
     if (*(s32 *)((u8 *)effect + 0x18) & 0x1000) {
@@ -285,7 +285,7 @@ void func_1513C9B0(void *effect) {
 }
 extern void (*effectEmbeddedQuadDestroyFreeHooks[])(void);
 
-void func_1513C9FC(void *effect) {
+void effectEmbeddedQuadDestroyFree(void *effect) {
     u8 index;
 
     if (*(s32 *)((u8 *)effect + 0x18) & 0x1000) {
@@ -295,20 +295,20 @@ void func_1513C9FC(void *effect) {
     }
     effectEmbeddedQuadDestroyFreeHooks[index]();
 }
-void func_1513CA48(u8 *effect) {
+void effectGeneratedQuadReleaseBuffers(u8 *effect) {
     func_151D5E30(effect + 0x100, effect);
 }
-void func_1513CA6C(void *effect) {
-    func_1513CA48(effect);
-    func_1513CAD4(effect);
+void effectGeneratedQuadDestroyDefault(void *effect) {
+    effectGeneratedQuadReleaseBuffers(effect);
+    effectGeneratedQuadReleaseResources(effect);
     effectNodeDestroyDefault(effect);
 }
-void func_1513CAA0(void *effect) {
-    func_1513CA48(effect);
-    func_1513CAD4(effect);
+void effectGeneratedQuadDestroyFreeDefault(void *effect) {
+    effectGeneratedQuadReleaseBuffers(effect);
+    effectGeneratedQuadReleaseResources(effect);
     effectNodeFree(effect);
 }
-void func_1513CAD4(void *effect) {
+void effectGeneratedQuadReleaseResources(void *effect) {
     s32 i;
 
     for (i = 0; i <= maxPlayerIndex; i++) {
@@ -322,7 +322,7 @@ void func_1513CAD4(void *effect) {
 }
 extern void (*effectGeneratedQuadDestroyHooks[])(void);
 
-void func_1513CB58(void *effect) {
+void effectGeneratedQuadDestroy(void *effect) {
     u8 index;
 
     if (*(s32 *)((u8 *)effect + 0x58) & 0x400000) {
@@ -334,7 +334,7 @@ void func_1513CB58(void *effect) {
 }
 extern void (*effectGeneratedQuadDestroyFreeHooks[])(void);
 
-void func_1513CBA4(void *effect) {
+void effectGeneratedQuadDestroyFree(void *effect) {
     u8 index;
 
     if (*(s32 *)((u8 *)effect + 0x58) & 0x400000) {
@@ -449,7 +449,7 @@ Gfx *effectDrawEmbeddedQuad(Gfx *gdl, Game169510DrawOwner *owner, s16 viewport) 
 
 extern void (*effectEmbeddedQuadMessageHook)(s32, s32, u8);
 
-void func_1513CF9C(s32 effect, s32 message, u8 event) {
+void effectEmbeddedQuadHandleMessage(s32 effect, s32 message, u8 event) {
     effectEmbeddedQuadMessageHook(effect, message, event);
 }
 void func_1513CFD0(s32 effect, s32 message, s32 event) {
@@ -458,7 +458,7 @@ extern s32 (*effectUpdateCallbacksA[])(void *);
 extern s32 (*effectUpdateCallbacksB[])(void *);
 extern s32 (*effectExpireCallbacks2[])(void *);
 
-void func_1513CFE4(void *effect) {
+void effectGeneratedQuadUpdate(void *effect) {
     s32 flags;
     s8 expired;
     s32 lifetime, speed, boundary;
@@ -603,8 +603,8 @@ void *func_1513D2F0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
     effect->flag74 = 0;
     func_100226F0(effect->data, 0x10);
     cursor = effect->transform;
-    func_1513FFF4(cursor, effect->descriptor[0], flipFlags);
-    func_151400D0(cursor, (void *)vertexColors);
+    effectQuadSetTexCoords(cursor, effect->descriptor[0], flipFlags);
+    effectQuadSetVertexColors(cursor, (void *)vertexColors);
     effect->active = 1;
     effect->state = 0;
     effect->scale = D_800A5184;
@@ -795,7 +795,7 @@ Gfx *effectDrawGeneratedQuad(Gfx *gdl, R169510Quad *owner, s16 viewport) {
 }
 extern void (*effectGeneratedQuadMessageHooks[])(void *, s32, u8);
 
-void func_1513DF9C(void *effect, s32 message, u8 event) {
+void effectGeneratedQuadHandleMessage(void *effect, s32 message, u8 event) {
     s32 index;
 
     if (!(*(s32 *)((u8 *)effect + 0x58) & 0x400000)) {
@@ -846,7 +846,7 @@ void func_1513DF9C(void *effect, s32 message, u8 event) {
 void func_1513E070(s32 effect, s32 message, s32 event) {
 }
 
-void func_1513E084(void *effect, void *message, u8 event) {
+void effectGeneratedQuadHandleOwnerMessage(void *effect, void *message, u8 event) {
     u8 *state;
 
     state = (u8 *)effect + 0x110;
@@ -949,7 +949,7 @@ void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 void func_150A8050(void *, f32, f32, f32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 
-void *func_1513E83C(Game169510ScaledOwner *owner, s16 viewport) {
+void *effectQuadVerticesRotatedScaled(Game169510ScaledOwner *owner, s16 viewport) {
     f32 matrix[4][4];
     s16 index;
     Game169510ScaledVertex *vertices;
@@ -1005,7 +1005,7 @@ void *func_1513E83C(Game169510ScaledOwner *owner, s16 viewport) {
 
 extern f32 cameraAngleSine[], cameraAngleCosine[];
 
-void *func_1513EAD8(Game169510ScaledOwner *owner, u8 flip, s16 viewport) {
+void *effectQuadVerticesYawBillboard(Game169510ScaledOwner *owner, u8 flip, s16 viewport) {
     Game169510ScaledVertex *vertices;
     Game169510ScaledVertex *result;
     s16 coords[4][3];
@@ -1066,13 +1066,13 @@ void *func_1513EAD8(Game169510ScaledOwner *owner, u8 flip, s16 viewport) {
     return result;
 }
 
-void func_1513EDB4(void *owner, s16 viewport) {
-    func_1513EAD8(owner, 0, viewport);
+void effectQuadVerticesYawBillboardNormal(void *owner, s16 viewport) {
+    effectQuadVerticesYawBillboard(owner, 0, viewport);
 }
-void *func_1513EDE4(void *owner, s16 viewport) {
-    return func_1513EAD8(owner, 1, viewport);
+void *effectQuadVerticesYawBillboardFlipped(void *owner, s16 viewport) {
+    return effectQuadVerticesYawBillboard(owner, 1, viewport);
 }
-void *func_1513EE14(Game169510ScaledOwner *owner, s16 viewport) {
+void *effectQuadVerticesRotated(Game169510ScaledOwner *owner, s16 viewport) {
     Game169510ScaledVertex *vertices;
     void *result;
     f32 matrix[4][4];
@@ -1211,10 +1211,10 @@ void *func_1513F114(Game169510ScaledOwner *owner, s16 arg1) {
 #endif /* CONKER_DEFERRED_CANDIDATE func_1513F114 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_169510/func_1513F114.s")
 
-s32 func_15140410(s32, s32, s32, s16);
+s32 effectQuadVerticesFromAxes(s32, s32, s32, s16);
 
-void func_1513F4B0(s32 effectAddr, s16 viewport) {
-    func_15140410(effectAddr, effectAddr + 0x110, effectAddr + 0x11C, viewport);
+void effectQuadVerticesFromPayloadAxes(s32 effectAddr, s16 viewport) {
+    effectQuadVerticesFromAxes(effectAddr, effectAddr + 0x110, effectAddr + 0x11C, viewport);
 }
 s16 effectGfxCombineKey(u8, s32);
 extern u8 combineModeTable[];
@@ -1239,18 +1239,18 @@ Gfx *effectGfxSetCombine(Gfx *gdl, u8 combineMode, u8 *syncFlag) {
     }
     return gdl;
 }
-void func_1513F680(void *effect, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 arg4) {
+void effectGeneratedQuadSetCallbacks(void *effect, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 arg4) {
     *(s8 *)((u8 *)effect + 0x70) = updateCallback;
     *(s8 *)((u8 *)effect + 0x71) = updateCallback2;
     *(s8 *)((u8 *)effect + 0x72) = expireCallback;
     *(u8 *)((u8 *)effect + 0x73) = arg4;
 }
-void func_1513F6C0(void *effect, u8 updateCallback, u8 expireCallback) {
+void effectEmbeddedQuadSetCallbacks(void *effect, u8 updateCallback, u8 expireCallback) {
     *(u8 *)((u8 *)effect + 0x80) = updateCallback;
     *(u8 *)((u8 *)effect + 0x81) = expireCallback;
 }
 
-s32 func_1513F6E8(void *effect) {
+s32 effectQuadGrowSize(void *effect) {
     f32 rate;
 
     rate = *(f32 *)((u8 *)effect + 0x128);
@@ -1266,7 +1266,7 @@ typedef struct Game169510Velocity {
     f32 rx, ry, rz;
 } Game169510Velocity;
 
-s32 func_1513F728(Game169510ScaledOwner *owner) {
+s32 effectQuadIntegrateDampedMotion(Game169510ScaledOwner *owner) {
     Game169510Velocity *velocity;
     Vec3f previous;
     u32 ticks;
@@ -1314,7 +1314,7 @@ void func_1513FA70(void *owner, s16 viewport) {
     func_1513FAB4(owner, 1, scale, viewport);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_169510/func_1513FAB4.s")
-void func_1513FFF4(void *vertices, u8 texture, u8 flipFlags) {
+void effectQuadSetTexCoords(void *vertices, u8 texture, u8 flipFlags) {
     typedef struct {
         s16 ob[3];
         u16 flag;
@@ -1348,7 +1348,7 @@ void func_1513FFF4(void *vertices, u8 texture, u8 flipFlags) {
     ((LocalVtx *)vertices)[3].v.tc[1] = coord;
     ((LocalVtx *)vertices)[2].v.tc[1] = coord;
 }
-void func_151400D0(void *vertices, void *colors) {
+void effectQuadSetVertexColors(void *vertices, void *colors) {
     *(u16 *)((u8 *)vertices + 6) = *(u16 *)((u8 *)colors + 8);
     vertices = (u8 *)vertices + 0x30;
     colors = (u8 *)colors + 0x1E;
@@ -1448,7 +1448,7 @@ extern u8 D_800A5178;
 void func_151403DC(s32 arg0, u8 arg1) {
     effectBroadcastMessage(&D_800A5178, 3, arg0, arg1);
 }
-s32 func_15140410(s32 owner, s32 axisA, s32 axisB, s16 viewport) {
+s32 effectQuadVerticesFromAxes(s32 owner, s32 axisA, s32 axisB, s16 viewport) {
     Game169510Vertex *vertices;
     Game169510Vertex *result;
     f32 ax, ay, az, bx, by, bz;

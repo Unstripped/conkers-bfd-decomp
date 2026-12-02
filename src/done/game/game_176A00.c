@@ -217,7 +217,7 @@ s32 func_15149838(u8 *arg0) {
     }
     *(s32 *)(arg0 + 0x24) += (s32)(((f32)motion->targetC - (f32)*(s32 *)(arg0 + 0x24)) * motion->factorC);
     if (*(s16 *)(arg0 + 0x1C) < 5) {
-        func_1513F680(arg0, arg0[0x70], motion->effect, arg0[0x72], arg0[0x73]);
+        effectGeneratedQuadSetCallbacks(arg0, arg0[0x70], motion->effect, arg0[0x72], arg0[0x73]);
         *(s16 *)(arg0 + 0x1C) = 0x12C;
         *(s32 *)(arg0 + 0x58) &= ~1;
     }
@@ -249,10 +249,10 @@ s32 func_15149A94(u8 *arg0) {
         }
     }
     if (ready) {
-        func_1513F680(arg0, arg0[0x70], 0xD, arg0[0x72], arg0[0x73]);
+        effectGeneratedQuadSetCallbacks(arg0, arg0[0x70], 0xD, arg0[0x72], arg0[0x73]);
     }
     if (*(s16 *)(arg0 + 0x1C) < 5) {
-        func_1513F680(arg0, arg0[0x70], motion->effect, arg0[0x72], arg0[0x73]);
+        effectGeneratedQuadSetCallbacks(arg0, arg0[0x70], motion->effect, arg0[0x72], arg0[0x73]);
         *(s16 *)(arg0 + 0x1C) = 100;
         *(s32 *)(arg0 + 0x58) &= ~1;
     }

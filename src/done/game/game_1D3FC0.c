@@ -25,11 +25,11 @@ extern Game1D3FC0Actor actors[];
 
 void func_151A6B10(void *arg0) {
     func_151A6AB8(arg0);
-    func_1513CA6C(arg0);
+    effectGeneratedQuadDestroyDefault(arg0);
 }
 void func_151A6B3C(void *arg0) {
     func_151A6AB8(arg0);
-    func_1513CAA0(arg0);
+    effectGeneratedQuadDestroyFreeDefault(arg0);
 }
 void func_151A6B68(Game1D3FC0Actor *arg0, s32 arg1) {
     Game1D3FC0Node *node;

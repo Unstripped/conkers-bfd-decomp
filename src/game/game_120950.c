@@ -88,10 +88,10 @@ typedef struct { u16 buttons; s8 stickX; s8 stickY; } Game120950Input;
 void func_150585F0(u8 *, f32);
 void func_15059140(u8 *);
 /* Raw callee overwrites a2 at 15059628 before reading it. */
-void func_1505959C(void *, s32);
+void actorBeginPickedUp(void *, s32);
 u8 func_150599C8(u8 *, u8, u16);
-void func_1505A3A8(f32, void *, f32, f32, u8);
-f32 func_1505A5CC(void *);
+void actorApproachXZVelocity(f32, void *, f32, f32, u8);
+f32 padStickSpeed(void *);
 s32 yawFromXZDelta(f32, f32, s32);
 void func_1506E5FC(void);
 void func_1506E8D8(void);
@@ -229,7 +229,7 @@ void func_150F34F4(u8 *arg0) {
     } else if (((Game120950Actor *) arg0)->field_102 == 0) {
         ((Game120950Actor *) arg0)->field_AD = 0;
         sp7E = yawFromXZDelta((f32) ((Game120950Input *) currentControllerPad)->stickX, (f32) ((Game120950Input *) currentControllerPad)->stickY, 0);
-        var_fv1 = func_1505A5CC(currentControllerPad);
+        var_fv1 = padStickSpeed(currentControllerPad);
         if (((Game120950Input *) currentControllerPad)->buttons & 0x10) {
             var_fv1 = 0.0f;
         }
@@ -249,7 +249,7 @@ void func_150F34F4(u8 *arg0) {
             if (((Game120950Actor *) arg0)->field_28 > 30.0f) {
                 commandArg = 0xFF010074;
                 func_1506E8D8();
-                func_1505959C(actors + ((pickUpCandidateTag - 100) * 0x32C), (s32) currentActorIndex);
+                actorBeginPickedUp(actors + ((pickUpCandidateTag - 100) * 0x32C), (s32) currentActorIndex);
                 ((Game120950Actor *) arg0)->field_102 = 1U;
                 ((Game120950Actor *) arg0)->field_13C = (u8) pickUpCandidateTag;
             }
@@ -345,7 +345,7 @@ void func_150F34F4(u8 *arg0) {
                 var_fv0 = D_800A19A8;
             }
         }
-        func_1505A3A8(((Game120950Actor *) arg0)->field_C0, arg0, sp68, var_fv0, 1U);
+        actorApproachXZVelocity(((Game120950Actor *) arg0)->field_C0, arg0, sp68, var_fv0, 1U);
         ((Game120950Actor *) arg0)->field_40 = (f32) ((f32) (((Game120950Actor *) arg0)->field_7A + 0x4000) * 0.005493164f);
         ((Game120950Actor *) arg0)->field_24 = (f32) (sp6C * D_800A19AC * (200.0f - ((Game120950Actor *) arg0)->field_3C));
         if (((Game120950Actor *) arg0)->field_13C == 0) {
@@ -411,7 +411,7 @@ block_80:
                 if (((Game120950Actor *) temp_a2)->field_28 == 0.0f) {
                     ((Game120950Actor *) arg0)->field_20 = 20.0f;
                     ((Game120950Actor *) arg0)->field_18 = (f32) (((Game120950Actor *) temp_a2)->field_18 + 70.0f);
-                    func_1505959C(actors + ((pickUpCandidateTag - 100) * 0x32C), (s32) currentActorIndex);
+                    actorBeginPickedUp(actors + ((pickUpCandidateTag - 100) * 0x32C), (s32) currentActorIndex);
                     ((Game120950Actor *) arg0)->field_13C = (u8) pickUpCandidateTag;
                     commandArg = 0xFF010074;
                     func_1506E8D8();

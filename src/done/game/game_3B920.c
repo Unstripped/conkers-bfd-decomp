@@ -8,19 +8,19 @@
 
 void func_100226F0(void *, s32);
 s32 proximitySpheresLoad(s32);
-void func_1500AC14(void);
-void func_1500BEC0(void);
+void recordResourcesLoad(void);
+void recordTableBuild(void);
 void func_1500E5C0(void);
 void func_15012370(void);
 void func_150127B0(void);
 void func_151645C4(s32);
 void fogPresetsInit(s32);
 void func_151872B0(s32);
-void func_1519582C(void);
+void textureScrollControlsReset(void);
 void func_151EF640(s32);
 void func_15008B90(void);
 void func_15008BE0(void);
-void func_1500ABA0(s32);
+void recordSlotResourcesLoad(s32);
 void func_15012FE0(void);
 void ambientParticlesInit(void);
 extern s8 D_80088B60;
@@ -63,7 +63,7 @@ void func_1500E470(s32 arg0) {
     fogPresetsInit(arg0);
     proximitySpheresLoad(arg0);
     func_150127B0();
-    func_1519582C();
+    textureScrollControlsReset();
     func_15008BE0();
     func_15008B90();
     func_1500E5C0();
@@ -71,9 +71,9 @@ void func_1500E470(s32 arg0) {
     if (temp_v0 != 0) {
         D_80082D90[temp_v0]();
     }
-    func_1500ABA0(arg0);
-    func_1500BEC0();
-    func_1500AC14();
+    recordSlotResourcesLoad(arg0);
+    recordTableBuild();
+    recordResourcesLoad();
     func_151872B0(arg0);
     ambientParticlesInit();
     func_15012FE0();

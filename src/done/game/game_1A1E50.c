@@ -32,7 +32,7 @@ extern u8 multiplayerActive;
 extern u16 D_800CBD4E;
 extern void (*D_8008CD04[])(s32);
 void func_15165F70(void);
-void func_15195FF0(s32, s32);
+void textureScrollControlsUpdate(s32, s32);
 void func_1510C8A8(void);
 void func_1517DE5C(void);
 void func_151880C0(void);
@@ -41,7 +41,7 @@ void func_151749F8(s32 arg0, s32 arg1) {
     u8 callback;
 
     func_15165F70();
-    func_15195FF0(levelAssetCommands[0], levelAssetCommands[1]);
+    textureScrollControlsUpdate(levelAssetCommands[0], levelAssetCommands[1]);
     func_1510C8A8();
     callback = ((Game1A1E50State *)levelSettings)->update_callback;
     if (callback != 0) {

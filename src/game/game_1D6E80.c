@@ -868,7 +868,7 @@ s32 func_151AB180(void *effect) {
     *(s32 *)((++next)[0] + 0x18) = 0;
     *(void **)((u8 *)effect + 0xB0) = 0;
     *(s32 *)((u8 *)effect + 0x18) |= 2;
-    func_1513F6C0(effect, 0, 0);
+    effectEmbeddedQuadSetCallbacks(effect, 0, 0);
     return 0;
 }
 extern f32 D_800A8FEC;

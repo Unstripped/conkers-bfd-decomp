@@ -889,7 +889,7 @@ void func_1502D824(void *model, s32 actorAddress, s32 output) {
     base = model;
     passes = 1;
     if (actor != 0) {
-        if (*(u16 *)(actor + 0x84) == 0xFFFF) func_1505DFDC(actor);
+        if (*(u16 *)(actor + 0x84) == 0xFFFF) actorResetAnimationState(actor);
         base = *(u8 **)(actor + 0x2D0);
     }
     if (base != 0) {

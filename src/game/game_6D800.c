@@ -404,7 +404,7 @@ void func_15040CC8(s32 arg0) {
     }
     i = 0; // FAKE: later def of i keeps the slti loop exit (no LFTR to li/bne, Q0849)
     if (D_800848B0[0] != 0) {
-        func_1500390C(D_800848B0[0]);
+        textureResourceFindByAddress(D_800848B0[0]);
     }
 }
 void func_15040D60(s32 unused) {

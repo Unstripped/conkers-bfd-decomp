@@ -267,7 +267,7 @@ extern u8 D_80095B48[];
 extern u8 D_80095B4C[];
 extern u8 D_80095B50[];
 
-void func_15009990(void *light, s32 effectId) {
+void lightSpawnRampCycleStaggered(void *light, s32 effectId) {
     s32 effect;
     u8 payload[1];
 
@@ -279,7 +279,7 @@ void func_15009990(void *light, s32 effectId) {
 }
 extern u8 D_80095B27[];
 
-void func_15009A38(s32 light, s32 effectId) {
+void lightSpawnTypeOnlyFreeOnDestroy(s32 light, s32 effectId) {
     Game36680LightDescriptor descriptor;
 
     descriptor.flags = 2;
@@ -358,7 +358,7 @@ void func_15009E84(s32 light, u8 effectId) {
 }
 void lightNodeCreateTypeOnly(s32, u8, u8, s32);
 
-void func_15009EC8(void *light, u8 effectId) {
+void lightSpawnTypeOnly(void *light, u8 effectId) {
     lightNodeCreateTypeOnly((s32) light, 0x20, 0xFF, 1);
 }
 void func_15009EF4(s32 light, u8 effectId) {
@@ -485,7 +485,7 @@ s32 func_150B060C(u8, void *);
 extern Game36680SixIndices lightTiltedObjectIdsByLevel;
 extern s32 currentLevel;
 
-void func_1500A6D8(s32 light, s32 effectId) {
+void lightSpawnTiltedOffsetObjectByLevel(s32 light, s32 effectId) {
     Game36680LightDescriptor descriptor;
     Game36680LightAttachment attachment;
     s32 row;
@@ -516,7 +516,7 @@ typedef struct Game36680AttachmentObject {
 
 extern Game36680SixIndices lightTiltedObjectIds;
 
-void func_1500A7E8(s32 light, s32 effectId) {
+void lightSpawnTiltedOffsetObject(s32 light, s32 effectId) {
     Game36680LightDescriptor descriptor;
     Game36680LightAttachment attachment;
     s32 unused;
@@ -619,7 +619,7 @@ extern u8 recordSlotResources[0x3C];
 extern u8 D_800DD478[0x618];
 extern u8 D_800DDA90[0xF0];
 
-void func_1500ABA0(s32 arg0) {
+void recordSlotResourcesLoad(s32 arg0) {
     func_100226F0(recordSlotResources, sizeof(recordSlotResources));
     func_1502B8E0(recordSlotResources, sizeof(recordSlotResources), 3, 0xC, arg0, 0xA);
     func_100226F0(D_800DDA90, sizeof(D_800DDA90));
@@ -654,7 +654,7 @@ extern Game36680ResourceInfo recordResourceInfo[];
 extern u16 slotRecordCount[];
 extern s16 slotTexCoordMax[][2];
 
-void func_1500AC14(void) {
+void recordResourcesLoad(void) {
     s32 i;
     u32 id;
     s32 size;
@@ -691,7 +691,7 @@ extern s32 slotAlternateFrameMask;
 extern s32 slotPingPongMask;
 extern s32 slotRandomReverseMask;
 
-void func_1500AD84(s32 slot, s32 resourceId, s32 flagsIn) {
+void recordSlotSetup(s32 slot, s32 resourceId, s32 flagsIn) {
     Game36680ResourceInfo *info;
     u8 *cursor;
     s32 flags;
@@ -744,7 +744,7 @@ typedef struct Game36680RecordHeader {
 extern Game36680RecordHeader *levelSettings;
 s32 func_151EF610(void);
 
-u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
+u32 recordCreate(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
                   s16 posZ, s32 jitter, u8 alpha, s32 arg8) {
     s16 scale;
 
@@ -780,11 +780,11 @@ u32 func_1500AF08(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
     return recordIndex + 1;
 }
 extern f32 triangleBlendWeights[][2];
-u32 func_1500AF08(u32, s32, s32, s16, s16, s16, s32, u8, s32);
+u32 recordCreate(u32, s32, s32, s16, s16, s16, s32, u8, s32);
 
 #define LERP(a, b, t) ((a) + (t) * (f32)((b) - (a)))
 #define FLERP(a, b, t) ((a) + (t) * ((b) - (a)))
-u32 func_1500B1F4(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
+u32 recordCreateScatter(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     f32 *weights;
     s32 n;
     s32 index;
@@ -795,7 +795,7 @@ u32 func_1500B1F4(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, 
     if (n != 0) {
         weights = triangleBlendWeights[0];
         do {
-            result = func_1500AF08(recordIndex, slot, typeBits,
+            result = recordCreate(recordIndex, slot, typeBits,
                 (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
                 FLERP(LERP(corners[0][1], corners[1][1], weights[0]), corners[2][1], weights[1]),
                 FLERP(LERP(corners[0][2], corners[1][2], weights[0]), corners[2][2], weights[1]),
@@ -817,7 +817,7 @@ extern u8 recordPlacementPatterns[];
 extern u16 slotAlternateFrameParity;
 extern f32 trianglePlaneNormalX, trianglePlaneNormalY, trianglePlaneNormalZ, trianglePlaneOffset;
 
-u32 func_1500B3B0(s16 patternIndex, s32 alphaWord, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
+u32 recordCreatePattern(s16 patternIndex, s32 alphaWord, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     f32 centerX;
     f32 centerY;
     f32 centerZ;
@@ -847,14 +847,14 @@ u32 func_1500B3B0(s16 patternIndex, s32 alphaWord, s32 slot, s32 typeBits, u32 r
         } else {
             y = centerY;
         }
-        recordIndex = func_1500AF08(recordIndex, slot, typeBits, (s16)(s32)x, (s32)y, (s32)z,
+        recordIndex = recordCreate(recordIndex, slot, typeBits, (s16)(s32)x, (s32)y, (s32)z,
                             0x80, ((u8 *)&alphaWord)[3], (s32)slotAlternateFrameParity >> slot);
     }
     slotAlternateFrameParity ^= 1 << slot;
     return recordIndex;
 }
 
-u32 func_1500B714(s16 arg0, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
+u32 recordCreateWithSound(s16 arg0, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     u16 volume;
     s32 x;
     s32 y;
@@ -864,7 +864,7 @@ u32 func_1500B714(s16 arg0, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s
     x = (corners[0][0] + corners[1][0] + corners[2][0]) / 3;
     y = (corners[0][1] + corners[1][1] + corners[2][1]) / 3;
     z = (corners[0][2] + corners[1][2] + corners[2][2]) / 3;
-    recordIndex = func_1500AF08(recordIndex, slot, typeBits, (s16)x, (s16)y, (s16)z, 0x80, alpha, recordIndex);
+    recordIndex = recordCreate(recordIndex, slot, typeBits, (s16)x, (s16)y, (s16)z, 0x80, alpha, recordIndex);
     if ((f32)(u16)arg0 > 62.5f) {
         volume = 62;
     }
@@ -882,7 +882,7 @@ void func_1500B8F4(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex,
     if (n != 0) {
         weights = triangleBlendWeights[0];
         do {
-            result = func_1500AF08(recordIndex, slot, typeBits,
+            result = recordCreate(recordIndex, slot, typeBits,
                 (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
                 FLERP(LERP(corners[0][1], corners[1][1], weights[0]), corners[2][1], weights[1]),
                 FLERP(LERP(corners[0][2], corners[1][2], weights[0]), corners[2][2], weights[1]),
@@ -905,7 +905,7 @@ void func_1500BAB8(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex,
     if (n != 0) {
         weights = triangleBlendWeights[0];
         do {
-            result = func_1500AF08(recordIndex, slot, typeBits,
+            result = recordCreate(recordIndex, slot, typeBits,
                 (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
                 FLERP(LERP(corners[0][1], corners[1][1], weights[0]), corners[2][1], weights[1]),
                 FLERP(LERP(corners[0][2], corners[1][2], weights[0]), corners[2][2], weights[1]),
@@ -929,7 +929,7 @@ void func_1500BC7C(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex,
     if (n != 0) {
         weights = triangleBlendWeights[0];
         do {
-            result = func_1500AF08(recordIndex, slot, typeBits,
+            result = recordCreate(recordIndex, slot, typeBits,
                 (s16)FLERP(LERP(corners[0][0], corners[1][0], weights[0]), corners[2][0], weights[1]),
                 FLERP(LERP(corners[0][1], corners[1][1], weights[0]), corners[2][1], weights[1]),
                 FLERP(LERP(corners[0][2], corners[1][2], weights[0]), corners[2][2], weights[1]),
@@ -944,22 +944,22 @@ void func_1500BC7C(s16 count, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex,
 extern s32 billboardQuadLimit;
 extern s32 billboardVertexBuffers[];
 
-void func_1500BE40(s32 unused) {
+void billboardBuffersReset(s32 unused) {
     billboardVertexBuffers[0] = 0;
     billboardVertexBuffers[1] = 0;
     billboardQuadLimit = 0x6E;
 }
-/* Call context: func_1500BE40: unique active project prototype */
+/* Call context: billboardBuffersReset: unique active project prototype */
 extern s8 billboardQueueCount;
 extern s8 billboardAnimationTimer;
 extern s32 recordCount;
 
-void func_1500BE68(void) {
+void recordStateReset(void) {
     billboardAnimationTimer = 0;
     billboardQueueCount = 0;
     slotPingPongMask = slotAlternateFrameMask = slotRandomReverseMask = 0;
     recordCount = 0;
-    func_1500BE40(0);
+    billboardBuffersReset(0);
 }
 typedef struct {
     s32 (*create)(s32, s32, s32, s32, s32, s16 **);
@@ -971,7 +971,7 @@ typedef struct {
     s16 count;
 } Game36680CreationChoice;
 
-void func_1500AD84(s32, s32, s32);
+void recordSlotSetup(s32, s32, s32);
 void collisionSelectSet(s32);
 void recordTableSort(s32, s32);
 extern u8 extendedMemoryActive;
@@ -984,7 +984,7 @@ extern u32 *triangleAttributes;
 extern u8 slotPhaseReverseBits[];
 extern s16 recordFramePhases[];
 
-void func_1500BEC0(void) {
+void recordTableBuild(void) {
     s32 i;
     s32 resource;
     s32 variant;
@@ -993,12 +993,12 @@ void func_1500BEC0(void) {
     s16 *phase;
     u8 *frames;
 
-    func_1500BE68();
+    recordStateReset();
     if (levelSettings->count != 0 && (currentLevel != 6 || extendedMemoryActive != 0) && currentLevel != 0x1D) {
         i = 0;
         choice = (Game36680ResourceChoice *)recordSlotResources;
         for (; i < 15; i++) {
-            func_1500AD84(i, choice->id, choice->flags);
+            recordSlotSetup(i, choice->id, choice->flags);
             choice++;
         }
         recordTable = func_10003C40(levelSettings->count * 14, 1, 2, 0);

@@ -10,7 +10,7 @@ void func_100050A0(void *);
 void func_100051E8(void);
 void func_10008180(void);
 void func_15000000(void);
-void func_15003570(void);
+void textureResourceSizesLoad(void);
 void func_150061B0(void);
 void func_15006234(void);
 void func_15007A20(void);
@@ -51,7 +51,7 @@ void func_15007830(void) {
     gfxDoneMessages[16] = 2;
     gfxTaskViewCountPending = 0;
     func_100050A0(renderMesgQueue);
-    func_15003570();
+    textureResourceSizesLoad();
     textResourceIndex = 0;
     func_10008180();
     func_15000000();

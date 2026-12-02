@@ -6,12 +6,12 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_state_callback_helper_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15055E50
+ * - actorConfineToZone
  * - func_150562FC
  * - func_15056B08
  * - func_15058898
- * - func_15058F24
- * - func_1505A3A8
+ * - actorApplyBuoyancy
+ * - actorApproachXZVelocity
  * - func_1505A9AC
  * - func_1505B9C4
  * - func_1505C1E4
@@ -48,7 +48,7 @@ extern Lev83Zone *zoneTable;
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-void func_15055E50(u8 *actor, s32 zoneId) {
+void actorConfineToZone(u8 *actor, s32 zoneId) {
     Lev83ZonePost *post;
     s32 i;
     s32 count;
@@ -142,7 +142,7 @@ void func_15055E50(u8 *actor, s32 zoneId) {
 extern f32 D_80099440;
 extern s32 pathPointTables;
 
-void func_15056150(void *actor) {
+void actorLeashToPathPoint(void *actor) {
     u8 *point;
     f32 cx;
     f32 cy;
@@ -178,7 +178,7 @@ extern f32 D_80099444;
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-void func_15056258(void *arg) {
+void actorFollowGroundMotion(void *arg) {
     f32 *actor = arg;
     f32 cur;
     f32 delta;
@@ -280,7 +280,7 @@ extern f32 D_8009944C;
 u8 func_150599C8(struct Game83300State585F0 *, u8, u16);
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 void actorStartAnimation(struct Game83300Actor *, u16, f32, f32, f32, f32, s32);
-u32 func_1505E7CC(s32, void *);
+u32 actorFindAnimationIndex(s32, void *);
 void func_150649A0(u32, u32);
 
 void func_150562FC(D3UActor *arg0) {
@@ -306,7 +306,7 @@ void func_150562FC(D3UActor *arg0) {
 
     slot = arg0->field13D - 0x64;
     if (0) {
-        func_1505E7CC(0, &slot); // FAKE: dead escape keeps slot memory-resident (target sb/lbu home)
+        actorFindAnimationIndex(0, &slot); // FAKE: dead escape keeps slot memory-resident (target sb/lbu home)
     }
     flag = 0;
     limit = 5.0f;
@@ -373,7 +373,7 @@ void func_150562FC(D3UActor *arg0) {
             variant = 1;
         }
     }
-    animIdx = func_1505E7CC(sfx, arg0);
+    animIdx = actorFindAnimationIndex(sfx, arg0);
     ptr = modelDataTable[arg0->id];
     anims = *(D3UAnimRec **)((u8 *)ptr - 8);
     if (other->kind == 1 && other->modeAD != 0) {
@@ -417,7 +417,7 @@ void func_150562FC(D3UActor *arg0) {
             }
         }
         if (other->kind == 0x15) {
-            animIdx = func_1505E7CC(0x39, arg0);
+            animIdx = actorFindAnimationIndex(0x39, arg0);
             arg0->angle = other->angle;
             arg0->y = other->y - 10.0f;
             if (arg0->field28 > 100.0f && arg0->timer >= 0x15) {
@@ -458,7 +458,7 @@ void func_150562FC(D3UActor *arg0) {
 #endif
 extern u8 actors[];
 
-s32 func_1505693C(void *owner, s32 slot) {
+s32 pathPointContainsActor(void *owner, s32 slot) {
     f32 radius;
     f32 dx;
     f32 dz;
@@ -562,7 +562,7 @@ extern f32 D_80099470;
 extern f32 D_80099474;
 void actorStartAnimation(Game83300Actor *, u16, f32, f32, f32, f32, s32);
 
-void func_1505841C(Game83300Actor *actor, f32 idleRate) {
+void actorStartMoveAnimation(Game83300Actor *actor, f32 idleRate) {
     Game83300Inner *inner;
     f32 speed;
     f32 fade;
@@ -646,7 +646,7 @@ typedef struct Game83300State585F0 {
     Game83300Child585F0 *child31C;
 } Game83300State585F0;
 
-void func_1505A3A8(f32, void *, f32, f32, u8);
+void actorApproachXZVelocity(f32, void *, f32, f32, u8);
 u8 func_150599C8(Game83300State585F0 *, u8, u16);
 void func_1505E874(u8, void *);
 void func_1506B078(void);
@@ -667,7 +667,7 @@ void func_150585F0(u8 *arg0, f32 arg1) {
 
     actor = (void *)arg0;
     arg1 = (f32)(u32)actor->strength109 * D_80099478;
-    func_1505A3A8(0.0f, actor, 1.0f, arg1, 0);
+    actorApproachXZVelocity(0.0f, actor, 1.0f, arg1, 0);
     if (actor->height1CC < D_8009947C) {
         actor->height1CC = actor->height18;
     }
@@ -762,7 +762,7 @@ void func_15058EA4(void *actor, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
     }
 }
 
-void func_15058F24(void *actor, f32 arg1, f32 arg2) {
+void actorApplyBuoyancy(void *actor, f32 arg1, f32 arg2) {
     f32 diff;
     f32 ground;
     f32 rise;
@@ -819,13 +819,13 @@ void func_15058F24(void *actor, f32 arg1, f32 arg2) {
 void func_150511E8(u8 *);
 void func_15056B08(u8 *);
 void func_15058898(u8 *, s32);
-void func_15059444(s32);
+void actorApplyWaterCurrent(s32);
 void func_15059C84(void *);
 void func_1505A250(f32, f32, f32, f32 *, f32 *);
 void func_1505A770(void *);
-void func_1505B5F8(u8 *, f32);
+void actorResolveGroundContact(u8 *, f32);
 void func_1505C7D8(s32 *, s32);
-void func_1505D6F0(u8 *, s32);
+void actorCollideWithActors(u8 *, s32);
 extern s32 contactSlotMask;
 extern u8 frameSteps;
 extern f32 D_800994A8;
@@ -846,10 +846,10 @@ void func_15059140(u8 *actor) {
         func_15059C84(actor);
         func_1505A770(actor);
     }
-    func_1505D6F0(actor, currentActorIndex);
-    func_15055E50(actor, actor[0x1E4]);
+    actorCollideWithActors(actor, currentActorIndex);
+    actorConfineToZone(actor, actor[0x1E4]);
     if (actor[4] == 8) {
-        func_15056150(actor);
+        actorLeashToPathPoint(actor);
     }
     if (actor[0x13D] < 100) {
         func_15058898(actor, *(s32 *)(actor + 0x30));
@@ -860,13 +860,13 @@ void func_15059140(u8 *actor) {
     }
     value = *(s8 *)(actor + 0xB0);
     if (value != 0) {
-        func_15058F24(actor, (f32)value * D_800994A8, 1.0f);
+        actorApplyBuoyancy(actor, (f32)value * D_800994A8, 1.0f);
     }
     if (*(s32 *)(actor + 0xF8) & 0x20000) {
-        func_15056258(actor);
+        actorFollowGroundMotion(actor);
     }
     if (actor[0xAD] != 0) {
-        func_15059444((s32)actor);
+        actorApplyWaterCurrent((s32)actor);
     }
     if (actor[4] == 10) {
         *(f32 *)(actor + 0x180) = D_800994AC;
@@ -874,7 +874,7 @@ void func_15059140(u8 *actor) {
     if (*(s32 *)(actor + 0xF8) & 0x180000) {
         func_150511E8(actor);
     }
-    func_1505B5F8(actor, *(f32 *)(actor + 0x180));
+    actorResolveGroundContact(actor, *(f32 *)(actor + 0x180));
     if ((*(s32 *)(actor + 0xF4) & 0x1000) &&
         *(f32 *)(actor + 0x28) < D_800994B0) {
         func_15056B08(actor);
@@ -912,7 +912,7 @@ void func_15059140(u8 *actor) {
 }
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 
-void func_150593C4(s32 actorAddr, u16 angle, f32 distance, f32 blend) {
+void actorBlendDrift(s32 actorAddr, u16 angle, f32 distance, f32 blend) {
     f32 offsetX;
     f32 offsetZ;
     f32 offsetY;
@@ -926,13 +926,13 @@ s32 scenePointActorOutside(s32, s32);
 void func_150611E8(u8 *, s32);
 extern s32 currentLevel;
 
-void func_15059444(s32 actorAddr) {
+void actorApplyWaterCurrent(s32 actorAddr) {
     s32 sp1C;
 
     sp1C = -1;
     switch (currentLevel) {
     case 4:
-        func_150593C4(actorAddr, 0x4000U, 50.0f, 0.06f);
+        actorBlendDrift(actorAddr, 0x4000U, 50.0f, 0.06f);
         break;
     case 6:
         sp1C = findDescriptorIndexById(0x1C);
@@ -982,9 +982,9 @@ extern f32 pickUpCarrierAnimationSpeeds[];
 extern u16 pickUpCarriedAnimations[];
 extern void *modelDataTable[];
 s32 yawFromXZDelta(f32, f32, s32);
-u32 func_1505E7CC(s32, void *);
+u32 actorFindAnimationIndex(s32, void *);
 
-void func_1505959C(void *actor, s32 slot, void *arg2) {
+void actorBeginPickedUp(void *actor, s32 slot, void *arg2) {
     Game83300Actor *other;
     Game83300AnimationRecord *animations;
     s32 selection;
@@ -1015,7 +1015,7 @@ void func_1505959C(void *actor, s32 slot, void *arg2) {
         0.0f, 0.0f, 0.0f, 0);
     *((u8 *)actor + 0x104) = 0xFE;
     *((u8 *)actor + 0x105) = 0;
-    *((u8 *)actor + 0x106) = func_1505E7CC(pickUpCarriedAnimations[selection], actor);
+    *((u8 *)actor + 0x106) = actorFindAnimationIndex(pickUpCarriedAnimations[selection], actor);
     *(u16 *)((u8 *)actor + 0x84) = 0xFFFF;
     func_1505E874(currentActorIndex, actor);
     if (modelDataTable[*((u8 *)actor + 4)] != 0) {
@@ -1071,7 +1071,7 @@ typedef struct Game83300InteractionActor {
 
 extern s8 playerActorCount;
 
-void func_150597FC(struct127 *arg0) {
+void actorTryGetPickedUp(struct127 *arg0) {
     s32 i;
     Game83300InteractionState *state;
     Game83300InteractionActor *other;
@@ -1098,7 +1098,7 @@ void func_150597FC(struct127 *arg0) {
                 other->unk13C = currentActorIndex + 0x64;
                 other->unk3C = 0.0f;
                 state->unk18 = 0;
-                func_1505959C(arg0, i, state);
+                actorBeginPickedUp(arg0, i, state);
             }
         }
     }
@@ -1143,7 +1143,7 @@ u8 func_150599C8(Game83300State585F0 *actor, u8 arg1, u16 targetAngle) {
 }
 
 
-s32 func_15059B54(void *actor, u16 maxTurn) {
+s32 actorTurnMovingAngle(void *actor, u16 maxTurn) {
     s16 diff;
     s16 mag;
     s16 sign;
@@ -1366,7 +1366,7 @@ extern f32 D_800994CC;
 extern f32 D_800994D0;
 extern u8 D_800CC27C;
 
-void func_1505A3A8(f32 targetSpeed, void *arg1, f32 accel, f32 decel, u8 arg4) {
+void actorApproachXZVelocity(f32 targetSpeed, void *arg1, f32 accel, f32 decel, u8 arg4) {
     struct127 *actor = arg1;
     u8 flags;
     f32 dummy = decel; // FAKE: dead copy numbers decel before accel so accel gets $f20
@@ -1433,7 +1433,7 @@ void func_1505A3A8(f32 targetSpeed, void *arg1, f32 accel, f32 decel, u8 arg4) {
 
 extern f32 D_800994D4;
 
-f32 func_1505A5CC(void *pad) {
+f32 padStickSpeed(void *pad) {
     f32 temp_fa0;
     f32 temp_fv1;
     f32 result;
@@ -1518,7 +1518,7 @@ extern f32 D_80099514;
 extern void *levelSettings;
 extern s32 commandArg;
 
-void func_1505B5F8(u8 *actor, f32 groundHeight) {
+void actorResolveGroundContact(u8 *actor, f32 groundHeight) {
     f32 previousSpeed;
     f32 height;
     f32 factor;
@@ -1536,7 +1536,7 @@ void func_1505B5F8(u8 *actor, f32 groundHeight) {
             count = actor[0x252];
             actor[0x104] = 0xFE;
             actor[0x105] = 0;
-            actor[0x106] = func_1505E7CC(count, actor);
+            actor[0x106] = actorFindAnimationIndex(count, actor);
             *(s16 *)(actor + 0x84) = 0xFF;
             func_1505E874(currentActorIndex, actor);
             *(f32 *)(actor + 0x18) = *(f32 *)(actor + 0x30);
@@ -1608,7 +1608,7 @@ typedef struct {
 } Game83300Position;
 
 
-s32 func_1505C140(Game83300Position *target, Game83300Position *viewer) {
+s32 actorFacingAngleDifference(Game83300Position *target, Game83300Position *viewer) {
     s16 delta;
     s32 result;
 
@@ -1728,7 +1728,7 @@ void func_1505D1C4(f32 x, f32 y, f32 z, s32 arg3, s32 sourceSlot, u16 angle, s32
 }
 extern u8 actorLaunchProfiles[];
 
-void func_1505D2B8(void *actor, u8 index) {
+void actorApplyLaunchProfile(void *actor, u8 index) {
     void *entry;
 
     entry = (u8 *)actorLaunchProfiles + (index * 0x28);
@@ -1737,13 +1737,13 @@ void func_1505D2B8(void *actor, u8 index) {
     *(f32 *)((u8 *)actor + 0x24) = *(f32 *)((u8 *)entry + 0x1C);
     *(u8 *)((u8 *)actor + 0x104) = 0xFE;
     *(u8 *)((u8 *)actor + 0x105) = 0;
-    *(u8 *)((u8 *)actor + 0x106) = func_1505E7CC((*(u8 *)((u8 *)actor + 0x10E) & 0x7F), actor);
+    *(u8 *)((u8 *)actor + 0x106) = actorFindAnimationIndex((*(u8 *)((u8 *)actor + 0x10E) & 0x7F), actor);
     *(u8 *)((u8 *)actor + 0x10E) = 0xFF;
     func_1505E874(currentActorIndex, actor);
 }
 extern f32 D_80099520;
 
-f32 func_1505D34C(f32 heading, f32 arg1, f32 arg2, f32 scale, f32 *outZ) {
+f32 rotateOffsetByHeading(f32 heading, f32 arg1, f32 arg2, f32 scale, f32 *outZ) {
     struct {
         f32 output;
         f32 cosine;
@@ -1768,7 +1768,7 @@ extern f32 D_8009952C;
 extern s8 D_800CC26C;
 extern s8 pickUpCandidateTag;
 
-void func_1505D408(void *actor, void *other, f32 dx, f32 dy, f32 dz, f32 distSq, f32 range, s32 slot) {
+void actorResolveOverlap(void *actor, void *other, f32 dx, f32 dy, f32 dz, f32 distSq, f32 range, s32 slot) {
     f32 scale;
     f32 dist;
     f32 inv;
@@ -1821,7 +1821,7 @@ void func_1505D408(void *actor, void *other, f32 dx, f32 dy, f32 dz, f32 distSq,
     *(f32 *)((u8 *)actor + 0x1C) += range * dz;
     *(f32 *)((u8 *)actor + 0x18) += range * dy;
 }
-void func_1505D5D0(void *actor, void *other, f32 x, f32 y, f32 z, f32 arg5, f32 radius, s32 slot, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12) {
+void actorResolveOffsetSphereOverlap(void *actor, void *other, f32 x, f32 y, f32 z, f32 arg5, f32 radius, s32 slot, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12) {
     f32 offset;
     f32 scale;
     f32 dx;
@@ -1830,7 +1830,7 @@ void func_1505D5D0(void *actor, void *other, f32 x, f32 y, f32 z, f32 arg5, f32 
     f32 dist;
     f32 range;
 
-    offset = func_1505D34C(*(f32 *)((u8 *)other + 0x40), arg11, arg12, *(f32 *)((u8 *)other + 0x14C), &arg12);
+    offset = rotateOffsetByHeading(*(f32 *)((u8 *)other + 0x40), arg11, arg12, *(f32 *)((u8 *)other + 0x14C), &arg12);
     arg8 *= *(f32 *)((u8 *)other + 0x14C);
     scale = *(f32 *)((u8 *)other + 0x150);
     arg9 *= scale;
@@ -1841,7 +1841,7 @@ void func_1505D5D0(void *actor, void *other, f32 x, f32 y, f32 z, f32 arg5, f32 
     dist = (dx * dx) + (dy * dy) + (dz * dz);
     range = radius + arg8;
     if (dist < (range * range)) {
-        func_1505D408(actor, other, dx, dy, dz, dist, range, slot);
+        actorResolveOverlap(actor, other, dx, dy, dz, dist, range, slot);
     }
 }
 typedef struct Game83300ContactActor {
@@ -1874,10 +1874,10 @@ typedef struct Game83300ContactActor {
 
 extern f32 D_80099530;
 extern u8 D_800CC5EC[];
-void func_1505D5D0(void *, void *, f32, f32, f32, f32, f32, s32,
+void actorResolveOffsetSphereOverlap(void *, void *, f32, f32, f32, f32, f32, s32,
                    f32, f32, f32, f32, f32);
 
-void func_1505D6F0(u8 *arg0, s32 slot) {
+void actorCollideWithActors(u8 *arg0, s32 slot) {
     f32 dx, dz;
     f32 radius;
     f32 scale;
@@ -1946,14 +1946,14 @@ void func_1505D6F0(u8 *arg0, s32 slot) {
                 }
                 distance = dx * dx + dy * dy + dz * dz;
                 if (distance < combinedRadius * combinedRadius) {
-                    func_1505D408(self, other, dx, dy, dz, distance, combinedRadius, index);
+                    actorResolveOverlap(self, other, dx, dy, dz, distance, combinedRadius, index);
                 }
                 if (other->kind == 0x34) {
                     if (other->subtype == 2) {
-                        func_1505D5D0(self, other, x, y, z, scale, radius, index,
+                        actorResolveOffsetSphereOverlap(self, other, x, y, z, scale, radius, index,
                                        120.0f, 250.0f, 120.0f, -130.0f, 0.0f);
                     } else {
-                        func_1505D5D0(self, other, x, y, z, scale, radius, index,
+                        actorResolveOffsetSphereOverlap(self, other, x, y, z, scale, radius, index,
                                        130.0f, 140.0f, 250.0f, -50.0f, 0.0f);
                     }
                 }
@@ -1985,7 +1985,7 @@ typedef struct {
 
 extern f32 D_80099534;
 extern f32 D_80099538;
-f32 func_1505DF10(void *, u8, s16 *, f32 *, f32 *, s32);
+f32 actorMeasureToSlot(void *, u8, s16 *, f32 *, f32 *, s32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *,
                    f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 
@@ -2028,7 +2028,7 @@ u8 range;
             index != ((self - (Game83300AimActor *)&actors) & 0xFF) &&
             (other->flags & 0x40) && (index != excluded) &&
             (other->enabled != 0)) {
-            distance = func_1505DF10(self, index, (s16 *)&angle,
+            distance = actorMeasureToSlot(self, index, (s16 *)&angle,
                                       &horizontalSquared, &vertical, 0);
             if ((distance < bestDistance) || ((other->priority == 0) && (priority != 0))) {
                 if ((((s32)((u16)angle - self->heading) >> 8) +
@@ -2058,7 +2058,7 @@ u8 range;
 extern s32 maxPlayerIndex;
 
 
-s8 func_1505DDA8(void *actor, s32 unused, u16 arcWidth, f32 arg3) {
+s8 findPlayerInFrontArc(void *actor, s32 unused, u16 arcWidth, f32 arg3) {
     s16 i;
     s16 angle;
     f32 horizontal;
@@ -2070,7 +2070,7 @@ s8 func_1505DDA8(void *actor, s32 unused, u16 arcWidth, f32 arg3) {
             continue;
         }
         range = *(f32 *)((u8 *)actor + 0x3C) * arg3 * 0.5f;
-        if (func_1505DF10(actor, i, &angle, &horizontal, &vertical, 0) < range * range
+        if (actorMeasureToSlot(actor, i, &angle, &horizontal, &vertical, 0) < range * range
             && ((*(u16 *)((u8 *)actor + 0x76) - (u16)angle + arcWidth / 2) & 0xFFFF) < arcWidth) {
             return i;
         }
@@ -2079,7 +2079,7 @@ s8 func_1505DDA8(void *actor, s32 unused, u16 arcWidth, f32 arg3) {
 }
 
 
-f32 func_1505DF10(void *actor, u8 slot, s16 *angleOut, f32 *horizontalSqOut, f32 *verticalOut, s32 unused) {
+f32 actorMeasureToSlot(void *actor, u8 slot, s16 *angleOut, f32 *horizontalSqOut, f32 *verticalOut, s32 unused) {
     u8 *target;
     f32 x;
     f32 y;
@@ -2101,7 +2101,7 @@ f32 func_1505DF10(void *actor, u8 slot, s16 *angleOut, f32 *horizontalSqOut, f32
 void func_100226F0(void *, s32);
 extern u16 modelMatrixCounts[];
 
-void func_1505DFDC(Game83300Actor *actor) {
+void actorResetAnimationState(Game83300Actor *actor) {
     s32 modelIndex;
     Game83300Inner *inner;
     u16 *temp_v1;
@@ -2122,7 +2122,7 @@ void func_1505DFDC(Game83300Actor *actor) {
 /* Call context: func_10023A10: unique active project prototype */
 void func_10023A10(void *, void *, s32);
 
-void func_1505E060(u8 *arg0) {
+void animationStateSavePrevious(u8 *arg0) {
     *(u16 *)((u8 *)arg0 + 6) = (u16) *(u16 *)((u8 *)arg0 + 4);
     *(f32 *)((u8 *)arg0 + 0xC) = (f32) *(f32 *)((u8 *)arg0 + 8);
     *(f32 *)((u8 *)arg0 + 0x14) = (f32) *(f32 *)((u8 *)arg0 + 0x10);
@@ -2238,7 +2238,7 @@ void func_1505E0C4(Game83300Actor *actor, u16 *arg1, u8 *arg2, s32 unused, s32 a
         {
             s32 size = (sp84 + 0xF) & ~0xF;
             if (sp84 == 0) {
-                func_1505DFDC(actor);
+                actorResetAnimationState(actor);
                 return;
             }
             if (size < 200) {
@@ -2332,7 +2332,7 @@ void actorStartAnimation(Game83300Actor *arg0, u16 arg1, f32 arg2, f32 arg3, f32
         return;
     }
     if (modelDataTable[model] == NULL) {
-        func_1505DFDC(arg0);
+        actorResetAnimationState(arg0);
         return;
     }
     if (arg1 >= modelAnimationCounts[model]) {
@@ -2347,7 +2347,7 @@ void actorStartAnimation(Game83300Actor *arg0, u16 arg1, f32 arg2, f32 arg3, f32
         return;
     }
     if (*entry >= 30000) {
-        func_1505DFDC(arg0);
+        actorResetAnimationState(arg0);
         return;
     }
     if (*((u8 *)arg0 + 0x2FF) == 0) {
@@ -2355,7 +2355,7 @@ void actorStartAnimation(Game83300Actor *arg0, u16 arg1, f32 arg2, f32 arg3, f32
     }
     func_1505E0C4(arg0, entry, (u8 *)inner, 0, 0, arg1, 0, arg2, arg3, arg4, arg5, arg6);
 }
-u32 func_1505E7CC(s32 animationId, void *actor) {
+u32 actorFindAnimationIndex(s32 animationId, void *actor) {
     u32 count;
     u32 index;
     u8 *entries;
@@ -2428,7 +2428,7 @@ u8 *actorAllocateSlot(void) {
     return (u8 *)tmp;
 }
 
-struct127 *func_1505EEB0(s32 interactionState, s32 *indexOut) {
+struct127 *findActorByState(s32 interactionState, s32 *indexOut) {
     struct127 *tmp = (struct127 *)&actors;
     s32 i = 0;
 
@@ -2456,7 +2456,7 @@ struct127 *findActorBySpawnIndex(s32 spawnIndex) {
 }
 extern u8 D_800CC3F7;
 
-struct127 *func_1505EFD0(s32 playerIndex) {
+struct127 *findActorByPlayerIndex(s32 playerIndex) {
     struct127 *tmp = (struct127 *)&actors;
     s32 i;
 
@@ -2482,7 +2482,7 @@ struct127 *findActorById(s32 id) {
     }
     return NULL;
 }
-void func_150615DC(void *);
+void actorResetOpacity(void *);
 
 void actorResetSlot(u32 actorAddr) {
     s32 *p;
@@ -2512,7 +2512,7 @@ void actorResetSlot(u32 actorAddr) {
     *(s8 *)((u8 *)actorAddr + 0x2CB) = 0x32;
     *(f32 *)((u8 *)actorAddr + 0x48) = one;
     *(s8 *)((u8 *)actorAddr + 0x6E) = (s8) ((randomU32() % 50U) + 0x32);
-    func_150615DC((void *) actorAddr);
+    actorResetOpacity((void *) actorAddr);
     *(u8 *)((u8 *)actorAddr + 0x1DD) = 0xFF;
     *(u8 *)((u8 *)actorAddr + 0x1DE) = 0xFF;
     *(u8 *)((u8 *)actorAddr + 0x1DF) = 0xFF;
@@ -2719,7 +2719,7 @@ void func_10010154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_15060B70(u16 arg0, s32 arg1) {
     func_10010154(arg0, arg1, 0x6D60, 0x1F4, 0x9C4);
 }
-s32 func_15060BA4(void *actor, s32 amount) {
+s32 actorAddHealth(void *actor, s32 amount) {
     s32 health;
 
     health = *(u8 *)((u8 *)actor + 0x1CA);
@@ -2831,7 +2831,7 @@ typedef struct Game83300ActorLink {
     u8 pad66[0x2C6];
 } Game83300ActorLink;
 
-void func_15060D54(Game83300ActorLink *actor) {
+void actorReleaseLinkedActors(Game83300ActorLink *actor) {
     s32 i;
 
     for (i = 0; i < 25; i++) {
@@ -2871,7 +2871,7 @@ typedef struct Game83300CleanupActor {
 s32 actorReleaseEffects(void *);
 void effectBroadcastObject(void *, u8);
 void func_15084558(void *);
-void func_150626EC(s32, s32);
+void actorDestroyLinkedActors(s32, s32);
 void func_1504AF10(void *, s32, s32);
 void func_1503E260(s32);
 void func_10004074(s32);
@@ -2893,7 +2893,7 @@ void actorDestroy(u8 *arg0, s32 arg1) {
     effectBroadcastObject(arg0, 0);
     if (GAME83300_CLEANUP_ACTOR->kind != 2 && GAME83300_CLEANUP_ACTOR->kind != 3) {
         func_15084558(arg0);
-        func_150626EC((s32)arg0, arg1);
+        actorDestroyLinkedActors((s32)arg0, arg1);
     }
     if (arg1 == 1) {
         func_1504AF10(arg0, 1, 0);
@@ -2948,7 +2948,7 @@ void actorDestroy(u8 *arg0, s32 arg1) {
     }
     func_10010AA8(arg0);
     func_150303E4(arg0);
-    func_15060D54((Game83300ActorLink *)arg0);
+    actorReleaseLinkedActors((Game83300ActorLink *)arg0);
     func_15188AD0((s32)arg0);
     if (GAME83300_CLEANUP_ACTOR->child != 0) func_10004074((s32)GAME83300_CLEANUP_ACTOR->child);
     actorResetSlot((u32)arg0);
@@ -3046,13 +3046,13 @@ void func_150611E8(u8 *arg0, s32 arg1) {
             if ((temp_v1_6 != 0) && (var_fv1 > 20.0f)) {
                 *(s16 *)((u8 *)temp_v1_6 + 0x68) = (s16) (temp_v0_8 | 1);
             }
-            func_150593C4((s32) arg0, temp_v0_8 & 0xFFFF, var_fv1, var_ft4);
+            actorBlendDrift((s32) arg0, temp_v0_8 & 0xFFFF, var_fv1, var_ft4);
         }
     }
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_150611E8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_150611E8.s")
-void func_150615DC(void *arg0) {
+void actorResetOpacity(void *arg0) {
     u8 *p = arg0;
 
     p[7] = 0xFF;
@@ -3122,7 +3122,7 @@ void func_1506160C(u8 *actor, u8 arg1, u8 target, u8 step, u8 playerIndex) {
     }
 }
 
-void func_150617BC(u8 *actor) {
+void actorUpdateOpacity(u8 *actor) {
     s32 i;
     s32 mask;
     s32 value;
@@ -3195,7 +3195,7 @@ s32 func_1506196C(u8 *actor, s32 playerIndex) {
     }
     return var_v1;
 }
-s32 func_150623F4(u8 *);                            /* extern */
+s32 actorNeedsAnimationUpdate(u8 *);                            /* extern */
 void *findActorByUniqueId(u8);                            /* extern */
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150619A8 CURRENT (3880) */
@@ -3222,8 +3222,8 @@ void func_150619A8(void) {
             if (temp_v0 != 0) {
                 *(u8 *)((u8 *)var_s0 + 0x2FD) = (u8) (temp_v0 - 1);
             }
-            func_150617BC((u8 *) var_s0);
-            if (func_150623F4((u8 *) var_s0) != 0) {
+            actorUpdateOpacity((u8 *) var_s0);
+            if (actorNeedsAnimationUpdate((u8 *) var_s0) != 0) {
                 *(u8 *)((u8 *)var_s0 + 0x2FA) = (u8) (*(u8 *)((u8 *)var_s0 + 0x2FA) | 1);
             } else {
                 *(u8 *)((u8 *)var_s0 + 0x2FA) = (u8) (*(u8 *)((u8 *)var_s0 + 0x2FA) & ~1);
@@ -3491,7 +3491,7 @@ s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
 extern s32 renderViews;
 extern u8 viewFloatMatrices[];
 
-s32 func_150623F4(u8 *actor) {
+s32 actorNeedsAnimationUpdate(u8 *actor) {
     f32 radius;
     f32 height;
     s32 clear;
@@ -3558,7 +3558,7 @@ s32 func_150623F4(u8 *actor) {
     return 0;
 }
 
-void func_150626EC(s32 actorAddr, s32 arg1) {
+void actorDestroyLinkedActors(s32 actorAddr, s32 arg1) {
     struct127 *actor;
     s32 i;
 
@@ -3656,7 +3656,7 @@ void func_15062800(Game83300SwapActor *arg0, Game83300SwapActor *arg1) {
         effectNodeDestroy(arg0->effect);
         arg0->effect = 0;
     }
-    func_150615DC(arg1);
+    actorResetOpacity(arg1);
     for (i = 0; i != 25; i++) {
         if (i == secondIndex || i == firstIndex) {
             continue;
@@ -3936,7 +3936,7 @@ void func_15063168(Game83300Actor63168 *actor) {
 }
 void actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
 
-void func_15063254(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
+void actorRespawnInPlace(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     struct129 *ptr;
     s32 spawnIndex;
     s32 index;

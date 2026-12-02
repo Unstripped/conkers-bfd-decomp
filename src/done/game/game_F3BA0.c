@@ -100,7 +100,7 @@ s32 func_150C682C(GameF3BA0Particle *particle) {
     data->particle = 0;
     particle->state.owner = 0;
     particle->flags |= 2;
-    func_1513F6C0(particle, 0, 0);
+    effectEmbeddedQuadSetCallbacks(particle, 0, 0);
     return 0;
 }
 s32 func_150C68C4(void *, void *);

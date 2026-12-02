@@ -61,10 +61,10 @@ copy_done:
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_16DC80/func_151408A4.s")
 void func_151411A4(void *arg0) {
-    func_1513CA6C(arg0);
+    effectGeneratedQuadDestroyDefault(arg0);
 }
 void func_151411C4(void *arg0) {
-    func_1513CAA0(arg0);
+    effectGeneratedQuadDestroyFreeDefault(arg0);
 }
 typedef struct Game1411E4State {
     u8 pad_0[0x154];

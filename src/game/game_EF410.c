@@ -729,7 +729,7 @@ Gfx *func_150C3160(Gfx *gdl, struct127 *actor) {
 void func_15059C84(void *);
 void func_1505A770(void *);
 void func_15058898(u8 *, s32);
-void func_1505B5F8(u8 *, f32);
+void actorResolveGroundContact(u8 *, f32);
 void actorStartAnimation(void *, u16, f32, f32, f32, f32, s32);
 void func_1507C324(void *, void *);
 void func_1508B20C(f32, f32, f32, f32);
@@ -767,7 +767,7 @@ void func_150C3230(u8 *arg0) {
     func_15059C84(arg0);
     func_1505A770(arg0);
     func_15058898(arg0, *(s32 *)(arg0 + 0x30));
-    func_1505B5F8(arg0, *(f32 *)(arg0 + 0x180));
+    actorResolveGroundContact(arg0, *(f32 *)(arg0 + 0x180));
     if (*(f32 *)(arg0 + 0x28) == 0.0f) {
         *(f32 *)(arg0 + 0x3C) *= 0.5f;
     }
@@ -838,7 +838,7 @@ void func_150C3230(u8 *arg0) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_EF410/func_150C3230.s")
 
 void func_1505A250(f32, f32, f32, f32 *, f32 *);
-void func_1505A3A8(f32, void *, f32, f32, u8);
+void actorApproachXZVelocity(f32, void *, f32, f32, u8);
 void func_15056B08(struct127 *);
 void func_150562FC(struct127 *);
 void func_15059140(struct127 *);
@@ -882,7 +882,7 @@ void func_150C3574(struct127 *actor) {
         }
         *(s16 *)((u8 *)actor + 0x160) = 0;
     }
-    func_1505A3A8(0.0f, actor, 2.0f, decel, 0);
+    actorApproachXZVelocity(0.0f, actor, 2.0f, decel, 0);
     actor->gravity = 3.0f;
     if (actor->id == 0x10) {
         rate = 0.375f;

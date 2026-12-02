@@ -326,7 +326,7 @@ void func_151B0B88(u8 *arg0) {
                         velocity->x = (node->object->position.x - node->object->previous.x) * frameDeltaInverse;
                         velocity->y = 0.0f;
                         velocity->z = (node->object->position.z - node->object->previous.z) * frameDeltaInverse;
-                        func_1513F680(node->object, 0x10, 0x1B, 0, 0x10);
+                        effectGeneratedQuadSetCallbacks(node->object, 0x10, 0x1B, 0, 0x10);
                         node->object->flags |= 1;
                         node->object = NULL;
                         list->count--;

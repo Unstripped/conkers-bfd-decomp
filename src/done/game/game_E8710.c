@@ -35,7 +35,7 @@ void func_150BB408(Func150BB408State *arg0) {
     arg0->field1C = 0x32;
     arg0->fieldB0 = arg0->field1C;
     arg0->fieldB2 = 5;
-    func_1513F6C0(arg0, 6, arg0->field81);
+    effectEmbeddedQuadSetCallbacks(arg0, 6, arg0->field81);
 }
 s32 func_150BB450(Func150BB408State *arg0) {
     s16 temp_lo;

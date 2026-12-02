@@ -1021,7 +1021,7 @@ void sightBeamDestroy(void *effect) {
     if (*(void **)(state + 0x50) != 0) {
         effectNodeDestroy(*(void **)(state + 0x50));
     }
-    func_1513CA6C((void *)effect);
+    effectGeneratedQuadDestroyDefault((void *)effect);
 }
 
 void sightBeamDestroyFree(void *effect) {
@@ -1055,7 +1055,7 @@ void sightBeamDestroyFree(void *effect) {
     if (*(void **)(state + 0x50) != 0) {
         effectNodeDestroy(*(void **)(state + 0x50));
     }
-    func_1513CAA0((void *)effect);
+    effectGeneratedQuadDestroyFreeDefault((void *)effect);
 }
 s32 func_151C96DC(void *effect, s32 arg1) {
     s32 temp_v0;

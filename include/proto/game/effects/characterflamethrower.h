@@ -22,14 +22,14 @@ struct CharacterFlamethrowerListNode *func_151957B0(s32, struct CharacterFlameth
 #ifndef PROTO_SKIP_func_15195824
 void func_15195824(void);
 #endif
-#ifndef PROTO_SKIP_func_1519582C
-void func_1519582C(void);
+#ifndef PROTO_SKIP_textureScrollControlsReset
+void textureScrollControlsReset(void);
 #endif
-#ifndef PROTO_SKIP_func_15195868
-s32 func_15195868(s32, s32, s32, s32 *);
+#ifndef PROTO_SKIP_displayListFindTextureTileSize
+s32 displayListFindTextureTileSize(s32, s32, s32, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_15195984
-struct CharacterFlamethrowerPanel *func_15195984(s32, s32, s32, s32);
+#ifndef PROTO_SKIP_textureScrollControlCreate
+struct CharacterFlamethrowerPanel *textureScrollControlCreate(s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15195A84
 s16 func_15195A84(s16, s32, s32, s32);
@@ -37,32 +37,32 @@ s16 func_15195A84(s16, s32, s32, s32);
 #ifndef PROTO_SKIP_func_15195AA8
 s32 func_15195AA8(s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15195D00
-void func_15195D00(struct CharacterFlamethrowerDispatch *, s32, s32, s32);
+#ifndef PROTO_SKIP_textureScrollControlAddBinding
+void textureScrollControlAddBinding(struct CharacterFlamethrowerDispatch *, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15195DD4
-struct CharacterFlamethrowerPanel *func_15195DD4(s32, s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_textureScrollControlBindDisplayList
+struct CharacterFlamethrowerPanel *textureScrollControlBindDisplayList(s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15195FB0
 struct CharacterFlamethrowerPanel *func_15195FB0(struct CharacterFlamethrowerDispatch *, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15195FF0
-void func_15195FF0(s32, s32);
+#ifndef PROTO_SKIP_textureScrollControlsUpdate
+void textureScrollControlsUpdate(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15196318
 void func_15196318(struct CharacterFlamethrowerControl *, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15196330
-void func_15196330(void *);
+#ifndef PROTO_SKIP_characterFlamethrowerJetDestroy
+void characterFlamethrowerJetDestroy(void *);
 #endif
-#ifndef PROTO_SKIP_func_151963B4
-void func_151963B4(void *);
+#ifndef PROTO_SKIP_characterFlamethrowerJetDestroyFree
+void characterFlamethrowerJetDestroyFree(void *);
 #endif
 #ifndef PROTO_SKIP_characterFlamethrowerJetCreate
 void *characterFlamethrowerJetCreate(void *, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_15197148
-Gfx *func_15197148(u8 *, Gfx *, s16);
+#ifndef PROTO_SKIP_characterFlamethrowerJetDraw
+Gfx *characterFlamethrowerJetDraw(u8 *, Gfx *, s16);
 #endif
 #ifndef PROTO_SKIP_func_151979F8
 f32 func_151979F8(s32);
@@ -76,125 +76,125 @@ f32 func_15197A68(s32);
 #ifndef PROTO_SKIP_func_15197A7C
 void func_15197A7C(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_15197AB4
-s32 func_15197AB4(void *);
+#ifndef PROTO_SKIP_effectBeamIntegrateMotion
+s32 effectBeamIntegrateMotion(void *);
 #endif
-#ifndef PROTO_SKIP_func_15197BBC
-s32 func_15197BBC(void *);
+#ifndef PROTO_SKIP_effectQuadDampSizeFadeOut
+s32 effectQuadDampSizeFadeOut(void *);
 #endif
-#ifndef PROTO_SKIP_func_15197C10
-void *func_15197C10(struct CharacterFlamethrowerBeam *, s16);
+#ifndef PROTO_SKIP_effectQuadVerticesBeam
+void *effectQuadVerticesBeam(struct CharacterFlamethrowerBeam *, s16);
 #endif
-#ifndef PROTO_SKIP_func_15198054
-void func_15198054(struct CharacterFlamethrowerActor *, union CharacterFlamethrowerEvent *, u8);
+#ifndef PROTO_SKIP_characterFlamethrowerJetHandleMessage
+void characterFlamethrowerJetHandleMessage(struct CharacterFlamethrowerActor *, union CharacterFlamethrowerEvent *, u8);
 #endif
-#ifndef PROTO_SKIP_func_15198110
-void func_15198110(struct CharacterFlamethrowerActor *, s32);
+#ifndef PROTO_SKIP_characterFlamethrowerJetSpawnFlameSprites
+void characterFlamethrowerJetSpawnFlameSprites(struct CharacterFlamethrowerActor *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15198570
-s32 func_15198570(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_jetKeepAliveHitFirstActor
+s32 jetKeepAliveHitFirstActor(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_151987CC
-s32 func_151987CC(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_jetKeepAliveStopAtActors
+s32 jetKeepAliveStopAtActors(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_1519897C
-s32 func_1519897C(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_jetKeepAliveMoveTouchedEffects
+s32 jetKeepAliveMoveTouchedEffects(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_15198C60
-void func_15198C60(void);
+#ifndef PROTO_SKIP_jetSoundStart
+void jetSoundStart(void);
 #endif
-#ifndef PROTO_SKIP_func_15198C90
-void func_15198C90(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_jetSoundUpdate
+void jetSoundUpdate(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_15198D40
-void func_15198D40(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_jetSoundStop
+void jetSoundStop(struct CharacterFlamethrowerActor *);
 #endif
 #ifndef PROTO_SKIP_func_15198D7C
 void func_15198D7C(s32);
 #endif
-#ifndef PROTO_SKIP_func_15198D88
-void func_15198D88(struct CharacterFlamethrowerActor *, Vec3f *);
+#ifndef PROTO_SKIP_characterFlamethrowerJetSpawnBurstParticles
+void characterFlamethrowerJetSpawnBurstParticles(struct CharacterFlamethrowerActor *, Vec3f *);
 #endif
-#ifndef PROTO_SKIP_func_151990AC
-void func_151990AC(struct CharacterFlamethrowerActor *, Vec3f *);
+#ifndef PROTO_SKIP_characterFlamethrowerJetSpawnEmissionParticles
+void characterFlamethrowerJetSpawnEmissionParticles(struct CharacterFlamethrowerActor *, Vec3f *);
 #endif
-#ifndef PROTO_SKIP_func_151993B4
-void func_151993B4(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_characterFlamethrowerJetRequestFinish
+void characterFlamethrowerJetRequestFinish(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_151993E4
-void func_151993E4(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_jetOwnerScenePointDeactivate
+void jetOwnerScenePointDeactivate(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_1519944C
-void func_1519944C(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_jetOwnerScenePointActivate
+void jetOwnerScenePointActivate(struct CharacterFlamethrowerActor *);
 #endif
 #ifndef PROTO_SKIP_func_15199834
 void func_15199834(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_1519986C
-void func_1519986C(struct CharacterFlamethrowerActor *, union CharacterFlamethrowerEvent *, u8);
+#ifndef PROTO_SKIP_characterFlamethrowerHandleMessage
+void characterFlamethrowerHandleMessage(struct CharacterFlamethrowerActor *, union CharacterFlamethrowerEvent *, u8);
 #endif
-#ifndef PROTO_SKIP_func_15199928
-void func_15199928(void *);
+#ifndef PROTO_SKIP_characterFlamethrowerDestroy
+void characterFlamethrowerDestroy(void *);
 #endif
-#ifndef PROTO_SKIP_func_15199954
-void func_15199954(void *);
+#ifndef PROTO_SKIP_characterFlamethrowerDestroyFree
+void characterFlamethrowerDestroyFree(void *);
 #endif
-#ifndef PROTO_SKIP_func_15199980
-void func_15199980(void *);
+#ifndef PROTO_SKIP_characterFlamethrowerFinish
+void characterFlamethrowerFinish(void *);
 #endif
-#ifndef PROTO_SKIP_func_15199A10
-s32 func_15199A10(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_characterFlamethrowerAdvancePoints
+s32 characterFlamethrowerAdvancePoints(struct CharacterFlamethrowerActor *);
 #endif
 #ifndef PROTO_SKIP_characterFlamethrowerUpdate
 s32 characterFlamethrowerUpdate(struct FxCf9C34Actor *);
 #endif
-#ifndef PROTO_SKIP_func_1519A9A4
-s32 func_1519A9A4(struct FxCfA9A4Actor *);
+#ifndef PROTO_SKIP_characterFlamethrowerShapeTrail
+s32 characterFlamethrowerShapeTrail(struct FxCfA9A4Actor *);
 #endif
-#ifndef PROTO_SKIP_func_1519B4B8
-Gfx *func_1519B4B8(struct CharacterFlamethrowerActor *, Gfx *, s16);
+#ifndef PROTO_SKIP_characterFlamethrowerDraw
+Gfx *characterFlamethrowerDraw(struct CharacterFlamethrowerActor *, Gfx *, s16);
 #endif
-#ifndef PROTO_SKIP_func_1519BE1C
-void func_1519BE1C(Vec3f *, Vec3f *, f32, f32);
+#ifndef PROTO_SKIP_ballisticStep
+void ballisticStep(Vec3f *, Vec3f *, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_1519BEB8
-void func_1519BEB8(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_flameOwnerScenePointDeactivate
+void flameOwnerScenePointDeactivate(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_1519BF20
-void func_1519BF20(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_flameOwnerScenePointActivate
+void flameOwnerScenePointActivate(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_1519BF8C
-void func_1519BF8C(void);
+#ifndef PROTO_SKIP_flameSoundStart
+void flameSoundStart(void);
 #endif
-#ifndef PROTO_SKIP_func_1519BFBC
-void func_1519BFBC(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_flameSoundUpdate
+void flameSoundUpdate(struct CharacterFlamethrowerActor *);
 #endif
-#ifndef PROTO_SKIP_func_1519C06C
-void func_1519C06C(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_flameSoundStop
+void flameSoundStop(struct CharacterFlamethrowerActor *);
 #endif
 #ifndef PROTO_SKIP_func_1519C09C
 s32 func_1519C09C(s32, f32 *, u8, u8, u8, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_1519C200
-void func_1519C200(struct CharacterFlamethrowerContext *);
+#ifndef PROTO_SKIP_lightFlamethrowerDestroy
+void lightFlamethrowerDestroy(struct CharacterFlamethrowerContext *);
 #endif
-#ifndef PROTO_SKIP_func_1519C22C
-void func_1519C22C(struct CharacterFlamethrowerContext *);
+#ifndef PROTO_SKIP_lightFlamethrowerDestroyFree
+void lightFlamethrowerDestroyFree(struct CharacterFlamethrowerContext *);
 #endif
-#ifndef PROTO_SKIP_func_1519C258
-void func_1519C258(struct CharacterFlamethrowerContext *);
+#ifndef PROTO_SKIP_lightFlamethrowerClearOwnerLight
+void lightFlamethrowerClearOwnerLight(struct CharacterFlamethrowerContext *);
 #endif
-#ifndef PROTO_SKIP_func_1519C26C
-s32 func_1519C26C(struct CharacterFlamethrowerMotion *);
+#ifndef PROTO_SKIP_effectBeamIntegrateDampedMotion
+s32 effectBeamIntegrateDampedMotion(struct CharacterFlamethrowerMotion *);
 #endif
-#ifndef PROTO_SKIP_func_1519C4E4
-s32 func_1519C4E4(u8 *);
+#ifndef PROTO_SKIP_effectQuadDampSizeFadeOutPerTick
+s32 effectQuadDampSizeFadeOutPerTick(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_1519C56C
-void *func_1519C56C(struct CharacterFlamethrowerRibbon *, s16);
+#ifndef PROTO_SKIP_effectQuadVerticesBeamFromClosestPoint
+void *effectQuadVerticesBeamFromClosestPoint(struct CharacterFlamethrowerRibbon *, s16);
 #endif
-#ifndef PROTO_SKIP_func_1519C910
-s32 func_1519C910(struct CharacterFlamethrowerActor *);
+#ifndef PROTO_SKIP_flameKeepAliveWhileOwnerIdMatches
+s32 flameKeepAliveWhileOwnerIdMatches(struct CharacterFlamethrowerActor *);
 #endif
 #ifndef PROTO_SKIP_func_1519C948
 s32 func_1519C948(s32);
@@ -205,13 +205,13 @@ s32 func_1519C970(s32);
 #ifndef PROTO_SKIP_func_1519C998
 s32 func_1519C998(s32);
 #endif
-#ifndef PROTO_SKIP_func_1519C9C4
-void func_1519C9C4(void *);
+#ifndef PROTO_SKIP_effectTimedExpireCreateFlamethrower
+void effectTimedExpireCreateFlamethrower(void *);
 #endif
-#ifndef PROTO_SKIP_func_1519CD64
-void func_1519CD64(void *);
+#ifndef PROTO_SKIP_effectTimedTickEndWithOwner
+void effectTimedTickEndWithOwner(void *);
 #endif
-#ifndef PROTO_SKIP_func_1519CDB0
-void func_1519CDB0(struct CharacterFlamethrowerActor *, f32, s32);
+#ifndef PROTO_SKIP_characterFlamethrowerHitAlongTrail
+void characterFlamethrowerHitAlongTrail(struct CharacterFlamethrowerActor *, f32, s32);
 #endif
 #endif

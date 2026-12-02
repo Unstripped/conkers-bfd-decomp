@@ -1310,7 +1310,7 @@ void func_1506EA58(void) {
         func_1506BC24(0x12C, 0xBB8);
     }
 }
-u32 func_1505E7CC(s32, void *);
+u32 actorFindAnimationIndex(s32, void *);
 void func_1505E874(u8, void *);
 
 void func_1506EA98(void) {
@@ -1339,7 +1339,7 @@ void func_1506EA98(void) {
         }
         actor->stunned = 0xFE;
         actor->unk105 = 0;
-        actor->unk106 = func_1505E7CC(0xC, actor);
+        actor->unk106 = actorFindAnimationIndex(0xC, actor);
         actor->animationIndex.uh = 0xFFFF;
         actor->fallStartY = 1000000.0f;
         func_1505E874(index, actor);
@@ -1610,7 +1610,7 @@ typedef struct Game981E0FlameDescriptor {
     s16 field_11A; /* +0x11A */
 } Game981E0FlameDescriptor;
 
-void *func_151994B8(s32, Game981E0FlameDescriptor *, u8, s32);
+void *characterFlamethrowerCreate(s32, Game981E0FlameDescriptor *, u8, s32);
 
 void func_1506F1A8(s32 unused) {
     Game981E0FlameDescriptor descriptor;
@@ -1704,7 +1704,7 @@ void func_1506F1A8(s32 unused) {
     descriptor.field_114 = 0.308000028f;
     descriptor.field_118 = 20;
     descriptor.field_11A = 12;
-    func_151994B8(0, &descriptor, 0xFF, 0);
+    characterFlamethrowerCreate(0, &descriptor, 0xFF, 0);
 }
 void func_15197A7C();
 
@@ -1803,7 +1803,7 @@ void func_1506F54C(s32 unused) {
     descriptor.field_114 = 0.443000019f;
     descriptor.field_118 = 15;
     descriptor.field_11A = 17;
-    func_151994B8(0, &descriptor, 0xFF, 0);
+    characterFlamethrowerCreate(0, &descriptor, 0xFF, 0);
 }
 /* Call context: func_1519EF70: unique active project prototype */
 void func_1519EF70(s32, s32, s32);
@@ -2278,7 +2278,7 @@ void func_15070898(s32 unused) {
     descriptor.field_114 = 0.376000017f;
     descriptor.field_118 = 0xA;
     descriptor.field_11A = 0x19;
-    func_151994B8(0, &descriptor, 0xFF, 0);
+    characterFlamethrowerCreate(0, &descriptor, 0xFF, 0);
 }
 void func_15199834();
 

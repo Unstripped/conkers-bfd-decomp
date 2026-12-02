@@ -38,7 +38,7 @@ typedef struct Game147470Actor {
 
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-s32 func_15060BA4(void *, s32);
+s32 actorAddHealth(void *, s32);
 s32 func_10010344(s32, void *, u32, s16, s32);
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
 void descriptorGroupRemoveByKey(s32, s32);
@@ -82,7 +82,7 @@ void func_15119FC0(Game147470Object *arg0) {
                     actorY = actors[i].y;
                     if (actorY < (f32)arg0->position[1] + 80.0f && (f32)arg0->position[1] - 80.0f < actorY + (f32)height &&
                         actors[i].enabled > 0) {
-                        if (func_15060BA4(&actors[i], 1) != 0) {
+                        if (actorAddHealth(&actors[i], 1) != 0) {
                             if (arg0->flags != 0) {
                                 arg0->timer = ((arg0->flags >> 16) & 0xFFFF) * 60;
                                 arg0->flags70 |= 4;

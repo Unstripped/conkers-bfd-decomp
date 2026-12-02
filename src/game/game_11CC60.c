@@ -35,7 +35,7 @@ void func_150EF7B0(void *arg0) {
     if (base[11] != 0) {
         effectNodeDestroy(base[11]);
     }
-    func_1513CA6C(arg0);
+    effectGeneratedQuadDestroyDefault(arg0);
 }
 void func_150EF860(void *arg0) {
     void **var_s1;
@@ -61,7 +61,7 @@ void func_150EF860(void *arg0) {
     if (base[11] != 0) {
         effectNodeDestroyFree(base[11]);
     }
-    func_1513CAA0(arg0);
+    effectGeneratedQuadDestroyFreeDefault(arg0);
 }
 void func_150EF910(u8 *arg0, u8 *arg1, u8 arg2) {
     u8 *p = arg0 + 0x110;

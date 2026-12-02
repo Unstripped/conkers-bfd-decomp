@@ -2,31 +2,31 @@
 #ifndef PROTO_GAME_GAME_305D0_H
 #define PROTO_GAME_GAME_305D0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15003120
-void func_15003120(s32, s32, s32);
+#ifndef PROTO_SKIP_vertexBlendGroupsRelocate
+void vertexBlendGroupsRelocate(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150031EC
-void func_150031EC(s32);
+#ifndef PROTO_SKIP_levelAssetsLoad
+void levelAssetsLoad(s32);
 #endif
-#ifndef PROTO_SKIP_func_150034B4
-void func_150034B4(void);
+#ifndef PROTO_SKIP_textureResourceCacheReset
+void textureResourceCacheReset(void);
 #endif
-#ifndef PROTO_SKIP_func_15003570
-void func_15003570(void);
+#ifndef PROTO_SKIP_textureResourceSizesLoad
+void textureResourceSizesLoad(void);
 #endif
-#ifndef PROTO_SKIP_func_15003668
-void func_15003668(s32);
+#ifndef PROTO_SKIP_collisionSetsBuild
+void collisionSetsBuild(s32);
 #endif
-#ifndef PROTO_SKIP_func_150038A0
-void func_150038A0(void);
+#ifndef PROTO_SKIP_collisionTreesBuild
+void collisionTreesBuild(void);
 #endif
-#ifndef PROTO_SKIP_func_1500390C
-s32 func_1500390C(s32);
+#ifndef PROTO_SKIP_textureResourceFindByAddress
+s32 textureResourceFindByAddress(s32);
 #endif
 #ifndef PROTO_SKIP_func_150039B0
 void func_150039B0(s32);
 #endif
-#ifndef PROTO_SKIP_func_150039BC
-void func_150039BC(s32);
+#ifndef PROTO_SKIP_triangleAttributesSet
+void triangleAttributesSet(s32);
 #endif
 #endif

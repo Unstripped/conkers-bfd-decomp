@@ -18,77 +18,77 @@ s32 getPathNodePosition(s32, f32 *, f32 *, f32 *);
 #ifndef PROTO_SKIP_findPathNodeById
 s32 findPathNodeById(s32);
 #endif
-#ifndef PROTO_SKIP_func_150870D0
-void func_150870D0(s32, s32, s32);
+#ifndef PROTO_SKIP_pathProgressCreate
+void pathProgressCreate(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15087CC0
-void func_15087CC0(void);
+#ifndef PROTO_SKIP_pathCameraRailsUpdate
+void pathCameraRailsUpdate(void);
 #endif
-#ifndef PROTO_SKIP_func_15087DCC
-void func_15087DCC(s32, s32);
+#ifndef PROTO_SKIP_pathProgressSetBranch
+void pathProgressSetBranch(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15087E54
-void func_15087E54(s32, u8 *);
+#ifndef PROTO_SKIP_pathProgressClampHeading
+void pathProgressClampHeading(s32, u8 *);
 #endif
-#ifndef PROTO_SKIP_func_15087EF0
-void func_15087EF0(s32, u8 *);
+#ifndef PROTO_SKIP_pathProgressSteerToCenter
+void pathProgressSteerToCenter(s32, u8 *);
 #endif
-#ifndef PROTO_SKIP_func_15087FC4
-void func_15087FC4(s32, s32);
+#ifndef PROTO_SKIP_pathProgressSetActor
+void pathProgressSetActor(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15087FEC
-void func_15087FEC(s32, s32);
+#ifndef PROTO_SKIP_pathProgressSetTargetLateral
+void pathProgressSetTargetLateral(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1508802C
-s32 func_1508802C(u8 *, u8 *, s32);
+#ifndef PROTO_SKIP_pathProgressStartScript
+s32 pathProgressStartScript(u8 *, u8 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_150880F8
-s32 func_150880F8(s32, s32);
+#ifndef PROTO_SKIP_pathProgressFinish
+s32 pathProgressFinish(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150881CC
-s32 func_150881CC(s32);
+#ifndef PROTO_SKIP_pathProgressGetLateral
+s32 pathProgressGetLateral(s32);
 #endif
-#ifndef PROTO_SKIP_func_15088218
-s32 func_15088218(s32);
+#ifndef PROTO_SKIP_pathProgressGetDistance
+s32 pathProgressGetDistance(s32);
 #endif
 #ifndef PROTO_SKIP_func_15088270
 s32 func_15088270(s32);
 #endif
-#ifndef PROTO_SKIP_func_150882B0
-s8 func_150882B0(s32);
+#ifndef PROTO_SKIP_pathProgressGetLap
+s8 pathProgressGetLap(s32);
 #endif
-#ifndef PROTO_SKIP_func_150882E4
-s32 func_150882E4(s32, s32);
+#ifndef PROTO_SKIP_pathProgressRankNeighbor
+s32 pathProgressRankNeighbor(s32, s32);
 #endif
 #ifndef PROTO_SKIP_findProgressEntry
 s32 findProgressEntry(s32);
 #endif
-#ifndef PROTO_SKIP_func_150885EC
-void func_150885EC(s32, s32);
+#ifndef PROTO_SKIP_pathProgressCopyEntry
+void pathProgressCopyEntry(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1508868C
-s32 func_1508868C(u8 *);
+#ifndef PROTO_SKIP_pathProgressAllocExtra
+s32 pathProgressAllocExtra(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_15088780
-void func_15088780(s32);
+#ifndef PROTO_SKIP_pathProgressFreeExtra
+void pathProgressFreeExtra(s32);
 #endif
 #ifndef PROTO_SKIP_func_150887F8
 s32 func_150887F8(void);
 #endif
-#ifndef PROTO_SKIP_func_15088824
-void func_15088824(void *);
+#ifndef PROTO_SKIP_pathProgressEntryReset
+void pathProgressEntryReset(void *);
 #endif
 #ifndef PROTO_SKIP_advanceProgressEntry
 s32 advanceProgressEntry(void *, f32);
 #endif
-#ifndef PROTO_SKIP_func_15088D58
-void func_15088D58(struct GameB4080SearchActor *);
+#ifndef PROTO_SKIP_pathProgressPlaceActor
+void pathProgressPlaceActor(struct GameB4080SearchActor *);
 #endif
-#ifndef PROTO_SKIP_func_15088F30
-void func_15088F30(f32 *, f32 *, f32 *, f32 *);
+#ifndef PROTO_SKIP_pathProgressControlPoints
+void pathProgressControlPoints(f32 *, f32 *, f32 *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_150896EC
-void func_150896EC(void *, void *, s32);
+#ifndef PROTO_SKIP_pathCameraRailUpdate
+void pathCameraRailUpdate(void *, void *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15089BB0
 void func_15089BB0(void);
@@ -144,8 +144,8 @@ void func_1508EBF8(s32, s32);
 #ifndef PROTO_SKIP_func_1508EC5C
 void func_1508EC5C(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1508ECC0
-s32 func_1508ECC0(u16, u16, u16);
+#ifndef PROTO_SKIP_descriptorGroupFindLinked
+s32 descriptorGroupFindLinked(u16, u16, u16);
 #endif
 #ifndef PROTO_SKIP_descriptorGroupClear
 void descriptorGroupClear(u32);

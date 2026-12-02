@@ -134,11 +134,11 @@ void func_151BE644(void *arg0);
 
 void func_151BE674(void *node) {
     func_151BE644(node);
-    func_1513CA6C(node);
+    effectGeneratedQuadDestroyDefault(node);
 }
 void func_151BE6A0(void *node) {
     func_151BE644(node);
-    func_1513CAA0(node);
+    effectGeneratedQuadDestroyFreeDefault(node);
 }
 typedef struct Game1EB6C0Choices {
     s32 values[4];

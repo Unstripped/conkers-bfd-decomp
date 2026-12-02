@@ -8,23 +8,23 @@ struct Game83300ActorLink;
 struct Game83300MorphObject;
 struct Game83300State585F0;
 struct Game83300SwapActor;
-#ifndef PROTO_SKIP_func_15055E50
-void func_15055E50(u8 *, s32);
+#ifndef PROTO_SKIP_actorConfineToZone
+void actorConfineToZone(u8 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15056150
-void func_15056150(void *);
+#ifndef PROTO_SKIP_actorLeashToPathPoint
+void actorLeashToPathPoint(void *);
 #endif
-#ifndef PROTO_SKIP_func_15056258
-void func_15056258(void *);
+#ifndef PROTO_SKIP_actorFollowGroundMotion
+void actorFollowGroundMotion(void *);
 #endif
-#ifndef PROTO_SKIP_func_1505693C
-s32 func_1505693C(void *, s32);
+#ifndef PROTO_SKIP_pathPointContainsActor
+s32 pathPointContainsActor(void *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15056A00
 void func_15056A00(void *, u8, u8);
 #endif
-#ifndef PROTO_SKIP_func_1505841C
-void func_1505841C(struct Game83300Actor *, f32);
+#ifndef PROTO_SKIP_actorStartMoveAnimation
+void actorStartMoveAnimation(struct Game83300Actor *, f32);
 #endif
 #ifndef PROTO_SKIP_func_150585F0
 void func_150585F0(u8 *, f32);
@@ -32,29 +32,29 @@ void func_150585F0(u8 *, f32);
 #ifndef PROTO_SKIP_func_15058EA4
 void func_15058EA4(void *, f32, f32, f32, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_15058F24
-void func_15058F24(void *, f32, f32);
+#ifndef PROTO_SKIP_actorApplyBuoyancy
+void actorApplyBuoyancy(void *, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15059140
 void func_15059140(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_150593C4
-void func_150593C4(s32, u16, f32, f32);
+#ifndef PROTO_SKIP_actorBlendDrift
+void actorBlendDrift(s32, u16, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_15059444
-void func_15059444(s32);
+#ifndef PROTO_SKIP_actorApplyWaterCurrent
+void actorApplyWaterCurrent(s32);
 #endif
-#ifndef PROTO_SKIP_func_1505959C
-void func_1505959C(void *, s32, void *);
+#ifndef PROTO_SKIP_actorBeginPickedUp
+void actorBeginPickedUp(void *, s32, void *);
 #endif
-#ifndef PROTO_SKIP_func_150597FC
-void func_150597FC(struct127 *);
+#ifndef PROTO_SKIP_actorTryGetPickedUp
+void actorTryGetPickedUp(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_150599C8
 u8 func_150599C8(struct Game83300State585F0 *, u8, u16);
 #endif
-#ifndef PROTO_SKIP_func_15059B54
-s32 func_15059B54(void *, u16);
+#ifndef PROTO_SKIP_actorTurnMovingAngle
+s32 actorTurnMovingAngle(void *, u16);
 #endif
 #ifndef PROTO_SKIP_func_15059C84
 void func_15059C84(void *);
@@ -65,11 +65,11 @@ void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 #ifndef PROTO_SKIP_func_1505A250
 void func_1505A250(f32, f32, f32, f32 *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_1505A3A8
-void func_1505A3A8(f32, void *, f32, f32, u8);
+#ifndef PROTO_SKIP_actorApproachXZVelocity
+void actorApproachXZVelocity(f32, void *, f32, f32, u8);
 #endif
-#ifndef PROTO_SKIP_func_1505A5CC
-f32 func_1505A5CC(void *);
+#ifndef PROTO_SKIP_padStickSpeed
+f32 padStickSpeed(void *);
 #endif
 #ifndef PROTO_SKIP_yawFromXZDelta
 s32 yawFromXZDelta(f32, f32, s32);
@@ -83,8 +83,8 @@ f32 actorDistance3D(void *, void *);
 #ifndef PROTO_SKIP_func_1505A770
 void func_1505A770(void *);
 #endif
-#ifndef PROTO_SKIP_func_1505B5F8
-void func_1505B5F8(u8 *, f32);
+#ifndef PROTO_SKIP_actorResolveGroundContact
+void actorResolveGroundContact(u8 *, f32);
 #endif
 #ifndef PROTO_SKIP_func_1505C1A4
 void *func_1505C1A4(void *);
@@ -95,35 +95,35 @@ s32 func_1505D024(void *, s32, u16, s32);
 #ifndef PROTO_SKIP_func_1505D1C4
 void func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1505D2B8
-void func_1505D2B8(void *, u8);
+#ifndef PROTO_SKIP_actorApplyLaunchProfile
+void actorApplyLaunchProfile(void *, u8);
 #endif
-#ifndef PROTO_SKIP_func_1505D34C
-f32 func_1505D34C(f32, f32, f32, f32, f32 *);
+#ifndef PROTO_SKIP_rotateOffsetByHeading
+f32 rotateOffsetByHeading(f32, f32, f32, f32, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_1505D408
-void func_1505D408(void *, void *, f32, f32, f32, f32, f32, s32);
+#ifndef PROTO_SKIP_actorResolveOverlap
+void actorResolveOverlap(void *, void *, f32, f32, f32, f32, f32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1505D5D0
-void func_1505D5D0(void *, void *, f32, f32, f32, f32, f32, s32, f32, f32, f32, f32, f32);
+#ifndef PROTO_SKIP_actorResolveOffsetSphereOverlap
+void actorResolveOffsetSphereOverlap(void *, void *, f32, f32, f32, f32, f32, s32, f32, f32, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_1505D6F0
-void func_1505D6F0(u8 *, s32);
+#ifndef PROTO_SKIP_actorCollideWithActors
+void actorCollideWithActors(u8 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1505DADC
 s32 func_1505DADC();
 #endif
-#ifndef PROTO_SKIP_func_1505DDA8
-s8 func_1505DDA8(void *, s32, u16, f32);
+#ifndef PROTO_SKIP_findPlayerInFrontArc
+s8 findPlayerInFrontArc(void *, s32, u16, f32);
 #endif
-#ifndef PROTO_SKIP_func_1505DF10
-f32 func_1505DF10(void *, u8, s16 *, f32 *, f32 *, s32);
+#ifndef PROTO_SKIP_actorMeasureToSlot
+f32 actorMeasureToSlot(void *, u8, s16 *, f32 *, f32 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1505DFDC
-void func_1505DFDC(struct Game83300Actor *);
+#ifndef PROTO_SKIP_actorResetAnimationState
+void actorResetAnimationState(struct Game83300Actor *);
 #endif
-#ifndef PROTO_SKIP_func_1505E060
-void func_1505E060(u8 *);
+#ifndef PROTO_SKIP_animationStateSavePrevious
+void animationStateSavePrevious(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1505E0C4
 void func_1505E0C4(struct Game83300Actor *, u16 *, u8 *, s32, s32, s32, s32, f32, f32, f32, f32, s32);
@@ -131,20 +131,20 @@ void func_1505E0C4(struct Game83300Actor *, u16 *, u8 *, s32, s32, s32, s32, f32
 #ifndef PROTO_SKIP_actorStartAnimation
 void actorStartAnimation(struct Game83300Actor *, u16, f32, f32, f32, f32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1505E7CC
-u32 func_1505E7CC(s32, void *);
+#ifndef PROTO_SKIP_actorFindAnimationIndex
+u32 actorFindAnimationIndex(s32, void *);
 #endif
 #ifndef PROTO_SKIP_actorAllocateSlot
 u8 *actorAllocateSlot(void);
 #endif
-#ifndef PROTO_SKIP_func_1505EEB0
-struct127 *func_1505EEB0(s32, s32 *);
+#ifndef PROTO_SKIP_findActorByState
+struct127 *findActorByState(s32, s32 *);
 #endif
 #ifndef PROTO_SKIP_findActorBySpawnIndex
 struct127 *findActorBySpawnIndex(s32);
 #endif
-#ifndef PROTO_SKIP_func_1505EFD0
-struct127 *func_1505EFD0(s32);
+#ifndef PROTO_SKIP_findActorByPlayerIndex
+struct127 *findActorByPlayerIndex(s32);
 #endif
 #ifndef PROTO_SKIP_findActorById
 struct127 *findActorById(s32);
@@ -158,26 +158,26 @@ void func_1506045C(void *, s32, s32, s32, s32);
 #ifndef PROTO_SKIP_func_15060B70
 void func_15060B70(u16, s32);
 #endif
-#ifndef PROTO_SKIP_func_15060BA4
-s32 func_15060BA4(void *, s32);
+#ifndef PROTO_SKIP_actorAddHealth
+s32 actorAddHealth(void *, s32);
 #endif
 #ifndef PROTO_SKIP_func_15060BE0
 void func_15060BE0(struct127 *);
 #endif
-#ifndef PROTO_SKIP_func_15060D54
-void func_15060D54(struct Game83300ActorLink *);
+#ifndef PROTO_SKIP_actorReleaseLinkedActors
+void actorReleaseLinkedActors(struct Game83300ActorLink *);
 #endif
 #ifndef PROTO_SKIP_actorDestroy
 void actorDestroy(u8 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_150615DC
-void func_150615DC(void *);
+#ifndef PROTO_SKIP_actorResetOpacity
+void actorResetOpacity(void *);
 #endif
 #ifndef PROTO_SKIP_func_1506160C
 void func_1506160C(u8 *, u8, u8, u8, u8);
 #endif
-#ifndef PROTO_SKIP_func_150617BC
-void func_150617BC(u8 *);
+#ifndef PROTO_SKIP_actorUpdateOpacity
+void actorUpdateOpacity(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1506196C
 s32 func_1506196C(u8 *, s32);
@@ -185,11 +185,11 @@ s32 func_1506196C(u8 *, s32);
 #ifndef PROTO_SKIP_func_15061B4C
 void func_15061B4C(void);
 #endif
-#ifndef PROTO_SKIP_func_150623F4
-s32 func_150623F4(u8 *);
+#ifndef PROTO_SKIP_actorNeedsAnimationUpdate
+s32 actorNeedsAnimationUpdate(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_150626EC
-void func_150626EC(s32, s32);
+#ifndef PROTO_SKIP_actorDestroyLinkedActors
+void actorDestroyLinkedActors(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150627D4
 void func_150627D4(void *);
@@ -224,7 +224,7 @@ void func_15062FC0(struct Game83300MorphObject *, s32, u8, s32, s32, s32, s32, s
 #ifndef PROTO_SKIP_func_15063168
 void func_15063168(struct Game83300Actor63168 *);
 #endif
-#ifndef PROTO_SKIP_func_15063254
-void func_15063254(struct127 *, s32, s32, f32);
+#ifndef PROTO_SKIP_actorRespawnInPlace
+void actorRespawnInPlace(struct127 *, s32, s32, f32);
 #endif
 #endif

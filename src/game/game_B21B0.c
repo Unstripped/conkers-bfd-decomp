@@ -119,7 +119,7 @@ typedef struct GameB21B0Desc {
 void func_15084D70(s32, s32, s32, void *, void *, void *, void *, void *, void *, s32, s32 *);
 void actorRunEventTimeline(void *, s32, s32);
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
-void func_1505D6F0(void *, s32);
+void actorCollideWithActors(void *, s32);
 void func_15005818(s32, void *, void *);
 void effectBroadcastAll(void *, s32);
 extern u8 multiplayerActive;
@@ -178,7 +178,7 @@ void actorPlaceAtEntry(GameB21B0Actor *arg0, s32 arg1, s32 arg2) {
     if (arg0->f127 != 0xFF) {
         arg0->inner->f23 = sp64;
         if (multiplayerActive != 0 && D_800D18A8 != 0) {
-            func_1505D6F0(arg0, ((u8 *)arg0 - actors) / 0x32C);
+            actorCollideWithActors(arg0, ((u8 *)arg0 - actors) / 0x32C);
         }
         if (arg0->inner->f78 == 0) {
             if (arg0->inner->f19B != 4 && arg0->inner->f19B != 7) {

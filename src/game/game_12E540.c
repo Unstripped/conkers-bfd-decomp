@@ -47,7 +47,7 @@ void func_15101090(Game12E540Owner *owner) {
     if (owned->effects[4] != NULL) {
         effectNodeDestroy(owned->effects[4]);
     }
-    func_1513CA6C(owner);
+    effectGeneratedQuadDestroyDefault(owner);
 }
 
 void func_15101148(Game12E540Owner *owner) {
@@ -69,7 +69,7 @@ void func_15101148(Game12E540Owner *owner) {
     if (owned->effects[4] != NULL) {
         effectNodeDestroyFree(owned->effects[4]);
     }
-    func_1513CAA0(owner);
+    effectGeneratedQuadDestroyFreeDefault(owner);
 }
 
 void func_151011E8(u8 *node) {
@@ -77,7 +77,7 @@ void func_151011E8(u8 *node) {
 
     owned = &(*(Game12E540Owner **)(node + 0x124))->owned;
     owned->effects[1] = 0;
-    func_1513CA6C(node);
+    effectGeneratedQuadDestroyDefault(node);
 }
 
 void func_15101210(u8 *node) {
@@ -85,7 +85,7 @@ void func_15101210(u8 *node) {
 
     owned = &(*(Game12E540Owner **)(node + 0x124))->owned;
     owned->effects[1] = 0;
-    func_1513CAA0(node);
+    effectGeneratedQuadDestroyFreeDefault(node);
 }
 
 void func_15101238(u8 *node) {

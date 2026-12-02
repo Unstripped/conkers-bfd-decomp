@@ -141,10 +141,10 @@ s32 func_150F7E20(u8 *arg0) {
     }
     return 1;
 }
-s32 func_15140410(s32, s32, s32, s16);
+s32 effectQuadVerticesFromAxes(s32, s32, s32, s16);
 
 void func_150F7F58(s32 arg0, s16 arg1) {
-    func_15140410(arg0, arg0 + 0x110, arg0 + 0x11C, arg1);
+    effectQuadVerticesFromAxes(arg0, arg0 + 0x110, arg0 + 0x11C, arg1);
 }
 f32 randomUnitFloat(void);
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);

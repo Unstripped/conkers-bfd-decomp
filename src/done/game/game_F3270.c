@@ -61,7 +61,7 @@ s32 func_150C5EFC(void *arg0) {
     *(s32 *) temp_v0 = 0;
     *(void **)((u8 *) arg0 + 0xB0) = 0;
     *(s32 *)((u8 *) arg0 + 0x18) |= 2;
-    func_1513F6C0(arg0, 0, 0);
+    effectEmbeddedQuadSetCallbacks(arg0, 0, 0);
     return 0;
 }
 typedef struct {

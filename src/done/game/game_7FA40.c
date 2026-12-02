@@ -17,7 +17,7 @@ void func_150AFC68(s32, s32, s32, s32, u8, s32);
 void func_15053750(u8 *);
 void func_15054F74(u8 *);
 void func_150562FC(u8 *);
-void func_150597FC();
+void actorTryGetPickedUp();
 extern f32 D_80099344;
 extern u8 D_800C35EA;
 extern u8 cutsceneRunsNormalActorUpdate;
@@ -69,7 +69,7 @@ void func_15052590(Game7FA40Owner *arg0) {
         if ((arg0->value28 == 0.0f) && ((arg0->flags184 & 0x1F) == 0xE)) {
             arg0->state1CA = 0;
         }
-        func_150597FC((u8 *)arg0);
+        actorTryGetPickedUp((u8 *)arg0);
         if (arg0->mode != 0) {
             func_150562FC((u8 *)arg0);
         } else {

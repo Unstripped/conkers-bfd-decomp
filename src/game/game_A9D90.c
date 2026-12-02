@@ -57,7 +57,7 @@ void func_1506160C(u8 *, u8, u8, u8, u8);
 void func_15084D70(s32, s32, s32, void *, void *, void *, void *, void *, void *, s32, s32 *);
 void func_15085710(s16, s16, s32);
 s32 func_150859AC(s32, s32);
-void func_15088D58(struct127 *);
+void pathProgressPlaceActor(struct127 *);
 void func_1509BFB0(s32, ...);
 void func_150AEB9C(void *);
 void func_150B0348(void *, u8, s32);
@@ -472,7 +472,7 @@ void func_1507D1D8(struct127 *actor) {
         PLAYER_RECORD(actor)->field_1B1 = actor->immune;
         if (currentLevel == 0x33) {
             func_1507D158(slot, 0x78, 0, 0, 0);
-            func_15088D58(actor);
+            pathProgressPlaceActor(actor);
         }
     }
 }

@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_internal_call_callback_clusters.md
  */
 
-void func_1505D2B8(void *, u8);
+void actorApplyLaunchProfile(void *, u8);
 s32 func_1507D754(u8 *);
 void func_15055B0C(u8 *, s32);
 void func_15053694(u8 *);
@@ -26,7 +26,7 @@ s32 func_15053430(u8 *arg0) {
     }
     flags = modelInfoTable[index][0x28];
     if (arg0[0x10E] != 0 && arg0[0x10E] < 0xF0) {
-        func_1505D2B8(arg0, 9);
+        actorApplyLaunchProfile(arg0, 9);
     } else {
         s32 result = 0;
 

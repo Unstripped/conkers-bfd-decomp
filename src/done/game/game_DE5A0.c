@@ -193,7 +193,7 @@ void func_150B17DC(u8 *arg0) {
     f32 sp2C;
     f32 t;
 
-    temp_s0 = func_1505EEB0(0xA, &sp3C);
+    temp_s0 = findActorByState(0xA, &sp3C);
     func_15056B08(arg0);
     if (*(u8 *)((u8 *)arg0 + 0x1E5) == 2) {
         *(f32 *)((u8 *)arg0 + 0x14) = (f32) *(f32 *)((u8 *)temp_s0 + 0x14);
@@ -223,7 +223,7 @@ void func_150B17DC(u8 *arg0) {
     *(f32 *)((u8 *)arg0 + 0x40) = (s16)(*(u16 *)((u8 *)arg0 + 0x7A) + 0x4000) * 0.005493164f;
 }
 void func_150562FC(u8 *);
-void func_150597FC(u8 *);
+void actorTryGetPickedUp(u8 *);
 void collisionSelectSet(s32);
 s32 func_1510F8D8(s32, s32, s32, s32 *);
 extern s32 D_8008CAE0;
@@ -289,7 +289,7 @@ void func_150B19E0(u8 *arg0) {
     *(f32 *)(arg0 + 0xB8) += (target - *(f32 *)(arg0 + 0xB8)) * D_8009F8CC;
     *(f32 *)(arg0 + 0x40) = (f32)(s16)(*(u16 *)(arg0 + 0x7A) + 0x4000) * 0.005493164f;
     func_15059140(arg0);
-    func_150597FC(arg0);
+    actorTryGetPickedUp(arg0);
     target = 0.0f;
     actorStartAnimation(arg0, 0, 1.0f, 0.0f, target, target, 0);
     func_1502178C(arg0, 0, -1);

@@ -9,11 +9,11 @@
 
 void func_150F6420(void *arg0) {
     func_150F6400(arg0);
-    func_1513CA6C(arg0);
+    effectGeneratedQuadDestroyDefault(arg0);
 }
 void func_150F644C(void *arg0) {
     func_150F6400(arg0);
-    func_1513CAA0(arg0);
+    effectGeneratedQuadDestroyFreeDefault(arg0);
 }
 void func_150F6478(u8 *arg0) {
 

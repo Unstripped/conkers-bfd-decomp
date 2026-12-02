@@ -59,11 +59,11 @@ void func_150098F8(s32, u8);
 #ifndef PROTO_SKIP_func_15009944
 void func_15009944(s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_15009990
-void func_15009990(void *, s32);
+#ifndef PROTO_SKIP_lightSpawnRampCycleStaggered
+void lightSpawnRampCycleStaggered(void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15009A38
-void func_15009A38(s32, s32);
+#ifndef PROTO_SKIP_lightSpawnTypeOnlyFreeOnDestroy
+void lightSpawnTypeOnlyFreeOnDestroy(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15009AA0
 void func_15009AA0(s32, u8);
@@ -101,8 +101,8 @@ void func_15009E48(s32, u8);
 #ifndef PROTO_SKIP_func_15009E84
 void func_15009E84(s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_15009EC8
-void func_15009EC8(void *, u8);
+#ifndef PROTO_SKIP_lightSpawnTypeOnly
+void lightSpawnTypeOnly(void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_15009EF4
 void func_15009EF4(s32, u8);
@@ -185,14 +185,14 @@ void func_1500A640(s32, u8);
 #ifndef PROTO_SKIP_func_1500A68C
 void func_1500A68C(s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_1500A6D8
-void func_1500A6D8(s32, s32);
+#ifndef PROTO_SKIP_lightSpawnTiltedOffsetObjectByLevel
+void lightSpawnTiltedOffsetObjectByLevel(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1500A79C
 void func_1500A79C(s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_1500A7E8
-void func_1500A7E8(s32, s32);
+#ifndef PROTO_SKIP_lightSpawnTiltedOffsetObject
+void lightSpawnTiltedOffsetObject(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1500A8C8
 void func_1500A8C8(s32, u8);
@@ -209,26 +209,26 @@ void lightDefaultColorWaveStartRandomPhase(s32);
 #ifndef PROTO_SKIP_scenePointRunAction
 void scenePointRunAction(s32);
 #endif
-#ifndef PROTO_SKIP_func_1500ABA0
-void func_1500ABA0(s32);
+#ifndef PROTO_SKIP_recordSlotResourcesLoad
+void recordSlotResourcesLoad(s32);
 #endif
-#ifndef PROTO_SKIP_func_1500AC14
-void func_1500AC14(void);
+#ifndef PROTO_SKIP_recordResourcesLoad
+void recordResourcesLoad(void);
 #endif
-#ifndef PROTO_SKIP_func_1500AD84
-void func_1500AD84(s32, s32, s32);
+#ifndef PROTO_SKIP_recordSlotSetup
+void recordSlotSetup(s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1500AF08
-u32 func_1500AF08(u32, s32, s32, s16, s16, s16, s32, u8, s32);
+#ifndef PROTO_SKIP_recordCreate
+u32 recordCreate(u32, s32, s32, s16, s16, s16, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_1500B1F4
-u32 func_1500B1F4(s16, u8, s32, s32, u32, s16 **);
+#ifndef PROTO_SKIP_recordCreateScatter
+u32 recordCreateScatter(s16, u8, s32, s32, u32, s16 **);
 #endif
-#ifndef PROTO_SKIP_func_1500B3B0
-u32 func_1500B3B0(s16, s32, s32, s32, u32, s16 **);
+#ifndef PROTO_SKIP_recordCreatePattern
+u32 recordCreatePattern(s16, s32, s32, s32, u32, s16 **);
 #endif
-#ifndef PROTO_SKIP_func_1500B714
-u32 func_1500B714(s16, u8, s32, s32, u32, s16 **);
+#ifndef PROTO_SKIP_recordCreateWithSound
+u32 recordCreateWithSound(s16, u8, s32, s32, u32, s16 **);
 #endif
 #ifndef PROTO_SKIP_func_1500B8F4
 void func_1500B8F4(s16, u8, s32, s32, u32, s16 **);
@@ -239,13 +239,13 @@ void func_1500BAB8(s16, u8, s32, s32, u32, s16 **);
 #ifndef PROTO_SKIP_func_1500BC7C
 void func_1500BC7C(s16, u8, s32, s32, u32, s16 **);
 #endif
-#ifndef PROTO_SKIP_func_1500BE40
-void func_1500BE40(s32);
+#ifndef PROTO_SKIP_billboardBuffersReset
+void billboardBuffersReset(s32);
 #endif
-#ifndef PROTO_SKIP_func_1500BE68
-void func_1500BE68(void);
+#ifndef PROTO_SKIP_recordStateReset
+void recordStateReset(void);
 #endif
-#ifndef PROTO_SKIP_func_1500BEC0
-void func_1500BEC0(void);
+#ifndef PROTO_SKIP_recordTableBuild
+void recordTableBuild(void);
 #endif
 #endif
