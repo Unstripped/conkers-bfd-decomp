@@ -1,4 +1,5 @@
 #include "types.h"
+#include <PR/gbi.h>
 
 /*
  * Reviewed source unit: src/game/game_63A20.c
@@ -16,20 +17,20 @@ extern u8 D_800C3FC4[];
 extern u8 actors[];
 
 void func_15036570(s32 index, void *firstTransform, void *secondTransform) {
-    f32 x; // FAKE: x/y/z hold the model-space centre and then the final position
+    f32 x; // ORIG: x/y/z homes sp+0x5C/0x58/0x54 take the model-space centre (swc1 at 0x1C8/0x1EC/0x228) and then the final position (0x2E0/0x2F4/0x308)
     f32 y;
     f32 z;
     f32 targetX;
     f32 targetY;
     f32 targetZ;
-    u8 *model;
+    Vtx *model;
     f32 frame;
     s16 *position;
     s32 anim;
     f32 delta;
     f32 blend;
 
-    model = *(u8 **)(D_800C3FC0 + index * 4);
+    model = *(Vtx **)(D_800C3FC0 + index * 4);
     anim = *(u16 *)(actors + index * 0x32C + 0x84);
     frame = *(f32 *)(*(u8 **)(actors + index * 0x32C + 0x2D0) + 8);
     position = (s16 *)(D_800C3FC4 + index * 6);
@@ -47,9 +48,9 @@ void func_15036570(s32 index, void *firstTransform, void *secondTransform) {
         } else {
             blend = D_80097D80;
         }
-        x = (*(s16 *)(model + 0x20) + *(s16 *)(model + 0x30)) * 0.5f;
-        y = (*(s16 *)(model + 0x22) + *(s16 *)(model + 0x32)) * 0.5f;
-        z = (*(s16 *)(model + 0x24) + *(s16 *)(model + 0x34)) * 0.5f;
+        x = (model[2].v.ob[0] + model[3].v.ob[0]) * 0.5f;
+        y = (model[2].v.ob[1] + model[3].v.ob[1]) * 0.5f;
+        z = (model[2].v.ob[2] + model[3].v.ob[2]) * 0.5f;
         matrixTransformPoint(secondTransform, x, y, z, &targetX, &targetY, &targetZ);
         delta = targetX - position[0];
         position[0] += delta * blend;
@@ -61,9 +62,9 @@ void func_15036570(s32 index, void *firstTransform, void *secondTransform) {
         y = position[1];
         z = position[2];
     }
-    *(s16 *)(model + 0x0) = x;
-    *(s16 *)(model + 0x2) = y;
-    *(s16 *)(model + 0x4) = z;
+    model[0].v.ob[0] = x;
+    model[0].v.ob[1] = y;
+    model[0].v.ob[2] = z;
 }
 typedef struct Game368C4State {
     u8 pad0[0x66];
