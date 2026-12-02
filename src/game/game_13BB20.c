@@ -21,8 +21,8 @@ typedef struct Game13BB20Surface {
 
 extern Game13BB20Surface groundHits[];
 
-s32 func_1510E670(s32 arg0) {
-    u8 **verts;
+s32 func_1510E670(s32 hitIndex) {
+    u8 **vertices;
     s32 offset;
     s16 *v0;
     s16 *v1;
@@ -30,14 +30,14 @@ s32 func_1510E670(s32 arg0) {
     f32 edge1[3];
     f32 edge2[3];
     f32 normal[3];
-    f32 normal_y;
+    f32 normalY;
 
-    verts = groundHits[arg0].vertices;
-    offset = groundHits[arg0].offset;
-    if (verts != 0) {
-        v0 = (s16 *)(verts[0] + offset);
-        v1 = (s16 *)(verts[1] + offset);
-        v2 = (s16 *)(verts[2] + offset);
+    vertices = groundHits[hitIndex].vertices;
+    offset = groundHits[hitIndex].offset;
+    if (vertices != 0) {
+        v0 = (s16 *)(vertices[0] + offset);
+        v1 = (s16 *)(vertices[1] + offset);
+        v2 = (s16 *)(vertices[2] + offset);
         edge1[0] = v1[0] - v0[0];
         edge1[1] = v1[1] - v0[1];
         edge1[2] = v1[2] - v0[2];
@@ -45,8 +45,8 @@ s32 func_1510E670(s32 arg0) {
         edge2[1] = v2[1] - v0[1];
         edge2[2] = v2[2] - v0[2];
         func_150AD8B0(edge1, edge2, normal);
-        normal_y = normal[1];
-        if (normal_y < 0.0f) {
+        normalY = normal[1];
+        if (normalY < 0.0f) {
             return 0;
         }
         return 1;
@@ -107,15 +107,15 @@ void collisionSelectSet(s32);
 extern f32 D_800A2D98;
 extern u8 D_800D3830;
 
-f32 func_1510F648(f32 arg0, f32 arg1, f32 arg2) {
+f32 func_1510F648(f32 x, f32 y, f32 z) {
     f32 result;
     s32 output;
     s32 found;
 
     collisionSelectSet(2);
-    func_150A64C8((s32)arg0, (s32)arg2, &output, (s32)arg1);
+    func_150A64C8((s32)x, (s32)z, &output, (s32)y);
     func_150A44F0(output, &D_800D3830, 0);
-    found = func_150A43E0((s32)arg0, (s32)arg2, output, &D_800D3830);
+    found = func_150A43E0((s32)x, (s32)z, output, &D_800D3830);
     if (found != 0) {
         result = (f32)groundHits[0].height * 0.00390625f;
     } else {
@@ -125,18 +125,18 @@ f32 func_1510F648(f32 arg0, f32 arg1, f32 arg2) {
 }
 typedef struct Game13BB20Node {
     u8 pad0[4];
-    s16 sibling_offset_4;
-    u16 size_6;
-    s16 x_8;
-    s16 y_A;
-    s16 child_offset_C;
+    s16 siblingOffset;
+    u16 halfExtent;
+    s16 centerX;
+    s16 centerZ;
+    s16 childOffset;
 } Game13BB20Node;
 
 extern Game13BB20Node *D_800DBE48;
 
 #define GAME13BB20_ABS(x) ((x) < 0 ? -(x) : (x))
-s32 func_1510F720(s32 arg0, s32 arg1, s32 arg2, void **arg3) {
-    s32 d;
+s32 func_1510F720(s32 arg0, s32 arg1, s32 radius, void **nodesOut) {
+    s32 dx;
     s32 r;
     s32 next;
     s32 count;
@@ -145,19 +145,19 @@ s32 func_1510F720(s32 arg0, s32 arg1, s32 arg2, void **arg3) {
     node = D_800DBE48;
     count = 0;
     while (node != NULL) {
-        d = GAME13BB20_ABS(node->x_8 - arg0);
-        r = arg2;
-        r += node->size_6;
-        if (d < r && GAME13BB20_ABS(node->y_A - arg1) < r) {
-            if (node->child_offset_C != 0) {
-                next = node->child_offset_C;
+        dx = GAME13BB20_ABS(node->centerX - arg0);
+        r = radius;
+        r += node->halfExtent;
+        if (dx < r && GAME13BB20_ABS(node->centerZ - arg1) < r) {
+            if (node->childOffset != 0) {
+                next = node->childOffset;
             } else {
-                *arg3++ = node;
+                *nodesOut++ = node;
                 count++;
-                next = node->sibling_offset_4;
+                next = node->siblingOffset;
             }
         } else {
-            next = node->sibling_offset_4;
+            next = node->siblingOffset;
         }
         if (next != 0) {
             node = (Game13BB20Node *)((u8 *)node + next);
@@ -169,8 +169,8 @@ s32 func_1510F720(s32 arg0, s32 arg1, s32 arg2, void **arg3) {
 }
 void func_150A49F4(s32);
 
-void collisionSelectSet(s32 arg0) {
-    func_150A49F4(arg0);
+void collisionSelectSet(s32 set) {
+    func_150A49F4(set);
 }
 s32 func_1510E388(s16 **, s16 (*arg1)[3], f32 *, f32 *);
 f32 sqrtf(f32);
@@ -203,7 +203,7 @@ s32 func_1510F8CC(s32 arg0) {
 }
 s32 func_150A3A70(s32, s32);                        /* extern */
 
-s32 func_1510F8D8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+s32 func_1510F8D8(s32 x, s32 y, s32 z, s32 *verticesOut) {
     s32 count;
     s32 best;
     s32 i;
@@ -212,12 +212,12 @@ s32 func_1510F8D8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     f32 diff;
 
     collisionSelectSet(0);
-    count = func_150A3A70(arg0, arg2);
+    count = func_150A3A70(x, z);
     if (count == 0) {
         return -10000;
     }
     best = 0;
-    target = arg1;
+    target = y;
     bestDiff = target - groundHits[0].height * 0.00390625f;
     for (i = 1; i < count; i++) {
         diff = target - groundHits[i].height * 0.00390625f;
@@ -226,8 +226,8 @@ s32 func_1510F8D8(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
             best = i;
         }
     }
-    if (arg3 != NULL) {
-        *arg3 = (s32)groundHits[best].vertices;
+    if (verticesOut != NULL) {
+        *verticesOut = (s32)groundHits[best].vertices;
     }
     return groundHits[best].height * 0.00390625f;
 }
@@ -245,59 +245,59 @@ extern f32 D_800DBDD0;
 extern s16 D_800DBE30[];
 extern u8 *cameras;
 
-void func_1510FC34(s32 arg0) {
+void func_1510FC34(s32 view) {
     Game13BB20Node *node;
-    u8 *state;
+    u8 *camera;
     s32 x;
     s32 z;
     s32 index;
 
-    D_800DBDC0 = arg0;
-    x = arg0 * 0x9A0;
-    state = cameras + x;
-    x = (s32)*(f32 *)(state + 0x2F8);
-    z = (s32)*(f32 *)(state + 0x300);
+    D_800DBDC0 = view;
+    x = view * 0x9A0;
+    camera = cameras + x;
+    x = (s32)*(f32 *)(camera + 0x2F8);
+    z = (s32)*(f32 *)(camera + 0x300);
     D_800DBDCC = (f32)x;
     D_800DBDD0 = (f32)z;
     node = collisionLeafAt(x, z);
     D_800DBDC8 = node;
     index = func_1510FE30(node);
     D_800DBDC4 = index;
-    if (index != D_800DBE30[arg0]) {
-        D_800DBE30[arg0] = index;
-        func_150A6760(arg0);
+    if (index != D_800DBE30[view]) {
+        D_800DBE30[view] = index;
+        func_150A6760(view);
     }
     if (currentLevel == 0x3C) {
-        func_150F33F8(arg0);
+        func_150F33F8(view);
     }
 }
 Game13BB20Node *collisionLeafAt(s32 arg0, s32 arg1) {
     Game13BB20Node *node;
-    s32 off;
+    s32 offset;
 
     node = D_800DBE48;
     while (node != NULL) {
-        off = node->child_offset_C;
-        if (off != 0) {
-            if (GAME13BB20_ABS(arg0 - node->x_8) <= node->size_6 &&
-                GAME13BB20_ABS(arg1 - node->y_A) <= node->size_6) {
-                node = (Game13BB20Node *)((u8 *)node + off);
+        offset = node->childOffset;
+        if (offset != 0) {
+            if (GAME13BB20_ABS(arg0 - node->centerX) <= node->halfExtent &&
+                GAME13BB20_ABS(arg1 - node->centerZ) <= node->halfExtent) {
+                node = (Game13BB20Node *)((u8 *)node + offset);
                 continue;
             }
-            off = node->sibling_offset_4;
-            if (off != 0) {
-                node = (Game13BB20Node *)((u8 *)node + off);
+            offset = node->siblingOffset;
+            if (offset != 0) {
+                node = (Game13BB20Node *)((u8 *)node + offset);
             } else {
                 node = NULL;
             }
         } else {
-            if (GAME13BB20_ABS(arg0 - node->x_8) <= node->size_6 &&
-                GAME13BB20_ABS(arg1 - node->y_A) <= node->size_6) {
+            if (GAME13BB20_ABS(arg0 - node->centerX) <= node->halfExtent &&
+                GAME13BB20_ABS(arg1 - node->centerZ) <= node->halfExtent) {
                 return node;
             }
-            off = node->sibling_offset_4;
-            if (off != 0) {
-                node = (Game13BB20Node *)((u8 *)node + off);
+            offset = node->siblingOffset;
+            if (offset != 0) {
+                node = (Game13BB20Node *)((u8 *)node + offset);
             } else {
                 node = NULL;
             }
@@ -305,7 +305,7 @@ Game13BB20Node *collisionLeafAt(s32 arg0, s32 arg1) {
     }
     return NULL;
 }
-s32 func_1510FE30(Game13BB20Node *arg0) {
+s32 func_1510FE30(Game13BB20Node *target) {
     s16 offset;
     s32 index;
     Game13BB20Node *node;
@@ -313,14 +313,14 @@ s32 func_1510FE30(Game13BB20Node *arg0) {
     node = D_800DBE48;
     index = 0;
     while (node != 0) {
-        if (node == arg0) {
+        if (node == target) {
             return index;
         }
-        offset = node->child_offset_C;
+        offset = node->childOffset;
         if (offset != 0) {
             node = (Game13BB20Node *)((u8 *)node + offset);
         } else {
-            offset = node->sibling_offset_4;
+            offset = node->siblingOffset;
             node = (Game13BB20Node *)((u8 *)node + offset);
             if (offset != 0) {
                 index++;
