@@ -192,54 +192,43 @@ extern s32 (*D_8008AD90[])(u8 *);
 extern s32 (*D_8008ADA0[])(u8 *);
 void func_1503F4B0(void *);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151572D0 CURRENT (2291) */
-void func_151572D0(u8 *arg0) {
+void func_151572D0(Game1844C0Effect *effect) {
+    s32 alpha = 0; // FAKE: dead initializer gives alpha an earlier candidate number (v0, lifetime reload v1)
     u8 stopped = 0;
-    s8 index;
-    s16 count;
-    s32 product;
-    s32 callback_result;
 
-    if (*(u8 *)(arg0 + 0x10) & 1) {
-        *(s16 *)(arg0 + 0x16) = (s16)((u32)(s32)*(s16 *)(arg0 + 0x16) - (u32)frameTicks);
-        if (*(s16 *)(arg0 + 0x16) < 0) {
+    if (effect->payload.flags & 1) {
+        effect->payload.lifetime -= frameTicks;
+        if (effect->payload.lifetime < 0) {
             stopped = 1;
         }
     }
-    if (stopped == 0) {
-        index = *(s8 *)(arg0 + 0x11);
-        if (index != -1) {
-            callback_result = D_8008AD90[index](arg0);
-            if (callback_result == 0) {
+    if (!stopped) {
+        if (effect->payload.updateCallbackA != -1) {
+            if (D_8008AD90[effect->payload.updateCallbackA]((u8 *)effect) == 0) {
                 stopped = 1;
             }
         }
-        index = *(s8 *)(arg0 + 0x12);
-        if (index != -1) {
-            callback_result = D_8008ADA0[index](arg0);
-            if (callback_result == 0) {
+        if (effect->payload.updateCallbackB != -1) {
+            if (D_8008ADA0[effect->payload.updateCallbackB]((u8 *)effect) == 0) {
                 stopped = 1;
             }
         }
     }
-    if (stopped == 0) {
-        func_1503F4B0(*(void **)(arg0 + 0x68));
+    if (!stopped) {
+        func_1503F4B0(effect->actor);
     }
-    if (stopped == 0 && (*(u8 *)(arg0 + 0x10) & 0x20)) {
-        count = *(s16 *)(arg0 + 0x16);
-        if (count < *(s16 *)(arg0 + 0x64)) {
-            product = count * *(s16 *)(arg0 + 0x66);
-            if (product < *(u8 *)(arg0 + 0x43)) {
-                *(u8 *)(arg0 + 0x43) = product;
+    if (!stopped && (effect->payload.flags & 0x20)) {
+        if (effect->payload.lifetime < effect->payload.field_54) {
+            alpha = effect->payload.lifetime * effect->payload.field_56;
+            if (alpha < effect->payload.color1[3]) {
+                effect->payload.color1[3] = alpha;
             }
         }
     }
-    if (stopped != 0) {
-        effectNodeDestroy(arg0);
+    if (stopped) {
+        effectNodeDestroy(effect);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151572D0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1844C0/func_151572D0.s")
 
 typedef Gfx *(*Game1844C0PreCallback)(Gfx *, Game1844C0Effect *, s16, u8 *, u8 *);
 typedef Gfx *(*Game1844C0PostCallback)(Gfx *, Game1844C0Effect *, s16, u8 *);

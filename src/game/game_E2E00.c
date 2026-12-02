@@ -34,18 +34,15 @@ typedef struct GameE2E00Owner5950 {
 } GameE2E00Owner5950;
 
 f32 randomUnitFloat(void);
-void func_150B5A3C(void *, u8, s32, void *);
+void func_150B5A3C(); // FAKE: callee prototype steer
 void func_150B60E0(void *, f32 *);
 extern f32 D_8009FC98;
 extern f32 D_8009FC9C;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150B5950 CURRENT (1999) */
 void func_150B5950(GameE2E00Owner5950 *arg0) {
+    f32 roll;
+    f32 position[3];
     GameE2E00Target5950 *target;
-    struct {
-        u8 pad[8];
-        f32 position[3];
-    } local;
 
     target = arg0->target;
     if ((target->active == 0) || (target->type != arg0->field_2C)) {
@@ -53,20 +50,20 @@ void func_150B5950(GameE2E00Owner5950 *arg0) {
         return;
     }
     if (target->field_1D4 != 0) {
-        if (randomUnitFloat() < D_8009FC98) {
-            local.position[0] = target->position[0];
-            local.position[1] = target->position[1];
-            local.position[2] = target->position[2];
-            func_150B5A3C(local.position, arg0->field_C, arg0->field_1, target);
+        roll = randomUnitFloat();
+        if (roll < D_8009FC98) {
+            position[0] = target->position[0];
+            position[1] = target->position[1];
+            position[2] = target->position[2];
+            func_150B5A3C(position, arg0->field_C, arg0->field_1);
         }
-        if (randomUnitFloat() < D_8009FC9C) {
-            func_150B60E0(target, local.position);
-            func_150B5A3C(local.position, arg0->field_C, arg0->field_1, target);
+        roll = randomUnitFloat();
+        if (roll < D_8009FC9C) {
+            func_150B60E0(target, position);
+            func_150B5A3C(position, arg0->field_C, arg0->field_1);
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150B5950 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_E2E00/func_150B5950.s")
 
 typedef struct GameE2E00Particle {
     s32 field0;
@@ -105,7 +102,12 @@ extern f32 D_8009FCA0;
 extern f32 D_8009FCA4;
 extern f32 D_8009FCA8;
 
-void func_150B5A3C(void *arg0, u8 arg1, s32 arg2, void *arg3) {
+void func_150B5A3C(arg0, arg1, arg2, arg3) // K&R: func_150B5950 calls it with 3 arguments (a3 stale)
+    void *arg0;
+    u8 arg1;
+    s32 arg2;
+    void *arg3;
+{
     GameE2E00Particle descriptor;
 
     descriptor.field0 = 5;

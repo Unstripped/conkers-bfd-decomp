@@ -13,52 +13,54 @@
 
 void *func_10022EC0(void *, const void *, u32);
 struct ColourFramebufferEffect;
-struct ColourFramebufferEffect *func_1515FF74();
+struct ColourFramebufferEffect *func_1515FF74(void *, s32, u8); // FAKE: callee prototype steer (call passes 3 args, u8 arg2 kept in a2)
 extern f32 D_800A07FC;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150CE150 CURRENT (6081) */
+typedef struct GameFB600Descriptor {
+    s8 field0;
+    s8 field1;
+    s8 field2;
+    u8 pad3;
+    s16 time;
+    s8 mode;
+} GameFB600Descriptor;
+
+typedef struct GameFB600Payload {
+    void *owner;
+    u8 type;
+    u8 pad5[3];
+    f32 scale[2];
+    s32 timer;
+    s8 state;
+    u8 pad15[0x8F0 - 0x15];
+} GameFB600Payload;
+
 void *func_150CE150(void *arg0, s16 arg1, u8 arg2) {
-    struct {
-        s8 field0;
-        s8 field1;
-        s8 field2;
-        u8 pad3;
-        s16 time;
-        s8 mode;
-    } descriptor;
-    struct {
-        void *owner;
-        u8 type;
-        u8 pad5[3];
-        f32 scale[2];
-        s32 timer;
-        s8 state;
-        u8 pad15[0x8F0 - 0x15];
-    } payload;
+    GameFB600Descriptor descriptor;
+    GameFB600Payload payload;
     void *effect;
 
-    if (arg0 == 0) {
-        return 0;
+    effect = &arg0; // FAKE: keeps arg0 in its home
+    effect = &arg1; // FAKE: keeps arg1 in its home
+    if (arg0 == NULL) {
+        return NULL;
     }
+    payload.scale[0] = D_800A07FC;
+    payload.scale[1] = D_800A07FC;
     descriptor.field0 = 1;
     descriptor.field1 = 1;
     descriptor.field2 = 0;
+    descriptor.time = arg1;
     descriptor.mode = 2;
     payload.timer = 10000;
     payload.state = 0;
-    payload.scale[0] = D_800A07FC;
-    payload.scale[1] = D_800A07FC;
-    descriptor.time = arg1;
     payload.owner = arg0;
     payload.type = *(u8 *)((u8 *)arg0 + 0x3B);
     effect = func_1515FF74(&descriptor, 0x8F0, arg2);
-    if (effect != 0) {
-        effect = func_10022EC0((u8 *)effect + 0x18, &payload, 0x8F0);
+    if (effect != NULL) {
+        return func_10022EC0((u8 *)effect + 0x18, &payload, 0x8F0);
     }
-    return effect;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150CE150 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_FB600/func_150CE150.s")
 typedef struct {
     s32 active;
     u8 pad4[0x37];

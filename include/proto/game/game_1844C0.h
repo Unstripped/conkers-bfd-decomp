@@ -16,6 +16,9 @@ void effectModelDestroy(struct Game1844C0Effect *);
 #ifndef PROTO_SKIP_effectModelDestroyFree
 void effectModelDestroyFree(struct Game1844C0Effect *);
 #endif
+#ifndef PROTO_SKIP_func_151572D0
+void func_151572D0(struct Game1844C0Effect *);
+#endif
 #ifndef PROTO_SKIP_effectModelRender
 Gfx *effectModelRender(Gfx *, struct Game1844C0Effect *, s16);
 #endif
