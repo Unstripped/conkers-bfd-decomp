@@ -1219,20 +1219,16 @@ typedef struct {
     u8 mode, pad31[3];
 } Game152520Motion;
 
-s32 func_15157898(s32, s32, s32, f32, s32, s32, s32, u8, s32);
+s32 func_15157898(void *, void *, s32, f32, s32, s32, s32, u8, s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15152520 CURRENT (1067) */
-void func_15152520(Game152520Config *arg0, s32 arg1, s32 arg2) {
-    u8 priority;
+void func_15152520(Game152520Config *arg0, u8 arg1, s32 arg2) {
+    s32 count;
     /* The 0x38-byte motion copy includes the descriptor's first four bytes. */
     struct {
         Game152520Motion motion;
         Game152520Descriptor descriptor;
     } packet;
-    s32 count;
-    u32 randomPitch;
 
-    priority = arg1;
     packet.descriptor.field38 = 0;
     packet.descriptor.flags = arg0->flags | 2;
     packet.descriptor.field01 = 0;
@@ -1268,26 +1264,22 @@ void func_15152520(Game152520Config *arg0, s32 arg1, s32 arg2) {
             packet.motion.angles.y = randomUnitFloat() * 360.0f;
             packet.motion.angles.z = randomUnitFloat() * 360.0f;
             packet.motion.scale = randomUnitFloat() * arg0->scaleRange + arg0->scaleBase;
-            arg1 = randomU32();
-            randomPitch = randomU32();
             yawPitchRadiusToVector(
-                (s16)((u32)arg1 % (u32)(arg0->yawRange + 1) + arg0->yawBase),
-                (s16)(randomPitch % (u32)(arg0->pitchRange + 1) + arg0->pitchBase),
+                (s16)(randomU32() % (u32)(arg0->yawRange + 1) + arg0->yawBase),
+                (s16)(randomU32() % (u32)(arg0->pitchRange + 1) + arg0->pitchBase),
                 randomUnitFloat() * arg0->speedRange + arg0->speedBase,
                 &packet.motion.direction);
             packet.motion.velocity.x = randomUnitFloat() * arg0->velocityRange.x + arg0->velocityBase.x;
             packet.motion.velocity.y = randomUnitFloat() * arg0->velocityRange.y + arg0->velocityBase.y;
             packet.motion.velocity.z = randomUnitFloat() * arg0->velocityRange.z + arg0->velocityBase.z;
             packet.motion.size = randomUnitFloat() * arg0->sizeRange + arg0->sizeBase;
-            func_15157898((s32)&packet.descriptor, (s32)&packet, arg0->field3C,
+            func_15157898(&packet.descriptor, &packet, arg0->field3C,
                 randomUnitFloat() * arg0->field44 + arg0->field40,
-                0, 0, 0, priority, arg2);
+                0, 0, 0, arg1, arg2);
             count--;
         } while (count != 0);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15152520 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_17CAF0/func_15152520.s")
 
 typedef struct {
     s32 countBase, countRange;
