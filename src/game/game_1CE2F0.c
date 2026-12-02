@@ -20,16 +20,16 @@ void func_151A11CC(f32, f32, f32, f32, f32, s32, s32, s32,
                    s32, f32, s32, s32, s32, s32, s32, s32,
                    s32, s32, s32, s32);
 
-void func_151A0E40(f32 arg0, f32 arg1, f32 arg2, u8 arg3, s32 arg4) {
+void func_151A0E40(f32 x, f32 y, f32 z, u8 arg3, s32 arg4) {
     func_151A11CC(
-        arg0, arg1, arg2, 163.0f, 2.019f, 0xA0, 0x4B, 0x41F, 0x4F6,
+        x, y, z, 163.0f, 2.019f, 0xA0, 0x4B, 0x41F, 0x4F6,
         1, 2.019f, 0x87, 0x44, 0x41F, 0x4F6, 2, 1, 2.019f, 0x46,
         0x42, 0x41F, 0x4F6, 7, 0x41, 4, 1, arg3, arg4);
 }
 
-void func_151A0F28(f32 arg0, f32 arg1, f32 arg2, u8 arg3, s32 arg4) {
+void func_151A0F28(f32 x, f32 y, f32 z, u8 arg3, s32 arg4) {
     func_151A11CC(
-        arg0, arg1, arg2, 163.0f, 2.019f, 0xA0, 0x4B, 0x41F, 0x4F6,
+        x, y, z, 163.0f, 2.019f, 0xA0, 0x4B, 0x41F, 0x4F6,
         1, 2.019f, 0x87, 0x44, 0x41F, 0x4F6, 2, 1, 2.019f, 0x46,
         0x42, 0x41F, 0x4F6, 7, 0x41, 4, 1, arg3, arg4);
 }
@@ -113,7 +113,7 @@ extern f32 frameDelta;
 f32 randomUnitFloat(void);
 void *func_10022EC0(void *, const void *, u32);
 
-void effectSpawnExpandingBurstParticles(u8 *arg0) {
+void effectSpawnExpandingBurstParticles(u8 *effect) {
     void *result;
     D3QParticle particle;
     D3QRamp ramp;
@@ -128,9 +128,9 @@ void effectSpawnExpandingBurstParticles(u8 *arg0) {
     f32 vx;
     f32 sinB, cosB;
 
-    *(f32 *)(arg0 + 0x38) += *(f32 *)(arg0 + 0x3C) * frameDelta;
-    burst = (D3QBurst *)(arg0 + 0x28);
-    if (*(f32 *)(arg0 + 0x38) > 1.0f) {
+    *(f32 *)(effect + 0x38) += *(f32 *)(effect + 0x3C) * frameDelta;
+    burst = (D3QBurst *)(effect + 0x28);
+    if (*(f32 *)(effect + 0x38) > 1.0f) {
         particle.red = 0xFF;
         particle.green = 0xFF;
         particle.blue = 0xFF;
@@ -197,7 +197,7 @@ void effectSpawnExpandingBurstParticles(u8 *arg0) {
             ramp.fracX = (s32)(vx * 256.0f) & 0xFF;
             ramp.fracY = (s32)(vy * 256.0f) & 0xFF;
             ramp.fracZ = (s32)(vz * 256.0f) & 0xFF;
-            result = func_15167D84(&particle, 0, 0x22, -1, arg0[0xC], arg0[1]);
+            result = func_15167D84(&particle, 0, 0x22, -1, effect[0xC], effect[1]);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x50, &ramp, 0x22);
             }
@@ -207,65 +207,65 @@ void effectSpawnExpandingBurstParticles(u8 *arg0) {
 }
 extern s32 frameTicks;
 
-void func_151A175C(u8 *arg0) {
-    s16 temp_lo;
-    s16 temp_lo_2;
-    u8 *temp_v0 = arg0 + 0x50;
+void func_151A175C(u8 *effect) {
+    s16 shrinkScale;
+    s16 growScale;
+    u8 *ramp = effect + 0x50;
 
-    if (*(s16 *)((u8 *)arg0 + 0x54) < *(s16 *)(arg0 + 0x38)) {
-        *(s8 *)((u8 *)arg0 + 0x3F) = (s8) (*(s16 *)temp_v0 * (*(s16 *)(temp_v0 + 2) - *(s16 *)(arg0 + 0x38)));
+    if (*(s16 *)((u8 *)effect + 0x54) < *(s16 *)(effect + 0x38)) {
+        *(s8 *)((u8 *)effect + 0x3F) = (s8) (*(s16 *)ramp * (*(s16 *)(ramp + 2) - *(s16 *)(effect + 0x38)));
     }
-    if (*(s16 *)((u8 *)temp_v0 + 0xA) < *(s16 *)(arg0 + 0x38)) {
-        temp_lo = *(s16 *)((u8 *)temp_v0 + 6) * (*(s16 *)((u8 *)temp_v0 + 8) - *(s16 *)(arg0 + 0x38));
-        *(s16 *)((u8 *)arg0 + 0x36) = temp_lo;
-        *(s16 *)((u8 *)arg0 + 0x34) = temp_lo;
+    if (*(s16 *)((u8 *)ramp + 0xA) < *(s16 *)(effect + 0x38)) {
+        shrinkScale = *(s16 *)((u8 *)ramp + 6) * (*(s16 *)((u8 *)ramp + 8) - *(s16 *)(effect + 0x38));
+        *(s16 *)((u8 *)effect + 0x36) = shrinkScale;
+        *(s16 *)((u8 *)effect + 0x34) = shrinkScale;
     }
-    if (*(s16 *)((u8 *)temp_v0 + 0xC) < *(s16 *)(arg0 + 0x38)) {
+    if (*(s16 *)((u8 *)ramp + 0xC) < *(s16 *)(effect + 0x38)) {
         s32 x;
         s32 y;
         s32 z;
         s32 vx;
         s32 v;
 
-        x = *(s16 *)(arg0 + 0x20);
+        x = *(s16 *)(effect + 0x20);
         x <<= 8;
-        x |= *(u8 *)(arg0 + 0x2C);
-        vx = *(s16 *)(temp_v0 + 0xE);
+        x |= *(u8 *)(effect + 0x2C);
+        vx = *(s16 *)(ramp + 0xE);
         vx <<= 8;
-        vx |= *(s16 *)(temp_v0 + 0x14);
+        vx |= *(s16 *)(ramp + 0x14);
         x += vx * frameTicks;
-        *(s16 *)(arg0 + 0x20) = x >> 8;
-        *(u8 *)(arg0 + 0x2C) = x & 0xFF;
-        y = *(s16 *)(arg0 + 0x22);
+        *(s16 *)(effect + 0x20) = x >> 8;
+        *(u8 *)(effect + 0x2C) = x & 0xFF;
+        y = *(s16 *)(effect + 0x22);
         y <<= 8;
-        y |= *(u8 *)(arg0 + 0x2E);
-        v = *(s16 *)(temp_v0 + 0x10);
+        y |= *(u8 *)(effect + 0x2E);
+        v = *(s16 *)(ramp + 0x10);
         v <<= 8;
-        v |= *(s16 *)(temp_v0 + 0x16);
+        v |= *(s16 *)(ramp + 0x16);
         y += v * frameTicks;
-        *(s16 *)(arg0 + 0x22) = y >> 8;
-        *(u8 *)(arg0 + 0x2E) = y & 0xFF;
-        z = *(s16 *)(arg0 + 0x24);
+        *(s16 *)(effect + 0x22) = y >> 8;
+        *(u8 *)(effect + 0x2E) = y & 0xFF;
+        z = *(s16 *)(effect + 0x24);
         z <<= 8;
-        z |= *(u8 *)(arg0 + 0x2D);
-        v = *(s16 *)(temp_v0 + 0x12);
+        z |= *(u8 *)(effect + 0x2D);
+        v = *(s16 *)(ramp + 0x12);
         v <<= 8;
-        v |= *(s16 *)(temp_v0 + 0x18);
+        v |= *(s16 *)(ramp + 0x18);
         z += v * frameTicks;
-        *(s16 *)(arg0 + 0x24) = z >> 8;
-        *(u8 *)(arg0 + 0x2D) = z & 0xFF;
+        *(s16 *)(effect + 0x24) = z >> 8;
+        *(u8 *)(effect + 0x2D) = z & 0xFF;
     }
-    if (*(s16 *)(arg0 + 0x38) < *(s16 *)((u8 *)temp_v0 + 0x1A)) {
-        *(s8 *)((u8 *)arg0 + 0x3F) = (s8) (*(s16 *)((u8 *)temp_v0 + 0x1C) * *(s16 *)(arg0 + 0x38));
+    if (*(s16 *)(effect + 0x38) < *(s16 *)((u8 *)ramp + 0x1A)) {
+        *(s8 *)((u8 *)effect + 0x3F) = (s8) (*(s16 *)((u8 *)ramp + 0x1C) * *(s16 *)(effect + 0x38));
     }
-    if (*(s16 *)(arg0 + 0x38) < *(s16 *)((u8 *)temp_v0 + 0x1E)) {
-        temp_lo_2 = *(s16 *)((u8 *)temp_v0 + 0x20) * *(s16 *)(arg0 + 0x38);
-        *(s16 *)((u8 *)arg0 + 0x36) = temp_lo_2;
-        *(s16 *)((u8 *)arg0 + 0x34) = temp_lo_2;
+    if (*(s16 *)(effect + 0x38) < *(s16 *)((u8 *)ramp + 0x1E)) {
+        growScale = *(s16 *)((u8 *)ramp + 0x20) * *(s16 *)(effect + 0x38);
+        *(s16 *)((u8 *)effect + 0x36) = growScale;
+        *(s16 *)((u8 *)effect + 0x34) = growScale;
     }
 }
 
-void func_151A18DC(void *arg0) {
+void func_151A18DC(void *effect) {
     typedef struct { s32 words[3]; } Copy3;
     u8 *result;
     struct {
@@ -279,17 +279,17 @@ void func_151A18DC(void *arg0) {
         s16 value52;
     } packet;
 
-    packet.header = *(Copy3 *)((u8 *)arg0 + 0x28);
-    packet.value40 = *(f32 *)((u8 *)arg0 + 0x34);
+    packet.header = *(Copy3 *)((u8 *)effect + 0x28);
+    packet.value40 = *(f32 *)((u8 *)effect + 0x34);
     packet.value44 = 0.0f;
-    packet.value48 = *(f32 *)((u8 *)arg0 + 0x38);
-    packet.value4C = *(s16 *)((u8 *)arg0 + 0x3E);
-    packet.value4E = *(s16 *)((u8 *)arg0 + 0x40);
-    packet.value50 = *(s16 *)((u8 *)arg0 + 0x42);
-    packet.value52 = *(s16 *)((u8 *)arg0 + 0x44);
-    result = effectTimedCreateNoDraw(*(s16 *)((u8 *)arg0 + 0x3C), -1, 3, 1, 0,
-                           0x20, *(u8 *)((u8 *)arg0 + 0xC),
-                           *(u8 *)((u8 *)arg0 + 1));
+    packet.value48 = *(f32 *)((u8 *)effect + 0x38);
+    packet.value4C = *(s16 *)((u8 *)effect + 0x3E);
+    packet.value4E = *(s16 *)((u8 *)effect + 0x40);
+    packet.value50 = *(s16 *)((u8 *)effect + 0x42);
+    packet.value52 = *(s16 *)((u8 *)effect + 0x44);
+    result = effectTimedCreateNoDraw(*(s16 *)((u8 *)effect + 0x3C), -1, 3, 1, 0,
+                           0x20, *(u8 *)((u8 *)effect + 0xC),
+                           *(u8 *)((u8 *)effect + 1));
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &packet, 0x20);
     }
@@ -298,7 +298,7 @@ typedef struct D3QTrailRamp {
     s16 fadeStep, life0, fadeEnd, spanStep, life1, half0, quarter, quarterStep, half2, halfStep;
 } D3QTrailRamp;
 
-void effectSpawnSphereBurstParticles(u8 *arg0) {
+void effectSpawnSphereBurstParticles(u8 *effect) {
     void *result;
     D3QParticle particle;
     D3QTrailRamp ramp;
@@ -310,9 +310,9 @@ void effectSpawnSphereBurstParticles(u8 *arg0) {
     f32 nx, ny, nz;
     f32 sinB, cosB;
 
-    *(f32 *)(arg0 + 0x38) += *(f32 *)(arg0 + 0x3C) * frameDelta;
-    burst = (D3QBurst *)(arg0 + 0x28);
-    if (*(f32 *)(arg0 + 0x38) > 1.0f) {
+    *(f32 *)(effect + 0x38) += *(f32 *)(effect + 0x3C) * frameDelta;
+    burst = (D3QBurst *)(effect + 0x28);
+    if (*(f32 *)(effect + 0x38) > 1.0f) {
         particle.red = 0xFF;
         particle.green = 0xFF;
         particle.blue = 0xFF;
@@ -366,7 +366,7 @@ void effectSpawnSphereBurstParticles(u8 *arg0) {
             particle.lowX = (s32)(nx * 256.0f) & 0xFF;
             particle.lowY = (s32)(ny * 256.0f) & 0xFF;
             particle.lowZ = (s32)(nz * 256.0f) & 0xFF;
-            result = func_15167D84(&particle, 0, 0x14, -1, arg0[0xC], arg0[1]);
+            result = func_15167D84(&particle, 0, 0x14, -1, effect[0xC], effect[1]);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x50, &ramp, 0x14);
             }
@@ -377,24 +377,24 @@ void effectSpawnSphereBurstParticles(u8 *arg0) {
 typedef struct { s16 mul; s16 base; s16 lim; } Game1CE2F0Ramp3;
 typedef struct { s16 lim; s16 mul; } Game1CE2F0Ramp2;
 typedef struct { Game1CE2F0Ramp3 a; Game1CE2F0Ramp3 b; Game1CE2F0Ramp2 c; Game1CE2F0Ramp2 d; } Game1CE2F0RampSet;
-void func_151A1E34(u8 *arg0) {
-    s16 t;
-    Game1CE2F0RampSet *p;
+void func_151A1E34(u8 *effect) {
+    s16 age;
+    Game1CE2F0RampSet *ramp;
 
-    p = (Game1CE2F0RampSet *)(arg0 + 0x50);
-    t = *(s16 *)(arg0 + 0x38);
+    ramp = (Game1CE2F0RampSet *)(effect + 0x50);
+    age = *(s16 *)(effect + 0x38);
 
-    if (p->a.lim < t) {
-        *(s8 *)(arg0 + 0x3F) = (p->a.base - t) * p->a.mul;
+    if (ramp->a.lim < age) {
+        *(s8 *)(effect + 0x3F) = (ramp->a.base - age) * ramp->a.mul;
     }
-    if (p->b.lim < t) {
-        *(s16 *)(arg0 + 0x34) = *(s16 *)(arg0 + 0x36) = (p->b.base - t) * p->b.mul;
+    if (ramp->b.lim < age) {
+        *(s16 *)(effect + 0x34) = *(s16 *)(effect + 0x36) = (ramp->b.base - age) * ramp->b.mul;
     }
-    if (t < p->c.lim) {
-        *(s8 *)(arg0 + 0x3F) = t * p->c.mul;
+    if (age < ramp->c.lim) {
+        *(s8 *)(effect + 0x3F) = age * ramp->c.mul;
     }
-    if (t < p->d.lim) {
-        *(s16 *)(arg0 + 0x34) = *(s16 *)(arg0 + 0x36) = t * p->d.mul;
+    if (age < ramp->d.lim) {
+        *(s16 *)(effect + 0x34) = *(s16 *)(effect + 0x36) = age * ramp->d.mul;
     }
 }
 typedef struct Game1CE2F0CopyHeader {
@@ -412,95 +412,95 @@ typedef union Game1CE2F0CopyParams {
     f64 align;
 } Game1CE2F0CopyParams;
 
-void func_151A1EE8(u8 *arg0) {
+void func_151A1EE8(u8 *effect) {
     Game1CE2F0CopyParams params;
     u8 *result;
 
-    params.fields.header = *(Game1CE2F0CopyHeader *)(arg0 + 0x28);
-    params.fields.valueC = *(f32 *)(arg0 + 0x34);
+    params.fields.header = *(Game1CE2F0CopyHeader *)(effect + 0x28);
+    params.fields.valueC = *(f32 *)(effect + 0x34);
     params.fields.value10 = 0.0f;
-    params.fields.value14 = *(f32 *)(arg0 + 0x38);
-    params.fields.values18[0] = *(s16 *)(arg0 + 0x3E);
-    params.fields.values18[1] = *(s16 *)(arg0 + 0x40);
-    params.fields.values18[2] = *(s16 *)(arg0 + 0x42);
-    params.fields.values18[3] = *(s16 *)(arg0 + 0x44);
-    params.fields.values18[4] = *(s16 *)(arg0 + 0x46);
-    params.fields.values18[5] = *(s16 *)(arg0 + 0x48);
-    result = effectTimedCreateNoDraw(*(s16 *)(arg0 + 0x3C), -1, 4, 1, 0, 0x24,
-                           *(u8 *)(arg0 + 0xC), *(u8 *)(arg0 + 1));
+    params.fields.value14 = *(f32 *)(effect + 0x38);
+    params.fields.values18[0] = *(s16 *)(effect + 0x3E);
+    params.fields.values18[1] = *(s16 *)(effect + 0x40);
+    params.fields.values18[2] = *(s16 *)(effect + 0x42);
+    params.fields.values18[3] = *(s16 *)(effect + 0x44);
+    params.fields.values18[4] = *(s16 *)(effect + 0x46);
+    params.fields.values18[5] = *(s16 *)(effect + 0x48);
+    result = effectTimedCreateNoDraw(*(s16 *)(effect + 0x3C), -1, 4, 1, 0, 0x24,
+                           *(u8 *)(effect + 0xC), *(u8 *)(effect + 1));
     if (result != 0) {
         func_10022EC0((void *)(result + 0x28), &params, 0x24);
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1CE2F0/func_151A1FB4.s")
 
-void func_151A24A8(u8 *arg0) {
-    s16 temp_lo;
-    u8 temp_lo_3;
-    u8 *temp_v0 = arg0 + 0x50;
+void func_151A24A8(u8 *effect) {
+    s16 shrinkScale;
+    u8 shade;
+    u8 *ramp = effect + 0x50;
 
-    if (*(s16 *)((u8 *)arg0 + 0x54) < *(s16 *)(arg0 + 0x38)) {
-        *(s8 *)((u8 *)arg0 + 0x3F) = (s8) (*(s16 *)temp_v0 * (*(s16 *)(temp_v0 + 2) - *(s16 *)(arg0 + 0x38)));
+    if (*(s16 *)((u8 *)effect + 0x54) < *(s16 *)(effect + 0x38)) {
+        *(s8 *)((u8 *)effect + 0x3F) = (s8) (*(s16 *)ramp * (*(s16 *)(ramp + 2) - *(s16 *)(effect + 0x38)));
     }
-    if (*(s16 *)((u8 *)temp_v0 + 0xA) < *(s16 *)(arg0 + 0x38)) {
-        temp_lo = *(s16 *)((u8 *)temp_v0 + 6) * (*(s16 *)((u8 *)temp_v0 + 8) - *(s16 *)(arg0 + 0x38));
-        *(s16 *)((u8 *)arg0 + 0x36) = temp_lo;
-        *(s16 *)((u8 *)arg0 + 0x34) = temp_lo;
+    if (*(s16 *)((u8 *)ramp + 0xA) < *(s16 *)(effect + 0x38)) {
+        shrinkScale = *(s16 *)((u8 *)ramp + 6) * (*(s16 *)((u8 *)ramp + 8) - *(s16 *)(effect + 0x38));
+        *(s16 *)((u8 *)effect + 0x36) = shrinkScale;
+        *(s16 *)((u8 *)effect + 0x34) = shrinkScale;
     }
-    if (*(s16 *)(arg0 + 0x38) < *(s16 *)((u8 *)temp_v0 + 0x10)) {
-        *(s8 *)((u8 *)arg0 + 0x3F) = (s8) (*(s16 *)((u8 *)temp_v0 + 0x12) * *(s16 *)(arg0 + 0x38));
+    if (*(s16 *)(effect + 0x38) < *(s16 *)((u8 *)ramp + 0x10)) {
+        *(s8 *)((u8 *)effect + 0x3F) = (s8) (*(s16 *)((u8 *)ramp + 0x12) * *(s16 *)(effect + 0x38));
     }
-    if (*(s16 *)(arg0 + 0x38) < *(s16 *)((u8 *)temp_v0 + 0x14)) {
-        s16 temp_lo_2 = *(s16 *)((u8 *)temp_v0 + 0x16) * frameTicks;
+    if (*(s16 *)(effect + 0x38) < *(s16 *)((u8 *)ramp + 0x14)) {
+        s16 scaleStep = *(s16 *)((u8 *)ramp + 0x16) * frameTicks;
 
-        *(s16 *)((u8 *)arg0 + 0x34) = (s16) (*(s16 *)((u8 *)arg0 + 0x34) + temp_lo_2);
-        *(s16 *)((u8 *)arg0 + 0x36) = (s16) (*(s16 *)((u8 *)arg0 + 0x36) + temp_lo_2);
+        *(s16 *)((u8 *)effect + 0x34) = (s16) (*(s16 *)((u8 *)effect + 0x34) + scaleStep);
+        *(s16 *)((u8 *)effect + 0x36) = (s16) (*(s16 *)((u8 *)effect + 0x36) + scaleStep);
     }
-    if (*(s16 *)(arg0 + 0x38) < *(s16 *)((u8 *)temp_v0 + 0xC)) {
-        *(s8 *)((u8 *)arg0 + 0x2F) = 0x13;
-        *(u16 *)((u8 *)arg0 + 0x44) = (u16) (*(u16 *)((u8 *)arg0 + 0x44) | 0x101);
-        temp_lo_3 = *(s16 *)((u8 *)temp_v0 + 0xE) * *(s16 *)(arg0 + 0x38);
-        *(s32 *)((u8 *)arg0 + 0x14) = 0x520003;
-        *(s8 *)((u8 *)arg0 + 0x42) = temp_lo_3;
-        *(s8 *)((u8 *)arg0 + 0x41) = temp_lo_3;
-        *(s8 *)((u8 *)arg0 + 0x40) = temp_lo_3;
+    if (*(s16 *)(effect + 0x38) < *(s16 *)((u8 *)ramp + 0xC)) {
+        *(s8 *)((u8 *)effect + 0x2F) = 0x13;
+        *(u16 *)((u8 *)effect + 0x44) = (u16) (*(u16 *)((u8 *)effect + 0x44) | 0x101);
+        shade = *(s16 *)((u8 *)ramp + 0xE) * *(s16 *)(effect + 0x38);
+        *(s32 *)((u8 *)effect + 0x14) = 0x520003;
+        *(s8 *)((u8 *)effect + 0x42) = shade;
+        *(s8 *)((u8 *)effect + 0x41) = shade;
+        *(s8 *)((u8 *)effect + 0x40) = shade;
     }
-    if (*(s16 *)(arg0 + 0x38) < *(s16 *)((u8 *)temp_v0 + 0x18)) {
-        *(s16 *)((u8 *)arg0 + 0x32) = (s16) *(s16 *)((u8 *)temp_v0 + 0x1A);
-        *(s16 *)((u8 *)temp_v0 + 0x18) = -0x270F;
+    if (*(s16 *)(effect + 0x38) < *(s16 *)((u8 *)ramp + 0x18)) {
+        *(s16 *)((u8 *)effect + 0x32) = (s16) *(s16 *)((u8 *)ramp + 0x1A);
+        *(s16 *)((u8 *)ramp + 0x18) = -0x270F;
     }
 }
 
-void func_151A25E0(u8 *arg0) {
-    s16 temp_lo;
-    u8 temp_lo_3;
-    u8 *temp_v0 = arg0 + 0x50;
+void func_151A25E0(u8 *effect) {
+    s16 shrinkScale;
+    u8 shade;
+    u8 *ramp = effect + 0x50;
 
-    if (*(s16 *)((u8 *)arg0 + 0x54) < *(s16 *)(arg0 + 0x38)) {
-        *(s8 *)((u8 *)arg0 + 0x3F) = (s8) (*(s16 *)temp_v0 * (*(s16 *)(temp_v0 + 2) - *(s16 *)(arg0 + 0x38)));
+    if (*(s16 *)((u8 *)effect + 0x54) < *(s16 *)(effect + 0x38)) {
+        *(s8 *)((u8 *)effect + 0x3F) = (s8) (*(s16 *)ramp * (*(s16 *)(ramp + 2) - *(s16 *)(effect + 0x38)));
     }
-    if (*(s16 *)((u8 *)temp_v0 + 0xA) < *(s16 *)(arg0 + 0x38)) {
-        temp_lo = *(s16 *)((u8 *)temp_v0 + 6) * (*(s16 *)((u8 *)temp_v0 + 8) - *(s16 *)(arg0 + 0x38));
-        *(s16 *)((u8 *)arg0 + 0x36) = temp_lo;
-        *(s16 *)((u8 *)arg0 + 0x34) = temp_lo;
+    if (*(s16 *)((u8 *)ramp + 0xA) < *(s16 *)(effect + 0x38)) {
+        shrinkScale = *(s16 *)((u8 *)ramp + 6) * (*(s16 *)((u8 *)ramp + 8) - *(s16 *)(effect + 0x38));
+        *(s16 *)((u8 *)effect + 0x36) = shrinkScale;
+        *(s16 *)((u8 *)effect + 0x34) = shrinkScale;
     }
-    if (*(s16 *)(arg0 + 0x38) < *(s16 *)((u8 *)temp_v0 + 0x10)) {
-        *(s8 *)((u8 *)arg0 + 0x3F) = (s8) (*(s16 *)((u8 *)temp_v0 + 0x12) * *(s16 *)(arg0 + 0x38));
+    if (*(s16 *)(effect + 0x38) < *(s16 *)((u8 *)ramp + 0x10)) {
+        *(s8 *)((u8 *)effect + 0x3F) = (s8) (*(s16 *)((u8 *)ramp + 0x12) * *(s16 *)(effect + 0x38));
     }
-    if (*(s16 *)(arg0 + 0x38) < *(s16 *)((u8 *)temp_v0 + 0x14)) {
-        s16 temp_lo_2 = *(s16 *)((u8 *)temp_v0 + 0x16) * frameTicks;
+    if (*(s16 *)(effect + 0x38) < *(s16 *)((u8 *)ramp + 0x14)) {
+        s16 scaleStep = *(s16 *)((u8 *)ramp + 0x16) * frameTicks;
 
-        *(s16 *)((u8 *)arg0 + 0x34) = (s16) (*(s16 *)((u8 *)arg0 + 0x34) + temp_lo_2);
-        *(s16 *)((u8 *)arg0 + 0x36) = (s16) (*(s16 *)((u8 *)arg0 + 0x36) + temp_lo_2);
+        *(s16 *)((u8 *)effect + 0x34) = (s16) (*(s16 *)((u8 *)effect + 0x34) + scaleStep);
+        *(s16 *)((u8 *)effect + 0x36) = (s16) (*(s16 *)((u8 *)effect + 0x36) + scaleStep);
     }
-    if (*(s16 *)(arg0 + 0x38) < *(s16 *)((u8 *)temp_v0 + 0x18)) {
-        *(s16 *)((u8 *)arg0 + 0x32) = (s16) *(s16 *)((u8 *)temp_v0 + 0x1A);
-        *(s16 *)((u8 *)temp_v0 + 0x18) = -0x270F;
+    if (*(s16 *)(effect + 0x38) < *(s16 *)((u8 *)ramp + 0x18)) {
+        *(s16 *)((u8 *)effect + 0x32) = (s16) *(s16 *)((u8 *)ramp + 0x1A);
+        *(s16 *)((u8 *)ramp + 0x18) = -0x270F;
     }
-    temp_lo_3 = *(s16 *)((u8 *)temp_v0 + 0xE) * *(s16 *)(arg0 + 0x38);
-    *(s8 *)((u8 *)arg0 + 0x42) = temp_lo_3;
-    *(s8 *)((u8 *)arg0 + 0x41) = temp_lo_3;
-    *(s8 *)((u8 *)arg0 + 0x40) = temp_lo_3;
+    shade = *(s16 *)((u8 *)ramp + 0xE) * *(s16 *)(effect + 0x38);
+    *(s8 *)((u8 *)effect + 0x42) = shade;
+    *(s8 *)((u8 *)effect + 0x41) = shade;
+    *(s8 *)((u8 *)effect + 0x40) = shade;
 }
 typedef struct D3L26ECDescriptor {
     s32 flags;
@@ -544,26 +544,26 @@ typedef struct D3L26ECFade {
 
 void *func_15130374(void *, u8, s32, u8, s32);
 
-s32 func_151A26EC(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2, f32 arg3, f32 arg4, f32 arg5,
-                  s16 arg6, u8 arg7, s16 arg8, s16 arg9, s16 arg10, s8 arg11, u8 arg12,
-                  u8 arg13, u8 arg14, u8 arg15, s32 arg16) {
+s32 func_151A26EC(Vec3f *position, Vec3f *velocity, Vec3f *acceleration, f32 arg3, f32 arg4, f32 arg5,
+                  s16 lifetime, u8 alpha, s16 fadeInFrames, s16 fadeOutFrames, s16 arg10, s8 arg11, u8 red,
+                  u8 green, u8 blue, u8 arg15, s32 arg16) {
     D3L26ECFade fade;
     u8 *result;
     D3L26ECDescriptor descriptor;
     s32 second;
     s32 first;
 
-    if (arg8 <= 0) {
-        arg8 = 1;
+    if (fadeInFrames <= 0) {
+        fadeInFrames = 1;
     }
-    if (arg9 <= 0) {
-        arg9 = 1;
+    if (fadeOutFrames <= 0) {
+        fadeOutFrames = 1;
     }
     fade.value0 = arg3;
-    fade.period = arg9;
-    fade.step = 0xFF / arg9;
-    descriptor.field1E = arg8;
-    descriptor.field20 = 0xFF / arg8;
+    fade.period = fadeOutFrames;
+    fade.step = 0xFF / fadeOutFrames;
+    descriptor.field1E = fadeInFrames;
+    descriptor.field20 = 0xFF / fadeInFrames;
     fade.field8 = arg10;
     fade.fieldA = arg11;
     descriptor.kind = 0x27;
@@ -572,21 +572,21 @@ s32 func_151A26EC(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2, f32 arg3, f32 arg4, f32
     descriptor.field4 = 0;
     descriptor.fieldC = 0;
     descriptor.field10 = 0;
-    descriptor.lifetime = arg6;
-    descriptor.color14[0] = arg12;
-    descriptor.color14[1] = arg13;
-    descriptor.color14[2] = arg14;
+    descriptor.lifetime = lifetime;
+    descriptor.color14[0] = red;
+    descriptor.color14[1] = green;
+    descriptor.color14[2] = blue;
     descriptor.color14[3] = 0xFF;
     descriptor.color18[0] = 0xFF;
     descriptor.color18[1] = 0xFF;
     descriptor.color18[2] = 0xFF;
-    descriptor.color18[3] = arg7;
+    descriptor.color18[3] = alpha;
     descriptor.alpha = 0xFF;
     descriptor.field2C = arg5;
     descriptor.field28 = arg5;
-    descriptor.position = *arg0;
-    descriptor.velocity = *arg1;
-    descriptor.acceleration = *arg2;
+    descriptor.position = *position;
+    descriptor.velocity = *velocity;
+    descriptor.acceleration = *acceleration;
     descriptor.field22 = 1;
     descriptor.field54 = arg4;
     descriptor.field24 = 1.0f;
