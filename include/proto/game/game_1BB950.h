@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_1BB950_H
 #define PROTO_GAME_GAME_1BB950_H
 #include "types.h"
+struct D8RGame1BB950Ribbon;
 struct Game1BB950State;
 #ifndef PROTO_SKIP_func_1518E4A0
 void func_1518E4A0(void *);
@@ -23,5 +24,8 @@ s32 func_1518E66C(struct Game1BB950State *);
 #endif
 #ifndef PROTO_SKIP_func_1518E6D4
 s32 func_1518E6D4(struct Game1BB950State *);
+#endif
+#ifndef PROTO_SKIP_func_1518E73C
+void *func_1518E73C(struct D8RGame1BB950Ribbon *, s16);
 #endif
 #endif

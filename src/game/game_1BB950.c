@@ -102,94 +102,94 @@ f32 sqrtf(f32);
 void *func_10022EC0(void *, const void *, u32);
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 
-extern f32 D_800A7B60;
-extern f32 D_800A7B64;
 extern f32 frameDeltaInverse;
 extern f32 cameraAngleSine[];
 extern f32 cameraAngleCosine[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1518E73C CURRENT (5356) */
-void *func_1518E73C(void *arg0, s16 arg1) {
-    void *sp74;
-    void *sp70;
-    f32 sp68;
-    f32 sp60;
-    f32 sp50;
-    f32 sp4C;
-    u8 sp3F;
-    volatile f32 negative;
-    f32 temp_fa0;
-    f32 temp_fa1;
-    register f32 temp_fs0;
-    f32 temp_ft2;
-    f32 temp_ft4;
-    f32 temp_ft5;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv1;
-    f32 var_fa0;
-    f32 var_fv1;
-    s32 temp_t0;
-    s32 temp_t2;
-    s32 var_v1;
-    void *temp_a1;
-    void *temp_v0;
+typedef struct D8RGame1BB950Vertex {
+    s16 x, y, z, flag;
+    u8 other[8];
+} D8RGame1BB950Vertex;
 
-    doubleBufferAcquire((u8 *)arg0 + 0x100, arg1, 0x40, &sp74, &sp3F);
-    sp70 = sp74;
-    if (sp74 != 0) {
-        if (sp3F != 0) {
-            temp_v0 = (u8 *)arg0 + (arg1 * 4);
-            temp_a1 = (u8 *)arg0 + 0xC0;
-            func_10022EC0((*(void **)((u8 *)temp_v0 + 0x100)), temp_a1, 0x40U);
-            func_10022EC0((*(u8 **)((u8 *)temp_v0 + 0x100)) + 0x40, temp_a1, 0x40U);
+typedef struct D8RGame1BB950Ribbon {
+    u8 unknown0[0x2C];
+    f32 width;
+    f32 progress;
+    Vec3f start;
+    Vec3f end;
+    u8 unknown4C[0x74];
+    u8 vertexTemplate[0x40];
+    u8 *buffers[1];
+    u8 unknown104[0x5C];
+    f32 swayScale;
+} D8RGame1BB950Ribbon;
+
+void *func_1518E73C(D8RGame1BB950Ribbon *arg0, s16 arg1) {
+    D8RGame1BB950Vertex *vertices;
+    void *result;
+    f32 cosine;
+    f32 sine;
+    f32 speed;
+    f32 swaySine;
+    f32 swayCosine;
+    f32 acrossX;
+    f32 acrossY;
+    f32 alongX;
+    f32 alongY;
+    f32 offset;
+    s32 flip;
+    f32 sway;
+    u8 fresh;
+
+    doubleBufferAcquire(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
+    result = vertices;
+    if (vertices != NULL) {
+        if (fresh != 0) {
+            func_10022EC0(arg0->buffers[arg1], arg0->vertexTemplate, 0x40);
+            func_10022EC0(arg0->buffers[arg1] + 0x40, arg0->vertexTemplate, 0x40);
         }
-        temp_t0 = arg1 * 4;
-        temp_ft5 = *(f32 *)((u8 *)cameraAngleSine + temp_t0);
-        temp_fs0 = *(f32 *)((u8 *)cameraAngleCosine + temp_t0);
-        var_v1 = -1;
-        var_fa0 = ((((*(f32 *)((u8 *)arg0 + 0x40)) - (*(f32 *)((u8 *)arg0 + 0x34))) * temp_fs0) - (temp_ft5 * ((*(f32 *)((u8 *)arg0 + 0x48)) - (*(f32 *)((u8 *)arg0 + 0x3C))))) * frameDeltaInverse;
-        if (var_fa0 < 0.0f) {
-            var_fa0 = -var_fa0;
-            var_v1 = 0;
-        }
-        var_fv1 = sqrtf(var_fa0) * (*(f32 *)((u8 *)arg0 + 0x160));
-        if (D_800A7B60 < var_fv1) {
-            var_fv1 = D_800A7B60;
-        }
-        if (var_v1 != 0) {
-            var_fv1 = -var_fv1;
-        }
-        temp_t2 = (u32) (var_fv1 * D_800A7B64) & 0xFF;
-        sp68 = temp_ft5;
-        sp60 = func_15048A40(temp_t2);
-        temp_fv0 = func_150489B0(temp_t2);
-        temp_fa0 = (*(f32 *)((u8 *)arg0 + 0x2C));
-        temp_fa1 = (*(f32 *)((u8 *)arg0 + 0x30));
-        temp_fv1 = temp_fa0 * temp_fv0;
-        temp_ft4 = temp_fa0 * sp60;
-        temp_ft2 = temp_fa1 * temp_fv0;
-        sp50 = temp_fa1 * sp60;
-        sp4C = temp_ft2;
-        (*(s16 *)((u8 *)sp74 + 0)) = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x34)) + (temp_fv1 * temp_fs0));
-        (*(s16 *)((u8 *)sp74 + 2)) = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x38)) + temp_ft4);
-        (*(s16 *)((u8 *)sp74 + 4)) = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x3C)) - (temp_fv1 * temp_ft5));
-        negative = -temp_fv1;
-        (*(s16 *)((u8 *)sp74 + 0x10)) = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x34)) + (negative * temp_fs0));
-        (*(s16 *)((u8 *)sp74 + 0x12)) = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x38)) - temp_ft4);
-        (*(s16 *)((u8 *)sp74 + 0x14)) = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x3C)) - (negative * temp_ft5));
-        temp_fv0_2 = -(temp_fv1 + sp50);
-        (*(s16 *)((u8 *)sp74 + 0x20)) = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x34)) + (temp_fv0_2 * temp_fs0));
-        (*(s16 *)((u8 *)sp74 + 0x22)) = (s16) (s32) (((*(f32 *)((u8 *)arg0 + 0x38)) + temp_ft2) - temp_ft4);
-        (*(s16 *)((u8 *)sp74 + 0x24)) = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x3C)) - (temp_fv0_2 * temp_ft5));
-        temp_fv0_3 = temp_fv1 - sp50;
-        (*(s16 *)((u8 *)sp74 + 0x30)) = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x34)) + (temp_fv0_3 * temp_fs0));
-        (*(s16 *)((u8 *)sp74 + 0x32)) = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x38)) + sp4C + temp_ft4);
-        (*(s16 *)((u8 *)sp74 + 0x34)) = (s16) (s32) ((*(f32 *)((u8 *)arg0 + 0x3C)) - (temp_fv0_3 * temp_ft5));
-        return sp70;
+    } else {
+        return NULL;
     }
-    return 0;
+    sine = cameraAngleSine[arg1];
+    cosine = cameraAngleCosine[arg1];
+    flip = -1;
+    speed = ((arg0->end.x - arg0->start.x) * cosine - sine * (arg0->end.z - arg0->start.z)) * frameDeltaInverse;
+    if (speed < 0.0f) {
+        speed = -speed;
+        flip = 0;
+    }
+    sway = sqrtf(speed) * arg0->swayScale;
+    if (1.5707964f < sway) {
+        sway = 1.5707964f;
+    }
+    if (flip != 0) {
+        sway = -sway;
+    }
+    { // FAKE: storage-less block closing on the calls keeps the sine reload first after the jal (Q2081)
+        f32 func_15048A40(u8);
+        f32 func_150489B0(u8);
+
+        swaySine = func_15048A40(sway * 40.743664f);
+        swayCosine = func_150489B0(sway * 40.743664f);
+    }
+    acrossX = arg0->width * swayCosine;
+    acrossY = arg0->width * swaySine;
+    alongX = arg0->progress * swaySine;
+    alongY = arg0->progress * swayCosine;
+    vertices[0].x = arg0->start.x + acrossX * cosine;
+    vertices[0].y = arg0->start.y + acrossY;
+    vertices[0].z = arg0->start.z - acrossX * sine;
+    vertices[1].x = arg0->start.x + -acrossX * cosine;
+    vertices[1].y = arg0->start.y - acrossY;
+    vertices[1].z = arg0->start.z - -acrossX * sine;
+    offset = -(acrossX + alongX);
+    vertices[2].x = arg0->start.x + offset * cosine;
+    vertices[2].y = arg0->start.y + alongY - acrossY;
+    vertices[2].z = arg0->start.z - offset * sine;
+    offset = acrossX - alongX;
+    vertices[3].x = arg0->start.x + offset * cosine;
+    vertices[3].y = arg0->start.y + alongY + acrossY;
+    vertices[3].z = arg0->start.z - offset * sine;
+    return result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1518E73C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1BB950/func_1518E73C.s")

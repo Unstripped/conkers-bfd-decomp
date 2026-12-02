@@ -184,6 +184,7 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_1E37D0 | 0x4 | 0x4 | 0x800AA484 | pool (func_151B7998) | `4495C000` (1198.0; round-29) |
 | game_1AC2F0 | 0x0 | 0xC | 0x800A7280 | pool (func_1517F814) | `461C4000 C61C4000 C61C4000` (10000.0, -10000.0, -10000.0; [record](game_1ac2f0_float_constants.md)) |
 | game_1AC2F0 | 0xC | 0x18 | 0x800A7294 | pool (func_151814FC) | `3F666666 3C23D70A 3C1374BC 3B83126F 3D4CCCCD BC1374BC` (0.9, 0.01, 0.009, 0.004, 0.05, -0.009) |
+| game_1BB950 | 0x0 | 0x8 | 0x800A7B60 | pool (func_1518E73C) | `3FC90FDB 4222F983` (1.5707964, 40.743664; [record](game_1bb950_float_constants.md); continue unit 2026-12-02) |
 | game_58F80 | 0x0 | 0x100 | 0x80096DF8 | table, sites 0x2068 / 0x2070 | unchanged (func_1502DB20) |
 | game_58F80 | 0x100 | 0x18 | 0x80096F04 | table, sites 0x3040 / 0x3048 | `1502EB24 1502EB24 1502EB8C 1502EB5C 1502EBB0 1502EBFC` (func_1502EAFC) |
 | game_58F80 | 0x118 | 0x1C | 0x80096F1C | table, sites 0x3180 / 0x3188 | `1502EC64 1502ED04 1502ED04 1502ED3C 1502ED3C 1502EE24 1502EE24` (func_1502EC34; round-29) |
