@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_157840_H
 #define PROTO_GAME_GAME_157840_H
 #include "types.h"
+struct GameC20CActor;
 #ifndef PROTO_SKIP_func_1512ABF8
 void func_1512ABF8(void);
 #endif
@@ -31,6 +32,9 @@ void func_1512C150(void *);
 #endif
 #ifndef PROTO_SKIP_func_1512C200
 void func_1512C200(s32);
+#endif
+#ifndef PROTO_SKIP_func_1512C20C
+void func_1512C20C(struct GameC20CActor *);
 #endif
 #ifndef PROTO_SKIP_func_1512C47C
 s32 func_1512C47C(s32);

@@ -202,101 +202,96 @@ extern f32 D_800AA848;
 extern f32 D_800AA84C;
 extern f32 frameDelta;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151BC794 CURRENT (2670) */
-s32 func_151BC794(u8 *arg0) {
-    u8 *sp9C;
-    s32 sp98;
-    typedef struct { f32 x, y, z; } Point;
-    Point delta;
-    Point position;
-    volatile f32 sp4C;
-    f32 stepX;
-    f32 stepY;
-    f32 stepZ;
-    f32 stepAngle;
-    f32 temp_fs0;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 var_fa1;
-    f32 var_ft4;
-    s8 temp_v1;
-    u8 *temp_a2;
-    u8 *temp_t3;
-    u8 *temp_v0;
-    u8 *temp_v0_2;
+/* The trail's owner link (node->owner) also carries the emitter state func_151BC794 advances. */
+typedef struct D8KTrailOwner {
+    Game1E9A30Link link;
+    Vec3f last;
+    f32 distance;
+    f32 fade;
+    f32 targetTexture;
+    f32 texture;
+} D8KTrailOwner;
 
-    temp_a2 = (void *)(*(void **)((u8 *)arg0 + 0x98));
-    sp98 = *(s32 *)((u8 *)arg0 + 0x94);
-    temp_v0 = (void *)(*(void **)((u8 *)temp_a2 + 0));
-    if ((*(s32 *)((u8 *)temp_v0 + 0) == 0) || (*(u8 *)((u8 *)temp_a2 + 4) != *(u8 *)((u8 *)temp_v0 + 0x3B))) {
-        *(u16 *)((u8 *)arg0 + 0x1E) = (u16) (*(u16 *)((u8 *)arg0 + 0x1E) | 8);
+s32 func_151BC794(Game1E9A30TrailNode *node) {
+    D8KTrailOwner *owner;
+    Game1E9A30Trail *records;
+    f32 length;
+    Vec3f delta;
+    Game1E9A30Actor *actor;
+
+    owner = (D8KTrailOwner *)node->owner;
+    records = node->records;
+    actor = owner->link.actor;
+    if ((actor->alive == 0) || (actor->id != owner->link.id)) {
+        node->flags |= 8;
         return 1;
     }
-    *(f32 *)((u8 *)arg0 + 0x10) = (f32) *(f32 *)((u8 *)temp_v0 + 0x14);
-    *(f32 *)((u8 *)arg0 + 0x14) = (f32) *(f32 *)((u8 *)temp_v0 + 0x18);
-    *(f32 *)((u8 *)arg0 + 0x18) = (f32) *(f32 *)((u8 *)temp_v0 + 0x1C);
-    delta.x = *(f32 *)((u8 *)arg0 + 0x10) - *(f32 *)((u8 *)temp_a2 + 8);
-    delta.y = *(f32 *)((u8 *)arg0 + 0x14) - *(f32 *)((u8 *)temp_a2 + 0xC);
-    sp9C = temp_a2;
-    delta.z = *(f32 *)((u8 *)arg0 + 0x18) - *(f32 *)((u8 *)temp_a2 + 0x10);
-    temp_fv0 = vec3Length(&delta);
-    *(f32 *)((u8 *)sp9C + 0x14) = (f32) (*(f32 *)((u8 *)sp9C + 0x14) + (temp_fv0 * D_800AA848 * frameDelta));
-    temp_fv1 = *(f32 *)((u8 *)sp9C + 0x14);
-    *(f32 *)((u8 *)sp9C + 0x1C) = (f32) (*(f32 *)((u8 *)sp9C + 0x1C) + (temp_fv0 * D_800AA84C));
-    sp4C = temp_fv1;
-    if (temp_fv1 > 1.0f) {
-        temp_t3 = (void *)(sp9C + 8);
-        temp_fv0_2 = 1.0f / sp4C;
-        position = *(Point *)temp_t3;
-        var_ft4 = *(f32 *)((u8 *)sp9C + 0x18) + frameDelta;
-        temp_fv1_2 = *(f32 *)((u8 *)sp9C + 0x20);
-        var_fa1 = temp_fv1_2;
-        temp_fs0 = -(var_ft4 * temp_fv0_2);
-        stepX = delta.x * temp_fv0_2;
-        stepY = delta.y * temp_fv0_2;
-        stepZ = delta.z * temp_fv0_2;
-        stepAngle = (*(f32 *)((u8 *)sp9C + 0x1C) - temp_fv1_2) * temp_fv0_2;
+    node->position.x = actor->position.x;
+    node->position.y = actor->position.y;
+    node->position.z = actor->position.z;
+    delta.x = node->position.x - owner->last.x;
+    delta.y = node->position.y - owner->last.y;
+    delta.z = node->position.z - owner->last.z;
+    length = vec3Length(&delta);
+    owner->distance += length * D_800AA848 * frameDelta;
+    owner->targetTexture += length * D_800AA84C;
+    if (owner->distance > 1.0f) {
+        f32 inv;
+        f32 fade;
+        f32 texture;
+        f32 pos[3];
+        f32 fadeStep;
+        f32 stepX;
+        f32 stepY;
+        f32 stepZ;
+        f32 textureStep;
+        Game1E9A30Trail *rec;
+        f32 range;
+
+        inv = 1.0f / owner->distance;
+        fade = owner->fade + frameDelta;
+        *(Vec3f *)pos = owner->last;
+        texture = owner->texture;
+        fadeStep = -(fade * inv);
+        stepX = delta.x * inv;
+        stepY = delta.y * inv;
+        stepZ = delta.z * inv;
+        range = owner->targetTexture - owner->texture;
+        textureStep = range * inv;
         do {
-            temp_v0_2 = (void *)((*(s8 *)((u8 *)arg0 + 0x2E) * 0x14) + sp98);
-            *(Point *)temp_v0_2 = position;
-            *(s16 *)((u8 *)temp_v0_2 + 0xC) = 0xC;
-            *(s8 *)((u8 *)temp_v0_2 + 0xE) = 0x64;
-            *(f32 *)((u8 *)temp_v0_2 + 0x10) = var_fa1;
-            if (var_fa1 > 16384.0f) {
-                do {
-                    *(f32 *)((u8 *)temp_v0_2 + 0x10) = (f32) (*(f32 *)((u8 *)temp_v0_2 + 0x10) - 32768.0f);
-                } while (*(f32 *)((u8 *)temp_v0_2 + 0x10) > 16384.0f);
+            rec = &records[node->head];
+            rec->position = *(Vec3f *)pos;
+            rec->lifetime = 12;
+            rec->alpha = 100;
+            rec->texture = texture;
+            while (rec->texture > 16384.0f) {
+                rec->texture -= 32768.0f;
             }
-            *(s8 *)((u8 *)arg0 + 0x2E) = (s8) (*(s8 *)((u8 *)arg0 + 0x2E) + 1);
-            if (*(u8 *)((u8 *)arg0 + 0x25) == *(s8 *)((u8 *)arg0 + 0x2E)) {
-                *(s8 *)((u8 *)arg0 + 0x2E) = 0;
+            node->head++;
+            if (node->head == node->capacity) {
+                node->head = 0;
             }
-            temp_v1 = *(s8 *)((u8 *)arg0 + 0x2D);
-            *(s8 *)((u8 *)arg0 + 0x2C) = (s8) (*(s8 *)((u8 *)arg0 + 0x2C) + 1);
-            if (temp_v1 == *(s8 *)((u8 *)arg0 + 0x2E)) {
-                *(s8 *)((u8 *)arg0 + 0x2D) = (s8) (temp_v1 + 1);
-                if (*(u8 *)((u8 *)arg0 + 0x25) == *(s8 *)((u8 *)arg0 + 0x2D)) {
-                    *(s8 *)((u8 *)arg0 + 0x2D) = 0;
+            node->count++;
+            if (node->head == node->tail) {
+                node->tail++;
+                if (node->tail == node->capacity) {
+                    node->tail = 0;
                 }
-                *(s8 *)((u8 *)arg0 + 0x2C) = (s8) (*(s8 *)((u8 *)arg0 + 0x2C) - 1);
+                node->count--;
             }
-            var_fa1 += stepAngle;
-            position.x += stepX;
-            position.y += stepY;
-            var_ft4 += temp_fs0;
-            position.z += stepZ;
-            *(f32 *)((u8 *)sp9C + 0x14) = (f32) (*(f32 *)((u8 *)sp9C + 0x14) - 1.0f);
-        } while (*(f32 *)((u8 *)sp9C + 0x14) > 1.0f);
-        *(Point *)temp_t3 = position;
-        *(f32 *)((u8 *)sp9C + 0x20) = var_fa1;
-        *(f32 *)((u8 *)sp9C + 0x18) = var_ft4;
+            texture += textureStep;
+            pos[0] += stepX;
+            pos[1] += stepY;
+            fade += fadeStep;
+            pos[2] += stepZ;
+            owner->distance -= 1.0f;
+        } while (owner->distance > 1.0f);
+        owner->last = *(Vec3f *)pos;
+        owner->texture = texture;
+        owner->fade = fade;
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151BC794 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1E9A30/func_151BC794.s")
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
@@ -969,105 +964,6 @@ extern u8 actors[];
 typedef struct { u8 pad0[0x48]; f32 width, height; u8 pad50[8]; u8 flags; } Game1E9A30TrailEffect;
 typedef struct { u8 pad0[4]; f32 scale; } Game1E9A30SparkEffect;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151BDD8C CURRENT (1840) */
-void func_151BDD8C(void *arg0) {
-    s32 i;
-    u8 *owner;
-    Vec3i starts[2];
-    Vec3i ends[2];
-    s32 player;
-    Vec3i *inputs[4];
-    Vec3i *outputs[4];
-    u8 *payload;
-    u8 *entry;
-    u8 *hiddenEntry;
-    u8 *scaleEntry;
-    u8 *object;
-    u8 *secondObject;
-    Game1E9A30TrailEffect *hiddenEffect;
-    Game1E9A30TrailEffect *trailEffect;
-    Game1E9A30SparkEffect *sparkEffect;
-
-    owner = *(u8 **)((u8 *)arg0 + 0x28);
-    payload = (u8 *)arg0 + 0x28;
-    if ((*(s32 *)owner == 0) || (payload[4] != owner[0x3B])) {
-        *(s16 *)((u8 *)arg0 + 0xE) = -1;
-        return;
-    }
-    if ((*(s32 *)(owner + 0x1D4) != 0) && ((owner[0x74] & 0xF) != 0xF)) {
-        inputs[0] = &D_800AA778;
-        inputs[1] = &D_800AA784;
-        inputs[2] = &D_800AA790;
-        inputs[3] = &D_800AA79C;
-        outputs[0] = &starts[0];
-        outputs[1] = &starts[1];
-        outputs[2] = &ends[0];
-        outputs[3] = &ends[1];
-        matrixTransformOffsets((s32 *)inputs, (s32 *)outputs, *(s32 *)(owner + 0x1D4) + 0x40, 4);
-        i = 0;
-        do {
-            entry = payload + i * 4;
-            object = *(u8 **)(entry + 8);
-            if (object != NULL) {
-                object[0x168] |= 1;
-                *(Vec3i *)(object + 0x34) = starts[i];
-                *(Vec3i *)(object + 0x40) = ends[i];
-            }
-            object = *(u8 **)(entry + 0x10);
-            if (object != NULL) {
-                *(s32 *)(object + 0x58) |= 2;
-                *(s32 *)(object + 0x58) &= ~4;
-                *(Vec3i *)(object + 0x34) = starts[i];
-                *(Vec3i *)(object + 0x40) = ends[i];
-            }
-            i = (i + 1) & 0xFF;
-        } while (i < 2);
-    } else {
-        i = 0;
-        do {
-            hiddenEntry = payload + i * 4;
-            object = *(u8 **)(hiddenEntry + 8);
-            if (object != NULL) {
-                hiddenEffect = (Game1E9A30TrailEffect *)(object + 0x110);
-                hiddenEffect->flags &= ~1;
-            }
-            object = *(u8 **)(hiddenEntry + 0x10);
-            if (object != NULL) {
-                *(s32 *)(object + 0x58) &= ~2;
-            }
-            i = (i + 1) & 0xFF;
-        } while (i < 2);
-    }
-    player = (s32)(owner - actors) / 812;
-    if (player < 4) {
-        i = 0;
-        do {
-            scaleEntry = payload + i * 4;
-            object = *(u8 **)(scaleEntry + 8);
-            if (object != NULL) {
-                trailEffect = (Game1E9A30TrailEffect *)(object + 0x110);
-                if (*playerPadTable[(u8)player] & 0x8000) {
-                    trailEffect->width = 6.0f;
-                    trailEffect->height = 21.0f;
-                } else {
-                    trailEffect->width = 3.0f;
-                    trailEffect->height = 8.0f;
-                }
-            }
-            secondObject = *(u8 **)(scaleEntry + 0x10);
-            if (secondObject != NULL) {
-                sparkEffect = (Game1E9A30SparkEffect *)(secondObject + 0x170);
-                if (*playerPadTable[(u8)player] & 0x8000) {
-                    sparkEffect->scale = 1.5f;
-                } else {
-                    sparkEffect->scale = 1.0f;
-                }
-            }
-            i = (i + 1) & 0xFF;
-        } while (i < 2);
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_151BDD8C */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1E9A30/func_151BDD8C.s")
 void effectOwnerLinkMessage(void *, u8, s32 *, u8 *, u8 *);
 

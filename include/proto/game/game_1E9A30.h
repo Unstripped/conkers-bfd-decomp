@@ -21,6 +21,9 @@ void func_151BC5A4(struct Game1E9A30LinkedNode *, void *, u8);
 #ifndef PROTO_SKIP_func_151BC64C
 s32 func_151BC64C(struct Game1E9A30TrailNode *);
 #endif
+#ifndef PROTO_SKIP_func_151BC794
+s32 func_151BC794(struct Game1E9A30TrailNode *);
+#endif
 #ifndef PROTO_SKIP_func_151BCA90
 Gfx *func_151BCA90(struct Game1E9A30TrailNode *, Gfx *, s16);
 #endif
