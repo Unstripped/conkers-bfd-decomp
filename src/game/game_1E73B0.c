@@ -297,101 +297,100 @@ void func_100111C8(u16);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-s32 func_151BB0E0(R5CFx *arg0, s32 arg1, u32 *arg2, s32 arg3, s32 *arg4, s32 arg5, u16 *arg6) {
+s32 func_151BB0E0(R5CFx *record, s32 *active, u32 *volume, s32 *pan, s32 *cents, s32 *mix, u16 *sound) {
     R5CFxOwner *owner;
     s32 mode;
-    s32 kind;
-    s32 sound;
-    s32 volume;
+    s32 prevMode;
+    s32 newSound;
+    s32 newVolume;
     s32 alpha;
     s32 timer;
     s32 rising;
 
-    owner = arg0->owner;
+    owner = record->owner;
     if (owner != NULL && owner->active != 0) {
         mode = 0;
-        sound = 0;
-        alpha = (arg0->state >> 8) & 0xFF;
-        timer = (arg0->state >> 16) & 0xFFF;
-        rising = (arg0->state >> 7) & 1;
-        arg0->x = (s32)owner->x;
-        kind = arg0->state & 0x7F;
-        arg0->y = (s32)owner->y;
-        arg0->z = (s32)owner->z;
+        newSound = 0;
+        alpha = (record->state >> 8) & 0xFF;
+        timer = (record->state >> 16) & 0xFFF;
+        rising = (record->state >> 7) & 1;
+        record->x = owner->x;
+        prevMode = record->state & 0x7F;
+        record->y = owner->y;
+        record->z = owner->z;
         if ((1.0f < owner->speed && owner->drift > 0.0f) || (owner->speed < -1.0f && owner->drift < 0.0f)) {
             mode = 1;
         } else if ((5.0f < owner->speed && owner->drift <= 0.0f) || (owner->speed < -5.0f && owner->drift >= 0.0f)) {
             mode = 2;
         }
-        if ((mode ^ kind) & 0x7F) {
-            if (((mode ^ kind) & 0x7F & 2) && (mode & 2)) {
-                sound = 0x4A5;
+        if ((mode ^ prevMode) & 0x7F) {
+            if (((mode ^ prevMode) & 0x7F & 2) && (mode & 2)) {
+                newSound = 0x4A5;
             } else {
-                sound = func_1000F568(0x4A3, 4);
-                if (mode && mode && mode) {} // FAKE: lowers sound's colour priority below mode's
+                newSound = func_1000F568(0x4A3, 4);
+                if (mode && mode && mode) {} // FAKE: lowers newSound's colour priority below mode's
             }
             if (func_10010894(owner) == 0) {
-                func_10010154(sound, owner, 0x6D60, 0x12C, 0x708);
+                func_10010154(newSound, owner, 0x6D60, 0x12C, 0x708);
             }
-            sound = 0;
+            newSound = 0;
         }
-        if (mode != 0 && *arg6 == 0x4A7) {
-            sound = 0x4A8;
-            volume = 0x2EE0;
-        } else if (mode == 0 && (*arg6 == 0x4A9 || *arg6 == 0x4A8)) {
-            sound = 0x4A7;
-            if (*arg6 == 0x4A9) {
+        if (mode != 0 && *sound == 0x4A7) {
+            newSound = 0x4A8;
+            newVolume = 0x2EE0;
+        } else if (mode == 0 && (*sound == 0x4A9 || *sound == 0x4A8)) {
+            newSound = 0x4A7;
+            if (*sound == 0x4A9) {
                 return 1;
             }
-            volume = 0x2000;
+            newVolume = 0x2000;
         }
-        if (sound != 0) {
-            func_1000FA64(sound, (s32)owner->x, (s32)owner->y, (s32)owner->z, volume, 0x320, 0xC8,
+        if (newSound != 0) {
+            func_1000FA64(newSound, owner->x, owner->y, owner->z, newVolume, 0x320, 0xC8,
                           (void *)func_151BB0E0, (s32)owner, mode | 0x12CFF00, 8, 0);
-            goto done; // FAKE: second predecessor of the shared return-1 block (stops as1 hoisting li v0,1 above the entry tests)
-        }
-        if (*arg6 != 0x4A7) {
-            if (timer == 0) {
-                *arg2 = (*arg2 * alpha) >> 8;
-                if (rising != 0) {
-                    alpha += 8;
-                    if (alpha >= 0x100) {
-                        alpha = 0xFF;
-                        timer = (randomU32() & 0x200) + 0x12C;
-                        rising = 0;
+        } else {
+            if (*sound != 0x4A7) {
+                if (timer == 0) {
+                    *volume = (*volume * alpha) >> 8;
+                    if (rising != 0) {
+                        alpha += 8;
+                        if (alpha >= 0x100) {
+                            alpha = 0xFF;
+                            timer = (randomU32() & 0x200) + 0x12C;
+                            rising = 0;
+                        }
+                    } else {
+                        alpha -= 8;
+                        if (alpha <= 0) {
+                            return 1;
+                        }
                     }
                 } else {
-                    alpha -= 8;
-                    if (alpha <= 0) {
-                        return 1;
+                    timer -= frameTicks;
+                    if (timer <= 0) {
+                        timer = 0;
+                        if (*sound == 0x4A8) {
+                            func_1000FA64(0x4A9, owner->x, owner->y, owner->z, 0x2EE0, 0x320, 0xC8,
+                                          (void *)func_151BB0E0, (s32)owner, mode | 0x880, 8, 0);
+                            timer = (randomU32() & 0x200) + 0x384;
+                        }
                     }
                 }
-            } else {
-                timer -= frameTicks;
-                if (timer <= 0) {
-                    timer = 0;
-                    if (*arg6 == 0x4A8) {
-                        func_1000FA64(0x4A9, (s32)owner->x, (s32)owner->y, (s32)owner->z, 0x2EE0, 0x320, 0xC8,
-                                      (void *)func_151BB0E0, (s32)owner, mode | 0x880, 8, 0);
-                        timer = (randomU32() & 0x200) + 0x384;
-                    }
+                *cents = (s32)(fabsf(owner->speed) * owner->gain * 0.5f);
+            }
+            record->state = (rising << 7) | mode | (alpha << 8) | (timer << 16);
+            if (*volume == 0 || (record->flags & 0x80)) {
+                if (record->sound != 0) {
+                    func_100111C8(record->sound);
+                    record->sound = 0;
                 }
+                *sound = 0;
+                record->flags &= ~0x80;
+                *volume = 0;
             }
-            *arg4 = (s32)(fabsf(owner->speed) * owner->gain * 0.5f);
+            return 0;
         }
-        arg0->state = (rising << 7) | mode | (alpha << 8) | (timer << 16);
-        if (*arg2 == 0 || (arg0->flags & 0x80)) {
-            if (arg0->sound != 0) {
-                func_100111C8(arg0->sound);
-                arg0->sound = 0;
-            }
-            *arg6 = 0;
-            arg0->flags &= ~0x80;
-            *arg2 = 0;
-        }
-        return 0;
     }
-    done:
     return 1;
 }
 
@@ -697,27 +696,20 @@ void func_151BBA9C(s32 arg0, f32 *arg1, f32 *arg2, u8 arg3, s32 arg4) {
         }
     }
 }
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-typedef struct {
-    u8 type;
-    s8 neg_one;
-    s16 lifetime;
-    s8 zero;
-} Game1E73B0Descriptor;
-
-void func_151BBEE4(void *arg0, u8 arg1, s32 arg2) {
-    Game1E73B0Descriptor descriptor;
+void func_151BBEE4(void *origin, u8 arg1, s32 arg2) {
+    GameLightDescriptor descriptor;
     s32 position[3];
 
-    descriptor.type = 3;
-    descriptor.neg_one = -1;
+    descriptor.flags = 3;
+    descriptor.updateIndex = -1;
     descriptor.lifetime = (randomU32() & 0xF) + 5;
-    descriptor.zero = 0;
-    position[0] = (s32)*(f32 *)arg0;
-    position[1] = (s32)*(f32 *)((u8 *)arg0 + 4);
-    position[2] = (s32)*(f32 *)((u8 *)arg0 + 8);
-    lightEffectCreate((u8 *)&descriptor, position,
+    descriptor.typeIndex = 0;
+    position[0] = (s32)*(f32 *)origin;
+    position[1] = (s32)*(f32 *)((u8 *)origin + 4);
+    position[2] = (s32)*(f32 *)((u8 *)origin + 8);
+    lightEffectCreate(&descriptor, position,
                   (randomU32() % 21U) + 0x1E,
                   0xFF, 0x61, 0x36, 0xFF, 0, 0, arg1, arg2);
 }
