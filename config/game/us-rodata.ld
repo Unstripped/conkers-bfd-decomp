@@ -34,6 +34,9 @@ SECTIONS
     .game_rodata_981e0_144 0x80099EAC (INFO) : SUBALIGN(4) { *game_981E0.o(.rodata.981e0_144) }
     .game_rodata_981e0_1c4 0x80099F50 (INFO) : SUBALIGN(4) { *game_981E0.o(.rodata.981e0_1c4) }
     .game_rodata_981e0_1dc 0x80099F68 (INFO) : SUBALIGN(4) { *game_981E0.o(.rodata.981e0_1dc) }
+    /* func_150198FC's function-local `static s8 D_80082F90 = 0` (same-TU .data):
+       docs/evidence/data-layout/game_45b80_static_data.md. */
+    .game_rodata_45b80_data 0x80082F90 (INFO) : SUBALIGN(4) { *game_45B80.o(.data) }
     /* func_1503F9F0's function-local `static s16 D_80084484 = 5` (same-TU .data):
        docs/evidence/data-layout/game_6cea0_static_data.md. */
     .game_rodata_6cea0_data 0x80084484 (INFO) : SUBALIGN(4) { *game_6CEA0.o(.data) }
@@ -1102,6 +1105,8 @@ ASSERT(SIZEOF(.game_rodata_981e0_38) == 0x10C, "game_981E0 leading and construct
 ASSERT(SIZEOF(.game_rodata_981e0_144) == 0x80, "game_981E0 func_15070898 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_981e0_1c4) == 0x18, "game_981E0 func_15072B44 first table extent changed")
 ASSERT(SIZEOF(.game_rodata_981e0_1dc) == 0x12C, "game_981E0 func_15072B44 second table extent changed")
+ASSERT(SIZEOF(.game_rodata_45b80_data) == 0x10, "game_45B80 func_150198FC static extent changed")
+__game_rodata_45b80_data_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_6cea0_data) == 0x10, "game_6CEA0 func_1503F9F0 static extent changed")
 __game_rodata_6cea0_data_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_981e0_data) == 0x160, "game_981E0 callback table extent changed")

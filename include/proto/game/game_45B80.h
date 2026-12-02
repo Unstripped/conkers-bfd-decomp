@@ -36,6 +36,9 @@ s32 func_15019464(struct Game45B80Command *, s16);
 #ifndef PROTO_SKIP_func_150195A0
 s32 func_150195A0(struct Game45B80Command *, s16);
 #endif
+#ifndef PROTO_SKIP_func_150198FC
+s32 func_150198FC(struct Game45B80Command *);
+#endif
 #ifndef PROTO_SKIP_func_15019BB8
 s32 func_15019BB8(struct Game45B80Command *, s32);
 #endif

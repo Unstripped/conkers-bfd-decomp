@@ -17,7 +17,7 @@ void func_1501A39C(void);
 void textBankReset(void);
 s32 func_1501878C(void);
 s32 eepromWriteStep(s32);
-extern s8 frameStepAccumulator;
+extern u8 frameStepAccumulator;
 extern u16 D_800D18A0;
 extern u16 viewWipeClosingMask;
 extern s32 viewWipeSize;
@@ -572,48 +572,46 @@ Game45B80Command *func_1517F564(Game45B80Command *);
 Game45B80Command *hudDraw(Game45B80Command *);
 void *func_15096934(void *);
 extern s32 framebuffers[];
-extern s8 D_80082F90;
 extern s32 framebufferWidth;
 extern s32 framebufferHeight;
 extern s32 depthBuffer;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150198FC CURRENT (1285) */
-void func_150198FC(Game45B80Command *arg0) {
+s32 func_150198FC(Game45B80Command *commands) {
+    static s8 D_80082F90 = 0;
+
     if (D_800BE575 == 1) {
-        arg0 = func_151D6778(arg0);
+        commands = func_151D6778(commands);
     }
     if (maxPlayerIndex != 0) {
         renderPlayerIndex = maxPlayerIndex + 1;
-        { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)(renderViews + (renderPlayerIndex * 0x180) + 0x40); }
+        { Game45B80Command *command = commands++; command->w0 = 0xDC080008; command->w1 = (u32)(renderViews + (renderPlayerIndex * 0x180) + 0x40); }
     } else {
-        { Game45B80Command *command = arg0++; command->w0 = 0xDC080008; command->w1 = (u32)(renderViews + 0x40); }
+        { Game45B80Command *command = commands++; command->w0 = 0xDC080008; command->w1 = (u32)(renderViews + 0x40); }
     }
-    arg0 = viewScissorEmit(arg0, 0xFF, 0, 0, 0, 0);
+    commands = viewScissorEmit(commands, 0xFF, 0, 0, 0, 0);
     if (gamePaused != 0) {
         if (D_80082F90 == 0) {
-            { Game45B80Command *command = arg0++; command->w0 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(framebufferWidth - 1, 0, 12); command->w1 = depthBuffer; }
-            { Game45B80Command *command = arg0++; command->w0 = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((f32)0 * 4.0f), 12, 12) | _SHIFTL((s32)((f32)0 * 4.0f), 0, 12); command->w1 = _SHIFTL(0, 24, 2) | _SHIFTL((s32)((f32)framebufferWidth * 4.0f), 12, 12) | _SHIFTL((s32)((f32)framebufferHeight * 4.0f), 0, 12); }
-            arg0 = func_1501A680(func_151D5E90(arg0, framebuffers[1 - drawBufferIndex], 0, 1));
+            { Game45B80Command *command = commands++; command->w0 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(0, 21, 3) | _SHIFTL(2, 19, 2) | _SHIFTL(framebufferWidth - 1, 0, 12); command->w1 = depthBuffer; }
+            { Game45B80Command *command = commands++; command->w0 = _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)(0.0f * 4.0f), 12, 12) | _SHIFTL((s32)(0.0f * 4.0f), 0, 12); command->w1 = _SHIFTL(0, 24, 2) | _SHIFTL((s32)((f32)framebufferWidth * 4.0f), 12, 12) | _SHIFTL((s32)((f32)framebufferHeight * 4.0f), 0, 12); }
+            commands = func_1501A680(func_151D5E90(commands, framebuffers[1 - drawBufferIndex], 0, 1));
             D_80082F90 = 1;
         } else if (D_80082F90 < 5) {
             D_80082F90++;
             func_151D61B0(depthBuffer);
         }
-        arg0 = func_151D5E90(arg0, depthBuffer, 0, 1);
+        commands = func_151D5E90(commands, depthBuffer, 0, 1);
     } else {
         D_80082F90 = 0;
     }
     if (screenFadeIsOpaque(0) == 0) {
-        arg0 = func_15181EE0(func_15172F70(func_1517E28C(arg0, currentLevel)));
+        commands = func_15181EE0(func_15172F70(func_1517E28C(commands, currentLevel)));
     }
-    arg0 = func_1517F564(arg0);
+    commands = func_1517F564(commands);
     if (gamePaused == 0 && pauseRequested == 0) {
-        arg0 = hudDraw(arg0);
+        commands = hudDraw(commands);
     }
-    func_15096934((void *)func_151674F8(func_151674F8((s32)arg0, 3, 0, 0), 3, 0, 1));
+    return (s32)func_15096934((void *)func_151674F8(func_151674F8((s32)commands, 3, 0, 0), 3, 0, 1));
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150198FC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_45B80/func_150198FC.s")
 s32 screenTintDraw(s32, s32);
 s32 screenFadeDraw(s32, s32);
 s32 func_15180580(s32, s32);
@@ -680,53 +678,50 @@ extern f32 averageFrameDeltaInverse;
 extern s32 unscaledFrameTicks;
 extern u8 slowMotionDivisor;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15019F20 CURRENT (4090) */
+#ifdef NON_MATCHING
+extern f32 D_800968D0;
+
 void func_15019F20(void) {
+    static u32 slowMotionTickAccumulator;
     s32 ticks;
-    u32 accumulated;
-    u32 divisor;
-    u32 quotient;
     f32 total;
     s32 i;
 
     ticks = frameTicks;
     unscaledFrameTicks = ticks;
-    divisor = slowMotionDivisor;
-    if (divisor != 0) {
-        if (divisor == 1) {
+    if (slowMotionDivisor) {
+        if (slowMotionDivisor == 1) {
             frameTicks = 0;
             frameStepAccumulator = 0;
             ticks = 0;
-            frameDelta = 0.0f;
+            frameDelta = 0;
         } else {
-            accumulated = slowMotionTickAccumulator + (u32)ticks;
-            frameDelta = (f32)ticks / (f32)divisor;
-            frameTicks = (s32)frameDelta;
+            slowMotionTickAccumulator += ticks;
+            frameDelta = (f32)ticks / (f32)(u32)slowMotionDivisor;
+            frameTicks = frameDelta;
             frameDelta *= 0.5f;
-            if (accumulated >= divisor) {
-                quotient = accumulated / divisor;
-                frameTicks = (s32)quotient;
-                ticks = (s32)quotient;
-                slowMotionTickAccumulator = accumulated - quotient * accumulated;
+            if (slowMotionTickAccumulator >= slowMotionDivisor) {
+                frameTicks = slowMotionTickAccumulator / slowMotionDivisor;
+                slowMotionTickAccumulator -= frameTicks * slowMotionTickAccumulator;
+                ticks = frameTicks;
             } else {
-                slowMotionTickAccumulator = accumulated;
                 frameTicks = 0;
                 ticks = 0;
             }
         }
     } else {
-        frameDelta = (f32)ticks * 0.5f;
+        frameDelta = ticks * 0.5f;
     }
-    frameStepAccumulator = (u8)frameStepAccumulator & 1;
-    frameStepAccumulator = (u8)((u32)(u8)frameStepAccumulator + (u32)ticks);
-    frameSteps = (u8)frameStepAccumulator >> 1;
+    frameStepAccumulator &= 1;
+    frameStepAccumulator += ticks;
+    frameSteps = frameStepAccumulator >> 1;
     if (frameDelta != 0.0f) {
         frameDeltaInverse = 1.0f / frameDelta;
     } else {
-        frameDelta = 0.0f;
-        frameDeltaInverse = 0.0f;
+        frameDeltaInverse = 0;
+        frameDelta = 0;
     }
-    elapsedFrameTicks = (s32)((u32)elapsedFrameTicks + (u32)ticks);
+    elapsedFrameTicks += ticks;
     D_800BE9B0 = elapsedFrameTicks % 30;
     frameDeltaHistory[frameDeltaHistoryIndex] = frameDelta;
     frameDeltaHistoryIndex++;
@@ -738,18 +733,20 @@ void func_15019F20(void) {
         averageFrameDelta = frameDelta;
         averageFrameDeltaInverse = frameDeltaInverse;
     } else {
-        total = 0.0f;
+        total = 0;
         for (i = 0; i < 10; i++) {
             total += frameDeltaHistory[i];
         }
-        averageFrameDelta = total * 0.1f;
+        averageFrameDelta = total * D_800968D0;
         if (averageFrameDelta != 0.0f) {
             averageFrameDeltaInverse = 1.0f / averageFrameDelta;
         } else {
-            averageFrameDeltaInverse = 0.0f;
+            averageFrameDeltaInverse = 0;
         }
     }
     frameAnimationsUpdate();
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15019F20 */
+#else
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_45B80/func_15019F20.s")
+#endif
