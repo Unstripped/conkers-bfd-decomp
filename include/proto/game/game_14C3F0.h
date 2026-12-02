@@ -11,6 +11,9 @@ void func_1511F31C(u8 *);
 #ifndef PROTO_SKIP_func_1511F3E8
 void func_1511F3E8(void *);
 #endif
+#ifndef PROTO_SKIP_func_1511F4D0
+void func_1511F4D0(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_1511F768
 void func_1511F768(s32 *, s32);
 #endif

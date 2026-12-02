@@ -8,6 +8,9 @@ void cameraMoveCommandsReset(void);
 #ifndef PROTO_SKIP_cameraMoveSlotsBusy
 s32 cameraMoveSlotsBusy(s32);
 #endif
+#ifndef PROTO_SKIP_func_15096A68
+s32 func_15096A68(s32);
+#endif
 #ifndef PROTO_SKIP_cameraMoveUpdateAll
 void cameraMoveUpdateAll(void);
 #endif
