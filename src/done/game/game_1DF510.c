@@ -35,23 +35,23 @@ void func_100226F0(void *, s32);
 void *func_10022EC0(void *, const void *, u32);
 s32 findActorByUniqueId(s32, void *);
 
-void func_151B2060(void *arg0) {
+void func_151B2060(void *actor) {
     s32 id;
     Game1DF510Packet packet;
-    u8 *object;
+    u8 *effect;
 
-    if (arg0 != 0) {
-        packet.field_0 = arg0;
-        packet.field_4 = *(u8 *)((u8 *)arg0 + 0x3B);
-        id = findActorByUniqueId(1, arg0);
+    if (actor != 0) {
+        packet.field_0 = actor;
+        packet.field_4 = *(u8 *)((u8 *)actor + 0x3B);
+        id = findActorByUniqueId(1, actor);
         packet.field_8 = id;
         packet.field_C = 1;
         packet.field_D = 0;
         func_100226F0(packet.field_10, 0xC);
         packet.field_1C = 0;
-        object = effectTimedCreateNoDraw(0x12C, -1, 0x16, 0, 0x12, 0x20, 0xFF, 1);
-        if (object != 0) {
-            func_10022EC0(object + 0x28, &packet, 0x20);
+        effect = effectTimedCreateNoDraw(0x12C, -1, 0x16, 0, 0x12, 0x20, 0xFF, 1);
+        if (effect != 0) {
+            func_10022EC0(effect + 0x28, &packet, 0x20);
         }
     }
 }
@@ -59,51 +59,51 @@ s32 func_151B22F4();
 void func_151B2348();
 void func_151B2690();
 
-void func_151B2100(void *arg0) {
-    u8 *temp_v1;
-    u8 *temp_a1;
-    u8 *temp_v0;
-    u8 previous_state;
+void func_151B2100(void *effect) {
+    u8 *linkData;
+    u8 *second;
+    u8 *first;
+    u8 previousState;
     s16 state;
 
-    temp_v0 = *(u8 **)((u8 *)arg0 + 0x28);
-    temp_a1 = *(u8 **)((u8 *)arg0 + 0x30);
-    temp_v1 = (u8 *)arg0 + 0x28;
-    if ((*(s32 *)temp_v0 == 0) || (temp_v0[4] == 0xFF) ||
-        (temp_v1[4] != temp_v0[0x3B]) || (*(s32 *)temp_a1 == 0) ||
-        (temp_a1[4] == 0xFF) || (temp_v1[0xC] != temp_a1[0x3B])) {
-        *(s16 *)((u8 *)arg0 + 0xE) = -1;
+    first = *(u8 **)((u8 *)effect + 0x28);
+    second = *(u8 **)((u8 *)effect + 0x30);
+    linkData = (u8 *)effect + 0x28;
+    if ((*(s32 *)first == 0) || (first[4] == 0xFF) ||
+        (linkData[4] != first[0x3B]) || (*(s32 *)second == 0) ||
+        (second[4] == 0xFF) || (linkData[0xC] != second[0x3B])) {
+        *(s16 *)((u8 *)effect + 0xE) = -1;
         return;
     }
-    previous_state = temp_v1[0xD];
-    temp_v1[0xD] = func_151B22F4(arg0);
-    if (previous_state != temp_v1[0xD]) {
-        func_151B222C(arg0);
-        state = temp_v1[0xD];
+    previousState = linkData[0xD];
+    linkData[0xD] = func_151B22F4(effect);
+    if (previousState != linkData[0xD]) {
+        func_151B222C(effect);
+        state = linkData[0xD];
         if (state == 1) {
-            func_151B2348(arg0);
-            state = temp_v1[0xD];
+            func_151B2348(effect);
+            state = linkData[0xD];
         }
         if ((state == 2) || (state == 0)) {
-            func_151B2690(arg0);
+            func_151B2690(effect);
         }
     }
 }
 void func_151B220C() {
     func_151B222C();
 }
-void func_151B222C(Game1DF510EffectOwner *arg0) {
-    u8 i = 0;
-    Game1DF510EffectSlots *slots = &arg0->slots;
+void func_151B222C(Game1DF510EffectOwner *owner) {
+    u8 slot = 0;
+    Game1DF510EffectSlots *slots = &owner->slots;
     void *effect;
 
     do {
-        effect = slots->effects[i];
+        effect = slots->effects[slot];
         if (effect != 0) {
             effectNodeDestroy(effect);
         }
-        i++;
-    } while (i < 3);
+        slot++;
+    } while (slot < 3);
 
     effect = slots->field_1C;
     if (effect != 0) {
@@ -111,13 +111,13 @@ void func_151B222C(Game1DF510EffectOwner *arg0) {
     }
 }
 
-void func_151B229C(void *arg0) {
-    func_151B220C(arg0);
-    func_1514933C(arg0);
+void func_151B229C(void *effect) {
+    func_151B220C(effect);
+    func_1514933C(effect);
 }
-void func_151B22C8(void *arg0) {
-    func_151B220C(arg0);
-    func_15149368(arg0);
+void func_151B22C8(void *effect) {
+    func_151B220C(effect);
+    func_15149368(effect);
 }
 typedef struct {
     u8 pad_0[0x5C];
@@ -135,13 +135,13 @@ typedef struct {
 
 extern u8 actors;
 
-s32 func_151B22F4(Game1DF510State *arg0) {
-    u8 *owner;
-    Game1DF510Entry *entry;
+s32 func_151B22F4(Game1DF510State *effect) {
+    u8 *ownerActor;
+    Game1DF510Entry *target;
 
-    owner = arg0->field_28;
-    entry = arg0->field_30;
-    if ((entry->field_65 == ((owner - &actors) / 0x32C + 1)) && (entry->field_5C == 1)) {
+    ownerActor = effect->field_28;
+    target = effect->field_30;
+    if ((target->field_65 == ((ownerActor - &actors) / 0x32C + 1)) && (target->field_5C == 1)) {
         return 1;
     }
     return 2;
@@ -208,16 +208,16 @@ extern f32 D_800AA38C;
 extern Vec3f D_800AA338, D_800AA344, D_800AA350, D_800AA35C;
 extern f32 D_800AA380, D_800AA384;
 
-void func_151B2348(void *arg0) {
+void func_151B2348(void *effect) {
     Game1DF510Actor *actor;
     Game1DF510Actor *other;
     Game1DF510EffectSlots *slots;
     Game1DF510Request request;
     Game1DF510Pair pair;
 
-    actor = *(Game1DF510Actor **)((u8 *)arg0 + 0x30);
-    other = *(Game1DF510Actor **)((u8 *)arg0 + 0x28);
-    pair.owner = arg0;
+    actor = *(Game1DF510Actor **)((u8 *)effect + 0x30);
+    other = *(Game1DF510Actor **)((u8 *)effect + 0x28);
+    pair.owner = effect;
     pair.active = 2;
     pair.first.actor = actor;
     pair.first.generation = actor->generation;
@@ -244,7 +244,7 @@ void func_151B2348(void *arg0) {
     request.angle = 80.0f;
     request.field2C = D_800AA380;
     request.field30 = D_800AA384;
-    slots = &((Game1DF510EffectOwner *)arg0)->slots;
+    slots = &((Game1DF510EffectOwner *)effect)->slots;
     slots->effects[2] = func_151B30B0(&request, 0.0015f, 0x30, 0xFF, 0);
     if (slots->effects[2] != NULL) {
         func_10022EC0((u8 *)slots->effects[2] + 0x150, &pair, 0x30U);
@@ -292,15 +292,15 @@ void func_151B2348(void *arg0) {
     }
 }
 
-void func_151B2690(void *arg0) {
+void func_151B2690(void *effect) {
     Game1DF510Actor *actor;
     Game1DF510EffectSlots *slots;
     Game1DF510Request request;
     Game1DF510Pair pair;
     Game1DF510Line line;
 
-    actor = *(Game1DF510Actor **)((u8 *)arg0 + 0x28);
-    pair.owner = arg0;
+    actor = *(Game1DF510Actor **)((u8 *)effect + 0x28);
+    pair.owner = effect;
     pair.active = 1;
     pair.first.actor = actor;
     pair.first.generation = actor->generation;
@@ -327,7 +327,7 @@ void func_151B2690(void *arg0) {
     request.angle = 180.0f;
     request.field2C = D_800AA388;
     request.field30 = D_800AA38C;
-    slots = &((Game1DF510EffectOwner *)arg0)->slots;
+    slots = &((Game1DF510EffectOwner *)effect)->slots;
     slots->effects[1] = func_151B30B0(&request, 0.0015f, 0x30, 0xFF, 0);
     if (slots->effects[1] != NULL) {
         func_10022EC0((u8 *)slots->effects[1] + 0x150, &pair, 0x30U);
@@ -346,7 +346,7 @@ void func_151B2690(void *arg0) {
     line.anchor.offset = D_800AA368;
     line.end = D_800AA374;
     line.radius = 5.0f;
-    line.owner = arg0;
+    line.owner = effect;
     slots->field_1C = effectTimedCreate(0x12C, -1, -1, 0, 0, 0x13, 0x28, 0xFF, 1);
     if (slots->field_1C != NULL) {
         func_10022EC0((u8 *)slots->field_1C + 0x28, &line, 0x28U);
