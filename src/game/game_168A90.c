@@ -91,28 +91,28 @@ typedef s32 (*Game168A90Callback)(void);
 extern Game168A90Callback D_80089C18[];
 extern s32 frameTicks;
 
-void func_1513B798(void *arg0) {
+void func_1513B798(void *effectNode) {
     typedef struct {
         u8 pad0[0x10];
-        u8 unk10;
-        s8 unk11;
+        u8 flags;
+        s8 callbackIndex;
         u8 pad12[2];
-        s16 unk14;
+        s16 timer;
     } Local;
-    Local *a0 = arg0;
-    u8 ret = 0;
+    Local *effect = effectNode;
+    u8 expired = 0;
 
-    if ((a0->unk10 & 1) != 0) {
-        a0->unk14 -= frameTicks;
-        if (a0->unk14 < 0) {
-            ret = 1;
+    if ((effect->flags & 1) != 0) {
+        effect->timer -= frameTicks;
+        if (effect->timer < 0) {
+            expired = 1;
         }
     }
-    if ((ret == 0) && (a0->unk11 != -1) && (D_80089C18[a0->unk11]() == 0)) {
-        ret = 1;
+    if ((expired == 0) && (effect->callbackIndex != -1) && (D_80089C18[effect->callbackIndex]() == 0)) {
+        expired = 1;
     }
-    if (ret) {
-        effectNodeDestroy(arg0);
+    if (expired) {
+        effectNodeDestroy(effectNode);
     }
 }
 typedef struct {
@@ -134,59 +134,59 @@ typedef struct {
 extern Game168A90RenderCallback D_80089C28[];
 extern u8 drawBufferIndex;
 
-Game168A90Command *func_1513B83C(Game168A90Command *arg0, Game168A90RenderState *arg1, s16 arg2) {
-    if ((arg1->flags & 2) && !(*((u8 *)arg1 + 0x49) & (1 << arg2))) {
-        return arg0;
+Game168A90Command *func_1513B83C(Game168A90Command *commands, Game168A90RenderState *effect, s16 view) {
+    if ((effect->flags & 2) && !(*((u8 *)effect + 0x49) & (1 << view))) {
+        return commands;
     }
-    if (arg1->callback != -1 && D_80089C28[arg1->callback](arg1, arg2) == 0) {
-        return arg0;
+    if (effect->callback != -1 && D_80089C28[effect->callback](effect, view) == 0) {
+        return commands;
     }
-    { Game168A90Command *command = arg0++; command->word0 = 0xDA380003; command->word1 = (u32)((u8 *)arg1 + (drawBufferIndex << 6) + 0x78); }
-    { Game168A90Command *command = arg0++; command->word0 = 0xDB060004; command->word1 = *(s32 *)((u8 *)arg1 + (drawBufferIndex << 4) + (arg2 * 4) + 0x58); }
-    { Game168A90Command *command = arg0++; command->word0 = 0xDE000000; command->word1 = arg1->displayList; }
-    return arg0;
+    { Game168A90Command *command = commands++; command->word0 = 0xDA380003; command->word1 = (u32)((u8 *)effect + (drawBufferIndex << 6) + 0x78); }
+    { Game168A90Command *command = commands++; command->word0 = 0xDB060004; command->word1 = *(s32 *)((u8 *)effect + (drawBufferIndex << 4) + (view * 4) + 0x58); }
+    { Game168A90Command *command = commands++; command->word0 = 0xDE000000; command->word1 = effect->displayList; }
+    return commands;
 }
 void func_150A7B80(void *);
 
-s32 func_1513B968(s32 arg0, s16 arg1) {
-    func_150A7B80(((u8 (*)[0x40])arg0)[drawBufferIndex] + 0x78);
+s32 func_1513B968(s32 effect, s16 unused) {
+    func_150A7B80(((u8 (*)[0x40])effect)[drawBufferIndex] + 0x78);
     return 1;
 }
 void func_100043B4(void *arg0, s32 arg1);
 
-void func_1513B9A8(void *arg0) {
-    func_100043B4(((Game168A90Allocated *)arg0)->source, 4);
-    effectNodeDestroyDefault(arg0);
+void func_1513B9A8(void *effect) {
+    func_100043B4(((Game168A90Allocated *)effect)->source, 4);
+    effectNodeDestroyDefault(effect);
 }
-void func_1513B9DC(void *arg0) {
-    func_100043B4(((Game168A90Allocated *)arg0)->source, 4);
-    effectNodeFree(arg0);
+void func_1513B9DC(void *effect) {
+    func_100043B4(((Game168A90Allocated *)effect)->source, 4);
+    effectNodeFree(effect);
 }
 typedef void (*Func_1513BA10)(void *);
 extern Func_1513BA10 D_80089C44[];
 
-void func_1513BA10(void *arg0) {
-    D_80089C44[*(u8 *)((u8 *)arg0 + 0x48)](arg0);
+void func_1513BA10(void *effect) {
+    D_80089C44[*(u8 *)((u8 *)effect + 0x48)](effect);
 }
 extern Func_1513BA10 D_80089C54[];
 
-void func_1513BA44(void *arg0) {
-    D_80089C54[*(u8 *)((u8 *)arg0 + 0x48)](arg0);
+void func_1513BA44(void *effect) {
+    D_80089C54[*(u8 *)((u8 *)effect + 0x48)](effect);
 }
 void func_15109064(void *, void *, u8);
 void func_151BA468(void *, void *, u8);
 
-void func_1513BA78(void *arg0, void *arg1, u8 arg2) {
-    switch (*(u8 *)((u8 *)arg0 + 0x48)) {
+void func_1513BA78(void *effect, void *payload, u8 message) {
+    switch (*(u8 *)((u8 *)effect + 0x48)) {
     case 1:
-        func_15109064(arg0, arg1, arg2);
+        func_15109064(effect, payload, message);
         return;
     case 2:
-        func_151BA468(arg0, arg1, arg2);
+        func_151BA468(effect, payload, message);
         return;
     }
 }
-s32 func_1513BAD4(s32 arg0, s32 arg1) {
+s32 func_1513BAD4(s32 unused1, s32 unused2) {
     return 0;
 }
 void *func_10022EC0(void *, const void *, u32);
@@ -216,11 +216,11 @@ typedef struct Game168A90SpawnParams {
 } Game168A90SpawnParams;
 
 typedef struct Game168A90Vector5 {
-    f32 field_00;
-    f32 field_04;
-    f32 field_08;
-    f32 field_0C;
-    f32 field_10;
+    f32 scrollX;
+    f32 scrollY;
+    f32 wavePhase;
+    f32 widthPhase;
+    f32 heightPhase;
 } Game168A90Vector5;
 
 void *func_1513BAE8(void) {
@@ -232,11 +232,11 @@ void *func_1513BAE8(void) {
     sp38.field_02 = 5;
     sp38.field_04 = 0x12C;
     sp38.field_30 = 9;
-    sp24.field_00 = 0.0f;
-    sp24.field_04 = 0.0f;
-    sp24.field_0C = 0.0f;
-    sp24.field_10 = 0.0f;
-    sp24.field_08 = 0.0f;
+    sp24.scrollX = 0.0f;
+    sp24.scrollY = 0.0f;
+    sp24.widthPhase = 0.0f;
+    sp24.heightPhase = 0.0f;
+    sp24.wavePhase = 0.0f;
     sp38.field_00 = 0;
     sp38.field_34 = 0x1AE;
     sp38.field_08 = 1;
@@ -269,19 +269,19 @@ s32 cameraGetPosition(s32);
 f32 sqrtf(f32);
 __pragma(1, sqrtf);
 
-s32 func_1513BBFC(Game168A90Allocated *owner, s16 arg1) {
-    Game168A90Vector5 *state;
+s32 func_1513BBFC(Game168A90Allocated *owner, s16 view) {
+    Game168A90Vector5 *scroll;
     Vec3f *position;
     f32 width, height, wrapX, wrapY;
     s32 i, j;
 
-    func_1513B968((s32)owner, arg1);
-    state = (Game168A90Vector5 *)((u8 *)owner + owner->size + 0xF8);
-    width = func_15047D60(state->field_0C) * D_800A4A74 + D_800A4A78;
-    height = func_15047D60(state->field_10) * D_800A4A7C + D_800A4A80;
-    position = (Vec3f *)cameraGetPosition(arg1);
-    wrapX = state->field_00 - (f32)(s32)(state->field_00 * 0.0009765625f) * 1024.0f;
-    wrapY = state->field_04 - (f32)(s32)(state->field_04 * 0.0009765625f) * 1024.0f;
+    func_1513B968((s32)owner, view);
+    scroll = (Game168A90Vector5 *)((u8 *)owner + owner->size + 0xF8);
+    width = func_15047D60(scroll->widthPhase) * D_800A4A74 + D_800A4A78;
+    height = func_15047D60(scroll->heightPhase) * D_800A4A7C + D_800A4A80;
+    position = (Vec3f *)cameraGetPosition(view);
+    wrapX = scroll->scrollX - (f32)(s32)(scroll->scrollX * 0.0009765625f) * 1024.0f;
+    wrapY = scroll->scrollY - (f32)(s32)(scroll->scrollY * 0.0009765625f) * 1024.0f;
     for (i = 0; i < 9; i++) {
         f32 dx, dz, basisX, basisZ;
 
@@ -299,7 +299,7 @@ s32 func_1513BBFC(Game168A90Allocated *owner, s16 arg1) {
             Game168A90Vertex *vertex;
             f32 vx, vy, vz, deltaX, deltaY, deltaZ;
 
-            vertex = *(Game168A90Vertex **)((u8 *)owner + drawBufferIndex * 16 + arg1 * 4 + 0x58) + j;
+            vertex = *(Game168A90Vertex **)((u8 *)owner + drawBufferIndex * 16 + view * 4 + 0x58) + j;
             vx = vertex->x;
             vy = vertex->y;
             vz = vertex->z;
@@ -323,41 +323,41 @@ extern f32 D_800A4A90;
 extern f32 D_800A4A94;
 extern f32 frameDelta;
 
-s32 func_1513BEB0(u8 *arg0) {
-    f32 temp_fv0;
-    u8 *temp_s0;
+s32 func_1513BEB0(u8 *effect) {
+    f32 wavePhase;
+    u8 *scroll;
 
-    temp_s0 = arg0;
-    temp_s0 += *(s32 *)((u8 *)arg0 + 0x50);
-    temp_s0 += 0xF8;
-    *(f32 *)((u8 *)temp_s0 + 8) = (f32) (*(f32 *)(temp_s0 + 8) + (D_800A4A84 * frameDelta));
-    temp_fv0 = wrapAngle(*(f32 *)((u8 *)temp_s0 + 8));
-    *(f32 *)((u8 *)temp_s0 + 8) = temp_fv0;
-    *(f32 *)((u8 *)temp_s0) = (f32) (*(f32 *)((u8 *)temp_s0) + (D_800A4A88 * frameDelta));
-    *(f32 *)((u8 *)temp_s0 + 4) = (f32) (func_15047D60(temp_fv0) * D_800A4A8C);
-    *(f32 *)((u8 *)temp_s0 + 0xC) = (f32) (*(f32 *)((u8 *)temp_s0 + 0xC) + (D_800A4A90 * frameDelta));
-    *(f32 *)((u8 *)temp_s0 + 0x10) = (f32) (*(f32 *)((u8 *)temp_s0 + 0x10) + (D_800A4A94 * frameDelta));
-    *(f32 *)((u8 *)temp_s0 + 0xC) = wrapAngle(*(f32 *)((u8 *)temp_s0 + 0xC));
-    *(f32 *)((u8 *)temp_s0 + 0x10) = wrapAngle(*(f32 *)((u8 *)temp_s0 + 0x10));
-    if (*(f32 *)((u8 *)temp_s0) > 4096.0f) {
+    scroll = effect;
+    scroll += *(s32 *)((u8 *)effect + 0x50);
+    scroll += 0xF8;
+    *(f32 *)((u8 *)scroll + 8) = (f32) (*(f32 *)(scroll + 8) + (D_800A4A84 * frameDelta));
+    wavePhase = wrapAngle(*(f32 *)((u8 *)scroll + 8));
+    *(f32 *)((u8 *)scroll + 8) = wavePhase;
+    *(f32 *)((u8 *)scroll) = (f32) (*(f32 *)((u8 *)scroll) + (D_800A4A88 * frameDelta));
+    *(f32 *)((u8 *)scroll + 4) = (f32) (func_15047D60(wavePhase) * D_800A4A8C);
+    *(f32 *)((u8 *)scroll + 0xC) = (f32) (*(f32 *)((u8 *)scroll + 0xC) + (D_800A4A90 * frameDelta));
+    *(f32 *)((u8 *)scroll + 0x10) = (f32) (*(f32 *)((u8 *)scroll + 0x10) + (D_800A4A94 * frameDelta));
+    *(f32 *)((u8 *)scroll + 0xC) = wrapAngle(*(f32 *)((u8 *)scroll + 0xC));
+    *(f32 *)((u8 *)scroll + 0x10) = wrapAngle(*(f32 *)((u8 *)scroll + 0x10));
+    if (*(f32 *)((u8 *)scroll) > 4096.0f) {
         do {
-            *(f32 *)((u8 *)temp_s0) = (f32) (*(f32 *)((u8 *)temp_s0) - 4096.0f);
-        } while (*(f32 *)((u8 *)temp_s0) > 4096.0f);
+            *(f32 *)((u8 *)scroll) = (f32) (*(f32 *)((u8 *)scroll) - 4096.0f);
+        } while (*(f32 *)((u8 *)scroll) > 4096.0f);
     }
-    if (*(f32 *)((u8 *)temp_s0) < 0.0f) {
+    if (*(f32 *)((u8 *)scroll) < 0.0f) {
         do {
-            *(f32 *)((u8 *)temp_s0) = (f32) (*(f32 *)((u8 *)temp_s0) + 4096.0f);
-        } while (*(f32 *)((u8 *)temp_s0) < 0.0f);
+            *(f32 *)((u8 *)scroll) = (f32) (*(f32 *)((u8 *)scroll) + 4096.0f);
+        } while (*(f32 *)((u8 *)scroll) < 0.0f);
     }
-    if (*(f32 *)((u8 *)temp_s0 + 4) > 4096.0f) {
+    if (*(f32 *)((u8 *)scroll + 4) > 4096.0f) {
         do {
-            *(f32 *)((u8 *)temp_s0 + 4) = (f32) (*(f32 *)((u8 *)temp_s0 + 4) - 4096.0f);
-        } while (*(f32 *)((u8 *)temp_s0 + 4) > 4096.0f);
+            *(f32 *)((u8 *)scroll + 4) = (f32) (*(f32 *)((u8 *)scroll + 4) - 4096.0f);
+        } while (*(f32 *)((u8 *)scroll + 4) > 4096.0f);
     }
-    if (*(f32 *)((u8 *)temp_s0 + 4) < 0.0f) {
+    if (*(f32 *)((u8 *)scroll + 4) < 0.0f) {
         do {
-            *(f32 *)((u8 *)temp_s0 + 4) = (f32) (*(f32 *)((u8 *)temp_s0 + 4) + 4096.0f);
-        } while (*(f32 *)((u8 *)temp_s0 + 4) < 0.0f);
+            *(f32 *)((u8 *)scroll + 4) = (f32) (*(f32 *)((u8 *)scroll + 4) + 4096.0f);
+        } while (*(f32 *)((u8 *)scroll + 4) < 0.0f);
     }
     return 1;
 }
