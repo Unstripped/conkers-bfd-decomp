@@ -14,6 +14,8 @@ SECTIONS
     {
         *game_18A8F0.o(.rodata)
     }
+    /* func_150045C4 literals: docs/evidence/data-layout/game_30e90_float_constants.md. */
+    .game_rodata_30e90 0x800959D0 (INFO) : SUBALIGN(4) { *game_30E90.o(.rodata) }
     /* ROM-verified constants: docs/evidence/data-layout/game_32740_float_constants.md. */
     .game_rodata_32740 0x800959E0 (INFO) : SUBALIGN(4) { *game_32740.o(.rodata) }
     /* func_15007168 slot-default switch: docs/evidence/data-layout/game_33990_jump_table.md. */
@@ -1308,6 +1310,8 @@ ASSERT(SIZEOF(.game_rodata_eee70) == 0x20, "game_EEE70 constant pool extent chan
 __game_rodata_eee70_payload_size = 0x14;
 ASSERT(SIZEOF(.game_rodata_ef410) == 0x50, "game_EF410 func_150C2C00 literal extent changed")
 __game_rodata_ef410_payload_size = 0x50;
+ASSERT(SIZEOF(.game_rodata_30e90) == 0x10, "game_30E90 func_150045C4 literal extent changed")
+__game_rodata_30e90_payload_size = 0x8;
 ASSERT(SIZEOF(.game_rodata_1ac2f0_0) == 0xC, "game_1AC2F0 func_1517F814 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_1ac2f0_c) == 0x18, "game_1AC2F0 func_151814FC literal extent changed")
 ASSERT(SIZEOF(.game_rodata_48fd0_0) == 0x1C, "game_48FD0 saveRequestUpdate debug jump table extent changed")

@@ -44,101 +44,79 @@ void func_151150B0(s32);
 void func_15116058(void *);
 void func_15116110(void *);
 extern s32 *placedObjectMatrixBuffers[];
-extern f32 D_800959D0, D_800959D4;
 extern u8 drawBufferIndex;
 extern s16 D_800D37E0;
 extern u8 D_800DBF08[], D_800DBF48[];
 extern s32 placedObjectCount;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150045C4 CURRENT (2577) */
+typedef struct D8RGame30E90Vertex {
+    s16 x, y, z, flag;
+    u8 other[8];
+} D8RGame30E90Vertex;
+
 void func_150045C4(s32 arg0) {
     s32 index;
-    s32 count;
+    s32 backBuffer;
     f32 matrix[16];
-    s32 offset;
+    u8 *object;
     s32 flags;
     f32 height;
     s32 hit;
     f32 x, y, z;
-    s32 vertexIndex;
-    s32 vertexOffset;
-    u8 *object;
+    s32 i;
 
     func_15004A4C();
     func_150A7BC0(D_800DBF08);
     func_150A7BC0(D_800DBF48);
-    count = placedObjectCount;
-    index = 0;
-    offset = 0;
-    if (count > 0) {
-        do {
-            object = (u8 *)(offset + placedObjects);
-            if (*(s32 *)(object + 0x38) == 0 ||
-                (s32)func_15116058 == *(s32 *)(object + 0x38) ||
-                (s32)func_15116110 == *(s32 *)(object + 0x38)) {
-                object[0x4E] = 3;
+    for (index = 0; index < placedObjectCount; index++) {
+        object = (u8 *)(placedObjects + index * 0xA0);
+        if (*(s32 *)(object + 0x38) == 0 ||
+            (s32)func_15116058 == *(s32 *)(object + 0x38) ||
+            (s32)func_15116110 == *(s32 *)(object + 0x38)) {
+            object[0x4E] = 3;
+        }
+        if (!(object[0x70] & 1)) {
+            func_1511490C(matrix, object);
+            func_150A7790(matrix, *placedObjectMatrixBuffers[drawBufferIndex] + (index << 6));
+            backBuffer = drawBufferIndex == 0;
+            func_10023A10((void *)(*placedObjectMatrixBuffers[drawBufferIndex] + (index << 6)),
+                          (void *)(*placedObjectMatrixBuffers[backBuffer] + (index << 6)), 0x40);
+        }
+        if ((s32)func_151150B0 == *(s32 *)(object + 0x38)) {
+            *(s32 *)(object + 0x38) = 0;
+        }
+        if ((object[0x70] & 1) == 1) {
+            func_1511490C(matrix, object);
+            for (i = 0; i < *(u16 *)(object + 0x16); i++) {
+                matrixTransformPoint(matrix, (*(D8RGame30E90Vertex **)(object + 0x28))[i].x,
+                                     (*(D8RGame30E90Vertex **)(object + 0x28))[i].y,
+                                     (*(D8RGame30E90Vertex **)(object + 0x28))[i].z, &x, &y, &z);
+                (*(D8RGame30E90Vertex **)(object + 0x20))[i].x = x;
+                (*(D8RGame30E90Vertex **)(object + 0x20))[i].y = y;
+                (*(D8RGame30E90Vertex **)(object + 0x20))[i].z = z;
             }
-            if (!(object[0x70] & 1)) {
-                func_1511490C(matrix, object);
-                vertexOffset = index << 6;
-                func_150A7790(matrix, *placedObjectMatrixBuffers[drawBufferIndex] + vertexOffset);
-                vertexIndex = drawBufferIndex;
-                count = vertexIndex == 0;
-                func_10023A10((void *)(*placedObjectMatrixBuffers[vertexIndex] + vertexOffset),
-                             (void *)(*placedObjectMatrixBuffers[count] + vertexOffset), 0x40);
-            }
-            if ((s32)func_151150B0 == *(s32 *)(object + 0x38)) {
-                *(s32 *)(object + 0x38) = 0;
-            }
-            if ((object[0x70] & 1) == 1) {
-                vertexIndex = 0;
-                func_1511490C(matrix, object);
-                vertexOffset = 0;
-                if (*(u16 *)(object + 0x16) > 0) {
-                    do {
-                        matrixTransformPoint(matrix, *(s16 *)(*(u8 **)(object + 0x28) + vertexOffset + 0), *(s16 *)(*(u8 **)(object + 0x28) + vertexOffset + 2), *(s16 *)(*(u8 **)(object + 0x28) + vertexOffset + 4), &x, &y, &z);
-                        vertexIndex++;
-                        *(s16 *)(*(u8 **)(object + 0x20) + vertexOffset) = (s32)x;
-                        *(s16 *)(*(u8 **)(object + 0x20) + vertexOffset + 2) = (s32)y;
-                        *(s16 *)(*(u8 **)(object + 0x20) + vertexOffset + 4) = (s32)z;
-                        vertexOffset += 0x10;
-                    } while (vertexIndex < *(u16 *)(object + 0x16));
-                }
-                func_10023A10(*(void **)(object + 0x20), *(void **)(object + 0x24),
-                             *(u16 *)(object + 0x16) * 0x10);
-            }
-            collisionSelectSet(2);
-            if ((object[0x6F] & 0x80) == 0x80 && (object[0x4F] & 0x60) != 0x20) {
-                D_800D37E0 = index;
-                func_150A44F0(1, &D_800D37E0, 1);
-            }
-            count = placedObjectCount;
-            index++;
-            offset += 0xA0;
-        } while (index < count);
-        index = 0;
+            func_10023A10(*(void **)(object + 0x20), *(void **)(object + 0x24), *(u16 *)(object + 0x16) * 0x10);
+        }
+        collisionSelectSet(2);
+        if ((object[0x6F] & 0x80) == 0x80 && (object[0x4F] & 0x60) != 0x20) {
+            D_800D37E0 = index;
+            func_150A44F0(1, &D_800D37E0, 1);
+        }
     }
-    offset = 0;
-    if (count > 0) {
-        do {
-            object = (u8 *)(offset + placedObjects);
-            if (object[0x6E] == 1) {
-            } else if ((object[0x6F] & 0x20) == 0x20) {
-                func_1510E7A4((s32)&hit, 0, (s32)&height, 0, (s32)&flags, 0,
-                             *(s16 *)(object + 0x10), (f32)*(s16 *)(object + 0x12), *(s16 *)(object + 0x14),
-                             (f32)*(s16 *)(object + 0x12), (u16)(index + 1), 0, D_800959D0, D_800959D4);
-                *(s32 *)(object + 0x80) = hit;
-                *(f32 *)(object + 0x84) = height;
-                count = placedObjectCount;
-            }
-            vertexIndex = index + 1;
-            index = vertexIndex;
-            offset += 0xA0;
-        } while (vertexIndex < count);
+    for (index = 0; index < placedObjectCount; index++) {
+        object = (u8 *)(placedObjects + index * 0xA0);
+        if (object[0x6E] == 1) {
+            continue;
+        }
+        if ((object[0x6F] & 0x20) == 0x20) {
+            func_1510E7A4((s32)&hit, 0, (s32)&height, 0, (s32)&flags, 0,
+                          *(s16 *)(object + 0x10), *(s16 *)(object + 0x12), *(s16 *)(object + 0x14),
+                          *(s16 *)(object + 0x12), index + 1, 0, -10000.0f, 20000.0f);
+            *(s32 *)(object + 0x80) = hit;
+            *(f32 *)(object + 0x84) = height;
+        }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150045C4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_30E90/func_150045C4.s")
 
 void func_150049A4(s8 *displayList, s32 vertexOffset, s32 matrixOffset) {
     s32 i;

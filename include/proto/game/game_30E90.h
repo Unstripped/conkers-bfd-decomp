@@ -8,6 +8,9 @@ void func_15004574(void);
 #ifndef PROTO_SKIP_func_150045BC
 void func_150045BC(void);
 #endif
+#ifndef PROTO_SKIP_func_150045C4
+void func_150045C4(s32);
+#endif
 #ifndef PROTO_SKIP_func_150049A4
 void func_150049A4(s8 *, s32, s32);
 #endif
