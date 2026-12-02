@@ -19,7 +19,9 @@ typedef struct Game184150Matrix {
 } Game184150Matrix;
 
 typedef struct Game184DF0Actor {
-    u8 pad0[0x14];
+    u8 pad0[4];
+    u8 model;
+    u8 pad5[0xF];
     f32 x;
     f32 y;
     f32 z;
@@ -41,62 +43,61 @@ extern Game184DF0Actor actors[];
 extern u8 matricesAreFixedPoint;
 extern u8 *modelInfoTable[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15184150 CURRENT (1794) */
-void func_15184150(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-    s32 kind;
+s32 func_15184150(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+    s32 model;
     Game184DF0Actor *actor;
-    Game184150Matrix *matrix;
-    u8 *model;
     s32 count;
     s32 i;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 radius;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    Game184150Matrix *matrices;
 
     actor = &actors[arg0];
-    kind = actor->pad0[4];
+    model = actor->model;
     *arg3 = 0.0f;
     *arg2 = 0.0f;
     *arg1 = 0.0f;
-    if (actor->matrices == 0 || matricesAreFixedPoint != 0) {
-        return;
+    if (actor->matrices == NULL || matricesAreFixedPoint) {
+        return 0;
     }
-    count = func_1502DB20(kind);
-    for (i = 0; i < count * 0x40; i += 0x40) {
-        matrix = (Game184150Matrix *) ((u8 *) actor->matrices + i);
-        x = matrix->values[12] - actor->x;
-        y = matrix->values[13] - actor->y;
-        z = matrix->values[14] - actor->z;
-        if (x < 0.0f) {
-            x = -x;
+    count = func_1502DB20(model);
+    for (i = 0; i < count; i++) {
+        matrices = actor->matrices;
+        dx = matrices[i].values[12];
+        dy = matrices[i].values[13];
+        dz = matrices[i].values[14];
+        dx -= actor->x;
+        dy -= actor->y;
+        dz -= actor->z;
+        if (dx < 0.0f) {
+            dx = -dx;
         }
-        if (*arg1 < x) {
-            *arg1 = x;
+        if (*arg1 < dx) {
+            *arg1 = dx;
         }
-        if (y < 0.0f) {
-            y = -y;
+        if (dy < 0.0f) {
+            dy = -dy;
         }
-        if (*arg2 < y) {
-            *arg2 = y;
+        if (*arg2 < dy) {
+            *arg2 = dy;
         }
-        if (z < 0.0f) {
-            z = -z;
+        if (dz < 0.0f) {
+            dz = -dz;
         }
-        if (*arg3 < z) {
-            *arg3 = z;
+        if (*arg3 < dz) {
+            *arg3 = dz;
         }
     }
     if (*arg1 == 0.0f || *arg2 == 0.0f || *arg3 == 0.0f) {
-        radius = actor->scaleXZ * (f32) *(s16 *)(modelInfoTable[actor->pad0[4]] + 0x1A);
-        *arg3 = radius;
-        *arg1 = radius;
-        model = modelInfoTable[actor->pad0[4]];
-        *arg2 = actor->scaleY * (f32) (*(s16 *)(model + 0x1E) + *(s16 *)(model + 0x1C));
+        dx = *(s16 *)(modelInfoTable[actor->model] + 0x1A);
+        dy = actor->scaleXZ * dx;
+        *arg3 = dy;
+        *arg1 = dy;
+        dx = *(s16 *)(modelInfoTable[actor->model] + 0x1C) + *(s16 *)(modelInfoTable[actor->model] + 0x1E);
+        *arg2 = actor->scaleY * dx;
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15184150 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1B1600/func_15184150.s")
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1B1600/func_15184368.s")
 
 typedef struct Game184DF0Camera {
@@ -108,7 +109,6 @@ typedef struct Game184DF0Camera {
 } Game184DF0Camera;
 
 s32 func_150AD9A0(s32, s32, s32);
-void func_15184150(s32, f32 *, f32 *, f32 *);
 extern Game184DF0Camera *cameras;
 extern f32 D_800A7378;
 extern f32 clipNearZ;

@@ -12,6 +12,9 @@ void func_1519F108(struct Game1CC440State *);
 #ifndef PROTO_SKIP_func_1519F168
 void func_1519F168(struct Game1CC440State *);
 #endif
+#ifndef PROTO_SKIP_func_1519F1C8
+s32 func_1519F1C8();
+#endif
 #ifndef PROTO_SKIP_func_1519F3B8
 void func_1519F3B8(void *);
 #endif

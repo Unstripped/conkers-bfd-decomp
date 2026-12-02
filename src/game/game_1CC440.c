@@ -184,25 +184,26 @@ extern f32 D_800A8CE8;
 extern f32 D_800A8CEC;
 extern u8 D_800AB414[][3];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1519F1C8 CURRENT (2508) */
-s32 func_1519F1C8(void *arg0, u8 arg1, ...) {
+s32 func_1519F1C8(arg0, arg1)
+    void *arg0;
+    u8 arg1;
+{
     u8 *actor;
+    u16 mode;
     Game1CC440Spawn spawn;
     Game1CC440Config config;
-    void *saved;
-    u8 color_id;
-    u8 *color;
     void *result;
+    u8 color_id;
 
     actor = *(u8 **)((u8 *)arg0 + 0x18);
     color_id = func_151D8E20();
+    config.owner = arg0;
     spawn.flags = 0x42;
     spawn.duration = 0x12C;
     spawn.field15 = 0xA;
     config.field2E = 0xC8;
-    config.field40 = 3;
-    config.owner = arg0;
     config.type = 6;
+    config.field40 = 3;
     config.field41 = 0x55;
     config.field42 = 3;
     config.field43 = 0x55;
@@ -220,30 +221,25 @@ s32 func_1519F1C8(void *arg0, u8 arg1, ...) {
     config.field3C = 1.0f;
     config.fieldC = 0.0f;
     config.field1C = 0.0f;
-    spawn.mode = arg1;
+    mode = arg1;
+    spawn.mode = mode;
     config.field4C = 1.5f;
     config.field20 = *(f32 *)(actor + 0x14);
     config.field24 = *(f32 *)(actor + 0x1C);
-    if (func_1519EF90((u8 *)&config, arg1 & 0xFF, (u8 *)&spawn.position) != 0) {
+    if (func_1519EF90((u8 *)&config, mode, (u8 *)&spawn.position) != 0) {
         config.position = spawn.position;
         spawn.flags |= 4;
     }
-    color = D_800AB414[color_id];
-    config.color[0] = color[0];
-    config.color[1] = color[1];
-    config.color[2] = color[2];
+    config.color[0] = D_800AB414[color_id][0];
+    config.color[1] = D_800AB414[color_id][1];
+    config.color[2] = D_800AB414[color_id][2];
     result = func_15147A80(&spawn, (void *)0x50, 0x24, 5, 5, 5, 0, 0,
                            (s32)((u8 *)arg0 + 0x34), 0xFF, 1);
-    if (result != 0) {
-        saved = result;
-        func_10022EC0(*(void **)((u8 *)result + 0x98), &config, 0x50U);
-        result = saved;
+    if (result != NULL) {
+        func_10022EC0(*(void **)((u8 *)result + 0x98), &config, 0x50);
     }
     return (s32)result;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1519F1C8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1CC440/func_1519F1C8.s")
-s32 func_1519F1C8(void *, u8, ...);
 
 void func_1519F3B8(void *arg0) {
     void *temp_v1;
@@ -378,7 +374,7 @@ s32 func_1519F4F0(u8 *arg0) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1CC440/func_1519FE6C.s")
 /* Call context: func_151A0928: unique active project prototype */
 void func_151A0928(void *);
-s32 func_1519F1C8(void *, u8, ...);                 /* extern */
+s32 func_1519F1C8(); // FAKE: callee prototype steer (func_151A084C passes stale a2/a3)
 
 void func_151A084C(u8 *arg0) {
     struct Lookup { Game1CC440Node *node; u8 mode; };
