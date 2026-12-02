@@ -55,7 +55,7 @@ typedef struct {
     u8 pad71[0x1];
     s16 field72;
     s16 field74;
-    u8 pad76[0x6];
+    u8 pad76[0x2];
 } FootParticle;
 
 typedef struct {
@@ -72,106 +72,93 @@ typedef struct {
 void *effectSpawn(void *, s32, s32, s32, u8, s32);
 void func_1514C2F0(f32, f32, f32, f32, u8, s8, s16, u8, s32, f32, s32, u8);
 f32 randomUnitFloat(void);
-extern f32 D_800A01D0, D_800A01D4, D_800A01D8, D_800A01DC, D_800A01E0;
 
 /* Raw callers select foot 0 or 1 and supply the active actor. */
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150C1260 CURRENT (6057) */
 void func_150C1260(FootActor *arg0, u8 arg1) {
-    f32 position[3];
-    FootParticle particle;
-    s32 sp128;
-    f32 sp124;
-    f32 sp80;
-    f32 temp_fs0;
-    f32 temp_fs1;
-    f32 temp_fs2;
-    f32 temp_fs4;
-    f32 temp_fs5;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    u8 temp_s0;
-    s32 temp_t6;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_s1;
-    void *temp_v0;
+    Vec3f position;
+    s32 index;
+    f32 average;
+    f32 radius;
+    FootParticle packet;
+    f32 speed;
+    f32 cosine;
+    f32 sine;
+    f32 size;
+    s32 count;
+    s32 direction;
+    void *result;
+    u8 angle;
 
-    temp_t6 = arg1 & 0xFF;
-    sp124 = (arg0->scaleX + arg0->scaleY) * 0.5f;
-    if (arg0 != 0) {
-        temp_v1 = arg0->transform;
-        if (temp_v1 != 0) {
-            switch (temp_t6) {                      /* irregular */
-            case 0:
-                sp128 = 0xD;
-                break;
-            case 1:
-                sp128 = 0x11;
-                break;
-            }
-            matrixGetTranslation(temp_v1, sp128, position);
-            temp_fv0 = sp124 * 80.0f;
-            sp80 = temp_fv0;
-            func_1514C2F0(position[0], arg0->height, position[2], temp_fv0, 0U, 0x10, 0x10, 0U, 0, temp_fv0 * 4.0f, 0, 0xFFU);
-            func_15165F80(-1, (s32) position[0], (s32) ((f32) (s32) arg0->height + 2.0f), (s32) position[2], 0xB, 0x13, 0, 0xFFU, 0);
-            particle.field56 = 5;
-            particle.field50 = 0x29E8;
-            particle.field58 = 0;
-            particle.field5C = 0;
-            particle.field60 = 0xFF;
-            particle.field61 = 1;
-            particle.field62 = 0;
-            particle.field63 = 0;
-            particle.field64 = 0;
-            particle.field65 = 0;
-            particle.field66 = 0;
-            particle.field67 = 0;
-            particle.field68 = 0;
-            particle.field6A = 1;
-            particle.owner = arg0;
-            particle.field1C = 1.0f;
-            particle.field20 = 1.0f;
-            particle.field24 = 1.0f;
-            particle.field4 = D_800A01D0;
-            particle.field48 = 0.0f;
-            particle.field4C = D_800A01D4;
-            particle.field72 = 0x10;
-            particle.field74 = 0xF;
-            particle.field70 = arg0->channel;
-            temp_v1_2 = (randomU32() & 7) + 5;
-            var_s1 = temp_v1_2 - 1;
-            if (temp_v1_2 != 0) {
-                temp_fs5 = D_800A01D8;
-                temp_fs4 = D_800A01DC;
-                do {
-                    temp_s0 = randomU32() & 0xFF;
-                    temp_fs0 = ((randomUnitFloat() * temp_fs4) + temp_fs5) * 18.0f * sp124;
-                    temp_fs1 = byteAngleSin((temp_s0 - 0x40) & 0xFF);
-                    temp_fs2 = byteAngleSin(temp_s0 & 0xFF);
-                    particle.field54 = (randomU32() & 0x1F) + 0xF;
-                    particle.field28 = (sp80 * temp_fs1) + position[0];
-                    particle.field38 = temp_fs0;
-                    particle.field2C = arg0->height + 2.0f;
-                    particle.field30 = (sp80 * temp_fs2) + position[2];
-                    particle.field34 = temp_fs0 * temp_fs1;
-                    particle.field3C = temp_fs0 * temp_fs2;
-                    temp_fv1 = ((randomUnitFloat() * temp_fs4) + temp_fs5) * sp124 * D_800A01E0;
-                    particle.field8 = temp_fv1;
-                    particle.fieldC = temp_fv1;
-                    particle.field0 = temp_fv1;
-                    particle.field10 = randomUnitFloat() * 360.0f;
-                    particle.field14 = randomUnitFloat() * 360.0f;
-                    particle.field18 = randomUnitFloat() * 360.0f;
-                    particle.field40 = 25.0f - (randomUnitFloat() * 50.0f);
-                    particle.field44 = 25.0f - (randomUnitFloat() * 50.0f);
-                    temp_v0 = effectSpawn(&particle, 3, 0xFF, 4, 0xFFU, 0);
-                    if (temp_v0 != 0) {
-                        *(f32 *)((u8 *)temp_v0 + 0x170) = (f32) arg0->height;
-                    }
-                } while (var_s1-- != 0);
-            }
+    average = (arg0->scaleX + arg0->scaleY) * 0.5f;
+    if (arg0 != NULL && arg0->transform != 0) {
+        switch (arg1) {
+        case 0:
+            index = 0xD;
+            break;
+        case 1:
+            index = 0x11;
+            break;
+        }
+        matrixGetTranslation((void *)arg0->transform, index, &position.x);
+        radius = average * 80.0f;
+        func_1514C2F0(position.x, arg0->height, position.z, radius, 0, 0x10, 0x10, 0, 0,
+                      radius * 4.0f, 0, 0xFF);
+        func_15165F80(-1, (s32)position.x, (s32)((f32)(s32)arg0->height + 2.0f),
+                      (s32)position.z, 0xB, 0x13, 0, 0xFF, 0);
+        packet.field56 = 5;
+        packet.field50 = 0x29E8;
+        packet.field58 = 0;
+        packet.field5C = 0;
+        packet.field60 = 0xFF;
+        packet.field61 = 1;
+        packet.field62 = 0;
+        packet.field63 = 0;
+        packet.field64 = 0;
+        packet.field65 = 0;
+        packet.field66 = 0;
+        packet.field67 = 0;
+        packet.field68 = 0;
+        packet.field6A = 1;
+        packet.owner = arg0;
+        packet.field1C = 1.0f;
+        packet.field20 = 1.0f;
+        packet.field24 = 1.0f;
+        packet.field4 = 0.4f;
+        packet.field48 = 0.0f;
+        packet.field4C = -0.9f;
+        packet.field70 = arg0->channel;
+        packet.field72 = 0x10;
+        packet.field74 = 0xF;
+        count = (randomU32() & 7) + 5;
+        direction = count - 1;
+        if (count != 0) {
+            do {
+                angle = randomU32() & 0xFF;
+                speed = (randomUnitFloat() * 0.9f + 0.1f) * 18.0f * average;
+                cosine = byteAngleSin(angle - 0x40);
+                sine = byteAngleSin(angle);
+                packet.field54 = (randomU32() & 0x1F) + 0xF;
+                packet.field28 = radius * cosine + position.x;
+                packet.field2C = arg0->height + 2.0f;
+                packet.field30 = radius * sine + position.z;
+                packet.field34 = speed * cosine;
+                packet.field38 = speed;
+                packet.field3C = speed * sine;
+                size = (randomUnitFloat() * 0.9f + 0.1f) * average * 2.23f;
+                packet.field8 = size;
+                packet.fieldC = size;
+                packet.field0 = size;
+                packet.field10 = randomUnitFloat() * 360.0f;
+                packet.field14 = randomUnitFloat() * 360.0f;
+                packet.field18 = randomUnitFloat() * 360.0f;
+                packet.field40 = 25.0f - randomUnitFloat() * 50.0f;
+                packet.field44 = 25.0f - randomUnitFloat() * 50.0f;
+                result = effectSpawn(&packet, 3, 0xFF, 4, 0xFF, 0);
+                if (result != NULL) {
+                    *(f32 *)((u8 *)result + 0x170) = arg0->height;
+                }
+            } while (direction--);
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150C1260 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_EE710/func_150C1260.s")
+
