@@ -11,7 +11,6 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#ifdef NON_MATCHING
 typedef struct Game103BE0Descriptor {
     s32 field00, field04;
     s16 field08, field0A;
@@ -94,10 +93,10 @@ void func_150D6730(void *arg0, u8 arg1, s32 arg2) {
     packet.scale = D_800A0AD0;
     do {
         packet.colors[7] = randomU32() % 156U + 0x64;
-        packet.field22 = randomU32() % 14U + 8;
-        packet.field0A = packet.field22;
-        packet.size1 = randomUnitFloat() * 207.0f + 238.0f;
-        packet.size2 = packet.size1;
+        packet.field0A = randomU32() % 14U + 8;
+        packet.field22 = packet.field0A;
+        packet.size2 = randomUnitFloat() * 207.0f + 238.0f;
+        packet.size1 = packet.size2;
         random1 = randomU32();
         random0 = randomU32();
         yawPitchRadiusToVector((s16)(random1 & 0xFF), (s16)(random0 % 36U - 0x19),
@@ -113,6 +112,7 @@ void func_150D6730(void *arg0, u8 arg1, s32 arg2) {
         }
         count--;
     } while (count > 0);
+    { typedef int D8ANT; } // FAKE: as1 block boundary right after the post-loop arg0 reload (keeps sw v0 next to lw v0)
     large.object = arg0;
     large.slot = *(u8 *)((u8 *)arg0 + 0x3B);
     large.field08 = 0.0f;
@@ -154,18 +154,14 @@ void func_150D6730(void *arg0, u8 arg1, s32 arg2) {
     burst.field66 = 0xFF;
     burst.velocity = D_800A5480;
     burst.field0A = 0x12C;
-    burst.size1 = 0.0f;
     burst.size2 = 0.0f;
+    burst.size1 = 0.0f;
     burst.field54 = 0.0f;
     random1 = (s32)func_15130280(&burst, 1, NULL, 0x1C, arg1, arg2);
     if (random1 != 0) {
         func_10022EC0((u8 *)random1 + 0xA8, &large, 0x1C);
     }
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_103BE0/func_150D6730.s")
-#endif
 void func_150D6C98(void *arg0, void *arg1) {
     *(f32 *)((u8 *)arg1 + 0) = (f32) *(f32 *)((u8 *)arg0 + 0x14);
     *(f32 *)((u8 *)arg1 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 0x18) + 60.0f);

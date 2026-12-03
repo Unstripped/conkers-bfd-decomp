@@ -4,8 +4,12 @@
 #include "types.h"
 #include "game_vec.h"
 struct D8HTrail;
+struct Game100810Follower;
 #ifndef PROTO_SKIP_func_150D3360
 void func_150D3360(void *, u8, s32);
+#endif
+#ifndef PROTO_SKIP_func_150D3A68
+s32 func_150D3A68(struct Game100810Follower *);
 #endif
 #ifndef PROTO_SKIP_func_150D3FD4
 s32 func_150D3FD4(struct D8HTrail *);

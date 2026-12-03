@@ -254,7 +254,6 @@ void func_150D3360(void *arg0, u8 arg1, s32 arg2) {
         }
     }
 }
-#ifdef NON_MATCHING
 typedef struct Game100810Beam {
     u8 pad0[0x34];
     Vec3f start;
@@ -314,10 +313,9 @@ s32 func_150D3A68(Game100810Follower *arg0) {
     f32 length;
     Vec3f direction;
     f32 *light;
-    s32 oldState;
+    u8 oldState;
     s32 index;
     s32 lean;
-    u8 *velocity;
 
     track = arg0->track;
     samples = arg0->samples;
@@ -371,16 +369,17 @@ s32 func_150D3A68(Game100810Follower *arg0) {
         default:
             break;
         }
-        delta.x = arg0->position.x - previous.x;
-        delta.y = arg0->position.y - previous.y;
-        delta.z = arg0->position.z - previous.z;
         {
+            typedef int D8ANT; // FAKE: scope .endb after vec3Length's track reload keeps the lw t0 right after the jal
+            delta.x = arg0->position.x - previous.x;
+            delta.y = arg0->position.y - previous.y;
+            delta.z = arg0->position.z - previous.z;
             length = vec3Length(&delta);
-            index = arg0->tail * 0x14 + (s32)samples;
-            ((Game100810Sample *)index)->position = arg0->position;
-            ((Game100810Sample *)index)->length = length;
-            ((Game100810Sample *)index)->weight = 100.0f;
         }
+        index = arg0->tail * 0x14 + (s32)samples;
+        ((Game100810Sample *)index)->position = arg0->position;
+        ((Game100810Sample *)index)->length = length;
+        ((Game100810Sample *)index)->weight = 100.0f;
         arg0->tail++;
         if (arg0->tail == arg0->capacity) {
             arg0->tail = 0;
@@ -424,7 +423,9 @@ s32 func_150D3A68(Game100810Follower *arg0) {
                     light[1] = D_800A0A04;
                 }
                 track->field18 = 50.0f;
-                if (track->state != oldState) {
+                if (oldState != track->state) {
+                    u8 *velocity;
+
                     if (func_1515C0F8((struct Game1890A0State *)actor, &velocity) == 0) {
                         velocity = (u8 *)&D_800A5480;
                     }
@@ -435,7 +436,7 @@ s32 func_150D3A68(Game100810Follower *arg0) {
                     light[1] = D_800A0A08;
                 }
                 track->field18 = 10.0f;
-                if (track->state != oldState) {
+                if (oldState != track->state) {
                 }
             } else {
                 track->field18 = 20.0f;
@@ -448,10 +449,6 @@ s32 func_150D3A68(Game100810Follower *arg0) {
     track->field14 = track->field14 + (track->field18 - track->field14) * D_800A0A0C;
     return 1;
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_100810/func_150D3A68.s")
-#endif
 extern f32 D_800A0A10;
 extern u8 D_800C35EA;
 extern void *cameras;
