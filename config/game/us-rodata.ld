@@ -698,8 +698,12 @@ SECTIONS
     .game_rodata_1b8f40 0x800A7410 (INFO) : SUBALIGN(4) { *game_1B8F40.o(.rodata) }
     /* func_1518BD60 literal: docs/evidence/data-layout/game_1b9210_float_constant.md. */
     .game_rodata_1b9210 0x800A7440 (INFO) : SUBALIGN(4) { *game_1B9210.o(.rodata) }
-    /* Forty and forty-two switch targets: docs/evidence/data-layout/game_ca630_jump_table.md. */
-    .game_rodata_ca630 0x8009F1AC (INFO) : SUBALIGN(4) { *game_CA630.o(.rodata) }
+    /* func_1509D180 slot template and switch table, func_1509D780 and func_1509D8FC switch tables:
+       docs/evidence/data-layout/game_ca630_jump_table.md. */
+    .game_rodata_ca630_0 0x8009F0D0 (INFO) : SUBALIGN(4) { *game_CA630.o(.rodata.ca630_0) }
+    .game_rodata_ca630_4 0x8009F0D4 (INFO) : SUBALIGN(4) { *game_CA630.o(.rodata.ca630_4) }
+    .game_rodata_ca630_d4 0x8009F1AC (INFO) : SUBALIGN(4) { *game_CA630.o(.rodata.ca630_d4) }
+    .game_rodata_ca630_174 0x8009F24C (INFO) : SUBALIGN(4) { *game_CA630.o(.rodata.ca630_174) }
     /* Ten switch targets: docs/evidence/data-layout/game_e4070_jump_table.md. */
     .game_rodata_e4070 0x8009FD00 (INFO) : SUBALIGN(4) { *game_E4070.o(.rodata) }
     /* The TU's own .bss, defined in C: docs/evidence/data-layout/game_e4070_bss.md. */
@@ -963,6 +967,10 @@ __game_rodata_19f150_0_base = ADDR(.game_rodata_19f150_0);
 __game_rodata_1a5c00_0_base = ADDR(.game_rodata_1a5c00_0);
 __game_rodata_ccd00_0_base = ADDR(.game_rodata_ccd00_0);
 __game_rodata_ccd00_5c_base = ADDR(.game_rodata_ccd00_5c) - 0x5C;
+__game_rodata_ca630_0_base = ADDR(.game_rodata_ca630_0);
+__game_rodata_ca630_4_base = ADDR(.game_rodata_ca630_4) - 0x4;
+__game_rodata_ca630_d4_base = ADDR(.game_rodata_ca630_d4) - 0xD4;
+__game_rodata_ca630_174_base = ADDR(.game_rodata_ca630_174) - 0x174;
 __game_rodata_1fc830_0_base = ADDR(.game_rodata_1fc830_0);
 ASSERT(SIZEOF(.game_rodata_433f0) == 0xA0, "game_433F0 rodata extent changed")
 ASSERT(SIZEOF(.game_rodata_58f80_0) == 0x100, "game_58F80 table at 80096DF8 extent changed")
@@ -1066,8 +1074,10 @@ ASSERT(SIZEOF(.game_rodata_1c0b10) == 0x10, "game_1C0B10 func_15193660 literal e
 __game_rodata_1c0b10_payload_size = 0x8;
 ASSERT(SIZEOF(.game_rodata_12f400) == 0xB0, "game_12F400 literal and table extent changed")
 __game_rodata_12f400_payload_size = 0xB0;
-ASSERT(SIZEOF(.game_rodata_ca630) == 0x150, "game_CA630 table extent changed")
-__game_rodata_ca630_payload_size = 0x148;
+ASSERT(SIZEOF(.game_rodata_ca630_0) == 0x4, "game_CA630 func_1509D180 slot template extent changed")
+ASSERT(SIZEOF(.game_rodata_ca630_4) == 0xD0, "game_CA630 func_1509D180 switch table extent changed")
+ASSERT(SIZEOF(.game_rodata_ca630_d4) == 0xA0, "game_CA630 func_1509D780 switch table extent changed")
+ASSERT(SIZEOF(.game_rodata_ca630_174) == 0xA8, "game_CA630 func_1509D8FC switch table extent changed")
 
 ASSERT(SIZEOF(.game_rodata_a9d90) == 0x210, "game_A9D90 table extent changed")
 __game_rodata_a9d90_payload_size = 0x20C;

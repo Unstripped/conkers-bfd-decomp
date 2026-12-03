@@ -2,7 +2,11 @@
 #ifndef PROTO_GAME_GAME_CA630_H
 #define PROTO_GAME_GAME_CA630_H
 #include "types.h"
+struct D8APScriptCmd;
 struct GameCA630Input;
+#ifndef PROTO_SKIP_func_1509D180
+s32 func_1509D180(s32, struct D8APScriptCmd *);
+#endif
 #ifndef PROTO_SKIP_func_1509D780
 s32 func_1509D780(s32, u8 *);
 #endif
