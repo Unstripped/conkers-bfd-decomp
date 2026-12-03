@@ -1096,12 +1096,145 @@ void cutsceneTrackSegmentPoints(void *points, void *keys, s32 key, s32 total) {
         ((Vec3f *)points)[3].z = ((Vec3f *)points)[2].z;
     }
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_15020388.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_15020878.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_15020EC4.s")
-
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
+
+void func_15020388(s32 track, s32 set) {
+    s32 i;
+    s32 k;
+    Vec3f points[4];
+    Vec3f pos[2];
+    u8 j;
+    f32 d[3];
+    f32 c[3];
+    f32 b[3];
+    f32 a[3];
+    f32 length;
+    f32 t;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s32 interp;
+
+    if (cutsceneTrackKeyCounts[set][track] >= 2) {
+        trackSplines[set][track].cachedKey = 0xFF;
+        length = 0.0f;
+        j = 0;
+        for (i = 0; i < cutsceneTrackKeyCounts[set][track] - 1; i++) {
+            interp = cutsceneTrackKeys[set][track][i].flags;
+            cutsceneTrackSegmentPoints(points, cutsceneTrackKeys[set][track], i, cutsceneTrackKeyCounts[set][track]);
+            trackSplines[set][track].keyTimes[i] = length;
+            if (interp == 0) {
+                for (k = 0; k < 3; k++) {
+                    a[k] = -0.5f * (&points[0].x)[k] + 1.5f * (&points[1].x)[k] + -1.5f * (&points[2].x)[k] +
+                              (&points[3].x)[k] * 0.5f;
+                    b[k] = (&points[0].x)[k] + -2.5f * (&points[1].x)[k] + 2.0f * (&points[2].x)[k] +
+                              (&points[3].x)[k] * -0.5f;
+                    c[k] = -0.5f * (&points[0].x)[k] + (&points[2].x)[k] * 0.5f;
+                    d[k] = (&points[1].x)[k];
+                }
+                for (k = 0; k < 3; k++) {
+                    (&pos[!j].x)[k] = d[k];
+                }
+                for (t = 0.01f; t <= 1.0f; t += 0.01f) {
+                    pos[j].x = ((a[0] * t + b[0]) * t + c[0]) * t + d[0];
+                    pos[j].y = ((a[1] * t + b[1]) * t + c[1]) * t + d[1];
+                    pos[j].z = ((a[2] * t + b[2]) * t + c[2]) * t + d[2];
+                    dx = pos[j].x - pos[!j].x;
+                    dy = pos[j].y - pos[!j].y;
+                    dx = dx * dx;
+                    dy = dy * dy;
+                    dz = pos[j].z - pos[!j].z;
+                    dz = dz * dz;
+                    dx += dy + dz;
+                    if (dx != 0.0f) {
+                        length += sqrtf(dx);
+                    }
+                    j ^= 1;
+                }
+            } else {
+                length += sqrtf((points[2].x - points[1].x) * (points[2].x - points[1].x) +
+                                (points[2].y - points[1].y) * (points[2].y - points[1].y) +
+                                (points[2].z - points[1].z) * (points[2].z - points[1].z));
+            }
+        }
+        trackSplines[set][track].keyTimes[i] = length;
+        trackSplines[set][track].duration = length;
+        trackSplines[set][track].cachedKey = 0xFF;
+    }
+}
+
+void func_15020878(s32 track, s32 key, s32 set) {
+    s32 i;
+    s32 k;
+    Vec3f points[4];
+    Vec3f pair[2];
+    u8 j;
+    f32 d[3];
+    f32 c[3];
+    f32 b[3];
+    f32 a[3];
+    f32 length;
+    f32 t;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    s32 interp;
+
+    if (key >= cutsceneTrackKeyCounts[set][track] - 1) {
+        return;
+    }
+    length = trackSplines[set][track].keyTimes[key];
+    j = 0;
+    interp = cutsceneTrackKeys[set][track][key].flags;
+    cutsceneTrackSegmentPoints(points, cutsceneTrackKeys[set][track], key, cutsceneTrackKeyCounts[set][track]);
+    if (interp == 0) {
+        for (k = 0; k < 3; k++) {
+            a[k] = -0.5f * (&points[0].x)[k] + 1.5f * (&points[1].x)[k] + -1.5f * (&points[2].x)[k] +
+                      (&points[3].x)[k] * 0.5f;
+            b[k] = (&points[0].x)[k] + -2.5f * (&points[1].x)[k] + 2.0f * (&points[2].x)[k] +
+                      (&points[3].x)[k] * -0.5f;
+            c[k] = -0.5f * (&points[0].x)[k] + (&points[2].x)[k] * 0.5f;
+            d[k] = (&points[1].x)[k];
+            trackSplines[set][track].coeff[0][k] = d[k];
+            trackSplines[set][track].coeff[1][k] = c[k];
+            trackSplines[set][track].coeff[2][k] = b[k];
+            trackSplines[set][track].coeff[3][k] = a[k];
+        }
+        trackSplines[set][track].sampleTimes[0] = length;
+        for (k = 0; k < 3; k++) {
+            (&pair[!j].x)[k] = d[k];
+        }
+        i = 1;
+        for (t = 0.01f; t <= 1.0f; t += 0.01f) {
+            pair[j].x = ((a[0] * t + b[0]) * t + c[0]) * t + d[0];
+            pair[j].y = ((a[1] * t + b[1]) * t + c[1]) * t + d[1];
+            pair[j].z = ((a[2] * t + b[2]) * t + c[2]) * t + d[2];
+            dx = pair[j].x - pair[!j].x;
+            dy = pair[j].y - pair[!j].y;
+            dx = dx * dx;
+            dy = dy * dy;
+            dz = pair[j].z - pair[!j].z;
+            dz = dz * dz;
+            dx += dy + dz;
+            if (dx != 0.0f) {
+                length += sqrtf(dx);
+            }
+            trackSplines[set][track].sampleTimes[i] = length;
+            j ^= 1;
+            i++;
+        }
+    } else {
+        length = trackSplines[set][track].keyTimes[key + 1] - length;
+        for (i = 0; i < 101; i++) {
+            trackSplines[set][track].sampleTimes[i] = ((f32)i * length) / 101.0f;
+        }
+    }
+    trackSplines[set][track].cachedKey = key;
+}
+
+#pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_15020EC4.s")
+
 extern u8 D_800D35DC;
 extern f32 D_80096A0C;
 void func_1506160C(u8 *, u8, u8, u8, u8);

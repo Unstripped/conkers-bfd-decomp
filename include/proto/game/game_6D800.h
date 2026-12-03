@@ -182,6 +182,9 @@ void func_15040A60(s32);
 #ifndef PROTO_SKIP_func_15040A6C
 void func_15040A6C(s32);
 #endif
+#ifndef PROTO_SKIP_func_15040A78
+void func_15040A78(u32, u32, u32);
+#endif
 #ifndef PROTO_SKIP_func_15040CC8
 void func_15040CC8(s32);
 #endif

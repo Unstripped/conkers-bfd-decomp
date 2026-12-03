@@ -137,8 +137,10 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_981E0 | 0x248 | 0x12C | 0x80099F68 | table, sites 0x7EC0 / 0x7EC8 | 75 targets (func_15072B44; continue unit 2026-11-26) |
 | game_49D30 | 0x0 | 0x4 | 0x800969C0 | pool (func_1501D044) | `4479C000` (999.0) |
 | game_49D30 | 0x4 | 0x4 | 0x800969D0 | pool (func_1501F72C) | `3C23D70A` (0.01) |
-| game_49D30 | 0x8 | 0xC | 0x80096A00 | pool (func_1502178C) | `C61C3C00 C61C4000 3C23D70A` (-9999.0, -10000.0, 0.01: the hoisted fill/sentinel constants of the D5G match; `D_80096A0C` 182.04445 stays extern; continue unit 2026-11-30) |
-| game_49D30 | 0x14 | 0x4 | 0x80096A14 | pool (func_15022024) | `C61C3C00` (-9999.0; round-24) |
+| game_49D30 | 0x8 | 0xC | 0x800969E0 | pool (func_15020388) | `3C23D70A 3C23D70A 3C23D70A` (0.01 three times; [record](game_49d30_float_constants.md); continue unit 2026-12-02) |
+| game_49D30 | 0x14 | 0x4 | 0x800969EC | pool (func_15020878) | `3C23D70A` (0.01; continue unit 2026-12-02) |
+| game_49D30 | 0x18 | 0xC | 0x80096A00 | pool (func_1502178C) | `C61C3C00 C61C4000 3C23D70A` (-9999.0, -10000.0, 0.01: the hoisted fill/sentinel constants of the D5G match; `D_80096A0C` 182.04445 stays extern; continue unit 2026-11-30) |
+| game_49D30 | 0x24 | 0x4 | 0x80096A14 | pool (func_15022024) | `C61C3C00` (-9999.0; round-24) |
 | game_1865D0 | 0x0 | 0x20 | 0x800A63C4 | pool (func_15159C08) | 8 words ([record](game_1865d0_float_constants.md); round-23) |
 | game_1865D0 | 0x20 | 0xC | 0x800A6414 | pool (func_1515AB88) | `3DA3D70A 3DCCCCCD 3E19999A` (unchanged) |
 | game_197F20 | 0x0 | 0x8 | 0x800A6DBC | pool (func_1516CC58) | `3C23D70A 3C8EFA35` (0.01, 0.017453292; round-23) |
