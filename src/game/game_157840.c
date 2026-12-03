@@ -9,23 +9,37 @@
  * TODO: Implement these source-unit functions:
  * - func_1512A390
  * - func_1512AD54
- * - func_1512B1B8
- * - func_1512C20C
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_157840/func_1512A390.s")
-typedef union Game157840Record {
-    u8 bytes[8];
+typedef struct Game157840Record {
     s16 halves[4];
 } Game157840Record;
+
+/* One edge probe of a view: its state, the sample offset of the last hit, its trend and depth. */
+typedef struct Game157840Probe {
+    u8 state;
+    u8 trend;
+    u8 previousTrend;
+    u8 pad03;
+    s32 value;
+    s32 depth;
+} Game157840Probe;
+
+/* D_800DC0C0 holds one 0x4C-byte probe set per player view. */
+typedef struct Game157840ProbeSet {
+    Game157840Probe slots[4];
+    u8 side;
+    u8 pad31[0x1B];
+} Game157840ProbeSet;
 
 void func_100226F0(void *, s32);
 extern s32 maxPlayerIndex;
 extern Game157840Record D_80089590[];
 extern s32 currentLevel;
-extern u8 D_800DC0C0;
+extern Game157840ProbeSet D_800DC0C0[4];
 extern Game157840Record D_800DC200[4][4];
 
 void func_1512ABF8(void) {
@@ -47,27 +61,26 @@ void func_1512ABF8(void) {
             column++;
         }
     }
-    func_100226F0(&D_800DC0C0, 0x130);
+    func_100226F0(D_800DC0C0, sizeof(D_800DC0C0));
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_157840/func_1512AD54.s")
 void func_1512AD54(void *);
 extern u8 gamePaused;
 extern u8 D_800C3671;
 
-void func_1512B100(void *arg0) {
+void func_1512B100(void *camera) {
     u8 *base;
     s32 state;
     s32 flags;
 
-    base = (u8 *)arg0;
+    base = (u8 *)camera;
     state = *(s32 *)(base + 0x2C);
     if ((state & ~0x100) && (gamePaused == 0) && (D_800C3671 == 0)) {
         if (state != 0x40) {
             flags = *(s32 *)(base + 0x84);
-            if ((flags & 8) && !(flags & 0x200) && (*(u8 *)(base + 0x23C) == 0)) {
-                flags = *(s32 *)(base + 0x5F0);
-                if (!(flags & 0x80) && !(flags & 0x40)) {
-                    func_1512AD54(arg0);
+            if ((flags & 8) && !(flags & 0x200) && (base[0x23C] == 0)) {
+                if (!(*(s32 *)(base + 0x5F0) & 0x80) && !(*(s32 *)(base + 0x5F0) & 0x40)) {
+                    func_1512AD54(camera);
                     return;
                 }
             }
@@ -77,22 +90,17 @@ void func_1512B100(void *arg0) {
         *(s16 *)(base + 0x5FE) = 0x3C;
     }
 }
-s32 func_1512B630(void *, u8 *, s32, s32, s32, s32);
-extern u8 D_80089630[];
+s32 func_1512B630(u8 *, Game157840Probe *, s32, s32, s32, s32);
 
 /* Packed height sample decoding table: value = base + (mantissa << shift). */
-typedef struct D8WHeightScale {
+typedef struct Game157840HeightScale {
     s32 shift;
     s32 base;
-} D8WHeightScale;
+} Game157840HeightScale;
 
-/* D_800DC0C0 holds one 0x4C-byte probe set per player view. */
-typedef struct D8WProbeSet {
-    u8 left[0xC];
-    u8 right[0x40];
-} D8WProbeSet;
+extern Game157840HeightScale D_80089630[];
 
-void func_1512B1B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_1512B1B8(u8 *camera, s32 centerX, s32 unused, s32 referenceDepth) {
     s16 radius;
     s32 depths[640];
     s32 index;
@@ -102,22 +110,22 @@ void func_1512B1B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 start;
     s32 found;
 
-    record = &D_800DC200[arg0[0x23D]][*(s16 *)(arg0 + 0x1B4)];
+    record = &D_800DC200[camera[0x23D]][*(s16 *)(camera + 0x1B4)];
     radius = record->halves[0];
     targetY = record->halves[1];
-    *(f32 *)(arg0 + 0x60C) += ((f32)radius - *(f32 *)(arg0 + 0x60C)) * 0.05f;
-    radius = (s16)((f32)(s16)*(f32 *)(arg0 + 0x60C) + 0.5f);
-    *(f32 *)(arg0 + 0x610) += ((f32)targetY - *(f32 *)(arg0 + 0x610)) * 0.05f;
+    *(f32 *)(camera + 0x60C) += ((f32)radius - *(f32 *)(camera + 0x60C)) * 0.05f;
+    radius = (s16)((f32)(s16)*(f32 *)(camera + 0x60C) + 0.5f);
+    *(f32 *)(camera + 0x610) += ((f32)targetY - *(f32 *)(camera + 0x610)) * 0.05f;
     start = radius / 4;
     for (index = start; index < radius; index++) {
-        if (renderViews[arg0[0x23D]].left < (f32)(arg1 - index)) {
-            packed = (*(u16 **)(arg0 + 0x8BC))[arg1 - index];
+        if (renderViews[camera[0x23D]].left < (f32)(centerX - index)) {
+            packed = (*(u16 **)(camera + 0x8BC))[centerX - index];
             {
-                D8WHeightScale *scale;
+                Game157840HeightScale *scale;
 
-                scale = (D8WHeightScale *)(D_80089630 + (packed >> 13) * 8);
-                depths[radius - index] = arg3 - ((u32)(scale->base + (((packed >> 2) & 0x7FF) << scale->shift)) >> 3);
-                found = func_1512B630(arg0, ((D8WProbeSet *)&D_800DC0C0)[arg0[0x23D]].left, depths[radius - index], index, radius * 3 / 4, 0);
+                scale = &D_80089630[packed >> 13];
+                depths[radius - index] = referenceDepth - ((u32)(scale->base + (((packed >> 2) & 0x7FF) << scale->shift)) >> 3);
+                found = func_1512B630(camera, &D_800DC0C0[camera[0x23D]].slots[0], depths[radius - index], index, radius * 3 / 4, 0);
             }
             if (found != 0) {
                 index = radius;
@@ -125,14 +133,14 @@ void func_1512B1B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     }
     for (index = start; index < radius; index++) {
-        if ((f32)(arg1 + index) < renderViews[arg0[0x23D]].right) {
-            packed = (*(u16 **)(arg0 + 0x8BC))[arg1 + index];
+        if ((f32)(centerX + index) < renderViews[camera[0x23D]].right) {
+            packed = (*(u16 **)(camera + 0x8BC))[centerX + index];
             {
-                D8WHeightScale *scale;
+                Game157840HeightScale *scale;
 
-                scale = (D8WHeightScale *)(D_80089630 + (packed >> 13) * 8);
-                depths[index + radius] = arg3 - ((u32)(scale->base + (((packed >> 2) & 0x7FF) << scale->shift)) >> 3);
-                found = func_1512B630(arg0, ((D8WProbeSet *)&D_800DC0C0)[arg0[0x23D]].right, depths[index + radius], index, radius * 3 / 4, 0);
+                scale = &D_80089630[packed >> 13];
+                depths[index + radius] = referenceDepth - ((u32)(scale->base + (((packed >> 2) & 0x7FF) << scale->shift)) >> 3);
+                found = func_1512B630(camera, &D_800DC0C0[camera[0x23D]].slots[1], depths[index + radius], index, radius * 3 / 4, 0);
             }
             if (found != 0) {
                 index = radius;
@@ -141,77 +149,62 @@ void func_1512B1B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-s32 func_1512B53C(u8 *arg0) {
-    if (*(s16 *)(arg0 + 0x5FC) != 0) {
+s32 func_1512B53C(u8 *camera) {
+    if (*(s16 *)(camera + 0x5FC) != 0) {
         s32 i;
 
-        *(s16 *)(arg0 + 0x5F8) = 1;
-        for (i = 0; i < renderViews[arg0[0x23D]].width; i++) {
-            (*(u16 **)(arg0 + 0x8BC))[i] = 0xFFFC;
+        *(s16 *)(camera + 0x5F8) = 1;
+        for (i = 0; i < renderViews[camera[0x23D]].width; i++) {
+            (*(u16 **)(camera + 0x8BC))[i] = 0xFFFC;
         }
-        *(f32 *)(arg0 + 0x60C) = 0.0f;
-        *(s16 *)(arg0 + 0x5FC) -= 1;
+        *(f32 *)(camera + 0x60C) = 0.0f;
+        *(s16 *)(camera + 0x5FC) -= 1;
         return 1;
     }
     return 0;
 }
-void func_1512B5FC(void *arg0, s32 arg1, s32 arg2) {
-    *(u8 *)((u8 *)arg0 + 2) = (u8) *(u8 *)((u8 *)arg0 + 1);
-    if (*(s32 *)((u8 *)arg0 + 4) < arg1) {
-        *(u8 *)((u8 *)arg0 + 1) = 0U;
+void func_1512B5FC(Game157840Probe *probe, s32 value, s32 depth) {
+    probe->previousTrend = probe->trend;
+    if (probe->value < value) {
+        probe->trend = 0;
     } else {
-        *(u8 *)((u8 *)arg0 + 1) = 1U;
+        probe->trend = 1;
     }
-    *(s32 *)((u8 *)arg0 + 8) = arg2;
-    *(s32 *)((u8 *)arg0 + 4) = arg1;
+    probe->depth = depth;
+    probe->value = value;
 }
-extern u8 D_800DC204[];
-extern u8 D_800DC206[];
 
-s32 func_1512B630(void *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s16 var_v0;
+s32 func_1512B630(u8 *camera, Game157840Probe *probe, s32 depth, s32 index, s32 arg4, s32 arg5) {
+    s16 threshold;
 
     if (arg5 == 0) {
-        var_v0 = *(s16 *)(D_800DC204 + (*(s16 *)((u8 *)arg0 + 0x1B4) << 3) + (*(u8 *)((u8 *)arg0 + 0x23D) << 5));
+        threshold = D_800DC200[camera[0x23D]][*(s16 *)(camera + 0x1B4)].halves[2];
     } else {
-        var_v0 = *(s16 *)(D_800DC206 + (*(s16 *)((u8 *)arg0 + 0x1B4) << 3) + (*(u8 *)((u8 *)arg0 + 0x23D) << 5));
+        threshold = D_800DC200[camera[0x23D]][*(s16 *)(camera + 0x1B4)].halves[3];
     }
-    if (*(s32 *)((u8 *)arg0 + 0x84) & 0x8000) {
-        var_v0 *= 2;
+    if (*(s32 *)(camera + 0x84) & 0x8000) {
+        threshold *= 2;
     }
-    if ((var_v0 < arg2) && (arg3 < arg4)) {
-        arg1[0] = 2;
-        func_1512B5FC(arg1, arg3, arg2);
+    if ((threshold < depth) && (index < arg4)) {
+        probe->state = 2;
+        func_1512B5FC(probe, index, depth);
         return 1;
     }
-    if ((var_v0 < arg2) && (arg4 < arg3)) {
-        arg1[0] = 1;
-        func_1512B5FC(arg1, arg3, arg2);
+    if ((threshold < depth) && (arg4 < index)) {
+        probe->state = 1;
+        func_1512B5FC(probe, index, depth);
         return 1;
     }
-    arg1[1] = 0;
-    arg1[0] = 0;
-    *(u32 *)(arg1 + 8) = 0xFFFC;
+    probe->trend = 0;
+    probe->state = 0;
+    probe->depth = 0xFFFC;
     return 0;
 }
 extern f32 D_800A367C, D_800A3680, D_800A3684;
 extern s32 frameTicks;
 
-typedef struct Game1512B730Slot {
-    u8 state;
-    u8 pad01[3];
-    s32 value;
-    u8 pad08[4];
-} Game1512B730Slot;
-
-typedef struct Game1512B730Entry {
-    Game1512B730Slot slots[4];
-    u8 side;
-    u8 pad31[0x1B];
-} Game1512B730Entry;
-
-s32 func_1512B730(u8 *arg0, f32 *arg1, s32 arg2) {
-    Game1512B730Entry *table = (Game1512B730Entry *)&D_800DC0C0;
+s32 func_1512B730(u8 *camera, f32 *offset, s32 unused) {
+    Game157840ProbeSet *table = D_800DC0C0;
     s32 result;
     u8 first;
     u8 second;
@@ -222,85 +215,85 @@ s32 func_1512B730(u8 *arg0, f32 *arg1, s32 arg2) {
     s32 timer;
 
     result = 0;
-    first = table[arg0[0x23D]].slots[0].state;
-    second = table[arg0[0x23D]].slots[1].state;
-    third = table[arg0[0x23D]].slots[2].state;
-    fourth = table[arg0[0x23D]].slots[3].state;
-    low = (f32)table[arg0[0x23D]].slots[0].value + 1.0f;
-    high = (f32)table[arg0[0x23D]].slots[1].value + 1.0f;
+    first = table[camera[0x23D]].slots[0].state;
+    second = table[camera[0x23D]].slots[1].state;
+    third = table[camera[0x23D]].slots[2].state;
+    fourth = table[camera[0x23D]].slots[3].state;
+    low = (f32)table[camera[0x23D]].slots[0].value + 1.0f;
+    high = (f32)table[camera[0x23D]].slots[1].value + 1.0f;
     if ((first == 2) && (second != 2)) {
-        table[arg0[0x23D]].side = 0;
+        table[camera[0x23D]].side = 0;
     } else if ((first != 2) && (second == 2)) {
-        table[arg0[0x23D]].side = 1;
+        table[camera[0x23D]].side = 1;
     }
     if ((third == 2) && (fourth != 2)) {
-        table[arg0[0x23D]].side = 2;
+        table[camera[0x23D]].side = 2;
     } else if ((third != 2) && (fourth == 2)) {
-        table[arg0[0x23D]].side = 3;
+        table[camera[0x23D]].side = 3;
     }
     if ((first == 2) || (second == 2)) {
-        f32 base = (f32)(*(s16 *)D_800DC200[arg0[0x23D]][*(s16 *)(arg0 + 0x1B4)].bytes + 1);
+        f32 base = (f32)(D_800DC200[camera[0x23D]][*(s16 *)(camera + 0x1B4)].halves[0] + 1);
         if ((first == 2) && (second == 2)) {
-            if ((*(u8 **)(arg0 + 0x3D0))[0xAD] != 1) {
-                if ((*(u8 **)(arg0 + 0x3D4))[0x120] == 0) {
-                    *(s16 *)(arg0 + 0x5FE) -= frameTicks;
-                    if (*(s16 *)(arg0 + 0x5FE) < 0) {
-                        *(s16 *)(arg0 + 0x5FE) = 0;
+            if ((*(u8 **)(camera + 0x3D0))[0xAD] != 1) {
+                if ((*(u8 **)(camera + 0x3D4))[0x120] == 0) {
+                    *(s16 *)(camera + 0x5FE) -= frameTicks;
+                    if (*(s16 *)(camera + 0x5FE) < 0) {
+                        *(s16 *)(camera + 0x5FE) = 0;
                     }
                 }
             }
-            if (*(s32 *)(arg0 + 0x2C) != 0x80) {
-                *(s16 *)(arg0 + 0x3F0) = 0x1E;
+            if (*(s32 *)(camera + 0x2C) != 0x80) {
+                *(s16 *)(camera + 0x3F0) = 0x1E;
             }
-            if (table[arg0[0x23D]].slots[1].value < table[arg0[0x23D]].slots[0].value) {
-                *arg1 = base - low;
-            } else if (table[arg0[0x23D]].slots[0].value < table[arg0[0x23D]].slots[1].value) {
-                *arg1 = high - base;
-            } else if (table[arg0[0x23D]].side == 0) {
-                *arg1 = base - low;
+            if (table[camera[0x23D]].slots[1].value < table[camera[0x23D]].slots[0].value) {
+                *offset = base - low;
+            } else if (table[camera[0x23D]].slots[0].value < table[camera[0x23D]].slots[1].value) {
+                *offset = high - base;
+            } else if (table[camera[0x23D]].side == 0) {
+                *offset = base - low;
             } else {
-                *arg1 = high - base;
+                *offset = high - base;
             }
         } else {
-            *(s16 *)(arg0 + 0x3F0) = 0;
-            *(s16 *)(arg0 + 0x5FE) = 0x3C;
-            if (table[arg0[0x23D]].slots[0].state == 2) {
-                if (arg0[0x23C] != 0) { // FAKE: identical arms keep the target's arg0[0x23C] test and duplicated blocks (merged form 82, variants.py best 87)
-                    *arg1 = base - ((f32)table[arg0[0x23D]].slots[0].value + 1.0f);
+            *(s16 *)(camera + 0x3F0) = 0;
+            *(s16 *)(camera + 0x5FE) = 0x3C;
+            if (table[camera[0x23D]].slots[0].state == 2) {
+                if (camera[0x23C] != 0) { // ORIG: target loads camera[0x23C] (lbu at 0x1512B96C, beqzl 0x1512B970) and keeps both identical arms (0x1512B978-0x1512B994, 0x1512B998-0x1512B9B4)
+                    *offset = base - ((f32)table[camera[0x23D]].slots[0].value + 1.0f);
                 } else {
-                    *arg1 = base - ((f32)table[arg0[0x23D]].slots[0].value + 1.0f);
+                    *offset = base - ((f32)table[camera[0x23D]].slots[0].value + 1.0f);
                 }
-            } else if (arg0[0x23C] != 0) { // FAKE: identical arms, as above
-                *arg1 = ((f32)table[arg0[0x23D]].slots[1].value + 1.0f) - base;
+            } else if (camera[0x23C] != 0) { // ORIG: target loads camera[0x23C] (lbu at 0x1512B9B8, delay-slot copy 0x1512B968; beqzl 0x1512B9BC) and keeps both identical arms (0x1512B9C4-0x1512B9E0, 0x1512B9E4-0x1512B9FC)
+                *offset = ((f32)table[camera[0x23D]].slots[1].value + 1.0f) - base;
             } else {
-                *arg1 = ((f32)table[arg0[0x23D]].slots[1].value + 1.0f) - base;
+                *offset = ((f32)table[camera[0x23D]].slots[1].value + 1.0f) - base;
             }
         }
         result = 1;
-        *(f32 *)(arg0 + 0x26C) = D_800A367C;
+        *(f32 *)(camera + 0x26C) = D_800A367C;
     } else {
-        table[arg0[0x23D]].slots[0].state = 4;
-        table[arg0[0x23D]].slots[1].state = 4;
-        *arg1 = *arg1 - *arg1 * D_800A3680;
-        *(s16 *)(arg0 + 0x5FE) = 0x3C;
+        table[camera[0x23D]].slots[0].state = 4;
+        table[camera[0x23D]].slots[1].state = 4;
+        *offset = *offset - *offset * D_800A3680;
+        *(s16 *)(camera + 0x5FE) = 0x3C;
     }
-    timer = *(s16 *)(arg0 + 0x3F0);
+    timer = *(s16 *)(camera + 0x3F0);
     if (timer != 0) {
-        *(s16 *)(arg0 + 0x3F0) = timer - frameTicks;
-        if (*(s16 *)(arg0 + 0x3F0) < 0) {
-            *(s16 *)(arg0 + 0x3F0) = 0;
+        *(s16 *)(camera + 0x3F0) = timer - frameTicks;
+        if (*(s16 *)(camera + 0x3F0) < 0) {
+            *(s16 *)(camera + 0x3F0) = 0;
         }
-        if (*(f32 *)(arg0 + 0x3F4) == -1.0f) {
-            *(f32 *)(arg0 + 0x3F4) = *(f32 *)(arg0 + 0x374);
-            *(f32 *)(arg0 + 0x3F8) = *(f32 *)(arg0 + 0x348);
-            *(f32 *)(arg0 + 0x374) = 150.0f;
-            *(f32 *)(arg0 + 0x348) = D_800A3684;
+        if (*(f32 *)(camera + 0x3F4) == -1.0f) {
+            *(f32 *)(camera + 0x3F4) = *(f32 *)(camera + 0x374);
+            *(f32 *)(camera + 0x3F8) = *(f32 *)(camera + 0x348);
+            *(f32 *)(camera + 0x374) = 150.0f;
+            *(f32 *)(camera + 0x348) = D_800A3684;
         }
-    } else if (*(f32 *)(arg0 + 0x3F4) != -1.0f) {
-        *(f32 *)(arg0 + 0x374) = *(f32 *)(arg0 + 0x3F4);
-        *(f32 *)(arg0 + 0x348) = *(f32 *)(arg0 + 0x3F8);
-        *(f32 *)(arg0 + 0x3F4) = -1.0f;
-        *(f32 *)(arg0 + 0x3F8) = -1.0f;
+    } else if (*(f32 *)(camera + 0x3F4) != -1.0f) {
+        *(f32 *)(camera + 0x374) = *(f32 *)(camera + 0x3F4);
+        *(f32 *)(camera + 0x348) = *(f32 *)(camera + 0x3F8);
+        *(f32 *)(camera + 0x3F4) = -1.0f;
+        *(f32 *)(camera + 0x3F8) = -1.0f;
     }
     return result;
 }
@@ -337,195 +330,184 @@ extern u8 D_800CBDD2;
 extern u8 D_800CBDD3;
 extern u8 D_800CBDD4;
 
-void func_1512BB10(u8 *arg0) {
+void func_1512BB10(u8 *camera) {
     s32 savedDD3;
     s32 flag;
     Game1512BB10Probe probe;
-    s32 flags;
+    s32 hit;
     s32 savedFlag2;
     s32 savedFlag1;
     s32 savedDD4;
 
-    flags = *(s32 *) (arg0 + 0x84);
     flag = 0;
-    if (!(flags & 0x40000) && ((*(u8 **) (arg0 + 0x3D4))[0x95] == 0) &&
-        *(s32 *) (arg0 + 0x2C) != 0x40 && !(flags & 0x80) && !(flags & 0x200)) {
+    if (!(*(s32 *) (camera + 0x84) & 0x40000) && ((*(u8 **) (camera + 0x3D4))[0x95] == 0) &&
+        *(s32 *) (camera + 0x2C) != 0x40 && !(*(s32 *) (camera + 0x84) & 0x80) && !(*(s32 *) (camera + 0x84) & 0x200)) {
         savedFlag2 = D_80089120[2];
         savedFlag1 = D_80089120[1];
-        flags = *(s32 *) (arg0 + 0x5F0);
-        if (flags & 0x800) {
-            *(f32 *) (arg0 + 0x94C) = 20.0f;
-            *(f32 *) (arg0 + 0x950) = 40.0f;
-        } else if (flags & 0x10) {
-            *(f32 *) (arg0 + 0x94C) = 20.0f;
-            *(f32 *) (arg0 + 0x950) = 72.0f;
-        } else if (*(f32 *) (arg0 + 0x374) > 580.0f) {
-            *(f32 *) (arg0 + 0x94C) = 70.0f;
-            *(f32 *) (arg0 + 0x950) = 140.0f;
-        } else if (currentLevel == 0x31 && arg0[0x23E] == 3) {
+        if (*(s32 *) (camera + 0x5F0) & 0x800) {
+            *(f32 *) (camera + 0x94C) = 20.0f;
+            *(f32 *) (camera + 0x950) = 40.0f;
+        } else if (*(s32 *) (camera + 0x5F0) & 0x10) {
+            *(f32 *) (camera + 0x94C) = 20.0f;
+            *(f32 *) (camera + 0x950) = 72.0f;
+        } else if (*(f32 *) (camera + 0x374) > 580.0f) {
+            *(f32 *) (camera + 0x94C) = 70.0f;
+            *(f32 *) (camera + 0x950) = 140.0f;
+        } else if (currentLevel == 0x31 && camera[0x23E] == 3) {
             flag = 1;
-            *(f32 *) (arg0 + 0x94C) = 20.0f;
-            *(f32 *) (arg0 + 0x950) = 50.0f;
+            *(f32 *) (camera + 0x94C) = 20.0f;
+            *(f32 *) (camera + 0x950) = 50.0f;
         } else {
-            if ((*(s16 *) (arg0 + 0x73C) != 0 && *(s16 *) (arg0 + 0x73C) != 1 && *(s16 *) (arg0 + 0x73C) != 3) ||
-                ((*(u8 **) (arg0 + 0x3D0))[0x102] != 0 &&
-                 (*(f32 *) (arg0 + 0x2B0) != *(f32 *) (*(u8 **) (arg0 + 0x3D0) + 0x14) ||
-                  *(f32 *) (arg0 + 0x2B8) != *(f32 *) (*(u8 **) (arg0 + 0x3D0) + 0x1C))) ||
-                (*(u8 **) (arg0 + 0x3D4))[0x1B3] != 0) {
-                *(f32 *) (arg0 + 0x94C) = 20.0f;
-                *(f32 *) (arg0 + 0x950) = 20.0f;
-            } else if ((*(u8 **) (arg0 + 0x3D0))[0x102] != 0) {
+            if ((*(s16 *) (camera + 0x73C) != 0 && *(s16 *) (camera + 0x73C) != 1 && *(s16 *) (camera + 0x73C) != 3) ||
+                ((*(u8 **) (camera + 0x3D0))[0x102] != 0 &&
+                 (*(f32 *) (camera + 0x2B0) != *(f32 *) (*(u8 **) (camera + 0x3D0) + 0x14) ||
+                  *(f32 *) (camera + 0x2B8) != *(f32 *) (*(u8 **) (camera + 0x3D0) + 0x1C))) ||
+                (*(u8 **) (camera + 0x3D4))[0x1B3] != 0) {
+                *(f32 *) (camera + 0x94C) = 20.0f;
+                *(f32 *) (camera + 0x950) = 20.0f;
+            } else if ((*(u8 **) (camera + 0x3D0))[0x102] != 0) {
                 flag = 1;
-                *(f32 *) (arg0 + 0x94C) = 25.0f;
-                *(f32 *) (arg0 + 0x950) = 30.0f;
+                *(f32 *) (camera + 0x94C) = 25.0f;
+                *(f32 *) (camera + 0x950) = 30.0f;
             } else {
-                *(f32 *) (arg0 + 0x94C) = 30.0f;
-                *(f32 *) (arg0 + 0x950) = 60.0f;
+                *(f32 *) (camera + 0x94C) = 30.0f;
+                *(f32 *) (camera + 0x950) = 60.0f;
             }
         }
-        if (arg0[0x23C] != 0) {
-            *(f32 *) (arg0 + 0x954) = 0.0f;
-            *(f32 *) (arg0 + 0x95C) = *(f32 *) (arg0 + 0x94C);
-            *(f32 *) (arg0 + 0x958) = 0.0f;
-            *(f32 *) (arg0 + 0x960) = *(f32 *) (arg0 + 0x950);
+        if (camera[0x23C] != 0) {
+            *(f32 *) (camera + 0x954) = 0.0f;
+            *(f32 *) (camera + 0x95C) = *(f32 *) (camera + 0x94C);
+            *(f32 *) (camera + 0x958) = 0.0f;
+            *(f32 *) (camera + 0x960) = *(f32 *) (camera + 0x950);
         } else {
-            springApproach((f32 *) (arg0 + 0x95C), *(f32 *) (arg0 + 0x94C), (f32 *) (arg0 + 0x954), 4.0f, 6.0f,
-                          *(f32 *) (arg0 + 0x7B4));
-            springApproach((f32 *) (arg0 + 0x960), *(f32 *) (arg0 + 0x950), (f32 *) (arg0 + 0x958), 4.0f, 6.0f,
-                          *(f32 *) (arg0 + 0x7B4));
+            springApproach((f32 *) (camera + 0x95C), *(f32 *) (camera + 0x94C), (f32 *) (camera + 0x954), 4.0f, 6.0f,
+                          *(f32 *) (camera + 0x7B4));
+            springApproach((f32 *) (camera + 0x960), *(f32 *) (camera + 0x950), (f32 *) (camera + 0x958), 4.0f, 6.0f,
+                          *(f32 *) (camera + 0x7B4));
         }
         probe.type = 0x2D;
-        probe.owner = arg0;
-        probe.x = *(f32 *) (arg0 + 0x2F8);
-        if (*(s32 *) (arg0 + 0x5F0) & 0x800) {
-            probe.y = *(f32 *) (arg0 + 0x18C) + *(f32 *) (arg0 + 0x2FC);
+        probe.owner = camera;
+        probe.x = *(f32 *) (camera + 0x2F8);
+        if (*(s32 *) (camera + 0x5F0) & 0x800) {
+            probe.y = *(f32 *) (camera + 0x18C) + *(f32 *) (camera + 0x2FC);
         } else {
-            probe.y = *(f32 *) (arg0 + 0x2FC);
+            probe.y = *(f32 *) (camera + 0x2FC);
         }
-        probe.z = *(f32 *) (arg0 + 0x300);
-        probe.field188 = *(s32 *) (arg0 + 0x644);
-        probe.field28 = probe.y - *(f32 *) (arg0 + 0x354);
-        probe.floor180 = *(f32 *) (arg0 + 0x354);
+        probe.z = *(f32 *) (camera + 0x300);
+        probe.field188 = *(s32 *) (camera + 0x644);
+        probe.field28 = probe.y - *(f32 *) (camera + 0x354);
+        probe.floor180 = *(f32 *) (camera + 0x354);
         probe.field20 = 0.0f;
-        probe.field40 = *(f32 *) (arg0 + 0x37C);
-        if ((*(s32 *) (arg0 + 0x84) & 0x80000000) || currentLevel == 0x37) {
+        probe.field40 = *(f32 *) (camera + 0x37C);
+        if ((*(s32 *) (camera + 0x84) & 0x80000000) || currentLevel == 0x37) {
             D_80089120[2] = 0;
         }
-        if (*(s32 *) (arg0 + 0x84) & 0x10000) {
+        if (*(s32 *) (camera + 0x84) & 0x10000) {
             D_80089120[1] = 0;
         }
         D_800CBDD2 = 1;
         savedDD3 = D_800CBDD3;
-        if ((*(u8 **) (arg0 + 0x3D0))[0x102] != 0) {
+        if ((*(u8 **) (camera + 0x3D0))[0x102] != 0) {
             D_800CBDD3 = 1;
         } else {
             D_800CBDD3 = 0;
         }
         savedDD4 = D_800CBDD4;
-        if (arg0[0x23C] != 0 || (*(s32 *) (arg0 + 0x2C) == 0x100 && flag == 0)) {
+        if (camera[0x23C] != 0 || (*(s32 *) (camera + 0x2C) == 0x100 && flag == 0)) {
             D_800CBDD4 = 1;
         } else {
             D_800CBDD4 = 0;
         }
-        flags = func_15044380(*(f32 *) (arg0 + 0x304), *(f32 *) (arg0 + 0x308), *(f32 *) (arg0 + 0x30C), &probe, 0, 0);
+        hit = func_15044380(*(f32 *) (camera + 0x304), *(f32 *) (camera + 0x308), *(f32 *) (camera + 0x30C), &probe, 0, 0);
         D_800CBDD4 = savedDD4;
         D_800CBDD2 = 0;
         D_800CBDD3 = savedDD3;
         D_80089120[2] = savedFlag2;
         D_80089120[1] = savedFlag1;
-        if (flags != 0) {
-            arg0[0x3E8] = 0;
-            *(f32 *) (arg0 + 0x26C) = D_800A3688;
+        if (hit != 0) {
+            camera[0x3E8] = 0;
+            *(f32 *) (camera + 0x26C) = D_800A3688;
         } else {
-            arg0[0x3E8] = 1;
-            *(f32 *) (arg0 + 0x26C) += (1.0f - *(f32 *) (arg0 + 0x26C)) * D_800A368C;
+            camera[0x3E8] = 1;
+            *(f32 *) (camera + 0x26C) += (1.0f - *(f32 *) (camera + 0x26C)) * D_800A368C;
         }
-        *(f32 *) (arg0 + 0x2F8) = probe.x;
-        if (*(s32 *) (arg0 + 0x2C) != 0x100) {
-            if (*(s32 *) (arg0 + 0x5F0) & 0x800) {
-                *(f32 *) (arg0 + 0x2FC) = probe.y - *(f32 *) (arg0 + 0x18C);
+        *(f32 *) (camera + 0x2F8) = probe.x;
+        if (*(s32 *) (camera + 0x2C) != 0x100) {
+            if (*(s32 *) (camera + 0x5F0) & 0x800) {
+                *(f32 *) (camera + 0x2FC) = probe.y - *(f32 *) (camera + 0x18C);
             } else {
-                *(f32 *) (arg0 + 0x2FC) = probe.y;
+                *(f32 *) (camera + 0x2FC) = probe.y;
             }
         }
-        *(f32 *) (arg0 + 0x300) = probe.z;
-        if (currentLevel != 0x1B && flags != 0 && *(s32 *) (arg0 + 0x2C) != 0x100) {
+        *(f32 *) (camera + 0x300) = probe.z;
+        if (currentLevel != 0x1B && hit != 0 && *(s32 *) (camera + 0x2C) != 0x100) {
             f32 height;
-            func_1510E8BC(0, 0, &height, 0, 0, 0, *(f32 *) (arg0 + 0x2F8), *(f32 *) (arg0 + 0x2FC),
-                          *(f32 *) (arg0 + 0x300), *(f32 *) (arg0 + 0x308), 0, 0, D_800A3690,
-                          *(f32 *) (arg0 + 0x2FC), 1);
-            if (*(f32 *) (arg0 + 0x2FC) < height + 40.0f) {
-                *(f32 *) (arg0 + 0x2FC) = height + 40.0f;
+            func_1510E8BC(0, 0, &height, 0, 0, 0, *(f32 *) (camera + 0x2F8), *(f32 *) (camera + 0x2FC),
+                          *(f32 *) (camera + 0x300), *(f32 *) (camera + 0x308), 0, 0, D_800A3690,
+                          *(f32 *) (camera + 0x2FC), 1);
+            if (*(f32 *) (camera + 0x2FC) < height + 40.0f) {
+                *(f32 *) (camera + 0x2FC) = height + 40.0f;
             }
         }
     } else {
-        arg0[0x3E8] = 1;
+        camera[0x3E8] = 1;
     }
-    func_151236D0(arg0);
+    func_151236D0(camera);
 }
 void func_15123A54(u8 *);
 void func_1512C150(void *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-void func_1512C068(u8 *arg0) {
-    f32 temp_fa0;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    f32 var_fa1;
-    s32 temp_v0;
+void func_1512C068(u8 *camera) {
+    f32 dz;
+    f32 distance;
+    f32 dx;
+    f32 turnFactor;
+    s32 state;
 
-    if (*(f32 *)(arg0 + 0x390) < 180.0f) {
-        var_fa1 = 2.0f;
+    if (*(f32 *)(camera + 0x390) < 180.0f) {
+        turnFactor = 2.0f;
     } else {
-        var_fa1 = -2.0f;
+        turnFactor = -2.0f;
     }
-    temp_v0 = *(s32 *)(arg0 + 0x2C);
-    if ((temp_v0 != 0x80) && (temp_v0 != 0x40)) {
-        temp_fv1 = *(f32 *)(arg0 + 0x2F8) - *(f32 *)(arg0 + 0x2BC);
-        temp_fa0 = *(f32 *)(arg0 + 0x300) - *(f32 *)(arg0 + 0x2C4);
-        temp_fv0 = sqrtf((temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0));
-        *(f32 *)(arg0 + 0x370) = temp_fv0;
-        if (temp_fv0 < 42.0f) {
-            *(f32 *)(arg0 + 0x384) = *(f32 *)(arg0 + 0x37C) - 45.0f * var_fa1;
-            *(f32 *)(arg0 + 0x5CC) = 0.0f;
-            func_15123A54(arg0);
-            *(s32 *)(arg0 + 0x240) |= 2;
+    state = *(s32 *)(camera + 0x2C);
+    if ((state != 0x80) && (state != 0x40)) {
+        dx = *(f32 *)(camera + 0x2F8) - *(f32 *)(camera + 0x2BC);
+        dz = *(f32 *)(camera + 0x300) - *(f32 *)(camera + 0x2C4);
+        distance = sqrtf((dx * dx) + (dz * dz));
+        *(f32 *)(camera + 0x370) = distance;
+        if (distance < 42.0f) {
+            *(f32 *)(camera + 0x384) = *(f32 *)(camera + 0x37C) - 45.0f * turnFactor;
+            *(f32 *)(camera + 0x5CC) = 0.0f;
+            func_15123A54(camera);
+            *(s32 *)(camera + 0x240) |= 2;
         }
     }
-    func_1512C150(arg0);
+    func_1512C150(camera);
 }
-f32 angleDeltaDegrees(f32, f32);                        /* extern */
+f32 angleDeltaDegrees(f32, f32);
 extern f32 D_800A3694;
 extern f32 D_800A3698;
 
-void func_1512C150(void *arg0) {
-    f32 temp_fv0;
+void func_1512C150(void *camera) {
+    f32 delta;
 
-    *(f32 *)((u8 *)arg0 + 0x5CC) = (f32) (*(f32 *)((u8 *)arg0 + 0x5CC) + D_800A3694);
-    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x5CC);
-    if (temp_fv0 > 1.0f) {
-        *(f32 *)((u8 *)arg0 + 0x5CC) = 1.0f;
-    } else {
-        *(f32 *)((u8 *)arg0 + 0x5CC) = temp_fv0;
-    }
-    if (*(f32 *)((u8 *)arg0 + 0x5CC) == 1.0f) {
-        *(f32 *)((u8 *)arg0 + 0x384) = (f32) D_800A3698;
-        *(s32 *)((u8 *)arg0 + 0x240) = (s32) (*(s32 *)((u8 *)arg0 + 0x240) & ~2);
+    *(f32 *)((u8 *)camera + 0x5CC) += D_800A3694;
+    *(f32 *)((u8 *)camera + 0x5CC) = MIN(1.0f, *(f32 *)((u8 *)camera + 0x5CC));
+    if (*(f32 *)((u8 *)camera + 0x5CC) == 1.0f) {
+        *(f32 *)((u8 *)camera + 0x384) = D_800A3698;
+        *(s32 *)((u8 *)camera + 0x240) &= ~2;
         return;
     }
-    temp_fv0 = angleDeltaDegrees(*(f32 *)((u8 *)arg0 + 0x384),
-                            *(f32 *)((u8 *)arg0 + 0x37C));
-    *(f32 *)((u8 *)arg0 + 0x384) =
-        (temp_fv0 * *(f32 *)((u8 *)arg0 + 0x5CC)) +
-        *(f32 *)((u8 *)arg0 + 0x384);
+    delta = angleDeltaDegrees(*(f32 *)((u8 *)camera + 0x384), *(f32 *)((u8 *)camera + 0x37C));
+    *(f32 *)((u8 *)camera + 0x384) += delta * *(f32 *)((u8 *)camera + 0x5CC);
 }
-void func_1512C200(s32 arg0) {
+void func_1512C200(s32 unused) {
 
 }
-typedef union GameC20CVector {
+typedef struct GameC20CVector {
     f32 value[3];
-    u32 bits[3];
 } GameC20CVector;
 
 typedef struct GameC20CActor {
@@ -534,7 +516,7 @@ typedef struct GameC20CActor {
     u8 pad2B0[0x48];
     GameC20CVector current;
     u8 pad304[0x78];
-    f32 fallback_angle;
+    f32 headingDegrees;
     u8 pad380[0x5B0];
     f32 angle;
     u8 pad934[4];
@@ -551,41 +533,41 @@ f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 extern f32 D_800895B0;
 
-#define D8K_SQ(x) ((x) * (x))
+#define SQUARE(x) ((x) * (x))
 
-void func_1512C20C(GameC20CActor *arg0) {
-    if (arg0->pending) {
+void func_1512C20C(GameC20CActor *camera) {
+    if (camera->pending) {
         f32 distance;
-        f32 point[3];
+        GameC20CVector point;
         GameC20CVector direction;
         GameC20CVector unused;
         f32 delta;
 
-        delta = sqrtf(D8K_SQ(arg0->current.value[2] - arg0->anchor.value[2]) +
-                      D8K_SQ(arg0->current.value[0] - arg0->anchor.value[0]));
-        *(GameC20CVector *)point = arg0->current;
-        if (delta < arg0->radius) {
+        distance = sqrtf(SQUARE(camera->current.value[2] - camera->anchor.value[2]) +
+                         SQUARE(camera->current.value[0] - camera->anchor.value[0]));
+        point = camera->current;
+        if (distance < camera->radius) {
             GameC20CVector previous;
             f32 opposite;
             f32 angle;
 
-            previous = arg0->previous;
+            previous = camera->previous;
             previous.value[1] = 0.0f;
-            point[1] = 0.0f;
-            arg0->anchor.value[1] = 0.0f;
-            vec3UnitDirection(&arg0->anchor, point, &direction);
+            point.value[1] = 0.0f;
+            camera->anchor.value[1] = 0.0f;
+            vec3UnitDirection(&camera->anchor, &point, &direction);
             opposite = func_15048FC8(direction.value) - 180.0f;
             wrapDegreesInPlace(&opposite);
-            vec3UnitDirection(&previous, point, &unused);
-            vec3Scale(&direction, arg0->radius, &direction);
-            point[0] = direction.value[0] + arg0->anchor.value[0];
-            point[1] = 0.0f;
-            point[2] = direction.value[2] + arg0->anchor.value[2];
-            distance = sqrtf(D8K_SQ(previous.value[2] - point[2]) + D8K_SQ(previous.value[0] - point[0]));
-            vec3Delta(point, &previous, &direction);
+            vec3UnitDirection(&previous, &point, &unused);
+            vec3Scale(&direction, camera->radius, &direction);
+            point.value[0] = direction.value[0] + camera->anchor.value[0];
+            point.value[1] = 0.0f;
+            point.value[2] = direction.value[2] + camera->anchor.value[2];
+            distance = sqrtf(SQUARE(previous.value[2] - point.value[2]) + SQUARE(previous.value[0] - point.value[0]));
+            vec3Delta(&point, &previous, &direction);
             angle = func_15048FC8(direction.value);
             wrapDegreesInPlace(&angle);
-            arg0->angle = angle;
+            camera->angle = angle;
             delta = angleDeltaDegrees(opposite, angle);
             if (fabsf(delta) < 35.0f) {
                 if (delta <= 0.0f) {
@@ -593,22 +575,22 @@ void func_1512C20C(GameC20CActor *arg0) {
                 } else {
                     delta = -5.0f;
                 }
-                func_1508EF80(point, arg0->anchor.value, delta, point);
+                func_1508EF80(point.value, camera->anchor.value, delta, point.value);
             }
             D_800895B0 = distance;
-            point[1] = arg0->current.value[1];
-            arg0->current = *(GameC20CVector *)point;
+            point.value[1] = camera->current.value[1];
+            camera->current = point;
         } else {
             D_800895B0 = 0.0f;
-            arg0->angle = arg0->fallback_angle;
+            camera->angle = camera->headingDegrees;
         }
     } else {
         D_800895B0 = 0.0f;
-        arg0->angle = 0.0f;
+        camera->angle = 0.0f;
     }
-    arg0->pending = 0;
+    camera->pending = 0;
 }
 
-s32 func_1512C47C(s32 arg0) {
+s32 func_1512C47C(s32 unused) {
     return 1;
 }
