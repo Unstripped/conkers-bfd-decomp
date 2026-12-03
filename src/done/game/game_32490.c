@@ -8,8 +8,6 @@
 void func_10004074(s32);
 void *func_10003C40(s32, s32, s32, s32);
 s32 func_1502B7F0(s32 *, s32, ...);
-extern s32 proximitySpheres;
-extern u32 proximitySphereCount;
 
 typedef struct {
     f32 x;
@@ -24,13 +22,16 @@ typedef struct {
     s16 x;
     s16 y;
     s16 z;
-    s16 unk6;
+    u16 flags;
     u32 rsq;
     s16 unkC;
     s16 xmax;
     s16 xmin;
     s16 unk12;
 } Game32490Out;
+
+extern Game32490Out *proximitySpheres;
+extern u32 proximitySphereCount;
 
 s32 proximitySpheresLoad(s32 arg0) {
     Game32490In *source;
@@ -39,19 +40,19 @@ s32 proximitySpheresLoad(s32 arg0) {
 
     source = NULL;
     i = 0;
-    count = func_1502B7F0((s32 *)&source, 3, 0xC, arg0, 3) / 24U;
-    proximitySpheres = (s32)func_10003C40(count * 20, 1, 1, 0);
+    count = func_1502B7F0((s32 *)&source, 3, 0xC, arg0, 3) / sizeof(Game32490In);
+    proximitySpheres = func_10003C40(count * sizeof(Game32490Out), 1, 1, 0);
     proximitySphereCount = count;
     while (count > 0) {
-        ((Game32490Out *)proximitySpheres)[i].x = source[i].x;
-        ((Game32490Out *)proximitySpheres)[i].y = source[i].y;
-        ((Game32490Out *)proximitySpheres)[i].z = source[i].z;
-        ((Game32490Out *)proximitySpheres)[i].unk6 = 0;
-        ((Game32490Out *)proximitySpheres)[i].rsq = source[i].r * source[i].r;
-        ((Game32490Out *)proximitySpheres)[i].unkC = source[i].unk10;
-        ((Game32490Out *)proximitySpheres)[i].xmax = source[i].x + source[i].r;
-        ((Game32490Out *)proximitySpheres)[i].xmin = source[i].x - source[i].r;
-        ((Game32490Out *)proximitySpheres)[i].unk12 = source[i].unk14;
+        proximitySpheres[i].x = source[i].x;
+        proximitySpheres[i].y = source[i].y;
+        proximitySpheres[i].z = source[i].z;
+        proximitySpheres[i].flags = 0;
+        proximitySpheres[i].rsq = source[i].r * source[i].r;
+        proximitySpheres[i].unkC = source[i].unk10;
+        proximitySpheres[i].xmax = source[i].x + source[i].r;
+        proximitySpheres[i].xmin = source[i].x - source[i].r;
+        proximitySpheres[i].unk12 = source[i].unk14;
         count--;
         i++;
     }

@@ -80,9 +80,11 @@ s32 func_150535F4(u8 *arg0) {
 /* Call context: func_1506160C: unique active project prototype */
 void func_1506160C(u8 *, u8, u8, u8, u8);
 
-void func_15053694(u8 *arg0) {
-    *(s32 *)(arg0 + 0) = 8;
-    *(s16 *)(arg0 + 0xE4) = 0;
-    *(s16 *)(arg0 + 0xE6) = 0;
-    func_1506160C(arg0, 6, 0, 0, 0U);
+void func_15053694(u8 *self) {
+    struct127 *actor = (struct127 *)self;
+
+    actor->interaction_state = 8;
+    actor->unkE4 = 0;
+    actor->unkE6 = 0;
+    func_1506160C(self, 6, 0, 0, 0);
 }

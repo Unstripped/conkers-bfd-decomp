@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game_vec.h"
 
 /*
  * Reviewed source unit: src/game/game_203E20.c
@@ -142,7 +143,6 @@ void func_151D69B4(void *arg0, void *arg1) {
         func_15150178(&secondary.field00, &secondary.position[0], &hit, 0xFFU, 1);
     }
 }
-typedef struct { s32 words[3]; } Game203E20Copy3;
 typedef struct {
     s8 type, field1, field2, field3, field4, pad5;
     s16 lifetime;
@@ -152,7 +152,7 @@ typedef struct {
     u8 field38, pad39[3];
     void *owner;
     u8 mode, enabled, pad42[2];
-    Game203E20Copy3 position;
+    Vec3f position;
     u8 pad50[4];
     s16 field54, field56;
 } Game203E20Spawn;
@@ -163,19 +163,19 @@ typedef struct {
     s16 fieldC, fieldE;
 } Game203E20Payload;
 typedef struct {
-    s32 variant;
+    s32 label;
     Game203E20Payload payload;
 } Game203E20SpawnWork;
 
 void *func_10022EC0(void *, const void *, u32);
 s32 func_150859AC(s16, s16);
-s32 effectModelSpawn(s32, s32, f32, s32, s32, s32, s32, s32);
+s32 effectModelSpawn(s32, s32, f32, s32, s32, s32, u8, s32);
 void *flagNodeData(s32);
-void *func_150CFF10(u8, u8 *, s16, s32, s8, u8, u8, s32);
-extern Game203E20Copy3 D_800A5480;
+struct GameFD1D0State *func_150CFF10(u8, u8 *, s16, s32, s8, u8, u8, s32);
+extern Vec3f D_800A5480;
 extern s32 D_800AB250;
 
-void func_151D6BFC(u8 *arg0, u8 arg1, s32 arg2) {
+void func_151D6BFC(u8 *owner, u8 arg1, s32 arg2) {
     Game203E20Spawn packet;
     void *state;
 
@@ -205,8 +205,8 @@ void func_151D6BFC(u8 *arg0, u8 arg1, s32 arg2) {
     packet.colors[5] = 0xFF;
     packet.colors[6] = 0xFF;
     packet.colors[7] = 0xFF;
-    packet.owner = arg0;
-    packet.mode = arg0[0x3B];
+    packet.owner = owner;
+    packet.mode = owner[0x3B];
     packet.enabled = 1;
     packet.position = D_800A5480;
     packet.field54 = 8;
@@ -217,14 +217,14 @@ void func_151D6BFC(u8 *arg0, u8 arg1, s32 arg2) {
         void *object;
         s32 amount;
 
-        work.payload.owner = arg0;
-        work.variant = D_800AB250;
-        work.payload.mode = arg0[0x3B];
+        work.payload.owner = owner;
+        work.label = D_800AB250;
+        work.payload.mode = owner[0x3B];
         work.payload.fieldC = 8;
         work.payload.fieldE = 0x1F;
         work.payload.weight = func_150859AC(0, 6);
         state = flagNodeData(0x83);
-        if (state != 0) {
+        if (state != NULL) {
             amount = *(s32 *)((u8 *)state + 0x64) + 1;
             if (amount == 0xFF) {
                 work.payload.weight += 100;
@@ -238,8 +238,8 @@ void func_151D6BFC(u8 *arg0, u8 arg1, s32 arg2) {
         } else {
             work.payload.weight = 0;
         }
-        object = func_150CFF10(0x63, (u8 *)&work, 0x96, 0x10, 3, 1, arg1, arg2);
-        if (object != 0) {
+        object = func_150CFF10(0x63, (u8 *)&work.label, 0x96, 0x10, 3, 1, arg1, arg2);
+        if (object != NULL) {
             func_10022EC0(*(void **)((u8 *)object + 0x48), &work.payload, 0x10);
         }
     }

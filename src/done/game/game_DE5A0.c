@@ -115,6 +115,7 @@ void func_150B1484(u8 *arg0) {
     arg0[0x80] = 10;
     if (arg0[0x104] == 0) {
         f32 height;
+        struct127 *actorTable = (struct127 *)&actors;
 
         height = (f32)((GameDE5A0Track *)actorDescriptors)[arg0[0x13F]].y + 210.0f;
         if (!(*(u16 *)(arg0 + 0x22C) & 8)) {
@@ -125,13 +126,13 @@ void func_150B1484(u8 *arg0) {
             }
         }
         if (arg0[0x223] == 14) {
-            f32 travelTime = actorDistanceXZ(&actors + arg0[0x222] * 0x32C, arg0) / *(f32 *)(arg0 + 0x3C);
+            f32 travelTime = actorDistanceXZ(&actorTable[arg0[0x222]], arg0) / *(f32 *)(arg0 + 0x3C);
 
-            *(f32 *)(arg0 + 0x20) = (*(f32 *)((u8 *)&D_800CC2E8 + arg0[0x222] * 0x32C) + (f32)*(s16 *)(arg0 + 0x224) - *(f32 *)(arg0 + 0x18)) / travelTime;
+            *(f32 *)(arg0 + 0x20) = (actorTable[arg0[0x222]].y_position + (f32)*(s16 *)(arg0 + 0x224) - *(f32 *)(arg0 + 0x18)) / travelTime;
             *(f32 *)(arg0 + 0x24) = 0.0f;
         } else {
             if (arg0[0x223] == 1) {
-                height = D_800CC2E8 + 210.0f;
+                height = actorTable->y_position + 210.0f;
             }
             offset = *(s16 *)(arg0 + 0x224);
             if (offset != 0) {

@@ -6,19 +6,27 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_direct_helper_pairs.md
  */
 
-s32 func_151CEC10(void *arg0, void *arg1, void *arg2) {
-    typedef struct { s32 words[3]; } Copy3;
-    s32 var_v0;
+s32 func_151CEC10(void *dst, void *ownerObj, void *sourceObj) {
+    typedef struct {
+        u8 pad0[0x14];
+        Vec3f pos;
+    } Owner;
+    typedef struct {
+        u8 pad0[0x40];
+        Vec3f pos;
+    } Source;
+    Vec3f *out = dst;
+    Owner *owner = ownerObj;
+    Source *source = sourceObj;
 
-    var_v0 = 1;
-    if (arg2 != 0) {
-        *(Copy3 *)arg0 = *(Copy3 *)((u8 *)arg2 + 0x40);
+    if (source != NULL) {
+        *out = source->pos;
     } else {
-        *(f32 *)((u8 *)arg0 + 0) = *(f32 *)((u8 *)arg1 + 0x14);
-        *(f32 *)((u8 *)arg0 + 4) = *(f32 *)((u8 *)arg1 + 0x18);
-        *(f32 *)((u8 *)arg0 + 8) = *(f32 *)((u8 *)arg1 + 0x1C);
+        out->x = owner->pos.x;
+        out->y = owner->pos.y;
+        out->z = owner->pos.z;
     }
-    return var_v0;
+    return 1;
 }
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
