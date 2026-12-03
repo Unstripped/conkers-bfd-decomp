@@ -2,12 +2,16 @@
 #ifndef PROTO_GAME_GAME_1A5C00_H
 #define PROTO_GAME_GAME_1A5C00_H
 #include "types.h"
+struct D8AASoundEmitter;
 struct Game1A5C00Owner;
 #ifndef PROTO_SKIP_func_15178750
 s32 func_15178750(s32, void *, s16);
 #endif
 #ifndef PROTO_SKIP_func_151787A4
 void func_151787A4(void);
+#endif
+#ifndef PROTO_SKIP_func_151787AC
+void func_151787AC(struct D8AASoundEmitter *);
 #endif
 #ifndef PROTO_SKIP_func_15178B98
 void *func_15178B98(u8);

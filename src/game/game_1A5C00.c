@@ -33,142 +33,125 @@ s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 extern s32 maxPlayerIndex;
-extern f32 D_800A71E4;
 extern u8 *renderViews;
 extern s32 frameTicks;
 extern u8 viewFloatMatrices[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151787AC CURRENT (4852) */
-void func_151787AC(void *arg0) {
-    volatile f32 sp68;
-    volatile f32 sp64;
-    volatile f32 sp60;
-    u8 *var_s1;
-    f32 temp_fa0;
-    f32 temp_fa1;
-    register f32 temp_fs1;
-    f32 temp_ft4;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    register f32 var_fs0;
-    register f32 var_fs1;
-    f32 var_ft5;
-    s16 temp_v0;
-    s16 temp_v0_3;
-    s16 temp_v0_6;
-    s16 temp_v0_7;
-    s32 var_t0;
-    s16 var_v1;
-    s32 temp_a0_2;
-    s32 temp_a1;
-    s32 temp_a2;
-    s32 temp_a3;
-    s32 temp_v0_5;
-    s32 temp_v1;
-    s32 var_a1;
-    s32 var_a3;
-    s32 var_s0;
-    s32 var_s2;
-    s32 var_s4;
-    u16 temp_a0;
-    f32 *temp_v0_2;
-    f32 *temp_v0_4;
+typedef struct D8AASoundEmitter {
+    u8 pad0[0x10];
+    union {
+        f32 *vec;
+        struct {
+            s16 x;
+            s16 y;
+            s16 z;
+        } s;
+    } pos;
+    s32 x;
+    s32 y;
+    s32 z;
+    u8 pad24[4];
+    s16 prevX;
+    s16 prevY;
+    s16 prevZ;
+    u16 sound;
+    s16 yOffset;
+    s16 volume;
+    u8 pad34[2];
+    u8 viewMask;
+    u8 active;
+} D8AASoundEmitter;
 
-    temp_v0 = *(s16 *)((u8 *)arg0 + 0x14);
-    temp_a1 = *(s32 *)((u8 *)arg0 + 0x18);
-    temp_a2 = *(s32 *)((u8 *)arg0 + 0x1C);
-    temp_a3 = *(s32 *)((u8 *)arg0 + 0x20);
-    *(s16 *)((u8 *)arg0 + 0x28) = temp_a1;
-    *(s16 *)((u8 *)arg0 + 0x2A) = temp_a2;
-    *(s16 *)((u8 *)arg0 + 0x2C) = temp_a3;
-    if (temp_v0 == -0x8000) {
-        temp_v0_2 = *(f32 **)((u8 *)arg0 + 0x10);
-        var_ft5 = temp_v0_2[0];
-        var_fs0 = temp_v0_2[1];
-        var_fs1 = temp_v0_2[2];
+void func_151787AC(D8AASoundEmitter *arg0) {
+    s32 pad[4];
+    s32 mask;
+    f32 tx;
+    f32 ty;
+    f32 tz;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 dist;
+    s32 px;
+    s32 py;
+    s32 pz;
+    s32 z;
+    s32 d2;
+
+    arg0->prevX = arg0->x;
+    arg0->prevY = arg0->y;
+    arg0->prevZ = arg0->z;
+    if (arg0->pos.s.z == -0x8000) {
+        f32 *vec = arg0->pos.vec;
+
+        tx = vec[0];
+        ty = vec[1];
+        tz = vec[2];
     } else {
-        var_fs1 = (f32) temp_v0;
-        var_ft5 = (f32) *(s16 *)((u8 *)arg0 + 0x10);
-        var_fs0 = (f32) *(s16 *)((u8 *)arg0 + 0x12);
+        tx = arg0->pos.s.x;
+        ty = arg0->pos.s.y;
+        z = arg0->pos.s.z; // FAKE: an else-arm variable (as1 drops its move) takes v1, so the entry's x/y/z field loads colour a1-a3
+        tz = z;
     }
-    var_s1 = viewFloatMatrices;
-    sp68 = (f32) temp_a1;
-    var_s0 = 0;
-    temp_fa0 = var_ft5 - sp68;
-    sp64 = (f32) temp_a2;
-    temp_fa1 = var_fs0 - sp64;
-    sp60 = (f32) temp_a3;
-    temp_ft4 = var_fs1 - sp60;
-    temp_fv0 = sqrtf((temp_fa0 * temp_fa0) + (temp_fa1 * temp_fa1) + (temp_ft4 * temp_ft4));
-    if (temp_fv0 > 1.0f) {
-        temp_fv1 = 16.0f / temp_fv0;
-        *(s32 *)((u8 *)arg0 + 0x18) = (s32) (sp68 + temp_fa0 * temp_fv1);
-        *(s32 *)((u8 *)arg0 + 0x1C) = (s32) (sp64 + temp_fa1 * temp_fv1);
-        *(s32 *)((u8 *)arg0 + 0x20) = (s32) (sp60 + temp_ft4 * temp_fv1);
+    dx = tx - arg0->x;
+    dy = ty - arg0->y;
+    dz = tz - arg0->z;
+    dist = sqrtf(dx * dx + dy * dy + dz * dz);
+    if (dist > 1.0f) {
+        dist = 16.0f / dist;
+        arg0->x = arg0->x + dx * dist;
+        arg0->y = arg0->y + dy * dist;
+        arg0->z = arg0->z + dz * dist;
     }
-    var_s4 = 0;
-    var_s2 = 0;
-    if (maxPlayerIndex >= 0) {
-        temp_fs1 = D_800A71E4;
-        do {
-            if (func_150A6360(var_s0 + renderViews, var_s1,
-                (f32)*(s32 *)((u8 *)arg0 + 0x18), (f32)*(s32 *)((u8 *)arg0 + 0x1C),
-                (f32)*(s32 *)((u8 *)arg0 + 0x20), 100.0f, 100.0f, temp_fs1)) {
-                var_s4 |= 1 << var_s2;
+    {
+        s32 i;
+
+        mask = 0;
+        for (i = 0; i <= maxPlayerIndex; i++) {
+            if (func_150A6360(renderViews + i * 0x180, viewFloatMatrices + i * 0x40, arg0->x, arg0->y,
+                              arg0->z, 100.0f, 100.0f, 2500.0f)) {
+                mask |= 1 << i;
             }
-            var_s2++;
-            var_s0 += 0x180;
-            var_s1 += 0x40;
-        } while (maxPlayerIndex >= var_s2);
+        }
     }
-    *(s8 *)((u8 *)arg0 + 0x36) = var_s4;
-    if (*(u8 *)((u8 *)arg0 + 0x37) != 0) {
-        temp_a0 = *(u16 *)((u8 *)arg0 + 0x2E);
-        if (temp_a0 == 0) {
-            *(u16 *)((u8 *)arg0 + 0x2E) = func_10010F88(0x4A2, 0x2710, 0, 0, 0,
-                *(s32 *)((u8 *)arg0 + 0x18), *(s32 *)((u8 *)arg0 + 0x1C), *(s32 *)((u8 *)arg0 + 0x20), 0x64, 0x320);
+    arg0->viewMask = mask;
+    if (arg0->active) {
+        if (arg0->sound == 0) {
+            arg0->sound = func_10010F88(0x4A2, 10000, 0, 0, 0, arg0->x, arg0->y, arg0->z, 100, 800);
         } else {
-            func_1000F91C(temp_a0, 0x2710, 0, 0, 0,
-                *(s32 *)((u8 *)arg0 + 0x18), *(s32 *)((u8 *)arg0 + 0x1C), *(s32 *)((u8 *)arg0 + 0x20), 0x64, 0x320);
+            func_1000F91C(arg0->sound, 10000, 0, 0, 0, arg0->x, arg0->y, arg0->z, 100, 800);
         }
     }
-    temp_v0_3 = *(s16 *)((u8 *)arg0 + 0x14);
-    var_t0 = temp_v0_3;
-    if (temp_v0_3 == -0x8000) {
-        temp_v0_4 = *(f32 **)((u8 *)arg0 + 0x10);
-        var_a3 = (s32)temp_v0_4[0];
-        var_a1 = (s32)temp_v0_4[1];
-        var_t0 = (s32)temp_v0_4[2];
+    if (arg0->pos.s.z == -0x8000) {
+        f32 *vec = arg0->pos.vec;
+
+        px = vec[0];
+        py = vec[1];
+        pz = vec[2];
     } else {
-        var_a3 = *(s16 *)((u8 *)arg0 + 0x10);
-        var_a1 = *(s16 *)((u8 *)arg0 + 0x12);
+        px = arg0->pos.s.x;
+        py = arg0->pos.s.y;
+        pz = arg0->pos.s.z;
     }
-    temp_v0_5 = var_a3 - *(s32 *)((u8 *)arg0 + 0x18);
-    temp_v1 = (var_a1 + *(s16 *)((u8 *)arg0 + 0x30)) - *(s32 *)((u8 *)arg0 + 0x1C);
-    temp_a0_2 = var_t0 - *(s32 *)((u8 *)arg0 + 0x20);
-    if ((temp_v0_5 * temp_v0_5 + temp_v1 * temp_v1 + temp_a0_2 * temp_a0_2) >= 0x2711) {
-        temp_v0_6 = *(s16 *)((u8 *)arg0 + 0x32);
-        var_v1 = 0x640;
-        if (temp_v0_6 != 0x640) {
-            *(s16 *)((u8 *)arg0 + 0x32) = temp_v0_6 + frameTicks + 0x28;
-            if (*(s16 *)((u8 *)arg0 + 0x32) >= 0x641) {
-                goto block_23;
+    py += arg0->yOffset;
+    d2 = (px - arg0->x) * (px - arg0->x) + (py - arg0->y) * (py - arg0->y) +
+         (pz - arg0->z) * (pz - arg0->z);
+    if (d2 > 10000) {
+        if (arg0->volume != 1600) {
+            arg0->volume = arg0->volume + frameTicks + 40;
+            if (arg0->volume > 1600) {
+                arg0->volume = 1600;
             }
         }
     } else {
-        temp_v0_7 = *(s16 *)((u8 *)arg0 + 0x32);
-        var_v1 = 0x320;
-        if (temp_v0_7 != 0x320) {
-            *(s16 *)((u8 *)arg0 + 0x32) = temp_v0_7 - frameTicks - 0x28;
-            if (*(s16 *)((u8 *)arg0 + 0x32) < 0x320) {
-block_23:
-                *(s16 *)((u8 *)arg0 + 0x32) = var_v1;
+        if (arg0->volume != 800) {
+            arg0->volume = arg0->volume - frameTicks - 40;
+            if (arg0->volume < 800) {
+                arg0->volume = 800;
             }
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151787AC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1A5C00/func_151787AC.s")
 
 extern void *D_800DCF38;
 
