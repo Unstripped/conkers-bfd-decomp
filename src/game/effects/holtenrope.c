@@ -242,137 +242,100 @@ s32 func_151B3F28(HoltenRopeEffect *effect, f32 *endpoint, u8 isPrimary) {
     }
     return result;
 }
-extern f32 D_800AA3B0;
-extern f32 D_800AA3B4;
+s32 func_151B3FDC(HoltenRopeEffect *effect) {
+    {
+        Vec3f delta;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151B3FDC CURRENT (8437) */
-s32 func_151B3FDC(u8 *arg0) {
-    volatile f32 sp110;
-    volatile f32 sp108;
-    volatile f32 sp104;
-    volatile f32 sp100;
-    volatile f32 spFC;
-    volatile f32 spF8;
-    volatile f32 spF4;
-    volatile f32 spF0;
-    volatile f32 spEC;
-    volatile f32 spE8;
-    volatile f32 spD0;
-    volatile f32 spAC;
-    volatile f32 spA4;
-    volatile f32 sp98;
-    volatile f32 sp6C;
-    volatile f32 sp68;
-    volatile f32 sp64;
-    volatile f32 sp5C;
-    f32 temp_fa0;
-    f32 temp_fa0_2;
-    f32 temp_fa1;
-    f32 temp_fa1_2;
-    f32 temp_fs0;
-    f32 temp_fs1;
-    f32 temp_fs1_2;
-    f32 temp_fs2;
-    f32 temp_fs3;
-    f32 temp_fs3_2;
-    f32 temp_fs4;
-    f32 temp_fs4_2;
-    f32 temp_fs5;
-    f32 temp_fs5_2;
-    f32 temp_ft0;
-    f32 temp_ft1;
-    f32 temp_ft3;
-    f32 temp_ft3_2;
-    f32 temp_ft4;
-    f32 temp_ft4_2;
-    f32 temp_ft4_3;
-    f32 temp_ft5;
-    f32 temp_ft5_2;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1_3;
-    f32 temp_fv1_4;
-    f32 var_fs0;
-    s32 var_s1;
-    u8 *var_s2;
-    u8 *node;
-    f32 threshold;
+        delta.x = effect->secondaryState.x - effect->primaryState.x;
+        delta.y = effect->secondaryState.y - effect->primaryState.y;
+        delta.z = effect->secondaryState.z - effect->primaryState.z;
+        if ((0.0001f < fabsf(delta.x)) || (0.0001f < fabsf(delta.z))) {
+            Vec3f mid;
+            Vec3f a;
+            Vec3f b;
+            f32 halfX;
+            f32 halfY;
+            f32 halfZ;
+            f32 distance;
+            f32 inv;
+            f32 px;
+            f32 nx;
+            f32 nz;
+            f32 farSide;
+            f32 nearSide;
+            f32 ux;
+            f32 uy;
+            f32 py;
+            f32 length;
+            f32 r;
+            f32 invLength;
+            f32 lengthSquared;
+            f32 halfSquared;
 
-    threshold = D_800AA3B0;
-    temp_fs4 = *(f32 *)((u8 *)arg0 + 0x20);
-    temp_fv1 = *(f32 *)((u8 *)arg0 + 0x14);
-    temp_fs5 = *(f32 *)((u8 *)arg0 + 0x24);
-    temp_fa0 = *(f32 *)((u8 *)arg0 + 0x18);
-    temp_fs0 = temp_fs4 - temp_fv1;
-    temp_fv0 = fabsf(temp_fs0);
-    sp110 = temp_fs5 - temp_fa0;
-    temp_ft4 = *(f32 *)((u8 *)arg0 + 0x28);
-    temp_fa1 = *(f32 *)((u8 *)arg0 + 0x1C);
-    sp5C = temp_ft4;
-    temp_fs3 = temp_ft4 - temp_fa1;
-    if ((threshold < temp_fv0) || (threshold < fabsf(temp_fs3))) {
-        temp_ft4_2 = temp_fv1 + (temp_fs0 * 0.5f);
-        sp100 = temp_ft4_2;
-        temp_ft5 = temp_fa0 + (sp110 * 0.5f);
-        spF4 = temp_fv1 - temp_ft4_2;
-        temp_fs1 = temp_fa1 + (temp_fs3 * 0.5f);
-        sp104 = temp_ft5;
-        sp108 = temp_fs1;
-        spE8 = temp_fs4 - temp_ft4_2;
-        spEC = temp_fs5 - temp_ft5;
-        spF8 = temp_fa0 - temp_ft5;
-        spFC = temp_fa1 - temp_fs1;
-        temp_ft3 = sp5C - temp_fs1;
-        temp_fv0_2 = sqrtf((temp_fs0 * temp_fs0) + (temp_fs3 * temp_fs3));
-        spF0 = temp_ft3;
-        temp_fv1_2 = 1.0f / temp_fv0_2;
-        temp_fs4_2 = temp_fs3 * temp_fv1_2;
-        temp_fs5_2 = temp_fs0 * temp_fv1_2;
-        temp_ft4_3 = ((temp_ft3 * temp_fs4_2) + (spE8 * temp_fs5_2)) - ((spFC * temp_fs4_2) + (spF4 * temp_fs5_2));
-        temp_ft5_2 = spEC - spF8;
-        spD0 = temp_ft4_3;
-        temp_ft0 = (temp_ft4_3 * temp_ft4_3) + (temp_ft5_2 * temp_ft5_2);
-        temp_fv0_3 = sqrtf(temp_ft0);
-        sp64 = temp_ft0;
-        spA4 = temp_ft0;
-        temp_fv1_3 = 1.0f / temp_fv0_3;
-        spAC = temp_fv0_3 * 0.5f;
-        temp_ft3_2 = *(f32 *)((u8 *)arg0 + 0x138);
-        sp68 = temp_ft3_2;
-        temp_fs1_2 = spD0 * temp_fv1_3;
-        temp_fs2 = temp_ft5_2 * temp_fv1_3;
-        temp_ft1 = temp_ft0 * 0.25f;
-        sp6C = temp_ft1;
-        if (sp68 < sp6C) {
-            return func_151B3A7C(arg0);
+            halfX = delta.x * 0.5f;
+            halfY = delta.y * 0.5f;
+            halfZ = delta.z * 0.5f;
+            mid.x = effect->primaryState.x + halfX;
+            mid.y = effect->primaryState.y + halfY;
+            mid.z = effect->primaryState.z + halfZ;
+            a.x = effect->primaryState.x - mid.x;
+            a.y = effect->primaryState.y - mid.y;
+            a.z = effect->primaryState.z - mid.z;
+            b.x = effect->secondaryState.x - mid.x;
+            b.y = effect->secondaryState.y - mid.y;
+            b.z = effect->secondaryState.z - mid.z;
+            distance = sqrtf((delta.x * delta.x) + (delta.z * delta.z));
+            inv = 1.0f / distance;
+            nx = delta.z * inv;
+            nz = delta.x * inv;
+            farSide = (b.z * nx) + (b.x * nz);
+            nearSide = (a.z * nx) + (a.x * nz);
+            px = farSide - nearSide;
+            py = b.y - a.y;
+            lengthSquared = (px * px) + (py * py);
+            length = sqrtf(lengthSquared);
+            invLength = 1.0f / length;
+            r = length * 0.5f;
+            ux = px * invLength;
+            uy = py * invLength;
+            halfSquared = lengthSquared * 0.25f;
+            if (effect->doubledRadiusSquared < halfSquared) {
+                return func_151B3A7C(effect);
+            } else {
+                f32 angle;
+                f32 h;
+                s32 i;
+
+                h = sqrtf(effect->doubledRadiusSquared - halfSquared);
+                for (i = 0, angle = 0.0f; i < 10; i++, angle += 0.34906587f) {
+                    HoltenRopePoint *point;
+                    f32 s;
+                    f32 c;
+                    f32 v;
+                    f32 t;
+                    f32 w;
+                    f32 lift;
+                    f32 offsetX;
+                    f32 offsetZ;
+
+                    point = &effect->points[i];
+                    s = func_15047D60(angle);
+                    c = func_15047C00(angle);
+                    v = r * c;
+                    t = h * s;
+                    w = (v * ux) - (t * uy);
+                    offsetX = w * nz;
+                    lift = (v * uy) - (t * ux);
+                    offsetZ = w * nx;
+                    point->position.x = offsetX + mid.x;
+                    point->position.y = lift + mid.y;
+                    point->position.z = offsetZ + mid.z;
+                }
+            }
         }
-        var_fs0 = 0.0f;
-        var_s1 = 0;
-        var_s2 = (void *)(arg0 + 0x48);
-        sp98 = sqrtf(sp68 - sp6C);
-        do {
-            node = var_s2;
-            temp_fs3_2 = func_15047D60(var_fs0);
-            var_s1 += 0x18;
-            temp_fv1_4 = spAC * func_15047C00(var_fs0);
-            var_s2 += 0x18;
-            temp_fa0_2 = sp98 * temp_fs3_2;
-            temp_fa1_2 = (temp_fv1_4 * temp_fs1_2) - (temp_fa0_2 * temp_fs2);
-            *(f32 *)((u8 *)node + 0) = (f32) ((temp_fa1_2 * temp_fs5_2) + sp100);
-            *(f32 *)((u8 *)node + 4) = (f32) (((temp_fv1_4 * temp_fs2) - (temp_fa0_2 * temp_fs1_2)) + sp104);
-            *(f32 *)((u8 *)node + 8) = (f32) ((temp_fa1_2 * temp_fs4_2) + sp108);
-            var_fs0 += D_800AA3B4;
-        } while (var_s1 != 0xF0);
-        goto block_6;
     }
-block_6:
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151B3FDC */
-#pragma GLOBAL_ASM("asm/nonmatchings/effects/holtenrope/func_151B3FDC.s")
 extern f32 frameDelta;
 extern s32 D_800DBFF4;
 extern Vec3f D_800A5480;

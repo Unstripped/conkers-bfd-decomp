@@ -22,6 +22,9 @@ s32 func_151B3CF0(struct HoltenRopeEffect *);
 #ifndef PROTO_SKIP_func_151B3F28
 s32 func_151B3F28(struct HoltenRopeEffect *, f32 *, u8);
 #endif
+#ifndef PROTO_SKIP_func_151B3FDC
+s32 func_151B3FDC(struct HoltenRopeEffect *);
+#endif
 #ifndef PROTO_SKIP_func_151B42A4
 s32 func_151B42A4(struct HoltenRopeEffect *);
 #endif

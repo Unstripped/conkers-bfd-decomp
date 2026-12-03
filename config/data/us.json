@@ -3376,7 +3376,7 @@
         }
       },
       {
-        "address": "0x800AA3B8",
+        "address": "0x800AA3B0",
         "section": ".rodata.holtenrope_18",
         "owner": {
           "sources": [
@@ -3387,7 +3387,7 @@
       },
       {
         "address": "0x800AA3C4",
-        "section": ".rodata.holtenrope_24",
+        "section": ".rodata.holtenrope_2c",
         "owner": {
           "sources": [
             "src/game/effects/holtenrope.c",

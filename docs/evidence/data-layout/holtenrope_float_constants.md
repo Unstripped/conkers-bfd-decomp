@@ -81,3 +81,16 @@ into four ranges, each with an exact linker size assertion:
 - `.rodata.holtenrope_c`: 0xC bytes at 0x800AA3A0, renamed from `_0`.
 - `.rodata.holtenrope_18`: 0xC bytes at 0x800AA3B8, renamed from `_c`.
 - `.rodata.holtenrope_24`: 0x8 bytes at 0x800AA3C4, renamed from `_18`.
+
+## func_151B3FDC pool (continue unit 2026-12-02)
+
+`func_151B3FDC` loads 0x800AA3B0 and 0x800AA3B4 through raw HI16/LO16 pairs; the checksum-validated archive holds
+`38D1B717 3EB2B8C3` there (`0.0001f`, `0.34906587f` = pi/9). Held as `extern f32` symbols their addresses took an
+extra callee-saved register once all six callee-saved FP registers were in use (Q2122's address/constant tie); as C
+literals the function is text-identical. It sits between `func_151B3CF0` and `func_151B42A4` in text, so the object
+places the two words at `.rodata` offsets 0x18..0x1F, directly before the `func_151B42A4` pool, and the object
+`.rodata` grows from 0x30 to 0x40 bytes (0x34 payload, 0xC zero alignment bytes). In ROM the two words also end where
+the `func_151B42A4` pool begins (0x800AA3B8), so the two pools form one range: `.rodata.holtenrope_18` becomes 0x14
+bytes at 0x800AA3B0, and the point pool is renamed `.rodata.holtenrope_2c` (object offset 0x2C, still 0x800AA3C4).
+`0x800AA3AC` (`453B8000`) stays an extern read of another member. A split test on the matched object moved every
+HI16/LO16 pair onto the four `__game_rodata_holtenrope_*_base` symbols; no text or reference assembly changes.

@@ -210,8 +210,8 @@ SECTIONS
     /* ROM-verified constants: docs/evidence/data-layout/holtenrope_float_constants.md. */
     .game_rodata_holtenrope_0 0x800AA394 (INFO) : SUBALIGN(4) { *holtenrope.o(.rodata.holtenrope_0) }
     .game_rodata_holtenrope_c 0x800AA3A0 (INFO) : SUBALIGN(4) { *holtenrope.o(.rodata.holtenrope_c) }
-    .game_rodata_holtenrope_18 0x800AA3B8 (INFO) : SUBALIGN(4) { *holtenrope.o(.rodata.holtenrope_18) }
-    .game_rodata_holtenrope_24 0x800AA3C4 (INFO) : SUBALIGN(4) { *holtenrope.o(.rodata.holtenrope_24) }
+    .game_rodata_holtenrope_18 0x800AA3B0 (INFO) : SUBALIGN(4) { *holtenrope.o(.rodata.holtenrope_18) }
+    .game_rodata_holtenrope_2c 0x800AA3C4 (INFO) : SUBALIGN(4) { *holtenrope.o(.rodata.holtenrope_2c) }
     /* ROM-verified constants: docs/evidence/data-layout/characterflamethrower_float_constants.md
        and docs/evidence/data-layout/game_rodata_literal_sub_pools.md. */
     .game_rodata_characterflamethrower_0 0x800A8AB0 (INFO) : SUBALIGN(4) { *characterflamethrower.o(.rodata.characterflamethrower_0) }
@@ -891,7 +891,7 @@ __game_rodata_6b320_0_base = ADDR(.game_rodata_6b320_0);
 __game_rodata_holtenrope_0_base = ADDR(.game_rodata_holtenrope_0);
 __game_rodata_holtenrope_c_base = ADDR(.game_rodata_holtenrope_c) - 0xC;
 __game_rodata_holtenrope_18_base = ADDR(.game_rodata_holtenrope_18) - 0x18;
-__game_rodata_holtenrope_24_base = ADDR(.game_rodata_holtenrope_24) - 0x24;
+__game_rodata_holtenrope_2c_base = ADDR(.game_rodata_holtenrope_2c) - 0x2C;
 __game_rodata_characterflamethrower_0_base = ADDR(.game_rodata_characterflamethrower_0);
 __game_rodata_characterflamethrower_2c_base = ADDR(.game_rodata_characterflamethrower_2c) - 0x2C;
 __game_rodata_characterflamethrower_48_base = ADDR(.game_rodata_characterflamethrower_48) - 0x48;
@@ -1320,8 +1320,8 @@ ASSERT(SIZEOF(.game_rodata_1028f0) == 0x30, "game_1028F0 func_150D54C8 literal e
 __game_rodata_1028f0_payload_size = 0x28;
 ASSERT(SIZEOF(.game_rodata_holtenrope_0) == 0xC, "holtenrope func_151B3A7C literal extent changed")
 ASSERT(SIZEOF(.game_rodata_holtenrope_c) == 0xC, "holtenrope func_151B3CF0 literal extent changed")
-ASSERT(SIZEOF(.game_rodata_holtenrope_18) == 0xC, "holtenrope func_151B42A4 literal extent changed")
-ASSERT(SIZEOF(.game_rodata_holtenrope_24) == 0x8, "holtenrope point literal extent changed")
+ASSERT(SIZEOF(.game_rodata_holtenrope_18) == 0x14, "holtenrope func_151B3FDC and func_151B42A4 literal extent changed")
+ASSERT(SIZEOF(.game_rodata_holtenrope_2c) == 0x8, "holtenrope point literal extent changed")
 ASSERT(SIZEOF(.game_rodata_characterflamethrower_0) == 0x2C,
        "characterflamethrower func_15198110 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_characterflamethrower_2c) == 0x1C,

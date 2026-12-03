@@ -115,8 +115,8 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_2062D0 | 0x2C | 0xC | 0x800AB4B4 | pool (func_151DB5D0) | `3D4CCCCD 3CF5C28F 3D4CCCCD` (0.05, 0.03, 0.05; continue unit 2026-11-30) |
 | holtenrope | 0x0 | 0xC | 0x800AA394 | pool (func_151B3A7C) | `3DE38E39 3DE38E39 3DE38E39` (1/9 ×3; round-24) |
 | holtenrope | 0xC | 0xC | 0x800AA3A0 | pool (func_151B3CF0) | `38D1B717 40490FDB 3EB2B8C3` |
-| holtenrope | 0x18 | 0xC | 0x800AA3B8 | pool (func_151B42A4) | `38D1B717 3EB2B8C3 3EB2B8C3` (0.0001, pi/9 ×2; round-23) |
-| holtenrope | 0x24 | 0x8 | 0x800AA3C4 | pool | `3DCCCCCD 435E38E4` ([record](holtenrope_float_constants.md)) |
+| holtenrope | 0x18 | 0x14 | 0x800AA3B0 | pool (func_151B3FDC, func_151B42A4) | `38D1B717 3EB2B8C3` (0.0001, pi/9; continue unit 2026-12-02) then `38D1B717 3EB2B8C3 3EB2B8C3` (0.0001, pi/9 ×2; round-23) |
+| holtenrope | 0x2C | 0x8 | 0x800AA3C4 | pool | `3DCCCCCD 435E38E4` ([record](holtenrope_float_constants.md)) |
 | characterflamethrower | 0x0 | 0x2C | 0x800A8AB0 | pool (func_15198110) | 11 literals 25137.0 .. 0.8 ([record](characterflamethrower_float_constants.md); continue unit 2026-11-29) |
 | characterflamethrower | 0x2C | 0x1C | 0x800A8ADC | pool (func_151987CC, func_15199C34, func_1519A9A4, func_1519B4B8) | `451C4000 3D03126F C61C4000 467FFC00 41C1C87A 405C3079 469C4000` (2500.0, 0.032, -10000.0, 16383.0, 24.222889, 3.4404585, 20000.0, [record](characterflamethrower_float_constants.md)) |
 | characterflamethrower | 0x48 | 0x8 | 0x800A8AFC | pool (func_1519C9C4) | `3DCCCCCD 3D4CCCCD` ([record](characterflamethrower_float_constants.md)) |
