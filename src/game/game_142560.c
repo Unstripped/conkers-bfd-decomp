@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_table_runs.md
  */
 
-void func_151150B0(s32 arg0) {
+void func_151150B0(s32 unused) {
 
 }
 extern s32 frameTicks;
@@ -23,55 +23,55 @@ typedef struct Game142560Rotation {
     f32 deltaZ;
 } Game142560Rotation;
 
-void func_151150BC(Game142560Rotation *arg0) {
+void func_151150BC(Game142560Rotation *object) {
     f32 angle;
-    f32 full_turn = 360.0f;
+    f32 fullTurn = 360.0f;
 
-    arg0->deltaZ = ((arg0->packedSpeed >> 16) * frameTicks) * 0.00390625f;
-    arg0->angleZ = arg0->angleZ + arg0->deltaZ;
-    angle = arg0->angleZ;
+    object->deltaZ = ((object->packedSpeed >> 16) * frameTicks) * 0.00390625f;
+    object->angleZ = object->angleZ + object->deltaZ;
+    angle = object->angleZ;
     if (angle < 0.0f) {
-        arg0->angleZ = angle + full_turn;
+        object->angleZ = angle + fullTurn;
         return;
     }
-    if (angle >= full_turn) {
-        arg0->angleZ = angle - full_turn;
+    if (angle >= fullTurn) {
+        object->angleZ = angle - fullTurn;
     }
 }
 
-void func_1511515C(Game142560Rotation *arg0) {
+void func_1511515C(Game142560Rotation *object) {
     f32 angle;
-    f32 full_turn = 360.0f;
+    f32 fullTurn = 360.0f;
 
-    arg0->deltaY = ((arg0->packedSpeed >> 16) * frameTicks) * 0.00390625f;
-    arg0->angleY = arg0->angleY + arg0->deltaY;
-    angle = arg0->angleY;
+    object->deltaY = ((object->packedSpeed >> 16) * frameTicks) * 0.00390625f;
+    object->angleY = object->angleY + object->deltaY;
+    angle = object->angleY;
     if (angle < 0.0f) {
-        arg0->angleY = angle + full_turn;
+        object->angleY = angle + fullTurn;
         return;
     }
-    if (angle >= full_turn) {
-        arg0->angleY = angle - full_turn;
+    if (angle >= fullTurn) {
+        object->angleY = angle - fullTurn;
     }
 }
 
-void func_151151FC(Game142560Rotation *arg0) {
+void func_151151FC(Game142560Rotation *object) {
     f32 angle;
-    f32 full_turn = 360.0f;
+    f32 fullTurn = 360.0f;
 
-    arg0->deltaX = ((arg0->packedSpeed >> 16) * frameTicks) * 0.00390625f;
-    arg0->angleX = arg0->angleX + arg0->deltaX;
-    angle = arg0->angleX;
+    object->deltaX = ((object->packedSpeed >> 16) * frameTicks) * 0.00390625f;
+    object->angleX = object->angleX + object->deltaX;
+    angle = object->angleX;
     if (angle < 0.0f) {
-        arg0->angleX = angle + full_turn;
+        object->angleX = angle + fullTurn;
         return;
     }
-    if (angle >= full_turn) {
-        arg0->angleX = angle - full_turn;
+    if (angle >= fullTurn) {
+        object->angleX = angle - fullTurn;
     }
 }
 
-void func_1511529C(s32 arg0) {
+void func_1511529C(s32 unused) {
 
 }
 extern f32 D_800A2F8C;
@@ -87,16 +87,16 @@ typedef struct Game142560Actor {
     s32 homeY;
 } Game142560Actor;
 
-void func_151152A8(Game142560Actor *arg0) {
-    if (arg0->homeY == 0) {
-        arg0->homeY = arg0->y;
+void func_151152A8(Game142560Actor *object) {
+    if (object->homeY == 0) {
+        object->homeY = object->y;
     }
-    if (arg0->flags & 4) {
-        if (arg0->homeY - arg0->y < (s16)arg0->sinkParams) {
-            arg0->y -= (s16)(arg0->sinkParams >> 16) * frameTicks;
+    if (object->flags & 4) {
+        if (object->homeY - object->y < (s16)object->sinkParams) {
+            object->y -= (s16)(object->sinkParams >> 16) * frameTicks;
         }
     } else {
-        arg0->y += (arg0->homeY - arg0->y) * D_800A2F8C * frameTicks;
+        object->y += (object->homeY - object->y) * D_800A2F8C * frameTicks;
     }
 }
 f32 func_15047D60(f32);
