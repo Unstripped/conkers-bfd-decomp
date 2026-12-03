@@ -1,0 +1,19 @@
+# func_150BDB70 (game, src/game/game_EB020.c)
+## Sites
+game:150BDB70:dead-if:a656ff dead-if (FIXED): `if (actors) {}` after the waitState if/else join. It made the `actors` address constant ({628|0}, $a2) live from that join, so ugen emitted `la $6, actors` there and as1 scheduled `lui/addiu a2` after `lbu t4, multiplayerActive` (0x150BDBE0/E4). Replaced by declaring `owner` at the top of the `if (actor->unk13C != 0)` block (Q1981): ugen then emits `la $6, actors; li $7, 812` at the owner block start followed by `.bgnb`, and as1 lifts all three instructions into the multiplayerActive test block.
+game:150BDB70:dead-if:44c17f dead-if (kept): `if (angle) {}` at the end of the owner->unk31C block. It adds a fourth reference to `angle` ({282|1}) and keeps it live into the yaw blocks, so its adjsave drops from 3.0 to 2.0 and it loses the tie on bit order to owner (41, $v0) and owner->unk31C (54, $v1); unk13C (38) then takes $v1. Without it: angle v0, owner v1, unk31C a0, unk13C v0 (score 12).
+## Attempts
+2026-12-02 2026-12-02: cleanup Cleanfunc_150BDB70, anthropic/claude-opus-5-5: sweep remove/cond/classify/recipe on both sites -> 0 hits, both class 2.
+Both removed -> 28; actors removed -> 11; angle removed -> 12.
+`GameEB020Actor *table = actors` pointer local (at the dead-read spot, at the top, as an initialiser; owner only or owner + loop) -> 33 each (copy-propagated, `la` stays in the owner block, a2/a3 swapped).
+Dead read moved: before `if (multiplayerActive)` -> 0; inside the mp-then block -> 17; at function entry -> 17.
+Block scopes (permuter hint): any declaration at the top of the `if (unk13C != 0)` block (yaw, owner, owner+yaw, owner+angle+yaw) -> 0 with the angle dead read kept; yaw only in the inner block -> 11. FIXED with owner in the outer block, angle and yaw in the inner block. fdiff exit 3 relocation-equivalent (only .rel.text order: multiplayerActive pair before actors pair), --reloc-ok exit 0, objdump -drz identical.
+Angle site: chained `actor->unk76 = actor->unk7A = expr` -> 12; `actor->unk7A = actor->unk76 = expr` -> 14; reversed separate stores -> 14; `angle` + chained store -> 59/60; `actor->unk7A = angle = expr` -> 12; block-scoped or initialised `s16 angle` -> 12; nested ifs for the unk31C test -> 12; f32 angle -> 107; yaw reused for angle -> 107; s32 angle reused for the 2E4 value -> 85/87; `actor->unk76 = actor->unk7A` with/without local -> 59/5 (adds `lh t5,0x7A(s0)`); two recomputed conversions -> 88; `state = owner->unk31C` local -> 16/28/44; no owner local -> 7/15/31; bare scopes around the angle or yaw statements -> 18/28; variants scan --max 0 on the angle-removed scoped copy: best 12.
+Angle classification on the scoped copy: `if (1) {}` 12, `if (yaw) {}` 12, `if (owner) {}` 11; `if (angle) {}` right after the stores 11, before `yaw *= 10` 0, before the 2E8 store 0.
+Permuter: one 900 s run on the hack-free base (baseline 517, best 75 = yaw block scope).
+Review edits (fdiff 0): `extern GameEB020Actor actors[]` with the casts dropped, `&= ~0x20` for `&= 0xFFDF`, arg0 -> actor.
+## Untried ideas
+A real later use of `angle` inside the yaw blocks that emits no instruction (none known; every tried use adds code).
+## Evidence
+0x150BDBE0/E4 `lui a2,%hi(actors)`/`addiu a2` before `beqz t4` (mp test), 0x150BDBEC `addiu a3,zero,0x32C` in its delay slot; ugen (as1probe keep): dead-read base emits `la $6, actors` at the join label, the scoped copy and the no-steer copy emit `la $6, actors; li $7, 812` at the owner block start, the scoped copy with `.bgnb 192` right after them (the only stream difference besides `.bgnb/.endb` records and the -33 mask spelling).
+0x150BDC74-0x150BDC80: `mfc1 t5` / `sh t5,0x7A(s0)` / `sh t5,0x76(s0)`; 0x150BDC84 reloads owner->unk31C (`lw t6,0x31C(v0)`) after the stores, so the yaw read is `owner->unk31C->unk170`.
