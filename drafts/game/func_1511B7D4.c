@@ -1,4 +1,23 @@
-// func_1511B7D4 (src/game/game_1483E0.c): stage 4: full=62 text=60 reloc=2 shape=28; unchanged by D4B. D4B: reordering the update block to 'previous[0]=..; previous[1]=..; updates=2;' fixes the li 2/neighbors[1] load order (full=57) but adds one loop instruction (n=159, stage 3) so it is not kept. Target loop regs: offset a2, source ptr a0, int y v1 (also rotated_y), int x v0 (also rotated_x), z a1, output ptr ring t2, count-- copy a0, updates load v0; ours offset v1, cfe count copy v0, y a0, rotated_y a2 (uopt_trace bits 81/87/100/40). Adding source/output/x locals (any statement order, 10 variants) grows the frame to 0xA0 (only 3 words exist below neighbors[]): full 79-84. Next: fit source/output/x into the existing 10 words between pairs and neighbors (replace angle/scale/offset-style locals) with ord1.
+// func_1511B7D4 (src/game/game_1483E0.c): stage 4: full=62 text=60 reloc=2 shape=28 (D4B draft, unchanged by D8AS). Frame facts from the target: pairs is the first local (home 0x8C, stored in the flags==0 arm and reloaded at the join), exactly 10 named words between pairs and neighbors[2] (0x5C), 3 words below. Loop diff: offset/src pointer/count-- copy registers (target a2/a0/a0 copy, ours v1/v0/v0) and the out-pointer chain order. Deferred CONKER block stripped from the copy (content = CURRENT 3548 candidate in git ff8414cb). Not re-attempted this pass beyond scoring (budget went to the three closer functions).
+typedef struct Game1483E0RotateVertex {
+    s16 x, y, z;
+    u8 pad06[0xA];
+} Game1483E0RotateVertex;
+
+typedef struct Game1483E0RotateMesh {
+    u8 pad00[8];
+    f32 angle;
+    u8 pad0C[4];
+    s16 x, y, z;
+    u8 pad16[0xA];
+    Game1483E0RotateVertex *buffers[2];
+    Game1483E0RotateVertex *source;
+    u8 pad2C[0x10];
+    s32 flags;
+    u8 pad40[0x3C];
+    s32 updates;
+    f32 previous[2];
+} Game1483E0RotateMesh;
 void func_1511B7D4(Game1483E0RotateMesh *mesh) {
     u8 *pairs;
     s32 count;

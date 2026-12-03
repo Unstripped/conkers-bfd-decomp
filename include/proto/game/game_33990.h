@@ -8,6 +8,9 @@ void gameDataClear(void);
 #ifndef PROTO_SKIP_saveGameWrite
 void saveGameWrite(s32);
 #endif
+#ifndef PROTO_SKIP_saveGameErase
+void saveGameErase(s32);
+#endif
 #ifndef PROTO_SKIP_saveRecordsReset
 void saveRecordsReset(void);
 #endif

@@ -3,6 +3,7 @@
 #define PROTO_GAME_GAME_1483E0_H
 #include "types.h"
 struct Game1483E0Mover;
+struct Game1483E0Rotation;
 struct Game1483E0State;
 struct Game1483E0WaveMesh;
 #ifndef PROTO_SKIP_func_1511AF30
@@ -10,6 +11,9 @@ void func_1511AF30(void *);
 #endif
 #ifndef PROTO_SKIP_func_1511B07C
 void func_1511B07C(struct Game1483E0Mover *);
+#endif
+#ifndef PROTO_SKIP_func_1511B51C
+void func_1511B51C(struct Game1483E0Rotation *);
 #endif
 #ifndef PROTO_SKIP_func_1511BA24
 void func_1511BA24(void *);

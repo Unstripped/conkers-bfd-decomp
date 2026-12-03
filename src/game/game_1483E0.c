@@ -243,20 +243,21 @@ void func_1518804C(s32, f32);
 extern f32 D_800A31BC, D_800A31C0, D_800A31C4, D_800A31C8;
 extern u8 levelJustLoaded;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1511B51C CURRENT (1528) */
 void func_1511B51C(Game1483E0Rotation *arg0) {
-    s32 target;
+    f32 velocity;
+    f32 desired;
+    f32 angle;
+    f32 difference;
+    f32 restitution;
+    f32 acceleration;
     s32 mode;
-    f32 original;
-    f32 desired, angle, velocity, restitution, acceleration;
-    f32 difference, fraction;
-    s32 sound, index;
-    u32 flags;
+    s32 sound;
+    s32 target;
+    f32 fraction;
 
     target = ((s16 *)&arg0->flags)[1];
     mode = arg0->mode & 3;
-    original = (f32)target;
-    desired = original;
+    desired = (f32)target;
     angle = arg0->angle;
     velocity = arg0->velocity;
     if ((mode == 0) || (mode == 1)) {
@@ -272,6 +273,7 @@ void func_1511B51C(Game1483E0Rotation *arg0) {
             restitution = D_800A31BC;
         }
         acceleration = arg0->acceleration;
+        if (acceleration == 0.0f) {} // FAKE: dead test adds a CFG node to acceleration and a 0.0f reference (f18 / f0 colouring)
         if (acceleration == 0.0f) {
             acceleration = 0.5f;
         }
@@ -298,24 +300,20 @@ void func_1511B51C(Game1483E0Rotation *arg0) {
         } else if (angle >= 360.0f) {
             angle -= 360.0f;
         }
-        flags = arg0->mode & 0xFFFC;
-        arg0->mode = flags;
-        arg0->mode = flags | mode;
+        arg0->mode &= 0xFFFC;
+        arg0->mode |= mode;
     }
     arg0->velocity = velocity;
     if ((levelJustLoaded != 0) || (angle != arg0->angle)) {
         arg0->angle = angle;
         sound = (arg0->flags >> 24) & 0xFF;
         if ((sound != 0) && (target != 0)) {
-            index = sound - 1;
-            fraction = fabsf((angle - original) / original);
-            func_1518804C(index, fraction);
-            func_15173C60((s32)((1.0f - fraction) * 255.0f), index);
+            fraction = fabsf((angle - (f32)target) / (f32)target);
+            func_1518804C(sound - 1, fraction);
+            func_15173C60((s32)((1.0f - fraction) * 255.0f), sound - 1);
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1511B51C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511B51C.s")
 
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
@@ -344,65 +342,6 @@ typedef struct Game1483E0RotateMesh {
     f32 previous[2];
 } Game1483E0RotateMesh;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1511B7D4 CURRENT (3548) */
-void func_1511B7D4(Game1483E0RotateMesh *mesh) {
-    u8 *saved_pairs;
-    Game1483E0RotateMesh *neighbors[2];
-    u8 *pairs;
-    s32 count;
-    s32 dx, dy;
-    f32 angle, sine, cosine, scale;
-    f32 x, y;
-    Game1483E0RotateMesh *neighbor;
-    Game1483E0RotateVertex *source;
-    Game1483E0RotateVertex *output;
-    s32 offset;
-    s16 z;
-    s32 rotated_x, rotated_y;
-
-    count = 0;
-    if (mesh->flags == 0) {
-        count = D_800A2F70;
-        neighbors[0] = (Game1483E0RotateMesh *)((u8 *)mesh - 0xA0);
-        neighbors[1] = (Game1483E0RotateMesh *)((u8 *)mesh - 0x140);
-        saved_pairs = D_800A2F71;
-    }
-    pairs = saved_pairs;
-    if (mesh->previous[0] != neighbors[0]->angle ||
-        mesh->previous[1] != neighbors[1]->angle) {
-        mesh->previous[0] = neighbors[0]->angle;
-        mesh->updates = 2;
-        mesh->previous[1] = neighbors[1]->angle;
-    }
-    if (mesh->updates != 0) {
-        mesh->updates--;
-        if (count != 0) {
-            count--;
-            scale = D_800A31CC;
-            do {
-                neighbor = neighbors[pairs[1]];
-                dx = neighbor->x - mesh->x;
-                angle = -neighbor->angle * scale;
-                dy = neighbor->y - mesh->y;
-                sine = func_15047D60(angle);
-                cosine = func_15047C00(angle);
-                offset = pairs[0] * 0x10;
-                source = (Game1483E0RotateVertex *)((u8 *)mesh->source + offset);
-                y = (f32)(source->y - dy);
-                x = (f32)(source->x - dx);
-                output = (Game1483E0RotateVertex *)((u8 *)mesh->buffers[drawBufferIndex] + offset);
-                z = source->z + mesh->z;
-                rotated_y = (s32)(y * cosine - x * sine) + dy + mesh->y;
-                rotated_x = (s32)(y * sine + x * cosine) + dx + mesh->x;
-                pairs += 2;
-                output->x = rotated_x;
-                mesh->buffers[drawBufferIndex][pairs[-2]].y = rotated_y;
-                mesh->buffers[drawBufferIndex][pairs[-2]].z = z;
-            } while (count-- != 0);
-        }
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_1511B7D4 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511B7D4.s")
 
 /* Call context: func_15188010: unique active project prototype */

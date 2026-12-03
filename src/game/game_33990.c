@@ -156,43 +156,29 @@ void saveGameWrite(s32 bank) {
     }
 }
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE saveGameErase CURRENT (993) */
-void saveGameErase(s32 arg0) {
-    s32 i;
+void saveGameErase(s32 bank) {
+    s32 block;
     s32 index;
-    s32 next_index;
-    s32 unused;
-    u8 *flags;
-    u8 *entry;
-    u32 buffer;
+    s32 error;
+    u8 *buffer;
 
-    buffer = (u32)&saveBuffer;
-    index = 0;
-clear_loop:
-    entry = (u8 *)(buffer + index);
-    index++;
-    *entry = 0xFF;
-    if (index < 8) {
-        goto clear_loop;
+    buffer = saveBuffer;
+    for (index = 0; index < 8; index++) {
+        buffer[index] = 0xFF;
     }
     func_10024F10();
-    flags = D_800BE3D8;
-    index = 0;
     if (prenmiReceived == 0) {
-        do {
-            i = (index * 0x10) + 4;
-            if (arg0 == *(s8 *)flags) {
-                next_index = i + 1;
-                unused = eepromWriteBlock(siMesgQueue, i & 0xFF, (u8 *)buffer);
-                eepromWriteBlock(siMesgQueue, next_index & 0xFF, (u8 *)buffer);
+        for (index = 0; index < 4; index++) {
+            if (bank == (s8)D_800BE3D8[index]) {
+                block = index * 16 + 4;
+                error = eepromWriteBlock(siMesgQueue, block, buffer);
+                error |= eepromWriteBlock(siMesgQueue, block + 1, buffer);
+                if (error) { // FAKE: dead read of the OR keeps the first result's `move s1,v0` live (Q1877)
+                }
             }
-            index++;
-            flags++;
-        } while (index != 4);
+        }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE saveGameErase */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_33990/saveGameErase.s")
 typedef struct Game33990Slot {
     s8 f0;
     s8 f1;
