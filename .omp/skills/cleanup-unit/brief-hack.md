@@ -105,6 +105,8 @@ Start state (`uv run tools/quality.py status --func <FUNC>` at the base):
 - Keys: a removed site keeps its base key; a changed key goes in `.scratch/<You>/keymap.txt`
   (`<base key> -> <final key>` lines); a site only in your copy goes to `ledger-copy-only.txt` with
   its FINAL key (the orchestrator records at the base, re-records at the merge, then carries).
+  Editing a kept site's line (its `// FAKE:` comment included) changes its key: take final keys from a `sweep <copy>
+  --copy-of <src>` run after your last edit (`record --dry-run --base` still accepts the stale base key).
 - A retyped definition: a stand-in copy (`#define PROTO_SKIP_<f>` + declaration) that fdiffs, plus
   `standin_<file>.c` for every caller file the new prototype changes; list the callers.
 - Before tagging or removing a "dead" store as a hack, read the target object: a store the target

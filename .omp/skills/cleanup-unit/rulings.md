@@ -19,8 +19,8 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
   loads once and uses (`flags = p->flags; p->flags = flags | 4;` with one load, one `ori`, one store)
 - a pointer local to a global used for EVERY access, also block-scoped to an element (offset-first `addu`)
 - a per-role local in a dropped local's or pads' slot
-- one local holding two values of the SAME role, each a real value the target uses (one divisor for two divisions, Q0896);
-  unrelated roles are a steer (below)
+- one local holding two values of the SAME role, each a real value the target uses (one divisor for two divisions, Q0896; a
+  display-list cursor holding the list start, then the command pointer, func_150C7C90); unrelated roles are a steer (below)
 - a loop counter reused by a later loop that reinitialises it, consecutive or not, no other role folded in, the then-unused local
   deleted (pad only if the frame needs it) (Q1224)
 - a one-case selector switch (case value + default) on a mode/selector byte the codebase switches on elsewhere, adding no compare
@@ -42,8 +42,11 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
 - `(void **)&typed` passed to a really generic `void **` out-parameter (callers pass different pointee types, or an SDK-style
   `void **`/`OSMesg *` API); if every caller passes the same pointee type, retype the callee's parameter (proto path) instead.
   A width/view respelling attached to the result keeps its own ruling
-- a bare `{ }` block around real statements whose only declaration is a local or a block-scoped callee prototype (a plausible
-  source idiom; extends Q1836); an empty block, or one with no declaration kept only for its `.bgnb`/`.endb`, stays a steer
+- a bare `{ }` block around real statements whose only declaration is a local, a block-scoped callee prototype or a block-scope
+  `extern` of a global only that block uses (func_150D6730) (a plausible source idiom; extends Q1836); an empty block, or one with
+  no declaration kept only for its `.bgnb`/`.endb`, stays a steer
+- a typed view of a `void *` parameter used for EVERY access: a typed local (`T *obj = arg;`, its own register, Q2242), or per-arm
+  typed views of a `void *` message in a dispatch switch, each used for every access in its arm (game_1FFF60, effects/light.c)
 - a type-correct pointer conversion that emits no code (`(u8 *)&word` passed to a `u8 *` parameter where the target stores the
   word and passes its address); casts are never `// ORIG:`
 
@@ -61,6 +64,8 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
 - a value cast chosen for codegen, also as the result cast of a one-recomputation macro: ordinary only when dropping it changes
   the computed value for some reachable input
 - an operand-order/width/view respelling
+- a one-case `switch` without `default` written for an `if` only to add a CFG node (func_1516A7B0: no compare beyond the `if`'s,
+  the node keeps out-parameter addresses out of saved registers, Q2222); the selector switch above stays ordinary
 - a single-use local whose only effect is a frame word (copy-propagated; `{ s32 _g; }` there matches too: a pad).
 - a local reused for an UNRELATED role whose value never reaches its own home (a sine used from `$f0`, a flag sharing a
   loop counter's register, one slot as several unrelated quantities)

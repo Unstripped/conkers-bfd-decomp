@@ -71,8 +71,7 @@ Keep up to 5 workers plus one `TypesOwner` (harness cap: 6 subagents in total). 
    (first function of the item; `b` suffix if `.scratch/<name>` exists), `Polish<seg><f>`, `TypesOwner`; never a name with a live route in
    `.scratch/routes/` (the router would swap its model). Task context: "Read `.scratch/briefs/<Agent>.md` FIRST and follow it exactly";
    a long history goes in `<Agent>-history-<FUNC>.txt`.
-3. Hack items carry each function's `uv run tools/quality.py history <FUNC>` and dossier path `drafts/quality/dossiers/<seg>/<FUNC>.md` (if any).
-4. Files of 100+ functions take 2–4 polish turns (per-turn request budgets): merge and record between passes, send the agent back with the new base.
+3. Hack items carry each function's `uv run tools/quality.py history <FUNC>` and dossier path `drafts/quality/dossiers/<seg>/<FUNC>.md` (if any); files of 100+ functions take 2–4 polish turns (per-turn request budgets): merge and record between passes, new base each time.
 
 ## 4. Types stream
 
@@ -91,15 +90,16 @@ As each worker reports:
    .scratch/<A>/ledger_<f>.txt [--copy-only .scratch/<A>/ledger-copy-only.txt] [--keymap .scratch/<A>/keymap.txt]
    [--stage include/proto/<seg>/<unit path>.h] <src>`. It gates (`merge_gate.sh --commit`), records at the base, `make expected`,
    sweeps, re-records at the merge commit (`--skip-missing`), records copy-only lines, carries, files dossiers, commits `drafts/quality`.
-   Read `MERGE_RECORD_OK`; on `MERGE_RECORD_FAIL: <step>` fix that step by hand and run the remaining steps (docstring); never pipe
-   it, never run two at once (they race on `git add drafts/quality`). Then grep its log for `restored deleted local declaration` and diff src against the copy: merge_drafts' restore check has
-   false positives. `--ledger` takes ONE file: concatenate the worker's `ledger_<f>.txt`; a `ledger_<f>.c.txt` name gives an empty bundle yet
-   prints MERGE_RECORD_OK: `test -s` it and read `recorded N events`, N > 0. A ledger-only merge (copy == src) skips the sweep: `sweep <src>
-   --record` stale automatic rungs. Never put a copy or generated header in the shared tree before merge_record (its `make expected` runs
-   there; WIP breaks the gate, finish by hand then): generate proto headers in a detached worktree (`git worktree add --detach
-   .scratch/wt-<n> HEAD`, copy in `lib/ultralib`, and `asm/` for cwarn/carry: ignored content a worktree lacks), copy the header in
-   IMMEDIATELY before `--stage`; `protos.py gen --check` reads 0 after. Commits are unsigned when gpg cannot prompt (user-approved): env
-   `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign GIT_CONFIG_VALUE_0=false`. `merge_gate` accepts a HEAD move touching no gated file or build input.
+   Read `MERGE_RECORD_OK`; on `MERGE_RECORD_FAIL: <step>` fix that step by hand and run the remaining steps (docstring); never pipe it;
+   one at a time, as a gate-lock script (continue-unit §4). Then grep its log for `restored deleted local declaration` and diff src
+   against the copy (false positives), and `quality.py status --file` each merged file: a kept site the report diagnosed but showing
+   `diagnose=—` was re-keyed after the worker read its key: record its lines under the new key with `--base <merge>`. `--ledger` takes
+   ONE file: concatenate the worker's `ledger_<f>.txt`; a `ledger_<f>.c.txt` name gives an empty bundle yet prints MERGE_RECORD_OK:
+   `test -s` it and read `recorded N events`, N > 0. A ledger-only merge (copy == src) skips the sweep: `sweep <src> --record` stale
+   automatic rungs. Never put a copy or generated header in the shared tree before merge_record (its `make expected` runs there):
+   generate proto headers from the text the commit will hold, in a detached worktree (`git worktree add --detach .scratch/wt-<n> HEAD`,
+   plus `lib/ultralib` and `asm/`), copy the header in IMMEDIATELY before `--stage`; `protos.py gen --check` reads 0 after, else stop.
+   Unsigned commits (user-approved): env `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign GIT_CONFIG_VALUE_0=false`. `merge_gate` accepts a HEAD move touching no gated file or build input.
 3. Append the report's IDO findings (file, function, merge commit, rule, see-also IDs) to `.scratch/s<YYYY-MM-DD>-knowledge-queue.md`; §6 files them once.
 4. Signature bundles (stand-in `PROTO_SKIP_`), worker header-request bundles (one gen in a clean dir must equal the worker's diff, then
    `merge_record --copy-dir <clean> --stage` each header), same-basename copies, 3-way merges, shared-extern retypes, data to C, splat yaml
