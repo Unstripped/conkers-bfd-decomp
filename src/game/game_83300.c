@@ -3199,71 +3199,63 @@ s32 func_1506196C(u8 *actor, s32 playerIndex) {
 s32 actorNeedsAnimationUpdate(u8 *);                            /* extern */
 void *findActorByUniqueId(u8);                            /* extern */
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150619A8 CURRENT (3880) */
-void func_150619A8(void) {
-    u8 sp5C[25];
-    s32 *var_s0;
-    s32 var_s0_2;
-    s32 var_s4_2;
-    s32 var_s6;
-    u8 *var_s5;
-    u8 temp_a0;
-    u8 temp_v0;
-    s32 var_s4;
-    u8 *temp_s3;
-    u8 *temp_v0_2;
-    u8 *var_s1;
+typedef struct D8BCActor {
+    /* 0x000 */ s32 active;
+    /* 0x004 */ u8 pad4[0x207];
+    /* 0x20B */ u8 linkIds[4];
+    /* 0x20F */ u8 pad20F[0xEB];
+    /* 0x2FA */ u8 flags;
+    /* 0x2FB */ u8 pad2FB[2];
+    /* 0x2FD */ u8 timer;
+    /* 0x2FE */ u8 pad2FE[0x2E];
+} D8BCActor;
 
-    var_s6 = 0;
-    var_s0 = &actors;
-    var_s4 = 0;
-    do {
-        if (*(s32 *)((u8 *)var_s0 + 0) != 0) {
-            temp_v0 = *(u8 *)((u8 *)var_s0 + 0x2FD);
-            if (temp_v0 != 0) {
-                *(u8 *)((u8 *)var_s0 + 0x2FD) = (u8) (temp_v0 - 1);
+void func_150619A8(void) {
+    s32 count;
+    s32 i;
+    u8 list[25];
+    s32 j;
+    D8BCActor *actor;
+    D8BCActor *entry;
+    D8BCActor *other;
+    s32 n;
+
+    count = 0;
+    actor = (D8BCActor *)actors;
+    for (i = 0; i < 25; i++, actor++) {
+        if (actor->active != 0) {
+            if (actor->timer != 0) {
+                actor->timer--;
             }
-            actorUpdateOpacity((u8 *) var_s0);
-            if (actorNeedsAnimationUpdate((u8 *) var_s0) != 0) {
-                *(u8 *)((u8 *)var_s0 + 0x2FA) = (u8) (*(u8 *)((u8 *)var_s0 + 0x2FA) | 1);
+            actorUpdateOpacity((u8 *)actor);
+            if (actorNeedsAnimationUpdate((u8 *)actor) != 0) {
+                actor->flags |= 1;
             } else {
-                *(u8 *)((u8 *)var_s0 + 0x2FA) = (u8) (*(u8 *)((u8 *)var_s0 + 0x2FA) & ~1);
-                if ((*(u8 *)((u8 *)var_s0 + 0x20B) != 0) || (*(u8 *)((u8 *)var_s0 + 0x20C) != 0) || (*(u8 *)((u8 *)var_s0 + 0x20D) != 0) || (*(u8 *)((u8 *)var_s0 + 0x20E) != 0)) {
-                    sp5C[var_s6] = var_s4;
-                    var_s6 += 1;
+                actor->flags &= ~1;
+                if (actor->linkIds[0] != 0 || actor->linkIds[1] != 0 || actor->linkIds[2] != 0 ||
+                    actor->linkIds[3] != 0) {
+                    list[count] = i;
+                    count++;
                 }
             }
         }
-        var_s4 += 1;
-        var_s0 = (s32 *)((u8 *)var_s0 + 0x32C);
-    } while ((s32) var_s4 < 0x19);
-    if (var_s6 != 0) {
-        var_s4_2 = 0;
-        if (var_s6 > 0) {
-            var_s5 = sp5C;
-            do {
-                temp_s3 = (void *)((*var_s5 * 0x32C) + (u8 *)&actors);
-                var_s1 = temp_s3;
-                var_s0_2 = 0;
-loop_16:
-                temp_a0 = *(u8 *)((u8 *)var_s1 + 0x20B);
-                if ((temp_a0 != 0) && (temp_v0_2 = findActorByUniqueId(temp_a0), (temp_v0_2 != 0)) && (*(u8 *)((u8 *)temp_v0_2 + 0x2FA) & 1)) {
-                    *(u8 *)((u8 *)temp_s3 + 0x2FA) = (u8) (*(u8 *)((u8 *)temp_s3 + 0x2FA) | 1);
-                } else {
-                    var_s0_2 += 1;
-                    var_s1 += 1;
-                    if (var_s0_2 != 4) {
-                        goto loop_16;
+    }
+    if (count != 0) {
+        for (i = 0; i < count; i++) {
+            n = list[i];
+            entry = &((D8BCActor *)actors)[n];
+            for (j = 0; j < 4; j++) {
+                if (entry->linkIds[j] != 0) {
+                    other = findActorByUniqueId(entry->linkIds[j]);
+                    if (other != NULL && (other->flags & 1)) {
+                        entry->flags |= 1;
+                        break;
                     }
                 }
-                var_s4_2 += 1;
-                var_s5 += 1;
-            } while (var_s4_2 != var_s6);
+            }
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150619A8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_150619A8.s")
 typedef struct G83_1B4CActor {
     s32 active;
     u8 modelIndex;

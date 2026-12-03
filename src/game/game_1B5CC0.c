@@ -374,7 +374,38 @@ extern s8 D_800DF7C4;
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1B5CC0/func_151895F4.s")
 s32 func_151137D4(s32, void *, s32, s32, s32, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1B5CC0/func_151897A4.s")
+s32 func_151897A4(s32 arg0, u8 *arg1, s16 arg2) {
+    s32 i;
+    s32 phase;
+    s32 stride;
+    s32 frame;
+    s32 value;
+    s32 offset;
+    s32 texture;
+    s32 step;
+    s32 saved;
+    s32 total;
+    u8 scale;
+
+    if (!arg1[2]) {
+        return arg0;
+    }
+    total = arg1[2];
+    scale = arg1[1];
+    step = arg1[3];
+    stride = drawBufferIndex * scale;
+    saved = (*(u8 **)(arg1 + 0x10))[0x8A];
+    for (i = 0, phase = step * 0x60; i < total; phase += step << 5, i++) {
+        value = phase >> 8;
+        (*(u8 **)(arg1 + 0x10))[0x8A] = value;
+        frame = stride + i;
+        offset = frame << 6;
+        texture = *(s32 *)(arg1 + 8) + offset;
+        arg0 = func_151137D4(arg0, *(void **)(arg1 + 0x10), texture, arg2, 0, 0);
+    }
+    (*(u8 **)(arg1 + 0x10))[0x8A] = saved;
+    return arg0;
+}
 void func_151898C0(s32 owner, s32 value) {
     void *node;
 

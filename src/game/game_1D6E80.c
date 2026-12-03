@@ -649,7 +649,6 @@ extern f32 D_800A8FD4;
 extern f32 D_800A8FD8;
 extern f32 D_800A8FDC;
 
-#ifdef NON_MATCHING
 void func_151AABC4(u8 *arg0, s32 arg1) {
     Vec3f joint;
     Game1D6E80ImpactHit hit;
@@ -660,7 +659,7 @@ void func_151AABC4(u8 *arg0, s32 arg1) {
 
     if (arg0 != 0 && *(s32 *)(arg0 + 0x1D4) != 0) {
         color = func_151D8E20();
-        matrixGetTranslation(*(s32 *)(arg0 + 0x1D4), D_800A8F70[(u8)arg1], &joint);
+        matrixGetTranslation(*(void **)(arg0 + 0x1D4), D_800A8F70[(u8)arg1], &joint.x);
         collisionHitFromState(&hit, arg0);
         query.x = joint.x;
         height = joint.y + 50.0f;
@@ -675,9 +674,14 @@ void func_151AABC4(u8 *arg0, s32 arg1) {
                 Game1D6E80ImpactPacket packet;
 
                 packet.position = position;
+                packet.scale = 2.5f;
+                packet.value18 = D_800A8FCC;
+                packet.value1C = D_800A8FD0;
+                packet.value20 = D_800A8FD4;
+                packet.value24 = D_800A8FD8;
+                packet.value28 = D_800A8FDC;
                 packet.value2C = 3;
                 packet.value2E = 3;
-                packet.scale = 2.5f;
                 packet.alpha = 255;
                 packet.angle = -64;
                 packet.variant = 26;
@@ -688,11 +692,6 @@ void func_151AABC4(u8 *arg0, s32 arg1) {
                 packet.value36 = 20;
                 packet.value38 = 155;
                 packet.value3A = 100;
-                packet.value18 = D_800A8FCC;
-                packet.value1C = D_800A8FD0;
-                packet.value20 = D_800A8FD4;
-                packet.value24 = D_800A8FD8;
-                packet.value28 = D_800A8FDC;
                 packet.color = color;
                 packet.value40 = 0.0f;
                 packet.value44 = 16;
@@ -703,10 +702,6 @@ void func_151AABC4(u8 *arg0, s32 arg1) {
         }
     }
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1D6E80/func_151AABC4.s")
-#endif
 
 s32 func_151AADBC(void *effect) {
     s32 alpha;

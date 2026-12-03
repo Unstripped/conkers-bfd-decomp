@@ -147,49 +147,44 @@ void func_15171D4C(f32, f32, f32, s32, s32, s32, f32, s32, s32, s32, s32, s32, s
 extern s32 frameTicks;
 extern f32 D_800AA584, D_800AA588, D_800AA58C;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151B9964 CURRENT (860) */
 void func_151B9964(Game1E6B40Pulse *arg0) {
+    s32 target;
+    s32 value;
+    s32 pad[2];
     f32 decay;
-    volatile s16 height;
-    s32 packed;
+    s16 height;
+    s32 diff;
     s32 mode;
     u8 phase;
-    s16 scale;
-    register s16 y;
-    register s32 target;
-    register s32 value;
+    s32 pad2;
 
     mode = arg0->mode;
     if (mode == 1) {
-        target = arg0->phase;
-        phase = (u8)((u32)target + (u32)frameTicks * 4U + (u32)frameTicks * 2U);
+        value = frameTicks;
+        phase = arg0->phase;
+        phase = phase + value * 4 + value * 2;
         arg0->phase = phase;
-        arg0->decay = (s16)(s32)((f32)arg0->decay * D_800AA584);
-        decay = (f32)arg0->decay;
-        arg0->scaleX = (s16)(s32)((func_15048A40(phase) + 3.0f) * decay * D_800AA588);
-        arg0->scaleZ = (s16)(s32)((func_150489B0(phase) + 3.0f) * decay * D_800AA58C);
+        arg0->decay = arg0->decay * D_800AA584;
+        decay = arg0->decay;
+        arg0->scaleX = (func_15048A40(phase) + 3.0f) * decay * D_800AA588;
+        arg0->scaleZ = (func_150489B0(phase) + 3.0f) * decay * D_800AA58C;
     } else {
-        scale = arg0->scaleX;
         target = arg0->packed >> 16;
-        if (target != scale) {
-            value = (s32)((u32)scale - (u32)frameTicks * 4U);
+        if (target != arg0->scaleX) {
+            value = arg0->scaleX - frameTicks * 4;
             if (value < target) {
                 value = target;
             }
-            arg0->scaleZ = (s16)value;
-            arg0->scaleX = (s16)value;
+            arg0->scaleZ = value;
+            arg0->scaleX = value;
         }
     }
-    packed = arg0->packed;
-    y = arg0->y;
-    if ((s16)packed >= y) {
+    height = arg0->packed & 0xFFFF;
+    if (height >= arg0->y) {
         arg0->contact = 0;
         if (mode == 0) {
-            height = (s16)packed;
             if ((s32)(randomU32() & 0xFF) < 0x40) {
-                y = height;
-                func_15171D4C((f32)arg0->x, (f32)y, (f32)arg0->z,
-                    0xA, 0, 0x13, 0.0f, 0, 0x32, 0xF, 0x100, 0,
+                func_15171D4C(arg0->x, height, arg0->z, 0xA, 0, 0x13, 0.0f, 0, 0x32, 0xF, 0x100, 0,
                     arg0->owner, arg0->kind);
             }
             if ((s32)(randomU32() & 0xFF) < 0xF) {
@@ -198,14 +193,12 @@ void func_151B9964(Game1E6B40Pulse *arg0) {
             }
         }
     } else {
-        value = y - (s16)packed;
-        if (arg0->fall < 0 && value < 0x40) {
-            arg0->alpha = value * 4;
+        diff = arg0->y - height;
+        if (arg0->fall < 0 && diff < 0x40) {
+            arg0->alpha = diff * 4;
         }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151B9964 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1E6B40/func_151B9964.s")
 
 void func_151B9BF0(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4,
     s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s16 arg10, s16 arg11,

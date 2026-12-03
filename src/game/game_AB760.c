@@ -4,11 +4,6 @@
 /*
  * Reviewed source unit: src/game/game_AB760.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_resource_helper_groups.md
- *
- * TODO: Implement these source-unit functions:
- * - func_1507E2B0
- *
- * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
 extern s32 frameTicks;
@@ -25,21 +20,70 @@ typedef struct GameAB760State {
     /* 0x68 */ u8 textureSelector[2];
     /* 0x6A */ u8 blinkControl[2];
     /* 0x6C */ u8 blinkCode[2];
-    /* 0x6E */ u8 pad6E;
+    /* 0x6E */ u8 blinkTimer;
     /* 0x6F */ u8 expressionIndex;
     /* 0x70 */ u8 defaultExpression;
     /* 0x71 */ u8 expressionPriority;
     /* 0x72 */ u16 expressionTimer;
     /* 0x74 */ u8 pad74[0x20];
     /* 0x94 */ s32 hiddenPartMask;
-    /* 0x98 */ u8 pad98[0x9C];
+    /* 0x98 */ u8 pad98[0x8F];
+    /* 0x127 */ u8 playerIndex;
+    /* 0x128 */ u8 pad128[0xC];
     /* 0x134 */ u8 morphShape;
     /* 0x135 */ u8 morphTimer;
     /* 0x136 */ u8 pad136[0x94];
     /* 0x1CA */ u8 health;
+    /* 0x1CB */ u8 pad1CB[0x151];
+    /* 0x31C */ struct126 *playerData;
 } GameAB760State;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_AB760/func_1507E2B0.s")
+extern u8 D_800C35EA;
+
+/* Descriptive role: actor_update_blink. A player actor whose player is dying keeps both eye
+ * channels closed; otherwise the channels toggle when the blink timer runs out (closed for one
+ * tick, open for 10-149 ticks) unless blinkCode[0] is 1.
+ */
+void func_1507E2B0(GameAB760State *actor) {
+    s32 timer;
+    u32 closed;
+    s32 ticks;
+
+    if ((actor->id != 0x2B) && (D_800C35EA != 1)) {
+        if (actor->playerIndex != 0xFF) {
+            closed = 1;
+            if (actor->playerData->deathState != 0) {
+                actor->blinkControl[1] = actor->blinkControl[0] = (s32)(closed | 0); // FAKE: | 0 blocks copy propagation, the (s32) cvt counts one load (Q0453/Q2057)
+                return;
+            }
+        }
+        if (actor->blinkControl[0] >= 3) {
+            actor->blinkControl[0] = 0;
+        }
+        if (actor->blinkControl[1] >= 3) {
+            actor->blinkControl[1] = 0;
+            closed = 0; // FAKE: dead store stops uopt moving the next closed = 1 to the join (Q2044)
+        }
+        timer = actor->blinkTimer;
+        ticks = frameTicks;
+        closed = 1;
+        if (timer >= ticks) {
+            actor->blinkTimer = timer - ticks;
+            return;
+        }
+        actor->blinkTimer = 0;
+        if (actor->blinkCode[0] != 1) {
+            actor->blinkControl[0] ^= 1;
+            actor->blinkControl[1] ^= 1;
+            if (actor->blinkControl[0] == 0) {
+                actor->blinkTimer = (randomU32() % 140) + 10;
+                return;
+            }
+            actor->blinkTimer = closed | 0; // FAKE: blocks copy propagation (Q0453)
+        }
+    }
+}
+
 /* Descriptive role: actor_update_lady_cog_eye_parts.
  * Models 15/70/76 select paired eye parts from actor +0x6C/+0x6D; set bits
  * in actor +0x94 hide parts. Channel order does not establish left/right.

@@ -349,61 +349,49 @@ extern u8 D_800873D0[];
 extern u8 D_80087408[];
 extern u8 *effectTextureResources[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1502C408 CURRENT (5531) */
 void *func_1502C408(void *arg0, s32 arg1) {
     Game58F80Sprite sprite;
     s32 width;
     s32 height;
+    s32 texture;
+    u8 scale;
     s16 angle;
     s32 alpha;
-    u8 *actor;
-    s32 scale;
-    u8 texture;
+    s32 pad54;
+    s32 pad50;
 
     if (gamePaused != 0) {
         return arg0;
     }
-    actor = &actors + arg1 * 0x32C;
-    alpha = actor[7];
-    scale = actor[0x122];
-    angle = *(s16 *)(actor + 0x60);
+    alpha = (&actors + arg1 * 0x32C)[7];
+    scale = (&actors + arg1 * 0x32C)[0x122];
+    angle = *(s16 *)((&actors + arg1 * 0x32C) + 0x60);
     if (alpha == 0) {
         return arg0;
     }
-    height = scale * 19;
-    width = height;
-    if (*(s32 *)actor == 3) {
-        height = scale * 15;
-        width = height;
+    width = scale * 19;
+    height = width;
+    if (*(s32 *)(&actors + arg1 * 0x32C) == 3) {
+        width = scale * 15;
+        height = width;
     }
     texture = func_1502C3BC(arg1);
-    {
-        u32 *command = arg0;
-        arg0 = (u8 *)arg0 + 8;
-        command[0] = 0xDE000000;
-        command[1] = (u32)D_800873D0;
-    }
-    {
-        u32 *command = arg0;
-        arg0 = (u8 *)arg0 + 8;
-        command[0] = 0xE7000000;
-        command[1] = 0;
-    }
+    { Game58F80Command *g = arg0; arg0 = g + 1; g->first = 0xDE000000; g->second = (u32)D_800873D0; }
+    { Game58F80Command *g = arg0; arg0 = g + 1; g->first = 0xE7000000; g->second = 0; }
+    if (1) {} // FAKE: uopt block start before the second call; the values live across func_1502C3BC are reloaded right after it (Q1865)
     arg0 = (void *)spriteLoadTexture(arg0, effectTextureResources[texture], angle, &sprite, 0, 0, 0, 2, 3);
     sprite.mode = 0;
     sprite.alpha = alpha;
     sprite.width = width;
     sprite.height = height;
-    sprite.x = (s32)*(f32 *)(actor + 0x14);
-    sprite.z = (s32)*(f32 *)(actor + 0x1C);
-    sprite.y = (s32)(*(f32 *)(actor + 0x18) + (f32)(scale / 2));
+    sprite.x = (s32)*(f32 *)((&actors + arg1 * 0x32C) + 0x14);
+    sprite.y = (s32)(*(f32 *)((&actors + arg1 * 0x32C) + 0x18) + (f32)(scale / 2));
+    sprite.z = (s32)*(f32 *)((&actors + arg1 * 0x32C) + 0x1C);
     arg0 = spriteDrawWorld(arg0, &sprite.x);
-    *(u32 *)arg0 = 0xDE000000;
-    *(u32 *)((u8 *)arg0 + 4) = (u32)D_80087408;
-    return (u8 *)arg0 + 8;
+    ((Game58F80Command *)arg0)->first = 0xDE000000; ((Game58F80Command *)arg0)->second = (u32)D_80087408;
+    return (Game58F80Command *)arg0 + 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1502C408 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_58F80/func_1502C408.s")
+
 typedef struct Game58F80ActorC608 {
     u8 pad0[7];
     u8 field_7;

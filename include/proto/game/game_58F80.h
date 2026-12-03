@@ -17,6 +17,9 @@ void func_1502C380(void);
 #ifndef PROTO_SKIP_func_1502C3BC
 u8 func_1502C3BC(s32);
 #endif
+#ifndef PROTO_SKIP_func_1502C408
+void *func_1502C408(void *, s32);
+#endif
 #ifndef PROTO_SKIP_func_1502C608
 void func_1502C608(s32);
 #endif

@@ -2,6 +2,10 @@
 #ifndef PROTO_GAME_GAME_1E6B40_H
 #define PROTO_GAME_GAME_1E6B40_H
 #include "types.h"
+struct Game1E6B40Pulse;
+#ifndef PROTO_SKIP_func_151B9964
+void func_151B9964(struct Game1E6B40Pulse *);
+#endif
 #ifndef PROTO_SKIP_func_151B9BF0
 void func_151B9BF0(s32, s32, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s32, u8, s32);
 #endif

@@ -3,6 +3,7 @@
 #define PROTO_GAME_GAME_215960_H
 #include "types.h"
 #include "PR/gbi.h"
+struct Game1ED90CObject;
 struct Game215960Command;
 #ifndef PROTO_SKIP_func_151E84B0
 void *func_151E84B0(void *);
@@ -19,6 +20,9 @@ struct Game215960Command *func_151E9D18(struct Game215960Command *, s32, s32);
 #ifndef PROTO_SKIP_func_151EADFC
 struct Game215960Command *func_151EADFC(struct Game215960Command *, s32, s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_151EB06C
+struct Game215960Command *func_151EB06C(struct Game215960Command *);
+#endif
 #ifndef PROTO_SKIP_func_151EB930
 s32 func_151EB930(s32);
 #endif
@@ -34,6 +38,9 @@ s32 func_151EC178(s32);
 #ifndef PROTO_SKIP_func_151EC1F0
 struct Game215960Command *func_151EC1F0(struct Game215960Command *);
 #endif
+#ifndef PROTO_SKIP_func_151EC3E8
+struct Game215960Command *func_151EC3E8(struct Game215960Command *);
+#endif
 #ifndef PROTO_SKIP_func_151ED09C
 struct Game215960Command *func_151ED09C(struct Game215960Command *);
 #endif
@@ -46,8 +53,14 @@ void *func_151ED29C(Gfx *, u8 *, s32 *);
 #ifndef PROTO_SKIP_func_151ED430
 struct Game215960Command *func_151ED430(struct Game215960Command *, void *, s32, s32, s32, s32, f32, s32);
 #endif
+#ifndef PROTO_SKIP_func_151ED90C
+struct Game1ED90CObject *func_151ED90C(s32, s32, s32, f32);
+#endif
 #ifndef PROTO_SKIP_func_151EDB58
 void func_151EDB58(void *);
+#endif
+#ifndef PROTO_SKIP_func_151EDBDC
+Gfx *func_151EDBDC(Gfx *, struct Game1ED90CObject *, f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_151EDF4C
 void func_151EDF4C(void);

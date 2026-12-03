@@ -27,6 +27,9 @@ void effectSlideIn(struct GameE4070Effect *);
 #ifndef PROTO_SKIP_effectGrowToFull
 void effectGrowToFull(struct GameE4070Effect *);
 #endif
+#ifndef PROTO_SKIP_func_150B7220
+void func_150B7220(s32, s32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_effectLerpPosition
 void effectLerpPosition(struct GameE4070Effect *);
 #endif

@@ -3,6 +3,9 @@
 #define PROTO_GAME_GAME_AB760_H
 #include "types.h"
 struct GameAB760State;
+#ifndef PROTO_SKIP_func_1507E2B0
+void func_1507E2B0(struct GameAB760State *);
+#endif
 #ifndef PROTO_SKIP_func_1507E3C0
 void func_1507E3C0(void *);
 #endif

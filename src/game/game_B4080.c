@@ -723,88 +723,7 @@ void pathProgressEntryReset(void *entry) {
     *(s8 *)((u8 *)entry + 0x49) = 0;
     *(f32 *)((u8 *)entry + 0x10) = 1.0f;
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150888A8 CURRENT (1432) */
-s32 func_150888A8(volatile s32 arg0, volatile u8 arg1, s8 arg2) {
-    s32 temp_s0;
-    s32 var_a0;
-    s32 var_a3;
-    s32 var_t0;
-    s32 var_t4;
-    s32 var_v1;
-    s32 temp_a2_2;
-    s32 temp_a2_3;
-    s32 temp_t0;
-    s32 temp_t2;
-    s32 temp_t3_2;
-    u8 *temp_a2;
-    u8 *temp_t1;
-    u8 *temp_t2_2;
-    u8 *temp_t3;
-    u8 *var_t1;
 
-    temp_s0 = arg0 & 0xFF;
-    var_v1 = 0xFF;
-    var_a3 = 0xFF;
-    if (arg2 != 0) {
-        var_a0 = 1;
-    } else {
-        var_a0 = 2;
-    }
-    temp_a2 = (void *)((arg1 * 0x10) + pathNodes);
-    temp_t0 = *(u8 *)((u8 *)temp_a2 + 9);
-    if ((temp_t0 != 0xFF) && (temp_s0 != temp_t0)) {
-        temp_t1 = (void *)((temp_t0 * 0x10) + pathNodes);
-        if (*(u8 *)((u8 *)temp_t1 + 0xE) == 0) {
-            if (var_a0 != *(u8 *)((u8 *)temp_t1 + 0xF)) {
-                var_v1 = temp_t0 & 0xFF;
-            } else {
-                var_a3 = temp_t0 & 0xFF;
-            }
-        }
-    }
-    var_t0 = 1;
-    var_t1 = (void *)(temp_a2 + 1);
-    var_t4 = var_v1;
-    do {
-        temp_a2_2 = *(u8 *)((u8 *)var_t1 + 9);
-        var_t0 += 2;
-        if ((temp_a2_2 != 0xFF) && (temp_s0 != temp_a2_2)) {
-            temp_t3 = (void *)((temp_a2_2 * 0x10) + pathNodes);
-            if (*(u8 *)((u8 *)temp_t3 + 0xE) == 0) {
-                temp_t2 = *(u8 *)((u8 *)temp_t3 + 0xF);
-                if (var_a0 != temp_t2) {
-                    if ((var_t4 == 0xFF) || (temp_t2 != 0)) {
-                        var_v1 = temp_a2_2 & 0xFF;
-                        var_t4 = var_v1;
-                    }
-                } else {
-                    var_a3 = temp_a2_2 & 0xFF;
-                }
-            }
-        }
-        temp_t3_2 = *(u8 *)((u8 *)var_t1 + 0xA);
-        if ((temp_t3_2 != 0xFF) && (temp_s0 != temp_t3_2)) {
-            temp_t2_2 = (void *)((temp_t3_2 * 0x10) + pathNodes);
-            if (*(u8 *)((u8 *)temp_t2_2 + 0xE) == 0) {
-                temp_a2_3 = *(u8 *)((u8 *)temp_t2_2 + 0xF);
-                if (var_a0 != temp_a2_3) {
-                    if ((var_t4 == 0xFF) || (temp_a2_3 != 0)) {
-                        var_v1 = temp_t3_2 & 0xFF;
-                        var_t4 = var_v1;
-                    }
-                } else {
-                    var_a3 = temp_t3_2 & 0xFF;
-                }
-            }
-        }
-        var_t1 += 2;
-    } while (var_t0 != 5);
-    if (var_t4 == 0xFF) {
-        var_v1 = var_a3 & 0xFF;
-    }
-    return var_v1;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_150888A8 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_150888A8.s")
 
 extern u8 multiplayerActive;
@@ -1015,55 +934,6 @@ void pathProgressControlPoints(f32 *entry, f32 *xs, f32 *ys, f32 *zs) {
         }
     }
 }
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1508907C CURRENT (2936) */
-u8 func_1508907C(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
-    u8 *entry;
-    u8 *neighbor;
-    u8 *cursor;
-    u8 candidate;
-    u8 fallback;
-    s32 offset;
-
-    fallback = 0xFF;
-    if (arg0 >= pathNodeCount) {
-        return 0xFF;
-    }
-    entry = pathNodes + (arg0 * 0x10);
-    candidate = entry[9];
-    if ((candidate != 0xFF) && (arg2 != candidate) &&
-        ((neighbor = pathNodes + (candidate * 0x10), arg1 == neighbor[0xE]) || (arg1 == 0xFF))) {
-        fallback = candidate;
-        if (arg3 == neighbor[0xF]) {
-            return candidate;
-        }
-    }
-    offset = 1;
-    cursor = entry + 1;
-loop_9:
-    candidate = cursor[9];
-    if ((candidate != 0xFF) && (arg2 != candidate) &&
-        ((neighbor = pathNodes + (candidate * 0x10), arg1 == neighbor[0xE]) || (arg1 == 0xFF))) {
-        fallback = candidate;
-        if (arg3 == neighbor[0xF]) {
-            return candidate;
-        }
-    }
-    candidate = cursor[0xA];
-    offset += 2;
-    if ((candidate != 0xFF) && (arg2 != candidate) &&
-        ((neighbor = pathNodes + (candidate * 0x10), arg1 == neighbor[0xE]) || (arg1 == 0xFF))) {
-        fallback = candidate;
-        if (arg3 == neighbor[0xF]) {
-            return candidate;
-        }
-    }
-    cursor += 2;
-    if (offset != 5) {
-        goto loop_9;
-    }
-    return fallback;
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_1508907C */
 #ifdef NON_MATCHING
 u8 func_1508907C(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     u8 *entry;
@@ -1882,111 +1752,59 @@ typedef struct GameB4080TargetActor {
 
 void func_1508EB90(s32, s32, s32);
 extern s8 D_800872E8[];
-extern s16 D_80087320[][3];
+extern s16 D_80087320[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1508D850 CURRENT (1752) */
-s32 func_1508D850(s32 arg0) {
-    s32 *target_base;
-    s32 *timer_base;
-    f32 temp_fa0;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    s32 *temp_a3;
-    s32 *temp_t0;
-    s32 temp_a1;
-    s32 temp_a2;
-    s32 var_v0;
-    GameB4080TargetActor *temp_t1;
-    GameB4080TargetActor *temp_v0;
-
-    target_base = (s32 *)((u8 *)D_800D23B0 + 0x11C);
-    timer_base = (s32 *)((u8 *)D_800D23B0 + 0x29C);
-    temp_a2 = arg0 * 4;
-    temp_t0 = (s32 *)((u8 *)target_base + temp_a2);
-    temp_t1 = (GameB4080TargetActor *)(&actors + arg0 * 0x32C);
-    temp_t1->state31C->target129 = (s8)*temp_t0;
-    temp_a1 = *temp_t0;
-    if (temp_a1 < 0) {
-        return 0;
-    }
-    temp_v0 = (GameB4080TargetActor *)(&actors + temp_a1 * 0x32C);
-    temp_fv1 = temp_v0->x14 - temp_t1->x14;
-    temp_fa0 = temp_v0->z1C - temp_t1->z1C;
-    temp_fv0 = sqrtf(temp_fv1 * temp_fv1 + temp_fa0 * temp_fa0);
-    if (5000.0f < temp_fv0) {
-        var_v0 = 0;
-    } else if (temp_fv0 > 2000.0f) {
-        var_v0 = 1;
-    } else {
-        var_v0 = 2;
-    }
-    temp_a3 = (s32 *)((u8 *)timer_base + temp_a2);
-    if (D_80087320[D_800E0BD0][var_v0] < *temp_a3) {
-        *temp_a3 = 0;
-        if ((0x10000 << *temp_t0) & *(s32 *)((u8 *)D_800D23B0 + temp_a2 + 0x16C0)) {
-            func_1508EB90(arg0, 0x61, 0x2000);
-        }
-    }
-    if (*temp_a3 == 0) {
-        temp_t1->state31C->active12A = 0;
-        if (D_800872E8[D_800E0BD0] < (s32)(randomUnitFloat() * 100.0f)) {
-            temp_t1->state31C->active12A = 1;
-        }
-    }
-}
-#endif /* CONKER_DEFERRED_CANDIDATE func_1508D850 */
-#ifdef NON_MATCHING
 extern f32 D_8009DA8C;
 
-s32 func_1508D850(s32 arg0) {
-    s32 *target_base;
-    s32 *timer_base;
-    f32 temp_fv0;
-    s32 *temp_a3;
-    s32 *temp_t0;
-    s32 temp_a1;
-    s32 temp_a2;
-    s32 limit;
-    s32 var_v0;
-    GameB4080TargetActor *temp_t1;
+#define D8BG_ACTOR(i) ((GameB4080TargetActor *)(&actors + (i) * 0x32C))
 
-    target_base = (s32 *)((u8 *)D_800D23B0 + 0x11C);
-    timer_base = (s32 *)((u8 *)D_800D23B0 + 0x29C);
-    temp_a2 = arg0 * 4;
-    temp_t0 = (s32 *)((u8 *)target_base + temp_a2);
-    temp_t1 = (GameB4080TargetActor *)(&actors + arg0 * 0x32C);
-    temp_t1->state31C->target129 = (s8)*temp_t0;
-    temp_a1 = *temp_t0;
-    if (temp_a1 < 0) {
+s32 func_1508D850(s32 arg0) {
+    s32 *targets;
+    s32 *timers;
+    f32 dist;
+    s32 *timer;
+    s32 *target;
+    s32 targetIndex;
+    s32 offset;
+    s32 limit;
+    s32 band;
+    GameB4080TargetActor *actor;
+
+    actor = D8BG_ACTOR(arg0);
+    targets = (s32 *)((u8 *)D_800D23B0 + 0x11C);
+    timers = (s32 *)((u8 *)D_800D23B0 + 0x29C);
+    offset = arg0 * 4;
+    target = (s32 *)((u8 *)targets + offset);
+    actor->state31C->target129 = *target;
+    targetIndex = *target;
+    if (targetIndex < 0) {
         return 0;
     }
-    temp_fv0 = sqrtf((((GameB4080TargetActor *)(&actors + temp_a1 * 0x32C))->x14 - temp_t1->x14) * (((GameB4080TargetActor *)(&actors + temp_a1 * 0x32C))->x14 - temp_t1->x14) + (((GameB4080TargetActor *)(&actors + temp_a1 * 0x32C))->z1C - temp_t1->z1C) * (((GameB4080TargetActor *)(&actors + temp_a1 * 0x32C))->z1C - temp_t1->z1C));
-    if (D_8009DA8C < temp_fv0) {
-        var_v0 = 0;
-    } else if (temp_fv0 > 2000.0f) {
-        var_v0 = 1;
+    dist = sqrtf((D8BG_ACTOR(targetIndex)->x14 - actor->x14) * (D8BG_ACTOR(targetIndex)->x14 - actor->x14)
+               + (D8BG_ACTOR(targetIndex)->z1C - actor->z1C) * (D8BG_ACTOR(targetIndex)->z1C - actor->z1C));
+    if (D_8009DA8C < dist) {
+        band = 0;
+    } else if (dist > 2000.0f) {
+        band = 1;
     } else {
-        var_v0 = 2;
+        band = 2;
     }
-    limit = ((s16 *)D_80087320)[D_800E0BD0 * 3 + var_v0];
-    temp_a3 = (s32 *)((u8 *)timer_base + temp_a2);
-    if (limit < *temp_a3) {
-        *temp_a3 = 0;
-        if (*(s32 *)((u8 *)D_800D23B0 + temp_a2 + 0x16C0) & (0x10000 << *temp_t0)) {
+    limit = D_80087320[D_800E0BD0 * 3 + band];
+    timer = (s32 *)((u8 *)timers + offset);
+    if (limit < *timer) {
+        *timer = 0;
+        if (*(s32 *)((u8 *)D_800D23B0 + offset + 0x16C0) & (0x10000 << *target)) {
             func_1508EB90(arg0, 0x61, 0x2000);
         }
     }
-    if (*temp_a3 == 0) {
-        temp_t1->state31C->active12A = 0;
+    if (*timer == 0) {
+        actor->state31C->active12A = 0;
         if (D_800872E8[D_800E0BD0] < (s32)(randomUnitFloat() * 100.0f)) {
-            temp_t1->state31C->active12A = 1;
+            actor->state31C->active12A = 1;
         }
     }
 }
-#else
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508D850.s")
-#endif
 s32 func_1508DA1C(void) {
     s32 *p0;
     s32 *p1;

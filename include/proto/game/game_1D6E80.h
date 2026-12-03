@@ -64,6 +64,9 @@ void func_151AAB78(u8 *);
 #ifndef PROTO_SKIP_func_151AABA0
 s32 func_151AABA0(void *);
 #endif
+#ifndef PROTO_SKIP_func_151AABC4
+void func_151AABC4(u8 *, s32);
+#endif
 #ifndef PROTO_SKIP_func_151AADBC
 s32 func_151AADBC(void *);
 #endif

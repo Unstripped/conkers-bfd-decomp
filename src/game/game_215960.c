@@ -386,9 +386,216 @@ Game215960Command *func_151EADFC(Game215960Command *dl, s32 x, s32 y, s32 number
     return dl;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151EB06C.s")
+typedef struct D8BBSelect {
+    u8 pad0[8];
+    u8 mode;
+    u8 selection;
+} D8BBSelect;
+
+extern u8 *gameFlags;
+extern s8 activeSaveSlot;
+extern u8 gamePaused;
+extern u8 pauseRequested;
+extern s8 D_8008FEF0;
+extern s8 D_800900B8;
 extern s16 D_8008FDCC;
-extern s32 func_151EA15C(s32, s32, s16, s32);
+extern s32 D_8009005C;
+extern struct Game215960Sprite D_80090060;
+extern s32 currentLevel;
+extern u8 D_800C35EA;
+extern s16 D_800C3C9E;
+extern s32 *D_800891BC[];
+extern void *levelSettings;
+extern s32 renderViews;
+extern u8 D_80090028[];
+extern u8 D_800E0C38[];
+extern s16 D_800E0C30;
+extern f32 D_800ABADC;
+extern f32 D_800ABAE0;
+extern f32 D_800ABAE4;
+extern u8 D_1647[], D_1648[], D_1653[], D_1654[];
+extern u8 D_7D3[], D_7D4[], D_7FC[], D_7F1[], D_7F2[], D_82F[], D_830[], D_80E[], D_891[], D_7F6[];
+s8 func_151E564C(void);
+Game215960Command *func_151E89A0(Game215960Command *, s32, s32);
+s32 func_151EA15C(s32, s32, s16, s32);
+Game215960Command *healthSlicesDraw(Game215960Command *, s32);
+Game215960Command *func_151ED430(Game215960Command *, void *, s32, s32, s32, s32, f32, s32);
+void func_151EF954(void *, f32, f32, f32, f32, f32, f32, f32);
+struct Game1ED90CObject;
+struct Game1ED90CObject *func_151ED90C(s32, s32, s32, f32);
+Gfx *func_151EDBDC(Gfx *, struct Game1ED90CObject *, f32, f32, f32);
+s32 func_1509BE40(s32, s32, s32);
+void *flagNodeData(s32);
+void func_1510D694(s32);
+void func_151EDB58(void *);
+
+#define D8BB_SELECT ((D8BBSelect *)levelSettings)
+#define D8BB_VIEWS ((f32 *)renderViews)
+#define D8BB_OBJ58 (*(struct Game1ED90CObject **)&D_80090058)
+#define D8BB_OBJ5C (*(struct Game1ED90CObject **)&D_8009005C)
+
+Game215960Command *func_151EB06C(Game215960Command *arg0) {
+    s32 flag;
+    s32 value;
+    s32 offset;
+    s32 hasValue;
+    s32 i;
+    s32 start;
+
+    flag = ((gameFlags[0x19] & 4) != 0) || (activeSaveSlot < 0);
+    if ((multiplayerActive != 0) && (gamePaused == 0) && (pauseRequested == 0)) {
+        if ((func_151E564C() == 0) || (D_8008FDD4->rules == 1)) {
+            arg0 = func_151E89A0(arg0, 0, 0xFF);
+        }
+    } else {
+        D_800E0C78 = 0;
+    }
+    if ((gamePaused == 0) || (D_8008FEF0 != 0)) {
+        if (D8BB_OBJ58 != 0) {
+            func_151EDB58(D8BB_OBJ58);
+            func_151EDB58(D8BB_OBJ5C);
+            D8BB_OBJ58 = 0;
+        }
+        D_8008FDCC = 0;
+        D_800900B8 = 0;
+        return arg0;
+    }
+    if ((D8BB_SELECT->mode == 4) && (D_800900B8 == 0)) {
+        if (currentLevel == 0x13) {
+            s32 id = D_800891BC[D8BB_SELECT->selection][2];
+            for (i = 0; i != 0x48; i++) {
+                if ((id != (s32)D_1647) && (id != (s32)D_1648) && (id != (s32)(D_1648 + 1)) && (id != (s32)D_1653) && (id != (s32)D_1654) && (id != (s32)(D_1654 + 1))) {
+                    func_1510D694(id);
+                }
+                id++;
+            }
+            start = 0x4E;
+        } else {
+            start = 0;
+        }
+        for (i = start; i < 0x168; i++) {
+            func_1510D694(D_800891BC[D8BB_SELECT->selection][2] + i);
+        }
+    }
+    {
+    void *actor;
+    s32 scale;
+    s32 remaining;
+    {
+    s8 *counter = &D_800900B8;
+    if (*counter < 5) {
+        *counter += 1;
+        return arg0;
+    }
+    D_8008FDCC += 0x20;
+    if (D_8008FDCC >= 0x100) {
+        D_8008FDCC = 0xFF;
+    }
+    { Game215960Command *command = arg0++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
+    { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(D_8008FDCC, 0, 8); }
+    *(s32 *)&D_80090060 = (s32)D_891;
+    }
+    textureResourceLoad((s32)D_7D3, &remaining, 3, 0);
+    textureResourceLoad((s32)D_7D4, &remaining, 3, 0);
+    textureResourceLoad((s32)D_7FC, &remaining, 3, 0);
+    textureResourceLoad((s32)(D_7FC + 1), &remaining, 3, 0);
+    textureResourceLoad((s32)D_7F1, &remaining, 3, 0);
+    textureResourceLoad((s32)D_7F2, &remaining, 3, 0);
+    textureResourceLoad((s32)D_82F, &remaining, 3, 0);
+    textureResourceLoad((s32)D_830, &remaining, 3, 0);
+    if (multiplayerActive != 0) {
+        textureResourceLoad((s32)D_80E, &remaining, 3, 0);
+        textureResourceLoad((s32)(D_80E + 1), &remaining, 3, 0);
+    }
+    if (multiplayerActive == 0) {
+        s32 lim;
+        s32 count;
+
+        value = func_150859AC(0, 6);
+        if (value == 0x7D00) {
+            value = 1000000;
+        }
+        if ((func_1509BE40(0, 0x5082, 0x1A) != 0) && (func_1509BE40(0, 0x5083, 0x1A) == 0)) {
+            actor = flagNodeData(0x83);
+            if (actor != NULL) {
+                scale = *(s32 *)((u8 *)actor + 0x64);
+                if (scale == 0) {
+                    value = 0;
+                } else if (scale < 3) {
+                    value = value * scale / 3;
+                }
+            } else {
+                value = 0;
+            }
+        }
+        if (D_800C35EA == 1) {
+            lim = D_800C3C9E;
+            if (lim != -1) {
+                if (lim == 0) {
+                    value = 0;
+                } else {
+                    if (lim == 0x7D00) {
+                        value = 1000000;
+                    } else {
+                        value -= lim;
+                    }
+                }
+            }
+        }
+        if (value > 0) {
+            hasValue = 1;
+        } else {
+            hasValue = 0;
+        }
+        arg0 = func_151ED430(arg0, &D_80090060, 0x94, 0x3C, 3, 1, 1.0f, 0);
+        if (D8BB_OBJ58 == 0) {
+            D8BB_OBJ58 = func_151ED90C(0xA4, 0x17, 0, 1.0f);
+            D8BB_OBJ5C = func_151ED90C(0xA2, 8, 0, 1.0f);
+        }
+        { Game215960Command *command = arg0++; command->w0 = 0xD9FFFFFF; command->w1 = 0x220404; }
+        { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = 0xFFFFFFFF; }
+        arg0 = healthSlicesDraw(arg0, 1);
+        func_151EF954(D_800E0C38, -(D8BB_VIEWS[1] * 0.5f), D8BB_VIEWS[1] * 0.5f, -(D8BB_VIEWS[2] * 0.5f), D8BB_VIEWS[2] * 0.5f, 1.0f, D_800ABADC, 1.0f);
+        D_800E0C30 = D_8008FDCC;
+        if ((D8BB_OBJ58 != 0) && (hasValue != 0)) {
+            lim = 10;
+            offset = -0x10;
+            while (lim < value) {
+                lim *= 10;
+                offset -= 0x10;
+            }
+            arg0 = (Game215960Command *)func_151EDBDC((Gfx *)arg0, D8BB_OBJ58, (f32)offset + -10.0f, -83.0f, D_800ABAE0);
+        }
+        if ((D8BB_OBJ5C != 0) && (flag != 0)) {
+            arg0 = (Game215960Command *)func_151EDBDC((Gfx *)arg0, D8BB_OBJ5C, 70.0f, 80.0f, D_800ABAE4);
+        }
+        { Game215960Command *command = arg0++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
+        { Game215960Command *command = arg0++; command->w0 = 0xEF002C3F; command->w1 = 0x504244; }
+        if (flag != 0) {
+            count = func_150859AC(0, 3);
+            if (count != 0) {
+                count -= 1;
+            }
+            if (count >= 100) {
+                count = 99;
+            }
+            { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(D_8008FDCC, 0, 8); }
+            arg0 = func_151EADFC(arg0, 0xEC, 0x1E, count);
+        }
+        if (hasValue != 0) {
+            { Game215960Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
+            { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(D_8008FDCC, 0, 8); }
+            *(s32 *)&D_80090060 = (s32)D_7F6;
+            arg0 = func_151ED430(arg0, &D_80090060, offset + 0xA5, 0xAA, 1, 1, 1.0f, 0);
+            arg0 = func_151EADFC(arg0, offset + 0xAD, 0x9B, value);
+        }
+    } else {
+        arg0 = func_151ED430(arg0, &D_80090060, 0x94, 0x12, 3, 1, 1.0f, 0);
+        arg0 = (Game215960Command *)func_151EA15C((s32)arg0, 0x85, D_8008FDCC, 1);
+    }
+    }
+    return arg0;
+}
 
 s32 func_151EB930(s32 dl) {
     if (D_8008FDCC != 0) {
@@ -614,7 +821,6 @@ extern u8 D_80090028[];
 extern u8 D_800917F8[];
 extern u8 D_80091804[];
 extern u8 D_80091810[];
-extern s32 currentLevel;
 extern s32 inputReplayIndex;
 extern u8 menuPulseAlpha;
 extern u8 fadeOverlayAlpha;
@@ -664,76 +870,79 @@ extern s32 D_800900BC[];
 extern u8 D_800900D4;
 extern u8 saveSlots[];
 extern s32 frameTicks;
-extern u8 D_800C35EA;
 extern u8 menuFadeAlpha;
 void *func_151EC648(void *);
 void *func_151EE184(void *);
 Game215960Command *func_151EEBE8(Game215960Command *, s32);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151EC3E8 CURRENT (3247) */
 Game215960Command *func_151EC3E8(Game215960Command *arg0) {
-    s32 fade;
     s32 selection;
-    s32 mode;
-    Game215960Command *cursor;
+    s32 alpha;
     Game215960Command *command;
-    Game215960Command *next;
     Game215960MenuOption *option;
+    u8 *fadeAlpha = &D_800900D4;
 
-    cursor = arg0;
-    if (D_800C35EA == 1) {
-        D_800900D4 = 0;
-        return cursor;
+    if (1 == D_800C35EA) {
+        *fadeAlpha = 0;
+        return arg0;
     }
-    fade = D_800900D4 + frameTicks * 4;
-    if (fade >= 0x100) fade = 0xFF;
-    D_800900D4 = fade;
-    command = cursor++;
-    command->w0 = 0xDE000000;
-    command->w1 = (u32)D_80090028;
-    mode = D_8008FDD4->mode;
-    if (1 == mode) return func_151EC648(cursor);
-    if (mode == 0) {
-        selection = D_8008FDD4->selection;
-        if (1 == selection && D_8008FEF8 != 0) {
-            cursor = func_151EE184(cursor);
+    {
+        s32 fade = *fadeAlpha + frameTicks * 4;
+
+        if (fade >= 0x100) {
+            fade = 0xFF;
+        }
+        *fadeAlpha = fade;
+        command = arg0++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028;
+    }
+    if (1 == D_8008FDD4->mode) {
+        return func_151EC648(arg0);
+    }
+    if (D_8008FDD4->mode == 0) {
+        if (1 == D_8008FDD4->selection && D_8008FEF8 != 0) {
+            arg0 = func_151EE184(arg0);
         } else {
-            s32 alpha;
-            alpha = (s32)((D_8008FDD4->amount - 0.5f) * 512.0f);
-            if (alpha < 0) alpha = -alpha;
-            if (alpha >= 0x100) alpha = 0xFF;
-            if (D_800900D4 < alpha) alpha = D_800900D4;
-            if (1 == selection) {
-                alpha = (menuFadeAlpha * alpha) >> 8;
-                if (alpha >= 0xFE) alpha = 0xFF;
+            alpha = (D_8008FDD4->amount - 0.5f) * 512.0f;
+            if (alpha < 0) {
+                alpha = -alpha;
             }
-            command = cursor++;
-            command->w1 = (alpha & 0xFF) | ~0xFF;
-            command->w0 = 0xFB000000;
-            next = cursor;
-            next->w0 = 0xEF002C3F;
-            next->w1 = 0x00504244;
-            cursor++;
-            D_80090060.resource = D_800900BC[D_8008FDD4->selection];
-            cursor = func_151ED430(cursor, &D_80090060, 0x94, 0x1E, 3, 1, 1.0f, 0);
+            if (alpha >= 0x100) {
+                alpha = 0xFF;
+            }
+            if (*fadeAlpha < alpha) {
+                alpha = *fadeAlpha;
+            }
+            if (1 == D_8008FDD4->selection) {
+                alpha = (menuFadeAlpha * alpha) >> 8;
+                if (alpha >= 0xFE) {
+                    alpha = 0xFF;
+                }
+            }
+            {
+            Game215960Sprite *sprite = &D_80090060;
+            command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(alpha, 0, 8);
+            { Game215960Command *command = arg0++; command->w0 = 0xEF002C3F; command->w1 = 0x504244; }
+            sprite->resource = D_800900BC[D_8008FDD4->selection];
+            arg0 = func_151ED430(arg0, sprite, 0x94, 0x1E, 3, 1, 1.0f, 0);
+            }
         }
         if (D_8008FDD4->transition >= 0.5f) {
-            selection = D_8008FDD4->selection;
+            Game215960Menu *menu = D_8008FDD4;
+            selection = menu->selection;
+            if (D_8008FEF8 && D_8008FEF8) {} // FAKE: deadsweep dead read; its references keep v1 out of selection (target a1)
             if (selection >= 3) {
                 option = (Game215960MenuOption *)(saveSlots + selection * 0x10 - 0x28);
-                if (option->value != -1) cursor = func_151EEBE8(cursor, option->id);
+                if (option->value != -1) {
+                    arg0 = func_151EEBE8(arg0, option->id);
+                }
             }
         }
     }
-    return cursor;
+    return arg0;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151EC3E8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151EC3E8.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_215960/func_151EC648.s")
 void *func_15096934(void *);
-Game215960Command *func_151ED430(Game215960Command *, void *, s32, s32, s32, s32, f32, s32);
-extern u8 D_80090028[];
 extern u8 D_8009181C[];
 extern u8 D_80091828[];
 
@@ -864,7 +1073,7 @@ Game215960Command *func_151ED430(Game215960Command *dl, void *sprite, s32 x, s32
     return dl;
 }
 
-typedef struct {
+typedef struct Game1ED90CObject {
     Game215960Command **original;
     Game215960Command *copies[4];
     u8 count;
@@ -971,7 +1180,6 @@ void func_151EDB58(void *uiModel) {
 }
 void func_1503F4B0(void *);
 extern u8 D_507[], D_508[], identityMtx[], D_80090110[], D_80090128[], D_800E0C38[];
-extern s16 D_800E0C30;
 
 Gfx *func_151EDBDC(Gfx *dl, Game1ED90CObject *object,
                                 f32 x, f32 y, f32 scale) {

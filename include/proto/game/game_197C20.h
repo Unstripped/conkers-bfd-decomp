@@ -2,7 +2,12 @@
 #ifndef PROTO_GAME_GAME_197C20_H
 #define PROTO_GAME_GAME_197C20_H
 #include "types.h"
+struct Game197C20Descriptor;
+struct Game197C20Object;
 #ifndef PROTO_SKIP_func_1516A770
 s32 func_1516A770(u8 *);
+#endif
+#ifndef PROTO_SKIP_func_1516A7B0
+struct Game197C20Object *func_1516A7B0(u32, s32, s32, s32, struct Game197C20Descriptor *, s32);
 #endif
 #endif

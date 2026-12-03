@@ -2169,19 +2169,17 @@ extern f32 D_800A3594;
 extern f32 D_800A3598;
 extern f32 D_800A359C;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151279A0 CURRENT (2861) */
 s32 func_151279A0(u8 *arg0, u16 *arg1) {
+    u8 *target;
     s32 mode;
     Vec3f point;
     Vec3f origin;
     f32 scale;
     Vec3f direction;
     f32 horizontal;
+    f32 limit;
     s32 buttons;
     f32 angle;
-    Vec3f *destination;
-    s32 state;
-    u8 *target;
 
     target = *(u8 **)(arg0 + 0x31C);
     mode = target[0x78];
@@ -2195,23 +2193,22 @@ s32 func_151279A0(u8 *arg0, u16 *arg1) {
         (*arg1 & 0x10) && target[0x197] == 0) {
         target[0x197] = 2;
         *(Vec3f *)(target + 0x13C) = origin;
+        *(f32 *)(target + 0x174) = *(f32 *)(arg0 + 0x40) - 90.0f;
         *(f32 *)(target + 0x178) = 0.0f;
         *(f32 *)(target + 0x170) = 0.0f;
         *(f32 *)(target + 0x17C) = 0.0f;
         *(f32 *)(target + 0x180) = 0.0f;
-        *(f32 *)(target + 0x174) = *(f32 *)(arg0 + 0x40) - 90.0f;
         *(f32 *)(target + 0x16C) = *(f32 *)(target + 0x174);
         func_150627D4(arg0);
     }
-    state = target[0x197];
-    if (state == 0) {
+    if (target[0x197] == 0) {
         return 0;
     }
-    if (state == 2) {
+    if (target[0x197] == 2) {
         buttons = *arg1;
-        point.x = *(f32 *)(arg0 + 0x14);
         angle = (*(f32 *)(arg0 + 0x40) - 90.0f) * D_800A3588;
-        point.y = *(f32 *)(arg0 + 0x18) + (f32)*(s16 *)(target + 0x114) * 0.75f;
+        point.x = *(f32 *)(arg0 + 0x14);
+        point.y = (f32)*(s16 *)(target + 0x114) * 0.75f + *(f32 *)(arg0 + 0x18);
         point.z = *(f32 *)(arg0 + 0x1C);
         origin = point;
         point.x = func_15047D60(angle) * 100.0f + origin.x;
@@ -2222,17 +2219,18 @@ s32 func_151279A0(u8 *arg0, u16 *arg1) {
             func_150627D4(arg0);
             return 0;
         }
-        angle = D_800A358C;
-        *(f32 *)(target + 0x174) -= (f32)((s8 *)arg1)[2] * angle;
-        *(f32 *)(target + 0x178) += (f32)((s8 *)arg1)[3] * angle;
-        destination = (Vec3f *)(target + 0x13C);
+        limit = D_800A358C;
+        *(f32 *)(target + 0x174) -= (f32)((s8 *)arg1)[2] * limit;
+        *(f32 *)(target + 0x178) += (f32)((s8 *)arg1)[3] * limit;
         wrapDegreesInPlace((f32 *)(target + 0x174));
         if (mode == 0x1F || mode == 0x29) {
-            angle = *(f32 *)(target + 0x178);
-            *(f32 *)(target + 0x178) = angle < -20.0f ? -20.0f : angle > 80.0f ? 80.0f : angle;
+            *(f32 *)(target + 0x178) = *(f32 *)(target + 0x178) < -20.0f ? -20.0f
+                                     : *(f32 *)(target + 0x178) > 80.0f ? 80.0f
+                                     : *(f32 *)(target + 0x178);
         } else {
-            angle = *(f32 *)(target + 0x178);
-            *(f32 *)(target + 0x178) = angle < -80.0f ? -80.0f : angle > 80.0f ? 80.0f : angle;
+            *(f32 *)(target + 0x178) = *(f32 *)(target + 0x178) < -80.0f ? -80.0f
+                                     : *(f32 *)(target + 0x178) > 80.0f ? 80.0f
+                                     : *(f32 *)(target + 0x178);
         }
         springApproachAngle(target + 0x16C, *(f32 *)(target + 0x174), target + 0x17C, 6.0f, 8.0f, scale);
         springApproachAngle(target + 0x170, *(f32 *)(target + 0x178), target + 0x180, 6.0f, 8.0f, scale);
@@ -2245,17 +2243,13 @@ s32 func_151279A0(u8 *arg0, u16 *arg1) {
         direction.x = horizontal;
         point.x = origin.x + horizontal;
         point.y = origin.y + direction.y;
-        mode = 1;
         point.z = origin.z + direction.z;
         *(Vec3f *)(target + 0x148) = point;
-        *destination = origin;
+        *(Vec3f *)(target + 0x13C) = origin;
         *(Vec3f *)(target + 0x130) = direction;
-        return mode;
+        return 1;
     }
-    return mode;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151279A0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/camera/camera_camera/func_151279A0.s")
 
 void func_150627D4(void *);
 void func_1510B32C(s32, f32, f32, f32);

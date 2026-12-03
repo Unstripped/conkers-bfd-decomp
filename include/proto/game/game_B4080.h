@@ -60,9 +60,6 @@ s8 pathProgressGetLap(s32);
 #ifndef PROTO_SKIP_pathProgressRankNeighbor
 s32 pathProgressRankNeighbor(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150883B0
-void *func_150883B0(s32, s32, f32 *, s32 *);
-#endif
 #ifndef PROTO_SKIP_findProgressEntry
 s32 findProgressEntry(s32);
 #endif
@@ -132,6 +129,9 @@ s32 func_1508C9CC(void);
 #ifndef PROTO_SKIP_func_1508CA88
 s8 func_1508CA88(void);
 #endif
+#ifndef PROTO_SKIP_func_1508D850
+s32 func_1508D850(s32);
+#endif
 #ifndef PROTO_SKIP_func_1508DA1C
 s32 func_1508DA1C(void);
 #endif
@@ -146,9 +146,6 @@ s32 func_1508E6D0(s32);
 #endif
 #ifndef PROTO_SKIP_func_1508E780
 s32 func_1508E780(s32);
-#endif
-#ifndef PROTO_SKIP_func_1508E89C
-s32 func_1508E89C(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1508EB90
 void func_1508EB90(s32, s32, s32);

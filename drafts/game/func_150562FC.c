@@ -1,4 +1,4 @@
-// func_150562FC (src/game/game_83300.c): stage 6: full=11 text=12 reloc=0 shape=11; frame/regs/insn count match. Fixed by D3U: modelDataTable symbol, blk = &other->link->block240 (re-read link, materialises addiu a0,v1,0x240), if (other->link) without ptr, LAYOUT line joins (field84+limit, flag+if), typedef-scope as1 barriers (FAKE) around call func_150599C8..kind==0x15 block and around the tail, animSpeed /= 100.0f with a no-code CFG node (do{}while(0), FAKE) to drop its priority to f16. Left: func_1505A184 call block only: target hoists addiu t4,sp,0x6C into bnel slot and keeps lhu a0 after the stack-arg stores + spills t0,t1,t2 in order with swc1 f18 in jal slot; ours hoists lhu a0 and reverses spills. as1probe: a label after lhu (rec 451) or before the spills (rec 460) gives 3; deleting the lhu gives 3.
+// func_150562FC (src/game/game_83300.c): stage 6: full=14 text=13 reloc=2 shape=14 (reloc = frameSteps vs D_800BE9A0 symbol name; frame/regs/insn count match; park unchanged in src). D8AO lever pass: only the func_1505A184 call block differs. ugen emits register args (lhu $4 first), stack args, then pre-call saves t0,t1,t2,f18; as1 hoists 'lhu a0' into the preceding bnel slot and, with the lhu in the same as1 block, schedules the saves reversed (f18,t2,t1,t0) ahead of a1/a2. Target: bnel slot = 'addiu t4,sp,108' (&offZ stack argument), then addiu t5/sw 20/sw 16, lhu a0, lw a1, li a2, addiu a3, sw t0,t1,t2, jal, swc1 f18: the target's join block starts with the stack-argument address setup. as1probe: label after the lhu (rec 451) or before the saves (rec 460) -> 6 (saves fixed, lhu still hoisted); 3-round greedy scan finds nothing further. Tried: block-scoped pointer temps for &offZ/&offY or a u16 angle temp (Q0801), call inside/after its own typedef scope or a {f32 *pz;} scope: each +1 insn (27; any record change after the join label costs the bnel fill). Park carries 5 FAKE + 2 LAYOUT + untagged scope/do-while steers: a match would still exceed the 2-FAKE limit.
 struct Game83300Actor;
 struct Game83300State585F0;
 
@@ -69,17 +69,17 @@ typedef struct D3UActor {
     u16 timer;
 } D3UActor;
 
-extern u8 actors[];
+extern struct127 actors[];
 extern u8 currentActorIndex;
-extern u8 D_800BE9A0;
-extern u8 D_800BE9B4;
+extern u8 frameSteps;
+extern u8 levelJustLoaded;
 extern void *modelDataTable[];
 extern f32 D_80099448;
 extern f32 D_8009944C;
 u8 func_150599C8(struct Game83300State585F0 *, u8, u16);
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
-void func_1505E650(struct Game83300Actor *, u16, f32, f32, f32, f32, s32);
-u32 func_1505E7CC(s32, void *);
+void actorStartAnimation(struct Game83300Actor *, u16, f32, f32, f32, f32, s32);
+u32 actorFindAnimationIndex(s32, void *);
 void func_150649A0(u32, u32);
 
 void func_150562FC(D3UActor *arg0) {
@@ -105,12 +105,12 @@ void func_150562FC(D3UActor *arg0) {
 
     slot = arg0->field13D - 0x64;
     if (0) {
-        func_1505E7CC(0, &slot); // FAKE: dead escape keeps slot memory-resident (target sb/lbu home)
+        actorFindAnimationIndex(0, &slot); // FAKE: dead escape keeps slot memory-resident (target sb/lbu home)
     }
     flag = 0;
     limit = 5.0f;
     arg0->field125 = 0x1E;
-    other = (D3UActor *)(actors + slot * 0x32C);
+    other = (D3UActor *)&actors[slot];
     variant = 0;
     sfx = 0xD;
     arg0->field180 = other->field180;
@@ -118,7 +118,7 @@ void func_150562FC(D3UActor *arg0) {
     arg0->field24 = 4.5f;
     arg0->field20 = 0; // FAKE: int-0 spelling keeps this single-use zero out of the shared 0.0f constant web
     if (arg0->timer < 0x1E) {
-        arg0->timer += D_800BE9A0;
+        arg0->timer += frameSteps;
     }
     if (arg0->id == 0x57) {
         arg0->field5C = 9;
@@ -172,7 +172,7 @@ void func_150562FC(D3UActor *arg0) {
             variant = 1;
         }
     }
-    animIdx = func_1505E7CC(sfx, arg0);
+    animIdx = actorFindAnimationIndex(sfx, arg0);
     ptr = modelDataTable[arg0->id];
     anims = *(D3UAnimRec **)((u8 *)ptr - 8);
     if (other->kind == 1 && other->modeAD != 0) {
@@ -184,7 +184,7 @@ void func_150562FC(D3UActor *arg0) {
     tmp = arg0->timer;
     if (tmp < 0x14) {
         blend = (f32)(u32)tmp / 50.0f;
-        if (D_800BE9B4 != 0) {
+        if (levelJustLoaded != 0) {
             blend = 1.0f;
         }
     } else {
@@ -216,7 +216,7 @@ void func_150562FC(D3UActor *arg0) {
             }
         }
         if (other->kind == 0x15) {
-            animIdx = func_1505E7CC(0x39, arg0);
+            animIdx = actorFindAnimationIndex(0x39, arg0);
             arg0->angle = other->angle;
             arg0->y = other->y - 10.0f;
             if (arg0->field28 > 100.0f && arg0->timer >= 0x15) {
@@ -241,7 +241,7 @@ void func_150562FC(D3UActor *arg0) {
         do {
         } while (0);
         animSpeed /= 100.0f;
-        func_1505E650((struct Game83300Actor *)arg0, anims[animIdx].sub[variant].anim,
+        actorStartAnimation((struct Game83300Actor *)arg0, anims[animIdx].sub[variant].anim,
                       animSpeed, limit, 0, 0, 0);
     }
     if (flag != 0) {

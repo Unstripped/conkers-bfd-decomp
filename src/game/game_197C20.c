@@ -80,90 +80,81 @@ extern u8 D_800CC4B3[];
 extern Game197C20BankEntry *D_800DD254;
 extern Game197C20BankEntry *D_800DD258;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1516A7B0 CURRENT (3139) */
-void *func_1516A7B0(u32 arg0, volatile s32 arg1, volatile s32 arg2, volatile s32 arg3, Game197C20Descriptor *arg4, s32 arg5) {
-    struct {
-        s32 baseline;
-        s32 height;
-        s32 width;
-    } dimensions;
-    register f32 measured;
-    u32 flags;
-    s32 index;
-    s32 actorIndex;
+Game197C20Object *func_1516A7B0(u32 arg0, s32 arg1, s32 arg2, s32 arg3, Game197C20Descriptor *arg4, s32 arg5) {
     Game197C20Object *object;
-    Game197C20Descriptor *descriptor;
 
     object = func_15167A68(0x51, 0, 0x74, 0, arg5, 2);
-    if (object != 0) {
-        descriptor = arg4;
-        if (arg4 == 0) {
-            if (arg0 >= 0x100U) {
+    if (object != NULL) {
+        Game197C20Descriptor *descriptor;
+        s32 index;
+        f32 margin;
+        u8 *text;
+        s32 width;
+        s32 height;
+        s32 baseline;
+
+        if (arg4 == NULL) {
+            if (arg0 >= 0x100) {
                 descriptor = D_800DD258[arg0 - 0x100].descriptor;
             } else {
                 descriptor = D_800DD254[arg0].descriptor;
             }
+        } else {
+            descriptor = arg4;
         }
-        if (arg4 != 0) {
+        if (arg4 != NULL) {
             object->mode = 2;
-        } else if (arg0 >= 0x100U) {
+        } else if (arg0 >= 0x100) {
             object->mode = 1;
         } else {
             object->mode = 0;
         }
-        flags = descriptor->flags;
         descriptor->actorIndex = arg1;
         descriptor->fieldA = arg2;
         descriptor->field2C = arg3;
-        object->kind = flags & 0xF;
+        object->kind = descriptor->flags & 0xF;
         object->descriptor = descriptor;
         object->active = 1;
         object->field1F = 0;
-        if (arg4 != 0) {
+        if (arg4 != NULL) {
             object->supplied = 1;
             object->size = arg4->size;
         } else {
             object->supplied = 0;
-            object->size = (s32) descriptor->size >> 1;
+            object->size = descriptor->size >> 1;
         }
         object->field18 = 0;
         object->field1A = 0;
         object->field28 = 0.0f;
         object->width = 0.0f;
         object->height = 0.0f;
-        if (object->mode == 2) {
-            descriptor->count = func_1516A770(descriptor->text);
+        switch (object->mode) { // FAKE: one-case switch for `if (object->mode == 2)`: same code plus the 36th CFG node that keeps the &width/&height/&baseline out-params out of saved registers
+            case 2:
+                descriptor->count = func_1516A770(descriptor->text);
+                break;
         }
-        index = 0;
-        if (descriptor->count > 0) {
-            do {
-                func_150428D4(func_1516C878(descriptor, index, object->mode), &dimensions.width, &dimensions.height, &dimensions.baseline);
-                measured = (f32) dimensions.width;
-                if (object->width < measured) {
-                    object->width = measured;
-                }
-                measured = (f32) dimensions.height;
-                if (object->height < measured) {
-                    object->height = measured;
-                }
-                index++;
-            } while (index < descriptor->count);
+        for (index = 0; index < descriptor->count; index++) {
+            text = func_1516C878(descriptor, index, object->mode);
+            func_150428D4(text, &width, &height, &baseline);
+            if (object->width < width) {
+                object->width = width;
+            }
+            if (object->height < height) {
+                object->height = height;
+            }
         }
         if (descriptor->flags & 2) {
-            measured = 25.0f;
+            margin = 25.0f;
         } else {
-            measured = 18.0f;
+            margin = 18.0f;
         }
-        object->width = (object->width + measured * 0.5f) * D_800A6CD0;
-        object->height = (object->height + measured) * D_800A6CD4;
+        object->width = (object->width + margin * 0.5f) * D_800A6CD0;
+        object->height = (object->height + margin) * D_800A6CD4;
         object->data = func_1516C878(descriptor, 0, object->mode);
         object->field20 = 0;
-        actorIndex = descriptor->actorIndex;
         descriptor->flags &= ~0x7000;
-        D_800CC4B3[actorIndex * 0x32C] = 1;
+        D_800CC4B3[descriptor->actorIndex * 0x32C] = 1;
         object->state = 0;
     }
     return object;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1516A7B0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_197C20/func_1516A7B0.s")

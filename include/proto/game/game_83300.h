@@ -182,6 +182,9 @@ void actorUpdateOpacity(u8 *);
 #ifndef PROTO_SKIP_func_1506196C
 s32 func_1506196C(u8 *, s32);
 #endif
+#ifndef PROTO_SKIP_func_150619A8
+void func_150619A8(void);
+#endif
 #ifndef PROTO_SKIP_func_15061B4C
 void func_15061B4C(void);
 #endif

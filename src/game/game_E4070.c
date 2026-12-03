@@ -270,7 +270,63 @@ void effectGrowToFull(GameE4070Effect *effect) {
 extern u8 D_80091924;
 extern s32 D_800BE638;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_E4070/func_150B7220.s")
+void func_150B7220(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    GameE4070Payload descriptor;
+    s32 extent;
+    s32 y;
+    s32 x;
+
+    descriptor.image = &D_80091924;
+    *(s32 *)&descriptor.u.lerp.startX = (arg0 << 16) | (arg1 & 0xFFFF);
+    descriptor.width = 0x1000;
+    descriptor.height = 0x1000;
+    descriptor.u.lerp.duration = arg2;
+    descriptor.lifetime = arg2;
+    descriptor.frameStep = 0;
+    descriptor.scaleS = 0;
+    descriptor.scaleT = 0;
+    descriptor.startS = 0x10;
+    descriptor.startT = 0x10;
+    descriptor.callback = 7;
+    descriptor.frameCount = 2;
+    descriptor.red = 0xFF;
+    descriptor.green = 0;
+    descriptor.blue = 0;
+    descriptor.alpha = 0xFF;
+    descriptor.mode = 7;
+    descriptor.material = 0x11;
+    if (arg0 < (D_800BE638 >> 1)) {
+        extent = D_800BE638 - arg0;
+    } else {
+        extent = arg0;
+    }
+    x = arg0;
+    y = arg1 - extent;
+    *(s32 *)&descriptor.u.lerp.targetX = (x << 16) | (y & 0xFFFF);
+    descriptor.flags = 0;
+    descriptor.frame = 0;
+    descriptor.x = x;
+    descriptor.y = y;
+    func_15169900(&descriptor, arg3);
+    y = arg1 + extent;
+    *(s32 *)&descriptor.u.lerp.targetX = (x << 16) | (y & 0xFFFF);
+    descriptor.flags = 8;
+    descriptor.y = y;
+    func_15169900(&descriptor, arg3);
+    x = arg0 - extent;
+    y = arg1;
+    descriptor.x = x;
+    *(s32 *)&descriptor.u.lerp.targetX = (x << 16) | (y & 0xFFFF);
+    descriptor.flags = 4;
+    descriptor.frame = 0x100;
+    descriptor.y = y;
+    func_15169900(&descriptor, arg3);
+    x = arg0 + extent;
+    *(s32 *)&descriptor.u.lerp.targetX = (x << 16) | (y & 0xFFFF);
+    descriptor.flags = 0;
+    descriptor.x = x;
+    func_15169900(&descriptor, arg3);
+}
 void effectLerpPosition(GameE4070Effect *effect) {
     s16 target_y;
     s16 target_x;

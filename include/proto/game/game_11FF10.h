@@ -3,6 +3,9 @@
 #define PROTO_GAME_GAME_11FF10_H
 #include "types.h"
 struct Game11FF10Owner;
+#ifndef PROTO_SKIP_func_150F2A60
+void func_150F2A60(s32);
+#endif
 #ifndef PROTO_SKIP_func_150F2C8C
 void func_150F2C8C(void *);
 #endif

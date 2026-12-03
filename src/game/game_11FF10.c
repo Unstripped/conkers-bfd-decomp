@@ -16,7 +16,9 @@ typedef struct Game11FF10Actor {
     u8 disabled;
     u8 pad121[0x1C3];
     s32 scroll;
-    u8 pad2E8[0x44];
+    u8 pad2E8[0x34];
+    void *unk31C;
+    u8 pad320[0xC];
 } Game11FF10Actor;
 
 void func_10010630(u16, void *, s32, s16, u16);
@@ -34,51 +36,44 @@ extern void *D_800CC5EC;
 extern s32 placedObjects;
 extern s32 placedObjectActorMasks;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150F2A60 CURRENT (3125) */
 void func_150F2A60(s32 arg0) {
-    s32 negative;
-    s32 resource;
     s32 i;
-    s32 index;
     Game11FF10Actor *actor;
+    s32 index;
 
-    if (D_800CC5EC != 0) {
-        i = 0;
-        if (((Game11FF10Actor *)D_800CC5EC)->disabled == 0) {
-loop:
-            {
-                resource = placedObjectFindById((u8)(0xFA - i));
-                i++;
-                index = (resource - placedObjects) / 160;
-                if (*(s32 *)(placedObjectActorMasks + index * 4) & 1) {
-                    if (D_800CC40C != 0) {
-                        actorDestroy((u8 *)(D_800CC40C * 0x32C - 81200 + (u32)&actors), 0);
-                    }
-                    D_800CC49A = 0;
-                    func_15136C3C(&actors, 0, 0, 1, 1, 0, 0xFF, 1);
-                    func_10010630(0x627, &actors, 0x6D60, 0x1F4, 0x3E8);
-                    func_15145A50(&actors);
-                    func_1507CD64(&actors, 6);
-                } else if (i < 2) {
-                    goto loop;
+    /* D_800CC5EC is actors[0].unk31C: the test and the field read use the two spellings, so they are two loads. */
+    if (((Game11FF10Actor *)&actors)[0].unk31C == NULL) {
+        return;
+    }
+    if (((Game11FF10Actor *)D_800CC5EC)->disabled == 0) {
+        for (i = 0; i < 2;) {
+            actor = placedObjectFindById(0xFA - i);
+            i++;
+            index = ((s32)actor - placedObjects) / 160;
+            if (((s32 *)placedObjectActorMasks)[index] & 1) {
+                if (D_800CC40C != 0) {
+                    actorDestroy((u8 *)&((Game11FF10Actor *)&actors)[D_800CC40C - 100], 0);
                 }
+                D_800CC49A = 0;
+                func_15136C3C((struct Blood36C3CActor *)&actors, 0, 0, 1, 1, 0, 0xFF, 1);
+                func_10010630(0x627, &actors, 0x6D60, 0x1F4, 0x3E8);
+                func_15145A50(&actors);
+                func_1507CD64(&actors, 6);
+                break;
             }
-            actor = findActorByUniqueId(0xE);
-            if (actor != 0) {
-                i = actor->scroll;
-            } else {
-                i = 0;
-            }
-            func_15196318(textureScrollControls[0], i, 0);
-            negative = -i;
-            func_15196318(textureScrollControls[1], 0, negative);
-            func_15196318(textureScrollControls[2], i, 0);
-            func_15196318(textureScrollControls[3], negative, 0);
         }
+        actor = findActorByUniqueId(0xE);
+        if (actor != NULL) {
+            i = actor->scroll;
+        } else {
+            i = 0;
+        }
+        func_15196318(textureScrollControls[0], i, 0);
+        func_15196318(textureScrollControls[1], 0, -i);
+        func_15196318(textureScrollControls[2], i, 0);
+        func_15196318(textureScrollControls[3], -i, 0);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150F2A60 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_11FF10/func_150F2A60.s")
 void *func_10022EC0(void *, const void *, u32);
 typedef struct Game11FF10F2C8CPacket {
     void *owner;

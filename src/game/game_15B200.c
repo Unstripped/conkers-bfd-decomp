@@ -14,7 +14,75 @@
 
 f32 func_150AD930(f32 *);         /* extern */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_15B200/func_1512DD50.s")
+typedef struct D8BCCameraSetup {
+    /* 0x00 */ u8 pad0[8];
+    /* 0x08 */ u32 vertical;
+    /* 0x0C */ u8 padC[4];
+    /* 0x10 */ s16 x;
+    /* 0x12 */ s16 y;
+    /* 0x14 */ s16 z;
+    /* 0x16 */ s16 distance;
+    /* 0x18 */ u8 pad18[4];
+    /* 0x1C */ s32 mode;
+    /* 0x20 */ u32 speed;
+    /* 0x24 */ f32 unk24;
+    /* 0x28 */ f32 unk28;
+    /* 0x2C */ f32 unk2C;
+    /* 0x30 */ f32 unk30;
+} D8BCCameraSetup;
+
+typedef struct D8BCCamera {
+    /* 0x00 */ u8 mode;
+    /* 0x01 */ u8 pad1[3];
+    /* 0x04 */ Vec3f origin;
+    /* 0x10 */ Vec3f direction;
+    /* 0x1C */ f32 inverse;
+    /* 0x20 */ f32 speed;
+    /* 0x24 */ f32 vertical;
+    /* 0x28 */ f32 acceleration;
+    /* 0x2C */ f32 maximum;
+} D8BCCamera;
+
+void func_1512DD50(u8 *arg0) {
+    D8BCCamera *camera;
+    f32 z;
+    f32 x;
+    f32 y;
+    f32 tmp;
+    f32 a;
+    f32 b;
+    Vec3f vector;
+    f32 d;
+    D8BCCameraSetup *setup;
+
+    camera = (D8BCCamera *)(arg0 + 0x870);
+    setup = (D8BCCameraSetup *)(arg0 + 0x6FC);
+    x = setup->x;
+    y = setup->y;
+    z = setup->z;
+    tmp = setup->distance;
+    a = setup->unk24 * tmp;
+    b = setup->unk28 * tmp;
+    tmp = a;
+    a = setup->unk2C * a;
+    d = -tmp * setup->unk30;
+    camera->origin.x = x - a;
+    camera->origin.y = y - b;
+    camera->origin.z = z - d;
+    vector.x = 2.0f * a;
+    vector.y = 2.0f * b;
+    vector.z = 2.0f * d;
+    tmp = 1.0f / func_150AD930(&vector.x);
+    camera->inverse = tmp;
+    camera->direction.x = tmp * vector.x;
+    camera->direction.y = tmp * vector.y;
+    camera->direction.z = tmp * vector.z;
+    camera->speed = setup->speed;
+    camera->vertical = setup->vertical;
+    camera->mode = setup->mode;
+    camera->acceleration = 0.0f;
+    camera->maximum = 0.0f;
+}
 
 typedef struct Game15B200Camera {
     u8 mode;
