@@ -304,7 +304,7 @@ extern u8 D_80090CD4[];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
 
-Gfx *func_151B6928(Game1B6420Actor *arg0, Gfx *arg1, s16 arg2) {
+Gfx *func_151B6928(Game1B6420Actor *effect, Gfx *commands, s16 viewIndex) {
     Vtx_t *vtx;
     Game1B6420Record *records;
     Vec3f *camera;
@@ -323,33 +323,33 @@ Gfx *func_151B6928(Game1B6420Actor *arg0, Gfx *arg1, s16 arg2) {
     s32 curAlpha;
     s32 nextAlpha;
 
-    if (arg0->count >= 2) {
-        doubleBufferAcquire(arg0->buffers, arg2, (arg0->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+    if (effect->count >= 2) {
+        doubleBufferAcquire(effect->buffers, viewIndex, (effect->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
         if (vtx != NULL) {
-            records = arg0->records;
-            camera = (Vec3f *)cameraGetPosition(arg2);
+            records = effect->records;
+            camera = (Vec3f *)cameraGetPosition(viewIndex);
             flag = 1;
-            arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 3);
-            arg1 = effectGfxSetEnvColor(arg1, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
-            arg1 = effectGfxSetCombine(arg1, 0x4E, &flag);
-            arg1 = effectGfxSetGeometryMode(arg1, 0x200005, 0x1F0600);
-            arg1 = effectGfxSetOtherMode(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
-            if (arg0->flags & 2) {
-                index = arg0->tail - 1;
+            commands = (Gfx *)effectGfxSetTexture((s32)commands, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 3);
+            commands = effectGfxSetEnvColor(commands, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
+            commands = effectGfxSetCombine(commands, 0x4E, &flag);
+            commands = effectGfxSetGeometryMode(commands, 0x200005, 0x1F0600);
+            commands = effectGfxSetOtherMode(commands, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
+            if (effect->flags & 2) {
+                index = effect->tail - 1;
                 if (index < 0) {
-                    index = arg0->capacity - 1;
+                    index = effect->capacity - 1;
                 }
-                cur = arg0->position;
+                cur = effect->position;
                 curAlpha = 0x80;
                 curTexture = 0.0f;
             } else {
-                previous = arg0->tail - 1;
+                previous = effect->tail - 1;
                 if (previous < 0) {
-                    previous = arg0->capacity - 1;
+                    previous = effect->capacity - 1;
                 }
                 index = previous - 1;
                 if (index < 0) {
-                    index = arg0->capacity - 1;
+                    index = effect->capacity - 1;
                 }
                 cur = records[previous].position;
                 curAlpha = records[previous].intensity;
@@ -443,49 +443,49 @@ Gfx *func_151B6928(Game1B6420Actor *arg0, Gfx *arg1, s16 arg2) {
                 vtx->cn[3] = nextAlpha;
                 vtx->flag = 0;
                 vtx++;
-                gSPVertex(arg1++, vtx - 4, 4, 0);
-                gSP1Triangle(arg1++, 0, 1, 2, 0);
-                gSP1Triangle(arg1++, 1, 3, 2, 0);
+                gSPVertex(commands++, vtx - 4, 4, 0);
+                gSP1Triangle(commands++, 0, 1, 2, 0);
+                gSP1Triangle(commands++, 1, 3, 2, 0);
                 previous = index;
                 index--;
                 if (index < 0) {
-                    index = arg0->capacity - 1;
+                    index = effect->capacity - 1;
                 }
-                if (previous != arg0->head) {
+                if (previous != effect->head) {
                     cur = next;
                     next = records[index].position;
                     nextAlpha = records[index].intensity;
                     nextTexture = records[index].texture;
                 }
-            } while (previous != arg0->head);
+            } while (previous != effect->head);
         }
     }
-    return arg1;
+    return commands;
 }
-void func_151B70B4(void *arg0, void *arg1, u8 arg2) {
+void func_151B70B4(void *effect, void *payload, u8 message) {
     void *target;
     s32 current;
     s32 value;
 
-    target = *(void **)((u8 *)arg0 + 0x98);
+    target = *(void **)((u8 *)effect + 0x98);
     current = *(s32 *)target;
-    if (arg2 == 0) {
-        if (current == *(s32 *)arg1) {
-            u16 *flags = (u16 *)((u8 *)arg0 + 0x1E);
+    if (message == 0) {
+        if (current == *(s32 *)payload) {
+            u16 *flags = (u16 *)((u8 *)effect + 0x1E);
 
-            *(s8 *)((u8 *)arg0 + 0x30) = 0;
+            *(s8 *)((u8 *)effect + 0x30) = 0;
             *flags |= 8;
         }
-    } else if (arg2 == 0x2D) {
-        value = *(s32 *)arg1;
+    } else if (message == 0x2D) {
+        value = *(s32 *)payload;
         if (value == *(s32 *)target) {
-            *(s32 *)target = *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)((u8 *)target + 4) = *(u8 *)((u8 *)arg1 + 9);
+            *(s32 *)target = *(s32 *)((u8 *)payload + 4);
+            *(u8 *)((u8 *)target + 4) = *(u8 *)((u8 *)payload + 9);
             return;
         }
-        if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)target) {
+        if (*(s32 *)((u8 *)payload + 4) == *(s32 *)target) {
             *(s32 *)target = value;
-            *(u8 *)((u8 *)target + 4) = *(u8 *)((u8 *)arg1 + 8);
+            *(u8 *)((u8 *)target + 4) = *(u8 *)((u8 *)payload + 8);
         }
     }
 }
@@ -523,7 +523,7 @@ typedef struct Game1E37D0ParticleSpawn {
 f32 randomUnitFloat(void);
 extern f32 D_800AA47C;
 
-void func_151B7144(u8 *arg0, u8 arg1, s32 arg2) {
+void func_151B7144(u8 *actor, u8 arg1, s32 arg2) {
     Game1E37D0ParticleSpawn spawn;
     s32 secondFlag;
     s32 firstFlag;
@@ -564,9 +564,9 @@ void func_151B7144(u8 *arg0, u8 arg1, s32 arg2) {
     spawn.alpha = 0xFF;
     spawn.zero54 = 0.0f;
     spawn.scale = D_800AA47C;
-    spawn.position[0] = *(f32 *)(arg0 + 0x14);
-    spawn.position[1] = *(f32 *)(arg0 + 0x18);
-    spawn.position[2] = *(f32 *)(arg0 + 0x1C);
+    spawn.position[0] = *(f32 *)(actor + 0x14);
+    spawn.position[1] = *(f32 *)(actor + 0x18);
+    spawn.position[2] = *(f32 *)(actor + 0x1C);
     spawn.velocity[0] = 0.0f;
     spawn.velocity[1] = 0.0f;
     spawn.velocity[2] = 0.0f;
@@ -725,20 +725,20 @@ typedef struct {
     Game1E37D0Root *field_98;
 } Game1E37D0State;
 
-s32 func_151B7678(void *arg0, f32 *arg1) {
+s32 func_151B7678(void *effect, f32 *outPosition) {
     u8 *container;
-    void *temp_v1;
-    void *temp_a2;
+    void *lookup;
+    void *actor;
 
-    container = *(u8 **)((u8 *)arg0 + 0x98);
-    temp_v1 = *(void **)(container + 4);
-    temp_a2 = *(void **)temp_v1;
-    if ((*(s32 *)temp_a2 == 0) || (*(u8 *)((u8 *)temp_v1 + 4) != *(u8 *)((u8 *)temp_a2 + 0x3B))) {
+    container = *(u8 **)((u8 *)effect + 0x98);
+    lookup = *(void **)(container + 4);
+    actor = *(void **)lookup;
+    if ((*(s32 *)actor == 0) || (*(u8 *)((u8 *)lookup + 4) != *(u8 *)((u8 *)actor + 0x3B))) {
         return 0;
     }
-    arg1[0] = *(f32 *)((u8 *)temp_a2 + 0x14);
-    arg1[1] = *(f32 *)((u8 *)temp_a2 + 0x18);
-    arg1[2] = *(f32 *)((u8 *)temp_a2 + 0x1C);
+    outPosition[0] = *(f32 *)((u8 *)actor + 0x14);
+    outPosition[1] = *(f32 *)((u8 *)actor + 0x18);
+    outPosition[2] = *(f32 *)((u8 *)actor + 0x1C);
     return 1;
 }
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
@@ -751,13 +751,13 @@ typedef struct Game1E37D0TransformLocals {
     u8 pad40[4];
 } Game1E37D0TransformLocals;
 
-s32 func_151B76CC(void *arg0, f32 *arg1) {
+s32 func_151B76CC(void *effect, f32 *outPosition) {
     void *entry;
     void *root;
     void *data;
     Game1E37D0TransformLocals local;
 
-    root = *(void **)((u8 *)arg0 + 0x98);
+    root = *(void **)((u8 *)effect + 0x98);
     entry = *(void **)((u8 *)root + 4);
     data = *(void **)entry;
     func_150A8050(local.matrix, *(s32 *)((u8 *)data + 0x20),
@@ -774,63 +774,63 @@ s32 func_151B76CC(void *arg0, f32 *arg1) {
     local.matrix[8] *= *(f32 *)((u8 *)data + 0x18);
     local.matrix[9] *= *(f32 *)((u8 *)data + 0x18);
     local.matrix[10] *= *(f32 *)((u8 *)data + 0x18);
-    matrixTransformPoint(local.matrix, 0.0f, 0.0f, -250.0f, arg1,
-                  (f32 *)((u8 *)arg1 + 4), (f32 *)((u8 *)arg1 + 8));
+    matrixTransformPoint(local.matrix, 0.0f, 0.0f, -250.0f, outPosition,
+                  (f32 *)((u8 *)outPosition + 4), (f32 *)((u8 *)outPosition + 8));
     return 1;
 }
 
-s32 func_151B77F4(Game1E37D0RingObject *arg0) {
+s32 func_151B77F4(Game1E37D0RingObject *effect) {
     Game1E37D0RingState *state;
     Game1E37D0RingEntry *entries;
     Vec3f previous;
     Vec3f delta;
     f32 distance;
 
-    state = arg0->state;
-    entries = arg0->entries;
+    state = effect->state;
+    entries = effect->entries;
     if (frameTicks > 0) {
-        previous = arg0->position;
-        if (D_8008FB90[state->selector](arg0, &arg0->position) == 0) {
+        previous = effect->position;
+        if (D_8008FB90[state->selector](effect, &effect->position) == 0) {
             return 0;
         }
         if (state->linked != 0) {
-            *(Vec3f *)(state->linked + 0x40) = arg0->position;
+            *(Vec3f *)(state->linked + 0x40) = effect->position;
         }
-        delta.x = arg0->position.x - previous.x;
-        delta.y = arg0->position.y - previous.y;
-        delta.z = arg0->position.z - previous.z;
+        delta.x = effect->position.x - previous.x;
+        delta.y = effect->position.y - previous.y;
+        delta.z = effect->position.z - previous.z;
         distance = vec3Length(&delta);
         {
-            Game1E37D0RingEntry *entry = &entries[arg0->head];
+            Game1E37D0RingEntry *entry = &entries[effect->head];
 
-            entry->position = arg0->position;
+            entry->position = effect->position;
             entry->distance = distance;
             entry->state = 0xFF;
         }
-        arg0->head++;
-        if (arg0->head == arg0->capacity) {
-            arg0->head = 0;
+        effect->head++;
+        if (effect->head == effect->capacity) {
+            effect->head = 0;
         }
-        arg0->count++;
-        if (arg0->head == arg0->tail) {
-            arg0->tail++;
-            if (arg0->tail == arg0->capacity) {
-                arg0->tail = 0;
+        effect->count++;
+        if (effect->head == effect->tail) {
+            effect->tail++;
+            if (effect->tail == effect->capacity) {
+                effect->tail = 0;
             }
-            arg0->count--;
+            effect->count--;
         }
     }
     return 1;
 }
 
-s32 func_151B7998(Game1E37D0RingObject *arg0) {
+s32 func_151B7998(Game1E37D0RingObject *effect) {
     Game1E37D0RingEntry *entries;
     f32 total;
     f32 inverse;
     s32 count;
 
-    entries = arg0->entries;
-    count = arg0->count;
+    entries = effect->entries;
+    count = effect->count;
     if (count >= 2) {
         f32 limit;
         s32 index;
@@ -838,14 +838,14 @@ s32 func_151B7998(Game1E37D0RingObject *arg0) {
         Game1E37D0RingEntry *entry;
 
         total = 0.0f;
-        index = arg0->head - 1;
-        if (index < 0) index = arg0->capacity - 1;
-        if (index != arg0->tail) {
+        index = effect->head - 1;
+        if (index < 0) index = effect->capacity - 1;
+        if (index != effect->tail) {
             limit = 1198.0f;
             do {
                 current = index;
                 index--;
-                if (index < 0) index = arg0->capacity - 1;
+                if (index < 0) index = effect->capacity - 1;
                 entry = &entries[current];
                 total += entry->distance;
                 if (limit < total) {
@@ -864,19 +864,19 @@ s32 func_151B7998(Game1E37D0RingObject *arg0) {
                         previous->position.z = pz - dz * ratio;
                         entry->distance *= 1.0f - ratio;
                     }
-                    if (index != arg0->tail) {
+                    if (index != effect->tail) {
                         do {
-                            arg0->tail++;
-                            if (arg0->tail == arg0->capacity) {
-                                arg0->tail = 0;
+                            effect->tail++;
+                            if (effect->tail == effect->capacity) {
+                                effect->tail = 0;
                             }
-                            arg0->count--;
-                        } while (index != arg0->tail);
+                            effect->count--;
+                        } while (index != effect->tail);
                     }
                     total = limit;
                 }
-            } while (index != arg0->tail);
-            count = arg0->count;
+            } while (index != effect->tail);
+            count = effect->count;
         }
         if (total != 0) {
             inverse = 1.0f / total;
@@ -889,24 +889,24 @@ s32 func_151B7998(Game1E37D0RingObject *arg0) {
         f32 remaining;
         s32 index;
 
-        index = arg0->head;
+        index = effect->head;
         remaining = total;
         scale = 255.0f * inverse;
         do {
             Game1E37D0RingEntry *entry;
 
             index--;
-            if (index < 0) index = arg0->capacity - 1;
+            if (index < 0) index = effect->capacity - 1;
             entry = &entries[index];
             entry->state = remaining * scale;
             remaining -= entry->distance;
-        } while (index != arg0->tail);
+        } while (index != effect->tail);
     }
     return 1;
 }
 extern u8 D_80091100[];
 
-Gfx *func_151B7C38(Game1E37D0RingObject *arg0, Gfx *arg1, s16 arg2) {
+Gfx *func_151B7C38(Game1E37D0RingObject *effect, Gfx *commands, s16 viewIndex) {
     Vec3f next;
     Vec3f cur;
     s32 index;
@@ -922,27 +922,27 @@ Gfx *func_151B7C38(Game1E37D0RingObject *arg0, Gfx *arg1, s16 arg2) {
     u8 nextAlpha;
     Vtx_t *vtx;
 
-    if (arg0->count < 2) {
-        return arg1;
+    if (effect->count < 2) {
+        return commands;
     }
-    entries = arg0->entries;
-    doubleBufferAcquire(arg0->buffers, arg2, (arg0->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
+    entries = effect->entries;
+    doubleBufferAcquire(effect->buffers, viewIndex, (effect->capacity * 2 + 10) * sizeof(Vtx_t), (void **)&vtx, NULL);
     if (vtx == NULL) {
-        return arg1;
+        return commands;
     }
-    camera = (Vec3f *)cameraGetPosition(arg2);
+    camera = (Vec3f *)cameraGetPosition(viewIndex);
     flag = 1;
-    arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80091100, 0, 0, 0, 0, 0x78, 0, 0, &flag, 3);
-    arg1 = effectGfxSetGeometryMode(arg1, 0x200005, 0x1F0600);
-    arg1 = effectGfxSetCombine(arg1, 0x56, &flag);
-    arg1 = effectGfxSetOtherMode(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
-    previous = arg0->head - 1;
+    commands = (Gfx *)effectGfxSetTexture((s32)commands, (s32)D_80091100, 0, 0, 0, 0, 0x78, 0, 0, &flag, 3);
+    commands = effectGfxSetGeometryMode(commands, 0x200005, 0x1F0600);
+    commands = effectGfxSetCombine(commands, 0x56, &flag);
+    commands = effectGfxSetOtherMode(commands, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
+    previous = effect->head - 1;
     if (previous < 0) {
-        previous = arg0->capacity - 1;
+        previous = effect->capacity - 1;
     }
     index = previous - 1;
     if (index < 0) {
-        index = arg0->capacity - 1;
+        index = effect->capacity - 1;
     }
     cur = entries[previous].position;
     curAlpha = entries[previous].state;
@@ -1023,46 +1023,46 @@ Gfx *func_151B7C38(Game1E37D0RingObject *arg0, Gfx *arg1, s16 arg2) {
         vtx->cn[3] = nextAlpha;
         vtx->flag = 0;
         vtx++;
-        gSPVertex(arg1++, vtx - 4, 4, 0);
-        gSP2Triangles(arg1++, 0, 1, 2, 0, 1, 3, 2, 0);
+        gSPVertex(commands++, vtx - 4, 4, 0);
+        gSP2Triangles(commands++, 0, 1, 2, 0, 1, 3, 2, 0);
         previous = index;
         index--;
         if (index < 0) {
-            index = arg0->capacity - 1;
+            index = effect->capacity - 1;
         }
-        if (previous != arg0->tail) {
+        if (previous != effect->tail) {
             cur = entries[previous].position;
             next = entries[index].position;
             nextAlpha = entries[index].state;
         }
-    } while (previous != arg0->tail);
-    return arg1;
+    } while (previous != effect->tail);
+    return commands;
 }
 extern void (*D_8008FB98[])(void *, s32, u8);
 
-void func_151B82CC(void *arg0, s32 arg1, u8 arg2) {
+void func_151B82CC(void *effect, s32 payload, u8 message) {
     u8 *state;
-    void (*temp_v1)(void *, s32, u8);
+    void (*handler)(void *, s32, u8);
 
-    state = *(u8 **)((u8 *)arg0 + 0x98);
-    temp_v1 = D_8008FB98[state[8]];
-    if (temp_v1 != 0) {
-        temp_v1(arg0, arg1, arg2);
+    state = *(u8 **)((u8 *)effect + 0x98);
+    handler = D_8008FB98[state[8]];
+    if (handler != 0) {
+        handler(effect, payload, message);
     }
 }
 
-void func_151B8318(void *arg0, void *arg1, u8 arg2) {
+void func_151B8318(void *effect, void *payload, u8 message) {
     u8 *state;
-    void *temp_v1;
+    void *lookup;
     s32 value;
 
-    state = *(u8 **)((u8 *)arg0 + 0x98);
-    temp_v1 = *(void **)(state + 4);
-    if (arg2 == 0) {
-        value = *(s32 *)arg1;
-        if ((value == *(s32 *)temp_v1) ||
-            (*(u8 *)((u8 *)temp_v1 + 4) == *(u8 *)((u8 *)arg1 + 4))) {
-            effectNodeDestroy(arg0);
+    state = *(u8 **)((u8 *)effect + 0x98);
+    lookup = *(void **)(state + 4);
+    if (message == 0) {
+        value = *(s32 *)payload;
+        if ((value == *(s32 *)lookup) ||
+            (*(u8 *)((u8 *)lookup + 4) == *(u8 *)((u8 *)payload + 4))) {
+            effectNodeDestroy(effect);
         }
     }
 }
