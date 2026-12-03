@@ -24,7 +24,9 @@ typedef struct Game1E9A30Actor {
     Vec3f position;
     u8 pad20[0x3B - 0x20];
     u8 id;
-    u8 pad3C[0x14C - 0x3C];
+    u8 pad3C[0x74 - 0x3C];
+    u8 field74;
+    u8 pad75[0x14C - 0x75];
     f32 field14C;
     f32 field150;
 } Game1E9A30Actor;
@@ -127,6 +129,16 @@ typedef struct Game1E9A30Trail {
     f32 texture;
 } Game1E9A30Trail;
 
+/* The trail's owner link (node->owner) also carries the emitter state func_151BC794 advances. */
+typedef struct Game1E9A30TrailOwner {
+    Game1E9A30Link link;
+    Vec3f last;
+    f32 distance;
+    f32 fade;
+    f32 targetTexture;
+    f32 texture;
+} Game1E9A30TrailOwner;
+
 typedef struct Game1E9A30TrailNode {
     u8 pad00[0x10];
     Vec3f position;
@@ -145,7 +157,7 @@ typedef struct Game1E9A30TrailNode {
     u8 pad60[0x84 - 0x60];
     u8 doubleBuffer[0x10];
     Game1E9A30Trail *records;
-    Game1E9A30Link *owner;
+    Game1E9A30TrailOwner *owner;
 } Game1E9A30TrailNode;
 
 extern s32 frameTicks;
@@ -202,24 +214,14 @@ extern f32 D_800AA848;
 extern f32 D_800AA84C;
 extern f32 frameDelta;
 
-/* The trail's owner link (node->owner) also carries the emitter state func_151BC794 advances. */
-typedef struct D8KTrailOwner {
-    Game1E9A30Link link;
-    Vec3f last;
-    f32 distance;
-    f32 fade;
-    f32 targetTexture;
-    f32 texture;
-} D8KTrailOwner;
-
 s32 func_151BC794(Game1E9A30TrailNode *node) {
-    D8KTrailOwner *owner;
+    Game1E9A30TrailOwner *owner;
     Game1E9A30Trail *records;
     f32 length;
     Vec3f delta;
     Game1E9A30Actor *actor;
 
-    owner = (D8KTrailOwner *)node->owner;
+    owner = node->owner;
     records = node->records;
     actor = owner->link.actor;
     if ((actor->alive == 0) || (actor->id != owner->link.id)) {
@@ -239,7 +241,7 @@ s32 func_151BC794(Game1E9A30TrailNode *node) {
         f32 inv;
         f32 fade;
         f32 texture;
-        f32 pos[3];
+        Vec3f pos;
         f32 fadeStep;
         f32 stepX;
         f32 stepY;
@@ -250,7 +252,7 @@ s32 func_151BC794(Game1E9A30TrailNode *node) {
 
         inv = 1.0f / owner->distance;
         fade = owner->fade + frameDelta;
-        *(Vec3f *)pos = owner->last;
+        pos = owner->last;
         texture = owner->texture;
         fadeStep = -(fade * inv);
         stepX = delta.x * inv;
@@ -260,7 +262,7 @@ s32 func_151BC794(Game1E9A30TrailNode *node) {
         textureStep = range * inv;
         do {
             rec = &records[node->head];
-            rec->position = *(Vec3f *)pos;
+            rec->position = pos;
             rec->lifetime = 12;
             rec->alpha = 100;
             rec->texture = texture;
@@ -280,13 +282,13 @@ s32 func_151BC794(Game1E9A30TrailNode *node) {
                 node->count--;
             }
             texture += textureStep;
-            pos[0] += stepX;
-            pos[1] += stepY;
+            pos.x += stepX;
+            pos.y += stepY;
             fade += fadeStep;
-            pos[2] += stepZ;
+            pos.z += stepZ;
             owner->distance -= 1.0f;
         } while (owner->distance > 1.0f);
-        owner->last = *(Vec3f *)pos;
+        owner->last = pos;
         owner->texture = texture;
         owner->fade = fade;
     }
@@ -305,7 +307,7 @@ extern u8 D_80090CD4[];
 extern s32 renderModePresets[][2];
 extern s32 textureLutMode;
 
-Gfx *func_151BCA90(Game1E9A30TrailNode *node, Gfx *arg1, s16 cameraIndex) {
+Gfx *func_151BCA90(Game1E9A30TrailNode *node, Gfx *gdl, s16 cameraIndex) {
     Vtx_t *vtx;
     Game1E9A30Trail *records;
     Vec3f *camera;
@@ -330,11 +332,11 @@ Gfx *func_151BCA90(Game1E9A30TrailNode *node, Gfx *arg1, s16 cameraIndex) {
             records = node->records;
             camera = (Vec3f *)cameraGetPosition(cameraIndex);
             flag = 1;
-            arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 3);
-            arg1 = effectGfxSetEnvColor(arg1, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
-            arg1 = effectGfxSetCombine(arg1, 0x4E, &flag);
-            arg1 = effectGfxSetGeometryMode(arg1, 0x200005, 0x1F0600);
-            arg1 = effectGfxSetOtherMode(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
+            gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 3);
+            gdl = effectGfxSetEnvColor(gdl, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
+            gdl = effectGfxSetCombine(gdl, 0x4E, &flag);
+            gdl = effectGfxSetGeometryMode(gdl, 0x200005, 0x1F0600);
+            gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
             if (node->flags & 2) {
                 index = node->head - 1;
                 if (index < 0) {
@@ -444,9 +446,9 @@ Gfx *func_151BCA90(Game1E9A30TrailNode *node, Gfx *arg1, s16 cameraIndex) {
                 vtx->cn[3] = nextAlpha;
                 vtx->flag = 0;
                 vtx++;
-                gSPVertex(arg1++, vtx - 4, 4, 0);
-                gSP1Triangle(arg1++, 0, 1, 2, 0);
-                gSP1Triangle(arg1++, 1, 3, 2, 0);
+                gSPVertex(gdl++, vtx - 4, 4, 0);
+                gSP1Triangle(gdl++, 0, 1, 2, 0);
+                gSP1Triangle(gdl++, 1, 3, 2, 0);
                 previous = index;
                 index--;
                 if (index < 0) {
@@ -461,7 +463,7 @@ Gfx *func_151BCA90(Game1E9A30TrailNode *node, Gfx *arg1, s16 cameraIndex) {
             } while (previous != node->tail);
         }
     }
-    return arg1;
+    return gdl;
 }
 void func_151BD21C(Game1E9A30TrailNode *node, void *message, u8 messageType) {
     Game1E9A30Link *link;
@@ -469,12 +471,12 @@ void func_151BD21C(Game1E9A30TrailNode *node, void *message, u8 messageType) {
     Game1E9A30OwnerSwap *swap;
     Game1E9A30Actor *current;
 
-    link = node->owner;
+    link = &node->owner->link;
     current = link->actor;
     if (messageType == 0) {
         gone = message;
         if ((current == gone->object) || (gone->id == link->id)) {
-            u16 *flags = &node->flags; // FAKE: pointer to the flags word keeps the sh out of jr ra's delay slot
+            u16 *flags = &node->flags;
 
             node->field30 = 0;
             *flags |= 8;
@@ -606,7 +608,7 @@ typedef struct Game1E9A30Emitter {
     u8 pad02[0xA];
     u8 field0C;
     u8 pad0D[0xF];
-    u8 *owner;
+    Game1E9A30Actor *owner;
     u8 pad20[0x54];
     f32 scale;
 } Game1E9A30Emitter;
@@ -614,11 +616,12 @@ typedef struct Game1E9A30Emitter {
 void func_151BD43C(Vec3f *from, Vec3f *to, s32 unused1, s32 unused2, f32 elapsed, Game1E9A30Emitter *emitter) {
     Game1E9A30Particle particle;
     f32 scale;
-    void *spawned;
+    Game1E9A30ParticleNode *spawned;
     Game1E9A30Owner owner;
-    u8 *obj = emitter->owner; // FAKE: second name for arg5->owner, read once
+    Game1E9A30Actor *actor;
 
-    if ((obj[0x74] & 0xF) != 0xF) {
+    actor = emitter->owner;
+    if ((actor->field74 & 0xF) != 0xF) {
         particle.kind = 0x29;
         particle.texture = 0xE03;
         particle.flags = 0x200005;
@@ -651,22 +654,22 @@ void func_151BD43C(Vec3f *from, Vec3f *to, s32 unused1, s32 unused2, f32 elapsed
         particle.vx = (to->x - from->x) * emitter->scale;
         particle.vy = (to->y - from->y) * emitter->scale;
         particle.vz = (to->z - from->z) * emitter->scale;
-        particle.x = from->x - *(f32 *)(emitter->owner + 0x14);
-        particle.y = from->y - *(f32 *)(emitter->owner + 0x18);
-        particle.z = from->z - *(f32 *)(emitter->owner + 0x1C);
+        particle.x = from->x - emitter->owner->position.x;
+        particle.y = from->y - emitter->owner->position.y;
+        particle.z = from->z - emitter->owner->position.z;
         particle.x += particle.vx * elapsed;
         particle.y += particle.vy * elapsed;
         particle.z += particle.vz * elapsed;
         owner.object = emitter->owner;
-        owner.id = emitter->owner[0x3B];
+        owner.id = emitter->owner->id;
         particle.field62 = 0x13;
-        particle.originX = *(f32 *)(emitter->owner + 0x14);
-        particle.originY = *(f32 *)(emitter->owner + 0x18);
-        particle.originZ = *(f32 *)(emitter->owner + 0x1C);
+        particle.originX = emitter->owner->position.x;
+        particle.originY = emitter->owner->position.y;
+        particle.originZ = emitter->owner->position.z;
         spawned = func_15130374(&particle, 1, 0x10, emitter->field0C, emitter->field01);
         if (spawned != NULL) {
-            func_10022EC0((u8 *)spawned + 0xA8, &scale, 4);
-            func_10022EC0((u8 *)spawned + 0xB0, &owner, 8);
+            func_10022EC0(&spawned->scale, &scale, sizeof(scale));
+            func_10022EC0(&spawned->owner, &owner, sizeof(owner));
         }
     }
 }
