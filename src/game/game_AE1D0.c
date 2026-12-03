@@ -37,7 +37,7 @@ typedef struct GameAE1D0Bounds {
 
 typedef struct GameAE1D0Sphere {
     u8 joint;
-    u8 pad1;
+    u8 priority;
     u16 radius;
     s16 x, y, z;
 } GameAE1D0Sphere;
@@ -51,7 +51,7 @@ extern u8 D_8009CBCC[];
 extern f32 D_8009CBD8;
 extern f32 D_8009CBDC;
 extern GameAE1D0Bounds *modelInfoTable[];
-extern u8 actors;
+extern u8 actors[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15080D20 CURRENT (2025) */
 s32 func_15080D20(s32 arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, s32 arg5) {
@@ -138,24 +138,23 @@ s32 func_15080D20(s32 arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4, s32 arg5) 
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15080D20 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_AE1D0/func_15080D20.s")
-extern u16 D_8009BD30[];
+typedef struct GameAE1D0ModelEntry {
+    u16 model;
+    u8 type;
+    u8 pad3;
+} GameAE1D0ModelEntry;
 
-s32 func_1508108C(void *arg0) {
-    s32 index;
+extern GameAE1D0ModelEntry D_8009BD30[];
 
-    for (index = 0; index < 0x17; index++) {
-        if (*(u8 *)((u8 *)arg0 + 4) == D_8009BD30[index * 2]) {
-            return index;
-        }
-    }
-    return -1;
-}
 typedef struct T1CVec3 {
     f32 x, y, z;
 } T1CVec3;
 
+/* One 4x4 joint matrix (0x40 bytes) of an actor transform array. */
+typedef f32 T1CMatrix[4][4];
+
 typedef struct T1CActor {
-    u8 pad0[4];
+    s32 active;
     u8 model;
     u8 pad5[0xF];
     f32 x, y, z;
@@ -165,24 +164,26 @@ typedef struct T1CActor {
     f32 radiusScale;
     f32 heightScale;
     u8 pad154[0x80];
-    s32 transform;
+    T1CMatrix *transform;
 } T1CActor;
 
-typedef struct T1CSphere {
-    u8 joint;
-    u8 priority;
-    u16 radius;
-    s16 x, y, z;
-} T1CSphere;
+s32 func_1508108C(T1CActor *actor) {
+    s32 index;
 
-s32 func_1508108C(void *);
-extern u8 D_8009BD32[];
+    for (index = 0; index < 0x17; index++) {
+        if (actor->model == D_8009BD30[index].model) {
+            return index;
+        }
+    }
+    return -1;
+}
+
 s32 func_151452C4(void *, void *, T1CVec3 *, f32, T1CVec3 *, T1CVec3 *, f32 *, f32 *);
 
 s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3 *arg4,
                   T1CVec3 *arg5, f32 *arg6, s32 *arg7, s32 *arg8, s32 *arg9, s16 *arg10) {
-    T1CSphere *sphere;
-    T1CSphere *spheres;
+    GameAE1D0Sphere *sphere;
+    GameAE1D0Sphere *spheres;
     s32 count;
     s32 i;
     s32 bestIndex;
@@ -199,7 +200,7 @@ s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3
     s32 sel;
     s32 type;
     f32 radius;
-    s32 transform;
+    T1CMatrix *transform;
 
     if (arg0->transform == 0) {
         if (arg6 && arg6) {}  // FAKE: deadsweep dead read: lowers arg6 uopt priority so s5/s6 go to &hit/&normal
@@ -209,8 +210,8 @@ s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3
     if (sel == -1) {
         return -1;
     }
-    type = D_8009BD32[sel * 4];
-    spheres = (T1CSphere *)D_80086C60[type];
+    type = D_8009BD30[sel].type;
+    spheres = D_80086C60[type];
     count = D_8009CBCC[type];
     *arg6 = -1.0f;
     center.x = arg0->x;
@@ -230,7 +231,7 @@ s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3
                 localPos.x = sphere->x;
                 localPos.y = sphere->y;
                 localPos.z = sphere->z;
-                matrixTransformOffset(&localPos.x, &center.x, (s32)((u8 *)transform + (sphere->joint << 6)));
+                matrixTransformOffset(&localPos.x, &center.x, (s32)transform[sphere->joint]);
                 if (func_151452C4(arg1, arg2, &center, (f32)sphere->radius * arg0->radiusScale,
                                   &hit, &normal, &dist, &nearDist) != 0
                     && (*arg6 == -1.0f || (dist < *arg6 && sphere->priority >= bestPriority))) {
@@ -257,7 +258,6 @@ s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3
     arg10[1] = spheres[bestIndex].y;
     arg10[2] = spheres[bestIndex].z;
     *arg3 = bestHit;
-    if (D_80086C60) {}  // FAKE: deadsweep dead read: as1 schedule/int temp ring after the copies
     *arg4 = bestNormal;
     if (arg5 != 0) {
         *arg5 = bestCenter;
@@ -268,21 +268,21 @@ s32 func_1508114C(T1CActor *arg0, void *arg1, void *arg2, T1CVec3 *arg3, T1CVec3
 s32 func_15080D20(s32, void *, s32, f32, f32, s32);
 
 s32 func_15081574(s32 arg0, f32 arg1, f32 arg2, void **arg3, s32 arg4, s32 arg5) {
-    u8 *var_s0;
+    T1CActor *actor;
     s32 i;
-    s32 temp_v0;
-    s32 temp_v0_2;
+    s32 result;
+    s32 sel;
 
     *arg3 = 0;
     for (i = 0; i < 25; i++) {
-        var_s0 = &actors + i * 0x32C;
-        if ((*(s32 *)(var_s0 + 0) == 0) || (*(s32 *)(var_s0 + 0x1D4) == 0) || (arg5 != var_s0[4])) continue;
-        temp_v0_2 = func_1508108C(var_s0);
-        if (temp_v0_2 != -1) {
-            temp_v0 = func_15080D20(arg0, var_s0, *((u8 *)&D_8009BD30 + (temp_v0_2 * 4) + 2), arg1, arg2, arg4);
-            if (temp_v0 != 0) {
-                *arg3 = var_s0;
-                return temp_v0;
+        actor = (T1CActor *)(actors + i * 0x32C);
+        if ((actor->active == 0) || (actor->transform == 0) || (arg5 != actor->model)) continue;
+        sel = func_1508108C(actor);
+        if (sel != -1) {
+            result = func_15080D20(arg0, actor, D_8009BD30[sel].type, arg1, arg2, arg4);
+            if (result != 0) {
+                *arg3 = actor;
+                return result;
             }
         }
     }

@@ -18,7 +18,7 @@ typedef struct GameE2E00Target5950 {
     u8 pad20[0x1B];
     u8 type;
     u8 pad3C[0x198];
-    s32 field_1D4;
+    s32 transform;
 } GameE2E00Target5950;
 
 typedef struct GameE2E00Owner5950 {
@@ -34,7 +34,7 @@ typedef struct GameE2E00Owner5950 {
 } GameE2E00Owner5950;
 
 f32 randomUnitFloat(void);
-void func_150B5A3C(); // FAKE: callee prototype steer
+void func_150B5A3C(); // ORIG: 3-argument calls, jal at 0xd0 sets only a0-a2 (a3 clobbered by jal func_150B60E0 at 0xc0); the definition forwards a3 to func_15152B38 at 0x2b0
 void func_150B60E0(void *, f32 *);
 extern f32 D_8009FC98;
 extern f32 D_8009FC9C;
@@ -49,7 +49,7 @@ void func_150B5950(GameE2E00Owner5950 *arg0) {
         arg0->result = -1;
         return;
     }
-    if (target->field_1D4 != 0) {
+    if (target->transform != 0) {
         roll = randomUnitFloat();
         if (roll < D_8009FC98) {
             position[0] = target->position[0];
@@ -95,15 +95,15 @@ typedef struct GameE2E00Particle {
     s8 fields70[4];
 } GameE2E00Particle;
 
-void func_150B5E34(void *, u8, s32);
-void func_150B6000(void *, u8, s32);
+void func_150B5E34(Vec3f *, u8, s32);
+void func_150B6000(Vec3f *, u8, s32);
 void func_15152B38(void *, s32, s32, void *);
 extern f32 D_8009FCA0;
 extern f32 D_8009FCA4;
 extern f32 D_8009FCA8;
 
 void func_150B5A3C(arg0, arg1, arg2, arg3) // K&R: func_150B5950 calls it with 3 arguments (a3 stale)
-    void *arg0;
+    Vec3f *arg0;
     u8 arg1;
     s32 arg2;
     void *arg3;
@@ -112,7 +112,7 @@ void func_150B5A3C(arg0, arg1, arg2, arg3) // K&R: func_150B5950 calls it with 3
 
     descriptor.field0 = 5;
     descriptor.field4 = 5;
-    descriptor.position8 = *(Vec3f *)arg0;
+    descriptor.position8 = *arg0;
     descriptor.field14 = 20.0f;
     descriptor.field18 = D_8009FCA0;
     descriptor.field1C = D_8009FCA4;
@@ -162,7 +162,7 @@ void func_150B5A3C(arg0, arg1, arg2, arg3) // K&R: func_150B5950 calls it with 3
     descriptor.fields70[1] = 0;
     descriptor.fields70[2] = -1;
     descriptor.fields70[3] = -1;
-    func_15152B38(&descriptor, (s32) arg1, arg2, arg3);
+    func_15152B38(&descriptor, arg1, arg2, arg3);
     func_150B5E34(arg0, arg1, arg2);
     func_150B6000(arg0, arg1, arg2);
 }
@@ -171,12 +171,12 @@ extern f32 D_8009FCB0;
 extern f32 D_8009FCB4;
 extern f32 D_8009FCB8;
 
-void func_150B5C38(void *arg0, u8 arg1, s32 arg2, void *arg3) {
+void func_150B5C38(Vec3f *arg0, u8 arg1, s32 arg2, void *arg3) {
     GameE2E00Particle descriptor;
 
     descriptor.field0 = 0xD;
     descriptor.field4 = 8;
-    descriptor.position8 = *(Vec3f *)arg0;
+    descriptor.position8 = *arg0;
     descriptor.field14 = D_8009FCAC;
     descriptor.field18 = D_8009FCB0;
     descriptor.field1C = D_8009FCB4;
@@ -226,7 +226,7 @@ void func_150B5C38(void *arg0, u8 arg1, s32 arg2, void *arg3) {
     descriptor.fields70[1] = 0;
     descriptor.fields70[2] = -1;
     descriptor.fields70[3] = -1;
-    func_15152B38(&descriptor, (s32) arg1, arg2, arg3);
+    func_15152B38(&descriptor, arg1, arg2, arg3);
     func_150B5E34(arg0, arg1, arg2);
     func_150B6000(arg0, arg1, arg2);
 }
@@ -262,10 +262,10 @@ typedef struct GameE2E00Spawn {
 } GameE2E00Spawn;
 
 
-void func_150B5E34(void *arg0, u8 arg1, s32 arg2) {
+void func_150B5E34(Vec3f *arg0, u8 arg1, s32 arg2) {
     GameE2E00Spawn spawn;
-    s32 var_v0;
-    s32 var_v1;
+    s32 bit7;
+    s32 bit6;
 
     spawn.field1D = 0x2B;
     spawn.field8 = 0x4403;
@@ -284,7 +284,7 @@ void func_150B5E34(void *arg0, u8 arg1, s32 arg2) {
     spawn.colors14[7] = 0xFF;
     spawn.colors14[8] = 0xFF;
     spawn.field28 = spawn.field2C = randomUnitFloat() * 500.0f + 500.0f;
-    spawn.position30 = *(Vec3f *)arg0;
+    spawn.position30 = *arg0;
     spawn.field1E = 3;
     spawn.field20 = 0x55;
     spawn.field22 = 1;
@@ -297,16 +297,16 @@ void func_150B5E34(void *arg0, u8 arg1, s32 arg2) {
     spawn.field54 = 0.0f;
     spawn.field24 = 1.0f;
     if (randomU32() & 1) {
-        var_v1 = 0x40;
+        bit6 = 0x40;
     } else {
-        var_v1 = 0;
+        bit6 = 0;
     }
     if (randomU32() & 1) {
-        var_v0 = 0x80;
+        bit7 = 0x80;
     } else {
-        var_v0 = 0;
+        bit7 = 0;
     }
-    spawn.field58 = var_v0 | 1 | var_v1 | 0x8000 | 0x4000 | 0x200;
+    spawn.field58 = bit7 | 1 | bit6 | 0x8000 | 0x4000 | 0x200;
     spawn.fields60[0] = 6;
     spawn.fields60[1] = 6;
     spawn.fields60[2] = -1;
@@ -315,26 +315,21 @@ void func_150B5E34(void *arg0, u8 arg1, s32 arg2) {
     spawn.fields60[5] = 4;
     func_15130280(&spawn, 1, 0, 0, arg1, arg2);
 }
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-void func_150B6000(void *arg0, u8 arg1, s32 arg2) {
-    struct {
-        u8 type;
-        s8 subtype;
-        s16 lifetime;
-        s8 flag;
-    } descriptor;
+void func_150B6000(Vec3f *arg0, u8 arg1, s32 arg2) {
+    GameLightDescriptor descriptor;
     s32 position[3];
 
-    descriptor.type = 3;
-    descriptor.subtype = -1;
+    descriptor.flags = 3;
+    descriptor.updateIndex = -1;
     descriptor.lifetime = (randomU32() % 9U) + 3;
-    descriptor.flag = 0;
-    position[0] = (s32)*(f32 *)((u8 *)arg0 + 0);
-    position[1] = (s32)*(f32 *)((u8 *)arg0 + 4);
-    position[2] = (s32)*(f32 *)((u8 *)arg0 + 8);
-    lightEffectCreate((u8 *)&descriptor, position, (randomU32(arg0) % 201U) + 0x37,
-                  0xFF, 0xFF, 0xFF, 0xFF, 0, 0, (s32)arg1, arg2);
+    descriptor.typeIndex = 0;
+    position[0] = (s32)arg0->x;
+    position[1] = (s32)arg0->y;
+    position[2] = (s32)arg0->z;
+    lightEffectCreate(&descriptor, position, (randomU32() % 201U) + 0x37,
+                  0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg1, arg2);
 }
 /* Call context: matrixTransformOffset: unique active project prototype */
 void matrixTransformOffset(f32 *, f32 *, s32);

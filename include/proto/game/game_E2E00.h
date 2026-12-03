@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_E2E00_H
 #define PROTO_GAME_GAME_E2E00_H
 #include "types.h"
+#include "game_vec.h"
 struct GameE2E00Owner5950;
 #ifndef PROTO_SKIP_func_150B5950
 void func_150B5950(struct GameE2E00Owner5950 *);
@@ -10,13 +11,13 @@ void func_150B5950(struct GameE2E00Owner5950 *);
 void func_150B5A3C();
 #endif
 #ifndef PROTO_SKIP_func_150B5C38
-void func_150B5C38(void *, u8, s32, void *);
+void func_150B5C38(Vec3f *, u8, s32, void *);
 #endif
 #ifndef PROTO_SKIP_func_150B5E34
-void func_150B5E34(void *, u8, s32);
+void func_150B5E34(Vec3f *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150B6000
-void func_150B6000(void *, u8, s32);
+void func_150B6000(Vec3f *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150B60E0
 void func_150B60E0(void *, f32 *);

@@ -5,7 +5,7 @@
 struct T1CActor;
 struct T1CVec3;
 #ifndef PROTO_SKIP_func_1508108C
-s32 func_1508108C(void *);
+s32 func_1508108C(struct T1CActor *);
 #endif
 #ifndef PROTO_SKIP_func_1508114C
 s32 func_1508114C(struct T1CActor *, void *, void *, struct T1CVec3 *, struct T1CVec3 *, struct T1CVec3 *, f32 *, s32 *, s32 *, s32 *, s16 *);
