@@ -264,3 +264,31 @@ extent, 0x15C payload): `.game_rodata_981e0_1c4` (0x80099F50),
 `.game_rodata_981e0_1dc` (0x80099F68) and `.game_rodata_981e0_data`
 (0x80086388), each INFO with an exact size assertion (the data section with a
 0x15C payload symbol) and a `config/data/us.json` record.
+
+## func_1506CE6C literals and table, and the shifted split (continue unit 2026-12-02)
+
+`func_1506CE6C` (unit text offset 0x213C, span `[0x1506CE6C,0x1506D2E8)`) precedes every earlier rodata owner of the
+unit. Its raw HI16/LO16 pairs address `0x80099CD8..0x80099D43`, which no other reference function reads: four
+literals, `jtbl_80099CE8_game` and five literals. The dispatch is `sltiu $at,$t8,0x12` at object `.text` 0x23BC, then
+HI16/LO16 at 0x23CC / 0x23D4, so the table is 18 words. The checksum-validated ROM holds:
+
+- `0x80099CD8`: `43A18000 42652EE0 BE6EE632 3E083127` (`323.0f`, `57.295776f`, `-0.2333f`, `0.133f`; LO16 sites
+  0x2154, 0x2284, 0x2340, 0x2368)
+- `0x80099CE8`: `1506D148 1506D110 1506D15C 1506D1FC 1506D210 1506D1C8 1506D23C 1506D23C 1506D210 1506D210 1506D110
+  1506D110 1506D23C 1506D23C 1506D11C 1506D23C 1506D1E0 1506D110`, every target inside `func_1506CE6C`
+- `0x80099D30`: `400CCCCD 40533333 4019999A 44144000 43360B61` (`2.2f`, `3.3f`, `2.4f`, `593.0f`, `182.04445f`; LO16
+  sites 0x23F0, 0x2404, 0x241C, 0x24EC, 0x2514)
+
+The next four words, `0x80099D44..0x80099D53` (`3F8CCCCD 3C23D70A C61C4000 C61C4000`), stay `extern f32 D_80099D44`
+.. `D_80099D50` reads of later members, so the new bytes cannot join the `0x80099D54` range.
+
+With the function in C (continue unit 2026-12-02, D8AP) the object `.rodata` is 0x380 bytes (payload 0x374): the
+function's 0x6C bytes at object offset 0 (18 `R_MIPS_32` words at 0x10..0x57), then the earlier 0x308-byte payload
+unchanged, then 12 zero alignment bytes. Resolved at the text base `0x1506AD30`, every payload word equals its ROM
+word. `scripts/split_game_rodata.py` splits the object into eight ranges: `.rodata.981e0_0` (0x10 at `0x80099CD8`),
+`.rodata.981e0_10` (0x48 at `0x80099CE8`, sites 0x23CC / 0x23D4), `.rodata.981e0_58` (0x14 at `0x80099D30`), and the
+five earlier ranges at offsets moved by 0x6C and their unchanged addresses: `.rodata.981e0_6c` (`0x80099D54`, sites
+0x3170 / 0x3178), `.rodata.981e0_a4` (`0x80099D8C`), `.rodata.981e0_1b0` (`0x80099EAC`), `.rodata.981e0_230`
+(`0x80099F50`, sites 0x7E58 / 0x7E60) and `.rodata.981e0_248` (`0x80099F68`, sites 0x7EC0 / 0x7EC8). Each is mapped
+with an exact size assertion; `config/data/us.json` records the eight owners and `tests/test_data_boundaries.py`
+checks the constructor ranges by their new section names. The `.data` callback table mapping is unchanged.

@@ -702,7 +702,141 @@ void func_1506C43C(void) {
     func_100109D0((s32) currentActor);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506C460.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506CE6C.s")
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+f32 func_150484A0(f32, f32);
+void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+void directionToYawPitch(void *, f32 *, f32 *);
+void func_1506C460(f32, f32, f32, f32, s32, s32, f32, f32, s32, s32, s32);
+f32 sqrtf(f32);
+#pragma intrinsic(sqrtf)
+extern void *D_800CC5EC;
+
+void func_1506CE6C(void) {
+    s32 index;
+    s32 cmd;
+    f32 pitch;
+    f32 yaw;
+    f32 distance;
+    f32 speed;
+    f32 outX;
+    f32 outY;
+    f32 scale;
+    f32 outZ;
+    f32 horizontal;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 angleY;
+    f32 angleX;
+    u8 *base;
+    s32 flag;
+    s32 extra;
+    f32 *vector;
+    f32 target[3];
+    u8 *point;
+
+    extra = 0;
+    speed = 0.0f;
+    pitch = 45.0f;
+    distance = 323.0f;
+    scale = 0.5f;
+    yaw = (f32)(*(u16 *)(currentActor + 0x7A) + 0x4000) * 0.0054931640625f;
+    cmd = commandArg;
+    index = -1;
+    flag = 0;
+    vector = NULL;
+    if (cmd == 5 || cmd == 9 || cmd == 10) {
+        index = 3;
+    }
+    if (index != -1) {
+        base = *(u8 **)(currentActor + 0x1D4);
+        if (D_800CC5EC && D_800CC5EC) {} // FAKE: deadsweep dead read: puts the D_800CC5EC load web in base's block so base/index lose v0 (target v1/t0)
+        if (base != NULL) {
+            point = base;
+            point += index << 6;
+            matrixTransformPoint(point, 0.0f, 0.0f, 1.0f, &x, &y, &z);
+            x -= *(f32 *)(point + 0x30);
+            y -= *(f32 *)(point + 0x34);
+            z -= *(f32 *)(point + 0x38);
+            angleY = func_150484A0(x, z);
+            horizontal = sqrtf(x * x + z * z);
+            angleX = func_150484A0(y, horizontal);
+            angleY *= 57.295776f;
+            angleX *= 57.295776f;
+            horizontal = angleX;
+            if (angleY > 180.0f) {
+                angleY -= 360.0f;
+            }
+            if (angleX > 180.0f) {
+                horizontal = angleX - 360.0f;
+            }
+            yaw = angleY;
+            pitch = horizontal;
+        }
+    } else {
+        if (*(u8 **)(currentActor + 0x318) != NULL && *(s32 *)(*(u8 **)(currentActor + 0x318) + 0x2C) == 0x100) {
+            pitch = *(f32 *)(*(u8 **)(currentActor + 0x318) + 0x780);
+            if (pitch < 0.0f) {
+                pitch = pitch * -0.5f + pitch * -0.2333f + 7.0f;
+            } else {
+                pitch = pitch * -0.5f + (60.0f - pitch) * 0.133f;
+            }
+            pitch *= 1.40625f;
+        } else {
+            pitch = -*(s8 *)(currentActor + 0x1D1);
+        }
+    }
+    switch (cmd) {
+    case 2:
+    case 11:
+    case 12:
+    case 18:
+        flag = 1;
+        break;
+    case 15:
+        pitch *= 2.2f;
+        pitch += 7.0f;
+        speed = 3.3f;
+        break;
+    case 1:
+        speed = 2.4f;
+        break;
+    case 3:
+        distance = 500.0f;
+        directionToYawPitch((u8 *)D_800CC5EC + 0xE8, &yaw, &pitch);
+        target[0] = *(f32 *)((u8 *)D_800CC5EC + 0xDC);
+        target[1] = *(f32 *)((u8 *)D_800CC5EC + 0xE0);
+        target[2] = *(f32 *)((u8 *)D_800CC5EC + 0xE4);
+        flag = 1;
+        vector = target;
+        pitch = -pitch;
+        break;
+    case 6:
+        flag = 1;
+        pitch = 0.0f;
+        distance = 500.0f;
+        break;
+    case 17:
+        extra = 0x30;
+        pitch = 0.0f;
+        distance = 150.0f;
+        break;
+    case 4:
+        distance = 250.0f;
+        break;
+    case 5:
+    case 9:
+    case 10:
+        flag = 1;
+        speed = 5.0f;
+        distance = 593.0f;
+        scale = 1.5f;
+        break;
+    }
+    func_1505A184((s16)(pitch * 182.04445f), distance, 0.0f, &outX, &outY, &outZ);
+    outY = -outY;
+    func_1506C460(yaw, outX, outY, speed, 100, cmd, 0.0f, scale, (s32)vector, extra, flag);
+}
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 s32 findDescriptorIndexById(u8);
 void *findActorBySpawnIndex(s32);
@@ -1050,7 +1184,6 @@ void func_1506DE84(void) {
     }
 }
 
-void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151700D8(f32 *, f32, f32, s32, f32, s32, s32, s32, s32, s32);
 void func_151875E0(f32, f32, f32, s32, s32, s32, f32, f32);
 
@@ -2784,7 +2917,6 @@ extern s8 D_800CC351;
 extern f32 D_800CC49C;
 extern u8 D_800CC544;
 extern void *D_800CC5E8;
-extern void *D_800CC5EC;
 
 void func_15071FDC(void) {
     Game981E0ActorRecord *base;
@@ -3264,7 +3396,6 @@ void func_15072EC0(void) {
 void func_15072EF4(void) {
     currentActor[0x104] = (s8)commandArg;
 }
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 s32 func_150E1570(u8 *, f32, f32, f32, f32, f32, f32, s32, s32);
 extern f32 D_8009A094;
 
@@ -3383,8 +3514,6 @@ u8 *func_15073118(u8 *owner, s32 jointIndex, s32 arg2, f32 localX, f32 localY,
 s32 actorJointPointWithinAngle(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
 f32 func_150484A0(f32, f32);
 u8 *func_15073118(u8 *, s32, s32, f32, f32, f32, f32, f32, f32, f32, s32);
-f32 sqrtf(f32);
-#pragma intrinsic(sqrtf)
 extern f32 D_8009A09C;
 extern f32 D_8009A0A0;
 extern f32 D_8009A0A4;
@@ -3606,7 +3735,6 @@ typedef struct {
     f32 field_40;
 } Game981E0Field40Source;
 
-void func_1506C460(f32, f32, f32, f32, s32, s32, f32, f32, s32, s32, s32);
 
 void func_15073E2C(void) {
     func_1506C460(((Game981E0Field40Source *)currentActor)->field_40, 80.0f, 0.0f, 0.0f, 0x64, 0xB, 40.0f, 0.5f, 0, 0xE, 1);
@@ -3898,7 +4026,6 @@ typedef struct Game981E0BeamEvent {
 } Game981E0BeamEvent;
 
 void func_151942E8(s32, s32, s32);
-f32 func_150484A0(f32, f32);
 void func_15166118(s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 extern f32 D_8009A104;
 

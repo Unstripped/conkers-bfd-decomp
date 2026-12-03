@@ -1,4 +1,4 @@
-// func_15073FA0 (src/game/game_981E0.c): stage 5: full=213 text=205 reloc=4 shape=86 (D3W, from 417; line count now 498=target): renamed stale D_800BE616/D_800D2104 to multiplayerActive/pathPointTables; 'cur = G98_CUR;' read at the post-moveFlag join with a live use (Q0887) makes uopt PRE the currentActor reload into the func_15143134 block end (target lui a0/lw a0 there) and drops the &currentActor t1 address web; cur reused for the first two multiplayerActive-block reads (h2, 213; h1 cur only in the pos copy 215). Left: cur is its own candidate (move v0,a0 at the join; needs E's LR to end there), first-call arg order (addiu a1,s0,20 first), a3/f0 restore before the a0 reload, heading in v0 (target a1) with li a1,255 placement, t/f ring shifts, one spill slot 56 vs 60 (sp+0x38).
+// func_15073FA0 (src/game/game_981E0.c): stage 5: full=213 text=205 reloc=4 shape=86 (D8AP); renamed stale symbols to current names (findDescriptorIndexById, descriptorActorSlots, actorDescriptors, actorSpawnFromDescriptor, coreNodeFind, matrixTransformOffset, randomU32). Derived rule (uopt_trace -l5/-l6): the target keeps the post-call currentActor reload (PRE'd into the matrixTransformOffset block end, emitted after the a3/f0 caller-save restores) in a0 and reads it directly in the moveFlag block and the first two multiplayerActive statements; 'cur = currentActor' at the join reproduces the PRE but cur (bit 74, adjsave 3.0) interferes with the load candidate (bit 42) and is coloured first (v0), giving 'move v0,a0' and every later ring/FP shift; all-G98_CUR (no cur) loses the PRE and colours the &currentActor lda web in t1 (417). Next: C in which the currentActor load candidate itself is anticipated at the join without a copy variable and with too few loads to colour the lda (fewer explicit currentActor reads, e.g. a sub-struct pointer local); deadsweep 1 round (extra cur sub) only 180 with shape 94 (rejected).
 typedef struct G98_3FA0Sub {
     u8 pad0[0x12];
     s16 field_12;
@@ -80,11 +80,11 @@ void func_15073FA0(void) {
     s16 heading;
 
     cmd = commandArg & 0xFFFF;
-    slot = func_15083E0C(cmd);
+    slot = findDescriptorIndexById(cmd);
     if (slot != -1) {
         mode = 1;
-        D_800D210C[slot] = 0;
-        slot = func_15082A44(&D_800D20FC[slot], slot, 0, 0, 0);
+        descriptorActorSlots[slot] = 0;
+        slot = actorSpawnFromDescriptor(&actorDescriptors[slot], slot, 0, 0, 0);
         if (slot != 0) {
             slot--;
             G98_NEW.field_124 = currentActorIndex + 1;
@@ -113,7 +113,7 @@ void func_15073FA0(void) {
                     break;
                 }
                 if (moveFlag == 0) {
-                    func_15143134(0, G98_NEW.pos, G98_CUR->field_1D4 + (sp6C << 6));
+                    matrixTransformOffset(0, G98_NEW.pos, G98_CUR->field_1D4 + (sp6C << 6));
                 }
             }
             cur = G98_CUR;
@@ -141,9 +141,9 @@ void func_15073FA0(void) {
                     G98_NEW.field_20 = 50.0f;
                 }
                 if (G98_CUR->kind == 0x75) {
-                    obj = func_1503195C(currentActor, 0x64, 0);
+                    obj = coreNodeFind(currentActor, 0x64, 0);
                 } else {
-                    obj = func_1503195C(currentActor, 0x2C, 0);
+                    obj = coreNodeFind(currentActor, 0x2C, 0);
                 }
                 if (obj != 0) {
                     G98_NEW.field_8E = *(s32 *)(obj + 0x3C);
@@ -173,7 +173,7 @@ void func_15073FA0(void) {
                     *(s16 *)(*(u8 **)(pathPointTables + G98_NEW.field_13F * 4) + 0xC) = (s32)D_800CC2EC;
                     G98_NEW.field_3B = 0xFF - slot;
                     func_1506AC8C(G98_NEW.hdr, 0xC, 0);
-                    func_150F16DC(currentActor, func_150ADA20() & 1, func_150ADA20() & 3, 0xFF, 1);
+                    func_150F16DC(currentActor, randomU32() & 1, randomU32() & 3, 0xFF, 1);
                 } else if (cmd == 0xA) {
                     mode = 0xE;
                     G98_NEW.pos[1] = G98_CUR->pos[1];
@@ -184,10 +184,10 @@ void func_15073FA0(void) {
                     G98_NEW.field_3C = 0.0f;
                 }
             } else if (G98_CUR->kind == 0x9A) {
-                rnd = (func_150ADA20() & 0xFFF) - 0x800;
+                rnd = (randomU32() & 0xFFF) - 0x800;
                 mode = 7;
                 func_1505A184((G98_CUR->field_76 + rnd) & 0xFFFF,
-                              30.0f - (f32)(s16)(func_150ADA20() % 800U) * D_8009A0E0, 0, &vx2, &vz2, &vy2);
+                              30.0f - (f32)(s16)(randomU32() % 800U) * D_8009A0E0, 0, &vx2, &vz2, &vy2);
                 G98_NEW.pos[0] = G98_NEW.pos[0] - vx2;
                 G98_NEW.pos[2] = G98_NEW.pos[2] - vz2;
                 G98_NEW.field_3C = G98_CUR->field_3C * D_8009A0E4 + 6.0f;
