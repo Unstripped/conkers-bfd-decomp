@@ -62,22 +62,19 @@ void *findOwnedActor(void *, s32);
 extern f32 D_8009FFF0;
 extern u8 multiplayerActive;
 extern s32 contactSlotMask;
-extern u8 actors[];
+extern GameEB020Actor actors[];
 extern u16 D_800D18A0;
 
-void func_150BDB70(GameEB020Actor *arg0) {
+void func_150BDB70(GameEB020Actor *actor) {
     s32 waitState;
     s32 attackState;
     s32 attackAnim;
     s32 attackMode;
-    f32 yaw;
     s32 freeSlots;
     s32 i;
-    GameEB020Actor *owner;
-    s16 angle;
 
     waitState = 1;
-    if (arg0->unk4 == 0x23) {
+    if (actor->unk4 == 0x23) {
         waitState = 0xA;
         attackState = 0xB;
         attackAnim = 0xC;
@@ -87,39 +84,43 @@ void func_150BDB70(GameEB020Actor *arg0) {
         attackAnim = 3;
         attackMode = 3;
     }
-    if (actors) {}  // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
-    arg0->unk2E8 = 0;
-    arg0->unk2FC = 0;
-    arg0->unk2E4 -= arg0->unk2E4 >> 3;
+    actor->unk2E8 = 0;
+    actor->unk2FC = 0;
+    actor->unk2E4 -= actor->unk2E4 >> 3;
     if (multiplayerActive != 0) {
-        arg0->unk66 &= 0xFFDF;
+        actor->unk66 &= ~0x20;
     }
-    if (arg0->unk13C != 0) {
-        owner = &((GameEB020Actor *)actors)[arg0->unk13C - 100];
+    if (actor->unk13C != 0) {
+        GameEB020Actor *owner;
+
+        owner = &actors[actor->unk13C - 100];
         if (owner->unk318 != NULL) {
-            arg0->unk2FC = 1 << owner->unk318->unk23D;
+            actor->unk2FC = 1 << owner->unk318->unk23D;
         }
         if (owner->unk31C != NULL && owner->unk31C->unk197 != 0) {
+            s16 angle;
+            f32 yaw;
+
             angle = owner->unk31C->unk16C * D_8009FFF0;
-            arg0->unk7A = angle;
-            arg0->unk76 = angle;
+            actor->unk7A = angle;
+            actor->unk76 = angle;
             yaw = owner->unk31C->unk170;
             if (yaw > 180.0f) {
                 yaw -= 360.0f;
             }
             yaw *= 10.0f;
-            arg0->unk2E4 = yaw;
-            arg0->unk2E8 = 1;
-            arg0->unk66 |= 0x20;
-            if (angle) {}  // FAKE: dead read extends angle's live range past owner's last use (colours it after owner/unk31C)
+            actor->unk2E4 = yaw;
+            actor->unk2E8 = 1;
+            actor->unk66 |= 0x20;
+            if (angle) {}  // FAKE: dead read keeps angle live into the yaw blocks (adjsave 3.0 -> 2.0), so owner and owner->unk31C are coloured first (v0, v1)
         }
     }
-    func_15052590((struct Game7FA40Owner *)arg0);
-    if (attackState == arg0->unk232) {
-        func_15052F9C((u8 *)arg0, 100.0f, attackMode, 4, 0, attackAnim, 0, 0, 0, 0);
+    func_15052590((struct Game7FA40Owner *)actor);
+    if (attackState == actor->unk232) {
+        func_15052F9C((u8 *)actor, 100.0f, attackMode, 4, 0, attackAnim, 0, 0, 0, 0);
         return;
     }
-    if (waitState == arg0->unk232 && (~D_800D18A0 & contactSlotMask) && findOwnedActor(arg0, 0) == NULL) {
+    if (waitState == actor->unk232 && (~D_800D18A0 & contactSlotMask) && findOwnedActor(actor, 0) == NULL) {
         freeSlots = ~D_800D18A0 & contactSlotMask;
         for (i = 0; i < 25; i++) {
             while (!((1 << i) & freeSlots) && i < 25) {
@@ -128,13 +129,12 @@ void func_150BDB70(GameEB020Actor *arg0) {
             if (i >= 25) {
                 break;
             }
-            if (((GameEB020Actor *)actors)[i].unk127 != 0xFF && ((GameEB020Actor *)actors)[i].unk65 == 0 &&
-                ((GameEB020Actor *)actors)[i].unk31C->unk19B == 0 && ((GameEB020Actor *)actors)[i].unk31C->unk197 == 0 &&
-                ((GameEB020Actor *)actors)[i].unk13C == 0) {
-                arg0->unk124 = i;
-                func_1505327C((u8 *)arg0, 44.0f, 3.2f, attackState, attackMode);
-                ((GameEB020Actor *)actors)[i].unk31C->unk24 = 0x258;
-                ((GameEB020Actor *)actors)[i].unk31C->unk19E = 0;
+            if (actors[i].unk127 != 0xFF && actors[i].unk65 == 0 && actors[i].unk31C->unk19B == 0 &&
+                actors[i].unk31C->unk197 == 0 && actors[i].unk13C == 0) {
+                actor->unk124 = i;
+                func_1505327C((u8 *)actor, 44.0f, 3.2f, attackState, attackMode);
+                actors[i].unk31C->unk24 = 0x258;
+                actors[i].unk31C->unk19E = 0;
                 return;
             }
         }
