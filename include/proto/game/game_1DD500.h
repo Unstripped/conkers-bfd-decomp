@@ -15,6 +15,9 @@ void *func_151B09BC(struct Game1DD500Owner *, u8 *, s16, u8, s32);
 #ifndef PROTO_SKIP_func_151B0B88
 void func_151B0B88(u8 *);
 #endif
+#ifndef PROTO_SKIP_func_151B118C
+s32 func_151B118C(void *);
+#endif
 #ifndef PROTO_SKIP_func_151B1478
 s32 func_151B1478(void *);
 #endif

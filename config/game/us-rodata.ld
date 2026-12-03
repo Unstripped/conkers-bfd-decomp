@@ -243,8 +243,8 @@ SECTIONS
     {
         *game_12C1E0.o(.rodata)
     }
-    /* ROM-verified constant: docs/evidence/data-layout/game_1dd500_float_constant.md. */
-    .game_rodata_1dd500 0x800AA2FC (INFO) : SUBALIGN(4)
+    /* ROM-verified constants: docs/evidence/data-layout/game_1dd500_float_constant.md. */
+    .game_rodata_1dd500 0x800AA2F0 (INFO) : SUBALIGN(4)
     {
         *game_1DD500.o(.rodata)
     }
@@ -1248,8 +1248,8 @@ ASSERT(SIZEOF(.game_rodata_f21d0) == 0x10, "game_F21D0 wave literal extent chang
 __game_rodata_f21d0_payload_size = 0xC;
 ASSERT(SIZEOF(.game_rodata_12c1e0) == 0x10, "game_12C1E0 ray and particle literal extent changed")
 __game_rodata_12c1e0_payload_size = 0x10;
-ASSERT(SIZEOF(.game_rodata_1dd500) == 0x10, "game_1DD500 quad literal extent changed")
-__game_rodata_1dd500_payload_size = 0x4;
+ASSERT(SIZEOF(.game_rodata_1dd500) == 0x10, "game_1DD500 droplet and quad literal extent changed")
+__game_rodata_1dd500_payload_size = 0x10;
 ASSERT(SIZEOF(.game_rodata_1def60) == 0x20, "game_1DEF60 func_151B1B34 literal extent changed")
 __game_rodata_1def60_payload_size = 0x1C;
 ASSERT(SIZEOF(.game_rodata_71820) == 0x10, "game_71820 look-at literal extent changed")
