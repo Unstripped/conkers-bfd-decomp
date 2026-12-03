@@ -37,20 +37,20 @@ s32 func_151CD2C0(void *arg0, u8 arg1, s32 arg2) {
     }
     return result;
 }
-void func_151CD35C(s32 arg0) {
-    s32 sp1C;
+void func_151CD35C(s32 index) {
+    s32 payload;
 
-    if ((arg0 >= 0) && (arg0 < 4)) {
-        sp1C = arg0;
-        func_151494E0(&sp1C, 0x17);
+    if ((index >= 0) && (index < 4)) {
+        payload = index;
+        func_151494E0(&payload, 0x17);
     }
 }
-void func_151CD394(s32 arg0) {
-    s32 sp1C;
+void func_151CD394(s32 index) {
+    s32 payload;
 
-    if ((arg0 >= 0) && (arg0 < 4)) {
-        sp1C = arg0;
-        func_151494E0(&sp1C, 0x18);
+    if ((index >= 0) && (index < 4)) {
+        payload = index;
+        func_151494E0(&payload, 0x18);
     }
 }
 typedef struct Game1FA770DispatchState {
@@ -73,25 +73,25 @@ s32 func_151CD4C0(void *, u8, s32, u8, s32);
 typedef struct Game1FA770Object Game1FA770Object;
 void func_151CE47C(Game1FA770Object *);
 
-void func_151CD3CC(Game1FA770DispatchOwner *arg0, s32 *arg1, u8 arg2) {
-    s32 event = arg2;
-    Game1FA770DispatchState *state = &arg0->state;
+void func_151CD3CC(Game1FA770DispatchOwner *effect, s32 *payload, u8 message) {
+    s32 event = message;
+    Game1FA770DispatchState *state = &effect->state;
     if (event == 0x17) {
         s32 id = state->id;
 
-        if ((id == *arg1) && (state->handle == 0)) {
-            state->handle = (void *)func_151CD4C0(state->object, state->field_C, id, arg0->field_C, arg0->field_1);
+        if ((id == *payload) && (state->handle == 0)) {
+            state->handle = (void *)func_151CD4C0(state->object, state->field_C, id, effect->field_C, effect->field_1);
             *(s8 *)((u8 *)state->object + 0x14) = 0;
         }
     } else if (event == 0x18) {
-        if (state->id == *arg1) {
+        if (state->id == *payload) {
             void *handle = state->handle;
 
             if (handle != 0) {
                 func_151CE47C(handle);
             }
         }
-    } else if ((event == 0x23) && (state->id == *arg1)) {
+    } else if ((event == 0x23) && (state->id == *payload)) {
         state->handle = 0;
         *(s8 *)((u8 *)state->object + 0x14) = 1;
     }
@@ -178,7 +178,7 @@ typedef struct Game1FA770Particle {
 
 extern f32 frameDelta;
 
-s32 func_151CD674(u8 *actor) {
+s32 func_151CD674(u8 *effect) {
     u8 *owner;
     Game1FA770Particle *particles;
     Game1FA770Particle *particle;
@@ -190,19 +190,19 @@ s32 func_151CD674(u8 *actor) {
     f32 travel;
     f32 squared;
 
-    owner = *(u8 **)(actor + 0x98);
-    particles = *(Game1FA770Particle **)(actor + 0x94);
-    if ((*(s8 *)(actor + 0x2C) < 2) && (*(u16 *)(actor + 0x1E) & 8)) {
+    owner = *(u8 **)(effect + 0x98);
+    particles = *(Game1FA770Particle **)(effect + 0x94);
+    if ((*(s8 *)(effect + 0x2C) < 2) && (*(u16 *)(effect + 0x1E) & 8)) {
         return 0;
     }
-    cursor = *(s8 *)(actor + 0x2E);
-    if (cursor != *(s8 *)(actor + 0x2D)) {
+    cursor = *(s8 *)(effect + 0x2E);
+    if (cursor != *(s8 *)(effect + 0x2D)) {
         gravity = -0.25500003f;
         acceleration = -0.12750001f;
         do {
             cursor--;
             if (cursor < 0) {
-                cursor = actor[0x25] - 1;
+                cursor = effect[0x25] - 1;
             }
             particle = &particles[cursor];
             velocity = particle->velocity;
@@ -212,20 +212,20 @@ s32 func_151CD674(u8 *actor) {
             particle->y = particle->y + (travel + acceleration * squared);
             particle->velocity = (f32)velocity + gravity * frameDelta;
             if (particle->y < *(f32 *)(owner + 0x44)) {
-                if (cursor != *(s8 *)(actor + 0x2D)) {
+                if (cursor != *(s8 *)(effect + 0x2D)) {
                     do {
-                        *(s8 *)(actor + 0x2D) += 1;
-                        if (actor[0x25] == *(s8 *)(actor + 0x2D)) {
-                            *(s8 *)(actor + 0x2D) = 0;
+                        *(s8 *)(effect + 0x2D) += 1;
+                        if (effect[0x25] == *(s8 *)(effect + 0x2D)) {
+                            *(s8 *)(effect + 0x2D) = 0;
                         }
-                        *(s8 *)(actor + 0x2C) -= 1;
-                    } while (cursor != *(s8 *)(actor + 0x2D));
+                        *(s8 *)(effect + 0x2C) -= 1;
+                    } while (cursor != *(s8 *)(effect + 0x2D));
                 }
-                particles[*(s8 *)(actor + 0x2D)].y = *(f32 *)(owner + 0x44);
+                particles[*(s8 *)(effect + 0x2D)].y = *(f32 *)(owner + 0x44);
             }
-        } while (cursor != *(s8 *)(actor + 0x2D));
+        } while (cursor != *(s8 *)(effect + 0x2D));
     }
-    *(Vec3i *)(actor + 0x54) = *(Vec3i *)(actor + 0x10);
+    *(Vec3i *)(effect + 0x54) = *(Vec3i *)(effect + 0x10);
     return 1;
 }
 /* Call context: func_15047D60: unique active project prototype */
@@ -360,7 +360,7 @@ s32 func_151CD7BC(u8 *arg0) {
 f32 fabsf(f32);
 #pragma intrinsic (fabsf)
 
-s32 func_151CDB94(void *arg0) {
+s32 func_151CDB94(void *effect) {
     u8 *base;
     s32 prev;
     s32 i;
@@ -372,22 +372,22 @@ s32 func_151CDB94(void *arg0) {
     f32 scale;
     f32 ratio;
 
-    base = *(u8 **)((u8 *)arg0 + 0x94);
-    if (*(s8 *)((u8 *)arg0 + 0x2C) <= 0) {
+    base = *(u8 **)((u8 *)effect + 0x94);
+    if (*(s8 *)((u8 *)effect + 0x2C) <= 0) {
         return 1;
     }
-    prev = *(s8 *)((u8 *)arg0 + 0x2E) - 1;
+    prev = *(s8 *)((u8 *)effect + 0x2E) - 1;
     if (prev < 0) {
-        prev = *(u8 *)((u8 *)arg0 + 0x25) - 1;
+        prev = *(u8 *)((u8 *)effect + 0x25) - 1;
     }
-    first = *(s8 *)((u8 *)arg0 + 0x2D) * 0x1C + base;
+    first = *(s8 *)((u8 *)effect + 0x2D) * 0x1C + base;
     span = fabsf(*(f32 *)(prev * 0x1C + base + 4) - *(f32 *)(first + 4));
     if (span == 0.0f) {
         return 1;
     }
     inv = 1.0f / span;
     scale = inv * 10.0f;
-    i = *(s8 *)((u8 *)arg0 + 0x2D);
+    i = *(s8 *)((u8 *)effect + 0x2D);
     do {
         entry = i * 0x1C + base;
         diff = *(f32 *)(entry + 4) - *(f32 *)(first + 4);
@@ -399,10 +399,10 @@ s32 func_151CDB94(void *arg0) {
             *(s16 *)(entry + 0x14) = (u32)((span - diff) * scale * 255.0f) & 0xFF;
         }
         i++;
-        if (i >= *(u8 *)((u8 *)arg0 + 0x25)) {
+        if (i >= *(u8 *)((u8 *)effect + 0x25)) {
             i = 0;
         }
-    } while (i != *(s8 *)((u8 *)arg0 + 0x2E));
+    } while (i != *(s8 *)((u8 *)effect + 0x2E));
     return 1;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1FA770/func_151CDE20.s")
@@ -413,28 +413,28 @@ struct Game1FA770Object {
     s8 field_30;
 };
 
-void func_151CE47C(Game1FA770Object *arg0) {
-    arg0->field_30 = 0;
-    *(u16 *)&arg0->flags &= 0xFFFD;
-    arg0->flags = *(u16 *)&arg0->flags | 8;
+void func_151CE47C(Game1FA770Object *effect) {
+    effect->field_30 = 0;
+    *(u16 *)&effect->flags &= 0xFFFD;
+    effect->flags = *(u16 *)&effect->flags | 8;
 }
-void func_151CE49C(void *arg0) {
-    s32 sp1C;
+void func_151CE49C(void *effect) {
+    s32 payload;
     u8 *state;
 
-    state = *(u8 **)((u8 *)arg0 + 0x98);
-    sp1C = *(s32 *)(state + 0x48);
-    func_151494E0(&sp1C, 0x23);
-    func_151478F4(arg0);
+    state = *(u8 **)((u8 *)effect + 0x98);
+    payload = *(s32 *)(state + 0x48);
+    func_151494E0(&payload, 0x23);
+    func_151478F4(effect);
 }
-void func_151CE4DC(void *arg0) {
-    s32 sp1C;
+void func_151CE4DC(void *effect) {
+    s32 payload;
     u8 *state;
 
-    state = *(u8 **)((u8 *)arg0 + 0x98);
-    sp1C = *(s32 *)(state + 0x48);
-    func_151494E0(&sp1C, 0x23);
-    func_15147928(arg0);
+    state = *(u8 **)((u8 *)effect + 0x98);
+    payload = *(s32 *)(state + 0x48);
+    func_151494E0(&payload, 0x23);
+    func_15147928(effect);
 }
 void *func_151CE634(s32);
 void func_1515C1A0(void *, void *, f32 *, f32 *);
@@ -445,7 +445,7 @@ typedef struct {
     u8 unkC[0x10];
 } Game1FA770TrailPoint;
 
-void func_151CE51C(void *arg0, void *arg1) {
+void func_151CE51C(void *actor, void *arg1) {
     f32 position[3];
     f32 radius;
     f32 height;
@@ -453,7 +453,7 @@ void func_151CE51C(void *arg0, void *arg1) {
 
     obj = func_151CE634(*(s32 *)((u8 *)arg1 + 0x18));
     if (obj != 0) {
-        func_1515C1A0(arg0, position, &radius, &height);
+        func_1515C1A0(actor, position, &radius, &height);
         if (*(u16 *)(obj + 0x1E) & 8) {
             f32 bottom;
             f32 level;
@@ -473,7 +473,7 @@ void func_151CE51C(void *arg0, void *arg1) {
                 return;
             }
             if (bottom <= level) {
-                func_1505D024(arg0, 0x60019, 0, -1);
+                func_1505D024(actor, 0x60019, 0, -1);
             }
         } else {
             f32 top;
@@ -489,7 +489,7 @@ void func_151CE51C(void *arg0, void *arg1) {
                 return;
             }
             if (level <= top) {
-                func_1505D024(arg0, 0x60019, 0, -1);
+                func_1505D024(actor, 0x60019, 0, -1);
             }
         }
     }
@@ -497,7 +497,7 @@ void func_151CE51C(void *arg0, void *arg1) {
 extern s32 D_800A5760[];
 extern u8 effectListHeads[];
 
-void *func_151CE634(s32 arg0) {
+void *func_151CE634(s32 id) {
     u8 i;
     s32 j;
     u8 *node;
@@ -508,7 +508,7 @@ void *func_151CE634(s32 arg0) {
                 if (*(s32 *)(node + 0x20) == 0xB) {
                     u8 *owner = *(u8 **)(node + 0x98);
 
-                    if (arg0 == *(s32 *)(owner + 0x48)) {
+                    if (id == *(s32 *)(owner + 0x48)) {
                         return node;
                     }
                 }
