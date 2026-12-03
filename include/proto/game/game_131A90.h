@@ -14,4 +14,7 @@ void func_15104608(f32, f32, s32, s32);
 #ifndef PROTO_SKIP_func_15104620
 s32 func_15104620(s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_15104634
+s32 func_15104634(f32, f32, f32, f32 *);
+#endif
 #endif

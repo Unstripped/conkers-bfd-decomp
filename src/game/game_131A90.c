@@ -32,41 +32,40 @@ void collisionSelectSet(s32);
 extern f32 D_800A2370;
 extern Game131A90Surface groundHits[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15104634 CURRENT (5352) */
 s32 func_15104634(f32 arg0, f32 arg1, f32 arg2, f32 *arg3) {
-    s32 selected[40];
-    f32 x[3];
-    f32 z[3];
-    Game131A90Surface *surface;
-    s32 *offset;
-    s16 *vertex;
-    f32 dx;
-    f32 dz;
-    f32 distance;
-    f32 nearest;
     s32 count;
-    s32 selectedCount;
-    s32 best;
     s32 i;
     s32 j;
+    s32 k;
+    s32 n;
+    s32 selected[21];
+    f32 x[3];
+    f32 z[3];
+    s16 *vertex;
+    f32 dz;
+    f32 c;
+    f32 side;
+    f32 distance;
+    f32 nearest;
+    s32 selectedCount;
+    s32 best;
 
     collisionSelectSet(0);
-    count = func_150A3A70((s32) arg0, (s32) arg1);
+    count = func_150A3A70((s32)arg0, (s32)arg1);
     if (count == 0) {
         return 0;
     }
     selectedCount = 0;
-    surface = groundHits;
-    for (i = 0; i < count; i++, surface++) {
-        offset = surface->vertexOffsets;
-        for (j = 0; j < 3; j++, offset++) {
-            vertex = (s16 *) (surface->vertices + *offset);
-            x[j] = (f32) vertex[0];
-            z[j] = (f32) vertex[2];
+    for (i = 0; i < count; i++) {
+        for (j = 0, n = 0; j < 3; n++, j++) {
+            vertex = (s16 *)(groundHits[i].vertices + groundHits[i].vertexOffsets[n]);
+            x[j] = vertex[0];
+            z[j] = vertex[2];
         }
-        dx = x[0] - x[1];
         dz = z[1] - z[0];
-        if ((z[2] * dx + dz * x[2] + -(z[0] * dx + dz * x[0])) > 0.0f) {
+        c = -(dz * x[0] + (x[0] - x[1]) * z[0]);
+        side = dz * x[2] + (x[0] - x[1]) * z[2] + c;
+        if (side > 0.0f) {
             selected[selectedCount++] = i;
         }
     }
@@ -75,19 +74,17 @@ s32 func_15104634(f32 arg0, f32 arg1, f32 arg2, f32 *arg3) {
         return 0;
     }
     nearest = D_800A2370;
-    for (i = 0; i < selectedCount; i++) {
-        j = selected[i];
-        distance = (f32) groundHits[j].height * 0.00390625f - arg2;
+    for (k = 0; k < selectedCount; k++) {
+        i = selected[k];
+        distance = groundHits[i].height * 0.00390625f - arg2;
         if (distance < 0.0f) {
-            distance = -((f32) groundHits[j].height * 0.00390625f - arg2);
+            distance = -(groundHits[i].height * 0.00390625f - arg2);
         }
         if (distance < nearest || best == -1) {
             nearest = distance;
-            best = j;
+            best = i;
         }
     }
-    *arg3 = (f32) groundHits[best].height * 0.00390625f;
+    *arg3 = groundHits[best].height * 0.00390625f;
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15104634 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_131A90/func_15104634.s")
