@@ -18,6 +18,9 @@ void func_151419B0(void **);
 #ifndef PROTO_SKIP_effectActorLinkMessage
 void effectActorLinkMessage(void *, u8 *, u8);
 #endif
+#ifndef PROTO_SKIP_func_15141A7C
+void func_15141A7C(void *, s32);
+#endif
 #ifndef PROTO_SKIP_actorEffectSelectorIndex
 s32 actorEffectSelectorIndex(void *);
 #endif
@@ -227,6 +230,9 @@ f32 func_15145A0C(f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15145A50
 void func_15145A50(u8 *);
+#endif
+#ifndef PROTO_SKIP_func_15145AD8
+s32 func_15145AD8(Vec3f *, Vec3f *, u8 *, f32 *, f32 *, f32 *, f32 *, Vec3f *);
 #endif
 #ifndef PROTO_SKIP_func_15145C90
 s32 func_15145C90(s32);

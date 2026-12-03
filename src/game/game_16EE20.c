@@ -32,9 +32,7 @@ enum EffectEnvColorMode {
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_state_callback_helper_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15141A7C
  * - actorGetFacingBasis
- * - func_15145AD8
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -87,15 +85,20 @@ extern u8 multiplayerActive;
 extern s32 D_8008A084[];
 extern s32 D_8008A0B4[];
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15141A7C CURRENT (3828) */
+typedef struct D8ACEffectCallback {
+    void *fn;
+    s32 count;
+} D8ACEffectCallback;
+
+typedef struct D8ACEffectLink {
+    u8 pad0[0x10];
+    u8 *object;
+    struct D8ACEffectLink *next;
+} D8ACEffectLink;
+
 void func_15141A7C(void *arg0, s32 arg1) {
-    void *current;
-    u8 *actor = arg0;
     s32 index;
     s32 result;
-    s32 *entry;
-    u8 *object;
-    void *next;
 
     if (multiplayerActive != 0) {
         return;
@@ -103,35 +106,34 @@ void func_15141A7C(void *arg0, s32 arg1) {
     index = actorEffectSelectorIndex(arg0);
     if (D_8008A084[index] != 0) {
         result = ((s32 (*)(s32, void *))D_8008A084[index])(
-            func_15141CC0(func_1510F8CC(*(s32 *)(actor + 0x184))), arg0);
-        if (result != -1) {
-            entry = &D_8008A0B4[result * 2];
-            if (entry[0] != 0) {
-                if (entry[1] > 0) {
-                    actorStartTimedEffect(arg0, result);
-                } else {
-                    ((void (*)(void *, s32, s32, s32))entry[0])(
-                        arg0, arg1, 0, result);
-                }
+            func_15141CC0(func_1510F8CC(*(s32 *)((u8 *)arg0 + 0x184))), arg0);
+        if (result != -1 && ((D8ACEffectCallback *)D_8008A0B4)[result].fn != NULL) {
+            if (((D8ACEffectCallback *)D_8008A0B4)[result].count > 0) {
+                actorStartTimedEffect(arg0, result);
+            } else {
+                ((void (*)(void *, s32, s32, s32))((D8ACEffectCallback *)D_8008A0B4)[result].fn)(
+                    arg0, arg1, 0, result);
             }
         }
     }
-    current = *(void **)(actor + 0x2F4);
-    if (effectListFindByKind(current, 0x1A, &current) != 0) {
-        do {
-            object = *(u8 **)((u8 *)current + 0x10);
-            entry = &D_8008A0B4[*(s32 *)(object + 0x28) * 2];
-            if (entry[0] != 0) {
-                ((void (*)(void *, s32, s16))entry[0])(
-                    arg0, arg1, *(s16 *)(object + 0xE));
-            }
-            next = *(void **)((u8 *)current + 0x14);
-            current = next;
-        } while (effectListFindByKind(next, 0x1A, &current) != 0);
+    {
+        D8ACEffectLink *current;
+
+        current = *(D8ACEffectLink **)((u8 *)arg0 + 0x2F4);
+        if (effectListFindByKind(current, 0x1A, (void **)&current) != 0) {
+            do {
+                u8 *object;
+
+                object = current->object;
+                if (((D8ACEffectCallback *)D_8008A0B4)[*(s32 *)(current->object + 0x28)].fn != NULL) {
+                    ((void (*)(void *, s32, s16))((D8ACEffectCallback *)D_8008A0B4)[*(s32 *)(object + 0x28)].fn)(
+                        arg0, arg1, *(s16 *)(object + 0xE));
+                }
+                current = current->next;
+            } while (effectListFindByKind(current, 0x1A, (void **)&current) != 0);
+        }
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15141A7C */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_16EE20/func_15141A7C.s")
 /*
  * Descriptive role: actor_get_effect_selector_callback_index.
  * Actor model byte +0x04 selects one of 12 callbacks in D_8008A084;
@@ -2000,38 +2002,20 @@ void func_15145A50(u8 *actor) {
         }
     }
 }
-typedef struct Game145AD8Locals {
-    f32 sp38;
-    f32 sp3C;
-    f32 sp40;
-    f32 sp44;
-    f32 sp48;
-    f32 sp4C;
-    Vec3f third;
-    Vec3f second;
-    Vec3f first;
-    f32 sp74;
-    f32 sp78;
-} Game145AD8Locals;
-
 void func_1515C1A0(void *, void *, f32 *, f32 *);
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15145AD8 CURRENT (787) */
 s32 func_15145AD8(Vec3f *arg0, Vec3f *arg1,
                    u8 *arg2, f32 *arg3, f32 *arg4, f32 *arg5,
                    f32 *arg6, Vec3f *arg7) {
     Vec3f sp7C;
     f32 sp78;
     f32 sp74;
-    Vec3f first;
-    Vec3f second;
-    Vec3f thirdVector;
-    f32 sp4C;
-    f32 sp48;
-    f32 sp44;
-    f32 scale;
-    f32 sp3C;
-    f32 sp38;
+    Vec3f rayOrigin;
+    Vec3f rayDir;
+    Vec3f center;
+    f32 rayLength;
+    f32 nearT;
+    f32 farT;
 
     if (arg5 != 0) {
         arg5 = &sp78;
@@ -2049,32 +2033,39 @@ s32 func_15145AD8(Vec3f *arg0, Vec3f *arg1,
     if (*arg5 == 0.0f) {
         return 0;
     }
-    scale = *(f32 *)(arg2 + 0xDC);
-    sp3C = *(f32 *)(arg2 + 0xE0);
-    first.x = arg0->x;
-    first.y = arg0->y * scale;
-    first.z = arg0->z;
-    second.x = arg1->x;
-    second.y = arg1->y * scale;
-    second.z = arg1->z;
-    if (vec3Normalize(&second, &second,
-                      &sp4C, &sp38) == 0) {
-        return 0;
+    {
+        f32 yScale;
+        f32 yUnscale;
+
+        yScale = *(f32 *)(arg2 + 0xDC);
+        yUnscale = *(f32 *)(arg2 + 0xE0);
+        rayOrigin.x = arg0->x;
+        rayOrigin.y = arg0->y * yScale;
+        rayOrigin.z = arg0->z;
+        rayDir.x = arg1->x;
+        rayDir.y = arg1->y * yScale;
+        rayDir.z = arg1->z;
+        {
+            f32 invLength;
+
+            if (vec3Normalize(&rayDir, &rayDir,
+                              &rayLength, &invLength) == 0) {
+                return 0;
+            }
+        }
+        center.x = arg7->x;
+        center.y = arg7->y * yScale;
+        center.z = arg7->z;
+        if (func_151451F0(&rayOrigin, &rayDir, &center,
+                          *arg5, rayLength, (Vec3f *)arg3, (Vec3f *)arg4,
+                          &nearT, &farT) == 0) {
+            return 0;
+        }
+        arg3[1] *= yUnscale;
+        arg4[1] *= yUnscale;
+        return 1;
     }
-    thirdVector.x = arg7->x;
-    thirdVector.y = arg7->y * scale;
-    thirdVector.z = arg7->z;
-    if (func_151451F0(&first, &second, &thirdVector,
-                      *arg5, sp4C, (Vec3f *)arg3, (Vec3f *)arg4,
-                      &sp48, &sp44) == 0) {
-        return 0;
-    }
-    arg3[1] *= sp3C;
-    arg4[1] *= sp3C;
-    return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15145AD8 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_16EE20/func_15145AD8.s")
 extern s32 placedObjects;
 
 s32 func_15145C90(s32 surfaceIndex) {
