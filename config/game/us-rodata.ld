@@ -212,6 +212,8 @@ SECTIONS
     .game_rodata_characterflamethrower_0 0x800A8AB0 (INFO) : SUBALIGN(4) { *characterflamethrower.o(.rodata.characterflamethrower_0) }
     .game_rodata_characterflamethrower_2c 0x800A8ADC (INFO) : SUBALIGN(4) { *characterflamethrower.o(.rodata.characterflamethrower_2c) }
     .game_rodata_characterflamethrower_48 0x800A8AFC (INFO) : SUBALIGN(4) { *characterflamethrower.o(.rodata.characterflamethrower_48) }
+    /* func_151C6A28 literal: docs/evidence/data-layout/game_1f3780_float_constant.md. */
+    .game_rodata_1f3780 0x800AAC04 (INFO) : SUBALIGN(4) { *game_1F3780.o(.rodata) }
     /* func_151C9BA0 switch and interpolation constant:
      * docs/evidence/data-layout/effects_sight_float_constant.md. */
     .game_rodata_effects_sight_0 0x800AAC58 (INFO) : SUBALIGN(4) { *effects_sight.o(.rodata.effects_sight_0) }
@@ -1324,6 +1326,8 @@ ASSERT(SIZEOF(.game_rodata_ef410) == 0x50, "game_EF410 func_150C2C00 literal ext
 __game_rodata_ef410_payload_size = 0x50;
 ASSERT(SIZEOF(.game_rodata_30e90) == 0x10, "game_30E90 func_150045C4 literal extent changed")
 __game_rodata_30e90_payload_size = 0x8;
+ASSERT(SIZEOF(.game_rodata_1f3780) == 0x10, "game_1F3780 func_151C6A28 literal extent changed")
+__game_rodata_1f3780_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_1d0840) == 0x10, "game_1D0840 func_151A37C0 literal extent changed")
 __game_rodata_1d0840_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_ee710) == 0x20, "game_EE710 func_150C1260 literal extent changed")
