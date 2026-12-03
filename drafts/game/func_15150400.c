@@ -1,27 +1,4 @@
-// func_15150400 (src/game/game_17CAF0.c): stage 4 (parked, frame 0xF0 + s-regs match): full=59 text=59 reloc=0 shape=3 (deadsweep/as1probe keep). No flags local: inline ternaries (field50 = ((arg0->flags & 1) ? 0x800 : 0) | 0x21E9 | 0x10000; call arg (arg0->flags & 1) ? 3 : 0), one local (count) declared before packet. Remaining: target move t8,a1 before first ori (one extra visible ring temp after the ternary join, rotates later temps by 1) and lw a2,0x5c(s0) (size web in a2, ours v1+move). Tried casts/no-ops/long long (burn 3)/const-first orders/tail spellings: no help. See .scratch/D2A2/NOTES.md
-typedef struct R5BPacket {
-    f32 field00, field04, field08, field0C;
-    Vec3f angles;
-    Vec3f scale;
-    Vec3f position;
-    Vec3f velocity;
-    f32 field40, field44, field48, field4C;
-    s32 field50;
-    s16 field54, field56;
-    u8 field58;
-    s32 field5C;
-    u8 field60, field61, field62, field63;
-    u8 field64, field65, field66, field67;
-    u8 field68;
-    s8 field69;
-    u8 field6A, pad6B;
-    s32 field6C;
-    u8 field70;
-    s16 field72, field74;
-    s16 pad76;
-    s32 field78;
-} R5BPacket;
-
+// func_15150400 (src/game/game_17CAF0.c): stage 6: full=1 text=1 reloc=0 shape=1 (D8BE addendum): the target 'move t8,a1' with one burned ring temp matches as1 turning a redundant ugen mask into a copy whose fold failed (Q1797 'deletes the first mask as a copy', Q0374/Q2150 ring burn): look for a narrowing of the shared ternary temp that as1 can prove redundant (demanded bits or bounded value) instead of a no-op cast; the (u16) andi here is not proven redundant because t8 feeds ori/or/sw (all 32 bits demanded). | stage 6: full=1 text=1 reloc=0 shape=1 (D8BE, base ffea265c; was 5). LEVER applied in the copy: R5BBurstConfig.size u32 + '(s32)arg0->size > 0' (equivalently K&R 'void *func_10022EC0();' at game_17CAF0.c:360) removes ucvt(size) so the post-call size web colours a2. Remaining: target 'move t8,a1' (ours 'andi t8,a1,0xffff' from the (u16) cast). Rule: a1 is the cfe temp shared by BOTH ternaries (the loop's '?3:0' is arg 2, so uopt colours the shared temp a1); the target's move is ONE ugen ring temp holding a no-op copy of it. Toy .scratch/D8BE/toy (ugen.py prints ugen+objdump): no 32-bit cast/unary op emits it (u32/s32/void*/+/neg-neg/not-not/*1/<<0/&~0/comma/ixa fold away; u16/u8/s16 give cvtl/andi/sll-sra); (s32)(s64)/(u64) emit move+sra+move (3 ring temps) which as1 deletes; 64-bit ternary arms spill to the stack; named/reused locals (count, result, block index moved out) are copy-propagated or grow the frame 0xF0->0xF8 (every named word counts, the function has spill temps; Q2048).
 typedef struct R5BBurstConfig {
     s32 countBase, countRange;
     Vec3f position;
@@ -36,13 +13,9 @@ typedef struct R5BBurstConfig {
     f32 radius;
     u8 flags, variant;
     u8 pad5A[2];
-    s32 size;
+    u32 size;
     void *data;
 } R5BBurstConfig;
-
-void *func_10003C40(s32, s32, s32, s32);
-void *func_1513264C(void *, s32, s32, s32, s32, u8, s32);
-void *func_10022EC0(void *, const void *, u32);
 
 void func_15150400(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
     s32 count;
@@ -55,7 +28,7 @@ void func_15150400(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
     packet.scale.y = 1.0f;
     packet.scale.z = 1.0f;
     packet.field44 = 0.0f;
-    packet.field50 = ((arg0->flags & 1) ? 0x800 : 0) | 0x21E9 | 0x10000;
+    packet.field50 = (u16)((arg0->flags & 1) ? 0x800 : 0) | 0x21E9 | 0x10000;
     packet.field58 = 0;
     packet.field5C = 0;
     packet.field60 = 0xFF;
@@ -72,43 +45,43 @@ void func_15150400(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
     packet.field72 = 12;
     packet.field74 = 21;
     packet.field78 = 0;
-    count = func_150ADA20() % (u32)(arg0->countRange + 1) + arg0->countBase;
+    count = randomU32() % (u32)(arg0->countRange + 1) + arg0->countBase;
     if (count != 0) {
         do {
-            yaw = func_150ADA20() % (u32)(arg1[1] + 1) + arg1[0];
-            pitch = func_150ADA20() % (u32)(arg1[3] + 1) + arg1[2];
-            if (func_150ADA68() < arg0->variantChance) {
+            yaw = arg1[0] + randomU32() % (u32)(arg1[1] + 1);
+            pitch = arg1[2] + randomU32() % (u32)(arg1[3] + 1);
+            if (randomUnitFloat() < arg0->variantChance) {
                 packet.field61 = 0xD;
                 packet.field63 = arg0->variant;
             } else {
                 packet.field61 = 8;
                 packet.field63 = 0;
             }
-            packet.field04 = func_150ADA68() * arg0->field40 + arg0->field3C;
-            packet.angles.x = func_150ADA68() * 360.0f;
-            packet.angles.y = func_150ADA68() * 360.0f;
-            packet.angles.z = func_150ADA68() * 360.0f;
-            func_15143794(yaw, pitch, func_150ADA68() * arg0->speedRange + arg0->speedBase,
+            packet.field04 = randomUnitFloat() * arg0->field40 + arg0->field3C;
+            packet.angles.x = randomUnitFloat() * 360.0f;
+            packet.angles.y = randomUnitFloat() * 360.0f;
+            packet.angles.z = randomUnitFloat() * 360.0f;
+            yawPitchRadiusToVector(yaw, pitch, randomUnitFloat() * arg0->speedRange + arg0->speedBase,
                           &packet.velocity);
-            packet.field40 = func_150ADA68() * (2.0f * arg0->jitter) - arg0->jitter;
-            packet.field48 = func_150ADA68() * (2.0f * arg0->jitter) - arg0->jitter;
-            packet.field4C = func_150ADA68() * arg0->durationRange + arg0->durationBase;
-            packet.field54 = func_150ADA20() % (u32)(arg0->lifeRange + 1) + arg0->lifeBase;
-            func_15143794(yaw, pitch, arg0->radius, &packet.position);
+            packet.field40 = randomUnitFloat() * (2.0f * arg0->jitter) - arg0->jitter;
+            packet.field48 = randomUnitFloat() * (2.0f * arg0->jitter) - arg0->jitter;
+            packet.field4C = randomUnitFloat() * arg0->durationRange + arg0->durationBase;
+            packet.field54 = randomU32() % (u32)(arg0->lifeRange + 1) + arg0->lifeBase;
+            yawPitchRadiusToVector(yaw, pitch, arg0->radius, &packet.position);
             packet.position.x += arg0->position.x;
             packet.position.y += arg0->position.y;
             packet.position.z += arg0->position.z;
             {
                 u32 index;
 
-                index = func_150ADA20() % arg0->indexCount;
+                index = randomU32() % arg0->indexCount;
                 packet.field56 = arg0->indices[index];
-                packet.field0C = (arg0->sizeBase + func_150ADA68() * arg0->sizeRange) * arg0->scales[index];
+                packet.field0C = (arg0->sizeBase + randomUnitFloat() * arg0->sizeRange) * arg0->scales[index];
                 packet.field08 = packet.field0C;
                 packet.field00 = arg0->field44 * packet.field0C;
             }
-            result = func_1513264C(&packet, (arg0->flags & 1) ? 3 : 0, 0xFF, arg0->field34, arg0->size, arg2, arg3);
-            if (arg0->size > 0 && result != NULL) {
+            result = effectSpawnWithParams(&packet, (arg0->flags & 1) ? 3 : 0, 0xFF, arg0->field34, arg0->size, arg2, arg3);
+            if ((s32)arg0->size > 0 && result != NULL) {
                 func_10022EC0((u8 *)result + 0x170, arg0->data, arg0->size);
             }
             count--;

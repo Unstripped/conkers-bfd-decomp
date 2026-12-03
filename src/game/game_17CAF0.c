@@ -435,7 +435,6 @@ void func_15150400(R5BBurstConfig *arg0, s16 *arg1, u8 arg2, s32 arg3) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_17CAF0/func_15150400.s")
 #endif
-#ifdef NON_MATCHING
 typedef struct R5BSpawnConfig {
     s32 countBase, countRange;
     Vec3f position;
@@ -458,8 +457,6 @@ void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
     s16 yaw;
     s16 pitch;
     s32 modeA;
-    s32 modeB;
-    s32 modeC;
     s32 i;
     void *result;
 
@@ -477,22 +474,8 @@ void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
         packet.scale.z = 1.0f;
         packet.field04 = D_800A5FF8;
         packet.field44 = 0.0f;
-        if (arg11 != 0) {
-            modeA = 0x4000;
-        } else {
-            modeA = 0;
-        }
-        if (arg7 != 0) {
-            modeB = 0x80;
-        } else {
-            modeB = 0;
-        }
-        if (arg12 != 0) {
-            modeC = 0x100000;
-        } else {
-            modeC = 0;
-        }
-        packet.field50 = modeC | 0x68 | modeB | 0x3900 | 0x10000 | modeA;
+        modeA = arg11 ? 0x4000 : 0;
+        packet.field50 = (arg7 ? 0x80 : 0) | (s32)(s64)((arg12 ? 0x100000 : 0) | 0x68) | 0x3900 | 0x10000 | modeA; // FAKE: the (s32)(s64) round trip burns the three ugen ring temps after the 0x68 OR
         count = randomU32() % (u32)(arg0->countRange + 1) + arg0->countBase;
         if (arg3 < count) {
             count = arg3;
@@ -517,10 +500,7 @@ void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
               { // block scope: .bgnb/.endb as1 barrier keeps the target's jal nop slot
                 s32 slot;
                 s32 found;
-                u32 skip;
 
-                slot = 0;
-                found = 0;
                 yaw = randomU32() % (u32)(arg0->yawRange + 1) + arg0->yawBase;
                 pitch = randomU32() % (u32)(arg0->pitchRange + 1) + arg0->pitchBase;
                 yawPitchRadiusToVector(yaw, pitch, randomUnitFloat() * arg0->speedRange + arg0->speedBase,
@@ -536,22 +516,27 @@ void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
                 packet.field48 = randomUnitFloat() * (2.0f * arg0->jitter) - arg0->jitter;
                 packet.field4C = randomUnitFloat() * arg0->durationRange + arg0->durationBase;
                 packet.field54 = randomU32() % (u32)(arg0->lifeRange + 1) + arg0->lifeBase;
-                skip = randomU32() % (u32)remaining;
-                slot = 0; // FAKE: constant-propagates slot into the IV init
-                do {
-                    while (used[slot] != 0) {
-                        slot++;
-                    }
-                    if (skip != 0) {
-                        skip--;
-                        slot++;
-                        if (slot >= arg3) {
-                            slot = 0;
+                {
+                    u32 skip;
+
+                    skip = randomU32() % (u32)remaining;
+                    slot = 0;
+                    found = 0;
+                    do {
+                        while (used[slot] != 0) {
+                            slot++;
                         }
-                    } else {
-                        found = 1;
-                    }
-                } while (found == 0);
+                        if (skip != 0) {
+                            skip--;
+                            slot++;
+                            if (slot >= arg3) {
+                                slot = 0;
+                            }
+                        } else {
+                            found = 1;
+                        }
+                    } while (found == 0);
+                }
                 packet.field56 = arg1[slot];
                 packet.field0C = (arg0->sizeBase + randomUnitFloat() * arg0->sizeRange) * arg2[slot];
                 packet.field08 = packet.field0C;
@@ -577,10 +562,6 @@ void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
         }
     }
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_17CAF0/func_1515080C.s")
-#endif
 typedef struct Game150D1CConfig {
     s32 countBase, countRange;
     Vec3f origin;
