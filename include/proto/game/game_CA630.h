@@ -8,7 +8,7 @@ struct GameCA630Input;
 s32 func_1509D180(s32, struct D8APScriptCmd *);
 #endif
 #ifndef PROTO_SKIP_func_1509D780
-s32 func_1509D780(s32, u8 *);
+s32 func_1509D780(s32, struct D8APScriptCmd *);
 #endif
 #ifndef PROTO_SKIP_func_1509D8FC
 s32 func_1509D8FC(s32, s32, struct GameCA630Input *);

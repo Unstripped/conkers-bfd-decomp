@@ -2,12 +2,12 @@
 #ifndef PROTO_GAME_GAME_1045D0_H
 #define PROTO_GAME_GAME_1045D0_H
 #include "types.h"
-struct Game1045D0Position;
+#include "game_vec.h"
 struct GameD728CPayload;
 #ifndef PROTO_SKIP_func_150D7120
-void func_150D7120(struct Game1045D0Position *, u8, s32);
+void func_150D7120(Vec3f *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150D728C
-void func_150D728C(struct GameD728CPayload *, struct Game1045D0Position *, f32 *, u8, s32);
+void func_150D728C(struct GameD728CPayload *, Vec3f *, Vec3f *, u8, s32);
 #endif
 #endif

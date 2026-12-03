@@ -20,13 +20,6 @@ typedef struct Game117FC0Effect {
     Game71820Hit hit;
 } Game117FC0Effect;
 
-typedef struct Game117FC0Descriptor {
-    u8 field0;
-    s8 field1;
-    s16 field2;
-    s8 field4;
-} Game117FC0Descriptor;
-
 typedef struct Game117FC0Emitter {
     f32 values[15];
     u8 colour[4];
@@ -42,7 +35,7 @@ typedef struct Game117FC0Actor {
 } Game117FC0Actor;
 
 void *func_10022EC0(void *, const void *, u32);
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 f32 randomUnitFloat(void);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
@@ -50,10 +43,10 @@ extern f32 D_800A1460;
 extern f32 frameDelta;
 
 void func_150EAB10(Game117FC0Actor *arg0) {
-    s32 unused;
+    s32 pad;
     Game117FC0Effect effect;
-    Game117FC0Descriptor descriptor;
-    s32 unusedB0;
+    GameLightDescriptor descriptor;
+    f32 inverse;
     Game117FC0Vec2 end;
     Game117FC0Vec2 start;
     f32 speed;
@@ -73,10 +66,10 @@ void func_150EAB10(Game117FC0Actor *arg0) {
         effect.hit.height = D_800A1460;
         effect.height = emitter->values[8];
         effect.field14 = emitter->values[9];
-        descriptor.field0 = 2;
-        descriptor.field1 = 0x13;
-        descriptor.field2 = 0x12C;
-        descriptor.field4 = 0;
+        descriptor.flags = 2;
+        descriptor.updateIndex = 0x13;
+        descriptor.lifetime = 0x12C;
+        descriptor.typeIndex = 0;
         do {
             speed = emitter->values[13] + emitter->values[14] * randomUnitFloat();
             if (speed != 0.0f) {
@@ -90,9 +83,9 @@ void func_150EAB10(Game117FC0Actor *arg0) {
                 effect.velocity.y = end.y - start.y;
                 length = sqrtf(effect.velocity.x * effect.velocity.x + effect.velocity.y * effect.velocity.y);
                 if (length != 0.0f) {
-                    random = 1.0f / length;
-                    effect.velocity.x *= random;
-                    effect.velocity.y *= random;
+                    inverse = 1.0f / length;
+                    effect.velocity.x *= inverse;
+                    effect.velocity.y *= inverse;
                     if (randomU32() & 1) {
                         effect.position = start;
                     } else {
@@ -106,7 +99,7 @@ void func_150EAB10(Game117FC0Actor *arg0) {
                     position[0] = (s32)effect.position.x;
                     position[1] = (s32)emitter->values[8];
                     position[2] = (s32)effect.position.y;
-                    result = lightEffectCreate((u8 *)&descriptor, position,
+                    result = lightEffectCreate(&descriptor, position,
                         emitter->colour[3], emitter->colour[0], emitter->colour[1],
                         emitter->colour[2], 0xFF, 0, 0x40, arg0->fieldC, arg0->field1);
                     if (result != 0) {
@@ -137,17 +130,17 @@ s32 func_150EAE24(Game117FC0Motion *arg0) {
     Game117FC0Effect *effect = &arg0->effect;
     Vec3f position;
 
-    arg0->effect.position.x += arg0->effect.velocity.x * frameDelta;
-    arg0->effect.position.y += arg0->effect.velocity.y * frameDelta;
-    position.x = arg0->effect.position.x;
-    position.y = arg0->effect.height;
-    position.z = arg0->effect.position.y;
-    arg0->position->x = (s16)(s32)arg0->effect.position.x;
-    arg0->position->y = (s16)(s32)arg0->effect.position.y;
-    if (collisionFindGround(&position, 0, arg0->effect.field14, &arg0->effect.hit) != 0) {
-        arg0->position->height = (s16)(s32)effect->hit.height;
+    effect->position.x += effect->velocity.x * frameDelta;
+    effect->position.y += effect->velocity.y * frameDelta;
+    position.x = effect->position.x;
+    position.y = effect->height;
+    position.z = effect->position.y;
+    arg0->position->x = effect->position.x;
+    arg0->position->y = effect->position.y;
+    if (collisionFindGround(&position, 0, effect->field14, &effect->hit) != 0) {
+        arg0->position->height = effect->hit.height;
     } else {
-        arg0->position->height = (s16)(s32)effect->height;
+        arg0->position->height = effect->height;
     }
     effect->lifetime -= frameDelta;
     if (effect->lifetime <= 0.0f) {

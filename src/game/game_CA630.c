@@ -20,7 +20,7 @@ typedef struct GameCA630Node {
 } GameCA630Node;
 
 extern s32 D_800A6060[];
-extern u8 effectListHeads[];
+extern GameCA630Node *effectListHeads[][104];
 void func_150E36BC(s32, s32 *, s32 *, s32 *);
 
 typedef struct D8APScriptCmd {
@@ -158,13 +158,13 @@ s32 func_1509D180(s32 arg0, D8APScriptCmd *cmd) {
         break;
     }
     case 33: {
-        void *obj = findActorBySpawnIndex(cmd->args[0].w & 0xFFF);
+        struct127 *obj = findActorBySpawnIndex(cmd->args[0].w & 0xFFF);
         Vec3f top;
 
         if (obj != NULL) {
-            top.x = ((Vec3f *)((u8 *)obj + 0x14))->x;
-            top.y = ((Vec3f *)((u8 *)obj + 0x14))->y + 50.0f;
-            top.z = ((Vec3f *)((u8 *)obj + 0x14))->z;
+            top.x = obj->x_position;
+            top.y = obj->y_position + 50.0f;
+            top.z = obj->z_position;
             func_151C0098(&top, obj, 1, 0xFF, 1);
         }
         break;
@@ -279,30 +279,30 @@ void func_150E35DC(s32);
 void func_150EB8C4(void);
 void func_150F9720(u8);
 
-s32 func_1509D780(s32 arg0, u8 *arg1) {
-    void *temp_v0;
+s32 func_1509D780(s32 arg0, D8APScriptCmd *cmd) {
+    void *obj;
 
     switch (arg0) {
     case 41:
         func_150EB8C4();
         return;
     case 39:
-        func_150F9720(arg1[7]);
+        func_150F9720(cmd->args[0].b[3]);
         return;
     case 38:
         lightBroadcastMessage(0x29, 0x18, 0);
         return;
     case 36:
-        temp_v0 = findActorBySpawnIndex(*(s32 *)(arg1 + 4) & 0xFFF);
-        if (temp_v0 != 0) {
-            func_150F6DB0(temp_v0);
+        obj = findActorBySpawnIndex(cmd->args[0].w & 0xFFF);
+        if (obj != NULL) {
+            func_150F6DB0(obj);
         }
         return;
     case 26:
         lightBroadcastMessage(0x26, 0x18, 0);
         return;
     case 18:
-        func_151CD394(*(s32 *)(arg1 + 4));
+        func_151CD394(cmd->args[0].w);
         return;
     case 2:
         D_800D9920 = 0;
@@ -316,17 +316,17 @@ s32 func_1509D780(s32 arg0, u8 *arg1) {
         func_150B3DD0();
         return;
     case 9:
-        temp_v0 = findActorBySpawnIndex(*(s32 *)(arg1 + 4) & 0xFFF);
-        if (temp_v0 == 0) {
+        obj = findActorBySpawnIndex(cmd->args[0].w & 0xFFF);
+        if (obj == NULL) {
             return 0;
         }
-        func_150C5C9C(temp_v0);
+        func_150C5C9C(obj);
         return;
     case 10:
         func_150C522C();
         return;
     case 19:
-        func_151D2718(*(s16 *)(arg1 + 6));
+        func_151D2718(cmd->args[0].h[1]);
         return;
     case 21:
         lightBroadcastMessage(0x20, 0x18, 0);
@@ -348,9 +348,9 @@ typedef struct GameCA630ColorRequest {
 struct CharacterFlamethrowerActor;
 void func_15197A7C(struct CharacterFlamethrowerActor *);
 void func_151403A8(void *, u8);
-void func_151645C4(s32);
-void effectBroadcastColumn(s32, s8 *, u8);
-void func_150DEC28(u8, s32);
+void func_151645C4(u8);
+void effectBroadcastColumn(s32, void *, u8);
+void func_150DEC28(u8, u8); // ORIG: caller-side andi a1,t0,0xff at 0x1509DBA8 narrows the second argument (definition in game_10C090.c says s32, unused there)
 extern u8 D_800A0960[][16];
 
 s32 func_1509D8FC(s32 arg0, s32 arg1, GameCA630Input *arg2) {
@@ -381,7 +381,7 @@ s32 func_1509D8FC(s32 arg0, s32 arg1, GameCA630Input *arg2) {
         }
         return;
     case 0x2D:
-        func_151645C4((arg1 == 6) & 0xFF);
+        func_151645C4(arg1 == 6);
         return;
     case 0x28:
         if (arg1 == 2) {
@@ -415,7 +415,7 @@ s32 func_1509D8FC(s32 arg0, s32 arg1, GameCA630Input *arg2) {
             request.red = arg2->red;
             request.green = arg2->green;
             request.blue = arg2->blue;
-            effectBroadcastColumn(0x35, (s8 *)&request, 0x33);
+            effectBroadcastColumn(0x35, &request, 0x33);
             return;
         }
         return;
@@ -453,16 +453,16 @@ s32 func_1509D8FC(s32 arg0, s32 arg1, GameCA630Input *arg2) {
         lightBroadcastMessage(selected, action, 0);
         return;
     case 0x11:
-        func_150DEC28(*((u8 *)&arg2->value + 3), (arg1 == 3) & 0xFF);
+        func_150DEC28(arg2->value, arg1 == 3);
         return;
     }
 }
 
 /* No return statement on the fall-through paths: the caller gets the 4 the case compares left in v0. */
 s32 func_1509DBBC(s32 arg0, s32 arg1, s32 arg2) {
-    s32 sp3C = 0;
-    s32 sp38 = 0;
-    s32 sp34 = 0;
+    s32 x = 0;
+    s32 y = 0;
+    s32 z = 0;
     s32 index;
 
     switch (arg0) {
@@ -474,7 +474,7 @@ s32 func_1509DBBC(s32 arg0, s32 arg1, s32 arg2) {
 
             for (outer = 0; outer < 2; outer++) {
                 for (inner = 0; inner < 3; inner++) {
-                    node = ((GameCA630Node *(*)[104])effectListHeads)[outer][D_800A6060[inner]];
+                    node = effectListHeads[outer][D_800A6060[inner]];
                     while (node != 0) {
                         GameCA630Node *next;
 
@@ -495,11 +495,11 @@ s32 func_1509DBBC(s32 arg0, s32 arg1, s32 arg2) {
         if (arg1 == 0 || arg1 == 1) {
             index = arg0 >> 6;
             if (index != 0) {
-                func_150E36BC(index, &sp3C, &sp38, &sp34);
+                func_150E36BC(index, &x, &y, &z);
                 if (arg1 == 0) {
-                    sp38 = (sp3C << 16) | (sp34 & 0xFFFF);
+                    y = (x << 16) | (z & 0xFFFF);
                 }
-                return sp38;
+                return y;
             }
         }
         break;
