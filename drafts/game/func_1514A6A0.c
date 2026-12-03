@@ -1,4 +1,10 @@
-// func_1514A6A0 (src/game/game_177B50.c): stage 1: score=none; not attempted this pass (D8V budget ran out), retired-tool candidate (CURRENT 5884) stored as-is, not compiled standalone
+// func_1514A6A0 (src/game/game_177B50.c): stage 3: full=179 text=177 reloc=0 shape=63; first compile (D8AE) of the retired-tool candidate (186) with tip.x/y/z written in x,y,z order (179). Frame 0xC8 and fs0-fs5 match; .text 16 bytes short. Diffs: fresh-block a1/v0 saves 0x68/0x6C vs ours 0x6C/0x70, start.x/y/z register assignment (target start.x fs5, start.y fs0, start.z fs1; ours f16/f28/f20) and the range-clamp block shape. Sibling func_1518EB10 (game_1BBFC0.c, 0.82 similar) is matched without the clamp.
+void *func_10022EC0(void *, const void *, u32);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
+f32 sqrtf(f32);
+#pragma intrinsic(sqrtf)
+extern Game177B50Camera *cameras;
+
 void *func_1514A6A0(Game177B50Beam *arg0, s16 arg1) {
     Game177B50Vertex *vertices;
     void *result;
@@ -28,9 +34,9 @@ void *func_1514A6A0(Game177B50Beam *arg0, s16 arg1) {
     dx = arg0->end.x - arg0->start.x;
     dy = arg0->end.y - arg0->start.y;
     dz = arg0->end.z - arg0->start.z;
-    tip.z = arg0->start.z + dz * progress;
-    tip.y = arg0->start.y + dy * progress;
     tip.x = arg0->start.x + dx * progress;
+    tip.y = arg0->start.y + dy * progress;
+    tip.z = arg0->start.z + dz * progress;
     eye = &cameras[arg1].position;
     dx = tip.x - arg0->start.x;
     dy = tip.y - arg0->start.y;
