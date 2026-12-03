@@ -73,26 +73,26 @@ extern u8 previousMenuState;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_48FD0/func_1501BBB8.s")
 
-void rumbleRequestLevel(u8 arg0, u8 arg1) {
+void rumbleRequestLevel(u8 playerIndex, u8 level) {
     f32 offset;
     f32 first;
     f32 second;
 
-    if (arg1 > 8) {
-        arg1 = 8;
+    if (level > 8) {
+        level = 8;
     }
-    if (arg1 == 8) {
+    if (level == 8) {
         first = 20.0f;
         second = 0.0f;
-    } else if (arg1 == 0) {
+    } else if (level == 0) {
         first = 0.0f;
         second = 99.0f;
     } else {
-        offset = ((f32)arg1 - 1.0f) * D_80096960 * 5.0f;
+        offset = ((f32)level - 1.0f) * D_80096960 * 5.0f;
         first = offset + 2.0f;
         second = 7.0f - offset;
     }
-    rumbleRequest(arg0, first, second);
+    rumbleRequest(playerIndex, first, second);
 }
 extern u8 rumbleRequested[4];
 extern u8 rumblePakReady[4];
@@ -101,24 +101,24 @@ extern f32 rumbleOnTime[4];
 extern f32 rumbleOffTime[4];
 extern f32 rumblePeriod[4];
 
-void rumbleRequest(u8 arg0, f32 arg1, f32 arg2) {
-    u8 temp_v0;
+void rumbleRequest(u8 playerIndex, f32 onTime, f32 offTime) {
+    u8 channel;
 
-    temp_v0 = playerControllerChannel[arg0];
-    if ((temp_v0 < 4) && (rumblePakReady[temp_v0] != 0)) {
-        rumbleRequested[temp_v0] = 1;
-        rumbleClock[temp_v0] = 0.0f;
-        rumbleOnTime[temp_v0] = arg1;
-        rumbleOffTime[temp_v0] = arg2;
-        rumblePeriod[temp_v0] = arg1 + arg2;
+    channel = playerControllerChannel[playerIndex];
+    if ((channel < 4) && (rumblePakReady[channel] != 0)) {
+        rumbleRequested[channel] = 1;
+        rumbleClock[channel] = 0.0f;
+        rumbleOnTime[channel] = onTime;
+        rumbleOffTime[channel] = offTime;
+        rumblePeriod[channel] = onTime + offTime;
     }
 }
 
-void rumbleStop(u8 arg0) {
-    u8 temp_v0 = playerControllerChannel[arg0];
+void rumbleStop(u8 playerIndex) {
+    u8 channel = playerControllerChannel[playerIndex];
 
-    if ((s32)temp_v0 < 4) {
-        rumbleRequested[temp_v0] = 0;
+    if ((s32)channel < 4) {
+        rumbleRequested[channel] = 0;
     }
 }
 typedef struct Game48FD0Pak {
