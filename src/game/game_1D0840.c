@@ -361,7 +361,7 @@ Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
 extern u8 D_80090CD4[];
 extern s32 textureLutMode;
 
-Gfx *func_151A3BE4(Game1D0840TimedObject *object, Gfx *arg1, s16 viewIndex) {
+Gfx *func_151A3BE4(Game1D0840TimedObject *object, Gfx *commands, s16 viewIndex) {
     Vtx_t *vtx;
     Game1D0840TimedEntry *entries;
     Game1D0840TimedState *state;
@@ -428,12 +428,12 @@ Gfx *func_151A3BE4(Game1D0840TimedObject *object, Gfx *arg1, s16 viewIndex) {
                     } while (remaining != 0 && cursor != object->head);
                 }
             }
-            arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 3);
-            arg1 = effectGfxSetGeometryMode(arg1, 1, 0x160600);
-            arg1 = effectGfxSetEnvColor(arg1, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
-            arg1 = effectGfxSetPrimColor(arg1, 0, 0, 0, 0, 0, 0, &flag);
-            arg1 = effectGfxSetCombine(arg1, 6, &flag);
-            arg1 = effectGfxSetOtherMode(arg1, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
+            commands = (Gfx *)effectGfxSetTexture((s32)commands, (s32)D_80090CD4, 0, 0, 0, 0, 0x1F, 0, 0, &flag, 3);
+            commands = effectGfxSetGeometryMode(commands, 1, 0x160600);
+            commands = effectGfxSetEnvColor(commands, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
+            commands = effectGfxSetPrimColor(commands, 0, 0, 0, 0, 0, 0, &flag);
+            commands = effectGfxSetCombine(commands, 6, &flag);
+            commands = effectGfxSetOtherMode(commands, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, 0x5049D8, &flag);
             if (object->flags & 2) {
                 index = object->head - 1;
                 if (index < 0) {
@@ -543,9 +543,9 @@ Gfx *func_151A3BE4(Game1D0840TimedObject *object, Gfx *arg1, s16 viewIndex) {
                 vtx->cn[3] = nextAlpha;
                 vtx->flag = 0;
                 vtx++;
-                gSPVertex(arg1++, vtx - 4, 4, 0);
-                gSP1Triangle(arg1++, 0, 1, 2, 0);
-                gSP1Triangle(arg1++, 1, 3, 2, 0);
+                gSPVertex(commands++, vtx - 4, 4, 0);
+                gSP1Triangle(commands++, 0, 1, 2, 0);
+                gSP1Triangle(commands++, 1, 3, 2, 0);
                 if (curTexture < nextTexture) {
                     func_10022EC0(vtx, vtx - 2, 0x20);
                     vtx[-2].tc[0] -= 0x4000;
@@ -568,7 +568,7 @@ Gfx *func_151A3BE4(Game1D0840TimedObject *object, Gfx *arg1, s16 viewIndex) {
             } while (previous != object->tail);
         }
     }
-    return arg1;
+    return commands;
 }
 extern f32 D_800A8D5C;
 
