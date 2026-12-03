@@ -31,8 +31,7 @@ void func_1502AB04(s32 arg0, s32 *pairs, s32 kind, s32 address) {
     s32 index;
 
     if (saved_arg0 != 0) {
-        func_10023A10(&romPairCache[saved_arg0], romPairCache,
-                       ((-saved_arg0) << 4) + 0x100);
+        func_10023A10(&romPairCache[saved_arg0], romPairCache, (0x10 - saved_arg0) * sizeof(Game2AB04Entry));
     }
     index = 0x10 - saved_arg0;
     if ((u32)index < 0x10U) {
@@ -390,7 +389,7 @@ s32 func_1502B9B4(s32 arg0, ...) {
     s32 result;
     s32 argument;
     s32 state;
-    u64 buffer[3];
+    union { u64 alignment; s32 words[6]; } buffer;
     s32 *data;
 
     result = 1;
@@ -407,9 +406,9 @@ s32 func_1502B9B4(s32 arg0, ...) {
     if (result != 0) {
         result = ((state & 0x0FFFFFFF) + 1) & ~1;
         if ((state & 0x70000000) == 0x10000000) {
-            data = (s32 *)&buffer[0];
+            data = &buffer.words[0];
             if ((s32)data & 8) {
-                data = (s32 *)&buffer[1];
+                data = &buffer.words[2];
             }
             func_10004514((s32)output, (s32)data, 0x10, 1);
             result = *data;

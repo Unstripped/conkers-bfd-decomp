@@ -59,32 +59,33 @@ s32 func_15159230(void *arg0, void *position, u8 arg2) {
 extern u16 D_8008B040;
 
 s32 func_151592B8(void *arg0, u8 arg1) {
-    s32 var_v1;
+    s32 i;
     s32 matched;
+    u8 result;
     union { u16 value; u8 bytes[2]; } data;
 
     if (arg1 == 0) {
         matched = 0;
         data.value = D_8008B040;
-        var_v1 = 1; // FAKE: the loop index var_v1 is reused for the returned result; a separate result local grows the frame by 8 bytes
+        i = 1;
         do {
-            if (*(u16 *)((u8 *)arg0 + 0x84) == data.bytes[var_v1--]) {
+            if (*(u16 *)((u8 *)arg0 + 0x84) == data.bytes[i--]) {
                 matched = 1;
             }
-        } while ((matched == 0) && (var_v1 >= 0));
+        } while ((matched == 0) && (i >= 0));
     } else {
         matched = 0;
     }
     if (matched != 0) {
-        var_v1 = 3;
+        result = 3;
     } else if (*(u8 *)((u8 *)arg0 + 0xAD) != 0) {
-        var_v1 = 2;
+        result = 2;
     } else if (*(f32 *)((u8 *)arg0 + 0x28) != 0.0f) {
-        var_v1 = 1;
+        result = 1;
     } else {
-        var_v1 = 4;
+        result = 4;
     }
-    return var_v1;
+    return result;
 }
 extern u8 multiplayerActive;
 
@@ -179,7 +180,7 @@ u8 func_1515942C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
 }
 u8 func_151596BC(u8 *, s32);
 u8 func_151D8E20(void);
-void func_151DBCBC(s32, f32, u8, s32, f32 *, s32, s32);
+void func_151DBCBC(u8, f32, s16, s32, f32 *, u8, s32);
 s32 func_15046C00(f32 *, u16, f32, void *);
 s32 func_1514672C(f32 *);
 extern f32 D_800A63A4;
@@ -202,10 +203,10 @@ u8 func_15159594(u8 *particle, s32 arg1) {
             found = func_15046C00(position, 0, *(f32 *)(particle + 0x44), particle + 0x80);
             if (found != 0) {
                 position[1] = *(f32 *)(particle + 0x80);
-                if (*(u8 *)(particle + 0x9D) == 3) {
-                    func_151DBCBC(func_151D8E20() & 0xFF, *(f32 *)(particle + 0xA8) * D_800A63A4,
+                if (particle[0x9D] == 3) {
+                    func_151DBCBC(func_151D8E20(), *(f32 *)(particle + 0xA8) * D_800A63A4,
                                   0xFF, (s32)(particle + 0x84), position,
-                                  *(u8 *)(particle + 0xC), *(u8 *)(particle + 1));
+                                  particle[0xC], particle[1]);
                 }
                 result = 0;
             }
@@ -651,7 +652,7 @@ u8 func_1515A78C(u8 *particle, s32 arg1) {
         result = 0;
     }
     if (result == 0 && randomUnitFloat() < D_800A640C && particle[0x9D] == 3) {
-        func_151DBCBC(func_151D8E20() & 0xFF, motion->size * D_800A6410,
+        func_151DBCBC(func_151D8E20(), motion->size * D_800A6410,
                       particle[0x2B], (s32)(particle + 0x84), position,
                       particle[0xC], particle[1]);
     }
@@ -674,12 +675,24 @@ s32 func_1515A920(Game1865D0State *arg0, s32 *out) {
     *out = effectData + 0x34;
     return 1;
 }
+typedef struct Game1865D0A974Bytes {
+    u8 bytes[4];
+} Game1865D0A974Bytes;
+
+typedef struct Game1865D0A974Words {
+    s32 words[10];
+} Game1865D0A974Words;
+
 typedef struct Game1865D0A974Payload {
-    u8 bytes[0x2C];
+    Game1865D0A974Bytes bytes;
+    Game1865D0A974Words words;
 } Game1865D0A974Payload;
 
 typedef struct Game1865D0A974Entry {
-    u8 bytes[0x34];
+    f32 field00;
+    f32 field04;
+    Game1865D0A974Bytes bytes;
+    Game1865D0A974Words words;
 } Game1865D0A974Entry;
 
 typedef struct Game1865D0A974Descriptor {
@@ -704,8 +717,6 @@ void *func_151A8B20(void *, s16, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 
 void func_1515A974(void *owner, s32 arg1) {
-    typedef struct { u8 bytes[4]; } Byte4;
-    typedef struct { s32 words[10]; } Copy40;
     Game1865D0A974Descriptor descriptor;
     Game1865D0A974Entry *entry;
     void *result;
@@ -719,8 +730,8 @@ void func_1515A974(void *owner, s32 arg1) {
     entry = &D_800A636C[index];
     descriptor.field00 = 0xF;
     descriptor.owner = owner;
-    descriptor.field08 = *(f32 *)&entry->bytes[0];
-    descriptor.field0C = *(f32 *)&entry->bytes[4];
+    descriptor.field08 = entry->field00;
+    descriptor.field0C = entry->field04;
     descriptor.field24 = 0;
     descriptor.field25 = -1;
     descriptor.field26 = 2;
@@ -729,8 +740,8 @@ void func_1515A974(void *owner, s32 arg1) {
     descriptor.zero18 = 0.0f;
     descriptor.zero1C = 0.0f;
     descriptor.zero20 = 0.0f;
-    *(Byte4 *)&payload.bytes[0] = *(Byte4 *)&entry->bytes[8];
-    *(Copy40 *)&payload.bytes[4] = *(Copy40 *)&entry->bytes[0xC];
+    payload.bytes = entry->bytes;
+    payload.words = entry->words;
     result = func_151A8B20(&descriptor, -1, 0x2C, 0xFF, 0);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x80, &payload, 0x2C);
@@ -745,13 +756,17 @@ typedef struct {
 } Game1865D0Copy12;
 
 typedef struct {
+    s16 base;
+    s16 range;
+} Game1865D0Range;
+
+typedef struct {
     u8 pad0;
     u8 value1;
     u8 pad2[0xA];
     u8 valueC;
     u8 padD[0x73];
-    s16 base;
-    s16 range;
+    Game1865D0Range spawnRange;
     Game1865D0Copy40 copied;
 } Game1865D0Arg;
 
@@ -765,16 +780,15 @@ typedef struct {
 void *func_10022EC0(void *, const void *, u32);
 
 void func_1515AA84(Game1865D0Arg *arg0, Game1865D0Copy12 *arg1, f32 scale, s32 arg3) {
-    typedef struct { s16 base; s16 range; } Range;
     Game1865D0Spawn spawn;
-    Range *range = (Range *)((u8 *)arg0 + 0x80); // FAKE: local Range view of the base/range halfwords already named in Game1865D0Arg; arg0-> access keeps arg0 in s0 across the call
+    Game1865D0Range *range = &arg0->spawnRange;
     void *result;
 
     spawn.zero = 0.0f;
     spawn.input = *arg1;
     spawn.scale = scale;
     spawn.copied = arg0->copied;
-    result = effectTimedCreate((s16)((randomU32() % (u32)(range->range + 1)) + range->base), -1, 0x3F, -1, 1, 0, 0x3C,
+    result = effectTimedCreate(randomU32() % (range->range + 1) + range->base, -1, 0x3F, -1, 1, 0, 0x3C,
                           arg0->valueC, arg0->value1);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &spawn, 0x3C);
