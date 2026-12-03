@@ -185,6 +185,7 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_1AC2F0 | 0x0 | 0xC | 0x800A7280 | pool (func_1517F814) | `461C4000 C61C4000 C61C4000` (10000.0, -10000.0, -10000.0; [record](game_1ac2f0_float_constants.md)) |
 | game_1AC2F0 | 0xC | 0x18 | 0x800A7294 | pool (func_151814FC) | `3F666666 3C23D70A 3C1374BC 3B83126F 3D4CCCCD BC1374BC` (0.9, 0.01, 0.009, 0.004, 0.05, -0.009) |
 | game_1BB950 | 0x0 | 0x8 | 0x800A7B60 | pool (func_1518E73C) | `3FC90FDB 4222F983` (1.5707964, 40.743664; [record](game_1bb950_float_constants.md); continue unit 2026-12-02) |
+| game_19F150 | 0x0 | 0x144 | 0x800A7000 | table, sites 0x6F8 / 0x700 | 81 words `jtbl_800A7000_game` (func_151720C4; [record](game_19f150_jump_table.md); continue unit 2026-12-02) |
 | game_1A5C00 | 0x0 | 0x4 | 0x800A71E4 | pool (func_151787AC) | `451C4000` (2500.0; [record](game_1a5c00_float_constant.md); continue unit 2026-12-02) |
 | game_CCD00 | 0x0 | 0x5C | 0x8009F4A4 | table, sites 0x24 / 0x2C | 23 words `1509F908` ... `1509FDD0` (func_1509F850; [record](game_ccd00_jump_table.md); continue unit 2026-12-02) |
 | game_CCD00 | 0x5C | 0x50 | 0x8009F500 | table, sites 0x5DC / 0x5E4 | unchanged (func_1509FE0C) |

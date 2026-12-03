@@ -464,6 +464,8 @@ SECTIONS
     {
         *game_19E040.o(.rodata)
     }
+    /* func_151720C4 switch table: docs/evidence/data-layout/game_19f150_jump_table.md. */
+    .game_rodata_19f150_0 0x800A7000 (INFO) : SUBALIGN(4) { *game_19F150.o(.rodata.19f150_0) }
     /* Camera clamp and fade literals: docs/evidence/data-layout/game_1ac2f0_float_constants.md. */
     .game_rodata_1ac2f0_0 0x800A7280 (INFO) : SUBALIGN(4) { *game_1AC2F0.o(.rodata.1ac2f0_0) }
     .game_rodata_1ac2f0_c 0x800A7294 (INFO) : SUBALIGN(4) { *game_1AC2F0.o(.rodata.1ac2f0_c) }
@@ -955,6 +957,7 @@ __game_rodata_1ac2f0_c_base = ADDR(.game_rodata_1ac2f0_c) - 0xC;
 __game_rodata_48fd0_0_base = ADDR(.game_rodata_48fd0_0);
 __game_rodata_48fd0_1c_base = ADDR(.game_rodata_48fd0_1c) - 0x1C;
 __game_rodata_1bb950_0_base = ADDR(.game_rodata_1bb950_0);
+__game_rodata_19f150_0_base = ADDR(.game_rodata_19f150_0);
 __game_rodata_1a5c00_0_base = ADDR(.game_rodata_1a5c00_0);
 __game_rodata_ccd00_0_base = ADDR(.game_rodata_ccd00_0);
 __game_rodata_ccd00_5c_base = ADDR(.game_rodata_ccd00_5c) - 0x5C;
@@ -1351,6 +1354,7 @@ ASSERT(SIZEOF(.game_rodata_1ac2f0_c) == 0x18, "game_1AC2F0 func_151814FC literal
 ASSERT(SIZEOF(.game_rodata_48fd0_0) == 0x1C, "game_48FD0 saveRequestUpdate debug jump table extent changed")
 ASSERT(SIZEOF(.game_rodata_48fd0_1c) == 0x1C, "game_48FD0 saveRequestUpdate request jump table extent changed")
 ASSERT(SIZEOF(.game_rodata_1bb950_0) == 0x8, "game_1BB950 func_1518E73C literal extent changed")
+ASSERT(SIZEOF(.game_rodata_19f150_0) == 0x144, "game_19F150 func_151720C4 switch table extent changed")
 ASSERT(SIZEOF(.game_rodata_1a5c00_0) == 0x4, "game_1A5C00 func_151787AC literal extent changed")
 ASSERT(SIZEOF(.game_rodata_ac030) == 0x110, "game_AC030 constant pool extent changed")
 __game_rodata_ac030_payload_size = 0x10C;
