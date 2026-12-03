@@ -46,7 +46,6 @@ void *func_10022EC0(void *, const void *, u32);
 extern Vec3f D_800A5480;
 extern f32 D_800A0ACC;
 extern f32 D_800A0AD0;
-extern f32 D_800A0AD4;
 
 void func_150D6730(void *arg0, u8 arg1, s32 arg2) {
     Game103BE0Descriptor packet;
@@ -101,71 +100,74 @@ void func_150D6730(void *arg0, u8 arg1, s32 arg2) {
         random0 = randomU32();
         yawPitchRadiusToVector((s16)(random1 & 0xFF), (s16)(random0 % 36U - 0x19),
                       randomUnitFloat() * 30.0f + 25.0f, &packet.velocity);
-        packet.field54 = randomUnitFloat() * 0;
+        packet.field54 = randomUnitFloat() * 0; // ORIG: the target multiplies the random value by 0.0 (mtc1 zero at 0x150D6938, mul.s at 0x150D6944, swc1 at 0x150D6954); x * 0.0f hoists the zero (Q1786)
         packet.flags &= ~0xC0;
         random1 = (randomU32() & 1) ? 0x80 : 0;
         random0 = (randomU32() & 1) ? 0x40 : 0;
         packet.flags |= (s32)(random0 | random1);
-        random1 = (s32)func_15130280(&packet, 1, NULL, 0xC, arg1, arg2);
+        random1 = (s32)func_15130280(&packet, 1, NULL, 0xC, arg1, arg2); // FAKE: random1 reused as the spawned effect pointer (it never leaves v0): a dedicated local adds a frame word (0x158 -> 0x160)
         if (random1 != 0) {
             func_10022EC0((u8 *)random1 + 0xA8, &small, 0xC);
         }
         count--;
     } while (count > 0);
-    { typedef int D8ANT; } // FAKE: as1 block boundary right after the post-loop arg0 reload (keeps sw v0 next to lw v0)
-    large.object = arg0;
-    large.slot = *(u8 *)((u8 *)arg0 + 0x3B);
-    large.field08 = 0.0f;
-    large.field10 = D_800A0AD4;
-    large.field0C = randomUnitFloat() * 3.0f + 9.0f;
-    large.field14 = randomUnitFloat() * 80.0f + 100.0f;
-    large.field18 = large.field14 / (large.field0C * large.field0C);
-    burst.colors[7] = (u32)large.field14;
-    burst.field1D = 0x79;
-    burst.field08 = 0x4403;
-    burst.field00 = 0x200005;
-    burst.field04 = 0;
-    burst.field0C = 0;
-    burst.field10 = 0;
-    burst.colors[4] = 0xFF;
-    burst.colors[5] = 0xFF;
-    burst.colors[6] = 0xDF;
-    burst.colors[3] = 0xFF;
-    burst.colors[0] = 0xFF;
-    burst.colors[1] = 0xFF;
-    burst.colors[2] = 0xFF;
-    burst.field1C = 0xFF;
-    func_150D6C98(arg0, &burst.position);
-    burst.base = D_800A5480;
-    burst.field1E = 1;
-    burst.field20 = 0xFF;
-    burst.field22 = 1;
-    burst.scale = 1.0f;
-    random1 = (randomU32() & 1) ? 0x40 : 0;
-    random0 = (randomU32() & 1) ? 0x80 : 0;
-    burst.flags = random0 | 0x4C000 | random1;
-    burst.field60 = 6;
-    burst.field61 = 6;
-    burst.field62 = 0x1F;
-    burst.field63 = -1;
-    burst.field64 = -1;
-    burst.field65 = 9;
-    burst.field5C = 0;
-    burst.field66 = 0xFF;
-    burst.velocity = D_800A5480;
-    burst.field0A = 0x12C;
-    burst.size2 = 0.0f;
-    burst.size1 = 0.0f;
-    burst.field54 = 0.0f;
-    random1 = (s32)func_15130280(&burst, 1, NULL, 0x1C, arg1, arg2);
-    if (random1 != 0) {
-        func_10022EC0((u8 *)random1 + 0xA8, &large, 0x1C);
+    {
+        extern f32 D_800A0AD4;
+
+        large.object = arg0;
+        large.slot = *(u8 *)((u8 *)arg0 + 0x3B);
+        large.field08 = 0.0f;
+        large.field10 = D_800A0AD4;
+        large.field0C = randomUnitFloat() * 3.0f + 9.0f;
+        large.field14 = randomUnitFloat() * 80.0f + 100.0f;
+        large.field18 = large.field14 / (large.field0C * large.field0C);
+        burst.colors[7] = (u32)large.field14;
+        burst.field1D = 0x79;
+        burst.field08 = 0x4403;
+        burst.field00 = 0x200005;
+        burst.field04 = 0;
+        burst.field0C = 0;
+        burst.field10 = 0;
+        burst.colors[4] = 0xFF;
+        burst.colors[5] = 0xFF;
+        burst.colors[6] = 0xDF;
+        burst.colors[3] = 0xFF;
+        burst.colors[0] = 0xFF;
+        burst.colors[1] = 0xFF;
+        burst.colors[2] = 0xFF;
+        burst.field1C = 0xFF;
+        func_150D6C98(arg0, &burst.position);
+        burst.base = D_800A5480;
+        burst.field1E = 1;
+        burst.field20 = 0xFF;
+        burst.field22 = 1;
+        burst.scale = 1.0f;
+        random1 = (randomU32() & 1) ? 0x40 : 0;
+        random0 = (randomU32() & 1) ? 0x80 : 0;
+        burst.flags = random0 | 0x4C000 | random1;
+        burst.field60 = 6;
+        burst.field61 = 6;
+        burst.field62 = 0x1F;
+        burst.field63 = -1;
+        burst.field64 = -1;
+        burst.field65 = 9;
+        burst.field5C = 0;
+        burst.field66 = 0xFF;
+        burst.velocity = D_800A5480;
+        burst.field0A = 0x12C;
+        burst.size2 = 0.0f;
+        burst.size1 = 0.0f;
+        burst.field54 = 0.0f;
+        random1 = (s32)func_15130280(&burst, 1, NULL, 0x1C, arg1, arg2); // FAKE: random1 reused as the spawned effect pointer (it never leaves v0): a dedicated local adds a frame word (0x158 -> 0x160)
+        if (random1 != 0) {
+            func_10022EC0((u8 *)random1 + 0xA8, &large, 0x1C);
+        }
     }
 }
 void func_150D6C98(void *arg0, void *arg1) {
-    *(f32 *)((u8 *)arg1 + 0) = (f32) *(f32 *)((u8 *)arg0 + 0x14);
-    *(f32 *)((u8 *)arg1 + 4) = (f32) (*(f32 *)((u8 *)arg0 + 0x18) + 60.0f);
-    *(f32 *)((u8 *)arg1 + 8) = (f32) *(f32 *)((u8 *)arg0 + 0x1C);
+    ((Vec3f *)arg1)->x = *(f32 *)((u8 *)arg0 + 0x14);
+    ((Vec3f *)arg1)->y = *(f32 *)((u8 *)arg0 + 0x18) + 60.0f;
+    ((Vec3f *)arg1)->z = *(f32 *)((u8 *)arg0 + 0x1C);
 }
 
 void func_15131958(void *, f32);
@@ -204,26 +206,26 @@ s32 func_150D6CC4(u8 *arg0, s32 arg1) {
 }
 
 void func_150D6E60(void *arg0, void *arg1, u8 arg2) {
-    s32 temp_t6;
-    u8 *temp_v0;
+    s32 message;
+    u8 *link;
 
-    temp_t6 = arg2;
-    temp_v0 = (u8 *)arg0 + 0xA8;
-    if (temp_t6 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)temp_v0) {
-            *(s32 *)temp_v0 = *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)(temp_v0 + 4) = *(u8 *)((u8 *)arg1 + 9);
-        } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)temp_v0) {
-            u8 *dst = temp_v0;
+    message = arg2;
+    link = (u8 *)arg0 + 0xA8;
+    if (message == 0x2D) {
+        if (*(s32 *)arg1 == *(s32 *)link) {
+            *(s32 *)link = *(s32 *)((u8 *)arg1 + 4);
+            *(u8 *)(link + 4) = *(u8 *)((u8 *)arg1 + 9);
+        } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)link) {
+            u8 *dst = link; // FAKE: block-local alias of link; its .endb keeps sb t0,4(v0) ahead of the b (lw ra in the delay slot, fdiff 3 without it)
 
             *(s32 *)dst = *(s32 *)arg1;
             *(u8 *)(dst + 4) = *(u8 *)((u8 *)arg1 + 8);
         }
-    } else if (temp_t6 == 0) {
-        s32 temp_v1 = *(s32 *)arg1;
+    } else if (message == 0) {
+        s32 id = *(s32 *)arg1;
 
-        if ((temp_v1 == *(s32 *)temp_v0) ||
-            (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
+        if ((id == *(s32 *)link) ||
+            (link[4] == *(u8 *)((u8 *)arg1 + 4))) {
             effectNodeDestroy(arg0);
         }
     }
@@ -233,46 +235,44 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
 s32 func_150D6F0C(u8 *arg0, s32 arg1) {
-    u8 *temp_a3;
-    u8 *temp_v0;
+    u8 *object;
+    Game103BE0Large *burst;
 
-    temp_a3 = (void *)(*(void **)((u8 *)arg0 + 0xA8));
-    temp_v0 = (void *)(arg0 + 0xA8);
-    if ((*(s32 *)((u8 *)temp_a3 + 0) == 0) || (*(u8 *)((u8 *)temp_v0 + 4) != *(u8 *)((u8 *)temp_a3 + 0x3B))) {
+    object = *(u8 **)(arg0 + 0xA8);
+    burst = (Game103BE0Large *)(arg0 + 0xA8);
+    if (*(s32 *)object == 0 || burst->slot != object[0x3B]) {
         return 0;
     }
-    func_150D6C98(temp_a3, arg0 + 0x40);
-    *(f32 *)((u8 *)arg0 + 0x38) =
-        *(f32 *)((u8 *)arg0 + 0x3C) =
-        *(f32 *)((u8 *)temp_v0 + 0x10) * sqrtf(*(f32 *)((u8 *)temp_v0 + 8));
-    *(s8 *)((u8 *)arg0 + 0x2B) = (s8) (u32) (*(f32 *)((u8 *)temp_v0 + 0x14) - (*(f32 *)((u8 *)temp_v0 + 8) * (*(f32 *)((u8 *)temp_v0 + 8) * *(f32 *)((u8 *)temp_v0 + 0x18))));
-    *(f32 *)((u8 *)temp_v0 + 8) = (f32) (*(f32 *)((u8 *)temp_v0 + 8) + frameDelta);
-    if (*(f32 *)((u8 *)temp_v0 + 0xC) < *(f32 *)((u8 *)temp_v0 + 8)) {
+    func_150D6C98(object, arg0 + 0x40);
+    *(f32 *)(arg0 + 0x38) = *(f32 *)(arg0 + 0x3C) = burst->field10 * sqrtf(burst->field08);
+    *(s8 *)(arg0 + 0x2B) = (u32)(burst->field14 - burst->field18 * burst->field08 * burst->field08);
+    burst->field08 += frameDelta;
+    if (burst->field0C < burst->field08) {
         return 0;
     }
     return 1;
 }
 void func_150D7068(void *arg0, void *arg1, u8 arg2) {
-    s32 temp_t6;
-    u8 *temp_v0;
+    s32 message;
+    u8 *link;
 
-    temp_t6 = arg2;
-    temp_v0 = (u8 *)arg0 + 0xA8;
-    if (temp_t6 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)temp_v0) {
-            *(s32 *)temp_v0 = *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)(temp_v0 + 4) = *(u8 *)((u8 *)arg1 + 9);
-        } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)temp_v0) {
-            u8 *dst = temp_v0;
+    message = arg2;
+    link = (u8 *)arg0 + 0xA8;
+    if (message == 0x2D) {
+        if (*(s32 *)arg1 == *(s32 *)link) {
+            *(s32 *)link = *(s32 *)((u8 *)arg1 + 4);
+            *(u8 *)(link + 4) = *(u8 *)((u8 *)arg1 + 9);
+        } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)link) {
+            u8 *dst = link; // FAKE: block-local alias of link; its .endb keeps sb t0,4(v0) ahead of the b (lw ra in the delay slot, fdiff 3 without it)
 
             *(s32 *)dst = *(s32 *)arg1;
             *(u8 *)(dst + 4) = *(u8 *)((u8 *)arg1 + 8);
         }
-    } else if (temp_t6 == 0) {
-        s32 temp_v1 = *(s32 *)arg1;
+    } else if (message == 0) {
+        s32 id = *(s32 *)arg1;
 
-        if ((temp_v1 == *(s32 *)temp_v0) ||
-            (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
+        if ((id == *(s32 *)link) ||
+            (link[4] == *(u8 *)((u8 *)arg1 + 4))) {
             effectNodeDestroy(arg0);
         }
     }

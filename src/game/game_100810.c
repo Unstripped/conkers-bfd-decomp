@@ -315,7 +315,6 @@ s32 func_150D3A68(Game100810Follower *arg0) {
     f32 *light;
     u8 oldState;
     s32 index;
-    s32 lean;
 
     track = arg0->track;
     samples = arg0->samples;
@@ -369,17 +368,17 @@ s32 func_150D3A68(Game100810Follower *arg0) {
         default:
             break;
         }
+        delta.x = arg0->position.x - previous.x;
+        delta.y = arg0->position.y - previous.y;
+        delta.z = arg0->position.z - previous.z;
+        length = vec3Length(&delta);
         {
-            typedef int D8ANT; // FAKE: scope .endb after vec3Length's track reload keeps the lw t0 right after the jal
-            delta.x = arg0->position.x - previous.x;
-            delta.y = arg0->position.y - previous.y;
-            delta.z = arg0->position.z - previous.z;
-            length = vec3Length(&delta);
+            Game100810Sample *sample = &samples[arg0->tail];
+
+            sample->position = arg0->position;
+            sample->length = length;
+            sample->weight = 100.0f;
         }
-        index = arg0->tail * 0x14 + (s32)samples;
-        ((Game100810Sample *)index)->position = arg0->position;
-        ((Game100810Sample *)index)->length = length;
-        ((Game100810Sample *)index)->weight = 100.0f;
         arg0->tail++;
         if (arg0->tail == arg0->capacity) {
             arg0->tail = 0;
@@ -408,10 +407,9 @@ s32 func_150D3A68(Game100810Follower *arg0) {
                 if (index >= 4) {
                     track->state = 1;
                 } else {
-                    lean = *(s8 *)((u8 *)playerPadTable[index] + 3);
-                    if (lean >= 0x15) {
+                    if (*(s8 *)((u8 *)playerPadTable[index] + 3) >= 0x15) {
                         track->state = 0;
-                    } else if (lean < -0x14) {
+                    } else if (*(s8 *)((u8 *)playerPadTable[index] + 3) < -0x14) {
                         track->state = 2;
                     } else {
                         track->state = 1;
@@ -427,7 +425,7 @@ s32 func_150D3A68(Game100810Follower *arg0) {
                     u8 *velocity;
 
                     if (func_1515C0F8((struct Game1890A0State *)actor, &velocity) == 0) {
-                        velocity = (u8 *)&D_800A5480;
+                        velocity = (void *)&D_800A5480;
                     }
                     func_150D4D58(&arg0->position, (Vec3f *)velocity, *(f32 *)(actor + 0x40), arg0->field0C, arg0->field01);
                 }
@@ -436,7 +434,7 @@ s32 func_150D3A68(Game100810Follower *arg0) {
                     light[1] = D_800A0A08;
                 }
                 track->field18 = 10.0f;
-                if (oldState != track->state) {
+                if (oldState != track->state) { // ORIG: the target reloads track->state (lbu at 0x150D3F60), tests it against oldState (beq at 0x150D3F6C) and keeps the empty then-block (b at 0x150D3F74)
                 }
             } else {
                 track->field18 = 20.0f;
@@ -563,8 +561,8 @@ s32 func_150D3FD4(D8HTrail *arg0) {
     }
     if (arg0->count >= 2) {
         i = arg0->tail;
-        x1 = total;
-        distance = track->field14 * inverse;
+        x1 = total; // FAKE: x1 (the loop-1 x coordinate) reused as the loop-2 running length: a dedicated local adds a frame word (0x90 -> 0x98)
+        distance = track->field14 * inverse; // FAKE: distance (the speed) reused as the loop-2 weight scale: a dedicated local adds a frame word (0x90 -> 0x98)
         do {
             typedef s32 D8SLatchScope; // FAKE: storage-free block declaration; its .endb is the as1 block boundary before the do-while test (bnel latch)
 
@@ -582,25 +580,36 @@ s32 func_150D3FD4(D8HTrail *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_100810/func_150D4300.s")
 
-typedef struct { u8 *a; u8 *b; u8 c8; u8 c9; } Game100810Msg;
+typedef union {
+    struct {
+        u8 *id;
+        u8 slot;
+    } object;
+    struct {
+        u8 *first;
+        u8 *second;
+        u8 firstSlot;
+        u8 secondSlot;
+    } swap;
+} Game100810Msg;
 void func_150D49C0(u8 *arg0, Game100810Msg *arg1, u8 arg2) {
     Game100810Link *link;
     u8 *other;
 
     link = *(Game100810Link **)(arg0 + 0x98);
     if ((arg2 == 0) || (arg2 == 0x2E) || (arg2 == 3)) {
-        other = arg1->a;
-        if ((other == link->id) || (link->slot == *(u8 *)&arg1->b)) {
+        other = arg1->object.id;
+        if ((other == link->id) || (arg1->object.slot == link->slot)) {
             effectNodeDestroy(arg0);
         }
     } else if (arg2 == 0x2D) {
-        if (link->id == arg1->a) {
-            link->id = arg1->b;
-            link->slot = arg1->c9;
+        if (link->id == arg1->swap.first) {
+            link->id = arg1->swap.second;
+            link->slot = arg1->swap.secondSlot;
             link->handle = coreNodeFind(link->id, (link->id[4] == 0x48) ? 0x7A : 0x79, 0);
-        } else if (link->id == arg1->b) {
-            link->id = arg1->a;
-            link->slot = arg1->c8;
+        } else if (link->id == arg1->swap.second) {
+            link->id = arg1->swap.first;
+            link->slot = arg1->swap.firstSlot;
             link->handle = coreNodeFind(link->id, (link->id[4] == 0x48) ? 0x7A : 0x79, 0);
         }
     }
@@ -610,15 +619,15 @@ extern u8 D_800A09D0;
 extern u8 D_800A09DC;
 
 s32 func_150D4AE0(f32 *arg0, f32 *arg1, void *arg2, s32 arg3) {
-    void *sp30[2];
-    void *sp28[2];
+    void *nodeNames[2];
+    void *positions[2];
 
     if (*(s32 *)((u8 *)arg2 + 0x1D4) != 0) {
-        sp30[0] = &D_800A09D0;
-        sp30[1] = &D_800A09DC;
-        sp28[0] = arg0;
-        sp28[1] = arg1;
-        if (func_1514654C(arg2, arg3, 0, sp30, sp28, 2) != 0) {
+        nodeNames[0] = &D_800A09D0;
+        nodeNames[1] = &D_800A09DC;
+        positions[0] = arg0;
+        positions[1] = arg1;
+        if (func_1514654C(arg2, arg3, 0, nodeNames, positions, 2) != 0) {
             return 1;
         }
         return 0;
@@ -642,29 +651,29 @@ void func_150D4C00(void *arg0) {
 void func_1000FD38(void *, void *, s32);
 
 void func_150D4C2C(void *arg0) {
-    void *temp_s0;
+    void *link;
 
-    temp_s0 = *(void **)((u8 *)arg0 + 0x98);
+    link = *(void **)((u8 *)arg0 + 0x98);
     if (playerActorCount < 5) {
-        func_1000FD38((void *)&func_150D5124, temp_s0, 0x5B3);
+        func_1000FD38((void *)&func_150D5124, link, 0x5B3);
     }
-    func_1000FD38((void *)&func_150D5124, temp_s0, 0x5B4);
-    func_1000FD38((void *)&func_150D5124, temp_s0, 0x5BC);
-    if (*(void **)((u8 *)temp_s0 + 0xC) != 0) {
-        effectNodeDestroy(*(void **)((u8 *)temp_s0 + 0xC));
+    func_1000FD38((void *)&func_150D5124, link, 0x5B4);
+    func_1000FD38((void *)&func_150D5124, link, 0x5BC);
+    if (*(void **)((u8 *)link + 0xC) != 0) {
+        effectNodeDestroy(*(void **)((u8 *)link + 0xC));
     }
-    if (*(void **)((u8 *)temp_s0 + 0x10) != 0) {
-        effectNodeDestroy(*(void **)((u8 *)temp_s0 + 0x10));
+    if (*(void **)((u8 *)link + 0x10) != 0) {
+        effectNodeDestroy(*(void **)((u8 *)link + 0x10));
     }
 }
 extern s32 frameTicks;
 extern f32 D_800A0A14;
 
 s32 func_150D4CC4(void *arg0) {
-    f32 temp_fv0;
-    void *temp_v1;
+    f32 current;
+    void *state;
 
-    temp_v1 = (u8 *)arg0 + 0x110;
+    state = (u8 *)arg0 + 0x110;
     *(s16 *)((u8 *)arg0 + 0x170) =
         (s16)(*(s16 *)((u8 *)arg0 + 0x170) - frameTicks);
     if (*(s16 *)((u8 *)arg0 + 0x170) < 0) {
@@ -673,9 +682,9 @@ s32 func_150D4CC4(void *arg0) {
         *(s16 *)((u8 *)arg0 + 0x170) =
             (s16)((randomU32() & 7) + 3);
     }
-    temp_fv0 = *(f32 *)((u8 *)temp_v1 + 0x48);
-    *(f32 *)((u8 *)temp_v1 + 0x48) +=
-        (*(f32 *)((u8 *)arg0 + 0x174) - temp_fv0) * D_800A0A14;
+    current = *(f32 *)((u8 *)state + 0x48);
+    *(f32 *)((u8 *)state + 0x48) +=
+        (*(f32 *)((u8 *)arg0 + 0x174) - current) * D_800A0A14;
     return 1;
 }
 
