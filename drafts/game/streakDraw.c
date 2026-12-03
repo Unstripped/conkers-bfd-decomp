@@ -1,4 +1,4 @@
-// func_151564F8 (src/game/game_183640.c): stage 6: full=26 text=26 reloc=0 shape=10 (269 vs 268 insns, from 120); permuter x2. FAKE streak=arg1 alias fixes pos.x/y/z FP colouring and spill slots; FAKE (s16)mode cast realigns ugen t-ring start (+2) but emits sll/sra where target has move a1,v1 (+1 insn). Without the cast: full=110 text=110, 268 insns. Remaining: look (lhu 0x44) coloured v0 where target keeps it in ring t6; target colours a no-code copy of mode in a1 at the join (likely mode live-range split). Tried s16/u16/u32 mode, (u32)/(s32)/(u16)/(s8) casts, flags reuse, renderMode local, ternary/if-else mode, look local, combine/preset order.
+// streakDraw (src/game/game_183640.c): from .scratch/D8AD/streakDraw_best.c
 /* Shared streak struct (also used by matched func_15156190): */
 #ifndef F3DEX_GBI_2
 #define F3DEX_GBI_2
@@ -54,18 +54,18 @@ typedef struct R183640Camera {
     u8 pad304[0x9A0 - 0x304];
 } R183640Camera;
 
-void func_151D5D60(void **, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
 void *func_10022EC0(void *, const void *, u32);
-Gfx *func_15142B7C(Gfx *, s32, s32);
-Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
-Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
-extern R183640Camera *D_800DBFF0;
-extern s32 D_800A4AC8[][2];
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
+extern R183640Camera *cameras;
+extern s32 renderModePresets[][2];
 
-Gfx *func_151564F8(Gfx *gdl, R183640Streak *arg1, s16 arg2) {
-    f32 len;
+Gfx *streakDraw(Gfx *gdl, R183640Streak *arg1, s16 arg2) {
+    R183640Streak *streak;
     Vec3f d1;
     Vec3f d2;
     Vec3f n;
@@ -79,31 +79,31 @@ Gfx *func_151564F8(Gfx *gdl, R183640Streak *arg1, s16 arg2) {
     u8 combine;
     u8 fresh;
     f32 scale;
-    R183640Streak *streak;
 
-    func_151D5D60((void **)arg1->buffers, arg2, 0x30, (void **)&vtx, &fresh);
-    streak = arg1; // FAKE: alias renumbers pos/tail ilods so FP colouring matches (z f0, x f2, y f12) and spill slots match
+    streak = arg1;
+    doubleBufferAcquire((void **)streak->buffers, arg2, 0x30, (void **)&vtx, &fresh);
     if (fresh) {
         func_10022EC0(streak->buffers[arg2], streak->template, 0x30);
         func_10022EC0((u8 *)streak->buffers[arg2] + 0x30, streak->template, 0x30);
     }
-    cam = &D_800DBFF0[arg2].position;
+    cam = &cameras[arg2].position;
     sync = 1;
     flags = streak->flags & 6;
     mode = 0;
     combine = (streak->look & 0xFF00) >> 8;
-    preset = streak->look;
+    preset = streak->look & 0xFF;
     if (flags & 2) {
         mode = 0x200;
     }
     if (flags & 4) {
         mode |= 0x400;
     }
-    gdl = func_15142B7C(gdl, (s16)mode | 5 | 0x200000, 0x1F0600); // FAKE: (s16) cvt candidate realigns the ugen t-ring start (+1 insn: sll/sra where target has move a1,v1)
-    gdl = func_15142C10(gdl, 0, 0, 0, streak->alpha, &sync);
-    gdl = func_15142CF0(gdl, 0, 0, 0, 0, 0, 0, &sync);
-    gdl = func_1513F4E4(gdl, combine, &sync);
-    gdl = func_15142FBC(gdl, 0x82CA0, D_800A4AC8[preset][0] | D_800A4AC8[preset][1], &sync);
+    mode = mode | 5 | 0x200000;
+    gdl = effectGfxSetGeometryMode(gdl, mode, 0x1F0600);
+    gdl = effectGfxSetEnvColor(gdl, 0, 0, 0, streak->alpha, &sync);
+    gdl = effectGfxSetPrimColor(gdl, 0, 0, 0, 0, 0, 0, &sync);
+    gdl = effectGfxSetCombine(gdl, combine, &sync);
+    gdl = effectGfxSetOtherMode(gdl, 0x82CA0, renderModePresets[preset][0] | renderModePresets[preset][1], &sync);
     d1.x = streak->pos.x - streak->tail.x;
     d1.y = streak->pos.y - streak->tail.y;
     d1.z = streak->pos.z - streak->tail.z;
@@ -119,8 +119,7 @@ Gfx *func_151564F8(Gfx *gdl, R183640Streak *arg1, s16 arg2) {
         n.y = 0.0f;
         n.z = 0.0f;
     } else {
-        len = sqrtf(len2);
-        scale = streak->width / len;
+        scale = streak->width / sqrtf(len2);
         n.x *= scale;
         n.y *= scale;
         n.z *= scale;

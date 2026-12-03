@@ -1,4 +1,38 @@
-// func_150511E8 (src/game/game_79F10.c): stage 6: full=106 text=113 reloc=0 shape=74; frame/homes/instr count match; x/z/1.0-literal literal types fixed (x=+-1.0 double literal), remaining FP colouring: target colours x f18/z f12 with z split (uncoloured in tail), damping f16/scale f2/rise f12; flags reload order. Permuter 600s found only semantic-breaking hints
+// func_150511E8 (src/game/game_79F10.c): stage 3 (D8Y): full=98 text=103 reloc=0 shape=71; frame/homes match but the target has 2 more instructions (z is stored and reloaded at the join: z uncoloured in the tail; target also re-stores damping before the second func_1510F820). Lever found: the x-clamp test written as fabsf(x) > 1.0f (not absoluteX): the second fabsf kills the intrinsic's f0 result var (346), so gain = fabsf(z) is no longer copy-propagated into its compare and gain is coloured f14 as in the target (106 -> 98). Diagnosis (uopt_trace -l 5): damping/scale/rise have equal adjsave 0.5 and colour in bit order (damping f2, scale f12, rise f16); the target's damping f16 needs scale/rise coloured first or x/z (f16/f18 here) not interfering with damping's whole range (target x f18, z f12, the 1.0 constant f16 coloured before x). Untried: making x/z lower priority than the 1.0 constant (block counts), damping's range shape around the 0x100000 block.
+typedef struct {
+    u8 pad00[4];
+    u8 kind;
+    u8 pad05[0x23];
+    f32 height;
+    u8 pad2C[0x10];
+    f32 speed;
+    u8 pad40[0x49];
+    u8 state;
+    u8 pad8A[0x2E];
+    f32 pitch;
+    u8 padBC[8];
+    f32 roll;
+    u8 padC8[0x30];
+    u32 flags;
+    u8 padFC[0x68];
+    f32 tiltX;
+    f32 tiltZ;
+    u8 pad16C[0x1C];
+    void *surface;
+    f32 position[3];
+    u8 pad198[0x8E];
+    u8 tiltScale;
+} Game79F10Actor;
+
+void func_1510F820(void *, void *, f32 *, f32 *, f32 *, f32 *, f32 *);
+f32 func_1505210C(void *, f32, f32, f32 *, f32);
+void func_1505A250(f32, f32, f32, f32 *, f32 *);
+f32 fabsf(f32);
+f32 sqrtf(f32);
+extern f32 D_800992D8, D_800992DC, D_800992E0;
+extern f32 D_800992E4, D_800992E8, D_800992EC;
+extern f32 D_800992F0, D_800992F4, D_800992F8, D_800992FC, D_80099300;
+#pragma intrinsic(fabsf, sqrtf)
 void func_150511E8(Game79F10Actor *arg0) {
     f32 x;
     f32 z;
@@ -48,7 +82,7 @@ void func_150511E8(Game79F10Actor *arg0) {
         } else {
             flag = 0;
             gain = fabsf(z);
-            if (absoluteX > 1.0f) {
+            if (fabsf(x) > 1.0f) {
                 flag = 1;
                 if (x < 0.0f) {
                     x = -1.0;

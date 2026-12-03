@@ -1,4 +1,4 @@
-// func_151D15D0 (src/game/game_1FEA80.c): stage 1: score=none; Conker candidate stripped from game_1FEA80.c and not compiled this pass (budget). Target: 0.0f coloured in f18 at entry (c.eq and wrapFloatRange a2 via mfc1); 1.0f lui hoisted above the length==0 branch; variables crossing wrapFloatRange spill to homes 0x60-0x78 (length, current, points, state, arg0 home) while owner+0x28 spills to temploc 0x28 (expression, not a variable).
+// func_151D15D0 (src/game/game_1FEA80.c): stage 3: full=81 text=77 reloc=0 shape=21; D8AA from the Conker candidate (frame 0x78 right, 241 vs 242 insns). Done: ownerBase=state->owner and owner=ownerBase+0x28 both BEFORE the frameTicks test gives the target entry (blez; lw a2,0(v1); addiu a3,a2,0x28; owner-relative struct copy) but uopt copy-propagates owner, so the shared ownerBase+0x28 expression spills to a temp at 0x20 where the target spills owner's home 0x28 (owner a real variable). owner def inside the arm: same-block substitution folds the struct copy to ownerBase+0x40 (x0/x1); def with ilod in entry (owner=state->owner+0x28) keeps owner real at 0x28 but loads into a3 and puts the addiu in the blez slot. Missing insn: target stores the normal-length sum to inverse's home 0x24 AND magnitude 0x30 (inverse uncoloured: all six caller-saved FPRs taken by x f12, z f14, curInv f0, prevInv f2, next.x f16, next.z f18); ours colours the sum. Other diffs: first-part x/z f12/f2 vs ours f2/f12 (target's first-part z and second-part z differ: f2 vs f14, so separate candidates), post-call 0.0 piece f2 vs f18, index/previous v1/v0 and middle/older v0/v1 swapped, sb t7/lui order. Tried: nextDirection as scalars (no change), first-part x/z as expressions (84), inverse dropped + block-scoped owner (97-107), struct-typed owner (no change); permuter 540 s best 88.
 typedef struct {
     u8 *owner;
     u8 pad04[8];
@@ -24,11 +24,6 @@ typedef struct Game1FEA80Vec2 {
 
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-typedef struct {
-    u8 pad00[0x1C];
-    s16 field1C;
-    u16 flags;
-    u8 pad20[5];
 f32 wrapFloatRange(f32, f32, f32);
 extern f32 D_800AB0A8, D_800AB0AC;
 extern s32 frameTicks;
@@ -56,8 +51,8 @@ s32 func_151D15D0(u8 *arg0) {
     state = *(Game1FEA80TrailState **)(arg0 + 0x98);
     points = *(Game1FEA80TrailPoint **)(arg0 + 0x94);
     ownerBase = state->owner;
+    owner = ownerBase + 0x28;
     if (frameTicks > 0) {
-        owner = ownerBase + 0x28;
         *(Vec3f *)(arg0 + 0x10) = *(Vec3f *)(owner + 0x18);
         *(u16 *)(arg0 + 0x1E) |= 4;
         current = points + *(s8 *)(arg0 + 0x2E);

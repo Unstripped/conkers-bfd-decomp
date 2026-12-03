@@ -1,26 +1,26 @@
-// func_151BA084 (src/game/game_1E73B0.c): stage 5: full=87 text=85 reloc=2 shape=17 (reloc = literal 2.002f = D_800AA7B8 kept in fs0 across loop calls). Frame 0x150 matches. Remaining: ugen ring one-off from the start (target burns t8 between lw arg0 and lw 0x50(arg0): an un-CSEd second arg0 load), as1: camera[3..15] stores before the matrixTransformPoint arg setup, view.x/y stores sunk to loop entry, loop-end sh not in bne delay slot (as1probe scan: label at records 176/230). Else branch needs pointer locals to D_800CC5E8/EC (=actors[0]+0x318/0x31C, Q2041) to keep ugen-cached t7/t9; f32 x,y,z locals for vertex coords (fv0/fv1/fa0).
-typedef struct D8TBillboardVertex {
+// func_151BA084 (src/game/game_1E73B0.c): stage 5 (D8W, base 86c885f0): this draft full=4 text=2 reloc=2 shape=3 (reduced TU) but holds FAKE 'volatile arg0' (+1 insn: as1 keeps the volatile reload) and three storage-less block-extern scopes (LAYOUT: as1 barriers); without volatile full=75 (ring off by one). Literal 2.002f = D_800AA7B8. Derived rules: (1) the target's burned t8 before 'lw t9,0x50(t7)' is a second ugen 'lw t8,0x150(sp)' of arg0 that as1 deleted: uopt emits both 'lod arg0' but marks arg0 'vreg' (uncoloured candidate), and ugen reuses the first load for vreg variables within a block; volatile drops the vreg (ring then matches everywhere) but as1 keeps volatile loads. Not fixed by: dead &arg0 escapes, *(T**)&arg0, K&R, initialiser declarations, typedef scope before the statement, operand orders. Need: C that makes arg0 a non-candidate without volatile. (2) as1 barriers matching the target: a scope around the first matrixTransformPoint call (camera stores stay before the arg setup), a scope enclosing the whole for loop (.bgnb before i=0 keeps the sunk view.x/y stores at the preheader end), and a storage-less declaration at the top of the loop body (.endb before i++ keeps the last sh out of the bne delay slot). Block locals would move frame words to the bottom, so the scopes declare only 'extern void matrixTransformPoint(...)'.
+typedef struct D8WBillboardVertex {
     s16 x, y, z;
     u16 flag;
     s16 s, t;
     u8 color[4];
-} D8TBillboardVertex;
+} D8WBillboardVertex;
 
-typedef struct D8TBillboardSlot {
+typedef struct D8WBillboardSlot {
     u8 *owner;
     u8 id;
-} D8TBillboardSlot;
+} D8WBillboardSlot;
 
-typedef struct D8TBillboard {
+typedef struct D8WBillboard {
     u8 pad00[0x50];
     s32 slotOffset;
     u8 pad54[4];
-    D8TBillboardVertex *vertices[2][4];
+    D8WBillboardVertex *vertices[2][4];
     u8 matrices[2][0x40];
-} D8TBillboard;
+} D8WBillboard;
 
-s32 func_151BA084(D8TBillboard *arg0, s16 arg1) {
-    D8TBillboardSlot *slot;
+s32 func_151BA084(D8WBillboard *volatile arg0, s16 arg1) {
+    D8WBillboardSlot *slot;
     u8 *owner;
     u8 *matrices;
     f32 matrix[16];
@@ -33,11 +33,11 @@ s32 func_151BA084(D8TBillboard *arg0, s16 arg1) {
     f32 x;
     f32 y;
     f32 z;
-    D8TBillboardVertex *vertex;
+    D8WBillboardVertex *vertex;
     Vec3f pointWorld;
     Vec3f pointView;
 
-    slot = (D8TBillboardSlot *)((u8 *)arg0 + arg0->slotOffset + 0xF8);
+    slot = (D8WBillboardSlot *)((u8 *)arg0 + arg0->slotOffset + 0xF8);
     owner = slot->owner;
     if (*(s32 *)owner == 0 || slot->id != owner[0x3B]) {
         effectNodeDestroy(arg0);
@@ -77,23 +77,33 @@ s32 func_151BA084(D8TBillboard *arg0, s16 arg1) {
     camera[7] = 0.0f;
     camera[11] = 0.0f;
     camera[15] = 1.0f;
-    matrixTransformPoint(matrix, 0.0f, 67.0f, 159.0f, &world.x, &world.y, &world.z);
+    {
+        extern void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+
+        matrixTransformPoint(matrix, 0.0f, 67.0f, 159.0f, &world.x, &world.y, &world.z);
+    }
     matrixTransformPoint(camera, world.x, world.y, world.z, &view.x, &view.y, &view.z);
     view.x *= 2.002f;
     view.y *= 2.002f;
     offsetX = (s32)(view.x * 0.0009765625f) * 1024.0f;
     offsetY = (s32)(view.y * 0.0009765625f) * 1024.0f;
-    for (i = 0; i < 20; i++) {
-        vertex = &arg0->vertices[drawBufferIndex][arg1][i];
-        x = vertex->x;
-        y = vertex->y;
-        z = vertex->z;
-        matrixTransformPoint(matrix, x, y, z, &pointWorld.x, &pointWorld.y, &pointWorld.z);
-        matrixTransformPoint(camera, pointWorld.x, pointWorld.y, pointWorld.z, &pointView.x, &pointView.y, &pointView.z);
-        pointView.x *= 2.002f;
-        pointView.y *= 2.002f;
-        vertex->s = pointView.x - offsetX;
-        vertex->t = pointView.y - offsetY;
+    {
+        extern void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+
+        for (i = 0; i < 20; i++) {
+            extern void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+
+            vertex = &arg0->vertices[drawBufferIndex][arg1][i];
+            x = vertex->x;
+            y = vertex->y;
+            z = vertex->z;
+            matrixTransformPoint(matrix, x, y, z, &pointWorld.x, &pointWorld.y, &pointWorld.z);
+            matrixTransformPoint(camera, pointWorld.x, pointWorld.y, pointWorld.z, &pointView.x, &pointView.y, &pointView.z);
+            pointView.x *= 2.002f;
+            pointView.y *= 2.002f;
+            vertex->s = pointView.x - offsetX;
+            vertex->t = pointView.y - offsetY;
+        }
     }
     return 1;
 }
