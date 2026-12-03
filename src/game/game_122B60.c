@@ -167,21 +167,21 @@ s32 func_150F5A54(Game122B60Attachment *attachment, Game122B60ActorPrefix *actor
     commands[index].w0 = (value & 0xFFF) | 0xF2002000;
     return 0;
 }
-void func_150F5C08(void *arg0, s16 arg1, u8 arg2, s32 arg3) {
+void func_150F5C08(void *actor, s16 duration, u8 arg2, s32 arg3) {
     struct {
         void *field_0;
         u8 field_4;
         u8 pad5[3];
         f32 field_8;
     } packet;
-    u8 *temp_v0;
+    u8 *timedEffect;
 
-    packet.field_0 = arg0;
-    packet.field_4 = *(u8 *)((u8 *)arg0 + 0x3B);
+    packet.field_0 = actor;
+    packet.field_4 = *(u8 *)((u8 *)actor + 0x3B);
     packet.field_8 = 0.0f;
-    temp_v0 = effectTimedCreate(arg1, -1, 0x51, -1, 1, 0x3E, 0xC, (s32) arg2, arg3);
-    if (temp_v0 != 0) {
-        func_10022EC0(temp_v0 + 0x28, (void **)&packet, 0xC);
+    timedEffect = effectTimedCreate(duration, -1, 0x51, -1, 1, 0x3E, 0xC, (s32) arg2, arg3);
+    if (timedEffect != 0) {
+        func_10022EC0(timedEffect + 0x28, (void **)&packet, 0xC);
     }
 }
 typedef struct Game122B60SparkPacket {
@@ -223,7 +223,7 @@ extern Vec3f D_800A5480;
 extern f32 frameDelta;
 void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 
-void func_150F5C98(u8 *arg0) {
+void func_150F5C98(u8 *effect) {
     u8 *state;
     u8 *actor;
     Game122B60SparkPacket packet;
@@ -242,10 +242,10 @@ void func_150F5C98(u8 *arg0) {
     s32 flags1;
     void *result;
 
-    state = arg0 + 0x28;
+    state = effect + 0x28;
     actor = *(u8 **)state;
     if (*(s32 *)actor == 0 || state[4] != actor[0x3B]) {
-        *(s16 *)(arg0 + 0xE) = -1;
+        *(s16 *)(effect + 0xE) = -1;
         return;
     }
     if (*(s32 *)(actor + 0x1D4) != 0) {
@@ -316,7 +316,7 @@ void func_150F5C98(u8 *arg0) {
                     flags1 = 0;
                 }
                 packet.flags |= (u32)(flags1 | flags2);
-                result = func_15130280(&packet, 1, NULL, 4, arg0[0xC], arg0[1]);
+                result = func_15130280(&packet, 1, NULL, 4, effect[0xC], effect[1]);
                 if (result != NULL) {
                     func_10022EC0((u8 *)result + 0xA8, &tail, 4);
                 }
@@ -327,8 +327,8 @@ void func_150F5C98(u8 *arg0) {
 }
 extern void func_15149514(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void func_150F6138(s32 arg0, s32 arg1, u8 arg2) {
-    func_15149514(arg1, arg2, arg0 + 0x28, arg0 + 0x2C, arg0);
+void func_150F6138(s32 effect, s32 payload, u8 message) {
+    func_15149514(payload, message, effect + 0x28, effect + 0x2C, effect);
 }
 extern u8 D_800A1B18[];
 extern u8 D_800A1B24[];
@@ -337,7 +337,7 @@ typedef struct Game122B60Vec3Bits {
     u32 words[3];
 } Game122B60Vec3Bits;
 
-void func_150F6178(u8 *arg0) {
+void func_150F6178(u8 *effect) {
     u8 *actor;
     u8 *entry;
     f32 vector0[3];
@@ -350,10 +350,10 @@ void func_150F6178(u8 *arg0) {
     u8 *object2;
     u8 *sub2;
 
-    entry = arg0 + 0x28;
+    entry = effect + 0x28;
     actor = *(u8 **)entry;
     if (*(s32 *)actor == 0 || entry[4] != actor[0x3B]) {
-        *(s16 *)(arg0 + 0xE) = -1;
+        *(s16 *)(effect + 0xE) = -1;
         return;
     }
     if (*(s32 *)(actor + 0x1D4) != 0 && !(*(s32 *)(actor + 0x94) & 2)) {
@@ -393,19 +393,19 @@ void func_150F6178(u8 *arg0) {
         *(f32 *)(sub2 + 0x4C) = 8.0f;
     }
 }
-void func_150F631C(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x30) != 0) {
-        effectNodeDestroy(*(void **)(arg0 + 0x30));
+void func_150F631C(u8 *effect) {
+    if (*(s32 *)(effect + 0x30) != 0) {
+        effectNodeDestroy(*(void **)(effect + 0x30));
     }
-    if (*(void **)(arg0 + 0x34) != 0) {
-        effectNodeDestroy(*(void **)(arg0 + 0x34));
+    if (*(void **)(effect + 0x34) != 0) {
+        effectNodeDestroy(*(void **)(effect + 0x34));
     }
 }
-void func_150F6368(void *arg0) {
-    func_150F631C(arg0);
-    func_1514933C(arg0);
+void func_150F6368(void *effect) {
+    func_150F631C(effect);
+    func_1514933C(effect);
 }
-void func_150F6394(void *arg0) {
-    func_150F631C(arg0);
-    func_15149368(arg0);
+void func_150F6394(void *effect) {
+    func_150F631C(effect);
+    func_15149368(effect);
 }
