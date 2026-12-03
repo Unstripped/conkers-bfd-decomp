@@ -328,30 +328,15 @@ void ambientParticleUpdateNode(u8 *node) {
     }
 }
 void ambientParticleRetireNewest(void) {
-    void **slot;
-    void *node;
-    s32 byteOffset;
-    int lastIndex;
-    s32 index;
-    s32 flags;
+    s32 i;
+    u8 *node;
 
-    lastIndex = ambientParticleCount - 1;
-    index = lastIndex; // FAKE: redundant int alias of the count minus one, dropping it changes the schedule
-    if (index >= 0) {
-        byteOffset = index * 4;
-        slot = (void **)((u8 *)(s32)ambientParticleNodes + byteOffset);
-        do {
-            node = *slot;
-            byteOffset -= 4;
-            if (node != 0) {
-                flags = *(s32 *)((u8 *)node + 0x90);
-                if (!(flags & 2)) {
-                    *(s32 *)((u8 *)node + 0x90) = flags | 2;
-                    return;
-                }
-            }
-            slot--;
-        } while (byteOffset >= 0);
+    for (i = ambientParticleCount - 1; i >= 0; i--) {
+        node = ambientParticleNodes[i];
+        if (node != NULL && !(*(s32 *)(node + 0x90) & 2)) {
+            *(s32 *)(node + 0x90) |= 2;
+            return;
+        }
     }
 }
 s32 func_1510F8D8(s32, s32, s32, s32 *);

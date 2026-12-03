@@ -4,11 +4,12 @@
 #include "types.h"
 struct Game1BDA00CallbackState;
 struct Game1BDA00Object;
+struct Game1BDA00Spawner;
 #ifndef PROTO_SKIP_func_15190550
 void func_15190550(struct Game1BDA00CallbackState *, void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151905BC
-s32 func_151905BC(u8 *);
+s32 func_151905BC(struct Game1BDA00Spawner *);
 #endif
 #ifndef PROTO_SKIP_func_151906C4
 void func_151906C4(struct Game1BDA00Object *);

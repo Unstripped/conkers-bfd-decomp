@@ -28,32 +28,14 @@ void func_15190550(Game1BDA00CallbackState *arg0, void *arg1, u8 arg2) {
 }
 s32 func_1505D024(void *, s32, u16, s32);
 extern s32 frameTicks;
-extern s32 actors;
+extern u8 actors[];
 
-s32 func_151905BC(u8 *arg0) {
-    s32 temp_v0;
-    u8 *temp_s0;
-    u8 *temp_v0_2;
-
-    temp_s0 = arg0 + 0x90;
-    *(s32 *)(arg0 + 0x94) += frameTicks;
-    if (*(s32 *)(arg0 + 0x94) >= *(s32 *)(arg0 + 0x90)) {
-        do {
-            func_1505D024(*(void **)(arg0 + 0x10), 0x60021, 0,
-                          ((s32)(*(u8 **)(temp_s0 + 8) -
-                                 (u8 *)&actors)) /
-                              812);
-            temp_v0 = *(s32 *)temp_s0;
-        } while ((*(s32 *)(temp_s0 + 4) -= temp_v0) >= temp_v0);
-    }
-    temp_v0_2 = *(u8 **)(*(u8 **)(arg0 + 0x10) + 0x31C);
-    if ((temp_v0_2 != 0) && (temp_v0_2[0x84] == 0)) {
-        *(s16 *)(temp_v0_2 + 0x46) = 0x3E8;
-    }
-    return 1;
-}
 typedef struct Game1BDA00Leaf {
-    u8 pad0[0x1AC];
+    u8 pad0[0x46];
+    s16 field_46;
+    u8 pad48[0x3C];
+    u8 field_84;
+    u8 pad85[0x127];
     s8 field_1AC;
 } Game1BDA00Leaf;
 
@@ -61,6 +43,40 @@ typedef struct Game1BDA00Inner {
     u8 pad0[0x31C];
     Game1BDA00Leaf *field_31C;
 } Game1BDA00Inner;
+
+/* Countdown that fires one event per elapsed interval for the actor it names. */
+typedef struct Game1BDA00Timer {
+    s32 interval;
+    s32 elapsed;
+    u8 *actor;
+} Game1BDA00Timer;
+
+typedef struct Game1BDA00Spawner {
+    u8 pad0[0x10];
+    Game1BDA00Inner *field_10;
+    u8 pad14[0x7C];
+    Game1BDA00Timer timer;
+} Game1BDA00Spawner;
+
+s32 func_151905BC(Game1BDA00Spawner *spawner) {
+    s32 interval;
+    Game1BDA00Timer *timer;
+    Game1BDA00Leaf *leaf;
+
+    timer = &spawner->timer;
+    timer->elapsed += frameTicks;
+    if (timer->elapsed >= timer->interval) {
+        do {
+            func_1505D024(spawner->field_10, 0x60021, 0, (timer->actor - actors) / 812);
+            interval = timer->interval;
+        } while ((timer->elapsed -= interval) >= interval);
+    }
+    leaf = spawner->field_10->field_31C;
+    if (leaf != NULL && leaf->field_84 == 0) {
+        leaf->field_46 = 1000;
+    }
+    return 1;
+}
 
 typedef struct Game1BDA00Object {
     u8 pad0[0x10];

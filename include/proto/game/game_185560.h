@@ -7,6 +7,7 @@ struct Game185560MovingActor;
 struct Game185560Node;
 struct Game185560ScaleNode;
 struct Game185560TransformArgs;
+union Game185560Message;
 #ifndef PROTO_SKIP_func_151580B0
 void *func_151580B0(const void *, s32, s32, u8, s32, u8, s32);
 #endif
@@ -17,7 +18,7 @@ void func_151581D8(void *, u8, s32, u8, s32);
 void func_15158224(struct Game185560Node *);
 #endif
 #ifndef PROTO_SKIP_func_151582C8
-struct Game185560Command *func_151582C8(struct Game185560Command *, struct Game185560Node *, s32);
+struct Game185560Command *func_151582C8(struct Game185560Command *, struct Game185560Node *, s16);
 #endif
 #ifndef PROTO_SKIP_func_1515858C
 s32 func_1515858C(s32, struct Game185560TransformArgs *);
@@ -41,6 +42,6 @@ void func_15158AD0(struct Game185560Node *);
 s32 func_15158AFC(struct Game185560Node *);
 #endif
 #ifndef PROTO_SKIP_func_15158B3C
-void func_15158B3C(void *, void *, u8);
+void func_15158B3C(struct Game185560Node *, union Game185560Message *, u8);
 #endif
 #endif

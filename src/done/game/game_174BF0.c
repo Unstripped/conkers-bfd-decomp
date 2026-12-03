@@ -128,7 +128,10 @@ void func_100226F0(void *, s32);
 void *func_1515D480(s32);
 
 typedef struct Game174BF0Packet {
-    u32 words[9];
+    u32 words[7];
+    u8 state1C;
+    u8 pad1D[3];
+    u32 word20;
 } Game174BF0Packet;
 
 typedef struct Game174BF0Allocation {
@@ -165,11 +168,11 @@ void *func_15147A80(u8 *header, s32 dataSize, s32 arg2, s32 arg3,
 
     size = header[0x15] * arg2;
     type = (*(u16 *)(header + 0xE) & 0x40) ? 0x4D : 0x22;
-    allocation = func_15167A68(type, row, dataSize + size + 0xA0, 1, arg9, 1);
+    allocation = func_15167A68(type, row, dataSize + size + sizeof(Game174BF0Allocation), 1, arg9, 1);
     if (allocation == NULL) {
         return NULL;
     }
-    allocation->start = (u8 *)allocation + 0xA0;
+    allocation->start = allocation + 1;
     allocation->end = (u8 *)allocation->start + dataSize;
     func_10022EC0(allocation->header, header, 0x1C);
     allocation->state2C = 0;
@@ -181,7 +184,7 @@ void *func_15147A80(u8 *header, s32 dataSize, s32 arg2, s32 arg3,
     if (packet != NULL) {
         allocation->packet = *packet;
     } else {
-        *((u8 *)&allocation->packet + 0x1C) = 0;
+        allocation->packet.state1C = 0;
     }
     allocation->parameter34 = arg6;
     allocation->parameter50 = arg7;

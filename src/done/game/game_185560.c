@@ -137,7 +137,7 @@ void effectResolvePrimColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, s32, u8, u8,
 void effectResolveEnvColor(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 func_151462C8(s32, void *, u8, s32, u8, s16, void *, u8, s32);
 
-Game185560Command *func_151582C8(Game185560Command *list, Game185560Node *node, s32 viewIndex) {
+Game185560Command *func_151582C8(Game185560Command *list, Game185560Node *node, s16 viewIndex) {
     s32 callback;
     Game185560RenderColor first;
     Game185560RenderColor second;
@@ -147,18 +147,18 @@ Game185560Command *func_151582C8(Game185560Command *list, Game185560Node *node, 
 
     sync = 1;
     callback = node->drawCallback;
-    if (callback != -1 && D_8008AE0C[callback]((u8 *) node + (drawBufferIndex << 6) + 0x58, node) == 0) {
+    if (callback != -1 && D_8008AE0C[callback](&node->matrices[drawBufferIndex << 6], node) == 0) {
         return list;
     }
     list = (Game185560Command *) effectGfxSetGeometryMode((s32 *) list, node->geometry0, node->geometry1);
     effectResolvePrimColor(&first.red, &first.green, &first.blue, &first.alpha,
         node->color1[0], node->color1[1], node->color1[2], node->color1[3],
         node->color0[0], node->color0[1], node->color0[2], node->color0[3],
-        255, (u8) node->colorMode0);
+        255, node->colorMode0);
     effectResolveEnvColor(&second.red, &second.green, &second.blue, &second.alpha,
         node->color1[0], node->color1[1], node->color1[2], node->color1[3],
         node->color0[0], node->color0[1], node->color0[2], node->color0[3],
-        255, (u8) node->colorMode1);
+        255, node->colorMode1);
     list = effectGfxSetEnvColor(list, second.red, second.green, second.blue, second.alpha, &sync);
     list = effectGfxSetPrimColor(list, 0, 0, first.red, first.green, first.blue, first.alpha, &sync);
     list = effectGfxSetCombine(list, node->combine, &sync);
@@ -172,9 +172,9 @@ Game185560Command *func_151582C8(Game185560Command *list, Game185560Node *node, 
             attached = 0;
         }
         list = (Game185560Command *) func_151462C8((s32) list, &node->attachments, node->attachmentMode,
-            (s32) node->owner, node->generation, *((s16 *) &viewIndex + 1), node->position, attached, 0);
+            (s32) node->owner, node->generation, viewIndex, node->position, attached, 0);
     }
-    { Game185560Command *command = list++; command->opcode = 0xDA380003; command->data = (u32)((u8 *)node + (drawBufferIndex << 6) + 0x58); }
+    { Game185560Command *command = list++; command->opcode = 0xDA380003; command->data = (u32)&node->matrices[drawBufferIndex << 6]; }
     { Game185560Command *command = list++; command->opcode = 0xDE000000; command->data = D_8008AFB8[node->listIndex]; }
     return list;
 }
@@ -338,23 +338,42 @@ s32 func_15158AFC(Game185560Node *node) {
     return 1;
 }
 
-void func_15158B3C(void *node, void *message, u8 type) {
-    if (type == 0x2D) {
-        if (*(s32 *)message == *(s32 *)((u8 *)node + 0x40)) {
-            *(s32 *)((u8 *)node + 0x40) = *(s32 *)((u8 *)message + 4);
-            *(u8 *)((u8 *)node + 0x44) = *(u8 *)((u8 *)message + 9);
-        } else if (*(s32 *)((u8 *)message + 4) == *(s32 *)((u8 *)node + 0x40)) {
-            u8 *dst = node; // FAKE: cursor copy of the node parameter steers the order of the two stores
+/* Message 0x2D: two owners swap; the node follows its owner to the other side. */
+typedef struct Game185560OwnerSwap {
+    void *first;
+    void *second;
+    u8 firstGeneration;
+    u8 secondGeneration;
+} Game185560OwnerSwap;
 
-            *(s32 *)(dst + 0x40) = *(s32 *)message;
-            *(u8 *)(dst + 0x44) = *(u8 *)((u8 *)message + 8);
+/* Message 0: an owner goes away. */
+typedef struct Game185560OwnerRelease {
+    void *owner;
+    u8 generation;
+} Game185560OwnerRelease;
+
+typedef union Game185560Message {
+    Game185560OwnerSwap swap;
+    Game185560OwnerRelease release;
+} Game185560Message;
+
+void func_15158B3C(Game185560Node *node, Game185560Message *message, u8 type) {
+    if (type == 0x2D) {
+        void *first = message->swap.first;
+
+        if (node->owner == first) {
+            node->owner = message->swap.second;
+            node->generation = message->swap.secondGeneration;
+        } else if (node->owner == message->swap.second) {
+            node->owner = first;
+            node->generation = message->swap.firstGeneration;
         }
     } else if (type == 0) {
-        s32 id = *(s32 *)message;
+        void *owner = message->release.owner;
 
-        if ((id == *(s32 *)((u8 *)node + 0x40)) || (*(u8 *)((u8 *)node + 0x44) == *(u8 *)((u8 *)message + 4))) {
-            *(s32 *)((u8 *)node + 0x40) = 0;
-            *(u8 *)((u8 *)node + 0x44) = 0;
+        if (node->owner == owner || message->release.generation == node->generation) {
+            node->owner = NULL;
+            node->generation = 0;
         }
     }
 }
