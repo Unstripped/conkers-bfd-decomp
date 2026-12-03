@@ -58,7 +58,7 @@ f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-s32 func_1519EF90(u8 *arg0, u8 arg1, u8 *arg2) {
+s32 func_1519EF90(u8 *config, u8 mode, u8 *outPosition) {
     f32 *state;
     f32 *data;
     f32 dx;
@@ -67,13 +67,13 @@ s32 func_1519EF90(u8 *arg0, u8 arg1, u8 *arg2) {
     f32 dirZ;
     f32 dist;
 
-    data = (f32 *)(*(u8 **)arg0 + 0x58);
-    state = *(f32 **)(*(u8 **)arg0 + 0x18);
+    data = (f32 *)(*(u8 **)config + 0x58);
+    state = *(f32 **)(*(u8 **)config + 0x18);
     if (*(s32 *)((u8 *)state + 0x1D4) == 0) {
         return 0;
     }
-    dx = state[5] - *(f32 *)(arg0 + 0x20);
-    dz = state[7] - *(f32 *)(arg0 + 0x24);
+    dx = state[5] - *(f32 *)(config + 0x20);
+    dz = state[7] - *(f32 *)(config + 0x24);
     if ((D_800A8CE0 < fabsf(dx)) || (D_800A8CE0 < fabsf(dz))) {
         f32 inv;
 
@@ -87,51 +87,51 @@ s32 func_1519EF90(u8 *arg0, u8 arg1, u8 *arg2) {
         dirX = byteAngleSin(angle);
         dirZ = byteAngleSin(angle - 0x40);
     }
-    if (arg1 == 6) {
+    if (mode == 6) {
         dist = data[4];
     } else {
         dist = -data[4];
     }
-    *(f32 *)(arg2 + 0) = state[5] + (dist * dirX);
-    *(f32 *)(arg2 + 8) = state[7] - (dist * dirZ);
+    *(f32 *)outPosition = state[5] + (dist * dirX);
+    *(f32 *)(outPosition + 8) = state[7] - (dist * dirZ);
     if (state[0x46] < D_800A8CE4) {
-        *(f32 *)(arg2 + 4) = state[6];
+        *(f32 *)(outPosition + 4) = state[6];
     } else {
-        *(f32 *)(arg2 + 4) = state[0x46];
+        *(f32 *)(outPosition + 4) = state[0x46];
     }
     return 1;
 }
-void func_1519F108(Game1CC440State *arg0) {
+void func_1519F108(Game1CC440State *effect) {
     Game1CC440Node **link;
     Game1CC440NodeData *data;
 
-    link = arg0->link98;
+    link = effect->link98;
     if (*link != NULL) {
         data = &(*link)->data58;
-        if (arg0->mode == 6) {
+        if (effect->mode == 6) {
             data->field0 = 0;
         }
-        if (arg0->mode == 7) {
+        if (effect->mode == 7) {
             data->field8 = 0;
         }
     }
-    func_151478F4(arg0);
+    func_151478F4(effect);
 }
-void func_1519F168(Game1CC440State *arg0) {
+void func_1519F168(Game1CC440State *effect) {
     Game1CC440Node **link;
     Game1CC440NodeData *data;
 
-    link = arg0->link98;
+    link = effect->link98;
     if (*link != NULL) {
         data = &(*link)->data58;
-        if (arg0->mode == 6) {
+        if (effect->mode == 6) {
             data->field0 = 0;
         }
-        if (arg0->mode == 7) {
+        if (effect->mode == 7) {
             data->field8 = 0;
         }
     }
-    func_15147928(arg0);
+    func_15147928(effect);
 }
 
 typedef struct Game1CC440Spawn {
@@ -184,20 +184,20 @@ extern f32 D_800A8CE8;
 extern f32 D_800A8CEC;
 extern u8 D_800AB414[][3];
 
-s32 func_1519F1C8(arg0, arg1)
-    void *arg0;
-    u8 arg1;
+s32 func_1519F1C8(owner, requestedMode)
+    void *owner;
+    u8 requestedMode;
 {
     u8 *actor;
     u16 mode;
     Game1CC440Spawn spawn;
     Game1CC440Config config;
     void *result;
-    u8 color_id;
+    u8 colorId;
 
-    actor = *(u8 **)((u8 *)arg0 + 0x18);
-    color_id = func_151D8E20();
-    config.owner = arg0;
+    actor = *(u8 **)((u8 *)owner + 0x18);
+    colorId = func_151D8E20();
+    config.owner = owner;
     spawn.flags = 0x42;
     spawn.duration = 0x12C;
     spawn.field15 = 0xA;
@@ -221,7 +221,7 @@ s32 func_1519F1C8(arg0, arg1)
     config.field3C = 1.0f;
     config.fieldC = 0.0f;
     config.field1C = 0.0f;
-    mode = arg1;
+    mode = requestedMode;
     spawn.mode = mode;
     config.field4C = 1.5f;
     config.field20 = *(f32 *)(actor + 0x14);
@@ -230,72 +230,72 @@ s32 func_1519F1C8(arg0, arg1)
         config.position = spawn.position;
         spawn.flags |= 4;
     }
-    config.color[0] = D_800AB414[color_id][0];
-    config.color[1] = D_800AB414[color_id][1];
-    config.color[2] = D_800AB414[color_id][2];
+    config.color[0] = D_800AB414[colorId][0];
+    config.color[1] = D_800AB414[colorId][1];
+    config.color[2] = D_800AB414[colorId][2];
     result = func_15147A80(&spawn, (void *)0x50, 0x24, 5, 5, 5, 0, 0,
-                           (s32)((u8 *)arg0 + 0x34), 0xFF, 1);
+                           (s32)((u8 *)owner + 0x34), 0xFF, 1);
     if (result != NULL) {
         func_10022EC0(*(void **)((u8 *)result + 0x98), &config, 0x50);
     }
     return (s32)result;
 }
 
-void func_1519F3B8(void *arg0) {
-    void *temp_v1;
+void func_1519F3B8(void *owner) {
+    void *slots;
 
-    temp_v1 = (u8 *)arg0 + 0x58;
-    *(s32 *)temp_v1 = func_1519F1C8(arg0, 6);
-    *(s32 *)((u8 *)temp_v1 + 4) = 0;
-    *(s32 *)((u8 *)temp_v1 + 8) = func_1519F1C8(arg0, 7);
-    *(s32 *)((u8 *)temp_v1 + 0xC) = 0;
+    slots = (u8 *)owner + 0x58;
+    *(s32 *)slots = func_1519F1C8(owner, 6);
+    *(s32 *)((u8 *)slots + 4) = 0;
+    *(s32 *)((u8 *)slots + 8) = func_1519F1C8(owner, 7);
+    *(s32 *)((u8 *)slots + 0xC) = 0;
 }
 void func_1519F48C(Game1CC440State *);
 void func_151A0928(void *);
 
-void func_1519F400(void *arg0) {
-    Game1CC440State *temp_a0;
-    register void *temp_s0;
+void func_1519F400(void *owner) {
+    Game1CC440State *effect;
+    register void *slots;
 
-    temp_s0 = (u8 *)arg0 + 0x58;
-    if (*(Game1CC440State **)temp_s0 != 0) {
-        func_1519F48C(*(Game1CC440State **)temp_s0);
+    slots = (u8 *)owner + 0x58;
+    if (*(Game1CC440State **)slots != 0) {
+        func_1519F48C(*(Game1CC440State **)slots);
     }
-    temp_a0 = *(Game1CC440State **)((u8 *)temp_s0 + 8);
-    if (temp_a0 != 0) {
-        func_1519F48C(temp_a0);
+    effect = *(Game1CC440State **)((u8 *)slots + 8);
+    if (effect != 0) {
+        func_1519F48C(effect);
     }
-    temp_a0 = *(Game1CC440State **)((u8 *)temp_s0 + 4);
-    if (temp_a0 != 0) {
-        func_151A0928(temp_a0);
-        effectNodeDestroy(*(void **)((u8 *)temp_s0 + 4));
+    effect = *(Game1CC440State **)((u8 *)slots + 4);
+    if (effect != 0) {
+        func_151A0928(effect);
+        effectNodeDestroy(*(void **)((u8 *)slots + 4));
     }
-    temp_a0 = *(Game1CC440State **)((u8 *)temp_s0 + 0xC);
-    if (temp_a0 != 0) {
-        func_151A0928(temp_a0);
-        effectNodeDestroy(*(void **)((u8 *)temp_s0 + 0xC));
+    effect = *(Game1CC440State **)((u8 *)slots + 0xC);
+    if (effect != 0) {
+        func_151A0928(effect);
+        effectNodeDestroy(*(void **)((u8 *)slots + 0xC));
     }
 }
-void func_1519F48C(Game1CC440State *arg0) {
+void func_1519F48C(Game1CC440State *effect) {
     u8 *record;
     u8 *object;
     u8 *fields;
 
-    record = *(u8 **)((u8 *)arg0 + 0x98);
+    record = *(u8 **)((u8 *)effect + 0x98);
     object = *(u8 **)record;
     fields = object;
     if (object != 0) {
         fields += 0x58;
-        if (*(s32 *)((u8 *)arg0 + 0x20) == 6) {
+        if (*(s32 *)((u8 *)effect + 0x20) == 6) {
             *(s32 *)fields = 0;
         }
-        if (*(s32 *)((u8 *)arg0 + 0x20) == 7) {
+        if (*(s32 *)((u8 *)effect + 0x20) == 7) {
             *(s32 *)(fields + 8) = 0;
         }
         *(void **)record = 0;
     }
-    *(s8 *)((u8 *)arg0 + 0x30) = 0;
-    *(u16 *)((u8 *)arg0 + 0x1E) = (u16) (*(u16 *)((u8 *)arg0 + 0x1E) & 0xFFFD);
+    *(s8 *)((u8 *)effect + 0x30) = 0;
+    *(u16 *)((u8 *)effect + 0x1E) = (u16) (*(u16 *)((u8 *)effect + 0x1E) & 0xFFFD);
     *(u8 *)((u8 *)record + 4) = (u8) (*(u8 *)((u8 *)record + 4) | 1);
 }
 typedef struct Game1CC440TrailPoint {
@@ -311,21 +311,21 @@ s32 func_15045800(Vec3f *, u16, f32, void *);
 extern f32 frameDelta;
 extern s32 frameTicks;
 
-s32 func_1519F4F0(u8 *arg0) {
+s32 func_1519F4F0(u8 *effect) {
     Game1CC440TrailPoint *base;
     Game1CC440TrailPoint *point;
     Game1CC440Config *config;
     s32 index, expired;
 
-    config = *(Game1CC440Config **)(arg0 + 0x98);
-    base = *(Game1CC440TrailPoint **)(arg0 + 0x94);
-    if (*(s8 *)(arg0 + 0x2C) < 2 && (config->type & 1)) return 0;
-    index = *(s8 *)(arg0 + 0x2E);
-    if (index != *(s8 *)(arg0 + 0x2D)) {
+    config = *(Game1CC440Config **)(effect + 0x98);
+    base = *(Game1CC440TrailPoint **)(effect + 0x94);
+    if (*(s8 *)(effect + 0x2C) < 2 && (config->type & 1)) return 0;
+    index = *(s8 *)(effect + 0x2E);
+    if (index != *(s8 *)(effect + 0x2D)) {
         do {
             index--;
             expired = 0;
-            if (index < 0) index = arg0[0x25] - 1;
+            if (index < 0) index = effect[0x25] - 1;
             point = base + index;
             point->life = (u32)point->life - (u32)frameTicks;
             if (point->life < 0) expired = 1;
@@ -341,32 +341,32 @@ s32 func_1519F4F0(u8 *arg0) {
                 probe.y = point->y + 30.0f;
                 probe.z = point->z;
                 if (20000.0f < fabsf(probe.x) || 20000.0f < fabsf(probe.z)) expired = 1;
-                else if (func_15045800(&probe, 0, point->y - 30.0f, arg0 + 0x60) != 0) {
-                    point->y = *(f32 *)(arg0 + 0x60);
+                else if (func_15045800(&probe, 0, point->y - 30.0f, effect + 0x60) != 0) {
+                    point->y = *(f32 *)(effect + 0x60);
                 } else expired = 1;
             }
             if (point->size < 0) expired = 1;
             if (expired != 0) {
-                if (index != *(s8 *)(arg0 + 0x2D)) {
+                if (index != *(s8 *)(effect + 0x2D)) {
                     do {
-                        *(s8 *)(arg0 + 0x2D) += 1;
-                        if (arg0[0x25] == *(s8 *)(arg0 + 0x2D)) *(s8 *)(arg0 + 0x2D) = 0;
-                        *(s8 *)(arg0 + 0x2C) -= 1;
-                    } while (index != *(s8 *)(arg0 + 0x2D));
+                        *(s8 *)(effect + 0x2D) += 1;
+                        if (effect[0x25] == *(s8 *)(effect + 0x2D)) *(s8 *)(effect + 0x2D) = 0;
+                        *(s8 *)(effect + 0x2C) -= 1;
+                    } while (index != *(s8 *)(effect + 0x2D));
                 }
-                base[*(s8 *)(arg0 + 0x2D)].size = 0;
+                base[*(s8 *)(effect + 0x2D)].size = 0;
             }
-        } while (index != *(s8 *)(arg0 + 0x2D));
+        } while (index != *(s8 *)(effect + 0x2D));
     }
     config->field46 = (u32)config->field46 + (u32)config->field48 * (u32)frameTicks;
-    if (*(s8 *)(arg0 + 0x2C) > 0) {
-        *(f32 *)(arg0 + 0x54) = base[*(s8 *)(arg0 + 0x2D)].x;
-        *(f32 *)(arg0 + 0x58) = base[*(s8 *)(arg0 + 0x2D)].y;
-        *(f32 *)(arg0 + 0x5C) = base[*(s8 *)(arg0 + 0x2D)].z;
+    if (*(s8 *)(effect + 0x2C) > 0) {
+        *(f32 *)(effect + 0x54) = base[*(s8 *)(effect + 0x2D)].x;
+        *(f32 *)(effect + 0x58) = base[*(s8 *)(effect + 0x2D)].y;
+        *(f32 *)(effect + 0x5C) = base[*(s8 *)(effect + 0x2D)].z;
     } else {
-        *(f32 *)(arg0 + 0x54) = 0.0f;
-        *(f32 *)(arg0 + 0x58) = 0.0f;
-        *(f32 *)(arg0 + 0x5C) = 0.0f;
+        *(f32 *)(effect + 0x54) = 0.0f;
+        *(f32 *)(effect + 0x58) = 0.0f;
+        *(f32 *)(effect + 0x5C) = 0.0f;
     }
     return 1;
 }
@@ -376,7 +376,7 @@ s32 func_1519F4F0(u8 *arg0) {
 void func_151A0928(void *);
 s32 func_1519F1C8(); // FAKE: callee prototype steer (func_151A084C passes stale a2/a3)
 
-void func_151A084C(u8 *arg0) {
+void func_151A084C(u8 *effect) {
     struct Lookup { Game1CC440Node *node; u8 mode; };
     s32 result;
     Game1CC440NodeData *data;
@@ -385,7 +385,7 @@ void func_151A084C(u8 *arg0) {
     struct Lookup *lookup;
 
     done = 0;
-    lookup = (struct Lookup *)(arg0 + 0x28);
+    lookup = (struct Lookup *)(effect + 0x28);
     object = lookup->node->field18;
     data = &lookup->node->data58;
     if (*(s32 *)object == 0) {
@@ -396,7 +396,7 @@ void func_151A084C(u8 *arg0) {
     }
     if ((done == 0) && (*(s32 *)(object + 0x1D4) != 0)) {
         done = 1;
-        result = func_1519F1C8(lookup->node, lookup->mode, lookup, arg0);
+        result = func_1519F1C8(lookup->node, lookup->mode, lookup, effect);
         if (lookup->mode == 6) {
             data->field0 = result;
         } else {
@@ -404,20 +404,20 @@ void func_151A084C(u8 *arg0) {
         }
     }
     if (done) {
-        func_151A0928(arg0);
-        *(s16 *)(arg0 + 0xE) = -1;
-        arg0[0xD] |= 1;
+        func_151A0928(effect);
+        *(s16 *)(effect + 0xE) = -1;
+        effect[0xD] |= 1;
     }
 }
-void func_151A0928(void *arg0) {
-    void *temp_v0;
+void func_151A0928(void *effect) {
+    void *slots;
 
-    temp_v0 = (void *)(*(s32 *)((u8 *)arg0 + 0x28) + 0x58);
-    if (*(u8 *)((u8 *)arg0 + 0x2C) == 6) {
-        *(s32 *)((u8 *)temp_v0 + 4) = 0;
+    slots = (void *)(*(s32 *)((u8 *)effect + 0x28) + 0x58);
+    if (*(u8 *)((u8 *)effect + 0x2C) == 6) {
+        *(s32 *)((u8 *)slots + 4) = 0;
         return;
     }
-    *(s32 *)((u8 *)temp_v0 + 0xC) = 0;
+    *(s32 *)((u8 *)slots + 0xC) = 0;
 }
 typedef struct {
     void *field0;
@@ -426,30 +426,30 @@ typedef struct {
 
 void func_1519F48C(Game1CC440State *);
 
-void func_151A0950(Game1CC440State *arg0, Game1CC440Lookup *arg1, u8 arg2) {
-    Game1CC440Node **temp_v1;
-    Game1CC440Node *temp_v0;
+void func_151A0950(Game1CC440State *effect, Game1CC440Lookup *payload, u8 message) {
+    Game1CC440Node **link;
+    Game1CC440Node *node;
 
-    temp_v1 = arg0->link98;
-    if (arg2 == 0xA) {
-        temp_v0 = *temp_v1;
-        if (temp_v0 != 0) {
-            void *key = temp_v0->field18;
-            if ((arg1->field0 == key) ||
-                (arg1->field4 == temp_v0->field1C)) {
-                func_1519F48C(arg0);
+    link = effect->link98;
+    if (message == 0xA) {
+        node = *link;
+        if (node != 0) {
+            void *key = node->field18;
+            if ((payload->field0 == key) ||
+                (payload->field4 == node->field1C)) {
+                func_1519F48C(effect);
             }
         }
     }
 }
 
-void func_151A09B4(void *arg0, void *arg1, u8 arg2) {
-    void *temp_v0;
+void func_151A09B4(void *effect, void *payload, u8 message) {
+    void *actor;
 
-    temp_v0 = *(void **)(*(u8 **)((u8 *)arg0 + 0x28) + 0x18);
-    if ((arg2 == 0) && ((temp_v0 == *(void **)arg1) ||
-        (*(u8 *)((u8 *)temp_v0 + 0x3B) == *(u8 *)((u8 *)arg1 + 4)))) {
-        func_151A0928(arg0);
-        effectNodeDestroy(arg0);
+    actor = *(void **)(*(u8 **)((u8 *)effect + 0x28) + 0x18);
+    if ((message == 0) && ((actor == *(void **)payload) ||
+        (*(u8 *)((u8 *)actor + 0x3B) == *(u8 *)((u8 *)payload + 4)))) {
+        func_151A0928(effect);
+        effectNodeDestroy(effect);
     }
 }
