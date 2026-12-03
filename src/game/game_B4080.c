@@ -570,13 +570,13 @@ typedef struct GameB4080SearchActor {
 
 extern f32 D_8009DA00;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150883B0 CURRENT (1234) */
+#define B4080_SEARCH_ACTOR(index) ((GameB4080SearchActor *) (&actors + (index) * 0x32C))
+
 void *func_150883B0(s32 arg0, s32 arg1, f32 *arg2, s32 *arg3) {
     GameB4080SearchEntry *entry;
-    GameB4080SearchEntry *other;
-    GameB4080SearchActor *actor;
-    GameB4080SearchActor *otherActor;
     GameB4080SearchActor *winner;
+    f32 px;
+    f32 pz;
     f32 best;
     f32 baseline;
     f32 dz;
@@ -584,51 +584,42 @@ void *func_150883B0(s32 arg0, s32 arg1, f32 *arg2, s32 *arg3) {
     f32 sign;
     f32 distance;
     s32 index;
-    s32 byteOffset;
-    s8 group;
     s8 actorIndex;
 
     if (pathProgressEntries == 0) {
         return 0;
     }
-    entry = (GameB4080SearchEntry *)(pathProgressEntries + arg0 * 0x84);
+    entry = (GameB4080SearchEntry *) (pathProgressEntries + (arg0 * 0x84));
     if (arg1 >= 0) {
         sign = -1.0f;
     } else {
         sign = 1.0f;
     }
+    arg1 = entry->group2F;
+    px = B4080_SEARCH_ACTOR(entry->actor31)->field14;
+    pz = B4080_SEARCH_ACTOR(entry->actor31)->field1C;
     dx = entry->directionC * sign;
     dz = entry->direction10 * sign;
-    group = entry->group2F;
-    actor = (GameB4080SearchActor *)((u8 *)&actors + entry->actor31 * 0x32C);
-    actorIndex = (s8)(actor->field124 - 1);
-    baseline = -((dx * actor->field14) + (dz * actor->field1C));
+    actorIndex = B4080_SEARCH_ACTOR(entry->actor31)->field124 - 1;
+    baseline = -((dx * px) + (dz * pz));
     winner = 0;
     best = D_8009DA00;
-    index = 0;
-    if (progressBoundCount > 0) {
-        byteOffset = 0;
-        do {
-            other = (GameB4080SearchEntry *)(byteOffset + pathProgressEntries);
-            index++;
-            if (actorIndex != other->actor31 &&
-                (group == 0 || group == other->group2F)) {
-                otherActor = (GameB4080SearchActor *)((u8 *)&actors + other->actor31 * 0x32C);
-                distance = (dx * otherActor->field14) + (dz * otherActor->field1C) + baseline;
-                if (distance > 0.0f && distance < best) {
-                    best = distance;
-                    *arg2 = other->value0;
-                    *arg3 = other->group2F;
-                    winner = (GameB4080SearchActor *)((u8 *)&actors + other->actor31 * 0x32C);
-                }
+    for (index = 0; index < progressBoundCount; index++) {
+        entry = (GameB4080SearchEntry *) (pathProgressEntries + (index * 0x84));
+        if ((actorIndex != entry->actor31) && ((arg1 == 0) || (arg1 == entry->group2F))) {
+            px = B4080_SEARCH_ACTOR(entry->actor31)->field14;
+            pz = B4080_SEARCH_ACTOR(entry->actor31)->field1C;
+            distance = ((dx * px) + (dz * pz)) + baseline;
+            if ((distance > 0.0f) && (distance < best)) {
+                best = distance;
+                *arg2 = entry->value0;
+                *arg3 = entry->group2F;
+                winner = B4080_SEARCH_ACTOR(entry->actor31);
             }
-            byteOffset += 0x84;
-        } while (index < progressBoundCount);
+        }
     }
     return winner;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150883B0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_150883B0.s")
 
 s32 findProgressEntry(s32 actorAddr) {
     s32 index;
@@ -2158,7 +2149,115 @@ s32 func_1508E780(s32 arg0) {
         }
     }
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508E89C.s")
+
+typedef struct D8ARPlayerTables {
+    u8 pad0[0x18];
+    s32 f18;
+    u8 pad1C[0x9C - 0x1C];
+    s32 a9C[0xC0];
+    s32 a39C[0x10];
+    s32 a3DC[0x2B5];
+    s32 aEB0[0x30];
+    s32 aF70[0x1D4];
+    s32 a16C0[0x10];
+} D8ARPlayerTables;
+
+typedef struct D8ARActorInner {
+    u8 pad0[0x84];
+    u8 f84;
+    u8 pad85[0x1AA - 0x85];
+    s16 s1AA;
+    u8 pad1AC[3];
+    u8 f1AF;
+} D8ARActorInner;
+
+typedef struct D8ARActor {
+    u8 pad0[0x3B];
+    u8 f3B;
+    u8 pad3C[0x125 - 0x3C];
+    u8 f125;
+    u8 pad126[0x13C - 0x126];
+    u8 f13C;
+    u8 pad13D[0x318 - 0x13D];
+    struct CameraCameraTargetState *f318;
+    D8ARActorInner *inner;
+    u8 pad320[0x32C - 0x320];
+} D8ARActor;
+
+#define D8AR_TABLES ((D8ARPlayerTables *)D_800D23B0)
+#define D8AR_ACTORS ((D8ARActor *)&actors)
+
+s32 func_150859AC(s16, s16);
+void func_15085710(s16, s16, s32);
+void func_15062800(void *, void *);
+extern u8 viewWipeSize[];
+extern u16 viewWipeClosingMask;
+extern s32 currentLevel;
+extern s8 D_8008FD94;
+
+s32 func_1508E89C(s32 arg0, s32 arg1) {
+    s32 actorIndex;
+    s32 savedS1AA;
+    void *flagData;
+    u8 *slot;
+    u8 otherActor;
+    D8ARActor *actor;
+
+    actor = &D8AR_ACTORS[arg0];
+    if (viewWipeSize[arg0] >= 0x33) {
+        if (!(viewWipeClosingMask & (1 << arg0))) {
+            viewWipeClosingMask |= 1 << arg0;
+            D_800D18A0 &= ~(1 << arg0);
+            D_800D18A0 |= 1 << arg1;
+            func_15085710(arg0, 2, func_150859AC(arg1, 3));
+            func_15085710(arg1, 2, 0);
+            if (D8AR_TABLES->f18 != 0) {
+                D8AR_TABLES->f18 &= ~(1 << arg0);
+                D8AR_TABLES->f18 |= 1 << arg1;
+            }
+            if (D8AR_TABLES->a9C) {
+                D8AR_TABLES->a9C[arg0] = D8AR_TABLES->a9C[arg1];
+            }
+            if (D8AR_TABLES->a39C) {
+                D8AR_TABLES->a39C[arg0] = D8AR_TABLES->a39C[arg1];
+            }
+            if (D8AR_TABLES->a3DC) {
+                D8AR_TABLES->a3DC[arg0] = D8AR_TABLES->a3DC[arg1];
+            }
+            if (D8AR_TABLES->aEB0) {
+                D8AR_TABLES->aEB0[arg0] = D8AR_TABLES->aEB0[arg1];
+                if (D8AR_TABLES->aEB0[arg0] >= 0) {
+                    D8AR_TABLES->aF70[D8AR_TABLES->aEB0[arg0]] = arg0;
+                }
+            }
+            D8AR_TABLES->a16C0[arg0] = D8AR_TABLES->a16C0[arg1];
+            savedS1AA = actor->inner->s1AA;
+            func_15062800(&D8AR_ACTORS[arg1], actor);
+            if (currentLevel == 0x3F) {
+                if (actor->f13C >= 0x64) {
+                    otherActor = actor->f13C - 0x64;
+                    flagData = flagNodeData(D_800D2E48);
+                    if (flagData != 0) {
+                        s32 entry;
+
+                        actorIndex = actor - D8AR_ACTORS;
+                        entry = D8AR_ACTORS[otherActor].f3B - 0x14;
+                        slot = (u8 *)flagData + entry * 4;
+                        *(s32 *)(slot + 0x24B8) = actorIndex | 0x2000;
+                        *(s32 *)(slot + 0x24DC) = actorIndex;
+                    }
+                }
+            }
+            actor->inner->f84 = 0;
+            actor->f125 = 0x5A;
+            actor->inner->s1AA = savedS1AA;
+            actor->inner->f1AF = 0x40;
+            func_15128774(actor->f318, (struct CameraCameraTarget *)actor);
+            D_8008FD94 += 1;
+        }
+    }
+    return 0;
+}
 typedef struct {
     u8 field_0;
     u8 pad_1[0x32B];
