@@ -617,7 +617,128 @@ void func_1511CB2C(s32 arg0, f32 *arg1) {
     *arg1 = D_800A31F4;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511CB44.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511D394.s")
+typedef struct D8BNPulse {
+    f32 scale;
+    f32 step;
+    u16 offset;
+    u16 amplitude;
+    u8 phase_add;
+    u8 padD;
+    u16 t_amplitude;
+    u8 phase_base;
+    u8 phase;
+    u8 pad12[2];
+} D8BNPulse;
+
+typedef struct D8BNPulseTarget {
+    u8 pad0[4];
+    u16 angle;
+} D8BNPulseTarget;
+
+typedef struct D8BNPulseMesh {
+    u8 pad00[0x16];
+    u16 count;
+    u8 pad18[8];
+    Game1483E0UvVertex *buffers[2];
+    Game1483E0UvVertex *source;
+    u8 pad2C[0x10];
+    s32 flags;
+    u8 pad40[0x3C];
+    s16 *coords;
+    f32 velocity;
+    f32 position;
+    u8 pad88[2];
+    u8 alpha;
+} D8BNPulseMesh;
+
+extern D8BNPulse D_80089444[];
+
+void func_1511D394(D8BNPulseMesh *arg0) {
+    D8BNPulseTarget *target;
+    void *object;
+    s32 other;
+    u8 phase_add;
+    f32 t_scale;
+    f32 s_scale;
+    f32 diff;
+    s32 s_offset;
+    s32 amplitude;
+    s32 offset;
+    s32 t_delta;
+    s32 i;
+    s16 *coords;
+    D8BNPulse *pulse;
+    f32 scale;
+    s32 first;
+    s32 pad34;
+    f32 step;
+    s32 angle;
+    s32 id;
+
+    id = arg0->flags & 0xFF;
+    object = placedObjectFindById(id);
+    if (object == NULL) {
+        return;
+    }
+    target = *(D8BNPulseTarget **)((u8 *)object + 0x7C);
+    if (target == NULL) {
+        return;
+    }
+    pulse = &D_80089444[(arg0->flags >> 8) & 0xFF];
+    amplitude = pulse->amplitude;
+    offset = pulse->offset;
+    phase_add = pulse->phase_add;
+    scale = pulse->scale;
+    step = pulse->step;
+    t_delta = pulse->t_amplitude;
+    if (arg0->coords == NULL) {
+        arg0->coords = coords = func_10003C40(arg0->count * 2, 1, 0, 0);
+        for (i = 0; i < arg0->count; i++) {
+            coords[i] = arg0->source[i].s;
+        }
+        i = 0;
+        pulse->phase = 0;
+        first = 1;
+    } else {
+        coords = arg0->coords;
+        first = 0;
+        i = 0;
+    }
+    angle = target->angle;
+    s_scale = (func_150489B0(((angle >> 8) & 0xFF) + phase_add) + 1.0f) * 0.5f;
+    t_scale = (func_15048A40(((angle >> 8) & 0xFF) + phase_add) + 0.5f) * 0.5f;
+    if (first) {
+        arg0->position = s_scale;
+        arg0->velocity = 0.0f;
+    } else {
+        diff = (s_scale - arg0->position) * scale;
+        if (diff > 0.0f) {
+            arg0->velocity += step;
+            if (diff < arg0->velocity) {
+                arg0->velocity = diff;
+            }
+        } else {
+            arg0->velocity -= step;
+            if (arg0->velocity < diff) {
+                arg0->velocity = diff;
+            }
+        }
+        arg0->position += arg0->velocity;
+    }
+    s_offset = arg0->position * amplitude;
+    s_offset += offset;
+    t_delta = t_delta * t_scale;
+    if (arg0->buffers[drawBufferIndex][0].t > 0x800) {
+        t_delta -= 0x800;
+    }
+    for (i = 0; i < arg0->count; i++) {
+        arg0->buffers[drawBufferIndex][i].s = coords[i] - s_offset;
+        other = drawBufferIndex == 0;
+        arg0->buffers[drawBufferIndex][i].t = arg0->buffers[other][i].t + t_delta;
+    }
+    pulse->phase += frameTicks * 2;
+    arg0->alpha = (func_150489B0(pulse->phase + pulse->phase_base) + 1.0f) * 0.5f * 205.0f + 50.0f;
+}
 typedef struct Game1483E0WaveState {
     Game1483E0UvPair *coords;
     s32 field4;
@@ -708,59 +829,38 @@ void *func_10003C40(s32, s32, s32, s32);
 void func_15094AB8(s32, s32, s32, f32, s32, s32);
 extern f64 D_800A3208;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1511D9E4 CURRENT (1400) */
 void func_1511D9E4(Game1483E0Mesh *arg0) {
     Game1483E0Texcoord *coords;
-    Game1483E0Texcoord *cursor;
-    s32 index;
-    s32 flags;
-    s32 offset;
+    s32 i;
+    s32 sound;
+    s32 mid;
     f32 delta;
     Game1483E0Texcoord *existing;
     Game1483E0Texcoord *allocated;
-    s16 x, y, z;
 
     existing = arg0->coords;
-    if (existing == 0) {
+    if (existing == NULL) {
         allocated = func_10003C40(arg0->count * 4, 1, 0, 0);
         arg0->coords = allocated;
         coords = allocated;
-        index = 0;
-        offset = 0;
-        cursor = allocated;
-        while (index < arg0->count) {
-            cursor->s = (*(Game1483E0Vertex *)((u8 *)arg0->source + offset)).s - 0x2000;
-            cursor->t = (*(Game1483E0Vertex *)((u8 *)arg0->source + offset)).t - 0x2000;
-            cursor++;
-            index++;
-            offset += 0x10;
+        for (i = 0; i < arg0->count; i++) {
+            coords[i].s = arg0->source[i].s - 0x2000;
+            coords[i].t = arg0->source[i].t - 0x2000;
         }
-        index = 0;
-        offset = 0;
-        while (index < arg0->count) {
-            x = (*(Game1483E0Vertex *)((u8 *)arg0->source + offset)).x + arg0->x;
-            (*(Game1483E0Vertex *)((u8 *)arg0->buffers[1] + offset)).x = x;
-            (*(Game1483E0Vertex *)((u8 *)arg0->buffers[0] + offset)).x = x;
-            y = (*(Game1483E0Vertex *)((u8 *)arg0->source + offset)).y + arg0->y;
-            (*(Game1483E0Vertex *)((u8 *)arg0->buffers[1] + offset)).y = y;
-            (*(Game1483E0Vertex *)((u8 *)arg0->buffers[0] + offset)).y = y;
-            z = (*(Game1483E0Vertex *)((u8 *)arg0->source + offset)).z + arg0->z;
-            (*(Game1483E0Vertex *)((u8 *)arg0->buffers[1] + offset)).z = z;
-            (*(Game1483E0Vertex *)((u8 *)arg0->buffers[0] + offset)).z = z;
-            index++;
-            offset += 0x10;
+        for (i = 0; i < arg0->count; i++) {
+            arg0->buffers[0][i].x = arg0->buffers[1][i].x = arg0->source[i].x + arg0->x;
+            arg0->buffers[0][i].y = arg0->buffers[1][i].y = arg0->source[i].y + arg0->y;
+            arg0->buffers[0][i].z = arg0->buffers[1][i].z = arg0->source[i].z + arg0->z;
         }
-    }
-    else {
+    } else {
         coords = existing;
     }
-    flags = arg0->flags;
-    delta = (f32)((f64)(f32)(s16)flags * D_800A3208);
-    arg0->phase += delta * (f32)frameTicks;
-    func_15094AB8((s32)arg0->buffers[drawBufferIndex], (s32)coords, arg0->count, arg0->phase, flags >> 24, (flags >> 16) & 0xFF);
+    sound = arg0->flags >> 24;
+    mid = (arg0->flags >> 16) & 0xFF;
+    delta = (f32)(s16)(arg0->flags & 0xFFFF) * D_800A3208;
+    arg0->phase += delta * frameTicks;
+    func_15094AB8((s32)arg0->buffers[drawBufferIndex], (s32)coords, arg0->count, arg0->phase, sound, mid);
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1511D9E4 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511D9E4.s")
 /* Call context: func_10003C40: unique active project prototype */
 void * func_10003C40(s32, s32, s32, s32);
 f32 func_15047C00(f32);                             /* extern */

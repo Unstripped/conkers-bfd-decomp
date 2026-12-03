@@ -16,6 +16,9 @@ void func_150C7930(void *);
 #ifndef PROTO_SKIP_func_150C7968
 void func_150C7968(struct GameF4D20Object *);
 #endif
+#ifndef PROTO_SKIP_func_150C79BC
+void func_150C79BC(s32);
+#endif
 #ifndef PROTO_SKIP_func_150C7C90
 void func_150C7C90(struct GameF4D20State7C90 *);
 #endif

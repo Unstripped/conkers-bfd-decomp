@@ -450,89 +450,68 @@ void func_15002008(s32 left, s32 right, s32 top, s32 bottom, s16 *list) {
 
 extern s32 maxPlayerIndex;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_15002248 CURRENT (3769) */
-s32 func_15002248(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
-                 s32 *arg4, s32 *arg5, s16 *arg6, s16 **arg7) {
+s32 func_15002248(s32 left, s32 right, s32 top, s32 bottom, s32 *outMin, s32 *outMax, s16 *list,
+                  s16 **outList) {
     s32 i;
-    f32 *end;
+    s32 j;
     s32 count;
     s32 total;
-    u16 index;
+    s32 index;
     s16 *output;
     s32 lowMask;
     s32 highMask;
     s32 initialized;
-    s32 minimum;
-    s32 maximum;
-    s16 *bounds;
-    Game76710CallArgs triangle;
-    s16 *cursor;
-    f32 *position;
-    s16 **source;
-    s16 *point;
+    s32 bound;
+    s32 pad2;
+    s16 **src;
+    Vec3f tri[3];
 
-    highMask = 1 << (maxPlayerIndex + 1);
-    lowMask = highMask - 1;
-    highMask = -highMask;
-    func_150492CC((f32)(arg1 - arg0), 32000.0f, (f32)(arg3 - arg2));
+    lowMask = (1 << (maxPlayerIndex + 1)) - 1;
+    highMask = -(1 << (maxPlayerIndex + 1));
+    func_150492CC((f32)(right - left), 32000.0f, (f32)(bottom - top));
     count = 0;
-    total = (u16)*arg6 + 1;
+    total = (u16)list[0] + 1;
     output = (s16 *)func_10003C40(total * 2, 1, 0, 0);
-    *arg7 = output;
-    *arg4 = 0;
-    *arg5 = 0;
+    *outList = output;
+    *outMin = 0;
+    *outMax = 0;
     initialized = 0;
-    i = 1;
-    cursor = arg6 + 1;
-    end = (f32 *)(&triangle + 1);
-    if (total >= 2) {
-        do {
-            index = (u16)*cursor;
-            position = (f32 *)triangle.words;
-            source = (s16 **)((u8 *)collisionTriangles + index * 12);
-            do {
-                point = *source;
-                if ((u32)point >= 0x80000001U) {
-                    position[0] = (f32)(point[0] - ((arg0 + arg1) >> 1));
-                    position[1] = (f32)(*source)[1];
-                    position[2] = (f32)((*source)[2] - ((arg2 + arg3) >> 1));
-                } else {
-                    position[0] = 0.0f;
-                    position[1] = 0.0f;
-                    position[2] = 0.0f;
-                }
-                position += 3;
-                source++;
-            } while (position != end);
-            if (func_15049260(triangle) == 0) {
-                count++;
-                output[count] = index;
-                if (initialized != 0) {
-                    bounds = D_800DBE44 + index * 2;
-                    minimum = (bounds[0] - lowMask) & highMask;
-                    if (minimum < *arg4) {
-                        *arg4 = minimum;
-                        bounds = D_800DBE44 + index * 2;
-                    }
-                    maximum = ((bounds[1] + lowMask) & highMask) + lowMask;
-                    if (*arg5 < maximum) {
-                        *arg5 = maximum;
-                    }
-                } else {
-                    initialized = 1;
-                    *arg4 = (D_800DBE44[index * 2] - lowMask) & highMask;
-                    *arg5 = ((D_800DBE44[index * 2 + 1] + lowMask) & highMask) + lowMask;
-                }
+    for (i = 1; i < total; i++) {
+        index = (u16)list[i];
+        src = collisionTriangles[index].p;
+        for (j = 0; j < 3; j++) {
+            if ((u32)src[j] > 0x80000000U) {
+                tri[j].x = src[j][0] - ((left + right) >> 1);
+                tri[j].y = src[j][1];
+                tri[j].z = src[j][2] - ((top + bottom) >> 1);
+            } else {
+                tri[j].x = 0.0f;
+                tri[j].y = 0.0f;
+                tri[j].z = 0.0f;
             }
-            i++;
-            cursor++;
-        } while (i != total);
+        }
+        if (func_15049260(*(Game76710CallArgs *)tri) == 0) {
+            count++;
+            output[count] = index;
+            if (initialized != 0) {
+                bound = (D_800DBE44[index].min - lowMask) & highMask;
+                if (bound < *outMin) {
+                    *outMin = bound;
+                }
+                bound = ((D_800DBE44[index].max + lowMask) & highMask) + lowMask;
+                if (*outMax < bound) {
+                    *outMax = bound;
+                }
+            } else {
+                initialized = 1;
+                *outMin = (D_800DBE44[index].min - lowMask) & highMask;
+                *outMax = ((D_800DBE44[index].max + lowMask) & highMask) + lowMask;
+            }
+        }
     }
     output[0] = count;
     return count;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_15002248 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_15002248.s")
 void func_15002560(void *node, void *next) {
     s32 offset;
     u8 *nextChild;

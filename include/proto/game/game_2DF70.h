@@ -35,6 +35,9 @@ void *func_15001DE0(s32, s32, s32, s32, s32, s16 *);
 #ifndef PROTO_SKIP_func_15002008
 void func_15002008(s32, s32, s32, s32, s16 *);
 #endif
+#ifndef PROTO_SKIP_func_15002248
+s32 func_15002248(s32, s32, s32, s32, s32 *, s32 *, s16 *, s16 **);
+#endif
 #ifndef PROTO_SKIP_func_15002560
 void func_15002560(void *, void *);
 #endif

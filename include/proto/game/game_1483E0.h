@@ -2,6 +2,8 @@
 #ifndef PROTO_GAME_GAME_1483E0_H
 #define PROTO_GAME_GAME_1483E0_H
 #include "types.h"
+struct D8BNPulseMesh;
+struct Game1483E0Mesh;
 struct Game1483E0Mover;
 struct Game1483E0Rotation;
 struct Game1483E0State;
@@ -39,8 +41,14 @@ void func_1511C638(void *);
 #ifndef PROTO_SKIP_func_1511CB2C
 void func_1511CB2C(s32, f32 *);
 #endif
+#ifndef PROTO_SKIP_func_1511D394
+void func_1511D394(struct D8BNPulseMesh *);
+#endif
 #ifndef PROTO_SKIP_func_1511D7BC
 void func_1511D7BC(struct Game1483E0WaveMesh *);
+#endif
+#ifndef PROTO_SKIP_func_1511D9E4
+void func_1511D9E4(struct Game1483E0Mesh *);
 #endif
 #ifndef PROTO_SKIP_func_1511DBC4
 void func_1511DBC4(void *);

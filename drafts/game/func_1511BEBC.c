@@ -1,28 +1,28 @@
-// func_1511BEBC (src/game/game_1483E0.c): stage 2: full=235 text=235 reloc=0 shape=45; D4B first pass (lift/platform: rider search over cameras then actors, timer in heights>>16, rest height in low 16). Frame 0x80 and callee-saved s0/s1 match; locals in target home order (pos[3] 0x74, base 0x72, state 0x5C, timer 0x48, radiusSq 0x44, flag4 0x40, count 0x3C, speed 0x38). 'callback = func_150DDED0; if (callback) callback(arg0);' gives the target's lui/addiu/beqz/jalr v0. Remaining: camera loop must be LFTR'd (target offset IV a0 += 0x9A0 compared with count*0x9A0 recomputed each pass, pointer IV a1 plus a cam copy v1; ours keeps i), radiusSq memory-resident and 40.0f in f18 (ours radiusSq f18), dist sum computed 'dz*dz + (dx*dx+dy*dy)' into f14, 'arg0->y = (s16)...' sll/sra in the init branch, flag4 t4 / flag8 t3 / base a3 registers. Externs used: D_800A31E4 (-729.0f), D_800A31E8 (1.3f).
-typedef struct D4BLiftRider {
+// func_1511BEBC (src/game/game_1483E0.c): stage 2: full=158 text=157 reloc=0 shape=57 (stored D4B draft was 235/shape 45; D8BN, base badb181a). Change: camera loop accesses rider through the pointer form ((T *)cameras + i)->rider and target through the index form ((T *)cameras)[i].target. Derived rule (uopt IV/LFTR): the target's camera loop keeps a PURE offset IV a0 += 0x9A0 used only by the LFTR'd test (count*0x9A0 recomputed in each latch path) plus a pointer IV a1 (cameras + i*0x9A0) and a copy v1 = a1 for the target access; one address form in both accesses (index form, pointer form, (u8 *)cameras + i*0x9A0, byte-offset IV loop, function- or block-scoped cam local: B1-B14 in .scratch/D8BN/vbebc) gives a single pointer IV and keeps i (a0 += 1); mixing the forms creates the offset IV (index form) and the pointer IV (pointer form) but i survives because the index-form access reads cameras + a0 (addu) instead of the pointer IV copy. Still open (unchanged from D4B): LFTR (i eliminated), radiusSq memory-resident/40.0f in f18, dist sum order dz*dz + (dx*dx+dy*dy) into f14, (s16) heights sll/sra in the init branch, flag4 t4 / flag8 t3 / base a3 colouring. Notes: .scratch/d8/D8BN_notes.md
+typedef struct D8BNLiftRider {
     u8 pad00[0x6B];
     u8 state;
     s16 x, y, z;
-} D4BLiftRider;
+} D8BNLiftRider;
 
-typedef struct D4BLiftActor {
+typedef struct D8BNLiftActor {
     u8 pad000[0x14];
     f32 x, y, z;
     u8 pad020[0xC6];
     s16 height;
     u8 pad0E8[0x234];
-    D4BLiftRider *rider;
+    D8BNLiftRider *rider;
     u8 pad320[0xC];
-} D4BLiftActor;
+} D8BNLiftActor;
 
-typedef struct D4BLiftCamera {
+typedef struct D8BNLiftCamera {
     u8 pad000[0x3D0];
-    D4BLiftActor *target;
-    D4BLiftRider *rider;
+    D8BNLiftActor *target;
+    D8BNLiftRider *rider;
     u8 pad3D8[0x5C8];
-} D4BLiftCamera;
+} D8BNLiftCamera;
 
-typedef struct D4BLift {
+typedef struct D8BNLift {
     u8 pad00[0x10];
     s16 x, y, z;
     u8 pad16[0x1E];
@@ -33,29 +33,29 @@ typedef struct D4BLift {
     s32 heights;
     s32 count;
     f32 speed;
-} D4BLift;
+} D8BNLift;
 
 extern s8 playerActorCount;
 extern s32 frameTicks;
 extern s32 currentLevel;
-extern D4BLiftActor actors[];
+extern D8BNLiftActor actors[];
 extern f32 D_800A31E4;
 extern f32 D_800A31E8;
 void actorPlaySound(s32, void *);
 void func_150DDED0(void *);
 s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 
-void func_1511BEBC(D4BLift *arg0) {
+void func_1511BEBC(D8BNLift *arg0) {
     f32 pos[3];
     s16 base;
-    D4BLiftActor *actor;
+    D8BNLiftActor *actor;
     f32 dx;
     f32 dy;
     f32 dz;
     s32 state;
     s32 i;
     s32 flag8;
-    D4BLiftActor *found;
+    D8BNLiftActor *found;
     void (*callback)(void *);
     s32 timer;
     f32 radiusSq;
@@ -91,8 +91,8 @@ void func_1511BEBC(D4BLift *arg0) {
     pos[2] = arg0->z;
     if (state != 3 && state != 1) {
         for (i = 0; i < playerActorCount; i++) {
-            if (((D4BLiftCamera *)cameras)[i].rider->state < 4) {
-                actor = ((D4BLiftCamera *)cameras)[i].target;
+            if (((D8BNLiftCamera *)cameras + i)->rider->state < 4) {
+                actor = ((D8BNLiftCamera *)cameras)[i].target;
                 if (actor->y + 40.0f < pos[1]) {
                     dy = actor->y + actor->height - pos[1];
                     dz = actor->z - pos[2];

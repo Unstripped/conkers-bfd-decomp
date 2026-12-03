@@ -10,60 +10,37 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_150499A0 CURRENT (3906) */
-void func_150499A0(void *arg0, void *arg1) {
-    f32 (*input)[4];
-    f32 (*output)[4];
-    f32 a, b, c, d, e, f, g, h, i;
+typedef struct D8BJMtx {
+    f32 xx, xy, xz, xw;
+    f32 yx, yy, yz, yw;
+    f32 zx, zy, zz, zw;
+    f32 wx, wy, wz, ww;
+} D8BJMtx;
+
+void func_150499A0(D8BJMtx *input, D8BJMtx *output) {
     f32 reciprocal;
 
-    input = arg0;
-    output = arg1;
-    a = input[0][0];
-    e = input[1][1];
-    i = input[2][2];
-    b = input[0][1];
-    f = input[1][2];
-    g = input[2][0];
-    c = input[0][2];
-    d = input[1][0];
-    h = input[2][1];
-
-    reciprocal = 1.0f / (((((((a * e) * i) + ((b * f) * g)) +
-                             ((c * d) * h)) - ((c * e) * g)) -
-                           ((b * d) * i)) - ((a * f) * h));
-
-    output[0][0] = ((e * i) - (h * f)) * reciprocal;
-    output[1][0] = ((input[1][2] * input[2][0]) -
-                     (input[2][2] * input[1][0])) * reciprocal;
-    output[2][0] = ((input[1][0] * input[2][1]) -
-                     (input[2][0] * input[1][1])) * reciprocal;
-    output[0][1] = ((input[0][2] * input[2][1]) -
-                     (input[2][2] * input[0][1])) * reciprocal;
-    output[1][1] = ((input[0][0] * input[2][2]) -
-                     (input[2][0] * input[0][2])) * reciprocal;
-    output[2][1] = ((input[0][1] * input[2][0]) -
-                     (input[2][1] * input[0][0])) * reciprocal;
-    output[0][2] = ((input[0][1] * input[1][2]) -
-                     (input[1][1] * input[0][2])) * reciprocal;
-    output[1][2] = ((input[0][2] * input[1][0]) -
-                     (input[1][2] * input[0][0])) * reciprocal;
-    output[2][2] = ((input[0][0] * input[1][1]) -
-                     (input[1][0] * input[0][1])) * reciprocal;
-
-    output[3][0] = -((output[2][0] * input[3][2]) +
-                     ((input[3][0] * output[0][0]) +
-                      (input[3][1] * output[1][0])));
-    output[3][1] = -((output[2][1] * input[3][2]) +
-                     ((input[3][0] * output[0][1]) +
-                      (input[3][1] * output[1][1])));
-    output[3][3] = 1.0f;
-    output[0][3] = 0.0f;
-    output[1][3] = 0.0f;
-    output[2][3] = 0.0f;
-    output[3][2] = -((output[2][2] * input[3][2]) +
-                     ((input[3][0] * output[0][2]) +
-                      (input[3][1] * output[1][2])));
+    reciprocal = input->xx * input->yy * input->zz;
+    reciprocal += input->xy * input->yz * input->zx;
+    reciprocal += input->xz * input->yx * input->zy;
+    reciprocal -= input->xz * input->yy * input->zx;
+    reciprocal -= input->xy * input->yx * input->zz;
+    reciprocal -= input->xx * input->yz * input->zy;
+    reciprocal = 1.0f / reciprocal;
+    output->xx = (input->yy * input->zz - input->zy * input->yz) * reciprocal;
+    output->yx = (input->yz * input->zx - input->zz * input->yx) * reciprocal;
+    output->zx = (input->yx * input->zy - input->zx * input->yy) * reciprocal;
+    output->xy = (input->xz * input->zy - input->zz * input->xy) * reciprocal;
+    output->yy = (input->xx * input->zz - input->zx * input->xz) * reciprocal;
+    output->zy = (input->xy * input->zx - input->zy * input->xx) * reciprocal;
+    output->xz = (input->xy * input->yz - input->yy * input->xz) * reciprocal;
+    output->yz = (input->xz * input->yx - input->yz * input->xx) * reciprocal;
+    output->zz = (input->xx * input->yy - input->yx * input->xy) * reciprocal;
+    output->wx = -(output->zx * input->wz + (input->wx * output->xx + input->wy * output->yx));
+    output->wy = -(output->zy * input->wz + (input->wx * output->xy + input->wy * output->yy));
+    output->wz = -(output->zz * input->wz + (input->wx * output->xz + input->wy * output->yz));
+    output->ww = 1.0f;
+    output->xw = 0.0f;
+    output->yw = 0.0f;
+    output->zw = 0.0f;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_150499A0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_76E50/func_150499A0.s")

@@ -92,9 +92,42 @@ void func_1000DE1C(s32, s32);
 void func_15179FE0(u8, s16, s16, s16, s8, u16, u16, u8, u8, u8, s32);
 extern s32 D_800887F4;
 extern f32 D_800A04D0, D_800A04D4;
-extern u8 *cameras;
+extern struct108 *cameras;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_F4D20/func_150C79BC.s")
+void func_150C79BC(s32 arg0) {
+    s32 x;
+    s32 dy;
+    s32 z;
+    s32 dist;
+    u32 rnd;
+    u8 angle;
+
+    x = (s32)cameras[arg0].x_position + 0x972;
+    dy = (s32)cameras[arg0].y_position - 0x9C4;
+    z = (s32)cameras[arg0].z_position - 0x6EF;
+    if (dy >= -0xC7 && x * x + z * z < 0x15F900) {
+        if (D_800887F4 == 0) {
+            func_1000D96C(0x5F, 0xF, 6);
+            func_1000DE1C(0x10, 4);
+            D_800887F4 = 1;
+        }
+    } else if (D_800887F4 != 0) {
+        func_1000D96C(0xF, 0x5F, 4);
+        func_1000D96C(0x10, 0, 3);
+        D_800887F4 = 0;
+    }
+    dy = (s32)cameras[arg0].y_position - 0x62F;
+    if (dy < 0 && x * x + z * z < 0xC5C10 && (randomU32() & 0xFFFF) < 0x2000) {
+        dist = randomU32() % 900;
+        angle = randomU32();
+        x = func_150489B0(angle) * (f32)dist + D_800A04D0;
+        z = func_15048A40(angle) * (f32)dist + D_800A04D4;
+        rnd = randomU32();
+        func_15179FE0((s32)((f32)((rnd & 0xFFFF) * 2) * (1.0f / 65536.0f)), x, 0x62F, z,
+            7, 0x4B0, 0x25, 0xA, 0x1E, 3, 8);
+    }
+}
+
 typedef struct GameF4D20State7C90 {
     u8 pad0[0x1C];
     Gfx *displayList;

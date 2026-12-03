@@ -1,4 +1,11 @@
-// func_1511B7D4 (src/game/game_1483E0.c): stage 4: full=62 text=60 reloc=2 shape=28 (D4B draft, unchanged by D8AS). Frame facts from the target: pairs is the first local (home 0x8C, stored in the flags==0 arm and reloaded at the join), exactly 10 named words between pairs and neighbors[2] (0x5C), 3 words below. Loop diff: offset/src pointer/count-- copy registers (target a2/a0/a0 copy, ours v1/v0/v0) and the out-pointer chain order. Deferred CONKER block stripped from the copy (content = CURRENT 3548 candidate in git ff8414cb). Not re-attempted this pass beyond scoring (budget went to the three closer functions).
+// func_1511B7D4 (src/game/game_1483E0.c): stage 4: full=60 text=58 reloc=2 shape=27 (D8BE, base ffea265c; was 62). Loop rewritten as y = src->y; x = src->x; y -= dy; x -= dx; (split statements give the target's 'lh v1,2(a0); subu v1,v1,s2' load-into-candidate shape; z/rotated_y/out as before). uopt_trace -l5: x, src (mesh->source + pairs[0]*16) and y are all single-block candidates with adjsave 40 and colour in candidate-index order (x v0, src v1, y a0); the target needs x v0, y v1, src a0, z a1, offset a2, then the count-- cfe temp (M -60) a0 / updates load v0 - i.e. y must outrank src (higher savings or lower index). Nested/comma assignments and statement permutations (24 orders) do not reorder them. Deferred CONKER block stripped from the copy (content = git ffea265c).
+f32 func_15047C00(f32);
+f32 func_15047D60(f32);
+extern u8 D_800A2F70;
+extern u8 D_800A2F71[];
+extern f32 D_800A31CC;
+extern u8 drawBufferIndex;
+
 typedef struct Game1483E0RotateVertex {
     s16 x, y, z;
     u8 pad06[0xA];
@@ -18,6 +25,7 @@ typedef struct Game1483E0RotateMesh {
     s32 updates;
     f32 previous[2];
 } Game1483E0RotateMesh;
+
 void func_1511B7D4(Game1483E0RotateMesh *mesh) {
     u8 *pairs;
     s32 count;
@@ -28,7 +36,7 @@ void func_1511B7D4(Game1483E0RotateMesh *mesh) {
     f32 cosine;
     f32 scale;
     s32 y;
-    s32 offset;
+    s32 x;
     s32 rotated_y;
     Game1483E0RotateMesh *neighbors[2];
     s16 z;
@@ -55,11 +63,13 @@ void func_1511B7D4(Game1483E0RotateMesh *mesh) {
                 dy = neighbors[pairs[1]]->y - mesh->y;
                 sine = func_15047D60(angle);
                 cosine = func_15047C00(angle);
-                offset = pairs[0] * 0x10;
-                y = ((Game1483E0RotateVertex *)((u8 *)mesh->source + offset))->y - dy;
-                z = ((Game1483E0RotateVertex *)((u8 *)mesh->source + offset))->z + mesh->z;
-                rotated_y = (s32)(y * cosine - (((Game1483E0RotateVertex *)((u8 *)mesh->source + offset))->x - dx) * sine) + dy + mesh->y;
-                ((Game1483E0RotateVertex *)((u8 *)mesh->buffers[drawBufferIndex] + offset))->x = (s32)(y * sine + (((Game1483E0RotateVertex *)((u8 *)mesh->source + offset))->x - dx) * cosine) + dx + mesh->x;
+                x = ((Game1483E0RotateVertex *)((u8 *)mesh->source + pairs[0] * 0x10))->x;
+                z = ((Game1483E0RotateVertex *)((u8 *)mesh->source + pairs[0] * 0x10))->z + mesh->z;
+                y = ((Game1483E0RotateVertex *)((u8 *)mesh->source + pairs[0] * 0x10))->y;
+                x -= dx;
+                y -= dy;
+                rotated_y = (s32)(y * cosine - x * sine) + dy + mesh->y;
+                ((Game1483E0RotateVertex *)((u8 *)mesh->buffers[drawBufferIndex] + pairs[0] * 0x10))->x = (s32)(y * sine + x * cosine) + dx + mesh->x;
                 pairs += 2;
                 mesh->buffers[drawBufferIndex][pairs[-2]].y = rotated_y;
                 mesh->buffers[drawBufferIndex][pairs[-2]].z = z;

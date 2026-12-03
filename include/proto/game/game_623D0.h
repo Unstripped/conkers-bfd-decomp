@@ -16,6 +16,9 @@ void *func_150356C8(void);
 #ifndef PROTO_SKIP_func_15035714
 s32 func_15035714(s32, u8 *, u8 *, f32);
 #endif
+#ifndef PROTO_SKIP_func_15035808
+void func_15035808(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+#endif
 #ifndef PROTO_SKIP_func_15035D6C
 Gfx *func_15035D6C(Gfx *, u8 *, s32, s32, s32);
 #endif
