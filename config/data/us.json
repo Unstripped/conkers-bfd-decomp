@@ -1296,8 +1296,18 @@
         }
       },
       {
+        "address": "0x8009F4A4",
+        "section": ".rodata.ccd00_0",
+        "owner": {
+          "sources": [
+            "src/game/game_CCD00.c",
+            "src/done/game/game_CCD00.c"
+          ]
+        }
+      },
+      {
         "address": "0x8009F500",
-        "section": ".rodata",
+        "section": ".rodata.ccd00_5c",
         "owner": {
           "sources": [
             "src/game/game_CCD00.c",

@@ -29,3 +29,15 @@ With the function written as C (`switch` with those twenty cases; continue unit 
 no alignment bytes, and every relocated word equal to the ROM word. The section ends at `0x8009F550`, where
 game_CD860's constants start. `config/game/us-rodata.ld` maps it as `.game_rodata_ccd00 0x8009F500 (INFO)` with an
 exact 0x50 size assertion and `__game_rodata_ccd00_payload_size = 0x50`; `config/data/us.json` records the owner.
+
+## func_1509F850 table and the game_CCD00 split (continue unit 2026-12-02)
+
+`func_1509F850` (text base `0x1509F850`) dispatches `switch (arg1)` cases 1..23 through `jtbl_8009F4A4_game` (HI16 at
+object `.text` 0x24, LO16 at 0x2C), the 23 words directly before the table above. The checksum-validated ROM holds at
+`0x8009F4A4`: `1509F908 1509F888 1509F968 1509F9F8 1509F9C0 1509FA24 1509FA38 1509FA68 1509FAA8 1509FB28 1509FB38
+1509FBC4 1509FC0C 1509FC1C 1509FC38 1509FC94 1509FCE8 1509FD10 1509FD6C 1509FD98 1509FDA8 1509FDB8 1509FDD0`. With the
+function in C (continue unit 2026-12-02, D8AC) the object `.rodata` is 0xB0 bytes: both tables (0x5C + 0x50, every
+relocated word equal to its ROM word) and four zero alignment bytes that would overlap game_CD860's constants at
+`0x8009F550`. `scripts/split_game_rodata.py` therefore splits it into `.rodata.ccd00_0` (0x5C at `0x8009F4A4`,
+sites 0x24 / 0x2C) and `.rodata.ccd00_5c` (0x50 at `0x8009F500`, func_1509FE0C's sites 0x5DC / 0x5E4), each mapped
+with an exact size assertion.
