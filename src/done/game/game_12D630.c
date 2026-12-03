@@ -8,17 +8,21 @@
 
 void func_15100180(void *arg0) {
     struct {
-        void *sp18;
-        u8 sp1C;
-    } sp;
+        void *actor;
+        u8 field4;
+    } message;
 
-    sp.sp18 = arg0;
-    sp.sp1C = *(u8 *)((u8 *)arg0 + 0x3B);
-    func_151494E0(&sp, 0x48);
+    message.actor = arg0;
+    message.field4 = *(u8 *)((u8 *)arg0 + 0x3B);
+    func_151494E0(&message, 0x48);
 }
 typedef struct {
-    u8 pad0[0x3B];
+    s32 field0;
+    u8 field4;
+    u8 pad5[0x36];
     u8 field3B;
+    u8 pad3C[0x2DC];
+    s32 field318;
 } Game12D630Actor;
 
 typedef struct {
@@ -44,34 +48,34 @@ void func_151001B4(Game12D630Actor *arg0) {
 }
 void func_15149514(s32, u8, s32, s32, s32);
 void func_15100230(void *arg0, void *arg1, u8 arg2) {
-    u8 *temp_a2;
+    u8 *packet;
 
-    temp_a2 = (u8 *)arg0 + 0x28;
+    packet = (u8 *)arg0 + 0x28;
     if (arg2 == 0x48) {
-        if (*(s32 *)temp_a2 == *(s32 *)arg1) {
+        if (*(s32 *)packet == *(s32 *)arg1) {
             goto hit;
         }
-        if (temp_a2[4] == ((u8 *)arg1)[4]) {
+        if (packet[4] == ((u8 *)arg1)[4]) {
         hit:
             effectNodeDestroy(arg0);
         }
     } else {
-        func_15149514((s32) arg1, arg2, (s32) temp_a2, (s32) (temp_a2 + 4), (s32) arg0);
+        func_15149514((s32) arg1, arg2, (s32) packet, (s32) (packet + 4), (s32) arg0);
     }
 }
 extern s32 frameTicks;
 
 void func_151002BC(u8 *arg0) {
-    u8 *temp_v1;
-    u8 *temp_v0;
+    Game12D630EffectPacket *packet;
+    Game12D630Actor *actor;
 
-    temp_v0 = arg0 + 0x28;
-    temp_v1 = (void *)(*(void **)temp_v0);
-    if ((*(s32 *)((u8 *)temp_v1 + 0) == 0) || ((*(u8 *)((u8 *)temp_v1 + 4) == 0xFF)) || (*(u8 *)((u8 *)temp_v0 + 4) != *(u8 *)((u8 *)temp_v1 + 0x3B))) {
-        *(s16 *)((u8 *)arg0 + 0xE) = -1;
+    packet = (Game12D630EffectPacket *)(arg0 + 0x28);
+    actor = packet->actor;
+    if (actor->field0 == 0 || actor->field4 == 0xFF || actor->field3B != packet->field4) {
+        *(s16 *)(arg0 + 0xE) = -1;
         return;
     }
-    if (*(s32 *)((u8 *)temp_v1 + 0x318) != 0) {
-        *(s16 *)((u8 *)temp_v0 + 6) = (s16) (*(s16 *)((u8 *)temp_v0 + 6) - frameTicks);
+    if (actor->field318 != 0) {
+        packet->field6 -= frameTicks;
     }
 }

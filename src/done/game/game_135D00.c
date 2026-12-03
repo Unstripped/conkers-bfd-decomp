@@ -148,17 +148,19 @@ extern f32 D_800A247C;
 extern f32 frameDelta;
 
 s32 func_15108AB4(u8 *arg0) {
-    u8 *temp_s0;
+    u8 *cursor;
+    Game135D00Parameters *state;
 
-    temp_s0 = arg0;
-    temp_s0 += *(s32 *)(arg0 + 0x50);
-    temp_s0 += 0xF8;
-    *(f32 *)(temp_s0 + 8) = *(f32 *)(temp_s0 + 8) + (D_800A2470 * frameDelta);
-    *(f32 *)(temp_s0 + 0xC) += D_800A2474 * frameDelta;
-    *(f32 *)(temp_s0 + 8) = wrapAngle(*(f32 *)(temp_s0 + 8));
-    *(f32 *)(temp_s0 + 0xC) = wrapAngle(*(f32 *)(temp_s0 + 0xC));
-    *(f32 *)temp_s0 = func_15047D60(*(f32 *)(temp_s0 + 8)) * D_800A2478;
-    *(f32 *)(temp_s0 + 4) = func_15047D60(*(f32 *)(temp_s0 + 0xC)) * D_800A247C;
+    cursor = arg0;
+    cursor += *(s32 *)(arg0 + 0x50);
+    cursor += 0xF8;
+    state = (Game135D00Parameters *)cursor;
+    state->values[2] += D_800A2470 * frameDelta;
+    state->values[3] += D_800A2474 * frameDelta;
+    state->values[2] = wrapAngle(state->values[2]);
+    state->values[3] = wrapAngle(state->values[3]);
+    state->values[0] = func_15047D60(state->values[2]) * D_800A2478;
+    state->values[1] = func_15047D60(state->values[3]) * D_800A247C;
     func_15108B80(arg0);
     func_15108BC0(arg0);
     return 1;
@@ -166,37 +168,47 @@ s32 func_15108AB4(u8 *arg0) {
 extern s32 frameTicks;
 
 void func_15108B80(u8 *arg0) {
-    u8 *temp_v0;
+    u8 *cursor;
+    Game135D00Parameters *state;
 
-    temp_v0 = arg0;
-    temp_v0 += *(s32 *)(arg0 + 0x50);
-    temp_v0 += 0xF8;
-    if (*(s32 *)(temp_v0 + 0x14) != 0x3E7) {
-        *(u32 *)(temp_v0 + 0x1C) -= (u32)frameTicks;
-        if (*(s32 *)(temp_v0 + 0x1C) < 0) {
-            *(s32 *)((u8 *)temp_v0 + 0x14) = 0x3E7;
+    cursor = arg0;
+    cursor += *(s32 *)(arg0 + 0x50);
+    cursor += 0xF8;
+    state = (Game135D00Parameters *)cursor;
+    if (state->lifetime != 999) {
+        state->field1C -= frameTicks;
+        if (state->field1C < 0) {
+            state->lifetime = 999;
         }
     }
 }
 extern u8 D_800C35EA;
-extern s32 D_800C3958;
+typedef struct {
+    u8 pad0[4];
+    f32 height;
+    u8 pad8[0x3C];
+} Game135D00HeightEntry;
+
+extern void *D_800C3958;
 
 void func_15108BC0(u8 *arg0) {
-    s32 temp_v1;
-    u8 *temp_v0;
+    u8 *cursor;
+    Game135D00Parameters *state;
+    s32 index;
 
-    temp_v0 = arg0;
-    temp_v0 += *(s32 *)(arg0 + 0x50);
-    temp_v1 = *(s32 *)((u8 *)temp_v0 + 0x10C);
-    temp_v0 += 0xF8;
-    if (temp_v1 == 0x3E7) {
-        *(f32 *)(temp_v0 + 0x10) = 226.0f;
+    cursor = arg0;
+    cursor += *(s32 *)(arg0 + 0x50);
+    cursor += 0xF8;
+    state = (Game135D00Parameters *)cursor;
+    index = state->lifetime;
+    if (index == 999) {
+        state->values[4] = 226.0f;
     } else if (D_800C35EA == 1) {
-        u8 *entry = ((u8 (*)[0x44])D_800C3958)[temp_v1];
+        Game135D00HeightEntry *entry = (Game135D00HeightEntry *)D_800C3958 + index;
 
-        *(f32 *)(temp_v0 + 0x10) = *(f32 *)(entry + 4);
+        state->values[4] = entry->height;
     } else {
-        *(f32 *)(temp_v0 + 0x10) = 226.0f;
+        state->values[4] = 226.0f;
     }
 }
 /* Call context: func_15047D60: unique active project prototype */
@@ -206,23 +218,25 @@ extern f32 D_800A2488;
 extern f32 D_800A248C;
 
 s32 func_15108C38(u8 *arg0) {
-    u8 *temp_s0;
+    u8 *cursor;
+    Game135D00Parameters *state;
 
-    temp_s0 = arg0;
-    temp_s0 += *(s32 *)(arg0 + 0x50);
-    temp_s0 += 0xF8;
-    *(f32 *)((u8 *)temp_s0 + 8) = (f32) (*(f32 *)((u8 *)temp_s0 + 8) + (D_800A2480 * frameDelta));
-    *(f32 *)((u8 *)temp_s0 + 0xC) = (f32) (*(f32 *)((u8 *)temp_s0 + 0xC) + (D_800A2484 * frameDelta));
-    *(f32 *)((u8 *)temp_s0 + 8) = wrapAngle(*(f32 *)((u8 *)temp_s0 + 8));
-    *(f32 *)((u8 *)temp_s0 + 0xC) = wrapAngle(*(f32 *)((u8 *)temp_s0 + 0xC));
-    *(f32 *)((u8 *)temp_s0 + 0) = (f32) (func_15047D60(*(f32 *)((u8 *)temp_s0 + 8)) * D_800A2488);
-    *(f32 *)((u8 *)temp_s0 + 4) = (f32) (func_15047D60(*(f32 *)((u8 *)temp_s0 + 0xC)) * D_800A248C);
+    cursor = arg0;
+    cursor += *(s32 *)(arg0 + 0x50);
+    cursor += 0xF8;
+    state = (Game135D00Parameters *)cursor;
+    state->values[2] += D_800A2480 * frameDelta;
+    state->values[3] += D_800A2484 * frameDelta;
+    state->values[2] = wrapAngle(state->values[2]);
+    state->values[3] = wrapAngle(state->values[3]);
+    state->values[0] = func_15047D60(state->values[2]) * D_800A2488;
+    state->values[1] = func_15047D60(state->values[3]) * D_800A248C;
     func_15108B80(arg0);
     func_15108BC0(arg0);
-    if (*(u8 *)((u8 *)temp_s0 + 0x20) != 0) {
-        *(s8 *)((u8 *)arg0 + 0x12) = 4;
+    if (state->field20 != 0) {
+        *(s8 *)(arg0 + 0x12) = 4;
     } else {
-        *(s8 *)((u8 *)arg0 + 0x12) = 2;
+        *(s8 *)(arg0 + 0x12) = 2;
     }
     return 1;
 }
@@ -246,8 +260,7 @@ s32 func_15108D24(u8 *arg0, s32 arg1) {
     source = arg0;
     source += *(s32 *)(arg0 + 0x50);
     source += 0xF8;
-    func_150A8050(matrix, *(f32 *)(source + 0), 0.0f,
-                  *(f32 *)(source + 4));
+    func_150A8050(matrix, *(f32 *)source, 0.0f, *(f32 *)(source + 4));
     matrix[13] = *(f32 *)(source + 0x10);
     matrix[0] *= D_800A2490;
     matrix[1] *= D_800A2490;
@@ -277,7 +290,7 @@ s32 func_15108E10(u8 *arg0) {
     base = *(u8 **)(arg0 + 0x18);
     state = base;
     state += *(s32 *)(base + 0x50) + 0xF8;
-    func_150A8050(matrix, *(f32 *)(state + 0), 0.0f, *(f32 *)(state + 4));
+    func_150A8050(matrix, *(f32 *)state, 0.0f, *(f32 *)(state + 4));
     matrix[13] = *(f32 *)(state + 0x10);
     scale = D_800A2494;
     matrix[0] *= scale;
@@ -337,25 +350,27 @@ void func_15108FFC(s32 arg0, s32 arg1, u8 arg2) {
     effectBroadcastMessage(&descriptor, 2, &message, 0x1D);
 }
 void func_15109064(u8 *arg0, u8 *arg1, u8 arg2) {
-    u8 *temp_v0;
+    u8 *cursor;
+    Game135D00Parameters *state;
 
-    temp_v0 = arg0;
-    temp_v0 += *(s32 *)(arg0 + 0x50);
-    temp_v0 += 0xF8;
+    cursor = arg0;
+    cursor += *(s32 *)(arg0 + 0x50);
+    cursor += 0xF8;
+    state = (Game135D00Parameters *)cursor;
     switch (arg2) {
     case 29: {
-        s32 *src = (s32 *)arg1;
+        Game135D00DispatchMessage *message = (Game135D00DispatchMessage *)arg1;
 
-        *(s32 *)(temp_v0 + 0x14) = src[0];
-        *(u8 *)(temp_v0 + 0x18) = arg1[8];
-        *(s32 *)(temp_v0 + 0x1C) = src[1];
+        state->lifetime = message->arg0;
+        state->field18 = message->arg2;
+        state->field1C = message->arg1;
     }
         break;
     case 30:
-        if (*(u8 *)(temp_v0 + 0x20) != 0) {
-            *(u8 *)(temp_v0 + 0x20) = 0;
+        if (state->field20 != 0) {
+            state->field20 = 0;
         } else {
-            *(u8 *)(temp_v0 + 0x20) = 1;
+            state->field20 = 1;
         }
         break;
     }
@@ -363,10 +378,10 @@ void func_15109064(u8 *arg0, u8 *arg1, u8 arg2) {
 extern Game135D00DispatchDescriptor D_80088C58;
 
 void func_151090DC(void) {
-    Game135D00DispatchDescriptor sp18;
+    Game135D00DispatchDescriptor descriptor;
 
-    sp18 = D_80088C58;
-    effectBroadcastMessage(&sp18, 2, 0, 0x1E);
+    descriptor = D_80088C58;
+    effectBroadcastMessage(&descriptor, 2, 0, 0x1E);
 }
 typedef struct Game109120Vertex {
     s16 x, y, z, flag;
@@ -396,7 +411,7 @@ s32 func_15109120(u8 *arg0, s16 arg1) {
     state = arg0;
     state += *(s32 *)(arg0 + 0x50);
     state += 0xF8;
-    func_150A8050(matrix, *(f32 *)(state + 0), 0.0f, *(f32 *)(state + 4));
+    func_150A8050(matrix, *(f32 *)state, 0.0f, *(f32 *)(state + 4));
     matrix[13] = *(f32 *)(state + 0x10);
     matrix[0] *= 0.157f;
     matrix[1] *= 0.157f;
