@@ -1420,12 +1420,10 @@ void func_1508B20C(f32 x, f32 y, f32 z, f32 radius) {
         }
     }
 }
-#ifdef NON_MATCHING
 void func_1508B2A8(u8 arg0, u8 *state) {
     u8 *entry;
     s32 i;
     s32 neighborIndex;
-    u8 neighbor;
     u8 *mark;
     f32 dx;
     f32 dz;
@@ -1444,19 +1442,17 @@ void func_1508B2A8(u8 arg0, u8 *state) {
         }
     } else {
         for (i = 0; i < 5; i++) {
-            neighbor = entry[9 + i];
-            neighborIndex = neighbor & 0xFF;
-            if (neighbor != 0xFF &&
-                !(((u8 *)state + (neighborIndex >> 3))[0x36] & (1 << (neighborIndex & 3)))) {
-                func_1508B2A8(neighbor, state);
+            if (entry[9 + i] != 0xFF) {
+                neighborIndex = entry[9 + i] & 0xFF;
+                if (i && i) {} // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
+                if (!(((u8 *)state + (neighborIndex >> 3))[0x36] & (1 << (neighborIndex & 3)))) {
+                    func_1508B2A8(entry[9 + i], state);
+                }
             }
         }
     }
 }
-#else
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508B2A8.s")
-#endif
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508B3F8.s")
 s32 func_1508C5B8(s32, s32);
 void func_1508A1BC(void);
@@ -1548,59 +1544,54 @@ s32 func_1508B9BC(void) {
 f32 randomUnitFloat(void);
 extern s8 playerActorCount;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_1508BC20 CURRENT (3749) */
 void func_1508BC20(void) {
+    s32 row;
+    s32 count;
+    f32 roll;
+    s32 index;
+    s32 direction;
+    s32 brightness;
+    s32 baseStep;
+    s32 step;
+    s32 i;
+    u8 *output;
     s8 used[16];
-    f32 countFloat;
-    s32 count, divisor, baseStep, row;
-    s32 index, direction, brightness, step, written;
-    s8 *output, *cursor, *mark;
 
     count = playerActorCount;
-    output = (s8 *)D_800D23B0 + 0x15B4;
-    divisor = count >> 1;
-    if (divisor < 2) divisor = 2;
-    baseStep = 0xAA / divisor;
+    output = (u8 *)D_800D23B0 + 0x15B4;
+    i = count >> 1;
+    if (i < 2) i = 2;
+    baseStep = 0xAA / i;
     row = 0;
     if (count > 0) {
-        countFloat = count;
         do {
-            cursor = used;
+            roll = count;
+            for (i = 0; i < 16; i++) used[i] = 0;
             direction = -1;
             brightness = 0x55;
             step = baseStep;
-            do {
-                *cursor++ = 0;
-            } while (cursor != used + 16);
-            index = (s32)(randomUnitFloat() * countFloat);
-            if (randomUnitFloat() > 0.5f) direction = 1;
-            mark = used + index;
-            written = 0;
+            index = (s32)(randomUnitFloat() * roll);
+            roll = randomUnitFloat();
             row++;
-            while (*mark != 0) {
+            if (roll > 0.5f) direction = 1;
+            while (used[index] != 0) {
                 index += direction;
                 if (index < 0) index = count - 1;
                 if (index >= count) index = 0;
-                mark = used + index;
             }
-            *mark = 1;
-            if (count > 0) {
-                do {
-                    if (brightness < 0x100) output[index] = brightness;
-                    else output[index] = 0xFF;
-                    index++;
-                    brightness += step;
-                    if (index >= count) index = 0;
-                    written++;
-                    if (brightness >= 0x100) step = -step;
-                } while (written != count);
+            used[index] = 1;
+            for (i = 0; i < count; i++) {
+                if (brightness < 0x100) output[index] = brightness;
+                else output[index] = 0xFF;
+                index++;
+                if (index >= count) index = 0;
+                brightness += step;
+                if (brightness >= 0x100) step = -step;
             }
             output += 0x10;
         } while (row != count);
     }
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_1508BC20 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508BC20.s")
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_1508BF14 CURRENT (4799) */
 s32 func_1508BF14(void) {

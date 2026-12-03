@@ -108,8 +108,14 @@ void func_1508B1D4(s32);
 #ifndef PROTO_SKIP_func_1508B20C
 void func_1508B20C(f32, f32, f32, f32);
 #endif
+#ifndef PROTO_SKIP_func_1508B2A8
+void func_1508B2A8(u8, u8 *);
+#endif
 #ifndef PROTO_SKIP_func_1508B9BC
 s32 func_1508B9BC(void);
+#endif
+#ifndef PROTO_SKIP_func_1508BC20
+void func_1508BC20(void);
 #endif
 #ifndef PROTO_SKIP_func_1508C194
 s32 func_1508C194(s32);
