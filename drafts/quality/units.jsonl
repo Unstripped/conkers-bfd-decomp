@@ -267,3 +267,4 @@
 {"type": "unit", "t": "2026-12-03T15:13:04Z", "unit": "2026-12-02: cleanup Cleanfunc_15123568", "commit": "882e2cbada0056246bdd4375a60bf308c8ad8dc3"}
 {"type": "unit", "t": "2026-12-03T15:22:25Z", "unit": "2026-12-02: continue unit close carry", "commit": "501e1d471c3ddc1624769bb90e45a0e9e7539c45"}
 {"type": "unit", "t": "2026-12-03T15:55:32Z", "unit": "2026-12-02: continue unit close re-review", "commit": "b71477aca102b11d57156f5e33f327fd0999fbbb"}
+{"type": "unit", "t": "2026-12-03T16:51:45Z", "unit": "2026-12-03: names window R1 (enums, fields, globals)", "commit": "92546b9845a652e1570028412421775cf84f377a"}
