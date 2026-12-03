@@ -51,8 +51,8 @@ typedef struct Game44C40Node {
 void func_1509B4A0(s16, s32);
 Game44C40Node *flagNodeFind(s16);
 extern s32 currentLevel;
-extern u8 D_800D2F3C;
-extern s16 *D_800D2F40;
+extern u8 levelFlagCount;
+extern s16 *levelFlagIds;
 
 void func_15017868(void) {
     s32 index;
@@ -61,15 +61,15 @@ void func_15017868(void) {
 
     index = 0;
     offset = 0;
-    if ((s32) D_800D2F3C > 0) {
+    if ((s32) levelFlagCount > 0) {
         do {
-            node = flagNodeFind(*(s16 *) ((u8 *) D_800D2F40 + offset));
+            node = flagNodeFind(*(s16 *) ((u8 *) levelFlagIds + offset));
             if ((node != 0) && (node->flags & 0x1000)) {
                 node->value = (s16) currentLevel;
             }
             index += 1;
             offset += 2;
-        } while (index < (s32) D_800D2F3C);
+        } while (index < (s32) levelFlagCount);
     }
     flagNodesUnload(0);
     func_1509B4A0(*(s16 *) ((u8 *) &currentLevel + 2), 1);
@@ -90,7 +90,7 @@ s32 func_1502B7F0(s32 *, s32, ...);
 extern u32 scenePointCount;
 extern s32 scenePointTable;
 extern u8 D_800D30D0[];
-extern u8 D_800D30F0[];
+extern u8 scenePointActorInsideMasks[];
 extern s32 *D_800D3270;
 extern s32 D_800D3274;
 
@@ -142,7 +142,7 @@ void func_15017930(s32 arg0) {
             }
         }
     }
-    func_100226F0(D_800D30F0, 0x180);
+    func_100226F0(scenePointActorInsideMasks, 0x180);
     func_100226F0(D_800D30D0, 0x20);
 }
 

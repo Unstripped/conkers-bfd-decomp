@@ -8,15 +8,31 @@
 
 extern u8 ambientParticleGustTimer;
 extern u8 ambientParticleGustStrength;
+enum AmbientParticleRequest {
+    AMBIENT_REQUEST_FADE = 0,
+    AMBIENT_REQUEST_CLEAR = 1,
+    AMBIENT_REQUEST_DESTROY = 2,
+    AMBIENT_REQUEST_TIMED = 3,
+    AMBIENT_REQUEST_CONTINUOUS = 4
+};
+
 extern u8 ambientParticleRequest;
 extern s16 ambientParticleCount;
 extern void **ambientParticleNodes;
 extern s16 D_800DD444;
+enum AmbientParticleState {
+    AMBIENT_PARTICLE_IDLE = 0,
+    AMBIENT_PARTICLE_FILLING = 1,
+    AMBIENT_PARTICLE_ACTIVE = 2,
+    AMBIENT_PARTICLE_FADING = 3,
+    AMBIENT_PARTICLE_CLEARING = 4
+};
+
 extern s8 ambientParticleState;
 
 void ambientParticlesInit(void) {
-    ambientParticleRequest = 0;
-    ambientParticleState = 0;
+    ambientParticleRequest = AMBIENT_REQUEST_FADE;
+    ambientParticleState = AMBIENT_PARTICLE_IDLE;
     D_800DD444 = 0x258;
     ambientParticleGustTimer = 0xF0;
     ambientParticleGustStrength = 0x14;
@@ -31,9 +47,9 @@ void ambientParticlesSetRequest(s32 request) {
     s32 i;
     void *entry;
 
-    if (request == 2) {
-        ambientParticleRequest = 0;
-        ambientParticleState = 0;
+    if (request == AMBIENT_REQUEST_DESTROY) {
+        ambientParticleRequest = AMBIENT_REQUEST_FADE;
+        ambientParticleState = AMBIENT_PARTICLE_IDLE;
         if (ambientParticleNodes != NULL) {
             for (i = 0; i < 300; i++) {
                 entry = ambientParticleNodes[i];
@@ -50,11 +66,11 @@ void ambientParticlesSetRequest(s32 request) {
         ambientParticleCount = 0;
         return;
     }
-    if (request == 3) {
-        if (ambientParticleState == 0) {
+    if (request == AMBIENT_REQUEST_TIMED) {
+        if (ambientParticleState == AMBIENT_PARTICLE_IDLE) {
             D_800DD444 = 0x258;
-        } else if (ambientParticleState == 3) {
-            ambientParticleState = 1;
+        } else if (ambientParticleState == AMBIENT_PARTICLE_FADING) {
+            ambientParticleState = AMBIENT_PARTICLE_FILLING;
         }
         ambientParticleRequest = request;
         return;
@@ -89,9 +105,9 @@ void ambientParticlesUpdate(s32 set) {
     }
     ambientParticleGustTimer = timer;
     switch (ambientParticleState) {
-    case 0:
-        if (ambientParticleRequest != 0) {
-            if (ambientParticleRequest == 4 || D_800DD444 >= 600) {
+    case AMBIENT_PARTICLE_IDLE:
+        if (ambientParticleRequest != AMBIENT_REQUEST_FADE) {
+            if (ambientParticleRequest == AMBIENT_REQUEST_CONTINUOUS || D_800DD444 >= 600) {
                 ambientParticleNodes = func_10003C40(count * 4, 1, 0, 0);
                 i = 0;
                 do {
@@ -99,7 +115,7 @@ void ambientParticlesUpdate(s32 set) {
                     i++;
                 } while (i < count);
                 if (ambientParticleNodes != NULL) {
-                    ambientParticleState = 1;
+                    ambientParticleState = AMBIENT_PARTICLE_FILLING;
                     D_800DD444 = 0;
                     ambientParticleSound = func_10010F30(0x6F, 0xC8, 0x40, 0, 0x80);
                 }
@@ -108,9 +124,9 @@ void ambientParticlesUpdate(s32 set) {
             }
         }
         break;
-    case 1:
+    case AMBIENT_PARTICLE_FILLING:
         if (ambientParticleCount == count) {
-            ambientParticleState = 2;
+            ambientParticleState = AMBIENT_PARTICLE_ACTIVE;
             D_800DD444 = 0;
         } else {
             for (i = 0; i < 4; i++) {
@@ -125,20 +141,20 @@ void ambientParticlesUpdate(s32 set) {
             D_800DD444 += frameTicks;
         }
         break;
-    case 2:
-        if (ambientParticleRequest == 1) {
-            ambientParticleState = 4;
+    case AMBIENT_PARTICLE_ACTIVE:
+        if (ambientParticleRequest == AMBIENT_REQUEST_CLEAR) {
+            ambientParticleState = AMBIENT_PARTICLE_CLEARING;
             D_800DD444 = ambientParticleCount;
-        } else if (ambientParticleRequest == 0 || D_800DD444 >= 120) {
-            ambientParticleState = 3;
+        } else if (ambientParticleRequest == AMBIENT_REQUEST_FADE || D_800DD444 >= 120) {
+            ambientParticleState = AMBIENT_PARTICLE_FADING;
             D_800DD444 = ambientParticleCount;
-        } else if (ambientParticleRequest == 3 && D_800C35EA[set] == 0) {
+        } else if (ambientParticleRequest == AMBIENT_REQUEST_TIMED && D_800C35EA[set] == 0) {
             D_800DD444 += frameTicks;
         }
         break;
-    case 3:
+    case AMBIENT_PARTICLE_FADING:
         if (ambientParticleCount == 0) {
-            ambientParticleState = 0;
+            ambientParticleState = AMBIENT_PARTICLE_IDLE;
             D_800DD444 = 0;
             func_100111C8(ambientParticleSound);
             func_10004074((s32)ambientParticleNodes);
@@ -152,12 +168,12 @@ void ambientParticlesUpdate(s32 set) {
             }
         }
         break;
-    case 4:
+    case AMBIENT_PARTICLE_CLEARING:
         for (i = 0; i < ambientParticleCount; i++) {
             ambientParticleRetireNewest();
         }
-        ambientParticleState = 3;
-        ambientParticleRequest = 0;
+        ambientParticleState = AMBIENT_PARTICLE_FADING;
+        ambientParticleRequest = AMBIENT_REQUEST_FADE;
         break;
     }
     if (ambientParticleCount != 0) {

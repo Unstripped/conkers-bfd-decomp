@@ -1123,7 +1123,7 @@ void func_151AB854(Game1D6E80Effect *effect) {
         event.value6 = 0x12C;
         event.value8 = 0;
         event.value9 = 0;
-        if (object->id == 0x96) {
+        if (object->id == MODEL_CONKER_BLACK_OUTFIT) {
             event.valueA = 3;
         } else {
             event.valueA = 0;

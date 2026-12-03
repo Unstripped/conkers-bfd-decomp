@@ -1256,8 +1256,8 @@ typedef struct {
 s32 func_10003C40(s32, s32, s32, s32);
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, ...);
 s32 func_1510CE60(s32, s32, u32, s32, void *); // ORIG: u32 param 3: the target loads li a2,1 at 0x151EE034 instead of sharing the s32 compare's 1
-extern Game215960Resource *D_80090138;
-extern Game215960ResourceState *D_800E0C7C;
+extern Game215960Resource *textEntryKeyModels;
+extern Game215960ResourceState *textEntryState;
 extern s8 D_800E0C80;
 extern s8 D_800E0C81;
 extern s8 D_800E0C82;
@@ -1278,17 +1278,17 @@ void func_151EDF4C(void) {
     s32 opcode;
     s32 pad[2];
 
-    D_80090138 = 0;
-    D_800E0C7C = (Game215960ResourceState *)func_10003C40(0x1A8, 1, 0, 0);
-    if (D_800E0C7C != 0) {
-        D_80090138 = D_800E0C7C->resources;
+    textEntryKeyModels = 0;
+    textEntryState = (Game215960ResourceState *)func_10003C40(0x1A8, 1, 0, 0);
+    if (textEntryState != 0) {
+        textEntryKeyModels = textEntryState->resources;
         for (resourceId = 0x1C5, index = 0; resourceId != 0x1E3; resourceId++, index++) {
             resource = (Game215960ResourceHeader *)func_1502B6BC(0, 1, 0, 2, 9, resourceId);
-            D_80090138[index].allocation = resource;
-            D_80090138[index].commands = resource->commands;
-            func_1510CE60((s32)D_80090138[index].commands, 0, 1, 0x3E,
-                         &D_80090138[index].dependencies);
-            command = D_80090138[index].commands;
+            textEntryKeyModels[index].allocation = resource;
+            textEntryKeyModels[index].commands = resource->commands;
+            func_1510CE60((s32)textEntryKeyModels[index].commands, 0, 1, 0x3E,
+                         &textEntryKeyModels[index].dependencies);
+            command = textEntryKeyModels[index].commands;
             do {
                 opcode = (command->w0 >> 24) & 0xFF;
                 if (opcode == 1) {
@@ -1322,8 +1322,8 @@ void func_151EDF4C(void) {
         D_800E0C81 = 0;
         D_800E0C82 = 0;
         D_800E0C83 = 0;
-        D_800E0C7C->text[0][0] = 0;
-        D_800E0C7C->text[1][0] = 0;
+        textEntryState->text[0][0] = 0;
+        textEntryState->text[1][0] = 0;
         D_800E0C84 = 0;
     }
 }

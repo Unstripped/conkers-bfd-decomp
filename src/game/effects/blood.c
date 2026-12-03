@@ -1433,7 +1433,7 @@ void func_15136C3C(Blood36C3CActor *actor, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
     collisionHitFromState(&hit, actor);
     if (arg3 != 0) {
         func_1513A24C(&position, D_80089A20[kind], &D_800A3C30,
-                      ((arg5 != 0) || ((kind == 4) && (actor->unk4 != 0x16)))
+                      ((arg5 != 0) || ((kind == 4) && (actor->unk4 != MODEL_UGA_BUGA_BLUE_HEADGEAR)))
                           ? D_800A3F14[kind] - 2
                           : D_800A3F14[kind],
                       halfHeight, kind, D_800A3F64[kind], (u8 *)actor, &hit, arg6,

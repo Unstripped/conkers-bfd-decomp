@@ -92,10 +92,10 @@ extern u8 D_80044B20[];
 s32 func_80003C40(s32, s32, s32, s32);
 void func_80004074(void *);
 extern SequencePlayer *sequencePlayers[];
-extern u16 D_8003C910[];
-extern u16 D_8003CA3C[];
-extern s32 D_8003CA48[];
-extern SequenceFile *D_8003CD40;
+extern u16 sequenceLengths[];
+extern u16 loadedSequenceIds[];
+extern s32 sequenceBuffers[];
+extern SequenceFile *sequenceFileTable;
 
 void func_80008180(void) {
     AudioSoundConfig soundConfig;
@@ -138,13 +138,13 @@ void func_80008180(void) {
     func_800046E4(sequenceAddress, header, 0x10);
     sequenceSize = header->count * 8 + 4;
     func_80004074(header);
-    D_8003CD40 = (SequenceFile *)func_80003C40(sequenceSize, 0xFF, 2, 0);
-    func_800046E4(sequenceAddress, D_8003CD40, (sequenceSize + 0xF) & ~0xF);
-    func_800128D0(D_8003CD40, (u8 *)sequenceAddress);
+    sequenceFileTable = (SequenceFile *)func_80003C40(sequenceSize, 0xFF, 2, 0);
+    func_800046E4(sequenceAddress, sequenceFileTable, (sequenceSize + 0xF) & ~0xF);
+    func_800128D0(sequenceFileTable, (u8 *)sequenceAddress);
     for (i = 0; i < 150; i++) {
-        D_8003C910[i] = D_8003CD40->entries[i].length;
-        if (D_8003C910[i] & 1) {
-            D_8003C910[i]++;
+        sequenceLengths[i] = sequenceFileTable->entries[i].length;
+        if (sequenceLengths[i] & 1) {
+            sequenceLengths[i]++;
         }
     }
     playerConfig.maxVoices = 0x2C;
@@ -155,8 +155,8 @@ void func_80008180(void) {
     func_800131FC(&playerConfig, 0x58);
     i = 0;
     do {
-        D_8003CA3C[i] = 0xFFFF;
-        D_8003CA48[i] = 0;
+        loadedSequenceIds[i] = 0xFFFF;
+        sequenceBuffers[i] = 0;
         sequencePlayers[i] = func_80012844(0, 0, &audioHeap, 1, 0x90);
         func_80013320(sequencePlayers[i], &playerConfig);
         func_80015550(sequencePlayers[i], bankFile->banks[0]);
@@ -344,19 +344,19 @@ typedef struct {
     u8 pad8[0xE4];
 } SequenceMarker;
 
-extern SequenceData D_8003CA58[];
-extern SequenceMarker D_8003CD48[][8];
+extern SequenceData playerSequenceData[];
+extern SequenceMarker sequenceMarkers[][8];
 void func_80018790(SequenceData *, SequenceMarker *, u32, u32);
 
 void func_80008C04(u8 playerIndex, u8 count, s32 first) {
-    func_80018790(&D_8003CA58[playerIndex], D_8003CD48[playerIndex],
+    func_80018790(&playerSequenceData[playerIndex], sequenceMarkers[playerIndex],
                   count, first);
 }
 void func_800186DC(SequenceData *, SequenceMarker *);
 
 void func_80008C6C(u8 playerIndex, u8 marker) {
-    func_800186DC(&D_8003CA58[playerIndex],
-                  &D_8003CD48[playerIndex][marker]);
+    func_800186DC(&playerSequenceData[playerIndex],
+                  &sequenceMarkers[playerIndex][marker]);
 }
 
 void func_80004514(u32, void *, u32, s32);
@@ -380,22 +380,22 @@ s32 func_80008CE8(u8 playerIndex, s32 sequence) {
             count++;
         }
     }
-    if (sequence != D_8003CA3C[playerIndex]) {
-        if (D_8003CA48[playerIndex] != 0) {
-            func_80004074((void *)D_8003CA48[playerIndex]);
-            D_8003CA48[playerIndex] = 0;
+    if (sequence != loadedSequenceIds[playerIndex]) {
+        if (sequenceBuffers[playerIndex] != 0) {
+            func_80004074((void *)sequenceBuffers[playerIndex]);
+            sequenceBuffers[playerIndex] = 0;
         }
-        address = (s32)D_8003CD40->entries[sequence].address;
-        D_8003CA48[playerIndex] = func_80003C40(D_8003C910[sequence], 0xFF, 2, 2);
-        if (D_8003CA48[playerIndex] == 0) {
+        address = (s32)sequenceFileTable->entries[sequence].address;
+        sequenceBuffers[playerIndex] = func_80003C40(sequenceLengths[sequence], 0xFF, 2, 2);
+        if (sequenceBuffers[playerIndex] == 0) {
             return -1;
         }
-        func_80004514(address, (void *)D_8003CA48[playerIndex],
-                      (D_8003C910[sequence] + 0xF) & ~0xF, 1);
-        D_8003CA3C[playerIndex] = sequence;
+        func_80004514(address, (void *)sequenceBuffers[playerIndex],
+                      (sequenceLengths[sequence] + 0xF) & ~0xF, 1);
+        loadedSequenceIds[playerIndex] = sequence;
     }
-    func_80017F80(&D_8003CA58[playerIndex], (u8 *)D_8003CA48[playerIndex]);
-    func_80018CB0(sequencePlayers[playerIndex], &D_8003CA58[playerIndex]);
+    func_80017F80(&playerSequenceData[playerIndex], (u8 *)sequenceBuffers[playerIndex]);
+    func_80018CB0(sequencePlayers[playerIndex], &playerSequenceData[playerIndex]);
     func_80017B30(sequencePlayers[playerIndex]);
     return 0;
 }

@@ -45,14 +45,14 @@ void func_10004074(void *);
 extern s32 modelStreamBase[];
 extern s32 *modelVertexGroupStarts[];
 extern u32 *modelDisplayLists[];
-extern u32 *D_800C48F0[];
+extern u32 *modelAlternateDisplayLists[];
 extern s32 D_800C4BE0[];
 extern u8 *modelTextureEntries[];
 extern s32 D_800C5048[];
-extern u16 D_800C4310[];
-extern u16 D_800C57A0[];
-extern u16 D_800C4778[];
-extern u16 D_800C5628[];
+extern u16 modelVertexGroupCounts[];
+extern u16 modelVertexCounts[];
+extern u16 modelDisplayListCounts[];
+extern u16 modelTextureEntryCounts[];
 extern u16 modelMatrixCounts[];
 extern void *modelSavedTexCoords[];
 extern s32 modelVertexSegments[];
@@ -86,29 +86,29 @@ s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadText
     modelStreamBase[modelIndex] = (s32)hdr + 0x38;
     modelVertexGroupStarts[modelIndex] = hdr->unk0;
     modelDisplayLists[modelIndex] = hdr->unk8;
-    D_800C48F0[modelIndex] = hdr->unk28;
+    modelAlternateDisplayLists[modelIndex] = hdr->unk28;
     D_800C4BE0[modelIndex] = hdr->unk10;
     modelTextureEntries[modelIndex] = hdr->unk18;
     D_800C5048[modelIndex] = hdr->unk20;
-    D_800C4310[modelIndex] = hdr->unk4 >> 2;
+    modelVertexGroupCounts[modelIndex] = hdr->unk4 >> 2;
     tmp = (modelVertexGroupStarts[modelIndex] != NULL) ? (u32)modelVertexGroupStarts[modelIndex] : (u32)modelDisplayLists[modelIndex];
-    D_800C57A0[modelIndex] = (tmp - (u32)hdr - 0x38) >> 4;
-    D_800C4778[modelIndex] = hdr->unkC >> 2;
-    for (i = 0; i < D_800C4778[modelIndex]; i++) {
+    modelVertexCounts[modelIndex] = (tmp - (u32)hdr - 0x38) >> 4;
+    modelDisplayListCounts[modelIndex] = hdr->unkC >> 2;
+    for (i = 0; i < modelDisplayListCounts[modelIndex]; i++) {
         func_1503D438(&modelDisplayLists[modelIndex][i], (s32)hdr);
         func_1503D368((s8 *)modelDisplayLists[modelIndex][i], (s32)hdr);
     }
     tmp = hdr->unk2C >> 2; // ORIG: tmp holds the vertex block end, then this loop bound: the target stores both to its home sp+0x68 (0x174/0x17C, 0x220)
     for (i = 0; i < tmp; i++) {
-        func_1503D438(&D_800C48F0[modelIndex][i], (s32)hdr);
-        func_1503D368((s8 *)D_800C48F0[modelIndex][i], (s32)hdr);
+        func_1503D438(&modelAlternateDisplayLists[modelIndex][i], (s32)hdr);
+        func_1503D368((s8 *)modelAlternateDisplayLists[modelIndex][i], (s32)hdr);
     }
-    D_800C5628[modelIndex] = hdr->unk1C / 12;
+    modelTextureEntryCounts[modelIndex] = hdr->unk1C / 12;
     modelMatrixCounts[modelIndex] = hdr->unk14 >> 4;
     if (loadTextures != 0) {
         result |= func_1503DC3C(modelIndex);
         if (result == 0) {
-            for (i = 0; i < D_800C4778[modelIndex]; i++) {
+            for (i = 0; i < modelDisplayListCounts[modelIndex]; i++) {
                 func_1510CE60((s32)modelDisplayLists[modelIndex][i], 0, 0, 0x3E, 0);
             }
         }
@@ -214,8 +214,8 @@ void func_1503D484(u8 *routeRecord, s32 modelIndex) {
     }
     modelAnimationCounts[modelIndex] = (s16)(((s32)((u8 *)routeRecord - (u8 *)routeBase)) >> 3);
 }
-extern u8 *D_80084410[];
-extern u8 D_80098888[];
+extern u8 *modelAnimationShareLists[];
+extern u8 modelAnimationShareCounts[];
 extern void *modelDataTable[];
 
 void func_1503D510(s32 modelIndex) {
@@ -224,11 +224,11 @@ void func_1503D510(s32 modelIndex) {
     s32 k;
 
     for (i = 0; i < 5; i++) {
-        for (j = 0; j < D_80098888[i]; j++) {
-            if (modelIndex == D_80084410[i][j]) {
-                for (k = 0; k < D_80098888[i]; k++) {
-                    modelDataTable[D_80084410[i][k]] = modelDataTable[modelIndex];
-                    modelAnimationCounts[D_80084410[i][k]] = modelAnimationCounts[modelIndex];
+        for (j = 0; j < modelAnimationShareCounts[i]; j++) {
+            if (modelIndex == modelAnimationShareLists[i][j]) {
+                for (k = 0; k < modelAnimationShareCounts[i]; k++) {
+                    modelDataTable[modelAnimationShareLists[i][k]] = modelDataTable[modelIndex];
+                    modelAnimationCounts[modelAnimationShareLists[i][k]] = modelAnimationCounts[modelIndex];
                 }
                 return;
             }
@@ -241,9 +241,9 @@ s32 func_1503D5F0(s32 modelIndex) {
     s32 j;
 
     for (i = 0; i < 5; i++) {
-        for (j = 0; j < D_80098888[i]; j++) {
-            if (modelIndex == D_80084410[i][j]) {
-                return *D_80084410[i];
+        for (j = 0; j < modelAnimationShareCounts[i]; j++) {
+            if (modelIndex == modelAnimationShareLists[i][j]) {
+                return *modelAnimationShareLists[i];
             }
         }
     }
@@ -420,7 +420,6 @@ s32 func_1503DA3C(s32 modelIndex, s32 index) {
 }
 s32 modelLoadBank01Resources(s32, s32, void *, s32, s32);
 s32 func_15084044(void *, s32);
-extern u16 D_800C5628[];
 
 s32 func_1503DA9C(u8 *actor, s32 modelIndex, s32 arg2, s32 loadTextures) {
     u8 *node;
@@ -436,9 +435,9 @@ s32 func_1503DA9C(u8 *actor, s32 modelIndex, s32 arg2, s32 loadTextures) {
         if (((node != 0 && (*(s32 *)(node + 0x18) & 0x4000)) || (actor[0xAC] & 1)) && modelVertexSegments[modelIndex] == 0) {
             func_150028BC(modelIndex);
         }
-        if (loadTextures != 0 && D_800C5628[modelIndex] != 0 && *(u32 *)modelTextureEntries[modelIndex] < 0x10000000U) {
+        if (loadTextures != 0 && modelTextureEntryCounts[modelIndex] != 0 && *(u32 *)modelTextureEntries[modelIndex] < 0x10000000U) {
             result = func_1503DC3C(modelIndex);
-            for (i = 0; i < D_800C4778[modelIndex]; i++) {
+            for (i = 0; i < modelDisplayListCounts[modelIndex]; i++) {
                 dl = (u32 *)modelDisplayLists[modelIndex][i];
                 func_1510CE60((s32)dl, 0, 0, 0x3E, 0);
             }
@@ -469,7 +468,7 @@ s32 func_1503DC3C(s32 modelIndex) {
     s32 flags;
     s32 i;
 
-    count = &D_800C5628[modelIndex];
+    count = &modelTextureEntryCounts[modelIndex];
     flags = 0;
     i = 0;
     if (*count > 0) {
@@ -493,7 +492,7 @@ void func_1503DD1C(s32 modelIndex) {
     s32 key;
     s32 i;
 
-    for (i = 0; i < D_800C5628[modelIndex]; i++) {
+    for (i = 0; i < modelTextureEntryCounts[modelIndex]; i++) {
         entry = &((Game6A3D0Entry *)modelTextureEntries[modelIndex])[i];
         if (entry->value != (s32)0x80000000) {
             if (entry->key != entry->value) {

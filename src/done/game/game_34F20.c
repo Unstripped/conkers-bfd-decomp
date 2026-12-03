@@ -156,7 +156,7 @@ extern u8 healthSliceCount;
 extern u8 displayedHealthSlices;
 extern s8 autosavePending;
 extern void *gameFlags;
-extern s32 D_800DC9F0;
+extern s32 generatedQuadEffectCount;
 extern u8 D_800DDE38;
 extern s32 D_800E0920;
 extern s8 D_800E0A00;
@@ -215,7 +215,7 @@ void func_15007B3C(void) {
     D_800E0A00 = 0;
     func_1500E738();
     func_1500C2A0();
-    D_800DC9F0 = 0;
+    generatedQuadEffectCount = 0;
     D_800E0920 = 0;
     func_15008840();
     audioBufferReleasePending = 1;
@@ -352,7 +352,7 @@ void func_15007B3C(void) {
     nextLevel = currentLevel;
     func_151D8DE8();
 }
-extern s32 D_800CBE00;
+extern s32 triggerVolumeList;
 extern s32 healthDebrisNodes;
 extern s32 D_800D2548;
 extern s32 D_800D3668;
@@ -363,7 +363,7 @@ void func_150081E4(void) {
     s32 i;
 
     D_800D3668 = 0;
-    D_800CBE00 = 0;
+    triggerVolumeList = 0;
     glowNodes = 0;
     for (i = 0; i < 2; i++) {
         (&D_800DF7C8)[i] = 0;

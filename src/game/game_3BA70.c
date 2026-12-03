@@ -75,7 +75,7 @@ void func_1500E70C(s32 arg0) {
 }
 extern s32 maxPlayerIndex;
 extern s8 playerActorCount;
-extern u8 D_800DCA20;
+extern u8 splitScreenEffectShift;
 extern f32 effectDensityScale;
 extern u8 D_800DCA28;
 extern f32 D_800DCA2C;
@@ -83,16 +83,16 @@ extern f32 D_800DCA2C;
 void func_1500E738(void) {
     switch (maxPlayerIndex) { // NUMERIC: highest local view index (0..3), set from the player limit
     case 0:
-        D_800DCA20 = 0;
+        splitScreenEffectShift = 0;
         effectDensityScale = 1.0f;
         break;
     case 1:
-        D_800DCA20 = 1;
+        splitScreenEffectShift = 1;
         effectDensityScale = 0.5f;
         break;
     case 2:
     case 3:
-        D_800DCA20 = 2;
+        splitScreenEffectShift = 2;
         effectDensityScale = 0.25f;
         break;
     }

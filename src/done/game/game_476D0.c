@@ -16,7 +16,7 @@ extern s32 viewportStaging;
 extern s32 D_800BE63C;
 extern s32 currentLevel;
 extern f32 D_800968E0;
-extern f32 D_800BE6B8;
+extern f32 twoPlayerViewWidthScale;
 extern s8 gfxListReinitPending;
 extern s8 gfxTaskViewCountPending;
 extern s8 D_800BE635;
@@ -42,7 +42,7 @@ void func_1501A220(s32 playerLimit, s32 arg1) {
         temp_fv0 = (f32)D_800BE63C - 2.0f;
         scaled = temp_fv0 * D_800968E0;
         temp_ft4 = (s32)scaled;
-        D_800BE6B8 = (f32)(temp_ft4 - (temp_ft4 % 4)) / temp_fv0;
+        twoPlayerViewWidthScale = (f32)(temp_ft4 - (temp_ft4 % 4)) / temp_fv0;
     }
     func_150006E0(currentLevel);
     temp_s1 = maxPlayerIndex;
@@ -180,8 +180,8 @@ void func_1501B0A0(s32, s32);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 void func_1510B32C(s32, f32, f32, f32);
-extern s32 D_800BE638[];
-extern s32 D_800BE650[];
+extern s32 viewportLayoutWidths[];
+extern s32 viewportLayoutHeights[];
 extern f32 D_80082FA8[];
 extern f32 D_800968E4;
 extern f32 D_800968E8;
@@ -197,8 +197,8 @@ void func_1501A8C0(s32 viewIndex, s32 layout, s32 depthRange, s16 arg3) {
     f32 aspect;
     f32 sine;
 
-    renderViews[viewIndex].width = (f32)D_800BE638[layout];
-    *(f32 *)renderViews[viewIndex].unknown08 = (f32)D_800BE650[layout];
+    renderViews[viewIndex].width = (f32)viewportLayoutWidths[layout];
+    *(f32 *)renderViews[viewIndex].unknown08 = (f32)viewportLayoutHeights[layout];
     if (layout != 0) {
         renderViews[viewIndex].width -= 2.0f;
         *(f32 *)renderViews[viewIndex].unknown08 -= 2.0f;
@@ -206,8 +206,8 @@ void func_1501A8C0(s32 viewIndex, s32 layout, s32 depthRange, s16 arg3) {
     renderViews[viewIndex].base_x = D_80082FA8[layout];
     renderViews[viewIndex].base_y = 2.0f;
     if (layout == 1) {
-        renderViews[viewIndex].width *= D_800BE6B8;
-        renderViews[viewIndex].scale_x = D_800968E4 * D_800BE6B8;
+        renderViews[viewIndex].width *= twoPlayerViewWidthScale;
+        renderViews[viewIndex].scale_x = D_800968E4 * twoPlayerViewWidthScale;
         renderViews[viewIndex].scale_y = 50.0f;
     } else {
         renderViews[viewIndex].scale_x = D_800968E8;
@@ -227,10 +227,10 @@ void func_1501A8C0(s32 viewIndex, s32 layout, s32 depthRange, s16 arg3) {
     if (arg3 != 0) {
         func_1501B0A0(viewIndex, layout);
     } else {
-        ratio = (f32)D_800BE638[0] / (f32)D_800BE650[0];
+        ratio = (f32)viewportLayoutWidths[0] / (f32)viewportLayoutHeights[0];
         aspect = renderViews[viewIndex].width / *(f32 *)renderViews[viewIndex].unknown08;
-        renderViews[viewIndex].relativeWidth = (renderViews[viewIndex].width / (f32)D_800BE638[0]) * (ratio / aspect);
-        renderViews[viewIndex].relativeHeight = *(f32 *)renderViews[viewIndex].unknown08 / (f32)D_800BE650[0];
+        renderViews[viewIndex].relativeWidth = (renderViews[viewIndex].width / (f32)viewportLayoutWidths[0]) * (ratio / aspect);
+        renderViews[viewIndex].relativeHeight = *(f32 *)renderViews[viewIndex].unknown08 / (f32)viewportLayoutHeights[0];
     }
     half = depthRange >> 1;
     angle = renderViews[viewIndex].scale_x * 0.5f * D_800968EC;
@@ -339,8 +339,6 @@ f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 f32 func_150484A0(f32, f32);
 void func_1510B128(s32, f32, f32, f32, f32);
-extern s32 D_800BE638[];
-extern s32 D_800BE650[];
 
 void func_1501B0A0(s32 viewIndex, s32 layout) {
     f32 angleX;
@@ -356,8 +354,8 @@ void func_1501B0A0(s32 viewIndex, s32 layout) {
     angleY = renderViews[viewIndex].scale_y * 0.008726646f;
     tanX = func_15047D60(angleX) / func_15047C00(angleX);
     tanY = func_15047D60(angleY) / func_15047C00(angleY);
-    distX = (f32)D_800BE638[layout] / (2.0f * tanX);
-    distY = (f32)D_800BE650[layout] / (2.0f * tanY);
+    distX = (f32)viewportLayoutWidths[layout] / (2.0f * tanX);
+    distY = (f32)viewportLayoutHeights[layout] / (2.0f * tanY);
     x = func_150484A0(renderViews[viewIndex].field0C, distX) * 114.59155f - renderViews[layout].scale_x;
     y = func_150484A0(renderViews[viewIndex].field10, distY) * 114.59155f - renderViews[layout].scale_y;
     func_1510B128(viewIndex, x, y, 1.0f, 0.0f);

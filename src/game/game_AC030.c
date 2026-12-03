@@ -24,14 +24,14 @@ void func_1507EB80(u8 *candidates, s32 *count, u8 sequence) {
     }
 }
 void func_10023A10(void *, void *, s32);
-extern void *D_80086C24[];
-extern u8 D_8009BBF0[];
+extern void *idleGroupSequences[];
+extern u8 idleGroupSequenceCounts[];
 
 void func_1507EBB8(u8 *candidates, s32 *count, s32 group) {
     struct { s32 count; void *source; } copy; // FAKE: struct local keeps both values in frame memory; two plain locals change the register allocation
 
-    copy.source = D_80086C24[group];
-    copy.count = D_8009BBF0[group];
+    copy.source = idleGroupSequences[group];
+    copy.count = idleGroupSequenceCounts[group];
     if ((*count + copy.count) < 0x28) {
         func_10023A10(copy.source, (void *)(*count + candidates), (s32) copy.count);
         *count += copy.count;
@@ -228,7 +228,7 @@ void func_1507EFD0(void) {
             } else {
                 choice = 7;
             }
-        } else if (currentActor->id == 0x96 || currentLevel == 0x10 ||
+        } else if (currentActor->id == MODEL_CONKER_BLACK_OUTFIT || currentLevel == 0x10 ||
                    currentLevel == 0x1B || currentLevel == 0x1E || currentLevel == 0x26 ||
                    currentLevel == 0x2F || currentLevel == 0xE || currentLevel == 0x28 ||
                    currentLevel == 0x23 || currentLevel == 0x1C || currentLevel == 0x36 ||
@@ -273,7 +273,7 @@ void func_1507EFD0(void) {
     func_1507EE58(state->sequence, state->history);
 }
 
-extern u8 *D_80086BA0[];
+extern u8 *idleSequenceFrames[];
 
 s32 func_1507F454(void) {
     ActorIdleAnimation *animation;
@@ -286,7 +286,7 @@ s32 func_1507F454(void) {
         return 1;
     }
     animation->frame++;
-    next = D_80086BA0[sequence][animation->frame];
+    next = idleSequenceFrames[sequence][animation->frame];
     if (next == 0) {
         animation->sequence = 0;
         animation->frame = 0;
@@ -352,7 +352,7 @@ void func_1507F54C(struct127 *actor) {
     actorStartAnimation(actor, 0xF, 1.0f, 3.0f, 0.0f, 0.0f, 0);
 }
 typedef struct GameFC2CFrame { u16 anim; u8 speed; u8 blend; u8 next; u8 pad5; u8 flags; u8 pad7; } GameFC2CFrame;
-extern GameFC2CFrame D_8009B8B0[];
+extern GameFC2CFrame idleFrameRecords[];
 extern u8 D_800C35EA;
 extern s8 playerActorCount;
 extern u8 multiplayerActive;
@@ -541,8 +541,8 @@ void func_1507F640(void) {
     }
     sequence = state->sequence;
     frame = state->frame;
-    entry = &D_8009B8B0[D_80086BA0[sequence][frame]];
-    if (D_80086BA0[sequence][frame] == 0) {
+    entry = &idleFrameRecords[idleSequenceFrames[sequence][frame]];
+    if (idleSequenceFrames[sequence][frame] == 0) {
         s32 fallback_entry;
 
         fallback_entry = -1;
@@ -565,7 +565,7 @@ void func_1507F640(void) {
             break;
         }
         if (fallback_entry != -1) {
-            entry = &D_8009B8B0[fallback_entry];
+            entry = &idleFrameRecords[fallback_entry];
         }
     }
     actorStartAnimation(currentActor, entry->anim, (u32)entry->speed * 0.01f, (u32)entry->blend * 0.1f, 0.0f, 0.0f, 0);
@@ -574,7 +574,7 @@ void func_1507F640(void) {
 }
 extern s32 D_800418B0[][16];
 extern u8 D_800419A0;
-extern s32 D_800D18C4;
+extern s32 idleFrameSoundIndex;
 void func_1000E7A0(u32, s32);
 void func_1000E8C4(s32);
 void func_1000D96C(s32, s32, s32);
@@ -596,7 +596,7 @@ void func_1507FC2C(struct127 *actor) {
     if (state->sequence != 0) {
         sequence_id = state->sequence;
         frame_index = state->frame;
-        frame = &D_8009B8B0[D_80086BA0[sequence_id][frame_index]];
+        frame = &idleFrameRecords[idleSequenceFrames[sequence_id][frame_index]];
         flags = frame->flags;
     } else {
         flags = 0;
@@ -622,14 +622,14 @@ void func_1507FC2C(struct127 *actor) {
             func_1000E8C4(1);
         }
         if ((changed & flags & 4) == 4) {
-            if (D_800D18C4 == 0) {
-                D_800D18C4 = 0x15;
-            } else if (D_800D18C4++ == 0x17) {
-                D_800D18C4 = 0x15;
+            if (idleFrameSoundIndex == 0) {
+                idleFrameSoundIndex = 0x15;
+            } else if (idleFrameSoundIndex++ == 0x17) {
+                idleFrameSoundIndex = 0x15;
             }
-            func_1000D96C(D_800D18C4, 0, 0);
+            func_1000D96C(idleFrameSoundIndex, 0, 0);
         } else if ((changed & applied_flags & 4) == 4) {
-            func_1000DE1C(D_800D18C4, 0);
+            func_1000DE1C(idleFrameSoundIndex, 0);
         }
         if ((changed & flags & 8) != 8 && (changed & applied_flags & 8) == 8) {
             func_100109D0((s32)actor);

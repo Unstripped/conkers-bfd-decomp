@@ -33,11 +33,11 @@ void func_15004E00(void) {
 /* Call context: func_10003C40: unique active project prototype */
 void * func_10003C40(s32, s32, s32, s32);
 extern void *levelSettings;
-extern u16 D_800C3E7C;
-extern void *D_800C3E80;
+extern u16 actorMatrixCapacity;
+extern void *actorMatrixBuffers;
 extern void *D_800C3E84;
 
 void func_15004E80(void) {
-    D_800C3E80 = func_10003C40((D_800C3E7C = *(u16 *)((u8 *)levelSettings + 0x1A)) << 6, 1, 3, 0);
-    D_800C3E84 = func_10003C40(D_800C3E7C << 6, 1, 3, 0);
+    actorMatrixBuffers = func_10003C40((actorMatrixCapacity = *(u16 *)((u8 *)levelSettings + 0x1A)) << 6, 1, 3, 0);
+    D_800C3E84 = func_10003C40(actorMatrixCapacity << 6, 1, 3, 0);
 }

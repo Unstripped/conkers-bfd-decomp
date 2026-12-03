@@ -660,8 +660,8 @@ s32 func_15002FA0(s32 value) {
 extern s32 activityCode;
 extern s8 humanPlayerCount;
 extern void *levelSettings;
-extern u8 D_800D2F3C;
-extern s32 D_800D2F40;
+extern u8 levelFlagCount;
+extern s32 levelFlagIds;
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
 void func_150AD770(void);
 void func_151EF040(s32, s32 *);
@@ -695,11 +695,11 @@ void func_15002FB4(s32 arg0) {
     }
     temp_v1 = *((u8 *)levelSettings + 0x12);
     if (temp_v1 != 0) {
-        D_800D2F3C = temp_v1;
-        D_800D2F40 = *(s32 *)((u8 *)sp3C + 8);
+        levelFlagCount = temp_v1;
+        levelFlagIds = *(s32 *)((u8 *)sp3C + 8);
     } else {
-        D_800D2F3C = 0;
-        D_800D2F40 = 0;
+        levelFlagCount = 0;
+        levelFlagIds = 0;
     }
     if ((humanPlayerCount >= 2) && (*((u8 *)levelSettings + 8) == 4)) {
         *((u8 *)levelSettings + 8) = 2;

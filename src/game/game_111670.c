@@ -15,7 +15,7 @@
 
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
-extern s16 D_800D99F0[];
+extern s16 surfaceEffectAreaOrigin[];
 extern void *cameras;
 
 void func_150E41C0(void) {
@@ -43,9 +43,9 @@ void func_150E41C0(void) {
     x = (s32)((f32)x + (zero + (depth * trig)));
     z = (s32)((f32)z + ((depth * cosine) - zero));
     y = (s32)((f32)y + horizontal);
-    D_800D99F0[0] = x;
-    D_800D99F0[2] = z;
-    D_800D99F0[1] = y;
+    surfaceEffectAreaOrigin[0] = x;
+    surfaceEffectAreaOrigin[2] = z;
+    surfaceEffectAreaOrigin[1] = y;
 }
 /* Call context: func_1510F8CC: matched US definition in src/game/game_13BB20.c */
 s32 func_1510F8CC(s32);
@@ -70,8 +70,8 @@ void func_150E42F8(s32 arg0) {
 
     surface = 0;
     limit = -10000.0f;
-    baseX = (s32) D_800D99F0[0];
-    baseZ = (s32) D_800D99F0[2];
+    baseX = (s32) surfaceEffectAreaOrigin[0];
+    baseZ = (s32) surfaceEffectAreaOrigin[2];
     for (i = 0; i < arg0; i++) {
         y = 10000;
         x = ((s32)randomU32() % 500) + baseX;
@@ -115,9 +115,9 @@ void func_150E4E04(f32, f32, f32, s32, s32, s32, s32);
 void func_15171D4C(f32, f32, f32, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32);
 void func_15171F04(f32, f32, f32, s32, s16, u16, u8, s32, s32, s32, s32, u8, s32);
 void func_151C329C(Vec3f *, u8, s32);
-extern GameE4550Material D_800A1070[];
-extern u16 D_800A1110[][2];
-extern f32 D_800A111C[];
+extern GameE4550Material surfaceMaterialEffects[];
+extern u16 surfaceEffectObjectSizes[][2];
+extern f32 surfaceEffectCountScale[];
 extern u8 D_800D9963[];
 
 void func_150E4550(f32 x, f32 y, f32 z, s32 arg3,
@@ -134,11 +134,11 @@ void func_150E4550(f32 x, f32 y, f32 z, s32 arg3,
         material ^= 0x8000;
         special = 0x8000;
     }
-    if (D_800A1070[material].particle != 0) {
-        count = D_800A1070[material].minimum + func_151EF610() % D_800A1070[material].range + 1;
+    if (surfaceMaterialEffects[material].particle != 0) {
+        count = surfaceMaterialEffects[material].minimum + func_151EF610() % surfaceMaterialEffects[material].range + 1;
         if (arg3 != 1) lifetime = 30;
-        type = D_800A1070[material].particle;
-        count = D_800A111C[arg3] * count;
+        type = surfaceMaterialEffects[material].particle;
+        count = surfaceEffectCountScale[arg3] * count;
         if (type == 0x13) {
             func_15171D4C(x, y, z, 30, 0, 0x13, 0.0f,
                           0, count, 0xF, 0x55, 0, 0xFF, 0);
@@ -150,11 +150,11 @@ void func_150E4550(f32 x, f32 y, f32 z, s32 arg3,
                           type, 0.0f, 0, count, 0, 0, 0, 0xFF, 0);
         }
     }
-    type = D_800A1070[material].secondary;
+    type = surfaceMaterialEffects[material].secondary;
     if (type != 0) {
         func_150E4E04(x, y, z, type | special, arg3, surface, slot);
     }
-    if (arg3 != 0 && func_151EF610() % 100 < D_800A1070[material].chance) {
+    if (arg3 != 0 && func_151EF610() % 100 < surfaceMaterialEffects[material].chance) {
         {
             Vec3f position;
 
@@ -165,15 +165,15 @@ void func_150E4550(f32 x, f32 y, f32 z, s32 arg3,
         }
         if (slot != 0xFF) D_800D9963[slot * 0x1C] = 100;
     } else if (slot != 0xFF) D_800D9963[slot * 0x1C] = 0;
-    if (D_800A1070[material].object != 0) {
+    if (surfaceMaterialEffects[material].object != 0) {
         func_100226F0(&packet, 0xA8);
         packet.x = x;
         packet.y = y;
         packet.z = z;
         packet.type = 0xD;
-        packet.kind = D_800A1070[material].object;
-        packet.width = D_800A1110[arg3][0];
-        packet.height = D_800A1110[arg3][1];
+        packet.kind = surfaceMaterialEffects[material].object;
+        packet.width = surfaceEffectObjectSizes[arg3][0];
+        packet.height = surfaceEffectObjectSizes[arg3][1];
         packet.flags = 0x2A00;
         packet.scaleX = 1;
         packet.scaleY = 1;
@@ -362,8 +362,8 @@ void func_150E4E04(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     packet.field34 = 0;
     packet.field0C = 0;
     packet.field0E = 0;
-    base = (f32)D_800A1110[arg4][1] * 95.0f * 0.00390625f;
-    range = (f32)D_800A1110[arg4][1] * 130.0f * 0.00390625f;
+    base = (f32)surfaceEffectObjectSizes[arg4][1] * 95.0f * 0.00390625f;
+    range = (f32)surfaceEffectObjectSizes[arg4][1] * 130.0f * 0.00390625f;
     if (arg3 == 0x11) {
         packet.data = D_8009187C;
     } else if (arg3 == 0xA) {

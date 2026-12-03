@@ -3953,9 +3953,9 @@ void actorRespawnInPlace(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     x = arg0->x_position;
     y = arg0->y_position;
     z = arg0->z_position;
-    b8 = arg0->unkB8;
+    b8 = arg0->pitchDegrees;
     f40 = arg0->yawDegrees;
-    c4 = arg0->unkC4;
+    c4 = arg0->rollDegrees;
     rot = arg0->movingAngle;
     index = ((s32)arg0 - (s32)&actors) / 812;
     actorDestroy((u8 *)arg0, 0);
@@ -3964,9 +3964,9 @@ void actorRespawnInPlace(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     arg0->x_position = x;
     arg0->y_position = y;
     arg0->z_position = z;
-    arg0->unkB8 = b8;
+    arg0->pitchDegrees = b8;
     arg0->yawDegrees = f40;
-    arg0->unkC4 = c4;
+    arg0->rollDegrees = c4;
     arg0->movingAngle = rot;
     arg0->unk7A = rot;
     arg0->old_x_position = x;

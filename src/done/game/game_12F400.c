@@ -191,17 +191,17 @@ s32 func_151026BC(Game12F400Object *arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4, s
         return 0;
     }
     switch (arg0->type) {
-    case 0x58:
-    case 0x5B:
-    case 0x80:
+    case MODEL_SHC_SOLDIER:
+    case MODEL_RODENT:
+    case MODEL_SHC_SOLDIER_VARIANT:
         var_v1 = 0x32;
         var_t0 = 0xFF;
         break;
-    case 0x5A:
-    case 0x5F:
-    case 0x74:
-    case 0x75:
-    case 0x7A:
+    case MODEL_TEDIZ:
+    case MODEL_TEDIZ_AMMUNITION_BELT:
+    case MODEL_TEDIZ_VARIANT_1:
+    case MODEL_TEDIZ_VARIANT_2:
+    case MODEL_TEDIZ_VARIANT_3:
         var_v1 = 0xFF;
         var_t0 = 0;
         break;

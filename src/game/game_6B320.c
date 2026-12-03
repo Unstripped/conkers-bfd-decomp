@@ -56,9 +56,9 @@ typedef struct {
 } Game6B320Slot;
 
 extern Game6B320Slot actorDebrisSlots[];
-extern u8 D_80098914[];
+extern u8 debrisBoneCounts[];
 extern s32 frameTicks;
-extern s8 *D_80084454[];
+extern s8 *debrisBoneParents[];
 
 void func_1503DF0C(s32 actorIndex, s32 type, s32 maskLow, s32 maskHigh) {
     Game6B320Slot *slot;
@@ -99,7 +99,7 @@ void func_1503DF48(s32 actorIndex) {
         }
     }
     if (state == 3) {
-        count = D_80098914[slot->type];
+        count = debrisBoneCounts[slot->type];
         if (slot->bones == 0) {
             allocated = func_10003C40(count * 0x68, 1, 0, 0);
             if (allocated == 0) {
@@ -110,7 +110,7 @@ void func_1503DF48(s32 actorIndex) {
                 allocated[i].active = 0;
             }
         }
-        list = D_80084454[slot->type];
+        list = debrisBoneParents[slot->type];
         for (i = 0; i < count; i++) {
             if (list[i] == -2) {
                 continue;
@@ -166,7 +166,7 @@ void func_1503E260(s32 actorIndex) {
     if (actorDebrisSlots[actorIndex].state != 0) {
         list = D_80084460[actorDebrisSlots[actorIndex].type];
         if (list != 0) {
-            count = D_80098914[actorDebrisSlots[actorIndex].type];
+            count = debrisBoneCounts[actorDebrisSlots[actorIndex].type];
             for (i = 0; i < count; i++) {
                 if (list[i] != 0xFF && func_1503E1F4(i, actorIndex) != 0) {
                     *(s32 *)(actors + actorIndex * 0x32C + 0x94) |= 1 << list[i];
@@ -208,7 +208,7 @@ void func_1503E3C4(s32 actorIndex, s32 boneIndex, s32 boneOffset, Game6B320Parti
     if (ignoreParent != 0) {
         parentIndex = -1;
     } else {
-        parentIndex = D_80084454[actorDebrisSlots[actorIndex].type][boneIndex];
+        parentIndex = debrisBoneParents[actorDebrisSlots[actorIndex].type][boneIndex];
     }
     if (parentIndex != -1) {
         func_150499A0(*(u8 **)(actor + 0x1D4) + (parentIndex << 6), inverse);
@@ -325,14 +325,14 @@ void func_1503E82C(s32 actorIndex) {
     f32 matrix[4][4];
 
     if (*(s32 *)((actorIndex * 0x32C) + actors + 0x1D4) != 0) {
-        count = D_80098914[actorDebrisSlots[actorIndex].type];
-        list = D_80084454[actorDebrisSlots[actorIndex].type];
+        count = debrisBoneCounts[actorDebrisSlots[actorIndex].type];
+        list = debrisBoneParents[actorDebrisSlots[actorIndex].type];
         for (i = 0; i < count; i++) {
             if ((list[i] == -2) || (actorDebrisSlots[actorIndex].bones[i].active == 0)) {
                 continue;
             }
             bone = *(u8 **)((actorIndex * 0x32C) + actors + 0x1D4) + (i << 6);
-            parentIndex = D_80084454[actorDebrisSlots[actorIndex].type][i];
+            parentIndex = debrisBoneParents[actorDebrisSlots[actorIndex].type][i];
             if (parentIndex != -1) {
                 func_150A7DA0(matrix, actorDebrisSlots[actorIndex].bones[i].position[0], actorDebrisSlots[actorIndex].bones[i].position[1], actorDebrisSlots[actorIndex].bones[i].position[2]);
                 func_150A7A48(matrix, *(u8 **)((actorIndex * 0x32C) + actors + 0x1D4) + (parentIndex << 6), matrix);
@@ -353,13 +353,13 @@ void func_1503EA54(s32 actorIndex) {
     f32 dt;
     Game6B320Particle *p;
 
-    count = D_80098914[actorDebrisSlots[actorIndex].type];
+    count = debrisBoneCounts[actorDebrisSlots[actorIndex].type];
     dt = frameTicks;
     for (i = 0; i < count; i++) {
         if (actorDebrisSlots[actorIndex].bones[i].active == 0) {
             continue;
         }
-        if (D_80084454[actorDebrisSlots[actorIndex].type][i] != -1) {
+        if (debrisBoneParents[actorDebrisSlots[actorIndex].type][i] != -1) {
             continue;
         }
         p = &actorDebrisSlots[actorIndex].bones[i];
@@ -425,11 +425,11 @@ void func_1503ECA0(s32 actorIndex) {
 
     collisionSelectSet(0);
     slot = &actorDebrisSlots[actorIndex];
-    count = D_80098914[slot->type];
+    count = debrisBoneCounts[slot->type];
     for (index = 0; index < count; index++) {
         if (slot->bones[index].active != 0) {
             particle = &slot->bones[index];
-            if (D_80084454[slot->type][index] == -1 && particle->gravity != 0.0f) {
+            if (debrisBoneParents[slot->type][index] == -1 && particle->gravity != 0.0f) {
                 floor = func_1510F8D8((s32)particle->position[0], (s32)particle->position[1],
                                       (s32)particle->position[2], 0) + 5;
                 if (particle->position[1] < floor) {
@@ -485,7 +485,6 @@ s32 func_1503EF4C(s32 type, s32 group, s32 actorIndex) {
     }
     return 0;
 }
-extern u8 D_80098914[];
 
 void func_1503EFC4(s32 actorIndex) {
     Game6B320Slot *slot;
@@ -494,7 +493,7 @@ void func_1503EFC4(s32 actorIndex) {
 
     slot = &actorDebrisSlots[actorIndex];
     slot->timer = 0x78;
-    count = D_80098914[slot->type];
+    count = debrisBoneCounts[slot->type];
     for (i = 0; i < count; i++) {
         slot->bones[i].velocityY =
             (f32)((s32)(randomU32() % 20U) - 5);

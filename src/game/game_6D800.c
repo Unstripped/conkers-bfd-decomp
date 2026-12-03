@@ -18,22 +18,22 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-extern s32 D_800848B0[];
-extern void (*D_800844B0[])(void *);
-extern s32 D_800C6860[];
-extern u8 D_800C68A0;
-extern u8 D_800C68A1;
+extern s32 displayListTextureImage[];
+extern void (*displayListCommandDumpers[])(void *);
+extern s32 displayListSegmentBases[];
+extern u8 displayListDrawnSincePipeSync;
+extern u8 displayListCallDepth;
 void gfxValidateDisplayList(u32 *, u32, u32 *);
 
 void func_15040350(s32 displayList, s32 end) {
     s32 i;
 
-    D_800C68A0 = D_800848B0[0] = 0;
-    D_800C68A1 = 0;
+    displayListDrawnSincePipeSync = displayListTextureImage[0] = 0;
+    displayListCallDepth = 0;
     for (i = 0; i < 16; i++) {
-        D_800C6860[i] = -1;
+        displayListSegmentBases[i] = -1;
     }
-    D_800C6860[0] = 0;
+    displayListSegmentBases[0] = 0;
     gfxValidateDisplayList((u32 *)displayList, end, NULL);
 }
 extern s32 activityCode;
@@ -65,9 +65,9 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
                 error = func_150408CC((s32 *)cmd);
                 seg = (addr >> 24) & 0xF;
                 addr &= 0xFFFFFF;
-                addr += D_800C6860[seg];
+                addr += displayListSegmentBases[seg];
                 addr |= K0BASE;
-                if (++D_800C68A1 == 20) {
+                if (++displayListCallDepth == 20) {
                     func_15040CC8((s32)cmd);
                     activityCode = 0xC00005B;
                     func_150AD770();
@@ -83,8 +83,8 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
                 func_10007DA0();
                 drawBufferIndex = 1 - drawBufferIndex;
             }
-            if (D_800C68A1 > 0) {
-                D_800C68A1--;
+            if (displayListCallDepth > 0) {
+                displayListCallDepth--;
             } else {
                 activityCode = 0xC00005B;
                 func_150AD770();
@@ -94,7 +94,7 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
             }
             break;
         case (s8)G_RDPPIPESYNC:
-            D_800C68A0 = 0;
+            displayListDrawnSincePipeSync = 0;
             break;
         case (s8)G_TEXRECT:
         case (s8)G_TEXRECTFLIP:
@@ -117,17 +117,17 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
         case 0x1D:
         case 0x1E:
         case 0x1F:
-            D_800C68A0 = 1;
+            displayListDrawnSincePipeSync = 1;
             break;
         case G_TRI1:
             error = func_1504082C(cmd);
-            D_800C68A0 = 1;
+            displayListDrawnSincePipeSync = 1;
             break;
         case G_VTX:
             error = func_15040754(cmd);
             break;
         case (s8)G_SETTIMG:
-            D_800848B0[0] = cmd[1];
+            displayListTextureImage[0] = cmd[1];
             break;
         case (s8)G_SETCIMG:
             needsPipeSync = 1;
@@ -156,7 +156,7 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
                 u32 data = cmd[1];
 
                 if (index == G_MW_SEGMENT) {
-                    D_800C6860[offset / 4] = data;
+                    displayListSegmentBases[offset / 4] = data;
                 }
             }
             break;
@@ -195,9 +195,9 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
             func_150AD770();
             break;
         }
-        if (needsPipeSync && D_800C68A0) {
+        if (needsPipeSync && displayListDrawnSincePipeSync) {
             func_15040CC8((s32)cmd);
-            D_800C68A0 = 0;
+            displayListDrawnSincePipeSync = 0;
             activityCode = 0xC00005B;
             func_150AD770();
             drawBufferIndex = 1 - drawBufferIndex;
@@ -405,8 +405,8 @@ void func_15040A78(u32 start, u32 from, u32 to) {
     s32 depth;
 
     depth = 0;
-    for (i = 0; i < 16; i++) D_800C6860[i] = -1;
-    D_800C6860[0] = 0;
+    for (i = 0; i < 16; i++) displayListSegmentBases[i] = -1;
+    displayListSegmentBases[0] = 0;
     active = 0;
     current = start;
     while (current <= to || depth > 0) {
@@ -415,7 +415,7 @@ void func_15040A78(u32 start, u32 from, u32 to) {
         }
         opcode = *(u8 *)current;
         if (active) {
-            D_800844B0[opcode]((void *)current);
+            displayListCommandDumpers[opcode]((void *)current);
         }
         if (current == to) {
             active = 0;
@@ -432,9 +432,9 @@ void func_15040A78(u32 start, u32 from, u32 to) {
             depth++;
             current += 8;
             seg = (addr >> 24) & 0xF;
-            if (D_800C6860[seg] != -1) {
+            if (displayListSegmentBases[seg] != -1) {
                 {
-                    s32 *segment = &D_800C6860[seg];
+                    s32 *segment = &displayListSegmentBases[seg];
 
                     addr &= 0xFFFFFF;
                     addr += *segment;
@@ -452,7 +452,7 @@ void func_15040A78(u32 start, u32 from, u32 to) {
                 u32 data = ((u32 *)current)[1];
 
                 if (index == G_MW_SEGMENT) {
-                    D_800C6860[offset >> 2] = data;
+                    displayListSegmentBases[offset >> 2] = data;
                 }
             }
             current += 8;
@@ -484,11 +484,11 @@ void func_15040CC8(s32 arg0) {
     for (i = 0; i < 16; i++) {
     }
     for (i = -20; i < 10; i++) {
-        D_800844B0[*(u8 *)((i << 3) + arg0)]((void *)((i << 3) + arg0));
+        displayListCommandDumpers[*(u8 *)((i << 3) + arg0)]((void *)((i << 3) + arg0));
     }
     i = 0; // FAKE: later def of i keeps the slti loop exit (no LFTR to li/bne, Q0849)
-    if (D_800848B0[0] != 0) {
-        textureResourceFindByAddress(D_800848B0[0]);
+    if (displayListTextureImage[0] != 0) {
+        textureResourceFindByAddress(displayListTextureImage[0]);
     }
 }
 void func_15040D60(s32 unused) {

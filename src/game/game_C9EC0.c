@@ -17,7 +17,7 @@ typedef struct ResourceDescriptor {
 } ResourceDescriptor;
 
 /*
- * Single-field views of D_80087430's records: the object file reaches these fields through
+ * Single-field views of resourceDescriptors's records: the object file reaches these fields through
  * the splat labels that sit inside the table (D_80087434, D_80087438, ...), so each label gets
  * a 0x14-byte stride type that exposes just that field.
  */
@@ -38,7 +38,7 @@ typedef struct DescriptorList {
 
 #define RESOURCE_DESCRIPTOR_COUNT 204
 
-extern ResourceDescriptor D_80087430[];
+extern ResourceDescriptor resourceDescriptors[];
 extern DescriptorPackedId D_80087434[];
 extern DescriptorHalfword D_80087438[];
 extern DescriptorHalfword D_8008743A[];
@@ -49,7 +49,7 @@ extern u8 *gameFlags;
 
 /* Resource descriptor name accessor; unnamed records return NULL. */
 const char *func_1509CA10(s32 descriptorIndex) {
-    return D_80087430[descriptorIndex].name;
+    return resourceDescriptors[descriptorIndex].name;
 }
 
 u16 func_1509CA30(s32 descriptorIndex) {
@@ -68,7 +68,7 @@ s32 func_1509CA98(s32 resourceId) {
     s32 i = 0; // FAKE: declaration init plus while; for (i = 0; ...) moves the counter's move v1,zero by one instruction
 
     while (i < RESOURCE_DESCRIPTOR_COUNT) {
-        if (D_80087430[i].name != NULL && resourceId == (D_80087430[i].packedId & 0x1FFFFFFF) + 1) {
+        if (resourceDescriptors[i].name != NULL && resourceId == (resourceDescriptors[i].packedId & 0x1FFFFFFF) + 1) {
             return i;
         }
         i++;
@@ -82,7 +82,7 @@ s32 func_1509CB68(void) {
 
     count = 0;
     for (i = 0; i < RESOURCE_DESCRIPTOR_COUNT; i++) {
-        if (D_80087430[i].name != NULL) {
+        if (resourceDescriptors[i].name != NULL) {
             count++;
         }
     }
@@ -180,7 +180,7 @@ typedef struct ResourceSlotPair {
 } ResourceSlotPair;
 
 s32 func_1502B6BC(u32 *, s32, u32 *, s32, s32, s32, s32);
-extern ResourceSlot *D_800D2FB0;
+extern ResourceSlot *loadedResourceTable;
 
 s32 func_1509CF28(s32 resourceId, s32 *countOut) {
     ResourceSlot *base;
@@ -191,7 +191,7 @@ s32 func_1509CF28(s32 resourceId, s32 *countOut) {
     ResourceHeader *header;
 
     count = 0;
-    base = D_800D2FB0 = (ResourceSlot *)func_1502B6BC(0, 0, &count, 3, 8, 0, resourceId);
+    base = loadedResourceTable = (ResourceSlot *)func_1502B6BC(0, 0, &count, 3, 8, 0, resourceId);
     if (base == NULL) {
         *countOut = 0;
         return 0;
@@ -200,9 +200,9 @@ s32 func_1509CF28(s32 resourceId, s32 *countOut) {
     *countOut = count - 1;
     for (index = 1; index < count; index++) {
         done = 0;
-        reloc = (ResourceFixup *)D_800D2FB0[index].header;
+        reloc = (ResourceFixup *)loadedResourceTable[index].header;
         while (!done) {
-            reloc->offset += (s32)D_800D2FB0[index].header;
+            reloc->offset += (s32)loadedResourceTable[index].header;
             if (reloc->flags & 0x80000000) {
                 done = 1;
             }
@@ -218,9 +218,9 @@ s32 func_1509CF28(s32 resourceId, s32 *countOut) {
 void func_10004074(s32);
 
 void func_1509D054(void) {
-    if (D_800D2FB0 != NULL) {
-        func_10004074((s32)D_800D2FB0);
-        D_800D2FB0 = NULL;
+    if (loadedResourceTable != NULL) {
+        func_10004074((s32)loadedResourceTable);
+        loadedResourceTable = NULL;
     }
 }
 
@@ -232,7 +232,7 @@ s32 func_1509D08C(s32 unusedResourceId, s32 slotIndex, s32 *descriptorIndexOut, 
     u32 index;
     u32 count;
 
-    table = D_800D2FB0;
+    table = loadedResourceTable;
     slot = (ResourceSlotPair *)((u8 *)table + slotIndex * 8); // FAKE: byte-pointer base-first sum, &table[slotIndex] swaps the addu operands
     if (table == NULL) {
         if (descriptorIndexOut != NULL) {

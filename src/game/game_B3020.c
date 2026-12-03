@@ -38,9 +38,9 @@ void func_15085B70(void *arg0) {
     }
     func_15085BE8();
 }
-extern u8 D_800D2358;
-extern f32 D_800D2360;
-extern u8 D_800D237C[];
+extern u8 pathGroupCount;
+extern f32 pathGroupBoundaries;
+extern u8 pathGroupIds[];
 
 s32 func_15085BE8(void) {
     s32 overlap;
@@ -67,32 +67,32 @@ s32 func_15085BE8(void) {
             maximum[slot] = value;
         }
     }
-    D_800D2358 = 0;
+    pathGroupCount = 0;
     for (i = 0; i < 6; i++) {
         if (minimum[i] <= maximum[i]) {
-            D_800D237C[D_800D2358] = i;
-            D_800D2358++;
+            pathGroupIds[pathGroupCount] = i;
+            pathGroupCount++;
         }
     }
-    for (i = 0; i < D_800D2358 - 1; i++) {
-        lo = D_800D237C[i];
-        hi = D_800D237C[i + 1];
-        (&D_800D2360)[i] = (maximum[lo] + minimum[hi]) * 0.5f;
+    for (i = 0; i < pathGroupCount - 1; i++) {
+        lo = pathGroupIds[i];
+        hi = pathGroupIds[i + 1];
+        (&pathGroupBoundaries)[i] = (maximum[lo] + minimum[hi]) * 0.5f;
         if (minimum[hi] < maximum[lo]) {
             overlap = 1;
         }
     }
-    (&D_800D2360)[i] = 100000.0f;
+    (&pathGroupBoundaries)[i] = 100000.0f;
     return overlap;
 }
 u8 func_15085DA8(f32 arg0) {
     s32 i;
 
     i = 0;
-    while ((&D_800D2360)[i] <= arg0) {
+    while ((&pathGroupBoundaries)[i] <= arg0) {
         i++;
     }
-    return D_800D237C[i];
+    return pathGroupIds[i];
 }
 f32 func_15086D94(f32, f32, f32, f32, f32);         /* extern */
 extern u8 D_8008729C;

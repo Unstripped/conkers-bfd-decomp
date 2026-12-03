@@ -79,30 +79,30 @@ typedef struct {
     f32 fovOffsetY;
 } Game138520ViewRequest;
 
-extern Game138520ViewRequest D_800D9AC0[];
-extern s8 D_800D9AF0;
+extern Game138520ViewRequest viewFovPending[];
+extern s8 viewFovPendingFlag;
 extern s32 maxPlayerIndex;
 
 void func_1510B32C(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     Game138520ViewRequest *request;
 
     func_1510B128(arg0, arg1, arg2, arg3, 0.0f);
-    request = &D_800D9AC0[arg0];
+    request = &viewFovPending[arg0];
     request->scale = arg3;
     request->fovOffsetX = arg1;
     request->fovOffsetY = arg2;
-    D_800D9AF0 = 1;
+    viewFovPendingFlag = 1;
 }
 void func_1510B3B0(void) {
     s32 i;
 
     for (i = 0; i <= maxPlayerIndex; i++) {
-        if (D_800D9AC0[i].scale != -1.0f) {
-            func_1510B128(i, D_800D9AC0[i].fovOffsetX, D_800D9AC0[i].fovOffsetY, D_800D9AC0[i].scale, 0.0f);
-            D_800D9AC0[i].scale = -1.0f;
+        if (viewFovPending[i].scale != -1.0f) {
+            func_1510B128(i, viewFovPending[i].fovOffsetX, viewFovPending[i].fovOffsetY, viewFovPending[i].scale, 0.0f);
+            viewFovPending[i].scale = -1.0f;
         }
     }
-    D_800D9AF0 = 0;
+    viewFovPendingFlag = 0;
 }
 void func_1510B5F8(s32, void *, f32, f32, f32, f32, f32);
 typedef struct {
@@ -110,8 +110,8 @@ typedef struct {
     f32 farClip;
 } Game138520ClipRequest;
 
-extern Game138520ClipRequest D_800D9AF8[];
-extern s8 D_800D9B18;
+extern Game138520ClipRequest viewClipPending[];
+extern s8 viewClipPendingFlag;
 
 void func_1510B458(s32 arg0, f32 arg1, f32 arg2) {
     s32 offset;
@@ -126,10 +126,10 @@ void func_1510B458(s32 arg0, f32 arg1, f32 arg2) {
     offset = arg0 * 0x180;
     func_1510B5F8(arg0, (void *)(offset + renderViews + 0xB8), *(f32 *)((u8 *)renderViews + offset + 0x78),
         *(f32 *)((u8 *)renderViews + offset + 0x74), arg1, arg2, *(f32 *)((u8 *)renderViews + offset + 0x84));
-    request = &D_800D9AF8[arg0];
+    request = &viewClipPending[arg0];
     request->nearClip = arg1;
     request->farClip = arg2;
-    D_800D9B18 = 1;
+    viewClipPendingFlag = 1;
 }
 void func_1510B51C(void) {
     Game138520ClipRequest *entry;
@@ -137,7 +137,7 @@ void func_1510B51C(void) {
     s32 index;
 
     for (index = 0; index <= maxPlayerIndex; index++) {
-        entry = &D_800D9AF8[index];
+        entry = &viewClipPending[index];
         if (entry->nearClip != -1.0f) {
             offset = index * 0x180;
             func_1510B5F8(index, (void *)(offset + renderViews + 0xB8),
@@ -147,7 +147,7 @@ void func_1510B51C(void) {
             entry->nearClip = -1.0f;
         }
     }
-    D_800D9B18 = 0;
+    viewClipPendingFlag = 0;
 }
 void func_150A7790(void *, s32);
 void func_15047F00(void *, void *, f32, f32, f32, f32, f32);

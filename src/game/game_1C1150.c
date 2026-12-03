@@ -35,11 +35,11 @@ void *func_1518D1C0(Game1C1150Event *, s16, s16, u8, u8, s32, void *);
 
 void func_15194320(void *arg0, Game1C1150Event *arg1, s32 arg2) {
     switch (arg1->type) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case MODEL_CONKER:
+        case MODEL_CONKER_VARIANT_1:
+        case MODEL_CONKER_VARIANT_2:
+        case MODEL_CONKER_VARIANT_3:
+        case MODEL_CONKER_VARIANT_4:
             func_1518D1C0(arg1, 0xA, 0, 1, 0xFF, 1, &D_800A8210);
             break;
     }
@@ -48,11 +48,11 @@ extern u8 D_800A822C;
 
 void func_15194394(void *arg0, Game1C1150Event *arg1, s32 arg2) {
     switch (arg1->type) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case MODEL_CONKER:
+        case MODEL_CONKER_VARIANT_1:
+        case MODEL_CONKER_VARIANT_2:
+        case MODEL_CONKER_VARIANT_3:
+        case MODEL_CONKER_VARIANT_4:
             func_1518D1C0(arg1, 0xC, 0, 1, 0xFF, 1, &D_800A822C);
             break;
     }
@@ -96,11 +96,11 @@ void func_15194408(s32 unused, Game1C1150Event *arg1) {
     } locals;
 
     switch (arg1->type) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    case MODEL_CONKER:
+    case MODEL_CONKER_VARIANT_1:
+    case MODEL_CONKER_VARIANT_2:
+    case MODEL_CONKER_VARIANT_3:
+    case MODEL_CONKER_VARIANT_4:
         func_151AE7B0(arg1, 0.6f, 0x5A, 0xFF, 1);
         collisionHitFromState(locals.scratch, arg1);
         locals.packet.position.x = arg1->x;
@@ -205,11 +205,11 @@ void func_15194794(u8 *arg0, Game1C1150Event *arg1, s8 *unused) {
     func_151B01B8(arg0, arg1);
     func_151B09BC(arg0, (u8 *)arg1, 0x3E8, 0xFF, 0);
     switch (arg1->type) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case MODEL_CONKER:
+        case MODEL_CONKER_VARIANT_1:
+        case MODEL_CONKER_VARIANT_2:
+        case MODEL_CONKER_VARIANT_3:
+        case MODEL_CONKER_VARIANT_4:
             func_151AF270(arg1, 0xFF, 1);
             break;
     }
@@ -233,12 +233,12 @@ void func_15194810(s32 arg0, Game1C1150Event *arg1, s32 arg2) {
     Vec3f position;
 
     switch (arg1->type) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 0x53:
+    case MODEL_CONKER:
+    case MODEL_CONKER_VARIANT_1:
+    case MODEL_CONKER_VARIANT_2:
+    case MODEL_CONKER_VARIANT_3:
+    case MODEL_CONKER_VARIANT_4:
+    case MODEL_FANGY:
         break;
     default:
         return;
@@ -521,39 +521,39 @@ void func_15194FF4(s32 arg0, s32 arg1, u8 arg2) {
 
     func_15190518((void *)arg1);
     switch (((Game1C1150Event *)arg1)->type) {
-    case 0x0:
-    case 0x1:
-    case 0x2:
-    case 0x3:
-    case 0x4:
-    case 0x11:
-    case 0x14:
-    case 0x16:
-    case 0x3B:
+    case MODEL_CONKER:
+    case MODEL_CONKER_VARIANT_1:
+    case MODEL_CONKER_VARIANT_2:
+    case MODEL_CONKER_VARIANT_3:
+    case MODEL_CONKER_VARIANT_4:
+    case MODEL_WEASEL_GUARD_TALL_VARIANT:
+    case MODEL_WEASEL_GUARD_SHORT_SHIELD_VARIANT:
+    case MODEL_UGA_BUGA_BLUE_HEADGEAR:
+    case MODEL_WISE_GUY:
     case 0x50:
-    case 0x53:
-    case 0x58:
-    case 0x5A:
-    case 0x5F:
-    case 0x70:
-    case 0x74:
-    case 0x75:
-    case 0x7A:
-    case 0x80:
-    case 0x87:
-    case 0x88:
-    case 0x90:
-    case 0x96:
-    case 0x98:
+    case MODEL_FANGY:
+    case MODEL_SHC_SOLDIER:
+    case MODEL_TEDIZ:
+    case MODEL_TEDIZ_AMMUNITION_BELT:
+    case MODEL_GREGG_THE_GRIM_REAPER_SCYTHE:
+    case MODEL_TEDIZ_VARIANT_1:
+    case MODEL_TEDIZ_VARIANT_2:
+    case MODEL_TEDIZ_VARIANT_3:
+    case MODEL_SHC_SOLDIER_VARIANT:
+    case MODEL_SHC_SOLDIER_DECORATED_UNIFORM:
+    case MODEL_UGA_BUGA:
+    case MODEL_SURF_PUNK_SUNGLASSES:
+    case MODEL_CONKER_BLACK_OUTFIT:
+    case MODEL_WEASEL_BLACK_HELMET_AND_UNIFORM:
     case 0x99:
-    case 0x9C:
-    case 0x9D:
-    case 0x9F:
-    case 0xA0:
-    case 0xB0:
-    case 0xB1:
-    case 0xB2:
-    case 0xB4:
+    case MODEL_VILLAGER_BROWN_HAT:
+    case MODEL_VILLAGER_STRIPED_BONNET:
+    case MODEL_ZOMBIE_DARK_SUIT:
+    case MODEL_ZOMBIE_PURPLE_DRESS:
+    case MODEL_SHC_SOLDIER_DECORATED_UNIFORM_VARIANT:
+    case MODEL_TEDIZ_BROAD_SHOULDERED_VARIANT:
+    case MODEL_GREGG_THE_GRIM_REAPER_HOODED:
+    case MODEL_GREGG_THE_GRIM_REAPER_WITHOUT_ROBE:
         if (multiplayerActive != 0) {
             info.duration = 125;
             info.mode = 5;

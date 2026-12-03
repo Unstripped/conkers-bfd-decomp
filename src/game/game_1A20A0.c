@@ -506,7 +506,7 @@ void func_150A8050(void *, f32, f32, f32);
 s32 func_1510AEE0(f32 *, f32, f32, f32, f32, f32, f32, f32, f32 *, f32 *);
 void *func_15176DF0(u32 *, u8 *, s16);
 extern u8 drawBufferIndex;
-extern f32 D_800D35E0, D_800D35E4;
+extern f32 viewFrustumScale, D_800D35E4;
 extern f32 nearClipDistance;
 extern u8 viewFloatMatrices[];
 extern u8 D_800DDE80[];
@@ -517,7 +517,7 @@ void *func_151770C8(u32 *gdl, u8 *effect, s16 viewIndex) {
 
     culled = func_1510AEE0((f32 *)(viewFloatMatrices + (viewIndex << 6)),
                       *(f32 *)(effect + 0x98), *(f32 *)(effect + 0x9C), *(f32 *)(effect + 0xA0),
-                      nearClipDistance, 4000.0f, D_800D35E0, D_800D35E4, 0, 0);
+                      nearClipDistance, 4000.0f, viewFrustumScale, D_800D35E4, 0, 0);
     if (culled == 0) {
         switch (effect[0x91]) {
         case 0:

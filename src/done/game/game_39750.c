@@ -6,22 +6,22 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_early_callback_state_groups.md
  */
 
-extern s32 D_800DC460;
-extern s32 D_800DC464;
-extern s16 D_800DC468;
+extern s32 modelCacheHead;
+extern s32 modelCacheTail;
+extern s16 modelCacheUseCounts;
 extern u8 D_800DC46A[];
 extern u8 D_800DC63A[];
-extern s32 D_800DC63C;
+extern s32 modelEffectCount;
 
 void func_1500C2A0(void) {
     s32 i;
 
     for (i = 0; i < 233; i++) {
-        (&D_800DC468)[i] = 0;
+        (&modelCacheUseCounts)[i] = 0;
     }
-    D_800DC460 = 0;
-    D_800DC464 = 0;
-    D_800DC63C = 0;
+    modelCacheHead = 0;
+    modelCacheTail = 0;
+    modelEffectCount = 0;
 }
 typedef struct {
     f32 scale[10];

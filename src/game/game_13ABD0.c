@@ -66,35 +66,35 @@ typedef struct {
     u8 pad[2];
 } Game13ABD0Binding;
 
-extern u8 D_800D9ED0;
-extern Game13ABD0Binding D_800D9ED8[];
+extern u8 textureBindingCount;
+extern Game13ABD0Binding textureBindings[];
 
 /* Semantic role: placed_object_reset_texture_binding_count.
  * Clear only the binding count; stored records and texture payloads remain.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
 void func_1510D864(void) {
-    D_800D9ED0 = 0;
+    textureBindingCount = 0;
 }
 void func_1510D874(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (D_800D9ED0 < 8) {
-        D_800D9ED8[D_800D9ED0].object = arg0;
-        D_800D9ED8[D_800D9ED0].pixelBase = arg1;
-        D_800D9ED8[D_800D9ED0].paletteBase = arg2;
-        D_800D9ED8[D_800D9ED0].pixelSegment = arg3;
-        D_800D9ED8[D_800D9ED0++].paletteSegment = arg4;
+    if (textureBindingCount < 8) {
+        textureBindings[textureBindingCount].object = arg0;
+        textureBindings[textureBindingCount].pixelBase = arg1;
+        textureBindings[textureBindingCount].paletteBase = arg2;
+        textureBindings[textureBindingCount].pixelSegment = arg3;
+        textureBindings[textureBindingCount++].paletteSegment = arg4;
     }
 }
 Gfx *func_1510D8C0(Gfx *gdl, s32 object) {
     s32 i;
     s32 count;
-    u8 *countp = &D_800D9ED0;
+    u8 *countp = &textureBindingCount;
 
     for (i = 0, count = *countp; i < count; i++) {
-        if (D_800D9ED8[i].object == object) {
-            gSPSegment(gdl++, D_800D9ED8[i].pixelSegment, D_800D9ED8[i].pixelBase);
-            if (D_800D9ED8[i].paletteBase != 0) {
-                gSPSegment(gdl++, D_800D9ED8[i].paletteSegment, D_800D9ED8[i].paletteBase);
+        if (textureBindings[i].object == object) {
+            gSPSegment(gdl++, textureBindings[i].pixelSegment, textureBindings[i].pixelBase);
+            if (textureBindings[i].paletteBase != 0) {
+                gSPSegment(gdl++, textureBindings[i].paletteSegment, textureBindings[i].paletteBase);
             }
             count = *countp;
         }

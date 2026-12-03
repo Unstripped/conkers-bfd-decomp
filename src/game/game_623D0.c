@@ -184,9 +184,9 @@ extern u8 actors[];
 extern u8 *cameras;
 extern u8 drawBufferIndex;
 extern u8 D_800C35EA;
-extern u16 D_800C3E7A;
-extern u16 D_800C3E7C;
-extern s32 D_800C3E88;
+extern u16 actorMatrixCount;
+extern u16 actorMatrixCapacity;
+extern s32 actorMatrixCursor;
 extern s32 D_800C3E8C;
 extern struct GameCoreNode *coreNodeHead;
 s32 func_1502DB20(s32);
@@ -233,7 +233,7 @@ void func_15035808(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
         return;
     }
     size = func_1502DB20((actors + arg1 * 0x32C)[4]);
-    if ((u32)(D_800C3E7C * 64) < (u32)(D_800C3E88 + size * 64 - D_800C3E8C)) {
+    if ((u32)(actorMatrixCapacity * 64) < (u32)(actorMatrixCursor + size * 64 - D_800C3E8C)) {
         return;
     }
     if (D_800C35EA == 1) {
@@ -257,7 +257,7 @@ void func_15035808(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     if (entry == NULL) {
         return;
     }
-    *(s32 *)entry = D_800C3E88;
+    *(s32 *)entry = actorMatrixCursor;
     func_1502D54C(arg1, color);
     entry[5] = color[0];
     entry[6] = color[1];
@@ -274,8 +274,8 @@ void func_15035808(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
         deferredModelDrawCount = (u8)deferredModelDrawCount - 1;
         return;
     }
-    D_800C3E88 = (s32)((f32 *)D_800C3E88 + size * 16);
-    D_800C3E7A += size;
+    actorMatrixCursor = (s32)((f32 *)actorMatrixCursor + size * 16);
+    actorMatrixCount += size;
     node = (u8 *)coreNodeHead;
     while (node != NULL) {
         next = *(u8 **)(node + 0x54);

@@ -562,7 +562,7 @@ void func_15152B38(void *, u8, s32);
 f32 randomUnitFloat();
 extern f32 D_800AAA3C;
 extern f32 D_800AAA40;
-extern u8 D_800DCA20;
+extern u8 splitScreenEffectShift;
 extern f32 effectDensityScale;
 
 void func_151C2F48(Game1EF500EmitterOwner *effect) {
@@ -587,8 +587,8 @@ void func_151C2F48(Game1EF500EmitterOwner *effect) {
         {
             Game1EF500EmitterParticle descriptor;
 
-            descriptor.field0 = 5 >> D_800DCA20;
-            descriptor.field4 = 4 >> D_800DCA20;
+            descriptor.field0 = 5 >> splitScreenEffectShift;
+            descriptor.field4 = 4 >> splitScreenEffectShift;
             descriptor.position8 = state->position30;
             descriptor.field14 = 8.25f;
             descriptor.field18 = D_800AAA40;

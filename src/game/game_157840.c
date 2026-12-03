@@ -322,7 +322,7 @@ void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 void func_1510E8BC(s32, s32, f32 *, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32, s32);
 void func_151236D0(u8 *);
 s32 func_15044380(f32, f32, f32, void *, s32, s32);
-extern u8 D_80089120[];
+extern u8 collisionSetEnabled[];
 extern f32 D_800A3688;
 extern f32 D_800A368C;
 extern f32 D_800A3690;
@@ -342,8 +342,8 @@ void func_1512BB10(u8 *camera) {
     flag = 0;
     if (!(*(s32 *) (camera + 0x84) & 0x40000) && ((*(u8 **) (camera + 0x3D4))[0x95] == 0) &&
         *(s32 *) (camera + 0x2C) != 0x40 && !(*(s32 *) (camera + 0x84) & 0x80) && !(*(s32 *) (camera + 0x84) & 0x200)) {
-        savedFlag2 = D_80089120[2];
-        savedFlag1 = D_80089120[1];
+        savedFlag2 = collisionSetEnabled[2];
+        savedFlag1 = collisionSetEnabled[1];
         if (*(s32 *) (camera + 0x5F0) & 0x800) {
             *(f32 *) (camera + 0x94C) = 20.0f;
             *(f32 *) (camera + 0x950) = 40.0f;
@@ -400,10 +400,10 @@ void func_1512BB10(u8 *camera) {
         probe.field20 = 0.0f;
         probe.field40 = *(f32 *) (camera + 0x37C);
         if ((*(s32 *) (camera + 0x84) & 0x80000000) || currentLevel == 0x37) {
-            D_80089120[2] = 0;
+            collisionSetEnabled[2] = 0;
         }
         if (*(s32 *) (camera + 0x84) & 0x10000) {
-            D_80089120[1] = 0;
+            collisionSetEnabled[1] = 0;
         }
         D_800CBDD2 = 1;
         savedDD3 = D_800CBDD3;
@@ -422,8 +422,8 @@ void func_1512BB10(u8 *camera) {
         D_800CBDD4 = savedDD4;
         D_800CBDD2 = 0;
         D_800CBDD3 = savedDD3;
-        D_80089120[2] = savedFlag2;
-        D_80089120[1] = savedFlag1;
+        collisionSetEnabled[2] = savedFlag2;
+        collisionSetEnabled[1] = savedFlag1;
         if (hit != 0) {
             camera[0x3E8] = 0;
             *(f32 *) (camera + 0x26C) = D_800A3688;

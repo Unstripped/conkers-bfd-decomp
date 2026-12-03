@@ -28,17 +28,17 @@ extern TransferThread *D_8002BE00;
 void func_80022D10(void *, s32);
 s32 func_80024920(TransferIoMessage *, s32, s32, u32, void *, u32, OSMesgQueue *);
 
-extern OSMesgQueue D_800388C8;
-extern u8 D_8003A571;
+extern OSMesgQueue dmaAsyncQueue;
+extern u8 dmaAsyncPendingCount;
 
 void func_800030A0(s32, OSMesgQueue *, void **, s32);
 extern OSMesgQueue D_800388B0;
 extern void *D_800380E0[];
-extern void *D_80038400[];
-extern void *D_800388F8[3];
+extern void *dmaAsyncMessages[];
+extern void *dmaBlockingMessages[3];
 extern void *D_80038904[];
-extern OSMesgQueue D_80038908[];
-extern u8 D_8003A570;
+extern OSMesgQueue dmaBlockingQueues[];
+extern u8 dmaAsyncSlotNext;
 
 void func_80004470(void) {
     s32 index;
@@ -46,18 +46,18 @@ void func_80004470(void) {
     func_800030A0(0x96, &D_800388B0, D_800380E0, 0xC8);
     index = 0;
     for (;;) {
-        func_80023790(&D_80038908[index], &D_800388F8[index], 1);
+        func_80023790(&dmaBlockingQueues[index], &dmaBlockingMessages[index], 1);
         index++;
-        if (D_80038904 == &D_800388F8[index]) {
+        if (D_80038904 == &dmaBlockingMessages[index]) {
             break;
         }
     }
-    func_80023790(&D_800388C8, D_80038400, 0x12C);
-    D_8003A570 = 0;
-    D_8003A571 = 0;
+    func_80023790(&dmaAsyncQueue, dmaAsyncMessages, 0x12C);
+    dmaAsyncSlotNext = 0;
+    dmaAsyncPendingCount = 0;
 }
 void func_8000480C(u32, void *, u32);
-extern TransferIoMessage D_80038950[];
+extern TransferIoMessage dmaAsyncRequests[];
 
 void func_80004514(u32 source, void *destination, u32 size, s32 blocking) {
     OSMesgQueue *queue;
@@ -75,21 +75,21 @@ void func_80004514(u32 source, void *destination, u32 size, s32 blocking) {
         index = 0;
     }
     if (blocking == 0) {
-        if (D_8003A571 == 0x12C) {
+        if (dmaAsyncPendingCount == 0x12C) {
             return;
         }
-        messageIndex = D_8003A570;
-        message = &D_80038950[messageIndex];
-        queue = &D_800388C8;
+        messageIndex = dmaAsyncSlotNext;
+        message = &dmaAsyncRequests[messageIndex];
+        queue = &dmaAsyncQueue;
         if (messageIndex == 0x12B) {
-            D_8003A570 = 0;
+            dmaAsyncSlotNext = 0;
         } else {
-            D_8003A570 = messageIndex + 1;
+            dmaAsyncSlotNext = messageIndex + 1;
         }
-        D_8003A571++;
+        dmaAsyncPendingCount++;
     } else {
         message = &request;
-        queue = &D_80038908[index];
+        queue = &dmaBlockingQueues[index];
     }
     func_80022D10(destination, ((s32 *)&size)[0]);
     func_80024920(message, 0, 0, source, destination, size, queue);
@@ -100,10 +100,10 @@ void func_80004514(u32 source, void *destination, u32 size, s32 blocking) {
 void func_80004674(void) {
     s32 i;
 
-    for (i = 0; i < (s32)D_8003A571; i++) {
-        func_80023440(&D_800388C8, 0, 1);
+    for (i = 0; i < (s32)dmaAsyncPendingCount; i++) {
+        func_80023440(&dmaAsyncQueue, 0, 1);
     }
-    D_8003A571 = 0;
+    dmaAsyncPendingCount = 0;
 }
 void func_800046E4(u32 source, void *destination, u32 size) {
     TransferIoMessage request;
@@ -125,8 +125,8 @@ void func_800046E4(u32 source, void *destination, u32 size) {
             } else {
                 chunk = 0x14000;
             }
-            func_80024920(&request, 0, 0, source, destination, chunk, &D_80038908[index]);
-            func_80023440(&D_80038908[index], &response, 1);
+            func_80024920(&request, 0, 0, source, destination, chunk, &dmaBlockingQueues[index]);
+            func_80023440(&dmaBlockingQueues[index], &response, 1);
             processed += chunk;
             source += chunk;
             destination = (u8 *)destination + chunk;
@@ -140,8 +140,8 @@ typedef union {
 
 extern u32 D_80000308;
 extern TransferThread D_80035910;
-extern volatile u8 D_8003A572;
-extern volatile u8 D_8003A573;
+extern volatile u8 directCartCopyActive;
+extern volatile u8 deviceReadDmaActive;
 extern volatile u8 D_8003A575;
 void func_80022A60(TransferThread *);
 
@@ -153,9 +153,9 @@ void func_8000480C(u32 source, void *destination, u32 size) {
     u32 readAddress;
     u8 *writeAddress;
 
-    D_8003A572 = 1;
+    directCartCopyActive = 1;
     size = (size + 1) & ~1U;
-    while (D_8003A573 != 0) {
+    while (deviceReadDmaActive != 0) {
     }
     while ((status = *(volatile u32 *)0xA4600010) & 3) {
     }
@@ -200,7 +200,7 @@ void func_8000480C(u32 source, void *destination, u32 size) {
             *(u16 *)((u8 *)((void **)&destination)[0] + offset) = data.half[0];
         }
     }
-    D_8003A572 = 0;
+    directCartCopyActive = 0;
     if (D_8003A575 != 0) {
         func_80022A60(&D_80035910);
     }

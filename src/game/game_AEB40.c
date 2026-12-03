@@ -487,7 +487,7 @@ s32 func_15081E78(struct127 *attacker, HitAEB40 *hit, u32 weapon) {
 
     doEffect = 1;
     if (attacker->playerData != NULL) {
-        attacker->playerData->unk1AA++;
+        attacker->playerData->hits++;
     }
     if (hit->type == 0) {
         return 0;
@@ -573,7 +573,7 @@ s32 func_15081E78(struct127 *attacker, HitAEB40 *hit, u32 weapon) {
             func_150B6754(0xFF, 1);
         }
     } else if (hit->type == 3) {
-        if (multiplayerActive == 0 && (target->id == 0x9F || target->id == 0xA0) && 1000.0f < hit->dist) {
+        if (multiplayerActive == 0 && (target->id == MODEL_ZOMBIE_DARK_SUIT || target->id == MODEL_ZOMBIE_PURPLE_DRESS) && 1000.0f < hit->dist) {
             far = 1;
         }
         if (hit->priority == 10 && (target->playerData == NULL || ((GameAEB40PlayerData *)target->playerData)->alerted == 0) && far == 0) {
@@ -582,12 +582,12 @@ s32 func_15081E78(struct127 *attacker, HitAEB40 *hit, u32 weapon) {
                 if (target->playerData != NULL) {
                     ((GameAEB40PlayerData *)target->playerData)->alerted = 1;
                 }
-                if (target->id == 0x80 && hit->sphereIndex == 0 && hit->center.y < hit->hit.y - 5.5f) {
+                if (target->id == MODEL_SHC_SOLDIER_VARIANT && hit->sphereIndex == 0 && hit->center.y < hit->hit.y - 5.5f) {
                     func_15060A9C((randomU32() & 7) + 0x2E3, target);
                 }
                 func_15138C80(target, 0xFF, 1);
                 sound = 0x20;
-                if ((target->id == 0x9F || target->id == 0xA0) && target->unk2EC != 0) {
+                if ((target->id == MODEL_ZOMBIE_DARK_SUIT || target->id == MODEL_ZOMBIE_PURPLE_DRESS) && target->unk2EC != 0) {
                     sound = 0x3D;
                 }
                 actorPlaySound(0xAA, target);
@@ -597,7 +597,7 @@ s32 func_15081E78(struct127 *attacker, HitAEB40 *hit, u32 weapon) {
             if (weapon != 11 && weapon != 12 && target->health != 0) {
                 target->health = 1;
             }
-        } else if (target->id == 0x9F || target->id == 0xA0) {
+        } else if (target->id == MODEL_ZOMBIE_DARK_SUIT || target->id == MODEL_ZOMBIE_PURPLE_DRESS) {
             func_15081E0C(target, hit->priority, far);
         }
         switch (weapon) {
@@ -623,9 +623,9 @@ s32 func_15081E78(struct127 *attacker, HitAEB40 *hit, u32 weapon) {
             spawn.x_position = hit->hit.x;
             spawn.y_position = hit->hit.y;
             spawn.z_position = hit->hit.z;
-            spawn.unkB8 = pitch;
+            spawn.pitchDegrees = pitch;
             spawn.yawDegrees = yaw + 180.0f;
-            spawn.unkC4 = 0.0f;
+            spawn.rollDegrees = 0.0f;
             spawn.xz_scale = target->xz_scale;
             spawn.y_scale = target->y_scale;
             func_150335C8(&spawn, target, effect, hit->joint, 1, 0);
@@ -819,7 +819,7 @@ extern s16 D_800D2132;
 extern u8 D_800C67F0;
 extern u8 extendedMemoryActive;
 extern u8 D_800A7230[];
-extern u8 D_800D2040[];
+extern u8 modelUnloadCountdowns[];
 
 s32 actorSpawnFromDescriptor(GameAEB40Descriptor *descriptor, s32 descriptorIndex, s32 arg2, s32 arg3, s32 forcedSlot) {
     s32 model;
@@ -988,7 +988,7 @@ s32 actorSpawnFromDescriptor(GameAEB40Descriptor *descriptor, s32 descriptorInde
                 count = 1;
             }
             for (i = 0; i < count; i++) {
-                D_800D2040[actor->modelList[i]] = 0xFF;
+                modelUnloadCountdowns[actor->modelList[i]] = 0xFF;
             }
         }
         if (currentLevel == 0x1D) {
@@ -1445,9 +1445,9 @@ s32 func_15084000(s32 spawnIndex) {
 }
 void func_10004074(s32);
 void func_10023A10(void *, void *, s32);
-extern u16 D_800C57A0[];
+extern u16 modelVertexCounts[];
 extern void *modelStreamBase[];
-extern u8 D_800D1F80[];
+extern u8 modelSharedBufferRefCounts[];
 
 /* Model-buffer view of the actor: the parent slot at +0x65, descriptor at +0x144, buffers at +0x28C (integer addresses here), model list at +0x2C4. */
 typedef struct GameAEB40ModelActor {
@@ -1494,11 +1494,11 @@ s32 func_15084044(GameAEB40ModelActor *actor, s32 arg1) {
     failed = 0;
     if (mode == 0) {
         actor->buffers[arg1][0] = actor->buffers[arg1][1] = (s32)*shared;
-        D_800D1F80[model] += 2;
+        modelSharedBufferRefCounts[model] += 2;
     } else if (mode == 1) {
         if (actor->buffers[arg1][0] == 0 || actor->buffers[arg1][0] == (s32)*shared) {
-            if (D_800D1F80[model] != 0) {
-                size = D_800C57A0[model] << 4;
+            if (modelSharedBufferRefCounts[model] != 0) {
+                size = modelVertexCounts[model] << 4;
                 actor->buffers[arg1][0] = (s32)func_10003C40(size, 1, 2, 2);
                 if (actor->buffers[arg1][0] == 0) {
                     failed = 1;
@@ -1509,7 +1509,7 @@ s32 func_15084044(GameAEB40ModelActor *actor, s32 arg1) {
                 }
             } else {
                 actor->buffers[arg1][0] = actor->buffers[arg1][1] = (s32)*shared;
-                D_800D1F80[model] += 2;
+                modelSharedBufferRefCounts[model] += 2;
             }
         }
         actor->buffers[arg1][1] = actor->buffers[arg1][0];
@@ -1517,8 +1517,8 @@ s32 func_15084044(GameAEB40ModelActor *actor, s32 arg1) {
         for (i = 0; i < 2; i++) {
             if (actor->buffers[arg1][i] == 0 || actor->buffers[arg1][i] == (s32)*shared ||
                 (i == 1 && actor->buffers[arg1][0] == actor->buffers[arg1][1])) {
-                if (D_800D1F80[model] != 0) {
-                    size = D_800C57A0[model] << 4;
+                if (modelSharedBufferRefCounts[model] != 0) {
+                    size = modelVertexCounts[model] << 4;
                     actor->buffers[arg1][i] = (s32)func_10003C40(size, 1, 2, 2);
                     if (actor->buffers[arg1][i] == 0) {
                         failed = 1;
@@ -1526,7 +1526,7 @@ s32 func_15084044(GameAEB40ModelActor *actor, s32 arg1) {
                             if (actor->buffers[arg1][0] != (s32)*shared) {
                                 func_10004074(actor->buffers[arg1][0]);
                             } else {
-                                D_800D1F80[model] -= 1;
+                                modelSharedBufferRefCounts[model] -= 1;
                             }
                             actor->buffers[arg1][0] = 0;
                         }
@@ -1539,7 +1539,7 @@ s32 func_15084044(GameAEB40ModelActor *actor, s32 arg1) {
                     }
                 } else {
                     actor->buffers[arg1][i] = (s32)*shared;
-                    D_800D1F80[model] += 1;
+                    modelSharedBufferRefCounts[model] += 1;
                 }
             }
         }
@@ -1582,7 +1582,7 @@ void func_150843AC(GameAEB40Actor *actor, s32 slot) {
             if (resource != modelStreamBase[resource_index]) {
                 func_100043B4(resource, 3);
             } else {
-                D_800D1F80[resource_index] -= 1;
+                modelSharedBufferRefCounts[resource_index] -= 1;
             }
             actor->buffers[slot][i] = 0;
         }
@@ -1762,7 +1762,7 @@ typedef struct GameAEB40ModelResource {
 } GameAEB40ModelResource;
 
 extern GameAEB40ModelResource *modelTextureEntries[];
-extern u16 D_800C5628[];
+extern u16 modelTextureEntryCounts[];
 
 void func_15084A18(void) {
     s32 i;
@@ -1773,10 +1773,10 @@ void func_15084A18(void) {
     GameAEB40Actor *actor;
 
     for (i = 0; i < 0xBB; i++) {
-        if (D_800D2040[i] == 0xFF || D_800D2040[i] == 0) {
+        if (modelUnloadCountdowns[i] == 0xFF || modelUnloadCountdowns[i] == 0) {
             continue;
         }
-        if (D_800D2040[i] == 1 && modelStreamBase[i] != NULL && modelVertexSegments[i] == 0) {
+        if (modelUnloadCountdowns[i] == 1 && modelStreamBase[i] != NULL && modelVertexSegments[i] == 0) {
             for (n = 0; n < 0x19; n++) {
                 actor = (GameAEB40Actor *)&actors[n];
                 if (actor->interaction_state != 0) {
@@ -1793,16 +1793,16 @@ void func_15084A18(void) {
                 }
             }
             entry = modelTextureEntries[i];
-            for (k = 0; k < D_800C5628[i]; k++) {
+            for (k = 0; k < modelTextureEntryCounts[i]; k++) {
                 if (entry[k].field_0 >= 0x10000000U) {
                     func_1510D720(entry[k].field_4);
                 }
             }
             func_10004074((s32)((u8 *)modelStreamBase[i] - 0x38));
-            D_800D1F80[i] = 0;
+            modelSharedBufferRefCounts[i] = 0;
             modelStreamBase[i] = NULL;
         }
-        D_800D2040[i]--;
+        modelUnloadCountdowns[i]--;
     }
 }
 
@@ -1816,16 +1816,16 @@ void func_15084C30(GameAEB40Actor *actor) {
         animState->unk8 = value;
     }
 }
-extern u8 D_800BE590;
-extern u16 D_800BE598[];
+extern u8 modelSoundTableCount;
+extern u16 modelSoundTableModelIds[];
 
 s32 func_15084CB0(s32 model) {
     s32 i;
     s32 result;
 
     result = 0;
-    for (i = 0; i < D_800BE590; i++) {
-        if (model == D_800BE598[i]) {
+    for (i = 0; i < modelSoundTableCount; i++) {
+        if (model == modelSoundTableModelIds[i]) {
             result = i;
             break;
         }

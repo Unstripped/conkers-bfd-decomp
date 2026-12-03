@@ -112,7 +112,7 @@ s32 func_150AD9A0(s32, s32, s32);
 extern Game184DF0Camera *cameras;
 extern f32 D_800A7378;
 extern f32 clipNearZ;
-extern f32 D_800D368C;
+extern f32 clipFarZ;
 
 s32 func_15184DF0(s32 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
     f32 x;
@@ -127,7 +127,7 @@ s32 func_15184DF0(s32 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
     distance = func_150AD9A0((s32)(x - cameras[arg1].x), (s32)(y - cameras[arg1].y), (s32)(z - cameras[arg1].z));
     if (distance >= 0x7D1) {
         clipNearZ = 0.0f;
-        D_800D368C = clipNearZ;
+        clipFarZ = clipNearZ;
         return 0;
     }
     func_15184150(arg0, arg2, arg3, arg4);
@@ -137,7 +137,7 @@ s32 func_15184DF0(s32 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
     *arg4 *= scale;
     if ((*arg2 == 0.0f) || (*arg3 == 0.0f) || (*arg4 == 0.0f)) {
         clipNearZ = 0.0f;
-        D_800D368C = clipNearZ;
+        clipFarZ = clipNearZ;
         return 0;
     }
     return distance;
@@ -295,24 +295,22 @@ void *clipEdgeNearPlane(u8 *arg0, u8 *arg1, u8 *arg2) {
 s32 clipVertexInsideNear(void *arg0) {
     return clipNearZ < *(f32 *)((u8 *)arg0 + 8);
 }
-extern f32 D_800D368C;
 
 void *func_15185A28(u8 *arg0, u8 *arg1, u8 *arg2) {
     f32 ratio;
 
-    ratio = (D_800D368C - *(f32 *)(arg0 + 8)) / (*(f32 *)(arg1 + 8) - *(f32 *)(arg0 + 8));
+    ratio = (clipFarZ - *(f32 *)(arg0 + 8)) / (*(f32 *)(arg1 + 8) - *(f32 *)(arg0 + 8));
     *(f32 *)arg2 = (*(f32 *)arg1 - *(f32 *)arg0) * ratio + *(f32 *)arg0;
     *(f32 *)(arg2 + 4) = (*(f32 *)(arg1 + 4) - *(f32 *)(arg0 + 4)) * ratio + *(f32 *)(arg0 + 4);
-    *(f32 *)(arg2 + 8) = D_800D368C;
+    *(f32 *)(arg2 + 8) = clipFarZ;
     *(s16 *)(arg2 + 0xC) = (s32)((f32)(*(s16 *)(arg1 + 0xC) - *(s16 *)(arg0 + 0xC)) * ratio + (f32)*(s16 *)(arg0 + 0xC));
     *(s16 *)(arg2 + 0xE) = (s32)((f32)(*(s16 *)(arg1 + 0xE) - *(s16 *)(arg0 + 0xE)) * ratio + (f32)*(s16 *)(arg0 + 0xE));
     *(s16 *)(arg2 + 0x10) = (s32)((f32)(*(s16 *)(arg1 + 0x10) - *(s16 *)(arg0 + 0x10)) * ratio + (f32)*(s16 *)(arg0 + 0x10));
     return arg2 + 0x14;
 }
-extern f32 D_800D368C;
 
 s32 func_15185B28(void *arg0) {
-    return *(f32 *)((u8 *)arg0 + 8) < D_800D368C;
+    return *(f32 *)((u8 *)arg0 + 8) < clipFarZ;
 }
 void *func_15185B54(u8 *arg0, u8 *arg1, u8 *arg2) {
     f32 ratio;

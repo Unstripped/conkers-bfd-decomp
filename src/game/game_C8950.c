@@ -40,8 +40,8 @@ void saveGameOnLevelChange(void);
 GameC8950Node *flagNodeLoad(s32, s32);
 s32 func_1509CBD4(s32);
 extern s32 activityCode;
-extern u8 D_800D2F3C;
-extern u16 *D_800D2F40;
+extern u8 levelFlagCount;
+extern u16 *levelFlagIds;
 
 void func_1509B4A0(s16 unused, s32 refresh) {
     s32 index;
@@ -49,11 +49,11 @@ void func_1509B4A0(s16 unused, s32 refresh) {
     activityCode = 0x05000000;
     func_1509C120();
     cameraMoveCommandsReset();
-    for (index = 0; index < D_800D2F3C; index++) {
-        if (func_1509CBD4(D_800D2F40[index]) == 0) {
+    for (index = 0; index < levelFlagCount; index++) {
+        if (func_1509CBD4(levelFlagIds[index]) == 0) {
             continue;
         }
-        flagNodeLoad(D_800D2F40[index], refresh);
+        flagNodeLoad(levelFlagIds[index], refresh);
     }
     saveGameOnLevelChange();
     activityCode = 0;

@@ -28,7 +28,7 @@ s32 actorEffectsSetupLookup(struct127 *actor, s32 *outColumnIndex, s32 *outRowIn
             *outIdIndex = 0x18;
             flags |= 4;
             break;
-        case 16:
+        case MODEL_ROCKMAN:
         case 46:
             *outIdIndex = 0x17;
             flags |= 4;
@@ -58,7 +58,7 @@ s32 actorEffectsSetupLookup(struct127 *actor, s32 *outColumnIndex, s32 *outRowIn
             *outIdIndex = 0x13;
             flags |= 4;
             break;
-        case 95:
+        case MODEL_TEDIZ_AMMUNITION_BELT:
             *outIdIndex = 0x1B;
             flags |= 4;
             break;
@@ -78,8 +78,8 @@ s32 actorEffectsSetupLookup(struct127 *actor, s32 *outColumnIndex, s32 *outRowIn
             *outIdIndex = 0xF;
             flags |= 4;
             break;
-        case 159:
-        case 160:
+        case MODEL_ZOMBIE_DARK_SUIT:
+        case MODEL_ZOMBIE_PURPLE_DRESS:
             *outIdIndex = 0xD;
             flags |= 4;
             break;
@@ -91,12 +91,12 @@ s32 actorEffectsSetupLookup(struct127 *actor, s32 *outColumnIndex, s32 *outRowIn
             *outIdIndex = 0xB;
             flags |= 4;
             break;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 150:
+        case MODEL_CONKER:
+        case MODEL_CONKER_VARIANT_1:
+        case MODEL_CONKER_VARIANT_2:
+        case MODEL_CONKER_VARIANT_3:
+        case MODEL_CONKER_VARIANT_4:
+        case MODEL_CONKER_BLACK_OUTFIT:
             *outIdIndex = 0;
             flags |= 4;
             break;
@@ -113,7 +113,7 @@ s32 actorEffectsSetupLookup(struct127 *actor, s32 *outColumnIndex, s32 *outRowIn
             *outIdIndex = 4;
             flags |= 4;
             break;
-        case 83:
+        case MODEL_FANGY:
             *outIdIndex = 5;
             flags |= 4;
             break;
@@ -121,7 +121,7 @@ s32 actorEffectsSetupLookup(struct127 *actor, s32 *outColumnIndex, s32 *outRowIn
             *outIdIndex = 6;
             flags |= 4;
             break;
-        case 71:
+        case MODEL_ROBO_SPIDER:
             *outIdIndex = 7;
             flags |= 4;
             break;
@@ -129,7 +129,7 @@ s32 actorEffectsSetupLookup(struct127 *actor, s32 *outColumnIndex, s32 *outRowIn
             *outIdIndex = 8;
             flags |= 4;
             break;
-        case 123:
+        case MODEL_THE_EXPERIMENT:
             *outIdIndex = 9;
             flags |= 4;
             break;
@@ -142,7 +142,7 @@ s32 actorEffectsSetupLookup(struct127 *actor, s32 *outColumnIndex, s32 *outRowIn
         case 43:
             *outRowIndex = 0x15;
             flags |= 2;
-            if (actor->id == 0x9C || actor->id == 0x9D) {
+            if (actor->id == MODEL_VILLAGER_BROWN_HAT || actor->id == MODEL_VILLAGER_STRIPED_BONNET) {
                 *outColumnIndex = 0;
                 flags |= 1;
             }

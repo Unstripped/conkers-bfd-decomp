@@ -50,8 +50,8 @@ typedef void Game6AD30Callback(void);
 extern Game6AD30Callback *D_800863FC[];
 extern u8 D_80099A30[];
 extern u8 D_800C35EA, cutsceneActorEventsRun;
-extern s32 commandArg, D_800D1880;
-extern f32 D_800D1874, D_800D1878;
+extern s32 commandArg, eventTimelineRunning;
+extern f32 commandArgFloat, eventTimelineJumpTime;
 
 f32 actorRunEventTimeline(Game6AD30Actor *actor, f32 time, u8 filterIds) {
     s32 token;
@@ -60,15 +60,15 @@ f32 actorRunEventTimeline(Game6AD30Actor *actor, f32 time, u8 filterIds) {
     if (actor->kind == 4) {
         return 0.0f;
     }
-    D_800D1878 = 0.0f;
+    eventTimelineJumpTime = 0.0f;
     if (time < actor->previousTime) {
         actor->index = 0;
     }
-    D_800D1880 = 1;
-    while (actor->events != 0 && actor->events[actor->index].time <= time && D_800D1880 != 0) {
+    eventTimelineRunning = 1;
+    while (actor->events != 0 && actor->events[actor->index].time <= time && eventTimelineRunning != 0) {
         if (actor->events[actor->index].time < 900.0f) {
             commandArg = actor->events[actor->index].parameter;
-            D_800D1874 = *(f32 *)&commandArg;
+            commandArgFloat = *(f32 *)&commandArg;
             token = actor->state->token;
             if (D_800C35EA == 0 || cutsceneActorEventsRun != 0) {
                 id = actor->events[actor->index].id;
@@ -94,7 +94,7 @@ f32 actorRunEventTimeline(Game6AD30Actor *actor, f32 time, u8 filterIds) {
             }
         }
     }
-    return D_800D1878;
+    return eventTimelineJumpTime;
 }
 
 /* Call context: actorStartAnimation: unique active project prototype */
@@ -1828,13 +1828,13 @@ void func_1506EBC0(void) {
     ((struct127 *)currentActor)->unk13C = 0;
 }
 extern f32 D_800CC2E8;
-extern f32 D_800D1878;
-extern s32 D_800D1880;
+extern f32 eventTimelineJumpTime;
+extern s32 eventTimelineRunning;
 
 void actorCmdLoopWhileAboveGround(void) {
     if ((0.2f < *(f32 *)((u8 *)currentActor + 0x28)) && (!(commandArg & 0x8000) || (D_800CC2E8 < *(f32 *)((u8 *)currentActor + 0x18)))) {
-        D_800D1878 = (f32) (commandArg & 0xFF);
-        D_800D1880 = 0;
+        eventTimelineJumpTime = (f32) (commandArg & 0xFF);
+        eventTimelineRunning = 0;
         *(u8 *)((u8 *)currentActor + 0x138) = (u8) (*(u8 *)((u8 *)currentActor + 0x138) - 1);
     }
 }
@@ -3209,9 +3209,9 @@ void func_15071E3C(void) {
 /* Call context: actorStartAnimation: unique active project prototype */
 
 void func_15071E58(void) {
-    D_800D1878 = (f32) (commandArg & 0xFF);
+    eventTimelineJumpTime = (f32) (commandArg & 0xFF);
     *(u16 *)((u8 *)currentActor + 0x244) = (u16) (((s32) commandArg >> 8) & 0xFF);
-    actorStartAnimation(currentActor, (s32) *(u16 *)((u8 *)currentActor + 0x244), 1.2f, 3.0f, D_800D1878, 0.0f, 0);
+    actorStartAnimation(currentActor, (s32) *(u16 *)((u8 *)currentActor + 0x244), 1.2f, 3.0f, eventTimelineJumpTime, 0.0f, 0);
 }
 void func_15071ED4(void) {
     actorStartAnimation(currentActor, 0x59, 1.0f, 3.0f, 0.0f, 0.0f, 0);
@@ -3702,19 +3702,19 @@ void actorCmdStopAction(void) {
 void func_15072E7C(void) {
     *(s16 *)(currentActor + 0x10C) = (s16)commandArg;
 }
-extern f32 D_800D1874;
+extern f32 commandArgFloat;
 
 void func_15072E98(void) {
     void *record;
 
     record = *(void **)((u8 *)currentActor + 0x2D0);
-    *(f32 *)((u8 *)record + 0x10) = (f32) (*(f32 *)((u8 *)record + 0x10) * D_800D1874);
+    *(f32 *)((u8 *)record + 0x10) = (f32) (*(f32 *)((u8 *)record + 0x10) * commandArgFloat);
 }
 void func_15072EC0(void) {
     u8 *record;
 
     record = *(u8 **)((u8 *)currentActor + 0x2D0);
-    if (*(f32 *)(record + 0x10) < D_800D1874) {
+    if (*(f32 *)(record + 0x10) < commandArgFloat) {
         *(s16 *)((u8 *)currentActor + 0x10C) = 0;
     }
 }
@@ -3945,15 +3945,13 @@ void actorCmdSetLoopCounter(void) {
     currentActor[0x64] = (s8)commandArg;
 }
 extern u8 frameSteps;
-extern f32 D_800D1878;
-extern s32 D_800D1880;
 
 void actorCmdLoopWhileCounter(void) {
     *(s8 *)((u8 *)currentActor + 0x64) = (s8) (*(s8 *)((u8 *)currentActor + 0x64) - frameSteps);
     if (*(s8 *)((u8 *)currentActor + 0x64) >= 0) {
-        D_800D1880 = 0;
+        eventTimelineRunning = 0;
         *(u8 *)((u8 *)currentActor + 0x138) = (u8) (*(u8 *)((u8 *)currentActor + 0x138) - 1);
-        D_800D1878 = (f32) commandArg;
+        eventTimelineJumpTime = (f32) commandArg;
     }
 }
 void actorCmdSetMoveSpeed(void) {
@@ -4285,14 +4283,12 @@ void func_15074A94(void) {
     ((struct127 *)currentActor)->unk15C = D_8009A0FC;
 }
 extern f32 D_8009A100;
-extern f32 D_800D1878;
-extern s32 D_800D1880;
 
 void actorCmdSetAnimationTime(void) {
-    D_800D1880 = 0;
-    D_800D1878 = (f32) commandArg;
+    eventTimelineRunning = 0;
+    eventTimelineJumpTime = (f32) commandArg;
     if (commandArg == 0) {
-        D_800D1878 = D_8009A100;
+        eventTimelineJumpTime = D_8009A100;
         *(u8 *)((u8 *)currentActor + 0x1FC) = (u8) (*(u8 *)((u8 *)currentActor + 0x1FC) | 4);
         *(s8 *)((u8 *)currentActor + 0x138) = 0;
     }

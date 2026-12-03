@@ -33,7 +33,7 @@ s32 func_15145C90(s32);
 
 extern u8 D_1000EC24[];
 extern s32 maxPlayerIndex;
-extern u8 D_800DCA20;
+extern u8 splitScreenEffectShift;
 extern f32 effectDensityScale;
 
 typedef struct D5H2Surface {
@@ -229,8 +229,8 @@ void func_151D3480(Vec3f *impactPoint, f32 *direction, void *knownSurface, u8 ki
     if (randomUnitFloat() < effectDensityScale) {
         void func_15152B38(void *, u8, s32);
 
-        emitter.field00 = 5 >> D_800DCA20;
-        emitter.field04 = 4 >> D_800DCA20;
+        emitter.field00 = 5 >> splitScreenEffectShift;
+        emitter.field04 = 4 >> splitScreenEffectShift;
         emitter.position = *impactPoint;
         emitter.field14 = 8.25f;
         emitter.field18 = 5.8599997f;

@@ -59,13 +59,13 @@ Game138B40Command *func_1510B7B4(Game138B40Command *arg0, s32 arg1) {
     { Game138B40Command *command = arg0++; command->word0 = 0xEF082C3F; command->word1 = 0x552230; }
     return arg0;
 }
-extern f32 D_800D35E0, D_800D35E4;
+extern f32 viewFrustumScale, D_800D35E4;
 
 void func_1510B958(s32 arg0) {
     GameRenderView *record;
 
     record = (GameRenderView *)((u8 *)renderViews + arg0 * 0x180);
-    D_800D35E0 = (((record->value_x / record->scale_x) - 1.0f) * -1.0f) + record->base_x;
+    viewFrustumScale = (((record->value_x / record->scale_x) - 1.0f) * -1.0f) + record->base_x;
     D_800D35E4 = (((record->value_y / record->scale_y) - 1.0f) * -1.0f) + record->base_y;
 }
 extern u8 *cameras;

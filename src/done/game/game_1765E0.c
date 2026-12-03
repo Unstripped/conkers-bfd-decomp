@@ -66,8 +66,8 @@ typedef struct Game1765E0Effect {
 } Game1765E0Effect;
 
 extern s32 frameTicks;
-extern void (*D_8008A4C0[])(Game1765E0Effect *);
-extern void (*D_8008A4E8[])(Game1765E0Effect *);
+extern void (*effectTimedExpiryCallbacks[])(Game1765E0Effect *);
+extern void (*effectTimedTickCallbacks[])(Game1765E0Effect *);
 
 /*
  * Descriptive role: timer_callback_object_update.
@@ -85,13 +85,13 @@ void effectTimedUpdate(Game1765E0Effect *object) {
     }
     tickCallbackIndex = object->callback_tick;
     if (tickCallbackIndex != -1) {
-        D_8008A4E8[tickCallbackIndex](object);
+        effectTimedTickCallbacks[tickCallbackIndex](object);
     }
     timerValue = object->timer;
     if (timerValue < 0) {
         expiryCallbackIndex = object->callback_expired;
         if (expiryCallbackIndex != -1) {
-            D_8008A4C0[expiryCallbackIndex](object);
+            effectTimedExpiryCallbacks[expiryCallbackIndex](object);
             timerValue = object->timer;
         }
     }
@@ -142,7 +142,7 @@ void func_151493E4(Game1765E0State *state) {
     }
     D_8008A7B0[index]();
 }
-extern void (*D_8008A8D8[])(void *, void *, u8);
+extern void (*effectSetMessageHandlers[])(void *, void *, u8);
 
 void func_15149434(void *state, void *arg1, u8 arg2) {
     s32 index;
@@ -151,8 +151,8 @@ void func_15149434(void *state, void *arg1, u8 arg2) {
     if ((index < 0) || (index >= 0x4A)) {
         index = 0;
     }
-    if (D_8008A8D8[index] != 0) {
-        D_8008A8D8[index](state, arg1, arg2);
+    if (effectSetMessageHandlers[index] != 0) {
+        effectSetMessageHandlers[index](state, arg1, arg2);
     }
 }
 typedef struct {
@@ -160,14 +160,14 @@ typedef struct {
     s8 drawCallbackIndex;
 } Game1765E0DispatchState;
 
-extern s32 (*D_8008A670[])(s32, Game1765E0DispatchState *, s16);
+extern s32 (*effectDrawCallbacks[])(s32, Game1765E0DispatchState *, s16);
 
 s32 func_15149490(s32 arg0, Game1765E0DispatchState *state, s16 arg2) {
     s8 drawIndex;
 
     drawIndex = state->drawCallbackIndex;
     if (drawIndex != -1) {
-        arg0 = D_8008A670[drawIndex](arg0, state, arg2);
+        arg0 = effectDrawCallbacks[drawIndex](arg0, state, arg2);
     }
     return arg0;
 }

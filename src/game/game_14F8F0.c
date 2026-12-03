@@ -86,7 +86,7 @@ void func_15122440(D2B3Cam *cam) {
     } else if (cam->target->health == 0) {
         pitch = 0.0f;
     } else {
-        pitch = (cam->target->unk102 != 0 ? 10.0f : 0.0f) + cam->target->unkB8;
+        pitch = (cam->target->unk102 != 0 ? 10.0f : 0.0f) + cam->target->pitchDegrees;
     }
     if (cam->target->unk102 != 0) {
         pitch *= 0.5f;

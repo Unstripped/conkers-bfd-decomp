@@ -432,49 +432,49 @@ void func_1518FC84(Game1BC650MotionNode *motion, f32 *position) {
 
 s32 func_1518FDC4(Game1BC650Source *source, u8 *index, u8 variant) {
     switch (source->id) {
-    case 0x87:
-    case 0xB0:
+    case MODEL_SHC_SOLDIER_DECORATED_UNIFORM:
+    case MODEL_SHC_SOLDIER_DECORATED_UNIFORM_VARIANT:
         *index = 0xD;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0xB1:
+    case MODEL_TEDIZ_BROAD_SHOULDERED_VARIANT:
         *index = 0xE;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0xB4:
+    case MODEL_GREGG_THE_GRIM_REAPER_WITHOUT_ROBE:
         *index = 0xF;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0x70:
-    case 0xB2:
+    case MODEL_GREGG_THE_GRIM_REAPER_SCYTHE:
+    case MODEL_GREGG_THE_GRIM_REAPER_HOODED:
         *index = 0x10;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0x53:
+    case MODEL_FANGY:
         *index = 0x11;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0x96:
+    case MODEL_CONKER_BLACK_OUTFIT:
         *index = 0x12;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0x0:
-    case 0x1:
-    case 0x2:
-    case 0x3:
-    case 0x4:
+    case MODEL_CONKER:
+    case MODEL_CONKER_VARIANT_1:
+    case MODEL_CONKER_VARIANT_2:
+    case MODEL_CONKER_VARIANT_3:
+    case MODEL_CONKER_VARIANT_4:
         *index = 0;
         if (variant > 0) {
             return 0;
@@ -486,7 +486,7 @@ s32 func_1518FDC4(Game1BC650Source *source, u8 *index, u8 variant) {
             return 0;
         }
         return 1;
-    case 0x58:
+    case MODEL_SHC_SOLDIER:
         *index = 2;
         if (variant > 0) {
             return 0;
@@ -498,64 +498,64 @@ s32 func_1518FDC4(Game1BC650Source *source, u8 *index, u8 variant) {
             return 0;
         }
         return 1;
-    case 0x5A:
-    case 0x5F:
-    case 0x74:
-    case 0x75:
-    case 0x7A:
+    case MODEL_TEDIZ:
+    case MODEL_TEDIZ_AMMUNITION_BELT:
+    case MODEL_TEDIZ_VARIANT_1:
+    case MODEL_TEDIZ_VARIANT_2:
+    case MODEL_TEDIZ_VARIANT_3:
         *index = 4;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0x80:
+    case MODEL_SHC_SOLDIER_VARIANT:
         *index = 5;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0x11:
-    case 0x14:
-    case 0x3B:
-    case 0x98:
+    case MODEL_WEASEL_GUARD_TALL_VARIANT:
+    case MODEL_WEASEL_GUARD_SHORT_SHIELD_VARIANT:
+    case MODEL_WISE_GUY:
+    case MODEL_WEASEL_BLACK_HELMET_AND_UNIFORM:
     case 0x99:
         *index = 6;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0x16:
+    case MODEL_UGA_BUGA_BLUE_HEADGEAR:
         *index = 7;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0x88:
-    case 0x90:
+    case MODEL_UGA_BUGA:
+    case MODEL_SURF_PUNK_SUNGLASSES:
         *index = 8;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0x9C:
+    case MODEL_VILLAGER_BROWN_HAT:
         *index = 9;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0x9D:
+    case MODEL_VILLAGER_STRIPED_BONNET:
         *index = 0xA;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0x9F:
+    case MODEL_ZOMBIE_DARK_SUIT:
         *index = 0xB;
         if (variant > 0) {
             return 0;
         }
         return 1;
-    case 0xA0:
+    case MODEL_ZOMBIE_PURPLE_DRESS:
         *index = 0xC;
         if (variant > 0) {
             return 0;
@@ -590,37 +590,37 @@ u8 *func_1519003C(Game1BC650Source *source, s32 *found) {
     u8 *entry;
 
     switch (source->id) {
-    case 0x87:
-    case 0xB0:
+    case MODEL_SHC_SOLDIER_DECORATED_UNIFORM:
+    case MODEL_SHC_SOLDIER_DECORATED_UNIFORM_VARIANT:
         entry = &D_800A7AFC;
         *found = 1;
         break;
-    case 0xB1:
+    case MODEL_TEDIZ_BROAD_SHOULDERED_VARIANT:
         entry = &D_800A7B00;
         *found = 1;
         break;
-    case 0xB4:
+    case MODEL_GREGG_THE_GRIM_REAPER_WITHOUT_ROBE:
         entry = &D_800A7B04;
         *found = 1;
         break;
-    case 0x70:
-    case 0xB2:
+    case MODEL_GREGG_THE_GRIM_REAPER_SCYTHE:
+    case MODEL_GREGG_THE_GRIM_REAPER_HOODED:
         entry = &D_800A7B08;
         *found = 1;
         break;
-    case 0x53:
+    case MODEL_FANGY:
         entry = &D_800A7B0C;
         *found = 1;
         break;
-    case 0x96:
+    case MODEL_CONKER_BLACK_OUTFIT:
         entry = &D_800A7B10;
         *found = 1;
         break;
-    case 0x0:
-    case 0x1:
-    case 0x2:
-    case 0x3:
-    case 0x4:
+    case MODEL_CONKER:
+    case MODEL_CONKER_VARIANT_1:
+    case MODEL_CONKER_VARIANT_2:
+    case MODEL_CONKER_VARIANT_3:
+    case MODEL_CONKER_VARIANT_4:
         entry = &D_800A7AC8;
         *found = 1;
         break;
@@ -628,7 +628,7 @@ u8 *func_1519003C(Game1BC650Source *source, s32 *found) {
         entry = &D_800A7ACC;
         *found = 1;
         break;
-    case 0x58:
+    case MODEL_SHC_SOLDIER:
         entry = &D_800A7AD0;
         *found = 1;
         break;
@@ -636,44 +636,44 @@ u8 *func_1519003C(Game1BC650Source *source, s32 *found) {
         entry = &D_800A7AD4;
         *found = 1;
         break;
-    case 0x75:
+    case MODEL_TEDIZ_VARIANT_2:
         entry = &D_800A7AD8;
         *found = 1;
         break;
-    case 0x80:
+    case MODEL_SHC_SOLDIER_VARIANT:
         entry = &D_800A7ADC;
         *found = 1;
         break;
-    case 0x11:
-    case 0x14:
-    case 0x3B:
-    case 0x98:
+    case MODEL_WEASEL_GUARD_TALL_VARIANT:
+    case MODEL_WEASEL_GUARD_SHORT_SHIELD_VARIANT:
+    case MODEL_WISE_GUY:
+    case MODEL_WEASEL_BLACK_HELMET_AND_UNIFORM:
     case 0x99:
         entry = &D_800A7AE0;
         *found = 1;
         break;
-    case 0x16:
+    case MODEL_UGA_BUGA_BLUE_HEADGEAR:
         entry = &D_800A7AE4;
         *found = 1;
         break;
-    case 0x88:
-    case 0x90:
+    case MODEL_UGA_BUGA:
+    case MODEL_SURF_PUNK_SUNGLASSES:
         entry = &D_800A7AE8;
         *found = 1;
         break;
-    case 0x9C:
+    case MODEL_VILLAGER_BROWN_HAT:
         entry = &D_800A7AEC;
         *found = 1;
         break;
-    case 0x9D:
+    case MODEL_VILLAGER_STRIPED_BONNET:
         entry = &D_800A7AF0;
         *found = 1;
         break;
-    case 0x9F:
+    case MODEL_ZOMBIE_DARK_SUIT:
         entry = &D_800A7AF4;
         *found = 1;
         break;
-    case 0xA0:
+    case MODEL_ZOMBIE_PURPLE_DRESS:
         entry = &D_800A7AF8;
         *found = 1;
         break;
@@ -697,9 +697,9 @@ typedef struct Game19021CLocals {
 } Game19021CLocals;
 
 s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern f32 D_800A6760[];
-extern f32 D_800A67C0[];
-extern f32 D_800A6820[];
+extern f32 lightFlickerCommonEndAlphas[];
+extern f32 lightFlickerPivotAlphas[];
+extern f32 lightFlickerRareEndAlphas[];
 extern f32 D_800A8004;
 
 s32 func_1519021C(void *owner, Game1E2180Actor *actor, u8 lightIndex, s16 duration, u8 arg4,
@@ -711,9 +711,9 @@ s32 func_1519021C(void *owner, Game1E2180Actor *actor, u8 lightIndex, s16 durati
         return 0;
     }
     locals.source = owner;
-    locals.values[0] = D_800A67C0[lightIndex];
-    locals.values[1] = D_800A6760[lightIndex];
-    locals.values[2] = D_800A6820[lightIndex];
+    locals.values[0] = lightFlickerPivotAlphas[lightIndex];
+    locals.values[1] = lightFlickerCommonEndAlphas[lightIndex];
+    locals.values[2] = lightFlickerRareEndAlphas[lightIndex];
     locals.values[3] = 1.0f;
     locals.values[4] = 0.0f;
     locals.values[5] = 5.0f;

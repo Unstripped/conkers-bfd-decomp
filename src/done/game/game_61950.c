@@ -41,13 +41,13 @@ s16 *func_150344A0(s16 *arg0, s32 arg1) {
 }
 void func_1503453C(s32 arg0) {
     switch (D_800CC2D4[arg0 * 0x32C]) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 0x80:
-    case 0xB0:
+    case MODEL_CONKER:
+    case MODEL_CONKER_VARIANT_1:
+    case MODEL_CONKER_VARIANT_2:
+    case MODEL_CONKER_VARIANT_3:
+    case MODEL_CONKER_VARIANT_4:
+    case MODEL_SHC_SOLDIER_VARIANT:
+    case MODEL_SHC_SOLDIER_DECORATED_UNIFORM_VARIANT:
         func_1503B9BC();
         break;
     }
@@ -67,17 +67,17 @@ void func_150345E4(s32 arg0) {
             func_1503453C(arg0);
         }
         switch (actors[arg0].kind) {
-        case 4:
+        case MODEL_CONKER_VARIANT_4:
             if (multiplayerActive == 0) {
                 func_15036310(0, arg0, 9, 0);
                 func_15036310(0, arg0, 4, 0);
                 return;
             }
             break;
-        case 0x70:
+        case MODEL_GREGG_THE_GRIM_REAPER_SCYTHE:
             func_15034EB4(&actors[arg0], 10, 11);
             return;
-        case 0x7B:
+        case MODEL_THE_EXPERIMENT:
             func_150F1A00(&actors[arg0]);
             return;
         case 0x60:

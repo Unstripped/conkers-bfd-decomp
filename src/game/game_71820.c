@@ -26,10 +26,10 @@ typedef struct Game71820Node {
     u8 padF;
 } Game71820Node;
 
-extern Game71820Node *D_800CBE00;
+extern Game71820Node *triggerVolumeList;
 extern s32 frameTicks;
-extern s32 (*D_80085E80[])(Game71820Node *);
-extern void (*D_80085E8C[])(void);
+extern s32 (*triggerVolumeUpdates[])(Game71820Node *);
+extern void (*triggerVolumeActions[])(void);
 void *func_10003C40(s32, s32, s32, s32);
 void func_100043B4(void *, s32);
 f32 fabsf(f32);
@@ -75,7 +75,7 @@ extern u8 actors[];
 void func_15044370(void) {
     D_800CBD9C = 0;
 }
-extern u8 D_80089120;
+extern u8 collisionSetEnabled;
 extern u8 D_80089123;
 extern u8 D_800CBDD3;
 extern f32 D_800CBDF4;
@@ -105,7 +105,7 @@ s32 func_15044380(f32 x, f32 y, f32 z, Game71820Global *actor, s32 arg4, s32 arg
             total += func_150AB1F0(x, y, z, actor, arg4);
         }
     }
-    active = &D_80089120;
+    active = &collisionSetEnabled;
     index = 0;
     if (arg5 != 0) {
         do {
@@ -186,9 +186,9 @@ void *func_15044964(s32 size, s32 updateIndex, s32 lifetime, void *delay, s32 tr
     node->x = x;
     node->y = y;
     node->z = z;
-    head = D_800CBE00;
+    head = triggerVolumeList;
     if (head == 0) {
-        D_800CBE00 = node;
+        triggerVolumeList = node;
     } else {
         current = head;
         next = current->next;
@@ -208,15 +208,15 @@ void func_15044A28(void) {
     s32 work;
     s32 delay;
 
-    current = D_800CBE00;
+    current = triggerVolumeList;
     previous = 0;
     while (current != 0) {
         delay = current->delay;
         work = current->updateIndex;
         next = current->next;
         if (delay == 0) {
-            if (D_80085E80[work](current) != 0) {
-                D_80085E8C[current->triggerIndex]();
+            if (triggerVolumeUpdates[work](current) != 0) {
+                triggerVolumeActions[current->triggerIndex]();
             }
         } else {
             work = delay - frameTicks;
@@ -230,7 +230,7 @@ void func_15044A28(void) {
             timer -= frameTicks;
             if (timer <= 0) {
                 if (previous == 0) {
-                    D_800CBE00 = current->next;
+                    triggerVolumeList = current->next;
                 } else {
                     previous->next = current->next;
                 }

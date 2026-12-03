@@ -47,7 +47,7 @@ extern u8 *vertexColorBuffers[4];
 extern u8 ***groupColorTable;
 extern u16 *vertexColorOffset;
 extern u16 vertexColorCount;
-extern u8 D_800BE564;
+extern u8 levelEnvColorCount;
 extern s32 placedObjectCount;
 extern Game3FC60Record *placedObjects;
 
@@ -78,7 +78,7 @@ void func_150127B0(void) {
             return;
         }
         vertexColorCount = 0;
-        D_800BE564 = 0;
+        levelEnvColorCount = 0;
         if (levelSettings->flags & 1) {
             for (i = 0; i < 4; i++) {
                 if (levelAssetVertices[i] != NULL) {
@@ -138,9 +138,8 @@ void func_15012C84(u8 *vertices, s32 count) {
         vertexColorCount++;
     }
 }
-extern u8 D_800BE530[];
-extern s16 D_800BE550[];
-extern u8 D_800BE564;
+extern u8 levelEnvColors[];
+extern s16 levelEnvColorCommandIndices[];
 
 void func_15012ED8(u32 *arg0) {
     s32 i;
@@ -148,11 +147,11 @@ void func_15012ED8(u32 *arg0) {
 
     for (i = 0; (op = (s8)(arg0[i * 2] >> 24)) != -0x21; i++) {
         if (op == -5) {
-            D_800BE550[D_800BE564] = i;
-            D_800BE530[D_800BE564 * 3] = (arg0[i * 2 + 1] >> 24) & 0xFF;
-            D_800BE530[D_800BE564 * 3 + 1] = (arg0[i * 2 + 1] >> 16) & 0xFF;
-            D_800BE530[D_800BE564 * 3 + 2] = (arg0[i * 2 + 1] >> 8) & 0xFF;
-            D_800BE564++;
+            levelEnvColorCommandIndices[levelEnvColorCount] = i;
+            levelEnvColors[levelEnvColorCount * 3] = (arg0[i * 2 + 1] >> 24) & 0xFF;
+            levelEnvColors[levelEnvColorCount * 3 + 1] = (arg0[i * 2 + 1] >> 16) & 0xFF;
+            levelEnvColors[levelEnvColorCount * 3 + 2] = (arg0[i * 2 + 1] >> 8) & 0xFF;
+            levelEnvColorCount++;
         }
     }
 }

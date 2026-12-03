@@ -10,8 +10,8 @@ typedef struct Game42DD0Range {
     u8 *end;
 } Game42DD0Range;
 
-extern Game42DD0Range D_80082F80[];
-extern u8 (*D_80085990[])[224];
+extern Game42DD0Range fontRomRanges[];
+extern u8 (*glyphBitmaps[])[224];
 extern u8 *glyphMetricTables[];
 u8 *func_10003C6C(s32, s32, s32, s32, s32);
 void func_10004514(s32, s32, s32, s32);
@@ -24,10 +24,10 @@ void func_15015920(s16 arg0) {
     s32 index;
 
     buffer = func_10003C6C(0x2800, 1, 2, 1, 0);
-    func_10004514((s32)D_80082F80[arg0].start, (s32)buffer, (s32)D_80082F80[arg0].end - (s32)D_80082F80[arg0].start, 1);
+    func_10004514((s32)fontRomRanges[arg0].start, (s32)buffer, (s32)fontRomRanges[arg0].end - (s32)fontRomRanges[arg0].start, 1);
     cursor = buffer;
     index = 0;
-    while ((u32)(cursor + 0xF) < (u32)buffer + (u32)D_80082F80[arg0].end - (u32)D_80082F80[arg0].start) {
+    while ((u32)(cursor + 0xF) < (u32)buffer + (u32)fontRomRanges[arg0].end - (u32)fontRomRanges[arg0].start) {
         func_15015A38(cursor, index, arg0);
         cursor += (cursor[4] << 24) + (cursor[5] << 16) + (cursor[6] << 8) + cursor[7];
         index++;
@@ -53,7 +53,7 @@ void func_15015A38(void *arg0, s32 glyph, s32 bank) {
     row_stride = (glyphMetricTables[bank][glyph * 4] + 7) & 0xFFF8;
 
     for (x = 0; x < glyphMetricTables[bank][glyph * 4]; x++) {
-        D_80085990[bank][glyph][x] = 0;
+        glyphBitmaps[bank][glyph][x] = 0;
     }
     for (y = 1; y < glyphMetricTables[bank][glyph * 4 + 1] + 1; y++) {
         if ((y & 1) == 0) {
@@ -63,22 +63,22 @@ void func_15015A38(void *arg0, s32 glyph, s32 bank) {
         }
         for (x = 0; x < glyphMetricTables[bank][glyph * 4]; x++) {
             if (x == 0) {
-                D_80085990[bank][glyph][(x ^ swizzle) + y * row_stride] = 0;
+                glyphBitmaps[bank][glyph][(x ^ swizzle) + y * row_stride] = 0;
             } else {
                 run = (source[input_offset] & 0xF) + 1;
                 shade = source[input_offset] & 0xF0;
                 input_offset++;
                 for (i = 0; i < run; i++) {
-                    D_80085990[bank][glyph][((x + i) ^ swizzle) + y * row_stride] = shade;
+                    glyphBitmaps[bank][glyph][((x + i) ^ swizzle) + y * row_stride] = shade;
                 }
                 x += run - 1;
             }
         }
         for (; x < row_stride; x++) {
-            D_80085990[bank][glyph][(x ^ swizzle) + y * row_stride] = 0;
+            glyphBitmaps[bank][glyph][(x ^ swizzle) + y * row_stride] = 0;
         }
     }
     for (x = 0; x < row_stride; x++) {
-        D_80085990[bank][glyph][x + y * row_stride] = 0;
+        glyphBitmaps[bank][glyph][x + y * row_stride] = 0;
     }
 }

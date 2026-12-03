@@ -315,16 +315,16 @@ void func_1502C1A4(void) {
     } while (actor != (Game58F80Actor *)&D_800D121C);
 }
 extern u8 drawBufferIndex;
-extern s16 D_800C3E7A;
-extern void *D_800C3E80[];
+extern s16 actorMatrixCount;
+extern void *actorMatrixBuffers[];
 void func_150A9984(void *, u16);
-extern s32 D_800C3E88;
+extern s32 actorMatrixCursor;
 extern s32 D_800C3E8C;
 
 void func_1502C380(void) {
-    D_800C3E88 = (s32)D_800C3E80[drawBufferIndex];
-    D_800C3E8C = D_800C3E88;
-    D_800C3E7A = 0;
+    actorMatrixCursor = (s32)actorMatrixBuffers[drawBufferIndex];
+    D_800C3E8C = actorMatrixCursor;
+    actorMatrixCount = 0;
 }
 extern u8 D_800CC406[];
 
@@ -650,8 +650,8 @@ extern u8 D_800832C0[];
 extern u8 D_800C3E98[];
 extern u8 D_C3E98[];
 extern u32 *modelDisplayLists[];
-extern u16 D_800C4778[];
-extern u32 *D_800C48F0[];
+extern u16 modelDisplayListCounts[];
+extern u32 *modelAlternateDisplayLists[];
 extern u8 D_800D9900;
 extern u8 D_800D9E28[];
 extern s32 defaultLightActive;
@@ -737,7 +737,7 @@ void *func_1502CCFC(Game58F80Command *dl, s32 index, void *view, s32 matrix, s32
         dl = (Game58F80Command *)lightsBuildViewCommands((s32)dl, (s32)view, (s32)*(f32 *)(actor + 0x14), (s32)*(f32 *)(actor + 0x18), (s32)*(f32 *)(actor + 0x1C), *(s32 *)(actor + 0x184), ((s32 *)(actor + 0x304))[(s32)view], actor[0x301], *(s32 *)(actor + 0x314) + drawBufferIndex * 8, actor + 0x302, 2, (s32)(actor + 0x1DD), flags, (s32)D_800D9E28);
     }
     colorSetup = -1;
-    for (i = 0; i < D_800C4778[model]; i++) {
+    for (i = 0; i < modelDisplayListCounts[model]; i++) {
         if (!(*(s32 *)(actor + 0x94) & (1 << i))) {
             if (!(*(s32 *)(actor + 0x98) & (1 << i))) {
                 if (colorSetup != 0) {
@@ -759,8 +759,8 @@ void *func_1502CCFC(Game58F80Command *dl, s32 index, void *view, s32 matrix, s32
                 colorSetup = 1;
             }
             if (pass == 3) {
-                if (D_800C48F0[model] != 0) {
-                    { Game58F80Command *g = dl++; g->first = 0xDE000000; g->second = D_800C48F0[model][i]; }
+                if (modelAlternateDisplayLists[model] != 0) {
+                    { Game58F80Command *g = dl++; g->first = 0xDE000000; g->second = modelAlternateDisplayLists[model][i]; }
                     continue;
                 }
             } else {
@@ -949,20 +949,20 @@ extern u16 modelMatrixCounts[];
 
 s32 func_1502DB20(s32 model) {
     switch (model) {
-        case 0x3B:
-        case 0x75:
+        case MODEL_WISE_GUY:
+        case MODEL_TEDIZ_VARIANT_2:
         case 0x82:
-        case 0x88:
-        case 0x90:
-        case 0x96:
-        case 0x98:
-        case 0x9C:
-        case 0x9D:
-        case 0x9F:
-        case 0xA0:
-        case 0xB1:
-        case 0xB2:
-        case 0xB4:
+        case MODEL_UGA_BUGA:
+        case MODEL_SURF_PUNK_SUNGLASSES:
+        case MODEL_CONKER_BLACK_OUTFIT:
+        case MODEL_WEASEL_BLACK_HELMET_AND_UNIFORM:
+        case MODEL_VILLAGER_BROWN_HAT:
+        case MODEL_VILLAGER_STRIPED_BONNET:
+        case MODEL_ZOMBIE_DARK_SUIT:
+        case MODEL_ZOMBIE_PURPLE_DRESS:
+        case MODEL_TEDIZ_BROAD_SHOULDERED_VARIANT:
+        case MODEL_GREGG_THE_GRIM_REAPER_HOODED:
+        case MODEL_GREGG_THE_GRIM_REAPER_WITHOUT_ROBE:
             return modelMatrixCounts[model] - 4;
         default:
             return modelMatrixCounts[model];
@@ -1087,7 +1087,7 @@ void func_1502DF38(s32 index, s32 storeInList) {
             matrix[3][3] = 1.0f;
         }
     } else {
-        func_150A9B0C(&matrix[0][0], actor->unkB8, actor->yawDegrees, actor->unkC4, actor->xz_scale, actor->y_scale, actor->xz_scale);
+        func_150A9B0C(&matrix[0][0], actor->pitchDegrees, actor->yawDegrees, actor->rollDegrees, actor->xz_scale, actor->y_scale, actor->xz_scale);
         if ((actor->unk101 & 0x10) != 0) {
             link = &actors + actor->linkedActorSlot * 0x32C;
             parent = (struct127 *)link - 1;
@@ -1113,19 +1113,19 @@ void func_1502DF38(s32 index, s32 storeInList) {
         }
     }
     if (storeInList != 0) {
-        value = D_800C3E88; // FAKE: value (the visibility maximum above) is reused for the matrix slot address; a separate local changes the allocation (fdiff 1)
+        value = actorMatrixCursor; // FAKE: value (the visibility maximum above) is reused for the matrix slot address; a separate local changes the allocation (fdiff 1)
         actor->matrices = (struct255 *)value;
         func_10023A10(&matrix[0][0], (void *)value, 0x40);
-        D_800C3E88 += 0x40;
-        D_800C3E7A = (u16)D_800C3E7A + 1;
+        actorMatrixCursor += 0x40;
+        actorMatrixCount = (u16)actorMatrixCount + 1;
     } else {
         func_1502DB84(&matrix[0][0], index);
     }
 }
 
 void func_1502E474(void) {
-    if ((u16)D_800C3E7A != 0) {
-        func_150A9984(D_800C3E80[drawBufferIndex], (u16)D_800C3E7A);
+    if ((u16)actorMatrixCount != 0) {
+        func_150A9984(actorMatrixBuffers[drawBufferIndex], (u16)actorMatrixCount);
     }
     matricesAreFixedPoint = 1;
 }
@@ -1853,7 +1853,7 @@ void func_1502FBE8(struct127 *actor) {
     func_1507EABC(actor);
 }extern u8 extendedMemoryActive;
 extern s32 currentLevel;
-extern u8 D_800D2040;
+extern u8 modelUnloadCountdowns;
 
 typedef struct {
     u8 pad0[0x2E];
@@ -1873,10 +1873,10 @@ void func_1502FD70(void *rawActor) {
     u8 *slot;
 
     if ((extendedMemoryActive == 0) && (currentLevel == 0x1D)) {
-        (&D_800D2040)[id] = 2;
+        (&modelUnloadCountdowns)[id] = 2;
         return;
     }
-    slot = &(&D_800D2040)[id];
+    slot = &(&modelUnloadCountdowns)[id];
     if (*slot != 0xFF) {
         if (actor->sub != NULL) {
             if (actor->sub->timer != 0xFF) {

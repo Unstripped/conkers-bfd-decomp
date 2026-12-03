@@ -76,20 +76,20 @@ void func_1504AF10(struct127 *actor, s32 destroying, s32 detach) {
     s32 type;
     Game77BE0Attachment *entry;
 
-    if (actor->unk92 && ((destroying != 0) || ((actor->unk92 >> 15) == 0))) {
-        selected = actor->unk92 & 0x7FFF;
-        type = (actor->unk92 >> 12) & 7;
+    if (actor->attachedObjectRef && ((destroying != 0) || ((actor->attachedObjectRef >> 15) == 0))) {
+        selected = actor->attachedObjectRef & 0x7FFF;
+        type = (actor->attachedObjectRef >> 12) & 7;
         if (type == 0) {
             type = func_1504AEF4(selected, &index);
             if (type != 0) {
-                actor->unk92 = (type << 12) | index;
+                actor->attachedObjectRef = (type << 12) | index;
             }
         }
-        index = actor->unk92 & 0xFFF;
+        index = actor->attachedObjectRef & 0xFFF;
         if (type == 3) {
             if (detach != 0) {
                 ((Game77BE0Attachment *)placedObjects)[index].owner = 0;
-                actor->unk92 = 0;
+                actor->attachedObjectRef = 0;
                 return;
             }
             ((Game77BE0Attachment *)placedObjects)[index].owner =
@@ -103,7 +103,7 @@ void func_1504AF10(struct127 *actor, s32 destroying, s32 detach) {
             entry = &((Game77BE0Attachment *)placedObjects)[index];
             entry->flags |= 0x20;
             ((Game77BE0Attachment *)placedObjects)[index].position[0] = (s32)actor->x_position;
-            ((Game77BE0Attachment *)placedObjects)[index].position[1] = (s32)(actor->y_position + (s16)actor->unk90);
+            ((Game77BE0Attachment *)placedObjects)[index].position[1] = (s32)(actor->y_position + (s16)actor->attachedObjectYOffset);
             ((Game77BE0Attachment *)placedObjects)[index].position[2] = (s32)actor->z_position;
         }
     }
@@ -204,9 +204,9 @@ void func_1504BC38(struct127 *actor) {
     if (actor->playerData->unk54 > 0) actor->playerData->unk54 = actor->playerData->unk54 - frameSteps;
     if (actor->playerData->unk55 != 0) actor->playerData->unk55 = actor->playerData->unk55 - 1;
     actor->playerData->unk52 >>= 1;
-    if (actor->playerData->unk19E != 0) {
-        if (frameTicks < actor->playerData->unk19E) actor->playerData->unk19E = actor->playerData->unk19E - frameTicks;
-        else actor->playerData->unk19E = 0;
+    if (actor->playerData->aimCooldown != 0) {
+        if (frameTicks < actor->playerData->aimCooldown) actor->playerData->aimCooldown = actor->playerData->aimCooldown - frameTicks;
+        else actor->playerData->aimCooldown = 0;
     }
     if (actor->playerData->unk1A0 != 0) {
         if (frameTicks < actor->playerData->unk1A0) {
@@ -322,13 +322,13 @@ void func_1504C0E8(struct127 *actor, s32 forcedAnim, f32 arg2) {
 
     f32 diff;
 
-    if (playerSteerTarget == 0 && (playerData = actor->playerData)->unk12 >= -29 && playerData->unk12 < 30) {
-        playerData->unk12 = 0;
+    if (playerSteerTarget == 0 && (playerData = actor->playerData)->steerAmount >= -29 && playerData->steerAmount < 30) {
+        playerData->steerAmount = 0;
     } else {
         playerData = actor->playerData;
-        diff = playerSteerTarget - playerData->unk12;
+        diff = playerSteerTarget - playerData->steerAmount;
         diff = (actorFrameDelta / D_800CC2B4) * diff;
-        playerData->unk12 += (s16)diff;
+        playerData->steerAmount += (s16)diff;
     }
     playerData = actor->playerData;
     if (playerData->unk6B != 0) {
@@ -340,7 +340,7 @@ void func_1504C0E8(struct127 *actor, s32 forcedAnim, f32 arg2) {
         return;
     }
     if (actor->unk81 == 0 && actor->stunned == 0 && actor->in_water == 0) {
-        if (actor->unk83 == 0 && playerData->unk11A != 3) {
+        if (actor->unk83 == 0 && playerData->actionState != 3) {
             actor->unk80 = 1;
             actor->unk100 &= 0xF3;
             D_800CC2BC |= 0x80;
@@ -391,7 +391,7 @@ void func_1504C0E8(struct127 *actor, s32 forcedAnim, f32 arg2) {
                     speed = vel * 0.125f + D_800991F8;
                 } else if (vel > 1.0f) {
                     blend = 15.0f;
-                    anim = (actor->id == 0x80) ? 1 : 0;
+                    anim = (actor->id == MODEL_SHC_SOLDIER_VARIANT) ? 1 : 0;
                     speed = vel * 0.125f + D_800991FC;
                 } else {
                     anim = func_1504C078();
@@ -401,7 +401,7 @@ void func_1504C0E8(struct127 *actor, s32 forcedAnim, f32 arg2) {
                     anim = 0x38;
                     actor->unk100 |= 0x10;
                 }
-                if (actor->xz_velocity > 18.0f && actor->playerData->unk11A != 1 && actor->playerData->unk11A != 3 && arg2 == 0.0f &&
+                if (actor->xz_velocity > 18.0f && actor->playerData->actionState != 1 && actor->playerData->actionState != 3 && arg2 == 0.0f &&
                     actor->heightAboveGround == 0.0f && D_800CC27C == 0) {
                     speed = 0.5f;
                     anim = 0x21;

@@ -135,7 +135,7 @@ extern s8 playerActorCount;
 
 void func_1507C8E0(struct127 *actor, s32 timer) {
     actor->playerData->deathState = 2;
-    actor->playerData->unk124 = timer;
+    actor->playerData->deathCountdown = timer;
 }
 
 void func_1507C8FC(void) {
@@ -161,7 +161,7 @@ void func_1507C8FC(void) {
             if (i <= maxPlayerIndex) {
                 if (multiplayerActive != 0 && (viewWipeClosingMask & (1 << i))) {
                     player->playerData->deathState = 2;
-                    player->playerData->unk124 = 60;
+                    player->playerData->deathCountdown = 60;
                 }
                 if (player->playerData->deathState == 11) {
                     screenFadeStart(0, 0, 0, 15, 1, i);
@@ -175,14 +175,14 @@ void func_1507C8FC(void) {
                     continue;
                 }
                 if (player->playerData->deathState == 2) {
-                    if (player->playerData->unk124 > 0) {
-                        player->playerData->unk124 -= frameTicks;
+                    if (player->playerData->deathCountdown > 0) {
+                        player->playerData->deathCountdown -= frameTicks;
                     } else {
                         func_1507CD0C(player);
                     }
                 } else if (player->playerData->deathState == 7) {
-                    if (player->playerData->unk124 > 0) {
-                        player->playerData->unk124 -= frameTicks;
+                    if (player->playerData->deathCountdown > 0) {
+                        player->playerData->deathCountdown -= frameTicks;
                     } else {
                         player->playerData->deathState = 8;
                         func_1506160C((u8 *)player, 2, 0, 60, 0);
@@ -208,8 +208,8 @@ void func_1507C8FC(void) {
                 func_1507D4F8(i);
                 continue;
             } else if (player->playerData->deathState == 2) {
-                if (player->playerData->unk124 > 0) {
-                    player->playerData->unk124 -= frameTicks;
+                if (player->playerData->deathCountdown > 0) {
+                    player->playerData->deathCountdown -= frameTicks;
                 } else {
                     player->playerData->deathState = 7;
                 }
@@ -251,14 +251,14 @@ void func_1507CD64(struct127 *actor, s32 cause) {
                 if (cause != 9) {
                     return;
                 }
-                if (cause == actor->playerData->unk121) {
+                if (cause == actor->playerData->deathCause) {
                     return;
                 }
                 restart = 1;
             } else {
                 restart = 0;
             }
-            actor->playerData->unk121 = cause;
+            actor->playerData->deathCause = cause;
             if (multiplayerActive != 0 && restart == 0) {
                 if (slot < 0x10) {
                     D_800E0AD0[slot]++;
@@ -411,7 +411,7 @@ void func_1507D1D8(struct127 *actor) {
     s32 choice;
     s32 slot;
 
-    hits = actor->playerData->unk1AA;
+    hits = actor->playerData->hits;
     state = PLAYER_RECORD(actor)->field_1B0;
     actorState = ((s8 *)actor)[0x328];
     mode = PLAYER_RECORD(actor)->field_1AF;
@@ -451,8 +451,8 @@ void func_1507D1D8(struct127 *actor) {
     D_800D18A8 = 0;
     actor->playerData->deathState = 0;
     actor->playerData->unk122 = 0;
-    actor->playerData->unk124 = 0;
-    actor->playerData->unk1AA = hits;
+    actor->playerData->deathCountdown = 0;
+    actor->playerData->hits = hits;
     actor->health = D_8008726C;
     actor->unk22C |= 0x100;
     actor->playerData->unk75 = 0;
@@ -525,9 +525,9 @@ s32 func_1507D754(struct127 *actor) {
     case 0x7F:
         func_150B0348(actor, 0xFF, 1);
         break;
-    case 0x10:
-    case 0x38:
-    case 0x91:
+    case MODEL_ROCKMAN:
+    case MODEL_ROCKMAN_BOW_TIE:
+    case MODEL_ROCKWOMAN:
         func_150BFFE0(actor);
         break;
     case 0x3A:
@@ -537,7 +537,7 @@ s32 func_1507D754(struct127 *actor) {
     case 0x4A:
         func_150F1D10((u8 *)actor, 0xFF, 1);
         break;
-    case 0x47:
+    case MODEL_ROBO_SPIDER:
         func_151C9740((u8 *)actor, 0xFF, 1);
         break;
     case 0x25:
@@ -545,7 +545,7 @@ s32 func_1507D754(struct127 *actor) {
             func_151CFA4C(actor, 0xFF, 1);
         }
         return 0;
-    case 0x79:
+    case MODEL_COW:
         func_150BE494(actor, 0xFF, 1);
         break;
     case 0x5:
@@ -556,13 +556,13 @@ s32 func_1507D754(struct127 *actor) {
         func_1507DB44(actor, 0);
         func_150AEB9C(actor);
         return 1;
-    case 0x53:
+    case MODEL_FANGY:
         if (multiplayerActive != 0) {
             func_1507CD64(actor, 0xA);
             return 2;
         }
         break;
-    case 0x90:
+    case MODEL_SURF_PUNK_SUNGLASSES:
         if (multiplayerActive != 0 && currentLevel == 0x33) {
             func_1507CD64(actor, 8);
             return 2;
@@ -590,9 +590,9 @@ s32 func_1507D754(struct127 *actor) {
             spawn->x = actor->x_position;
             spawn->y = actor->y_position;
             spawn->z = actor->z_position;
-            spawn->field_0 = actor->unkB8;
+            spawn->field_0 = actor->pitchDegrees;
             spawn->field_4 = actor->yawDegrees;
-            spawn->field_8 = actor->unkC4;
+            spawn->field_8 = actor->rollDegrees;
             spawn->field_8A = 0xFF;
             spawn->field_7C = 0;
             spawn->field_80 = 0;
@@ -616,7 +616,7 @@ s32 func_1507D754(struct127 *actor) {
     case 0x83:
         func_151A6C90(actor, 0xFF, 1);
         break;
-    case 0x34:
+    case MODEL_TNT_IMP:
         func_150E0870(actor, 0xFF, 1);
         break;
     case 0x44:

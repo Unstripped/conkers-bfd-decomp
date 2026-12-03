@@ -113,21 +113,21 @@ void func_15036CE8(void) {
     block = record->block324;
     if (block != 0) {
         switch (record->kind) {
-        case 0x3B:
-        case 0x75:
-        case 0x80:
-        case 0x88:
-        case 0x90:
-        case 0x96:
-        case 0x98:
-        case 0x9C:
-        case 0x9D:
-        case 0x9F:
-        case 0xA0:
-        case 0xB0:
-        case 0xB1:
-        case 0xB2:
-        case 0xB4:
+        case MODEL_WISE_GUY:
+        case MODEL_TEDIZ_VARIANT_2:
+        case MODEL_SHC_SOLDIER_VARIANT:
+        case MODEL_UGA_BUGA:
+        case MODEL_SURF_PUNK_SUNGLASSES:
+        case MODEL_CONKER_BLACK_OUTFIT:
+        case MODEL_WEASEL_BLACK_HELMET_AND_UNIFORM:
+        case MODEL_VILLAGER_BROWN_HAT:
+        case MODEL_VILLAGER_STRIPED_BONNET:
+        case MODEL_ZOMBIE_DARK_SUIT:
+        case MODEL_ZOMBIE_PURPLE_DRESS:
+        case MODEL_SHC_SOLDIER_DECORATED_UNIFORM_VARIANT:
+        case MODEL_TEDIZ_BROAD_SHOULDERED_VARIANT:
+        case MODEL_GREGG_THE_GRIM_REAPER_HOODED:
+        case MODEL_GREGG_THE_GRIM_REAPER_WITHOUT_ROBE:
             if (D_800C3FFA == 0) {
                 D_800C3FFA = 1;
                 return;
@@ -246,7 +246,7 @@ void func_15036F34(void) {
         originJoint = 0x21;
         facingJoint = 0x20;
         break;
-    case 135:
+    case MODEL_SHC_SOLDIER_DECORATED_UNIFORM:
     case 181:
         originJoint = 4;
         facingJoint = 3;
@@ -271,7 +271,7 @@ void func_15036F34(void) {
             facingJoint = 4;
         }
         break;
-    case 17:
+    case MODEL_WEASEL_GUARD_TALL_VARIANT:
         if (D_800C3FFA == 0) {
             originJoint = 4;
             facingJoint = 3;
@@ -281,7 +281,7 @@ void func_15036F34(void) {
             facingJoint = 4;
         }
         break;
-    case 20:
+    case MODEL_WEASEL_GUARD_SHORT_SHIELD_VARIANT:
         if (D_800C3FFA == 0) {
             originJoint = 4;
             facingJoint = 3;
@@ -291,15 +291,15 @@ void func_15036F34(void) {
             facingJoint = 4;
         }
         break;
-    case 121:
+    case MODEL_COW:
         originJoint = 0x1B;
         facingJoint = 0x1A;
         break;
-    case 33:
+    case MODEL_BUGGER_LUGS:
         originJoint = 0x19;
         facingJoint = 0x18;
         break;
-    case 123:
+    case MODEL_THE_EXPERIMENT:
         if (D_800C3FFA == 0) {
             originJoint = 3;
             facingJoint = 2;
@@ -344,7 +344,7 @@ void func_15036F34(void) {
         originJoint = 0x11;
         facingJoint = 0x10;
         break;
-    case 52:
+    case MODEL_TNT_IMP:
         originJoint = 4;
         facingJoint = 3;
         break;
@@ -369,23 +369,23 @@ void func_15036F34(void) {
         e = 2;
         limitIndex = 0xC;
         break;
-    case 90:
-    case 95:
-    case 116:
-    case 122:
+    case MODEL_TEDIZ:
+    case MODEL_TEDIZ_AMMUNITION_BELT:
+    case MODEL_TEDIZ_VARIANT_1:
+    case MODEL_TEDIZ_VARIANT_3:
     case 141:
         originJoint = 3;
         facingJoint = 2;
         break;
-    case 88:
+    case MODEL_SHC_SOLDIER:
         originJoint = 4;
         facingJoint = 3;
         break;
-    case 91:
+    case MODEL_RODENT:
         originJoint = 4;
         facingJoint = 3;
         break;
-    case 84:
+    case MODEL_BUGA_THE_KNUT:
         originJoint = 0x1D;
         facingJoint = 0x1C;
         h = 1;
@@ -394,7 +394,7 @@ void func_15036F34(void) {
         originJoint = 2;
         facingJoint = 1;
         break;
-    case 75:
+    case MODEL_HAYBOT:
         if (D_800C3FFA == 0) {
             originJoint = 0x2B;
             facingJoint = 4;
@@ -420,7 +420,7 @@ void func_15036F34(void) {
         e = 1;
         ignoreAngle = 1;
         break;
-    case 71:
+    case MODEL_ROBO_SPIDER:
         originJoint = 1;
         facingJoint = 0;
         e = 1;
@@ -447,7 +447,7 @@ void func_15036F34(void) {
             i = 1;
         }
         break;
-    case 43:
+    case MODEL_BIG_BIG_GUY:
         originJoint = 1;
         facingJoint = 0;
         limitIndex = 3;
@@ -462,13 +462,13 @@ void func_15036F34(void) {
         facingJoint = 4;
         limitIndex = 5;
         break;
-    case 83:
-    case 165:
+    case MODEL_FANGY:
+    case MODEL_RED_DINOSAUR:
         originJoint = 5;
         facingJoint = 0;
         limitIndex = 7;
         break;
-    case 54:
+    case MODEL_DINO_BABY:
         originJoint = 4;
         facingJoint = 3;
         limitIndex = 4;
@@ -479,7 +479,7 @@ void func_15036F34(void) {
         h = 1;
         break;
     case 12:
-    case 22:
+    case MODEL_UGA_BUGA_BLUE_HEADGEAR:
     case 34:
     case 179:
         originJoint = 4;

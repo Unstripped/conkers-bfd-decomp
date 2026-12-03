@@ -104,7 +104,7 @@ f32 func_150484A0(f32, f32);
 f32 angleDeltaDegrees(f32, f32);
 void func_10010F30(s32, s32, s32, s32, s32);
 extern struct127 actors[];
-extern f32 D_800A2F50, D_800A2F54, D_800DBEC0;
+extern f32 radiansToDegrees, D_800A2F54, headPlayerDistanceSq;
 extern s32 placedObjectCount;
 extern PlacedObject *placedObjects;
 extern s32 maxPlayerIndex;
@@ -116,14 +116,14 @@ void func_15112520(D2B3Head *head) {
     f32 delta, rate;
     D2B3Limits *lim;
     s32 volume;
-    static s16 D_80089234 = 0;
+    static s16 headSoundCountdown = 0;
 
     lim = head->limits;
     dx = actors[0].x_position - head->pos[0];
     dy = (actors[0].y_position + 65.0f) - head->pos[1];
     dz = actors[0].z_position - head->pos[2];
-    D_800DBEC0 = dx * dx + dy * dy + dz * dz;
-    if (lim->range * lim->range < D_800DBEC0) {
+    headPlayerDistanceSq = dx * dx + dy * dy + dz * dz;
+    if (lim->range * lim->range < headPlayerDistanceSq) {
         pitch = lim->restPitch;
         yaw = lim->restYaw;
         if (pitch < 0.0f) {
@@ -133,7 +133,7 @@ void func_15112520(D2B3Head *head) {
     } else {
         yaw = func_150484A0(dx, dz);
         pitch = func_150484A0(dy, sqrtf(dx * dx + dz * dz));
-        dx = D_800A2F50; // FAKE: dx reused as the radians-to-degrees scale so it keeps its FPU register
+        dx = radiansToDegrees; // FAKE: dx reused as the radians-to-degrees scale so it keeps its FPU register
         yaw = yaw * dx;
         pitch = pitch * dx;
         if (pitch < 0.0f) {
@@ -179,8 +179,8 @@ void func_15112520(D2B3Head *head) {
         delta = (delta < 0.0f ? -1.0f : 1.0f) * lim->maxStep;
     }
     head->yaw = head->yaw + delta * rate;
-    if (D_80089234 == 0 && absDelta > 4.0f) {
-        D_80089234 = -1;
+    if (headSoundCountdown == 0 && absDelta > 4.0f) {
+        headSoundCountdown = -1;
     }
     if (head->yaw < 0.0f) {
         head->yaw += 360.0f;
@@ -189,22 +189,22 @@ void func_15112520(D2B3Head *head) {
     }
     delta = angleDeltaDegrees(head->pitch, 360.0f - pitch);
     head->pitch = head->pitch + delta * rate;
-    if (D_80089234 == 0 && fabsf(delta) > 4.0f) {
-        D_80089234 = -1;
+    if (headSoundCountdown == 0 && fabsf(delta) > 4.0f) {
+        headSoundCountdown = -1;
     }
     if (head->pitch < 0.0f) {
         head->pitch += 360.0f;
     } else if (head->pitch >= 360.0f) {
         head->pitch -= 360.0f;
     }
-    if (D_80089234 == -1 && lim->soundDelay != 0) {
-        D_80089234 = lim->soundDelay;
-        volume = 32000.0f - D_800DBEC0 * D_800A2F54;
+    if (headSoundCountdown == -1 && lim->soundDelay != 0) {
+        headSoundCountdown = lim->soundDelay;
+        volume = 32000.0f - headPlayerDistanceSq * D_800A2F54;
         if (volume > 0) {
             func_10010F30(lim->soundId, 0x7D00, 0x40, 0, 0);
         }
-    } else if (D_80089234 > 0) {
-        D_80089234--;
+    } else if (headSoundCountdown > 0) {
+        headSoundCountdown--;
     }
 }
 
@@ -414,7 +414,7 @@ void func_15113218(void) {
                     func_150A7790(matrix, *placedObjectMatrixBuffers[drawBufferIndex] + (*viewDrawLists[view])[index].objectIndex);
                 } else {
                     translation[0] = translation[2] = 0.0f;
-                    translation[1] = (s16)actor->unk90;
+                    translation[1] = (s16)actor->attachedObjectYOffset;
                     parent = (f32 (*)[4])actor->matrices;
                     func_150A7CB0(matrix, object->scaleX, object->scaleY, object->scaleZ);
                     matrix[3][0] = parent[3][0];
@@ -582,7 +582,7 @@ void func_15113C88(void) {
     }
 }
 extern s32 descriptorGroupCount;
-extern s32 D_800DBF98;
+extern s32 groupedPlacedObjectCount;
 
 typedef struct Game13F9D0Group {
     u16 unk0;
@@ -604,7 +604,7 @@ void func_15113E54(s32 unused) {
     s32 entry;
     PlacedObject *object;
 
-    count = placedObjectCount - D_800DBF98;
+    count = placedObjectCount - groupedPlacedObjectCount;
     originX = 0;
     originY = 0;
     originZ = 0;
@@ -761,7 +761,7 @@ void func_15114348(s32 objectIndex, f32 *x, f32 *y, f32 *z) {
 }
 
 extern f32 D_800A2F60;
-extern u16 D_800CBDA0[];
+extern u16 actorPlacedObjectIndexPlusOne[];
 
 void func_1511473C(struct127 *actor, s32 objectIndex) {
     if (actor == NULL || objectIndex >= placedObjectCount) {
@@ -769,7 +769,7 @@ void func_1511473C(struct127 *actor, s32 objectIndex) {
     }
     func_15114348(objectIndex, &actor->x_position, &actor->y_position, &actor->z_position);
     actor->movingAngle += placedObjects[objectIndex].spinY * D_800A2F60;
-    if ((actor->unk137 != 0) && ((objectIndex + 1) == D_800CBDA0[actor - actors])) {
+    if ((actor->unk137 != 0) && ((objectIndex + 1) == actorPlacedObjectIndexPlusOne[actor - actors])) {
         actor->unk7A = actor->movingAngle;
     }
 }
@@ -837,10 +837,10 @@ void func_15114B94(u32 index) {
         placedObjects[index].disabled = 1;
     }
     index = placedObjectCount - 1; // FAKE: the parameter is reused as the trailing-object cursor; a separate local changes the register allocation
-    groupedStart = placedObjectCount - D_800DBF98;
+    groupedStart = placedObjectCount - groupedPlacedObjectCount;
     while (placedObjectCount != 0 && (placedObjects[index].stateFlags & 8)) {
-        if (index >= groupedStart && D_800DBF98 != 0) {
-            D_800DBF98--;
+        if (index >= groupedStart && groupedPlacedObjectCount != 0) {
+            groupedPlacedObjectCount--;
         } else {
             groupedStart--;
         }

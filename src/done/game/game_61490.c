@@ -34,31 +34,31 @@ void func_15033FE0(GameCommand *command, s32 actorIndex) {
         cursor = func_150341BC(command, actorIndex);
     } else {
         switch (actor->id) {
-        case 0x2B:
+        case MODEL_BIG_BIG_GUY:
             cursor = func_150D8590(command, actorIndex);
             break;
         case 0x28:
         case 0x77:
             cursor = (GameCommand *)func_150344A0(&command->opcode, actorIndex);
             break;
-        case 0x4B:
+        case MODEL_HAYBOT:
             cursor = func_150B58F0(command, actorIndex);
             break;
-        case 0x7B:
+        case MODEL_THE_EXPERIMENT:
             cursor = func_150F1B48(command, actorIndex);
             break;
         case 0x8A:
             cursor = func_15034420(command, actorIndex);
             break;
-        case 0x21:
+        case MODEL_BUGGER_LUGS:
             cursor = func_150BE438(command, actorIndex);
             break;
-        case 0x98:
+        case MODEL_WEASEL_BLACK_HELMET_AND_UNIFORM:
             cursor = func_15034340(command, actorIndex);
             break;
-        case 0x5A:
-        case 0x74:
-        case 0x7A:
+        case MODEL_TEDIZ:
+        case MODEL_TEDIZ_VARIANT_1:
+        case MODEL_TEDIZ_VARIANT_3:
         case 0x8D:
             cursor = func_150343B0(command, actorIndex);
             break;
@@ -98,10 +98,10 @@ GameCommand *func_150341BC(GameCommand *command, s32 actorIndex) {
         command[-1].value = actor->unk1D1 * 0xC8;
     }
     if (((struct127 *)actors)[currentActorIndex].playerData != 0 &&
-        ((struct127 *)actors)[currentActorIndex].playerData->unk12 != 0) {
+        ((struct127 *)actors)[currentActorIndex].playerData->steerAmount != 0) {
         command->opcode = 8;
         command++;
-        command[-1].value = -((struct127 *)actors)[currentActorIndex].playerData->unk12;
+        command[-1].value = -((struct127 *)actors)[currentActorIndex].playerData->steerAmount;
     }
     return command;
 }

@@ -24,21 +24,21 @@ typedef union Game70200Command {
 } Game70200Command;
 
 s32 func_15043384(Game70200Command *dl);
-extern s32 D_800CBD64;
+extern s32 hudLayoutQueueHead;
 void *func_10022EC0(void *, const void *, u32);
 
 void func_15042D50(void) {
-    D_800CBD64 = 0;
+    hudLayoutQueueHead = 0;
     func_15043384(0);
 }
-extern u8 D_800CBD74;
-extern s16 D_800CBD70;
-extern s16 D_800CBD72;
+extern u8 hudLayoutFlags;
+extern s16 hudLayoutX;
+extern s16 hudLayoutY;
 void func_15042ECC();
 
 /* hud_set_layout_flags: set raw flags for subsequently queued layout nodes. */
 void hudLayoutSetFlags(u8 flagsRaw) {
-    D_800CBD74 = flagsRaw;
+    hudLayoutFlags = flagsRaw;
 }
 /* hud_queue_layout_at: set position/flags and pass sixteen argument words to the parser. */
 void hudLayoutQueueAt(s32 x, s32 y, u8 flagsRaw, s32 format, ...) {
@@ -46,9 +46,9 @@ void hudLayoutQueueAt(s32 x, s32 y, u8 flagsRaw, s32 format, ...) {
     s32 argumentWords[16];
     s32 argumentIndex;
 
-    D_800CBD74 = flagsRaw;
-    D_800CBD70 = x;
-    D_800CBD72 = y;
+    hudLayoutFlags = flagsRaw;
+    hudLayoutX = x;
+    hudLayoutY = y;
     GAME70200_VA_START(args, format);
     for (argumentIndex = 0; argumentIndex < 16; argumentIndex++) {
         argumentWords[argumentIndex] = GAME70200_VA_ARG(args, s32);
@@ -106,18 +106,18 @@ extern u8 D_80085CC4;
 extern s8 humanPlayerCount;
 extern s32 D_80098B90;
 extern s32 D_80098B94;
-extern Game70200TextNode *D_800CBD68;
+extern Game70200TextNode *hudLayoutQueueTail;
 extern u8 D_800CBD6C;
 extern u8 D_800CBD6D;
 extern u8 D_800CBD6E;
 extern u8 D_800CBD6F;
-extern u8 D_800CBD60;
-extern u8 D_800CBD61;
-extern u8 D_800CBD62;
-extern u8 D_800CBD63;
-extern s32 D_800CBD78;
-extern s16 D_800CBD7C;
-extern f32 D_800CBD80;
+extern u8 hudLayoutPrimaryRed;
+extern u8 hudLayoutPrimaryGreen;
+extern u8 hudLayoutPrimaryBlue;
+extern u8 hudLayoutPrimaryAlpha;
+extern s32 hudLayoutAttachedObject;
+extern s16 hudLayoutVerticalOffset;
+extern f32 hudLayoutScale;
 
 /* hud_parse_and_queue_layout: append text or 1-based HUD sprite-selector nodes. */
 void func_15042ECC(u8 *format, s32 *argumentWords) {
@@ -144,10 +144,10 @@ void func_15042ECC(u8 *format, s32 *argumentWords) {
         }
         local.node->next = 0;
         local.finished = 0;
-        if (D_800CBD68 == 0) {
-            D_800CBD64 = (s32)local.node;
+        if (hudLayoutQueueTail == 0) {
+            hudLayoutQueueHead = (s32)local.node;
         } else {
-            D_800CBD68->next = local.node;
+            hudLayoutQueueTail->next = local.node;
         }
         out = local.node->text;
         local.node->kindSelector = 0;
@@ -220,72 +220,65 @@ void func_15042ECC(u8 *format, s32 *argumentWords) {
         } while (local.finished == 0);
 
         node = local.node;
-        node->flagsRaw = D_800CBD74;
-        node->attachedObject = (Game70200Anchor *)D_800CBD78;
+        node->flagsRaw = hudLayoutFlags;
+        node->attachedObject = (Game70200Anchor *)hudLayoutAttachedObject;
         if (node->attachedObject != 0) {
-            node->yOrVerticalOffset = D_800CBD7C;
+            node->yOrVerticalOffset = hudLayoutVerticalOffset;
             flags = node->flagsRaw | 1;
             node->flagsRaw = (node->flagsRaw = flags); // FAKE: self-assignment of the stored flags, the target stores them twice
             if (humanPlayerCount >= 2) {
-                node->scale = D_800CBD80 + D_800CBD80;
+                node->scale = hudLayoutScale + hudLayoutScale;
             } else {
-                node->scale = D_800CBD80;
+                node->scale = hudLayoutScale;
             }
         } else {
-            node->x = D_800CBD70;
-            node->yOrVerticalOffset = D_800CBD72;
-            node->scale = D_800CBD80;
+            node->x = hudLayoutX;
+            node->yOrVerticalOffset = hudLayoutY;
+            node->scale = hudLayoutScale;
         }
-        node->primaryRed = D_800CBD60;
-        node->primaryGreen = D_800CBD61;
-        node->primaryBlue = D_800CBD62;
-        node->primaryAlpha = D_800CBD63;
+        node->primaryRed = hudLayoutPrimaryRed;
+        node->primaryGreen = hudLayoutPrimaryGreen;
+        node->primaryBlue = hudLayoutPrimaryBlue;
+        node->primaryAlpha = hudLayoutPrimaryAlpha;
         node->field_12 = D_800CBD6C;
         node->field_13 = D_800CBD6D;
         node->field_14 = D_800CBD6E;
         node->field_15 = D_800CBD6F;
-        D_800CBD68 = node;
+        hudLayoutQueueTail = node;
         if (node->kindSelector != 0) {
             node->primaryRed = 0xFF;
             node->primaryGreen = 0xFF;
             node->primaryBlue = 0xFF;
         } else {
-            D_800CBD72 += 0xB;
+            hudLayoutY += 0xB;
         }
     }
-    D_800CBD78 = 0;
+    hudLayoutAttachedObject = 0;
 }
-extern f32 D_800CBD80;
 
 /* hud_set_layout_scale: set scale for subsequently queued layout nodes. */
 void func_150432BC(f32 scale) {
-    D_800CBD80 = scale;
+    hudLayoutScale = scale;
 }
-extern s32 D_800CBD78;
-extern s16 D_800CBD7C;
 
 /* hud_attach_layout_to_object: set the object and pre-projection vertical offset. */
 void func_150432CC(s32 attachedObject, s32 verticalOffset) {
-    D_800CBD74 = (D_800CBD74 |= 1); // FAKE: self-assignment of the compound result, the target stores the or-ed flags twice
-    D_800CBD7C = verticalOffset;
-    D_800CBD78 = attachedObject;
+    hudLayoutFlags = (hudLayoutFlags |= 1); // FAKE: self-assignment of the compound result, the target stores the or-ed flags twice
+    hudLayoutVerticalOffset = verticalOffset;
+    hudLayoutAttachedObject = attachedObject;
 }
 /* hud_set_layout_position: set X/Y for subsequently queued screen layout nodes. */
 void func_150432FC(s16 x, s16 y) {
-    D_800CBD70 = x;
-    D_800CBD72 = y;
+    hudLayoutX = x;
+    hudLayoutY = y;
 }
-extern u8 D_800CBD60;
-extern u8 D_800CBD61;
-extern u8 D_800CBD62;
-extern u8 D_800CBD63;
 
 /* hud_set_primary_rgba: set primary color bytes for subsequently queued nodes. */
 void func_1504332C(u8 red, u8 green, u8 blue, u8 alpha) {
-    D_800CBD60 = red;
-    D_800CBD61 = green;
-    D_800CBD62 = blue;
-    D_800CBD63 = alpha;
+    hudLayoutPrimaryRed = red;
+    hudLayoutPrimaryGreen = green;
+    hudLayoutPrimaryBlue = blue;
+    hudLayoutPrimaryAlpha = alpha;
 }
 /* Partial renderer descriptor; field_4 remains unresolved. */
 typedef struct Game70200TextureInfo {
@@ -344,7 +337,7 @@ s32 func_15043384(Game70200Command *dl) {
     f32 projected_w;
     s32 base;
 
-    text = (Game70200TextNode *)D_800CBD64;
+    text = (Game70200TextNode *)hudLayoutQueueHead;
     D_80085CD0++;
     if (text != 0) {
         GAME70200_COMMAND(dl, 0xDE000000, (s32)D_800859A0);
@@ -456,21 +449,21 @@ s32 func_15043384(Game70200Command *dl) {
         }
         GAME70200_COMMAND(dl, 0xE7000000, 0);
     }
-    D_800CBD60 = 0xFF;
-    D_800CBD61 = 0xFF;
-    D_800CBD62 = 0xFF;
-    D_800CBD63 = 0xFF;
+    hudLayoutPrimaryRed = 0xFF;
+    hudLayoutPrimaryGreen = 0xFF;
+    hudLayoutPrimaryBlue = 0xFF;
+    hudLayoutPrimaryAlpha = 0xFF;
     D_800CBD6C = 0;
     D_800CBD6D = 0;
     D_800CBD6E = 0;
     D_800CBD6F = 0x80;
-    D_800CBD70 = 10;
-    D_800CBD72 = 10;
-    D_800CBD80 = 1.0f;
-    D_800CBD74 = 0;
-    D_800CBD64 = 0;
-    D_800CBD68 = 0;
-    D_800CBD78 = 0;
+    hudLayoutX = 10;
+    hudLayoutY = 10;
+    hudLayoutScale = 1.0f;
+    hudLayoutFlags = 0;
+    hudLayoutQueueHead = 0;
+    hudLayoutQueueTail = 0;
+    hudLayoutAttachedObject = 0;
     return (s32)dl;
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15043384 */

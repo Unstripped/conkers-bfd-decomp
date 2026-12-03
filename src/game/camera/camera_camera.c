@@ -202,7 +202,7 @@ void func_15123070(struct108 *camera) {
 
     if ((camera->unk6C8 != 0) && ((camera->unk6FC == 10) || (camera->unk6FC == 14))) {
         f32 hi = 360.0f;
-        vec3Delta(&camera->unk618, &camera->unk2A4, &tmp);
+        vec3Delta(&camera->unk618, &camera->followX, &tmp);
         camera->targetYawDelta = camera->headingDegrees - func_15048FC8(&tmp.unk0);
     } else {
         yawDelta = (camera->targetActor->yawDegrees - camera->headingDegrees) - 180.0f;
@@ -800,26 +800,26 @@ void func_151247C0(void *arg0) {
         if (camera->unk244 != 0) {
             if (camera->snapToTarget != 0) {
                 target = *(u8 **)((u8 *)camera + 0x3D0);
-                camera->unk2A4 = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x14) + *(f32 *)(target + 0x14)) * 0.5f;
-                camera->unk2A8 = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x18) + *(f32 *)(target + 0x18)) * 0.5f;
+                camera->followX = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x14) + *(f32 *)(target + 0x14)) * 0.5f;
+                camera->followY = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x18) + *(f32 *)(target + 0x18)) * 0.5f;
                 *(f32 *)((u8 *)camera + 0x2AC) = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x1C) + *(f32 *)(target + 0x1C)) * 0.5f;
             } else {
                 target = *(u8 **)((u8 *)camera + 0x3D0);
-                camera->unk2A4 = ((*(f32 *)(target + 0x14) + *(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x14)) * 0.5f - *(f32 *)((u8 *)camera + 0x2A4)) * camera->followRate + *(f32 *)((u8 *)camera + 0x2A4);
-                camera->unk2A8 = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x18) + *(f32 *)(target + 0x18)) * 0.5f;
+                camera->followX = ((*(f32 *)(target + 0x14) + *(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x14)) * 0.5f - *(f32 *)((u8 *)camera + 0x2A4)) * camera->followRate + *(f32 *)((u8 *)camera + 0x2A4);
+                camera->followY = (*(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x18) + *(f32 *)(target + 0x18)) * 0.5f;
                 *(f32 *)((u8 *)camera + 0x2AC) = ((*(f32 *)(target + 0x1C) + *(f32 *)(*(u8 **)((u8 *)camera + 0x248) + 0x1C)) * 0.5f - *(f32 *)((u8 *)camera + 0x2AC)) * camera->followRate + *(f32 *)((u8 *)camera + 0x2AC);
             }
         } else {
             if (camera->snapToTarget != 0) {
                 target = *(u8 **)((u8 *)camera + 0x3D0);
-                camera->unk2A4 = *(f32 *)(target + 0x14);
+                camera->followX = *(f32 *)(target + 0x14);
                 *(f32 *)((u8 *)camera + 0x2AC) = *(f32 *)(target + 0x1C);
             } else {
                 target = *(u8 **)((u8 *)camera + 0x3D0);
-                camera->unk2A4 = (*(f32 *)(target + 0x14) - *(f32 *)((u8 *)camera + 0x2A4)) * camera->followRate + *(f32 *)((u8 *)camera + 0x2A4);
+                camera->followX = (*(f32 *)(target + 0x14) - *(f32 *)((u8 *)camera + 0x2A4)) * camera->followRate + *(f32 *)((u8 *)camera + 0x2A4);
                 *(f32 *)((u8 *)camera + 0x2AC) = (*(f32 *)(target + 0x1C) - *(f32 *)((u8 *)camera + 0x2AC)) * camera->followRate + *(f32 *)((u8 *)camera + 0x2AC);
             }
-            camera->unk2A8 = *(f32 *)(target + 0x18);
+            camera->followY = *(f32 *)(target + 0x18);
         }
         if (*(f32 *)((u8 *)camera + 0x994) != 0 || *(f32 *)((u8 *)camera + 0x99C) != 0) {
             if (camera->snapToTarget != 0) {
@@ -831,10 +831,10 @@ void func_151247C0(void *arg0) {
             }
             offset_x = *(f32 *)((u8 *)camera + 0x994) * func_15047D60(camera->headingRadians - D_800A34FC);
             offset_z = *(f32 *)((u8 *)camera + 0x994) * func_15047C00(camera->headingRadians - D_800A3500);
-            camera->unk2A4 += offset_x;
+            camera->followX += offset_x;
             *(f32 *)((u8 *)camera + 0x2AC) += offset_z;
         }
-        camera->lookAtX = camera->unk2A4;
+        camera->lookAtX = camera->followX;
         camera->lookAtZ = *(f32 *)((u8 *)camera + 0x2AC);
         func_15125594(camera);
     }
@@ -1543,9 +1543,9 @@ void func_15126138(struct108 *camera) {
 
     func_151247C0(camera);
     target = *(u8 **)((u8 *)camera + 0x3D0);
-    if (((camera->unk2B0 != *(f32 *)(target + 0x14)) ||
-         (camera->unk2B4 != *(f32 *)(target + 0x18)) ||
-         (camera->unk2B8 != *(f32 *)(target + 0x1C))) &&
+    if (((camera->previousTargetX != *(f32 *)(target + 0x14)) ||
+         (camera->previousTargetY != *(f32 *)(target + 0x18)) ||
+         (camera->previousTargetZ != *(f32 *)(target + 0x1C))) &&
         (camera->unk2C & ~0x100)) {
         camera->targetMoved = 1;
         camera->unk7E6 = 0x3C;
@@ -2030,7 +2030,7 @@ camera_zoom_done:
 void func_100111C8(u16);
 void func_10010F30(s32, s32, s32, s32, s32);
 void sightFlashBroadcast(s32);
-extern u16 D_800894E0[][3];
+extern u16 sightSoundIds[][3];
 extern f32 D_800A3580;
 
 s32 func_15127520(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u16 *arg6) {
@@ -2046,7 +2046,7 @@ s32 func_15127520(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u1
     previous = *(u32 *)(arg0 + 0x1C) & 0xFFFFFF;
     amount = *(f32 *)(state + 0x1A4) * D_800A3580;
     changed = 0;
-    if (*arg6 == D_800894E0[index][2]) {
+    if (*arg6 == sightSoundIds[index][2]) {
         *arg6 = 0;
     }
     *(s16 *)(arg0 + 2) = (s32)*(f32 *)(*(u8 **)(state + 0x3D0) + 0x14);
@@ -2058,29 +2058,29 @@ s32 func_15127520(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u1
             *(u32 *)(arg0 + 0x1C) = (index << 31) | (u32)amount;
         }
         if (changed != 0) {
-            if (*arg6 != D_800894E0[index][0]) {
+            if (*arg6 != sightSoundIds[index][0]) {
                 if (*(u16 *)(arg0 + 0x24) != 0) {
                     func_100111C8(*(u16 *)(arg0 + 0x24));
                 }
                 *(u16 *)(arg0 + 0x24) = 0;
                 *(s32 *)(arg0 + 0x10) &= ~0x80;
-                *arg6 = D_800894E0[index][0];
+                *arg6 = sightSoundIds[index][0];
             }
             flags = *(s32 *)(arg0 + 0x10);
-        } else if (*arg6 == D_800894E0[index][0]) {
+        } else if (*arg6 == sightSoundIds[index][0]) {
             if (*(u16 *)(arg0 + 0x24) != 0) {
                 func_100111C8(*(u16 *)(arg0 + 0x24));
             }
             *(u16 *)(arg0 + 0x24) = 0;
-            *arg6 = D_800894E0[index][1];
-            func_10010F30(D_800894E0[index][1], 0x4E20, 0x40, 0, 0);
+            *arg6 = sightSoundIds[index][1];
+            func_10010F30(sightSoundIds[index][1], 0x4E20, 0x40, 0, 0);
             *(s32 *)(arg0 + 0x10) &= ~0x80;
             flags = *(s32 *)(arg0 + 0x10);
         } else {
             flags = *(s32 *)(arg0 + 0x10);
             if (flags & 0x80) {
                 sightFlashBroadcast((s32)state);
-                func_10010F30(D_800894E0[index][2], 0x4E20, 0x40, 0, 0);
+                func_10010F30(sightSoundIds[index][2], 0x4E20, 0x40, 0, 0);
                 flags = *(s32 *)(arg0 + 0x10);
             }
         }

@@ -32,8 +32,8 @@ typedef struct IoMessage {
 
 void func_80022E00(ThreadState *);
 extern ThreadState D_80035910;
-extern volatile u8 D_8003A572;
-extern volatile u8 D_8003A573;
+extern volatile u8 directCartCopyActive;
+extern volatile u8 deviceReadDmaActive;
 extern volatile u8 D_8003A575;
 
 void func_80002E50(void *argument) {
@@ -49,12 +49,12 @@ void func_80002E50(void *argument) {
         func_80023440(manager->commandQueue, (void **) &message, 1);
         switch (message->type) {
         case 0xB:
-            if (D_8003A572 != 0) {
+            if (directCartCopyActive != 0) {
                 D_8003A575 = 1;
                 func_80022E00(&D_80035910);
                 D_8003A575 = 0;
             }
-            D_8003A573 = 1;
+            deviceReadDmaActive = 1;
             func_80023440(manager->accessQueue, &dummy, 1);
             result = manager->dma(0, message->deviceAddress,
                                   message->dramAddress, message->size);
@@ -89,7 +89,7 @@ void func_80002E50(void *argument) {
             func_80023580(message->returnQueue, message, 0);
             func_80023580(manager->accessQueue, 0, 0);
             if (message->type == 0xB) {
-                D_8003A573 = 0;
+                deviceReadDmaActive = 0;
             }
         }
     }

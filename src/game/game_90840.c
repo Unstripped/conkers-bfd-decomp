@@ -93,7 +93,7 @@ void func_15063404(struct127 *actor) {
     actor->disable_run = 0;
     actor->unk83 = 0;
     self->playerData->unk24 = 0x3C;
-    self->playerData->unk11A = 2;
+    self->playerData->actionState = 2;
     actorStartAnimation(actor, 0x7F, 1.0f, 0.0f, 0.0f, 0.0f, 0);
 }
 
@@ -104,7 +104,7 @@ void func_150634E4(struct127 *actor) {
 
     self = &actors[actor - actors];
     self->playerData->playerMode = 0;
-    self->playerData->unk11A = 0;
+    self->playerData->actionState = 0;
     actorStopActionList(actor, 0x1D);
     actorStopActionList(actor, 0x1E);
     actor->disable_jump = 0;
@@ -116,7 +116,7 @@ void func_15063570(struct127 *actor) {
 
     self = &actors[actor - actors];
     self->playerData->playerMode = 0x3B;
-    self->playerData->unk11A = 2;
+    self->playerData->actionState = 2;
     actorStartActionList(actor, 0x89, 1.0f, 0);
     actor->disable_jump = 0x14;
     actor->disable_run = 0;
@@ -261,7 +261,7 @@ void func_150636F0(void) {
 extern s16 playerSteerTarget;
 
 s16 func_150639BC(struct127 *actor) {
-    playerSteerTarget = (actor->unk7A - actor->playerData->unk12) - func_15063390(actor);
+    playerSteerTarget = (actor->unk7A - actor->playerData->steerAmount) - func_15063390(actor);
     if (playerSteerTarget >= 0x3E81) {
         playerSteerTarget = 0x3E80;
     }
@@ -286,7 +286,7 @@ s32 func_15063A38(struct127 *actor, s32 arg1, s32 arg2) {
             playerSteerTarget = func_150639BC(actor);
         }
         D_800CC2B4 = 12.0f;
-        playerSteerTarget = actor->playerData->unk12 + ((s32) (playerSteerTarget * actorFrameDeltaPercent) / 2000);
+        playerSteerTarget = actor->playerData->steerAmount + ((s32) (playerSteerTarget * actorFrameDeltaPercent) / 2000);
         turn = playerSteerTarget;
         if (turn < -0x2328) {
             lowAngle = (actor->unk7A - turn) - 0x2328;
@@ -302,7 +302,7 @@ s32 func_15063A38(struct127 *actor, s32 arg1, s32 arg2) {
             playerSteerTarget = 0x2328;
             turn = playerSteerTarget;
         }
-        actor->playerData->unk12 = turn;
+        actor->playerData->steerAmount = turn;
         return 1;
     }
     return 0;
@@ -322,7 +322,7 @@ void func_15063B64(struct127 *actor) {
     Game90840ActionPacket packet;
     s32 count;
 
-    if ((actor->id == 0x75) || (actor->id == 0xB1)) {
+    if ((actor->id == MODEL_TEDIZ_VARIANT_2) || (actor->id == MODEL_TEDIZ_BROAD_SHOULDERED_VARIANT)) {
         animation = 0x64;
     } else {
         animation = 0x2C;
@@ -343,7 +343,7 @@ void func_15063B64(struct127 *actor) {
         if (count != 0) {
             actor->playerData->grenade_count = count - 1;
         }
-        actor->playerData->unk11A = 0;
+        actor->playerData->actionState = 0;
     }
 }
 struct127 *findLinkedActorById(struct127 *parent, s32 id) {
@@ -364,8 +364,8 @@ s32 func_15063E84(struct127 *actor, u16 animation, u16 arg2, s32 arg3, s32 arg4)
         (actor->y_velocity <= 0.0f)) {
         if ((((Game90840Player *)actor->playerData)->field_95 == 0) &&
             (actor->animationIndex.uh != animation) &&
-            ((actor->playerData->unk11A == 0) ||
-             (actor->playerData->unk11A == 2)) &&
+            ((actor->playerData->actionState == 0) ||
+             (actor->playerData->actionState == 2)) &&
             (actor->playerData->unk27 == 0)) {
             if ((arg3 != 0) && (actor->disable_jump != 0)) {
                 return 0x3E7;
@@ -374,12 +374,12 @@ s32 func_15063E84(struct127 *actor, u16 animation, u16 arg2, s32 arg3, s32 arg4)
                 actor->disable_jump = 0x14;
             }
             if (arg3 != 0) {
-                if (actor->playerData->unk11A == 2) {
+                if (actor->playerData->actionState == 2) {
                     return 0x3E7;
                 }
-                actor->playerData->unk11A = 1;
+                actor->playerData->actionState = 1;
             } else {
-                actor->playerData->unk11A = 3;
+                actor->playerData->actionState = 3;
             }
             actor->playerData->playerMode = arg3;
             actor->disable_run = 0xFF;
@@ -513,14 +513,14 @@ void func_15064A14(struct127 *actor) {
         } else if (parent->animationIndex.uh == 0xD) {
             animation = 0x5C;
         }
-    } else if (parent->id == 0x53) {
+    } else if (parent->id == MODEL_FANGY) {
         animation = 0x8C;
         if (parent->animationIndex.uh == 0xB) {
             animation = 0xA2;
         } else if (parent->animationIndex.uh == 0xD) {
             animation = 0xA3;
         }
-    } else if (parent->id == 0x21) {
+    } else if (parent->id == MODEL_BUGGER_LUGS) {
         animation = 0x169;
     } else if (parent->id == 0x8A) {
         s32 active;

@@ -849,7 +849,7 @@ void func_150C3574(struct127 *actor) {
     }
     actorApproachXZVelocity(0.0f, actor, 2.0f, decel, 0);
     actor->gravity = 3.0f;
-    if (actor->id == 0x10) {
+    if (actor->id == MODEL_ROCKMAN) {
         rate = 0.375f;
     }
     if (actor->id == 0xAC) {
@@ -971,7 +971,7 @@ void func_150C3994(struct127 *actor) {
     }
     actor->yawDegrees = (actor->unk7A + 0x4000) * 0.005493164f;
     func_15059140(actor);
-    actor->unkB8 += actor->unk148;
+    actor->pitchDegrees += actor->unk148;
     actor->unk148 *= D_800A0334;
     if ((actor->heightAboveGround == 0.0f && actor->unk83 >= 21 && actor->unkCC == 0) ||
         actor->unk107 != 0 || actor->health == 0) {

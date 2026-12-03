@@ -14,8 +14,8 @@
 
 /* Raw 1502B7F0 consumes count-selected word varargs and returns its size word. */
 s32 func_1502B7F0(s32 *, s32, ...);
-extern u8 D_800BE590;
-extern u16 D_800BE598[];
+extern u8 modelSoundTableCount;
+extern u16 modelSoundTableModelIds[];
 extern s32 D_800BE5A8[];
 extern u8 *actorDescriptors;
 extern u8 actorDescriptorCount;
@@ -27,13 +27,13 @@ void func_15016850(void) {
     s32 size;
     s32 id;
 
-    D_800BE590 = 0;
+    modelSoundTableCount = 0;
     size = 0;
     for (i = 0; i < actorDescriptorCount; i++) {
         id = *(u8 *)((s32)actorDescriptors + i * 0x30 + 4);
         found = 0;
-        for (j = 0; j < D_800BE590; j++) {
-            if (id == D_800BE598[j]) {
+        for (j = 0; j < modelSoundTableCount; j++) {
+            if (id == modelSoundTableModelIds[j]) {
                 found = 1;
                 break;
             }
@@ -45,9 +45,9 @@ void func_15016850(void) {
             func_1502B7F0(&size, 2, 0x12, id);
         }
         if (size != 0) {
-            D_800BE5A8[D_800BE590] = size;
-            D_800BE598[D_800BE590] = id;
-            D_800BE590++;
+            D_800BE5A8[modelSoundTableCount] = size;
+            modelSoundTableModelIds[modelSoundTableCount] = id;
+            modelSoundTableCount++;
         }
     }
 }

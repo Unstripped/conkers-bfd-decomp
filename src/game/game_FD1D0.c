@@ -48,8 +48,8 @@ typedef struct {
 typedef s32 (*GameFD1D0HandlerFn)(GameFD1D0State *);
 typedef void (*GameFD1D0ModeFn)(GameFD1D0State *);
 
-extern GameFD1D0HandlerFn D_800888A0[];
-extern GameFD1D0ModeFn D_800888B0[];
+extern GameFD1D0HandlerFn textHandlerCallbacks[];
+extern GameFD1D0ModeFn textModeCallbacks[];
 
 u8 *func_150CFD20(u8 *text) {
     while (*text != 0xBD && *text != 0) {
@@ -138,7 +138,7 @@ GameFD1D0State *func_150CFF10(u8 id, u8 *text, s16 initialTimer, s32 stateSize, 
 s32 func_150D0034(s32 passthrough, GameFD1D0State *object, s32 unused) {
     GameFD1D0TextCursor *text = &object->text;
 
-    if ((text->handler != -1) && (D_800888A0[text->handler](object) == 0)) {
+    if ((text->handler != -1) && (textHandlerCallbacks[text->handler](object) == 0)) {
         object->timer = -1;
         return passthrough;
     }
@@ -154,7 +154,7 @@ void func_150D00C0(GameFD1D0State *object, u8 *payload, u8 message) {
             func_150CFE98(object);
         }
     } else {
-        callback = D_800888B0[object->text.mode];
+        callback = textModeCallbacks[object->text.mode];
         if (callback != NULL) {
             callback(object);
         }

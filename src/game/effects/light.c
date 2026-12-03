@@ -955,9 +955,9 @@ s32 lightUpdateColorWave(struct237 *effect) {
     motion->phase = wrapAngle(motion->phase);
     return 1;
 }
-extern f32 D_800A6760[];
-extern f32 D_800A67C0[];
-extern f32 D_800A6820[];
+extern f32 lightFlickerCommonEndAlphas[];
+extern f32 lightFlickerPivotAlphas[];
+extern f32 lightFlickerRareEndAlphas[];
 extern f32 D_800A6AF8;
 
 void *lightNodeCreateFlickerPreset(s32 light, u8 tableIndex, u8 typeIndex, u8 flags, s16 lifetime,
@@ -969,9 +969,9 @@ void *lightNodeCreateFlickerPreset(s32 light, u8 tableIndex, u8 typeIndex, u8 fl
     if (tableIndex >= 0x18) {
         return 0;
     }
-    values[0] = D_800A67C0[tableIndex];
-    values[1] = D_800A6760[tableIndex];
-    values[2] = D_800A6820[tableIndex];
+    values[0] = lightFlickerPivotAlphas[tableIndex];
+    values[1] = lightFlickerCommonEndAlphas[tableIndex];
+    values[2] = lightFlickerRareEndAlphas[tableIndex];
     values[3] = 1.0f;
     values[4] = 0.0f;
     values[5] = 10.0f;
@@ -999,9 +999,9 @@ s32 func_1516284C(GameLightDescriptor *descriptor, s32 *position, s32 arg2, s32 
     if ((s32)tableIndex >= 0x18) {
         return 0;
     }
-    values[0] = D_800A67C0[tableIndex];
-    values[1] = D_800A6760[tableIndex];
-    values[2] = D_800A6820[tableIndex];
+    values[0] = lightFlickerPivotAlphas[tableIndex];
+    values[1] = lightFlickerCommonEndAlphas[tableIndex];
+    values[2] = lightFlickerRareEndAlphas[tableIndex];
     values[3] = 1.0f;
     values[4] = 0.0f;
     values[5] = 10.0f;
@@ -1015,12 +1015,12 @@ s32 func_1516284C(GameLightDescriptor *descriptor, s32 *position, s32 arg2, s32 
     }
     return result;
 }
-extern f32 D_800A6880[];
-extern f32 D_800A6894[];
-extern f32 D_800A68A8[];
-extern f32 D_800A68BC[];
-extern f32 D_800A68D0[];
-extern f32 D_800A68E4[];
+extern f32 lightRampCycleHighAlphas[];
+extern f32 lightRampCycleLowAlphas[];
+extern f32 lightRampCycleStartTimes[];
+extern f32 lightRampCycleLowDurations[];
+extern f32 lightRampCycleRampDurations[];
+extern f32 lightRampCycleHighDurations[];
 
 enum LightCyclePhase {
     LIGHT_CYCLE_LOW = 0,
@@ -1049,15 +1049,15 @@ void *lightNodeCreateRampCycle(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
     payload.color[1] = arg7;
     payload.color[2] = arg8;
     payload.color[3] = arg9;
-    payload.values[0] = D_800A6880[arg1];
-    payload.values[1] = D_800A6894[arg1];
-    payload.values[2] = D_800A6880[arg1] - D_800A6894[arg1];
-    payload.values[3] = D_800A68A8[arg1];
-    payload.values[4] = D_800A68BC[arg1];
-    payload.values[5] = D_800A68BC[arg1] + D_800A68D0[arg1];
-    payload.values[6] = D_800A68BC[arg1] + D_800A68D0[arg1] + D_800A68E4[arg1];
-    payload.values[7] = D_800A68BC[arg1] + D_800A68D0[arg1] + D_800A68E4[arg1] + D_800A68D0[arg1];
-    if (payload.values[3] < D_800A68BC[arg1]) {
+    payload.values[0] = lightRampCycleHighAlphas[arg1];
+    payload.values[1] = lightRampCycleLowAlphas[arg1];
+    payload.values[2] = lightRampCycleHighAlphas[arg1] - lightRampCycleLowAlphas[arg1];
+    payload.values[3] = lightRampCycleStartTimes[arg1];
+    payload.values[4] = lightRampCycleLowDurations[arg1];
+    payload.values[5] = lightRampCycleLowDurations[arg1] + lightRampCycleRampDurations[arg1];
+    payload.values[6] = lightRampCycleLowDurations[arg1] + lightRampCycleRampDurations[arg1] + lightRampCycleHighDurations[arg1];
+    payload.values[7] = lightRampCycleLowDurations[arg1] + lightRampCycleRampDurations[arg1] + lightRampCycleHighDurations[arg1] + lightRampCycleRampDurations[arg1];
+    if (payload.values[3] < lightRampCycleLowDurations[arg1]) {
         payload.phase = LIGHT_CYCLE_LOW;
     } else if (payload.values[3] < payload.values[5]) {
         payload.phase = LIGHT_CYCLE_RISE;
@@ -1072,7 +1072,7 @@ void *lightNodeCreateRampCycle(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
     descriptor.updateIndex = arg5;
     descriptor.lifetime = arg4;
     descriptor.typeIndex = arg2;
-    payload.values[8] = 1.0f / D_800A68D0[arg1];
+    payload.values[8] = 1.0f / lightRampCycleRampDurations[arg1];
     result = lightNodeCreate(&descriptor, arg0, arg10 + 0x30, arg11, arg12);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x18, &payload, 0x30);
@@ -1774,9 +1774,9 @@ void lightPositionTiltedOffset(void *effect, void *anchor, f32 height, f32 angle
     ((LightObject *)effect)->output->field_10 = output[1];
     ((LightObject *)effect)->output->field_12 = output[2];
 }
-extern u8 D_800886F0[3];
-extern u8 D_800886F4[3];
-extern u8 D_800886F8[3];
+extern u8 lightingOnDefaultColor[3];
+extern u8 lightingOnLevelColor[3];
+extern u8 lightingOffDefaultColor[3];
 extern u8 *levelSettings;
 extern s32 currentLevel;
 extern u8 defaultLightColor[3];
@@ -1794,12 +1794,12 @@ void func_151645C4(u8 enable) {
             func_1515F170(0xA, 1);
             func_1511172C(4);
         case 0x39:
-            defaultLightColor[0] = D_800886F0[0];
-            defaultLightColor[1] = D_800886F0[1];
-            defaultLightColor[2] = D_800886F0[2];
-            levelSettings[5] = D_800886F4[0];
-            levelSettings[6] = D_800886F4[1];
-            levelSettings[7] = D_800886F4[2];
+            defaultLightColor[0] = lightingOnDefaultColor[0];
+            defaultLightColor[1] = lightingOnDefaultColor[1];
+            defaultLightColor[2] = lightingOnDefaultColor[2];
+            levelSettings[5] = lightingOnLevelColor[0];
+            levelSettings[6] = lightingOnLevelColor[1];
+            levelSettings[7] = lightingOnLevelColor[2];
             return;
         case 7:
         case 0xC:
@@ -1814,9 +1814,9 @@ void func_151645C4(u8 enable) {
     case 0xC:
     case 0x39:
         func_1511172C(6);
-        defaultLightColor[0] = D_800886F8[0];
-        defaultLightColor[1] = D_800886F8[1];
-        defaultLightColor[2] = D_800886F8[2];
+        defaultLightColor[0] = lightingOffDefaultColor[0];
+        defaultLightColor[1] = lightingOffDefaultColor[1];
+        defaultLightColor[2] = lightingOffDefaultColor[2];
         levelSettings[5] = 0xFF;
         levelSettings[6] = 0xFF;
         levelSettings[7] = 0xFF;

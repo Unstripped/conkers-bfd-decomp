@@ -92,8 +92,8 @@ typedef struct ActorIdleAnimation {
     /* 0x00 */ u8  mode;          /* set to 1 each pass by func_1507F640; func_1507FEA0 resets the record when it is not 1 (or a scene plays) */
     /* 0x01 */ u8  holdUpdates;   /* counted down one per update by func_1507F640, which returns while it is above 0; reloaded from GameFC2CFrame.next at its end */
     /* 0x02 */ u16 timer;         /* func_1507FEA0 adds frameTicks (clamped below 0xFFFF); func_1507EFD0 compares it with the delay from func_1507F4C0 */
-    /* 0x04 */ u8  sequence;      /* idle sequence id picked by func_1507EFD0; indexes D_80086BA0[] */
-    /* 0x05 */ u8  frame;         /* step in D_80086BA0[sequence]; func_1507F454 advances it, a 0 entry ends the sequence */
+    /* 0x04 */ u8  sequence;      /* idle sequence id picked by func_1507EFD0; indexes idleSequenceFrames[] */
+    /* 0x05 */ u8  frame;         /* step in idleSequenceFrames[sequence]; func_1507F454 advances it, a 0 entry ends the sequence */
     /* 0x06 */ u8  appliedFlags;  /* GameFC2CFrame.flags last applied by func_1507FC2C (bit edge detection) */
     /* 0x07 */ u8  history[5];    /* the last five picked sequences, newest first (func_1507EEB8 shifts, func_1507EC38 avoids them) */
     /* 0x0C */ u8  idlePhase;     /* 0/1/2 idle phase, read by func_1507EEF4 and func_1507F4C0 (delay base 0xB4 / 0x3C / 0x1E ticks) */
@@ -109,7 +109,7 @@ typedef struct {
     u8  padD;
     u16 unkE;
     u8  pad10[0x2];
-    s16 unk12;
+    s16 steerAmount;
     u8  unk14;
     u8  pad15;
     u8  unk16;
@@ -174,13 +174,13 @@ typedef struct {
     u16 unk114;
     u16 unk116;
     u16 unk118;
-    u8  unk11A;
+    u8  actionState;
     u8  pad11B[0x5];
     u8  deathState;
-    u8  unk121;
+    u8  deathCause;
     u8  unk122;
     u8  unk123;
-    s16 unk124;
+    s16 deathCountdown;
     u16 pad126;
     u8  unk128;
     u8  pad129[0x6C];
@@ -192,11 +192,11 @@ typedef struct {
     /* 0x19a */ u8  grenade_count;
     u8  unk19B;
     u8  pad19C[0x2];
-    u16 unk19E;
+    u16 aimCooldown;
     u16 unk1A0;
     u8  pad1A2[0x7];
     u8  unk1A9;
-    s16 unk1AA;
+    s16 hits;
 } struct126;
 
 typedef struct {
@@ -406,8 +406,8 @@ struct struct127 {
     /* 0x8A */  u8  disable_jump; // unk8A;
     u16 unk8C;  // used
     u16 unk8E;  // used
-    u16 unk90;
-    u16 unk92;
+    u16 attachedObjectYOffset;
+    u16 attachedObjectRef;
     s32 hiddenPartMask;
     u32 pad98;
     u32 unk9C;
@@ -425,10 +425,10 @@ struct struct127 {
     u8  padB1;
     u16 unkB2;  // (oxygen?)
     s32 padB4;
-    f32 unkB8;  // used
+    f32 pitchDegrees;  // used
     u32 padBC;
     /* 0xC0 */  f32 target_speed;
-    f32 unkC4;
+    f32 rollDegrees;
     f32 unkC8;
     s16 unkCC;
     s16 unkCE;
@@ -711,12 +711,12 @@ struct struct108 {
     /* 0x274 */ u8  pad274[0x24];
     /* 0x298 */ u16 targetMoved;
     /* 0x29A */ u8  pad29A[0xA];
-    /* 0x2A4 */ f32 unk2A4;
-    /* 0x2A8 */ f32 unk2A8;
-    /* 0x2AC */ s32 unk2AC; // is this really s32?
-    /* 0x2B0 */ f32 unk2B0;
-    /* 0x2B4 */ f32 unk2B4;
-    /* 0x2B8 */ f32 unk2B8;
+    /* 0x2A4 */ f32 followX;
+    /* 0x2A8 */ f32 followY;
+    /* 0x2AC */ s32 followZ; // is this really s32?
+    /* 0x2B0 */ f32 previousTargetX;
+    /* 0x2B4 */ f32 previousTargetY;
+    /* 0x2B8 */ f32 previousTargetZ;
     /* 0x2BC */ f32 lookAtX;
     /* 0x2C0 */ f32 lookAtY;
     /* 0x2C4 */ f32 lookAtZ;

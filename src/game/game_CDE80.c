@@ -410,7 +410,7 @@ void func_150A278C(void *arg0) {
     }
 }
 u64 func_100268A4(u64, u64);
-extern u64 D_800D30F0[16][3];
+extern u64 scenePointActorInsideMasks[16][3];
 extern u8 D_800D3270[];
 
 void func_150A2864(u32 zone, s32 disabled) {
@@ -422,7 +422,7 @@ void func_150A2864(u32 zone, s32 disabled) {
     }
     if (disabled == 1) {
         for (i = 0; i < 16; i++) {
-            D_800D30F0[i][zone >> 6] &= ~func_100268A4(1, zone & 0x3F);
+            scenePointActorInsideMasks[i][zone >> 6] &= ~func_100268A4(1, zone & 0x3F);
         }
     }
 }
@@ -454,7 +454,7 @@ s32 scenePointActorOutside(u32 actorIndex, u32 zone) {
         return 1;
     }
     if (actorIndex < 0x10U && (activePlayerMask & (1 << actorIndex))) {
-        if (func_10026800(D_800D30F0[actorIndex][zone >> 6], zone & 0x3F) & 1) {
+        if (func_10026800(scenePointActorInsideMasks[actorIndex][zone >> 6], zone & 0x3F) & 1) {
             return 0;
         }
         return 1;
@@ -475,7 +475,7 @@ u32 func_150A2AEC(u32 actorIndex, s32 count, s32 *zones) {
         for (i = 0; i < count; i++) {
             index = zones[i] & 0xFFF;
             if (index < scenePointCount) {
-                if (func_10026800(D_800D30F0[actorIndex][index >> 6], index & 0x3F) & 1) {
+                if (func_10026800(scenePointActorInsideMasks[actorIndex][index >> 6], index & 0x3F) & 1) {
                     return index;
                 }
             }
@@ -505,7 +505,7 @@ s32 func_150A2CA4(u32 zone) {
     }
     for (i = 0; i != 16; i++) {
         if (*(u16 *)(D_800D2138 + 0x208) & (1 << i)) {
-            if (func_10026800(D_800D30F0[i][zone >> 6], zone & 0x3F) & 1) {
+            if (func_10026800(scenePointActorInsideMasks[i][zone >> 6], zone & 0x3F) & 1) {
                 return i;
             }
         }

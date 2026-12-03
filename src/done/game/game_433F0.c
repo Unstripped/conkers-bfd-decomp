@@ -29,8 +29,8 @@ void func_15015F40(s16 arg0, s32 arg1) {
     }
 }
 
-extern s32 D_800BE638[5];
-extern s32 D_800BE650[5];
+extern s32 viewportLayoutWidths[5];
+extern s32 viewportLayoutHeights[5];
 extern s16 viewportCenters[10][4];
 
 void func_15015FBC(s32 arg0, s32 arg1) {
@@ -43,14 +43,14 @@ void func_15015FBC(s32 arg0, s32 arg1) {
     s32 tripleB;
 
     for (i = 0; i < 5; i++) {
-        D_800BE638[i] = arg0;
-        D_800BE650[i] = arg1;
+        viewportLayoutWidths[i] = arg0;
+        viewportLayoutHeights[i] = arg1;
         if (i < 4) {
             if (i >= 2) {
-                D_800BE638[i] >>= 1;
+                viewportLayoutWidths[i] >>= 1;
             }
             if (i >= 1) {
-                D_800BE650[i] >>= 1;
+                viewportLayoutHeights[i] >>= 1;
             }
         }
     }

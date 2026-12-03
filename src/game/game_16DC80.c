@@ -33,7 +33,7 @@ typedef struct Game16DC80Object {
 
 void *func_10022EC0(void *, const void *, u32);
 void *func_1513D524();
-extern s32 D_800DC9F0;
+extern s32 generatedQuadEffectCount;
 
 s32 func_151407D0(void *payload, u32 payloadSize, Game16DC80Descriptor *descriptor,
     u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 flipFlags, s8 arg7, u8 arg8, s32 arg9) {
@@ -52,7 +52,7 @@ s32 func_151407D0(void *payload, u32 payloadSize, Game16DC80Descriptor *descript
         return 0;
     }
     if (result) {
-        D_800DC9F0++;
+        generatedQuadEffectCount++;
     }
     return (s32) result;
 }
@@ -72,7 +72,6 @@ typedef struct Game1411E4State {
 
 void func_1517E134(void *);
 extern u8 D_80089F9C[];
-extern s32 D_800DC9F0;
 
 void func_151411E4(Game1411E4State *effect) {
     void **attached = &effect->field_154;
@@ -80,7 +79,7 @@ void func_151411E4(Game1411E4State *effect) {
     if (effect->field_154 != 0) {
         func_1517E134(*attached);
     }
-    D_800DC9F0 -= 1;
+    generatedQuadEffectCount -= 1;
     (*(void (**)(Game1411E4State *))(D_80089F9C + (effect->field_168 * 4)))(effect);
 }
 extern u8 D_80089FE4[];
@@ -91,7 +90,7 @@ void func_15141250(Game1411E4State *effect) {
     if (effect->field_154 != 0) {
         func_1517E134(*attached);
     }
-    D_800DC9F0 -= 1;
+    generatedQuadEffectCount -= 1;
     (*(void (**)(Game1411E4State *))(D_80089FE4 + (effect->field_168 * 4)))(effect);
 }
 extern s32 maxPlayerIndex;

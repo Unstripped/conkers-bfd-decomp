@@ -941,7 +941,7 @@ s32 func_150333A8(GameCoreNode *node, struct127 *actor) {
     if (actor->in_water != 0) {
         player = actor->playerData;
         if (player != 0) {
-            player->unk11A = 0;
+            player->actionState = 0;
         }
         return 1;
     }
@@ -1146,7 +1146,7 @@ s32 func_15033838(GameCoreNode *node, struct127 *actor) {
         if ((valid != 0) &&
             ((object = actor->playerData, object->aimMode != 0) || (mode == 6)) &&
             ((*(u16 *)((u8 *)object + 0x8A) & 0x2000) == 0x2000) &&
-            (object->unk19E == 0)) {
+            (object->aimCooldown == 0)) {
             node->field_38 = 1;
             func_151026BC(actor, -1, mode, 1, 0xFF, 1);
         }

@@ -16,7 +16,7 @@ typedef struct {
 } Game6CCB0Node;
 
 void collisionSelectSet(s32);
-extern Game6CCB0Node *D_800DBE48;
+extern Game6CCB0Node *activeCollisionTree;
 
 s32 func_1503F800(void *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
     Game6CCB0Node *node;
@@ -24,7 +24,7 @@ s32 func_1503F800(void *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
     s32 value;
 
     collisionSelectSet(0);
-    node = D_800DBE48;
+    node = activeCollisionTree;
     while (node != NULL) {
         if ((node->x + node->radius) >= arg1 && arg1 >= (node->x - node->radius) &&
             (node->z + node->radius) >= arg2 && arg2 >= (node->z - node->radius)) {

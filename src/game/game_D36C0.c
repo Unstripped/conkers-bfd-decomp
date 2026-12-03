@@ -15,7 +15,7 @@
  */
 
 extern f32 D_8009F6A0;
-extern f32 D_800D35E0[2];
+extern f32 viewFrustumScale[2];
 extern f32 nearClipDistance;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150A6210 CURRENT (10295) */
@@ -37,18 +37,18 @@ s32 func_150A6210(u8 *arg0, f32 arg1, f32 arg2, f32 arg3,
         ((*(f32 *)(arg0 + 0x20) * arg3) + *(f32 *)(arg0 + 0x30));
     scale = arg4 * D_8009F6A0;
     bound = -z + scale;
-    if ((x - scale) * D_800D35E0[0] > bound) {
+    if ((x - scale) * viewFrustumScale[0] > bound) {
         return 0;
     }
     opposite = -bound;
-    if ((x + scale) * D_800D35E0[0] < opposite) {
+    if ((x + scale) * viewFrustumScale[0] < opposite) {
         return 0;
     }
     y = (*(f32 *)(arg0 + 4) * arg1) + (*(f32 *)(arg0 + 0x14) * arg2) +
         ((*(f32 *)(arg0 + 0x24) * arg3) + *(f32 *)(arg0 + 0x34));
     scale = arg5 * D_8009F6A0;
-    if (((y - scale) * D_800D35E0[1] > bound) ||
-        ((y + scale) * D_800D35E0[1] < opposite)) {
+    if (((y - scale) * viewFrustumScale[1] > bound) ||
+        ((y + scale) * viewFrustumScale[1] < opposite)) {
         return 0;
     }
     return (s32)z;
@@ -116,7 +116,7 @@ extern u8 *D_800BE5D0;
 extern u8 *D_800BE5D4;
 extern u8 *D_800BE5D8;
 extern s16 D_800DBE30[];
-extern u8 *D_800DBE48;
+extern u8 *activeCollisionTree;
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_150A6760 CURRENT (6675) */
 void func_150A6760(s32 arg0) {
@@ -135,7 +135,7 @@ void func_150A6760(s32 arg0) {
 
     if (D_800BE5D0 != 0) {
         mask = ~(1 << arg0);
-        target = D_800DBE48;
+        target = activeCollisionTree;
         bit_number = 0;
         entry = D_800BE5D4 + (D_800DBE30[arg0] * 4);
         bit_index = *(s16 *)(entry + 2);

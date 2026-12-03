@@ -8,8 +8,8 @@
 void func_100226F0(void *, s32);
 extern u8 modelStreamBase[];
 extern u8 modelInfoTable[];
-extern u8 D_800D1F80[];
-extern u8 D_800D2040[];
+extern u8 modelSharedBufferRefCounts[];
+extern u8 modelUnloadCountdowns[];
 extern u8 modelDataTable[];
 extern u8 modelAnimationCounts[];
 extern u8 modelVertexSegments[];
@@ -19,8 +19,8 @@ extern u8 modelSavedTexCoords[];
 void func_15004F30(void) {
     func_100226F0(modelStreamBase, 0x2EC);
     func_100226F0(modelInfoTable, 0x2EC);
-    func_100226F0(D_800D1F80, 0xBB);
-    func_100226F0(D_800D2040, 0xBB);
+    func_100226F0(modelSharedBufferRefCounts, 0xBB);
+    func_100226F0(modelUnloadCountdowns, 0xBB);
     func_100226F0(modelDataTable, 0x2EC);
     func_100226F0(modelAnimationCounts, 0x176);
     func_100226F0(modelVertexSegments, 0x2EC);

@@ -57,7 +57,7 @@ void func_10023D20(void *, s32);
 s32 func_1502B5C8(u32 *, s32, ...);
 
 extern u8 D_800A7230[];
-extern u16 D_800C4310[];
+extern u16 modelVertexGroupCounts[];
 void func_10004074(s32);
 
 void func_1517ABB0(void) {
@@ -67,7 +67,7 @@ void func_1517ABB0(void) {
 
     for (i = 0; i < 2; i++) {
         if (morphFrameCache[i] != NULL) {
-            for (j = 0; j < D_800C4310[D_800A7230[i * 8]]; j++) {
+            for (j = 0; j < modelVertexGroupCounts[D_800A7230[i * 8]]; j++) {
                 for (k = 0; k < D_800A7230[i * 8 + 1]; k++) {
                     if (morphFrameCache[i][j][k].resource != 0) {
                         if (morphFrameCache[i][j][k].timer != 0) {
@@ -164,12 +164,12 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
     if (morphFrameCache[group] == NULL) {
         s32 failed;
 
-        morphFrameCache[group] = func_10003C40(D_800C4310[config->set] * 4, 1, 0, 2);
+        morphFrameCache[group] = func_10003C40(modelVertexGroupCounts[config->set] * 4, 1, 0, 2);
         if (morphFrameCache[group] == NULL) {
             return -1;
         }
         failed = 0;
-        for (i = 0; i < D_800C4310[config->set]; i++) {
+        for (i = 0; i < modelVertexGroupCounts[config->set]; i++) {
             morphFrameCache[group][i] = func_10003C40(config->slots * 8, 1, 0, 2);
             if (morphFrameCache[group][i] != NULL) {
                 func_100226F0(morphFrameCache[group][i], config->slots * 8);
@@ -178,7 +178,7 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
             }
         }
         if (failed) {
-            for (i = 0; i < D_800C4310[config->set]; i++) {
+            for (i = 0; i < modelVertexGroupCounts[config->set]; i++) {
                 if (morphFrameCache[group][i] != NULL) {
                     func_10004074((s32)morphFrameCache[group][i]);
                 }
@@ -193,7 +193,7 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
         blend->blend = 1.0f;
     }
     vtxBase = (Vtx *)actors[arg2].unk28C[index][drawBufferIndex];
-    for (j = 0; j < D_800C4310[config->set]; j++) {
+    for (j = 0; j < modelVertexGroupCounts[config->set]; j++) {
         if (morphFrameCache[group][j][blend->cur].resource == 0) {
             morphFrameCache[group][j][blend->cur].resource = func_1502B5C8(&size, 4, 0x13, group, j, blend->cur);
             if (morphFrameCache[group][j][blend->cur].resource == 0) {

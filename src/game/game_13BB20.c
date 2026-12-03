@@ -132,7 +132,7 @@ typedef struct Game13BB20Node {
     s16 childOffset;
 } Game13BB20Node;
 
-extern Game13BB20Node *D_800DBE48;
+extern Game13BB20Node *activeCollisionTree;
 
 #define GAME13BB20_ABS(x) ((x) < 0 ? -(x) : (x))
 s32 func_1510F720(s32 arg0, s32 arg1, s32 radius, void **nodesOut) {
@@ -142,7 +142,7 @@ s32 func_1510F720(s32 arg0, s32 arg1, s32 radius, void **nodesOut) {
     s32 count;
     Game13BB20Node *node;
 
-    node = D_800DBE48;
+    node = activeCollisionTree;
     count = 0;
     while (node != NULL) {
         dx = GAME13BB20_ABS(node->centerX - arg0);
@@ -275,7 +275,7 @@ Game13BB20Node *collisionLeafAt(s32 arg0, s32 arg1) {
     Game13BB20Node *node;
     s32 offset;
 
-    node = D_800DBE48;
+    node = activeCollisionTree;
     while (node != NULL) {
         offset = node->childOffset;
         if (offset != 0) {
@@ -310,7 +310,7 @@ s32 func_1510FE30(Game13BB20Node *target) {
     s32 index;
     Game13BB20Node *node;
 
-    node = D_800DBE48;
+    node = activeCollisionTree;
     index = 0;
     while (node != 0) {
         if (node == target) {

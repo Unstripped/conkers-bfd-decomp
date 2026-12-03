@@ -89,14 +89,14 @@ s32 func_151F2CDC(void);
 void func_151F2BE8(void);
 void func_151F2C4C(void);
 extern u8 renderMesgQueue[];
-extern s32 D_800DC9F0;
+extern s32 generatedQuadEffectCount;
 extern s16 gfxTasksPending;
 extern u8 levelChangeState;
 extern u8 gfxListReinitPending;
 extern s32 gfxListBuffers[];
 extern s32 D_800BE9CC;
-extern u8 D_800D9AF0;
-extern u8 D_800D9B18;
+extern u8 viewFovPendingFlag;
+extern u8 viewClipPendingFlag;
 extern u8 gamePaused;
 extern u8 pauseRequested;
 extern u8 D_800BEAC2;
@@ -124,7 +124,7 @@ s32 func_1501878C(void) {
     switch (*message) {
     case 2:
         func_1517E1AC();
-        if (D_800DC9F0 != 0) {
+        if (generatedQuadEffectCount != 0) {
             func_151412BC();
         }
         gfxTasksPending--;
@@ -143,10 +143,10 @@ s32 func_1501878C(void) {
                     func_1501A39C();
                     gfxListReinitPending = 0;
                 }
-                if (D_800D9AF0 != 0) {
+                if (viewFovPendingFlag != 0) {
                     func_1510B3B0();
                 }
-                if (D_800D9B18 != 0) {
+                if (viewClipPendingFlag != 0) {
                     func_1510B51C();
                 }
                 func_1501905C();

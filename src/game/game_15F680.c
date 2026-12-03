@@ -173,29 +173,29 @@ typedef struct {
 
 void func_100043B4(void *, s32);
 void func_151325C8(void *);
-extern Game15F680ListNode *D_800DC460;
-extern Game15F680ListNode *D_800DC464;
-extern s16 D_800DC468[];
-extern s32 D_800DC63C;
+extern Game15F680ListNode *modelCacheHead;
+extern Game15F680ListNode *modelCacheTail;
+extern s16 modelCacheUseCounts[];
+extern s32 modelEffectCount;
 extern u8 D_800DC640[];
 
 void func_15132444(Game15F680Owner *owner) {
     Game15F680ListNode *node;
 
-    D_800DC63C--;
-    D_800DC468[owner->index]--;
-    if (D_800DC468[owner->index] == 0) {
+    modelEffectCount--;
+    modelCacheUseCounts[owner->index]--;
+    if (modelCacheUseCounts[owner->index] == 0) {
         if (owner->node->active != 0) {
-            D_800DC468[owner->index] = 1;
+            modelCacheUseCounts[owner->index] = 1;
         } else {
             func_1510D630(*(struct Game13AAE0ValueList **) (D_800DC640 + (owner->index * 4)));
             node = owner->node;
             if (node->prev == 0) {
-                D_800DC460 = node->next;
-                if (D_800DC460 != 0) {
-                    D_800DC460->prev = 0;
+                modelCacheHead = node->next;
+                if (modelCacheHead != 0) {
+                    modelCacheHead->prev = 0;
                 } else {
-                    D_800DC464 = 0;
+                    modelCacheTail = 0;
                 }
             } else {
                 node->prev->next = node->next;
@@ -203,7 +203,7 @@ void func_15132444(Game15F680Owner *owner) {
                 if (node->next != 0) {
                     node->next->prev = node->prev;
                 } else {
-                    D_800DC464 = node->prev;
+                    modelCacheTail = node->prev;
                 }
             }
             func_100043B4(owner->node->resource, 4);
@@ -298,14 +298,14 @@ void *effectSpawnWithParams(Game15F680Source *src, s32 arg1, s32 arg2, Game15F68
     Game15F680ListNode *node;
     s32 i;
 
-    if (D_800DC63C >= 0x12D) {
+    if (modelEffectCount >= 0x12D) {
         return NULL;
     }
     obj = func_15167A68((src->flags & 0x4000) ? 0x48 : 0x19, row, extraSize + 0x170, 1, arg5, (src->flags & 0x400000) ? 2 : 1);
     if (obj == NULL) {
         return NULL;
     }
-    if (D_800DC468[src->index] == 0) {
+    if (modelCacheUseCounts[src->index] == 0) {
         node = func_10003C40(0x10, 1, 2, (src->flags & 0x400000) ? 2 : 1);
         if (node == NULL) {
             effectListRemove(obj);
@@ -313,13 +313,13 @@ void *effectSpawnWithParams(Game15F680Source *src, s32 arg1, s32 arg2, Game15F68
             return NULL;
         }
         if (func_151336A8(src->index, node, obj) != 0) {
-            node->next = D_800DC460;
+            node->next = modelCacheHead;
             if (node->next != NULL) {
                 node->next->prev = node;
             } else {
-                D_800DC464 = node;
+                modelCacheTail = node;
             }
-            D_800DC460 = node;
+            modelCacheHead = node;
             node->prev = NULL;
             node->index = src->index;
             if (src->flags & 0x100000) {
@@ -341,7 +341,7 @@ void *effectSpawnWithParams(Game15F680Source *src, s32 arg1, s32 arg2, Game15F68
     } else {
         s32 count;
 
-        node = D_800DC460;
+        node = modelCacheHead;
         count = 100;
         while (node->index != src->index) {
             count--;
@@ -356,7 +356,7 @@ void *effectSpawnWithParams(Game15F680Source *src, s32 arg1, s32 arg2, Game15F68
             return NULL;
         }
     }
-    D_800DC468[src->index]++;
+    modelCacheUseCounts[src->index]++;
     obj->node = node;
     func_10022EC0(obj->copy, src, 0x7C);
     obj->squashPhase = 0;
@@ -375,7 +375,7 @@ void *effectSpawnWithParams(Game15F680Source *src, s32 arg1, s32 arg2, Game15F68
         obj->params.flags = 0;
         obj->params.object = 0;
     }
-    D_800DC63C++;
+    modelEffectCount++;
     obj->lightRecordCount = 0;
     obj->lightCount = arg1;
     obj->lightMask = arg2;
@@ -659,12 +659,12 @@ void func_15133588(Game15F680TransformState *effect, void *message, u8 messageTy
 s32 *func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);
 s32 func_1510CE60(s32, s32, s32, s32, void *);
 void displayListRelocate(s8 *, s32);
-extern s32 D_800A3880[];
+extern s32 modelCacheResourceIds[];
 extern u8 D_800DC640[];
 
 /*
  * Descriptive role: model_resource_load_by_lookup_selector.
- * Maps arg0 through D_800A3880 to bank09, loads and relocates the model
+ * Maps arg0 through modelCacheResourceIds to bank09, loads and relocates the model
  * resource, writes its base through arg1, and prepares its first display
  * list. Returns zero for a null load, otherwise one; downstream allocation
  * success is not checked here. No local selector bounds check is performed.
@@ -673,7 +673,7 @@ s32 func_151336A8(s32 arg0, Game15F680ListNode *arg1, void *arg2) {
     u32 sp2C;
     s32 sp28;
 
-    arg1->resource = func_1502B6BC(&sp2C, 0, &sp28, 2, 9, D_800A3880[arg0]);
+    arg1->resource = func_1502B6BC(&sp2C, 0, &sp28, 2, 9, modelCacheResourceIds[arg0]);
     if (arg1->resource == NULL) {
         return 0;
     }

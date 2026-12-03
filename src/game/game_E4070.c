@@ -268,7 +268,7 @@ void effectGrowToFull(GameE4070Effect *effect) {
     }
 }
 extern u8 D_80091924;
-extern s32 D_800BE638;
+extern s32 viewportLayoutWidths;
 
 void func_150B7220(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     GameE4070Payload descriptor;
@@ -295,8 +295,8 @@ void func_150B7220(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     descriptor.alpha = 0xFF;
     descriptor.mode = 7;
     descriptor.material = 0x11;
-    if (arg0 < (D_800BE638 >> 1)) {
-        extent = D_800BE638 - arg0;
+    if (arg0 < (viewportLayoutWidths >> 1)) {
+        extent = viewportLayoutWidths - arg0;
     } else {
         extent = arg0;
     }
