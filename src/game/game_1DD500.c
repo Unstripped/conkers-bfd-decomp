@@ -21,21 +21,21 @@ f32 randomUnitFloat(void);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *particleSpawn(f32 *, f32 *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
 
-s32 func_151B0050(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7, s16 arg8, s16 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, u8 arg14) {
+s32 func_151B0050(s32 unused1, s32 unused2, f32 x, f32 y, f32 z, s32 unused3, s32 unused4, s32 unused5, s16 arg8, s16 arg9, s32 unused6, s32 unused7, s32 unused8, s32 unused9, u8 arg14) {
     f32 position[3];
     f32 velocity[3];
-    f32 random_speed;
+    f32 randomSpeed;
     u32 random_int2;
     f32 random_float1;
     u32 random_int1;
     u32 random_int0;
     f32 random_float0;
 
-    position[0] = arg2;
-    position[1] = arg3;
-    position[2] = arg4;
-    random_speed = randomUnitFloat();
-    yawPitchRadiusToVector(arg9, arg8, (random_speed * D_800AA28C) + D_800AA290, velocity);
+    position[0] = x;
+    position[1] = y;
+    position[2] = z;
+    randomSpeed = randomUnitFloat();
+    yawPitchRadiusToVector(arg9, arg8, (randomSpeed * D_800AA28C) + D_800AA290, velocity);
     random_float0 = randomUnitFloat();
     random_int0 = randomU32();
     random_int1 = randomU32();
@@ -88,21 +88,21 @@ extern f32 D_800AA2B0;
  * position/transform. Model bytes 83/165 or an absent arg1 select profile 4
  * locally, before the descriptor-variant checks.
  */
-void func_151B01B8(void *arg0, void *arg1) {
+void func_151B01B8(void *actor, void *profileSource) {
     Game1DD500Impact packet;
     u8 shade;
     Game1DD500Hit hit;
     s32 effectProfileIndex;
 
-    if ((arg0 != 0) && (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) && ((*(u8 *)((u8 *)arg0 + 0x74) & 0xF) != 0xF)) {
-        collisionHitFromState(&hit, arg0);
-        effectProfileIndex = arg1 != 0 ?
-            ((*(u8 *)((u8 *)arg1 + 4) == 0x53 || *(u8 *)((u8 *)arg1 + 4) == 0xA5) ?
-                4 : func_15134070(arg1)) : 4;
+    if ((actor != 0) && (*(s32 *)((u8 *)actor + 0x1D4) != 0) && ((*(u8 *)((u8 *)actor + 0x74) & 0xF) != 0xF)) {
+        collisionHitFromState(&hit, actor);
+        effectProfileIndex = profileSource != 0 ?
+            ((*(u8 *)((u8 *)profileSource + 4) == 0x53 || *(u8 *)((u8 *)profileSource + 4) == 0xA5) ?
+                4 : func_15134070(profileSource)) : 4;
         if (effectProfileIndex != 0x63) {
             if (fragmentEffectProfiles[effectProfileIndex * 0x10 + 0xE] != 2) {
-                shade = ((s32) *(u16 *)((u8 *)arg0 + 0x7A) >> 8) + 0x40;
-                matrixTransformOffset(&D_800AA120, &packet.position[0], *(s32 *)((u8 *)arg0 + 0x1D4) + 0x180);
+                shade = ((s32) *(u16 *)((u8 *)actor + 0x7A) >> 8) + 0x40;
+                matrixTransformOffset(&D_800AA120, &packet.position[0], *(s32 *)((u8 *)actor + 0x1D4) + 0x180);
                 packet.field2C = 0xA;
                 packet.field2E = 0x14;
                 packet.field00 = shade - 0x68;
@@ -182,7 +182,7 @@ typedef struct Game1DD500Marker {
     u8 id;
 } Game1DD500Marker;
 
-void *func_151B09BC(Game1DD500Owner *arg0, u8 *arg1, s16 arg2, u8 arg3, s32 arg4) {
+void *func_151B09BC(Game1DD500Owner *owner, u8 *profileSource, s16 duration, u8 arg3, s32 arg4) {
     void *result;
     Game1DD500Packet packet;
     s32 classification;
@@ -190,11 +190,11 @@ void *func_151B09BC(Game1DD500Owner *arg0, u8 *arg1, s16 arg2, u8 arg3, s32 arg4
     s16 lifetime;
     Game1DD500Marker marker;
 
-    if (arg0 == NULL) {
+    if (owner == NULL) {
         return NULL;
     }
-    classification = arg1 != NULL ?
-        ((arg1[4] == 0x53 || arg1[4] == 0xA5) ? 4 : func_15134070(arg1)) : 4;
+    classification = profileSource != NULL ?
+        ((profileSource[4] == 0x53 || profileSource[4] == 0xA5) ? 4 : func_15134070(profileSource)) : 4;
     if (classification == 0x63) {
         return NULL;
     }
@@ -206,18 +206,18 @@ void *func_151B09BC(Game1DD500Owner *arg0, u8 *arg1, s16 arg2, u8 arg3, s32 arg4
     } else {
         packet.kind = 0;
     }
-    marker.owner = arg0;
-    marker.id = arg0->id;
+    marker.owner = owner;
+    marker.id = owner->id;
     func_151494E0(&marker, 0x13);
     timed = 0;
-    if (arg2 == -1) {
+    if (duration == -1) {
         lifetime = 0x12C;
     } else {
-        lifetime = arg2;
+        lifetime = duration;
         timed = 1;
     }
-    packet.owner = arg0;
-    packet.id = arg0->id;
+    packet.owner = owner;
+    packet.id = owner->id;
     packet.count = 0;
     packet.time = 0.0f;
     {
@@ -289,8 +289,8 @@ extern f32 frameDelta;
 extern f32 frameDeltaInverse;
 extern s32 frameTicks;
 
-void func_151B0B88(u8 *arg0) {
-    Game1DD500Packet *list = (Game1DD500Packet *)(arg0 + 0x28);
+void func_151B0B88(u8 *effect) {
+    Game1DD500Packet *list = (Game1DD500Packet *)(effect + 0x28);
     u8 failed;
 
     failed = 0;
@@ -397,7 +397,7 @@ void func_151B0B88(u8 *arg0) {
                         motion.fieldC = (randomUnitFloat() * 506.0f + D_800AA2E8) * D_800AA2EC;
                         matrixTransformOffset(&D_800AA12C[index].offset.x, &packet.position.x, (D_800AA12C[index].joint << 6) + list->owner->transform);
                         packet.direction = packet.position;
-                        result = func_1513D524(&packet, 0x11, 0, 0, 0x10, ((randomU32() % 1) ? 1 : 0) | 2, 0x28, arg0[0xC], arg0[1]);
+                        result = func_1513D524(&packet, 0x11, 0, 0, 0x10, ((randomU32() % 1) ? 1 : 0) | 2, 0x28, effect[0xC], effect[1]);
                         head->object = result;
                         if (result != NULL) {
                             func_10022EC0((u8 *)result + 0x110, &motion, sizeof(motion));
@@ -414,12 +414,12 @@ void func_151B0B88(u8 *arg0) {
         } else {
         clear:
             if (list->count != 0) {
-                func_151B1918(arg0);
+                func_151B1918(effect);
             }
         }
     }
     if (failed) {
-        *(s16 *)(arg0 + 0xE) = -1;
+        *(s16 *)(effect + 0xE) = -1;
     }
 }
 s32 collisionFindGround(f32 *, u16, f32, void *);
@@ -504,15 +504,15 @@ s32 func_151B118C(void *arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_151B118C */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1DD500/func_151B118C.s")
-s32 func_151B1478(void *arg0) {
+s32 func_151B1478(void *effect) {
     s16 temp_v0;
     s32 temp_v1;
 
-    temp_v0 = *(s16 *)((u8 *)arg0 + 0x1C);
+    temp_v0 = *(s16 *)((u8 *)effect + 0x1C);
     if (temp_v0 < 0x20) {
         temp_v1 = temp_v0 * 8;
-        if (temp_v1 < (s32) *(u8 *)((u8 *)arg0 + 0x5C)) {
-            *(u8 *)((u8 *)arg0 + 0x5C) = (u8) temp_v1;
+        if (temp_v1 < (s32) *(u8 *)((u8 *)effect + 0x5C)) {
+            *(u8 *)((u8 *)effect + 0x5C) = (u8) temp_v1;
         }
     }
     return 1;
@@ -525,7 +525,7 @@ void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 extern f32 cameraAngleSine[];
 extern f32 cameraAngleCosine[];
 
-void *func_151B14AC(u8 *arg0, s16 arg1) {
+void *func_151B14AC(u8 *effect, s16 viewIndex) {
     void *vertices;
     void *base;
     f32 sine;
@@ -539,19 +539,19 @@ void *func_151B14AC(u8 *arg0, s16 arg1) {
     f32 angle;
     u8 fresh;
 
-    doubleBufferAcquire(arg0 + 0x100, arg1, 0x40, &vertices, &fresh);
+    doubleBufferAcquire(effect + 0x100, viewIndex, 0x40, &vertices, &fresh);
     base = vertices;
     if (vertices != 0) {
         if (fresh != 0) {
-            func_10022EC0(((void **)(arg0 + 0x100))[arg1], arg0 + 0xC0, 0x40U);
-            func_10022EC0(((u8 **)(arg0 + 0x100))[arg1] + 0x40, arg0 + 0xC0, 0x40U);
+            func_10022EC0(((void **)(effect + 0x100))[viewIndex], effect + 0xC0, 0x40U);
+            func_10022EC0(((u8 **)(effect + 0x100))[viewIndex] + 0x40, effect + 0xC0, 0x40U);
         }
     } else {
         return 0;
     }
     sign = -1.0f;
-    negativeWidth = (cameraAngleCosine[arg1] * (*(f32 *)(arg0 + 0x40) - *(f32 *)(arg0 + 0x34)) -
-             (*(f32 *)(arg0 + 0x48) - *(f32 *)(arg0 + 0x3C)) * cameraAngleSine[arg1]) * frameDeltaInverse;
+    negativeWidth = (cameraAngleCosine[viewIndex] * (*(f32 *)(effect + 0x40) - *(f32 *)(effect + 0x34)) -
+             (*(f32 *)(effect + 0x48) - *(f32 *)(effect + 0x3C)) * cameraAngleSine[viewIndex]) * frameDeltaInverse;
     if (negativeWidth < 0.0f) {
         sign = 1.0f;
         negativeWidth = -negativeWidth;
@@ -561,50 +561,50 @@ void *func_151B14AC(u8 *arg0, s16 arg1) {
     angle *= sign;
     sine = func_15047D60(angle);
     cosine = func_15047C00(angle);
-    widthCos = *(f32 *)(arg0 + 0x2C) * cosine;
-    widthSin = *(f32 *)(arg0 + 0x2C) * sine;
-    heightCos = *(f32 *)(arg0 + 0x30) * cosine;
-    heightSin = *(f32 *)(arg0 + 0x30) * sine;
+    widthCos = *(f32 *)(effect + 0x2C) * cosine;
+    widthSin = *(f32 *)(effect + 0x2C) * sine;
+    heightCos = *(f32 *)(effect + 0x30) * cosine;
+    heightSin = *(f32 *)(effect + 0x30) * sine;
     negativeWidth = -widthCos;
-    *(s16 *)vertices = (s32)(*(f32 *)(arg0 + 0x34) + cameraAngleCosine[arg1] * negativeWidth);
-    *(s16 *)((u8 *)vertices + 2) = (s32)(*(f32 *)(arg0 + 0x38) + widthSin);
-    *(s16 *)((u8 *)vertices + 4) = (s32)(*(f32 *)(arg0 + 0x3C) - cameraAngleSine[arg1] * negativeWidth);
+    *(s16 *)vertices = (s32)(*(f32 *)(effect + 0x34) + cameraAngleCosine[viewIndex] * negativeWidth);
+    *(s16 *)((u8 *)vertices + 2) = (s32)(*(f32 *)(effect + 0x38) + widthSin);
+    *(s16 *)((u8 *)vertices + 4) = (s32)(*(f32 *)(effect + 0x3C) - cameraAngleSine[viewIndex] * negativeWidth);
     *(s16 *)((u8 *)vertices + 6) = 0;
-    *(s16 *)((u8 *)vertices + 0x10) = (s32)(*(f32 *)(arg0 + 0x34) + cameraAngleCosine[arg1] * widthCos);
-    *(s16 *)((u8 *)vertices + 0x12) = (s32)(*(f32 *)(arg0 + 0x38) - widthSin);
-    *(s16 *)((u8 *)vertices + 0x14) = (s32)(*(f32 *)(arg0 + 0x3C) - cameraAngleSine[arg1] * widthCos);
+    *(s16 *)((u8 *)vertices + 0x10) = (s32)(*(f32 *)(effect + 0x34) + cameraAngleCosine[viewIndex] * widthCos);
+    *(s16 *)((u8 *)vertices + 0x12) = (s32)(*(f32 *)(effect + 0x38) - widthSin);
+    *(s16 *)((u8 *)vertices + 0x14) = (s32)(*(f32 *)(effect + 0x3C) - cameraAngleSine[viewIndex] * widthCos);
     *(s16 *)((u8 *)vertices + 0x16) = 0;
     cosine = widthCos - heightSin;
-    *(s16 *)((u8 *)vertices + 0x20) = (s32)(*(f32 *)(arg0 + 0x34) + cameraAngleCosine[arg1] * cosine);
-    *(s16 *)((u8 *)vertices + 0x22) = (s32)(*(f32 *)(arg0 + 0x38) - widthSin - heightCos);
-    *(s16 *)((u8 *)vertices + 0x24) = (s32)(*(f32 *)(arg0 + 0x3C) - cameraAngleSine[arg1] * cosine);
+    *(s16 *)((u8 *)vertices + 0x20) = (s32)(*(f32 *)(effect + 0x34) + cameraAngleCosine[viewIndex] * cosine);
+    *(s16 *)((u8 *)vertices + 0x22) = (s32)(*(f32 *)(effect + 0x38) - widthSin - heightCos);
+    *(s16 *)((u8 *)vertices + 0x24) = (s32)(*(f32 *)(effect + 0x3C) - cameraAngleSine[viewIndex] * cosine);
     *(s16 *)((u8 *)vertices + 0x26) = 0;
     cosine = -(widthCos + heightSin);
-    *(s16 *)((u8 *)vertices + 0x30) = (s32)(*(f32 *)(arg0 + 0x34) + cameraAngleCosine[arg1] * cosine);
-    *(s16 *)((u8 *)vertices + 0x32) = (s32)(*(f32 *)(arg0 + 0x38) + widthSin - heightCos);
-    *(s16 *)((u8 *)vertices + 0x34) = (s32)(*(f32 *)(arg0 + 0x3C) - cameraAngleSine[arg1] * cosine);
+    *(s16 *)((u8 *)vertices + 0x30) = (s32)(*(f32 *)(effect + 0x34) + cameraAngleCosine[viewIndex] * cosine);
+    *(s16 *)((u8 *)vertices + 0x32) = (s32)(*(f32 *)(effect + 0x38) + widthSin - heightCos);
+    *(s16 *)((u8 *)vertices + 0x34) = (s32)(*(f32 *)(effect + 0x3C) - cameraAngleSine[viewIndex] * cosine);
     *(s16 *)((u8 *)vertices + 0x36) = 0;
     return base;
 }
 /* Call context: byteAngleSin: unique active project prototype */
 
-s32 func_151B1828(u8 *arg0) {
+s32 func_151B1828(u8 *effect) {
     u8 angle;
     f32 second;
     f32 first;
-    u8 *state = arg0 + 0x110;
+    u8 *state = effect + 0x110;
 
-    arg0[0x120] += *(s8 *)(arg0 + 0x122) * frameTicks;
-    arg0[0x121] += *(s8 *)(arg0 + 0x123) * frameTicks;
-    angle = arg0[0x120] - 0x40;
+    effect[0x120] += *(s8 *)(effect + 0x122) * frameTicks;
+    effect[0x121] += *(s8 *)(effect + 0x123) * frameTicks;
+    angle = effect[0x120] - 0x40;
     first = byteAngleSin(angle);
     second = byteAngleSin(state[0x11] - 0x40);
-    *(f32 *)(arg0 + 0x2C) += ((*(f32 *)(state + 0x14) + *(f32 *)(state + 0x1C) * first) - *(f32 *)(arg0 + 0x2C)) * 0.5f;
-    *(f32 *)(arg0 + 0x30) += ((*(f32 *)(state + 0x18) + *(f32 *)(state + 0x20) * second) - *(f32 *)(arg0 + 0x30)) * 0.5f;
+    *(f32 *)(effect + 0x2C) += ((*(f32 *)(state + 0x14) + *(f32 *)(state + 0x1C) * first) - *(f32 *)(effect + 0x2C)) * 0.5f;
+    *(f32 *)(effect + 0x30) += ((*(f32 *)(state + 0x18) + *(f32 *)(state + 0x20) * second) - *(f32 *)(effect + 0x30)) * 0.5f;
     return 1;
 }
 
-void func_151B1918(u8 *arg0) {
+void func_151B1918(u8 *effect) {
     struct {
         s32 head[2];
         s32 count;
@@ -612,9 +612,9 @@ void func_151B1918(u8 *arg0) {
     } *list;
     s32 i;
 
-    list = (void *)(arg0 + 0x28);
+    list = (void *)(effect + 0x28);
     list->count = 0;
-    *(f32 *)(arg0 + 0xB8) = 0.0f;
+    *(f32 *)(effect + 0xB8) = 0.0f;
     for (i = 0; i < 11; i++) {
         s32 *entry = list->entries[i];
 
@@ -626,38 +626,38 @@ void func_151B1918(u8 *arg0) {
         entry[2] = 0;
     }
 }
-void func_151B19A4(void *arg0, void *arg1, u8 arg2) {
-    s32 temp_v1;
-    u8 *temp_v0;
+void func_151B19A4(void *effect, void *payload, u8 message) {
+    s32 target;
+    u8 *state;
 
-    temp_v1 = *(s32 *)((u8 *)arg0 + 0x28);
-    if ((arg2 == 0) || (arg2 == 0x13)) {
-        if ((temp_v1 == *(s32 *)arg1) ||
-            (*(u8 *)((u8 *)arg0 + 0x2C) == *(u8 *)((u8 *)arg1 + 4))) {
-            effectNodeDestroy(arg0);
+    target = *(s32 *)((u8 *)effect + 0x28);
+    if ((message == 0) || (message == 0x13)) {
+        if ((target == *(s32 *)payload) ||
+            (*(u8 *)((u8 *)effect + 0x2C) == *(u8 *)((u8 *)payload + 4))) {
+            effectNodeDestroy(effect);
         }
     } else {
-        temp_v0 = (u8 *)arg0 + 0x28;
-        if (arg2 == 0x2D) {
-            if (*(s32 *)arg1 == *(s32 *)temp_v0) {
-                *(s32 *)temp_v0 = *(s32 *)((u8 *)arg1 + 4);
-                *(u8 *)(temp_v0 + 4) = *(u8 *)((u8 *)arg1 + 9);
+        state = (u8 *)effect + 0x28;
+        if (message == 0x2D) {
+            if (*(s32 *)payload == *(s32 *)state) {
+                *(s32 *)state = *(s32 *)((u8 *)payload + 4);
+                *(u8 *)(state + 4) = *(u8 *)((u8 *)payload + 9);
                 return;
             }
-            if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)temp_v0) {
-                *(s32 *)temp_v0 = *(s32 *)arg1;
-                *(u8 *)(temp_v0 + 4) = *(u8 *)((u8 *)arg1 + 8);
+            if (*(s32 *)((u8 *)payload + 4) == *(s32 *)state) {
+                *(s32 *)state = *(s32 *)payload;
+                *(u8 *)(state + 4) = *(u8 *)((u8 *)payload + 8);
             }
         }
     }
 }
 void func_151B1918(u8 *arg0);
 
-void func_151B1A58(void *arg0) {
-    func_151B1918(arg0);
-    func_1514933C(arg0);
+void func_151B1A58(void *effect) {
+    func_151B1918(effect);
+    func_1514933C(effect);
 }
-void func_151B1A84(void *arg0) {
-    func_151B1918(arg0);
-    func_15149368(arg0);
+void func_151B1A84(void *effect) {
+    func_151B1918(effect);
+    func_15149368(effect);
 }
