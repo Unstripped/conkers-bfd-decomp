@@ -20,12 +20,12 @@ extern s32 D_800DBF8C;
 extern s32 D_800DBF90;
 
 void func_15004574(void) {
-    void *temp_v1;
+    void *object;
 
     if (D_800DBF88 != 0xFF) {
-        temp_v1 = (u8 *)placedObjects + (D_800DBF88 * 0xA0);
-        D_800DBF8C = *(s32 *)((u8 *)temp_v1 + 0x1C);
-        D_800DBF90 = *(s32 *)((u8 *)temp_v1 + 0x28);
+        object = (u8 *)placedObjects + (D_800DBF88 * 0xA0);
+        D_800DBF8C = *(s32 *)((u8 *)object + 0x1C);
+        D_800DBF90 = *(s32 *)((u8 *)object + 0x28);
     }
 }
 
@@ -54,7 +54,7 @@ typedef struct D8RGame30E90Vertex {
     u8 other[8];
 } D8RGame30E90Vertex;
 
-void func_150045C4(s32 arg0) {
+void func_150045C4(s32 unused) {
     s32 index;
     s32 backBuffer;
     f32 matrix[16];
