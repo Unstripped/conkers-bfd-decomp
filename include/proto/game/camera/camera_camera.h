@@ -107,6 +107,9 @@ void func_15127EB8(struct108 *);
 #ifndef PROTO_SKIP_func_15127FEC
 void func_15127FEC(void *, void *, void *);
 #endif
+#ifndef PROTO_SKIP_func_15128030
+s32 func_15128030(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_151283B8
 void func_151283B8(void *);
 #endif
