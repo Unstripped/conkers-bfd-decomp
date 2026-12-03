@@ -59,3 +59,18 @@ alignment bytes), and the later ranges are renamed by their new offsets to
 `.rodata.effects_sight_f0` (constant, still 0x800AAEBC). The split layout, linker
 sections, base symbols, extent assertions and `config/data/us.json` section names
 follow; no text or reference assembly changes.
+
+## func_151CB110 pool (continue unit 2026-12-02)
+
+`func_151CB110` loads three words from 0x800AAE9C..0x800AAEA7 through raw HI16/LO16 pairs; the checksum-validated
+ROM holds `3F2B580B 3DAAAAAB 3DAAAAAB` there (`0.66931218f`, `0.083333336f`, `0.083333336f`), and no other
+reference function reads them. As `extern f32` symbols their addresses were hoisted into callee-saved registers,
+the sign of C literals (Q1669/Q1648); written as literals the function is text-identical. It precedes
+`func_151CBC60` in text, so the compiled object places its pool at `.rodata` offsets 0xF0..0xFB and the
+interpolation constant moves from 0xF0 to 0xFC; the object `.rodata` stays 0x100 bytes (0x24 pool, 0xCC table,
+0xC pool, 0x4 constant). The new range is `.rodata.effects_sight_f0` at 0x800AAE9C (0xC, exact extent assertion)
+and the constant's range is renamed `.rodata.effects_sight_fc` (still 0x800AAEBC); `config/data/us.json` records
+both owners. The 0x14 bytes between the two ranges (0x800AAEA8..0x800AAEBB) are read through `extern f32`
+symbols `D_800AAEA8`..`D_800AAEB8` by later functions of this file and stay unmapped. A split test on the matched object moved every HI16/LO16 pair of the pool onto
+`__game_rodata_effects_sight_f0_base` and the constant's pair onto `__game_rodata_effects_sight_fc_base`; no text
+or reference assembly changes.

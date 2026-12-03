@@ -90,6 +90,9 @@ void sightDotReticleSpawn(u8 *, u8);
 #ifndef PROTO_SKIP_sightLensReticleSpawn
 void sightLensReticleSpawn(u8 *, u8);
 #endif
+#ifndef PROTO_SKIP_func_151CB110
+void func_151CB110(u8 *, void *);
+#endif
 #ifndef PROTO_SKIP_func_151CB49C
 void func_151CB49C(struct SightEffect *, struct SightMessage *, u8);
 #endif
@@ -128,6 +131,9 @@ void func_151CC524(s32, u8, u8, u8, u8, u8);
 #endif
 #ifndef PROTO_SKIP_func_151CC77C
 s32 func_151CC77C(void *);
+#endif
+#ifndef PROTO_SKIP_func_151CC840
+void func_151CC840(s32, u8, u8, u8, u8, u8);
 #endif
 #ifndef PROTO_SKIP_func_151CCD1C
 void func_151CCD1C(void *, u8, u8, u8);
