@@ -293,13 +293,9 @@ s32 func_15018E88(s32 commandCursor, s16 viewIndex) {
 }
 
 s32 func_15018F08(s32 commandCursor, s16 viewIndex) {
-    s32 result;
-
-    result = (s32) func_15174B48(commandCursor, currentLevel, viewIndex);
-    commandCursor = result; // FAKE: dead copy of result into the parameter, kept so result keeps its register across the calls
-    result = func_151674F8(result, 1, viewIndex, 0);
-    commandCursor = result; // FAKE: dead copy of result into the parameter, kept so result keeps its register across the calls
-    commandCursor = func_151674F8(result, 1, viewIndex, 1);
+    commandCursor = (s32)func_15174B48(commandCursor, currentLevel, viewIndex);
+    commandCursor = func_151674F8(commandCursor, 1, viewIndex, 0);
+    commandCursor = func_151674F8(commandCursor, 1, viewIndex, 1);
     func_1517D7B0(&commandCursor, 2);
     return commandCursor;
 }
