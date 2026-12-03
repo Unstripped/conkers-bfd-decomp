@@ -36,6 +36,12 @@ in total and per (domain, file) with the values seen.
 
 ## Check (lead, each report)
 
+Research intake: names research runs as a separate read-only worker (no copy, no gate; one batch file per pass). Re-check
+each line's printed files against its evidence (a function's callers listed only in headers are fine; a global needs every
+reader and writer); a name never outruns the evidence (one global, two uses: `held:`); when a batch is revised, replace the
+researcher's whole queue block instead of patching lines; a ruling's holds go in as `held:` lines in the same commit.
+`rename.py --dry-run` exits 0 on a refusal (`rename: refused:` on stdout): grep for `refus`, not the exit code.
+
 Per proposal, before appending it to the queue:
 - the rules of [naming.md](../cleanup-unit/naming.md) "Rules" (no offset/address-encoding names, no
   name in scope, no macro references, not prototyped by the SDK headers in `lib/ultralib/include`);
@@ -62,6 +68,11 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
 ## Apply (names window)
 
 1. Once per unit, in the close window (SKILL.md §2): no worker copy, no open types batch (`.scratch/TypesOwner/batch_*/files.txt`). Names workers check out nothing, so their research may run during the unit; their accepted proposals wait in the queue for the close window. Prepare the window inputs (fields file, `SEG:F.tsv` per run, dry-run logs) during the unit in a clean temp worktree at HEAD; at the close re-run every `--dry-run` at the new HEAD: polish merges add locals that clash with queued names (2026-12-01: `savedLevel` in game_A9D90 vs a queued global).
+   `names_window.py` refuses to start, even with `--dry-run`, while src/, include/ or config/ have uncommitted changes
+   (another lead's work): run the dry-runs in a worktree (`git worktree add --detach .scratch/nw-wt HEAD`, copy in the
+   untracked `asm/` and the contents of `lib/ultralib`/`lib/libultrare` without their `.git` files, `git -C .scratch/nw-wt
+   checkout --detach HEAD` after every commit, `git worktree remove --force` at the end); the window itself runs in the
+   main tree, clean, under the gate lock (it does not release the lock: release it after the ledger and queue commits).
 2. `base=$(git rev-parse HEAD)`. Fields: all lines in one batch file, `rename.py fields <batch> --dry-run`
    (seconds; refused lines print `REFUSE`), snapshot, then without `--dry-run`. Globals/functions: per line
    `rename.py global|func --dry-run <seg> <old> <new>`, `python3 tools/merge_drafts.py snapshot <every src
@@ -106,6 +117,10 @@ One line per accepted proposal, appended by the lead, deleted by the close windo
    (snapshot, edit, `merge_gate.sh --commit --stage <header>`, carry), gated BEFORE the window whose reuse
    lines need the new constants; the window's reuse mode only reapplies an identical enum (byte-identical
    constant set).
+   A private enum that becomes shared moves into its header by a `[type]` gate first (then plain `carry --rev <base>` over
+   the owner files: the header-carve run carries 0 once file-scope text changed); regenerate the reuse line from the
+   landed constant set. Reuse mode skips only the creation-only checks (a0a58521), and the enum name is validated before
+   it reaches any regex (6d382c11: a `[` in a name aborted the batch).
 
 ## Value batches (`[enum]` / `[numeric]`)
 

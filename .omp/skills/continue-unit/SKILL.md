@@ -52,13 +52,12 @@ proposals are only checked and queued (§4), and lines a previous unit left in t
 
 Allocate by debt, re-checked at every refill (a merge changes the numbers; `debt.py` on the stream's
 own report is enough between full runs):
-- decomp: unmatched functions or asm data > 0 → up to 4 slots, before everything else (decomp-unit
-  §3 rounds, stop rule included). Alternate first passes and near-miss lever passes: after a file's
-  first pass, run a near-miss pass (`uopt_trace`/`as1probe` diagnosis first; the lead applies every
-  identified declaration/placement lever: prototypes, literal/jtbl placements, carves; then one
-  agent per file group). Near-miss passes matched 11/18, 14/27, then 9/18 (2026-12-01, on the same unit's first-pass
-  drafts); first passes on Conker-only files ~29/35, then 28/69 as the queue reached 100-160-insn functions; re-tries
-  without that diagnosis yield ~0: stop a file at its stop rule.
+- decomp: unmatched functions or asm data > 0 → up to 4 slots, before everything else (decomp-unit §3 rounds, stop
+  rule included). Alternate first passes and near-miss lever passes: after a file's first pass, run a near-miss pass
+  (`uopt_trace`/`as1probe` diagnosis first; the lead applies every identified declaration/placement lever, then one
+  agent per file group). 2026-12-02: near-miss passes matched 72 per 194 function slots, first passes 37/109; a
+  function's 1st attempt in the unit matched 38%, its 2nd 29%; 34 of 111 matches needed a lead placement (30 windows).
+  Re-tries without new diagnosis yield ~0: stop a file at its stop rule.
 - types: 1 slot while `pending.md` has an unheld item or a names worker wrote a header request
   (mixed-meaning fields: union carve keeping the dominant old name, the dominant rename then goes
   through the close names window so the ledger carries).
@@ -66,10 +65,11 @@ own report is enough between full runs):
   stream with debt > 0 and an unexhausted queue item; a stream whose queue is all EXHAUSTED, held or
   blocked gets none, whatever its debt (names slots: one worker per record, per 3-7 neighbouring
   files' `D_`, or per file of `func_`).
-- one src file in one slot at a time (types batches list theirs in `files.txt`); concurrent leads announce their
-  src files and wait for the director's ack before taking a new one; names workers check out nothing. The decomp
-  lead may run one hack-stream agent in its own pool (brief-hack.md, merge_record), sharing the holds. A lead
-  without the task tool writes briefs; the director spawns them as sibling sessions and relays the reports.
+- one src file in one slot at a time (types batches list theirs in `files.txt`): a lead takes a file only when no line
+  of `.scratch/unit-<date>/holds.txt` names it, appends `<lead> <src> <agent>` (LF) before the copy is made and deletes
+  it when the merge lands or the copy is dropped; names workers check out nothing. The decomp lead may run one
+  hack-stream agent in its own pool (brief-hack.md, merge_record), sharing the holds. A lead without the task tool
+  writes briefs; the director spawns them as sibling sessions and relays the reports.
 Refill a slot the moment its worker reports and its merge lands; nothing waits for the slowest worker.
 Names yield ends once every file has had a reader (leftovers: held items, macro uses, rulings).
 - hack: first every open `uv run tools/fakehunt.py hits` line (one apply item per function: the worker
@@ -100,40 +100,40 @@ proposals are not merged: check each against [names.md](names.md) "Check" and ap
 the queue as reports land; `tools/names_window.py` applies the whole queue once, in the close window
 (§2). A types batch whose sites move to new members stales those functions' reviews (carry: `not a pure rename`):
 one ledger-only re-review worker records them before the next window. Every commit passes the gate; a merged file's
-net hacks and cfe warnings never rise. One `merge_record` at a time (concurrent runs race on `git add
-drafts/quality`): with two leads the director passes the token (`MR FREE` / `MR DONE`), each holder runs its
-queued merge_records back to back, then releases. Workers' shared dk jobs (variants, permute, as1probe) stall
-`make expected`: expected, never kill them; one permuter run per worker. The close window needs no worker
-copy anywhere and no open types batch (a copy taken before a rename conflicts with it).
+net hacks and cfe warnings never rise. Gate lock: every merge_gate, merge_record, config window, carry, knowledge filing,
+queue-file and build-input commit runs as one script of the lead's ONE serial queue under `.scratch/gate.lock` (`mkdir`,
+plus an `owner` line). A lead waiting for it holds `.scratch/gate.wait/<lead>`, deleted once it has the lock; after each
+script the holder releases when another lead's wait file exists and re-queues only once that file is gone (never wait on it
+while your own exists: deadlock). `tools/gate_queue.sh <lead> <queue>` does this detached (async bash, `timeout: 0`; a
+deadline killed merge_record mid-sweep); each script restores its src/config on failure, and the queue stops on build inputs
+left modified or a new `gen --check` header (a polling waiter without wait files lost the lock for 2-7 h per item).
+Workers' shared dk jobs (variants, permute, as1probe) stall `make expected`: expected, never kill them; one permuter run
+per worker. The close window needs no worker copy anywhere and no open types batch (a copy before a rename conflicts).
 `[type]`/`[local]` queue lines have no names_window mode: snapshot, edit, `protos.py gen`,
 `merge_gate.sh --commit ... --stage <headers> - - <srcs>`, then `carry` (typedef and record renames
 carry). A carry gap is a worker-sized tooling fix (patch handed over, applied by the lead in a quiet
 window), not a lead re-review. `carry` compares REV with the LIVE tree and restamps to it: run it only
 while no merge lands in the carried files, over a run of window commits earliest REV first, and never
 switch carry tools inside such a span (ok-fine `notes/quality-carry-gotchas`).
-The lead commits build inputs (`include/proto` regenerations, headers, configs) only while no gate
-runs: a build-input commit during a gate ends it `COMMIT_FAILED: HEAD moved during the gate`
-(re-run that merge_record whole). Uncommitted placement/carve edits (`config/game/us-rodata.ld`,
-`config/data/us.json`, `scripts/split_game_rodata.py`, `Makefile`) break every concurrent merge_record's
-`make expected`: script each lever, batch a round's levers into one config window the director grants
-between merge_records (one `merge_gate.sh` staging config + docs for all the matches, then `WINDOW DONE`).
-The window script runs only on that explicit grant, its steps in sequence in one script: never let it detect
-merge_records itself (`pgrep` waits fail on Windows/dk; the 2026-11-30b MR4 incident).
+Uncommitted placement/carve edits (`config/game/us-rodata.ld`, `config/data/us.json`, `scripts/split_game_rodata.py`,
+`Makefile`) break every concurrent `make expected`: each lever is a script (decomp-unit merge.md) that runs only inside
+its match's gate-lock script, which commits it with the match or restores it.
 
 ## 5. Close (user asks to stop, or every stream's queue is empty/exhausted/held)
 
-1. No new dispatches; merge what lands. Once every worker is idle, in this order: carves the matching
-   rounds left (TU/data splits re-split and touch yaml/symbol files), then `quality.py carry --rev <unit start>`
-   over every file a match merge touched (a match changes its file's top level, so every review there goes
-   stale; carry pairs functions by address since a0edbc0e; `asm/` must hold the start's pragmas:
-   `tools/restore_split_asm.sh <unit start>` first; a TU merge adds `--merged-from OLD.c` per old file; a split's
-   new file reports `not at HEAD under its address`, harmless when `quality.py status` shows no prior review),
-   plus `--rev <merge>` for cleanup reviews a later match in the same file staled, then the unit's single names window
-   (§2: the whole queue, split into 2–3 detached `names_window.py` runs if large), then cleanup-unit §6 steps 2–5 (carry, knowledge
-   queue, ROADMAP `## Code quality` row from `quality.py report`, `sessions.md` row). Stale reviews the carry skips:
-   ledger-only re-review workers (no copies) record `review nohit` only; a function whose fix needs an edit stays
-   stale for polish (`blocked` is for another stream's deliverable). Knowledge: one drafting worker per finding range
-   writes a manifest + bodies validated in a scratch store (`quirks.py --root`); the lead files them in order.
+1. No new dispatches; merge what lands. Once every worker is idle, each lead runs its part in this order, each step a
+   gate-lock script: the placement windows and carves the rounds left; `quality.py carry --rev <unit start>` over every
+   file a match merge touched (a match changes its file's top level, so every review there goes stale; carry pairs
+   functions by address since a0edbc0e; `tools/restore_split_asm.sh <unit start>` first; a TU merge adds `--merged-from
+   OLD.c` per old file; a split's new file reports `not at HEAD under its address`, harmless without a prior review),
+   plus `--rev <merge>` for cleanup reviews a later match in the same file staled; ledger-only re-review workers (no
+   copies) for stale reviews the carry skips, `review nohit` only (a view queued in `pending.md`: `views=<n> left` citing
+   it; a needed edit leaves the function stale and its finding in `pending.md`; `blocked` is for another stream's
+   deliverable); the knowledge queue (drafting workers per finding range write manifest, bodies and an `entries.py`
+   that resolves merge commits from worker tags at filing, validated in a scratch store after the previous range's
+   `apply.sh`; filed in order); a ledger check (every function whose pragma left `src/` since the start has a `matched`
+   record); the drafts/ledger commit. Then, with no copy held, the single names window (§2: the whole queue, in 2–3
+   detached runs if large), then cleanup-unit §6 steps 2, 4, 5 (carry, ROADMAP `## Code quality` row, `sessions.md` row).
 2. `bash autoresearch.sh` again: record start → end debt and each stream's delta in one row of
    [run-log.md](run-log.md) (keep the last ~10). FAKE rises when matches keep honest tags and cleanup tags
    pre-existing steers: read hack progress from sites open.
