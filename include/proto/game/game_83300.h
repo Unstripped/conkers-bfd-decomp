@@ -117,7 +117,7 @@ s32 func_1505DADC();
 s8 findPlayerInFrontArc(void *, s32, u16, f32);
 #endif
 #ifndef PROTO_SKIP_actorMeasureToSlot
-f32 actorMeasureToSlot(void *, u8, s16 *, f32 *, f32 *, s32);
+f32 actorMeasureToSlot(void *, u8, u16 *, f32 *, f32 *, s32);
 #endif
 #ifndef PROTO_SKIP_actorResetAnimationState
 void actorResetAnimationState(struct Game83300Actor *);

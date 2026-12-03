@@ -270,7 +270,7 @@ typedef struct D3UActor {
     u16 timer;
 } D3UActor;
 
-extern u8 actors[];
+extern struct127 actors[];
 extern u8 currentActorIndex;
 extern u8 frameSteps;
 extern u8 levelJustLoaded;
@@ -311,7 +311,7 @@ void func_150562FC(D3UActor *arg0) {
     flag = 0;
     limit = 5.0f;
     arg0->field125 = 0x1E;
-    other = (D3UActor *)(actors + slot * 0x32C);
+    other = (D3UActor *)&actors[slot];
     variant = 0;
     sfx = 0xD;
     arg0->field180 = other->field180;
@@ -456,14 +456,14 @@ void func_150562FC(D3UActor *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_150562FC.s")
 #endif
-extern u8 actors[];
+extern struct127 actors[];
 
 s32 pathPointContainsActor(void *owner, s32 slot) {
     f32 radius;
     f32 dx;
     f32 dz;
     u8 *entry;
-    u8 *actor;
+    struct127 *actor;
 
     entry = ((u8 **)pathPointTables)[*(u8 *)((u8 *)owner + 0x13F)];
     if (*(u16 *)(entry + 6) == 0) {
@@ -471,9 +471,9 @@ s32 pathPointContainsActor(void *owner, s32 slot) {
     }
     radius = *(u16 *)(entry + 6) * 8;
     radius = radius * radius;
-    actor = actors + slot * 0x32C;
-    dx = *(s16 *)(entry + 0) - *(f32 *)(actor + 0x14);
-    dz = *(s16 *)(entry + 4) - *(f32 *)(actor + 0x1C);
+    actor = &actors[slot];
+    dx = *(s16 *)entry - actor->x_position;
+    dz = *(s16 *)(entry + 4) - actor->z_position;
     if (dx * dx + dz * dz < radius) {
         return 1;
     }
@@ -533,7 +533,7 @@ typedef struct Game83300Actor {
     u8 pad2C[0x10];
     f32 speed;
     u8 pad40[0x44];
-    s16 field_84;
+    u16 field_84;
     u8 pad86[0xC6];
     f32 scale;
     u8 pad150[0x80];
@@ -992,12 +992,12 @@ void actorBeginPickedUp(void *actor, s32 slot, void *arg2) {
     *(u32 *)((u8 *)actor + 0xF8) &= 0xFF7FFFFF;
     *((u8 *)actor + 0x13D) = slot + 0x64;
     *(u16 *)((u8 *)actor + 0x21C) = 0;
-    other = (Game83300Actor *)((u8 *)&actors + slot * 0x32C);
+    other = (Game83300Actor *)&actors[slot];
     *(f32 *)((u8 *)actor + 0x24) = 4.0f;
     *(u32 *)((u8 *)actor + 0x25C) &= ~8;
     other->pad40[0x43] = 0xFF;
     other->pad86[3] = 0xFF;
-    arg2 = (void *)(u32)*((u8 *)actor + 4);
+    arg2 = (void *)(u32)*((u8 *)actor + 4); // FAKE: the third parameter holds the model byte (also its reload below) so the compares use a2; a separate u8 local adds move v0,a2 at 0x37e8
     selection = 0;
     if ((u32)arg2 == 0x57) selection = 1;
     if (other->modelIndex == 0x9B) selection = 2;
@@ -1652,7 +1652,7 @@ extern void *currentActor;
 s32 func_1505D024(void *actor, s32 flags, u16 angle, s32 sourceSlot) {
     s32 index;
     s32 result;
-    s32 mask;
+    s32 pad;
     void *record;
 
     record = &D_8009A9F8;
@@ -1684,9 +1684,8 @@ s32 func_1505D024(void *actor, s32 flags, u16 angle, s32 sourceSlot) {
     if (flags & 0x10000) {
         record = func_1505C1A4(currentActor);
     }
-    index = ((u8 *)actor - actors) / 812;
-    mask = 1 << index;
-    result = mask;
+    index = ((u8 *)actor - (u8 *)actors) / 812;
+    result = 1 << index;
     if (flags & 0x80000) {
         result = func_1505C1E4(&D_800D121C, actor, record, flags & 0xFF, index + 1, 0, 7);
     } else {
@@ -1985,7 +1984,7 @@ typedef struct {
 
 extern f32 D_80099534;
 extern f32 D_80099538;
-f32 actorMeasureToSlot(void *, u8, s16 *, f32 *, f32 *, s32);
+f32 actorMeasureToSlot(void *, u8, u16 *, f32 *, f32 *, s32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *,
                    f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 
@@ -2028,10 +2027,10 @@ u8 range;
             index != ((self - (Game83300AimActor *)&actors) & 0xFF) &&
             (other->flags & 0x40) && (index != excluded) &&
             (other->enabled != 0)) {
-            distance = actorMeasureToSlot(self, index, (s16 *)&angle,
+            distance = actorMeasureToSlot(self, index, &angle,
                                       &horizontalSquared, &vertical, 0);
             if ((distance < bestDistance) || ((other->priority == 0) && (priority != 0))) {
-                if ((((s32)((u16)angle - self->heading) >> 8) +
+                if ((((angle - self->heading) >> 8) +
                      range & 0xFF) < range * 2) {
                     if (((((yawFromXZDelta(sqrtf(horizontalSquared), -vertical, 0) >> 8) &
                            0xFF) - pitch + 0x10) & 0xFF) < 0x20) {
@@ -2042,7 +2041,7 @@ u8 range;
                                              other->y - y, other->z - z, &hit,
                                              vertices, &hitX, &hitY, &hitZ, &hitDistance,
                                              0, 0, 0.0f) == 0) ||
-                            (hitDistance *= hitDistance, !(hitDistance < distance))) {
+                            !((hitDistance *= hitDistance) < distance)) {
                             priority = other->priority;
                             result = index;
                             bestDistance = distance;
@@ -2059,19 +2058,19 @@ extern s32 maxPlayerIndex;
 
 
 s8 findPlayerInFrontArc(void *actor, s32 unused, u16 arcWidth, f32 arg3) {
-    s16 i;
-    s16 angle;
+    u8 i;
+    u16 angle;
     f32 horizontal;
     f32 vertical;
     f32 range;
 
-    for (i = 0; i <= maxPlayerIndex; i = (u8)(i + 1)) {
-        if (*(s32 *)((u8 *)&actors + i * 0x32C) == 0) {
+    for (i = 0; i <= maxPlayerIndex; i++) {
+        if (actors[i].interaction_state == 0) {
             continue;
         }
         range = *(f32 *)((u8 *)actor + 0x3C) * arg3 * 0.5f;
         if (actorMeasureToSlot(actor, i, &angle, &horizontal, &vertical, 0) < range * range
-            && ((*(u16 *)((u8 *)actor + 0x76) - (u16)angle + arcWidth / 2) & 0xFFFF) < arcWidth) {
+            && ((*(u16 *)((u8 *)actor + 0x76) - angle + arcWidth / 2) & 0xFFFF) < arcWidth) {
             return i;
         }
     }
@@ -2079,16 +2078,16 @@ s8 findPlayerInFrontArc(void *actor, s32 unused, u16 arcWidth, f32 arg3) {
 }
 
 
-f32 actorMeasureToSlot(void *actor, u8 slot, s16 *angleOut, f32 *horizontalSqOut, f32 *verticalOut, s32 unused) {
-    u8 *target;
+f32 actorMeasureToSlot(void *actor, u8 slot, u16 *angleOut, f32 *horizontalSqOut, f32 *verticalOut, s32 unused) {
+    struct127 *target;
     f32 x;
     f32 y;
     f32 z;
 
-    target = (u8 *)&actors + slot * 0x32C;
-    x = *(f32 *)(target + 0x14) - *(f32 *)((u8 *)actor + 0x14);
-    y = *(f32 *)((u8 *)actor + 0x18) - *(f32 *)(target + 0x18);
-    z = *(f32 *)((u8 *)actor + 0x1C) - *(f32 *)(target + 0x1C);
+    target = &actors[slot];
+    x = target->x_position - *(f32 *)((u8 *)actor + 0x14);
+    y = *(f32 *)((u8 *)actor + 0x18) - target->y_position;
+    z = *(f32 *)((u8 *)actor + 0x1C) - target->z_position;
     *verticalOut = y;
     *angleOut = yawFromXZDelta(x, z, 0);
     x *= x;
@@ -2107,7 +2106,7 @@ void actorResetAnimationState(Game83300Actor *actor) {
     u16 *temp_v1;
 
     inner = actor->field_2D0;
-    *(u16 *)&actor->field_84 = 0xFFFF;
+    actor->field_84 = 0xFFFF;
     if (inner != 0) {
         modelIndex = actor->modelIndex;
         inner->field_28 = 0;
@@ -2157,9 +2156,9 @@ void func_1505E0C4(Game83300Actor *actor, u16 *arg1, u8 *arg2, s32 unused, s32 a
     if (arg4 != 0) {
         flag = 1;
         arg8 = 0.0f;
-    } else if (animationId != (*(u16 *)(arg2 + 4) & 0xFFFF7FFF)) {
+    } else if (animationId != (*(u16 *)(arg2 + 4) & ~0x8000)) {
         flag = 1;
-    } else if (actor != NULL && (animationId != *(u16 *)((u8 *)actor + 0x84) || *(u16 *)((u8 *)actor + 0x84) == 0xFFFF || *((u8 *)actor + 0x103) != 0)) {
+    } else if (actor != NULL && (animationId != actor->field_84 || actor->field_84 == 0xFFFF || *((u8 *)actor + 0x103) != 0)) {
         flag = 1;
     }
     if (flag != 0) {
@@ -2176,24 +2175,25 @@ void func_1505E0C4(Game83300Actor *actor, u16 *arg1, u8 *arg2, s32 unused, s32 a
             sp8C = animationId * 2;
         }
         if (actor != NULL) {
-            *(u16 *)((u8 *)actor + 0x84) = animationId;
+            actor->field_84 = animationId;
             *(f32 *)((u8 *)actor + 0x4C) = arg7;
             *(s32 *)((u8 *)actor + 0x1C4) = *(s32 *)(arg1 + 2);
             *(s8 *)((u8 *)actor + 0x138) = 0;
             *((u8 *)actor + 0x103) = 0;
             *(f32 *)((u8 *)actor + 0xB4) = 0.0f;
             if (index < playerActorCount) {
-                u8 *p = (u8 *)&actors + index * 0x32C;
-                *(s8 *)(*(u8 **)(p + 0x31C) + 0x58) = 0;
-                *(s16 *)(*(u8 **)(p + 0x31C) + 0x5A) = 0;
-                *(s8 *)(*(u8 **)(p + 0x31C) + 0x59) = 0;
+                struct127 *p = &actors[index];
+
+                p->playerData->animation.mode = 0;
+                p->playerData->animation.timer = 0;
+                p->playerData->animation.holdUpdates = 0;
             }
         }
         if (*(s32 *)(arg2 + 0x28) != 0) {
             cur = *(s16 *)(arg2 + 0x3C);
             if (arg8 >= 1.0f) {
                 *(s16 *)(arg2 + 0x3A) = 500 / (s16)arg8;
-                if (*(s16 *)(arg2 + 0x3C) > 0 && animationId == (*(u16 *)(arg2 + 6) & 0xFFFF7FFF)) {
+                if (*(s16 *)(arg2 + 0x3C) > 0 && animationId == (*(u16 *)(arg2 + 6) & ~0x8000)) {
                     *(s16 *)(arg2 + 0x3C) = 0x3FF - *(s16 *)(arg2 + 0x3C);
                     cur = 0;
                 } else if (cur < 600) {
@@ -2251,7 +2251,7 @@ void func_1505E0C4(Game83300Actor *actor, u16 *arg1, u8 *arg2, s32 unused, s32 a
         if (arg2[0x43] == 0xFF && actor != NULL) {
             switch (*((u8 *)actor + 4)) {
             case 0x92:
-                *(f32 *)(arg2 + 0x18) = (u32)D_800993F8[*(u16 *)((u8 *)actor + 0x84)];
+                *(f32 *)(arg2 + 0x18) = (u32)D_800993F8[actor->field_84];
                 break;
             case 0xB7:
             case 0xB8:
@@ -2290,7 +2290,7 @@ void func_1505E0C4(Game83300Actor *actor, u16 *arg1, u8 *arg2, s32 unused, s32 a
         if (arg11 != 0) {
             *(u16 *)(arg2 + 4) |= 0x8000;
         } else {
-            *(u16 *)(arg2 + 4) &= 0xFFFF7FFF;
+            *(u16 *)(arg2 + 4) &= ~0x8000;
         }
         if (D_800C35EA == 1 && (*(u16 *)(arg2 + 4) & 0x8000)) {
             *(f32 *)(arg2 + 8) = arg9;
@@ -2856,12 +2856,16 @@ typedef struct Game83300CleanupActor {
     u8 pad148[0x90];
     s32 allocation1D8;
     u8 pad1DC[0x84];
-    s32 allocations[4];
+    s32 allocation260;
+    u32 allocation264;
+    u32 allocation268;
+    u32 allocation26C;
     u8 pad270[0x60];
     s32 allocation2D0;
     u8 *effect;
     u8 pad2D8[0x2C];
-    s32 viewAllocations[4], allocation314;
+    s32 viewAllocations[4];
+    u32 allocation314;
     u8 pad318[4];
     Game83300CleanupChild *child;
     u8 pad320[4];
@@ -2888,6 +2892,7 @@ void actorDestroy(u8 *arg0, s32 arg1) {
     u8 *entry;
     s32 slot;
     u8 *effect;
+    u8 i;
 
     actorReleaseEffects(arg0);
     effectBroadcastObject(arg0, 0);
@@ -2897,7 +2902,7 @@ void actorDestroy(u8 *arg0, s32 arg1) {
     }
     if (arg1 == 1) {
         func_1504AF10(arg0, 1, 0);
-        func_1503E260((arg0 - (u8 *)&actors) / 0x32C);
+        func_1503E260((arg0 - (u8 *)actors) / 0x32C);
     }
     slot = GAME83300_CLEANUP_ACTOR->slot;
     if (slot != 0xFF) {
@@ -2924,23 +2929,19 @@ void actorDestroy(u8 *arg0, s32 arg1) {
             descriptorActorSlots[slot] = 0;
         }
     }
-    if (GAME83300_CLEANUP_ACTOR->allocations[0] != 0) func_10004074(GAME83300_CLEANUP_ACTOR->allocations[0]);
-    if ((u32)GAME83300_CLEANUP_ACTOR->allocations[1] != 0) func_10004074((u32)GAME83300_CLEANUP_ACTOR->allocations[1]);
-    if ((u32)GAME83300_CLEANUP_ACTOR->allocations[2] != 0) func_10004074((u32)GAME83300_CLEANUP_ACTOR->allocations[2]);
-    if ((u32)GAME83300_CLEANUP_ACTOR->allocations[3] != 0) func_10004074((u32)GAME83300_CLEANUP_ACTOR->allocations[3]);
+    if (GAME83300_CLEANUP_ACTOR->allocation260 != 0) func_10004074(GAME83300_CLEANUP_ACTOR->allocation260);
+    if (GAME83300_CLEANUP_ACTOR->allocation264 != 0) func_10004074(GAME83300_CLEANUP_ACTOR->allocation264);
+    if (GAME83300_CLEANUP_ACTOR->allocation268 != 0) func_10004074(GAME83300_CLEANUP_ACTOR->allocation268);
+    if (GAME83300_CLEANUP_ACTOR->allocation26C != 0) func_10004074(GAME83300_CLEANUP_ACTOR->allocation26C);
     if (GAME83300_CLEANUP_ACTOR->allocation1D8 != 0) func_10004074(GAME83300_CLEANUP_ACTOR->allocation1D8);
     effect = GAME83300_CLEANUP_ACTOR->effect;
     if (effect != 0) effectNodeDestroy(effect);
     if (GAME83300_CLEANUP_ACTOR->viewAllocations[0] != 0) {
-        arg1 = 0;
-        if (maxPlayerIndex >= 0) {
-            do {
-                func_100043B4(GAME83300_CLEANUP_ACTOR->viewAllocations[arg1], 4);
-                arg1 = (arg1 + 1) & 0xFF;
-            } while (maxPlayerIndex >= arg1);
+        for (i = 0; i <= maxPlayerIndex; i++) {
+            func_100043B4(GAME83300_CLEANUP_ACTOR->viewAllocations[i], 4);
         }
     }
-    if ((u32)GAME83300_CLEANUP_ACTOR->allocation314 != 0) func_100043B4((u32)GAME83300_CLEANUP_ACTOR->allocation314, 4);
+    if (GAME83300_CLEANUP_ACTOR->allocation314 != 0) func_100043B4(GAME83300_CLEANUP_ACTOR->allocation314, 4);
     if (GAME83300_CLEANUP_ACTOR->allocation2D0 != 0) func_10004074(GAME83300_CLEANUP_ACTOR->allocation2D0);
     if (GAME83300_CLEANUP_ACTOR->allocation324 != 0) func_10004074(GAME83300_CLEANUP_ACTOR->allocation324);
     if (GAME83300_CLEANUP_ACTOR->child != 0) {
@@ -3063,61 +3064,61 @@ void actorResetOpacity(void *arg0) {
     p[0xC] = 0xFF;
     p[0xB] = 0xFF;
 }
-extern s32 D_800DBFF4;
+extern u8 D_800DBFF4[];
 
-void func_1506160C(u8 *actor, u8 arg1, u8 target, u8 step, u8 playerIndex) {
-    s32 temp_a3;
-    s32 var_v1;
-    s32 var_a2;
+void func_1506160C(u8 *actor, u8 mode, u8 target, u8 step, u8 playerIndex) {
+    s32 fadeBit;
+    s32 playerBit;
+    s32 opacity;
 
-    if (arg1 >= 8) {
-        if (arg1 != 0xA) {
-            if (arg1 == 8) {
-                var_v1 = 1 << playerIndex;
-                *(u8 *)((u8 *)actor + 0xF) = (u8) (*(u8 *)((u8 *)actor + 0xF) | var_v1);
-                var_a2 = 0;
+    if (mode >= 8) {
+        if (mode != 0xA) {
+            if (mode == 8) {
+                playerBit = 1 << playerIndex;
+                actor[0xF] |= playerBit;
+                opacity = 0;
             } else {
-                var_v1 = 1 << playerIndex;
-                *(u8 *)((u8 *)actor + 0xF) = (u8) (*(u8 *)((u8 *)actor + 0xF) & ~var_v1);
-                var_a2 = 0xFF;
+                playerBit = 1 << playerIndex;
+                actor[0xF] &= ~playerBit;
+                opacity = 0xFF;
             }
-            temp_a3 = var_v1 * 0x10;
-            if (*(u8 *)((u8 *)actor + 0xF) & temp_a3) {
-                *(s8 *)((u8 *)(actor + playerIndex) + 0xB) = var_a2;
+            fadeBit = playerBit * 0x10;
+            if (actor[0xF] & fadeBit) {
+                *(actor + playerIndex + 0xB) = opacity;
             }
-            *(u8 *)((u8 *)actor + 0xF) = (u8) (*(u8 *)((u8 *)actor + 0xF) & ~temp_a3);
+            actor[0xF] &= ~fadeBit;
         } else {
-            *(u8 *)((u8 *)actor + 0xF) = (u8) (*(u8 *)((u8 *)actor + 0xF) | ((1 << playerIndex) * 0x10));
-            var_a2 = 0;
+            actor[0xF] |= (1 << playerIndex) * 0x10;
+            opacity = 0;
         }
-        if ((*(u8 *)((u8 *)actor + 0x2FD) != 0) || (*((u8 *)&D_800DBFF4 + playerIndex) != 0)) {
-            *(s8 *)((u8 *)(actor + playerIndex) + 0xB) = var_a2;
+        if (actor[0x2FD] != 0 || D_800DBFF4[playerIndex] != 0) {
+            *(actor + playerIndex + 0xB) = opacity;
         }
-    } else if (arg1 >= (s32) *(u8 *)((u8 *)actor + 0xA)) {
-        if (arg1 == 4) {
-            *(u8 *)((u8 *)actor + 0xA) = (u8) arg1;
-            *(u8 *)((u8 *)actor + 7) = 0U;
-            *(u8 *)((u8 *)actor + 8) = 0xFFU;
-            *(s8 *)((u8 *)actor + 9) = 0x20;
-        } else if (arg1 == 5) {
-            *(u8 *)((u8 *)actor + 0xA) = (u8) arg1;
-            *(u8 *)((u8 *)actor + 8) = 0U;
-            *(s8 *)((u8 *)actor + 9) = 0x20;
-        } else if (arg1 == 6) {
-            *(u8 *)((u8 *)actor + 0xA) = (u8) arg1;
-            *(u8 *)((u8 *)actor + 8) = 0U;
-            *(s8 *)((u8 *)actor + 9) = 8;
-        } else if (arg1 == 2) {
-            *(u8 *)((u8 *)actor + 0xA) = (u8) arg1;
-            *(u8 *)((u8 *)actor + 8) = target;
-            *(s8 *)((u8 *)actor + 9) = step;
-        } else if (arg1 == 1) {
-            *(u8 *)((u8 *)actor + 0xA) = 0U;
-            *(u8 *)((u8 *)actor + 7) = target;
-            *(u8 *)((u8 *)actor + 8) = target;
+    } else if (mode >= actor[0xA]) {
+        if (mode == 4) {
+            actor[0xA] = mode;
+            actor[7] = 0;
+            actor[8] = 0xFF;
+            actor[9] = 0x20;
+        } else if (mode == 5) {
+            actor[0xA] = mode;
+            actor[8] = 0;
+            actor[9] = 0x20;
+        } else if (mode == 6) {
+            actor[0xA] = mode;
+            actor[8] = 0;
+            actor[9] = 8;
+        } else if (mode == 2) {
+            actor[0xA] = mode;
+            actor[8] = target;
+            actor[9] = step;
+        } else if (mode == 1) {
+            actor[0xA] = 0;
+            actor[7] = target;
+            actor[8] = target;
         }
-        if (D_800DBFF4 != 0) {
-            *(u8 *)((u8 *)actor + 7) = (u8) *(u8 *)((u8 *)actor + 8);
+        if (*(s32 *)D_800DBFF4 != 0) {
+            actor[7] = actor[8];
         }
     }
 }
@@ -3132,7 +3133,7 @@ void actorUpdateOpacity(u8 *actor) {
         for (i = 0; i <= maxPlayerIndex; i++) {
             if (actor[0xF] & mask) {
                 if (actor[i + 0xB] > 0) {
-                    if (((u8 *)&D_800DBFF4)[i] == 0) {
+                    if (D_800DBFF4[i] == 0) {
                         value = actor[i + 0xB] - 50;
                         if (value < 0) {
                             value = 0;
@@ -3144,7 +3145,7 @@ void actorUpdateOpacity(u8 *actor) {
                 }
             } else {
                 if (actor[i + 0xB] < 0xFF) {
-                    if (((u8 *)&D_800DBFF4)[i] == 0) {
+                    if (D_800DBFF4[i] == 0) {
                         value = actor[i + 0xB] + 50;
                         if (value > 0xFF) {
                             value = 0xFF;
@@ -3531,8 +3532,8 @@ s32 actorNeedsAnimationUpdate(u8 *actor) {
     if (((u8 *)pathPointCounts)[actor[0x13F]] != 0) {
         clear = 1;
         for (i = 0; i < playerActorCount; i++) {
-            f32 dx = (f32)*(s16 *)((u8 **)pathPointTables)[actor[0x13F]] - *(f32 *)(actors + i * 0x32C + 0x14);
-            f32 dz = (f32)*(s16 *)(((u8 **)pathPointTables)[actor[0x13F]] + 4) - *(f32 *)(actors + i * 0x32C + 0x1C);
+            f32 dx = (f32)*(s16 *)((u8 **)pathPointTables)[actor[0x13F]] - actors[i].x_position;
+            f32 dz = (f32)*(s16 *)(((u8 **)pathPointTables)[actor[0x13F]] + 4) - actors[i].z_position;
 
             if (dx * dx + dz * dz < (f32)(s32)((u32)*(u16 *)(((u8 **)pathPointTables)[actor[0x13F]] + 6) * (u32)*(u16 *)(((u8 **)pathPointTables)[actor[0x13F]] + 6))) {
                 clear = 0;
@@ -3661,9 +3662,9 @@ void func_15062800(Game83300SwapActor *arg0, Game83300SwapActor *arg1) {
         if (i == secondIndex || i == firstIndex) {
             continue;
         }
-        actor = (Game83300SwapActor *) ((u8 *) &actors + i * 0x32C);
+        actor = (Game83300SwapActor *)&actors[i];
         if (actor->active != 0) {
-            temp = actor->owner;
+            temp = actor->owner; // FAKE: temp reused from the header swap for the owner index; a separate owner local moves the a2 spill home 0x30 -> 0x34
             if (temp != 0) {
                 temp--;
                 if (temp == secondIndex) {
@@ -3926,7 +3927,7 @@ void func_15063168(Game83300Actor63168 *actor) {
 
     for (i = 0; i < playerActorCount; i++) {
         if ((i != ((s32)actor - (s32)&actors) / 0x32C) && ((1 << i) & contactSlotMask)) {
-            other = (Game83300Actor63168 *)((u8 *)&actors + (i * 0x32C));
+            other = (Game83300Actor63168 *)&actors[i];
             nested = other->nested;
             if ((nested != 0) && (nested->active == 0)) {
                 func_15194FF4(actor, other, 1);
