@@ -8,7 +8,7 @@
 void *func_10003C40(s32, s32, s32, s32);
 extern void *glowNodes;
 
-void *func_1517E080(s32 arg0, s32 arg1) {
+void *func_1517E080(s32 style, s32 enabled) {
     void *node;
     void **link;
     void *result;
@@ -32,29 +32,29 @@ void *func_1517E080(s32 arg0, s32 arg1) {
     *(s8 *)((u8 *)result + 0x2E) = 0;
     *(f32 *)((u8 *)result + 0x10) = 0.0f;
     *(f32 *)((u8 *)result + 0xC) = 0.0f;
-    *(s8 *)((u8 *)result + 0x2F) = (s8)arg0;
-    *(s8 *)((u8 *)result + 0x30) = (s8)arg1;
+    *(s8 *)((u8 *)result + 0x2F) = (s8)style;
+    *(s8 *)((u8 *)result + 0x30) = (s8)enabled;
     return result;
 }
 /* Call context: func_10004074: unique active project prototype */
 void func_10004074(s32);
 
-void func_1517E134(void *arg0) {
+void func_1517E134(void *node) {
     void *prev;
 
-    if (arg0 == glowNodes) {
-        glowNodes = *(void **)((u8 *)arg0 + 0x24);
+    if (node == glowNodes) {
+        glowNodes = *(void **)((u8 *)node + 0x24);
     } else {
         prev = glowNodes;
-        while (prev != 0 && *(void **)((u8 *)prev + 0x24) != arg0) {
+        while (prev != 0 && *(void **)((u8 *)prev + 0x24) != node) {
             prev = *(void **)((u8 *)prev + 0x24);
         }
         if (prev == 0) {
             return;
         }
-        *(void **)((u8 *)prev + 0x24) = *(void **)((u8 *)arg0 + 0x24);
+        *(void **)((u8 *)prev + 0x24) = *(void **)((u8 *)node + 0x24);
     }
-    func_10004074((s32)arg0);
+    func_10004074((s32)node);
 }
 typedef struct Game1AB530Node {
     u8 pad0[0xC];
@@ -71,23 +71,23 @@ extern s32 framebufferHeight;
 extern s32 depthBuffer;
 
 void func_1517E1AC(void) {
-    f32 temp_fv0;
-    f32 temp_fv1;
-    Game1AB530Node *var_v0;
+    f32 screenX;
+    f32 screenY;
+    Game1AB530Node *node;
 
-    var_v0 = glowNodes;
-    if (var_v0 != 0) {
+    node = glowNodes;
+    if (node != 0) {
         do {
-            temp_fv0 = var_v0->field_C;
-            if ((temp_fv0 >= 0.0f) && (temp_fv0 < (f32)framebufferWidth)) {
-                temp_fv1 = var_v0->field_10;
-                if ((temp_fv1 >= 0.0f) && (temp_fv1 < (f32)framebufferHeight)) {
-                    var_v0->field_2A = ((u16 *)depthBuffer)[
-                        (s32)temp_fv0 + ((s32)temp_fv1 * framebufferWidth)];
+            screenX = node->field_C;
+            if ((screenX >= 0.0f) && (screenX < (f32)framebufferWidth)) {
+                screenY = node->field_10;
+                if ((screenY >= 0.0f) && (screenY < (f32)framebufferHeight)) {
+                    node->field_2A = ((u16 *)depthBuffer)[
+                        (s32)screenX + ((s32)screenY * framebufferWidth)];
                 }
             }
-            var_v0 = var_v0->next;
-        } while (var_v0 != 0);
+            node = node->next;
+        } while (node != 0);
     }
 }
 typedef union Game1AB530BytePair {
@@ -104,7 +104,7 @@ extern void *levelSettings;
 extern u8 D_800DCDD0;
 extern s8 D_800DD2D0, D_800DDD60;
 
-s32 func_1517E28C(s32 arg0, s32 arg1) {
+s32 func_1517E28C(s32 commands, s32 unused) {
     s32 depth;
     s32 skip;
     s32 distance;
@@ -152,14 +152,14 @@ s32 func_1517E28C(s32 arg0, s32 arg1) {
                 flag = 0;
             }
             if (skip == 0) {
-                arg0 = func_1517E4A8(arg0, node, first.bytes[*((u8 *)node + 0x2F)], second.bytes[*((u8 *)node + 0x2F)],
+                commands = func_1517E4A8(commands, node, first.bytes[*((u8 *)node + 0x2F)], second.bytes[*((u8 *)node + 0x2F)],
                                      third.bytes[*((u8 *)node + 0x2F)], depth, flag);
             } else if (flag != 0) {
                 *flag = 0;
             }
         }
     }
-    return arg0;
+    return commands;
 }
 
 typedef struct Game1AB530Glow {
@@ -199,8 +199,8 @@ extern u8 D_800D2DA9;
 extern u8 D_800D2DAA;
 extern u8 D_800D2DAB;
 
-s32 func_1517E4A8(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s8 *arg6) {
-    Game1AB530Glow *glow = arg1;
+s32 func_1517E4A8(s32 commands, void *node, s32 style, s32 count, s32 distanceScale, s32 depth, s8 *fade) {
+    Game1AB530Glow *glow = node;
     s32 i;
     f32 dx;
     f32 dy;
@@ -213,18 +213,18 @@ s32 func_1517E4A8(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     Game1AB530Sprite sprite;
     dx = glow->x - (f32)framebufferWidth * 0.5f;
     dy = glow->y - (f32)framebufferHeight * 0.5f;
-    if (arg6 != NULL) {
-        if (arg5 == -1) {
+    if (fade != NULL) {
+        if (depth == -1) {
             target = 0;
         } else {
-            dist = (((s32)dx * (s32)dx) + ((s32)dy * (s32)dy)) * arg4 / 10;
+            dist = (((s32)dx * (s32)dx) + ((s32)dy * (s32)dy)) * distanceScale / 10;
             if (dist < 120) {
                 target = (120 - dist) * 176 / 120;
             } else {
                 target = 0;
             }
         }
-        val = (u8)*arg6;
+        val = (u8)*fade;
         step = frameTicks * 5;
         if (((target - val) < 0 ? -(target - val) : (target - val)) < step) {
             val = target;
@@ -233,15 +233,15 @@ s32 func_1517E4A8(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         } else {
             val -= step;
         }
-        *arg6 = val;
+        *fade = val;
     }
-    dist = (((s32)dx * (s32)dx) + ((s32)dy * (s32)dy)) * arg4 / 10;
+    dist = (((s32)dx * (s32)dx) + ((s32)dy * (s32)dy)) * distanceScale / 10;
     if (glow->x < 2.0f || (f32)(framebufferWidth - 2) <= glow->x || glow->y < 0.0f || (f32)framebufferHeight <= glow->y) {
         val = 0;
-    } else if (arg5 == -1) {
+    } else if (depth == -1) {
         val = 0;
     } else {
-        val = (0x1ADB00 / (dist + 10000)) * arg5 / 256;
+        val = (0x1ADB00 / (dist + 10000)) * depth / 256;
     }
     step = frameTicks * 10;
     if (((val - glow->level) < 0 ? -(val - glow->level) : (val - glow->level)) < step) {
@@ -260,30 +260,30 @@ s32 func_1517E4A8(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         sprite.green = 0;
         sprite.blue = 0;
         if ((u8)D_800DDD60 == 0) {
-            arg0 = spriteEmitTextureLoad((s32)func_1517EA4C((union Game1AB530DisplayCommand *)arg0), D_800903AC, 0, 0, 0, 0, 2, 0x100, 0x100, 3);
+            commands = spriteEmitTextureLoad((s32)func_1517EA4C((union Game1AB530DisplayCommand *)commands), D_800903AC, 0, 0, 0, 0, 2, 0x100, 0x100, 3);
             D_800DDD60 = 1;
         }
         val = glow->intensity;
         val = (glow->level * val) >> 8;
-        for (i = 0; i < arg3; i++) {
+        for (i = 0; i < count; i++) {
             fx = glow->x - (dx * (i * 2 + 2)) / 5.0f;
-            target = D_800A7250[arg2][i];
+            target = D_800A7250[style][i];
             fy = glow->y - (dy * (i * 2 + 2)) / 5.0f;
             fy += (f32)target * 0.015625f;
             sprite.alpha = val;
             sprite.width = ((f32)(target << 12) * D_800380A0) / 255.0f;
             sprite.height = ((f32)(target << 12) * D_800380A4) / 255.0f;
             D_800D2DAB = 0;
-            arg0 = spriteDrawScreen(arg0, &sprite, fx, fy);
+            commands = spriteDrawScreen(commands, &sprite, fx, fy);
             {
-                u32 *cmd = (u32 *)arg0;
+                u32 *cmd = (u32 *)commands;
                 cmd[0] = 0xE7000000;
-                arg0 += 8;
+                commands += 8;
                 cmd[1] = 0;
             }
         }
     }
-    return arg0;
+    return commands;
 }
 typedef union Game1AB530DisplayCommand {
     struct {
@@ -300,11 +300,11 @@ typedef union Game1AB530DisplayCommand {
     command->words.word1 = (u32)(second);                       \
 }
 
-Game1AB530DisplayCommand *func_1517EA4C(Game1AB530DisplayCommand *arg0) {
-    GAME1AB530_COMMAND(arg0++, 0xE7000000, 0);
-    GAME1AB530_COMMAND(arg0++, 0xFCFFB3FF, 0xFF65FEFF);
-    GAME1AB530_COMMAND(arg0++, 0xEF002C0F, 0x00504344);
-    return arg0;
+Game1AB530DisplayCommand *func_1517EA4C(Game1AB530DisplayCommand *commands) {
+    GAME1AB530_COMMAND(commands++, 0xE7000000, 0);
+    GAME1AB530_COMMAND(commands++, 0xFCFFB3FF, 0xFF65FEFF);
+    GAME1AB530_COMMAND(commands++, 0xEF002C0F, 0x00504344);
+    return commands;
 }
 
 #undef GAME1AB530_COMMAND
@@ -329,7 +329,7 @@ extern s32 renderPlayerIndex;
 extern u8 *cameras;
 extern u8 *renderViews;
 
-s32 func_1517EAAC(f32 arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4) {
+s32 func_1517EAAC(f32 worldX, f32 worldY, f32 worldZ, f32 *screenX, f32 *screenY) {
     Game1AB530TransformRef *view;
     f32 pitch;
     f32 yaw;
@@ -349,16 +349,16 @@ s32 func_1517EAAC(f32 arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4) {
     func_15110360(renderPlayerIndex, transform, pitch, yaw, roll);
     cameraX = ((Game1AB530CameraInfo *)((u32)renderViews + (u32)renderPlayerIndex * 0x180U))->fieldC;
     cameraY = ((Game1AB530CameraInfo *)((u32)renderViews + (u32)renderPlayerIndex * 0x180U))->field10;
-    func_150A7A00(transform, arg0, arg1, arg2, &x, &y, &z, &w);
+    func_150A7A00(transform, worldX, worldY, worldZ, &x, &y, &z, &w);
     if (w > 10.0f) {
         x = x * cameraX * (1.0f / w);
         y = y * cameraY * (1.0f / w);
-        *arg3 = cameraX + x;
-        *arg4 = cameraY - y;
+        *screenX = cameraX + x;
+        *screenY = cameraY - y;
         return 1;
     }
-    *arg3 = 0.0f;
-    *arg4 = 0.0f;
+    *screenX = 0.0f;
+    *screenY = 0.0f;
     return 0;
 }
 typedef struct Game1AB530ProjectionNode {
@@ -396,7 +396,7 @@ __pragma(1, sqrtf);
 extern Game1AB530DepthEncoding D_80089630[];
 extern u8 drawBufferIndex;
 
-s32 func_1517EC1C(void *arg0, s32 *arg1) {
+s32 func_1517EC1C(void *node, s32 *decodedDepth) {
     f32 dx;
     f32 dy;
     f32 dz;
@@ -405,23 +405,23 @@ s32 func_1517EC1C(void *arg0, s32 *arg1) {
     Game1AB530DepthRange *range;
     f32 projected;
     f32 distance;
-    if (spriteProjectPoint(((Game1AB530ProjectionNode *)arg0)->position[0], ((Game1AB530ProjectionNode *)arg0)->position[1], ((Game1AB530ProjectionNode *)arg0)->position[2],
-                      &((Game1AB530ProjectionNode *)arg0)->screen[0], &((Game1AB530ProjectionNode *)arg0)->screen[1], &projected, &distance, 4000.0f) == 1) {
-        if (((Game1AB530ProjectionNode *)arg0)->flags & 4) {
-            dx = ((Game1AB530ProjectionNode *)arg0)->position[0] - ((Game1AB530ViewPosition *)cameras)->position[0];
-            dy = ((Game1AB530ProjectionNode *)arg0)->position[1] - ((Game1AB530ViewPosition *)cameras)->position[1];
-            dz = ((Game1AB530ProjectionNode *)arg0)->position[2] - ((Game1AB530ViewPosition *)cameras)->position[2];
-            dx = ((dx * ((Game1AB530ProjectionNode *)arg0)->direction[0] + dy * ((Game1AB530ProjectionNode *)arg0)->direction[1] + dz * ((Game1AB530ProjectionNode *)arg0)->direction[2]) /
+    if (spriteProjectPoint(((Game1AB530ProjectionNode *)node)->position[0], ((Game1AB530ProjectionNode *)node)->position[1], ((Game1AB530ProjectionNode *)node)->position[2],
+                      &((Game1AB530ProjectionNode *)node)->screen[0], &((Game1AB530ProjectionNode *)node)->screen[1], &projected, &distance, 4000.0f) == 1) {
+        if (((Game1AB530ProjectionNode *)node)->flags & 4) {
+            dx = ((Game1AB530ProjectionNode *)node)->position[0] - ((Game1AB530ViewPosition *)cameras)->position[0];
+            dy = ((Game1AB530ProjectionNode *)node)->position[1] - ((Game1AB530ViewPosition *)cameras)->position[1];
+            dz = ((Game1AB530ProjectionNode *)node)->position[2] - ((Game1AB530ViewPosition *)cameras)->position[2];
+            dx = ((dx * ((Game1AB530ProjectionNode *)node)->direction[0] + dy * ((Game1AB530ProjectionNode *)node)->direction[1] + dz * ((Game1AB530ProjectionNode *)node)->direction[2]) /
                  sqrtf(dx * dx + dy * dy + dz * dz));
-            if (dx < ((Game1AB530ProjectionNode *)arg0)->threshold) {
+            if (dx < ((Game1AB530ProjectionNode *)node)->threshold) {
                 return 1;
             }
         }
-        encoded = ((Game1AB530ProjectionNode *)arg0)->encoded;
+        encoded = ((Game1AB530ProjectionNode *)node)->encoded;
         encoding = &D_80089630[(s32)encoded >> 13];
-        *arg1 = (u32)(encoding->base + ((((s32)encoded >> 2) & 0x7FF) << encoding->shift)) >> 3;
+        *decodedDepth = (u32)(encoding->base + ((((s32)encoded >> 2) & 0x7FF) << encoding->shift)) >> 3;
         range = (Game1AB530DepthRange *)((u32)renderViews + drawBufferIndex * 0x10);
-        ((Game1AB530ProjectionNode *)arg0)->depth = (u32)(((f32)range->offset + (projected / distance) * (f32)range->scale) * 32.0f);
+        ((Game1AB530ProjectionNode *)node)->depth = (u32)(((f32)range->offset + (projected / distance) * (f32)range->scale) * 32.0f);
         return 1;
     }
     return 0;
