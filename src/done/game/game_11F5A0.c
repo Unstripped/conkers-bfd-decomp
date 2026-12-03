@@ -6,41 +6,40 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_singletons_continued.md
  */
 
-void func_10010F30(s32, s32, s32, s32, s32);
-void func_100114D0(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
+s32 func_10010F30(s32, u16, u8, s16, u8);
+s32 func_100114D0(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 extern f32 D_800A191C;
 extern s32 frameTicks;
 extern u8 actors[];
 extern u8 ambientSoundCooldown;
 
-void func_150F20F0(s32 arg0) {
-    f32 temp_fv0;
-    f32 temp_fv1;
-    s32 sp4C;
-    s32 sp48;
-    s32 sp44;
-    u8 *temp_v0;
+void func_150F20F0(s32 actorIndex) {
+    f32 z;
+    f32 range;
+    s32 pan;
+    s32 volume;
+    s32 distance;
+    s32 pad;
 
-    temp_v0 = (arg0 * 0x32C) + actors;
-    temp_fv1 = *(f32 *)(temp_v0 + 0x14);
-    temp_fv0 = *(f32 *)(temp_v0 + 0x1C);
-    temp_fv1 *= temp_fv1;
-    temp_fv0 *= temp_fv0;
-    temp_fv1 = temp_fv1 * temp_fv1 + temp_fv0 * temp_fv0;
+    range = *(f32 *)(actorIndex * 0x32C + actors + 0x14);
+    z = *(f32 *)(actorIndex * 0x32C + actors + 0x1C);
+    range *= range;
+    z *= z;
+    range = range * range + z * z;
     if (ambientSoundCooldown != 0) {
-        if (frameTicks < (s32)ambientSoundCooldown) {
+        if (frameTicks < ambientSoundCooldown) {
             ambientSoundCooldown -= frameTicks;
             return;
         }
         ambientSoundCooldown = 0;
         return;
     }
-    if (D_800A191C < temp_fv1) {
-        func_100114D0(0, (s32)*(f32 *)(arg0 * 0x32C + actors + 0x18), 0, 0x7FFF,
-                       0x4E20, 0x4A38, &sp4C, &sp48, &sp44);
-        sp4C += 0x80;
+    if (D_800A191C < range) {
+        func_100114D0(0, (s32)*(f32 *)(actorIndex * 0x32C + actors + 0x18), 0, 0x7FFF,
+                       0x4E20, 0x4A38, &pan, &volume, &distance);
+        pan += 0x80;
         ambientSoundCooldown = (randomU32() & 0x7F) + 0x80;
         func_10010F30((randomU32() % 3U) + 0x6C,
-                       0x5DC0, *((u8 *)&sp4C + 3), 0, 0);
+                       0x5DC0, pan, 0, 0);
     }
 }

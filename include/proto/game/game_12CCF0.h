@@ -12,7 +12,7 @@ void func_150FF840(struct Game12CCF0Actor *, u8, u8, u8, s32);
 void func_150FFB6C(Vec3f *, void *, struct Game12CCF0Actor *, s32);
 #endif
 #ifndef PROTO_SKIP_func_150FFBDC
-void func_150FFBDC(struct Game12CCF0State *, s32, s32);
+void func_150FFBDC(struct Game12CCF0State *, s32, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_150FFC3C
 void func_150FFC3C(void *);

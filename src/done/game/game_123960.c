@@ -35,30 +35,23 @@ typedef struct Game123960Object {
     u8 pad10[0x18];
     Game123960Effect effect;
 } Game123960Object;
-typedef struct Game123960Light {
-    u8 type;
-    s8 callback;
-    s16 duration;
-    u8 flags;
-    u8 pad05;
-} Game123960Light;
 
-s32 func_10010F88(s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_10010F88(s32, u16, s16, u8, s32, s32, s32, s32, s32, s32);
 void matrixTransformOffset(f32 *, f32 *, s32);
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 f32 randomUnitFloat(void);
 extern f32 D_800A1B30[3];
 extern s32 frameTicks;
 
-void func_150F64DC(Game123960Object *arg0) {
+void func_150F64DC(Game123960Object *object) {
     Game123960Effect *effect;
     Game123960Actor *actor;
     s8 count;
 
-    actor = arg0->effect.actor;
-    effect = &arg0->effect;
+    actor = object->effect.actor;
+    effect = &object->effect;
     if (actor->active == 0 || actor->generation != effect->generation) {
-        arg0->lifetime = -1;
+        object->lifetime = -1;
         return;
     }
     if (actor->transform != 0 && !(actor->flags & 2)) {
@@ -68,30 +61,32 @@ void func_150F64DC(Game123960Object *arg0) {
                 (s32)actor->position[1], (s32)actor->position[2], 0x7918, 0x7D00);
             count = (randomU32() & 1) + 2;
             {
-            f32 position[3];
-            Game123960Light light;
-            s32 integerPosition[3];
-            u8 color[4];
-            matrixTransformOffset(D_800A1B30, position, actor->transform);
-            light.type = 3;
-            light.callback = -1;
-            light.duration = randomU32() % 9U + 0xA;
-            light.flags = 0;
-            integerPosition[0] = (s32)position[0];
-            integerPosition[1] = (s32)position[1];
-            integerPosition[2] = (s32)position[2];
-            lightEffectCreate((u8 *)&light, integerPosition, randomU32() % 61U + 0x3C,
-                0xFF, 0xFF, 0xFF, 0xFF, 0, 0, arg0->flags0C, arg0->flags01);
-            do {
-                color[0] = 0xA0;
-                color[1] = 0xA0;
-                color[2] = 0xFF;
-                color[3] = randomU32() % 101U + 0x9B;
-                func_15107C1C(actor, 0, D_800A1B30, randomU32() & 0xFF,
-                    randomU32() % 43U - 0x32, randomU32() % 18U + 5, 4, 27.0f,
-                    randomUnitFloat() * 16.0f + 20.0f, 0, 2, (struct Game133190Color *)color, arg0->flags0C, arg0->flags01);
-                count--;
-            } while (count > 0);
+                f32 position[3];
+                GameLightDescriptor light;
+                s32 integerPosition[3];
+                u8 color[4];
+
+                matrixTransformOffset(D_800A1B30, position, actor->transform);
+                light.flags = 3;
+                light.updateIndex = -1;
+                light.lifetime = randomU32() % 9U + 0xA;
+                light.typeIndex = 0;
+                integerPosition[0] = (s32)position[0];
+                integerPosition[1] = (s32)position[1];
+                integerPosition[2] = (s32)position[2];
+                lightEffectCreate(&light, integerPosition, randomU32() % 61U + 0x3C,
+                    0xFF, 0xFF, 0xFF, 0xFF, 0, 0, object->flags0C, object->flags01);
+                do {
+                    color[0] = 0xA0;
+                    color[1] = 0xA0;
+                    color[2] = 0xFF;
+                    color[3] = randomU32() % 101U + 0x9B;
+                    func_15107C1C(actor, 0, D_800A1B30, randomU32() & 0xFF,
+                        randomU32() % 43U - 0x32, randomU32() % 18U + 5, 4, 27.0f,
+                        randomUnitFloat() * 16.0f + 20.0f, 0, 2, (struct Game133190Color *)color,
+                        object->flags0C, object->flags01);
+                    count--;
+                } while (count > 0);
             }
             effect->timer = randomU32() % 91U + 0x5A;
         }

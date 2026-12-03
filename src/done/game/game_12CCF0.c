@@ -11,10 +11,10 @@ typedef struct Game12CCF0State {
     s32 field1D4;
 } Game12CCF0State;
 
-void matrixTransformOffsets(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 
 extern u8 D_80088BB0;
-extern s32 D_800A2130;
+extern Vec3f D_800A2130;
 
 typedef struct Game12CCF0Actor {
     u8 pad0[0x7A];
@@ -97,14 +97,14 @@ void func_150FFB6C(Vec3f *arg0, void *arg1, Game12CCF0Actor *arg2, s32 arg3) {
     func_1505D1C4(arg0->x, arg0->y, arg0->z, arg3 | 0x60000,
                   actor_index, actor_id, 0, (s32)arg1);
 }
-void func_150FFBDC(Game12CCF0State *arg0, s32 arg1, s32 arg2) {
-    s32 *sp1C;
-    s32 sp18;
+void func_150FFBDC(Game12CCF0State *actor, s32 unused, f32 *out) {
+    f32 *source;
+    f32 *target;
 
-    sp1C = &D_800A2130;
-    sp18 = arg2;
-    matrixTransformOffsets((s32 *) &sp1C, &sp18,
-                  arg0->field1D4 + (D_80088BB0 << 6), 1);
+    source = &D_800A2130.x;
+    target = out;
+    matrixTransformOffsets(&source, &target,
+                  actor->field1D4 + (D_80088BB0 << 6), 1);
 }
 void *func_151D8868(s8 *, s32, u8, s32);
 
