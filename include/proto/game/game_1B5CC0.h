@@ -36,6 +36,9 @@ void func_151895A4(u8 *);
 #ifndef PROTO_SKIP_func_151895CC
 void func_151895CC(u8 *);
 #endif
+#ifndef PROTO_SKIP_func_151895F4
+s32 func_151895F4(s32, u8 *, s16);
+#endif
 #ifndef PROTO_SKIP_func_151897A4
 s32 func_151897A4(s32, u8 *, s16);
 #endif

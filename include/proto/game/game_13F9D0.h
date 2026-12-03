@@ -10,6 +10,9 @@ struct PlacedObject;
 #ifndef PROTO_SKIP_func_15112520
 void func_15112520(struct D2B3Head *);
 #endif
+#ifndef PROTO_SKIP_func_15112A80
+void func_15112A80(s32);
+#endif
 #ifndef PROTO_SKIP_func_15113180
 void func_15113180(void);
 #endif

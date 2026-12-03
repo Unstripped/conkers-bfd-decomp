@@ -60,7 +60,9 @@ typedef struct PlacedObject {
     /* 0x4D */ u8 pad4D;
     /* 0x4E */ u8 attachKind;
     /* 0x4F */ u8 flags;
-    /* 0x50 */ u8 pad50[0xA];
+    /* 0x50 */ u16 cullRadiusX;
+    /* 0x52 */ u16 cullRadiusY;
+    /* 0x54 */ u8 pad54[6];
     /* 0x5A */ s16 origin[3];
     /* 0x60 */ f32 spinX;
     /* 0x64 */ f32 spinY;
@@ -75,10 +77,12 @@ typedef struct PlacedObject {
     /* 0x78 */ void (*actorCallback)(struct PlacedObject *, struct127 *);
     /* 0x7C */ s32 effectScale;
     /* 0x80 */ s32 groupState;
-    /* 0x84 */ u8 pad84[6];
+    /* 0x84 */ u8 pad84[4];
+    /* 0x88 */ u16 nearFadeDistance;
     /* 0x8A */ u8 alpha;
     /* 0x8B */ u8 playerAlpha[4];
-    /* 0x8F */ u8 pad8F[3];
+    /* 0x8F */ u8 pad8F;
+    /* 0x90 */ u16 drawDistance;
     /* 0x92 */ u8 acceptsNonPlayers;
     /* 0x93 */ u8 pad93;
     /* 0x94 */ void *effectNode;
@@ -204,7 +208,141 @@ void func_15112520(D2B3Head *head) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_13F9D0/func_15112A80.s")
+s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
+s32 cutsceneObjectHasTrack(s32, s32);
+s32 func_150859AC(s16, s16);
+s32 func_1503F800(void *, s16, s16, s32, s32);
+extern PlacedObjectDrawEntry **viewDrawLists[];
+extern u16 D_800DBEE8[];
+extern Matrix4 viewFloatMatrices[];
+extern u8 D_800C35EA;
+extern u8 cutsceneUntrackedObjectsActive;
+extern u8 *renderViews;
+extern struct108 *cameras;
+extern s32 frameTicks;
+extern f32 farClipDistance;
+
+void func_15112A80(s32 arg0) {
+    s32 view;
+    s32 i;
+    PlacedObject *obj;
+    s32 range;
+    s32 depths[16];
+    s32 pad9C;
+    s32 visibleMask;
+    s32 end;
+    s32 start;
+    s32 clear;
+    s32 pad88;
+    s32 slot;
+    s32 groupInfo;
+
+    for (view = 0; view <= maxPlayerIndex; view++) {
+        void *renderView = renderViews + view * 0x180;
+
+        if (func_150859AC(view, 0) == 0) {
+            continue;
+        }
+        D_800DBEE8[view] = 0;
+        clear = ~(1 << view);
+        for (i = 0; i < placedObjectCount;) {
+            groupInfo = placedObjects[i].stateFlags;
+            end = i;
+            end += groupInfo >> 4;
+            visibleMask = 0;
+            start = i;
+            for (; i <= end; i++) {
+                obj = &placedObjects[i];
+                obj->updateFlags &= clear;
+                if (obj->disabled == 1) {
+                    continue;
+                }
+                if (obj->stateFlags & 8) {
+                    continue;
+                }
+                if (!(obj->flags & 1)) {
+                    continue;
+                }
+                if (obj->alpha == 0) {
+                    continue;
+                }
+                if ((&cutsceneUntrackedObjectsActive)[arg0] == 0 && (&D_800C35EA)[arg0] == 1 &&
+                    cutsceneObjectHasTrack(i, arg0) == 0) {
+                    continue;
+                }
+                if (((&D_800C35EA)[arg0] != 1 || cutsceneObjectHasTrack(i, arg0) == 0) &&
+                    (obj->effectFlags & 0x100) &&
+                    func_1503F800(obj->pad98, obj->position[0], obj->position[2], view, 0) != 0) {
+                    continue;
+                }
+                slot = i - start;
+                if (cameras[view].playerData->aimMode != 0) {
+                    range = farClipDistance;
+                } else if (obj->drawDistance == 0) {
+                    range = farClipDistance;
+                } else if (obj->drawDistance == 1) {
+                    range = 40000;
+                } else {
+                    range = obj->drawDistance;
+                }
+                depths[slot] = func_150A6360(renderView, viewFloatMatrices[view], obj->position[0],
+                                             obj->position[1] + obj->verticalOffset, obj->position[2],
+                                             obj->cullRadiusX, obj->cullRadiusY, range);
+                if (depths[slot] < 0) {
+                    depths[slot] = -depths[slot];
+                }
+                if (depths[slot] == 0) {
+                    obj->playerAlpha[view] = 0;
+                    continue;
+                }
+                if (range < depths[slot]) {
+                    obj->playerAlpha[view] = 0;
+                    continue;
+                }
+                if (depths[slot] < range - 200) {
+                    s32 step = frameTicks * 10;
+
+                    if (obj->nearFadeDistance != 0) {
+                        if (depths[slot] < obj->nearFadeDistance) {
+                            if (step < obj->playerAlpha[view]) {
+                                obj->playerAlpha[view] -= step;
+                            } else {
+                                obj->playerAlpha[view] = 0;
+                            }
+                        } else if (obj->playerAlpha[view] < 255 - step) {
+                            obj->playerAlpha[view] += step;
+                        } else {
+                            obj->playerAlpha[view] = 255;
+                        }
+                        if (obj->playerAlpha[view] == 0) {
+                            continue;
+                        }
+                    } else {
+                        obj->playerAlpha[view] = 255;
+                    }
+                } else {
+                    s32 alpha;
+
+                    alpha = ((range - depths[slot]) * 255) / 200;
+                    if (alpha >= 256) {
+                        alpha = 255;
+                    }
+                    obj->playerAlpha[view] = alpha;
+                }
+                visibleMask |= 1 << view;
+            }
+            if (visibleMask != 0) {
+                for (i = start; i <= end; i++) {
+                    slot = i - start;
+                    placedObjects[i].updateFlags |= 1 << view;
+                    (*viewDrawLists[view])[D_800DBEE8[view]].objectIndex = i;
+                    (*viewDrawLists[view])[D_800DBEE8[view]].value = depths[slot];
+                    D_800DBEE8[view]++;
+                }
+            }
+        }
+    }
+}
 
 void func_15113180(void) {
     s32 index;
@@ -221,16 +359,13 @@ void func_15113180(void) {
 Gfx *func_151733D8(Gfx *, s32);
 Gfx *func_1515E544(Gfx *, s32, u8, u8, void *);
 Gfx *func_151137D4(Gfx *, PlacedObject *, Mtx *, s32, s32, s32);
-extern PlacedObjectDrawEntry **viewDrawLists[];
 extern Mtx **placedObjectMatrixBuffers[];
 extern u8 identityMtx;
 extern u8 D_800D9BD0[];
 extern s32 D_800D9E10[];
 extern u8 D_800D9E20;
 extern u8 D_800D9E21;
-extern u16 D_800DBEE8[];
 
-s32 func_150859AC(s16, s16);
 void func_150A7790(Matrix4, Mtx *);
 void func_150A7B80(Mtx *);
 void func_150A7CB0(Matrix4, f32, f32, f32);
@@ -337,7 +472,6 @@ extern u8 D_80083D40[];
 extern u8 D_80083EC0[];
 extern Gfx *gfxListBuffers[];
 extern s32 gfxListCommandLimit;
-extern Matrix4 viewFloatMatrices[];
 
 Gfx *func_151137D4(Gfx *gdl, PlacedObject *object, Mtx *mtx, s32 view, s32 unused, s32 passFlags) {
     s32 alpha;
@@ -406,10 +540,7 @@ Gfx *func_151137D4(Gfx *gdl, PlacedObject *object, Mtx *mtx, s32 view, s32 unuse
     }
     return gdl;
 }
-s32 cutsceneObjectHasTrack(s32, s32);
 void *func_1510D970(s32, PlacedObject *, s32, s32, s32);
-extern u8 D_800C35EA;
-extern u8 cutsceneUntrackedObjectsActive;
 
 void func_15113C88(void) {
     s32 player;

@@ -371,7 +371,50 @@ extern u8 actors;
 extern s32 D_800DF7C0;
 extern s8 D_800DF7C4;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1B5CC0/func_151895F4.s")
+s32 func_151895F4(s32 arg0, u8 *arg1, s16 arg2) {
+    s32 i;
+    s32 count;
+    s32 total;
+    s32 stride;
+    s32 frame;
+    s32 value;
+    s32 offset;
+    s32 *model = &D_800DF7C0;
+    s32 rate;
+    s32 actor_index;
+    s32 output;
+    u8 scale;
+    s32 step;
+    s32 saved;
+
+    count = arg1[2];
+    if (!count) {
+        return arg0;
+    }
+    func_1503DA9C(*(u8 **)(arg1 + 0x10),
+                   func_150849CC(*(u8 **)(arg1 + 0x10), &output), output, 1);
+    scale = arg1[1];
+    step = arg1[3];
+    rate = func_1502DB20((*(u8 **)(arg1 + 0x10))[4]);
+    stride = drawBufferIndex * rate * scale;
+    actor_index = (*(u8 **)(arg1 + 0x10) - &actors) / 0x32C;
+    total = arg1[2];
+    if ((actor_index < 0) || (actor_index >= 0x19)) {
+        return arg0;
+    }
+    saved = *(s32 *)(*(u8 **)(arg1 + 0x10) + 0x94);
+    *(s32 *)(*(u8 **)(arg1 + 0x10) + 0x94) = *(s32 *)(arg1 + 0x14);
+    for (i = 0; i < total; i++) {
+        value = (step * (i * 0x20 + 0x60)) >> 8;
+        frame = stride + i * rate;
+        offset = frame << 6;
+        *model = *(s32 *)(arg1 + 8) + offset;
+        D_800DF7C4 = value;
+        arg0 = func_1502C974(arg0, actor_index, arg2, 4, 1);
+    }
+    *(s32 *)(*(u8 **)(arg1 + 0x10) + 0x94) = saved;
+    return arg0;
+}
 s32 func_151137D4(s32, void *, s32, s32, s32, s32);
 
 s32 func_151897A4(s32 arg0, u8 *arg1, s16 arg2) {
