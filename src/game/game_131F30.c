@@ -28,7 +28,7 @@ typedef struct D8DPlacedObject {
     u8 pad73[0x2D];
 } D8DPlacedObject;
 
-void func_15104A80(D8DPlacedObject *arg0) {
+void func_15104A80(D8DPlacedObject *placedObject) {
     u8 *selected;
 
     selected = NULL;
@@ -37,7 +37,7 @@ void func_15104A80(D8DPlacedObject *arg0) {
         s32 slot;
         s32 index;
 
-        slot = arg0 - (D8DPlacedObject *)placedObjects;
+        slot = placedObject - (D8DPlacedObject *)placedObjects;
         if (placedObjectActorMasks[slot] != 0) {
             for (index = 0; index < 25 && selected == NULL; index++) {
                 cursor = actors + index * 0x32C;
@@ -47,25 +47,25 @@ void func_15104A80(D8DPlacedObject *arg0) {
             }
         }
     }
-    if (arg0->kind == 0xF9 || arg0->kind == 0xF8 || arg0->kind == 0xF7) {
+    if (placedObject->kind == 0xF9 || placedObject->kind == 0xF8 || placedObject->kind == 0xF7) {
         Game131F30Request request;
 
         request.selected = selected;
-        if (arg0->kind == 0xF9) {
+        if (placedObject->kind == 0xF9) {
             u8 choicesF9[9] = { 0, 1, 2, 3, 4, 5, 15, 16, 17 };
             request.count = 9;
             request.choices = choicesF9;
-        } else if (arg0->kind == 0xF8) {
+        } else if (placedObject->kind == 0xF8) {
             u8 choicesF8[9] = { 6, 7, 8, 24, 25, 26, 18, 19, 20 };
             request.count = 9;
             request.choices = choicesF8;
-        } else if (arg0->kind == 0xF7) {
+        } else if (placedObject->kind == 0xF7) {
             u8 choicesF7[9] = { 9, 10, 11, 12, 13, 14, 21, 22, 23 };
             request.count = 9;
             request.choices = choicesF7;
         }
         func_151494E0(&request, 0x35);
-    } else if (arg0->kind == 0xF6) {
+    } else if (placedObject->kind == 0xF6) {
         void *single = selected;
 
         func_151494E0(&single, 0x38);
@@ -106,10 +106,10 @@ f32 randomUnitFloat(void);
 extern f32 D_800A23AC, D_800A23B0, frameDelta;
 extern s32 frameTicks;
 
-void func_15104C44(u8 *arg0) {
+void func_15104C44(u8 *effect) {
     Game104C44State *state;
 
-    state = (Game104C44State *)(arg0 + 0x28);
+    state = (Game104C44State *)(effect + 0x28);
     if (state->timer >= 0) {
         state->timer -= frameTicks;
         if (state->timer < 0) {
@@ -160,7 +160,7 @@ void func_15104C44(u8 *arg0) {
                         beam.life = randomU32() % 13U + 8;
                         beam.color[3] = randomU32() % 156U + 0x64;
                         beam.count = randomU32() % 3U + 5;
-                        func_15105CE0(&beam, 0, arg0[0xC], arg0[1]);
+                        func_15105CE0(&beam, 0, effect[0xC], effect[1]);
                     }
                     state->pending -= 1.0f;
                 } while (state->pending > 1.0f);
@@ -173,9 +173,9 @@ typedef struct struct205 { u8 pad0[0x14]; u8 unk14; } struct205;
 typedef struct struct206 { struct205 *unk0; u16 unk4; u8 pad6[0x6]; u8 unkC; u8 padD[0x63]; s32 *unk70; } struct206;
 typedef struct struct207 { u8 pad0[0x28]; struct206 *unk28; } struct207;
 
-void func_15104FF8(struct207 *arg0, s32 arg1, u8 arg2) {
-    struct206 *m = (struct206 *)&arg0->unk28;
-    if ((arg2 == 0x38) && (m->unk0->unk14 == 1)) {
+void func_15104FF8(struct207 *effect, s32 payload, u8 message) {
+    struct206 *m = (struct206 *)&effect->unk28;
+    if ((message == 0x38) && (m->unk0->unk14 == 1)) {
         *(s16 *)((u8 *)m + 8) = 300;
         func_1000FD38(D_1000EF40, (struct205 *)((s32)m->unk0), 0);
         func_1000FA64(
@@ -215,7 +215,7 @@ typedef struct Game131F30Spark {
 } Game131F30Spark;
 void *func_15106F98(Vec3f *, Vec3f *, s32, Game131F30Burst *, f32, u8, u8, s32);
 
-void func_151050B0(u8 *arg0) {
+void func_151050B0(u8 *effect) {
     Game131F30Spark *spark;
     Game131F30Burst burst;
     Vec3f from;
@@ -224,7 +224,7 @@ void func_151050B0(u8 *arg0) {
     u8 second;
     f32 t;
 
-    spark = (Game131F30Spark *)(arg0 + 0x28);
+    spark = (Game131F30Spark *)(effect + 0x28);
     if (spark->timer < 0) {
         spark->owner->unk14 = 1;
         return;
@@ -269,25 +269,25 @@ void func_151050B0(u8 *arg0) {
                 to.x = spark->points[second].x + spark->spans[second].x * t;
                 to.y = spark->points[second].y + spark->spans[second].y * t;
                 to.z = spark->points[second].z + spark->spans[second].z * t;
-                func_15106F98(&from, &to, 3, &burst, 0.32500002f, 2, arg0[0xC], arg0[1]);
+                func_15106F98(&from, &to, 3, &burst, 0.32500002f, 2, effect[0xC], effect[1]);
                 spark->pending -= 1.0f;
             } while (spark->pending > 1.0f);
         }
     }
 }
 
-void func_1510550C(s32 arg0, s32 arg1, u8 arg2) {
-    if (arg2 == 0x4B) {
-        effectNodeDestroy((u8 *)arg0);
+void func_1510550C(s32 effect, s32 payload, u8 message) {
+    if (message == 0x4B) {
+        effectNodeDestroy((u8 *)effect);
     }
 }
-void func_15105548(void *arg0, s32 *arg1, u8 arg2) {
-    void *temp_v0;
+void func_15105548(void *effect, s32 *payload, u8 message) {
+    void *data;
 
-    temp_v0 = (u8 *)arg0 + 0x28;
-    if ((arg2 == 0x38) && (*(u8 *)((u8 *)(*(void **)temp_v0) + 0x14) == 1)) {
-        *(s32 *)((u8 *)temp_v0 + 0x70) = *arg1;
-        *(s16 *)((u8 *)temp_v0 + 4) = 0x12C;
+    data = (u8 *)effect + 0x28;
+    if ((message == 0x38) && (*(u8 *)((u8 *)(*(void **)data) + 0x14) == 1)) {
+        *(s32 *)((u8 *)data + 0x70) = *payload;
+        *(s16 *)((u8 *)data + 4) = 0x12C;
     }
 }
 typedef struct Game131F30Surface { s16 values[9]; } Game131F30Surface;
@@ -324,7 +324,7 @@ extern Game131F30Factor D_800A23A8;
 extern f32 D_800A23C0, D_800A23C4, D_800A23C8, D_800A23CC, D_800A23D0;
 extern f32 D_800A23D4, D_800A23D8, D_800A23DC, D_800A23E0, D_800A23E4, D_800A23E8;
 
-void func_1510558C(Game131F30Emitter *arg0) {
+void func_1510558C(Game131F30Emitter *emitter) {
     Game131F30Part *part;
     u32 flags;
     struct {
@@ -336,21 +336,21 @@ void func_1510558C(Game131F30Emitter *arg0) {
     u32 random;
     f32 fraction;
 
-    part = (Game131F30Part *)((u8 *)arg0 + 0x110);
+    part = (Game131F30Part *)((u8 *)emitter + 0x110);
     fraction = randomUnitFloat();
     random = randomU32();
     lifetime = randomU32() % 81U + 0x32;
     func_15102920(fraction * 25.0f + 15.0f, ((random % 56U) + 0xC8) & 0xFF,
                   &part->surface, &part->position, lifetime, 1, 1,
-                  part->flags, arg0->mode, arg0->group);
+                  part->flags, emitter->mode, emitter->group);
     flags = part->flags;
     if ((flags & 0x1F) == 9) {
         if (randomUnitFloat() < D_800A23C0) {
-            func_151C329C(&part->position, arg0->mode, arg0->group);
+            func_151C329C(&part->position, emitter->mode, emitter->group);
         }
     } else {
         if (randomUnitFloat() < D_800A23C4) {
-            func_151C329C(&part->position, arg0->mode, arg0->group);
+            func_151C329C(&part->position, emitter->mode, emitter->group);
         }
         if (randomUnitFloat() < D_800A23C8) {
             work.color = D_800A23A4;
@@ -372,7 +372,7 @@ void func_1510558C(Game131F30Emitter *arg0) {
             work.descriptor.field4C = D_800A23E0;
             work.descriptor.field50 = D_800A23E4;
             work.descriptor.field54 = D_800A23E8;
-            func_15151D6C(&work.descriptor, &work.color, &work.factor, 1, arg0->mode, arg0->group);
+            func_15151D6C(&work.descriptor, &work.color, &work.factor, 1, emitter->mode, emitter->group);
         }
     }
 }
@@ -380,15 +380,15 @@ void func_1510558C(Game131F30Emitter *arg0) {
 
 void func_151058B4(void *);
 
-void func_15105848(void *arg0, s32 arg1, u8 arg2) {
-    u8 *part = (u8 *)arg0 + 0x28;
+void func_15105848(void *effect, s32 payload, u8 message) {
+    u8 *part = (u8 *)effect + 0x28;
 
-    if ((s32)arg2 == 0x38) {
-        func_151058B4(arg0);
+    if ((s32)message == 0x38) {
+        func_151058B4(effect);
         part[0xC] = part[0xC] | 1;
         return;
     }
-    if ((s32)arg2 == 0x39) {
+    if ((s32)message == 0x39) {
         part[0xC] = part[0xC] & ~1;
     }
 }
@@ -418,7 +418,7 @@ void scenePointVolumeRandomColumn(void *, f32 *, f32 *, f32 *, f32 *);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void *func_1515C2F0(void *, void *, s32, s32, u8, s32);
 
-void func_151058B4(void *arg0) {
+void func_151058B4(void *effect) {
     f32 count;
     Game131F30Handle *handle;
     Game131F30Motion *m;
@@ -427,8 +427,8 @@ void func_151058B4(void *arg0) {
     f32 upper;
     f32 lower;
 
-    if (func_151464B8(*(s16 **)((u8 *)arg0 + 0x30)) == 0) {
-        handle = (Game131F30Handle *)((u8 *)arg0 + 0x28);
+    if (func_151464B8(*(s16 **)((u8 *)effect + 0x30)) == 0) {
+        handle = (Game131F30Handle *)((u8 *)effect + 0x28);
         count = (randomUnitFloat() * 0.0013f + 0.0018999999f) * handle->scale;
         if (count > 1.0f) {
             spawn.kind = 0x15;
@@ -468,7 +468,7 @@ void func_151058B4(void *arg0) {
                               randomUnitFloat() * 20.0f + 30.0f, &motion.velocity);
                 motion.spread = randomUnitFloat() * 1.4860001f + -3.048f;
                 func_1515C2F0(&spawn, NULL, (s32)m, 0,
-                              *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
+                              *(u8 *)((u8 *)effect + 0xC), *(u8 *)((u8 *)effect + 1));
                 count -= 1.0f;
             } while (count > 1.0f);
         }
@@ -476,13 +476,13 @@ void func_151058B4(void *arg0) {
 }
 void func_1508B20C(f32, f32, f32, s32);
 
-void func_15105BC8(void *arg0) {
-    void *temp_v0;
+void func_15105BC8(void *effect) {
+    void *position;
 
-    if (*(u8 *)((u8 *)arg0 + 0x34) & 1) {
-        temp_v0 = *(void **)((u8 *)arg0 + 0x28);
-        func_1508B20C((f32)*(s16 *)temp_v0, (f32)*(s16 *)((u8 *)temp_v0 + 2),
-                       (f32)*(s16 *)((u8 *)temp_v0 + 4), 0x43FA0000);
+    if (*(u8 *)((u8 *)effect + 0x34) & 1) {
+        position = *(void **)((u8 *)effect + 0x28);
+        func_1508B20C((f32)*(s16 *)position, (f32)*(s16 *)((u8 *)position + 2),
+                       (f32)*(s16 *)((u8 *)position + 4), 0x43FA0000);
     }
 }
 extern s32 D_800A5770[];
