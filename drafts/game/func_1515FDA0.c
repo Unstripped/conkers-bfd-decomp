@@ -1,37 +1,18 @@
-// func_1515FDA0 (src/game/effects/colourframebuffer.c): stage 3: full=110 text=82 reloc=23 shape=71; frame 0x50 vs 0x40: uopt colours &effectTraversalDepth/&effectTraversalNext (adjsave 35.7/30) into s-regs, leaving u8 group and arg0 in memory; target colours arg0 s2,-5 s3,-1 s4,1 s5,&D_800C35EA s6,&D_8008B0D8 s7,group fp and rematerialises the traversal addresses; slot pointer recomputed only in the &4 and callback arms (target reuses v1 on the -1 path); tried goto loops, s32 group with &0xFF, per-arm slot recompute; permuter 600s
-typedef struct ColourFramebufferEffect {
-    u8 pad0[8];
-    struct ColourFramebufferEffect *next;
-    u8 padC[2];
-    u8 payload[8];
-    u8 pad16[2];
-} ColourFramebufferEffect;
-
-typedef struct ColourFramebufferGroup {
-    ColourFramebufferEffect *head;
-    u8 pad4[0x19C];
-} ColourFramebufferGroup;
-
-extern ColourFramebufferGroup D_800DCF20[];
-extern ColourFramebufferEffect *effectTraversalNext[];
-extern s8 effectTraversalDepth;
-extern u8 D_800C35EA;
-extern void (*D_8008B0D8[])(ColourFramebufferEffect *, s32);
-s32 screenFadeAlpha(s32);
-s32 func_15181CC8(s32);
-
+// func_1515FDA0 (src/game/effects/colourframebuffer.c): stage 3: full=108 text=81 reloc=23 shape=68 (D8BM; 123 vs 143 insns, frame 0x50 vs 0x40). u8 enabled gives the target's 'li s1,1' (a u32 1 store constant, separate from the coloured s32 1 of the D_800C35EA compare). Derived (uoptreg2.c compute_save/globalcolor, node frequency = 10^(loopdepth-1)): &effectTraversalDepth web = (2 inner refs x100 + 4 outer refs x10)/bucket 7 = 34.3, &effectTraversalNext = 210/7 = 30, each one-use inner constant/address (-5, -1, 1, &D_800C35EA, &D_8008B0D8) and arg0 = 100/7 = 14.29, group (u8, outer only) ~41/7 < 14.29. globalcolor takes candidates strictly by adjsave, so the target (arg0 s2, five 14.29 webs s3-s7, group fp, both traversal addresses rebuilt every use) needs the traversal webs below group: impossible while either web has any inner-loop reference (one inner ref alone is 14.29). So in the target's ucode the inner-loop depth reload / &next[depth] rebuild are NOT on the lda(effectTraversalDepth)/lda(effectTraversalNext) webs (isearchloop merges lda by symbol block + offset only, Q0255). Tried: canonical 'effectTraversalNext[effectTraversalDepth]' indexing (as in game_1104D0/game_DC6B0: full=106 but reloads depth instead of the target's sll/sra forwarding), the CONKER goto candidate (110), extern volatile s8 depth (no change: lda web stays). Next: find a declaration/view whose inner accesses use a different (symbol, offset) per site or a native non-lda access (Q0761 function-local static behaviour) while keeping the effectTraversalDepth relocations.
 void func_1515FDA0(s32 arg0) {
     ColourFramebufferEffect *effect;
     ColourFramebufferEffect **slot;
-    s32 enabled;
+    u8 enabled;
     u8 flags;
     u8 group;
+    s8 depth;
 
     for (group = 0; group < 2; group++) {
         effect = D_800DCF20[group].head;
-        effectTraversalDepth++;
+        depth = effectTraversalDepth + 1;
+        effectTraversalDepth = depth;
         if (effect != NULL) {
-            slot = &effectTraversalNext[effectTraversalDepth];
+            slot = &effectTraversalNext[depth];
             do {
                 *slot = effect->next;
                 flags = effect->payload[0];

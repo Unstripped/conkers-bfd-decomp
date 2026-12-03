@@ -1,4 +1,4 @@
-// func_150A1DA0 (src/game/game_CDE80.c): stage 3: full=259 text=259 reloc=0 shape=181 (D5C3, base deff6ac5; 402 = 402 insns now, frame 0x78 vs 0x60; needs GameCDE80Zone padA[2] -> s16 fieldA). New vs D5C (296): sn assigned before cs (target cs=field30 f12, sn=field2C f2), one s16 moved to the end of the declarations (8 s16 above the f32s puts fpx/tpz/zx/zy/zz at the target's frame-relative slots), and the switch cases end in break with ONE shared final return 1 (the target's L23CC 'li v0,1' before the epilogue; as1 turns case 0/1 branches into beql END; li v0,1) except case 3's inner return 1 after the last test (16-combo return/break grid: only this and m0010 give 402 insns). Remaining: fx (0x44) and tz (0x40) are uncoloured/split in the target (fx stored+reloaded in every case; (f32)dy cvt in f16, tz f18 with a 0x40 store in case 3) but coloured f16/f18 here with three spill temps 0x24-0x2C below zz (the 0x18 frame surplus); actor a0 (target a3: a0-a2 forbidden in its range, a3=0 for case 0 moves into the case block); s16 rz/ry/px/pz register layout in case 3 untested. Tried: separate fy var for the dy copy (no change), decl order sn/cs (no change). Files .scratch/D5C3/mda0.txt, fda0.txt, split1da0.sh (per-case insn counts).
+// func_150A1DA0 (src/game/game_CDE80.c): stage 3 (405 vs 401 insns) with 1 diagnostic FAKE: full=134 text=134 reloc=0 shape=76 (D8BK, base b8ef0230; needs GameCDE80Zone padA[2] -> s16 fieldA). Derived: the target frame 0x60 holds exactly 8 s16 + 12 f32 (64 bytes, no spill temps), so D5C3's 9th s16 'ry' is 'dy' reused (case 0 already reassigns dy); rz stays its own s16 (rz -> dz kills the (f32)dz copy-propagation into case 2's arm, fz then gets a home). Natural form (no FAKE): full=249, frame 0x70: one spill temp in case 3 for (f32)pz because tz (bit 110, adjsave 3.0) wins the FP tie against 197/201/214/274 and takes f18. Target: tz uncoloured (1 store at 0x40), fpz f18. A dead read 'if (tz && tz) {}' right after the entry return extends tz's range from entry and gives frame 0x60 with every home exact (fx 0x44 x10, tz 0x40 x1, fpx 0x38 x4, tpz 0x34 x3, zx/zy/zz). Natural source of tz's early liveness unknown (assignments of tz/t/fz/fx in the pad16 condition: 274-309). Remaining: actor in a0 vs target a3 (a0-a2 forbidden in the target's range; case 0 'move a3,zero' placement), case 0/2 cs/sn loads scheduled later (+2 load-delay nops each), case 1 dy arg register. cs-before-sn order 169 (worse). Literals none.
 /* Needs GameCDE80Zone.padA[2] (0xA) declared s16 fieldA (lh 0xA in case 2). */
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
@@ -26,11 +26,11 @@ s32 func_150A1DA0(GameCDE80Actor *actor, s32 arg1, s32 arg2) {
     f32 t;
     f32 zy;
     f32 zz;
-    s16 ry;
 
     if (((GameCDE80Zone *)arg1)->disabled == 1 || actor == NULL || arg1 == 0) {
         return 1;
     }
+    if (tz && tz) {} // FAKE: diagnostic: a read of tz from entry widens its live range so it loses the 3.0 FP tie (uncoloured, home 0x40) and fpz takes f18: frame 0x60 and every home as the target
     zx = ((GameCDE80Zone *)arg1)->x;
     dx = actor->x - zx;
     zy = ((GameCDE80Zone *)arg1)->y;
@@ -76,8 +76,8 @@ s32 func_150A1DA0(GameCDE80Actor *actor, s32 arg1, s32 arg2) {
                 fx = dy;
                 rz = tz * cs - fx * sn;
                 if (rz < ((GameCDE80Zone *)arg1)->fieldA + extra && -((GameCDE80Zone *)arg1)->fieldA - extra < rz) {
-                    ry = fx * cs + tz * sn;
-                    if (ry < ((GameCDE80Zone *)arg1)->field8 && ry > 0) {
+                    dy = fx * cs + tz * sn;
+                    if (dy < ((GameCDE80Zone *)arg1)->field8 && dy > 0) {
                         return 0;
                     }
                 }
@@ -104,11 +104,11 @@ s32 func_150A1DA0(GameCDE80Actor *actor, s32 arg1, s32 arg2) {
             fpx = py;
             pz = tpz * cs - fpx * sn;
             if (pz < 0 && rz >= 0) {
-                ry = fx * cs + tz * sn;
+                dy = fx * cs + tz * sn;
                 t = (f32)pz / (f32)(pz - rz);
                 if (fabsf((f32)px + t * (f32)(dx - px)) < (f32)((GameCDE80Zone *)arg1)->radius) {
                     py = fpx * cs + tpz * sn;
-                    t = (f32)py + t * (f32)(ry - py);
+                    t = (f32)py + t * (f32)(dy - py);
                     if (0.0f <= t && t < (f32)((GameCDE80Zone *)arg1)->field8) {
                         return 0;
                     }

@@ -1,10 +1,10 @@
-// func_1513D6FC (src/game/game_169510.c): stage 3: full=165 text=165 reloc=0 shape=203 (code unchanged from previous draft); frame 0xB0 vs 0xC0, 254 vs 265 insns. Target hoists z-part (z*slopeZ, fabsf(z), sqrtf(z*z+zy*zy)) above the x-branch into SPILL TEMPS 0x2C/0x28/0x24 (isops; lowest local 0x30, so 36 local words). Round-3 findings: (1) named zabs=fabsf(z)/zlen=sqrtf() locals are never copy-propagated because cfe routes intrinsic results through the f0 return-register var (ustr{f0}{uabs}; zabs:=f0), so they keep homes; (2) zy=z*slopeZ used both in the pre-branch sqrt and in the z-arm becomes an isop temp like the target (variant 'zs = fabsf(z)/sqrtf(...)' pre-branch, then if(z!=0){zy2=zy;zs2=zs}: full=258, but the division stays pre-branch); (3) a single-use pre-branch def (zy only used in the z-arm) is sunk into the arm (Q1144); (4) target materialises every 0.0 with its own mtc1 and compares var-first, while all 0.0f/int-0 spellings here form one coloured zero web (c.eq.s zero-first) -> try distinct zero spellings (Q0473). x-arm inline 'fabsf(x)/sqrtf(x*x+xy*xy)' reproduces the target's abs.s fv1 / sqrt fv0 / div form.
+// func_1513D6FC (src/game/game_169510.c): stage 3: full=165 text=165 reloc=0 shape=203 (D8AE: code unchanged, callees renamed to byteAngleSin/triangleGetBasis/vec3Normalize); frame 0xB0 vs 0xC0. D8AE tried: if/else + trailing return (no change), out[0],out[1],out[2] store order (237, shape 95 better), x/z rename with function-scope zabs/zlen (268), in-arm fabsf/sqrtf (266), zero spellings 0/0.0f/if(x) (252-304), pad[3] before xy (225, homes move but 0x2C/0x28/0x24 spill temps still not produced), register storage on block locals (no change). Target spills fabsf(z)/sqrtf(z*z+zy*zy) (and zy in part 2) to temps 0x2C/0x28/0x24 below the named locals; ours keeps them as named block-local homes. Next: get the z-part as isop temps (expression form, not named locals) while keeping the sqrt above the x-branch.
 f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(sqrtf, fabsf)
 s32 func_1510E388(s16 **, s16 (*)[3], f32 *, f32 *);
-s32 func_15144E80(void *, void *, void *, void *);
-s32 func_15145128(Vec3f *, Vec3f *, f32 *, f32 *);
+s32 triangleGetBasis(void *, void *, void *, void *);
+s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 
 s32 func_1513D6FC(void *arg0, s16 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     f32 slopeX;
@@ -29,8 +29,8 @@ s32 func_1513D6FC(void *arg0, s16 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, 
     f32 *out = arg0;
 
     if ((u8)arg6 != 0) {
-        sinA = func_151423D8(arg1 - 0x40);
-        cosA = func_151423D8(arg1);
+        sinA = byteAngleSin(arg1 - 0x40);
+        cosA = byteAngleSin(arg1);
         ax = arg2 * cosA;
         az = arg3 * cosA;
         if (func_1510E388((s16 **)arg4, (s16 (*)[3])arg5, &slopeX, &slopeZ) == 0) {
@@ -92,15 +92,15 @@ s32 func_1513D6FC(void *arg0, s16 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, 
         }
         return 1;
     }
-    s = func_151423D8(arg1 - 0x40);
-    c = func_151423D8(arg1);
-    if (func_15144E80((void *)arg5, &right, &forward, &up) == 0) {
+    s = byteAngleSin(arg1 - 0x40);
+    c = byteAngleSin(arg1);
+    if (triangleGetBasis((void *)arg5, &right, &forward, &up) == 0) {
         return 0;
     }
-    if (func_15145128(&right, &right, &length, &inverse) == 0) {
+    if (vec3Normalize(&right.x, &right.x, &length, &inverse) == 0) {
         return 0;
     }
-    if (func_15145128(&forward, &forward, &length, &inverse) == 0) {
+    if (vec3Normalize(&forward.x, &forward.x, &length, &inverse) == 0) {
         return 0;
     }
     out[0] = arg2 * c * right.x + arg2 * s * forward.x;

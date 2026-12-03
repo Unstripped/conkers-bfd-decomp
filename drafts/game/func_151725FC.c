@@ -1,4 +1,4 @@
-// func_151725FC (src/game/game_19F150.c): stage 3: full=220 text=216 reloc=0 shape=55; frame 0xC8/extra fs reg vs 0xA8 (fs0/fs1=arg2/arg3 only). Structure right: f32 v[6] at sp74, 3-iter i-loop, tail is 4-iter loop IDO fully unrolls (that makes arg2/arg3 promote to fs0/fs1), c1=c2=const (fv1/fa0 pair), sqrtf intrinsic. Needs ~19 declared locals (7 above v, 2 below, 2 above sp58, 3 above scale, 1 above sp40, 4 below); def arg7 must be s32 (file decl conflicts with u8) and read via (u8)
+// func_151725FC (src/game/game_19F150.c): stage 3: full=159 text=159 reloc=0 shape=49 (D8AK; was 220); frame 0xB0 vs 0xA8, 342 vs 346 insns. Fixed: v[2] is the OLD t (target 'mov.s ft4,ft5' copy z, v[5] = new t; the old draft stored the new t), y scalar for '-y - y' (local array elements are never forwarded, Q1434/Q0907: every target register use of a v[] value is a scalar in source, every target reload is a v[k] read), 7 named words above v (pad[5] + z + y; v at sp+0x74 like the target). Left: (1) target keeps 'sp64 * 0.0' as a mul.s with the v[0]=0 register but folds the 0*0 of len0; ours folds sp64*0 whether 0 is a literal or a constant-assigned local (no sp64 load before the prod test); (2) d is spilled to its home in ours, fa0 in the target; (3) 3 uopt temp words vs the target's 2 (removing one pad word gives 0xA8 but shifts every named offset by 4, full 154); (4) tail loop: target LFTR keeps an arg0 Vtx-offset counter (stride 16, slti 64) with tbl strength-reduced separately ('move v0,a1'); tbl[i*2] gives a stride-4 counter, a walking 'tbl += 2' gives stride 16 but loses the copy (full 165); a Vtx struct view for arg0 changes nothing; (5) second tail statement loads tbl[2i] before tbl[2i+1] (target the reverse). Variants in .scratch/D8AK/f25/.
 s32 func_1510E388(s32, s32, f32 *, f32 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
@@ -11,6 +11,9 @@ extern s16 D_800A6FE0[];
 extern s16 D_800A6FF0[];
 
 s32 func_151725FC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7) {
+    s32 pad[5];
+    f32 z;
+    f32 y;
     f32 v[6];
     f32 len0;
     f32 len1;
@@ -36,10 +39,12 @@ s32 func_151725FC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
         return 0;
     }
     t = (f32)-scale;
+    z = t;
     v[0] = 0.0f;
     d = -t - t;
-    v[1] = (t * sp68) + (sp64 * v[0]);
-    prod = (2.0f * d) + (2.0f * sp68 * (-v[1] - v[1]));
+    y = (t * sp68) + (sp64 * 0.0f);
+    v[1] = y;
+    prod = (2.0f * d) + (2.0f * sp68 * (-y - y));
     if (prod == 0.0f) {
         prod = D_800A7144;
     }
@@ -50,8 +55,8 @@ s32 func_151725FC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
     } else {
         t = (v[4] - (sp64 * v[3])) / sp68;
     }
-    v[2] = t;
-    len0 = (t * t) + ((v[0] * v[0]) + (v[1] * v[1]));
+    v[2] = z;
+    len0 = (z * z) + ((0.0f * 0.0f) + (v[1] * v[1]));
     if (D_800A7148 < len0) {
         len0 = D_800A7148;
     }

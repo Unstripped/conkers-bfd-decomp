@@ -1,10 +1,10 @@
-// func_1503A830 (src/game/game_64120.c): stage 3: full=722 text=723 reloc=12 shape=136 (deadsweep; 947 vs 950 insns, frame 0xF8 and jump-table switch/case layout match, whole-function structure/call order/field logic complete and semantically checked against the asm). Remaining: (1) mode if-chain scheduling: target hoists 'li t1,3' + 'lui v1,hi(frameTicks)' into the head block before 'bnez mode', multu uses one shared 3-register web (modes 0,3,4); ours defers li and splits the web; (2) D_800C3FE8/EC share one 'lui at' in the target (ours: separate lui; D_800C3FF0 as a separate extern scored better than [2]); (3) pitch0 (0xC8) is a register piece (ft5) across the flagB block and the clamp region with sunk write-backs (cur local helped 171->145 norm lines, extending it into the clamp region was worse); clamp constants -45/45/-15 held in fa0/ft4/fa1 across the four clamps and the divisions in the target, ours rematerialises them; zero constants: target does mtc1 zero per compare / per bone store (4 separate webs), ours shares one web; (4) timer a->timer: target uses a single a0 web (lhu a0; bnez a0; nop; reload in the then-arm), ours a2+move a0; (5) mode 1: 'v1=30' goes into the beqz delay slot and both arms store 'sb zero,0x284' (b with sb in delay), ours hoists/merges the store; (6) ring phase (first lw t7 vs t6, type t0/arg5 t1/doCall v1/boneIdx a1/bone a3). Needs 4 unused frame-word pad locals (mode,timer,amp,padB) for the 0xF8 frame (target has 8 unused homes below scale 0x64 and 6 between pitch0 and x), all FAKE-class. Switch: IDO emits a jump table (reviewed rodata: 31-entry table after the 57.29 literal; extent assertion trips in fdiff until placed). Locals declared in target slot order: type F4, boneIdx F0, doCall EC, arg5 E8, bone E4, d[3] D8, yaw1 D4, yaw0 D0, pitch1 CC, pitch0 C8, outA-D+goal+diff, x y z (AC A8 A4), maxStep A0, flags 94 90 8C 84 80, hi 74, sinv 70, scale 64.
-typedef struct Game64120A830Info {
+// func_1503A830 (src/game/game_64120.c): stage 3: full=727 text=724 reloc=16 shape=141 (D8BU re-score at base 074e617b, earlier 722; types renamed D8BUA830*, actors[].output -> .matrices for the base's Game64120Record). 947 vs 950 insns, frame 0xF8. LEVER (tested in a copy): the target's shared 'lui at' for D_800C3FE8[0]/[1] needs the TU to DEFINE D_800C3FE8 ('f32 D_800C3FE8[3];' instead of the extern: [0]/[1] then share the lui exactly as the target, full 727->723, reloc 16->14) -> .bss carve at 0x800C3FE8 for game_64120. Spill-slot diagnosis (uopt spilltemps emulation, .scratch/D8BU/st.py): named cfe area 176 + 4 item slots = Mmt 192 in both; the target spills its a0 items (0x1503AB3C/0x1503AB9C region) together at sp+60, the $f2 item at sp+56 and the t5 item at sp+64, leaving sp+68 (item slot 0) to a never-spilled low-bit item; ours puts the first a0 item and the $f2 item in slot 0 (sp+68), so the target has one more low-bit item overlapping both (or ours one fewer). Ring: target's first ring temp is t7 (t6 uopt-coloured) and the flag constants 8/1/1/1/1 take t3,t4,t5,t6,t9; ours t6 first and t7,t3,t9,t4,t8. Earlier notes (mode if-chain li t1,3 + lui frameTicks hoist, pitch0 register piece, clamp constants, timer web, mode-1 sb zero arms) still apply.
+typedef struct D8BUA830Info {
     u8 pad0[0x2C];
     s8 limit[4];
-} Game64120A830Info;
+} D8BUA830Info;
 
-typedef struct Game64120A830Actor {
+typedef struct D8BUA830Actor {
     u8 pad0[4];
     u8 type;
     u8 pad5[0x7F];
@@ -28,7 +28,7 @@ typedef struct Game64120A830Actor {
     u8 flags2FB;
     u8 pad2FC[0x20];
     u8 *target;
-} Game64120A830Actor;
+} D8BUA830Actor;
 
 extern s32 frameTicks;
 extern u8 drawBufferIndex;
@@ -41,11 +41,11 @@ extern f32 D_800986DC;
 extern f32 D_800986E0;
 extern f32 D_800986E4;
 extern f32 D_800986E8;
-extern Game64120A830Info *D_800D1C90[];
+extern D8BUA830Info *D_800D1C90[];
 s32 func_15022024(f32 *, f32 *, s32, s32);
 void *func_1503195C(void *, s32, s32);
 
-void func_1503A830(Game64120A830Actor *a) {
+void func_1503A830(D8BUA830Actor *a) {
     s32 type;
     s32 boneIdx;
     s32 doCall;
@@ -67,7 +67,7 @@ void func_1503A830(Game64120A830Actor *a) {
     f32 z;
     s32 maxStep;
     s32 lo;
-    Game64120A830Info *info;
+    D8BUA830Info *info;
     s32 flagE;
     s32 flagD;
     s32 flagC;
@@ -144,7 +144,7 @@ void func_1503A830(Game64120A830Actor *a) {
     if (doCall != 0) {
         func_150379DC(D_800C3FE8, boneIdx, boneIdx, (Game64120Record *)a - actors, 90.0f, arg5, 0);
     }
-    bone = (f32 *)((u8 *)actors[(Game64120Record *)a - actors].output + (boneIdx << 6));
+    bone = (f32 *)((u8 *)actors[(Game64120Record *)a - actors].matrices + (boneIdx << 6));
     bone[15] = 1.0f;
     bone[11] = 0;
     bone[7] = 0;

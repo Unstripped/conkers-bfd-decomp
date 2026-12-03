@@ -1,5 +1,5 @@
-// func_15085430 (src/game/game_B21B0.c): stage 4: full=80 text=76 reloc=0 shape=15; frame 0x80 and stack slots match; only as1 scheduling of float const lui/mtc1 and f14/f2C stores plus FP reg numbering (zero f0 vs f2) and post-loop lw v0,0x31C order differ; tried ABCabc statement permutations, scope barriers (change frame), inner local (worse)
-typedef struct T4B21B0Inner {
+// actorPlaceAtEntry (src/game/game_B21B0.c): stage 4: full=41 text=43 reloc=0 shape=0 (with one deadsweep FAKE; park C alone full=75 shape=15; 3 deadsweep FAKEs reach full=31 shape=0). D8AH diagnosis (uopt_trace/ucode): two independent rules. (A) FP colouring: without a uopt block boundary between the f40 statement and arg0->fB8 = ..., uopt makes the pre-loop read arg0->f18 (f30 = f18) part of the global arg0->f18 candidate ($f2, also the post-loop f180/f1CC reads) so 0.0f gets $f0 and every FP temp shifts; the target reads it into a ugen temp ($f6) and gives f18 $f0 / 0.0f $f2. A code-free boundary there (deadsweep: if (D_800D18A8 == 0) {} after the f40 line) makes every FP register match (shape 0); no natural form found (scope block around the angle statements, for-loop init, u16 angle: no). (B) angle: target ucode keeps the u8 load of sp6A in uopt $v1 and angle = v1 << 8 in uopt $v0 (lbu v1; sll v0,v1,8); ours copy-propagates angle's def into the s7A store, CSEs the whole shift into $v1 and copies it to $v0 (ugen: lbu $3; sll $9,$3,8; move $3,$9; move $2,$3), as1 coalesces to ring t1 and every later ring register is one off. Tried: angle = sp6A; angle <<= 8; separate u8 rotation local (packed or not; frame 0x88 when unpacked); per-use sp6A << 8 (reloads sp6A after each arg0 store: sp6A is address-taken); angle def moved before the f14 block / after the call (worse). Needed: C where the sp6A load itself is the CSE'd value and angle stays a variable (not copy-propagated).
+typedef struct GameB21B0ActorInner {
     u8 pad0[0x23];
     u8 f23;
     u8 pad24[0x78 - 0x24];
@@ -10,9 +10,9 @@ typedef struct T4B21B0Inner {
     s16 f118;
     u8 pad11A[0x19B - 0x11A];
     u8 f19B;
-} T4B21B0Inner;
+} GameB21B0ActorInner;
 
-typedef struct T4B21B0Actor {
+typedef struct GameB21B0Actor {
     u8 pad0[0x14];
     f32 f14;
     f32 f18;
@@ -51,27 +51,27 @@ typedef struct T4B21B0Actor {
     u16 s2F8;
     u8 pad2FA[0x318 - 0x2FA];
     s32 f318;
-    T4B21B0Inner *inner;
-} T4B21B0Actor;
+    GameB21B0ActorInner *inner;
+} GameB21B0Actor;
 
-typedef struct T4B21B0Desc {
-    T4B21B0Actor *actor;
+typedef struct GameB21B0Desc {
+    GameB21B0Actor *actor;
     u8 byte;
-} T4B21B0Desc;
+} GameB21B0Desc;
 
 void func_15084D70(s32, s32, s32, void *, void *, void *, void *, void *, void *, s32, s32 *);
-void func_1506AD30(void *, s32, s32);
+void actorRunEventTimeline(void *, s32, s32);
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
-void func_1505D6F0(void *, s32);
+void actorCollideWithActors(void *, s32);
 void func_15005818(s32, void *, void *);
-void func_15169040(void *, s32);
-extern u8 D_800BE616;
-extern u8 D_800C3E78;
-extern u8 D_800CC2D0[];
-extern void *D_800D154C;
+void effectBroadcastAll(void *, s32);
+extern u8 multiplayerActive;
+extern u8 currentActorIndex;
+extern u8 actors[];
+extern void *currentActor;
 extern u8 D_800D18A8;
 
-void func_15085430(T4B21B0Actor *arg0, s32 arg1, s32 arg2) {
+void actorPlaceAtEntry(GameB21B0Actor *arg0, s32 arg1, s32 arg2) {
     s16 sp78[3];
     u8 sp6C[12];
     u8 sp6B;
@@ -80,17 +80,17 @@ void func_15085430(T4B21B0Actor *arg0, s32 arg1, s32 arg2) {
     s32 sp60;
     void *savedActor;
     s32 savedIndex;
-    T4B21B0Desc desc;
+    GameB21B0Desc desc;
     s32 angle;
 
     func_15084D70(arg0->f127, arg1, D_800D18A8, sp78, sp6C, &sp6B, &sp6A, &sp60, &sp64, arg2, 0);
-    savedActor = D_800D154C;
-    savedIndex = D_800C3E78;
-    D_800D154C = arg0;
-    D_800C3E78 = ((u8 *)arg0 - D_800CC2D0) / 0x32C;
-    func_1506AD30(arg0, 0x44480000, 1);
-    D_800D154C = savedActor;
-    D_800C3E78 = savedIndex;
+    savedActor = currentActor;
+    savedIndex = currentActorIndex;
+    currentActor = arg0;
+    currentActorIndex = ((u8 *)arg0 - actors) / 0x32C;
+    actorRunEventTimeline(arg0, 0x44480000, 1);
+    currentActor = savedActor;
+    currentActorIndex = savedIndex;
     arg0->f14 = sp78[0];
     arg0->f18 = sp78[1];
     arg0->f1C = sp78[2];
@@ -102,6 +102,7 @@ void func_15085430(T4B21B0Actor *arg0, s32 arg1, s32 arg2) {
     arg0->s78 = angle;
     arg0->s76 = angle;
     arg0->f40 = (f32)(s16)(angle + 0x4000) * 0.0054931640625f;
+    if (D_800D18A8 == 0) {}  // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
     arg0->fB8 = (sp6B * 0x168) >> 8;
     while (arg0->fB8 > 180.0f) {
         arg0->fB8 -= 360.0f;
@@ -120,8 +121,8 @@ void func_15085430(T4B21B0Actor *arg0, s32 arg1, s32 arg2) {
     arg0->f170 = 0.0f;
     if (arg0->f127 != 0xFF) {
         arg0->inner->f23 = sp64;
-        if (D_800BE616 != 0 && D_800D18A8 != 0) {
-            func_1505D6F0(arg0, ((u8 *)arg0 - D_800CC2D0) / 0x32C);
+        if (multiplayerActive != 0 && D_800D18A8 != 0) {
+            actorCollideWithActors(arg0, ((u8 *)arg0 - actors) / 0x32C);
         }
         if (arg0->inner->f78 == 0) {
             if (arg0->inner->f19B != 4 && arg0->inner->f19B != 7) {
@@ -136,5 +137,5 @@ void func_15085430(T4B21B0Actor *arg0, s32 arg1, s32 arg2) {
     }
     desc.actor = arg0;
     desc.byte = arg0->f3B;
-    func_15169040(&desc, 4);
+    effectBroadcastAll(&desc, 4);
 }

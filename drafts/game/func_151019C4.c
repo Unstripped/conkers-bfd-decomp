@@ -1,5 +1,5 @@
-// func_151019C4 (src/game/game_12E540.c): stage 3: full=307 text=307 reloc=0 shape=42; frame 0xD0 and .text size 3776 equal to target, s0 only; remaining: int ring phase (sll t3 vs t2), move v0,zero hoisted into flags beqz delay (target keeps tail block, L38 needs 2nd predecessor), FP colours f12/f2 swapped, zero consts (target 4 separate mtc1 zero), lengthSq reload; state/slot/source are word-less pointer locals
-typedef struct D2H2BeamState {
+// func_151019C4 (src/game/game_12E540.c): stage 3 (D8AY): full=65 text=65 reloc=0 shape=17 (360 vs 363 insns, frame 0xD0/s0 equal). D8AY fixed the return-NULL delay slot: target's final return-NULL label had 2 predecessors at as1 (as1probe noop-before-label probe 68->65); a scope ending right after 'return result;' supplies it: 'u8 *slot;' declared at the top of the 'if (state->flags & 1) {' block (its .endb after the b $ret is a fall-through predecessor), so as1 no longer hoists 'move v0,zero' into the beqz delay. Rejected: goto end (uopt threads the jump-only else block away), restructured single if/|| (as1 turns early exits into branch-likely), else{return NULL} tail. Remaining (all uopt colouring): target colours sideX f14 in BOTH arms (zero arm 'mtc1 zero,f14', separate mtc1 zero for sideY/sideZ stored per arm) with priority above the nz cross item, so nz (adj 2.0 here, f18) spills to temp 60(sp) and nx/ny take f16/f18; here nz/ny/nx take f18/f16/f14, the sides are uncoloured in the arms (one 0.0 candidate in f0) and lengthSq/sides lose; reach: target splits reach's range so the else arm 'reach = state->length' goes straight to its home (lwc1 f8; swc1 f8,104) and the then-arm stores f12 at its end, here reach stays f12 through the join (store in the call delay slot); u0/u1 v1/a0 swap. Next: get sideX's range coloured before nz (uopt_trace -l 5: sides are split 152->311.. with adj 0.6; nz 146 adj 2.0).
+typedef struct D8AYBeamState {
     u8 *owner;
     u8 pad4[0x1E];
     u8 slot;
@@ -13,31 +13,31 @@ typedef struct D2H2BeamState {
     f32 phase;
     u8 pad54[4];
     f32 u;
-} D2H2BeamState;
-typedef struct D2H2Beam {
+} D8AYBeamState;
+typedef struct D8AYBeam {
     u8 pad0[0x34];
     Vec3f start;
     Vec3f end;
     u8 pad4C[0x74];
     u8 matrix[0x40];
     u8 *buffers[4];
-    D2H2BeamState state;
-} D2H2Beam;
-typedef struct D2H2Vertex {
+    D8AYBeamState state;
+} D8AYBeam;
+typedef struct D8AYVertex {
     s16 x, y, z, flag, u, v;
     u8 attributes[4];
-} D2H2Vertex;
+} D8AYVertex;
 
 void *func_10022EC0(void *, const void *, u32);
-void func_151D5D60(void *, s16, s32, void **, u8 *);
-s32 func_15144B34(s32);
-void func_15145548(void *, void *, void *, void *, s32);
+void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
+s32 cameraGetPosition(s32);
+void segmentClosestPoint(void *, void *, void *, void *, f32 *);
 f32 func_15047D60(f32);
 extern f32 D_800A2288;
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-void *func_151019C4(D2H2Beam *arg0, s16 arg1) {
+void *func_151019C4(D8AYBeam *arg0, s16 arg1) {
     f32 wave;
     void *vertices;
     void *result;
@@ -45,16 +45,16 @@ void *func_151019C4(D2H2Beam *arg0, s16 arg1) {
     Vec3f edge;
     Vec3f nearest;
     f32 dx, dy, dz;
-    Vec3f side;
+    f32 sideZ;
+    f32 sideY;
+    f32 sideX;
     f32 lengthSq;
     s32 u0, u1;
     Vec3f start;
     Vec3f end;
     f32 reach;
     u8 fresh;
-    D2H2BeamState *state;
-    u8 *slot;
-    u8 *source;
+    D8AYBeamState *state;
 
     state = &arg0->state;
     if (arg1 == arg0->state.slot) {
@@ -63,20 +63,21 @@ void *func_151019C4(D2H2Beam *arg0, s16 arg1) {
         }
     }
     if (state->flags & 1) {
-        func_151D5D60(arg0->buffers, arg1, 0x40, &vertices, &fresh);
+        u8 *slot;
+
+        doubleBufferAcquire(arg0->buffers, arg1, 0x40, &vertices, &fresh);
         result = vertices;
         if (vertices != NULL) {
             if (fresh != 0) {
                 slot = (u8 *)arg0;
                 slot += arg1 * 4;
-                source = (u8 *)arg0 + 0xC0;
-                func_10022EC0(*(void **)(slot + 0x100), source, 0x40);
-                func_10022EC0(*(u8 **)(slot + 0x100) + 0x40, source, 0x40);
+                func_10022EC0(*(void **)(slot + 0x100), (u8 *)arg0 + 0xC0, 0x40);
+                func_10022EC0(*(u8 **)(slot + 0x100) + 0x40, (u8 *)arg0 + 0xC0, 0x40);
             }
         } else {
             return NULL;
         }
-        camera = (f32 *)func_15144B34(arg1);
+        camera = (f32 *)cameraGetPosition(arg1);
         reach = D_800A2288;
         start = arg0->start;
         if (reach < state->length) {
@@ -94,7 +95,7 @@ void *func_151019C4(D2H2Beam *arg0, s16 arg1) {
             edge.z = end.z - start.z;
             reach = state->length;
         }
-        func_15145548(&start, &edge, camera, &nearest, 0);
+        segmentClosestPoint(&start, &edge, camera, &nearest, 0);
         dx = nearest.x - camera[0];
         dy = nearest.y - camera[1];
         dz = nearest.z - camera[2];
@@ -102,56 +103,62 @@ void *func_151019C4(D2H2Beam *arg0, s16 arg1) {
                    (edge.z * dx - dz * edge.x) * (edge.z * dx - dz * edge.x) +
                    (edge.x * dy - dx * edge.y) * (edge.x * dy - dx * edge.y);
         if (lengthSq == 0) {
-            side.y = 0.0f;
-            side.z = 0.0f;
-            side.x = 0.0f;
+            sideX = 0.0f;
+            sideY = 0.0f;
+            sideZ = 0.0f;
         } else {
             f32 inv = state->width / sqrtf(lengthSq);
-            side.x = (edge.y * dz - dy * edge.z) * inv;
-            side.y = (edge.z * dx - dz * edge.x) * inv;
-            side.z = (edge.x * dy - dx * edge.y) * inv;
+            sideX = (edge.y * dz - dy * edge.z) * inv;
+            sideY = (edge.z * dx - dz * edge.x) * inv;
+            sideZ = (edge.x * dy - dx * edge.y) * inv;
         }
         wave = func_15047D60(state->phase);
-        u0 = (s32)state->u;
-        u1 = (s32)(state->u + reach * (state->baseWidth + state->waveWidth * wave));
+        {
+            f32 width = state->baseWidth + state->waveWidth * wave;
+
+            u0 = (s32)state->u;
+            u1 = (s32)(state->u + reach * width);
+        }
         if (u1 >= 0x8000 || u0 < -0x8000) {
             s32 t = u0;
+
+            u1 -= u0;
             while (t > 0x2000) {
                 t -= 0x2000;
             }
             while (t < 0) {
                 t += 0x2000;
             }
-            u1 = t + (u1 - u0) - 0x8000;
             u0 = t - 0x8000;
+            u1 += u0;
         }
-        ((D2H2Vertex *)vertices)->x = (s32)(end.x + side.x);
-        ((D2H2Vertex *)vertices)->y = (s32)(end.y + side.y);
-        ((D2H2Vertex *)vertices)->z = (s32)(end.z + side.z);
-        ((D2H2Vertex *)vertices)->v = 0;
-        ((D2H2Vertex *)vertices)->u = u1;
-        ((D2H2Vertex *)vertices)->flag = 0;
-        vertices = (D2H2Vertex *)vertices + 1;
-        ((D2H2Vertex *)vertices)->x = (s32)(end.x - side.x);
-        ((D2H2Vertex *)vertices)->y = (s32)(end.y - side.y);
-        ((D2H2Vertex *)vertices)->z = (s32)(end.z - side.z);
-        ((D2H2Vertex *)vertices)->v = 0x7C0;
-        ((D2H2Vertex *)vertices)->u = u1;
-        ((D2H2Vertex *)vertices)->flag = 0;
-        vertices = (D2H2Vertex *)vertices + 1;
-        ((D2H2Vertex *)vertices)->x = (s32)(start.x - side.x);
-        ((D2H2Vertex *)vertices)->y = (s32)(start.y - side.y);
-        ((D2H2Vertex *)vertices)->z = (s32)(start.z - side.z);
-        ((D2H2Vertex *)vertices)->v = 0x7C0;
-        ((D2H2Vertex *)vertices)->u = u0;
-        ((D2H2Vertex *)vertices)->flag = 0;
-        vertices = (D2H2Vertex *)vertices + 1;
-        ((D2H2Vertex *)vertices)->x = (s32)(start.x + side.x);
-        ((D2H2Vertex *)vertices)->y = (s32)(start.y + side.y);
-        ((D2H2Vertex *)vertices)->z = (s32)(start.z + side.z);
-        ((D2H2Vertex *)vertices)->v = 0;
-        ((D2H2Vertex *)vertices)->u = u0;
-        ((D2H2Vertex *)vertices)->flag = 0;
+        ((D8AYVertex *)vertices)->x = (s32)(end.x + sideX);
+        ((D8AYVertex *)vertices)->y = (s32)(end.y + sideY);
+        ((D8AYVertex *)vertices)->z = (s32)(end.z + sideZ);
+        ((D8AYVertex *)vertices)->v = 0;
+        ((D8AYVertex *)vertices)->u = u1;
+        ((D8AYVertex *)vertices)->flag = 0;
+        vertices = (D8AYVertex *)vertices + 1;
+        ((D8AYVertex *)vertices)->x = (s32)(end.x - sideX);
+        ((D8AYVertex *)vertices)->y = (s32)(end.y - sideY);
+        ((D8AYVertex *)vertices)->z = (s32)(end.z - sideZ);
+        ((D8AYVertex *)vertices)->v = 0x7C0;
+        ((D8AYVertex *)vertices)->u = u1;
+        ((D8AYVertex *)vertices)->flag = 0;
+        vertices = (D8AYVertex *)vertices + 1;
+        ((D8AYVertex *)vertices)->x = (s32)(start.x - sideX);
+        ((D8AYVertex *)vertices)->y = (s32)(start.y - sideY);
+        ((D8AYVertex *)vertices)->z = (s32)(start.z - sideZ);
+        ((D8AYVertex *)vertices)->v = 0x7C0;
+        ((D8AYVertex *)vertices)->u = u0;
+        ((D8AYVertex *)vertices)->flag = 0;
+        vertices = (D8AYVertex *)vertices + 1;
+        ((D8AYVertex *)vertices)->x = (s32)(start.x + sideX);
+        ((D8AYVertex *)vertices)->y = (s32)(start.y + sideY);
+        ((D8AYVertex *)vertices)->z = (s32)(start.z + sideZ);
+        ((D8AYVertex *)vertices)->v = 0;
+        ((D8AYVertex *)vertices)->u = u0;
+        ((D8AYVertex *)vertices)->flag = 0;
         return result;
     }
     return NULL;

@@ -1,5 +1,5 @@
-// func_1513FAB4 (src/game/game_169510.c): stage 5: full=386 text=386 reloc=0 shape=64; frame 0x98 and saved set (s0, ra) match, ugen spill shuffles at 0x28/0x2C/0x34/0x38 match, 341 vs 336 insns. Written from matched func_150D2D6C (game_FFBA0.c). REQUIRES the file prototype at the FA2C/FA70 callers to become 'extern void *func_1513FAB4(void *, s32, f32 *, s16)' (target returns result; game_1EB6C0.c already declares void *). Remaining: FP ring f4/f6 swapped from the first load (width*scale[0]), &fresh colour t4 vs t5, and the flag==0 / later vertex blocks reload vertices (lw 0x94) where target keeps t1/t8/t9 pointer copies; vertex order per flag is right.
-s32 func_15144B34(s32);
+// func_1513FAB4 (src/game/game_169510.c): stage 5: full=386 (D8BS addendum) Ring-start test: with the callers' prototype and FAB4 both returning void (test only), FAB4's first temp (&fresh) becomes t2 instead of t5 (target t4). So the callee's return type at the FA2C/FA70 call sites (and the call results inside FAB4) moves the ugen ring start that is carried across functions in the TU. Search the result/prototype forms (void * vs s32 vs void at FA2C/FA70; cameraGetPosition/doubleBufferAcquire return types) for the one that starts FAB4 at t4, and gate with whole-file fdiff. | stage 5: full=386 text=386 reloc=0 shape=64 (D8BS lever pass, base 9b59b897; whole-file copy is 4 insns longer: 18304 vs 18288 bytes). REQUIRES the file prototype 'extern void *func_1513FAB4(void *, s32, f32 *, s16)' at the FA2C/FA70 callers (checked: FA2C/FA70 still match with it). Diagnosis: uopt's output (as1probe ucode) has an explicit 'lod vertices' (home 0x94, address-taken) before every vertex store in BOTH branches; the target's no-reload runs (flag!=0 v2-v4 kept in t1/t8/t9, vertices+16/+32/+48 precomputed) and its reloads (flag==0 v3/v4) are ugen store-to-load forwarding of the 'sw vertices' value, which lasts only until the  FIFO ring reuses that register (Q1661). Ours has the same two patterns but in the OTHER branch (flag!=0 partial, flag==0 full), and the ring is off by one from the function start (&fresh is t5, target t4; reduced TU/deadsweep starts at t7, so deadsweep scores do not show the ring: gate with whole-file fdiff). The ring start is not from F114's park (same t5 under --non-matching) and uopt colours no t-register; the next step is to find the cfe/ugen construct that shifts the ring by one before the first temp (Q0450: an unused non-void call result takes a ring temp; test the prototype/result forms at FA2C/FA70 and in FAB4's own calls, e.g. cameraGetPosition s32 vs void *). Swapping the branches (if ((u8)arg1 == 0)) re-lays out the blocks (432).
+s32 cameraGetPosition(s32);
 void func_150AD8B0(f32 *, f32 *, f32 *);
 
 #define S169510_OWNER ((Game169510ScaledOwner *)arg0)
@@ -18,7 +18,7 @@ void *func_1513FAB4(void *arg0, s32 arg1, f32 *arg2, s16 arg3) {
     f32 width;
     u8 fresh;
 
-    func_151D5D60(S169510_OWNER->buffers, arg3, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(S169510_OWNER->buffers, arg3, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {
@@ -28,7 +28,7 @@ void *func_1513FAB4(void *arg0, s32 arg1, f32 *arg2, s16 arg3) {
     } else {
         return NULL;
     }
-    camera = (Vec3f *)func_15144B34(arg3);
+    camera = (Vec3f *)cameraGetPosition(arg3);
     width = S169510_OWNER->width * arg2[0];
     length = S169510_OWNER->height * arg2[1];
     delta.x = S169510_OWNER->rx - S169510_OWNER->x;

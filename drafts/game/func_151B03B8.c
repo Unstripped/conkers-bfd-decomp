@@ -1,12 +1,13 @@
-// func_151B03B8 (src/game/game_1DD500.c): stage 3: full=343 text=245 reloc=8 shape=153 (n=438 vs 428, frame 0x198 vs 0x178, saves s0-s8/f20-f30 vs s0-s5/f20-f26); draft unchanged by D3T. LEVER kept: func_151D9B8C(u8,f32,u8,s32,f32*,s16,u8,u8,u8,u8,s32). D3T trace (-l 5, lever applied): 39 CFG nodes, loop body nodes loopdepth 2 (nodes 12-13 inside the loop at depth 1 = early-return blocks), single-use loop constants coloured into f22-f28 with adjsave 2.0. Next: compare node count / firstUseCost (curstaticno*0.25, clamp 4..60) against target, and look for a prototype mismatch on the loop callees (func_15143874, func_15046C80) as in func_1507EFD0 (callee declared with an extra param).
-typedef struct D3PBurstActor {
+// func_151B03B8 (src/game/game_1DD500.c): stage 3: full=215 text=234 reloc=8 shape=153 (438 vs 428 lines; frame 0x198 vs 0x178; saves s0-s8/f20-f30 vs s0-s5/f20-f26). D8BL (base f6e652df): draft adapted to current names (collisionHitFromState, particleBurstEmit, randomU32, randomUnitFloat, yawRadiusToXZOffset, collisionFindGround, particleSplatSpawn). The earlier full=343 came from implicit declarations: collisionFindGround and particleSplatSpawn are declared in game_1DD500.c only below this function (line ~533: `s32 collisionFindGround(f32 *, u16, f32, void *); void particleSplatSpawn(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);`), so the draft's calls were K&R implicit (float args promoted to double); declaring those exact prototypes above the function gives 343->215 (the stored D3T lever particleSplatSpawn(u8,f32,u8,s32,f32*,s16,u8,u8,u8,u8,s32) conflicts with the file's later declaration, which func_151B118C uses; test it only by changing both). Remaining (uopt -l5; loopdepth 1 = outside, 2 = the while body): single-use loop constants and sp-address constants win callee-saved registers (FP consts in f24-f30, two int consts in s7/fp) where the target hoists only 100.0f (fs3 outside, fs1 in the arms) and 155.0f (fs2) and &spot (s2); next: compare each constant's adjsave/blocks against the target's choice (the target reloads 110/4.5/15/10/500 and D_800AA2CC/D_800AA2D0 per iteration and keeps only constants used in both arms).
+typedef struct D8BLBurstActor {
     u8 pad0[0x14];
     Vec3f position;
-} D3PBurstActor;
+} D8BLBurstActor;
 
-s32 func_15046C80(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
+s32 collisionFindGround(f32 *, u16, f32, void *);
+void particleSplatSpawn(u8, f32, s32, s32, f32 *, s32, s32, s32, s32, s32, s32);
 s32 func_1504697C(Vec3f *, u16, f32, Game71820Hit *);
-void func_151D9B8C(u8, f32, u8, s32, f32 *, s16, u8, u8, u8, u8, s32);
 void *func_15136698(f32, f32, u8, u8, s16, s32, void *, u8, u8, u8, s32);
 extern f32 D_800AA2B4;
 extern f32 D_800AA2B8;
@@ -19,7 +20,7 @@ extern f32 D_800AA2D0;
 extern f32 D_800AA2D4;
 extern f32 D_800AA2D8;
 extern f32 D_800AA2DC;
-void func_151B03B8(D3PBurstActor *actor, u8 arg1, s32 arg2) {
+void func_151B03B8(D8BLBurstActor *actor, u8 arg1, s32 arg2) {
     Game1DD500Impact packet;
     Game1DD500Hit hit;
     s32 count;
@@ -32,7 +33,7 @@ void func_151B03B8(D3PBurstActor *actor, u8 arg1, s32 arg2) {
     f32 scale;
 
     if (actor != NULL) {
-        func_1504715C(&hit, actor);
+        collisionHitFromState(&hit, actor);
         packet.position[0] = actor->position.x;
         packet.position[1] = actor->position.y;
         packet.position[2] = actor->position.z;
@@ -59,8 +60,8 @@ void func_151B03B8(D3PBurstActor *actor, u8 arg1, s32 arg2) {
         packet.field44 = 0x10;
         packet.field46 = 0xF;
         packet.field48 = 0;
-        func_15153F18(&packet.field00, packet.position, (s32)&hit, 0xFF, 1);
-        count = (func_150ADA20() % 6U) + 12;
+        particleBurstEmit(&packet.field00, packet.position, (s32)&hit, 0xFF, 1);
+        count = (randomU32() % 6U) + 12;
         ground.object = 0;
         ground.flags = 0;
         ground.active = 0;
@@ -68,22 +69,22 @@ void func_151B03B8(D3PBurstActor *actor, u8 arg1, s32 arg2) {
         ground.height = D_800AA2C8;
         ray.y = actor->position.y + 100.0f;
         while (count != 0) {
-            func_15143874((s16)(func_150ADA20() & 0xFF), (func_150ADA68() * 100.0f) + 110.0f, &spot.x, &spot.z);
+            yawRadiusToXZOffset((s16)(randomU32() & 0xFF), (randomUnitFloat() * 100.0f) + 110.0f, &spot.x, &spot.z);
             spot.x += actor->position.x;
             ray.x = spot.x;
             spot.z += actor->position.z;
             ray.z = spot.z;
-            if (func_15046C80(&ray.x, 0, actor->position.y - 500.0f, &ground) == 0 || ground.active == 3) {
+            if (collisionFindGround(&ray.x, 0, actor->position.y - 500.0f, &ground) == 0 || ground.active == 3) {
                 return;
             }
             spot.y = ground.height + 10.0f;
-            if (func_150ADA20() & 1) {
-                scale = func_150ADA68();
-                func_151D9B8C(0, (scale * 4.5f) + 15.0f, (u32)((func_150ADA68() * 100.0f) + 155.0f) & 0xFF,
+            if (randomU32() & 1) {
+                scale = randomUnitFloat();
+                particleSplatSpawn(0, (scale * 4.5f) + 15.0f, (u32)((randomUnitFloat() * 100.0f) + 155.0f) & 0xFF,
                               (s32)ground.points, &spot.x, 100, 0, 1, 0, arg1, arg2);
             } else {
-                scale = func_150ADA68();
-                func_151DAB58(0, (scale * D_800AA2CC) + D_800AA2D0, (u32)((func_150ADA68() * 100.0f) + 155.0f),
+                scale = randomUnitFloat();
+                func_151DAB58(0, (scale * D_800AA2CC) + D_800AA2D0, (u32)((randomUnitFloat() * 100.0f) + 155.0f),
                               &spot.x, 1, arg1, arg2);
             }
             count--;
@@ -103,9 +104,9 @@ void func_151B03B8(D3PBurstActor *actor, u8 arg1, s32 arg2) {
             return;
         }
         center.y = ground2.height + 10.0f;
-        func_15136698(((func_150ADA68() * 40.0f) + 120.0f) * D_800AA2D8,
-                      ((func_150ADA68() * 123.0f) + 123.0f) * D_800AA2DC,
-                      (func_150ADA20() % 101U) + 0x9B, (func_150ADA20() % 101U) + 0x64,
-                      (func_150ADA20() % 56U) + 0x46, (s32)ground2.points, &center, 0, 1, arg1, arg2);
+        func_15136698(((randomUnitFloat() * 40.0f) + 120.0f) * D_800AA2D8,
+                      ((randomUnitFloat() * 123.0f) + 123.0f) * D_800AA2DC,
+                      (randomU32() % 101U) + 0x9B, (randomU32() % 101U) + 0x64,
+                      (randomU32() % 56U) + 0x46, (s32)ground2.points, &center, 0, 1, arg1, arg2);
     }
 }

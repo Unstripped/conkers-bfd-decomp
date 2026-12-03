@@ -1,4 +1,4 @@
-// func_15111AF4 (src/game/game_13D350.c): stage 6: full=4 text=2 reloc=2 shape=4 (D4J lever pass, code unchanged). as1probe keep+scan: only 'swap 129,130' (ugen l.s $f2,500($sp) before 'bne $3,65') or the l.s at the start of the test block gives text=0 -> the fix is uopt-only: yaw's range must include the currentLevel==0x41 test block. uopt 7.1 rules (uoptreg2 regdataflow/localcolor/split, uoptkill clkilled): a stack param is avail from its first appearance, avail flows to all successors, a vreg param is never killed by calls in C, so any appearance in/before the test block also puts the else-if call path in the range (f2 saved around func_15110544, full=34): dead loop e2 34; NEW code-free loop-free appearance 'if (yaw != yaw) {}' 34; 'x = yaw' removed 4; '&yaw' anywhere -> yaw memory-only 91; switch(currentLevel) -> sorted compare dispatch 72; dead do-while(j) round the arm keeps the loop 145-149; dead 'while (j) {...; goto L41;}' into the arm -> rlod moved to a fall-through bb AFTER the bne (+f0/f2 swap) 44. Target allocation (test block in range, else path out, join reload) not reachable by any spelling found; notes .scratch/D4J/notes.txt. Reloc part = own jtbl_800A2F30 (6 entries). | stage 6: full=4 text=2 reloc=2 shape=4 (D3Z; was 6). Colour if FIXED with 2 FAKE no-code CFG nodes: env = arg0 before the if needs its own uopt block (R2 = arg0-in-v0 is live in the E7 block, so env defined there cannot get v0): '{ env; do {} while (0); env = arg0;' ; and FC-else cmd def/use split by 'do {} while (0)' so its adjsave 3.0 -> 1.5 ties env (lower bit wins -> env v0, FC v1). goto L; L: splits too but its .lab blocks as1 hoisting the F2 constant (lui t0) to the E7 block. Remaining: yaw lwc1 f2,500(sp) before bne 0x41 = needs yaw appearance in the test block (bb5) AND the else-if call path out of the range (target reloads at join, no save around func_15110544); dead loop 'j=0 (earlier block); while (j) { j = yaw < 0.0f; }' puts l.s right but colours yaw across the call (36). Late-folded self stores (yaw*1.0f, yaw+=0, -(-yaw), t=yaw;yaw=t) all removed or add code. uopt source notes in .scratch/D3Z/notes.txt
+// func_15111AF4 (src/game/game_13D350.c): stage 6: full=4 text=2 reloc=2 shape=4 (D8BA lever pass, base 6b6c6017; draft updated to current names: viewScissorEmit, screenFillRect, identityMtx). Reloc 2 = own jtbl_800A2F30_game (6 entries, switch(i)). Remaining text: yaw lwc1 $f2,500(sp) must sit in the currentLevel==0x41 test block before 'bne v1,0x41' (ugen record order, not as1: as1probe line-number grids do not move a load across the branch). Derived rule (D3Z/D4J, uopt 7.1 source, re-checked): stack-param range = (live & avail) | appear, avail from first appearance flows to every successor, so any yaw appearance in/before the test block also puts the else-if screenFillRect path in the range (f2 saved round the call, 34); the target's range {test block, then-arm} + reload at the join needs an appearance whose avail does not reach the else path -- no C construct found; rlod-move only applies to loop-first blocks and lands after the branch. Kept 2 FAKE no-code CFG nodes (env/FC colour). See .scratch/D4J/notes.txt, .scratch/D3Z/notes.txt.
 typedef struct D3CEntry {
     u16 width;
     u16 height;
@@ -29,7 +29,7 @@ extern D3CEntry D_800A2DA0[];
 extern u8 drawBufferIndex;
 extern u8 *D_800DBEB0;
 extern s32 D_800DBE88[][2];
-extern u8 D_80089470[];
+extern u8 identityMtx[];
 void func_150A7790(void *, s32);
 Game13D350Command *func_15110CFC(Game13D350Command *, s32 *, s32, s32, s32, u32, u32, u32, u32, f32, f32, f32,
                                  u8, f32 *, s32, s32 *, s32 *, D3CQuad *, s32 *, D3CBytes2 *, D3CBytes2 *,
@@ -61,7 +61,7 @@ Game13D350Command *func_15111AF4(Game13D350Command *arg0, f32 x, f32 y, f32 z, f
     D3CBytes2 spF4 = D_800891FC;
 
     { Game13D350Command *command = arg0++; command->w0 = 0xD7000002; command->w1 = 0xFFFFFFFF; }
-    arg0 = func_1501A490(arg0, D_80082FA6, 0, 0, 0, 0);
+    arg0 = viewScissorEmit(arg0, D_80082FA6, 0, 0, 0, 0);
     arg0 = func_1501A680(arg0);
     if (maxPlayerIndex != 1) {
         fov = 80.0f;
@@ -75,7 +75,7 @@ Game13D350Command *func_15111AF4(Game13D350Command *arg0, f32 x, f32 y, f32 z, f
         }
     } else if (currentLevel == 0x3C ||
                (currentLevel == 0x13 && D_800C35EA == 1 && (D_800C35E8 == 2 || D_800C35E8 == 1))) {
-        arg0 = func_15110544(arg0, (s32)*(f32 *)((u8 *)renderViews + renderPlayerIndex * 0x180 + 0x2C),
+        arg0 = screenFillRect(arg0, (s32)*(f32 *)((u8 *)renderViews + renderPlayerIndex * 0x180 + 0x2C),
                              (s32)*(f32 *)((u8 *)renderViews + renderPlayerIndex * 0x180 + 0x24),
                              (s32)(*(f32 *)((u8 *)renderViews + renderPlayerIndex * 0x180 + 0x30) - 1.0f),
                              (s32)*(f32 *)((u8 *)renderViews + renderPlayerIndex * 0x180 + 0x28), 0, 0, 0);
@@ -102,7 +102,7 @@ Game13D350Command *func_15111AF4(Game13D350Command *arg0, f32 x, f32 y, f32 z, f
     func_150A7A48(mtx, renderViews[renderPlayerIndex].payload, viewMtx);
     func_150A7790(viewMtx, (s32)(D_800DBEB0 + (((renderPlayerIndex * 2) + drawBufferIndex) << 6)));
     { Game13D350Command *command = arg0++; command->w0 = 0xDA380007; command->w1 = (u32)(D_800DBEB0 + (((renderPlayerIndex * 2) + drawBufferIndex) << 6)); }
-    { Game13D350Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)D_80089470; }
+    { Game13D350Command *command = arg0++; command->w0 = 0xDA380003; command->w1 = (u32)identityMtx; }
     { Game13D350Command *command = arg0++; command->w0 = 0xDB0E0000; command->w1 = *(u16 *)((u8 *)renderViews + renderPlayerIndex * 0x180 + 0xB8); }
     table = D_800891BC[levelSettings->selection];
     count = 0;

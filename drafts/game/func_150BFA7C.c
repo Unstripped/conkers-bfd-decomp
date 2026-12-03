@@ -1,6 +1,5 @@
-// func_150BFA7C (src/game/game_EC420.c): stage 3 (D2C3): full=205 text=205 reloc=0 shape=70 (was 238); text 6752 vs 6720 (+8 insns). Levers found: (1) two function-scope pad s32 locals (padX between top and limit, padY between step and state) give the target frame 0x60 and homes mode 0x40/state 0x44/step 0x4C/limit 0x50 (FAKE, original probably has two register-only locals there); (2) top = (s16)(y0 - 0x50) - limit (y0-based, no arg0->base ilod) makes B/C CSE share and gives state=t1 step=t2 y0=t0 as in the target (full 231 -> 205). Remaining: limit still coloured (cand 11 t3, adjsave 0.778, same as step) while target keeps limit/mode/low/top in memory (mode -0.889 uncoloured already); low (sh 0x5E) stores still vanish. limit uses: top calc block + division block; making limit adjsave <=0 untried: more call-crossing range or a local array form (lv[2] arrays for mode/limit gave full 203 but frame 0x50, not natural).
-extern s32 frameTicks;
-typedef struct D2B1Event {
+// func_150BFA7C (src/game/game_EC420.c): stage 3 (D8AU, from D2C3): full=205 text=205 reloc=0 shape=70; text 6736 vs 6720 (+4 insns). Updated callee/global names to current asm symbols (descriptorGroupRemoveByKey(u16,u16), extern s32 placedObjects). Diagnosis: the target keeps low (sh 0x5E) and top (sh 0x5A) memory-resident with uopt temps 0x30=(s16)(y0-0x50) and 0x2C=top value replacing early uses, while the final block reloads lh 0x5A/0x5E; DIAGNOSTIC only: declaring low/top volatile gives full=115 (and makes limit memory-resident, sw zero,0x50 as target) -> the open lever is what natural C keeps low/top stores (not copy-propagated). Tried (no gain): low/top spelled at every use (219), low/top from arg0->base (213-240), top = low - limit (205), volatile limit alone (209). Keep D2C3's FAKE pads padX/padY until the two unknown words (0x54, 0x48) are identified
+typedef struct D8AUEvent {
     u8 type;
     u8 pad1;
     s16 duration;
@@ -8,18 +7,18 @@ typedef struct D2B1Event {
     u8 field5;
     s8 field6;
     u8 pad7;
-} D2B1Event;
-typedef struct D2B1Child {
+} D8AUEvent;
+typedef struct D8AUChild {
     u8 pad0[0x57];
     u8 enabled;
-} D2B1Child;
-typedef struct D2B1Actors {
+} D8AUChild;
+typedef struct D8AUActors {
     u8 pad0[0x14];
     Vec3f position;
     u8 pad20[0x2FC];
-    D2B1Child *child;
-} D2B1Actors;
-typedef struct D2B1Obj {
+    D8AUChild *child;
+} D8AUActors;
+typedef struct D8AUObj {
     f32 x;
     u8 pad4[4];
     f32 z;
@@ -42,18 +41,18 @@ typedef struct D2B1Obj {
     u8 pad10F[0xD];
     s32 base2;
     s32 delta;
-} D2B1Obj;
+} D8AUObj;
 void func_1518B6B0(f32, f32, f32, u8, s32);
 void func_15164F0C(u8, u8, void *, u8, s32);
 void *func_151D8868(s8 *, s32, u8, s32);
 void func_1518CD20(void *, u8, s32);
-void func_1508EE0C(u16, u16);
+void descriptorGroupRemoveByKey(u16, u16);
 s32 func_151EF610(void);
-extern D2B1Actors actors;
+extern D8AUActors actors;
 extern u8 D_800BE9EB;
-extern u8 *D_800DBEF4;
+extern s32 placedObjects;
 
-void func_150BFA7C(D2B1Obj *arg0) {
+void func_150BFA7C(D8AUObj *arg0) {
     s16 low;
     s16 y0;
     s16 top;
@@ -63,7 +62,7 @@ void func_150BFA7C(D2B1Obj *arg0) {
     s32 padY; // FAKE: frame word between step and state (target state at sp+0x44)
     s32 state;
     s32 mode;
-    D2B1Event event;
+    D8AUEvent event;
 
     step = 0x10;
     mode = (arg0->packed >> 16) & 0xFFFF;
@@ -153,8 +152,8 @@ void func_150BFA7C(D2B1Obj *arg0) {
                     if (mode == 2) {
                         arg0->removed = 1;
                         arg0->removed2 = 1;
-                        func_1508EE0C(2, (((u8 *)arg0 - D_800DBEF4) / 160) & 0xFFFF);
-                        func_1508EE0C(2, ((((u8 *)arg0 - D_800DBEF4) + 0xA0) / 160) & 0xFFFF);
+                        descriptorGroupRemoveByKey(2, (((s32)arg0 - placedObjects) / 160) & 0xFFFF);
+                        descriptorGroupRemoveByKey(2, ((((s32)arg0 - placedObjects) + 0xA0) / 160) & 0xFFFF);
                     }
                 }
             }

@@ -1,4 +1,4 @@
-// func_1511BEBC (src/game/game_1483E0.c): stage 2: full=158 text=157 reloc=0 shape=57 (stored D4B draft was 235/shape 45; D8BN, base badb181a). Change: camera loop accesses rider through the pointer form ((T *)cameras + i)->rider and target through the index form ((T *)cameras)[i].target. Derived rule (uopt IV/LFTR): the target's camera loop keeps a PURE offset IV a0 += 0x9A0 used only by the LFTR'd test (count*0x9A0 recomputed in each latch path) plus a pointer IV a1 (cameras + i*0x9A0) and a copy v1 = a1 for the target access; one address form in both accesses (index form, pointer form, (u8 *)cameras + i*0x9A0, byte-offset IV loop, function- or block-scoped cam local: B1-B14 in .scratch/D8BN/vbebc) gives a single pointer IV and keeps i (a0 += 1); mixing the forms creates the offset IV (index form) and the pointer IV (pointer form) but i survives because the index-form access reads cameras + a0 (addu) instead of the pointer IV copy. Still open (unchanged from D4B): LFTR (i eliminated), radiusSq memory-resident/40.0f in f18, dist sum order dz*dz + (dx*dx+dy*dy) into f14, (s16) heights sll/sra in the init branch, flag4 t4 / flag8 t3 / base a3 colouring. Notes: .scratch/d8/D8BN_notes.md
+// func_1511BEBC (src/game/game_1483E0.c): stage 2: full=95 text=94 reloc=0 shape=64 (427 vs 441 lines; was 158). D8BV (base c1ad25a8): derived (uopt_trace -l5): the target's distance block colours dy f0, dz f2, dx f12, a dist VARIABLE f14, the actor->y CSE f16 and 40.0f f18, so radiusSq (7th FP candidate, Q2091) stays in memory at 0x44. Levers in this draft: (1) radiusSq = (r * 100.0f) * (r * 100.0f) (one CSE in f0, squared, stored once like the target; the two-statement form re-reads it); (2) dist = dx*dx + dy*dy; dist = dist + Z*Z with the z difference inline: the first assignment is propagated (temp, ft0), the second has an ilod so dist is not propagated (has_ilod refusal) and stays a coloured variable (f14), and the plain-variable + product form gives the target's product-first add.s. A single dist = sum without an ilod is propagated (no f14); dist += / is_incr does not survive the first propagation. Frame kept by replacing the dz local with dist. Remaining: dx var and the z-difference CSE tie at 30.0 and the lower bit (dx) wins f2 (target: z difference f2, x f12); camera loop still keeps i (D8BN: offset IV/LFTR); (s16) heights sll/sra in the init branch; flag4/flag8/base registers; constant 1 takes ra here (t5 in target). Variants: .scratch/D8BV/v/g*.c h*.c k*.c
 typedef struct D8BNLiftRider {
     u8 pad00[0x6B];
     u8 state;
@@ -51,7 +51,7 @@ void func_1511BEBC(D8BNLift *arg0) {
     D8BNLiftActor *actor;
     f32 dx;
     f32 dy;
-    f32 dz;
+    f32 dist;
     s32 state;
     s32 i;
     s32 flag8;
@@ -72,8 +72,7 @@ void func_1511BEBC(D8BNLift *arg0) {
     if (currentLevel != 10) {
         return;
     }
-    radiusSq = arg0->radius * 100.0f;
-    radiusSq = radiusSq * radiusSq;
+    radiusSq = (arg0->radius * 100.0f) * (arg0->radius * 100.0f);
     if (arg0->heights == 0) {
         if (arg0->y == 0) {
             arg0->y = 1;
@@ -95,9 +94,10 @@ void func_1511BEBC(D8BNLift *arg0) {
                 actor = ((D8BNLiftCamera *)cameras)[i].target;
                 if (actor->y + 40.0f < pos[1]) {
                     dy = actor->y + actor->height - pos[1];
-                    dz = actor->z - pos[2];
                     dx = actor->x - pos[0];
-                    if (dx * dx + dy * dy + dz * dz < radiusSq) {
+                    dist = dx * dx + dy * dy;
+                    dist = dist + (actor->z - pos[2]) * (actor->z - pos[2]);
+                    if (dist < radiusSq) {
                         found = actor;
                         break;
                     }

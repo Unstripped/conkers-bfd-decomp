@@ -1,13 +1,13 @@
-// func_15122440 (src/game/game_14F8F0.c): stage 5: full=126 text=126 reloc=0 shape=65 (365 vs 364 lines); D2E1 form (speed=1.0f before the snap test) unchanged by D2G2. Tried this pass (all worse): pitch clamp via a reused local (horiz/limit/yawSin/speed) as inner/outer mid var 140-159; goal stores grouped/reversed/ v-from-goal 122-166 (grouped goal.* then v.* = 122 but 366 lines); v.y clamp as ternary 157, two ifs 131. Open: target keeps v.x/v.y/goal.* as coloured webs (f14/f12, f12/f14/f16 mov.s from ring temps) while ours reloads from the v struct; pitch clamp colouring f0/f2 swap
+// func_15122440 (src/game/game_14F8F0.c): stage 5: full=151 text=151 reloc=0 shape=32; D8AY structural rewrite (file keeps D8AT's park, full=126 shape=65); permuter score 3515 vs D8AT 5982; 367 vs 364 insns (extra nops/lui from FP scheduling), frame 0x78/s0 equal. Target-confirmed structure: v.y clamp is the nested ternary 'v.y = v.y < -200.0f ? -200.0f : (v.y > 200.0f ? 200.0f : v.y);' (same shape as pitch); goal copies 'v.x += targetPos.x; ...; { Vec3f goal; f32 speed, limit; goal.x = v.x; ...' (the block's .bgnb keeps as1 from renaming the forwarded reloads, so the target's mov.s f12/f14/f16 survive; v is address-taken so 'goal.x = v.x = e' reloads); D2B3Cam targetPos/pos/vel as Vec3f fields (array-index terms weigh more in cfe, which then evaluates the z square first; fields give x,y,z order). Remaining: FP colouring only. Rule: cfe gives all three f32 ?: results (10/0 select, pitch inner clamp, v.y inner clamp) ONE shared temp (-68, uopt bit 36, adjsave 3.0) coloured before the 0.5-adjsave constants, so it takes f0 and -88/88/200 move to f2/f12; the target colours the constants f0 and the temp f2 (the temp must lose priority or meet an f0 interference). Also dx/dy f2/f12 swapped (target f12/f2), goal-block ugen ring offset (target sums in f4/f10/f6). Permuter 600 s best hint: compute cam->reach before the dy344/dy348 stores.
 #include "game_vec.h"
 
 typedef struct D2B3Cam {
     u8 pad0[0x23C];
     u8 snapToTarget;
     u8 pad23D[0x7F];
-    f32 targetPos[3];
+    Vec3f targetPos;
     u8 pad2C8[0x30];
-    f32 pos[3];
+    Vec3f pos;
     u8 pad304[0x40];
     f32 dy344;
     f32 dy348;
@@ -23,7 +23,7 @@ typedef struct D2B3Cam {
     u8 pad378[0x24];
     f32 heading;
     u8 pad3A0[0x20];
-    f32 vel[3];
+    Vec3f vel;
     u8 pad3CC[4];
     struct struct127 *target;
     u8 pad3D4[8];
@@ -45,10 +45,10 @@ f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 void func_1512A390(void *);
-void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-void func_150491EC(f32 *, f32 *, f32 *);
+void vec3UnitDirection(f32 *, f32 *, f32 *);
 extern Vec3f D_800894C8;
 extern f32 D_800894C0;
 extern f32 D_800A3480, D_800A3484, D_800A3488, D_800A348C, D_800A3490, D_800A3494, D_800A3498;
@@ -60,8 +60,6 @@ void func_15122440(D2B3Cam *cam) {
     f32 pitch;
     f32 yawSin;
     f32 yawCos;
-    Vec3f goal;
-    f32 speed, limit;
 
     yaw = (cam->target->yawDegrees + 90.0f) * D_800A3480;
     func_1512A390(cam);
@@ -104,22 +102,25 @@ void func_15122440(D2B3Cam *cam) {
     cam->yawStore = yaw;
     v.z = -v.x * yawSin;
     v.x = v.x * yawCos;
-    if (v.y < -200.0f) {
-        v.y = -200.0f;
-    } else if (v.y > 200.0f) {
-        v.y = 200.0f;
-    }
-    goal.x = v.x = v.x + cam->targetPos[0];
-    goal.y = v.y = v.y + cam->targetPos[1];
-    goal.z = v.z = v.z + cam->targetPos[2];
+    v.y = v.y < -200.0f ? -200.0f : (v.y > 200.0f ? 200.0f : v.y);
+    v.x += cam->targetPos.x;
+    v.y += cam->targetPos.y;
+    v.z += cam->targetPos.z;
+    {
+    Vec3f goal;
+    f32 speed, limit;
+
+    goal.x = v.x;
+    goal.y = v.y;
+    goal.z = v.z;
     speed = 1.0f;
     if (cam->snapToTarget != 0) {
-        cam->pos[0] = goal.x;
-        cam->pos[1] = goal.y;
-        cam->pos[2] = goal.z;
-        cam->vel[0] = 0.0f;
-        cam->vel[1] = 0.0f;
-        cam->vel[2] = 0.0f;
+        cam->pos.x = goal.x;
+        cam->pos.y = goal.y;
+        cam->pos.z = goal.z;
+        cam->vel.x = 0.0f;
+        cam->vel.y = 0.0f;
+        cam->vel.z = 0.0f;
     } else {
         speed = speed + speed;
         limit = D_800A3490 + D_800A3494;
@@ -127,27 +128,28 @@ void func_15122440(D2B3Cam *cam) {
             speed = speed + speed;
             limit = limit + limit;
         }
-        func_150495B0(&cam->pos[0], goal.x, &cam->vel[0], speed, limit, cam->unk7B4);
-        func_150495B0(&cam->pos[1], goal.y, &cam->vel[1], speed, limit, cam->unk7B4);
-        func_150495B0(&cam->pos[2], goal.z, &cam->vel[2], speed, limit, cam->unk7B4);
+        springApproach(&cam->pos.x, goal.x, &cam->vel.x, speed, limit, cam->unk7B4);
+        springApproach(&cam->pos.y, goal.y, &cam->vel.y, speed, limit, cam->unk7B4);
+        springApproach(&cam->pos.z, goal.z, &cam->vel.z, speed, limit, cam->unk7B4);
+    }
     }
     if (cam->target->unk102 == 0 && !(cam->flags36A & 0x10)) {
         Vec3f dir;
-        if (sqrtf((cam->pos[0] - cam->targetPos[0]) * (cam->pos[0] - cam->targetPos[0]) +
-                  (cam->pos[1] - cam->targetPos[1]) * (cam->pos[1] - cam->targetPos[1]) +
-                  (cam->pos[2] - cam->targetPos[2]) * (cam->pos[2] - cam->targetPos[2])) < 120.0f) {
-            func_150491EC(&cam->targetPos[0], &cam->pos[0], &dir.x);
-            cam->pos[0] = cam->targetPos[0] + 120.0f * dir.x;
-            cam->pos[1] = cam->targetPos[1] + 120.0f * dir.y;
-            cam->pos[2] = cam->targetPos[2] + 120.0f * dir.z;
+        if (sqrtf((cam->pos.x - cam->targetPos.x) * (cam->pos.x - cam->targetPos.x) +
+                  (cam->pos.y - cam->targetPos.y) * (cam->pos.y - cam->targetPos.y) +
+                  (cam->pos.z - cam->targetPos.z) * (cam->pos.z - cam->targetPos.z)) < 120.0f) {
+            vec3UnitDirection(&cam->targetPos.x, &cam->pos.x, &dir.x);
+            cam->pos.x = cam->targetPos.x + 120.0f * dir.x;
+            cam->pos.y = cam->targetPos.y + 120.0f * dir.y;
+            cam->pos.z = cam->targetPos.z + 120.0f * dir.z;
         }
     }
-    if (cam->pos[1] < cam->minY + 30.0f) {
-        cam->pos[1] = cam->minY + 30.0f;
+    if (cam->pos.y < cam->minY + 30.0f) {
+        cam->pos.y = cam->minY + 30.0f;
     }
     cam->smooth = cam->smooth + (cam->smoothTarget - cam->smooth) * D_800A3498;
-    cam->dy344 = cam->pos[1] - cam->baseY;
+    cam->dy344 = cam->pos.y - cam->baseY;
     cam->dy348 = cam->dy344;
-    cam->reach = sqrtf((cam->pos[0] - cam->targetPos[0]) * (cam->pos[0] - cam->targetPos[0]) +
-                       (cam->pos[2] - cam->targetPos[2]) * (cam->pos[2] - cam->targetPos[2]));
+    cam->reach = sqrtf((cam->pos.x - cam->targetPos.x) * (cam->pos.x - cam->targetPos.x) +
+                       (cam->pos.z - cam->targetPos.z) * (cam->pos.z - cam->targetPos.z));
 }

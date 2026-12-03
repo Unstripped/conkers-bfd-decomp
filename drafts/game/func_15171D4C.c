@@ -1,4 +1,4 @@
-// func_15171D4C (src/game/game_19F150.c): stage 6: full=55 text=55 reloc=0 shape=22 (D7M lever pass, unchanged C). Derived rule: the &2 path is two uopt blocks in this C (bb7/bb8 cut by the 20-variable-load varreflimit, Q0556), and every value in one block interferes; the target shares a1 (left, then 0x2000) and v1 (y, then &D_8008CA4C[arg5]) and loads 0x2000 right before its first store, so its uopt blocks are cut differently (left's stores and the 0x2000 def in different blocks, y and &D[arg5] in different blocks). Tried: dead if(0){} cuts after y/left/tc0/bottom/top stores (no gain or worse). Next: count varreflimit loads per statement to place the natural 20-load cut after left's stores (e.g. extra variable reads like quad/radius re-reads), then the bnezl/trunc duplicate (as1 fills bnez from the else block's first insn; target's first is lw arg8 (radius))
+// func_15171D4C (src/game/game_19F150.c): stage 3 (one insn long: bnezl duplicates trunc.w.s because as1 cannot fill bnez from the else block; regalloc otherwise): full=55 text=55 reloc=0 shape=22 (D8BD lever pass, unchanged C, effectTextureResources name). Derived rule (uopt -l5/-l6 + priority-colouring simulation of uoptreg2: adjsave=refs/compressed live length, ties by bit, lowest free reg): ours cuts the &2 path after the first top store (20 var loads: quad 14 + arg0/arg2 2 each + arg1 + arg8; same-block locals are forwarded) and colours uv 6.0->v1, y->v1, left a0, right a1, bottom a2, &eTR[arg5] a0, top a3, 0x2000 t0. The target's y v1, left a1, right a2, bottom a3, top t0, 0x2000 a1, &eTR[arg5] v1, uv a0 is NOT reachable from this candidate set: simulated every placement of up to 4 block cuts x every def order of left/right/bottom/top x uv as one variable / two variables / A-bit-first, plus one ghost candidate of any range/priority/bit with up to 2 cuts: 0 configurations give all 8 registers. left=a1 needs an a0 holder coloured before it and live in its block, and &eTR[arg5]=v1 with uv=a0 needs &eTR coloured before uv (uv 6.0 always wins). So the original has a different candidate set (different variables/live ranges), not a different cut. Tried live (D8BD): separate uv2 variable (uv2 a1), 'u8 **tex = &effectTextureResources[arg5]' (no change), else-branch 'v = quad->vtx' pointer (one uopt block: uv v1, y a0, left..top a1..t0 = target's, &eTR t1, K t2), label 'cut1:;' after left's stores (K loads after left as in target but left/right share a0; as1 barrier wrong), xyz stores before all texture stores (eTR temp t1/lbu t8/sll t9/lw t2 = target's ring, regs unchanged), y reused for uv (no change). Earlier: dead if(0){} cuts (D7M). Next: a candidate set where uv (or a copy) is live from the top of the else block, e.g. tc values computed into named locals before the xyz stores, combined with the 'v = quad->vtx' form.
 #include "types.h"
 #include "game_functions.h"
 
@@ -22,7 +22,7 @@ typedef struct Game19F150Object {
 
 Game19F150Object *func_15171CA0(s16, u16, u8, s32, s32, s32, u8, s32);
 s32 func_15172B20(s32, f32, f32, f32, f32, s32, s32, u8);
-extern u8 *D_8008CA4C[];
+extern u8 *effectTextureResources[];
 
 typedef struct Game19F150Vertex1D4C {
     s16 ob[3];
@@ -51,7 +51,7 @@ void func_15171D4C(f32 arg0, f32 arg1, f32 arg2, s16 arg3, u16 arg4, u8 arg5, f3
     if (quad != NULL) {
         if (!(arg9 & 2)) {
             if (func_15172B20((s32)quad->vtx, arg0, arg1, arg2, arg6, arg7, arg8,
-                              *(u16 *)(D_8008CA4C[((Game19F150Object *)quad)->field_58] + 6)) == 0) {
+                              *(u16 *)(effectTextureResources[((Game19F150Object *)quad)->field_58] + 6)) == 0) {
                 effectNodeDestroy(quad);
             }
         } else {
@@ -76,11 +76,11 @@ void func_15171D4C(f32 arg0, f32 arg1, f32 arg2, s16 arg3, u16 arg4, u8 arg5, f3
             quad->vtx[3].ob[2] = top;
             quad->vtx[2].ob[2] = top;
             quad->vtx[1].tc[1] = 0x2000;
-            uv = (*(u16 *)(D_8008CA4C[arg5] + 6) + 0x100) << 5;
+            uv = (*(u16 *)(effectTextureResources[arg5] + 6) + 0x100) << 5;
             quad->vtx[2].tc[0] = uv;
             quad->vtx[1].tc[0] = uv;
             quad->vtx[0].tc[1] = quad->vtx[1].tc[1];
-            uv = (*(u16 *)(D_8008CA4C[arg5] + 8) + 0x100) << 5;
+            uv = (*(u16 *)(effectTextureResources[arg5] + 8) + 0x100) << 5;
             quad->vtx[3].tc[1] = uv;
             quad->vtx[2].tc[1] = uv;
         }

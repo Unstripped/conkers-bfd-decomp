@@ -1,4 +1,4 @@
-// func_150FA520 (src/game/game_127060.c): stage 5: full=2 (unchanged C, park in src). D2E1: as1probe scan on the current park: only deleting the sh $0 helps -> the target's ugen stream has the zero store AFTER the copy. Copy-first gives the bad ugen copy idiom (double .set noat, data t2); the target idiom (src t0, data t3) appears when ANY real store precedes the copy (sw/s.s/sh before either call, a spill of transform), or with no if-branch (w3), or with call 1 having only 1 arg (b4) -- not a FIFO burn (an early burn shifts src too). No no-code C event found; see .scratch/D2E1/NOTES.md | stage 5: full=2 text=2 reloc=0 shape=2; D2C1: typedef-scope FAKE replaced by REAL nested blocks ({ void *result; primary...; func_15153F18(); { s32 first; secondary...; spark...; } }) - same frame (mdebug identical: block locals land in the old transform/result/first bottom slots), same score, no FAKE. Remaining: primary sh zero,0xfc(sp) early (ours after addiu a1; target after li run). Proven: ucode zero-first vs copy-first differs only in ldc 0;str position; as1 never moves the zero store past the copy (a .bgnb before addu $5 does not help: no sp/$5 disambiguation); copy-first needs one extra ugen ring event before the copy (k1 post-copy queue [11..25,9,8,10] vs target-like [12..25,10,9,8,11]). Tried (all 136 copy-first): void prototypes for implicit-int func_15143134/func_1504715C, result=NULL init, (s32)arg0 cast, *(Vec3f*)& src/dst, (s16)0, dup zero, field48 dup, transform=0; zero store before func_1504715C call (permuter hint, score 60 of 740) = full 2. Notes .scratch/D2C1/NOTES.md
+// func_150FA520 (src/game/game_127060.c): stage 5: full=2 text=2 reloc=0 shape=2; D8AN: C unchanged (park == src). Derived ugen rule from a 748-file ugen corpus (.scratch/D8AN/copystat*.py): a word struct copy right after a conditional branch with no store in between emits the double-.set-noat idiom (data reg = queue front+1, 162 vs 17 cases) and single-noat (front+2, target t3) after a store (373 vs 51); branch on a uopt register (v0 here) is double in 98/99 cases. Copy-first (needed for the late sh zero, Q1747) therefore always gets t2. Tried without effect (mini harness .scratch/D8AN/mini): store before the branch, if(transform) / pointer transform / inline assignment / reload in the test / arg-register tests, block scopes around either call (f1-f8), hit/origin block-scoped, byte-offset/pointer/index spellings of copy src or dst (h1-h7). 7.1 ugen eval_mov source (decompals ido-matching-decomp) differs from 5.3 (5.3 always uses at), so the state variable is unidentified; next: find a 5.3 ugen disassembly of eval_mov or accept park.
 typedef struct Game127060Primary {
     s16 field00, field02, field04, field06;
     Vec3f position;
@@ -52,8 +52,8 @@ typedef struct Game127060SparkMotion {
     f32 field00, field04, field08, field0C, field10;
 } Game127060SparkMotion;
 
-f32 func_150ADA68(void);
-void func_15153F18(s16 *, void *, void *, u8, s32);
+f32 randomUnitFloat(void);
+void particleBurstEmit(s16 *, void *, void *, u8, s32);
 void func_15150178(s16 *, f32 *, void *, u8, s32);
 extern Vec3f D_800A1CFC[];
 extern f32 D_800A1D98;
@@ -76,8 +76,8 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
 
     transform = *(s32 *)((u8 *)arg0 + 0x1D4);
     if (transform != 0) {
-        func_15143134((f32 *)&D_800A1CFC[arg1], (f32 *)&origin, transform + 0x140);
-        func_1504715C(&hit, (struct Game71820CollisionState *)arg0);
+        matrixTransformOffset((f32 *)&D_800A1CFC[arg1], (f32 *)&origin, transform + 0x140);
+        collisionHitFromState(&hit, (struct Game71820CollisionState *)arg0);
         {
         void *result;
         primary.field00 = 0;
@@ -104,7 +104,7 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         primary.field24 = 12.0f;
         primary.field28 = D_800A1DA4;
         primary.field40 = 1.0f;
-        func_15153F18(&primary.field00, &primary.position, &hit, arg2, arg3);
+        particleBurstEmit(&primary.field00, &primary.position, &hit, arg2, arg3);
         {
         s32 first;
         secondary.position = origin;
@@ -132,8 +132,8 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         func_15150178(&secondary.field00, (f32 *)&secondary.position, &hit, arg2, arg3);
         motion.field00 = 0.0f;
         motion.field08 = D_800A1DB4;
-        motion.field04 = func_150ADA68() * 3.0f + 10.0f;
-        motion.field0C = func_150ADA68() * 100.0f + 100.0f;
+        motion.field04 = randomUnitFloat() * 3.0f + 10.0f;
+        motion.field0C = randomUnitFloat() * 100.0f + 100.0f;
         motion.field10 = motion.field0C / (motion.field04 * motion.field04);
         spark.field1B = (u32)motion.field0C;
         spark.field1D = 0x79;
@@ -156,12 +156,12 @@ void func_150FA520(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         spark.field20 = 0xFF;
         spark.field22 = 1;
         spark.field24 = 1.0f;
-        if (func_150ADA20() & 1) {
+        if (randomU32() & 1) {
             first = 0x40;
         } else {
             first = 0;
         }
-        spark.flags = ((func_150ADA20() & 1) ? 0x80 : 0) | 0x4C000 | first;
+        spark.flags = ((randomU32() & 1) ? 0x80 : 0) | 0x4C000 | first;
         spark.field60 = 6;
         spark.field61 = 6;
         spark.field62 = 0x27;

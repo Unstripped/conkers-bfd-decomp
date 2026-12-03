@@ -1,17 +1,11 @@
-// func_150C56A4 (src/game/game_F2820.c): stage 3: full=222 text=222 reloc=0 shape=53 (341 vs 340, frame 0xB0 ok); D2F1 (round 2B) re-measured only, no new route tried (budget spent on 150D8FAC match / 1507C3E0). Still: uopt's 20-var-load cut lands before normal.x, target cuts after normal.y. Lead from 150D8FAC: count with uopt_trace -l 4 node antlocs (node split visible as consecutive nodes with one pred/succ) and move single statements (not pads) across the cut; prev.x temploc 88 = uncoloured CSE'd ilod
+// func_150C56A4 (src/game/game_F2820.c): stage 3: full=224 text=224 reloc=0 shape=53; D8BM (341 vs 340, frame 0xB0; draft C unchanged). Derived (uoptinput.c/uoptmain.c): Ucup ends a uopt block and varrefs resets per block; a var lod counts unless forwarded (first reuse of a value whose tree has an ilod still counts). Counting the cfe ucode after the effectGfxSetOtherMode cup: v0 1 + delta/toCamera 12 = 13 after toCamera.z, 17 after normal.x, 21 after normal.y, so the varreflimit (20) model predicts exactly the TARGET's cut (after normal.y). Our trace still puts delta/toCamera defs in bb13 and all uses in bb14 (cut before normal.x), so our extra cut has another cause (not varrefs); next: dump uopt's node boundaries to find what ends bb13 after line 123.
 #ifndef F3DEX_GBI_2
 #define F3DEX_GBI_2
 #endif
 #include <PR/mbi.h>
-#include "game_view.h"
 
-f32 sqrtf(f32);
-#pragma intrinsic(sqrtf)
-
-typedef struct D2F1DrawObj {
-    u8 pad00[0x10];
-    s32 flags;
-    u8 pad14[4];
+typedef struct D8BJDrawNode {
+    u8 pad00[0x18];
     Vec3f pos;
     Vec3f prev;
     u8 pad30[4];
@@ -19,22 +13,25 @@ typedef struct D2F1DrawObj {
     u8 pad38[8];
     Vtx_t vtx[2][4];
     f32 length;
-} D2F1DrawObj;
+} D8BJDrawNode;
 
-Gfx *func_15142B7C(Gfx *, s32, s32);
-s32 func_15142E24(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
-Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
-Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
-Gfx *func_1513F4E4(Gfx *, u8, u8 *);
-Gfx *func_15142FBC(Gfx *, s32, s32, u8 *);
-extern u8 D_80090DE8[];
-extern s32 D_800A4AC8[][2];
-extern s32 D_800D2C9C;
-extern u8 D_800D9B68[][3], D_800D9B78[][3];
+extern struct108 *cameras;
 extern u8 drawBufferIndex;
+extern u8 D_80090DE8[];
+extern u8 viewEnvColor[][3], viewPrimColor[][3];
+extern s32 renderModePresets[][2];
+extern s32 textureLutMode;
 extern f32 D_800A0400;
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetPrimColor(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
+f32 sqrtf(f32);
+#pragma intrinsic(sqrtf)
 
-Gfx *func_150C56A4(Gfx *arg0, D2F1DrawObj *arg1, s16 arg2) {
+Gfx *func_150C56A4(Gfx *arg0, D8BJDrawNode *arg1, s16 arg2) {
     s32 texV;
     u8 flag;
     Vtx_t *vtx;
@@ -46,27 +43,27 @@ Gfx *func_150C56A4(Gfx *arg0, D2F1DrawObj *arg1, s16 arg2) {
     f32 scale;
     s32 pad0;
 
-    if (arg1->flags & 1) {
+    if (*(s32 *)((u8 *)arg1 + 0x10) & 1) {
         flag = 1;
         vtx = &arg1->vtx[drawBufferIndex][0];
         camera = (Vec3f *)&cameras[arg2].x_position;
-        arg0 = func_15142B7C(arg0, 1, 0x600);
-        arg0 = (Gfx *)func_15142E24((s32)arg0, (s32)D_80090DE8, 0, 0, 0, 0, 0x36, 0, 0, &flag, 3);
+        arg0 = effectGfxSetGeometryMode(arg0, 1, 0x600);
+        arg0 = (Gfx *)effectGfxSetTexture((s32)arg0, (s32)D_80090DE8, 0, 0, 0, 0, 0x36, 0, 0, &flag, 3);
         if (cameras[arg2].unk5F0 & 1) {
-            arg0 = func_15142C10(arg0, D_800D9B78[arg2][0], D_800D9B78[arg2][1], D_800D9B78[arg2][2], 0xFF, &flag);
-            arg0 = func_15142CF0(arg0, 0xF2, 0, D_800D9B68[arg2][0], D_800D9B68[arg2][1], D_800D9B68[arg2][2], 0xFF, &flag);
-            arg0 = func_1513F4E4(arg0, 0x1E, &flag);
+            arg0 = effectGfxSetEnvColor(arg0, viewEnvColor[arg2][0], viewEnvColor[arg2][1], viewEnvColor[arg2][2], 0xFF, &flag);
+            arg0 = effectGfxSetPrimColor(arg0, 0xF2, 0, viewPrimColor[arg2][0], viewPrimColor[arg2][1], viewPrimColor[arg2][2], 0xFF, &flag);
+            arg0 = effectGfxSetCombine(arg0, 0x1E, &flag);
         } else {
-            arg0 = func_15142C10(arg0, 0, 0, 0, 0, &flag);
-            arg0 = func_15142CF0(arg0, 0, 0, 0, 0, 0, 0, &flag);
-            arg0 = func_1513F4E4(arg0, 0x13, &flag);
+            arg0 = effectGfxSetEnvColor(arg0, 0, 0, 0, 0, &flag);
+            arg0 = effectGfxSetPrimColor(arg0, 0, 0, 0, 0, 0, 0, &flag);
+            arg0 = effectGfxSetCombine(arg0, 0x13, &flag);
         }
-        arg0 = func_15142FBC(arg0, D_800D2C9C | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, D_800A4AC8[1][0] | D_800A4AC8[1][1], &flag);
+        arg0 = effectGfxSetOtherMode(arg0, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[1][0] | renderModePresets[1][1], &flag);
         delta.x = arg1->prev.x - arg1->pos.x;
-        toCamera.x = arg1->prev.x - camera->x;
         delta.y = arg1->prev.y - arg1->pos.y;
-        toCamera.y = arg1->prev.y - camera->y;
         delta.z = arg1->prev.z - arg1->pos.z;
+        toCamera.x = arg1->prev.x - camera->x;
+        toCamera.y = arg1->prev.y - camera->y;
         toCamera.z = arg1->prev.z - camera->z;
         normal.x = delta.y * toCamera.z - toCamera.y * delta.z;
         normal.y = delta.z * toCamera.x - toCamera.z * delta.x;

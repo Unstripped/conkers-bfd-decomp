@@ -1,4 +1,4 @@
-// func_15196748 (src/game/effects/characterflamethrower.c): stage 6 (parked NON_MATCHING by D3Y): full=2 text=2 reloc=0 shape=2; regalloc/frame/ring match; left: loop-3 `sll t8,a0,16` after `addiu s1,s1,-1` (target before). Loop 2 fixed by an as1 block boundary after index++ (typedef scope, FAKE). Loop 3: u8 step3's cvt temp (`move v1,a1` copy used by mul and add) means only a label between the step3 addu and its andi works (hand-edited t.G: full=0); no-copy forms (s16 step3 + (u8)(...), (u32)step3 + x, s32) fix the schedule but colour step3 v1 (target a1); `step3 = 0;` before `if (step & 4)` gives a1 but fills the beqz slot. One typedef scope alone changes func_15196748's TU neighbours func_15197148/func_1519CDB0 (Q1661) -> the do{}while(0) FAKE restores them. Needs the file's `extern f32 frameDelta;` above it (lever). Notes: .scratch/D3Y/notes-15196748.md
+// func_15196748 (src/game/effects/characterflamethrower.c): stage 6: full=2 text=2 reloc=0 shape=2 (C unchanged, 3 FAKEs, needs file-scope extern f32 frameDelta above it). D8AN: the loop-3 schedule needs an as1 barrier between the step3 addu and its andi/move (as1probe: label OR .bgnb/.endb at t.G 275/276 = full 0); with u8 step3 they are one ucode statement (uopt: cvt/add/cvtl/str), so no C barrier fits. Separating the truncation (u32/s32 accumulator, 'x += k; { scope } x &= 0xFF;') gives the exact schedule: reusing s32 step for loop 3 = full=5 shape=0, only accumulator v1 vs target a1 (cfv/t1_step.c). Colour rule (uopt_trace): with u8 step3 the CSE'd cvt(step3) temp (cand 149) takes v1 first and pushes step3 to a1; separated forms have no cvt temp, so step3 takes free v1; a separate s32 step3 also costs a frame word (0x40; narrow step3 packs with s16 count). Rejected: count-- placement (c1-c5), wrap-if first, index-- after add, u32/s32/s16 split forms (f1-f7, t3), temp sum (s3-s6), u8 step + s32 step3 (v1). Next: a no-code v1 holder interfering with loop 3, or a u8 form whose truncation is a separate ucode statement.
 typedef struct D3YMidPoint {
     Vec3f position;
     f32 vx;
@@ -37,10 +37,10 @@ typedef struct D3YMidJet {
     u8 newestFadeStep;
 } D3YMidJet;
 
-extern void (*D_8008F894[])(void *);
-extern void (*D_8008F89C[])(void *);
-extern s32 (*D_8008F880[])(void *);
-void func_15198110(CharacterFlamethrowerActor *arg0, s32 arg1);
+extern void (*jetUpdateHooks[])(void *);
+extern void (*jetUpdateHooks2[])(void *);
+extern s32 (*jetKeepAliveHooks[])(void *);
+void characterFlamethrowerJetSpawnFlameSprites(CharacterFlamethrowerActor *arg0, s32 arg1);
 
 s32 func_15196748(CharacterFlamethrowerActor *arg0) {
     D3YMidJet *jet;
@@ -73,7 +73,7 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
                 points[index].life -= jet->lifeDecay * frameTicks;
             }
             if (points[index].life < jet->flameSpawnLife && points[index].emitted == 0) {
-                func_15198110(arg0, index);
+                characterFlamethrowerJetSpawnFlameSprites(arg0, index);
             }
             points[index].spin += jet->spinRate * frameDelta;
             if (points[index].life < 0) {
@@ -117,20 +117,20 @@ s32 func_15196748(CharacterFlamethrowerActor *arg0) {
             points[index].alpha = (points[index].alpha * step3) >> 8;
             index--;
             step3 += jet->newestFadeStep;
-            do {} while (0); // FAKE: whole-file ugen side effect (Q1661): keeps func_15197148's vtx reloads with the scope above
+            do {} while (0); // FAKE: whole-file ugen side effect (Q1661): keeps characterFlamethrowerJetDraw's vtx reloads with the scope above
             if (index < 0) {
                 index = arg0->point_capacity - 1;
             }
         } while (--count != 0 && index != arg0->point_end);
     }
     if (jet->update64 != -1) {
-        D_8008F894[jet->update64](arg0);
+        jetUpdateHooks[jet->update64](arg0);
     }
     if (jet->update68 != -1) {
-        D_8008F89C[jet->update68](arg0);
+        jetUpdateHooks2[jet->update68](arg0);
     }
     if (jet->keepAliveHookIndex != -1) {
-        if (D_8008F880[jet->keepAliveHookIndex](arg0) == 0) {
+        if (jetKeepAliveHooks[jet->keepAliveHookIndex](arg0) == 0) {
             return 0;
         }
     }

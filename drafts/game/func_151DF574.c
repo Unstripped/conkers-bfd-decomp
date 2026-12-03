@@ -1,11 +1,8 @@
-// func_151DF574 (src/game/game_20AE20.c): stage 4: full=176 text=128 reloc=48 shape=48 (deadsweep, D3O whole-file copy; 625 insns and frame 0xC0 match, s0-s8 saved). D3O: the colour products are colored locals (target mflo v1/t0/t1, b=t2; that also fixes the ring phase at the top since t0-t2 leave the ring): 'ret = FF08[base]*b; green = FF08[base+1]*b; alpha8 = FF08[base+2]*b; func_1504332C((ret>>8)&0xFF, (green>>8)&0xFF, (alpha8>>8)&0xFF, fade)' - plain 'fade' (u8 prototype masks it; '& 0xFF' adds 2 moves), explicit &0xFF on the shifts (plain gives sra a0;andi t;move a0). -g3 frame = one home per declared local in declaration order from the top: target has exactly one s32 above again(184), so two products reuse dead locals (ret, alpha8) and 'green' replaces the old FAKE d. Remaining: s4/s5 swap (&D_800AB804 vs sum), a1/a2 swap (two global addresses, 189-264), v0/v1 (FF00 value 298-334), s3/s7/s5 permutation in the scan loop (row/FF08 ptr/order), move a1,zero position at 54-58, ring phase in the products and the tail; statics FF24/28/2C/30 + E9D00 still function-local (reloc .bss).
+// func_151DF574 (src/game/game_20AE20.c): stage 4: full=154 text=110 reloc=44 shape=44 (D8BQ, base f74181a2; 625/625 insns, frame 0xC0; k0 without the new FAKE: full=172). Adapted to the TU's own .bss (menuOpacity/menuFadeAlpha/menuPendingScreen/menuState/fadeCompleteCallback/fadeSpeed) and D_800E9D00 is the extern unlockFlags (read only), not a static. D_8008FF24/28/2C/30 must stay function-local statics (as externs: 610 insns): needs a game_20AE20 .data carve (LEVER). Derived rule (uopt -l6): sum (LR blocks 10..149, adjsave 58.61) and the &D_800AB804 constant (blocks 1..70, 57.89) are coloured in that order, so sum takes s4; two extra CFG nodes where only sum is live (if (1) {} after the first func_1504332C, FAKE) drop it to 57.79 and give the target s4=&D_800AB804, s5=sum (k0 -> full 154). A natural form needs two more CFG nodes in blocks 71..145. Remaining: a1/a2 swap of two global addresses (ndiff 188-264), v0/v1 for the D_8008FF00 value (~297), 'move a1,zero' position at 54-56, bne operand order at 226, ring phase; with the two old FAKEs this is already 3 steers, so no merge.
 void func_10010F30(s32, s32, s32, s32, s32);
 s32 func_1509CF28(s32, s32 *);
 void func_1509D054(void);
 void func_151E30C4(void);
-extern s8 D_8008FD74;
-extern void (*D_800E0A88)(void);
-extern s8 D_800E0B94;
 extern s8 D_8008FDB0;
 extern s8 D_8008FF00;
 extern u8 D_8008FF04;
@@ -14,7 +11,6 @@ extern s8 D_800AB804[];
 extern u8 D_800AB810[];
 extern u8 D_800BE3DE;
 extern s8 D_800BE91B;
-extern u8 **D_800E0B88;
 
 void func_151DF574(void) {
     s32 green;
@@ -37,24 +33,23 @@ void func_151DF574(void) {
     s32 fade;
     s32 baseAlpha;
     s8 order[24];
-    static s32 D_800E9D00;
     static s8 D_8008FF24;
     static s8 D_8008FF28;
     static s8 D_8008FF2C;
     static u8 D_8008FF30;
 
     sound = 0;
-    baseAlpha = D_800E0A94;
+    baseAlpha = menuOpacity;
     do {
         again = 0;
         prevSel = D_8008FF00;
-        if (D_800E0A96 == 1) {
+        if (menuPendingScreen == 1) {
             D_8008FF00 = D_8008FF00 - 1;
             if (D_8008FF00 < 0) {
                 D_8008FF00 = 8;
             }
             D_8008FF2C = -1;
-        } else if (D_800E0A96 == 2) {
+        } else if (menuPendingScreen == 2) {
             D_8008FF00 = D_8008FF00 + 1;
             if (D_8008FF00 >= 9) {
                 D_8008FF00 = 0;
@@ -69,28 +64,28 @@ void func_151DF574(void) {
             for (idx = 0; idx < D_8008FF00; idx++) {
                 sum += D_800AB804[idx];
             }
-            if (D_800E9D00 & 0x8000) {
+            if (unlockFlags & 0x8000) {
                 mask = -1;
             }
-            if (D_8008FF00 == 8 && (D_800E9D00 & 2)) {
+            if (D_8008FF00 == 8 && (unlockFlags & 2)) {
                 mask |= 1;
             }
-            if (D_8008FF00 == 7 && (D_800E9D00 & 4)) {
+            if (D_8008FF00 == 7 && (unlockFlags & 4)) {
                 mask |= 1;
             }
-            if (D_8008FF00 == 6 && (D_800E9D00 & 0x1000)) {
+            if (D_8008FF00 == 6 && (unlockFlags & 0x1000)) {
                 mask |= 1;
             }
-            if (D_8008FF00 == 5 && (D_800E9D00 & 0x4000)) {
+            if (D_8008FF00 == 5 && (unlockFlags & 0x4000)) {
                 mask |= 1;
             }
-            if (D_8008FF00 == 4 && (D_800E9D00 & 0x1000000)) {
+            if (D_8008FF00 == 4 && (unlockFlags & 0x1000000)) {
                 mask |= 1;
             }
-            if (D_8008FF00 == 3 && (D_800E9D00 & 0x2000000)) {
+            if (D_8008FF00 == 3 && (unlockFlags & 0x2000000)) {
                 mask |= 1;
             }
-            if (D_8008FF00 == 2 && (D_800E9D00 & 0x4000000)) {
+            if (D_8008FF00 == 2 && (unlockFlags & 0x4000000)) {
                 mask |= 1;
             }
             ret = func_1509CF28(D_8008FF00, &idx);
@@ -125,23 +120,23 @@ void func_151DF574(void) {
                 }
             }
         } while (count == 0);
-        if (D_800E0A96 == 1 || D_800E0A96 == 2) {
+        if (menuPendingScreen == 1 || menuPendingScreen == 2) {
             if (prevSel == D_8008FF00) {
-                D_800E0A96 = -1;
+                menuPendingScreen = -1;
             } else {
-                D_800E0A96 += 2;
+                menuPendingScreen += 2;
                 D_8008FF00 = prevSel;
             }
             again = 1;
         }
     } while (again != 0);
-    alpha8 = D_800E0A96;
+    alpha8 = menuPendingScreen;
     if (alpha8 > 0) {
-        alpha = D_800E0A95 - (frameTicks << 5);
+        alpha = menuFadeAlpha - (frameTicks << 5);
         if (alpha <= 0) {
             alpha = 0;
             y = D_8008FF00;
-            D_800E0A96 = -1;
+            menuPendingScreen = -1;
             if (alpha8 == 3) {
                 D_8008FF00 = y - 1;
                 if (D_8008FF00 < 0) {
@@ -157,12 +152,12 @@ void func_151DF574(void) {
             }
         }
     } else {
-        alpha = D_800E0A95 + (frameTicks << 5);
+        alpha = menuFadeAlpha + (frameTicks << 5);
         if (alpha >= 0x100) {
             alpha = 0xFF;
         }
     }
-    D_800E0A95 = alpha;
+    menuFadeAlpha = alpha;
     alpha = (alpha * baseAlpha) >> 8;
     if (alpha >= 0xFE) {
         alpha = 0xFF;
@@ -172,7 +167,7 @@ void func_151DF574(void) {
     } else if (D_8008FF24 < 0) {
         D_8008FF24 += 2;
     }
-    if (D_8008FF24 == 0 && D_800E0A95 == 0xFF) {
+    if (D_8008FF24 == 0 && menuFadeAlpha == 0xFF) {
         if (D_800BE91B < -0x31) {
             D_8008FF28 = D_8008FDB0;
             D_8008FDB0 = D_8008FDB0 + 1;
@@ -197,7 +192,8 @@ void func_151DF574(void) {
         sound = 0;
     }
     func_1504332C(0xFF, 0xFF, 0xFF, alpha8);
-    func_15042D94(0x94, 0x4D, 0x81, (s32)D_800AB810, D_8008FF00 + 0x42);
+    if (1) {} // FAKE: two CFG nodes lower sum below &D_800AB804
+    hudLayoutQueueAt(0x94, 0x4D, 0x81, (s32)D_800AB810, D_8008FF00 + 0x42);
     scan = 0;
     idx = 0;
     for (idx = 0; idx < count; idx++) {
@@ -269,7 +265,7 @@ void func_151DF574(void) {
             alpha8 = D_8008FF08[base + 2] * b;
             func_1504332C((ret >> 8) & 0xFF, (green >> 8) & 0xFF, (alpha8 >> 8) & 0xFF, fade);
             if (y >= 0x46 && y < h + 0x50 && row == 0) {
-                func_15042D94(0x94, y + 0xF, 0x81, *(s32 *)(D_800E0B88 + order[idx] + sum));
+                hudLayoutQueueAt(0x94, y + 0xF, 0x81, *(s32 *)(D_800E0B88 + order[idx] + sum));
             }
             y += 0xB;
             idx++;
@@ -279,18 +275,18 @@ void func_151DF574(void) {
             }
         }
     }
-    if (D_800E0A95 == 0xFF) {
+    if (menuFadeAlpha == 0xFF) {
         if (*(u16 *)(D_8008FDD4 + 0x20) & 4) {
-            D_800E0A96 = 1;
+            menuPendingScreen = 1;
             sound = 0x4FF;
         } else if (*(u16 *)(D_8008FDD4 + 0x20) & 8) {
-            D_800E0A96 = 2;
+            menuPendingScreen = 2;
             sound = 0x4FF;
         }
         if ((*(u16 *)(D_8008FDD4 + 0x20) & 0x10) && D_8008FF04 != 0xFF) {
-            D_800E0B94 = 7;
-            D_800E0A88 = func_151E30C4;
-            *(u8 *)&D_8008FD74 = 3; // FAKE: keeps this constant 3 out of the hoisted const-3 web (fp)
+            menuState = 7;
+            fadeCompleteCallback = func_151E30C4;
+            fadeSpeed = 3; // FAKE: keeps this constant 3 out of the hoisted const-3 web (fp)
             sound = 0x500;
         }
     }

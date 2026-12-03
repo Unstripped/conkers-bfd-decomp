@@ -1,18 +1,20 @@
-// func_1516D738 (src/game/game_19A8B0.c): stage 4: full=105 text=99 reloc=6 shape=10; frame 0x98 + callee-saved {s0,ra} and every stack offset match (sprite 0x84, resource 0x7C, sync 0x78, renderFlags 0x5C). Remaining: $tN ring offset by 2 from the first func_15142E24 call (target evaluates arg2's lbu 0x1B(s0) after the two 0x100 constants: t8/t9 then t0; C evaluates it first), cascading through the function; &D_800DD1C8 CSE in v1 vs t0. Found: resource must be assigned AND the call must repeat D_8008CA4C[arg1->pad1A[0]] (memory-homed resource, sw right after the lw); arg2 needs (x & 0xFF) << 8 and the FBC arg renderFlags | D_800D2C9C | 0x2000 | 0xC00 to avoid lbu-into-a2 + move; 4-arg func_15095760 call gives red/green/blue in a1-a3. Layout steers (FAKE): x80/e/f/g/h pads + S19A8B0SpriteBox output word. Permuter (900s, 941->570) only hint: short red.
-typedef struct S19A8B0SpriteBox {
+// func_1516D738 (src/game/game_19A8B0.c): stage 6: full=4 text=4 reloc=0 shape=0 (180/180 lines; frame, callee-saved, schedule exact; only blue's colour web lbu/compare/store/andi in t0 vs target a3). D8BL (base f6e652df): LEVER applied: spriteDrawWorld declared with its definition's 2 params (game_C2350.c). Derived: the target ring excludes t0 because uopt colours the pad1A[1] value (a named local `x = arg1->pad1A[1]; ... x << 8`, assigned AFTER the resource store) into t0; a single-block local gets v1 (full=81 shape=2: everything else exact), so v1 must be held by a higher-priority candidate interfering with it. A local reused for the later colour value (the draft: `blue`) gives t0 because its union live range interferes with the env-block command temp (v1) and has a0-a3 forbidden by the first call's argument setup; but the same union forbids a3 for the colour web (target a3), so the original lut variable is NOT blue. Other v1 holders tried: s32/u8 texture-index local `tex = arg1->pad1A[0]` (lut t0, shape 0, but tex visible as lbu v1 instead of ring t6, full=93); dead `if (resource) {}` (resource coloured v1 across the call, reload in v1); resource as s32 / (s32)resource arg / assignment inside the argument / pointer-typed effectGfxSetTexture prototype (value then prefers a1 and lut takes v0); reuse of green/red/mode (8/12/11), arg2 (65). Permuter 600 s -j2 from the lut form: best = reuse of a colour variable (same rule). Next: find an invisible bb0 v1 holder (resource bb0 piece coloured while its post-call piece stays in memory).
+void *spriteDrawWorld(void *, Game19A8B0Sprite *);
+
+typedef struct D8BLSpriteBox {
     Game19A8B0Sprite s;
     void *output;
-} S19A8B0SpriteBox;
+} D8BLSpriteBox;
 
 Game19A8B0Command *func_1516D738(Game19A8B0Command *gdl, Game19A8B0Motion *arg1, s32 arg2) {
-    S19A8B0SpriteBox sprite;
+    D8BLSpriteBox sprite;
     s32 x80;
     Game19A8B0Resource *resource;
     s32 sync;
     s32 e;
     s32 f;
     s16 mode;
-    u8 red;
+    s16 red;
     u8 green;
     u8 blue;
     s32 g;
@@ -21,16 +23,17 @@ Game19A8B0Command *func_1516D738(Game19A8B0Command *gdl, Game19A8B0Motion *arg1,
 
     sync = 0;
     D_800D2DAB = 0;
-    resource = D_8008CA4C[arg1->pad1A[0]];
-    gdl = (Game19A8B0Command *)func_15142E24((s32)gdl, (s32)D_8008CA4C[arg1->pad1A[0]], (arg1->pad1A[1] & 0xFF) << 8,
+    resource = effectTextureResources[arg1->pad1A[0]];
+    blue = arg1->pad1A[1];
+    gdl = (Game19A8B0Command *)effectGfxSetTexture((s32)gdl, (s32)effectTextureResources[arg1->pad1A[0]], blue << 8,
         2, 0x100, 0x100, 0, 6, (s32)&sprite.s, (u8 *)&sync, 3);
     mode = resource->type == 5 ? 2 : 1;
-    if (mode != D_800DD1BC) {
+    if (mode != effectCachedTextureMode) {
         if (sync == 0) {
             { Game19A8B0Command *command = gdl++; command->word0 = _SHIFTL(0xE7, 24, 8); command->word1 = 0; };
             sync = 1;
         }
-        D_800DD1BC = mode;
+        effectCachedTextureMode = mode;
         if (mode == 1) {
             renderFlags = 0;
             { Game19A8B0Command *command = gdl++; command->word0 = 0xFC30B261; command->word1 = 0x5566FF7F; };
@@ -39,7 +42,7 @@ Game19A8B0Command *func_1516D738(Game19A8B0Command *gdl, Game19A8B0Motion *arg1,
             { Game19A8B0Command *command = gdl++; command->word0 = 0xFC30B5FF; command->word1 = 0x5FFEFE38; };
         }
     }
-    gdl = func_15142FBC(gdl, renderFlags | D_800D2C9C | 0x2000 | 0xC00, 0x5049DC, (u8 *)&sync);
+    gdl = effectGfxSetOtherMode(gdl, renderFlags | textureLutMode | 0x2000 | 0xC00, 0x5049DC, (u8 *)&sync);
     sprite.s.x = arg1->x;
     sprite.s.y = arg1->y;
     sprite.s.z = arg1->z;
@@ -53,14 +56,14 @@ Game19A8B0Command *func_1516D738(Game19A8B0Command *gdl, Game19A8B0Motion *arg1,
     red = arg1->pad20[0];
     green = arg1->pad20[1];
     blue = arg1->pad20[2];
-    if (red != D_800DD1C8 || green != D_800DD1CA || blue != D_800DD1CC) {
-        D_800DD1C8 = red;
-        D_800DD1CA = green;
-        D_800DD1CC = blue;
+    if (effectCachedEnvRed != red || effectCachedEnvGreen != green || effectCachedEnvBlue != blue) {
+        effectCachedEnvRed = red;
+        effectCachedEnvGreen = green;
+        effectCachedEnvBlue = blue;
         if (sync == 0) {
             { Game19A8B0Command *command = gdl++; command->word0 = _SHIFTL(0xE7, 24, 8); command->word1 = 0; };
         }
         { Game19A8B0Command *command = gdl++; command->word0 = 0xFB000000; command->word1 = _SHIFTL(red, 24, 8) | _SHIFTL(green, 16, 8) | _SHIFTL(blue, 8, 8) | _SHIFTL(0, 0, 8); };
     }
-    return func_15095760(gdl, &sprite.s, green, blue);
+    return spriteDrawWorld(gdl, &sprite.s);
 }
