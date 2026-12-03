@@ -5,6 +5,9 @@
 #ifndef PROTO_SKIP_soundComputePanGain
 s32 soundComputePanGain(s32, s32, s32, f32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 #endif
+#ifndef PROTO_SKIP_soundComputePanGainOnPath
+s32 soundComputePanGainOnPath(s32, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
+#endif
 #ifndef PROTO_SKIP_soundPanFromVector
 s32 soundPanFromVector(f32, f32, s32);
 #endif
