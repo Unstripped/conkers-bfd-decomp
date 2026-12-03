@@ -22,7 +22,7 @@ Read each file when its phase starts (`skill://decomp-unit/<file>`), and again a
 |[brief.md](brief.md)|§3: fill into `local://brief.md` for matching agents|
 |[merge.md](merge.md)|§3: before the first merge and on every failed merge or gate|
 |[namer-brief.md](namer-brief.md)|§4: fill for the naming agent|
-|[troubleshooting.md](troubleshooting.md)|usage limits, crashes, missing `.s` files, Docker disk, tool quirks|
+|[troubleshooting.md](troubleshooting.md)|usage limits, crashes, missing `.s` files, gates failing in a row, Docker disk, tool quirks|
 |[run-log.md](run-log.md)|sizing lists; §5 appends a row|
 |[data.md](data.md), [data-brief.md](data-brief.md)|§1: a data unit (every function is matched): procedure; fill the brief into local://data-brief.md|
 

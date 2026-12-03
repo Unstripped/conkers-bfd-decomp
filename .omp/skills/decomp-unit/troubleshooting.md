@@ -52,6 +52,14 @@ split run both under one lease:
 `tools/dk --hold sh -c 'tools/dk make split && tools/restore_split_asm.sh <base>'`),
 then tell running agents not to re-copy from `src`.
 
+## Gate tree
+
+Several gates in a row failing the integrated link on the labels of one function HEAD still has as asm (undefined
+`D_80099CD8`, `jtbl_...`): the gate tree's integrated split lacks that function's `.s` (a split made while an
+uncommitted candidate was staged; since e89e027d merge_gate drops such a split by a taint marker and regenerates it at
+HEAD). If it recurs: compare `.scratch/gate/asm/game_integrated/us` with HEAD's pragmas, run `tools/dk make
+game-integrated-prepare` in `.scratch/gate`, re-queue the failed scripts (each restored its src).
+
 ## Environment
 
 - `tools/dk` fails with `no space left on device`: Docker's disk is full. Ask the user before
@@ -66,8 +74,9 @@ then tell running agents not to re-copy from `src`.
 - The persistent shell keeps `set -e` between calls: use it only inside `sh -c`.
 - Windows host: `bash` on the Windows PATH is the WSL launcher; run `.sh` tools (`tools/fdiff.sh`,
   `tools/merge_gate.sh`) from Git Bash as `tools/<x>.sh`.
-- Python splices on the Windows host write CRLF unless `open(p, 'w', newline='\n')`; `str.index('T f(')`
-  can hit a prototype before the definition (it truncated a copy): anchor on the definition line.
+- Python splices on the Windows host write CRLF unless `open(p, 'w', newline='\n')`, and `uv run` output ends lines
+  with `\r`: `tr -d '\r'` before using it as paths (a CRLF header path made a script's `git checkout` restore fail).
+  `str.index('T f(')` can hit a prototype before the definition (it truncated a copy): anchor on the definition line.
 - Probe/test files belong in `.scratch/`. Agents still write probes to the repo root (`s.s`,
   `cur.s`): `git status` after each gate, restore tracked probes from HEAD, move untracked
   strays into `.scratch/`.
