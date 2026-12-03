@@ -26,6 +26,9 @@ s32 func_1519D030(void *, s32, s16, u8, u8, s32);
 #ifndef PROTO_SKIP_func_1519D240
 s32 func_1519D240(struct Game1CA420Trail *);
 #endif
+#ifndef PROTO_SKIP_func_1519D454
+s32 func_1519D454(struct Game1CA420Trail *);
+#endif
 #ifndef PROTO_SKIP_func_1519D9F4
 Gfx *func_1519D9F4(struct Game1CA420Trail *, Gfx *, s16);
 #endif
