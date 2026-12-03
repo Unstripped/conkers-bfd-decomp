@@ -336,6 +336,9 @@ void func_15078900(void);
 #ifndef PROTO_SKIP_func_15078A08
 void func_15078A08(void);
 #endif
+#ifndef PROTO_SKIP_scriptEvalActorCondition
+s32 scriptEvalActorCondition(s32);
+#endif
 #ifndef PROTO_SKIP_scriptOpJumpIfPlayerCondition
 void scriptOpJumpIfPlayerCondition(void);
 #endif

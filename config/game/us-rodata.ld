@@ -406,7 +406,7 @@ SECTIONS
     }
     /* ROM-verified constants: docs/evidence/data-layout/game_df2d0_float_constants.md. */
     .game_rodata_df2d0 0x8009F8E0 (INFO) : SUBALIGN(4) { *game_DF2D0.o(.rodata) }
-    /* ROM-verified constants: docs/evidence/data-layout/game_a28b0_float_constants.md. */
+    /* ROM-verified constants and jump table: docs/evidence/data-layout/game_a28b0_float_constants.md. */
     .game_rodata_a28b0 0x8009A144 (INFO) : SUBALIGN(4)
     {
         *game_A28B0.o(.rodata)
@@ -1464,9 +1464,9 @@ ASSERT(SIZEOF(.game_rodata_3e890) == 0x50, "game_3E890 constant pool extent chan
 __game_rodata_3e890_payload_size = 0x48;
 ASSERT(SIZEOF(.game_rodata_3f820) == 0x10, "game_3F820 literal extent changed")
 __game_rodata_3f820_payload_size = 0x4;
-ASSERT(SIZEOF(.game_rodata_a28b0) == 0x10,
-       "game_A28B0 literal extent changed")
-__game_rodata_a28b0_payload_size = 0x4;
+ASSERT(SIZEOF(.game_rodata_a28b0) == 0x60,
+       "game_A28B0 literal and jump-table extent changed")
+__game_rodata_a28b0_payload_size = 0x58;
 ASSERT(SIZEOF(.game_rodata_dc6b0_0) == 0x18,
        "game_DC6B0 func_150AF328 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_dc6b0_18) == 0x4,

@@ -1,4 +1,4 @@
-// func_15077508 (src/game/game_A28B0.c): stage 3: full=186 text=189 reloc=0 shape=58 (266 vs 271 lines). D4I diagnosis only (no new spelling): target keeps 'target' (sp+0x84) in memory but reloads it once into v1 for two statements after getPathNodePosition = address-taken-local behaviour (Q1816/Q1835), not volatile; draft colours it a0 (adjsave 1.57, live 0..37). second_flag (sp+0x76) is uncoloured in both. Next: find the escape that makes target address-taken (x/y/z/target as one aggregate passed by address?), then fix the 5 unexplained frame words 0x68..0x5C/0x50.
+// func_15077508 (src/game/game_A28B0.c): stage 3: full=109 text=108 reloc=0 shape=38 (273 vs 271 lines; was 186). D8AV: (1) target (sp+0x84) behaves exactly like an address-taken local (Q1835): the diagnostic targetRef = &target (FAKE, in the old pad64 word) alone gives full 186->158 with every 0x84 store/reload in place; the real escape is unknown (no call takes &target). (2) The target keeps pad1E5[0x2A] in a0 across both arms (move a0,v1; beql s1,a0; func_15086364 a0) = a named local: u8 current = currentActor->pad1E5[0x2A]; in the old pad68 word (with (1): 109; s32/u32 current: 186/187 alone). Remaining: current spilled to temp 0x34 instead of coloured a0; scriptOperand0 address a3/constant 1 a2 coloured a2/a0; the target keeps a real beq s1,a0 for if (pad1E5[0x2B] != 0xFF) (body non-empty at uopt, gone later) where the empty if folds away; 273 vs 271 lines.
 void func_15077508(void) {
     s32 target;
     f32 x;
@@ -8,8 +8,8 @@ void func_15077508(void) {
     s8 second_flag;
     s32 index;
     s32 choice;
-    s32 pad68;
-    s32 pad64;
+    u8 current;
+    s32 *targetRef; // FAKE: takes &target so uopt keeps target in its home (sp+0x84) like the target; stands in for the unknown escape
     s32 pad60;
     s32 pad5C;
     f32 best;
@@ -22,6 +22,7 @@ void func_15077508(void) {
     u8 *node;
 
     target = 0xFF;
+    targetRef = &target; // FAKE: see targetRef
     if (scriptOperand0 != 1) {
         if (currentActor->pad1E5[0x2C] == currentActor->pad1E5[0x2A]) {
             *(s16 *)((u8 *)currentActor + 0x216) = 0;
@@ -42,7 +43,8 @@ void func_15077508(void) {
         if (currentActor->pad1E5[0x2D] != 0xFF) {
             second_flag = 1;
         }
-        if (currentActor->pad1E5[0x2A] == 0xFF) {
+        current = currentActor->pad1E5[0x2A];
+        if (current == 0xFF) {
             if (scriptOperand0 == 1) {
                 second_flag = 0;
                 first_flag = 0;
@@ -53,13 +55,13 @@ void func_15077508(void) {
                                        first_flag, second_flag, &currentActor->pad1E5[0x2C],
                                        &currentActor->pad1E5[0x2D]);
             }
-        } else if (currentActor->pad1E5[0x2A] != 0xFF) {
+        } else if (current != 0xFF) {
             if (scriptOperand0 == 1) {
                 choice = 0xFF;
                 if (currentActor->pad1E5[0x2B] != 0xFF) {
                 }
                 best = 10.0f;
-                node = pathNodes + currentActor->pad1E5[0x2A] * 16;
+                node = pathNodes + current * 16;
                 for (index = 0; index != 5; index++) {
                     if (node[9] != 0xFF && currentActor->pad1E5[0x2B] != node[9]) {
                         random = randomUnitFloat();
@@ -76,7 +78,7 @@ void func_15077508(void) {
                     target = currentActor->pad1E5[0x2B];
                 }
             } else {
-                target = func_15086364(currentActor->pad1E5[0x2A], first_flag, second_flag,
+                target = func_15086364(current, first_flag, second_flag,
                                        &currentActor->pad1E5[0x2C], &currentActor->pad1E5[0x2D]);
             }
         }
@@ -96,9 +98,9 @@ void func_15077508(void) {
                     x -= dz * length;
                     z += dx * length;
                 }
-                pathPointTables[currentActor->pad10F[0x30]]->values[0][0] = (s32)x;
-                pathPointTables[currentActor->pad10F[0x30]]->values[0][1] = (s32)y;
-                pathPointTables[currentActor->pad10F[0x30]]->values[0][2] = (s32)z;
+                pathPointTables[currentActor->pad10F[0x30]][1].x = (s32)x;
+                pathPointTables[currentActor->pad10F[0x30]][1].y = (s32)y;
+                pathPointTables[currentActor->pad10F[0x30]][1].z = (s32)z;
             }
         }
     }

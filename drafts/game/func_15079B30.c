@@ -1,4 +1,8 @@
-// func_15079B30 (src/game/game_A28B0.c): stage 5: full=10 text=4 reloc=4 shape=10 (reloc = own jtbl_8009A19C 11 words + jtbl_8009A1C8 7 words); D4I: switch (scriptOperand1) {case 0: case 1: ... default:} gives the target's dead 'move v0,v1' switch temp (36->26); block scopes in case 4/5 (saved_state/saved_index), case 8 (u16 angle) and case 9 (u16 value) are the as1 barriers that keep 'la a2,currentActor' first (Q1647/finding 77) and fill the -g3 frame (26->10). Left: entry only: ours hoists 'li at,1' and 'lui t2' into the lbu->beqz stall; target keeps beqz;move;li at,1;bne;lui t2. Tried: if-forms, index=op1;switch(index) (no move), default first, assignment-in-if.
+// func_15079B30 (src/game/game_A28B0.c): stage 5: full=10 text=4 reloc=4 shape=10 (reloc = own jtbl_8009A19C 11 words + jtbl_8009A1C8 7 words). D8AO lever pass: only the entry differs: as1 fills the lbu scriptOperand1 -> beqz load stall with 'li at,1' (bne block) and 'lui t2' (case 0/1 block); the target leaves the stall. Rule (as1probe try): a LABEL between 'lbu $3,scriptOperand1' and the switch-temp 'move $2,$3' (rec 55) gives text-identical (only jtbl relocs left); .alias/noop/.loc/.livereg there or a label at 56/57 do not: the target's CSE'd selector load sits in its own as1 block ahead of the switch dispatch. C tried, all same/worse: declaration at the switch-body top (.bgnb lands after the dispatch, 17); do{}while(0) around the first switch (labelopt drops the label, 10); u8/u16/s32 selector local assigned before an inner '{ s32 pad; switch (op) }' scope (entry schedule matches but frame 0x30->0x38 and v0/v1 swap, 14); index=op1 + scope (no temp move, 11); switch (index = op1) (12); case 1/0 order, (s32)/&0xFF selector (10/13); scope in case 0/1 (18); permuter 600s -j2 no gain (base 120). The six local words 0x18-0x2C are all taken, so a selector local needs a frame word the target does not have.
+extern s16 actorFrameDeltaPercent;
+extern f32 D_800CC388;
+extern f32 D_800CC398;
+
 void func_15079B30(void) {
     s32 index;
     s32 *counter;
@@ -89,10 +93,10 @@ void func_15079B30(void) {
         *counter -= frameTicks;
         break;
     case 5:
-        *counter -= D_800CC264;
+        *counter -= actorFrameDeltaPercent;
         break;
     case 6:
-        *counter += D_800CC264;
+        *counter += actorFrameDeltaPercent;
         break;
     }
 }
