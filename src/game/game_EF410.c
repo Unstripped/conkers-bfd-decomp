@@ -576,7 +576,7 @@ extern s32 renderPlayerIndex;
 void *func_10022EC0(void *, const void *, u32);
 void sinCosScaled(f32, f32, f32 *, f32 *);
 
-void func_150C2C00(GameEF410Emitter *arg0) {
+void func_150C2C00(GameEF410Emitter *emitter) {
     f32 *timer;
     Vec3f *vector = NULL; // FAKE: dead initializer numbers vector's uopt candidate before arg0 (adjsave tie 3.5: vector s2, arg0 s3)
     u8 *created;
@@ -586,7 +586,7 @@ void func_150C2C00(GameEF410Emitter *arg0) {
     f32 secondScale;
     f32 distance;
 
-    timer = &arg0->field28[0];
+    timer = &emitter->field28[0];
     *timer += randomUnitFloat() * 20.0f * 1e-9f * frameDelta * 36447764.0f;
     if (*timer > 1.0f) {
         vector = (Vec3f *)cameraGetPosition(renderPlayerIndex);
@@ -624,7 +624,7 @@ void func_150C2C00(GameEF410Emitter *arg0) {
                     packet.life = randomU32() % 151U + 50;
                     packet.scale = randomUnitFloat() * 500.0f * 0.001f;
                     packet.field2C = randomU32() % 156U + 100;
-                    created = func_15149550(packet.position, 10, 1, 0, arg0->fieldC, arg0->field1);
+                    created = func_15149550(packet.position, 10, 1, 0, emitter->fieldC, emitter->field1);
                     if (created != 0) {
                         func_10022EC0(created + 0x160, &angle, 4U);
                     }
@@ -718,32 +718,32 @@ typedef struct GameEF410Release {
     s32 index;
 } GameEF410Release;
 
-void func_150C3230(struct127 *arg0) {
+void func_150C3230(struct127 *actor) {
     u32 slot;
     u8 index;
     struct127 *linked;
     s32 reason;
     GameEF410Release release;
 
-    arg0->unkF8 |= 0x04000000;
-    if (arg0->unk222 != 0 && arg0->linkedActorSlot == 0) {
-        arg0->old_x_position = actors[arg0->unk124 - 1].x_position;
-        arg0->old_y_position = actors[arg0->unk124 - 1].y_position;
-        arg0->old_z_position = actors[arg0->unk124 - 1].z_position;
-        arg0->unk222 = 0;
+    actor->unkF8 |= 0x04000000;
+    if (actor->unk222 != 0 && actor->linkedActorSlot == 0) {
+        actor->old_x_position = actors[actor->unk124 - 1].x_position;
+        actor->old_y_position = actors[actor->unk124 - 1].y_position;
+        actor->old_z_position = actors[actor->unk124 - 1].z_position;
+        actor->unk222 = 0;
     }
-    func_15059C84(arg0);
-    func_1505A770(arg0);
-    func_15058898((u8 *)arg0, *(s32 *)&arg0->old_y_position);
-    actorResolveGroundContact((u8 *)arg0, arg0->unk180);
-    if (arg0->heightAboveGround == 0.0f) {
-        arg0->xz_velocity *= 0.5f;
+    func_15059C84(actor);
+    func_1505A770(actor);
+    func_15058898((u8 *)actor, *(s32 *)&actor->old_y_position);
+    actorResolveGroundContact((u8 *)actor, actor->unk180);
+    if (actor->heightAboveGround == 0.0f) {
+        actor->xz_velocity *= 0.5f;
     }
-    slot = arg0->linkedActorSlot;
+    slot = actor->linkedActorSlot;
     if (slot != 0) {
         s32 kind;
 
-        arg0->unk222 = slot;
+        actor->unk222 = slot;
         kind = actors[slot - 1].animationIndex.uh;
         if (kind == 0x1F9) {
             slot = 2;
@@ -755,36 +755,36 @@ void func_150C3230(struct127 *arg0) {
     } else {
         slot = 0;
     }
-    actorStartAnimation(arg0, slot, 0.0f, 0.0f, 0.0f, 0.0f, 0);
-    slot = arg0->linkedActorSlot;
+    actorStartAnimation(actor, slot, 0.0f, 0.0f, 0.0f, 0.0f, 0);
+    slot = actor->linkedActorSlot;
     if (slot != 0) {
-        func_1507C324(arg0, &actors[slot - 1]);
+        func_1507C324(actor, &actors[slot - 1]);
     }
-    if (arg0->unk2E4 != 0) {
-        index = arg0->linkedActorSlot;
+    if (actor->unk2E4 != 0) {
+        index = actor->linkedActorSlot;
         if (index != 0) {
             linked = &actors[index - 1U];
             if (linked->interaction_state == 5) {
-                arg0->linkedActorSlot = 0;
-                arg0->unk2E4 = 0;
+                actor->linkedActorSlot = 0;
+                actor->unk2E4 = 0;
             }
         } else {
             linked = NULL;
         }
-        if (multiplayerActive == 0 && D_800C35EA == 0 && arg0->linkedActorSlot == 0) {
-            arg0->unk2E4 = 0;
+        if (multiplayerActive == 0 && D_800C35EA == 0 && actor->linkedActorSlot == 0) {
+            actor->unk2E4 = 0;
         }
-        if (frameTicks < arg0->unk2E4) {
-            arg0->unk2E4 -= frameTicks;
+        if (frameTicks < actor->unk2E4) {
+            actor->unk2E4 -= frameTicks;
             if (multiplayerActive != 0) {
-                func_1508B20C(arg0->x_position, arg0->y_position, arg0->z_position, 900.0f);
+                func_1508B20C(actor->x_position, actor->y_position, actor->z_position, 900.0f);
             }
         } else {
-            release.position.x = arg0->x_position;
-            release.position.y = arg0->y_position;
-            release.position.z = arg0->z_position;
-            release.owner = &actors[arg0->unk124 - 1];
-            release.index = arg0->linkedActorSlot;
+            release.position.x = actor->x_position;
+            release.position.y = actor->y_position;
+            release.position.z = actor->z_position;
+            release.owner = &actors[actor->unk124 - 1];
+            release.index = actor->linkedActorSlot;
             if (linked != NULL) {
                 linked->immune = linked->stunned = 0;
                 if (linked->health != 0) {
@@ -796,8 +796,8 @@ void func_150C3230(struct127 *arg0) {
             } else {
                 reason = 0xE;
             }
-            func_1506AC8C(arg0, reason, &release);
-            actorDestroy(arg0, 1);
+            func_1506AC8C(actor, reason, &release);
+            actorDestroy(actor, 1);
         }
     }
 }
