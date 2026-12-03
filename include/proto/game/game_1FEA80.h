@@ -4,6 +4,9 @@
 #include "types.h"
 #include "PR/gbi.h"
 struct Game1FEA80Object;
+#ifndef PROTO_SKIP_func_151D15D0
+s32 func_151D15D0(u8 *);
+#endif
 #ifndef PROTO_SKIP_func_151D1C98
 Gfx *func_151D1C98(u8 *, Gfx *, s16);
 #endif

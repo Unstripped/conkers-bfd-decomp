@@ -17,7 +17,8 @@
 
 typedef struct {
     u8 *owner;
-    u8 pad04[8];
+    f32 u;
+    u8 pad08[4];
     f32 limit;
     f32 widthBase;
     f32 widthScale;
@@ -27,11 +28,12 @@ typedef struct {
 
 typedef struct {
     f32 x, y, z, length;
-    u8 pad10[4];
+    f32 inverseLength;
     u8 alpha;
-    u8 pad15[7];
+    u8 pad15[3];
+    f32 u;
     f32 width;
-    u8 pad20[8];
+    f32 normalX, normalZ;
 } Game1FEA80TrailPoint;
 
 typedef struct Game1FEA80Vec2 {
@@ -44,7 +46,6 @@ f32 wrapFloatRange(f32, f32, f32);
 extern f32 D_800AB0A8, D_800AB0AC;
 extern s32 frameTicks;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151D15D0 CURRENT (1558) */
 s32 func_151D15D0(u8 *arg0) {
     Game1FEA80TrailState *state;
     Game1FEA80TrailPoint *points;
@@ -52,46 +53,51 @@ s32 func_151D15D0(u8 *arg0) {
     Game1FEA80TrailPoint *middle;
     Game1FEA80TrailPoint *current;
     f32 length;
-    register f32 x;
-    f32 z;
+    u8 *owner;
+    Game1FEA80TrailPoint *older;
     f32 previousInverse;
     Game1FEA80Vec2 nextDirection;
     Game1FEA80Vec2 previousDirection;
     s16 index, previous;
     f32 currentInverse;
-    Game1FEA80Vec2 normal;
-    volatile f32 magnitude;
-    Game1FEA80TrailPoint *older;
-    register u8 *owner;
-    f32 inverse;
+    struct {
+        f32 lengthSquared;
+        Game1FEA80Vec2 dir;
+    } normal;
 
     state = *(Game1FEA80TrailState **)(arg0 + 0x98);
     points = *(Game1FEA80TrailPoint **)(arg0 + 0x94);
     ownerBase = state->owner;
+    owner = ownerBase + 0x28;
     if (frameTicks > 0) {
-        owner = ownerBase + 0x28;
         *(Vec3f *)(arg0 + 0x10) = *(Vec3f *)(owner + 0x18);
         *(u16 *)(arg0 + 0x1E) |= 4;
-        current = points + *(s8 *)(arg0 + 0x2E);
-        *(Vec3f *)&current->x = *(Vec3f *)(arg0 + 0x10);
-        current->length = *(f32 *)(owner + 0x30);
-        x = *(f32 *)(owner + 0x24);
-        z = *(f32 *)(owner + 0x2C);
-        length = sqrtf(x * x + z * z);
-        if (length == 0.0f) *(f32 *)current->pad10 = 1.0f;
-        else *(f32 *)current->pad10 = 1.0f / length;
-        current->width = 100.0f;
-        current->alpha = 255;
-        *(f32 *)((u8 *)current + 0x18) = *(f32 *)state->pad04;
-        *(f32 *)state->pad04 += current->length * D_800AB0A8;
-        *(f32 *)state->pad04 = wrapFloatRange(*(f32 *)state->pad04, 8192.0f, 0.0f);
-        if (length != 0.0f) {
-            inverse = *(f32 *)current->pad10;
-            *(f32 *)current->pad20 = -*(f32 *)(owner + 0x2C) * inverse;
-            *(f32 *)(current->pad20 + 4) = *(f32 *)(owner + 0x24) * inverse;
-        } else {
-            *(f32 *)current->pad20 = 0;
-            *(f32 *)(current->pad20 + 4) = 0;
+        {
+            typedef s32 D8AQHeadScope; // FAKE: storage-free block declaration; its .bgnb keeps the head-index lb after the flags sh
+
+            current = points + *(s8 *)(arg0 + 0x2E);
+            *(Vec3f *)&current->x = *(Vec3f *)(arg0 + 0x10);
+            current->length = *(f32 *)(owner + 0x30);
+            length = sqrtf(*(f32 *)(owner + 0x2C) * *(f32 *)(owner + 0x2C) +
+                           *(f32 *)(owner + 0x24) * *(f32 *)(owner + 0x24));
+            if (length == 0) {
+                current->inverseLength = 1.0f;
+            } else {
+                current->inverseLength = 1.0f / length;
+            }
+            current->width = 100.0f;
+            current->u = state->u;
+            current->alpha = 255;
+            state->u += current->length * D_800AB0A8;
+            state->u = wrapFloatRange(state->u, 8192.0f, 0);
+            if (length != 0.0f) {
+                currentInverse = current->inverseLength;
+                current->normalX = -*(f32 *)(owner + 0x2C) * currentInverse;
+                current->normalZ = *(f32 *)(owner + 0x24) * currentInverse;
+            } else {
+                current->normalX = 0;
+                current->normalZ = 0;
+            }
         }
         (*(s8 *)(arg0 + 0x2E))++;
         if (arg0[0x25] == *(s8 *)(arg0 + 0x2E)) *(s8 *)(arg0 + 0x2E) = 0;
@@ -112,27 +118,24 @@ s32 func_151D15D0(u8 *arg0) {
                 middle = points + index;
                 if (middle->length != 0.0f) {
                     older = points + previous;
-                    x = middle->x;
-                    z = middle->z;
-                    currentInverse = *(f32 *)current->pad10;
-                    previousInverse = *(f32 *)middle->pad10;
-                    nextDirection.x = (current->x - x) * currentInverse;
-                    nextDirection.z = (current->z - z) * currentInverse;
-                    previousDirection.x = (older->x - x) * previousInverse;
-                    previousDirection.z = (older->z - z) * previousInverse;
-                    normal.x = -(nextDirection.z - previousDirection.z);
-                    normal.z = nextDirection.x - previousDirection.x;
-                    inverse = normal.x * normal.x + normal.z * normal.z;
-                    magnitude = inverse;
-                    if (D_800AB0AC < inverse) {
-                        inverse = 1.0f / sqrtf(inverse);
-                        normal.x *= inverse;
-                        normal.z *= inverse;
-                        *(Game1FEA80Vec2 *)middle->pad20 = normal;
-                        return 1;
+                    currentInverse = current->inverseLength;
+                    previousInverse = middle->inverseLength;
+                    nextDirection.x = (current->x - middle->x) * currentInverse;
+                    nextDirection.z = (current->z - middle->z) * currentInverse;
+                    previousDirection.x = (older->x - middle->x) * previousInverse;
+                    previousDirection.z = (older->z - middle->z) * previousInverse;
+                    normal.dir.x = -(nextDirection.z - previousDirection.z);
+                    normal.dir.z = nextDirection.x - previousDirection.x;
+                    normal.lengthSquared = normal.dir.x * normal.dir.x + normal.dir.z * normal.dir.z;
+                    if (D_800AB0AC < normal.dir.x * normal.dir.x + normal.dir.z * normal.dir.z) {
+                        f32 inverse = 1.0f / sqrtf(normal.lengthSquared);
+
+                        normal.dir.x *= inverse;
+                        normal.dir.z *= inverse;
+                        *(Game1FEA80Vec2 *)&middle->normalX = normal.dir;
                     } else {
-                        *(f32 *)middle->pad20 = 0;
-                        *(f32 *)(middle->pad20 + 4) = 0;
+                        middle->normalX = 0;
+                        middle->normalZ = 0;
                     }
                 }
             }
@@ -140,8 +143,6 @@ s32 func_151D15D0(u8 *arg0) {
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151D15D0 */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1FEA80/func_151D15D0.s")
 typedef struct {
     u8 pad00[0x1C];
     s16 field1C;
@@ -299,15 +300,13 @@ Gfx *func_151D1C98(u8 *arg0, Gfx *arg1, s16 arg2) {
     u16 firstAlpha;
     Game1FEA80RibbonVertex *vtx;
 
-    if (*(s8 *)(arg0 + 0x2C) < 2) {
+    if (*(s8 *)(arg0 + 0x2C) < 2)
         return arg1;
-    }
     state = *(Game1FEA80RibbonState **)(arg0 + 0x98);
     points = *(Game1FEA80RibbonPoint **)(arg0 + 0x94);
     doubleBufferAcquire(arg0 + 0x84, arg2, (arg0[0x25] * 2 + 10) * sizeof(Game1FEA80RibbonVertex), (void **)&vtx, NULL);
-    if (vtx == NULL) {
+    if (vtx == NULL)
         return arg1;
-    }
     flag = 1;
     arg1 = (Gfx *)effectGfxSetTexture((s32)arg1, (s32)D_80091430, 0, 0, 0, 0, 0xBC, 0, 0, &flag, 3);
     arg1 = effectGfxSetGeometryMode(arg1, 0x220005, 0x1D0600);
