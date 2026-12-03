@@ -270,3 +270,4 @@
 {"type": "unit", "t": "2026-12-03T16:51:45Z", "unit": "2026-12-03: names window R1 (enums, fields, globals)", "commit": "92546b9845a652e1570028412421775cf84f377a"}
 {"type": "unit", "t": "2026-12-03T18:18:39Z", "unit": "2026-12-03: names window R2 (functions)", "commit": "58f48f8fb0fd3224af874ad4c9958a6b47628a02"}
 {"type": "unit", "t": "2026-12-03T19:15:35Z", "unit": "2026-12-03: names window R3 (wide functions)", "commit": "dccfd15bb0e2672366d24fbb55b97f41877b94f4"}
+{"type": "unit", "t": "2026-12-03T19:29:06Z", "unit": "2026-12-03: names window sweeps", "commit": "2a70fcb3d410b517e51fcfb4c3175f5219ac73e1"}
