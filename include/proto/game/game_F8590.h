@@ -2,8 +2,9 @@
 #ifndef PROTO_GAME_GAME_F8590_H
 #define PROTO_GAME_GAME_F8590_H
 #include "types.h"
+#include "game_collision.h"
 #ifndef PROTO_SKIP_func_150CB0E0
-s32 func_150CB0E0(f32 *, void *, s32, u8);
+s32 func_150CB0E0(f32 *, void *, Game71820Hit *, u8);
 #endif
 #ifndef PROTO_SKIP_func_150CB1E0
 s32 func_150CB1E0(s32, s32);
@@ -15,13 +16,13 @@ void func_150CB1F4(void *, s32, s32);
 s32 func_150CB7CC(void *);
 #endif
 #ifndef PROTO_SKIP_func_150CB800
-s32 func_150CB800(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_150CB800(s32, s32, f32, f32, f32, s32, s32, s32, s16, s32, s32, s32, s32, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_150CBA30
 s32 func_150CBA30(void *);
 #endif
 #ifndef PROTO_SKIP_func_150CBABC
-s32 func_150CBABC(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_150CBABC(s32, s32, f32, f32, f32, s32, s32, s32, s16, s32, s32, s32, s32, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_150CBCE0
 s32 func_150CBCE0(void *, s32);
