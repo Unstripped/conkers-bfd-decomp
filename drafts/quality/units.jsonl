@@ -241,3 +241,4 @@
 {"type": "unit", "t": "2026-12-03T09:25:13Z", "unit": "2026-12-02: cleanup Cleanfunc_1519F1C8", "commit": "bf7f1cf11ffa67f41caa77bb991da84e95d22a1f"}
 {"type": "unit", "t": "2026-12-03T09:34:30Z", "unit": "2026-12-02: cleanup Polish_game_EF410", "commit": "8b6343eaa7caec2d44f5c4ee3d1de363b10d5e95"}
 {"type": "unit", "t": "2026-12-03T10:06:48Z", "unit": "2026-12-02: cleanup Polish_game_1D0840", "commit": "a4252690922fd0df1ae0fb439e766d14f26eb0d4"}
+{"type": "unit", "t": "2026-12-03T10:25:15Z", "unit": "2026-12-03: cleanup names-polish", "commit": "e8bdba1d7887e233430f6c8c79e81283b6ea0d63"}
