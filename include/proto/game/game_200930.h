@@ -29,7 +29,7 @@ void func_151D40D4(f32 *, f32 *, s32, void *, f32, s32, s32, s32);
 void func_151D42E8(void *, void *, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D4408
-void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
+void func_151D4408(Vec3f *, Vec3f *, s32, void *, f32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D4668
 void func_151D4668(void *);
@@ -56,7 +56,7 @@ void func_151D4DAC(void *, s32, void *, void *, void *, s32, void *, s32, s32);
 void func_151D5148(void *);
 #endif
 #ifndef PROTO_SKIP_func_151D5174
-void func_151D5174(void *, void *, void *, void *, void *, void *, void *, void **, void **, void *);
+void func_151D5174(void *, void *, void *, void *, void *, void *, void *, Vec3f **, Vec3f **, void *);
 #endif
 #ifndef PROTO_SKIP_func_151D5334
 void func_151D5334(void *, f32, f32, f32, u8, u8, s32);
@@ -71,13 +71,13 @@ void func_151D5514(f32 *, u8, s32);
 void func_151D5648(f32 *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D5714
-void func_151D5714(void *, s32, s32, u8, f32, u8, s32);
+void func_151D5714(void *, f32 *, f32 *, u8, f32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151D57F8
-void func_151D57F8(void *, s32);
+void func_151D57F8(void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151D5A18
-void func_151D5A18(void *, s32, void *, void *, void *, s32, u8);
+void func_151D5A18(void *, f32 *, void *, void *, void *, f32 *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151D5B6C
 s32 func_151D5B6C(void *, void *, void *, s8, s32);

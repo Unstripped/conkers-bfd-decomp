@@ -409,42 +409,35 @@ void func_151D3E6C(void *actor, f32 *pointA, f32 *pointB, s32 arg3) {
         func_1505D1C4(x, y, z, arg3, ((s32)actor - (s32)actors) / 0x32C, angle, 0, 0);
     }
 }
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-
-typedef struct Game200930Particle {
-    u8 type;
-    s8 subtype;
-    s16 duration;
-    s8 flags;
-} Game200930Particle;
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_151D3F14(void *origin, u8 arg1, s32 arg2) {
-    Game200930Particle particle;
+    GameLightDescriptor descriptor;
     Vec3i position;
 
-    particle.type = 3;
-    particle.subtype = -1;
-    particle.duration = (randomU32() % 3U) + 4;
-    particle.flags = 0;
-    position.x = (s32)*(f32 *)((u8 *)origin);
-    position.y = (s32)*(f32 *)((u8 *)origin + 4);
-    position.z = (s32)*(f32 *)((u8 *)origin + 8);
-    lightEffectCreate((u8 *)&particle, &position.x,
+    descriptor.flags = 3;
+    descriptor.updateIndex = -1;
+    descriptor.lifetime = (randomU32() % 3U) + 4;
+    descriptor.typeIndex = 0;
+    position.x = (s32)((f32 *)origin)[0];
+    position.y = (s32)((f32 *)origin)[1];
+    position.z = (s32)((f32 *)origin)[2];
+    lightEffectCreate(&descriptor, &position.x,
                    (randomU32() % 13U) + 0x14,
                    0xFF, 0xE8, 0xAB, 0xFF, 0, 0, arg1, arg2);
 }
 void func_151D3FF4(f32 *origin, u8 arg1, s32 arg2) {
-    Game200930Particle particle;
+    GameLightDescriptor descriptor;
     Vec3i position;
 
-    particle.type = 3;
-    particle.subtype = -1;
-    particle.duration = (randomU32() % 11U) + 0x14;
-    particle.flags = 0;
+    descriptor.flags = 3;
+    descriptor.updateIndex = -1;
+    descriptor.lifetime = (randomU32() % 11U) + 0x14;
+    descriptor.typeIndex = 0;
     position.x = (s32)origin[0];
     position.y = (s32)origin[1];
     position.z = (s32)origin[2];
-    lightEffectCreate((u8 *)&particle, &position.x,
+    lightEffectCreate(&descriptor, &position.x,
                    (randomU32() % 24U) + 0x22,
                    0xFF, 0xA1, 0xA2, 0xFF, 0, 0, arg1, arg2);
 }
@@ -495,8 +488,8 @@ void func_151D42E8(void *position, void *direction, s32 actor, s32 arg3, s32 arg
 void func_1503F404(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void *effectSpawn(void *, s32, s32, s32, u8, s32);
 
-void func_151D4408(void *position, void *direction, s32 matrix, void *owner,
-                   f32 scale, s32 arg5, s32 arg6) {
+void func_151D4408(Vec3f *position, Vec3f *direction, s32 matrix, void *owner,
+                   f32 scale, u8 arg5, s32 arg6) {
     f32 random;
     D5H2ImpactPacket packet;
     f32 speed;
@@ -518,11 +511,11 @@ void func_151D4408(void *position, void *direction, s32 matrix, void *owner,
     packet.scale.x = 1.0f;
     packet.scale.y = 1.0f;
     packet.scale.z = 1.0f;
-    packet.position = *(Vec3f *)position;
+    packet.position = *position;
     speed = ((random * 105.0f) + 199.0f) * 0.001f;
-    packet.velocity.x = *(f32 *)direction * speed;
-    packet.velocity.y = *(f32 *)((u8 *)direction + 4) * speed;
-    packet.velocity.z = *(f32 *)((u8 *)direction + 8) * speed;
+    packet.velocity.x = direction->x * speed;
+    packet.velocity.y = direction->y * speed;
+    packet.velocity.z = direction->z * speed;
     packet.field40.x = ((randomUnitFloat() * 6378.0f) + -3189.0f) * 0.001f;
     packet.field40.y = 0.0f;
     packet.field40.z = ((randomUnitFloat() * 6378.0f) + -3189.0f) * 0.001f;
@@ -546,7 +539,7 @@ void func_151D4408(void *position, void *direction, s32 matrix, void *owner,
     packet.owner_type = *(u8 *)((u8 *)owner + 0x3B);
     packet.field72 = 6;
     packet.field74 = 0x2A;
-    effectSpawn(&packet, 3, 0xFF, 0, ((u8 *)&arg5)[3], arg6);
+    effectSpawn(&packet, 3, 0xFF, 0, arg5, arg6);
 }
 
 void func_151D4668(void *actor) {
@@ -845,7 +838,7 @@ void func_151D5148(void *actor) {
 void vec3Cross(void *, void *, void *);
 
 void func_151D5174(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4,
-                   void *arg5, void *arg6, void **arg7, void **arg8, void *arg9) {
+                   void *arg5, void *arg6, Vec3f **arg7, Vec3f **arg8, void *arg9) {
     typedef struct {
         f32 x;
         f32 y;
@@ -923,8 +916,6 @@ void func_151D5334(void *position, f32 arg1, f32 arg2, f32 arg3, u8 arg4,
         func_15164F0C(arg4, i, (s32)&payload, arg5, arg6);
     }
 }
-u8 *func_151D8868(s8 *, s32, u8, s32);
-
 typedef struct {
     s8 field0;
     u8 pad1;
@@ -935,8 +926,10 @@ typedef struct {
     u8 pad7;
 } Game200930EventDescriptor;
 
+void *func_151D8868(Game200930EventDescriptor *, s32, u8, s32);
+
 typedef struct {
-    Vec3i position;
+    Vec3f position;
     f32 value1;
     f32 value2;
     f32 value3;
@@ -946,34 +939,27 @@ typedef struct {
 
 void func_151D5404(void *position, f32 arg1, f32 arg2, f32 arg3, s16 arg4,
                    s16 arg5, s32 arg6, s32 arg7) {
-    struct {
-        Game200930EventDescriptor descriptor;
-        Game200930EventPayload payload;
-        u32 pad54;
-    } locals;
+    s32 pad;
+    Game200930EventPayload payload;
+    Game200930EventDescriptor descriptor;
     u8 *event;
     s32 player;
 
-    locals.payload.position = *(Vec3i *)position;
-    locals.payload.value1 = arg1;
-    locals.payload.value2 = arg2;
-    locals.descriptor.field0 = 1;
-    locals.payload.value3 = arg3;
-    locals.descriptor.field2 =
-        (s16)((randomU32() % (u32)(arg5 + 1)) + arg4);
-    locals.descriptor.field4 = 0;
-    locals.descriptor.field6 = 0;
-    player = 0;
-    if ((maxPlayerIndex + 1) > 0) {
-        do {
-            locals.descriptor.field5 = 1 << player;
-            locals.payload.index = player;
-            event = func_151D8868((s8 *)&locals.descriptor, 0x1C, 0xFF, 0);
-            if (event != 0) {
-                func_10022EC0(event + 0x18, &locals.payload, 0x1CU);
-            }
-            player += 1;
-        } while (maxPlayerIndex >= player);
+    payload.position = *(Vec3f *)position;
+    payload.value1 = arg1;
+    payload.value2 = arg2;
+    descriptor.field0 = 1;
+    payload.value3 = arg3;
+    descriptor.field2 = (randomU32() % (arg5 + 1)) + arg4;
+    descriptor.field4 = 0;
+    descriptor.field6 = 0;
+    for (player = 0; player < maxPlayerIndex + 1; player++) {
+        descriptor.field5 = 1 << player;
+        payload.index = player;
+        event = func_151D8868(&descriptor, 0x1C, 0xFF, 0);
+        if (event != 0) {
+            func_10022EC0(event + 0x18, &payload, 0x1CU);
+        }
     }
 }
 typedef struct {
@@ -1055,19 +1041,18 @@ void func_151D5648(f32 *position, u8 arg1, s32 arg2) {
     func_151541B8(position, (random_float * 4.0f) + 12.0f, 1.6409999f,
                   (f32)random_value, 0.0f, arg1, arg2);
 }
-void matrixTransformOffsets(s32 *, s32 *, s32, s32);
-void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
+void func_151D4408(Vec3f *, Vec3f *, s32, void *, f32, u8, s32);
 
 typedef struct Game200930RayLocals {
-    Vec3f *second_ptr;
-    Vec3f *first_ptr;
-    s32 input[2];
+    f32 *outputs[2];
+    f32 *inputs[2];
     s32 transform;
     Vec3f first;
     Vec3f second;
 } Game200930RayLocals;
 
-void func_151D5714(void *actor, s32 arg1, s32 arg2, u8 boneIndex,
+void func_151D5714(void *actor, f32 *startOffset, f32 *endOffset, u8 boneIndex,
                    f32 scale, u8 arg5, s32 arg6) {
     Game200930RayLocals locals;
 
@@ -1078,24 +1063,24 @@ void func_151D5714(void *actor, s32 arg1, s32 arg2, u8 boneIndex,
             return;
         }
         locals.transform = (s32)((u8 *)transforms + (boneIndex << 6));
-        locals.input[0] = arg1;
-        locals.input[1] = arg2;
-        locals.second_ptr = &locals.second;
-        locals.first_ptr = &locals.first;
-        matrixTransformOffsets(locals.input, (s32 *)&locals.second_ptr, locals.transform, 2);
+        locals.inputs[0] = startOffset;
+        locals.inputs[1] = endOffset;
+        locals.outputs[0] = &locals.second.x;
+        locals.outputs[1] = &locals.first.x;
+        matrixTransformOffsets(locals.inputs, locals.outputs, locals.transform, 2);
         locals.first.x -= locals.second.x;
         locals.first.y -= locals.second.y;
         locals.first.z -= locals.second.z;
     }
     func_151D4408(&locals.second, &locals.first, locals.transform, actor, scale, arg5, arg6);
 }
-void func_151D5174(void *, void *, void *, void *, void *, void *, void *, void **, void **, void *);
-void func_151D5A18(void *, s32, void *, void *, void *, s32, u8);
+void func_151D5174(void *, void *, void *, void *, void *, void *, void *, Vec3f **, Vec3f **, void *);
+void func_151D5A18(void *, f32 *, void *, void *, void *, f32 *, u8);
 void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
-extern s32 D_8008FC8C[];
+extern f32 *D_8008FC8C[];
 extern u8 *D_8008FC94[];
 
-void func_151D57F8(void *actor, s32 arg1) {
+void func_151D57F8(void *actor, u8 arg1) {
     Vec3f position;
     Vec3f direction;
     Vec3f first;
@@ -1105,11 +1090,11 @@ void func_151D57F8(void *actor, s32 arg1) {
     Vec3f *position_ptr;
     Vec3f *direction_ptr;
 
-    func_151D5A18(actor, (s32)&position, &direction, &first, &second,
-                  D_8008FC8C[(u8)arg1], *D_8008FC94[(u8)arg1]);
+    func_151D5A18(actor, &position.x, &direction, &first, &second,
+                  D_8008FC8C[arg1], *D_8008FC94[arg1]);
     func_151D5174(actor, &position, &direction, &first, &second,
-                  &result_position, &result_direction, (void **)&position_ptr,
-                  (void **)&direction_ptr, 0);
+                  &result_position, &result_direction, &position_ptr,
+                  &direction_ptr, 0);
     *(u8 *)(*(u8 **)((u8 *)actor + 0x31C) + 0x109) = 1;
     if (position_ptr == 0) {
         position_ptr = &position;
@@ -1146,9 +1131,9 @@ f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-void func_151D5A18(void *actor, s32 arg1, void *arg2, void *arg3, void *arg4, s32 arg5, u8 arg6) {
-    s32 input;
-    s32 output;
+void func_151D5A18(void *actor, f32 *arg1, void *arg2, void *arg3, void *arg4, f32 *arg5, u8 arg6) {
+    f32 *input;
+    f32 *output;
     f32 directionX;
     f32 directionZ;
 
@@ -1172,9 +1157,9 @@ void func_151D5A18(void *actor, s32 arg1, void *arg2, void *arg3, void *arg4, s3
             directionX = 1.0f;
             directionZ = 0.0f;
         }
-        ((f32 *)arg1)[0] = ((f32 *)actor)[5] + (34.0f * directionZ);
-        ((f32 *)arg1)[1] = ((f32 *)actor)[6] + 49.0f;
-        ((f32 *)arg1)[2] = ((f32 *)actor)[7] + (34.0f * directionX);
+        arg1[0] = ((f32 *)actor)[5] + (34.0f * directionZ);
+        arg1[1] = ((f32 *)actor)[6] + 49.0f;
+        arg1[2] = ((f32 *)actor)[7] + (34.0f * directionX);
     }
 }
 s32 func_151452C4(void *, void *, Vec3f *, f32, Vec3f *, Vec3f *, f32 *, f32 *);
