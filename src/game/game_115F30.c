@@ -24,15 +24,15 @@ typedef struct Game115F30Packet {
 } Game115F30Packet;
 
 void func_150E8A80(void) {
-    u8 *temp_v0;
+    u8 *timedEffect;
     Game115F30Packet packet;
 
     packet.field_0 = D_800A137C;
     packet.field_4 = D_800A1380;
     packet.field_8 = 0.0f;
-    temp_v0 = effectTimedCreate((s16) ((randomU32() % 41U) + 0x1E), -1, 0x33, -1, 1, 0, 0xC, 0xFF, 1);
-    if (temp_v0 != 0) {
-        func_10022EC0(temp_v0 + 0x28, &packet, 0xC);
+    timedEffect = effectTimedCreate((s16) ((randomU32() % 41U) + 0x1E), -1, 0x33, -1, 1, 0, 0xC, 0xFF, 1);
+    if (timedEffect != 0) {
+        func_10022EC0(timedEffect + 0x28, &packet, 0xC);
     }
 }
 typedef struct Game115F30WeightedNode {
@@ -50,7 +50,7 @@ extern s32 D_800BE9E8;
 extern f32 weightedRegionTotal;
 extern Game115F30WeightedNode *weightedRegionList;
 
-void func_150E8B1C(u8 *arg0) {
+void func_150E8B1C(u8 *effect) {
     f32 *state;
     f32 *reference;
     Game115F30WeightedNode *node;
@@ -64,7 +64,7 @@ void func_150E8B1C(u8 *arg0) {
     f32 distance;
 
     reference = (f32 *)cameraGetPosition(D_800BE9E8);
-    state = (f32 *)(arg0 + 0x28);
+    state = (f32 *)(effect + 0x28);
     state[2] += (state[0] + randomUnitFloat() * state[1]) * frameDelta * weightedRegionTotal;
     for (; state[2] > 1.0f; state[2] -= 1.0f) {
         selection = randomUnitFloat() * weightedRegionTotal;
@@ -86,7 +86,7 @@ void func_150E8B1C(u8 *arg0) {
             packet[5] = 0.0f;
             result = effectTimedCreate((s16)((randomU32() % 13U) + 5),
                                   -1, 0x34, -1, 1, 0, 0x18,
-                                  arg0[0xC], arg0[1]);
+                                  effect[0xC], effect[1]);
             if (result == 0) {
                 continue;
             }
@@ -112,10 +112,10 @@ typedef struct {
     u8 pad64[0xC];
 } Game115F30Billboard;
 
-void func_150E8D5C(u8 *arg0) {
+void func_150E8D5C(u8 *effect) {
     f32 *state;
 
-    state = (f32 *)(arg0 + 0x28);
+    state = (f32 *)(effect + 0x28);
     state[5] += (state[3] + randomUnitFloat() * state[4]) * frameDelta;
     if (state[5] > 1.0f) {
         Game115F30Billboard descriptor;
@@ -168,7 +168,7 @@ void func_150E8D5C(u8 *arg0) {
             descriptor.position[1] += state[1];
             descriptor.position[2] += state[2];
             descriptor.field4C = (randomUnitFloat() * 471.0f + -1242.0f) * 0.01f;
-            result = func_15130374(&descriptor, 0, 4, arg0[0xC], arg0[1]);
+            result = func_15130374(&descriptor, 0, 4, effect[0xC], effect[1]);
             if (result != NULL) {
                 func_10022EC0(result + 0xA8, &spin, 4);
             }
@@ -177,15 +177,15 @@ void func_150E8D5C(u8 *arg0) {
     }
 }
 void func_150E90DC(void) {
-    u8 *temp_v0;
+    u8 *timedEffect;
     Game115F30Packet packet;
 
     packet.field_0 = D_800A13B0;
     packet.field_4 = D_800A13B4;
     packet.field_8 = 0.0f;
-    temp_v0 = effectTimedCreate((s16) ((randomU32() % 26U) + 5), -1, 0x36, -1, 1, 0, 0xC, 0xFF, 1);
-    if (temp_v0 != 0) {
-        func_10022EC0(temp_v0 + 0x28, &packet, 0xC);
+    timedEffect = effectTimedCreate((s16) ((randomU32() % 26U) + 5), -1, 0x36, -1, 1, 0, 0xC, 0xFF, 1);
+    if (timedEffect != 0) {
+        func_10022EC0(timedEffect + 0x28, &packet, 0xC);
     }
 }
 typedef union {
@@ -195,7 +195,7 @@ typedef union {
 } Game115F30SpawnPacket;
 
 
-void func_150E9178(u8 *arg0) {
+void func_150E9178(u8 *effect) {
     f32 *state;
     f32 *reference;
     Game115F30WeightedNode *node;
@@ -208,7 +208,7 @@ void func_150E9178(u8 *arg0) {
     f32 weight;
 
     reference = (f32 *)cameraGetPosition(D_800BE9E8);
-    state = (f32 *)(arg0 + 0x28);
+    state = (f32 *)(effect + 0x28);
     state[2] += (state[0] + randomUnitFloat() * state[1]) * frameDelta * weightedRegionTotal;
     for (; state[2] > 1.0f; state[2] -= 1.0f) {
         selection = randomUnitFloat() * weightedRegionTotal;
@@ -234,7 +234,7 @@ void func_150E9178(u8 *arg0) {
             packet.integers[14] = 0;
             result = effectTimedCreate((s16)((randomU32() % 13U) + 5),
                                   -1, 0x37, -1, 1, 0, 0x3C,
-                                  arg0[0xC], arg0[1]);
+                                  effect[0xC], effect[1]);
             if (result == 0) {
                 continue;
             }
@@ -264,10 +264,10 @@ typedef struct Game115F30Particle {
     u8 pad76[6];
 } Game115F30Particle;
 
-void func_150E93DC(u8 *arg0) {
+void func_150E93DC(u8 *effect) {
     f32 *state;
 
-    state = (f32 *)(arg0 + 0x28);
+    state = (f32 *)(effect + 0x28);
     state[5] += (state[3] + randomUnitFloat() * state[4]) * frameDelta;
     if (state[5] > 1.0f) {
         Game115F30Particle particle;
@@ -323,7 +323,7 @@ void func_150E93DC(u8 *arg0) {
             particle.position[1] += state[1];
             particle.position[2] += state[2];
             particle.channels[1] = 8;
-            result = effectSpawn(&particle, 3, 0xFF, 0x1C, arg0[0xC], arg0[1]);
+            result = effectSpawn(&particle, 3, 0xFF, 0x1C, effect[0xC], effect[1]);
             if (result != 0) {
                 func_10022EC0(result + 0x170, extra, 0x1C);
             }
