@@ -1,5 +1,5 @@
-// func_151CFA4C (src/game/game_1FC830.c): stage 5: full=192 text=167 reloc=12 shape=97; frame 0x248 and fs0-fs5 hoist right (needs C float literals -0.0x: 11.45f,16.93f,19.752f,-9.876f,0.518f,-1.539f), only as1 scheduling of first block differs (tbl copy/const li/mtc1 order) and fs-load interleave; arg0->target must be void* (s32 makes s0 var); burst struct needs 0x8C size
-typedef struct R5B1FC830Actor {
+// func_151CFA4C (src/game/game_1FC830.c): stage 5: full=165 text=145 reloc=12 shape=56 (frame 0x248 and fs0-fs5 literal hoist right; insn count equal 414=414). D8AH: callee names updated (collisionHitFromState, effectSpawn returning void *, matrixTransformOffset, yawPitchRadiusToVector, randomU32, randomUnitFloat); own literals D_800AB02C..D_800AB040 = -1.539f 0.518f 16.93f 11.45f -9.876f 19.752f (C literals; the lead places .rodata). Derived rules: (1) the ugen ring of the part constant stores follows source order -> target FIFO gives ..., field74, field72, field70, field50, field63, field68, field61 (192->183); (2) burst: fadeBase before lifeBase and field5C after flags[2]; then fadeBase and field58 share one li 3 like the target (-1 insn, 183->182); (3) as1probe scan: a block boundary right after the func_1503F404 call (before tbl = D_800AAF40) is the biggest schedule lever (label probe 182->169); natural form = a scope { u8 i; tbl = ...; ... do {...} while (i < 7); } closing after the loop (165; closing at the end of the if-body: 169). Remaining: ring is one queue slot early from the tbl copy on (target: tbl copy t4, &part.field10 t5, vecC copy t8, 255 t9, 1 t0, 21 t1, 14825 t4, 7 t5, 2 t6, 13 t7, field3B t3; ours one register earlier each) and the FP literal loads interleave differently (as1). Moving part.field70 first: worse (191). Unexplained: the extra ring slot before the tbl copy (t3 consumed in the target).
+typedef struct D8AHFC830Actor {
     u8 pad0[0x14];
     Vec3f position;
     u8 pad20[0x1B];
@@ -9,13 +9,13 @@ typedef struct R5B1FC830Actor {
     f32 field150;
     u8 pad154[0x80];
     void *target;
-} R5B1FC830Actor;
+} D8AHFC830Actor;
 
-typedef struct R5B1FC830Table {
+typedef struct D8AHFC830Table {
     s32 value[7];
-} R5B1FC830Table;
+} D8AHFC830Table;
 
-typedef struct R5B1FC830Particle {
+typedef struct D8AHFC830Particle {
     f32 field0;
     f32 field4;
     f32 field8;
@@ -54,9 +54,9 @@ typedef struct R5B1FC830Particle {
     s16 field72;
     s16 field74;
     u8 pad76[6];
-} R5B1FC830Particle;
+} D8AHFC830Particle;
 
-typedef struct R5B1FC830Burst {
+typedef struct D8AHFC830Burst {
     Vec3f position;
     f32 sizeBase, sizeRange, growthBase, growthRange, speedBase, speedRange;
     s16 countBase, countRange, yawBase, yawRange, pitchBase, pitchRange;
@@ -70,9 +70,9 @@ typedef struct R5B1FC830Burst {
     s16 field80, field82;
     s32 field84;
     s32 field88;
-} R5B1FC830Burst;
+} D8AHFC830Burst;
 
-typedef struct R5B1FC830Spray {
+typedef struct D8AHFC830Spray {
     s32 countBase, countRange;
     Vec3f origin;
     s16 angleBase, angleRange, pitchBase, pitchRange;
@@ -80,89 +80,92 @@ typedef struct R5B1FC830Spray {
     f32 sizeBase, sizeRange;
     s16 lifeBase, lifeRange;
     u8 kind;
-} R5B1FC830Spray;
+} D8AHFC830Spray;
 
 s32 func_1503F404(s32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-void func_1504715C(Game71820Hit *, void *);
-void func_15132A4C(void *, s32, s32, s32, u8, s32);
-void func_15143134(f32 *, f32 *, s32);
-void func_15143794(s16, s16, f32, void *);
-void func_15150D1C(R5B1FC830Spray *, u8, s32);
-void func_15151A38(R5B1FC830Burst *, u8, s32);
+void collisionHitFromState(Game71820Hit *, void *);
+void *effectSpawn(void *, s32, s32, s32, u8, s32);
+void matrixTransformOffset(f32 *, f32 *, s32);
+void yawPitchRadiusToVector(s16, s16, f32, void *);
+void func_15150D1C(D8AHFC830Spray *, u8, s32);
+void func_15151A38(D8AHFC830Burst *, u8, s32);
 void func_151A9834(f32 *, f32, f32, Game71820Hit *, s32, u8, s32, u8, s32);
-extern R5B1FC830Table D_800AAF40;
+extern D8AHFC830Table D_800AAF40;
 extern Vec3f D_800AAEEC[];
 extern f32 D_800AB028;
 extern f32 D_800AB044;
 extern f32 D_800AB048;
 extern f32 D_800AB04C;
 
-void func_151CFA4C(R5B1FC830Actor *arg0, u8 arg1, s32 arg2) {
+void func_151CFA4C(D8AHFC830Actor *arg0, u8 arg1, s32 arg2) {
     Vec3f vecC;
     Vec3f pos;
     Vec3f vecA;
     Vec3f vecB;
-    R5B1FC830Particle part;
-    R5B1FC830Table tbl;
-    R5B1FC830Burst burst;
-    R5B1FC830Spray spray;
+    D8AHFC830Particle part;
+    D8AHFC830Table tbl;
+    D8AHFC830Burst burst;
+    D8AHFC830Spray spray;
     Game71820Hit hit;
     s8 flag;
-    u8 i;
 
     pos.x = arg0->position.x;
     pos.y = arg0->position.y + 200.0f;
     pos.z = arg0->position.z;
     if (arg0->target != 0) {
         func_1503F404((s32)arg0->target, &vecA.x, &vecA.y, &vecA.z, &vecC.x, &vecC.y, &vecC.z, &vecB.x, &vecB.y, &vecB.z);
-        tbl = D_800AAF40;
-        part.field0 = 1.0f;
-        part.field4 = D_800AB028;
-        part.fieldC = part.field8 = (arg0->field14C + arg0->field150) * 0.5f;
-        part.field10 = vecC;
-        part.field1C = 1.0f;
-        part.field20 = 0.0f;
-        part.field24 = 1.0f;
-        part.field44 = 0.0f;
-        part.field58 = 0;
-        part.field5C = 0;
-        part.field60 = 0xFF;
-        part.field62 = 0;
-        part.field64 = 0;
-        part.field65 = 0;
-        part.field66 = 0;
-        part.field67 = 0;
-        part.field6A = 1;
-        part.field6C = arg0;
-        part.field72 = 0xC;
-        part.field74 = 0x15;
-        part.field50 = 0x39E9;
-        part.field61 = 0xD;
-        part.field68 = 2;
-        part.field63 = 7;
-        part.field70 = arg0->field3B;
-        i = 0;
-        do {
-            part.field56 = tbl.value[i];
-            func_15143134(&D_800AAEEC[i].x, &part.field28.x, (s32)arg0->target);
-            func_15143794((s16)(func_150ADA20() & 0xFF), (s16)((func_150ADA20() % 25U) - 0x40),
-                          (func_150ADA68() * 11.45f) + 16.93f, &part.field34);
-            part.field40 = (func_150ADA68() * 19.752f) + -9.876f;
-            part.field48 = (func_150ADA68() * 19.752f) + -9.876f;
-            part.field4C = (func_150ADA68() * 0.518f) + -1.539f;
-            part.field54 = (func_150ADA20() % 101U) + 0x64;
-            func_15132A4C(&part, 3, 0xFF, 0, arg1, arg2);
-            i++;
-        } while (i < 7);
+        {
+            u8 i;
+
+            tbl = D_800AAF40;
+            part.field0 = 1.0f;
+            part.field4 = D_800AB028;
+            part.fieldC = part.field8 = (arg0->field14C + arg0->field150) * 0.5f;
+            part.field10 = vecC;
+            part.field1C = 1.0f;
+            part.field20 = 0.0f;
+            part.field24 = 1.0f;
+            part.field44 = 0.0f;
+            part.field58 = 0;
+            part.field5C = 0;
+            part.field60 = 0xFF;
+            part.field62 = 0;
+            part.field64 = 0;
+            part.field65 = 0;
+            part.field66 = 0;
+            part.field67 = 0;
+            part.field6A = 1;
+            part.field6C = arg0;
+            part.field74 = 0x15;
+            part.field72 = 0xC;
+            part.field70 = arg0->field3B;
+            part.field50 = 0x39E9;
+            part.field63 = 7;
+            part.field68 = 2;
+            part.field61 = 0xD;
+            i = 0;
+            do {
+                part.field56 = tbl.value[i];
+                matrixTransformOffset(&D_800AAEEC[i].x, &part.field28.x, (s32)arg0->target);
+                yawPitchRadiusToVector((s16)(randomU32() & 0xFF), (s16)((randomU32() % 25U) - 0x40),
+                              (randomUnitFloat() * 11.45f) + 16.93f, &part.field34);
+                part.field40 = (randomUnitFloat() * 19.752f) + -9.876f;
+                part.field48 = (randomUnitFloat() * 19.752f) + -9.876f;
+                part.field4C = (randomUnitFloat() * 0.518f) + -1.539f;
+                part.field54 = (randomU32() % 101U) + 0x64;
+                effectSpawn(&part, 3, 0xFF, 0, arg1, arg2);
+                i++;
+            } while (i < 7);
+        }
         burst.position = pos;
         burst.countBase = 0xD;
         burst.countRange = 6;
         burst.yawRange = 0xFF;
         burst.pitchBase = -0x40;
         burst.pitchRange = 0x32;
+        burst.fadeBase = 3;
         burst.lifeBase = 0x28;
         burst.lifeRange = 0x19;
-        burst.fadeBase = 3;
         burst.fadeRange = 2;
         burst.green = 9;
         burst.enabled = 1;
@@ -178,10 +181,10 @@ void func_151CFA4C(R5B1FC830Actor *arg0, u8 arg1, s32 arg2) {
         burst.callbacks[4] = 0;
         burst.callbacks[5] = 0;
         burst.blue = 0;
-        burst.field5C = 0xFF;
         burst.flags[0] = 0;
         burst.flags[1] = 0x220005;
         burst.flags[2] = 0x1D0600;
+        burst.field5C = 0xFF;
         burst.flags[3] = 3;
         burst.flags[4] = 0x3B;
         burst.flags[5] = 0x80;
@@ -211,8 +214,8 @@ void func_151CFA4C(R5B1FC830Actor *arg0, u8 arg1, s32 arg2) {
         spray.sizeBase = 20.0f;
         spray.sizeRange = 40.0f;
         func_15150D1C(&spray, arg1, arg2);
-        func_1504715C(&hit, arg0);
+        collisionHitFromState(&hit, arg0);
         flag = 2;
-        func_151A9834(&pos.x, pos.y - 2000.0f, 200.0f, &hit, (func_150ADA20() & 3) + 7, 0, (s32)&flag, arg1, arg2);
+        func_151A9834(&pos.x, pos.y - 2000.0f, 200.0f, &hit, (randomU32() & 3) + 7, 0, (s32)&flag, arg1, arg2);
     }
 }

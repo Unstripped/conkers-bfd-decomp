@@ -171,6 +171,8 @@ SECTIONS
     .game_rodata_1fbb80 0x800AAFF0 (INFO) : SUBALIGN(4) { *game_1FBB80.o(.rodata) }
     /* Gust literals: docs/evidence/data-layout/game_1fc5d0_float_constants.md. */
     .game_rodata_1fc5d0 0x800AB014 (INFO) : SUBALIGN(4) { *game_1FC5D0.o(.rodata) }
+    /* func_151D09A8 literals: docs/evidence/data-layout/game_1fc830_float_constants.md. */
+    .game_rodata_1fc830_0 0x800AB06C (INFO) : SUBALIGN(4) { *game_1FC830.o(.rodata.1fc830_0) }
     /* Smoke emitter literals: docs/evidence/data-layout/game_188440_float_constants.md. */
     .game_rodata_188440 0x800A6438 (INFO) : SUBALIGN(4) { *game_188440.o(.rodata) }
     /* Particle literals: docs/evidence/data-layout/game_1b8b60_float_constants.md. */
@@ -961,6 +963,7 @@ __game_rodata_19f150_0_base = ADDR(.game_rodata_19f150_0);
 __game_rodata_1a5c00_0_base = ADDR(.game_rodata_1a5c00_0);
 __game_rodata_ccd00_0_base = ADDR(.game_rodata_ccd00_0);
 __game_rodata_ccd00_5c_base = ADDR(.game_rodata_ccd00_5c) - 0x5C;
+__game_rodata_1fc830_0_base = ADDR(.game_rodata_1fc830_0);
 ASSERT(SIZEOF(.game_rodata_433f0) == 0xA0, "game_433F0 rodata extent changed")
 ASSERT(SIZEOF(.game_rodata_58f80_0) == 0x100, "game_58F80 table at 80096DF8 extent changed")
 ASSERT(SIZEOF(.game_rodata_58f80_100) == 0x18, "game_58F80 table at 80096F04 extent changed")
@@ -1356,6 +1359,7 @@ ASSERT(SIZEOF(.game_rodata_48fd0_1c) == 0x1C, "game_48FD0 saveRequestUpdate requ
 ASSERT(SIZEOF(.game_rodata_1bb950_0) == 0x8, "game_1BB950 func_1518E73C literal extent changed")
 ASSERT(SIZEOF(.game_rodata_19f150_0) == 0x144, "game_19F150 func_151720C4 switch table extent changed")
 ASSERT(SIZEOF(.game_rodata_1a5c00_0) == 0x4, "game_1A5C00 func_151787AC literal extent changed")
+ASSERT(SIZEOF(.game_rodata_1fc830_0) == 0x3C, "game_1FC830 func_151D09A8 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_ac030) == 0x110, "game_AC030 constant pool extent changed")
 __game_rodata_ac030_payload_size = 0x10C;
 ASSERT(SIZEOF(.game_rodata_14ee80) == 0x10, "game_14EE80 constant pool extent changed")

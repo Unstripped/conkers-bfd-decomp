@@ -189,6 +189,7 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_1A5C00 | 0x0 | 0x4 | 0x800A71E4 | pool (func_151787AC) | `451C4000` (2500.0; [record](game_1a5c00_float_constant.md); continue unit 2026-12-02) |
 | game_CCD00 | 0x0 | 0x5C | 0x8009F4A4 | table, sites 0x24 / 0x2C | 23 words `1509F908` ... `1509FDD0` (func_1509F850; [record](game_ccd00_jump_table.md); continue unit 2026-12-02) |
 | game_CCD00 | 0x5C | 0x50 | 0x8009F500 | table, sites 0x5DC / 0x5E4 | unchanged (func_1509FE0C) |
+| game_1FC830 | 0x0 | 0x3C | 0x800AB06C | pool (func_151D09A8) | 15 words `443B8000` ... `3D4CCCCC` (750.0 ... 0.049999997; [record](game_1fc830_float_constants.md); continue unit 2026-12-02) |
 | game_58F80 | 0x0 | 0x100 | 0x80096DF8 | table, sites 0x2068 / 0x2070 | unchanged (func_1502DB20) |
 | game_58F80 | 0x100 | 0x18 | 0x80096F04 | table, sites 0x3040 / 0x3048 | `1502EB24 1502EB24 1502EB8C 1502EB5C 1502EBB0 1502EBFC` (func_1502EAFC) |
 | game_58F80 | 0x118 | 0x1C | 0x80096F1C | table, sites 0x3180 / 0x3188 | `1502EC64 1502ED04 1502ED04 1502ED3C 1502ED3C 1502EE24 1502EE24` (func_1502EC34; round-29) |

@@ -268,7 +268,220 @@ void func_151D08F0(void *effect, u8 *payload, u8 code) {
         }
     }
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1FC830/func_151D09A8.s")
+typedef struct D8APParticleConfig {
+    Vec3f position;
+    s16 countBase;
+    s16 countRange;
+    f32 directionBase;
+    f32 directionRange;
+    s16 lifeBase;
+    s16 lifeRange;
+    f32 speedBase;
+    f32 speedRange;
+    u8 alphaBase;
+    u8 alphaRange;
+    u8 pad26[2];
+    f32 sizeBase;
+    f32 sizeRange;
+    u8 field30;
+    u8 kind;
+    u8 pad32[2];
+    f32 variantChance;
+    u8 flag;
+    u8 pad39[3];
+    f32 flagChance;
+} D8APParticleConfig;
+
+typedef struct D8APSprayConfig {
+    Vec3f position;
+    f32 magnitudeBase, magnitudeRange;
+    f32 scaleBase, scaleRange;
+    f32 directionBase, directionRange;
+    s16 countBase, countRange;
+    s16 variantBase, variantRange;
+    s16 lifeBase, lifeRange;
+    s16 modeBase, modeRange;
+    u8 kind;
+    u8 pad35[3];
+    f32 chance;
+    s16 field3C, field3E;
+    s32 field40;
+} D8APSprayConfig;
+
+typedef struct D8APEmitter {
+    u8 flags;
+    u8 pad1[3];
+    Vec3f direction;
+    Vec3f first;
+    Vec3f second;
+    f32 radius;
+} D8APEmitter;
+
+typedef struct D8APDescriptor {
+    s32 flags, field4;
+    s16 kind, duration;
+    s32 fieldC, field10;
+    u8 color0[4], color1[4];
+    u8 field1C, field1D;
+    s16 field1E, field20, field22;
+    f32 field24, size0, size1;
+    Vec3f position;
+    Vec3f base;
+    Vec3f velocity;
+    f32 field54;
+    s32 flags58;
+    s32 field5C;
+    u8 field60, field61;
+    s8 field62, field63, field64;
+    u8 field65, field66;
+    u8 pad67;
+    s16 field68;
+    u8 pad6A[2];
+    f32 field6C;
+} D8APDescriptor;
+
+extern Vec3f D_800A5480;
+extern Vec3f D_800AAF84;
+extern Vec3f D_800AAF90;
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
+void collisionHitFromState(Game71820Hit *, void *);
+void func_1514FF44(void *, D8APParticleConfig *, s32, u8, s32);
+void func_15153CCC(void *, D8APSprayConfig *, void *, u8, s32);
+s32 func_1514F6E8(void *);
+void func_1514F808(u8 *, f32, f32 *);
+void *func_151CEAAC(void *, s32, u8, u8, s32);
+
+void func_151D09A8(void *effect, u8 arg1, s32 arg2) {
+    Vec3f origin;
+    Vec3f offset;
+    Game71820Hit hit;
+    D8APEmitter emitter;
+
+    if (*(s32 *)((u8 *)effect + 0x1D4) != 0) {
+        {
+        f32 *sources[2];
+        f32 *targets[2];
+
+        sources[0] = &D_800AAF84.x;
+        sources[1] = &D_800AAF90.x;
+        targets[0] = &origin.x;
+        targets[1] = &offset.x;
+        matrixTransformOffsets(sources, targets, *(s32 *)((u8 *)effect + 0x1D4) + 0x80, 2);
+        offset.x -= origin.x;
+        offset.y -= origin.y;
+        offset.z -= origin.z;
+        }
+        collisionHitFromState(&hit, effect);
+        emitter.flags = 0;
+        emitter.direction = offset;
+        emitter.first = emitter.second = D_800A5480;
+        {
+            D8APParticleConfig dust;
+
+            dust.position = origin;
+            dust.countBase = 6;
+            dust.countRange = 8;
+            dust.directionBase = 0.04f;
+            dust.directionRange = 0.03f;
+            dust.lifeBase = 30;
+            dust.lifeRange = 30;
+            dust.speedBase = -1.4670001f;
+            dust.speedRange = 0.75600004f;
+            dust.alphaBase = 155;
+            dust.alphaRange = 100;
+            dust.sizeBase = 403.0f;
+            dust.sizeRange = 455.0f;
+            dust.field30 = 1;
+            dust.kind = 2;
+            dust.variantChance = 0.0f;
+            dust.flag = 1;
+            dust.flagChance = 0.0f;
+            emitter.radius = 750.0f;
+            func_1514FF44(&emitter, &dust, (s32)&hit, arg1, arg2);
+        }
+        {
+            D8APSprayConfig spray;
+
+            spray.position = origin;
+            spray.magnitudeBase = 10.0f;
+            spray.magnitudeRange = 25.0f;
+            spray.scaleBase = 1.253f;
+            spray.scaleRange = 0.823f;
+            spray.directionBase = 0.035f;
+            spray.directionRange = 0.031999998f;
+            spray.countBase = 15;
+            spray.countRange = 8;
+            spray.variantBase = 3;
+            spray.variantRange = 2;
+            spray.lifeBase = 30;
+            spray.lifeRange = 25;
+            spray.modeBase = 155;
+            spray.modeRange = 100;
+            spray.chance = 0.0f;
+            spray.field3C = 16;
+            spray.field3E = 15;
+            spray.field40 = 0;
+            spray.kind = 2;
+            emitter.radius = 750.0f;
+            func_15153CCC(&emitter, &spray, &hit, arg1, arg2);
+        }
+        if (func_1514F6E8(&emitter) != 0) {
+            s32 count;
+            D8APDescriptor packet;
+            void *spawned;
+
+            emitter.radius = 1000.0f;
+            count = randomU32() % 6 + 5;
+            packet.field1D = 0x3E;
+            packet.kind = 0x2203;
+            packet.flags = 0x200005;
+            packet.field4 = 0;
+            packet.fieldC = 0;
+            packet.field10 = 0;
+            packet.color0[0] = 0;
+            packet.color0[1] = 0;
+            packet.color0[2] = 0;
+            packet.color0[3] = 0xFF;
+            packet.color1[0] = 0;
+            packet.color1[1] = 0;
+            packet.color1[2] = 0;
+            packet.color1[3] = 0;
+            packet.field1C = 0xFF;
+            packet.position = origin;
+            packet.base = D_800A5480;
+            packet.field22 = 1;
+            packet.flags58 = 0xC007;
+            packet.field24 = 1.0f;
+            packet.duration = randomU32() % 11 + 40;
+            packet.field1E = 1;
+            packet.field20 = 0xFF;
+            packet.field60 = 6;
+            packet.field61 = 8;
+            packet.field64 = -1;
+            packet.field62 = -1;
+            packet.field63 = -1;
+            packet.field65 = 11;
+            packet.field5C = 0;
+            packet.field66 = 0xFF;
+            packet.field68 = 0;
+            packet.size1 = 0.0f;
+            packet.size0 = 0.0f;
+            packet.field6C = 10000.0f;
+            while (count != 0) {
+                f32 speed;
+
+                speed = randomUnitFloat() * 0.04f + 0.049999997f;
+                func_1514F808((u8 *)&emitter, speed, &packet.velocity.x);
+                packet.field54 = randomUnitFloat() * 1.34f + -2.329f;
+                spawned = func_15130280(&packet, 1, NULL, 4, arg1, arg2);
+                if (spawned != NULL) {
+                    *(void **)((u8 *)spawned + 0xA8) = func_151CEAAC(NULL, (s32)spawned, 0, arg1, arg2);
+                }
+                count--;
+            }
+        }
+    }
+}
 void func_151D0ED8(void *effect) {
     void **linkedEffect = (void **)((u8 *)effect + 0xA8);
 
@@ -288,7 +501,6 @@ void func_151D0F34(void *effect) {
 
 typedef s32 (*Game1FC830PositionCallback)(void *, Vec3f *);
 extern Game1FC830PositionCallback D_8008FC30[];
-extern Vec3f D_800A5480;
 
 typedef struct Game1FC830ParticlePacket {
     void *object;
