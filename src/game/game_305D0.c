@@ -27,18 +27,18 @@ typedef struct {
     s32 unk8;
 } Game305D0Reloc;
 
-void vertexBlendGroupsRelocate(s32 arg0, s32 arg1, s32 arg2) {
+void vertexBlendGroupsRelocate(s32 index, s32 base, s32 groups) {
     s32 i;
 
-    ((s32 *)vertexBlendGroups)[arg0] = arg2;
-    ((u8 *)vertexBlendGroupCounts)[arg0] = 0;
-    if (arg2 != 0) {
-        ((Game305D0Reloc **)vertexBlendGroups)[arg0] = (Game305D0Reloc *)((u8 *)((Game305D0Reloc **)vertexBlendGroups)[arg0] + arg1);
-        for (i = 0; ((Game305D0Reloc **)vertexBlendGroups)[arg0][i].start != 0; i++) {
-            ((Game305D0Reloc **)vertexBlendGroups)[arg0][i].start += arg1;
-            ((Game305D0Reloc **)vertexBlendGroups)[arg0][i].end += arg1;
+    ((s32 *)vertexBlendGroups)[index] = groups;
+    ((u8 *)vertexBlendGroupCounts)[index] = 0;
+    if (groups != 0) {
+        ((Game305D0Reloc **)vertexBlendGroups)[index] = (Game305D0Reloc *)((u8 *)((Game305D0Reloc **)vertexBlendGroups)[index] + base);
+        for (i = 0; ((Game305D0Reloc **)vertexBlendGroups)[index][i].start != 0; i++) {
+            ((Game305D0Reloc **)vertexBlendGroups)[index][i].start += base;
+            ((Game305D0Reloc **)vertexBlendGroups)[index][i].end += base;
         }
-        ((u8 *)vertexBlendGroupCounts)[arg0] = i;
+        ((u8 *)vertexBlendGroupCounts)[index] = i;
     }
 }
 typedef struct {
@@ -231,7 +231,7 @@ extern s8 levelGeometryReady;
 extern s32 placedObjectCount;
 extern Game305D0Record *placedObjects;
 
-void collisionSetsBuild(s32 arg0) {
+void collisionSetsBuild(s32 unused) {
     s32 size;
     s32 offset;
     s32 secondOffset;
@@ -314,15 +314,15 @@ s32 textureResourceFindByAddress(s32 cachedAddress) {
     }
     return -1;
 }
-void func_150039B0(s32 arg0) {
+void func_150039B0(s32 unused) {
 
 }
 extern s32 triangleAttributes;
 
-void triangleAttributesSet(s32 arg0) {
+void triangleAttributesSet(s32 attributes) {
     s32 v;
 
-    v = arg0;
+    v = attributes;
     triangleAttributes = v;
     if (v != 0) {
         v = (s32)(((u32)v + 8U) & 0xFFFFFFFFFFFFFFFFu);
