@@ -100,12 +100,12 @@ typedef struct Game1AC2F0FillCommand {
 } Game1AC2F0FillCommand;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-s32 screenOverlayFill(s32 list, s32 alpha, s32 red, s32 green, s32 blue, s32 viewport_index) {
+s32 screenOverlayFill(s32 list, s32 alpha, s32 red, s32 green, s32 blue, s32 viewportIndex) {
     { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = _SHIFTL(0xE7, 24, 8); command->word1 = 0; }
     { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = 0xFCFFFFFF; command->word1 = 0xFFFDF6FB; }
     { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = _SHIFTL(0xFA, 24, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(0, 0, 8); command->word1 = _SHIFTL(red, 24, 8) | _SHIFTL(green, 16, 8) | _SHIFTL(blue, 8, 8) | _SHIFTL(alpha, 0, 8); }
     { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = 0xEF002CFF; command->word1 = 0x00504344; }
-    { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = _SHIFTL(0xF6, 24, 8) | _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewport_index * 0x180))->bottom, 2, 10) | _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewport_index * 0x180))->right, 14, 10); command->word1 = _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewport_index * 0x180))->top, 2, 10) | _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewport_index * 0x180))->left, 14, 10); }
+    { Game1AC2F0FillCommand *command = (Game1AC2F0FillCommand *)list; list += sizeof(Game1AC2F0FillCommand); command->word0 = _SHIFTL(0xF6, 24, 8) | _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewportIndex * 0x180))->bottom, 2, 10) | _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewportIndex * 0x180))->right, 14, 10); command->word1 = _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewportIndex * 0x180))->top, 2, 10) | _SHIFTL(((GameRenderView *)((u8 *)renderViews + viewportIndex * 0x180))->left, 14, 10); }
     return list;
 }
 
@@ -172,7 +172,7 @@ extern s8 screenPulseOscillates;
 extern s16 screenPulseTimer;
 extern u8 screenPulseColors[][6];
 
-s32 func_1517F564(s32 arg0) {
+s32 func_1517F564(s32 list) {
     f32 scale;
     s32 intensity;
     u8 *colors;
@@ -185,10 +185,10 @@ s32 func_1517F564(s32 arg0) {
     u8 blue0;
 
     if ((u16)screenPulseTimer == 0) {
-        return arg0;
+        return list;
     }
     if ((u8)screenPulseIntensity == 0) {
-        return arg0;
+        return list;
     }
     if ((u8)screenPulseOscillates != 0) {
         scale = (func_15048A40(screenPulsePhase) + 1.0f) * 0.5f;
@@ -204,7 +204,7 @@ s32 func_1517F564(s32 arg0) {
     green = green0 + (colors[4] - green0) * fraction;
     blue0 = colors[2];
     blue = blue0 + (colors[5] - blue0) * fraction;
-    return screenOverlayFill(arg0, intensity, red, green, blue, 0);
+    return screenOverlayFill(list, intensity, red, green, blue, 0);
 }
 
 void screenPulseStart(s32 colorIndex, s32 duration, s32 rate, s32 intensity, s32 pulse) {
@@ -285,7 +285,7 @@ void screenProjectPoint(s32 screenSpace, f32 inX, f32 inY, f32 inZ, s32 viewport
     output[0] = x - view->field0C;
     output[1] = y - view->field10;
 }
-void *screenFillRectCommand(Game1AC2F0FillCommand *list, s32 x1, s32 y1, s32 x2, s32 y2, s32 viewport_index) {
+void *screenFillRectCommand(Game1AC2F0FillCommand *list, s32 x1, s32 y1, s32 x2, s32 y2, s32 viewportIndex) {
     s32 left;
     s32 bottom;
     s32 top;
@@ -303,7 +303,7 @@ void *screenFillRectCommand(Game1AC2F0FillCommand *list, s32 x1, s32 y1, s32 x2,
         y1 = y2;
         y2 = left;
     }
-    view = (GameRenderView *)((u8 *)renderViews + viewport_index * 0x180);
+    view = (GameRenderView *)((u8 *)renderViews + viewportIndex * 0x180);
     left = (s32)view->left;
     top = (s32)view->top;
     right = (s32)view->right;
@@ -579,15 +579,15 @@ extern f32 D_800DDDD8[];
 extern u8 D_800DDE20[];
 
 void func_15181DC8(s32 playerIndex) {
-    f32 temp_ft0;
+    f32 zero;
     f32 *pair;
 
-    temp_ft0 = 0.0f;
+    zero = 0.0f;
     D_800DDDD8[playerIndex] = 0;
-    D_800DDDC8[playerIndex] = temp_ft0;
+    D_800DDDC8[playerIndex] = zero;
     pair = (f32 *)(projectedScreenOffset + playerIndex * 8);
-    pair[0] = temp_ft0;
-    pair[1] = temp_ft0;
+    pair[0] = zero;
+    pair[1] = zero;
     D_800DDE20[playerIndex] = 0;
 }
 extern f32 D_800A72B4;
