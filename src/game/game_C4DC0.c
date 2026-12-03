@@ -12,35 +12,44 @@
  */
 
 s32 actorSpawnFromDescriptor(void *, s32, s32, s32, s32);
-s32 findDescriptorIndexById(s32);
-void *findActorByUniqueId(u8, s32);
-extern s32 actorDescriptors;
+s32 findDescriptorIndexById(s32); // ORIG: int parameter: the andi at 0x14 feeds both a0 and the sw at 0x1c (a u8 prototype adds a second andi)
+struct127 *findActorByUniqueId(u8);
 
-s32 func_15097910(s32 arg0, u8 arg1) {
-    s32 result;
-    s32 index;
-    s32 selector;
-    void *entry;
+typedef struct GameC4DC0Descriptor {
+    u8 pad0[2];
+    u8 field_2;
+    u8 pad3[0x2D];
+} GameC4DC0Descriptor;
 
-    selector = arg0 & 0xFF;
-    result = findDescriptorIndexById(selector);
-    if (result != -1) {
-        entry = findActorByUniqueId(((u8 *)&selector)[3], result);
-        if (entry == 0) {
-            *(u8 *)((u8 *)actorDescriptors + result * 0x30 + 2) = 0;
-            if (actorSpawnFromDescriptor((void *)(result * 0x30 + actorDescriptors), result, 0, 0, 0) == 0) {
+extern GameC4DC0Descriptor *actorDescriptors;
+
+s32 func_15097910(s32 id, u8 unused) {
+    s32 spawnIndex;
+    s32 pad;
+    union {
+        s32 word;
+        u8 bytes[4];
+    } uniqueId;
+    struct127 *actor;
+
+    uniqueId.word = id & 0xFF;
+    spawnIndex = findDescriptorIndexById(uniqueId.word);
+    if (spawnIndex != -1) {
+        actor = findActorByUniqueId(uniqueId.bytes[3]);
+        if (actor == NULL) {
+            actorDescriptors[spawnIndex].field_2 = 0;
+            if (actorSpawnFromDescriptor(&actorDescriptors[spawnIndex], spawnIndex, 0, 0, 0) == 0) {
                 return -1;
             }
-            index = findDescriptorIndexById(((u8 *)&selector)[3]);
-            result = index;
+            spawnIndex = findDescriptorIndexById(uniqueId.bytes[3]);
         } else {
-            result = *(u8 *)((u8 *)entry + 0x13F);
+            spawnIndex = actor->spawnIndex;
         }
     }
-    if (result != 0) {
-        result |= 0x2000;
+    if (spawnIndex != 0) {
+        spawnIndex |= 0x2000;
     }
-    return result;
+    return spawnIndex;
 }
 void actorDestroy(u8 *, s32);
 s32 func_15053430(u8 *);
@@ -48,26 +57,26 @@ u8 *findActorBySpawnIndex(s32);
 extern u8 actorDescriptorCount;
 extern s32 commandWordCount;
 
-s32 func_150979CC(s32 arg0, void *arg1) {
-    u8 *object;
+s32 func_150979CC(s32 spawnIndex, s32 *args) {
+    u8 *actor;
 
-    object = findActorBySpawnIndex(arg0);
-    if (object == NULL) {
+    actor = findActorBySpawnIndex(spawnIndex);
+    if (actor == NULL) {
         return 0;
     }
-    if (arg0 < actorDescriptorCount) {
-        *(u8 *)((u8 *)actorDescriptors + arg0 * 0x30 + 2) = 1;
+    if (spawnIndex < actorDescriptorCount) {
+        actorDescriptors[spawnIndex].field_2 = 1;
     }
     if (commandWordCount == 2) {
-        if (*(s32 *)((u8 *)arg1 + 4) == 0) {
-            actorDestroy(object, 0);
+        if (args[1] == 0) {
+            actorDestroy(actor, 0);
         } else {
-            func_15053430(object);
+            func_15053430(actor);
         }
     } else {
-        actorDestroy(object, 0);
+        actorDestroy(actor, 0);
     }
-    return 0xF423F;
+    return 999999;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_C4DC0/func_15097A8C.s")
 #pragma GLOBAL_ASM("asm/nonmatchings/game_C4DC0/func_15099C14.s")

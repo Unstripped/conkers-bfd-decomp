@@ -1,5 +1,6 @@
 #include "types.h"
 #include "game_functions.h"
+#include <PR/gbi.h>
 
 /*
  * Reviewed source unit: src/game/game_F4D20.c
@@ -16,67 +17,73 @@ typedef struct GameF4D20GlobalState {
     u8 field_A;
 } GameF4D20GlobalState;
 
-typedef struct GameF4D20Flags {
-    u8 pad0[0x73];
-    u8 field_73;
-} GameF4D20Flags;
+typedef struct GameF4D20Effect {
+    u8 pad0[0x13];
+    s8 field_13;
+} GameF4D20Effect;
+
+/* A placed object (pool stride 0xA0). */
+typedef struct GameF4D20Object {
+    u8 pad0[0x10];
+    s16 position[3];
+    u8 pad16[0x26];
+    union {
+        s32 word; /* high halfword: the speed */
+        s16 high;
+    } packedSpeed;
+    u8 pad40[0x33];
+    u8 flags73;
+    u8 pad74[8];
+    GameF4D20Effect *effect;
+    u8 pad80[0x20];
+} GameF4D20Object;
 
 void func_1511650C(void *, s32, s32, f32);
 extern GameF4D20GlobalState *gameFlags;
-extern void *placedObjects;
+extern GameF4D20Object *placedObjects;
 
-void func_150C7870(void *arg0) {
+void func_150C7870(GameF4D20Object *object) {
     if (!(gameFlags->field_A & 8)) {
-        if (!(((GameF4D20Flags *)placedObjects)->field_73 & 4)) {
-            func_1511650C(arg0, 1, 0x353, 1000.0f);
-            return;
+        if (!(placedObjects->flags73 & 4)) {
+            func_1511650C(object, 1, 0x353, 1000.0f);
+        } else {
+            func_1511650C(object, 1, 0x43, 400.0f);
         }
-        func_1511650C(arg0, 1, 0x43, 400.0f);
-    }
-}
-extern void * placedObjects;
-
-void func_150C78E0(void *arg0) {
-    u8 *state;
-
-    if (!(*(u8 *)((u8 *)arg0 + 0x73) & 4)) {
-        state = placedObjects;
-        state += 0x1E0;
-        *(s32 *)((u8 *)arg0 + 0x3C) = (s32) (-(*(s32 *)(state + 0x3C) & 0xFFFF0000) & 0xFFFF0000);
-        func_151150BC(arg0);
     }
 }
 
-void func_150C7930(void *arg0) {
-    u8 *temp_v0;
+void func_150C78E0(void *object) {
+    GameF4D20Object *source;
 
-    temp_v0 = placedObjects;
-    temp_v0 += 0x1E0;
-    *(s32 *)((u8 *)arg0 + 0x3C) = *(s32 *)(temp_v0 + 0x3C) & 0xFFFF0000;
-    func_151150BC(arg0);
+    if (!(*((u8 *)object + 0x73) & 4)) {
+        source = &placedObjects[3];
+        *(s32 *)((u8 *)object + 0x3C) = -(source->packedSpeed.word & 0xFFFF0000) & 0xFFFF0000;
+        func_151150BC(object);
+    }
 }
-typedef struct {
-    u8 pad_0[0x73];
-    u8 field_73;
-    u8 pad_74[8];
-    void *field_7C;
-} GameF4D20State;
+
+void func_150C7930(void *object) {
+    GameF4D20Object *source;
+
+    source = &placedObjects[3];
+    *(s32 *)((u8 *)object + 0x3C) = source->packedSpeed.word & 0xFFFF0000;
+    func_151150BC(object);
+}
 
 void func_15116110(void *);
 
-void func_150C7968(GameF4D20State *arg0) {
-    u8 *var_v0;
-    void *temp_v1;
+void func_150C7968(GameF4D20Object *object) {
+    GameF4D20Object *source;
+    GameF4D20Effect *effect;
     s32 value;
 
-    func_15116110(arg0);
-    if (!(arg0->field_73 & 4)) {
-        var_v0 = placedObjects;
-        var_v0 += 0x1E0;
-        temp_v1 = arg0->field_7C;
-        value = *(s16 *)(var_v0 + 0x3C) >> 4;
-        if (temp_v1 != 0) {
-            *(s8 *)((u8 *)temp_v1 + 0x13) = value;
+    func_15116110(object);
+    if (!(object->flags73 & 4)) {
+        source = &placedObjects[3];
+        effect = object->effect;
+        value = source->packedSpeed.high >> 4;
+        if (effect != NULL) {
+            effect->field_13 = value;
         }
     }
 }
@@ -88,63 +95,54 @@ extern f32 D_800A04D0, D_800A04D4;
 extern u8 *cameras;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_F4D20/func_150C79BC.s")
-typedef struct GameF4D20Entry7C90 {
-    s8 marker;
-    u8 pad1[7];
-} GameF4D20Entry7C90;
-
 typedef struct GameF4D20State7C90 {
     u8 pad0[0x1C];
-    GameF4D20Entry7C90 *entries;
+    Gfx *displayList;
     u8 pad20[0x1C];
     s32 flags;
     u8 pad40[0x3C];
-    s32 index;
+    s32 tileSizeIndex;
 } GameF4D20State7C90;
 
-typedef struct GameF4D20Object7C90 {
-    u8 pad0[0x12];
-    s16 angle;
-} GameF4D20Object7C90;
-
-void func_150C7C90(GameF4D20State7C90 *arg0) {
-    s32 angle;
-    s32 *entry;
+void func_150C7C90(GameF4D20State7C90 *state) {
+    s32 ult;
+    Gfx *gfx;
     s32 index;
     s32 current;
+    GameF4D20Object *object;
 
-    current = arg0->index;
+    current = state->tileSizeIndex;
     if (current == 0) {
-        entry = (s32 *)arg0->entries;
+        gfx = state->displayList;
         index = 0;
-        while (*(s8 *)((index << 3) + (s32)entry) != -14) { // FAKE: index-first int-cast address keeps the target's addu operand order (entries[index].marker scores 10)
+        while ((gfx + index)->settilesize.cmd != -14) { /* G_SETTILESIZE as a signed byte */
             index++;
         }
-        arg0->index = index;
+        state->tileSizeIndex = index;
         current = index;
     }
-    entry = (s32 *)&arg0->entries[current];
-    angle = -0x29D - ((GameF4D20Object7C90 *)placedObjectFindById(arg0->flags & 0xFF))->angle;
-    if (arg0->flags & 0x8000) {
-        angle = 0x344 - angle;
+    gfx = &state->displayList[current];
+    object = placedObjectFindById(state->flags & 0xFF);
+    ult = -0x29D - object->position[1];
+    if (state->flags & 0x8000) {
+        ult = 0x344 - ult;
     }
-    while (angle < 0) {
-        angle += 0x400;
+    while (ult < 0) {
+        ult += 0x400;
     }
-    while (angle >= 0x400) {
-        angle -= 0x400;
+    while (ult >= 0x400) {
+        ult -= 0x400;
     }
-    *entry &= ~0xFFF;
-    *entry |= angle;
+    gfx->words.w0 &= ~0xFFF;
+    gfx->words.w0 |= ult;
 }
-/* Call context: findActorByUniqueId: unique active project prototype */
-void * findActorByUniqueId(u8);
+struct127 *findActorByUniqueId(u8);
 
-void func_150C7D7C(void *arg0) {
-    void *temp_v0;
+void func_150C7D7C(GameF4D20Object *object) {
+    struct127 *actor;
 
-    temp_v0 = findActorByUniqueId(0xCU);
-    *(s16 *)((u8 *)arg0 + 0x10) = (s16) (s32) (*(f32 *)((u8 *)temp_v0 + 0x14) - 30.0f);
-    *(s16 *)((u8 *)arg0 + 0x12) = (s16) (s32) (*(f32 *)((u8 *)temp_v0 + 0x18) + 50.0f);
-    *(s16 *)((u8 *)arg0 + 0x14) = (s16) (s32) (*(f32 *)((u8 *)temp_v0 + 0x1C) + 30.0f);
+    actor = findActorByUniqueId(12);
+    object->position[0] = actor->x_position - 30.0f;
+    object->position[1] = actor->y_position + 50.0f;
+    object->position[2] = actor->z_position + 30.0f;
 }

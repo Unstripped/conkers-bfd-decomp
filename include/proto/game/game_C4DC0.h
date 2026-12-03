@@ -6,6 +6,6 @@
 s32 func_15097910(s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_150979CC
-s32 func_150979CC(s32, void *);
+s32 func_150979CC(s32, s32 *);
 #endif
 #endif
