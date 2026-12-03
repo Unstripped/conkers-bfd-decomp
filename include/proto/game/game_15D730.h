@@ -82,7 +82,7 @@ s32 func_15131B7C(struct Game15D730Particle *, Vec3f *, Vec3f *, struct Game15D7
 void func_15131C2C(struct Game15D730Particle *, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_15131C84
-void func_15131C84(s16 *, s16 *, s32, s32 *, s32 *, s32 *);
+void func_15131C84(u8 *, s8 *, f32, f32 *, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_15131D4C
 void func_15131D4C(void *, u8);

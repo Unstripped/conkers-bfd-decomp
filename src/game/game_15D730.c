@@ -532,11 +532,11 @@ void func_15131C2C(Game15D730Particle *particle, s32 arg1, u8 arg2) {
 }
 /* Call context: byteAngleSin: unique active project prototype */
 
-void func_15131C84(s16 *arg0, s16 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
-    ((u8 *)arg0)[0] += ((s8 *)arg1)[0] * frameTicks;
-    ((u8 *)arg0)[1] += ((s8 *)arg1)[1] * frameTicks;
-    *(f32 *)arg4 = *(f32 *)&arg2 + ((f32 *)arg3)[0] * byteAngleSin(((u8 *)arg0)[0] - 0x40); // FAKE: f32 base read through the s32 param slot (the caller declares it s32)
-    *(f32 *)arg5 = *(f32 *)&arg2 + ((f32 *)arg3)[1] * byteAngleSin(((u8 *)arg0)[1] - 0x40); // FAKE: f32 base read through the s32 param slot (the caller declares it s32)
+void func_15131C84(u8 *angles, s8 *speeds, f32 base, f32 *amplitude, f32 *outX, f32 *outY) {
+    angles[0] += speeds[0] * frameTicks;
+    angles[1] += speeds[1] * frameTicks;
+    *outX = base + amplitude[0] * byteAngleSin(angles[0] - 0x40);
+    *outY = base + amplitude[1] * byteAngleSin(angles[1] - 0x40);
 }
 typedef struct {
     s32 field_0;
@@ -555,19 +555,19 @@ void func_15131D4C(void *arg0, u8 arg1) {
 }
 typedef struct {
     u8 pad_0[0x38];
-    s32 field_38;
-    s32 field_3C;
+    f32 field_38;
+    f32 field_3C;
     u8 pad_40[0x68];
-    s16 field_A8;
-    s16 field_AA;
-    s32 field_AC;
-    s32 field_B0;
+    u8 angles[2];
+    s8 speeds[2];
+    f32 base;
+    f32 amplitude[2];
 } Game15D730State;
 
-void func_15131C84(s16 *, s16 *, s32, s32 *, s32 *, s32 *);
+void func_15131C84(u8 *, s8 *, f32, f32 *, f32 *, f32 *);
 
 s32 func_15131D9C(Game15D730State *particle, s32 unused) {
-    func_15131C84(&particle->field_A8, &particle->field_AA, particle->field_AC, &particle->field_B0,
+    func_15131C84(particle->angles, particle->speeds, particle->base, particle->amplitude,
                   &particle->field_38, &particle->field_3C);
     return 1;
 }

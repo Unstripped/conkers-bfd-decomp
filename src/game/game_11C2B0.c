@@ -7,35 +7,33 @@
  */
 
 void matrixTransformOffset(f32 *, f32 *, s32);
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_150EEF80(void *, u8, u8, s32);
-extern u8 D_800A15F0[];
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void *func_150EEF80(void *, u8, u8, s32);
+extern f32 D_800A15F0[][3];
 extern u8 D_800A1638[];
 extern u8 D_800A163C[];
 
 void func_150EEE00(void *arg0, u8 arg1) {
     typedef struct { u8 beforeFlags[0x94]; s32 flags; } ActorFlags;
-    struct {
-        s32 position[3];
-        struct { u8 kind; s8 index; s16 life; u8 flags; } descriptor;
-        f32 transformed[3];
-    } work;
+    f32 transformed[3];
+    GameLightDescriptor descriptor;
+    s32 position[3];
 
     if (!(D_800A163C[arg1] & ((ActorFlags *)arg0)->flags)) {
         func_150EEF80(arg0, arg1, 0xFF, 1);
         if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) {
-            matrixTransformOffset((f32 *)&D_800A15F0[arg1 * 0xC], work.transformed,
-                           (u32)*(s32 *)((u8 *)arg0 + 0x1D4) + (D_800A1638[arg1] << 6));
-            work.descriptor.kind = 3;
-            work.descriptor.index = -1;
-            work.descriptor.life = (randomU32() % 3U) + 4;
-            work.descriptor.flags = 0;
-            work.position[0] = (s32)work.transformed[0];
-            work.position[1] = (s32)work.transformed[1];
-            work.position[2] = (s32)work.transformed[2];
-            lightEffectCreate((u8 *)&work.descriptor, work.position, 0xFF, 0xFF,
+            matrixTransformOffset(D_800A15F0[arg1], transformed,
+                           *(s32 *)((u8 *)arg0 + 0x1D4) + (D_800A1638[arg1] << 6));
+            descriptor.flags = 3;
+            descriptor.updateIndex = -1;
+            descriptor.lifetime = (randomU32() % 3U) + 4;
+            descriptor.typeIndex = 0;
+            position[0] = (s32)transformed[0];
+            position[1] = (s32)transformed[1];
+            position[2] = (s32)transformed[2];
+            lightEffectCreate(&descriptor, position, 0xFF, 0xFF,
                            0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 1);
-            func_150F0A24(work.transformed);
+            func_150F0A24(transformed);
         }
     }
 }
@@ -43,15 +41,15 @@ void func_151403A8(void *, u8);
 
 void func_150EEF40(void *arg0, u8 arg1) {
     struct {
-        void *field0;
-        u8 field4;
-        u8 field5;
-    } sp18;
+        void *actor;
+        u8 group;
+        u8 value;
+    } message;
 
-    sp18.field0 = arg0;
-    sp18.field4 = *(u8 *)((u8 *)arg0 + 0x3B);
-    sp18.field5 = arg1;
-    func_151403A8(&sp18, 0x43);
+    message.actor = arg0;
+    message.group = *(u8 *)((u8 *)arg0 + 0x3B);
+    message.value = arg1;
+    func_151403A8(&message, 0x43);
 }
 typedef struct R183640SpawnPacket {
     u8 kind;
@@ -141,7 +139,7 @@ extern Vec3f D_800A5480;
 extern u8 defaultVertexColors;
 extern f32 D_800A1818;
 
-s32 func_150EEF80(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
+void *func_150EEF80(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     void *beam;
     R183640SpawnPacket packet;
     R183640BeamLink link;
@@ -243,7 +241,7 @@ s32 func_150EEF80(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         state->effect = (void *)func_150F0198(0x46, 0xFF, 0x82, 0, (s32)beam, arg2, arg3);
         }
     }
-    return (s32)beam;
+    return beam;
 }
 typedef struct Game11C2B0Effect {
     u8 pad0[9];
@@ -327,7 +325,7 @@ s32 func_150EF38C(Game11C2B0Beam *arg0) {
     }
     link->flags &= ~1;
     if (*(s32 *)(actor + 0x1D4) != 0) {
-        matrixTransformOffset((f32 *)&D_800A15F0[link->slot * 0xC], &arg0->start.x,
+        matrixTransformOffset(D_800A15F0[link->slot], &arg0->start.x,
                       *(s32 *)(actor + 0x1D4) + (D_800A1638[link->slot] << 6));
         arg0->end.x = ((Vec3f *)(target + 0x14))->x;
         arg0->end.y = ((Vec3f *)(target + 0x14))->y;
