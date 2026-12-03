@@ -106,12 +106,6 @@ s32 sightBeamSpawnFromScenePoint(Sight71Parameters *arg0) {
     return 1;
 }
 
-typedef struct ESBGlowHeader {
-    s8 kind, mode;
-    s16 lifetime;
-    s8 flag;
-} ESBGlowHeader;
-
 typedef struct ESBTriangle {
     s16 vertex[9];
 } ESBTriangle;
@@ -160,7 +154,7 @@ f32 randomUnitFloat(void);
 s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
 void func_151C9198(void **, f32 *, s16 *, f32 *, s32, u8, u8, u8, s32);
 s32 func_151C8FCC(s32, struct Sight8FCCVector *, struct Sight8FCCVector *, u8, u8, u8, s32, u8, u8, s32);
-s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
+s32 func_1516284C(GameLightDescriptor *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
 void *func_1513D4B8(s32, s32, u8, u8, u8, u8, u8, s32, u8, s32);
 s32 sightBeamSoundUpdate(void *, s32, s32, s32, s32, s32, s16 *);
 
@@ -215,9 +209,9 @@ s32 sightBeamSpawn(f32 *startPosition, s16 *startTriangle, f32 *endPosition, s16
         reverse.y = -desc.delta.y;
         reverse.z = -desc.delta.z;
         cmp = red < blue;
-        func_151C9198((void **)&state.parts[0], startPosition, startTriangle, &reverse.x, state.hit1,
+        func_151C9198(&state.parts[0], startPosition, startTriangle, &reverse.x, state.hit1,
                       cmp, arg15, arg22, 0);
-        func_151C9198((void **)&state.parts[3], endPosition, endTriangle, &desc.delta.x, state.hit2,
+        func_151C9198(&state.parts[3], endPosition, endTriangle, &desc.delta.x, state.hit2,
                       cmp, arg15, arg22, 0);
         if ((state.parts[0] == 0) || (state.parts[1] == 0) || (state.parts[2] == 0) ||
             (state.parts[3] == 0) || (state.parts[4] == 0) || (state.parts[5] == 0)) {
@@ -246,16 +240,16 @@ s32 sightBeamSpawn(f32 *startPosition, s16 *startTriangle, f32 *endPosition, s16
     state.field54 = 0.0f;
     state.owner = owner;
     if (glowEnabled != 0) {
-        ESBGlowHeader glow;
+        GameLightDescriptor glow;
 
         ipos[0] = startPosition[0] + desc.delta.x * 0.5f;
         ipos[1] = startPosition[1] + desc.delta.y * 0.5f;
         ipos[2] = startPosition[2] + desc.delta.z * 0.5f;
-        glow.kind = 2;
-        glow.mode = 2;
+        glow.flags = 2;
+        glow.updateIndex = 2;
         glow.lifetime = 0x12C;
-        glow.flag = 0;
-        state.glow = func_1516284C((u8 *)&glow, ipos, red, green, blue, 0xFF, 0, 0, 0x10, arg22, arg23);
+        glow.typeIndex = 0;
+        state.glow = func_1516284C(&glow, ipos, red, green, blue, 0xFF, 0, 0, 0x10, arg22, arg23);
     } else {
         state.glow = 0;
     }
@@ -330,7 +324,7 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 s32 cameraGetPosition(s32);
 void segmentClosestPoint(void *, void *, void *, void *, f32 *);
-void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
+void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
 
 typedef struct SightBeamVertex {
     s16 x, y, z, flag;
@@ -352,7 +346,19 @@ typedef struct SightBeamTexture {
     SightBeamLink *second;
 } SightBeamTexture;
 
-void *sightBeamBuildVertices(void *effect, s16 playerIndex) {
+/* The beam effect node: its quad corners are rebuilt per camera into double-buffered vertices. */
+typedef struct SightBeamEffect {
+    u8 pad0[0x30];
+    f32 halfWidth;
+    Vec3f start;
+    Vec3f end;
+    u8 pad4C[0x74];
+    SightBeamVertex vertexTemplate[4];
+    void *buffers[4];
+    SightBeamTexture texture;
+} SightBeamEffect;
+
+void *sightBeamBuildVertices(SightBeamEffect *effect, s16 playerIndex) {
     SightBeamVertex *vertices;
     void *result;
     Vec3f *camera;
@@ -365,8 +371,8 @@ void *sightBeamBuildVertices(void *effect, s16 playerIndex) {
     u8 fresh;
     SightBeamTexture *texture;
 
-    texture = (SightBeamTexture *)((u8 *)effect + 0x110);
-    if (!(*((u8 *)effect + 0x196) & 2)) {
+    texture = &effect->texture;
+    if (!(texture->flags & 2)) {
         return NULL;
     }
     if (texture->flags & 4) {
@@ -374,21 +380,21 @@ void *sightBeamBuildVertices(void *effect, s16 playerIndex) {
             return NULL;
         }
     }
-    doubleBufferAcquire((u8 *)effect + 0x100, playerIndex, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(effect->buffers, playerIndex, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != NULL) {
         if (fresh != 0) {
-            func_10022EC0(*(u8 **)((u8 *)effect + playerIndex * 4 + 0x100), (u8 *)effect + 0xC0, 0x40);
-            func_10022EC0(*(u8 **)((u8 *)effect + playerIndex * 4 + 0x100) + 0x40, (u8 *)effect + 0xC0, 0x40);
+            func_10022EC0(effect->buffers[playerIndex], effect->vertexTemplate, 0x40);
+            func_10022EC0((u8 *)effect->buffers[playerIndex] + 0x40, effect->vertexTemplate, 0x40);
         }
     } else {
         return NULL;
     }
     camera = (Vec3f *)cameraGetPosition(playerIndex);
-    delta.x = *(f32 *)((u8 *)effect + 0x40) - *(f32 *)((u8 *)effect + 0x34);
-    delta.y = *(f32 *)((u8 *)effect + 0x44) - *(f32 *)((u8 *)effect + 0x38);
-    delta.z = *(f32 *)((u8 *)effect + 0x48) - *(f32 *)((u8 *)effect + 0x3C);
-    segmentClosestPoint((u8 *)effect + 0x34, &delta, camera, &point, NULL);
+    delta.x = effect->end.x - effect->start.x;
+    delta.y = effect->end.y - effect->start.y;
+    delta.z = effect->end.z - effect->start.z;
+    segmentClosestPoint(&effect->start, &delta, camera, &point, NULL);
     dx = point.x - camera->x;
     dy = point.y - camera->y;
     dz = point.z - camera->z;
@@ -401,33 +407,33 @@ void *sightBeamBuildVertices(void *effect, s16 playerIndex) {
         ny = 0.0f;
         nz = 0.0f;
     } else {
-        scale = *(f32 *)((u8 *)effect + 0x30) / sqrtf(lengthSquared);
+        scale = effect->halfWidth / sqrtf(lengthSquared);
         nx *= scale;
         ny *= scale;
         nz *= scale;
     }
-    vertices->x = (s32)(*(f32 *)((u8 *)effect + 0x40) - nx);
-    vertices->y = (s32)(*(f32 *)((u8 *)effect + 0x44) - ny);
-    vertices->z = (s32)(*(f32 *)((u8 *)effect + 0x48) - nz);
-    vertices->s = (s32)texture->s;
+    vertices->x = effect->end.x - nx;
+    vertices->y = effect->end.y - ny;
+    vertices->z = effect->end.z - nz;
+    vertices->s = texture->s;
     vertices->flag = 0;
     vertices++;
-    vertices->x = (s32)(*(f32 *)((u8 *)effect + 0x34) - nx);
-    vertices->y = (s32)(*(f32 *)((u8 *)effect + 0x38) - ny);
-    vertices->z = (s32)(*(f32 *)((u8 *)effect + 0x3C) - nz);
-    vertices->s = (s32)texture->t;
+    vertices->x = effect->start.x - nx;
+    vertices->y = effect->start.y - ny;
+    vertices->z = effect->start.z - nz;
+    vertices->s = texture->t;
     vertices->flag = 0;
     vertices++;
-    vertices->x = (s32)(*(f32 *)((u8 *)effect + 0x34) + nx);
-    vertices->y = (s32)(*(f32 *)((u8 *)effect + 0x38) + ny);
-    vertices->z = (s32)(*(f32 *)((u8 *)effect + 0x3C) + nz);
-    vertices->s = (s32)texture->t;
+    vertices->x = effect->start.x + nx;
+    vertices->y = effect->start.y + ny;
+    vertices->z = effect->start.z + nz;
+    vertices->s = texture->t;
     vertices->flag = 0;
     vertices++;
-    vertices->x = (s32)(*(f32 *)((u8 *)effect + 0x40) + nx);
-    vertices->y = (s32)(*(f32 *)((u8 *)effect + 0x44) + ny);
-    vertices->z = (s32)(*(f32 *)((u8 *)effect + 0x48) + nz);
-    vertices->s = (s32)texture->s;
+    vertices->x = effect->end.x + nx;
+    vertices->y = effect->end.y + ny;
+    vertices->z = effect->end.z + nz;
+    vertices->s = texture->s;
     vertices->flag = 0;
     return result;
 }
@@ -652,14 +658,10 @@ void func_150E7FEC(f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_15164F0C(u8, u8, void *, u8, s32);
 void *func_151D8868(s8 *, s32, u8, s32);
 s32 func_1505D024(void *, s32, u16, s32);
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_1514FBFC(void *, u8, s32);
 extern s32 D_800AAC30[];
 extern u8 D_1000EC24[];
-
-typedef struct SightBurstTriangle {
-    s16 values[9];
-} SightBurstTriangle;
 
 void sightBeamBurstDestroy(void *actor, void *effect) {
     typedef struct {
@@ -671,20 +673,15 @@ void sightBeamBurstDestroy(void *actor, void *effect) {
         s16 fields44[6];
         s8 field50;
     } Config;
-    u8 *state = (u8 *)effect + 0x110;
+    ESBBeamState *state = (ESBBeamState *)((u8 *)effect + 0x110);
     struct {
         Vec3f velocity;
-        SightBurstTriangle triangle;
+        ESBTriangle triangle;
         f32 scale;
         Config config;
     } burst;
     s32 position[3];
-    struct {
-        u8 kind;
-        s8 field1;
-        s16 field2;
-        s8 field4;
-    } light;
+    GameLightDescriptor light;
     struct {
         s8 field0;
         s16 field2;
@@ -717,32 +714,32 @@ void sightBeamBurstDestroy(void *actor, void *effect) {
     burst.config.field40 = 0.441f;
     burst.config.position = *(Vec3f *)((u8 *)effect + 0x34);
     burst.velocity = *(Vec3f *)((u8 *)effect + 0x4C);
-    burst.triangle = *(SightBurstTriangle *)(state + 0x5A);
+    burst.triangle = state->triangle1;
     func_1514FBFC(&burst, *((u8 *)effect + 0xC), *((u8 *)effect + 1));
     burst.config.position = *(Vec3f *)((u8 *)effect + 0x40);
     burst.velocity.x = -*(f32 *)((u8 *)effect + 0x4C);
     burst.velocity.y = -*(f32 *)((u8 *)effect + 0x50);
     burst.velocity.z = -*(f32 *)((u8 *)effect + 0x54);
-    burst.triangle = *(SightBurstTriangle *)(state + 0x6C);
+    burst.triangle = state->triangle2;
     func_1514FBFC(&burst, *((u8 *)effect + 0xC), *((u8 *)effect + 1));
     position[0] = *(f32 *)((u8 *)effect + 0x34);
     position[1] = *(f32 *)((u8 *)effect + 0x38);
     position[2] = *(f32 *)((u8 *)effect + 0x3C);
-    light.kind = 3;
-    light.field1 = -1;
-    light.field2 = (randomU32() % 9) + 0x11;
-    light.field4 = 0;
-    lightEffectCreate((u8 *)&light, position, (randomU32() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
+    light.flags = 3;
+    light.updateIndex = -1;
+    light.lifetime = (randomU32() % 9) + 0x11;
+    light.typeIndex = 0;
+    lightEffectCreate(&light, position, (randomU32() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
                   *((u8 *)effect + 0xC), *((u8 *)effect + 1));
     position[0] = *(f32 *)((u8 *)effect + 0x40);
     position[1] = *(f32 *)((u8 *)effect + 0x44);
     position[2] = *(f32 *)((u8 *)effect + 0x48);
-    lightEffectCreate((u8 *)&light, position, (randomU32() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
+    lightEffectCreate(&light, position, (randomU32() % 9) + 5, 0xFF, 0x59, 0, 0xFF, 0, 0,
                   *((u8 *)effect + 0xC), *((u8 *)effect + 1));
     func_150E7FEC((randomUnitFloat() * 101.0f) + 55.0f, ((randomU32() % 66) + 0xBE) & 0xFF,
-                  (s32)(state + 0x5A), (s32)((u8 *)effect + 0x34), -1, 1, 1, 0, 0, 0, *((u8 *)effect + 0xC), 0);
+                  (s32)&state->triangle1, (s32)((u8 *)effect + 0x34), -1, 1, 1, 0, 0, 0, *((u8 *)effect + 0xC), 0);
     func_150E7FEC((randomUnitFloat() * 101.0f) + 55.0f, ((randomU32() % 66) + 0xBE) & 0xFF,
-                  (s32)(state + 0x6C), (s32)((u8 *)effect + 0x40), -1, 1, 1, 0, 0, 0, *((u8 *)effect + 0xC), 0);
+                  (s32)&state->triangle2, (s32)((u8 *)effect + 0x40), -1, 1, 1, 0, 0, 0, *((u8 *)effect + 0xC), 0);
     if (actor != NULL) {
         func_15164F0C(2, *(u8 *)(*(u8 **)((u8 *)actor + 0x318) + 0x23D), NULL, *((u8 *)effect + 0xC),
                       *((u8 *)effect + 1));
@@ -754,7 +751,7 @@ void sightBeamBurstDestroy(void *actor, void *effect) {
         func_151D8868(&event.field0, 0, 0xFF, 0);
     }
     if (actor != NULL) {
-        func_1505D024(actor, D_800AAC30[state[0x94]], 0, -1);
+        func_1505D024(actor, D_800AAC30[state->field94], 0, -1);
     }
     func_10010F88(0x2F5, 0x7FFF, (s16)(randomU32() % 500), 0, 0, *(f32 *)((u8 *)effect + 0x34),
                   *(f32 *)((u8 *)effect + 0x38), *(f32 *)((u8 *)effect + 0x3C), 0x7D0, 0x898);
@@ -1275,18 +1272,18 @@ void func_151C9DE8(s32 arg0, u8 arg1, s8 arg2, u8 arg3, s32 arg4) {
         D_8008CD00 = 1;
     }
 }
-void func_15160274(void *, u8);
+void func_15160274(s32, u8);
 void func_1515572C();
 extern s8 D_8008CD00;
 
-void sightDestroyForCamera(void *arg0) {
-    void *sp24;
+void sightDestroyForCamera(void *camera) {
+    void *message;
 
-    sp24 = arg0;
-    func_15160274((void *)(s32)&sp24, 0x21);
-    func_1515572C((void *)(s32)&sp24, 0x21);
-    func_151A561C((void *)(s32)&sp24, 0x21);
-    func_151494E0((void *)(s32)&sp24, 0x21);
+    message = camera;
+    func_15160274((s32)&message, 0x21);
+    func_1515572C((s32)&message, 0x21);
+    func_151A561C((s32)&message, 0x21);
+    func_151494E0((void *)(s32)&message, 0x21); // FAKE: integer round trip makes the address the same uopt candidate as the three s32 arguments (s0 = sp+0x24 at 0x2d44); &message rematerialises addiu a0 and drops s0
     D_8008CD00 = 0;
 }
 typedef struct SightESAVec4 {
@@ -2302,12 +2299,17 @@ typedef struct SightFlashPayload {
     f32 timer;
 } SightFlashPayload;
 
-void sightFlashMessage(void *effect, void **message, u8 messageType) {
+/* Message 0x46 sent by sightFlashBroadcast: the owner word it was given. */
+typedef struct SightFlashRequest {
+    s32 owner;
+} SightFlashRequest;
+
+void sightFlashMessage(void *effect, SightFlashRequest *message, u8 messageType) {
     SightFlashPayload *state;
 
     state = (SightFlashPayload *)((u8 *)effect + 0x70);
     if (messageType == 0x46) {
-        if (*(s32 *)message == (*state).owner_word) { // FAKE: (*state). spelling of the field; state-> changes the compare codegen
+        if (state->owner_word == message->owner) {
             state->flags |= 2;
             state->timer = 35.0f;
             ((u8 *)effect)[0x2B] = (u8)(u32)state->red;
@@ -2416,31 +2418,30 @@ extern f32 D_800AAED4;
 extern f32 D_800AAED8;
 
 s32 func_151CC77C(void *effect) {
-    u8 *temp_a3;
-    u8 *temp_v0;
-    u8 *temp_v1;
-    void *saved_arg0; // FAKE: parameter copy used for the object accesses; arg0 directly changes register allocation
-    f32 sp24;
-    f32 sp20;
+    u8 *camera;
+    u8 *playerData;
+    u8 *targetActor;
+    s32 pad;
+    f32 yaw;
+    f32 pitch;
     f32 scaled;
 
-    saved_arg0 = effect;
-    temp_a3 = *(u8 **)((u8 *)effect + 0x70);
-    temp_v1 = *(u8 **)(temp_a3 + 0x3D0);
-    if (temp_v1 == 0) {
+    camera = *(u8 **)((u8 *)effect + 0x70);
+    targetActor = *(u8 **)(camera + 0x3D0);
+    if (targetActor == 0) {
         return 0;
     }
-    temp_v0 = *(u8 **)(temp_v1 + 0x31C);
-    if (temp_v0 == 0) {
+    playerData = *(u8 **)(targetActor + 0x31C);
+    if (playerData == 0) {
         return 0;
     }
-    directionToYawPitch(temp_v0 + 0x130, &sp24, &sp20);
-    if (*(u8 *)((u8 *)saved_arg0 + 0x20) == 0x9A) {
-        scaled = -(sp24 * D_800AAED4 * 2560.0f);
-        *(f32 *)((u8 *)saved_arg0 + 0x60) = 2.0f * scaled;
+    directionToYawPitch(playerData + 0x130, &yaw, &pitch);
+    if (*(u8 *)((u8 *)effect + 0x20) == 0x9A) {
+        scaled = -(yaw * D_800AAED4 * 2560.0f);
+        *(f32 *)((u8 *)effect + 0x60) = 2.0f * scaled;
     } else {
-        scaled = sp20 * D_800AAED8 * 2560.0f;
-        *(f32 *)((u8 *)saved_arg0 + 0x64) = 2.0f * scaled;
+        scaled = pitch * D_800AAED8 * 2560.0f;
+        *(f32 *)((u8 *)effect + 0x64) = 2.0f * scaled;
     }
     return 1;
 }
@@ -2728,7 +2729,7 @@ extern SightPanelColors D_8008FC28;
 extern f32 D_800AAD8C[];
 extern f32 D_800AADB4[];
 
-void sightPanelSpawn(s32 arg0, u8 arg1, s8 arg2, u8 arg3) {
+void sightPanelSpawn(s32 camera, u8 arg1, s8 arg2, u8 arg3) {
     SightPanelSpawn spawn;
     void *object;
     SightPanelPayload payload;
@@ -2736,10 +2737,9 @@ void sightPanelSpawn(s32 arg0, u8 arg1, s8 arg2, u8 arg3) {
     SightPanelColors colors;
     u8 side;
     u8 slot;
-    s32 bits; // FAKE: one local reused for the spawn flags and the per-side bit
 
     payload.unk1C = 0.0f;
-    payload.owner = (u8 *)arg0;
+    payload.owner = (u8 *)camera;
     payload.alpha = 0.0f;
     payload.start = D_800AAD8C[maxPlayerIndex == 1];
     payload.scale = D_800AADB4[maxPlayerIndex == 1];
@@ -2752,12 +2752,7 @@ void sightPanelSpawn(s32 arg0, u8 arg1, s8 arg2, u8 arg3) {
     payload.mode = mode;
     payload.unk54 = arg2;
     spawn.angle = 300;
-    if (arg1) {
-        bits = 0x40;
-    } else {
-        bits = 0;
-    }
-    spawn.flags = bits | 0x20 | 0x10;
+    spawn.flags = (arg1 ? 0x40 : 0) | 0x20 | 0x10;
     spawn.count = 1;
     spawn.color = 255;
     spawn.mode = 7;
@@ -2779,7 +2774,7 @@ void sightPanelSpawn(s32 arg0, u8 arg1, s8 arg2, u8 arg3) {
     spawn.field3C = 0x20;
     spawn.field40 = 0;
     spawn.field41 = 0;
-    spawn.field44 = ((u8 *)arg0)[0x23D];
+    spawn.field44 = ((u8 *)camera)[0x23D];
     spawn.field48 = 1.0f;
     spawn.field4C = 1.0f;
     spawn.field50 = 0.0f;
@@ -2787,18 +2782,13 @@ void sightPanelSpawn(s32 arg0, u8 arg1, s8 arg2, u8 arg3) {
     spawn.width = 35.75f;
     spawn.height = 16.0f;
     for (side = 0; side < 2; side++) {
-        colors = D_8008FC28; // FAKE: per-iteration copy of the colour table; reading D_8008FC28 directly gives fdiff 1
+        colors = D_8008FC28;
         if (side) {
             spawn.y = 92.0f;
         } else {
             spawn.y = -90.0f;
         }
-        if (side) {
-            bits = 4;
-        } else {
-            bits = 0;
-        }
-        spawn.flags |= bits;
+        spawn.flags |= side ? 4 : 0;
         if (side) {
             payload.side = 5;
         } else {

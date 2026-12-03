@@ -5,8 +5,10 @@
 struct EffectsSightActor;
 struct Sight71Parameters;
 struct Sight8FCCVector;
+struct SightBeamEffect;
 struct SightEffect20;
 struct SightEffect;
+struct SightFlashRequest;
 struct SightMessage;
 struct SightSpawnOwner;
 #ifndef PROTO_SKIP_sightBeamSpawnFromScenePoint
@@ -16,7 +18,7 @@ s32 sightBeamSpawnFromScenePoint(struct Sight71Parameters *);
 s32 sightBeamSpawn(f32 *, s16 *, f32 *, s16 *, void *, void *, u8, u8, u8, u8, s16, s16, s16, u8, u8, u8, u8, u8, u8, f32, f32, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_sightBeamBuildVertices
-void *sightBeamBuildVertices(void *, s16);
+void *sightBeamBuildVertices(struct SightBeamEffect *, s16);
 #endif
 #ifndef PROTO_SKIP_sightBeamUpdate
 s32 sightBeamUpdate(void *);
@@ -124,7 +126,7 @@ f32 sightZoomLevel(void *);
 void sightFlashBroadcast(s32);
 #endif
 #ifndef PROTO_SKIP_sightFlashMessage
-void sightFlashMessage(void *, void **, u8);
+void sightFlashMessage(void *, struct SightFlashRequest *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151CC524
 void func_151CC524(s32, u8, u8, u8, u8, u8);
