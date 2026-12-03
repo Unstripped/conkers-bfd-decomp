@@ -46,94 +46,6 @@ typedef struct Game1CC440AttachmentOwner {
     Game1CC440Attachments attachments;
 } Game1CC440AttachmentOwner;
 
-
-/* Call context: byteAngleSin: unique active project prototype */
-/* Call context: actorFacingByteAngle: unique active project prototype */
-s32 actorFacingByteAngle(u16 *);
-extern f32 D_800A8CE0;
-extern f32 D_800A8CE4;
-f32 sqrtf(f32);
-#pragma intrinsic(sqrtf)
-
-f32 fabsf(f32);
-#pragma intrinsic(fabsf)
-
-s32 func_1519EF90(u8 *config, u8 mode, u8 *outPosition) {
-    f32 *state;
-    f32 *data;
-    f32 dx;
-    f32 dz;
-    f32 dirX;
-    f32 dirZ;
-    f32 dist;
-
-    data = (f32 *)(*(u8 **)config + 0x58);
-    state = *(f32 **)(*(u8 **)config + 0x18);
-    if (*(s32 *)((u8 *)state + 0x1D4) == 0) {
-        return 0;
-    }
-    dx = state[5] - *(f32 *)(config + 0x20);
-    dz = state[7] - *(f32 *)(config + 0x24);
-    if ((D_800A8CE0 < fabsf(dx)) || (D_800A8CE0 < fabsf(dz))) {
-        f32 inv;
-
-        inv = 1.0f / sqrtf((dx * dx) + (dz * dz));
-        dirX = dz * inv;
-        dirZ = dx * inv;
-    } else {
-        u8 angle;
-
-        angle = actorFacingByteAngle((u16 *)state);
-        dirX = byteAngleSin(angle);
-        dirZ = byteAngleSin(angle - 0x40);
-    }
-    if (mode == 6) {
-        dist = data[4];
-    } else {
-        dist = -data[4];
-    }
-    *(f32 *)outPosition = state[5] + (dist * dirX);
-    *(f32 *)(outPosition + 8) = state[7] - (dist * dirZ);
-    if (state[0x46] < D_800A8CE4) {
-        *(f32 *)(outPosition + 4) = state[6];
-    } else {
-        *(f32 *)(outPosition + 4) = state[0x46];
-    }
-    return 1;
-}
-void func_1519F108(Game1CC440State *effect) {
-    Game1CC440Node **link;
-    Game1CC440NodeData *data;
-
-    link = effect->link98;
-    if (*link != NULL) {
-        data = &(*link)->data58;
-        if (effect->mode == 6) {
-            data->field0 = 0;
-        }
-        if (effect->mode == 7) {
-            data->field8 = 0;
-        }
-    }
-    func_151478F4(effect);
-}
-void func_1519F168(Game1CC440State *effect) {
-    Game1CC440Node **link;
-    Game1CC440NodeData *data;
-
-    link = effect->link98;
-    if (*link != NULL) {
-        data = &(*link)->data58;
-        if (effect->mode == 6) {
-            data->field0 = 0;
-        }
-        if (effect->mode == 7) {
-            data->field8 = 0;
-        }
-    }
-    func_15147928(effect);
-}
-
 typedef struct Game1CC440Spawn {
     Vec3f position;
     s16 duration;
@@ -176,26 +88,109 @@ typedef struct Game1CC440Config {
     f32 field4C;
 } Game1CC440Config;
 
+/* Call context: byteAngleSin: unique active project prototype */
+/* Call context: actorFacingByteAngle: unique active project prototype */
+s32 actorFacingByteAngle(u16 *);
+extern f32 D_800A8CE0;
+extern f32 D_800A8CE4;
+f32 sqrtf(f32);
+#pragma intrinsic(sqrtf)
+
+f32 fabsf(f32);
+#pragma intrinsic(fabsf)
+
+s32 func_1519EF90(Game1CC440Config *config, u8 mode, Vec3f *outPosition) {
+    f32 *state;
+    f32 *data;
+    f32 dx;
+    f32 dz;
+    f32 dirX;
+    f32 dirZ;
+    f32 dist;
+
+    data = (f32 *)((u8 *)config->owner + 0x58);
+    state = *(f32 **)((u8 *)config->owner + 0x18);
+    if (*(s32 *)((u8 *)state + 0x1D4) == 0) {
+        return 0;
+    }
+    dx = state[5] - config->field20;
+    dz = state[7] - config->field24;
+    if ((D_800A8CE0 < fabsf(dx)) || (D_800A8CE0 < fabsf(dz))) {
+        f32 inv;
+
+        inv = 1.0f / sqrtf((dx * dx) + (dz * dz));
+        dirX = dz * inv;
+        dirZ = dx * inv;
+    } else {
+        u8 angle;
+
+        angle = actorFacingByteAngle((u16 *)state);
+        dirX = byteAngleSin(angle);
+        dirZ = byteAngleSin(angle - 0x40);
+    }
+    if (mode == 6) {
+        dist = data[4];
+    } else {
+        dist = -data[4];
+    }
+    outPosition->x = state[5] + (dist * dirX);
+    outPosition->z = state[7] - (dist * dirZ);
+    if (state[0x46] < D_800A8CE4) {
+        outPosition->y = state[6];
+    } else {
+        outPosition->y = state[0x46];
+    }
+    return 1;
+}
+void func_1519F108(Game1CC440State *effect) {
+    Game1CC440Node **link;
+    Game1CC440NodeData *data;
+
+    link = effect->link98;
+    if (*link != NULL) {
+        data = &(*link)->data58;
+        if (effect->mode == 6) {
+            data->field0 = 0;
+        }
+        if (effect->mode == 7) {
+            data->field8 = 0;
+        }
+    }
+    func_151478F4(effect);
+}
+void func_1519F168(Game1CC440State *effect) {
+    Game1CC440Node **link;
+    Game1CC440NodeData *data;
+
+    link = effect->link98;
+    if (*link != NULL) {
+        data = &(*link)->data58;
+        if (effect->mode == 6) {
+            data->field0 = 0;
+        }
+        if (effect->mode == 7) {
+            data->field8 = 0;
+        }
+    }
+    func_15147928(effect);
+}
+
 void *func_10022EC0(void *, const void *, u32);
-void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+void *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);
 u8 func_151D8E20(void);
-s32 func_1519EF90(u8 *, u8, u8 *);
 extern f32 D_800A8CE8;
 extern f32 D_800A8CEC;
 extern u8 D_800AB414[][3];
 
-s32 func_1519F1C8(owner, requestedMode)
-    void *owner;
-    u8 requestedMode;
-{
-    u8 *actor;
-    u16 mode;
+s32 func_1519F1C8(Game1CC440Node *owner, u8 requestedMode) {
+    struct127 *actor;
+    u32 mode;
     Game1CC440Spawn spawn;
     Game1CC440Config config;
-    void *result;
+    Game1CC440State *result;
     u8 colorId;
 
-    actor = *(u8 **)((u8 *)owner + 0x18);
+    actor = owner->field18;
     colorId = func_151D8E20();
     config.owner = owner;
     spawn.flags = 0x42;
@@ -224,19 +219,18 @@ s32 func_1519F1C8(owner, requestedMode)
     mode = requestedMode;
     spawn.mode = mode;
     config.field4C = 1.5f;
-    config.field20 = *(f32 *)(actor + 0x14);
-    config.field24 = *(f32 *)(actor + 0x1C);
-    if (func_1519EF90((u8 *)&config, mode, (u8 *)&spawn.position) != 0) {
+    config.field20 = actor->x_position;
+    config.field24 = actor->z_position;
+    if (func_1519EF90(&config, mode, &spawn.position) != 0) {
         config.position = spawn.position;
         spawn.flags |= 4;
     }
     config.color[0] = D_800AB414[colorId][0];
     config.color[1] = D_800AB414[colorId][1];
     config.color[2] = D_800AB414[colorId][2];
-    result = func_15147A80(&spawn, (void *)0x50, 0x24, 5, 5, 5, 0, 0,
-                           (s32)((u8 *)owner + 0x34), 0xFF, 1);
+    result = func_15147A80(&spawn, 0x50, 0x24, 5, 5, 5, 0, 0, (u8 *)owner + 0x34, 0xFF, 1);
     if (result != NULL) {
-        func_10022EC0(*(void **)((u8 *)result + 0x98), &config, 0x50);
+        func_10022EC0(result->link98, &config, 0x50);
     }
     return (s32)result;
 }
@@ -374,13 +368,12 @@ s32 func_1519F4F0(u8 *effect) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1CC440/func_1519FE6C.s")
 /* Call context: func_151A0928: unique active project prototype */
 void func_151A0928(void *);
-s32 func_1519F1C8(); // FAKE: callee prototype steer (func_151A084C passes stale a2/a3)
 
 void func_151A084C(u8 *effect) {
     struct Lookup { Game1CC440Node *node; u8 mode; };
     s32 result;
     Game1CC440NodeData *data;
-    u8 *object;
+    struct127 *object;
     u8 done;
     struct Lookup *lookup;
 
@@ -388,19 +381,22 @@ void func_151A084C(u8 *effect) {
     lookup = (struct Lookup *)(effect + 0x28);
     object = lookup->node->field18;
     data = &lookup->node->data58;
-    if (*(s32 *)object == 0) {
+    if (object->interaction_state == 0) {
         done = 1;
     }
-    if (lookup->node->field1C != object[0x3B]) {
+    if (object->unique_id != lookup->node->field1C) {
         done = 1;
     }
-    if ((done == 0) && (*(s32 *)(object + 0x1D4) != 0)) {
+    if ((done == 0) && (object->matrices != NULL)) {
         done = 1;
-        result = func_1519F1C8(lookup->node, lookup->mode, lookup, effect);
-        if (lookup->mode == 6) {
-            data->field0 = result;
-        } else {
-            data->field8 = result;
+        result = func_1519F1C8(lookup->node, lookup->mode);
+        switch (lookup->mode) {
+            case 6:
+                data->field0 = result;
+                break;
+            default:
+                data->field8 = result;
+                break;
         }
     }
     if (done) {

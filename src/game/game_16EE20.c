@@ -96,38 +96,38 @@ typedef struct D8ACEffectLink {
     struct D8ACEffectLink *next;
 } D8ACEffectLink;
 
-void func_15141A7C(void *arg0, s32 arg1) {
+void func_15141A7C(void *actor, s32 command) {
     s32 index;
     s32 result;
 
     if (multiplayerActive != 0) {
         return;
     }
-    index = actorEffectSelectorIndex(arg0);
+    index = actorEffectSelectorIndex(actor);
     if (D_8008A084[index] != 0) {
         result = ((s32 (*)(s32, void *))D_8008A084[index])(
-            func_15141CC0(func_1510F8CC(*(s32 *)((u8 *)arg0 + 0x184))), arg0);
+            func_15141CC0(func_1510F8CC(*(s32 *)((u8 *)actor + 0x184))), actor);
         if (result != -1 && ((D8ACEffectCallback *)D_8008A0B4)[result].fn != NULL) {
             if (((D8ACEffectCallback *)D_8008A0B4)[result].count > 0) {
-                actorStartTimedEffect(arg0, result);
+                actorStartTimedEffect(actor, result);
             } else {
                 ((void (*)(void *, s32, s32, s32))((D8ACEffectCallback *)D_8008A0B4)[result].fn)(
-                    arg0, arg1, 0, result);
+                    actor, command, 0, result);
             }
         }
     }
     {
         D8ACEffectLink *current;
 
-        current = *(D8ACEffectLink **)((u8 *)arg0 + 0x2F4);
+        current = *(D8ACEffectLink **)((u8 *)actor + 0x2F4);
         if (effectListFindByKind(current, 0x1A, (void **)&current) != 0) {
             do {
                 u8 *object;
 
                 object = current->object;
-                if (((D8ACEffectCallback *)D_8008A0B4)[*(s32 *)(current->object + 0x28)].fn != NULL) {
+                if (((D8ACEffectCallback *)D_8008A0B4)[*(s32 *)(current->object + 0x28)].fn != NULL) { // FAKE: re-read of current->object (object holds it) keeps the handler loads at 0x220 and 0x238 apart
                     ((void (*)(void *, s32, s16))((D8ACEffectCallback *)D_8008A0B4)[*(s32 *)(object + 0x28)].fn)(
-                        arg0, arg1, *(s16 *)(object + 0xE));
+                        actor, command, *(s16 *)(object + 0xE));
                 }
                 current = current->next;
             } while (effectListFindByKind(current, 0x1A, (void **)&current) != 0);

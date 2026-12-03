@@ -2,9 +2,12 @@
 #ifndef PROTO_GAME_GAME_1CC440_H
 #define PROTO_GAME_GAME_1CC440_H
 #include "types.h"
+#include "game_vec.h"
+struct Game1CC440Config;
+struct Game1CC440Node;
 struct Game1CC440State;
 #ifndef PROTO_SKIP_func_1519EF90
-s32 func_1519EF90(u8 *, u8, u8 *);
+s32 func_1519EF90(struct Game1CC440Config *, u8, Vec3f *);
 #endif
 #ifndef PROTO_SKIP_func_1519F108
 void func_1519F108(struct Game1CC440State *);
@@ -13,7 +16,7 @@ void func_1519F108(struct Game1CC440State *);
 void func_1519F168(struct Game1CC440State *);
 #endif
 #ifndef PROTO_SKIP_func_1519F1C8
-s32 func_1519F1C8();
+s32 func_1519F1C8(struct Game1CC440Node *, u8);
 #endif
 #ifndef PROTO_SKIP_func_1519F3B8
 void func_1519F3B8(void *);

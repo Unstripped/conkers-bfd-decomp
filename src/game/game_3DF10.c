@@ -26,14 +26,13 @@ typedef struct {
     u8 pad76[6];
 } Game3DF10Particle;
 typedef struct {
-    u8 mode, kind, count, pad03;
+    s8 mode, kind, count, pad03;
     s16 life;
     u8 pad06[0x2A];
     s32 resource, model;
     u8 byte38, pad39[3];
 } Game3DF10Model;
 typedef struct { f32 values[6]; Vec3f position; f32 zero[2]; } Game3DF10Motion;
-typedef struct { u8 kind, mode; s16 life; u8 flags, pad05; } Game3DF10Light;
 void *func_10022EC0(void *, const void *, u32);
 u32 func_10024770(void);
 void func_150E8854(void);
@@ -41,16 +40,16 @@ void collisionSelectSet();
 void *collisionLeafAt(s32, s32);
 void *effectSpawn(void *, s32, s32, s32, u8, s32);
 void *func_1513B5E0(s8 *, u8, s32, u8, s32);
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern Vec3f D_80096450[];
-extern u8 D_80096498[], D_8009649E[];
+extern u8 D_80096498[];
 
-typedef struct D8XEffectNode {
+typedef struct Game3DF10EffectNode {
     u8 pad0[0x50];
     s32 dataOffset;
     u8 pad54[0xA4];
     u8 data[1];
-} D8XEffectNode;
+} Game3DF10EffectNode;
 
 void func_15010A60(void) {
     Game3DF10Particle particle;
@@ -60,10 +59,10 @@ void func_15010A60(void) {
     f32 values[6];
     void *owner;
     u32 ticks;
-    Game3DF10Light light;
+    GameLightDescriptor light;
     s32 position[3];
     void *ownerRef;
-    D8XEffectNode *effect;
+    Game3DF10EffectNode *effect;
     Vec3f point;
     f32 value;
 
@@ -147,7 +146,7 @@ void func_15010A60(void) {
             func_10022EC0((u8 *) owner + 0x170, values, 0x18);
         }
         if (D_80096498[i] != 0) {
-            effect = func_1513B5E0((s8 *) &model, 0, 0x2C, 255, 1);
+            effect = func_1513B5E0(&model.mode, 0, 0x2C, 255, 1);
             if (effect != NULL) {
                 func_10022EC0(&effect->data[effect->dataOffset], &motion, 0x2C);
             }
@@ -155,11 +154,11 @@ void func_15010A60(void) {
             position[1] = (s32) D_80096450[i].y;
             position[2] = (s32) D_80096450[i].z;
             ownerRef = owner;
-            light.kind = 2;
-            light.mode = 0x16;
-            light.life = 300;
-            light.flags = 0;
-            effect = (D8XEffectNode *) lightEffectCreate((u8 *) &light, position, 12, 255, 255, 255, 255, 0, 4, 255, 1);
+            light.flags = 2;
+            light.updateIndex = 0x16;
+            light.lifetime = 300;
+            light.typeIndex = 0;
+            effect = (Game3DF10EffectNode *) lightEffectCreate(&light, position, 12, 255, 255, 255, 255, 0, 4, 255, 1);
             if (effect != NULL) {
                 func_10022EC0((u8 *) effect + 0x18, &ownerRef, 4);
             }
