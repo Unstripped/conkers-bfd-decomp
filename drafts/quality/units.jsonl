@@ -217,3 +217,5 @@
 {"type": "unit", "t": "2026-12-03T02:17:08Z", "unit": "2026-12-02: cleanup Cleanfunc_150ED298", "commit": "1455d6dc47b94cbbda2680b7bf5804db0f35abef"}
 {"type": "unit", "t": "2026-12-03T02:27:33Z", "unit": "2026-12-02: cleanup Cleanfunc_150CAA04", "commit": "ba0087f6b28790e0b983a1cdbdd0ffe24c189e3a"}
 {"type": "unit", "t": "2026-12-03T02:46:35Z", "unit": "2026-12-02: cleanup Polish_game_1AB530", "commit": "02414bd0a09856faf8489dc170621fdebda6e02f"}
+{"type": "unit", "t": "2026-12-03T02:54:22Z", "unit": "2026-12-02: cleanup Polish_game_1CC440", "commit": "e7ac536a76eaa92a2ae860bd3ddf73d68c605f9d"}
+{"type": "unit", "t": "2026-12-03T03:02:45Z", "unit": "2026-12-02: cleanup Polish_game_1DD500", "commit": "c49552c8a13f3eefdfdf1e6fd8c1bc9408ae0452"}
