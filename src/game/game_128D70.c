@@ -16,18 +16,22 @@
 void func_151C3B0C(void *, f32, f32, f32, f32, s32, s32, s32);
 
 void func_150FC368(void *arg0) {
-    u8 var_v0;
-    void *temp_v0;
-    void *temp_v1;
-    void *temp_v1_2;
+    u8 mask;
+    void *actor;
+    void *state;
+    void *player;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x1A0);
-    if ((temp_v0 == 0) || (*(s32 *)((u8 *)temp_v0 + 0) == 0) || (*(u8 *)((u8 *)temp_v0 + 4) == 0xFF) || (*(u8 *)((u8 *)arg0 + 0x1A4) != *(u8 *)((u8 *)temp_v0 + 0x3B)) || (temp_v1 = *(void **)((u8 *)temp_v0 + 0x31C), (temp_v1 == 0)) || (*(u8 *)((u8 *)temp_v1 + 0x84) != 0) || (*(u8 *)((u8 *)temp_v0 + 0x127) == 0xFF) || (temp_v1_2 = *(void **)((u8 *)temp_v0 + 0x318), (temp_v1_2 == 0))) {
-        var_v0 = 0xFF;
+    actor = *(void **)((u8 *)arg0 + 0x1A0);
+    if (actor == 0 || *(s32 *)actor == 0 || *((u8 *)actor + 4) == 0xFF ||
+        *((u8 *)arg0 + 0x1A4) != *((u8 *)actor + 0x3B) ||
+        (state = *(void **)((u8 *)actor + 0x31C)) == 0 || *((u8 *)state + 0x84) != 0 ||
+        *((u8 *)actor + 0x127) == 0xFF ||
+        (player = *(void **)((u8 *)actor + 0x318)) == 0) {
+        mask = 0xFF;
     } else {
-        var_v0 = ~(1U << *(u8 *)((u8 *)temp_v1_2 + 0x23D)) & 0xFF;
+        mask = ~(1U << *((u8 *)player + 0x23D)) & 0xFF;
     }
-    func_151C3B0C(arg0, 1.0f, 1.0f, 0.6f, 0.0f, 0xFF, 0xFF, var_v0);
+    func_151C3B0C(arg0, 1.0f, 1.0f, 0.6f, 0.0f, 0xFF, 0xFF, mask);
 }
 typedef struct Game128D70Player {
     u8 pad0[0x23D];
@@ -72,47 +76,47 @@ typedef struct Game128D70Effect {
 } Game128D70Effect;
 
 void *func_10022EC0(void *, const void *, u32);
-void *func_15164780(u8 *, s32, u8, s32);
+void *func_15164780(Game128D70Effect *, s32, u8, s32);
 extern f32 D_800A1EB0, D_800A1EB4, D_800A1EB8;
 extern f32 D_800A1EBC, D_800A1EC0, D_800A1EC4;
 extern f32 D_800A1EC8, D_800A1ECC, D_800A1ED0;
 
-void func_150FC438(Game128D70Actor *arg0, Game128D70Actor *arg1, u8 arg2, u8 arg3) {
+void func_150FC438(Game128D70Actor *actor, Game128D70Actor *otherActor, u8 ownerMode, u8 arg3) {
     Game128D70Owner owner;
     u8 *object;
     Game128D70Player *player;
     Game128D70Effect effect;
     Game128D70Owner *result;
 
-    owner.owner = arg0;
-    owner.type = arg0->type;
+    owner.owner = actor;
+    owner.type = actor->type;
     owner.value = 0.0f;
     owner.fieldC = 0;
-    owner.mode = arg2;
+    owner.mode = ownerMode;
     owner.effect = 0;
     owner.field14 = 0;
     owner.field1D = arg3;
-    if (arg1 != 0 && (player = arg1->player) != 0) {
+    if (otherActor != 0 && (player = otherActor->player) != 0) {
         owner.player = player->index;
     } else {
         owner.player = -1;
     }
-    owner.other = arg1;
-    if (arg1 != 0) {
-        owner.otherType = arg1->type;
+    owner.other = otherActor;
+    if (otherActor != 0) {
+        owner.otherType = otherActor->type;
     } else {
         owner.otherType = 0xFF;
     }
     object = effectTimedCreate(0x12C, -1, 0x27, -1, 0, 0x25, 0x20, 0xFF, 1);
-    result = (Game128D70Owner *)((u32)object + 0x28U);
+    result = (Game128D70Owner *)(object + 0x28);
     if (object != 0) {
         func_10022EC0(result, &owner, 0x20);
-        if (arg1 != 0 && arg1->player != 0) {
+        if (otherActor != 0 && otherActor->player != 0) {
             effect.kind = 4;
             effect.field1 = -1;
             effect.field2 = -1;
             effect.lifetime = 0x12C;
-            effect.player = arg1->player->index;
+            effect.player = otherActor->player->index;
             effect.field8 = 12.0f;
             effect.fieldC = 20.0f;
             effect.field10 = 19.0f;
@@ -125,13 +129,24 @@ void func_150FC438(Game128D70Actor *arg0, Game128D70Actor *arg1, u8 arg2, u8 arg
             effect.field2C = D_800A1EC8;
             effect.field30 = D_800A1ECC;
             effect.field34 = D_800A1ED0;
-            result->effect = func_15164780((u8 *)&effect, 0, 0xFF, 1);
+            result->effect = func_15164780(&effect, 0, 0xFF, 1);
         }
     }
 }
 f32 randomUnitFloat(void);
 void func_150FB8C0(void *, s32, f32, s32, s32, s32);
-void *func_151D8868(s8 *, s32, u8, s32);
+/* The 8-byte descriptor func_151D8868 takes (game_205C90.c Game205C90Descriptor). */
+typedef struct Game128D70Descriptor {
+    u8 flags;
+    u8 pad1;
+    s16 timer;
+    u8 level;
+    u8 playerMask;
+    s8 updateIndex;
+    u8 pad7;
+} Game128D70Descriptor;
+
+void *func_151D8868(Game128D70Descriptor *, s32, u8, s32);
 extern f32 frameDelta;
 extern s32 frameTicks;
 extern u8 D_800C35EA;
@@ -139,12 +154,12 @@ extern u8 D_800C35EA;
 void func_150FC614(u8 *arg0) {
     u8 *actor;
     Game128D70Owner *owner;
-    s8 event[8];
+    Game128D70Descriptor event;
     u8 *state;
 
-    actor = *(u8 **)(arg0 + 0x28);
-    if (*(s32 *)actor == 0 ||
-        (owner = (Game128D70Owner *)(arg0 + 0x28), actor[4] == 0xFF) ||
+    owner = (Game128D70Owner *)(arg0 + 0x28);
+    actor = (u8 *)owner->owner;
+    if (*(s32 *)actor == 0 || actor[4] == 0xFF ||
         owner->type != actor[0x3B] || D_800C35EA == 1) {
         *(s16 *)(arg0 + 0xE) = -1;
         return;
@@ -171,13 +186,13 @@ void func_150FC614(u8 *arg0) {
     if (owner->player != -1) {
         owner->field14 -= frameTicks;
         if (owner->field14 < 0) {
-            event[0] = 1;
+            event.flags = 1;
             randomU32();
-            *(s16 *)&event[2] = 0x1E;
-            event[5] = 1 << owner->player;
-            event[4] = (randomU32() % 6U) + 3;
-            event[6] = -1;
-            func_151D8868(event, 0, arg0[0xC], arg0[1]);
+            event.timer = 0x1E;
+            event.playerMask = 1 << owner->player;
+            event.level = (randomU32() % 6U) + 3;
+            event.updateIndex = -1;
+            func_151D8868(&event, 0, arg0[0xC], arg0[1]);
             randomU32();
             owner->field14 = 0xFA;
         }

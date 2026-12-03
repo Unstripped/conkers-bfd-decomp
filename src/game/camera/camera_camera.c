@@ -295,42 +295,42 @@ void func_15125608(f32 *);
 extern f32 D_800A34D8;
 extern s32 frameTicks;
 
-void func_15123568(u8 *arg0) {
+void func_15123568(u8 *camera) {
     s32 canCycle;
 
-    if (*(u8 *)(*(u8 **)(arg0 + 0x3D4) + 0x120) == 4 &&
-        *(s32 *)(arg0 + 0x2C) != 0x40 &&
-        *(u8 *)(arg0 + 0x92C) == 0) {
-        *(f32 *)(arg0 + 0x7C0) = D_800A34D8;
-        *(s16 *)(arg0 + 0x1B4) = 1;
-        func_15124B18(arg0);
-        *(f32 *)(arg0 + 0x198) = 0.0f;
-        *(f32 *)(arg0 + 0x190) = 0.0f;
+    if (*(u8 *)(*(u8 **)(camera + 0x3D4) + 0x120) == 4 &&
+        *(s32 *)(camera + 0x2C) != 0x40 &&
+        *(u8 *)(camera + 0x92C) == 0) {
+        *(f32 *)(camera + 0x7C0) = D_800A34D8;
+        *(s16 *)(camera + 0x1B4) = 1;
+        func_15124B18(camera);
+        *(f32 *)(camera + 0x198) = 0.0f;
+        *(f32 *)(camera + 0x190) = 0.0f;
         return;
     }
-    if (*(s32 *)(arg0 + 0x7B8) > 0) {
-        *(s32 *)(arg0 + 0x7B8) -= frameTicks;
-        if (*(s32 *)(arg0 + 0x7B8) < 0) {
-            *(s32 *)(arg0 + 0x7B8) = 0;
+    if (*(s32 *)(camera + 0x7B8) > 0) {
+        *(s32 *)(camera + 0x7B8) -= frameTicks;
+        if (*(s32 *)(camera + 0x7B8) < 0) {
+            *(s32 *)(camera + 0x7B8) = 0;
         }
-    } else if ((*(s32 *)(arg0 + 0x84) & 4) &&
-               (*(u16 *)(arg0 + 0x36A) & 8) &&
-               *(s32 *)(arg0 + 0xDC) != 4 &&
-               (*(s32 *)(arg0 + 0x6C8) == 0 ||
-                *(s32 *)(arg0 + 0x6FC) == 4U) &&
-               (*(u8 *)(*(u8 **)(arg0 + 0x3D0) + 0xAD) != 1 ||
-                *(s16 *)(arg0 + 0x1B4) != 1) &&
-               (canCycle = *(s16 *)(arg0 + 0x1B4) != 1)) { // FAKE: stored compare web takes v1, moving constant 1 to a1
+    } else if ((*(s32 *)(camera + 0x84) & 4) &&
+               (*(u16 *)(camera + 0x36A) & 8) &&
+               *(s32 *)(camera + 0xDC) != 4 &&
+               (*(s32 *)(camera + 0x6C8) == 0 ||
+                *(s32 *)(camera + 0x6FC) == 4U) && // FAKE: unsigned 4U compare gets its own li at,4 instead of sharing v1=4 with the 0x120/0xDC compares
+               (*(u8 *)(*(u8 **)(camera + 0x3D0) + 0xAD) != 1 ||
+                *(s16 *)(camera + 0x1B4) != 1) &&
+               (canCycle = *(s16 *)(camera + 0x1B4) != 1)) { // FAKE: stored compare web takes v1, moving constant 1 to a1
         do {
-            *(s16 *)(arg0 + 0x1B4) -= 1;
-            if (*(s16 *)(arg0 + 0x1B4) <= 0) {
-                *(s16 *)(arg0 + 0x1B4) = 3;
+            *(s16 *)(camera + 0x1B4) -= 1;
+            if (*(s16 *)(camera + 0x1B4) <= 0) {
+                *(s16 *)(camera + 0x1B4) = 3;
             }
-        } while (!(*(s16 *)(arg0 + 0x1E0) &
-                   (1 << *(s16 *)(arg0 + 0x1B4))));
-        func_15124B18(arg0);
-        func_15125608((f32 *)arg0);
-        *(s32 *)(arg0 + 0x7B8) = 0x14;
+        } while (!(*(s16 *)(camera + 0x1E0) &
+                   (1 << *(s16 *)(camera + 0x1B4))));
+        func_15124B18(camera);
+        func_15125608((f32 *)camera);
+        *(s32 *)(camera + 0x7B8) = 0x14;
     }
 }
 
@@ -771,7 +771,7 @@ extern f32 D_800A34FC;
 extern f32 D_800A3500;
 
 void func_151247C0(void *arg0) {
-    struct108 *camera = arg0; // FAKE: param copy into a local; the parameter used directly changes register allocation
+    struct108 *camera = arg0;
     u8 *target;
     s32 state;
     f32 offset_x;
@@ -1156,24 +1156,21 @@ s32 func_15125490(void *camera) {
         Obj15125490 *unk3D0;
     } Local15125490;
     Local15125490 *a;
-    Obj15125490 *v0;
-    s32 v1;
+    Obj15125490 *target;
+    s32 distance;
 
     a = camera;
-    v0 = a->unk3D0;
-    if (v0->unkAD == 1) {
-        v1 = (s32)fabsf(v0->unk18 - v0->unk118);
-        if (v1 < 0x64) {
+    target = a->unk3D0;
+    if (target->unkAD == 1) {
+        distance = (s32)fabsf(target->unk18 - target->unk118);
+        if (distance < 0x64) {
             return 0;
         }
-        if (v1 >= 0x12D) {
+        if (distance >= 0x12D) {
             return 1;
         }
     } else {
-        v0 = 0;
-    }
-    if ((v0 && 0) && 0) { // FAKE: constant-false test keeps the v0 phi live and the return value path
-        return (s32)0;
+        return 0;
     }
 }
 
@@ -1570,13 +1567,13 @@ void func_15126138(struct108 *camera) {
 
 void matrixTransformOffset(f32 *, f32 *, s32);
 
-void func_1512623C(u8 *arg0, u8 *arg1, s32 arg2, f32 *arg3, f32 *arg4,
-                   f32 *arg5, s32 arg6) {
-    s32 saved_result;
+void func_1512623C(u8 *arg0, u8 *playerData, s32 arg2, f32 *outX, f32 *outY,
+                   f32 *outZ, s32 arg6) {
+    s32 result;
     Vec3f input;
     Vec3f output;
     s32 mode;
-    s32 result;
+    s32 matrix;
 
     result = 1;
     if (*(s32 *)(arg0 + 0x1D4) != 0) {
@@ -1595,19 +1592,18 @@ void func_1512623C(u8 *arg0, u8 *arg1, s32 arg2, f32 *arg3, f32 *arg4,
             result = 1;
         }
         if (result == 0) {
-            arg2 = *(s32 *)(arg0 + 0x1D4);
-            arg2 += mode << 6;
-            matrixTransformOffset(&input.x, &output.x, (saved_result = result, arg2)); // FAKE: comma expression stores result to its home across the call
-            result = saved_result;
-            *arg3 = output.x;
-            *arg4 = output.y;
-            *arg5 = output.z;
+            matrix = *(s32 *)(arg0 + 0x1D4);
+            matrix += mode << 6;
+            matrixTransformOffset(&input.x, &output.x, matrix);
+            *outX = output.x;
+            *outY = output.y;
+            *outZ = output.z;
         }
     }
     if (result != 0) {
-        *arg3 = *(f32 *)(arg0 + 0x14);
-        *arg4 = ((f32)*(s16 *)(arg1 + 0x114) * 0.75f) + *(f32 *)(arg0 + 0x18);
-        *arg5 = *(f32 *)(arg0 + 0x1C);
+        *outX = *(f32 *)(arg0 + 0x14);
+        *outY = ((f32)*(s16 *)(playerData + 0x114) * 0.75f) + *(f32 *)(arg0 + 0x18);
+        *outZ = *(f32 *)(arg0 + 0x1C);
     }
 }
 void wrapDegreesInPlace(f32 *);
@@ -2105,7 +2101,7 @@ s32 func_151277B0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3,
     u32 timer;
     u32 current;
     s32 changed;
-    f32 product;
+    union { f32 value; u32 bits; } product;
     u8 *state;
 
     owner = *(u8 **)(arg0 + 0x18);
@@ -2113,8 +2109,8 @@ s32 func_151277B0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3,
     previous = *(u32 *)(arg0 + 0x1C) & 0xFFFFFF;
     timer = *(u32 *)(arg0 + 0x1C) >> 24;
     state = *(u8 **)(owner + 0x3D4);
-    product = *(f32 *)(state + 0x178) * *(f32 *)(state + 0x174);
-    current = *(u32 *)&product & 0xFFFFFF;
+    product.value = *(f32 *)(state + 0x178) * *(f32 *)(state + 0x174);
+    current = product.bits & 0xFFFFFF;
     if (*arg6 == 0x622) {
         *arg6 = 0;
     }
