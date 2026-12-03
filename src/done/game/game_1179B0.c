@@ -56,7 +56,7 @@ void func_150EA500(void *arg0, s16 arg1, s32 arg2, s32 arg3) {
     packet.field2B = 7;
     packet.field2C = -1;
     packet.field2D = 6;
-    func_1513418C(&packet, 0, 0xFF, 0);
+    bloodDripCreate(&packet, 0, 0xFF, 0);
 }
 f32 randomUnitFloat(void);
 void *func_10022EC0(void *, const void *, u32);

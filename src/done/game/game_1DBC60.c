@@ -58,6 +58,6 @@ void *func_151AE7B0(void *arg0, f32 arg1, s16 arg2, u8 arg3, s32 arg4) {
     packet.field_2B = 6;
     packet.field_2C = -1;
     packet.field_2D = 5;
-    result = func_1513418C(&packet, 0, arg3, arg4);
+    result = bloodDripCreate(&packet, 0, arg3, arg4);
     return result;
 }

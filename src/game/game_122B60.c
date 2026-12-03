@@ -403,9 +403,9 @@ void func_150F631C(u8 *effect) {
 }
 void func_150F6368(void *effect) {
     func_150F631C(effect);
-    func_1514933C(effect);
+    effectNodeDestroyWithViewBuffers(effect);
 }
 void func_150F6394(void *effect) {
     func_150F631C(effect);
-    func_15149368(effect);
+    effectNodeFreeWithViewBuffers(effect);
 }

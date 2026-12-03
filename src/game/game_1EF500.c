@@ -68,7 +68,7 @@ void func_151C2050(Game1C2050Owner *actor, Vec3f *position,
     }
 }
 void *func_10022EC0(void *, const void *, u32);
-void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void func_151C436C(s32, void *, s32);
 u8 func_151C43E0(void *, u8 *, f32);
 void func_151C4510(void *, void *, f32);
@@ -225,7 +225,7 @@ void *func_151C229C(Vec3f *position, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4
     spawn.field46 = 0;
     spawn.field47 = 0;
     spawn.field4C = arg22;
-    result = func_1513D2F0((s32)&spawn, (s32)defaultVertexColors, 0x16, 0, 0, 0x14, 0, 0, 0, extraSize + 0xB0, arg25, arg26);
+    result = effectQuadCreate((s32)&spawn, (s32)defaultVertexColors, 0x16, 0, 0, 0x14, 0, 0, 0, extraSize + 0xB0, arg25, arg26);
     if (result != NULL) {
         u8 failed;
 

@@ -178,7 +178,7 @@ s32 func_150C68C4(void *actor, void *owner) {
     packet.field_2B = 5;
     packet.field_2C = 2;
     packet.field_2D = 3;
-    spawned = func_1513418C(&packet, 0xC, 0xFF, 0);
+    spawned = bloodDripCreate(&packet, 0xC, 0xFF, 0);
     if (spawned != 0) {
         func_10022EC0(&spawned->ray, &ray, sizeof(GameF3BA0Ray));
     }

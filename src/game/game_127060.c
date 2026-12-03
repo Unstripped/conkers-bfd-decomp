@@ -41,7 +41,7 @@ typedef struct Game127060Event {
 void *func_151D8868(void *, s32, u8, s32);
 struct225 *lightEffectCreateFollowActorJoint(struct127 *arg0, u8 arg1, void *arg2, u8 arg3, s16 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 argA, s8 argB, s32 argC, u8 argD, u8 argE, s32 argF);
 extern u8 D_800A1CC0[];
-void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 s32 func_151407D0(void *, u32, void *, u8, u8, u8, u8, s8, u8, s32);
 extern u8 defaultVertexColors[];
 extern Vec3f D_800A5480;
@@ -220,7 +220,7 @@ void func_150F9BB0(u8 *arg0, u8 arg1, s32 arg2) {
             sparkEffect.field47 = 7;
             sparkEffect.field48 = 0;
             for (spark.index = 0; spark.index < 2; spark.index++) {
-                data->sparks[spark.index] = func_1513D2F0(&sparkEffect, defaultVertexColors, 0, 0x25, 0, 0x1D,
+                data->sparks[spark.index] = effectQuadCreate(&sparkEffect, defaultVertexColors, 0, 0x25, 0, 0x1D,
                     ((randomU32() & 1) ? 2 : 0) + 1, 0, 0, 0x5C, arg1, arg2);
                 if (data->sparks[spark.index] != 0) {
                     func_10022EC0((u8 *)data->sparks[spark.index] + 0x110, &spark, sizeof(spark));

@@ -21,7 +21,7 @@ typedef struct Game33260Object {
 } Game33260Object;
 
 void func_15005DB0(Game33260Object *arg0) {
-    func_15123934(arg0, 8, 0, arg0->field_134, 3);
+    cameraPushState(arg0, 8, 0, arg0->field_134, 3);
     arg0->field_73C = 0;
     arg0->flags |= 0x01000000;
     arg0->flags &= ~4;

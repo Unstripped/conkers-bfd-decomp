@@ -2871,7 +2871,7 @@ typedef struct FxCfA9A4Motion {
 f32 wrapFloatRange(f32, f32, f32);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_1508B20C(f32, f32, f32, f32);
-void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, s32, void *, void *, void *, f32 *, s32, s32, f32);
 extern void (*flameTrailHooks[])(void *);
 extern u8 defaultVertexColors[];
@@ -3133,7 +3133,7 @@ s32 characterFlamethrowerShapeTrail(FxCfA9A4Actor *actor) {
                 packet.end.z = packet.start.z + spawnDir.z;
                 packet.field44 = randomU32() % (u32)(state->tintRange + 1) + state->tintBase;
                 {
-                    result = (u8 *)func_1513D2F0(&packet, defaultVertexColors, 0x1F, 0x22, 0, 0x1A, ((randomU32() & 1) ? 1 : 0) | 2, 0, 0, 0x2C, actor->flags0C, actor->flags01);
+                    result = (u8 *)effectQuadCreate(&packet, defaultVertexColors, 0x1F, 0x22, 0, 0x1A, ((randomU32() & 1) ? 1 : 0) | 2, 0, 0, 0x2C, actor->flags0C, actor->flags01);
                     if (result != 0) {
                         func_10022EC0(result + 0x110, &motion, 0x2C);
                     }

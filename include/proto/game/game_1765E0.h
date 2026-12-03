@@ -15,11 +15,11 @@ void effectTimedUpdate(struct Game1765E0Effect *);
 #ifndef PROTO_SKIP_effectNodeReleaseViewBuffers
 void effectNodeReleaseViewBuffers(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_1514933C
-void func_1514933C(void *);
+#ifndef PROTO_SKIP_effectNodeDestroyWithViewBuffers
+void effectNodeDestroyWithViewBuffers(void *);
 #endif
-#ifndef PROTO_SKIP_func_15149368
-void func_15149368(void *);
+#ifndef PROTO_SKIP_effectNodeFreeWithViewBuffers
+void effectNodeFreeWithViewBuffers(void *);
 #endif
 #ifndef PROTO_SKIP_effectSetHandleMessage
 void effectSetHandleMessage(void *, void *, u8);

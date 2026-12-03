@@ -58,7 +58,7 @@ void *func_151AF270(Game1DC720Actor *arg0, u8 arg1, s32 arg2) {
     packet.field2C = -1;
     packet.field2D = 9;
     packet.fieldC = arg0;
-    result = func_1513418C(&packet, 0, arg1, arg2);
+    result = bloodDripCreate(&packet, 0, arg1, arg2);
     return result;
 }
 typedef struct {

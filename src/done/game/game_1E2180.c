@@ -68,7 +68,7 @@ void *func_151B4CD0(Game1E2180Actor *arg0, u8 arg1, s32 arg2) {
     } else {
         flag[0] = 0;
     }
-    result = func_1513418C(&packet, 1, arg1, arg2);
+    result = bloodDripCreate(&packet, 1, arg1, arg2);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x58, flag, 1);
     }

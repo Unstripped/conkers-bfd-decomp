@@ -73,8 +73,8 @@ void func_1513CFD0(s32, s32, s32);
 #ifndef PROTO_SKIP_effectGeneratedQuadUpdate
 void effectGeneratedQuadUpdate(void *);
 #endif
-#ifndef PROTO_SKIP_func_1513D2F0
-void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+#ifndef PROTO_SKIP_effectQuadCreate
+void *effectQuadCreate(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1513D4B8
 void *func_1513D4B8(s32, s32, u8, u8, u8, u8, u8, s32, u8, s32);

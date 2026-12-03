@@ -304,7 +304,7 @@ void func_151AA264(struct127 *object, Game71820Hit *hit) {
         packet.field2B = 2;
         packet.field2C = -1;
         packet.field2D = 0;
-        func_1513418C(&packet, 0, 0xFFU, 0);
+        bloodDripCreate(&packet, 0, 0xFFU, 0);
     }
 }
 void *func_1515A238(f32 *, f32 *, f32, s32, s32, f32, s16, u8, u8, u8, s32);
@@ -944,7 +944,7 @@ s32 func_151AB2C4(s32 object, void *owner) {
     packet.field_37 = 3;
     packet.field_38 = 0;
     packet.field_39 = 1;
-    result = func_1513418C(&packet.field_0C, 0xC, 0xFFU, 0);
+    result = bloodDripCreate(&packet.field_0C, 0xC, 0xFFU, 0);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x58, &packet, 0xC);
     }

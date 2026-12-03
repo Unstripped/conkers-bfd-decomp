@@ -70,7 +70,7 @@ typedef struct D2B2FxRing {
 } D2B2FxRing;
 
 void *func_10022EC0(void *, const void *, u32);
-void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
 void collisionHitFromState(Game71820Hit *, void *);
 s32 func_1505D024(void *, s32, u16, s32);
@@ -155,7 +155,7 @@ void func_150FCFD4(u8 *arg0, u8 arg1, s32 arg2) {
     packet.field50 = 0;
     packet.field54 = 1;
     packet.field56 = 0xFF;
-    spawned = func_1513D2F0((s32)&packet, (s32)&D_800A1EEC, 0, 0x2B, 0, 0x24, 0, 0, 0, 0x5C, arg1, arg2);
+    spawned = effectQuadCreate((s32)&packet, (s32)&D_800A1EEC, 0, 0x2B, 0, 0x24, 0, 0, 0, 0x5C, arg1, arg2);
     if (spawned != NULL) {
         spawned = (D2B2FxSub *)((u8 *)spawned + 0x110);
         func_10022EC0(spawned, &sub, 0x5C);

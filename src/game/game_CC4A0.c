@@ -5,8 +5,8 @@
  * Reviewed source unit: src/game/game_CC4A0.c
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_dispatch_position_groups.md
  *
- * Handlers of the sound category (descriptor type 7) of the command dispatchers func_1509BE40 and
- * func_1509BFB0 (game_C8950.c). They read the words the dispatcher stores in commandWords; commandWordCount
+ * Handlers of the sound category (descriptor type 7) of the command dispatchers commandDispatchResult and
+ * commandDispatch (game_C8950.c). They read the words the dispatcher stores in commandWords; commandWordCount
  * holds how many words the current command has.
  */
 

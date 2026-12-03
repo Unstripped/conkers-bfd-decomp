@@ -610,7 +610,7 @@ void func_151A4590(void *owner, u8 tag) {
         packet.pad2D = 0;
         packet.owner = owner;
         packet.rate = 3.0f;
-        func_1513418C(&packet, 0, tag, 0);
+        bloodDripCreate(&packet, 0, tag, 0);
     }
 }
 typedef struct Game1D0840Node {

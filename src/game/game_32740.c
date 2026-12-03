@@ -164,7 +164,7 @@ void func_150054C4(u8 *view, u32 index, s16 resource, s32 mode) {
     state->field23C = 1;
     state->field23D = index;
     for (i = 0; i < 0x15; i++) {
-        func_151239CC(view, i);
+        cameraPopState(view, i);
         state->field1B6[i] = 0x3E7;
     }
     state->field5D4 = ((f32)framebufferHeight * 60.0f) / 216.0f;

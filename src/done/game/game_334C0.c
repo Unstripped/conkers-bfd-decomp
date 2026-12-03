@@ -36,7 +36,7 @@ void func_15124B18(void *);
 
 void func_15006010(Game334C0State *arg0) {
     if (arg0->child3D0->unk102 != 0) {
-        if (func_15123934(arg0, 8, 0, 0, 0) != 0) {
+        if (cameraPushState(arg0, 8, 0, 0, 0) != 0) {
             arg0->flags |= 0x100000;
             arg0->flags &= ~4;
             arg0->unk1B4 = 1;
@@ -51,7 +51,7 @@ void func_15006010(Game334C0State *arg0) {
     }
 
     if (arg0->unk23E == 0x3B) {
-        if (func_15123934(arg0, 8, 0, 0, 0) != 0) {
+        if (cameraPushState(arg0, 8, 0, 0, 0) != 0) {
             arg0->flags |= 0x100000;
             arg0->flags &= ~4;
             arg0->unk348 = 155.0f;
@@ -61,7 +61,7 @@ void func_15006010(Game334C0State *arg0) {
             arg0->unk374 = 178.0f;
         }
     } else {
-        func_151239CC(arg0, 0);
+        cameraPopState(arg0, 0);
     }
 }
 

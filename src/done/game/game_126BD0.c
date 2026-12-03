@@ -33,12 +33,12 @@ void func_150F9788(u8 *arg0) {
 
 void func_150F9794(void *arg0) {
     func_150F9788(arg0);
-    func_1514933C(arg0);
+    effectNodeDestroyWithViewBuffers(arg0);
 }
 
 void func_150F97C0(void *arg0) {
     func_150F9788(arg0);
-    func_15149368(arg0);
+    effectNodeFreeWithViewBuffers(arg0);
 }
 void *func_15102B38(void *, u8, Vec3f *, Vec3f *, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
 void matrixTransformOffsets(f32 **, f32 **, s32, s32);

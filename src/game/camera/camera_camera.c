@@ -41,10 +41,10 @@ void func_15122AE0(void) {
         if (func_150859AC((s16)i, 0) != 0 || i == 0) {
             camera->smoothingStep = scale;
             if (gamePaused == 0 || D_800C35EA != 0 || scriptedCameraActive != 0) {
-                func_151239CC(camera, 5);
+                cameraPopState(camera, 5);
                 func_15122C5C(camera);
             } else {
-                func_15123934(camera, 0x2000, 0, camera->unk134, 5);
+                cameraPushState(camera, 0x2000, 0, camera->unk134, 5);
                 func_1512C490(camera);
             }
         }
@@ -249,12 +249,12 @@ void func_1512317C(struct108 *camera) {
         other[0x1AC] != 0;
     if ((*camera->controllerInput & 0x10) && blocked == 0) {
         if ((camera->pressedButtons & 0x10) &&
-            func_15123934(camera, 0x100, 4, camera->unk134, 1) != 0) {
+            cameraPushState(camera, 0x100, 4, camera->unk134, 1) != 0) {
             func_1511FC60(camera);
         }
     } else {
         if (camera->unk2C == 0x100 && camera->unk73C == 0) {
-            func_151239CC(camera, 1);
+            cameraPopState(camera, 1);
             (*(u8 **)((u8 *)camera + 0x3D4))[0x198] = 0;
             (*(u8 **)((u8 *)camera + 0x3D4))[0x197] = 0;
             status = camera->controllerInput;
@@ -407,7 +407,7 @@ void func_151236D0(u8 *camera) {
     func_1515BA10(*(u8 *)(camera + 0x23D));
 }
 
-s32 func_15123934(void *camera, s32 arg1, s32 arg2, s32 arg3, s32 slot) {
+s32 cameraPushState(void *camera, s32 arg1, s32 arg2, s32 arg3, s32 slot) {
     u8 *wordSlot;
     u8 *halfSlot;
 
@@ -430,7 +430,7 @@ s32 func_15123934(void *camera, s32 arg1, s32 arg2, s32 arg3, s32 slot) {
     }
     return 0;
 }
-s32 func_151239CC(void *camera, s32 slot) {
+s32 cameraPopState(void *camera, s32 slot) {
     if (*(s16 *)((u8 *)camera + (slot * 2) + 0x20C) != 0) {
         *(u16 *)camera = *(u16 *)((u8 *)camera + (slot * 2) + 2);
         *(s32 *)((u8 *)camera + 0x2C) = *(s32 *)((u8 *)camera + (slot * 4) + 0x30);
@@ -1177,7 +1177,7 @@ void func_151254F4(void *camera, s32 actorIndex) {
     *(f32 *)((u8 *)camera + 0x3A0) = *(f32 *)((u8 *)camera + 0x380) * 0.01745329238474369f;
     *(f32 *)((u8 *)camera + 0x398) = *(f32 *)((u8 *)camera + 0x388) * 0.01745329238474369f;
     cameraUpdateForwardVector(camera);
-    func_151239CC(camera, 1);
+    cameraPopState(camera, 1);
     *((u8 *)*(void **)((u8 *)camera + 0x3D4) + 0x198) = 0;
     *(s16 *)((u8 *)camera + 0x73C) = 0;
     *(void **)((u8 *)camera + 0x3D0) = (void *)((u32)actors + (u32)actorIndex * 0x32CU);
@@ -1313,7 +1313,7 @@ void func_15125924(u8 *camera) {
          (*(u8 **)(camera + 0x3D0))[0x102] != 0)) {
         if ((func_15125490(camera) != 0) &&
             (type == 0) && (value == 0)) {
-            if ((func_15123934(camera, 0x80, 1, 1, 0xD) != 0) &&
+            if ((cameraPushState(camera, 0x80, 1, 1, 0xD) != 0) &&
                 (*(s32 *)(camera + 0x6C8) == 0)) {
                 func_15124B18(camera);
                 *(s32 *)(camera + 0x5F0) |= 0x1000;
@@ -1323,7 +1323,7 @@ void func_15125924(u8 *camera) {
             f32 difference;
 
             if (*(s32 *)(camera + 0x2C) & 0x80) {
-                func_151239CC(camera, 0xD);
+                cameraPopState(camera, 0xD);
                 *(f32 *)(camera + 0x190) = 0.0f;
             }
             flags = *(s32 *)(camera + 0x5F0);
@@ -1414,7 +1414,7 @@ typedef struct CameraCameraTransition {
     s32 timer;
 } CameraCameraTransition;
 
-void func_1509BFB0(s32, s32, s32, s32, ...);
+void commandDispatch(s32, s32, s32, s32, ...);
 extern u8 dialogueMessageId;
 
 void func_15125C40(CameraCameraTransition *arg0) {
@@ -1429,10 +1429,10 @@ void func_15125C40(CameraCameraTransition *arg0) {
     if (isActive != 0) {
         if (arg0->timer == 0) {
             if (isSpecial != 0) {
-                func_1509BFB0(3, 0x9000, 0x18,
+                commandDispatch(3, 0x9000, 0x18,
                               (s32)*(f32 *)(arg0->position + 0x40), 0, 0xFA);
             } else if (mode == 0x1A) {
-                func_1509BFB0(3, 0x9000, 0x18, 0, 0, 0xFA);
+                commandDispatch(3, 0x9000, 0x18, 0, 0, 0xFA);
             }
             arg0->flags |= 2;
             *arg0->status36C |= 0x10;
@@ -1441,8 +1441,8 @@ void func_15125C40(CameraCameraTransition *arg0) {
         }
     } else {
         if ((arg0->flags & 2) && (isActive == 0)) {
-            func_1509BFB0(1, 0x9000, 0x10, 0);
-            func_1509BFB0(1, 0x9000, 0xF, 0);
+            commandDispatch(1, 0x9000, 0x10, 0);
+            commandDispatch(1, 0x9000, 0xF, 0);
             arg0->flags &= ~2;
         }
         arg0->timer = 2;
@@ -1466,7 +1466,7 @@ void func_15125DB4(u8 *camera) {
         if (mode == 2 || mode == 0x12 || mode == 0x13 || mode == 0xA || mode == 0x34 || mode == 0x10 ||
             mode == 0xF) {
             if (mode == 0xF) {
-                func_1509BFB0(3, 0x9000, 0x18, 0x25, 0x13, 0x1E0);
+                commandDispatch(3, 0x9000, 0x18, 0x25, 0x13, 0x1E0);
             }
             status = *(u16 **)(camera + 0x36C);
             *status |= 0x10;
@@ -1703,7 +1703,7 @@ s32 func_15126378(u8 *arg0) {
         }
         wrapDegreesInPlace(&spAC);
         spA4 = spAC * D_800A355C;
-        func_151239CC(arg0, 1);
+        cameraPopState(arg0, 1);
         (*(s8 *)((u8 *)(var_t0) + 0x197)) = 2;
         sightCreateForCameraMode(arg0, spB4);
         sp54 = arg0 + 0x2F8;
@@ -2254,7 +2254,7 @@ void func_15127EB8(struct108 *arg0)
   struct127 *v0;
   struct127 *v1;
   u8 index;
-  func_151239CC(arg0, 1);
+  cameraPopState(arg0, 1);
   arg0->playerData->aimMode = 0;
   sightDestroyForCamera(arg0);
   arg0->fovOffsetX = 0.0f;

@@ -103,11 +103,11 @@ void effectNodeReleaseViewBuffers(u8 *node) {
     effectAttachmentViewBuffersRelease(node + 0x14, node);
 }
 
-void func_1514933C(void *node) {
+void effectNodeDestroyWithViewBuffers(void *node) {
     effectNodeReleaseViewBuffers(node);
     effectNodeDestroyDefault(node);
 }
-void func_15149368(void *node) {
+void effectNodeFreeWithViewBuffers(void *node) {
     effectNodeReleaseViewBuffers(node);
     effectNodeFree(node);
 }

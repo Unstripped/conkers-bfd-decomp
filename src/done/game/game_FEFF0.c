@@ -10,7 +10,7 @@ typedef struct GameFEFF0State {
     s32 flags;
 } GameFEFF0State;
 
-s32 func_1509BE40(s32, ...);
+s32 commandDispatchResult(s32, ...);
 
 void randomTargetEaseUpdate(f32 *, f32, f32 *, f32, f32, f32, f32, f32 *);
 void lightSetDefaultColor(s32, s32, s32, u8);
@@ -28,7 +28,7 @@ void func_150D1B40(void *arg0) {
 }
 
 void func_150D1BD0(GameFEFF0State *arg0) {
-    if (func_1509BE40(1, 0x402C, 6, 0x2000) != 0) {
+    if (commandDispatchResult(1, 0x402C, 6, 0x2000) != 0) {
         arg0->flags |= 0x10;
     } else {
         arg0->flags &= ~0x10;

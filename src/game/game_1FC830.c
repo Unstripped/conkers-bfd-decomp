@@ -616,12 +616,12 @@ void func_151D1368() {
 
 void func_151D1388(void *effect) {
     func_151D1368(effect);
-    func_1514933C(effect);
+    effectNodeDestroyWithViewBuffers(effect);
 }
 
 void func_151D13B4(void *effect) {
     func_151D1368(effect);
-    func_15149368(effect);
+    effectNodeFreeWithViewBuffers(effect);
 }
 typedef struct Game1FC830ActorState {
     s32 active;

@@ -83,7 +83,7 @@ typedef struct Game1D3420Light {
     u8 kind, reserved5[7];
 } Game1D3420Light;
 
-void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void *func_10022EC0(void *, const void *, u32);
 s32 func_1516284C(u8 *, s32 *, s32, s32, s32, u8, u8, s32, u8, u8, s32);
 f32 randomUnitFloat(void);
@@ -136,7 +136,7 @@ void func_151A6068(void *arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5) {
     spawn.mode47 = 0;
     spawn.control = arg1;
     spawn.unused50 = 255;
-    result = func_1513D2F0((s32)&spawn, (s32)defaultVertexColors, 0, 0x28, 0, 0x20, 0, 0, 0, 0x1C, arg4, arg5);
+    result = effectQuadCreate((s32)&spawn, (s32)defaultVertexColors, 0, 0x28, 0, 0x20, 0, 0, 0, 0x1C, arg4, arg5);
     if (result != NULL) {
         payload = (Game1D3420Extension *)((u8 *)result + 0x110);
         func_10022EC0(payload, &extension, 0x1C);

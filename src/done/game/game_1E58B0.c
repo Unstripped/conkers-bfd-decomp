@@ -7,7 +7,7 @@
  */
 
 void *func_10022EC0(void *, const void *, u32);
-void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern u8 D_800AA490;
 
 typedef struct Game1E58B0SpawnPacket {
@@ -85,7 +85,7 @@ void *func_151B8400(void *arg0) {
     packet.motion.count = 0x32;
     packet.motion.mode = 5;
 
-    result = func_1513D2F0((s32)&packet, (s32)&D_800AA490, 0x1B, 0, 0, 0x19,
+    result = effectQuadCreate((s32)&packet, (s32)&D_800AA490, 0x1B, 0, 0, 0x19,
                            0, 0, 0, 4, actor[0xC], actor[1]);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x110, &saved_actor, 4);

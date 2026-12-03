@@ -567,7 +567,7 @@ typedef struct Game169510Effect {
 void func_100226F0(void *, s32);
 extern f32 D_800A5184;
 
-void *func_1513D2F0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 updateCallback2, u8 expireCallback,
+void *effectQuadCreate(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 updateCallback2, u8 expireCallback,
     u8 arg5, u8 flipFlags, s32 arg7, s32 arg8, s32 payloadSize, u8 arg10, s32 arg11) {
     Game169510Effect *effect;
     u8 *cursor;
@@ -639,11 +639,11 @@ void *func_1513D2F0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
 }
 
 void *func_1513D4B8(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 arg5, u8 flipFlags, s32 payloadSize, u8 arg8, s32 arg9) {
-    return func_1513D2F0(descriptor, vertexColors, updateCallback, updateCallback2, expireCallback, arg5, flipFlags, 0, 0, payloadSize, arg8, arg9);
+    return effectQuadCreate(descriptor, vertexColors, updateCallback, updateCallback2, expireCallback, arg5, flipFlags, 0, 0, payloadSize, arg8, arg9);
 }
 
 void *effectQuadCreateDefaultColors(void *descriptor, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 arg4, u8 flipFlags, s32 payloadSize, u8 arg7, s32 arg8) {
-    return func_1513D2F0((s32)descriptor, (s32)&defaultVertexColors, updateCallback, updateCallback2, expireCallback, arg4, flipFlags,
+    return effectQuadCreate((s32)descriptor, (s32)&defaultVertexColors, updateCallback, updateCallback2, expireCallback, arg4, flipFlags,
                   0, 0, payloadSize, arg7, arg8);
 }
 s32 func_1513D6FC(void *, s16, f32, f32, s32, s32, s32);
@@ -657,7 +657,7 @@ void *func_1513D594(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
     if (vertexColors == 0) {
         vertexColors = (s32)&defaultVertexColors;
     }
-    effect = func_1513D2F0(descriptor, vertexColors, updateCallback, updateCallback2, expireCallback, 0xC, flipFlags,
+    effect = effectQuadCreate(descriptor, vertexColors, updateCallback, updateCallback2, expireCallback, 0xC, flipFlags,
                             arg11, arg12, payloadSize + 0x18, arg15, arg16);
     if ((effect != 0) &&
         (func_1513D6FC((u8 *)effect + 0x110, arg6, arg7, arg8,

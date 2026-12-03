@@ -6,15 +6,15 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_singletons_continued.md
  */
 
-s32 func_1509BE40(s32, s32, s32, s32);
-void func_1509BFB0(s32, s32, s32);
+s32 commandDispatchResult(s32, s32, s32, s32);
+void commandDispatch(s32, s32, s32);
 void func_15124B18(void *);
 
 void func_150F43F0(u8 *arg0) {
     if (arg0[0x23E] == 0x3B) {
-        func_1509BFB0(0, 0x405C, 1);
+        commandDispatch(0, 0x405C, 1);
         if (*(s32 *)(arg0 + 0x2C) != 0x100 && *(s32 *)(arg0 + 0x6C8) == 0) {
-            if (func_15123934(arg0, 8, 0, 0, 0) != 0) {
+            if (cameraPushState(arg0, 8, 0, 0, 0) != 0) {
                 *(s32 *)(arg0 + 0x84) |= 0x300000;
                 *(s32 *)(arg0 + 0x84) &= ~4;
                 *(s16 *)(arg0 + 0x1B4) = 1;
@@ -30,11 +30,11 @@ void func_150F43F0(u8 *arg0) {
             *(f32 *)(arg0 + 0x190) = 0.0f;
         }
     } else if (*(s32 *)(arg0 + 0x2C) == 8 && *(s32 *)(arg0 + 0x6C8) == 0) {
-        func_151239CC(arg0, 0);
-        func_1509BFB0(0, 0x405C, 0);
+        cameraPopState(arg0, 0);
+        commandDispatch(0, 0x405C, 0);
     }
-    if (func_1509BE40(1, 0x4054, 6, 0x9000) != 0 &&
-        func_1509BE40(1, 0x405E, 6, 0x9000) == 0) {
+    if (commandDispatchResult(1, 0x4054, 6, 0x9000) != 0 &&
+        commandDispatchResult(1, 0x405E, 6, 0x9000) == 0) {
         *(s32 *)(arg0 + 0x84) |= 0x80000000;
         return;
     }

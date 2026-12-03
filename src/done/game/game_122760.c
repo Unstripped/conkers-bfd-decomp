@@ -10,10 +10,10 @@ typedef struct Game122760State {
     s32 flags;
 } Game122760State;
 
-s32 func_1509BE40(s32, ...);
+s32 commandDispatchResult(s32, ...);
 
 void func_150F52B0(Game122760State *arg0) {
-    if (func_1509BE40(1, 0x401C, 6, 0x9000) != 0) {
+    if (commandDispatchResult(1, 0x401C, 6, 0x9000) != 0) {
         arg0->flags |= 0x80000000;
     } else {
         arg0->flags &= 0x7FFFFFFF;

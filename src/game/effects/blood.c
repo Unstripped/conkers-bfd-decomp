@@ -140,7 +140,7 @@ typedef struct {
     f32 accumulator;
 } BloodDrip;
 
-void *func_1513418C(void *template, s32 extraSize, u8 arg2, s32 arg3) {
+void *bloodDripCreate(void *template, s32 extraSize, u8 arg2, s32 arg3) {
     BloodDrip *drip;
     u8 *bones;
     u8 flags;

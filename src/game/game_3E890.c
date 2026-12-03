@@ -168,7 +168,7 @@ typedef struct Game3E890Light {
 } Game3E890Light;
 
 void *func_10022EC0(void *, const void *, u32);
-void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_80096508, D_8009650C, D_80096510, D_80096514;
 extern f32 D_80096518, D_8009651C, D_80096520, D_80096524;
@@ -246,7 +246,7 @@ void func_1501175C(void *arg0, u8 arg1, s32 arg2) {
             effect.field47 = 7;
             effect.field48 = 0;
             mode = (randomU32() & 1) ? 2 : 0;
-            state->effect = (s32)func_1513D2F0((s32)&effect, (s32)&defaultVertexColors, 0, 0x25, 0,
+            state->effect = (s32)effectQuadCreate((s32)&effect, (s32)&defaultVertexColors, 0, 0x25, 0,
                                     0x1D, mode + 1, 0, 0, 0x5C, arg1, arg2);
             if (state->effect != 0) {
                 func_10022EC0((u8 *)state->effect + 0x110, &motion, 0x5C);

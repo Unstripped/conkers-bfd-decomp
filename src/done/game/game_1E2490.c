@@ -52,7 +52,7 @@ void *func_151B4FE0(void *arg0, u8 arg1, s32 arg2) {
     packet.field2C = -1;
     packet.field2D = 8;
     packet.fieldC = arg0;
-    result = func_1513418C(&packet, 0, arg1, arg2);
+    result = bloodDripCreate(&packet, 0, arg1, arg2);
     return result;
 }
 typedef struct {

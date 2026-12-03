@@ -33,11 +33,11 @@ void flagNodesUnload(s32);
 #ifndef PROTO_SKIP_func_1509BBA0
 void func_1509BBA0(s32);
 #endif
-#ifndef PROTO_SKIP_func_1509BE40
-s32 func_1509BE40(s32, s32, s32, ...);
+#ifndef PROTO_SKIP_commandDispatchResult
+s32 commandDispatchResult(s32, s32, s32, ...);
 #endif
-#ifndef PROTO_SKIP_func_1509BFB0
-void func_1509BFB0(s32, s32, s32, ...);
+#ifndef PROTO_SKIP_commandDispatch
+void commandDispatch(s32, s32, s32, ...);
 #endif
 #ifndef PROTO_SKIP_func_1509C120
 void func_1509C120(void);

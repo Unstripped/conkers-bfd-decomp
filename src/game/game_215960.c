@@ -424,7 +424,7 @@ void func_151EF954(void *, f32, f32, f32, f32, f32, f32, f32);
 struct Game1ED90CObject;
 struct Game1ED90CObject *func_151ED90C(s32, s32, s32, f32);
 Gfx *func_151EDBDC(Gfx *, struct Game1ED90CObject *, f32, f32, f32);
-s32 func_1509BE40(s32, s32, s32);
+s32 commandDispatchResult(s32, s32, s32);
 void *flagNodeData(s32);
 void func_1510D694(s32);
 void func_151EDB58(void *);
@@ -515,7 +515,7 @@ Game215960Command *func_151EB06C(Game215960Command *arg0) {
         if (value == 0x7D00) {
             value = 1000000;
         }
-        if ((func_1509BE40(0, 0x5082, 0x1A) != 0) && (func_1509BE40(0, 0x5083, 0x1A) == 0)) {
+        if ((commandDispatchResult(0, 0x5082, 0x1A) != 0) && (commandDispatchResult(0, 0x5083, 0x1A) == 0)) {
             actor = flagNodeData(0x83);
             if (actor != NULL) {
                 scale = *(s32 *)((u8 *)actor + 0x64);

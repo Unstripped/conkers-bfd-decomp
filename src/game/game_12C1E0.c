@@ -238,7 +238,7 @@ typedef struct Game12C1E0Particle {
     u8 tail[0xB];
 } Game12C1E0Particle;
 
-void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern u8 defaultVertexColors;
 
 void func_150FF474(void *arg0, void *arg1, u8 arg2, s32 arg3) {
@@ -276,7 +276,7 @@ void func_150FF474(void *arg0, void *arg1, u8 arg2, s32 arg3) {
         } else {
             variant = 0;
         }
-        func_1513D2F0(&packet, &defaultVertexColors, 0, 0, 0, 0x1B, variant + 1, 0, 0, 0, arg2, arg3);
+        effectQuadCreate(&packet, &defaultVertexColors, 0, 0, 0, 0x1B, variant + 1, 0, 0, 0, arg2, arg3);
     }
 }
 s32 func_150FF6B4(void *arg0, s32 arg1, s32 arg2) {

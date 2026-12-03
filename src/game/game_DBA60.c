@@ -21,7 +21,7 @@ typedef struct GameDBA60Camera {
     u8 pad138[0x7C];
     s16 mode1B4;
 } GameDBA60Camera;
-s32 func_1509BE40(s32, ...);
+s32 commandDispatchResult(s32, ...);
 void func_151254F4(void *, s32);
 void func_15124B18(u8 *);
 extern u8 D_800CC335;
@@ -31,31 +31,31 @@ void func_150AE5B0(GameDBA60Camera *camera) {
     s32 flags;
 
     if (!(gameFlags[4] & 0x80)) {
-        if (func_1509BE40(0, 0x2000, 0xBB) != -1) {
-            if (func_15123934(camera, camera->flags2C, 0, camera->field134, 8) != 0) {
+        if (commandDispatchResult(0, 0x2000, 0xBB) != -1) {
+            if (cameraPushState(camera, camera->flags2C, 0, camera->field134, 8) != 0) {
                 camera->flags84 |= 0x01000000;
                 func_151254F4(camera, D_800CC335 - 1);
             }
-        } else if (func_151239CC(camera, 8) != 0) {
+        } else if (cameraPopState(camera, 8) != 0) {
             func_151254F4(camera, 0);
         }
     }
     camera->flags84 &= ~0x4000;
     if (!(gameFlags[1] & 4)) {
-        if (func_1509BE40(1, 0x2000, 0x95, func_1509BE40(0, 0x2014, 0xB7) | 0x2000) != 0) {
+        if (commandDispatchResult(1, 0x2000, 0x95, commandDispatchResult(0, 0x2014, 0xB7) | 0x2000) != 0) {
             camera->flags84 |= 0x01000000;
             flags = camera->flags2C;
-            if ((flags & 1) && (func_15123934(camera, flags, 0, camera->field134, 0) != 0)) {
+            if ((flags & 1) && (cameraPushState(camera, flags, 0, camera->field134, 0) != 0)) {
                 camera->mode1B4 = 3;
                 camera->flags84 &= ~4;
                 func_15124B18((u8 *)camera);
             }
-        } else if (func_151239CC(camera, 0) != 0) {
+        } else if (cameraPopState(camera, 0) != 0) {
             func_15124B18((u8 *)camera);
             camera->flags84 &= 0xFEFFFFFF;
         }
     }
-    if (func_1509BE40(1, 0x4082, 6, 0x9000) != 0) {
+    if (commandDispatchResult(1, 0x4082, 6, 0x9000) != 0) {
         camera->flags84 |= 0x10000;
         return;
     }

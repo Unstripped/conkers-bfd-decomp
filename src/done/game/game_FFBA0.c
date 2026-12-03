@@ -74,7 +74,7 @@ void func_150D278C(s16 *record, void *matrix, u8 arg2, s32 arg3) {
 }
 void sinCosScaled(f32, f32, f32 *, f32 *);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern u8 defaultVertexColors;
 extern f32 frameDelta;
 
@@ -176,7 +176,7 @@ void func_150D2924(u8 *arg0) {
                 spark.field20 = (randomUnitFloat() * 80.0f + 50.0f) * 0.001f;
                 spark.field24 = (randomUnitFloat() * 80.0f + 50.0f) * 0.001f;
                 spawn.field44 = spark.field2C * spark.field28;
-                result = func_1513D2F0(&spawn, &defaultVertexColors, 0, 0x26, 0, 0x1F, 0, 0, 0, 0x30,
+                result = effectQuadCreate(&spawn, &defaultVertexColors, 0, 0x26, 0, 0x1F, 0, 0, 0, 0x30,
                                        arg0[0xC], arg0[1]);
                 if (result != NULL) {
                     func_10022EC0(result + 0x110, &spark, 0x30);

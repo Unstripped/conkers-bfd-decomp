@@ -158,7 +158,7 @@ s32 func_150C5F94(void *actor, void *effect) {
     packet.field_2B = 4;
     packet.field_2C = 1;
     packet.field_2D = 2;
-    spawned = func_1513418C(&packet, 0xC, 0xFF, 0);
+    spawned = bloodDripCreate(&packet, 0xC, 0xFF, 0);
     if (spawned != 0) {
         func_10022EC0((u8 *)spawned + 0x58, &ray, 0xC);
     }

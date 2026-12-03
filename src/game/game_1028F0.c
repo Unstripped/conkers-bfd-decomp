@@ -175,10 +175,10 @@ void func_150D596C(void *effect, void *payload, u8 message) {
     }
 }
 void func_150D5A2C(void *effect) {
-    func_1514933C(effect);
+    effectNodeDestroyWithViewBuffers(effect);
 }
 void func_150D5A4C(void *effect) {
-    func_15149368(effect);
+    effectNodeFreeWithViewBuffers(effect);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1028F0/func_150D5A6C.s")
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);

@@ -7,8 +7,8 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_remaining_upstream_c_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1509BE40
- * - func_1509BFB0
+ * - commandDispatchResult
+ * - commandDispatch
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -271,7 +271,7 @@ void flagNodesUnload(s32 unloadAll) {
 }
 void cameraMoveUpdateAll(void);
 void func_1509B4A0(s16, s32);
-s32 func_1509BE40(s32, s32, s32, ...);
+s32 commandDispatchResult(s32, s32, s32, ...);
 extern u8 multiplayerActive;
 extern s16 D_800BE9F2;
 extern s32 D_800D2E48;
@@ -288,7 +288,7 @@ void func_1509BBA0(s32 mode) {
     node = flagNodeList.head;
     cameraMoveUpdateAll();
     if ((multiplayerActive == 0) && (currentLevel != 0x32) &&
-        (func_1509BE40(0, 0x2000, 0x93) == 0) && (mode == 2)) {
+        (commandDispatchResult(0, 0x2000, 0x93) == 0) && (mode == 2)) {
         return;
     }
     func_1509C228();
@@ -349,7 +349,7 @@ s32 commandWords[20];
 extern s32 commandWordCount;
 extern s32 (*D_80088498[])(s32, s32, s32 *);
 
-s32 func_1509BE40(s32 count, s32 descriptor, s32 first, ...) {
+s32 commandDispatchResult(s32 count, s32 descriptor, s32 first, ...) {
     va_list args;
     s32 type;
     s32 index;
@@ -376,7 +376,7 @@ s32 func_1509BE40(s32 count, s32 descriptor, s32 first, ...) {
 
 extern s32 (*D_800884D4[])(s32, s32, s32 *);
 
-void func_1509BFB0(s32 count, s32 descriptor, s32 first, ...) {
+void commandDispatch(s32 count, s32 descriptor, s32 first, ...) {
     va_list args;
     s32 type;
     s32 index;
@@ -425,16 +425,16 @@ void func_1509C120(void) {
         }
     }
 }
-void func_1509BFB0(s32, s32, s32, ...);
+void commandDispatch(s32, s32, s32, ...);
 extern u8 D_800D2E68;
 
 void func_1509C228(void) {
     if ((D_800D2E68 & 8) ||
         (gameFlags[0xF] & 1)) {
-        func_1509BFB0(2, 0x2000, 0x36, 0, 1);
+        commandDispatch(2, 0x2000, 0x36, 0, 1);
         return;
     }
-    func_1509BFB0(2, 0x2000, 0x36, 1, 1);
+    commandDispatch(2, 0x2000, 0x36, 1, 1);
 }
 
 extern u8 D_800D2E44;

@@ -26,11 +26,11 @@ void func_15123568(u8 *);
 #ifndef PROTO_SKIP_func_151236D0
 void func_151236D0(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_15123934
-s32 func_15123934(void *, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_cameraPushState
+s32 cameraPushState(void *, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_151239CC
-s32 func_151239CC(void *, s32);
+#ifndef PROTO_SKIP_cameraPopState
+s32 cameraPopState(void *, s32);
 #endif
 #ifndef PROTO_SKIP_func_151247C0
 void func_151247C0(void *);

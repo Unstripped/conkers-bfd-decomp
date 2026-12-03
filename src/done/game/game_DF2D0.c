@@ -6,18 +6,18 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_selected_subranges.md
  */
 
-s32 func_1509BE40();
+s32 commandDispatchResult();
 
 void func_150B1E20(void *arg0) {
     void *state;
 
-    if (func_1509BE40(1, 0x4054, 6, 0x9000) != 0) {
+    if (commandDispatchResult(1, 0x4054, 6, 0x9000) != 0) {
         *(s32 *)((u8 *)arg0 + 0x84) |= 0x10000;
     } else {
         *(s32 *)((u8 *)arg0 + 0x84) &= 0xFFFEFFFF;
     }
-    if (func_1509BE40(1, 0x405C, 6, 0x9000) == 0 &&
-        func_1509BE40(1, 0x405B, 6, 0x2000) != 0 &&
+    if (commandDispatchResult(1, 0x405C, 6, 0x9000) == 0 &&
+        commandDispatchResult(1, 0x405B, 6, 0x2000) != 0 &&
         *(s32 *)((u8 *)arg0 + 0x2C) != 0x40) {
         state = *(void **)((u8 *)arg0 + 0x3D0);
         *(f32 *)((u8 *)state + 0x17C) = *(f32 *)((u8 *)state + 0x180) + 10.0f;
@@ -143,16 +143,16 @@ void func_150B2340(void *arg0) {
     u8 *state;
 
     state = arg0;
-    first = func_1509BE40(0, 0x2007, 0xB7);
-    sp24 = func_1509BE40(0, first | 0x2000, 0xBC);
-    sp20 = func_1509BE40(0, 0x2000, 0xBB);
-    if (func_1509BE40(0, 0x5043, 0x1A) != 0) {
-        if (func_1509BE40(0, 0x5045, 0x1A) != 0) {
+    first = commandDispatchResult(0, 0x2007, 0xB7);
+    sp24 = commandDispatchResult(0, first | 0x2000, 0xBC);
+    sp20 = commandDispatchResult(0, 0x2000, 0xBB);
+    if (commandDispatchResult(0, 0x5043, 0x1A) != 0) {
+        if (commandDispatchResult(0, 0x5045, 0x1A) != 0) {
             *(s32 *)(state + 0x84) |= 0x4000;
         }
         *(s32 *)(state + 0x84) |= 0x400000;
         *(f32 *)(state + 0x190) = 0.0f;
-    } else if (func_1509BE40(1, 0x4030, 6, 0x2000) != 0) {
+    } else if (commandDispatchResult(1, 0x4030, 6, 0x2000) != 0) {
         *(f32 *)(state + 0x190) = 235.0f;
     } else {
         *(f32 *)(state + 0x348) = 114.0f;

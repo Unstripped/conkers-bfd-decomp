@@ -11,7 +11,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-s32 func_1509BE40(s32, ...);
+s32 commandDispatchResult(s32, ...);
 extern f32 D_800A08D0, D_800A08D4;
 extern s32 currentLevel;
 
@@ -26,7 +26,7 @@ void func_150D1530(u8 *actor) {
             fraction = *(f32 *)(*(u8 **)(actor + 0x3D0) + 0x3C);
             fraction = (fraction < 0.0f) ? 0.0f : ((fraction > 170.0f) ? 170.0f : fraction);
             fraction *= D_800A08D0;
-            if (func_15123934(actor, 8, 0, *(s32 *)(actor + 0x134), 3)) {
+            if (cameraPushState(actor, 8, 0, *(s32 *)(actor + 0x134), 3)) {
                 *(s32 *)(actor + 0x84) |= 0x01300080;
                 *(s32 *)(actor + 0x84) &= ~6;
                 *(s16 *)(actor + 0x1B4) = 1;
@@ -37,9 +37,9 @@ void func_150D1530(u8 *actor) {
             *(f32 *)(actor + 0x348) = vertical;
             *(f32 *)(actor + 0x34C) = vertical;
             if (currentLevel == 0x32) {
-                result = func_1509BE40(4, actor[0x23D] | 0x2000, 0xAC, 0x4027, 0x4035, 0x4036, 0x4037);
+                result = commandDispatchResult(4, actor[0x23D] | 0x2000, 0xAC, 0x4027, 0x4035, 0x4036, 0x4037);
             } else {
-                result = func_1509BE40(5, actor[0x23D] | 0x2000, 0xAC, 0x400A, 0x400B, 0x400C, 0x400D, 0x400E);
+                result = commandDispatchResult(5, actor[0x23D] | 0x2000, 0xAC, 0x400A, 0x400B, 0x400C, 0x400D, 0x400E);
             }
             if (result) {
                 *(s32 *)(actor + 0x84) |= 0x10000000;
@@ -58,13 +58,13 @@ void func_150D1530(u8 *actor) {
                 *(f32 *)(actor + 0x1A4) = *(f32 *)(actor + 0x1A4); // ORIG: reloads and rewrites 0x1A4 unchanged (lwc1 at 0x150D1770, swc1 at 0x150D1778)
                 *(f32 *)(actor + 0x1A8) = *(f32 *)(actor + 0x1A8); // ORIG: reloads and rewrites 0x1A8 unchanged (lwc1 at 0x150D1774, swc1 at 0x150D177C)
             }
-        } else if (func_151239CC(actor, 3)) {
+        } else if (cameraPopState(actor, 3)) {
             *(f32 *)(actor + 0x1A8) = 0.0f;
             *(f32 *)(actor + 0x1A4) = 0.0f;
             *(f32 *)(actor + 0x190) = 0.0f;
         }
         if (currentLevel == 0x32) {
-            if (func_1509BE40(1, 0x4039, 6, 0x9000)) {
+            if (commandDispatchResult(1, 0x4039, 6, 0x9000)) {
                 *(s32 *)(actor + 0x84) |= 0x1000;
             } else {
                 *(s32 *)(actor + 0x84) &= ~0x1000;

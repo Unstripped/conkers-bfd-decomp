@@ -113,11 +113,11 @@ void func_151B222C(Game1DF510EffectOwner *owner) {
 
 void func_151B229C(void *effect) {
     func_151B220C(effect);
-    func_1514933C(effect);
+    effectNodeDestroyWithViewBuffers(effect);
 }
 void func_151B22C8(void *effect) {
     func_151B220C(effect);
-    func_15149368(effect);
+    effectNodeFreeWithViewBuffers(effect);
 }
 typedef struct {
     u8 pad_0[0x5C];

@@ -105,12 +105,12 @@ void func_151D7404() {
 
 void func_151D7424(void *effect) {
     func_151D7404(effect);
-    func_1514933C(effect);
+    effectNodeDestroyWithViewBuffers(effect);
 }
 
 void func_151D7450(void *effect) {
     func_151D7404(effect);
-    func_15149368(effect);
+    effectNodeFreeWithViewBuffers(effect);
 }
 
 void func_151D747C(void *actor) {

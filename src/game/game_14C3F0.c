@@ -47,7 +47,7 @@ void func_1511EF40(u8 *arg0) {
         motion->timer -= frameTicks;
         if (motion->timer <= 0) {
             actor = (u8 *)cameras + *(s32 *)(arg0 + 0x84) * 0x9A0;
-            func_151239CC(actor, 0xA);
+            cameraPopState(actor, 0xA);
         }
     }
     if (*(s32 *)(arg0 + 0x80) == 1) {
@@ -72,7 +72,7 @@ void func_1511EF40(u8 *arg0) {
         if (maxPlayerIndex >= *(s32 *)(arg0 + 0x84)) {
             actor = (u8 *)cameras + *(s32 *)(arg0 + 0x84) * 0x9A0;
             if (*(s32 *)(actor + 0x2C) != 0x400000) {
-                func_15123934(actor, 0x400000, 0, *(s32 *)(actor + 0x134), 0xA);
+                cameraPushState(actor, 0x400000, 0, *(s32 *)(actor + 0x134), 0xA);
             }
             *(f32 *)(actor + 0x2BC) = *(s16 *)(arg0 + 0x10);
             *(f32 *)(actor + 0x2C0) = *(s16 *)(arg0 + 0x12);
@@ -93,7 +93,7 @@ void func_1511EF40(u8 *arg0) {
             motion->angle = 90.0f;
             *(s32 *)(arg0 + 0x80) = 0;
             *(s8 *)(arg0 + 0x6E) = 1;
-            if (maxPlayerIndex >= *(s32 *)(arg0 + 0x84)) func_151239CC(actor, 0xA);
+            if (maxPlayerIndex >= *(s32 *)(arg0 + 0x84)) cameraPopState(actor, 0xA);
         }
     }
 }

@@ -197,7 +197,7 @@ void func_151A5660(u8 *arg0) {
         } while (emitter->pending > 1.0f);
     }
 }
-/* Call context: func_1514933C: unique active project prototype */
+/* Call context: effectNodeDestroyWithViewBuffers: unique active project prototype */
 
 extern void func_151A5D2C(u16 arg0, void *arg1);
 
@@ -208,7 +208,7 @@ void func_151A5CAC(void *arg0) {
     if (*(u16 *)((u8 *)arg0 + 0x6C) != 0) {
         func_151A5D2C(*(u16 *)(state + 0x14), arg0);
     }
-    func_1514933C(arg0);
+    effectNodeDestroyWithViewBuffers(arg0);
 }
 
 void func_151A5CEC(void *arg0) {
@@ -218,7 +218,7 @@ void func_151A5CEC(void *arg0) {
     if (*(u16 *)((u8 *)arg0 + 0x6C) != 0) {
         func_151A5D2C(*(u16 *)(state + 0x14), arg0);
     }
-    func_15149368(arg0);
+    effectNodeFreeWithViewBuffers(arg0);
 }
 /* Call context: func_100111C8: unique active project prototype */
 void func_100111C8(u16, void *);

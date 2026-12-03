@@ -2082,25 +2082,25 @@ typedef struct {
 } GameB4080EntityIdRecord;
 
 extern GameB4080EntityIdRecord D_800CC40F[];
-void func_1509BFB0(s32, s32, s32, s32);
+void commandDispatch(s32, s32, s32, s32);
 
 void func_1508EB90(s32 actorIndex, s32 commandType, s32 arg2) {
     u8 spawnIndex;
 
     spawnIndex = D_800CC40F[actorIndex].field_0;
-    func_1509BFB0(1, spawnIndex | 0x2000, commandType, arg2);
+    commandDispatch(1, spawnIndex | 0x2000, commandType, arg2);
 }
 void func_1508EBF8(s32 actorIndex, s32 arg1) {
     u8 spawnIndex;
 
     spawnIndex = D_800CC40F[actorIndex].field_0;
-    func_1509BFB0(1, spawnIndex | 0x2000, 0x14, arg1);
+    commandDispatch(1, spawnIndex | 0x2000, 0x14, arg1);
 }
 void func_1508EC5C(s32 actorIndex, s32 arg1) {
     u8 spawnIndex;
 
     spawnIndex = D_800CC40F[actorIndex].field_0;
-    func_1509BFB0(1, spawnIndex | 0x2000, 0x61, arg1);
+    commandDispatch(1, spawnIndex | 0x2000, 0x61, arg1);
 }
 extern u32 descriptorGroupCount;
 extern void *descriptorGroups;

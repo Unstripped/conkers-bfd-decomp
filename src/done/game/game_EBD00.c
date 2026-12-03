@@ -27,8 +27,8 @@ typedef struct GameEBD00Actor {
 } GameEBD00Actor;
 
 void func_151254F4(void *, s32);
-s32 func_1509BE40(s32, s32, s32);
-void func_1509BFB0(s32, s32, s32);
+s32 commandDispatchResult(s32, s32, s32);
+void commandDispatch(s32, s32, s32);
 extern f32 D_800A00B0;
 extern f32 D_800A00B4;
 extern u8 D_800CC335;
@@ -42,15 +42,15 @@ void func_150BE850(GameEBD00Actor *arg0) {
     f32 value;
     s32 group;
 
-    group = func_1509BE40(0, 0x2006, 0xB7);
-    state.sp28 = func_1509BE40(0, group | 0x2000, 0xBC);
-    temp_v0 = func_1509BE40(0, 0x2000, 0xBB);
+    group = commandDispatchResult(0, 0x2006, 0xB7);
+    state.sp28 = commandDispatchResult(0, group | 0x2000, 0xBC);
+    temp_v0 = commandDispatchResult(0, 0x2000, 0xBB);
     if (state.sp28 != 0 && temp_v0 != -1) {
-        func_1509BFB0(0, 0x400E, 1);
+        commandDispatch(0, 0x400E, 1);
         if (arg0->field2C != 8) {
             func_1512868C((u8 *)arg0);
         }
-        if (func_15123934(arg0, 8, 0, arg0->field134, 3) != 0) {
+        if (cameraPushState(arg0, 8, 0, arg0->field134, 3) != 0) {
             func_151254F4(arg0, D_800CC335 - 1);
             *(s32 *)((u8 *)arg0 + 0x84) |= 0x01000200;
             arg0->field73C = 0;
@@ -65,9 +65,9 @@ void func_150BE850(GameEBD00Actor *arg0) {
         cameraUpdateTargetYawDelta((struct108 *)arg0);
         return;
     }
-    if (func_151239CC(arg0, 3) != 0) {
+    if (cameraPopState(arg0, 3) != 0) {
         func_151254F4(arg0, 0);
         arg0->field674 = 0.0f;
-        func_1509BFB0(0, 0x400E, 0);
+        commandDispatch(0, 0x400E, 0);
     }
 }

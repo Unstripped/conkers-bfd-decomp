@@ -58,7 +58,7 @@ void func_15084D70(s32, s32, s32, void *, void *, void *, void *, void *, void *
 void func_15085710(s16, s16, s32);
 s32 func_150859AC(s32, s32);
 void pathProgressPlaceActor(struct127 *);
-void func_1509BFB0(s32, ...);
+void commandDispatch(s32, ...);
 void effectSetSpawnAttached(void *);
 void func_150B0348(void *, u8, s32);
 void func_150B7B40(void *, s32, s32);
@@ -398,7 +398,7 @@ void func_1507D158(s32 actorIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 spawnIndex;
 
     spawnIndex = actors[actorIndex].spawnIndex;
-    func_1509BFB0(3, spawnIndex | 0x2000, arg1, arg2, arg3, arg4);
+    commandDispatch(3, spawnIndex | 0x2000, arg1, arg2, arg3, arg4);
 }
 
 void func_1507D1D8(struct127 *actor) {

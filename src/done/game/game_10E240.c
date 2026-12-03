@@ -27,8 +27,8 @@ typedef struct Game10E240Camera {
     s32 timer;
 } Game10E240Camera;
 
-s32 func_1509BE40(s32, ...);
-s32 func_1509BFB0(s32, ...);
+s32 commandDispatchResult(s32, ...);
+s32 commandDispatch(s32, ...);
 void func_15124B18(void *);
 extern s32 currentLevel;
 
@@ -37,10 +37,10 @@ void func_150E0D90(void *arg0) {
 
     if (camera->kind == 9) {
         if (currentLevel == 0x1E) {
-            func_1509BFB0(0, 0x4044, 1);
+            commandDispatch(0, 0x4044, 1);
         }
         if (camera->mode != 0x100 && camera->timer == 0) {
-            if (func_15123934(camera, 8, 0, 0, 0) != 0) {
+            if (cameraPushState(camera, 8, 0, 0, 0) != 0) {
                 camera->flags |= 0x300000;
                 camera->flags &= ~4U;
                 camera->state = 1;
@@ -56,24 +56,24 @@ void func_150E0D90(void *arg0) {
         }
     } else {
         if (camera->mode == 8 && camera->timer == 0 &&
-            func_151239CC(camera, 0) != 0) {
+            cameraPopState(camera, 0) != 0) {
             camera->previousRange = 110.0f;
             camera->range = 110.0f;
             camera->height = 300.0f;
         }
         if (currentLevel == 0x1E) {
-            func_1509BFB0(0, 0x4044, 0);
+            commandDispatch(0, 0x4044, 0);
         }
     }
     if (currentLevel == 0x2F) {
         camera->flags &= 0x7FFFFFFF;
     } else if (currentLevel == 0x1E) {
-        if (func_1509BE40(1, 0x4042, 6, 0x9000) != 0) {
+        if (commandDispatchResult(1, 0x4042, 6, 0x9000) != 0) {
             camera->flags &= 0x7FFFFFFF;
         } else {
             camera->flags |= 0x80000000;
         }
-        if (func_1509BE40(1, 0x4044, 6, 0x2000) != 0) {
+        if (commandDispatchResult(1, 0x4044, 6, 0x2000) != 0) {
             camera->flags |= 0x20001010;
             camera->flags &= ~8U;
         } else {
@@ -82,12 +82,12 @@ void func_150E0D90(void *arg0) {
         }
     }
     if (currentLevel == 0x1B) {
-        if (func_1509BE40(1, 0x406E, 6, 0x9000) != 0) {
+        if (commandDispatchResult(1, 0x406E, 6, 0x9000) != 0) {
             camera->flags |= 0x200;
         } else {
             camera->flags &= ~0x200U;
         }
-        if (func_1509BE40(1, 0x406F, 6, 0x9000) != 0) {
+        if (commandDispatchResult(1, 0x406F, 6, 0x9000) != 0) {
             camera->flags |= 0x80000000;
         } else {
             camera->flags &= 0x7FFFFFFF;

@@ -53,7 +53,7 @@ void func_150E0348(void *arg0, u8 arg1, s32 arg2) {
     packet.sp45 = 0;
     packet.sp38 = D_800A0FB4;
     packet.sp3C = D_800A0FB8;
-    func_1513418C(&packet, 0, arg1, arg2);
+    bloodDripCreate(&packet, 0, arg1, arg2);
 }
 /* Call context: randomU32: unique active declaration in the allowed source */
 /* Call context: randomUnitFloat: unique active declaration in the allowed source */

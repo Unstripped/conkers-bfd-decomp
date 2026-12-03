@@ -268,9 +268,9 @@ void func_150F739C(u8 *arg0) {
 }
 void func_150F740C(void *arg0) {
     func_150F739C(arg0);
-    func_1514933C(arg0);
+    effectNodeDestroyWithViewBuffers(arg0);
 }
 void func_150F7438(void *arg0) {
     func_150F739C(arg0);
-    func_15149368(arg0);
+    effectNodeFreeWithViewBuffers(arg0);
 }

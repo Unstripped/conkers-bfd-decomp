@@ -228,10 +228,10 @@ s32 cameraCommandHandler(s32 arg0, s32 arg1, s32 *arg2) {
     case CAMERA_CMD_NOP:
         break;
     case CAMERA_CMD_PUSH_STATE:
-        func_15123934(actor, arg2[2], arg2[3], arg2[4], 0x11);
+        cameraPushState(actor, arg2[2], arg2[3], arg2[4], 0x11);
         return 1;
     case CAMERA_CMD_POP_STATE:
-        func_151239CC(actor, 0x11);
+        cameraPopState(actor, 0x11);
         return 1;
     case CAMERA_CMD_UPDATE_FLAGS:
         if (arg2[2] != 0) {

@@ -634,9 +634,9 @@ void func_151B1918(u8 *arg0);
 
 void func_151B1A58(void *effect) {
     func_151B1918(effect);
-    func_1514933C(effect);
+    effectNodeDestroyWithViewBuffers(effect);
 }
 void func_151B1A84(void *effect) {
     func_151B1918(effect);
-    func_15149368(effect);
+    effectNodeFreeWithViewBuffers(effect);
 }

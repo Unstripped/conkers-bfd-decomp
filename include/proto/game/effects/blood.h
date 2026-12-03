@@ -15,8 +15,8 @@ s32 func_15134070(void *);
 #ifndef PROTO_SKIP_func_1513416C
 s32 func_1513416C(void *);
 #endif
-#ifndef PROTO_SKIP_func_1513418C
-void *func_1513418C(void *, s32, u8, s32);
+#ifndef PROTO_SKIP_bloodDripCreate
+void *bloodDripCreate(void *, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151346D0
 s32 func_151346D0(s32, void *, s32);

@@ -34,8 +34,8 @@ void vec3Unit(void *, void *);
 void springApproachAngle(void *, f32, void *, f32, f32, f32);
 f32 func_150AD900(f32 *, f32 *);
 f32 func_150AD930(void *);
-s32 func_1509BE40(s32, ...);
-void func_1509BFB0(s32, ...);
+s32 commandDispatchResult(s32, ...);
+void commandDispatch(s32, ...);
 extern f32 D_800A1B80[3], D_800A1B8C[3], D_800D9A50[3];
 extern f32 D_800A1B98, D_800A1B9C, D_800A1BA0;
 
@@ -51,7 +51,7 @@ void func_150F6B00(Game123FB0Actor *actor) {
     f32 projection;
     f32 clamped;
 
-    if (func_1509BE40(1, 0x4003, 6, 0x2000) && actor->child->enabled) {
+    if (commandDispatchResult(1, 0x4003, 6, 0x2000) && actor->child->enabled) {
         actor->flags |= 0xC0001000;
         vec3Delta(D_800A1B80, actor->position, offset);
         vec3Delta(D_800A1B80, D_800A1B8C, direction);
@@ -64,10 +64,10 @@ void func_150F6B00(Game123FB0Actor *actor) {
             clamped = (projection > 1.0f) ? 1.0f : projection;
             blend = clamped;
         }
-        if (func_1509BE40(4, 0x2000, 0xAC, 0x4040, 0x4041, 0x4042, 0x4043)) {
+        if (commandDispatchResult(4, 0x2000, 0xAC, 0x4040, 0x4041, 0x4042, 0x4043)) {
             lateral = LERP(-900.0f, -900.0f, blend);
             actor->speed = 220.0f;
-        } else if (func_1509BE40(4, 0x2000, 0xAC, 0x4047, 0x4046, 0x4045, 0x4044)) {
+        } else if (commandDispatchResult(4, 0x2000, 0xAC, 0x4047, 0x4046, 0x4045, 0x4044)) {
             lateral = LERP(900.0f, 900.0f, blend);
             actor->speed = 220.0f;
         } else {
@@ -75,7 +75,7 @@ void func_150F6B00(Game123FB0Actor *actor) {
             lateral = LERP(0.0f, 0.0f, blend);
         }
         vertical = -20.0f;
-        func_1509BFB0(3, 0x4003, 3, (s32) lateral, (s32) vertical,
+        commandDispatch(3, 0x4003, 3, (s32) lateral, (s32) vertical,
                       (s32) (D_800A1B98 * blend + D_800A1B9C));
         springApproachAngle(&actor->angle, func_15048FC8(D_800D9A50) - 180.0f,
                       &actor->turnState, 8.0f, 10.0f, actor->turnRate);

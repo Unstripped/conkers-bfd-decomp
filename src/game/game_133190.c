@@ -747,11 +747,11 @@ void func_1510761C(Game133190Spawner *spawner) {
 }
 void func_1510764C(Game133190Spawner *spawner) {
     func_1510761C(spawner);
-    func_1514933C(spawner);
+    effectNodeDestroyWithViewBuffers(spawner);
 }
 void func_15107678(Game133190Spawner *spawner) {
     func_1510761C(spawner);
-    func_15149368(spawner);
+    effectNodeFreeWithViewBuffers(spawner);
 }
 extern void (*D_80088C38[])(Game133190Spawner *, s32, u8);
 

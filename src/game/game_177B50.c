@@ -568,7 +568,7 @@ s32 func_1514B8B0(void *effect) {
     return 1;
 }
 void *func_10022EC0(void *, const void *, u32);
-void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern u8 defaultVertexColors[];
 
 typedef struct {
@@ -661,7 +661,7 @@ void *func_1514B8E4(Vec3f *position, f32 *arg1, s16 arg2, u8 arg3,
     particle.field56 = arg14;
     if (randomU32() & 1) flag2 = 1;
     else flag2 = 0;
-    result = func_1513D2F0((s32)&particle, (s32)defaultVertexColors, arg8, arg9, arg10,
+    result = effectQuadCreate((s32)&particle, (s32)defaultVertexColors, arg8, arg9, arg10,
                            0x1C, flag2 | 2, 0, 0, arg15 + 0x50, arg16, arg17);
     if (result != NULL) {
         func_10022EC0((u8 *)result + 0x110, &motion, 0x50);

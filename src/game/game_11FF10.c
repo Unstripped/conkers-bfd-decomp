@@ -168,7 +168,7 @@ typedef struct Game11FF10Owner {
     Game11FF10Emitter emitter;
 } Game11FF10Owner;
 
-void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 s32 func_15146078(void *, void *, void *);
 f32 randomUnitFloat(void);
@@ -258,7 +258,7 @@ void func_150F2D14(Game11FF10Owner *arg0) {
                     spawn.field50 = 0;
                     spawn.field54 = 1;
                     spawn.field56 = 0xFF;
-                    result = func_1513D2F0((s32)&spawn, (s32)&defaultVertexColors, 0x26, 0, 0, 0x25, 0, 0, 0, 0x34,
+                    result = effectQuadCreate((s32)&spawn, (s32)&defaultVertexColors, 0x26, 0, 0, 0x25, 0, 0, 0, 0x34,
                         arg0->fieldC, arg0->field1);
                     if (result != NULL) {
                         func_10022EC0(result + 0x110, &packet, 0x34);

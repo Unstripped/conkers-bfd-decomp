@@ -227,7 +227,7 @@ typedef struct Game1CBE20SpawnPacket {
 } Game1CBE20SpawnPacket;
 
 void *func_10022EC0(void *, const void *, u32);
-void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern u8 defaultVertexColors;
 
 void func_1519ED84(f32 *arg0, s32 arg1, s16 arg2, u8 arg3, s32 arg4) {
@@ -267,7 +267,7 @@ void func_1519ED84(f32 *arg0, s32 arg1, s16 arg2, u8 arg3, s32 arg4) {
     packet.field50 = 0;
     packet.field54 = 1;
     packet.field56 = 0xFF;
-    result = func_1513D2F0((s32)&packet, (s32)&defaultVertexColors, 0x27, 0, 0,
+    result = effectQuadCreate((s32)&packet, (s32)&defaultVertexColors, 0x27, 0, 0,
                           0x17, 0, 3, 0xFF, 4, arg3, arg4);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x110, &owner, 4);

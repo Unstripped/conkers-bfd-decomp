@@ -26,5 +26,5 @@ void func_150FC974(void *arg0) {
 }
 void func_150FC9A4(void *arg0) {
     func_150FC974(arg0);
-    func_1514933C(arg0);
+    effectNodeDestroyWithViewBuffers(arg0);
 }

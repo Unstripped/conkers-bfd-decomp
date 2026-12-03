@@ -257,11 +257,11 @@ void func_150C4AD8(void *arg0) {
 }
 void func_150C4B08(void *arg0) {
     func_150C4AD8(arg0);
-    func_1514933C(arg0);
+    effectNodeDestroyWithViewBuffers(arg0);
 }
 void func_150C4B34(void *arg0) {
     func_150C4AD8(arg0);
-    func_15149368(arg0);
+    effectNodeFreeWithViewBuffers(arg0);
 }
 /* Call context: func_15149514: unique active project prototype */
 void func_15149514(s32, u8, s32, s32, s32);

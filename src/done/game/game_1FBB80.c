@@ -39,12 +39,12 @@ typedef struct Game1FBB80Packet {
     u32 flags40;
     u8 field44, field45, field46, field47;
     Game1FBB80Owner *owner;
-    u8 pad4C[0xC]; /* func_1513D2F0 copies the complete 0x58-byte packet. */
+    u8 pad4C[0xC]; /* effectQuadCreate copies the complete 0x58-byte packet. */
 } Game1FBB80Packet;
 
 s32 func_1504530C(void *, f32, void *);
 f32 randomUnitFloat(void);
-void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void scenePointVolumeRandomColumn(void *, f32 *, f32 *, f32 *, f32 *);
 extern s32 maxPlayerIndex;
 extern u8 defaultVertexColors[];
@@ -101,7 +101,7 @@ void func_151CE6D0(Game1FBB80Object *arg0) {
                 if (func_1504530C(&packet.x, upperHeight, (u8 *)effect + 0x10) != 0) {
                     packet.y = effect->height;
                     packet.field44 = randomU32() % 101U + 0x9B;
-                    func_1513D2F0(&packet, defaultVertexColors, 0x1C, 0, 0, 0x22, 0, 0, 0, 0, arg0->flags0C, arg0->flags01);
+                    effectQuadCreate(&packet, defaultVertexColors, 0x1C, 0, 0, 0x22, 0, 0, 0, 0, arg0->flags0C, arg0->flags01);
                 }
                 effect->accumulator -= 1.0f;
             } while (effect->accumulator > 1.0f);

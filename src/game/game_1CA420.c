@@ -901,25 +901,25 @@ void func_1519E818(void *arg0, void *arg1, u8 arg2) {
         }
     }
 }
-/* Call context: func_1514933C: unique active project prototype */
+/* Call context: effectNodeDestroyWithViewBuffers: unique active project prototype */
 /* Call context: actorRemoveEffectsByObject: unique active project prototype */
 
 void func_1519E8CC(void *arg0) {
     actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0x28));
-    func_1514933C(arg0);
+    effectNodeDestroyWithViewBuffers(arg0);
 }
 void func_1519E8F8(void *arg0) {
     actorRemoveEffectsByObject(arg0, *(void **)((u8 *)arg0 + 0x28));
-    func_15149368(arg0);
+    effectNodeFreeWithViewBuffers(arg0);
 }
-/* Call context: func_1514933C: unique active project prototype */
+/* Call context: effectNodeDestroyWithViewBuffers: unique active project prototype */
 extern void *D_800E0920[1];
 
 void func_1519E924(void *arg0) {
     D_800E0920[0] = 0;
-    func_1514933C(arg0);
+    effectNodeDestroyWithViewBuffers(arg0);
 }
 void func_1519E948(void *arg0) {
     D_800E0920[0] = 0;
-    func_15149368(arg0);
+    effectNodeFreeWithViewBuffers(arg0);
 }

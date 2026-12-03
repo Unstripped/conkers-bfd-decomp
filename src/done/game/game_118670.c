@@ -33,8 +33,8 @@ typedef struct GameEB1C0Actor {
 } GameEB1C0Actor;
 
 /* Raw helpers walk arg0 additional words after the three fixed arguments. */
-s32 func_1509BE40(s32, s32, s32, ...);
-s32 func_1509BFB0(s32, s32, s32, ...);
+s32 commandDispatchResult(s32, s32, s32, ...);
+s32 commandDispatch(s32, s32, s32, ...);
 void func_151254F4(void *, s32);
 extern s32 D_80088A90;
 extern f32 D_800A1480;
@@ -43,16 +43,16 @@ void func_150EB1C0(GameEB1C0Actor *arg0) {
     s32 enabled;
     s32 other;
 
-    enabled = func_1509BE40(0, func_1509BE40(0, 0x2006, 0xB7) | 0x2000, 0xBC);
-    other = func_1509BE40(0, 0x2000, 0xBB);
+    enabled = commandDispatchResult(0, commandDispatchResult(0, 0x2006, 0xB7) | 0x2000, 0xBC);
+    other = commandDispatchResult(0, 0x2000, 0xBB);
     if (enabled != 0 && other != 0) {
-        func_1509BFB0(0, 0x405D, 1);
-        func_1509BFB0(0, 0x405E, 1);
-        func_1509BFB0(0, 0x405F, 1);
-        func_1509BFB0(0, 0x4060, 1);
-        func_1509BFB0(0, 0x4061, 1);
+        commandDispatch(0, 0x405D, 1);
+        commandDispatch(0, 0x405E, 1);
+        commandDispatch(0, 0x405F, 1);
+        commandDispatch(0, 0x4060, 1);
+        commandDispatch(0, 0x4061, 1);
         if (arg0->mode != 0x100 && arg0->pending == 0) {
-            if (func_15123934(arg0, 8, 0, 0, 3)) {
+            if (cameraPushState(arg0, 8, 0, 0, 3)) {
                 arg0->flags |= 0x01100004;
                 arg0->flags &= ~2;
                 arg0->speed = 0.0f;
@@ -65,23 +65,23 @@ void func_150EB1C0(GameEB1C0Actor *arg0) {
             arg0->range2 = 320.0f;
             arg0->angle = 180.0f;
             D_80088A90 = 1;
-            func_1509BFB0(0, 0x405C, 0);
+            commandDispatch(0, 0x405C, 0);
         }
     } else {
-        if (func_151239CC(arg0, 3)) {
+        if (cameraPopState(arg0, 3)) {
             arg0->angle = 0.0f;
             func_151254F4(arg0, arg0->event);
             arg0->state_flags &= ~0x10;
             arg0->speed = 0.0f;
             D_80088A90 = 0;
         }
-        func_1509BFB0(0, 0x405C, 1);
-        func_1509BFB0(0, 0x405D, 0);
-        func_1509BFB0(0, 0x405E, 0);
-        func_1509BFB0(0, 0x405F, 0);
-        func_1509BFB0(0, 0x4060, 0);
-        func_1509BFB0(0, 0x4061, 0);
-        if (func_1509BE40(1, 0x4040, 6, 0x9000)) {
+        commandDispatch(0, 0x405C, 1);
+        commandDispatch(0, 0x405D, 0);
+        commandDispatch(0, 0x405E, 0);
+        commandDispatch(0, 0x405F, 0);
+        commandDispatch(0, 0x4060, 0);
+        commandDispatch(0, 0x4061, 0);
+        if (commandDispatchResult(1, 0x4040, 6, 0x9000)) {
             arg0->flags |= 0x80;
             return;
         }

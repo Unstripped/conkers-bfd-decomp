@@ -718,7 +718,7 @@ typedef struct {
 } Game1511FCMotion;
 
 void *func_10022EC0(void *, const void *, u32);
-void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *effectQuadCreate(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 extern u8 defaultVertexColors[];
 
 void func_151511FC(Game1511FCConfig *config, u8 arg1, s32 arg2) {
@@ -789,7 +789,7 @@ void func_151511FC(Game1511FCConfig *config, u8 arg1, s32 arg2) {
                 motion.duration = randomUnitFloat() * config->durationRange + config->durationBase;
                 motion.jitterX = randomUnitFloat() * (2.0f * config->jitter) - config->jitter;
                 motion.jitterZ = randomUnitFloat() * (2.0f * config->jitter) - config->jitter;
-                result = func_1513D2F0(&packet, defaultVertexColors, 0x19, 0, 0, 0x17,
+                result = effectQuadCreate(&packet, defaultVertexColors, 0x19, 0, 0, 0x17,
                                        (randomU32() & 1) * 2 + (randomU32() & 1),
                                        config->field60, config->field64, 0x20, arg1, arg2);
                 if (result != NULL) {

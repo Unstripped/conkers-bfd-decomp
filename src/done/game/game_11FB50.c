@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_model_owner_mode_cores.md
  */
 
-s32 func_1509BE40(s32, ...);
+s32 commandDispatchResult(s32, ...);
 void func_15124B18(u8 *);
 void func_150F2994(s32, s32);
 
@@ -18,7 +18,7 @@ void func_150F26A0(u8 *actor) {
     if (state[0x102] != 0 && state[0x104] == 0) {
         func_150F2994((s32)actor, 1);
         if (*(s32 *)(actor + 0x2C) != 0x100 && *(s32 *)(actor + 0x6C8) == 0) {
-            if (func_15123934(actor, 0x80, 0, 0, 3) != 0) {
+            if (cameraPushState(actor, 0x80, 0, 0, 3) != 0) {
                 *(u32 *)(actor + 0x84) |= 0x300400;
                 *(u32 *)(actor + 0x84) &= ~6U;
                 *(s16 *)(actor + 0x1B4) = 1;
@@ -41,7 +41,7 @@ void func_150F26A0(u8 *actor) {
         if (actor[0x23E] == 0x3B) {
             func_150F2994((s32)actor, 1);
             if (*(s32 *)(actor + 0x2C) != 0x100 && *(s32 *)(actor + 0x6C8) == 0) {
-                if (func_15123934(actor, 8, 0, 0, 3) != 0) {
+                if (cameraPushState(actor, 8, 0, 0, 3) != 0) {
                     *(u32 *)(actor + 0x84) |= 0x300000;
                     *(u32 *)(actor + 0x84) &= ~4U;
                     *(s16 *)(actor + 0x1B4) = 1;
@@ -56,7 +56,7 @@ void func_150F26A0(u8 *actor) {
         } else {
             mode = *(s32 *)(actor + 0x2C);
             if ((mode == 8 || mode == 0x80) && *(s32 *)(actor + 0x6C8) == 0) {
-                func_151239CC(actor, 3);
+                cameraPopState(actor, 3);
             }
             if (*(s16 *)(actor + 0x1B4) == 1) {
                 *(s16 *)(actor + 0x1B4) = 2;
@@ -65,23 +65,23 @@ void func_150F26A0(u8 *actor) {
             func_150F2994((s32)actor, 0);
         }
     }
-    if (func_1509BE40(1, 0x405A, 6, 0x9000) != 0) {
+    if (commandDispatchResult(1, 0x405A, 6, 0x9000) != 0) {
         *(u32 *)(actor + 0x84) |= 0x80000000;
     } else {
         *(u32 *)(actor + 0x84) &= 0x7FFFFFFF;
     }
-    if (func_1509BE40(1, 0x405E, 6, 0x9000) != 0) {
+    if (commandDispatchResult(1, 0x405E, 6, 0x9000) != 0) {
         *(u32 *)(actor + 0x84) |= 0x10000;
     } else {
         *(u32 *)(actor + 0x84) &= 0xFFFEFFFF;
     }
-    if (func_1509BE40(1, 0x405F, 6, 0x2000) != 0) {
+    if (commandDispatchResult(1, 0x405F, 6, 0x2000) != 0) {
         *(u32 *)(actor + 0x84) |= 0x10;
         return;
     }
     *(u32 *)(actor + 0x84) &= ~0x10U;
 }
-void func_1509BFB0(s32, s32, s32);
+void commandDispatch(s32, s32, s32);
 extern void *gameFlags;
 
 void func_150F2994(s32 arg0, s32 arg1) {
@@ -93,14 +93,14 @@ void func_150F2994(s32 arg0, s32 arg1) {
     index = 0;
     limit = 0xE;
     do {
-        func_1509BFB0(0, index + 0x4016, saved_arg1);
+        commandDispatch(0, index + 0x4016, saved_arg1);
         index += 1;
     } while (index != limit);
-    func_1509BFB0(0, 0x405D, saved_arg1);
-    func_1509BFB0(0, 0x405F, saved_arg1);
+    commandDispatch(0, 0x405D, saved_arg1);
+    commandDispatch(0, 0x405F, saved_arg1);
     if (*(u8 *)((u8 *)gameFlags + 0x15) & 8) {
-        func_1509BFB0(0, 0x4063, saved_arg1);
-        func_1509BFB0(0, 0x4064, saved_arg1);
-        func_1509BFB0(0, 0x4065, saved_arg1);
+        commandDispatch(0, 0x4063, saved_arg1);
+        commandDispatch(0, 0x4064, saved_arg1);
+        commandDispatch(0, 0x4065, saved_arg1);
     }
 }
