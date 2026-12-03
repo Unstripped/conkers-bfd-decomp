@@ -24,7 +24,7 @@ extern f32 D_800A6ADC;
 extern f32 D_800A6AE0;
 
 void lightPulseStep(s32 arg0, s32 arg1);
-void effectBroadcastColumn(s32 arg0, s8 *arg1, u8 arg2);
+void effectBroadcastColumn(s32 arg0, void *arg1, u8 arg2);
 
 typedef struct LightEntry {
     s32 unk0;
@@ -251,50 +251,42 @@ void lightDropoutBegin(f32 *value, f32 *maxValue, f32 *speed, f32 *delay,
         lightPlayRandomSound(0x61A8U, 0, 0U, 0, position, 0x1F4, 0x5DC);
     }
 }
-typedef struct LightHeader2 { s32 unk0; s32 unk4; s32 unk8; } Header2;
-
-struct225 *lightEffectCreateFollowActorJoint(struct127 *owner, u8 arg1, void *offset, u8 flags, s16 lifetime, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 unusedA, s32 unusedB, s8 argB, s32 extraSize, u8 argD, u8 argE, s32 argF) {
+struct225 *lightEffectCreateFollowActorJoint(struct127 *owner, u8 joint, void *offset, u8 flags, s16 lifetime, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 unusedA, s32 unusedB, s8 updateSelector, s32 extraSize, u8 messageHandler, u8 argE, s32 argF) {
     typedef struct {
-        f32 unk0, unk4, unk8;
-    } Vec;
-    typedef struct {
-        void *unk0;
-        u8 unk4;
-        u8 unk5;
+        struct127 *owner;
+        u8 ownerId;
+        u8 joint;
         u8 pad6[2];
-        Vec unk8;
-        s8 unk14;
-        u8 unk15;
-    } Copy;
-    typedef struct {
-        Header2 h2;
-        Copy tmp;
-        GameLightDescriptor h;
-    } Stk;
+        Vec3f offset;
+        s8 updateSelector;
+        u8 messageHandler;
+    } Payload;
     struct225 *effect;
-    Stk s;
+    GameLightDescriptor descriptor;
+    Payload payload;
+    s32 position[3];
 
     if (owner == 0) {
         return 0;
     }
 
-    s.h.flags = flags;
-    s.h.updateIndex = 5;
-    s.h.lifetime = lifetime;
-    s.h.typeIndex = 0x10;
+    descriptor.flags = flags;
+    descriptor.updateIndex = 5;
+    descriptor.lifetime = lifetime;
+    descriptor.typeIndex = 0x10;
 
-    s.tmp.unk0 = owner;
-    s.tmp.unk4 = owner->unique_id;
-    s.tmp.unk5 = arg1;
-    s.tmp.unk8 = *(Vec *) offset;
-    s.h2.unk0 = 0;
-    s.h2.unk4 = 0;
-    s.h2.unk8 = 0;
-    s.tmp.unk14 = argB;
-    s.tmp.unk15 = argD;
-    effect = (struct225 *)lightEffectCreate(&s.h, (s32 *)&s.h2, arg5, arg6, arg7, arg8, 0xFF, 0, extraSize + sizeof(s.tmp), argE, argF);
+    payload.owner = owner;
+    payload.ownerId = owner->unique_id;
+    payload.joint = joint;
+    payload.offset = *(Vec3f *)offset;
+    position[0] = 0;
+    position[1] = 0;
+    position[2] = 0;
+    payload.updateSelector = updateSelector;
+    payload.messageHandler = messageHandler;
+    effect = (struct225 *)lightEffectCreate(&descriptor, position, arg5, arg6, arg7, arg8, 0xFF, 0, extraSize + sizeof(payload), argE, argF);
     if (effect != 0) {
-        func_10022EC0(&effect->unk18, &s.tmp, sizeof(s.tmp));
+        func_10022EC0(&effect->unk18, &payload, sizeof(payload));
     }
     return effect;
 }
@@ -637,7 +629,7 @@ void lightBroadcastMessage(u8 value, u8 target, s32 arg2) {
 
     data.value = value;
     data.arg2 = arg2;
-    effectBroadcastColumn(0x35, (s8 *)&data, target);
+    effectBroadcastColumn(0x35, &data, target);
 }
 
 void lightFollowActorJointDestroy(void *effect) {
@@ -801,32 +793,57 @@ void lightUpdateFollowActor(s32 effect) {
 }
 extern void (*D_8008B358[])(void *, void *, u8);
 
+typedef struct LightActor {
+    u8 pad0[0x3B];
+    u8 type;
+} LightActor;
+
+typedef struct LightOwnerRecord {
+    LightActor *owner;
+    u8 type;
+} LightOwnerRecord;
+
+typedef struct LightOwnerSwap {
+    LightActor *from;
+    LightActor *to;
+    u8 fromType;
+    u8 toType;
+} LightOwnerSwap;
+
+typedef struct LightFollowActorLink {
+    LightActor *owner;
+    u8 type;
+    u8 handler;
+} LightFollowActorLink;
+
+typedef struct LightFollowActorState {
+    u8 pad0[0x18];
+    LightFollowActorLink link;
+} LightFollowActorState;
+
 void lightFollowActorHandleMessage(void *effect, void *message, u8 event) {
     void (*callback)(void *, void *, u8);
-    s32 eventCode;
-    u8 *link;
+    LightFollowActorLink *link;
 
-    eventCode = event;
-    link = (u8 *)effect + 0x18;
-    if (eventCode == 0) {
-        u8 *src = message; // FAKE: src/dst alias locals keep the target's field spellings
+    link = &((LightFollowActorState *)effect)->link;
+    if (event == 0) {
+        LightOwnerRecord *removed = message;
 
-        if ((*(s32 *)link == *(s32 *)src) ||
-            (link[4] == src[4])) {
+        if ((removed->owner == link->owner) || (removed->type == link->type)) {
             effectNodeDestroy(effect);
         }
-    } else if (eventCode == 0x2D) {
-        if (*(s32 *)message == *(s32 *)link) {
-            *(s32 *)link = *(s32 *)((u8 *)message + 4);
-            *(u8 *)(link + 4) = *(u8 *)((u8 *)message + 9);
-        } else if (*(s32 *)((u8 *)message + 4) == *(s32 *)link) {
-            u8 *dst = link;
+    } else if (event == 0x2D) {
+        LightOwnerSwap *swap = message;
 
-            *(s32 *)dst = *(s32 *)message;
-            *(u8 *)(dst + 4) = *(u8 *)((u8 *)message + 8);
+        if (link->owner == swap->from) {
+            link->owner = swap->to;
+            link->type = swap->toType;
+        } else if (link->owner == swap->to) {
+            link->owner = swap->from;
+            link->type = swap->fromType;
         }
     }
-    callback = D_8008B358[*((u8 *)effect + 0x1D)];
+    callback = D_8008B358[link->handler];
     if (callback != 0) {
         callback(effect, message, event);
     }
@@ -1017,12 +1034,6 @@ typedef struct Light6295CPayload {
     s8 phase;
     s8 color[4];
 } Light6295CPayload;
-
-typedef struct Light6295CLocals {
-    Light6295CPayload payload;
-    GameLightDescriptor descriptor;
-    void *saved;
-} Light6295CLocals;
 
 void *lightNodeCreateRampCycle(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4,
                    s8 arg5, s8 arg6, s8 arg7, s8 arg8, s8 arg9,
@@ -1552,57 +1563,46 @@ s32 lightFollowActorPosition(void *effect, void *link) {
 extern void (*D_8008B374[])(void *, void *, u8);
 
 typedef struct {
-    s32 owner;
-    u8 type;
-} LightOwnerLink;
-
-typedef struct {
     u8 pad0[0x18];
-    LightOwnerLink link;
+    LightOwnerRecord link;
+    u8 pad20[0xD];
+    u8 handler;
 } LightOwnerState;
 
 void lightFollowActorJointHandleMessage(void *effect, void *message, u8 event) {
     void (*callback)(void *, void *, u8);
-    u8 *link;
+    LightOwnerRecord *link;
 
-    link = (u8 *)&((LightOwnerState *)effect)->link;
+    link = &((LightOwnerState *)effect)->link;
     if (event == 0) {
-        s32 messageId = *(s32 *)message;
+        LightOwnerRecord *removed = message;
+        LightActor *owner = removed->owner;
 
-        if ((messageId == *(s32 *)link) ||
-            (link[4] == *(u8 *)((u8 *)message + 4))) {
+        if ((owner == link->owner) || (removed->type == link->type)) {
             effectNodeDestroy(effect);
         }
     } else if (event == 0x2D) {
-        if (*(s32 *)message == *(s32 *)link) {
-            *(s32 *)link = *(s32 *)((u8 *)message + 4);
-            *(u8 *)(link + 4) = *(u8 *)((u8 *)message + 9);
-        } else if (*(s32 *)((u8 *)message + 4) == *(s32 *)link) {
-            u8 *dst = link; // FAKE: dst alias local keeps the target field spellings
+        LightOwnerSwap *swap = message;
 
-            *(s32 *)dst = *(s32 *)message;
-            *(u8 *)(dst + 4) = *(u8 *)((u8 *)message + 8);
+        if (link->owner == swap->from) {
+            link->owner = swap->to;
+            link->type = swap->toType;
+        } else if (link->owner == swap->to) {
+            link->owner = swap->from;
+            link->type = swap->fromType;
         }
     } else {
-        callback = D_8008B374[*(u8 *)((u8 *)effect + 0x2D)];
+        callback = D_8008B374[((LightOwnerState *)effect)->handler];
         if (callback != 0) {
             callback(effect, message, event);
         }
     }
 }
-typedef struct LightActor {
-    u8 pad0[0x3B];
-    u8 type;
-} LightActor;
-
-typedef struct LightOwnerRecord {
-    LightActor *owner;
-    u8 type;
-} LightOwnerRecord;
-
 typedef struct LightEffectState {
     u8 pad0[0x18];
     LightOwnerRecord owner_record;
+    u8 pad20[0x1D];
+    u8 handler;
 } LightEffectState;
 
 typedef struct LightEvent {
@@ -1652,28 +1652,28 @@ extern void (*D_8008B37C[])(void *, void *, u8);
 
 void lightActorRayHandleMessage(void *effect, void *message, u8 event) {
     void (*callback)(void *, void *, u8);
-    u8 *link;
+    LightOwnerRecord *link;
 
-    link = (u8 *)&((LightEffectState *)effect)->owner_record;
+    link = &((LightEffectState *)effect)->owner_record;
     if (event == 0) {
-        s32 messageId = *(s32 *)message;
+        LightOwnerRecord *removed = message;
+        LightActor *owner = removed->owner;
 
-        if ((messageId == *(s32 *)link) ||
-            (link[4] == *(u8 *)((u8 *)message + 4))) {
+        if ((owner == link->owner) || (removed->type == link->type)) {
             effectNodeDestroy(effect);
         }
     } else if (event == 0x2D) {
-        if (*(s32 *)message == *(s32 *)link) {
-            *(s32 *)link = *(s32 *)((u8 *)message + 4);
-            *(u8 *)(link + 4) = *(u8 *)((u8 *)message + 9);
-        } else if (*(s32 *)((u8 *)message + 4) == *(s32 *)link) {
-            u8 *dst = link; // FAKE: dst alias local keeps the target field spellings
+        LightOwnerSwap *swap = message;
 
-            *(s32 *)dst = *(s32 *)message;
-            *(u8 *)(dst + 4) = *(u8 *)((u8 *)message + 8);
+        if (link->owner == swap->from) {
+            link->owner = swap->to;
+            link->type = swap->toType;
+        } else if (link->owner == swap->to) {
+            link->owner = swap->from;
+            link->type = swap->fromType;
         }
     } else {
-        callback = D_8008B37C[*(u8 *)((u8 *)effect + 0x3D)];
+        callback = D_8008B37C[((LightEffectState *)effect)->handler];
         if (callback != 0) {
             callback(effect, message, event);
         }
@@ -1748,7 +1748,7 @@ void lightFollowMatrixOffset(void *effect, void *state) {
     ((LightObject *)effect)->output->field_10 = (s16)output[1];
     ((LightObject *)effect)->output->field_12 = (s16)output[2];
 }
-void lightPositionTiltedOffset(void *arg0, void *arg1, s32 arg2, f32 arg3, f32 arg4);
+void lightPositionTiltedOffset(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4);
 
 s32 lightUpdateTiltedOffset(void *effect) {
     f32 scale;
@@ -1756,29 +1756,23 @@ s32 lightUpdateTiltedOffset(void *effect) {
 
     vector = *(void **)((u8 *)effect + 0x20);
     scale = *(f32 *)((u8 *)effect + 0x1C);
-    lightPositionTiltedOffset(effect, (u8 *)effect + 0x24, *(s32 *)((u8 *)effect + 0x18), *(f32 *)vector * scale, *(f32 *)((u8 *)vector + 8) * scale);
+    lightPositionTiltedOffset(effect, (u8 *)effect + 0x24, *(f32 *)((u8 *)effect + 0x18), *(f32 *)vector * scale, *(f32 *)((u8 *)vector + 8) * scale);
     return 1;
 }
 void func_150A8050(void *, f32, f32, f32);
 
-void lightPositionTiltedOffset(void *effect, void *anchor, s32 heightBits, f32 angleX, f32 angleZ) {
-    struct {
-        s32 pad_28;
-        f32 matrix[12];
-        f32 input[3];
-        s32 pad_68;
-        f32 output[3];
-    } locals;
+void lightPositionTiltedOffset(void *effect, void *anchor, f32 height, f32 angleX, f32 angleZ) {
+    f32 output[3];
+    f32 matrix[16];
 
-    func_150A8050(locals.matrix, angleX, 0.0f, angleZ);
-    locals.input[0] = ((f32 *)anchor)[0];
-    locals.input[1] = ((f32 *)anchor)[1];
-    locals.input[2] = ((f32 *)anchor)[2];
-    matrixTransformPoint(locals.matrix, 0.0f, *(f32 *)&heightBits, 0.0f,
-                  &locals.output[0], &locals.output[1], &locals.output[2]);
-    *(s16 *)(*(u8 **)((u8 *)effect + 0x14) + 0xE) = (s16)(s32)locals.output[0];
-    *(s16 *)(*(u8 **)((u8 *)effect + 0x14) + 0x10) = (s16)(s32)locals.output[1];
-    *(s16 *)(*(u8 **)((u8 *)effect + 0x14) + 0x12) = (s16)(s32)locals.output[2];
+    func_150A8050(matrix, angleX, 0.0f, angleZ);
+    matrix[12] = ((f32 *)anchor)[0];
+    matrix[13] = ((f32 *)anchor)[1];
+    matrix[14] = ((f32 *)anchor)[2];
+    matrixTransformPoint(matrix, 0.0f, height, 0.0f, &output[0], &output[1], &output[2]);
+    ((LightObject *)effect)->output->field_E = output[0];
+    ((LightObject *)effect)->output->field_10 = output[1];
+    ((LightObject *)effect)->output->field_12 = output[2];
 }
 extern u8 D_800886F0[3];
 extern u8 D_800886F4[3];

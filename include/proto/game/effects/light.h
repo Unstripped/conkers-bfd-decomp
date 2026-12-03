@@ -235,7 +235,7 @@ void lightFollowMatrixOffset(void *, void *);
 s32 lightUpdateTiltedOffset(void *);
 #endif
 #ifndef PROTO_SKIP_lightPositionTiltedOffset
-void lightPositionTiltedOffset(void *, void *, s32, f32, f32);
+void lightPositionTiltedOffset(void *, void *, f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_151645C4
 void func_151645C4(u8);
