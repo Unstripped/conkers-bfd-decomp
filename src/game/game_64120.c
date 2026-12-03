@@ -77,19 +77,19 @@ typedef struct Game64120Record {
 
 extern Game64120Record actors[];
 
-void func_15036C70(Game64120InitState *arg0) {
+void func_15036C70(Game64120InitState *state) {
     f32 value;
     s32 offset;
     Game64120InitBlock *block;
 
     block = func_10003C40(sizeof(*block), 1, 0, 0);
-    arg0->block = block;
+    state->block = block;
     func_100226F0(block, sizeof(*block));
     value = D_80098250;
     offset = 0;
     do {
-        *(f32 *)((u8 *)arg0->block + offset) = value;
-        *(f32 *)((u8 *)arg0->block + offset + 0xC) = value;
+        *(f32 *)((u8 *)state->block + offset) = value;
+        *(f32 *)((u8 *)state->block + offset + 0xC) = value;
         offset += 4;
     } while (offset != 0xC);
 }
@@ -744,47 +744,47 @@ f32 func_150484A0(f32, f32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
-void func_15038468(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) {
-    f32 var_fv0;
+void func_15038468(f32 *outYaw, f32 *outPitch, f32 x, f32 y, f32 z, s32 mode) {
+    f32 angle;
     f32 factor;
 
-    switch (arg5) {                                 /* irregular */
+    switch (mode) {                                 /* irregular */
     case 0:
-        *arg0 = func_150484A0(arg2, arg4);
-        var_fv0 = func_150484A0(arg3, sqrtf((arg2 * arg2) + (arg4 * arg4)));
-        *arg1 = var_fv0;
+        *outYaw = func_150484A0(x, z);
+        angle = func_150484A0(y, sqrtf((x * x) + (z * z)));
+        *outPitch = angle;
         break;
     case 1:
-        *arg0 = func_150484A0(-arg4, arg2);
-        var_fv0 = func_150484A0(arg3, sqrtf((arg2 * arg2) + (arg4 * arg4)));
-        *arg1 = var_fv0;
+        *outYaw = func_150484A0(-z, x);
+        angle = func_150484A0(y, sqrtf((x * x) + (z * z)));
+        *outPitch = angle;
         break;
     case 2:
-        *arg0 = func_150484A0(arg4, -arg2);
-        var_fv0 = func_150484A0(arg3, sqrtf((arg2 * arg2) + (arg4 * arg4)));
-        *arg1 = var_fv0;
+        *outYaw = func_150484A0(z, -x);
+        angle = func_150484A0(y, sqrtf((x * x) + (z * z)));
+        *outPitch = angle;
         break;
     case 3:
-        *arg0 = func_150484A0(arg4, -arg3);
-        var_fv0 = func_150484A0(-arg2, sqrtf((arg3 * arg3) + (arg4 * arg4)));
-        *arg1 = var_fv0;
+        *outYaw = func_150484A0(z, -y);
+        angle = func_150484A0(-x, sqrtf((y * y) + (z * z)));
+        *outPitch = angle;
         break;
     }
     factor = 57.295776f;
-    *arg0 *= factor;
-    *arg1 *= factor;
-    var_fv0 = *arg0;
-    if (var_fv0 > 180.0f) {
-        *arg0 = var_fv0 - 360.0f;
+    *outYaw *= factor;
+    *outPitch *= factor;
+    angle = *outYaw;
+    if (angle > 180.0f) {
+        *outYaw = angle - 360.0f;
     }
-    var_fv0 = *arg1;
-    if (var_fv0 > 180.0f) {
-        *arg1 = var_fv0 - 360.0f;
+    angle = *outPitch;
+    if (angle > 180.0f) {
+        *outPitch = angle - 360.0f;
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_64120/func_15038620.s")
-Game64120Entry *func_15039A54(s32 arg0, s32 arg1) {
-    return &D_80098068[arg1];
+Game64120Entry *func_15039A54(s32 unused, s32 index) {
+    return &D_80098068[index];
 }
 void func_15039A78(f32 *angle, f32 *elevation, f32 *unclampedAngle, f32 *unclampedElevation,
                    f32 resetAngle, f32 resetElevation, s32 actorIndex) {
