@@ -586,7 +586,7 @@ void func_15070D00(s32);
 void func_15070D24(s32);
 #endif
 #ifndef PROTO_SKIP_func_15070F60
-void func_15070F60(s32);
+void func_15070F60(u8);
 #endif
 #ifndef PROTO_SKIP_func_15071230
 void func_15071230(s32);

@@ -117,7 +117,7 @@ void func_1506AF74(void) {
     actorStartAnimation(currentActor, 0x38, 1.0f, 5.0f, 0.0f, 0.0f, 0);
 }
 extern u8 *currentActor;
-extern s32 actors;
+extern struct127 actors[];
 void func_1507D4F8(s32 arg0);
 extern void actorStartAnimation(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 
@@ -202,7 +202,7 @@ void func_1506B2BC(void) {
 
     temp_v0 = findFirstOwnedActor(currentActor);
     if (temp_v0 != 0) {
-        base = (Game981E0ActorRecord *)&actors;
+        base = (Game981E0ActorRecord *)actors;
         index = (temp_v0 - base) + 1;
         if (index == base->field_274) {
             ((Game981E0ActorRecord *)currentActor)->field_218 = 0;
@@ -217,7 +217,7 @@ void func_1506B368(void) {
 
 }
 void func_1506B370(void) {
-    func_1507D4F8((currentActor - (u8 *)&actors) / 0x32C);
+    func_1507D4F8((struct127 *)currentActor - actors);
     return;
 }
 void func_1506B3B0(void) {
@@ -236,8 +236,8 @@ void func_1506B3B8(void) {
 
     index = 0;
     diff = (s16)((((struct127 *)currentActor)->unk7A + (((struct127 *)currentActor)->unk1FD << 8))
-                 - yawFromXZDelta(((struct127 *)&actors)->x_position - ((struct127 *)currentActor)->x_position,
-                                  ((struct127 *)currentActor)->z_position - ((struct127 *)&actors)->z_position, 0));
+                 - yawFromXZDelta(actors[0].x_position - ((struct127 *)currentActor)->x_position,
+                                  ((struct127 *)currentActor)->z_position - actors[0].z_position, 0));
     sign = diff >> 8;
     absDiff = diff >> 8;
     if (sign & 0x80) {
@@ -865,10 +865,10 @@ void actorCmdSetOwnedActorFlags(void) {
     s32 i;
 
     for (i = 0; i < 25; i++) {
-        if (((struct127 *)&actors)[i].interaction_state != 0 && id == ((struct127 *)&actors)[i].unkAB
-            && currentActorIndex + 1 == ((struct127 *)&actors)[i].linkedActorSlot) {
-            ((struct127 *)&actors)[i].unk101 &= ~1;
-            ((struct127 *)&actors)[i].unk101 |= flag;
+        if (actors[i].interaction_state != 0 && id == actors[i].unkAB
+            && currentActorIndex + 1 == actors[i].linkedActorSlot) {
+            actors[i].unk101 &= ~1;
+            actors[i].unk101 |= flag;
             return;
         }
     }
@@ -1323,7 +1323,7 @@ void func_1506EA98(void) {
     if (holder->unk13C == 0) {
         return;
     }
-    actor = &((struct127 *)&actors)[index];
+    actor = &actors[index];
     if (actor->unk13D >= 100) {
         actor->unk13D = 0;
         actor->xz_velocity = 18.0f;
@@ -1356,13 +1356,13 @@ void func_1506EBC0(void) {
     if (((struct127 *)currentActor)->unk13C == 0) {
         return;
     }
-    if (((struct127 *)&actors)[index].unk13D >= 100) {
-        ((struct127 *)&actors)[index].linkedActorSlot = 0;
-        ((struct127 *)&actors)[index].unk13D = 0;
-        ((struct127 *)&actors)[index].xz_velocity = 0.0f;
-        ((struct127 *)&actors)[index].y_velocity = 0.0f;
-        ((struct127 *)&actors)[index].gravity = 6.0f;
-        ((struct127 *)&actors)[index].fallStartY = 1000000.0f;
+    if (actors[index].unk13D >= 100) {
+        actors[index].linkedActorSlot = 0;
+        actors[index].unk13D = 0;
+        actors[index].xz_velocity = 0.0f;
+        actors[index].y_velocity = 0.0f;
+        actors[index].gravity = 6.0f;
+        actors[index].fallStartY = 1000000.0f;
     }
     ((struct127 *)currentActor)->unk13C = 0;
 }
@@ -2010,27 +2010,20 @@ void func_151C9740(u8 *arg0, u8 arg1, s32 arg2);
 void func_150701F4(s32 unused) {
     func_151C9740(currentActor, 0xFF, 1);
 }
-typedef struct {
-    u8 type;
-    s8 neg_one;
-    s16 lifetime;
-    s8 zero;
-} Game981E0Descriptor;
-
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_15070224(s32 unused) {
-    Game981E0Descriptor descriptor;
+    GameLightDescriptor descriptor;
     s32 position[3];
 
-    descriptor.type = 3;
-    descriptor.neg_one = -1;
+    descriptor.flags = 3;
+    descriptor.updateIndex = -1;
     descriptor.lifetime = (randomU32() % 5U) + 4;
-    descriptor.zero = 0;
+    descriptor.typeIndex = 0;
     position[0] = (s32)*(f32 *)(currentActor + 0x14);
     position[1] = (s32)*(f32 *)(currentActor + 0x18);
     position[2] = (s32)*(f32 *)(currentActor + 0x1C);
-    lightEffectCreate((u8 *)&descriptor, position,
+    lightEffectCreate(&descriptor, position,
                   (randomU32() % 3U) + 4,
                   0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 1);
 }
@@ -2040,7 +2033,7 @@ typedef struct Game981E0CopiedVector {
 
 s32 *findFirstActiveOwnedActor();
 void func_1506CE6C(void);
-void matrixTransformOffsets(s32 *, s32 *, s32, s32);
+void matrixTransformOffsets(f32 **, f32 **, s32, s32);
 void func_151C1860(void *, u8, s32);
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
 extern Game981E0CopiedVector D_80099B70, D_80099B7C;
@@ -2069,10 +2062,10 @@ void func_15070300(s32 arg0) {
         s32 index;
 
         mode = 1;
-        index = ((Game981E0ActorRecord *)currentActor - (Game981E0ActorRecord *)&actors) & 0xFF;
+        index = ((Game981E0ActorRecord *)currentActor - (Game981E0ActorRecord *)actors) & 0xFF;
         owner = currentActor;
         if (index < 2 && (slot = partnerActorIndex[index], active = 1, slot != 0)) {
-            partner = (u8 *)((Game981E0ActorRecord *)&actors + slot);
+            partner = (u8 *)((Game981E0ActorRecord *)actors + slot);
         } else {
             active = (*(u8 **)(owner + 0x31C))[0x197] != 0 ? 1 : 0;
         }
@@ -2117,7 +2110,7 @@ void func_15070300(s32 arg0) {
         ranges[1] = randomUnitFloat() * D_80099EA4 + D_80099EA8;
         inputPointer = input.values;
         outputPointer = transformed;
-        matrixTransformOffsets((s32 *)&inputPointer, (s32 *)&outputPointer,
+        matrixTransformOffsets(&inputPointer, &outputPointer,
                       *(s32 *)(currentActor + 0x1D4) + 0x100, 1);
         firstRandom = randomU32();
         secondRandom = randomU32();
@@ -2297,7 +2290,7 @@ void func_15070C40(u8 arg0) {
     position.unk4 = actor->y_position;
     position.unk8 = actor->z_position;
     func_15103E40(
-        actor->unk124 ? &((struct127 *)&actors)[actor->unk124 - 1] : actor,
+        actor->unk124 ? &actors[actor->unk124 - 1] : actor,
         actor, &position, arg0, 0, 0xFF, 0);
 }
 void func_15070CDC(s32 unused) {
@@ -2318,7 +2311,7 @@ void func_15070D24(s32 unused) {
     Game981E0CopiedVector second;
     f32 ranges[2];
     f32 transformed[3];
-    Game981E0Descriptor descriptor;
+    GameLightDescriptor descriptor;
     s32 position[3];
 
     input = D_80099B88;
@@ -2334,29 +2327,29 @@ void func_15070D24(s32 unused) {
                       randomU32() % 156U + 100,
                       randomUnitFloat() * 2496.0f + D_80099F2C,
                       (s32)transformed, 0xFF, 0, -1, 0xFF, 0);
-        descriptor.type = 3;
-        descriptor.neg_one = -1;
+        descriptor.flags = 3;
+        descriptor.updateIndex = -1;
         descriptor.lifetime = randomU32() % 6U + 10;
-        descriptor.zero = 0;
+        descriptor.typeIndex = 0;
         position[0] = (s32)transformed[0];
         position[1] = (s32)transformed[1];
         position[2] = (s32)transformed[2];
-        lightEffectCreate((u8 *)&descriptor, position,
+        lightEffectCreate(&descriptor, position,
                       randomU32() % 201U + 55,
                       0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 0);
     }
 }
-void func_15070F60(s32 arg0);
+void func_15070F60(u8 arg0);
 
 extern Game981E0CopiedVector D_80099BA0, D_80099BAC;
 void func_151D5334(f32 *, f32, f32, f32, s32, s32, s32);
 
-void func_15070F60(s32 arg0) {
+void func_15070F60(u8 arg0) {
     Game981E0CopiedVector input;
     Game981E0CopiedVector second;
     f32 ranges[2];
     f32 transformed[3];
-    Game981E0Descriptor descriptor;
+    GameLightDescriptor descriptor;
     s32 position[3];
 
     input = D_80099BA0;
@@ -2366,21 +2359,21 @@ void func_15070F60(s32 arg0) {
         ranges[0] = randomUnitFloat() * 180.0f + 150.0f;
         ranges[1] = 2.0f * randomUnitFloat() + 2.5f;
         matrixTransformOffset(input.values, transformed,
-                      *(s32 *)(currentActor + 0x1D4) + ((((u8 *)&arg0)[3] != 0 ? 1 : 2) << 6)); // FAKE: low byte of the s32 param home (lbu 155(sp) per use), stands in for a u8 parameter
-        func_15102B38((s32)currentActor, ((u8 *)&arg0)[3] != 0 ? 1 : 2, // FAKE: low byte of the s32 param home (lbu 155(sp) per use), stands in for a u8 parameter
+                      *(s32 *)(currentActor + 0x1D4) + ((arg0 ? 1 : 2) << 6));
+        func_15102B38((s32)currentActor, arg0 ? 1 : 2,
                       (s32)&input, (s32)&second, ranges,
                       randomU32() % 5U + 5,
                       randomU32() % 156U + 100,
                       randomUnitFloat() * 4000.0f + 4000.0f,
                       (s32)transformed, 0xFF, 0, -1, 0xFF, 0);
-        descriptor.type = 3;
-        descriptor.neg_one = -1;
+        descriptor.flags = 3;
+        descriptor.updateIndex = -1;
         descriptor.lifetime = randomU32() % 5U + 3;
-        descriptor.zero = 0;
+        descriptor.typeIndex = 0;
         position[0] = (s32)transformed[0];
         position[1] = (s32)transformed[1];
         position[2] = (s32)transformed[2];
-        lightEffectCreate((u8 *)&descriptor, position,
+        lightEffectCreate(&descriptor, position,
                       randomU32() % 201U + 55,
                       0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 0);
         func_151D5404(transformed, 506.0f, 1013.0f,
@@ -2576,21 +2569,25 @@ void func_15071888(s32 unused) {
     func_151D5714(currentActor, &D_800A1FB0, &D_800A1FBC, D_80088B90, D_80099F30, 0xFF, 1);
 }
 void func_151C329C(f32 *, u8, s32);
-extern s32 D_80099BB8;
+typedef union Game981E0JointSet {
+    s32 word;
+    u8 joints[4];
+} Game981E0JointSet;
+extern Game981E0JointSet D_80099BB8;
 extern f32 D_800A5480[];
 
 void func_150718E4(s32 unused) {
     struct {
-        s32 seed;
+        Game981E0JointSet joints;
         f32 vector[3];
     } packet;
 
-    packet.seed = D_80099BB8;
+    packet.joints = D_80099BB8;
     if ((*(s32 *)(currentActor + 0x1D4) != 0) ||
         ((*(u8 *)(currentActor + 0x74) & 0xF) == 0xF)) {
         matrixTransformOffset(&D_800A5480[0], packet.vector,
                       *(s32 *)(currentActor + 0x1D4) +
-                      (((u8 *)&packet.seed)[randomU32() & 3] << 6));
+                      (packet.joints.joints[randomU32() & 3] << 6));
         packet.vector[1] = *(f32 *)(currentActor + 0x180) + 20.0f;
         func_151C329C(packet.vector, 0xFF, 1);
     }
@@ -2625,8 +2622,8 @@ void func_15071A64(s32 unused) {
     if (!(randomU32() & 1) &&
         (*(s32 *)((u8 *)currentActor + 0x1D4) != 0) &&
         ((*(u8 *)((u8 *)currentActor + 0x74) & 0xF) != 0xF) &&
-        (*(u8 *)((u8 *)&actors + 0x104) != 0) &&
-        (*(u8 *)((u8 *)&actors + 0x1CA) > 0)) {
+        (actors[0].stunned != 0) &&
+        (actors[0].health > 0)) {
         collisionHitFromState(locals.packet, currentActor);
         matrixTransformOffset(&D_80099BBC, &locals.result,
                       *(s32 *)((u8 *)currentActor + 0x1D4) + 0x3C0);
@@ -2799,7 +2796,7 @@ void func_15071FDC(void) {
 
     visible = 1;
     mode = 0x194;
-    base = (Game981E0ActorRecord *)&actors;
+    base = (Game981E0ActorRecord *)actors;
     if (commandArg == 0) {
         found = -1;
         entry = base;
@@ -2864,10 +2861,10 @@ void *findOwnedActor(void *owner, s32 matchIndex) {
     s32 i;
     struct127 *actor;
 
-    id = ((struct127 *)owner - (struct127 *)&actors) + 1;
+    id = ((struct127 *)owner - actors) + 1;
     count = 0;
     for (i = 0; i < 25; i++) {
-        actor = &((struct127 *)&actors)[i];
+        actor = &actors[i];
         if (id == actor->linkedActorSlot) {
             if (count == matchIndex) {
                 return actor;
@@ -2983,9 +2980,9 @@ void actorCmdSpawnFromDescriptor(void) {
         actorDescriptors[index].field2 = 0;
         result = actorSpawnFromDescriptor(&actorDescriptors[index], index, 0, 0, 0);
         if (result != 0) {
-            actor = (Game72420Actor *)&actors + result - 1;
+            actor = (Game72420Actor *)actors + result - 1;
             if (actor != 0) {
-                actor->parent = ((Game72420Actor *)currentActor - (Game72420Actor *)&actors) + 1;
+                actor->parent = ((Game72420Actor *)currentActor - (Game72420Actor *)actors) + 1;
                 actor->parameter = parameter;
                 if (enabled != 0) {
                     actor->mode = 0;
@@ -2998,7 +2995,7 @@ void actorCmdSpawnFromDescriptor(void) {
                 actor->y = ((Game72420Actor *)currentActor)->y;
                 actor->z = ((Game72420Actor *)currentActor)->z;
                 if (multiplayerActive != 0 && ((Game72420Actor *)currentActor)->kind == 0x53) {
-                    ((Game72420Actor *)currentActor)->child = actor - (Game72420Actor *)&actors;
+                    ((Game72420Actor *)currentActor)->child = actor - (Game72420Actor *)actors;
                 }
                 if (currentLevel == 0x3F && actor->kind == 0x16) {
                     actor->flags |= 2;
@@ -3019,7 +3016,7 @@ void func_1507266C(void) {
     u8 *actor;
     ActorSlot *slots;
 
-    slots = (ActorSlot *)&actors;
+    slots = (ActorSlot *)actors;
     if ((multiplayerActive == 0) && (*(u8 *)((u8 *)currentActor + 0x222) == 0)) {
         return;
     }
@@ -3045,11 +3042,11 @@ void func_15072740(void);
 
 void func_15072740(void) {
     s32 value = commandArg >> 16;
-    u8 *record = (u8 *)&actors + currentActor[0x222] * 0x32C;
+    struct127 *record = &actors[((struct127 *)currentActor)->unk222];
 
-    record[0x65] = currentActorIndex + 1;
-    *(s32 *)(record + 0x5C) = value;
-    record[0x101] = 4;
+    record->linkedActorSlot = currentActorIndex + 1;
+    record->unk5C = value;
+    record->unk101 = 4;
 }
 extern f32 D_80099F4C;
 
@@ -3062,10 +3059,10 @@ void func_150727F0(void) {
     s32 i;
 
     for (i = 0; i < 25; i++) {
-        if (((struct127 *)&actors)[i].interaction_state != 0
-            && currentActorIndex + 1 == ((struct127 *)&actors)[i].linkedActorSlot) {
-            ((struct127 *)&actors)[i].unk218 = 0;
-            ((struct127 *)&actors)[i].unk232 = commandArg;
+        if (actors[i].interaction_state != 0
+            && currentActorIndex + 1 == actors[i].linkedActorSlot) {
+            actors[i].unk218 = 0;
+            actors[i].unk232 = commandArg;
         }
     }
 }
@@ -3335,7 +3332,6 @@ u8 *func_15073118(u8 *owner, s32 jointIndex, s32 arg2, f32 localX, f32 localY,
     u8 *transform;
     f32 x, y, z;
     s32 i;
-    u32 angle;
 
     actor = actorAllocateSlot();
     *(f32 *)(actor + 0x24) = arg9;
@@ -3357,9 +3353,7 @@ u8 *func_15073118(u8 *owner, s32 jointIndex, s32 arg2, f32 localX, f32 localY,
     *(f32 *)(actor + 0x14) = x;
     *(f32 *)(actor + 0x18) = y;
     *(f32 *)(actor + 0x1C) = z;
-    angle = (u16)((f32)(u32)*(u16 *)(owner + 0x7A) + angleOffset * D_8009A098); // FAKE: (u16) narrowing burns one ugen ring temp before the later li temps
-    *(s16 *)(actor + 0x7A) = angle;
-    *(s16 *)(actor + 0x76) = angle;
+    *(u16 *)(actor + 0x76) = *(u16 *)(actor + 0x7A) = (f32)(u32)*(u16 *)(owner + 0x7A) + angleOffset * D_8009A098;
     *(s32 *)actor = 0x21;
     actor[0x125] = 0xFF;
     *(s32 *)(actor + 0xF8) = 2;
@@ -3376,7 +3370,7 @@ u8 *func_15073118(u8 *owner, s32 jointIndex, s32 arg2, f32 localX, f32 localY,
     if (arg2 == 0x1F) *(f32 *)(actor + 0xC8) = 10.0f;
     *(s16 *)(actor + 0x278) = arg2;
     actor[5] = 5;
-    actor[0x3B] = 0xFFU - ((s32)(actor - (u8 *)&actors) / 812); // FAKE: unsigned 255 merges the two 255 constants into one coloured v1 (Q1243)
+    actor[0x3B] = 0xFFU - ((struct127 *)actor - actors); // FAKE: unsigned 255 merges the two 255 constants into one coloured v1 (Q1243)
     actorStartActionList((s32)actor, arg2, 1.0f, 0);
     for (i = 0; i <= maxPlayerIndex; i++) {
         *(s32 *)(actor + 0x304 + i * 4) = (s32)func_1515D480(1);
@@ -3426,7 +3420,7 @@ void func_1507342C(void) {
 
         hit = 0;
         target = *(u8 **)(currentActor + 0x318);
-        if (actorJointPointWithinAngle((currentActor - (u8 *)&actors) / 0x32C, 0x17, 0x17,
+        if (actorJointPointWithinAngle((struct127 *)currentActor - actors, 0x17, 0x17,
                           *(f32 *)(target + 0x2F8), *(f32 *)(target + 0x2FC), *(f32 *)(target + 0x300),
                           &dist, 30.0f, 0, 0) != 0 &&
             randomU32() % 1000 < 200) {
@@ -3480,21 +3474,21 @@ void func_1507342C(void) {
 /* Call context: actorStartAnimation: unique active project prototype */
 
 void func_150738E8(void) {
-    void *record;
+    struct127 *record;
     u8 index;
 
-    index = *(u8 *)((u8 *)currentActor + 0x13C) - 0x64;
-    if (*(u8 *)((u8 *)currentActor + 0x13C) != 0) {
-        *(u8 *)((u8 *)currentActor + 0x13C) = 0U;
-        record = (index * 0x32C) + (u8 *)&actors;
-        *(s32 *)((u8 *)record + 0xF8) = 0x8200;
-        *(s8 *)((u8 *)record + 0x13D) = 0;
-        *(u16 *)((u8 *)record + 0x76) = *(u16 *)(currentActor + 0x7A);
-        *(s8 *)((u8 *)record + 0x65) = 0;
-        *(s8 *)((u8 *)record + 0x232) = 6;
-        *(s32 *)((u8 *)record + 0x218) = 0;
-        *(s8 *)((u8 *)record + 0x104) = 0;
-        *(u16 *)((u8 *)record + 0x7A) = 0xE000;
+    index = ((struct127 *)currentActor)->unk13C - 0x64;
+    if (((struct127 *)currentActor)->unk13C != 0) {
+        ((struct127 *)currentActor)->unk13C = 0U;
+        record = &actors[index];
+        record->unkF8 = 0x8200;
+        record->unk13D = 0;
+        record->movingAngle = ((struct127 *)currentActor)->unk7A;
+        record->linkedActorSlot = 0;
+        record->unk232 = 6;
+        record->unk218 = NULL;
+        record->stunned = 0;
+        record->unk7A = 0xE000;
         actorStartAnimation(currentActor, 0x97, 1.0f, 5.0f, 0.0f, 0.0f, 0);
     }
 }
@@ -3527,17 +3521,17 @@ void func_15073A50(void) {
 
     parent = currentActor;
     index = parent[0x124];
-    if (((Game981E0ActorRecord *)&actors + index)->field_65 != 0) {
+    if (((Game981E0ActorRecord *)actors + index)->field_65 != 0) {
         flags = commandArg;
         parent[0x13C] = 0;
-        ((Game981E0ActorRecord *)&actors + index)->field_125 = 0;
-        func_1505D024((Game981E0ActorRecord *)&actors + index, commandArg & 0xFF00FF, 0, currentActorIndex);
-        ((Game981E0ActorRecord *)&actors + index)->field_1CC = D_8009A0D8;
+        ((Game981E0ActorRecord *)actors + index)->field_125 = 0;
+        func_1505D024((Game981E0ActorRecord *)actors + index, commandArg & 0xFF00FF, 0, currentActorIndex);
+        ((Game981E0ActorRecord *)actors + index)->field_1CC = D_8009A0D8;
         if (flags & 0x40000000) {
-            ((Game981E0ActorRecord *)&actors + index)->field_1CC = *(f32 *)(currentActor + 0x18);
+            ((Game981E0ActorRecord *)actors + index)->field_1CC = *(f32 *)(currentActor + 0x18);
         }
-        ((Game981E0ActorRecord *)&actors + index)->field_125 = 0x14;
-        ((Game981E0ActorRecord *)&actors + index)->field_76 = *(u16 *)(currentActor + 0x7A) + flags;
+        ((Game981E0ActorRecord *)actors + index)->field_125 = 0x14;
+        ((Game981E0ActorRecord *)actors + index)->field_76 = *(u16 *)(currentActor + 0x7A) + flags;
     }
 }
 void func_15073B38(void) {
@@ -3558,7 +3552,7 @@ void func_15073C48(void) {
 void func_15073C50(void) {
     struct127 *actor = (struct127 *)currentActor;
 
-    actor->unk224 = (s32)(((struct127 *)&actors)[actor->unk222].y_position + commandArg);
+    actor->unk224 = (s32)(actors[actor->unk222].y_position + commandArg);
 }
 /* Call context: findActorById: unique active project prototype */
 struct127 *findActorById(s32);
@@ -3685,7 +3679,7 @@ void actorCmdApplyDamage(void)
   }
   else
   {
-    new_var = (struct127 *)&actors;
+    new_var = actors;
     if (((struct127 *)currentActor)->unk13C != 0)
     {
       target = new_var;
@@ -3725,7 +3719,7 @@ void func_150747E4(void) {
     if (slot != 0) {
         struct127 *linked;
         index--;
-        linked = &((struct127 *)&actors)[index];
+        linked = &actors[index];
         linked->unk232 = commandArg;
         linked->unk218 = 0;
     }
@@ -3766,7 +3760,7 @@ void func_1507490C(void) {
     struct127 *actor;
 
     index = ((struct127 *)currentActor)->unk13C - 100;
-    actor = &((struct127 *)&actors)[index];
+    actor = &actors[index];
     if (((struct127 *)currentActor)->unk13C != 0) {
         if (actor->unk13D >= 100) {
             actor->unk232 = commandArg;
@@ -3785,7 +3779,7 @@ void func_15074980(void) {
 
     range = commandArg * 8;
     for (i = 0; i < playerActorCount; i++) {
-        actor = &((struct127 *)&actors)[i];
+        actor = &actors[i];
         if (actorDistance3D(currentActor, actor) < range) {
             playerData = actor->playerData;
             if (playerData != 0) {
@@ -3820,7 +3814,7 @@ void func_15074A94(void) {
     f32 var_f2;
     f32 *new_var = &D_8009A0F4;
 
-    distance = actorDistance3D((struct127 *)&actors, currentActor);
+    distance = actorDistance3D(actors, currentActor);
     if (((struct127 *)currentActor)->unk148 < D_8009A0E8) {
         ((struct127 *)currentActor)->unk148 = ((struct127 *)currentActor)->unk154;
     }
@@ -3936,12 +3930,12 @@ void func_15074C80(Game981E0BeamActor *arg0, Game981E0BeamEvent *arg1, s32 arg2)
 void func_15074DEC(u8 *arg0, s32 unusedA, s32 unusedB) {
     *(s32 *)(arg0 + 0x2E8) = 1;
 }
-void func_1516FE1C(s32, s32, s32, s32);
+void func_1516FE1C(s32, s32, u8, s32);
 void *func_1518D1C0(void *, s16, s16, u8, u8, s32, void *);
 extern u8 D_80099C1C;
 
 void func_15074E04(s32 unusedA, void *arg1, s32 unusedB) {
-    func_1516FE1C(((u8 *)arg1 - (u8 *)&actors) / 0x32C, 0xB4, 0xFF, 0);
+    func_1516FE1C((struct127 *)arg1 - actors, 0xB4, 0xFF, 0);
     func_1518D1C0(arg1, 0xB, 0, 1, 0xFF, 0, &D_80099C1C);
 }
 
@@ -3983,8 +3977,6 @@ void func_15194408(s32, s32);
 extern f32 D_8009A108;
 extern f32 D_8009A10C;
 extern f32 D_8009A110;
-f32 sqrtf(f32);
-#pragma intrinsic(sqrtf)
 void func_15074F48(void *arg0, void *arg1, s32 unused) {
     f32 temp_fa0;
     f32 temp_fa1;
@@ -4042,12 +4034,12 @@ extern u8 D_800CC335;
 extern s32 D_800CC5FC;
 
 s32 *findFirstActiveOwnedActor(s32 owner) {
-    u8 *p;
+    struct127 *p;
     s32 i;
 
-    p = (u8 *)&actors;
-    for (i = 0; i < 26; i++, p += 0x32C) {
-        if ((*(s32 *)p != 0) && (p[4] != 0xFF) && ((((owner - (s32)&actors) / 0x32C) + 1) == p[0x65])) {
+    p = actors;
+    for (i = 0; i < 26; i++, p++) {
+        if ((p->interaction_state != 0) && (p->id != 0xFF) && (p->linkedActorSlot == ((struct127 *)owner - actors) + 1)) {
             return (s32 *)p;
         }
     }
