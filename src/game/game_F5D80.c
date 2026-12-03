@@ -1,4 +1,5 @@
 #include "types.h"
+#include <PR/gbi.h>
 #include "game_functions.h"
 #include "game_view.h"
 
@@ -7,7 +8,6 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_radial_composite_effect.md
  *
  * TODO: Implement these source-unit functions:
- * - func_150C88D0
  * - func_150C8A68
  * - func_150C8DB8
  * - func_150CA150
@@ -20,47 +20,38 @@ f32 func_15047D60(f32);
 f32 func_15047C00(f32);
 extern f32 D_800A0528;
 
-typedef struct D8J88D0Desc {
+typedef struct GameF5D80RadialDesc {
     u8 pad0[0x14];
     s32 count;
-} D8J88D0Desc;
+} GameF5D80RadialDesc;
 
-void *func_150C88D0(u8 *arg0, s32 arg1, u8 arg2, s32 arg3) {
-    D8J88D0Desc *desc = (D8J88D0Desc *)arg0;
-    f32 zero;
+void *func_150C88D0(GameF5D80RadialDesc *desc, s32 arg1, u8 arg2, s32 arg3) {
     u8 *effect;
     s32 index;
-    s32 offset;
 
-    effect = func_15167A68(0x31, arg3, (u32)arg1 + (desc->count * 8) + ((desc->count * 5U) << 5) + 0x408, // FAKE: (u32) deepens arg1's cfe subtree so it is the first addu operand (Q0943)
+    effect = func_15167A68(0x31, arg3, arg1 + 0x368 + desc->count * 8 + (desc->count + 1) * 5 * sizeof(Vtx) * 2,
                            1, arg2, 1);
     if (effect == 0) {
         return 0;
     }
-    func_10022EC0(effect + 0x10, arg0, 0x30);
+    func_10022EC0(effect + 0x10, desc, 0x30);
     *(u8 **)(effect + 0x360) = effect + 0x368;
     *(s32 *)(effect + 0x54) = (s32)effect + desc->count * 8 + 0x368;
-    zero = 0.0f;
-    *(s32 *)(effect + 0x58) = (s32)effect + desc->count * 8 + ((desc->count * 5U) << 4) + 0x3B8;
-    *(s32 *)(effect + 0x364) = (s32)effect + desc->count * 8 + ((desc->count * 5U) << 5) + 0x408;
-    *(f32 *)(effect + 0x40) = zero;
-    *(f32 *)(effect + 0x44) = zero;
+    *(s32 *)(effect + 0x58) = (s32)effect + desc->count * 8 + 0x368 + (desc->count + 1) * 5 * sizeof(Vtx);
+    *(s32 *)(effect + 0x364) = (s32)effect + desc->count * 8 + 0x368 + (desc->count + 1) * 5 * sizeof(Vtx) * 2;
+    *(f32 *)(effect + 0x40) = 0.0f;
+    *(f32 *)(effect + 0x44) = 0.0f;
     *(f32 *)(effect + 0x48) = D_800A0528 / (f32)*(s32 *)(effect + 0x24);
-    *(f32 *)(effect + 0x50) = zero;
+    *(f32 *)(effect + 0x50) = 0.0f;
     *(s16 *)(effect + 0x4C) = *(s16 *)(effect + 0x28);
     index = 0;
-    offset = 0;
     {
-        f32 angle = zero;
+        f32 angle = 0.0f;
 
-        if (*(s32 *)(effect + 0x24) > 0) {
-            do {
-                *(f32 *)(*(u8 **)(effect + 0x360) + offset) = func_15047D60(angle);
-                *(f32 *)(*(u8 **)(effect + 0x360) + offset + 4) = func_15047C00(angle);
-                index++;
-                offset += 8;
-                angle += *(f32 *)(effect + 0x48);
-            } while (index < *(s32 *)(effect + 0x24));
+        for (; index < *(s32 *)(effect + 0x24); index++) {
+            (*(f32 **)(effect + 0x360))[index * 2] = func_15047D60(angle);
+            (*(f32 **)(effect + 0x360))[index * 2 + 1] = func_15047C00(angle);
+            angle += *(f32 *)(effect + 0x48);
         }
     }
     return effect;
@@ -192,13 +183,13 @@ typedef struct GameF5D80Emitter {
 } GameF5D80Emitter;
 
 f32 randomUnitFloat(void);
-void *func_15130374(s32, u8, s32, u8, s32);
+void *func_15130374(void *, u8, s32, u8, s32);
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 extern f32 D_800A0570, D_800A0574, D_800A0578, D_800A057C;
 
 void func_150C99B4(GameF5D80Emitter *arg0, GameF5D80Vector *arg1, u8 arg2, s32 arg3) {
     GameF5D80Particle packet;
-    f32 fraction;
+    s32 pad;
     s16 angle;
     f32 magnitude;
     s32 flip0;
@@ -238,10 +229,9 @@ void func_150C99B4(GameF5D80Emitter *arg0, GameF5D80Vector *arg1, u8 arg2, s32 a
     packet.field62 = -1;
     packet.field63 = -1;
     angle = randomU32() % 11U - 18;
-    fraction = randomUnitFloat();
-    magnitude = (f32)fraction * (arg0->scale * D_800A0578) + arg0->scale * D_800A057C;
+    magnitude = randomUnitFloat() * (arg0->scale * D_800A0578) + arg0->scale * D_800A057C;
     yawPitchRadiusToVector(arg2, angle, magnitude, &packet.direction);
-    func_15130374((s32)&packet, 1, 0, arg0->mode, arg0->group);
+    func_15130374(&packet, 1, 0, arg0->mode, arg0->group);
 }
 typedef struct GameF5D80Actor {
     s32 active;
@@ -277,7 +267,6 @@ typedef struct GameF5D80Wave {
     f32 radius;
 } GameF5D80Wave;
 extern u8 actors[];
-extern u8 D_800D121C[];
 s32 func_1505D024(void *, s32, u16, s32);
 f32 sqrtf(f32);
 __pragma(1, sqrtf);
@@ -360,7 +349,7 @@ void func_150C9DC4(GameF5D80Emitter *arg0, GameF5D80Vector *arg1,
     packet.field4 = D_800A0580;
     packet.rotationRate[1] = 0.0f;
     packet.field0 = 1.0f;
-    yawPitchRadiusToVector(arg2, (s16)((randomU32() % 26U) - 0x2D),
+    yawPitchRadiusToVector(arg2, (randomU32() % 26U) - 0x2D,
                  ((randomUnitFloat() * 81.0f) + 60.0f) * arg0->scale * D_800A0584,
                  packet.velocity);
     packet.rotationRate[0] = ((randomUnitFloat() * 260.0f) + -130.0f) * D_800A0588;
@@ -401,45 +390,42 @@ s32 func_150CA07C(void *arg0) {
     return 1;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_F5D80/func_150CA150.s")
-void func_1514C678(f32, f32, s32, f32, s32, s32, s32, s32, s32, f32, s32, s32);
+void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, s32, u8);
 
-void func_150CA930(void *arg0) {
-    s16 sp3E;
+void func_150CA930(f32 *position) {
+    s16 count;
 
-    sp3E = (s16)((randomU32() % 21U) + 0xA);
-    func_1514C678(*(f32 *)((u8 *)arg0 + 0),
-                  *(f32 *)((u8 *)arg0 + 4),
-                  *(s32 *)((u8 *)arg0 + 8),
+    count = (randomU32() % 21U) + 0xA;
+    func_1514C678(position[0], position[1], position[2],
                   (randomUnitFloat() * 59.0f) + 170.0f,
-                  0, 0xFF, (s32)sp3E, 0x13, 0, 0.0f, 0, 0xFF);
+                  0, 0xFF, count, 0x13, 0, 0.0f, 0, 0xFF);
 }
 s32 func_150CA9D0(void *arg0) {
-    s16 temp_v0;
-    s32 temp_v1;
+    s16 remaining;
+    s32 fade;
 
-    temp_v0 = *(s16 *)((u8 *)arg0 + 0x1C);
-    if (temp_v0 < 0x20) {
-        temp_v1 = temp_v0 * 8;
-        if (temp_v1 < (s32) *(u8 *)((u8 *)arg0 + 0x28)) {
-            *(u8 *)((u8 *)arg0 + 0x28) = (u8) temp_v1;
+    remaining = *(s16 *)((u8 *)arg0 + 0x1C);
+    if (remaining < 0x20) {
+        fade = remaining * 8;
+        if (fade < *(u8 *)((u8 *)arg0 + 0x28)) {
+            *(u8 *)((u8 *)arg0 + 0x28) = fade;
         }
     }
     return 1;
 }
 
 
-void *func_15130374(s32, u8, s32, u8, s32);
 extern f32 D_800A05AC, D_800A05B0, D_800A05B4, D_800A05B8;
 
 s32 func_150CAA04(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
-                   s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
-                   s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14) {
-    void *temp_v0;
+                   s32 arg5, s32 arg6, s32 arg7, s16 arg8, s32 arg9,
+                   s32 arg10, s32 arg11, s32 arg12, s32 arg13, u8 arg14) {
+    void *particle;
     GameF5D80Particle packet;
     f32 size;
-    f32 sp2C;
+    f32 damping;
     f32 fraction;
-    u32 sp24;
+    u32 random;
 
     packet.field1D = 0x29;
     packet.kind = 0xE03;
@@ -465,9 +451,9 @@ s32 func_150CAA04(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.position.values[2] = arg4;
     packet.size0 = size;
     packet.size1 = size;
-    sp24 = randomU32();
+    random = randomU32();
     fraction = randomUnitFloat();
-    yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16) ((sp24 % 12U) - 0x15), ((fraction * 300.0f) + 498.0f) * D_800A05B0, &packet.direction);
+    yawPitchRadiusToVector(arg8, (random % 12U) - 0x15, ((fraction * 300.0f) + 498.0f) * D_800A05B0, &packet.direction);
     packet.flags58 = 0xE05;
     packet.field54 = 0.0f;
     if (randomU32() & 1) {
@@ -482,10 +468,10 @@ s32 func_150CAA04(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field20 = 0xA;
     packet.field22 = 0x20;
     packet.field24 = D_800A05B4;
-    sp2C = D_800A05B8;
-    temp_v0 = func_15130374((s32) &packet, 1U, 4, ((u8 *)&arg14)[3], 1);
-    if (temp_v0 != 0) {
-        func_10022EC0((u8 *)temp_v0 + 0xA8, &sp2C, 4U);
+    damping = D_800A05B8;
+    particle = func_15130374(&packet, 1, 4, arg14, 1);
+    if (particle != NULL) {
+        func_10022EC0((u8 *)particle + 0xA8, &damping, 4);
     }
     return 1;
 }
@@ -555,8 +541,8 @@ extern f32 D_800A05BC, D_800A05C0, D_800A05C4, D_800A05C8;
 extern f32 D_800A05CC, D_800A05D0, D_800A05D4, D_800A05D8;
 
 s32 func_150CADD0(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
-                   s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
-                   s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14) {
+                   s32 arg5, s32 arg6, s32 arg7, s16 arg8, s32 arg9,
+                   s32 arg10, s32 arg11, s32 arg12, s32 arg13, u8 arg14) {
     GameF5D80EffectPacket packet;
     f32 fraction;
     u32 random;
@@ -573,7 +559,7 @@ s32 func_150CADD0(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field4 = D_800A05BC;
     random = randomU32();
     fraction = randomUnitFloat();
-    yawPitchRadiusToVector(((s16 *)&arg8)[1], (s16)((random % 21U) - 0x28),
+    yawPitchRadiusToVector(arg8, (random % 21U) - 0x28,
                  ((fraction * 204.0f) + 500.0f) * D_800A05C0, &packet.field34);
     packet.field40 = ((randomUnitFloat() * 260.0f) + -130.0f) * D_800A05C4;
     packet.field48 = ((randomUnitFloat() * 260.0f) + -130.0f) * D_800A05C8;
@@ -598,7 +584,7 @@ s32 func_150CADD0(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4,
     packet.field70 = 0;
     packet.field72 = 0x20;
     packet.field74 = 7;
-    effectSpawn(&packet, 3, 0xFF, 0, ((u8 *)&arg14)[3], 0);
+    effectSpawn(&packet, 3, 0xFF, 0, arg14, 0);
     return 1;
 }
 s32 func_150CB008(void *arg0) {
