@@ -681,9 +681,11 @@ WORD = re.compile(r"\w+")
 COMMENT_LINE = ("//", "/*", "*")
 
 
-def check_enum_names(name, consts):
+def check_enum_names(name, consts, creating=True):
     """Refuse an enum name or constants breaking the naming rules. Constants are not `check_name`d: its
-    hex-run rule would refuse upper-case words such as FADE."""
+    hex-run rule would refuse upper-case words such as FADE. `creating` is false when the enum is already
+    declared (reuse): the constants of a landed, identical enum keep their spelling, so the creation-only
+    "spells its value" check is skipped for them."""
     if not ENUM_NAME.fullmatch(name):
         raise Refuse(f"enum name not CamelCase: {name}")
     check_name(name)
@@ -692,7 +694,7 @@ def check_enum_names(name, consts):
             raise Refuse(f"constant not UPPER_CASE with `_`: {c}")
         for part in c.split("_"):
             m = CONST_HEX_SEG.fullmatch(part)
-            if (part.isdigit() and int(part) == v) or (m and int(m.group(1), 16) == v):
+            if creating and ((part.isdigit() and int(part) == v) or (m and int(m.group(1), 16) == v)):
                 raise Refuse(f"constant spells its value: {c} = {v}")
             if part.startswith("UNK"):
                 raise Refuse(f"unk constant: {c}")
@@ -847,7 +849,9 @@ def enum_line(a, row, st):
     if target.startswith("include/proto/"):
         raise Refuse(f"target is a generated prototype header (tools/protos.py gen): {target}")
     consts = parse_consts(cspec)
-    check_enum_names(name, consts)
+    text = read(target)
+    reuse = bool(re.search(rf"\benum\s+{name}\s*\{{", text))
+    check_enum_names(name, consts, creating=not reuse)
     names = [name] + [c for c, _ in consts]
     if dup := [n for n in names if n in st["seen"]]:
         raise Refuse(f"{dup[0]} given twice in the batch")
@@ -858,8 +862,6 @@ def enum_line(a, row, st):
     if target not in st["tus"]:
         st["tus"][target] = target_tu(target)
     tu = st["tus"][target]
-    text = read(target)
-    reuse = bool(re.search(rf"\benum\s+{name}\s*\{{", text))
     if reuse:
         decl = next((c for c in clint.walk(tu.cursor) if c.kind == CursorKind.ENUM_DECL and c.spelling == name
                      and c.is_definition() and clint.same_file(c, target)), None)
