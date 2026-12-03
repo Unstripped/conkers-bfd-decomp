@@ -43,15 +43,15 @@ void func_150B3DD0(void) {
     func_151494E0(&packet.value, 0x18);
 }
 
-void func_150B3E74(GameE1280State *arg0) {
-    func_1000FC18(0x221, (s16)(s32)arg0->x, (s16)(s32)arg0->y,
-                  (s16)(s32)arg0->z, 0xFA0);
-    func_151478F4(arg0);
+void func_150B3E74(GameE1280State *effect) {
+    func_1000FC18(0x221, (s16)(s32)effect->x, (s16)(s32)effect->y,
+                  (s16)(s32)effect->z, 0xFA0);
+    func_151478F4(effect);
 }
-void func_150B3EE8(GameE1280State *arg0) {
-    func_1000FC18(0x221, (s16)(s32)arg0->x, (s16)(s32)arg0->y,
-                  (s16)(s32)arg0->z, 0xFA0);
-    func_15147928(arg0);
+void func_150B3EE8(GameE1280State *effect) {
+    func_1000FC18(0x221, (s16)(s32)effect->x, (s16)(s32)effect->y,
+                  (s16)(s32)effect->z, 0xFA0);
+    func_15147928(effect);
 }
 void *func_10022EC0(void *, const void *, u32);
 void *func_15147A80(void *, void *, s32, s32, s32, s32, s32, s32, s32, u8, s32);
@@ -73,7 +73,7 @@ typedef struct {
     u8 color;
 } GameE1280Packet;
 
-void *func_150B3F5C(u8 *arg0, Vec3f *arg1, s16 arg2) {
+void *func_150B3F5C(u8 *arg0, Vec3f *arg1, s16 color) {
     Vec3f *position = arg1;
     GameE1280Packet packet;
     void *result;
@@ -81,7 +81,7 @@ void *func_150B3F5C(u8 *arg0, Vec3f *arg1, s16 arg2) {
     func_10022EC0(&packet, arg0, 0x40);
     packet.flag_a = 0;
     packet.zero_a = 0.0f;
-    packet.color = arg2;
+    packet.color = color;
     packet.subtype = 2;
     packet.mode = 0x1F4;
     packet.combined = *(f32 *)(arg0 + 0x18) + *(f32 *)(arg0 + 0x14);
@@ -136,23 +136,23 @@ typedef struct GameE1280TimedObject {
 extern f32 frameDelta;
 extern s32 frameTicks;
 
-s32 func_150B40E8(GameE1280TimedObject *arg0) {
-    GameE1280TimedState *state = arg0->state;
-    GameE1280TimedEntry *entries = arg0->entries;
+s32 func_150B40E8(GameE1280TimedObject *effect) {
+    GameE1280TimedState *state = effect->state;
+    GameE1280TimedEntry *entries = effect->entries;
     GameE1280TimedEntry *entry;
     s32 index;
     s32 expired;
 
-    if (arg0->count < 2 && (state->flags1C & 1)) {
+    if (effect->count < 2 && (state->flags1C & 1)) {
         return 0;
     }
-    index = arg0->head;
-    if (index != arg0->tail) {
+    index = effect->head;
+    if (index != effect->tail) {
         do {
             index--;
             expired = 0;
             if (index < 0) {
-                index = arg0->capacity - 1;
+                index = effect->capacity - 1;
             }
             entry = (GameE1280TimedEntry *)((u8 *)entries + index * 0x24);
             entry->state1C = 0xFF;
@@ -165,23 +165,23 @@ s32 func_150B40E8(GameE1280TimedObject *arg0) {
             entry->position.y += entry->velocity10 * frameDelta;
             entry->position.z += entry->velocity14 * frameDelta;
             entry->velocity18 += state->speed28 * frameDelta;
-            if (expired != 0 && index != arg0->tail) {
+            if (expired != 0 && index != effect->tail) {
                 do {
-                    arg0->tail = arg0->tail + 1;
-                    if (arg0->tail == arg0->capacity) {
-                        arg0->tail = 0;
+                    effect->tail = effect->tail + 1;
+                    if (effect->tail == effect->capacity) {
+                        effect->tail = 0;
                     }
-                    arg0->count--;
-                } while (index != arg0->tail);
+                    effect->count--;
+                } while (index != effect->tail);
             }
-        } while (index != arg0->tail);
+        } while (index != effect->tail);
     }
-    if (arg0->count > 0) {
-        arg0->output = ((GameE1280TimedEntry *)((u8 *)entries + arg0->tail * 0x24))->position;
+    if (effect->count > 0) {
+        effect->output = ((GameE1280TimedEntry *)((u8 *)entries + effect->tail * 0x24))->position;
     } else {
-        arg0->output.x = 0.0f;
-        arg0->output.y = 0.0f;
-        arg0->output.z = 0.0f;
+        effect->output.x = 0.0f;
+        effect->output.y = 0.0f;
+        effect->output.z = 0.0f;
     }
     return 1;
 }
@@ -307,13 +307,13 @@ s32 func_150B4294(T1CEmitter *arg0) {
     return 1;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_E1280/func_150B4710.s")
-void func_150B5060(void *arg0) {
-    void *temp_v0;
+void func_150B5060(void *effect) {
+    void *state;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x98);
-    *(s8 *)((u8 *)arg0 + 0x30) = 0;
-    *(u16 *)((u8 *)arg0 + 0x1E) = (u16) (*(u16 *)((u8 *)arg0 + 0x1E) & 0xFFFD);
-    *(u8 *)((u8 *)temp_v0 + 0x1C) = (u8) (*(u8 *)((u8 *)temp_v0 + 0x1C) | 1);
+    state = *(void **)((u8 *)effect + 0x98);
+    *(s8 *)((u8 *)effect + 0x30) = 0;
+    *(u16 *)((u8 *)effect + 0x1E) = (u16) (*(u16 *)((u8 *)effect + 0x1E) & 0xFFFD);
+    *(u8 *)((u8 *)state + 0x1C) = (u8) (*(u8 *)((u8 *)state + 0x1C) | 1);
 }
 extern u8 D_8009FBF0[];
 
@@ -366,7 +366,7 @@ typedef struct GameE1280TrailPreset {
     s16 capacityRange;
 } GameE1280TrailPreset;
 
-void func_150B5088(void *arg0) {
+void func_150B5088(void *effect) {
     GameE1280TrailStyle style;
     u8 *state;
     GameE1280TrailHeader header;
@@ -383,7 +383,7 @@ void func_150B5088(void *arg0) {
     u8 angle2;
     GameE1280TrailPreset *preset;
 
-    state = *(u8 **)((u8 *)arg0 + 0x98);
+    state = *(u8 **)((u8 *)effect + 0x98);
     preset = (GameE1280TrailPreset *)(D_8009FBF0 + state[0x38] * 0x24);
     style.mode = 0;
     style.first = 1;
@@ -399,7 +399,7 @@ void func_150B5088(void *arg0) {
     parameters.color = state[0x24];
     parameters.flags = 8;
     parameters.alpha = (s8)*(s16 *)(state + 0x26);
-    header.position = *(Vec3f *)((u8 *)arg0 + 0x10);
+    header.position = *(Vec3f *)((u8 *)effect + 0x10);
     do {
         speed = randomUnitFloat() * preset->speedRange + preset->speed;
         angle1 = randomU32() % 256;
@@ -408,7 +408,7 @@ void func_150B5088(void *arg0) {
         sine1 = byteAngleSin(angle1);
         cosine2 = byteAngleSin(angle2 - 0x40);
         sine2 = byteAngleSin(angle2);
-        x = *(f32 *)(state + 0) + preset->radius * sine2 * cosine1;
+        x = *(f32 *)(state) + preset->radius * sine2 * cosine1;
         y = *(f32 *)(state + 4) - preset->radius * cosine2;
         z = *(f32 *)(state + 8) + preset->radius * sine2 * sine1;
         header.capacity = randomU32() % (u32)(preset->capacityRange + 1) + preset->capacity;
@@ -419,12 +419,12 @@ void func_150B5088(void *arg0) {
         parameters.velocity.y = speed * y;
         parameters.velocity.z = speed * z;
         func_15147DA0(&header, &parameters, 0, 1, 7, 0, 0, 0, 0, 0, 0,
-                     &style, 0, *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
+                     &style, 0, *(u8 *)((u8 *)effect + 0xC), *(u8 *)((u8 *)effect + 1));
         *(f32 *)(state + 0x54) -= 1.0f;
     } while (*(f32 *)(state + 0x54) > 1.0f);
 }
-void func_150B538C(void *arg0, s32 arg1, u8 arg2) {
-    if (arg2 == 5) {
-        func_150B5060(arg0);
+void func_150B538C(void *effect, s32 payload, u8 message) {
+    if (message == 5) {
+        func_150B5060(effect);
     }
 }
