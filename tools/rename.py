@@ -681,14 +681,18 @@ WORD = re.compile(r"\w+")
 COMMENT_LINE = ("//", "/*", "*")
 
 
-def check_enum_names(name, consts, creating=True):
-    """Refuse an enum name or constants breaking the naming rules. Constants are not `check_name`d: its
-    hex-run rule would refuse upper-case words such as FADE. `creating` is false when the enum is already
-    declared (reuse): the constants of a landed, identical enum keep their spelling, so the creation-only
-    "spells its value" check is skipped for them."""
+def check_enum_name(name):
+    """Refuse an enum name breaking the naming rules; runs before the name reaches a regex."""
     if not ENUM_NAME.fullmatch(name):
         raise Refuse(f"enum name not CamelCase: {name}")
     check_name(name)
+
+
+def check_enum_consts(consts, creating=True):
+    """Refuse enum constants breaking the naming rules. Constants are not `check_name`d: its hex-run rule
+    would refuse upper-case words such as FADE. `creating` is false when the enum is already declared
+    (reuse): the constants of a landed, identical enum keep their spelling, so the creation-only "spells its
+    value" check is skipped for them."""
     for c, v in consts:
         if not CONST_NAME.fullmatch(c) or "_" not in c:
             raise Refuse(f"constant not UPPER_CASE with `_`: {c}")
@@ -850,8 +854,9 @@ def enum_line(a, row, st):
         raise Refuse(f"target is a generated prototype header (tools/protos.py gen): {target}")
     consts = parse_consts(cspec)
     text = read(target)
-    reuse = bool(re.search(rf"\benum\s+{name}\s*\{{", text))
-    check_enum_names(name, consts, creating=not reuse)
+    check_enum_name(name)
+    reuse = bool(re.search(rf"\benum\s+{re.escape(name)}\s*\{{", text))
+    check_enum_consts(consts, creating=not reuse)
     names = [name] + [c for c, _ in consts]
     if dup := [n for n in names if n in st["seen"]]:
         raise Refuse(f"{dup[0]} given twice in the batch")

@@ -434,6 +434,22 @@ def test_enums_reuse_of_a_landed_enum_skips_the_creation_only_spells_value_check
     assert "enum exists with other constants" in capsys.readouterr().out
 
 
+def test_enums_malformed_enum_name_refuses_the_row_and_the_batch_continues(tmp_path, capsys):
+    _tree(tmp_path, {
+        "include/node.h": ENUM_HDR,
+        "src/game/one.c": '#include "types.h"\n#include "node.h"\n'
+                            "s32 f(N *n) {\n    return n->kind == 2;\n}\n",
+    })
+    batch = _enum_batch(tmp_path, "include/node.h [ field:N.kind * NODE_A=0,NODE_B=3\n"
+                                  "include/node.h NodeKind field:N.kind * NODE_ZERO=0,NODE_TWO=2\n")
+    assert _run(tmp_path, "enums", batch, "-j", "1") == 2
+    out = capsys.readouterr().out.splitlines()
+    assert any(l.startswith("REFUSE include/node.h [") and "enum name not CamelCase: [" in l for l in out)
+    assert "enums: 1 applied, 1 refused" in out
+    assert "enum NodeKind {" in (tmp_path / "include/node.h").read_text()
+    assert "n->kind == NODE_TWO" in (tmp_path / "src/game/one.c").read_text()
+
+
 def _undeclared_enum_tree(tmp_path):
     """one.c includes the enum's header, two.c does not: an @position into two.c makes the edited file fail
     validation (use of undeclared identifier)."""
