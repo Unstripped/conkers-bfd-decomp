@@ -1,4 +1,4 @@
-// streakDraw (src/game/game_183640.c): from .scratch/D8AD/streakDraw_best.c
+// streakDraw (src/game/game_183640.c): stage 6: full=19 text=19 reloc=0 shape=5; D8AD: FAKE alias dropped (typed `streak = arg1;` first statement + no len local fixes FP colouring, full 18 with cast), `preset = look & 0xFF` (u32 and-candidate kills the look CSE: lhu into ring temp t6, Q0152/Q2041 class) and `mode = mode|5|0x200000; f(gdl, mode, ...)` (no (s16) FAKE, 268 insns). Rule: target colours mode v1 then copies into a1 at the join (`move a1,v1`); passing mode directly gives it the a1 argument hint (Q2039) so mode itself takes a1 and flags then takes v1 instead of a0 (forbidden set shifts). Remaining: mode in a1 (target v1 + join copy), flags v1 vs a0, `move a0,s1` delay fill. Tried s16/u16/u32 mode, block-scoped geom copy (hint lost, ring +1), mode init at decl (s2), permuter 600s (best `sync = flags; if (sync & 4)` = 18, a FAKE).
 /* Shared streak struct (also used by matched func_15156190): */
 #ifndef F3DEX_GBI_2
 #define F3DEX_GBI_2
