@@ -123,6 +123,9 @@ s32 func_1508C9CC(void);
 #ifndef PROTO_SKIP_func_1508CA88
 s8 func_1508CA88(void);
 #endif
+#ifndef PROTO_SKIP_func_1508DA1C
+s32 func_1508DA1C(void);
+#endif
 #ifndef PROTO_SKIP_func_1508DAEC
 s32 func_1508DAEC(s32, s32);
 #endif

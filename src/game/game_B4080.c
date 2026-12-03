@@ -2005,8 +2005,7 @@ s32 func_1508D850(s32 arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508D850.s")
 #endif
-#ifdef NON_MATCHING
-void func_1508DA1C(void) {
+s32 func_1508DA1C(void) {
     s32 *p0;
     s32 *p1;
     s32 *p2;
@@ -2031,11 +2030,8 @@ void func_1508DA1C(void) {
         p3[i] = 1;
         p5[i] = 0;
     }
+    /* No return value: game_CB3D0.c returns this s32 result; the live v0 at exit sets the walker-copy order. */
 }
-#else
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_B4080/func_1508DA1C.s")
-#endif
 s32 func_1508DAEC(s32 slot, s32 arg1) {
     s32 *base;
     u8 *entry;
