@@ -154,23 +154,23 @@ void func_100226F0(void *, s32);
 extern Vec3i D_800A5480;
 extern f32 D_800A2410, D_800A2414;
 
-Game133190Object *func_15105CE0(Game133190Beam *arg0, s32 arg1, u8 arg2, s32 arg3) {
+Game133190Object *func_15105CE0(Game133190Beam *beam, s32 extraSize, u8 generation, s32 type) {
     s32 count;
     s32 vectorBytes;
     Game133190Object *result;
     s32 pointCount;
 
-    count = arg0->count;
-    pointCount = arg0->count + 2;
+    count = beam->count;
+    pointCount = beam->count + 2;
     vectorBytes = pointCount * 12;
-    result = func_15167A68(0x40, arg3, arg0->count * (u32)0x34 + vectorBytes + arg1 + 0x88, 1, arg2, 1);
+    result = func_15167A68(0x40, type, beam->count * (u32)0x34 + vectorBytes + extraSize + 0x88, 1, generation, 1);
     if (result == NULL) {
         return NULL;
     }
-    func_10022EC0((u8 *)result + 0x10, arg0, 0x50);
+    func_10022EC0((u8 *)result + 0x10, beam, 0x50);
     result->holder = (Game133190Holder *)((u8 *)result + count * 0x34 + vectorBytes + 0x88);
-    result->step = 1.0f / (f32)(arg0->count + 1);
-    result->timer = randomU32() % (u32)(arg0->upper + 1) + arg0->lower;
+    result->step = 1.0f / (f32)(beam->count + 1);
+    result->timer = randomU32() % (u32)(beam->upper + 1) + beam->lower;
     func_15106214((s32)result);
     func_15106610(result);
     result->ends[0] = NULL;
@@ -193,10 +193,10 @@ Game133190Object *func_15105CE0(Game133190Beam *arg0, s32 arg1, u8 arg2, s32 arg
     descriptor.primary[1] = 0xFF;
     descriptor.primary[2] = 0xFF;
     descriptor.primary[3] = 0xFF;
-    descriptor.secondary[0] = arg0->color.bytes[0];
-    descriptor.secondary[1] = arg0->color.bytes[1];
-    descriptor.secondary[2] = arg0->color.bytes[2];
-    descriptor.secondary[3] = arg0->color.bytes[3];
+    descriptor.secondary[0] = beam->color.bytes[0];
+    descriptor.secondary[1] = beam->color.bytes[1];
+    descriptor.secondary[2] = beam->color.bytes[2];
+    descriptor.secondary[3] = beam->color.bytes[3];
     descriptor.channel = 0xFF;
     descriptor.axis0 = D_800A5480;
     descriptor.axis1 = D_800A5480;
@@ -216,7 +216,7 @@ Game133190Object *func_15105CE0(Game133190Beam *arg0, s32 arg1, u8 arg2, s32 arg
     descriptor.field54 = 0.0f;
     descriptor.scale = 1.0f;
     descriptor.field6C = D_800A2410;
-    descriptor.height = arg0->scale * D_800A2414 * 200.0f;
+    descriptor.height = beam->scale * D_800A2414 * 200.0f;
     descriptor.width = descriptor.height;
     for (index = 0; index < 2; index++) {
         if (index == 0) {
@@ -224,7 +224,7 @@ Game133190Object *func_15105CE0(Game133190Beam *arg0, s32 arg1, u8 arg2, s32 arg
         } else {
             secondFlip = 3;
         }
-        descriptor.position = *(Vec3i *)((u8 *)arg0 + secondFlip * 12 + 4);
+        descriptor.position = *(Vec3i *)((u8 *)beam + secondFlip * 12 + 4);
         if (randomU32() != 0) {
             vectorBytes = 0x40;
         } else {
@@ -236,20 +236,20 @@ Game133190Object *func_15105CE0(Game133190Beam *arg0, s32 arg1, u8 arg2, s32 arg
             secondFlip = 0;
         }
         descriptor.flips = secondFlip | vectorBytes;
-        result->ends[index] = func_15130280(&descriptor, 0, NULL, 0, arg2, arg3);
+        result->ends[index] = func_15130280(&descriptor, 0, NULL, 0, generation, type);
     }
     }
     return result;
 }
 void func_1510608C(Game133190Object *object) {
     Game133190EventCallback callback;
-    u8 sp2B;
+    u8 changed;
 
     /* Keep field reads inline: named index/pointer locals change IDO stack layout. */
-    sp2B = 0;
+    changed = 0;
     if (object->beam.flag != -1) {
         callback = D_80088C10[object->beam.flag];
-        if ((callback != 0) && (callback(object, &sp2B) == 0)) {
+        if ((callback != 0) && (callback(object, &changed) == 0)) {
             effectNodeDestroy(object);
         }
     }
@@ -259,7 +259,7 @@ void func_1510608C(Game133190Object *object) {
             effectNodeDestroy(object);
         }
     }
-    if (sp2B != 0) {
+    if (changed != 0) {
         func_15106214((s32)object);
     }
     object->timer = (s16)(object->timer - frameTicks);
@@ -274,8 +274,8 @@ void func_1510608C(Game133190Object *object) {
         *(Vec3i *)((u8 *)object->ends[1] + 0x40) = *(Vec3i *)&object->beam.contact;
     }
 }
-s32 func_151061E0(s32 arg0) {
-    return arg0 + 0x88;
+s32 func_151061E0(s32 object) {
+    return object + 0x88;
 }
 void *func_151061EC(Game133190Object *object) {
     s32 count;
@@ -310,7 +310,7 @@ typedef struct Game133190CurvePoint {
     f32 v28[3];
 } Game133190CurvePoint;
 
-void func_15106214(s32 arg0) {
+void func_15106214(s32 object) {
     Game133190CurvePoint *base;
     f32 step;
     Game133190CurvePoint *pt;
@@ -325,10 +325,10 @@ void func_15106214(s32 arg0) {
     f32 d2;
     f32 d3;
 
-    base = (Game133190CurvePoint *)func_151061E0(arg0);
-    step = *(f32 *)((u8 *)arg0 + 0x64);
+    base = (Game133190CurvePoint *)func_151061E0(object);
+    step = *(f32 *)((u8 *)object + 0x64);
     t = step;
-    for (i = 0; i < *(s32 *)((u8 *)arg0 + 0x48); i++) {
+    for (i = 0; i < *(s32 *)((u8 *)object + 0x48); i++) {
         pt = &base[i];
         pt->t = t;
         b0 = func_151064B4(t);
@@ -339,12 +339,12 @@ void func_15106214(s32 arg0) {
         d1 = func_15106584(t);
         d2 = func_151065BC(t);
         d3 = func_151065EC(t);
-        pt->pos[0] = *(f32 *)((u8 *)arg0 + 0x14) * b0 + *(f32 *)((u8 *)arg0 + 0x20) * b1 + *(f32 *)((u8 *)arg0 + 0x2C) * b2 + *(f32 *)((u8 *)arg0 + 0x38) * b3;
-        pt->pos[1] = *(f32 *)((u8 *)arg0 + 0x18) * b0 + *(f32 *)((u8 *)arg0 + 0x24) * b1 + *(f32 *)((u8 *)arg0 + 0x30) * b2 + *(f32 *)((u8 *)arg0 + 0x3C) * b3;
-        pt->pos[2] = *(f32 *)((u8 *)arg0 + 0x1C) * b0 + *(f32 *)((u8 *)arg0 + 0x28) * b1 + *(f32 *)((u8 *)arg0 + 0x34) * b2 + *(f32 *)((u8 *)arg0 + 0x40) * b3;
-        pt->v10[0] = *(f32 *)((u8 *)arg0 + 0x14) * d0 + *(f32 *)((u8 *)arg0 + 0x20) * d1 + *(f32 *)((u8 *)arg0 + 0x2C) * d2 + *(f32 *)((u8 *)arg0 + 0x38) * d3;
-        pt->v10[1] = *(f32 *)((u8 *)arg0 + 0x18) * d0 + *(f32 *)((u8 *)arg0 + 0x24) * d1 + *(f32 *)((u8 *)arg0 + 0x30) * d2 + *(f32 *)((u8 *)arg0 + 0x3C) * d3;
-        pt->v10[2] = *(f32 *)((u8 *)arg0 + 0x1C) * d0 + *(f32 *)((u8 *)arg0 + 0x28) * d1 + *(f32 *)((u8 *)arg0 + 0x34) * d2 + *(f32 *)((u8 *)arg0 + 0x40) * d3;
+        pt->pos[0] = *(f32 *)((u8 *)object + 0x14) * b0 + *(f32 *)((u8 *)object + 0x20) * b1 + *(f32 *)((u8 *)object + 0x2C) * b2 + *(f32 *)((u8 *)object + 0x38) * b3;
+        pt->pos[1] = *(f32 *)((u8 *)object + 0x18) * b0 + *(f32 *)((u8 *)object + 0x24) * b1 + *(f32 *)((u8 *)object + 0x30) * b2 + *(f32 *)((u8 *)object + 0x3C) * b3;
+        pt->pos[2] = *(f32 *)((u8 *)object + 0x1C) * b0 + *(f32 *)((u8 *)object + 0x28) * b1 + *(f32 *)((u8 *)object + 0x34) * b2 + *(f32 *)((u8 *)object + 0x40) * b3;
+        pt->v10[0] = *(f32 *)((u8 *)object + 0x14) * d0 + *(f32 *)((u8 *)object + 0x20) * d1 + *(f32 *)((u8 *)object + 0x2C) * d2 + *(f32 *)((u8 *)object + 0x38) * d3;
+        pt->v10[1] = *(f32 *)((u8 *)object + 0x18) * d0 + *(f32 *)((u8 *)object + 0x24) * d1 + *(f32 *)((u8 *)object + 0x30) * d2 + *(f32 *)((u8 *)object + 0x3C) * d3;
+        pt->v10[2] = *(f32 *)((u8 *)object + 0x1C) * d0 + *(f32 *)((u8 *)object + 0x28) * d1 + *(f32 *)((u8 *)object + 0x34) * d2 + *(f32 *)((u8 *)object + 0x40) * d3;
         if (func_15146078(pt->v10, pt->v1C, pt->v28) == 0) {
             pt->v1C[0] = 0.0f;
             pt->v1C[1] = 0.0f;
@@ -356,38 +356,38 @@ void func_15106214(s32 arg0) {
         t += step;
     }
 }
-f32 func_151064B4(f32 arg0) {
-    f32 temp_fv1;
+f32 func_151064B4(f32 t) {
+    f32 oneMinusT;
 
-    temp_fv1 = 1.0f - arg0;
-    return temp_fv1 * temp_fv1 * temp_fv1;
+    oneMinusT = 1.0f - t;
+    return oneMinusT * oneMinusT * oneMinusT;
 }
-f32 func_151064DC(f32 arg0) {
-    f32 temp_fv1;
+f32 func_151064DC(f32 t) {
+    f32 oneMinusT;
 
-    temp_fv1 = 1.0f - arg0;
-    return 3.0f * arg0 * temp_fv1 * temp_fv1;
+    oneMinusT = 1.0f - t;
+    return 3.0f * t * oneMinusT * oneMinusT;
 }
-f32 func_15106510(f32 arg0) {
-    return 3.0f * arg0 * arg0 * (1.0f - arg0);
+f32 func_15106510(f32 t) {
+    return 3.0f * t * t * (1.0f - t);
 }
-f32 func_15106540(f32 arg0) {
-    return arg0 * arg0 * arg0;
+f32 func_15106540(f32 t) {
+    return t * t * t;
 }
-f32 func_15106558(f32 arg0) {
-    f32 temp_fv1;
+f32 func_15106558(f32 t) {
+    f32 oneMinusT;
 
-    temp_fv1 = 1.0f - arg0;
-    return -3.0f * temp_fv1 * temp_fv1;
+    oneMinusT = 1.0f - t;
+    return -3.0f * oneMinusT * oneMinusT;
 }
-f32 func_15106584(f32 arg0) {
-    return ((9.0f * arg0 * arg0) - (12.0f * arg0)) + 3.0f;
+f32 func_15106584(f32 t) {
+    return ((9.0f * t * t) - (12.0f * t)) + 3.0f;
 }
-f32 func_151065BC(f32 arg0) {
-    return (-9.0f * arg0 * arg0) + (6.0f * arg0);
+f32 func_151065BC(f32 t) {
+    return (-9.0f * t * t) + (6.0f * t);
 }
-f32 func_151065EC(f32 arg0) {
-    return 3.0f * arg0 * arg0;
+f32 func_151065EC(f32 t) {
+    return 3.0f * t * t;
 }
 f32 randomUnitFloat(void);
 
@@ -398,8 +398,8 @@ void func_15106610(Game133190Object *object) {
     f32 *curOutput;
     s32 i;
     u32 random;
-    f32 sp54;
-    f32 sp50;
+    f32 offsetZ;
+    f32 offsetX;
 
     control = (Game133190CurvePoint *)func_151061E0((s32)object);
     output = func_151061EC(object);
@@ -411,10 +411,10 @@ void func_15106610(Game133190Object *object) {
             Game133190CurvePoint *src = curControl;
 
             random = randomU32();
-            yawRadiusToXZOffset((s16)(random & 0xFF), randomUnitFloat() * object->beam.width, &sp50, &sp54);
-            dst[0] = src->pos[0] + ((src->v28[0] * sp54) + (src->v1C[0] * sp50));
-            dst[1] = src->pos[1] + ((src->v28[1] * sp54) + (src->v1C[1] * sp50));
-            dst[2] = src->pos[2] + ((src->v28[2] * sp54) + (src->v1C[2] * sp50));
+            yawRadiusToXZOffset((s16)(random & 0xFF), randomUnitFloat() * object->beam.width, &offsetX, &offsetZ);
+            dst[0] = src->pos[0] + ((src->v28[0] * offsetZ) + (src->v1C[0] * offsetX));
+            dst[1] = src->pos[1] + ((src->v28[1] * offsetZ) + (src->v1C[1] * offsetX));
+            dst[2] = src->pos[2] + ((src->v28[2] * offsetZ) + (src->v1C[2] * offsetX));
         }
         curOutput += 3;
         curControl++;
@@ -555,25 +555,25 @@ extern Game133190Callback D_80088C18[];
 void func_151D5E30(void *);
 
 void func_15106E78(Game133190Object *object) {
-    Game133190Object *var_a1;
+    Game133190Object *self;
     Game133190Callback callback;
     void *end0;
     void *end1;
 
-    var_a1 = object;
-    callback = D_80088C18[var_a1->beam.mode];
+    self = object;
+    callback = D_80088C18[self->beam.mode];
     if (callback != 0) {
-        callback(var_a1);
+        callback(self);
     }
-    end0 = var_a1->ends[0];
+    end0 = self->ends[0];
     if (end0 != 0) {
         effectNodeDestroy(end0);
     }
-    end1 = var_a1->ends[1];
+    end1 = self->ends[1];
     if (end1 != 0) {
         effectNodeDestroy(end1);
     }
-    func_151D5E30(var_a1->cleared);
+    func_151D5E30(self->cleared);
 }
 void func_15106EF8(Game133190Object *object) {
     func_15106E78(object);
@@ -729,11 +729,11 @@ void func_151072BC(Game133190Spawner *spawner) {
     }
 }
 
-Game133190Holder *func_15107604(Game133190Object *arg0) {
+Game133190Holder *func_15107604(Game133190Object *object) {
     Game133190Holder *holder;
-    Game133190Subobject *subobject = &arg0->holder->target->subobject;
+    Game133190Subobject *subobject = &object->holder->target->subobject;
 
-    holder = arg0->holder;
+    holder = object->holder;
     subobject->field_8 = 0;
     return holder;
 }
@@ -755,12 +755,12 @@ void func_15107678(Game133190Spawner *spawner) {
 }
 extern void (*D_80088C38[])(Game133190Spawner *, s32, u8);
 
-void func_151076A4(Game133190Spawner *spawner, s32 arg1, u8 arg2) {
+void func_151076A4(Game133190Spawner *spawner, s32 payload, u8 message) {
     u8 *mode;
 
     mode = &spawner->mode;
     if (D_80088C38[*mode] != NULL) {
-        D_80088C38[*mode](spawner, arg1, arg2);
+        D_80088C38[*mode](spawner, payload, message);
     }
 }
 
@@ -821,18 +821,18 @@ Game133190Object *func_15107700(struct127 *actor, s16 first, s16 second, s16 lif
 
 void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void func_151078E4(Game133190Object *object, s32 arg1, u8 arg2) {
+void func_151078E4(Game133190Object *object, s32 payload, u8 message) {
     s32 temp_a2;
 
     temp_a2 = (s32)object->holder;
-    effectOwnerLinkMessage(arg1, (s32) arg2, temp_a2, temp_a2 + 4, (s32) object);
+    effectOwnerLinkMessage(payload, (s32) message, temp_a2, temp_a2 + 4, (s32) object);
 }
 
 s32 func_15107924(Game133190Object *object, s8 *changed) {
     typedef struct { f32 x; f32 y; f32 z; } Vector;
     Game133190Holder *holder;
     struct127 *owner;
-    Vector sp2C;
+    Vector previous;
 
     holder = object->holder;
     owner = holder->aim.owner;
@@ -841,12 +841,12 @@ s32 func_15107924(Game133190Object *object, s8 *changed) {
         return 0;
     }
     *changed = 0;
-    sp2C = *(Vector *)&object->beam.position;
+    previous = *(Vector *)&object->beam.position;
     func_15107A20(owner, holder->aim.first,
                    holder->aim.second, &object->beam.position, 0);
-    if ((sp2C.x != object->beam.position.x) ||
-        (sp2C.y != object->beam.position.y) ||
-        (sp2C.z != object->beam.position.z)) {
+    if ((previous.x != object->beam.position.x) ||
+        (previous.y != object->beam.position.y) ||
+        (previous.z != object->beam.position.z)) {
         *changed = 1;
         func_15107AE0(&object->beam.position, &object->beam.contact,
                       &object->beam.axis0, &object->beam.axis1);
@@ -856,26 +856,26 @@ s32 func_15107924(Game133190Object *object, s8 *changed) {
 
 void func_15107A20(struct127 *actor, s16 first, s16 second, Vec3f *position, Vec3f *origin) {
     typedef struct { f32 values[3]; } Copy3;
-    f32 sp2C[3];
-    f32 sp28;
-    f32 sp24;
+    f32 center[3];
+    f32 radius;
+    f32 unusedOut;
 
-    func_1515C244(actor, sp2C, &sp28, &sp24);
-    yawPitchRadiusToVector(first, second, sp28, position);
+    func_1515C244(actor, center, &radius, &unusedOut);
+    yawPitchRadiusToVector(first, second, radius, position);
     position->y *= actor->unkF0;
-    position->x += sp2C[0];
-    position->y += sp2C[1];
-    position->z += sp2C[2];
+    position->x += center[0];
+    position->y += center[1];
+    position->z += center[2];
     if (origin != 0) {
-        *(Copy3 *)origin = *(Copy3 *)sp2C;
+        *(Copy3 *)origin = *(Copy3 *)center;
     }
 }
 
-void func_15107AE0(void *arg0, void *arg1, void *arg2, void *arg3) {
-    f32 *start = arg0;
-    f32 *end = arg1;
-    f32 *first = arg2;
-    f32 *second = arg3;
+void func_15107AE0(void *startVector, void *endVector, void *firstControl, void *secondControl) {
+    f32 *start = startVector;
+    f32 *end = endVector;
+    f32 *first = firstControl;
+    f32 *second = secondControl;
     f32 dx;
     f32 dy;
     f32 dz;
@@ -895,12 +895,12 @@ void func_151C329C(f32 *, u8, s32);
 void func_15107B78(struct127 *actor, s16 first, s16 second, u8 arg3, s32 arg4) {
     f32 result[3];
     f32 offsets[3];
-    f32 temp_1;
-    f32 temp_2;
+    f32 radius;
+    f32 unusedOut;
 
     if (actor->matrices != 0) {
-        func_1515C244(actor, offsets, &temp_1, &temp_2);
-        yawPitchRadiusToVector(first, second, temp_1, result);
+        func_1515C244(actor, offsets, &radius, &unusedOut);
+        yawPitchRadiusToVector(first, second, radius, result);
         result[1] = actor->unkF0 * result[1];
         result[0] = offsets[0] + result[0];
         result[1] = offsets[1] + result[1];
@@ -995,12 +995,12 @@ s32 func_15107E48(u8 *object, s8 *changed) {
 /* Call context: matrixTransformOffset: unique active project prototype */
 void matrixTransformOffset(f32 *, f32 *, s32);
 
-void func_15107F54(void *actor, u8 arg1, f32 *arg2, f32 *arg3) {
-    matrixTransformOffset(arg2, arg3, *(s32 *)((u8 *)actor + 0x1D4) + (arg1 << 6));
+void func_15107F54(void *actor, u8 jointIndex, f32 *offset, f32 *outPosition) {
+    matrixTransformOffset(offset, outPosition, *(s32 *)((u8 *)actor + 0x1D4) + (jointIndex << 6));
 }
-void func_15107F98(Game133190Object *object, s32 arg1, u8 arg2) {
+void func_15107F98(Game133190Object *object, s32 payload, u8 message) {
     s32 temp_a2;
 
     temp_a2 = (s32)object->holder;
-    effectOwnerLinkMessage(arg1, (s32) arg2, temp_a2, temp_a2 + 4, (s32) object);
+    effectOwnerLinkMessage(payload, (s32) message, temp_a2, temp_a2 + 4, (s32) object);
 }
