@@ -128,6 +128,25 @@ split_if_needed() {
     find "$gate/src" -name '*.c' -exec touch {} +
   fi
 }
+# The integrated split (asm/game_integrated/us, whose nonmatching .s files feed the bootstrap symbols, and the
+# integrated build dir) is regenerated from the src tree present whenever its .prepared stamp goes stale, e.g. a
+# staged Makefile or `make split`. Made while a candidate was staged and the candidate was not committed, it
+# lacks the .s of every function the candidate had in C, so every later HEAD gate links without their D_/jtbl_
+# labels. A marker taken before staging records the stamp; a run that finds the stamp changed under an
+# uncommitted candidate drops it, and the split is regenerated at HEAD (by `make split`, or here) before staging.
+prepared=$gate/build/game-integrated/us/.prepared
+taint=$gate/.scratch/integrated-candidate
+prep_sig() { ls -l --full-time "$prepared" 2>/dev/null || echo absent; }
+if [ -e "$taint" ] && [ "$(prep_sig)" != "$(cat "$taint")" ]; then
+  echo "gate: the integrated split was made with an uncommitted candidate; regenerating it at HEAD"
+  rm -f "$prepared"
+fi
+rm -f "$taint"
+integrated_at_head() {
+  [ -e "$prepared" ] && return
+  (cd "$gate" && tools/dk make game-integrated-prepare > .scratch/integrated-prepare.log 2>&1) ||
+    { tail -5 "$gate/.scratch/integrated-prepare.log"; echo "GATE_FAIL: integrated split at HEAD failed"; exit 1; }
+}
 # Ratchet scope: the given files present in the gate tree (a merge may delete one), or nothing
 # (= every built src file) when a --stage path is a header.
 warn_scope() {
@@ -135,8 +154,10 @@ warn_scope() {
   for p in "$@"; do [ -e "$gate/$p" ] && echo "$p"; done
 }
 split_if_needed
+integrated_at_head
 (cd "$gate" && python3 tools/cwarn.py count --json $(warn_scope "$@") > .scratch/warn_before.json) ||
   { echo "GATE_FAIL: cfe warning count at HEAD failed"; exit 1; }
+prep_sig > "$taint"
 for p in "$@" $extra; do
   if [ -e "$p" ]; then
     stage_copy "$p" "$gate/$p" || exit 1
@@ -204,4 +225,6 @@ if [ -n "$msg" ]; then
   drafts=$(python3 tools/unit_check.py drafts --prune "$@" | tr -d '\r') || exit 1
   git add -A -- "$@" $drafts $extra && git commit -q -m "$msg" -- "$@" $drafts $extra || { echo "COMMIT_FAILED"; exit 1; }
   echo "COMMITTED $(git rev-parse --short HEAD)"
+  # The gate tree now equals the new HEAD (unless HEAD moved meanwhile), so a split made during this run is current.
+  [ "$now" != "$head" ] || rm -f "$taint"
 fi
