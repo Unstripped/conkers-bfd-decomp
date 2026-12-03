@@ -13,15 +13,15 @@ typedef struct Game1F2730PointPair {
 void actorGetFacingBasis(void *, void *, void *, void *, f32);
 s32 func_1514654C(void *, s32, s32, void **, void **, s32);
 void *coreNodeFind(void *, s32, s32);
-void func_151C56A4(void *, u8, s32);
+void func_151C56A4(Vec3f *, u8, s32);
 void func_151C5588(s32, s32, s16, u8, s32);
-s32 func_151C229C(f32 *, f32 *, s32, s32, u8, s32, f32, f32, f32, f32, f32, u8, void *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
+void *func_151C229C(Vec3f *, Vec3f *, s32, Vec3f *, u8, s32, f32, f32, f32, f32, f32, u8, u8 *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
 f32 randomUnitFloat(void);
 extern s32 D_800AAA90;
 extern u8 D_800AAAA8[];
 extern u8 multiplayerActive;
 
-void func_151C5280(void *arg0, u8 arg1, s32 arg2) {
+void func_151C5280(struct127 *actor, u8 arg1, s32 arg2) {
     Vec3f position;
     Vec3f endpoint;
     Vec3f direction;
@@ -35,31 +35,31 @@ void func_151C5280(void *arg0, u8 arg1, s32 arg2) {
     f32 random2;
     f32 random1;
 
-    if (arg0 != 0) {
-        actorGetFacingBasis(arg0, &direction, &side, 0, 0.0f);
+    if (actor != 0) {
+        actorGetFacingBasis(actor, &direction, &side, 0, 0.0f);
         direction.x *= 0.001f;
         direction.y *= 0.001f;
         direction.z *= 0.001f;
-        if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) {
+        if (actor->matrices != 0) {
             inputs.points[0] = &D_800AAA90;
             inputs.points[1] = D_800AAAA8;
             outputs.points[0] = &position;
             outputs.points[1] = &endpoint;
-            model = coreNodeFind(arg0, 0x46, 0);
+            model = coreNodeFind(actor, 0x46, 0);
             if (model == 0) {
                 return;
             }
-            if (func_1514654C(arg0, (s32)model, 0, inputs.points, outputs.points, 2) == 0) {
+            if (func_1514654C(actor, (s32)model, 0, inputs.points, outputs.points, 2) == 0) {
                 return;
             }
             func_151C56A4(&position, arg1, arg2);
             if (randomU32() & 1) {
-                func_151C5588((s32)arg0, (s32)&position, 0x46, arg1, arg2);
+                func_151C5588((s32)actor, (s32)&position, 0x46, arg1, arg2);
             }
         } else {
-            position.x = *(f32 *)((u8 *)arg0 + 0x14);
-            position.y = *(f32 *)((u8 *)arg0 + 0x18) + 106.0f;
-            position.z = *(f32 *)((u8 *)arg0 + 0x1C);
+            position.x = actor->x_position;
+            position.y = actor->y_position + 106.0f;
+            position.z = actor->z_position;
             endpoint.x = direction.x * -82.0f + position.x;
             endpoint.y = direction.y * -82.0f + position.y;
             endpoint.z = direction.z * -82.0f + position.z;
@@ -70,7 +70,7 @@ void func_151C5280(void *arg0, u8 arg1, s32 arg2) {
         random1 = randomUnitFloat();
         random2 = randomUnitFloat();
         random = randomU32();
-        if (*(s32 *)((u8 *)arg0 + 0x1D4) != 0) {
+        if (actor->matrices != 0) {
             alpha = 0xFF;
         } else {
             alpha = 0x80;
@@ -80,10 +80,10 @@ void func_151C5280(void *arg0, u8 arg1, s32 arg2) {
         } else {
             mode = 2;
         }
-        func_151C229C((f32 *)&position, 0, (s32)&endpoint, (s32)&direction, 1, 0,
+        func_151C229C(&position, 0, (s32)&endpoint, &direction, 1, 0,
                       300.0f, 0.0033333334f, random1 * 10.0f + 25.0f,
                       random2 * 150.0f + 400.0f, 80.0f, random % 56U + 0xC8,
-                      arg0, 1, 1, 0, alpha, 0, 1, 0, 0x1A, 0.0f,
+                      (u8 *)actor, 1, 1, 0, alpha, 0, 1, 0, 0x1A, 0.0f,
                       0xFF, mode, 0, arg1, arg2);
     }
 }
@@ -109,28 +109,21 @@ void func_151C5588(s32 arg0, s32 arg1, s16 arg2, u8 arg3, s32 arg4) {
                   scale, (random[0] & 3) + 6, 0xFF, (random_angle * 270.0f) + D_800AAAC8,
                   arg1, 0xFF, 0, arg2, arg3, arg4);
 }
-typedef struct {
-    u8 type;
-    s8 neg_one;
-    s16 lifetime;
-    s8 zero;
-} Game1F2730Descriptor;
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-
-void func_151C56A4(void *arg0, u8 arg1, s32 arg2) {
-    Game1F2730Descriptor descriptor;
+void func_151C56A4(Vec3f *point, u8 arg1, s32 arg2) {
+    GameLightDescriptor descriptor;
     s32 position[3];
 
-    descriptor.type = 3;
-    descriptor.neg_one = -1;
+    descriptor.flags = 3;
+    descriptor.updateIndex = -1;
     descriptor.lifetime = (randomU32() % 3U) + 3;
-    descriptor.zero = 0;
-    position[0] = (s32)*(f32 *)arg0;
-    position[1] = (s32)*(f32 *)((u8 *)arg0 + 4);
-    position[2] = (s32)*(f32 *)((u8 *)arg0 + 8);
-    lightEffectCreate((u8 *)&descriptor, position,
-                  (randomU32(arg0) & 1) + 6,
+    descriptor.typeIndex = 0;
+    position[0] = point->x;
+    position[1] = point->y;
+    position[2] = point->z;
+    lightEffectCreate(&descriptor, position,
+                  (randomU32() & 1) + 6,
                   0xFF, 0xE8, 0xAB, 0xFF, 0, 0, arg1, arg2);
 }
 typedef struct {

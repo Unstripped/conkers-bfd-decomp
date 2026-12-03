@@ -7,7 +7,7 @@ struct GameFFBA0Beam;
 void func_150D26F0(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_150D278C
-void func_150D278C(s32, void *, u8, s32);
+void func_150D278C(s16 *, void *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_150D2924
 void func_150D2924(u8 *);

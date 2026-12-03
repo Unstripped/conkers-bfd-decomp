@@ -2,17 +2,18 @@
 #ifndef PROTO_GAME_GAME_97F90_H
 #define PROTO_GAME_GAME_97F90_H
 #include "types.h"
+struct Game97F90Impact;
 #ifndef PROTO_SKIP_func_1506AAE0
 void func_1506AAE0(s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_1506AB7C
-void func_1506AB7C(s32, void *);
+void func_1506AB7C(s32, struct Game97F90Impact *);
 #endif
 #ifndef PROTO_SKIP_func_1506ABC4
-void func_1506ABC4(s32, void *);
+void func_1506ABC4(s32, struct Game97F90Impact *);
 #endif
 #ifndef PROTO_SKIP_func_1506AC0C
-void func_1506AC0C(void *, s32);
+void func_1506AC0C(struct127 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1506AC58
 void func_1506AC58(s32, s32);

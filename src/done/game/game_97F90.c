@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game_vec.h"
 
 /*
  * Reviewed source unit: src/game/game_97F90.c
@@ -32,27 +33,33 @@ void func_1506AAE0(s32 arg0, s32 arg1) {
         } while (1);
     }
 }
-extern void func_15103E40();
+void func_15103E40(s32, s32, Vec3f *, u8, s32, u8, s32);
 
-void func_1506AB7C(s32 arg0, void *arg1) {
-    func_15103E40(arg0, *(s32 *)((u8 *)arg1 + 0), (u8 *)arg1 + 4, 1, *(s32 *)((u8 *)arg1 + 0x10), 0xFF, 1);
+typedef struct Game97F90Impact {
+    s32 collisionState;
+    Vec3f position;
+    s32 effectArg;
+} Game97F90Impact;
+
+void func_1506AB7C(s32 arg0, Game97F90Impact *impact) {
+    func_15103E40(arg0, impact->collisionState, &impact->position, 1, impact->effectArg, 0xFF, 1);
 }
-void func_1506ABC4(s32 arg0, void *arg1) {
-    func_15103E40(arg0, *(s32 *)((u8 *)arg1 + 0), (u8 *)arg1 + 4, 2, *(s32 *)((u8 *)arg1 + 0x10), 0xFF, 1);
+void func_1506ABC4(s32 arg0, Game97F90Impact *impact) {
+    func_15103E40(arg0, impact->collisionState, &impact->position, 2, impact->effectArg, 0xFF, 1);
 }
-void func_151B7328(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void *func_151B7328(void *, u8, u32, u8, s32);
 
-typedef struct Func1506AC0CPacket {
-    void *field_0;
-    u8 field_4;
-} Func1506AC0CPacket;
+typedef struct Game97F90ActorRef {
+    struct127 *actor;
+    u8 uniqueId;
+} Game97F90ActorRef;
 
-void func_1506AC0C(void *arg0, s32 arg1) {
-    Func1506AC0CPacket sp20;
+void func_1506AC0C(struct127 *actor, s32 arg1) {
+    Game97F90ActorRef ref;
 
-    sp20.field_0 = arg0;
-    sp20.field_4 = *(u8 *)((u8 *)arg0 + 0x3B);
-    func_151B7328((void **)&sp20, 0, 8, 0xFF, 1);
+    ref.actor = actor;
+    ref.uniqueId = actor->unique_id;
+    func_151B7328(&ref, 0, 8, 0xFF, 1);
 }
 void *func_151CEAAC(s32 arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4);
 

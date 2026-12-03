@@ -7,11 +7,11 @@
  */
 
 /* Call context: func_150D278C: unique active declaration in the allowed source */
-void func_150D278C(s32, void *, u8, s32);
+void func_150D278C(s16 *, void *, u8, s32);
 extern s32 frameTicks;
 
 typedef struct GameFFBA0Timer {
-    s32 arg;
+    s16 *arg;
     s32 baseDelay;
     s32 delayRange;
     s32 countdown;
@@ -31,41 +31,6 @@ void func_150D26F0(u8 *arg0) {
 void *func_10022EC0(void *, const void *, u32);
 f32 randomUnitFloat(void);
 
-void func_150D278C(s32 arg0, void *arg1, u8 arg2, s32 arg3) {
-    u8 packet[0x60];
-    u8 *object;
-
-    *(s32 *)(packet + 0) = arg0;
-    *(f32 *)(packet + 4) = (2.0f * randomUnitFloat()) * 3.1415927f;
-    *(f32 *)(packet + 8) = (randomUnitFloat() * 0.4f) + 0.3f;
-    *(f32 *)(packet + 0xC) = 1.0f / *(f32 *)(packet + 8);
-    *(f32 *)(packet + 0x10) = (randomUnitFloat() * 0.13000001f) + 0.3f;
-    if (randomU32() & 1) {
-        *(f32 *)(packet + 0x10) = -*(f32 *)(packet + 0x10);
-    }
-    *(f32 *)(packet + 0x14) = 0.0f;
-    *(f32 *)(packet + 0x18) = 0.0f;
-    func_10022EC0(packet + 0x1C, arg1, 0x40);
-    {
-        const u8 choices[9] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00 };
-
-        object = (u8 *)choices + (((randomU32() % 3U) & 0xFF) * 3);
-        packet[0x5C] = object[0];
-        packet[0x5D] = object[1];
-        packet[0x5E] = object[2];
-    }
-    object = effectTimedCreate((s16)((randomU32() % 101U) + 0x64), -1,
-                           0x32, -1, 1, 0, 0x60, arg2, arg3);
-    if (object != 0) {
-        func_10022EC0(object + 0x28, packet, 0x60);
-    }
-}
-void sinCosScaled(f32, f32, f32 *, f32 *);
-void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
-extern u8 defaultVertexColors;
-extern f32 frameDelta;
-
 typedef struct GameFFBA0Emitter {
     s16 *record;
     f32 angle;
@@ -77,6 +42,41 @@ typedef struct GameFFBA0Emitter {
     u8 matrix[0x40];
     u8 color[3];
 } GameFFBA0Emitter;
+
+void func_150D278C(s16 *record, void *matrix, u8 arg2, s32 arg3) {
+    GameFFBA0Emitter emitter;
+    u8 *object;
+
+    emitter.record = record;
+    emitter.angle = (2.0f * randomUnitFloat()) * 3.1415927f;
+    emitter.rate = (randomUnitFloat() * 0.4f) + 0.3f;
+    emitter.fade = 1.0f / emitter.rate;
+    emitter.spin = (randomUnitFloat() * 0.13000001f) + 0.3f;
+    if (randomU32() & 1) {
+        emitter.spin = -emitter.spin;
+    }
+    emitter.counter = 0.0f;
+    emitter.age = 0.0f;
+    func_10022EC0(emitter.matrix, matrix, 0x40);
+    {
+        const u8 choices[9] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00 };
+
+        object = (u8 *)choices + (((randomU32() % 3U) & 0xFF) * 3); // FAKE: object reused for the colour choice pointer, a separate pointer local grows the frame 0xA8 to 0xB0
+        emitter.color[0] = object[0];
+        emitter.color[1] = object[1];
+        emitter.color[2] = object[2];
+    }
+    object = effectTimedCreate((randomU32() % 101U) + 0x64, -1,
+                           0x32, -1, 1, 0, sizeof(GameFFBA0Emitter), arg2, arg3);
+    if (object != 0) {
+        func_10022EC0(object + 0x28, &emitter, sizeof(GameFFBA0Emitter));
+    }
+}
+void sinCosScaled(f32, f32, f32 *, f32 *);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+extern u8 defaultVertexColors;
+extern f32 frameDelta;
 
 typedef struct GameFFBA0Spark {
     f32 field0;
@@ -313,7 +313,7 @@ s32 func_150D317C(u8 *arg0) {
     return 0;
 }
 typedef struct {
-    s32 field_0;
+    s16 *field_0;
     u8 pad_4[0xC];
     u8 field_10[0x41];
     u8 field_51;
@@ -328,7 +328,6 @@ typedef struct {
     GameFFBA0Child child;
 } GameFFBA0State;
 
-void func_150D278C(s32, void *, u8, s32);
 
 void func_150D32FC(GameFFBA0State *arg0, u8 *arg1, u8 arg2) {
     GameFFBA0Child *child = &arg0->child;

@@ -145,7 +145,7 @@ void func_151D2DAC(Game1FFF60Motion *motion) {
 }
 
 void func_151D2DCC(void *effect) {
-    Game1FFF60Motion *obj = effect; // FAKE: obj copy of arg0 steers the argument register
+    Game1FFF60Motion *obj = effect;
 
     func_151D2DAC(obj);
     if (obj->state != 0) {
@@ -155,7 +155,7 @@ void func_151D2DCC(void *effect) {
 }
 
 void func_151D2E14(void *effect) {
-    Game1FFF60Motion *obj = effect; // FAKE: obj copy of arg0 steers the argument register
+    Game1FFF60Motion *obj = effect;
 
     func_151D2DAC(obj);
     if (obj->state != 0) {

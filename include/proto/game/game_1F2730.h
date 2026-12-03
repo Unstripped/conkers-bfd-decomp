@@ -4,13 +4,13 @@
 #include "types.h"
 #include "game_vec.h"
 #ifndef PROTO_SKIP_func_151C5280
-void func_151C5280(void *, u8, s32);
+void func_151C5280(struct127 *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C5588
 void func_151C5588(s32, s32, s16, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C56A4
-void func_151C56A4(void *, u8, s32);
+void func_151C56A4(Vec3f *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151C577C
 void func_151C577C(s32, s32, s32, u8, u8, u8, u8, s32);
