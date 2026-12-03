@@ -179,7 +179,7 @@ extern s16 modelCacheUseCounts[];
 extern s32 modelEffectCount;
 extern u8 D_800DC640[];
 
-void func_15132444(Game15F680Owner *owner) {
+void modelEffectRelease(Game15F680Owner *owner) {
     Game15F680ListNode *node;
 
     modelEffectCount--;
@@ -212,14 +212,14 @@ void func_15132444(Game15F680Owner *owner) {
     }
     func_151325C8(owner);
 }
-void func_15132444(Game15F680Owner *);
+void modelEffectRelease(Game15F680Owner *);
 
-void func_15132570(void *arg0) {
-    func_15132444(arg0);
+void modelEffectDestroy(void *arg0) {
+    modelEffectRelease(arg0);
     effectNodeDestroyDefault(arg0);
 }
 void func_1513259C(void *arg0) {
-    func_15132444(arg0);
+    modelEffectRelease(arg0);
     effectNodeFree(arg0);
 }
 void func_100043B4(void *, s32);
@@ -288,8 +288,8 @@ extern s32 currentLevel;
 void *func_10003C40(s32, s32, s32, s32);
 void func_10004074(void *);
 void *func_10022EC0(void *, const void *, u32);
-s32 func_151336A8(s32, Game15F680ListNode *, void *);
-void *func_1515D480(s32);
+s32 modelCacheLoad(s32, Game15F680ListNode *, void *);
+void *effectAttachmentViewBufferCreate(s32);
 void effectListRemove(void *);
 
 void *effectSpawnWithParams(Game15F680Source *src, s32 arg1, s32 arg2, Game15F680Params *params, s32 extraSize, u8 arg5,
@@ -312,7 +312,7 @@ void *effectSpawnWithParams(Game15F680Source *src, s32 arg1, s32 arg2, Game15F68
             func_10004074(obj);
             return NULL;
         }
-        if (func_151336A8(src->index, node, obj) != 0) {
+        if (modelCacheLoad(src->index, node, obj) != 0) {
             node->next = modelCacheHead;
             if (node->next != NULL) {
                 node->next->prev = node;
@@ -385,9 +385,9 @@ void *effectSpawnWithParams(Game15F680Source *src, s32 arg1, s32 arg2, Game15F68
     obj->ambientBuffer = NULL;
     if (arg1 != 0) {
         for (i = 0; i <= maxPlayerIndex; i++) {
-            obj->resources[i] = func_1515D480(arg1);
+            obj->resources[i] = effectAttachmentViewBufferCreate(arg1);
         }
-        obj->ambientBuffer = func_1515D440();
+        obj->ambientBuffer = effectAttachmentSharedCreate();
     }
     obj->flags &= ~0x200000;
     return obj;
@@ -669,7 +669,7 @@ extern u8 D_800DC640[];
  * list. Returns zero for a null load, otherwise one; downstream allocation
  * success is not checked here. No local selector bounds check is performed.
  */
-s32 func_151336A8(s32 arg0, Game15F680ListNode *arg1, void *arg2) {
+s32 modelCacheLoad(s32 arg0, Game15F680ListNode *arg1, void *arg2) {
     u32 sp2C;
     s32 sp28;
 

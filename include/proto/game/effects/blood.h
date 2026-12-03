@@ -36,8 +36,8 @@ void func_1513477C(struct BloodState *);
 #ifndef PROTO_SKIP_func_151348F0
 void func_151348F0(f32, f32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15134908
-void *func_15134908(void *, s32, u8, s32);
+#ifndef PROTO_SKIP_bloodTrailCreate
+void *bloodTrailCreate(void *, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15134C98
 void func_15134C98(struct BloodState *, s32, u8);
@@ -111,8 +111,8 @@ void func_15136A50(s32, s32, s32, s16, u8, s32);
 #ifndef PROTO_SKIP_func_15136AE4
 void func_15136AE4(f32, f32, f32, f32, f32, f32, void *);
 #endif
-#ifndef PROTO_SKIP_func_15136C3C
-void func_15136C3C(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
+#ifndef PROTO_SKIP_actorSpawnHitFragments
+void actorSpawnHitFragments(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_15136F50
 void func_15136F50(Vec3f *, Vec3f *, Vec3f *, u8, u8, s32);

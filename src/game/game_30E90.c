@@ -8,7 +8,7 @@
  * TODO: Implement these source-unit functions:
  * - func_150039E0
  * - func_150045C4
- * - func_150049A4
+ * - displayListRelocateVerticesAndMatrices
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -32,12 +32,12 @@ void func_15004574(void) {
 void func_150045BC(void) {
 }
 void func_10023A10(void *, void *, s32);
-void func_15004A4C(void);
+void placedObjectResetVertexCacheSlots(void);
 void func_150A44F0(s32, void *, s32);
 void func_150A7790(void *, s32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_150A7BC0(void *);
-void func_1511490C(void *, void *);
+void placedObjectBuildTransform(void *, void *);
 void func_1510E7A4(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
 void collisionSelectSet(s32);
 void func_151150B0(s32);
@@ -65,7 +65,7 @@ void func_150045C4(s32 unused) {
     f32 x, y, z;
     s32 i;
 
-    func_15004A4C();
+    placedObjectResetVertexCacheSlots();
     func_150A7BC0(D_800DBF08);
     func_150A7BC0(D_800DBF48);
     for (index = 0; index < placedObjectCount; index++) {
@@ -76,7 +76,7 @@ void func_150045C4(s32 unused) {
             object[0x4E] = 3;
         }
         if (!(object[0x70] & 1)) {
-            func_1511490C(matrix, object);
+            placedObjectBuildTransform(matrix, object);
             func_150A7790(matrix, *placedObjectMatrixBuffers[drawBufferIndex] + (index << 6));
             backBuffer = drawBufferIndex == 0;
             func_10023A10((void *)(*placedObjectMatrixBuffers[drawBufferIndex] + (index << 6)),
@@ -86,7 +86,7 @@ void func_150045C4(s32 unused) {
             *(s32 *)(object + 0x38) = 0;
         }
         if ((object[0x70] & 1) == 1) {
-            func_1511490C(matrix, object);
+            placedObjectBuildTransform(matrix, object);
             for (i = 0; i < *(u16 *)(object + 0x16); i++) {
                 matrixTransformPoint(matrix, (*(D8RGame30E90Vertex **)(object + 0x28))[i].x,
                                      (*(D8RGame30E90Vertex **)(object + 0x28))[i].y,
@@ -118,7 +118,7 @@ void func_150045C4(s32 unused) {
     }
 }
 
-void func_150049A4(s8 *displayList, s32 vertexOffset, s32 matrixOffset) {
+void displayListRelocateVerticesAndMatrices(s8 *displayList, s32 vertexOffset, s32 matrixOffset) {
     s32 i;
 
     for (i = 0; displayList[i << 3] != -0x21; i++) {
@@ -144,7 +144,7 @@ extern s32 D_800DBEFC;
  * Clear per-object cache-pointer/countdown slots without freeing payloads.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-void func_15004A4C(void) {
+void placedObjectResetVertexCacheSlots(void) {
     s32 objectIndex;
     s32 cacheSlotOffset;
 
@@ -165,7 +165,7 @@ extern u16 D_800BE2A4;
 
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
-void func_15004AAC(void *object, s32 unused) {
+void placedObjectUpdateBoundRadius(void *object, s32 unused) {
     f32 scaleZ;
     f32 scaleX;
     f32 scaleY;
@@ -229,7 +229,7 @@ extern u8 D_800DBF00;
  * mode; uniqueness is not guaranteed. arg0 is reused as start/fallback.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-s32 func_15004BF0(s32 arg0) {
+s32 placedObjectChooseId(s32 arg0) {
     typedef struct { u8 before[0x72]; u8 objectId; u8 after[0x2D]; } Entry;
     s32 objectIndex;
     s32 candidateObjectId;
@@ -262,7 +262,7 @@ s32 func_15004BF0(s32 arg0) {
     }
     return candidateObjectId;
 }
-void func_15004CE0(s8 *displayList, s32 matrixOffset) {
+void displayListRelocateMatrices(s8 *displayList, s32 matrixOffset) {
     s32 i;
     s8 *command;
 

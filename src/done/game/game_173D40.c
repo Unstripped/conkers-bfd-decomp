@@ -11,7 +11,7 @@ struct Game71820CollisionState;
 s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
 void collisionHitFromState(Game71820Hit *, struct Game71820CollisionState *);
 
-s32 func_15146890(f32 *out, void *actor, Game71820Hit *hit, u8 boneChoice) {
+s32 actorProbeBoneGround(f32 *out, void *actor, Game71820Hit *hit, u8 boneChoice) {
     Vec3f position;
     s32 bone;
 
@@ -34,7 +34,7 @@ s32 func_15146890(f32 *out, void *actor, Game71820Hit *hit, u8 boneChoice) {
     return collisionFindGround(&position, 0, out[1] - 50.0f, hit);
 }
 s32 func_151420F8();
-u32 func_150A2AEC(u32, s32, s32 *);
+u32 scenePointFindActorInside(u32, s32, s32 *);
 extern s32 currentLevel;
 extern u8 actors[];
 
@@ -65,7 +65,7 @@ s32 func_15146970(u32 kind, void *actor) {
     case 6: {
         const s32 ids[5] = { 0x401D, 0x401E, 0x401F, 0x4020, 0x4021 };
 
-        if (func_150A2AEC(((u8 *)actor - actors) / 0x32C, 5, (s32 *)ids) == -1) {
+        if (scenePointFindActorInside(((u8 *)actor - actors) / 0x32C, 5, (s32 *)ids) == -1) {
             return -1;
         }
     }
@@ -105,7 +105,7 @@ void func_15146A98(void *actor, s32 boneChoice, s32 strength) {
     if (*(s32 *)((u8 *)actor + 0x1D4) == 0) {
         return;
     }
-    func_15146890(&position.x, actor, 0, boneChoice);
+    actorProbeBoneGround(&position.x, actor, 0, boneChoice);
     effect.countBase = 5;
     effect.countRange = 0x16;
     effect.position = position;
@@ -143,7 +143,7 @@ void func_15146BF8(s32 actor, s32 boneChoice, s32 strength, s32 variant) {
     Game71820Hit hit;
 
     if (*(s32 *)(actor + 0x1D4) != 0) {
-        if (func_15146890(position, (void *)actor, &hit, boneChoice) != 0) {
+        if (actorProbeBoneGround(position, (void *)actor, &hit, boneChoice) != 0) {
             func_15141F78((u8)variant != 0 ? 0xC : 0xB, &hit,
                           (f32)strength * D_800A5720,
                           (u32)(*(f32 *)(actor + 0x40) * D_800A5724),
@@ -162,7 +162,7 @@ void func_15146D60(void *actor, s32 boneChoice, s32 strength) {
     if (*(s32 *)((u8 *)actor + 0x1D4) == 0) {
         return;
     }
-    if (func_15146890(position, actor, &hit, boneChoice) != 0) {
+    if (actorProbeBoneGround(position, actor, &hit, boneChoice) != 0) {
         func_15141F78(0xA, &hit, (f32)strength * 0.011764706f,
                       (u32)(*(f32 *)((u8 *)actor + 0x40) * 0.7111111f),
                       position, boneChoice);
@@ -181,7 +181,7 @@ void func_15146E84(void *actor, s32 boneChoice, s32 strength) {
     if (*(s32 *)((u8 *)actor + 0x1D4) == 0) {
         return;
     }
-    if (func_15146890(position, actor, &hit, boneChoice) == 0) {
+    if (actorProbeBoneGround(position, actor, &hit, boneChoice) == 0) {
         return;
     }
     kind = func_151D8E20();
@@ -213,7 +213,7 @@ void func_15147040(void *actor, s32 boneChoice, s32 strength) {
     if (*(s32 *)((u8 *)actor + 0x1D4) == 0) {
         return;
     }
-    func_15146890(coordinates, actor, 0, boneChoice);
+    actorProbeBoneGround(coordinates, actor, 0, boneChoice);
     count = (randomU32() % 11U) + 5;
     func_1514C678(coordinates[0], coordinates[1], coordinates[2], randomUnitFloat() * 11.0f,
                   0, 0xFF, count, 0x16, 0, 0.0f, 0, 0xFF);
@@ -307,7 +307,7 @@ void func_15147318(void *actor, s32 boneChoice, s32 strength) {
     if (*(s32 *)((u8 *)actor + 0x1D4) == 0) {
         return;
     }
-    if (func_15146890(position, actor, &hit, boneChoice) != 0) {
+    if (actorProbeBoneGround(position, actor, &hit, boneChoice) != 0) {
         if (strength >= 0x73) {
             impactBurstEmit(0, position, hit.object, 1.0f, 1.0f);
         }
@@ -326,7 +326,7 @@ void func_15147478(void *actor, s32 boneChoice, s32 strength) {
     if (*(s32 *)((u8 *)actor + 0x1D4) == 0) {
         return;
     }
-    if (func_15146890(position, actor, &hit, boneChoice) != 0) {
+    if (actorProbeBoneGround(position, actor, &hit, boneChoice) != 0) {
         func_15141F78(D_8008FD1C(), &hit,
                       (f32)strength * 0.0076923077f,
                       (u32)(*(f32 *)((u8 *)actor + 0x40) * 0.7111111f),
@@ -345,7 +345,7 @@ void func_151475D8(void *actor, s32 boneChoice, s32 strength) {
     if (*(s32 *)((u8 *)actor + 0x1D4) == 0) {
         return;
     }
-    if (func_15146890(position, actor, &hit, boneChoice) != 0) {
+    if (actorProbeBoneGround(position, actor, &hit, boneChoice) != 0) {
         func_15141F78(D_8008FD30(), &hit,
                       (f32)strength * 0.0076923077f,
                       (u32)(*(f32 *)((u8 *)actor + 0x40) * 0.7111111f),

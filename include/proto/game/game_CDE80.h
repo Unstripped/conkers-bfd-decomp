@@ -2,8 +2,8 @@
 #ifndef PROTO_GAME_GAME_CDE80_H
 #define PROTO_GAME_GAME_CDE80_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_150A09D0
-void func_150A09D0(s32);
+#ifndef PROTO_SKIP_scenePointsUpdate
+void scenePointsUpdate(s32);
 #endif
 #ifndef PROTO_SKIP_func_150A0D14
 void func_150A0D14(void *);
@@ -23,23 +23,23 @@ void func_150A23E4(void *);
 #ifndef PROTO_SKIP_func_150A278C
 void func_150A278C(void *);
 #endif
-#ifndef PROTO_SKIP_func_150A2864
-void func_150A2864(u32, s32);
+#ifndef PROTO_SKIP_scenePointSetDisabled
+void scenePointSetDisabled(u32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150A2940
-void func_150A2940(s32, s32, s32);
+#ifndef PROTO_SKIP_scenePointSetValueAndMode
+void scenePointSetValueAndMode(s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_scenePointActorOutside
 s32 scenePointActorOutside(u32, u32);
 #endif
-#ifndef PROTO_SKIP_func_150A2AEC
-u32 func_150A2AEC(u32, s32, s32 *);
+#ifndef PROTO_SKIP_scenePointFindActorInside
+u32 scenePointFindActorInside(u32, s32, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_150A2CA4
-s32 func_150A2CA4(u32);
+#ifndef PROTO_SKIP_scenePointFindPlayerInside
+s32 scenePointFindPlayerInside(u32);
 #endif
-#ifndef PROTO_SKIP_func_150A2D84
-s32 func_150A2D84(s32, s32);
+#ifndef PROTO_SKIP_scenePointCameraOutside
+s32 scenePointCameraOutside(s32, s32);
 #endif
 #ifndef PROTO_SKIP_scenePointIsBehindPlane
 s32 scenePointIsBehindPlane(s32, f32, f32, f32);
@@ -50,22 +50,22 @@ s32 func_150A2EE4(s32, s32);
 #ifndef PROTO_SKIP_func_150A2FA4
 s32 func_150A2FA4(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150A3058
-s32 func_150A3058(s32, s16, s16, s16);
+#ifndef PROTO_SKIP_scenePointModeContainsPoint
+s32 scenePointModeContainsPoint(s32, s16, s16, s16);
 #endif
-#ifndef PROTO_SKIP_func_150A3194
-s32 func_150A3194(s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_scenePointFindAtPoint
+s32 scenePointFindAtPoint(s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150A32B4
-s32 func_150A32B4(s32, s32, s32, s32);
+#ifndef PROTO_SKIP_scenePointContainsPoint
+s32 scenePointContainsPoint(s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150A3330
-void func_150A3330(s32, s32 *, s32 *, s32 *, s32 *);
+#ifndef PROTO_SKIP_scenePointGetState
+void scenePointGetState(s32, s32 *, s32 *, s32 *, s32 *);
 #endif
 #ifndef PROTO_SKIP_func_150A3398
 void func_150A3398(s32, u16, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150A3444
-void func_150A3444(s32, s16, s16, s16);
+#ifndef PROTO_SKIP_scenePointSetPosition
+void scenePointSetPosition(s32, s16, s16, s16);
 #endif
 #endif

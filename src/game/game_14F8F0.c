@@ -98,7 +98,7 @@ void func_15122440(D2B3Cam *cam) {
         D_800894C0 = pitch;
     }
     pitch = pitch * D_800A348C;
-    func_15123070((struct108 *)cam);
+    cameraUpdateTargetYawDelta((struct108 *)cam);
     if (*cam->modePtr & 0x10) {
         v.x = 150.0f;
     } else {

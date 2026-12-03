@@ -132,50 +132,50 @@ void func_1507E3C0(void *actor) {
     }
 }
 void func_150302F0(void *, s32);
-void func_1507E5C8(GameAB760State *, s32);
-u8 *func_1507E908(void *, s32);
-void func_1507EA44(void *, s32, s32);
-s32 func_1507E968(void *);
-u8 *func_1507E9F8(void *, s32 *);
+void actorApplyCurrentExpression(GameAB760State *, s32);
+u8 *actorGetExpressionRecord(void *, s32);
+void actorDispatchExpressionAction(void *, s32, s32);
+s32 actorGetExpressionCount(void *);
+u8 *actorGetExpressionActionTable(void *, s32 *);
 extern void *modelInfoTable[];
 
 /* Descriptive role: actor_set_expression.
  * Evidence: docs/evidence/assets/naming/character_expression_semantics.md.
  */
-void func_1507E500(u8 *actor, s32 expressionIndex, s32 morphDurationOverride) {
+void actorSetExpression(u8 *actor, s32 expressionIndex, s32 morphDurationOverride) {
     u8 *previousExpression;
     u8 *actionIds;
     GameAB760State *state;
 
     state = (GameAB760State *)actor;
-    if (expressionIndex < func_1507E968(actor)) {
-        previousExpression = func_1507E908(actor, state->expressionIndex);
+    if (expressionIndex < actorGetExpressionCount(actor)) {
+        previousExpression = actorGetExpressionRecord(actor, state->expressionIndex);
         if (previousExpression[4] != 0) {
-            actionIds = func_1507E9F8(actor, 0);
+            actionIds = actorGetExpressionActionTable(actor, 0);
             if (actionIds != 0) {
                 func_150302F0(actor, actionIds[previousExpression[4] - 1]);
             }
         }
         state->expressionIndex = expressionIndex;
-        func_1507E5C8(state, morphDurationOverride);
+        actorApplyCurrentExpression(state, morphDurationOverride);
         if (morphDurationOverride != 0) {
             state->morphTimer = morphDurationOverride;
         } else {
-            state->morphTimer = func_1507E908(actor, expressionIndex)[3];
+            state->morphTimer = actorGetExpressionRecord(actor, expressionIndex)[3];
         }
     }
 }
 /* Semantic role: actor_apply_current_expression, including its action and selectors.
  * See docs/evidence/assets/naming/character_expression_semantics.md; keep the linked symbol stable.
  */
-void func_1507E5C8(GameAB760State *actor, s32 morphDurationOverride) {
+void actorApplyCurrentExpression(GameAB760State *actor, s32 morphDurationOverride) {
     u8 *expressionRecord;
     u8 selector;
     u8 morphShape;
 
-    expressionRecord = func_1507E908(actor, actor->expressionIndex);
+    expressionRecord = actorGetExpressionRecord(actor, actor->expressionIndex);
     if (expressionRecord != 0) {
-        func_1507EA44(actor, expressionRecord[4], *(u16 *)(expressionRecord + 6));
+        actorDispatchExpressionAction(actor, expressionRecord[4], *(u16 *)(expressionRecord + 6));
         morphShape = expressionRecord[2];
         if (actor->morphShape != morphShape) {
             actor->morphShape = morphShape;
@@ -205,7 +205,7 @@ void func_1507E5C8(GameAB760State *actor, s32 morphDurationOverride) {
 /* Descriptive role: actor_can_update_blink.
  * Evidence: docs/evidence/assets/naming/character_expression_semantics.md.
  */
-s32 func_1507E6B8(GameAB760State *actor) {
+s32 actorCanUpdateBlink(GameAB760State *actor) {
     s32 representationModelIndex;
     u8 expressionIndex;
 
@@ -215,7 +215,7 @@ s32 func_1507E6B8(GameAB760State *actor) {
     if (actor->expressionIndex == actor->defaultExpression) {
         return 1;
     }
-    representationModelIndex = func_150849A0(actor);
+    representationModelIndex = actorGetOverrideOrBaseModel(actor);
     expressionIndex = actor->expressionIndex;
     if (representationModelIndex == 0) {
         if (expressionIndex == 0x15) {
@@ -246,11 +246,11 @@ void func_1507E73C(GameAB760State *actor) {
                 }
             }
         }
-        if (func_1507E6B8(actor) != 0) {
+        if (actorCanUpdateBlink(actor) != 0) {
             func_1507E2B0(actor);
         }
         if ((actor->expressionTimer == 0) && (actor->expressionIndex != actor->defaultExpression)) {
-            func_1507EABC(actor);
+            actorRestoreDefaultExpression(actor);
         }
     }
 }
@@ -267,10 +267,10 @@ void func_1507E7E4(GameAB760State *actor, u8 expressionIndex, u8 priority, u16 t
         ((priority == 3) || (actor->expressionIndex == actor->defaultExpression) ||
          (actor->expressionIndex == expressionIndex) || (actor->expressionTimer == 0) ||
          (actor->expressionPriority < priority))) {
-        if (expressionIndex < func_1507E968(actor)) {
-            previousExpression = func_1507E908(actor, actor->expressionIndex);
+        if (expressionIndex < actorGetExpressionCount(actor)) {
+            previousExpression = actorGetExpressionRecord(actor, actor->expressionIndex);
             if (previousExpression[4] != 0) {
-                actionIds = func_1507E9F8(actor, 0);
+                actionIds = actorGetExpressionActionTable(actor, 0);
                 if (actionIds != 0) {
                     func_150302F0(actor, actionIds[previousExpression[4] - 1]);
                 }
@@ -278,7 +278,7 @@ void func_1507E7E4(GameAB760State *actor, u8 expressionIndex, u8 priority, u16 t
             actor->expressionIndex = expressionIndex;
             actor->expressionTimer = timer;
             actor->expressionPriority = priority;
-            func_1507E5C8(actor, morphDurationOverride);
+            actorApplyCurrentExpression(actor, morphDurationOverride);
         }
     }
 }
@@ -292,11 +292,11 @@ typedef struct GameAB760ValueRecord {
 /* Descriptive role: actor_get_expression_record.
  * Evidence: docs/evidence/assets/naming/character_expression_semantics.md.
  */
-u8 *func_1507E908(void *actor, s32 expressionIndex) {
+u8 *actorGetExpressionRecord(void *actor, s32 expressionIndex) {
     s32 expressionAddress;
     GameAB760ValueRecord *descriptor;
 
-    descriptor = modelInfoTable[func_150849A0(actor)];
+    descriptor = modelInfoTable[actorGetOverrideOrBaseModel(actor)];
     if (descriptor != 0) {
         expressionAddress = (--descriptor)->dataAddress; // FAKE: pre-decrement steers the descriptor -8 adjust (descriptor[-1] fails)
         if (expressionAddress != 0) {
@@ -308,7 +308,7 @@ u8 *func_1507E908(void *actor, s32 expressionIndex) {
 /* Descriptive role: actor_get_expression_count.
  * Evidence: docs/evidence/assets/naming/character_expression_semantics.md.
  */
-s32 func_1507E968(void *actor) {
+s32 actorGetExpressionCount(void *actor) {
     GameAB760ValueRecord *descriptor;
     struct127 *state;
     s32 modelIndex;
@@ -317,7 +317,7 @@ s32 func_1507E968(void *actor) {
     state = actor;
     modelIndex = state->id;
     if (modelIndex != 0x96) {
-        defaultsModelIndex = func_150849A0(actor);
+        defaultsModelIndex = actorGetOverrideOrBaseModel(actor);
     } else {
         defaultsModelIndex = modelIndex;
     }
@@ -337,8 +337,8 @@ extern u8 D_8009D910[];
 /* Descriptive role: actor_get_expression_action_table.
  * Evidence: docs/evidence/assets/naming/character_expression_semantics.md.
  */
-u8 *func_1507E9F8(void *actor, s32 *countOut) {
-    if (func_150849A0(actor) == 0) {
+u8 *actorGetExpressionActionTable(void *actor, s32 *countOut) {
+    if (actorGetOverrideOrBaseModel(actor) == 0) {
         if (countOut != 0) {
             *countOut = 5;
         }
@@ -355,11 +355,11 @@ extern f32 D_8009B8A0;
 /* Descriptive role: actor_dispatch_expression_action.
  * Evidence: docs/evidence/assets/naming/character_expression_semantics.md.
  */
-void func_1507EA44(void *actor, s32 actionSelector, s32 actionParameterRaw) {
+void actorDispatchExpressionAction(void *actor, s32 actionSelector, s32 actionParameterRaw) {
     u8 *actionIds;
 
     if (actionSelector != 0) {
-        actionIds = func_1507E9F8(actor, 0);
+        actionIds = actorGetExpressionActionTable(actor, 0);
         if (actionIds != 0) {
             actorStartActionList(actor, actionIds[actionSelector - 1], (f32)actionParameterRaw * D_8009B8A0, 0);
         }
@@ -369,7 +369,7 @@ void func_1507EA44(void *actor, s32 actionSelector, s32 actionParameterRaw) {
 /* Descriptive role: actor_restore_default_expression.
  * Evidence: docs/evidence/assets/naming/character_expression_semantics.md.
  */
-void func_1507EABC(GameAB760State *actor) {
+void actorRestoreDefaultExpression(GameAB760State *actor) {
     func_1507E7E4(actor, actor->defaultExpression, 3, 0xFFFF, 0xA);
     actor->expressionPriority = 0;
     actor->expressionTimer = 0;
@@ -382,18 +382,18 @@ void func_1507EABC(GameAB760State *actor) {
         actor->blinkControl[1] = 0;
     }
 }
-void func_1507EB4C(GameAB760State *actor, s32 expressionIndex);
+void actorSetDefaultExpression(GameAB760State *actor, s32 expressionIndex);
 
 /* Descriptive role: actor_set_default_expression_zero.
  * Evidence: docs/evidence/assets/naming/character_expression_semantics.md.
  */
-void func_1507EB2C(GameAB760State *actor) {
-    func_1507EB4C(actor, 0);
+void actorSetDefaultExpressionZero(GameAB760State *actor) {
+    actorSetDefaultExpression(actor, 0);
 }
 
-void func_1507EB4C(GameAB760State *actor, s32 expressionIndex) {
+void actorSetDefaultExpression(GameAB760State *actor, s32 expressionIndex) {
     if (expressionIndex != actor->defaultExpression) {
         actor->defaultExpression = expressionIndex;
-        func_1507EABC(actor);
+        actorRestoreDefaultExpression(actor);
     }
 }

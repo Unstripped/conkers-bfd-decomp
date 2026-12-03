@@ -23,7 +23,7 @@ void func_150A7BC0();
 void *func_10022EC0(void *, const void *, u32);
 /* Raw callee forwards full-width a0 and stores full-width a1. */
 s32 func_1503F62C(s32, s32, u32 **, u8 *, void **, u32 *, Game6C960Actor **);
-void *func_1515D480(s32);
+void *effectAttachmentViewBufferCreate(s32);
 extern s32 maxPlayerIndex;
 extern s32 frameTicks;
 extern f32 frameDelta;
@@ -154,9 +154,9 @@ s32 effectModelSpawn(s32 payload, s32 animation, f32 animationSpeed, s32 viewMod
     effect->attachment.shared = 0;
     if (viewMode != 0) {
         for (i = 0; i <= maxPlayerIndex; i++) {
-            effect->attachment.views[i] = (s32)func_1515D480(viewMode);
+            effect->attachment.views[i] = (s32)effectAttachmentViewBufferCreate(viewMode);
         }
-        effect->attachment.shared = (s32)func_1515D440();
+        effect->attachment.shared = (s32)effectAttachmentSharedCreate();
     }
     return (s32)effect;
 }

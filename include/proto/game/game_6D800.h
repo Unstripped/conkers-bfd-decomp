@@ -2,20 +2,20 @@
 #ifndef PROTO_GAME_GAME_6D800_H
 #define PROTO_GAME_GAME_6D800_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15040350
-void func_15040350(s32, s32);
+#ifndef PROTO_SKIP_gfxValidateDisplayListRoot
+void gfxValidateDisplayListRoot(s32, s32);
 #endif
 #ifndef PROTO_SKIP_gfxValidateDisplayList
 void gfxValidateDisplayList(u32 *, u32, u32 *);
 #endif
-#ifndef PROTO_SKIP_func_1504072C
-s32 func_1504072C(s32);
+#ifndef PROTO_SKIP_isAddressMisaligned
+s32 isAddressMisaligned(s32);
 #endif
 #ifndef PROTO_SKIP_func_15040748
 void func_15040748(s32);
 #endif
-#ifndef PROTO_SKIP_func_15040754
-s32 func_15040754(u32 *);
+#ifndef PROTO_SKIP_gfxCheckVertexLoad
+s32 gfxCheckVertexLoad(u32 *);
 #endif
 #ifndef PROTO_SKIP_func_150407A0
 void func_150407A0(void);
@@ -53,8 +53,8 @@ void func_15040814(s32);
 #ifndef PROTO_SKIP_func_15040820
 void func_15040820(s32);
 #endif
-#ifndef PROTO_SKIP_func_1504082C
-s32 func_1504082C(u32 *);
+#ifndef PROTO_SKIP_gfxCheckTriangle
+s32 gfxCheckTriangle(u32 *);
 #endif
 #ifndef PROTO_SKIP_func_1504086C
 void func_1504086C(s32);
@@ -80,8 +80,8 @@ void func_150408B4(s32);
 #ifndef PROTO_SKIP_func_150408C0
 void func_150408C0(s32);
 #endif
-#ifndef PROTO_SKIP_func_150408CC
-s32 func_150408CC(s32 *);
+#ifndef PROTO_SKIP_gfxCheckDisplayListCall
+s32 gfxCheckDisplayListCall(s32 *);
 #endif
 #ifndef PROTO_SKIP_func_150408F0
 void func_150408F0(s32);
@@ -185,8 +185,8 @@ void func_15040A6C(s32);
 #ifndef PROTO_SKIP_func_15040A78
 void func_15040A78(u32, u32, u32);
 #endif
-#ifndef PROTO_SKIP_func_15040CC8
-void func_15040CC8(s32);
+#ifndef PROTO_SKIP_gfxDumpDisplayListContext
+void gfxDumpDisplayListContext(s32);
 #endif
 #ifndef PROTO_SKIP_func_15040D60
 void func_15040D60(s32);

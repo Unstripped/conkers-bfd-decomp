@@ -26,8 +26,8 @@ void func_800085F8(u8, s32);
 #ifndef PROTO_SKIP_func_8000862C
 void func_8000862C(u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_80008660
-void func_80008660(u8, u8, u8, s32);
+#ifndef PROTO_SKIP_sequenceChannelFadeVolume
+void sequenceChannelFadeVolume(u8, u8, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_800086FC
 void func_800086FC(u8, u8, u8);
@@ -35,8 +35,8 @@ void func_800086FC(u8, u8, u8);
 #ifndef PROTO_SKIP_func_80008744
 void func_80008744(u8, u8, u8);
 #endif
-#ifndef PROTO_SKIP_func_80008790
-void func_80008790(u8, s32, u8, s32);
+#ifndef PROTO_SKIP_sequenceChannelsFadeVolume
+void sequenceChannelsFadeVolume(u8, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_80008824
 void func_80008824(u8, u8, u8);
@@ -47,11 +47,11 @@ void func_8000886C(u8, s32, u8);
 #ifndef PROTO_SKIP_func_800088F0
 void func_800088F0(u8, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_80008988
-void func_80008988(u8, s32, s32);
+#ifndef PROTO_SKIP_sequenceUpdateChannelMask
+void sequenceUpdateChannelMask(u8, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_80008A4C
-u8 func_80008A4C(u8, u8);
+#ifndef PROTO_SKIP_sequenceGetChannelFadeVolume
+u8 sequenceGetChannelFadeVolume(u8, u8);
 #endif
 #ifndef PROTO_SKIP_func_80008A94
 void func_80008A94(u8, s32, s32);
@@ -62,8 +62,8 @@ s32 func_80008B2C(u8);
 #ifndef PROTO_SKIP_func_80008B60
 void func_80008B60(u8, u8, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_80008BC0
-void func_80008BC0(u8, f32, f32);
+#ifndef PROTO_SKIP_sequencePlayerSetVolumeScale
+void sequencePlayerSetVolumeScale(u8, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_80008C04
 void func_80008C04(u8, u8, s32);
@@ -71,8 +71,8 @@ void func_80008C04(u8, u8, s32);
 #ifndef PROTO_SKIP_func_80008C6C
 void func_80008C6C(u8, u8);
 #endif
-#ifndef PROTO_SKIP_func_80008CE8
-s32 func_80008CE8(u8, s32);
+#ifndef PROTO_SKIP_sequenceStart
+s32 sequenceStart(u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_80008EE0
 void func_80008EE0(u8, s32);

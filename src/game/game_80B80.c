@@ -240,7 +240,7 @@ void func_15054A94(u8 *actor) {
 }
 void func_15052F9C(u8 *, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_1505327C(u8 *, f32, f32, s32, s32);
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+void computeDirectionOffset(u16, f32, f32, f32 *, f32 *, f32 *);
 s32 yawFromXZDelta(f32, f32, s32);
 void func_1508B20C(f32, f32, f32, f32);
 void func_10010154(s32, void *, s32, s32, s32);
@@ -271,7 +271,7 @@ void func_15054F74(u8 *arg0) {
             }
         }
     } else if (kind == 0x4B) {
-        func_1505A184(*(u16 *)(arg0 + 0x7A) ^ 0x8000, 500.0f, 0.0f,
+        computeDirectionOffset(*(u16 *)(arg0 + 0x7A) ^ 0x8000, 500.0f, 0.0f,
             &offsetX, &offsetZ, &offsetY);
         x = *(f32 *)(arg0 + 0x14);
         z = *(f32 *)(arg0 + 0x1C);

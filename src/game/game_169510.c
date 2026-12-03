@@ -103,7 +103,7 @@ void effectEmbeddedQuadUpdate(u8 *effect) {
 void *func_10022EC0(void *, const void *, u32);
 void effectQuadSetTexCoords(void *, u8, u8);
 void effectQuadSetVertexColors(void *, void *);
-s32 func_1515D480(s32);
+s32 effectAttachmentViewBufferCreate(s32);
 extern u8 defaultVertexColors;
 extern s32 maxPlayerIndex;
 
@@ -140,9 +140,9 @@ void *func_1513C350(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 expi
     *(s32 *)(effect + 0x9C) = 0;
     if (arg5 != 0) {
         for (index = 0; index <= maxPlayerIndex; index++) {
-            ((s32 *)(effect + 0x8C))[index] = func_1515D480(arg5);
+            ((s32 *)(effect + 0x8C))[index] = effectAttachmentViewBufferCreate(arg5);
         }
-        *(void **)(effect + 0x9C) = func_1515D440();
+        *(void **)(effect + 0x9C) = effectAttachmentSharedCreate();
     }
     if (position != 0) {
         *(Vec3i *)(effect + 0xA4) = *(Vec3i *)position;
@@ -296,7 +296,7 @@ void effectEmbeddedQuadDestroyFree(void *effect) {
     effectEmbeddedQuadDestroyFreeHooks[index]();
 }
 void effectGeneratedQuadReleaseBuffers(u8 *effect) {
-    func_151D5E30(effect + 0x100, effect);
+    effectAttachmentViewBuffersRelease(effect + 0x100, effect);
 }
 void effectGeneratedQuadDestroyDefault(void *effect) {
     effectGeneratedQuadReleaseBuffers(effect);
@@ -628,12 +628,12 @@ void *func_1513D2F0(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
         cursor = (u8 *)effect;
         if (maxPlayerIndex >= 0) {
             do {
-                *(s32 *)(cursor + 0xA4) = func_1515D480(arg7);
+                *(s32 *)(cursor + 0xA4) = effectAttachmentViewBufferCreate(arg7);
                 index++;
                 cursor += 4;
             } while (maxPlayerIndex >= index);
         }
-        effect->resourceState = func_1515D440();
+        effect->resourceState = effectAttachmentSharedCreate();
     }
     return effect;
 }
@@ -642,7 +642,7 @@ void *func_1513D4B8(s32 descriptor, s32 vertexColors, u8 updateCallback, u8 upda
     return func_1513D2F0(descriptor, vertexColors, updateCallback, updateCallback2, expireCallback, arg5, flipFlags, 0, 0, payloadSize, arg8, arg9);
 }
 
-void *func_1513D524(void *descriptor, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 arg4, u8 flipFlags, s32 payloadSize, u8 arg7, s32 arg8) {
+void *effectQuadCreateDefaultColors(void *descriptor, u8 updateCallback, u8 updateCallback2, u8 expireCallback, u8 arg4, u8 flipFlags, s32 payloadSize, u8 arg7, s32 arg8) {
     return func_1513D2F0((s32)descriptor, (s32)&defaultVertexColors, updateCallback, updateCallback2, expireCallback, arg4, flipFlags,
                   0, 0, payloadSize, arg7, arg8);
 }
@@ -1440,7 +1440,7 @@ void *func_15140190(Game169510RenderOwner *owner, s16 viewport) {
 void effectBroadcastMessage(void *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern u8 effectGeneratedQuadKinds;
 
-void func_151403A8(void *arg0, u8 arg1) {
+void effectBroadcastGeneratedQuadMessage(void *arg0, u8 arg1) {
     effectBroadcastMessage(&effectGeneratedQuadKinds, 4, (s32) arg0, arg1);
 }
 extern u8 D_800A5178;

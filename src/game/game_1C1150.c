@@ -340,7 +340,7 @@ void func_15194AB4(void *arg0) {
     }
 }
 void func_15138120(void *, s32, u8);
-void func_15136C3C();
+void actorSpawnHitFragments();
 
 /*
  * The shared effect-profile index is used by the guarded func_15138120 call.
@@ -353,7 +353,7 @@ void func_15194B1C(void *arg0) {
     if (effectProfileIndex != 0x63) {
         func_15138120(arg0, effectProfileIndex, 0);
     }
-    func_15136C3C(arg0, 1, 1, 1, 1, 1, 0xFF, 1);
+    actorSpawnHitFragments(arg0, 1, 1, 1, 1, 1, 0xFF, 1);
     func_15194AB4(arg0);
 }
 void func_15194B1C(void *);
@@ -374,7 +374,7 @@ extern u8 actors[];
 void func_15194BF0(s32 arg0, void *arg1, s8 *arg2) {
     switch (*((u8 *)arg1 + 4)) {
     case 0x16:
-        func_15136C3C(arg1, 1, 1, 1, 1, 0, 0xFF, 1);
+        actorSpawnHitFragments(arg1, 1, 1, 1, 1, 0, 0xFF, 1);
         func_15145A50(arg1);
         /* fallthrough */
     case 0x7C:
@@ -415,7 +415,7 @@ void func_15194BF0(s32 arg0, void *arg1, s8 *arg2) {
     case 0xB1:
     case 0xB2:
     case 0xB4:
-        func_15136C3C(arg1, 1, 1, 1, 1, 0, 0xFF, 1);
+        actorSpawnHitFragments(arg1, 1, 1, 1, 1, 0, 0xFF, 1);
         func_15145A50(arg1);
         func_1507CD64(arg1, 6);
         if (*(void **)((u8 *)arg1 + 0x31C) != NULL && *((u8 *)*(void **)((u8 *)arg1 + 0x31C) + 0x19B) != 0) {
@@ -501,7 +501,7 @@ void func_15194F48(s32 arg0, Game1C1150Position *arg1, s32 arg2) {
     position[1] = arg1->y + 50.0f;
     position[2] = arg1->z;
     func_151C0098(&position[0], arg1, 1, 0xFF, 1);
-    func_15136C3C(arg1, 0, 0, 1, 0, 0, 0xFF, 1);
+    actorSpawnHitFragments(arg1, 0, 0, 1, 0, 0, 0xFF, 1);
     func_15145A50((u8 *)arg1);
     func_1507CD64((u8 *)arg1, 6);
 }
@@ -625,7 +625,7 @@ void func_15195650(u8 *arg0, s32 arg1, s32 unused) {
 }
 void func_15195698(void *arg0, u8 *arg1, s32 unused) {
     if ((*(u8 *)(arg1 + 0x1CA) == 0) && (*(u8 *)(arg1 + 0x127) != 0xFF)) {
-        func_15136C3C(arg1, 1, 1, 1, 1, 0, 0xFF, 1);
+        actorSpawnHitFragments(arg1, 1, 1, 1, 1, 0, 0xFF, 1);
         func_15145A50(arg1);
         func_1507CD64(arg1, 6);
     }

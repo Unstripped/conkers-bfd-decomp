@@ -35,7 +35,7 @@ typedef struct Game3FC60Group {
 void *func_10003C40(s32, s32, s32, s32);
 void func_100226F0(void *, s32);
 void func_15012C84(u8 *, s32);
-void func_15012ED8(u32 *);
+void levelCollectEnvColorCommands(u32 *);
 extern Game3FC60Scene *levelSettings;
 extern u32 *levelAssetCommands;
 extern u8 *levelAssetVertices[4];
@@ -124,7 +124,7 @@ void func_150127B0(void) {
                 }
             }
         }
-        func_15012ED8(levelAssetCommands);
+        levelCollectEnvColorCommands(levelAssetCommands);
     }
 }
 
@@ -141,7 +141,7 @@ void func_15012C84(u8 *vertices, s32 count) {
 extern u8 levelEnvColors[];
 extern s16 levelEnvColorCommandIndices[];
 
-void func_15012ED8(u32 *arg0) {
+void levelCollectEnvColorCommands(u32 *arg0) {
     s32 i;
     s32 op;
 

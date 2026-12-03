@@ -106,15 +106,15 @@ void *func_1513418C(void *, s32, u8, s32);
 void matrixGetTranslation(void *, s32, f32 *);
 void vec3Delta(void *, void *, void *);
 f32 func_15048FC8(f32 *);
-void *func_1515D440(void);
-void func_1515F170(s32, u8);
+void *effectAttachmentSharedCreate(void);
+void lightSetDisabledById(s32, u8);
 void func_151D3F14(void *, u8, s32);
 void *func_15167D84(void *, s32, s32, s8, u8, s32);
 void lightBroadcastMessage(u8, u8, s32);
 void func_151D5404(void *, f32, f32, f32, s16, s16, s32, s32);
 void func_151D3FF4(f32 *, u8, s32);
 void func_151DAB58(u8, f32, u8, f32 *, s32, u8, s32);
-void func_1504332C(u8, u8, u8, u8);
+void hudLayoutSetPrimaryColor(u8, u8, u8, u8);
 void effectEmbeddedQuadSetCallbacks(void *, u8, u8);
 void effectBroadcastObjectColumn(s32, void *, u8);
 s32 func_1506196C(u8 *, s32);
@@ -137,18 +137,18 @@ void actorRemoveEffectsByObject(void *, void *);
 s32 effectListFindByObject(void *, void *, void **);
 void *func_15130280(void *, u8, struct Game15D730CopyBlock *, s32, u8, s32);
 void *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, u8, s32);
-void func_15132570(void *);
+void modelEffectDestroy(void *);
 void func_1513259C(void *);
-void *func_15134908(void *, s32, u8, s32);
+void *bloodTrailCreate(void *, s32, u8, s32);
 void *func_150335C8(void *, void *, s32, s32, s32, s32);
-s32 func_150849A0(void *);
+s32 actorGetOverrideOrBaseModel(void *);
 void func_1503DE70(void *, s32, s32);
 void func_151D74B0(void *, u8, s8, u8, s32);
 void func_1502EA98(void *, s32, s32, s32, s32, s32, s32);
-void func_15123070(struct108 *);
+void cameraUpdateTargetYawDelta(struct108 *);
 void func_15052590(struct Game7FA40Owner *);
 struct Game1944C0EffectB8 *func_15168800(void *, u8, s32);
-void func_1507EABC(struct GameAB760State *);
+void actorRestoreDefaultExpression(struct GameAB760State *);
 void func_1518E308(struct Game1BA670State *);
 void func_1516D2E0(void *);
 void func_1515C244(void *, void *, f32 *, f32 *);
@@ -174,12 +174,12 @@ void func_1504C854(struct127 *);
 void actorResetAnimationState(struct Game83300Actor *);
 struct127 *findActorByState(s32, s32 *);
 void recordAttackerOnHitActor(struct127 *);
-void func_1507EB2C(struct GameAB760State *);
+void actorSetDefaultExpressionZero(struct GameAB760State *);
 void func_150F0A24(void *);
 void func_150F6400(struct Game1238B0Object *);
 void func_150FB240(u8 *, s16, s16, s16, s16);
 void func_150FDF38(void *, u8, s32, Vec3f *, Vec3f *);
-s32 func_1509D08C(s32, s32, s32 *, s32 *);
+s32 lookupResourceDependencies(s32, s32, s32 *, s32 *);
 void func_150E2EA4(s32, u8, s16, s32, f32, f32, f32, f32, f32, f32, s16, s16, u16, f32, f32, u8, f32);
 struct Game11D830Inner *func_150F0380(struct Game11D830Object *);
 void func_150FE49C(void *, u8, s32, Vec3f *, Vec3f *);
@@ -224,7 +224,7 @@ void func_1514BF50(void *);
 void func_151150BC(struct Game142560Rotation *);
 void func_151B2060(void *);
 struct Game18A8F0ValueNode *func_1515F1B0(s32);
-void func_1515F10C(struct Game18A8F0ListNode *);
+void lightListRemove(struct Game18A8F0ListNode *);
 void func_151C04F8(f32 *, u8, s32);
 void func_151C05A4(f32 *, u8, s32);
 void func_151C05F0(f32 *, u8, s32);
@@ -250,7 +250,7 @@ void collisionSetAddCommands(s32);
 struct Game1D9F10Record *func_151ACA60(void *, f32, s32);
 /* Game RNG. The raw callee overwrites $a0 at 0x150ADA20 and takes no input.
  * Most callers pass nothing, but some matched callers pass a value, and
- * func_1507EEF4 and func_1507F4C0 (game_AC030.c) match only with it, so this
+ * idleAdvancePhase and idleRollDelay (game_AC030.c) match only with it, so this
  * declaration is deliberately unprototyped to fit that call contract. A (void)
  * prototype was rejected: docs/evidence/matching/rng_shared_prototype.md.
  */

@@ -539,7 +539,7 @@ s32 sightBeamUpdate(void *effect) {
     }
     return 1;
 }
-void func_151403A8();
+void effectBroadcastGeneratedQuadMessage();
 
 void sightBeamNotifyActor(void *owner, s32 value) {
     struct {
@@ -550,7 +550,7 @@ void sightBeamNotifyActor(void *owner, s32 value) {
     if (owner != 0) {
         message.owner = owner;
         message.value = value;
-        func_151403A8(&message.owner, 0x20, owner);
+        effectBroadcastGeneratedQuadMessage(&message.owner, 0x20, owner);
     }
 }
 s32 sightBeamHitsActor(u8 *, void *);
@@ -1072,7 +1072,7 @@ void sightBeamSendCommand(s32 arg0, void *arg1) {
 
     sp.sp18 = arg1;
     sp.sp1C = (s8)arg0;
-    func_151403A8(&sp.sp18, 0x3A, arg1);
+    effectBroadcastGeneratedQuadMessage(&sp.sp18, 0x3A, arg1);
 }
 
 typedef struct EffectsSightTransform {
@@ -1093,7 +1093,7 @@ void func_150E7FEC(f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 collisionFindGround(f32 *, u16, f32, void *);
 void collisionHitFromState(EffectsSightTransform *, EffectsSightActor *);
 void func_150E83AC(void *, s16, u8, s32);
-void func_15136C3C(void *, u8, u8, u8, u8, u8, u8, s32);
+void actorSpawnHitFragments(void *, u8, u8, u8, u8, u8, u8, s32);
 void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
 void func_151D5334(void *, f32, f32, f32, u8, u8, s32);
 void func_151D5514(void *, u8, s32);
@@ -1142,7 +1142,7 @@ void func_151C9740(EffectsSightActor *actor, u8 arg1, s32 arg2) {
     func_151541B8(&origin, 2.0f * randomUnitFloat() + 8.0f, 2.4641099f,
         (f32)(randomU32() % 56U + 0xC8), 0.0f, arg1, arg2);
     if (!airborne) {
-        func_15136C3C(actor, 0, 0, 1, 0, 0, arg1, arg2);
+        actorSpawnHitFragments(actor, 0, 0, 1, 0, 0, arg1, arg2);
     }
     func_10010F88(0x60D, 0x7D00, 0, 0, 0, (s32)origin.x,
         (s32)origin.y, (s32)origin.z, 0x1F4, 0x3E8);

@@ -18,8 +18,8 @@ void func_15116BAC(u8 *);
 #ifndef PROTO_SKIP_func_15116D7C
 void func_15116D7C(f32 *);
 #endif
-#ifndef PROTO_SKIP_func_15116EA4
-void func_15116EA4(u8 *);
+#ifndef PROTO_SKIP_vertexAnimUpdate
+void vertexAnimUpdate(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_151172D8
 f32 func_151172D8(struct Game143DE0Motion *, f32);

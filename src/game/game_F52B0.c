@@ -61,7 +61,7 @@ void func_150C7E00(GameF52B0Camera *arg0) {
                 func_151254F4(arg0, D_800CC335 - 1);
                 arg0->flags &= ~4;
                 arg0->target = 0.0f;
-                func_15123070((struct108 *)arg0);
+                cameraUpdateTargetYawDelta((struct108 *)arg0);
             }
             arg0->flags5F0 |= 0x200;
             arg0->rangeA = 500.0f;

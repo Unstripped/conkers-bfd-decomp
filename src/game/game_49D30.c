@@ -740,7 +740,7 @@ void func_1501E73C(s32 set) {
                 obj[0x6D] = 0;
                 obj[0x6B] = 0;
             }
-            func_1507EABC((struct GameAB760State *)obj);
+            actorRestoreDefaultExpression((struct GameAB760State *)obj);
         }
     }
 }
@@ -753,7 +753,7 @@ typedef struct Game49D30TransitionView {
 void func_1501D348(s32, s32, s32, u8, s32);
 void func_1501EA18(s32);
 void cutsceneResourceSlotsFree(void);
-void func_1510B32C(s32, f32, f32, f32);
+void viewSetFovPending(s32, f32, f32, f32);
 void effectBroadcastAll(s32, u8);
 extern u8 followUpCutsceneLevel;
 extern s8 D_800C3671;
@@ -792,7 +792,7 @@ void func_1501E81C(s32 arg0, s32 arg1) {
         cutsceneFovOffset = 0.0f;
         cutsceneNearClip = 0.0f;
         cutsceneFarClip = 0.0f;
-        func_1510B32C(0, view->field19C, view->field1A0, 1.0f);
+        viewSetFovPending(0, view->field19C, view->field1A0, 1.0f);
         if (followUpCutscene != 0) {
             s32 previousMode;
             s32 mode;
@@ -1943,7 +1943,7 @@ typedef struct Game49D30Actor235DC {
     Game49D30Inner235DC *field31C;
 } Game49D30Actor235DC;
 
-void func_1507F640(void);
+void idleUpdate(void);
 void *screenParticlesReset(void *, u8 *);
 extern f32 D_80096A1C;
 extern void *currentActor;
@@ -1991,7 +1991,7 @@ void func_150235DC(s32 arg0) {
             actor->field104 = 0;
             actor->field28 = actor->field18 - actor->field180;
             currentActor = actor;
-            func_1507F640();
+            idleUpdate();
             actor->field31C->field23 = 0;
             actor->field287 = 0;
             cleared = actor->field287;
@@ -2007,7 +2007,7 @@ void func_150235DC(s32 arg0) {
 void func_1504A730(void);
 void func_15061B4C(void);
 void func_1507E73C(s32 *);
-void func_1507FEA0(s32 *);
+void idleTick(s32 *);
 void func_150627D4(void *);
 
 void func_1502378C(void) {
@@ -2028,7 +2028,7 @@ void func_1502378C(void) {
         if (cutsceneActorHasTrack(actor) != 0) {
             func_1502178C(actor, 0, -1);
             func_150627D4(actor);
-            func_1507FEA0((s32 *)actor);
+            idleTick((s32 *)actor);
             *(s8 *)(actor + 0x2FF) = 1;
         }
     }

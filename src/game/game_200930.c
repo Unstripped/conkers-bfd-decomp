@@ -1240,7 +1240,7 @@ void doubleBufferAcquire(void **buffers, s16 slot, s32 halfSize, void **out, u8 
     }
     *out = (u8 *)buffers[slot] + ((drawBufferIndex != 0) ? 0 : halfSize);
 }
-void func_151D5E30(Game200930ResourceSlots *slots) {
+void effectAttachmentViewBuffersRelease(Game200930ResourceSlots *slots) {
     u8 i;
 
     for (i = 0; i < 4; i++) {

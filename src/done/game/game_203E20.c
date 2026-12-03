@@ -171,7 +171,7 @@ void *func_10022EC0(void *, const void *, u32);
 s32 func_150859AC(s16, s16);
 s32 effectModelSpawn(s32, s32, f32, s32, s32, s32, u8, s32);
 void *flagNodeData(s32);
-struct GameFD1D0State *func_150CFF10(u8, u8 *, s16, s32, s8, u8, u8, s32);
+struct GameFD1D0State *textObjectCreate(u8, u8 *, s16, s32, s8, u8, u8, s32);
 extern Vec3f D_800A5480;
 extern s32 D_800AB250;
 
@@ -238,7 +238,7 @@ void func_151D6BFC(u8 *owner, u8 arg1, s32 arg2) {
         } else {
             work.payload.weight = 0;
         }
-        object = func_150CFF10(0x63, (u8 *)&work.label, 0x96, 0x10, 3, 1, arg1, arg2);
+        object = textObjectCreate(0x63, (u8 *)&work.label, 0x96, 0x10, 3, 1, arg1, arg2);
         if (object != NULL) {
             func_10022EC0(*(void **)((u8 *)object + 0x48), &work.payload, 0x10);
         }

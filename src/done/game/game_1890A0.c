@@ -90,7 +90,7 @@ typedef struct Game1890A0Effect {
     s32 field48;
 } Game1890A0Effect;
 
-Game1890A0Effect *func_1515BE50(Game1890A0Link *link, s32 extraSize, u8 arg2, s32 row) {
+Game1890A0Effect *effectOwnerTrackerCreate(Game1890A0Link *link, s32 extraSize, u8 arg2, s32 row) {
     Game1890A0Effect *effect;
 
     if (link->owner == 0) {
@@ -119,18 +119,18 @@ Game1890A0Effect *func_1515BE50(Game1890A0Link *link, s32 extraSize, u8 arg2, s3
 /* Call context: actorRemoveEffectsByObject: unique active project prototype */
 /* Call context: effectNodeDestroyDefault: unique active project prototype */
 
-void func_1515BF50(Game1890A0Effect *effect) {
+void effectOwnerTrackerDestroy(Game1890A0Effect *effect) {
     actorRemoveEffectsByObject(effect, effect->link.owner);
     effectNodeDestroyDefault(effect);
 }
-void func_1515BF7C(Game1890A0Effect *effect) {
+void effectOwnerTrackerFree(Game1890A0Effect *effect) {
     actorRemoveEffectsByObject(effect, effect->link.owner);
     effectNodeFree(effect);
 }
 extern f32 frameDeltaInverse;
 extern s32 frameTicks;
 
-void func_1515BFA8(Game1890A0Effect *effect) {
+void effectOwnerTrackerUpdate(Game1890A0Effect *effect) {
     s32 expired;
     struct127 *owner;
 
@@ -161,7 +161,7 @@ void func_1515BFA8(Game1890A0Effect *effect) {
 }
 void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void func_1515C0B8(s32 effect, s32 arg1, u8 message) {
+void effectOwnerTrackerMessage(s32 effect, s32 arg1, u8 message) {
     effectOwnerLinkMessage(arg1, message, effect + 0x18, effect + 0x1C, effect);
 }
 s32 func_1515C0F8(Game1890A0State *owner, u8 **outVelocity) {
@@ -180,7 +180,7 @@ s32 func_1515C0F8(Game1890A0State *owner, u8 **outVelocity) {
 }
 extern u8 effectListHeads[];
 
-void func_1515C158(void) {
+void effectOwnerTrackerResetAll(void) {
     Game1890A0Effect *node;
     s32 i;
 

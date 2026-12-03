@@ -14,7 +14,7 @@
  * - func_151CFA4C
  * - func_151D014C
  * - func_151D09A8
- * - func_151D10E4
+ * - actorTransformTableOffset
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -541,13 +541,13 @@ s32 func_151D1074(void *actor, Vec3f *position) {
     position->z = *(f32 *)((u8 *)actor + 0x1C);
     return 1;
 }
-s32 func_151D10E4(s32 arg0, s32 arg1, u8 arg2);
+s32 actorTransformTableOffset(s32 arg0, s32 arg1, u8 arg2);
 
 void func_151D10A4(s32 actor, s32 position) {
-    func_151D10E4(actor, position, 0);
+    actorTransformTableOffset(actor, position, 0);
 }
 void func_151D10C4(s32 actor, s32 position) {
-    func_151D10E4(actor, position, 1);
+    actorTransformTableOffset(actor, position, 1);
 }
 typedef struct {
     u8 pad_0[0x1D4];
@@ -557,7 +557,7 @@ typedef struct {
 void matrixTransformOffset(f32 *, f32 *, s32);
 extern Vec3f D_800AAF9C[];
 
-s32 func_151D10E4(s32 actor, s32 position, u8 index) {
+s32 actorTransformTableOffset(s32 actor, s32 position, u8 index) {
     if (((Game1FC830State *)actor)->matrix == NULL) {
         return 0;
     }

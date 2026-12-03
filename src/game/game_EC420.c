@@ -362,7 +362,7 @@ typedef struct GameEC420Spawn {
 } GameEC420Spawn;
 
 struct Blood36C3CActor;
-void func_15136C3C(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
+void actorSpawnHitFragments(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
 void func_15153634(GameEC420Spawn *, u8, u8, s32);
 extern f32 D_800A0134;
 extern f32 D_800A0138;
@@ -378,7 +378,7 @@ void func_150BFFE0(void *arg0) {
     position[0] = *(f32 *)((u8 *)arg0 + 0x14);
     position[1] = *(f32 *)((u8 *)arg0 + 0x180) + 70.0f;
     position[2] = *(f32 *)((u8 *)arg0 + 0x1C);
-    func_15136C3C(arg0, 0, 0, 1, 0, 0, 0xFF, 1);
+    actorSpawnHitFragments(arg0, 0, 0, 1, 0, 0, 0xFF, 1);
     spawn.field00 = 0x11;
     spawn.field02 = 7;
     spawn.field04 = 0x6C;

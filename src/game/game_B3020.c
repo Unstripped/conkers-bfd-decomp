@@ -18,12 +18,12 @@ typedef struct {
 } GameB3020Image;
 
 GameB3020Image *func_1502B5C8(u32 *, s32, s32, void *);
-s32 func_15085BE8(void);
+s32 pathBuildGroupTable(void);
 extern s16 pathNodeCount;
 extern s16 D_80087294;
 extern u8 *pathNodes;
 
-void func_15085B70(void *arg0) {
+void pathNodesLoad(void *arg0) {
     GameB3020Image *image;
 
     image = func_1502B5C8(0, 2, 0x19, arg0);
@@ -36,13 +36,13 @@ void func_15085B70(void *arg0) {
         D_80087294 = image->height;
         pathNodes = image->data;
     }
-    func_15085BE8();
+    pathBuildGroupTable();
 }
 extern u8 pathGroupCount;
 extern f32 pathGroupBoundaries;
 extern u8 pathGroupIds[];
 
-s32 func_15085BE8(void) {
+s32 pathBuildGroupTable(void) {
     s32 overlap;
     s32 i;
     s32 slot;
@@ -85,7 +85,7 @@ s32 func_15085BE8(void) {
     (&pathGroupBoundaries)[i] = 100000.0f;
     return overlap;
 }
-u8 func_15085DA8(f32 arg0) {
+u8 pathGroupAtHeight(f32 arg0) {
     s32 i;
 
     i = 0;

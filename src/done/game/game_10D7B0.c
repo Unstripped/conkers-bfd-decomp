@@ -11,7 +11,7 @@ extern u8 D_80088980;
 
 void func_150E0300(void) {
     if (D_80088980 == 0) {
-        func_1515F170(6, 0);
+        lightSetDisabledById(6, 0);
         func_1513BAE8();
         D_80088980 = 1;
     }

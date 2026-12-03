@@ -284,7 +284,7 @@ void func_15005818(u8 *view, u8 *actor, Vec3f *position) {
     func_15124B18(view);
     cameraUpdateHeading(view);
     cameraUpdatePitch(view);
-    func_15123070((struct108 *)view);
+    cameraUpdateTargetYawDelta((struct108 *)view);
     *(s32 *)(view + 0x5F0) |= 4;
     if (currentLevel != 0x21 && D_800C35EA != 1) {
         cameraQueueCommand(view, 5, 0);

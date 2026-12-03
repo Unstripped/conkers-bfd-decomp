@@ -32,7 +32,7 @@ typedef struct Game16DC80Object {
 } Game16DC80Object;
 
 void *func_10022EC0(void *, const void *, u32);
-void *func_1513D524();
+void *effectQuadCreateDefaultColors();
 extern s32 generatedQuadEffectCount;
 
 s32 func_151407D0(void *payload, u32 payloadSize, Game16DC80Descriptor *descriptor,
@@ -41,7 +41,7 @@ s32 func_151407D0(void *payload, u32 payloadSize, Game16DC80Descriptor *descript
 
     descriptor->field1 = 3;
     descriptor->flags40 |= 0x40400000;
-    result = func_1513D524(descriptor, updateCallback, updateCallback2, expireCallback, 1, flipFlags, payloadSize, arg8, arg9);
+    result = effectQuadCreateDefaultColors(descriptor, updateCallback, updateCallback2, expireCallback, 1, flipFlags, payloadSize, arg8, arg9);
     if (result != NULL) {
         Game16DC80Inner *inner = &result->inner;
 

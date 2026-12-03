@@ -3,8 +3,8 @@
 #define PROTO_GAME_GAME_B21B0_H
 #include "types.h"
 struct GameB21B0Object;
-#ifndef PROTO_SKIP_func_15084D00
-s32 func_15084D00(struct GameB21B0Object *);
+#ifndef PROTO_SKIP_actorGetAnimationModelRepresentative
+s32 actorGetAnimationModelRepresentative(struct GameB21B0Object *);
 #endif
 #ifndef PROTO_SKIP_func_15085410
 void func_15085410(struct GameB21B0Object *, s32);

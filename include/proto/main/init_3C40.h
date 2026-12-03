@@ -17,7 +17,7 @@ void func_80004308(void);
 #ifndef PROTO_SKIP_func_800043B4
 void func_800043B4(void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_8000440C
-void func_8000440C(void);
+#ifndef PROTO_SKIP_heapUpdateLargestFree
+void heapUpdateLargestFree(void);
 #endif
 #endif

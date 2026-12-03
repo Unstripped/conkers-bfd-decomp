@@ -78,13 +78,13 @@ void func_1502DF38(s32, s32);
 void func_1502C608(s32);
 void func_1502E4C4(s32);
 void func_1502F264(s32);
-void func_1502FBE8(struct127 *);
+void actorApplyRepresentationOverride(struct127 *);
 void func_1503A08C(void *);
 void func_1503A830(void *);
 void func_1503DF48(s32);
 void func_150A4B04(void *);
 s32 func_1517AD00(s32, s32, s32);
-void func_1502EEF4(s32);
+void actorUpdateBlinkCode(s32);
 void func_1502EAFC(void *);
 extern u8 D_800C666F[];
 
@@ -105,7 +105,7 @@ void func_1502BD84(struct127 *actor, s32 index) {
         return;
     }
     if (actor->representationOverride != 0) {
-        func_1502FBE8(actor);
+        actorApplyRepresentationOverride(actor);
     }
     func_1502E4C4(index);
     func_1502DF38(index, 0);
@@ -122,7 +122,7 @@ void func_1502BD84(struct127 *actor, s32 index) {
     if (actor->interaction_state == 0) {
         return;
     }
-    func_1502EEF4(index);
+    actorUpdateBlinkCode(index);
     func_1502F264(index);
     if (((u8 *)actor)[0xA4] != 0) {
         func_1502EAFC(actor);
@@ -321,7 +321,7 @@ void func_150A9984(void *, u16);
 extern s32 actorMatrixCursor;
 extern s32 D_800C3E8C;
 
-void func_1502C380(void) {
+void actorMatricesReset(void) {
     actorMatrixCursor = (s32)actorMatrixBuffers[drawBufferIndex];
     D_800C3E8C = actorMatrixCursor;
     actorMatrixCount = 0;
@@ -451,7 +451,7 @@ extern f32 D_80096DE0;
 extern f32 D_80096DE4;
 extern u8 multiplayerActive;
 extern u8 D_800C35EA;
-void func_150837D4(s32, s32, s32);
+void actorAssignModel(s32, s32, s32);
 
 /* Semantic role: actor_update_distance_representation.
  * With override +1C9 zero, choose from the automatic prefix by view distance,
@@ -459,7 +459,7 @@ void func_150837D4(s32, s32, s32);
  * These conditions do not establish unconditional distance bands.
  * See docs/evidence/assets/naming/actor_representation_selection_semantics.md.
  */
-void func_1502C6E8(s32 index, s16 viewIndex, s32 mode) {
+void actorUpdateDistanceRepresentation(s32 index, s16 viewIndex, s32 mode) {
     Game58F80LodView *view;
     f32 delta;
     f32 distance;
@@ -479,7 +479,7 @@ void func_1502C6E8(s32 index, s16 viewIndex, s32 mode) {
         ranges[3] = 2000.0f;
         maximum = actor->modelCount - 1;
         if (maximum != -1) {
-            model = func_150849A0(actor);
+            model = actorGetOverrideOrBaseModel(actor);
             delta = view->x - actor->x;
             distance = delta * delta;
             delta = view->y - actor->y;
@@ -520,7 +520,7 @@ void func_1502C6E8(s32 index, s16 viewIndex, s32 mode) {
             }
             if (selected != -1 && selected != actor->lod) {
                 modelId = actor->models[selected];
-                func_150837D4(index, modelId, 0);
+                actorAssignModel(index, modelId, 0);
                 actor->lod = selected;
             }
         }
@@ -539,11 +539,11 @@ typedef struct Game58F80RenderActor {
     Game58F80RenderChild *child;
 } Game58F80RenderActor;
 
-void func_1502C6E8(s32, s16, s32);
+void actorUpdateDistanceRepresentation(s32, s16, s32);
 void func_1502D54C(s32, void *);
 void func_1502D630(struct127 *, s32 *, s32);
-void *func_1502CCFC(Game58F80Command *, s32, void *, s32, s32, s32 *, s32, s32);
-u8 func_150849CC(void *, s32 *);
+void *actorEmitModelDisplayLists(Game58F80Command *, s32, void *, s32, s32, s32 *, s32, s32);
+u8 actorGetOverrideOrLastAutomaticModel(void *, s32 *);
 extern void *levelSettings;
 extern s32 gfxListBuffers[], gfxListCommandLimit, D_800DF7C0;
 extern u8 D_800DF7C4;
@@ -574,10 +574,10 @@ s32 func_1502C974(s32 dl, s32 index, s32 view, s32 mode, s32 wrap) {
         return dl;
     }
     if (mode != 4 && mode != 5 && mode != 3) {
-        func_1502C6E8(index, view, mode);
+        actorUpdateDistanceRepresentation(index, view, mode);
         selected = RENDER_ACTOR(index)->lod;
     } else {
-        func_150849CC(RENDER_ACTOR(index), &selected);
+        actorGetOverrideOrLastAutomaticModel(RENDER_ACTOR(index), &selected);
     }
     func_1502D54C(index, color);
     if (*(s16 *)((u8 *)levelSettings + 0x3E) != 0) {
@@ -596,7 +596,7 @@ s32 func_1502C974(s32 dl, s32 index, s32 view, s32 mode, s32 wrap) {
     } else {
         model = RENDER_ACTOR(index)->model;
     }
-    dl = (s32)func_1502CCFC((void *)dl, index, (void *)view, model, opacity, color, mode, wrap);
+    dl = (s32)actorEmitModelDisplayLists((void *)dl, index, (void *)view, model, opacity, color, mode, wrap);
     exceeded = (gfxListCommandLimit < ((dl - gfxListBuffers[drawBufferIndex]) >> 3)) ? 1 : 0;
     if (exceeded) {
         return original;
@@ -657,7 +657,7 @@ extern u8 D_800D9E28[];
 extern s32 defaultLightActive;
 extern u8 fogColor[];
 
-void *func_1502CCFC(Game58F80Command *dl, s32 index, void *view, s32 matrix, s32 opacity, s32 *color, s32 pass, s32 wrap) {
+void *actorEmitModelDisplayLists(Game58F80Command *dl, s32 index, void *view, s32 matrix, s32 opacity, s32 *color, s32 pass, s32 wrap) {
     u8 *actor;
     s32 i;
     s32 lod;
@@ -675,7 +675,7 @@ void *func_1502CCFC(Game58F80Command *dl, s32 index, void *view, s32 matrix, s32
     actor = &actors + index * 0x32C;
     model = actor[4];
     if ((pass == 3) || (pass == 4) || (pass == 5)) {
-        model = func_150849CC(actor, &lod);
+        model = actorGetOverrideOrLastAutomaticModel(actor, &lod);
     } else {
         lod = actor[0x1C8];
     }
@@ -1123,7 +1123,7 @@ void func_1502DF38(s32 index, s32 storeInList) {
     }
 }
 
-void func_1502E474(void) {
+void actorMatricesFlush(void) {
     if ((u16)actorMatrixCount != 0) {
         func_150A9984(actorMatrixBuffers[drawBufferIndex], (u16)actorMatrixCount);
     }
@@ -1419,7 +1419,7 @@ void func_1502EC34(u8 *actor, s32 *outRed, s32 *outGreen, s32 *outBlue, s32 *out
 }
 extern u8 D_800CC33A[];
 
-s32 func_1502EE8C(s32 index, s32 slot) {
+s32 actorNormalizeBlinkControl(s32 index, s32 slot) {
     s32 v = D_800CC33A[(index * 0x32C) + slot];
     s32 r;
     if (v >= 2) {
@@ -1435,7 +1435,7 @@ s32 func_1502EE8C(s32 index, s32 slot) {
 }
 void func_1507E3C0(void *);
 
-void func_1502EEF4(s32 index) {
+void actorUpdateBlinkCode(s32 index) {
     u8 state;
     s32 i;
 
@@ -1443,7 +1443,7 @@ void func_1502EEF4(s32 index) {
         if (((Game58F80Actor *)&actors)[index].field6C[i] >= 10) {
             continue;
         }
-        state = func_1502EE8C(index, i);
+        state = actorNormalizeBlinkControl(index, i);
         if (state == 0) {
             if (((Game58F80Actor *)&actors)[index].field6C[i] > 0) {
                 ((Game58F80Actor *)&actors)[index].field6C[i]--;
@@ -1471,7 +1471,7 @@ typedef struct Game58F80TileCommand {
 
 extern Game58F80TileExtent *modelTextureEntries[];
 
-u8 *func_1507E908(void *, s32);
+u8 *actorGetExpressionRecord(void *, s32);
 extern void *modelInfoTable[];
 
 void *func_1502F01C(Game58F80Command *gdl, s32 index) {
@@ -1497,7 +1497,7 @@ void *func_1502F01C(Game58F80Command *gdl, s32 index) {
             selected[i] = ((u8 (*)[3])((u8 *)modelInfoTable[kind] + 8))[i][selection];
             animation = actor[0x6F];
             if (animation && record == 0) {
-                record = func_1507E908(actor, animation);
+                record = actorGetExpressionRecord(actor, animation);
             }
             if (record != 0) {
                 values[0] = record[0];
@@ -1803,7 +1803,6 @@ void *func_1502F9FC(Game58F80Command *gdl, s32 index) {
 extern u8 D_800C35EA;
 extern u16 modelAnimationCounts[];
 extern void *modelDataTable[];
-void func_150837D4(s32, s32, s32);
 void actorStartAnimation(void *, u16, f32, f32, f32, f32, s32);
 
 /* Semantic role: actor_apply_representation_override.
@@ -1812,7 +1811,7 @@ void actorStartAnimation(void *, u16, f32, f32, f32, f32, s32);
  * Rejected nonzero selectors remain stored and still inhibit automatic choice.
  * See docs/evidence/assets/naming/actor_representation_selection_semantics.md.
  */
-void func_1502FBE8(struct127 *actor) {
+void actorApplyRepresentationOverride(struct127 *actor) {
     s32 next;
     void *old;
     s32 selection;
@@ -1831,7 +1830,7 @@ void func_1502FBE8(struct127 *actor) {
         }
     }
     selection = (*(u8 **)((u8 *)actor + 0x2C4))[next];
-    func_150837D4(((u8 *)actor - &actors) / 0x32C, selection, 0);
+    actorAssignModel(((u8 *)actor - &actors) / 0x32C, selection, 0);
     ((u8 *)actor)[0x1C8] = next;
     if (D_800C35EA == 1) {
         cutsceneTrackedActorsOnly = 0;
@@ -1850,7 +1849,7 @@ void func_1502FBE8(struct127 *actor) {
     if (D_800C35EA == 1) {
         cutsceneTrackedActorsOnly = 1;
     }
-    func_1507EABC(actor);
+    actorRestoreDefaultExpression(actor);
 }extern u8 extendedMemoryActive;
 extern s32 currentLevel;
 extern u8 modelUnloadCountdowns;

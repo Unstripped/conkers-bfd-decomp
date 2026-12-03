@@ -374,7 +374,7 @@ typedef struct Game623D0Entry {
     u8 fieldB;
 } Game623D0Entry;
 
-void *func_1502CCFC(void *, s32, void *, s32, s32, s32 *, s32, s32);
+void *actorEmitModelDisplayLists(void *, s32, void *, s32, s32, s32 *, s32, s32);
 
 void *func_15035FE8(Game35D6CCommand *gfx, void *arg1) {
     Game623D0Entry *entry;
@@ -396,7 +396,7 @@ void *func_15035FE8(Game35D6CCommand *gfx, void *arg1) {
         colors[1] = entry->field6;
         colors[2] = entry->field7;
         colors[3] = 0xFF;
-        gfx = func_1502CCFC(gfx, entry->field8, arg1, entry->word, entry->field4, colors, 0, 1);
+        gfx = actorEmitModelDisplayLists(gfx, entry->field8, arg1, entry->word, entry->field4, colors, 0, 1);
     }
     return gfx;
 }

@@ -298,7 +298,7 @@ void func_151DF1BC(void) {
         if (*(u16 *)(D_8008FDD4 + 0x20) & 0x20) menuPendingScreen = 1;
         *(u16 *)(D_8008FDD4 + 0x20) &= 0xFFDF;
         if (D_8008FEF8 != 0) {
-            func_1504332C(0xFF, 0, 0, alpha);
+            hudLayoutSetPrimaryColor(0xFF, 0, 0, alpha);
             hudLayoutQueueAt(0x94, 0x14, 0x81, (s32)D_800AB800, 0x10);
         }
         D_800BE9EC = 0;
@@ -321,8 +321,8 @@ void func_10010F30(s32, s32, s32, s32, s32);
 void saveRequestLoadGame(s32);
 void saveRequestEraseGame(s32);
 void func_15017790(void);
-void func_150432BC(f32);
-void func_150432FC(s16, s16);
+void hudLayoutSetScale(f32);
+void hudLayoutSetPosition(s16, s16);
 void menuLoadSavedGame(void);
 extern s8 D_80082BC0;
 extern s8 activeSaveSlot;
@@ -360,16 +360,16 @@ void menuSaveSlotScreen(void) {
         menuChoice = 5 - menuChoice;
         sound = 0x62D;
     }
-    func_150432FC(0x94, 0x46);
+    hudLayoutSetPosition(0x94, 0x46);
     if (saveSlots[slot].index == -1) {
         menuChoice = 0;
     }
     if (slot == 2) {
-        func_1504332C(0xFF, 0x37, 0x37, alpha);
+        hudLayoutSetPrimaryColor(0xFF, 0x37, 0x37, alpha);
     } else if (slot == 1) {
-        func_1504332C(0x78, 0xFF, 0x16, alpha);
+        hudLayoutSetPrimaryColor(0x78, 0xFF, 0x16, alpha);
     } else {
-        func_1504332C(0x20, 0x55, 0xFF, alpha);
+        hudLayoutSetPrimaryColor(0x20, 0x55, 0xFF, alpha);
     }
     if (saveSlots[slot].index != -1) {
         s32 y;
@@ -378,11 +378,11 @@ void menuSaveSlotScreen(void) {
         y = 0;
         if (score == 0x7D00) {
             score = 1000000;
-            func_150432BC(0.75f);
+            hudLayoutSetScale(0.75f);
             y = 2;
         }
         hudLayoutQueueAt(0x70, y + 0x33, 0, (s32)saveSlotScoreFormat, score);
-        func_150432BC(1.0f);
+        hudLayoutSetScale(1.0f);
         {
             u32 seconds;
             u32 minutes;
@@ -395,10 +395,10 @@ void menuSaveSlotScreen(void) {
             hudLayoutQueueAt(0xA4, 0x33, 0, (s32)saveSlotTimeFormat, time / 60, minutes, seconds);
         }
     }
-    func_1504332C(0xFF, 0xFF, 0xFF, alpha);
+    hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, alpha);
     if (saveSlots[slot].index >= 0) {
         hudLayoutQueueAt(0x94, 0xAF, 1, (s32)D_800AB828, 0x1A);
-        func_150432FC(0x58, 0xAF);
+        hudLayoutSetPosition(0x58, 0xAF);
         if (menuChoice < 2) {
             hudLayoutQueue(D_800AB82C, (menuChoice == 0) + 0x16);
         } else {
@@ -407,7 +407,7 @@ void menuSaveSlotScreen(void) {
     } else {
         hudLayoutQueueAt(0x94, 0x6E, 1, (s32)D_800AB834, 0x31);
     }
-    func_150432FC(0xD0, 0xAF);
+    hudLayoutSetPosition(0xD0, 0xAF);
     if (menuChoice < 2) {
         if (saveSlots[slot].index >= 0) {
             hudLayoutQueue(D_800AB838, (menuChoice != 0) + 0x18);
@@ -528,9 +528,9 @@ void func_151E0424(void) {
             menuChoice = 1 - menuChoice;
             func_10010F30(0x62D, 0x4650, 0x40, 0, 0);
         }
-        func_1504332C(0xFF, 0xFF, 0xFF, shade);
+        hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, shade);
         hudLayoutQueueAt(0x94, 0x7E, 1, (s32)D_800AB844, 0x1A);
-        func_1504332C(0xFF, 0xFF, 0xFF, alpha);
+        hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, alpha);
         hudLayoutQueueAt(0xD5, 0x7E, 1, (s32)D_800AB848, (menuChoice == 1) + 0x1B);
         if (alpha == 0xFF && menuChoice == 0) {
             if (count != 5 || (count == 5 && menuSlideOffset == 0.0f)) { // FAKE: redundant count == 5 re-test keeps the branch layout
@@ -563,7 +563,7 @@ void func_151E0424(void) {
         if (count != 5) {
             x = 0x8C - ((count * 0x1C) >> 1);
             for (fade = 0; fade < count; fade++) {
-                func_150432FC(0x53, x);
+                hudLayoutSetPosition(0x53, x);
                 item = *(s16 *)((u8 *)modeMenuEntries + (sum + fade) * 10);
                 if (fade == sel && menuChoice == 0) {
                     item += 1;
@@ -618,7 +618,7 @@ void func_151E09DC(void) {
     s32 sp24;
     s32 alpha;
 
-    func_1504332C(0xFF, 0xFF, 0xFF, 0xFF);
+    hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, 0xFF);
     hudLayoutQueueAt(0x94, 0x7E, 1, (s32)D_800AB850, 0x1A);
     hudLayoutSetFlags(0x81);
     sp24 = modeOptionRowMasks[D_800AB690[*(s8 *)(D_8008FDD4 + 0x42) * 10]];
@@ -704,7 +704,7 @@ void func_151E0B70(void) {
         }
         menuFadeAlpha = alpha;
     }
-    func_1504332C(0xFF, 0xFF, 0xFF, alpha);
+    hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, alpha);
     if (((Game20BDA0G20BRec *)modeMenuEntries)[*(s8 *)(D_8008FDD4 + 0x42)].field5 < 0) {
         mode = 5;
         i = -((Game20BDA0G20BRec *)modeMenuEntries)[*(s8 *)(D_8008FDD4 + 0x42)].field5 - 1;
@@ -863,7 +863,7 @@ void func_151E1214(void) {
         }
         menuFadeAlpha = alpha;
     }
-    func_1504332C(0xFF, 0xFF, 0xFF, alpha);
+    hudLayoutSetPrimaryColor(0xFF, 0xFF, 0xFF, alpha);
     limits = D_800AB74C[D_8008FEE3[-D_800AB690[*(s8 *)(D_8008FDD4 + 0x42) * 10 + 1]]];
     limit = *(limits - 1 + D_8008FE40);
     for (i = 0; i < D_8008FE40; i++) {
@@ -911,7 +911,7 @@ void func_151E1214(void) {
     hudLayoutQueueAt(0x94, 0x55, 1, (s32)D_800AB858, 0x1A);
     x = 0xA1 - D_8008FE40 * 13 - D_8008FDA0 * 10;
     for (i = 0; i < limit; i++) {
-        func_150432FC(x, 0x82);
+        hudLayoutSetPosition(x, 0x82);
         if (D_8008FE44[i] >= 0) {
             hudLayoutQueue(D_800AB85C, D_8008FE44[i] + 1);
             x += 0x1A;
@@ -1102,11 +1102,11 @@ s32 func_151E24F0(s32 *outSlots) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_20AE20/func_151E2834.s")
 void func_1509CC94();
-void func_1509CDDC(s32);
-s32 func_1509CF28(s32, s32 *);
-void func_1509D054(void);
-u16 func_1509CA30(s32);
-s32 func_1509CA50(s32);
+void propagateDescriptorDependencies(s32);
+s32 loadResourceTable(s32, s32 *);
+void unloadResourceTable(void);
+u16 getDescriptorNextLevel(s32);
+s32 getDescriptorWarpEntries(s32);
 void func_15085710(s16, s32, s32);
 void func_151E7EF8(void);
 extern s8 D_80087260;
@@ -1132,17 +1132,17 @@ void func_151E30C4(void) {
     if (D_8008FDB4 != 0) {
         sp28 = D_8008FDAC;
     } else {
-        func_1509CF28(D_8008FF00, &sp2C);
-        func_1509D08C(D_8008FF00, D_8008FF04, &sp28, &sp24);
-        func_1509D054();
+        loadResourceTable(D_8008FF00, &sp2C);
+        lookupResourceDependencies(D_8008FF00, D_8008FF04, &sp28, &sp24);
+        unloadResourceTable();
     }
     func_15017790();
     func_1509CC94(sp28);
-    func_1509CDDC(sp28);
-    nextLevel = func_1509CA30(sp28);
+    propagateDescriptorDependencies(sp28);
+    nextLevel = getDescriptorNextLevel(sp28);
     func_15085710(0, 9, sp24);
     D_800BE3E4 = sp24;
-    warpDestinationEntries = func_1509CA50(sp28);
+    warpDestinationEntries = getDescriptorWarpEntries(sp28);
     if (D_8008FDB4 == 2) {
         warpDestinationEntries = D_800E0BD1;
     }
@@ -1165,7 +1165,7 @@ void func_151E30C4(void) {
     D_800E0BB1 = 1;
     func_151E7EF8();
     D_800D2E40 = 1;
-    func_1501C730(6, nextLevel, func_1509CA50(sp28), 0, 1);
+    func_1501C730(6, nextLevel, getDescriptorWarpEntries(sp28), 0, 1);
 }
 /* Call context: func_1501C730: unique active declaration in the allowed source */
 extern void func_151F2D6C(s32 arg0, s32 arg1);

@@ -443,7 +443,7 @@ s32 func_15109ED4(s32 arg0, s16 arg1, s8 arg2, s8 arg3,
     return (s32)value;
 }
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-void func_1511490C(void *, void *);
+void placedObjectBuildTransform(void *, void *);
 extern Vec3f D_800A2568[], D_800A25BC[];
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15109FB8 CURRENT (5111) */
@@ -474,7 +474,7 @@ void func_15109FB8(u8 *arg0) {
         if (state->zero > 1.0f) {
             do {
                 index = 0;
-                func_1511490C(matrix, state->source);
+                placedObjectBuildTransform(matrix, state->source);
                 remaining = randomUnitFloat();
                 remaining = D_800A2504.total * remaining;
                 weight = D_800A2504.weights;

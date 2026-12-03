@@ -29,7 +29,7 @@ void func_1510B5F8(s32, void *, f32, f32, f32, f32, f32);
 extern f32 D_800A2C24, D_800A2C28;
 extern f32 cutsceneFovOffset, cutsceneNearClip, cutsceneFarClip;
 
-void func_1510B128(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+void viewSetFov(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     f32 nearClip;
     f32 farClip;
     s32 offset;
@@ -72,7 +72,7 @@ void func_1510B128(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
                   *(f32 *)(renderViews + offset + 0x74),
                   nearClip, farClip, arg3);
 }
-void func_1510B128(s32, f32, f32, f32, f32);
+void viewSetFov(s32, f32, f32, f32, f32);
 typedef struct {
     f32 scale;
     f32 fovOffsetX;
@@ -83,22 +83,22 @@ extern Game138520ViewRequest viewFovPending[];
 extern s8 viewFovPendingFlag;
 extern s32 maxPlayerIndex;
 
-void func_1510B32C(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+void viewSetFovPending(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     Game138520ViewRequest *request;
 
-    func_1510B128(arg0, arg1, arg2, arg3, 0.0f);
+    viewSetFov(arg0, arg1, arg2, arg3, 0.0f);
     request = &viewFovPending[arg0];
     request->scale = arg3;
     request->fovOffsetX = arg1;
     request->fovOffsetY = arg2;
     viewFovPendingFlag = 1;
 }
-void func_1510B3B0(void) {
+void viewApplyPendingFov(void) {
     s32 i;
 
     for (i = 0; i <= maxPlayerIndex; i++) {
         if (viewFovPending[i].scale != -1.0f) {
-            func_1510B128(i, viewFovPending[i].fovOffsetX, viewFovPending[i].fovOffsetY, viewFovPending[i].scale, 0.0f);
+            viewSetFov(i, viewFovPending[i].fovOffsetX, viewFovPending[i].fovOffsetY, viewFovPending[i].scale, 0.0f);
             viewFovPending[i].scale = -1.0f;
         }
     }
@@ -113,7 +113,7 @@ typedef struct {
 extern Game138520ClipRequest viewClipPending[];
 extern s8 viewClipPendingFlag;
 
-void func_1510B458(s32 arg0, f32 arg1, f32 arg2) {
+void viewSetClipPlanesPending(s32 arg0, f32 arg1, f32 arg2) {
     s32 offset;
     Game138520ClipRequest *request;
 
@@ -131,7 +131,7 @@ void func_1510B458(s32 arg0, f32 arg1, f32 arg2) {
     request->farClip = arg2;
     viewClipPendingFlag = 1;
 }
-void func_1510B51C(void) {
+void viewApplyPendingClipPlanes(void) {
     Game138520ClipRequest *entry;
     s32 offset;
     s32 index;

@@ -3,8 +3,8 @@
 #define PROTO_GAME_GAME_13BB20_H
 #include "types.h"
 struct Game13BB20Node;
-#ifndef PROTO_SKIP_func_1510E670
-s32 func_1510E670(s32);
+#ifndef PROTO_SKIP_collisionHitFacesUp
+s32 collisionHitFacesUp(s32);
 #endif
 #ifndef PROTO_SKIP_func_1510E7A4
 void func_1510E7A4(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
@@ -15,11 +15,11 @@ void func_1510E82C(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32);
 #ifndef PROTO_SKIP_func_1510E8BC
 void func_1510E8BC(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1510F648
-f32 func_1510F648(f32, f32, f32);
+#ifndef PROTO_SKIP_collisionGroundHeightAt
+f32 collisionGroundHeightAt(f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_1510F720
-s32 func_1510F720(s32, s32, s32, void **);
+#ifndef PROTO_SKIP_collisionLeavesInRadius
+s32 collisionLeavesInRadius(s32, s32, s32, void **);
 #endif
 #ifndef PROTO_SKIP_collisionSelectSet
 void collisionSelectSet(s32);
@@ -30,16 +30,16 @@ void func_1510F820(void *, void *, f32 *, f32 *, s32, f32 *, f32 *);
 #ifndef PROTO_SKIP_func_1510F8CC
 s32 func_1510F8CC(s32);
 #endif
-#ifndef PROTO_SKIP_func_1510F8D8
-s32 func_1510F8D8(s32, s32, s32, s32 *);
+#ifndef PROTO_SKIP_collisionNearestGroundBelow
+s32 collisionNearestGroundBelow(s32, s32, s32, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_1510FC34
-void func_1510FC34(s32);
+#ifndef PROTO_SKIP_collisionTrackViewLeaf
+void collisionTrackViewLeaf(s32);
 #endif
 #ifndef PROTO_SKIP_collisionLeafAt
 struct Game13BB20Node *collisionLeafAt(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1510FE30
-s32 func_1510FE30(struct Game13BB20Node *);
+#ifndef PROTO_SKIP_collisionLeafIndex
+s32 collisionLeafIndex(struct Game13BB20Node *);
 #endif
 #endif

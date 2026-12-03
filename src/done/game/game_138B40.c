@@ -61,7 +61,7 @@ Game138B40Command *func_1510B7B4(Game138B40Command *arg0, s32 arg1) {
 }
 extern f32 viewFrustumScale, D_800D35E4;
 
-void func_1510B958(s32 arg0) {
+void viewUpdateFrustumScale(s32 arg0) {
     GameRenderView *record;
 
     record = (GameRenderView *)((u8 *)renderViews + arg0 * 0x180);

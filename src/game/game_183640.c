@@ -419,7 +419,7 @@ void func_15156D24(void *position, u8 arg1) {
     func_151568F8(&record, arg1);
 }
 void func_15156F94(u8 *effect) {
-    func_151D5E30(effect + 0x88, effect);
+    effectAttachmentViewBuffersRelease(effect + 0x88, effect);
 }
 
 void func_15156FB8(void *effect) {

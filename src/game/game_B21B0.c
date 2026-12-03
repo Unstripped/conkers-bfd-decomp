@@ -33,7 +33,7 @@ extern u8 D_8009D954[];
  * this bank-02 animation-resource model index separately at actor +6.
  * See docs/evidence/assets/naming/actor_animation_model_group_semantics.md.
  */
-s32 func_15084D00(GameB21B0Object *arg0) {
+s32 actorGetAnimationModelRepresentative(GameB21B0Object *arg0) {
     s32 i;
     s32 j;
     s32 value;

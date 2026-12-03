@@ -735,14 +735,14 @@ void func_150FACE4(void *arg0, s32 arg1, u8 arg2) {
 }
 
 void func_150FAD28(void) {
-    func_1515F170(8, 0);
-    func_1515F170(0xB, 1);
+    lightSetDisabledById(8, 0);
+    lightSetDisabledById(0xB, 1);
     func_151494E0(scenePointTable + 0x514, 0x30);
     func_151494E0(0, 0x4D);
 }
 void func_150FAD78(void) {
-    func_1515F170(8, 1);
-    func_1515F170(7, 0);
+    lightSetDisabledById(8, 1);
+    lightSetDisabledById(7, 0);
     func_151494E0(scenePointTable + 0x514, 0x31);
     func_151494E0(0, 0x4C);
 }

@@ -36,14 +36,14 @@ s32 actorStartActionList(struct GameAEB40Actor *, s32, f32, s32);
 #ifndef PROTO_SKIP_actorStopActionList
 void actorStopActionList(struct127 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_150837D4
-void func_150837D4(s32, s32, s32);
+#ifndef PROTO_SKIP_actorAssignModel
+void actorAssignModel(s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_150838EC
 s32 func_150838EC(struct GameAEB40Actor *, s32, s32, f32);
 #endif
-#ifndef PROTO_SKIP_func_150839B8
-void func_150839B8(struct GameAEB40Actor *, s32, struct GameAEB40Descriptor *);
+#ifndef PROTO_SKIP_actorApplyCharacterDefaults
+void actorApplyCharacterDefaults(struct GameAEB40Actor *, s32, struct GameAEB40Descriptor *);
 #endif
 #ifndef PROTO_SKIP_func_15083AC8
 s32 func_15083AC8(struct GameAEB40Actor *, s32, s32, s32, s32, s32, s32, s32, f32);
@@ -72,17 +72,17 @@ void func_1508434C(struct GameAEB40Actor *);
 #ifndef PROTO_SKIP_func_150843AC
 void func_150843AC(struct GameAEB40Actor *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15084488
-void func_15084488(struct GameAEB40Descriptor *, s32, s32);
+#ifndef PROTO_SKIP_actorLoadRepresentationResources
+void actorLoadRepresentationResources(struct GameAEB40Descriptor *, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_15084558
 void func_15084558(struct GameAEB40Actor *);
 #endif
-#ifndef PROTO_SKIP_func_150849A0
-s32 func_150849A0(void *);
+#ifndef PROTO_SKIP_actorGetOverrideOrBaseModel
+s32 actorGetOverrideOrBaseModel(void *);
 #endif
-#ifndef PROTO_SKIP_func_150849CC
-u8 func_150849CC(struct GameAEB40Actor *, s32 *);
+#ifndef PROTO_SKIP_actorGetOverrideOrLastAutomaticModel
+u8 actorGetOverrideOrLastAutomaticModel(struct GameAEB40Actor *, s32 *);
 #endif
 #ifndef PROTO_SKIP_func_15084A18
 void func_15084A18(void);
@@ -90,7 +90,7 @@ void func_15084A18(void);
 #ifndef PROTO_SKIP_func_15084C30
 void func_15084C30(struct GameAEB40Actor *);
 #endif
-#ifndef PROTO_SKIP_func_15084CB0
-s32 func_15084CB0(s32);
+#ifndef PROTO_SKIP_modelFindSoundTableIndex
+s32 modelFindSoundTableIndex(s32);
 #endif
 #endif

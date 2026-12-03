@@ -11,7 +11,7 @@ void func_15158A20(struct Game185560Node *);
 void *func_151580B0(const void *source, s32 attachmentCount, s32 arg2, u8 variant, s32 extraSize, u8 arg5, s32 row);
 
 void *func_10022EC0(void *, const void *, u32);
-s32 func_1515D480(s32);
+s32 effectAttachmentViewBufferCreate(s32);
 extern s32 maxPlayerIndex;
 
 /* Per-view buffers of 0x60-byte records plus one shared 0x10-byte buffer, freed by func_15158A20. */
@@ -75,9 +75,9 @@ void *func_151580B0(const void *source, s32 attachmentCount, s32 arg2, u8 varian
     node->attachments.sharedBuffer = 0;
     if (attachmentCount != 0) {
         for (i = 0; i <= maxPlayerIndex; i++) {
-            node->attachments.viewBuffers[i] = (s32)func_1515D480(attachmentCount);
+            node->attachments.viewBuffers[i] = (s32)effectAttachmentViewBufferCreate(attachmentCount);
         }
-        node->attachments.sharedBuffer = (s32)func_1515D440();
+        node->attachments.sharedBuffer = (s32)effectAttachmentSharedCreate();
     }
     return node;
 }

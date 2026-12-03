@@ -6,7 +6,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_1510BF60
- * - func_1510C8A8
+ * - vertexWobbleRecordsUpdate
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -229,7 +229,7 @@ Game139410Record *func_1510C4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
 
-void func_1510C8A8(void) {
+void vertexWobbleRecordsUpdate(void) {
     s32 i;
     s32 j;
     Game139410Record *record;

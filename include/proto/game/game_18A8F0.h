@@ -10,23 +10,23 @@ struct Game18A8F0Node;
 struct Game18A8F0SearchEntry;
 struct Game18A8F0SearchNode;
 struct Game18A8F0ValueNode;
-#ifndef PROTO_SKIP_func_1515D440
-void *func_1515D440(void);
+#ifndef PROTO_SKIP_effectAttachmentSharedCreate
+void *effectAttachmentSharedCreate(void);
 #endif
-#ifndef PROTO_SKIP_func_1515D480
-void *func_1515D480(s32);
+#ifndef PROTO_SKIP_effectAttachmentViewBufferCreate
+void *effectAttachmentViewBufferCreate(s32);
 #endif
 #ifndef PROTO_SKIP_lightSetDefaultColor
 void lightSetDefaultColor(s32, s32, s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_1515D520
-void *func_1515D520(void);
+#ifndef PROTO_SKIP_lightListAppend
+void *lightListAppend(void);
 #endif
 #ifndef PROTO_SKIP_func_1515D5AC
 void *func_1515D5AC(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_1515D5F8
-void *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+#ifndef PROTO_SKIP_lightCreate
+void *lightCreate(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_1515D69C
 void func_1515D69C(void);
@@ -70,11 +70,11 @@ void func_1515F040(f32, s32);
 #ifndef PROTO_SKIP_func_1515F0AC
 void func_1515F0AC(f32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1515F10C
-void func_1515F10C(struct Game18A8F0ListNode *);
+#ifndef PROTO_SKIP_lightListRemove
+void lightListRemove(struct Game18A8F0ListNode *);
 #endif
-#ifndef PROTO_SKIP_func_1515F170
-void func_1515F170(s32, u8);
+#ifndef PROTO_SKIP_lightSetDisabledById
+void lightSetDisabledById(s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_1515F1B0
 struct Game18A8F0ValueNode *func_1515F1B0(s32);

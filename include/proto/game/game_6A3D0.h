@@ -8,26 +8,26 @@ s32 modelLoadBank01Resources(s32, s32, void *, s32, s32);
 #ifndef PROTO_SKIP_func_1503D368
 void func_1503D368(s8 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1503D438
-void func_1503D438(u32 *, s32);
+#ifndef PROTO_SKIP_assetRelocateUntaggedOffset
+void assetRelocateUntaggedOffset(u32 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1503D45C
 void func_1503D45C(s32 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1503D484
-void func_1503D484(u8 *, s32);
+#ifndef PROTO_SKIP_animationRoutesRelocateEventOffsets
+void animationRoutesRelocateEventOffsets(u8 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1503D510
-void func_1503D510(s32);
+#ifndef PROTO_SKIP_modelShareAnimationData
+void modelShareAnimationData(s32);
 #endif
-#ifndef PROTO_SKIP_func_1503D5F0
-s32 func_1503D5F0(s32);
+#ifndef PROTO_SKIP_modelGetAnimationShareLeader
+s32 modelGetAnimationShareLeader(s32);
 #endif
-#ifndef PROTO_SKIP_func_1503D660
-s32 func_1503D660(s32, s32);
+#ifndef PROTO_SKIP_modelLoadAnimationData
+s32 modelLoadAnimationData(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1503D774
-s32 func_1503D774(s32, void *);
+#ifndef PROTO_SKIP_modelLoadCharacterDefaults
+s32 modelLoadCharacterDefaults(s32, void *);
 #endif
 #ifndef PROTO_SKIP_func_1503D804
 s32 func_1503D804(s32);
@@ -41,8 +41,8 @@ s32 func_1503DA3C(s32, s32);
 #ifndef PROTO_SKIP_func_1503DA9C
 s32 func_1503DA9C(u8 *, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1503DC3C
-s32 func_1503DC3C(s32);
+#ifndef PROTO_SKIP_modelLoadDescriptorFlatTextures
+s32 modelLoadDescriptorFlatTextures(s32);
 #endif
 #ifndef PROTO_SKIP_func_1503DD1C
 void func_1503DD1C(s32);

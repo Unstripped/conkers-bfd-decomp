@@ -12,7 +12,7 @@ extern s32 currentLevel;
 extern struct127 *currentActor;
 extern u8 currentActorIndex;
 
-void func_1507EB80(u8 *candidates, s32 *count, u8 sequence) {
+void idleCandidatesAdd(u8 *candidates, s32 *count, u8 sequence) {
     s32 length;
     u8 *slot;
 
@@ -27,7 +27,7 @@ void func_10023A10(void *, void *, s32);
 extern void *idleGroupSequences[];
 extern u8 idleGroupSequenceCounts[];
 
-void func_1507EBB8(u8 *candidates, s32 *count, s32 group) {
+void idleCandidatesAddGroup(u8 *candidates, s32 *count, s32 group) {
     struct { s32 count; void *source; } copy; // FAKE: struct local keeps both values in frame memory; two plain locals change the register allocation
 
     copy.source = idleGroupSequences[group];
@@ -37,7 +37,7 @@ void func_1507EBB8(u8 *candidates, s32 *count, s32 group) {
         *count += copy.count;
     }
 }
-s32 func_1507EC38(u8 *candidates, s32 candidate_count, u8 *output,
+s32 idleFilterCandidates(u8 *candidates, s32 candidate_count, u8 *output,
                    s32 *output_count, u8 *history) {
     s32 result;
     s32 i;
@@ -110,17 +110,17 @@ s32 func_1507EC38(u8 *candidates, s32 candidate_count, u8 *output,
     }
     return result;
 }
-void func_1507EEB8(u8, u8 *);
+void idleHistoryPush(u8, u8 *);
 
 void func_1507EE58(u8 sequence, u8 *history) {
-    func_1507EEB8(sequence, history);
+    idleHistoryPush(sequence, history);
     if (sequence == 0x11) {
-        func_1507EEB8(0x12, history);
+        idleHistoryPush(0x12, history);
     } else if (sequence == 0x12) {
-        func_1507EEB8(0x11, history);
+        idleHistoryPush(0x11, history);
     }
 }
-void func_1507EEB8(u8 sequence, u8 *history) {
+void idleHistoryPush(u8 sequence, u8 *history) {
     s32 index;
 
     for (index = 4; index != 0; index--) {
@@ -129,7 +129,7 @@ void func_1507EEB8(u8 sequence, u8 *history) {
     history[0] = sequence;
 }
 
-void func_1507EEF4(void) {
+void idleAdvancePhase(void) {
     ActorIdleAnimation *state;
     s32 phase;
 
@@ -167,12 +167,12 @@ void func_1507EFA0(s32 sequence, u8 *history) {
 void *coreNodeFind(void *, s32, s32);
 u8 func_1515942C(void *, s16, s16, s16, s16, s16);
 s32 func_1507FFD8(struct127 *);
-s32 func_1507F4C0(s32);
+s32 idleRollDelay(s32);
 void func_1507FF94(struct127 *);
 extern u8 D_800D18C0;
 extern u8 actors[];
 
-void func_1507EFD0(void) {
+void idlePickSequence(void) {
     ActorIdleAnimation *state;
     u8 candidates[40];
     u8 output[40];
@@ -188,10 +188,10 @@ void func_1507EFD0(void) {
     count = 0;
     if (*((u8 *)currentActor + 0x13A) != 0) {
         if (*((u8 *)currentActor + 0x139) < 0x21) {
-            func_1507EB80(candidates, &count, *((u8 *)currentActor + 0x139));
+            idleCandidatesAdd(candidates, &count, *((u8 *)currentActor + 0x139));
         }
     } else if (D_800D18C0 & 2) {
-        func_1507EB80(candidates, &count, 3);
+        idleCandidatesAdd(candidates, &count, 3);
         D_800D18C0 = 0;
     } else if (currentActor->playerData->animation.delay != 0 && // ORIG: reloads playerData (lw v0,0x31C(a0)) at 0x1507F03C and reads delay as lh 0x66(v0) at 0x1507F058, not via state (sp+0x94)
                currentActor->playerData->playerMode == 0) {
@@ -204,13 +204,13 @@ void func_1507EFD0(void) {
         } else {
             sequence = 0xB;
         }
-        func_1507EB80(candidates, &count, sequence);
+        idleCandidatesAdd(candidates, &count, sequence);
     } else if (currentActor->health < 2) {
-        func_1507EB80(candidates, &count, 0);
+        idleCandidatesAdd(candidates, &count, 0);
     } else if (func_1515942C(actors + currentActorIndex * 0x32C, 0, 0, -1, -1, -1) != 0) {
-        func_1507EB80(candidates, &count, 0);
-    } else if (state->timer >= func_1507F4C0(state->idlePhase)) {
-        func_1507EEF4();
+        idleCandidatesAdd(candidates, &count, 0);
+    } else if (state->timer >= idleRollDelay(state->idlePhase)) {
+        idleAdvancePhase();
         choice = -1;
         if (currentActor->unk2F8 & 0x200) {
             choice = 2;
@@ -242,19 +242,19 @@ void func_1507EFD0(void) {
         }
         if (choice != -1) {
             count = 0;
-            func_1507EBB8(candidates, &count, choice);
+            idleCandidatesAddGroup(candidates, &count, choice);
         } else if (state->idlePhase == 1) {
-            func_1507EBB8(candidates, &count, 0);
+            idleCandidatesAddGroup(candidates, &count, 0);
         } else {
-            func_1507EBB8(candidates, &count, 1);
+            idleCandidatesAddGroup(candidates, &count, 1);
             if (state->idlePhase == 2 && state->idlePickCount >= 4 && func_1507FFD8(currentActor) != 0) {
-                func_1507EBB8(candidates, &count, 3);
+                idleCandidatesAddGroup(candidates, &count, 3);
             }
         }
     } else {
-        func_1507EB80(candidates, &count, 0);
+        idleCandidatesAdd(candidates, &count, 0);
     }
-    found = func_1507EC38(candidates, count, output, &output_count, state->history);
+    found = idleFilterCandidates(candidates, count, output, &output_count, state->history);
     if (output_count >= 2) {
         random = randomU32();
         index = random % output_count;
@@ -275,7 +275,7 @@ void func_1507EFD0(void) {
 
 extern u8 *idleSequenceFrames[];
 
-s32 func_1507F454(void) {
+s32 idleAdvanceFrame(void) {
     ActorIdleAnimation *animation;
     u8 sequence;
     s32 next;
@@ -294,7 +294,7 @@ s32 func_1507F454(void) {
     }
     return 0;
 }
-s32 func_1507F4C0(s32 phase) {
+s32 idleRollDelay(s32 phase) {
     u32 random;
     s32 base;
     u32 range;
@@ -358,7 +358,7 @@ extern s8 playerActorCount;
 extern u8 multiplayerActive;
 void func_1507CD64(void *, s32);
 
-void func_1507F640(void) {
+void idleUpdate(void) {
     u8 sequence;
     u8 frame;
     GameFC2CFrame *entry;
@@ -513,7 +513,7 @@ void func_1507F640(void) {
         actorStartAnimation(currentActor, 0xF, 1.0f, 3.0f, 0.0f, 0.0f, 0);
         return;
     }
-    if (func_1507F454() != 0) {
+    if (idleAdvanceFrame() != 0) {
         if (currentActor->playerData->unk198 != 0 && state->sequence == 0) {
             switch (currentActor->playerData->playerMode) {
             case 3:
@@ -537,7 +537,7 @@ void func_1507F640(void) {
                 return;
             }
         }
-        func_1507EFD0();
+        idlePickSequence();
     }
     sequence = state->sequence;
     frame = state->frame;
@@ -581,7 +581,7 @@ void func_1000D96C(s32, s32, s32);
 void func_1000DE1C(s32, s32);
 void func_100109D0(s32);
 
-void func_1507FC2C(struct127 *actor) {
+void idleApplyFrameFlags(struct127 *actor) {
     GameFC2CFrame *frame;
     u8 sequence_id;
     s32 flags;
@@ -640,7 +640,7 @@ void func_1507FC2C(struct127 *actor) {
 
 extern s32 frameTicks;
 
-void func_1507FEA0(struct127 *actor) {
+void idleTick(struct127 *actor) {
     ActorIdleAnimation *anim;
     u8 forcedSequenceTimer;
     u16 timer;
@@ -677,7 +677,7 @@ void func_1507FEA0(struct127 *actor) {
             actor->playerData->animation.delay = 0; // ORIG: reloads playerData after the call (lw t3,0x31C(a2)) at 0x1507FF74 and stores sh zero,0x66(t3) at 0x1507FF78
         }
     }
-    func_1507FC2C(actor);
+    idleApplyFrameFlags(actor);
 }
 void func_15191B8C(void *, u8);
 
@@ -703,7 +703,7 @@ typedef struct GameAC030TargetGroups {
     s32 entries[3];
 } GameAC030TargetGroups;
 
-s32 func_150A3194(s32, s32, s32, s32, s32);
+s32 scenePointFindAtPoint(s32, s32, s32, s32, s32);
 s32 actorJointPointWithinAngle(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
 extern GameAC030TargetGroups D_80086C50;
 extern GameAC030Target *effectListHeads[];
@@ -723,11 +723,11 @@ s32 func_1507FFD8(struct127 *actor) {
     s32 list_id;
     GameAC030Target *target;
 
-    found = func_150A3194(4, 5, (s32)actor->x_position,
+    found = scenePointFindAtPoint(4, 5, (s32)actor->x_position,
                           (s32)actor->y_position,
                           (s32)actor->z_position);
     if (found == 0) {
-        found = func_150A3194(4, 11, (s32)actor->x_position,
+        found = scenePointFindAtPoint(4, 11, (s32)actor->x_position,
                               (s32)actor->y_position,
                               (s32)actor->z_position);
     }

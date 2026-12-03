@@ -143,7 +143,7 @@ void func_151B8668(s32 arg0, u8 arg1, s32 arg2) {
     packet.flag = 0;
     packet.kind = 3;
     packet.extra = 0;
-    func_15134908(&packet, 0, arg1, arg2);
+    bloodTrailCreate(&packet, 0, arg1, arg2);
 }
 void yawPitchRadiusToVector(s16, s16, f32, void *);
 void func_151A26EC(f32 *, f32 *, f32 *, f32, f32, f32, s32, s32, s32,

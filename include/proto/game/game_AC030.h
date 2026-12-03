@@ -2,47 +2,47 @@
 #ifndef PROTO_GAME_GAME_AC030_H
 #define PROTO_GAME_GAME_AC030_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_1507EB80
-void func_1507EB80(u8 *, s32 *, u8);
+#ifndef PROTO_SKIP_idleCandidatesAdd
+void idleCandidatesAdd(u8 *, s32 *, u8);
 #endif
-#ifndef PROTO_SKIP_func_1507EBB8
-void func_1507EBB8(u8 *, s32 *, s32);
+#ifndef PROTO_SKIP_idleCandidatesAddGroup
+void idleCandidatesAddGroup(u8 *, s32 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1507EC38
-s32 func_1507EC38(u8 *, s32, u8 *, s32 *, u8 *);
+#ifndef PROTO_SKIP_idleFilterCandidates
+s32 idleFilterCandidates(u8 *, s32, u8 *, s32 *, u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1507EE58
 void func_1507EE58(u8, u8 *);
 #endif
-#ifndef PROTO_SKIP_func_1507EEB8
-void func_1507EEB8(u8, u8 *);
+#ifndef PROTO_SKIP_idleHistoryPush
+void idleHistoryPush(u8, u8 *);
 #endif
-#ifndef PROTO_SKIP_func_1507EEF4
-void func_1507EEF4(void);
+#ifndef PROTO_SKIP_idleAdvancePhase
+void idleAdvancePhase(void);
 #endif
 #ifndef PROTO_SKIP_func_1507EFA0
 void func_1507EFA0(s32, u8 *);
 #endif
-#ifndef PROTO_SKIP_func_1507EFD0
-void func_1507EFD0(void);
+#ifndef PROTO_SKIP_idlePickSequence
+void idlePickSequence(void);
 #endif
-#ifndef PROTO_SKIP_func_1507F454
-s32 func_1507F454(void);
+#ifndef PROTO_SKIP_idleAdvanceFrame
+s32 idleAdvanceFrame(void);
 #endif
-#ifndef PROTO_SKIP_func_1507F4C0
-s32 func_1507F4C0(s32);
+#ifndef PROTO_SKIP_idleRollDelay
+s32 idleRollDelay(s32);
 #endif
 #ifndef PROTO_SKIP_func_1507F54C
 void func_1507F54C(struct127 *);
 #endif
-#ifndef PROTO_SKIP_func_1507F640
-void func_1507F640(void);
+#ifndef PROTO_SKIP_idleUpdate
+void idleUpdate(void);
 #endif
-#ifndef PROTO_SKIP_func_1507FC2C
-void func_1507FC2C(struct127 *);
+#ifndef PROTO_SKIP_idleApplyFrameFlags
+void idleApplyFrameFlags(struct127 *);
 #endif
-#ifndef PROTO_SKIP_func_1507FEA0
-void func_1507FEA0(struct127 *);
+#ifndef PROTO_SKIP_idleTick
+void idleTick(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1507FF94
 void func_1507FF94(struct127 *);

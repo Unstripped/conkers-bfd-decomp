@@ -48,7 +48,7 @@ extern s32 D_800380CC;
 extern s32 D_800380D0;
 extern s32 activityCode;
 void func_850AD770(void);
-void func_8000440C(void);
+void heapUpdateLargestFree(void);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_80003C6C CURRENT (1375) */
 s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -224,7 +224,7 @@ s32 func_80003C6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         }
     }
     if (block == D_800380B0) {
-        func_8000440C();
+        heapUpdateLargestFree();
     }
     func_80024880(interruptMask);
     return (s32)((u32)allocated + 0xC);
@@ -372,7 +372,7 @@ void func_800043B4(void *arg0, s32 arg1) {
     block->taggedSize = (block->taggedSize & 0xFFFFFF) | ((u32)arg1 << 24);
     func_80024880(mask);
 }
-void func_8000440C(void) {
+void heapUpdateLargestFree(void) {
     s32 maximum;
     AllocatorFreeBlock *largest;
     s32 size;

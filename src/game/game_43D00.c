@@ -20,7 +20,7 @@ extern s32 D_800BE5A8[];
 extern u8 *actorDescriptors;
 extern u8 actorDescriptorCount;
 
-void func_15016850(void) {
+void modelSoundTablesCollect(void) {
     s32 i;
     s32 j;
     s32 found;

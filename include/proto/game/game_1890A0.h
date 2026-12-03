@@ -12,26 +12,26 @@ Gfx *func_1515BBF0(Gfx *, u8 *, s32);
 #ifndef PROTO_SKIP_func_1515BE48
 void func_1515BE48(void);
 #endif
-#ifndef PROTO_SKIP_func_1515BE50
-struct Game1890A0Effect *func_1515BE50(struct Game1890A0Link *, s32, u8, s32);
+#ifndef PROTO_SKIP_effectOwnerTrackerCreate
+struct Game1890A0Effect *effectOwnerTrackerCreate(struct Game1890A0Link *, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_1515BF50
-void func_1515BF50(struct Game1890A0Effect *);
+#ifndef PROTO_SKIP_effectOwnerTrackerDestroy
+void effectOwnerTrackerDestroy(struct Game1890A0Effect *);
 #endif
-#ifndef PROTO_SKIP_func_1515BF7C
-void func_1515BF7C(struct Game1890A0Effect *);
+#ifndef PROTO_SKIP_effectOwnerTrackerFree
+void effectOwnerTrackerFree(struct Game1890A0Effect *);
 #endif
-#ifndef PROTO_SKIP_func_1515BFA8
-void func_1515BFA8(struct Game1890A0Effect *);
+#ifndef PROTO_SKIP_effectOwnerTrackerUpdate
+void effectOwnerTrackerUpdate(struct Game1890A0Effect *);
 #endif
-#ifndef PROTO_SKIP_func_1515C0B8
-void func_1515C0B8(s32, s32, u8);
+#ifndef PROTO_SKIP_effectOwnerTrackerMessage
+void effectOwnerTrackerMessage(s32, s32, u8);
 #endif
 #ifndef PROTO_SKIP_func_1515C0F8
 s32 func_1515C0F8(struct Game1890A0State *, u8 **);
 #endif
-#ifndef PROTO_SKIP_func_1515C158
-void func_1515C158(void);
+#ifndef PROTO_SKIP_effectOwnerTrackerResetAll
+void effectOwnerTrackerResetAll(void);
 #endif
 #ifndef PROTO_SKIP_func_1515C1A0
 void func_1515C1A0(void *, void *, f32 *, f32 *);

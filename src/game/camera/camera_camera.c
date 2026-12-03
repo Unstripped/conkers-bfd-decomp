@@ -52,10 +52,10 @@ void func_15122AE0(void) {
     D_800894B0++;
 }
 void scriptedCameraPullBack(s32);
-void func_1510B128(s32, f32, f32, f32, f32);
+void viewSetFov(s32, f32, f32, f32, f32);
 void func_15123508(struct108 *);
 void cameraSelectModeIndex(void *);
-void func_15125594(void *);
+void cameraUpdateOrientation(void *);
 void func_151256BC(u8 *);
 void func_15126138(struct108 *);
 void func_15127EB8(struct108 *);
@@ -78,7 +78,7 @@ void func_1512E8E0(void *);
 void func_15125A6C(struct108 *);
 void func_15125DB4(u8 *);
 void func_15125C40();
-void func_151284C4();
+void cameraEndFrameUpdate();
 void func_1512317C(struct108 *);
 void func_15123568(u8 *);
 void func_15125924(u8 *);
@@ -135,7 +135,7 @@ void func_15122C5C(struct108 *camera) {
     } else {
         heightOffset = 0.0f;
     }
-    func_1510B128(camera->playerIndex, camera->fovOffsetX, camera->fovOffsetY,
+    viewSetFov(camera->playerIndex, camera->fovOffsetX, camera->fovOffsetY,
                   renderViews[camera->playerIndex].field84, heightOffset);
     scriptedCameraPullBack(camera->playerIndex);
     func_15125A6C(camera);
@@ -164,8 +164,8 @@ void func_15122C5C(struct108 *camera) {
         func_15125924((u8 *)camera);
         func_151283B8(camera);
         if (camera->snapToTarget) {
-            func_15125594(camera);
-            func_15123070(camera);
+            cameraUpdateOrientation(camera);
+            cameraUpdateTargetYawDelta(camera);
             func_151283B8(camera);
             func_151283B8(camera);
         }
@@ -173,7 +173,7 @@ void func_15122C5C(struct108 *camera) {
         if ((camera->unk84 & 2) && camera->playerData->deathState == 0) {
             func_1512D390(camera);
         }
-        func_15125594(camera);
+        cameraUpdateOrientation(camera);
         func_151256BC((u8 *)camera);
         func_1512D980(camera);
         func_1512C068(camera);
@@ -186,17 +186,17 @@ void func_15122C5C(struct108 *camera) {
             func_1512C20C(camera);
             func_1512BB10(camera);
         }
-        func_15125594(camera);
-        func_15123070(camera);
+        cameraUpdateOrientation(camera);
+        cameraUpdateTargetYawDelta(camera);
         if (camera->transitionPhase == 0) {
             func_151287E0(camera, 0, 0);
         }
         func_1512C150(camera);
-        func_151284C4(camera);
+        cameraEndFrameUpdate(camera);
     }
 }
 
-void func_15123070(struct108 *camera) {
+void cameraUpdateTargetYawDelta(struct108 *camera) {
     f32 yawDelta;
     struct17 tmp;
 
@@ -766,7 +766,6 @@ void cameraSetFocusActor(CameraCameraState *camera, s32 actorIndex) {
 }
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-void func_15125594(void *);
 extern f32 D_800A34FC;
 extern f32 D_800A3500;
 
@@ -836,7 +835,7 @@ void func_151247C0(void *arg0) {
         }
         camera->lookAtX = camera->followX;
         camera->lookAtZ = *(f32 *)((u8 *)camera + 0x2AC);
-        func_15125594(camera);
+        cameraUpdateOrientation(camera);
     }
 }
 f32 func_15047C00(f32);                             /* extern */
@@ -889,7 +888,7 @@ void func_15124B18(u8 *camera) {
     *(f32 *)(camera + 0x34C) = *(f32 *)(camera + 0x348);
 }
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
-void func_1507E1D0(void *, f32 *, f32 *, f32 *);
+void playerGetFocusPoint(void *, f32 *, f32 *, f32 *);
 extern u8 D_800C3671;
 extern f32 D_800A3504;
 extern f32 D_800A3508;
@@ -946,7 +945,7 @@ void func_15124C38(struct108 *camera, f32 *arg1) {
             f32 anchorY;
             f32 sp40;
 
-            func_1507E1D0(*(void **)((u8 *)camera + 0x3D0), &sp40, &anchorY, &sp48);
+            playerGetFocusPoint(*(void **)((u8 *)camera + 0x3D0), &sp40, &anchorY, &sp48);
             springApproach((f32 *)((u8 *)camera + 0x2C0), anchorY, (f32 *)((u8 *)camera + 0x2A0), 4.0f, 8.0f,
                           camera->smoothingStep);
             return;
@@ -1186,7 +1185,7 @@ void func_151254F4(void *camera, s32 actorIndex) {
 }
 extern f32 D_800A3530;
 
-void func_15125594(void *camera) {
+void cameraUpdateOrientation(void *camera) {
     f32 heading;
     f32 headingOffset;
 
@@ -1608,7 +1607,7 @@ void func_1512623C(u8 *arg0, u8 *playerData, s32 arg2, f32 *outX, f32 *outY,
 }
 void wrapDegreesInPlace(f32 *);
 void func_150627D4(void *);
-void func_1510B32C(s32, f32, f32, f32);
+void viewSetFovPending(s32, f32, f32, f32);
 void sightCreateForCameraMode(u8 *, s32);
 s32 func_15127520(u8 *, s32, s32, s32, s32, s32, u16 *);
 s32 func_151277B0(u8 *, s32, s32, s32, s32, s32, u16 *);
@@ -1754,7 +1753,7 @@ s32 func_15126378(u8 *arg0) {
         (*(f32 *)((u8 *)(arg0) + 0x1A0)) = (f32) (*(f32 *)((u8 *)(var_t0) + 0x188));
         (*(f32 *)((u8 *)(arg0) + 0x1A4)) = (f32) (*(f32 *)((u8 *)(var_t0) + 0x184));
         (*(f32 *)((u8 *)(arg0) + 0x1A8)) = (f32) (*(f32 *)((u8 *)(var_t0) + 0x188));
-        func_1510B32C((s32) (*(u8 *)((u8 *)(arg0) + 0x23D)), (*(f32 *)((u8 *)(arg0) + 0x19C)), (*(f32 *)((u8 *)(arg0) + 0x1A0)), 1.0f);
+        viewSetFovPending((s32) (*(u8 *)((u8 *)(arg0) + 0x23D)), (*(f32 *)((u8 *)(arg0) + 0x19C)), (*(f32 *)((u8 *)(arg0) + 0x1A0)), 1.0f);
         renderViews[*(u8 *)((u8 *)arg0 + 0x23D)].field84 = 1.0f;
         func_150627D4((*(u8 **)((u8 *)(arg0) + 0x3D0)));
         D_800DBFF4[(*(u8 *)((u8 *)(arg0) + 0x23D))] = 2;
@@ -2020,7 +2019,7 @@ camera_zoom_done:
         vec3Delta(sp50, temp_a1_2, temp_a2);
         renderViews[*(u8 *)((u8 *)arg0 + 0x23D)].field84 = (f32) ((D_800A357C * spC4) + 1.0f);
         temp_v0_9 = (*(u8 *)((u8 *)(arg0) + 0x23D));
-        func_1510B128((s32) temp_v0_9, (*(f32 *)((u8 *)(arg0) + 0x19C)), (*(f32 *)((u8 *)(arg0) + 0x1A0)), renderViews[temp_v0_9].field84, (71.0f * spC4) + 54.0f);
+        viewSetFov((s32) temp_v0_9, (*(f32 *)((u8 *)(arg0) + 0x19C)), (*(f32 *)((u8 *)(arg0) + 0x1A0)), renderViews[temp_v0_9].field84, (71.0f * spC4) + 54.0f);
         var_v0 = 1;
     }
     return (s32) var_v0;
@@ -2248,7 +2247,6 @@ s32 func_151279A0(u8 *arg0, u16 *arg1) {
 }
 
 void func_150627D4(void *);
-void func_1510B32C(s32, f32, f32, f32);
 void sightDestroyForCamera(void *);
 
 void func_15127EB8(struct108 *arg0)
@@ -2263,7 +2261,7 @@ void func_15127EB8(struct108 *arg0)
   arg0->fovOffsetY = 0.0f;
   arg0->fovOffsetTargetX = 0.0f;
   arg0->fovOffsetTargetY = 0.0f;
-  func_1510B32C(arg0->playerIndex, 0.0f, 0.0f, 1.0f);
+  viewSetFovPending(arg0->playerIndex, 0.0f, 0.0f, 1.0f);
   renderViews[arg0->playerIndex].field84 = 1.0f;
   func_150627D4(arg0->targetActor);
   D_800DBFF4[arg0->playerIndex] = 2;
@@ -2292,7 +2290,6 @@ void func_15127FEC(void *arg0, void *arg1, void *arg2) {
 }
 f32 lerpAngleDegrees(f32, f32, f32);
 void func_15123568(u8 *);
-void func_15125594(void *);
 void func_151287E0(void *, void *, void *);
 
 extern f32 D_800A35A0;
@@ -2328,7 +2325,7 @@ s32 func_15128030(u8 *camera) {
             *(f32 *)(camera + 0x3A8) = 0.0f;
             *(f32 *)(camera + 0x65C) = 0.0f;
             *(f32 *)(camera + 0x83C) = *(f32 *)(camera + 0x2FC) - *(f32 *)(camera + 0x35C);
-            func_15125594(camera);
+            cameraUpdateOrientation(camera);
             *(f32 *)(transition + 0x20) = *(f32 *)(camera + 0x37C);
             func_151287E0(camera, transition + 0x34, transition + 0x38);
             *(s16 *)(camera + 0x840) = *(u16 *)(transition + 0x40);
@@ -2403,7 +2400,7 @@ void func_15120158();
 void func_15122170();
 void func_15122440();
 void func_15129934();
-void func_1512DEA4();
+void cameraUpdateSpringTarget();
 
 void func_151283B8(void *camera) {
     switch (*(s32 *)((u8 *)camera + 0x2C)) {
@@ -2432,14 +2429,14 @@ void func_151283B8(void *camera) {
             func_15120158(camera);
             return;
         case 0x800000:
-            func_1512DEA4(camera);
+            cameraUpdateSpringTarget(camera);
             break;
         case 0x2000:
             return;
     }
 }
 
-void func_151284C4(CameraCameraTargetState *camera) {
+void cameraEndFrameUpdate(CameraCameraTargetState *camera) {
     u8 snapToTarget;
     CameraCameraTarget *target;
 
@@ -2483,29 +2480,29 @@ s32 func_15128540(u8 *camera) {
             *(Vec3i *)(camera + 0x2A4);
         func_151256BC(camera);
         func_151236D0(camera);
-        func_151284C4((CameraCameraTargetState *)camera);
+        cameraEndFrameUpdate((CameraCameraTargetState *)camera);
         return 1;
     }
     if (states & 0x100000) {
         func_1512E4B0(camera);
         func_151236D0(camera);
-        func_151284C4((CameraCameraTargetState *)camera);
+        cameraEndFrameUpdate((CameraCameraTargetState *)camera);
         return 1;
     }
     if (states & 0x200000) {
         func_151219D0(camera);
         func_151236D0(camera);
-        func_151284C4((CameraCameraTargetState *)camera);
+        cameraEndFrameUpdate((CameraCameraTargetState *)camera);
         return 1;
     }
     if (states & 0x400000) {
         func_1512D380((s32)camera);
         func_151236D0(camera);
-        func_151284C4((CameraCameraTargetState *)camera);
+        cameraEndFrameUpdate((CameraCameraTargetState *)camera);
         return 1;
     }
     if (func_15126378(camera) != 0) {
-        func_151284C4((CameraCameraTargetState *)camera);
+        cameraEndFrameUpdate((CameraCameraTargetState *)camera);
         return 1;
     }
     return 0;

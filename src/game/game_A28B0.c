@@ -1327,7 +1327,7 @@ void scriptOpJumpIfPositionBelow(void) {
  * total count +2C9. Zero is stored unchanged; this handler does not apply it.
  * See docs/evidence/assets/naming/actor_representation_selection_semantics.md.
  */
-void func_150791F0(void) {
+void actorScriptSetRepresentationOverride(void) {
     if ((s32) *(u8 *)((u8 *)currentActor + 0x2C9) < (s32) scriptOperand0) {
         currentActor->pad10F[0xBA] = 0xFF;
         return;
@@ -1388,7 +1388,7 @@ void scriptOpActorEffectsCommand(void) {
     third = scriptOperand2;
     actorEffectsCommand(currentActor, first, second, third);
 }
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+void computeDirectionOffset(u16, f32, f32, f32 *, f32 *, f32 *);
 
 void func_150793D8(void) {
     f32 offset_x;
@@ -1406,7 +1406,7 @@ void func_150793D8(void) {
         z = 0;
     }
     angle = randomU32();
-    func_1505A184(angle, 550.0f, 0.0f, &offset_x, &offset_z, &offset_y);
+    computeDirectionOffset(angle, 550.0f, 0.0f, &offset_x, &offset_z, &offset_y);
     x = (s32)(x + offset_x);
     z = (s32)(z + offset_z);
     if (x < -1200) {
@@ -1512,11 +1512,11 @@ void func_15079928(void) {
     }
     func_1507E7E4(currentActor, scriptOperand0, scriptOperand3, value, 0);
 }
-/* Call context: func_1507EB4C: unique active project prototype */
-void func_1507EB4C(void *, s32); // PROTO: the definition takes (struct GameAB760State *, s32), a game_AB760.c actor view; this file's actor is GameA28B0State *
+/* Call context: actorSetDefaultExpression: unique active project prototype */
+void actorSetDefaultExpression(void *, s32); // PROTO: the definition takes (struct GameAB760State *, s32), a game_AB760.c actor view; this file's actor is GameA28B0State *
 
 void func_15079988(void) {
-    func_1507EB4C(currentActor, (s32) scriptOperand0);
+    actorSetDefaultExpression(currentActor, (s32) scriptOperand0);
 }
 void scriptOpPlaySoundRandomVariant(void) {
     s32 sound;

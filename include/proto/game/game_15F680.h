@@ -13,8 +13,8 @@ void func_151323AC(struct Game15F680TransformState *);
 #ifndef PROTO_SKIP_func_151323F8
 void func_151323F8(struct Game15F680TransformState *);
 #endif
-#ifndef PROTO_SKIP_func_15132570
-void func_15132570(void *);
+#ifndef PROTO_SKIP_modelEffectDestroy
+void modelEffectDestroy(void *);
 #endif
 #ifndef PROTO_SKIP_func_1513259C
 void func_1513259C(void *);
@@ -40,8 +40,8 @@ s32 func_15133510(void *, struct Game15F680TransformState *);
 #ifndef PROTO_SKIP_func_15133588
 void func_15133588(struct Game15F680TransformState *, void *, u8);
 #endif
-#ifndef PROTO_SKIP_func_151336A8
-s32 func_151336A8(s32, struct Game15F680ListNode *, void *);
+#ifndef PROTO_SKIP_modelCacheLoad
+s32 modelCacheLoad(s32, struct Game15F680ListNode *, void *);
 #endif
 #ifndef PROTO_SKIP_func_15133760
 s32 func_15133760(s32, struct Game15F680TransformState *);

@@ -40,7 +40,7 @@ extern void *D_80038904[];
 extern OSMesgQueue dmaBlockingQueues[];
 extern u8 dmaAsyncSlotNext;
 
-void func_80004470(void) {
+void dmaInit(void) {
     s32 index;
 
     func_800030A0(0x96, &D_800388B0, D_800380E0, 0xC8);
@@ -105,7 +105,7 @@ void func_80004674(void) {
     }
     dmaAsyncPendingCount = 0;
 }
-void func_800046E4(u32 source, void *destination, u32 size) {
+void dmaReadChunked(u32 source, void *destination, u32 size) {
     TransferIoMessage request;
     void *response;
     s32 index;

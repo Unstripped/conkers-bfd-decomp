@@ -479,7 +479,7 @@ void func_151C1570(void *arg0);
 
 void func_151C15FC(void *effect) {
     func_151C1570(effect);
-    func_15132570(effect);
+    modelEffectDestroy(effect);
 }
 void func_151C1628(void *effect) {
     func_151C1570(effect);

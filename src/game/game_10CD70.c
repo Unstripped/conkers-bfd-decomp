@@ -38,8 +38,8 @@ typedef struct Game10CD70Actor {
 } Game10CD70Actor;
 
 void *findActorByUniqueId(u8);
-void func_150A2864(u32, s32);
-void func_150A3444(s32, s16, s16, s16);
+void scenePointSetDisabled(u32, s32);
+void scenePointSetPosition(s32, s16, s16, s16);
 void func_151749A0(s32, s32);
 extern Gfx *levelAssetCommands;
 extern s32 frameTicks;
@@ -69,17 +69,17 @@ void func_150DF920(s32 arg0) {
             actor = findActorByUniqueId(actorId);
             actorId = 7;
             if (actor != NULL) {
-                func_150A2864(slot, 0);
+                scenePointSetDisabled(slot, 0);
                 oldSlot = slot;
                 slot = 4;
                 x = actor->x;
                 y = actor->y + 200.0f;
                 z = actor->z;
-                func_150A3444(oldSlot, x, y, z);
+                scenePointSetPosition(oldSlot, x, y, z);
             } else {
                 oldSlot = slot;
                 slot = 4;
-                func_150A2864(oldSlot, 1);
+                scenePointSetDisabled(oldSlot, 1);
             }
         }
         commands = levelAssetCommands;

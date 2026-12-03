@@ -63,7 +63,7 @@ void func_15147740(u8 *node) {
     }
 }
 void func_151478D0(u8 *node) {
-    func_151D5E30(node + 0x84, node);
+    effectAttachmentViewBuffersRelease(node + 0x84, node);
 }
 void func_1514795C(u8 *arg0);
 
@@ -125,7 +125,7 @@ void func_15147A30(Game174BF0State *state) {
 }
 void *func_10022EC0(void *, const void *, u32);
 void func_100226F0(void *, s32);
-void *func_1515D480(s32);
+void *effectAttachmentViewBufferCreate(s32);
 
 typedef struct Game174BF0Packet {
     u32 words[7];
@@ -195,9 +195,9 @@ void *func_15147A80(u8 *header, s32 dataSize, s32 arg2, s32 arg3,
     allocation->list = NULL;
     if (arg6 != 0) {
         for (i = 0; i <= maxPlayerIndex; i++) {
-            allocation->slots[i] = func_1515D480(arg6);
+            allocation->slots[i] = effectAttachmentViewBufferCreate(arg6);
         }
-        allocation->list = func_1515D440();
+        allocation->list = effectAttachmentSharedCreate();
     }
     allocation->position[0] = 0.0f;
     allocation->position[1] = 0.0f;

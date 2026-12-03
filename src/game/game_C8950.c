@@ -38,7 +38,7 @@ void cameraMoveCommandsReset(void);
 void func_1509C120(void);
 void saveGameOnLevelChange(void);
 GameC8950Node *flagNodeLoad(s32, s32);
-s32 func_1509CBD4(s32);
+s32 areDescriptorDependenciesMet(s32);
 extern s32 activityCode;
 extern u8 levelFlagCount;
 extern u16 *levelFlagIds;
@@ -50,7 +50,7 @@ void func_1509B4A0(s16 unused, s32 refresh) {
     func_1509C120();
     cameraMoveCommandsReset();
     for (index = 0; index < levelFlagCount; index++) {
-        if (func_1509CBD4(levelFlagIds[index]) == 0) {
+        if (areDescriptorDependenciesMet(levelFlagIds[index]) == 0) {
             continue;
         }
         flagNodeLoad(levelFlagIds[index], refresh);

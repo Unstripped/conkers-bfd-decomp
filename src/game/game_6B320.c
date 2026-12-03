@@ -411,7 +411,7 @@ void func_1503EB78(Game6B320Particle *particle, f32 horizontalSpread, f32 vertic
     particle->gravity = D_80098924;
 }
 void collisionSelectSet(s32);
-s32 func_1510F8D8(s32, s32, s32, s32 *);
+s32 collisionNearestGroundBelow(s32, s32, s32, s32 *);
 extern f32 D_80098928;
 extern f32 D_8009892C;
 
@@ -430,7 +430,7 @@ void func_1503ECA0(s32 actorIndex) {
         if (slot->bones[index].active != 0) {
             particle = &slot->bones[index];
             if (debrisBoneParents[slot->type][index] == -1 && particle->gravity != 0.0f) {
-                floor = func_1510F8D8((s32)particle->position[0], (s32)particle->position[1],
+                floor = collisionNearestGroundBelow((s32)particle->position[0], (s32)particle->position[1],
                                       (s32)particle->position[2], 0) + 5;
                 if (particle->position[1] < floor) {
                     velocityY = particle->velocityY;

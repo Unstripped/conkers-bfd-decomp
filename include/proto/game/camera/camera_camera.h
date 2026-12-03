@@ -11,8 +11,8 @@ void func_15122AE0(void);
 #ifndef PROTO_SKIP_func_15122C5C
 void func_15122C5C(struct108 *);
 #endif
-#ifndef PROTO_SKIP_func_15123070
-void func_15123070(struct108 *);
+#ifndef PROTO_SKIP_cameraUpdateTargetYawDelta
+void cameraUpdateTargetYawDelta(struct108 *);
 #endif
 #ifndef PROTO_SKIP_func_1512317C
 void func_1512317C(struct108 *);
@@ -62,8 +62,8 @@ s32 func_15125490(void *);
 #ifndef PROTO_SKIP_func_151254F4
 void func_151254F4(void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15125594
-void func_15125594(void *);
+#ifndef PROTO_SKIP_cameraUpdateOrientation
+void cameraUpdateOrientation(void *);
 #endif
 #ifndef PROTO_SKIP_func_15125608
 void func_15125608(f32 *);
@@ -116,8 +116,8 @@ s32 func_15128030(u8 *);
 #ifndef PROTO_SKIP_func_151283B8
 void func_151283B8(void *);
 #endif
-#ifndef PROTO_SKIP_func_151284C4
-void func_151284C4(struct CameraCameraTargetState *);
+#ifndef PROTO_SKIP_cameraEndFrameUpdate
+void cameraEndFrameUpdate(struct CameraCameraTargetState *);
 #endif
 #ifndef PROTO_SKIP_func_15128540
 s32 func_15128540(u8 *);

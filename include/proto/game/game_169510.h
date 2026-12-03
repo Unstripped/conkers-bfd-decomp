@@ -79,8 +79,8 @@ void *func_1513D2F0(s32, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 #ifndef PROTO_SKIP_func_1513D4B8
 void *func_1513D4B8(s32, s32, u8, u8, u8, u8, u8, s32, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_1513D524
-void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
+#ifndef PROTO_SKIP_effectQuadCreateDefaultColors
+void *effectQuadCreateDefaultColors(void *, u8, u8, u8, u8, u8, s32, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1513D594
 void *func_1513D594(s32, s32, u8, u8, u8, u8, s16, f32, f32, s32, s32, s32, s32, u8, s32, u8, s32);
@@ -160,8 +160,8 @@ void effectQuadSetVertexColors(void *, void *);
 #ifndef PROTO_SKIP_func_15140190
 void *func_15140190(struct Game169510RenderOwner *, s16);
 #endif
-#ifndef PROTO_SKIP_func_151403A8
-void func_151403A8(void *, u8);
+#ifndef PROTO_SKIP_effectBroadcastGeneratedQuadMessage
+void effectBroadcastGeneratedQuadMessage(void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151403DC
 void func_151403DC(s32, u8);

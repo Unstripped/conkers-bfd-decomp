@@ -7,7 +7,7 @@
  */
 
 struct Blood36C3CActor;
-void func_15136C3C(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
+void actorSpawnHitFragments(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
 void func_15152190(void *, void *, void *, u32, f32, u8, u8, s32);
 void func_150E83AC(void *, s16, u8, s32);
 extern u8 D_800A2430;
@@ -66,5 +66,5 @@ void func_15108120(void *arg0, u8 arg1, s32 arg2) {
     packet.field28 = 0.344f;
     packet.field38 = 26.411001f;
     func_15152190(&packet, &D_800A2430, &D_800A2434, 1, 40.0f, 0, arg1, arg2);
-    func_15136C3C(arg0, 1, 1, 1, 0, 0, arg1, arg2);
+    actorSpawnHitFragments(arg0, 1, 1, 1, 0, 0, arg1, arg2);
 }

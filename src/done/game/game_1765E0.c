@@ -99,16 +99,16 @@ void effectTimedUpdate(Game1765E0Effect *object) {
         effectNodeDestroy(object);
     }
 }
-void func_15149318(u8 *node) {
-    func_151D5E30(node + 0x14, node);
+void effectNodeReleaseViewBuffers(u8 *node) {
+    effectAttachmentViewBuffersRelease(node + 0x14, node);
 }
 
 void func_1514933C(void *node) {
-    func_15149318(node);
+    effectNodeReleaseViewBuffers(node);
     effectNodeDestroyDefault(node);
 }
 void func_15149368(void *node) {
-    func_15149318(node);
+    effectNodeReleaseViewBuffers(node);
     effectNodeFree(node);
 }
 typedef struct {
@@ -144,7 +144,7 @@ void func_151493E4(Game1765E0State *state) {
 }
 extern void (*effectSetMessageHandlers[])(void *, void *, u8);
 
-void func_15149434(void *state, void *arg1, u8 arg2) {
+void effectSetHandleMessage(void *state, void *arg1, u8 arg2) {
     s32 index;
 
     index = *(u8 *)((u8 *)state + 0x13);
@@ -162,7 +162,7 @@ typedef struct {
 
 extern s32 (*effectDrawCallbacks[])(s32, Game1765E0DispatchState *, s16);
 
-s32 func_15149490(s32 arg0, Game1765E0DispatchState *state, s16 arg2) {
+s32 effectDispatchDraw(s32 arg0, Game1765E0DispatchState *state, s16 arg2) {
     s8 drawIndex;
 
     drawIndex = state->drawCallbackIndex;

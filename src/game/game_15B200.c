@@ -7,7 +7,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_1512DD50
- * - func_1512DEA4
+ * - cameraUpdateSpringTarget
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -120,7 +120,7 @@ void springApproach(f32 *, f32, f32 *, f32, f32, f32);
 extern f32 D_800A3710;
 extern f32 D_800A3714;
 
-void func_1512DEA4(Game15B200Actor *actor) {
+void cameraUpdateSpringTarget(Game15B200Actor *actor) {
     Game15B200Camera *camera;
     s32 mode;
     Vec3f offset;

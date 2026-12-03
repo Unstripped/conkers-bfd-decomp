@@ -9,7 +9,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_directly_called_families.md
  *
  * TODO: Implement these source-unit functions:
- * - func_1510D8C0
+ * - placedObjectEmitTextureBindings
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -73,10 +73,10 @@ extern Game13ABD0Binding textureBindings[];
  * Clear only the binding count; stored records and texture payloads remain.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-void func_1510D864(void) {
+void placedObjectResetTextureBindingCount(void) {
     textureBindingCount = 0;
 }
-void func_1510D874(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void placedObjectAddTextureBinding(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (textureBindingCount < 8) {
         textureBindings[textureBindingCount].object = arg0;
         textureBindings[textureBindingCount].pixelBase = arg1;
@@ -85,7 +85,7 @@ void func_1510D874(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         textureBindings[textureBindingCount++].paletteSegment = arg4;
     }
 }
-Gfx *func_1510D8C0(Gfx *gdl, s32 object) {
+Gfx *placedObjectEmitTextureBindings(Gfx *gdl, s32 object) {
     s32 i;
     s32 count;
     u8 *countp = &textureBindingCount;

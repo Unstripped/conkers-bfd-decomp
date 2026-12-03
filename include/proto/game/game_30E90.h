@@ -11,19 +11,19 @@ void func_150045BC(void);
 #ifndef PROTO_SKIP_func_150045C4
 void func_150045C4(s32);
 #endif
-#ifndef PROTO_SKIP_func_150049A4
-void func_150049A4(s8 *, s32, s32);
+#ifndef PROTO_SKIP_displayListRelocateVerticesAndMatrices
+void displayListRelocateVerticesAndMatrices(s8 *, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15004A4C
-void func_15004A4C(void);
+#ifndef PROTO_SKIP_placedObjectResetVertexCacheSlots
+void placedObjectResetVertexCacheSlots(void);
 #endif
-#ifndef PROTO_SKIP_func_15004AAC
-void func_15004AAC(void *, s32);
+#ifndef PROTO_SKIP_placedObjectUpdateBoundRadius
+void placedObjectUpdateBoundRadius(void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15004BF0
-s32 func_15004BF0(s32);
+#ifndef PROTO_SKIP_placedObjectChooseId
+s32 placedObjectChooseId(s32);
 #endif
-#ifndef PROTO_SKIP_func_15004CE0
-void func_15004CE0(s8 *, s32);
+#ifndef PROTO_SKIP_displayListRelocateMatrices
+void displayListRelocateMatrices(s8 *, s32);
 #endif
 #endif

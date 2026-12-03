@@ -2,14 +2,14 @@
 #ifndef PROTO_GAME_GAME_B3020_H
 #define PROTO_GAME_GAME_B3020_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15085B70
-void func_15085B70(void *);
+#ifndef PROTO_SKIP_pathNodesLoad
+void pathNodesLoad(void *);
 #endif
-#ifndef PROTO_SKIP_func_15085BE8
-s32 func_15085BE8(void);
+#ifndef PROTO_SKIP_pathBuildGroupTable
+s32 pathBuildGroupTable(void);
 #endif
-#ifndef PROTO_SKIP_func_15085DA8
-u8 func_15085DA8(f32);
+#ifndef PROTO_SKIP_pathGroupAtHeight
+u8 pathGroupAtHeight(f32);
 #endif
 #ifndef PROTO_SKIP_func_15085DF8
 s32 func_15085DF8(f32, f32, f32, s8, s8);

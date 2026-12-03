@@ -19,17 +19,17 @@ void func_1504452C(s32 *, void *, f32, f32, f32, f32, f32, s32);
 #ifndef PROTO_SKIP_func_15044658
 void func_15044658(void);
 #endif
-#ifndef PROTO_SKIP_func_150448D0
-void *func_150448D0(s32, void *, s32, s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_triggerVolumeCreate
+void *triggerVolumeCreate(s32, void *, s32, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15044964
-void *func_15044964(s32, s32, s32, void *, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_triggerVolumeNodeCreate
+void *triggerVolumeNodeCreate(s32, s32, s32, void *, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15044A28
-void func_15044A28(void);
+#ifndef PROTO_SKIP_triggerVolumesUpdate
+void triggerVolumesUpdate(void);
 #endif
-#ifndef PROTO_SKIP_func_15044B78
-s32 func_15044B78(struct Game71820Volume *);
+#ifndef PROTO_SKIP_volumeContainsPlayer
+s32 volumeContainsPlayer(struct Game71820Volume *);
 #endif
 #ifndef PROTO_SKIP_func_15044CE4
 void func_15044CE4(struct Game71820Volume *);

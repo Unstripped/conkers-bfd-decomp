@@ -267,7 +267,7 @@ void func_1506B4EC(void) {
 extern s32 commandArg;
 void func_15141A7C(u8 *arg0, s32 arg1);
 void func_1507C8E0();
-void func_1507F640(void);
+void idleUpdate(void);
 void func_1512D748(void *arg0, s32 arg1, s32 arg2);
 
 void func_1506B50C(void) {
@@ -380,7 +380,7 @@ void func_1506B7F4(void) {
 void func_1506B82C(void) {
     *(u8 *)(currentActor + 0x89) = 0;
     *(u8 *)(currentActor + 0x83) = 0;
-    func_1507F640();
+    idleUpdate();
 }
 void currentActorStartAnimation(s32 arg0, f32 arg1, f32 arg2);
 
@@ -394,7 +394,7 @@ void func_1506B8B4(void) {
     *(u8 *)(*(u8 **)(currentActor + 0x31C) + 0x78) = 0;
     *(u8 *)(currentActor + 0x89) = 0;
     *(u8 *)(currentActor + 0x83) = 0;
-    func_1507F640();
+    idleUpdate();
 }
 void func_1506B8F4(void) {
     currentActorStartAnimation(0xDE, 0.75f, 4.0f);
@@ -436,7 +436,7 @@ void func_1506B9C0(void) {
         flagByte += bitIndex >> 3;
         *flagByte |= 1 << (bitIndex & 7);
     }
-    func_1507F640();
+    idleUpdate();
 }
 void func_10010154(s32, u8 *, u16, s32, s32);
 void func_100109D0(s32);
@@ -794,10 +794,10 @@ f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 u8 *actorAllocateSlot(void);
 void func_151EFEB8(void *, s32);
-void *func_1515D480(s32);
+void *effectAttachmentViewBufferCreate(s32);
 u8 *func_15158BD0(void *, u8, s32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+void computeDirectionOffset(u16, f32, f32, f32 *, f32 *, f32 *);
 u8 func_1505DADC(void *, s16 *, s32, s32, s32);
 f32 func_150484A0(f32, f32);
 void actorDestroy(u8 *, s32);
@@ -885,12 +885,12 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
     } else {
         actor->mode = 5;
         for (i = 0; i <= maxPlayerIndex; i++) {
-            actor->slots[i + 1] = (s32)func_1515D480(1);
+            actor->slots[i + 1] = (s32)effectAttachmentViewBufferCreate(1);
         }
         if (actor->slots[i] != 0) {
             ((u8 *)actor)[0x301] = 1;
         }
-        actor->f314 = func_1515D440();
+        actor->f314 = effectAttachmentSharedCreate();
         switch (arg5) {
         case 2:
             anim = 0x2A;
@@ -955,7 +955,7 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
     }
     if (arg9 & 0x10) {
         rec = &((D8BRActor *)&actors)[((D8BRActor *)currentActor)->f222];
-        func_1505A184(rec->f76, rec->speed * 4.0f, 0.0f, &ox, &oz, &oy);
+        computeDirectionOffset(rec->f76, rec->speed * 4.0f, 0.0f, &ox, &oz, &oy);
         tx = rec->x + ox;
         tz = rec->z + oz;
         ty2 = rec->y + 30.0f + rec->vy * 4.0f;
@@ -964,7 +964,7 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
         dz = tz - actor->z;
         pitch = func_150484A0(dy, sqrtf(dx * dx + dz * dz)) * 10430.378f;
         angle = yawFromXZDelta(dx, -dz, 0);
-        func_1505A184((s16)pitch, arg1, 0.0f, &arg1, &arg2, &oy2);
+        computeDirectionOffset((s16)pitch, arg1, 0.0f, &arg1, &arg2, &oy2);
         arg2 = -arg2;
     }
     actor->f7A = angle;
@@ -1161,11 +1161,10 @@ void func_1506CE6C(void) {
         scale = 1.5f;
         break;
     }
-    func_1505A184((s16)(pitch * 182.04445f), distance, 0.0f, &outX, &outY, &outZ);
+    computeDirectionOffset((s16)(pitch * 182.04445f), distance, 0.0f, &outX, &outY, &outZ);
     outY = -outY;
     func_1506C460(yaw, outX, outY, speed, 100, cmd, 0.0f, scale, (s32)vector, extra, flag);
 }
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 s32 findDescriptorIndexById(u8);
 void *findActorBySpawnIndex(s32);
 void func_151A3390(u8 *, u8);
@@ -1193,7 +1192,7 @@ void func_1506D2E8(void) {
         *(u16 *)(actor + 0x78) = heading;
         *(u16 *)(actor + 0x7A) = heading;
         *(u16 *)(actor + 0x76) = heading;
-        func_1505A184(heading, 5000.0f, offset, &x, &z, &y);
+        computeDirectionOffset(heading, 5000.0f, offset, &x, &z, &y);
         *(s16 *)(*(u8 **)(pathPointTables + actor[0x13F] * 4) + 8) = (s32)(*(f32 *)(currentActor + 0x14) + x);
         *(s16 *)(*(u8 **)(pathPointTables + actor[0x13F] * 4) + 0xC) = (s32)(*(f32 *)(currentActor + 0x1C) + z);
         *(s16 *)(*(u8 **)(pathPointTables + actor[0x13F] * 4) + 0xA) = (s32)(*(f32 *)(currentActor + 0x18) + y);
@@ -1276,7 +1275,6 @@ void func_1506D6B4(void) {
     commandArg = ((kind << 10) << 14) | (commandArg & 0xFFFF); // FAKE: two-step shift keeps the separate sll pair (a single kind << 24 changes the schedule)
     func_1506D584();
 }
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 
 void func_1506D74C(void) {
     f32 offsetX;
@@ -1290,7 +1288,7 @@ void func_1506D74C(void) {
     *(f32 *)(currentActor + 0x18) += 70.0f;
     currentActor[0x137] = 0;
     currentActor[0x89] = 0;
-    func_1505A184(*(u16 *)(currentActor + 0x76), (f32)commandArg, 0.0f,
+    computeDirectionOffset(*(u16 *)(currentActor + 0x76), (f32)commandArg, 0.0f,
                     &offsetX, &offsetZ, &offsetY);
     actorStartAnimation(currentActor, 0xF, 1.0f, 0.0f, 0.0f, 0.0f, 0);
     *(f32 *)(currentActor + 0x14) += offsetX;
@@ -3541,21 +3539,21 @@ void func_15072968(void) {
 void func_150729B4(void) {
     *(s32 *)(currentActor + 0x2E4) = commandArg;
 }
-void func_1507EB4C();
+void actorSetDefaultExpression();
 
 void func_150729D0(void) {
     *(s16 *)(*(u8 **)(currentActor + 0x31C) + 8) = 1;
-    func_1507EB4C(currentActor, 0x15);
+    actorSetDefaultExpression(currentActor, 0x15);
     func_1506B82C();
 }
 void func_15072A14(void) {
     *(s16 *)(*(u8 **)(currentActor + 0x31C) + 0x66) = 0;
-    func_1507F640();
+    idleUpdate();
 }
 void func_15072A40(void) {
     *(s8 *)((u8 *)(*(void **)(currentActor + 0x31C)) + 0x19B) = 0;
     *(s8 *)((u8 *)(*(void **)(currentActor + 0x31C)) + 0x78) = 0;
-    func_1507F640();
+    idleUpdate();
 }
 typedef struct {
     u8 pad0[0x1A9];
@@ -3645,21 +3643,21 @@ void actorCmdStartFollowUpAnimation(void) {
         if ((*(u8 **)(currentActor + 0x31C))[0x197] != 0) {
             next = 0x10A;
         } else {
-            func_1507F640();
+            idleUpdate();
         }
         break;
     case 0x156:
         if ((*(u8 **)(currentActor + 0x31C))[0x197] != 0) {
             next = 0x157;
         } else {
-            func_1507F640();
+            idleUpdate();
         }
         break;
     case 0x167:
         if ((*(u8 **)(currentActor + 0x31C))[0x197] != 0) {
             next = 0x165;
         } else {
-            func_1507F640();
+            idleUpdate();
         }
         break;
     default:
@@ -3743,7 +3741,7 @@ void func_15072F10(void) {
     angle = (s16)(*(s8 *)(currentActor + 0x1D1) * 0xC8);
     obj = *(u8 **)(currentActor + 0x31C);
     *(s16 *)(obj + 0x24) -= 1;
-    func_1505A184(*(u16 *)(currentActor + 0x7A) - *(s16 *)(*(u8 **)(currentActor + 0x31C) + 0x12),
+    computeDirectionOffset(*(u16 *)(currentActor + 0x7A) - *(s16 *)(*(u8 **)(currentActor + 0x31C) + 0x12),
                   2000.0f, (f32)angle * 0.005493164f, &offsetX, &offsetZ, &offsetY);
     offsetX = offsetX * D_8009A094 + ((D3DActorPos *)currentActor)->x;
     offsetZ = offsetZ * D_8009A094 + ((D3DActorPos *)currentActor)->z;
@@ -3824,10 +3822,10 @@ u8 *func_15073118(u8 *owner, s32 jointIndex, s32 arg2, f32 localX, f32 localY,
     actor[0x3B] = 0xFFU - ((struct127 *)actor - actors); // FAKE: unsigned 255 merges the two 255 constants into one coloured v1 (Q1243)
     actorStartActionList((s32)actor, arg2, 1.0f, 0);
     for (i = 0; i <= maxPlayerIndex; i++) {
-        *(s32 *)(actor + 0x304 + i * 4) = (s32)func_1515D480(1);
+        *(s32 *)(actor + 0x304 + i * 4) = (s32)effectAttachmentViewBufferCreate(1);
     }
     if (*(s32 *)(actor + 0x300 + i * 4) != 0) actor[0x301] = 1;
-    *(void **)(actor + 0x314) = func_1515D440();
+    *(void **)(actor + 0x314) = effectAttachmentSharedCreate();
     actorAddEffect((s32)func_15158BD0(actor, 1, 0), (s32)actor, 0x13);
     return actor;
 }
@@ -3992,7 +3990,7 @@ void func_15073B38(void) {
     ((struct127 *)currentActor)->playerData->unkAD = (commandArg >> 0x18) & 0xFF;
 }
 void func_15073C28(void) {
-    func_1507F640();
+    idleUpdate();
 }
 void func_15073C48(void) {
 }

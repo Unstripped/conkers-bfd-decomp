@@ -37,7 +37,7 @@ typedef struct LightCallData {
     s32 arg2;
 } LightCallData;
 
-void *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+void *lightCreate(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 s32 lightEffectCreate(GameLightDescriptor *descriptor, s32 *position, s32 arg2, s32 arg3, s32 arg4,
                   s32 arg5, s32 arg6, s32 arg7, s32 payloadSize, s32 arg9, s32 arg10) {
@@ -45,7 +45,7 @@ s32 lightEffectCreate(GameLightDescriptor *descriptor, s32 *position, s32 arg2, 
     void *allocated;
 
     result = 0;
-    allocated = func_1515D5F8(position[0], position[1], position[2], arg2, arg3, arg4,
+    allocated = lightCreate(position[0], position[1], position[2], arg2, arg3, arg4,
                               arg5, (u8)arg6, (u8)arg7, 0);
     if (allocated != 0) {
         result = lightNodeCreate(descriptor, (s32)allocated,
@@ -53,7 +53,7 @@ s32 lightEffectCreate(GameLightDescriptor *descriptor, s32 *position, s32 arg2, 
         if (result != 0) {
             *(u8 *)((u8 *)result + 0xE) |= 2;
         } else {
-            func_1515F10C(allocated);
+            lightListRemove(allocated);
         }
     }
     return (s32)result;
@@ -658,7 +658,7 @@ extern void (*D_8008B208[])(void *);
 
 void lightEffectDestroy(void *effect) {
     if (*(u8 *)((u8 *)effect + 0xE) & 2) {
-        func_1515F10C(*(void **)((u8 *)effect + 0x14));
+        lightListRemove(*(void **)((u8 *)effect + 0x14));
     }
     D_8008B208[*(u8 *)((u8 *)effect + 0x12)](effect);
 }
@@ -666,7 +666,7 @@ extern void (*D_8008B2B0[])(void *);
 
 void lightEffectDestroyFree(void *effect) {
     if (*(u8 *)((u8 *)effect + 0xE) & 2) {
-        func_1515F10C(*(void **)((u8 *)effect + 0x14));
+        lightListRemove(*(void **)((u8 *)effect + 0x14));
     }
     D_8008B2B0[*(u8 *)((u8 *)effect + 0x12)](effect);
 }
@@ -1121,7 +1121,7 @@ s32 lightUpdateRampCycle(u8 *effect) {
     }
     return 1;
 }
-void func_151403A8(void *, u8);
+void effectBroadcastGeneratedQuadMessage(void *, u8);
 
 void lightRampCycleOnRise(void *effect) {
     s8 message[12];
@@ -1132,7 +1132,7 @@ void lightRampCycleOnRise(void *effect) {
         *(s32 *)((u8 *)target + 0x7C) |= 1;
     }
     message[0] = *(u8 *)((u8 *)effect + 0x12) - 0x15;
-    func_151403A8(message, 0x24);
+    effectBroadcastGeneratedQuadMessage(message, 0x24);
 }
 void lightRampCycleOnFall(void *effect) {
     s8 message[12];
@@ -1143,7 +1143,7 @@ void lightRampCycleOnFall(void *effect) {
         *(s32 *)((u8 *)target + 0x7C) &= ~1;
     }
     message[0] = *(u8 *)((u8 *)effect + 0x12) - 0x15;
-    func_151403A8(message, 0x25);
+    effectBroadcastGeneratedQuadMessage(message, 0x25);
 }
 extern f32 D_800A68F8[];
 extern f32 D_800A6904[];
@@ -1791,7 +1791,7 @@ void func_151645C4(u8 enable) {
             func_1511172C(4);
             return;
         case 6:
-            func_1515F170(0xA, 1);
+            lightSetDisabledById(0xA, 1);
             func_1511172C(4);
         case 0x39:
             defaultLightColor[0] = lightingOnDefaultColor[0];
@@ -1809,7 +1809,7 @@ void func_151645C4(u8 enable) {
     }
     switch (currentLevel) {
     case 6:
-        func_1515F170(0xA, 0);
+        lightSetDisabledById(0xA, 0);
     case 7:
     case 0xC:
     case 0x39:

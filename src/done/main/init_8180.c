@@ -71,7 +71,7 @@ typedef struct {
     u16 maxVolumes;
 } AudioSoundConfig;
 
-void func_800046E4(u32, void *, u32);
+void dmaReadChunked(u32, void *, u32);
 void audioDriverInit(AudioDriverConfig *, s32, AudioDeviceConfig *);
 void func_80012820(AudioHeap *, u8 *, s32);
 void *func_80012844(u8 *, s32, AudioHeap *, s32, s32);
@@ -135,11 +135,11 @@ void func_80008180(void) {
     instrumentBank = bankFile->banks[0];
     sequenceAddress = (u32)func_8502B020(0, 2, 0x17, 3);
     header = (SequenceFile *)func_80003C40(0x10, 1, 2, 0);
-    func_800046E4(sequenceAddress, header, 0x10);
+    dmaReadChunked(sequenceAddress, header, 0x10);
     sequenceSize = header->count * 8 + 4;
     func_80004074(header);
     sequenceFileTable = (SequenceFile *)func_80003C40(sequenceSize, 0xFF, 2, 0);
-    func_800046E4(sequenceAddress, sequenceFileTable, (sequenceSize + 0xF) & ~0xF);
+    dmaReadChunked(sequenceAddress, sequenceFileTable, (sequenceSize + 0xF) & ~0xF);
     func_800128D0(sequenceFileTable, (u8 *)sequenceAddress);
     for (i = 0; i < 150; i++) {
         sequenceLengths[i] = sequenceFileTable->entries[i].length;
@@ -211,7 +211,7 @@ void func_8000862C(u8 playerIndex, s32 channel) {
 }
 void func_80017C68(SequencePlayer *, s32, u8, u8);
 
-void func_80008660(u8 playerIndex, u8 channel, u8 volume, s32 duration) {
+void sequenceChannelFadeVolume(u8 playerIndex, u8 channel, u8 volume, s32 duration) {
     if (duration > 0) {
         duration = (duration * 10) / 60;
         if (duration == 0) {
@@ -234,14 +234,14 @@ void func_80017D80(SequencePlayer *, u8, u8);
 void func_80008744(u8 playerIndex, u8 channel, u8 value) {
     func_80017D80(sequencePlayers[playerIndex], channel, value);
 }
-void func_80008660(u8, u8, u8, s32);
+void sequenceChannelFadeVolume(u8, u8, u8, s32);
 
-void func_80008790(u8 playerIndex, s32 channels, u8 volume, s32 duration) {
+void sequenceChannelsFadeVolume(u8 playerIndex, s32 channels, u8 volume, s32 duration) {
     s32 channel;
 
     for (channel = 0; channel != 0x10; channel++) {
         if ((1 << channel) & channels) {
-            func_80008660(playerIndex, channel, volume, duration);
+            sequenceChannelFadeVolume(playerIndex, channel, volume, duration);
         }
     }
 }
@@ -290,7 +290,7 @@ struct SequencePlayer {
     SequenceChannel *channels;
 };
 
-void func_80008988(u8 playerIndex, s32 channels, s32 enabled) {
+void sequenceUpdateChannelMask(u8 playerIndex, s32 channels, s32 enabled) {
     s32 channel;
 
     for (channel = 0; channel != 0x10; channel++) {
@@ -303,7 +303,7 @@ void func_80008988(u8 playerIndex, s32 channels, s32 enabled) {
         }
     }
 }
-u8 func_80008A4C(u8 playerIndex, u8 channel) {
+u8 sequenceGetChannelFadeVolume(u8 playerIndex, u8 channel) {
     return sequencePlayers[playerIndex]->channels[channel].fadeVolume;
 }
 void func_80017E4C(SequencePlayer *, u8, u8);
@@ -329,7 +329,7 @@ void func_80008B60(u8 playerIndex, u8 bus, u8 param, u8 section, s32 value) {
 }
 void func_80017DF0(SequencePlayer *, f32, f32);
 
-void func_80008BC0(u8 playerIndex, f32 arg1, f32 arg2) {
+void sequencePlayerSetVolumeScale(u8 playerIndex, f32 arg1, f32 arg2) {
     func_80017DF0(sequencePlayers[playerIndex], arg1, arg2);
 }
 /* ALCSeq and ALCSeqMarker prefixes and sizes from the compact-sequence API. */
@@ -365,7 +365,7 @@ void func_80017F80(SequenceData *, u8 *);
 void func_80018C60(SequencePlayer *);
 void func_80018CB0(SequencePlayer *, SequenceData *);
 
-s32 func_80008CE8(u8 playerIndex, s32 sequence) {
+s32 sequenceStart(u8 playerIndex, s32 sequence) {
     s32 address;
     u32 count;
 

@@ -798,19 +798,19 @@ void func_150829D8(GameAEB40Actor *actor) {
 }
 void actorResetSlot(void *);
 u8 *actorAllocateSlot(void);
-void func_15084488(GameAEB40Descriptor *spawnRecord, s32 unused, s32 arg2);
+void actorLoadRepresentationResources(GameAEB40Descriptor *spawnRecord, s32 unused, s32 arg2);
 void *func_10003C40(s32, s32, s32, s32);
 void func_1506160C(GameAEB40Actor *, u8, u8, u8, u8);
 s32 func_151E5F64(s32);
-void func_150839B8(GameAEB40Actor *actor, s32 modelIndex, GameAEB40Descriptor *spawnRecord);
-void func_150837D4(s32 slot, s32 model, s32 unused);
+void actorApplyCharacterDefaults(GameAEB40Actor *actor, s32 modelIndex, GameAEB40Descriptor *spawnRecord);
+void actorAssignModel(s32 slot, s32 model, s32 unused);
 s32 func_150838EC(GameAEB40Actor *actor, s32 animation, s32 arg2, f32 arg3);
 s32 func_1503DA9C(GameAEB40Actor *, s32, s32, s32);
 s32 actorStartActionList(GameAEB40Actor *, s32, f32, s32);
 s32 func_150859AC(s16, s16);
 void func_15083384(GameAEB40Actor *actor, s32 appearance);
 void func_150832AC(GameAEB40Actor *actor);
-s32 func_15084CB0(s32 model);
+s32 modelFindSoundTableIndex(s32 model);
 s32 actorEffectsSetup(struct127 *);
 void func_15084C30(GameAEB40Actor *actor);
 extern s8 D_8008FE44[];
@@ -857,7 +857,7 @@ s32 actorSpawnFromDescriptor(GameAEB40Descriptor *descriptor, s32 descriptorInde
         }
     }
     actor->descriptor = descriptor;
-    func_15084488(descriptor, actor->field_13F, arg3);
+    actorLoadRepresentationResources(descriptor, actor->field_13F, arg3);
     if (index < playerActorCount || model == 0x98 || model == 0x28) {
         actor->nested = func_10003C40(0x1C0, 1, 0, 0);
         func_100226F0(actor->nested, 0x1C0);
@@ -940,13 +940,13 @@ s32 actorSpawnFromDescriptor(GameAEB40Descriptor *descriptor, s32 descriptorInde
         actor->field_247 = 0x64;
         actor->field_248 = 0x64;
         actor->field_1FC |= 2;
-        func_150839B8(actor, model, descriptor);
+        actorApplyCharacterDefaults(actor, model, descriptor);
         kind = descriptor->field_13;
         n = kind & 0x7F;
         kind &= 0x80;
         actor->field_92 = (kind << 8) | n;
         actor->field_90 = descriptor->field_14;
-        func_150837D4(index, model, 1);
+        actorAssignModel(index, model, 1);
         if (model != 0xFF) {
             func_150838EC(actor, 0, 0, 1.0f);
         } else {
@@ -970,7 +970,7 @@ s32 actorSpawnFromDescriptor(GameAEB40Descriptor *descriptor, s32 descriptorInde
         } else {
             actor->field_314 = 0;
         }
-        actor->field_288 = func_15084CB0(model);
+        actor->field_288 = modelFindSoundTableIndex(model);
         if (multiplayerActive != 0) {
             n = func_151E5F64(actor->field_127);
             if (n >= 4) {
@@ -995,7 +995,7 @@ s32 actorSpawnFromDescriptor(GameAEB40Descriptor *descriptor, s32 descriptorInde
             actor->field_66 &= ~0x20;
         }
         actorEffectsSetup((struct127 *)actor);
-        kind = func_150849A0(actor);
+        kind = actorGetOverrideOrBaseModel(actor);
         found = 0;
         for (i = 0; i < 2; i++) {
             if (kind == D_800A7230[i * 8]) {
@@ -1017,7 +1017,7 @@ s32 actorSpawnFromDescriptor(GameAEB40Descriptor *descriptor, s32 descriptorInde
     }
     return index + 1;
 }
-void *func_1515D480(s32);
+void *effectAttachmentViewBufferCreate(s32);
 
 void func_150832AC(GameAEB40Actor *actor) {
     GameAEB40Descriptor *descriptor;
@@ -1034,12 +1034,12 @@ void func_150832AC(GameAEB40Actor *actor) {
             mode = temp;
         }
         for (i = 0; i <= maxPlayerIndex; i++) {
-            actor->viewObjects[i] = func_1515D480(mode);
+            actor->viewObjects[i] = effectAttachmentViewBufferCreate(mode);
         }
         if (actor->viewObjects[i - 1] != 0) {
             actor->field_301 = mode;
         }
-        actor->field_314 = func_1515D440();
+        actor->field_314 = effectAttachmentSharedCreate();
     }
 }
 
@@ -1184,7 +1184,7 @@ void actorStopActionList(struct127 *actor, s32 actionList) {
 extern GameAEB40ModelInfo *modelInfoTable[];
 extern u16 modelAnimationCounts[];
 s32 func_1502B020(s32, s32, s32, s32);
-s32 func_15084D00(GameAEB40Actor *);
+s32 actorGetAnimationModelRepresentative(GameAEB40Actor *);
 
 /* Semantic role: actor_assign_model.
  * Writes the mutable model byte at +4, handles model 0xFF, applies related
@@ -1193,7 +1193,7 @@ s32 func_15084D00(GameAEB40Actor *);
  * that cache unchanged.
  * See docs/evidence/assets/naming/actor_representation_selection_semantics.md.
  */
-void func_150837D4(s32 slot, s32 model, s32 unused) {
+void actorAssignModel(s32 slot, s32 model, s32 unused) {
     GameAEB40Actor *actor;
 
     actor = (GameAEB40Actor *)&actors[slot];
@@ -1215,7 +1215,7 @@ void func_150837D4(s32 slot, s32 model, s32 unused) {
         p = modelInfoTable[model];
         actor->field_5 = p->field_12;
     }
-    actor->animationModel = func_15084D00(actor);
+    actor->animationModel = actorGetAnimationModelRepresentative(actor);
     if (modelAnimationCounts[actor->animationModel] != 0) {
         actor->field_58 = func_1502B020(0, 2, 2, actor->animationModel);
     }
@@ -1246,7 +1246,7 @@ extern u8 *D_80086CAC[];
 /* Semantic role: actor_apply_character_defaults (shared, not character-specific).
  * See docs/evidence/assets/naming/character_semantic_naming.md; keep the linked symbol stable.
  */
-void func_150839B8(GameAEB40Actor *actor, s32 modelIndex, GameAEB40Descriptor *spawnRecord) {
+void actorApplyCharacterDefaults(GameAEB40Actor *actor, s32 modelIndex, GameAEB40Descriptor *spawnRecord) {
     u16 spawnOverride;
     s32 value;
     GameAEB40ModelInfo *defaults;
@@ -1288,8 +1288,8 @@ void func_150839B8(GameAEB40Actor *actor, s32 modelIndex, GameAEB40Descriptor *s
         }
     }
 }
-s32 func_1503D660(s32, s32);
-s32 func_1503D774(s32, s32);
+s32 modelLoadAnimationData(s32, s32);
+s32 modelLoadCharacterDefaults(s32, s32);
 void actorResetOpacity(void *);
 extern u8 D_800C35EA;
 extern u8 cutsceneTrackedActorsOnly;
@@ -1303,8 +1303,8 @@ s32 func_15083AC8(GameAEB40Actor *arg0, s32 arg1, s32 model, s32 arg3,
     s32 restore;
 
     parent = arg0; // FAKE: redundant alias of the parameter reserves the extra frame home the target has
-    func_1503D774(model, 0);
-    func_1503D660(model, 0);
+    modelLoadCharacterDefaults(model, 0);
+    modelLoadAnimationData(model, 0);
     actor = (GameAEB40Actor *)actorAllocateSlot();
     actor->uniqueId = 0xFF - ((struct127 *)actor - actors);
     actor->field_AB = arg3;
@@ -1339,7 +1339,7 @@ s32 func_15083AC8(GameAEB40Actor *arg0, s32 arg1, s32 model, s32 arg3,
     }
     actor->field_101 = arg6;
     actor->field_AC = arg5;
-    func_1503D774(model, 0);
+    modelLoadCharacterDefaults(model, 0);
     if (arg5 & 1) {
         actor->flags |= 0x4000;
         actor->field_270 = actor->field_14C * (f32)(u32)modelInfoTable[model]->radius;
@@ -1349,12 +1349,12 @@ s32 func_15083AC8(GameAEB40Actor *arg0, s32 arg1, s32 model, s32 arg3,
         mode = 1;
     }
     for (i = 0; i <= maxPlayerIndex; i++) {
-        actor->viewObjects[i] = func_1515D480(1);
+        actor->viewObjects[i] = effectAttachmentViewBufferCreate(1);
     }
     if (actor->viewObjects[i - 1] != NULL) {
         actor->field_301 = 1;
     }
-    actor->field_314 = func_1515D440();
+    actor->field_314 = effectAttachmentSharedCreate();
     if (D_800C35EA == 1) {
         restore = 1;
     } else {
@@ -1363,8 +1363,8 @@ s32 func_15083AC8(GameAEB40Actor *arg0, s32 arg1, s32 model, s32 arg3,
     if (restore) {
         cutsceneTrackedActorsOnly = 0;
     }
-    func_150839B8(actor, model, 0);
-    func_150837D4((struct127 *)actor - actors, model, 1);
+    actorApplyCharacterDefaults(actor, model, 0);
+    actorAssignModel((struct127 *)actor - actors, model, 1);
     func_150838EC(actor, animation, mode, arg8);
     if (restore) {
         cutsceneTrackedActorsOnly = 1;
@@ -1594,7 +1594,7 @@ void func_150843AC(GameAEB40Actor *actor, s32 slot) {
  * list. The second parameter is unused here; arg2 is forwarded without assigning it a role.
  * See docs/evidence/assets/naming/actor_representation_asset_semantics.md.
  */
-void func_15084488(GameAEB40Descriptor *spawnRecord, s32 unused, s32 arg2) {
+void actorLoadRepresentationResources(GameAEB40Descriptor *spawnRecord, s32 unused, s32 arg2) {
     s32 modelCount;
     s32 modelOffset;
     GameAEB40ModelInfo *defaults;
@@ -1604,7 +1604,7 @@ void func_15084488(GameAEB40Descriptor *spawnRecord, s32 unused, s32 arg2) {
 
     modelIndex = spawnRecord->model;
     if (modelIndex != 0xFF) {
-        func_1503D774(modelIndex, arg2);
+        modelLoadCharacterDefaults(modelIndex, arg2);
         defaults = modelInfoTable[modelIndex];
         modelIndices = &spawnRecord->model;
         modelCount = defaults->autoModelCount;
@@ -1618,8 +1618,8 @@ void func_15084488(GameAEB40Descriptor *spawnRecord, s32 unused, s32 arg2) {
         modelCount += defaults->extraModelCount;
         if (modelCount > 0) {
             do {
-                func_1503D774(*modelEntry, arg2);
-                func_1503D660(*modelEntry, arg2);
+                modelLoadCharacterDefaults(*modelEntry, arg2);
+                modelLoadAnimationData(*modelEntry, arg2);
                 modelOffset++;
                 modelEntry++;
             } while (modelOffset != modelCount);
@@ -1723,7 +1723,7 @@ void func_15084558(GameAEB40Actor *actor) {
  * Nonzero selectors are one-based; no sentinel or bounds normalization occurs.
  * See docs/evidence/assets/naming/actor_representation_selection_semantics.md.
  */
-s32 func_150849A0(void *actor) {
+s32 actorGetOverrideOrBaseModel(void *actor) {
     u8 representationOverrideSelector;
 
     representationOverrideSelector = *(u8 *)((u8 *)actor + 0x1C9);
@@ -1738,7 +1738,7 @@ s32 func_150849A0(void *actor) {
  * Optionally output that ordinal; no sentinel or bounds normalization occurs.
  * See docs/evidence/assets/naming/actor_representation_selection_semantics.md.
  */
-u8 func_150849CC(GameAEB40Actor *actor, s32 *outIndex) {
+u8 actorGetOverrideOrLastAutomaticModel(GameAEB40Actor *actor, s32 *outIndex) {
     s32 index;
 
     if (actor->representationOverride) {
@@ -1819,7 +1819,7 @@ void func_15084C30(GameAEB40Actor *actor) {
 extern u8 modelSoundTableCount;
 extern u16 modelSoundTableModelIds[];
 
-s32 func_15084CB0(s32 model) {
+s32 modelFindSoundTableIndex(s32 model) {
     s32 i;
     s32 result;
 

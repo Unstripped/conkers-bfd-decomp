@@ -30,7 +30,7 @@ typedef struct {
     f32 position[3], target[3], scales[3];
     s32 flags;
     u8 channels[4];
-    u8 pad48[0x10]; /* func_1513D524 copies the complete 0x58-byte packet. */
+    u8 pad48[0x10]; /* effectQuadCreateDefaultColors copies the complete 0x58-byte packet. */
 } Game3E890SceneDescriptor;
 typedef struct { f32 values[7]; } Game3E890SceneExtra;
 

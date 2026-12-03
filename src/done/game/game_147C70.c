@@ -64,7 +64,7 @@ void func_1511A7C0(Game147C70State *arg0) {
 }
 void *func_10003C40(s32, s32, s32, s32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-void func_1511490C(void *, void *);
+void placedObjectBuildTransform(void *, void *);
 void func_1511A494(void *, void *, void *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
@@ -177,7 +177,7 @@ void func_1511A838(Game147C70State *arg0) {
             values[i] += delta * rates[i];
         }
     }
-    func_1511490C(matrix, arg0);
+    placedObjectBuildTransform(matrix, arg0);
     list = arg0->lists[drawBufferIndex];
     shift[0] = arg0->packed84 & 0xFF;
     shift[1] = (arg0->packed84 >> 8) & 0xFF;

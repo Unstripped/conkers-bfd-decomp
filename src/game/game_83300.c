@@ -278,7 +278,7 @@ extern void *modelDataTable[];
 extern f32 D_80099448;
 extern f32 D_8009944C;
 u8 func_150599C8(struct Game83300State585F0 *, u8, u16);
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+void computeDirectionOffset(u16, f32, f32, f32 *, f32 *, f32 *);
 void actorStartAnimation(struct Game83300Actor *, u16, f32, f32, f32, f32, s32);
 u32 actorFindAnimationIndex(s32, void *);
 void func_150649A0(u32, u32);
@@ -430,7 +430,7 @@ void func_150562FC(D3UActor *arg0) {
             arg0->field3C = 0.0f;
         }
     }
-    func_1505A184(other->angle, offX, 0, &offX, &offZ, &offY);
+    computeDirectionOffset(other->angle, offX, 0, &offX, &offZ, &offY);
     destX = other->x + offX;
     destZ = other->z + offZ;
     arg0->x = arg0->x + (destX - arg0->x) * blend;
@@ -910,14 +910,14 @@ void func_15059140(u8 *actor) {
         }
     }
 }
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+void computeDirectionOffset(u16, f32, f32, f32 *, f32 *, f32 *);
 
 void actorBlendDrift(s32 actorAddr, u16 angle, f32 distance, f32 blend) {
     f32 offsetX;
     f32 offsetZ;
     f32 offsetY;
 
-    func_1505A184(angle, distance, 0.0, &offsetX, &offsetZ, &offsetY);
+    computeDirectionOffset(angle, distance, 0.0, &offsetX, &offsetZ, &offsetY);
     *(f32 *)((u8 *)actorAddr + 0x16C) += (offsetX - *(f32 *)((u8 *)actorAddr + 0x16C)) * blend;
     *(f32 *)((u8 *)actorAddr + 0x170) += (offsetZ - *(f32 *)((u8 *)actorAddr + 0x170)) * blend;
 }
@@ -1261,7 +1261,7 @@ void func_15059C84(void *actor) {
         angle = *(u16 *)((u8 *)actor + 0x7A);
     }
     *(f32 *)((u8 *)actor + 0x1F4) = speed;
-    func_1505A184(angle, speed, x, &x, &z, &y);
+    computeDirectionOffset(angle, speed, x, &x, &z, &y);
     x += *(f32 *)((u8 *)actor + 0x164) + *(f32 *)((u8 *)actor + 0x16C);
     z += *(f32 *)((u8 *)actor + 0x168) + *(f32 *)((u8 *)actor + 0x170);
     if (*((u8 *)actor + 0xAD) == 0xA) {
@@ -1302,7 +1302,7 @@ f32 func_150AD78C(f32);
 extern f32 D_800994B8;
 extern f32 D_800994BC;
 
-void func_1505A184(u16 heading, register f32 distance, f32 pitch, f32 *outX,
+void computeDirectionOffset(u16 heading, register f32 distance, f32 pitch, f32 *outX,
     f32 *outZ, f32 *outY) {
     f32 sine;
     f32 cosine;

@@ -3,8 +3,8 @@
 #define PROTO_GAME_GAME_70200_H
 #include "types.h"
 struct Game70200Entry;
-#ifndef PROTO_SKIP_func_15042D50
-void func_15042D50(void);
+#ifndef PROTO_SKIP_hudLayoutReset
+void hudLayoutReset(void);
 #endif
 #ifndef PROTO_SKIP_hudLayoutSetFlags
 void hudLayoutSetFlags(u8);
@@ -15,37 +15,37 @@ void hudLayoutQueueAt(s32, s32, u8, s32, ...);
 #ifndef PROTO_SKIP_hudLayoutQueue
 void hudLayoutQueue(u8 *, ...);
 #endif
-#ifndef PROTO_SKIP_func_15042ECC
-void func_15042ECC(u8 *, s32 *);
+#ifndef PROTO_SKIP_hudLayoutParseAndQueue
+void hudLayoutParseAndQueue(u8 *, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_150432BC
-void func_150432BC(f32);
+#ifndef PROTO_SKIP_hudLayoutSetScale
+void hudLayoutSetScale(f32);
 #endif
-#ifndef PROTO_SKIP_func_150432CC
-void func_150432CC(s32, s32);
+#ifndef PROTO_SKIP_hudLayoutAttachToObject
+void hudLayoutAttachToObject(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_150432FC
-void func_150432FC(s16, s16);
+#ifndef PROTO_SKIP_hudLayoutSetPosition
+void hudLayoutSetPosition(s16, s16);
 #endif
-#ifndef PROTO_SKIP_func_1504332C
-void func_1504332C(u8, u8, u8, u8);
+#ifndef PROTO_SKIP_hudLayoutSetPrimaryColor
+void hudLayoutSetPrimaryColor(u8, u8, u8, u8);
 #endif
-#ifndef PROTO_SKIP_func_15043A00
-void func_15043A00(struct Game70200Entry *, s32, s32);
+#ifndef PROTO_SKIP_ringBufferInit
+void ringBufferInit(struct Game70200Entry *, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15043A20
-s32 func_15043A20(s32, s32, s32, s32 *, s32);
+#ifndef PROTO_SKIP_ringBufferWrite
+s32 ringBufferWrite(s32, s32, s32, s32 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15043AC8
-s32 func_15043AC8(s32, s32, s32, s32 *, s32);
+#ifndef PROTO_SKIP_ringBufferRead
+s32 ringBufferRead(s32, s32, s32, s32 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15043B70
-s32 func_15043B70(s32, s32, s32, s32);
+#ifndef PROTO_SKIP_ringBufferSkip
+s32 ringBufferSkip(s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15043BB8
-s32 func_15043BB8(struct Game70200Entry *, s32 *, s32);
+#ifndef PROTO_SKIP_ringBufferPushMessage
+s32 ringBufferPushMessage(struct Game70200Entry *, s32 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_15043CA4
-s32 func_15043CA4(struct Game70200Entry *, u8 *, s32);
+#ifndef PROTO_SKIP_ringBufferPopMessage
+s32 ringBufferPopMessage(struct Game70200Entry *, u8 *, s32);
 #endif
 #endif

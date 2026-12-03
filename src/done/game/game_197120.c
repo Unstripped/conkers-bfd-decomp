@@ -51,7 +51,7 @@ void func_151718F0(f32, f32, f32, f32, s32, f32, s32, s32, u8, s32);
 void displayListRelease(s32);
 extern s32 frameTicks;
 void collisionSelectSet(s32);
-s32 func_1510F8D8(s32, s32, s32, s32 *);
+s32 collisionNearestGroundBelow(s32, s32, s32, s32 *);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 
@@ -83,7 +83,7 @@ void func_15169C70(Game197120Debris *arg0) {
         arg0->rotX = func_150484A0(-arg0->velY, sqrtf((vx * vx) + (vz * vz))) * 57.295776f;
     }
     collisionSelectSet(0);
-    height = func_1510F8D8((s32)arg0->x, (s32)arg0->y, (s32)arg0->z, 0) + arg0->floorOffset;
+    height = collisionNearestGroundBelow((s32)arg0->x, (s32)arg0->y, (s32)arg0->z, 0) + arg0->floorOffset;
     floor = height;
     if ((arg0->y < floor) && (arg0->velY < 0.0f)) {
         arg0->y = floor;
@@ -189,7 +189,6 @@ typedef struct Game197120SpawnPacket {
     u8 field_15;
 } Game197120SpawnPacket;
 
-s32 func_1510F8D8(s32, s32, s32, s32 *);
 void func_15167AD8(void *, u8, s32);
 extern s32 D_8008CADC;
 
@@ -204,7 +203,7 @@ void func_1516A3F4(void *arg0) {
     limit = *(s16 *)((u8 *)arg0 + 0x2A) + *(s16 *)((u8 *)arg0 + 0x22);
     if (current >= limit) {
         collisionSelectSet(0);
-        *(s32 *)((u8 *)arg0 + 0x14) = func_1510F8D8(*(s16 *)((u8 *)arg0 + 0x20),
+        *(s32 *)((u8 *)arg0 + 0x14) = collisionNearestGroundBelow(*(s16 *)((u8 *)arg0 + 0x20),
                                 *(s16 *)((u8 *)arg0 + 0x22),
                                 *(s16 *)((u8 *)arg0 + 0x24), 0);
         current = *(s32 *)((u8 *)arg0 + 0x14);
@@ -254,7 +253,6 @@ void func_1516A538(u8 *arg0) {
     }
 }
 void func_1516F94C(s32, s32);
-s32 func_1510F8D8(s32, s32, s32, s32 *);
 
 s32 func_1516A648(u8 *arg0) {
     s32 value;
@@ -281,7 +279,7 @@ s32 func_1516A648(u8 *arg0) {
     }
     *(s16 *)(arg0 + 0x18) -= 0x12C;
     func_1516F864((struct Game19A8B0Motion *)arg0);
-    height = (s32)((u32)func_1510F8D8(*(s16 *)(arg0 + 0xE), *(s16 *)(arg0 + 0x10),
+    height = (s32)((u32)collisionNearestGroundBelow(*(s16 *)(arg0 + 0xE), *(s16 *)(arg0 + 0x10),
                            *(s16 *)(arg0 + 0x12), 0) + 0xAU);
     arg0[0x2C] = height >> 8;
     /* Redundant for u8 storage; omitting it shifts IDO's later scratch registers. */

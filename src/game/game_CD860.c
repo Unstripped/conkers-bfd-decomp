@@ -10,10 +10,10 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void func_150A3444(s32, s16, s16, s16);
+void scenePointSetPosition(s32, s16, s16, s16);
 void sightBeamSendCommand(s32, void *);
-void func_150A2864(u32, s32);
-void func_150A2940(s32, s32, s32);
+void scenePointSetDisabled(u32, s32);
+void scenePointSetValueAndMode(s32, s32, s32);
 void func_150A3398(s32, u16, s32, s32, s32, s32);
 extern s32 scenePointTable;
 
@@ -24,16 +24,16 @@ s32 func_150A03B0(s32 arg0, u32 arg1, void *arg2) {
 
     switch (arg1) {
     case 0:
-        func_150A2864(arg0, 0);
+        scenePointSetDisabled(arg0, 0);
         return 1;
     case 1:
-        func_150A2864(arg0, 1);
+        scenePointSetDisabled(arg0, 1);
         return 1;
     case 2:
-        func_150A2940(arg0, *(s32 *)((u8 *)arg2 + 8), *(s32 *)((u8 *)arg2 + 0xC));
+        scenePointSetValueAndMode(arg0, *(s32 *)((u8 *)arg2 + 8), *(s32 *)((u8 *)arg2 + 0xC));
         return 1;
     case 3:
-        func_150A3444(arg0, *(s16 *)((u8 *)arg2 + 0xA),
+        scenePointSetPosition(arg0, *(s16 *)((u8 *)arg2 + 0xA),
                         *(s16 *)((u8 *)arg2 + 0xE),
                         *(s16 *)((u8 *)arg2 + 0x12));
         break;
@@ -63,11 +63,11 @@ s32 func_150A03B0(s32 arg0, u32 arg1, void *arg2) {
 }
 void *findActorBySpawnIndex(s32);
 s32 scenePointActorOutside(s32, s32);
-s32 func_150A2D84(s32, s32);
-void func_150A3330(s32, s32 *, s32 *, s32 *, s32 *);
+s32 scenePointCameraOutside(s32, s32);
+void scenePointGetState(s32, s32 *, s32 *, s32 *, s32 *);
 s32 func_150A2EE4(s32, s32);
 s32 func_150A2FA4(s32, s32);
-s32 func_150A2CA4(s32);
+s32 scenePointFindPlayerInside(s32);
 extern u8 actors[];
 extern u8 D_800C35EA;
 extern s8 humanPlayerCount;
@@ -121,7 +121,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         }
         break;
         case 0x9000:
-            res = func_150A2D84(id, arg0);
+            res = scenePointCameraOutside(id, arg0);
             break;
         }
         return (res == 0) ? 1 : 0;
@@ -132,7 +132,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         s32 c;
         s32 d;
 
-        func_150A3330(arg0, &a, &b, &c, &d);
+        scenePointGetState(arg0, &a, &b, &c, &d);
         if (c == 0) {
             break;
         }
@@ -147,7 +147,7 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
         s32 c;
         s32 d;
 
-        func_150A3330(arg0, &a, &b, &c, &d);
+        scenePointGetState(arg0, &a, &b, &c, &d);
         if (c == 0) {
             break;
         }
@@ -208,22 +208,22 @@ s32 func_150A04D8(s32 arg0, u32 arg1, void *arg2) {
     case 14:
         return ((R4CZone *)scenePointTable)[arg0].f2;
     case 15:
-        if (func_150A2CA4(arg0) == -1) {
+        if (scenePointFindPlayerInside(arg0) == -1) {
             return 0;
         }
         return 1;
     case 16:
-        if (func_150A2CA4(arg0) == -1) {
+        if (scenePointFindPlayerInside(arg0) == -1) {
             s32 i;
 
             for (i = 0; i < humanPlayerCount; i++) {
-                if (func_150A2D84(i, arg0) == 0) {
+                if (scenePointCameraOutside(i, arg0) == 0) {
                     if (commandWordCount == 2) {
                         return 1;
                     }
                     if (*(s32 *)((u8 *)arg2 + 0xC) != 0) {
                         if (*(u8 *)(*(u8 **)((u8 *)&D_800CC5EC + i * 0x32C) + 0x78) != 3) {
-                            if (func_150A2D84(i, *(s32 *)((u8 *)arg2 + 8) & 0xFFFF0FFF) == 0) {
+                            if (scenePointCameraOutside(i, *(s32 *)((u8 *)arg2 + 8) & 0xFFFF0FFF) == 0) {
                                 return 1;
                             }
                         }

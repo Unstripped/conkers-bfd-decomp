@@ -1445,7 +1445,7 @@ typedef struct CharacterFlamethrowerFlameMotion {
     s16 field5A;
 } CharacterFlamethrowerFlameMotion;
 
-void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
+void *effectQuadCreateDefaultColors(void *, u8, u8, u8, u8, u8, s32, u8, s32);
 extern CharacterFlamethrowerFlameStyle flameStyles[];
 void characterFlamethrowerJetSpawnFlameSprites(CharacterFlamethrowerActor *arg0, s32 arg1) {
     u8 *state;
@@ -1536,7 +1536,7 @@ void characterFlamethrowerJetSpawnFlameSprites(CharacterFlamethrowerActor *arg0,
             packet.end.x = current->position.x + radius * sinB * cosA;
             packet.end.y = current->position.y + -radius * cosB;
             packet.end.z = current->position.z + radius * sinB * sinA;
-            result = func_1513D524(&packet, 0xA, 0xB, 0, 9, ((randomU32() & 1) ? 1 : 0) | 2, 0x5C, 0xFF, 0);
+            result = effectQuadCreateDefaultColors(&packet, 0xA, 0xB, 0, 9, ((randomU32() & 1) ? 1 : 0) | 2, 0x5C, 0xFF, 0);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0x110, &motion, sizeof(motion));
             }
@@ -1694,7 +1694,7 @@ extern s8 effectTraversalDepth;
 extern void *effectTraversalNext[];
 extern u8 D_800DDE80[];
 void func_15183ACC(u8); // FAKE: callee prototype steer (definition takes s32): li a0,5 instead of reusing the hoisted 5 (Q1674)
-s32 func_1510F8D8(s32, s32, s32, s32 *);
+s32 collisionNearestGroundBelow(s32, s32, s32, s32 *);
 
 typedef struct D3YSmallPoint {
     Vec3f position;
@@ -1763,7 +1763,7 @@ s32 jetKeepAliveMoveTouchedEffects(CharacterFlamethrowerActor *arg0) {
                         *(f32 *)((u8 *)node + 0xB8) = 40.0f;
                         *(f32 *)((u8 *)node + 0xA8) = 40.0f;
                         *(f32 *)((u8 *)node + 0xB4) = 0.0f;
-                        result = func_1510F8D8((s32)*(f32 *)((u8 *)node + 0x98), (s32)*(f32 *)((u8 *)node + 0x9C),
+                        result = collisionNearestGroundBelow((s32)*(f32 *)((u8 *)node + 0x98), (s32)*(f32 *)((u8 *)node + 0x9C),
                                               (s32)*(f32 *)((u8 *)node + 0xA0), 0);
                         *(s8 *)((u8 *)node + 0x91) = 4;
                         *(f32 *)((u8 *)node + 0xC8) = (f32)result;

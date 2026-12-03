@@ -393,7 +393,7 @@ s32 func_15063E84(struct127 *actor, u16 animation, u16 arg2, s32 arg3, s32 arg4)
 f32 func_15047D60(f32);
 f32 func_15047C00(f32);
 f32 func_150484A0(f32, f32);
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+void computeDirectionOffset(u16, f32, f32, f32 *, f32 *, f32 *);
 void *func_1506C460(f32, f32, f32, f32, s32, s32, f32, f32,
                        f32 *, s32, s32);
 f32 sqrtf(f32);
@@ -449,7 +449,7 @@ void func_15063FA0(struct127 *actor, s32 arg1) {
         heading = func_150484A0(deltaX, deltaZ) * D_80099798;
     }
 
-    func_1505A184((u16)(s16)(pitch * D_8009979C), magnitude, 0.0f,
+    computeDirectionOffset((u16)(s16)(pitch * D_8009979C), magnitude, 0.0f,
                   &horizontal, &verticalVelocity, &unusedDirection);
     verticalVelocity = -verticalVelocity;
     func_1506C460(heading, horizontal, verticalVelocity, 0.0f, 100, arg1,

@@ -809,7 +809,7 @@ void func_151BC104(Game1E73B0Owner *arg0, u8 arg1, s32 arg2) {
         spark.field19 = 0;
         sparkLink.owner = arg0;
         sparkLink.id = arg0->id;
-        spark_result = func_15134908(&spark, 8, arg1, arg2);
+        spark_result = bloodTrailCreate(&spark, 8, arg1, arg2);
         if (spark_result != NULL) {
             func_10022EC0((u8 *)spark_result + 0x40, &sparkLink, 8);
         }

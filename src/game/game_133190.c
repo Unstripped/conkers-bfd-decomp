@@ -284,22 +284,22 @@ void *func_151061EC(Game133190Object *object) {
     return (void *)((s32)object + (count * 0x34) + 0x88);
 }
 /* Call context: func_151061E0: unique active project prototype */
-/* Call context: func_151064B4: unique active project prototype */
-/* Call context: func_151064DC: unique active project prototype */
-/* Call context: func_15106510: unique active project prototype */
-/* Call context: func_15106540: unique active project prototype */
-/* Call context: func_15106558: unique active project prototype */
-/* Call context: func_15106584: unique active project prototype */
-/* Call context: func_151065BC: unique active project prototype */
-/* Call context: func_151065EC: unique active project prototype */
-f32 func_151064B4(f32);
-f32 func_151064DC(f32);
-f32 func_15106510(f32);
-f32 func_15106540(f32);
-f32 func_15106558(f32);
-f32 func_15106584(f32);
-f32 func_151065BC(f32);
-f32 func_151065EC(f32);
+/* Call context: bezierWeight0: unique active project prototype */
+/* Call context: bezierWeight1: unique active project prototype */
+/* Call context: bezierWeight2: unique active project prototype */
+/* Call context: bezierWeight3: unique active project prototype */
+/* Call context: bezierDerivativeWeight0: unique active project prototype */
+/* Call context: bezierDerivativeWeight1: unique active project prototype */
+/* Call context: bezierDerivativeWeight2: unique active project prototype */
+/* Call context: bezierDerivativeWeight3: unique active project prototype */
+f32 bezierWeight0(f32);
+f32 bezierWeight1(f32);
+f32 bezierWeight2(f32);
+f32 bezierWeight3(f32);
+f32 bezierDerivativeWeight0(f32);
+f32 bezierDerivativeWeight1(f32);
+f32 bezierDerivativeWeight2(f32);
+f32 bezierDerivativeWeight3(f32);
 s32 func_15146078(void *, void *, void *);
 
 typedef struct Game133190CurvePoint {
@@ -331,14 +331,14 @@ void func_15106214(s32 object) {
     for (i = 0; i < *(s32 *)((u8 *)object + 0x48); i++) {
         pt = &base[i];
         pt->t = t;
-        b0 = func_151064B4(t);
-        b1 = func_151064DC(t);
-        b2 = func_15106510(t);
-        b3 = func_15106540(t);
-        d0 = func_15106558(t);
-        d1 = func_15106584(t);
-        d2 = func_151065BC(t);
-        d3 = func_151065EC(t);
+        b0 = bezierWeight0(t);
+        b1 = bezierWeight1(t);
+        b2 = bezierWeight2(t);
+        b3 = bezierWeight3(t);
+        d0 = bezierDerivativeWeight0(t);
+        d1 = bezierDerivativeWeight1(t);
+        d2 = bezierDerivativeWeight2(t);
+        d3 = bezierDerivativeWeight3(t);
         pt->pos[0] = *(f32 *)((u8 *)object + 0x14) * b0 + *(f32 *)((u8 *)object + 0x20) * b1 + *(f32 *)((u8 *)object + 0x2C) * b2 + *(f32 *)((u8 *)object + 0x38) * b3;
         pt->pos[1] = *(f32 *)((u8 *)object + 0x18) * b0 + *(f32 *)((u8 *)object + 0x24) * b1 + *(f32 *)((u8 *)object + 0x30) * b2 + *(f32 *)((u8 *)object + 0x3C) * b3;
         pt->pos[2] = *(f32 *)((u8 *)object + 0x1C) * b0 + *(f32 *)((u8 *)object + 0x28) * b1 + *(f32 *)((u8 *)object + 0x34) * b2 + *(f32 *)((u8 *)object + 0x40) * b3;
@@ -356,37 +356,37 @@ void func_15106214(s32 object) {
         t += step;
     }
 }
-f32 func_151064B4(f32 t) {
+f32 bezierWeight0(f32 t) {
     f32 oneMinusT;
 
     oneMinusT = 1.0f - t;
     return oneMinusT * oneMinusT * oneMinusT;
 }
-f32 func_151064DC(f32 t) {
+f32 bezierWeight1(f32 t) {
     f32 oneMinusT;
 
     oneMinusT = 1.0f - t;
     return 3.0f * t * oneMinusT * oneMinusT;
 }
-f32 func_15106510(f32 t) {
+f32 bezierWeight2(f32 t) {
     return 3.0f * t * t * (1.0f - t);
 }
-f32 func_15106540(f32 t) {
+f32 bezierWeight3(f32 t) {
     return t * t * t;
 }
-f32 func_15106558(f32 t) {
+f32 bezierDerivativeWeight0(f32 t) {
     f32 oneMinusT;
 
     oneMinusT = 1.0f - t;
     return -3.0f * oneMinusT * oneMinusT;
 }
-f32 func_15106584(f32 t) {
+f32 bezierDerivativeWeight1(f32 t) {
     return ((9.0f * t * t) - (12.0f * t)) + 3.0f;
 }
-f32 func_151065BC(f32 t) {
+f32 bezierDerivativeWeight2(f32 t) {
     return (-9.0f * t * t) + (6.0f * t);
 }
-f32 func_151065EC(f32 t) {
+f32 bezierDerivativeWeight3(f32 t) {
     return 3.0f * t * t;
 }
 f32 randomUnitFloat(void);
@@ -552,7 +552,7 @@ Gfx *func_151067B8(Gfx *gdl, Game133190Object *object, s16 view) {
 
 typedef void (*Game133190Callback)(void *);
 extern Game133190Callback D_80088C18[];
-void func_151D5E30(void *);
+void effectAttachmentViewBuffersRelease(void *);
 
 void func_15106E78(Game133190Object *object) {
     Game133190Object *self;
@@ -573,7 +573,7 @@ void func_15106E78(Game133190Object *object) {
     if (end1 != 0) {
         effectNodeDestroy(end1);
     }
-    func_151D5E30(self->cleared);
+    effectAttachmentViewBuffersRelease(self->cleared);
 }
 void func_15106EF8(Game133190Object *object) {
     func_15106E78(object);

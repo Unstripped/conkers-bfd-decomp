@@ -11,8 +11,8 @@ void func_1502BEE4(void);
 #ifndef PROTO_SKIP_func_1502C1A4
 void func_1502C1A4(void);
 #endif
-#ifndef PROTO_SKIP_func_1502C380
-void func_1502C380(void);
+#ifndef PROTO_SKIP_actorMatricesReset
+void actorMatricesReset(void);
 #endif
 #ifndef PROTO_SKIP_func_1502C3BC
 u8 func_1502C3BC(s32);
@@ -23,8 +23,8 @@ void *func_1502C408(void *, s32);
 #ifndef PROTO_SKIP_func_1502C608
 void func_1502C608(s32);
 #endif
-#ifndef PROTO_SKIP_func_1502C6E8
-void func_1502C6E8(s32, s16, s32);
+#ifndef PROTO_SKIP_actorUpdateDistanceRepresentation
+void actorUpdateDistanceRepresentation(s32, s16, s32);
 #endif
 #ifndef PROTO_SKIP_func_1502C974
 s32 func_1502C974(s32, s32, s32, s32, s32);
@@ -44,8 +44,8 @@ s32 func_1502DB20(s32);
 #ifndef PROTO_SKIP_func_1502DF38
 void func_1502DF38(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1502E474
-void func_1502E474(void);
+#ifndef PROTO_SKIP_actorMatricesFlush
+void actorMatricesFlush(void);
 #endif
 #ifndef PROTO_SKIP_func_1502E4C4
 void func_1502E4C4(s32);
@@ -74,11 +74,11 @@ void func_1502EAFC(void *);
 #ifndef PROTO_SKIP_func_1502EC34
 void func_1502EC34(u8 *, s32 *, s32 *, s32 *, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_1502EE8C
-s32 func_1502EE8C(s32, s32);
+#ifndef PROTO_SKIP_actorNormalizeBlinkControl
+s32 actorNormalizeBlinkControl(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1502EEF4
-void func_1502EEF4(s32);
+#ifndef PROTO_SKIP_actorUpdateBlinkCode
+void actorUpdateBlinkCode(s32);
 #endif
 #ifndef PROTO_SKIP_func_1502F264
 void func_1502F264(s32);
@@ -92,8 +92,8 @@ void func_1502F490(struct127 *, f32 *, f32 *, f32 *, s32);
 #ifndef PROTO_SKIP_func_1502F948
 void func_1502F948(struct127 *);
 #endif
-#ifndef PROTO_SKIP_func_1502FBE8
-void func_1502FBE8(struct127 *);
+#ifndef PROTO_SKIP_actorApplyRepresentationOverride
+void actorApplyRepresentationOverride(struct127 *);
 #endif
 #ifndef PROTO_SKIP_func_1502FD70
 void func_1502FD70(void *);

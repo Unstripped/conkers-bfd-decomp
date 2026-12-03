@@ -19,7 +19,7 @@ void func_15107FE0(void *arg0) {
             *(s16 *)(state + 0x73C) = 0;
             *(s32 *)(state + 0x84) |= 0x1300000;
             *(s32 *)(state + 0x84) = *(s32 *)(state + 0x84) & ~4;
-            func_15123070(arg0);
+            cameraUpdateTargetYawDelta(arg0);
         }
         *(f32 *)(state + 0x348) = 150.0f;
         *(f32 *)(state + 0x34C) = 150.0f;

@@ -23,5 +23,5 @@ void func_150F5340(void) {
     for (var_s0 = 0; var_s0 < 0x11; var_s0++) {
         sightBeamSendCommand(1, (void *)((indices.values[var_s0] * 0x34) + scenePointTable));
     }
-    func_1515F170(9, 1);
+    lightSetDisabledById(9, 1);
 }

@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_state_lifecycle_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_150A09D0
+ * - scenePointsUpdate
  * - func_150A11C4
  * - func_150A1DA0
  * - func_150A24C0
@@ -78,7 +78,7 @@ s32 func_1000E46C(s32, s32, s32, s32);
 void func_1000FC18(s32, s16, s16, s16, s32);
 void func_150A23E4(void *);
 
-void func_150A09D0(s32 arg0) {
+void scenePointsUpdate(s32 arg0) {
     u32 index;
     GameCDE80Zone *zone;
     u32 remaining;
@@ -413,7 +413,7 @@ u64 func_100268A4(u64, u64);
 extern u64 scenePointActorInsideMasks[16][3];
 extern u8 D_800D3270[];
 
-void func_150A2864(u32 zone, s32 disabled) {
+void scenePointSetDisabled(u32 zone, s32 disabled) {
     s32 i;
 
     zone &= 0xFFF;
@@ -427,7 +427,7 @@ void func_150A2864(u32 zone, s32 disabled) {
     }
 }
 
-void func_150A2940(s32 zone, s32 value, s32 mode) {
+void scenePointSetValueAndMode(s32 zone, s32 value, s32 mode) {
     s32 offset;
     u32 index;
 
@@ -467,7 +467,7 @@ typedef struct GameA2AECRow {
     s32 words[6];
 } GameA2AECRow;
 
-u32 func_150A2AEC(u32 actorIndex, s32 count, s32 *zones) {
+u32 scenePointFindActorInside(u32 actorIndex, s32 count, s32 *zones) {
     u32 index;
     s32 i;
 
@@ -496,7 +496,7 @@ u32 func_150A2AEC(u32 actorIndex, s32 count, s32 *zones) {
 u64 func_10026800(u64, u64);
 extern u8 D_800D2138[];
 
-s32 func_150A2CA4(u32 zone) {
+s32 scenePointFindPlayerInside(u32 zone) {
     s32 i;
 
     zone &= 0xFFF;
@@ -527,7 +527,7 @@ typedef struct GameCDE80ActorSnapshot {
 } GameCDE80ActorSnapshot;
 
 
-s32 func_150A2D84(s32 cameraIndex, s32 zone) {
+s32 scenePointCameraOutside(s32 cameraIndex, s32 zone) {
     u8 *source;
     GameCDE80Actor actor;
 
@@ -612,7 +612,7 @@ typedef struct {
     u8 pad184[0x1A8];
 } GameCDE80Actor3058;
 
-s32 func_150A3058(s32 mode, s16 x, s16 y, s16 z) {
+s32 scenePointModeContainsPoint(s32 mode, s16 x, s16 y, s16 z) {
     u32 i;
     GameCDE80Actor actor;
     GameCDE80Zone *entry;
@@ -635,7 +635,7 @@ s32 func_150A3058(s32 mode, s16 x, s16 y, s16 z) {
     }
     return 0;
 }
-s32 func_150A3194(s32 type, s32 mode, s32 x, s32 y, s32 z) {
+s32 scenePointFindAtPoint(s32 type, s32 mode, s32 x, s32 y, s32 z) {
     u32 i;
     GameCDE80Actor actor;
     GameCDE80Zone *entry;
@@ -661,7 +661,7 @@ s32 func_150A3194(s32 type, s32 mode, s32 x, s32 y, s32 z) {
 
 s32 func_150A1DA0(GameCDE80Actor *, s32, s32); /* extern */
 
-s32 func_150A32B4(s32 zone, s32 x, s32 y, s32 z) {
+s32 scenePointContainsPoint(s32 zone, s32 x, s32 y, s32 z) {
     GameCDE80Actor actor;
 
     actor.x = (f32)x;
@@ -677,7 +677,7 @@ s32 func_150A32B4(s32 zone, s32 x, s32 y, s32 z) {
     return 0;
 }
 
-void func_150A3330(s32 zone, s32 *mode, s32 *value, s32 *packed, s32 *state) {
+void scenePointGetState(s32 zone, s32 *mode, s32 *value, s32 *packed, s32 *state) {
     s32 offset;
 
     offset = zone * 0x34;
@@ -700,7 +700,7 @@ void func_150A3398(s32 zone, u16 mask, s32 mode, s32 value, s32 packed, s32 stat
         ((GameCDE80Zone *)(scenePointTable + (zone * 0x34)))->state = state;
     }
 }
-void func_150A3444(s32 zone, s16 x, s16 y, s16 z) {
+void scenePointSetPosition(s32 zone, s16 x, s16 y, s16 z) {
     s32 offset;
 
     offset = zone * 0x34;

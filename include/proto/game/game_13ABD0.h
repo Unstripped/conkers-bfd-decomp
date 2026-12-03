@@ -9,13 +9,13 @@ void func_1510D720(s32);
 #ifndef PROTO_SKIP_func_1510D7AC
 void func_1510D7AC(s32);
 #endif
-#ifndef PROTO_SKIP_func_1510D864
-void func_1510D864(void);
+#ifndef PROTO_SKIP_placedObjectResetTextureBindingCount
+void placedObjectResetTextureBindingCount(void);
 #endif
-#ifndef PROTO_SKIP_func_1510D874
-void func_1510D874(s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_placedObjectAddTextureBinding
+void placedObjectAddTextureBinding(s32, s32, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1510D8C0
-Gfx *func_1510D8C0(Gfx *, s32);
+#ifndef PROTO_SKIP_placedObjectEmitTextureBindings
+Gfx *placedObjectEmitTextureBindings(Gfx *, s32);
 #endif
 #endif

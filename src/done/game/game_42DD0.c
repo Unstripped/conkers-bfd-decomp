@@ -16,9 +16,9 @@ extern u8 *glyphMetricTables[];
 u8 *func_10003C6C(s32, s32, s32, s32, s32);
 void func_10004514(s32, s32, s32, s32);
 void func_10004074(s32);
-void func_15015A38(void *, s32, s32);
+void fontDecodeGlyph(void *, s32, s32);
 
-void func_15015920(s16 arg0) {
+void fontLoadBank(s16 arg0) {
     u8 *buffer;
     u8 *cursor;
     s32 index;
@@ -28,13 +28,13 @@ void func_15015920(s16 arg0) {
     cursor = buffer;
     index = 0;
     while ((u32)(cursor + 0xF) < (u32)buffer + (u32)fontRomRanges[arg0].end - (u32)fontRomRanges[arg0].start) {
-        func_15015A38(cursor, index, arg0);
+        fontDecodeGlyph(cursor, index, arg0);
         cursor += (cursor[4] << 24) + (cursor[5] << 16) + (cursor[6] << 8) + cursor[7];
         index++;
     }
     func_10004074((s32)buffer);
 }
-void func_15015A38(void *arg0, s32 glyph, s32 bank) {
+void fontDecodeGlyph(void *arg0, s32 glyph, s32 bank) {
     u8 *source = arg0;
     s32 x;
     s32 y;

@@ -7,10 +7,10 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_table_selected_collections.md
  */
 
-/* Call context: func_1505A184: unique active project prototype */
+/* Call context: computeDirectionOffset: unique active project prototype */
 /* Call context: yawFromXZDelta: unique active project prototype */
 /* Call context: actorStartAnimation: unique active project prototype */
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+void computeDirectionOffset(u16, f32, f32, f32 *, f32 *, f32 *);
 s32 yawFromXZDelta(f32, f32, s32);
 void actorStartAnimation(u8 *, s32, f32, f32, f32, f32, s32);
 extern u8 actors;
@@ -46,7 +46,7 @@ void func_150B10F0(u8 *arg0) {
             if (850.0f < temp_fv0_2) {
                 D_800CC2E8 = *(f32 *)((u8 *)&actors + 0x18) - ((temp_fv0_2 - 820.0f) * 0.09f * actorFrameDelta);
             }
-            func_1505A184(temp_v1 - 0x3000, (temp_fv0_2 * 0.045f) + 5.0f, 0.0f, &sp50, &sp4C, &sp48);
+            computeDirectionOffset(temp_v1 - 0x3000, (temp_fv0_2 * 0.045f) + 5.0f, 0.0f, &sp50, &sp4C, &sp48);
             *(f32 *)((u8 *)&actors + 0x164) = sp50;
             *(f32 *)((u8 *)&actors + 0x168) = sp4C;
         }
@@ -173,11 +173,10 @@ void func_150B1484(u8 *arg0) {
     }
 }
 /* Call context: func_15056B08: unique active declaration in the allowed source */
-/* Call context: func_1505A184: unique active declaration in the allowed source */
+/* Call context: computeDirectionOffset: unique active declaration in the allowed source */
 /* Call context: yawFromXZDelta: unique active declaration in the allowed source */
 /* Call context: func_150AD78C: unique active project prototype */
 void func_15056B08(u8 *);
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 f32 func_150AD78C(f32);
 
 void func_1505A770(void *);
@@ -210,7 +209,7 @@ void func_150B17DC(u8 *arg0) {
         func_1505A770(arg0);
         *(f32 *)((u8 *)temp_s0 + 0x18) = (f32) (*(f32 *)((u8 *)arg0 + 0x18) - 170.0f);
         *(s8 *)((u8 *)temp_s0 + 0x13C) = (s8) (currentActorIndex + 0x64);
-        func_1505A184(*(u16 *)((u8 *)temp_s0 + 0x7A), *(f32 *)((u8 *)temp_s0 + 0xB8) * -7.0f, 0.0f, &sp34, &sp30, &sp2C);
+        computeDirectionOffset(*(u16 *)((u8 *)temp_s0 + 0x7A), *(f32 *)((u8 *)temp_s0 + 0xB8) * -7.0f, 0.0f, &sp34, &sp30, &sp2C);
         *(f32 *)((u8 *)temp_s0 + 0x14) = (f32) (*(f32 *)((u8 *)arg0 + 0x14) + sp34);
         *(f32 *)((u8 *)temp_s0 + 0x1C) = (f32) (*(f32 *)((u8 *)arg0 + 0x1C) + sp30);
         *(u16 *)((u8 *)temp_s0 + 0x7A) = (u16) (*(u16 *)((u8 *)temp_s0 + 0x7A) + (frameSteps << 8));
@@ -226,7 +225,7 @@ void func_150B17DC(u8 *arg0) {
 void func_150562FC(u8 *);
 void actorTryGetPickedUp(u8 *);
 void collisionSelectSet(s32);
-s32 func_1510F8D8(s32, s32, s32, s32 *);
+s32 collisionNearestGroundBelow(s32, s32, s32, s32 *);
 extern s32 D_8008CAE0;
 extern f32 D_8009F8CC;
 extern u8 D_800B86A4[];
@@ -307,7 +306,7 @@ void func_150B19E0(u8 *arg0) {
         particle.y = *(f32 *)(arg0 + 0x18);
         particle.z = *(f32 *)(arg0 + 0x1C) + cosine * radius;
         collisionSelectSet(0);
-        particle.surface = func_1510F8D8(particle.x, particle.y, particle.z, 0);
+        particle.surface = collisionNearestGroundBelow(particle.x, particle.y, particle.z, 0);
         angle = *(u16 *)((u8 *)&actors + 0x76) >> 8;
         speed = *(f32 *)((u8 *)&actors + 0x3C) * 64.0f;
         particle.velocityX = func_150489B0(angle) * speed;

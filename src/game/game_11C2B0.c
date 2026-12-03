@@ -37,7 +37,7 @@ void func_150EEE00(void *arg0, u8 arg1) {
         }
     }
 }
-void func_151403A8(void *, u8);
+void effectBroadcastGeneratedQuadMessage(void *, u8);
 
 void func_150EEF40(void *arg0, u8 arg1) {
     struct {
@@ -49,7 +49,7 @@ void func_150EEF40(void *arg0, u8 arg1) {
     message.actor = arg0;
     message.group = *(u8 *)((u8 *)arg0 + 0x3B);
     message.value = arg1;
-    func_151403A8(&message, 0x43);
+    effectBroadcastGeneratedQuadMessage(&message, 0x43);
 }
 typedef struct R183640SpawnPacket {
     u8 kind;

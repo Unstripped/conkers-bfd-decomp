@@ -5,20 +5,20 @@
 #ifndef PROTO_SKIP_func_1510B070
 void func_1510B070(s32);
 #endif
-#ifndef PROTO_SKIP_func_1510B128
-void func_1510B128(s32, f32, f32, f32, f32);
+#ifndef PROTO_SKIP_viewSetFov
+void viewSetFov(s32, f32, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_1510B32C
-void func_1510B32C(s32, f32, f32, f32);
+#ifndef PROTO_SKIP_viewSetFovPending
+void viewSetFovPending(s32, f32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_1510B3B0
-void func_1510B3B0(void);
+#ifndef PROTO_SKIP_viewApplyPendingFov
+void viewApplyPendingFov(void);
 #endif
-#ifndef PROTO_SKIP_func_1510B458
-void func_1510B458(s32, f32, f32);
+#ifndef PROTO_SKIP_viewSetClipPlanesPending
+void viewSetClipPlanesPending(s32, f32, f32);
 #endif
-#ifndef PROTO_SKIP_func_1510B51C
-void func_1510B51C(void);
+#ifndef PROTO_SKIP_viewApplyPendingClipPlanes
+void viewApplyPendingClipPlanes(void);
 #endif
 #ifndef PROTO_SKIP_func_1510B5F8
 void func_1510B5F8(s32, void *, f32, f32, f32, f32, f32);

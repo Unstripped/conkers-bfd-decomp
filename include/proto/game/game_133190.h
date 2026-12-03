@@ -25,29 +25,29 @@ void *func_151061EC(struct Game133190Object *);
 #ifndef PROTO_SKIP_func_15106214
 void func_15106214(s32);
 #endif
-#ifndef PROTO_SKIP_func_151064B4
-f32 func_151064B4(f32);
+#ifndef PROTO_SKIP_bezierWeight0
+f32 bezierWeight0(f32);
 #endif
-#ifndef PROTO_SKIP_func_151064DC
-f32 func_151064DC(f32);
+#ifndef PROTO_SKIP_bezierWeight1
+f32 bezierWeight1(f32);
 #endif
-#ifndef PROTO_SKIP_func_15106510
-f32 func_15106510(f32);
+#ifndef PROTO_SKIP_bezierWeight2
+f32 bezierWeight2(f32);
 #endif
-#ifndef PROTO_SKIP_func_15106540
-f32 func_15106540(f32);
+#ifndef PROTO_SKIP_bezierWeight3
+f32 bezierWeight3(f32);
 #endif
-#ifndef PROTO_SKIP_func_15106558
-f32 func_15106558(f32);
+#ifndef PROTO_SKIP_bezierDerivativeWeight0
+f32 bezierDerivativeWeight0(f32);
 #endif
-#ifndef PROTO_SKIP_func_15106584
-f32 func_15106584(f32);
+#ifndef PROTO_SKIP_bezierDerivativeWeight1
+f32 bezierDerivativeWeight1(f32);
 #endif
-#ifndef PROTO_SKIP_func_151065BC
-f32 func_151065BC(f32);
+#ifndef PROTO_SKIP_bezierDerivativeWeight2
+f32 bezierDerivativeWeight2(f32);
 #endif
-#ifndef PROTO_SKIP_func_151065EC
-f32 func_151065EC(f32);
+#ifndef PROTO_SKIP_bezierDerivativeWeight3
+f32 bezierDerivativeWeight3(f32);
 #endif
 #ifndef PROTO_SKIP_func_15106610
 void func_15106610(struct Game133190Object *);

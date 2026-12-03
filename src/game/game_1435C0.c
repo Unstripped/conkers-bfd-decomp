@@ -37,7 +37,7 @@ void func_15116110(Game1435C0State *arg0) {
     }
 }
 
-f32 func_1510F648(f32, f32, f32);                   /* extern */
+f32 collisionGroundHeightAt(f32, f32, f32);                   /* extern */
 extern f32 D_800A2FA8;
 extern f32 D_800A2FAC;
 extern u16 D_800CC354;
@@ -55,7 +55,7 @@ void func_1511617C(void *arg0) {
 
     temp_v0 = *(s16 *)((u8 *)arg0 + 0x12);
     sp1C[1] = temp_v0;
-    temp_fv0 = func_1510F648((f32) *(s16 *)((u8 *)arg0 + 0x10), (f32) temp_v0, (f32) *(s16 *)((u8 *)arg0 + 0x14));
+    temp_fv0 = collisionGroundHeightAt((f32) *(s16 *)((u8 *)arg0 + 0x10), (f32) temp_v0, (f32) *(s16 *)((u8 *)arg0 + 0x14));
     *(f32 *)((u8 *)arg0 + 0x7C) = temp_fv0;
     if (fabsf(temp_fv0 - (f32) *(s16 *)((u8 *)arg0 + 0x12)) > 200.0f) {
         *(s32 *)((u8 *)arg0 + 0x3C) = 0;

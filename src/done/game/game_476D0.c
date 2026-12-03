@@ -179,7 +179,7 @@ s32 func_1501AE94(s32);
 void func_1501B0A0(s32, s32);
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
-void func_1510B32C(s32, f32, f32, f32);
+void viewSetFovPending(s32, f32, f32, f32);
 extern s32 viewportLayoutWidths[];
 extern s32 viewportLayoutHeights[];
 extern f32 D_80082FA8[];
@@ -252,7 +252,7 @@ void func_1501A8C0(s32 viewIndex, s32 layout, s32 depthRange, s16 arg3) {
     renderViews[viewIndex].field84 = 1.0f;
     renderViews[viewIndex].unknown00[1] = func_1501AE94(viewIndex);
     func_1501AF44(&renderViews[viewIndex].left, &renderViews[viewIndex].top, &renderViews[viewIndex].right, &renderViews[viewIndex].bottom);
-    func_1510B32C(viewIndex, 0.0f, 0.0f, renderViews[viewIndex].field84);
+    viewSetFovPending(viewIndex, 0.0f, 0.0f, renderViews[viewIndex].field84);
     viewPlayerIndex[viewIndex] = viewIndex;
 }
 
@@ -338,7 +338,7 @@ void func_1501AF44(f32 *left, f32 *top, f32 *right, f32 *bottom) {
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);
 f32 func_150484A0(f32, f32);
-void func_1510B128(s32, f32, f32, f32, f32);
+void viewSetFov(s32, f32, f32, f32, f32);
 
 void func_1501B0A0(s32 viewIndex, s32 layout) {
     f32 angleX;
@@ -358,7 +358,7 @@ void func_1501B0A0(s32 viewIndex, s32 layout) {
     distY = (f32)viewportLayoutHeights[layout] / (2.0f * tanY);
     x = func_150484A0(renderViews[viewIndex].field0C, distX) * 114.59155f - renderViews[layout].scale_x;
     y = func_150484A0(renderViews[viewIndex].field10, distY) * 114.59155f - renderViews[layout].scale_y;
-    func_1510B128(viewIndex, x, y, 1.0f, 0.0f);
+    viewSetFov(viewIndex, x, y, 1.0f, 0.0f);
 }
 f32 func_15047C00(f32);
 f32 func_15047D60(f32);

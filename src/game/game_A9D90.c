@@ -59,7 +59,7 @@ void func_15085710(s16, s16, s32);
 s32 func_150859AC(s32, s32);
 void pathProgressPlaceActor(struct127 *);
 void func_1509BFB0(s32, ...);
-void func_150AEB9C(void *);
+void effectSetSpawnAttached(void *);
 void func_150B0348(void *, u8, s32);
 void func_150B7B40(void *, s32, s32);
 void func_150BBB5C(void *);
@@ -70,7 +70,7 @@ void func_150D85AC(void *);
 void func_150E0870(void *, u8, s32);
 void *func_150E7994(s16, f32, u8, s32);
 void func_150F1D10(u8 *, u8, s32);
-void func_15136C3C(void *, u8, u8, u8, u8, u8, u8, s32);
+void actorSpawnHitFragments(void *, u8, u8, u8, u8, u8, u8, s32);
 void func_15145A50(u8 *);
 void func_15181D70(s32);
 void func_15181DC8(s32);
@@ -95,7 +95,7 @@ s32 textureResourceLoad(s32, s32 *, s32, s32);
 void func_1507CD0C(struct127 *);
 void func_1507D4F8(s32);
 void func_1507DB44(struct127 *, s32);
-void func_1507E1D0(struct127 *, f32 *, f32 *, f32 *);
+void playerGetFocusPoint(struct127 *, f32 *, f32 *, f32 *);
 
 extern s8 D_80087260;
 extern s8 D_8008726C;
@@ -138,7 +138,7 @@ void func_1507C8E0(struct127 *actor, s32 timer) {
     actor->playerData->deathCountdown = timer;
 }
 
-void func_1507C8FC(void) {
+void playersUpdateDeathStates(void) {
     s32 i;
     f32 x;
     f32 y;
@@ -196,7 +196,7 @@ void func_1507C8FC(void) {
                 if (D_8008FDBC & 0x80) {
                     player->playerData->unk122 = 0;
                 }
-                func_1507E1D0(player, &x, &y, &z);
+                playerGetFocusPoint(player, &x, &y, &z);
                 screenProjectPoint(0, x, y, z, i);
                 if (player->playerData->unk122 != 0 && player->playerData->deathState == 5) {
                     player->playerData->deathState = 6;
@@ -554,7 +554,7 @@ s32 func_1507D754(struct127 *actor) {
     case 0xAF:
         ((u8 *)actor)[0x328] = 0;
         func_1507DB44(actor, 0);
-        func_150AEB9C(actor);
+        effectSetSpawnAttached(actor);
         return 1;
     case MODEL_FANGY:
         if (multiplayerActive != 0) {
@@ -582,7 +582,7 @@ s32 func_1507D754(struct127 *actor) {
             }
             target = findFirstActiveOwnedActor((s32)actor);
             if (target != NULL && D_800C35EA != 1) {
-                func_15136C3C(target, 1, 1, 1, 1, 0, 0xFF, 1);
+                actorSpawnHitFragments(target, 1, 1, 1, 1, 0, 0xFF, 1);
             }
         }
         if (spawn != NULL) {
@@ -785,7 +785,7 @@ s32 func_1507E114(s32 unused) {
     return sp5C + 1;
 }
 
-void func_1507E1D0(struct127 *player, f32 *x, f32 *y, f32 *z) {
+void playerGetFocusPoint(struct127 *player, f32 *x, f32 *y, f32 *z) {
     if (player->matrices != 0) {
         s32 transform;
         Vec3f input;

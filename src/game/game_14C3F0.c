@@ -99,7 +99,7 @@ void func_1511EF40(u8 *arg0) {
 }
 
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-void func_1511490C();
+void placedObjectBuildTransform();
 extern s32 currentLevel;
 
 void func_1511F31C(u8 *arg0) {
@@ -114,7 +114,7 @@ void func_1511F31C(u8 *arg0) {
     if ((*(u16 *)(arg0 + 0x54) == 0x8005) && (currentLevel == 0x35)) {
         object = placedObjectFindById(type);
         if (object != 0) {
-            func_1511490C(transform, object);
+            placedObjectBuildTransform(transform, object);
             matrixTransformPoint(transform, -3.0f, 223.0f, 549.0f, &x, &y, &z);
             *(s16 *)(arg0 + 0x10) = (s16)(s32)x;
             *(s16 *)(arg0 + 0x12) = (s16)(s32)y;

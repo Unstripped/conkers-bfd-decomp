@@ -505,7 +505,7 @@ void func_150B02C0(void *node) {
 
 void func_150B02F0(void *node) {
     func_150B02C0(node);
-    func_15132570(node);
+    modelEffectDestroy(node);
 }
 void func_150B031C(void *node) {
     func_150B02C0(node);

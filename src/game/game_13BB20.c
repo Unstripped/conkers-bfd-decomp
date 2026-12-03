@@ -21,7 +21,7 @@ typedef struct Game13BB20Surface {
 
 extern Game13BB20Surface groundHits[];
 
-s32 func_1510E670(s32 hitIndex) {
+s32 collisionHitFacesUp(s32 hitIndex) {
     u8 **vertices;
     s32 offset;
     s16 *v0;
@@ -107,7 +107,7 @@ void collisionSelectSet(s32);
 extern f32 D_800A2D98;
 extern u8 D_800D3830;
 
-f32 func_1510F648(f32 x, f32 y, f32 z) {
+f32 collisionGroundHeightAt(f32 x, f32 y, f32 z) {
     f32 result;
     s32 output;
     s32 found;
@@ -135,7 +135,7 @@ typedef struct Game13BB20Node {
 extern Game13BB20Node *activeCollisionTree;
 
 #define GAME13BB20_ABS(x) ((x) < 0 ? -(x) : (x))
-s32 func_1510F720(s32 arg0, s32 arg1, s32 radius, void **nodesOut) {
+s32 collisionLeavesInRadius(s32 arg0, s32 arg1, s32 radius, void **nodesOut) {
     s32 dx;
     s32 r;
     s32 next;
@@ -203,7 +203,7 @@ s32 func_1510F8CC(s32 arg0) {
 }
 s32 func_150A3A70(s32, s32);                        /* extern */
 
-s32 func_1510F8D8(s32 x, s32 y, s32 z, s32 *verticesOut) {
+s32 collisionNearestGroundBelow(s32 x, s32 y, s32 z, s32 *verticesOut) {
     s32 count;
     s32 best;
     s32 i;
@@ -233,7 +233,7 @@ s32 func_1510F8D8(s32 x, s32 y, s32 z, s32 *verticesOut) {
 }
 
 Game13BB20Node *collisionLeafAt(s32, s32);
-s32 func_1510FE30(Game13BB20Node *);
+s32 collisionLeafIndex(Game13BB20Node *);
 void func_150A6760(s32);
 void func_150F33F8(s32);
 extern s32 currentLevel;
@@ -245,7 +245,7 @@ extern f32 D_800DBDD0;
 extern s16 D_800DBE30[];
 extern u8 *cameras;
 
-void func_1510FC34(s32 view) {
+void collisionTrackViewLeaf(s32 view) {
     Game13BB20Node *node;
     u8 *camera;
     s32 x;
@@ -261,7 +261,7 @@ void func_1510FC34(s32 view) {
     D_800DBDD0 = (f32)z;
     node = collisionLeafAt(x, z);
     D_800DBDC8 = node;
-    index = func_1510FE30(node);
+    index = collisionLeafIndex(node);
     D_800DBDC4 = index;
     if (index != D_800DBE30[view]) {
         D_800DBE30[view] = index;
@@ -305,7 +305,7 @@ Game13BB20Node *collisionLeafAt(s32 arg0, s32 arg1) {
     }
     return NULL;
 }
-s32 func_1510FE30(Game13BB20Node *target) {
+s32 collisionLeafIndex(Game13BB20Node *target) {
     s16 offset;
     s32 index;
     Game13BB20Node *node;

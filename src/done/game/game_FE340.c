@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_selected_segments_continued.md
  */
 
-void func_15136C3C();
+void actorSpawnHitFragments();
 void func_15145A50(u8 *);
 void func_10010154(s32, void *, s32, s32, s32);
 void func_1507CD64(void *, s32);
@@ -41,7 +41,7 @@ void func_150D0E90(s32 arg0) {
         index = ((u8 *)placedObjectFindById(0xFB) - placedObjects) / 160;
         if (placedObjectActorMasks[index] & 1) {
             func_10010154(0x627, actors, 0x7FFF, 0xC8, 0x2BC);
-            func_15136C3C(actors, 1, 1, 1, 1, 0, 0xFF, 1);
+            actorSpawnHitFragments(actors, 1, 1, 1, 1, 0, 0xFF, 1);
             func_15145A50(actors);
             func_1507CD64(actors, 6);
         }

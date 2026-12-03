@@ -70,7 +70,7 @@ typedef struct GameF21D0ScrollState {
 void *func_10003C40(s32, s32, s32, s32);
 s32 func_1511A410(s8 *, s32 *);
 s32 textureResourceLoad(s32, s32 *, s32, s32);
-void func_1510D874(s32, s32, s32, s32, s32);
+void placedObjectAddTextureBinding(s32, s32, s32, s32, s32);
 extern u8 D_1C0[], D_2C1[];
 extern u8 drawBufferIndex;
 
@@ -155,7 +155,7 @@ void func_150C4E9C(u8 *arg0) {
     if (state->enabled != 0) {
         adjustment = limit + result - 0x200;
     }
-    func_1510D874((s32)arg0, result, adjustment, 4, 5);
+    placedObjectAddTextureBinding((s32)arg0, result, adjustment, 4, 5);
 }
 
 extern void *D_800D98D0;

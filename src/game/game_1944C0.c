@@ -132,7 +132,7 @@ extern f32 D_800DD1D0[2];
 extern f32 cameraAngleSine[];
 extern f32 cameraAngleCosine[];
 
-void func_15167310(void) {
+void effectsUpdateAll(void) {
     struct Game1944C0Node *node;
     s32 column;
     s32 row;
@@ -199,7 +199,7 @@ extern s16 effectCachedPrimMinLevel, effectCachedPrimLodFrac;
 extern s32 effectCachedTextureClamp, effectCachedTextureOriginS, effectCachedTextureOriginT, effectCachedTextureSprite, effectCachedOtherModeHi, effectCachedOtherModeLo;
 extern s32 D_800DD220, D_800DD224, D_800DD228;
 
-s32 func_151674F8(s32 displayList, s32 group, s16 arg2, s32 row) {
+s32 effectsDrawGroup(s32 displayList, s32 group, s16 arg2, s32 row) {
     s32 column;
     s32 start;
     s32 end;

@@ -48,23 +48,23 @@ extern u8 D_800D2E70[];
 extern u8 *gameFlags;
 
 /* Resource descriptor name accessor; unnamed records return NULL. */
-const char *func_1509CA10(s32 descriptorIndex) {
+const char *getDescriptorName(s32 descriptorIndex) {
     return resourceDescriptors[descriptorIndex].name;
 }
 
-u16 func_1509CA30(s32 descriptorIndex) {
+u16 getDescriptorNextLevel(s32 descriptorIndex) {
     return D_80087438[descriptorIndex].value;
 }
 
-s32 func_1509CA50(s32 descriptorIndex) {
+s32 getDescriptorWarpEntries(s32 descriptorIndex) {
     return D_8008743A[descriptorIndex].value & 0xFFF;
 }
 
-s32 func_1509CA78(s32 descriptorIndex) {
+s32 getDescriptorPackedId(s32 descriptorIndex) {
     return D_80087434[descriptorIndex].packedId;
 }
 
-s32 func_1509CA98(s32 resourceId) {
+s32 findDescriptorByResourceId(s32 resourceId) {
     s32 i = 0; // FAKE: declaration init plus while; for (i = 0; ...) moves the counter's move v1,zero by one instruction
 
     while (i < RESOURCE_DESCRIPTOR_COUNT) {
@@ -76,7 +76,7 @@ s32 func_1509CA98(s32 resourceId) {
     return RESOURCE_DESCRIPTOR_COUNT;
 }
 
-s32 func_1509CB68(void) {
+s32 countNamedDescriptors(void) {
     s32 count;
     s32 i;
 
@@ -89,13 +89,13 @@ s32 func_1509CB68(void) {
     return count;
 }
 
-s32 func_1509CBD4(s32 descriptorIndex) {
+s32 areDescriptorDependenciesMet(s32 descriptorIndex) {
     const u16 *deps = D_8008743C[descriptorIndex].ids;
     s32 i;
     s32 satisfied;
 
     for (i = 0; deps[i] != 0xFFFF; i++) {
-        satisfied = func_1509CBD4(deps[i]);
+        satisfied = areDescriptorDependenciesMet(deps[i]);
         if (!(gameFlags[deps[i] >> 3] & (1 << (deps[i] & 7))) || satisfied == 0) {
             return 0;
         }
@@ -103,18 +103,18 @@ s32 func_1509CBD4(s32 descriptorIndex) {
     return 1;
 }
 
-void func_1509CE64(); // FAKE: callee prototype steer
-void func_1509CCB4(s32);
+void markDependencyList(); // FAKE: callee prototype steer
+void markDescriptorDependencies(s32);
 
 void func_1509CC94(s32 descriptorIndex) {
-    func_1509CCB4(descriptorIndex);
+    markDescriptorDependencies(descriptorIndex);
 }
 
-void func_1509CCB4(s32 descriptorIndex) {
-    func_1509CE64(D_8008743C[descriptorIndex].ids, func_1509CCB4, descriptorIndex);
+void markDescriptorDependencies(s32 descriptorIndex) {
+    markDependencyList(D_8008743C[descriptorIndex].ids, markDescriptorDependencies, descriptorIndex);
 }
 
-s32 func_1509CCF4(s32 descriptorIndex) {
+s32 markRelatedDependencies(s32 descriptorIndex) {
     const u16 *dep = D_80087440[descriptorIndex].ids;
     s32 count = 0;
 
@@ -122,29 +122,29 @@ s32 func_1509CCF4(s32 descriptorIndex) {
         gameFlags[*dep >> 3] |= 1 << (*dep & 7);
         if (D_800D2E70[*dep] != 3) {
             D_800D2E70[*dep] = 3;
-            func_1509CCB4(*dep);
+            markDescriptorDependencies(*dep);
             count++;
         }
     }
     return count;
 }
 
-void func_1509CDDC(s32 descriptorIndex) {
+void propagateDescriptorDependencies(s32 descriptorIndex) {
     s32 i;
     s32 count;
 
-    func_1509CCF4(descriptorIndex);
+    markRelatedDependencies(descriptorIndex);
     do {
         count = 0;
         for (i = 0; i < RESOURCE_DESCRIPTOR_COUNT; i++) {
             if (D_800D2E70[i] == 3) {
-                count += func_1509CCF4(i);
+                count += markRelatedDependencies(i);
             }
         }
     } while (count != 0);
 }
 
-void func_1509CE64(u16 *list, void (*callback)(s32)) {
+void markDependencyList(u16 *list, void (*callback)(s32)) {
     s32 i;
 
     for (i = 0; list[i] != 0xFFFF; i++) {
@@ -182,7 +182,7 @@ typedef struct ResourceSlotPair {
 s32 func_1502B6BC(u32 *, s32, u32 *, s32, s32, s32, s32);
 extern ResourceSlot *loadedResourceTable;
 
-s32 func_1509CF28(s32 resourceId, s32 *countOut) {
+s32 loadResourceTable(s32 resourceId, s32 *countOut) {
     ResourceSlot *base;
     u32 index;
     s32 done;
@@ -217,14 +217,14 @@ s32 func_1509CF28(s32 resourceId, s32 *countOut) {
 
 void func_10004074(s32);
 
-void func_1509D054(void) {
+void unloadResourceTable(void) {
     if (loadedResourceTable != NULL) {
         func_10004074((s32)loadedResourceTable);
         loadedResourceTable = NULL;
     }
 }
 
-s32 func_1509D08C(s32 unusedResourceId, s32 slotIndex, s32 *descriptorIndexOut, s32 *valuesOut) {
+s32 lookupResourceDependencies(s32 unusedResourceId, s32 slotIndex, s32 *descriptorIndexOut, s32 *valuesOut) {
     ResourceSlot *table;
     ResourceSlotPair *slot;
     ResourceHeader *header;

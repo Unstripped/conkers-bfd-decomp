@@ -354,8 +354,8 @@ void scriptOpSwitchScriptIfSelfCondition(void);
 #ifndef PROTO_SKIP_scriptOpJumpIfPositionBelow
 void scriptOpJumpIfPositionBelow(void);
 #endif
-#ifndef PROTO_SKIP_func_150791F0
-void func_150791F0(void);
+#ifndef PROTO_SKIP_actorScriptSetRepresentationOverride
+void actorScriptSetRepresentationOverride(void);
 #endif
 #ifndef PROTO_SKIP_func_15079228
 void func_15079228(void);

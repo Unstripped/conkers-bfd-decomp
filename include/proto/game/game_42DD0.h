@@ -2,10 +2,10 @@
 #ifndef PROTO_GAME_GAME_42DD0_H
 #define PROTO_GAME_GAME_42DD0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15015920
-void func_15015920(s16);
+#ifndef PROTO_SKIP_fontLoadBank
+void fontLoadBank(s16);
 #endif
-#ifndef PROTO_SKIP_func_15015A38
-void func_15015A38(void *, s32, s32);
+#ifndef PROTO_SKIP_fontDecodeGlyph
+void fontDecodeGlyph(void *, s32, s32);
 #endif
 #endif

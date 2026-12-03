@@ -6,7 +6,7 @@ struct Game15B200Actor;
 #ifndef PROTO_SKIP_func_1512DD50
 void func_1512DD50(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_1512DEA4
-void func_1512DEA4(struct Game15B200Actor *);
+#ifndef PROTO_SKIP_cameraUpdateSpringTarget
+void cameraUpdateSpringTarget(struct Game15B200Actor *);
 #endif
 #endif

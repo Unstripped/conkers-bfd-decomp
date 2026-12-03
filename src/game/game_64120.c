@@ -923,7 +923,7 @@ void func_15039ED0(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3,
     }
 }
 extern u8 *modelInfoTable[];
-s32 func_1503D774(s32, void *);
+s32 modelLoadCharacterDefaults(s32, void *);
 void func_1507C3E0(void *, s16 *, s16 *, s16 *);
 
 typedef struct D3MModel {
@@ -979,7 +979,7 @@ void func_1503A08C(D3MActor *actor) {
 
     if (actor->kind != 0xFF) {
         if (actor->field1D4 != 0 && modelInfoTable[actor->kind] != 0) {
-            if (func_1503D774(actor->kind, 0) == 0) {
+            if (modelLoadCharacterDefaults(actor->kind, 0) == 0) {
                 model = (D3MModel *)modelInfoTable[actor->kind];
                 rows = actor->field1D4;
                 rows = (f32 *)((u8 *)rows + (model->field26 << 6));

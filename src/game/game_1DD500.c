@@ -276,7 +276,7 @@ typedef struct Game1DD500SparkMotion {
     u8 pad26[2];
 } Game1DD500SparkMotion;
 
-void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
+void *effectQuadCreateDefaultColors(void *, u8, u8, u8, u8, u8, s32, u8, s32);
 void func_151B1918(u8 *arg0);
 extern Game1DD500Mount D_800AA12C[];
 extern Game1DD500Mount D_800AA1DC[];
@@ -397,7 +397,7 @@ void func_151B0B88(u8 *effect) {
                         motion.fieldC = (randomUnitFloat() * 506.0f + D_800AA2E8) * D_800AA2EC;
                         matrixTransformOffset(&D_800AA12C[index].offset.x, &packet.position.x, (D_800AA12C[index].joint << 6) + list->owner->transform);
                         packet.direction = packet.position;
-                        result = func_1513D524(&packet, 0x11, 0, 0, 0x10, ((randomU32() % 1) ? 1 : 0) | 2, 0x28, effect[0xC], effect[1]);
+                        result = effectQuadCreateDefaultColors(&packet, 0x11, 0, 0, 0x10, ((randomU32() % 1) ? 1 : 0) | 2, 0x28, effect[0xC], effect[1]);
                         head->object = result;
                         if (result != NULL) {
                             func_10022EC0((u8 *)result + 0x110, &motion, sizeof(motion));

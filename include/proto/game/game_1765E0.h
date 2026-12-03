@@ -12,8 +12,8 @@ void *effectTimedCreateNoDraw(s16, s8, s8, u8, u8, s32, u8, s32);
 #ifndef PROTO_SKIP_effectTimedUpdate
 void effectTimedUpdate(struct Game1765E0Effect *);
 #endif
-#ifndef PROTO_SKIP_func_15149318
-void func_15149318(u8 *);
+#ifndef PROTO_SKIP_effectNodeReleaseViewBuffers
+void effectNodeReleaseViewBuffers(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1514933C
 void func_1514933C(void *);
@@ -21,8 +21,8 @@ void func_1514933C(void *);
 #ifndef PROTO_SKIP_func_15149368
 void func_15149368(void *);
 #endif
-#ifndef PROTO_SKIP_func_15149434
-void func_15149434(void *, void *, u8);
+#ifndef PROTO_SKIP_effectSetHandleMessage
+void effectSetHandleMessage(void *, void *, u8);
 #endif
 #ifndef PROTO_SKIP_func_151494E0
 void func_151494E0(void *, u8);

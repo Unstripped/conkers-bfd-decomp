@@ -59,7 +59,7 @@ extern void *func_10003C40(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_100226F0(void *arg0, s32 arg1);
 extern void *lightList;
 
-void *func_1515D440(void) {
+void *effectAttachmentSharedCreate(void) {
     void *allocation;
 
     allocation = func_10003C40(0x10, 1, 2, 0);
@@ -69,7 +69,7 @@ void *func_1515D440(void) {
 /* Call context: func_10003C40: unique active project prototype */
 void * func_10003C40(s32, s32, s32, s32);
 
-void *func_1515D480(s32 count) {
+void *effectAttachmentViewBufferCreate(s32 count) {
     void *allocation;
 
     allocation = func_10003C40((count * 0x60), 1, 2, 0);
@@ -89,7 +89,7 @@ void lightSetDefaultColor(s32 red, s32 green, s32 blue, u8 priority) {
         defaultLightPriority = priority;
     }
 }
-void *func_1515D520(void) {
+void *lightListAppend(void) {
     Game18A8F0Light *node;
     Game18A8F0Light *cursor;
 
@@ -109,17 +109,17 @@ void *func_1515D520(void) {
     }
     return node;
 }
-void *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+void *lightCreate(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void *func_1515D5AC(s32 x, s32 y, s32 z, s32 intensity, s32 red, s32 green, s32 blue, s32 arg7, s32 arg8, u8 id) {
-    return func_1515D5F8(x, y, z, intensity, red, green, blue, arg7, arg8, id);
+    return lightCreate(x, y, z, intensity, red, green, blue, arg7, arg8, id);
 }
-void *func_1515D520();                              /* extern */
+void *lightListAppend();                              /* extern */
 
-void *func_1515D5F8(s32 x, s32 y, s32 z, s32 intensity, s32 red, s32 green, s32 blue, s32 arg7, s32 arg8, u8 id) {
+void *lightCreate(s32 x, s32 y, s32 z, s32 intensity, s32 red, s32 green, s32 blue, s32 arg7, s32 arg8, u8 id) {
     Game18A8F0Light *light;
 
-    light = func_1515D520();
+    light = lightListAppend();
     if (light != 0) {
         light->field4 = 0;
         light->red = red;
@@ -722,7 +722,7 @@ void func_1515F0AC(f32 value, s32 index) {
 }
 void func_10004074(s32);
 
-void func_1515F10C(Game18A8F0ListNode *node) {
+void lightListRemove(Game18A8F0ListNode *node) {
     Game18A8F0ListNode *current;
     Game18A8F0ListNode *previous;
 
@@ -741,7 +741,7 @@ void func_1515F10C(Game18A8F0ListNode *node) {
     }
     func_10004074((s32)current);
 }
-void func_1515F170(s32 id, u8 arg1) {
+void lightSetDisabledById(s32 id, u8 arg1) {
     Game18A8F0Light *light;
 
     light = lightList;
@@ -956,7 +956,7 @@ void func_1515FC34(s32 arg0, s32 unused) {
     func_1505D024((void *)arg0, 0x33, 0xC000, -1);
 }
 struct Blood36C3CActor;
-void func_15136C3C(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
+void actorSpawnHitFragments(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
 void func_15145A50(u8 *);
 void func_1507CD64(u8 *, s32);
 s32 func_150AD960(s16, s16, s32, s32);
@@ -979,7 +979,7 @@ void func_1515FC60(u8 *actor, u8 *arg1) {
             }
         }
         func_1505D024(actor, 0x2F, 0, -1);
-        func_15136C3C((struct Blood36C3CActor *)actor, 1, 1, 1, 1, 0, 0xFF, 1);
+        actorSpawnHitFragments((struct Blood36C3CActor *)actor, 1, 1, 1, 1, 0, 0xFF, 1);
         func_15145A50(actor);
         func_1507CD64(actor, 6);
     }

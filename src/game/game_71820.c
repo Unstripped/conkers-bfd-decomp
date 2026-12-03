@@ -7,7 +7,7 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_15044660
- * - func_15044B78
+ * - volumeContainsPlayer
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -151,12 +151,12 @@ extern f32 D_800CBDDC;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_71820/func_15044660.s")
 
-void *func_15044964(s32, s32, s32, void *, s32, s32, s32, s32);
+void *triggerVolumeNodeCreate(s32, s32, s32, void *, s32, s32, s32, s32);
 
-void *func_150448D0(s32 lifetime, void *delay, s32 triggerIndex, s32 depth, s32 width, s32 height, s32 type, s32 positionSource, s32 sizeSource) {
+void *triggerVolumeCreate(s32 lifetime, void *delay, s32 triggerIndex, s32 depth, s32 width, s32 height, s32 type, s32 positionSource, s32 sizeSource) {
     Game71820Volume *volume;
 
-    volume = func_15044964(0x20, 1, lifetime, delay, triggerIndex, 0, 0, 0);
+    volume = triggerVolumeNodeCreate(0x20, 1, lifetime, delay, triggerIndex, 0, 0, 0);
     if (volume == 0) {
         return 0;
     }
@@ -168,7 +168,7 @@ void *func_150448D0(s32 lifetime, void *delay, s32 triggerIndex, s32 depth, s32 
     volume->sizeSource = (s16 *)sizeSource;
     return volume;
 }
-void *func_15044964(s32 size, s32 updateIndex, s32 lifetime, void *delay, s32 triggerIndex, s32 x, s32 y, s32 z) {
+void *triggerVolumeNodeCreate(s32 size, s32 updateIndex, s32 lifetime, void *delay, s32 triggerIndex, s32 x, s32 y, s32 z) {
     Game71820Node *node;
     Game71820Node *head;
     Game71820Node *current;
@@ -200,7 +200,7 @@ void *func_15044964(s32 size, s32 updateIndex, s32 lifetime, void *delay, s32 tr
     }
     return node;
 }
-void func_15044A28(void) {
+void triggerVolumesUpdate(void) {
     Game71820Node *current;
     Game71820Node *previous;
     Game71820Node *next;
@@ -245,7 +245,7 @@ void func_15044A28(void) {
         current = next;
     }
 }
-s32 func_15044B78(Game71820Volume *volume) {
+s32 volumeContainsPlayer(Game71820Volume *volume) {
     Game71820Global *actor;
     f32 sine;
     f32 cosine;
@@ -289,7 +289,7 @@ void func_15044CE4(Game71820Volume *volume) {
     volume->depth = extent;
     volume->width = extent;
     volume->height = extent;
-    func_15044B78(volume);
+    volumeContainsPlayer(volume);
 }
 void func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 

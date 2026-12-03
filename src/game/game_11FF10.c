@@ -26,7 +26,7 @@ void actorDestroy(u8 *, s32);
 void func_1507CD64(void *, s32);
 void *findActorByUniqueId(u8);
 struct Blood36C3CActor;
-void func_15136C3C(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
+void actorSpawnHitFragments(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
 void func_15145A50(u8 *);
 extern void **textureScrollControls;
 extern u8 actors;
@@ -55,7 +55,7 @@ void func_150F2A60(s32 arg0) {
                     actorDestroy((u8 *)&((Game11FF10Actor *)&actors)[D_800CC40C - 100], 0);
                 }
                 D_800CC49A = 0;
-                func_15136C3C((struct Blood36C3CActor *)&actors, 0, 0, 1, 1, 0, 0xFF, 1);
+                actorSpawnHitFragments((struct Blood36C3CActor *)&actors, 0, 0, 1, 1, 0, 0xFF, 1);
                 func_10010630(0x627, &actors, 0x6D60, 0x1F4, 0x3E8);
                 func_15145A50(&actors);
                 func_1507CD64(&actors, 6);

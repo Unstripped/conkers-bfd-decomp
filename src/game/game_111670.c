@@ -51,7 +51,7 @@ void func_150E41C0(void) {
 s32 func_1510F8CC(s32);
 
 void func_150E4550(f32, f32, f32, s32, s32, s32, s32); /* extern */
-s32 func_1510F8D8(s32, s32, s32, s32 *);        /* extern */
+s32 collisionNearestGroundBelow(s32, s32, s32, s32 *);        /* extern */
 extern s32 collisionTriangles;
 extern s32 lastSlotTriangleCount;
 extern s32 *triangleAttributes;
@@ -76,7 +76,7 @@ void func_150E42F8(s32 arg0) {
         y = 10000;
         x = ((s32)randomU32() % 500) + baseX;
         z = ((s32)randomU32() % 500) + baseZ;
-        y = func_1510F8D8(x, y, z, &surface);
+        y = collisionNearestGroundBelow(x, y, z, &surface);
         if ((limit != (f32) y) && (surface != 0)) {
             index = (s32) (surface - collisionTriangles) / 12;
             if ((index >= 0) && (index < lastSlotTriangleCount)) {
@@ -207,7 +207,6 @@ s32 func_150A43E0(s32, s32, s32, void *);
 void func_150A44F0(s32, void *, s32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 s32 func_151EF610(void);
-void func_1511490C(void *, void *);
 extern f32 D_800A1128;
 extern u8 drawBufferIndex;
 extern u8 groundHits[];

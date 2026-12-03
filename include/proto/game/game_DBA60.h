@@ -12,8 +12,8 @@ void func_150AE5B0(struct GameDBA60Camera *);
 #ifndef PROTO_SKIP_func_150AE790
 void func_150AE790(struct GameDBA60Emitter *);
 #endif
-#ifndef PROTO_SKIP_func_150AEB9C
-void func_150AEB9C(struct GameDBA60Owner *);
+#ifndef PROTO_SKIP_effectSetSpawnAttached
+void effectSetSpawnAttached(struct GameDBA60Owner *);
 #endif
 #ifndef PROTO_SKIP_func_150AECCC
 void func_150AECCC(void *);

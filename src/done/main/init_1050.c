@@ -41,7 +41,7 @@ void func_80003930(void);
 void func_80003BD0(void);
 s32 func_80003C40(s32, s32, s32, s32);
 s32 func_80003C6C(s32, s32, s32, s32, s32);
-void func_80004470(void);
+void dmaInit(void);
 void func_80004514(u32, void *, u32, s32);
 void func_80005218(void);
 s32 func_80006240(s32, s32 *, s32);
@@ -95,7 +95,7 @@ void func_80001050(void) {
 }
 
 void func_800010F8(s32 arg0) {
-    func_80004470();
+    dmaInit();
     queue_message(&gameThread, 3, &D_10001194, arg0, &task_queue, 10);
     if ((prenmiReceived == 0) && (D_80000310 == 0x17D9)) {
         start_task(&gameThread);

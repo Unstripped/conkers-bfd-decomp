@@ -325,7 +325,7 @@ void func_151A8340(Game1D4E00Curve *curve, s16 first, s16 last, f32 amp, s16 dep
 }
 
 void func_151A8560(s32 effect) {
-    func_151D5E30(effect + 0x6C, effect);
+    effectAttachmentViewBuffersRelease(effect + 0x6C, effect);
 }
 typedef struct {
     u8 pad_0[0x5C];

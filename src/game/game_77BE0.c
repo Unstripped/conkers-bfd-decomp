@@ -231,7 +231,7 @@ void func_1504BE2C(struct127 *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
     D_800CC2B4 = 16.0f;
     if (*((u8 *)arg0->playerData + 0x16) != 0) {
         if (*((u8 *)arg0->playerData + 0x16) == 0) {
-            func_1507EB2C((struct GameAB760State *)arg0);
+            actorSetDefaultExpressionZero((struct GameAB760State *)arg0);
             *(s16 *)((u8 *)arg0->playerData + 8) = 0;
         }
     }
@@ -243,7 +243,7 @@ void func_1504BE2C(struct127 *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
         *((u8 *)arg0->playerData + 0x3C) = 1;
         *(u16 *)((u8 *)arg0->playerData + 0x10) = *arg1;
     }
-    if (arg1) {} // FAKE: a use in the call block lets arg1 colour in a1 (save around func_1507EB2C)
+    if (arg1) {} // FAKE: a use in the call block lets arg1 colour in a1 (save around actorSetDefaultExpressionZero)
     func_150AD78C(phase);
     if (arg1) {} // FAKE: arg1 live across func_150AD78C: ugen stores a1 to its home before the jal
     state = (u8 *)arg0->playerData;
@@ -274,7 +274,7 @@ void func_1504BE2C(struct127 *arg0, u16 *arg1, f32 *arg2, s8 *arg3) {
     }
 }
 
-void func_1507F640(void);
+void idleUpdate(void);
 
 s32 func_1504C078(void) {
     struct126 *playerData;
@@ -282,7 +282,7 @@ s32 func_1504C078(void) {
     playerData = currentActor->playerData;
     if (playerData->animation.mode != 1) {
         playerData->animation.holdUpdates = 0;
-        func_1507F640();
+        idleUpdate();
     }
     return 0x3E7;
 }

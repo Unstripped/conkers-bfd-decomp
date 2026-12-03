@@ -355,7 +355,7 @@ void ambientParticleRetireNewest(void) {
         }
     }
 }
-s32 func_1510F8D8(s32, s32, s32, s32 *);
+s32 collisionNearestGroundBelow(s32, s32, s32, s32 *);
 void func_1516865C(u8 *, u8, u8, u8, u8);
 extern f32 D_800A7208;
 
@@ -376,7 +376,7 @@ void ambientParticleSpawnGroundEffects(s32 total) {
         do {
             x = baseX + (s32)randomU32() % 500;
             z = baseZ + (s32)randomU32() % 500;
-            value = func_1510F8D8(x, 0x2710, z, 0);
+            value = collisionNearestGroundBelow(x, 0x2710, z, 0);
             if (sentinel != (f32)value) {
                 u8 packet[0xB0];
 

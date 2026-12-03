@@ -55,13 +55,13 @@ void func_1517E1AC(void);
 void func_151412BC(void);
 void func_10004074(s32);
 void func_151E51EC(void);
-void func_1510B3B0(void);
-void func_1510B51C(void);
+void viewApplyPendingFov(void);
+void viewApplyPendingClipPlanes(void);
 void func_1501905C(void);
 s32 func_15019130(void);
 Game45B80Command *func_1501A680(Game45B80Command *);
 void func_1515D69C(void);
-void func_15167310(void);
+void effectsUpdateAll(void);
 void func_15018F80(s16);
 s32 func_15019464(Game45B80Command *, s16);
 s32 func_1515D6D0(s32, s32);
@@ -74,7 +74,7 @@ s32 func_15019E60(Game45B80Command *);
 void *func_151E84B0(void *);
 s32 func_15043384(s32);
 void func_150347E8(void);
-void func_1502E474(void);
+void actorMatricesFlush(void);
 void func_15189118(s32);
 void func_15084A18(void);
 void func_15125628(void);
@@ -144,16 +144,16 @@ s32 func_1501878C(void) {
                     gfxListReinitPending = 0;
                 }
                 if (viewFovPendingFlag != 0) {
-                    func_1510B3B0();
+                    viewApplyPendingFov();
                 }
                 if (viewClipPendingFlag != 0) {
-                    func_1510B51C();
+                    viewApplyPendingClipPlanes();
                 }
                 func_1501905C();
                 if (gamePaused != 0 || func_15019130() != 0) {
                     gfxListCursor = (s32)func_1501A680((Game45B80Command *)gfxListCursor);
                     func_1515D69C();
-                    func_15167310();
+                    effectsUpdateAll();
                     for (i = 0; i <= maxPlayerIndex; i++) {
                         renderPlayerIndex = viewPlayerIndex[i];
                         func_15018F80(renderPlayerIndex);
@@ -202,7 +202,7 @@ s32 func_1501878C(void) {
                         gfxListCursor = func_15043384(gfxListCursor);
                     }
                     func_150347E8();
-                    func_1502E474();
+                    actorMatricesFlush();
                     func_15189118(0);
                     func_15084A18();
                     func_15125628();
@@ -248,20 +248,20 @@ s32 func_1501878C(void) {
     return 1;
 }
 
-s32 func_150A09D0(s32);
+s32 scenePointsUpdate(s32);
 void func_150619A8(void);
 void func_1501C870(void);
 void func_1502378C(void);
 void func_1504A730(void);
 void func_15085ABC(s16);
 void func_1507C370(void);
-void func_1507C8FC(void);
+void playersUpdateDeathStates(void);
 extern s32 frameTicks;
 extern u8 D_800C35EA;
 extern s16 activePlayerMask;
 
 void func_15018DFC(void) {
-    func_150A09D0(frameTicks);
+    scenePointsUpdate(frameTicks);
     func_150619A8();
     func_1501C870();
     if (gamePaused == 0) {
@@ -273,9 +273,9 @@ void func_15018DFC(void) {
         func_15085ABC(activePlayerMask);
     }
     func_1507C370();
-    func_1507C8FC();
+    playersUpdateDeathStates();
 }
-s32 func_151674F8(s32, s32, s16, s32);
+s32 effectsDrawGroup(s32, s32, s16, s32);
 union Game1A1E50DisplayCommand;
 union Game1A1E50DisplayCommand *func_15174B48();
 union Game1A1E50DisplayCommand *func_15174AA4();
@@ -287,15 +287,15 @@ s32 func_15018E88(s32 commandCursor, s16 viewIndex) {
     if (multiplayerActive == 0) {
         func_1517D7B0(&commandCursor, 1);
     }
-    commandCursor = func_151674F8(commandCursor, 0, viewIndex, 0);
-    commandCursor = func_151674F8(commandCursor, 0, viewIndex, 1);
+    commandCursor = effectsDrawGroup(commandCursor, 0, viewIndex, 0);
+    commandCursor = effectsDrawGroup(commandCursor, 0, viewIndex, 1);
     return (s32)func_15174AA4(commandCursor, currentLevel, viewIndex);
 }
 
 s32 func_15018F08(s32 commandCursor, s16 viewIndex) {
     commandCursor = (s32)func_15174B48(commandCursor, currentLevel, viewIndex);
-    commandCursor = func_151674F8(commandCursor, 1, viewIndex, 0);
-    commandCursor = func_151674F8(commandCursor, 1, viewIndex, 1);
+    commandCursor = effectsDrawGroup(commandCursor, 1, viewIndex, 0);
+    commandCursor = effectsDrawGroup(commandCursor, 1, viewIndex, 1);
     func_1517D7B0(&commandCursor, 2);
     return commandCursor;
 }
@@ -323,7 +323,7 @@ void func_15018F80(s16 viewIndex) {
 void func_15019F20(void);
 void rumbleUpdate(void);
 void func_1501BB20(void);
-void func_1502C380(void);
+void actorMatricesReset(void);
 void func_10011BB8(void);
 void func_10012020(void);
 void func_150ADACC(s32);
@@ -342,7 +342,7 @@ void func_1501905C(void) {
     }
     rumbleUpdate();
     func_1501BB20();
-    func_1502C380();
+    actorMatricesReset();
     func_1000D758(*(f32 *)(cameras + 0x2A4),
                   *(f32 *)(cameras + 0x2A8),
                   *(s32 *)(cameras + 0x2AC));
@@ -352,13 +352,13 @@ void func_1501905C(void) {
     }
     func_10012020();
 }
-void func_1510D864(void);
+void placedObjectResetTextureBindingCount(void);
 void func_10004250(void);
 void func_15034F20(void);
 void func_1510B690(void);
-void func_15113180(void);
-void func_15114188(void);
-void func_15044A28(void);
+void placedObjectsMarkUpdatable(void);
+void placedObjectsDispatchActorCallbacks(void);
+void triggerVolumesUpdate(void);
 void pathCameraRailsUpdate(void);
 void func_15122AE0(void);
 void func_1504ADD0(void);
@@ -367,9 +367,9 @@ void func_1516706C(void);
 void func_151671E8(void);
 void func_1502BEE4(void);
 void func_150A0D8C(void);
-void func_15113218(void);
+void placedObjectsBuildMatrices(void);
 void func_1502C1A4(void);
-void func_15113C88(void);
+void placedObjectsUpdateEffects(void);
 void func_150636F0(void);
 void func_15183D28(void);
 void func_151670C0(void);
@@ -383,11 +383,11 @@ void flagNodesUnload(s32);
 void func_1509BBA0(s32);
 void cutsceneAdvanceTime(s32);
 void collisionSelectSet(s32);
-void func_15113E54(s32);
+void placedObjectsRunUpdates(s32);
 void func_1501EC38(s32);
 void func_15020EC4(s32);
 void cutsceneEndIfFinished(s32);
-void func_1510FC34(s32);
+void collisionTrackViewLeaf(s32);
 void spriteBuildViewProjection(s32);
 void func_15112A80(s32);
 void func_1511FC20(s32);
@@ -404,7 +404,7 @@ s32 func_15019130(void) {
     s32 index;
     u8 byteIndex;
 
-    func_1510D864();
+    placedObjectResetTextureBindingCount();
     flagNodesUnload(0);
     func_1509BBA0(2);
     defaultLightPriority = 0;
@@ -413,14 +413,14 @@ s32 func_15019130(void) {
     func_15034F20();
     func_1510B690();
     collisionSelectSet(0);
-    func_15113180();
+    placedObjectsMarkUpdatable();
     if (gamePaused == 0) {
-        func_15113E54(1);
+        placedObjectsRunUpdates(1);
     }
     if (gamePaused == 0) {
-        func_15114188();
+        placedObjectsDispatchActorCallbacks();
     }
-    func_15044A28();
+    triggerVolumesUpdate();
     func_15018DFC();
     func_150242F8(1, 0);
     func_1501EC38(0);
@@ -434,7 +434,7 @@ s32 func_15019130(void) {
     func_1504ADD0();
     collisionSelectSet(0);
     for (index = 0; maxPlayerIndex >= index; index++) {
-        func_1510FC34(index);
+        collisionTrackViewLeaf(index);
     }
     func_1510B690();
     for (byteIndex = 0; maxPlayerIndex >= byteIndex; byteIndex++) {
@@ -453,11 +453,11 @@ s32 func_15019130(void) {
     if (multiplayerActive == 0) {
         func_150A0D8C();
     }
-    func_15113218();
+    placedObjectsBuildMatrices();
     func_15188B74(1);
     fogSelectPreset(currentLevel);
     func_1502C1A4();
-    func_15113C88();
+    placedObjectsUpdateEffects();
     if (D_800CC2B0 != 0) {
         func_150636F0();
     }
@@ -491,16 +491,16 @@ void func_15019414(void) {
         hudUpdate();
     }
 }
-void func_1510B958(s32);
+void viewUpdateFrustumScale(s32);
 s32 func_1510B9D0(s32, s16);
-s32 func_1510FEA0(s32, s32);
+s32 viewDrawSky(s32, s32);
 s32 func_1515D6D0(s32, s32);
 void *viewScissorEmit(void *, s16, s32, s32, s32, s32);
 extern u8 *renderViews;
 extern s16 D_80084480;
 
 s32 func_15019464(Game45B80Command *commands, s16 viewIndex) {
-    func_1510B958(viewIndex);
+    viewUpdateFrustumScale(viewIndex);
     { Game45B80Command *command = commands++; command->w0 = 0xDC080008; command->w1 = (u32)renderViews + (viewIndex * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
     commands = viewScissorEmit(commands, viewIndex, 0, 0, 0, 0);
     if (gamePaused != 0) {
@@ -509,14 +509,14 @@ s32 func_15019464(Game45B80Command *commands, s16 viewIndex) {
     if (D_80084480 != 0) {
         return (s32)commands;
     }
-    commands = (Game45B80Command *)func_1510FEA0((s32)commands, currentLevel);
+    commands = (Game45B80Command *)viewDrawSky((s32)commands, currentLevel);
     if ((screenFadeIsOpaque(viewIndex) != 0) || (D_800D18A0 & (1 << viewIndex))) {
         return (s32)commands;
     }
     return func_1510B9D0(func_1515D6D0((s32)commands, viewIndex), viewIndex);
 }
 s32 func_1510B7B4(Game45B80Command *, s32);
-Game45B80Command *func_151135C4(Game45B80Command *, s32, s16);
+Game45B80Command *placedObjectsDrawView(Game45B80Command *, s32, s16);
 Game45B80Command *func_151D6778(Game45B80Command *);
 void *func_15186794(s32, s32);
 s32 func_1502BAD0(void *, s32, s16);
@@ -538,22 +538,22 @@ s32 func_150195A0(Game45B80Command *commands, s16 viewIndex) {
     }
     if (maxPlayerIndex > 0) {
         commands = (Game45B80Command *)func_1515D6D0(func_1510B7B4(commands, viewIndex), viewIndex);
-        func_1510B958(viewIndex);
+        viewUpdateFrustumScale(viewIndex);
         { Game45B80Command *command = commands++; command->w0 = 0xDC080008; command->w1 = (u32)renderViews + (viewIndex * 0x180) + (drawBufferIndex * 0x10) + 0x40; }
         commands = viewScissorEmit(commands, viewIndex, 0, 0, 0, 0);
     }
-    commands = func_151135C4(commands, 1, viewIndex);
+    commands = placedObjectsDrawView(commands, 1, viewIndex);
     if (D_800BE575 == 2) {
         commands = func_151D6778(commands);
     }
-    commands = func_15035FE8(func_1502BAD0(viewScissorEmit(func_15186794(func_151674F8(func_151674F8((s32)commands, 6, viewIndex, 0), 6, viewIndex, 1), viewIndex), viewIndex, 0, 0, 0, 0), 1, viewIndex), viewIndex);
+    commands = func_15035FE8(func_1502BAD0(viewScissorEmit(func_15186794(effectsDrawGroup(effectsDrawGroup((s32)commands, 6, viewIndex, 0), 6, viewIndex, 1), viewIndex), viewIndex, 0, 0, 0, 0), 1, viewIndex), viewIndex);
     { Game45B80Command *command = commands++; command->w0 = 0xDA380003; command->w1 = (u32)&identityMtx; }
     if (*(s32 *)(camera + 0x5F0) & 1) {
-        commands = (Game45B80Command *)func_15018F08((s32)func_151135C4((Game45B80Command *)func_15018E88((s32)commands, viewIndex), 0, viewIndex), viewIndex);
+        commands = (Game45B80Command *)func_15018F08((s32)placedObjectsDrawView((Game45B80Command *)func_15018E88((s32)commands, viewIndex), 0, viewIndex), viewIndex);
     } else {
-        commands = (Game45B80Command *)func_15018E88((s32)func_151135C4((Game45B80Command *)func_15018F08((s32)commands, viewIndex), 0, viewIndex), viewIndex);
+        commands = (Game45B80Command *)func_15018E88((s32)placedObjectsDrawView((Game45B80Command *)func_15018F08((s32)commands, viewIndex), 0, viewIndex), viewIndex);
     }
-    return func_151674F8(func_151674F8(func_1502BAD0(func_15188D00(func_15188D00(commands, 0, viewIndex), 1, viewIndex), 2, viewIndex), 2, viewIndex, 0), 2, viewIndex, 1);
+    return effectsDrawGroup(effectsDrawGroup(func_1502BAD0(func_15188D00(func_15188D00(commands, 0, viewIndex), 1, viewIndex), 2, viewIndex), 2, viewIndex, 0), 2, viewIndex, 1);
 }
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -606,7 +606,7 @@ s32 func_150198FC(Game45B80Command *commands) {
     if (gamePaused == 0 && pauseRequested == 0) {
         commands = hudDraw(commands);
     }
-    return (s32)func_15096934((void *)func_151674F8(func_151674F8((s32)commands, 3, 0, 0), 3, 0, 1));
+    return (s32)func_15096934((void *)effectsDrawGroup(effectsDrawGroup((s32)commands, 3, 0, 0), 3, 0, 1));
 }
 s32 screenTintDraw(s32, s32);
 s32 screenFadeDraw(s32, s32);
@@ -622,8 +622,8 @@ s32 func_15019BB8(Game45B80Command *commands, s32 viewIndex) {
     if ((D_800D18A0 & (1 << viewIndex)) || (viewWipeClosingMask & (1 << viewIndex))) {
         commands = (Game45B80Command *)func_1507DB6C((s32)commands, viewIndex);
     }
-    commands = (Game45B80Command *)func_151674F8((s32)commands, 4, viewIndex, 0);
-    return func_151674F8((s32)commands, 4, viewIndex, 1);
+    commands = (Game45B80Command *)effectsDrawGroup((s32)commands, 4, viewIndex, 0);
+    return effectsDrawGroup((s32)commands, 4, viewIndex, 1);
 }
 extern u8 *viewFixedMatrices[];
 
@@ -641,8 +641,8 @@ Game45B80Command *func_15019CC8(Game45B80Command *commands, s32 viewIndex) {
     if (currentLevel == 0x1D) {
         commands = (Game45B80Command *)func_1502BAD0(commands, 6, viewIndex);
     }
-    commands = (Game45B80Command *)func_151674F8((s32)commands, 5, 0, 0);
-    commands = (Game45B80Command *)func_151674F8((s32)commands, 5, 0, 1);
+    commands = (Game45B80Command *)effectsDrawGroup((s32)commands, 5, 0, 0);
+    commands = (Game45B80Command *)effectsDrawGroup((s32)commands, 5, 0, 1);
     { Game45B80Command *command = commands++; command->w0 = 0xDA380007; command->w1 = (u32)((Game45B80Record *)renderViews)[viewIndex].matrices[drawBufferIndex]; }
     { Game45B80Command *command = commands++; command->w0 = 0xDA380005; command->w1 = (u32)(viewFixedMatrices[drawBufferIndex] + (viewIndex << 6)); }
     return commands;

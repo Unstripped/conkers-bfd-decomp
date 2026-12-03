@@ -10,8 +10,8 @@ void func_1510B690(void);
 #ifndef PROTO_SKIP_func_1510B7B4
 struct Game138B40Command *func_1510B7B4(struct Game138B40Command *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1510B958
-void func_1510B958(s32);
+#ifndef PROTO_SKIP_viewUpdateFrustumScale
+void viewUpdateFrustumScale(s32);
 #endif
 #ifndef PROTO_SKIP_func_1510B9D0
 Gfx *func_1510B9D0(Gfx *, s16);

@@ -2,8 +2,8 @@
 #ifndef PROTO_GAME_GAME_43D00_H
 #define PROTO_GAME_GAME_43D00_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_15016850
-void func_15016850(void);
+#ifndef PROTO_SKIP_modelSoundTablesCollect
+void modelSoundTablesCollect(void);
 #endif
 #ifndef PROTO_SKIP_func_15017114
 void func_15017114(s32);

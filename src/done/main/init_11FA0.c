@@ -47,7 +47,7 @@ extern f32 soundFilterVolume;
 extern f32 D_80042794;
 extern f32 soundFilterPhase;
 f32 func_85047D60(f32);
-void func_80008BC0(u8, f32, f32);
+void sequencePlayerSetVolumeScale(u8, f32, f32);
 void func_80008B60(u8, u8, u8, u8, s32);
 
 void soundFilterUpdate(void) {
@@ -122,7 +122,7 @@ void soundFilterUpdate(void) {
     if (volume != soundFilterVolume || D_80042794 != 1.0f) {
         scale = volume / 127.0f;
         for (i = 0; i < 3; i++) {
-            func_80008BC0((u8)i, scale, 1.0f);
+            sequencePlayerSetVolumeScale((u8)i, scale, 1.0f);
         }
         soundFilterVolume = volume;
         D_80042794 = 1.0f;

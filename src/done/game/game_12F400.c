@@ -220,7 +220,7 @@ s32 func_151026BC(Game12F400Object *arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4, s
                          arg1, var_v1, var_t0, 0, 20.0f, 20, 4.0f, D_800A233C,
                          arg3, arg4, arg5);
 }
-void func_151403A8();
+void effectBroadcastGeneratedQuadMessage();
 
 void func_151027E8(void *arg0) {
     struct {
@@ -230,7 +230,7 @@ void func_151027E8(void *arg0) {
 
     sp.sp18 = arg0;
     sp.sp1C = *(u8 *)((u8 *)arg0 + 0x3B);
-    func_151403A8(&sp.sp18, 0x1A, arg0);
+    effectBroadcastGeneratedQuadMessage(&sp.sp18, 0x1A, arg0);
 }
 typedef struct Game12F400DeepState {
     u8 pad0[0x197];

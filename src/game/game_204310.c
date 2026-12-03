@@ -40,7 +40,7 @@ s32 func_151D6E60(u8 *arg0) {
     return 1;
 }
 void hudLayoutSetFlags(u8);
-void func_150432CC(s32, s32);
+void hudLayoutAttachToObject(s32, s32);
 extern s32 D_800AB254;
 
 s32 func_151D7000(u8 *arg0) {
@@ -62,8 +62,8 @@ s32 func_151D7000(u8 *arg0) {
     } else {
         value = 0xFF;
     }
-    func_150432CC((s32)object, 0x109);
-    func_1504332C(0x32, 0x7D, 0x1C, value);
+    hudLayoutAttachToObject((s32)object, 0x109);
+    hudLayoutSetPrimaryColor(0x32, 0x7D, 0x1C, value);
     hudLayoutSetFlags(0x81);
     hudLayoutQueue((u8 *)&D_800AB254, *(s32 *)(entry + 8));
 }

@@ -59,8 +59,8 @@ s32 actorTurnMovingAngle(void *, u16);
 #ifndef PROTO_SKIP_func_15059C84
 void func_15059C84(void *);
 #endif
-#ifndef PROTO_SKIP_func_1505A184
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+#ifndef PROTO_SKIP_computeDirectionOffset
+void computeDirectionOffset(u16, f32, f32, f32 *, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_1505A250
 void func_1505A250(f32, f32, f32, f32 *, f32 *);

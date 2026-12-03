@@ -13,50 +13,50 @@ void func_15112520(struct D2B3Head *);
 #ifndef PROTO_SKIP_func_15112A80
 void func_15112A80(s32);
 #endif
-#ifndef PROTO_SKIP_func_15113180
-void func_15113180(void);
+#ifndef PROTO_SKIP_placedObjectsMarkUpdatable
+void placedObjectsMarkUpdatable(void);
 #endif
-#ifndef PROTO_SKIP_func_15113218
-void func_15113218(void);
+#ifndef PROTO_SKIP_placedObjectsBuildMatrices
+void placedObjectsBuildMatrices(void);
 #endif
-#ifndef PROTO_SKIP_func_151135C4
-Gfx *func_151135C4(Gfx *, s32, s16);
+#ifndef PROTO_SKIP_placedObjectsDrawView
+Gfx *placedObjectsDrawView(Gfx *, s32, s16);
 #endif
-#ifndef PROTO_SKIP_func_151137D4
-Gfx *func_151137D4(Gfx *, struct PlacedObject *, Mtx *, s32, s32, s32);
+#ifndef PROTO_SKIP_placedObjectDraw
+Gfx *placedObjectDraw(Gfx *, struct PlacedObject *, Mtx *, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_15113C88
-void func_15113C88(void);
+#ifndef PROTO_SKIP_placedObjectsUpdateEffects
+void placedObjectsUpdateEffects(void);
 #endif
-#ifndef PROTO_SKIP_func_15113E54
-void func_15113E54(s32);
+#ifndef PROTO_SKIP_placedObjectsRunUpdates
+void placedObjectsRunUpdates(s32);
 #endif
-#ifndef PROTO_SKIP_func_15114050
-s32 func_15114050(struct PlacedObject *, s32);
+#ifndef PROTO_SKIP_placedObjectTestActorMask
+s32 placedObjectTestActorMask(struct PlacedObject *, s32);
 #endif
-#ifndef PROTO_SKIP_func_151140C4
-s32 func_151140C4(struct PlacedObject *);
+#ifndef PROTO_SKIP_placedObjectFirstActorMaskIndex
+s32 placedObjectFirstActorMaskIndex(struct PlacedObject *);
 #endif
-#ifndef PROTO_SKIP_func_15114188
-void func_15114188(void);
+#ifndef PROTO_SKIP_placedObjectsDispatchActorCallbacks
+void placedObjectsDispatchActorCallbacks(void);
 #endif
-#ifndef PROTO_SKIP_func_15114348
-void func_15114348(s32, f32 *, f32 *, f32 *);
+#ifndef PROTO_SKIP_placedObjectMovePoint
+void placedObjectMovePoint(s32, f32 *, f32 *, f32 *);
 #endif
-#ifndef PROTO_SKIP_func_1511473C
-void func_1511473C(struct127 *, s32);
+#ifndef PROTO_SKIP_placedObjectCarryActor
+void placedObjectCarryActor(struct127 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_151148A8
-void func_151148A8(f32[4][4], struct PlacedObject *);
+#ifndef PROTO_SKIP_placedObjectBuildOrientation
+void placedObjectBuildOrientation(f32[4][4], struct PlacedObject *);
 #endif
-#ifndef PROTO_SKIP_func_1511490C
-void func_1511490C(f32[4][4], struct PlacedObject *);
+#ifndef PROTO_SKIP_placedObjectBuildTransform
+void placedObjectBuildTransform(f32[4][4], struct PlacedObject *);
 #endif
 #ifndef PROTO_SKIP_placedObjectFindById
 void *placedObjectFindById(u8);
 #endif
-#ifndef PROTO_SKIP_func_15114B94
-void func_15114B94(u32);
+#ifndef PROTO_SKIP_placedObjectDelete
+void placedObjectDelete(u32);
 #endif
 #ifndef PROTO_SKIP_func_15114CC4
 s32 func_15114CC4(struct Game13F9D0SoundVoice *, s32, s32 *, s32);

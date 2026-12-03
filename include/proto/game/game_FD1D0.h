@@ -3,49 +3,49 @@
 #define PROTO_GAME_GAME_FD1D0_H
 #include "types.h"
 struct GameFD1D0State;
-#ifndef PROTO_SKIP_func_150CFD20
-u8 *func_150CFD20(u8 *);
+#ifndef PROTO_SKIP_textFindLineEnd
+u8 *textFindLineEnd(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_150CFD5C
-u8 *func_150CFD5C(u8 *);
+#ifndef PROTO_SKIP_textFindEnd
+u8 *textFindEnd(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_150CFD84
-s32 func_150CFD84(u8 *, u8 **);
+#ifndef PROTO_SKIP_textLineLength
+s32 textLineLength(u8 *, u8 **);
 #endif
-#ifndef PROTO_SKIP_func_150CFDB8
-s32 func_150CFDB8(u8 *);
+#ifndef PROTO_SKIP_textMaxLineLength
+s32 textMaxLineLength(u8 *);
 #endif
-#ifndef PROTO_SKIP_func_150CFE3C
-void func_150CFE3C(struct GameFD1D0State *);
+#ifndef PROTO_SKIP_textCopyLineToBuffer
+void textCopyLineToBuffer(struct GameFD1D0State *);
 #endif
-#ifndef PROTO_SKIP_func_150CFE98
-void func_150CFE98(struct GameFD1D0State *);
+#ifndef PROTO_SKIP_textAdvanceLine
+void textAdvanceLine(struct GameFD1D0State *);
 #endif
-#ifndef PROTO_SKIP_func_150CFF10
-struct GameFD1D0State *func_150CFF10(u8, u8 *, s16, s32, s8, u8, u8, s32);
+#ifndef PROTO_SKIP_textObjectCreate
+struct GameFD1D0State *textObjectCreate(u8, u8 *, s16, s32, s8, u8, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_150D0034
-s32 func_150D0034(s32, struct GameFD1D0State *, s32);
+#ifndef PROTO_SKIP_textDrawDispatch
+s32 textDrawDispatch(s32, struct GameFD1D0State *, s32);
 #endif
-#ifndef PROTO_SKIP_func_150D00C0
-void func_150D00C0(struct GameFD1D0State *, u8 *, u8);
+#ifndef PROTO_SKIP_textMessageHandler
+void textMessageHandler(struct GameFD1D0State *, u8 *, u8);
 #endif
-#ifndef PROTO_SKIP_func_150D0134
-void func_150D0134(u8, u8 *, s16, u8, s32);
+#ifndef PROTO_SKIP_textFadeCreate
+void textFadeCreate(u8, u8 *, s16, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_150D01A0
-s32 func_150D01A0(struct GameFD1D0State *);
+#ifndef PROTO_SKIP_textFadeDraw
+s32 textFadeDraw(struct GameFD1D0State *);
 #endif
-#ifndef PROTO_SKIP_func_150D02B4
-void func_150D02B4(u8, u8 *, s16, u8, s32);
+#ifndef PROTO_SKIP_textTypeCreate
+void textTypeCreate(u8, u8 *, s16, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_150D032C
-s32 func_150D032C(struct GameFD1D0State *);
+#ifndef PROTO_SKIP_textTypeDraw
+s32 textTypeDraw(struct GameFD1D0State *);
 #endif
-#ifndef PROTO_SKIP_func_150D04C4
-void func_150D04C4(u8, u8 *, s16, u8, s32);
+#ifndef PROTO_SKIP_textFadeWhiteCreate
+void textFadeWhiteCreate(u8, u8 *, s16, u8, s32);
 #endif
-#ifndef PROTO_SKIP_func_150D0534
-s32 func_150D0534(struct GameFD1D0State *);
+#ifndef PROTO_SKIP_textFadeDrawWhite
+s32 textFadeDrawWhite(struct GameFD1D0State *);
 #endif
 #endif

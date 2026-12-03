@@ -332,14 +332,14 @@ void func_15141F78(u8 effectKind, void *hit, f32 sizeScale, u8 angle,
 }
 extern s32 D_800A5200[];
 extern u8 actors[];
-s32 func_150A2AEC(s32, s32, s32 *, s32);
+s32 scenePointFindActorInside(s32, s32, s32 *, s32);
 
 s32 func_151420F8(s32 actorAddress) {
     typedef struct { s32 words[6]; } Copy6;
     Copy6 pattern;
 
     pattern = *(Copy6 *)D_800A5200;
-    if (func_150A2AEC((actorAddress - (s32)actors) / 0x32C, 6, pattern.words, actorAddress) == -1) {
+    if (scenePointFindActorInside((actorAddress - (s32)actors) / 0x32C, 6, pattern.words, actorAddress) == -1) {
         return 0;
     }
     return 1;
@@ -1908,7 +1908,7 @@ typedef struct {
     Game145740Node *node;
 } Game145740Actor;
 
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+void computeDirectionOffset(u16, f32, f32, f32 *, f32 *, f32 *);
 extern f32 D_800A56B4;
 extern f32 D_800A56B8;
 
@@ -1942,7 +1942,7 @@ void actorGetFacingBasis(Game145740Actor *arg0, Vec3f *arg1,
     }
     *(volatile f32 *)&pitch = (f32)pitchUnits * 0.0054931640625f;
     pitchRadians = pitch * D_800A56B4;
-    func_1505A184((u16)yaw, 2000.0f, pitch, &arg1->x, &arg1->z, &arg1->y);
+    computeDirectionOffset((u16)yaw, 2000.0f, pitch, &arg1->x, &arg1->z, &arg1->y);
     if (arg2 != 0) {
         arg2->y = func_15047C00(pitchRadians) * 1000.0f;
         radius = func_15047D60(pitchRadians) * 1000.0f;

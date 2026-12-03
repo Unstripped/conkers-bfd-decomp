@@ -608,13 +608,13 @@ s32 func_151B4B78(HoltenRopeEffect *effect) {
     return 1;
 }
 
-void func_151D5E30(void *, void *);
+void effectAttachmentViewBuffersRelease(void *, void *);
 extern void (*D_8008FB70[])(HoltenRopeEffect *);
 
 void func_151B4C1C(HoltenRopeEffect *effect) {
     void (*hook)(HoltenRopeEffect *);
 
-    func_151D5E30(effect->resetState, effect);
+    effectAttachmentViewBuffersRelease(effect->resetState, effect);
     hook = D_8008FB70[effect->kind];
     if (hook != 0) {
         hook(effect);

@@ -2,8 +2,8 @@
 #ifndef PROTO_GAME_GAME_39750_H
 #define PROTO_GAME_GAME_39750_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_1500C2A0
-void func_1500C2A0(void);
+#ifndef PROTO_SKIP_modelCacheReset
+void modelCacheReset(void);
 #endif
 #ifndef PROTO_SKIP_func_1500C2F0
 void func_1500C2F0(void *, f32);

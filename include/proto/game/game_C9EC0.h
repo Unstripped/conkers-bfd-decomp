@@ -2,49 +2,49 @@
 #ifndef PROTO_GAME_GAME_C9EC0_H
 #define PROTO_GAME_GAME_C9EC0_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_1509CA10
-const char *func_1509CA10(s32);
+#ifndef PROTO_SKIP_getDescriptorName
+const char *getDescriptorName(s32);
 #endif
-#ifndef PROTO_SKIP_func_1509CA30
-u16 func_1509CA30(s32);
+#ifndef PROTO_SKIP_getDescriptorNextLevel
+u16 getDescriptorNextLevel(s32);
 #endif
-#ifndef PROTO_SKIP_func_1509CA50
-s32 func_1509CA50(s32);
+#ifndef PROTO_SKIP_getDescriptorWarpEntries
+s32 getDescriptorWarpEntries(s32);
 #endif
-#ifndef PROTO_SKIP_func_1509CA78
-s32 func_1509CA78(s32);
+#ifndef PROTO_SKIP_getDescriptorPackedId
+s32 getDescriptorPackedId(s32);
 #endif
-#ifndef PROTO_SKIP_func_1509CA98
-s32 func_1509CA98(s32);
+#ifndef PROTO_SKIP_findDescriptorByResourceId
+s32 findDescriptorByResourceId(s32);
 #endif
-#ifndef PROTO_SKIP_func_1509CB68
-s32 func_1509CB68(void);
+#ifndef PROTO_SKIP_countNamedDescriptors
+s32 countNamedDescriptors(void);
 #endif
-#ifndef PROTO_SKIP_func_1509CBD4
-s32 func_1509CBD4(s32);
+#ifndef PROTO_SKIP_areDescriptorDependenciesMet
+s32 areDescriptorDependenciesMet(s32);
 #endif
 #ifndef PROTO_SKIP_func_1509CC94
 void func_1509CC94(s32);
 #endif
-#ifndef PROTO_SKIP_func_1509CCB4
-void func_1509CCB4(s32);
+#ifndef PROTO_SKIP_markDescriptorDependencies
+void markDescriptorDependencies(s32);
 #endif
-#ifndef PROTO_SKIP_func_1509CCF4
-s32 func_1509CCF4(s32);
+#ifndef PROTO_SKIP_markRelatedDependencies
+s32 markRelatedDependencies(s32);
 #endif
-#ifndef PROTO_SKIP_func_1509CDDC
-void func_1509CDDC(s32);
+#ifndef PROTO_SKIP_propagateDescriptorDependencies
+void propagateDescriptorDependencies(s32);
 #endif
-#ifndef PROTO_SKIP_func_1509CE64
-void func_1509CE64(u16 *, void (*)(s32));
+#ifndef PROTO_SKIP_markDependencyList
+void markDependencyList(u16 *, void (*)(s32));
 #endif
-#ifndef PROTO_SKIP_func_1509CF28
-s32 func_1509CF28(s32, s32 *);
+#ifndef PROTO_SKIP_loadResourceTable
+s32 loadResourceTable(s32, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_1509D054
-void func_1509D054(void);
+#ifndef PROTO_SKIP_unloadResourceTable
+void unloadResourceTable(void);
 #endif
-#ifndef PROTO_SKIP_func_1509D08C
-s32 func_1509D08C(s32, s32, s32 *, s32 *);
+#ifndef PROTO_SKIP_lookupResourceDependencies
+s32 lookupResourceDependencies(s32, s32, s32 *, s32 *);
 #endif
 #endif

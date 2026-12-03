@@ -20,11 +20,11 @@ void func_151670C0(void);
 #ifndef PROTO_SKIP_func_151671E8
 void func_151671E8(void);
 #endif
-#ifndef PROTO_SKIP_func_15167310
-void func_15167310(void);
+#ifndef PROTO_SKIP_effectsUpdateAll
+void effectsUpdateAll(void);
 #endif
-#ifndef PROTO_SKIP_func_151674F8
-s32 func_151674F8(s32, s32, s16, s32);
+#ifndef PROTO_SKIP_effectsDrawGroup
+s32 effectsDrawGroup(s32, s32, s16, s32);
 #endif
 #ifndef PROTO_SKIP_func_15167A68
 void *func_15167A68(s32, s32, s32, s32, u8, u8);

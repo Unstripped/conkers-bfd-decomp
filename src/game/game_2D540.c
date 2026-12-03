@@ -15,7 +15,7 @@ void func_15000090(void) {
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2D540/func_150000B0.s")
 void func_15000940(s32);
-void *func_1515D480(s32);
+void *effectAttachmentViewBufferCreate(s32);
 extern s32 maxPlayerIndex;
 extern void *levelSettings;
 extern f32 D_800D3670, farClipDistance, nearClipDistance;
@@ -51,7 +51,7 @@ void func_150006E0(s32 arg0) {
     D_800D9B8C = 0xFF;
     D_800D9E20 = 0xB;
     for (i = 0; i <= maxPlayerIndex; i++) {
-        D_800D9E10[i] = (s32)func_1515D480(D_800D9E20);
+        D_800D9E10[i] = (s32)effectAttachmentViewBufferCreate(D_800D9E20);
     }
     for (j = 0; j <= maxPlayerIndex; j++) {
         for (i = 0; i < 2; i++) {

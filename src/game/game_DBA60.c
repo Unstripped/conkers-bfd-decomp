@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/mapping/game_remaining_upstream_c_groups.md
  *
  * TODO: Implement these source-unit functions:
- * - func_150AEB9C
+ * - effectSetSpawnAttached
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -240,7 +240,7 @@ typedef struct GameDBA60EffectSet {
 
 #define GameDBA60EffectSets ((GameDBA60EffectSet *)&D_800886E0)
 
-void func_150AEB9C(GameDBA60Owner *owner) {
+void effectSetSpawnAttached(GameDBA60Owner *owner) {
     u32 checksum;
     u32 *cursor;
     u32 *end;

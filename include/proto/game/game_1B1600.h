@@ -3,8 +3,8 @@
 #define PROTO_GAME_GAME_1B1600_H
 #include "types.h"
 struct Game1B1600Command;
-#ifndef PROTO_SKIP_func_15184150
-s32 func_15184150(s32, f32 *, f32 *, f32 *);
+#ifndef PROTO_SKIP_actorGetBoneExtents
+s32 actorGetBoneExtents(s32, f32 *, f32 *, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_15184DF0
 s32 func_15184DF0(s32, s32, f32 *, f32 *, f32 *);

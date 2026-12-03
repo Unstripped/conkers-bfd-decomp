@@ -556,7 +556,7 @@ void func_1514D564(struct127 *actor) {
 }
 /* Raw US callees establish pointer arguments and the stack byte parameters. */
 s32 func_15189FF0(void *, void *, void *, u8, u8, u8, u8);
-void *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+void *lightCreate(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 D_800A58D0[];
 extern u8 D_800A58E4[];
 extern u8 D_800A58F8[];
@@ -1201,7 +1201,7 @@ void func_1514E508(s32 actor) {
 
     actorAddEffect((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58D0), actor, 0xD);
     positionAddress = actor + 0x14;
-    actorAddEffect((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
+    actorAddEffect((s32) lightCreate(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
@@ -1211,7 +1211,7 @@ void func_1514E5B8(s32 actor) {
 
     actorAddEffect((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58E4), actor, 0xD);
     positionAddress = actor + 0x14;
-    actorAddEffect((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
+    actorAddEffect((s32) lightCreate(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
@@ -1221,7 +1221,7 @@ void func_1514E668(s32 actor) {
 
     actorAddEffect((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A58F8), actor, 0xD);
     positionAddress = actor + 0x14;
-    actorAddEffect((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
+    actorAddEffect((s32) lightCreate(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
@@ -1231,7 +1231,7 @@ void func_1514E718(s32 actor) {
 
     actorAddEffect((s32) func_1518D1C0(actor, 5, 0, 1, 0xFF, 1, D_800A590C), actor, 0xE);
     positionAddress = actor + 0x14;
-    actorAddEffect((s32) func_1515D5F8(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
+    actorAddEffect((s32) lightCreate(-0x8000, positionAddress >> 0x10, positionAddress & 0xFFFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0U), actor, 0x18);
 }
 
 
@@ -1257,7 +1257,7 @@ void func_1514E850(void *object) {
 }
 
 void func_1514E87C(void *object) {
-    func_1515F10C(object);
+    lightListRemove(object);
 }
 s32 effectCommandSetActive(void *object, s32 command, s32 commandArg) {
     s32 flags;
@@ -1498,7 +1498,7 @@ void actorRemoveEffectsByObject(void *object, void *actor) {
         } while (loop_flag != 0);
     }
 }
-void *func_1515BE50(void *, s32, u8, s32);
+void *effectOwnerTrackerCreate(void *, s32, u8, s32);
 
 void func_1514EE70(struct127 *actor) {
     struct {
@@ -1513,7 +1513,7 @@ void func_1514EE70(struct127 *actor) {
     packet.ownerId = actor->unique_id;
     packet.field_5 = 0;
     packet.field_6 = 0x12C;
-    object = func_1515BE50(&packet, 0, 0xFF, 1);
+    object = effectOwnerTrackerCreate(&packet, 0, 0xFF, 1);
     actorAddEffect((s32)object, (s32)actor, 0x16);
 }
 extern Vec3i D_800A5934, D_800A5940, D_800A594C;

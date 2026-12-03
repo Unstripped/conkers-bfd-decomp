@@ -35,8 +35,8 @@ extern u8 D_1000EF40[];
 void func_15011B94(void) {
     func_15011B00(0x4E9, 0x152, -0xBAC, -0x16F);
     func_15011B00(0x76D, 0x152, -0xAC1, -0x16F);
-    func_1515F170(1, 0);
-    func_1515F170(2, 1);
+    lightSetDisabledById(1, 0);
+    lightSetDisabledById(2, 1);
     func_1000FA64(0x4D, 0x2FD, 0x37, -0x59, 0x2EE0, 0x258, 0x12C,
                   D_1000EF40, 0, 0, 8, 0);
 }

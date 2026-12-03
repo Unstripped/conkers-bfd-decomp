@@ -73,18 +73,18 @@ void func_15080348(u8 *arg0) {
         D_800427F0 = 0;
     }
 }
-void func_1507E500(u8 *, s32, s32);
-s32 func_1507E968(void *);
+void actorSetExpression(u8 *, s32, s32);
+s32 actorGetExpressionCount(void *);
 
 void func_15080430(u8 *arg0, s32 arg1, s32 arg2) {
     s32 active;
 
     if (arg0 != 0) {
-        if (func_1507E968(arg0) > 0) {
+        if (actorGetExpressionCount(arg0) > 0) {
             if (arg1 == 0) {
                 D_800D1928 = 0;
                 *(s16 *)(arg0 + 0x72) = 0x14;
-                func_1507E500(arg0, 0, 0xA);
+                actorSetExpression(arg0, 0, 0xA);
                 return;
             }
             *(u16 *)(arg0 + 0x72) = 0xFFFE;
@@ -100,7 +100,7 @@ void func_15080430(u8 *arg0, s32 arg1, s32 arg2) {
                     arg2 = 1;
                 }
             }
-            func_1507E500(arg0, arg1, arg2);
+            actorSetExpression(arg0, arg1, arg2);
             return;
         }
         active = arg1 != 0;

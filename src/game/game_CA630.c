@@ -45,7 +45,7 @@ void func_151557FC(s32, s32, f32);
 void *func_150F6DE4(void *);
 s32 collisionFindGround(Vec3f *, u16, f32, Game71820Hit *);
 void func_151BFE84(void *, void *, void *, s32, u8, s32);
-void func_15136C3C(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
+void actorSpawnHitFragments(struct Blood36C3CActor *, u8, u8, u8, u8, u8, u8, s32);
 void func_151C0098(Vec3f *, void *, s32, u8, s32);
 void func_150FCA30(void);
 void *findActorByUniqueId(u8);
@@ -154,7 +154,7 @@ s32 func_1509D180(s32 arg0, D8APScriptCmd *cmd) {
     case 35: {
         void *obj = findActorBySpawnIndex(cmd->args[0].w & 0xFFF);
 
-        func_15136C3C(obj, 1, 1, 1, 1, 0, 0xFF, 1);
+        actorSpawnHitFragments(obj, 1, 1, 1, 1, 0, 0xFF, 1);
         break;
     }
     case 33: {
@@ -347,7 +347,7 @@ typedef struct GameCA630ColorRequest {
 
 struct CharacterFlamethrowerActor;
 void func_15197A7C(struct CharacterFlamethrowerActor *);
-void func_151403A8(void *, u8);
+void effectBroadcastGeneratedQuadMessage(void *, u8);
 void func_151645C4(u8);
 void effectBroadcastColumn(s32, void *, u8);
 void func_150DEC28(u8, u8); // ORIG: caller-side andi a1,t0,0xff at 0x1509DBA8 narrows the second argument (definition in game_10C090.c says s32, unused there)
@@ -372,11 +372,11 @@ s32 func_1509D8FC(s32 arg0, s32 arg1, GameCA630Input *arg2) {
         return;
     case 0x32:
         if (arg1 == 2) {
-            func_151403A8(0, 0x53);
+            effectBroadcastGeneratedQuadMessage(0, 0x53);
             return;
         }
         if (arg1 == 3) {
-            func_151403A8(0, 0x54);
+            effectBroadcastGeneratedQuadMessage(0, 0x54);
             return;
         }
         return;
@@ -385,20 +385,20 @@ s32 func_1509D8FC(s32 arg0, s32 arg1, GameCA630Input *arg2) {
         return;
     case 0x28:
         if (arg1 == 2) {
-            func_1515F170(4, 1);
-            func_1515F170(5, 0);
+            lightSetDisabledById(4, 1);
+            lightSetDisabledById(5, 0);
             return;
         }
         if (arg1 == 3) {
-            func_1515F170(4, 0);
-            func_1515F170(5, 1);
+            lightSetDisabledById(4, 0);
+            lightSetDisabledById(5, 1);
             return;
         }
         return;
     case 0x1F:
         if (arg1 == 5) {
             first[0] = arg2->value;
-            func_151403A8(first, 0x36);
+            effectBroadcastGeneratedQuadMessage(first, 0x36);
         }
         /* fallthrough */
     case 0x1E:

@@ -62,7 +62,7 @@ void func_150BE850(GameEBD00Actor *arg0) {
         arg0->field348 = value;
         arg0->field34C = value;
         arg0->field190 = 0.0f;
-        func_15123070((struct108 *)arg0);
+        cameraUpdateTargetYawDelta((struct108 *)arg0);
         return;
     }
     if (func_151239CC(arg0, 3) != 0) {

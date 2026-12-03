@@ -85,7 +85,7 @@ s32 func_151D5B6C(void *, void *, void *, s8, s32);
 #ifndef PROTO_SKIP_doubleBufferAcquire
 void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
 #endif
-#ifndef PROTO_SKIP_func_151D5E30
-void func_151D5E30(struct Game200930ResourceSlots *);
+#ifndef PROTO_SKIP_effectAttachmentViewBuffersRelease
+void effectAttachmentViewBuffersRelease(struct Game200930ResourceSlots *);
 #endif
 #endif

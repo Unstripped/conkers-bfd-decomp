@@ -57,7 +57,7 @@ void func_150A71C8(void *, u16, u8 *, u8 *, s32, void *);
 void func_150A7360(void *, u16, u8 *, u8 *, s32, s32, void *);
 void func_150A751C(void *, u16, u8 *, s32, s32, s32, void *);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-void func_1511490C(void *, void *);
+void placedObjectBuildTransform(void *, void *);
 extern R4C1A48C0Item *D_800DD410[2];
 extern u8 D_800DD418;
 extern u8 drawBufferIndex;
@@ -112,7 +112,7 @@ void func_15177A94(void) {
                         obj->f20[drawBufferIndex][j].z = obj->f28[j].z + obj->f14;
                     }
                 } else {
-                    func_1511490C(matrix, obj);
+                    placedObjectBuildTransform(matrix, obj);
                     for (j = 0; j < obj->f16; j++) {
                         matrixTransformPoint(matrix, (f32)obj->f28[j].x, (f32)obj->f20[drawBufferIndex][j].y, (f32)obj->f28[j].z, &x, &y, &z);
                         obj->f20[drawBufferIndex][j].x = (s32)x;

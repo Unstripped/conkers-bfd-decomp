@@ -442,7 +442,7 @@ void func_150C2804(f32 *x, f32 *y, f32 *z, s16 duration, u8 arg4, s32 arg5) {
     link.field17 = 6;
     link.field18 = 3;
     link.field19 = -1;
-    func_15134908(&link, 0, arg4, arg5);
+    bloodTrailCreate(&link, 0, arg4, arg5);
 }
 typedef struct GameEF410Emitter {
     u8 pad0;

@@ -9,14 +9,14 @@ void func_1507E2B0(struct GameAB760State *);
 #ifndef PROTO_SKIP_func_1507E3C0
 void func_1507E3C0(void *);
 #endif
-#ifndef PROTO_SKIP_func_1507E500
-void func_1507E500(u8 *, s32, s32);
+#ifndef PROTO_SKIP_actorSetExpression
+void actorSetExpression(u8 *, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1507E5C8
-void func_1507E5C8(struct GameAB760State *, s32);
+#ifndef PROTO_SKIP_actorApplyCurrentExpression
+void actorApplyCurrentExpression(struct GameAB760State *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1507E6B8
-s32 func_1507E6B8(struct GameAB760State *);
+#ifndef PROTO_SKIP_actorCanUpdateBlink
+s32 actorCanUpdateBlink(struct GameAB760State *);
 #endif
 #ifndef PROTO_SKIP_func_1507E73C
 void func_1507E73C(struct GameAB760State *);
@@ -24,28 +24,28 @@ void func_1507E73C(struct GameAB760State *);
 #ifndef PROTO_SKIP_func_1507E7E4
 void func_1507E7E4(struct GameAB760State *, u8, u8, u16, s32);
 #endif
-#ifndef PROTO_SKIP_func_1507E908
-u8 *func_1507E908(void *, s32);
+#ifndef PROTO_SKIP_actorGetExpressionRecord
+u8 *actorGetExpressionRecord(void *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1507E968
-s32 func_1507E968(void *);
+#ifndef PROTO_SKIP_actorGetExpressionCount
+s32 actorGetExpressionCount(void *);
 #endif
 #ifndef PROTO_SKIP_func_1507E9E8
 void func_1507E9E8(s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1507E9F8
-u8 *func_1507E9F8(void *, s32 *);
+#ifndef PROTO_SKIP_actorGetExpressionActionTable
+u8 *actorGetExpressionActionTable(void *, s32 *);
 #endif
-#ifndef PROTO_SKIP_func_1507EA44
-void func_1507EA44(void *, s32, s32);
+#ifndef PROTO_SKIP_actorDispatchExpressionAction
+void actorDispatchExpressionAction(void *, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_1507EABC
-void func_1507EABC(struct GameAB760State *);
+#ifndef PROTO_SKIP_actorRestoreDefaultExpression
+void actorRestoreDefaultExpression(struct GameAB760State *);
 #endif
-#ifndef PROTO_SKIP_func_1507EB2C
-void func_1507EB2C(struct GameAB760State *);
+#ifndef PROTO_SKIP_actorSetDefaultExpressionZero
+void actorSetDefaultExpressionZero(struct GameAB760State *);
 #endif
-#ifndef PROTO_SKIP_func_1507EB4C
-void func_1507EB4C(struct GameAB760State *, s32);
+#ifndef PROTO_SKIP_actorSetDefaultExpression
+void actorSetDefaultExpression(struct GameAB760State *, s32);
 #endif
 #endif

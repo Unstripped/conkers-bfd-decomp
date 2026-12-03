@@ -388,7 +388,7 @@ typedef struct {
     f32 accumulator;
 } BloodTrail;
 
-void *func_15134908(void *config, s32 extraSize, u8 arg2, s32 arg3) {
+void *bloodTrailCreate(void *config, s32 extraSize, u8 arg2, s32 arg3) {
     BloodTrail *trail;
     f32 radius;
     f32 inverseDiameter;
@@ -1322,7 +1322,7 @@ void func_15136A50(s32 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 arg5) {
     packet.mode = 2;
     packet.sentinel = -1;
 
-    func_15134908(&packet.x, 0, arg4, arg5);
+    bloodTrailCreate(&packet.x, 0, arg4, arg5);
 }
 void func_151D9014(f32 *, f32 *, s32, f32, s32, s32, f32, s32, f32,
                    f32, s32, s32, s32, s32, u8, s32);
@@ -1410,7 +1410,7 @@ extern BloodProfile D_800A40C8;
 extern BloodProfile D_800A40F8;
 extern f32 D_800A4630;
 
-void func_15136C3C(Blood36C3CActor *actor, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
+void actorSpawnHitFragments(Blood36C3CActor *actor, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
                    u8 arg5, u8 arg6, s32 arg7) {
     Vec3f position;
     f32 unused0;

@@ -25,7 +25,7 @@ extern Game1478C0Sequence D_80089324[], D_80089444[];
 extern s32 currentLevel;
 s32 func_1511A410(s8 *, s32 *);
 s32 textureResourceLoad(s32, s32 *, s32, s32);
-void func_1510D874(s32, s32, s32, s32, s32);
+void placedObjectAddTextureBinding(s32, s32, s32, s32, s32);
 
 typedef struct Game1478C0SeqObject {
     u8 pad0[0x1C];
@@ -103,7 +103,7 @@ void func_1511A494(void *arg0, void *arg1, void *arg2) {
     if (upper != 0) {
         secondary = loadedOffset + address - 0x20;
     }
-    func_1510D874((s32)arg0, address, secondary, 4, 5);
+    placedObjectAddTextureBinding((s32)arg0, address, secondary, 4, 5);
     *(s32 *)arg2 = (direction << 16) | position;
 }
 void func_15116110(void);

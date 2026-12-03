@@ -72,7 +72,7 @@ typedef struct GameE7380Spray {
     f32 jitter;
 } GameE7380Spray;
 
-s32 func_150A3058(s32, s16, s16, s16);
+s32 scenePointModeContainsPoint(s32, s16, s16, s16);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *, f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 void *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32, u8, u8, s32, s32, s32, u8, s32);
 s32 func_15145C90(s32);
@@ -105,10 +105,10 @@ void func_150B9ED0(void *arg0, f32 arg1, f32 arg2, u8 arg3, s32 arg4) {
         if (sum != 0x3843095E) {
             playerControllerChannel = 0xFF;
         }
-        if (func_150A3058(2, actor->position.x, actor->position.y, actor->position.z) != 0) {
+        if (scenePointModeContainsPoint(2, actor->position.x, actor->position.y, actor->position.z) != 0) {
             return;
         }
-        if (func_150A3058(1, actor->position.x, actor->position.y, actor->position.z) != 0) {
+        if (scenePointModeContainsPoint(1, actor->position.x, actor->position.y, actor->position.z) != 0) {
             return;
         }
         {

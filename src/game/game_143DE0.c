@@ -6,7 +6,7 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_pointer_selected_segments_extended.md
  *
  * TODO: Implement these source-unit functions:
- * - func_15116EA4
+ * - vertexAnimUpdate
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -207,7 +207,7 @@ extern Game143DE0AnimEntry D_80089320[];
 extern f32 D_800A2FD4;
 extern u8 drawBufferIndex;
 
-void func_15116EA4(u8 *arg0) {
+void vertexAnimUpdate(u8 *arg0) {
     s32 size;
     f32 position;
     s32 frame;

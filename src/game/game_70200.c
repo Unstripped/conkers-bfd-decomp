@@ -27,14 +27,14 @@ s32 func_15043384(Game70200Command *dl);
 extern s32 hudLayoutQueueHead;
 void *func_10022EC0(void *, const void *, u32);
 
-void func_15042D50(void) {
+void hudLayoutReset(void) {
     hudLayoutQueueHead = 0;
     func_15043384(0);
 }
 extern u8 hudLayoutFlags;
 extern s16 hudLayoutX;
 extern s16 hudLayoutY;
-void func_15042ECC();
+void hudLayoutParseAndQueue();
 
 /* hud_set_layout_flags: set raw flags for subsequently queued layout nodes. */
 void hudLayoutSetFlags(u8 flagsRaw) {
@@ -54,7 +54,7 @@ void hudLayoutQueueAt(s32 x, s32 y, u8 flagsRaw, s32 format, ...) {
         argumentWords[argumentIndex] = GAME70200_VA_ARG(args, s32);
     }
     GAME70200_VA_END(args);
-    func_15042ECC(format, argumentWords);
+    hudLayoutParseAndQueue(format, argumentWords);
 }
 
 /* hud_queue_layout_at_current_position: pass sixteen argument words to the parser. */
@@ -68,7 +68,7 @@ void hudLayoutQueue(u8 *format, ...) {
         argumentWords[argumentIndex] = GAME70200_VA_ARG(args, s32);
     }
     GAME70200_VA_END(args);
-    func_15042ECC(format, argumentWords);
+    hudLayoutParseAndQueue(format, argumentWords);
 }
 
 typedef struct Game70200Anchor {
@@ -120,7 +120,7 @@ extern s16 hudLayoutVerticalOffset;
 extern f32 hudLayoutScale;
 
 /* hud_parse_and_queue_layout: append text or 1-based HUD sprite-selector nodes. */
-void func_15042ECC(u8 *format, s32 *argumentWords) {
+void hudLayoutParseAndQueue(u8 *format, s32 *argumentWords) {
     struct {
         Game70200TextNode *node;
         s32 pad;
@@ -257,24 +257,24 @@ void func_15042ECC(u8 *format, s32 *argumentWords) {
 }
 
 /* hud_set_layout_scale: set scale for subsequently queued layout nodes. */
-void func_150432BC(f32 scale) {
+void hudLayoutSetScale(f32 scale) {
     hudLayoutScale = scale;
 }
 
 /* hud_attach_layout_to_object: set the object and pre-projection vertical offset. */
-void func_150432CC(s32 attachedObject, s32 verticalOffset) {
+void hudLayoutAttachToObject(s32 attachedObject, s32 verticalOffset) {
     hudLayoutFlags = (hudLayoutFlags |= 1); // FAKE: self-assignment of the compound result, the target stores the or-ed flags twice
     hudLayoutVerticalOffset = verticalOffset;
     hudLayoutAttachedObject = attachedObject;
 }
 /* hud_set_layout_position: set X/Y for subsequently queued screen layout nodes. */
-void func_150432FC(s16 x, s16 y) {
+void hudLayoutSetPosition(s16 x, s16 y) {
     hudLayoutX = x;
     hudLayoutY = y;
 }
 
 /* hud_set_primary_rgba: set primary color bytes for subsequently queued nodes. */
-void func_1504332C(u8 red, u8 green, u8 blue, u8 alpha) {
+void hudLayoutSetPrimaryColor(u8 red, u8 green, u8 blue, u8 alpha) {
     hudLayoutPrimaryRed = red;
     hudLayoutPrimaryGreen = green;
     hudLayoutPrimaryBlue = blue;
@@ -475,7 +475,7 @@ typedef struct Game70200Entry {
     s32 writePosition;
 } Game70200Entry;
 
-void func_15043A00(Game70200Entry *ring, s32 buffer, s32 size) {
+void ringBufferInit(Game70200Entry *ring, s32 buffer, s32 size) {
     if (ring) {
         ring->buffer = buffer;
         ring->size = size;
@@ -483,7 +483,7 @@ void func_15043A00(Game70200Entry *ring, s32 buffer, s32 size) {
         ring->readPosition = 0;
     }
 }
-s32 func_15043A20(s32 buffer, s32 size, s32 position, s32 *data, s32 length) {
+s32 ringBufferWrite(s32 buffer, s32 size, s32 position, s32 *data, s32 length) {
     s32 chunk;
 
     if (length != 0) {
@@ -504,7 +504,7 @@ s32 func_15043A20(s32 buffer, s32 size, s32 position, s32 *data, s32 length) {
     }
     return position;
 }
-s32 func_15043AC8(s32 buffer, s32 size, s32 position, s32 *data, s32 length) {
+s32 ringBufferRead(s32 buffer, s32 size, s32 position, s32 *data, s32 length) {
     s32 chunk;
 
     if (length != 0) {
@@ -525,7 +525,7 @@ s32 func_15043AC8(s32 buffer, s32 size, s32 position, s32 *data, s32 length) {
     }
     return position;
 }
-s32 func_15043B70(s32 buffer, s32 size, s32 position, s32 length) {
+s32 ringBufferSkip(s32 buffer, s32 size, s32 position, s32 length) {
     s32 chunk;
 
     if (length != 0) {
@@ -544,9 +544,9 @@ s32 func_15043B70(s32 buffer, s32 size, s32 position, s32 length) {
     }
     return position;
 }
-s32 func_15043A20(s32, s32, s32, s32 *, s32);       /* extern */
+s32 ringBufferWrite(s32, s32, s32, s32 *, s32);       /* extern */
 
-s32 func_15043BB8(Game70200Entry *ring, s32 *message, s32 length) {
+s32 ringBufferPushMessage(Game70200Entry *ring, s32 *message, s32 length) {
     s32 position;
     s32 limit;
 
@@ -563,15 +563,15 @@ s32 func_15043BB8(Game70200Entry *ring, s32 *message, s32 length) {
             return 1;
         }
         length -= 4;
-        ring->writePosition = func_15043A20(ring->buffer, ring->size,
-            func_15043A20(ring->buffer, ring->size, position, &length, 4),
+        ring->writePosition = ringBufferWrite(ring->buffer, ring->size,
+            ringBufferWrite(ring->buffer, ring->size, position, &length, 4),
             message, length);
     }
     return 0;
 }
-s32 func_15043AC8(s32, s32, s32, s32 *, s32);       /* extern */
+s32 ringBufferRead(s32, s32, s32, s32 *, s32);       /* extern */
 
-s32 func_15043CA4(Game70200Entry *ring, u8 *message, s32 capacity) {
+s32 ringBufferPopMessage(Game70200Entry *ring, u8 *message, s32 capacity) {
     s32 header[2];
     s32 position;
     s32 result;
@@ -581,14 +581,14 @@ s32 func_15043CA4(Game70200Entry *ring, u8 *message, s32 capacity) {
     if (position == ring->writePosition) {
         return 0;
     }
-    result = func_15043AC8(ring->buffer, ring->size, position, header, 4);
+    result = ringBufferRead(ring->buffer, ring->size, position, header, 4);
     if (capacity < header[0]) {
         capacity -= 1;
-        result = func_15043AC8(ring->buffer, ring->size, result, (s32 *)message, capacity);
+        result = ringBufferRead(ring->buffer, ring->size, result, (s32 *)message, capacity);
         message[capacity] = 0;
-        result = func_15043B70(ring->buffer, ring->size, result, header[0] - capacity);
+        result = ringBufferSkip(ring->buffer, ring->size, result, header[0] - capacity);
     } else if (header[0] != 0) {
-        result = func_15043AC8(ring->buffer, ring->size, result, (s32 *)message, header[0]);
+        result = ringBufferRead(ring->buffer, ring->size, result, (s32 *)message, header[0]);
     }
     ring->readPosition = result;
     return header[0];

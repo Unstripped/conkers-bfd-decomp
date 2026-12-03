@@ -176,7 +176,7 @@ void func_151A6F00(Game1D43B0Emitter *arg0, u8 arg1, u8 arg2, s32 arg3) {
             link.field17 = 1;
             link.scale = D_800A8DC4;
             state->field_4 = NULL;
-            linked = func_15134908(&link, 4, arg2, arg3);
+            linked = bloodTrailCreate(&link, 4, arg2, arg3);
             state->field_4 = linked;
             if (linked != NULL) {
                 func_10022EC0((u8 *)linked + 0x40, &size, 4);

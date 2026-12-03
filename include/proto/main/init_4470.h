@@ -2,8 +2,8 @@
 #ifndef PROTO_MAIN_INIT_4470_H
 #define PROTO_MAIN_INIT_4470_H
 #include "types.h"
-#ifndef PROTO_SKIP_func_80004470
-void func_80004470(void);
+#ifndef PROTO_SKIP_dmaInit
+void dmaInit(void);
 #endif
 #ifndef PROTO_SKIP_func_80004514
 void func_80004514(u32, void *, u32, s32);
@@ -11,8 +11,8 @@ void func_80004514(u32, void *, u32, s32);
 #ifndef PROTO_SKIP_func_80004674
 void func_80004674(void);
 #endif
-#ifndef PROTO_SKIP_func_800046E4
-void func_800046E4(u32, void *, u32);
+#ifndef PROTO_SKIP_dmaReadChunked
+void dmaReadChunked(u32, void *, u32);
 #endif
 #ifndef PROTO_SKIP_func_8000480C
 void func_8000480C(u32, void *, u32);

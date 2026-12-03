@@ -366,7 +366,7 @@ void func_151895CC(u8 *node) {
 }
 s32 func_1502C974(s32, s32, s32, s32, s32);
 s32 func_1503DA9C(void *, s32, s32, s32);
-u8 func_150849CC(u8 *, s32 *);
+u8 actorGetOverrideOrLastAutomaticModel(u8 *, s32 *);
 extern u8 actors;
 extern s32 D_800DF7C0;
 extern s8 D_800DF7C4;
@@ -392,7 +392,7 @@ s32 func_151895F4(s32 arg0, u8 *arg1, s16 arg2) {
         return arg0;
     }
     func_1503DA9C(*(u8 **)(arg1 + 0x10),
-                   func_150849CC(*(u8 **)(arg1 + 0x10), &output), output, 1);
+                   actorGetOverrideOrLastAutomaticModel(*(u8 **)(arg1 + 0x10), &output), output, 1);
     scale = arg1[1];
     step = arg1[3];
     rate = func_1502DB20((*(u8 **)(arg1 + 0x10))[4]);
@@ -415,7 +415,7 @@ s32 func_151895F4(s32 arg0, u8 *arg1, s16 arg2) {
     *(s32 *)(*(u8 **)(arg1 + 0x10) + 0x94) = saved;
     return arg0;
 }
-s32 func_151137D4(s32, void *, s32, s32, s32, s32);
+s32 placedObjectDraw(s32, void *, s32, s32, s32, s32);
 
 s32 func_151897A4(s32 arg0, u8 *arg1, s16 arg2) {
     s32 i;
@@ -444,7 +444,7 @@ s32 func_151897A4(s32 arg0, u8 *arg1, s16 arg2) {
         frame = stride + i;
         offset = frame << 6;
         texture = *(s32 *)(arg1 + 8) + offset;
-        arg0 = func_151137D4(arg0, *(void **)(arg1 + 0x10), texture, arg2, 0, 0);
+        arg0 = placedObjectDraw(arg0, *(void **)(arg1 + 0x10), texture, arg2, 0, 0);
     }
     (*(u8 **)(arg1 + 0x10))[0x8A] = saved;
     return arg0;

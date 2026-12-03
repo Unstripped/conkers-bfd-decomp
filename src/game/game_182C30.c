@@ -65,7 +65,7 @@ void func_151557FC(s32 actorIndex, s32 duration, f32 heightOffset) {
     }
 }
 void func_10010F30(s32, s32, s32, s32, s32);
-void *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+void *lightCreate(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 frameTicks;
 extern u8 actors[];
 extern u8 D_800D2E68;
@@ -93,7 +93,7 @@ void func_1515589C(Game182C30Effect *effect) {
             effect->fieldE = 0x78;
             func_10010F30(0x1EB, 0x7FFF, 0x40, 0, 0);
         } else if (effect->field14 != NULL) {
-            func_1515F10C(effect->field14);
+            lightListRemove(effect->field14);
             effect->field14 = NULL;
         }
         break;
@@ -119,7 +119,7 @@ void func_1515589C(Game182C30Effect *effect) {
                 (*(f32 *)(actor + 0x18) + 160.0f + effect->field98 + height) + func_15048A40(effect->field12) * 15.0f;
             *(s16 *)((u8 *)effect->field14 + 0x12) = *(f32 *)(actor + 0x1C);
         } else {
-            effect->field14 = func_1515D5F8(0, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0);
+            effect->field14 = lightCreate(0, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0);
         }
         break;
     case 2:
@@ -127,7 +127,7 @@ void func_1515589C(Game182C30Effect *effect) {
             effect->field11 = 0;
         }
         if (effect->field14 != NULL) {
-            func_1515F10C(effect->field14);
+            lightListRemove(effect->field14);
             effect->field14 = NULL;
         }
         break;
@@ -147,7 +147,7 @@ void func_1515589C(Game182C30Effect *effect) {
                 (*(f32 *)(actor + 0x18) + 160.0f) + func_15048A40(effect->field12) * 15.0f;
             *(s16 *)((u8 *)effect->field14 + 0x12) = *(f32 *)(actor + 0x1C);
         } else {
-            effect->field14 = func_1515D5F8(0, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0);
+            effect->field14 = lightCreate(0, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0);
         }
         break;
     }
@@ -195,7 +195,7 @@ void func_15155EF8(void *effect) {
 
     self = effect;
     if (*(void **)((u8 *)self + 0x14) != 0) {
-        func_1515F10C(*(void **)((u8 *)self + 0x14));
+        lightListRemove(*(void **)((u8 *)self + 0x14));
     }
     effectNodeDestroyDefault(self);
     displayListRelease(0xA6);

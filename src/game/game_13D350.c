@@ -69,7 +69,7 @@ extern Game13D350ViewAngles cameraOscillationOffsets[];
 extern struct Game13D350State *levelSettings;
 extern Game13D350ViewDraw D_800891D8[];
 
-Game13D350ViewWord *func_1510FEA0(Game13D350ViewWord *commands, s32 unused) {
+Game13D350ViewWord *viewDrawSky(Game13D350ViewWord *commands, s32 unused) {
     u8 *record;
     f32 pitch;
     f32 yaw;
@@ -152,9 +152,9 @@ Game13D350ViewWord *func_1510FEA0(Game13D350ViewWord *commands, s32 unused) {
     return commands;
 }
 void func_150A8050(void *, f32, f32, f32);
-void func_151102CC(void *, f32, f32, f32);
+void matrixBuildYawPitchRoll(void *, f32, f32, f32);
 void func_150A7A48(void *, void *, void *);
-void func_151102CC(void *matrix, f32 pitch, f32 yaw, f32 roll) {
+void matrixBuildYawPitchRoll(void *matrix, f32 pitch, f32 yaw, f32 roll) {
     f32 rotation[16];
 
     func_150A8050(matrix, 0.0f, yaw, 0.0f);
@@ -171,7 +171,7 @@ typedef struct Game13D350Record {
 extern Game13D350Record *renderViews;
 
 void func_15110360(s32 view, void *matrix, f32 pitch, f32 yaw, f32 roll) {
-    func_151102CC(matrix, pitch, yaw, roll);
+    matrixBuildYawPitchRoll(matrix, pitch, yaw, roll);
     func_150A7A48(matrix, renderViews[view].payload, matrix);
 }
 void *func_1501A6CC(void *, s32, s32, s32, s32);
@@ -219,7 +219,7 @@ Game13D350Command *screenFillRect(Game13D350Command *commands, s32 left, s32 top
 }
 extern s32 currentLevel;
 
-s32 func_15110600(s32 commands, s32 unused1, s32 unused2, s32 unused3) {
+s32 viewFillLevelBorders(s32 commands, s32 unused1, s32 unused2, s32 unused3) {
     u8 *color;
 
     if ((currentLevel == 0x1B) || (currentLevel == 0x1E) ||

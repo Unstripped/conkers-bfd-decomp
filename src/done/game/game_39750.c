@@ -13,7 +13,7 @@ extern u8 D_800DC46A[];
 extern u8 D_800DC63A[];
 extern s32 modelEffectCount;
 
-void func_1500C2A0(void) {
+void modelCacheReset(void) {
     s32 i;
 
     for (i = 0; i < 233; i++) {

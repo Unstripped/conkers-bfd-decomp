@@ -4,11 +4,11 @@
 #include "types.h"
 struct Game13D350Command;
 struct Game13D350ViewWord;
-#ifndef PROTO_SKIP_func_1510FEA0
-struct Game13D350ViewWord *func_1510FEA0(struct Game13D350ViewWord *, s32);
+#ifndef PROTO_SKIP_viewDrawSky
+struct Game13D350ViewWord *viewDrawSky(struct Game13D350ViewWord *, s32);
 #endif
-#ifndef PROTO_SKIP_func_151102CC
-void func_151102CC(void *, f32, f32, f32);
+#ifndef PROTO_SKIP_matrixBuildYawPitchRoll
+void matrixBuildYawPitchRoll(void *, f32, f32, f32);
 #endif
 #ifndef PROTO_SKIP_func_15110360
 void func_15110360(s32, void *, f32, f32, f32);
@@ -19,8 +19,8 @@ struct Game13D350Command *viewClearAndDividers(struct Game13D350Command *, s32, 
 #ifndef PROTO_SKIP_screenFillRect
 struct Game13D350Command *screenFillRect(struct Game13D350Command *, s32, s32, s32, s32, s32, s32, u8);
 #endif
-#ifndef PROTO_SKIP_func_15110600
-s32 func_15110600(s32, s32, s32, s32);
+#ifndef PROTO_SKIP_viewFillLevelBorders
+s32 viewFillLevelBorders(s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_func_151106A8
 struct Game13D350Command *func_151106A8(struct Game13D350Command *);

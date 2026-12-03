@@ -99,7 +99,7 @@ s32 func_1517AD00(s32 arg0, s32 arg1, s32 arg2) {
     Vtx *vtxBase;
 
     type = actors[arg2].unk4;
-    kind = func_150849A0(&actors[arg2]);
+    kind = actorGetOverrideOrBaseModel(&actors[arg2]);
     index = actors[arg2].unk1C8;
     config = NULL;
     for (i = 0; i < 2; i++) {

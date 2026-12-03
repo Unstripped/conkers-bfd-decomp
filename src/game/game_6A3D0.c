@@ -31,15 +31,15 @@ typedef struct Game6A3D0DlCommand {
 } Game6A3D0DlCommand;
 
 s32 *func_1502B6BC(u32 *, s32, s32, s32, s32, s32);
-void func_1503D438(u32 *, s32);
+void assetRelocateUntaggedOffset(u32 *, s32);
 void func_1503D368(s8 *, s32);
-s32 func_1503DC3C(s32);
+s32 modelLoadDescriptorFlatTextures(s32);
 void func_1510CE60(s32, s32, s32, s32, void *);
 void func_1503D984(s32);
 s32 func_1503D804(s32);
 s32 func_150028BC(s32);
-s32 func_1503D774(s32, void *);
-s32 func_1503D660(s32, s32);
+s32 modelLoadCharacterDefaults(s32, void *);
+s32 modelLoadAnimationData(s32, s32);
 void func_1503DD1C(s32);
 void func_10004074(void *);
 extern s32 modelStreamBase[];
@@ -95,18 +95,18 @@ s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadText
     modelVertexCounts[modelIndex] = (tmp - (u32)hdr - 0x38) >> 4;
     modelDisplayListCounts[modelIndex] = hdr->unkC >> 2;
     for (i = 0; i < modelDisplayListCounts[modelIndex]; i++) {
-        func_1503D438(&modelDisplayLists[modelIndex][i], (s32)hdr);
+        assetRelocateUntaggedOffset(&modelDisplayLists[modelIndex][i], (s32)hdr);
         func_1503D368((s8 *)modelDisplayLists[modelIndex][i], (s32)hdr);
     }
     tmp = hdr->unk2C >> 2; // ORIG: tmp holds the vertex block end, then this loop bound: the target stores both to its home sp+0x68 (0x174/0x17C, 0x220)
     for (i = 0; i < tmp; i++) {
-        func_1503D438(&modelAlternateDisplayLists[modelIndex][i], (s32)hdr);
+        assetRelocateUntaggedOffset(&modelAlternateDisplayLists[modelIndex][i], (s32)hdr);
         func_1503D368((s8 *)modelAlternateDisplayLists[modelIndex][i], (s32)hdr);
     }
     modelTextureEntryCounts[modelIndex] = hdr->unk1C / 12;
     modelMatrixCounts[modelIndex] = hdr->unk14 >> 4;
     if (loadTextures != 0) {
-        result |= func_1503DC3C(modelIndex);
+        result |= modelLoadDescriptorFlatTextures(modelIndex);
         if (result == 0) {
             for (i = 0; i < modelDisplayListCounts[modelIndex]; i++) {
                 func_1510CE60((s32)modelDisplayLists[modelIndex][i], 0, 0, 0x3E, 0);
@@ -123,9 +123,9 @@ s32 modelLoadBank01Resources(s32 modelIndex, s32 arg1, void *actor, s32 loadText
         }
     }
     if (result == 0) {
-        result |= func_1503D774(modelIndex, 0);
+        result |= modelLoadCharacterDefaults(modelIndex, 0);
         if (result == 0) {
-            result |= func_1503D660(modelIndex, 0);
+            result |= modelLoadAnimationData(modelIndex, 0);
         }
     }
     if (result != 0) {
@@ -158,11 +158,11 @@ void func_1503D368(s8 *displayList, s32 baseAddress) {
             entry = (Game6A3D0DlCommand *)&displayList[i << 3];
             switch (entry->opcode) {
             case 1:
-                func_1503D438(&entry->address, baseAddress);
+                assetRelocateUntaggedOffset(&entry->address, baseAddress);
                 break;
             case -0x24:
                 if (entry->index == 0xE) {
-                    func_1503D438(&entry->address, baseAddress);
+                    assetRelocateUntaggedOffset(&entry->address, baseAddress);
                 }
                 break;
             }
@@ -173,7 +173,7 @@ void func_1503D368(s8 *displayList, s32 baseAddress) {
  * Only nonzero values with (value & 0x0F000000) == 0 receive the base address.
  * See docs/evidence/assets/naming/actor_representation_asset_semantics.md.
  */
-void func_1503D438(u32 *offsetSlot, s32 baseAddress) {
+void assetRelocateUntaggedOffset(u32 *offsetSlot, s32 baseAddress) {
     s32 offset;
 
     offset = *offsetSlot;
@@ -200,14 +200,14 @@ extern u16 modelAnimationCounts[];
  * relative to the route-record base. Store the route count by model index.
  * See docs/evidence/assets/naming/actor_representation_asset_semantics.md.
  */
-void func_1503D484(u8 *routeRecord, s32 modelIndex) {
+void animationRoutesRelocateEventOffsets(u8 *routeRecord, s32 modelIndex) {
     u16 *routeBase;
 
     routeBase = (u16 *)routeRecord;
     if (*(u16 *)routeRecord != 0x3E7) {
         do {
             if (*(s32 *)((u8 *)routeRecord + 4) != 0) {
-                func_1503D438((u32 *)((u8 *)routeRecord + 4), (s32)routeBase);
+                assetRelocateUntaggedOffset((u32 *)((u8 *)routeRecord + 4), (s32)routeBase);
             }
             routeRecord += 8;
         } while (*(u16 *)routeRecord != 0x3E7);
@@ -218,7 +218,7 @@ extern u8 *modelAnimationShareLists[];
 extern u8 modelAnimationShareCounts[];
 extern void *modelDataTable[];
 
-void func_1503D510(s32 modelIndex) {
+void modelShareAnimationData(s32 modelIndex) {
     s32 i;
     s32 j;
     s32 k;
@@ -236,7 +236,7 @@ void func_1503D510(s32 modelIndex) {
     }
 }
 
-s32 func_1503D5F0(s32 modelIndex) {
+s32 modelGetAnimationShareLeader(s32 modelIndex) {
     s32 i;
     s32 j;
 
@@ -250,7 +250,7 @@ s32 func_1503D5F0(s32 modelIndex) {
     return modelIndex;
 }
 /* Animation resource header; its offsets relocate against the header, and the
- * table keeps the address just past it (route records, func_1503D484). */
+ * table keeps the address just past it (route records, animationRoutesRelocateEventOffsets). */
 typedef struct Game6A3D0Resource {
     s32 *entries;
     u8 *field4;
@@ -260,24 +260,24 @@ typedef struct Game6A3D0Resource {
 
 Game6A3D0Resource *func_1502B5C8(u32 *, s32, ...);
 void func_1503D45C(s32 *, s32);
-void func_1503D484(u8 *, s32);
-void func_1503D510(s32);
+void animationRoutesRelocateEventOffsets(u8 *, s32);
+void modelShareAnimationData(s32);
 
 /* The resource header held in modelDataTable[model] while it is relocated. */
 #define GAME6A3D0_RESOURCE(model) ((Game6A3D0Resource *)modelDataTable[model])
 
-s32 func_1503D660(s32 modelIndex, s32 arg1) {
+s32 modelLoadAnimationData(s32 modelIndex, s32 arg1) {
     u32 size;
     Game6A3D0Resource *resource;
 
     if (modelDataTable[modelIndex] != NULL) {
         return 0;
     }
-    resource = func_1502B5C8(&size, 2, 0xF, func_1503D5F0(modelIndex));
+    resource = func_1502B5C8(&size, 2, 0xF, modelGetAnimationShareLeader(modelIndex));
     if (resource == NULL) {
         modelDataTable[modelIndex] = NULL;
         modelAnimationCounts[modelIndex] = 0;
-        func_1503D510(modelIndex);
+        modelShareAnimationData(modelIndex);
         return 4;
     }
     modelDataTable[modelIndex] = resource;
@@ -292,8 +292,8 @@ s32 func_1503D660(s32 modelIndex, s32 arg1) {
         GAME6A3D0_RESOURCE(modelIndex)->field8 = (u8 *)modelDataTable[modelIndex] + (s32)GAME6A3D0_RESOURCE(modelIndex)->field8;
     }
     modelDataTable[modelIndex] = GAME6A3D0_RESOURCE(modelIndex) + 1;
-    func_1503D484(modelDataTable[modelIndex], modelIndex);
-    func_1503D510(modelIndex);
+    animationRoutesRelocateEventOffsets(modelDataTable[modelIndex], modelIndex);
+    modelShareAnimationData(modelIndex);
     return 0;
 }
 extern s32 modelInfoTable[];
@@ -302,7 +302,7 @@ extern s32 modelInfoTable[];
  * The first relocated descriptor pointer becomes modelInfoTable[modelIndex].
  * See docs/evidence/assets/naming/actor_representation_asset_semantics.md.
  */
-s32 func_1503D774(s32 modelIndex, void *arg1) {
+s32 modelLoadCharacterDefaults(s32 modelIndex, void *arg1) {
     u32 sp2C;
     s32 *v;
 
@@ -436,7 +436,7 @@ s32 func_1503DA9C(u8 *actor, s32 modelIndex, s32 arg2, s32 loadTextures) {
             func_150028BC(modelIndex);
         }
         if (loadTextures != 0 && modelTextureEntryCounts[modelIndex] != 0 && *(u32 *)modelTextureEntries[modelIndex] < 0x10000000U) {
-            result = func_1503DC3C(modelIndex);
+            result = modelLoadDescriptorFlatTextures(modelIndex);
             for (i = 0; i < modelDisplayListCounts[modelIndex]; i++) {
                 dl = (u32 *)modelDisplayLists[modelIndex][i];
                 func_1510CE60((s32)dl, 0, 0, 0x3E, 0);
@@ -461,7 +461,7 @@ typedef struct Game6A3D0Entry {
     s32 extra;
 } Game6A3D0Entry;
 
-s32 func_1503DC3C(s32 modelIndex) {
+s32 modelLoadDescriptorFlatTextures(s32 modelIndex) {
     Game6A3D0Entry *entry;
     u16 *count;
     u8 **table;

@@ -13,7 +13,7 @@
  * TODO: Implement these source-unit functions:
  * - gfxValidateDisplayList
  * - func_15040A78
- * - func_15040CC8
+ * - gfxDumpDisplayListContext
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -25,7 +25,7 @@ extern u8 displayListDrawnSincePipeSync;
 extern u8 displayListCallDepth;
 void gfxValidateDisplayList(u32 *, u32, u32 *);
 
-void func_15040350(s32 displayList, s32 end) {
+void gfxValidateDisplayListRoot(s32 displayList, s32 end) {
     s32 i;
 
     displayListDrawnSincePipeSync = displayListTextureImage[0] = 0;
@@ -40,10 +40,10 @@ extern s32 activityCode;
 extern u8 drawBufferIndex;
 void func_10007DA0(void);
 void func_150AD770(void);
-void func_15040CC8(s32);
-s32 func_15040754(u32 *);
-s32 func_1504082C(u32 *);
-s32 func_150408CC(s32 *);
+void gfxDumpDisplayListContext(s32);
+s32 gfxCheckVertexLoad(u32 *);
+s32 gfxCheckTriangle(u32 *);
+s32 gfxCheckDisplayListCall(s32 *);
 
 /* Walks an F3DEX2 display list (to G_ENDDL, or up to `end` when it is non-zero), checking it. */
 void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
@@ -62,13 +62,13 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
                 u32 seg;
 
                 addr = cmd[1];
-                error = func_150408CC((s32 *)cmd);
+                error = gfxCheckDisplayListCall((s32 *)cmd);
                 seg = (addr >> 24) & 0xF;
                 addr &= 0xFFFFFF;
                 addr += displayListSegmentBases[seg];
                 addr |= K0BASE;
                 if (++displayListCallDepth == 20) {
-                    func_15040CC8((s32)cmd);
+                    gfxDumpDisplayListContext((s32)cmd);
                     activityCode = 0xC00005B;
                     func_150AD770();
                 }
@@ -76,7 +76,7 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
             if (addr > K0BASE && addr < K1BASE && !(addr & 7)) {
                 gfxValidateDisplayList((u32 *)addr, 0, cmd);
             } else {
-                func_15040CC8((s32)cmd);
+                gfxDumpDisplayListContext((s32)cmd);
                 activityCode = 0xC00005B;
                 func_150AD770();
                 drawBufferIndex = 1 - drawBufferIndex;
@@ -120,11 +120,11 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
             displayListDrawnSincePipeSync = 1;
             break;
         case G_TRI1:
-            error = func_1504082C(cmd);
+            error = gfxCheckTriangle(cmd);
             displayListDrawnSincePipeSync = 1;
             break;
         case G_VTX:
-            error = func_15040754(cmd);
+            error = gfxCheckVertexLoad(cmd);
             break;
         case (s8)G_SETTIMG:
             displayListTextureImage[0] = cmd[1];
@@ -196,7 +196,7 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
             break;
         }
         if (needsPipeSync && displayListDrawnSincePipeSync) {
-            func_15040CC8((s32)cmd);
+            gfxDumpDisplayListContext((s32)cmd);
             displayListDrawnSincePipeSync = 0;
             activityCode = 0xC00005B;
             func_150AD770();
@@ -206,7 +206,7 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
         }
         if (error) {
             error = 0;
-            func_15040CC8((s32)cmd);
+            gfxDumpDisplayListContext((s32)cmd);
             activityCode = 0xC00005B;
             func_150AD770();
             drawBufferIndex = 1 - drawBufferIndex;
@@ -217,7 +217,7 @@ void gfxValidateDisplayList(u32 *displayList, u32 end, u32 *parent) {
     }
 }
 
-s32 func_1504072C(s32 address) {
+s32 isAddressMisaligned(s32 address) {
     if (address & 7) {
         return 1;
     }
@@ -226,14 +226,14 @@ s32 func_1504072C(s32 address) {
 void func_15040748(s32 unused) {
 
 }
-s32 func_15040754(u32 *cmd) {
+s32 gfxCheckVertexLoad(u32 *cmd) {
     s32 a = (cmd[0] >> 1) & 0x7F;
     s32 b = (cmd[0] >> 12) & 0xFF;
     a -= b;
     if (a < 0) {
         return 1;
     }
-    return func_1504072C(cmd[1]);
+    return isAddressMisaligned(cmd[1]);
 }
 void func_150407A0(void) {
 
@@ -260,7 +260,7 @@ void func_15040814(s32 unused) {
 }
 void func_15040820(s32 unused) {
 }
-s32 func_1504082C(u32 *cmd) {
+s32 gfxCheckTriangle(u32 *cmd) {
     u32 hi = (*cmd >> 16) & 0xFF;
     u32 mid = (*cmd >> 8) & 0xFF;
     u32 lo = *cmd & 0xFF;
@@ -286,8 +286,8 @@ void func_150408B4(s32 unused) {
 }
 void func_150408C0(s32 unused) {
 }
-s32 func_150408CC(s32 *cmd) {
-    return func_1504072C(cmd[1]);
+s32 gfxCheckDisplayListCall(s32 *cmd) {
+    return isAddressMisaligned(cmd[1]);
 }
 void func_150408F0(s32 unused) {
 }
@@ -478,7 +478,7 @@ void func_15040A78(u32 start, u32 from, u32 to) {
     }
 }
 
-void func_15040CC8(s32 arg0) {
+void gfxDumpDisplayListContext(s32 arg0) {
     s32 i;
 
     for (i = 0; i < 16; i++) {

@@ -6,8 +6,8 @@
 #ifndef PROTO_SKIP_func_1507C8E0
 void func_1507C8E0(struct127 *, s32);
 #endif
-#ifndef PROTO_SKIP_func_1507C8FC
-void func_1507C8FC(void);
+#ifndef PROTO_SKIP_playersUpdateDeathStates
+void playersUpdateDeathStates(void);
 #endif
 #ifndef PROTO_SKIP_func_1507CD0C
 void func_1507CD0C(struct127 *);
@@ -54,7 +54,7 @@ void func_1507DFE4(s32, s32);
 #ifndef PROTO_SKIP_func_1507E114
 s32 func_1507E114(s32);
 #endif
-#ifndef PROTO_SKIP_func_1507E1D0
-void func_1507E1D0(struct127 *, f32 *, f32 *, f32 *);
+#ifndef PROTO_SKIP_playerGetFocusPoint
+void playerGetFocusPoint(struct127 *, f32 *, f32 *, f32 *);
 #endif
 #endif

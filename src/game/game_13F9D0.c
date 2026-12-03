@@ -344,7 +344,7 @@ void func_15112A80(s32 arg0) {
     }
 }
 
-void func_15113180(void) {
+void placedObjectsMarkUpdatable(void) {
     s32 index;
 
     for (index = 0; index < placedObjectCount; index++) {
@@ -358,7 +358,7 @@ void func_15113180(void) {
 
 Gfx *func_151733D8(Gfx *, s32);
 Gfx *func_1515E544(Gfx *, s32, u8, u8, void *);
-Gfx *func_151137D4(Gfx *, PlacedObject *, Mtx *, s32, s32, s32);
+Gfx *placedObjectDraw(Gfx *, PlacedObject *, Mtx *, s32, s32, s32);
 extern Mtx **placedObjectMatrixBuffers[];
 extern u8 identityMtx;
 extern u8 D_800D9BD0[];
@@ -372,10 +372,10 @@ void func_150A7CB0(Matrix4, f32, f32, f32);
 void func_150A7A48(Matrix4, Matrix4, Matrix4);
 void func_150A8050(Matrix4, f32, f32, f32);
 void func_150442C0(Matrix4, f32, f32, f32);
-void func_1511490C(Matrix4, PlacedObject *);
+void placedObjectBuildTransform(Matrix4, PlacedObject *);
 extern Matrix4 D_800DBF08[];
 
-void func_15113218(void) {
+void placedObjectsBuildMatrices(void) {
     s32 index;
     PlacedObject *object;
     s32 attachKind;
@@ -402,7 +402,7 @@ void func_15113218(void) {
                 continue;
             }
             if (attachKind < 3) {
-                func_1511490C(matrix, object);
+                placedObjectBuildTransform(matrix, object);
                 func_150A7790(matrix, *placedObjectMatrixBuffers[drawBufferIndex] + (*viewDrawLists[view])[index].objectIndex);
             } else if (attachKind > 100 && attachKind < 125) {
                 actor = (struct127 *)((attachKind - 100) * sizeof(struct127) + (s32)actors); // FAKE: integer-address actor pointer; &actors[attachKind - 100] and actors + (attachKind - 100) fold -100 * 0x32C into the load displacements
@@ -434,7 +434,7 @@ void func_15113218(void) {
 }
 
 
-Gfx *func_151135C4(Gfx *gdl, s32 pass, s16 view) {
+Gfx *placedObjectsDrawView(Gfx *gdl, s32 pass, s16 view) {
     s32 pad;
     s32 passFlags;
     s32 index;
@@ -450,7 +450,7 @@ Gfx *func_151135C4(Gfx *gdl, s32 pass, s16 view) {
     gdl = func_1515E544(gdl, D_800D9E10[view], D_800D9E20, D_800D9E21,
                         D_800D9BD0 + view * 0x10 + drawBufferIndex * 8);
     for (index = 0; index < D_800DBEE8[view]; index++) {
-        gdl = func_151137D4(
+        gdl = placedObjectDraw(
             gdl,
             &placedObjects[(*viewDrawLists[view])[index].objectIndex],
             *placedObjectMatrixBuffers[drawBufferIndex] + (*viewDrawLists[view])[index].objectIndex,
@@ -465,7 +465,7 @@ Gfx *func_151135C4(Gfx *gdl, s32 pass, s16 view) {
 Gfx *func_1511FC2C(Gfx *, f32, f32, f32, f32, s32);
 Gfx *func_1511FC44(Gfx *, f32, f32, f32, s32);
 Gfx *func_1510CDB8(Gfx *, s32, s32, s32);
-Gfx *func_1510D8C0(Gfx *, PlacedObject *);
+Gfx *placedObjectEmitTextureBindings(Gfx *, PlacedObject *);
 Gfx *func_150CF5E8(Gfx *);
 Gfx *func_150A50C0(s32, Gfx *, Matrix4, s32, s32, s32);
 extern u8 D_80083D40[];
@@ -473,7 +473,7 @@ extern u8 D_80083EC0[];
 extern Gfx *gfxListBuffers[];
 extern s32 gfxListCommandLimit;
 
-Gfx *func_151137D4(Gfx *gdl, PlacedObject *object, Mtx *mtx, s32 view, s32 unused, s32 passFlags) {
+Gfx *placedObjectDraw(Gfx *gdl, PlacedObject *object, Mtx *mtx, s32 view, s32 unused, s32 passFlags) {
     s32 alpha;
     Gfx *start;
     s32 overflow;
@@ -517,7 +517,7 @@ Gfx *func_151137D4(Gfx *gdl, PlacedObject *object, Mtx *mtx, s32 view, s32 unuse
         { Gfx *command = gdl++; command->words.w0 = 0xD9BFFFFF; command->words.w1 = 0; }
     }
     { Gfx *command = gdl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x20000; }
-    gdl = func_1510D8C0(func_1510CDB8(gdl, 0xFF, alpha, view), object);
+    gdl = placedObjectEmitTextureBindings(func_1510CDB8(gdl, 0xFF, alpha, view), object);
     if (passFlags == 0) {
         { Gfx *command = gdl++; command->words.w0 = 0xD9FFFFFF; command->words.w1 = 0x110000; }
     }
@@ -542,7 +542,7 @@ Gfx *func_151137D4(Gfx *gdl, PlacedObject *object, Mtx *mtx, s32 view, s32 unuse
 }
 void *func_1510D970(s32, PlacedObject *, s32, s32, s32);
 
-void func_15113C88(void) {
+void placedObjectsUpdateEffects(void) {
     s32 player;
     s32 blocked;
     s32 index;
@@ -593,7 +593,7 @@ typedef struct Game13F9D0Group {
 
 extern Game13F9D0Group *descriptorGroups;
 
-void func_15113E54(s32 unused) {
+void placedObjectsRunUpdates(s32 unused) {
     s16 originX;
     s16 originY;
     s16 originZ;
@@ -648,7 +648,7 @@ extern u32 *placedObjectActorMasks;
  * Require flag 0x80; -1 accepts that flag without consulting the actor mask.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-s32 func_15114050(PlacedObject *placedObject, s32 actorIndexOrAny) {
+s32 placedObjectTestActorMask(PlacedObject *placedObject, s32 actorIndexOrAny) {
     if (placedObject->flags & 0x80) {
         if (actorIndexOrAny == -1) {
             return 1;
@@ -664,7 +664,7 @@ s32 func_15114050(PlacedObject *placedObject, s32 actorIndexOrAny) {
  * Require flag 0x80 and scan bits 0..31; zero also represents no set bit.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-s32 func_151140C4(PlacedObject *placedObject) {
+s32 placedObjectFirstActorMaskIndex(PlacedObject *placedObject) {
     s32 actorIndex;
 
     actorIndex = 0;
@@ -677,9 +677,9 @@ s32 func_151140C4(PlacedObject *placedObject) {
     }
     return 0;
 }
-void func_1511473C(struct127 *, s32);
+void placedObjectCarryActor(struct127 *, s32);
 
-void func_15114188(void) {
+void placedObjectsDispatchActorCallbacks(void) {
     s32 index;
     s32 bit;
     struct127 *actor;
@@ -696,7 +696,7 @@ void func_15114188(void) {
                     }
                     if ((placedObjects[index].flags & 4) == 4 &&
                         !(placedObjects[index].flags & 8)) {
-                        func_1511473C(actor, index);
+                        placedObjectCarryActor(actor, index);
                     }
                 }
             }
@@ -708,7 +708,7 @@ void func_15114188(void) {
 void func_15048190(Matrix4, f32, f32, f32, f32);
 void matrixTransformPoint(Matrix4, f32, f32, f32, f32 *, f32 *, f32 *);
 
-void func_15114348(s32 objectIndex, f32 *x, f32 *y, f32 *z) {
+void placedObjectMovePoint(s32 objectIndex, f32 *x, f32 *y, f32 *z) {
     f32 dx;
     f32 dy;
     f32 dz;
@@ -763,11 +763,11 @@ void func_15114348(s32 objectIndex, f32 *x, f32 *y, f32 *z) {
 extern f32 D_800A2F60;
 extern u16 actorPlacedObjectIndexPlusOne[];
 
-void func_1511473C(struct127 *actor, s32 objectIndex) {
+void placedObjectCarryActor(struct127 *actor, s32 objectIndex) {
     if (actor == NULL || objectIndex >= placedObjectCount) {
         return;
     }
-    func_15114348(objectIndex, &actor->x_position, &actor->y_position, &actor->z_position);
+    placedObjectMovePoint(objectIndex, &actor->x_position, &actor->y_position, &actor->z_position);
     actor->movingAngle += placedObjects[objectIndex].spinY * D_800A2F60;
     if ((actor->unk137 != 0) && ((objectIndex + 1) == actorPlacedObjectIndexPlusOne[actor - actors])) {
         actor->unk7A = actor->movingAngle;
@@ -779,7 +779,7 @@ void func_1511473C(struct127 *actor, s32 objectIndex) {
  * Compose placement-derived X/Y/Z rotations, expressed in degrees.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-void func_151148A8(Matrix4 orientation, PlacedObject *object) {
+void placedObjectBuildOrientation(Matrix4 orientation, PlacedObject *object) {
     Matrix4 xzRotation;
 
     func_150A8050(orientation, 0.0f, object->rotationYDegrees, 0.0f);
@@ -791,10 +791,10 @@ void func_151148A8(Matrix4 orientation, PlacedObject *object) {
  * Add the vertical offset to Y; pass the placement scale floats to the scale matrix.
  * See docs/evidence/assets/naming/placed_object_helper_semantics.md.
  */
-void func_1511490C(Matrix4 transform, PlacedObject *placedObject) {
+void placedObjectBuildTransform(Matrix4 transform, PlacedObject *placedObject) {
     Matrix4 scaleMatrix;
 
-    func_151148A8(transform, placedObject);
+    placedObjectBuildOrientation(transform, placedObject);
     transform[3][0] = placedObject->position[0];
     transform[3][1] = placedObject->position[1] + placedObject->verticalOffset;
     transform[3][2] = placedObject->position[2];
@@ -825,7 +825,7 @@ extern s32 D_800DBEFC;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_13F9D0/func_15114A1C.s")
 
-void func_15114B94(u32 index) {
+void placedObjectDelete(u32 index) {
     u32 groupedStart;
 
     if (index < placedObjectCount) {

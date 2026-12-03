@@ -5,7 +5,7 @@
 #ifndef PROTO_SKIP_func_15004E00
 void func_15004E00(void);
 #endif
-#ifndef PROTO_SKIP_func_15004E80
-void func_15004E80(void);
+#ifndef PROTO_SKIP_actorMatricesAllocate
+void actorMatricesAllocate(void);
 #endif
 #endif

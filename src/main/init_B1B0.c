@@ -220,7 +220,7 @@ extern s32 sequenceEventFlags;
 extern s32 currentLevel;
 void func_800085B8(u8, s32, u8);
 void func_800088F0(u8, s32, s32);
-void func_80008790(u8, s32, u8, s32);
+void sequenceChannelsFadeVolume(u8, s32, u8, s32);
 void soundFilterRequest(s32);
 s32 func_8000E704(s32, s32, s32);
 
@@ -238,9 +238,9 @@ s32 func_8000B638(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
         if (callbackState == 0) {
             func_800088F0(((u8 *)&channel)[3], 0x8000, 1);
             if (currentLevel == 1 || currentLevel == 0xC) {
-                func_80008790(channel, 0x7000, 0, 0);
+                sequenceChannelsFadeVolume(channel, 0x7000, 0, 0);
             } else if (currentLevel != 7) {
-                func_80008790(channel, 0xCA, 0, 0);
+                sequenceChannelsFadeVolume(channel, 0xCA, 0, 0);
             }
             func_800085B8(channel, 0xF, 1);
         }
@@ -248,9 +248,9 @@ s32 func_8000B638(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     } else if (callbackState != 0) {
         func_800088F0(channel, 0x8000, 0);
         if (currentLevel == 1 || currentLevel == 0xC) {
-            func_80008790(channel, 0x7000, 0xFF, 0);
+            sequenceChannelsFadeVolume(channel, 0x7000, 0xFF, 0);
         } else if (currentLevel != 7) {
-            func_80008790(channel, 0xCA, 0xFF, 0);
+            sequenceChannelsFadeVolume(channel, 0xCA, 0xFF, 0);
         }
         func_800085B8(channel, 0xF, 0);
         callbackState = 0;
@@ -366,15 +366,15 @@ s32 func_8000BBE8(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     }
     return callbackState;
 }
-u8 func_80008A4C(u8, u8);
+u8 sequenceGetChannelFadeVolume(u8, u8);
 void func_850C851C(s32);
 
 s32 func_8000BC28(s32 callbackState, u8 channel, s32 unusedX, s32 unusedY) {
     s32 value;
     u8 first;
 
-    first = func_80008A4C(channel, 0);
-    value = func_80008A4C(channel, 6) + first + 1;
+    first = sequenceGetChannelFadeVolume(channel, 0);
+    value = sequenceGetChannelFadeVolume(channel, 6) + first + 1;
     if (value >= 0x100) {
         value = 0xFF;
     } else if (value < 0x10) {
@@ -395,7 +395,6 @@ extern f32 D_8002C234;
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 s32 func_850A29C8(s32, s32);
-void func_80008790(u8, s32, u8, s32);
 void func_8000886C(u8, s32, u8);
 
 s32 func_8000BCBC(s32 callbackState, s32 channel, f32 x, f32 y, f32 z) {
@@ -403,7 +402,7 @@ s32 func_8000BCBC(s32 callbackState, s32 channel, f32 x, f32 y, f32 z) {
     u8 volume;
 
     if (callbackState == 0) {
-        func_80008790(((u8 *)&channel)[3], 3, 0x10, 0);
+        sequenceChannelsFadeVolume(((u8 *)&channel)[3], 3, 0x10, 0);
         func_8000886C(channel, 4, 0);
         callbackState = 1;
     } else if (currentLevel == 0x13) {
@@ -433,7 +432,7 @@ s32 func_8000BCBC(s32 callbackState, s32 channel, f32 x, f32 y, f32 z) {
         } else {
             volume = 0;
         }
-        if (volume != func_80008A4C(channel, 2)) {
+        if (volume != sequenceGetChannelFadeVolume(channel, 2)) {
             func_8000886C(channel, 4, volume);
         }
     }
@@ -545,7 +544,6 @@ s32 func_8000BF60(u32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
 extern u8 D_800C35E8;
 extern u8 D_800C35EA;
 void func_85178EFC(s32);
-void func_80008790(u8, s32, u8, s32);
 void func_8000886C(u8, s32, u8);
 void func_80008F24(u8);
 
@@ -576,13 +574,13 @@ s32 func_8000C350(s32 callbackState, u8 channel, s32 unusedX, s32 unusedY) {
     } else if (id != D_80041F08) {
         switch (D_80041F08) {
         case 1:
-            func_80008790(channel, 0x1E, 0, 0);
-            func_80008790(channel, 1, 0x40, 0);
+            sequenceChannelsFadeVolume(channel, 0x1E, 0, 0);
+            sequenceChannelsFadeVolume(channel, 1, 0x40, 0);
             break;
         case 2:
-            func_80008790(channel, 0x18, 0xFF, 0);
-            func_80008790(channel, 6, 0, 0);
-            func_80008790(channel, 1, 1, 0);
+            sequenceChannelsFadeVolume(channel, 0x18, 0xFF, 0);
+            sequenceChannelsFadeVolume(channel, 6, 0, 0);
+            sequenceChannelsFadeVolume(channel, 1, 1, 0);
             break;
         }
         callbackState = D_80041F08 | 0x80;
@@ -658,7 +656,7 @@ s32 sequenceCallbackEventTracks(s32 callbackState, u8 channel, f32 x, f32 y, f32
         if (upper < fade) {
             fade -= upper;
         } else {
-            func_80008790(((u8 *)&channel)[0], 0xC0, 0, 0x5A);
+            sequenceChannelsFadeVolume(((u8 *)&channel)[0], 0xC0, 0, 0x5A);
             fade = 0;
         }
     }
@@ -752,7 +750,6 @@ s32 sequenceCallbackFadeInNearPoint(s32 callbackState, s32 channel, s32 unusedX,
     }
     return value | 0x80000000;
 }
-void func_80008790(u8, s32, u8, s32);
 
 s32 func_8000CAE4(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
     s32 bit2;
@@ -771,7 +768,7 @@ s32 func_8000CAE4(s32 callbackState, s32 channel, s32 unusedX, s32 unusedY) {
         callbackState = 0;
     }
     if (bit2 == 0) {
-        func_80008790((u8)channel, 0x1000, 0, 1);
+        sequenceChannelsFadeVolume((u8)channel, 0x1000, 0, 1);
         bit2 = 2;
     }
     return bit2 | callbackState;
@@ -805,7 +802,7 @@ void sequenceSetDuckScale(s32 target, s32 duration, s32 channelMask) {
         }
     }
 }
-void func_80008988(u8, s32, s32);
+void sequenceUpdateChannelMask(u8, s32, s32);
 void func_80008EE0(u8, s32);
 
 void sequenceChannelApplyVolume(s32 channel) {
@@ -819,9 +816,9 @@ void sequenceChannelApplyVolume(s32 channel) {
                  * record->target >> 15;
         if (value != record->current) {
             if (record->current == 0) {
-                func_80008988((u8)channel, record->zeroVolumeMask ^ 0xFFFF, 1);
+                sequenceUpdateChannelMask((u8)channel, record->zeroVolumeMask ^ 0xFFFF, 1);
             } else if (value == 0) {
-                func_80008988((u8)channel, record->zeroVolumeMask ^ 0xFFFF, 0);
+                sequenceUpdateChannelMask((u8)channel, record->zeroVolumeMask ^ 0xFFFF, 0);
             }
             record->current = value;
             func_80008EE0((u8)channel, value);
@@ -994,9 +991,9 @@ void func_8000CEAC(s32 arg0) {
 s32 sequenceCueBitsReached(u8, SequenceRecordState *);
 void sequenceRecordEnqueue(SequenceRecordState *, SequenceRecordState *);
 void func_80008C6C(u8, u8);
-void func_80008660(u8, u8, u8, s32);
+void sequenceChannelFadeVolume(u8, u8, u8, s32);
 void func_80008C04(u8, u8, s32);
-s32 func_80008CE8(u8, s32);
+s32 sequenceStart(u8, s32);
 
 void sequenceChannelUpdate(s32 channelId, f32 x, f32 y, f32 z) {
     s32 status;
@@ -1053,7 +1050,7 @@ void sequenceChannelUpdate(s32 channelId, f32 x, f32 y, f32 z) {
                     sequenceClearOwnerRefs(*slot);
                     child = (*slot)->queued;
                     if (child->id > 0) {
-                        if (func_80008CE8(channel, child->id) == -1) {
+                        if (sequenceStart(channel, child->id) == -1) {
                             (*slot)->queued->owner = 0;
                             (*slot)->queued->startMask = 0;
                             sequenceRecordEnqueue((*slot)->queued, 0);
@@ -1085,7 +1082,7 @@ void sequenceChannelUpdate(s32 channelId, f32 x, f32 y, f32 z) {
                             i = 0;
                             do {
                                 if ((*slot)->trackVolume[i] != 0) {
-                                    func_80008660(channel, (u8)i, (*slot)->trackVolume[i], 1);
+                                    sequenceChannelFadeVolume(channel, (u8)i, (*slot)->trackVolume[i], 1);
                                     (*slot)->trackVolume[i] = 0;
                                 }
                                 i++;
@@ -1597,7 +1594,7 @@ s32 sequenceSetTrackVolumePercent(s32 id, s32 percent, s32 trackMask, s32 fade) 
                 func_8000886C(((u8 *)record)[3], trackMask, percent);
                 return 1;
             }
-            func_80008790(((u8 *)record)[3], trackMask, percent, fade);
+            sequenceChannelsFadeVolume(((u8 *)record)[3], trackMask, percent, fade);
             return 1;
         }
         if (percent == 0) {

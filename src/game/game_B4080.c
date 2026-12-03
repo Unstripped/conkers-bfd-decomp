@@ -55,7 +55,7 @@ f32 pathNodeDistance(s32 nodeA, s32 nodeB) {
 void func_15086C68(void) {
 
 }
-s32 func_150A3194(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 scenePointFindAtPoint(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void func_15086C70(s32 node) {
     s32 offset;
@@ -65,7 +65,7 @@ void func_15086C70(s32 node) {
     offset = node * 0x10;
     entry = pathNodes + offset;
     z = *(s16 *)(entry + 4);
-    func_150A3194(3, 0xB, *(s16 *)entry, *(s16 *)(entry + 2), z);
+    scenePointFindAtPoint(3, 0xB, *(s16 *)entry, *(s16 *)(entry + 2), z);
 }
 extern s16 pathNodeCount;
 
@@ -92,7 +92,7 @@ s32 findPathNodeById(s32 id) {
     }
     return 0xFF;
 }
-u8 func_15085DA8(f32);
+u8 pathGroupAtHeight(f32);
 
 #if 0 /* CONKER_DEFERRED_CANDIDATE func_15086D94 CURRENT (7578) */
 f32 func_15086D94(f32 arg0, f32 arg1, volatile f32 arg2, volatile f32 arg3, f32 arg4) {
@@ -125,7 +125,7 @@ f32 func_15086D94(f32 arg0, f32 arg1, volatile f32 arg2, volatile f32 arg3, f32 
     u8 *temp_t2;
     u8 *var_t1;
 
-    temp_v0 = func_15085DA8(arg1);
+    temp_v0 = pathGroupAtHeight(arg1);
     var_t3 = 0;
     sp50 = 100.0f;
     if (pathNodeCount > 0) {
@@ -2145,7 +2145,7 @@ void descriptorGroupClear(u32 index) {
     }
 }
 void proximitySphereRemove(s32);
-void func_15114B94(u32);
+void placedObjectDelete(u32);
 
 
 void descriptorGroupRemoveByKey(u16 type, u16 id) {
@@ -2162,7 +2162,7 @@ void descriptorGroupRemoveByKey(u16 type, u16 id) {
                     operand = ((GameB4080Group *)descriptorGroups)[i].entries[j] & 0xFFF;
                     switch (((GameB4080Group *)descriptorGroups)[i].entries[j] >> 12) {
                     case 2:
-                        func_15114B94(operand);
+                        placedObjectDelete(operand);
                         break;
                     case 3:
                         proximitySphereRemove(operand);

@@ -22,7 +22,7 @@ void func_150EB430(Vec3f *arg0, Vec3f *arg1, void *arg2) {
     sp1C[2] = arg0->z + temp_a3->z;
     func_150EB484(arg0, sp1C, arg2);
 }
-void func_150A2864(u32, s32);
+void scenePointSetDisabled(u32, s32);
 void *findActorByUniqueId(u8);
 s32 func_150A34B0();
 void func_150EBC80(void *, u8, s32);
@@ -39,7 +39,7 @@ s32 func_150EB484(Vec3f *arg0, f32 *arg1, void *arg2) {
         for (i = 0; i < 4; i++) {
             id = D_80088AA0[i];
             if (func_150A34B0(id * 0x34 + scenePointTable, arg0, arg1, arg2) != 0) {
-                func_150A2864(id, 1);
+                scenePointSetDisabled(id, 1);
                 *(s32 *)(spawned + 0x2E8) = i + 1;
                 func_150EBC80(id * 0x34 + scenePointTable, 0xFF, 1);
                 return 1;
