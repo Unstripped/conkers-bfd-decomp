@@ -264,3 +264,5 @@
 {"type": "unit", "t": "2026-12-03T14:34:43Z", "unit": "2026-12-02: cleanup Cleanfunc_151C899C", "commit": "7a9f5b538f5f8d3a3375878c377734b0a79218c8"}
 {"type": "unit", "t": "2026-12-03T14:44:50Z", "unit": "2026-12-02: cleanup Cleanfunc_1506AB7C", "commit": "628eb8c5bc953689edc2d3308f47581fd143d633"}
 {"type": "unit", "t": "2026-12-03T14:55:46Z", "unit": "2026-12-02: cleanup Cleanfunc_151CEC10", "commit": "f871a7f76ac21b184e0d4577c4283b3bc060ef39"}
+{"type": "unit", "t": "2026-12-03T15:13:04Z", "unit": "2026-12-02: cleanup Cleanfunc_15123568", "commit": "882e2cbada0056246bdd4375a60bf308c8ad8dc3"}
+{"type": "unit", "t": "2026-12-03T15:22:25Z", "unit": "2026-12-02: continue unit close carry", "commit": "501e1d471c3ddc1624769bb90e45a0e9e7539c45"}
