@@ -17,7 +17,7 @@ void func_100226F0(void *, s32);
 void func_15191B8C(void *, u8);
 u8 func_151D8E20(void);
 
-void *func_15190770(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
+void *func_15190770(void *arg0, s32 extraSize, u8 arg2, s32 arg3) {
     void *result;
     struct {
         void *field_0;
@@ -27,7 +27,7 @@ void *func_15190770(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
     data.field_0 = *(void **)arg0;
     data.field_4 = *(u8 *)((u8 *)*(void **)arg0 + 0x3B);
     func_15191B8C(&data, 0xE);
-    result = func_15167A68(0x20, arg3, arg1 + 0x300, 1, arg2, 1);
+    result = func_15167A68(0x20, arg3, extraSize + 0x300, 1, arg2, 1);
     if (result == 0) {
         return 0;
     }
@@ -41,32 +41,32 @@ void *func_15190770(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
     return result;
 }
 void func_15191400(u8 *);
-void func_15190840(void *arg0) {
-    func_15191400(arg0);
-    effectNodeDestroyDefault(arg0);
+void func_15190840(void *effect) {
+    func_15191400(effect);
+    effectNodeDestroyDefault(effect);
 }
 
-void func_1519086C(void *arg0) {
-    func_15191400(arg0);
-    effectNodeFree(arg0);
+void func_1519086C(void *effect) {
+    func_15191400(effect);
+    effectNodeFree(effect);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1BDC20/func_15190898.s")
 /* Call context: byteAngleSin: unique active project prototype */
 extern s32 frameTicks;
 
-s32 func_15190F9C(u8 *arg0) {
+s32 func_15190F9C(u8 *effect) {
     u8 angle;
     f32 second;
     f32 first;
-    u8 *state = arg0 + 0x110;
+    u8 *state = effect + 0x110;
 
-    arg0[0x131] += *(s8 *)(arg0 + 0x133) * frameTicks;
-    arg0[0x132] += *(s8 *)(arg0 + 0x134) * frameTicks;
-    angle = arg0[0x131] - 0x40;
+    effect[0x131] += *(s8 *)(effect + 0x133) * frameTicks;
+    effect[0x132] += *(s8 *)(effect + 0x134) * frameTicks;
+    angle = effect[0x131] - 0x40;
     first = byteAngleSin(angle);
     second = byteAngleSin(state[0x22] - 0x40);
-    *(f32 *)(arg0 + 0x2C) += ((*(f32 *)(state + 0x28) + *(f32 *)(state + 0x30) * first) - *(f32 *)(arg0 + 0x2C)) * 0.5f;
-    *(f32 *)(arg0 + 0x30) += ((*(f32 *)(state + 0x2C) + *(f32 *)(state + 0x34) * second) - *(f32 *)(arg0 + 0x30)) * 0.5f;
+    *(f32 *)(effect + 0x2C) += ((*(f32 *)(state + 0x28) + *(f32 *)(state + 0x30) * first) - *(f32 *)(effect + 0x2C)) * 0.5f;
+    *(f32 *)(effect + 0x30) += ((*(f32 *)(state + 0x2C) + *(f32 *)(state + 0x34) * second) - *(f32 *)(effect + 0x30)) * 0.5f;
     return 1;
 }
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
@@ -77,7 +77,7 @@ f32 sqrtf(f32);
 extern f32 D_800A8018, frameDeltaInverse;
 extern u8 cameraAngleSine[], cameraAngleCosine[];
 
-void *func_1519108C(u8 *arg0, s16 arg1) {
+void *func_1519108C(u8 *effect, s16 viewIndex) {
     void *vertices;
     void *base;
     f32 cosine;
@@ -92,48 +92,48 @@ void *func_1519108C(u8 *arg0, s16 arg1) {
     f32 angle;
     u8 fresh;
 
-    doubleBufferAcquire(arg0 + 0x100, arg1, 0x40, &vertices, &fresh);
+    doubleBufferAcquire(effect + 0x100, viewIndex, 0x40, &vertices, &fresh);
     base = vertices;
     if (vertices != 0) {
         if (fresh != 0) {
-            func_10022EC0(((void **)(arg0 + 0x100))[arg1], arg0 + 0xC0, 0x40U);
-            func_10022EC0(((u8 **)(arg0 + 0x100))[arg1] + 0x40, arg0 + 0xC0, 0x40U);
+            func_10022EC0(((void **)(effect + 0x100))[viewIndex], effect + 0xC0, 0x40U);
+            func_10022EC0(((u8 **)(effect + 0x100))[viewIndex] + 0x40, effect + 0xC0, 0x40U);
         }
     } else {
         return 0;
     }
     sign = -1.0f;
-    x = (*(f32 *)(cameraAngleCosine + arg1 * 4) * (*(f32 *)(arg0 + 0x40) - *(f32 *)(arg0 + 0x34)) -
-         (*(f32 *)(arg0 + 0x48) - *(f32 *)(arg0 + 0x3C)) * *(f32 *)(cameraAngleSine + arg1 * 4)) * frameDeltaInverse;
+    x = (*(f32 *)(cameraAngleCosine + viewIndex * 4) * (*(f32 *)(effect + 0x40) - *(f32 *)(effect + 0x34)) -
+         (*(f32 *)(effect + 0x48) - *(f32 *)(effect + 0x3C)) * *(f32 *)(cameraAngleSine + viewIndex * 4)) * frameDeltaInverse;
     if (x < 0.0f) {
         sign = 1.0f;
         x = -x;
     }
-    angle = *(f32 *)(arg0 + 0x12C) * sqrtf(x);
+    angle = *(f32 *)(effect + 0x12C) * sqrtf(x);
     if (D_800A8018 < angle) angle = D_800A8018;
     angle *= sign;
     sine = func_15047D60(angle);
     cosine = func_15047C00(angle);
-    widthCos = *(f32 *)(arg0 + 0x2C) * cosine;
-    widthSin = *(f32 *)(arg0 + 0x2C) * sine;
-    heightCos = *(f32 *)(arg0 + 0x30) * cosine;
-    heightSin = *(f32 *)(arg0 + 0x30) * sine;
+    widthCos = *(f32 *)(effect + 0x2C) * cosine;
+    widthSin = *(f32 *)(effect + 0x2C) * sine;
+    heightCos = *(f32 *)(effect + 0x30) * cosine;
+    heightSin = *(f32 *)(effect + 0x30) * sine;
     neg = -widthCos;
-    *(s16 *)vertices = (s32)(*(f32 *)(arg0 + 0x34) + *(f32 *)(cameraAngleCosine + arg1 * 4) * neg);
-    *(s16 *)((u8 *)vertices + 2) = (s32)(*(f32 *)(arg0 + 0x38) + widthSin);
-    *(s16 *)((u8 *)vertices + 4) = (s32)(*(f32 *)(arg0 + 0x3C) - *(f32 *)(cameraAngleSine + arg1 * 4) * neg);
+    *(s16 *)vertices = (s32)(*(f32 *)(effect + 0x34) + *(f32 *)(cameraAngleCosine + viewIndex * 4) * neg);
+    *(s16 *)((u8 *)vertices + 2) = (s32)(*(f32 *)(effect + 0x38) + widthSin);
+    *(s16 *)((u8 *)vertices + 4) = (s32)(*(f32 *)(effect + 0x3C) - *(f32 *)(cameraAngleSine + viewIndex * 4) * neg);
     *(s16 *)((u8 *)vertices + 6) = 0;
-    *(s16 *)((u8 *)vertices + 0x10) = (s32)(*(f32 *)(arg0 + 0x34) + *(f32 *)(cameraAngleCosine + arg1 * 4) * widthCos);
-    *(s16 *)((u8 *)vertices + 0x12) = (s32)(*(f32 *)(arg0 + 0x38) - widthSin);
-    *(s16 *)((u8 *)vertices + 0x14) = (s32)(*(f32 *)(arg0 + 0x3C) - *(f32 *)(cameraAngleSine + arg1 * 4) * widthCos);
+    *(s16 *)((u8 *)vertices + 0x10) = (s32)(*(f32 *)(effect + 0x34) + *(f32 *)(cameraAngleCosine + viewIndex * 4) * widthCos);
+    *(s16 *)((u8 *)vertices + 0x12) = (s32)(*(f32 *)(effect + 0x38) - widthSin);
+    *(s16 *)((u8 *)vertices + 0x14) = (s32)(*(f32 *)(effect + 0x3C) - *(f32 *)(cameraAngleSine + viewIndex * 4) * widthCos);
     *(s16 *)((u8 *)vertices + 0x16) = 0;
-    *(s16 *)((u8 *)vertices + 0x20) = (s32)(*(f32 *)(arg0 + 0x34) + *(f32 *)(cameraAngleCosine + arg1 * 4) * (widthCos - heightSin));
-    *(s16 *)((u8 *)vertices + 0x22) = (s32)(*(f32 *)(arg0 + 0x38) - widthSin - heightCos);
-    *(s16 *)((u8 *)vertices + 0x24) = (s32)(*(f32 *)(arg0 + 0x3C) - *(f32 *)(cameraAngleSine + arg1 * 4) * (widthCos - heightSin));
+    *(s16 *)((u8 *)vertices + 0x20) = (s32)(*(f32 *)(effect + 0x34) + *(f32 *)(cameraAngleCosine + viewIndex * 4) * (widthCos - heightSin));
+    *(s16 *)((u8 *)vertices + 0x22) = (s32)(*(f32 *)(effect + 0x38) - widthSin - heightCos);
+    *(s16 *)((u8 *)vertices + 0x24) = (s32)(*(f32 *)(effect + 0x3C) - *(f32 *)(cameraAngleSine + viewIndex * 4) * (widthCos - heightSin));
     *(s16 *)((u8 *)vertices + 0x26) = 0;
-    *(s16 *)((u8 *)vertices + 0x30) = (s32)(*(f32 *)(arg0 + 0x34) + *(f32 *)(cameraAngleCosine + arg1 * 4) * -(widthCos + heightSin));
-    *(s16 *)((u8 *)vertices + 0x32) = (s32)(*(f32 *)(arg0 + 0x38) + widthSin - heightCos);
-    *(s16 *)((u8 *)vertices + 0x34) = (s32)(*(f32 *)(arg0 + 0x3C) - *(f32 *)(cameraAngleSine + arg1 * 4) * -(widthCos + heightSin));
+    *(s16 *)((u8 *)vertices + 0x30) = (s32)(*(f32 *)(effect + 0x34) + *(f32 *)(cameraAngleCosine + viewIndex * 4) * -(widthCos + heightSin));
+    *(s16 *)((u8 *)vertices + 0x32) = (s32)(*(f32 *)(effect + 0x38) + widthSin - heightCos);
+    *(s16 *)((u8 *)vertices + 0x34) = (s32)(*(f32 *)(effect + 0x3C) - *(f32 *)(cameraAngleSine + viewIndex * 4) * -(widthCos + heightSin));
     *(s16 *)((u8 *)vertices + 0x36) = 0;
     return base;
 }
@@ -144,19 +144,19 @@ typedef struct {
     s16 range;
     u8 pad4[0x10];
 } Game1BDC20Delay;
-void func_15191400(u8 *arg0) {
+void func_15191400(u8 *effect) {
     s32 i;
     u8 **entry;
     Game1BDC20Delay *delay;
     u8 *state;
 
-    *(f32 *)(arg0 + 0x1C) = 0.0f;
-    *(s32 *)(arg0 + 0x20) = 0;
-    entry = *(u8 ***)(arg0 + 0x24);
+    *(f32 *)(effect + 0x1C) = 0.0f;
+    *(s32 *)(effect + 0x20) = 0;
+    entry = *(u8 ***)(effect + 0x24);
     for (i = 0; i < 0x3C; i++, entry += 3) {
         state = *entry + 0x110;
         if (*entry != 0) {
-            *(f32 *)(state + 0) = 0.0f;
+            *(f32 *)(state) = 0.0f;
             *(f32 *)(state + 4) = 0.0f;
             *(f32 *)(state + 8) = 0.0f;
             delay = (Game1BDC20Delay *)&D_800A9D40[state[0x20] * 0x14];
@@ -165,7 +165,7 @@ void func_15191400(u8 *arg0) {
             *(s32 *)(*entry + 0x58) |= 1;
         }
     }
-    func_100226F0(*(void **)(arg0 + 0x24), 0x2D0);
+    func_100226F0(*(void **)(effect + 0x24), 0x2D0);
 }
 s32 func_1514672C(f32 *);
 s32 collisionFindGround(f32 *, u16, f32, void *);
@@ -236,46 +236,46 @@ s32 func_15191520(u8 *arg0) {
 }
 #endif /* CONKER_DEFERRED_CANDIDATE func_15191520 */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1BDC20/func_15191520.s")
-s32 func_1519187C(void *arg0) {
+s32 func_1519187C(void *effect) {
     s16 temp_v0;
     s32 temp_lo;
 
-    temp_v0 = *(s16 *)((u8 *)arg0 + 0x1C);
-    if (temp_v0 < *(s16 *)((u8 *)arg0 + 0x124)) {
+    temp_v0 = *(s16 *)((u8 *)effect + 0x1C);
+    if (temp_v0 < *(s16 *)((u8 *)effect + 0x124)) {
         temp_lo = temp_v0;
-        temp_lo *= *(s16 *)((u8 *)arg0 + 0x126);
-        if (temp_lo < (s32) *(u8 *)((u8 *)arg0 + 0x5C)) {
-            *(u8 *)((u8 *)arg0 + 0x5C) = (u8) temp_lo;
+        temp_lo *= *(s16 *)((u8 *)effect + 0x126);
+        if (temp_lo < (s32) *(u8 *)((u8 *)effect + 0x5C)) {
+            *(u8 *)((u8 *)effect + 0x5C) = (u8) temp_lo;
         }
     }
     return 1;
 }
 
-void func_151918BC(void *arg0) {
-    u8 *temp_v1;
-    u8 *temp_a0;
-    u8 var_v0;
+void func_151918BC(void *effect) {
+    u8 *actor;
+    u8 *link;
+    u8 done;
 
-    temp_a0 = (u8 *)arg0 + 0x28;
-    temp_v1 = *(u8 **)temp_a0;
-    var_v0 = 0;
-    if (*(s32 *)temp_v1 == 0) {
-        var_v0 = 1;
-    } else if (temp_a0[4] != temp_v1[0x3B]) {
-        var_v0 = 1;
+    link = (u8 *)effect + 0x28;
+    actor = *(u8 **)link;
+    done = 0;
+    if (*(s32 *)actor == 0) {
+        done = 1;
+    } else if (link[4] != actor[0x3B]) {
+        done = 1;
     }
-    if (!var_v0 && (*(s32 *)(temp_v1 + 0x1D4) != 0)) {
-        if ((*(u8 *)((u8 *)arg0 + 0xD) & 1) != 0) {
-            *(s16 *)(temp_a0 + 6) = *(s16 *)((u8 *)arg0 + 0xE);
-            temp_a0[8] |= 1;
+    if (!done && (*(s32 *)(actor + 0x1D4) != 0)) {
+        if ((*(u8 *)((u8 *)effect + 0xD) & 1) != 0) {
+            *(s16 *)(link + 6) = *(s16 *)((u8 *)effect + 0xE);
+            link[8] |= 1;
         } else {
-            *(s16 *)(temp_a0 + 6) = 0x12C;
+            *(s16 *)(link + 6) = 0x12C;
         }
-        var_v0 = 1;
-        func_15190770(temp_a0, 0, *(u8 *)((u8 *)arg0 + 0xC), *(u8 *)((u8 *)arg0 + 1));
+        done = 1;
+        func_15190770(link, 0, *(u8 *)((u8 *)effect + 0xC), *(u8 *)((u8 *)effect + 1));
     }
-    if (var_v0) {
-        effectNodeDestroy(arg0);
+    if (done) {
+        effectNodeDestroy(effect);
     }
 }
 void effectOwnerLinkMessage(void *, u8, s32 *, u8 *, void *);
@@ -338,10 +338,10 @@ void func_15191A84(void *arg0, void *arg1, u8 arg2) {
 void effectBroadcastMessage(s32 *, s32, void *, u8);
 extern s32 D_800A8010;
 
-void func_15191B8C(void *arg0, u8 arg1) {
+void func_15191B8C(void *target, u8 message) {
     s32 sp1C;
 
     sp1C = D_800A8010;
-    func_151494E0(arg0, arg1);
-    effectBroadcastMessage(&sp1C, 1, arg0, arg1);
+    func_151494E0(target, message);
+    effectBroadcastMessage(&sp1C, 1, target, message);
 }
