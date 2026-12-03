@@ -455,7 +455,7 @@ void func_15063FA0(struct127 *actor, s32 arg1) {
     func_1506C460(heading, horizontal, verticalVelocity, 0.0f, 100, arg1,
                   0.0f, 0.5f, &position.x, 1, 1);
 }
-s32 func_1505DADC(void *, u16 *, s32, s32, s32);
+u8 func_1505DADC(void *, u16 *, s32, s32, s32);
 
 u16 func_150641D8(void *arg0, u16 arg1, u16 arg2, u16 arg3) {
     u16 selected;

@@ -292,3 +292,34 @@ five earlier ranges at offsets moved by 0x6C and their unchanged addresses: `.ro
 (`0x80099F50`, sites 0x7E58 / 0x7E60) and `.rodata.981e0_248` (`0x80099F68`, sites 0x7EC0 / 0x7EC8). Each is mapped
 with an exact size assertion; `config/data/us.json` records the eight owners and `tests/test_data_boundaries.py`
 checks the constructor ranges by their new section names. The `.data` callback table mapping is unchanged.
+
+## func_1506C460 tables and literals, and the second shifted split (continue unit 2026-12-02)
+
+`func_1506C460` (unit text offset 0x1730, span `[0x1506C460,0x1506CE6C)`) precedes `func_1506CE6C` and every earlier
+rodata owner of the unit. Its raw HI16/LO16 pairs address `0x80099C4C..0x80099CD7`, which no other reference function
+reads: `jtbl_80099C4C_game`, two literals and `jtbl_80099C98_game`. The first dispatch is `sltiu $at,$t3,0x11` at
+object `.text` 0x1A8C (on `arg5 - 2`), then HI16/LO16 at 0x1A9C / 0x1AA4, so the table is 17 words; the second is
+`sltiu $at,$t4,0x10` at 0x2050, then HI16/LO16 at 0x205C / 0x2064, so it is 16 words. The checksum-validated ROM
+holds:
+
+- `0x80099C4C`: `1506C7E0 1506C828 1506C848 1506C848 1506C830 1506C848 1506C848 1506C848 1506C848 1506C818 1506C820
+  1506C848 1506C848 1506C838 1506C848 1506C840 1506C7FC`, every target inside `func_1506C460`
+- `0x80099C90`: `43360B61 4622F983` (`182.04445f`, `10430.378f`; LO16 sites 0x1B30, 0x1E50)
+- `0x80099C98`: `1506CE24 1506CDA0 1506CE54 1506CE54 1506CE54 1506CE0C 1506CE54 1506CE54 1506CE54 1506CE0C 1506CE0C
+  1506CE54 1506CE54 1506CDF0 1506CE54 1506CDD8`, every target inside `func_1506C460`
+
+The new bytes end directly before the `0x80099CD8` range. The word before them, `0x80099C48`, stays the
+`extern f32 D_80099C48` read of `actorCmdPlaySound`.
+
+With the function in C (continue unit 2026-12-02, D8BR) the object `.rodata` is 0x400 bytes, all payload: the
+function's 0x8C bytes at object offset 0 (33 `R_MIPS_32` words at 0x0..0x43 and 0x4C..0x8B), then the earlier
+0x374-byte payload unchanged; the 12 zero alignment bytes are gone. Resolved at the text base `0x1506AD30`, every word
+equals its ROM word. `scripts/split_game_rodata.py` splits the object into eleven ranges: `.rodata.981e0_0` (0x44 at
+`0x80099C4C`, sites 0x1A9C / 0x1AA4), `.rodata.981e0_44` (0x8 at `0x80099C90`), `.rodata.981e0_4c` (0x40 at
+`0x80099C98`, sites 0x205C / 0x2064), and the eight earlier ranges at offsets moved by 0x8C and their unchanged
+addresses: `.rodata.981e0_8c` (`0x80099CD8`), `.rodata.981e0_9c` (`0x80099CE8`, sites 0x23CC / 0x23D4),
+`.rodata.981e0_e4` (`0x80099D30`), `.rodata.981e0_f8` (`0x80099D54`, sites 0x3170 / 0x3178), `.rodata.981e0_130`
+(`0x80099D8C`), `.rodata.981e0_23c` (`0x80099EAC`), `.rodata.981e0_2bc` (`0x80099F50`, sites 0x7E58 / 0x7E60) and
+`.rodata.981e0_2d4` (`0x80099F68`, sites 0x7EC0 / 0x7EC8). Each is mapped with an exact size assertion;
+`config/data/us.json` records the eleven owners and `tests/test_data_boundaries.py` checks the constructor ranges by
+their new section names. The `.data` callback table mapping is unchanged.

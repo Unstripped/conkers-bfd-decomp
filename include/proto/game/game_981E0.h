@@ -177,6 +177,9 @@ void func_1506C418(void);
 #ifndef PROTO_SKIP_func_1506C43C
 void func_1506C43C(void);
 #endif
+#ifndef PROTO_SKIP_func_1506C460
+u8 *func_1506C460(f32, f32, f32, f32, u8, s32, f32, f32, s32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_1506CE6C
 void func_1506CE6C(void);
 #endif

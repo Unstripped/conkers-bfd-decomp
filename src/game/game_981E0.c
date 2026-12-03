@@ -701,14 +701,342 @@ void func_1506C418(void) {
 void func_1506C43C(void) {
     func_100109D0((s32) currentActor);
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506C460.s")
-void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-f32 func_150484A0(f32, f32);
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
-void directionToYawPitch(void *, f32 *, f32 *);
-void func_1506C460(f32, f32, f32, f32, s32, s32, f32, f32, s32, s32, s32);
+typedef struct D8BRActor {
+    s32 kind;
+    u8 pad4[0x1];
+    u8 mode;
+    u8 pad6[0xE];
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 vy;
+    f32 vz;
+    f32 f28;
+    u8 pad2C[0xF];
+    u8 f3B;
+    f32 speed;
+    f32 heading;
+    u8 pad44[0x22];
+    u8 f66;
+    u8 pad67[0xF];
+    u16 f76;
+    u8 pad78[0x2];
+    u16 f7A;
+    u8 pad7C[0x3];
+    u8 f7F;
+    u8 f80;
+    u8 f81;
+    u8 f82;
+    u8 f83;
+    u8 pad84[0x34];
+    f32 fB8;
+    u8 padBC[0x14];
+    u8 fD0;
+    u8 padD1[0xB];
+    f32 fDC;
+    f32 fE0;
+    s16 fE4;
+    s16 fE6;
+    u8 padE8[0x4];
+    f32 fEC;
+    f32 fF0;
+    u8 padF4[0x4];
+    s32 fF8;
+    u8 padFC[0x7];
+    u8 f103;
+    u8 pad104[0x10];
+    f32 f114;
+    u8 pad118[0xA];
+    u8 f122;
+    u8 pad123[0x1];
+    u8 f124;
+    u8 f125;
+    u8 f126;
+    u8 pad127[0xF];
+    u8 f136;
+    u8 pad137[0x15];
+    f32 f14C;
+    f32 f150;
+    u8 pad154[0xC];
+    s16 f160;
+    u8 pad162[0x68];
+    u8 f1CA;
+    u8 pad1CB[0x9];
+    void *f1D4;
+    u8 pad1D8[0x4A];
+    u8 f222;
+    u8 pad223[0xF];
+    u8 f232;
+    u8 pad233[0x45];
+    s16 f278;
+    u8 pad27A[0x8];
+    s16 f282;
+    u8 f284;
+    u8 pad285[0x7B];
+    s32 slots[5];
+    void *f314;
+    u8 pad318[0x4];
+    void *f31C;
+    u8 pad320[0xC];
+} D8BRActor;
+
+typedef struct D8BROffset {
+    s16 x, y, z;
+    s16 node;
+} D8BROffset;
+
+extern D8BROffset D_80099AD8[];
+extern u8 D_80099AC4[];
+extern f32 D_800CC2E4, D_800CC2E8, D_800CC2EC;
+extern u8 multiplayerActive;
+extern u8 matricesAreFixedPoint;
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
+u8 *actorAllocateSlot(void);
+void func_151EFEB8(void *, s32);
+void *func_1515D480(s32);
+u8 *func_15158BD0(void *, u8, s32);
+void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+u8 func_1505DADC(void *, s16 *, s32, s32, s32);
+f32 func_150484A0(f32, f32);
+void actorDestroy(u8 *, s32);
+void *func_10003C40(s32, s32, s32, s32);
+void func_100226F0(void *, s32);
+void func_1506AC8C(void *, s32, s32);
+s32 actorStartActionList(s32, s32, f32, s32);
+
+u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32 arg6, f32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+    D8BRActor *actor;
+    s16 heading;
+    s16 angle;
+    s32 slot;
+    s32 anim;
+    s32 count;
+    s32 i;
+    void *base;
+    f32 x, y, z;
+    f32 matrix[4][4];
+    u8 other;
+    D8BRActor *target;
+    s32 yaw;
+    f32 ty;
+    f32 dist;
+    f32 tx, ty2, tz;
+    f32 pad3, pad4;
+    f32 dx, dy, dz;
+    f32 ox, oz, oy;
+    D8BRActor *rec;
+    f32 pad5;
+    f32 pitch;
+    f32 oy2;
+
+    count = 0;
+    for (i = 0; i < 25; i++) {
+        if (((D8BRActor *)&actors)[i].kind == 4) {
+            count++;
+        }
+    }
+    if (count >= 5) {
+        actor = (D8BRActor *)findActorByState(4, &slot);
+        actorDestroy((u8 *)actor, 0);
+    } else {
+        actor = (D8BRActor *)actorAllocateSlot();
+        if ((u32)(actor - (D8BRActor *)&actors) >= 25 && count > 0) {
+            actor = (D8BRActor *)findActorByState(4, &slot);
+            actorDestroy((u8 *)actor, 0);
+        }
+    }
+    actor->f136 = 0xB;
+    actor->kind = 4;
+    actor->f1CA = 1;
+    actor->f7A = ((D8BRActor *)currentActor)->f7A;
+    if (arg8 != 0) {
+        actor->x = ((f32 *)arg8)[0];
+        actor->y = ((f32 *)arg8)[1];
+        actor->z = ((f32 *)arg8)[2];
+    } else if (((D8BRActor *)currentActor)->f1D4 == 0) {
+        actor->x = ((D8BRActor *)currentActor)->x;
+        actor->y = ((D8BRActor *)currentActor)->y + 50.0f;
+        actor->z = ((D8BRActor *)currentActor)->z;
+    } else {
+        base = ((D8BRActor *)currentActor)->f1D4;
+        if (matricesAreFixedPoint != 0) {
+            func_151EFEB8(matrix, (s32)base + (D_80099AD8[arg5].node << 6));
+            base = matrix;
+        } else {
+            base = (u8 *)base + (D_80099AD8[arg5].node << 6);
+        }
+        matrixTransformPoint(base, (f32)D_80099AD8[arg5].x, (f32)D_80099AD8[arg5].y, (f32)D_80099AD8[arg5].z, &x, &y, &z);
+        actor->x = x;
+        actor->y = y;
+        actor->z = z;
+    }
+    if (arg6 != 0.0f) {
+        if (actor->y < ((D8BRActor *)currentActor)->y + arg6) {
+            actor->y = ((D8BRActor *)currentActor)->y + arg6;
+        }
+    }
+    actor->f160 = 0x6E;
+    actor->f3B = 0xFF - (actor - (D8BRActor *)&actors);
+    if (arg5 == 0 || arg5 == 1) {
+        actor->mode = 2;
+        actor->f103 = 1;
+    } else {
+        actor->mode = 5;
+        for (i = 0; i <= maxPlayerIndex; i++) {
+            actor->slots[i + 1] = (s32)func_1515D480(1);
+        }
+        if (actor->slots[i] != 0) {
+            ((u8 *)actor)[0x301] = 1;
+        }
+        actor->f314 = func_1515D440();
+        switch (arg5) {
+        case 2:
+            anim = 0x2A;
+            actor->f103 = 1;
+            actor->fB8 = 260.0f;
+            break;
+        case 18:
+            anim = 0x22;
+            actor->f103 = 1;
+            actor->fB8 = 260.0f;
+            break;
+        case 11:
+            anim = 0x6D;
+            break;
+        case 12:
+            anim = 0x6B;
+            break;
+        case 3:
+            anim = 0x39;
+            break;
+        case 6:
+            anim = 0x51;
+            break;
+        case 15:
+            anim = 0x93;
+            break;
+        case 17:
+            anim = 0x39;
+            break;
+        default:
+            anim = 0x50;
+            break;
+        }
+        actorStartActionList((s32)actor, anim, 1.0f, 0);
+    }
+    angle = (s16)(arg0 * 182.04445f) - 0x4000;
+    if (multiplayerActive != 0 && !(arg9 & 1) && arg5 != 5 && arg5 != 9 && arg5 != 10 && arg5 != 4) {
+        yaw = yawFromXZDelta(arg1, arg2, 0);
+        heading = yaw;
+        other = func_1505DADC(actor, &heading, (u8)(yaw >> 8), 0xFF, 0x14);
+        if (other != 0xFFU) {
+            target = &((D8BRActor *)&actors)[other];
+            ty = target->y;
+            dist = actorDistanceXZ(currentActor, target);
+            angle = heading;
+            if (arg5 == 2 || arg5 == 18) {
+                ty -= 30.0f;
+            }
+            arg2 = (ty - ((D8BRActor *)currentActor)->y) / (dist / arg1);
+            arg3 = 0.0f;
+        }
+    }
+    if (arg9 & 2) {
+        angle = yawFromXZDelta(D_800CC2E4 - actor->x, actor->z - D_800CC2EC, 0);
+    }
+    if (arg9 & 4) {
+        arg2 = ((D_800CC2E8 + 60.0f) - actor->y) / (actorDistanceXZ(actor, &actors) / arg1);
+    }
+    if (arg9 & 8) {
+        anim = (u16)(randomU32() % 0x1200);
+        angle = angle + anim - 0x900;
+    }
+    if (arg9 & 0x10) {
+        rec = &((D8BRActor *)&actors)[((D8BRActor *)currentActor)->f222];
+        func_1505A184(rec->f76, rec->speed * 4.0f, 0.0f, &ox, &oz, &oy);
+        tx = rec->x + ox;
+        tz = rec->z + oz;
+        ty2 = rec->y + 30.0f + rec->vy * 4.0f;
+        dx = tx - actor->x;
+        dy = ty2 - actor->y;
+        dz = tz - actor->z;
+        pitch = func_150484A0(dy, sqrtf(dx * dx + dz * dz)) * 10430.378f;
+        angle = yawFromXZDelta(dx, -dz, 0);
+        func_1505A184((s16)pitch, arg1, 0.0f, &arg1, &arg2, &oy2);
+        arg2 = -arg2;
+    }
+    actor->f7A = angle;
+    actor->f76 = angle;
+    actor->heading = (f32)(s16)(actor->f76 + 0x4000) * 0.0054931640625f;
+    actor->vz = arg3;
+    actor->vy = arg2;
+    actor->speed = arg1;
+    actor->f83 = arg4;
+    actor->f81 = 0;
+    actor->f7F = 0;
+    actor->f80 = 0xFF;
+    if (arg9 & 0x20) {
+        u8 owner = ((D8BRActor *)currentActor)->f222;
+
+        actor->f80 = owner;
+        actor->f126 = owner;
+    }
+    actor->f82 = 0x26;
+    if (arg10 == 0) {
+        actor->fD0 = D_80099AC4[arg5] + 1;
+    }
+    actor->f28 = 100.0f;
+    actor->f114 = 255.0f;
+    actor->fE4 = 5;
+    actor->fE6 = 5;
+    actor->fEC = 1.0f;
+    actor->fF0 = 1.0f;
+    actor->fDC = 1.0f;
+    actor->fE0 = 1.0f;
+    actor->f124 = currentActorIndex + 1;
+    actor->f122 = 0x11;
+    actor->f232 = 0;
+    actor->f125 = 0xFF;
+    actor->fF8 = 0x100E;
+    if (arg10 != 0) {
+        actor->fF8 |= 0x8000;
+        actor->f31C = func_10003C40(0x1C0, 1, 0, 0);
+        func_100226F0(actor->f31C, 0x1C0);
+        actor->f103 = 1;
+    }
+    actor->f14C = arg7;
+    actor->f150 = arg7;
+    actor->f66 = ((D8BRActor *)currentActor)->f66 & 0xC;
+    actor->f278 = arg5;
+    actor->f284 = arg10;
+    if (arg5 == 2 || arg5 == 18) {
+        actor->f282 = 0x3C;
+    }
+    switch (arg5) {
+    case 1:
+        func_1506AC8C(actor, 1, 0);
+        actorAddEffect((s32)func_15158BD0(actor, 1, 0), (s32)actor, 0x13);
+        break;
+    case 15:
+        func_1506AC8C(actor, 0xD, 0);
+        break;
+    case 13:
+        func_10010154(0x237, (u8 *)actor, 0x7530, 0x1F4, 0x7D0);
+    case 5:
+    case 9:
+    case 10:
+        func_1506AC8C(actor, 0xC, 0);
+        break;
+    case 0:
+        func_1506AC8C(actor, 8, 0);
+        actorAddEffect((s32)func_15158BD0(actor, 1, 0), (s32)actor, 0x13);
+        break;
+    }
+    return (u8 *)actor;
+}
+void directionToYawPitch(void *, f32 *, f32 *);
 extern void *D_800CC5EC;
 
 void func_1506CE6C(void) {
@@ -2172,7 +2500,6 @@ void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u
 extern Game981E0CopiedVector D_80099B70, D_80099B7C;
 extern f32 D_80099EA4, D_80099EA8;
 extern s8 partnerActorIndex[];
-extern u8 multiplayerActive;
 
 void func_15070300(s32 arg0) {
     u8 active;
@@ -3029,7 +3356,6 @@ void actorCmdHideParts(void) {
 }
 /* Call context: actorDestroy: unique active project prototype */
 /* Call context: findActorByUniqueId: unique active project prototype */
-void actorDestroy(u8 *, s32);
 void * findActorByUniqueId(u8);
 extern u8 D_800D1583;
 
@@ -3352,7 +3678,6 @@ void func_15072DA0(void) {
     *(u16 *)((u8 *)currentActor + 0x2F8) = (u16) (*(u16 *)((u8 *)currentActor + 0x2F8) | commandArg);
 }
 /* Call context: actorStartActionList: unique active project prototype */
-s32 actorStartActionList(s32, s32, f32, s32);
 
 void actorCmdStartAction(void) {
     void *record;
@@ -3449,12 +3774,7 @@ void func_150730D0(void) {
     }
     *(u16 *)((u8 *)currentActor + 0x2F8) = (u16) (*(u16 *)((u8 *)currentActor + 0x2F8) & 0xFEFF);
 }
-u8 *actorAllocateSlot(void);
-void func_151EFEB8(void *, s32);
-void *func_1515D480(s32);
-u8 *func_15158BD0(void *, u8, s32);
 extern f32 D_8009A098;
-extern u8 matricesAreFixedPoint;
 
 u8 *func_15073118(u8 *owner, s32 jointIndex, s32 arg2, f32 localX, f32 localY,
                   f32 localZ, f32 angleOffset, f32 arg7, f32 arg8, f32 arg9, s32 arg10) {
@@ -3718,7 +4038,7 @@ void actorCmdClearActorOwnerById(void) {
     }
 }
 /* Call context: func_1506C460: unique active project prototype */
-void func_1506C460(f32, f32, f32, f32, s32, s32, f32, f32, s32, s32, s32);
+u8 *func_1506C460(f32, f32, f32, f32, u8, s32, f32, f32, s32, s32, s32);
 
 void func_15073DA4(void) {
     s32 var_v0;

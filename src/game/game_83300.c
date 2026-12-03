@@ -1988,7 +1988,7 @@ f32 actorMeasureToSlot(void *, u8, u16 *, f32 *, f32 *, s32);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, s16 *,
                    f32 *, f32 *, f32 *, f32 *, s32 *, void *, f32);
 
-s32 func_1505DADC(self, angleOut, pitch, excluded, range)
+u8 func_1505DADC(self, angleOut, pitch, excluded, range)
 Game83300AimActor *self;
 u16 *angleOut;
 u8 pitch;

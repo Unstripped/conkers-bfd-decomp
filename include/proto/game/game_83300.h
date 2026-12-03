@@ -111,7 +111,7 @@ void actorResolveOffsetSphereOverlap(void *, void *, f32, f32, f32, f32, f32, s3
 void actorCollideWithActors(u8 *, s32);
 #endif
 #ifndef PROTO_SKIP_func_1505DADC
-s32 func_1505DADC();
+u8 func_1505DADC();
 #endif
 #ifndef PROTO_SKIP_findPlayerInFrontArc
 s8 findPlayerInFrontArc(void *, s32, u16, f32);

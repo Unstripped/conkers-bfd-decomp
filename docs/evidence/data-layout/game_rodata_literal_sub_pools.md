@@ -127,14 +127,17 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_179F30 | 0x438 | 0x10 | 0x800A5DF4 | pool (func_1514D64C) | `358637BD 3F4CCCCD 3F19999A 358637BD` ([record](game_179f30_float_constants.md)) |
 | game_179F30 | 0x448 | 0x28 | 0x800A5E20 | table, sites 0x1FB4 / 0x1FBC | unchanged (func_1514EA1C, [record](manual_batch_jump_tables.md)) |
 | game_179F30 | 0x470 | 0x10 | 0x800A5E48 | pool (func_1514EECC) | `3E19999A 3F333333 3ECCCCCD 358637BD` ([record](game_179f30_float_constants.md); round-24) |
-| game_981E0 | 0x0 | 0x10 | 0x80099CD8 | pool (func_1506CE6C) | `43A18000 42652EE0 BE6EE632 3E083127` (323.0, 57.295776, -0.2333, 0.133; [record](game_981e0_constructor_literal_pool.md); continue unit 2026-12-02) |
-| game_981E0 | 0x10 | 0x48 | 0x80099CE8 | table, sites 0x23CC / 0x23D4 | 18 words `1506D148` ... `1506D110` (func_1506CE6C; continue unit 2026-12-02) |
-| game_981E0 | 0x58 | 0x14 | 0x80099D30 | pool (func_1506CE6C) | `400CCCCD 40533333 4019999A 44144000 43360B61` (2.2, 3.3, 2.4, 593.0, 182.04445; continue unit 2026-12-02) |
-| game_981E0 | 0x6C | 0x38 | 0x80099D54 | table, sites 0x3170 / 0x3178 | 14 targets ([record](game_981e0_constructor_literal_pool.md)) |
-| game_981E0 | 0xA4 | 0x10C | 0x80099D8C | pool (func_1506DE84 .. func_1506F54C) | unchanged ([record](game_981e0_constructor_literal_pool.md)) |
-| game_981E0 | 0x1B0 | 0x80 | 0x80099EAC | pool (func_15070898) | 32 words ([record](game_981e0_constructor_literal_pool.md)) |
-| game_981E0 | 0x230 | 0x18 | 0x80099F50 | table, sites 0x7E58 / 0x7E60 | 6 targets (func_15072B44; continue unit 2026-11-26) |
-| game_981E0 | 0x248 | 0x12C | 0x80099F68 | table, sites 0x7EC0 / 0x7EC8 | 75 targets (func_15072B44; continue unit 2026-11-26) |
+| game_981E0 | 0x0 | 0x44 | 0x80099C4C | table, sites 0x1A9C / 0x1AA4 | 17 words `1506C7E0` ... `1506C7FC` (func_1506C460; [record](game_981e0_constructor_literal_pool.md); continue unit 2026-12-02) |
+| game_981E0 | 0x44 | 0x8 | 0x80099C90 | pool (func_1506C460) | `43360B61 4622F983` (182.04445, 10430.378; continue unit 2026-12-02) |
+| game_981E0 | 0x4C | 0x40 | 0x80099C98 | table, sites 0x205C / 0x2064 | 16 words `1506CE24` ... `1506CDD8` (func_1506C460; continue unit 2026-12-02) |
+| game_981E0 | 0x8C | 0x10 | 0x80099CD8 | pool (func_1506CE6C) | `43A18000 42652EE0 BE6EE632 3E083127` (323.0, 57.295776, -0.2333, 0.133; [record](game_981e0_constructor_literal_pool.md); continue unit 2026-12-02) |
+| game_981E0 | 0x9C | 0x48 | 0x80099CE8 | table, sites 0x23CC / 0x23D4 | 18 words `1506D148` ... `1506D110` (func_1506CE6C; continue unit 2026-12-02) |
+| game_981E0 | 0xE4 | 0x14 | 0x80099D30 | pool (func_1506CE6C) | `400CCCCD 40533333 4019999A 44144000 43360B61` (2.2, 3.3, 2.4, 593.0, 182.04445; continue unit 2026-12-02) |
+| game_981E0 | 0xF8 | 0x38 | 0x80099D54 | table, sites 0x3170 / 0x3178 | 14 targets ([record](game_981e0_constructor_literal_pool.md)) |
+| game_981E0 | 0x130 | 0x10C | 0x80099D8C | pool (func_1506DE84 .. func_1506F54C) | unchanged ([record](game_981e0_constructor_literal_pool.md)) |
+| game_981E0 | 0x23C | 0x80 | 0x80099EAC | pool (func_15070898) | 32 words ([record](game_981e0_constructor_literal_pool.md)) |
+| game_981E0 | 0x2BC | 0x18 | 0x80099F50 | table, sites 0x7E58 / 0x7E60 | 6 targets (func_15072B44; continue unit 2026-11-26) |
+| game_981E0 | 0x2D4 | 0x12C | 0x80099F68 | table, sites 0x7EC0 / 0x7EC8 | 75 targets (func_15072B44; continue unit 2026-11-26) |
 | game_49D30 | 0x0 | 0x4 | 0x800969C0 | pool (func_1501D044) | `4479C000` (999.0) |
 | game_49D30 | 0x4 | 0x4 | 0x800969D0 | pool (func_1501F72C) | `3C23D70A` (0.01) |
 | game_49D30 | 0x8 | 0xC | 0x800969E0 | pool (func_15020388) | `3C23D70A 3C23D70A 3C23D70A` (0.01 three times; [record](game_49d30_float_constants.md); continue unit 2026-12-02) |

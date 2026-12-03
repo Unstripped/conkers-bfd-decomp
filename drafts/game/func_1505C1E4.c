@@ -1,6 +1,6 @@
-// func_1505C1E4 (src/game/game_83300.c): stage 4: full=132 text=129 reloc=0 shape=79 (408 expected / 407 got); frame 0x70 and all homes/temps match: count is a u8 declared after key (its (s32) ucvt CSE is the 0x3C temp; byte home 0x69 unused), val = table[2] & 0x7F in one statement gives target move a2,v1/andi t3,a2/move a2,t3, `if (commandArg != 0)` after the store (val 8/0xD) gives target la v1,commandArg + sw 0(v1). Left: record = D_8009A6D8 + x*0x28 - arg3*0x28 (val 5/6/7): target computes x*40 + negu(arg3*40 temp at 0x48) + D (tried sub/neg/ptr-arith/double-negative/two-statement spellings: uopt folds to subu or loses the CSE); ours reloads the 0x44 temp (arg2+arg3*40) and arg6 early in the val==5/6 blocks; val==7 continue goes through bnezl+reload instead of bnez to the count reload; ring t-register shifts; one instruction short.
-/* needs (already declared in game_83300.c before this point): commandArg, func_1505A630, func_1505C140, func_1506E5FC;
-   func_1505B9C4 / D_8009A6D8 are declared only after the function in the file (identical re-declarations below). */
+// func_1505C1E4 (src/game/game_83300.c): stage 4: full=136 text=129 reloc=7 shape=64 (D8BT, base 074e617b; callees renamed since D3U: yawFromXZDelta, actorFacingAngleDifference((Game83300Position *)arg0, arg1), actorResolveSoundCommand((u8 *)arg0, ...), D_8009A6D8 -> actorLaunchProfiles). Left: target record = x*40 + negu(arg3*40 CSE temp at 0x48) + actorLaunchProfiles in val 5/6/7. Rule: uopt folds every source spelling of a+(-b) into subu (c3/c13/c14), distributes nothing for (x-arg3)*40 (no CSE, frame shrinks), and keeps (-arg3)*40 as negu of arg3 then mul (no CSE with the 0x48 temp); struct-array index [x-arg3] and pointer forms give subu/no CSE. A uneg over the CSE'd product needs a construct not found (likely cfe-generated, e.g. an original struct/array access whose index uopt reassociates).
+/* needs (already declared in game_83300.c before this point): commandArg, yawFromXZDelta, actorFacingAngleDifference, func_1506E5FC;
+   func_1505B9C4 / actorLaunchProfiles are declared only after the function in the file (identical re-declarations below). */
 typedef struct D3UOtherC {
     s32 kind;
     u8 pad4[0x10];
@@ -36,12 +36,12 @@ typedef struct D3UActorC {
 } D3UActorC;
 
 extern const u8 D_8009A6A0[];
-extern u8 D_8009A6D8[];
+extern u8 actorLaunchProfiles[];
 extern u8 *D_80086AA0[];
 extern void (*D_80086694[])(s32 *, void *, u8 *);
 void func_15060B04();
 void func_1505B9C4(s32 *, void *, void *, void *, s32, s32, s32);
-s32 func_1506E46C(s32 *, s32 *, s32);
+s32 actorResolveSoundCommand(u8 *, s32 *, s32);
 
 s32 func_1505C1E4(s32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 i;
@@ -66,12 +66,12 @@ s32 func_1505C1E4(s32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg
             if ((((table + i * 4)[2] & 0x80) == 0 && key == (table + i * 4)[1]) || (((table + i * 4)[2] & 0x80) != 0 && key != (table + i * 4)[1])) {
                 val = (table + i * 4)[2] & 0x7F;
                 if ((table + i * 4)[0] == 1) {
-                    if (func_1505C140((void *)arg0, arg1) >= 0x4001) {
+                    if (actorFacingAngleDifference((Game83300Position *)arg0, arg1) >= 0x4001) {
                         val = 0xFF;
                     }
                 }
                 if ((table + i * 4)[0] == 2) {
-                    if (func_1505C140((void *)arg0, arg1) < 0x4000) {
+                    if (actorFacingAngleDifference((Game83300Position *)arg0, arg1) < 0x4000) {
                         val = 0xFF;
                     }
                 }
@@ -82,7 +82,7 @@ s32 func_1505C1E4(s32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg
                     val = 0xFF;
                 }
                 if (val < 2) {
-                    angle = func_1505A630(((D3UOtherC *)arg0)->x - ((D3UActorC *)arg1)->x,
+                    angle = yawFromXZDelta(((D3UOtherC *)arg0)->x - ((D3UActorC *)arg1)->x,
                                           ((D3UActorC *)arg1)->z - ((D3UOtherC *)arg0)->z, 0);
                     angle = angle - *(u16 *)((u8 *)arg1 + 0x7A) + 0x4000;
                     if (((angle >> 15) & 0xFFFF) == val) {
@@ -98,13 +98,13 @@ s32 func_1505C1E4(s32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg
                     }
                     arg6 = 0;
                 } else if (val == 5) {
-                    record = D_8009A6D8 + ((table + i * 4)[3] * 0x28 - arg3 * 0x28);
+                    record = actorLaunchProfiles + ((table + i * 4)[3] * 0x28 - arg3 * 0x28);
                 } else if (val == 6) {
                     arg6 = 0;
-                    record = D_8009A6D8 + ((table + i * 4)[3] * 0x28 - arg3 * 0x28);
+                    record = actorLaunchProfiles + ((table + i * 4)[3] * 0x28 - arg3 * 0x28);
                 } else if (val == 7) {
                     if ((((u8 *)arg2 + arg3 * 0x28)[0xF] & arg6) >= *((u8 *)arg1 + 0x1CA)) {
-                        record = D_8009A6D8 + ((table + i * 4)[3] * 0x28 - arg3 * 0x28);
+                        record = actorLaunchProfiles + ((table + i * 4)[3] * 0x28 - arg3 * 0x28);
                         *((u8 *)arg1 + 0x1CA) = 0;
                     } else {
                         continue;
@@ -163,7 +163,7 @@ s32 func_1505C1E4(s32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg
                     D_80086694[arg](arg0, arg1, buf);
                     if (*(s32 *)((u8 *)arg1 + 0xFC) != 0) {
                         sp4C = *(s32 *)((u8 *)arg1 + 0xFC);
-                        if (func_1506E46C(arg0, &sp4C, 1) != 0) {
+                        if (actorResolveSoundCommand((u8 *)arg0, &sp4C, 1) != 0) {
                             func_15060B04(sp4C, arg1, 0x5DC0);
                         }
                     }
