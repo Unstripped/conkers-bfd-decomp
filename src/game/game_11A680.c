@@ -52,8 +52,8 @@ f32 func_150484A0(f32, f32);
 void matrixTransformPoint(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151EFEB8(void *, s32);
 
-f32 func_150ED298(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    s32 transform;
+f32 func_150ED298(struct127 *actor, f32 angle, f32 targetX, f32 targetY, f32 targetZ, f32 targetRadius) {
+    struct255 *matrices;
     f32 root;
     f32 discriminant;
     f32 x;
@@ -71,34 +71,34 @@ f32 func_150ED298(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) 
     f32 matrix[16];
     f32 pitch;
 
-    transform = *(s32 *)((u8 *)arg0 + 0x1D4);
-    if (transform != 0) {
-        func_151EFEB8(matrix, *(s32 *)((u8 *)arg0 + 0x1D4) + 0xC0); // FAKE: re-reads +0x1D4 instead of using transform so transform takes v1 (Q1642)
+    if (actor->matrices != NULL) {
+        matrices = actor->matrices;
+        func_151EFEB8(matrix, (s32)matrices + 0xC0);
         matrixTransformPoint(matrix, 0.0f, 0.0f, 1.0f, &x, &y, &z);
         x -= matrix[12];
         y -= matrix[13];
         z -= matrix[14];
         pitch = func_150484A0(y, sqrtf(x * x + z * z)) * 57.295776f;
-        arg1 = pitch;
+        angle = pitch;
         if (pitch > 180.0f) {
-            arg1 = pitch - 360.0f;
+            angle = pitch - 360.0f;
         }
         x = matrix[12];
         y = matrix[13];
         z = matrix[14];
     } else {
-        x = *(f32 *)((u8 *)arg0 + 0x14);
-        y = *(f32 *)((u8 *)arg0 + 0x18);
-        z = *(f32 *)((u8 *)arg0 + 0x1C);
+        x = actor->x_position;
+        y = actor->y_position;
+        z = actor->z_position;
     }
-    height = arg3 - y;
-    distance = sqrtf((arg2 - x) * (arg2 - x) + (arg4 - z) * (arg4 - z)) - arg5;
+    height = targetY - y;
+    distance = sqrtf((targetX - x) * (targetX - x) + (targetZ - z) * (targetZ - z)) - targetRadius;
     if (distance < 100.0f) {
         distance = 100.0f;
     }
     result = 5000.0f;
-    speedX = func_15047C00(arg1 * 0.017453292f) * 148.25f;
-    speedY = func_15047D60(arg1 * 0.017453292f) * 148.25f;
+    speedX = func_15047C00(angle * 0.017453292f) * 148.25f;
+    speedY = func_15047D60(angle * 0.017453292f) * 148.25f;
     discriminant = speedY * speedY + 2 * (height * -2.5f);
     if (discriminant > 0.0f) {
         root = sqrtf(discriminant);
@@ -112,12 +112,12 @@ f32 func_150ED298(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) 
             }
         }
         if (time > 0.0f) {
-            if (firstTime == 0) {}  // FAKE: deadsweep dead statement (steers uopt; replace with natural C)
+            if (firstTime == 0) {}  // FAKE: keeps firstTime live here so time takes $f2 and speedY spills to 0x98 (Q0908 class 2)
             time *= speedX;
             result = distance - time;
         }
     } else {
-        result = (func_15048408(sqrtf(-2.0f * height * -2.5f) * 0.0067453627f) * 57.295776f - arg1) * 1000.0f;
+        result = (func_15048408(sqrtf(-2.0f * height * -2.5f) * 0.0067453627f) * 57.295776f - angle) * 1000.0f;
     }
     return result;
 }
