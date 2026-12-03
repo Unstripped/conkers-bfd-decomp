@@ -3,8 +3,9 @@
 #define PROTO_GAME_GAME_1B8F40_H
 #include "types.h"
 struct Game1B8F40Effect;
+struct Game1B8F40Owner;
 #ifndef PROTO_SKIP_func_1518BA90
-struct Game1B8F40Effect *func_1518BA90(void *, u8, s32);
+struct Game1B8F40Effect *func_1518BA90(struct Game1B8F40Owner *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1518BBF4
 void func_1518BBF4(void *);

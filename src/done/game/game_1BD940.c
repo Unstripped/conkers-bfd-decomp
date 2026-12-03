@@ -23,15 +23,15 @@ void func_151904BC(void *arg0) {
     func_151D2B4C(*(s32 *)((u8 *)sp18 + 0x48));
 }
 /* Call context: effectBroadcastColumn: unique active project prototype */
-void effectBroadcastColumn(s32, s8 *, u8);
+void effectBroadcastColumn(s32, void *, u8);
 
-void func_15190518(void *arg0) {
+void func_15190518(Game1E2180Actor *actor) {
     struct {
         void *object;
         u8 kind;
     } descriptor;
 
-    descriptor.object = arg0;
-    descriptor.kind = *(u8 *)((u8 *)arg0 + 0x3B);
-    effectBroadcastColumn(0x3E, (s8 *)&descriptor, 0x2A);
+    descriptor.object = actor;
+    descriptor.kind = actor->field3B;
+    effectBroadcastColumn(0x3E, &descriptor, 0x2A);
 }

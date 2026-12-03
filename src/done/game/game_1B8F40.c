@@ -49,28 +49,25 @@ typedef struct Game1B8F40Owner {
     u8 type;
 } Game1B8F40Owner;
 
-Game1B8F40Effect *func_1518BA90(void *arg0, u8 arg1, s32 arg2) {
+Game1B8F40Effect *func_1518BA90(Game1B8F40Owner *owner, u8 arg1, s32 row) {
     u8 *block;
     Game1B8F40Spawn spawn;
     Game1B8F40Node *node;
     s32 i;
 
-    if (arg0 == 0) {
+    if (owner == 0) {
         return 0;
     }
-    i = 0;
-    do {
+    for (i = 0; i < 2; i++) {
         block = effectListHeads + i * 0x1A0;
         for (node = *(Game1B8F40Node **)(block + 0x7C); node != 0; node = node->next) {
-            if (node->owner == arg0 ||
-                node->type == ((Game1B8F40Owner *)arg0)->type) {
+            if (node->owner == owner || node->type == owner->type) {
                 return (Game1B8F40Effect *)node;
             }
         }
-        i++;
-    } while ((u8 *)&effectTraversalDepth != effectListHeads + i * 0x1A0);
+    }
 
-    switch (*(u8 *)((u8 *)arg0 + 4) + 1) {
+    switch (owner->kind + 1) {
     case 0:
         return 0;
     case 8:
@@ -100,9 +97,9 @@ Game1B8F40Effect *func_1518BA90(void *arg0, u8 arg1, s32 arg2) {
     default:
         return 0;
     }
-    spawn.owner = arg0;
-    spawn.type = *(u8 *)((u8 *)arg0 + 0x3B);
-    return func_1518BCD0(&spawn, arg1, arg2);
+    spawn.owner = owner;
+    spawn.type = owner->type;
+    return func_1518BCD0(&spawn, arg1, row);
 }
 
 void func_1518BBF4(void *arg0) {

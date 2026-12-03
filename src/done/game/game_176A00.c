@@ -308,31 +308,31 @@ typedef struct Game176A00QuadOwner {
     u8 *buffers[1];
 } Game176A00QuadOwner;
 
-void *func_15149D18(Game176A00QuadOwner *arg0, s16 arg1) {
+void *func_15149D18(Game176A00QuadOwner *owner, s16 cameraIndex) {
     Game176A00QuadVertex *vertices;
     void *result;
     f32 offsetZ;
     f32 offsetX;
     u8 fresh;
 
-    doubleBufferAcquire(arg0->buffers, arg1, 0x40, (void **)&vertices, &fresh);
+    doubleBufferAcquire(owner->buffers, cameraIndex, 0x40, (void **)&vertices, &fresh);
     result = vertices;
     if (vertices != 0) {
         if (fresh != 0) {
-            func_10022EC0(arg0->buffers[arg1], arg0->templateData, 0x40);
-            func_10022EC0(arg0->buffers[arg1] + 0x40, arg0->templateData, 0x40);
+            func_10022EC0(owner->buffers[cameraIndex], owner->templateData, 0x40);
+            func_10022EC0(owner->buffers[cameraIndex] + 0x40, owner->templateData, 0x40);
         }
     } else {
         return 0;
     }
-    offsetZ = cameraAngleSine[arg1] * arg0->scale;
-    offsetX = cameraAngleCosine[arg1] * arg0->scale;
-    vertices[0].x = vertices[3].x = (s32)(arg0->x + offsetX);
-    vertices[0].y = vertices[1].y = (s32)arg0->y;
-    vertices[0].z = vertices[3].z = (s32)(arg0->z - offsetZ);
-    vertices[1].x = vertices[2].x = (s32)(arg0->x - offsetX);
-    vertices[2].y = vertices[3].y = (s32)(arg0->y + arg0->height);
-    vertices[1].z = vertices[2].z = (s32)(arg0->z + offsetZ);
+    offsetZ = cameraAngleSine[cameraIndex] * owner->scale;
+    offsetX = cameraAngleCosine[cameraIndex] * owner->scale;
+    vertices[0].x = vertices[3].x = (s32)(owner->x + offsetX);
+    vertices[0].y = vertices[1].y = (s32)owner->y;
+    vertices[0].z = vertices[3].z = (s32)(owner->z - offsetZ);
+    vertices[1].x = vertices[2].x = (s32)(owner->x - offsetX);
+    vertices[2].y = vertices[3].y = (s32)(owner->y + owner->height);
+    vertices[1].z = vertices[2].z = (s32)(owner->z + offsetZ);
     return result;
 }
 typedef struct {

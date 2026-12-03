@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_1BD940_H
 #define PROTO_GAME_GAME_1BD940_H
 #include "types.h"
+#include "game_actor.h"
 #ifndef PROTO_SKIP_func_15190490
 void func_15190490(void *);
 #endif
@@ -9,6 +10,6 @@ void func_15190490(void *);
 void func_151904BC(void *);
 #endif
 #ifndef PROTO_SKIP_func_15190518
-void func_15190518(void *);
+void func_15190518(Game1E2180Actor *);
 #endif
 #endif
