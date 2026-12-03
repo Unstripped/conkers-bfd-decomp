@@ -27,39 +27,39 @@ void func_15124B18(u8 *);
 extern u8 D_800CC335;
 extern u8 *gameFlags;
 
-void func_150AE5B0(GameDBA60Camera *arg0) {
+void func_150AE5B0(GameDBA60Camera *camera) {
     s32 flags;
 
     if (!(gameFlags[4] & 0x80)) {
         if (func_1509BE40(0, 0x2000, 0xBB) != -1) {
-            if (func_15123934(arg0, arg0->flags2C, 0, arg0->field134, 8) != 0) {
-                arg0->flags84 |= 0x01000000;
-                func_151254F4(arg0, D_800CC335 - 1);
+            if (func_15123934(camera, camera->flags2C, 0, camera->field134, 8) != 0) {
+                camera->flags84 |= 0x01000000;
+                func_151254F4(camera, D_800CC335 - 1);
             }
-        } else if (func_151239CC(arg0, 8) != 0) {
-            func_151254F4(arg0, 0);
+        } else if (func_151239CC(camera, 8) != 0) {
+            func_151254F4(camera, 0);
         }
     }
-    arg0->flags84 &= ~0x4000;
+    camera->flags84 &= ~0x4000;
     if (!(gameFlags[1] & 4)) {
         if (func_1509BE40(1, 0x2000, 0x95, func_1509BE40(0, 0x2014, 0xB7) | 0x2000) != 0) {
-            arg0->flags84 |= 0x01000000;
-            flags = arg0->flags2C;
-            if ((flags & 1) && (func_15123934(arg0, flags, 0, arg0->field134, 0) != 0)) {
-                arg0->mode1B4 = 3;
-                arg0->flags84 &= ~4;
-                func_15124B18((u8 *)arg0);
+            camera->flags84 |= 0x01000000;
+            flags = camera->flags2C;
+            if ((flags & 1) && (func_15123934(camera, flags, 0, camera->field134, 0) != 0)) {
+                camera->mode1B4 = 3;
+                camera->flags84 &= ~4;
+                func_15124B18((u8 *)camera);
             }
-        } else if (func_151239CC(arg0, 0) != 0) {
-            func_15124B18((u8 *)arg0);
-            arg0->flags84 &= 0xFEFFFFFF;
+        } else if (func_151239CC(camera, 0) != 0) {
+            func_15124B18((u8 *)camera);
+            camera->flags84 &= 0xFEFFFFFF;
         }
     }
     if (func_1509BE40(1, 0x4082, 6, 0x9000) != 0) {
-        arg0->flags84 |= 0x10000;
+        camera->flags84 |= 0x10000;
         return;
     }
-    arg0->flags84 &= 0xFFFEFFFF;
+    camera->flags84 &= 0xFFFEFFFF;
 }
 typedef struct GameDBA60Owner {
     s32 field00;
@@ -126,7 +126,7 @@ typedef struct GameDBA60Particle {
 f32 randomUnitFloat(void);
 extern s32 D_8008CB14;
 
-void func_150AE790(GameDBA60Emitter *arg0) {
+void func_150AE790(GameDBA60Emitter *emitter) {
     struct GameDBA60Link *link;
     GameDBA60Owner *owner;
     GameDBA60Spawn spawn;
@@ -142,8 +142,8 @@ void func_150AE790(GameDBA60Emitter *arg0) {
     u8 pitch;
     f32 distance;
 
-    link = &arg0->link;
-    if (arg0->link.owner != NULL) {
+    link = &emitter->link;
+    if (emitter->link.owner != NULL) {
         owner = link->owner;
         if (owner->field00 != 0) {
             if (owner->field1D4 != 0 && owner->field3B == link->ownerId) {
@@ -182,7 +182,7 @@ void func_150AE790(GameDBA60Emitter *arg0) {
                     motion.vy = -speed * cosPitch;
                     motion.vz = horizontal * sinAngle;
                     func_15147DA0(&spawn, &motion, 0, 1, 2, 0, 0, 0, 0, 0, 0,
-                                  &options, 0, arg0->field0C, arg0->field01);
+                                  &options, 0, emitter->field0C, emitter->field01);
                 }
                 duration = randomUnitFloat() + 2.5f;
                 distance = randomUnitFloat() * 200.0f + 600.0f;
@@ -216,7 +216,7 @@ void func_150AE790(GameDBA60Emitter *arg0) {
                 particle.field34 = 0;
                 particle.field2B = 0;
                 particle.field08 = 0;
-                func_15167D84(&particle, 0, 0, -1, arg0->field0C, arg0->field01);
+                func_15167D84(&particle, 0, 0, -1, emitter->field0C, emitter->field01);
             }
         }
     }
@@ -240,7 +240,7 @@ typedef struct GameDBA60EffectSet {
 
 #define GameDBA60EffectSets ((GameDBA60EffectSet *)&D_800886E0)
 
-void func_150AEB9C(GameDBA60Owner *arg0) {
+void func_150AEB9C(GameDBA60Owner *owner) {
     u32 checksum;
     u32 *cursor;
     u32 *end;
@@ -248,7 +248,7 @@ void func_150AEB9C(GameDBA60Owner *arg0) {
     s32 i;
 
     set = 0;
-    if (arg0 == NULL) {
+    if (owner == NULL) {
         return;
     }
     checksum = 0;
@@ -267,8 +267,8 @@ void func_150AEB9C(GameDBA60Owner *arg0) {
         if (effect != NULL) {
             struct GameDBA60Link *link = &effect->link;
 
-            link->owner = arg0;
-            link->ownerId = arg0->field3B;
+            link->owner = owner;
+            link->ownerId = owner->field3B;
             link->attachPoint = GameDBA60EffectSets[set].entries[i].field_0;
         } else {
             return;
@@ -278,43 +278,43 @@ void func_150AEB9C(GameDBA60Owner *arg0) {
 
 extern s32 frameTicks;
 
-void func_150AECCC(void *arg0) {
-    *(s16 *)((u8 *)arg0 + 0x96) = (s16) ((*(s16 *)((u8 *)arg0 + 0x94) * frameTicks) + *(s16 *)((u8 *)arg0 + 0x96));
-    if (*(s16 *)((u8 *)arg0 + 0x96) >= 0x1401) {
-        *(s16 *)((u8 *)arg0 + 0x96) = 0x1400;
+void func_150AECCC(void *effect) {
+    *(s16 *)((u8 *)effect + 0x96) = (s16) ((*(s16 *)((u8 *)effect + 0x94) * frameTicks) + *(s16 *)((u8 *)effect + 0x96));
+    if (*(s16 *)((u8 *)effect + 0x96) >= 0x1401) {
+        *(s16 *)((u8 *)effect + 0x96) = 0x1400;
     }
-    *(s16 *)((u8 *)arg0 + 0x9E) = (s16) (*(s16 *)((u8 *)arg0 + 0x9E) - (*(s16 *)((u8 *)arg0 + 0x96) >> 8));
-    *(s16 *)((u8 *)arg0 + 0xA4) = (s16) (*(s16 *)((u8 *)arg0 + 0xA4) + frameTicks);
-    if (*(s16 *)((u8 *)arg0 + 0xA4) >= 0x1A) {
-        *(s16 *)((u8 *)arg0 + 0xA4) = 0x19;
+    *(s16 *)((u8 *)effect + 0x9E) = (s16) (*(s16 *)((u8 *)effect + 0x9E) - (*(s16 *)((u8 *)effect + 0x96) >> 8));
+    *(s16 *)((u8 *)effect + 0xA4) = (s16) (*(s16 *)((u8 *)effect + 0xA4) + frameTicks);
+    if (*(s16 *)((u8 *)effect + 0xA4) >= 0x1A) {
+        *(s16 *)((u8 *)effect + 0xA4) = 0x19;
     }
 }
 
-void func_150AED4C(void *arg0) {
+void func_150AED4C(void *effect) {
     s32 value;
     s32 limit;
 
-    *(s16 *)((u8 *)arg0 + 0x34) += *(s32 *)((u8 *)arg0 + 0x14) * (u32)frameTicks;
-    value = *(s16 *)((u8 *)arg0 + 0x34);
-    limit = *(s16 *)((u8 *)arg0 + 0x2A);
+    *(s16 *)((u8 *)effect + 0x34) += *(s32 *)((u8 *)effect + 0x14) * (u32)frameTicks;
+    value = *(s16 *)((u8 *)effect + 0x34);
+    limit = *(s16 *)((u8 *)effect + 0x2A);
     if (limit < value) {
-        *(s16 *)((u8 *)arg0 + 0x34) = limit;
-        *(s8 *)((u8 *)arg0 + 0x3A) = 0x46;
-        value = *(s16 *)((u8 *)arg0 + 0x34);
+        *(s16 *)((u8 *)effect + 0x34) = limit;
+        *(s8 *)((u8 *)effect + 0x3A) = 0x46;
+        value = *(s16 *)((u8 *)effect + 0x34);
     }
-    *(s16 *)((u8 *)arg0 + 0x36) = value;
+    *(s16 *)((u8 *)effect + 0x36) = value;
 }
-s32 func_150AED9C(void *arg0) {
+s32 func_150AED9C(void *effect) {
     s32 value;
-    void *temp_v0;
+    void *data;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x98);
-    value = *(s16 *)((u8 *)arg0 + 0x1C);
+    data = *(void **)((u8 *)effect + 0x98);
+    value = *(s16 *)((u8 *)effect + 0x1C);
     value *= 8;
     if (value >= 0x100) {
         value = 0xFF;
     }
-    *(s8 *)((u8 *)temp_v0 + 0x1B) = value;
+    *(s8 *)((u8 *)data + 0x1B) = value;
     if ((value & 0xFF) < 0) {
         return 0;
     }
@@ -327,39 +327,39 @@ typedef struct GameDBA60Object {
     s8 field_28;
 } GameDBA60Object;
 
-s32 func_150AEDD8(GameDBA60Object *arg0) {
-    s16 value = arg0->field_1C;
+s32 func_150AEDD8(GameDBA60Object *effect) {
+    s16 value = effect->field_1C;
 
     if (value < 0x20) {
-        arg0->field_28 = value * 8;
+        effect->field_28 = value * 8;
     }
 
     return 1;
 }
 /* Call context: effectNodeDestroy: unique active declaration in the allowed source */
 
-void func_150AEDF8(void *arg0, void *arg1, u8 arg2) {
-    s32 temp_t6;
-    u8 *temp_v0;
+void func_150AEDF8(void *effect, void *payload, u8 message) {
+    s32 messageValue;
+    u8 *link;
 
-    temp_t6 = arg2;
-    temp_v0 = (u8 *)arg0 + 0x28;
-    if (temp_t6 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)temp_v0) {
-            *(s32 *)temp_v0 = *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)(temp_v0 + 4) = *(u8 *)((u8 *)arg1 + 9);
-        } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)temp_v0) {
-            u8 *dst = temp_v0;
+    messageValue = message;
+    link = (u8 *)effect + 0x28;
+    if (messageValue == 0x2D) {
+        if (*(s32 *)payload == *(s32 *)link) {
+            *(s32 *)link = *(s32 *)((u8 *)payload + 4);
+            *(u8 *)(link + 4) = *(u8 *)((u8 *)payload + 9);
+        } else if (*(s32 *)((u8 *)payload + 4) == *(s32 *)link) {
+            u8 *dst = link;
 
-            *(s32 *)dst = *(s32 *)arg1;
-            *(u8 *)(dst + 4) = *(u8 *)((u8 *)arg1 + 8);
+            *(s32 *)dst = *(s32 *)payload;
+            *(u8 *)(dst + 4) = *(u8 *)((u8 *)payload + 8);
         }
-    } else if (temp_t6 == 0) {
-        s32 temp_v1 = *(s32 *)arg1;
+    } else if (messageValue == 0) {
+        s32 sourceId = *(s32 *)payload;
 
-        if ((temp_v1 == *(s32 *)temp_v0) ||
-            (temp_v0[4] == *(u8 *)((u8 *)arg1 + 4))) {
-            effectNodeDestroy(arg0);
+        if ((sourceId == *(s32 *)link) ||
+            (link[4] == *(u8 *)((u8 *)payload + 4))) {
+            effectNodeDestroy(effect);
         }
     }
 }
