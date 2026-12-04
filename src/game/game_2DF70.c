@@ -28,7 +28,282 @@ void func_15000AC0(void) {
     D_800D9E64 = 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_15000AD0.s")
+typedef struct {
+    s16 position[3];
+    u16 flag;
+    s16 texcoord[2];
+    u8 color[4];
+} D9IVertex;
+
+extern u8 viewClearColor[];
+extern void *levelSettings;
+extern u8 multiplayerActive;
+extern s32 maxPlayerIndex;
+extern s32 currentLevel;
+extern void *D_800DBE80;
+extern D9IVertex *D_800DBE88[][2];
+extern u8 *D_800DBEB0;
+extern u8 D_800DBEAB;
+extern u8 D_800DBEAC;
+extern u8 D_80038080;
+extern s32 *D_800891BC[];
+extern u8 *gameFlags;
+s32 func_10003C40(s32, s32, s32, s32);
+s32 func_1502B7F0(s32 *, s32, ...);
+s32 textureResourceLoad(s32, s32 *, s32, s32);
+void func_15111858(void);
+
+void func_15000AD0(s32 level) {
+    s32 i;
+    s32 k;
+    s32 vertexCount;
+    u32 *texels;
+    u32 rgba;
+    s32 from[3];
+    s32 to[3];
+    s32 rgb[3];
+    s32 bandStart;
+    s32 bandEnd;
+    s32 pad;
+
+    viewClearColor[0] = ((u8 *)levelSettings)[5];
+    viewClearColor[1] = ((u8 *)levelSettings)[6];
+    viewClearColor[2] = ((u8 *)levelSettings)[7];
+    if (multiplayerActive != 0 && ((u8 *)levelSettings)[8] == 4) {
+        ((u8 *)levelSettings)[8] = 2;
+    }
+    if (((u8 *)levelSettings)[8] == 4) {
+        if (maxPlayerIndex != 1) {
+            vertexCount = 0x130;
+        } else {
+            vertexCount = 0x1C0;
+        }
+        for (i = 0; i <= maxPlayerIndex; i++) {
+            D_800DBE88[i][0] = (D9IVertex *)func_10003C40(vertexCount * 32, 1, 2, 0);
+            D_800DBE88[i][1] = D_800DBE88[i][0] + vertexCount;
+        }
+        func_1502B7F0((s32 *)&D_800DBE80, 2, 0xD, ((u8 *)levelSettings)[9]);
+        if (D_80038080 != 0) {
+            for (i = 0; i < 0x168; i++) {
+                textureResourceLoad(*D_800891BC[((u8 *)levelSettings)[9]] + i, 0, 0x3F, 0);
+            }
+        }
+        D_800DBEB0 = (u8 *)func_10003C40((maxPlayerIndex + 1) * 0x80, 1, 2, 0);
+        if (currentLevel == 0x3C) {
+            D_800DBEAB = 1;
+        } else {
+            D_800DBEAB = 0;
+        }
+    } else if (((u8 *)levelSettings)[8] == 2) {
+        D_800DBE80 = (void *)func_10003C40(0x1000, 1, 1, 0);
+        texels = D_800DBE80;
+        switch (currentLevel) {
+        case 0:
+        case 41:
+        case 45:
+        case 48:
+            from[0] = 0;
+            from[1] = 0;
+            from[2] = 0xBF;
+            bandEnd = 0xA7;
+            to[0] = 0xD0;
+            to[1] = 0xD5;
+            to[2] = 0xFF;
+            break;
+        case 43:
+            from[0] = 0;
+            from[1] = 0;
+            from[2] = 0;
+            bandEnd = 0x85;
+            to[0] = 0;
+            to[1] = 0;
+            to[2] = 0x5D;
+            break;
+        case 36:
+            from[0] = 0;
+            from[1] = 0;
+            from[2] = 0;
+            bandEnd = 0x7B;
+            to[0] = 0;
+            to[1] = 0;
+            to[2] = 0x1F;
+            break;
+        default:
+            from[0] = 0;
+            from[1] = 0x67;
+            from[2] = 0x38;
+            bandEnd = 0x23;
+            to[0] = 0xC8;
+            to[1] = 0xD5;
+            to[2] = 0x2E;
+            break;
+        }
+        for (i = 0; i < bandEnd; i++) {
+            for (k = 0; k < 3; k++) {
+                rgb[k] = (to[k] - from[k]) * i / bandEnd + from[k];
+            }
+            rgba = (rgb[0] << 24) | (rgb[1] << 16) | (rgb[2] << 8);
+            texels[i * 4 + 3] = rgba;
+            texels[i * 4 + 2] = rgba;
+            texels[i * 4 + 1] = rgba;
+            texels[i * 4 + 0] = rgba;
+        }
+        switch (currentLevel) {
+        case 0:
+        case 41:
+        case 45:
+        case 48:
+            from[0] = to[0];
+            from[1] = to[1];
+            from[2] = to[2];
+            bandStart = bandEnd;
+            bandEnd = 0xB1;
+            to[0] = 0x12;
+            to[1] = 0x4E;
+            to[2] = 0x19;
+            break;
+        case 43:
+            from[0] = to[0];
+            from[1] = to[1];
+            from[2] = to[2];
+            bandStart = bandEnd;
+            bandEnd = 0x9C;
+            to[0] = 0x1C;
+            to[1] = 0x15;
+            to[2] = 0x93;
+            break;
+        case 36:
+            from[0] = to[0];
+            from[1] = to[1];
+            from[2] = to[2];
+            bandStart = bandEnd;
+            bandEnd = 0xA2;
+            to[0] = 3;
+            to[1] = 0x1C;
+            to[2] = 0x36;
+            break;
+        default:
+            from[0] = to[0];
+            from[1] = to[1];
+            from[2] = to[2];
+            bandStart = bandEnd;
+            bandEnd = 0x63;
+            to[0] = 0xFF;
+            to[1] = 0x3E;
+            to[2] = 0x12;
+            break;
+        }
+        for (i = bandStart; i < bandEnd; i++) {
+            for (k = 0; k < 3; k++) {
+                rgb[k] = (to[k] - from[k]) * (i - bandStart) / (bandEnd - bandStart) + from[k];
+            }
+            rgba = (rgb[0] << 24) | (rgb[1] << 16) | (rgb[2] << 8);
+            texels[i * 4 + 3] = rgba;
+            texels[i * 4 + 2] = rgba;
+            texels[i * 4 + 1] = rgba;
+            texels[i * 4 + 0] = rgba;
+        }
+        switch (currentLevel) {
+        case 0:
+        case 41:
+        case 45:
+        case 48:
+            from[0] = to[0];
+            from[1] = to[1];
+            from[2] = to[2];
+            bandStart = bandEnd;
+            bandEnd = 0xDD;
+            to[0] = 0;
+            to[1] = 0xC7;
+            to[2] = 0;
+            break;
+        case 43:
+            from[0] = to[0];
+            from[1] = to[1];
+            from[2] = to[2];
+            bandStart = bandEnd;
+            bandEnd = 0xB4;
+            to[0] = 0xA;
+            to[1] = 0x22;
+            to[2] = 0xFF;
+            break;
+        case 36:
+            from[0] = to[0];
+            from[1] = to[1];
+            from[2] = to[2];
+            bandStart = bandEnd;
+            bandEnd = 0xB7;
+            to[0] = 0x21;
+            to[1] = 0x24;
+            to[2] = 0x31;
+            break;
+        default:
+            from[0] = to[0];
+            from[1] = to[1];
+            from[2] = to[2];
+            bandStart = bandEnd;
+            bandEnd = 0xC8;
+            to[0] = 0;
+            to[1] = 0;
+            to[2] = 0;
+            break;
+        }
+        for (i = bandStart; i < bandEnd; i++) {
+            for (k = 0; k < 3; k++) {
+                rgb[k] = (to[k] - from[k]) * (i - bandStart) / (bandEnd - bandStart) + from[k];
+            }
+            rgba = (rgb[0] << 24) | (rgb[1] << 16) | (rgb[2] << 8);
+            texels[i * 4 + 3] = rgba;
+            texels[i * 4 + 2] = rgba;
+            texels[i * 4 + 1] = rgba;
+            texels[i * 4 + 0] = rgba;
+        }
+        for (i = bandEnd; i < 0x100; i++) {
+            for (k = 0; k < 3; k++) {
+                rgb[k] = to[k];
+            }
+            rgba = (rgb[0] << 24) | (rgb[1] << 16) | (rgb[2] << 8);
+            texels[i * 4 + 3] = rgba;
+            texels[i * 4 + 2] = rgba;
+            texels[i * 4 + 1] = rgba;
+            texels[i * 4 + 0] = rgba;
+        }
+        D_800DBEB0 = (u8 *)func_10003C40((maxPlayerIndex + 1) * 0x80, 1, 1, 0);
+        for (i = 0; i <= maxPlayerIndex; i++) {
+            D_800DBE88[i][0] = (D9IVertex *)func_10003C40(0x80, 1, 1, 0);
+            D_800DBE88[i][1] = D_800DBE88[i][0] + 4;
+            for (k = 0; k < 2; k++) {
+                D_800DBE88[i][k][0].position[0] = -0x6D6;
+                D_800DBE88[i][k][0].position[1] = 0x6D6;
+                D_800DBE88[i][k][0].position[2] = -1000;
+                D_800DBE88[i][k][0].flag = 0;
+                D_800DBE88[i][k][0].texcoord[0] = 0x2000;
+                D_800DBE88[i][k][1].position[0] = 0x6D6;
+                D_800DBE88[i][k][1].position[1] = 0x6D6;
+                D_800DBE88[i][k][1].position[2] = -1000;
+                D_800DBE88[i][k][1].flag = 0;
+                D_800DBE88[i][k][1].texcoord[0] = 0x2000;
+                D_800DBE88[i][k][2].position[0] = 0x6D6;
+                D_800DBE88[i][k][2].position[1] = -0x6D6;
+                D_800DBE88[i][k][2].position[2] = -1000;
+                D_800DBE88[i][k][2].flag = 0;
+                D_800DBE88[i][k][2].texcoord[0] = 0x2000;
+                D_800DBE88[i][k][3].position[0] = -0x6D6;
+                D_800DBE88[i][k][3].position[1] = -0x6D6;
+                D_800DBE88[i][k][3].position[2] = -1000;
+                D_800DBE88[i][k][3].flag = 0;
+                D_800DBE88[i][k][3].texcoord[0] = 0x2000;
+            }
+        }
+    } else if (((u8 *)levelSettings)[8] == 1) {
+        func_15111858();
+    }
+    if (gameFlags[0x14] & 1) {
+        D_800DBEAC = 1;
+    } else {
+        D_800DBEAC = 0;
+    }
+}
 typedef struct {
     u32 w0;
     u32 w1;
@@ -169,7 +444,6 @@ void func_15001460(R5BCmd *commands) {
     pendingTriangleCount = triangleCount;
 }
 extern s32 totalTriangleCount;
-extern s32 currentLevel;
 extern s32 slotTriangleCount[];
 extern s32 D_800DBE1C[3];
 extern s32 D_800DBE20;
@@ -210,7 +484,6 @@ extern s32 D_80091AF0[];
 extern u8 D_A0000000;
 void func_10023720(s32);
 void func_10023764(s32);
-s32 func_10003C40(s32, s32, s32, s32);
 
 void func_15001A08(void) {
     s32 size;
@@ -448,7 +721,6 @@ void func_15002008(s32 left, s32 right, s32 top, s32 bottom, s16 *list) {
     func_15001B5C(0);
 }
 
-extern s32 maxPlayerIndex;
 
 s32 func_15002248(s32 left, s32 right, s32 top, s32 bottom, s32 *outMin, s32 *outMax, s16 *list,
                   s16 **outList) {
@@ -637,8 +909,161 @@ s32 func_15002878(void) {
     return maximum;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_150028BC.s")
-extern u8 multiplayerActive;
+typedef struct {
+    u32 start;
+    s32 count;
+    s32 index;
+} D9IVtxSeg;
+
+typedef struct {
+    s32 offset[3];
+} D9ISupportTri;
+
+extern u32 *modelDisplayLists[];
+extern D9IVtxSeg *modelVertexSegments[];
+extern D9ISupportTri *modelSupportTriangles[];
+extern s32 modelStreamBase[];
+extern s16 D_800C5918[];
+extern u16 D_800C5EF8[];
+
+s32 func_150028BC(s32 index) {
+    s32 cmd;
+    s32 segCount;
+    s32 layerCount;
+    s32 matrix;
+    s32 layer;
+    s32 triCount;
+    s32 count; // FAKE: one counter reused for the G_VTX command count and the per-G_VTX vertex count keeps both in t5 (both t5: 0x15002960, 0x15002ABC)
+    s32 opcode;
+    s32 k;
+    s32 m;
+    s32 value; // FAKE: one local reused for the G_VTX stream offset and each G_TRI1/G_TRI2 vertex byte keeps both in a0 (a0: 0x15002AB8, 0x15002C1C)
+    ConkerGfx *dl;
+    ConkerGfx *gfx;
+    s32 streamBase;
+    s32 vtx[32];
+
+    matrix = 0;
+    if (modelVertexSegments[index] != 0) {
+        return 0;
+    }
+    layerCount = 1;
+    count = 0;
+    for (layer = 0; layer < layerCount; layer++) {
+        dl = (ConkerGfx *)modelDisplayLists[index][layer];
+        for (cmd = 0; *(s8 *)(dl + cmd) != -0x21; cmd++) {
+            if (*(s8 *)(dl + cmd) == 1) {
+                count++;
+            }
+        }
+    }
+    modelVertexSegments[index] = (D9IVtxSeg *)func_10003C40(count * 12, 1, 0, 2);
+    if (modelVertexSegments[index] == 0) {
+        return 1;
+    }
+    modelSupportTriangles[index] = (D9ISupportTri *)func_10003C40((u16)D_800C5918[index] * sizeof(D9ISupportTri), 1, 0, 2);
+    if (modelSupportTriangles[index] == 0) {
+        func_10004074((s32)modelVertexSegments[index]);
+        modelVertexSegments[index] = 0;
+        return 1;
+    }
+    segCount = 0;
+    triCount = 0;
+    streamBase = modelStreamBase[index];
+    for (layer = 0; layer < layerCount; layer++) {
+        gfx = (ConkerGfx *)modelDisplayLists[index][layer];
+        for (cmd = 0; *(s8 *)(gfx + cmd) != -0x21; cmd++) {
+            opcode = *(u8 *)(gfx + cmd);
+            if (opcode == 1) {
+                s32 first;
+                u32 vtxIndex;
+                s32 pad;
+
+                count = ((gfx + cmd)->w0 >> 12) & 0xFF;
+                first = ((gfx + cmd)->w0 >> 1) & 0x7F;
+                first -= count;
+                value = ((u32)(gfx + cmd)->w1 & 0xFFFFFF) - 0x38;
+                vtxIndex = ((u32)((gfx + cmd)->w1 - 0x38) & 0xFFFFFF) >> 4;
+                for (k = 0; k < count; k++) {
+                    vtx[k + first] = (k << 4) + value;
+                }
+                if (segCount != 0 &&
+                    streamBase + vtxIndex * 16 == modelVertexSegments[index][segCount - 1].start + modelVertexSegments[index][segCount - 1].count * 16 &&
+                    matrix == modelVertexSegments[index][segCount - 1].index) {
+                    modelVertexSegments[index][segCount - 1].count += count;
+                } else {
+                    modelVertexSegments[index][segCount].start = vtxIndex * 16 + streamBase;
+                    modelVertexSegments[index][segCount].index = matrix;
+                    modelVertexSegments[index][segCount].count = count;
+                    segCount++;
+                }
+            } else if (opcode == 0xDA) {
+                matrix = (gfx + cmd)->w1 & 0xFFFFFF;
+                matrix = (u32)matrix >> 6;
+            } else if (opcode == 5) {
+                for (k = 0; k < 3; k++) {
+                    value = ((u8 *)(gfx + cmd))[k + 1];
+                    modelSupportTriangles[index][triCount].offset[k] = vtx[value >> 1];
+                }
+                triCount++;
+            } else if (opcode == 6) {
+                for (m = 0; m < 2; m++) {
+                    for (k = 0; k < 3; k++) {
+                        value = ((u8 *)(gfx + cmd))[m * 4 + k + 1];
+                        modelSupportTriangles[index][triCount].offset[k] = vtx[value >> 1];
+                    }
+                    triCount++;
+                }
+            } else if ((opcode >> 4) == 1) {
+                s32 idx[3];
+
+                for (m = 0; m < 4; m++) {
+                    if (m == 0) {
+                        idx[0] = ((gfx + cmd)->w1 >> 25) & 0x1F;
+                        idx[1] = ((gfx + cmd)->w1 >> 20) & 0x1F;
+                        idx[2] = ((gfx + cmd)->w1 >> 15) & 0x1F;
+                    } else if (m == 1) {
+                        idx[0] = ((gfx + cmd)->w1 >> 10) & 0x1F;
+                        idx[1] = ((gfx + cmd)->w1 >> 5) & 0x1F;
+                        idx[2] = (gfx + cmd)->w1 & 0x1F;
+                    } else if (m == 2) {
+                        idx[0] = ((gfx + cmd)->w0 >> 10) & 0x1F;
+                        idx[1] = ((gfx + cmd)->w0 >> 5) & 0x1F;
+                        idx[2] = (gfx + cmd)->w0 & 0x1F;
+                    } else {
+                        idx[0] = ((gfx + cmd)->w0 >> 23) & 0x1F;
+                        idx[1] = ((gfx + cmd)->w0 >> 18) & 0x1F;
+                        idx[2] = (((gfx + cmd)->w1 >> 30) & 3) | (((gfx + cmd)->w0 >> 13) & 0x1C);
+                    }
+                    for (k = 0; k < 3; k++) {
+                        modelSupportTriangles[index][triCount].offset[k] = vtx[idx[k]];
+                    }
+                    triCount++;
+                }
+            }
+        }
+    }
+    D_800C5EF8[index] = segCount;
+    cmd = 1;
+    for (;;) {
+        if (cmd >= D_800C5EF8[index]) {
+            break;
+        }
+        if (modelVertexSegments[index][cmd].start < modelVertexSegments[index][cmd - 1].start) {
+            D9IVtxSeg swap;
+
+            swap = modelVertexSegments[index][cmd];
+            modelVertexSegments[index][cmd] = modelVertexSegments[index][cmd - 1];
+            modelVertexSegments[index][cmd - 1] = swap;
+            if (cmd >= 2) {
+                cmd--;
+            }
+        } else {
+            cmd++;
+        }
+    }
+    return 0;
+}
 extern f32 D_800DBE64;
 
 void func_15002F40(s32 level) {
@@ -659,7 +1084,6 @@ s32 func_15002FA0(s32 value) {
 
 extern s32 activityCode;
 extern s8 humanPlayerCount;
-extern void *levelSettings;
 extern u8 levelFlagCount;
 extern s32 levelFlagIds;
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, s32, s32);

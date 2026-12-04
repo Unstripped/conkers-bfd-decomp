@@ -428,6 +428,16 @@
         }
       },
       {
+        "address": "0x80091A50",
+        "section": ".rodata",
+        "owner": {
+          "sources": [
+            "src/game/game_2DF70.c",
+            "src/done/game/game_2DF70.c"
+          ]
+        }
+      },
+      {
         "address": "0x800959D0",
         "section": ".rodata",
         "owner": {
