@@ -57,7 +57,7 @@ void func_15086C68(void) {
 }
 s32 scenePointFindAtPoint(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void func_15086C70(s32 node) {
+s32 func_15086C70(s32 node) {
     s32 offset;
     s32 z;
     u8 *entry;
@@ -65,7 +65,7 @@ void func_15086C70(s32 node) {
     offset = node * 0x10;
     entry = pathNodes + offset;
     z = *(s16 *)(entry + 4);
-    scenePointFindAtPoint(3, 0xB, *(s16 *)entry, *(s16 *)(entry + 2), z);
+    return scenePointFindAtPoint(3, 0xB, *(s16 *)entry, *(s16 *)(entry + 2), z);
 }
 extern s16 pathNodeCount;
 

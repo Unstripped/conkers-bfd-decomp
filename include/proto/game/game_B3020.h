@@ -14,4 +14,7 @@ u8 pathGroupAtHeight(f32);
 #ifndef PROTO_SKIP_func_15085DF8
 s32 func_15085DF8(f32, f32, f32, s8, s8);
 #endif
+#ifndef PROTO_SKIP_func_15086364
+s32 func_15086364(s32, s8, s8, u8 *, u8 *);
+#endif
 #endif

@@ -10,7 +10,7 @@ f32 pathNodeDistance(s32, s32);
 void func_15086C68(void);
 #endif
 #ifndef PROTO_SKIP_func_15086C70
-void func_15086C70(s32);
+s32 func_15086C70(s32);
 #endif
 #ifndef PROTO_SKIP_getPathNodePosition
 s32 getPathNodePosition(s32, f32 *, f32 *, f32 *);
