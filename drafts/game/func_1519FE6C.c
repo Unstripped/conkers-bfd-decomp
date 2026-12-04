@@ -1,5 +1,7 @@
-// func_1519FE6C (src/game/game_1CC440.c): stage 3: full=267 text=265 reloc=2 shape=76; frame 0xF8 vs 0xF0 (extra s3) + spills: uopt colours the loop-invariant gbi words 0x05000608/0x05000802/0x0502080A (adjsave 2.5) into t4/t5/ra before base (2.125), &tex[first]/&tex[last] (~2.3) and curPhase (1.0), so base takes s2 and the 0x24 stride s3; target: curPhase t2, base t4 (home 0xE4 spills), &tex[first] t5, &tex[last] t1, config t1, 0x0100600C ra, 0x24 s2, triangle words inline. Named frame layout, fade loops, gfx calls, tex %= then copy, vertex/gbi order match. The loop's 20-load block cuts (Q0556/Q2146) set the constants' adjsave: chaining cn stores (permuter hint) drops it to 2.0 and fixes the s-set but adds lbu reloads; inline nx/nz breaks the 3rd vertex's no-reload. Next: emulate the cuts to find the natural vertex statement form. D_800A8D00 = 0.0001f literal (TU .rodata+0x10).
-/* Uses D9HTrailEffect / D9HTrailPoint (defined with func_1519F7F0 in game_1CC440.c). */
+// func_1519FE6C (src/game/game_1CC440.c): stage 5 (parked in D9AN copy with 1 FAKE label): full=133 text=131 reloc=2 shape=44; natural form (no label) stage 3 full=265 (tex[1] = (tex[0] + tex[2]) >> 1 saves 2 vs D9H). DERIVED RULE (uoptinput varreflimit, validated on 4 dummy builds via per-block refs of 0xFF/nx-expr/_g candidates): a lod of a local/param counts toward the 20-load cut unless the variable was assigned earlier in the SAME block an expression still valid (no operand reassigned since; self-referential like index-- or _g=commands followed by commands++ invalidates at once; exprs reading address-taken locals die at any istr/ADDR store); address-taken locals (vtx, cur/next Vec3f, tex, flag) always count; cuts happen at any statement (loc) boundary incl. gbi macro sub-statements. Draft loop cuts: after V1.cn3 | V3.ob0 | gSPVertex end | (tri1..if). TARGET needs: (T1) a uopt block boundary between tri3 and previous=index (previous=a0 shares tri3's _g a0); (T2) one more loop block so the gbi words drop 2.5->2.0 (divisor ((n-2)>>2)+2, n 13->14): then base t4, 0x24 s2, frame 0xF0/s0-s2 right; (T3) 1.0f (n 25->26 drops to 2.5) must still beat dx/dz (2.75): needs another block in dx/dz's range before 1.0's (pre-loop join block 36: +2 counted loads before the fabsf test split it; vtx=vtx dummies there fix FP but add reloads in pre-loop V3). Remaining with label: index a3/nextPhase t0 (target t0/a3: nextPhase must colour before index, adjsave 5.1 vs 6.7), &tex[first]/&tex[last] t1/t4 (target t5/t1), 0x0100600C t5 + 0x05000608 ra (target ra only), curPhase a0 (target t2), FP f18/f20/f22 order. Tried: previous=index-- / --index / index=previous-1 (no change), nextWidth->base[index].width (641), Vec3f delta/normal like func_151A3BE4 (278-375), cn/pos/tc statement grouping (model: never T1), index=index / vtx=vtx dummies (side effects). Model (simh.py): a zero-valued local for cn[3]/flag (+5 loads) satisfies T1 - not yet compiled. Tools: .scratch/D9AN/emu2.py (cut emulator on as1probe ucode --cfe), simh.py, refs.py.
+/* Uses D9HTrailEffect / D9HTrailPoint (game_1CC440.c, with func_1519F7F0). Needs the struct field split
+ * `u8 pad64[0x20]; void *buffers[4];` at 0x64/0x84 (was pad64[0x30]). D_800A8D00 = 0.0001f C literal (word 0x38D1B717,
+ * TU .rodata+0x10; extends the reviewed 0x800A8CF0 extent to 0x20 bytes). */
 #ifndef F3DEX_GBI_2
 #define F3DEX_GBI_2
 #endif
@@ -137,7 +139,7 @@ Gfx *func_1519FE6C(D9HTrailEffect *effect, Gfx *commands, s16 viewIndex) {
                 config->field46 = tex[0];
                 tex[2] = config->field46 + config->field4A;
             }
-            tex[1] = (tex[2] + tex[0]) >> 1;
+            tex[1] = (tex[0] + tex[2]) >> 1;
             if (effect->mode == 6) {
                 first = 0;
                 last = 2;
@@ -224,6 +226,7 @@ Gfx *func_1519FE6C(D9HTrailEffect *effect, Gfx *commands, s16 viewIndex) {
                 gSP1Triangle(commands++, 0, 4, 1, 0);
                 gSP1Triangle(commands++, 1, 4, 5, 0);
                 gSP1Triangle(commands++, 1, 5, 2, 0);
+            stepNext: // FAKE: no-code label = target's uopt block boundary between the 4th triangle and previous = index (20-load cut)
                 previous = index;
                 index--;
                 if (index < 0) {
