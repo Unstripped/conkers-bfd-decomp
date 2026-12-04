@@ -281,7 +281,90 @@ s32 billboardQueueFlush(s32 gdl, s32 textures) {
     billboardQuadsDrawn = saved;
     return gdl;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1A89B0/func_1517D7B0.s")
+extern s32 D_800DDD24;
+extern s32 recordCount;
+Gfx *func_1510CDB8(Gfx *, s32, s32, s32);
+#define D9T_VERTS ((Vtx *)((s32 *)billboardVertexBuffers)[drawBufferIndex])
+
+void func_1517D7B0(Gfx **gdlp, s32 pass) {
+    s32 pad;
+    u32 base;
+    u32 j;
+    u32 i;
+    u32 count;
+    u32 remaining;
+    s32 mask;
+    s32 currentTexture;
+    s16 width;
+    s16 height;
+
+    currentTexture = 0xFFFF;
+    if (D9T_VERTS == NULL) {
+        return;
+    }
+    *gdlp = (Gfx *)billboardQueueFlush((s32)*gdlp, D_800DDD24);
+    if (recordCount == 0) {
+        return;
+    }
+    j = 0;
+    if (billboardQuadsDrawn == 0) {
+        return;
+    }
+    gSPDisplayList((*gdlp)++, billboardSetupList);
+    *gdlp = func_1510CDB8(*gdlp, 0xFF, 0xFF, 0);
+    base = 0;
+    while (base < billboardQuadsDrawn) {
+        mask = 0;
+        remaining = billboardQuadsDrawn - base;
+        if (remaining >= 5) {
+            count = 16;
+        } else {
+            count = remaining * 4;
+        }
+        for (i = 0; i < count; i += 4) {
+            if (pass != D9T_VERTS[base * 4 + i + 1].v.flag) {
+                mask |= 1 << i;
+            }
+        }
+        if (mask != 0x1111) {
+            gSPVertex((*gdlp)++, &D9T_VERTS[base * 4], count, 0);
+            for (i = 0; i < count; i += 4) {
+                while (j < count && (currentTexture != D9T_VERTS[base * 4 + j].v.flag || ((1 << j) & mask))) {
+                    j += 4;
+                }
+                if (j >= count && mask != 0x1111) {
+                    j = 0;
+                    while ((1 << j) & mask) {
+                        j += 4;
+                    }
+                    if (currentTexture != D9T_VERTS[base * 4 + j].v.flag && j < count) {
+                        currentTexture = D9T_VERTS[base * 4 + j].v.flag;
+                        width = (D9T_VERTS[base * 4 + j + 2].v.tc[0] + 1) >> 5;
+                        height = (D9T_VERTS[base * 4 + j + 2].v.tc[1] + 1) >> 5;
+                        gDPLoadTextureBlock((*gdlp)++, D_800DD478[currentTexture], G_IM_FMT_RGBA, G_IM_SIZ_16b, width,
+                                            (height * 5 + 3) >> 2, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
+                                            G_TX_NOLOD, G_TX_NOLOD);
+                        gDPSetTile((*gdlp)++, G_IM_FMT_I, G_IM_SIZ_4b, ((width >> 1) + 7) >> 3, (width * height) >> 2, 1, 0,
+                                   G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD);
+                        gDPSetTileSize((*gdlp)++, 1, 0, 0, (width - 1) << G_TEXTURE_IMAGE_FRAC,
+                                       (height - 1) << G_TEXTURE_IMAGE_FRAC);
+                    }
+                }
+                if (j < count && !((1 << j) & mask)) {
+                    D9T_VERTS[base * 4 + j + 3].v.flag = 0;
+                    D9T_VERTS[base * 4 + j].v.flag = D9T_VERTS[base * 4 + j + 1].v.flag =
+                        D9T_VERTS[base * 4 + j + 2].v.flag = D9T_VERTS[base * 4 + j + 3].v.flag;
+                    gSP1Triangle((*gdlp)++, j, j + 2, j + 1, 0);
+                    gSP1Triangle((*gdlp)++, j, j + 3, j + 2, 0);
+                    mask |= 1 << j;
+                }
+            }
+        }
+        base += 4;
+    }
+    gSPSetGeometryMode((*gdlp)++, G_SHADING_SMOOTH);
+    gDPPipeSync((*gdlp)++);
+}
 typedef struct Game1A89B0ActiveRecord {
     s32 data0, data4, data8;
     u8 active;
@@ -293,7 +376,6 @@ typedef struct Game1A89B0StateSlot {
 } Game1A89B0StateSlot;
 void func_1517BBAC(s32, s32, s32, s32, f32, s32, s32, s32);
 extern u8 actors[];
-extern s32 recordCount;
 
 void func_1517DE5C(void) {
     s32 i;

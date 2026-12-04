@@ -34,6 +34,9 @@ void billboardQueuePushForCamera(s16, s16, s16, s32, s32, s32);
 #ifndef PROTO_SKIP_billboardQueueFlush
 s32 billboardQueueFlush(s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_1517D7B0
+void func_1517D7B0(Gfx **, s32);
+#endif
 #ifndef PROTO_SKIP_func_1517DE5C
 void func_1517DE5C(void);
 #endif
