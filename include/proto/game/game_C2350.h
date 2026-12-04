@@ -45,6 +45,9 @@ void spriteComputeScreenRect(struct GameC2350Sprite *, f32, f32, f32, s32, s32 *
 #ifndef PROTO_SKIP_func_15095D0C
 void func_15095D0C(Gfx *, struct GameC2350Sprite *);
 #endif
+#ifndef PROTO_SKIP_func_15095D34
+Gfx *func_15095D34(Gfx *, struct GameC2350Sprite *, s32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_15096934
 Gfx *func_15096934(Gfx *);
 #endif

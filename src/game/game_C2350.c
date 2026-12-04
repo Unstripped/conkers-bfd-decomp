@@ -1,4 +1,7 @@
 #include "types.h"
+#ifndef F3DEX_GBI_2
+#define F3DEX_GBI_2
+#endif
 #include <PR/gbi.h>
 #include "game_render_view.h"
 
@@ -75,7 +78,11 @@ typedef struct GameC2350Sprite {
     s16 position[3];
     s16 scaleX;
     s16 scaleY;
-    u8 pad0A[6];
+    u8 alpha;
+    u8 scrollSpeed;
+    u8 scroll;
+    u8 flip;
+    u8 pad0E[2];
     GameC2350TextureState *texture;
 } GameC2350Sprite;
 
@@ -317,10 +324,94 @@ void spriteComputeScreenRect(GameC2350Sprite *sprite, f32 screenX, f32 screenY, 
 void func_15095D0C(Gfx *list, GameC2350Sprite *sprite) {
     func_15095D34(list, sprite, 0, 0, 0);
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_C2350/func_15095D34.s")
+extern s8 D_800D2DAB;
+extern u8 D_800BE9A0;
+extern u8 D_800D2DA8;
+extern u8 D_800D2DA9;
+extern u8 D_800D2DAA;
+
+Gfx *func_15095D34(Gfx *list, GameC2350Sprite *sprite, s32 offsetS, s32 offsetT, s32 extraW) {
+    f32 x;
+    f32 y;
+    f32 w;
+    f32 h;
+    f32 depth;
+    s32 scaleX;
+    s32 scaleY;
+    s32 num;
+    s32 dsdx;
+    s32 dtdy;
+    s32 px;
+    s32 py;
+    s32 s;
+    s32 t;
+    s32 step;
+    s32 flip;
+
+    scaleX = D_800D2C70;
+    scaleY = D_800D2C74;
+    x = D_800D2C78;
+    y = D_800D2C7C;
+    depth = D_800D2C80;
+    if (offsetT != 0) {
+        D_800D2C84 -= (2.0f * D_800D2C70) / D_800D2C80;
+        D_800D2C88 -= (2.0f * D_800D2C74) / D_800D2C80;
+        x += D_800D2C70 / D_800D2C80;
+        y += D_800D2C74 / D_800D2C80;
+    }
+    w = D_800D2C84;
+    h = D_800D2C88;
+    if (w < 2.0f) {
+        w = 2.0f;
+    }
+    px = x;
+    py = y;
+    num = (s32)depth << 10;
+    dsdx = num / scaleX;
+    dtdy = num / scaleY;
+    if ((u8)D_800D2DAB == 0) {
+        gDPSetPrimColor(list++, 1, 0, D_800D2DA8, D_800D2DA9, D_800D2DAA, sprite->alpha);
+    }
+    s = (s32)(((32.0f - (x - (s32)x) * 32) * depth) / scaleX) + offsetS + 0x2000;
+    t = (s32)(((32.0f - (y - (s32)y) * 32) * depth) / scaleY) + offsetT + 0x2000;
+    if (sprite->flip != 0) {
+        flip = sprite->flip;
+        if (flip & 1) {
+            s = (sprite->texture->width + 0xFF) << 5;
+            dsdx = -dsdx & 0xFFFF;
+        }
+        if (flip & 2) {
+            t = ((sprite->texture->height + 0xFF) << 5) - (s32)(((32.0f - (y - (s32)y) * 32) * depth) / scaleY);
+            dtdy = -dtdy & 0xFFFF;
+        }
+    }
+    gSPScisTextureRectangle(list++, px << 2, py << 2, ((s32)(extraW + w - 1.0f) + px) << 2, ((s32)(h - 1.0f) + py) << 2, 0, s, t, dsdx, dtdy);
+    if (sprite->texture->animated != 0) {
+        step = sprite->scrollSpeed * D_800BE9A0;
+        if (sprite->texture->animated & 0x80) {
+            if (sprite->scroll & 0x80) {
+                sprite->scroll -= step;
+                if (!(sprite->scroll & 0x80)) {
+                    sprite->scroll = (sprite->scroll + step) & 0x7F;
+                }
+            } else {
+                sprite->scroll += step;
+                if (sprite->scroll >= (sprite->texture->animated & 0x7F) * 8) {
+                    sprite->scroll = (sprite->scroll - step) | 0x80;
+                }
+            }
+        } else {
+            sprite->scroll += step;
+            if (sprite->scroll >= sprite->texture->animated * 8) {
+                sprite->scroll -= sprite->texture->animated * 8;
+            }
+        }
+    }
+    return list;
+}
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_C2350/func_1509629C.s")
 extern Gfx D_80087408[];
-extern s8 D_800D2DAB;
 
 Gfx *func_15096934(Gfx *list) {
     { Gfx *command = list++; command->words.w0 = 0xDE000000; command->words.w1 = (u32)D_80087408; }
