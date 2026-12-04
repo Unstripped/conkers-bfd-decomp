@@ -70,7 +70,8 @@ typedef struct Game10A350State {
     f32 gravity;
     f32 rate;
     f32 count;
-    u8 pad24[5];
+    u8 pad24[4];
+    u8 shade;
     u8 alpha;
     u8 pad2A[2];
     f32 widthBase;
@@ -83,7 +84,11 @@ typedef struct Game10A350State {
     u8 pad3D;
     s16 colorStepRange;
     u8 color;
-    u8 pad41[0x23];
+    u8 textureIndex;
+    u8 modes;
+    u8 pad43[0x1D];
+    u8 orientation;
+    u8 pad61[3];
     f32 spawnRate;
     f32 spawnCount;
     f32 radius;
@@ -125,7 +130,9 @@ typedef struct Game10A350Actor {
     s8 tail;
     u8 pad2F;
     s8 active;
-    u8 pad31[0x63];
+    u8 pad31[0x53];
+    void *buffer;
+    u8 pad88[0xC];
     Game10A350Record *records;
     Game10A350State *state;
 } Game10A350Actor;
@@ -277,4 +284,182 @@ s32 func_150DCEA0(Game10A350Actor *arg0) {
     }
     return 1;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_10A350/func_150DD640.s")
+
+#ifndef F3DEX_GBI_2
+#define F3DEX_GBI_2
+#endif
+#include <PR/mbi.h>
+
+/* Stores a texture coordinate on the selected axis; both arms are the same store. */
+#define SET_AXIS_TC(vtx, axis, value) if (axis) { (vtx)->tc[axis] = (value); } else { (vtx)->tc[axis] = (value); } // ORIG: identical arms after beqz on the axis at 0x150DD984
+
+typedef struct D9AMVertex {
+    s16 x, y, z;
+    s16 flag;
+    s16 tc[2];
+    u8 r, g, b, a;
+} D9AMVertex;
+
+typedef struct D9AMTextureInfo {
+    u8 pad0[6];
+    u16 width;
+    u16 height;
+    u8 padA[2];
+} D9AMTextureInfo;
+
+typedef struct D9AMPoint {
+    Vec3f position;
+    f32 speed;
+    f32 width;
+    s16 alpha;
+    u8 color;
+    u8 pad17;
+} D9AMPoint;
+
+void *func_10022EC0(void *, const void *, u32);
+void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
+extern D9AMTextureInfo effectTextureDescriptors[];
+extern s32 renderModePresets[][2];
+extern s32 textureLutMode;
+extern f32 cameraAngleSine[];
+extern f32 cameraAngleCosine[];
+
+Gfx *func_150DD640(Game10A350Actor *trail, Gfx *gdl, s16 viewIndex) {
+    D9AMVertex *vtx;
+    Game10A350State *state;
+    Vec3f next;
+    Vec3f previous;
+    s32 index;
+    s32 last;
+    D9AMPoint *points;
+    u8 axis[2];
+    u8 tNext;
+    u8 tPrev;
+    u8 flag;
+    u8 preset;
+    u8 combine;
+    f32 sine;
+    f32 cosine;
+
+    if (trail->count >= 2) {
+        doubleBufferAcquire(&trail->buffer, viewIndex, (trail->capacity * 2 + 10) * sizeof(D9AMVertex),
+                            (void **)&vtx, NULL);
+        if (vtx != NULL) {
+            state = trail->state;
+            points = (D9AMPoint *)trail->records;
+            flag = 1;
+            preset = state->modes & 0xF;
+            combine = (state->modes & 0xF0) >> 4;
+            sine = cameraAngleSine[viewIndex];
+            cosine = cameraAngleCosine[viewIndex];
+            if (state->orientation == 2) {
+                axis[0] = 1;
+                axis[1] = 0;
+            } else {
+                axis[0] = 0;
+                axis[1] = 1;
+            }
+            gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)(effectTextureDescriptors + state->textureIndex), 0, 0, 0, 0,
+                                             state->textureIndex, 0, 0, &flag, 3);
+            gdl = effectGfxSetEnvColor(gdl, state->shade, state->shade, state->shade, 0xFF, &flag);
+            gdl = effectGfxSetCombine(gdl, combine, &flag);
+            gdl = effectGfxSetGeometryMode(gdl, 1, 0x160600);
+            gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20,
+                                        renderModePresets[preset][0] | renderModePresets[preset][1], &flag);
+            if (trail->flags & 2) {
+                index = trail->tail - 1;
+                if (index < 0) {
+                    index = trail->capacity - 1;
+                }
+                previous = *(Vec3f *)&trail->x;
+                next = points[index].position;
+                tNext = points[index].color;
+                tPrev = tNext;
+            } else {
+                last = trail->tail - 1;
+                if (last < 0) {
+                    last = trail->capacity - 1;
+                }
+                index = last - 1;
+                if (index < 0) {
+                    index = trail->capacity - 1;
+                }
+                previous = points[last].position;
+                next = points[index].position;
+                tPrev = points[last].color;
+                tNext = points[index].color;
+            }
+            vtx->x = previous.x + points[index].width * cosine;
+            vtx->y = previous.y;
+            vtx->z = previous.z - points[index].width * sine;
+            SET_AXIS_TC(vtx, axis[0], tPrev << 6);
+            vtx->tc[axis[1]] = 0;
+            vtx->r = 0xFF;
+            vtx->g = 0xFF;
+            vtx->b = 0xFF;
+            vtx->a = points[last].alpha; // ORIG: last is unset on the flags & 2 path (target reads its home, 0x150DD83C)
+            vtx->flag = 0;
+            vtx++;
+            vtx->x = previous.x - points[index].width * cosine;
+            vtx->y = previous.y;
+            vtx->z = previous.z + points[index].width * sine;
+            SET_AXIS_TC(vtx, axis[0], tPrev << 6);
+            SET_AXIS_TC(vtx, axis[1], (effectTextureDescriptors[state->textureIndex].width - 1) << 6);
+            vtx->r = 0xFF;
+            vtx->g = 0xFF;
+            vtx->b = 0xFF;
+            vtx->a = points[last].alpha;
+            vtx->flag = 0;
+            vtx++;
+            do {
+                vtx->x = next.x + points[index].width * cosine;
+                vtx->y = next.y;
+                vtx->z = next.z - points[index].width * sine;
+                SET_AXIS_TC(vtx, axis[0], tNext << 6);
+                vtx->tc[axis[1]] = 0;
+                vtx->r = 0xFF;
+                vtx->g = 0xFF;
+                vtx->b = 0xFF;
+                vtx->a = points[index].alpha;
+                vtx->flag = 0;
+                vtx++;
+                vtx->x = next.x - points[index].width * cosine;
+                vtx->y = next.y;
+                vtx->z = next.z + points[index].width * sine;
+                SET_AXIS_TC(vtx, axis[0], tNext << 6);
+                SET_AXIS_TC(vtx, axis[1], (effectTextureDescriptors[state->textureIndex].width - 1) << 6);
+                vtx->r = 0xFF;
+                vtx->g = 0xFF;
+                vtx->b = 0xFF;
+                vtx->a = points[index].alpha;
+                vtx->flag = 0;
+                vtx++;
+                gSPVertex(gdl++, vtx - 4, 4, 0);
+                gSP1Triangle(gdl++, 0, 1, 2, 0);
+                gSP1Triangle(gdl++, 1, 3, 2, 0);
+                if (tPrev < tNext) {
+                    func_10022EC0(vtx, vtx - 2, 0x20);
+                    vtx[-2].tc[axis[0]] -= 0x4000;
+                    vtx++;
+                    vtx[-2].tc[axis[0]] -= 0x4000;
+                    vtx++;
+                }
+                tPrev = tNext;
+                last = index;
+                index--;
+                if (index < 0) {
+                    index = trail->capacity - 1;
+                }
+                previous = points[last].position;
+                next = points[index].position;
+                tNext = points[index].color;
+            } while (last != trail->head);
+        }
+    }
+    return gdl;
+}

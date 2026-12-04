@@ -2,8 +2,12 @@
 #ifndef PROTO_GAME_GAME_10A350_H
 #define PROTO_GAME_GAME_10A350_H
 #include "types.h"
+#include "PR/gbi.h"
 struct Game10A350Actor;
 #ifndef PROTO_SKIP_func_150DCEA0
 s32 func_150DCEA0(struct Game10A350Actor *);
+#endif
+#ifndef PROTO_SKIP_func_150DD640
+Gfx *func_150DD640(struct Game10A350Actor *, Gfx *, s16);
 #endif
 #endif
