@@ -62,7 +62,7 @@ typedef struct D8AASoundEmitter {
     u8 active;
 } D8AASoundEmitter;
 
-void func_151787AC(D8AASoundEmitter *arg0) {
+void func_151787AC(D8AASoundEmitter *emitter) {
     s32 pad[4];
     s32 mask;
     f32 tx;
@@ -78,76 +78,76 @@ void func_151787AC(D8AASoundEmitter *arg0) {
     s32 z;
     s32 d2;
 
-    arg0->prevX = arg0->x;
-    arg0->prevY = arg0->y;
-    arg0->prevZ = arg0->z;
-    if (arg0->pos.s.z == -0x8000) {
-        f32 *vec = arg0->pos.vec;
+    emitter->prevX = emitter->x;
+    emitter->prevY = emitter->y;
+    emitter->prevZ = emitter->z;
+    if (emitter->pos.s.z == -0x8000) {
+        f32 *vec = emitter->pos.vec;
 
         tx = vec[0];
         ty = vec[1];
         tz = vec[2];
     } else {
-        tx = arg0->pos.s.x;
-        ty = arg0->pos.s.y;
-        z = arg0->pos.s.z; // FAKE: an else-arm variable (as1 drops its move) takes v1, so the entry's x/y/z field loads colour a1-a3
+        tx = emitter->pos.s.x;
+        ty = emitter->pos.s.y;
+        z = emitter->pos.s.z; // FAKE: an else-arm variable (as1 drops its move) takes v1, so the entry's x/y/z field loads colour a1-a3
         tz = z;
     }
-    dx = tx - arg0->x;
-    dy = ty - arg0->y;
-    dz = tz - arg0->z;
+    dx = tx - emitter->x;
+    dy = ty - emitter->y;
+    dz = tz - emitter->z;
     dist = sqrtf(dx * dx + dy * dy + dz * dz);
     if (dist > 1.0f) {
         dist = 16.0f / dist;
-        arg0->x = arg0->x + dx * dist;
-        arg0->y = arg0->y + dy * dist;
-        arg0->z = arg0->z + dz * dist;
+        emitter->x = emitter->x + dx * dist;
+        emitter->y = emitter->y + dy * dist;
+        emitter->z = emitter->z + dz * dist;
     }
     {
         s32 i;
 
         mask = 0;
         for (i = 0; i <= maxPlayerIndex; i++) {
-            if (func_150A6360(renderViews + i * 0x180, viewFloatMatrices + i * 0x40, arg0->x, arg0->y,
-                              arg0->z, 100.0f, 100.0f, 2500.0f)) {
+            if (func_150A6360(renderViews + i * 0x180, viewFloatMatrices + i * 0x40, emitter->x, emitter->y,
+                              emitter->z, 100.0f, 100.0f, 2500.0f)) {
                 mask |= 1 << i;
             }
         }
     }
-    arg0->viewMask = mask;
-    if (arg0->active) {
-        if (arg0->sound == 0) {
-            arg0->sound = func_10010F88(0x4A2, 10000, 0, 0, 0, arg0->x, arg0->y, arg0->z, 100, 800);
+    emitter->viewMask = mask;
+    if (emitter->active) {
+        if (emitter->sound == 0) {
+            emitter->sound = func_10010F88(0x4A2, 10000, 0, 0, 0, emitter->x, emitter->y, emitter->z, 100, 800);
         } else {
-            func_1000F91C(arg0->sound, 10000, 0, 0, 0, arg0->x, arg0->y, arg0->z, 100, 800);
+            func_1000F91C(emitter->sound, 10000, 0, 0, 0, emitter->x, emitter->y, emitter->z, 100, 800);
         }
     }
-    if (arg0->pos.s.z == -0x8000) {
-        f32 *vec = arg0->pos.vec;
+    if (emitter->pos.s.z == -0x8000) {
+        f32 *vec = emitter->pos.vec;
 
         px = vec[0];
         py = vec[1];
         pz = vec[2];
     } else {
-        px = arg0->pos.s.x;
-        py = arg0->pos.s.y;
-        pz = arg0->pos.s.z;
+        px = emitter->pos.s.x;
+        py = emitter->pos.s.y;
+        pz = emitter->pos.s.z;
     }
-    py += arg0->yOffset;
-    d2 = (px - arg0->x) * (px - arg0->x) + (py - arg0->y) * (py - arg0->y) +
-         (pz - arg0->z) * (pz - arg0->z);
+    py += emitter->yOffset;
+    d2 = (px - emitter->x) * (px - emitter->x) + (py - emitter->y) * (py - emitter->y) +
+         (pz - emitter->z) * (pz - emitter->z);
     if (d2 > 10000) {
-        if (arg0->volume != 1600) {
-            arg0->volume = arg0->volume + frameTicks + 40;
-            if (arg0->volume > 1600) {
-                arg0->volume = 1600;
+        if (emitter->volume != 1600) {
+            emitter->volume = emitter->volume + frameTicks + 40;
+            if (emitter->volume > 1600) {
+                emitter->volume = 1600;
             }
         }
     } else {
-        if (arg0->volume != 800) {
-            arg0->volume = arg0->volume - frameTicks - 40;
-            if (arg0->volume < 800) {
-                arg0->volume = 800;
+        if (emitter->volume != 800) {
+            emitter->volume = emitter->volume - frameTicks - 40;
+            if (emitter->volume < 800) {
+                emitter->volume = 800;
             }
         }
     }
@@ -155,12 +155,12 @@ void func_151787AC(D8AASoundEmitter *arg0) {
 
 extern void *D_800DCF38;
 
-void *func_15178B98(u8 arg0) {
+void *func_15178B98(u8 id) {
     void *var_v1;
     u8 target;
 
     var_v1 = D_800DCF38;
-    target = arg0;
+    target = id;
     while (var_v1 != 0) {
         if (target == *(u8 *)((u8 *)var_v1 + 0x34)) {
             return var_v1;
@@ -172,50 +172,50 @@ void *func_15178B98(u8 arg0) {
 /* Call context: func_15178B98: unique active project prototype */
 void * func_15178B98(u8);
 
-void func_15178BE4(u8 arg0, void *arg1, s16 arg2) {
+void func_15178BE4(u8 id, void *target, s16 yOffset) {
     void *temp_v0;
 
-    temp_v0 = func_15178B98(arg0);
+    temp_v0 = func_15178B98(id);
     if (temp_v0 != 0) {
-        *(void **)((u8 *)temp_v0 + 0x10) = arg1;
+        *(void **)((u8 *)temp_v0 + 0x10) = target;
         *(s32 *)((u8 *)temp_v0 + 0x14) = 0x80000000;
-        *(s16 *)((u8 *)temp_v0 + 0x30) = arg2;
+        *(s16 *)((u8 *)temp_v0 + 0x30) = yOffset;
     }
 }
 /* Call context: func_15178B98: unique active project prototype */
 
-void func_15178C34(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4) {
+void func_15178C34(u8 id, s32 x, s32 y, s32 z, s16 yOffset) {
     void *temp_v0;
 
-    temp_v0 = func_15178B98(arg0);
+    temp_v0 = func_15178B98(id);
     if (temp_v0 != 0) {
-        *(s32 *)((u8 *)temp_v0 + 0x10) = (s32) ((arg1 << 0x10) | (arg2 & 0xFFFF));
-        *(s32 *)((u8 *)temp_v0 + 0x14) = (s32) (arg3 << 0x10);
-        *(s16 *)((u8 *)temp_v0 + 0x30) = arg4;
+        *(s32 *)((u8 *)temp_v0 + 0x10) = (s32) ((x << 0x10) | (y & 0xFFFF));
+        *(s32 *)((u8 *)temp_v0 + 0x14) = (s32) (z << 0x10);
+        *(s16 *)((u8 *)temp_v0 + 0x30) = yOffset;
     }
 }
 extern s32 actors;
 
-s32 func_15178C9C(u8 arg0, s32 arg1) {
-    s32 temp_ft2;
-    s32 temp_ft3;
-    s32 temp_ft4;
-    u8 *temp_a2;
-    u8 *temp_v0;
+s32 func_15178C9C(u8 id, s32 actorIndex) {
+    s32 dz;
+    s32 dy;
+    s32 dx;
+    u8 *actor;
+    u8 *emitter;
 
-    temp_v0 = func_15178B98(arg0);
-    if (temp_v0 != 0) {
-        temp_a2 = (arg1 * 0x32C) + (u8 *)&actors;
-        temp_ft4 = (s32)(*(f32 *)(temp_a2 + 0x14) -
-                             (f32)*(s32 *)(temp_v0 + 0x18));
-        temp_ft3 = (s32)(*(f32 *)(temp_a2 + 0x18) -
-                             (f32)*(s32 *)(temp_v0 + 0x1C));
-        temp_ft2 = (s32)(*(f32 *)(temp_a2 + 0x1C) -
-                             (f32)*(s32 *)(temp_v0 + 0x20));
-        temp_ft4 *= temp_ft4;
-        temp_ft3 *= temp_ft3;
-        temp_ft2 *= temp_ft2;
-        return (s32)sqrtf((f32)(temp_ft4 + temp_ft3 + temp_ft2));
+    emitter = func_15178B98(id);
+    if (emitter != 0) {
+        actor = (actorIndex * 0x32C) + (u8 *)&actors;
+        dx = (s32)(*(f32 *)(actor + 0x14) -
+                             (f32)*(s32 *)(emitter + 0x18));
+        dy = (s32)(*(f32 *)(actor + 0x18) -
+                             (f32)*(s32 *)(emitter + 0x1C));
+        dz = (s32)(*(f32 *)(actor + 0x1C) -
+                             (f32)*(s32 *)(emitter + 0x20));
+        dx *= dx;
+        dy *= dy;
+        dz *= dz;
+        return (s32)sqrtf((f32)(dx + dy + dz));
     }
     return 1;
 }
@@ -234,24 +234,24 @@ typedef struct Game1A5C00Node {
 void func_100111C8(s32, Game1A5C00Node *);
 extern Game1A5C00Node *D_800DCF3C;
 
-void func_15178DA4(Game1A5C00Owner *arg0) {
+void func_15178DA4(Game1A5C00Owner *emitter) {
     Game1A5C00Node *next;
     Game1A5C00Node *node;
 
     node = D_800DCF3C;
-    func_100111C8(arg0->field_2E, node);
+    func_100111C8(emitter->field_2E, node);
     while (node != 0) {
         next = node->next_8;
-        if (arg0 == node->owner_14) {
+        if (emitter == node->owner_14) {
             effectNodeDestroy((u8 *)node);
         }
         node = next;
     }
-    effectNodeFree(arg0);
+    effectNodeFree(emitter);
 }
 void *func_15178B98(u8);
 void func_15178DA4(Game1A5C00Owner *);
 
-void func_15178E14(u8 arg0) {
-    func_15178DA4(func_15178B98(arg0));
+void func_15178E14(u8 id) {
+    func_15178DA4(func_15178B98(id));
 }
