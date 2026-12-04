@@ -29,34 +29,34 @@ typedef struct Game1D9F10Record {
 s32 func_151ACB38(void *, s8 *);
 extern u8 actors;
 
-Game1D9F10Record *func_151ACA60(void *arg0, f32 arg1, s32 arg2) {
+Game1D9F10Record *func_151ACA60(void *actor, f32 radius, s32 extraSize) {
     Game1D9F10Record *record;
 
-    if (arg0 == 0) {
+    if (actor == 0) {
         return 0;
     }
-    record = func_15167A68(0x30, 0, arg2 + 0x30, 1, 0xFF, 1);
+    record = func_15167A68(0x30, 0, extraSize + 0x30, 1, 0xFF, 1);
     if (record == 0) {
         return 0;
     }
-    if (func_151ACB38(arg0, (s8 *)record + 0x18) == 0) {
+    if (func_151ACB38(actor, (s8 *)record + 0x18) == 0) {
         effectNodeDestroyFree((u8 *)record);
         return 0;
     }
-    *(void **)((u8 *)record + 0x1C) = arg0;
-    *(u8 *)((u8 *)record + 0x20) = *(u8 *)((u8 *)arg0 + 0x3B);
-    *(s32 *)((u8 *)record + 0x24) = ((s32)arg0 - (s32)&actors) / 0x32C;
-    *(f32 *)((u8 *)record + 0x28) = arg1;
+    *(void **)((u8 *)record + 0x1C) = actor;
+    *(u8 *)((u8 *)record + 0x20) = *(u8 *)((u8 *)actor + 0x3B);
+    *(s32 *)((u8 *)record + 0x24) = ((s32)actor - (s32)&actors) / 0x32C;
+    *(f32 *)((u8 *)record + 0x28) = radius;
     *(s32 *)((u8 *)record + 0x10) = 1;
     *(s32 *)((u8 *)record + 0x14) = 0;
     return record;
 }
-s32 func_151ACB38(void *arg0, s8 *arg1) {
+s32 func_151ACB38(void *actor, s8 *matchedOut) {
     u8 result;
 
     result = 0;
-    if (*(u8 *)((u8 *)arg0 + 0x3B) == 1) {
-        *(u8 *)arg1 = 1;
+    if (*(u8 *)((u8 *)actor + 0x3B) == 1) {
+        *(u8 *)matchedOut = 1;
         result = 1;
     }
     return result;
@@ -88,8 +88,8 @@ void func_151ACB60(Game1D9F10Owner *record) {
     if (record) { // FAKE: dead test keeps record live and homed across the call (target stores it in the jal delay slot; natural form 1, variants.py best 1)
     }
 }
-void func_151ACB94(s32 arg0, s32 arg1, u8 arg2) {
-    effectOwnerLinkMessage(arg1, arg2, arg0 + 0x1C, arg0 + 0x20, arg0);
+void func_151ACB94(s32 record, s32 arg1, u8 arg2) {
+    effectOwnerLinkMessage(arg1, arg2, record + 0x1C, record + 0x20, record);
 }
 typedef struct Game1D9F10LinePoint {
     f32 x, y, z;
@@ -274,30 +274,30 @@ s32 func_151ACB38(void *, s8 *);
 void func_151AE0E4(void *, u8);
 void func_151AE264(void *);
 
-void func_151AE06C(Game1D9F10Actor *arg0, Game1D9F10Event *arg1) {
+void func_151AE06C(Game1D9F10Actor *actor, Game1D9F10Event *event) {
     s8 matched;
     u8 type;
     s32 active_type;
 
-    if (func_151ACB38(arg0, &matched) != 0) {
-        type = arg1->type;
-        active_type = arg0->nested->active_type;
+    if (func_151ACB38(actor, &matched) != 0) {
+        type = event->type;
+        active_type = actor->nested->active_type;
         if (active_type == 0) {
-            func_151AE0E4(arg0, type);
+            func_151AE0E4(actor, type);
             return;
         }
         if ((type - active_type) == 0) {
             return;
         }
-        func_151AE264(arg0);
-        func_151AE0E4(arg0, type);
+        func_151AE264(actor);
+        func_151AE0E4(actor, type);
     }
 }
 void *func_151AE590(u8);
 void func_151AE2BC(void *, void *, f32, f32, f32);
 extern f32 D_800A9290;
 
-void func_151AE0E4(void *arg0, u8 arg1) {
+void func_151AE0E4(void *actor, u8 type) {
     u8 *record;
     f32 point[3];
     u32 point_index;
@@ -305,53 +305,53 @@ void func_151AE0E4(void *arg0, u8 arg1) {
     s32 count;
     s32 index;
 
-    record = func_151AE590(arg1);
+    record = func_151AE590(type);
     if (record == 0) {
         for (;;) {
         }
     }
     if (*(s16 *)(record + 0x52) != 0 ||
-        *(u8 *)((u8 *)arg0 + 0x1CA) == 0 ||
-        *(u8 *)((u8 *)arg0 + 0x104) != 0) {
+        *(u8 *)((u8 *)actor + 0x1CA) == 0 ||
+        *(u8 *)((u8 *)actor + 0x104) != 0) {
         return;
     }
-    func_151AE2BC(*(u8 **)((u8 *)arg0 + 0x31C) + 0xA0, record,
-                   *(f32 *)((u8 *)arg0 + 0x14),
-                   *(f32 *)((u8 *)arg0 + 0x18),
-                   *(f32 *)((u8 *)arg0 + 0x1C));
+    func_151AE2BC(*(u8 **)((u8 *)actor + 0x31C) + 0xA0, record,
+                   *(f32 *)((u8 *)actor + 0x14),
+                   *(f32 *)((u8 *)actor + 0x18),
+                   *(f32 *)((u8 *)actor + 0x1C));
     count = 140.0f / *(f32 *)(record + 0x3C);
-    index = *(f32 *)(*(u8 **)((u8 *)arg0 + 0x31C) + 0xA0) *
+    index = *(f32 *)(*(u8 **)((u8 *)actor + 0x31C) + 0xA0) *
             (f32)(record[0x42] - count - 1);
     point_index = index * 0x18;
     point[0] = *(f32 *)((u32)*(u8 **)(record + 0x38) + point_index);
     point[1] = *(f32 *)((u32)*(u8 **)(record + 0x38) + point_index + 4U);
     point[2] = *(f32 *)((u32)*(u8 **)(record + 0x38) + point_index + 8U);
-    dist = (point[0] - *(f32 *)((u8 *)arg0 + 0x14)) * (point[0] - *(f32 *)((u8 *)arg0 + 0x14)) +
-           (point[1] - *(f32 *)((u8 *)arg0 + 0x18)) * (point[1] - *(f32 *)((u8 *)arg0 + 0x18)) +
-           (point[2] - *(f32 *)((u8 *)arg0 + 0x1C)) * (point[2] - *(f32 *)((u8 *)arg0 + 0x1C));
+    dist = (point[0] - *(f32 *)((u8 *)actor + 0x14)) * (point[0] - *(f32 *)((u8 *)actor + 0x14)) +
+           (point[1] - *(f32 *)((u8 *)actor + 0x18)) * (point[1] - *(f32 *)((u8 *)actor + 0x18)) +
+           (point[2] - *(f32 *)((u8 *)actor + 0x1C)) * (point[2] - *(f32 *)((u8 *)actor + 0x1C));
     if (D_800A9290 < dist) {
         return;
     }
-    (*(u8 **)((u8 *)arg0 + 0x31C))[0x98] = arg1;
-    *(s8 *)((u8 *)arg0 + 0x8A) = 0x12;
-    *(u8 **)(*(u8 **)((u8 *)arg0 + 0x31C) + 0x9C) = record;
-    *(void **)(record + 0x44) = arg0;
+    (*(u8 **)((u8 *)actor + 0x31C))[0x98] = type;
+    *(s8 *)((u8 *)actor + 0x8A) = 0x12;
+    *(u8 **)(*(u8 **)((u8 *)actor + 0x31C) + 0x9C) = record;
+    *(void **)(record + 0x44) = actor;
 }
 extern f32 D_800A9294;
 
-void func_151AE264(void *arg0) {
+void func_151AE264(void *actor) {
     f32 temp_fv0;
     void *temp_v0;
 
-    temp_v0 = *(void **)(*(u8 **)((u8 *)arg0 + 0x31C) + 0x9C);
-    temp_fv0 = *(f32 *)((u8 *)arg0 + 0x3C) * D_800A9294;
+    temp_v0 = *(void **)(*(u8 **)((u8 *)actor + 0x31C) + 0x9C);
+    temp_fv0 = *(f32 *)((u8 *)actor + 0x3C) * D_800A9294;
     *(f32 *)((u8 *)temp_v0 + 0x4C) = temp_fv0;
-    *(s8 *)((u8 *)temp_v0 + 0x50) = *(u16 *)((u8 *)arg0 + 0x76) >> 8;
-    *(u8 *)((u8 *)temp_v0 + 0x51) = *(u8 *)(*(u8 **)((u8 *)arg0 + 0x31C) + 0xAE);
+    *(s8 *)((u8 *)temp_v0 + 0x50) = *(u16 *)((u8 *)actor + 0x76) >> 8;
+    *(u8 *)((u8 *)temp_v0 + 0x51) = *(u8 *)(*(u8 **)((u8 *)actor + 0x31C) + 0xAE);
     *(s16 *)((u8 *)temp_v0 + 0x52) = 0x14;
     *(s32 *)((u8 *)temp_v0 + 0x44) = 0;
-    *(s8 *)(*(u8 **)((u8 *)arg0 + 0x31C) + 0x98) = 0;
-    *(void **)(*(u8 **)((u8 *)arg0 + 0x31C) + 0x9C) = 0;
+    *(s8 *)(*(u8 **)((u8 *)actor + 0x31C) + 0x98) = 0;
+    *(void **)(*(u8 **)((u8 *)actor + 0x31C) + 0x9C) = 0;
 }
 typedef struct {
     f32 field_0;
@@ -366,7 +366,7 @@ typedef struct {
     u8 count;
 } Game1D9F10Curve;
 
-void func_151AE2BC(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
+void func_151AE2BC(void *progressOut, void *arg1, f32 x, f32 y, f32 z) {
     Game1D9F10Curve *curve = arg1;
     s32 count;
     s32 last;
@@ -392,11 +392,11 @@ void func_151AE2BC(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
         }
     }
     if (i >= upper) {
-        *(f32 *)arg0 = 1.0f;
+        *(f32 *)progressOut = 1.0f;
         return;
     }
     if (i == 0) {
-        *(f32 *)arg0 = 0.0f;
+        *(f32 *)progressOut = 0.0f;
         return;
     }
     {
@@ -408,12 +408,12 @@ void func_151AE2BC(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
         } else {
             span = 0.0f;
         }
-        *(f32 *)arg0 = (f32)(i - 1) / (f32)(count - 3) + span / (f32)last;
+        *(f32 *)progressOut = (f32)(i - 1) / (f32)(count - 3) + span / (f32)last;
     }
 }
 s32 actorFacingByteAngle(u16 *);
 
-void func_151AE3A8(s32 arg0) {
+void func_151AE3A8(s32 record) {
     f32 oldZ;
     f32 oldY;
     f32 oldX;
@@ -431,13 +431,13 @@ void func_151AE3A8(s32 arg0) {
     f32 fraction;
     s32 reserve;
 
-    actor = ((Game1D9F10Record *)arg0)->field1C;
+    actor = ((Game1D9F10Record *)record)->field1C;
     model = actor->nested->model;
     angle = actorFacingByteAngle((u16 *)actor) - 0x80;
     cosine = byteAngleSin(angle - 0x40);
     sine = byteAngleSin(angle);
     state = actor->nested;
-    radius = ((Game1D9F10Record *)arg0)->field28;
+    radius = ((Game1D9F10Record *)record)->field28;
     oldX = actor->x;
     progress = state->progress;
     oldY = actor->y;
@@ -471,7 +471,7 @@ void func_151AE3A8(s32 arg0) {
 extern s32 D_800A9270[];
 extern void *effectListHeads[][104];
 
-void *func_151AE590(u8 arg0) {
+void *func_151AE590(u8 id) {
     u8 i;
     void *node;
 
@@ -484,7 +484,7 @@ void *func_151AE590(u8 arg0) {
                 void *next;
 
                 next = *(void **)((u8 *)node + 8);
-                if (arg0 == *(u8 *)((u8 *)node + 0x10)) {
+                if (id == *(u8 *)((u8 *)node + 0x10)) {
                     return node;
                 }
                 node = next;
@@ -493,18 +493,18 @@ void *func_151AE590(u8 arg0) {
     }
     return 0;
 }
-void func_151AE640(void *arg0, void *arg1, u8 arg2) {
-    if (arg2 == 0) {
-        s32 id = *(s32 *)arg1;
+void func_151AE640(void *node, void *payload, u8 message) {
+    if (message == 0) {
+        s32 id = *(s32 *)payload;
 
-        if (id == *(s32 *)((u8 *)arg0 + 0x44)) {
-            *(s32 *)((u8 *)arg0 + 0x44) = 0;
+        if (id == *(s32 *)((u8 *)node + 0x44)) {
+            *(s32 *)((u8 *)node + 0x44) = 0;
         }
-    } else if (arg2 == 0x2D) {
-        if (*(s32 *)arg1 == *(s32 *)((u8 *)arg0 + 0x44)) {
-            *(s32 *)((u8 *)arg0 + 0x44) = *(s32 *)((u8 *)arg1 + 4);
-        } else if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)((u8 *)arg0 + 0x44)) {
-            *(s32 *)((u8 *)arg0 + 0x44) = *(s32 *)arg1;
+    } else if (message == 0x2D) {
+        if (*(s32 *)payload == *(s32 *)((u8 *)node + 0x44)) {
+            *(s32 *)((u8 *)node + 0x44) = *(s32 *)((u8 *)payload + 4);
+        } else if (*(s32 *)((u8 *)payload + 4) == *(s32 *)((u8 *)node + 0x44)) {
+            *(s32 *)((u8 *)node + 0x44) = *(s32 *)payload;
         }
     }
 }
