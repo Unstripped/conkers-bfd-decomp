@@ -30,6 +30,9 @@ void func_151C329C(Vec3f *, u8, s32);
 #ifndef PROTO_SKIP_func_151C36D8
 void func_151C36D8(Vec3f *, u8, s32);
 #endif
+#ifndef PROTO_SKIP_func_151C3B0C
+void func_151C3B0C(struct Game1EF500EmitterOwner *, f32, f32, f32, f32, u8, u8, u8);
+#endif
 #ifndef PROTO_SKIP_func_151C436C
 void func_151C436C(s32, void *, s32);
 #endif

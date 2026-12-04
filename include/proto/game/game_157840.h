@@ -2,8 +2,12 @@
 #ifndef PROTO_GAME_GAME_157840_H
 #define PROTO_GAME_GAME_157840_H
 #include "types.h"
+struct D9AICamera;
 struct Game157840Probe;
 struct GameC20CActor;
+#ifndef PROTO_SKIP_func_1512A390
+void func_1512A390(struct D9AICamera *);
+#endif
 #ifndef PROTO_SKIP_func_1512ABF8
 void func_1512ABF8(void);
 #endif
