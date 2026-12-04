@@ -18,7 +18,7 @@ typedef struct Game1D2480Effect {
     s8 field_1A;
 } Game1D2480Effect;
 
-Game1D2480Effect *func_151A4FD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
+Game1D2480Effect *func_151A4FD0(s32 kind, s32 lifetime, s32 intensity, s32 arg3,
                                 s32 arg4, s32 arg5, u8 arg6, s32 arg7) {
     Game1D2480Effect *effect;
 
@@ -26,9 +26,9 @@ Game1D2480Effect *func_151A4FD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     if (effect == 0) {
         return 0;
     }
-    effect->field_14 = (s8)arg0;
-    effect->field_10 = arg1;
-    effect->field_15 = (s8)arg2;
+    effect->field_14 = (s8)kind;
+    effect->field_10 = lifetime;
+    effect->field_15 = (s8)intensity;
     effect->field_16 = (s8)arg3;
     effect->field_17 = arg4;
     effect->field_19 = arg6;
@@ -39,45 +39,45 @@ Game1D2480Effect *func_151A4FD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
 void func_10011FA0(s32, void *);
 extern s32 frameTicks;
 
-void func_151A5070(u8 *arg0) {
+void func_151A5070(u8 *effect) {
     s32 temp_v0;
     s32 temp_t8;
     s32 var_v0;
 
-    temp_v0 = *(s32 *)((u8 *)arg0 + 0x10);
+    temp_v0 = *(s32 *)((u8 *)effect + 0x10);
     if (temp_v0 != 0) {
         temp_v0 -= frameTicks;
         if (temp_v0 <= 0) {
-            effectNodeDestroy(arg0);
+            effectNodeDestroy(effect);
             return;
         }
-        *(s32 *)((u8 *)arg0 + 0x10) = temp_v0;
+        *(s32 *)((u8 *)effect + 0x10) = temp_v0;
     }
-    if (*(u8 *)((u8 *)arg0 + 0x19) == 0) {
-        func_10011FA0(2, arg0);
+    if (*(u8 *)((u8 *)effect + 0x19) == 0) {
+        func_10011FA0(2, effect);
     }
-    var_v0 = *(u8 *)((u8 *)arg0 + 0x15);
+    var_v0 = *(u8 *)((u8 *)effect + 0x15);
     temp_t8 = frameTicks << 1;
-    if (*(u8 *)((u8 *)arg0 + 0x18) == 0) {
+    if (*(u8 *)((u8 *)effect + 0x18) == 0) {
         var_v0 -= temp_t8;
         if (var_v0 < 0x90) {
             var_v0 = 0x90;
-            *(u8 *)((u8 *)arg0 + 0x18) = 1;
+            *(u8 *)((u8 *)effect + 0x18) = 1;
         }
     } else {
         var_v0 += temp_t8;
         if (var_v0 >= 0x100) {
             var_v0 = 0xFF;
-            *(u8 *)((u8 *)arg0 + 0x18) = 0;
+            *(u8 *)((u8 *)effect + 0x18) = 0;
         }
     }
-    *(u8 *)((u8 *)arg0 + 0x15) = (u8)var_v0;
+    *(u8 *)((u8 *)effect + 0x15) = (u8)var_v0;
 }
 typedef void (*Func151A5130Callback)(s32 arg0, void *arg1, s16 arg2, s32 arg3);
 extern Func151A5130Callback D_8008F900[];
 
-void func_151A5130(s32 arg0, void *arg1, s16 arg2, s32 arg3) {
-    D_8008F900[((u8 *) arg1)[0x14]](arg0, arg1, arg2, arg3);
+void func_151A5130(s32 arg0, void *effect, s16 arg2, s32 arg3) {
+    D_8008F900[((u8 *) effect)[0x14]](arg0, effect, arg2, arg3);
 }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 
@@ -157,12 +157,12 @@ void func_151A5170(Game1D2480Command *arg0, Game1D2480Effect *arg1, s32 arg2) {
 }
 extern void (*D_8008F904[])(void *, s32, u8);
 
-void func_151A55D4(void *arg0, s32 arg1, u8 arg2) {
+void func_151A55D4(void *effect, s32 arg1, u8 arg2) {
     void (*temp_v0)(void *, s32, u8);
 
-    temp_v0 = D_8008F904[*(u8 *)((u8 *)arg0 + 0x19)];
+    temp_v0 = D_8008F904[*(u8 *)((u8 *)effect + 0x19)];
     if (temp_v0 != 0) {
-        temp_v0(arg0, arg1, arg2);
+        temp_v0(effect, arg1, arg2);
     }
 }
 extern void effectBroadcastMessage(s32 *arg0, s32 arg1, s32 arg2, u8 arg3);
