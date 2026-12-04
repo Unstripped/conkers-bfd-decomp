@@ -56,7 +56,7 @@ extern s32 collisionTriangles;
 extern s32 lastSlotTriangleCount;
 extern s32 *triangleAttributes;
 
-void func_150E42F8(s32 arg0) {
+void func_150E42F8(s32 count) {
     s32 x;
     s32 y;
     s32 z;
@@ -72,7 +72,7 @@ void func_150E42F8(s32 arg0) {
     limit = -10000.0f;
     baseX = (s32) surfaceEffectAreaOrigin[0];
     baseZ = (s32) surfaceEffectAreaOrigin[2];
-    for (i = 0; i < arg0; i++) {
+    for (i = 0; i < count; i++) {
         y = 10000;
         x = ((s32)randomU32() % 500) + baseX;
         z = ((s32)randomU32() % 500) + baseZ;
@@ -120,7 +120,7 @@ extern u16 surfaceEffectObjectSizes[][2];
 extern f32 surfaceEffectCountScale[];
 extern u8 D_800D9963[];
 
-void func_150E4550(f32 x, f32 y, f32 z, s32 arg3,
+void func_150E4550(f32 x, f32 y, f32 z, s32 sizeClass,
                    s32 material, s32 surface, s32 slot) {
     s32 count;
     s32 lifetime;
@@ -136,9 +136,9 @@ void func_150E4550(f32 x, f32 y, f32 z, s32 arg3,
     }
     if (surfaceMaterialEffects[material].particle != 0) {
         count = surfaceMaterialEffects[material].minimum + func_151EF610() % surfaceMaterialEffects[material].range + 1;
-        if (arg3 != 1) lifetime = 30;
+        if (sizeClass != 1) lifetime = 30;
         type = surfaceMaterialEffects[material].particle;
-        count = surfaceEffectCountScale[arg3] * count;
+        count = surfaceEffectCountScale[sizeClass] * count;
         if (type == 0x13) {
             func_15171D4C(x, y, z, 30, 0, 0x13, 0.0f,
                           0, count, 0xF, 0x55, 0, 0xFF, 0);
@@ -152,9 +152,9 @@ void func_150E4550(f32 x, f32 y, f32 z, s32 arg3,
     }
     type = surfaceMaterialEffects[material].secondary;
     if (type != 0) {
-        func_150E4E04(x, y, z, type | special, arg3, surface, slot);
+        func_150E4E04(x, y, z, type | special, sizeClass, surface, slot);
     }
-    if (arg3 != 0 && func_151EF610() % 100 < surfaceMaterialEffects[material].chance) {
+    if (sizeClass != 0 && func_151EF610() % 100 < surfaceMaterialEffects[material].chance) {
         {
             Vec3f position;
 
@@ -172,8 +172,8 @@ void func_150E4550(f32 x, f32 y, f32 z, s32 arg3,
         packet.z = z;
         packet.type = 0xD;
         packet.kind = surfaceMaterialEffects[material].object;
-        packet.width = surfaceEffectObjectSizes[arg3][0];
-        packet.height = surfaceEffectObjectSizes[arg3][1];
+        packet.width = surfaceEffectObjectSizes[sizeClass][0];
+        packet.height = surfaceEffectObjectSizes[sizeClass][1];
         packet.flags = 0x2A00;
         packet.scaleX = 1;
         packet.scaleY = 1;
@@ -282,7 +282,7 @@ f32 sqrtf(f32);
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-void func_150E4E04(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+void func_150E4E04(f32 originX, f32 originY, f32 originZ, s32 secondaryType, s32 sizeClass, s32 surface, s32 slot) {
     f32 base;
     f32 range;
     f32 x;
@@ -313,15 +313,15 @@ void func_150E4E04(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     skip = 0;
     speed = scale;
     func_100226F0(&packet, 0x38);
-    if (arg3 & 0x8000) {
+    if (secondaryType & 0x8000) {
         skip = 1;
-        arg3 ^= 0x8000;
+        secondaryType ^= 0x8000;
     }
-    if (arg5 != 0) {
+    if (surface != 0) {
         for (i = 0; i < 3; i++) {
-            triangle.values[i][0] = ((s16 **)arg5)[i][0];
-            triangle.values[i][1] = ((s16 **)arg5)[i][1];
-            triangle.values[i][2] = ((s16 **)arg5)[i][2];
+            triangle.values[i][0] = ((s16 **)surface)[i][0];
+            triangle.values[i][1] = ((s16 **)surface)[i][1];
+            triangle.values[i][2] = ((s16 **)surface)[i][2];
         }
         func_15049350(triangle);
         nx = -trianglePlaneNormalX;
@@ -334,25 +334,25 @@ void func_150E4E04(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         nx /= length;
         ny /= length;
         nz /= length;
-        if (arg6 != 0xFF && fabsf(ny) < 0.9f) {
+        if (slot != 0xFF && fabsf(ny) < 0.9f) {
             func_150440A0(matrix, 0.0f, 0.0f, 0.0f, nx, ny, nz, 0.0f, 1.0f, 0.0f);
-            matrixTransformPoint(matrix, 0.0f, 0.0f, 1.0f, (f32 *)(D_800D9960 + arg6 * 0x1C + 0x10),
-                          (f32 *)(D_800D9960 + arg6 * 0x1C + 0x14), (f32 *)(D_800D9960 + arg6 * 0x1C + 0x18));
+            matrixTransformPoint(matrix, 0.0f, 0.0f, 1.0f, (f32 *)(D_800D9960 + slot * 0x1C + 0x10),
+                          (f32 *)(D_800D9960 + slot * 0x1C + 0x14), (f32 *)(D_800D9960 + slot * 0x1C + 0x18));
         } else {
             noMatrix = 1;
         }
     } else {
         noMatrix = 1;
     }
-    if (arg6 != 0xFF && noMatrix != 0) {
-        D_800D9963[arg6 * 0x1C] = 0;
+    if (slot != 0xFF && noMatrix != 0) {
+        D_800D9963[slot * 0x1C] = 0;
     }
     if (skip != 0) {
         return;
     }
-    packet.x = (s32)arg0;
-    packet.y = (s32)arg1;
-    packet.z = (s32)arg2;
+    packet.x = (s32)originX;
+    packet.y = (s32)originY;
+    packet.z = (s32)originZ;
     packet.red = 0xB4;
     packet.green = 0xB4;
     packet.blue = 0xB4;
@@ -361,27 +361,27 @@ void func_150E4E04(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     packet.field34 = 0;
     packet.field0C = 0;
     packet.field0E = 0;
-    base = (f32)surfaceEffectObjectSizes[arg4][1] * 95.0f * 0.00390625f;
-    range = (f32)surfaceEffectObjectSizes[arg4][1] * 130.0f * 0.00390625f;
-    if (arg3 == 0x11) {
+    base = (f32)surfaceEffectObjectSizes[sizeClass][1] * 95.0f * 0.00390625f;
+    range = (f32)surfaceEffectObjectSizes[sizeClass][1] * 130.0f * 0.00390625f;
+    if (secondaryType == 0x11) {
         packet.data = D_8009187C;
-    } else if (arg3 == 0xA) {
+    } else if (secondaryType == 0xA) {
         packet.data = D_800918A0;
-    } else if (arg3 == 4 || arg3 == 9) {
+    } else if (secondaryType == 4 || secondaryType == 9) {
         packet.data = D_800918A0;
-    } else if (arg3 == 8) {
+    } else if (secondaryType == 8) {
         packet.data = D_80090520;
         base = 180.0f;
         range = 200.0f;
     } else {
         packet.data = D_800918AC;
     }
-    if (arg4 == 2) {
+    if (sizeClass == 2) {
         doubled = 1;
         packet.field22 = -0x175;
         count = 12;
         speed *= 0.5f * (f32)(func_151EF610() % 3 + 1);
-    } else if (arg4 == 0) {
+    } else if (sizeClass == 0) {
         packet.field22 = -0xDA;
         count = 12;
         speed = scale * 0.5f;
@@ -419,8 +419,8 @@ void func_150E4E04(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s
             ok = 0;
         }
     }
-    if ((arg3 == 4 || arg3 == 9 || arg3 == 5) && func_151EF610() % 5 == 0) {
-        func_150E5558(arg0, arg1, arg2, nx, ny, nz, arg3, arg4);
+    if ((secondaryType == 4 || secondaryType == 9 || secondaryType == 5) && func_151EF610() % 5 == 0) {
+        func_150E5558(originX, originY, originZ, nx, ny, nz, secondaryType, sizeClass);
     }
 }
 typedef struct Game111670Effect {
@@ -443,21 +443,21 @@ f32 func_150484A0(f32, f32);
 s32 func_151EF610(void);
 void *effectSpawn(void *, s32, s32, s32, u8, s32);
 
-void func_150E5558(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
-                   f32 arg4, f32 arg5, s32 arg6, s32 arg7) {
+void func_150E5558(f32 x, f32 y, f32 z, f32 normalX,
+                   f32 normalY, f32 normalZ, s32 type, s32 unused) {
     Game111670Effect packet;
     f32 pitch;
     register f32 yaw;
     f32 fraction, one;
 
     func_100226F0(&packet, 0x7C);
-    if (arg4 != 0.0f) {
-        pitch = func_150484A0(arg3, arg4) * 57.295776f;
+    if (normalY != 0.0f) {
+        pitch = func_150484A0(normalX, normalY) * 57.295776f;
     } else {
         pitch = 90.0f;
     }
-    if (arg5 != 0.0f) {
-        yaw = func_150484A0(arg3, arg5) * 57.295776f;
+    if (normalZ != 0.0f) {
+        yaw = func_150484A0(normalX, normalZ) * 57.295776f;
     } else {
         yaw = 90.0f;
     }
@@ -470,14 +470,14 @@ void func_150E5558(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     packet.field0 = one;
     packet.field8 = 0.17f;
     packet.fieldC = 0.17f;
-    packet.position[0] = arg0;
-    packet.position[1] = arg1;
-    packet.position[2] = arg2;
+    packet.position[0] = x;
+    packet.position[1] = y;
+    packet.position[2] = z;
     packet.angle[0] = 0.0f;
-    if (arg6 == 4) {
+    if (type == 4) {
         packet.kind = 6;
         packet.field4 = 0.6f;
-    } else if (arg6 == 9) {
+    } else if (type == 9) {
         packet.kind = 8;
         packet.field4 = 0.3f;
     } else {
@@ -489,9 +489,9 @@ void func_150E5558(f32 arg0, f32 arg1, f32 arg2, f32 arg3,
     fraction = randomUnitFloat();
     packet.field4C = -0.78f;
     yaw = fraction * 4.6f + 1.5f;
-    packet.velocity[0] = yaw * arg3;
-    packet.velocity[1] = -yaw * arg4;
-    packet.velocity[2] = yaw * arg5;
+    packet.velocity[0] = yaw * normalX;
+    packet.velocity[1] = -yaw * normalY;
+    packet.velocity[2] = yaw * normalZ;
     packet.acceleration[0] = randomUnitFloat() * 6.0f + -3.0f;
     packet.acceleration[2] = randomUnitFloat() * 6.0f + -3.0f;
     fraction = randomUnitFloat() * 6.0f + -3.0f;
