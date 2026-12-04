@@ -20,7 +20,8 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
 - a pointer local to a global used for EVERY access, also block-scoped to an element (offset-first `addu`)
 - a per-role local in a dropped local's or pads' slot
 - one local holding two values of the SAME role, each a real value the target uses (one divisor for two divisions, Q0896; a
-  display-list cursor holding the list start, then the command pointer, func_150C7C90); unrelated roles are a steer (below)
+  display-list cursor holding the list start, then the command pointer, func_150C7C90; a parameter reused as a second index into
+  the same array, placedObjectDelete: one address register serves both uses); unrelated roles are a steer (below)
 - a loop counter reused by a later loop that reinitialises it, consecutive or not, no other role folded in, the then-unused local
   deleted (pad only if the frame needs it) (Q1224)
 - a one-case selector switch (case value + default) on a mode/selector byte the codebase switches on elsewhere, adding no compare
@@ -35,6 +36,9 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
   `li`/`mtc1`/`cvt.s.w`, every literal folds to `lui`)
 - `/ 2.0` where the file family halves that way and `* 0.5` fails.
 - a pointer-sum operand order the target's offset-first `addu` proves (Q0813).
+- element access through a pointer sum, `(p + i)->m` (ffea265c), and index-first `i + (T *)base` when the target's product-first
+  `addu` proves the order
+- a packed-word union variant over s16 halves for a word the writer stores whole (Q2018)
 - a cast whose conversion the target executes (a `cvt.*` it performs, an unsigned fixup, a value converted into a narrower field),
   never `// ORIG:` either
 - a value recomputed into the same local where the file spells it that way elsewhere (uopt CSEs it); a textbook expression
@@ -68,7 +72,7 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
   the node keeps out-parameter addresses out of saved registers, Q2222); the selector switch above stays ordinary
 - a single-use local whose only effect is a frame word (copy-propagated; `{ s32 _g; }` there matches too: a pad).
 - a local reused for an UNRELATED role whose value never reaches its own home (a sine used from `$f0`, a flag sharing a
-  loop counter's register, one slot as several unrelated quantities)
+  loop counter's register, one slot as several unrelated quantities); never `// ORIG:` (2026-12-03: game_2DF70 retagged)
 - a width respelling plus a no-op value cast
 - a buffer/array size changed to free a frame word: ordinary C only with a proof from the code (not game data) that every write fits
   (every caller's argument and every write index below the new size); otherwise rejected as a behaviour change
@@ -94,13 +98,17 @@ layout (`// LAYOUT:`) or original behaviour (`// ORIG:`). Workers apply it befor
 - a re-read through a parent pointer (`p->parent->sub.f` while a local caches `&p->parent->sub`) is `// ORIG:` when the target
   reloads the parent field after a killing store and addresses `f` at `offsetof(sub) + offsetof(f)` off that reload; a store that
   shares the cited reload is `// ORIG:` too when its displacement proves the base pointer (game_AC030 func_1507FEA0, 2026-12-01).
+- a no-op the target executes (`x + y - y` kept as `addu`/`subu`, an int `* 0` kept as `mul.s` by zero, an if/else with identical
+  arms behind a real branch) is `// ORIG:` citing the executed instructions' offsets (recordCreate, blood, func_150DD640).
+- a 32-bit OR constant written as separate 16-bit terms (`| 0x21E8 | 1 | 0x10000`) is `// ORIG:` when the target keeps the
+  term as1 could not merge as its own `move`/`or tN,src,zero` beside the merged `ori`; cite that offset (func_15150400, 17CAF0).
 
 The offset must show the tagged line's OWN executed operations (a wider call-site declaration's caller-side `andi`, an extra
 argument register), never register numbering alone, nor a computation a dead test keeps alive (stays FAKE, `diagnose nohit`);
 pre-switch constant store: compile without it first. A `T x[1]` memory home is ORIG only with a cited store-without-reload
-offset (a store, the compare on the register copy). A reused local/parameter is ORIG when the value is stored to its own home
-slot (not the temp area below the named homes) and a separate local grows the frame, or two values spill to one home; a shared
-register is not. Near miss, stays FAKE until ruled: a split that keeps the frame but displaces a temp spill.
+offset (a store, the compare on the register copy). A reused local/parameter for an unrelated role stays FAKE even when its value
+has its own home slot or a separate local grows the frame (see Steers); same-role reuse is ordinary C. Near miss, stays FAKE until
+ruled: a split that keeps the frame but displaces a temp spill.
 
 ## Re-reads, widths, expressions, merged constructs
 
