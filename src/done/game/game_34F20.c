@@ -26,15 +26,15 @@ extern u8 D_800D18A8;
 extern s32 D_800D2138;
 extern u8 warpDestinationEntries;
 
-void func_15007A70(s16 arg0, s16 arg1, s16 arg2) {
+void func_15007A70(s16 arg0, s16 arg1, s16 level) {
     levelJustLoaded = 2;
     func_1503FB08();
-    currentLevel = nextLevel = arg2;
+    currentLevel = nextLevel = level;
     warpsReset(warpDestinationEntries);
     func_15008230();
     func_15005270();
     func_15017300(arg0, arg1);
-    func_15015F40(D_80087280[D_800D2138], arg2);
+    func_15015F40(D_80087280[D_800D2138], level);
     func_150175E0();
     func_150177F8();
     func_15089BB0();
@@ -396,7 +396,7 @@ extern Game34F20Slot cutsceneResourceSlots[];
 extern Game34F20Slot D_800C3D48[];
 void cutsceneReset(s32);
 
-void func_15008248(s32 arg0) {
+void func_15008248(s32 unused) {
     s32 i;
 
     cutsceneTrackedActorsOnly = 0;
