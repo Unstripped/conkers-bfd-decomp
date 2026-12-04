@@ -16,3 +16,17 @@ maps it as an INFO section at 0x800A0F28 with a 0x30 extent assertion and a 0x2C
 `config/data/us.json` records the owner. The neighbouring words
 0x800A0F20..0x800A0F27 are outside the owned payload, and 0x800A0F54 onward is zero. No reference assembly, compiler flag or verifier
 change is involved.
+
+## func_150DECC0's literals (mapping moved to `0x800A0F04`)
+
+`func_150DECC0` reads the nine words `0x800A0F04..0x800A0F24` through raw HI16/LO16 pairs; no other reference
+function or `src/` file names them. The ROM holds `3F360B61 3E4CCCCD BF841894 3E54FDF4 3C9BA5E4 447D4000 3A8163D3
+BF333333 BF1EB852` there: `0.71111113f`, `0.2f`, `-1.0320001f`, `0.208f`, `0.019000001f`, `1013.0f`, `0.0009871669f`,
+`-0.7f` and `-0.62f`. Three are hoisted out of the burst loop into FP registers and two stay in FP registers across a
+call (literals, not externs); IDO emits a unit's literals contiguously in function order, so all nine are this unit's
+literals and precede `func_150DF4B8`'s eleven.
+
+With func_150DECC0 matched, `game_10C170.o` has 0x50 bytes of `.rodata` (the nine new words, then the eleven above),
+no alignment bytes and no data relocations; every word equals the ROM at `0x800A0F04..0x800A0F53`. The INFO mapping
+now starts at `0x800A0F04` with a 0x50 extent assertion and a 0x50 payload, and the owner record in
+`config/data/us.json` moves to `0x800A0F04`. The word at `0x800A0F00` (`40000000`) stays outside the mapping.

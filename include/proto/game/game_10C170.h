@@ -3,6 +3,9 @@
 #define PROTO_GAME_GAME_10C170_H
 #include "types.h"
 #include "game_vec.h"
+#ifndef PROTO_SKIP_func_150DECC0
+void func_150DECC0(Vec3f *, u8, s32);
+#endif
 #ifndef PROTO_SKIP_func_150DF334
 void func_150DF334(void *);
 #endif

@@ -731,8 +731,8 @@ SECTIONS
     .game_rodata_b21b0_0 0x8009D970 (INFO) : SUBALIGN(4) { *game_B21B0.o(.rodata.b21b0_0) }
     /* Seven selector targets: docs/evidence/data-layout/game_b21b0_jump_table.md. */
     .game_rodata_b21b0_30 0x8009D9A0 (INFO) : SUBALIGN(4) { *game_B21B0.o(.rodata.b21b0_30) }
-    /* Particle scale literals: docs/evidence/data-layout/game_10c170_float_constants.md. */
-    .game_rodata_10c170 0x800A0F28 (INFO) : SUBALIGN(4) { *game_10C170.o(.rodata) }
+    /* Particle burst and scale literals: docs/evidence/data-layout/game_10c170_float_constants.md. */
+    .game_rodata_10c170 0x800A0F04 (INFO) : SUBALIGN(4) { *game_10C170.o(.rodata) }
     /* Range limits: docs/evidence/data-layout/game_b3020_float_constants.md. */
     .game_rodata_b3020 0x8009D9C0 (INFO) : SUBALIGN(4) { *game_B3020.o(.rodata) }
     /* Twenty-seven command and twenty-two query targets: docs/evidence/data-layout/game_cb3d0_jump_table.md. */
@@ -1144,8 +1144,8 @@ ASSERT(SIZEOF(.game_rodata_b21b0_0) == 0x30, "game_B21B0 func_15085710 table ext
 ASSERT(SIZEOF(.game_rodata_b21b0_30) == 0x1C, "game_B21B0 func_150859AC table extent changed")
 ASSERT(SIZEOF(.game_rodata_b3020) == 0x10, "game_B3020 range literal extent changed")
 __game_rodata_b3020_payload_size = 0xC;
-ASSERT(SIZEOF(.game_rodata_10c170) == 0x30, "game_10C170 particle literal extent changed")
-__game_rodata_10c170_payload_size = 0x2C;
+ASSERT(SIZEOF(.game_rodata_10c170) == 0x50, "game_10C170 burst and particle literal extent changed")
+__game_rodata_10c170_payload_size = 0x50;
 ASSERT(SIZEOF(.game_rodata_cb3d0) == 0xD0, "game_CB3D0 table extent changed")
 __game_rodata_cb3d0_payload_size = 0xC4;
 ASSERT(SIZEOF(.game_rodata_cbbe0) == 0x20, "game_CBBE0 table extent changed")

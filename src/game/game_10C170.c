@@ -11,7 +11,175 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_10C170/func_150DECC0.s")
+typedef struct D9FSpawnParams {
+    f32 scale[4];
+    Vec3f rotation;
+    Vec3f size;
+    Vec3f position;
+    Vec3f velocity;
+    Vec3f field40;
+    f32 field4C;
+    s32 field50;
+    s16 field54;
+    s16 field56;
+    u8 field58;
+    u8 pad59[3];
+    s32 field5C;
+    u8 colour[9];
+    u8 pad69;
+    s8 field6A;
+    u8 pad6B;
+    s32 field6C;
+    u8 field70;
+    u8 pad71;
+    s16 field72;
+    s16 field74;
+    u8 pad76[2];
+    s32 field78;
+} D9FSpawnParams;
+
+typedef struct D9FEmitter {
+    s16 count;
+    u8 pad2[2];
+    Vec3f position;
+    s16 field10;
+    u8 pad12[2];
+    f32 radius;
+    s16 pitchBase, pitchRange;
+    s16 yawBase, yawRange;
+    f32 speedBase, speedRange;
+    f32 upBase, upRange;
+    Vec3f direction;
+    f32 sizeBase, sizeRange;
+    f32 spinBase, spinRange;
+    f32 rollBase, rollRange;
+    u8 spawn, alternate;
+    s16 first, last;
+} D9FEmitter;
+
+void *func_10022EC0(void *, const void *, u32);
+void *effectSpawnWithParams(void *, s32, s32, s32, s32, u8, s32);
+void func_151A6F00(D9FEmitter *, u8, u8, s32);
+void *func_151541B8(void *, f32, f32, f32, f32, u8, s32);
+void func_151D5334(void *, f32, f32, f32, u8, u8, s32);
+void func_151D5514(f32 *, u8, s32);
+f32 randomUnitFloat(void);
+extern struct108 *cameras;
+extern s32 renderPlayerIndex;
+extern Vec3f D_800A5480;
+extern Vec3f D_800A0D60[15];
+extern f32 D_800A0E14[15];
+extern f32 D_800A0E50[15];
+extern f32 D_800A0E8C[15];
+extern f32 D_800A0EC8[15];
+extern f32 D_80088960[];
+extern f32 D_8008896C[];
+
+void func_150DECC0(Vec3f *pos, u8 arg1, s32 arg2) {
+    s32 angle;
+    s32 i;
+
+    angle = cameras[renderPlayerIndex].viewYawDegrees * 0.71111113f;
+    {
+        D9FSpawnParams params;
+        u8 kind;
+
+        params.scale[0] = 15.0f;
+        params.scale[1] = 0.2f;
+        params.scale[3] = 1.0f;
+        params.scale[2] = 1.0f;
+        params.rotation = D_800A5480;
+        params.size.x = 1.0f;
+        params.size.y = 1.0f;
+        params.size.z = 1.0f;
+        params.field40.y = 0.0f;
+        params.field50 = 0x29E9;
+        params.field58 = 0;
+        params.field5C = 0;
+        params.colour[0] = 0xFF;
+        params.colour[1] = 0xD;
+        params.colour[2] = 0;
+        params.colour[3] = 0xA;
+        params.colour[4] = 0;
+        params.colour[5] = 0;
+        params.colour[6] = 0;
+        params.colour[7] = 0;
+        params.colour[8] = 2;
+        params.field6A = 2;
+        params.field6C = 0;
+        params.field70 = 0;
+        params.field72 = 0x23;
+        params.field74 = 7;
+        params.field78 = 0;
+        params.velocity.x = 0.0f;
+        params.velocity.z = 0.0f;
+        for (i = 0; i < 15; i++) {
+            kind = D_800A0EC8[i];
+            params.position.x = D_800A0D60[i].x + pos->x;
+            params.position.y = D_800A0D60[i].y + pos->y;
+            params.position.z = D_800A0D60[i].z + pos->z;
+            params.velocity.y = D_80088960[kind] + randomUnitFloat() * D_8008896C[kind];
+            params.field40.x = D_800A0E8C[i] * D_800A0E50[i] * 0.019000001f;
+            params.field40.z = D_800A0E8C[i] * D_800A0E14[i] * 0.019000001f;
+            params.field4C = randomUnitFloat() * 0.208f + -1.0320001f;
+            params.field54 = randomU32() % 111 + 130;
+            if (randomU32() & 1) {
+                params.field56 = 0xC4;
+            } else {
+                params.field56 = 0xC5;
+            }
+            effectSpawnWithParams(&params, 3, 0xFF, 0, 0, arg1, arg2);
+        }
+    }
+    func_15165F80(-1, pos->x, pos->y, pos->z, 30, 50, 0, arg1, arg2);
+    func_151D5404(pos, 506.0f, 1013.0f, 0.0009871669f, 15, 20, arg1, arg2);
+    func_151D5334(pos, 506.0f, 1013.0f, 0.0009871669f, 5, arg1, arg2);
+    func_151D5514(&pos->x, arg1, arg2);
+    func_151D3FF4(&pos->x, arg1, arg2);
+    {
+        D9FEmitter emitter;
+        f32 random;
+
+        random = randomUnitFloat();
+        func_151541B8(pos, random * 4.0f + 12.0f, 1.6409999f, randomU32() % 56 + 200, 0.0f, arg1, arg2);
+        emitter.count = (randomU32() & 3) + 3;
+        emitter.field10 = 0xBE;
+        emitter.radius = 250.0f;
+        emitter.pitchBase = angle - 0x40;
+        emitter.pitchRange = 0x80;
+        emitter.yawBase = -0x3F;
+        emitter.yawRange = 0x5A;
+        emitter.position = *pos;
+        emitter.speedBase = 5.0f;
+        emitter.speedRange = 10.0f;
+        emitter.upBase = 15.0f;
+        emitter.upRange = 15.0f;
+        emitter.direction.x = 0.0f;
+        emitter.direction.y = 0.0f;
+        emitter.direction.z = 0.0f;
+        emitter.sizeBase = 0.25f;
+        emitter.sizeRange = 0.5f;
+        emitter.spinBase = -0.7f;
+        emitter.spinRange = -0.62f;
+        emitter.rollBase = -5.0f;
+        emitter.rollRange = 10.0f;
+        emitter.spawn = 1;
+        emitter.alternate = 1;
+        emitter.first = 100;
+        emitter.last = 50;
+        func_151A6F00(&emitter, 0, arg1, arg2);
+    }
+    {
+        Vec3f position;
+        void *created;
+
+        position = *pos;
+        created = effectTimedCreate(0xF, 8, -1, -1, 1, 0, 0xC, arg1, arg2);
+        if (created != NULL) {
+            func_10022EC0((u8 *)created + 0x28, &position, sizeof(Vec3f));
+        }
+    }
+}
 
 extern s32 func_1504697C(Vec3f *, u16, f32, Game71820Hit *);
 extern void func_150E83AC(Vec3f *, s16, u8, s32);
@@ -70,7 +238,6 @@ typedef struct Game10C170Particle {
     f32 field44;
 } Game10C170Particle;
 
-f32 randomUnitFloat(void);
 void *func_15149550(f32 *, u8, u8, u8, u8, s32);
 
 void func_150DF4B8(Vec3f *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
