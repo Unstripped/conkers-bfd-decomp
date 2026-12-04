@@ -17,6 +17,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US jump tables exposed by the September 18 automation batch](automation_jump_tables.md)
 - [Recovered US switch table placement](blocked_switch_jump_tables.md)
 - [Entrypoint switch table](entrypoint_jump_table.md)
+- [US game_2D540 func_150000B0 switch table](game_2d540_jump_table.md)
 - [US game_30E90 func_150045C4 constants](game_30e90_float_constants.md)
 - [US game_32740 view reset constants](game_32740_float_constants.md)
 - [US game_3DF10 func_15010A60 constants](game_3df10_float_constants.md)
