@@ -285,3 +285,4 @@
 {"type": "unit", "t": "2026-12-04T02:50:25Z", "unit": "2026-12-03: cleanup Polishgame3EC420n", "commit": "6f1a0efd9571893035531e73579db47a9a55001a"}
 {"type": "unit", "t": "2026-12-04T03:02:39Z", "unit": "2026-12-03: cleanup Cleanfunc_1507E2B0", "commit": "41a1e639d47057e3f8752e9172dfdde55ec11407"}
 {"type": "unit", "t": "2026-12-04T03:15:43Z", "unit": "2026-12-03: cleanup Polishgame127060n", "commit": "4d9004531b781493a57fee22f9ec5c7dd6261ae2"}
+{"type": "unit", "t": "2026-12-04T03:19:42Z", "unit": "2026-12-03: cleanup Polishdebugger1AD0n", "commit": "4fcd72b02e065593ca80c7d112d0507caffcd921"}
