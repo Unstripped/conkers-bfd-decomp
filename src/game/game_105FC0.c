@@ -382,9 +382,246 @@ s32 func_150D8FAC(D2F1TrailState *trail) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_105FC0/func_150D942C.s")
+typedef struct D9ACHalfBlock18 {
+    u16 h[9];
+} D9ACHalfBlock18;
+typedef struct D9ACContact {
+    struct127 *actor;
+    f32 distance;
+    Vec3f position;
+    u8 pad14[0x30];
+    D9ACHalfBlock18 points;
+    u8 pad56[3];
+    u8 type;
+    u8 pad5A[2];
+    u8 *placedObject;
+    s32 field60;
+} D9ACContact;
+typedef struct D9ACState {
+    struct127 *owner;
+    u8 pad4[0x2C];
+    u16 sound;
+    u8 pad32[6];
+    f32 phase;
+    u8 pad3C[4];
+    f32 splatTimer;
+    f32 sprayTimer;
+    f32 debrisTimer;
+} D9ACState;
+typedef struct D9ACTrail {
+    u8 pad0[0x10];
+    Vec3f origin;
+    u8 pad1C[2];
+    u16 flags;
+    u8 pad20[5];
+    u8 capacity;
+    u8 pad26[6];
+    s8 count;
+    s8 stop;
+    s8 current;
+    u8 pad2F[0x65];
+    D2F1TrailRecord *records;
+    D9ACState *state;
+} D9ACTrail;
+void func_150DA67C(u8 *effect, D9ACContact *contact, Vec3f *normal);
+void func_15081690(void *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s8, s32, s32);
+void func_1505A250(f32, f32, f32, f32 *, f32 *);
+f32 func_150484A0(f32, f32);
+s32 func_1505D024(void *, s32, u16, s32);
+void func_1000F91C(u16, s32, s16, s32, s32, s32, s32, s32, s32, s32);
+f32 wrapFloatRange(f32, f32, f32);
 f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
+extern u8 actors[];
+
+s32 func_150D942C(D9ACTrail *trail) {
+    D9ACState *state;
+    D2F1TrailRecord *records;
+    f32 total;
+    struct127 *owner;
+    s32 index;
+    D2F1TrailRecord *prev;
+
+    if (1) {} // FAKE: +2 CFG nodes so uopt's first-use FP callee-save cost reaches 20 (phaseSum caller-saved, -9999.0f uncoloured)
+
+    state = trail->state;
+    records = trail->records;
+    owner = state->owner;
+    if (trail->count >= 2) {
+        total = 0.0f;
+        index = trail->current;
+        if (trail->flags & 2) {
+            prev = (D2F1TrailRecord *)&trail->origin;
+        } else {
+            index--;
+            if (index < 0) {
+                index = trail->capacity - 1;
+            }
+            prev = &records[index];
+        }
+        do {
+            Vec3f delta;
+            D2F1TrailRecord *rec;
+            f32 scale;
+            Vec3f dir;
+            struct127 *actor;
+            D9ACContact contact;
+            s32 pad[3];
+
+            scale = -9999.0f;
+            index--;
+            if (index < 0) {
+                index = trail->capacity - 1;
+            }
+            rec = &records[index];
+            delta.x = rec->pos.x - prev->pos.x;
+            delta.y = rec->pos.y - prev->pos.y;
+            delta.z = rec->pos.z - prev->pos.z;
+            rec->unk18 = vec3Length(&delta);
+            total += rec->unk18;
+            if (1195.0f < total) {
+                if (rec->unk18 != 0.0f) {
+                    f32 cut;
+
+                    scale = 1.0f / rec->unk18;
+                    dir.x = delta.x * scale;
+                    dir.y = delta.y * scale;
+                    dir.z = delta.z * scale;
+                    cut = (total - 1195.0f) * scale;
+                    rec->pos.x -= delta.x * cut;
+                    rec->pos.y -= delta.y * cut;
+                    rec->pos.z -= delta.z * cut;
+                    rec->unk18 *= 1.0f - cut;
+                }
+                total = 1195.0f;
+                while (index != trail->stop) {
+                    trail->stop++;
+                    if (trail->stop == trail->capacity) {
+                        trail->stop = 0;
+                    }
+                    trail->count--;
+                }
+            }
+            if (rec->unk18) {
+                if (scale == -9999.0f) {
+                    scale = 1.0f / rec->unk18;
+                    dir.x = delta.x * scale;
+                    dir.y = delta.y * scale;
+                    dir.z = delta.z * scale;
+                }
+                func_15081690(owner, prev->pos.x, prev->pos.y, prev->pos.z, dir.x, dir.y, dir.z, &contact, rec->unk18, 0, 0, 1, -1, 0, 0);
+                if (contact.type != 0) {
+                    func_150DA67C((u8 *)trail, &contact, &dir);
+                    if (contact.type >= 2) {
+                        actor = contact.actor;
+                        actor->unk2EC = 1;
+                        if (actor->id == 0x3A) {
+                            actor->unk232 = 0xA;
+                            actor->unk218 = NULL;
+                        } else if (actor->id == 0x10 && actor->unk251 == 1) {
+                            f32 dx = actor->x_position - contact.position.x;
+                            f32 dz = actor->z_position - contact.position.z;
+
+                            func_1505A250(dx, dz, (1.0f - (total - 50.0f) * 0.0010526315f) * 0.455f + 0.201f,
+                                          &actor->unk164, &actor->unk168);
+                            if (actor->unk232 == 0xF) {
+                                actor->unk218 = NULL;
+                            }
+                        } else if (actor->id == 0x10) {
+                            f32 dx = rec->pos.x - owner->x_position;
+                            f32 dz = rec->pos.z - owner->z_position;
+
+                            if (actor->unk232 == 0x10) {
+                                f32 inv;
+
+                                actor->xz_velocity *= 0.72f;
+                                inv = 1.0f / (sqrtf(dx * dx + dz * dz) * -0.07f);
+                                func_1505A250(dx * inv, dz * inv, 0.7f, &actor->unk164, &actor->unk168);
+                            }
+                            if (actor->immune == 0) {
+                                actor->unk232 = 0xF;
+                                actor->unk218 = NULL;
+                            }
+                        } else if (actor->id == 0x91) {
+                            actor->unk232 = 3;
+                            actor->unk218 = NULL;
+                        } else if (actor->id == 0x90) {
+                            actor->unk232 = 0x2C;
+                            actor->unk218 = NULL;
+                        } else {
+                            func_1505D024(actor, 0xE0036, (u16)(func_150484A0(dir.x, dir.z) * 10430.378f) - 0x4000 | 1,
+                                          ((u8 *)owner - actors) / 0x32C);
+                        }
+                    }
+                    total -= rec->unk18;
+                    rec->pos = contact.position;
+                    rec->unk18 = contact.distance;
+                    total += rec->unk18;
+                    while (index != trail->stop) {
+                        trail->stop++;
+                        if (trail->stop == trail->capacity) {
+                            trail->stop = 0;
+                        }
+                        trail->count--;
+                    }
+                    if (state->sound != 0) {
+                        func_1000F91C(state->sound, 0x7FFF, 0, 0, 0, rec->pos.x, rec->pos.y, rec->pos.z, 500, 5000);
+                    }
+                }
+            }
+            prev = rec;
+        } while (index != trail->stop);
+    }
+    if (trail->count >= 2) {
+        s32 i;
+        D2F1TrailRecord *rec;
+        f32 phaseSum;
+
+        state->phase += -395.0f * frameDelta;
+        state->phase = wrapFloatRange(state->phase, 16383.0f, -16384.0f);
+        phaseSum = 0.0f;
+        i = trail->current;
+        do {
+            i--;
+            if (i < 0) {
+                i = trail->capacity - 1;
+            }
+            rec = &records[i];
+            phaseSum += rec->unk18;
+            rec->unk20 = wrapFloatRange(state->phase + phaseSum * 29.029999f, 16383.0f, -16384.0f);
+        } while (i != trail->stop);
+    }
+    if (trail->count >= 2) {
+        s32 j;
+        D2F1TrailRecord *rec;
+        f32 sum;
+        f32 fade;
+        f32 range;
+        f32 inv;
+
+        sum = 0.0f;
+        fade = total * 0.80200005f;
+        j = trail->current;
+        range = total - fade;
+        inv = 1.0f / range;
+        do {
+            j--;
+            if (j < 0) {
+                j = trail->capacity - 1;
+            }
+            rec = &records[j];
+            sum += rec->unk18;
+            if (fade < sum) {
+                u8 alpha = (range - (sum - fade)) * inv * 155.0f;
+
+                rec->alpha = alpha;
+            } else {
+                rec->alpha = 155;
+            }
+        } while (j != trail->stop);
+    }
+    return 1;
+}
 void doubleBufferAcquire(void *, s16, s32, void **, u8 *);
 s32 cameraGetPosition(s32);
 s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
@@ -636,4 +873,193 @@ s32 func_150DA628(s32 arg0, s32 unused) {
     func_15131958((void *)(arg0 + 0x58), *(f32 *)(locals.state + 0xC), locals.state);
     return 1;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_105FC0/func_150DA67C.s")
+typedef struct D9AHPacket {
+    u32 field00, field04;
+    s16 field08, field0A;
+    u32 field0C, field10;
+    u8 field14, field15, field16, field17;
+    u8 field18, field19, field1A, field1B, field1C, field1D;
+    s16 field1E, field20, field22;
+    f32 field24, scaleX, scaleY;
+    Vec3f position;
+    f32 field3C, field40, field44;
+    Vec3f field48;
+    f32 speed;
+    u32 flags;
+    u8 pad5C[4];
+    s8 field60, field61, field62, field63, field64, field65;
+    u8 pad66[0xA];
+} D9AHPacket;
+typedef struct D9AHExtension {
+    u8 field0, field1, field2, field3;
+    f32 x, y, z;
+} D9AHExtension;
+typedef struct D9AHSprayConfig {
+    Vec3f position;
+    f32 magnitudeBase, magnitudeRange;
+    f32 scaleBase, scaleRange;
+    f32 directionBase, directionRange;
+    s16 countBase, countRange;
+    s16 variantBase, variantRange;
+    s16 lifeBase, lifeRange;
+    s16 modeBase, modeRange;
+    u8 kind;
+    u8 pad35[3];
+    f32 chance;
+    s16 field3C, field3E;
+    s32 field40;
+} D9AHSprayConfig;
+typedef struct D9AHEmitter {
+    u8 flags;
+    u8 pad1[3];
+    Vec3f direction;
+    Vec3f first;
+    Vec3f second;
+    f32 radius;
+} D9AHEmitter;
+typedef struct D9AHTriangleEmitter {
+    Vec3f direction;
+    D9ACHalfBlock18 points;
+    u8 pad1E[2];
+    f32 radius;
+} D9AHTriangleEmitter;
+f32 randomUnitFloat(void);
+void func_150472C0(Game71820Hit *, void *);
+void func_15153CCC(void *, D9AHSprayConfig *, void *, u8, s32);
+void func_15153C84(void *, D9AHSprayConfig *, void *, u8, s32);
+void particleSplatSpawn(u8, f32, u8, s32, f32 *, s16, u8, u8, u8, u8, s32);
+extern Vec3f D_800A5480;
+
+void func_150DA67C(u8 *effect, D9ACContact *contact, Vec3f *normal) {
+    D9ACState *state;
+    struct127 *object;
+
+    state = *(D9ACState **)(effect + 0x98);
+    object = contact->actor;
+    if (contact->type != 0) {
+        if (contact->type >= 2 && (object->id == 0x33 || object->id == 0x3A)) {
+            state->debrisTimer += (0.19900002f + randomUnitFloat() * 0.15400001f) * frameDelta;
+            if (state->debrisTimer > 1.0f) {
+                D9AHPacket packet;
+                D9AHExtension extension;
+                void *result;
+
+                extension.z = 0.993627f;
+                packet.field1D = 0x6C;
+                packet.field08 = 0x5103;
+                packet.field00 = 0x200005;
+                packet.field1E = 0x2E;
+                packet.field20 = 5;
+                packet.flags = 0x90DE07;
+                packet.field60 = 8;
+                packet.field61 = 6;
+                packet.field04 = 0;
+                packet.field0C = 0;
+                packet.field10 = 0;
+                packet.field62 = 0x24;
+                packet.field63 = -1;
+                packet.field64 = -1;
+                packet.field65 = 0;
+                packet.field22 = 0x2E;
+                packet.field14 = 0xDD;
+                packet.field15 = 0xD3;
+                packet.field16 = 0xCD;
+                packet.field17 = 0xFF;
+                packet.field18 = 0x57;
+                packet.field19 = 0x55;
+                packet.field1A = 0x5A;
+                packet.field1C = 0xFF;
+                packet.field3C = 0.0f;
+                packet.field40 = 0.0f;
+                packet.field44 = 0.0f;
+                packet.field24 = 1.038235f;
+                packet.position = contact->position;
+                packet.field48 = D_800A5480;
+                do {
+                    extension.field0 = randomU32() & 0xFF;
+                    extension.field1 = randomU32() & 0xFF;
+                    extension.field2 = randomU32() % 5U + 4;
+                    extension.field3 = randomU32() % 5U + 4;
+                    extension.x = randomUnitFloat() * 10.0f;
+                    extension.y = randomUnitFloat() * 10.0f;
+                    packet.speed = randomUnitFloat() * 0.091000006f + 0.101f;
+                    packet.flags &= ~0xC0;
+                    packet.flags |= (randomU32() & 1 ? 0x40 : 0) | (randomU32() & 1 ? 0x80 : 0);
+                    packet.field1B = randomU32() % 101U + 0x64;
+                    packet.field0A = randomU32() % 11U + 0x46;
+                    packet.scaleX = packet.scaleY = randomUnitFloat() * 116.0f + 131.0f;
+                    result = func_15130280(&packet, 1, NULL, 0x10, effect[0xC], effect[1]);
+                    if (result != NULL) {
+                        func_10022EC0((u8 *)result + 0xA8, &extension, 0x10);
+                    }
+                    state->debrisTimer -= 1.0f;
+                } while (state->debrisTimer > 1.0f);
+            }
+        } else {
+            state->sprayTimer += (0.060000002f + randomUnitFloat() * 0.060000002f) * frameDelta;
+            if (state->sprayTimer > 1.0f) {
+                D9AHSprayConfig spray;
+                Game71820Hit hit;
+
+                func_150472C0(&hit, contact);
+                spray.position = contact->position;
+                spray.magnitudeBase = 3.48f;
+                spray.magnitudeRange = 2.6599998f;
+                spray.scaleBase = 1.3310001f;
+                spray.scaleRange = 1.1600001f;
+                spray.directionBase = 0.015f;
+                spray.directionRange = 0.0069999998f;
+                spray.countBase = 1;
+                spray.countRange = 2;
+                spray.variantBase = 3;
+                spray.variantRange = 1;
+                spray.lifeBase = 0x14;
+                spray.lifeRange = 0xA;
+                spray.modeBase = 0xC8;
+                spray.modeRange = 0x37;
+                spray.chance = 0.2f;
+                spray.field3C = 0x10;
+                spray.field3E = 0xF;
+                spray.field40 = 0;
+                spray.kind = 3;
+                if (contact->type >= 2) {
+                    D9AHEmitter emitter;
+
+                    emitter.flags = 1;
+                    emitter.direction.x = -normal->x;
+                    emitter.direction.y = -normal->y;
+                    emitter.direction.z = -normal->z;
+                    emitter.first = emitter.second = D_800A5480;
+                    emitter.radius = 300.0f;
+                    do {
+                        func_15153CCC(&emitter, &spray, &hit, effect[0xC], effect[1]);
+                        state->sprayTimer -= 1.0f;
+                    } while (state->sprayTimer > 1.0f);
+                } else {
+                    D9AHTriangleEmitter triangle;
+
+                    triangle.direction.x = -normal->x;
+                    triangle.direction.y = -normal->y;
+                    triangle.direction.z = -normal->z;
+                    triangle.points = contact->points;
+                    triangle.radius = 300.0f;
+                    do {
+                        func_15153C84(&triangle, &spray, &hit, effect[0xC], effect[1]);
+                        state->sprayTimer -= 1.0f;
+                    } while (state->sprayTimer > 1.0f);
+                }
+            }
+        }
+        if (contact->type == 1) {
+            state->splatTimer += (0.2f + randomUnitFloat() * 0.104f) * frameDelta;
+            if (state->splatTimer > 1.0f) {
+                do {
+                    particleSplatSpawn(3, randomUnitFloat() * 30.0f + 15.0f, randomU32() % 101U + 0x64,
+                                       (s32)&contact->points, &contact->position.x, randomU32() % 81U + 0x3C, 1, 1, 1,
+                                       effect[0xC], effect[1]);
+                    state->splatTimer -= 1.0f;
+                } while (state->splatTimer > 1.0f);
+            }
+        }
+    }
+}

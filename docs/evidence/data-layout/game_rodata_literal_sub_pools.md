@@ -204,6 +204,7 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_CA630 | 0x174 | 0xA8 | 0x8009F24C | table, sites 0x79C / 0x7A4 | unchanged (func_1509D8FC) |
 | game_1FC830 | 0x0 | 0x3C | 0x800AB06C | pool (func_151D09A8) | 15 words `443B8000` ... `3D4CCCCC` (750.0 ... 0.049999997; [record](game_1fc830_float_constants.md); continue unit 2026-12-02) |
 | game_F5D80 | 0x0 | 0xC | 0x800A05A0 | pool (func_150CA150) | `41AE6667 422CCCCD 38A7C5AC` (21.8, 43.2, 8e-05; [record](game_f5d80_float_constants.md); continue unit 2026-12-03) |
+| game_105FC0 | 0x0 | 0x78 | 0x800A0B68 | pool (func_150D942C, func_150DA67C) | 30 words `44956000` ... `3DD4FDF4` ([record](game_105fc0_float_constants.md); continue unit 2026-12-03) |
 | game_F9430 | 0x0 | 0x8 | 0x800A06C4 | pool (func_150CBF80) | `415E6667 428D3333` (13.900001, 70.6; [record](game_f9430_float_constants.md); continue unit 2026-12-03) |
 | game_F9430 | 0x8 | 0xC | 0x800A06D0 | pool (func_150CC6B8) | `3DCCCCCD 3F851EB8 3F66A7F0` (0.1, 1.04, 0.901; unchanged) |
 | game_58F80 | 0x0 | 0x100 | 0x80096DF8 | table, sites 0x2068 / 0x2070 | unchanged (func_1502DB20) |

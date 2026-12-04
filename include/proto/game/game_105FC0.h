@@ -5,6 +5,8 @@
 #include "PR/gbi.h"
 #include "game_vec.h"
 struct D2F1TrailState;
+struct D9ACContact;
+struct D9ACTrail;
 struct Game105FC0State;
 #ifndef PROTO_SKIP_func_150D8B10
 void func_150D8B10(void *, void *);
@@ -27,6 +29,9 @@ s32 func_150D8E4C(struct Game105FC0State *);
 #ifndef PROTO_SKIP_func_150D8FAC
 s32 func_150D8FAC(struct D2F1TrailState *);
 #endif
+#ifndef PROTO_SKIP_func_150D942C
+s32 func_150D942C(struct D9ACTrail *);
+#endif
 #ifndef PROTO_SKIP_func_150D9C7C
 Gfx *func_150D9C7C(u8 *, Gfx *, s16);
 #endif
@@ -47,5 +52,8 @@ void func_150DA5EC(void *, f32);
 #endif
 #ifndef PROTO_SKIP_func_150DA628
 s32 func_150DA628(s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_150DA67C
+void func_150DA67C(u8 *, struct D9ACContact *, Vec3f *);
 #endif
 #endif
