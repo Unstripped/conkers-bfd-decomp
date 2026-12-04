@@ -201,6 +201,8 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_CA630 | 0xD4 | 0xA0 | 0x8009F1AC | table, sites 0x61C / 0x624 | unchanged (func_1509D780) |
 | game_CA630 | 0x174 | 0xA8 | 0x8009F24C | table, sites 0x79C / 0x7A4 | unchanged (func_1509D8FC) |
 | game_1FC830 | 0x0 | 0x3C | 0x800AB06C | pool (func_151D09A8) | 15 words `443B8000` ... `3D4CCCCC` (750.0 ... 0.049999997; [record](game_1fc830_float_constants.md); continue unit 2026-12-02) |
+| game_F9430 | 0x0 | 0x8 | 0x800A06C4 | pool (func_150CBF80) | `415E6667 428D3333` (13.900001, 70.6; [record](game_f9430_float_constants.md); continue unit 2026-12-03) |
+| game_F9430 | 0x8 | 0xC | 0x800A06D0 | pool (func_150CC6B8) | `3DCCCCCD 3F851EB8 3F66A7F0` (0.1, 1.04, 0.901; unchanged) |
 | game_58F80 | 0x0 | 0x100 | 0x80096DF8 | table, sites 0x2068 / 0x2070 | unchanged (func_1502DB20) |
 | game_58F80 | 0x100 | 0x18 | 0x80096F04 | table, sites 0x3040 / 0x3048 | `1502EB24 1502EB24 1502EB8C 1502EB5C 1502EBB0 1502EBFC` (func_1502EAFC) |
 | game_58F80 | 0x118 | 0x1C | 0x80096F1C | table, sites 0x3180 / 0x3188 | `1502EC64 1502ED04 1502ED04 1502ED3C 1502ED3C 1502EE24 1502EE24` (func_1502EC34; round-29) |

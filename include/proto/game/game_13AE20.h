@@ -2,8 +2,12 @@
 #ifndef PROTO_GAME_GAME_13AE20_H
 #define PROTO_GAME_GAME_13AE20_H
 #include "types.h"
+struct D9QShadow;
 #ifndef PROTO_SKIP_func_1510D970
 void *func_1510D970(s32, s32, s32, s32, s32);
+#endif
+#ifndef PROTO_SKIP_func_1510DA84
+void func_1510DA84(struct D9QShadow *);
 #endif
 #ifndef PROTO_SKIP_func_1510E388
 s32 func_1510E388(s16 **, s16 (*)[3], f32 *, f32 *);
