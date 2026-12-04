@@ -806,7 +806,7 @@ void func_100226F0(void *, s32);
 void func_1506AC8C(void *, s32, s32);
 s32 actorStartActionList(s32, s32, f32, s32);
 
-u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32 arg6, f32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+u8 *func_1506C460(f32 yawDegrees, f32 speed, f32 verticalSpeed, f32 velocityZ, u8 arg4, s32 kind, f32 minHeight, f32 scale, s32 positionOverride, s32 behaviorFlags, s32 needsPlayerData) {
     D8BRActor *actor;
     s16 heading;
     s16 angle;
@@ -851,10 +851,10 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
     actor->kind = 4;
     actor->f1CA = 1;
     actor->f7A = ((D8BRActor *)currentActor)->f7A;
-    if (arg8 != 0) {
-        actor->x = ((f32 *)arg8)[0];
-        actor->y = ((f32 *)arg8)[1];
-        actor->z = ((f32 *)arg8)[2];
+    if (positionOverride != 0) {
+        actor->x = ((f32 *)positionOverride)[0];
+        actor->y = ((f32 *)positionOverride)[1];
+        actor->z = ((f32 *)positionOverride)[2];
     } else if (((D8BRActor *)currentActor)->f1D4 == 0) {
         actor->x = ((D8BRActor *)currentActor)->x;
         actor->y = ((D8BRActor *)currentActor)->y + 50.0f;
@@ -862,24 +862,24 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
     } else {
         base = ((D8BRActor *)currentActor)->f1D4;
         if (matricesAreFixedPoint != 0) {
-            func_151EFEB8(matrix, (s32)base + (D_80099AD8[arg5].node << 6));
+            func_151EFEB8(matrix, (s32)base + (D_80099AD8[kind].node << 6));
             base = matrix;
         } else {
-            base = (u8 *)base + (D_80099AD8[arg5].node << 6);
+            base = (u8 *)base + (D_80099AD8[kind].node << 6);
         }
-        matrixTransformPoint(base, (f32)D_80099AD8[arg5].x, (f32)D_80099AD8[arg5].y, (f32)D_80099AD8[arg5].z, &x, &y, &z);
+        matrixTransformPoint(base, (f32)D_80099AD8[kind].x, (f32)D_80099AD8[kind].y, (f32)D_80099AD8[kind].z, &x, &y, &z);
         actor->x = x;
         actor->y = y;
         actor->z = z;
     }
-    if (arg6 != 0.0f) {
-        if (actor->y < ((D8BRActor *)currentActor)->y + arg6) {
-            actor->y = ((D8BRActor *)currentActor)->y + arg6;
+    if (minHeight != 0.0f) {
+        if (actor->y < ((D8BRActor *)currentActor)->y + minHeight) {
+            actor->y = ((D8BRActor *)currentActor)->y + minHeight;
         }
     }
     actor->f160 = 0x6E;
     actor->f3B = 0xFF - (actor - (D8BRActor *)&actors);
-    if (arg5 == 0 || arg5 == 1) {
+    if (kind == 0 || kind == 1) {
         actor->mode = 2;
         actor->f103 = 1;
     } else {
@@ -891,7 +891,7 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
             ((u8 *)actor)[0x301] = 1;
         }
         actor->f314 = effectAttachmentSharedCreate();
-        switch (arg5) {
+        switch (kind) {
         case 2:
             anim = 0x2A;
             actor->f103 = 1;
@@ -926,9 +926,9 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
         }
         actorStartActionList((s32)actor, anim, 1.0f, 0);
     }
-    angle = (s16)(arg0 * 182.04445f) - 0x4000;
-    if (multiplayerActive != 0 && !(arg9 & 1) && arg5 != 5 && arg5 != 9 && arg5 != 10 && arg5 != 4) {
-        yaw = yawFromXZDelta(arg1, arg2, 0);
+    angle = (s16)(yawDegrees * 182.04445f) - 0x4000;
+    if (multiplayerActive != 0 && !(behaviorFlags & 1) && kind != 5 && kind != 9 && kind != 10 && kind != 4) {
+        yaw = yawFromXZDelta(speed, verticalSpeed, 0);
         heading = yaw;
         other = func_1505DADC(actor, &heading, (u8)(yaw >> 8), 0xFF, 0x14);
         if (other != 0xFFU) {
@@ -936,24 +936,24 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
             ty = target->y;
             dist = actorDistanceXZ(currentActor, target);
             angle = heading;
-            if (arg5 == 2 || arg5 == 18) {
+            if (kind == 2 || kind == 18) {
                 ty -= 30.0f;
             }
-            arg2 = (ty - ((D8BRActor *)currentActor)->y) / (dist / arg1);
-            arg3 = 0.0f;
+            verticalSpeed = (ty - ((D8BRActor *)currentActor)->y) / (dist / speed);
+            velocityZ = 0.0f;
         }
     }
-    if (arg9 & 2) {
+    if (behaviorFlags & 2) {
         angle = yawFromXZDelta(D_800CC2E4 - actor->x, actor->z - D_800CC2EC, 0);
     }
-    if (arg9 & 4) {
-        arg2 = ((D_800CC2E8 + 60.0f) - actor->y) / (actorDistanceXZ(actor, &actors) / arg1);
+    if (behaviorFlags & 4) {
+        verticalSpeed = ((D_800CC2E8 + 60.0f) - actor->y) / (actorDistanceXZ(actor, &actors) / speed);
     }
-    if (arg9 & 8) {
+    if (behaviorFlags & 8) {
         anim = (u16)(randomU32() % 0x1200);
         angle = angle + anim - 0x900;
     }
-    if (arg9 & 0x10) {
+    if (behaviorFlags & 0x10) {
         rec = &((D8BRActor *)&actors)[((D8BRActor *)currentActor)->f222];
         computeDirectionOffset(rec->f76, rec->speed * 4.0f, 0.0f, &ox, &oz, &oy);
         tx = rec->x + ox;
@@ -964,28 +964,28 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
         dz = tz - actor->z;
         pitch = func_150484A0(dy, sqrtf(dx * dx + dz * dz)) * 10430.378f;
         angle = yawFromXZDelta(dx, -dz, 0);
-        computeDirectionOffset((s16)pitch, arg1, 0.0f, &arg1, &arg2, &oy2);
-        arg2 = -arg2;
+        computeDirectionOffset((s16)pitch, speed, 0.0f, &speed, &verticalSpeed, &oy2);
+        verticalSpeed = -verticalSpeed;
     }
     actor->f7A = angle;
     actor->f76 = angle;
     actor->heading = (f32)(s16)(actor->f76 + 0x4000) * 0.0054931640625f;
-    actor->vz = arg3;
-    actor->vy = arg2;
-    actor->speed = arg1;
+    actor->vz = velocityZ;
+    actor->vy = verticalSpeed;
+    actor->speed = speed;
     actor->f83 = arg4;
     actor->f81 = 0;
     actor->f7F = 0;
     actor->f80 = 0xFF;
-    if (arg9 & 0x20) {
+    if (behaviorFlags & 0x20) {
         u8 owner = ((D8BRActor *)currentActor)->f222;
 
         actor->f80 = owner;
         actor->f126 = owner;
     }
     actor->f82 = 0x26;
-    if (arg10 == 0) {
-        actor->fD0 = D_80099AC4[arg5] + 1;
+    if (needsPlayerData == 0) {
+        actor->fD0 = D_80099AC4[kind] + 1;
     }
     actor->f28 = 100.0f;
     actor->f114 = 255.0f;
@@ -1000,21 +1000,21 @@ u8 *func_1506C460(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, f32
     actor->f232 = 0;
     actor->f125 = 0xFF;
     actor->fF8 = 0x100E;
-    if (arg10 != 0) {
+    if (needsPlayerData != 0) {
         actor->fF8 |= 0x8000;
         actor->f31C = func_10003C40(0x1C0, 1, 0, 0);
         func_100226F0(actor->f31C, 0x1C0);
         actor->f103 = 1;
     }
-    actor->f14C = arg7;
-    actor->f150 = arg7;
+    actor->f14C = scale;
+    actor->f150 = scale;
     actor->f66 = ((D8BRActor *)currentActor)->f66 & 0xC;
-    actor->f278 = arg5;
-    actor->f284 = arg10;
-    if (arg5 == 2 || arg5 == 18) {
+    actor->f278 = kind;
+    actor->f284 = needsPlayerData;
+    if (kind == 2 || kind == 18) {
         actor->f282 = 0x3C;
     }
-    switch (arg5) {
+    switch (kind) {
     case 1:
         func_1506AC8C(actor, 1, 0);
         actorAddEffect((s32)func_15158BD0(actor, 1, 0), (s32)actor, 0x13);
@@ -4114,8 +4114,7 @@ void actorCmdApplyDamage(void)
   struct108 *camera;
   struct126 *playerData;
   struct127 *target;
-  u8 temp_v1;
-  struct127 *new_var;
+  u8 pad;
   target = 0;
   if (multiplayerActive != 0)
   {
@@ -4123,10 +4122,9 @@ void actorCmdApplyDamage(void)
   }
   else
   {
-    new_var = actors;
     if (((struct127 *)currentActor)->unk13C != 0)
     {
-      target = new_var;
+      target = actors;
     }
   }
   if (target != 0)
