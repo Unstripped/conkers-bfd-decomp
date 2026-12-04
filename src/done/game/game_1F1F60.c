@@ -6,21 +6,21 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_isolated_selectors_and_calls.md
  */
 
-void func_151C4AB0(u8 *arg0, u8 *arg1, u8 arg2) {
-    s32 temp_v1;
-    u8 *temp_v0;
+void func_151C4AB0(u8 *effect, u8 *message, u8 messageType) {
+    s32 from;
+    u8 *state;
 
-    temp_v0 = (void *)(arg0 + 0x110);
-    if (arg2 == 0x2D) {
-        temp_v1 = *(s32 *)((u8 *)arg1 + 0);
-        if (temp_v1 == *(s32 *)((u8 *)temp_v0 + 0x90)) {
-            *(s32 *)((u8 *)temp_v0 + 0x90) = (s32) *(s32 *)((u8 *)arg1 + 4);
-            *(u8 *)((u8 *)temp_v0 + 0x94) = (u8) *(u8 *)((u8 *)arg1 + 9);
+    state = effect + 0x110;
+    if (messageType == 0x2D) {
+        from = *(s32 *)message;
+        if (from == *(s32 *)(state + 0x90)) {
+            *(s32 *)(state + 0x90) = *(s32 *)(message + 4);
+            state[0x94] = message[9];
             return;
         }
-        if (*(s32 *)((u8 *)arg1 + 4) == *(s32 *)((u8 *)temp_v0 + 0x90)) {
-            *(s32 *)((u8 *)temp_v0 + 0x90) = temp_v1;
-            *(u8 *)((u8 *)temp_v0 + 0x94) = (u8) *(u8 *)((u8 *)arg1 + 8);
+        if (*(s32 *)(message + 4) == *(s32 *)(state + 0x90)) {
+            *(s32 *)(state + 0x90) = from;
+            state[0x94] = message[8];
         }
     }
 }

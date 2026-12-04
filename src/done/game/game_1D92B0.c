@@ -5,15 +5,15 @@
  * Boundary evidence: docs/evidence/boundaries/game/families/game_raw_directly_called_families.md
  */
 
-extern void effectBroadcastColumn(s32 arg0, s8 *arg1, u8 arg2, void *arg3);
+void effectBroadcastColumn(s32, void *, u8);
 
-void func_151ABE00(void *arg0) {
+void func_151ABE00(void *object) {
     struct {
-        void *field0;
-        u8 field8;
-    } sp18;
+        void *object;
+        u8 kind;
+    } message;
 
-    sp18.field0 = arg0;
-    sp18.field8 = *(u8 *)((u8 *)arg0 + 0x3B);
-    effectBroadcastColumn(0x20, (s8 *) &sp18, 0xC, arg0);
+    message.object = object;
+    message.kind = ((u8 *)object)[0x3B];
+    effectBroadcastColumn(0x20, &message, 0xC);
 }

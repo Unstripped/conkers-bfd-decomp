@@ -16,11 +16,11 @@ extern u8 ambientSoundCooldown;
 void func_150D0730(s32 arg0) {
     s32 selected = 0;
     u32 random;
-    u8 *entry;
+    struct178 *point;
 
     func_151827D0();
     if (ambientSoundCooldown != 0) {
-        if (frameTicks < (s32)ambientSoundCooldown) {
+        if (frameTicks < ambientSoundCooldown) {
             ambientSoundCooldown -= frameTicks;
             return;
         }
@@ -43,9 +43,8 @@ void func_150D0730(s32 arg0) {
     if (selected != 0) {
         ambientSoundCooldown = (randomU32() & 0x7F) + 0x80;
         random = randomU32();
-        entry = ((u8 (*)[0x34])scenePointTable)[selected];
+        point = &((struct178 *)scenePointTable)[selected];
         func_10010F88((random % 3U) + 0x6C, 0x5DC0U, 0, 0, 0,
-                      *(s16 *)(entry + 0), *(s16 *)(entry + 2),
-                      *(s16 *)(entry + 4), 0x320, 0x5DC);
+                      point->x, point->y, point->z, 0x320, 0x5DC);
     }
 }
