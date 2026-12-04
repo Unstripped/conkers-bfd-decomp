@@ -36,7 +36,7 @@ s32 func_1502B5C8(u32 *, s32, ...);
 s32 func_1502B6BC(u32 *, s32, s32 *, s32, ...);
 #endif
 #ifndef PROTO_SKIP_func_1502B7F0
-s32 func_1502B7F0(s32 *, s32, ...);
+s32 func_1502B7F0(void **, s32, ...);
 #endif
 #ifndef PROTO_SKIP_func_1502B8E0
 s32 func_1502B8E0(s32, s32, s32, ...);

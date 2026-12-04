@@ -49,7 +49,7 @@ extern u8 D_80038080;
 extern s32 *D_800891BC[];
 extern u8 *gameFlags;
 s32 func_10003C40(s32, s32, s32, s32);
-s32 func_1502B7F0(s32 *, s32, ...);
+s32 func_1502B7F0(void **, s32, ...);
 s32 textureResourceLoad(s32, s32 *, s32, s32);
 void func_15111858(void);
 
@@ -82,7 +82,7 @@ void func_15000AD0(s32 level) {
             D_800DBE88[i][0] = (D9IVertex *)func_10003C40(vertexCount * 32, 1, 2, 0);
             D_800DBE88[i][1] = D_800DBE88[i][0] + vertexCount;
         }
-        func_1502B7F0((s32 *)&D_800DBE80, 2, 0xD, ((u8 *)levelSettings)[9]);
+        func_1502B7F0(&D_800DBE80, 2, 0xD, ((u8 *)levelSettings)[9]);
         if (D_80038080 != 0) {
             for (i = 0; i < 0x168; i++) {
                 textureResourceLoad(*D_800891BC[((u8 *)levelSettings)[9]] + i, 0, 0x3F, 0);

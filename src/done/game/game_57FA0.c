@@ -331,7 +331,7 @@ s32 func_1502B6BC(u32 *statusOut, s32 count, s32 *countOut, s32 arg3, ...) {
     return result;
 }
 
-s32 func_1502B7F0(s32 *out, s32 arg1, ...) {
+s32 func_1502B7F0(void **out, s32 arg1, ...) {
     va_list cursor;
     u8 *output;
     s32 value;
@@ -350,7 +350,7 @@ s32 func_1502B7F0(s32 *out, s32 arg1, ...) {
     }
     va_end(cursor);
     if (state != 0) {
-        *out = func_1502B350(output, component, &state);
+        *out = (void *)func_1502B350(output, component, &state);
     } else {
         *out = 0;
     }
