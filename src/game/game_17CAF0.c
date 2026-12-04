@@ -70,14 +70,30 @@ s32 func_1514F6E8(void *arg0) {
 }
 f32 randomUnitFloat(void);
 
-void func_1514F808(u8 *arg0, f32 magnitude, f32 *outDirection) {
-    f32 second;
-    f32 first;
+typedef struct Game17CAF0Basis {
+    u8 flags;
+    u8 pad1[3];
+    Vec3f direction;
+    Vec3f first;
+    Vec3f second;
+    f32 radius;
+} Game17CAF0Basis;
 
-    yawRadiusToXZOffset((s16)(randomU32() & 0xFF), *(f32 *)(arg0 + 0x28) * randomUnitFloat(), &first, &second);
-    outDirection[0] = (*(f32 *)(arg0 + 0x4) + (*(f32 *)(arg0 + 0x1C) * second + *(f32 *)(arg0 + 0x10) * first)) * magnitude;
-    outDirection[1] = (*(f32 *)(arg0 + 0x8) + (*(f32 *)(arg0 + 0x20) * second + *(f32 *)(arg0 + 0x14) * first)) * magnitude;
-    outDirection[2] = (*(f32 *)(arg0 + 0xC) + (*(f32 *)(arg0 + 0x24) * second + *(f32 *)(arg0 + 0x18) * first)) * magnitude;
+void func_1514F808(void *emitter, f32 magnitude, f32 *outDirection) {
+    f32 secondScale;
+    f32 firstScale;
+
+    yawRadiusToXZOffset((s16)(randomU32() & 0xFF), ((Game17CAF0Basis *)emitter)->radius * randomUnitFloat(),
+                        &firstScale, &secondScale);
+    outDirection[0] = (((Game17CAF0Basis *)emitter)->first.x * firstScale
+                       + ((Game17CAF0Basis *)emitter)->second.x * secondScale
+                       + ((Game17CAF0Basis *)emitter)->direction.x) * magnitude;
+    outDirection[1] = (((Game17CAF0Basis *)emitter)->first.y * firstScale
+                       + ((Game17CAF0Basis *)emitter)->second.y * secondScale
+                       + ((Game17CAF0Basis *)emitter)->direction.y) * magnitude;
+    outDirection[2] = (((Game17CAF0Basis *)emitter)->first.z * firstScale
+                       + ((Game17CAF0Basis *)emitter)->second.z * secondScale
+                       + ((Game17CAF0Basis *)emitter)->direction.z) * magnitude;
 }
 
 typedef struct {
@@ -260,7 +276,7 @@ void func_1514FEFC(s32 arg0, Game17CAF0ParticleConfig *config, s32 arg2, u8 arg3
     func_1514FF44(sp24 + 4, config, arg2, arg3, arg4);
 }
 
-void func_1514F808(u8 *, f32, f32 *);
+void func_1514F808(void *, f32, f32 *);
 void *func_151D9014(f32 *, f32 *, u8, f32, s16, u8, f32, u8, f32, f32, u8, void *, u8, u8, u8, s32);
 
 void func_1514FF44(void *arg0, Game17CAF0ParticleConfig *config, s32 arg2, u8 arg3, s32 arg4) {
@@ -443,8 +459,8 @@ typedef struct R5BSpawnConfig {
 
 extern f32 D_800A5FF8;
 
-void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *arg4, s32 arg5,
-                   u8 arg6, u8 arg7, s8 arg8, s32 arg9, f32 arg10, u8 arg11, u8 arg12,
+void func_1515080C(R5BSpawnConfig *config, s32 *indices, f32 *scales, s32 indexCount, void *data, s32 dataSize,
+                   u8 arg6, u8 arg7, s8 arg8, s32 arg9, f32 radius, u8 arg11, u8 arg12,
                    u8 arg13, s32 arg14) {
     u8 *used;
     R5BPacket packet;
@@ -455,14 +471,14 @@ void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
     s32 i;
     void *result;
 
-    used = func_10003C40(arg3, 2, 2, 1);
+    used = func_10003C40(indexCount, 2, 2, 1);
     if (used != NULL) {
-        for (i = 0; i < arg3; i++) {
+        for (i = 0; i < indexCount; i++) {
             used[i] = 0;
         }
         { // block scope: .bgnb as1 barrier keeps `move s8,s5` ahead of the loads
         s32 remaining;
-        remaining = arg3;
+        remaining = indexCount;
         packet.field00 = 1.0f;
         packet.scale.x = 1.0f;
         packet.scale.y = 1.0f;
@@ -470,10 +486,10 @@ void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
         packet.field04 = D_800A5FF8;
         packet.field44 = 0.0f;
         modeA = arg11 ? 0x4000 : 0;
-        packet.field50 = (arg7 ? 0x80 : 0) | (s32)(s64)((arg12 ? 0x100000 : 0) | 0x68) | 0x3900 | 0x10000 | modeA; // FAKE: the (s32)(s64) round trip burns the three ugen ring temps after the 0x68 OR
-        count = randomU32() % (u32)(arg0->countRange + 1) + arg0->countBase;
-        if (arg3 < count) {
-            count = arg3;
+        packet.field50 = 0x8 | 0x20 | 0x40 | (arg7 ? 0x80 : 0) | 0x100 | 0x800 | 0x1000 | 0x2000 | 0x10000 | (arg12 ? 0x100000 : 0) | modeA;
+        count = randomU32() % (u32)(config->countRange + 1) + config->countBase;
+        if (indexCount < count) {
+            count = indexCount;
         }
         packet.field58 = arg6;
         packet.field5C = 0;
@@ -496,21 +512,21 @@ void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
                 s32 slot;
                 s32 found;
 
-                yaw = randomU32() % (u32)(arg0->yawRange + 1) + arg0->yawBase;
-                pitch = randomU32() % (u32)(arg0->pitchRange + 1) + arg0->pitchBase;
-                yawPitchRadiusToVector(yaw, pitch, randomUnitFloat() * arg0->speedRange + arg0->speedBase,
+                yaw = randomU32() % (u32)(config->yawRange + 1) + config->yawBase;
+                pitch = randomU32() % (u32)(config->pitchRange + 1) + config->pitchBase;
+                yawPitchRadiusToVector(yaw, pitch, randomUnitFloat() * config->speedRange + config->speedBase,
                               &packet.velocity);
-                yawPitchRadiusToVector(yaw, pitch, arg10, &packet.position);
-                packet.position.x += arg0->position.x;
-                packet.position.y += arg0->position.y;
-                packet.position.z += arg0->position.z;
+                yawPitchRadiusToVector(yaw, pitch, radius, &packet.position);
+                packet.position.x += config->position.x;
+                packet.position.y += config->position.y;
+                packet.position.z += config->position.z;
                 packet.angles.x = randomUnitFloat() * 360.0f;
                 packet.angles.y = randomUnitFloat() * 360.0f;
                 packet.angles.z = randomUnitFloat() * 360.0f;
-                packet.field40 = randomUnitFloat() * (2.0f * arg0->jitter) - arg0->jitter;
-                packet.field48 = randomUnitFloat() * (2.0f * arg0->jitter) - arg0->jitter;
-                packet.field4C = randomUnitFloat() * arg0->durationRange + arg0->durationBase;
-                packet.field54 = randomU32() % (u32)(arg0->lifeRange + 1) + arg0->lifeBase;
+                packet.field40 = randomUnitFloat() * (2.0f * config->jitter) - config->jitter;
+                packet.field48 = randomUnitFloat() * (2.0f * config->jitter) - config->jitter;
+                packet.field4C = randomUnitFloat() * config->durationRange + config->durationBase;
+                packet.field54 = randomU32() % (u32)(config->lifeRange + 1) + config->lifeBase;
                 {
                     u32 skip;
 
@@ -524,7 +540,7 @@ void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
                         if (skip != 0) {
                             skip--;
                             slot++;
-                            if (slot >= arg3) {
+                            if (slot >= indexCount) {
                                 slot = 0;
                             }
                         } else {
@@ -532,24 +548,24 @@ void func_1515080C(R5BSpawnConfig *arg0, s32 *arg1, f32 *arg2, s32 arg3, void *a
                         }
                     } while (found == 0);
                 }
-                packet.field56 = arg1[slot];
-                packet.field0C = (arg0->sizeBase + randomUnitFloat() * arg0->sizeRange) * arg2[slot];
+                packet.field56 = indices[slot];
+                packet.field0C = (config->sizeBase + randomUnitFloat() * config->sizeRange) * scales[slot];
                 packet.field08 = packet.field0C;
                 used[slot] = 1;
                 remaining--;
               }
-                if (randomUnitFloat() < arg0->variantChance) {
+                if (randomUnitFloat() < config->variantChance) {
                     packet.field50 |= 1;
-                    packet.field63 = arg0->variant;
+                    packet.field63 = config->variant;
                     packet.field61 = 0xD;
                 } else {
                     packet.field50 &= ~1;
                     packet.field63 = 0;
                     packet.field61 = 8;
                 }
-                result = effectSpawnWithParams(&packet, 3, 0xFF, arg9, arg5, arg13, arg14);
-                if (arg4 != NULL && result != NULL) {
-                    func_10022EC0((u8 *)result + 0x170, arg4, arg5);
+                result = effectSpawnWithParams(&packet, 3, 0xFF, arg9, dataSize, arg13, arg14);
+                if (data != NULL && result != NULL) {
+                    func_10022EC0((u8 *)result + 0x170, data, dataSize);
                 }
                 count--;
             } while (count != 0);

@@ -8,7 +8,7 @@ struct Game177B50Decay;
 void func_1514AB5C(f32, f32, f32, f32, s16, f32, f32, f32, f32, s16, s16, u8);
 #endif
 #ifndef PROTO_SKIP_func_1514AD9C
-void func_1514AD9C(Vec3f *, s32, s32);
+void func_1514AD9C(Vec3f *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_1514AF74
 s32 func_1514AF74(struct Game177B50Decay *);

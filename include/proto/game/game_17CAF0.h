@@ -16,7 +16,7 @@ void func_1514F640(s32, u8 *);
 s32 func_1514F6E8(void *);
 #endif
 #ifndef PROTO_SKIP_func_1514F808
-void func_1514F808(u8 *, f32, f32 *);
+void func_1514F808(void *, f32, f32 *);
 #endif
 #ifndef PROTO_SKIP_func_1514F8F8
 void func_1514F8F8(struct Game17CAF0SpreadConfig *, Vec3f *, Vec3f *, Vec3f *, f32, u8, s32);

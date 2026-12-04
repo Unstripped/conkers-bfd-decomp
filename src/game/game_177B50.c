@@ -229,13 +229,13 @@ extern f32 D_800A57DC, D_800A57E0, D_800A57E4, D_800A57E8;
 extern f32 D_800A57EC, D_800A57F0, D_800A57F4, D_800A57F8;
 extern f32 D_800A57FC, D_800A5800, D_800A5804;
 
-void func_1514AD9C(Vec3f *position, s32 arg1, s32 arg2) {
+void func_1514AD9C(Vec3f *position, u8 arg1, s32 arg2) {
     Game177B50Particle particle;
-    f32 x_scale;
-    f32 y_scale;
-    f32 random_y;
+    f32 xScale;
+    f32 yScale;
+    f32 randomY;
 
-    particle.field20 = 0x6231; particle.field22 = 0x1A4D;
+    particle.field20 = 0x6231; particle.field22 = 0x1A4D; // FAKE: one line lets as1 store field22 (sh t7,0x52) ahead of field20 (sh t6,0x50); split lines store in program order, the swapped one-line order loads 0x1A4D first
     particle.position = *position;
     particle.color26[0] = 0;
     particle.color26[1] = 0;
@@ -250,18 +250,18 @@ void func_1514AD9C(Vec3f *position, s32 arg1, s32 arg2) {
     particle.field3C = 0.0f;
     particle.field40 = D_800A57CC;
     particle.field44 = D_800A57D0;
-    x_scale = (randomUnitFloat() * D_800A57D4 + D_800A57D8) * D_800A57DC;
-    random_y = randomUnitFloat();
-    particle.field0C = D_800A57E0 * x_scale;
-    particle.field14 = D_800A57E4 * x_scale;
-    y_scale = (random_y * D_800A57E8 + D_800A57EC) * D_800A57F0;
-    particle.field10 = D_800A57F4 * y_scale;
-    particle.field18 = D_800A57F8 * y_scale;
-    particle.field1C = D_800A57FC * y_scale;
+    xScale = (randomUnitFloat() * D_800A57D4 + D_800A57D8) * D_800A57DC;
+    randomY = randomUnitFloat();
+    particle.field0C = D_800A57E0 * xScale;
+    particle.field14 = D_800A57E4 * xScale;
+    yScale = (randomY * D_800A57E8 + D_800A57EC) * D_800A57F0;
+    particle.field10 = D_800A57F4 * yScale;
+    particle.field18 = D_800A57F8 * yScale;
+    particle.field1C = D_800A57FC * yScale;
     particle.field24 = randomU32() % 17U + 0x10;
     particle.field38 = (randomUnitFloat() * D_800A5800 + 50.0f) * D_800A5804;
     particle.field2C = randomU32() % 156U + 0x64;
-    func_15149550(&particle.position.x, 10, 0, 0, ((u8 *)&arg1)[3], arg2);
+    func_15149550(&particle.position.x, 10, 0, 0, arg1, arg2);
 }
 extern f32 frameDelta;
 

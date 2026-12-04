@@ -158,8 +158,8 @@ extern u8 drawBufferIndex;
 extern s32 *D_800E03E0;
 
 Gfx *func_15155CFC(Gfx *gdl, Game182C30Effect *effect, s16 viewIndex) {
+    u8 *actor;
     u8 state;
-    f32 scale;
     f32 angle;
     u8 index;
     f32 height;
@@ -167,19 +167,19 @@ Gfx *func_15155CFC(Gfx *gdl, Game182C30Effect *effect, s16 viewIndex) {
     state = effect->field11;
     index = effect->field10;
     if (state == 1 || state == 3) {
-        if ((*(u8 **)(actors + index * 0x32C + 0x31C))[0x75] == 5) {
+        actor = actors + index * 0x32C;
+        if ((*(u8 **)(actor + 0x31C))[0x75] == 5) {
             height = 85.0f;
         } else {
             height = 0.0f;
         }
-        scale = 2.25f; // FAKE: constant local keeps the lui-built 2.25f in one register (inline 2.25f scores 42)
         angle = cameras[viewIndex].viewYawDegrees;
         gdl = func_15096934(gdl);
         func_15043D90((s32)((u8 *)effect + (drawBufferIndex << 6) + 0x18),
-            0.0f, angle, 0.0f, scale, scale, scale,
-            *(f32 *)(actors + index * 0x32C + 0x14),
-            (*(f32 *)(actors + index * 0x32C + 0x18) + 160.0f + height + effect->field98) + func_15048A40(effect->field12) * 15.0f,
-            *(f32 *)(actors + index * 0x32C + 0x1C));
+            0.0f, angle, 0.0f, 2.25f, 2.25f, 2.25f,
+            *(f32 *)(actor + 0x14),
+            (*(f32 *)(actor + 0x18) + 160.0f + height + effect->field98) + func_15048A40(effect->field12) * 15.0f,
+            *(f32 *)(actor + 0x1C));
         gSPMatrix(gdl++, (u8 *)effect + (drawBufferIndex << 6) + 0x18, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
         gSPClearGeometryMode(gdl++, G_ZBUFFER);
         gSPDisplayList(gdl++, *D_800E03E0);

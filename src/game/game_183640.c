@@ -305,7 +305,7 @@ void func_151568F8(Game183640CombinedRecord *record, u8 arg1) {
     sprite.field_54 = 0.0f;
     func_15130374((s32)&sprite, record->field_88, 0, arg1, 0);
 }
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_15156D24(void *, u8);
 
 typedef struct Game183640Point {
@@ -314,18 +314,11 @@ typedef struct Game183640Point {
 } Game183640Point;
 extern Game183640Point flashPoints[3][10];
 
-typedef struct Game183640Light {
-    u8 kind;
-    s8 mode;
-    s16 lifetime;
-    u8 state;
-} Game183640Light;
-
 void func_15156B54(u8 *effect) {
     u32 index;
     u32 row;
     s16 *timers;
-    Game183640Light light;
+    GameLightDescriptor light;
     s32 position[3];
     *(s16 *)(effect + 0x2C) -= frameTicks;
     if (*(s16 *)(effect + 0x2C) < 0) {
@@ -333,14 +326,14 @@ void func_15156B54(u8 *effect) {
         index = randomU32() % 10U;
         if (flashPoints[row][index].x != 0.0f && flashPoints[row][index].y != 0.0f && flashPoints[row][index].z != 0.0f) {
             func_15156D24(&flashPoints[row][index], effect[0xC]);
-            light.kind = 3;
-            light.mode = -1;
+            light.flags = 3;
+            light.updateIndex = -1;
             light.lifetime = randomU32() % 11U + 5;
-            light.state = 0;
+            light.typeIndex = 0;
             position[0] = flashPoints[row][index].x;
             position[1] = flashPoints[row][index].y;
             position[2] = flashPoints[row][index].z;
-            lightEffectCreate((u8 *)&light, position, randomU32() % 156U + 0x64,
+            lightEffectCreate(&light, position, randomU32() % 156U + 0x64,
                          0xFF, 0xFF, 0xFF, 0xFF, 0, 0, effect[0xC], effect[1]);
         }
         timers = (s16 *)(effect + 0x28);
