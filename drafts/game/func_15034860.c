@@ -1,8 +1,9 @@
-// func_15034860 (src/game/game_61D10.c): stage 6: full=4 text=4 reloc=0 shape=0; D9E first pass (base 2839ff87). Only 4 lines differ: part-2 swingMode CSE load lbu v1 (target v0) at 0x34CB4/0x34CB8/0x34CDC, and 'bne v0,t2' vs target 'bne t2,v0' for pos == 0xFF at 0x34D4C (0xFF == pos does not change it). Forms that got here: switch(id){default:10; case 0x69/0x7C/0x87:0}; min/max and sign if/else; value=actor->level; value+=actor->levelSpeed (one hidden ring burn); part-2 value=actor->swing*magnitude*D_80097D5C; pos=-value; opcode after; magnitude=fabsf(scale); speed local assigned in the test '(speed = actor->swingSpeed) == 0' (fixed speed v1 / pos v0); negate arm 'op1 = actor->swingSpeed; actor->swingSpeed = -op1;' (permuter hint, steers op1 above const 0xFF: FAKE). Next: get swingMode expression to v0 (try a mode local / swap if-arm order / declaration order), pos compare order (maybe test actor->swing directly in the 0xFF arm).
+// func_15034860 (src/game/game_61D10.c): stage 6: full=3 text=3 reloc=0 shape=0; D9M lever pass (base d8d17e39). Fixed: 'bne t2,v0' for swing==0xFF needs an isop compare operand (var-first rule Q1403/Q0894): (pos ^ 0) FAKE; the 0xFF arm's single lh in the sign-test block cannot come from direct actor->swing reads (uopt PRE needs partial availability; the cmd sh stores kill the block-57 swing load, verified in a micro-TU) and a pos copy is never propagated (Q2205 ilod). Remaining 3 lines: swingMode CSE lbu v1 (target v0) at 0x34CB4/B8/DC. Rule (uopt_trace -l 5): the swing value holder 'value' is live in the same uopt block (57) as the swingMode load with adjsave 4.0 (whole level-part range) so it takes v0 first; swingMode adjsave 1.5. The ugen ring proves the target holder is s16 and is defined before the opcode statement (s32 holders spread/hidden shift the ring by 2; inline store after opcode reorders as1; f32 holders scale/fv put the product in f2/f12 and shift the ring); a separate s16 holder (2.0) or pos-as-holder (2.25) still outranks swingMode; mode var s32/u8, holder reuse of op2/min/max/hidden/spread all worse. Untried: a holder whose live range spans many ref-free blocks (adjsave < 1.5) or swingMode refs > holder's. Natural negate arm (actor->swingSpeed = -actor->swingSpeed) swaps t1/t2 (op1 vs 0xFF const): op1 reuse kept as FAKE. Permuter 600s on this form: no gain.
 #include "types.h"
 #include "game_command.h"
 
-typedef struct D9EActorView {
+extern s16 D_800C3EF0;
+typedef struct D9MActorView {
     /* 0x000 */ u8 pad0[4];
     /* 0x004 */ u8 id;
     /* 0x005 */ u8 pad5[0x1FE - 0x5];
@@ -17,7 +18,7 @@ typedef struct D9EActorView {
     /* 0x207 */ u8 swingTimer;
     /* 0x208 */ s8 swingScale;
     /* 0x209 */ s8 swingSpeed;
-} D9EActorView;
+} D9MActorView;
 
 extern f32 D_80097D40;
 extern f32 D_80097D44;
@@ -27,7 +28,6 @@ extern f32 D_80097D50;
 extern f32 D_80097D54;
 extern f32 D_80097D58;
 extern f32 D_80097D5C;
-extern s16 D_800C3EF0;
 extern s32 frameTicks;
 u32 randomU32();
 f32 fabsf(f32);
@@ -52,7 +52,7 @@ s16 *func_15034860(GameCommand *cmd, struct127 *arg1, s32 arg2, s32 arg3) {
     s16 value;
     s16 pos;
     s8 speed;
-    D9EActorView *actor = (D9EActorView *)arg1;
+    D9MActorView *actor = (D9MActorView *)arg1;
 
     if (actor->id == 0x70) {
         hidden = 1;
@@ -168,7 +168,7 @@ s16 *func_15034860(GameCommand *cmd, struct127 *arg1, s32 arg2, s32 arg3) {
                     negate = 1;
                 } else if (pos == 0 && speed < 0) {
                     randomize = 1;
-                } else if (pos == 0xFF) {
+                } else if ((pos ^ 0) == 0xFF) { // FAKE: isop operand puts the 0xFF constant first (bne t2,v0)
                     negate = 1;
                     randomize = 1;
                 }
@@ -188,7 +188,7 @@ s16 *func_15034860(GameCommand *cmd, struct127 *arg1, s32 arg2, s32 arg3) {
             actor->swingSpeed *= sign;
         }
         if (negate) {
-            op1 = actor->swingSpeed;
+            op1 = actor->swingSpeed; // FAKE: op1 reuse raises op1 priority over the 0xFF constant (t1 vs t2)
             actor->swingSpeed = -op1;
         }
         actor->swing += actor->swingSpeed;

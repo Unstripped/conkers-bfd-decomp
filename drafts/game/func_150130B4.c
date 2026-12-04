@@ -1,8 +1,8 @@
-// func_150130B4 (src/game/game_40490.c): stage 5: full=192 text=184 reloc=8 shape=33; D9E first pass (base 2839ff87). Size/frame(0x190)/s0 match; switch -> jtbl_800965E4_game (19 entries, cases 1-19, source order 8;1-4;9-12;5-7;13-18;19;default); local arrays {0xC,0xD,0xE} (D_80096580) and u8 {2..7} (D_80082E98) are aggregate initializers (own .data/.rodata). Ring analysis proved: colors[n] = (x>>8n)&0xFF (as1 deletes the and, renaming the producer), hasRegion=(f20>>24)&0xFF, index var computed once (kind then flags then lifetime). Remaining: options must be uopt-coloured t1 (target excludes t1 from the ring; mine colours options v0 so every ring temp shifts and as1 reschedules: prologue lw t0, li 0x12C, lwc1 D_800965E0, move a0,zero hoisted into a stall); target T1 ternary in v1, T2 in v0, OR order (T2|0x2006)|T1|0x40000|0x80000|0x10000|0x400000 (needs T1 in a separate holder, see o5/x1 forms); 1.0f/D_800965D4 f0/f2 swapped. q1 form (colors without &0xFF) scores full=182.
+// func_150130B4 (src/game/game_40490.c): stage 6: full=10 text=2 reloc=8 shape=10; D9M lever pass (base d8d17e39). Fixed (182->10): T1 ternary in its own holder (options var, v1) and the final OR stored straight to descriptor.options with case 19 'descriptor.options &= ~2' (the local-aggregate field is the uopt candidate that colours t1); D_800965D4 as C literal 0.003921569f (ROM 0x3B808081 = 1/255, loads with the node-start constants -> f2, 1.0f f0); index = *(u32 *)(scenePoint + 0x18) >> 24 without '& 0xFF' (the mask burned one ring temp); block-scoped 'f32 matrix[4][4]' from descriptor.position[0] through the target adds (.bgnb after kind's lw fixes the prologue order; .endb after the adds fixes the post-call block). reloc=8 = own .rodata/.data (jtbl_800965E4 19 entries, literal D_800965D4, $$222 states {C,D,E} -> D_80096580, ids u8 {2..7} -> D_80082E98). Remaining text=2: 'move a0,zero' for collisionSelectSet(0) is hoisted by as1 from the hasRegion arm to 0x1D4 (target keeps it before the jal at 0x340). as1probe: a .livereg with $4 live anywhere on the else path up to the switch 'j $15' (records 270-313) gives text=0; probes at case labels, labels/noops/alias in the arm, block scopes around the if and a block local in the arm do not. Next: find C that makes as1 see a0 live between the else arm and the jtbl dispatch.
 #include "types.h"
 #include "game_functions.h"
 
-typedef struct D9EBeamDescriptor {
+typedef struct D9MBeamDescriptor {
     /* 0x00 */ u8 kind;
     /* 0x01 */ u8 mode;
     /* 0x02 */ u16 flags;
@@ -20,9 +20,9 @@ typedef struct D9EBeamDescriptor {
     /* 0x44 */ u8 channels[4];
     /* 0x48 */ s32 region;
     /* 0x4C */ u8 pad4C[0xC];
-} D9EBeamDescriptor;
+} D9MBeamDescriptor;
 
-typedef struct D9EBeamParameters {
+typedef struct D9MBeamParameters {
     /* 0x00 */ f32 values[9];
     /* 0x24 */ s32 handles[4];
     /* 0x34 */ s32 links[4];
@@ -32,19 +32,18 @@ typedef struct D9EBeamParameters {
     /* 0x54 */ u8 colors[4];
     /* 0x58 */ u8 state;
     /* 0x59 */ s8 mode;
-} D9EBeamParameters;
+} D9MBeamParameters;
 
-typedef struct D9EBeamTarget {
+typedef struct D9MBeamTarget {
     /* 0x00 */ f32 field0;
     /* 0x04 */ f32 field4;
     /* 0x08 */ u8 *object;
     /* 0x0C */ f32 position[3];
-} D9EBeamTarget;
+} D9MBeamTarget;
 
 extern s32 D_8009658C[];
 extern s32 D_800965A0[];
 extern s32 D_800965B0[];
-extern f32 D_800965D4;
 extern f32 D_800965D8;
 extern f32 D_800965DC;
 extern f32 D_800965E0;
@@ -62,33 +61,36 @@ f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
 s32 func_150130B4(u8 *scenePoint) {
-    D9EBeamParameters params;
-    D9EBeamDescriptor descriptor;
+    D9MBeamParameters params;
+    D9MBeamDescriptor descriptor;
     s32 kind;
     u32 options;
     u8 hasRegion;
     u8 index;
-    f32 matrix[4][4];
 
     scenePoint[0x16] |= 4;
     hasRegion = (*(u32 *)(scenePoint + 0x20) >> 24) & 0xFF;
     kind = *(s32 *)(scenePoint + 0x1C);
-    descriptor.position[0] = *(s16 *)scenePoint;
-    descriptor.position[1] = *(s16 *)(scenePoint + 2);
-    descriptor.position[2] = *(s16 *)(scenePoint + 4);
-    func_150A8050((f32 *)matrix, *(f32 *)(scenePoint + 0xC), *(f32 *)(scenePoint + 0x10), 0.0f);
-    matrixTransformPoint(matrix, 0.0f, 0.0f, -500.0f, &descriptor.target[0], &descriptor.target[1],
-                         &descriptor.target[2]);
-    descriptor.target[0] += descriptor.position[0];
-    descriptor.target[1] += descriptor.position[1];
-    descriptor.target[2] += descriptor.position[2];
+    {
+        f32 matrix[4][4];
+
+        descriptor.position[0] = *(s16 *)scenePoint;
+        descriptor.position[1] = *(s16 *)(scenePoint + 2);
+        descriptor.position[2] = *(s16 *)(scenePoint + 4);
+        func_150A8050((f32 *)matrix, *(f32 *)(scenePoint + 0xC), *(f32 *)(scenePoint + 0x10), 0.0f);
+        matrixTransformPoint(matrix, 0.0f, 0.0f, -500.0f, &descriptor.target[0], &descriptor.target[1],
+                             &descriptor.target[2]);
+        descriptor.target[0] += descriptor.position[0];
+        descriptor.target[1] += descriptor.position[1];
+        descriptor.target[2] += descriptor.position[2];
+    }
     params.values[1] = *(s16 *)(scenePoint + 6);
     params.values[0] = params.values[1];
     params.values[3] = *(s16 *)(scenePoint + 8);
     params.values[2] = params.values[3];
-    params.values[6] = ((*(u32 *)(scenePoint + 0x20) >> 8) & 0xFF) * D_800965D4;
-    params.values[7] = (*(u32 *)(scenePoint + 0x20) & 0xFF) * D_800965D4;
-    index = (*(u32 *)(scenePoint + 0x18) >> 24) & 0xFF;
+    params.values[6] = ((*(u32 *)(scenePoint + 0x20) >> 8) & 0xFF) * 0.003921569f;
+    params.values[7] = (*(u32 *)(scenePoint + 0x20) & 0xFF) * 0.003921569f;
+    index = *(u32 *)(scenePoint + 0x18) >> 24;
     descriptor.kind = D_8009658C[index];
     descriptor.flags = D_800965A0[index] + 3;
     descriptor.lifetime = 0x12C;
@@ -125,8 +127,7 @@ s32 func_150130B4(u8 *scenePoint) {
     }
     params.state = 0;
     options = (*(u32 *)(scenePoint + 0x20) >> 16) & 0xFF ? 0x10 : 0;
-    options = (hasRegion ? 0x1000000 : 0) | 0x2006 | options | 0x40000 | 0x80000 | 0x10000 | 0x400000;
-    descriptor.options = options;
+    descriptor.options = (hasRegion ? 0x1000000 : 0) | 0x2006 | options | 0x40000 | 0x80000 | 0x10000 | 0x400000;
     switch (kind) {
     case 8: {
         f32 extra[4];
@@ -173,7 +174,7 @@ s32 func_150130B4(u8 *scenePoint) {
     case 17:
     case 18: {
         s32 result;
-        D9EBeamTarget beamTarget;
+        D9MBeamTarget beamTarget;
         u8 ids[6] = { 2, 3, 4, 5, 6, 7 };
 
         beamTarget.object = placedObjectFindById(ids[kind - 13]);
@@ -194,7 +195,7 @@ s32 func_150130B4(u8 *scenePoint) {
     }
     case 19:
         params.state = 0x11;
-        descriptor.options = options & ~2;
+        descriptor.options &= ~2;
         func_151407D0(&params, 0x60, &descriptor, 0, 0, 0, 0, -1, 0xFF, 1);
         break;
     default:

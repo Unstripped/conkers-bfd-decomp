@@ -1,10 +1,4 @@
-// func_1509629C (src/game/game_C2350.c): stage 3 (424 vs 423 insns, frame 0x158 and callee-saved set match): full=254 text=254 reloc=0 shape=85; loop bodies match at mnemonic level; left: params texture/flags/scaleX not kept in s0/s1/f12 at entry (stored to homes), x missing mov.s, early offsetS load/lastH+2 placement; levers used: height param as inner counter + columnWidth-first defs keep cols/rows/lastH unpropagated (Q2256), i+1U compare (Q2238), 32 int vs 32.0f split constants, tile.data via u32 data local, w/h locals keep x+(nx-x) association
-/* This file includes the F3D gbi.h; the original was built with F3DEX2 opcodes. */
-#undef G_RDPHALF_1
-#define G_RDPHALF_1 0xE1
-#undef G_RDPHALF_2
-#define G_RDPHALF_2 0xF1
-
+// func_1509629C (src/game/game_C2350.c): stage 3: full=250 text=250 reloc=0 shape=81 (424 vs 423 insns; frame 0x158 and callee-saved set match). Needs file-top #define F3DEX_GBI_2 (D9P lever, whole file OK; D9K's G_RDPHALF_1/2 redefinitions dropped). D9P: dtdy declared before dsdx 254->250. Derived rule (uopt_trace -l5/-l6, .scratch/D9P/notes_1509629C.txt): the target colours the texture/flags/scaleX ENTRY pieces (s0/s1/f12, spilled at the preheader: sw s0,348 / swc1 f12,352) after all 13 caller-saved entry values are taken, i.e. they are pieces of ranges split in the post-exhaustion group (after tileH takes ra the loop has no free int register; the remaining loop-crossing ranges split in descending bit order) whose piece stops at the preheader. In the draft texture (bit 2) outranks tileH (bit 7, adjsave 6.24) through its inner-loop texture->height use, so it is split early: its entry piece grows (addadjacents) into the outer-loop head nodes 11-13 (needreglod/needregsave in loop blocks), adjsave -3, uncoloured; flags then takes a3 and as1 hoists flags&2/flags&4 into the entry block. Assigning tileH before columnWidth (variant x3: tileH bit 0 < texture 2) puts texture in the split group: piece = entry..preheader as in the target, coloured a2, flags s0, flags&2/&4 stay at their joins (target shape) but text 282 (height loaded first; texture needs a2/a3 taken first = height cvt and columnWidth coloured before it (columnWidth bit below texture's; texture/columnWidth pieces tie at 1.25, lower bit wins) and the entry sw a1,348 home store must go). No natural C found that puts both tileH and columnWidth before texture's first reference with width loaded first.
 Gfx *func_1509629C(Gfx *list, GameC2350Texture *texture, f32 scaleX, f32 scaleY, f32 x, f32 y, s32 width, s32 height, s32 flags, s32 offsetS, s32 extraW, s32 frame) {
     s32 columnWidth;
     s32 pad150;
@@ -19,8 +13,8 @@ Gfx *func_1509629C(Gfx *list, GameC2350Texture *texture, f32 scaleX, f32 scaleY,
     s32 t;
     f32 rowH;
     f32 curY;
-    s32 dsdx;
     s32 dtdy;
+    s32 dsdx;
     s32 cols;
     s32 rows;
     f32 nextY;

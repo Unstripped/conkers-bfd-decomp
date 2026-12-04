@@ -1,4 +1,4 @@
-// func_15030468 (src/game/game_5D2C0.c): stage 3: full=116 text=121 reloc=0 shape=41; frame 0x2D0 and callee-saved set (s0-s7,fp,fs0-fs2) match, CFG matches, but 4 insns short (16832 vs 16848 file bytes). Remaining: (1) dst (target s5, home 0x1EC) stays memory-resident: uopt colours 4 IV constants (&mtxA[0][3] twice, 6, &mtxA[0][1]) first and splits dst; in target loop2's end constant is rematerialised (addiu t5,sp,0x280 per iteration) and dst gets s5; (2) next's spill store is hoisted above the pass test (target stores in each successor: bnezl delay + b/sw pair); (3) outer pass loop exit LFTR'd to li at,2/bne (target slti/bnez, Q0849/Q1224: later def keeps slti); (4) timer block wants a v0 timer copy (beq v1,at; move v0,v1) and states loop a separate a1 flag, but any block-scoped local pushes the frame to 0x2D8 (lower area already holds 11 uopt temp words vs target's 11 incl. those locals). Tried: declaration orders (no effect), dst pointer types/positions, matrices!=0 arm order (fixed layout), result/remove merged into one kill flag (fixes frame), timer variants.
+// func_15030468 (src/game/game_5D2C0.c): stage 6: full=0 text=0 reloc=0 shape=0; MATCHED by D9O in .scratch/D9O/game_5D2C0.c (fdiff TEXT OK + RELOC-EQUIV OK; objdump -dr identical, only reloc entry order differs = asm-processor artifact). Keys: separate anim flag 'unmatched' in len's slot (loop 2 reuses inv for sqrt); 'if (node->child)' raw-load test; 'func_151EFEB8(mtxD, matrix); dst = (s32)mtxD;'; timer 'if (node->field_1C)'; 'kill = 0' after the pass tests; 'break' (not return) for the deferred exit keeps slti; two-step 'dst = (s32)node->field_34; dst += drawBufferIndex << 6;' gives dst the 2 extra refs (1090 vs 1000) that beat the 4 one-use loop constants for s5.
 #include "types.h"
 #include "game_functions.h"
 
@@ -63,9 +63,9 @@ extern s32 frameTicks;
 void * findActorByUniqueId(u8);
 s32 func_15031070(void *node, void *actor, s32 *matrix, s32 *parentMatrix);
 void func_150A7A48(void *, void *, void *);
-void func_150A9B0C(void *, f32, f32, s32, f32, f32, f32);
+void func_150A9B0C(void *, f32, f32, f32, f32, f32, f32);
 void func_151EFEB8(void *, s32);
-void func_150A7790(void *, void *);
+void func_150A7790(void *, s32);
 void func_150A8050(void *, f32, f32, f32);
 void func_1503F4B0(void *);
 f32 sqrtf(f32);
@@ -83,24 +83,23 @@ void func_15030468(void) {
     f32 mtxB[4][4];
     f32 mtxC[4][4];
     f32 (*src)[4];
-    void *dst;
+    s32 dst;
     f32 inv;
     f32 mtxD[4][4];
     s32 pass;
     s32 deferred;
-    f32 len;
+    s32 unmatched;
     s32 matrix;
     s32 parentMatrix;
 
     deferred = 0;
     for (pass = 0; pass < 2; pass++) {
         if (pass == 1 && deferred == 0) {
-            return;
+            break;
         }
         node = coreNodeHead;
         while (node != NULL) {
             next = node->next;
-            kill = 0;
             if (pass == 0) {
                 if (node->child != 0) {
                     deferred = 1;
@@ -111,6 +110,7 @@ void func_15030468(void) {
                 node = next;
                 continue;
             }
+            kill = 0;
             actor = findActorByUniqueId(node->owner);
             node->field_5 = 1;
             if (actor == NULL) {
@@ -128,7 +128,7 @@ void func_15030468(void) {
             }
             if (node->field_34 != NULL || node->field_48 != NULL) {
                 if (*(s32 *)((u8 *)actor + 0x1D4) != 0) {
-                    if (node->child != 0) {
+                    if (node->child) {
                         parent = coreNodeFind(actor, node->child, 0);
                         if (parent == NULL) {
                             func_15030158(node, 0);
@@ -143,8 +143,8 @@ void func_15030468(void) {
                         src = mtxD;
                         if (parent->field_48 != NULL) {
                             matrix += node->childOffset << 6;
-                            dst = mtxD;
                             func_151EFEB8(mtxD, matrix);
+                            dst = (s32)mtxD;
                         } else {
                             func_151EFEB8(mtxD, matrix);
                         }
@@ -152,7 +152,8 @@ void func_15030468(void) {
                         src = (f32 (*)[4])(*(s32 *)((u8 *)actor + 0x1D4) + (node->index << 6));
                     }
                     if (node->field_34 != NULL) {
-                        dst = (u8 *)node->field_34 + (drawBufferIndex << 6);
+                        dst = (s32)node->field_34;
+                        dst += drawBufferIndex << 6;
                         if (node->field_44 != NULL) {
                             for (i = 0; i < 3; i++) {
                                 inv = 1.0f / sqrtf(src[i][0] * src[i][0] + src[i][1] * src[i][1] + src[i][2] * src[i][2]);
@@ -163,7 +164,7 @@ void func_15030468(void) {
                                 mtxA[3][i] = src[3][i];
                             }
                             mtxA[3][3] = 1.0f;
-                            func_150A9B0C(mtxB, node->field_44[3], node->field_44[4], *(s32 *)&node->field_44[5],
+                            func_150A9B0C(mtxB, node->field_44[3], node->field_44[4], node->field_44[5],
                                           node->scale, node->scale, node->scale);
                             mtxB[3][0] = node->field_44[0];
                             mtxB[3][1] = node->field_44[1];
@@ -176,11 +177,11 @@ void func_15030468(void) {
                             func_150A7790(mtxC, dst);
                         } else if (node->field_16 == 4) {
                             for (i = 0; i < 3; i++) {
-                                len = sqrtf(src[i][0] * src[i][0] + src[i][1] * src[i][1] + src[i][2] * src[i][2]);
+                                inv = sqrtf(src[i][0] * src[i][0] + src[i][1] * src[i][1] + src[i][2] * src[i][2]);
                                 if (i == 1) {
-                                    inv = node->scale / len;
+                                    inv = node->scale / inv;
                                 } else {
-                                    inv = node->scale / len;
+                                    inv = node->scale / inv;
                                 }
                                 for (j = 0; j < 3; j++) {
                                     mtxA[i][j] = src[i][j] * inv;
@@ -218,33 +219,33 @@ void func_15030468(void) {
                     }
                 } else {
                     src = NULL;
-                    dst = NULL;
+                    dst = 0;
                 }
             }
             if (node->field_48 != NULL) {
                 if (node->field_34 != NULL) {
-                    ((void **)&node->field_48->matrix0)[drawBufferIndex] = dst;
+                    ((s32 *)&node->field_48->matrix0)[drawBufferIndex] = dst;
                 } else {
                     ((s32 *)&node->field_48->matrix0)[drawBufferIndex] = (s32)src;
                 }
                 func_1503F4B0(node->field_48);
             }
             if (node->x != 0) {
-                kill = 1;
+                unmatched = 1;
                 for (i = 0; i < 3; i++) {
                     if ((&node->x)[i] != 0 && actor->animationIndex.uh == (&node->x)[i]) {
-                        kill = 0;
+                        unmatched = 0;
                         break;
                     }
                 }
-                if (kill) {
+                if (unmatched) {
                     func_15030158(node, 0);
                     node = next;
                     continue;
                 }
             }
             if (node->field_1C != 0xFFFF) {
-                if (node->field_1C != 0) {
+                if (node->field_1C) {
                     if (frameTicks < node->field_1C) {
                         node->field_1C -= frameTicks;
                     } else {
