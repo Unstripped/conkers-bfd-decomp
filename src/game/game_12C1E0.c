@@ -18,7 +18,7 @@ void func_150FF2AC(void *, void *, void *, void *);
 void func_150FF2D4(u8 *, void *, f32 *, void *, void *, f32 *, s32, s32,
                   s32, s32, s32, s32, f32 *, f32 *, s32);
 void func_150FF474(void *, void *, u8, s32);
-void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
+void func_151D4408(void *, void *, s32, void *, f32, u8, s32);
 void func_151D5148(void *);
 void *func_151C229C(f32 *, f32 *, s32, s32, u8, s32, f32, f32, f32, f32, f32, u8, f32 *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
 extern f32 D_800A2110;
@@ -125,7 +125,6 @@ void func_150FF2AC(void *, void *, void *, void *);
 void func_150FF2D4(u8 *, void *, f32 *, void *, void *, f32 *, s32, s32,
                     s32, s32, s32, s32, f32 *, f32 *, s32);
 void func_150FF474(void *, void *, u8, s32);
-void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
 void func_151D5148(void *);
 void func_150F7470(f32 *, f32 *, s32, s32, u8, s32, f32, f32, f32, void *, u8, u8, u8, u8, s32, s8, s32, u8, u8, s32);
 extern f32 D_800A2114, D_800A2118;
@@ -288,7 +287,7 @@ s32 func_150FF6B4(void *arg0, s32 arg1, s32 arg2) {
 extern u8 D_800A205C;
 extern u8 D_800A2068;
 extern u8 D_800A2074;
-extern u8 D_800A2080;
+extern f32 D_800A2080[2][6][3];
 
 s32 func_150FF6E0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, s32 arg6) {
     u8 i;
@@ -302,8 +301,8 @@ s32 func_150FF6E0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, vo
     input[2] = &D_800A2074;
     input[3] = &D_800A205C;
     for (i = 0; i < 6; i++) {
-        input[i + 4] = ((f32 (*)[6][3])&D_800A2080)[variant][i];
-        output[i + 4] = (void *)((u32)i * 12 + (u32)arg0);
+        input[i + 4] = D_800A2080[variant][i];
+        output[i + 4] = i + (Vec3f *)arg0;
     }
     output[0] = arg1;
     output[1] = arg2;

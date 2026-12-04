@@ -1523,7 +1523,7 @@ void func_15136F50(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2, u8 arg3, u8 arg4, s32 
             velocity.y = (direction.y * 100.0f + right.y * cosv + up.y * sinv) * scale;
             velocity.z = (direction.z * 100.0f + right.z * cosv + up.z * sinv) * scale;
             func_151DB5D0(arg3, &end, &velocity.x, randomUnitFloat() * 80.0f + 120.0f, 1.033618f, 0.959544f,
-                          randomUnitFloat() * 0, randomU32() % 31U + 0x1E, randomU32() % 156U + 0x64, 0x2E, 5, 0,
+                          randomUnitFloat() * 0, randomU32() % 31U + 0x1E, randomU32() % 156U + 0x64, 0x2E, 5, 0, // ORIG: mul.s by a materialised 0.0f at 0x151371B4 (mtc1 zero at 0x151371A8), product stored as the 7th argument at 0x151371E0
                           arg4, arg5);
         }
     }
