@@ -225,7 +225,7 @@ u32 recordCreate(u32, s32, s32, s16, s16, s16, s32, u8, s32);
 u32 recordCreateScatter(s16, u8, s32, s32, u32, s16 **);
 #endif
 #ifndef PROTO_SKIP_recordCreatePattern
-u32 recordCreatePattern(s16, s32, s32, s32, u32, s16 **);
+u32 recordCreatePattern(s16, u8, s32, s32, u32, s16 **);
 #endif
 #ifndef PROTO_SKIP_recordCreateWithSound
 u32 recordCreateWithSound(s16, u8, s32, s32, u32, s16 **);

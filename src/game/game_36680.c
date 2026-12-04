@@ -745,7 +745,7 @@ extern Game36680RecordHeader *levelSettings;
 s32 func_151EF610(void);
 
 u32 recordCreate(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
-                  s16 posZ, s32 jitter, u8 alpha, s32 arg8) {
+                  s16 posZ, s32 jitter, u8 alpha, s32 frameParity) {
     s16 scale;
 
     if (recordIndex >= levelSettings->count - 1) {
@@ -756,7 +756,7 @@ u32 recordCreate(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
     recordTable[recordIndex].z = posZ;
     if (slotFrameCount[slot] >= 2) {
         if ((1 << slot) & slotAlternateFrameMask) {
-            recordTable[recordIndex].frame = (slot << 2) + (arg8 & 1);
+            recordTable[recordIndex].frame = (slot << 2) + (frameParity & 1);
         } else {
             recordTable[recordIndex].frame = (recordIndex & 3) + (slot << 2);
         }
@@ -767,7 +767,7 @@ u32 recordCreate(u32 recordIndex, s32 slot, s32 typeBits, s16 posX, s16 posY,
     recordTable[recordIndex].alpha = alpha;
     recordTable[recordIndex].resource = slotResourceId[slot];
     if (jitter != 0) {
-        scale = func_151EF610() % jitter + jitter - jitter + 0x100; // FAKE: no-op + arg6 - arg6 renumbers the sum so uopt keeps the target's operand order and registers (natural form 143, no variants.py recipe below 149)
+        scale = func_151EF610() % jitter + jitter - jitter + 0x100; // ORIG: the target adds jitter to the remainder and subtracts it again (addu t2,t8,a3 at 0x1500B07C, subu a0,t2,a3 at 0x1500B084) before the 0x100 bias
         recordTable[recordIndex].scaleX = (slotSpriteSize[slot][0] * scale) >> 10;
         if (recordResourceInfo[slotResourceId[slot]].flags & 4) {
             scale = scale + (func_151EF610() % jitter) * 4;
@@ -813,11 +813,11 @@ typedef struct {
 } Game36680Triangle;
 
 void func_15049350(Game36680Triangle);
-extern u8 recordPlacementPatterns[];
+extern f32 *recordPlacementPatterns[];
 extern u16 slotAlternateFrameParity;
 extern f32 trianglePlaneNormalX, trianglePlaneNormalY, trianglePlaneNormalZ, trianglePlaneOffset;
 
-u32 recordCreatePattern(s16 patternIndex, s32 alphaWord, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
+u32 recordCreatePattern(s16 patternIndex, u8 alpha, s32 slot, s32 typeBits, u32 recordIndex, s16 **corners) {
     f32 centerX;
     f32 centerY;
     f32 centerZ;
@@ -839,16 +839,16 @@ u32 recordCreatePattern(s16 patternIndex, s32 alphaWord, s32 slot, s32 typeBits,
         centerZ += triangle.points[index].z / 3.0f;
     }
     func_15049350(triangle);
-    for (index = 1; index <= ((f32 **)recordPlacementPatterns)[patternIndex][0] * 2;) {
-        x = ((f32 **)recordPlacementPatterns)[patternIndex][index++] + centerX;
-        z = ((f32 **)recordPlacementPatterns)[patternIndex][index++] + centerZ;
+    for (index = 1; index <= recordPlacementPatterns[patternIndex][0] * 2;) {
+        x = recordPlacementPatterns[patternIndex][index++] + centerX;
+        z = recordPlacementPatterns[patternIndex][index++] + centerZ;
         if (trianglePlaneNormalY != 0.0f) {
             y = (trianglePlaneOffset - trianglePlaneNormalX * x - trianglePlaneNormalZ * z) / trianglePlaneNormalY;
         } else {
             y = centerY;
         }
-        recordIndex = recordCreate(recordIndex, slot, typeBits, (s16)(s32)x, (s32)y, (s32)z,
-                            0x80, ((u8 *)&alphaWord)[3], (s32)slotAlternateFrameParity >> slot);
+        recordIndex = recordCreate(recordIndex, slot, typeBits, x, y, z,
+                            0x80, alpha, slotAlternateFrameParity >> slot);
     }
     slotAlternateFrameParity ^= 1 << slot;
     return recordIndex;

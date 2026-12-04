@@ -316,7 +316,7 @@ s32 func_151A37C0(Game1D0840TimedObject *object) {
         zStep = dz * inverse;
         valueStep = range * inverse;
         do {
-            extern u32 randomU32(); // FAKE: loop-head scope stops as1 copying the head into a bc1tl slot
+            extern u32 randomU32();
 
             entry = &entries[object->head];
             entry->position = point;
@@ -594,24 +594,25 @@ typedef struct Game1D0840DripPacket {
 void func_151A4590(void *owner, u8 tag) {
     Game1D0840DripPacket packet;
 
-    if (0 != owner) { // FAKE: subject-last test (0 != owner) steers the branch operand order
-        packet.target[0] = 0;
-        packet.target[1] = 0;
-        packet.ownerId = *(u8 *)((u8 *)owner + 0x3B);
-        packet.offsetX = 0.0f;
-        packet.offsetY = 0.0f;
-        packet.offsetZ = 0.0f;
-        packet.transformIndex = 1;
-        packet.radius = D_800A8D5C;
-        packet.lifetime = 0x64;
-        packet.flags = 0xA;
-        packet.emitter = 1;
-        packet.callback = -1;
-        packet.pad2D = 0;
-        packet.owner = owner;
-        packet.rate = 3.0f;
-        bloodDripCreate(&packet, 0, tag, 0);
+    if (owner == NULL) {
+        return;
     }
+    packet.target[0] = 0;
+    packet.target[1] = 0;
+    packet.ownerId = ((u8 *)owner)[0x3B];
+    packet.offsetX = 0.0f;
+    packet.offsetY = 0.0f;
+    packet.offsetZ = 0.0f;
+    packet.transformIndex = 1;
+    packet.radius = D_800A8D5C;
+    packet.lifetime = 0x64;
+    packet.flags = 0xA;
+    packet.emitter = 1;
+    packet.callback = -1;
+    packet.pad2D = 0;
+    packet.owner = owner;
+    packet.rate = 3.0f;
+    bloodDripCreate(&packet, 0, tag, 0);
 }
 typedef struct Game1D0840Node {
     u8 pad0;
