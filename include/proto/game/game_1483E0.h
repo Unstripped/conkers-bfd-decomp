@@ -3,6 +3,7 @@
 #define PROTO_GAME_GAME_1483E0_H
 #include "types.h"
 struct D8BNPulseMesh;
+struct D9AQBobObject;
 struct Game1483E0Mesh;
 struct Game1483E0Mover;
 struct Game1483E0Rotation;
@@ -55,5 +56,8 @@ void func_1511DBC4(void *);
 #endif
 #ifndef PROTO_SKIP_func_1511DD98
 void func_1511DD98(u8 *, u8 *);
+#endif
+#ifndef PROTO_SKIP_func_1511DF6C
+void func_1511DF6C(struct D9AQBobObject *);
 #endif
 #endif
