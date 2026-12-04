@@ -15,7 +15,7 @@ typedef struct {
 extern Mp3TextTransport D_800427A0;
 s32 func_85043BB8(Mp3TextTransport *, s32 *, s32);
 
-void func_80012560(s32 unused, u8 *text, s32 length) {
+void mp3TextTransportWrite(s32 unused, u8 *text, s32 length) {
     func_85043BB8(&D_800427A0, (s32 *)text, length);
 }
 void func_85016170(s32);
@@ -24,7 +24,7 @@ void func_851F3C1C(void (*)(s32, u8 *, s32));
 void D_10012560(s32, u8 *, s32);
 extern u8 D_800427B0[];
 
-void func_80012588(s32 arg0) {
+void mp3AdapterInit(s32 arg0) {
     func_85016170(arg0);
     func_85043A00(&D_800427A0, (s32)D_800427B0, 0x40);
     func_851F3C1C(D_10012560);
@@ -54,7 +54,7 @@ void func_851F2DFC(s32, s32);
 void func_851F2E4C(s32, s32);
 extern s16 mp3ClipId;
 
-void func_8001263C(s32 clipId, s32 volume, s32 pan) {
+void mp3ClipStart(s32 clipId, s32 volume, s32 pan) {
     void *resource;
     s32 size;
 
@@ -74,7 +74,7 @@ void func_8001263C(s32 clipId, s32 volume, s32 pan) {
 }
 s32 func_85043CA4(Mp3TextTransport *, u8 *, s32);
 
-s32 func_800126E8(u8 *text, s32 capacity) {
+s32 mp3TextTransportRead(u8 *text, s32 capacity) {
     return func_85043CA4(&D_800427A0, text, capacity);
 }
 typedef struct {
@@ -88,19 +88,19 @@ typedef struct {
 
 s32 soundListenerPanVolume(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
 
-s32 func_80012718(u16 clipId, u8 *actor, s32 arg2, s16 nearDistance, s32 farDistance) {
+s32 mp3ClipStartAtActor(u16 clipId, u8 *actor, s32 arg2, s16 nearDistance, s32 farDistance) {
     s32 pan;
     s32 volume;
     s32 spatial;
 
     if (((Mp3SpatialState *)actor)->field318 != 0) {
-        func_8001263C(clipId, arg2, 0x40);
+        mp3ClipStart(clipId, arg2, 0x40);
     } else {
         soundListenerPanVolume((s32)((Mp3SpatialState *)actor)->x,
                      (s32)((Mp3SpatialState *)actor)->y,
                      (s32)((Mp3SpatialState *)actor)->z,
                      arg2, (u16)farDistance, nearDistance, &pan, &volume, &spatial);
-        func_8001263C(clipId, volume, pan);
+        mp3ClipStart(clipId, volume, pan);
     }
     return 1;
 }

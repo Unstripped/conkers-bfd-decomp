@@ -53,8 +53,8 @@ s32 soundRecordFindByCallback(void *, void *, s32);
 #ifndef PROTO_SKIP_soundRecordSetVolumeAndPitch
 void soundRecordSetVolumeAndPitch(void *, void *, s32, s32, s32);
 #endif
-#ifndef PROTO_SKIP_func_800100E0
-void func_800100E0(void *, void *, s32, void *, void *, s32);
+#ifndef PROTO_SKIP_soundRecordReplaceKey
+void soundRecordReplaceKey(void *, void *, s32, void *, void *, s32);
 #endif
 #ifndef PROTO_SKIP_soundOwnerPlaySecondary
 s32 soundOwnerPlaySecondary(u16, void *, u32, s16, u16);
@@ -62,14 +62,14 @@ s32 soundOwnerPlaySecondary(u16, void *, u32, s16, u16);
 #ifndef PROTO_SKIP_soundStart
 u16 soundStart(u16, s32, u16, u8, s16, u8, u8);
 #endif
-#ifndef PROTO_SKIP_func_80010E78
-u16 func_80010E78(u16, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_soundStartAtPosition
+u16 soundStartAtPosition(u16, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_soundStartNew
 s32 soundStartNew();
 #endif
-#ifndef PROTO_SKIP_func_80010F88
-s32 func_80010F88(s32, u16, s16, u8, s32, s32, s32, s32, s32, s32);
+#ifndef PROTO_SKIP_soundStartNewAtPosition
+s32 soundStartNewAtPosition(s32, u16, s16, u8, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_soundHandleRelease
 void soundHandleRelease(u16);

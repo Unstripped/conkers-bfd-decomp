@@ -5,7 +5,7 @@
  * Boundary evidence: docs/evidence/boundaries/main/main_sound_record_family_boundary.md
  *
  * TODO: Implement these source-unit functions:
- * - func_80010630
+ * - soundOwnerPlayUntracked
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -22,7 +22,7 @@ u32 func_850ADA20(void);
 extern u8 D_800CC37D;
 extern s32 frameTicks;
 
-s32 func_8000EB00(SoundRandomState *state, s32 unusedA, s32 *volume,
+s32 soundRecordCallbackRandomRepeat(SoundRandomState *state, s32 unusedA, s32 *volume,
                  s32 *pan, s32 unusedB, s32 unusedC, s16 *sound) {
     if (state->handle != 0) {
         state->handle = 0;
@@ -171,9 +171,9 @@ s32 soundRecordCallbackDelayedSecondary(SoundQueuedState *state, s32 unusedA, s3
     return 0;
 }
 
-void func_80010630(u16, SoundOwnerState *, s32, s16, u16);
+void soundOwnerPlayUntracked(u16, SoundOwnerState *, s32, s16, u16);
 
-s32 func_8000EDA0(SoundQueuedState *state, s32 unusedA, s32 unusedB,
+s32 soundRecordCallbackDelayedUntracked(SoundQueuedState *state, s32 unusedA, s32 unusedB,
                  s32 unusedC, s32 unusedD, s32 unusedE, u16 *sound) {
     s32 remaining = (s16)state->packed;
     u16 value = *sound;
@@ -186,7 +186,7 @@ s32 func_8000EDA0(SoundQueuedState *state, s32 unusedA, s32 unusedB,
     remaining = (s16)(remaining - frameTicks);
     if (remaining <= 0) {
         state->field0 = *sound = state->packed >> 16;
-        func_80010630(*sound, state->owner, state->valueC,
+        soundOwnerPlayUntracked(*sound, state->owner, state->valueC,
                       state->fieldA, state->field8);
         return 1;
     }
@@ -265,7 +265,7 @@ typedef struct {
     u16 *ids;
 } SoundListRecord;
 
-s32 func_8000EFB4(SoundListRecord *record, s32 unusedA, s32 *volume,
+s32 soundRecordCallbackFollowOwnerWhileAnimation(SoundListRecord *record, s32 unusedA, s32 *volume,
                   u8 *pan, s32 unusedB, s32 *mix, u16 *sound) {
     SoundOwnerState *owner = record->owner;
     s32 value;
@@ -726,7 +726,7 @@ void soundRecordSetVolumeAndPitch(void *callback, void *owner, s32 key, s32 valu
         }
     }
 }
-void func_800100E0(void *callback, void *owner, s32 key,
+void soundRecordReplaceKey(void *callback, void *owner, s32 key,
                   void *newCallback, void *newOwner, s32 newKey) {
     s32 index;
 
@@ -832,7 +832,7 @@ s32 soundOwnerPlaySecondary(u16 sound, void *arg1, u32 volume,
 }
 extern u8 D_1000ECCC[];
 
-void func_80010558(u16 sound, SoundOwnerState *owner, s32 volume,
+void soundOwnerPlaySecondaryDelayed(u16 sound, SoundOwnerState *owner, s32 volume,
                   s16 nearDistance, u16 farDistance, s32 delay) {
     if (delay <= 0) {
         soundOwnerPlaySecondary(sound, owner, volume, nearDistance, farDistance);
@@ -844,7 +844,7 @@ void func_80010558(u16 sound, SoundOwnerState *owner, s32 volume,
                   delay, (s32)owner, 0, 0);
 }
 
-void func_80010630(u16 sound, SoundOwnerState *owner, s32 volume,
+void soundOwnerPlayUntracked(u16 sound, SoundOwnerState *owner, s32 volume,
                   s16 nearDistance, u16 farDistance) {
     if (volume && volume && volume) {} // FAKE: three dead reads lift volume's savings past the new s-register first-use cost (s1)
     if (owner->field0 != 0) {
@@ -863,10 +863,10 @@ void func_80010630(u16 sound, SoundOwnerState *owner, s32 volume,
 }
 extern u8 D_1000EDA0[];
 
-void func_80010720(u16 sound, SoundOwnerState *owner, s32 volume,
+void soundOwnerPlayUntrackedDelayed(u16 sound, SoundOwnerState *owner, s32 volume,
                   s16 nearDistance, u16 farDistance, s32 delay) {
     if (delay <= 0) {
-        func_80010630(sound, owner, volume, nearDistance, farDistance);
+        soundOwnerPlayUntracked(sound, owner, volume, nearDistance, farDistance);
         return;
     }
     soundRecordCreate(sound, (s16)(s32)owner->field14,
@@ -1033,7 +1033,7 @@ u16 soundStart(u16 handle, s32 sound, u16 volume, u8 pan,
     return result;
 }
 
-u16 func_80010E78(u16 handle, s32 sound, u16 baseVolume, s32 cents, s32 mix,
+u16 soundStartAtPosition(u16 handle, s32 sound, u16 baseVolume, s32 cents, s32 mix,
                  s32 unused, s32 x, s32 y, s32 z, s32 nearDistance, s32 farDistance) {
     s32 value;
     u32 volume;
@@ -1059,9 +1059,9 @@ u8 mix;
                         cents, mix, defaultSoundBus);
 }
 
-s32 func_80010F88(s32 sound, u16 volume, s16 cents, u8 mix, s32 unused,
+s32 soundStartNewAtPosition(s32 sound, u16 volume, s16 cents, u8 mix, s32 unused,
                  s32 x, s32 y, s32 z, s32 nearDistance, s32 farDistance) {
-    return func_80010E78(0, sound, volume, cents, mix, unused,
+    return soundStartAtPosition(0, sound, volume, cents, mix, unused,
                         (s16)x, (s16)y, (s16)z, (s16)nearDistance, (s16)farDistance);
 }
 typedef struct {
@@ -1071,7 +1071,7 @@ typedef struct {
 
 extern SoundOwnerScale *modelInfoTable[];
 
-s32 func_80010FFC(u16 handle, s32 sound, u16 volume, s16 cents,
+s32 soundStartForOwner(u16 handle, s32 sound, u16 volume, s16 cents,
                   u8 mix, SoundOwnerState *owner) {
     f32 scale;
 
@@ -1095,7 +1095,7 @@ s32 func_80010FFC(u16 handle, s32 sound, u16 volume, s16 cents,
         } else {
             scale *= 0.00390625f;
         }
-        handle = func_80010E78(handle, sound, volume, cents,
+        handle = soundStartAtPosition(handle, sound, volume, cents,
                               mix, 0, (s32)owner->field14,
                               (s32)owner->field18, (s32)owner->field1C,
                               0x1F4, (s32)(2000.0f * scale) + 0x1F5);

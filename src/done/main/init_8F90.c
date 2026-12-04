@@ -120,7 +120,7 @@ typedef struct {
     s32 values[2][66];
 } AudioEffectParameters;
 
-void func_80012588(s32);
+void mp3AdapterInit(s32);
 void *func_80012844(u8 *, s32, AudioHeap *, s32, s32);
 void func_80018DA0(void *, AudioDriverConfig *);
 void func_80022A60(ThreadState *);
@@ -176,7 +176,7 @@ void audioDriverInit(AudioDriverConfig *c, s32 pri, AudioDeviceConfig *amc) {
     u32 i;
     f32 fsize;
 
-    func_80012588((s32)&audioHeap);
+    mp3AdapterInit((s32)&audioHeap);
     c->dma = D_10009980;
     c->outputRate = func_800263D0(amc->frequency);
     c->fetch = D_10009FFC;
