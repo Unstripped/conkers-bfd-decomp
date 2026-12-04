@@ -1,5 +1,6 @@
-// func_150642AC (src/game/game_90840.c): stage 5: full=123 text=121 reloc=2 shape=14; D9U first pass. Frame 0x70/s0/insn count 445 match. Levers found: explicit 'default: break;' after case 11 (keeps the b-to-join block), double literal 'speed = 1.0;' in the final field_84/field_4E arm (target materialises lui/mtc1 there instead of mov.s from the f18 1.0 constant), case order 1..6/8,9,10,12,11, unk2E4 hi/lo as s32 locals. Remaining: case 1 regs (target lw a1 packed; sra t3,a1/sll t4/sra a0 high; sll t6,a1/sra a1 low = expression-into-temps-then-move, mine pushes the first op into a0 and keeps the CSE load in v0) -> ugen ring 3 temps behind for the rest of the function; f-reload order after func_1505A250; mtx/matrices in a0/v1 swapped (case 5). jtbl_800997A0_game (12 words) owned by the switch.
-/* D9U draft: Game90840Player below is the file's struct with pads split for the fields this function uses. */
+// func_150642AC (src/game/game_90840.c): stage 6 -> TEXT match (D9Y): full=2 text=0 reloc=2 shape=2 (reloc = own .rodata jtbl_800997A0_game, 12 words, needs the lead's rodata placement). Rules: case 1 locals high/low block-scoped in case 1 { } (.bgnb/.endb = as1 barriers: li a2,255 stays first, sh 0x76 before the b; as1probe scan: label at both edges); offsetX/Z/Y block-scoped inside if (dist < 1000.0f) (frame words below dist; .endb puts t0/f16 reloads before the 1.0f remat); case 5 mtx assigned inside if (other->matrices != NULL) (mtx defined before the test gave mtx 1.0 adjsave < matrices 3.0 so matrices took v1). actorStartAnimation u16 declaration lever breaks func_15064A14 and func_15064B94 (andi a1 -> move a1): kept s32 + anim & 0xFFFF.
+/* D9Y draft (TEXT match; own rodata jtbl_800997A0_game pending placement). Game90840Player below is the
+ * file's struct with pads split for the fields this function uses (D9U), applied in the D9Y copy. */
 typedef struct Game90840Player {
     /* 0x000 */ u8 pad0[8];
     /* 0x008 */ s16 field_8;
@@ -78,25 +79,20 @@ struct127 *findActorById(s32);
 void actorPlaySound(s32, void *);
 void func_1505A250(f32, f32, f32, f32 *, f32 *);
 
-typedef struct D9UMtx {
+typedef struct D9YMtx {
     s16 i[4][4];
     u16 f[4][4];
-} D9UMtx;
+} D9YMtx;
 
 void func_150642AC(struct127 *actor, s32 flags, f32 arg2, s32 arg3, s32 arg4) {
     s32 anim;
     f32 speed;
     f32 startFrame;
     struct127 *other;
-    D9UMtx *mtx;
+    D9YMtx *mtx;
     f32 deltaX;
     f32 deltaZ;
     f32 dist;
-    s32 high;
-    s32 low;
-    f32 offsetX;
-    f32 offsetZ;
-    f32 offsetY;
 
     startFrame = 4.0f;
     anim = 0;
@@ -107,9 +103,12 @@ void func_150642AC(struct127 *actor, s32 flags, f32 arg2, s32 arg3, s32 arg4) {
     }
     if (((Game90840Player *)actor->playerData)->field_7B != 0) {
         switch (((Game90840Player *)actor->playerData)->field_7B) {
-        case 1:
-            high = (s16)(actor->unk2E4 >> 16);
-            low = (s16)actor->unk2E4;
+        case 1: {
+            s32 high;
+            s32 low;
+
+            high = (s16)((actor->unk2E4 >> 16) & 0xFFFF);
+            low = (s16)(actor->unk2E4 & 0xFFFF);
             actor->unk83 = 0xFF;
             actor->disable_run = 0xFF;
             actor->animationIndex.uh = 0;
@@ -117,8 +116,8 @@ void func_150642AC(struct127 *actor, s32 flags, f32 arg2, s32 arg3, s32 arg4) {
             ((Game90840Player *)actor->playerData)->field_28 = high;
             ((Game90840Player *)actor->playerData)->field_2C = low;
             anim = 0x96;
-            actor->movingAngle = actor->unk2E8;
-            break;
+            actor->movingAngle = actor->unk2E8 & 0xFFFF;
+        } break;
         case 2:
             speed = D_800997D0;
             anim = 0xDD;
@@ -164,8 +163,8 @@ void func_150642AC(struct127 *actor, s32 flags, f32 arg2, s32 arg3, s32 arg4) {
                 other->unk2E4 = 100;
             }
             if (other->unk2E4 >= 100) {
-                mtx = &((D9UMtx *)other->matrices)[5];
                 if (other->matrices != NULL) {
+                    mtx = &((D9YMtx *)other->matrices)[5];
                     actor->y_position = mtx->i[3][1] + 20;
                 }
             }
@@ -215,6 +214,10 @@ void func_150642AC(struct127 *actor, s32 flags, f32 arg2, s32 arg3, s32 arg4) {
             deltaZ = actor->z_position - 100.0f;
             dist = sqrtf(deltaX * deltaX + deltaZ * deltaZ);
             if (dist < 1000.0f) {
+                f32 offsetX;
+                f32 offsetZ;
+                f32 offsetY;
+
                 computeDirectionOffset(yawFromXZDelta(-deltaX, deltaZ, 0), 20.0f, 0.0f,
                                        &offsetX, &offsetZ, &offsetY);
                 func_1505A250(offsetX, offsetZ, (1200.0f - dist) * D_800997D8,
@@ -280,6 +283,6 @@ void func_150642AC(struct127 *actor, s32 flags, f32 arg2, s32 arg3, s32 arg4) {
         }
     }
     if (anim != 0 && anim != 0x3E7 && arg3 == 0) {
-        actorStartAnimation(actor, (u16)anim, speed, startFrame, 0.0f, 0.0f, 0);
+        actorStartAnimation(actor, anim & 0xFFFF, speed, startFrame, 0.0f, 0.0f, 0);
     }
 }
