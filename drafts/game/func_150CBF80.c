@@ -1,4 +1,4 @@
-// func_150CBF80 (src/game/game_F9430.c): stage 5: full=10 text=10 reloc=0 shape=9; D9Q: nested scopes, size local, if/else ground test, flags after position[]; remaining only the desc-block schedule (addiu a0/sp+112 vs t8 copy order, li t9 25, mtc1 zero)
+// func_150CBF80 (src/game/game_F9430.c): stage 6: full=2 text=0 reloc=2 shape=2; TEXT-MATCHED in D9Q copy with literals 13.900001f (D_800A06C4) and 70.6f (D_800A06C8); object .rodata 415e6667 428d3333 + file pool; lead places split (0,8)@0x800A06C4, (8,0xC)@0x800A06D0
 void collisionHitFromState(Game71820Hit *, void *);
 void matrixTransformOffset(f32 *, f32 *, s32);
 s32 collisionFindGround(f32 *, u16, f32, Game71820Hit *);
@@ -77,8 +77,6 @@ typedef struct D9QRadialDesc {
 
 void *func_150C88D0(D9QRadialDesc *, s32, u8, s32);
 extern D9QSplashType D_800A0640[];
-extern f32 D_800A06C4;
-extern f32 D_800A06C8;
 
 void func_150CBF80(struct127 *actor, u8 type, s32 arg2, u8 arg3) {
     Vec3f pos;
@@ -118,10 +116,6 @@ void func_150CBF80(struct127 *actor, u8 type, s32 arg2, u8 arg3) {
             void *result;
             s16 colors[4][5];
             s16 count;
-            D9QRadialDesc desc;
-            f32 size;
-            s32 pad;
-            u8 rgb[3];
 
             colors[0][0] = r;
             colors[0][1] = g;
@@ -177,27 +171,35 @@ void func_150CBF80(struct127 *actor, u8 type, s32 arg2, u8 arg3) {
             count = (randomU32() % 1U) + 0x29;
             func_1514C678(pos.x, pos.y, pos.z, (randomUnitFloat() * 50.0f) + 80.0f, 0, 0xFF, count, 0x11, 0, 0.0f, 0,
                           arg3);
-            size = D_800A06C4;
-            desc.position = pos;
-            desc.flags = 1;
-            desc.checkCallback = -1;
-            desc.speed = D_800A06C8;
-            desc.count = 0xC;
-            desc.remaining = 0x28;
-            desc.growUntil = 0x1E;
-            desc.growRate = size / (desc.remaining - desc.growUntil);
-            desc.shrinkFrom = 0x19;
-            desc.shrinkRate = size / desc.shrinkFrom;
-            desc.emissionRate = 0.0f;
-            desc.emitCallback = -1;
-            desc.updateCallback = -1;
-            func_150C88D0(&desc, 0, 0xFF, 1);
-            count = (randomU32() % 14U) + 0xF;
-            rgb[0] = r;
-            rgb[1] = g;
-            rgb[2] = b;
-            func_1514C678(pos.x, pos.y, pos.z, (randomUnitFloat() * 70.0f) + 70.0f, 0, 0xFF, count, 0x12, 0, 0.0f, (s32)rgb,
-                          arg3);
+            {
+                D9QRadialDesc desc;
+                s32 pad[2];
+
+                desc.position = pos;
+                desc.flags = 1;
+                desc.checkCallback = -1;
+                desc.speed = 70.6f;
+                desc.count = 0xC;
+                desc.remaining = 0x28;
+                desc.growUntil = 0x1E;
+                desc.growRate = 13.900001f / (desc.remaining - desc.growUntil);
+                desc.shrinkFrom = 0x19;
+                desc.shrinkRate = 13.900001f / desc.shrinkFrom;
+                desc.emissionRate = 0.0f;
+                desc.emitCallback = -1;
+                desc.updateCallback = -1;
+                func_150C88D0(&desc, 0, 0xFF, 1);
+            }
+            {
+                u8 rgb[3];
+
+                count = (randomU32() % 14U) + 0xF;
+                rgb[0] = r;
+                rgb[1] = g;
+                rgb[2] = b;
+                func_1514C678(pos.x, pos.y, pos.z, (randomUnitFloat() * 70.0f) + 70.0f, 0, 0xFF, count, 0x12, 0, 0.0f, (s32)rgb,
+                              arg3);
+            }
             func_151D5404(&pos, 500.0f, 5000.0f, 0.0002f, 0xC, 0xF, 0xFF, 0);
         }
     }
