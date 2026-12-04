@@ -13,13 +13,13 @@ void effectOwnerLinkMessage(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_150C09B0(s32 arg0, s32 arg1, u8 arg2) {
     effectOwnerLinkMessage(arg1, (s32) arg2, arg0 + 0x20, arg0 + 0x24, arg0);
 }
-void func_150C09F0(void *arg0) {
-    func_150C0A48(arg0);
-    effectNodeDestroyDefault(arg0);
+void func_150C09F0(void *emitter) {
+    func_150C0A48(emitter);
+    effectNodeDestroyDefault(emitter);
 }
-void func_150C0A1C(void *arg0) {
-    func_150C0A48(arg0);
-    effectNodeFree(arg0);
+void func_150C0A1C(void *emitter) {
+    func_150C0A48(emitter);
+    effectNodeFree(emitter);
 }
 typedef struct {
     void *resource;
@@ -34,13 +34,13 @@ typedef struct {
     s16 last_index;
 } GameEDE60ResourceList;
 
-void func_150C0A48(u8 *arg0) {
+void func_150C0A48(u8 *emitter) {
     GameEDE60ResourceList *list;
     GameEDE60ResourceEntry *entries;
     s32 index;
     s32 offset;
 
-    list = (GameEDE60ResourceList *)arg0;
+    list = (GameEDE60ResourceList *)emitter;
     index = list->first_index;
     if (index != -1) {
         entries = list->entries;
@@ -55,17 +55,17 @@ void func_150C0A48(u8 *arg0) {
 /* SDK memcpy alias and the matched allocator declaration. */
 void *func_10022EC0(void *, const void *, u32);
 
-void *func_150C0AC0(u8 *arg0, u8 arg1, s32 arg2) {
+void *func_150C0AC0(u8 *config, u8 arg1, s32 arg2) {
     u8 *allocated;
     s32 size;
     s16 index;
 
-    size = (*(s16 *)(arg0 + 0x14) * 8) + 0x48;
-    if (!(arg0[0x18] & 2)) {
-        if (*(s32 **)(arg0 + 8) == 0) {
+    size = (*(s16 *)(config + 0x14) * 8) + 0x48;
+    if (!(config[0x18] & 2)) {
+        if (*(s32 **)(config + 8) == 0) {
             return 0;
         }
-        if (**(s32 **)(arg0 + 8) == 0) {
+        if (**(s32 **)(config + 8) == 0) {
             return 0;
         }
     }
@@ -73,9 +73,9 @@ void *func_150C0AC0(u8 *arg0, u8 arg1, s32 arg2) {
     if (allocated == 0) {
         return 0;
     }
-    func_10022EC0(allocated + 0x18, arg0, 0x1C);
+    func_10022EC0(allocated + 0x18, config, 0x1C);
     *(u8 **)(allocated + 0x40) = allocated + 0x48;
-    if (arg0[0x18] & 2) {
+    if (config[0x18] & 2) {
         *(f32 *)(allocated + 0x34) = **(f32 **)(allocated + 0x18);
         *(f32 *)(allocated + 0x38) = *(f32 *)(*(u8 **)(allocated + 0x18) + 8);
     } else {
@@ -85,10 +85,10 @@ void *func_150C0AC0(u8 *arg0, u8 arg1, s32 arg2) {
     *(f32 *)(allocated + 0x3C) = 0.0f;
     *(s16 *)(allocated + 0x44) = -1;
     *(s16 *)(allocated + 0x46) = 0;
-    for (index = 0; index < *(s16 *)(arg0 + 0x14) - 1; index++) {
+    for (index = 0; index < *(s16 *)(config + 0x14) - 1; index++) {
         *(s16 *)(*(u8 **)(allocated + 0x40) + (index * 8) + 4) = index + 1;
     }
-    *(s16 *)(*(u8 **)(allocated + 0x40) + (*(s16 *)(arg0 + 0x14) * 8) - 4) = -1;
+    *(s16 *)(*(u8 **)(allocated + 0x40) + (*(s16 *)(config + 0x14) * 8) - 4) = -1;
     *(s32 *)(allocated + 0x10) = 1;
     *(s32 *)(allocated + 0x14) = 0;
     return allocated;
@@ -253,19 +253,19 @@ void func_150C0C38(GameEDE60Emitter *arg0) {
     }
     if (kill) effectNodeDestroy(arg0);
 }
-void func_150C1198(u8 *arg0) {
+void func_150C1198(u8 *particle) {
     GameEDE60ResourceList *list;
     s16 index;
     s16 previous;
     s32 found;
 
-    list = *(GameEDE60ResourceList **) (arg0 + 0xA8);
+    list = *(GameEDE60ResourceList **) (particle + 0xA8);
     found = 0;
     previous = -1;
     index = list->first_index;
     if (index != -1) {
         do {
-            if (arg0 == list->entries[index].resource) {
+            if (particle == list->entries[index].resource) {
                 found = 1;
             } else {
                 previous = index;
