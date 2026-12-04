@@ -22,6 +22,9 @@ s32 func_15030310(struct127 *, s32, s32);
 #ifndef PROTO_SKIP_func_150303E4
 s32 func_150303E4(struct127 *);
 #endif
+#ifndef PROTO_SKIP_func_15030468
+void func_15030468(void);
+#endif
 #ifndef PROTO_SKIP_func_15030AF4
 struct GameCoreNode *func_15030AF4(struct127 *, s32, s32, s32, s32, s32, s32, s32, s32, u16 *, s32, s32, s32);
 #endif
