@@ -250,6 +250,7 @@ count as unmatched.
 |2026-11-30b continue unit|230|53|2859/5027|
 |2026-12-01 continue unit|260|53|3077/5065|
 |2026-12-02 continue unit|254|43|3561/5176|
+|2026-12-03 continue unit|269|43|3938/5224|
 
 ## Static data
 
