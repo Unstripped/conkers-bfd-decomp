@@ -1900,7 +1900,7 @@ void actorCollideWithActors(u8 *arg0, s32 slot) {
     pickUpCandidateTag = 0;
     count = 25;
     if (self->state == 1) {
-        initialDetail = *(u8 **)(D_800CC5EC + slot * 0x32C);
+        initialDetail = (u8 *)actors[slot].playerData;
         if (initialDetail[0x4E] != 0 || initialDetail[0x27] != 0) {
             return;
         }
@@ -2305,55 +2305,55 @@ extern u8 cutsceneTrackedActorsOnly;
 extern u8 cutsceneRunsNormalActorUpdate;
 extern u16 modelAnimationCounts[];
 
-void actorStartAnimation(Game83300Actor *arg0, u16 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
+void actorStartAnimation(Game83300Actor *actor, u16 animation, f32 speed, f32 arg3, f32 startTime, f32 arg5, s32 arg6) {
     u16 *entry;
     s32 model;
     s32 count;
     Game83300Inner *inner;
 
-    model = arg0->modelIndex;
+    model = actor->modelIndex;
     if (cutsceneTrackedActorsOnly != 0) {
         if (cutsceneRunsNormalActorUpdate == 0) {
             return;
         }
-        if (cutsceneActorHasTrack(arg0) != 0) {
+        if (cutsceneActorHasTrack(actor) != 0) {
             return;
         }
     }
-    if (arg0->modelIndex == 0xFF) {
+    if (actor->modelIndex == 0xFF) {
         return;
     }
-    count = modelAnimationCounts[arg0->modelIndex];
+    count = modelAnimationCounts[actor->modelIndex];
     if (count == 0) {
         return;
     }
-    inner = arg0->field_2D0;
-    if (inner == NULL || count == 0 || arg1 >= count) {
+    inner = actor->field_2D0;
+    if (inner == NULL || count == 0 || animation >= count) {
         return;
     }
     if (modelDataTable[model] == NULL) {
-        actorResetAnimationState(arg0);
+        actorResetAnimationState(actor);
         return;
     }
-    if (arg1 >= modelAnimationCounts[model]) {
+    if (animation >= modelAnimationCounts[model]) {
         return;
     }
     entry = modelDataTable[model];
     if (*entry == 999) {
         return;
     }
-    entry = ((u16 (*)[4])entry)[arg1];
+    entry = ((u16 (*)[4])entry)[animation];
     if (*entry == 999) {
         return;
     }
     if (*entry >= 30000) {
-        actorResetAnimationState(arg0);
+        actorResetAnimationState(actor);
         return;
     }
-    if (*((u8 *)arg0 + 0x2FF) == 0) {
+    if (*((u8 *)actor + 0x2FF) == 0) {
         arg3 = 0.0f;
     }
-    func_1505E0C4(arg0, entry, (u8 *)inner, 0, 0, arg1, 0, arg2, arg3, arg4, arg5, arg6);
+    func_1505E0C4(actor, entry, (u8 *)inner, 0, 0, animation, 0, speed, arg3, startTime, arg5, arg6);
 }
 u32 actorFindAnimationIndex(s32 animationId, void *actor) {
     u32 count;
@@ -2400,11 +2400,11 @@ u8 *actorAllocateSlot(void) {
     s32 i;
     struct127 *tmp;
 
-    for (i = 0, tmp = (struct127 *)&actors; i < 25 && tmp->interaction_state != 0; i++) {
+    for (i = 0, tmp = actors; i < 25 && tmp->interaction_state != 0; i++) {
         tmp++;
     }
     if (i == 25) {
-        tmp = (struct127 *)&actors;
+        tmp = actors;
         for (i = 0; i < 25 && (tmp->interaction_state != 0x27 || tmp->matrices != NULL); i++) {
             tmp++;
         }
@@ -2413,7 +2413,7 @@ u8 *actorAllocateSlot(void) {
         }
     }
     if (i == 25) {
-        tmp = (struct127 *)&actors;
+        tmp = actors;
         for (i = 0; i < 25 && tmp->interaction_state != 0x27; i++) {
             tmp++;
         }
@@ -2429,7 +2429,7 @@ u8 *actorAllocateSlot(void) {
 }
 
 struct127 *findActorByState(s32 interactionState, s32 *indexOut) {
-    struct127 *tmp = (struct127 *)&actors;
+    struct127 *tmp = actors;
     s32 i = 0;
 
     while (i < 25 && interactionState != tmp->interaction_state) {
@@ -2443,7 +2443,7 @@ extern u8 D_800CC40F;
 extern s32 D_800CC5FC;
 
 struct127 *findActorBySpawnIndex(s32 spawnIndex) {
-    struct127 *tmp = (struct127 *)&actors;
+    struct127 *tmp = actors;
     s32 i;
 
     for (i = 0; i < 25; i++) {
@@ -2457,7 +2457,7 @@ struct127 *findActorBySpawnIndex(s32 spawnIndex) {
 extern u8 D_800CC3F7;
 
 struct127 *findActorByPlayerIndex(s32 playerIndex) {
-    struct127 *tmp = (struct127 *)&actors;
+    struct127 *tmp = actors;
     s32 i;
 
     for (i = 0; i < 25; i++) {
@@ -2471,7 +2471,7 @@ struct127 *findActorByPlayerIndex(s32 playerIndex) {
 extern u8 D_800CC2D4;
 
 struct127 *findActorById(s32 id) {
-    struct127 *tmp = (struct127 *)&actors;
+    struct127 *tmp = actors;
     s32 i;
 
     for (i = 0; i < 25; i++) {
@@ -2700,19 +2700,19 @@ void actorPlaySound(s32 arg0, Game83300DispatchState *actor) {
     actorPlayTrackedSound(arg0, actor, 0x5DC0, 0, 0x1F4, 0x9C4, 1);
 }
 
-void func_15060A9C(s32 arg0, Game83300DispatchState *actor) {
+void func_15060A9C(s32 sound, Game83300DispatchState *actor) {
     if (actor->field_318 == 0) {
-        func_10010630((u16)arg0, actor, 0x5DC0, 0x1F4, 0x9C4);
+        func_10010630((u16)sound, actor, 0x5DC0, 0x1F4, 0x9C4);
         return;
     }
-    actorPlayTrackedSound(arg0, actor, 0x5DC0, 0, 0x1F4, 0x9C4, 0);
+    actorPlayTrackedSound(sound, actor, 0x5DC0, 0, 0x1F4, 0x9C4, 0);
 }
-void func_15060B04(s32 arg0, Game83300DispatchState *actor, s32 arg2) {
+void func_15060B04(s32 sound, Game83300DispatchState *actor, s32 volume) {
     if (actor->field_318 == 0) {
-        func_10010630((u16)arg0, actor, arg2, 0x1F4, 0x9C4);
+        func_10010630((u16)sound, actor, volume, 0x1F4, 0x9C4);
         return;
     }
-    actorPlayTrackedSound(arg0, actor, (u16)arg2, 0, 0x1F4, 0x9C4, 0);
+    actorPlayTrackedSound(sound, actor, (u16)volume, 0, 0x1F4, 0x9C4, 0);
 }
 void func_10010154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
@@ -3556,9 +3556,9 @@ void actorDestroyLinkedActors(s32 actorAddr, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 25; i++) {
-        actor = &((struct127 *)actors)[i];
+        actor = &actors[i];
         if ((actor->interaction_state != 0) &&
-            (actor->linkedActorSlot == ((struct127 *)actorAddr - (struct127 *)actors) + 1) &&
+            (actor->linkedActorSlot == ((struct127 *)actorAddr - actors) + 1) &&
             (actor->playerIndex == 0xFF)) {
             actorDestroy((u8 *)actor, arg1);
         }
@@ -3811,8 +3811,8 @@ typedef struct Game83300Slot62E24 {
     u8 pad2FB[0x31];
 } Game83300Slot62E24;
 
-void func_15062E24(s32 modelIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
-                   s32 arg5, s32 arg6) {
+void func_15062E24(s32 modelIndex, s32 vertexStart, s32 vertexCount, s32 coordOffset, s32 phase,
+                   s32 textureIndex, s32 doubleSize) {
     u8 *target;
     s32 i;
     s32 width;
@@ -3829,17 +3829,17 @@ void func_15062E24(s32 modelIndex, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
             if (((Game83300Slot62E24 *)actors)[i].visible == 0) {
                 continue;
             }
-            width = *(u16 *)(modelTextureEntries[modelIndex] + (arg5 * 0xC) + 8);
-            height = *(u16 *)(modelTextureEntries[modelIndex] + (arg5 * 0xC) + 0xA);
-            if (arg6 != 0) {
+            width = *(u16 *)(modelTextureEntries[modelIndex] + (textureIndex * 0xC) + 8);
+            height = *(u16 *)(modelTextureEntries[modelIndex] + (textureIndex * 0xC) + 0xA);
+            if (doubleSize != 0) {
                 width *= 2;
                 height *= 2;
             }
             target = ((Game83300Slot62E24 *)actors)[i].buffers[drawBufferIndex];
             if (target != 0) {
-                target += arg1 * 0x10;
-                func_15094AB8((s32)target, (s32)((s32 *)modelSavedTexCoords[modelIndex] + arg3), arg2,
-                              (f32)arg4, height, width);
+                target += vertexStart * 0x10;
+                func_15094AB8((s32)target, (s32)((s32 *)modelSavedTexCoords[modelIndex] + coordOffset), vertexCount,
+                              (f32)phase, height, width);
             }
         }
     }
@@ -3937,9 +3937,9 @@ void actorRespawnInPlace(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     f32 x;
     f32 y;
     f32 z;
-    f32 b8;
-    f32 f40;
-    f32 c4;
+    f32 pitch;
+    f32 yaw;
+    f32 roll;
     s32 rot;
 
     spawnIndex = arg0->spawnIndex;
@@ -3953,20 +3953,20 @@ void actorRespawnInPlace(struct127 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     x = arg0->x_position;
     y = arg0->y_position;
     z = arg0->z_position;
-    b8 = arg0->pitchDegrees;
-    f40 = arg0->yawDegrees;
-    c4 = arg0->rollDegrees;
+    pitch = arg0->pitchDegrees;
+    yaw = arg0->yawDegrees;
+    roll = arg0->rollDegrees;
     rot = arg0->movingAngle;
-    index = ((s32)arg0 - (s32)&actors) / 812;
+    index = arg0 - actors;
     actorDestroy((u8 *)arg0, 0);
     actorSpawnFromDescriptor(ptr, spawnIndex, 0, 0, index + 1);
     arg0->camera = saved;
     arg0->x_position = x;
     arg0->y_position = y;
     arg0->z_position = z;
-    arg0->pitchDegrees = b8;
-    arg0->yawDegrees = f40;
-    arg0->rollDegrees = c4;
+    arg0->pitchDegrees = pitch;
+    arg0->yawDegrees = yaw;
+    arg0->rollDegrees = roll;
     arg0->movingAngle = rot;
     arg0->unk7A = rot;
     arg0->old_x_position = x;
