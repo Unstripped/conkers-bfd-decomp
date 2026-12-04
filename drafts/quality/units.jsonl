@@ -325,3 +325,4 @@
 {"type": "unit", "t": "2026-12-04T11:42:24Z", "unit": "2026-12-03: cleanup Polishgame124260n", "commit": "f00c00b3424c21d851a765c79bcb562627eb61f7"}
 {"type": "unit", "t": "2026-12-04T12:06:18Z", "unit": "2026-12-03: cleanup Polishgame143DE0n", "commit": "5eba9e60ec63b120dda32a2a880c8e537ea09646"}
 {"type": "unit", "t": "2026-12-04T12:19:22Z", "unit": "2026-12-03: cleanup CleanBundleGame3", "commit": "f47804ae18320dcf48e2ac805a431754e0cf75d3"}
+{"type": "unit", "t": "2026-12-04T13:07:56Z", "unit": "2026-12-03: cleanup CleanBundleGame4", "commit": "f4f9551b8589ba57cc6f8ce19f04aaf112d6ad46"}
