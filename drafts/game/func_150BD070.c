@@ -1,4 +1,4 @@
-// func_150BD070 (src/game/game_E8C10.c): stage 6: full=85 text=53 reloc=32 shape=32; frame 0x190, callee-saved, insn count (436) and schedule match; remaining text diff = ugen $t ring names only, starting at the packet.flags OR chain (target or t0,t7,s1 / ori t1 / or t4 / or t5 then li t6,t7,t8,t9,t3,t2; ours t8,t9,t3,t2 then t0,t1,t4..) and carried into loop 2 and the tail; reloc diff = 16 float literals (ROM words D_8009FEFC..D_8009FF38, see note in report). Tried: copy position grid, flags as local/two statements/if-else/ternary orders, Copy3 copy, field copy
+// func_150BD070 (src/game/game_E8C10.c): stage 6 (text-identical): full=32 text=0 reloc=32 shape=32; D9AE: ring fix = Q1799: 0xCE00 written as its five flag bits '| 0x8000 | 0x4000 | 0x800 | 0x400 | 0x200' (ugen one or per term, as1 merges them into one ori and renames the preceding '| A' or onto the run's second-to-last register, so the 4 hidden temps sit between 'ori t7,s0,7' and 'or t0,t7,s1'); remaining reloc diff = its 16 literals (object .rodata+0x50..0x8F = ROM 0x8009FEFC..0x8009FF38), needs placement: split (0x00,0x50)@0x8009FEA8 + (0x50,0x40)@0x8009FEFC, or the whole-TU lever in .scratch/D9AE/levB/game_E8C10.c (.rodata 0xB0 @0x8009FE90 ROM-exact: const u8 ids[2]={0x4C,0x4D} here, BB760 0.05f/0.01f/0.05f/0.01f/0.2f, BCFB8 1.1f)
 typedef struct GameE8C10Particle {
     f32 field0;
     f32 field4;
@@ -164,8 +164,8 @@ void func_150BD070(u8 arg0, s32 arg1) {
         packet.field20 = 7;
         packet.field24 = 1.012537f;
         packet.velocity = D_800A5480;
-        packet.flags = 7 | ((randomU32() & 1) ? 0x40 : 0) | ((randomU32() & 1) ? 0x80 : 0) | 0xCE00 |
-                       0x20000 | 0x800000;
+        packet.flags = 7 | ((randomU32() & 1) ? 0x40 : 0) | ((randomU32() & 1) ? 0x80 : 0) | 0x8000 | 0x4000 |
+                       0x800 | 0x400 | 0x200 | 0x20000 | 0x800000;
         packet.field5C = 0;
         packet.controls[0] = 8;
         packet.controls[1] = 6;

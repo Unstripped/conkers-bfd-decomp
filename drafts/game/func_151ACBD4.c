@@ -1,4 +1,11 @@
-// func_151ACBD4 (src/game/game_1D9F10.c): stage 3: full=191 text=191 reloc=0 shape=26 (368 vs 366 lines: +4 insns); point loop now 2x-unrolled with the dead peel like the target: the bound must be a local 'count = 20' defined in an EARLIER uopt block than the loop (before a call: here after the NULL check / before func_10022EC0), so the unroller sees a variable trip and copy propagation later folds the guards (def right before the loop = constant trip, no unroll; literal bound = no unroll at this body size; count = line->count gives live guards). Explicit 4 vertices per row (no k loop), height = texture->height - 1 local (target hoists height-1 into ra). Residual: count var keeps its own s-reg (li s2 before the call) while the points loop/store use a separate propagated constant 20 (target: one s2 = 20 after the call shared by store, points loop and row loop); 0x2000 tc[0] and 0xFF alpha are materialised inside the buffer loop instead of once (s0/a2); regalloc of quarter/height (target s4/ra).
+// func_151ACBD4 (src/game/game_1D9F10.c): stage 3: full=117 text=117 reloc=0 shape=26 (358 vs 360 insns; frame 0x40 match). D9AD (base fe1e0167): row loop bound as literal 20 (191->117) - a score hint, not the target form. Derived rules: (1) the point-loop 2x unroll needs 'count = 20' in an earlier uopt block than the loop guard (Q2158; re-checked: def after the points call / do-while = no unroll, n=287); (2) uopt copy propagation (uoptcopy find_replacements) never substitutes into an fjp/tjp whose successor is a loop-first block, so the ROW loop's bottom test keeps the variable count (li s2,20 at its def before func_10022EC0) while the store and the unrolled point-loop tests get the propagated constant 20 (t4); the target has ONE s2=20 materialised after the points call shared by the sb, both point-loop tests and the row-loop test, and its row loop is not LFTR'd (counter t2 vs s2) - a literal row bound is LFTR'd (a3+=4 vs 80); (3) target 'li s0,8192' (vertex-0 tc[0]) and 'li a2,255' (alpha) are as1 XBB hoists from the buffer-loop preheader into the post-vertices-call block's load stall/delay slot (same weight); the draft materialises them in the row-loop preheader (deeper weight, never hoisted) because they are not coloured across the buffer loop. Remaining also: i t2 / x a3 / 19 a1 / top-bottom a2 (draft a0/t2/a2/a3) and top/z FP load temps swapped. Tried: count def at top of function / after memcpy / after points call / before store (only before-call gives the unroll), do-while point loop (no unroll), row bound line->count (216).
+/*
+ * func_151ACBD4 draft (D9AD, 2026-12-03 unit, base fe1e0167; from D8Z's draft).
+ * Uses the file's Game1D9F10Line / Game1D9F10LineVertex / Game1D9F10LineTexture, func_10022EC0,
+ * func_10003C40, effectTextureDescriptors, currentLevel declarations.
+ * D9AD change: row loop bound written as the literal 20 (full 191 -> 117). NOT the target's form: the
+ * target's row loop compares a plain row counter with s2 (= count, no LFTR); see the drafts.py note.
+ */
 Game1D9F10Line *func_151ACBD4(void *arg0, s32 arg1) {
     Game1D9F10Line *line;
     s32 count;
@@ -64,7 +71,7 @@ Game1D9F10Line *func_151ACBD4(void *arg0, s32 arg1) {
     height = texture->height - 1;
     for (buffer = 0; buffer < 2; buffer++) {
         t = 0x100;
-        for (row = 0; row < count; row++) {
+        for (row = 0; row < 20; row++) {
             line->vertices[buffer * 80 + row * 4 + 0].flag = 0;
             line->vertices[buffer * 80 + row * 4 + 0].tc[0] = (0 * quarter + 0x100) << 5;
             line->vertices[buffer * 80 + row * 4 + 0].tc[1] = t << shift;

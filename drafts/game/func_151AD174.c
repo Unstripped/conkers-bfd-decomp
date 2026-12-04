@@ -1,15 +1,15 @@
-// func_151AD174 (src/game/game_1D9F10.c): stage 3: full=251 text=241 reloc=6 shape=42; frame 0x308 and callee-saved set match, 4 insns short (target spills dy/dz to 0xB0/0xAC after block-27 pieces in f2/f12, keeps lift=81-h*h before the branch in f20, sqrt->f0->mov.s). Tried: literals for D_800A9280/84/88 (hoisted, required), h reused for hdist (kills then-arm recompute), separate ex/ey/ez for 2nd diff (drops dx/dy/dz below 0.96/0.5 but lift/dx2/dz2 still take f2/f12), lift-before-if / lift>=0 / h*=h forms (uopt copy-props them identically), permuter 600s (best only a k= hack).
+// func_151AD174 (src/game/game_1D9F10.c): stage 3: full=132 text=122 reloc=6 shape=42 (490 vs 495 insns; frame 0x308 + callee-saved set match). D9AD (base fe1e0167): ring fix 'angle = facing >> 8' (no & 0xFF; 251->137) + 'dist = lift / dist' reused as the pull scale (dist f14 / 1.24 f16 / 1150 f18 like the target; 137->132). Remaining = main-loop FP colouring + 5 insns: target keeps 'lift = 81 - h*h' as a variable def BEFORE the branch (sub.s f20 between c.le.s and bc1f; then-arm 'sqrt.s f0,f20; b; mov.s f20,f0'; else mtc1 zero,f20) - uopt copy propagation (uoptcopy find_replacements) substitutes the def into the then-arm unless its value is killed after the def (e.g. 'h *= h; if (h <= 81)': exact if-shape, single hh) or an operand is altered in the then-arm node; 'lift >= 0' is canonicalised to the same c.le.s hh,81 and still propagated. Target colours h f2, hh f12, lift f20, dxdx f22, dzdz f24, .96 f26, .5 f28, dx f30 and SPLITS dy/dz (block-27 pieces f2/f12 + homes 0xB0/0xAC reloaded for pull) => lift must be live in block 27 (interfere with dxdx/dzdz) but not around the loop (part-2 total piece is f20). deadsweep: 'if (lift) {}' after 'h = segment * (h / dist);' gives full 88 (consts f16/f18/f26/f28 exact; extra 'swc1 lift,184' at loop end), a 2nd 'if (lift) {}' 85. Separate part-2 locals (ez/ex/ey) give the exact part-2 registers (f2/f12/f14, total f20) but +16 frame (needs 3 fewer words elsewhere; pad/hdist/nested are guesses). Target pull products/differences sit in uopt candidates f0/f2/f12 with 0.0 in f22; k-loop2 IV setup (a0/a1/v0/a2/lui t0) is in block 27 (as1 XBB hoist from the join) - follows once registers match. Tried: lift first-sqrt (lift = sqrtf(dx*dx+dz*dz); h = segment*(lift/dist)) = lift f20 + mov.s but hh duplicated (h propagated into lift's def, no_nested_ops), 'lift = 0' init + if-only (worse), block-scoped lift (no effect), h=lift/dist;h=segment*h (dup hh).
 /*
- * func_151AD174 draft (D9W, 2026-12-03 unit, base fe1e0167): rope/line point simulation.
- * Needs Game1D9F10Line to expose u8 field50; u8 field51; s16 field52; u16 field54;
- * (replace `u8 pad50[2];` and append `u16 field54;`).
- * Literals 0.96f, 1150.0f and 1.24 (double) are this TU's rodata D_800A9280, D_800A9284,
- * D_800A9288 (the target hoists them out of the loop: extern f32 loads would stay in it).
- * Remaining (stage 3, 4 insns short): target splits dy/dz (block-27 pieces f2/f12, homes
- * 0xB0/0xAC reloaded for pull), colours dx f30, lift f20 (81-h*h computed before the
- * c.le.s branch, sqrt into f0 then mov.s), dx*dx/dz*dz f22/f24, h f2, h*h f12, dist f14;
- * this draft colours dx/dy/dz f18/f20/f22, lift f2, keeps the sub in the then-arm.
- * Hoisted -segment/segment*segment order also differs (target mul first, 81 spill at 0x84).
+ * func_151AD174 draft (D9AD, 2026-12-03 unit, base fe1e0167; from D9W's draft).
+ * Levers (unchanged from D9W): Game1D9F10Line needs `u8 field50; u8 field51; s16 field52; u16 field54;`
+ * (replace `u8 pad50[2];`, append `u16 field54;`); literals 0.96f / 1150.0f / 1.24 (double) are this
+ * TU's rodata D_800A9280 / D_800A9284 / D_800A9288 (16 bytes, that order; hoisted out of the loop);
+ * the file's `f32 sqrtf(f32); #pragma intrinsic(sqrtf)` (now above func_151AD92C) must move above
+ * this function (one intrinsic declaration per file).
+ * D9AD changes: `angle = actor->facing >> 8;` (no `& 0xFF`: the mask burned two ugen ring temps,
+ * full 251 -> 137) and `dist = lift / dist;` reused for the pull scale (dist outranks the 1.24/1150
+ * constants: dist f14, 1.24 f16, 1150 f18 like the target; full 137 -> 132).
+ * Remaining (stage 3, 490 vs 495 insns): see the drafts.py note.
  */
 typedef struct D9WLinePoint {
     f32 pos[3];
@@ -88,7 +88,7 @@ void func_151AD174(Game1D9F10Line *line) {
         force = nested->swing * D_800A9278;
         D9W_POINTS(line)[frame].vel[0] += force * func_150489B0(angle);
         D9W_POINTS(line)[frame].vel[2] -= force * func_15048A40(angle);
-        angle = (D9W_ACTOR(line)->facing >> 8) & 0xFF;
+        angle = D9W_ACTOR(line)->facing >> 8;
         force = D9W_ACTOR(line)->speed * 19.0f;
         D9W_POINTS(line)[frame].vel[0] += force * func_150489B0(angle);
         D9W_POINTS(line)[frame].vel[2] -= force * func_15048A40(angle);
@@ -134,10 +134,10 @@ void func_151AD174(Game1D9F10Line *line) {
         } else {
             lift = 0.0f;
         }
-        lift /= dist;
-        pull[0] = 0.0f - dx * lift;
-        pull[1] = -segment - dy * lift;
-        pull[2] = 0.0f - dz * lift;
+        dist = lift / dist;
+        pull[0] = 0.0f - dx * dist;
+        pull[1] = -segment - dy * dist;
+        pull[2] = 0.0f - dz * dist;
         for (k = 0; k < 3; k++) {
             vel[k] += pull[k];
             vel[k] *= 0.96f;
