@@ -56,15 +56,16 @@ s32 func_1519F7F0(D9HTrailEffect *effect) {
     f32 dx;
     f32 dy;
     f32 dz;
-    f32 dist;
+    f32 stepX;
     f32 tStep;
     f32 width;
     Vec3f pos;
     f32 inv2;
     f32 t;
     f32 diff;
-    Game1CC440Node *owner;
-    s32 pad[2];
+    f32 stepY;
+    f32 stepZ;
+    f32 widthStep;
     D9HTrailVelocity vel;
     s32 index;
     s32 prevIndex;
@@ -115,9 +116,9 @@ s32 func_1519F7F0(D9HTrailEffect *effect) {
     dy = effect->position.y - config->position.y;
     dz = effect->position.z - config->position.z;
     if (0.0001f < fabsf(dx) || 0.0001f < fabsf(dy) || 0.0001f < fabsf(dz)) {
-        dist = sqrtf(dx * dx + dy * dy + dz * dz);
-        config->fieldC += dist * config->field8;
-        inv = 1.0f / dist;
+        inv = sqrtf(dx * dx + dy * dy + dz * dz);
+        config->fieldC += inv * config->field8;
+        inv = 1.0f / inv;
     }
     if (config->fieldC > 1.0f) {
         inv2 = 1.0f / config->fieldC;
@@ -137,6 +138,10 @@ s32 func_1519F7F0(D9HTrailEffect *effect) {
         if (index < 0) {
             index = effect->capacity - 1;
         }
+        stepX = dx * inv2;
+        stepY = dy * inv2;
+        stepZ = dz * inv2;
+        widthStep = diff * inv2;
         if (index != effect->tail && effect->count != 0) {
             prevIndex = index - 1;
             if (prevIndex < 0) {
@@ -195,10 +200,10 @@ s32 func_1519F7F0(D9HTrailEffect *effect) {
                     effect->count--;
                 }
             }
-            pos.x += dx * inv2;
-            pos.y += dy * inv2;
-            pos.z += dz * inv2;
-            width += diff * inv2;
+            pos.x += stepX;
+            pos.y += stepY;
+            pos.z += stepZ;
+            width += widthStep;
             t -= tStep;
             config->fieldC -= 1.0f;
         } while (config->fieldC > 1.0f);
