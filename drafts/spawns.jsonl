@@ -435,3 +435,5 @@
 {"ts":"2026-12-04T08:41:17Z","spawn_key":"decomp-lead-4.D9AC","agent":"D9AC","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-04T08:43:57Z","spawn_key":"decomp-lead-4.CleanBundleGame3","agent":"CleanBundleGame3","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
 {"ts":"2026-12-04T08:49:39Z","spawn_key":"decomp-lead-4.D9AD","agent":"D9AD","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-04T09:20:22Z","spawn_key":"decomp-lead-4.KD14","agent":"KD14","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
+{"ts":"2026-12-04T09:25:00Z","spawn_key":"decomp-lead-4.CleanBundleGame4","agent":"CleanBundleGame4","agent_type":"task","invocation":"task","tier":null,"model":null,"forced":false,"functions":[]}
