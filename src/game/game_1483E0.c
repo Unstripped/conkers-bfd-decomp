@@ -72,7 +72,7 @@ void func_1511F990(void *, s32);
 void func_15114D24(s32, s32, s32, s16, s32, s32);
 void func_100111C8(u16);
 
-void func_1511B07C(Game1483E0Mover *arg0) {
+void func_1511B07C(Game1483E0Mover *mover) {
     f32 speed;
     f32 limit;
     s32 state;
@@ -89,21 +89,21 @@ void func_1511B07C(Game1483E0Mover *arg0) {
     moveY = 0;
     sound = 0;
     if (D_800C35EA == 1) {
-        if (cutsceneObjectHasTrack(((s32)arg0 - placedObjects) / 0xA0, 0) != 0) {
+        if (cutsceneObjectHasTrack(((s32)mover - placedObjects) / 0xA0, 0) != 0) {
             return;
         }
     }
-    if (arg0->home == 0) {
-        arg0->home = arg0->x | 0x80000000;
-        arg0->homeY = arg0->y;
+    if (mover->home == 0) {
+        mover->home = mover->x | 0x80000000;
+        mover->homeY = mover->y;
     }
-    targetX = (s16)arg0->home;
-    targetY = arg0->homeY;
-    mode = arg0->mode & 0x3FF;
+    targetX = (s16)mover->home;
+    targetY = mover->homeY;
+    mode = mover->mode & 0x3FF;
     if (mode >= 4 && mode < 7) {
-        func_1511F990(arg0, 1);
+        func_1511F990(mover, 1);
     }
-    state = arg0->state & 3;
+    state = mover->state & 3;
     if (state == 3 || state == 2) {
         switch (mode) {
         case 0:
@@ -175,56 +175,56 @@ void func_1511B07C(Game1483E0Mover *arg0) {
         }
     }
     if (sound != 0) {
-        func_15114D24((s32)arg0, sound, 0x7D00, 0x64, 0x9C4, 1);
+        func_15114D24((s32)mover, sound, 0x7D00, 0x64, 0x9C4, 1);
     }
-    speed = arg0->speed;
+    speed = mover->speed;
     if (state == 0 || state == 3) {
         speed = 0.0f;
-        arg0->x = targetX;
-        arg0->y = targetY;
+        mover->x = targetX;
+        mover->y = targetY;
     }
     if (speed < limit) {
         speed += (limit - speed) * D_800A31B8;
     }
-    if ((moveX != 0 || arg0->y == targetY) && targetX != arg0->x && (moveY == 0 || arg0->y == targetY)) {
-        step = targetX - arg0->x;
+    if ((moveX != 0 || mover->y == targetY) && targetX != mover->x && (moveY == 0 || mover->y == targetY)) {
+        step = targetX - mover->x;
         if ((f32)step < -speed) {
             step = -speed;
         } else if (speed < (f32)step) {
             step = speed;
         }
-        arg0->x = arg0->x + step;
-        if (targetX == arg0->x) {
+        mover->x = mover->x + step;
+        if (targetX == mover->x) {
             speed = 0.0f;
             if (mode == 0) {
-                func_15114D24((s32)arg0, 0x4E, 0x7D00, 0x64, 0x9C4, 1);
+                func_15114D24((s32)mover, 0x4E, 0x7D00, 0x64, 0x9C4, 1);
             }
         }
     } else {
-        if (targetY != arg0->y) {
-            step = targetY - arg0->y;
+        if (targetY != mover->y) {
+            step = targetY - mover->y;
             if ((f32)step < -speed) {
                 step = -speed;
             } else if (speed < (f32)step) {
                 step = speed;
             }
-            arg0->y = arg0->y + step;
+            mover->y = mover->y + step;
         } else if (state == 2 || state == 1) {
             if (state == 2) {
                 state = 3;
             } else {
                 state = 0;
             }
-            arg0->state &= 0xFFFC;
-            arg0->state |= state;
-            if (arg0->sound != 0) {
-                func_100111C8(arg0->sound);
-                arg0->sound = 0;
-                func_15114D24((s32)arg0, 0x4C8, 0x7D00, 0x64, 0x9C4, 1);
+            mover->state &= 0xFFFC;
+            mover->state |= state;
+            if (mover->sound != 0) {
+                func_100111C8(mover->sound);
+                mover->sound = 0;
+                func_15114D24((s32)mover, 0x4C8, 0x7D00, 0x64, 0x9C4, 1);
             }
         }
     }
-    arg0->speed = speed;
+    mover->speed = speed;
 }
 typedef struct Game1483E0Rotation {
     u8 pad0[8];
@@ -243,7 +243,7 @@ void func_1518804C(s32, f32);
 extern f32 D_800A31BC, D_800A31C0, D_800A31C4, D_800A31C8;
 extern u8 levelJustLoaded;
 
-void func_1511B51C(Game1483E0Rotation *arg0) {
+void func_1511B51C(Game1483E0Rotation *object) {
     f32 velocity;
     f32 desired;
     f32 angle;
@@ -255,11 +255,11 @@ void func_1511B51C(Game1483E0Rotation *arg0) {
     s32 target;
     f32 fraction;
 
-    target = ((s16 *)&arg0->flags)[1];
-    mode = arg0->mode & 3;
+    target = ((s16 *)&object->flags)[1];
+    mode = object->mode & 3;
     desired = (f32)target;
-    angle = arg0->angle;
-    velocity = arg0->velocity;
+    angle = object->angle;
+    velocity = object->velocity;
     if ((mode == 0) || (mode == 1)) {
         desired = 0.0f;
     }
@@ -268,11 +268,11 @@ void func_1511B51C(Game1483E0Rotation *arg0) {
         velocity = 0.0f;
     }
     if ((angle != desired) || (velocity != 0.0f)) {
-        restitution = arg0->restitution;
+        restitution = object->restitution;
         if (restitution == 0.0f) {
             restitution = D_800A31BC;
         }
-        acceleration = arg0->acceleration;
+        acceleration = object->acceleration;
         if (acceleration == 0.0f) {} // FAKE: dead test adds a CFG node to acceleration and a 0.0f reference (f18 / f0 colouring)
         if (acceleration == 0.0f) {
             acceleration = 0.5f;
@@ -300,13 +300,13 @@ void func_1511B51C(Game1483E0Rotation *arg0) {
         } else if (angle >= 360.0f) {
             angle -= 360.0f;
         }
-        arg0->mode &= 0xFFFC;
-        arg0->mode |= mode;
+        object->mode &= 0xFFFC;
+        object->mode |= mode;
     }
-    arg0->velocity = velocity;
-    if ((levelJustLoaded != 0) || (angle != arg0->angle)) {
-        arg0->angle = angle;
-        sound = (arg0->flags >> 24) & 0xFF;
+    object->velocity = velocity;
+    if ((levelJustLoaded != 0) || (angle != object->angle)) {
+        object->angle = angle;
+        sound = (object->flags >> 24) & 0xFF;
         if ((sound != 0) && (target != 0)) {
             fraction = fabsf((angle - (f32)target) / (f32)target);
             func_1518804C(sound - 1, fraction);
@@ -347,14 +347,14 @@ typedef struct Game1483E0RotateMesh {
 /* Call context: func_15188010: unique active project prototype */
 void func_15188010(s32, f32 *);
 
-void func_1511BA24(void *arg0) {
-    f32 sp1C;
+void func_1511BA24(void *object) {
+    f32 blend;
 
-    sp1C = 0.0f;
-    func_15188010(*(s32 *)((u8 *)arg0 + 0x3C), &sp1C);
-    *(u8 *)((u8 *)arg0 + 0x8A) = (u32) (sp1C * 255.0f);
-    if (*(u8 *)((u8 *)arg0 + 0x8A) == 0) {
-        *(s8 *)((u8 *)arg0 + 0x8A) = 1;
+    blend = 0.0f;
+    func_15188010(*(s32 *)((u8 *)object + 0x3C), &blend);
+    *(u8 *)((u8 *)object + 0x8A) = (u32) (blend * 255.0f);
+    if (*(u8 *)((u8 *)object + 0x8A) == 0) {
+        *(s8 *)((u8 *)object + 0x8A) = 1;
     }
 }
 typedef struct Game1483E0Reference {
@@ -395,8 +395,8 @@ extern f32 D_800A31D4;
 extern f32 D_800A31D8;
 extern f32 D_800A31DC;
 
-void func_1511BB04(Game1483E0State *arg0, f32 arg1, f32 arg2,
-                   f32 arg3, f32 arg4) {
+void func_1511BB04(Game1483E0State *mesh, f32 referenceX, f32 referenceZ,
+                   f32 scaleS, f32 scaleT) {
     Game1483E0UvPair *coords;
     s32 i;
     f32 s_offset;
@@ -404,26 +404,26 @@ void func_1511BB04(Game1483E0State *arg0, f32 arg1, f32 arg2,
     f32 s_scale;
     f32 t_scale;
 
-    if (arg0->coords == 0) {
-        coords = func_10003C40(arg0->count * 4, 1, 0, 0);
-        arg0->coords = coords;
-        for (i = 0; i < arg0->count; i++) {
-            coords[i].s = arg0->source[i].s;
-            coords[i].t = arg0->source[i].t;
-            arg0->buffers[0][i] = arg0->source[i];
-            arg0->buffers[1][i] = arg0->source[i];
-            arg0->buffers[0][i].x += arg0->x;
-            arg0->buffers[0][i].y += arg0->y;
-            arg0->buffers[0][i].z += arg0->z;
-            arg0->buffers[1][i].x += arg0->x;
-            arg0->buffers[1][i].y += arg0->y;
-            arg0->buffers[1][i].z += arg0->z;
+    if (mesh->coords == 0) {
+        coords = func_10003C40(mesh->count * 4, 1, 0, 0);
+        mesh->coords = coords;
+        for (i = 0; i < mesh->count; i++) {
+            coords[i].s = mesh->source[i].s;
+            coords[i].t = mesh->source[i].t;
+            mesh->buffers[0][i] = mesh->source[i];
+            mesh->buffers[1][i] = mesh->source[i];
+            mesh->buffers[0][i].x += mesh->x;
+            mesh->buffers[0][i].y += mesh->y;
+            mesh->buffers[0][i].z += mesh->z;
+            mesh->buffers[1][i].x += mesh->x;
+            mesh->buffers[1][i].y += mesh->y;
+            mesh->buffers[1][i].z += mesh->z;
         }
     }
 
-    coords = arg0->coords;
-    s_offset = arg1 - ((f32)arg0->x + D_800A31D0);
-    t_offset = arg2 - ((f32)arg0->z + D_800A31D4);
+    coords = mesh->coords;
+    s_offset = referenceX - ((f32)mesh->x + D_800A31D0);
+    t_offset = referenceZ - ((f32)mesh->z + D_800A31D4);
     s_offset = -s_offset;
     s_offset *= D_800A31D8;
     t_offset *= D_800A31DC;
@@ -431,16 +431,16 @@ void func_1511BB04(Game1483E0State *arg0, f32 arg1, f32 arg2,
     t_offset -= 1024.0f;
     s_scale = 1.0f;
     t_scale = 1.0f;
-    if (arg3 != 1.0f) {
-        s_scale = 1.0f / arg3;
+    if (scaleS != 1.0f) {
+        s_scale = 1.0f / scaleS;
     }
-    if (arg4 != 1.0f) {
-        t_scale = 1.0f / arg4;
+    if (scaleT != 1.0f) {
+        t_scale = 1.0f / scaleT;
     }
-    for (i = 0; i < arg0->count; i++) {
-        arg0->buffers[drawBufferIndex][i].s =
+    for (i = 0; i < mesh->count; i++) {
+        mesh->buffers[drawBufferIndex][i].s =
             (s16)(((f32)coords[i].s + s_offset) * s_scale + 1024.0f);
-        arg0->buffers[drawBufferIndex][i].t =
+        mesh->buffers[drawBufferIndex][i].t =
             (s16)(((f32)coords[i].t + t_offset) * t_scale + 1024.0f);
     }
 }
@@ -449,24 +449,24 @@ void func_1511BB04(Game1483E0State *arg0, f32 arg1, f32 arg2,
 Game1483E0Reference *findActorByUniqueId(u8);
 void func_1511BB04(Game1483E0State *, f32, f32, f32, f32);
 
-void func_1511BDF4(Game1483E0State *arg0) {
+void func_1511BDF4(Game1483E0State *mesh) {
     Game1483E0Reference *reference;
 
-    if (arg0->reference != 0) {
-        reference = arg0->reference;
+    if (mesh->reference != 0) {
+        reference = mesh->reference;
     } else {
-        reference = findActorByUniqueId(arg0->reference_id);
+        reference = findActorByUniqueId(mesh->reference_id);
     }
     if (reference != 0) {
-        func_1511BB04(arg0, reference->x, reference->z, 1.0f, 1.0f);
+        func_1511BB04(mesh, reference->x, reference->z, 1.0f, 1.0f);
     }
 }
 f32 func_150484A0(f32, f32);                        /* extern */
 extern f32 D_800A31E0;
 extern void *cameras;
 
-void func_1511BE5C(void *arg0) {
-    *(f32 *)((u8 *)arg0 + 4) = (f32) (func_150484A0((f32) *(s16 *)((u8 *)arg0 + 0x10) - *(f32 *)((u8 *)cameras + 0x2F8), (f32) *(s16 *)((u8 *)arg0 + 0x14) - *(f32 *)((u8 *)cameras + 0x300)) * D_800A31E0);
+void func_1511BE5C(void *object) {
+    *(f32 *)((u8 *)object + 4) = (f32) (func_150484A0((f32) *(s16 *)((u8 *)object + 0x10) - *(f32 *)((u8 *)cameras + 0x2F8), (f32) *(s16 *)((u8 *)object + 0x14) - *(f32 *)((u8 *)cameras + 0x300)) * D_800A31E0);
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511BEBC.s")
 void func_1511C540(void) {
@@ -509,7 +509,7 @@ extern Game1483E0SoundSet D_800A2F84;
 extern s32 frameTicks;
 extern s32 currentLevel;
 
-void func_1511C638(void *arg0) {
+void func_1511C638(void *object) {
     s32 state;
     u8 *child;
     u8 *other;
@@ -517,33 +517,33 @@ void func_1511C638(void *arg0) {
     u16 second;
     Game1483E0SoundSet sounds;
 
-    state = *((u8 *)arg0 + 0x73) & 3;
-    child = (u8 *)arg0 + 0xA0;
+    state = *((u8 *)object + 0x73) & 3;
+    child = (u8 *)object + 0xA0;
     if (currentLevel == 4) {
-        other = (u8 *)arg0 + 0x140;
+        other = (u8 *)object + 0x140;
     } else {
         other = NULL;
     }
     if (state == 1) {
         state = 0;
-        *((u8 *)arg0 + 0x8A) = 0;
+        *((u8 *)object + 0x8A) = 0;
         child[0x6E] = 0;
         if (other != NULL) {
             other[0x6E] = 0;
         }
-        if (*(s32 *)((u8 *)arg0 + 0x3C) != 0xFF) {
-            func_15173C60(0, *(s32 *)((u8 *)arg0 + 0x3C));
+        if (*(s32 *)((u8 *)object + 0x3C) != 0xFF) {
+            func_15173C60(0, *(s32 *)((u8 *)object + 0x3C));
         }
     }
     if (levelJustLoaded != 0) {
         if (state == 3) {
-            *((u8 *)arg0 + 0x8A) = 0xFF;
+            *((u8 *)object + 0x8A) = 0xFF;
             child[0x6E] = 1;
             if (other != NULL) {
                 other[0x6E] = 1;
             }
         } else {
-            *((u8 *)arg0 + 0x8A) = 0;
+            *((u8 *)object + 0x8A) = 0;
             child[0x6E] = 0;
             if (other != NULL) {
                 other[0x6E] = 0;
@@ -551,10 +551,10 @@ void func_1511C638(void *arg0) {
         }
     }
     if (state == 2) {
-        if (*(s32 *)((u8 *)arg0 + 0x7C) < 0) {
-            *(s32 *)((u8 *)arg0 + 0x7C) += frameTicks;
+        if (*(s32 *)((u8 *)object + 0x7C) < 0) {
+            *(s32 *)((u8 *)object + 0x7C) += frameTicks;
         } else {
-            if (*(s32 *)((u8 *)arg0 + 0x80) == 0) {
+            if (*(s32 *)((u8 *)object + 0x80) == 0) {
                 switch (*(s32 *)(child + 0x3C) & 0xFF) {
                 case 1:
                     func_15170F4C(child, 0xFF, 0);
@@ -571,16 +571,16 @@ void func_1511C638(void *arg0) {
                     func_10010F30(second, 0x7FFF, 0x36, 0, 0);
                     first = randomU32() % 5;
                     second = ((randomU32() & 3) + first + 1) % 5;
-                    func_1000FA64((u16)(first + 0x2B1), *(s16 *)((u8 *)arg0 + 0x10), *(s16 *)((u8 *)arg0 + 0x12),
-                                  *(s16 *)((u8 *)arg0 + 0x14), 0x4000, 0x2711, 0x2710, (void *)D_1000EC24, 0x1001E, 0, 0x200, 0);
-                    func_1000FA64((u16)(second + 0x2B1), *(s16 *)((u8 *)arg0 + 0x10), *(s16 *)((u8 *)arg0 + 0x12),
-                                  *(s16 *)((u8 *)arg0 + 0x14), 0x4000, 0x2711, 0x2710, (void *)D_1000EC24, 0x1001E, 0, 0, 0);
+                    func_1000FA64((u16)(first + 0x2B1), *(s16 *)((u8 *)object + 0x10), *(s16 *)((u8 *)object + 0x12),
+                                  *(s16 *)((u8 *)object + 0x14), 0x4000, 0x2711, 0x2710, (void *)D_1000EC24, 0x1001E, 0, 0x200, 0);
+                    func_1000FA64((u16)(second + 0x2B1), *(s16 *)((u8 *)object + 0x10), *(s16 *)((u8 *)object + 0x12),
+                                  *(s16 *)((u8 *)object + 0x14), 0x4000, 0x2711, 0x2710, (void *)D_1000EC24, 0x1001E, 0, 0, 0);
                     first = randomU32() % 5;
                     second = ((randomU32() & 3) + first + 1) % 5;
-                    func_1000FA64((u16)(first + 0x2B1), *(s16 *)((u8 *)arg0 + 0x10), *(s16 *)((u8 *)arg0 + 0x12),
-                                  *(s16 *)((u8 *)arg0 + 0x14), 0x4000, 0x2711, 0x2710, (void *)D_1000EC24, 0x3C, 0, 0x300, 0);
-                    func_1000FA64((u16)(second + 0x2B1), *(s16 *)((u8 *)arg0 + 0x10), *(s16 *)((u8 *)arg0 + 0x12),
-                                  *(s16 *)((u8 *)arg0 + 0x14), 0x4000, 0x2711, 0x2710, (void *)D_1000EC24, 0x3C, 0, 0x100, 0);
+                    func_1000FA64((u16)(first + 0x2B1), *(s16 *)((u8 *)object + 0x10), *(s16 *)((u8 *)object + 0x12),
+                                  *(s16 *)((u8 *)object + 0x14), 0x4000, 0x2711, 0x2710, (void *)D_1000EC24, 0x3C, 0, 0x300, 0);
+                    func_1000FA64((u16)(second + 0x2B1), *(s16 *)((u8 *)object + 0x10), *(s16 *)((u8 *)object + 0x12),
+                                  *(s16 *)((u8 *)object + 0x14), 0x4000, 0x2711, 0x2710, (void *)D_1000EC24, 0x3C, 0, 0x100, 0);
                     break;
                 case 3:
                     func_150B2740((*(s32 *)(child + 0x3C) >> 8) & 0xFF, 0xFF);
@@ -589,32 +589,32 @@ void func_1511C638(void *arg0) {
                     break;
                 }
             }
-            *((u8 *)arg0 + 0x8A) = 0xFF;
+            *((u8 *)object + 0x8A) = 0xFF;
             child[0x6E] = 1;
             if (other != NULL) {
                 other[0x6E] = 1;
             }
-            *(s32 *)((u8 *)arg0 + 0x80) += frameTicks * 30;
-            if (*(s32 *)((u8 *)arg0 + 0x80) >= 0xFF) {
-                *(s32 *)((u8 *)arg0 + 0x80) = 0xFF;
+            *(s32 *)((u8 *)object + 0x80) += frameTicks * 30;
+            if (*(s32 *)((u8 *)object + 0x80) >= 0xFF) {
+                *(s32 *)((u8 *)object + 0x80) = 0xFF;
                 state = 3;
             }
-            if (*(s32 *)((u8 *)arg0 + 0x3C) != 0xFF) {
-                func_15173C60(*(s32 *)((u8 *)arg0 + 0x80), *(s32 *)((u8 *)arg0 + 0x3C));
+            if (*(s32 *)((u8 *)object + 0x3C) != 0xFF) {
+                func_15173C60(*(s32 *)((u8 *)object + 0x80), *(s32 *)((u8 *)object + 0x3C));
             }
             if (state == 3) {
-                *(s32 *)((u8 *)arg0 + 0x7C) = 0;
-                *(s32 *)((u8 *)arg0 + 0x80) = 0;
+                *(s32 *)((u8 *)object + 0x7C) = 0;
+                *(s32 *)((u8 *)object + 0x80) = 0;
             }
         }
     }
-    *((u8 *)arg0 + 0x73) &= 0xFFFC;
-    *((u8 *)arg0 + 0x73) |= state;
+    *((u8 *)object + 0x73) &= 0xFFFC;
+    *((u8 *)object + 0x73) |= state;
 }
 extern f32 D_800A31F4;
 
-void func_1511CB2C(s32 arg0, f32 *arg1) {
-    *arg1 = D_800A31F4;
+void func_1511CB2C(s32 unused, f32 *out) {
+    *out = D_800A31F4;
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511CB44.s")
 typedef struct D8BNPulse {
@@ -653,7 +653,7 @@ typedef struct D8BNPulseMesh {
 
 extern D8BNPulse D_80089444[];
 
-void func_1511D394(D8BNPulseMesh *arg0) {
+void func_1511D394(D8BNPulseMesh *mesh) {
     D8BNPulseTarget *target;
     void *object;
     s32 other;
@@ -675,7 +675,7 @@ void func_1511D394(D8BNPulseMesh *arg0) {
     s32 angle;
     s32 id;
 
-    id = arg0->flags & 0xFF;
+    id = mesh->flags & 0xFF;
     object = placedObjectFindById(id);
     if (object == NULL) {
         return;
@@ -684,23 +684,23 @@ void func_1511D394(D8BNPulseMesh *arg0) {
     if (target == NULL) {
         return;
     }
-    pulse = &D_80089444[(arg0->flags >> 8) & 0xFF];
+    pulse = &D_80089444[(mesh->flags >> 8) & 0xFF];
     amplitude = pulse->amplitude;
     offset = pulse->offset;
     phase_add = pulse->phase_add;
     scale = pulse->scale;
     step = pulse->step;
     t_delta = pulse->t_amplitude;
-    if (arg0->coords == NULL) {
-        arg0->coords = coords = func_10003C40(arg0->count * 2, 1, 0, 0);
-        for (i = 0; i < arg0->count; i++) {
-            coords[i] = arg0->source[i].s;
+    if (mesh->coords == NULL) {
+        mesh->coords = coords = func_10003C40(mesh->count * 2, 1, 0, 0);
+        for (i = 0; i < mesh->count; i++) {
+            coords[i] = mesh->source[i].s;
         }
         i = 0;
         pulse->phase = 0;
         first = 1;
     } else {
-        coords = arg0->coords;
+        coords = mesh->coords;
         first = 0;
         i = 0;
     }
@@ -708,36 +708,36 @@ void func_1511D394(D8BNPulseMesh *arg0) {
     s_scale = (func_150489B0(((angle >> 8) & 0xFF) + phase_add) + 1.0f) * 0.5f;
     t_scale = (func_15048A40(((angle >> 8) & 0xFF) + phase_add) + 0.5f) * 0.5f;
     if (first) {
-        arg0->position = s_scale;
-        arg0->velocity = 0.0f;
+        mesh->position = s_scale;
+        mesh->velocity = 0.0f;
     } else {
-        diff = (s_scale - arg0->position) * scale;
+        diff = (s_scale - mesh->position) * scale;
         if (diff > 0.0f) {
-            arg0->velocity += step;
-            if (diff < arg0->velocity) {
-                arg0->velocity = diff;
+            mesh->velocity += step;
+            if (diff < mesh->velocity) {
+                mesh->velocity = diff;
             }
         } else {
-            arg0->velocity -= step;
-            if (arg0->velocity < diff) {
-                arg0->velocity = diff;
+            mesh->velocity -= step;
+            if (mesh->velocity < diff) {
+                mesh->velocity = diff;
             }
         }
-        arg0->position += arg0->velocity;
+        mesh->position += mesh->velocity;
     }
-    s_offset = arg0->position * amplitude;
+    s_offset = mesh->position * amplitude;
     s_offset += offset;
     t_delta = t_delta * t_scale;
-    if (arg0->buffers[drawBufferIndex][0].t > 0x800) {
+    if (mesh->buffers[drawBufferIndex][0].t > 0x800) {
         t_delta -= 0x800;
     }
-    for (i = 0; i < arg0->count; i++) {
-        arg0->buffers[drawBufferIndex][i].s = coords[i] - s_offset;
+    for (i = 0; i < mesh->count; i++) {
+        mesh->buffers[drawBufferIndex][i].s = coords[i] - s_offset;
         other = drawBufferIndex == 0;
-        arg0->buffers[drawBufferIndex][i].t = arg0->buffers[other][i].t + t_delta;
+        mesh->buffers[drawBufferIndex][i].t = mesh->buffers[other][i].t + t_delta;
     }
     pulse->phase += frameTicks * 2;
-    arg0->alpha = (func_150489B0(pulse->phase + pulse->phase_base) + 1.0f) * 0.5f * 205.0f + 50.0f;
+    mesh->alpha = (func_150489B0(pulse->phase + pulse->phase_base) + 1.0f) * 0.5f * 205.0f + 50.0f;
 }
 typedef struct Game1483E0WaveState {
     Game1483E0UvPair *coords;
@@ -760,7 +760,7 @@ typedef struct Game1483E0WaveMesh {
 
 void func_1511A494(void *, void *, void *);
 
-void func_1511D7BC(Game1483E0WaveMesh *arg0) {
+void func_1511D7BC(Game1483E0WaveMesh *mesh) {
     f32 sine;
     s32 index;
     Game1483E0UvPair *coords;
@@ -775,35 +775,35 @@ void func_1511D7BC(Game1483E0WaveMesh *arg0) {
     u8 angle;
     Game1483E0WaveState *state;
 
-    state = arg0->wave;
+    state = mesh->wave;
     if (state == NULL) {
         state = func_10003C40(0xC, 1, 0, 0);
-        arg0->wave = state;
+        mesh->wave = state;
         state->field4 = 0;
         state->field8 = 0;
-        coords = func_10003C40(arg0->count * 4, 1, 0, 0);
+        coords = func_10003C40(mesh->count * 4, 1, 0, 0);
         state->coords = coords;
-        for (index = 0; index < arg0->count; index++) {
-            coords[index].s = arg0->source[index].s;
-            coords[index].t = arg0->source[index].t;
+        for (index = 0; index < mesh->count; index++) {
+            coords[index].s = mesh->source[index].s;
+            coords[index].t = mesh->source[index].t;
         }
     } else {
-        coords = arg0->wave->coords;
+        coords = mesh->wave->coords;
     }
-    parameters.amplitude_s = arg0->flags & 0xFFF;
-    parameters.amplitude_t = (arg0->flags >> 12) & 0xFFF;
-    parameters.speed = (arg0->flags >> 24) & 0xFF;
-    angle = arg0->phase >> 4;
+    parameters.amplitude_s = mesh->flags & 0xFFF;
+    parameters.amplitude_t = (mesh->flags >> 12) & 0xFFF;
+    parameters.speed = (mesh->flags >> 24) & 0xFF;
+    angle = mesh->phase >> 4;
     cosine = func_15048A40(angle);
     sine = func_150489B0(angle);
-    arg0->phase += parameters.speed * frameTicks;
+    mesh->phase += parameters.speed * frameTicks;
     s_delta = (f32)parameters.amplitude_s * sine;
     t_delta = (f32)parameters.amplitude_t * cosine;
-    for (index = 0; index < arg0->count; index++) {
-        arg0->buffers[drawBufferIndex][index].s = coords[index].s + s_delta;
-        arg0->buffers[drawBufferIndex][index].t = coords[index].t + t_delta;
+    for (index = 0; index < mesh->count; index++) {
+        mesh->buffers[drawBufferIndex][index].s = coords[index].s + s_delta;
+        mesh->buffers[drawBufferIndex][index].t = coords[index].t + t_delta;
     }
-    func_1511A494(arg0, &state->field4, &state->field8);
+    func_1511A494(mesh, &state->field4, &state->field8);
 }
 typedef struct Game1483E0Vertex {
     s16 x, y, z, flag, s, t;
@@ -829,7 +829,7 @@ void *func_10003C40(s32, s32, s32, s32);
 void func_15094AB8(s32, s32, s32, f32, s32, s32);
 extern f64 D_800A3208;
 
-void func_1511D9E4(Game1483E0Mesh *arg0) {
+void func_1511D9E4(Game1483E0Mesh *mesh) {
     Game1483E0Texcoord *coords;
     s32 i;
     s32 sound;
@@ -838,28 +838,28 @@ void func_1511D9E4(Game1483E0Mesh *arg0) {
     Game1483E0Texcoord *existing;
     Game1483E0Texcoord *allocated;
 
-    existing = arg0->coords;
+    existing = mesh->coords;
     if (existing == NULL) {
-        allocated = func_10003C40(arg0->count * 4, 1, 0, 0);
-        arg0->coords = allocated;
+        allocated = func_10003C40(mesh->count * 4, 1, 0, 0);
+        mesh->coords = allocated;
         coords = allocated;
-        for (i = 0; i < arg0->count; i++) {
-            coords[i].s = arg0->source[i].s - 0x2000;
-            coords[i].t = arg0->source[i].t - 0x2000;
+        for (i = 0; i < mesh->count; i++) {
+            coords[i].s = mesh->source[i].s - 0x2000;
+            coords[i].t = mesh->source[i].t - 0x2000;
         }
-        for (i = 0; i < arg0->count; i++) {
-            arg0->buffers[0][i].x = arg0->buffers[1][i].x = arg0->source[i].x + arg0->x;
-            arg0->buffers[0][i].y = arg0->buffers[1][i].y = arg0->source[i].y + arg0->y;
-            arg0->buffers[0][i].z = arg0->buffers[1][i].z = arg0->source[i].z + arg0->z;
+        for (i = 0; i < mesh->count; i++) {
+            mesh->buffers[0][i].x = mesh->buffers[1][i].x = mesh->source[i].x + mesh->x;
+            mesh->buffers[0][i].y = mesh->buffers[1][i].y = mesh->source[i].y + mesh->y;
+            mesh->buffers[0][i].z = mesh->buffers[1][i].z = mesh->source[i].z + mesh->z;
         }
     } else {
         coords = existing;
     }
-    sound = arg0->flags >> 24;
-    mid = (arg0->flags >> 16) & 0xFF;
-    delta = (f32)(s16)(arg0->flags & 0xFFFF) * D_800A3208;
-    arg0->phase += delta * frameTicks;
-    func_15094AB8((s32)arg0->buffers[drawBufferIndex], (s32)coords, arg0->count, arg0->phase, sound, mid);
+    sound = mesh->flags >> 24;
+    mid = (mesh->flags >> 16) & 0xFF;
+    delta = (f32)(s16)(mesh->flags & 0xFFFF) * D_800A3208;
+    mesh->phase += delta * frameTicks;
+    func_15094AB8((s32)mesh->buffers[drawBufferIndex], (s32)coords, mesh->count, mesh->phase, sound, mid);
 }
 /* Call context: func_10003C40: unique active project prototype */
 void * func_10003C40(s32, s32, s32, s32);
@@ -867,70 +867,70 @@ f32 func_15047C00(f32);                             /* extern */
 extern f32 D_800A3210;
 extern f32 D_800A3214;
 
-void func_1511DBC4(void *arg0) {
+void func_1511DBC4(void *object) {
     s32 mode;
     f32 *state;
 
-    if (*(f32 **)((u8 *)arg0 + 0x7C) == NULL) {
+    if (*(f32 **)((u8 *)object + 0x7C) == NULL) {
         state = func_10003C40(0x10, 1, 0, 0);
-        *(f32 **)((u8 *)arg0 + 0x7C) = state;
+        *(f32 **)((u8 *)object + 0x7C) = state;
         state[0] = 0.0f;
         state[1] = 0.0f;
         state[2] = 0.0f;
         state[3] = D_800A3210;
     } else {
-        state = *(f32 **)((u8 *)arg0 + 0x7C);
+        state = *(f32 **)((u8 *)object + 0x7C);
     }
-    mode = *(u8 *)((u8 *)arg0 + 0x73) & 3;
+    mode = *(u8 *)((u8 *)object + 0x73) & 3;
     if (mode == 0) {
-        *(f32 *)((u8 *)arg0 + 8) = 0.0f;
+        *(f32 *)((u8 *)object + 8) = 0.0f;
     } else if (mode == 3) {
-        *(f32 *)((u8 *)arg0 + 8) = 90.0f;
-        *(f32 *)((u8 *)arg0 + 8) += func_15047C00(state[0] * D_800A3214) * 0.5f;
+        *(f32 *)((u8 *)object + 8) = 90.0f;
+        *(f32 *)((u8 *)object + 8) += func_15047C00(state[0] * D_800A3214) * 0.5f;
         state[0] += 3.0f * frameTicks;
     } else if (mode == 2) {
-        if (*(f32 *)((u8 *)arg0 + 8) == 0.0f) {
+        if (*(f32 *)((u8 *)object + 8) == 0.0f) {
             state[1] = 0.0f;
             state[2] = 0.0f;
         }
         state[2] += state[3];
         state[1] += state[2];
-        *(f32 *)((u8 *)arg0 + 8) += state[1];
-        if (*(f32 *)((u8 *)arg0 + 8) >= 90.0f) {
+        *(f32 *)((u8 *)object + 8) += state[1];
+        if (*(f32 *)((u8 *)object + 8) >= 90.0f) {
             mode = 3;
-            *(f32 *)((u8 *)arg0 + 8) = 90.0f;
+            *(f32 *)((u8 *)object + 8) = 90.0f;
         }
-    } else if (frameTicks < *(f32 *)((u8 *)arg0 + 8)) {
-        *(f32 *)((u8 *)arg0 + 8) -= frameTicks;
+    } else if (frameTicks < *(f32 *)((u8 *)object + 8)) {
+        *(f32 *)((u8 *)object + 8) -= frameTicks;
     } else {
-        *(f32 *)((u8 *)arg0 + 8) = 0.0f;
+        *(f32 *)((u8 *)object + 8) = 0.0f;
         mode = 0;
     }
-    *(u8 *)((u8 *)arg0 + 0x73) &= ~3;
-    *(u8 *)((u8 *)arg0 + 0x73) |= mode;
+    *(u8 *)((u8 *)object + 0x73) &= ~3;
+    *(u8 *)((u8 *)object + 0x73) |= mode;
 }
 void func_10010630(u16, void *, s32, s32, s32);
 void func_10010558(u16, void *, s32, s32, s32, s32);
 
-void func_1511DD98(u8 *arg0, u8 *arg1) {
+void func_1511DD98(u8 *object, u8 *actor) {
     s32 sound;
     s32 volume;
     s32 type_3B;
     s32 type_80;
 
     volume = 0x6590;
-    type_3B = arg1[4] == 0x3B;
-    type_80 = arg1[4] == 0x80;
+    type_3B = actor[4] == 0x3B;
+    type_80 = actor[4] == 0x80;
     sound = 0;
-    switch (*(u16 *)(arg0 + 0x54)) {
+    switch (*(u16 *)(object + 0x54)) {
     case 0x39:
     case 0x5C:
     case 0x5D:
     case 0x5E:
         if (type_3B) {
-            func_10010630(0x542, arg1, 0x6590, 100, 1000);
+            func_10010630(0x542, actor, 0x6590, 100, 1000);
         } else if (type_80) {
-            func_10010630(0x567, arg1, 0x6590, 100, 1000);
+            func_10010630(0x567, actor, 0x6590, 100, 1000);
         }
         sound = 0x2B0;
         break;
@@ -975,12 +975,12 @@ void func_1511DD98(u8 *arg0, u8 *arg1) {
     case 0x53:
         sound = 0x2AF;
         if (type_80) {
-            func_10010558(0x567, arg1, 0x7D00, 100, 1000, 30);
+            func_10010558(0x567, actor, 0x7D00, 100, 1000, 30);
         }
         break;
     case 0x56:
         if (type_80) {
-            func_10010630(0x567, arg1, 0x6590, 100, 1000);
+            func_10010630(0x567, actor, 0x6590, 100, 1000);
         }
         sound = 0x5AE;
         break;
@@ -997,7 +997,7 @@ void func_1511DD98(u8 *arg0, u8 *arg1) {
         break;
     }
     if (sound != 0) {
-        func_10010630(sound, arg1, volume, 100, 1000);
+        func_10010630(sound, actor, volume, 100, 1000);
     }
 }
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1483E0/func_1511DF6C.s")
