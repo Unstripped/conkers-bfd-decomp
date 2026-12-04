@@ -24,20 +24,20 @@ typedef struct Game1199D0Spawner {
     f32 accumulator;
 } Game1199D0Spawner;
 
-void func_150EC520(u8 *arg0) {
+void func_150EC520(u8 *effect) {
     Game1199D0Spawner *state;
     Game1199D0Point point;
     f32 upper;
 
-    if (func_151464B8(*(s16 **)(arg0 + 0x30)) == 0) {
-        state = (Game1199D0Spawner *)(arg0 + 0x28);
+    if (func_151464B8(*(s16 **)(effect + 0x30)) == 0) {
+        state = (Game1199D0Spawner *)(effect + 0x28);
         state->accumulator += (9.04e-08f + randomUnitFloat() * 9.87e-08f) * state->rate * frameDelta;
         if (state->accumulator > 1.0f) {
             point.w = 0.0f;
             do {
                 void *spawned;
                 scenePointVolumeRandomColumn(state->shape, &point.x, &point.z, &upper, &point.y);
-                spawned = effectTimedCreate(randomU32() % 131U + 0x50, -1, 0x5A, -1, 1, 0, 0x10, arg0[0xC], arg0[1]);
+                spawned = effectTimedCreate(randomU32() % 131U + 0x50, -1, 0x5A, -1, 1, 0, 0x10, effect[0xC], effect[1]);
                 if (spawned != NULL) {
                     func_10022EC0((u8 *)spawned + 0x28, &point, 0x10);
                 }
@@ -70,11 +70,11 @@ typedef struct GameEC6B0State {
     f32 counter;
 } GameEC6B0State;
 
-void func_150EC6B0(u8 *arg0) {
+void func_150EC6B0(u8 *effect) {
     GameEC6B0State *state;
     GameEC6B0Packet packet;
 
-    state = (GameEC6B0State *)(arg0 + 0x28);
+    state = (GameEC6B0State *)(effect + 0x28);
     state->counter += (1352.0f + randomUnitFloat() * 1698.0f) * 0.0001f * frameDelta;
     if (state->counter > 1.0f) {
         GameEC6B0Extension extension;
@@ -125,7 +125,7 @@ void func_150EC6B0(u8 *arg0) {
             packet.field1B = randomU32() % 101U + 0x64;
             packet.field0A = randomU32() % 51U + 0x50;
             packet.scaleX = packet.scaleY = randomUnitFloat() * 80.0f + 92.0f;
-            result = func_15130280(&packet, 0, NULL, 0x10, arg0[0xC], arg0[1]);
+            result = func_15130280(&packet, 0, NULL, 0x10, effect[0xC], effect[1]);
             if (result != NULL) {
                 func_10022EC0((u8 *)result + 0xA8, &extension, 0x10);
             }
@@ -146,20 +146,20 @@ typedef struct Game1199D0SpawnParams {
     u8 padA[2];
 } Game1199D0SpawnParams;
 
-void func_150ECA68(void *arg0, u8 arg1, u8 arg2, u8 arg3,
-                   u8 arg4, u8 arg5, s16 arg6, u8 arg7, s32 arg8) {
+void func_150ECA68(void *actor, u8 arg1, u8 arg2, u8 arg3,
+                   u8 arg4, u8 arg5, s16 lifetime, u8 arg7, s32 arg8) {
     Game1199D0SpawnParams params;
-    s32 result;
+    void *result;
 
-    params.actor = arg0;
-    params.field_4 = *(u8 *)((u8 *)arg0 + 0x3B);
+    params.actor = actor;
+    params.field_4 = *(u8 *)((u8 *)actor + 0x3B);
     params.field_5 = arg1;
     params.field_6 = arg2;
     params.field_7 = arg3;
     params.field_8 = arg4;
     params.field_9 = arg5;
-    result = effectTimedCreate((arg6 == -1) ? 0x12C : arg6, -1, 0x5D, -1,
-                           (arg6 == -1) ? 0 : 1, 0x45, 0xC, arg7, arg8);
+    result = effectTimedCreate((lifetime == -1) ? 0x12C : lifetime, -1, 0x5D, -1,
+                           (lifetime == -1) ? 0 : 1, 0x45, 0xC, arg7, arg8);
     if (result != 0) {
         func_10022EC0((u8 *)result + 0x28, &params, 0xC);
     }
@@ -191,12 +191,12 @@ typedef struct Game1199D0State {
     Game1199D0Params params;
 } Game1199D0State;
 
-void func_150ECB8C(Game1199D0State *arg0) {
-    Game1199D0Params *params = &arg0->params;
-    Game1199D0Actor *actor = arg0->params.actor;
+void func_150ECB8C(Game1199D0State *effect) {
+    Game1199D0Params *params = &effect->params;
+    Game1199D0Actor *actor = effect->params.actor;
 
     if ((actor->field_0 == 0) || (actor->field_3B != params->field_4)) {
-        arg0->field_E = -1;
+        effect->field_E = -1;
         return;
     }
     func_1502EA98(actor, params->field_5, params->field_6, params->field_7,
@@ -204,9 +204,9 @@ void func_150ECB8C(Game1199D0State *arg0) {
 }
 void func_150ECA68(void *, u8, u8, u8, u8, u8, s16, u8, s32);
 
-void func_150ECC00(void *arg0, u8 arg1, s32 arg2) {
-    func_151C9AC0(arg0, arg1, arg2);
-    func_150ECA68(arg0, 0, 0xFF, 0, 0xFF, 4, -1, arg1, arg2);
+void func_150ECC00(void *actor, u8 arg1, s32 arg2) {
+    func_151C9AC0(actor, arg1, arg2);
+    func_150ECA68(actor, 0, 0xFF, 0, 0xFF, 4, -1, arg1, arg2);
 }
 typedef struct Game1199D0Camera {
     u8 pad00[0x84];
@@ -233,7 +233,7 @@ extern f32 D_80088AE8;
 extern f32 D_80088AEC;
 extern f32 D_80088AF0;
 
-void func_150ECC70(Game1199D0Camera *arg0) {
+void func_150ECC70(Game1199D0Camera *camera) {
     s32 value;
     s32 width;
     s32 height;
@@ -244,7 +244,7 @@ void func_150ECC70(Game1199D0Camera *arg0) {
         commandDispatch(0, 0x4031, 1);
         commandDispatch(0, 0x4032, 1);
         commandDispatch(0, 0x4033, 1);
-        arg0->flags = (s32) (arg0->flags | 0x80021200);
+        camera->flags = (s32) (camera->flags | 0x80021200);
         if (commandDispatchResult(1, 0x4038, 6, 0x2000) != 0) {
             D_80088ADC = 128.0f;
             D_80088AE0 = 255.0f;
@@ -264,14 +264,14 @@ void func_150ECC70(Game1199D0Camera *arg0) {
         }
         mode = commandDispatchResult(0, 0x2007, 0xB7) | 0x2000;
         if (commandDispatchResult(1, 0x4010, 6, 0x2000) == 0) {
-            arg0->field134 = 0;
-            arg0->field190 = 0.0f;
+            camera->field134 = 0;
+            camera->field190 = 0.0f;
             return;
         }
         if (mode == 0) {
             return;
         }
-        arg0->field134 = 1;
+        camera->field134 = 1;
         value = commandDispatchResult(1, mode, 0x9C, 0x2000);
         commandDispatch(1, 0x9000, 0x17, value);
         width = commandDispatchResult(1, mode, 0x9A, 0x2000);
@@ -287,7 +287,7 @@ void func_150ECC70(Game1199D0Camera *arg0) {
             height = 231;
         }
         commandDispatch(2, 0x9000, 8, width, height);
-        arg0->field190 = 220.0f;
+        camera->field190 = 220.0f;
     } else {
         D_80088ADC = 255.0f;
         D_80088AE0 = 255.0f;
@@ -295,12 +295,12 @@ void func_150ECC70(Game1199D0Camera *arg0) {
         commandDispatch(0, 0x4031, 0);
         commandDispatch(0, 0x4032, 0);
         commandDispatch(0, 0x4033, 0);
-        arg0->flags &= 0x7FFDEDFF;
-        arg0->flags |= 8;
+        camera->flags &= 0x7FFDEDFF;
+        camera->flags |= 8;
     }
-    springApproach(&D_80088AD0, D_80088ADC, &D_80088AE8, 4.0f, 6.0f, arg0->delta);
-    springApproach(&D_80088AD4, D_80088AE0, &D_80088AEC, 4.0f, 6.0f, arg0->delta);
-    springApproach(&D_80088AD8, D_80088AE4, &D_80088AF0, 4.0f, 6.0f, arg0->delta);
+    springApproach(&D_80088AD0, D_80088ADC, &D_80088AE8, 4.0f, 6.0f, camera->delta);
+    springApproach(&D_80088AD4, D_80088AE0, &D_80088AEC, 4.0f, 6.0f, camera->delta);
+    springApproach(&D_80088AD8, D_80088AE4, &D_80088AF0, 4.0f, 6.0f, camera->delta);
     commandDispatch(1, 0x30F3, 0x12, (u32) D_80088AD0 & 0xFF);
     commandDispatch(1, 0x30F4, 0x12, (u32) D_80088AD4 & 0xFF);
     commandDispatch(1, 0x30F5, 0x12, (u32) D_80088AD8 & 0xFF);
