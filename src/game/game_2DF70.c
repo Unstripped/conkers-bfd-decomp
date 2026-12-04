@@ -146,7 +146,7 @@ void func_15000AD0(s32 level) {
             texels[i * 4 + 3] = rgba;
             texels[i * 4 + 2] = rgba;
             texels[i * 4 + 1] = rgba;
-            texels[i * 4 + 0] = rgba;
+            texels[i * 4] = rgba;
         }
         switch (currentLevel) {
         case 0:
@@ -201,7 +201,7 @@ void func_15000AD0(s32 level) {
             texels[i * 4 + 3] = rgba;
             texels[i * 4 + 2] = rgba;
             texels[i * 4 + 1] = rgba;
-            texels[i * 4 + 0] = rgba;
+            texels[i * 4] = rgba;
         }
         switch (currentLevel) {
         case 0:
@@ -256,7 +256,7 @@ void func_15000AD0(s32 level) {
             texels[i * 4 + 3] = rgba;
             texels[i * 4 + 2] = rgba;
             texels[i * 4 + 1] = rgba;
-            texels[i * 4 + 0] = rgba;
+            texels[i * 4] = rgba;
         }
         for (i = bandEnd; i < 0x100; i++) {
             for (k = 0; k < 3; k++) {
@@ -266,7 +266,7 @@ void func_15000AD0(s32 level) {
             texels[i * 4 + 3] = rgba;
             texels[i * 4 + 2] = rgba;
             texels[i * 4 + 1] = rgba;
-            texels[i * 4 + 0] = rgba;
+            texels[i * 4] = rgba;
         }
         D_800DBEB0 = (u8 *)func_10003C40((maxPlayerIndex + 1) * 0x80, 1, 1, 0);
         for (i = 0; i <= maxPlayerIndex; i++) {
@@ -937,11 +937,12 @@ s32 func_150028BC(s32 index) {
     s32 opcode;
     s32 k;
     s32 m;
-    s32 value; // FAKE: one local reused for the G_VTX stream offset and each G_TRI1/G_TRI2 vertex byte keeps both in a0 (a0: 0x15002AB8, 0x15002C1C)
+    s32 vtxOffset;
     ConkerGfx *dl;
     ConkerGfx *gfx;
     s32 streamBase;
     s32 vtx[32];
+    s32 vertex;
 
     matrix = 0;
     if (modelVertexSegments[index] != 0) {
@@ -977,15 +978,14 @@ s32 func_150028BC(s32 index) {
             if (opcode == 1) {
                 s32 first;
                 u32 vtxIndex;
-                s32 pad;
 
                 count = ((gfx + cmd)->w0 >> 12) & 0xFF;
                 first = ((gfx + cmd)->w0 >> 1) & 0x7F;
                 first -= count;
-                value = ((u32)(gfx + cmd)->w1 & 0xFFFFFF) - 0x38;
+                vtxOffset = ((u32)(gfx + cmd)->w1 & 0xFFFFFF) - 0x38;
                 vtxIndex = ((u32)((gfx + cmd)->w1 - 0x38) & 0xFFFFFF) >> 4;
                 for (k = 0; k < count; k++) {
-                    vtx[k + first] = (k << 4) + value;
+                    vtx[k + first] = (k << 4) + vtxOffset;
                 }
                 if (segCount != 0 &&
                     streamBase + vtxIndex * 16 == modelVertexSegments[index][segCount - 1].start + modelVertexSegments[index][segCount - 1].count * 16 &&
@@ -1002,15 +1002,15 @@ s32 func_150028BC(s32 index) {
                 matrix = (u32)matrix >> 6;
             } else if (opcode == 5) {
                 for (k = 0; k < 3; k++) {
-                    value = ((u8 *)(gfx + cmd))[k + 1];
-                    modelSupportTriangles[index][triCount].offset[k] = vtx[value >> 1];
+                    vertex = ((u8 *)(gfx + cmd))[k + 1];
+                    modelSupportTriangles[index][triCount].offset[k] = vtx[vertex >> 1];
                 }
                 triCount++;
             } else if (opcode == 6) {
                 for (m = 0; m < 2; m++) {
                     for (k = 0; k < 3; k++) {
-                        value = ((u8 *)(gfx + cmd))[m * 4 + k + 1];
-                        modelSupportTriangles[index][triCount].offset[k] = vtx[value >> 1];
+                        vertex = ((u8 *)(gfx + cmd))[m * 4 + k + 1];
+                        modelSupportTriangles[index][triCount].offset[k] = vtx[vertex >> 1];
                     }
                     triCount++;
                 }
