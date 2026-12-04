@@ -470,7 +470,8 @@ typedef struct D8HTrail {
     s8 count;
     s8 head;
     s8 tail;
-    u8 pad2F[0x65];
+    u8 pad2F[0x55];
+    void *buffers[4];
     D8HTrailSample *samples;
     D8HTrailTrack *track;
 } D8HTrail;
@@ -578,7 +579,193 @@ s32 func_150D3FD4(D8HTrail *arg0) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_100810/func_150D4300.s")
+#ifndef F3DEX_GBI_2
+#define F3DEX_GBI_2
+#endif
+#include <PR/mbi.h>
+
+f32 sqrtf(f32);
+#pragma intrinsic(sqrtf)
+void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
+s32 cameraGetPosition(s32);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetEnvColor(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
+extern u8 D_80091100[];
+extern s32 renderModePresets[][2];
+extern s32 textureLutMode;
+
+Gfx *func_150D4300(D8HTrail *arg0, Gfx *gdl, s16 cameraIndex) {
+    s32 i;
+    Vec3f next;
+    Vec3f cur;
+    s32 index;
+    s32 previous;
+    Vec3f *camera;
+    D8HTrailSample *samples;
+    Vec3f toCamera;
+    Vec3f delta;
+    Vec3f normal;
+    f32 lengthSquared;
+    u8 flag;
+    f32 nextWidth;
+    f32 curWidth;
+    D8HTrailTrack *track;
+    Vtx_t *vtx;
+    u8 fresh;
+
+    if (arg0->count < 2) {
+        return gdl;
+    }
+    track = arg0->track;
+    samples = arg0->samples;
+    if (*(s32 *)(track->id + 0x1D4) == 0 || (track->id[0x74] & 0xF) == 0xF) {
+        return gdl;
+    }
+    doubleBufferAcquire(arg0->buffers, cameraIndex, (arg0->capacity * 3 + 15) * sizeof(Vtx_t), (void **)&vtx, &fresh);
+    if (fresh) {
+        Vtx_t *v;
+
+        v = arg0->buffers[cameraIndex];
+        for (i = 0; i < arg0->capacity * 2 + 10; i++) {
+            v[0].tc[0] = 5;
+            v[0].tc[1] = 0;
+            v[0].flag = 0;
+            v[1].tc[0] = 0xFFA;
+            v[1].tc[1] = 0;
+            v[1].flag = 0;
+            v[2].tc[0] = 0x1FA4;
+            v[2].tc[1] = 0;
+            v[2].flag = 0;
+            v += 3;
+        }
+    }
+    camera = (Vec3f *)cameraGetPosition(cameraIndex);
+    flag = 1;
+    gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)D_80091100, 0, 0, 0, 0, 0x78, 0, 0, &flag, 0x3E);
+    gdl = effectGfxSetEnvColor(gdl, 0xFF, 0xFF, 0xFF, 0xFF, &flag);
+    gdl = effectGfxSetGeometryMode(gdl, 0x200005, 0x1F0600);
+    gdl = effectGfxSetCombine(gdl, 0x55, &flag);
+    gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20, renderModePresets[3][0] | renderModePresets[3][1], &flag);
+    previous = arg0->tail - 1;
+    if (previous < 0) {
+        previous = arg0->capacity - 1;
+    }
+    index = previous - 1;
+    if (index < 0) {
+        index = arg0->capacity - 1;
+    }
+    cur = samples[previous].position;
+    curWidth = samples[previous].weight;
+    next = samples[index].position;
+    nextWidth = samples[index].weight;
+    delta.x = cur.x - next.x;
+    delta.y = cur.y - next.y;
+    delta.z = cur.z - next.z;
+    toCamera.x = cur.x - camera->x;
+    toCamera.y = cur.y - camera->y;
+    toCamera.z = cur.z - camera->z;
+    normal.x = delta.y * toCamera.z - toCamera.y * delta.z;
+    normal.y = delta.z * toCamera.x - toCamera.z * delta.x;
+    normal.z = delta.x * toCamera.y - toCamera.x * delta.y;
+    lengthSquared = normal.x * normal.x + normal.y * normal.y + normal.z * normal.z;
+    if (lengthSquared != 0.0f) {
+        f32 scale = curWidth / sqrtf(lengthSquared);
+
+        normal.x *= scale;
+        normal.y *= scale;
+        normal.z *= scale;
+    } else {
+        normal.x = 0.0f;
+        normal.y = 0.0f;
+        normal.z = 0.0f;
+    }
+    {
+        s32 x, y, z;
+        s32 nx, ny, nz;
+
+        x = cur.x;
+        y = cur.y;
+        z = cur.z;
+        nx = normal.x;
+        ny = normal.y;
+        nz = normal.z;
+        vtx->ob[0] = x + nx;
+        vtx->ob[1] = y + ny;
+        vtx->ob[2] = z + nz;
+        vtx++;
+        vtx->ob[0] = x;
+        vtx->ob[1] = y;
+        vtx->ob[2] = z;
+        vtx++;
+        vtx->ob[0] = x - nx;
+        vtx->ob[1] = y - ny;
+        vtx->ob[2] = z - nz;
+        vtx++;
+    }
+    do {
+        delta.x = cur.x - next.x;
+        delta.y = cur.y - next.y;
+        delta.z = cur.z - next.z;
+        toCamera.x = next.x - camera->x;
+        toCamera.y = next.y - camera->y;
+        toCamera.z = next.z - camera->z;
+        normal.x = delta.y * toCamera.z - toCamera.y * delta.z;
+        normal.y = delta.z * toCamera.x - toCamera.z * delta.x;
+        normal.z = delta.x * toCamera.y - toCamera.x * delta.y;
+        lengthSquared = normal.x * normal.x + normal.y * normal.y + normal.z * normal.z;
+        if (lengthSquared != 0.0f) {
+            f32 scale = nextWidth / sqrtf(lengthSquared);
+
+            normal.x *= scale;
+            normal.y *= scale;
+            normal.z *= scale;
+        } else {
+            normal.x = 0.0f;
+            normal.y = 0.0f;
+            normal.z = 0.0f;
+        }
+        {
+            s32 x, y, z;
+            s32 nx, ny, nz;
+
+            x = next.x;
+            y = next.y;
+            z = next.z;
+            nx = normal.x;
+            ny = normal.y;
+            nz = normal.z;
+            vtx->ob[0] = x + nx;
+            vtx->ob[1] = y + ny;
+            vtx->ob[2] = z + nz;
+            vtx++;
+            vtx->ob[0] = x;
+            vtx->ob[1] = y;
+            vtx->ob[2] = z;
+            vtx++;
+            vtx->ob[0] = x - nx;
+            vtx->ob[1] = y - ny;
+            vtx->ob[2] = z - nz;
+            vtx++;
+        }
+        gSPVertex(gdl++, vtx - 6, 6, 0);
+        gSP2Triangles(gdl++, 0, 1, 3, 0, 1, 4, 3, 0);
+        gSP2Triangles(gdl++, 2, 1, 5, 0, 1, 4, 5, 0);
+        previous = index;
+        index--;
+        if (index < 0) {
+            index = arg0->capacity - 1;
+        }
+        if (previous != arg0->head) {
+            cur = samples[previous].position;
+            next = samples[index].position;
+            nextWidth = samples[index].weight;
+        }
+    } while (previous != arg0->head);
+    return gdl;
+}
 
 typedef union {
     struct {

@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_E6A10_H
 #define PROTO_GAME_GAME_E6A10_H
 #include "types.h"
+struct D9SObject;
 struct GameE6A10Object;
 #ifndef PROTO_SKIP_func_150B9560
 s32 func_150B9560(void *);
@@ -11,6 +12,9 @@ s32 func_150B95FC(struct GameE6A10Object *);
 #endif
 #ifndef PROTO_SKIP_func_150B961C
 s32 func_150B961C(struct GameE6A10Object *);
+#endif
+#ifndef PROTO_SKIP_func_150B963C
+s32 func_150B963C(struct D9SObject *);
 #endif
 #ifndef PROTO_SKIP_func_150B9D8C
 void func_150B9D8C(void *);

@@ -229,6 +229,8 @@ SECTIONS
     .game_rodata_effects_sight_24 0x800AADBC (INFO) : SUBALIGN(4) { *effects_sight.o(.rodata.effects_sight_24) }
     .game_rodata_effects_sight_f0 0x800AAE9C (INFO) : SUBALIGN(4) { *effects_sight.o(.rodata.effects_sight_f0) }
     .game_rodata_effects_sight_fc 0x800AAEBC (INFO) : SUBALIGN(4) { *effects_sight.o(.rodata.effects_sight_fc) }
+    /* func_150B963C literal: docs/evidence/data-layout/game_e6a10_float_constant.md. */
+    .game_rodata_e6a10 0x8009FE00 (INFO) : SUBALIGN(4) { *game_E6A10.o(.rodata) }
     /* ROM-verified constants: docs/evidence/data-layout/game_e7970_float_constants.md. */
     .game_rodata_e7970 0x8009FE30 (INFO) : SUBALIGN(4)
     {
@@ -1346,6 +1348,8 @@ ASSERT(SIZEOF(.game_rodata_effects_sight_0) == 0x24, "effects_sight func_151C899
 ASSERT(SIZEOF(.game_rodata_effects_sight_24) == 0xCC, "effects_sight func_151C9BA0 table extent changed")
 ASSERT(SIZEOF(.game_rodata_effects_sight_f0) == 0xC, "effects_sight func_151CB110 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_effects_sight_fc) == 0x4, "effects_sight interpolation constant extent changed")
+ASSERT(SIZEOF(.game_rodata_e6a10) == 0x10, "game_E6A10 func_150B963C literal extent changed")
+__game_rodata_e6a10_payload_size = 0x4;
 ASSERT(SIZEOF(.game_rodata_e7970) == 0x30, "game_E7970 particle literal extent changed")
 __game_rodata_e7970_payload_size = 0x2C;
 ASSERT(SIZEOF(.game_rodata_1cc440) == 0x10, "game_1CC440 constant pool extent changed")

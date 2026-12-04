@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_100810_H
 #define PROTO_GAME_GAME_100810_H
 #include "types.h"
+#include "PR/gbi.h"
 #include "game_vec.h"
 struct D8HTrail;
 struct Game100810Follower;
@@ -13,6 +14,9 @@ s32 func_150D3A68(struct Game100810Follower *);
 #endif
 #ifndef PROTO_SKIP_func_150D3FD4
 s32 func_150D3FD4(struct D8HTrail *);
+#endif
+#ifndef PROTO_SKIP_func_150D4300
+Gfx *func_150D4300(struct D8HTrail *, Gfx *, s16);
 #endif
 #ifndef PROTO_SKIP_func_150D4AE0
 s32 func_150D4AE0(f32 *, f32 *, void *, s32);

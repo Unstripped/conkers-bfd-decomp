@@ -98,6 +98,7 @@ Jump tables, literal pools and private storage have their own proof requirements
 - [US game_1E9820 float constants](game_1e9820_float_constants.md)
 - [US game_1EC390 fade scale constant](game_1ec390_float_constant.md)
 - [US game_1EF500 easing float constant](game_1ef500_float_constants.md)
+- [US game_E6A10 func_150B963C literal](game_e6a10_float_constant.md)
 - [US game_E8C10 particle float constants](game_e8c10_float_constants.md)
 - [US game_19E040 particle float constants](game_19e040_float_constants.md)
 - [US game_623D0 surface float constants](game_623d0_float_constants.md)
