@@ -566,13 +566,13 @@ void soundUpdateSpatial(u16 handle, s32 volume, s16 cents, s32 mix, s32 unused,
     soundSetParam(handle, 0x100, (value & 0x80) | (u8)mix);
     soundSetParam(handle, 0x10, cents);
 }
-void soundUpdatePan(s32 handle, s16 x, s16 y, s16 z) {
+void soundUpdatePan(u16 handle, s16 x, s16 y, s16 z) {
     s32 value;
 
     soundListenerPanScale(-1, x, y, z,
                   &value, 0x7FF8, 0x7FFD);
-    soundSetParam((u16)((u32 *)&handle)[0], 4, value & 0x7F);
-    soundSetParam((u16)((u32 *)&handle)[0], 0x100, value & 0x80);
+    soundSetParam(handle, 4, value & 0x7F);
+    soundSetParam(handle, 0x100, value & 0x80);
 }
 extern SoundArrayRecord soundRecords[];
 void soundUpdateRecords(SoundArrayRecord *, s32 *, s32, s32);

@@ -30,7 +30,7 @@ void soundSetParam(u16, s16, s32);
 void soundUpdateSpatial(u16, s32, s16, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef PROTO_SKIP_soundUpdatePan
-void soundUpdatePan(s32, s16, s16, s16);
+void soundUpdatePan(u16, s16, s16, s16);
 #endif
 #ifndef PROTO_SKIP_soundRecordCreate
 u16 soundRecordCreate(u16, s16, volatile s16, s16, s32, u16, s16, void *, s32, s32, s32, s32);
