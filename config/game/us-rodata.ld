@@ -740,7 +740,7 @@ SECTIONS
     /* Thirty switch targets: docs/evidence/data-layout/game_15bd90_jump_table.md. */
     .game_rodata_15bd90 0x800A376C (INFO) : SUBALIGN(4) { *game_15BD90.o(.rodata) }
     /* Two adjacent switches: docs/evidence/data-layout/game_15d730_jump_tables.md. */
-    .game_rodata_15d730 0x800A3800 (INFO) : SUBALIGN(4) { *game_15D730.o(.rodata) }
+    .game_rodata_15d730 0x800A37FC (INFO) : SUBALIGN(4) { *game_15D730.o(.rodata) }
     /* Actor command dispatcher: docs/evidence/data-layout/game_61490_jump_table.md. */
     .game_rodata_61490 0x80097C80 (INFO) : SUBALIGN(4) { *game_61490.o(.rodata) }
     /* func_15085710 player-record switch: docs/evidence/data-layout/game_b21b0_record_jump_table.md. */
@@ -1107,8 +1107,8 @@ ASSERT(SIZEOF(.game_rodata_11ff10) == 0x10, "game_11FF10 func_150F2D14 literal e
 __game_rodata_11ff10_payload_size = 0x8;
 ASSERT(SIZEOF(.game_rodata_121a20_0) == 0x20, "game_121A20 func_150F4570 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_121a20_20) == 0x14, "game_121A20 func_150F4DEC literal extent changed")
-ASSERT(SIZEOF(.game_rodata_15d730) == 0x50, "game_15D730 table extent changed")
-__game_rodata_15d730_payload_size = 0x44;
+ASSERT(SIZEOF(.game_rodata_15d730) == 0x50, "game_15D730 literal and table extent changed")
+__game_rodata_15d730_payload_size = 0x48;
 ASSERT(SIZEOF(.game_rodata_15bd90) == 0x80, "game_15BD90 table extent changed")
 __game_rodata_15bd90_payload_size = 0x78;
 ASSERT(SIZEOF(.game_rodata_e4070) == 0x30, "game_E4070 table extent changed")

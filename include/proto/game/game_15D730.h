@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_15D730_H
 #define PROTO_GAME_GAME_15D730_H
 #include "types.h"
+#include "PR/gbi.h"
 #include "game_vec.h"
 struct Game15D730Bounce;
 struct Game15D730CopyBlock;
@@ -17,6 +18,9 @@ void *func_151303BC(void *, u8, s32);
 #endif
 #ifndef PROTO_SKIP_func_151303EC
 void func_151303EC(struct Game15D730Particle *);
+#endif
+#ifndef PROTO_SKIP_func_15130A9C
+Gfx *func_15130A9C(Gfx *, struct Game15D730Particle *, s16);
 #endif
 #ifndef PROTO_SKIP_func_1513137C
 void func_1513137C(s16 *, s16 *, s16 *, s16 *, struct Game15D730Particle *);

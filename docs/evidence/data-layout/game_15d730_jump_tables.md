@@ -19,3 +19,13 @@ unchanged game-data archive supplies the tables at runtime. Existing reviewed
 mappings, including game_11F780 and game_16EE20, are unaffected.
 
 Clean batch verification remains required after applying this mapping.
+
+## func_15130A9C's literal (mapping moved to `0x800A37FC`)
+
+`func_15130A9C` reads `0x800A37FC` through a HI16/LO16 pair and loads it at the start of its block, the sign of a C
+literal (as `extern f32` the load comes too late, continue unit 2026-12-03, D9AR); no other reference function or `src/`
+file names the word. The checksum-validated ROM holds `4187978E` (`16.949001f`) there. IDO emits the literal ahead of the
+two switch tables, so with func_15130A9C matched `game_15D730.o` has 0x50 bytes of `.rodata`: the literal, the 0x44
+bytes of tables (now at object offset 4, still at `0x800A3800`) and 8 zero alignment bytes. The INFO mapping starts at
+`0x800A37FC` with the same 0x50 extent assertion and a 0x48 payload; the owner record in `config/data/us.json` moves to
+`0x800A37FC`.
