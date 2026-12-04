@@ -300,7 +300,7 @@ extern u8 cutsceneKeepsSpawnedActors[];
 extern u8 D_800C365C[];
 extern u8 cutsceneActorEventsRun[];
 extern u8 D_800C3660[];
-extern s8 cutsceneTrackedActorsOnly;
+extern u8 cutsceneTrackedActorsOnly;
 extern u8 cutsceneHidesLevel;
 extern u8 cutsceneEndHoldState;
 extern u8 D_800C3C8D;
@@ -397,7 +397,168 @@ s32 cutsceneIsViewed(s32 level, s32 bit) {
     }
     return 0;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_1501D348.s")
+extern u8 pendingCutscene;
+extern s8 D_800DBFF4;
+extern s32 currentLevel;
+extern u8 D_800C35E8;
+extern s32 D_800C35E0[];
+extern Game49D30Spline *trackSplines[];
+extern u8 *D_800C3958[];
+extern Game49D30Selection *cutsceneTrackTargets[];
+extern u8 cutsceneStartMode;
+extern s32 D_800C3C94;
+extern Game1FFE8Key *cutsceneTrackKeys[][30];
+void func_150242F8(s32, s32);
+void func_1501EC38(s32);
+void func_15020EC4(s32);
+void func_1501E81C(s32, s32);
+void func_100226F0(void *arg0, s32 arg1);
+void func_1501D348(s32, s32, s32, s32, s32);
+typedef struct D9AFResourceEntry {
+    void *data;
+    u32 size;
+} D9AFResourceEntry;
+
+void func_1501C730(s32, s32, s32, s32, s32);
+void *func_10003C40(s32, s32, s32, s32);
+void func_15022BA4(s32);
+void func_15020388(s32, s32);
+void func_150238D0(void);
+void func_15022234(s32);
+void func_15022248(s32);
+void func_15022848(s32);
+void func_15022754(s32);
+void func_15022528(s32);
+void func_1501DAAC(s32);
+extern u8 pendingCutsceneFromIdle;
+extern u8 D_800C35A8;
+extern u8 D_800C3C98;
+extern u16 D_800C3C9A;
+extern void (*D_800840FC[])(s32, s32, s32, s32);
+
+void func_1501D348(s32 level, s32 index, s32 set, s32 mode, s32 arg4) {
+    s32 i;
+    D9AFResourceEntry *entries;
+    u16 *header;
+    s32 pos;
+    s32 count;
+    s32 size;
+
+    if (D_800C35EA[set] == 1 || pendingCutscene != 0) {
+        return;
+    }
+    cutsceneStartMode = mode;
+    D_800C3C94 = arg4;
+    if (level != currentLevel) {
+        pendingCutscene = index + 1;
+        func_1501C730(1, level, 0, 0, 0);
+        if (D_800C35EA[set] != 0) {
+            pendingCutsceneFromIdle = 0;
+        } else {
+            pendingCutsceneFromIdle = 1;
+        }
+        return;
+    }
+    (&D_800C35E8)[set] = index;
+    if (D_800C35EA[set] != 2) {
+        D_800C35A8 = currentLevel;
+        D_800C3C98 = index;
+    }
+    cutsceneReset(set);
+    if (cutsceneLoadResource(level, index, set) == 0) {
+        return;
+    }
+    entries = (D9AFResourceEntry *)cutsceneResource[set];
+    header = entries[0].data;
+    cutsceneTrackKeyCounts[set] = func_10003C40(header[0] * 2, 1, 0, 0);
+    pos = 1;
+    for (i = 0; i < header[0]; i++) {
+        cutsceneTrackKeyCounts[set][i] = entries[pos].size >> 3;
+        pos++;
+    }
+    count = header[1];
+    if (count < header[0]) {
+        count = header[0];
+    }
+    size = count * 2;
+    D_800C35D0[set] = func_10003C40(size, 1, 0, 0);
+    func_100226F0(D_800C35D0[set], size);
+    count = header[2];
+    if (count < header[0]) {
+        count = header[0];
+    }
+    size = count * 2;
+    cutsceneTrackEventCounts[set] = func_10003C40(size, 1, 0, 0);
+    func_100226F0(cutsceneTrackEventCounts[set], size);
+    D_800C35E0[set] = (s32)func_10003C40(header[3] * 4, 1, 0, 0);
+    trackSplines[set] = func_10003C40(header[0] * sizeof(Game49D30Spline), 1, 0, 0);
+    for (i = 0; i < header[0]; i++) {
+        if (cutsceneTrackKeyCounts[set][i] != 0) {
+            trackSplines[set][i].keyTimes = func_10003C40(cutsceneTrackKeyCounts[set][i] * 4, 1, 0, 0);
+            trackSplines[set][i].sampleTimes = func_10003C40(0x194, 1, 0, 0);
+        }
+    }
+    D_800C3958[set] = func_10003C40(header[0] * 0x44, 1, 0, 0);
+    for (i = 0; i < header[0]; i++) {
+        D_800C3960[set][i] = func_10003C40(0x10, 1, 0, 0);
+    }
+    for (i = 0; i < header[0]; i++) {
+        cutsceneTrackEventCounts[set][i] = 0;
+        D_800C35D0[set][i] = 0;
+        cutsceneTrackKeyCounts[set][i] = 0;
+    }
+    cutsceneTrackCount[set] = header[0];
+    pos = 1;
+    for (i = 0; i < header[0]; i++) {
+        cutsceneTrackKeyCounts[set][i] = entries[pos].size >> 3;
+        cutsceneTrackKeys[set][i] = entries[pos].data;
+        pos++;
+    }
+    cutsceneTrackTargets[set] = entries[pos].data;
+    pos += header[0];
+    for (i = 0; i < header[1]; i++) {
+        D_800C35D0[set][i] = entries[pos].size >> 3;
+        D_800C3778[set][i] = entries[pos].data;
+        pos++;
+    }
+    for (i = 0; i < header[2]; i++) {
+        cutsceneTrackEventCounts[set][i] = entries[pos].size >> 3;
+        cutsceneTrackEvents[set][i] = entries[pos].data;
+        pos++;
+    }
+    for (i = 0; i < header[3]; i++) {
+        ((void **)D_800C35E0[set])[i] = entries[pos].data;
+        pos++;
+    }
+    if (mode != 0) {
+        D_800840FC[mode](level, index, set, arg4);
+    }
+    D_800C3C9A = cutsceneCountEvents(set);
+    cutsceneEventQueue = (s32)func_10003C40(D_800C3C9A * 12, 1, 0, 0);
+    cutsceneTime[set] = 0;
+    func_1501CDC0(set);
+    cutsceneComputeDuration(set);
+    func_15022BA4(set);
+    for (i = 0; i < cutsceneTrackCount[set]; i++) {
+        func_15020388(i, set);
+    }
+    func_150238D0();
+    D_800C35EA[set] = 1;
+    cutsceneTrackedActorsOnly = 1;
+    func_15022234(set);
+    func_15022248(set);
+    if (cutsceneTrackCount[set] == 0) {
+        func_1501E81C(0, set);
+    }
+    func_150242F8(1, set);
+    func_1501EC38(set);
+    func_15022848(set);
+    func_15022754(set);
+    func_15022528(set);
+    func_15020EC4(set);
+    D_800DBFF4 = 4;
+    func_1501DAAC(set);
+}
 typedef struct Game49D30ColorEvent {
     u8 pad0[5];
     s8 color;
@@ -466,10 +627,6 @@ void func_1501DAAC(s32 set) {
     }
     cutsceneTime[set] = cutsceneStartTime;
 }
-void func_150242F8(s32, s32);
-void func_1501EC38(s32);
-void func_15020EC4(s32);
-void func_1501E81C(s32, s32);
 s32 cutsceneActorHasTrack(void *);
 void func_1502178C(void *, s32, s32);
 extern s32 unscaledFrameTicks;
@@ -502,10 +659,8 @@ void *findOwnedActor(void *, s32);
 void actorDestroy(u8 *, s32);
 void func_1000E17C(void);
 extern u8 D_800C35A9;
-extern u8 pendingCutscene;
 extern u8 D_800C3C8D;
 extern u8 D_800D121C;
-extern s8 D_800DBFF4;
 extern s8 cutsceneStartOverrideSet;
 
 void cutsceneSkip(s32 set) {
@@ -547,8 +702,6 @@ void cutsceneSkip(s32 set) {
 }
 extern s32 D_8000030C;
 extern u16 playerButtonsPressed;
-extern s32 currentLevel;
-extern u8 D_800C35E8;
 extern u8 D_800D2E40;
 s32 cutsceneIsViewed(s32, s32);
 
@@ -667,9 +820,6 @@ void cutsceneAdvanceTime(s32 set) {
     }
 }
 void func_10004074(s32);
-extern s32 D_800C35E0[];
-extern Game49D30Spline *trackSplines[];
-extern u8 *D_800C3958[];
 
 void cutsceneFreeTracks(s32 set) {
     s32 index;
@@ -718,7 +868,6 @@ void cutsceneFreeTracks(s32 set) {
     }
 }
 void *findActorByUniqueId(u8);
-extern Game49D30Selection *cutsceneTrackTargets[];
 
 void func_1501E73C(s32 set) {
     s32 i;
@@ -750,7 +899,6 @@ typedef struct Game49D30TransitionView {
     f32 field1A0;
 } Game49D30TransitionView;
 
-void func_1501D348(s32, s32, s32, u8, s32);
 void func_1501EA18(s32);
 void cutsceneResourceSlotsFree(void);
 void viewSetFovPending(s32, f32, f32, f32);
@@ -758,8 +906,6 @@ void effectBroadcastAll(s32, u8);
 extern u8 followUpCutsceneLevel;
 extern s8 D_800C3671;
 extern s8 cutscenePauseDisabled;
-extern u8 cutsceneStartMode;
-extern s32 D_800C3C94;
 extern void *cameras;
 
 void func_150235DC(s32);
@@ -904,7 +1050,6 @@ void func_1501EA18(s32 set) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_49D30/func_1501EC38.s")
 void func_15020878(s32, s32, s32);
 void cutsceneTrackSegmentPoints(void *, void *, s32, s32);
-extern Game1FFE8Key *cutsceneTrackKeys[][30];
 
 s32 cutsceneTrackSampleAtTime(s32 track, f32 time, f32 *positions, s32 set, s32 *keyOut) {
     s32 key;
@@ -1814,7 +1959,6 @@ s32 func_15023264(s32 set, s32 arg1) {
     }
     return best;
 }
-void func_100226F0(void *arg0, s32 arg1);
 extern u8 cutsceneResourceSlots;
 
 void cutsceneResourceSlotsClear(void) {

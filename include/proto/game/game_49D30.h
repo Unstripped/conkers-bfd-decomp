@@ -30,6 +30,9 @@ void cutsceneMarkViewed(s32, s32);
 #ifndef PROTO_SKIP_cutsceneIsViewed
 s32 cutsceneIsViewed(s32, s32);
 #endif
+#ifndef PROTO_SKIP_func_1501D348
+void func_1501D348(s32, s32, s32, s32, s32);
+#endif
 #ifndef PROTO_SKIP_func_1501DAAC
 void func_1501DAAC(s32);
 #endif
