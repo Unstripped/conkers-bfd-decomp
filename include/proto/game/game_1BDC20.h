@@ -2,6 +2,7 @@
 #ifndef PROTO_GAME_GAME_1BDC20_H
 #define PROTO_GAME_GAME_1BDC20_H
 #include "types.h"
+struct D9AJEmitter;
 #ifndef PROTO_SKIP_func_15190770
 void *func_15190770(void *, s32, u8, s32);
 #endif
@@ -11,6 +12,9 @@ void func_15190840(void *);
 #ifndef PROTO_SKIP_func_1519086C
 void func_1519086C(void *);
 #endif
+#ifndef PROTO_SKIP_func_15190898
+void func_15190898(struct D9AJEmitter *);
+#endif
 #ifndef PROTO_SKIP_func_15190F9C
 s32 func_15190F9C(u8 *);
 #endif
@@ -19,6 +23,9 @@ void *func_1519108C(u8 *, s16);
 #endif
 #ifndef PROTO_SKIP_func_15191400
 void func_15191400(u8 *);
+#endif
+#ifndef PROTO_SKIP_func_15191520
+s32 func_15191520(u8 *);
 #endif
 #ifndef PROTO_SKIP_func_1519187C
 s32 func_1519187C(void *);

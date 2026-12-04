@@ -3206,6 +3206,16 @@
         }
       },
       {
+        "address": "0x800A8014",
+        "section": ".rodata.1bdc20_0",
+        "owner": {
+          "sources": [
+            "src/game/game_1BDC20.c",
+            "src/done/game/game_1BDC20.c"
+          ]
+        }
+      },
+      {
         "address": "0x800A80FC",
         "section": ".rodata",
         "owner": {
