@@ -12,7 +12,167 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1F3780/func_151C62D0.s")
+f32 sqrtf(f32);
+#pragma intrinsic(sqrtf)
+f32 fabsf(f32);
+#pragma intrinsic(fabsf)
+void actorGetFacingBasis(void *, void *, void *, void *, f32);
+s32 func_1514654C(void *, s32, s32, void **, void **, s32);
+void *func_151C229C(Vec3f *, Vec3f *, s32, Vec3f *, u8, s32, f32, f32, f32, f32, f32, u8, u8 *, u8, u8, u8, u8, u8, u8, s8, s32, f32, u8, s8, s32, u8, s32);
+void func_151D5174(void *, void *, void *, void *, void *, void *, void *, Vec3f **, Vec3f **, void *);
+s32 func_15142A5C(void *);
+void matrixTransformOffsets(s32 *, s32 *, s32, s32);
+void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
+void func_151D5148(void *);
+void func_151C6D70(s32, u8, s32, s16, u8, s32);
+f32 randomUnitFloat(void);
+
+typedef struct D9NDescriptor {
+    u8 flags;
+    u8 pad1;
+    s16 timer;
+    u8 level;
+    u8 playerMask;
+    s8 updateIndex;
+    u8 pad7;
+} D9NDescriptor;
+
+void *func_151D8868(D9NDescriptor *, s32, u8, s32);
+extern s32 D_800AAB00[];
+extern f32 D_800AAB08[];
+extern u8 D_800AAB20[];
+extern Vec3f D_800AAB38[], D_800AAB50[];
+extern Vec3f D_800AAB68[];
+extern f32 D_800AABF8;
+extern f32 D_800AABFC;
+extern f32 D_800AAC00;
+extern s32 maxPlayerIndex;
+extern u8 splitScreenEffectShift;
+
+void *func_151C62D0(struct127 *actor, u8 arg1, u8 arg2, s32 arg3, s16 arg4, u8 arg5, s32 arg6) {
+    Vec3f position;
+    Vec3f direction;
+    Vec3f target;
+    Vec3f resultPosition;
+    Vec3f resultDirection;
+    Vec3f side;
+    Vec3f first;
+    Vec3f second;
+    s32 transform;
+    s32 matrix;
+    Vec3f *positionPtr;
+    Vec3f *directionPtr;
+    Vec3f up;
+
+    if (actor == NULL) {
+        return NULL;
+    }
+    if (arg1 >= 2) {
+        return NULL;
+    }
+    if (func_15142A5C(actor) != 0) {
+        return NULL;
+    }
+    func_151D5148(actor);
+    if (!arg2) {
+        actorGetFacingBasis(actor, &direction, &side, &up, D_800AABF8);
+    }
+    matrix = (s32)actor->matrices;
+    if (matrix != 0) {
+        s32 inputs[5];
+        f32 *outputs[5];
+
+        transform = D_800AAB00[arg1] + matrix;
+        outputs[0] = &position.x;
+        outputs[1] = &first.x;
+        outputs[2] = &second.x;
+        outputs[3] = &target.x;
+        outputs[4] = &direction.x;
+        inputs[0] = (s32)&(*(Vec3f (*)[])D_800AAB08)[arg1];
+        inputs[1] = (s32)&D_800AAB38[arg1];
+        inputs[2] = (s32)&D_800AAB50[arg1];
+        inputs[3] = (s32)&D_800AAB68[arg1];
+        inputs[4] = (s32)&(*(Vec3f (*)[])D_800AAB20)[arg1];
+        if (arg3 != 0) {
+            if (func_1514654C(actor, arg3, 0, (void **)inputs, (void **)outputs, arg2 ? 5 : 4) == 0) {
+                return NULL;
+            }
+        } else {
+            matrixTransformOffsets(inputs, (s32 *)outputs, transform, arg2 ? 5 : 4);
+        }
+        second.x -= first.x;
+        second.y -= first.y;
+        second.z -= first.z;
+        if (arg2) {
+            direction.x -= position.x;
+            direction.y -= position.y;
+            direction.z -= position.z;
+        }
+    } else {
+        f32 sideZ;
+        f32 sideX;
+        f32 offset;
+
+        if (arg2) {
+            return NULL;
+        }
+        if (D_800AABFC < fabsf(direction.x) || D_800AABFC < fabsf(direction.z)) {
+            f32 scale;
+
+            scale = 1.0f / sqrtf(direction.x * direction.x + direction.z * direction.z);
+            sideZ = direction.z * scale;
+            sideX = -direction.x * scale;
+        } else {
+            sideZ = 1.0f;
+            sideX = 0.0f;
+        }
+        if (arg1) {
+            offset = 34.0f;
+        } else {
+            offset = -34.0f;
+        }
+        position.x = actor->x_position + offset * sideX;
+        position.y = actor->y_position + 49.0f;
+        position.z = actor->z_position + offset * sideZ;
+        target = position;
+    }
+    func_151D5174(actor, &position, &direction, &side, &up, &resultPosition, &resultDirection,
+                  &positionPtr, &directionPtr, &target);
+    if (actor->camera != NULL) {
+        D9NDescriptor descriptor;
+
+        descriptor.flags = 1;
+        descriptor.timer = (randomU32() % 11U) + 11;
+        descriptor.playerMask = 1 << actor->camera->playerIndex;
+        descriptor.level = (randomU32() % 1U) + 8;
+        descriptor.updateIndex = -1;
+        func_151D8868(&descriptor, 0, 0xFF, 1);
+    }
+    if (actor->matrices != NULL && (actor->hiddenFromPlayerMask & 0xF) != 0xF) {
+        s32 mask;
+        u32 shift;
+
+        if (arg2 || (maxPlayerIndex < 2 && (randomU32() & 1))) {
+            func_151D3F14(&position, arg5, arg6);
+        }
+        if ((arg2 || maxPlayerIndex < 2) && (randomU32() & 1)) {
+            func_151D4408(&first, &second, transform, actor, 1.0f, arg5, arg6);
+        }
+        mask = 1;
+        for (shift = splitScreenEffectShift; shift > 0; shift--) {
+            mask |= 1 << shift;
+        }
+        if (arg2 || !(randomU32() & mask)) {
+            func_151C6D70((s32)actor, arg1, (s32)&position, arg4, arg5, arg6);
+        }
+    }
+    return func_151C229C(&target, &direction, (s32)positionPtr, directionPtr, 1, 0, 300.0f,
+                         D_800AAC00, randomUnitFloat() * 10.0f + 25.0f,
+                         randomUnitFloat() * 150.0f + 400.0f, 50.0f,
+                         randomU32() % 156U + 100, (u8 *)actor, arg2 ? 0 : 1, arg2 ? 0 : 1,
+                         arg2 ? 0 : 1, 8, arg2 ? 0 : 1, 1, 0, 0x1A, 0.0f, 0xFF, -1, 0, arg5,
+                         arg6);
+}
 void func_151C69CC();
 
 void func_151C6974(s32 arg0, s32 arg1, s32 arg2) {
@@ -23,10 +183,6 @@ void func_151C69A0(s32 arg0, s32 arg1, s32 arg2) {
 }
 void matrixTransformOffset(f32 *, f32 *, s32);
 void *func_15102B38(s32, u8, s32, s32, f32 *, s16, u8, f32, s32, u8, s32, s16, u8, s32);
-f32 randomUnitFloat(void);
-extern s32 D_800AAB00[];
-extern f32 D_800AAB08[];
-extern u8 D_800AAB20[];
 extern f32 D_800AAC10;
 extern f32 D_800AAC14;
 extern f32 D_800AAC18;
@@ -56,13 +212,7 @@ typedef struct Game1F3780EffectPacket {
 } Game1F3780EffectPacket;
 
 void func_150F7470(Vec3f *, Vec3f *, s32, Vec3f *, u8, s32, f32, f32, f32, u8 *, u8, u8, u8, u8, s32, s8, s32, u8, u8, s32);
-s32 func_15142A5C(void *);
-void matrixTransformOffsets(s32 *, s32 *, s32, s32);
 s32 effectListFindByKind(void *, s16, void **);
-void func_151D4408(void *, void *, s32, void *, f32, s32, s32);
-void func_151D5148(void *);
-void func_151C6D70(s32, u8, s32, s16, u8, s32);
-extern Vec3f D_800AAB38[], D_800AAB50[];
 extern f32 D_800AAC08, D_800AAC0C;
 
 void func_151C6A28(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
