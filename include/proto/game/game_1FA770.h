@@ -2,6 +2,8 @@
 #ifndef PROTO_GAME_GAME_1FA770_H
 #define PROTO_GAME_GAME_1FA770_H
 #include "types.h"
+#include "PR/gbi.h"
+struct D9LTrail;
 struct Game1FA770DispatchOwner;
 struct Game1FA770Object;
 #ifndef PROTO_SKIP_func_151CD2C0
@@ -22,8 +24,14 @@ s32 func_151CD4C0(void *, u8, s32, u8, s32);
 #ifndef PROTO_SKIP_func_151CD674
 s32 func_151CD674(u8 *);
 #endif
+#ifndef PROTO_SKIP_func_151CD7BC
+s32 func_151CD7BC(struct D9LTrail *);
+#endif
 #ifndef PROTO_SKIP_func_151CDB94
 s32 func_151CDB94(void *);
+#endif
+#ifndef PROTO_SKIP_func_151CDE20
+Gfx *func_151CDE20(struct D9LTrail *, Gfx *, s16);
 #endif
 #ifndef PROTO_SKIP_func_151CE47C
 void func_151CE47C(struct Game1FA770Object *);

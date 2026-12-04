@@ -7,8 +7,6 @@
  *
  * TODO: Implement these source-unit functions:
  * - func_151CD4C0
- * - func_151CD7BC
- * - func_151CDE20
  *
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
@@ -232,130 +230,147 @@ s32 func_151CD674(u8 *effect) {
 f32 func_15047D60(f32);
 f32 randomUnitFloat();                                /* extern */
 f32 wrapAngle(f32);                             /* extern */
-extern f32 D_800AAFC8;
-extern f32 D_800AAFCC;
-extern f32 D_800AAFD0;
-extern f32 D_800AAFD4;
-extern f32 D_800AAFD8;
-extern f32 D_800AAFDC;
-extern f32 D_800AAFE0;
 
-#if 0 /* CONKER_DEFERRED_CANDIDATE func_151CD7BC CURRENT (5037) */
-s32 func_151CD7BC(u8 *arg0) {
-    typedef struct { f32 x, z; } Position;
-    Position position;
-    volatile f32 spB0;
-    volatile f32 spAC;
-    volatile f32 spA8;
-    volatile f32 sp90;
-    volatile f32 sp84;
-    u8 *sp6C;
+typedef struct D9LTrailXZ {
+    f32 x;
+    f32 z;
+} D9LTrailXZ;
+
+typedef struct D9LTrailState {
+    f32 radiusX;
+    f32 radiusZ;
+    f32 angleX;
+    f32 angleZ;
+    f32 speedX;
+    f32 speedZ;
+    D9LTrailXZ position;
+    f32 time;
+    f32 widthBase;
+    f32 widthRange;
+    f32 widthAngle;
+    f32 widthSpeed;
+    f32 width;
+    f32 previousT;
+    f32 t;
+    f32 pending;
+    f32 floorY;
+    s32 id;
+    u8 texture;
+} D9LTrailState;
+
+typedef struct D9LTrailPoint {
+    Vec3f position;
+    f32 velocity;
+    f32 width;
+    s16 alpha;
+    u8 pad16[2];
+    f32 t;
+} D9LTrailPoint;
+
+typedef struct D9LTrail {
+    u8 pad0[0x10];
+    Vec3f position;
+    u8 pad1C[2];
+    u16 flags;
+    u8 pad20[5];
+    u8 capacity;
+    u8 pad26[6];
+    s8 count;
+    s8 start;
+    s8 end;
+    u8 pad2F[0x55];
+    void *buffer;
+    u8 pad88[0xC];
+    D9LTrailPoint *points;
+    D9LTrailState *state;
+} D9LTrail;
+
+s32 func_151CD7BC(D9LTrail *trail) {
+    D9LTrailState *state;
+    D9LTrailPoint *points;
+    f32 inv;
+    f32 time;
+    f32 timeStep;
+    f32 dz;
+    f32 dx;
+    D9LTrailXZ position;
+    f32 width;
+    f32 t;
+    f32 dWidth;
+    D9LTrailPoint *point;
     f32 stepX;
+    f32 dT;
     f32 stepZ;
-    f32 stepPhase;
-    f32 stepAngle;
-    f32 gravity;
-    f32 acceleration;
-    f32 baseVelocity;
-    f32 step;
-    f32 result;
-    f32 temp_fs4;
-    f32 temp_fs5;
-    f32 temp_ft2;
-    f32 temp_ft4;
-    f32 temp_fv0;
-    f32 var_fa0;
-    f32 var_fa1;
-    f32 var_ft4;
-    u8 *temp_s3;
-    s8 temp_v1;
-    u8 *temp_s1;
-    u8 *temp_v0;
-    u8 *temp_v0_2;
+    f32 stepWidth;
+    f32 stepT;
 
-    temp_s1 = (void *)(*(void **)((u8 *)arg0 + 0x98));
-    temp_s3 = *(u8 **)((u8 *)arg0 + 0x94);
-    *(f32 *)((u8 *)temp_s1 + 8) = (f32) (*(f32 *)((u8 *)temp_s1 + 8) + (*(f32 *)((u8 *)temp_s1 + 0x10) * frameDelta));
-    *(f32 *)((u8 *)temp_s1 + 0xC) = (f32) (*(f32 *)((u8 *)temp_s1 + 0xC) + (*(f32 *)((u8 *)temp_s1 + 0x14) * frameDelta));
-    *(f32 *)((u8 *)temp_s1 + 8) = wrapAngle(*(f32 *)((u8 *)temp_s1 + 8));
-    *(f32 *)((u8 *)temp_s1 + 0xC) = wrapAngle(*(f32 *)((u8 *)temp_s1 + 0xC));
-    *(f32 *)((u8 *)temp_s1 + 0x2C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x2C) + (*(f32 *)((u8 *)temp_s1 + 0x30) * frameDelta));
-    *(f32 *)((u8 *)temp_s1 + 0x2C) = wrapAngle(*(f32 *)((u8 *)temp_s1 + 0x2C));
-    *(f32 *)((u8 *)temp_s1 + 0x40) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x40) + (D_800AAFC8 * frameDelta));
-    *(f32 *)((u8 *)temp_s1 + 0x3C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x3C) + ((D_800AAFCC + (randomUnitFloat() * D_800AAFD0)) * D_800AAFD4 * frameDelta));
-    if (*(f32 *)((u8 *)temp_s1 + 0x3C) >= 16384.0f) {
-        do {
-            *(f32 *)((u8 *)temp_s1 + 0x3C) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x3C) - 16384.0f);
-        } while (*(f32 *)((u8 *)temp_s1 + 0x3C) >= 16384.0f);
+    state = trail->state;
+    points = trail->points;
+    state->angleX += state->speedX * frameDelta;
+    state->angleZ += state->speedZ * frameDelta;
+    state->angleX = wrapAngle(state->angleX);
+    state->angleZ = wrapAngle(state->angleZ);
+    state->widthAngle += state->widthSpeed * frameDelta;
+    state->widthAngle = wrapAngle(state->widthAngle);
+    state->pending += 0.273013f * frameDelta;
+    state->t += (10220.0f + randomUnitFloat() * 9434.0f) * 0.01f * frameDelta;
+    while (state->t >= 16384.0f) {
+        state->t -= 16384.0f;
     }
-    temp_fv0 = *(f32 *)((u8 *)temp_s1 + 0x40);
-    if (temp_fv0 > 1.0f) {
-        temp_fs4 = 1.0f / temp_fv0;
-        temp_v0 = (void *)(temp_s1 + 0x18);
-        temp_ft4 = *(f32 *)((u8 *)temp_s1 + 0x20) + frameDelta;
-        spAC = -(temp_ft4 * temp_fs4);
-        position = *(Position *)(temp_s1 + 0x18);
-        spB0 = temp_ft4;
-        sp6C = temp_v0;
-        temp_fs5 = ((func_15047D60(*(f32 *)((u8 *)temp_s1 + 8)) * *(f32 *)((u8 *)temp_s1 + 0)) + *(f32 *)((u8 *)arg0 + 0x10)) - *(f32 *)((u8 *)temp_s1 + 0x18);
-        spA8 = ((func_15047D60(*(f32 *)((u8 *)temp_s1 + 0xC)) * *(f32 *)((u8 *)temp_s1 + 4)) + *(f32 *)((u8 *)arg0 + 0x18)) - *(f32 *)((u8 *)temp_s1 + 0x1C);
-        result = func_15047D60(*(f32 *)(temp_s1 + 0x2C));
-        var_fa0 = *(f32 *)(temp_s1 + 0x34);
-        var_ft4 = spB0;
-        temp_ft2 = ((result * *(f32 *)(temp_s1 + 0x28)) + *(f32 *)(temp_s1 + 0x24)) - var_fa0;
-        sp90 = temp_ft2;
-        var_fa1 = *(f32 *)((u8 *)temp_s1 + 0x3C);
-        sp84 = var_fa1 - *(f32 *)((u8 *)temp_s1 + 0x38);
-        if (*(f32 *)((u8 *)temp_s1 + 0x40) > 1.0f) {
-            stepX = temp_fs5 * temp_fs4;
-            stepZ = spA8 * temp_fs4;
-            stepPhase = sp90 * temp_fs4;
-            stepAngle = sp84 * temp_fs4;
-            gravity = D_800AAFD8;
-            acceleration = D_800AAFDC;
-            baseVelocity = D_800AAFE0;
+    if (state->pending > 1.0f) {
+        inv = 1.0f / state->pending;
+        time = state->time + frameDelta;
+        timeStep = -(time * inv);
+        position = state->position;
+        dx = func_15047D60(state->angleX) * state->radiusX + trail->position.x - state->position.x;
+        dz = func_15047D60(state->angleZ) * state->radiusZ + trail->position.z - state->position.z;
+        dWidth = func_15047D60(state->widthAngle) * state->widthRange + state->widthBase - state->width;
+        dT = state->t - state->previousT;
+        width = state->width;
+        t = state->t;
+        if (state->pending > 1.0f) {
+            stepX = dx * inv;
+            stepZ = dz * inv;
+            stepWidth = dWidth * inv;
+            stepT = dT * inv;
             do {
-                temp_v0_2 = (void *)((*(s8 *)((u8 *)arg0 + 0x2E) * 0x1C) + temp_s3);
-                *(f32 *)((u8 *)temp_v0_2 + 0) = position.x;
-                *(f32 *)((u8 *)temp_v0_2 + 4) = (f32) *(f32 *)((u8 *)arg0 + 0x14);
-                *(f32 *)((u8 *)temp_v0_2 + 0xC) = baseVelocity;
-                *(f32 *)((u8 *)temp_v0_2 + 0x10) = var_fa0;
-                *(s16 *)((u8 *)temp_v0_2 + 0x14) = 0xFF;
-                *(f32 *)((u8 *)temp_v0_2 + 0x18) = var_fa1;
-                *(f32 *)((u8 *)temp_v0_2 + 8) = position.z;
-                var_fa0 += stepPhase;
-                var_fa1 += stepAngle;
-                step = frameDelta;
-                *(f32 *)(temp_v0_2 + 4) = *(f32 *)(temp_v0_2 + 4) + ((baseVelocity * step) + (acceleration * (step * step)));
-                *(f32 *)(temp_v0_2 + 0xC) = baseVelocity + (gravity * frameDelta);
-                *(s8 *)((u8 *)arg0 + 0x2E) = (s8) (*(s8 *)((u8 *)arg0 + 0x2E) + 1);
-                if (*(u8 *)((u8 *)arg0 + 0x25) == *(s8 *)((u8 *)arg0 + 0x2E)) {
-                    *(s8 *)((u8 *)arg0 + 0x2E) = 0;
+                point = &points[trail->end];
+                point->position.x = position.x;
+                point->position.y = trail->position.y;
+                point->position.z = position.z;
+                point->velocity = -3.772f;
+                point->width = width;
+                point->alpha = 0xFF;
+                point->t = t;
+                point->position.y += point->velocity * frameDelta + -0.12750001f * (frameDelta * frameDelta);
+                point->velocity += -0.25500003f * frameDelta;
+                width += stepWidth;
+                t += stepT;
+                trail->end++;
+                if (trail->end == trail->capacity) {
+                    trail->end = 0;
                 }
-                temp_v1 = *(s8 *)((u8 *)arg0 + 0x2D);
-                *(s8 *)((u8 *)arg0 + 0x2C) = (s8) (*(s8 *)((u8 *)arg0 + 0x2C) + 1);
-                if (temp_v1 == *(s8 *)((u8 *)arg0 + 0x2E)) {
-                    *(s8 *)((u8 *)arg0 + 0x2D) = (s8) (temp_v1 + 1);
-                    if (*(u8 *)((u8 *)arg0 + 0x25) == *(s8 *)((u8 *)arg0 + 0x2D)) {
-                        *(s8 *)((u8 *)arg0 + 0x2D) = 0;
+                trail->count++;
+                if (trail->end == trail->start) {
+                    trail->start++;
+                    if (trail->start == trail->capacity) {
+                        trail->start = 0;
                     }
-                    *(s8 *)((u8 *)arg0 + 0x2C) = (s8) (*(s8 *)((u8 *)arg0 + 0x2C) - 1);
+                    trail->count--;
                 }
                 position.x += stepX;
-                var_ft4 += spAC;
                 position.z += stepZ;
-                *(f32 *)((u8 *)temp_s1 + 0x40) = (f32) (*(f32 *)((u8 *)temp_s1 + 0x40) - 1.0f);
-            } while (*(f32 *)((u8 *)temp_s1 + 0x40) > 1.0f);
+                time += timeStep;
+                state->pending -= 1.0f;
+            } while (state->pending > 1.0f);
         }
-        *(Position *)sp6C = position;
-        *(f32 *)((u8 *)temp_s1 + 0x34) = var_fa0;
-        *(f32 *)((u8 *)temp_s1 + 0x38) = var_fa1;
-        *(f32 *)((u8 *)temp_s1 + 0x20) = var_ft4;
+        state->position = position;
+        state->width = width;
+        state->previousT = t;
+        state->time = time;
     }
     return 1;
 }
-#endif /* CONKER_DEFERRED_CANDIDATE func_151CD7BC */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1FA770/func_151CD7BC.s")
 
 f32 fabsf(f32);
 #pragma intrinsic (fabsf)
@@ -405,7 +420,145 @@ s32 func_151CDB94(void *effect) {
     } while (i != *(s8 *)((u8 *)effect + 0x2E));
     return 1;
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1FA770/func_151CDE20.s")
+#ifndef F3DEX_GBI_2
+#define F3DEX_GBI_2
+#endif
+#include <PR/mbi.h>
+
+typedef struct D9LTrailVertex {
+    s16 x, y, z;
+    s16 flag;
+    s16 s, t;
+    u8 r, g, b, a;
+} D9LTrailVertex;
+
+void doubleBufferAcquire(void **, s16, s32, void **, u8 *);
+s32 effectGfxSetTexture(s32, s32, s32, s32, s32, s32, s32, u8, s32, u8 *, s32);
+Gfx *effectGfxSetCombine(Gfx *, u8, u8 *);
+Gfx *effectGfxSetGeometryMode(Gfx *, s32, s32);
+Gfx *effectGfxSetOtherMode(Gfx *, s32, s32, u8 *);
+extern s32 D_800AAEE0[];
+extern s32 effectTextureDescriptors[][3];
+extern s32 renderModePresets[][2];
+extern s32 textureLutMode;
+extern f32 cameraAngleSine[];
+extern f32 cameraAngleCosine[];
+
+Gfx *func_151CDE20(D9LTrail *trail, Gfx *gdl, s16 viewIndex) {
+    D9LTrailVertex *vtx;
+    s32 index;
+    s32 last;
+    u8 flag;
+    f32 xOffset;
+    f32 zOffset;
+    Vec3f next;
+    Vec3f previous;
+    D9LTrailState *state;
+    D9LTrailPoint *points;
+
+    if (trail->count >= 2) {
+        doubleBufferAcquire(&trail->buffer, viewIndex, (trail->capacity * 2 + 10) * sizeof(D9LTrailVertex),
+                            (void **)&vtx, NULL);
+        if (vtx != NULL) {
+            state = trail->state;
+            points = trail->points;
+            flag = 1;
+            gdl = (Gfx *)effectGfxSetTexture((s32)gdl, (s32)effectTextureDescriptors[D_800AAEE0[state->texture]],
+                                             0, 0, 0, 0, D_800AAEE0[state->texture], 0, 0, &flag, 3);
+            gdl = effectGfxSetCombine(gdl, 0x4E, &flag);
+            gdl = effectGfxSetGeometryMode(gdl, 0x200005, 0x1F0600);
+            gdl = effectGfxSetOtherMode(gdl, textureLutMode | 0x80000 | 0x2000 | 0xC00 | 0x80 | 0x20,
+                                        renderModePresets[3][0] | renderModePresets[3][1], &flag);
+            if (trail->flags & 2) {
+                index = trail->end - 1;
+                if (index < 0) {
+                    index = trail->capacity - 1;
+                }
+                previous = trail->position;
+                last = index;
+            } else {
+                last = trail->end - 1;
+                if (last < 0) {
+                    last = trail->capacity - 1;
+                }
+                index = last - 1;
+                if (index < 0) {
+                    index = trail->capacity - 1;
+                }
+                previous = points[last].position;
+            }
+            next = points[index].position;
+            zOffset = cameraAngleSine[viewIndex] * points[last].width;
+            xOffset = cameraAngleCosine[viewIndex] * points[last].width;
+            vtx->x = previous.x + xOffset;
+            vtx->y = previous.y;
+            vtx->z = previous.z - zOffset;
+            vtx->s = 0;
+            vtx->t = points[last].t;
+            vtx->r = 0xFF;
+            vtx->g = 0xFF;
+            vtx->b = 0xFF;
+            vtx->a = points[last].alpha;
+            vtx->flag = 0;
+            vtx++;
+            vtx->x = previous.x - xOffset;
+            vtx->y = previous.y;
+            vtx->z = previous.z + zOffset;
+            vtx->s = 0x7FF;
+            vtx->t = points[last].t;
+            vtx->r = 0xFF;
+            vtx->g = 0xFF;
+            vtx->b = 0xFF;
+            vtx->a = points[last].alpha;
+            vtx->flag = 0;
+            vtx++;
+            do {
+                zOffset = cameraAngleSine[viewIndex] * points[index].width;
+                xOffset = cameraAngleCosine[viewIndex] * points[index].width;
+                vtx->x = next.x + xOffset;
+                vtx->y = next.y;
+                vtx->z = next.z - zOffset;
+                vtx->s = 0;
+                vtx->t = points[index].t;
+                vtx->r = 0xFF;
+                vtx->g = 0xFF;
+                vtx->b = 0xFF;
+                vtx->a = points[index].alpha;
+                vtx->flag = 0;
+                vtx++;
+                vtx->x = next.x - xOffset;
+                vtx->y = next.y;
+                vtx->z = next.z + zOffset;
+                vtx->s = 0x7FF;
+                vtx->t = points[index].t;
+                vtx->r = 0xFF;
+                vtx->g = 0xFF;
+                vtx->b = 0xFF;
+                vtx->a = points[index].alpha;
+                vtx->flag = 0;
+                vtx++;
+                gSPVertex(gdl++, vtx - 4, 4, 0);
+                gSP1Triangle(gdl++, 0, 1, 2, 0);
+                gSP1Triangle(gdl++, 1, 3, 2, 0);
+                if (points[last].t < points[index].t) {
+                    func_10022EC0(vtx, vtx - 2, 0x20);
+                    vtx[-2].t -= 0x4000;
+                    vtx++;
+                    vtx[-2].t -= 0x4000;
+                    vtx++;
+                }
+                last = index;
+                index--;
+                if (index < 0) {
+                    index = trail->capacity - 1;
+                }
+                previous = points[last].position;
+                next = points[index].position;
+            } while (last != trail->start);
+        }
+    }
+    return gdl;
+}
 struct Game1FA770Object {
     u8 pad0[0x1E];
     volatile u16 flags;

@@ -99,8 +99,6 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_1EF500 | 0x4 | 0x4 | 0x800AAA7C | pool (func_151C436C) | `3E6A2596` (0.228659, unchanged) |
 | game_1A20A0 | 0x0 | 0x4 | 0x800A7174 | pool (func_15174BF0) | `3C23D70A` (0.01) |
 | game_1A20A0 | 0x4 | 0x10 | 0x800A71AC | pool (func_1517725C) | `3C8EFA35` ×4 ([record](game_1a20a0_float_constants.md)) |
-| game_1FA770 | 0x0 | 0x8 | 0x800AAFC0 | pool (func_151CD674) | `BE828F5D BE028F5D` |
-| game_1FA770 | 0x8 | 0xC | 0x800AAFE4 | pool (func_151CDB94) | `3E49BA5F 3DCCCCCD 40A26FC1` (0.197, 0.1, 5.076142) |
 | game_6B320 | 0x0 | 0x8 | 0x80098918 | pool (func_1503E5F8) | `38D1B717 42652EE0` (0.0001, 57.295776, [record](game_6b320_float_constants.md)) |
 | game_6B320 | 0x8 | 0x8 | 0x80098928 | pool (func_1503ECA0) | `3ECCCCCD 3F4CCCCD` (0.4, 0.8) |
 | game_F3270 | 0x0 | 0x4 | 0x800A041C | pool (func_150C60D8) | `3E4CCCCD` (0.2, [record](game_burst_velocity_literals.md)) |
@@ -332,6 +330,11 @@ keep their runtime addresses.
   `func_1500DE88` use literals, the unit's object `.rodata` is the whole ROM
   range 0x800960F0..0x800961C3 in order, so it is mapped as one INFO section
   ([record](game_39750_float_constants.md)).
+- **game_1FA770 (continue unit 2026-12-03):** the split (`.rodata.1fa770_0`
+  and `.rodata.1fa770_8`) is retired. Once `func_151CD7BC` uses literals, the
+  unit's object `.rodata` is the whole ROM range 0x800AAFC0..0x800AAFEF in
+  order, so it is mapped as one INFO section
+  ([record](game_1fa770_float_constants.md)).
 - **game_49D30:** `func_1501F72C` scales its key time by `0.01f` once before
   its binary search loop. As an `extern` IDO reloads it inside the loop; as a
   literal it is hoisted and the function matches. The checksum-validated ROM
