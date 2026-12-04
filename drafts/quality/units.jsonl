@@ -318,3 +318,4 @@
 {"type": "unit", "t": "2026-12-04T09:07:44Z", "unit": "2026-12-03: cleanup Polishgame10EF60n", "commit": "efd1f74c4914c5b041b33a59399bbe482d23a9b6"}
 {"type": "unit", "t": "2026-12-04T09:39:29Z", "unit": "2026-12-03: cleanup PolishTypes1n", "commit": "9da951b2a622fc994cbf0303770ce51c8c4077bd"}
 {"type": "unit", "t": "2026-12-04T09:55:01Z", "unit": "2026-12-03: cleanup CleanBundleNoop1", "commit": "6e8d8f55edfda34443d6709b355648224d5dba97"}
+{"type": "unit", "t": "2026-12-04T10:36:34Z", "unit": "2026-12-03: cleanup PolishTypes2n", "commit": "895ed4c7119d438284caf4967b07c59bb94eca12"}
