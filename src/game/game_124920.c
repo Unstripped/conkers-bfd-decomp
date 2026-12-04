@@ -12,7 +12,7 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-s32 vec3Normalize(f32 *, f32 *, f32 *, f32 *);
+s32 vec3Normalize(Vec3f *, Vec3f *, f32 *, f32 *);
 struct Game1F1F60Hit;
 s32 func_151C4B0C(struct Game1F1F60Hit *, struct Game1F1F60Hit *, Vec3f *, Vec3f *, f32 *, f32, u8, Vec3f *,
                   Vec3f *, u8 *, u8, f32, void *, s8, u8, u8, s32, u8);
@@ -44,13 +44,13 @@ void func_150F7470(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s32
     packet[0x7C + 0xB0] = arg15;
     if (arg2 != 0 && arg3 != NULL) {
         if (!useTarget) {
-            if (vec3Normalize(&arg3->x, &targetDir.x, NULL, NULL) == 0) {
+            if (vec3Normalize(arg3, &targetDir, NULL, NULL) == 0) {
                 return;
             }
             useTarget = 1;
         }
     } else if (arg1 != NULL) {
-        if (vec3Normalize(&arg1->x, &sourceDir.x, NULL, NULL) == 0) {
+        if (vec3Normalize(arg1, &sourceDir, NULL, NULL) == 0) {
             return;
         }
         useSource = 1;
@@ -74,7 +74,7 @@ void func_150F7470(Vec3f *arg0, Vec3f *arg1, s32 arg2, Vec3f *arg3, u8 arg4, s32
     *(f32 *)(packet + 0x7C + 0xAC) = *(f32 *)(packet + 0x7C + 0x40) * 70.0f;
     *(f32 *)(packet + 0x7C + 0x6C) = arg6;
     packet[0x7C + 0x70] |= *(f32 *)(packet + 0x7C + 0x04) > 150.0f ? 1 : 0;
-    *(f32 *)(packet + 0x00) = 1.0f;
+    *(f32 *)packet = 1.0f;
     *(f32 *)(packet + 0x04) = 1.0f;
     *(f32 *)(packet + 0x0C) = *(f32 *)(packet + 0x08) = D_800A1BC0;
     directionToYawPitch(packet + 0x7C + 0x38, (f32 *)(packet + 0x14), (f32 *)(packet + 0x10));
@@ -172,7 +172,7 @@ void func_150F802C(f32 *arg0, s16 arg1, u8 arg2, s32 arg3) {
     *(f32 *)(packet + 0x84) = arg0[1];
     *(f32 *)(packet + 0x88) = arg0[2];
     *(f32 *)(packet + 0x8C) = 0.0f;
-    *(f32 *)(packet + 0x00) = 1.0f;
+    *(f32 *)packet = 1.0f;
     *(f32 *)(packet + 0x04) = 1.0f;
     *(f32 *)(packet + 0x08) = 0.020000001f;
     *(f32 *)(packet + 0x0C) = 0.020000001f;

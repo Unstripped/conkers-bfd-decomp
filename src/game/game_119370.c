@@ -118,20 +118,21 @@ s32 func_150EBEC0(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
     return result;
 }
 s32 func_150EC3D4(void *arg0, void *arg1) {
-    s32 temp_v0;
+    struct127 *actor = arg0;
+    s32 model;
 
     if (arg0 == arg1) {
         return 0;
     }
-    if (*(s32 *)((u8 *)arg0 + 0) == 0) {
+    if (actor->interaction_state == 0) {
         return 0;
     }
-    temp_v0 = *(u8 *)((u8 *)arg0 + 4);
-    if (temp_v0 == 0xFF) {
+    model = actor->id;
+    if (model == 0xFF) {
         return 0;
     }
-    if ((temp_v0 == 0) || (temp_v0 == 1) || (temp_v0 == 2) || (temp_v0 == 3) ||
-        (temp_v0 == 4) || (temp_v0 == 0x28) || (temp_v0 == 0x77)) {
+    if ((model == 0) || (model == 1) || (model == 2) || (model == 3) ||
+        (model == 4) || (model == 0x28) || (model == 0x77)) {
         return 1;
     }
     return 0;

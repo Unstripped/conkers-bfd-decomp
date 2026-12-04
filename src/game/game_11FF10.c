@@ -34,11 +34,12 @@ extern u8 D_800CC40C;
 extern s8 D_800CC49A;
 extern void *D_800CC5EC;
 extern s32 placedObjects;
-extern s32 placedObjectActorMasks;
+extern u32 *placedObjectActorMasks;
 
 void func_150F2A60(s32 arg0) {
     s32 i;
     Game11FF10Actor *actor;
+    void *placed;
     s32 index;
 
     /* D_800CC5EC is actors[0].unk31C: the test and the field read use the two spellings, so they are two loads. */
@@ -46,13 +47,12 @@ void func_150F2A60(s32 arg0) {
         return;
     }
     if (((Game11FF10Actor *)D_800CC5EC)->disabled == 0) {
-        for (i = 0; i < 2;) {
-            actor = placedObjectFindById(0xFA - i);
-            i++;
-            index = ((s32)actor - placedObjects) / 160;
-            if (((s32 *)placedObjectActorMasks)[index] & 1) {
+        for (i = 0; i < 2; i++) {
+            placed = placedObjectFindById(0xFA - i);
+            index = ((s32)placed - placedObjects) / 160;
+            if (placedObjectActorMasks[index] & 1) {
                 if (D_800CC40C != 0) {
-                    actorDestroy((u8 *)&((Game11FF10Actor *)&actors)[D_800CC40C - 100], 0);
+                    actorDestroy(&actors + (D_800CC40C - 100) * 0x32C, 0);
                 }
                 D_800CC49A = 0;
                 actorSpawnHitFragments((struct Blood36C3CActor *)&actors, 0, 0, 1, 1, 0, 0xFF, 1);
@@ -64,7 +64,7 @@ void func_150F2A60(s32 arg0) {
         }
         actor = findActorByUniqueId(0xE);
         if (actor != NULL) {
-            i = actor->scroll;
+            i = actor->scroll; // FAKE: loop counter i reused for the scroll value; this later def keeps the slti/bnezl loop exit at 0xbc/0x190 and the value in s0 (Q0849); a dedicated scroll local gives li s5,2 + bnel and a sixth saved register
         } else {
             i = 0;
         }

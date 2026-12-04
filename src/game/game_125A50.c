@@ -41,13 +41,6 @@ typedef struct Game125A50Particle {
     s8 fields70[4];
 } Game125A50Particle;
 
-typedef struct Game125A50Light {
-    u8 field0;
-    s8 field1;
-    s16 field2;
-    u8 field4;
-} Game125A50Light;
-
 typedef struct Game125A50Position {
     u8 pad0[0x14];
     Vec3f position14;
@@ -55,7 +48,7 @@ typedef struct Game125A50Position {
 
 /* The raw callee consumes only a0-a2; incoming a3 is not saved before its call. */
 void func_15152B38(void *, u8, s32);
-s32 lightEffectCreate(u8 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 lightEffectCreate(GameLightDescriptor *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern f32 D_800A1C60;
 extern f32 D_800A1C64;
 extern f32 D_800A1C68;
@@ -68,18 +61,18 @@ void func_150F85A0(s32 arg0, Game125A50Position *arg1, s32 arg2) {
     position.y = arg1->position14.y + 50.0f;
     position.z = arg1->position14.z;
     {
-        Game125A50Light light;
+        GameLightDescriptor light;
         s32 coordinates[3];
         Game125A50Particle descriptor;
 
-        light.field0 = 3;
-        light.field1 = -1;
-        light.field2 = (randomU32() % 9U) + 5;
+        light.flags = 3;
+        light.updateIndex = -1;
+        light.lifetime = (randomU32() % 9U) + 5;
         coordinates[0] = (s32) position.x;
-        light.field4 = 0;
+        light.typeIndex = 0;
         coordinates[1] = (s32) position.y;
         coordinates[2] = (s32) position.z;
-        lightEffectCreate((u8 *)&light, coordinates, (randomU32() % 31U) + 0x5A,
+        lightEffectCreate(&light, coordinates, (randomU32() % 31U) + 0x5A,
                      0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 1);
         descriptor.field0 = 8;
         descriptor.field4 = 0xC;
