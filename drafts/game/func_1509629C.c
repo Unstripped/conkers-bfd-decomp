@@ -1,4 +1,4 @@
-// func_1509629C (src/game/game_C2350.c): stage 3: full=250 text=250 reloc=0 shape=81 (424 vs 423 insns; frame 0x158 and callee-saved set match). Needs file-top #define F3DEX_GBI_2 (D9P lever). D9P rule (.scratch/D9P/notes_1509629C.txt): target colours texture/flags/scaleX ENTRY pieces (s0/s1/f12, spilled at the preheader) after all caller-saved entry values are taken (post-exhaustion split group, descending bits); in the draft texture (bit 2) outranks tileH via its inner-loop texture->height use, is split early and its entry piece grows into outer-loop head nodes (adjsave -3, uncoloured). x3 (tileH first) puts texture in the group but it takes a2 (ties columnWidth piece at 1.25, lower bit wins). D9AQ (base 48407c34): in the TARGET tileH's entry value lives in v1 ('or v1,a2'; addiu -2 in the flags&1 arm) and is still read by rows/lastH after it is copied to ra ('or ra,v1' in the flags&2 beqz delay slot; ra = tileH's loop register, spilled to tileH's home 0x144 around spriteLoadTexture): two candidates (entry value v1 for rows/lastH, tileH ra for the loops), where every draft colours tileH whole in ra (x3 re-run: bit 0, phase 1). An explicit entry copy (tileHeight = texture->height; ...; tileH = tileHeight; rows/lastH on tileHeight or tileH, variants t1/t2 in .scratch/D9AQ) is copy-propagated away (unchanged, 222 diff lines). Next: a form uopt cannot propagate (e.g. tileHeight modified after the copy, or tileH defined from an ilod) that keeps the v1 entry value apart from tileH while width stays loaded first.
+// func_1509629C (src/game/game_C2350.c): stage 3: full=233 text=233 reloc=0 shape=76 (426 vs 423 insns; frame 0x158 and callee-saved set match; was 250). Needs file-top #define F3DEX_GBI_2 (D9P lever). D9AQ (base 48407c34, variants in .scratch/D9AQ: L1 = this draft, L1p, t1/t2, x3, N2; trace files L1_tr5/L1p_tr5). (1) The target's tileH entry value in v1 (or v1,a2; addiu -2) that rows/lastH still read after the copy to ra (or ra,v1 in the flags&2 beqz delay slot; ra spilled to tileH's home 0x144) is lastH reused: lastH = texture->height; if (flags & 1) lastH -= 2; tileW = columnWidth; tileH = lastH; rows/lastH computed from lastH; lastH = height - (rows - 1) * lastH; (the redefinition stops copy propagation of tileH = lastH; a separate tileHeight local is propagated away, t1/t2). Entry int code now matches the target except texture/flags. (2) texture (106 refs/bucket 17 = 6.24) still outranks tileH (101/17 = 5.94) and splits early (entry piece -3, uncoloured, flags s0). +2 CFG nodes between tileH's definition and the loop end move texture's 64 blocks to bucket 18 (5.89) while tileH (62 -> 64 blocks) stays 17: tileH colours first and texture's entry piece takes s0, flags s1, as in the target (L1p, FAKE if (1) {} after the lastH redefinition; +4 nodes (L1q) ties again). No natural 2-node construct found yet (while-loop inner N2 unchanged). (3) In L1p the remaining entry diff is scaleX: its post-exhaustion entry piece grows into the outer-loop head blocks 13-15 (f12 free there: needreglod/needregsave at loop frequency, adjsave -3.6, uncoloured) where the target's piece stops at the preheader (swc1 f12,0x160); D9P rule (.scratch/D9P/notes_1509629C.txt) for the earlier texture analysis still applies.
 Gfx *func_1509629C(Gfx *list, GameC2350Texture *texture, f32 scaleX, f32 scaleY, f32 x, f32 y, s32 width, s32 height, s32 flags, s32 offsetS, s32 extraW, s32 frame) {
     s32 columnWidth;
     s32 pad150;
@@ -28,12 +28,13 @@ Gfx *func_1509629C(Gfx *list, GameC2350Texture *texture, f32 scaleX, f32 scaleY,
     GameC2350Texture tile;
 
     columnWidth = texture->width;
-    tileH = texture->height;
+    lastH = texture->height;
     if (flags & 1) {
         columnWidth -= 2;
-        tileH -= 2;
+        lastH -= 2;
     }
     tileW = columnWidth;
+    tileH = lastH;
     if (flags & 2) {
         originS = (texture->width + 0xFF) << 5;
         dsdx = (s32)(-4194304.0f / scaleX) & 0xFFFF;
@@ -49,7 +50,7 @@ Gfx *func_1509629C(Gfx *list, GameC2350Texture *texture, f32 scaleX, f32 scaleY,
         dtdy = 4194304.0f / scaleY;
     }
     cols = (width + columnWidth - 1) / columnWidth;
-    rows = (height + tileH - 1) / tileH;
+    rows = (height + lastH - 1) / lastH;
     data = texture->data;
     tile.data = data;
     tile.data = data + frame * cols * rows;
@@ -59,7 +60,7 @@ Gfx *func_1509629C(Gfx *list, GameC2350Texture *texture, f32 scaleX, f32 scaleY,
     tile.format = texture->format;
     tile.animated = 1;
     tile.texelSize = texture->texelSize;
-    lastH = height - (rows - 1) * tileH;
+    lastH = height - (rows - 1) * lastH;
     for (i = 0; i < cols; i++) {
         rowH = (f32)lastH * scaleY / 4096;
         tile.height = lastH;
