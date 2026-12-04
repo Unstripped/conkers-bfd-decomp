@@ -86,7 +86,7 @@ s32 soundStartNew(s32, int, int, int, int);
 s32 soundRecordDelayedStart(SoundDelayedState *state, s32 unused, s32 *volume,
                  u8 *pan, s16 *cents, s32 *mix, u16 *sound) {
     s16 remaining = state->timer.halves.low;
-    s32 handle;
+    s32 startVolume;
 
     if (*sound != 0) {
         state->value = *sound;
@@ -95,9 +95,9 @@ s32 soundRecordDelayedStart(SoundDelayedState *state, s32 unused, s32 *volume,
     }
     remaining -= frameTicks;
     if (remaining <= 0) {
-        handle = *volume;
-        if (handle != 0) {
-            soundStartNew(state->value, handle & 0xFFFF,
+        startVolume = *volume;
+        if (startVolume != 0) {
+            soundStartNew(state->value, startVolume & 0xFFFF,
                          pan[3], cents[1], *mix);
         }
         return 1;
@@ -402,14 +402,12 @@ s32 soundHandleIsActive(u16 handle) {
 s32 func_80022DC0(void);
 void func_80022DE0(s32);
 
-s32 soundHandleIsSustained(u16 arg0) {
+s32 soundHandleIsSustained(u16 handle) {
     s32 savedMask;
     SoundHandleEntry *entry;
     struct sndstate *state;
-    s32 handle;
 
     savedMask = func_80022DC0();
-    handle = arg0;
     entry = &soundHandles[handle & 0xF];
     state = entry->state;
     if ((state != 0) && (entry->id == handle) &&
@@ -420,7 +418,6 @@ s32 soundHandleIsSustained(u16 arg0) {
     func_80022DE0(savedMask);
     return 0;
 }
-extern u8 D_800426A0[];
 
 s32 soundIsPlaying(u16 sound) {
     s32 index;
@@ -436,7 +433,7 @@ s32 soundIsPlaying(u16 sound) {
             }
         }
         index++;
-    } while ((SoundHandleEntry *)D_800426A0 != &soundHandles[index]);
+    } while (index < 0x10);
     return 0;
 }
 
@@ -461,9 +458,8 @@ s32 soundPickVariant(s32 base, s32 count) {
         entry = soundVariantState + base;
         current = *entry;
         if (count < 8) {
-            if (!(current & 0x80) ||
-                (mask = (1 << count) - 1, !((s32)current & mask))) {
-                mask = (1 << count) - 1;
+            mask = (1 << count) - 1;
+            if (!(current & 0x80) || !((s32)current & mask)) {
                 current = 0xFF;
             }
             if (!(current & (1 << initial))) {
@@ -544,39 +540,39 @@ s32 soundListenerPanScale(s32 unused, s16 x, s16 y, s16 z,
 f32 func_80019AB0(s32);
 void func_80017714(struct sndstate *, s16, s32);
 
-void soundSetParam(u16 handle, s16 param, s32 arg2) {
+void soundSetParam(u16 handle, s16 param, s32 value) {
     if ((handle >= 0x10) && (soundHandleIsActive(handle) != 0)) {
         if (param == 0x10) {
             f32 pitch;
-            pitch = func_80019AB0(arg2);
-            arg2 = *(s32 *)&pitch;
+            pitch = func_80019AB0(value);
+            value = *(s32 *)&pitch;
         } else if (param == 0x11) {
             param = 0x10;
         }
-        func_80017714(soundHandles[handle & 0xF].state, param, arg2);
+        func_80017714(soundHandles[handle & 0xF].state, param, value);
     }
 }
 
 
-void soundUpdateSpatial(u16 handle, s32 volume, s16 cents, s32 mix, s32 arg4,
+void soundUpdateSpatial(u16 handle, s32 volume, s16 cents, s32 mix, s32 unused,
                  s32 x, s32 y, s32 z, s32 nearDistance, s32 farDistance) {
     s32 value;
     u32 scale;
 
-    scale = soundListenerPanScale(arg4, (s16)x, (s16)y,
+    scale = soundListenerPanScale(unused, (s16)x, (s16)y,
                           (s16)z, &value, (s16)nearDistance, (s16)farDistance);
     soundSetParam(handle, 8, ((u32)(u16)volume * scale) >> 15);
     soundSetParam(handle, 4, value & 0x7F);
     soundSetParam(handle, 0x100, (value & 0x80) | (u8)mix);
     soundSetParam(handle, 0x10, cents);
 }
-void soundUpdatePan(s32 arg0, s16 x, s16 y, s16 z) {
+void soundUpdatePan(s32 handle, s16 x, s16 y, s16 z) {
     s32 value;
 
     soundListenerPanScale(-1, x, y, z,
                   &value, 0x7FF8, 0x7FFD);
-    soundSetParam((u16)((u32 *)&arg0)[0], 4, value & 0x7F);
-    soundSetParam((u16)((u32 *)&arg0)[0], 0x100, value & 0x80);
+    soundSetParam((u16)((u32 *)&handle)[0], 4, value & 0x7F);
+    soundSetParam((u16)((u32 *)&handle)[0], 0x100, value & 0x80);
 }
 extern SoundArrayRecord soundRecords[];
 void soundUpdateRecords(SoundArrayRecord *, s32 *, s32, s32);
@@ -634,7 +630,7 @@ u16 soundRecordCreate(u16 sound, s16 x, volatile s16 y, s16 z, s32 volume,
     return 0;
 }
 
-void soundStopAtPosition(u16 sound, s16 x, s16 y, s16 z, u16 arg4) {
+void soundStopAtPosition(u16 sound, s16 x, s16 y, s16 z, u16 farDistance) {
     s32 index;
     s32 soundId;
 
@@ -644,7 +640,7 @@ void soundStopAtPosition(u16 sound, s16 x, s16 y, s16 z, u16 arg4) {
             (x == soundRecords[index].positionX) &&
             (y == soundRecords[index].positionY) &&
             (z == soundRecords[index].positionZ) &&
-            ((soundRecords[index].field8 & 0x7FFF) == arg4)) {
+            ((soundRecords[index].field8 & 0x7FFF) == farDistance)) {
             if (soundRecords[index].handle != 0) {
                 soundHandleRelease(soundRecords[index].handle);
             }
@@ -667,9 +663,9 @@ void soundStopByOwnerKey(void *callback, void *owner, s32 key) {
     }
 }
 
-void soundStopByHandle(u16 arg0) {
+void soundStopByHandle(u16 handle) {
     s32 index;
-    s32 handleId = arg0;
+    s32 handleId = handle;
 
     for (index = 0; index < soundRecordCount; index++) {
         if ((u32)soundRecords[index].handle == (u32)handleId) {
@@ -691,11 +687,7 @@ s32 soundRecordStop(SoundArrayRecord *records, s32 index, s32 *count) {
     }
     return 1;
 }
-s32 soundRecordFindByHandle(handle, owner, key)
-u16 handle;
-void *owner;
-s32 key;
-{
+s32 soundRecordFindByHandle(u16 handle, void *owner, s32 key) {
     s32 i;
 
     if (!handle) {
@@ -909,13 +901,6 @@ s32 soundOwnerSecondaryIsPlaying(SoundOwnerState *owner) {
     owner->handle8C = 0;
     return 0;
 }
-typedef struct {
-    s32 value;
-    u8 pad4[0x2C];
-} SoundRecordValueSlot;
-
-extern SoundRecordValueSlot D_80041FEC[];
-
 void soundOwnerSetPrimaryVolume(SoundOwnerState *owner, s32 value) {
     s32 index;
 
@@ -927,7 +912,7 @@ void soundOwnerSetPrimaryVolume(SoundOwnerState *owner, s32 value) {
         } else {
             index = soundRecordFindByCallback(D_1000EE70, owner, owner->field3B | 0x10000);
             if (index != -1) {
-                D_80041FEC[index].value = value;
+                soundRecords[index].valueC = value;
                 return;
             }
             owner->handle8E = 0;
@@ -1048,17 +1033,17 @@ u16 soundStart(u16 handle, s32 sound, u16 volume, u8 pan,
     return result;
 }
 
-u16 func_80010E78(u16 handle, s32 sound, u16 baseVolume, s32 arg3, s32 mix,
-                 s32 arg5, s32 x, s32 y, s32 z, s32 nearDistance, s32 farDistance) {
+u16 func_80010E78(u16 handle, s32 sound, u16 baseVolume, s32 cents, s32 mix,
+                 s32 unused, s32 x, s32 y, s32 z, s32 nearDistance, s32 farDistance) {
     s32 value;
     u32 volume;
 
-    volume = soundListenerPanScale(arg5, (s16)x, (s16)y,
+    volume = soundListenerPanScale(unused, (s16)x, (s16)y,
                            (s16)z, &value, (s16)nearDistance, (s16)farDistance);
     volume = ((u32)baseVolume * volume) >> 15;
     if (volume != 0) {
         return soundStart(handle, sound, (u16)volume,
-                             value & 0x7F, ((s16 *)&arg3)[1],
+                             value & 0x7F, ((s16 *)&cents)[1],
                              (value & 0x80) | (u8)mix, defaultSoundBus);
     }
     return 0;
@@ -1074,9 +1059,9 @@ u8 mix;
                         cents, mix, defaultSoundBus);
 }
 
-s32 func_80010F88(s32 sound, u16 volume, s16 cents, u8 mix, s32 arg4,
+s32 func_80010F88(s32 sound, u16 volume, s16 cents, u8 mix, s32 unused,
                  s32 x, s32 y, s32 z, s32 nearDistance, s32 farDistance) {
-    return func_80010E78(0, sound, volume, cents, mix, arg4,
+    return func_80010E78(0, sound, volume, cents, mix, unused,
                         (s16)x, (s16)y, (s16)z, (s16)nearDistance, (s16)farDistance);
 }
 typedef struct {
@@ -1494,8 +1479,8 @@ void func_80011E88(s32 unused) {
 }
 
 
-void soundSetPaused(s32 arg0) {
-    if (arg0 != 0) {
+void soundSetPaused(s32 paused) {
+    if (paused != 0) {
         soundPaused = 1;
         return;
     }
@@ -1509,10 +1494,10 @@ typedef struct {
 extern SoundVariant soundSurfaceVariants[][5];
 s32 func_8510F8CC(s32);
 
-s32 soundPickBySurface(s32 arg0, s16 *volume, s32 variant) {
+s32 soundPickBySurface(s32 surface, s16 *volume, s32 variant) {
     s32 sound;
 
-    arg0 = func_8510F8CC(arg0);
+    surface = func_8510F8CC(surface);
     if (volume != 0) {
         if (maxPlayerIndex != 0) {
             *volume = 0x7FFF / (maxPlayerIndex + 1);
@@ -1520,9 +1505,9 @@ s32 soundPickBySurface(s32 arg0, s16 *volume, s32 variant) {
             *volume = 0x7FFF;
         }
     }
-    sound = soundSurfaceVariants[arg0][variant].base;
-    if (soundSurfaceVariants[arg0][variant].count >= 2) {
-        sound = soundPickVariant(sound, soundSurfaceVariants[arg0][variant].count);
+    sound = soundSurfaceVariants[surface][variant].base;
+    if (soundSurfaceVariants[surface][variant].count >= 2) {
+        sound = soundPickVariant(sound, soundSurfaceVariants[surface][variant].count);
     }
     return sound & 0xFFFF;
 }

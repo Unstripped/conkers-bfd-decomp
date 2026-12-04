@@ -45,7 +45,7 @@ void soundStopByOwnerKey(void *, void *, s32);
 void soundStopByHandle(u16);
 #endif
 #ifndef PROTO_SKIP_soundRecordFindByHandle
-s32 soundRecordFindByHandle();
+s32 soundRecordFindByHandle(u16, void *, s32);
 #endif
 #ifndef PROTO_SKIP_soundRecordFindByCallback
 s32 soundRecordFindByCallback(void *, void *, s32);
