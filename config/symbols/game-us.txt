@@ -1114,7 +1114,6 @@ textEntryKeyModels = 0x80090138;
 effectTextureDescriptors = 0x80090B60;
 jetRibbonTexture = 0x800915B0;
 textureResourceStoredSizes = 0x80091D20;
-lightFlashSelectors = 0x80095B74;
 triangleBlendWeights = 0x80095C64;
 recordResourceInfo = 0x80095CE0;
 modelAnimationShareCounts = 0x80098888;

@@ -282,8 +282,11 @@ SECTIONS
     {
         *game_360A0.o(.rodata)
     }
-    /* Sixteen switch targets: docs/evidence/data-layout/game_36680_jump_table.md. */
-    .game_rodata_36680 0x80095B78 (INFO) : SUBALIGN(4) { *game_36680.o(.rodata) }
+    /* func_1500A2AC and lightSpawnFlash selector templates, then sixteen switch targets:
+       docs/evidence/data-layout/game_36680_jump_table.md. */
+    .game_rodata_36680_0 0x80095B70 (INFO) : SUBALIGN(4) { *game_36680.o(.rodata.36680_0) }
+    .game_rodata_36680_4 0x80095B74 (INFO) : SUBALIGN(4) { *game_36680.o(.rodata.36680_4) }
+    .game_rodata_36680_8 0x80095B78 (INFO) : SUBALIGN(4) { *game_36680.o(.rodata.36680_8) }
     /* ROM-verified constants: docs/evidence/data-layout/game_113d60_float_constants.md. */
     .game_rodata_113d60 0x800A1304 (INFO) : SUBALIGN(4)
     {
@@ -1011,6 +1014,9 @@ __game_rodata_157840_0_base = ADDR(.game_rodata_157840_0);
 __game_rodata_157840_24_base = ADDR(.game_rodata_157840_24) - 0x24;
 __game_rodata_f9430_0_base = ADDR(.game_rodata_f9430_0);
 __game_rodata_f9430_8_base = ADDR(.game_rodata_f9430_8) - 0x8;
+__game_rodata_36680_0_base = ADDR(.game_rodata_36680_0);
+__game_rodata_36680_4_base = ADDR(.game_rodata_36680_4) - 0x4;
+__game_rodata_36680_8_base = ADDR(.game_rodata_36680_8) - 0x8;
 ASSERT(SIZEOF(.game_rodata_433f0) == 0xA0, "game_433F0 rodata extent changed")
 ASSERT(SIZEOF(.game_rodata_58f80_0) == 0x100, "game_58F80 table at 80096DF8 extent changed")
 ASSERT(SIZEOF(.game_rodata_58f80_100) == 0x18, "game_58F80 table at 80096F04 extent changed")
@@ -1309,8 +1315,9 @@ ASSERT(SIZEOF(.game_rodata_2062d0_28) == 0x4, "game_2062D0 effect literal extent
 ASSERT(SIZEOF(.game_rodata_2062d0_2c) == 0xC, "game_2062D0 func_151DB5D0 literal extent changed")
 ASSERT(SIZEOF(.game_rodata_360a0) == 0x20, "game_360A0 descriptor literal extent changed")
 __game_rodata_360a0_payload_size = 0x18;
-ASSERT(SIZEOF(.game_rodata_36680) == 0x40, "game_36680 table extent changed")
-__game_rodata_36680_payload_size = 0x40;
+ASSERT(SIZEOF(.game_rodata_36680_0) == 0x4, "game_36680 func_1500A2AC selector template extent changed")
+ASSERT(SIZEOF(.game_rodata_36680_4) == 0x4, "game_36680 lightSpawnFlash selector template extent changed")
+ASSERT(SIZEOF(.game_rodata_36680_8) == 0x40, "game_36680 table extent changed")
 ASSERT(SIZEOF(.game_rodata_113d60) == 0x10, "game_113D60 emitter literal extent changed")
 __game_rodata_113d60_payload_size = 0x8;
 ASSERT(SIZEOF(.game_rodata_fd1d0) == 0x10, "game_FD1D0 prompt literal extent changed")

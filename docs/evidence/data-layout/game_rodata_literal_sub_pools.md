@@ -202,6 +202,9 @@ ROM SHA1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`, game-data base
 | game_CA630 | 0x4 | 0xD0 | 0x8009F0D4 | table, sites 0x20 / 0x28 | 52 words `1509D508` ... `1509D1B4` (func_1509D180; continue unit 2026-12-02) |
 | game_CA630 | 0xD4 | 0xA0 | 0x8009F1AC | table, sites 0x61C / 0x624 | unchanged (func_1509D780) |
 | game_CA630 | 0x174 | 0xA8 | 0x8009F24C | table, sites 0x79C / 0x7A4 | unchanged (func_1509D8FC) |
+| game_36680 | 0x0 | 0x4 | 0x80095B70 | pool (func_1500A2AC) | `02030405` (`const u8 indices[] = { 2, 3, 4, 5 }` template; [record](game_36680_jump_table.md); continue unit 2026-12-03) |
+| game_36680 | 0x4 | 0x4 | 0x80095B74 | pool (lightSpawnFlash) | `00010000` (`const u8 indices[] = { 0, 1 }` template and two zero bytes) |
+| game_36680 | 0x8 | 0x40 | 0x80095B78 | table, sites 0x1AC / 0x1B4 | unchanged (func_15009334; object offset 0 before the templates) |
 | game_1FC830 | 0x0 | 0x3C | 0x800AB06C | pool (func_151D09A8) | 15 words `443B8000` ... `3D4CCCCC` (750.0 ... 0.049999997; [record](game_1fc830_float_constants.md); continue unit 2026-12-02) |
 | game_F5D80 | 0x0 | 0xC | 0x800A05A0 | pool (func_150CA150) | `41AE6667 422CCCCD 38A7C5AC` (21.8, 43.2, 8e-05; [record](game_f5d80_float_constants.md); continue unit 2026-12-03) |
 | game_105FC0 | 0x0 | 0x78 | 0x800A0B68 | pool (func_150D942C, func_150DA67C) | 30 words `44956000` ... `3DD4FDF4` ([record](game_105fc0_float_constants.md); continue unit 2026-12-03) |
@@ -502,6 +505,15 @@ byte.
   cannot share one placement. The object `.rodata` is 0x30 bytes (0x24 of
   payload and 12 zero alignment bytes); it is split into `.rodata.1ac2f0_0`
   (0xC at `0x800A7280`) and `.rodata.1ac2f0_c` (0x18 at `0x800A7294`).
+- **game_36680 (continue unit 2026-12-03):** `func_1500A2AC` and
+  `lightSpawnFlash` read their selector bytes from block-local `const u8`
+  tables (Q1823) instead of the extern words `D_80095B70` and
+  `lightFlashSelectors`. IDO emits both templates ahead of the jump table of
+  the earlier `func_15009334`, which moves from object offset 0 to 0x8 at its
+  unchanged address `0x80095B78` ([record](game_36680_jump_table.md)). The
+  former whole-object placement and its payload-size symbol are gone. The
+  object `.rodata` is 0x50 bytes: 0x48 of payload and 8 zero alignment bytes,
+  which would overlap the extern-read floats at `0x80095BB8`.
 
 ## Full-unit proof
 

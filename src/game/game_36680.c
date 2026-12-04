@@ -406,28 +406,17 @@ void func_1500A21C(s32 light, u8 effectId) {
 void func_1500A260(s32 light, u8 effectId) {
     lightNodeCreateFlashBurstsPreset(light, 2, 0, 2, 0x12C, 0xD, 0xFF, 1);
 }
-typedef struct Game36680FourBytes {
-    u32 word;
-} Game36680FourBytes;
-extern Game36680FourBytes D_80095B70;
-
 void func_1500A2AC(void *light, s32 effectId) {
-    Game36680FourBytes indices;
+    const u8 indices[] = { 2, 3, 4, 5 };
 
-    indices = D_80095B70;
-    func_151B8DB0(light, *((u8 *)&indices + effectId - 0x33), 0xFF, 1);
+    func_151B8DB0(light, indices[effectId - 0x33], 0xFF, 1);
 }
 void *lightNodeCreateFlash(s32, u8, u8, s32);
-typedef struct Game36680TwoBytes {
-    u16 half;
-} Game36680TwoBytes;
-extern Game36680TwoBytes lightFlashSelectors;
 
 void lightSpawnFlash(s32 light, s32 effectId) {
-    Game36680TwoBytes indices;
+    const u8 indices[] = { 0, 1 };
 
-    indices = lightFlashSelectors;
-    lightNodeCreateFlash(light, *((u8 *)&indices + effectId - 0x38), 0xFF, 1);
+    lightNodeCreateFlash(light, indices[effectId - 0x38], 0xFF, 1);
 }
 void func_1500A33C(s32 light, u8 effectId) {
     lightNodeCreatePulsePreset(light, 8, 5, 0x12C, 0, 0, 0xFF, 1);
