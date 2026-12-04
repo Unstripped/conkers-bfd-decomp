@@ -11,21 +11,21 @@
  * Unmatched members use generated GLOBAL_ASM placeholders below.
  */
 
-void func_150BEF70(s32 arg0) {
+void func_150BEF70(s32 unused) {
 
 }
 /* Call context: func_1516D99C: matched US definition in src/game/game_19A8B0.c */
 void func_1516D99C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 
 void func_150BEF7C(s32 arg0) {
-    s32 var_s0;
-    s32 var_s1;
+    s32 offsetX;
+    s32 i;
 
-    var_s0 = 0x17C;
-    var_s1 = 0;
+    offsetX = 0x17C;
+    i = 0;
     do {
         func_1516D99C(
-            0x1FDB, 0x25, (s16)var_s0, 0xD,
+            0x1FDB, 0x25, (s16)offsetX, 0xD,
             0, 0x50, 0x8F, 0,
             0, 0, 0, 0,
             8, 0xC8, 0xA, 0,
@@ -38,54 +38,54 @@ void func_150BEF7C(s32 arg0) {
             0, 1, 0, 0,
             0, 0, 3, 0xFFU,
             0);
-        var_s1 += 1;
-        var_s0 = -var_s0;
-    } while (var_s1 != 2);
+        i += 1;
+        offsetX = -offsetX;
+    } while (i != 2);
 }
 extern s32 frameTicks;
 
-s32 func_150BF0F4(void *arg0) {
+s32 func_150BF0F4(void *object) {
     s32 var_v1;
     s32 var_v0;
 
-    var_v0 = *(u8 *)((u8 *)arg0 + 0x1F);
-    var_v1 = *(u8 *)((u8 *)arg0 + 0x26);
-    if (*(u8 *)((u8 *)arg0 + 0x24) != 0) {
+    var_v0 = *(u8 *)((u8 *)object + 0x1F);
+    var_v1 = *(u8 *)((u8 *)object + 0x26);
+    if (*(u8 *)((u8 *)object + 0x24) != 0) {
         if (var_v0 != var_v1) {
-            var_v0 += frameTicks * *(u8 *)((u8 *)arg0 + 0x27);
+            var_v0 += frameTicks * *(u8 *)((u8 *)object + 0x27);
             if ((s32) var_v1 < (s32) var_v0) {
                 var_v0 = var_v1;
             }
-            *(u8 *)((u8 *)arg0 + 0x1F) = var_v0;
+            *(u8 *)((u8 *)object + 0x1F) = var_v0;
         }
     } else if (var_v0 != 0) {
-        var_v0 -= frameTicks * *(u8 *)((u8 *)arg0 + 0x2F);
+        var_v0 -= frameTicks * *(u8 *)((u8 *)object + 0x2F);
         if ((s32) var_v0 < 0) {
             var_v0 = 0;
         }
-        *(u8 *)((u8 *)arg0 + 0x1F) = var_v0;
+        *(u8 *)((u8 *)object + 0x1F) = var_v0;
     }
-    if ((*(u8 *)((u8 *)arg0 + 0x24) == 0) && (var_v0 == 0)) {
+    if ((*(u8 *)((u8 *)object + 0x24) == 0) && (var_v0 == 0)) {
         return 1;
     }
-    var_v0 = *(s8 *)((u8 *)arg0 + 0x2D);
+    var_v0 = *(s8 *)((u8 *)object + 0x2D);
     var_v0 *= frameTicks;
-    *(s16 *)((u8 *)arg0 + 0x14) += var_v0;
-    var_v1 = *(s16 *)((u8 *)arg0 + 0x14);
-    var_v0 = *(s8 *)((u8 *)arg0 + 0x2E);
+    *(s16 *)((u8 *)object + 0x14) += var_v0;
+    var_v1 = *(s16 *)((u8 *)object + 0x14);
+    var_v0 = *(s8 *)((u8 *)object + 0x2E);
     var_v0 *= frameTicks;
-    *(s16 *)((u8 *)arg0 + 0x16) += var_v0;
+    *(s16 *)((u8 *)object + 0x16) += var_v0;
     if ((var_v1 <= 0) || (var_v1 <= 0)) {
-        *(s16 *)((u8 *)arg0 + 0x16) = 0;
-        *(s16 *)((u8 *)arg0 + 0x14) = (s16) *(s16 *)((u8 *)arg0 + 0x16);
+        *(s16 *)((u8 *)object + 0x16) = 0;
+        *(s16 *)((u8 *)object + 0x14) = (s16) *(s16 *)((u8 *)object + 0x16);
         return 1;
     }
-    var_v1 = *(u8 *)((u8 *)arg0 + 0x2C);
+    var_v1 = *(u8 *)((u8 *)object + 0x2C);
     var_v1 += frameTicks;
     if (var_v1 >= 0x80) {
         var_v1 = 0x7F;
     }
-    *(u8 *)((u8 *)arg0 + 0x2C) = (u8) var_v1;
+    *(u8 *)((u8 *)object + 0x2C) = (u8) var_v1;
     return 0;
 }
 typedef struct {
@@ -140,13 +140,13 @@ extern u8 D_800C35E8, D_800C35EA;
 f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 
-void func_150BF21C(Game150BF21CObj *arg0) {
+void func_150BF21C(Game150BF21CObj *object) {
     Game150BF21CVtx *dst;
     Game150BF21CVtx *src;
     f32 diff;
-    f32 spE8;
+    f32 outX;
     f32 spE4;
-    f32 spE0;
+    f32 outZ;
     f32 vel;
     f32 step;
     f32 scale;
@@ -156,7 +156,7 @@ void func_150BF21C(Game150BF21CObj *arg0) {
     s32 i;
     s32 skip;
     step = 0.05f;
-    spE4 = arg0->pos;
+    spE4 = object->pos;
     scale = 0.0f;
     rate = step;
     if (D_800C35EA == 0) {
@@ -167,23 +167,23 @@ void func_150BF21C(Game150BF21CObj *arg0) {
         skip = 1;
     }
     if (levelJustLoaded != 0) {
-        spE4 = arg0->target;
-        arg0->pos = spE4;
+        spE4 = object->target;
+        object->pos = spE4;
     }
     if (skip == 0) {
-        diff = arg0->target - spE4;
+        diff = object->target - spE4;
         if (diff == 0.0f) {
-            arg0->phase += step;
-            arg0->vel = 0.0f;
+            object->phase += step;
+            object->vel = 0.0f;
             scale = ((spE4 / 1500.0f) + 1.0f) * frameDelta;
             if (scale < 0.0f) {
                 scale = 0.0f;
             }
-            func_15114D24(arg0, -1, 0x7D00, 0x1F4, 0x7D0, 0);
+            func_15114D24(object, -1, 0x7D00, 0x1F4, 0x7D0, 0);
         } else {
             rate = 0.2f;
-            arg0->phase = 0.0f;
-            vel = arg0->vel;
+            object->phase = 0.0f;
+            vel = object->vel;
             if (diff < 0.0f) {
                 if (vel > -60.0f) {
                     vel -= 5.0f;
@@ -192,52 +192,52 @@ void func_150BF21C(Game150BF21CObj *arg0) {
                 if (vel < 6.0f) {
                     vel += 0.5f;
                 }
-                func_15114D24(arg0, 0xB9, 0x7D00, 0x1F4, 0x7D0, 1);
+                func_15114D24(object, 0xB9, 0x7D00, 0x1F4, 0x7D0, 1);
             }
-            arg0->vel = vel;
+            object->vel = vel;
             if (fabsf(vel) < fabsf(diff)) {
                 spE4 += vel * frameDelta;
                 if (vel < -25.0f) {
-                    arg0->unk124 = -10.0f;
+                    object->unk124 = -10.0f;
                 } else {
-                    arg0->unk124 = vel * 0.4f;
+                    object->unk124 = vel * 0.4f;
                 }
-                arg0->unkDC = 0x7D00;
-                arg0->flags &= ~3;
-                arg0->flags |= 2;
-                if (arg0->unk74 == 0) {
-                    func_15114D24(arg0, 0xB9, 0x3E80, 0x3E8, 0xFA0, 0);
+                object->unkDC = 0x7D00;
+                object->flags &= ~3;
+                object->flags |= 2;
+                if (object->unk74 == 0) {
+                    func_15114D24(object, 0xB9, 0x3E80, 0x3E8, 0xFA0, 0);
                 }
-                func_15114F04((s32)arg0, 0x3E80, vel * 500.0f);
+                func_15114F04((s32)object, 0x3E80, vel * 500.0f);
             } else {
-                spE4 = arg0->target;
+                spE4 = object->target;
                 if (vel < 0.0f) {
-                    arg0->unkDC = 0x80;
+                    object->unkDC = 0x80;
                 }
-                arg0->unk124 = 0.0f;
-                arg0->flags &= ~3;
-                arg0->flags |= 3;
-                func_15114D24(arg0, -1, 0, 0, 0, 0);
+                object->unk124 = 0.0f;
+                object->flags &= ~3;
+                object->flags |= 3;
+                func_15114D24(object, -1, 0, 0, 0, 0);
             }
-            arg0->pos = spE4;
-            arg0->vel = vel;
+            object->pos = spE4;
+            object->vel = vel;
         }
-        arg0->x += (scale * 3.0f * func_15047D60(arg0->phase) - arg0->x) * rate;
-        arg0->y += (scale * 4.0f * func_15047D60(arg0->phase * 1.1f) - arg0->y) * rate;
-        arg0->z += (scale * 3.0f * func_15047C00(arg0->phase) - arg0->z) * rate;
+        object->x += (scale * 3.0f * func_15047D60(object->phase) - object->x) * rate;
+        object->y += (scale * 4.0f * func_15047D60(object->phase * 1.1f) - object->y) * rate;
+        object->z += (scale * 3.0f * func_15047C00(object->phase) - object->z) * rate;
     } else {
         spE4 = 0.0f;
     }
     func_150A7DA0(mtx1, 0.0f, spE4, 0.0f);
-    func_15043F6C(mtx2, arg0->x, arg0->y, arg0->z, arg0->sx, arg0->sy, arg0->sz, arg0->rx, arg0->ry, arg0->rz);
+    func_15043F6C(mtx2, object->x, object->y, object->z, object->sx, object->sy, object->sz, object->rx, object->ry, object->rz);
     func_150A7A48(mtx1, mtx2, mtx1);
-    src = arg0->src;
-    dst = arg0->dst[drawBufferIndex];
-    for (i = 0; i < arg0->count; i++) {
-        matrixTransformPoint(mtx1, src->x, src->y, src->z, &spE8, &spE4, &spE0);
-        dst->x = spE8;
+    src = object->src;
+    dst = object->dst[drawBufferIndex];
+    for (i = 0; i < object->count; i++) {
+        matrixTransformPoint(mtx1, src->x, src->y, src->z, &outX, &spE4, &outZ);
+        dst->x = outX;
         dst->y = spE4;
-        dst->z = spE0;
+        dst->z = outZ;
         src++;
         dst++;
     }
@@ -251,7 +251,7 @@ extern s32 D_800902B8;
 extern f32 D_800A0124, D_800A0128, D_800A012C, D_800A0130;
 extern u8 *actorDescriptors;
 
-void func_150BF760(u8 *arg0) {
+void func_150BF760(u8 *object) {
     u8 *actor;
     f32 *motion;
     s32 mode;
@@ -259,20 +259,20 @@ void func_150BF760(u8 *arg0) {
     f32 ratio = 0.0f;
 
     if (D_800C35EA != 1 || D_800C35E8 == 1) {
-        func_1511B51C(arg0);
-        if (*(void **)(arg0 + 0x124) == 0) {
-            *(void **)(arg0 + 0x124) = func_15195FB0((struct CharacterFlamethrowerDispatch *)arg0, D_800902B8, 1, -1, 0, 0, -8);
+        func_1511B51C(object);
+        if (*(void **)(object + 0x124) == 0) {
+            *(void **)(object + 0x124) = func_15195FB0((struct CharacterFlamethrowerDispatch *)object, D_800902B8, 1, -1, 0, 0, -8);
         }
         actor = findActorByUniqueId(0x14);
-        mode = arg0[0x73] & 3;
+        mode = object[0x73] & 3;
         if (actor != 0) {
             motion = *(f32 **)(actor + 0x2D0);
             ratio = motion[2] / (motion[6] - 2.0f);
         }
-        *(f32 *)(arg0 + 0xA8) = 0.0f;
+        *(f32 *)(object + 0xA8) = 0.0f;
         if (mode == 2) {
             if (ratio <= 0.75f) {
-                *(f32 *)(arg0 + 0xA8) = -func_15047D60(ratio * D_800A0124 * D_800A0128) * 10.0f;
+                *(f32 *)(object + 0xA8) = -func_15047D60(ratio * D_800A0124 * D_800A0128) * 10.0f;
             }
             if (actor == 0) {
                 index = findDescriptorIndexById(0x14);
@@ -290,14 +290,14 @@ void func_150BF760(u8 *arg0) {
             }
         } else if (mode == 0) {
             if (ratio >= 0.25f) {
-                *(f32 *)(arg0 + 0xA8) = func_15047D60(ratio * D_800A012C - D_800A012C) * 10.0f;
+                *(f32 *)(object + 0xA8) = func_15047D60(ratio * D_800A012C - D_800A012C) * 10.0f;
             }
             if (actor != 0 && ratio >= 1.0f) {
                 actorDestroy(actor, 0);
             }
         } else if (mode == 1) {
             if (ratio >= 0.25f) {
-                *(f32 *)(arg0 + 0xA8) = func_15047D60(ratio * D_800A0130 - D_800A0130) * 10.0f;
+                *(f32 *)(object + 0xA8) = func_15047D60(ratio * D_800A0130 - D_800A0130) * 10.0f;
             }
             if (actor == 0) {
                 index = findDescriptorIndexById(0x14);
@@ -371,14 +371,14 @@ extern f32 D_800A0140;
 extern f32 D_800A0144;
 extern f32 D_800A0148;
 
-void func_150BFFE0(void *arg0) {
+void func_150BFFE0(void *actor) {
     f32 position[3];
     GameEC420Spawn spawn;
 
-    position[0] = *(f32 *)((u8 *)arg0 + 0x14);
-    position[1] = *(f32 *)((u8 *)arg0 + 0x180) + 70.0f;
-    position[2] = *(f32 *)((u8 *)arg0 + 0x1C);
-    actorSpawnHitFragments(arg0, 0, 0, 1, 0, 0, 0xFF, 1);
+    position[0] = *(f32 *)((u8 *)actor + 0x14);
+    position[1] = *(f32 *)((u8 *)actor + 0x180) + 70.0f;
+    position[2] = *(f32 *)((u8 *)actor + 0x1C);
+    actorSpawnHitFragments(actor, 0, 0, 1, 0, 0, 0xFF, 1);
     spawn.field00 = 0x11;
     spawn.field02 = 7;
     spawn.field04 = 0x6C;
@@ -448,12 +448,12 @@ void func_15152190(void *, void *, void *, u32, f32, u8, u8, s32);
 extern GameEC420Word D_800A0100;
 extern GameEC420Word D_800A0104;
 
-s32 func_150C01DC(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
+s32 func_150C01DC(void *hit, s32 unusedA, s32 unusedB, s32 unusedC, f32 y) {
     Vec3f position;
 
-    position.x = *(f32 *)((u8 *)arg0 + 0x38);
-    position.y = arg4 + 20.0f;
-    position.z = *(f32 *)((u8 *)arg0 + 0x40);
+    position.x = *(f32 *)((u8 *)hit + 0x38);
+    position.y = y + 20.0f;
+    position.z = *(f32 *)((u8 *)hit + 0x40);
     {
         GameEC420Burst burst;
         GameEC420Word word1;
@@ -476,7 +476,7 @@ s32 func_150C01DC(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
         burst.field30 = 0.8f;
         burst.field34 = 1.2f;
         burst.field38 = 15.299001f;
-        func_15152190(&burst, &word1, &word2, 1, 0.0f, 1, (s32) *(u8 *)((u8 *)arg0 + 0xC), (s32) *((u8 *)arg0 + 1));
+        func_15152190(&burst, &word1, &word2, 1, 0.0f, 1, (s32) *(u8 *)((u8 *)hit + 0xC), (s32) *((u8 *)hit + 1));
     }
     {
         GameEC420Spawn spawn;
@@ -522,7 +522,7 @@ s32 func_150C01DC(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
         spawn.field63 = 6;
         spawn.field64 = 1;
         spawn.field68 = 0.897767f;
-        func_15153634(&spawn, 0xFF, (s32) *(u8 *)((u8 *)arg0 + 0xC), (s32) *((u8 *)arg0 + 1));
+        func_15153634(&spawn, 0xFF, (s32) *(u8 *)((u8 *)hit + 0xC), (s32) *((u8 *)hit + 1));
     }
     return 0;
 }
@@ -576,7 +576,7 @@ extern f32 D_800A0188;
 extern f32 D_800A018C;
 extern f32 D_800A0190;
 
-void func_150C04C0(void *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5) {
+void func_150C04C0(void *position, s32 arg1, s32 arg2, u8 enableFlag, u8 arg4, s32 arg5) {
     GameEC420Packet packet;
     s8 enabled;
 
@@ -585,7 +585,7 @@ void func_150C04C0(void *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5) {
     packet.count = 9;
     packet.mode = 4;
     packet.base = D_800A0170;
-    packet.position = *(Vec3i *)arg0;
+    packet.position = *(Vec3i *)position;
     packet.value4 = 4.0f;
     packet.value7 = 7.0f;
     packet.value2C = D_800A0174;
@@ -604,7 +604,7 @@ void func_150C04C0(void *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5) {
     packet.value50Float = D_800A0190;
     packet.value10 = 10.0f;
     packet.value78 = 78.0f;
-    if (arg3 != 0) {
+    if (enableFlag != 0) {
         enabled = 1;
     } else {
         enabled = 0;
@@ -663,29 +663,29 @@ extern f32 D_800A01A8;
 extern f32 D_800A01AC;
 extern f32 D_800A01B0;
 
-s32 func_150C0648(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) {
+s32 func_150C0648(void *hit, f32 arg1, f32 arg2, f32 arg3, f32 y, s32 arg5) {
     s32 enabled;
 
-    if (randomUnitFloat() < *(f32 *)((u8 *)arg0 + 0x170)) {
+    if (randomUnitFloat() < *(f32 *)((u8 *)hit + 0x170)) {
         {
             GameEC420CollisionPacket packet;
 
             packet.head = D_800A010C;
-            packet.arg2 = *(u16 *)((u8 *)arg0 + 0x66);
+            packet.arg2 = *(u16 *)((u8 *)hit + 0x66);
             packet.count = 2;
             packet.mode = 0;
-            packet.position.x = *(f32 *)((u8 *)arg0 + 0x38);
-            packet.position.y = arg4 + 20.0f;
-            packet.position.z = *(f32 *)((u8 *)arg0 + 0x40);
+            packet.position.x = *(f32 *)((u8 *)hit + 0x38);
+            packet.position.y = y + 20.0f;
+            packet.position.z = *(f32 *)((u8 *)hit + 0x40);
             packet.value50 = 0x28;
             packet.value3C = 0x1E;
             packet.value4 = 5.0f;
             packet.value7 = 4.0f;
             packet.value2C = D_800A0194;
             packet.value30 = D_800A0198;
-            packet.value38 = *(f32 *)((u8 *)arg0 + 0x18) * D_800A019C;
-            packet.value3CFloat = *(f32 *)((u8 *)arg0 + 0x18) * D_800A01A0;
-            packet.arg1 = (s32)((u8 *)arg0 + 0x110);
+            packet.value38 = *(f32 *)((u8 *)hit + 0x18) * D_800A019C;
+            packet.value3CFloat = *(f32 *)((u8 *)hit + 0x18) * D_800A01A0;
+            packet.arg1 = (s32)((u8 *)hit + 0x110);
             packet.value4C = 0;
             packet.value50Float = 0;
             packet.arg2Pointer = &packet.arg2;
@@ -695,7 +695,7 @@ s32 func_150C0648(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) 
             packet.value40 = D_800A01A4;
             packet.value48 = 1.0f;
             packet.value10 = 10.0f;
-            if (*(s32 *)((u8 *)arg0 + 0x60) & 0x800) {
+            if (*(s32 *)((u8 *)hit + 0x60) & 0x800) {
                 enabled = 1;
             } else {
                 enabled = 0;
@@ -708,7 +708,7 @@ s32 func_150C0648(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) 
             packet.config[1] = 0xFF;
             packet.config[2] = -0x2A;
             packet.config[3] = 0x19;
-            func_15150400(&packet.count, packet.config, *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));
+            func_15150400(&packet.count, packet.config, *((u8 *)hit + 0xC), *((u8 *)hit + 1));
         }
         {
             GameEC420Spawn spawn;
@@ -739,9 +739,9 @@ s32 func_150C0648(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) 
             spawn.field2C = D_800A01A8;
             spawn.field30 = 178.0f;
             spawn.field34 = 91.0f;
-            spawn.field38 = *(f32 *)((u8 *)arg0 + 0x38);
-            spawn.field3C = arg4 + 20.0f;
-            spawn.field40 = *(f32 *)((u8 *)arg0 + 0x40);
+            spawn.field38 = *(f32 *)((u8 *)hit + 0x38);
+            spawn.field3C = y + 20.0f;
+            spawn.field40 = *(f32 *)((u8 *)hit + 0x40);
             spawn.field44 = 0;
             spawn.field46 = -0x12;
             spawn.field48 = 0xFF;
@@ -757,9 +757,9 @@ s32 func_150C0648(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) 
             spawn.field54 = D_800A01AC;
             spawn.field58 = 0.0f;
             spawn.field68 = D_800A01B0;
-            func_15153634(&spawn, 0xFF, *((u8 *)arg0 + 0xC), *((u8 *)arg0 + 1));
+            func_15153634(&spawn, 0xFF, *((u8 *)hit + 0xC), *((u8 *)hit + 1));
         }
         return 0;
     }
-    return func_15133B98(arg0, arg1, arg2, arg3, arg4, arg5);
+    return func_15133B98(hit, arg1, arg2, arg3, y, arg5);
 }
