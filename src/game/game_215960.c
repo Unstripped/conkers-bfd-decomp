@@ -82,7 +82,7 @@ void *func_151E84B0(void *dl) {
 typedef s32 (*Game215960Callback)(s32, s32);
 
 extern Game215960Callback D_8008FFC0[];
-extern s32 D_80090058;
+extern struct Game1ED90CObject *D_80090058;
 extern u8 drawBufferIndex;
 extern s32 gfxListBuffers[];
 extern s32 gfxListCommandLimit;
@@ -399,8 +399,19 @@ extern u8 pauseRequested;
 extern s8 D_8008FEF0;
 extern s8 D_800900B8;
 extern s16 D_8008FDCC;
-extern s32 D_8009005C;
-extern struct Game215960Sprite D_80090060;
+extern struct Game1ED90CObject *D_8009005C;
+
+/* Sprite descriptor drawn by func_151ED430: format/size are G_IM_FMT_* and G_IM_SIZ_*; field_4 is never accessed. */
+typedef struct Game215960Sprite {
+    s32 resource;
+    s16 field_4;
+    u16 width;
+    u16 height;
+    u8 format;
+    u8 size;
+} Game215960Sprite;
+
+extern Game215960Sprite D_80090060;
 extern s32 currentLevel;
 extern u8 D_800C35EA;
 extern s16 D_800C3C9E;
@@ -431,10 +442,8 @@ void func_151EDB58(void *);
 
 #define D8BB_SELECT ((D8BBSelect *)levelSettings)
 #define D8BB_VIEWS ((f32 *)renderViews)
-#define D8BB_OBJ58 (*(struct Game1ED90CObject **)&D_80090058)
-#define D8BB_OBJ5C (*(struct Game1ED90CObject **)&D_8009005C)
 
-Game215960Command *func_151EB06C(Game215960Command *arg0) {
+Game215960Command *func_151EB06C(Game215960Command *dl) {
     s32 flag;
     s32 value;
     s32 offset;
@@ -445,20 +454,20 @@ Game215960Command *func_151EB06C(Game215960Command *arg0) {
     flag = ((gameFlags[0x19] & 4) != 0) || (activeSaveSlot < 0);
     if ((multiplayerActive != 0) && (gamePaused == 0) && (pauseRequested == 0)) {
         if ((func_151E564C() == 0) || (D_8008FDD4->rules == 1)) {
-            arg0 = func_151E89A0(arg0, 0, 0xFF);
+            dl = func_151E89A0(dl, 0, 0xFF);
         }
     } else {
         D_800E0C78 = 0;
     }
     if ((gamePaused == 0) || (D_8008FEF0 != 0)) {
-        if (D8BB_OBJ58 != 0) {
-            func_151EDB58(D8BB_OBJ58);
-            func_151EDB58(D8BB_OBJ5C);
-            D8BB_OBJ58 = 0;
+        if (D_80090058 != 0) {
+            func_151EDB58(D_80090058);
+            func_151EDB58(D_8009005C);
+            D_80090058 = 0;
         }
         D_8008FDCC = 0;
         D_800900B8 = 0;
-        return arg0;
+        return dl;
     }
     if ((D8BB_SELECT->mode == 4) && (D_800900B8 == 0)) {
         if (currentLevel == 0x13) {
@@ -485,15 +494,15 @@ Game215960Command *func_151EB06C(Game215960Command *arg0) {
     s8 *counter = &D_800900B8;
     if (*counter < 5) {
         *counter += 1;
-        return arg0;
+        return dl;
     }
     D_8008FDCC += 0x20;
     if (D_8008FDCC >= 0x100) {
         D_8008FDCC = 0xFF;
     }
-    { Game215960Command *command = arg0++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
-    { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(D_8008FDCC, 0, 8); }
-    *(s32 *)&D_80090060 = (s32)D_891;
+    { Game215960Command *command = dl++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
+    { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(D_8008FDCC, 0, 8); }
+    D_80090060.resource = (s32)D_891;
     }
     textureResourceLoad((s32)D_7D3, &remaining, 3, 0);
     textureResourceLoad((s32)D_7D4, &remaining, 3, 0);
@@ -508,7 +517,7 @@ Game215960Command *func_151EB06C(Game215960Command *arg0) {
         textureResourceLoad((s32)(D_80E + 1), &remaining, 3, 0);
     }
     if (multiplayerActive == 0) {
-        s32 lim;
+        s32 power;
         s32 count;
 
         value = func_150859AC(0, 6);
@@ -529,16 +538,13 @@ Game215960Command *func_151EB06C(Game215960Command *arg0) {
             }
         }
         if (D_800C35EA == 1) {
-            lim = D_800C3C9E;
-            if (lim != -1) {
-                if (lim == 0) {
+            if (D_800C3C9E != -1) {
+                if (D_800C3C9E == 0) {
                     value = 0;
+                } else if (D_800C3C9E == 0x7D00) {
+                    value = 1000000;
                 } else {
-                    if (lim == 0x7D00) {
-                        value = 1000000;
-                    } else {
-                        value -= lim;
-                    }
+                    value -= D_800C3C9E;
                 }
             }
         }
@@ -547,30 +553,30 @@ Game215960Command *func_151EB06C(Game215960Command *arg0) {
         } else {
             hasValue = 0;
         }
-        arg0 = func_151ED430(arg0, &D_80090060, 0x94, 0x3C, 3, 1, 1.0f, 0);
-        if (D8BB_OBJ58 == 0) {
-            D8BB_OBJ58 = func_151ED90C(0xA4, 0x17, 0, 1.0f);
-            D8BB_OBJ5C = func_151ED90C(0xA2, 8, 0, 1.0f);
+        dl = func_151ED430(dl, &D_80090060, 0x94, 0x3C, 3, 1, 1.0f, 0);
+        if (D_80090058 == 0) {
+            D_80090058 = func_151ED90C(0xA4, 0x17, 0, 1.0f);
+            D_8009005C = func_151ED90C(0xA2, 8, 0, 1.0f);
         }
-        { Game215960Command *command = arg0++; command->w0 = 0xD9FFFFFF; command->w1 = 0x220404; }
-        { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = 0xFFFFFFFF; }
-        arg0 = healthSlicesDraw(arg0, 1);
+        { Game215960Command *command = dl++; command->w0 = 0xD9FFFFFF; command->w1 = 0x220404; }
+        { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = 0xFFFFFFFF; }
+        dl = healthSlicesDraw(dl, 1);
         func_151EF954(D_800E0C38, -(D8BB_VIEWS[1] * 0.5f), D8BB_VIEWS[1] * 0.5f, -(D8BB_VIEWS[2] * 0.5f), D8BB_VIEWS[2] * 0.5f, 1.0f, D_800ABADC, 1.0f);
         D_800E0C30 = D_8008FDCC;
-        if ((D8BB_OBJ58 != 0) && (hasValue != 0)) {
-            lim = 10;
+        if ((D_80090058 != 0) && (hasValue != 0)) {
+            power = 10;
             offset = -0x10;
-            while (lim < value) {
-                lim *= 10;
+            while (power < value) {
+                power *= 10;
                 offset -= 0x10;
             }
-            arg0 = (Game215960Command *)func_151EDBDC((Gfx *)arg0, D8BB_OBJ58, (f32)offset + -10.0f, -83.0f, D_800ABAE0);
+            dl = (Game215960Command *)func_151EDBDC((Gfx *)dl, D_80090058, (f32)offset + -10.0f, -83.0f, D_800ABAE0);
         }
-        if ((D8BB_OBJ5C != 0) && (flag != 0)) {
-            arg0 = (Game215960Command *)func_151EDBDC((Gfx *)arg0, D8BB_OBJ5C, 70.0f, 80.0f, D_800ABAE4);
+        if ((D_8009005C != 0) && (flag != 0)) {
+            dl = (Game215960Command *)func_151EDBDC((Gfx *)dl, D_8009005C, 70.0f, 80.0f, D_800ABAE4);
         }
-        { Game215960Command *command = arg0++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
-        { Game215960Command *command = arg0++; command->w0 = 0xEF002C3F; command->w1 = 0x504244; }
+        { Game215960Command *command = dl++; command->w0 = 0xDE000000; command->w1 = (u32)D_80090028; }
+        { Game215960Command *command = dl++; command->w0 = 0xEF002C3F; command->w1 = 0x504244; }
         if (flag != 0) {
             count = func_150859AC(0, 3);
             if (count != 0) {
@@ -579,22 +585,22 @@ Game215960Command *func_151EB06C(Game215960Command *arg0) {
             if (count >= 100) {
                 count = 99;
             }
-            { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(D_8008FDCC, 0, 8); }
-            arg0 = func_151EADFC(arg0, 0xEC, 0x1E, count);
+            { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(D_8008FDCC, 0, 8); }
+            dl = func_151EADFC(dl, 0xEC, 0x1E, count);
         }
         if (hasValue != 0) {
-            { Game215960Command *command = arg0++; command->w0 = 0xE7000000; command->w1 = 0; }
-            { Game215960Command *command = arg0++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(D_8008FDCC, 0, 8); }
-            *(s32 *)&D_80090060 = (s32)D_7F6;
-            arg0 = func_151ED430(arg0, &D_80090060, offset + 0xA5, 0xAA, 1, 1, 1.0f, 0);
-            arg0 = func_151EADFC(arg0, offset + 0xAD, 0x9B, value);
+            { Game215960Command *command = dl++; command->w0 = 0xE7000000; command->w1 = 0; }
+            { Game215960Command *command = dl++; command->w0 = 0xFB000000; command->w1 = _SHIFTL(255, 24, 8) | _SHIFTL(255, 16, 8) | _SHIFTL(255, 8, 8) | _SHIFTL(D_8008FDCC, 0, 8); }
+            D_80090060.resource = (s32)D_7F6;
+            dl = func_151ED430(dl, &D_80090060, offset + 0xA5, 0xAA, 1, 1, 1.0f, 0);
+            dl = func_151EADFC(dl, offset + 0xAD, 0x9B, value);
         }
     } else {
-        arg0 = func_151ED430(arg0, &D_80090060, 0x94, 0x12, 3, 1, 1.0f, 0);
-        arg0 = (Game215960Command *)func_151EA15C((s32)arg0, 0x85, D_8008FDCC, 1);
+        dl = func_151ED430(dl, &D_80090060, 0x94, 0x12, 3, 1, 1.0f, 0);
+        dl = (Game215960Command *)func_151EA15C((s32)dl, 0x85, D_8008FDCC, 1);
     }
     }
-    return arg0;
+    return dl;
 }
 
 s32 func_151EB930(s32 dl) {
@@ -674,17 +680,6 @@ extern u8 D_800917EC[];
 extern u8 D_89C[];
 extern u8 D_85D[];
 
-/* Sprite descriptor drawn by func_151ED430: format/size are G_IM_FMT_* and G_IM_SIZ_*; field_4 is never accessed. */
-typedef struct Game215960Sprite {
-    s32 resource;
-    s16 field_4;
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-} Game215960Sprite;
-
-extern Game215960Sprite D_80090060;
 extern f32 D_800ABAE8;
 
 Game215960Command *func_151EBB50(Game215960Command *dl) {
@@ -1213,7 +1208,7 @@ Gfx *func_151EDBDC(Gfx *dl, Game1ED90CObject *object,
     { Gfx *command = dl++; command->words.w0 = 0xF8000000; command->words.w1 = 0xFF; }
     { Gfx *command = dl++; command->words.w0 = 0xDB06000C; command->words.w1 = *(u32 *)((u8 *)object->actor + drawBufferIndex * 4 + 0x3E8); }
     { Gfx *command = dl++; command->words.w0 = 0xDB060004; command->words.w1 = (u32)object->field1C; }
-    if ((s32)object == D_80090058) {
+    if (object == D_80090058) {
         if (--object->flags == 0) {
             object->flags = (randomU32() & 0x7F) + 15;
         }
